@@ -2352,32 +2352,10 @@ const hemi=new THREE.HemisphereLight(0xa9c4f2,0x6a5f3a,.8);scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xffe7c4,2.2);scene.add(sun);scene.add(sun.target);
 sun.shadow.camera.near=10;sun.shadow.camera.far=700;sun.shadow.bias=-.0006;sun.shadow.normalBias=.35;
 
-function geometrie(pk,stufe){
-  const teile=Object.values(pk.koerper).map(k=>({d:k[stufe]}));
-  for(const t of Object.values(pk.teile))teile.push({d:t.nah});
-  let n=0,m=0;teile.forEach(t=>{n+=t.d.n;m+=new Uint16Array(b64(t.d.idx)).length;});
-  const P=new Float32Array(n*3),Nr=new Float32Array(n*3),C=new Float32Array(n*3),B=new Float32Array(n*4),W=new Float32Array(n*4),I=new Uint32Array(m),MS=new Float32Array(n);
-  let o=0,oi=0;
-  for(const t of teile){
-    const d=t.d,p=new Float32Array(b64(d.pos)),nr=new Float32Array(b64(d.nrm)),c=new Uint8Array(b64(d.col)),
-      si=new Uint8Array(b64(d.si)),sw=new Uint8Array(b64(d.sw)),ix=new Uint16Array(b64(d.idx));
-    P.set(p,o*3);Nr.set(nr,o*3);
-    if(d.msk){const mk=new Uint8Array(b64(d.msk));for(let i=0;i<d.n;i++)MS[o+i]=mk[i];}   // Tönungsmaske (31.10.): 1 Kleidung, 2 Schildvorderseite
-    for(let i=0;i<d.n;i++){
-      for(let k=0;k<3;k++)C[(o+i)*3+k]=Math.pow(c[i*3+k]/255,2.2);
-      for(let k=0;k<4;k++){B[(o+i)*4+k]=si[i*4+k];W[(o+i)*4+k]=sw[i*4+k]/255;}
-    }
-    for(let i=0;i<ix.length;i++)I[oi+i]=ix[i]+o;
-    o+=d.n;oi+=ix.length;
-  }
-  const g=new THREE.BufferGeometry();
-  g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('normal',new THREE.BufferAttribute(Nr,3));
-  g.setAttribute('color',new THREE.BufferAttribute(C,3));g.setAttribute('aBone',new THREE.BufferAttribute(B,4));
-  g.setAttribute('aWeight',new THREE.BufferAttribute(W,4));g.setAttribute('aMsk',new THREE.BufferAttribute(MS,1));g.setIndex(new THREE.BufferAttribute(I,1));
-  g.userData.tris=m/3;
-  return g;
-}
-const SKIN_GLSL=`
+const UPAL={value:[]};   // Farbpalette der Völker (aus KFARB, beim Start gefüllt)
+/* ---- Figuren v2 (Dez. 2026): eigene Figuren aus dev/pc/figur2 (3 Stufen, Farb-/Normal-/Materialtextur, gemeinsame Bewegungen je Kampfart) ---- */
+const F2=(()=>{
+const SKIN=`
 attribute vec4 aBone;attribute vec4 aWeight;attribute vec4 aAnim;attribute vec4 aAnimAlt;attribute vec3 aLoop;
 uniform float uTime;uniform highp sampler2D uAnimTex;uniform vec2 uTexSize;
 vec4 bTex(float bone,float row,float k){return texture2D(uAnimTex,vec2((bone*4.0+k+0.5)/uTexSize.x,(row+0.5)/uTexSize.y));}
@@ -2392,60 +2370,85 @@ mat4 skinClip(vec4 an,float lp){
   mat4 sk=mat4(0.0);
   for(int i=0;i<4;i++){float w=aWeight[i];if(w>0.0){sk+=w*bMat(aBone[i],rowA,rowB,fF);}}
   return sk;}`;
-/* Hautmatrix inkl. Überblendung – IDENTISCH für Figur und Schattenmaterial (sonst bewegen sich die Schatten nicht mit) */
-const SKIN_MAT=`mat4 skM=skinClip(aAnim,aLoop.x);
+const SKMAT=`mat4 skM=aAnim.x<-0.5?mat4(1.0):skinClip(aAnim,aLoop.x);
 float blN=clamp((uTime-aLoop.z)/0.2,0.0,1.0);
 if(blN<1.0){mat4 skO=skinClip(aAnimAlt,aLoop.y);skM=skO+(skM-skO)*blN;}`;
-function animTextur(pk){
-  const tex=new THREE.DataTexture(new Float32Array(b64(pk.anim.f32)),pk.anim.w,pk.anim.h,THREE.RGBAFormat,THREE.FloatType);
-  tex.minFilter=tex.magFilter=THREE.NearestFilter;tex.generateMipmaps=false;tex.flipY=false;tex.needsUpdate=true;return tex;
-}
-const UPAL={value:[]};   // Farbpalette der Völker (aus KFARB, beim Start gefüllt)
-function material(pk){
-  const U={uPal:UPAL,uTime:{value:0},uAnimTex:{value:animTextur(pk)},uTexSize:{value:new THREE.Vector2(pk.anim.w,pk.anim.h)}};
-  const m=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide});
+function bewegung(d,b64){   // b2_*.json -> Animations-Textur (4 Spalten je Knochen, three-Achsen) wie bisher
+  const nb=d.bones.length,Q=new Int16Array(b64(d.q)),H=new Float32Array(b64(d.hip)),F=new Float32Array(d.h*nb*16),R=new Float32Array(nb*9),X=new Float32Array(nb*3),J=d.j;
+  for(let f=0;f<d.h;f++)for(let i=0;i<nb;i++){
+    const o=(f*nb+i)*4,x=Q[o]/32767,y=Q[o+1]/32767,z=Q[o+2]/32767,w=Q[o+3]/32767,r=i*9,p=d.bones[i].p,j=J[i];
+    R[r]=1-2*(y*y+z*z);R[r+1]=2*(x*y-z*w);R[r+2]=2*(x*z+y*w);R[r+3]=2*(x*y+z*w);R[r+4]=1-2*(x*x+z*z);R[r+5]=2*(y*z-x*w);R[r+6]=2*(x*z-y*w);R[r+7]=2*(y*z+x*w);R[r+8]=1-2*(x*x+y*y);
+    if(p<0)for(let k=0;k<3;k++)X[i*3+k]=H[f*3+k];
+    else{const a=j[0]-J[p][0],b=j[1]-J[p][1],c=j[2]-J[p][2],s=p*9;for(let k=0;k<3;k++)X[i*3+k]=X[p*3+k]+R[s+k*3]*a+R[s+k*3+1]*b+R[s+k*3+2]*c;}
+    const t=[0,1,2].map(k=>X[i*3+k]-R[r+k*3]*j[0]-R[r+k*3+1]*j[1]-R[r+k*3+2]*j[2]),e=(f*nb+i)*16;
+    // Blender (x,y,z) -> three (x,z,-y): M'=C M C^T
+    F[e]=R[r];F[e+1]=R[r+6];F[e+2]=-R[r+3];F[e+4]=R[r+2];F[e+5]=R[r+8];F[e+6]=-R[r+5];F[e+8]=-R[r+1];F[e+9]=-R[r+7];F[e+10]=R[r+4];F[e+12]=t[0];F[e+13]=t[2];F[e+14]=-t[1];F[e+15]=1;}
+  return{w:nb*4,h:d.h,f:F};}
+function geometrie(s,b64){
+  const g=new THREE.BufferGeometry(),q=new Uint16Array(b64(s.pos)),p=new Float32Array(s.n*3),n3=new Int8Array(b64(s.nrm)),n4=new Int8Array(s.n*4);
+  for(let i=0;i<s.n;i++)for(let k=0;k<3;k++){p[i*3+k]=q[i*3+k]/65535*s.sp[k]+s.lo[k];n4[i*4+k]=n3[i*3+k];}
+  g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('normal',new THREE.BufferAttribute(n4,4,true));
+  g.setAttribute('uv',new THREE.BufferAttribute(new Uint16Array(b64(s.uv)),2,true));
+  g.setAttribute('aBone',new THREE.BufferAttribute(new Uint8Array(b64(s.si)),4));g.setAttribute('aWeight',new THREE.BufferAttribute(new Uint8Array(b64(s.sw)),4,true));
+  g.setIndex(new THREE.BufferAttribute(new Uint16Array(b64(s.idx)),1));g.userData.tris=s.tris;return g;}
+const leer=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false});   // reine Schattenwerfer: im Hauptbild ohne Fläche
+leer.onBeforeCompile=sh=>{sh.vertexShader='void main(){gl_Position=vec4(2.0,2.0,2.0,1.0);}';sh.fragmentShader='void main(){gl_FragColor=vec4(0.0);}';};leer.customProgramCacheKey=()=>'f2leer';
+function texturen(pfad,mass){
+  const lade=k=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{let q=i;if(mass&&mass<1&&k!=='r'){q=document.createElement('canvas');q.width=i.width*mass;q.height=i.height*mass;q.getContext('2d').drawImage(i,0,0,q.width,q.height);}const t=new THREE.Texture(q);t.flipY=false;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=4;t.needsUpdate=true;ok(t);};i.onerror=()=>no(new Error(pfad+k));i.src=pfad+'_'+k+'.webp';});
+  return Promise.all(['a','n','r'].map(lade)).then(([a,n,r])=>({a,n,r}));}
+function material(o){   // o: {tex,anim,gr,zeit,pal,palN}
+  const U={uTime:o.zeit,uAnimTex:o.anim,uTexSize:o.gr,uPal:o.pal,tA:{value:o.tex.a},tN:{value:o.tex.n},tR:{value:o.tex.r}};
+  const m=new THREE.MeshStandardMaterial({side:THREE.DoubleSide,roughness:1,metalness:0});
   m.onBeforeCompile=sh=>{
     Object.assign(sh.uniforms,U);
     sh.vertexShader=sh.vertexShader
-    .replace('#include <common>','#include <common>'+SKIN_GLSL)
-    .replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\n'+SKIN_MAT+'\nobjectNormal=(skM*vec4(objectNormal,0.0)).xyz;')
-    .replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed=(skM*vec4(transformed,1.0)).xyz;')
-    .replace('#include <common>','#include <common>\nattribute float aMsk;attribute vec4 aTon;uniform vec3 uPal['+UPAL.value.length+'];')
-    .replace('#include <color_vertex>','vColor=vec3(1.0);vec3 cc=color;if(aMsk>0.5){float ti=aMsk>1.5?aTon.y:aTon.x;if(ti>=0.0)cc=uPal[int(ti+0.5)]*(aMsk>1.5?aTon.w:aTon.z);}vColor*=cc;\n#ifdef USE_INSTANCING_COLOR\nvColor*=instanceColor;\n#endif');
+    .replace('#include <common>','#include <common>\nvarying vec2 vU2;varying vec3 vTon;varying vec3 vTon2;varying float vGr;attribute vec4 aTon;uniform vec3 uPal['+o.palN+'];'+SKIN)
+    .replace('#include <beginnormal_vertex>','vec3 objectNormal=normal;\n'+SKMAT+'\nobjectNormal=(skM*vec4(objectNormal,0.0)).xyz;')
+    .replace('#include <begin_vertex>',`vec3 transformed=(skM*vec4(position,1.0)).xyz;vU2=uv;
+vTon=aTon.x>=0.0?uPal[int(aTon.x+0.5)]*aTon.z:vec3(.5);vTon2=aTon.y>=0.0?uPal[int(aTon.y+0.5)]*aTon.w:vec3(.5);vGr=fract(aTon.z*7.7+aTon.w*3.1);`)
+    .replace('#include <color_vertex>','#ifdef USE_INSTANCING_COLOR\nvColor=instanceColor;\n#endif');
+    sh.fragmentShader=sh.fragmentShader
+    .replace('#include <common>','#include <common>\nuniform sampler2D tA;uniform sampler2D tN;uniform sampler2D tR;varying vec2 vU2;varying vec3 vTon;varying vec3 vTon2;varying float vGr;')
+    .replace('#include <map_fragment>',`vec3 tn=texture2D(tN,vU2).rgb;vec3 tr=texture2D(tR,vU2).rgb;vec3 bc=pow(texture2D(tA,vU2).rgb,vec3(2.2));
+float mk=tn.b;vec3 tf=mk>.75?vTon2:vTon;float gl=dot(bc,vec3(.3,.59,.11));tf=mix(vec3(dot(tf,vec3(.3,.59,.11))),tf,.86);
+bc=mix(bc,tf*pow(mix(vec3(gl),bc,.25)*2.35,vec3(1.35)),smoothstep(.2,.4,mk));diffuseColor.rgb=bc*(.88+.24*vGr);`)
+    .replace('#include <roughnessmap_fragment>','float roughnessFactor=clamp(tr.g,.12,1.0);')
+    .replace('#include <metalnessmap_fragment>','float metalnessFactor=tr.b;')
+    .replace('#include <normal_fragment_maps>',`{vec3 q0=dFdx(vViewPosition),q1=dFdy(vViewPosition);vec2 s0=dFdx(vU2),s1=dFdy(vU2);float sd=sign(s1.t*s0.s-s0.t*s1.s);
+vec3 T=-(q0*s1.t-q1*s0.t)*sd,B=-(-q0*s1.s+q1*s0.s)*sd;vec2 mn=tn.xy*2.0-1.0;float mz=sqrt(max(1.0-dot(mn,mn),.04));float lt=dot(T,T),lb=dot(B,B);
+if(lt>1e-20&&lb>1e-20)normal=normalize(T*inversesqrt(lt)*mn.x+B*inversesqrt(lb)*mn.y+normal*mz);}`)
+    .replace('#include <aomap_fragment>',`float ao=tr.r;reflectedLight.indirectDiffuse*=ao;reflectedLight.directDiffuse*=mix(.55,1.0,ao);reflectedLight.directSpecular*=ao;
+{vec3 V=normalize(vViewPosition);vec3 rw=inverseTransformDirection(reflect(-V,normal),viewMatrix);float h=rw.y;vec3 sky=mix(vec3(.62,.66,.70),vec3(.30,.42,.62),clamp(h*1.3,0.,1.));vec3 env=mix(vec3(.16,.14,.09),sky,smoothstep(-.18-.4*roughnessFactor,.12+.4*roughnessFactor,h));
+float nv=clamp(dot(normal,V),0.,1.);vec3 F0=material.specularColor;vec3 F=F0+(max(vec3(1.0-roughnessFactor),F0)-F0)*pow(1.0-nv,5.0);reflectedLight.indirectSpecular+=env*F*ao*ao*mix(1.0,.55,roughnessFactor);}`);
   };
-  m.customProgramCacheKey=()=>'schlachtspiel4';
-  m.userData.U=U;
-  // Schattenwurf: gleiche Haut-Anpassung im Tiefenmaterial, gleiche Uniform-Objekte
+  m.customProgramCacheKey=()=>'f2a'+o.palN;m.userData.U=U;
   const d=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking});
-  d.onBeforeCompile=sh=>{
-    Object.assign(sh.uniforms,U);
-    sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>'+SKIN_GLSL)
-    .replace('#include <begin_vertex>','#include <begin_vertex>\n'+SKIN_MAT+'\ntransformed=(skM*vec4(transformed,1.0)).xyz;');
-  };
-  d.customProgramCacheKey=()=>'schlachtspiel3d';
-  m.userData.depth=d;
-  return m;
-}
+  d.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>'+SKIN).replace('#include <begin_vertex>',SKMAT+'\nvec3 transformed=(skM*vec4(position,1.0)).xyz;');};
+  d.customProgramCacheKey=()=>'f2d';m.userData.depth=d;return m;}
+return{leer,bewegung,geometrie,texturen,material};})();
+const BEW={};   // Kampfart -> {clips, tex, gr}
 let PFK=-1,EFK=-1;     // Kit-Index des Pferdes (Paket P_pferd) / des Elefanten (Paket E_elefant)
 const KIT=[],KITIX={};   // KITIX: Paket-Id -> Index in KIT   // je Kit: {pk, mat, im:[nah,mittel], clip:{name:{row,len,loop}}, n:[0,0]}
 function kitBauen(i,pk,id){
-  const mat=material(pk),im=[];
-  for(const stufe of ['nah','mittel']){
-    const g=geometrie(pk,stufe);
+  const v2=true,mat=F2.material({tex:pk.tex,anim:pk.bew.tex,gr:pk.bew.gr,zeit:{value:0},pal:UPAL,palN:UPAL.value.length}),im=[];
+  for(const stufe of [0,1,2,'schatten']){
+    const g=F2.geometrie(pk.stufen[stufe==='schatten'?2:stufe],b64);
     g.setAttribute('aAnim',new THREE.InstancedBufferAttribute(new Float32Array(N*4),4));
     g.setAttribute('aAnimAlt',new THREE.InstancedBufferAttribute(new Float32Array(N*4),4));
     g.setAttribute('aLoop',new THREE.InstancedBufferAttribute(new Float32Array(N*3),3));
     g.setAttribute('aTon',new THREE.InstancedBufferAttribute(new Float32Array(N*4).fill(-1),4));   // Farben je Volk (Palettenindex, Helligkeit)
-    const m=new THREE.InstancedMesh(g,mat,N);m.frustumCulled=false;m.count=0;m.customDepthMaterial=mat.userData.depth;
+    const m=new THREE.InstancedMesh(g,stufe==='schatten'?F2.leer:mat,N);m.frustumCulled=false;m.count=0;m.customDepthMaterial=mat.userData.depth;
     m.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(N*3).fill(1),3);   // Tönung je Instanz (Feldherr); sonst 1 = unverändert
+    for(const k of ['aAnim','aAnimAlt','aLoop','aTon'])g.attributes[k].setUsage(THREE.DynamicDrawUsage);m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     scene.add(m);im.push(m);
   }
+  const sch=v2?im.pop():null;if(v2)pk.stufen=null;
   const clip={};pk.clips.forEach((c,k)=>{c.k=k;clip[c.n]=c;});
   GMATS.push(mat,mat.userData.depth);
   KITIX[id]=i;if(clip.galopp&&clip.sterben)PFK=i;if(clip.stampfen&&clip.trompeten&&clip.ansturm)EFK=i;
   for(const n of['sarissa_bereit','gehen_sarissa'])if(clip[n])clip[n].loop=true;   // Pike gesenkt: Schleifen (in der Paketdatei als einmalig gekennzeichnet)
   const rit=!!clip.reiten;
-  KIT[i]={pk,mat,im,clip,cl:CN.map(n=>(rit&&RIT[n]&&clip[RIT[n]])||clip[n]||clip[CN_ERSATZ[n]]||clip.stehen||pk.clips[0]),pcl:clip.galopp?PFN.map(n=>clip[n]||clip.stehen):(clip.stampfen&&clip.trompeten?EFN.map(n=>clip[n]||clip.stehen):null),tris:im[0].geometry.userData.tris};
+  KIT[i]={pk,mat,im,sch,v2,n:im.map(()=>0),clip,cl:CN.map(n=>(rit&&RIT[n]&&clip[RIT[n]])||clip[n]||clip[CN_ERSATZ[n]]||clip.stehen||pk.clips[0]),pcl:clip.galopp?PFN.map(n=>clip[n]||clip.stehen):(clip.stampfen&&clip.trompeten?EFN.map(n=>clip[n]||clip.stehen):null),tris:im[0].geometry.userData.tris};
 }
 
 /* ====================================================================================================
@@ -3397,6 +3400,8 @@ const KFARB={
   chinesisch:{s:[[122,32,26],[96,28,22],[58,50,44]],h:[[150,112,52],[122,34,26]]},japanisch:{s:[[42,54,98],[112,32,26],[50,48,46]],h:[[60,50,40]]},   // Lack und Schnürung (31.10.)
   habescha:{s:[[222,212,190],[160,52,42]],h:[[132,96,62]]},afrikanisch:{s:[[222,212,190],[160,52,42]],h:[[132,96,62]]}};
 for(const k in KFARB){const F=KFARB[k];for(const t of['s','h'])F[t+'i']=F[t].map(c=>{UPAL.value.push(new THREE.Vector3(...c.map(v=>Math.pow(v/255,2.2))));return UPAL.value.length-1;});}   // Palette (linear) für den Figuren-Shader
+const FELL0=UPAL.value.length,FELLE=[[126,74,42],[126,74,42],[96,54,32],[150,92,52],[62,44,34],[176,166,150],[112,66,40],[44,36,32]];   // Pferde: Braune, Füchse, Rappen, Schimmel
+for(const c of FELLE)UPAL.value.push(new THREE.Vector3(...c.map(v=>Math.pow(v/255,2.2))));
 KFARB.nordisch=KFARB.slawisch=KFARB.germanisch;KFARB.britisch=KFARB.thrakisch=KFARB.keltisch;   // verwandte Kulturen (Frühmittelalter)
 const tonWahl=(L,h)=>L[Math.floor(h*L.length)%L.length],tonHell=a=>Math.pow(.9+.2*a,2.2);
 function tonSetzen(id,u){
@@ -3423,7 +3428,7 @@ function einheitenAnlegen(){
   NU=ROSTER.length;NA=NU*PRO;
   ROSTER.forEach((r,i)=>{
     const K=wetterWerte((BD&&r.s===1)?Object.assign({},r.werte,{atk:r.werte.atk*BD.am,def:r.werte.def*BD.am,mor:Math.max(20,Math.min(98,r.werte.mor+BD.mor))}):r.werte),np=r.figuren,side=r.s;
-    const u={i,side,name:r.anzeige,def:K,ein:r,np,art:K.art||null,tief:K.art?1:Math.ceil(np/(K.ele?5:BREIT)),br:K.art?np:K.ele?5:BREIT,ele:!!K.ele,mk:K.ele?EFK:PFK,mh:K.ele?2.45:.62,mf:K.ele?1.05:-.05,scheu:0,trumT:0,panikN:0,panikCool:0,panikGes:0,ai:K.reit?'reit':K.ans>=1.6?'sturm':K.speer?'linie':r.rolle==='sword'?'spaet':'linie',
+    const u={i,side,name:r.anzeige,def:K,ein:r,np,art:K.art||null,tief:K.art?1:Math.ceil(np/(K.ele?5:BREIT)),br:K.art?np:K.ele?5:BREIT,ele:!!K.ele,mk:K.ele?EFK:PFK,mh:K.ele?1.98:.62,mf:K.ele?1.05:-.05,scheu:0,trumT:0,panikN:0,panikCool:0,panikGes:0,ai:K.reit?'reit':K.ans>=1.6?'sturm':K.speer?'linie':r.rolle==='sword'?'spaet':'linie',
       reit:!!K.reit,abx:K.ele?4.2:K.reit?1.6:ABST,abz:K.ele?6.4:K.reit?3.0:ABST,rx:K.art?(K.art.guns-1)*ART_ABST/2+4:K.ele?(Math.min(np,5)-1)*2.1+4.2:K.reit?(Math.min(np,BREIT)-1)*.8+2.6:7.4,rz:K.art?5:K.ele?(Math.ceil(np/5)-1)*3.2+5.2:K.reit?(Math.ceil(np/BREIT)-1)*1.5+3.2:4.4,nahT:0,loesen:false,sammelT:0,reitW:null,chF:-1,
       strength:np,morale:K.mor,state:'steht',
       cx:r.x,cz:r.z,f:side===0?0:PI,destX:0,destZ:0,hasDest:false,run:false,atkT:-1,stance:side===0?'halten':'angreifen',
@@ -4620,47 +4625,51 @@ function schritt(dt){
    Darstellung der Figuren, Ringe, Fahnen
    ==================================================================================================== */
 function instSchreiben(K,l,rot,gr,px,py,pz,An,w,p){   // eine Instanz (Matrix + Clipdaten) in Kit K, Stufe l; p = Neigung nach vorn (Pferd am Hang)
-  const m=K.im[l],k=K.n[l]++,M=m.instanceMatrix.array,o=k*16,c=Math.cos(rot)*gr,s=Math.sin(rot)*gr,cp=p?Math.cos(p):1,sp=p?Math.sin(p):0;
+  const m=l<0?K.sch:K.im[l],k=l<0?K.ns++:K.n[l]++,M=m.instanceMatrix.array,o=k*16,c=Math.cos(rot)*gr,s=Math.sin(rot)*gr,cp=p?Math.cos(p):1,sp=p?Math.sin(p):0;
   M[o]=c;M[o+1]=0;M[o+2]=-s;M[o+3]=0;M[o+4]=-sp*s;M[o+5]=cp*gr;M[o+6]=-sp*c;M[o+7]=0;M[o+8]=cp*s;M[o+9]=sp*gr;M[o+10]=cp*c;M[o+11]=0;
   M[o+12]=px;M[o+13]=py;M[o+14]=pz;M[o+15]=1;
   const g=m.geometry.attributes,A=g.aAnim.array,B=g.aAnimAlt.array,L=g.aLoop.array,a=k*4,q=k*3;
   A[a]=An[w];A[a+1]=An[w+1];A[a+2]=An[w+2];A[a+3]=An[w+3];
   B[a]=An[w+4];B[a+1]=An[w+5];B[a+2]=An[w+6];B[a+3]=An[w+7];
   L[q]=An[w+8];L[q+1]=An[w+9];L[q+2]=An[w+10];
-  const T=g.aTon.array,tw=An===sAn?(w/12)*4:-1;   // Tönung nur für Soldaten (Reittiere: Paketfarbe)
-  if(tw<0){T[a]=T[a+1]=-1;}else{T[a]=sTon[tw];T[a+1]=sTon[tw+1];T[a+2]=sTon[tw+2];T[a+3]=sTon[tw+3];}
+  const T=g.aTon.array,tw=(w/12)*4;T[a]=sTon[tw];T[a+2]=sTon[tw+2];   // Kleidung bzw. Satteldecke in Volksfarbe
+  if(An===sAn){T[a+1]=sTon[tw+1];T[a+3]=sTon[tw+3];}else{const h=hash2(tw,71);T[a+1]=FELL0+Math.floor(h*FELLE.length);T[a+3]=.8+.45*hash2(tw,83);}   // Reittier: Fellfarbe je Tier
 }
 const GEN_TON=[[1,1,1],[1,1,1]];   // Tönung des Feldherrn je Seite (aus den Wappenfarben)
 function genTonSetzen(){for(let k=0;k<2;k++){const c=FARBE[k];GEN_TON[k]=[1.5,1.2-.25*((c&255)/255),.5+.35*((c&255)/255)];}}   // goldener Stich, Blauanteil der Wappenfarbe schimmert durch
 function baueInstanzen(){
   const cx=camera.position.x,cz=camera.position.z,cy=camera.position.y;
-  for(const k of KIT){k.n=[0,0];if(k.tint){k.im[0].instanceColor.array.fill(1);k.im[1].instanceColor.array.fill(1);k.tint=false;k.tintD=true;}}   // Feldherr-Tönung zurücksetzen
+  for(const k of KIT){k.n.fill(0);k.ns=0;if(k.tint){for(const m of k.im)m.instanceColor.array.fill(1);k.tint=false;k.tintD=true;}}
+  const schat=renderer.shadowMap.enabled?STUFE.figS:0,L0=STUFE.f0*STUFE.f0,L1=STUFE.f1*STUFE.f1;   // Feldherr-Tönung zurücksetzen
   let nb=0;const BM=blobMesh.instanceMatrix.array,bm=STUFE.blob;
   for(let i=0;i<NA;i++){
     if(sSt[i]===S_WEG)continue;
     {const ue=U[sUnit[i]];if(ue.vers&&ue.side===1)continue;}   // versteckter Feind: nicht zeichnen
     const K=KIT[sKit[i]];
-    const dx=sX[i]-cx,dz=sZ[i]-cz,l=(dx*dx+dz*dz+cy*cy)<NAH*NAH?0:1;
+    const dx=sX[i]-cx,dz=sZ[i]-cz,d2=dx*dx+dz*dz+cy*cy,la=d2<NAH*NAH?0:1,l=K.v2?(d2<L0&&K.n[0]<STUFE.fmax?0:d2<L1?1:2):la;
     const gr=.95+((i*7919)%101)/1000;   // feste Körpergröße je Figur ±5 % (weniger „Klonheer“, keine Zusatzdaten)
     const gy=H(sX[i],sZ[i]),rt=sRt[i];
     if(rt&&KIT[sMk[i]]){   // Reiter: Pferd am Platz, Reiter darüber (+0,62 m, 0,05 m nach hinten); Elefant: Treiber 2,45 m hoch, 1,05 m vor dem Nullpunkt; gestürzt liegt der Reiter daneben am Boden
       const sn=Math.sin(sR[i]),cs=Math.cos(sR[i]),ue=U[sUnit[i]],mh=ue.mh,mf=ue.mf,hs=ue.ele?2:1.1;
       let p=0;if(sSt[i]<S_STIRBT){p=Math.atan2(H(sX[i]+sn*hs,sZ[i]+cs*hs)-H(sX[i]-sn*hs,sZ[i]-cs*hs),hs*2);p=Math.max(-.35,Math.min(.35,p));}
-      instSchreiben(KIT[sMk[i]],l,sR[i],gr,sX[i],gy,sZ[i],pAn,i*12,p);
+      instSchreiben(KIT[sMk[i]],l,sR[i],gr,sX[i],gy,sZ[i],pAn,i*12,p);if(schat&&(schat>1||la===0))instSchreiben(KIT[sMk[i]],-1,sR[i],gr,sX[i],gy,sZ[i],pAn,i*12,p);
       let px,py,pz;
       if(sSt[i]>=S_STIRBT){const t=Math.min(1,(spielzeit-sAn[i*12+2])/.5),sd=sSd[i]*(ue.ele?2.4:.8)*t*gr;px=sX[i]+cs*sd;pz=sZ[i]-sn*sd;py=gy+mh*gr*(1-t)*(1-t);}
       else{const cp=Math.cos(p),sp=Math.sin(p),f=gr*(-mh*sp+mf*cp);px=sX[i]+sn*f;pz=sZ[i]+cs*f;py=gy+gr*(mh*cp+mf*sp);}
-      instSchreiben(K,l,sR[i],sGen[i]?gr*1.1:gr,px,py,pz,sAn,i*12,sSt[i]>=S_STIRBT?0:p);
-    }else instSchreiben(K,l,sR[i],sGen[i]?gr*1.1:gr,sX[i],gy,sZ[i],sAn,i*12);
+      instSchreiben(K,l,sR[i],sGen[i]?gr*1.1:gr,px,py,pz,sAn,i*12,sSt[i]>=S_STIRBT?0:p);if(K.sch&&schat&&(schat>1||la===0))instSchreiben(K,-1,sR[i],sGen[i]?gr*1.1:gr,px,py,pz,sAn,i*12,sSt[i]>=S_STIRBT?0:p);
+    }else{instSchreiben(K,l,sR[i],sGen[i]?gr*1.1:gr,sX[i],gy,sZ[i],sAn,i*12);if(K.sch&&schat&&(schat>1||la===0))instSchreiben(K,-1,sR[i],sGen[i]?gr*1.1:gr,sX[i],gy,sZ[i],sAn,i*12);}
     if(sGen[i]){const ic=K.im[l].instanceColor.array,q=(K.n[l]-1)*3,tc=GEN_TON[sSide[i]];ic[q]=tc[0];ic[q+1]=tc[1];ic[q+2]=tc[2];K.tint=true;}
-    if(bm===1||(bm===2&&l===1)){   // weicher Kontaktschatten, leicht vom Licht weg versetzt
+    if(bm===1||(bm===2&&la===1)){   // weicher Kontaktschatten, leicht vom Licht weg versetzt
       const q=nb++*16,bs=rt?(U[sUnit[i]].ele?5.2:2.7):1.9;BM[q]=bs;BM[q+1]=0;BM[q+2]=0;BM[q+3]=0;BM[q+4]=0;BM[q+5]=1;BM[q+6]=0;BM[q+7]=0;BM[q+8]=0;BM[q+9]=0;BM[q+10]=bs;BM[q+11]=0;
       BM[q+12]=sX[i]+.35;BM[q+13]=gy+.07;BM[q+14]=sZ[i]-.28;BM[q+15]=1;
     }
   }
   blobMesh.count=nb;blobMesh.instanceMatrix.needsUpdate=true;
-  for(const K of KIT)for(let l=0;l<2;l++){const m=K.im[l],g=m.geometry.attributes;m.count=K.n[l];m.instanceMatrix.needsUpdate=true;if(K.tint||K.tintD){m.instanceColor.needsUpdate=true;if(l===1)K.tintD=false;}
-    g.aAnim.needsUpdate=true;g.aAnimAlt.needsUpdate=true;g.aLoop.needsUpdate=true;g.aTon.needsUpdate=true;}
+  // nur den belegten Teil der Instanzpuffer hochladen (vorher alle Plätze je Bild)
+  const hoch=(m,n,farbe)=>{const g=m.geometry.attributes;m.count=n;m.visible=n>0;if(!n)return;
+    for(const A of [m.instanceMatrix,g.aAnim,g.aAnimAlt,g.aLoop,g.aTon]){A.updateRange.offset=0;A.updateRange.count=n*A.itemSize;A.needsUpdate=true;}
+    if(farbe){m.instanceColor.updateRange.offset=0;m.instanceColor.updateRange.count=-1;m.instanceColor.needsUpdate=true;}};
+  for(const K of KIT){for(let l=0;l<K.im.length;l++)hoch(K.im[l],K.n[l],K.tint||K.tintD);K.tintD=false;if(K.sch)hoch(K.sch,K.ns,false);}
 }
 /* ---- Geschosse (30.10.): ein InstancedMesh je Art (Speer, Stein), Ringpuffer GN; Matrizen werden ohne Zuweisungen in die Instanz-Arrays geschrieben ---- */
 function fuse(parts){   // mehrere Teile mit Einzelfarbe zu einer Geometrie
@@ -5522,9 +5531,9 @@ function neu(){
 /* ---- Grafikstufen ---- */
 const GRAFIK_ORDNUNG=['niedrig','mittel','hoch'];
 const STUFEN={   // pr Pixeldichte-Grenze · schatten Kartengröße (0 = aus) · Gras nah/fern · baum/busch Anteil · staub Wölkchen · figS 0 keine, 1 nahe, 2 alle Figuren werfen Schatten · blob 1 alle, 2 ferne, 0 keine
-  niedrig:{n:'Niedrig',umw:.4,nahR:0,pr:1,schatten:0,grasN:1800,grasF:1200,baum:.4,busch:.4,staub:80,figS:0,blob:1},
-  mittel:{n:'Mittel',umw:.75,nahR:45,pr:1.5,schatten:2048,grasN:5000,grasF:3200,baum:.75,busch:.7,staub:200,figS:1,blob:2},
-  hoch:{n:'Hoch',umw:1,nahR:70,pr:2,schatten:2048,grasN:9000,grasF:6000,baum:1,busch:1,staub:320,figS:2,blob:0},
+  niedrig:{n:'Niedrig',umw:.4,nahR:0,pr:1,schatten:0,grasN:1800,grasF:1200,baum:.4,busch:.4,staub:80,figS:0,blob:1,f0:5,f1:20,fmax:8},
+  mittel:{n:'Mittel',umw:.75,nahR:45,pr:1.5,schatten:2048,grasN:5000,grasF:3200,baum:.75,busch:.7,staub:200,figS:1,blob:2,f0:12,f1:42,fmax:36},
+  hoch:{n:'Hoch',umw:1,nahR:70,pr:2,schatten:2048,grasN:9000,grasF:6000,baum:1,busch:1,staub:320,figS:2,blob:0,f0:20,f1:70,fmax:90},
 };
 let grafikName='mittel',STUFE=STUFEN.mittel,shExt=0;
 function setGrafik(nm){
@@ -5547,7 +5556,7 @@ function setGrafik(nm){
   for(const g of GRAS)g.m.receiveShadow=sh;
   for(const k in UMW){const w=UMW[k];w.m.count=Math.round(w.n*(/^fels/.test(k)?S.umw:1));w.m.castShadow=sh;w.m.receiveShadow=sh;}   // Felsen je Stufe ausgedünnt, Häuser immer
   hindGridBauen();
-  for(const K of KIT){K.im[0].castShadow=sh&&S.figS>=1;K.im[1].castShadow=sh&&S.figS>=2;K.im[0].receiveShadow=K.im[1].receiveShadow=sh;}
+  for(const K of KIT){K.im.forEach((m,l)=>{m.castShadow=!K.v2&&sh&&S.figS>=(l?2:1);m.receiveShadow=sh;});if(K.sch)K.sch.castShadow=sh&&S.figS>=1;}
   pMax=S.staub;pHead=0;
   for(const m of GMATS)m.needsUpdate=true;
   blobMesh.visible=S.blob>0;
@@ -5616,19 +5625,18 @@ function schleife(t){
 }
 
 const GELADEN={};   // Paket-Id -> true (Figurenpakete werden nur für das gewählte Gefecht geladen)
+async function figurLaden(id,i,n,ladeBar){   // Figuren v2: Netze, 3 Texturen, Bewegungen der Kampfart
+  $('ladez').textContent='Truppen ('+(i+1)+'/'+n+')';const P=AS+'figuren/f2_'+id;
+  const [pk,tex]=await Promise.all([fetch(P+'.json').then(r=>{if(!r.ok)throw new Error('Figur fehlt: '+id);return r.json();}),F2.texturen(P,(renderer.capabilities.maxTextureSize>=8192&&!/iPhone|Android/.test(navigator.userAgent))?1:.5)]);
+  TEXS.push(tex.a,tex.n,tex.r);ladeBar((i+.6)/n);
+  if(!BEW[pk.clips]){const r=await fetch(AS+'figuren/b2_'+pk.clips+'.json');if(!r.ok)throw new Error('Bewegung fehlt: '+pk.clips);const d=await r.json(),A=F2.bewegung(d,b64);
+    const t=new THREE.DataTexture(A.f,A.w,A.h,THREE.RGBAFormat,THREE.FloatType);t.minFilter=t.magFilter=THREE.NearestFilter;t.generateMipmaps=false;t.flipY=false;t.needsUpdate=true;TEXS.push(t);
+    BEW[pk.clips]={clips:d.clips,tex:{value:t},gr:{value:new THREE.Vector2(A.w,A.h)}};}
+  await new Promise(r=>setTimeout(r,8));
+  pk.bew=BEW[pk.clips];pk.clips=pk.bew.clips.map(c=>Object.assign({},c));pk.tex=tex;kitBauen(KIT.length,pk,id);GELADEN[id]=true;ladeBar((i+1)/n);
+}
 async function paketLaden(id,i,n,ladeBar){
-  $('ladez').textContent=id+' ('+(i+1)+'/'+n+')';
-  const r=await fetch(AS+'figuren/k_'+id+'.json');
-  if(!r.ok)throw new Error('Paket fehlt: k_'+id+'.json');
-  const tot=+r.headers.get('content-length')||0;let got=0;
-  const rd=r.body.getReader(),parts=[];
-  for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;
-    ladeBar((i+(tot?Math.min(1,got/tot):.5)*.85)/n);}
-  const all=new Uint8Array(got);let o=0;for(const p of parts){all.set(p,o);o+=p.length;}
-  const pk=JSON.parse(new TextDecoder().decode(all));
-  $('ladez').textContent=id+' wird aufgestellt …';
-  await new Promise(r=>setTimeout(r,16));   // nicht auf Bilder warten: bei verdecktem Fenster bliebe das Laden sonst stehen
-  kitBauen(KIT.length,pk,id);GELADEN[id]=true;ladeBar((i+1)/n);
+  return figurLaden(id,i,n,ladeBar);
 }
 async function paketeFuer(R,ladeBar){
   const need=[...new Set(R.map(r=>r.paket).concat(R.some(r=>r.werte.reit&&!r.werte.ele)?['P_pferd']:[]).concat(R.some(r=>r.werte.ele)?['E_elefant']:[]))].filter(id=>!GELADEN[id]);
@@ -13306,6 +13314,7 @@ const RUL_TRAITS={
 // v241 (05.11.): Hannibal: fremde KI-Reiche (Epirus, Makedonien …) greifen Roms Provinzen in Italien vor Akt IV nicht an (hnNoIt an denselben vier Stellen wie hnNoLand: Landung, Angriff, Nachbarangriff, Feldzug). Rom und Karthago bleiben unberührt (Prüfbericht: Epirus nahm Tarent in Runde 8, Hirpinien wechselte 6-mal).
 // v242 (05.11.): Geschichten: Herrscher, Erben und Verbannte altern im Takt der Spieljahre (AGE_TURN mit Szenario-ypt; +2 Jahre alle round(2/ypt) Runden, Geiseln nach AGE_RATE). Endlosspiel unverändert.
 // v243 (05.11.): Hannibal Akt IV (Prüfung im Spielerlauf, hn_akt4_t.js): Scipio bleibt nach der Heimkehr in Byzacena stehen (hold, bis Zama entschieden ist; vorher nahm er das leere Karthago während der Heimfahrt oder zog nach Gaetulien davon); neues Ende B „Hauptstadt gefallen“ (Grund „kapital", wenn Karthago in Akt IV fällt) statt des falschen Zama-Textes; nach „Heimkehren“ bietet der Rat keine Verstärkung mehr an (hnVerstWhy: Mago landete im aufgegebenen Italien).
+// v244 (21.12.): Echtzeitschlacht: alle 40 Soldaten, Pferd und Elefant neu gebaut (Gesichter, Faltenwurf, Kettengeflecht, bemalte Schilde, echte Texturen mit Normalen/Metall/Verdeckung; 3 Detailstufen, eigene Schattennetze, Ruhehaltungen aufrecht). Pferde mit 8 Fellfarben. Pakete 100 MB -> 37 MB. Instanzpuffer laden nur belegte Plaetze hoch. Quelle dev/pc/figur2.
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
@@ -25585,7 +25594,7 @@ try{const _ws=warStandHtml;warStandHtml=function(f){const h=_ws(f);let w=0;try{w
 try{const _dh=dipHouseHtml;dipHouseHtml=function(g){const h=_dh(g);if(!h)return h;let k=null;try{const G=S.fac[g].dyn;if(G&&G.pu&&G.pu.lord===S.player)k='fam_personalunion';else if((S.fac[S.player].exl||[]).length)k='fam_exil';}catch(e){}return k?sysImg(k,'small')+h:h;};}catch(e){}
 
 // ---------- Reisemodus: Oberfläche (Vorladen, Status, Löschen) ----------
-const OFF_MAN=[["img/pk_lk.json", 1745286], ["img/pk_lb.json", 562347], ["img/pk_vk.json", 1584136], ["img/pk_vk2.json", 1202181], ["img/pk_tk.json", 1681141], ["img/pk_p2.json", 1708769], ["img/pk_glaube.json", 1294998], ["img/pk_neu.json", 1270851], ["img/pk_vg.json", 2031529], ["audio/m_as.json", 6263554], ["audio/m_eu.json", 6263556], ["audio/m_or.json", 4473974], ["audio/m_sl.json", 2684398], ["audio/x_akbar.json", 1317920], ["audio/x_amerika.json", 3673928], ["audio/x_asien.json", 4123380], ["audio/x_asien2.json", 3464533], ["audio/x_asien3.json", 5105061], ["audio/x_augustus.json", 1253269], ["audio/x_caesar.json", 2310198], ["audio/x_chronik.json", 3847252], ["audio/x_cuauhtemoc.json", 915165], ["audio/x_de.json", 4895500], ["audio/x_endlos.json", 502561], ["audio/x_hannibal.json", 2142062], ["audio/x_harun.json", 1393440], ["audio/x_hundert.json", 862984], ["audio/x_kaleb.json", 1357440], ["audio/x_karl.json", 2088894], ["audio/x_kastilien.json", 1614916], ["audio/x_kleopatra.json", 1555076], ["audio/x_mansa.json", 1487040], ["audio/x_mongolen.json", 1430907], ["audio/x_napoleon.json", 1651585], ["audio/x_ostindien.json", 1398596], ["audio/x_pachacutec.json", 1477645], ["audio/x_portugal.json", 1284507], ["audio/x_rat.json", 8122496], ["audio/x_saladin.json", 1605778], ["audio/x_stE0a.json", 4424220], ["audio/x_stE0b.json", 4760816], ["audio/x_stE1.json", 639822], ["audio/x_stE2.json", 1809812], ["audio/x_stE3.json", 1161223], ["audio/x_stE4.json", 774342], ["audio/x_suleiman.json", 1466907], ["audio/x_usa.json", 1336622], ["audio/x_venedig.json", 1399858], ["audio/x_wikinger.json", 1865422], ["audio/x_wikinger_kino.json", 2547418], ["audio/x_wikinger_kino2.json", 1514675], ["audio/x_vgas.json", 9314245], ["audio/x_vgam.json", 1992906], ["audio/x_vgeu.json", 1131076], ["img/bcul.json", 568371], ["img/bcul2_a.json", 866200], ["img/bcul2_b.json", 1189144], ["img/bcul2_c.json", 484522], ["img/in_a.json", 3001180], ["img/in_am.json", 664943], ["img/in_as.json", 797116], ["img/in_as2.json", 1193352], ["img/in_as3.json", 1793706], ["img/in_m.json", 2029956], ["img/in_n1.json", 2685580], ["img/in_n2.json", 1378140], ["img/pb_bau.json", 1922070], ["img/pb_ev_a.json", 3264197], ["img/pb_ev_m.json", 3640168], ["img/pb_ev_n.json", 4308803], ["img/pb_ev_x.json", 1437473], ["img/pb_kampf.json", 2138504], ["img/pb_misc.json", 1997801], ["img/pb_sc.json", 3552180], ["img/pb_spr.json", 800537], ["img/pb_ui.json", 1386613], ["img/pk_amerika.json", 1060843], ["img/pk_asien.json", 1373986], ["img/pk_hof.json", 138492], ["img/pk_kt.json", 537346], ["img/pk_regional.json", 1638652], ["img/pk_reich.json", 3841337], ["img/pk_schlacht.json", 3767063], ["img/pk_sys.json", 4989342], ["img/veg_bb.json", 534779], ["img/ep_0.webp", 62842], ["img/g_sheet.webp", 115656], ["img/load_1.webp", 78320], ["img/load_2.webp", 45294], ["img/start_1.webp", 116824], ["img/start_2.webp", 94190], ["img/start_3.webp", 90036], ["img/start_4.webp", 73070], ["img/start_5.webp", 101418], ["img/u_sheet.webp", 483198], ["models/army0.json", 262003], ["models/army0h.json", 738460], ["models/army1.json", 270116], ["models/army1h.json", 725120], ["models/army2.json", 238599], ["models/army2h.json", 697845], ["models/army3.json", 227731], ["models/army3h.json", 652196], ["models/army4.json", 213732], ["models/army4h.json", 647068], ["models/c_kit.json", 3552108], ["models/c_en.json", 1284895], ["models/f_a1.json", 3301891], ["models/f_a2.json", 3296088], ["models/f_am.json", 806821], ["models/f_as.json", 1425603], ["models/f_eu.json", 1029379], ["models/f_or.json", 372814], ["models/kit0.json", 603623], ["models/kit1.json", 523697], ["models/kit2.json", 533728], ["models/kit3.json", 634436], ["models/kit4.json", 585870], ["models/lmk_a.json", 2409265], ["models/lmk_b.json", 1580101], ["models/obj_b.json", 2436228], ["models/s_all.json", 3621708], ["models/st_a.json", 2737072], ["models/st_b.json", 2861936], ["models/w_all.json", 2755697], ["saves/e0.json", 401004], ["saves/e1.json", 448182], ["saves/e2.json", 507481], ["saves/e3.json", 568849], ["saves/e4.json", 604576], ["saves/index.json", 548], ["saves/w1.json", 1311998], ["saves/w2.json", 1537696], ["saves/w3.json", 1884025], ["saves/w4.json", 2171493], ["saves/worlds.json", 14846], ["snd/g_asia.json", 1885465], ["snd/g_base.json", 3041301], ["snd/g_folk.json", 3532559], ["snd/g_world.json", 987616], ["proto/einheiten_kampagne.json", 101240], ["proto/figuren/k_A1_eques.json", 2831935], ["proto/figuren/k_A1_hastatus.json", 2567582], ["proto/figuren/k_A1_legion.json", 2547746], ["proto/figuren/k_A1_triarius.json", 2571001], ["proto/figuren/k_A1_veles.json", 2541309], ["proto/figuren/k_A2_libysch.json", 2528773], ["proto/figuren/k_A2_numidisch.json", 2897875], ["proto/figuren/k_A3_iberisch.json", 2540489], ["proto/figuren/k_A4_balearisch.json", 2528213], ["proto/figuren/k_A6_adlig.json", 2541014], ["proto/figuren/k_A6_falx.json", 2525903], ["proto/figuren/k_A6_keltisch.json", 2541060], ["proto/figuren/k_A6_plaenkler.json", 2534667], ["proto/figuren/k_A7_hellenistisch.json", 2547250], ["proto/figuren/k_A7_hoplit.json", 2565461], ["proto/figuren/k_A7_phalangit.json", 2789874], ["proto/figuren/k_A7_toxotes.json", 2540508], ["proto/figuren/k_A8_aksum.json", 2540291], ["proto/figuren/k_A8_nubisch.json", 2540552], ["proto/figuren/k_E_elefant.json", 652813], ["proto/figuren/k_M1_bogen.json", 2541316], ["proto/figuren/k_M1_heerbann.json", 2533567], ["proto/figuren/k_M1_huskarl.json", 2535038], ["proto/figuren/k_M1_panzerreiter.json", 2815628], ["proto/figuren/k_M2_armbrust.json", 2586098], ["proto/figuren/k_M2_knecht.json", 2534130], ["proto/figuren/k_M2_langbogen.json", 2535632], ["proto/figuren/k_M2_ritter.json", 2794514], ["proto/figuren/k_M2_sergeant.json", 2527210], ["proto/figuren/k_M3_kataphrakt.json", 2817509], ["proto/figuren/k_M3_skutatos.json", 2541149], ["proto/figuren/k_M3_thematen.json", 2542481], ["proto/figuren/k_M3_toxotes.json", 2541515], ["proto/figuren/k_O1_cn_armbrust.json", 2576340], ["proto/figuren/k_O1_cn_dao.json", 2540794], ["proto/figuren/k_O1_cn_reiter.json", 2823328], ["proto/figuren/k_O1_cn_speer.json", 2536889], ["proto/figuren/k_O1_jp_bogen.json", 2542062], ["proto/figuren/k_O1_jp_reiter.json", 2820149], ["proto/figuren/k_O1_jp_speer.json", 2523679], ["proto/figuren/k_O1_jp_tachi.json", 2527586], ["proto/figuren/k_P_pferd.json", 422701], ["proto/figuren/umgebung.json", 401040], ["proto/ton/m_aufmarsch_hellen_a.mp3", 1220832], ["proto/ton/m_aufmarsch_hellen_b.mp3", 1220832], ["proto/ton/m_aufmarsch_karthago_a.mp3", 1220832], ["proto/ton/m_aufmarsch_kelt_a.mp3", 1220832], ["proto/ton/m_aufmarsch_rom_b.mp3", 1220832], ["proto/ton/m_hoehepunkt_1_a.mp3", 1220832], ["proto/ton/m_hoehepunkt_2_a.mp3", 1220832], ["proto/ton/m_kampf_1_a.mp3", 1220832], ["proto/ton/m_kampf_2_a.mp3", 1220832], ["proto/ton/m_kampf_3_a.mp3", 1220832], ["proto/ton/m_kampf_hellen_a.mp3", 1220832], ["proto/ton/m_kampf_hellen_b.mp3", 1220832], ["proto/ton/m_kampf_karthago_a.mp3", 1220832], ["proto/ton/m_kampf_kelt_a.mp3", 1220832], ["proto/ton/m_kampf_kelt_b.mp3", 1220832], ["proto/ton/m_kampf_rom_a.mp3", 1220832], ["proto/ton/m_niederlage_1_a.mp3", 1220832], ["proto/ton/m_niederlage_2_a.mp3", 1220832], ["proto/ton/m_niederlage_2_b.mp3", 1220832], ["proto/ton/m_ruhe_1_a.mp3", 1220832], ["proto/ton/m_ruhe_2_a.mp3", 1220832], ["proto/ton/m_ruhe_2_b.mp3", 1220832], ["proto/ton/m_sieg_1_a.mp3", 1220832], ["proto/ton/m_sieg_2_a.mp3", 1220832], ["proto/ton/s_anfeuern_jubel_1.mp3", 32832], ["proto/ton/s_anfeuern_jubel_2.mp3", 32832], ["proto/ton/s_elefant_panik_1.mp3", 24768], ["proto/ton/s_elefant_panik_2.mp3", 24768], ["proto/ton/s_elefant_schritte_1.mp3", 58176], ["proto/ton/s_elefant_tod_1.mp3", 24768], ["proto/ton/s_elefant_tod_2.mp3", 24768], ["proto/ton/s_elefant_trompete_1.mp3", 24768], ["proto/ton/s_elefant_trompete_2.mp3", 13536], ["proto/ton/s_elefant_trompete_3.mp3", 23040], ["proto/ton/s_elefant_trompete_4.mp3", 10944], ["proto/ton/s_feldherr_ruf_1.mp3", 24768], ["proto/ton/s_feldherr_ruf_2.mp3", 24768], ["proto/ton/s_feldherr_ruf_3.mp3", 24768], ["proto/ton/s_flucht_1.mp3", 32832], ["proto/ton/s_fluss_1.mp3", 74304], ["proto/ton/s_horn_1.mp3", 16416], ["proto/ton/s_horn_2.mp3", 30528], ["proto/ton/s_horn_3.mp3", 23904], ["proto/ton/s_horn_4.mp3", 15840], ["proto/ton/s_hufe_galopp_1.mp3", 74304], ["proto/ton/s_hufe_galopp_2.mp3", 74304], ["proto/ton/s_hufe_trab_1.mp3", 58176], ["proto/ton/s_kampflaerm_fern_1.mp3", 74304], ["proto/ton/s_kampflaerm_fern_2.mp3", 74304], ["proto/ton/s_kampflaerm_nah_1.mp3", 74304], ["proto/ton/s_kampflaerm_nah_2.mp3", 74880], ["proto/ton/s_kampflaerm_nah_3.mp3", 74304], ["proto/ton/s_klirren_1.mp3", 6624], ["proto/ton/s_klirren_2.mp3", 5472], ["proto/ton/s_klirren_3.mp3", 14400], ["proto/ton/s_klirren_4.mp3", 15264], ["proto/ton/s_klirren_5.mp3", 16416], ["proto/ton/s_klirren_6.mp3", 9216], ["proto/ton/s_klirren_7.mp3", 7488], ["proto/ton/s_klirren_8.mp3", 3168], ["proto/ton/s_kriegsgeschrei_1.mp3", 33408], ["proto/ton/s_kriegsgeschrei_2.mp3", 33408], ["proto/ton/s_kriegsgeschrei_3.mp3", 33408], ["proto/ton/s_kriegsgeschrei_4.mp3", 33408], ["proto/ton/s_kueste_1.mp3", 74304], ["proto/ton/s_marsch_1.mp3", 74304], ["proto/ton/s_marsch_2.mp3", 74304], ["proto/ton/s_pfeil_1.mp3", 8640], ["proto/ton/s_pfeil_2.mp3", 8640], ["proto/ton/s_pfeil_3.mp3", 8640], ["proto/ton/s_pfeil_4.mp3", 8352], ["proto/ton/s_pfeil_treffer_1.mp3", 8352], ["proto/ton/s_pfeil_treffer_2.mp3", 6624], ["proto/ton/s_pfeil_treffer_3.mp3", 8352], ["proto/ton/s_pfeil_treffer_4.mp3", 8640], ["proto/ton/s_pferd_tod_1.mp3", 23904], ["proto/ton/s_pferd_tod_2.mp3", 24768], ["proto/ton/s_regen_1.mp3", 74304], ["proto/ton/s_reiter_aufprall_1.mp3", 24768], ["proto/ton/s_reiter_aufprall_2.mp3", 24768], ["proto/ton/s_reiter_aufprall_3.mp3", 24768], ["proto/ton/s_ruestung_1.mp3", 15552], ["proto/ton/s_ruestung_2.mp3", 15840], ["proto/ton/s_ruestung_3.mp3", 16704], ["proto/ton/s_ruestung_4.mp3", 14688], ["proto/ton/s_schild_1.mp3", 16704], ["proto/ton/s_schild_2.mp3", 16416], ["proto/ton/s_schild_3.mp3", 14976], ["proto/ton/s_schild_4.mp3", 14400], ["proto/ton/s_schild_5.mp3", 16416], ["proto/ton/s_schild_6.mp3", 16128], ["proto/ton/s_schildstoss_1.mp3", 16128], ["proto/ton/s_schildstoss_2.mp3", 16704], ["proto/ton/s_schildstoss_3.mp3", 13536], ["proto/ton/s_schildstoss_4.mp3", 16416], ["proto/ton/s_schleuder_1.mp3", 15264], ["proto/ton/s_schleuder_2.mp3", 16128], ["proto/ton/s_schleuder_3.mp3", 16704], ["proto/ton/s_sieg_jubel_1.mp3", 34848], ["proto/ton/s_sieg_jubel_2.mp3", 34848], ["proto/ton/s_speer_2.mp3", 16416], ["proto/ton/s_speer_3.mp3", 11808], ["proto/ton/s_speer_4.mp3", 15552], ["proto/ton/s_sturm_1.mp3", 74880], ["proto/ton/s_sturm_2.mp3", 74304], ["proto/ton/s_sumpf_1.mp3", 74304], ["proto/ton/s_tod_1.mp3", 13248], ["proto/ton/s_tod_2.mp3", 20160], ["proto/ton/s_tod_3.mp3", 8640], ["proto/ton/s_tod_4.mp3", 6624], ["proto/ton/s_tod_5.mp3", 10080], ["proto/ton/s_tod_6.mp3", 15264], ["proto/ton/s_treffer_1.mp3", 15840], ["proto/ton/s_treffer_2.mp3", 16704], ["proto/ton/s_treffer_3.mp3", 16128], ["proto/ton/s_treffer_4.mp3", 16416], ["proto/ton/s_treffer_5.mp3", 14400], ["proto/ton/s_treffer_6.mp3", 15552], ["proto/ton/s_wald_1.mp3", 74304], ["proto/ton/s_wiehern_1.mp3", 16704], ["proto/ton/s_wiehern_2.mp3", 16704], ["proto/ton/s_wiehern_3.mp3", 16704], ["proto/ton/s_wiehern_4.mp3", 16704], ["proto/ton/s_wiese_1.mp3", 74304], ["proto/ton/s_wind_1.mp3", 74304], ["proto/ton/s_wind_2.mp3", 74304], ["proto/ton/s_wueste_1.mp3", 74304], ["proto/ton/s_wurf_1.mp3", 2304], ["proto/ton/s_wurf_2.mp3", 3744], ["proto/ton/s_wurf_3.mp3", 8064]],OFF_VER='v221';
+const OFF_MAN=[["img/pk_lk.json", 1745286], ["img/pk_lb.json", 562347], ["img/pk_vk.json", 1584136], ["img/pk_vk2.json", 1202181], ["img/pk_tk.json", 1681141], ["img/pk_p2.json", 1708769], ["img/pk_glaube.json", 1294998], ["img/pk_neu.json", 1270851], ["img/pk_vg.json", 2031529], ["audio/m_as.json", 6263554], ["audio/m_eu.json", 6263556], ["audio/m_or.json", 4473974], ["audio/m_sl.json", 2684398], ["audio/x_akbar.json", 1317920], ["audio/x_amerika.json", 3673928], ["audio/x_asien.json", 4123380], ["audio/x_asien2.json", 3464533], ["audio/x_asien3.json", 5105061], ["audio/x_augustus.json", 1253269], ["audio/x_caesar.json", 2310198], ["audio/x_chronik.json", 3847252], ["audio/x_cuauhtemoc.json", 915165], ["audio/x_de.json", 4895500], ["audio/x_endlos.json", 502561], ["audio/x_hannibal.json", 2142062], ["audio/x_harun.json", 1393440], ["audio/x_hundert.json", 862984], ["audio/x_kaleb.json", 1357440], ["audio/x_karl.json", 2088894], ["audio/x_kastilien.json", 1614916], ["audio/x_kleopatra.json", 1555076], ["audio/x_mansa.json", 1487040], ["audio/x_mongolen.json", 1430907], ["audio/x_napoleon.json", 1651585], ["audio/x_ostindien.json", 1398596], ["audio/x_pachacutec.json", 1477645], ["audio/x_portugal.json", 1284507], ["audio/x_rat.json", 8122496], ["audio/x_saladin.json", 1605778], ["audio/x_stE0a.json", 4424220], ["audio/x_stE0b.json", 4760816], ["audio/x_stE1.json", 639822], ["audio/x_stE2.json", 1809812], ["audio/x_stE3.json", 1161223], ["audio/x_stE4.json", 774342], ["audio/x_suleiman.json", 1466907], ["audio/x_usa.json", 1336622], ["audio/x_venedig.json", 1399858], ["audio/x_wikinger.json", 1865422], ["audio/x_wikinger_kino.json", 2547418], ["audio/x_wikinger_kino2.json", 1514675], ["audio/x_vgas.json", 9314245], ["audio/x_vgam.json", 1992906], ["audio/x_vgeu.json", 1131076], ["img/bcul.json", 568371], ["img/bcul2_a.json", 866200], ["img/bcul2_b.json", 1189144], ["img/bcul2_c.json", 484522], ["img/in_a.json", 3001180], ["img/in_am.json", 664943], ["img/in_as.json", 797116], ["img/in_as2.json", 1193352], ["img/in_as3.json", 1793706], ["img/in_m.json", 2029956], ["img/in_n1.json", 2685580], ["img/in_n2.json", 1378140], ["img/pb_bau.json", 1922070], ["img/pb_ev_a.json", 3264197], ["img/pb_ev_m.json", 3640168], ["img/pb_ev_n.json", 4308803], ["img/pb_ev_x.json", 1437473], ["img/pb_kampf.json", 2138504], ["img/pb_misc.json", 1997801], ["img/pb_sc.json", 3552180], ["img/pb_spr.json", 800537], ["img/pb_ui.json", 1386613], ["img/pk_amerika.json", 1060843], ["img/pk_asien.json", 1373986], ["img/pk_hof.json", 138492], ["img/pk_kt.json", 537346], ["img/pk_regional.json", 1638652], ["img/pk_reich.json", 3841337], ["img/pk_schlacht.json", 3767063], ["img/pk_sys.json", 4989342], ["img/veg_bb.json", 534779], ["img/ep_0.webp", 62842], ["img/g_sheet.webp", 115656], ["img/load_1.webp", 78320], ["img/load_2.webp", 45294], ["img/start_1.webp", 116824], ["img/start_2.webp", 94190], ["img/start_3.webp", 90036], ["img/start_4.webp", 73070], ["img/start_5.webp", 101418], ["img/u_sheet.webp", 483198], ["models/army0.json", 262003], ["models/army0h.json", 738460], ["models/army1.json", 270116], ["models/army1h.json", 725120], ["models/army2.json", 238599], ["models/army2h.json", 697845], ["models/army3.json", 227731], ["models/army3h.json", 652196], ["models/army4.json", 213732], ["models/army4h.json", 647068], ["models/c_kit.json", 3552108], ["models/c_en.json", 1284895], ["models/f_a1.json", 3301891], ["models/f_a2.json", 3296088], ["models/f_am.json", 806821], ["models/f_as.json", 1425603], ["models/f_eu.json", 1029379], ["models/f_or.json", 372814], ["models/kit0.json", 603623], ["models/kit1.json", 523697], ["models/kit2.json", 533728], ["models/kit3.json", 634436], ["models/kit4.json", 585870], ["models/lmk_a.json", 2409265], ["models/lmk_b.json", 1580101], ["models/obj_b.json", 2436228], ["models/s_all.json", 3621708], ["models/st_a.json", 2737072], ["models/st_b.json", 2861936], ["models/w_all.json", 2755697], ["saves/e0.json", 401004], ["saves/e1.json", 448182], ["saves/e2.json", 507481], ["saves/e3.json", 568849], ["saves/e4.json", 604576], ["saves/index.json", 548], ["saves/w1.json", 1311998], ["saves/w2.json", 1537696], ["saves/w3.json", 1884025], ["saves/w4.json", 2171493], ["saves/worlds.json", 14846], ["snd/g_asia.json", 1885465], ["snd/g_base.json", 3041301], ["snd/g_folk.json", 3532559], ["snd/g_world.json", 987616], ["proto/einheiten_kampagne.json", 101240], ["proto/figuren/b2_armbrust.json", 322792], ["proto/figuren/b2_bogen.json", 315856], ["proto/figuren/b2_elefant.json", 81132], ["proto/figuren/b2_lang.json", 315855], ["proto/figuren/b2_pferd.json", 53115], ["proto/figuren/b2_r_bogen.json", 352521], ["proto/figuren/b2_r_lanze.json", 352521], ["proto/figuren/b2_r_wurf.json", 362973], ["proto/figuren/b2_sarissa.json", 347232], ["proto/figuren/b2_schleuder.json", 315860], ["proto/figuren/b2_schwert.json", 315858], ["proto/figuren/b2_speer.json", 315856], ["proto/figuren/b2_wurf.json", 315855], ["proto/figuren/f2_A1_eques.json", 414246], ["proto/figuren/f2_A1_eques_a.webp", 178790], ["proto/figuren/f2_A1_eques_n.webp", 226814], ["proto/figuren/f2_A1_eques_r.webp", 52306], ["proto/figuren/f2_A1_hastatus.json", 393756], ["proto/figuren/f2_A1_hastatus_a.webp", 123882], ["proto/figuren/f2_A1_hastatus_n.webp", 220862], ["proto/figuren/f2_A1_hastatus_r.webp", 48972], ["proto/figuren/f2_A1_legion.json", 421766], ["proto/figuren/f2_A1_legion_a.webp", 181984], ["proto/figuren/f2_A1_legion_n.webp", 227334], ["proto/figuren/f2_A1_legion_r.webp", 52474], ["proto/figuren/f2_A1_triarius.json", 423674], ["proto/figuren/f2_A1_triarius_a.webp", 175338], ["proto/figuren/f2_A1_triarius_n.webp", 227720], ["proto/figuren/f2_A1_triarius_r.webp", 51998], ["proto/figuren/f2_A1_veles.json", 340780], ["proto/figuren/f2_A1_veles_a.webp", 118270], ["proto/figuren/f2_A1_veles_n.webp", 214450], ["proto/figuren/f2_A1_veles_r.webp", 39016], ["proto/figuren/f2_A2_libysch.json", 450012], ["proto/figuren/f2_A2_libysch_a.webp", 149968], ["proto/figuren/f2_A2_libysch_n.webp", 227524], ["proto/figuren/f2_A2_libysch_r.webp", 52140], ["proto/figuren/f2_A2_numidisch.json", 349611], ["proto/figuren/f2_A2_numidisch_a.webp", 119410], ["proto/figuren/f2_A2_numidisch_n.webp", 218412], ["proto/figuren/f2_A2_numidisch_r.webp", 41400], ["proto/figuren/f2_A3_iberisch.json", 374697], ["proto/figuren/f2_A3_iberisch_a.webp", 128156], ["proto/figuren/f2_A3_iberisch_n.webp", 207528], ["proto/figuren/f2_A3_iberisch_r.webp", 49114], ["proto/figuren/f2_A4_balearisch.json", 329616], ["proto/figuren/f2_A4_balearisch_a.webp", 114924], ["proto/figuren/f2_A4_balearisch_n.webp", 216490], ["proto/figuren/f2_A4_balearisch_r.webp", 44218], ["proto/figuren/f2_A6_adlig.json", 444125], ["proto/figuren/f2_A6_adlig_a.webp", 188274], ["proto/figuren/f2_A6_adlig_n.webp", 232272], ["proto/figuren/f2_A6_adlig_r.webp", 54742], ["proto/figuren/f2_A6_falx.json", 334600], ["proto/figuren/f2_A6_falx_a.webp", 125064], ["proto/figuren/f2_A6_falx_n.webp", 215856], ["proto/figuren/f2_A6_falx_r.webp", 47566], ["proto/figuren/f2_A6_keltisch.json", 363477], ["proto/figuren/f2_A6_keltisch_a.webp", 144156], ["proto/figuren/f2_A6_keltisch_n.webp", 220400], ["proto/figuren/f2_A6_keltisch_r.webp", 46942], ["proto/figuren/f2_A6_plaenkler.json", 346651], ["proto/figuren/f2_A6_plaenkler_a.webp", 137710], ["proto/figuren/f2_A6_plaenkler_n.webp", 215594], ["proto/figuren/f2_A6_plaenkler_r.webp", 44472], ["proto/figuren/f2_A7_hellenistisch.json", 381815], ["proto/figuren/f2_A7_hellenistisch_a.webp", 123412], ["proto/figuren/f2_A7_hellenistisch_n.webp", 205972], ["proto/figuren/f2_A7_hellenistisch_r.webp", 47568], ["proto/figuren/f2_A7_hoplit.json", 451576], ["proto/figuren/f2_A7_hoplit_a.webp", 159408], ["proto/figuren/f2_A7_hoplit_n.webp", 233470], ["proto/figuren/f2_A7_hoplit_r.webp", 53290], ["proto/figuren/f2_A7_phalangit.json", 440997], ["proto/figuren/f2_A7_phalangit_a.webp", 150608], ["proto/figuren/f2_A7_phalangit_n.webp", 221450], ["proto/figuren/f2_A7_phalangit_r.webp", 54178], ["proto/figuren/f2_A7_toxotes.json", 338353], ["proto/figuren/f2_A7_toxotes_a.webp", 115110], ["proto/figuren/f2_A7_toxotes_n.webp", 215926], ["proto/figuren/f2_A7_toxotes_r.webp", 45270], ["proto/figuren/f2_A8_aksum.json", 341920], ["proto/figuren/f2_A8_aksum_a.webp", 103496], ["proto/figuren/f2_A8_aksum_n.webp", 194482], ["proto/figuren/f2_A8_aksum_r.webp", 41432], ["proto/figuren/f2_A8_nubisch.json", 358194], ["proto/figuren/f2_A8_nubisch_a.webp", 91878], ["proto/figuren/f2_A8_nubisch_n.webp", 184734], ["proto/figuren/f2_A8_nubisch_r.webp", 45050], ["proto/figuren/f2_E_elefant.json", 299791], ["proto/figuren/f2_E_elefant_a.webp", 190262], ["proto/figuren/f2_E_elefant_n.webp", 262710], ["proto/figuren/f2_E_elefant_r.webp", 44574], ["proto/figuren/f2_M1_bogen.json", 339303], ["proto/figuren/f2_M1_bogen_a.webp", 114506], ["proto/figuren/f2_M1_bogen_n.webp", 203078], ["proto/figuren/f2_M1_bogen_r.webp", 46914], ["proto/figuren/f2_M1_heerbann.json", 342204], ["proto/figuren/f2_M1_heerbann_a.webp", 112172], ["proto/figuren/f2_M1_heerbann_n.webp", 188112], ["proto/figuren/f2_M1_heerbann_r.webp", 41912], ["proto/figuren/f2_M1_huskarl.json", 380435], ["proto/figuren/f2_M1_huskarl_a.webp", 180694], ["proto/figuren/f2_M1_huskarl_n.webp", 228996], ["proto/figuren/f2_M1_huskarl_r.webp", 49332], ["proto/figuren/f2_M1_panzerreiter.json", 394751], ["proto/figuren/f2_M1_panzerreiter_a.webp", 157376], ["proto/figuren/f2_M1_panzerreiter_n.webp", 242568], ["proto/figuren/f2_M1_panzerreiter_r.webp", 49774], ["proto/figuren/f2_M2_armbrust.json", 332082], ["proto/figuren/f2_M2_armbrust_a.webp", 155142], ["proto/figuren/f2_M2_armbrust_n.webp", 220398], ["proto/figuren/f2_M2_armbrust_r.webp", 51428], ["proto/figuren/f2_M2_knecht.json", 391915], ["proto/figuren/f2_M2_knecht_a.webp", 160210], ["proto/figuren/f2_M2_knecht_n.webp", 232644], ["proto/figuren/f2_M2_knecht_r.webp", 52842], ["proto/figuren/f2_M2_langbogen.json", 341435], ["proto/figuren/f2_M2_langbogen_a.webp", 132212], ["proto/figuren/f2_M2_langbogen_n.webp", 210056], ["proto/figuren/f2_M2_langbogen_r.webp", 49210], ["proto/figuren/f2_M2_ritter.json", 370007], ["proto/figuren/f2_M2_ritter_a.webp", 188296], ["proto/figuren/f2_M2_ritter_n.webp", 237900], ["proto/figuren/f2_M2_ritter_r.webp", 50892], ["proto/figuren/f2_M2_sergeant.json", 335023], ["proto/figuren/f2_M2_sergeant_a.webp", 151458], ["proto/figuren/f2_M2_sergeant_n.webp", 221342], ["proto/figuren/f2_M2_sergeant_r.webp", 46382], ["proto/figuren/f2_M3_kataphrakt.json", 399134], ["proto/figuren/f2_M3_kataphrakt_a.webp", 171768], ["proto/figuren/f2_M3_kataphrakt_n.webp", 259244], ["proto/figuren/f2_M3_kataphrakt_r.webp", 54766], ["proto/figuren/f2_M3_skutatos.json", 449702], ["proto/figuren/f2_M3_skutatos_a.webp", 122232], ["proto/figuren/f2_M3_skutatos_n.webp", 239246], ["proto/figuren/f2_M3_skutatos_r.webp", 50644], ["proto/figuren/f2_M3_thematen.json", 379726], ["proto/figuren/f2_M3_thematen_a.webp", 169650], ["proto/figuren/f2_M3_thematen_n.webp", 259186], ["proto/figuren/f2_M3_thematen_r.webp", 51766], ["proto/figuren/f2_M3_toxotes.json", 334356], ["proto/figuren/f2_M3_toxotes_a.webp", 114500], ["proto/figuren/f2_M3_toxotes_n.webp", 200728], ["proto/figuren/f2_M3_toxotes_r.webp", 48676], ["proto/figuren/f2_O1_cn_armbrust.json", 331990], ["proto/figuren/f2_O1_cn_armbrust_a.webp", 111582], ["proto/figuren/f2_O1_cn_armbrust_n.webp", 218956], ["proto/figuren/f2_O1_cn_armbrust_r.webp", 45582], ["proto/figuren/f2_O1_cn_dao.json", 382444], ["proto/figuren/f2_O1_cn_dao_a.webp", 151780], ["proto/figuren/f2_O1_cn_dao_n.webp", 238538], ["proto/figuren/f2_O1_cn_dao_r.webp", 50182], ["proto/figuren/f2_O1_cn_reiter.json", 395589], ["proto/figuren/f2_O1_cn_reiter_a.webp", 148430], ["proto/figuren/f2_O1_cn_reiter_n.webp", 241062], ["proto/figuren/f2_O1_cn_reiter_r.webp", 50130], ["proto/figuren/f2_O1_cn_speer.json", 380181], ["proto/figuren/f2_O1_cn_speer_a.webp", 149806], ["proto/figuren/f2_O1_cn_speer_n.webp", 231488], ["proto/figuren/f2_O1_cn_speer_r.webp", 48944], ["proto/figuren/f2_O1_jp_bogen.json", 406642], ["proto/figuren/f2_O1_jp_bogen_a.webp", 208964], ["proto/figuren/f2_O1_jp_bogen_n.webp", 297644], ["proto/figuren/f2_O1_jp_bogen_r.webp", 81046], ["proto/figuren/f2_O1_jp_reiter.json", 406645], ["proto/figuren/f2_O1_jp_reiter_a.webp", 208964], ["proto/figuren/f2_O1_jp_reiter_n.webp", 297644], ["proto/figuren/f2_O1_jp_reiter_r.webp", 81046], ["proto/figuren/f2_O1_jp_speer.json", 391831], ["proto/figuren/f2_O1_jp_speer_a.webp", 209766], ["proto/figuren/f2_O1_jp_speer_n.webp", 298336], ["proto/figuren/f2_O1_jp_speer_r.webp", 82226], ["proto/figuren/f2_O1_jp_tachi.json", 398473], ["proto/figuren/f2_O1_jp_tachi_a.webp", 212268], ["proto/figuren/f2_O1_jp_tachi_n.webp", 301850], ["proto/figuren/f2_O1_jp_tachi_r.webp", 83132], ["proto/figuren/f2_P_pferd.json", 243981], ["proto/figuren/f2_P_pferd_a.webp", 100288], ["proto/figuren/f2_P_pferd_n.webp", 162040], ["proto/figuren/f2_P_pferd_r.webp", 38660], ["proto/figuren/umgebung.json", 401040], ["proto/ton/m_aufmarsch_hellen_a.mp3", 1220832], ["proto/ton/m_aufmarsch_hellen_b.mp3", 1220832], ["proto/ton/m_aufmarsch_karthago_a.mp3", 1220832], ["proto/ton/m_aufmarsch_kelt_a.mp3", 1220832], ["proto/ton/m_aufmarsch_rom_b.mp3", 1220832], ["proto/ton/m_hoehepunkt_1_a.mp3", 1220832], ["proto/ton/m_hoehepunkt_2_a.mp3", 1220832], ["proto/ton/m_kampf_1_a.mp3", 1220832], ["proto/ton/m_kampf_2_a.mp3", 1220832], ["proto/ton/m_kampf_3_a.mp3", 1220832], ["proto/ton/m_kampf_hellen_a.mp3", 1220832], ["proto/ton/m_kampf_hellen_b.mp3", 1220832], ["proto/ton/m_kampf_karthago_a.mp3", 1220832], ["proto/ton/m_kampf_kelt_a.mp3", 1220832], ["proto/ton/m_kampf_kelt_b.mp3", 1220832], ["proto/ton/m_kampf_rom_a.mp3", 1220832], ["proto/ton/m_niederlage_1_a.mp3", 1220832], ["proto/ton/m_niederlage_2_a.mp3", 1220832], ["proto/ton/m_niederlage_2_b.mp3", 1220832], ["proto/ton/m_ruhe_1_a.mp3", 1220832], ["proto/ton/m_ruhe_2_a.mp3", 1220832], ["proto/ton/m_ruhe_2_b.mp3", 1220832], ["proto/ton/m_sieg_1_a.mp3", 1220832], ["proto/ton/m_sieg_2_a.mp3", 1220832], ["proto/ton/s_anfeuern_jubel_1.mp3", 32832], ["proto/ton/s_anfeuern_jubel_2.mp3", 32832], ["proto/ton/s_elefant_panik_1.mp3", 24768], ["proto/ton/s_elefant_panik_2.mp3", 24768], ["proto/ton/s_elefant_schritte_1.mp3", 58176], ["proto/ton/s_elefant_tod_1.mp3", 24768], ["proto/ton/s_elefant_tod_2.mp3", 24768], ["proto/ton/s_elefant_trompete_1.mp3", 24768], ["proto/ton/s_elefant_trompete_2.mp3", 13536], ["proto/ton/s_elefant_trompete_3.mp3", 23040], ["proto/ton/s_elefant_trompete_4.mp3", 10944], ["proto/ton/s_feldherr_ruf_1.mp3", 24768], ["proto/ton/s_feldherr_ruf_2.mp3", 24768], ["proto/ton/s_feldherr_ruf_3.mp3", 24768], ["proto/ton/s_flucht_1.mp3", 32832], ["proto/ton/s_fluss_1.mp3", 74304], ["proto/ton/s_horn_1.mp3", 16416], ["proto/ton/s_horn_2.mp3", 30528], ["proto/ton/s_horn_3.mp3", 23904], ["proto/ton/s_horn_4.mp3", 15840], ["proto/ton/s_hufe_galopp_1.mp3", 74304], ["proto/ton/s_hufe_galopp_2.mp3", 74304], ["proto/ton/s_hufe_trab_1.mp3", 58176], ["proto/ton/s_kampflaerm_fern_1.mp3", 74304], ["proto/ton/s_kampflaerm_fern_2.mp3", 74304], ["proto/ton/s_kampflaerm_nah_1.mp3", 74304], ["proto/ton/s_kampflaerm_nah_2.mp3", 74880], ["proto/ton/s_kampflaerm_nah_3.mp3", 74304], ["proto/ton/s_klirren_1.mp3", 6624], ["proto/ton/s_klirren_2.mp3", 5472], ["proto/ton/s_klirren_3.mp3", 14400], ["proto/ton/s_klirren_4.mp3", 15264], ["proto/ton/s_klirren_5.mp3", 16416], ["proto/ton/s_klirren_6.mp3", 9216], ["proto/ton/s_klirren_7.mp3", 7488], ["proto/ton/s_klirren_8.mp3", 3168], ["proto/ton/s_kriegsgeschrei_1.mp3", 33408], ["proto/ton/s_kriegsgeschrei_2.mp3", 33408], ["proto/ton/s_kriegsgeschrei_3.mp3", 33408], ["proto/ton/s_kriegsgeschrei_4.mp3", 33408], ["proto/ton/s_kueste_1.mp3", 74304], ["proto/ton/s_marsch_1.mp3", 74304], ["proto/ton/s_marsch_2.mp3", 74304], ["proto/ton/s_pfeil_1.mp3", 8640], ["proto/ton/s_pfeil_2.mp3", 8640], ["proto/ton/s_pfeil_3.mp3", 8640], ["proto/ton/s_pfeil_4.mp3", 8352], ["proto/ton/s_pfeil_treffer_1.mp3", 8352], ["proto/ton/s_pfeil_treffer_2.mp3", 6624], ["proto/ton/s_pfeil_treffer_3.mp3", 8352], ["proto/ton/s_pfeil_treffer_4.mp3", 8640], ["proto/ton/s_pferd_tod_1.mp3", 23904], ["proto/ton/s_pferd_tod_2.mp3", 24768], ["proto/ton/s_regen_1.mp3", 74304], ["proto/ton/s_reiter_aufprall_1.mp3", 24768], ["proto/ton/s_reiter_aufprall_2.mp3", 24768], ["proto/ton/s_reiter_aufprall_3.mp3", 24768], ["proto/ton/s_ruestung_1.mp3", 15552], ["proto/ton/s_ruestung_2.mp3", 15840], ["proto/ton/s_ruestung_3.mp3", 16704], ["proto/ton/s_ruestung_4.mp3", 14688], ["proto/ton/s_schild_1.mp3", 16704], ["proto/ton/s_schild_2.mp3", 16416], ["proto/ton/s_schild_3.mp3", 14976], ["proto/ton/s_schild_4.mp3", 14400], ["proto/ton/s_schild_5.mp3", 16416], ["proto/ton/s_schild_6.mp3", 16128], ["proto/ton/s_schildstoss_1.mp3", 16128], ["proto/ton/s_schildstoss_2.mp3", 16704], ["proto/ton/s_schildstoss_3.mp3", 13536], ["proto/ton/s_schildstoss_4.mp3", 16416], ["proto/ton/s_schleuder_1.mp3", 15264], ["proto/ton/s_schleuder_2.mp3", 16128], ["proto/ton/s_schleuder_3.mp3", 16704], ["proto/ton/s_sieg_jubel_1.mp3", 34848], ["proto/ton/s_sieg_jubel_2.mp3", 34848], ["proto/ton/s_speer_2.mp3", 16416], ["proto/ton/s_speer_3.mp3", 11808], ["proto/ton/s_speer_4.mp3", 15552], ["proto/ton/s_sturm_1.mp3", 74880], ["proto/ton/s_sturm_2.mp3", 74304], ["proto/ton/s_sumpf_1.mp3", 74304], ["proto/ton/s_tod_1.mp3", 13248], ["proto/ton/s_tod_2.mp3", 20160], ["proto/ton/s_tod_3.mp3", 8640], ["proto/ton/s_tod_4.mp3", 6624], ["proto/ton/s_tod_5.mp3", 10080], ["proto/ton/s_tod_6.mp3", 15264], ["proto/ton/s_treffer_1.mp3", 15840], ["proto/ton/s_treffer_2.mp3", 16704], ["proto/ton/s_treffer_3.mp3", 16128], ["proto/ton/s_treffer_4.mp3", 16416], ["proto/ton/s_treffer_5.mp3", 14400], ["proto/ton/s_treffer_6.mp3", 15552], ["proto/ton/s_wald_1.mp3", 74304], ["proto/ton/s_wiehern_1.mp3", 16704], ["proto/ton/s_wiehern_2.mp3", 16704], ["proto/ton/s_wiehern_3.mp3", 16704], ["proto/ton/s_wiehern_4.mp3", 16704], ["proto/ton/s_wiese_1.mp3", 74304], ["proto/ton/s_wind_1.mp3", 74304], ["proto/ton/s_wind_2.mp3", 74304], ["proto/ton/s_wueste_1.mp3", 74304], ["proto/ton/s_wurf_1.mp3", 2304], ["proto/ton/s_wurf_2.mp3", 3744], ["proto/ton/s_wurf_3.mp3", 8064]],OFF_VER='v222';
 const OFFUI={run:false,stop:false};
 function offSize(set){return OFF_MAN.filter(([p])=>set==='alles'||!/^(audio|proto\/ton)\//.test(p)).reduce((a,[,s])=>a+s,0);}
 function offMB(b){return(b/1048576).toFixed(b<1048576*10?1:0).replace('.',',')+' MB';}

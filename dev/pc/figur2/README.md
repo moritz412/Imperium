@@ -1,0 +1,18 @@
+# Figuren v2 (Dez. 2026) – Figurenproduktion ohne PC
+
+Läuft komplett per Python in der Cloud (oder am PC): `pip install bpy trimesh embreex numba xatlas scikit-image opencv-python-headless scipy`,
+dazu MPFB 2 (https://github.com/makehumancommunity/mpfb2, `src/mpfb` als Erweiterung nach `<blender-extensions>/user_default/mpfb`, Grundnetz CC0).
+
+| Schritt | Aufruf | Ergebnis |
+|---|---|---|
+| Körper mit Griffhänden | `python3 koerper.py <ordner>` | `koerper_eu|af|as.npz` |
+| Soldaten (40 Kits) | `python3 bau.py <ordner> <ausgabe> alle` oder Kit-Namen | `f2_<kit>.json` + `_a` Farbe, `_n` Normale+Maske, `_r` AO/Rauheit/Metall (.webp) |
+| Pferd, Elefant | `python3 tiere.py <alte k_-Pakete> <ausgabe>` | `f2_P_pferd`, `f2_E_elefant`, `b2_pferd`, `b2_elefant` |
+| Bewegungen | `python3 bewegung.py <alte k_-Pakete> <koerper_eu.npz> <ausgabe>` | `b2_<kampfart>.json` (gemeinsam für alle Figuren der Kampfart) |
+
+Ausgabe nach `dev/proto/figuren/`, dann `node dev/tools/off_schlacht.js`. Die alten `k_*.json` (Quelle der CMU-Bewegungen) stehen nur noch im
+Git-Verlauf: `git show 46a01a3:dev/proto/figuren/k_A1_hastatus.json`.
+- `kits.py` beschreibt jede Figur in wenigen Zeilen (Kleidung, Panzer, Helm, Schildmuster, Waffe). Neue Einheit = neuer Eintrag.
+- `teile.py` Ausrüstung, `malen.py` Materialien (Stoff, Leder, Bronze, Eisen, Kettengeflecht, Haut …), `backen2.py` Atlas und Texturen, `netz.py` Werkzeuge.
+- Drei Stufen: nah 6.500–9.900 Dreiecke, mittel 1.700, fern 480; Schatten immer aus der Fernstufe. Grenzen je Grafikstufe: `f0/f1/fmax` in `STUFEN`.
+- Tönung in Volksfarbe über Maske (1 Stoff, 2 Schild bzw. Fell beim Pferd). Material `F2.material` im Schlachtkern (`dev/proto/schlacht_spiel.html`), Kopie `dev/proto/figur2.js` für die Ansichtsseite `dev/proto/figuren_ansicht.html`.

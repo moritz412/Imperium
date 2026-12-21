@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><title>Waffensaal</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#241d15;color:#f0e6cf;font:16px/1.35 Georgia,serif;touch-action:none;-webkit-user-select:none;user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#liste{position:fixed;left:max(10px,env(safe-area-inset-left));top:max(10px,env(safe-area-inset-top));bottom:max(10px,env(safe-area-inset-bottom));width:212px;overflow:auto;touch-action:pan-y;padding:4px 6px 4px 0;-webkit-overflow-scrolling:touch}
+#liste h2{font-size:14px;font-weight:normal;color:#d9b36a;margin:14px 0 5px 4px}
+button{font:inherit;display:block;width:100%;text-align:left;color:#f0e6cf;background:rgba(48,36,24,.88);border:1px solid #6b5333;border-radius:7px;padding:9px 11px;margin:0 0 5px;min-height:44px}
+button.an{background:#7c2b1d;border-color:#d9b36a}
+#bew{position:fixed;right:max(10px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));width:150px}
+#name{position:fixed;left:240px;right:175px;bottom:max(18px,env(safe-area-inset-bottom));text-align:center;font-size:26px;text-shadow:0 2px 6px #000;pointer-events:none}
+#name small{display:block;font-size:14px;color:#d8caa8}
+</style></head><body><canvas id="cv"></canvas><div id="liste"></div><div id="bew"></div><div id="name"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script src="figur2.js"></script>
+<script>
+'use strict';
+const G=[['Rom',[['A1_hastatus','Hastatus'],['A1_triarius','Triarier'],['A1_legion','Legionär'],['A1_veles','Veles'],['A1_eques','Eques',1]]],
+['Karthago und Verbündete',[['A2_libysch','Libyscher Speerträger'],['A3_iberisch','Iberischer Scutarius'],['A4_balearisch','Balearischer Schleuderer'],['A2_numidisch','Numidischer Reiter',1],['E_elefant','Kriegselefant',2]]],
+['Kelten und Daker',[['A6_keltisch','Keltischer Krieger'],['A6_adlig','Keltischer Adliger'],['A6_plaenkler','Keltischer Plänkler'],['A6_falx','Falxkrieger']]],
+['Hellenen',[['A7_hoplit','Hoplit'],['A7_phalangit','Phalangit'],['A7_hellenistisch','Thureophoros'],['A7_toxotes','Bogenschütze']]],
+['Nil und Aksum',[['A8_nubisch','Nubischer Bogenschütze'],['A8_aksum','Aksumitischer Speerträger']]],
+['Frühmittelalter',[['M1_heerbann','Heerbann'],['M1_huskarl','Huskarl'],['M1_bogen','Bogenschütze'],['M1_panzerreiter','Panzerreiter',1]]],
+['Byzanz',[['M3_skutatos','Skutatos'],['M3_thematen','Themensoldat'],['M3_toxotes','Toxotes'],['M3_kataphrakt','Kataphrakt',1]]],
+['Hochmittelalter',[['M2_ritter','Ritter',1],['M2_knecht','Schwertknecht'],['M2_sergeant','Sergeant'],['M2_armbrust','Armbrustschütze'],['M2_langbogen','Langbogenschütze']]],
+['China',[['O1_cn_speer','Speerträger'],['O1_cn_dao','Dao-Kämpfer'],['O1_cn_armbrust','Armbrustschütze'],['O1_cn_reiter','Panzerreiter',1]]],
+['Japan',[['O1_jp_tachi','Samurai mit Tachi'],['O1_jp_speer','Speerkämpfer'],['O1_jp_bogen','Bogenschütze'],['O1_jp_reiter','Berittener Bogenschütze',1]]]];
+const FUSS=[['stehen','Ruhe'],['stehen_bereit','Bereit'],['gehen','Marsch'],['laufen','Sturm'],['schlag_a_b','Angriff'],['jubeln','Jubel']],REIT=[['stehen','Ruhe'],['schritt','Schritt'],['trab','Trab'],['galopp','Galopp']],ELE=[['stehen','Ruhe'],['gehen','Marsch'],['ansturm','Ansturm'],['trompeten','Trompeten']];
+const b64=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer;},$=i=>document.getElementById(i);
+const R=new THREE.WebGLRenderer({canvas:$('cv'),antialias:true});R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+const S=new THREE.Scene();S.background=new THREE.Color(0x4a4438);S.fog=new THREE.Fog(0x4a4438,9,24);S.add(new THREE.HemisphereLight(0xa9c4f2,0x6a5f3a,.75));const L=new THREE.DirectionalLight(0xffe7c4,2.2);L.position.set(3,5,4);L.castShadow=true;L.shadow.mapSize.set(2048,2048);Object.assign(L.shadow.camera,{left:-4,right:4,top:4,bottom:-4,far:20});L.shadow.bias=-.0006;S.add(L);
+const bo=new THREE.Mesh(new THREE.CircleGeometry(30,48),new THREE.MeshLambertMaterial({color:0x1c170f}));bo.rotation.x=-Math.PI/2;bo.receiveShadow=true;S.add(bo);
+const C=new THREE.PerspectiveCamera(30,1,.05,60);let az=.5,el=.12,dist=5.2,hz=1,dreh=true,lauf=0,teile=[];
+const zeit={value:0},lin=(r,g,b)=>new THREE.Vector3(...[r,g,b].map(v=>Math.pow(v/255,2.2))),PAL={value:[lin(140,38,30),lin(126,74,42)]},cache={},bew={};
+async function lade(id){if(cache[id])return cache[id];const pk=await(await fetch('figuren/f2_'+id+'.json')).json();if(!bew[pk.clips]){const d=await(await fetch('figuren/b2_'+pk.clips+'.json')).json(),A=F2.bewegung(d,b64),t=new THREE.DataTexture(A.f,A.w,A.h,THREE.RGBAFormat,THREE.FloatType);t.minFilter=t.magFilter=THREE.NearestFilter;t.needsUpdate=true;bew[pk.clips]={d,t:{value:t},gr:{value:new THREE.Vector2(A.w,A.h)}};}
+  const tex=await F2.texturen('figuren/f2_'+id),B=bew[pk.clips];return cache[id]={pk,B,tex};}
+function stelle(F,clip,y,z){const g=F2.geometrie(F.pk.stufen[0],b64),c=F.B.d.clips.find(k=>k.n===clip)||F.B.d.clips.find(k=>k.n==='stehen')||F.B.d.clips[0],m=new THREE.InstancedMesh(g,F2.material({tex:F.tex,anim:F.B.t,gr:F.B.gr,zeit,pal:PAL,palN:2}),1);
+  const A=new Float32Array([c.row,c.len,0,1]);g.setAttribute('aAnim',new THREE.InstancedBufferAttribute(A,4));g.setAttribute('aAnimAlt',new THREE.InstancedBufferAttribute(A,4));g.setAttribute('aLoop',new THREE.InstancedBufferAttribute(new Float32Array([1,1,-9]),3));g.setAttribute('aTon',new THREE.InstancedBufferAttribute(new Float32Array([0,F.pk.clips==='pferd'?1:0,1,1]),4));
+  m.setMatrixAt(0,new THREE.Matrix4().makeTranslation(0,y,z));m.frustumCulled=false;m.castShadow=m.receiveShadow=true;m.customDepthMaterial=m.material.userData.depth;S.add(m);teile.push(m);}
+let jetzt=null;
+async function zeige(e,clip){const n=++lauf,[id,name,art]=e;document.querySelectorAll('#liste button').forEach(b=>b.classList.toggle('an',b.dataset.i===id));$('name').textContent=name+' …';
+  const F=await lade(id),P=art===1?await lade('P_pferd'):null,M=art===2?await lade('A2_numidisch'):null;if(n!==lauf)return;
+  const L_=art===2?ELE:art?REIT:FUSS;clip=L_.some(x=>x[0]===clip)?clip:'stehen';jetzt=[e,clip];
+  for(const m of teile){S.remove(m);m.geometry.dispose();m.material.dispose();}teile=[];
+  if(art===1){stelle(P,clip,0,0);stelle(F,'reiten',.62,-.05);}else if(art===2){stelle(F,clip,0,0);stelle(M,'reiten',1.98,1.05);}else stelle(F,clip,0,0);
+  hz=art===2?1.7:art?1.25:1;dist=art===2?13:art?8.2:5.2;$('name').innerHTML=name+'<small>'+(F.pk.stufen[0].tris+(P?P.pk.stufen[0].tris:0)).toLocaleString('de')+' Dreiecke in der Nahstufe</small>';
+  $('bew').innerHTML='';for(const [c,t] of L_){const b=document.createElement('button');b.textContent=t;b.className=c===clip?'an':'';b.onclick=()=>zeige(e,c);$('bew').append(b);}}
+for(const [t,L_] of G){const h=document.createElement('h2');h.textContent=t;$('liste').append(h);for(const e of L_){const b=document.createElement('button');b.textContent=e[1];b.dataset.i=e[0];b.onclick=()=>zeige(e,jetzt&&jetzt[1]);$('liste').append(b);}}
+const zg=new Map();$('cv').addEventListener('pointerdown',e=>{zg.set(e.pointerId,[e.clientX,e.clientY]);dreh=false;});addEventListener('pointerup',e=>zg.delete(e.pointerId));addEventListener('pointercancel',e=>zg.delete(e.pointerId));
+$('cv').addEventListener('pointermove',e=>{const a=zg.get(e.pointerId);if(!a)return;const w=()=>{const v=[...zg.values()];return Math.hypot(v[0][0]-v[1][0],v[0][1]-v[1][1]);},d0=zg.size===2?w():0;const dx=e.clientX-a[0],dy=e.clientY-a[1];zg.set(e.pointerId,[e.clientX,e.clientY]);if(zg.size===2)dist*=d0/Math.max(20,w());else{az-=dx*.008;el=Math.max(-.02,Math.min(1.2,el+dy*.006));}dist=Math.max(1.2,Math.min(18,dist));});
+$('cv').addEventListener('wheel',e=>{dist=Math.max(1.2,Math.min(18,dist*(1+e.deltaY*.001)));},{passive:true});
+let t0=0;function bild(t){const dt=Math.min(.05,(t-t0)/1000);t0=t;zeit.value+=dt;if(dreh)az+=dt*.35;const w=innerWidth,h=innerHeight,q=R.getSize(new THREE.Vector2());if(q.x!==w||q.y!==h){R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();}
+  const y=hz+(dist<3?(3-dist)*.35:0);C.position.set(Math.sin(az)*Math.cos(el)*dist,y+Math.sin(el)*dist,Math.cos(az)*Math.cos(el)*dist);C.lookAt(0,y,0);R.render(S,C);requestAnimationFrame(bild);}
+requestAnimationFrame(bild);zeige(G[0][1][0]);
+</script></body></html>
