@@ -83,3 +83,27 @@ Keine neue Beleuchtungsbibliothek: nur three.js r128 selbst. Kommt nach v2 (Bewe
 
 **Geprüft (Headless-Chromium, Software-Rendering):** keine Konsolenfehler; Bilder Waldrand nah und Übersicht auf Hoch/Mittel/Niedrig angesehen; automatischer Schlachtdurchlauf (Hoch, Tempo 4) erreicht die Endtafel. Bildraten: nicht getestet (Software-Rendering sagt nichts aus). **iPad: nicht getestet.**
 **Grenzen:** Umschalten ohne Überblendung (nur Hysterese + 0,5-s-Takt; Formen sind ähnlich groß, sichtbar bleibt ein leichtes Aufpoppen); Abstand ist 3D zur Kamera, bei hoher Übersichtskamera gibt es daher keine Nahbäume; Nahbäume im Schatten wirken sehr dunkel (Zypressen fast schwarz); Wald hat weiter keine Kollision; Nah-Obergrenze kann in sehr dichtem Wald zufällig einzelne Bäume in der Fernform lassen.
+
+## Landschaft II (21.12.2026): Blattkarten, Bodentexturen, Licht
+Nur Darstellung; Höhenfeld, `WF`, Fluss/Furten, Hindernisse, Waldflächen und Sichtregeln unverändert. Alles zur Laufzeit auf Canvas erzeugt, keine neuen Dateien.
+
+**Gebaut**
+- **Laub-/Gras-Atlas 1024²** (eigene Verkleinerungsstufen, Deckung bleibt in der Ferne erhalten): Eiche, Pinie, Zypresse, Olive, Busch, Grasbüschel, Trockenhalme, Blumen, Rinde, 5 Fernbilder.
+- **Bäume/Büsche:** Blattkarten mit Kugelnormalen, dunklem Inneren, Durchleuchten gegen die Sonne, Wind und Blattflattern, eigene Schattentiefe mit Alpha-Test. Nah: Laub 858–966, Pinie 640, Zypresse 280, Olive 420–558, Busch 86 Dreiecke. Laub liegt damit leicht über dem Ziel von ~900. Fern: 8 Dreiecke (Zypresse 6), beim Laden aus der Nahform gerendert.
+- **Boden:** 4 Detailtexturen (Gras, Erde, Fels, Weg) mit Relief, nach Bodenkarte und Höhe gemischt, zwei Maßstäbe + großflächige Flecken, Fahrrinnen auf den Feldwegen. Lambert statt Phong (Relief in der Farbe), billiger in der Füllung.
+- **Gras:** gekreuzte Karten 15–45 cm, Farbe aus der Bodenkarte, Trockenhalme und Blumen. Mittel 7000 + 4200, Hoch 13000 + 9000, Niedrig 2600 + 1800.
+- **Licht/Ferne:** wärmere Sonne, kühleres Himmelslicht (nur die vorhandenen Lichter), Wolken mit Licht und Schleiern, Wolkenschatten, Höhendunst, drei Höhenzüge in einem Netz. Wasser mit Wellen und Himmelsspiegelung.
+- **Umgebung:** Felsen feiner mit weichen Normalen, Stein-/Mauer-Detail über drei Achsen.
+- Kein getretener Boden: dafür gibt es keinen Datenstand.
+
+**Messwerte Landschaft ohne Figuren** (`renderer.info` inkl. Schattenpass, 1194×834, fünf Kameras nah/mitte/weit/Baum/Wald; vorher → nachher)
+
+| Stufe | Dreiecke | Draw Calls |
+|---|---|---|
+| Niedrig | 140–142 T → 85–87 T | 60–85 → 59–84 |
+| Mittel | 386–454 T → 187–260 T | 81–125 → 80–122 |
+| Hoch | 543–642 T → 265–348 T | 92–135 → 96–138 |
+
+Texturen: +4 laut `renderer.info`; Landschaftstexturen rechnerisch ca. 12 MB. Ladezeit im Headless-Test ca. +0,2–0,3 s. Abbau: `renderer.info.memory` danach 0 Geometrien, 0 Texturen.
+**Füllaufwand** (Software-Rendering, Stufe Mittel, ms je Bild, nur zum Vergleich, keine iPad-Bildrate): nah 682 → 865, mitte 791 → 934, weit 763 → 823, im Wald 672 → 1216.
+**iPad: nicht getestet.** Wenn es ruckelt (vor allem im Wald): zuerst `STUFEN.mittel.nahR` 45 → 30, dann `grasN/grasF` senken.
