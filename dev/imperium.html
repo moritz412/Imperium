@@ -13845,6 +13845,7 @@ const RUL_TRAITS={
 // v247 (22.12.): Look – gemeinsame gedeckte Farbstimmung für Karte und Schlacht (STIMMUNG), Tageszeiten, nasser Boden und Pfützen, zertretene Erde, kleinere Feldzeichen; Wetter je Provinz sichtbar auf der Karte (wetterVon, KWET) und identisch in der Schlacht; Städte in echten Verhältnissen (stadtBau: viele kleine Häuser, schlanke Mauern, auf Gelände gesetzt, weichen Flüssen aus).
 // v248 (22.12.): Oberfläche – Bereiche in einer Spalte rechts, Fenster als Blatt neben der bedienbaren Karte, Inhaltsspalte statt Reiter in Reitern, Rat mit den drei wichtigsten Entscheidungen, Provinzfenster mit Live-Bild der Stadt und nur dem Nötigen, Diplomatie als Karten nach Dringlichkeit, Farben Eisen und Pergament (ab 900×600; kleine Bildschirme behalten den alten Aufbau).
 // v249 (22.12.): Feinschliff – Heerfiguren schrumpfen beim Heranzoomen, Höfe und Werkstätten im Stadtmaßstab, Stadtboden ohne dunkle Zacken, Bau- und Aushebekarten in voller Breite, matte Knöpfe, fehlendes Kopfbild im Hof ersetzt, Stadtansicht aufgeräumt. Karte: echter Bodengrund (BODTEX), Strand und Wellen, Relief kräftiger, Felder, unerkundetes Land als gezeichnete Karte mit Höhenstrichen, Weltmaßstab WELT_K 0,8 (Wege unverändert).
+// v250 (22.12.): Karte – höhere Gebirge und sanfte Hügel, Dörfer im Land (DORF, verkohlt bei Verwüstung), näher heranzoomen.
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
@@ -19140,7 +19141,7 @@ const TF=STIMMUNG+`uniform sampler2D map,pid,pal,det,aux,bod;uniform vec2 wsz,ts
     {float scr=smoothstep(0.06,0.14,slope)*(1.0-smoothstep(0.16,0.3,slope))*smoothstep(0.35,0.7,vW.y);lc=mix(lc,vec3(0.6,0.57,0.52)*(0.86+0.24*dn),scr*0.35);}
     rockC=mix(rockC,vec3(0.88,0.84,0.74)*(0.88+0.18*dn2),1.0-smoothstep(0.12,0.38,vW.y));
     lc=mix(lc,rockC,rk);vec3 pc=mix(lc0,rockC,rk);
-    float snl=uSea>2.5?1.02:uSea>1.5?1.32:uSea>0.5?1.48:1.22;{float la=abs(uLat.x-(vW.z-uLat.y)/uLat.z);snl+=1.6*(1.0-smoothstep(24.0,38.0,la));}float sn=smoothstep(snl,snl+0.25,vW.y+(dn-0.5)*0.5+(dn2-0.5)*0.08*nr)*(1.0-smoothstep(0.5,0.74,slope));sn=max(sn,smoothstep(snl+0.3,snl+0.55,vW.y)*0.6*(1.0-smoothstep(0.7,0.9,slope)));
+    float snl=uSea>2.5?1.12:uSea>1.5?1.5:uSea>0.5?1.72:1.38;{float la=abs(uLat.x-(vW.z-uLat.y)/uLat.z);snl+=1.6*(1.0-smoothstep(24.0,38.0,la));}float sn=smoothstep(snl,snl+0.25,vW.y+(dn-0.5)*0.5+(dn2-0.5)*0.08*nr)*(1.0-smoothstep(0.5,0.74,slope));sn=max(sn,smoothstep(snl+0.3,snl+0.55,vW.y)*0.6*(1.0-smoothstep(0.7,0.9,slope)));
     lc=mix(lc,vec3(0.95,0.96,0.98),sn);pc=mix(pc,vec3(0.95,0.96,0.98),sn);
     float rex=2.0+0.9*mtn;vec3 Nl=normalize(vec3(N.x*rex,N.y,N.z*rex));float dif=max(dot(Nl,sunDir),0.0);
     float ao=1.0-vSh.x*(0.4+0.25*mtn),shd=1.0-vSh.y*0.45;
@@ -19256,7 +19257,7 @@ function buildWorld(ti){
     const ar=aridAt(lon,lat);
     mg[i]=m;fg[i]=sstep(0.52,0.66,fbm(lon*0.8+11.3,lat*0.8-4.2,4))*(1-sstep(0.5,0.8,m))*(1-sstep(0.55,0.9,ar))+tropAt(lon,lat)*0.55*(1-sstep(0.4,0.8,m));
     const rg=1-Math.abs(2*fbm(lon*1.7+3.1,lat*1.7-7.7,4)-1),rg2=1-Math.abs(2*vnoise(lon*5.3,lat*5.3)-1);
-    const eg=ti>0?sstep(2,9,Math.min(r,c,HGH-1-r,HGW-1-c)):1;const inl=sstep(0.58,0.95,lf[i])*eg;hg[i]=-0.03*(1-shore)+0.006*shore+coast*(0.094+0.11*fbm(lon*0.6,lat*0.6,3)+0.05*fbm(lon*4,lat*4,2))+T.hk*0.62*inl*1.32*(1.15*Math.pow(m,1.3)+0.4*m*fbm(lon*2.2,lat*2.2,3)+0.6*m*m*rg*rg+0.2*m*rg2*rg2);
+    const eg=ti>0?sstep(2,9,Math.min(r,c,HGH-1-r,HGW-1-c)):1;const inl=sstep(0.58,0.95,lf[i])*eg;hg[i]=-0.03*(1-shore)+0.006*shore+coast*(0.094+0.11*fbm(lon*0.6,lat*0.6,3)+0.05*fbm(lon*4,lat*4,2))+inl*0.13*Math.max(0,fbm(lon*1.7+31,lat*1.7+11,3))*(1-m)+T.hk*0.62*inl*1.32*(1.35*Math.pow(m,1.35)+0.5*m*fbm(lon*2.2,lat*2.2,3)+1.15*m*m*rg*rg+0.42*m*rg2*rg2);
   }
   // Stadtplätze einebnen, damit Gebäude nicht im Hang versinken
   {const cx=(HGW-1)/MW,cz=(HGH-1)/MH;for(let pi=0;pi<PROV_DEF.length;pi++){const pc=PCENTER[pi];if(pc.th!==ti)continue;const R=PROV_DEF[pi].cap?0.85:0.7,R2=R*1.6;
@@ -21237,7 +21238,7 @@ function syncPath(){
 
 // Kamera
 const CAM={tx:0,tz:0,d:16,pitch:0.98,th:0,b:{x0:-18,x1:25,z0:-22.5,z1:9,d0:5,d1:34}};
-function theaterBounds(ti){const T=THEATERS[ti];return{x0:T.X0+1,x1:T.X0+T.MW-1,z0:T.Z0+1.3,z1:T.Z0+T.MH-1,d0:2.5,d1:ti===0?40*MS:Math.max(20*MS,T.MH*0.8)};}
+function theaterBounds(ti){const T=THEATERS[ti];return{x0:T.X0+1,x1:T.X0+T.MW-1,z0:T.Z0+1.3,z1:T.Z0+T.MH-1,d0:1.7,d1:ti===0?40*MS:Math.max(20*MS,T.MH*0.8)};}
 function setTheater(ti,center){if(THEATERS[ti].ep>ep()&&S)return;if(S&&S.conts&&Object.keys(CONT_TH).some(k=>S.conts[k]===false&&CONT_TH[k]===ti))return;CAM.th=ti;CAM.b=theaterBounds(ti);
   if(center||thOfXZ(CAM.tx,CAM.tz)!==ti){let c=null;if(S){const own=provsOf(S.player).filter(i=>PCENTER[i].th===ti);if(own.length)c=CAP[capitalOf(S.player)!=null&&PCENTER[capitalOf(S.player)].th===ti?capitalOf(S.player):own[0]];}
     const T=THEATERS[ti];CAM.tx=c?c.x:T.X0+T.MW/2;CAM.tz=c?c.z+0.6:T.Z0+T.MH/2;CAM.d=Math.min(CAM.d,CAM.b.d1);camTween=null;}
@@ -21465,6 +21466,18 @@ const KWET=(()=>{const N=1500,pos=new Float32Array(N*6),ae=new Float32Array(N*2)
       L.sort((a,b)=>a[0]-b[0]);any=false;for(let i=0;i<8;i++){const q=L[i];TU.uWet.value[i].set(q?q[1]:0,q?q[2]:0,1.55,q?q[3]:0);if(q&&q[3]<3)any=true;}needRender=Math.max(needRender,2);}
     m.visible=any&&CAM.d<26&&GFX.q!=='leicht'&&!REDUCED;if(m.visible){const f=clamp(CAM.d/9,0.7,2.4);u.uB.value.set(9*f,2.4,8*f);u.uC.value.set(CAM.tx,0,CAM.tz-CAM.d*0.12);u.uT.value=t/1000;u.uK.value=0.7+f*0.45;u.uA.value=1-0.6*clamp((CAM.d-12)/14,0,1);}}
   return{frame,active:()=>m.visible};})();
+// Dörfer im Land (22.12.): je Provinz ein bis drei Weiler abseits der Stadt, im selben Maßstab; verwüstete Provinzen zeigen verkohlte Dörfer
+const DORF=(()=>{const g=new THREE.Group(),CAPN=70,IMS={},POS=new Map(),M=new THREE.Matrix4(),Q=new THREE.Quaternion(),Y=new THREE.Vector3(0,1,0),V=new THREE.Vector3(),SC=new THREE.Vector3(),C=new THREE.Color();let ck='';
+  const orte=pi=>{let L=POS.get(pi);if(L)return L;L=[];const c=CAP[pi],T=PROV_TILES[pi]||[];if(c&&T.length>6){let sd=pi*7919+17;const R=()=>(sd=(sd*16807)%2147483647)/2147483647;
+      for(let t=0;t<90&&L.length<3;t++){const q=T[Math.floor(R()*T.length)],d=Math.hypot(q.x-c.x,q.z-c.z);if(d<.5||d>1.7||nearEdge(q.x,q.z)||sampleGrid(FG,q.x,q.z)>.32||sampleGrid(MG,q.x,q.z)>.45)continue;const h=heightAt(q.x,q.z);if(h<.03||h>.6)continue;
+        let ok=true;for(const[a,b]of[[.09,0],[-.09,0],[0,.09],[0,-.09]])if(!isLandTex(q.x+a,q.z+b)||Math.abs(heightAt(q.x+a,q.z+b)-h)>.035)ok=false;if(!ok||RIVER_PTS.some(r=>Math.abs(r[0]-q.x)<.13&&Math.abs(r[1]-q.z)<.13)||L.some(o=>Math.hypot(o.x-q.x,o.z-q.z)<.4))continue;L.push({x:q.x,z:q.z,h,a:R()*6.283,s:.8+R()*.4});}}POS.set(pi,L);return L;};
+  function frame(){if(typeof S==='undefined'||!S||BATTLE||CITYV&&false||GFX.q==='leicht'){g.visible=false;return;}if(!g.parent)scene.add(g);g.visible=CAM.d<13;if(!g.visible)return;
+    const k=Math.round(CAM.tx*2)+'|'+Math.round(CAM.tz*2)+'|'+Math.round(CAM.d)+'|'+S.turn+'|'+ep();if(k===ck)return;ck=k;const n={},R=CAM.d*1.25+1,e=ep();
+    for(let i=0;i<CAP.length;i++){const c=CAP[i];if(!c||!isAct(i)||!isKnown(i)||Math.abs(c.x-CAM.tx)>R||Math.abs(c.z-CAM.tz)>R)continue;const q=pcPre(i,cityStyle(i,e),e),art=STADT_ART.has(q)?q:q==='nord'?'nord':null;if(!art)continue;
+      const L=orte(i),m=Math.min(L.length,1+Math.min(2,CITY[i].tier||1)),v=dvSev(i);let im=IMS[art];if(!im){const G=art==='nord'?nordDorf(1,1):stadtBau(art,1,2);im=IMS[art]=new THREE.InstancedMesh(G,enMat(),CAPN);im.frustumCulled=false;im.setColorAt(0,C.set(1,1,1));g.add(im);n[art]=0;}
+      n[art]=n[art]||0;for(let j=0;j<m&&n[art]<CAPN;j++){const o=L[j],s=(art==='nord'?.17:.21)*WELT_K*o.s;M.compose(V.set(o.x,o.h+.002,o.z),Q.setFromAxisAngle(Y,o.a),SC.set(s,s,s));im.setMatrixAt(n[art],M);if(v>0)C.setRGB(.3,.26,.23);else C.setRGB(1,1,1);im.setColorAt(n[art]++,C);}}
+    for(const a in IMS){const im=IMS[a];im.count=n[a]||0;im.visible=im.count>0;im.instanceMatrix.needsUpdate=true;im.instanceColor.needsUpdate=true;}}
+  return{frame,orte,g};})();
 // Leben auf der Karte (nur Nahsicht): Herden, Karren und Karawanen, Fischerboote, Wild, Wasserräder, Flüchtlinge, Lagerfeuer, Feldarbeit
 const LIFE=(()=>{const g=new THREE.Group();g.renderOrder=3;const T3=THREE,V=(x,y,z)=>new T3.Vector3(x,y,z);
   const pp=(geo,x,y,z,sx,sy,sz,col,ry=0,rz=0,rx=0)=>({geo,m:new T3.Matrix4().compose(V(x,y,z),new T3.Quaternion().setFromEuler(new T3.Euler(rx,ry,rz)),V(sx,sy,sz)),col:new T3.Color(col)});
@@ -21582,7 +21595,7 @@ function frame(t){
   lastCk=ck;if(needRender>0)needRender--;lodCities();lodTrees();if(KIT_ON&&KIT[ep()])rebuildKit();
   {const fs=CAM.d>9?1.8:CAM.d>6?1.35:1;for(const t2 of TOK.values()){t2.flag.rotation.y=Math.sin(t*0.003+t2.seed)*0.25;if(t2.flag.scale.x!==fs)t2.flag.scale.set(fs,fs,1);}}
   for(const t2 of FLT.values()){const p=t2.g.position;p.y=clamp(heightAt(p.x,p.z)-0.01,0,0.5)+Math.sin(t*0.0015+t2.seed)*0.012;}
-  TU.uSea.value=season();try{seasonLight();}catch(e){}try{fleetAnim(t);}catch(e){}updateShips(t);try{if(!AMB.g.parent)scene.add(AMB.g);AMB.frame(t);}catch(e){}try{KWET.frame(t);}catch(e){if(!window.__kwErr){window.__kwErr=1;console.warn('Kartenwetter',e);}}try{if(!LIFE.g.parent)scene.add(LIFE.g);LIFE.frame(t);}catch(e){if(!window.__lifeErr){window.__lifeErr=1;console.warn('Kartenleben',e);}}try{MAPWX.frame(t);}catch(e){}
+  TU.uSea.value=season();try{seasonLight();}catch(e){}try{fleetAnim(t);}catch(e){}updateShips(t);try{if(!AMB.g.parent)scene.add(AMB.g);AMB.frame(t);}catch(e){}try{DORF.frame();}catch(e){if(!window.__dfErr){window.__dfErr=1;console.warn('Dörfer',e);}}try{KWET.frame(t);}catch(e){if(!window.__kwErr){window.__kwErr=1;console.warn('Kartenwetter',e);}}try{if(!LIFE.g.parent)scene.add(LIFE.g);LIFE.frame(t);}catch(e){if(!window.__lifeErr){window.__lifeErr=1;console.warn('Kartenleben',e);}}try{MAPWX.frame(t);}catch(e){}
   {const fd=CAM.d;TMAT.uniforms.time.value=t/1000;TMAT.uniforms.fogNear.value=scene.fog.near=fd*1.3;TMAT.uniforms.fogFar.value=scene.fog.far=fd*3.3;}
   {const c0=performance.now();renderer.render(scene,camera);try{FPSMON.tick(performance.now(),performance.now()-c0);}catch(e){}}
   try{placeRealmLabels();}catch(e){}
