@@ -25,7 +25,7 @@ const res=await p.evaluate(async A=>{const w=ms=>new Promise(z=>setTimeout(z,ms)
   o.otherBlocked=!gbCan(me,y).ok&&/gleichen Staatsglaubens/.test(gbCan(me,y).why);
   o.evalOk=aiEval(x,me,'gb').ok;
   openDiplomacy(x);o.btn=!!document.querySelector('[data-dip="gb"]');
-  dipAction(x,'gb');o.isGB=isGB(me,x);o.ladder=(document.querySelector('.ladder .on')||{}).textContent;o.part=relParts(x,me).some(q=>q[0]==='Glaubensbund'&&q[1]===6);
+  dipAction(x,'gb');o.isGB=isGB(me,x);o.ladder=[...document.querySelectorAll('.aus span')].some(x=>x.textContent==='Glaubensbund')?'Glaubensbund':'fehlt';o.part=relParts(x,me).some(q=>q[0]==='Glaubensbund'&&q[1]===6);
   o.trt=/Glaubensbund/.test(treatiesHtml());closeModal();
   // Hilferuf des Spielers
   const z=rivals(me).find(q=>q!=='horde'&&q!==x&&q!==y&&alive(q));dip(me,z).st='peace';declareWar(z,me);
