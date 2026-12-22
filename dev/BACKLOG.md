@@ -244,6 +244,8 @@ Messlatte (Moritz, 13:13): **besser als Rome 2**, nicht nur so gut.
 **v261 (erledigt):** Heere ziehen repariert – am Heeresschild fehlte `touch-action:none`, der Browser riss die Geste ab. Größerer Griff fürs gewählte Heer, Fenster weichen beim Ziehen, Karte schiebt verdeckte Heere frei. Test `ziehen_t.js`.
 **v262 (erledigt):** Telefon im Querformat nutzt das neue Layout (Medienabfrage `KPMQ`, CSS-Block „Telefon quer“).
 **v263 (erledigt):** Karte vertieft: Gelände-Shader (Gewanne/Streifen, `neu` ab Epoche 4 mit Hecken; Verwüstung als Brandflecken; Fels erst ab steileren Hängen), `DORF.fluren()` malt Felder und Wege der Dörfer in die Bodenkarte (`W.aux`), Flüsse als ein Band mit eigenem Shader (`RIVMAT`, Attribute aS/aL/aB), `festungGeo` (Bastionen, Graben, Glacis nach Stadtgröße), `nordDorf` neu als Oppidum, Stadtboden lag über den Häusern (0,012 → 0,004).
+**v264 (erledigt):** `STADTWAND` neu (Atlas gerechnet, Straßenzeilen, Wahrzeichen je Epoche/`orient`/`holz`, `schaden` 0–1 = Breschen und Brände aus Belagerungsdauer und Verwüstung), Krater/Erdfontänen (`krater`, `erde`), Kugeltreffer in der Mauer (`mauerTreffer`, nur Optik). URL: `mauer=stufe,ep,art,schaden`.
+**Nächstes großes Paket:** Sturm auf die Stadt in der neuen Schlacht: Mauer und Tor zerstörbar, Leitern/Rammen, Kampf in den Straßen, Marktplatz als Einnahmepunkt (`OPT.punkt` gibt es schon für unbefestigte Orte).
 
 Fokus Europa → durch die Epochen → Nebenschauplätze. Bilder selbst generieren oder Platzhalter. Auch Sound Design.
 - [x] v250 Gebirge, Dörfer, Zoom (Seewege/Häfen/Gelände per `nav.js` als unverändert geprüft)
