@@ -197,3 +197,9 @@ Spielregeln (Entscheidung nötig):
 - Nur Syntaxprüfung und vier Schlachtbilder gemacht; smoke, eschlacht_* und Kartenansicht noch nicht getestet.
 - Mängel: Felder zu gelb, Pfützen zu groß mit Ringen, Grasbüschel im Regen, Banner zu groß.
 - Moritz: Realismus vor Effekt. Gebäude und Mauern waren bei Rom viel zu groß; Proportionen prüfen und angleichen.
+
+## Freigaben von Moritz (22.12., 10:50) – ohne weitere Rückfrage umsetzen
+- **Stadtrollen** durch alle fünf Epochen: direkt bauen; Rolle bleibt beim Epochenwechsel, nur der Ausbau wird erneuert; alte Spielstände umrechnen.
+- **Interface**: komplett umbauen (Karte ist das Menü, Rat mit drei Entscheidungen, höchstens zwei Tipper, keine Reiter in Reitern); alle Funktionen bleiben erreichbar.
+- **Neue Echtzeitschlacht**: wird Standard, sobald die Tests bestehen; alte Schlacht bleibt in den Einstellungen wählbar.
+- **Balance und KI**: vorsichtig anpassen, nur mit Vorher-Nachher-Messung und Eintrag im Verlauf.
