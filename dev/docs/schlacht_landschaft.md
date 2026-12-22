@@ -89,12 +89,14 @@ Nur Darstellung; Höhenfeld, `WF`, Fluss/Furten, Hindernisse, Waldflächen und S
 
 **Gebaut**
 - **Laub-/Gras-Atlas 1024²** (eigene Verkleinerungsstufen, Deckung bleibt in der Ferne erhalten): Eiche, Pinie, Zypresse, Olive, Busch, Grasbüschel, Trockenhalme, Blumen, Rinde, 5 Fernbilder.
-- **Bäume/Büsche:** Blattkarten mit Kugelnormalen, dunklem Inneren, Durchleuchten gegen die Sonne, Wind und Blattflattern, eigene Schattentiefe mit Alpha-Test. Nah: Laub 858–966, Pinie 640, Zypresse 280, Olive 420–558, Busch 86 Dreiecke. Laub liegt damit leicht über dem Ziel von ~900. Fern: 8 Dreiecke (Zypresse 6), beim Laden aus der Nahform gerendert.
+- **Bäume/Büsche:** Blattkarten mit Kugelnormalen, dunklem Inneren, Durchleuchten gegen die Sonne, Wind und Blattflattern, eigene Schattentiefe mit Alpha-Test. Nah (`vegInfo()`): Laub 434–496, Pinie 522, Zypresse 260, Olive 318–410, Busch 86 Dreiecke. Fern: 8 Dreiecke (Zypresse 6), beim Laden aus der Nahform gerendert.
 - **Boden:** 4 Detailtexturen (Gras, Erde, Fels, Weg) mit Relief, nach Bodenkarte und Höhe gemischt, zwei Maßstäbe + großflächige Flecken, Fahrrinnen auf den Feldwegen. Lambert statt Phong (Relief in der Farbe), billiger in der Füllung.
 - **Gras:** gekreuzte Karten 15–45 cm, Farbe aus der Bodenkarte, Trockenhalme und Blumen. Mittel 7000 + 4200, Hoch 13000 + 9000, Niedrig 2600 + 1800.
 - **Licht/Ferne:** wärmere Sonne, kühleres Himmelslicht (nur die vorhandenen Lichter), Wolken mit Licht und Schleiern, Wolkenschatten, Höhendunst, drei Höhenzüge in einem Netz. Wasser mit Wellen und Himmelsspiegelung.
 - **Umgebung:** Felsen feiner mit weichen Normalen, Stein-/Mauer-Detail über drei Achsen.
 - Kein getretener Boden: dafür gibt es keinen Datenstand.
+
+**Nachbesserung 22.12.:** Wiesenkorn fein und ohne Verzerrung (das Wurmmuster kam vor allem von der vergrößert abgetasteten Halmtextur), großflächige Flecken jetzt aus glattem Rauschen; Gras nah schmaler, Wadenhöhe, Fuß in Bodenfarbe; bei steilem Blick senkt es sich in den Boden (keine Kreuze); helle Streifen auf den Fernbergen entfernt, Nebelgrenze 1750 → 2500 m. Danach nur `chkf.sh` und Bilder; Messwerte und Tests unten stammen vom Stand davor.
 
 **Messwerte Landschaft ohne Figuren** (`renderer.info` inkl. Schattenpass, 1194×834, fünf Kameras nah/mitte/weit/Baum/Wald; vorher → nachher)
 
@@ -106,4 +108,5 @@ Nur Darstellung; Höhenfeld, `WF`, Fluss/Furten, Hindernisse, Waldflächen und S
 
 Texturen: +4 laut `renderer.info`; Landschaftstexturen rechnerisch ca. 12 MB. Ladezeit im Headless-Test ca. +0,2–0,3 s. Abbau: `renderer.info.memory` danach 0 Geometrien, 0 Texturen.
 **Füllaufwand** (Software-Rendering, Stufe Mittel, ms je Bild, nur zum Vergleich, keine iPad-Bildrate): nah 682 → 865, mitte 791 → 934, weit 763 → 823, im Wald 672 → 1216.
+Tests (Stand davor): `schlacht_gelaende_t.js` OK, `schlacht_fluss_t.js` OK, `schlacht_wetter_t.js` zuletzt 17 OK / 1 FAIL („Regen: Verlust durch Beschuss deutlich geringer“, 70 → 65; im Lauf davor 18 OK, 88 → 58; Einzellauf mit Zufall).
 **iPad: nicht getestet.** Wenn es ruckelt (vor allem im Wald): zuerst `STUFEN.mittel.nahR` 45 → 30, dann `grasN/grasF` senken.
