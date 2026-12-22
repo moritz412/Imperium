@@ -4485,6 +4485,7 @@ function kampfTick(dt){
   }
   // --- Fluchtrichtung weg vom nächsten Feind (je Soldat gestreut)
   for(const u of U){if(u.state!=='flieht'){u.fluT=0;continue;}if(gone(u))continue;
+    if(u.anfT>0)u.anfT=Math.max(0,u.anfT-dt);   // Anfeuern läuft auch auf der Flucht ab
     u.fluT=(u.fluT||0)+dt;if(u.fluT>70){for(let s=0;s<PRO;s++){const id=u.i*PRO+s;if(sSt[id]===S_FLIEH)soldatWeg(id);}continue;}   // versprengt: verlässt das Feld endgültig
     const e=naechster(u,true);let dx=u.fx,dz=u.fz;
     if(e){dx=u.cx-e.cx;dz=u.cz-e.cz;const l=Math.hypot(dx,dz)||1;dx/=l;dz/=l;}

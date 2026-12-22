@@ -82,9 +82,8 @@ const T = (n, c, info) => { if (c) ok++; else bad++; console.log((c ? 'OK   ' : 
   await p.evaluate(() => { const g = SCHLACHT.feldherr(0); SCHLACHT.kamera(0.5, 0.75, 85, g.x, g.z - 10); });
   await p.waitForTimeout(1500);
   await p.screenshot({ path: 'shot/feldherr_2aura_befehle.png' });
-  await ev(() => SCHLACHT.tempo(12));
-  for (let k = 0; k < 40; k++) { await p.waitForTimeout(500); if (await p.evaluate(a => SCHLACHT.units[a.i].anfT <= 0, an0)) break; }
-  const an2 = await p.evaluate(a => { const w = SCHLACHT.units[a.i]; return { atk: w.def.atk, t: w.anfT }; }, an0);
+  await ev(() => SCHLACHT.rechne(21));   // 21 s Spielzeit rechnen statt echte Zeit abwarten (Software-Rendering zu langsam)
+  const an2 = await p.evaluate(a => { const w = SCHLACHT.units[a.i]; return { atk: w.def.atk, t: w.anfT, phase: SCHLACHT.phase, st: w.state, z: SCHLACHT.schlachtZeit }; }, an0);
   T('Anfeuern endet nach ~20 s (Wirkung weg)', an2.atk === an0.atk && an2.t === 0, an2);
   await ev(() => SCHLACHT.tempo(1));
   // --- KI: Feind-Feldherr bleibt hinten; sammelt eine fliehende Einheit

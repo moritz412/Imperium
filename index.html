@@ -2511,7 +2511,7 @@ function wetterWerte(w){   // Kopie der Einheitenwerte mit Wettereinfluss (Tempo
 }
 const GEL=OPT.gelaende||null,GKL=GEL&&GEL.klima||'mittelmeer',GTYP=GEL&&GEL.typ||'plain',GSAAT=GEL?((GEL.saat|0)>>>0):0;
 const KV=({mittelmeer:{b:1,olive:1,busch:1,stein:1,gras:1},steppe:{b:.3,olive:.2,busch:.55,stein:.8,gras:.8},wueste:{b:.04,olive:0,busch:.1,stein:2.4,gras:.12},
-  wald:{b:1,olive:0,busch:1,stein:.7,gras:1},schnee:{b:.8,olive:0,busch:.4,stein:1.2,gras:.3}})[GKL]||{b:1,olive:1,busch:1,stein:1,gras:1};
+  wald:{b:1,olive:0,busch:1,stein:.7,gras:1},gemaessigt:{b:1,olive:0,busch:.9,stein:.45,gras:1.1},schnee:{b:.8,olive:0,busch:.4,stein:1.2,gras:.3}})[GKL]||{b:1,olive:1,busch:1,stein:1,gras:1};
 const rnd=mulberry(20261030+GSAAT*7919);
 /* Fluss mit Furten (31.10.): OPT.gelaende.fluss={z,fords:[x1,x2]} · quer zwischen den Heeren, leicht geschwungen, 12 m breit; Furten 16 m. Ohne Angabe: kein Fluss. */
 const FLU=GEL&&GEL.fluss?{z:+GEL.fluss.z||0,fords:(GEL.fluss.fords&&GEL.fluss.fords.length?GEL.fluss.fords:[-60,60]).map(Number)}:null;
@@ -2552,29 +2552,33 @@ const disp=(r,g,b)=>new THREE.Color(r/255,g/255,b/255);                         
 
 /* ---- Höhenfunktion: Rolling Hills, flache Senke in der Mitte, Rücken auf der Ostflanke, Kuppen hinter beiden Heeren ---- */
 function gauss(x,z,cx,cz,sx,sz,a){const u=(x-cx)/sx,v=(z-cz)/sz;return a*Math.exp(-(u*u+v*v));}
-const GHILL=[];   // Kuppen und Kämme je Provinz-Gelände: [cx,cz,sx,sz,a]
-if(GEL){
-  const gr=mulberry((GSAAT*2654435761+12345)>>>0),R=(a,b)=>a+(b-a)*gr();
-  const pl=GTYP==='plain',mo=GTYP==='mountain';
-  const nK=pl?4:mo?3:9;
-  for(let k=0;k<nK;k++){   // Kuppen außerhalb der Kampfebene (|x|>135 oder |z|>115)
-    let cx,cz,sx=R(25,55),sz=R(25,55),t=0;do{cx=R(-290,290);cz=R(-235,235);t++;}while(Math.abs(cx)<135+sx*.9&&Math.abs(cz)<115+sz*.9&&t<40);
-    GHILL.push([cx,cz,sx,sz,pl?R(2,5):mo?R(4,8):R(5,11)]);
-  }
-  if(GTYP==='rough')for(let k=0;k<2;k++)GHILL.push([R(-90,90),R(-70,70),R(18,28),R(14,22),R(1.4,2.6)]);   // flache Buckel in der Kampfebene
-  if(mo){   // hohe Kämme an den Flanken, freier Durchgang in der Mitte
-    for(const sx of[-1,1])for(let z=-250;z<=250;z+=55)GHILL.push([sx*R(188,206),z+R(-12,12),R(36,48),R(40,58),R(10,18)]);
-    for(const sz of[-1,1])for(let x=-210;x<=210;x+=70)GHILL.push([x+R(-15,15),sz*R(215,240),R(46,60),R(26,36),R(8,15)]);
-  }
-}
-const GAMP=!GEL?1:GTYP==='plain'?.5:GTYP==='rough'?1.5:1.1,GPH=GEL?[GSAAT*1.7%6.28,GSAAT*.9%6.28,GSAAT*2.3%6.28]:[1.3,.4,2];
+const GHILL=[];
+/* Landschaft III (22.12.): Landschaftsform je Provinz, stetig bis zum Horizont (kein flacher Rand mehr).
+   GEL.form: 'ebene' | 'huegel' | 'hoehenzug' | 'talkessel' | 'pass' (fehlt: aus typ und saat) · GEL.wald 0..1 Waldanteil · GEL.acker 0..1 Felder ·
+   GEL.vorteil 0|1: Seite, die den Höhenzug hält (Verteidiger wählt das Gelände) · GEL.kueste: Meer an einer Flanke · GEL.jahr 0..3 Jahreszeit */
+const LFORM=!GEL?null:GEL.form||(GTYP==='mountain'?(GSAAT%3?'pass':'talkessel'):GTYP==='rough'?['huegel','hoehenzug','talkessel','huegel'][GSAAT%4]:['ebene','hoehenzug','ebene','huegel'][GSAAT%4]);
+const LNAME={ebene:'Weite Ebene',huegel:'Hügelland',hoehenzug:'Höhenzug',talkessel:'Talkessel',pass:'Gebirgspass'};
+const LWALD=!GEL?0:GEL.wald!=null?+GEL.wald:GKL==='wald'?.6:GKL==='wueste'?0:GKL==='steppe'?.08:GTYP==='mountain'?.5:GTYP==='rough'?.35:.18;
+const LACKER=!GEL?0:GEL.acker!=null?+GEL.acker:(GKL==='mittelmeer'||GKL==='gemaessigt')&&GTYP!=='mountain'?(GTYP==='plain'?.6:.3):0;
+const LP=!GEL?null:(function(){const q=mulberry((GSAAT*2654435761+4711)>>>0),v=()=>q()*90;q();
+  return{a:v(),b:v(),c:v(),d:v(),w:(q()-.5)*.55,vs:GEL.vorteil===0?-1:GEL.vorteil===1?1:q()<.5?-1:1,z0:30+q()*16,ks:!GEL.kueste?0:q()<.5?-1:1,feld:(q()-.5)*1.1,wz:(q()-.5)*56,wp:q()*6.28,wx:(q()<.5?-1:1)*(62+q()*60),wq:q()*6.28};})();
+function lrau(x,z,s,o){return(vn(x/s+LP.a+o,z/s+LP.b-o)-.5)*1.35+(vn(x/s*2.07+LP.c-o,z/s*2.07+LP.d+o)-.5)*.62+(vn(x/s*4.3+LP.b,z/s*4.3+LP.a)-.5)*.22;}   // etwa -1..1
+function kuestS(x,z){return LP.ks*x-(FELD_X+16+13*lrau(x*.1,z,85,7));}   // >0: im Meer
 function hoeheFormel(x,z){
   if(GEL){
-    const r=Math.max(Math.abs(x)/HX,Math.abs(z)/HZ),mask=1-sst(.70,.97,r);
-    let h=1.5*Math.sin(x*.017+GPH[0])*Math.cos(z*.021+GPH[1])+1.0*Math.sin(x*.041-z*.033+GPH[2])+.35*Math.sin(x*.09+z*.07)+.25*Math.sin(z*.11-x*.05);
-    h*=GAMP*(.35+.65*sst(40,150,Math.hypot(x*.8,z*1.1)));
-    for(let k=0;k<GHILL.length;k++){const q=GHILL[k];h+=gauss(x,z,q[0],q[1],q[2],q[3],q[4]);}
-    h*=mask;return FLU?flussHoehe(x,z,h):h;
+    const R=Math.hypot(x*.8,z),ruhe=.42+.58*sst(50,170,R),fern=sst(230,620,Math.hypot(x,z))*(1-sst(1700,2500,Math.hypot(x,z)));
+    let h;
+    if(LFORM==='pass'||LFORM==='talkessel'){   // Tal entlang der Marschrichtung, Hänge an den Flanken
+      const pa=LFORM==='pass',m=26*Math.sin(z*.0075+LP.a),d=Math.abs(x-m)+16*lrau(x,z,75,3);
+      h=(pa?44:26)*sst(pa?88:84,pa?238:260,d)+(pa?60:26)*sst(240,900,Math.abs(x-m))*(.6+.6*lrau(x,z,260,5))+(pa?3:2.2)*lrau(x,z,95,1)*ruhe+(pa?9:5)*sst(110,240,d)*lrau(x,z,48,9);
+    }else if(LFORM==='hoehenzug'){   // langer Rücken auf der Seite des Verteidigers, vorn steiler als hinten, mit Sätteln
+      const c=Math.cos(LP.w*.6),n=Math.sin(LP.w*.6),v=(z*c-x*n)*LP.vs-LP.z0-9*Math.sin(x*.014+LP.b),k=v<0?Math.exp(-v*v/(2*27*27)):Math.exp(-v*v/(2*85*85));
+      h=(12.5+4.5*lrau(x,z*.3,90,2))*k+4.2*lrau(x,z,120,1)*ruhe+20*fern*(.55+lrau(x,z,240,5));
+    }else if(LFORM==='huegel')h=20*lrau(x,z,135,1)*(.25+.75*ruhe)+2*lrau(x,z,50,4)+30*fern*(.55+lrau(x,z,260,5))+1.5;
+    else h=5*lrau(x,z,150,1)*ruhe+1.1*lrau(x,z,52,4)+16*fern*(.45+lrau(x,z,280,5));
+    if(LP.ks){const t=kuestS(x,z);h=h*(1-.9*sst(-95,-4,t))+1.5*(1-sst(-14,6,t))-3.2*sst(-4,26,t);if(t>26)h=-3.2;}
+    if(FLU){const a=Math.abs(z-flussZ(x)),w=1-sst(FLHW+3,FLHW+62,a);h+=(.6-h)*w;h-=(1-sst(FLHW*.6,FLHW,a))*(1.6-1.2*fordS(x));}
+    return h;
   }
   const r=Math.max(Math.abs(x)/HX,Math.abs(z)/HZ),mask=1-sst(.70,.97,r);
   let h=1.5*Math.sin(x*.017+1.3)*Math.cos(z*.021+.4)+1.0*Math.sin(x*.041-z*.033+2)+.35*Math.sin(x*.09+z*.07)+.25*Math.sin(z*.11-x*.05);
@@ -2585,6 +2589,9 @@ function hoeheFormel(x,z){
 }
 const HG=new Float32Array(GNX*GNZ);
 for(let j=0;j<GNZ;j++)for(let i=0;i<GNX;i++)HG[j*GNX+i]=hoeheFormel(-HX+i*2,-HZ+j*2);
+if(GEL&&!FLU)for(let j=0;j<GNZ;j++)for(let i=0;i<GNX;i++)if((i|j)&1){   // Zwischenpunkte auf das 4-m-Netz legen: Füße stehen genau auf der gezeichneten Fläche
+  const o=j*GNX+i;HG[o]=(i&1)&&(j&1)?(HG[o+GNX-1]+HG[o-GNX+1])*.5:(i&1)?(HG[o-1]+HG[o+1])*.5:(HG[o-GNX]+HG[o+GNX])*.5;}
+function HA(x,z){return GEL&&(x<-HX||x>HX||z<-HZ||z>HZ)?hoeheFormel(x,z):H(x,z);}   // auch außerhalb des Rasters
 function H(x,z){   // Gelände-Höhe (bilinear aus dem 2-m-Raster), keine Speicheranforderung
   let fx=(x+HX)*.5,fz=(z+HZ)*.5;
   fx=fx<0?0:fx>GNX-1.001?GNX-1.001:fx;fz=fz<0?0:fz>GNZ-1.001?GNZ-1.001:fz;
@@ -2597,7 +2604,16 @@ function grad(x,z){_gx=(H(x+1,z)-H(x-1,z))*.5;_gz=(H(x,z+1)-H(x,z-1))*.5;}   // 
 /* ---- Wälder (Ellipsen mit Rauschrand), Feldwege ---- */
 const WALD0=[[-135,10,38,55],[95,100,40,28],[-70,-108,30,22],[150,-120,40,30],[-205,-185,55,42],[215,150,55,48],[-255,120,45,55],[262,-70,45,55],
   [0,-262,110,36],[40,268,120,36],[-345,0,30,190],[352,10,30,190]];
-const WALD=GKL==='wueste'?[]:GKL==='steppe'?WALD0.filter((q,k)=>k%3===1||k>9):GKL==='wald'?WALD0.map(q=>[q[0],q[1],q[2]*1.3,q[3]*1.3]).concat([[-70,100,40,34],[100,-60,36,40],[-20,-170,60,30],[30,190,60,30]]):WALD0;
+const WALD=GEL?waldNeu():GKL==='wueste'?[]:GKL==='steppe'?WALD0.filter((q,k)=>k%3===1||k>9):GKL==='wald'?WALD0.map(q=>[q[0],q[1],q[2]*1.3,q[3]*1.3]).concat([[-70,100,40,34],[100,-60,36,40],[-20,-170,60,30],[30,190,60,30]]):WALD0;
+function waldNeu(){   // Waldstücke je Provinz: Dichte aus LWALD, Kampfmitte und Aufstellung bleiben frei
+  const L=[],q=mulberry((GSAAT*7919+99)>>>0),n=Math.round(LWALD*26);
+  for(let k=0,t=0;k<n&&t<400;t++){const a=20+q()*30*(1+LWALD),b=18+q()*26*(1+LWALD),x=(q()*2-1)*(HX-10),z=(q()*2-1)*(HZ-10);
+    if(Math.abs(x)<74+a*.7&&Math.abs(z)<92+b*.7)continue;if(FLU&&Math.abs(z-flussZ(x))<FLHW+8+b*.5)continue;if(LP.ks&&kuestS(x,z)>-20-a*.5)continue;
+    const h=hoeheFormel(x,z);if(LACKER>.3&&h<1&&q()<.5)continue;   // Wald eher auf den Höhen, Felder in den Senken
+    L.push([x,z,a,b]);k++;}
+  for(let k=0;k<Math.round(LWALD*18);k++){const an=q()*TAU,x=Math.cos(an)*(HX+30+q()*90),z=Math.sin(an)*(HZ+30+q()*90);if(LP.ks&&kuestS(x,z)>-60)continue;L.push([x,z,40+q()*50,34+q()*40]);}
+  return L;
+}
 function wald(x,z){
   let m=0;const n=(vn(x*.06,z*.06)-.5)*.4;
   for(let k=0;k<WALD.length;k++){const p=WALD[k],d=Math.hypot((x-p[0])/p[2],(z-p[1])/p[3])+n,v=1-sst(.6,1,d);if(v>m)m=v;}
@@ -2606,9 +2622,10 @@ function wald(x,z){
 const FWX=HX/2+1,FWZ=HZ/2+1,FW=new Uint8Array(FWX*FWZ);   // Waldmaske, 4-m-Raster
 for(let j=0;j<FWZ;j++)for(let i=0;i<FWX;i++)FW[j*FWX+i]=Math.round(wald(-HX+i*4,-HZ+j*4)*255);
 function WF(x,z){const i=((x+HX)*.25+.5)|0,j=((z+HZ)*.25+.5)|0;if(i<0||j<0||i>=FWX||j>=FWZ)return 0;return FW[j*FWX+i]*(1/255);}
+const WG=GEL?[LP.wz,LP.wp,LP.wx,LP.wq]:[24,0,-92,1];   // Lage der Feldwege
 function wegD(x,z){   // ungefährer Abstand zum nächsten Feldweg (m)
-  const z1=24+18*Math.sin(x*.011)+6*Math.sin(x*.037),s1=Math.hypot(1,18*.011*Math.cos(x*.011)+6*.037*Math.cos(x*.037));
-  const x2=-92+16*Math.sin(z*.016+1)+5*Math.sin(z*.05),s2=Math.hypot(1,16*.016*Math.cos(z*.016+1)+5*.05*Math.cos(z*.05));
+  const z1=WG[0]+18*Math.sin(x*.011+WG[1])+6*Math.sin(x*.037+WG[1]),s1=Math.hypot(1,18*.011*Math.cos(x*.011+WG[1])+6*.037*Math.cos(x*.037+WG[1]));
+  const x2=WG[2]+16*Math.sin(z*.016+WG[3])+5*Math.sin(z*.05+WG[3]-1),s2=Math.hypot(1,16*.016*Math.cos(z*.016+WG[3])+5*.05*Math.cos(z*.05+WG[3]-1));
   return Math.min(Math.abs(z-z1)/s1,Math.abs(x-x2)/s2);
 }
 
@@ -2619,12 +2636,13 @@ for(let j=0;j<SPZ;j++){
   for(let i=0;i<SPX;i++){
     const x=-HX+(i+.5)/SPX*2*HX,h=H(x,z);grad(x,z);const s=Math.hypot(_gx,_gz);
     const n1=vn(x*.02+3.1,z*.02+1.7),n2=vn(x*.07,z*.07+9),n3=vn(x*.25,z*.25);
-    let dry=sst(.5,.8,n1*.65+n2*.35)*.7+sst(4,9,h)*.35-sst(0,-1.6,h)*.3;dry=dry<0?0:dry>1?1:dry;
+    let dry=sst(.5,.8,n1*.65+n2*.35)*.7+(GEL?sst(7,20,h)*.3:sst(4,9,h)*.35)-sst(0,-1.6,h)*.3;dry=dry<0?0:dry>1?1:dry;
     const w=wald(x,z);
     const pd=wegD(x,z)+(n2-.5)*1.5;let path=(1-sst(1.4,3.4,pd))*(.6+.4*n3);
-    const dirt=Math.max(path,sst(.11,.22,s)*.8,sst(.8,.92,n2*.5+n3*.5)*.45);
+    const dirt=Math.max(path,(GEL?sst(.26,.5,s)*.7:sst(.11,.22,s)*.8),sst(.8,.92,n2*.5+n3*.5)*.45);
     const o=(j*SPX+i)*4;
-    SPL[o]=Math.round(Math.min(1,dirt)*255);SPL[o+1]=Math.round(dry*(1-path)*255);SPL[o+2]=Math.round(w*.9*(1-path)*255);SPL[o+3]=Math.round(sst(.2,.34,s)*255);
+    SPL[o]=Math.round(Math.min(1,dirt)*255);SPL[o+1]=Math.round(dry*(1-path)*255);SPL[o+2]=Math.round(w*.9*(1-path)*255);SPL[o+3]=Math.round((GEL?sst(GKL==='gemaessigt'||GKL==='wald'?.42:.33,GKL==='gemaessigt'||GKL==='wald'?.68:.56,s+(n2-.5)*.22):sst(.2,.34,s))*255);
+    if(LP&&LP.ks){const t=kuestS(x,z),k=sst(-15,-3,t);if(k>0){SPL[o]=Math.max(SPL[o],Math.round(k*225));SPL[o+1]=Math.max(SPL[o+1],Math.round(k*200));SPL[o+2]*=1-k;SPL[o+3]*=1-k;}}   // Strand
     if(FLU){   // Flussbett und Ufer: Erde, in der Furt heller Kies
       const fa=Math.abs(z-flussZ(x)),rw=1-sst(235,275,Math.abs(x)),bd=(1-sst(FLHW*.8,FLHW+2.5,fa))*rw;
       if(bd>0){const kk=1-bd,gr=fordS(x)*(1-sst(FLHW+.5,FLHW+3,fa))*rw;
@@ -2632,6 +2650,25 @@ for(let j=0;j<SPZ;j++){
     }
   }
 }
+/* ---- Felder (22.12.): Flurstücke nach Jahreszeit (Korn, Stoppel, Acker, Grünland); A = Deckkraft, Farbe linear ---- */
+const FELDC=(function(){const w=[170,138,76],st=[146,126,84],ak=[98,77,56],gr=[74,88,46],br=[112,110,64],sn=[176,182,190],j=GEL&&GEL.jahr!=null?GEL.jahr:1;
+  return(GKL==='schnee'?[sn,sn,ak,sn,sn]:j===0?[gr,ak,gr,br,gr]:j===1?[w,gr,w,br,st]:j===2?[st,ak,ak,br,st]:[ak,st,ak,br,ak]).map(c=>c.map(v=>Math.round(255*Math.pow(v/255,2.2))));})();
+const FHECK=[];   // Heckenpunkte an den Feldrändern
+const feldTex=(function(){
+  const n=LACKER>0?1:0,W=n?SPX:1,Z=n?SPZ:1,D=new Uint8Array(W*Z*4);
+  if(n){const c=Math.cos(LP.feld),e=Math.sin(LP.feld);
+    for(let j=0;j<Z;j++){const z=-HZ+(j+.5)/Z*2*HZ;for(let i=0;i<W;i++){
+      const x=-HX+(i+.5)/W*2*HX,u=x*c-z*e+3*Math.sin(z*.03),v=x*e+z*c+3*Math.sin(x*.027),iu=Math.floor(u/54),fu=u-iu*54,vv=v+hash2(iu,5)*60,L=58+hash2(iu,9)*38,iv=Math.floor(vv/L),fv=vv-iv*L;
+      if(hash2(iu*7+iv,iv*3-iu)>LACKER)continue;
+      const rand=Math.min(fu,54-fu,fv,L-fv);grad(x,z);
+      let a=sst(.8,1.9,rand)*(1-sst(.13,.24,Math.hypot(_gx,_gz)))*(1-sst(.04,.2,wald(x,z)))*sst(3,5.5,wegD(x,z));
+      if(FLU)a*=sst(FLHW+7,FLHW+14,Math.abs(z-flussZ(x)));if(LP.ks)a*=1-sst(-42,-28,kuestS(x,z));
+      if(a<=0)continue;
+      if(rand<1.9&&fu<54/2&&hash2(iu,iv+77)<.6&&hash2(i,j)<.3)FHECK.push(x,z);
+      const k=FELDC[(hash2(iu+31,iv-17)*5)|0],m=.9+.2*hash2(iu-3,iv+8),o=(j*W+i)*4;D[o]=k[0]*m;D[o+1]=k[1]*m;D[o+2]=k[2]*m;D[o+3]=a*255;}}
+  }
+  const t=new THREE.DataTexture(D,W,Z,THREE.RGBAFormat,THREE.UnsignedByteType);t.minFilter=t.magFilter=THREE.LinearFilter;t.generateMipmaps=false;t.needsUpdate=true;return t;
+})();
 const splTex=new THREE.DataTexture(SPL,SPX,SPZ,THREE.RGBAFormat,THREE.UnsignedByteType);
 splTex.minFilter=splTex.magFilter=THREE.LinearFilter;splTex.generateMipmaps=false;splTex.wrapS=splTex.wrapT=THREE.ClampToEdgeWrapping;splTex.needsUpdate=true;
 const hmData=new Float32Array(GNX*GNZ*4);for(let k=0;k<GNX*GNZ;k++)hmData[k*4]=HG[k];
@@ -2701,10 +2738,10 @@ const DUNST=(y)=>`#include <fog_fragment>
 gl_FragColor.rgb=mix(gl_FragColor.rgb,fogColor,.3*smoothstep(70.,480.,fogDepth)*(1.0-smoothstep(-1.,8.,${y})));`;
 /* gemeinsame Boden-Uniforms (Gelände und Gras färben gleich) */
 const GCOL=({steppe:[[126,114,70],[154,134,86],[94,86,54],[134,108,78],[128,118,104]],wueste:[[166,134,92],[184,152,106],[146,118,84],[158,126,88],[140,120,98]],
-  wald:[[68,84,44],[102,104,60],[52,58,36],[104,86,62],[112,110,102]],schnee:[[160,170,184],[138,144,150],[112,122,130],[100,96,92],[120,124,132]]})[GKL]||[[90,99,52],[152,132,84],[70,70,44],[140,113,80],[134,126,112]];
-const GU={uSplat:{value:splTex},uSplO:{value:new THREE.Vector2(-HX,-HZ)},uSplK:{value:new THREE.Vector2(1/(2*HX),1/(2*HZ))},uDet:{value:TG},
+  wald:[[68,84,44],[102,104,60],[52,58,36],[104,86,62],[112,110,102]],gemaessigt:[[78,92,48],[122,116,68],[56,62,38],[112,88,62],[128,124,114]],schnee:[[160,170,184],[138,144,150],[112,122,130],[100,96,92],[120,124,132]]})[GKL]||[[90,99,52],[152,132,84],[70,70,44],[140,113,80],[134,126,112]];
+const GU={uFeld:{value:feldTex},uFR:{value:LP?new THREE.Vector2(Math.cos(LP.feld),-Math.sin(LP.feld)):new THREE.Vector2(1,0)},uWg:{value:new THREE.Vector4(WG[0],WG[1],WG[2],WG[3])},uSplat:{value:splTex},uSplO:{value:new THREE.Vector2(-HX,-HZ)},uSplK:{value:new THREE.Vector2(1/(2*HX),1/(2*HZ))},uDet:{value:TG},
   uC0:{value:lin(...GCOL[0])},uC1:{value:lin(...GCOL[1])},uC2:{value:lin(...GCOL[2])},uC3:{value:lin(...GCOL[3])},uC4:{value:lin(...GCOL[4])}};
-const GDECL='uniform sampler2D uSplat;uniform sampler2D uDet;uniform vec2 uSplO;uniform vec2 uSplK;uniform vec3 uC0;uniform vec3 uC1;uniform vec3 uC2;uniform vec3 uC3;uniform vec3 uC4;\n'
+const GDECL='uniform sampler2D uFeld;uniform vec2 uFR;uniform vec4 uWg;uniform sampler2D uSplat;uniform sampler2D uDet;uniform vec2 uSplO;uniform vec2 uSplK;uniform vec3 uC0;uniform vec3 uC1;uniform vec3 uC2;uniform vec3 uC3;uniform vec3 uC4;\n'
   +'vec3 groundCol(vec4 sp){vec3 c=mix(uC0,uC1,sp.g);c=mix(c,uC2,sp.b);c=mix(c,uC3,sp.r);return mix(c,uC4,sp.a);}\n';
 const HDECL='uniform sampler2D uHM;uniform vec2 uHS;uniform vec2 uHO;\n'
   +'float hgt(vec2 p){vec2 q=clamp((p-uHO)*0.5,vec2(0.0),uHS-vec2(1.001));vec2 i=floor(q);vec2 f=q-i;\n'
@@ -2727,6 +2764,10 @@ float fk=smoothstep(25.,130.,dd);
 vec4 mA=texture2D(uCloud,w*.027+vec2(.37,.11));
 vec4 mB=texture2D(uCloud,w*.0061+vec2(.61,.27));
 vec4 sp=texture2D(uSplat,(w+(mA.rg-.5)*1.2-uSplO)*uSplK);
+${GEL?`float au=smoothstep(-8.,34.,max(abs(w.x)-${HX.toFixed(1)},abs(w.y)-${HZ.toFixed(1)}));   // jenseits der Bodenkarte: Wälder und Felder aus Rauschen
+vec4 mC=texture2D(uCloud,w*.0021+vec2(.13,.71));
+sp=mix(sp,vec4(0.,clamp(mB.r*1.5-.35,0.,1.),smoothstep(${(.72-LWALD*.42).toFixed(3)},${(.80-LWALD*.42).toFixed(3)},mC.r*.7+mA.r*.3),0.),au);`:''}
+vec4 fe=texture2D(uFeld,(w-uSplO)*uSplK);
 vec4 tG=(texture2D(uDet,w*.37)+texture2D(uDet,mat2(.8,.6,-.6,.8)*w*.149+vec2(.19,.43)))*.5;
 vec4 tE=vec4(.5),tR=vec4(.5);
 if(sp.r>.02||sp.b>.02)tE=texture2D(uTE,w*.23);
@@ -2739,12 +2780,19 @@ float lk=1.0-fk*.75;
 vec3 c=mix(uC0,uC1,dry);
 c*=mix(vec3(1.0),vec3(1.3,1.08,.68),smoothstep(.45,.95,tG.g)*.55*lk);
 c*=1.0+hG*1.25*lk;
+${LACKER>0?`if(au>.01){vec2 q=vec2(dot(w,uFR),dot(w,vec2(-uFR.y,uFR.x)));q.y+=30.*floor(q.x/86.);vec2 fz=floor(q/vec2(86.,120.)),fr=abs(fract(q/vec2(86.,120.))-.5);
+  float hh=fract(sin(dot(fz,vec2(12.9898,78.233)))*43758.5453);
+  vec3 fc=hh<.4?vec3(${FELDC[0].map(v=>(v/255).toFixed(3))}):hh<.7?vec3(${FELDC[1].map(v=>(v/255).toFixed(3))}):vec3(${FELDC[2].map(v=>(v/255).toFixed(3))});
+  float fa=step(fract(hh*7.31),${(LACKER*.9).toFixed(3)})*(1.-smoothstep(.47,.49,max(fr.x,fr.y)))*au*(1.-smoothstep(7.,16.,vWP.y))*(1.-smoothstep(500.,1500.,length(w)));
+  fe=mix(fe,vec4(fc,1.),au);fe.a=mix(fe.a,fa,au);}
+float fu=sin(dot(w,uFR)*3.1+(mA.g-.5)*.8);
+c=mix(c,fe.rgb*(1.0+hG*.9*lk)*(1.0+fu*.10*lk),fe.a*.93);`:''}
 c=mix(c,uC2*(1.0+(hE*.9+hG*.5)*lk),sp.b);
 c=mix(c,uC3*(1.0+(hE*1.9+hG*.35)*lk),wd);
 c=mix(c,uC4*(1.0+(tR.r-.5)*1.6*lk),wr);
 vec2 nx=mix(tG.ba-.5,tE.ba-.5,max(wd,sp.b*.6));nx=mix(nx,(tR.ba-.5)*1.4,wr);
 // Feldwege: festgetretene Spur mit zwei Fahrrinnen und Grasnarbe in der Mitte
-float z1=24.+18.*sin(w.x*.011)+6.*sin(w.x*.037),x2=-92.+16.*sin(w.y*.016+1.)+5.*sin(w.y*.05);
+float z1=uWg.x+18.*sin(w.x*.011+uWg.y)+6.*sin(w.x*.037+uWg.y),x2=uWg.z+16.*sin(w.y*.016+uWg.w)+5.*sin(w.y*.05+uWg.w-1.);
 float pd=min(abs(w.y-z1)*.95,abs(w.x-x2)*.95)+(mA.g-.5)*.9;
 if(pd<3.4){
   vec4 tP=texture2D(uTP,w*.29);
@@ -2760,28 +2808,32 @@ c*=makroAus(mA,mB)*wsch(w,uWT)*(1.0+dot(nx,vec2(-.55,.41))*(1.0-fk));
 diffuseColor.rgb=c;`)
     .replace('#include <fog_fragment>',DUNST('vWP.y'));
 };
-matGel.customProgramCacheKey=()=>'gelaende3';GMATS.push(matGel);
+matGel.customProgramCacheKey=()=>'gelaende4|'+(GEL?1:0)+LWALD+'|'+LACKER+GKL+(GEL?GEL.jahr:'');GMATS.push(matGel);
 const gelNetz=(function(){
-  const g=new THREE.PlaneGeometry(2*HX,2*HZ,FLU?HX/1.5:HX/3,FLU?HZ/1.5:HZ/3);g.rotateX(-PI/2);   // mit Fluss 3-m-Netz (Bett 12 m breit)
+  const g=new THREE.PlaneGeometry(2*HX,2*HZ,FLU?HX/1.5:GEL?HX/2:HX/3,FLU?HZ/1.5:GEL?HZ/2:HZ/3);g.rotateX(-PI/2);   // mit Fluss 3-m-Netz (Bett 12 m breit)
   const p=g.attributes.position,n=g.attributes.normal;
-  for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i);p.setY(i,H(x,z));grad(x,z);const l=Math.hypot(_gx,1,_gz);n.setXYZ(i,-_gx/l,1/l,-_gz/l);}
+  for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i);p.setY(i,H(x,z));grad(x,z);if(GEL){_gx*=1.6;_gz*=1.6;}const l=Math.hypot(_gx,1,_gz);n.setXYZ(i,-_gx/l,1/l,-_gz/l);}
   const m=new THREE.Mesh(g,matGel);m.receiveShadow=true;scene.add(m);return m;
 })();
 const gelAussen=(function(){
+  if(GEL){   // Ringe um das Feld, jeder weiter außen: gleiche Höhenformel, nahtlos am Rand (22.12.)
+    const st=FLU?3:4,RD=[];for(let x=-HX;x<HX;x+=st)RD.push([x,-HZ]);for(let z=-HZ;z<HZ;z+=st)RD.push([HX,z]);for(let x=HX;x>-HX;x-=st)RD.push([x,HZ]);for(let z=HZ;z>-HZ;z-=st)RD.push([-HX,z]);
+    const K=[1,1.05,1.11,1.18,1.26,1.35,1.46,1.6,1.78,2,2.3,2.7,3.3,4.2,5.6,8,13],n=RD.length,pos=[],nor=[],idx=[];
+    for(let k=0;k<K.length;k++)for(let i=0;i<n;i++){const x=RD[i][0]*K[k],z=RD[i][1]*K[k],e=1+k,h=k?hoeheFormel(x,z):H(x,z),gx=1.6*(hoeheFormel(x+e,z)-hoeheFormel(x-e,z))/(2*e),gz=1.6*(hoeheFormel(x,z+e)-hoeheFormel(x,z-e))/(2*e),l=Math.hypot(gx,1,gz);
+      pos.push(x,h,z);nor.push(-gx/l,1/l,-gz/l);}
+    for(let k=0;k<K.length-1;k++)for(let i=0;i<n;i++){const j=(i+1)%n,a=k*n+i,b=k*n+j,c=a+n,d=b+n;idx.push(a,b,c,b,d,c);}
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));g.setIndex(idx);
+    const m=new THREE.Mesh(g,matGel);m.receiveShadow=true;scene.add(m);return m;
+  }
   const sh=new THREE.Shape();sh.moveTo(-4000,-4000);sh.lineTo(4000,-4000);sh.lineTo(4000,4000);sh.lineTo(-4000,4000);sh.closePath();
   const hole=new THREE.Path();hole.moveTo(-HX,-HZ);hole.lineTo(-HX,HZ);hole.lineTo(HX,HZ);hole.lineTo(HX,-HZ);hole.closePath();sh.holes.push(hole);
   const g=new THREE.ShapeGeometry(sh);g.rotateX(-PI/2);
   const m=new THREE.Mesh(g,matGel);m.receiveShadow=true;scene.add(m);return m;
 })();
 /* Wasserfläche des Flusses: schmaler Streifen auf Wasserhöhe, leicht durchsichtig (Phong, vorhandene Lichter), Ufer verdeckt das Gelände */
-const flussWasser=FLU?(function(){
-  const NX=121,pos=[],idx=[],nor=[],uv=[];
-  for(let i=0;i<NX;i++){const x=-240+i*4,r=flussZ(x),wy=FLWL-.34*fordS(x);for(const o of[-1,0,1]){pos.push(x,wy,r+o*(FLHW+1));   // in der Furt unter dem Kies: dort liegt nur eine dünne Mulde, der helle Kies bleibt sichtbar
-    nor.push(0,1,0);uv.push(i*.4,o*.5+.5);}}
-  for(let i=0;i<NX-1;i++){const a=i*3;idx.push(a,a+3,a+1,a+1,a+3,a+4,a+1,a+4,a+2,a+2,a+4,a+5);}
-  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);
+function wasserMat(){
   const wc=({schnee:[132,160,176],wueste:[84,150,142],steppe:[100,128,122],wald:[58,104,100]})[GKL]||[84,136,152];
-  const m=new THREE.MeshPhongMaterial({color:lin(...wc).multiplyScalar(.55),specular:0x334455,shininess:70,transparent:true,opacity:.58,depthWrite:false,side:THREE.DoubleSide});GMATS.push(m);
+  const m=new THREE.MeshPhongMaterial({color:lin(...wc).multiplyScalar(.55),specular:0x1a2229,shininess:160,transparent:true,opacity:.58,depthWrite:false,side:THREE.DoubleSide});GMATS.push(m);
   m.onBeforeCompile=sh=>{
     Object.assign(sh.uniforms,{uDet:{value:TG},uWT:UWT});
     sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;').replace('#include <begin_vertex>','#include <begin_vertex>\nvWP=(modelMatrix*vec4(transformed,1.0)).xyz;');
@@ -2794,7 +2846,20 @@ outgoingLight=mix(outgoingLight,vec3(.17,.25,.34),fr*.55);diffuseColor.a=mix(dif
 #include <envmap_fragment>`);
   };
   m.customProgramCacheKey=()=>'wasser1';
+  return m;
+}
+const flussWasser=FLU?(function(){
+  const NX=GEL?301:121,pos=[],idx=[],nor=[],uv=[];
+  for(let i=0;i<NX;i++){const x=(GEL?-600:-240)+i*4,r=flussZ(x),wy=FLWL-.34*fordS(x);for(const o of[-1,0,1]){pos.push(x,wy,r+o*(FLHW+1));   // in der Furt unter dem Kies: dort liegt nur eine dünne Mulde, der helle Kies bleibt sichtbar
+    nor.push(0,1,0);uv.push(i*.4,o*.5+.5);}}
+  for(let i=0;i<NX-1;i++){const a=i*3;idx.push(a,a+3,a+1,a+1,a+3,a+4,a+1,a+4,a+2,a+2,a+4,a+5);}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);
+  const m=wasserMat();
   const me=new THREE.Mesh(g,m);me.renderOrder=2;me.receiveShadow=false;scene.add(me);return me;
+})():null;
+const meer=LP&&LP.ks?(function(){   // Meer an einer Flanke
+  const g=new THREE.PlaneGeometry(4000,7000);g.rotateX(-PI/2);const m=wasserMat();m.opacity=.8;m.color.multiplyScalar(.8);
+  const me=new THREE.Mesh(g,m);me.position.set(LP.ks*(FELD_X-12+2000),.12,0);me.renderOrder=2;scene.add(me);return me;
 })():null;
 // Grenzsteine am Spielfeldrand
 (function(){
@@ -3102,10 +3167,11 @@ const NEARGEO={laub:[],pinie:[],zypresse:[],olive:[],busch:[]},VEGGEO={},FERN={}
 const VEG={};     // Steine: {m,n,f}
 const LODV=[];    // Bäume/Büsche mit Fern-/Nahstufe
 (function(){
-  const L={laub:[],pinie:[],zypresse:[],olive:[],busch:[],stein:[]},CAP={laub:560,pinie:190,zypresse:150,olive:110,busch:560,stein:90};
+  const L={laub:[],pinie:[],zypresse:[],olive:[],busch:[],stein:[]},CAP=GEL?{laub:760,pinie:240,zypresse:170,olive:130,busch:700,stein:110}:{laub:560,pinie:190,zypresse:150,olive:110,busch:560,stein:90};
+  const nass=(x,z)=>!!(LP&&LP.ks&&kuestS(x,z)>-9);
   const zone=(x,z)=>Math.abs(x)<78&&Math.abs(z)<96;   // Aufstellungszone bleibt frei
-  const add=(t,x,z,s)=>{if(L[t].length>=CAP[t])return;if(KV.b<1&&t!=='busch'&&t!=='stein'&&t!=='olive'&&rnd()>KV.b)return;L[t].push([x,z,s,rnd()*TAU]);};
-  const baum=(r,h)=>GKL==='wald'?(r<.72?'laub':r<.86?'pinie':'zypresse'):GKL==='schnee'?(r<.3?'laub':r<.55?'pinie':'zypresse'):(r<(h>4?.25:.55)?'laub':r<(h>4?.7:.8)?'pinie':'zypresse');
+  const add=(t,x,z,s)=>{if(L[t].length>=CAP[t]||nass(x,z))return;if(KV.b<1&&t!=='busch'&&t!=='stein'&&t!=='olive'&&rnd()>KV.b)return;L[t].push([x,z,s,rnd()*TAU]);};
+  const baum=(r,h)=>GKL==='gemaessigt'?(r<.9?'laub':r<.96?'pinie':'zypresse'):GKL==='wald'?(r<.72?'laub':r<.86?'pinie':'zypresse'):GKL==='schnee'?(r<.3?'laub':r<.55?'pinie':'zypresse'):(r<(h>4?.25:.55)?'laub':r<(h>4?.7:.8)?'pinie':'zypresse');
   for(let k=0;k<WALD.length;k++){
     const p=WALD[k],sp=(Math.abs(p[0])>300||Math.abs(p[1])>240||Math.hypot(p[0],p[1])>300)?11:6.6;
     for(let x=p[0]-p[2]*1.2;x<=p[0]+p[2]*1.2;x+=sp)for(let z=p[1]-p[3]*1.2;z<=p[1]+p[3]*1.2;z+=sp){
@@ -3120,7 +3186,8 @@ const LODV=[];    // Bäume/Büsche mit Fern-/Nahstufe
     if(zone(x,z)||wald(x,z)>.2||wegD(x,z)<4)continue;grad(x,z);if(Math.hypot(_gx,_gz)>.25)continue;
     if(rnd()>.28)continue;const r=rnd();add(GKL==='mittelmeer'||GKL==='steppe'?(r<.5?'laub':r<.8?'pinie':'zypresse'):baum(r,0),x,z,.9+rnd()*.5);
   }
-  if(GKL==='mittelmeer')for(let x=-310;x<=-190;x+=13){const z=24+18*Math.sin(x*.011)+6*Math.sin(x*.037);add('zypresse',x,z+5.5,1.1);add('zypresse',x+6,z-5.5,1.05);}   // Zypressenallee
+  for(let k=0;k<FHECK.length;k+=2){const x=FHECK[k],z=FHECK[k+1];if(Math.abs(x)<92&&Math.abs(z)<84)continue;add(rnd()<.1&&GKL!=='steppe'?'laub':'busch',x,z,.7+rnd()*.5);}   // Hecken an Feldrändern
+  if(GKL==='mittelmeer')for(let x=-310;x<=-190;x+=13){const z=WG[0]+18*Math.sin(x*.011+WG[1])+6*Math.sin(x*.037+WG[1]);add('zypresse',x,z+5.5,1.1);add('zypresse',x+6,z-5.5,1.05);}   // Zypressenallee
   // Olivenhaine auf freiem, flachem Gelände
   for(let g=0,tries=0;g<Math.round(5*KV.olive)&&tries<400;tries++){
     const cx=(rnd()*2-1)*(HX-40),cz=(rnd()*2-1)*(HZ-40);
@@ -3155,7 +3222,7 @@ const LODV=[];    // Bäume/Büsche mit Fern-/Nahstufe
     const X=new Float32Array(n),Y=new Float32Array(n),Z=new Float32Array(n),V=new Uint8Array(n);
     for(let i=0;i<n;i++){
       const e=a[i],y=tree?e[2]*(.92+rnd()*.2):e[2];
-      q.setFromAxisAngle(ax,e[3]);sc.set(e[2]*(t==='zypresse'?.9:1),y,e[2]*(t==='zypresse'?.9:1));ps.set(e[0],H(e[0],e[1])-.15,e[1]);
+      q.setFromAxisAngle(ax,e[3]);sc.set(e[2]*(t==='zypresse'?.9:1),y,e[2]*(t==='zypresse'?.9:1));ps.set(e[0],HA(e[0],e[1])-.15,e[1]);
       m4.compose(ps,q,sc);for(let k=0;k<16;k++)M[i*16+k]=m4.elements[k];
       const v=.82+rnd()*.3,wm=rnd()*rnd();C[i*3]=v*(1+wm*.22);C[i*3+1]=v*(.96+rnd()*.06);C[i*3+2]=v*(.92-wm*.2+rnd()*.1);
       X[i]=e[0];Y[i]=ps.y;Z[i]=e[1];V[i]=(rnd()*3)|0;   // Formvariante: fest je Baum
@@ -3208,7 +3275,7 @@ function vegInfo(){   // Dreiecke je Art/Stufe und aktuelle Instanzzahlen
 
 /* ---- Feste Umgebungsteile (30.10.): Felsen, Gehöft oder Rundhäuser, Zäune, Mauern, Heu. Teile aus figuren/umgebung.json (ein Fetch), je Teil ein InstancedMesh mit Vertexfarben.
    Platzierung je Gefecht deterministisch (Saat aus dem Gefecht). Hindernisse sind Kreise (x,z,r), aus denen Soldaten herausgeschoben werden; Gras und Bäume weichen den Gebäuden. Die Balliste wird nicht verteilt, sondern von den Geschützeinheiten gezeichnet (baueGeschuetze). ---- */
-const UMW={},UMCAP={fels_gross:10,fels_mittel:24,fels_klein:48,fels_platte:12,haus_mittelmeer:2,rundhaus_kelt:4,flechtzaun:24,steinmauer:12,heuhaufen:8,balliste:24};
+const UMW={},UMCAP={fels_gross:10,fels_mittel:24,fels_klein:48,fels_platte:12,haus_mittelmeer:10,rundhaus_kelt:12,flechtzaun:24,steinmauer:12,heuhaufen:8,balliste:24};
 let UMD=null,UMFETCH=false;
 const HIND=[],HIW=Math.ceil(2*HX/8)+2,HIH=Math.ceil(2*HZ/8)+2,HGR=new Array(HIW*HIH).fill(null);   // Hindernisliste und 8-m-Raster
 let HN=0,_hx=0,_hz=0;
@@ -3307,7 +3374,7 @@ function umweltBauen(g){   // je Gefecht neu: Bodenkarte und Bäume zurücksetze
     let sd=7;const sk=String(g.id||'')+'|'+String(g.n||'')+'|'+(g.seiten||[]).join(',')+'|'+((g.einheiten||[]).length)+'|'+(g.saat||0);
     for(let i=0;i<sk.length;i++)sd=(Math.imul(sd,31)+sk.charCodeAt(i))|0;
     const rn=mulberry(sd>>>0);
-    const wue=GKL==='wueste',feind=(g.einheiten||[]).filter(e=>e.s===1),kel=!wue&&(g.umgebung==='kelt'||(g.umgebung!=='mittelmeer'&&feind.length&&feind.filter(e=>e.kultur==='keltisch').length>feind.length/2));
+    const wue=GKL==='wueste',feind=(g.einheiten||[]).filter(e=>e.s===1),kel=!wue&&(g.umgebung==='kelt'||(GEL&&GEL.dorf==='kelt')||(g.umgebung!=='mittelmeer'&&feind.length&&feind.filter(e=>e.kultur==='keltisch').length>feind.length/2));
     // Gehöft / Rundhäuser an einer Flanke: flachste Stelle aus 48 Versuchen
     const sg=rn()<.5?-1:1;let bx=sg*140,bz=40,bs=1e9;
     for(let t=0;t<48;t++){const x=sg*(128+rn()*36),z=12+rn()*56,sc=hoeheSpanne(x,z,11)*3+WF(x,z)*8+(wegD(x,z)<9?3:0)+(FLU&&Math.abs(z-flussZ(x))<FLHW+16?60:0);if(sc<bs){bs=sc;bx=x;bz=z;}}
@@ -3338,6 +3405,13 @@ function umweltBauen(g){   // je Gefecht neu: Bodenkarte und Bäume zurücksetze
       }
       teil('heuhaufen',(nh-1)/2*17+9,-3,rn()*TAU,1);
     }
+    if(GEL&&!wue){   // Dorf außerhalb des Kampffelds (22.12.)
+      let dx=0,dz=0,ds=1e9;for(let t=0;t<90;t++){const x=(rn()<.5?-1:1)*(222+rn()*62),z=(rn()*2-1)*190,sc=hoeheSpanne(x,z,24)*2+WF(x,z)*20+(FLU&&Math.abs(z-flussZ(x))<FLHW+30?60:0)+(LP.ks&&kuestS(x,z)>-34?90:0)+Math.hypot(x-bx,z-bz)*.02;if(sc<ds){ds=sc;dx=x;dz=z;}}
+      const hn=kel?'rundhaus_kelt':'haus_mittelmeer',w=UMW[hn];
+      if(w&&ds<40)for(let k=0;k<8;k++){const a=k*.8+rn()*.4,rr=k?13+rn()*17:0,x=dx+Math.cos(a)*rr,z=dz+Math.sin(a)*rr*1.2,sc=.9+rn()*.25;
+        if(Math.abs(x)>HX-6||FUSS.some(f=>Math.hypot(f[0]-x,f[1]-z)<f[2]+w.r*sc+1.5))continue;
+        if(umPut(hn,x,hoeheMin(x,z,w.r*sc*.7)-.04,z,rn()*TAU,sc)>=0)FUSS.push([x,z,w.r*sc+1.6]);}
+    }
     // Felsen: verstreut am Rand und auf Hügeln, nie in Kampfmitte und Aufstellungszonen (|x|<118 und |z|<100)
     const fm=wue||GTYP==='mountain'?1.6:1,felsen=[['fels_gross',Math.round(5*fm),.75,.5],['fels_platte',Math.round(6*fm),.75,.5],['fels_mittel',Math.round(11*fm),.75,.5],['fels_klein',Math.round(24*fm),.7,.6]];
     for(const[name,anz,s0,sv]of felsen){
@@ -3345,7 +3419,7 @@ function umweltBauen(g){   // je Gefecht neu: Bodenkarte und Bäume zurücksetze
       for(let t=0;t<400&&ok<anz;t++){
         const x=(rn()*2-1)*215,z=(rn()*2-1)*170;
         if(Math.abs(x)<118&&Math.abs(z)<100)continue;
-        if(WF(x,z)>.45||wegD(x,z)<4)continue;
+        if(WF(x,z)>.45||wegD(x,z)<4||(LP&&LP.ks&&kuestS(x,z)>-6))continue;
         const h=H(x,z);if(name!=='fels_klein'&&rn()>.2+Math.min(.8,Math.max(0,h)/6))continue;   // Hügel bevorzugt
         if(Math.hypot(x-bx,z-bz)<22)continue;
         if(FLU&&Math.abs(z-flussZ(x))<FLHW+6)continue;
@@ -3391,19 +3465,21 @@ function grasSchicht(n,R,bh,bw){
 vec2 bs=aSeed.xy*uP;
 vec2 wp=uCen+mod(bs-uCen+uP*.5,uP)-uP*.5;
 float dc=length(wp-uCen);
-vec4 sp=texture2D(uSplat,(wp-uSplO)*uSplK);
+vec4 sp=texture2D(uSplat,(wp-uSplO)*uSplK);vec4 fe=texture2D(uFeld,(wp-uSplO)*uSplK);
+float korn=fe.a*smoothstep(.22,.42,fe.r-fe.b),acker=fe.a*(1.0-smoothstep(.15,.24,fe.r))*step(fe.g,fe.r);   // Kornfeld hoch und dicht, Acker kahl
 float r1=fract(aSeed.w*17.31+aSeed.z*5.7),r2=fract(aSeed.w*53.77);
 float keep=(1.0-smoothstep(uRad*.55,uRad,dc))*(1.0-smoothstep(.2,.6,sp.r+(r2-.5)*.3))*(1.0-smoothstep(.3,.7,sp.a))*(1.0-smoothstep(.5,.9,sp.b)*.6);
 float horst=texture2D(uCloud,wp*.035).r;
 vec3 bl=cameraPosition-vec3(wp.x,hgt(wp),wp.y);
 float steil=smoothstep(.34,.58,bl.y/length(bl));   // von oben sähe man die gekreuzten Karten: dann in den Boden absenken
 keep*=1.0-steil;
-float sc=uBH*(.86+aSeed.w*.28)*(.92+horst*.16)*keep;
-float art=r1<${BLUMEN.toFixed(3)}*smoothstep(.45,.65,horst)*4.0?9.0:(r1>1.0-${DUERR.toFixed(3)}*(.4+sp.g*1.4)?8.0:(r2<.5?6.0:7.0));
+keep*=1.0-acker;
+float sc=uBH*(.86+aSeed.w*.28)*(.92+horst*.16)*keep*(1.0+korn*1.25);
+float art=korn>.4?(r1<.75?8.0:7.0):r1<${BLUMEN.toFixed(3)}*smoothstep(.45,.65,horst)*4.0?9.0:(r1>1.0-${DUERR.toFixed(3)}*(.4+sp.g*1.4)?8.0:(r2<.5?6.0:7.0));
 if(art==8.0)sc*=1.12;
 float cs=cos(aSeed.z*6.2832);float sn=sin(aSeed.z*6.2832);
 vec3 p=position;float tip=position.y;
-p.xz=vec2(p.x*cs-p.z*sn,p.x*sn+p.z*cs)*uBW*(.75+aSeed.w*.5)*(keep>0.0?1.0:0.0)*(art==8.0?.75:1.0);
+p.xz=vec2(p.x*cs-p.z*sn,p.x*sn+p.z*cs)*uBW*(.75+aSeed.w*.5)*clamp(keep*3.0-.05,0.0,1.0)*(art==8.0?.75:1.0);
 p.y*=sc;
 float vh=position.y*(1.0-steil);
 float ph=wp.x*.35+wp.y*.27;
@@ -3414,13 +3490,13 @@ vGU=vec2((mod(art,4.0)+.015+uv.x*.97)/4.0,(floor(art/4.0)+.015+uv.y*.97)/4.0);
 vec3 mk=makro(wp)*wsch(wp,uWT);
 vGK=step(7.5,art);
 vGH=vh;
-vGC=vGK>.5?vec3(wsch(wp,uWT))*(.46+r2*.2):groundCol(sp)*mk*mix(vec3(1.0),(.94+r2*.12)*mix(vec3(1.0),vec3(1.08,1.03,.82),step(.82,aSeed.z)),vh);`);
+vGC=vGK>.5?vec3(wsch(wp,uWT))*mix(vec3(.46+r2*.2),vec3(1.0,.86,.6)*(.8+r2*.3),korn):mix(groundCol(sp),fe.rgb,fe.a*.93)*mk*mix(vec3(1.0),(.94+r2*.12)*mix(vec3(1.0),vec3(1.08,1.03,.82),step(.82,aSeed.z)),vh);`);
     sh.fragmentShader=sh.fragmentShader.split('gl_FrontFacing').join('true')
       .replace('#include <common>','#include <common>\nuniform sampler2D uAtlas;varying vec2 vGU;varying vec3 vGC;varying float vGK;varying float vGH;')
       .replace('#include <map_fragment>',`vec4 gt=texture2D(uAtlas,vGU);
 diffuseColor=vec4(vGK>.5?pow(gt.rgb,vec3(2.2))*vGC:vGC*mix(vec3(1.0),clamp(gt.rgb/vec3(.5,.51,.47),.74,1.3),vGH),gt.a);`);
   };
-  mat.customProgramCacheKey=()=>'gras2';GMATS.push(mat);
+  mat.customProgramCacheKey=()=>'gras3';GMATS.push(mat);
   const m=new THREE.Mesh(ig,mat);m.frustumCulled=false;scene.add(m);GRAS.push({m,uni,max:n});return m;
 }
 grasSchicht(Math.round(13000*KV.gras),24,.35,.4);  // nah, dicht (Wadenhöhe 0,25–0,4 m)
@@ -3431,7 +3507,7 @@ sun.color.set(0xffdcac);sun.intensity=2.45;hemi.color.set(0xb2c8f2);hemi.groundC
 if(GKL==='schnee'){sun.intensity*=.8;hemi.intensity*=.85;hemi.groundColor.set(0x8890a0);}else if(GKL==='wueste'){sun.intensity*=.88;hemi.intensity*=.9;}
 /* ---- Himmel (Kuppel mit Verlauf, Sonnenhof, Wolken), Dunst, ferne Hügelketten ---- */
 const SD=new THREE.Vector3(-.60,.50,.45).normalize();   // Richtung zur Sonne (tief, von rechts vorn)
-const HZK=({wueste:[[228,214,190],[100,138,192]],schnee:[[212,220,230],[112,138,176]],wald:[[198,210,220],[74,114,178]],steppe:[[220,216,204],[84,126,190]]})[GKL]||[[214,216,214],[76,118,184]];
+const HZK=({gemaessigt:[[206,216,222],[70,114,182]],wueste:[[228,214,190],[100,138,192]],schnee:[[212,220,230],[112,138,176]],wald:[[198,210,220],[74,114,178]],steppe:[[220,216,204],[84,126,190]]})[GKL]||[[214,216,214],[76,118,184]];
 const HOR=disp(...HZK[0]),ZEN=disp(...HZK[1]),SUNC=disp(255,218,160);
 let FOG_N=55,FOG_F=2500,DECK=0;
 {   // Wetter: Dunst/Himmel/Licht (nur Farb- und Intensitätswerte, keine neue Beleuchtung)
@@ -3751,7 +3827,7 @@ const TON_ANTEIL={tod:.25,treffer:.3,wiehern:.6,pferd_tod:.35};   // 30.10. Mori
 function ereignis(typ,x,z){evZ[typ]=(evZ[typ]||0)+1;if(tonAn&&!(TON_ANTEIL[typ]&&Math.random()>TON_ANTEIL[typ]))TON.ereignis(typ,x,z);}
 
 function einheitenAnlegen(){
-  verstLetzt[0]=verstLetzt[1]=-99;U.length=0;cHead.fill(-1);sCell.fill(-1);sSt.fill(S_WEG);sGen.fill(0);genTonSetzen();FK[0].s=FK[0].a=FK[1].s=FK[1].a=0;
+  verstLetzt[0]=verstLetzt[1]=-99;HALT[0]=HALT[1]=false;U.length=0;cHead.fill(-1);sCell.fill(-1);sSt.fill(S_WEG);sGen.fill(0);genTonSetzen();FK[0].s=FK[0].a=FK[1].s=FK[1].a=0;
   for(const k in zaehler)zaehler[k]=0;for(const k in G)G[k]=0;for(const k in evZ)evZ[k]=0;gA.fill(0);sAmmo.fill(0);
   NU=ROSTER.length;NA=NU*PRO;
   ROSTER.forEach((r,i)=>{
@@ -3763,7 +3839,7 @@ function einheitenAnlegen(){
       occ:new Int16Array(PRO).fill(-1),charge:0,runT:0,engaged:false,kT:0,sperre:0,kontakt:false,nahF:false,foeU:-1,curSpeed:0,aiT:Math.random()*.5,
       wpK:-1,wpS:0,stX:0,stZ:0,feindD:999,sarT:0,fx:0,fz:(side===0?-1:1),fAng:0,fled:0,flank:1,pr:0,loose:0,startX:r.x,startZ:r.z,
       mx:r.x,mz:r.z,sn:np,ax:0,az:0,an:0,nF:0,fatS:0,nL:np,cnt:new Int16Array(NU),
-      lebend:np,kaempfend:0,muede:0,hoehe:0,dAcc:0,
+      lebend:np,kaempfend:0,muede:0,hoehe:0,dAcc:0,linie:!K.reit&&!K.ele&&!K.art,lnN:0,nahE:-1,lueck:2,ringT:0,ringZ:16+Math.random()*10,pauseT:0,stoss:false,wendT:0,
       gen:r.tag==='gen',gname:r.fname||'Feldherr',auraW:Math.max(1,Math.min(1.6,r.aura||1)),genId:-1,genAlive:false,genHP0:1,genWund:false,aura:0,m0:K.mor,anfT:0,festT:0,druck:0,kiW:0,reserve:false,fern:K.fern||null,fBef:-1,fZ:-1,plaenk:true,rueck:false,zurueck:false,beschuss:0,schiessT:0,mun:K.fern?K.fern.vorrat*np:0,munS:0,eng:true,fk:1,gef:0,weichT:0,fa:null,faV:1,faNoRun:false,salveT:0,salveVerbr:false,vers:false,aufT:0};
     if(r.verst){u.state='wartet';u.ank={t:Math.max(0,+r.verst.t||60),rand:r.verst.rand==='links'||r.verst.rand==='rechts'?r.verst.rand:'hinten'};}
     U.push(u);
@@ -3771,7 +3847,7 @@ function einheitenAnlegen(){
       const id=i*PRO+s;
       sKit[id]=KITIX[r.paket];sUnit[id]=i;sTon.fill(-1,id*4,id*4+4);if(!K.ele)tonSetzen(id,u);sSide[id]=side;sSt[id]=r.verst?S_WEG:S_FORM;sAct[id]=0;sSlot[id]=s;u.occ[s]=id;sMov[id]=0;sFoe[id]=-1;sAtt[id]=-1;sTgt[id]=-1;sFace[id]=-1;
       sJit[id]=.88+Math.random()*.24;sJX[id]=(Math.random()-.5)*.5;sJZ[id]=(Math.random()-.5)*.5;sJR[id]=(Math.random()-.5)*.14;
-      sHP[id]=K.hp;sFat[id]=0;sDelay[id]=0;sCool[id]=K.fern?Math.random()*K.fern.nachl[1]:Math.random()*.8;sAmmo[id]=K.fern?K.fern.vorrat:0;sVar[id]=Math.random()<.5?1:0;sRet[id]=Math.random()*.2;sBackT[id]=Math.random()*2;
+      sHP[id]=K.hp;sFat[id]=0;sFrei[id]=0;sDelay[id]=0;sCool[id]=K.fern?Math.random()*K.fern.nachl[1]:Math.random()*.8;sAmmo[id]=K.fern?K.fern.vorrat:0;sVar[id]=Math.random()<.5?1:0;sRet[id]=Math.random()*.2;sBackT[id]=Math.random()*2;
       sPX[id]=NOGOAL;sPZ[id]=0;sVX[id]=sVZ[id]=0;sKX[id]=sKZ[id]=0;sJub[id]=0;sNAtt[id]=0;sFOff[id]=0;sFA[id]=0;sFSp[id]=1;
       sRt[id]=K.reit?1:0;sRad[id]=K.ele?1.6:K.reit?.75:.375;sCh[id]=0;sRush[id]=0;sImp[id]=0;pT[id]=0;sSd[id]=K.ele?-1:Math.random()<.5?1:-1;pCur[id]=-1;
       sMk[id]=K.reit?(K.ele?EFK:PFK):255;sPanK[id]=0;sPan[id]=0;sTr[id]=0;sTw[id]=0;sTT[id]=0;sHurt[id]=0;
@@ -3908,8 +3984,58 @@ function slotFrei(u,id){   // Hintermann der Spalte rückt nach
   const br=u.br,c=slot%br;
   for(let r=(slot/br)|0;r<u.tief-1;r++){const s1=r*br+c,s2=(r+1)*br+c;u.occ[s1]=u.occ[s2];if(u.occ[s1]>=0)sSlot[u.occ[s1]]=s1;u.occ[s2]=-1;}
   u.occ[(u.tief-1)*br+c]=-1;
+  if(u.linie&&u.occ[c]<0){   // Spalte leer: letzter Mann der vollsten Spalte schließt die Lücke
+    let bc=-1,bn=1;for(let q=0;q<br;q++){let n=0;while(n<u.tief&&u.occ[n*br+q]>=0)n++;if(n>bn||(n===bn&&bc>=0&&Math.abs(q-c)<Math.abs(bc-c))){bn=n;bc=q;}}
+    if(bc>=0&&bn>1){const s2=(bn-1)*br+bc,m=u.occ[s2];u.occ[s2]=-1;u.occ[c]=m;sSlot[m]=c;}
+  }
 }
 
+/* ---- Linienkampf (22.12.): Fußtruppen fechten in Reihe und Glied statt im Knäuel.
+   Quellen für das Modell: Sabin, The Face of Roman Battle (Schübe mit Atempausen, Sieger meist um 5 % Verluste); Krentz, Casualties in Hoplite Battles (Verlierer grob das Dreifache, das meiste auf der Flucht).
+   - Jeder Mann bleibt an seinem Platz angeleint (LEINE je Glied); nur vorn wird gefochten, hinten nachgerückt (slotFrei).
+   - Der Anker der Einheit hält die Fühlung: rückt nach, weicht unter Druck, langsamer bergauf.
+   - Ringen 16-26 s, dann Atempause 5-7 s: beide Linien lösen sich auf etwa 3 m, müde Männer vorn werden abgelöst.
+   - Wer an den Enden keinen Gegner hat, schwenkt nach einigen Sekunden ein (Umfassung). ---- */
+const LSCHILD=.84,LTAKT=1.85,LEINE=[1.7,1.15,.6,.45],sFrei=new Float32Array(60*64);
+function gliedVon(i){const u=U[sUnit[i]];return(sSlot[i]/u.br)|0;}
+function abloesen(u){   // Atempause: müde Männer des ersten Glieds tauschen mit dem Hintermann
+  for(let c=0;c<u.br;c++){const a=u.occ[c],b=u.occ[u.br+c];if(a<0||b<0||sFat[a]<sFat[b]+.04||a===u.genId||b===u.genId)continue;u.occ[c]=b;u.occ[u.br+c]=a;sSlot[b]=c;sSlot[a]=u.br+c;sFoe[a]=sFoe[b]=-1;}
+}
+function linienTick(u,dt){   // je Kampfschritt: Fühlung, Ringen und Atempause
+  let n=0,g=0;const K=u.def;
+  for(let c=0;c<u.br;c++){const i=u.occ[c];if(i<0||sSt[i]!==S_KAMPF)continue;const f=sFoe[i];
+    if(f>=0&&sSt[f]<=S_KAMPF){const dx=sX[f]-sX[i],dz=sZ[f]-sZ[i];if(dx*Math.sin(u.f)+dz*Math.cos(u.f)>0){n++;g+=Math.sqrt(dx*dx+dz*dz)-K.reach-(K.sar?.5:0);}}}
+  if(u.foeU>=0&&!gone(U[u.foeU]))u.nahE=u.foeU;else{const e=naechster(u,true);u.nahE=e&&Math.hypot(e.mx-u.mx,e.mz-u.mz)<30?e.i:-1;}   // Fühlung fehlt: auf den nächsten zu
+  u.lnN=n;u.lueck=n?g/n:2;
+  if(n>=2&&u.lueck<.7)u.stoss=false;
+  const F=u.nahE>=0?U[u.nahE]:null;
+  if(u.pauseT>0){u.pauseT-=dt;if(!F||!F.linie||F.pauseT<=0||u.flank>1)u.pauseT=0;if(u.pauseT<=0){u.ringT=0;}return;}
+  if(n>=2)u.ringT+=dt;
+  if(F&&F.linie&&F.nahE===u.i&&u.ringT>u.ringZ&&F.ringT>8&&u.flank<=1&&F.flank<=1&&F.pauseT<=0&&F.state!=='flieht'&&!(u.fa==='schildwall'&&F.fa==='schildwall')){
+    u.pauseT=F.pauseT=5+Math.random()*2;u.ringZ=16+Math.random()*10;F.ringZ=16+Math.random()*10;abloesen(u);abloesen(F);zaehler.pausen=(zaehler.pausen||0)+1;}
+}
+function linienAnker(u,dt){   // Anker im Nahkampf (ersetzt das Nachziehen auf den Schwerpunkt)
+  const F=u.nahE>=0?U[u.nahE]:null;let v=0;
+  if(F&&F.sn>0){
+    const dx=F.mx-u.cx,dz=F.mz-u.cz,h=Math.atan2(dx,dz),df=wrap(h-u.f),ad=Math.abs(df);
+    if(ad<1.1||u.lnN===0)u.wendT+=dt;else u.wendT=0;
+    if(ad<1.1)u.f+=Math.max(-.35*dt,Math.min(.35*dt,df));else if(u.wendT>1.5&&u.lnN===0)u.f+=Math.max(-.8*dt,Math.min(.8*dt,df));   // vorn frei: Front zum Gegner drehen
+    if(F.state==='flieht')v=u.stance==='halten'&&u.side===0?0:2.2;   // Verfolgung, außer der Spieler lässt halten
+    else if(u.pauseT>0){const D=(F.cx-u.cx)*Math.sin(u.f)+(F.cz-u.cz)*Math.cos(u.f),so=(u.tief-1)/2*u.abz+(F.tief-1)/2*F.abz+3.4;v=D<so?-.75:0;}
+    else{
+      const halten=u.stance==='halten'&&u.atkT<0&&!u.hasDest;
+      v=u.stoss&&u.charge>0?Math.min(u.def.run*.85,u.lueck*2+.6):Math.max(-.35,Math.min(halten?.45:1.1,(u.lueck-.15)*1.1));
+      if(ad<1.1&&F.linie&&Math.abs(wrap(F.f-u.f))>2){   // Front gegen Front: Abstand der ersten Glieder regeln, Blöcke schieben sich nicht ineinander
+        const D=(F.cx-u.cx)*Math.sin(u.f)+(F.cz-u.cz)*Math.cos(u.f),so=(u.tief-1)/2*u.abz*u.fk+(F.tief-1)/2*F.abz*F.fk+Math.max(u.def.reach,F.def.reach)+.25+(u.def.sar||F.def.sar?.5:0);u.lueckF=D-so;
+        v=u.stoss&&u.charge>0&&u.lueckF>.3?Math.min(u.def.run*.85,u.lueckF*1.5+.3):Math.max(-1.6,Math.min(halten?.45:1.1,u.lueckF*(u.lueckF<0?1.6:.8)));if(u.lueckF<.4)u.stoss=false;
+      }
+      if(ad>1.1)v*=.2;
+      if(u.pr>.1)v-=.75*u.pr;   // unterlegene Linie wird zurückgedrückt, die andere rückt über die Lücke nach
+    }
+  }
+  if(v){const sx=Math.sin(u.f),sz=Math.cos(u.f);grad(u.cx,u.cz);const st=(_gx*sx+_gz*sz)*(v>0?1:-1);v*=st>0?Math.max(.45,1-st*2.2):1;u.cx+=sx*v*dt;u.cz+=sz*v*dt;}
+  if(u.sn>0){const ex=u.mx-u.cx,ez=u.mz-u.cz,l=Math.hypot(ex,ez);if(l>3.5){const k=Math.min(1,dt*.8)*(l-3.5)/l;u.cx+=ex*k;u.cz+=ez*k;}}
+}
 /* ====================================================================================================
    4  KAMPFREGELN  (feste Schritte 20 Hz; Verluste nur aus Zweikämpfen)
    ==================================================================================================== */
@@ -3936,7 +4062,7 @@ function floh(u){
     sSt[id]=S_FLIEH;sFoe[id]=-1;sAct[id]=0;sKX[id]=sKZ[id]=0;sDelay[id]=Math.random()*.7;
     sFOff[id]=(Math.random()-.5)*.87;sFSp[id]=.9+Math.random()*.25;sFA[id]=u.fAng+sFOff[id];zaehler.fliehende++;}
   // Nachbarflucht nur, wenn die Nachbareinheit selbst schon Verluste hat oder bedrängt ist
-  for(const v of U)if(v.side===u.side&&v!==u&&!gone(v)&&v.state!=='flieht'&&(v.strength<v.np||v.engaged)&&Math.hypot(v.cx-u.cx,v.cz-u.cz)<70)v.morale-=4;
+  for(const v of U)if(v.side===u.side&&v!==u&&!gone(v)&&v.state!=='flieht'&&(v.strength<v.np||v.engaged)&&Math.hypot(v.cx-u.cx,v.cz-u.cz)<60)v.morale-=v.linie?7:4;
   if(sel===u.i)uiAuswahl();
 }
 function soldatWeg(i){   // Flüchtling verlässt das Feld
@@ -3947,6 +4073,7 @@ function beginEngage(u){
   let foe=null,bd=1e9;
   for(const v of U){if(v.side===u.side||gone(v))continue;const d=Math.hypot(v.mx-u.mx,v.mz-u.mz);if(d<bd){bd=d;foe=v;}}
   if(u.runT>0&&foe){ereignis('kriegsgeschrei',u.mx,u.mz);u.charge=u.reit?1.5:2;if(!u.reit)foe.morale-=3+(u.def.ans>1.6?4:0);if(u.ele){foe.morale-=7;zaehler.furcht++;}}   // Ansturm (Reiterei: Wirkung erst beim Aufprall, aufprall())
+  u.stoss=u.runT>0;u.nahE=foe?foe.i:-1;u.ringT=0;u.pauseT=0;u.wendT=0;
   let arm=0;
   for(let s=0;s<PRO;s++){const id=u.occ[s];if(id<0||sSt[id]!==S_FORM)continue;
     sSt[id]=S_KAMPF;sDelay[id]=Math.random()*.3;sRet[id]=Math.random()*.2;sPX[id]=NOGOAL;
@@ -3961,14 +4088,17 @@ function endEngage(u){
 function suche(i){   // Gegner für Soldat i; setzt sFoe oder das Drängel-Ziel sPX/sPZ
   const side=sSide[i],cx=((sX[i]-GX0)/ZELLE)|0,cz=((sZ[i]-GZ0)/ZELLE)|0;
   let best=-1,bs=1e12,near=-1,nd=1e12;
+  const uL=U[sUnit[i]],ln=uL.linie,gl=ln?Math.min(3,(sSlot[i]/uL.br)|0):0;let R2=1e12;
+  if(ln){let R=[3.6,2.9,2.3,2.1][gl];if(uL.def.sar)R+=1.3;if(uL.stoss)R+=1.6;if(sFrei[i]>3&&gl<2)R=6.5;const F=uL.foeU>=0?U[uL.foeU]:null;if(F&&F.state==='flieht'&&uL.lnN<2)R=7;R2=R*R;}
   const a=sAtt[i];   // bevorzugt der, der mich angreift -> echte Paare
-  if(a>=0&&sSt[a]===S_KAMPF&&sFoe[a]===i&&sNAtt[a]<(sRad[a]>1?6:MAXANG)){const dx=sX[a]-sX[i],dz=sZ[a]-sZ[i];if(dx*dx+dz*dz<64)best=a;}
+  if(a>=0&&sSt[a]===S_KAMPF&&sFoe[a]===i&&sNAtt[a]<(sRad[a]>1?6:MAXANG)){const dx=sX[a]-sX[i],dz=sZ[a]-sZ[i];if(dx*dx+dz*dz<(R2<64?R2:64))best=a;}
   for(let pass=0;pass<2&&best<0;pass++){
+    if(ln&&pass&&R2<40)break;
     const R=pass?SUCH2:SUCH1,g0=Math.max(0,cx-R),g1=Math.min(GW-1,cx+R),h0=Math.max(0,cz-R),h1=Math.min(GH-1,cz+R);
     for(let gz=h0;gz<=h1;gz++)for(let gx=g0;gx<=g1;gx++){
       for(let j=cHead[gz*GW+gx];j>=0;j=sNext[j]){
         if(sSide[j]===side||sSt[j]>S_FLIEH)continue;
-        const dx=sX[j]-sX[i],dz=sZ[j]-sZ[i],d2=dx*dx+dz*dz;
+        const dx=sX[j]-sX[i],dz=sZ[j]-sZ[i],d2=dx*dx+dz*dz;if(d2>R2)continue;
         if(d2<nd){nd=d2;near=j;}
         if(sNAtt[j]>=(sRad[j]>1?6:MAXANG))continue;
         const sc=d2+sNAtt[j]*6+(sSt[j]===S_FLIEH?40:0);
@@ -3977,7 +4107,7 @@ function suche(i){   // Gegner für Soldat i; setzt sFoe oder das Drängel-Ziel 
     }
   }
   if(best>=0){sFoe[i]=best;sNAtt[best]++;sAtt[best]=i;sPX[i]=NOGOAL;return;}
-  sFoe[i]=-1;
+  sFoe[i]=-1;if(ln){sPX[i]=NOGOAL;return;}
   if(near>=0){sPX[i]=sX[near];sPZ[i]=sZ[near];}
   else{const e=naechster(U[sUnit[i]],false)||naechster(U[sUnit[i]],true);if(e){sPX[i]=e.mx;sPZ[i]=e.mz;}else sPX[i]=NOGOAL;}
 }
@@ -3989,7 +4119,7 @@ function startSwing(i,f){
   else if(r<.35){ci=Math.random()<.4?C.schlag_a_b:C.schlag_a;dm=1;}else if(r<.6){ci=Math.random()<.4?C.schlag_b_b:C.schlag_b;dm=1.5;}else if(r<.85){ci=C.schlag_c;dm=1.1;}else{ci=C.schild_stoss;dm=.5;}
   const dur=setClip(i,ci,sJit[i]*(1-.15*sFat[i]),true);
   sAct[i]=A_SCHLAG;sAT[i]=0;sDur[i]=dur;sHitT[i]=dur*.5;sReaT[i]=Math.max(0,dur*.5-.15);sPh[i]=0;sDmg[i]=dm;sTgt[i]=f;sOut[i]=0;
-  sPer[i]=(1.1+Math.random()*.7)*(1+.4*sFat[i]);
+  sPer[i]=(1.1+Math.random()*.7)*(1+.4*sFat[i])*(U[sUnit[i]].linie?LTAKT:1);
   sFat[i]=Math.min(1,sFat[i]+.02*WFATK);zaehler.schlaege++;
 }
 /* Ergebnis des Schlags festlegen (kurz vor dem Treffer) und Verteidiger reagieren lassen */
@@ -3999,8 +4129,8 @@ function reaktion(i){
   const UA=U[sUnit[i]],A=UA.def,D=U[sUnit[j]].def;
   if(sRt[j]&&(sCh[j]===1||sRush[j]>0)){sOut[i]=Math.random()<.5?0:3;return;}   // anstürmender Reiter: keine Abwehrbewegung, wird nicht aufgehalten (Treffer wirken weiter)
   const dh=H(sX[i],sZ[i])-H(sX[j],sZ[j]);                       // Höhenunterschied Angreifer − Verteidiger
-  const hang=Math.max(-.12,Math.min(.15,dh*.03));                // bergab +, bergauf −  (höchstens +15 % / −12 %)
-  const ansF=UA.charge>0?1+(A.ans-1)*.7*(1+(dh>0?Math.min(.35,dh*.06):0)):1;   // Ansturm bergab wuchtiger
+  const nei=dh/Math.max(.8,Math.hypot(sX[i]-sX[j],sZ[i]-sZ[j])),hang=Math.max(-.18,Math.min(.22,nei*.75));   // Neigung zählt (22.12.): bergab bis +22 %, bergauf bis −18 %
+  const ansF=UA.charge>0?1+(A.ans-1)*.7*(1+(nei>0?Math.min(.35,nei*1.2):0)):1;   // Ansturm bergab wuchtiger
   const ang=Math.abs(wrap(Math.atan2(sX[i]-sX[j],sZ[i]-sZ[j])-sR[j]));
   const pikeF=(D.pike&&UA.charge>0&&ang<1.15)?1.5:1;      // Pike: Abwehr gegen Ansturm von vorn ×1,5
   const reitM=(A.reit&&!(UA.charge>0))?.8:1;   // Reiter im Nahkampf ohne Schwung: schwächer
@@ -4010,7 +4140,9 @@ function reaktion(i){
   const pP=(ang<1.15&&!fliehend&&!steif)?Math.max(.08,Math.min(.65,.42/ratio))*(busy?.5:1):0;     // Parade nur von vorn
   const pD=(ang<2.4&&!fliehend&&!steif)?Math.max(.02,Math.min(.3,.16/ratio*(1-sFat[j])))*(busy?.6:1):0;   // Ausweichen nicht von hinten
   const r=Math.random();
-  const out=r<pP?1:r<pP+pD?2:3;sOut[i]=out;
+  let out=r<pP?1:r<pP+pD?2:3;
+  if(out===3&&UD.linie&&ang<1.15&&!fliehend&&!steif&&UD.pauseT<=0&&Math.random()<LSCHILD*(D.schild>0?1:.8)*(1-.35*sFat[j])/(UA.charge>0?Math.max(1,A.ans*.8):1))out=1;   // geschlossene Reihe: von vorn trifft fast alles nur Schild und Deckung (22.12.)
+  sOut[i]=out;
   if(out===3)return;
   if(busy)sCool[j]=.3;
   let ci;
@@ -4021,7 +4153,7 @@ function reaktion(i){
 }
 function wirkung(i){
   const j=sTgt[i];if(j<0||sSt[j]>S_FLIEH)return;
-  const dx=sX[j]-sX[i],dz=sZ[j]-sZ[i],r=U[sUnit[i]].def.rg+.8+(sRad[j]>1?1.3:0);
+  const dx=sX[j]-sX[i],dz=sZ[j]-sZ[i],r=U[sUnit[i]].def.rg+.8+(sRad[j]>1?1.3:0)+(U[sUnit[i]].linie&&U[sUnit[i]].def.speer?Math.min(3,gliedVon(i))*(U[sUnit[i]].def.sar?1.15:.55)+(U[sUnit[i]].def.sar?.5:0):0);
   if(dx*dx+dz*dz>r*r)return;   // Ziel weggetreten: Fehlschlag
   let out=sOut[i];
   if(out!==3&&sAct[j]===A_TREFFER)out=3;   // inzwischen von anderem getroffen: keine Abwehr mehr
@@ -4067,7 +4199,7 @@ function sterbeDir(j,dx,dz,ua,fm){   // (dx,dz) zeigt vom Gefallenen zum Angreif
   slotFrei(u,j);u.strength--;u.gef++;gefallen[u.side]++;zaehler.kills++;if(ua&&ua!==u)ua.kills=(ua.kills||0)+1;   // Abschüsse je Einheit (31.10., R7: Erfahrung in der Kampagne)
   staub(sX[j],sZ[j],2,1.3,.4);
   {const ex=-dx,ez=-dz,el=Math.hypot(ex,ez)+1e-6,f=von_vorn?1:-1;blutFleck(sX[j]+ex/el*.7*f,sZ[j]+ez/el*.7*f,1.4);}   // Lache unter dem Körper (fällt vom Schlag weg)
-  u.morale-=0.6*fm;                       // je Gefallenem (30.10.: 1,2 brach zu schnell)
+  u.morale-=(u.linie?2.1*40/Math.max(20,u.np):.6)*fm;   // je Gefallenem; Linienkampf (22.12.): weniger, aber schwerer wiegende Verluste
   ua.morale=Math.min(ua.def.mor,ua.morale+.25);
   if(u.strength<=0){u.strength=0;u.state=u.fled>0?'geflohen':'aufgerieben';}
   if(j===u.genId&&u.genAlive)genFaellt(u,ua);
@@ -4140,7 +4272,7 @@ function fernZiel(u){   // Ziel-Einheit u.fZ : befohlene, sonst nächste in Reic
   const R=Math.min(F.reich+3,WSICHT);
   if(u.fBef>=0){const T=U[u.fBef];if(T.side!==u.side&&!gone(T)&&T.sn>0&&!T.vers){if(Math.hypot(T.mx-u.mx,T.mz-u.mz)<=R){u.fZ=u.fBef;return;}}else u.fBef=-1;}
   let bd=R;
-  for(const v of U){if(v.side===u.side||gone(v)||v.sn<=0||v.vers)continue;const d=Math.hypot(v.mx-u.mx,v.mz-u.mz);if(d<bd){bd=d;u.fZ=v.i;}}
+  for(const v of U){if(v.side===u.side||gone(v)||v.sn<=0||v.vers)continue;const d=Math.hypot(v.mx-u.mx,v.mz-u.mz)/(1+Math.max(-.12,Math.min(.25,(u.hoehe-v.hoehe)*.02)));if(d<bd){bd=d;u.fZ=v.i;}}   // von oben weiter (22.12.)
 }
 function artSchuetze(u,i){   // Geschütz: nur der erste lebende, nicht fliehende Mann der Bedienung schießt
   const c=u.art.crew,b=((sSlot[i]/c)|0)*c;
@@ -4319,17 +4451,21 @@ function kampfTick(dt){
       continue;
     }
     let f=sFoe[i];
+    if(u.linie){if(f>=0)sFrei[i]=0;else if(u.lnN>1&&u.pauseT<=0)sFrei[i]+=dt;}
     if(f>=0){u.nF++;const dx=sX[f]-sX[i],dz=sZ[f]-sZ[i];if(dx*dx+dz*dz<4.5)u.kaempfend++;}
     if(sAct[i]!==A_NIX||sDelay[i]>0||sCh[i]===1||sPanK[i]||sTr[i]>0)continue;
     if(f>=0&&sRet[i]<=0){const dx=sX[f]-sX[i],dz=sZ[f]-sZ[i];if(dx*dx+dz*dz>12.25){sNAtt[f]--;sFoe[i]=-1;f=-1;}}
     if(f<0&&sRet[i]<=0){suche(i);f=sFoe[i];sRet[i]=.2+Math.random()*.2;}
     if(f<0)continue;
     const dx=sX[f]-sX[i],dz=sZ[f]-sZ[i],d2=dx*dx+dz*dz,K=u.def,rg=K.rg+(sRad[f]>1?1.3:0);   // Elefanten sind groß: Schlagweite wächst
-    if(sCool[i]<=0&&d2<rg*rg){startSwing(i,f);continue;}
-    if(u.pr>.12&&sBackT[i]<=0&&d2<4){   // unterlegene Seite weicht Schritt für Schritt zurück
+    if(u.linie&&u.pauseT>0)continue;
+    const rgL=u.linie&&K.speer?rg+Math.min(3,(sSlot[i]/u.br)|0)*(K.sar?1.15:.55)+(K.sar?.5:0):rg;   // Speere der hinteren Glieder reichen nach vorn, Sarissen aus drei Gliedern
+    if(sCool[i]<=0&&d2<rgL*rgL){startSwing(i,f);continue;}
+    if(!u.linie&&u.pr>.12&&sBackT[i]<=0&&d2<4){   // unterlegene Seite weicht Schritt für Schritt zurück
       sBackT[i]=(1.6+Math.random()*2.4)/(.6+u.pr*1.5);rueckweichen(i,f);
     }
   }
+  for(const u of U)if(u.linie&&u.engaged&&!gone(u)&&u.state!=='flieht')linienTick(u,dt);
   // --- Einheiten: Druck, Moral
   for(const u of U){
     if(gone(u))continue;
@@ -4350,7 +4486,8 @@ function kampfTick(dt){
       const dH=u.hoehe-F.hoehe;u.pr*=dH>2?.85:dH<-2?1.12:1;   // Hügelkuppe: wer oben steht, wankt weniger (Sicht/Moral)
       if(u.pr>1)u.pr=1;
       if(u.pr>.3)u.morale-=.35*u.pr*dt;                 // Übermacht im Zweikampf
-      if(u.flank>1)u.morale-=1.5*dt;                     // Flanke / Rücken
+      if(u.flank>1)u.morale-=(u.linie?(u.flank>1.6?3.2:1.8):1.5)*dt;                     // Flanke / Rücken
+      if(u.linie&&u.lnN)u.morale-=.13*(.5+u.muede)*dt;   // Zermürbung
     }else if(!u.engaged){u.morale=Math.min(u.def.mor,u.morale+1.2*dt);}
     if(u.druck)u.morale-=u.druck*dt;   // nur für Tests: gleichmäßiger Moralverlust je Sekunde
     if(u.aura>0){const d=u.morale-u.m0;if(d<0)u.morale=u.m0+d*(1-.35*u.aura);   // Aura: Moralverlust ×0,65 (bei Stärke 1), Erholung schneller
@@ -4361,7 +4498,9 @@ function kampfTick(dt){
     if(u.morale<FLIEH_MORAL&&u.strength>0)floh(u);
   }
   // --- Fluchtrichtung weg vom nächsten Feind (je Soldat gestreut)
-  for(const u of U){if(u.state!=='flieht'||gone(u))continue;
+  for(const u of U){if(u.state!=='flieht'){u.fluT=0;continue;}if(gone(u))continue;
+    if(u.anfT>0)u.anfT=Math.max(0,u.anfT-dt);   // Anfeuern läuft auch auf der Flucht ab
+    u.fluT=(u.fluT||0)+dt;if(u.fluT>70){for(let s=0;s<PRO;s++){const id=u.i*PRO+s;if(sSt[id]===S_FLIEH)soldatWeg(id);}continue;}   // versprengt: verlässt das Feld endgültig
     const e=naechster(u,true);let dx=u.fx,dz=u.fz;
     if(e){dx=u.cx-e.cx;dz=u.cz-e.cz;const l=Math.hypot(dx,dz)||1;dx/=l;dz/=l;}
     u.fx=dx;u.fz=dz;u.fAng=Math.atan2(dx,dz);}
@@ -4639,6 +4778,15 @@ function reitKI(u){
   }
   auftrag(u,best.i,true);
 }
+const HALT=[false,false];   // Höhenstellung aufgegeben, je Seite
+function hoeheHalten(u){
+  if(!LP||LFORM!=='hoehenzug'||(LP.vs<0?0:1)!==u.side||HALT[u.side]||u.ai==='sturm')return false;
+  if(schlachtZ<2)return true;
+  if(schlachtZ>300)HALT[u.side]=true;
+  else for(const w of U){if(w.side!==u.side||gone(w)||w.def.reit)continue;if(w.linie&&(w.engaged||w.strength<w.np*.85)){HALT[u.side]=true;break;}
+    for(const v of U)if(v.side!==w.side&&!gone(v)&&!v.def.reit&&!v.fern&&v.sn>0&&Math.hypot(v.cx-w.cx,v.cz-w.cz)<34){HALT[u.side]=true;break;}}
+  return!HALT[u.side];
+}
 const KIS=[false,true];   // welche Seite die Computer-Führung hat (Seite 0 = Spieler; nur Tests schalten sie, kiSeiten)
 function ki(u){
   if(u.gen&&KIS[u.side]&&u.genAlive){genFaehigKI(u);genKI(u);return;}
@@ -4653,8 +4801,22 @@ function ki(u){
     else{halt(u);return;}
   }
   if(PK&&punktKI(u))return;
-  const T=naechster(u,false)||naechster(u,true);if(!T){vorVerstecktem(u);return;}
-  const d=Math.hypot(T.cx-u.cx,T.cz-u.cz);
+  let T=naechster(u,false)||naechster(u,true);if(!T){vorVerstecktem(u);return;}
+  let d=Math.hypot(T.cx-u.cx,T.cz-u.cz);
+  if(hoeheHalten(u)){halt(u);return;}   // 22.12.: wer den Höhenzug hat, lässt den Gegner kommen
+  if(u.linie&&u.ai!=='sturm'&&T.state!=='flieht'){   // 22.12.: nicht stapeln – freien Gegner nehmen oder umfassen
+    const belegt=v=>{let n=0;for(const w of U)if(w!==u&&w.side===u.side&&w.linie&&!gone(w)&&w.state!=='flieht'&&(w.nahE===v.i&&w.engaged||w.atkT===v.i&&Math.hypot(w.cx-v.cx,w.cz-v.cz)<d-2))n++;return n;};
+    if(belegt(T)){
+      let b=null,bd=d+45;for(const v of U){if(v.side===u.side||gone(v)||v.state==='flieht'||v.vers||v===T||v.def.reit)continue;const q=Math.hypot(v.cx-u.cx,v.cz-u.cz);if(q<bd&&!belegt(v)){bd=q;b=v;}}
+      if(b){T=b;d=bd;}
+      else if((!BD||BD.flanke)&&d>14){   // alle belegt: um den Flügel in die Seite
+        const fx=Math.sin(T.f),fz=Math.cos(T.f),rx=fz,rz=-fx,sg=u.umS||(u.umS=((u.cx-T.cx)*rx+(u.cz-T.cz)*rz)>=0?1:-1),q=(u.cx-T.cx)*rx*sg+(u.cz-T.cz)*rz*sg,l=(u.cx-T.cx)*fx+(u.cz-T.cz)*fz;
+        if(q<13||l>9){const wx=T.cx+rx*sg*20+fx*Math.min(l,4),wz=T.cz+rz*sg*20+fz*Math.min(l,4);
+          u.destX=Math.max(-FELD_X+6,Math.min(FELD_X-6,wx));u.destZ=Math.max(-FELD_Z+6,Math.min(FELD_Z-6,wz));u.hasDest=true;u.atkT=-1;u.run=false;return;}
+        auftrag(u,T.i,true);return;
+      }
+    }
+  }
   if(u.ai==='sturm'){auftrag(u,T.i,true);return;}                // Kelten stürmen zuerst
   // geschlossene Linie: nicht weit vor den anderen
   let dm=1e9;for(const v of U){if(v.side!==u.side||v===u||v.ai==='sturm'||v.ai==='reit'||v.fern||gone(v)||v.state==='flieht')continue;
@@ -4704,6 +4866,8 @@ function bewegen(dt){
     if(phase==='ende'){u.curSpeed=0;continue;}
     if(u.atkT>=0){const T=U[u.atkT];
       if(gone(T)){u.atkT=-1;u.hasDest=false;}else{u.destX=T.cx;u.destZ=T.cz;u.hasDest=true;}}
+    if(u.engaged&&u.linie){linienAnker(u,dt);u.curSpeed=0;u.loose=Math.max(0,u.loose-dt*.9);u.state='kampf';
+      u.hoehe=H(u.cx,u.cz);u.cx=Math.max(-FELD_X,Math.min(FELD_X,u.cx));u.cz=Math.max(-FELD_Z,Math.min(FELD_Z,u.cz));if(HN){hindPush(u.cx,u.cz,1.5);u.cx=_hx;u.cz=_hz;}if(FLU&&flussPush(u.cx,u.cz,0))u.cz=_hz;continue;}
     if(u.engaged){   // Anker folgt den Kämpfenden
       if(u.sn>0){const k=Math.min(1,dt*1.5);u.cx+=(u.mx-u.cx)*k;u.cz+=(u.mz-u.cz)*k;}
       const F=u.foeU>=0?U[u.foeU]:null;
@@ -4712,7 +4876,7 @@ function bewegen(dt){
     }
     let moving=false;
     if(u.hasDest){
-      let dx=u.destX-u.cx,dz=u.destZ-u.cz,d=Math.hypot(dx,dz);
+      let dx=u.destX-u.cx,dz=u.destZ-u.cz,d=Math.hypot(dx,dz)||1e-3;   // nie 0: sonst NaN, wenn Einheit und Ziel aufeinanderstehen
       if(d<.6&&u.atkT<0)u.hasDest=false;
       else{
         if(FLU&&furtZiel(u.cx,u.cz,u.destX,u.destZ)){dx=_fx-u.cx;dz=_fz-u.cz;d=Math.hypot(dx,dz)||1e-3;}   // Fluss dazwischen: über die Furt
@@ -4816,6 +4980,21 @@ function figuren(dt){
       const sp=sImp[i]*.38;dvx=Math.sin(sR[i])*sp;dvz=Math.cos(sR[i])*sp;face=sR[i];hf=true;
       if(u.ele){sTT[i]-=dt;if(sTT[i]<=0){sTT[i]=.3;elefTrampel(i,3.4,1.2,.6,false);}}
     }
+    else if(st===S_KAMPF&&u.linie){   // Linienkampf: an der Leine um den eigenen Platz
+      const f=sFoe[i],gl=Math.min(3,(sSlot[i]/u.br)|0);slotPos(u,sSlot[i],i);
+      if(FLU&&furtZiel(sX[i],sZ[i],_tx,_tz)){_tx=_fx;_tz=_fz;}
+      let gx=_tx,gz=_tz;hf=true;face=u.f+sJR[i]*.6;
+      if(f>=0){
+        const dx=sX[f]-sX[i],dz=sZ[f]-sZ[i],d=Math.sqrt(dx*dx+dz*dz)+1e-6;face=Math.atan2(dx,dz);
+        if(u.pauseT<=0){
+          const re=K.reach+(sRad[f]>1?1.3:0)+(K.sar?.5+gl*1.1:K.speer?gl*.5:0);gx=sX[f]-dx/d*re;gz=sZ[f]-dz/d*re;
+          let L=LEINE[gl];if(sFrei[i]>3||(U[sUnit[f]].state==='flieht'&&u.lnN<2))L=5.5;else if(Math.abs(wrap(face-u.f))>1.2)L=Math.max(L,1.6);
+          const ex=gx-_tx,ez=gz-_tz,l=Math.hypot(ex,ez);if(l>L){gx=_tx+ex/l*L;gz=_tz+ez/l*L;}
+        }
+      }
+      if(sDelay[i]<=0){const dx=gx-sX[i],dz=gz-sZ[i],d=Math.sqrt(dx*dx+dz*dz)+1e-6;
+        if(d>.18){const ds=Math.min(((u.stoss&&u.charge>0)||d>5?K.run:K.walk*1.25)*sJit[i]*(1-.25*sFat[i]),d*2.2+.1);dvx=dx/d*ds;dvz=dz/d*ds;}}
+    }
     else if(st===S_KAMPF){
       const f=sFoe[i];
       if(sDelay[i]>0){hf=true;face=u.f;}
@@ -4887,7 +5066,7 @@ function figuren(dt){
     // Ermüdung
     let ft=sFat[i];
     if(slope>.04&&sp>.3)ft+=Math.min(.02,slope*.05)*dt*WFATK;   // Anstieg kostet Kraft
-    if(sp>2.7)ft+=.012*WFATK*dt;else if(sp>.3)ft+=.002*WFATK*dt;else if(st===S_KAMPF)ft+=.0025*WFATK*dt;else if(st===S_FORM)ft-=.012*dt;
+    if(sp>2.7)ft+=.012*WFATK*dt;else if(sp>.3)ft+=.002*WFATK*dt;else if(st===S_KAMPF)ft+=u.linie&&(u.pauseT>0||sSlot[i]>=u.br*2)?-.010*dt:.0025*WFATK*dt;else if(st===S_FORM)ft-=.012*dt;
     sFat[i]=ft<0?0:ft>1?1:ft;
     // Abstand halten (Raster-Hash, nur Nachbarzellen)
     {
@@ -4911,8 +5090,8 @@ function figuren(dt){
       if(hx>=0&&hz>=0&&hx<HIW&&hz<HIH){const L=HGR[hz*HIW+hx];
         if(L)for(let k=0;k<L.length;k+=3){const dx=sX[i]-L[k],dz=sZ[i]-L[k+1],rr=L[k+2]+sRad[i],d2=dx*dx+dz*dz;
           if(d2<rr*rr){const d=Math.sqrt(d2)||1e-3,nx=dx/d,nz=dz/d;sX[i]=L[k]+nx*rr;sZ[i]=L[k+1]+nz*rr;const vn=sVX[i]*nx+sVZ[i]*nz;if(vn<0){sVX[i]-=vn*nx;sVZ[i]-=vn*nz;
-            const f=st===S_KAMPF?sFoe[i]:-1,gx=(f>=0?sX[f]:u.stX)-sX[i],gz=(f>=0?sZ[f]:u.stZ)-sZ[i],tg=(gx*-nz+gz*nx)>=0?1:-1;   // nicht frontal drücken: seitlich am Hindernis entlanggleiten, auf der Seite des Ziels
-            sX[i]+=-nz*tg*1.8*dt;sZ[i]+=nx*tg*1.8*dt;}}}}}
+            const f=st===S_KAMPF?sFoe[i]:-1,gx=st===S_FLIEH?Math.sin(sFA[i]):(f>=0?sX[f]:u.stX)-sX[i],gz=st===S_FLIEH?Math.cos(sFA[i]):(f>=0?sZ[f]:u.stZ)-sZ[i],tg=(gx*-nz+gz*nx)>=0?1:-1;   // nicht frontal drücken: seitlich am Hindernis entlanggleiten, auf der Seite des Ziels
+            const vt=st===S_FLIEH?3.6:1.8;sX[i]+=-nz*tg*vt*dt;sZ[i]+=nx*tg*vt*dt;}}}}}
     // Fluss: Tiefwasser außerhalb der Furten ist nicht begehbar; am Ufer entlang zur nächsten Furt gleiten
     if(FLU&&flussPush(sX[i],sZ[i],0)){
       const sg=_hz>sZ[i]?1:-1;sZ[i]=_hz;if(sVZ[i]*sg<0)sVZ[i]=0;
@@ -5174,7 +5353,7 @@ function camSetzen(){
   el=Math.max(.06,Math.min(1.38,el));dist=Math.max(5,Math.min(300,dist));   // nah heran für Zweikämpfe (30.10.)
   ziel.y=H(ziel.x,ziel.z);
   camera.position.set(ziel.x+dist*Math.sin(az)*Math.cos(el),ziel.y+dist*Math.sin(el),ziel.z+dist*Math.cos(az)*Math.cos(el));
-  const hc=H(camera.position.x,camera.position.z)+2.2;if(camera.position.y<hc)camera.position.y=hc;   // nicht unter den Boden
+  const hc=HA(camera.position.x,camera.position.z)+2.2;if(camera.position.y<hc)camera.position.y=hc;   // nicht unter den Boden
   camera.lookAt(ziel);camera.updateMatrixWorld();
 }
 const _v=new THREE.Vector3(),_g={x:0,z:0},_g0={x:0,z:0};
@@ -5184,7 +5363,7 @@ function bodenAn(px,py,out){   // Strahl gegen das Höhenfeld (Schrittsuche + Ha
   let tt=0,pt=0,step=1.5,hit=false;
   for(let k=0;k<1000;k++){
     const y=oy+dy*tt;
-    if(dy>0&&y>40)return false;
+    if(dy>0&&y>90)return false;
     if(y<H(ox+dx*tt,oz+dz*tt)){hit=true;break;}
     pt=tt;tt+=step;if(step<6)step*=1.012;if(tt>2800)return false;
   }
@@ -6014,6 +6193,7 @@ async function beginne(g,grafik){
   if(OPT.fps===false)$('fps').style.display='none';   // Bilderanzeige nur auf Wunsch (Hauptspiel: Einstellung Leistungsanzeige)
   groesse();
   const ladeBar=f=>{if(!abbauT)$('balki').style.width=Math.round(f*100)+'%';};
+  if(LFORM){const t=$('lade').querySelector('.titel');if(t)t.textContent=(GEL.name?GEL.name+' – ':'')+LNAME[LFORM]+(FLU?' am Fluss':LP.ks?' an der Küste':'');}
   $('ladez').textContent='Kampagnendaten …';
   KAMP=await (await fetch(AS+'einheiten_kampagne.json')).json();
   GEFECHT=g;ROSTER=gefechtAufloesen(GEFECHT);SEITE=GEFECHT.seiten;
@@ -6098,12 +6278,17 @@ return{
   pause(p){pausiert=p===undefined?!pausiert:!!p;uiAktualisieren();},
   stellen(i,x,z){if(phase==='aufstellung'&&U[i])platziere(U[i],x,z);},
   versetzen(i,x,z){const u=U[i];if(!u)return;const dx=x-u.cx,dz=z-u.cz;u.cx=x;u.cz=z;u.mx+=dx;u.mz+=dz;for(let s=0;s<PRO;s++){const id=u.occ[s];if(id>=0){sX[id]+=dx;sZ[id]+=dz;}}},   // nur für Tests: Einheit samt Soldaten umsetzen
-  hoehe(x,z){return H(x,z);},get wetter(){return WET;},get gelaende(){return{typ:GTYP,klima:GKL,saat:GSAAT,gesetzt:!!GEL,huegel:GHILL.length,fluss:FLU?{z:FLU.z,fords:FLU.fords.slice()}:null};},
+  hoehe(x,z){return H(x,z);},get wetter(){return WET;},get gelaende(){return{typ:GTYP,klima:GKL,saat:GSAAT,gesetzt:!!GEL,form:LFORM,name:LFORM?LNAME[LFORM]:'',wald:LWALD,acker:LACKER,vorteil:LP?(LP.vs<0?0:1):-1,fluss:FLU?{z:FLU.z,fords:FLU.fords.slice()}:null};},
   fluss:{aktiv:!!FLU,zAt(x){return FLU?flussZ(x):null;},tief(x,z){return!!FLU&&Math.abs(z-flussZ(x))<FLWB-.6&&!FLU.fords.some(f=>Math.abs(x-f)<FLFW);},furt:imFurt},
   bildPos(x,z){const v=new THREE.Vector3(x,H(x,z),z).project(camera);return[(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight];},
   verst(i){const u=U[i];return u?{vers:!!u.vers,aufT:+u.aufT.toFixed(2),wald:+WF(u.cx,u.cz).toFixed(2),zustand:zustand(u)[1],ring:u.ring?u.ring.visible:null,bannerAus:u.side===1&&!!u.vers,fkVerst:!!(feinde.find(f=>f.i===i)&&feinde.find(f=>f.i===i).d.classList.contains('verst'))}:null;},
   get hinterhalt(){return zaehler.hinterhalt;},
-  haltung(i,s){if(U[i])U[i].stance=s;},kiSeiten(a,b){KIS[0]=!!a;KIS[1]=!!b;},   // nur für Tests: true = Computer-Führung, false = Haltung/Befehle (Spielerseite)
+  haltung(i,s){if(U[i])U[i].stance=s;},rechne(sek,dt){dt=dt||1/30;for(let t=0;t<sek&&phase==='schlacht';t+=dt)schritt(dt);return phase;},   // nur Tests: Rechenlauf ohne Bild
+  ordnung(){   // nur Tests: je kämpfender Fußeinheit Anteil der Männer mit Feind im Rücken (Knäuel) und mittlerer Abstand zum Platz
+    let n=0,m=0,ab=0;for(let i=0;i<NA;i++){if(sSt[i]!==S_KAMPF||sRt[i])continue;const u=U[sUnit[i]];if(u.art||!u.engaged)continue;n++;slotPos(u,sSlot[i],i);ab+=Math.hypot(_tx-sX[i],_tz-sZ[i]);
+      const fx=Math.sin(u.f),fz=Math.cos(u.f);let hit=0;for(let j=0;j<NA&&!hit;j++){if(sSide[j]===sSide[i]||sSt[j]!==S_KAMPF)continue;const dx=sX[j]-sX[i],dz=sZ[j]-sZ[i],l=Math.hypot(dx,dz);if(l<3.5&&(dx*fx+dz*fz)/(l+1e-6)<-.35)hit=1;}m+=hit;}
+    return{n,mix:n?m/n:0,ab:n?ab/n:0};},
+  kiSeiten(a,b){KIS[0]=!!a;KIS[1]=!!b;},   // nur für Tests: true = Computer-Führung, false = Haltung/Befehle (Spielerseite)
 
   einheit(d){return schlachtEinheit(d);},gefecht(n){return gefechtWaehlen(n);},get gefechte(){return GEFECHTE.map(g=>g.id);},get aktuellesGefecht(){return GEFECHT.id;},
   get pakete(){return Object.keys(GELADEN);},
@@ -8798,7 +8983,7 @@ function openGfx(){const D={leicht:['Leicht','Einfache Kartenfiguren, kein Karte
   <div class="plqs"><div class="plq"><img class="uico" src="img/ui_runde.webp" alt=""><div class="plt"><b>Leistungsanzeige</b><small>Zeigt die Bilder pro Sekunde am Kartenrand.</small></div><div class="plc"><label class="sw"><span>An</span><input type="checkbox" id="gFps"${GFX.fps?' checked':''}></label></div></div>
   <div class="plq"><img class="uico" src="img/ui_hof.webp" alt=""><div class="plt"><b>Neue Echtzeitschlacht (Test)</b><small>Einzelne Soldaten, Reiterei, Fernkampf. Antike bis Hochmittelalter, ohne Mauern. Braucht mehr Leistung, auf dem iPad noch nicht getestet.</small></div><div class="plc"><label class="sw"><span>An</span><input type="checkbox" id="gEsch"${ESCFG.an?' checked':''}></label></div></div>
   <div class="plq"><img class="uico" src="img/ui_hilfe.webp" alt=""><div class="plt"><b>Schwierigkeit der Schlachten</b><small>Gilt nur für den Gegner in der neuen Echtzeitschlacht.</small></div><div class="plc"><div class="seg" id="gBd">${BDIFF_N.map((n,i)=>`<button data-gbd="${i}" class="${i===(S?bdiffNow():startBDiff)?'on':''}">${n}</button>`).join('')}</div></div></div></div>`,[]);
-  document.querySelectorAll('[data-gq]').forEach(b=>b.onclick=()=>{GFX.q=b.dataset.gq;gfxSave();gfxApply();openGfx();});
+  document.querySelectorAll('[data-gq]').forEach(b=>b.onclick=()=>{GFX.q=b.dataset.gq;BRIDGEG=null;RIV_KN=-1;try{applyKnown();}catch(e){}gfxSave();gfxApply();openGfx();});
   $('#gFps').onchange=e=>{GFX.fps=e.target.checked;gfxSave();FPSMON.show(GFX.fps);};
   $('#gEsch').onchange=e=>{ESCFG.an=e.target.checked;try{localStorage.setItem('imperium.esch',JSON.stringify(ESCFG));}catch(x){}};
   document.querySelectorAll('[data-gbd]').forEach(b=>b.onclick=()=>{const v=+b.dataset.gbd;if(S)S.bdiff=v;else startBDiff=v;try{localStorage.setItem('imperium.bdiff',v);}catch(x){}document.querySelectorAll('[data-gbd]').forEach(c=>c.classList.toggle('on',c===b));});}
@@ -13648,6 +13833,7 @@ const RUL_TRAITS={
 // v243 (05.11.): Hannibal Akt IV (Prüfung im Spielerlauf, hn_akt4_t.js): Scipio bleibt nach der Heimkehr in Byzacena stehen (hold, bis Zama entschieden ist; vorher nahm er das leere Karthago während der Heimfahrt oder zog nach Gaetulien davon); neues Ende B „Hauptstadt gefallen“ (Grund „kapital", wenn Karthago in Akt IV fällt) statt des falschen Zama-Textes; nach „Heimkehren“ bietet der Rat keine Verstärkung mehr an (hnVerstWhy: Mago landete im aufgegebenen Italien).
 // v244 (21.12.): Echtzeitschlacht: alle 40 Soldaten, Pferd und Elefant neu gebaut (Gesichter, Faltenwurf, Kettengeflecht, bemalte Schilde, echte Texturen mit Normalen/Metall/Verdeckung; 3 Detailstufen, eigene Schattennetze, Ruhehaltungen aufrecht). Pferde mit 8 Fellfarben. Pakete 100 MB -> 37 MB. Instanzpuffer laden nur belegte Plaetze hoch. Quelle dev/pc/figur2.
 // v245 (22.12.): Echtzeitschlacht jetzt auch im Früh- und Hochmittelalter (ohne Mauern): 17 neue Figuren (Orient, Steppe, Westafrika, Indien, Pikenier, Hellebardier), Bogenreiter schießen vom Pferd, veraltete Truppen kämpfen schwächer; neue Bäume, Wiesen, Berge; Feldzeichen mit Emblem je Kultur
+// v246 (22.12.): Schlachtfelder mit echten Höhen (Ebene, Hügelland, Höhenzug, Talkessel, Gebirgspass), Feldern, Dörfern, Fluss und Küste passend zur Provinz; Linienkampf statt Knäuel (Fühlung, Atempausen, Nachrücken, Umfassung, Hang zählt), Gegner hält Höhen und umfasst; Angriffsbewegungen neu, Bogen in der linken Hand; Kampagnenkarte: neue Wälder, Felsen, Dörfer in Nordeuropa, Steinbrücke, Balliste
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
@@ -19168,7 +19354,7 @@ function buildWorld(ti){
   const auxTex=new THREE.DataTexture(AUXD,TXW,TXH,THREE.RGBAFormat);auxTex.magFilter=auxTex.minFilter=THREE.LinearFilter;auxTex.generateMipmaps=false;auxTex.needsUpdate=true;
   const mapTex=new THREE.CanvasTexture(TEXC);mapTex.generateMipmaps=true;mapTex.minFilter=THREE.LinearMipmapLinearFilter;mapTex.anisotropy=8;
   const mat=new THREE.ShaderMaterial({extensions:{derivatives:true},uniforms:Object.assign({},TU,{uLat:{value:new THREE.Vector3(T.la,T.oz,T.k)},map:{value:mapTex},pid:{value:pidTex},aux:{value:auxTex},wsz:{value:new THREE.Vector2(MW,MH)},tsz:{value:new THREE.Vector2(TXW,TXH)}}),vertexShader:TV,fragmentShader:TF});
-  W.mat=mat;
+  W.mat=mat;W.texc=TEXC;W.tex=mapTex;
   // Gelände in Kacheln (für Sichtbarkeitsprüfung), Normalen aus dem ganzen Raster
   const group=new THREE.Group();W.group=group;scene.add(group);
   const nrm=new Float32Array(HGW*HGH*3),sx=MW/(HGW-1),sz=MH/(HGH-1);
@@ -19249,17 +19435,38 @@ const RIVMAT=new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSid
 const RIVVERGE=(()=>{const m=new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});
   m.onBeforeCompile=sh=>{sh.vertexShader='attribute float aSide;varying float vSide;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvSide=aSide;');
     sh.fragmentShader='varying float vSide;\n'+sh.fragmentShader.replace('#include <dithering_fragment>','#include <dithering_fragment>\ngl_FragColor.a*=pow(1.0-abs(vSide),1.6)*0.55;');};m.customProgramCacheKey=()=>'rverge';return m;})();
-let BRIDGEG=null;const bridgeG=()=>BRIDGEG||(BRIDGEG=(()=>{const L=[],pm=(geo,x,y,z,sx,sy,sz,col)=>L.push({geo,m:new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion(),new THREE.Vector3(sx,sy,sz)),col:new THREE.Color(col)});
-  pm(PG.box,0,0.012,0,0.11,0.008,0.03,'#a89c88');for(const s of[-1,1])pm(PG.box,0,0.019,s*0.0145,0.11,0.006,0.003,'#8e826e');for(const x of[-0.03,0.03])pm(PG.box,x,0.0,0,0.012,0.022,0.028,'#7e735f');return mergeParts(L);})());
-const BRIDGEMAT=new THREE.MeshLambertMaterial({vertexColors:true});
+// Steinbrücke (Länge entlang x): gewölbte Fahrbahn auf drei Bögen, Brüstungen, Strompfeiler mit Eisbrechern; die Bögen sind offen, der Fluss scheint durch
+let BRIDGEG=null;const bridgeG=()=>BRIDGEG||(BRIDGEG=(()=>{if(GFX.q==='leicht'){const L=[],pm=(x,y,z,sx,sy,sz,col)=>L.push(part(PG.box,x,y,z,sx,sy,sz,col));// Stufe leicht: schlichter Steg wie bisher
+    pm(0,0.012,0,0.14,0.01,0.036,'#a89c88');for(const s of[-1,1])pm(0,0.022,s*0.018,0.14,0.008,0.004,'#8e826e');for(const x of[-0.038,0.038])pm(x,0.0,0,0.015,0.024,0.033,'#7e735f');return mergeParts(L);}
+  const P=[],N=[],C=[],col=new THREE.Color();
+  const tri=(a,b,c,n,hex,k)=>{col.set(hex);for(const v of[a,b,c]){P.push(v[0],v[1],v[2]);N.push(n[0],n[1],n[2]);const t=k*(v[1]<0.004?0.7:1);C.push(col.r*t,col.g*t,col.b*t);}};
+  const quad=(a,b,c,d,n,hex,k=1)=>{tri(a,b,c,n,hex,k);tri(a,c,d,n,hex,k);};
+  const HL=0.074,W=0.022,top=x=>0.02+0.019*(1-(x/HL)**2),
+    bot=x=>{for(const[cx,r,h]of[[-0.04,0.015,0.019],[0,0.019,0.027],[0.04,0.015,0.019]]){const d=(x-cx)/r;if(Math.abs(d)<1)return-0.008+Math.sqrt(1-d*d)*(h+0.008);}return-0.008;};
+  const xs=[];const NS=12;for(let i=0;i<=NS;i++)xs.push(-HL+i/NS*HL*2);// wenige Abschnitte: viele Brücken auf der Karte
+  for(let i=0;i<NS;i++){const a=xs[i],b=xs[i+1],k=0.9+hash(i,3)*0.2,ta=top(a),tb=top(b),ba=bot(a),bb=bot(b);
+    for(const z of[W,-W]){quad([a,ba,z],[b,bb,z],[b,tb,z],[a,ta,z],[0,0,Math.sign(z)],'#a2937a',k);
+      // Bogensteine (hellerer Ring) und Gesims
+      if(ba>-0.0079||bb>-0.0079)quad([a,ba,z*1.04],[b,bb,z*1.04],[b,bb+0.0065,z*1.04],[a,ba+0.0065,z*1.04],[0,0,Math.sign(z)],i%3?'#d8ccb0':'#a8997e');
+      // Brüstung: außen, oben
+      const zi=z*0.76,h=0.0085;quad([a,ta,z*1.08],[b,tb,z*1.08],[b,tb+h,z*1.08],[a,ta+h,z*1.08],[0,0,Math.sign(z)],'#c2b396',k);
+      quad([a,ta+h,z*1.08],[b,tb+h,z*1.08],[b,tb+h,zi],[a,ta+h,zi],[0,1,0],'#ddd2ba',k);
+      if(z<0)quad([a,ta+h,zi],[b,tb+h,zi],[b,tb,zi],[a,ta,zi],[0,0,1],'#8c7f69');}// Innenseite nur der fernen Brüstung
+    quad([a,ta,W*0.76],[b,tb,W*0.76],[b,tb,-W*0.76],[a,ta,-W*0.76],[0,1,0],'#8f826c',0.85+hash(i,7)*0.3);
+    quad([a,ba,-W],[b,bb,-W],[b,bb,W],[a,ba,W],[0,-1,0],'#4e4536');}
+  for(const x of[-HL,HL])quad([x,-0.008,W],[x,top(x),W],[x,top(x),-W],[x,-0.008,-W],[Math.sign(x),0,0],'#a2937a');
+  for(const x of[-0.022,0.022])for(const s of[-1,1]){const z=s*W,sp=[x,-0.008,z+s*0.014],spo=[x,0.014,z+s*0.01],l=[x-0.006,-0.008,z],r=[x+0.006,-0.008,z],lo=[x-0.006,0.014,z],ro=[x+0.006,0.014,z];
+    quad(l,sp,spo,lo,[-0.8,0,s*0.6],'#b4a58a');quad(sp,r,ro,spo,[0.8,0,s*0.6],'#968970');tri(lo,spo,ro,[0,1,0],'#d8ccb0',1);}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));g.computeBoundingSphere();return g;})());
+const BRIDGEMAT=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide});
 let RIVLINES=[];
 function riverBridges(){const R=RIVLINES;if(!R.length)return;const M=new THREE.Matrix4(),Q=new THREE.Quaternion(),Y=new THREE.Vector3(0,1,0),out=[],seen=new Set();
   for(const i of PROV_DEF.keys()){if(!CAP[i]||!isAct(i))continue;for(const j of(ADJ_ALL&&ADJ_ALL[i]||ADJ[i])){if(j<=i||!CAP[j]||isSeaLink(i,j)||PCENTER[i].poly!==PCENTER[j].poly||PCENTER[i].th!==PCENTER[j].th)continue;if(typeof isKnown==='function'&&(!isKnown(i)||!isKnown(j)))continue;
     const pts=roadPts(i,j,0.012,true);if(!pts)continue;for(let k=1;k<pts.length;k++){const a=pts[k-1],b=pts[k];for(const ln of R){if(Math.max(a.x,b.x)<ln.x0-0.05||Math.min(a.x,b.x)>ln.x1+0.05||Math.max(a.z,b.z)<ln.z0-0.05||Math.min(a.z,b.z)>ln.z1+0.05)continue;
       for(let q=1;q<ln.p.length;q++){const c=ln.p[q-1],d=ln.p[q],den=(b.x-a.x)*(d.z-c.z)-(b.z-a.z)*(d.x-c.x);if(Math.abs(den)<1e-9)continue;const t=((c.x-a.x)*(d.z-c.z)-(c.z-a.z)*(d.x-c.x))/den,u=((c.x-a.x)*(b.z-a.z)-(c.z-a.z)*(b.x-a.x))/den;
         if(t<0||t>1||u<0||u>1)continue;const x=a.x+(b.x-a.x)*t,z=a.z+(b.z-a.z)*t,key=Math.round(x*40)+'|'+Math.round(z*40);if(seen.has(key)||out.some(m=>Math.hypot(m.elements[12]-x,m.elements[14]-z)<0.16))continue;seen.add(key);
-        Q.setFromAxisAngle(Y,Math.atan2(-(b.z-a.z),b.x-a.x));const s=0.75+Math.min(1.4,ln.w[q]*22);M.compose(new THREE.Vector3(x,Math.max(c.y,d.y)-0.004,z),Q,new THREE.Vector3(s,1,1));out.push(M.clone());}}}}}
-  if(!out.length)return;const im=new THREE.InstancedMesh(bridgeG(),BRIDGEMAT,out.length);out.forEach((m,k)=>im.setMatrixAt(k,m));im.renderOrder=4;RIVG.add(im);}
+        Q.setFromAxisAngle(Y,Math.atan2(-(b.z-a.z),b.x-a.x));const s=0.75+Math.min(1.4,ln.w[q]*22);M.compose(new THREE.Vector3(x,Math.max(c.y,d.y)-0.004,z),Q,new THREE.Vector3(s*0.8,0.82,0.82));out.push(M.clone());}}}}}
+  const im=new THREE.InstancedMesh(bridgeG(),BRIDGEMAT,out.length);out.forEach((m,k)=>im.setMatrixAt(k,m));im.renderOrder=4;RIVG.add(im);}
 function buildRivers(){const bank=[],water=[],shine=[],verge=[];RIVLINES=[];const cB=new THREE.Color('#4e5a40'),cW=new THREE.Color('#3a7080'),cS=new THREE.Color('#6f9ca6'),cV=new THREE.Color('#4f6a2c');
   for(const rv of RIVERS_DEF){const P=rv.map(([lon,lat])=>toXZ(lon,lat));if(P.length<2)continue;const th=thOfLL(rv[0][0],rv[0][1]);if(rv.some(([lo,la])=>thOfLL(lo,la)!==th))continue;
     const pts=[];for(let i=0;i<P.length-1;i++){const p0=P[Math.max(0,i-1)],p1=P[i],p2=P[i+1],p3=P[Math.min(P.length-1,i+2)],L=Math.hypot(p2[0]-p1[0],p2[1]-p1[1]),n=Math.max(2,Math.ceil(L/0.035));
@@ -19506,6 +19713,7 @@ const VEGPC={old:{},extra:{},done:{},mk:null,mkH:null,houses:[]};
 const VEG_MDL={vdsch:['veg_dschungelbaum',{H:0.3}],vkoko:['veg_kokospalme',{H:0.34}],vbamb:['veg_bambus',{H:0.24}],vkirs:['veg_kirschbaum',{H:0.22}],vkief:['veg_kiefer',{H:0.28},'veg_tanne'],vtann:['veg_tanne',{H:0.3}],veich:['veg_eiche',{H:0.24}],vbuch:['veg_buche',{H:0.26}],vbirk:['veg_birke',{H:0.24}],volive:['veg_olive',{H:0.18}],vzypr:['veg_zypresse',{H:0.28}],vweinb:['veg_weinberg',{L:0.15}],vgetr:['veg_getreide',{L:0.12}],
   vfelsa:['n_fels_a',{L:0.07}],vfelsb:['n_fels_b',{L:0.06}],vfelsc:['n_fels_c',{L:0.07}],
   vpalm:['veg_dattelpalmen',{H:0.3}],vsagu:['veg_saguaro',{H:0.18}],vbaob:['veg_baobab',{H:0.27}],vakaz:['veg_akazie',{H:0.22},'veg_baobab'],vgras:['veg_steppengras',{L:0.05}],vreis:['veg_reisterrasse',{L:0.17}],vmilp:['veg_milpa',{L:0.15}]};
+const VEG_EU=new Set(['veich','vbuch','vtann','vbirk','volive','vzypr']);
 const VEG_SMALL=new Set(['vgras','vreis','vmilp','vweinb','vgetr']),VEG_CON=new Set(['vkief','vtann','vzypr']);
 function vegKindF(lon,lat,dry,x,z,con){const tr=tropAt(lon,lat),r=hash(x*11.3,z*7.1);
   if(tr>0.45)return(lon>90||lon<-30)&&r<0.18?'vbamb':r<0.72?'vdsch':'vkoko';
@@ -19549,25 +19757,32 @@ function vegBounds(geo,a){let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9,y=0;for(const p of a
 let vegCk='';
 function lodTrees(){const k=Math.round(CAM.tx)+'|'+Math.round(CAM.tz)+'|'+Math.round(CAM.d*2);if(k===vegCk)return;vegCk=k;
   const R=CAM.d*2.7,dens=CAM.d<13?1:CAM.d<24?0.6:0.35;
-  for(const T of TREES){if(!T.c||T.off)continue;const dx=T.c.x-CAM.tx,dz=T.c.z-CAM.tz;let on=Math.hypot(dx,dz)<R+T.r;if(on&&T.small&&CAM.d>20)on=false;T.im.visible=on;if(on)T.im.count=Math.max(1,Math.ceil(T.list.length*(T.house?Math.max(dens,0.6):dens)));}}
+  for(const T of TREES){if(!T.c||T.off)continue;const dx=T.c.x-CAM.tx,dz=T.c.z-CAM.tz;let on=Math.hypot(dx,dz)<R+T.r;if(on&&T.small&&CAM.d>20)on=false;T.im.visible=on;if(on)T.im.count=Math.max(1,Math.ceil(T.list.length*(T.bb?1:T.house?Math.max(dens,0.6):dens)));}}
 {
   const pts=[],rocks=[];
   const CB=new Map();CAP.forEach(c=>{const k=Math.floor(c.x)+'|'+Math.floor(c.z);if(!CB.has(k))CB.set(k,[]);CB.get(k).push(c);});
   const nearCity=(x,z)=>{const fx=Math.floor(x),fz=Math.floor(z);for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const L=CB.get((fx+a)+'|'+(fz+b));if(L)for(const c of L)if((c.x-x)*(c.x-x)+(c.z-z)*(c.z-z)<0.36)return true;}return false;};
-  for(const Wd of WORLDS){const wp=[];
+  const RB=new Map();for(const r of RIVER_PTS){const k=Math.floor(r[0]*2)+'|'+Math.floor(r[1]*2);let a=RB.get(k);if(!a)RB.set(k,a=[]);a.push(r);}
+  const nearRiver=(x,z,d)=>{const fx=Math.floor(x*2),fz=Math.floor(z*2);for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const L=RB.get((fx+a)+'|'+(fz+b));if(L)for(const r of L)if((r[0]-x)**2+(r[1]-z)**2<d*d)return true;}return false;};
+  // Haine (geschlossene Waldflächen): Mindestabstand über ein Raster, damit die Kronen überlappen, aber nicht stapeln
+  const HG2=new Map(),frei=(x,z,d)=>{const fx=Math.floor(x/d),fz=Math.floor(z/d);for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const L=HG2.get((fx+a)+'|'+(fz+b));if(L)for(const q of L)if((q[0]-x)**2+(q[1]-z)**2<d*d)return false;}const k=fx+'|'+fz;let L=HG2.get(k);if(!L)HG2.set(k,L=[]);L.push([x,z]);return true;};
+  const hainOk=(x,z)=>!CAP.some(c=>(c.x-x)**2+(c.z-z)**2<0.56)&&isLandTex(x+0.12,z)&&isLandTex(x-0.12,z)&&isLandTex(x,z+0.09)&&isLandTex(x,z-0.11)&&!nearRiver(x,z,0.11)&&!nearCity(x,z+0.12)&&!nearCity(x,z-0.12);
+  for(const Wd of WORLDS){const wp=[],haine=[];
   for(let z=Wd.Z0+0.06;z<Wd.Z0+Wd.MH;z+=0.11)for(let x=Wd.X0+0.06;x<Wd.X0+Wd.MW;x+=0.11){
     const jx=x+(hash(x,z)-0.5)*0.1,jz=z+(hash(z,x)-0.5)*0.1,lon=Wd.T.lon(jx),lat=Wd.T.lat(jz);
     if(!isLandTex(jx,jz)||nearEdge(jx,jz)||nearCity(jx,jz))continue;
     const h=heightAt(jx,jz),m=sampleGrid(MG,jx,jz);if(sampleGrid(LF,jx,jz)<0.7)continue;
-    if(m>0.42&&h<1.25&&hash(jx*5.3,jz*4.1)<0.2*m){rocks.push([jx,jz,h]);}
+    if(m>0.42&&h<2.1&&hash(jx*5.3,jz*4.1)<(h<1.25?0.3:0.2)*m){rocks.push([jx,jz,h]);}
     const dry=aridAt(lon,lat);const fo=sampleGrid(FG,jx,jz)*(1-dry);
     if(h>1.0)continue;
     const con=Math.abs(lat)>48||m>0.3?1:0,vk=vegKindF(lon,lat,dry,jx,jz,con);
-    if(fo>=0.25&&hash(jx*3.1,jz*2.7)<=fo*0.95)wp.push([jx,jz,h,con,1,vk]);
+    const eu=VEG_EU.has(vk);
+    if(eu&&fo>=0.37){if(hash(jx*3.1,jz*2.7)<=fo*1.7&&hainOk(jx,jz)){if(frei(jx,jz,0.15))haine.push([jx,jz,h,con,1,'vhain']);}else if(hash(jz*3.7,jx)<0.3)wp.push([jx,jz,h,con,0.85,vk]);}
+    else if(eu?fo>=0.18&&hash(jx*3.1,jz*2.7)<=fo*0.55:fo>=0.25&&hash(jx*3.1,jz*2.7)<=fo*0.95)wp.push([jx,jz,h,con,1,vk]);
     else if(dry<0.7&&m<0.35&&hash(jx*7.7,jz*1.9)<0.045)wp.push([jx,jz,h,con&&hash(jx,jz*9)<0.5?1:0,0.75,vegKindF(lon,lat,dry,jx,jz,con&&hash(jx,jz*9)<0.5?1:0)]);
     else if(h<0.8){const xk=vegExtraF(lon,lat,dry,fo,h,jx,jz);if(xk)(VEGPC.extra[xk]=VEGPC.extra[xk]||[]).push([jx,jz,h,0,1]);}
   }
-  const cap=Wd.T.trees,stp=wp.length>cap?wp.length/cap:1;for(let q=0;q<wp.length;q+=stp)pts.push(wp[Math.floor(q)]);}
+  const cap=Wd.T.trees,stp=wp.length>cap?wp.length/cap:1;for(let q=0;q<wp.length;q+=stp)pts.push(wp[Math.floor(q)]);for(const p of haine)pts.push(p);}
   const trunk=new THREE.CylinderGeometry(1,1.2,1,4,1,true),ico=new THREE.IcosahedronGeometry(1,0),cone=new THREE.ConeGeometry(1,1,6,1,true);
   const P2=(geo,x,y,z,sx,sy,sz,col,ry=0)=>part(geo,x,y,z,sx,sy,sz,col,ry);
   // Bäume und Felsen: unregelmäßige Kronen, Licht von oben (Schattenseite und Kronenansatz dunkler), Felsen mit Schichtung
@@ -19615,17 +19830,27 @@ function lodTrees(){const k=Math.round(CAM.tx)+'|'+Math.round(CAM.tz)+'|'+Math.r
   {const n0=TREES.length;mkH(houses.filter(h=>h[3]===0),hS);mkH(houses.filter(h=>h[3]===1),hN);mkH(houses.filter(h=>h[3]===2),hT);mkH(houses.filter(h=>h[3]===3),hB);VEGPC.houses=TREES.slice(n0);VEGPC.mkH=mkH;}
 }
 function dimTrees(){const Z=new THREE.Matrix4().makeScale(0,0,0),e=ep();for(const T of TREES){T.list.forEach((p,i)=>{const id=pidAt(p[0],p[1]),on=id<NOPB?isAct(id)&&isKnown(id):id<SEA&&id-NOPB<=e;T.im.setMatrixAt(i,on?T.mats[i]:Z);});T.im.instanceMatrix.needsUpdate=true;}}
-// ---------- Pflanzen als gemalte Billboards (Moritz' Bilder, PC-Auftrag 8): ein Atlas, je Art 3 Varianten; ersetzt die prozeduralen Bäume ----------
-// Zylindrisch zur Kamera gedreht (nur um Y, leicht zur Kamera geneigt), alphaTest, Jahreszeiten wie die übrigen Bäume. Lädt der Atlas nicht, bleiben die prozeduralen Bäume.
+// ---------- Bewuchs und Felsen als Bildkarten: ein Atlas (img/veg_bb.json), je Art 3 Varianten; ersetzt die prozeduralen Grundkörper ----------
+// Europa/Mittelmeer (Bäume, Haine, Felsen): in Blender modelliert und im Blickwinkel der Karte gerendert (dev/pc/karte_bb); diese Einträge haben
+// zusätzlich Fußpunkt (anker) und Größe in Karteneinheiten, stehen der Kamera voll zugewandt und werden nicht gespiegelt (Licht von links).
+// Übrige Klimazonen: Moritz' gemalte Bilder (PC-Auftrag 8). alphaTest, Jahreszeiten wie die übrigen Bäume. Lädt der Atlas nicht, bleiben die Grundkörper.
 const VEGBB={st:0,tex:null,mat:null,meta:null,n:0,
   // Höhe je Bildart (Karteneinheiten) und Jahreszeit: 1 Laub (Herbstfarbe, Winter kahl-grau), 0.5 Nadel (nur Schnee), 0 immergrün/tropisch
   H:{eiche:0.19,buche:0.2,tanne:0.2,birke:0.19,olive:0.14,zypresse:0.2,dattelpalme:0.2,kokospalme:0.21,dschungelbaum:0.21,bambus:0.15,kiefer_ostasien:0.17,kirschbaum:0.16,akazie:0.17,baobab:0.2,saguaro:0.13,steppengras:0.08,busch:0.06,schilf:0.075},
-  SEA:{eiche:1,buche:1,birke:1,kirschbaum:1,tanne:0.5,kiefer_ostasien:0.5,zypresse:0.5},
-  VK:{vdsch:'dschungelbaum',vkoko:'kokospalme',vbamb:'bambus',vkirs:'kirschbaum',vkief:'kiefer_ostasien',vtann:'tanne',veich:'eiche',vbuch:'buche',vbirk:'birke',volive:'olive',vzypr:'zypresse',vsagu:'saguaro',vbaob:'baobab',vakaz:'akazie',vgras:'steppengras'}};
+  SEA:{eiche:1,buche:1,birke:1,kirschbaum:1,tanne:0.5,kiefer_ostasien:0.5,zypresse:0.5,pinie:0.5,hain_laub:1,hain_med:0.5,hain_nadel:0.5},
+  VK:{vdsch:'dschungelbaum',vkoko:'kokospalme',vbamb:'bambus',vkirs:'kirschbaum',vkief:'kiefer_ostasien',vtann:'tanne',veich:'eiche',vbuch:'buche',vbirk:'birke',volive:'olive',vzypr:'zypresse',vsagu:'saguaro',vbaob:'baobab',vakaz:'akazie',vgras:'steppengras',vhain:'hain_laub',vfelsa:'fels',vfelsb:'fels',vfelsc:'fels'}};
 // Bildart je Standort: Klima-Art aus vegKindF, dazu Tropen, Savanne, Trockenwälder Indiens/Amerikas und Oasen nach Länge/Breite
 function vegBBArt(p,vk){const r=hash(p[0]*3.9,p[1]*6.1);if(vk==='vpalm')return r<0.85?'dattelpalme':'busch';if(vk==='vschilf')return'schilf';
   const V=VEGBB.VK[vk];if(/^v(sagu|baob|akaz|gras)$/.test(vk))return V;
   const W=worldAt(p[0],p[1]);if(!W)return V;const lon=W.T.lon(p[0]),lat=W.T.lat(p[1]),dry=aridAt(lon,lat),tr=tropAt(lon,lat);
+  if(V==='fels')return V;
+  if(vk==='vhain')return lat>57||(p[3]&&r<(lat>45?0.8:0.3))?'hain_nadel':lat<44.5?'hain_med':'hain_laub';
+  if(lon>-13&&lon<46&&lat>27){// Europa und Mittelmeerraum
+    if(vk==='vbirk')return'birke';if(lat<34&&dry>0.4)return r<0.55?'dattelpalme':r<0.8?'olive':'pinie';
+    if(vk==='vtann')return lat<44&&r<0.45?'pinie':'tanne';
+    if(vk==='vzypr')return r<0.3?'zypresse':r<0.72?'pinie':'busch';
+    if(vk==='volive')return r<0.45?'olive':r<0.68?'pinie':r<0.86?'busch':'eiche';
+    return lat<45&&r<0.25?'pinie':lat<45&&r<0.33?'busch':V||'eiche';}
   if(vk==='vkirs'&&lon<129)return'kiefer_ostasien';// Kirschblüte nur in Japan
   if(vk==='vbamb'||vk==='vkirs'||vk==='vkief')return V;// Ostasien wie bisher
   if(lon>60&&lon<135&&lat>41&&dry>0.2)return r<0.55?'birke':'tanne';// Steppenrand Innerasiens: Birken und Lärchen statt Eichen
@@ -19636,14 +19861,20 @@ function vegBBArt(p,vk){const r=hash(p[0]*3.9,p[1]*6.1);if(vk==='vpalm')return r
   if(lon<-30&&lat<27&&lat>-32){if(dry>0.35)return lat>14&&r<0.3?'saguaro':'akazie';return r<0.75?'dschungelbaum':'kokospalme';}
   if(lon>-18&&lon<61&&lat<34&&dry>0.4)return r<0.7?'dattelpalme':'olive';
   return V||'eiche';}
-function vegBBMat(tex){const U=THREE.UniformsUtils.merge([THREE.UniformsLib.fog,{map:{value:null},uSea:TU.uSea,uSunC:TU.uSunC,uAmbC:TU.uAmbC,uDim:{value:1}}]);U.map.value=tex;U.uSea=TU.uSea;U.uSunC=TU.uSunC;U.uAmbC=TU.uAmbC;U.uDim=VEGDIM;
+// Lichtung um Heere: Wald direkt an und vor einem Heer wird ausgeblendet, damit die Figuren lesbar bleiben (16 Heere nahe der Bildmitte)
+const VEGHEER={value:Array.from({length:16},()=>new THREE.Vector2(-999,-999))};let vegHeerF=-1;
+function vegHeer(){const f=renderer.info.render.frame;if(f===vegHeerF)return;vegHeerF=f;const L=[];try{for(const t of TOK.values())if(t.g.visible){const q=t.g.position;L.push([(q.x-CAM.tx)**2+(q.z-CAM.tz)**2,q.x,q.z]);}}catch(e){}
+  L.sort((a,b)=>a[0]-b[0]);VEGHEER.value.forEach((v,i)=>L[i]?v.set(L[i][1],L[i][2]):v.set(-999,-999));}
+function vegBBMat(tex){const U=THREE.UniformsUtils.merge([THREE.UniformsLib.fog,{map:{value:null},uSea:TU.uSea,uSunC:TU.uSunC,uAmbC:TU.uAmbC,uDim:{value:1}}]);U.map.value=tex;U.uSea=TU.uSea;U.uSunC=TU.uSunC;U.uAmbC=TU.uAmbC;U.uDim=VEGDIM;U.uHeer=VEGHEER;
   return new THREE.ShaderMaterial({uniforms:U,fog:true,
-    vertexShader:`attribute vec4 aUV;attribute vec4 aK;varying vec2 vUv;varying float vB;varying float vS;
+    vertexShader:`attribute vec4 aUV;attribute vec4 aK;attribute float aA;varying vec2 vUv;varying float vB;varying float vS;uniform vec2 uHeer[16];
 #include <fog_pars_vertex>
 void main(){vec4 c=modelMatrix*instanceMatrix*vec4(0.,0.,0.,1.);float sx=length(instanceMatrix[0].xyz),sy=length(instanceMatrix[1].xyz);
+ for(int i=0;i<16;i++){vec2 d=c.xz-uHeer[i];if(abs(d.x)<0.27&&d.y>-0.12&&d.y<0.44){sx=0.;sy=0.;}}
  vec3 r=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]);r.y=0.;r=normalize(r+vec3(1e-5,0.,0.));
- vec3 cu=vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1]);vec3 up=normalize(mix(vec3(0.,1.,0.),cu,0.35));
- vec3 wp=c.xyz+r*(position.x*sx*aK.x)+up*(position.y*sy);
+ vec3 cu=vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1]);vec3 up=normalize(mix(vec3(0.,1.,0.),cu,aA>0.001?1.0:0.35));
+ vec3 wp=c.xyz+r*(position.x*sx*aK.x)+up*((position.y-aA)*sy);
+ if(aA>0.001)wp+=normalize(cameraPosition-c.xyz)*(aA*sy*1.1+0.025);// sonst schneidet das Gelände den vorderen Kronenrand ab
  float u=aK.y>0.5?uv.x:1.-uv.x;vUv=vec2(mix(aUV.x,aUV.z,u),mix(aUV.y,aUV.w,uv.y));vB=aK.z;vS=aK.w;
  vec4 mvPosition=viewMatrix*vec4(wp,1.);gl_Position=projectionMatrix*mvPosition;
 #include <fog_vertex>
@@ -19664,23 +19895,35 @@ function vegBBLoad(){if(VEGBB.st||typeof fetch==='undefined')return;VEGBB.st=1;
   fetch('img/veg_bb.json').then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.img||!j.t){VEGBB.st=3;return;}const im=new Image();
     im.onload=()=>{try{const t=new THREE.Texture(im);t.flipY=true;t.anisotropy=2;t.needsUpdate=true;VEGBB.tex=t;VEGBB.meta=j.t;VEGBB.mat=vegBBMat(t);vegBBBuild();VEGBB.st=2;}catch(e){VEGBB.st=3;console.warn('Pflanzen-Billboards',e);}};
     im.onerror=()=>{VEGBB.st=3;};im.src=j.img;}).catch(e=>{VEGBB.st=3;console.warn('Pflanzen-Billboards',e);});}
-function vegBBMesh(list,art){// list: [x,z,h,_,scale]
-  const M=VEGBB.meta,vars=[1,2,3].map(v=>M[art+'_'+v]).filter(Boolean);if(!vars.length||!list.length)return 0;let n=0;const H0=(VEGBB.H[art]||0.18)*1.15,se=VEGBB.SEA[art]||0;
-  for(const L of vegChunks(list)){const base=new THREE.PlaneGeometry(1,1);base.translate(0,0.5,0);const B=vegBounds(base,L),g=new THREE.InstancedBufferGeometry();
+function vegBBMesh(all){// all: [x,z,h,nadel,scale], Art in p.art
+  const M=VEGBB.meta,V={};let n=0;
+  for(const L of vegChunks(all)){const base=new THREE.PlaneGeometry(1,1);base.translate(0,0.5,0);const B=vegBounds(base,L),g=new THREE.InstancedBufferGeometry();
     g.index=B.g.index;g.setAttribute('position',B.g.attributes.position);g.setAttribute('uv',B.g.attributes.uv);g.boundingSphere=B.g.boundingSphere;
-    const uvA=new Float32Array(L.length*4),kA=new Float32Array(L.length*4),mats=[],im=new THREE.InstancedMesh(g,VEGBB.mat,Math.max(1,L.length));
-    L.forEach((p,i)=>{const r=hash(p[0]*13.7,p[1]*7.3),v=vars[Math.floor(r*vars.length)%vars.length],s=(0.78+hash(p[0]*7,p[1]*5)*0.5)*(p[4]||1),H=H0*s;
-      uvA.set([v[0],v[1],v[2],v[3]],i*4);kA.set([v[4],hash(p[1]*3.3,p[0]*1.7)<0.5?1:0,0.86+hash(p[0]*2.1,p[1]*9.7)*0.22,se],i*4);
+    const uvA=new Float32Array(L.length*4),kA=new Float32Array(L.length*4),aA=new Float32Array(L.length),mats=[],im=new THREE.InstancedMesh(g,VEGBB.mat,Math.max(1,L.length));
+    L.forEach((p,i)=>{const art=p.art,vars=V[art]||(V[art]=[1,2,3].map(v=>M[art+'_'+v]).filter(Boolean));
+      const r=hash(p[0]*13.7,p[1]*7.3),v=vars[Math.floor(r*vars.length)%vars.length],neu=v.length>5,h1=hash(p[0]*7,p[1]*5);
+      const H=neu?v[6]*(0.86+h1*0.3)*((p[4]||1)<1?0.85:1):(VEGBB.H[art]||0.18)*1.15*(0.78+h1*0.5)*(p[4]||1);
+      uvA.set([v[0],v[1],v[2],v[3]],i*4);kA.set([v[4],!neu&&hash(p[1]*3.3,p[0]*1.7)<0.5?1:0,(neu&&art!=='fels'?1.02:0.88)+hash(p[0]*2.1,p[1]*9.7)*0.22,VEGBB.SEA[art]||0],i*4);aA[i]=neu?Math.max(v[5],0.002):0;
       const m=new THREE.Matrix4().makeScale(H,H,H);m.setPosition(p[0],p[2]-0.006,p[1]);mats.push(m);im.setMatrixAt(i,m);});
-    g.setAttribute('aUV',new THREE.InstancedBufferAttribute(uvA,4));g.setAttribute('aK',new THREE.InstancedBufferAttribute(kA,4));
-    scene.add(im);TREES.push({im,list:L,mats,c:B.c,r:B.r,bb:art});n+=L.length;}
+    g.setAttribute('aUV',new THREE.InstancedBufferAttribute(uvA,4));g.setAttribute('aK',new THREE.InstancedBufferAttribute(kA,4));g.setAttribute('aA',new THREE.InstancedBufferAttribute(aA,1));
+    im.onBeforeRender=vegHeer;scene.add(im);TREES.push({im,list:L,mats,c:B.c,r:B.r+0.3,bb:true});n+=L.length;}
   return n;}
-function vegBBBuild(){const by={},add=(p,vk)=>{const a=vegBBArt(p,vk);(by[a]=by[a]||[]).push(p);};
-  // prozedurale Klima-Bäume aus, ihre Standorte als Billboards; dazu Palmen, Savanne, Kakteen, Steppengras und Schilf
+// Waldboden und Schlagschatten in die Bodenkarte malen (einmalig): dunkler Unterwuchs unter Hainen, Schatten nach Osten (Sonne von Westen)
+function vegGround(all){for(const Wd of WORLDS){if(!Wd.texc)continue;const g=Wd.texc.getContext('2d'),kx=Wd.texc.width/Wd.MW,kz=Wd.texc.height/Wd.MH;let n=0;
+  const fleck=(x,z,rx,rz,col)=>{g.setTransform(rx*kx,0,0,rz*kz,(x-Wd.X0)*kx,(z-Wd.Z0)*kz);const gr=g.createRadialGradient(0,0,0,0,0,1);gr.addColorStop(0,col);gr.addColorStop(0.55,col);gr.addColorStop(1,col.replace(/[\d.]+\)$/,'0)'));g.fillStyle=gr;g.fillRect(-1,-1,2,2);};
+  g.save();
+  for(const p of all){const x=p[0],z=p[1];if(x<Wd.X0||x>=Wd.X0+Wd.MW||z<Wd.Z0||z>=Wd.Z0+Wd.MH)continue;const a=p.art;n++;
+    if(a.startsWith('hain')){fleck(x,z,0.16,0.13,'rgba(30,46,22,0.5)');fleck(x+0.05,z-0.02,0.14,0.1,'rgba(12,20,16,0.3)');}
+    else if(a==='fels')fleck(x+0.022,z-0.004,0.055,0.035,'rgba(20,18,16,0.35)');
+    else if(a!=='schilf'&&a!=='steppengras'){const s=(a==='busch'?0.6:1)*(p[4]||1);fleck(x+0.04*s,z-0.008,0.065*s,0.036*s,'rgba(14,22,14,0.42)');}}
+  g.restore();g.setTransform(1,0,0,1,0,0);if(n)Wd.tex.needsUpdate=true;}}
+function vegBBBuild(){const all=[],by={},add=(p,vk)=>{const q=p.slice(0,5);q.art=vegBBArt(p,vk);all.push(q);by[q.art]=(by[q.art]||0)+1;};
+  // prozedurale Klima-Bäume und Felsen aus, ihre Standorte als Bildkarten; dazu Palmen, Savanne, Kakteen, Steppengras und Schilf
   for(const vk in VEGPC.old){if(!VEGBB.VK[vk])continue;for(const T of VEGPC.old[vk]){T.off=true;T.im.visible=false;for(const p of T.list)add(p,vk);}}
   for(const xk of['vpalm','vsagu','vbaob','vakaz','vgras'])for(const p of VEGPC.extra[xk]||[])add(p,xk);
   for(const p of vegReedPts())add(p,'vschilf');
-  let n=0;for(const a in by)n+=vegBBMesh(by[a],a);VEGBB.n=n;VEGBB.by=Object.fromEntries(Object.entries(by).map(([k,l])=>[k,l.length]));
+  VEGBB.n=vegBBMesh(all);VEGBB.by=by;
+  try{vegGround(all);}catch(e){console.warn('Waldboden',e);}
   try{dimTrees();}catch(e){}vegCk='';try{lodTrees();}catch(e){}needRender=3;}
 // Schilf an Flussufern: neben den Flusspunkten, nicht im Wasser, nicht an Städten, nicht im hohen Norden
 function vegReedPts(){const out=[];for(let i=0;i<RIVER_PTS.length;i+=2){const[x0,z0]=RIVER_PTS[i];
@@ -20054,7 +20297,7 @@ function cityLayout(i,K,e,tier){
     add(k,x,z,ry,{lv:placed<Math.min(40,N*0.24)&&tier>=2?0:placed<N*0.5?1:2,col:tintH(),pad:0.72});placed++;}
   // Bäume in Gärten
   const tr=st==='ost'||st==='ind'||st==='afr'?'tr_palm':st==='med'?(rnd()<0.6?'tr_cyp':'tr_dec'):st==='stp'?null:st==='nor'&&d.lat>55?'tr_pine':'tr_dec';
-  if(tr)for(let k=0;k<tier*2;k++){const rr=R*(0.4+rnd()*0.65),a=rnd()*6.28,x=c.x+Math.cos(a)*rr,z=c.z+Math.sin(a)*rr;if(free(x,z,0.02))add(tr,x,z,rnd()*6.28,{lv:2,col:tintH(),pad:0.5});}
+  if(tr)for(let k=0;k<tier*2;k++){const rr=R*(0.4+rnd()*0.65),a=rnd()*6.28,x=c.x+Math.cos(a)*rr,z=c.z+Math.sin(a)*rr;if(free(x,z,0.02))add(tr,x,z,rnd()*6.28,{lv:2,col:tr==='tr_palm'?tintH():tintH().map((v,n)=>v*[0.6,0.68,0.66][n]),pad:0.5});}// gedeckter, passend zum neuen Waldgrün
   // Vorstadt: Höfe, Felder, Heu (Plätze der Gebäude-Requisiten freihalten)
   for(const a of PROP_ANG)for(const r of[0.66,0.82])occ.push([c.x+Math.cos(a)*r,c.z+Math.sin(a)*r,0.05]);
   if(tier>=2&&st!=='stp'){const farmK=st==='nor'||st==='bar'?'farm_nor':st==='med'?'farm_med':'farm_ost';
@@ -20192,14 +20435,45 @@ function dioGeo(id){if(DIO.geo[id])return DIO.geo[id];const R=DIO.raw[id];if(!R)
 const DIO_HELL={"ostasien_jp_1":1.4,"nordam_2":1.4,"ostasien_jp_2":1.4,"nord_1":1.31,"ostasien_jp_3":1.31,"suedost_2":1.31,"eu_ant_1":1.29,"eu_ma_2":1.16,"eu_ma_3":1.16,"afrika_1":1.15,"meso_3":1.15,"nord_2":1.13,"nord_3":1.13,"orient_1":1.12,"suedost_3":1.12};
 function dioMat(id){if(DIO.mat[id])return DIO.mat[id];const t=new THREE.TextureLoader().load(DIO.raw[id].t,()=>{needRender=3;});t.anisotropy=2;DIO.mat[id]=new THREE.MeshLambertMaterial({map:t,emissive:0x303030,emissiveMap:t,emissiveIntensity:typeof MAPDIMK!=='undefined'?MAPDIMK:1});if(DIO_HELL[id])DIO.mat[id].color.setScalar(DIO_HELL[id]);return DIO.mat[id];}
 function enMat(){if(DIO.mat.en_mat)return DIO.mat.en_mat;const m=new THREE.MeshLambertMaterial({vertexColors:true,emissive:0x1c1c1c,emissiveIntensity:typeof MAPDIMK!=='undefined'?MAPDIMK:1});return DIO.mat.en_mat=m;}
+// Nordeuropäisches Dorf (Kelten, Germanen) aus Grundkörpern: strohgedeckte Rund- und Langhäuser, Speicher, Palisade – ersetzt die
+// misslungenen PC-Modelle nord_1..3 (lose Teile, grellgrüne und weiße Texturflecken). n = Größe 1..3, v = Variante 0..3
+const NORDG={};function nordDorf(n,v){const key=n+'_'+v;if(NORDG[key])return NORDG[key];
+  let sd=n*1009+v*7717+11;const R=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  const cyl=new THREE.CylinderGeometry(1,1,1,9,1,true),dach=new THREE.ConeGeometry(1,1,9,2,true),box=PG.box,pf=new THREE.ConeGeometry(1,1,5,1,false),busch=new THREE.IcosahedronGeometry(1,0);
+  const giebel=(()=>{const a=[-0.5,0,0.5],b=[0.5,0,0.5],c=[0.5,0,-0.5],d=[-0.5,0,-0.5],e=[-0.36,1,0],f=[0.36,1,0],P=[a,b,f,a,f,e,c,d,e,c,e,f,b,c,f,d,a,e].flat(),g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.computeVertexNormals();return g;})();
+  const L=[],occ=[],P=(g,x,y,z,sx,sy,sz,col,ry)=>L.push(part(g,x,y,z,sx,sy,sz,col,ry||0));
+  const stroh=()=>['#a8813e','#8f7036','#bd964c','#7d6234','#99804e'][Math.floor(R()*5)],lehm=()=>['#e4d6b8','#d2bd96','#efe6d0','#7a5a3a'][Math.floor(R()*4)];
+  const frei=(x,z,r)=>{if(occ.some(q=>Math.hypot(x-q[0],z-q[1])<r+q[2]))return false;occ.push([x,z,r]);return true;};
+  const rund=(x,z,r)=>{P(cyl,x,r*0.42,z,r,r*0.84,r,lehm());P(dach,x,r*0.84+r*0.6,z,r*1.32,r*1.2,r*1.32,stroh(),R()*6);P(pf,x,r*2.1,z,r*0.16,r*0.28,r*0.16,'#4a3a26');
+    const a=R()*1.6-0.8;P(box,x+Math.sin(a)*r,r*0.34,z+Math.cos(a)*r,r*0.42,r*0.68,r*0.14,'#3a2819',a);};
+  const lang=(x,z,l,ry)=>{const w=l*0.52,h=l*0.24;P(box,x,h/2,z,l,h,w,lehm(),ry);P(giebel,x,h,z,l*1.14,l*0.42,w*1.3,stroh(),ry);
+    const c=Math.cos(ry),sn=Math.sin(ry),q=(dx,dz)=>[x+dx*c+dz*sn,z-dx*sn+dz*c];
+    let p=q(0,w/2+0.004);P(box,p[0],h*0.45,p[1],l*0.16,h*0.9,0.012,'#3a2819',ry);
+    for(const k of[-0.5,0.5])for(const m of[-0.5,0.5]){p=q(k*l,m*w);P(box,p[0],h*0.55,p[1],0.014,h*1.1,0.014,'#4a3420',ry);}
+    for(const k of[-0.56,0.56]){p=q(k*l*0.9,0);P(box,p[0],h+l*0.42,p[1],0.012,0.05,0.012,'#4a3420',ry+0.5);}};
+  const RD=[0.34,0.42,0.47][n-1];
+  // Halle in der Mitte (ab Stadt), sonst ein größeres Rundhaus
+  if(n>1){lang(0,-0.02,0.24+0.03*n,R()*0.6-0.3);occ.push([0,-0.02,0.15]);}else{rund(0,-0.03,0.085);occ.push([0,-0.03,0.11]);}
+  const nh=[7,13,21][n-1];for(let t=0,k=0;k<nh&&t<400;t++){const a=R()*6.283,d=0.12+Math.sqrt(R())*(RD-0.14),x=Math.cos(a)*d,z=Math.sin(a)*d,art=R();
+    if(art<0.55){const r=0.05+R()*0.024;if(!frei(x,z,r*1.25))continue;rund(x,z,r);}else if(art<0.85){const l=0.12+R()*0.06;if(!frei(x,z,l*0.52))continue;lang(x,z,l,Math.atan2(x,z)+1.57+R()*0.5-0.25);}
+    else{if(!frei(x,z,0.045))continue;for(const[dx,dz]of[[-1,-1],[1,-1],[-1,1],[1,1]])P(box,x+dx*0.022,0.015,z+dz*0.018,0.008,0.03,0.008,'#4a3420');P(box,x,0.048,z,0.058,0.034,0.046,'#8d6e4c');P(giebel,x,0.064,z,0.072,0.036,0.062,stroh());}k++;}
+  // Heuhaufen, Holzstöße, Büsche
+  for(let t=0,k=0;k<n*4&&t<200;t++){const a=R()*6.283,d=Math.sqrt(R())*RD,x=Math.cos(a)*d,z=Math.sin(a)*d;if(!frei(x,z,0.022))continue;k++;
+    if(k%3===0)P(box,x,0.012,z,0.05,0.024,0.02,'#6b4e30',R()*3);else if(k%3===1)P(dach,x,0.024,z,0.026,0.048,0.026,'#cdb05a');else P(busch,x,0.018,z,0.028,0.026,0.028,'#4f6630',R()*3);}
+  // Palisade (ab Stadt; die Großstadt doppelt so hoch), Tor zur Kamera
+  if(n>1){const wr=RD+0.035,m=Math.round(wr*150),hh=n===3?0.075:0.05;for(let k=0;k<m;k++){const a=k/m*6.283;if(Math.abs(Math.atan2(Math.sin(a-1.5708),Math.cos(a-1.5708)))<0.17)continue;const x=Math.cos(a)*wr,z=Math.sin(a)*wr,h=hh*(0.85+R()*0.3);P(pf,x,h/2,z,0.017,h,0.017,k%3?'#6e5236':'#5a4129',a);P(box,x,h*0.25,z,0.012,h*0.5,2*Math.PI*wr/m,'#4f3a25',-a);}
+    for(const k of[-1,1]){const a=1.5708+k*0.2,x=Math.cos(a)*wr,z=Math.sin(a)*wr;P(box,x,hh*0.8,z,0.04,hh*1.6,0.04,'#5a4129');P(giebel,x,hh*1.6,z,0.062,0.035,0.062,stroh());}}
+  // Häuser etwas überhöht und größer, damit das Dorf aus der Kartenhöhe lesbar bleibt
+  const g=mergeParts(L);g.scale(1.45,2.1,1.45);const po=g.attributes.position,co=g.attributes.color;for(let i=0;i<po.count;i++){const k=0.62+0.38*Math.min(1,po.getY(i)/0.16);co.setXYZ(i,co.getX(i)*k,co.getY(i)*k,co.getZ(i)*k);}g.computeVertexNormals();g.computeBoundingSphere();
+  [cyl,dach,pf,busch,giebel].forEach(q=>q.dispose());return NORDG[key]=g;}
 function dioAttach(c,i,tier,e){if(c.dio){c.g.remove(c.dio);c.dio=null;}const st=cityStyle(i,e),q=dioReady(i,st,e);if(!q)return;
-  const P=S?S.prov[i]:null,walls=tier>=3||(P&&P.b&&P.b.walls>0&&tier>=2),n=tier>=4||(walls&&tier>=3)?3:tier>=2?2:1,id=q+'_'+n,isEn=q.startsWith('en_'),g=isEn?enCityGeo(q.slice(3),n,Math.floor(hash(i*3.3,7)*4)):dioGeo(id);if(!g)return;
-  const m=new THREE.Mesh(g,isEn?enMat():dioMat(id)),W=CITY_R[tier]*2*DIO_SC*(n===3?1.08:n===2?1.0:0.9)*(isEn?1.05:DIO_SCF[id]||1);m.scale.setScalar(W);m.rotation.set(0,hash(i*1.7,e+3)*Math.PI*2,0);
+  const P=S?S.prov[i]:null,walls=tier>=3||(P&&P.b&&P.b.walls>0&&tier>=2),n=tier>=4||(walls&&tier>=3)?3:tier>=2?2:1,id=q+'_'+n,isEn=q.startsWith('en_'),isNo=q==='nord',g=isEn?enCityGeo(q.slice(3),n,Math.floor(hash(i*3.3,7)*4)):isNo?nordDorf(n,Math.floor(hash(i*3.3,7)*4)):dioGeo(id);if(!g)return;
+  const m=new THREE.Mesh(g,isEn||isNo?enMat():dioMat(id)),W=CITY_R[tier]*2*DIO_SC*(n===3?1.08:n===2?1.0:0.9)*(isEn?1.05:DIO_SCF[id]||1);m.scale.setScalar(W);m.rotation.set(0,hash(i*1.7,e+3)*Math.PI*2,0);
   let cx=CAP[i].x,cz=CAP[i].z;const dv=dioRiverShift(cx,cz,W);cx+=dv.x;cz+=dv.z;// v181 Optik: Diorama am Hang – Ebene durch den Grund legen und das Diorama (max. ~11°) danach neigen, statt es waagerecht zur Hälfte im Berg versinken zu lassen
   let gy=Math.max(heightAt(cx,cz),0),sx=0,sz=0,sxx=0,szz=0,nn=1;for(const rf of[0.22,0.45])for(let k=0;k<12;k++){const a=k*Math.PI/6,x=Math.cos(a)*W*rf,z=Math.sin(a)*W*rf,h=Math.max(heightAt(cx+x,cz+z),0);gy+=h;nn++;sx+=h*x;sz+=h*z;sxx+=x*x;szz+=z*z;}
   gy/=nn;let bx=sx/sxx,bz=sz/szz;const bl=Math.hypot(bx,bz),BM=0.2;if(bl>BM){bx*=BM/bl;bz*=BM/bl;}
   m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(-bx,1,-bz).normalize()).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),hash(i*1.7,e+3)*Math.PI*2));
-  m.position.set(dv.x,Math.max(gy,0)-c.g.position.y-W*0.006,dv.z);m.renderOrder=2;c.g.add(m);c.dio=m;}
+  m.position.set(dv.x,Math.max(gy,0)-c.g.position.y-(isNo?-W*0.012:W*0.006),dv.z);m.renderOrder=2;c.g.add(m);c.dio=m;}
 function dioRiverShift(cx,cz,W){const R=W*0.42,o={x:0,z:0};try{let best=1e9,bx=0,bz=0;for(const L of RIVLINES){if(cx<L.x0-R-1||cx>L.x1+R+1||cz<L.z0-R-1||cz>L.z1+R+1)continue;const V=L.p;for(let k=1;k<V.length;k++){const ax=V[k-1].x,az=V[k-1].z,ex=V[k].x-ax,ez=V[k].z-az,l2=ex*ex+ez*ez||1e-9;let t=((cx-ax)*ex+(cz-az)*ez)/l2;t=t<0?0:t>1?1:t;const px=ax+ex*t,pz=az+ez*t,d=Math.hypot(cx-px,cz-pz)-(L.w||0)*0.5;if(d<best){best=d;bx=px;bz=pz;}}}
   if(best<R){const dx=cx-bx,dz=cz-bz,dl=Math.hypot(dx,dz);let ux=dx/(dl||1),uz=dz/(dl||1);if(dl<1e-3){ux=0;uz=1;}const sh=Math.min(R-best,W*0.3);o.x=ux*sh;o.z=uz*sh;}}catch(e){}return o;}
 function syncCityKit(c,i,tier,own){const e=ep(),K=KIT[e];if(!K){loadKit(e);return false;}
@@ -20473,7 +20747,30 @@ function mdlParse(buf){const h=new Uint32Array(buf,0,2),out=[];let o=8;for(const
 const MDL_FIX={m_hafen_med:{dd:[0.045,0.15],g:0.8,lift:0.24},m_hafen_ori:{dd:[0.045,0.15],g:0.8,lift:0.24},m_hafen_asia:{dd:[0.045,0.15],g:0.8,lift:0.24},m_hafen_nord:{dd:[0.045,0.15],g:0.8,lift:0.24},pla:{s:0.75,l:0.95},meso_tempel:{s:0.38,l:0.84},ger:{g:0.62,ry:Math.PI/2},gen_azt:{g:0.62},
   w_akademie:{sink:0.093},w_amphitheater:{sink:0.069},w_basilika:{sink:0.059},w_bibliothek:{sink:0.138},w_kathedrale:{sink:0.034},w_universitas:{sink:0.064},w_arsenal:{sink:0.087},w_triumph:{sink:0.059},w_boerse:{sink:0.05},
   lmk_stelen:{sink:0.07},lmk_lalibela:{sink:0.077},lmk_djenne:{sink:0.069},lmk_hagia:{sink:0.102},lmk_alhambra:{sink:0.113},lmk_kolosseum:{sink:0.086},lmk_parthenon:{sink:0.105},lmk_kaiserburg:{sink:0.048},lmk_stadtschloss:{sink:0.064},lmk_templomayor:{sink:0.037},lmk_angkor:{sink:0.085},lmk_himeji:{sink:0.073},lmk_taj:{sink:0.079}};
-function mdlFix(id,M){const f=MDL_FIX[id];if(!f||!M)return M;if(f.drop)return null;const c=new THREE.Color(),hs={h:0,s:0,l:0},co=Math.cos(f.ry||0),si=Math.sin(f.ry||0);
+// Antikes Geschütz (Torsionsballiste) aus Grundkörpern – das PC-Modell art_ant war misslungen (sah aus wie eine Spinne). Format wie mdlParse: [Modell, Reichsfarbteile], Höhe 1, Schussrichtung +z
+function ballisteMdl(){const L=[],F=[],box=PG.box,cyl=new THREE.CylinderGeometry(1,1,1,7),V=(x,y,z)=>new THREE.Vector3(x,y,z),one=V(0,1,0);
+  const teil=(A,geo,pos,sc,col,q)=>A.push({geo,m:new THREE.Matrix4().compose(pos,q||new THREE.Quaternion(),sc),col:new THREE.Color(col)});
+  const b=(x,y,z,sx,sy,sz,col,A)=>teil(A||L,box,V(x,y,z),V(sx,sy,sz),col);
+  const st=(a,c,r,col)=>{const d=c.clone().sub(a),l=d.length();teil(L,cyl,a.clone().add(c).multiplyScalar(0.5),V(r,l,r),col,new THREE.Quaternion().setFromUnitVectors(one,d.normalize()));};
+  const HOLZ='#8a5d32',DUNKEL='#63411f',EISEN='#5b5a57',BRONZE='#b08a45',SEIL='#d8c59a';
+  // Gestell: Säule auf Dreibein mit Querfüßen
+  st(V(0,0.02,0),V(0,0.56,0),0.085,HOLZ);for(const a of[0.4,2.75,4.7]){const x=Math.sin(a)*0.52,z=Math.cos(a)*0.52;st(V(x,0.03,z),V(0,0.4,0),0.052,DUNKEL);b(x,0.03,z,0.17,0.06,0.17,DUNKEL);}
+  b(0,0.58,0,0.2,0.08,0.2,BRONZE);
+  // Schlitten mit Rinne, leicht nach vorn ansteigend
+  st(V(0,0.6,-0.78),V(0,0.72,0.66),0.082,HOLZ);st(V(0,0.69,-0.74),V(0,0.82,0.74),0.028,DUNKEL);
+  // Spannrahmen vorn mit zwei Sehnenbündeln
+  b(0,0.6,0.46,0.8,0.09,0.17,HOLZ);b(0,0.96,0.46,0.8,0.09,0.17,HOLZ);for(const x of[-0.37,-0.11,0.11,0.37])b(x,0.78,0.46,0.07,0.34,0.14,DUNKEL);
+  for(const sx of[-0.24,0.24]){st(V(sx,0.62,0.46),V(sx,0.95,0.46),0.085,SEIL);for(const y of[0.54,1.0])st(V(sx,y,0.46),V(sx,y+0.035,0.46),0.11,BRONZE);
+    const k=Math.sign(sx),ende=V(k*0.88,0.79,0.14);st(V(sx,0.79,0.46),ende,0.045,DUNKEL);st(ende,V(0,0.8,-0.34),0.014,SEIL);}
+  // Bolzen, Winde mit Speichen am Ende
+  st(V(0,0.79,-0.34),V(0,0.87,0.86),0.024,HOLZ);teil(L,new THREE.ConeGeometry(1,1,6),V(0,0.882,0.94),V(0.055,0.17,0.055),EISEN,new THREE.Quaternion().setFromUnitVectors(one,V(0,0.066,1).normalize()));
+  st(V(-0.24,0.6,-0.72),V(0.24,0.6,-0.72),0.06,HOLZ);for(const sx of[-0.24,0.24])for(let k=0;k<4;k++){const a=k*Math.PI/4;st(V(sx,0.6+Math.cos(a)*0.17,-0.72+Math.sin(a)*0.17),V(sx,0.6-Math.cos(a)*0.17,-0.72-Math.sin(a)*0.17),0.018,DUNKEL);}
+  // Vorrat an Bolzen im Gestell
+  for(let i=0;i<4;i++){const x=0.5+i*0.07;st(V(x,0.035,-0.55),V(x,0.035,0.2),0.02,HOLZ);b(x,0.035,0.24,0.04,0.04,0.07,EISEN);}
+  // Schutzblech und Tuch in Reichsfarbe
+  for(const sx of[-0.44,0.44]){b(sx,0.78,0.52,0.13,0.4,0.035,'#ffffff',F);}b(0,1.04,0.46,0.34,0.06,0.2,'#ffffff',F);
+  return[L,F].map(A=>{const g=mergeParts(A);return{p:g.attributes.position.array,n:g.attributes.normal.array,c:g.attributes.color.array};});}
+function mdlFix(id,M){if(id==='art_ant')return ballisteMdl();const f=MDL_FIX[id];if(!f||!M)return M;if(f.drop)return null;const c=new THREE.Color(),hs={h:0,s:0,l:0},co=Math.cos(f.ry||0),si=Math.sin(f.ry||0);
   const kp=(g,ok)=>{const keep=[];for(let t=0;t<g.p.length;t+=9)if(ok(t))keep.push(t);if(keep.length*9<g.p.length){const p=new Float32Array(keep.length*9),n=new Float32Array(keep.length*9),cc=new Float32Array(keep.length*9);keep.forEach((t,k)=>{p.set(g.p.subarray(t,t+9),k*9);n.set(g.n.subarray(t,t+9),k*9);cc.set(g.c.subarray(t,t+9),k*9);});g.p=p;g.n=n;g.c=cc;}};
   // v197: lift entsättigt dunkle Flächen (sonst bunte Dreiecke am Hafen, iPad-Test 28.10.)
   // v181 Optik: dd=[yMax,lMax] – dunkle Bodenplatte (TRELLIS-Häfen: schwarze Wasserplatte/Unterseite) entfällt; lift = Helligkeits-Boden für fast schwarze Flächen
@@ -24070,8 +24367,11 @@ function eschStart(args){
   let gel;try{   // Gelände aus der Provinz: Typ wie in der alten Schlacht, Klima aus Trockenheit, Breite, Jahreszeit
     const pd=PROV_DEF[ti],ar=aridAt(pd.lon,pd.lat),se=season(),ft=feat(ti),h=((ti*131+(S.turn||0)*17)>>>0)%100;
     const ty=pter(ti),dry=isAfr(pd.lon,pd.lat)||pd.lat<38.6||ar>0.55;
-    const kl=(se===3&&(pd.lat>46||(pd.lat>41&&h<20)))?'schnee':ar>0.7?'wueste':ar>0.4?'steppe':(ty==='rough'&&!dry)?'wald':'mittelmeer';
-    gel={typ:ty,klima:kl,saat:ti*131+(S.turn||0),kueste:!!(ft&&ft.coast)};
+    let mg=0,fg=0,nn=0;for(const c of PROV_TILES[ti]){mg+=sampleGrid(MG,c.x,c.z);fg+=sampleGrid(FG,c.x,c.z);nn++;}mg/=nn||1;fg/=nn||1;   // Gebirge und Wald der Provinz auf der Karte
+    const kl=(se===3&&(pd.lat>46||(pd.lat>41&&h<20)))?'schnee':ar>0.7?'wueste':ar>0.4?'steppe':(!dry&&pd.lat>44.5)?((fg>0.45||pd.lat>56)?'wald':'gemaessigt'):'mittelmeer';
+    const fer=ft&&ft.fert||3,wa=kl==='wueste'?0:Math.max(0.06,Math.min(0.8,fg*1.05*(kl==='steppe'?0.4:1)+mg*0.25)),ak=(kl==='wueste'||mg>0.42)?0:Math.max(0,Math.min(0.75,(fer-1)*0.17*(1-fg*0.6)*(kl==='steppe'?0.4:1)));
+    const cul0=(()=>{try{return facCul(P.owner)||'';}catch(e){return'';}})();
+    gel={typ:ty,klima:kl,saat:ti*131+(S.turn||0),kueste:!!(ft&&ft.coast)&&((ti*37+(S.turn||0)*13)%5<2),wald:wa,acker:ak,jahr:se,vorteil:playerAttacker?1:0,name:pd.city||pd.name,dorf:/kelt|german|brit|nord|slaw|thrak|iber/.test(cul0)?'kelt':undefined};   // Landschaft III (22.12.): Verteidiger hält den Höhenzug
     {   // Wetter: gleiche Verteilung wie in der alten Schlacht (nach Klima und Jahreszeit), aber deterministisch aus Provinz und Runde
       const hh=k=>((Math.sin((ti*57+(S.turn||0)*23)*12.9898+k*78.233)*43758.5453)%1+1)%1,r=hh(1),nth=pd.lat>50;
       let w=dry?(r<0.6?'klar':r<0.9?'hitze':r<0.95?'nebel':'regen'):nth?(r<0.4?'klar':r<0.65?'regen':r<0.8?'nebel':'schnee'):(r<0.55?'klar':r<0.8?'regen':r<0.93?'nebel':pd.lat>44?'schnee':'regen');
@@ -25927,7 +26227,7 @@ try{const _ws=warStandHtml;warStandHtml=function(f){const h=_ws(f);let w=0;try{w
 try{const _dh=dipHouseHtml;dipHouseHtml=function(g){const h=_dh(g);if(!h)return h;let k=null;try{const G=S.fac[g].dyn;if(G&&G.pu&&G.pu.lord===S.player)k='fam_personalunion';else if((S.fac[S.player].exl||[]).length)k='fam_exil';}catch(e){}return k?sysImg(k,'small')+h:h;};}catch(e){}
 
 // ---------- Reisemodus: Oberfläche (Vorladen, Status, Löschen) ----------
-const OFF_MAN=[["img/pk_lk.json", 1745286], ["img/pk_lb.json", 562347], ["img/pk_vk.json", 1584136], ["img/pk_vk2.json", 1202181], ["img/pk_tk.json", 1681141], ["img/pk_p2.json", 1708769], ["img/pk_glaube.json", 1294998], ["img/pk_neu.json", 1270851], ["img/pk_vg.json", 2031529], ["audio/m_as.json", 6263554], ["audio/m_eu.json", 6263556], ["audio/m_or.json", 4473974], ["audio/m_sl.json", 2684398], ["audio/x_akbar.json", 1317920], ["audio/x_amerika.json", 3673928], ["audio/x_asien.json", 4123380], ["audio/x_asien2.json", 3464533], ["audio/x_asien3.json", 5105061], ["audio/x_augustus.json", 1253269], ["audio/x_caesar.json", 2310198], ["audio/x_chronik.json", 3847252], ["audio/x_cuauhtemoc.json", 915165], ["audio/x_de.json", 4895500], ["audio/x_endlos.json", 502561], ["audio/x_hannibal.json", 2142062], ["audio/x_harun.json", 1393440], ["audio/x_hundert.json", 862984], ["audio/x_kaleb.json", 1357440], ["audio/x_karl.json", 2088894], ["audio/x_kastilien.json", 1614916], ["audio/x_kleopatra.json", 1555076], ["audio/x_mansa.json", 1487040], ["audio/x_mongolen.json", 1430907], ["audio/x_napoleon.json", 1651585], ["audio/x_ostindien.json", 1398596], ["audio/x_pachacutec.json", 1477645], ["audio/x_portugal.json", 1284507], ["audio/x_rat.json", 8122496], ["audio/x_saladin.json", 1605778], ["audio/x_stE0a.json", 4424220], ["audio/x_stE0b.json", 4760816], ["audio/x_stE1.json", 639822], ["audio/x_stE2.json", 1809812], ["audio/x_stE3.json", 1161223], ["audio/x_stE4.json", 774342], ["audio/x_suleiman.json", 1466907], ["audio/x_usa.json", 1336622], ["audio/x_venedig.json", 1399858], ["audio/x_wikinger.json", 1865422], ["audio/x_wikinger_kino.json", 2547418], ["audio/x_wikinger_kino2.json", 1514675], ["audio/x_vgas.json", 9314245], ["audio/x_vgam.json", 1992906], ["audio/x_vgeu.json", 1131076], ["img/bcul.json", 568371], ["img/bcul2_a.json", 866200], ["img/bcul2_b.json", 1189144], ["img/bcul2_c.json", 484522], ["img/in_a.json", 3001180], ["img/in_am.json", 664943], ["img/in_as.json", 797116], ["img/in_as2.json", 1193352], ["img/in_as3.json", 1793706], ["img/in_m.json", 2029956], ["img/in_n1.json", 2685580], ["img/in_n2.json", 1378140], ["img/pb_bau.json", 1922070], ["img/pb_ev_a.json", 3264197], ["img/pb_ev_m.json", 3640168], ["img/pb_ev_n.json", 4308803], ["img/pb_ev_x.json", 1437473], ["img/pb_kampf.json", 2138504], ["img/pb_misc.json", 1997801], ["img/pb_sc.json", 3552180], ["img/pb_spr.json", 800537], ["img/pb_ui.json", 1386613], ["img/pk_amerika.json", 1060843], ["img/pk_asien.json", 1373986], ["img/pk_hof.json", 138492], ["img/pk_kt.json", 537346], ["img/pk_regional.json", 1638652], ["img/pk_reich.json", 3841337], ["img/pk_schlacht.json", 3767063], ["img/pk_sys.json", 4989342], ["img/veg_bb.json", 534779], ["img/ep_0.webp", 62842], ["img/g_sheet.webp", 115656], ["img/load_1.webp", 78320], ["img/load_2.webp", 45294], ["img/start_1.webp", 116824], ["img/start_2.webp", 94190], ["img/start_3.webp", 90036], ["img/start_4.webp", 73070], ["img/start_5.webp", 101418], ["img/u_sheet.webp", 483198], ["models/army0.json", 262003], ["models/army0h.json", 738460], ["models/army1.json", 270116], ["models/army1h.json", 725120], ["models/army2.json", 238599], ["models/army2h.json", 697845], ["models/army3.json", 227731], ["models/army3h.json", 652196], ["models/army4.json", 213732], ["models/army4h.json", 647068], ["models/c_kit.json", 3552108], ["models/c_en.json", 1284895], ["models/f_a1.json", 3301891], ["models/f_a2.json", 3296088], ["models/f_am.json", 806821], ["models/f_as.json", 1425603], ["models/f_eu.json", 1029379], ["models/f_or.json", 372814], ["models/kit0.json", 603623], ["models/kit1.json", 523697], ["models/kit2.json", 533728], ["models/kit3.json", 634436], ["models/kit4.json", 585870], ["models/lmk_a.json", 2409265], ["models/lmk_b.json", 1580101], ["models/obj_b.json", 2436228], ["models/s_all.json", 3621708], ["models/st_a.json", 2737072], ["models/st_b.json", 2861936], ["models/w_all.json", 2755697], ["saves/e0.json", 401004], ["saves/e1.json", 448182], ["saves/e2.json", 507481], ["saves/e3.json", 568849], ["saves/e4.json", 604576], ["saves/index.json", 548], ["saves/w1.json", 1311998], ["saves/w2.json", 1537696], ["saves/w3.json", 1884025], ["saves/w4.json", 2171493], ["saves/worlds.json", 14846], ["snd/g_asia.json", 1885465], ["snd/g_base.json", 3041301], ["snd/g_folk.json", 3532559], ["snd/g_world.json", 987616], ["proto/einheiten_kampagne.json", 101340], ["proto/figuren/b2_armbrust.json", 322792], ["proto/figuren/b2_bogen.json", 315856], ["proto/figuren/b2_elefant.json", 81132], ["proto/figuren/b2_lang.json", 315855], ["proto/figuren/b2_pferd.json", 53115], ["proto/figuren/b2_r_bogen.json", 363667], ["proto/figuren/b2_r_lanze.json", 352521], ["proto/figuren/b2_r_wurf.json", 362973], ["proto/figuren/b2_sarissa.json", 347232], ["proto/figuren/b2_schleuder.json", 315860], ["proto/figuren/b2_schwert.json", 315858], ["proto/figuren/b2_speer.json", 315856], ["proto/figuren/b2_wurf.json", 315855], ["proto/figuren/f2_A1_eques.json", 414246], ["proto/figuren/f2_A1_eques_a.webp", 178790], ["proto/figuren/f2_A1_eques_n.webp", 226814], ["proto/figuren/f2_A1_eques_r.webp", 52306], ["proto/figuren/f2_A1_hastatus.json", 393756], ["proto/figuren/f2_A1_hastatus_a.webp", 123882], ["proto/figuren/f2_A1_hastatus_n.webp", 220862], ["proto/figuren/f2_A1_hastatus_r.webp", 48972], ["proto/figuren/f2_A1_legion.json", 421766], ["proto/figuren/f2_A1_legion_a.webp", 181984], ["proto/figuren/f2_A1_legion_n.webp", 227334], ["proto/figuren/f2_A1_legion_r.webp", 52474], ["proto/figuren/f2_A1_triarius.json", 423674], ["proto/figuren/f2_A1_triarius_a.webp", 175338], ["proto/figuren/f2_A1_triarius_n.webp", 227720], ["proto/figuren/f2_A1_triarius_r.webp", 51998], ["proto/figuren/f2_A1_veles.json", 340780], ["proto/figuren/f2_A1_veles_a.webp", 122856], ["proto/figuren/f2_A1_veles_n.webp", 216964], ["proto/figuren/f2_A1_veles_r.webp", 39016], ["proto/figuren/f2_A2_libysch.json", 450012], ["proto/figuren/f2_A2_libysch_a.webp", 149968], ["proto/figuren/f2_A2_libysch_n.webp", 227524], ["proto/figuren/f2_A2_libysch_r.webp", 52140], ["proto/figuren/f2_A2_numidisch.json", 349611], ["proto/figuren/f2_A2_numidisch_a.webp", 119410], ["proto/figuren/f2_A2_numidisch_n.webp", 218412], ["proto/figuren/f2_A2_numidisch_r.webp", 41400], ["proto/figuren/f2_A3_iberisch.json", 374697], ["proto/figuren/f2_A3_iberisch_a.webp", 128156], ["proto/figuren/f2_A3_iberisch_n.webp", 207528], ["proto/figuren/f2_A3_iberisch_r.webp", 49114], ["proto/figuren/f2_A4_balearisch.json", 329616], ["proto/figuren/f2_A4_balearisch_a.webp", 114924], ["proto/figuren/f2_A4_balearisch_n.webp", 216490], ["proto/figuren/f2_A4_balearisch_r.webp", 44218], ["proto/figuren/f2_A6_adlig.json", 444125], ["proto/figuren/f2_A6_adlig_a.webp", 188274], ["proto/figuren/f2_A6_adlig_n.webp", 232272], ["proto/figuren/f2_A6_adlig_r.webp", 54742], ["proto/figuren/f2_A6_falx.json", 334600], ["proto/figuren/f2_A6_falx_a.webp", 125064], ["proto/figuren/f2_A6_falx_n.webp", 215856], ["proto/figuren/f2_A6_falx_r.webp", 47566], ["proto/figuren/f2_A6_keltisch.json", 363477], ["proto/figuren/f2_A6_keltisch_a.webp", 144156], ["proto/figuren/f2_A6_keltisch_n.webp", 220400], ["proto/figuren/f2_A6_keltisch_r.webp", 46942], ["proto/figuren/f2_A6_plaenkler.json", 339315], ["proto/figuren/f2_A6_plaenkler_a.webp", 136510], ["proto/figuren/f2_A6_plaenkler_n.webp", 215422], ["proto/figuren/f2_A6_plaenkler_r.webp", 44628], ["proto/figuren/f2_A7_hellenistisch.json", 381815], ["proto/figuren/f2_A7_hellenistisch_a.webp", 123412], ["proto/figuren/f2_A7_hellenistisch_n.webp", 205972], ["proto/figuren/f2_A7_hellenistisch_r.webp", 47568], ["proto/figuren/f2_A7_hoplit.json", 451576], ["proto/figuren/f2_A7_hoplit_a.webp", 159408], ["proto/figuren/f2_A7_hoplit_n.webp", 233470], ["proto/figuren/f2_A7_hoplit_r.webp", 53290], ["proto/figuren/f2_A7_phalangit.json", 440997], ["proto/figuren/f2_A7_phalangit_a.webp", 150608], ["proto/figuren/f2_A7_phalangit_n.webp", 221450], ["proto/figuren/f2_A7_phalangit_r.webp", 54178], ["proto/figuren/f2_A7_toxotes.json", 338353], ["proto/figuren/f2_A7_toxotes_a.webp", 115110], ["proto/figuren/f2_A7_toxotes_n.webp", 215926], ["proto/figuren/f2_A7_toxotes_r.webp", 45270], ["proto/figuren/f2_A8_aksum.json", 341920], ["proto/figuren/f2_A8_aksum_a.webp", 103496], ["proto/figuren/f2_A8_aksum_n.webp", 194482], ["proto/figuren/f2_A8_aksum_r.webp", 41432], ["proto/figuren/f2_A8_nubisch.json", 358194], ["proto/figuren/f2_A8_nubisch_a.webp", 91878], ["proto/figuren/f2_A8_nubisch_n.webp", 184734], ["proto/figuren/f2_A8_nubisch_r.webp", 45050], ["proto/figuren/f2_E_elefant.json", 299791], ["proto/figuren/f2_E_elefant_a.webp", 190262], ["proto/figuren/f2_E_elefant_n.webp", 262710], ["proto/figuren/f2_E_elefant_r.webp", 44574], ["proto/figuren/f2_M1_bogen.json", 339303], ["proto/figuren/f2_M1_bogen_a.webp", 114506], ["proto/figuren/f2_M1_bogen_n.webp", 203078], ["proto/figuren/f2_M1_bogen_r.webp", 46914], ["proto/figuren/f2_M1_heerbann.json", 342204], ["proto/figuren/f2_M1_heerbann_a.webp", 112172], ["proto/figuren/f2_M1_heerbann_n.webp", 188112], ["proto/figuren/f2_M1_heerbann_r.webp", 41912], ["proto/figuren/f2_M1_huskarl.json", 369579], ["proto/figuren/f2_M1_huskarl_a.webp", 192122], ["proto/figuren/f2_M1_huskarl_n.webp", 239238], ["proto/figuren/f2_M1_huskarl_r.webp", 50056], ["proto/figuren/f2_M1_panzerreiter.json", 394751], ["proto/figuren/f2_M1_panzerreiter_a.webp", 157376], ["proto/figuren/f2_M1_panzerreiter_n.webp", 242568], ["proto/figuren/f2_M1_panzerreiter_r.webp", 49774], ["proto/figuren/f2_M2_armbrust.json", 332082], ["proto/figuren/f2_M2_armbrust_a.webp", 155142], ["proto/figuren/f2_M2_armbrust_n.webp", 220398], ["proto/figuren/f2_M2_armbrust_r.webp", 51428], ["proto/figuren/f2_M2_hellebarde.json", 351356], ["proto/figuren/f2_M2_hellebarde_a.webp", 113088], ["proto/figuren/f2_M2_hellebarde_n.webp", 196562], ["proto/figuren/f2_M2_hellebarde_r.webp", 51670], ["proto/figuren/f2_M2_knecht.json", 391915], ["proto/figuren/f2_M2_knecht_a.webp", 160210], ["proto/figuren/f2_M2_knecht_n.webp", 232644], ["proto/figuren/f2_M2_knecht_r.webp", 52842], ["proto/figuren/f2_M2_langbogen.json", 341435], ["proto/figuren/f2_M2_langbogen_a.webp", 132212], ["proto/figuren/f2_M2_langbogen_n.webp", 210056], ["proto/figuren/f2_M2_langbogen_r.webp", 49210], ["proto/figuren/f2_M2_pike.json", 344793], ["proto/figuren/f2_M2_pike_a.webp", 113554], ["proto/figuren/f2_M2_pike_n.webp", 206290], ["proto/figuren/f2_M2_pike_r.webp", 50850], ["proto/figuren/f2_M2_ritter.json", 370007], ["proto/figuren/f2_M2_ritter_a.webp", 188296], ["proto/figuren/f2_M2_ritter_n.webp", 237900], ["proto/figuren/f2_M2_ritter_r.webp", 50892], ["proto/figuren/f2_M2_sergeant.json", 335023], ["proto/figuren/f2_M2_sergeant_a.webp", 151458], ["proto/figuren/f2_M2_sergeant_n.webp", 221342], ["proto/figuren/f2_M2_sergeant_r.webp", 46382], ["proto/figuren/f2_M3_ar_bogen.json", 316989], ["proto/figuren/f2_M3_ar_bogen_a.webp", 118364], ["proto/figuren/f2_M3_ar_bogen_n.webp", 199138], ["proto/figuren/f2_M3_ar_bogen_r.webp", 42954], ["proto/figuren/f2_M3_ar_reiter.json", 378182], ["proto/figuren/f2_M3_ar_reiter_a.webp", 176294], ["proto/figuren/f2_M3_ar_reiter_n.webp", 249946], ["proto/figuren/f2_M3_ar_reiter_r.webp", 52450], ["proto/figuren/f2_M3_ar_schwert.json", 351409], ["proto/figuren/f2_M3_ar_schwert_a.webp", 178264], ["proto/figuren/f2_M3_ar_schwert_n.webp", 223426], ["proto/figuren/f2_M3_ar_schwert_r.webp", 53162], ["proto/figuren/f2_M3_ar_speer.json", 327860], ["proto/figuren/f2_M3_ar_speer_a.webp", 127904], ["proto/figuren/f2_M3_ar_speer_n.webp", 210618], ["proto/figuren/f2_M3_ar_speer_r.webp", 44516], ["proto/figuren/f2_M3_kataphrakt.json", 399134], ["proto/figuren/f2_M3_kataphrakt_a.webp", 171768], ["proto/figuren/f2_M3_kataphrakt_n.webp", 259244], ["proto/figuren/f2_M3_kataphrakt_r.webp", 54766], ["proto/figuren/f2_M3_skutatos.json", 449702], ["proto/figuren/f2_M3_skutatos_a.webp", 122232], ["proto/figuren/f2_M3_skutatos_n.webp", 239246], ["proto/figuren/f2_M3_skutatos_r.webp", 50644], ["proto/figuren/f2_M3_st_bogen.json", 334565], ["proto/figuren/f2_M3_st_bogen_a.webp", 129710], ["proto/figuren/f2_M3_st_bogen_n.webp", 209098], ["proto/figuren/f2_M3_st_bogen_r.webp", 47440], ["proto/figuren/f2_M3_st_lanze.json", 371470], ["proto/figuren/f2_M3_st_lanze_a.webp", 139968], ["proto/figuren/f2_M3_st_lanze_n.webp", 247604], ["proto/figuren/f2_M3_st_lanze_r.webp", 46360], ["proto/figuren/f2_M3_st_speer.json", 336272], ["proto/figuren/f2_M3_st_speer_a.webp", 122776], ["proto/figuren/f2_M3_st_speer_n.webp", 219368], ["proto/figuren/f2_M3_st_speer_r.webp", 42762], ["proto/figuren/f2_M3_thematen.json", 379726], ["proto/figuren/f2_M3_thematen_a.webp", 169650], ["proto/figuren/f2_M3_thematen_n.webp", 259186], ["proto/figuren/f2_M3_thematen_r.webp", 51766], ["proto/figuren/f2_M3_toxotes.json", 334356], ["proto/figuren/f2_M3_toxotes_a.webp", 114500], ["proto/figuren/f2_M3_toxotes_n.webp", 200728], ["proto/figuren/f2_M3_toxotes_r.webp", 48676], ["proto/figuren/f2_M4_af_bogen.json", 344315], ["proto/figuren/f2_M4_af_bogen_a.webp", 86932], ["proto/figuren/f2_M4_af_bogen_n.webp", 182050], ["proto/figuren/f2_M4_af_bogen_r.webp", 43732], ["proto/figuren/f2_M4_af_reiter.json", 323531], ["proto/figuren/f2_M4_af_reiter_a.webp", 123706], ["proto/figuren/f2_M4_af_reiter_n.webp", 209110], ["proto/figuren/f2_M4_af_reiter_r.webp", 39856], ["proto/figuren/f2_M4_af_schwert.json", 387517], ["proto/figuren/f2_M4_af_schwert_a.webp", 164438], ["proto/figuren/f2_M4_af_schwert_n.webp", 225710], ["proto/figuren/f2_M4_af_schwert_r.webp", 49506], ["proto/figuren/f2_M4_af_speer.json", 333451], ["proto/figuren/f2_M4_af_speer_a.webp", 102512], ["proto/figuren/f2_M4_af_speer_n.webp", 195078], ["proto/figuren/f2_M4_af_speer_r.webp", 38668], ["proto/figuren/f2_O1_cn_armbrust.json", 331990], ["proto/figuren/f2_O1_cn_armbrust_a.webp", 111582], ["proto/figuren/f2_O1_cn_armbrust_n.webp", 218956], ["proto/figuren/f2_O1_cn_armbrust_r.webp", 45582], ["proto/figuren/f2_O1_cn_dao.json", 382444], ["proto/figuren/f2_O1_cn_dao_a.webp", 151780], ["proto/figuren/f2_O1_cn_dao_n.webp", 238538], ["proto/figuren/f2_O1_cn_dao_r.webp", 50182], ["proto/figuren/f2_O1_cn_reiter.json", 395589], ["proto/figuren/f2_O1_cn_reiter_a.webp", 148430], ["proto/figuren/f2_O1_cn_reiter_n.webp", 241062], ["proto/figuren/f2_O1_cn_reiter_r.webp", 50130], ["proto/figuren/f2_O1_cn_speer.json", 380181], ["proto/figuren/f2_O1_cn_speer_a.webp", 149806], ["proto/figuren/f2_O1_cn_speer_n.webp", 231488], ["proto/figuren/f2_O1_cn_speer_r.webp", 48944], ["proto/figuren/f2_O1_jp_bogen.json", 406642], ["proto/figuren/f2_O1_jp_bogen_a.webp", 208964], ["proto/figuren/f2_O1_jp_bogen_n.webp", 297644], ["proto/figuren/f2_O1_jp_bogen_r.webp", 81046], ["proto/figuren/f2_O1_jp_reiter.json", 406645], ["proto/figuren/f2_O1_jp_reiter_a.webp", 208964], ["proto/figuren/f2_O1_jp_reiter_n.webp", 297644], ["proto/figuren/f2_O1_jp_reiter_r.webp", 81046], ["proto/figuren/f2_O1_jp_speer.json", 391831], ["proto/figuren/f2_O1_jp_speer_a.webp", 209766], ["proto/figuren/f2_O1_jp_speer_n.webp", 298336], ["proto/figuren/f2_O1_jp_speer_r.webp", 82226], ["proto/figuren/f2_O1_jp_tachi.json", 398473], ["proto/figuren/f2_O1_jp_tachi_a.webp", 212268], ["proto/figuren/f2_O1_jp_tachi_n.webp", 301850], ["proto/figuren/f2_O1_jp_tachi_r.webp", 83132], ["proto/figuren/f2_P_pferd.json", 243981], ["proto/figuren/f2_P_pferd_a.webp", 100288], ["proto/figuren/f2_P_pferd_n.webp", 162040], ["proto/figuren/f2_P_pferd_r.webp", 38660], ["proto/figuren/f2_S1_in_bogen.json", 345019], ["proto/figuren/f2_S1_in_bogen_a.webp", 100220], ["proto/figuren/f2_S1_in_bogen_n.webp", 180700], ["proto/figuren/f2_S1_in_bogen_r.webp", 44646], ["proto/figuren/f2_S1_in_reiter.json", 357472], ["proto/figuren/f2_S1_in_reiter_a.webp", 167152], ["proto/figuren/f2_S1_in_reiter_n.webp", 238768], ["proto/figuren/f2_S1_in_reiter_r.webp", 50206], ["proto/figuren/f2_S1_in_schwert.json", 381856], ["proto/figuren/f2_S1_in_schwert_a.webp", 160224], ["proto/figuren/f2_S1_in_schwert_n.webp", 235544], ["proto/figuren/f2_S1_in_schwert_r.webp", 53782], ["proto/figuren/f2_S1_in_speer.json", 351134], ["proto/figuren/f2_S1_in_speer_a.webp", 102046], ["proto/figuren/f2_S1_in_speer_n.webp", 194436], ["proto/figuren/f2_S1_in_speer_r.webp", 40488], ["proto/figuren/umgebung.json", 401040], ["proto/ton/m_aufmarsch_hellen_a.mp3", 1220832], ["proto/ton/m_aufmarsch_hellen_b.mp3", 1220832], ["proto/ton/m_aufmarsch_karthago_a.mp3", 1220832], ["proto/ton/m_aufmarsch_kelt_a.mp3", 1220832], ["proto/ton/m_aufmarsch_rom_b.mp3", 1220832], ["proto/ton/m_hoehepunkt_1_a.mp3", 1220832], ["proto/ton/m_hoehepunkt_2_a.mp3", 1220832], ["proto/ton/m_kampf_1_a.mp3", 1220832], ["proto/ton/m_kampf_2_a.mp3", 1220832], ["proto/ton/m_kampf_3_a.mp3", 1220832], ["proto/ton/m_kampf_hellen_a.mp3", 1220832], ["proto/ton/m_kampf_hellen_b.mp3", 1220832], ["proto/ton/m_kampf_karthago_a.mp3", 1220832], ["proto/ton/m_kampf_kelt_a.mp3", 1220832], ["proto/ton/m_kampf_kelt_b.mp3", 1220832], ["proto/ton/m_kampf_rom_a.mp3", 1220832], ["proto/ton/m_niederlage_1_a.mp3", 1220832], ["proto/ton/m_niederlage_2_a.mp3", 1220832], ["proto/ton/m_niederlage_2_b.mp3", 1220832], ["proto/ton/m_ruhe_1_a.mp3", 1220832], ["proto/ton/m_ruhe_2_a.mp3", 1220832], ["proto/ton/m_ruhe_2_b.mp3", 1220832], ["proto/ton/m_sieg_1_a.mp3", 1220832], ["proto/ton/m_sieg_2_a.mp3", 1220832], ["proto/ton/s_anfeuern_jubel_1.mp3", 32832], ["proto/ton/s_anfeuern_jubel_2.mp3", 32832], ["proto/ton/s_elefant_panik_1.mp3", 24768], ["proto/ton/s_elefant_panik_2.mp3", 24768], ["proto/ton/s_elefant_schritte_1.mp3", 58176], ["proto/ton/s_elefant_tod_1.mp3", 24768], ["proto/ton/s_elefant_tod_2.mp3", 24768], ["proto/ton/s_elefant_trompete_1.mp3", 24768], ["proto/ton/s_elefant_trompete_2.mp3", 13536], ["proto/ton/s_elefant_trompete_3.mp3", 23040], ["proto/ton/s_elefant_trompete_4.mp3", 10944], ["proto/ton/s_feldherr_ruf_1.mp3", 24768], ["proto/ton/s_feldherr_ruf_2.mp3", 24768], ["proto/ton/s_feldherr_ruf_3.mp3", 24768], ["proto/ton/s_flucht_1.mp3", 32832], ["proto/ton/s_fluss_1.mp3", 74304], ["proto/ton/s_horn_1.mp3", 16416], ["proto/ton/s_horn_2.mp3", 30528], ["proto/ton/s_horn_3.mp3", 23904], ["proto/ton/s_horn_4.mp3", 15840], ["proto/ton/s_hufe_galopp_1.mp3", 74304], ["proto/ton/s_hufe_galopp_2.mp3", 74304], ["proto/ton/s_hufe_trab_1.mp3", 58176], ["proto/ton/s_kampflaerm_fern_1.mp3", 74304], ["proto/ton/s_kampflaerm_fern_2.mp3", 74304], ["proto/ton/s_kampflaerm_nah_1.mp3", 74304], ["proto/ton/s_kampflaerm_nah_2.mp3", 74880], ["proto/ton/s_kampflaerm_nah_3.mp3", 74304], ["proto/ton/s_klirren_1.mp3", 6624], ["proto/ton/s_klirren_2.mp3", 5472], ["proto/ton/s_klirren_3.mp3", 14400], ["proto/ton/s_klirren_4.mp3", 15264], ["proto/ton/s_klirren_5.mp3", 16416], ["proto/ton/s_klirren_6.mp3", 9216], ["proto/ton/s_klirren_7.mp3", 7488], ["proto/ton/s_klirren_8.mp3", 3168], ["proto/ton/s_kriegsgeschrei_1.mp3", 33408], ["proto/ton/s_kriegsgeschrei_2.mp3", 33408], ["proto/ton/s_kriegsgeschrei_3.mp3", 33408], ["proto/ton/s_kriegsgeschrei_4.mp3", 33408], ["proto/ton/s_kueste_1.mp3", 74304], ["proto/ton/s_marsch_1.mp3", 74304], ["proto/ton/s_marsch_2.mp3", 74304], ["proto/ton/s_pfeil_1.mp3", 8640], ["proto/ton/s_pfeil_2.mp3", 8640], ["proto/ton/s_pfeil_3.mp3", 8640], ["proto/ton/s_pfeil_4.mp3", 8352], ["proto/ton/s_pfeil_treffer_1.mp3", 8352], ["proto/ton/s_pfeil_treffer_2.mp3", 6624], ["proto/ton/s_pfeil_treffer_3.mp3", 8352], ["proto/ton/s_pfeil_treffer_4.mp3", 8640], ["proto/ton/s_pferd_tod_1.mp3", 23904], ["proto/ton/s_pferd_tod_2.mp3", 24768], ["proto/ton/s_regen_1.mp3", 74304], ["proto/ton/s_reiter_aufprall_1.mp3", 24768], ["proto/ton/s_reiter_aufprall_2.mp3", 24768], ["proto/ton/s_reiter_aufprall_3.mp3", 24768], ["proto/ton/s_ruestung_1.mp3", 15552], ["proto/ton/s_ruestung_2.mp3", 15840], ["proto/ton/s_ruestung_3.mp3", 16704], ["proto/ton/s_ruestung_4.mp3", 14688], ["proto/ton/s_schild_1.mp3", 16704], ["proto/ton/s_schild_2.mp3", 16416], ["proto/ton/s_schild_3.mp3", 14976], ["proto/ton/s_schild_4.mp3", 14400], ["proto/ton/s_schild_5.mp3", 16416], ["proto/ton/s_schild_6.mp3", 16128], ["proto/ton/s_schildstoss_1.mp3", 16128], ["proto/ton/s_schildstoss_2.mp3", 16704], ["proto/ton/s_schildstoss_3.mp3", 13536], ["proto/ton/s_schildstoss_4.mp3", 16416], ["proto/ton/s_schleuder_1.mp3", 15264], ["proto/ton/s_schleuder_2.mp3", 16128], ["proto/ton/s_schleuder_3.mp3", 16704], ["proto/ton/s_sieg_jubel_1.mp3", 34848], ["proto/ton/s_sieg_jubel_2.mp3", 34848], ["proto/ton/s_speer_2.mp3", 16416], ["proto/ton/s_speer_3.mp3", 11808], ["proto/ton/s_speer_4.mp3", 15552], ["proto/ton/s_sturm_1.mp3", 74880], ["proto/ton/s_sturm_2.mp3", 74304], ["proto/ton/s_sumpf_1.mp3", 74304], ["proto/ton/s_tod_1.mp3", 13248], ["proto/ton/s_tod_2.mp3", 20160], ["proto/ton/s_tod_3.mp3", 8640], ["proto/ton/s_tod_4.mp3", 6624], ["proto/ton/s_tod_5.mp3", 10080], ["proto/ton/s_tod_6.mp3", 15264], ["proto/ton/s_treffer_1.mp3", 15840], ["proto/ton/s_treffer_2.mp3", 16704], ["proto/ton/s_treffer_3.mp3", 16128], ["proto/ton/s_treffer_4.mp3", 16416], ["proto/ton/s_treffer_5.mp3", 14400], ["proto/ton/s_treffer_6.mp3", 15552], ["proto/ton/s_wald_1.mp3", 74304], ["proto/ton/s_wiehern_1.mp3", 16704], ["proto/ton/s_wiehern_2.mp3", 16704], ["proto/ton/s_wiehern_3.mp3", 16704], ["proto/ton/s_wiehern_4.mp3", 16704], ["proto/ton/s_wiese_1.mp3", 74304], ["proto/ton/s_wind_1.mp3", 74304], ["proto/ton/s_wind_2.mp3", 74304], ["proto/ton/s_wueste_1.mp3", 74304], ["proto/ton/s_wurf_1.mp3", 2304], ["proto/ton/s_wurf_2.mp3", 3744], ["proto/ton/s_wurf_3.mp3", 8064]],OFF_VER='v223';
+const OFF_MAN=[["img/pk_lk.json", 1745286], ["img/pk_lb.json", 562347], ["img/pk_vk.json", 1584136], ["img/pk_vk2.json", 1202181], ["img/pk_tk.json", 1681141], ["img/pk_p2.json", 1708769], ["img/pk_glaube.json", 1294998], ["img/pk_neu.json", 1270851], ["img/pk_vg.json", 2031529], ["audio/m_as.json", 6263554], ["audio/m_eu.json", 6263556], ["audio/m_or.json", 4473974], ["audio/m_sl.json", 2684398], ["audio/x_akbar.json", 1317920], ["audio/x_amerika.json", 3673928], ["audio/x_asien.json", 4123380], ["audio/x_asien2.json", 3464533], ["audio/x_asien3.json", 5105061], ["audio/x_augustus.json", 1253269], ["audio/x_caesar.json", 2310198], ["audio/x_chronik.json", 3847252], ["audio/x_cuauhtemoc.json", 915165], ["audio/x_de.json", 4895500], ["audio/x_endlos.json", 502561], ["audio/x_hannibal.json", 2142062], ["audio/x_harun.json", 1393440], ["audio/x_hundert.json", 862984], ["audio/x_kaleb.json", 1357440], ["audio/x_karl.json", 2088894], ["audio/x_kastilien.json", 1614916], ["audio/x_kleopatra.json", 1555076], ["audio/x_mansa.json", 1487040], ["audio/x_mongolen.json", 1430907], ["audio/x_napoleon.json", 1651585], ["audio/x_ostindien.json", 1398596], ["audio/x_pachacutec.json", 1477645], ["audio/x_portugal.json", 1284507], ["audio/x_rat.json", 8122496], ["audio/x_saladin.json", 1605778], ["audio/x_stE0a.json", 4424220], ["audio/x_stE0b.json", 4760816], ["audio/x_stE1.json", 639822], ["audio/x_stE2.json", 1809812], ["audio/x_stE3.json", 1161223], ["audio/x_stE4.json", 774342], ["audio/x_suleiman.json", 1466907], ["audio/x_usa.json", 1336622], ["audio/x_venedig.json", 1399858], ["audio/x_wikinger.json", 1865422], ["audio/x_wikinger_kino.json", 2547418], ["audio/x_wikinger_kino2.json", 1514675], ["audio/x_vgas.json", 9314245], ["audio/x_vgam.json", 1992906], ["audio/x_vgeu.json", 1131076], ["img/bcul.json", 568371], ["img/bcul2_a.json", 866200], ["img/bcul2_b.json", 1189144], ["img/bcul2_c.json", 484522], ["img/in_a.json", 3001180], ["img/in_am.json", 664943], ["img/in_as.json", 797116], ["img/in_as2.json", 1193352], ["img/in_as3.json", 1793706], ["img/in_m.json", 2029956], ["img/in_n1.json", 2685580], ["img/in_n2.json", 1378140], ["img/pb_bau.json", 1922070], ["img/pb_ev_a.json", 3264197], ["img/pb_ev_m.json", 3640168], ["img/pb_ev_n.json", 4308803], ["img/pb_ev_x.json", 1437473], ["img/pb_kampf.json", 2138504], ["img/pb_misc.json", 1997801], ["img/pb_sc.json", 3552180], ["img/pb_spr.json", 800537], ["img/pb_ui.json", 1386613], ["img/pk_amerika.json", 1060843], ["img/pk_asien.json", 1373986], ["img/pk_hof.json", 138492], ["img/pk_kt.json", 537346], ["img/pk_regional.json", 1638652], ["img/pk_reich.json", 3841337], ["img/pk_schlacht.json", 3767063], ["img/pk_sys.json", 4989342], ["img/veg_bb.json", 942960], ["img/ep_0.webp", 62842], ["img/g_sheet.webp", 115656], ["img/load_1.webp", 78320], ["img/load_2.webp", 45294], ["img/start_1.webp", 116824], ["img/start_2.webp", 94190], ["img/start_3.webp", 90036], ["img/start_4.webp", 73070], ["img/start_5.webp", 101418], ["img/u_sheet.webp", 483198], ["models/army0.json", 262003], ["models/army0h.json", 738460], ["models/army1.json", 270116], ["models/army1h.json", 725120], ["models/army2.json", 238599], ["models/army2h.json", 697845], ["models/army3.json", 227731], ["models/army3h.json", 652196], ["models/army4.json", 213732], ["models/army4h.json", 647068], ["models/c_kit.json", 3552108], ["models/c_en.json", 1284895], ["models/f_a1.json", 3301891], ["models/f_a2.json", 3296088], ["models/f_am.json", 806821], ["models/f_as.json", 1425603], ["models/f_eu.json", 1029379], ["models/f_or.json", 372814], ["models/kit0.json", 603623], ["models/kit1.json", 523697], ["models/kit2.json", 533728], ["models/kit3.json", 634436], ["models/kit4.json", 585870], ["models/lmk_a.json", 2409265], ["models/lmk_b.json", 1580101], ["models/obj_b.json", 2436228], ["models/s_all.json", 3621708], ["models/st_a.json", 2737072], ["models/st_b.json", 2861936], ["models/w_all.json", 2755697], ["saves/e0.json", 401004], ["saves/e1.json", 448182], ["saves/e2.json", 507481], ["saves/e3.json", 568849], ["saves/e4.json", 604576], ["saves/index.json", 548], ["saves/w1.json", 1311998], ["saves/w2.json", 1537696], ["saves/w3.json", 1884025], ["saves/w4.json", 2171493], ["saves/worlds.json", 14846], ["snd/g_asia.json", 1885465], ["snd/g_base.json", 3041301], ["snd/g_folk.json", 3532559], ["snd/g_world.json", 987616], ["proto/einheiten_kampagne.json", 101340], ["proto/figuren/b2_armbrust.json", 322792], ["proto/figuren/b2_bogen.json", 315856], ["proto/figuren/b2_elefant.json", 81132], ["proto/figuren/b2_lang.json", 315855], ["proto/figuren/b2_pferd.json", 53115], ["proto/figuren/b2_r_bogen.json", 363667], ["proto/figuren/b2_r_lanze.json", 352521], ["proto/figuren/b2_r_wurf.json", 362973], ["proto/figuren/b2_sarissa.json", 347232], ["proto/figuren/b2_schleuder.json", 315860], ["proto/figuren/b2_schwert.json", 315858], ["proto/figuren/b2_speer.json", 315856], ["proto/figuren/b2_wurf.json", 315855], ["proto/figuren/f2_A1_eques.json", 414246], ["proto/figuren/f2_A1_eques_a.webp", 178790], ["proto/figuren/f2_A1_eques_n.webp", 226814], ["proto/figuren/f2_A1_eques_r.webp", 52306], ["proto/figuren/f2_A1_hastatus.json", 393756], ["proto/figuren/f2_A1_hastatus_a.webp", 123882], ["proto/figuren/f2_A1_hastatus_n.webp", 220862], ["proto/figuren/f2_A1_hastatus_r.webp", 48972], ["proto/figuren/f2_A1_legion.json", 421766], ["proto/figuren/f2_A1_legion_a.webp", 181984], ["proto/figuren/f2_A1_legion_n.webp", 227334], ["proto/figuren/f2_A1_legion_r.webp", 52474], ["proto/figuren/f2_A1_triarius.json", 423674], ["proto/figuren/f2_A1_triarius_a.webp", 175338], ["proto/figuren/f2_A1_triarius_n.webp", 227720], ["proto/figuren/f2_A1_triarius_r.webp", 51998], ["proto/figuren/f2_A1_veles.json", 340780], ["proto/figuren/f2_A1_veles_a.webp", 122856], ["proto/figuren/f2_A1_veles_n.webp", 216964], ["proto/figuren/f2_A1_veles_r.webp", 39016], ["proto/figuren/f2_A2_libysch.json", 450012], ["proto/figuren/f2_A2_libysch_a.webp", 149968], ["proto/figuren/f2_A2_libysch_n.webp", 227524], ["proto/figuren/f2_A2_libysch_r.webp", 52140], ["proto/figuren/f2_A2_numidisch.json", 349611], ["proto/figuren/f2_A2_numidisch_a.webp", 119410], ["proto/figuren/f2_A2_numidisch_n.webp", 218412], ["proto/figuren/f2_A2_numidisch_r.webp", 41400], ["proto/figuren/f2_A3_iberisch.json", 374697], ["proto/figuren/f2_A3_iberisch_a.webp", 128156], ["proto/figuren/f2_A3_iberisch_n.webp", 207528], ["proto/figuren/f2_A3_iberisch_r.webp", 49114], ["proto/figuren/f2_A4_balearisch.json", 329616], ["proto/figuren/f2_A4_balearisch_a.webp", 114924], ["proto/figuren/f2_A4_balearisch_n.webp", 216490], ["proto/figuren/f2_A4_balearisch_r.webp", 44218], ["proto/figuren/f2_A6_adlig.json", 444125], ["proto/figuren/f2_A6_adlig_a.webp", 188274], ["proto/figuren/f2_A6_adlig_n.webp", 232272], ["proto/figuren/f2_A6_adlig_r.webp", 54742], ["proto/figuren/f2_A6_falx.json", 334600], ["proto/figuren/f2_A6_falx_a.webp", 125064], ["proto/figuren/f2_A6_falx_n.webp", 215856], ["proto/figuren/f2_A6_falx_r.webp", 47566], ["proto/figuren/f2_A6_keltisch.json", 363477], ["proto/figuren/f2_A6_keltisch_a.webp", 144156], ["proto/figuren/f2_A6_keltisch_n.webp", 220400], ["proto/figuren/f2_A6_keltisch_r.webp", 46942], ["proto/figuren/f2_A6_plaenkler.json", 339315], ["proto/figuren/f2_A6_plaenkler_a.webp", 136510], ["proto/figuren/f2_A6_plaenkler_n.webp", 215422], ["proto/figuren/f2_A6_plaenkler_r.webp", 44628], ["proto/figuren/f2_A7_hellenistisch.json", 381815], ["proto/figuren/f2_A7_hellenistisch_a.webp", 123412], ["proto/figuren/f2_A7_hellenistisch_n.webp", 205972], ["proto/figuren/f2_A7_hellenistisch_r.webp", 47568], ["proto/figuren/f2_A7_hoplit.json", 451576], ["proto/figuren/f2_A7_hoplit_a.webp", 159408], ["proto/figuren/f2_A7_hoplit_n.webp", 233470], ["proto/figuren/f2_A7_hoplit_r.webp", 53290], ["proto/figuren/f2_A7_phalangit.json", 440997], ["proto/figuren/f2_A7_phalangit_a.webp", 150608], ["proto/figuren/f2_A7_phalangit_n.webp", 221450], ["proto/figuren/f2_A7_phalangit_r.webp", 54178], ["proto/figuren/f2_A7_toxotes.json", 345896], ["proto/figuren/f2_A7_toxotes_a.webp", 119234], ["proto/figuren/f2_A7_toxotes_n.webp", 214488], ["proto/figuren/f2_A7_toxotes_r.webp", 47038], ["proto/figuren/f2_A8_aksum.json", 341920], ["proto/figuren/f2_A8_aksum_a.webp", 103496], ["proto/figuren/f2_A8_aksum_n.webp", 194482], ["proto/figuren/f2_A8_aksum_r.webp", 41432], ["proto/figuren/f2_A8_nubisch.json", 364866], ["proto/figuren/f2_A8_nubisch_a.webp", 94526], ["proto/figuren/f2_A8_nubisch_n.webp", 195982], ["proto/figuren/f2_A8_nubisch_r.webp", 47512], ["proto/figuren/f2_E_elefant.json", 299791], ["proto/figuren/f2_E_elefant_a.webp", 190262], ["proto/figuren/f2_E_elefant_n.webp", 262710], ["proto/figuren/f2_E_elefant_r.webp", 44574], ["proto/figuren/f2_M1_bogen.json", 333622], ["proto/figuren/f2_M1_bogen_a.webp", 117376], ["proto/figuren/f2_M1_bogen_n.webp", 218690], ["proto/figuren/f2_M1_bogen_r.webp", 47978], ["proto/figuren/f2_M1_heerbann.json", 342204], ["proto/figuren/f2_M1_heerbann_a.webp", 112172], ["proto/figuren/f2_M1_heerbann_n.webp", 188112], ["proto/figuren/f2_M1_heerbann_r.webp", 41912], ["proto/figuren/f2_M1_huskarl.json", 369579], ["proto/figuren/f2_M1_huskarl_a.webp", 192122], ["proto/figuren/f2_M1_huskarl_n.webp", 239238], ["proto/figuren/f2_M1_huskarl_r.webp", 50056], ["proto/figuren/f2_M1_panzerreiter.json", 394751], ["proto/figuren/f2_M1_panzerreiter_a.webp", 157376], ["proto/figuren/f2_M1_panzerreiter_n.webp", 242568], ["proto/figuren/f2_M1_panzerreiter_r.webp", 49774], ["proto/figuren/f2_M2_armbrust.json", 332082], ["proto/figuren/f2_M2_armbrust_a.webp", 155142], ["proto/figuren/f2_M2_armbrust_n.webp", 220398], ["proto/figuren/f2_M2_armbrust_r.webp", 51428], ["proto/figuren/f2_M2_hellebarde.json", 351356], ["proto/figuren/f2_M2_hellebarde_a.webp", 113088], ["proto/figuren/f2_M2_hellebarde_n.webp", 196562], ["proto/figuren/f2_M2_hellebarde_r.webp", 51670], ["proto/figuren/f2_M2_knecht.json", 391915], ["proto/figuren/f2_M2_knecht_a.webp", 160210], ["proto/figuren/f2_M2_knecht_n.webp", 232644], ["proto/figuren/f2_M2_knecht_r.webp", 52842], ["proto/figuren/f2_M2_langbogen.json", 341103], ["proto/figuren/f2_M2_langbogen_a.webp", 131456], ["proto/figuren/f2_M2_langbogen_n.webp", 215012], ["proto/figuren/f2_M2_langbogen_r.webp", 49322], ["proto/figuren/f2_M2_pike.json", 344793], ["proto/figuren/f2_M2_pike_a.webp", 113554], ["proto/figuren/f2_M2_pike_n.webp", 206290], ["proto/figuren/f2_M2_pike_r.webp", 50850], ["proto/figuren/f2_M2_ritter.json", 370007], ["proto/figuren/f2_M2_ritter_a.webp", 188296], ["proto/figuren/f2_M2_ritter_n.webp", 237900], ["proto/figuren/f2_M2_ritter_r.webp", 50892], ["proto/figuren/f2_M2_sergeant.json", 335023], ["proto/figuren/f2_M2_sergeant_a.webp", 151458], ["proto/figuren/f2_M2_sergeant_n.webp", 221342], ["proto/figuren/f2_M2_sergeant_r.webp", 46382], ["proto/figuren/f2_M3_ar_bogen.json", 324342], ["proto/figuren/f2_M3_ar_bogen_a.webp", 122562], ["proto/figuren/f2_M3_ar_bogen_n.webp", 201860], ["proto/figuren/f2_M3_ar_bogen_r.webp", 45188], ["proto/figuren/f2_M3_ar_reiter.json", 378182], ["proto/figuren/f2_M3_ar_reiter_a.webp", 176294], ["proto/figuren/f2_M3_ar_reiter_n.webp", 249946], ["proto/figuren/f2_M3_ar_reiter_r.webp", 52450], ["proto/figuren/f2_M3_ar_schwert.json", 351409], ["proto/figuren/f2_M3_ar_schwert_a.webp", 178264], ["proto/figuren/f2_M3_ar_schwert_n.webp", 223426], ["proto/figuren/f2_M3_ar_schwert_r.webp", 53162], ["proto/figuren/f2_M3_ar_speer.json", 327860], ["proto/figuren/f2_M3_ar_speer_a.webp", 127904], ["proto/figuren/f2_M3_ar_speer_n.webp", 210618], ["proto/figuren/f2_M3_ar_speer_r.webp", 44516], ["proto/figuren/f2_M3_kataphrakt.json", 399134], ["proto/figuren/f2_M3_kataphrakt_a.webp", 171768], ["proto/figuren/f2_M3_kataphrakt_n.webp", 259244], ["proto/figuren/f2_M3_kataphrakt_r.webp", 54766], ["proto/figuren/f2_M3_skutatos.json", 449702], ["proto/figuren/f2_M3_skutatos_a.webp", 122232], ["proto/figuren/f2_M3_skutatos_n.webp", 239246], ["proto/figuren/f2_M3_skutatos_r.webp", 50644], ["proto/figuren/f2_M3_st_bogen.json", 341973], ["proto/figuren/f2_M3_st_bogen_a.webp", 121492], ["proto/figuren/f2_M3_st_bogen_n.webp", 220064], ["proto/figuren/f2_M3_st_bogen_r.webp", 46868], ["proto/figuren/f2_M3_st_lanze.json", 371470], ["proto/figuren/f2_M3_st_lanze_a.webp", 139968], ["proto/figuren/f2_M3_st_lanze_n.webp", 247604], ["proto/figuren/f2_M3_st_lanze_r.webp", 46360], ["proto/figuren/f2_M3_st_speer.json", 336272], ["proto/figuren/f2_M3_st_speer_a.webp", 122776], ["proto/figuren/f2_M3_st_speer_n.webp", 219368], ["proto/figuren/f2_M3_st_speer_r.webp", 42762], ["proto/figuren/f2_M3_thematen.json", 379726], ["proto/figuren/f2_M3_thematen_a.webp", 169650], ["proto/figuren/f2_M3_thematen_n.webp", 259186], ["proto/figuren/f2_M3_thematen_r.webp", 51766], ["proto/figuren/f2_M3_toxotes.json", 332284], ["proto/figuren/f2_M3_toxotes_a.webp", 113626], ["proto/figuren/f2_M3_toxotes_n.webp", 201994], ["proto/figuren/f2_M3_toxotes_r.webp", 47498], ["proto/figuren/f2_M4_af_bogen.json", 350858], ["proto/figuren/f2_M4_af_bogen_a.webp", 90456], ["proto/figuren/f2_M4_af_bogen_n.webp", 194502], ["proto/figuren/f2_M4_af_bogen_r.webp", 45580], ["proto/figuren/f2_M4_af_reiter.json", 323531], ["proto/figuren/f2_M4_af_reiter_a.webp", 123706], ["proto/figuren/f2_M4_af_reiter_n.webp", 209110], ["proto/figuren/f2_M4_af_reiter_r.webp", 39856], ["proto/figuren/f2_M4_af_schwert.json", 387517], ["proto/figuren/f2_M4_af_schwert_a.webp", 164438], ["proto/figuren/f2_M4_af_schwert_n.webp", 225710], ["proto/figuren/f2_M4_af_schwert_r.webp", 49506], ["proto/figuren/f2_M4_af_speer.json", 333451], ["proto/figuren/f2_M4_af_speer_a.webp", 102512], ["proto/figuren/f2_M4_af_speer_n.webp", 195078], ["proto/figuren/f2_M4_af_speer_r.webp", 38668], ["proto/figuren/f2_O1_cn_armbrust.json", 331990], ["proto/figuren/f2_O1_cn_armbrust_a.webp", 111582], ["proto/figuren/f2_O1_cn_armbrust_n.webp", 218956], ["proto/figuren/f2_O1_cn_armbrust_r.webp", 45582], ["proto/figuren/f2_O1_cn_dao.json", 382444], ["proto/figuren/f2_O1_cn_dao_a.webp", 151780], ["proto/figuren/f2_O1_cn_dao_n.webp", 238538], ["proto/figuren/f2_O1_cn_dao_r.webp", 50182], ["proto/figuren/f2_O1_cn_reiter.json", 395589], ["proto/figuren/f2_O1_cn_reiter_a.webp", 148430], ["proto/figuren/f2_O1_cn_reiter_n.webp", 241062], ["proto/figuren/f2_O1_cn_reiter_r.webp", 50130], ["proto/figuren/f2_O1_cn_speer.json", 380181], ["proto/figuren/f2_O1_cn_speer_a.webp", 149806], ["proto/figuren/f2_O1_cn_speer_n.webp", 231488], ["proto/figuren/f2_O1_cn_speer_r.webp", 48944], ["proto/figuren/f2_O1_jp_bogen.json", 403281], ["proto/figuren/f2_O1_jp_bogen_a.webp", 215196], ["proto/figuren/f2_O1_jp_bogen_n.webp", 302638], ["proto/figuren/f2_O1_jp_bogen_r.webp", 81922], ["proto/figuren/f2_O1_jp_reiter.json", 403284], ["proto/figuren/f2_O1_jp_reiter_a.webp", 215196], ["proto/figuren/f2_O1_jp_reiter_n.webp", 302638], ["proto/figuren/f2_O1_jp_reiter_r.webp", 81922], ["proto/figuren/f2_O1_jp_speer.json", 391831], ["proto/figuren/f2_O1_jp_speer_a.webp", 209766], ["proto/figuren/f2_O1_jp_speer_n.webp", 298336], ["proto/figuren/f2_O1_jp_speer_r.webp", 82226], ["proto/figuren/f2_O1_jp_tachi.json", 398473], ["proto/figuren/f2_O1_jp_tachi_a.webp", 212268], ["proto/figuren/f2_O1_jp_tachi_n.webp", 301850], ["proto/figuren/f2_O1_jp_tachi_r.webp", 83132], ["proto/figuren/f2_P_pferd.json", 243981], ["proto/figuren/f2_P_pferd_a.webp", 100288], ["proto/figuren/f2_P_pferd_n.webp", 162040], ["proto/figuren/f2_P_pferd_r.webp", 38660], ["proto/figuren/f2_S1_in_bogen.json", 351197], ["proto/figuren/f2_S1_in_bogen_a.webp", 96854], ["proto/figuren/f2_S1_in_bogen_n.webp", 187138], ["proto/figuren/f2_S1_in_bogen_r.webp", 43292], ["proto/figuren/f2_S1_in_reiter.json", 357472], ["proto/figuren/f2_S1_in_reiter_a.webp", 167152], ["proto/figuren/f2_S1_in_reiter_n.webp", 238768], ["proto/figuren/f2_S1_in_reiter_r.webp", 50206], ["proto/figuren/f2_S1_in_schwert.json", 381856], ["proto/figuren/f2_S1_in_schwert_a.webp", 160224], ["proto/figuren/f2_S1_in_schwert_n.webp", 235544], ["proto/figuren/f2_S1_in_schwert_r.webp", 53782], ["proto/figuren/f2_S1_in_speer.json", 351134], ["proto/figuren/f2_S1_in_speer_a.webp", 102046], ["proto/figuren/f2_S1_in_speer_n.webp", 194436], ["proto/figuren/f2_S1_in_speer_r.webp", 40488], ["proto/figuren/umgebung.json", 401040], ["proto/ton/m_aufmarsch_hellen_a.mp3", 1220832], ["proto/ton/m_aufmarsch_hellen_b.mp3", 1220832], ["proto/ton/m_aufmarsch_karthago_a.mp3", 1220832], ["proto/ton/m_aufmarsch_kelt_a.mp3", 1220832], ["proto/ton/m_aufmarsch_rom_b.mp3", 1220832], ["proto/ton/m_hoehepunkt_1_a.mp3", 1220832], ["proto/ton/m_hoehepunkt_2_a.mp3", 1220832], ["proto/ton/m_kampf_1_a.mp3", 1220832], ["proto/ton/m_kampf_2_a.mp3", 1220832], ["proto/ton/m_kampf_3_a.mp3", 1220832], ["proto/ton/m_kampf_hellen_a.mp3", 1220832], ["proto/ton/m_kampf_hellen_b.mp3", 1220832], ["proto/ton/m_kampf_karthago_a.mp3", 1220832], ["proto/ton/m_kampf_kelt_a.mp3", 1220832], ["proto/ton/m_kampf_kelt_b.mp3", 1220832], ["proto/ton/m_kampf_rom_a.mp3", 1220832], ["proto/ton/m_niederlage_1_a.mp3", 1220832], ["proto/ton/m_niederlage_2_a.mp3", 1220832], ["proto/ton/m_niederlage_2_b.mp3", 1220832], ["proto/ton/m_ruhe_1_a.mp3", 1220832], ["proto/ton/m_ruhe_2_a.mp3", 1220832], ["proto/ton/m_ruhe_2_b.mp3", 1220832], ["proto/ton/m_sieg_1_a.mp3", 1220832], ["proto/ton/m_sieg_2_a.mp3", 1220832], ["proto/ton/s_anfeuern_jubel_1.mp3", 32832], ["proto/ton/s_anfeuern_jubel_2.mp3", 32832], ["proto/ton/s_elefant_panik_1.mp3", 24768], ["proto/ton/s_elefant_panik_2.mp3", 24768], ["proto/ton/s_elefant_schritte_1.mp3", 58176], ["proto/ton/s_elefant_tod_1.mp3", 24768], ["proto/ton/s_elefant_tod_2.mp3", 24768], ["proto/ton/s_elefant_trompete_1.mp3", 24768], ["proto/ton/s_elefant_trompete_2.mp3", 13536], ["proto/ton/s_elefant_trompete_3.mp3", 23040], ["proto/ton/s_elefant_trompete_4.mp3", 10944], ["proto/ton/s_feldherr_ruf_1.mp3", 24768], ["proto/ton/s_feldherr_ruf_2.mp3", 24768], ["proto/ton/s_feldherr_ruf_3.mp3", 24768], ["proto/ton/s_flucht_1.mp3", 32832], ["proto/ton/s_fluss_1.mp3", 74304], ["proto/ton/s_horn_1.mp3", 16416], ["proto/ton/s_horn_2.mp3", 30528], ["proto/ton/s_horn_3.mp3", 23904], ["proto/ton/s_horn_4.mp3", 15840], ["proto/ton/s_hufe_galopp_1.mp3", 74304], ["proto/ton/s_hufe_galopp_2.mp3", 74304], ["proto/ton/s_hufe_trab_1.mp3", 58176], ["proto/ton/s_kampflaerm_fern_1.mp3", 74304], ["proto/ton/s_kampflaerm_fern_2.mp3", 74304], ["proto/ton/s_kampflaerm_nah_1.mp3", 74304], ["proto/ton/s_kampflaerm_nah_2.mp3", 74880], ["proto/ton/s_kampflaerm_nah_3.mp3", 74304], ["proto/ton/s_klirren_1.mp3", 6624], ["proto/ton/s_klirren_2.mp3", 5472], ["proto/ton/s_klirren_3.mp3", 14400], ["proto/ton/s_klirren_4.mp3", 15264], ["proto/ton/s_klirren_5.mp3", 16416], ["proto/ton/s_klirren_6.mp3", 9216], ["proto/ton/s_klirren_7.mp3", 7488], ["proto/ton/s_klirren_8.mp3", 3168], ["proto/ton/s_kriegsgeschrei_1.mp3", 33408], ["proto/ton/s_kriegsgeschrei_2.mp3", 33408], ["proto/ton/s_kriegsgeschrei_3.mp3", 33408], ["proto/ton/s_kriegsgeschrei_4.mp3", 33408], ["proto/ton/s_kueste_1.mp3", 74304], ["proto/ton/s_marsch_1.mp3", 74304], ["proto/ton/s_marsch_2.mp3", 74304], ["proto/ton/s_pfeil_1.mp3", 8640], ["proto/ton/s_pfeil_2.mp3", 8640], ["proto/ton/s_pfeil_3.mp3", 8640], ["proto/ton/s_pfeil_4.mp3", 8352], ["proto/ton/s_pfeil_treffer_1.mp3", 8352], ["proto/ton/s_pfeil_treffer_2.mp3", 6624], ["proto/ton/s_pfeil_treffer_3.mp3", 8352], ["proto/ton/s_pfeil_treffer_4.mp3", 8640], ["proto/ton/s_pferd_tod_1.mp3", 23904], ["proto/ton/s_pferd_tod_2.mp3", 24768], ["proto/ton/s_regen_1.mp3", 74304], ["proto/ton/s_reiter_aufprall_1.mp3", 24768], ["proto/ton/s_reiter_aufprall_2.mp3", 24768], ["proto/ton/s_reiter_aufprall_3.mp3", 24768], ["proto/ton/s_ruestung_1.mp3", 15552], ["proto/ton/s_ruestung_2.mp3", 15840], ["proto/ton/s_ruestung_3.mp3", 16704], ["proto/ton/s_ruestung_4.mp3", 14688], ["proto/ton/s_schild_1.mp3", 16704], ["proto/ton/s_schild_2.mp3", 16416], ["proto/ton/s_schild_3.mp3", 14976], ["proto/ton/s_schild_4.mp3", 14400], ["proto/ton/s_schild_5.mp3", 16416], ["proto/ton/s_schild_6.mp3", 16128], ["proto/ton/s_schildstoss_1.mp3", 16128], ["proto/ton/s_schildstoss_2.mp3", 16704], ["proto/ton/s_schildstoss_3.mp3", 13536], ["proto/ton/s_schildstoss_4.mp3", 16416], ["proto/ton/s_schleuder_1.mp3", 15264], ["proto/ton/s_schleuder_2.mp3", 16128], ["proto/ton/s_schleuder_3.mp3", 16704], ["proto/ton/s_sieg_jubel_1.mp3", 34848], ["proto/ton/s_sieg_jubel_2.mp3", 34848], ["proto/ton/s_speer_2.mp3", 16416], ["proto/ton/s_speer_3.mp3", 11808], ["proto/ton/s_speer_4.mp3", 15552], ["proto/ton/s_sturm_1.mp3", 74880], ["proto/ton/s_sturm_2.mp3", 74304], ["proto/ton/s_sumpf_1.mp3", 74304], ["proto/ton/s_tod_1.mp3", 13248], ["proto/ton/s_tod_2.mp3", 20160], ["proto/ton/s_tod_3.mp3", 8640], ["proto/ton/s_tod_4.mp3", 6624], ["proto/ton/s_tod_5.mp3", 10080], ["proto/ton/s_tod_6.mp3", 15264], ["proto/ton/s_treffer_1.mp3", 15840], ["proto/ton/s_treffer_2.mp3", 16704], ["proto/ton/s_treffer_3.mp3", 16128], ["proto/ton/s_treffer_4.mp3", 16416], ["proto/ton/s_treffer_5.mp3", 14400], ["proto/ton/s_treffer_6.mp3", 15552], ["proto/ton/s_wald_1.mp3", 74304], ["proto/ton/s_wiehern_1.mp3", 16704], ["proto/ton/s_wiehern_2.mp3", 16704], ["proto/ton/s_wiehern_3.mp3", 16704], ["proto/ton/s_wiehern_4.mp3", 16704], ["proto/ton/s_wiese_1.mp3", 74304], ["proto/ton/s_wind_1.mp3", 74304], ["proto/ton/s_wind_2.mp3", 74304], ["proto/ton/s_wueste_1.mp3", 74304], ["proto/ton/s_wurf_1.mp3", 2304], ["proto/ton/s_wurf_2.mp3", 3744], ["proto/ton/s_wurf_3.mp3", 8064]],OFF_VER='v224';
 const OFFUI={run:false,stop:false};
 function offSize(set){return OFF_MAN.filter(([p])=>set==='alles'||!/^(audio|proto\/ton)\//.test(p)).reduce((a,[,s])=>a+s,0);}
 function offMB(b){return(b/1048576).toFixed(b<1048576*10?1:0).replace('.',',')+' MB';}

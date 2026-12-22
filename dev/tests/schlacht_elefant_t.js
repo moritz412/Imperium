@@ -7,7 +7,7 @@ const PORT = process.argv[2] || 8772;
   const p = await b.newPage({ viewport: { width: 1194, height: 834 } }); const fehler = [];
   p.on('pageerror', e => fehler.push(String(e))); p.on('console', m => { if (m.type() === 'error' && !/404|Failed to load resource/.test(m.text())) fehler.push(m.text()); });
   const URL = `http://localhost:${PORT}/dev/proto/schlacht_spiel.html?g=mittel`;
-  await p.goto(URL);
+  await p.goto(URL, { timeout: 180000 });
   await p.waitForFunction(() => window.SCHLACHT && SCHLACHT.phase === 'aufstellung', null, { timeout: 120000 });
   await p.evaluate(() => SCHLACHT.gefecht('karthago'));
   await p.waitForFunction(() => SCHLACHT.phase === 'aufstellung' && SCHLACHT.units.length > 0 && SCHLACHT.pakete.includes('E_elefant'), null, { timeout: 120000 });
@@ -67,7 +67,7 @@ const PORT = process.argv[2] || 8772;
   // Panik gezielt auslösen (nur für das Bild und den Ablauf; kein Spielwert): ein Tier der Elefanteneinheit zwischen Fußvolk
   const q = await b.newPage({ viewport: { width: 1194, height: 834 } });
   q.on('pageerror', e => fehler.push(String(e))); q.on('console', m => { if (m.type() === 'error' && !/404|Failed to load resource/.test(m.text())) fehler.push(m.text()); });
-  await q.goto(URL);
+  await q.goto(URL, { timeout: 180000 });
   await q.waitForFunction(() => window.SCHLACHT && SCHLACHT.phase === 'aufstellung', null, { timeout: 120000 });
   await q.evaluate(() => SCHLACHT.gefecht('karthago'));
   await q.waitForFunction(() => SCHLACHT.phase === 'aufstellung' && SCHLACHT.pakete.includes('E_elefant'), null, { timeout: 120000 });
@@ -112,7 +112,7 @@ const PORT = process.argv[2] || 8772;
   }
   const r2 = await b.newPage({ viewport: { width: 1194, height: 834 } });
   r2.on('pageerror', e => fehler.push(String(e))); r2.on('console', m => { if (m.type() === 'error' && !/404|Failed to load resource/.test(m.text())) fehler.push(m.text()); });
-  await r2.goto(URL);
+  await r2.goto(URL, { timeout: 180000 });
   await r2.waitForFunction(() => window.SCHLACHT && SCHLACHT.phase === 'aufstellung', null, { timeout: 120000 });
   // Rundhäuser: Gefecht Kelten
   await r2.evaluate(() => SCHLACHT.gefecht('kelten'));
