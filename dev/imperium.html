@@ -2266,7 +2266,7 @@ function schlachtEinheit(e){
   if(werte.ans>=1.6&&!reit)f.push('Wuchtiger Ansturm');
   if(spd>1.05)f.push('Schnell');else if(spd<.95)f.push('Langsam');
   const mann=e.mann!=null?e.mann|0:Math.round(R0.men*(M.men||1));
-  const bild=e.bildUrl?{typ:'url',url:e.bildUrl}:P.sheet>=0?{typ:'sheet',sheet:P.sheet}:{typ:'ui',key:'u_e'+ue+'_'+rolle};
+  const bild=e.bildUrl?{typ:'url',url:e.bildUrl}:e.kultur==='indigen'&&!(P.sheet>=0)?{typ:'wappen'}:P.sheet>=0?{typ:'sheet',sheet:P.sheet}:{typ:'ui',key:'u_e'+ue+'_'+rolle};
   return{id:pid,name:P.n+(tier?' (Veteranen)':''),rolle,epoche:ep,ausruestungEpoche:ue,kit:P.kit,paket:pak,paketGenau:genau,reittier:ele?'E_elefant':null,
     figuren:art?artN*3:Math.max(4,Math.min(ele?10:60,Math.round(mann/3))),mann,bild,str,q,werte,faehigkeiten:f,beschreibung:V?V.d:'',
     waffen:wpn,ruestung:arm,tier,rang:rk,rangName:RG.n,sondereinheit:!!V};
@@ -2589,6 +2589,8 @@ function wetterWerte(w){   // Kopie der Einheitenwerte mit Wettereinfluss (Tempo
 const GEL=OPT.gelaende||null,GKL=GEL&&GEL.klima||'mittelmeer',GTYP=GEL&&GEL.typ||'plain',GSAAT=GEL?((GEL.saat|0)>>>0):0;
 const KV=({mittelmeer:{b:1,olive:1,busch:1,stein:1,gras:1},steppe:{b:.3,olive:.2,busch:.55,stein:.8,gras:.8},wueste:{b:.04,olive:0,busch:.1,stein:2.4,gras:.12},
   wald:{b:1,olive:0,busch:1,stein:.7,gras:1},gemaessigt:{b:1,olive:0,busch:.9,stein:.45,gras:1.1},schnee:{b:.8,olive:0,busch:.4,stein:1.2,gras:.3}})[GKL]||{b:1,olive:1,busch:1,stein:1,gras:1};
+const FLO=GEL&&GEL.flora||'';   // Pflanzenwelt außerhalb Europas (22.12.): 'tropen'/'palme' = Palmen statt Zypressen, 'bambus' = Ostasien, 'karg' = weder Zypressen noch Oliven
+if(FLO&&FLO!=='palme')KV.olive=0;
 const rnd=mulberry(20261030+GSAAT*7919);
 /* Fluss mit Furten (31.10.): OPT.gelaende.fluss={z,fords:[x1,x2]} · quer zwischen den Heeren, leicht geschwungen, 12 m breit; Furten 16 m. Ohne Angabe: kein Fluss. */
 const FLU=GEL&&GEL.fluss&&!(GEL.mauer&&GEL.mauer.sturm)?{z:+GEL.fluss.z||0,fords:(GEL.fluss.fords&&GEL.fluss.fords.length?GEL.fluss.fords:[-60,60]).map(Number)}:null;
@@ -3032,7 +3034,15 @@ atlasKachel(2,(g,r)=>{const c=lfarbe(66,92,56),w=lfarbe(110,116,60);   // Pinie:
   for(let k=0;k<150;k++){const t=k/150,a=r()*TAU,d=Math.pow(r(),.6),x=128+Math.cos(a)*d*98,y=132+Math.sin(a)*d*78,hell=(.55+t*.7)*(.85+r()*.3),f=r()<.14?w:c;
     for(let q=0;q<22;q++){const an=-PI*.5+(r()-.5)*PI*1.75,L=13+r()*14;strich(g,x,y,x+Math.cos(an)*L,y+Math.sin(an)*L,1.7,rgb(f,hell*(.85+r()*.35)));}}
   schneeAuf(g,r,120);},103);
-atlasKachel(3,(g,r)=>{const c=lfarbe(56,78,46),w=lfarbe(92,102,52);   // Zypresse: aufrechte Schuppenzweige
+const PALM=FLO==='tropen'||FLO==='palme',BAMB=FLO==='bambus';
+if(PALM)atlasKachel(3,(g,r)=>{const c=[92,112,54],w=[150,140,72];   // Palmwedel: Mittelrippe von unten nach oben, Fiedern zu beiden Seiten
+  for(let k=0;k<64;k++){const t=k/63,y=250-t*240,L=(26+92*Math.sin(Math.min(1,t*.92+.1)*PI)*.98)*(.86+r()*.2);for(const s2 of[-1,1]){const a=-PI/2+s2*(1.12-t*.55+(r()-.5)*.14),h=(.72+.5*r())*(s2>0?1.06:.88),f=r()<.13?w:c;strich(g,128,y,128+Math.cos(a)*L,y+Math.sin(a)*L*.8,5.2-t*1.8,rgb(f,h));}}
+  strich(g,128,254,128,8,4.5,'rgb(150,136,84)');},104);
+else if(BAMB)atlasKachel(3,(g,r)=>{const c=[80,100,48],w=[126,128,68];   // Bambuslaub: hängende Lanzettblätter an feinen Zweigen
+  for(let k=0;k<30;k++){const a=-PI/2+(r()-.5)*PI*1.5,L=60+r()*60;strich(g,128,150,128+Math.cos(a)*L,150+Math.sin(a)*L,2,'rgb(118,128,66)');}
+  for(let k=0;k<330;k++){const t=k/330,a=r()*TAU,d=Math.pow(r(),.6)*104,x=128+Math.cos(a)*d,y=126+Math.sin(a)*d*.96,an=PI*.5+(r()-.5)*1.7,f=r()<.15?w:c;fleck(g,x,y,15+r()*9,3.1+r()*1.4,an,rgb(f,(.55+t*.6)*(.85+r()*.3)));}
+  schneeAuf(g,r,90);},104);
+else atlasKachel(3,(g,r)=>{const c=lfarbe(56,78,46),w=lfarbe(92,102,52);   // Zypresse: aufrechte Schuppenzweige
   for(let k=0;k<900;k++){const t=k/900,y=30+r()*200,b=Math.sin(Math.min(1,(y-14)/232)*PI*.86+.18)*84,x=128+(r()*2-1)*b,an=-PI*.5+(x-128)/110+(r()-.5)*.6,L=10+r()*17,hell=(.5+t*.75)*(.85+r()*.3),f=r()<.08?w:c;
     strich(g,x,y+6,x+Math.cos(an)*L,y+6+Math.sin(an)*L,3+r()*2.5,rgb(f,hell));}
   schneeAuf(g,r,70);},104);
@@ -3205,7 +3215,18 @@ const NEARGEO={laub:[],pinie:[],zypresse:[],olive:[],busch:[]},VEGGEO={},FERN={}
       ballen(P,K,cx,H+.25,0,R*.45,.3,12,2.6,2,{hell:.6,flach:.3});
       NEARGEO.pinie.push(geoVon(P));
     }
-    { // Zypresse: schlanke, dichte Säule
+    if(PALM){   // Palme: leicht geschwungener Stamm, Schopf aus gebogenen Wedeln, unten trockene
+      P=rb();const H=[9.2,11,7.6][v],l=[1.1,-1.5,.6][v],pts=[],rad=[];for(let k=0;k<7;k++){const t=k/6;pts.push([l*t*t,t*H-.1,Math.sin(t*2+v)*.35*t]);rad.push(k?.24-.07*t:.42);}rohr(P,pts,rad,7,.95,[1.12,1.02,.86]);
+      const tx=l,tz=Math.sin(2+v)*.35,n=21;for(let k=0;k<n;k++){const a=k*2.399963+v,alt2=k>16,st=alt2?-.75:1.15-1.15*(k/16),L=(alt2?2.3:3.5)*(.88+rnd()*.24),ca=Math.cos(a),sa=Math.sin(a),B=.62,seg=4,Q=[];let x=0,y=0,an=st;
+        for(let j=0;j<=seg;j++){Q.push([tx+ca*x,H+y,tz+sa*x]);x+=Math.cos(an)*L/seg;y+=Math.sin(an)*L/seg;an-=(alt2?.18:.52);}
+        const hv=(alt2?.62:.82+.3*(1-k/16))*(.9+rnd()*.2),ton=alt2?[1.3,1,.62]:[1,1,1];for(let j=0;j<seg;j++){const E=(i,u)=>{const b=B*(.75+.45*Math.sin(Math.min(1,i/seg+.2)*PI)),q=Q[i];return[[q[0]-sa*u*b,q[1]-Math.abs(u)*b*.28,q[2]+ca*u*b],norm(ca*.35-sa*u*.3,.9,sa*.35+ca*u*.3),[hv*ton[0]*(.72+.28*i/seg),hv*ton[1]*(.72+.28*i/seg),hv*ton[2]*(.72+.28*i/seg)],kUV(3,(u+1)/2,1-i/seg),.5];};
+          for(const u of[-1,0]){const c0=E(j,u),c1=E(j,u+1),c2=E(j+1,u),c3=E(j+1,u+1);for(const e of[c0,c1,c2,c1,c3,c2])ecke(P,...e);}}}
+      NEARGEO.zypresse.push(geoVon(P));
+    }else if(BAMB){   // Bambushorst: viele schlanke Halme, oben überhängend
+      P=rb();const n=17,K={x:0,y:5.6,z:0,r:3.1,h:3.6};for(let k=0;k<n;k++){const a=k*2.399963+v,d=.15+.95*Math.sqrt(k/n),H=(7.4+rnd()*2.6)*[1,1.12,.9][v],b=.5+d*1.1+rnd()*.5,x0=Math.cos(a)*d,z0=Math.sin(a)*d,Q=[0,.35,.65,.86,1].map(t=>[x0+Math.cos(a)*b*t*t,t*H*(1-.1*t*t)-.1,z0+Math.sin(a)*b*t*t]);
+        rohr(P,Q,[.075,.07,.055,.04,.015],4,1.25,[1.0,1.28,.62]);for(const[i,q]of[[2,.62],[3,.85],[4,.8]])ballen(P,K,Q[i][0],Q[i][1]-.1,Q[i][2],q,.9,i===3?5:4,1.7,3,{roll:.5});}
+      NEARGEO.zypresse.push(geoVon(P));
+    }else{ // Zypresse: schlanke, dichte Säule
       P=rb();const H=[11,12.6,9.5][v],w=[1.25,1.05,1.5][v],lean=[0,.25,-.2][v],K={x:lean*.5,y:H*.52,z:0,r:w*1.05,h:H*.56};
       rohr(P,[[0,-.1,0],[0,1.5,0],[lean*.5,H*.55,0]],[.32,.22,.08],5,.75,TON_RINDE);
       const n=120;
@@ -3281,7 +3302,7 @@ const LODV=[];    // Bäume/Büsche mit Fern-/Nahstufe
   const nass=(x,z)=>!!(LP&&LP.ks&&kuestS(x,z)>-9);
   const zone=(x,z)=>Math.abs(x)<78&&Math.abs(z)<96;   // Aufstellungszone bleibt frei
   const add=(t,x,z,s)=>{if(L[t].length>=CAP[t]||nass(x,z))return;if(KV.b<1&&t!=='busch'&&t!=='stein'&&t!=='olive'&&rnd()>KV.b)return;L[t].push([x,z,s,rnd()*TAU]);};
-  const baum=(r,h)=>GKL==='gemaessigt'?(r<.9?'laub':r<.96?'pinie':'zypresse'):GKL==='wald'?(r<.72?'laub':r<.86?'pinie':'zypresse'):GKL==='schnee'?(r<.3?'laub':r<.55?'pinie':'zypresse'):(r<(h>4?.25:.55)?'laub':r<(h>4?.7:.8)?'pinie':'zypresse');
+  const baum=(r,h)=>FLO==='tropen'?(r<.62?'laub':'zypresse'):BAMB?(r<.5?'laub':r<.74?'pinie':'zypresse'):FLO==='karg'?(r<.6?'laub':'pinie'):GKL==='gemaessigt'?(r<.9?'laub':r<.96?'pinie':'zypresse'):GKL==='wald'?(r<.72?'laub':r<.86?'pinie':'zypresse'):GKL==='schnee'?(r<.3?'laub':r<.55?'pinie':'zypresse'):(r<(h>4?.25:.55)?'laub':r<(h>4?.7:.8)?'pinie':'zypresse');
   for(let k=0;k<WALD.length;k++){
     const p=WALD[k],sp=(Math.abs(p[0])>300||Math.abs(p[1])>240||Math.hypot(p[0],p[1])>300)?11:6.6;
     for(let x=p[0]-p[2]*1.2;x<=p[0]+p[2]*1.2;x+=sp)for(let z=p[1]-p[3]*1.2;z<=p[1]+p[3]*1.2;z+=sp){
@@ -3294,10 +3315,10 @@ const LODV=[];    // Bäume/Büsche mit Fern-/Nahstufe
   for(let k=0;k<300&&L.laub.length+L.pinie.length+L.zypresse.length<800;k++){   // Einzelbäume
     const x=(rnd()*2-1)*(HX-10),z=(rnd()*2-1)*(HZ-10);
     if(zone(x,z)||wald(x,z)>.2||wegD(x,z)<4)continue;grad(x,z);if(Math.hypot(_gx,_gz)>.25)continue;
-    if(rnd()>.28)continue;const r=rnd();add(GKL==='mittelmeer'||GKL==='steppe'?(r<.5?'laub':r<.8?'pinie':'zypresse'):baum(r,0),x,z,.9+rnd()*.5);
+    if(rnd()>.28)continue;const r=rnd();add(!FLO&&(GKL==='mittelmeer'||GKL==='steppe')?(r<.5?'laub':r<.8?'pinie':'zypresse'):baum(r,0),x,z,.9+rnd()*.5);
   }
   for(let k=0;k<FHECK.length;k+=2){const x=FHECK[k],z=FHECK[k+1];if(Math.abs(x)<92&&Math.abs(z)<84)continue;add(rnd()<.1&&GKL!=='steppe'?'laub':'busch',x,z,.7+rnd()*.5);}   // Hecken an Feldrändern
-  if(GKL==='mittelmeer')for(let x=-310;x<=-190;x+=13){const z=WG[0]+18*Math.sin(x*.011+WG[1])+6*Math.sin(x*.037+WG[1]);add('zypresse',x,z+5.5,1.1);add('zypresse',x+6,z-5.5,1.05);}   // Zypressenallee
+  if(GKL==='mittelmeer'&&!FLO)for(let x=-310;x<=-190;x+=13){const z=WG[0]+18*Math.sin(x*.011+WG[1])+6*Math.sin(x*.037+WG[1]);add('zypresse',x,z+5.5,1.1);add('zypresse',x+6,z-5.5,1.05);}   // Zypressenallee
   // Olivenhaine auf freiem, flachem Gelände
   for(let g=0,tries=0;g<Math.round(5*KV.olive)&&tries<400;tries++){
     const cx=(rnd()*2-1)*(HX-40),cz=(rnd()*2-1)*(HZ-40);
@@ -6563,7 +6584,7 @@ const STADTWAND=(function(){
         if(!eck&&!holz&&zf()<.7){const sx=(zf()-.5)*b*.6,sy=hh+tb*.42;quader(sx,hh,-tb*.12,.95,sy+1.6,.95,12,12,12,lin(150,112,92));}
         if(nz&&!giebelvorn&&zf()<.5)for(const u of[-.25,.25]){quader(u*b,hh+.7,tb*.27,1.5,hh+2.3,2,2,2,null,c);satteldach2(u*b,hh+2.3,tb*.27,1.5,2,.8,10,schiefer,c);}}
       x+=b/2+(zf()<.13?3.5+zf()*3:holz?4+zf()*8:.15);}
-    for(let k=0;k<(holz?9:7);k++){const x=(zf()-.5)*X*1.8,t=t0+6.2;if(platzfrei(x,t)||!frei(x,t,4))continue;ort(x,boden(x)+hang(t),lz(x)+dz*t,zf()*3);const q=2+zf()*1.5,gc=wahl([lin(74,86,50),lin(86,96,56),lin(64,78,48)]);ant||ori&&!afr&&!ind?rundum(0,0,6,[[.4,-2],[1.25,2],[1,6.5],[0,10.5]],11,lin(62,76,50),1):rundum(0,0,7,[[.4,-2],[.4,2.4],[q,4],[q*1.1,6],[q*.6,8.4],[0,9.2]],11,gc,1);}}
+    for(let k=0;k<(holz?9:7);k++){const x=(zf()-.5)*X*1.8,t=t0+6.2;if(platzfrei(x,t)||!frei(x,t,4))continue;ort(x,boden(x)+hang(t),lz(x)+dz*t,zf()*3);const q=2+zf()*1.5,gc=wahl([lin(74,86,50),lin(86,96,56),lin(64,78,48)]);PALM?(rundum(0,0,5,[[.4,-2],[.25,8]],15,holzf),rundum(0,0,7,[[.3,7.4],[3,6.6],[2.2,8.4],[0,9.2]],11,lin(84,104,58),1)):ant||ori&&!afr&&!ind?rundum(0,0,6,[[.4,-2],[1.25,2],[1,6.5],[0,10.5]],11,lin(62,76,50),1):rundum(0,0,7,[[.4,-2],[.4,2.4],[q,4],[q*1.1,6],[q*.6,8.4],[0,9.2]],11,gc,1);}}
   // Hang unter der Stadt, damit hinter der Mauer keine Lücke bleibt
   for(let i=-16;i<16;i++)for(let j=0;j<4;j++){const q=(a,b)=>{const x=a*seg,t=3+b*32;return[x,boden(x)+hang(t)-.25,lz(x)+dz*t];};ort(0,0,0,0);const a=q(i,j),b=q(i+1,j),c=q(i+1,j+1),d=q(i,j+1);dz<0?vier(a,b,c,d,11,lin(150,134,104),[.05,.05,.95,.95],.75):vier(b,a,d,c,11,lin(150,134,104),[.05,.05,.95,.95],.75);}
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(P,3));geo.setAttribute('normal',new THREE.Float32BufferAttribute(Nn,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(Cc,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(Uv,2));
@@ -14353,6 +14374,8 @@ const RUL_TRAITS={
 // v266 (22.12.): Schneller – Besitzverzeichnis statt Provinzsuche (provIdx, Zuweisung über X[OWN()]=), Städte erst beim Heranfahren aufbauen (c.alt), Heeresfiguren der Karte ohne unnötige Texturen, Heeresmarken nur bei Änderung neu.
 // v267 (22.12.): Sturm – Schützen auf dem Wehrgang (antippen zum Besetzen), Belagerungsturm, Zinnen decken, Verteidiger bleiben in der Stadt; Oberfläche – ein Fenster zur Zeit, Angebote freier Provinzen als Karten, gemaltes Bild bis das Stadtbild steht.
 // v268 (22.12.): Karte – Grate und Rinnen im Gebirge, Dünen, grüne Flusstäler in der Wüste; China, Japan, Südostasien, Indien, Afrika, Steppe und Amerika mit eigenen Städten im Maßstab Europas (weltStadt) samt Dörfern; feine Provinzgrenzen, schmale Flottenschilder.
+// v269 (22.12.): Völker Amerikas in der neuen Schlacht: 11 eigene Figuren (Mesoamerika, Anden, Nordamerika), Städte in der Schlacht im Stil Chinas, Japans, Südostasiens, Indiens, Afrikas, Mexikos und der Anden, Garnisonen freier Städte aus der Gegend, Truppenbilder des eigenen Volkes, flachere Startkamera vor Städten.
+// v270 (22.12.): Pflanzenwelt der Schlacht nach Weltgegend (Palmen, Bambus, keine Oliven außerhalb des Mittelmeers), Klima und Höfe außerhalb Europas, Garnisonen freier Städte aus der Gegend, Kartenbilder für Leibwache und Garnison.
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
@@ -25122,7 +25145,7 @@ function wetterVon(ti){   // Wetter einer Provinz in dieser Runde: fest je Runde
   const n46=pd.lat>46;if(se===3&&w!=='schnee'&&fr(2)<(n46?0.55:pd.lat>41?0.2:0))w='schnee';if(se===1&&dry&&w==='klar'&&fr(3)<0.35)w='hitze';if(se!==3&&w==='schnee')w=se===1?'klar':'regen';
   return w;
 }
-const eschVolk=f=>{const F=S&&S.fac&&S.fac[f]||{};return{stamm:String(facPid(f)||F.people||f||''),gewehr:!!F.gun};};   // für die Figuren der Völker Amerikas
+const eschVolk=(f,ti)=>{const F=S&&S.fac&&S.fac[f]||{};let g='';try{const c0=capitalOf(f),c=c0!=null&&c0>=0?c0:ti;if(facCul(f)==='indigen'&&c!=null&&!/azt|maya|taras|tlax/.test(facPid(f)||''))g={meso:'',anden:' inka',nordam:' irokesen'}[eschStil(c)]||'';}catch(e){}return{stamm:String(facPid(f)||F.people||f||'')+g,gewehr:!!F.gun};};   // für die Figuren der Völker Amerikas
 function eschBild(f,u){   // außerhalb Europas das Bild aus der Kampagne (dort hat jedes Volk seine eigenen), sonst die Schlachtkarten
   try{return!u.v&&['cn','jp','sea','ind','afr','hab','ame','stp'].includes(CUL_ART(f))?PIC.unit(f,u.r,u.ep==null?0:u.ep,unitName(f,u.r,u.ep==null?0:u.ep),false)||undefined:undefined;}catch(e){return undefined;}
 }
@@ -25132,7 +25155,9 @@ function eschStil(ti){   // Baustil der Stadt außerhalb Europas und des Orients
 }
 function eschDesc(sp,seite){   // Kampagnen-Einheit oder Garnison -> Beschreibung für schlachtEinheit (x, z kommen aus eschAufstellen)
   const f=sp.f,cu=facCul(f)||'latein';
-  if(sp.mil)return{s:seite,volk:f,...eschVolk(f),kultur:cu,rolle:'spear',epoche:ep(),mann:sp.men,name:'Garnison',mil:1,minFig:8,mult:{atk:0.85,def:0.85+.07*(sp.mw||0),mor:4*(sp.mw||0)}};
+  if(sp.mil&&(f==='frei'||!facCul(f))&&sp.ti!=null){const k=cultOfProv(sp.ti),st=eschStil(sp.ti);   // freie Stadt: Männer der Gegend statt Römer
+    if(k)return{s:seite,volk:f,stamm:{meso:'azteken',anden:'inka',nordam:'irokesen'}[st]||'',kultur:k,rolle:'spear',epoche:ep(),mann:sp.men,name:'Garnison',mil:1,minFig:8,mult:{atk:0.85,def:0.85+.07*(sp.mw||0),mor:4*(sp.mw||0)}};}
+  if(sp.mil)return{s:seite,volk:f,...eschVolk(f,sp.ti),bildUrl:eschBild(f,{r:'spear',ep:ep()}),kultur:cu,rolle:'spear',epoche:ep(),mann:sp.men,name:'Garnison',mil:1,minFig:8,mult:{atk:0.85,def:0.85+.07*(sp.mw||0),mor:4*(sp.mw||0)}};
   const u=sp.ref;
   return{s:seite,volk:f,...eschVolk(f),bildUrl:eschBild(f,u),kultur:cu,rolle:u.r,variante:u.v||undefined,epoche:ep(),ausruestungEpoche:u.ep==null?0:u.ep,mann:u.men,waffen:u.wpn||0,ruestung:u.arm||0,tier:u.tier?1:0,rang:rankOf(u),minFig:8,mult:eschMult(f,sp.ga,u.r)};
 }
@@ -25156,7 +25181,7 @@ function eschStart(args){
   const ctx=startAttackCtx(a,ti),P=S.prov[ti];
   const atk=a.units.map(u=>({ref:u,f:a.f,ga:a})),def=[];
   for(const d of ctx.defArmies)for(const u of d.units)def.push({ref:u,f:d.f,ga:d});
-  if(P.gar>0){const n=clamp(Math.ceil(P.gar/7),1,3);for(let i=0;i<n;i++)def.push({mil:true,f:P.owner,ga:ctx.defArmies[0]||null,men:Math.max(20,Math.min(150,Math.round(120*(P.gar/n)/7))),mw:P.b.walls||0});}
+  if(P.gar>0){const n=clamp(Math.ceil(P.gar/7),1,3);for(let i=0;i<n;i++)def.push({mil:true,ti,f:P.owner,ga:ctx.defArmies[0]||null,men:Math.max(20,Math.min(150,Math.round(120*(P.gar/n)/7))),mw:P.b.walls||0});}
   const reA=[],reD=[];for(const x of ctx.attRe)for(const u of x.units)reA.push({ref:u,f:x.f,ga:x});for(const x of ctx.defRe)for(const u of x.units)reD.push({ref:u,f:x.f,ga:x});
   const mine=(playerAttacker?atk:def).concat(playerAttacker?reA:reD),foe=(playerAttacker?def:atk).concat(playerAttacker?reD:reA);
   const tags=[],weg=[0,0];
@@ -25164,7 +25189,7 @@ function eschStart(args){
     const out=[],vis=L.slice(0,9),ver=L.slice(9,13);weg[seite]=L.length-vis.length-ver.length;
     for(const sp of vis){const d=eschDesc(sp,seite);d.tag=tags.length;tags.push(sp);out.push(d);}
     if(gaMain){const f=gaMain.f,m=eschMult(f,gaMain,'cav'),h=noHorse(f,'cav'),gn=(gaMain.gen&&gaMain.gen.n)||'Feldherr';   // Feldherr: Leibwache als Reiter (Fußtruppe bei Völkern ohne Pferd), Werte ×1,8 bis zur Kappe; Aura aus den Eigenschaften (genFx mor)
-      out.push({s:seite,volk:f,...eschVolk(f),kultur:facCul(f)||'latein',rolle:h?'sword':'cav',epoche:ep(),mann:60,name:'Leibwache des '+gn,feldherr:gn,aura:1+Math.max(0,m.mor)/50,tag:'gen',minFig:8,mult:{atk:1.8*m.atk,def:1.8*m.def,mor:m.mor}});}
+      out.push({s:seite,volk:f,...eschVolk(f),kultur:facCul(f)||'latein',rolle:h?'sword':'cav',epoche:ep(),mann:60,name:'Leibwache des '+gn,bildUrl:eschBild(f,{r:h?'sword':'cav',ep:ep()}),feldherr:gn,aura:1+Math.max(0,m.mor)/50,tag:'gen',minFig:8,mult:{atk:1.8*m.atk,def:1.8*m.def,mor:m.mor}});}
     eschAufstellen(out,seite);
     ver.forEach((sp,k)=>{const d=eschDesc(sp,seite);d.tag=tags.length;tags.push(sp);d.verst={t:60+20*k,rand:['links','rechts','hinten'][k%3]};d.x=0;d.z=seite===0?-120:120;out.push(d);});   // Ankunft ab 60 s, alle 20 s eine (Regeln im Kern: verstTick)
     return out;
@@ -25186,11 +25211,11 @@ function eschStart(args){
     const pd=PROV_DEF[ti],ar=aridAt(pd.lon,pd.lat),se=season(),ft=feat(ti),h=((ti*131+(S.turn||0)*17)>>>0)%100;
     const ty=pter(ti),dry=isAfr(pd.lon,pd.lat)||pd.lat<38.6||ar>0.55;
     let mg=0,fg=0,nn=0;for(const c of PROV_TILES[ti]){mg+=sampleGrid(MG,c.x,c.z);fg+=sampleGrid(FG,c.x,c.z);nn++;}mg/=nn||1;fg/=nn||1;   // Gebirge und Wald der Provinz auf der Karte
-    const kl=(se===3&&(pd.lat>46||(pd.lat>41&&h<20)))?'schnee':ar>0.7?'wueste':ar>0.4?'steppe':(!dry&&pd.lat>44.5)?((fg>0.45||pd.lat>56)?'wald':'gemaessigt'):'mittelmeer';
+    const stil0=eschStil(ti),kl0=(se===3&&(pd.lat>46||(pd.lat>41&&h<20)))?'schnee':ar>0.7?'wueste':ar>0.4?'steppe':(!dry&&pd.lat>44.5)?((fg>0.45||pd.lat>56)?'wald':'gemaessigt'):'mittelmeer';
+    const kl=kl0==='mittelmeer'&&stil0&&stil0!=='afrika'?'gemaessigt':kl0,flora=/^ostasien/.test(stil0||'')?'bambus':stil0==='nordam'||stil0==='anden'?'karg':stil0?'tropen':(()=>{try{return OST_C.includes(cultOfProv(ti))&&pd.lat<37?'palme':undefined;}catch(e){return undefined;}})();   // Pflanzenwelt der Weltgegend
     const fer=ft&&ft.fert||3,wa=kl==='wueste'?0:Math.max(0.06,Math.min(0.8,fg*1.05*(kl==='steppe'?0.4:1)+mg*0.25)),ak=(kl==='wueste'||mg>0.42)?0:Math.max(0,Math.min(0.75,(fer-1)*0.17*(1-fg*0.6)*(kl==='steppe'?0.4:1)));
     const cul0=(()=>{try{return facCul(P.owner)||'';}catch(e){return'';}})();
-    gel={typ:ty,klima:kl,saat:ti*131+(S.turn||0),kueste:!!(ft&&ft.coast)&&((ti*37+(S.turn||0)*13)%5<2),wald:wa,acker:ak,jahr:se,vorteil:playerAttacker?1:0,name:pd.city||pd.name,dorf:/kelt|german|brit|nord|slaw|thrak|iber/.test(cul0)?'kelt':undefined};   // Landschaft III (22.12.): Verteidiger hält den Höhenzug
-    const stil0=eschStil(ti);
+    gel={typ:ty,klima:kl,flora,saat:ti*131+(S.turn||0),kueste:!!(ft&&ft.coast)&&((ti*37+(S.turn||0)*13)%5<2),wald:wa,acker:ak,jahr:se,vorteil:playerAttacker?1:0,name:pd.city||pd.name,dorf:stil0&&stil0!=='indien'||/kelt|german|brit|nord|slaw|thrak|iber/.test(cul0)?'kelt':undefined};   // Landschaft III (22.12.): Verteidiger hält den Höhenzug
     if((P.b.walls||0)>0||lvlOf(ti)>=3)gel.mauer={stil:stil0==='nordam'?undefined:stil0,seite:playerAttacker?1:0,stufe:Math.max(1,P.b.walls||0),ep:ep(),art:stil0==='nordam'||ep()<=1&&!(P.b.walls>1)&&/kelt|german|nord|slaw|thrak|brit/.test(cul0)?'holz':OST_C.includes(cul0)?'orient':'stein',schaden:Math.max((()=>{const z=S.sieges&&S.sieges[ti];return z?Math.min(1,.12+(z.t||0)*.2):0;})(),Math.min(.6,dvSev(ti)*.6))};
     if(gel.mauer&&(P.b.walls||0)>0&&P.gar>0&&stormOk(a.f,ti,a)){const e=siegeEq(a.f,ti);gel.mauer.sturm=true;gel.mauer.geraet={lad:e.lad,ram:e.ram||e.tow,tow:e.tow};}   // Belagerung und Verwüstung sieht man der Stadt an
     gel.wetter=wetterVon(ti);   // dasselbe Wetter, das die Karte zeigt

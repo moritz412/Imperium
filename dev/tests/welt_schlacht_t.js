@@ -42,6 +42,7 @@ const MIME = { '.json': 'application/json', '.mp3': 'audio/mpeg', '.webp': 'imag
     const u = await p.evaluate(() => ({ stil: ESCH.api.gelaende, u: ESCH.api.units.map(u => ({ s: u.side, n: u.name, p: u.def.pakId })) }));
     const pk = u.u.filter(x => !x.s && !/^Leib/.test(x.n)).map(x => x.p);
     if (VOLK[st]) ok(st + ': eigene Figuren', pk.every(x => x.startsWith({ meso: 'U1_az', anden: 'U1_in', nordam: 'U1_pl' }[st]) || x === 'U1_pl_reiter' || x === 'U1_pl_bogen'), pk.join(' '));
+    if (VOLK[st] && u.u.some(x => x.s && /^Garnison/.test(x.n))) ok(st + ': Garnison aus der Gegend', u.u.filter(x => x.s && /^Garnison/.test(x.n)).every(x => x.p.startsWith({ meso: 'U1_az', anden: 'U1_in', nordam: 'U1_pl' }[st])), u.u.filter(x => x.s).map(x => x.p).join(' '));
     if (process.env.BILD) await p.screenshot({ path: process.env.BILD + '/amk_' + st + '.png' }).catch(() => {});
     await p.evaluate(() => { ESCH.api.start(); ESCH.api.tempo(4); });
     await p.waitForFunction(() => ESCH.api.zeit > 30, null, { timeout: 300000 });

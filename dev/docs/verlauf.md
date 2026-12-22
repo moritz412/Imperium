@@ -299,3 +299,11 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - Echtzeitschlacht: alle fünf Epochen, Musketen, Geschütze, Schlacht vor den Toren; Gefallene liegen auf dem Boden.
 - Messungen: Napoleon und Frühe Neuzeit KI gegen KI je 4:2 (6 Läufe); Epoche 5 Median-Überschuss 527 → 703 in 30 Runden.
 - Nicht getestet: echtes iPad, Bildrate, Klang nicht angehört. Offen: Sturm auf Mauern neu, Völker Amerikas, Rollenbilder (FLUX-Kontingent), einmalig „Belagerung ohne Heer“ in der Dauerpartie (Runde 28, danach weg).
+
+## 22.12.2026 abends (v261–v270)
+- Karte: Gebirgsgrate, Dünen, grüne Flusstäler, Felder, eigene Städte aller Kulturen im gleichen Maßstab.
+- Schlacht: Stadt als Kulisse mit Mauer, Krater, Breschen, Brände; Sturm auf die Stadt (Tor, Leitern, Belagerungsturm, Wehrgang, Marktplatz 45 s halten).
+- Schlacht außerhalb Europas: 11 Figuren für die Völker Amerikas, Baustile China, Japan, Südostasien, Indien, Afrika, Mexiko, Anden, dazu Palmen und Bambus.
+- Leistung (Cloud, nur im Vergleich): refresh 298 → 80 ms, Rundenwechsel etwa 2,0 → 1,5 s.
+- Sturm KI gegen KI, gleich stark, ohne Geschütze, 10 Läufe: Angreifer 2 Siege, 7 Niederlagen, 1 offen.
+- Nicht getestet: echtes iPad, Bildrate, Klang nicht angehört. FLUX-Kontingent leer, keine neuen Bilder.
