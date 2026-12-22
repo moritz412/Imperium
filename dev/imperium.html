@@ -20076,7 +20076,7 @@ function cityLayout(i,K,e,tier){
     add(k,x,z,ry,{lv:placed<Math.min(40,N*0.24)&&tier>=2?0:placed<N*0.5?1:2,col:tintH(),pad:0.72});placed++;}
   // Bäume in Gärten
   const tr=st==='ost'||st==='ind'||st==='afr'?'tr_palm':st==='med'?(rnd()<0.6?'tr_cyp':'tr_dec'):st==='stp'?null:st==='nor'&&d.lat>55?'tr_pine':'tr_dec';
-  if(tr)for(let k=0;k<tier*2;k++){const rr=R*(0.4+rnd()*0.65),a=rnd()*6.28,x=c.x+Math.cos(a)*rr,z=c.z+Math.sin(a)*rr;if(free(x,z,0.02))add(tr,x,z,rnd()*6.28,{lv:2,col:tintH(),pad:0.5});}
+  if(tr)for(let k=0;k<tier*2;k++){const rr=R*(0.4+rnd()*0.65),a=rnd()*6.28,x=c.x+Math.cos(a)*rr,z=c.z+Math.sin(a)*rr;if(free(x,z,0.02))add(tr,x,z,rnd()*6.28,{lv:2,col:tr==='tr_palm'?tintH():tintH().map((v,n)=>v*[0.6,0.68,0.66][n]),pad:0.5});}// gedeckter, passend zum neuen Waldgrün
   // Vorstadt: Höfe, Felder, Heu (Plätze der Gebäude-Requisiten freihalten)
   for(const a of PROP_ANG)for(const r of[0.66,0.82])occ.push([c.x+Math.cos(a)*r,c.z+Math.sin(a)*r,0.05]);
   if(tier>=2&&st!=='stp'){const farmK=st==='nor'||st==='bar'?'farm_nor':st==='med'?'farm_med':'farm_ost';
@@ -20214,14 +20214,45 @@ function dioGeo(id){if(DIO.geo[id])return DIO.geo[id];const R=DIO.raw[id];if(!R)
 const DIO_HELL={"ostasien_jp_1":1.4,"nordam_2":1.4,"ostasien_jp_2":1.4,"nord_1":1.31,"ostasien_jp_3":1.31,"suedost_2":1.31,"eu_ant_1":1.29,"eu_ma_2":1.16,"eu_ma_3":1.16,"afrika_1":1.15,"meso_3":1.15,"nord_2":1.13,"nord_3":1.13,"orient_1":1.12,"suedost_3":1.12};
 function dioMat(id){if(DIO.mat[id])return DIO.mat[id];const t=new THREE.TextureLoader().load(DIO.raw[id].t,()=>{needRender=3;});t.anisotropy=2;DIO.mat[id]=new THREE.MeshLambertMaterial({map:t,emissive:0x303030,emissiveMap:t,emissiveIntensity:typeof MAPDIMK!=='undefined'?MAPDIMK:1});if(DIO_HELL[id])DIO.mat[id].color.setScalar(DIO_HELL[id]);return DIO.mat[id];}
 function enMat(){if(DIO.mat.en_mat)return DIO.mat.en_mat;const m=new THREE.MeshLambertMaterial({vertexColors:true,emissive:0x1c1c1c,emissiveIntensity:typeof MAPDIMK!=='undefined'?MAPDIMK:1});return DIO.mat.en_mat=m;}
+// Nordeuropäisches Dorf (Kelten, Germanen) aus Grundkörpern: strohgedeckte Rund- und Langhäuser, Speicher, Palisade – ersetzt die
+// misslungenen PC-Modelle nord_1..3 (lose Teile, grellgrüne und weiße Texturflecken). n = Größe 1..3, v = Variante 0..3
+const NORDG={};function nordDorf(n,v){const key=n+'_'+v;if(NORDG[key])return NORDG[key];
+  let sd=n*1009+v*7717+11;const R=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  const cyl=new THREE.CylinderGeometry(1,1,1,9,1,true),dach=new THREE.ConeGeometry(1,1,9,2,true),box=PG.box,pf=new THREE.ConeGeometry(1,1,5,1,false),busch=new THREE.IcosahedronGeometry(1,0);
+  const giebel=(()=>{const a=[-0.5,0,0.5],b=[0.5,0,0.5],c=[0.5,0,-0.5],d=[-0.5,0,-0.5],e=[-0.36,1,0],f=[0.36,1,0],P=[a,b,f,a,f,e,c,d,e,c,e,f,b,c,f,d,a,e].flat(),g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.computeVertexNormals();return g;})();
+  const L=[],occ=[],P=(g,x,y,z,sx,sy,sz,col,ry)=>L.push(part(g,x,y,z,sx,sy,sz,col,ry||0));
+  const stroh=()=>['#6f5530','#5f4826','#7c6236','#54422a','#685838'][Math.floor(R()*5)],lehm=()=>['#e4d6b8','#d2bd96','#efe6d0','#7a5a3a'][Math.floor(R()*4)];
+  const frei=(x,z,r)=>{if(occ.some(q=>Math.hypot(x-q[0],z-q[1])<r+q[2]))return false;occ.push([x,z,r]);return true;};
+  const rund=(x,z,r)=>{P(cyl,x,r*0.42,z,r,r*0.84,r,lehm());P(dach,x,r*0.84+r*0.6,z,r*1.32,r*1.2,r*1.32,stroh(),R()*6);P(pf,x,r*2.1,z,r*0.16,r*0.28,r*0.16,'#4a3a26');
+    const a=R()*1.6-0.8;P(box,x+Math.sin(a)*r,r*0.34,z+Math.cos(a)*r,r*0.42,r*0.68,r*0.14,'#3a2819',a);};
+  const lang=(x,z,l,ry)=>{const w=l*0.52,h=l*0.24;P(box,x,h/2,z,l,h,w,lehm(),ry);P(giebel,x,h,z,l*1.14,l*0.42,w*1.3,stroh(),ry);
+    const c=Math.cos(ry),sn=Math.sin(ry),q=(dx,dz)=>[x+dx*c+dz*sn,z-dx*sn+dz*c];
+    let p=q(0,w/2+0.004);P(box,p[0],h*0.45,p[1],l*0.16,h*0.9,0.012,'#3a2819',ry);
+    for(const k of[-0.5,0.5])for(const m of[-0.5,0.5]){p=q(k*l,m*w);P(box,p[0],h*0.55,p[1],0.014,h*1.1,0.014,'#4a3420',ry);}
+    for(const k of[-0.56,0.56]){p=q(k*l*0.9,0);P(box,p[0],h+l*0.42,p[1],0.012,0.05,0.012,'#4a3420',ry+0.5);}};
+  const RD=[0.34,0.42,0.47][n-1];
+  // Halle in der Mitte (ab Stadt), sonst ein größeres Rundhaus
+  if(n>1){lang(0,-0.02,0.24+0.03*n,R()*0.6-0.3);occ.push([0,-0.02,0.15]);}else{rund(0,-0.03,0.085);occ.push([0,-0.03,0.11]);}
+  const nh=[7,13,21][n-1];for(let t=0,k=0;k<nh&&t<400;t++){const a=R()*6.283,d=0.12+Math.sqrt(R())*(RD-0.14),x=Math.cos(a)*d,z=Math.sin(a)*d,art=R();
+    if(art<0.55){const r=0.05+R()*0.024;if(!frei(x,z,r*1.25))continue;rund(x,z,r);}else if(art<0.85){const l=0.12+R()*0.06;if(!frei(x,z,l*0.52))continue;lang(x,z,l,Math.atan2(x,z)+1.57+R()*0.5-0.25);}
+    else{if(!frei(x,z,0.045))continue;for(const[dx,dz]of[[-1,-1],[1,-1],[-1,1],[1,1]])P(box,x+dx*0.022,0.015,z+dz*0.018,0.008,0.03,0.008,'#4a3420');P(box,x,0.048,z,0.058,0.034,0.046,'#8d6e4c');P(giebel,x,0.064,z,0.072,0.036,0.062,stroh());}k++;}
+  // Heuhaufen, Holzstöße, Büsche
+  for(let t=0,k=0;k<n*4&&t<200;t++){const a=R()*6.283,d=Math.sqrt(R())*RD,x=Math.cos(a)*d,z=Math.sin(a)*d;if(!frei(x,z,0.022))continue;k++;
+    if(k%3===0)P(box,x,0.012,z,0.05,0.024,0.02,'#6b4e30',R()*3);else if(k%3===1)P(dach,x,0.024,z,0.026,0.048,0.026,'#cdb05a');else P(busch,x,0.018,z,0.028,0.026,0.028,'#4f6630',R()*3);}
+  // Palisade (ab Stadt; die Großstadt doppelt so hoch), Tor zur Kamera
+  if(n>1){const wr=RD+0.035,m=Math.round(wr*150),hh=n===3?0.075:0.05;for(let k=0;k<m;k++){const a=k/m*6.283;if(Math.abs(Math.atan2(Math.sin(a-1.5708),Math.cos(a-1.5708)))<0.17)continue;const x=Math.cos(a)*wr,z=Math.sin(a)*wr,h=hh*(0.85+R()*0.3);P(pf,x,h/2,z,0.017,h,0.017,k%3?'#6e5236':'#5a4129',a);P(box,x,h*0.25,z,0.012,h*0.5,2*Math.PI*wr/m,'#4f3a25',-a);}
+    for(const k of[-1,1]){const a=1.5708+k*0.2,x=Math.cos(a)*wr,z=Math.sin(a)*wr;P(box,x,hh*0.8,z,0.04,hh*1.6,0.04,'#5a4129');P(giebel,x,hh*1.6,z,0.062,0.035,0.062,stroh());}}
+  // Häuser etwas überhöht und größer, damit das Dorf aus der Kartenhöhe lesbar bleibt
+  const g=mergeParts(L);g.scale(1.28,1.9,1.28);const po=g.attributes.position,co=g.attributes.color;for(let i=0;i<po.count;i++){const k=0.62+0.38*Math.min(1,po.getY(i)/0.16);co.setXYZ(i,co.getX(i)*k,co.getY(i)*k,co.getZ(i)*k);}g.computeVertexNormals();g.computeBoundingSphere();
+  [cyl,dach,pf,busch,giebel].forEach(q=>q.dispose());return NORDG[key]=g;}
 function dioAttach(c,i,tier,e){if(c.dio){c.g.remove(c.dio);c.dio=null;}const st=cityStyle(i,e),q=dioReady(i,st,e);if(!q)return;
-  const P=S?S.prov[i]:null,walls=tier>=3||(P&&P.b&&P.b.walls>0&&tier>=2),n=tier>=4||(walls&&tier>=3)?3:tier>=2?2:1,id=q+'_'+n,isEn=q.startsWith('en_'),g=isEn?enCityGeo(q.slice(3),n,Math.floor(hash(i*3.3,7)*4)):dioGeo(id);if(!g)return;
-  const m=new THREE.Mesh(g,isEn?enMat():dioMat(id)),W=CITY_R[tier]*2*DIO_SC*(n===3?1.08:n===2?1.0:0.9)*(isEn?1.05:DIO_SCF[id]||1);m.scale.setScalar(W);m.rotation.set(0,hash(i*1.7,e+3)*Math.PI*2,0);
+  const P=S?S.prov[i]:null,walls=tier>=3||(P&&P.b&&P.b.walls>0&&tier>=2),n=tier>=4||(walls&&tier>=3)?3:tier>=2?2:1,id=q+'_'+n,isEn=q.startsWith('en_'),isNo=q==='nord',g=isEn?enCityGeo(q.slice(3),n,Math.floor(hash(i*3.3,7)*4)):isNo?nordDorf(n,Math.floor(hash(i*3.3,7)*4)):dioGeo(id);if(!g)return;
+  const m=new THREE.Mesh(g,isEn||isNo?enMat():dioMat(id)),W=CITY_R[tier]*2*DIO_SC*(n===3?1.08:n===2?1.0:0.9)*(isEn?1.05:DIO_SCF[id]||1);m.scale.setScalar(W);m.rotation.set(0,hash(i*1.7,e+3)*Math.PI*2,0);
   let cx=CAP[i].x,cz=CAP[i].z;const dv=dioRiverShift(cx,cz,W);cx+=dv.x;cz+=dv.z;// v181 Optik: Diorama am Hang – Ebene durch den Grund legen und das Diorama (max. ~11°) danach neigen, statt es waagerecht zur Hälfte im Berg versinken zu lassen
   let gy=Math.max(heightAt(cx,cz),0),sx=0,sz=0,sxx=0,szz=0,nn=1;for(const rf of[0.22,0.45])for(let k=0;k<12;k++){const a=k*Math.PI/6,x=Math.cos(a)*W*rf,z=Math.sin(a)*W*rf,h=Math.max(heightAt(cx+x,cz+z),0);gy+=h;nn++;sx+=h*x;sz+=h*z;sxx+=x*x;szz+=z*z;}
   gy/=nn;let bx=sx/sxx,bz=sz/szz;const bl=Math.hypot(bx,bz),BM=0.2;if(bl>BM){bx*=BM/bl;bz*=BM/bl;}
   m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(-bx,1,-bz).normalize()).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),hash(i*1.7,e+3)*Math.PI*2));
-  m.position.set(dv.x,Math.max(gy,0)-c.g.position.y-W*0.006,dv.z);m.renderOrder=2;c.g.add(m);c.dio=m;}
+  m.position.set(dv.x,Math.max(gy,0)-c.g.position.y-(isNo?-W*0.012:W*0.006),dv.z);m.renderOrder=2;c.g.add(m);c.dio=m;}
 function dioRiverShift(cx,cz,W){const R=W*0.42,o={x:0,z:0};try{let best=1e9,bx=0,bz=0;for(const L of RIVLINES){if(cx<L.x0-R-1||cx>L.x1+R+1||cz<L.z0-R-1||cz>L.z1+R+1)continue;const V=L.p;for(let k=1;k<V.length;k++){const ax=V[k-1].x,az=V[k-1].z,ex=V[k].x-ax,ez=V[k].z-az,l2=ex*ex+ez*ez||1e-9;let t=((cx-ax)*ex+(cz-az)*ez)/l2;t=t<0?0:t>1?1:t;const px=ax+ex*t,pz=az+ez*t,d=Math.hypot(cx-px,cz-pz)-(L.w||0)*0.5;if(d<best){best=d;bx=px;bz=pz;}}}
   if(best<R){const dx=cx-bx,dz=cz-bz,dl=Math.hypot(dx,dz);let ux=dx/(dl||1),uz=dz/(dl||1);if(dl<1e-3){ux=0;uz=1;}const sh=Math.min(R-best,W*0.3);o.x=ux*sh;o.z=uz*sh;}}catch(e){}return o;}
 function syncCityKit(c,i,tier,own){const e=ep(),K=KIT[e];if(!K){loadKit(e);return false;}
