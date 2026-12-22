@@ -291,3 +291,11 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - Neu: nordeuropäische Dörfer (ersetzen Dioramen nord_1..3), Steinbrücke (Stufe leicht: schlichter Steg), antikes Geschütz.
 - Offen: Lalibela, Kulturhäuser außerhalb Europas, jag, jpa, gen_azt, meso_tempel; byz/ger nur im Einzelrender geprüft, unverändert; echtes iPad nicht getestet.
 - 22.12. vormittags (Cloud, Opus 5.6): v246 – Schlachtfelder mit Höhen passend zur Provinz, Linienkampf (Messung und Quellen: `schlacht_linienkampf.md`), Angriffsbewegungen neu (`pc/figur2/angriffe.py`), Kampagnenkarte Europa (Wälder, Felsen, Dörfer, Brücke, Balliste; Sonnet-Agent). Plan `plan_rundes_spiel.md`, Vorschläge `vorschlaege_spielsysteme.md` (wartet auf Moritz). Nicht getestet: iPad, Bildrate, schlacht_verst_t.
+
+## 22.12.2026 nachmittags (v252–v260)
+- Karte: alle Epochen im selben Maßstab, glatte Provinzgrenzen, Auswahlrand, Uniformen/Heerfiguren heller, bleibende Schlachtfelder.
+- Geheimauftrag statt Agentenfiguren; Regeln und KI unverändert.
+- Oberfläche: Heerfenster, Reichsübersicht, Diplomatie als Audienz, Forschung, Warenregal, Angriffsfenster, Schlachtoberfläche.
+- Echtzeitschlacht: alle fünf Epochen, Musketen, Geschütze, Schlacht vor den Toren; Gefallene liegen auf dem Boden.
+- Messungen: Napoleon und Frühe Neuzeit KI gegen KI je 4:2 (6 Läufe); Epoche 5 Median-Überschuss 527 → 703 in 30 Runden.
+- Nicht getestet: echtes iPad, Bildrate, Klang nicht angehört. Offen: Sturm auf Mauern neu, Völker Amerikas, Rollenbilder (FLUX-Kontingent), einmalig „Belagerung ohne Heer“ in der Dauerpartie (Runde 28, danach weg).
