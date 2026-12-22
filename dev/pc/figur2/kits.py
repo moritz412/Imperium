@@ -363,4 +363,53 @@ def _(f): napoleon(f, tschako); muskete(f, True)
 def _(f): napoleon(f, baermuetze); schnurrbart(f, BRAUN); T.scheide(f, lang=.56, breit=.034, gurt=False, beschlag='bronze'); muskete(f, True)
 @kit('N2_reiter', 'r_lanze', 'speer', 'leer')
 def _(f): rock(f, .74, (.80, .20, .14), kreuz=False, weit=.014); T.hose(f, (.66, .63, .57), weit=.012); haut(f, .5, bart=.5, haar=BRAUN, bein=False, arm=.45); T.guertel(f, ab=.024, breit=.055, farbe=(.80, .74, .60)); T.haarschopf(f, BRAUN, .0, voll=.012); tschako(f, (.84, .82, .76)); T.schuhe(f, 'stiefel', .44, (.075, .070, .068)); T.scheide(f, lang=.84, breit=.036, gurt=False, beschlag='bronze'); T.speer(f, 2.9, spitze=.20, breit=.030, fahne=(.74, .14, .12))
+# ===== Voelker Amerikas (22.12.2026) =====
+def m_az(X, Y, x, y): r = np.hypot(X, Y); yield (.78, .60, .20), linie(r - .80, .05); yield (.12, .34, .32), linie(np.abs(np.abs(X) - .30 - .22 * (np.floor(Y * 4) % 2)) , .08) * (r < .74)
+def m_ink(X, Y, x, y): yield (.80, .74, .58), ((np.floor(X * 3.2) + np.floor(Y * 3.2)) % 2) * (np.abs(X) < .82) * (np.abs(Y) < .82)
+def m_haut(X, Y, x, y): r = np.hypot(X, Y); yield (.52, .16, .10), linie(r - .34, .045); yield (.16, .13, .11), linie(X, .04) * (r < .30); yield (.16, .13, .11), linie(Y, .04) * (r < .30)
+AMH = dict(ton='braun', bart=.0, haar=(.045, .038, .034))
+def federkranz(f, farben, n=9, hoch=.24, weit=1.25, z=1.735):
+    for k in range(n):
+        t = (k / (n - 1) - .5) * weit * 2; c = farben[k % len(farben)]
+        T.feder(f, (.108 * np.sin(t), T.KY - .118 * np.cos(t) + .06, z), hoch * (1 - .22 * abs(t) / weit), .020, .16 + .10 * abs(t), lambda p, n_, c=c: T.federmal(p, c), name='feder%d' % k)
+def baumwolle(f, saum, farbe): gambeson(f, saum, True, farbe); haut(f, saum, arm=.24, **AMH)
+def holzwaffe(f, lang=.62, breit=.085):
+    """Macuahuitl: Holzblatt mit Klingen aus Obsidian an den Kanten"""
+    ax = T.norm(f.d['A_schwert']); q = T.norm(np.cross(ax, FB)); G = f.Gr[0]; a = len(f.teile); T.klinge(f, G, f.d['A_schwert'], FB, lang, breit, 'gladius', griff=.14, knauf='kugel', parier=False)
+    def mal(p, n):
+        m = L.holz(p, ax, (.36, .23, .12), 3); r = p - G; w = np.minimum(np.abs(r @ q), 1); u = np.abs(r - (r @ ax)[:, None] * ax); d = np.linalg.norm(r - (r @ ax)[:, None] * ax, axis=1); k = ss(breit * .30, breit * .40, d) * ((r @ ax) > .12); z = ss(.2, .5, np.abs(((r @ ax) * 22) % 1 - .5) * 2)
+        m['c'] = m['c'] * (1 - k * .93)[:, None] + A(.030, .034, .038) * k[:, None] * (.6 + .5 * z)[:, None]; return m
+    for t in f.teile[a:]: t['mal'] = mal
+def keule(f, kopf='stern', lang=.58):
+    ax = T.norm(f.d['A_schwert']); G = f.Gr[0]; h = lambda p, n: L.holz(p, ax, (.38, .25, .14), 3); P = lambda n: T.lin(np.array([G - ax * .13, G + ax * lang]), n); T._w(f, 'stiel', T.schlauch(P(10), .0135, 8), T.schlauch(P(2), .014, 4), h, .8)
+    o = G + ax * (lang - .03); pr = [(.012, -.045), (.040, -.030), (.052, -.004), (.040, .026), (.012, .042), (.001, .046)]; st = lambda p, n: L.bronze(p, 4) if kopf == 'stern' else L.holz(p, ax, (.30, .19, .11), 4)
+    T._w(f, 'kopf', T.dreher(pr, 16, o, ax), T.dreher([pr[0], pr[2], pr[5]], 7, o, ax), st, 1.)
+@kit('U1_az_schwert', 'schwert', 'schwert', rasse='as')
+def _(f): baumwolle(f, .70, (.80, .76, .64)); T.guertel(f, breit=.07, farbe=(.55, .14, .10), schnalle=None); T.haarschopf(f, AMH['haar'], .05, voll=.014); T.ring_rand(f, lambda t: 1.715 + 0 * t, .022, .010, lambda p, n: L.stoff(p, (.60, .17, .10), False), 'stirnband'); federkranz(f, [(.13, .25, .17), (.36, .12, .09), (.13, .25, .17), (.55, .46, .26)], 9, .25); T.schuhe(f, 'caligae', .10, (.40, .28, .16)); T.schild(f, .60, .60, 'rund', woelb=.03, buckel=None, grund=(.42, .14, .09), toenen=0, mal=m_az, rand='leder', vor=.045); holzwaffe(f)
+@kit('U1_az_speer', 'speer', 'speer', rasse='as')
+def _(f): baumwolle(f, .66, (.76, .71, .58)); T.guertel(f, breit=.06, farbe=(.16, .32, .30), schnalle=None); T.haarschopf(f, AMH['haar'], .05, voll=.014); T.ring_rand(f, lambda t: 1.715 + 0 * t, .022, .009, lambda p, n: L.stoff(p, (.72, .62, .40), False), 'stirnband'); federkranz(f, [(.74, .70, .58), (.16, .32, .30)], 5, .19, .7); T.schuhe(f, 'caligae', .10, (.40, .28, .16)); T.schild(f, .56, .56, 'rund', woelb=.03, buckel=None, grund=(.70, .60, .38), toenen=2, mal=m_stern(6, R), rand='leder', vor=.045); T.speer(f, 2.0, spitze=.34, breit=.058, schuh=False, metall='eisen')
+@kit('U1_az_wurf', 'wurf', 'speer', rasse='as')
+def _(f): schurz(f, .66, (.80, .74, .60), ton='braun', haar=AMH['haar']); T.guertel(f, breit=.06, farbe=(.55, .15, .10), schnalle=None); T.haarschopf(f, AMH['haar'], .08, voll=.014); T.ring_rand(f, lambda t: 1.712 + 0 * t, .021, .007, lambda p, n: L.leder(p, (.58, .24, .12), 3), 'stirnband'); federkranz(f, [(.74, .70, .60)], 2, .20, .25); T.armreif(f, 'Left', metall=True); T.schuhe(f, 'caligae', .10, (.40, .28, .16)); T.schild(f, .46, .46, 'rund', woelb=.03, buckel=None, grund=(.62, .46, .28), toenen=0, mal=m_haut, rand='leder', vor=.045); T.speer(f, 1.5, spitze=.14, breit=.024, r=.0085, schuh=False)
+def inka(f, saum=.62, helm=True): tunika(f, saum, .62, farbe=(.70, .62, .48), toenen=True, borte=(.55, .15, .10)); haut(f, saum, arm=.26, **AMH); T.guertel(f, breit=.09, farbe=(.50, .19, .12), schnalle=None); T.haarschopf(f, AMH['haar'], .04, voll=.006 if helm else .013); T.schuhe(f, 'caligae', .10, (.42, .30, .18))
+def lederhelm(f):   # gewickelte, gepolsterte Kappe mit Bronzestreif an der Stirn
+    a = len(f.teile); T.helm_haube(f, 'eisen', spitz=.9, top=1.815, knauf=.0, wangen=False, nackenschutz=.03, off=.024)
+    def mal(p, n): m = L.stoff(p, (.52, .40, .25), False); q = np.abs(((p[:, 2] / .017) % 1) - .5) * 2; m['h'] += .004 * (1 - q ** 3); m['c'] = m['c'] * (1 - .45 * q ** 4)[:, None]; return m
+    for t in f.teile[a:]: t['mal'] = mal
+@kit('U1_in_keule', 'schwert', 'schwert', rasse='as')
+def _(f): inka(f); lederhelm(f); federkranz(f, [(.42, .14, .09), (.60, .52, .32)], 3, .16, .22, 1.80); T.schild(f, .50, .56, 'eckig', zyl=.02, buckel=None, grund=(.52, .15, .10), toenen=2, mal=m_ink, rand='leder', vor=.045); keule(f)
+@kit('U1_in_speer', 'speer', 'speer', rasse='as')
+def _(f): inka(f, .58); lederhelm(f); T.schild(f, .50, .60, 'eckig', zyl=.02, buckel=None, grund=(.30, .26, .22), toenen=2, mal=m_ink, rand='leder', vor=.045); T.speer(f, 2.2, spitze=.20, breit=.036, metall='bronze', schuh=False)
+@kit('U1_in_schleuder', 'schleuder', 'speer', 'leer', rasse='as')
+def _(f): inka(f, .60, False); T.ring_rand(f, lambda t: 1.712 + 0 * t, .021, .009, lambda p, n: L.stoff(p, (.60, .20, .12), False), 'stirnband'); schleuder(f); beutel(f)
+def wald(f): schurz(f, .70, (.56, .43, .28), ton='braun', haar=AMH['haar']); T.hose(f, (.50, .37, .23), None, unten=.09); T.guertel(f, breit=.05, farbe=(.38, .20, .12), schnalle=None); T.schuhe(f, 'bund', .10, (.44, .31, .18)); T.haarschopf(f, AMH['haar'], .16, voll=.012); T.ring_rand(f, lambda t: 1.712 + 0 * t, .020, .007, lambda p, n: L.leder(p, (.46, .20, .12), 3), 'stirnband')
+@kit('U1_pl_bogen', 'bogen', 'bogen', 'schild', rasse='as')
+def _(f): wald(f); federkranz(f, [(.80, .77, .70)], 2, .22, .2); T.armreif(f, 'Left'); T.koecher(f, farbe=(.48, .33, .19)); T.bogen(f, 1.3, 'einfach')
+@kit('U1_pl_keule', 'schwert', 'schwert', rasse='as')
+def _(f): wald(f); federkranz(f, [(.80, .77, .70), (.20, .17, .15)], 4, .22, .45); T.schild(f, .54, .54, 'rund', woelb=.03, buckel=None, grund=(.66, .54, .38), toenen=0, mal=m_haut, rand='leder', vor=.045); keule(f, 'holz', .52)
+@kit('U1_pl_speer', 'speer', 'speer', rasse='as')
+def _(f): wald(f); federkranz(f, [(.80, .77, .70)], 3, .22, .3); T.schild(f, .54, .54, 'rund', woelb=.03, buckel=None, grund=(.60, .46, .30), toenen=2, mal=m_haut, rand='leder', vor=.045); T.speer(f, 2.1, spitze=.18, breit=.034, schuh=False)
+@kit('U1_pl_reiter', 'r_lanze', 'speer', 'leer', rasse='as')
+def _(f): wald(f); federkranz(f, [(.80, .77, .70), (.20, .17, .15)], 7, .25, 1.); T.speer(f, 2.7, spitze=.18, breit=.030, schuh=False, fahne=(.55, .16, .10))
+@kit('U1_pl_muskete', 'muskete', 'schwert', 'leer', rasse='as')
+def _(f): wald(f); federkranz(f, [(.80, .77, .70)], 2, .22, .2); beutel(f); muskete(f, lang=1.08)
 def baue(name, ordner): art, r, l, ra, fn = K[name]; f = figur.Figur(ordner, r, l, ra); fn(f); f.art = art; return f
