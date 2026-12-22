@@ -46,7 +46,7 @@ button:focus-visible{outline:2px solid var(--bronze-hi);outline-offset:2px}
 #labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 .plabel{position:absolute;left:0;top:0;white-space:nowrap;font-family:var(--f-display);font-size:12px;letter-spacing:.07em;color:var(--parchment);text-shadow:0 1px 2px #000,0 0 6px rgba(0,0,0,.8);display:flex;align-items:center;gap:5px;will-change:transform}
 .plabel i{width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1.5px rgba(0,0,0,.55)}
-.achip{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;gap:4px;height:26px;padding:0 8px 0 5px;border-radius:13px;background:rgba(26,21,16,.88);border:1.5px solid var(--c);font-weight:700;font-size:13px;cursor:pointer;will-change:transform}
+.achip{position:absolute;left:0;top:0;pointer-events:auto;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;display:flex;align-items:center;gap:4px;height:26px;padding:0 8px 0 5px;border-radius:13px;background:rgba(26,21,16,.88);border:1.5px solid var(--c);font-weight:700;font-size:13px;cursor:pointer;will-change:transform}
 .achip::after{content:"";position:absolute;inset:-9px}
 .achip i{width:12px;height:12px;border-radius:3px;background:var(--c)}
 .achip.ready{box-shadow:0 0 0 2px rgba(228,184,108,.55)}
@@ -14024,6 +14024,7 @@ const RUL_TRAITS={
 // v258 (22.12.): Uniformfarben je Reich ab der Frühen Neuzeit (gleiche Farbe: Gegner trägt die zweite); Karte: Baugerüst, Straßen und Belagerungsspuren im Stadtmaßstab, Heerfiguren heller.
 // v259 (22.12.): Schlacht vor den Toren – befestigte Städte ohne sturmreife Mauern werden in der neuen Echtzeitschlacht ausgefochten, die Stadt steht im Hintergrund (Mauer, Türme, Dächer je Epoche und Volk); Garnison dort standhafter. Der Sturm selbst läuft weiter in der alten Schlacht.
 // v260 (22.12.): Schlachtoberfläche matt wie die Kampagne, Einheitennamen zweizeilig lesbar, Kräftebalken in den Farben beider Reiche.
+// v261 (22.12.): Heere ziehen repariert (am Schild riss die Geste ab: touch-action, Zeiger jetzt an der Karte), größere Greiffläche, Fenster blenden beim Ziehen aus, gewähltes Heer rückt unter dem Fenster hervor, abgebrochene Gesten lösen nichts aus.
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
@@ -21446,7 +21447,7 @@ let CAMGY=0;function applyCam(){const C=CV,pt=C===CAM?0.74+0.34*clamp((C.d-5)/25
   let gy=0;if(C===CAM){try{gy=Math.max(0,heightAt(C.tx,C.tz))*clamp(1.4-C.d/12,0,1);}catch(e){}CAMGY+=(gy-CAMGY)*(Math.abs(gy-CAMGY)>0.6?1:0.25);if(Math.abs(gy-CAMGY)>0.002)needRender=Math.max(needRender,2);gy=CAMGY;}
   camera.position.set(C.tx+h*Math.sin(y),C.d*Math.sin(pt)+gy,C.tz+h*Math.cos(y));camera.lookAt(C.tx,gy,C.tz);}
 // Liegt rechts das Blatt über der Karte, das Ziel in die Mitte des freien Kartenbereichs rücken (sonst landet z. B. Rom unter dem Blatt)
-function sheetShift(d){try{const el=document.getElementById('sheet');if(!el||el.hidden)return 0;const r=el.getBoundingClientRect(),W=innerWidth;if(r.width<40||r.left<W*0.45||r.height<innerHeight*0.45)return 0;const px=(W-r.left)/2;return px/W*2*d*Math.tan(21*Math.PI/180)*(camera.aspect||W/innerHeight)*Math.cos(CAM.yaw||0);}catch(e){return 0;}}
+function sheetShift(d){try{const el=document.getElementById('sheet');if(!el||el.hidden)return 0;const r=el.getBoundingClientRect(),W=innerWidth;if(r.width<40||r.height<innerHeight*0.45)return 0;const li=r.right<W*.55;if(!li&&r.left<W*0.45)return 0;const px=li?-r.right/2:(W-r.left)/2;return px/W*2*d*Math.tan(21*Math.PI/180)*(camera.aspect||W/innerHeight)*Math.cos(CAM.yaw||0);}catch(e){return 0;}}
 function focusProv(pi,d){const c=CAP[pi],th=PCENTER[pi].th;if(th!==CAM.th){CAM.th=th;CAM.b=theaterBounds(th);CAM.tx=c.x;CAM.tz=c.z+0.6;updateTheaterUI();}const dd=Math.min(d||CAM.d,CAM.b.d1);camTween={tx:c.x+sheetShift(dd),tz:c.z+0.6,d:dd};}
 let camTween=null;
 function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
@@ -21483,14 +21484,14 @@ function startDrag(x,y,extra){
 canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(ptrs.size===1){let fig=null;
     // Ausgewähltes eigenes Heer an der Figur ziehen = marschieren; Antippen bleibt Antippen
-    if(!BATTLE&&S&&!busy&&!S.over&&UI.army!=null)try{const aid=armyFigAt(e.clientX,e.clientY),a=aid!=null?getArmy(aid):null;if(a&&aid===UI.army&&a.f===S.player&&a.mp>0)fig=aid;}catch(err){}
+    if(!BATTLE&&S&&!busy&&!S.over&&UI.army!=null)try{const aid=armyFigAt(e.clientX,e.clientY,e.pointerType==='mouse'?0:30),a=aid!=null?getArmy(aid):null;if(a&&aid===UI.army&&a.f===S.player&&a.mp>0)fig=aid;}catch(err){}
     if(fig!=null)startDrag(e.clientX,e.clientY,{cand:'march',aid:fig,fig:true});else startDrag(e.clientX,e.clientY);}
   else if(drag){drag.pinch=true;drag.moved=true;drag.mode='pinch';gestDraw(null);}
   camTween=null;});
 function armyChipDown(e,id){
   if(!S||busy||BATTLE)return;const a=getArmy(id);if(!a||a.f!==S.player||a.mp<=0||S.over)return;
-  e.target.setPointerCapture&&e.target.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  startDrag(e.clientX,e.clientY,{cand:'march',aid:id});
+  try{canvas.setPointerCapture(e.pointerId);}catch(x){}ptrs.clear();ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  startDrag(e.clientX,e.clientY,{cand:'march',aid:id,chip:true});
 }
 function lassoPick(x0,y0,x1,y1){const B=BATTLE;for(const u of B.units){if(u.side!==0||!active(u)||u.state==='routing')continue;
   V.set(u.x,gh(u.x,u.z)+0.6,u.z).project(camera);const sx=(V.x+1)/2*innerWidth,sy=(1-V.y)/2*innerHeight;
@@ -21503,7 +21504,7 @@ function gestMove(e){
     const dx=e.clientX-p.x,dy=e.clientY-p.y;
     if(!drag.moved&&Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)>8){drag.moved=true;if(drag.mode!=='hold')drag.mode=drag.mode||drag.cand;holdInfo(0,0,null);
       if(drag.mode==='lasso'){BATTLE.sel.clear();BATTLE.sel.add(drag.unit);updateBUI();}
-      if(drag.mode==='march'){selectArmy(drag.aid);}}
+      if(drag.mode==='march'){if(UI.army!==drag.aid||UI.mode!=='move')selectArmy(drag.aid);document.body.classList.add('zieht');}}
     if(drag.mode==='hold'){holdAt(e.clientX,e.clientY);}
     else if(drag.mode==='pan'){const k=2*CV.d*Math.tan(camera.fov*Math.PI/360)/innerHeight,cy=Math.cos(CV.yaw||0),sy=Math.sin(CV.yaw||0);CV.tx-=(dx*cy+dy*1.22*sy)*k;CV.tz-=(-dx*sy+dy*1.22*cy)*k;clampCam();}
     else if(drag.moved){const last=drag.pts[drag.pts.length-1];if(Math.hypot(e.clientX-last[0],e.clientY-last[1])>6)drag.pts.push([e.clientX,e.clientY]);
@@ -21523,9 +21524,10 @@ function gestMove(e){
 }
 function gestEnd(e){if(!ptrs.has(e.pointerId))return;ptrs.delete(e.pointerId);
   if(ptrs.size>0||!drag)return;clearTimeout(holdT);
-  const d=drag;drag=null;gestDraw(null);holdInfo(0,0,null);
+  const d=drag;drag=null;gestDraw(null);holdInfo(0,0,null);document.body.classList.remove('zieht');
+  if(e.type==='pointercancel'){suppressClick=performance.now();if(d.mode==='march'){UI.preview=null;refresh();}return;}
   if(d.mode==='hold'){suppressClick=performance.now();return;}
-  if(!d.moved&&!d.pinch){if((d.cand!=='march'||d.fig)&&performance.now()-d.t0<600)tapAt(e.clientX,e.clientY);return;}
+  if(!d.moved&&!d.pinch){if(d.chip){suppressClick=performance.now();if(performance.now()-d.t0<700)onArmyChip(d.aid);return;}if((d.cand!=='march'||d.fig)&&performance.now()-d.t0<600)tapAt(e.clientX,e.clientY);return;}
   if(d.mode==='march'){suppressClick=performance.now();const a=getArmy(d.aid),g=screenGround(e.clientX,e.clientY);if(!a||!g)return;const id=pidAt(g.x,g.z);
     if(id>=NOPB||id===a.p){UI.preview=null;refresh();return;}if(!reachMap(a).has(id)){toast('Dieses Ziel ist zu weit entfernt.');UI.preview=null;refresh();return;}marchTo(a,id);return;}
   if(d.mode==='path'){const w=d.pts.map(q=>screenGround(q[0],q[1])).filter(Boolean);if(w.length>1)orderPath(w);return;}
@@ -21537,12 +21539,12 @@ canvas.addEventListener('wheel',e=>{e.preventDefault();CV.d*=1+e.deltaY*0.0012;c
 function updateNorth(){const b=$('#northBtn');if(!b||!b.style)return;const y=CV.yaw||0;b.hidden=Math.abs(y)<0.04;const sv=b.querySelector('svg');if(sv)sv.style.transform=`rotate(${(-y*180/Math.PI).toFixed(1)}deg)`;}
 
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
-function armyFigAt(x,y){if(!S)return null;let best=null,bd=1e9;const P0=new THREE.Vector3();
+function armyFigAt(x,y,weit){if(!S)return null;let best=null,bd=1e9;const P0=new THREE.Vector3();
   for(const[id,t]of TOK){if(!t.g.visible||!getArmy(id))continue;const p=t.g.position;
     P0.set(p.x,p.y,p.z).project(camera);if(P0.z>1)continue;const ax=(P0.x+1)/2*innerWidth,ay=(1-P0.y)/2*innerHeight;
     P0.set(p.x,p.y+0.42,p.z).project(camera);const bx=(P0.x+1)/2*innerWidth,by=(1-P0.y)/2*innerHeight;
     const vx=bx-ax,vy=by-ay,L=vx*vx+vy*vy||1,k=clamp(((x-ax)*vx+(y-ay)*vy)/L,0,1),d=Math.hypot(ax+vx*k-x,ay+vy*k-y);
-    const r=clamp(Math.sqrt(L)*0.45,16,34);if(d<r&&d<bd){bd=d;best=id;}}
+    const r=Math.max(clamp(Math.sqrt(L)*0.45,16,34),weit&&id===UI.army?weit:0);if(d<r&&d<bd){bd=d;best=id;}}
   return best;}
 function tapAt(x,y){
   if(BATTLE){battleTap(x,y);return;}
@@ -23548,7 +23550,9 @@ $('#nemBtn').addEventListener('click',()=>{if(!S)return;AUDIO.sfx('click');openN
 $('#thrBtn').addEventListener('click',()=>{if(!S)return;AUDIO.sfx('click');openThreats();});
 $('#resBtn').addEventListener('click',()=>openResearch());
 
-function selectArmy(id){const a=getArmy(id);if(!a)return;try{AUDIO.sfx('select');}catch(e){}UI.army=id;UI.sel=a.p;UI.preview=null;UI.mode=a.f===S.player&&a.mp>0&&!S.over?'move':'army';if(innerHeight>innerWidth*1.2){const c=CAP[a.p],d=Math.min(CAM.d,12);camTween={tx:c.x,tz:c.z+0.6+d*0.24,d};}$('#sheet').classList.remove('collapsed');refresh();}
+function selectArmy(id){const a=getArmy(id);if(!a)return;try{AUDIO.sfx('select');}catch(e){}UI.army=id;UI.sel=a.p;UI.preview=null;UI.mode=a.f===S.player&&a.mp>0&&!S.over?'move':'army';if(innerHeight>innerWidth*1.2){const c=CAP[a.p],d=Math.min(CAM.d,12);camTween={tx:c.x,tz:c.z+0.6+d*0.24,d};}$('#sheet').classList.remove('collapsed');refresh();heerFrei(id);}
+// Verdeckt das Fenster das gewählte Heer, rückt die Karte es ins freie Feld
+function heerFrei(id){if(drag&&drag.mode==='march')return;const t=TOK.get(id),el=$('#sheet');if(!t||el.hidden||camTween)return;const r=el.getBoundingClientRect(),v=t.g.position.clone().project(camera),x=(v.x+1)/2*innerWidth,y=(1-v.y)/2*innerHeight;if(r.width>innerWidth*.7)return;if(x>r.left-40&&x<r.right+50&&y>r.top-40||y<80||y>innerHeight-60)camTween={tx:t.g.position.x+sheetShift(CAM.d),tz:t.g.position.z+CAM.d*.05,d:CAM.d};}
 function onArmyChip(id){
   if(!S||busy)return;const a=getArmy(id);if(!a)return;
   if(UI.mode==='move'){const m=getArmy(UI.army);if(m&&a.f!==S.player&&reachMap(m).has(a.p)){onProvinceTap(a.p);return;}if(m&&a.id===m.id){UI.mode='army';UI.preview=null;refresh();return;}}
@@ -26942,6 +26946,7 @@ body.l2 #shBody .rcard .bline{display:none}
 /* Forschung */
 .fnx h3{font:400 21px/1.2 var(--f-display)!important;letter-spacing:0!important;text-transform:none!important;margin:10px 0 10px!important;color:var(--parchment)!important}.fnx h3:before,.fnx h3:after{display:none!important}.fng{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}.fnk{all:unset;cursor:pointer;position:relative;display:flex;flex-direction:column;border:1px solid #3b3c35;border-radius:3px;background:#242521;overflow:hidden}.fnk.cur{border-color:var(--bronze-hi)}.fnb{height:112px;background:#2d2e29 center 30%/cover}.fnt{padding:9px 11px 11px;display:flex;flex-direction:column;flex:1}.fnt em{font-style:normal;font-size:12.5px;color:var(--muted)}.fnt b{font:400 18px/1.15 var(--f-display);margin:1px 0 4px}.fnt small{font-size:13.5px;line-height:1.35;color:#c9c4b5}.fnt i{font-style:normal;font-size:13.5px;color:var(--bronze-hi);margin-top:auto;padding-top:7px}.fnp{position:absolute;left:0;right:0;top:109px;height:3px;background:#0008}.fnp i{display:block;height:100%;background:var(--bronze-hi)}
 body.l2 .fwende.schmal{min-height:0;padding:14px 16px;border-radius:3px;border-color:#3b3c35}body.l2 .fwende.schmal h3{font-size:24px;letter-spacing:0;text-transform:none;margin:0 0 6px}body.l2 .fban h3{letter-spacing:0;text-transform:none}body.l2 .fban{border-radius:3px;border-color:#3b3c35;height:104px}body.l2 .fo .tech.lock .tinfo{display:none}
+body.zieht #sheet,body.zieht #hint,body.zieht #rail,body.zieht #todo,body.zieht #cmdbub,body.zieht #thSel{opacity:0;pointer-events:none;transition:opacity .15s}
 /* Lager */
 .lagz{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid #35362f;margin:6px 0 10px}.lagz>div{padding:12px 14px 12px 0}.lagz>div+div{border-left:1px solid #35362f;padding-left:14px}.lagz b{display:block;font:400 28px/1.1 var(--f-display)}.lagz span{font-size:13.5px;color:var(--muted);line-height:1.3;display:block;margin-top:2px}
 body.l2 .wkgrid{grid-template-columns:repeat(4,1fr);gap:6px}body.l2 .wk{border-radius:3px;border-color:#3b3c35;background:#242521;position:relative}body.l2 .wk.short{border-color:#8a4630}body.l2 .wkm{flex-direction:column;align-items:stretch;gap:0;padding:0;min-height:0}body.l2 .wkm .gbig,body.l2 .wkm .gi.ge{width:100%;height:auto;aspect-ratio:1.35;flex:none;border:0;border-radius:0;object-fit:cover}body.l2 .wkt{padding:7px 9px 8px}body.l2 .wkt>b{font:600 14.5px/1.2 var(--f-body)}body.l2 .wkt small{font-size:12.5px}body.l2 .wka{padding:0 6px 6px}body.l2 .wka:empty{display:none}
