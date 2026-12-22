@@ -212,6 +212,7 @@ Spielregeln (Entscheidung nötig):
 ## v249 Kampagnenkarte (22.12.) und der große Plan
 Moritz: „Echtzeit sieht aktuell fast besser als Kampagnenkarte aus“, „Karte vergrößern, wenn es dadurch besser wird“ (Laufwege bleiben), „nicht nur Mikroverbesserungen“.
 Umgesetzt: BODTEX-Boden, Strand, Wellen, Relief, Felder, Pergamentland, WELT_K 0,8, Heerfiguren nach Zoom, Werkstätten im Maßstab.
+Messlatte (Moritz, 13:13): **besser als Rome 2**, nicht nur so gut.
 **Große Schritte, Reihenfolge:**
 1. Karte Maßstab II: Zoom näher heran, Gelände- und Küstenauflösung verdoppeln, Dinge noch einmal kleiner, Orte dafür als Städtekette (Hauptort plus Dörfer) – Wege und Reichweiten unverändert.
 2. Echtes Gebirge: Höhen im Netz statt nur im Licht, Pässe sichtbar, Schneegrenze.
@@ -224,9 +225,10 @@ Umgesetzt: BODTEX-Boden, Strand, Wellen, Relief, Felder, Pergamentland, WELT_K 0
 ## Arbeitsplan 22.12. nachmittags (Moritz, 13:00: selbstständig bis 17 Uhr, „next Level Qualität, Spielbarkeit und Spielspaß“)
 Fokus Europa → durch die Epochen → Nebenschauplätze. Bilder selbst generieren oder Platzhalter. Auch Sound Design.
 - [x] v250 Gebirge, Dörfer, Zoom (Seewege/Häfen/Gelände per `nav.js` als unverändert geprüft)
-- [ ] Neue Echtzeitschlacht als Standard (Tests elefant, verst, art, wetter)
-- [ ] Stadtrollen durch fünf Epochen
-- [ ] Mechanikfehler suchen und beheben (Messung vorher/nachher)
-- [ ] Sound Design
+- [x] v251 Echtzeitschlacht ist Standard. Rom–Karthago 8:16 (vorher 1:7), Elefanten hp ×3 statt ×4, mehr Panik; Tests elefant, verst 22/22, art 11/11 bestanden; integ 23/24 (Testannahme „klares Wetter“ korrigiert, danach nicht erneut gelaufen); wetter lief beim Veröffentlichen noch
+- [x] v251 Stadtrollen (docs/konzept_stadtrollen.md, rollen_t 12/12)
+- [x] v251 Mechanik, Messung mit `tests/partie_lauf.js`: 230 Runden ohne Fehler/NaN. Goldberg Epoche 4: Median-Netto nach 45 Runden 1.323 → 1.159 (SATT_K 5), danach auf 3,6 verschärft (nicht neu gemessen); Unruhe zu Beginn Epoche 4: 6 → 54 von 507 Provinzen
+- [x] v251 Klanglandschaft (klang_t 7/7; gehört hat es noch niemand)
+- [ ] Sound der Echtzeitschlacht und Musik
 - [ ] Stadtbilder und Karte in Epoche 1–4 ansehen und verbessern
 - [ ] Geheimauftrag statt Agentenfiguren

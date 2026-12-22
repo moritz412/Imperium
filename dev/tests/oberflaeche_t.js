@@ -19,7 +19,7 @@ const R=[];const ok=(n,c,i='')=>{R.push(!!c);console.log((c?'PASS ':'FAIL ')+n+(
  await p.evaluate(()=>closeModal());
  await p.evaluate(()=>selProv(capitalOf(S.player)));await p.waitForFunction(()=>document.querySelector('.sfoto canvas'),null,{timeout:40000}).catch(()=>{});
  ok('Provinz: Stadtbild da',await p.evaluate(()=>!!document.querySelector('.sfoto canvas')));
- ok('Provinz: Ausheben und Bauen ohne Rollen sichtbar',await p.evaluate(()=>{const s=document.querySelector('#shBody').getBoundingClientRect();return['recruit','buildmenu'].every(a=>{const r=document.querySelector(`#shBody [data-act="${a}"]`).getBoundingClientRect();return r.height>=44&&r.bottom<=s.bottom&&r.top>=s.top;});}));
+ ok('Provinz: Ausheben und Stadtrolle sofort sichtbar',await p.evaluate(()=>{const s=document.querySelector('#shBody').getBoundingClientRect();return['[data-act="recruit"]','.rolle'].every(a=>{const r=document.querySelector('#shBody '+a).getBoundingClientRect();return r.height>=44&&r.bottom<=s.bottom&&r.top>=s.top;});}));
  ok('Provinz: Hintergrundwissen eingeklappt und vollständig',await p.evaluate(()=>{const d=[...document.querySelectorAll('#shBody details.shm')];return d.length===2&&d.every(x=>!x.open)&&!!document.querySelector('#shBody details.shm .regline')&&!!document.querySelector('#shBody details.shm [data-act="regview"]');}));
  await p.evaluate(()=>document.querySelector('#shBody [data-act="buildmenu"]').click());ok('Bauen öffnet Bauliste',await p.evaluate(()=>UI.mode==='buildmenu'));
  await p.evaluate(()=>selProv(capitalOf(S.player)));await kl('.sfgo');await p.waitForTimeout(600);ok('Antippen des Bildes öffnet die Stadt',await p.evaluate(()=>!!CITYV));await p.evaluate(()=>closeCityView(true));

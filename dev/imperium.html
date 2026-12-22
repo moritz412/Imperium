@@ -2134,14 +2134,14 @@ const ECHT_FERN={
 const SARISSA={A7_phalangit:1,M2_pike:1};   // Pakete mit langer Pike (eigene Haltung und Stich)
 const FERN_PAKET={A1_veles:'speer',A4_balearisch:'stein',A7_toxotes:'pfeil',A6_plaenkler:'speer',A8_nubisch:'pfeil',M1_bogen:'pfeil',M3_toxotes:'pfeil',M2_langbogen:'pfeil',M2_armbrust:'pfeil',O1_cn_armbrust:'pfeil',O1_jp_bogen:'pfeil',O1_jp_reiter:'pfeil',M3_ar_bogen:'pfeil',M3_st_bogen:'pfeil',M4_af_bogen:'pfeil',S1_in_bogen:'pfeil'};   // Pakete mit Fern-Clip; andere Fernkämpfer bekommen A1_veles
 const ECHT_PAKET={   // Ausrüstung der Figuren: schild = Chance, ein Geschoss von vorn abzuwehren · bloss = ungeschützt (Steine ×1,6)
-  A1_hastatus:{schild:.55},A1_veles:{schild:.4},A2_libysch:{schild:.45},A3_iberisch:{schild:.45},
+  A1_hastatus:{schild:.68},A1_veles:{schild:.4},A2_libysch:{schild:.45},A3_iberisch:{schild:.45},
   A4_balearisch:{schild:0,bloss:true},A6_keltisch:{schild:.35,bloss:true},A7_hellenistisch:{schild:.5},
   A7_phalangit:{schild:.3},A7_hoplit:{schild:.6},A7_toxotes:{schild:0,bloss:true},A6_plaenkler:{schild:.3,bloss:true},
   A1_legion:{schild:.6},A6_adlig:{schild:.45},A6_falx:{schild:0,bloss:true},A8_nubisch:{schild:0,bloss:true},A8_aksum:{schild:.4},
   M1_heerbann:{schild:.5},M1_huskarl:{schild:.55},M1_bogen:{schild:0,bloss:true},M1_panzerreiter:{schild:.45},   // Frühmittelalter (31.10.)
   M3_skutatos:{schild:.55},M3_thematen:{schild:.5},M3_toxotes:{schild:0},M3_kataphrakt:{schild:.4},
   M2_ritter:{schild:.5},M2_sergeant:{schild:.55},M2_knecht:{schild:.55},M2_langbogen:{schild:0},M2_armbrust:{schild:0},
-  A1_triarius:{schild:.55},O1_cn_speer:{schild:.5},O1_cn_dao:{schild:.45},O1_cn_armbrust:{schild:0,bloss:true},O1_cn_reiter:{schild:.35},   // Triarier, Ostasien (31.10.)
+  A1_triarius:{schild:.62},O1_cn_speer:{schild:.5},O1_cn_dao:{schild:.45},O1_cn_armbrust:{schild:0,bloss:true},O1_cn_reiter:{schild:.35},   // Triarier, Ostasien (31.10.)
   O1_jp_speer:{schild:0},O1_jp_tachi:{schild:0},O1_jp_bogen:{schild:0},O1_jp_reiter:{schild:0},
   M3_ar_speer:{schild:.5},M3_ar_schwert:{schild:.5},M3_ar_bogen:{schild:0},M3_ar_reiter:{schild:.4},M3_st_bogen:{schild:0},M3_st_lanze:{schild:.35},M3_st_speer:{schild:.4},   // Orient, Steppe, Westafrika, Indien, Pike/Hellebarde (22.12.)
   M4_af_speer:{schild:.5},M4_af_schwert:{schild:.5},M4_af_bogen:{schild:0,bloss:true},M4_af_reiter:{schild:.4},S1_in_speer:{schild:.5,bloss:true},S1_in_schwert:{schild:.45},S1_in_bogen:{schild:0,bloss:true},S1_in_reiter:{schild:.35},M2_pike:{schild:0},M2_hellebarde:{schild:0},   // Hochmittelalter (31.10.)
@@ -2213,7 +2213,7 @@ function schlachtEinheit(e){
   }
   // Kappen (30.10.): einzelne Kampagnen-Boni kumulieren sonst zu Ausreißern (Pikenphalanx Abwehr 18,2, Soldurii Moral 98)
   const kap=(v,g)=>Math.min(v,g*1.6);
-  const werte={atk:kap(G.atk*sq*(B.atk||1)*atkM,G.atk),def:kap(G.def*sq*(B.def||1)*defM,G.def),mor:Math.min(90,G.mor+2*(B.mor||0)+RG.m),hp:ele?G.hp*4:G.hp,
+  const werte={atk:kap(G.atk*sq*(B.atk||1)*atkM,G.atk),def:kap(G.def*sq*(B.def||1)*defM,G.def),mor:Math.min(ele?72:90,G.mor+2*(B.mor||0)+RG.m),hp:ele?G.hp*3:G.hp,
     walk:G.walk*spd,run:ele?Math.min(G.run*spd,5.5):G.run*spd,ans:G.ans*(B.chg||1),pike:B.pike||0,skirm:B.skirm?1:(rolle==='missile'?1:0),
     schild:PK.schild,bloss:!!PK.bloss,speer:rolle==='spear',sar:rolle==='spear'&&!ele&&SARISSA[pak]===1,sym:ele?'elefant':reit?G.sym:fern?(fern.typ==='stein'?'schleuder':fern.typ==='pfeil'?'bogen':'wurfspeer'):G.sym,fern,art:art?{guns:artN,crew:3}:null,pakId:pak,
     reit,ele,lanze:reit&&!ele&&pak!=='A2_numidisch'&&!FERN_PAKET[pak],rg:ele?3.0:reit?2.1:rolle==='spear'?(B.pike?1.9:1.7):1.6,reach:ele?2.4:reit?1.7:rolle==='spear'?(B.pike?1.35:1.2):1.1};   // Speerlänge: nur wenig weiter als das Schwert (war 2,0/1,45; schon 0,1 m mehr Schlagweite entschied Paargefechte)   // reit = Reiter (Pferd + Reiter je Figur) · lanze = Ansturm mit gesenkter Lanze · rg Schlagweite · reach Standabstand
@@ -3949,11 +3949,11 @@ function elefTick(i,u,dt){   // je Frame und Elefant: Trompeten, Wunden, Panik
   if(sPanK[i]===1){sPan[i]-=dt;if(sPan[i]<=0)panikEnde(i,u);}
   else if(!sPanK[i]&&sSt[i]<=S_KAMPF)panikPruefen(i,u,dt);
 }
-function panikPruefen(i,u,dt){   // vorsichtig: höchstens ein Tier je Einheit gleichzeitig, danach 30 s Ruhe, höchstens zwei je Schlacht und Einheit
-  if(schlachtZ<10||u.panikN>0||u.panikCool>0||u.panikGes>=2||u.state==='flieht')return;
+function panikPruefen(i,u,dt){   // vorsichtig: höchstens ein Tier je Einheit gleichzeitig, danach 16 s Ruhe, höchstens vier je Schlacht und Einheit
+  if(schlachtZ<10||u.panikN>0||u.panikCool>0||u.panikGes>=4||u.state==='flieht')return;
   let p=0;
   if(u.morale<45)p+=(45-u.morale)/45*.05;                 // Moral niedrig
-  if(sHurt[i]>=4)p+=.04*(sHurt[i]-3);                       // viele Wurfspeere / Pfeile kurz hintereinander
+  if(sHurt[i]>=3)p+=.05*(sHurt[i]-2);                       // viele Wurfspeere / Pfeile kurz hintereinander
   if(sHP[i]<u.def.hp*.4)p+=.02;                             // schwer verwundet
   if(p>0&&Math.random()<p*dt)panikStart(i,u);
 }
@@ -3966,7 +3966,7 @@ function panikStart(i,u){
   ereignis('elefant_panik',sX[i],sZ[i]);u.morale-=2;
 }
 function panikEnde(i,u){
-  u.panikN=Math.max(0,u.panikN-1);u.panikCool=30;
+  u.panikN=Math.max(0,u.panikN-1);u.panikCool=16;
   if(Math.random()<.4){   // der Treiber stirbt, das Tier bricht zusammen
     sPanK[i]=0;zaehler.panikTote++;sHP[i]=0;sterbeDir(i,Math.sin(sPA[i]),Math.cos(sPA[i]),u,1);
   }else{   // das Tier läuft vom Feld (und trampelt weiter)
@@ -7423,7 +7423,7 @@ function modTxt(P,pi,k){const p=Math.round(((P.dif&&P.dif[k])||0)*100),sr=modSrc
 function diffRound(){const done={};S.prov.forEach((P,pi)=>{const f=P.owner;if(f==='frei'||f==='horde'||!isAct(pi))return;for(const k in BNAMES){if(!bOld(P,k)||P.build&&P.build.k===k)continue;const sr=modSrc(pi,k);if(!sr)continue;
   P.dif=P.dif||{};P.dif[k]=(P.dif[k]||0)+sr.rate*(1+techBonus(f,'rp')*0.5+techBonus(f,'diff'));if(P.dif[k]>=1){P.bep[k]=ep();delete P.dif[k];if(f===S.player)(done[k]=done[k]||[]).push(pi);}}});
   for(const k in done){const L=done[k];addLog(`Neue Bauweise: ${L.length===1?bNameP(S.prov[L[0]],k)+' in '+PROV_DEF[L[0]].name+' ist':L.length+' Gebäude ('+bName(k)+') sind'} nach dem Vorbild der Nachbarn modernisiert.`,true,'good');}}
-function canModernize(f,pi,k){const P=S.prov[pi];if(P.owner!==f)return{ok:false,why:'Nicht deine Provinz'};if(!bOld(P,k))return{ok:false,why:'Nicht veraltet'};if(P.build)return{ok:false,why:'Es wird bereits gebaut'};
+function canModernize(f,pi,k){const P=S.prov[pi];if(P.owner!==f)return{ok:false,why:'Nicht deine Provinz'};if(!bOld(P,k))return{ok:false,why:'Nicht veraltet'};if(P.build||P.rb)return{ok:false,why:'Es wird bereits gebaut'};
   const c=modernCost(f,pi,k);if(S.fac[f].gold<c)return{ok:false,why:'Zu wenig Gold',cost:c};return{ok:true,cost:c};}
 function startModernize(f,pi,k){const c=canModernize(f,pi,k);if(!c.ok)return false;S.fac[f].gold-=c.cost;S.prov[pi].build={k,t:1,cost:c.cost,goods:{},turn:S.turn,mod:true};return true;}
 const BETRIEBE={
@@ -7779,6 +7779,7 @@ function canBuild(f,pi,key){
   if(lvl===0&&B.epMax!=null&&ep()>B.epMax)return{ok:false,why:'Nur bis zum Mittelalter'};
   if(lvl===0&&key==='burh'&&!burhCul(pi))return{ok:false,why:'Nur in britischen Provinzen'};
   if(lvl>=3)return{ok:false,why:'Höchste Stufe'};
+  if(P.rb&&P.rb.f===f)return{ok:false,why:'Die Stadt wird ausgebaut'};
   if(P.build&&(P.build2||!parOk(pi)))return{ok:false,why:'Es wird bereits gebaut'};
   if(P.build&&P.build.k===key)return{ok:false,why:'Wird schon gebaut'};
   if(lvl===0&&B.kind!=='b'&&B.need&&!B.need(feat(pi)))return{ok:false,why:B.why||'Hier nicht möglich'};
@@ -7808,7 +7809,7 @@ function capitalOf(f){const Fc=S&&S.fac&&S.fac[f];if(Fc&&Fc.capP!=null&&S.prov[F
 function capDist(f,pi){const c=capitalOf(f);if(c==null)return 0;const d=bfsDist(f,[c]);return d[pi]===Infinity?4:d[pi];}
 function orderParts(pi){
   const P=S.prov[pi],f=P.owner;if(f==='frei')return[];
-  const parts=[['Grundwert',2]];if(S.fac[f]&&S.fac[f].badWar>S.turn)parts.push(['Krieg ohne Grund',-1]);{const wl=S.fac[f]?wwLv(f):0;if(wl)parts.push([wl===2?'Kriegsmüdigkeit (erschöpft)':'Kriegsmüdigkeit',wl===2?-2:-1]);}
+  const parts=[['Grundwert',2]];if(ep()>=2&&lvlOf(pi)>=3)parts.push(['Ansprüche der Bürger',-[0,0,1,2,3][ep()]+(lvlOf(pi)===3?0.5:0)]);if(S.fac[f]&&S.fac[f].badWar>S.turn)parts.push(['Krieg ohne Grund',-1]);{const wl=S.fac[f]?wwLv(f):0;if(wl)parts.push([wl===2?'Kriegsmüdigkeit (erschöpft)':'Kriegsmüdigkeit',wl===2?-2:-1]);}
   if(P.b.temple)parts.push([bNameP(P,'temple')+(bOld(P,'temple')?' (veraltet)':''),Math.round(2*bLv(P,'temple')*10)/10]);
   {const s=pSway(pi);if(s==='kloster')parts.push(['Klosterburg',1.5]);if(pKind(pi)==='stadt'&&ep()>=3&&!isCapProv(pi))parts.push(['Residenzstadt',0.5]);if(P.kOrd>S.turn)parts.push(['Umbau Burg/Stadt',-2]);}
   {const PR=S.fac[f]&&S.fac[f].priv,rg=PROV_DEF[pi].reg;if(PR&&PR[rg]&&Object.keys(PR[rg]).length)parts.push(['Zunftprivileg',-0.5]);if(S.fac[f]&&S.fac[f].privRev>S.turn&&S.fac[f].privRevReg===rg)parts.push(['Zunft verärgert',-1]);}
@@ -7967,10 +7968,14 @@ function taxParts(pi){const d=PROV_DEF[pi],P=S.prov[pi],f=P.owner;if(f==='frei')
   if(regionHeld(f,d.reg))mul('Region vereint',1+REG_TAX);mul('Titel',titleTaxMul(f,pi));{const G=govOf(f,d.reg);if(G&&G.t==='gierig')mul('Gieriger Statthalter',0.9);if(G&&(G.ret||[]).includes('steuer'))mul('Gefolge des Statthalters',1.05);}
   if(P.raid!=null&&S.turn-P.raid<=1&&!(P.dv&&P.dv.a>0))mul('Überfall',0.5);if(dvSev(pi)>0)mul('Verwüstung',dvTaxMul(pi));if(lnOf(pi))mul('Landnahme',lnEco(pi));if(siegeAt(pi))mul('Belagerung',0.5);if(P.b.port>0&&blockaded(pi)&&pSway(pi)!=='hafenf')mul('Blockade',0.6);
   {const o=provOrder(pi);mul('Ordnung',o<0?Math.max(0.25,1+0.12*o):1+ordTaxBonus(o));}{const a=adminLoss(f);if(a>0)mul(`Über der Verwaltungsgrenze (${adminCap(f)} Provinzen)`,1-a);}
+  {let t=provIncome0(pi);const k=1.15*(d.tax+2*(P.b.farm||0))*SATT_K;if(t>k+1){const voll=k+(t-k)/SATT_F;mul('Gesättigte Märkte',t/voll);}}
   try{mul('Nil',nilMul(pi));}catch(e){}if(integOf(pi)!=null)mul('Bundesgenosse',0.5);if(townOf(pi))mul('Burg oder Stadtrecht',1.1);if(P.kb!=null&&P.kb>=S.turn)mul('Gnadenerweis',1.1);
   if(P.b.garten>0)mul('Persischer Garten',1+0.04*P.b.garten);if(P.b.boerse>0&&addonOn('wi'))mul('Börse',1+0.1*P.b.boerse);if(P.b.stelen>0)mul('Stelenfeld',1+0.03*P.b.stelen);if(P.b.felskirche>=3)add('Felsenkirche',4*I);if(P.b.karawanserei>0)add('Karawanserei',3*P.b.karawanserei*I);
   try{mul('Weltgeschehen',weltIncMul(pi));}catch(e){}try{mul('Kriegsmüdigkeit',wwTaxMul(f));}catch(e){}if(fiefOn(pi))mul(satrapOf(f)?'Satrapie':'Lehen',satrapOf(f)?0.65:0.6);
   L.push(['Ergebnis',num(provIncome(pi))+' Gold je Runde']);return L;}
+// Sättigung (22.12.): Boni stapelten sich bis zum Zwanzigfachen der Grundsteuer, das Spätspiel schwamm in Gold. Über dem 3,6-Fachen von Steuerkraft und Höfen zählt jeder weitere Bonus nur noch zu einem Drittel.
+const SATT_K=3.6,SATT_F=0.3;
+function satt(pi,t){const P=S.prov[pi],b=1.15*(PROV_DEF[pi].tax+2*(P.b.farm||0)),k=b*SATT_K;return t>k?k+(t-k)*SATT_F:t;}
 function provIncome0(pi){
   const d=PROV_DEF[pi],P=S.prov[pi],f=P.owner;if(f==='frei')return 0;
   const E=S.fac[f].eco;
@@ -7985,7 +7990,7 @@ function provIncome0(pi){
   if(P.raid!=null&&S.turn-P.raid<=1&&!(P.dv&&P.dv.a>0))t*=0.5;if(dvSev(pi)>0)t*=dvTaxMul(pi);if(siegeAt(pi))t*=0.5;if(P.b.port>0&&blockaded(pi)&&pSway(pi)!=='hafenf')t*=0.6;
   const o=provOrder(pi);if(o<0)t*=Math.max(0.25,1+0.12*o);else t*=1+ordTaxBonus(o);
   t*=lnEco(pi);t*=1-adminLoss(f);
-  return Math.round(t);
+  return Math.round(satt(pi,t));
 }
 function researchRate(f){const own=provsOf(f),E=S.fac[f].eco;let r=5+own.filter(pi=>pSway(pi)==='gelehrt').length*3+own.length*0.6+own.reduce((s,pi)=>s+bLv(S.prov[pi],'temple')*0.5+(S.prov[pi].b.kloster||0),0)+own.reduce((s,pi)=>s+[0,1,3,6][S.prov[pi].b.library||0]*(bOld(S.prov[pi],'library')?0.7:1),0)*(0.5+0.5*(E&&E.schrR!=null?E.schrR:1));r+=own.reduce((s,pi)=>s+(S.prov[pi].b.felskirche||0)+[0,1,2,4][S.prov[pi].b.lehmmoschee||0],0);r+=own.reduce((s,pi)=>{const x=templeRelFx(pi);return s+(x&&x.rp||0);},0);{const w=Math.max(0,...own.map(pi=>S.prov[pi].b.weisheit||0));if(w){r+=[0,2,4,7][w];r*=1+[0,0,0.04,0.08][w];}}r+=own.reduce((s,pi)=>{const h=shInit(S.prov[pi]);return s+0.4*h.c+2.5*h.n;},0);if(hasTech(f,'writing'))r*=1.2;r*=1+techBonus(f,'rp');return Math.round(r*10)/10;}
 function setResearch(f,id){const F=S.fac[f];if(F.res){F.saved[F.res.id]=F.res.prog;}F.res={id,prog:F.saved[id]||0};delete F.saved[id];}
@@ -8866,7 +8871,7 @@ function slotGroups(pi){const P=S.prov[pi],own=P.owner===S.player,l=lvlOf(pi),bu
   return`<div class="sgrp"><span class="sgl">Gebäude ${slotsUsed(pi)}/${slotsOf(pi)}</span><div class="stiles">${bk.map(k=>slotTile(pi,k)).join('')}${empty(fb)}${lock}</div></div><div class="sgrp"><span class="sgl">Betriebe ${betrUsed(pi)}/${betrSlots(pi)}</span><div class="stiles">${ek.map(k=>slotTile(pi,k)).join('')}${empty(fe)}${lock}</div></div>`;}
 function slotBarHtml(pi){return`<div class="slotbar">${slotGroups(pi)}</div>`;}
 function renderSlotBar(){let el=$('#slotBar');if(!el){el=document.createElement('div');el.id='slotBar';el.hidden=true;document.body.appendChild(el);el.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled||!S)return;AUDIO.sfx('click');if(b.dataset.act==='stile')slotInfo(+b.dataset.p,b.dataset.k);else if(b.dataset.act==='stnew'){UI.sel=+b.dataset.p;UI.mode='buildmenu';$('#sheet').classList.remove('collapsed');refresh();}});}
-  const pi=UI.sel,show=!!S&&UI.mode==='prov'&&pi!=null&&isAct(pi)&&isKnown(pi)&&!CITYV&&REGHL==null;
+  const pi=UI.sel,show=!!S&&UI.mode==='prov'&&pi!=null&&isAct(pi)&&isKnown(pi)&&!CITYV&&REGHL==null&&!(typeof ratGross==='function'&&ratGross()&&S.prov[pi].owner!=='frei');
   if(!show){if(!el.hidden){el.hidden=true;el.innerHTML='';}return;}const html=slotBarHtml(pi);if(el.hidden||el._h!==html){el.innerHTML=html;el._h=html;}el.hidden=false;}
 function slotInfo(pi,k){const P=S.prov[pi],B=BUILDINGS[k],lv=P.b[k]||0,own=P.owner===S.player,RB=bRun(P,k),run=!!RB,c=own&&lv>0&&!run?canBuild(S.player,pi,k):null,mx=(B.cost||[]).length||3;
   const fx=(B.fx||[]).map((t,i)=>`<li${i===lv-1?' class="cur"':''}>${roman(i+1)}: ${esc(t)}</li>`).join('');
@@ -8989,7 +8994,7 @@ const FPSMON=(()=>{let el=null,n=0,cost=0,t0=0,last=0;
 function openGfx(){const D={leicht:['Leicht','Einfache Kartenfiguren, kein Kartenleben, keine Figurenschatten, geringere Auflösung. Für ältere Geräte.'],mittel:['Mittel','Detaillierte Figuren mit Schatten, weniger Kartenleben (Herden, Karren, Boote, Lagerfeuer).'],hoch:['Hoch','Alles an, volle Auflösung. Das Gerät wird schneller warm.']};
   showModal(`<h2>Grafik</h2><p class="plintro">Ruckelt das Spiel oder wird das iPad warm, wähle eine Stufe niedriger.</p><div class="gqc">${['leicht','mittel','hoch'].map(q=>`<button type="button" class="gqk q-${q}${GFX.q===q?' on':''}" data-gq="${q}"><span class="gqi" style="background-image:url('${pkUrl('ui_gfx_'+q)||`img/ep_${ep()}.webp`}')"></span><b>${D[q][0]}</b><small>${D[q][1]}</small>${GFX.q===q?'<span class="gqs">✓</span>':''}</button>`).join('')}</div>
   <div class="plqs"><div class="plq"><img class="uico" src="img/ui_runde.webp" alt=""><div class="plt"><b>Leistungsanzeige</b><small>Zeigt die Bilder pro Sekunde am Kartenrand.</small></div><div class="plc"><label class="sw"><span>An</span><input type="checkbox" id="gFps"${GFX.fps?' checked':''}></label></div></div>
-  <div class="plq"><img class="uico" src="img/ui_hof.webp" alt=""><div class="plt"><b>Neue Echtzeitschlacht (Test)</b><small>Einzelne Soldaten, Reiterei, Fernkampf. Antike bis Hochmittelalter, ohne Mauern. Braucht mehr Leistung, auf dem iPad noch nicht getestet.</small></div><div class="plc"><label class="sw"><span>An</span><input type="checkbox" id="gEsch"${ESCFG.an?' checked':''}></label></div></div>
+  <div class="plq"><img class="uico" src="img/ui_hof.webp" alt=""><div class="plt"><b>Echtzeitschlacht mit Einzelsoldaten</b><small>Einzelne Soldaten, Reiterei, Fernkampf. Antike bis Hochmittelalter, ohne Mauern. Braucht mehr Leistung, auf dem iPad noch nicht getestet.</small></div><div class="plc"><label class="sw"><span>An</span><input type="checkbox" id="gEsch"${ESCFG.an?' checked':''}></label></div></div>
   <div class="plq"><img class="uico" src="img/ui_hilfe.webp" alt=""><div class="plt"><b>Schwierigkeit der Schlachten</b><small>Gilt nur für den Gegner in der neuen Echtzeitschlacht.</small></div><div class="plc"><div class="seg" id="gBd">${BDIFF_N.map((n,i)=>`<button data-gbd="${i}" class="${i===(S?bdiffNow():startBDiff)?'on':''}">${n}</button>`).join('')}</div></div></div></div>`,[]);
   document.querySelectorAll('[data-gq]').forEach(b=>b.onclick=()=>{GFX.q=b.dataset.gq;BRIDGEG=null;RIV_KN=-1;try{applyKnown();}catch(e){}gfxSave();gfxApply();openGfx();});
   $('#gFps').onchange=e=>{GFX.fps=e.target.checked;gfxSave();FPSMON.show(GFX.fps);};
@@ -9269,7 +9274,6 @@ const AUDIO=(()=>{
     theme=name;step=0;nextT=t+0.15;intensity=0;
     bus=ac.createGain();bus.gain.setValueAtTime(0,t);bus.gain.linearRampToValueAtTime(1,t+2);bus.connect(musBus);
     {const bb=bus;setTimeout(()=>{if(bus!==bb||!ac)return;const n=ac.currentTime;bb.gain.cancelScheduledValues(n);bb.gain.setValueAtTime(1,n);},2300);}
-    if(name==='map')ambient(420,0.022,0.07);
     if(name==='battle'){ambient(360,0.03,0.11);crowdG=ambient(650,0,0.3,true);}
   }
   function battle(pairs,dt){
@@ -9280,19 +9284,42 @@ const AUDIO=(()=>{
     clashAcc+=dt*Math.min(12,pairs*2.2);
     while(clashAcc>1){clashAcc-=1;const t=ac.currentTime+Math.random()*0.1,f=2400+Math.random()*3200;hit({t,f,q:9,dur:0.07+Math.random()*0.05,v:0.04+Math.random()*0.05,rv:0.1});note({t,type:'triangle',f:f*0.55,dur:0.12,a:0.002,v:0.01,dest:sfxBus});}
   }
+  // ---- Klanglandschaft der Karte (22.12.): dieselben Naturaufnahmen wie in der Schlacht, gemischt nach Ort, Höhe und Wetter; Stadt, Vögel und Donner als Einzelereignisse ----
+  const KL={},KL_V={kueste:.5,wald:.42,wiese:.34,regen:.5,wind:.4,fluss:.4,wueste:.4,marsch:.5};let klZiel={},klEv=0,klBlitz=null;
+  function klLade(a){if(KL[a])return;const K=KL[a]={g:null,ok:false};fetch('proto/ton/s_'+a+'_1.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).then(b=>new Promise((ja,no)=>{const q=ac.decodeAudioData(b,ja,no);if(q&&q.catch)q.catch(no);})).then(b=>{
+      const sr=b.sampleRate,x=Math.floor(sr*1.4),n=b.length-x,B=ac.createBuffer(b.numberOfChannels,n,sr);for(let c=0;c<b.numberOfChannels;c++){const A=b.getChannelData(c),D=B.getChannelData(c);for(let i=0;i<n;i++)D[i]=A[i];for(let i=0;i<x;i++){const k=i/x;D[i]=A[i]*Math.sqrt(k)+A[n+i]*Math.sqrt(1-k);}}   // Ende in den Anfang blenden: nahtlose Schleife
+      const q=ac.createBufferSource(),g=ac.createGain();q.buffer=B;q.loop=true;g.gain.value=0;q.connect(g);g.connect(sfxBus);q.start(0,Math.random()*2);K.g=g;K.ok=true;}).catch(()=>{});}
+  function klang(z){if(!ac||ac.state!=='running')return;const an=cfg.sfx&&theme==='map'&&!HUSH;klZiel=an?z||{}:{};const t=ac.currentTime;
+    for(const a in KL_V){const v=(klZiel[a]||0)*KL_V[a];if(v>.02&&!KL[a])klLade(a);const K=KL[a];if(K&&K.ok)K.g.gain.setTargetAtTime(v,t,.9);}
+    if(!an||t<klEv)return;klEv=t+.5;const D=sfxBus,R=Math.random,k=klZiel;
+    if((k.stadt||0)>.25){const v=k.stadt;if(R()<.10*v){const f=1500+R()*900,n=2+Math.floor(R()*3);for(let i=0;i<n;i++)metall(t+i*(.34+R()*.05),f,.018*v,.22,D);}   // Schmied
+      if(R()<.14*v)holz(t+R()*.3,.05*v,D);if(R()<.012*v&&(k.ep||0)>=1)glocke(t,.05*v,D);if(R()<.05*v)hit({t,f:420+R()*300,q:1.4,dur:.5,a:.15,v:.012*v,dest:D,rv:.3});}
+    if((k.kueste||0)>.35&&R()<.035)moewe(t,.03*k.kueste);
+    if((k.wald||0)+(k.wiese||0)>.4&&!k.winter&&!(k.regen>.3)&&R()<.07)vogel(t,.012);
+    if(k.winter&&(k.wald||0)>.3&&R()<.02)kraehe(t,.03);
+    if((k.regen||0)>.55&&R()<.014)donner(t);}
+  const metall=(t,f,v,d,D)=>[[1,1],[2.76,.55],[5.4,.3],[8.9,.14]].forEach(([m,a])=>note({t,type:'sine',f:f*m,dur:d/(1+m*.18),a:.001,v:v*a,dest:D||sfxBus,rv:.12}));
+  const holz=(t,v,D,f=210)=>{note({t,type:'sine',f:f*1.6,f2:f,glide:.03,dur:.09,a:.001,v,dest:D||sfxBus});hit({t,f:900,q:1.2,dur:.035,v:v*.7,dest:D||sfxBus});};
+  const glocke=(t,v,D)=>{const f=196+Math.random()*40;[[.5,.6,5],[1,1,4],[1.19,.55,3],[1.5,.4,2.6],[2,.5,2.2],[2.74,.22,1.4]].forEach(([m,a,d])=>note({t,type:'sine',f:f*m,dur:d,a:.004,v:v*a,dest:D||sfxBus,rv:.5}));};
+  const moewe=(t,v)=>{const n=2+Math.floor(Math.random()*3);for(let i=0;i<n;i++)note({t:t+i*.32,type:'sawtooth',f:1250,f2:880,glide:.22,dur:.26,a:.04,v:v*(1-i*.15),lp:2600,vib:26,vd:40,rv:.6,dest:sfxBus});};
+  const vogel=(t,v)=>{const a=Math.random(),f=2600+Math.random()*1700;if(a<.5)for(let i=0;i<4+Math.random()*4;i++)note({t:t+i*.085,type:'sine',f:f*(1+(i%2)*.16),f2:f*1.1,glide:.05,dur:.07,a:.006,v,dest:sfxBus,rv:.5});else{note({t,type:'sine',f,f2:f*.72,glide:.3,dur:.34,a:.03,v,dest:sfxBus,rv:.5});note({t:t+.42,type:'sine',f:f*.8,f2:f*1.05,glide:.2,dur:.24,a:.02,v,dest:sfxBus,rv:.5});}};
+  const kraehe=(t,v)=>{for(let i=0;i<2+Math.floor(Math.random()*2);i++){note({t:t+i*.42,type:'sawtooth',f:520,f2:430,glide:.2,dur:.24,a:.02,v,lp:1500,vib:60,vd:120,dest:sfxBus,rv:.5});}};
+  const donner=t=>{if(klBlitz)try{klBlitz();}catch(e){}const d=.8+Math.random()*2.2;hit({t:t+d,f:160,ft:'lowpass',f2:60,dur:3.6,a:.08,v:.34,dest:sfxBus,rv:.6});hit({t:t+d+.2,f:420,ft:'lowpass',f2:90,dur:1.4,a:.02,v:.16,dest:sfxBus,rv:.5});for(let i=0;i<4;i++)hit({t:t+d+.7+i*.5+Math.random()*.3,f:110,ft:'lowpass',dur:1.3,a:.15,v:.14/(1+i*.5),dest:sfxBus,rv:.5});};
+  const blatt=(t,v)=>{for(let i=0;i<5;i++)hit({t:t+i*.026+Math.random()*.012,f:2200+Math.random()*2600,q:.9,dur:.05+Math.random()*.05,a:.006,v:v*(.5+Math.random()*.5),dest:sfxBus});};
   function sfx(name){
     if(!ac||!cfg.sfx||ac.state!=='running')return;const t=ac.currentTime;
     if(last[name]&&t-last[name]<(name==='arrows'?0.3:0.12))return;last[name]=t;
     const D=sfxBus;
     switch(name){
-      case'click':{const k=Math.floor(Math.random()*3),j=0.92+Math.random()*0.16;if(k===0)note({t,type:'sine',f:880*j,f2:620*j,dur:0.07,v:0.05,dest:D});else if(k===1){hit({t,f:2400*j,q:3,dur:0.04,v:0.07,dest:D});note({t,type:'triangle',f:520*j,dur:0.05,v:0.025,dest:D});}else{hit({t,f:1200*j,q:1.5,dur:0.06,v:0.06,dest:D});}break;}
-      case'select':drum(t,0.09,D,140,70);hit({t:t+0.02,f:1800,q:2,dur:0.08,v:0.05,dest:D});break;
-      case'page':hit({t,f:4200,f2:1500,q:0.8,dur:0.18,v:0.05,a:0.02,dest:D});break;
-      case'coin':[0,0.06,0.13].forEach((x,i)=>note({t:t+x,type:'sine',f:[2100,2600,3150][i],dur:0.25,a:0.002,v:0.035,dest:D,rv:0.2}));break;
+      // Bedienung klingt nach Schreibtisch: Holz, Pergament, Münzen (22.12.)
+      case'click':holz(t,.045,D,190+Math.random()*50);break;
+      case'select':holz(t,.07,D,150);blatt(t+.02,.022);break;
+      case'page':blatt(t,.05);break;
+      case'coin':for(let i=0;i<5;i++)metall(t+i*.045+Math.random()*.03,2300+Math.random()*1500,.02,.24,D);break;
       case'sail':hit({t,f:600,f2:300,q:0.6,dur:0.9,v:0.08,a:0.25,dest:D,rv:0.3});note({t:t+0.1,type:'sine',f:110,f2:95,dur:0.8,v:0.05,dest:D});break;
-      case'recruit':drum(t,0.25,D);hit({t:t+0.12,f:3200,q:6,dur:0.2,v:0.08,dest:D,rv:0.2});note({t:t+0.12,type:'triangle',f:1400,dur:0.3,v:0.03,dest:D});break;
-      case'march':[0,0.22,0.44].forEach(x=>drum(t+x,0.13,D,100,45));break;
-      case'build':[0,0.2,0.4].forEach(x=>{hit({t:t+x,f:1600,q:2,dur:0.08,v:0.15,dest:D});note({t:t+x,type:'sine',f:420,f2:300,dur:0.1,v:0.06,dest:D});});break;
+      case'recruit':[0,.16,.32].forEach((x,i)=>drum(t+x,i===2?.24:.15,D,120,46));metall(t+.34,1250,.03,.5,D);hit({t:t+.34,f:2600,q:3,dur:.14,v:.05,dest:D,rv:.2});break;
+      case'march':if(KL.marsch&&KL.marsch.ok||klLade('marsch')){}for(let i=0;i<6;i++){const x=i*.27;hit({t:t+x,f:260,ft:'lowpass',dur:.13,v:.16,dest:D,rv:.1});hit({t:t+x+.02,f:1900,q:2,dur:.05,v:.018,dest:D});}drum(t,.12,D,100,45);drum(t+.81,.1,D,100,45);break;
+      case'build':[0,.24,.48].forEach((x,i)=>{holz(t+x,.12,D,260-i*20);metall(t+x,900,.012,.1,D);});blatt(t+.7,.02);break;
       case'turn':if(SMP.timpani)samp('timpani',38,t,2.5,0.45,{dest:D,rv:0.4});[[98,0.12],[196.7,0.06],[294.5,0.04],[415,0.025],[523,0.015]].forEach(([f,v])=>note({t,type:'sine',f,dur:3.2,a:0.01,v,dest:D,rv:0.5}));break;
       case'tech':if(SMP.orchestral_harp){[62,65,69,74,77].forEach((m,i)=>samp('orchestral_harp',m,t+i*0.09,1.6,0.38,{dest:D,rv:0.6}));break;}[62,65,69,74,77].forEach((m,i)=>note({t:t+i*0.09,type:'triangle',f:mtof(m),dur:1.4,a:0.003,v:0.08,lp:3000,dest:D,rv:0.6}));break;
       case'horn':if(SMP.french_horn){samp('french_horn',45,t,1.1,0.5,{dest:D,rv:0.6,a:0.08});samp('french_horn',50,t+1,1.8,0.55,{dest:D,rv:0.6,a:0.08});break;}[[45,0,1.1],[50,1,1.8]].forEach(([m,x,l])=>{note({t:t+x,type:'sawtooth',f:mtof(m),dur:l,a:0.12,v:0.13,lp:900,vib:4.5,vd:10,hold:true,r:0.4,dest:D,rv:0.7});note({t:t+x,type:'sawtooth',f:mtof(m)*1.006,dur:l,a:0.15,v:0.09,lp:800,hold:true,r:0.4,dest:D,rv:0.7});});break;
@@ -9307,7 +9334,7 @@ const AUDIO=(()=>{
     }
   }
   function duck(on){if(!ac)return;const t=ac.currentTime,m=cfg.music?cfg.mv*0.85:0;musBus.gain.setTargetAtTime(on?m*0.35:m,t,0.3);}
-  return{init,setTheme,sfx,battle,cfg,duck,hush(v){HUSH=!!v;vol();},track:()=>({id:TRK.id,want:TRK.want,loaded:Object.keys(TRK.buf).filter(k=>TRK.buf[k])}),battleReg:()=>({k:BRK,ready:!!(BR&&has(...brNeed(BR))),mode:BT&&BT.mode}),running:()=>!!ac&&ac.state==='running',set(k,v){cfg[k]=v;save();vol();}};
+  return{init,setTheme,sfx,battle,cfg,duck,klang,blitz(f){klBlitz=f;},klStand:()=>({ziel:klZiel,da:Object.keys(KL).filter(k=>KL[k].ok)}),hush(v){HUSH=!!v;vol();},track:()=>({id:TRK.id,want:TRK.want,loaded:Object.keys(TRK.buf).filter(k=>TRK.buf[k])}),battleReg:()=>({k:BRK,ready:!!(BR&&has(...brNeed(BR))),mode:BT&&BT.mode}),running:()=>!!ac&&ac.state==='running',set(k,v){cfg[k]=v;save();vol();}};
 })();
 ['pointerdown','touchstart','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,()=>AUDIO.init(),{passive:true}));
 // Startmenü: Musik beginnt mit der ersten Berührung; der Knopf zeigt den Zustand und schaltet um
@@ -13846,6 +13873,7 @@ const RUL_TRAITS={
 // v248 (22.12.): Oberfläche – Bereiche in einer Spalte rechts, Fenster als Blatt neben der bedienbaren Karte, Inhaltsspalte statt Reiter in Reitern, Rat mit den drei wichtigsten Entscheidungen, Provinzfenster mit Live-Bild der Stadt und nur dem Nötigen, Diplomatie als Karten nach Dringlichkeit, Farben Eisen und Pergament (ab 900×600; kleine Bildschirme behalten den alten Aufbau).
 // v249 (22.12.): Feinschliff – Heerfiguren schrumpfen beim Heranzoomen, Höfe und Werkstätten im Stadtmaßstab, Stadtboden ohne dunkle Zacken, Bau- und Aushebekarten in voller Breite, matte Knöpfe, fehlendes Kopfbild im Hof ersetzt, Stadtansicht aufgeräumt. Karte: echter Bodengrund (BODTEX), Strand und Wellen, Relief kräftiger, Felder, unerkundetes Land als gezeichnete Karte mit Höhenstrichen, Weltmaßstab WELT_K 0,8 (Wege unverändert).
 // v250 (22.12.): Karte – höhere Gebirge und sanfte Hügel, Dörfer im Land (DORF, verkohlt bei Verwüstung), näher heranzoomen.
+// v251 (22.12.): Stadtrollen – sieben Aufgaben mit drei Stufen durch alle fünf Epochen, über den vorhandenen Gebäuden; Statthalter, Rat und Stadtansicht arbeiten damit, sichtbar im Stadtbild. Echtzeitschlacht mit Einzelsoldaten ist Standard (Elefanten entschärft, römische Schilde stärker). Klanglandschaft der Karte und neue Bedienklänge. Wirtschaft: gesättigte Märkte bremsen den Goldberg im Spätspiel, Bürger größerer Städte stellen ab dem Hochmittelalter Ansprüche an die Ordnung.
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
@@ -18958,6 +18986,7 @@ function newRound(){try{advisorHints();}catch(e){}try{if(season()===0||!S.harv)h
     if(P.build&&!P.build.mod){P.build.t--;if(P.build.t<=0){P.b[P.build.k]=(P.b[P.build.k]||0)+1;P.bep=P.bep||{};P.bep[P.build.k]=ep();if(f===S.player){S.doneB=S.doneB||{};(S.doneB[f]=S.doneB[f]||[]).push(i);}if(f===S.player)addLog(`${bName(P.build.k)} ${roman(P.b[P.build.k])} in ${PROV_DEF[i].name} ist fertig.`,true,'good');P.build=null;}}
     if(P.build2){const B2=P.build2;if(B2.f!==f||f==='frei'||f==='horde')P.build2=null;else{B2.t--;if(B2.t<=0){P.b[B2.k]=(P.b[B2.k]||0)+1;P.bep=P.bep||{};P.bep[B2.k]=ep();if(f===S.player){S.doneB=S.doneB||{};(S.doneB[f]=S.doneB[f]||[]).push(i);addLog(`${bName(B2.k)} ${roman(P.b[B2.k])} in ${PROV_DEF[i].name} ist fertig.`,true,'good');}P.build2=null;}}}
     if(!P.build&&P.build2){P.build=P.build2;delete P.build.f;P.build2=null;}
+    if(P.rb)try{rolleRunde(i,f);}catch(e){console.warn('Rolle',e);P.rb=null;}
     if(f==='frei')return;
     const tr=TAX[S.fac[f].taxRate||'normal'],irr=hasTech(f,'irrigation');
     const E0=S.fac[f].eco,fr0=E0?(E0.isoFr&&E0.isoFr[i]!=null?E0.isoFr[i]:E0.foodR):1,fr=noHunger(i)?Math.max(fr0,0.85):fr0,g=(0.008+0.006*P.b.farm+0.003*(P.b.hospital||0)-((govOf(f,PROV_DEF[i].reg)||{}).t==='streng'?0.002:0)+tr.grow+(irr?0.004:0)+techBonus(f,'grow')+(season()===0?0.003:0))*Math.min(1,fr)*dvGrow(i)*lnEco(i),cap=0.75+0.12*feat(i).fert+0.15*P.b.farm+0.12*(P.b.aquaedukt||0)+(irr?0.1:0)+(P.b.market?0.1:0)+0.12*(lvlOf(i)-1);
@@ -20516,7 +20545,7 @@ const NORDG={};function nordDorf(n,v){const key=n+'_'+v;if(NORDG[key])return NOR
 // Städte in echten Verhältnissen (22.12., Moritz: „Gebäude viel zu groß, richtig fette Mauern“): viele kleine Häuser an Straßen statt weniger Klötze.
 // Maßstab je Größe n: Hauslänge hl entspricht 14 m; Mauer 9 m hoch und 3 m dick, Türme 7 m breit, Tempel 40 m, Kirche 45 m. Höhen 1,3-fach für die Kartenansicht.
 const STADT_ART=new Set(['eu_ant','eu_ma','eu_nz','orient']),STADTG={};
-function stadtBau(q,n,v,fluss){const key=q+n+'_'+v;if(STADTG[key])return STADTG[key];
+function stadtBau(q,n,v,ro,rs){const key=q+n+'_'+v+(ro?'_'+ro+rs:'');if(STADTG[key])return STADTG[key];
   let sd=n*1301+v*7919+q.length*977+q.charCodeAt(q.length-1)*31;const R=()=>(sd=(sd*16807)%2147483647)/2147483647,pick=a=>a[Math.floor(R()*a.length)];
   const hl=[0.088,0.054,0.04][n-1],m=hl/14,HY=1.3,RD=[0.33,0.42,0.46][n-1],L=[],occ=[],box=PG.box,cy=new THREE.CylinderGeometry(1,1,1,10,1,true),ko=new THREE.ConeGeometry(1,1,10,1,true),kup=new THREE.SphereGeometry(1,10,5,0,6.2832,0,1.5708);
   const mk=(P)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P.flat(),3));g.computeVertexNormals();return g;};
@@ -20541,6 +20570,18 @@ function stadtBau(q,n,v,fluss){const key=q+n+'_'+v;if(STADTG[key])return STADTG[
   const maxH=[16,95,430][n-1];let nh=0;
   if(raster){const bx=hl*2.5,bz=hl*1.75;const Zl=[];for(let ix=-9;ix<=9;ix++)for(let iz=-9;iz<=9;iz++){const X=(ix+.5)*bx,Z=(iz+.5)*bz;if(form(X,Z)<1.1)Zl.push([form(X,Z)+R()*.25,X,Z]);}Zl.sort((a,b)=>a[0]-b[0]);for(const[fo,X,Z]of Zl){if(nh>=maxH)break;for(const s1 of[-1,0,1])for(const s2 of[-1,1]){const x=X+s1*hl*.72+(R()-.5)*hl*.06,z=Z+s2*hl*.4+(R()-.5)*hl*.05;if(form(x,z)>.93||!frei(x,z,hl*.36)||R()<(n===1?.3:.03+.3*fo*fo))continue;const h=(q==='eu_nz'?9:6.5)*m*(.8+R()*.5);haus(x,z,hl*.68,hl*.56,h,R()<.25?1.5708:0);nh++;}}}
   else{for(let ring=1;ring<16&&nh<maxH;ring++){const rr=ring*hl*1.32+hl*.7;for(let w=R()*.4,w0=w;w<w0+6.2832;){const f0=1+.07*Math.sin(3*w+v),x=Math.cos(w)*rr*f0,z=Math.sin(w)*rr*f0*.92,l=hl*(.62+R()*.42);w+=(l+hl*.12)/rr;const g=((w*4/6.2832)%1+1)%1;if(g<.09&&rr>hl*2||form(x,z)>.93||!frei(x,z,hl*.4)||R()<.06)continue;const t=hl*(.55+R()*.15);haus(x,z,l,t,(q==='eu_ma'?7:5.2)*m*(.8+R()*.5),-w+1.5708+(R()-.5)*.14+(R()<.18?1.5708:0));nh++;}}}
+  // Rolle der Stadt (22.12.): sichtbarer Ausbau vor und in der Stadt, wächst mit der Stufe
+  if(ro&&rs>0){const mr=[.05,.03,.024][n-1],AR=(x)=>raster?1/form(Math.cos(x),Math.sin(x)):1/form(Math.cos(x),Math.sin(x)),am=(w,d)=>{const k=AR(w)*1.03+d;return[Math.cos(w)*k,Math.sin(w)*k];};
+    const feld=(x,z,l,t,ry,c1)=>{P(block,x,-T,z,l,T+.016,t,c1,ry);for(let k=0;k<5;k++){const o=lok(x,z,ry,0,(k/4-.5)*t*.86);P(block,o[0],0,o[1],l*.96,.021,t*.055,'#6f6a3c',ry);}};
+    if(ro==='heer'){const g0=.13+.05*rs,c0=am(.35,g0*.72+.02),N=2+rs;for(const[dx,dz,rr]of[[0,-.5,0],[0,.5,0],[-.5,0,1],[.5,0,1]]){const o=lok(c0[0],c0[1],.2,dx*g0,dz*g0);P(block,o[0],-T,o[1],g0,T+6*m,3*m,q==='eu_ant'||q==='eu_ma'&&rs<2?'#6b5236':F.s,.2+rr*1.5708);}
+      for(let a1=0;a1<N;a1++)for(let b1=0;b1<N;b1++){if(a1===b1&&a1===(N>>1))continue;const o=lok(c0[0],c0[1],.2,((a1+.5)/N-.5)*g0*.86,((b1+.5)/N-.5)*g0*.86);if(rs<2)P(giebel,o[0],0,o[1],g0*.62/N,5*m,g0*.34/N,'#a99c80',.2);else haus(o[0],o[1],g0*.7/N,g0*.3/N,5*m,.2);}
+      P(block,c0[0],0,c0[1],9*m,7*m,9*m,'#8a2f28',.2);}
+    if(ro==='korn')for(let k=0;k<3+rs*3;k++){const w=.9+k*.43+(k%2)*.1,c0=am(w,.05+(k%3)*.05);feld(c0[0],c0[1],mr*3.2,mr*2.2,R()*3,pick(['#8a7c46','#7a7440','#94824c','#6d7040']));if(k<rs*2){const o=am(w+.16,.03);P(cy,o[0],5*m,o[1],4*m,10*m,4*m,'#a5977a');P(ko,o[0],12.5*m,o[1],5*m,5*m,5*m,F.d[0]);}}
+    if(ro==='handel'||ro==='hafen')for(let k=0;k<4+rs*4;k++){const w=.12+(k-(4+rs*4)/2)*.055,c0=am(w+(ro==='hafen'?1.6:0),.028+(k%3)*.036);if(k%3===2)P(block,c0[0],-T,c0[1],24*m,T+7*m,12*m,'#94836a',-w);else P(giebel,c0[0],2.5*m,c0[1],8*m,3*m,8*m,pick(['#8c4a3a','#8d7a4c','#5d6b6c']),-w);}
+    if(ro==='festung'){const N=6+rs*2;for(let k=0;k<N;k++){const w=k/N*6.2832,o=am(w,.012),h=(13+rs*3)*m;P(q==='eu_ant'||q==='orient'?block:cy,o[0],q==='eu_ant'||q==='orient'?-T:h/2,o[1],(q==='eu_ant'||q==='orient'?9:5)*m,q==='eu_ant'||q==='orient'?h+T:h,(q==='eu_ant'||q==='orient'?9:5)*m,F.s,-w);}
+      if(n<3||rs>1){const L0=(n===3?38:30)*m;burg(-RD*.62,rz*.3,L0,.2);}}
+    if(ro==='kultur'){const o=am(-.9,.075);if(q==='eu_ant')tempel(o[0],o[1],(26+rs*7)*m,.4);else if(q==='orient'){palast(o[0],o[1],(26+rs*6)*m,.4);P(kup,o[0],9*m,o[1],7*m,7*m,7*m,'#8f9a90');}else kirche(o[0],o[1],(24+rs*6)*m,.6);for(let k=0;k<5+rs*3;k++){const a2=k/(5+rs*3)*6.283;P(new THREE.IcosahedronGeometry(1,0),o[0]+Math.cos(a2)*30*m,3.5*m,o[1]+Math.sin(a2)*24*m,3*m,5*m,3*m,'#48523a');}}
+  }
   // Gärten und Bäume zwischen den Häusern
   const bu=new THREE.IcosahedronGeometry(1,0);for(let k=0;k<n*9;k++){const w=R()*6.2832,rr=Math.sqrt(R())*RD*1.12,x=Math.cos(w)*rr,z=Math.sin(w)*rr*.9;P(bu,x,3.4*m,z,3*m,4*m,3*m,pick(['#48523a','#515a3e','#3f4a35']),R()*3);}
   // Mauer ab Größe 3: schlank, mit Türmen und Toren; Neuzeit: niedrige Bastionen
@@ -20558,7 +20599,7 @@ function stadtSetzen(g,cx,cz,W,yaw,y0){const T=g.userData.teile;if(!T)return g;c
   for(const[o,k,px,pz]of T){const x=cx+(px*co+pz*si)*W,z=cz+(-px*si+pz*co)*W,h=heightAt(x,z),weg=h<0.012||nass(x,z),dy=(h-y0)/W;for(let q=o;q<o+k;q++){if(weg)p[q*3]=p[q*3+1]=p[q*3+2]=0;else p[q*3+1]+=dy;}}
   n.setAttribute('position',new THREE.BufferAttribute(p,3));n.setAttribute('normal',g.attributes.normal);n.setAttribute('color',g.attributes.color);if(g.index)n.setIndex(g.index);n.computeBoundingSphere();return n;}
 function dioAttach(c,i,tier,e){if(c.dio){c.g.remove(c.dio);if(c.dio.userData.eigen)c.dio.geometry.dispose();c.dio=null;}const st=cityStyle(i,e),q=dioReady(i,st,e);if(!q)return;
-  const P=S?S.prov[i]:null,walls=tier>=3||(P&&P.b&&P.b.walls>0&&tier>=2),n=tier>=4||(walls&&tier>=3)?3:tier>=2?2:1,id=q+'_'+n,isEn=q.startsWith('en_'),isNo=q==='nord',isSt=STADT_ART.has(q),g=isSt?stadtBau(q,n,Math.floor(hash(i*3.3,7)*4)):isEn?enCityGeo(q.slice(3),n,Math.floor(hash(i*3.3,7)*4)):isNo?nordDorf(n,Math.floor(hash(i*3.3,7)*4)):dioGeo(id);if(!g)return;
+  const P=S?S.prov[i]:null,walls=tier>=3||(P&&P.b&&P.b.walls>0&&tier>=2),n=tier>=4||(walls&&tier>=3)?3:tier>=2?2:1,id=q+'_'+n,isEn=q.startsWith('en_'),isNo=q==='nord',isSt=STADT_ART.has(q),ror=typeof rolleGeschaetzt==='function'?rolleGeschaetzt(i):null,ros=ror?Math.max(rolleStufe(i,ror),S.prov[i].rb?1:0):0,g=isSt?stadtBau(q,n,Math.floor(hash(i*3.3,7)*4),ror,ros):isEn?enCityGeo(q.slice(3),n,Math.floor(hash(i*3.3,7)*4)):isNo?nordDorf(n,Math.floor(hash(i*3.3,7)*4)):dioGeo(id);if(!g)return;
   const m=new THREE.Mesh(g,isEn||isNo||isSt?enMat():dioMat(id)),W=CITY_R[tier]*2*DIO_SC*(n===3?1.08:n===2?1.0:0.9)*(isEn?1.05:isSt?1.12:DIO_SCF[id]||1)*WELT_K;m.scale.setScalar(W);m.rotation.set(0,hash(i*1.7,e+3)*Math.PI*2,0);
   let cx=CAP[i].x,cz=CAP[i].z;const dv=dioRiverShift(cx,cz,W);cx+=dv.x;cz+=dv.z;// v181 Optik: Diorama am Hang – Ebene durch den Grund legen und das Diorama (max. ~11°) danach neigen, statt es waagerecht zur Hälfte im Berg versinken zu lassen
   let gy=Math.max(heightAt(cx,cz),0),sx=0,sz=0,sxx=0,szz=0,nn=1;for(const rf of[0.22,0.45])for(let k=0;k<12;k++){const a=k*Math.PI/6,x=Math.cos(a)*W*rf,z=Math.sin(a)*W*rf,h=Math.max(heightAt(cx+x,cz+z),0);gy+=h;nn++;sx+=h*x;sz+=h*z;sxx+=x*x;szz+=z*z;}
@@ -20569,7 +20610,7 @@ function dioAttach(c,i,tier,e){if(c.dio){c.g.remove(c.dio);if(c.dio.userData.eig
 function dioRiverShift(cx,cz,W){const R=W*0.42,o={x:0,z:0};try{let best=1e9,bx=0,bz=0;for(const L of RIVLINES){if(cx<L.x0-R-1||cx>L.x1+R+1||cz<L.z0-R-1||cz>L.z1+R+1)continue;const V=L.p;for(let k=1;k<V.length;k++){const ax=V[k-1].x,az=V[k-1].z,ex=V[k].x-ax,ez=V[k].z-az,l2=ex*ex+ez*ez||1e-9;let t=((cx-ax)*ex+(cz-az)*ez)/l2;t=t<0?0:t>1?1:t;const px=ax+ex*t,pz=az+ez*t,d=Math.hypot(cx-px,cz-pz)-((L.w&&L.w[k])||.03)*0.6;if(d<best){best=d;bx=px;bz=pz;}}}
   if(best<R){const dx=cx-bx,dz=cz-bz,dl=Math.hypot(dx,dz);let ux=dx/(dl||1),uz=dz/(dl||1);if(dl<1e-3){ux=0;uz=1;}const sh=Math.min(R*1.06-best,W*0.22);o.x=ux*sh;o.z=uz*sh;}}catch(e){}return o;}
 function syncCityKit(c,i,tier,own){const e=ep(),K=KIT[e];if(!K){loadKit(e);return false;}
-  const P=S?S.prov[i]:null,ks=e+'|'+tier+'|'+own+'|'+(DIO.st.st_a||0)+(DIO.st.st_b||0)+'|'+(P&&P.b?P.b.walls||0:0)+'|'+(S&&S.wonders?Object.keys(S.wonders).filter(w=>S.wonders[w].pi===i).join(','):'')+'|'+pcLmkFor(i).join(',')+'|'+(MDL_ST.w_all||0)+(MDL_ST.lmk_a||0)+(MDL_ST.lmk_b||0);
+  const P=S?S.prov[i]:null,ks=e+'|'+tier+'|'+own+'|'+(DIO.st.st_a||0)+(DIO.st.st_b||0)+'|'+(P&&P.b?P.b.walls||0:0)+'|'+(S&&typeof rolleGeschaetzt==='function'&&P&&P.owner!=='frei'?(rolleGeschaetzt(i)||'-')+(rolleGeschaetzt(i)?rolleStufe(i,rolleGeschaetzt(i)):0)+(P.rb?1:0):'')+'|'+(S&&S.wonders?Object.keys(S.wonders).filter(w=>S.wonders[w].pi===i).join(','):'')+'|'+pcLmkFor(i).join(',')+'|'+(MDL_ST.w_all||0)+(MDL_ST.lmk_a||0)+(MDL_ST.lmk_b||0);
   if(c.ksig!==ks){c.ksig=ks;c.ke=e;c.i=i;c.kit=cityLayout(i,K,e,tier);kitSig='';cityGround(c,i,CITY_R[tier]*0.8,cityStyle(i,e));try{dioAttach(c,i,tier,e);}catch(er){console.warn('Diorama',er);}}
   return true;}
 const ROOFMAT={s:new THREE.MeshLambertMaterial({color:'#b8562f'}),n:new THREE.MeshLambertMaterial({color:'#6b5038'}),sl:new THREE.MeshLambertMaterial({color:'#5b5650'}),w:new THREE.MeshLambertMaterial({color:'#7a6a52'})};
@@ -21478,6 +21519,16 @@ const DORF=(()=>{const g=new THREE.Group(),CAPN=70,IMS={},POS=new Map(),M=new TH
       n[art]=n[art]||0;for(let j=0;j<m&&n[art]<CAPN;j++){const o=L[j],s=(art==='nord'?.17:.21)*WELT_K*o.s;M.compose(V.set(o.x,o.h+.002,o.z),Q.setFromAxisAngle(Y,o.a),SC.set(s,s,s));im.setMatrixAt(n[art],M);if(v>0)C.setRGB(.3,.26,.23);else C.setRGB(1,1,1);im.setColorAt(n[art]++,C);}}
     for(const a in IMS){const im=IMS[a];im.count=n[a]||0;im.visible=im.count>0;im.instanceMatrix.needsUpdate=true;im.instanceColor.needsUpdate=true;}}
   return{frame,orte,g};})();
+// Was hört man hier? Anteile von Meer, Wald, Wiese, Wüste, Wind, Regen und Stadt rund um den Blickpunkt
+const KLANGORT=(()=>{let n=0;const Z={};function mess(){if(typeof S==='undefined'||!S||BATTLE||ESCH){AUDIO.klang(null);return;}const d=CAM.d,R=d*.42,nah=clamp((13-d)/9,.22,1);let see=0,wa=0,be=0,wu=0;const T=THEATERS[CAM.th||0]||THEATERS[0];
+    for(let k=0;k<9;k++){const a=k*.785,q=k===8?0:R,x=CAM.tx+Math.cos(a)*q,z=CAM.tz+Math.sin(a)*q;if(!isLandTex(x,z)){see++;continue;}wa+=sampleGrid(FG,x,z);be+=sampleGrid(MG,x,z);const W=worldAt(x,z);if(W)wu+=aridAt(W.T.lon(x),W.T.lat(z));}
+    const la=9-see,w=season()===3;let rg=0,sn=0;for(const q of TU.uWet.value)if(q.w){const e=Math.hypot(q.x-CAM.tx,q.y-CAM.tz),v=clamp(1.3-e/Math.max(1.8,d*.55),0,1);if(q.w===1)rg=Math.max(rg,v);else if(q.w===2)sn=Math.max(sn,v);}
+    let st=0,fl=0;if(d<7)for(let i=0;i<CAP.length;i++){const c=CAP[i];if(!c||!isKnown(i))continue;const e=Math.hypot(c.x-CAM.tx,c.z-CAM.tz);if(e<1.6)st=Math.max(st,(1-e/1.6)*(.35+.16*(CITY[i].tier||1))*clamp((7-d)/4,0,1));}
+    if(d<6)for(const q of RIVER_PTS){const e=Math.abs(q[0]-CAM.tx)+Math.abs(q[1]-CAM.tz);if(e<.9)fl=Math.max(fl,1-e/.9);}
+    Z.kueste=see&&la?nah*Math.min(1,see/4):see?nah*.7:0;Z.wald=la?nah*clamp(wa/la*1.6,0,1)*(1-rg*.6)*(w?.35:1):0;Z.wueste=la?nah*clamp(wu/la*1.2-.3,0,1):0;Z.wiese=la?nah*clamp(1-wa/la*1.4-be/la-(Z.wueste||0),0,1)*(la/9)*(1-rg*.7)*(w?0:1):0;
+    Z.regen=rg*(.5+.5*nah);Z.wind=clamp(.18+be/Math.max(1,la)*.7+sn*.6+(d>16?.35:0)+rg*.2,0,1);Z.fluss=fl*nah*.7;Z.stadt=st;Z.winter=w;Z.ep=ep();Z.marsch=[...TOK.values()].some(t=>t.walk&&Math.hypot(t.g.position.x-CAM.tx,t.g.position.z-CAM.tz)<d*.5)?nah:0;AUDIO.klang(Z);}
+  AUDIO.blitz(()=>{if(REDUCED||BATTLE||ESCH)return;const a=TU.uAmbC.value,s0=[a.r,a.g,a.b];const an=k=>{a.setRGB(s0[0]*k,s0[1]*k,s0[2]*(k*1.06));needRender=Math.max(needRender,2);};an(1.7);setTimeout(()=>an(1),70);setTimeout(()=>an(1.45),150);setTimeout(()=>an(1),260);});
+  return{t(now){if(now-n<350)return;n=now;try{mess();}catch(e){if(!window.__klErr){window.__klErr=1;console.warn('Klang',e);}}},Z};})();
 // Leben auf der Karte (nur Nahsicht): Herden, Karren und Karawanen, Fischerboote, Wild, Wasserräder, Flüchtlinge, Lagerfeuer, Feldarbeit
 const LIFE=(()=>{const g=new THREE.Group();g.renderOrder=3;const T3=THREE,V=(x,y,z)=>new T3.Vector3(x,y,z);
   const pp=(geo,x,y,z,sx,sy,sz,col,ry=0,rz=0,rx=0)=>({geo,m:new T3.Matrix4().compose(V(x,y,z),new T3.Quaternion().setFromEuler(new T3.Euler(rx,ry,rz)),V(sx,sy,sz)),col:new T3.Color(col)});
@@ -21571,6 +21622,7 @@ let last=performance.now();
 function frame(t){
   requestAnimationFrame(frame);
   const dt=Math.min(0.05,(t-last)/1000);last=t;
+  KLANGORT.t(t);
   if(ESCH&&ESCH.api){try{ESCH.api.schleife(t);}catch(e){if(!ESCH.err++)console.error('Echtzeitschlacht',e);}return;}   // neue Echtzeitschlacht (ESCH) rendert selbst
   if(BATTLE){battleFrame(dt);return;}
   if(needRender>0&&dt<0.2)prWatch(dt);
@@ -22841,6 +22893,7 @@ function renderCityPanel(){if(!CITYV)return;const pi=CITYV.pi,P=S.prov[pi],d=PRO
   let h=`<div class="cvhead"><div><span class="eyebrow">${tierN} · ${esc(d.name)}</span><h2>${esc(d.city)}</h2><p>${esc(FACTIONS[P.owner].name)} · ${Math.round(d.tax*420*P.pop).toLocaleString('de-DE')} Einwohner · ${tierName(t)}</p></div><button class="iconbtn" data-cv="close" aria-label="Zurück zur Karte">✕</button></div>
   <div class="stats"><div><span>Steuern</span><b>+${fq1(provIncome(pi))}</b></div><div><span>Ordnung</span><b class="${ord<0?'ord-neg':'ord-pos'}">${fmtNum(ord)}</b></div><div><span>Garnison</span><b>${P.gar}/${garMax(pi)}</b></div></div>`;
   if(P.build)h+=`<div class="cvbuild">🔨 Im Bau: <b>${esc(bName(P.build.k))}</b> · noch ${P.build.t} ${P.build.t===1?'Runde':'Runden'}${own?` <button class="btn" data-cv="cancel" style="margin-left:8px;min-height:32px;padding:0 10px">Abbrechen</button>`:''}</div>`;
+  if(own&&ratGross())h+=`<div id="cvRolle">${rolleKarte(pi)}</div>`;
   h+=`<h3>Gebäude · ${slotsUsed(pi)}/${slotsOf(pi)}</h3><div class="cvgrid">${bl.map(k=>card(k,true)).join('')}${own&&free>0?Array.from({length:free},()=>`<button class="cvcard empty" data-cv="new"${P.build?' disabled':''}>＋<small>Freier Bauplatz</small></button>`).join(''):''}</div>`;
   h+=`<h3>Betriebe · ${betrUsed(pi)}/${betrSlots(pi)}</h3><div class="cvgrid">${el2.map(k=>card(k,false)).join('')||'<p class="note">Noch keine Betriebe.</p>'}</div>`;
   if(own)h+=`<div class="row" style="margin-top:10px"><button class="btn" data-cv="new"${P.build?' disabled':''}>Bauen</button><button class="btn" data-cv="rec"${P.rec>0?'':' disabled'}>Ausheben (${P.rec})</button>${ratGross()?'':'<button class="btn primary" data-cv="close">Zur Karte</button>'}</div>`;
@@ -24428,7 +24481,8 @@ function inForest(x,z){return BATTLE.forests.some(f=>Math.hypot(x-f.x,z-f.z)<f.r
    Nur Antike, ohne Mauern mit Garnison, nicht im Mehrspieler und nur mit Schalter (Einstellungen > Grafik oder ?eschlacht=1); sonst die alte Schlacht (startBattle).
    Kampagnen-Einheit -> Beschreibung für schlachtEinheit; am Ende Männer = Männer × (Überlebende + Geflohene) / Start-Figuren. */
 let ESCH=null;
-const ESCFG={an:false};try{Object.assign(ESCFG,JSON.parse(localStorage.getItem('imperium.esch')||'{}'));}catch(e){}
+const ESCFG={an:true};   // seit v251 Standard; abschaltbar unter Einstellungen > Grafik
+try{Object.assign(ESCFG,JSON.parse(localStorage.getItem('imperium.esch')||'{}'));}catch(e){}
 const BDIFF_N=['Leicht','Normal','Schwer','Sehr schwer'];
 let startBDiff=1;try{const d=localStorage.getItem('imperium.bdiff');if(d!=null)startBDiff=Math.max(0,Math.min(3,+d||0));}catch(e){}
 const bdiffNow=()=>S&&S.bdiff!=null?Math.max(0,Math.min(3,S.bdiff|0)):1;   // alte Spielstände ohne bdiff: Normal
@@ -25431,7 +25485,8 @@ function todoItems(){if(!S||S.over)return[];const me=S.player,out=[];try{const x
      if(miss.length){const N=miss[0],ps=own.filter(pi=>lvlOf(pi)>=N.lvl);out.push({k:'need',ico:'📦',img:'export',warn:true,t:ps.length===1?`${esc(PROV_DEF[ps[0]].city||PROV_DEF[ps[0]].name)} braucht ${N.n}`:`Siedlungen brauchen ${N.n}`,go:()=>openEconomy()});}}}
   {const I=income(me);let L=[];try{L=moneyLeaks(me);}catch(e){}const tot=L.reduce((s,x)=>s+x.amt,0);if(tot>=Math.max(15,Math.abs(I.tax)*0.12))out.push({k:'leak',ico:'💰',warn:true,n:tot,t:'Gold geht verloren',go:()=>openEconomy('fin')});}
   {const F=S.fac[me],own=provsOf(me),fr=own.filter(pi=>{const P=S.prov[pi];if(bBusy(pi)||P.build||(govOf(me,PROV_DEF[pi].reg)||{}).auto)return false;return slotsOf(pi)-slotsUsed(pi)>0||betrSlots(pi)-betrUsed(pi)>0;});
-   if(fr.length&&F.gold>=150*EPOCH_COST[ep()])out.push({k:'slots',ico:'🏗',img:'bau',n:fr.length,t:fr.length===1?'Freier Bauplatz':'Provinzen mit freiem Bauplatz',go:i=>selProv(fr[i%fr.length])});}
+   if(typeof rolleSchritt==='function'&&ratGross()){const q=own.filter(pi=>!S.prov[pi].rb&&!S.prov[pi].build&&!(govOf(me,PROV_DEF[pi].reg)||{}).auto),o=q.filter(pi=>!rolleVon(pi)),b=q.filter(pi=>rolleVon(pi)&&rolleSchritt(pi,rolleVon(pi)).ok);if(o.length)out.push({k:'slots',ico:'🏗',img:'bau',n:o.length,t:o.length===1?`${PROV_DEF[o[0]].city} braucht eine Aufgabe`:'Städte ohne Aufgabe',go:i=>selProv(o[i%o.length])});else if(b.length)out.push({k:'slots',ico:'🏗',img:'bau',n:b.length,t:b.length===1?`${PROV_DEF[b[0]].city} kann ausgebaut werden`:'Städte können wachsen',go:i=>selProv(b[i%b.length])});}
+   else if(fr.length&&F.gold>=150*EPOCH_COST[ep()])out.push({k:'slots',ico:'🏗',img:'bau',n:fr.length,t:fr.length===1?'Freier Bauplatz':'Provinzen mit freiem Bauplatz',go:i=>selProv(fr[i%fr.length])});}
   {const ch=provsOf(me).filter(pi=>!pKind(pi)&&lvlOf(pi)>=3&&!S.prov[pi].kchg&&!(govOf(me,PROV_DEF[pi].reg)||{}).auto);if(ch.length)out.push({k:'kind',ico:'🏰',n:ch.length,t:ch.length===1?'Burg oder Stadt wählen':'Siedlungen: Burg oder Stadt wählen',go:i=>selProv(ch[i%ch.length])});}
   if(!S.fac[me].res)out.push({k:'res',ico:'📖',img:'forschung',t:'Forschung wählen',go:()=>$('#resBtn').click()});
   const ag=agentsOf(me).filter(x=>!x.act&&(x.idleT==null||S.turn-x.idleT>=3));if(ag.length)out.push({k:'ag',ico:'🕵',img:'agent',n:ag.length,t:ag.length===1?'Agent ohne Auftrag':'Agenten ohne Auftrag',go:()=>openHof('ag')});
@@ -25480,7 +25535,7 @@ addEventListener('resize',()=>{try{jwCardPlace();}catch(e){}});
 document.addEventListener('pointerdown',e=>{try{if(!JW_CARD)return;if(e.target.closest&&e.target.closest('#jwCard,#todo'))return;jwCardClose();}catch(x){}},true);
 function renderTodo(){const el=$('#todo');if(!el)return;try{if(typeof ratFuellen==='function'&&ratFuellen()){el.hidden=true;return;}}catch(e){console.warn('Rat',e);}if(!S||$('#top').hidden||BATTLE||!$('#hint').hidden||CITYV){el.hidden=true;jwCardClose();return;}
   if(TODO_I.turn!==S.turn+':'+S.player){TODO_I={turn:S.turn+':'+S.player};TODO_ALL=false;}
-  if(typeof ratGross==='function'&&ratGross()){const n=todoItems().length;el.hidden=!n||$('#modal').classList.contains('blatt')&&!$('#modal').hidden;el.classList.remove('cmp');
+  if(typeof ratGross==='function'&&ratGross()){const n=ratListe().length;el.hidden=!n||$('#modal').classList.contains('blatt')&&!$('#modal').hidden;el.classList.remove('cmp');
     if(!el.hidden){el.innerHTML=`<button class="tchip" id="tdRat"><img class="uico ti" src="img/ui_hof.webp" alt=""><span class="tl">Rat</span><b>${n}</b></button>`;$('#tdRat').onclick=()=>{if(busy)return;AUDIO.sfx('click');$('#sheet').classList.remove('collapsed');UI.mode='idle';UI.sel=null;UI.army=null;UI.preview=null;refresh();};}return;}
   const L=todoItems();if(JW_CARD&&!L.some(x=>x.rat===JW_CARD.p))jwCardClose();if(!L.length){el.hidden=true;return;}el.hidden=false;
   const cmp=todoCompact();el.classList.toggle('cmp',cmp);
@@ -25639,7 +25694,7 @@ function hofOpt(){if(!S.hofOpt)S.hofOpt={rat:'norm',abfall:true,rep:5};return S.
 const fq1=v=>(Math.round(v*10)/10).toLocaleString('de-DE');
 // ---------- Paralleles Bauen: Bauhütte (Hauptstadt), Dombauhütten (Großstädte) ----------
 function parOk(pi){const P=S.prov[pi],f=P&&P.owner;if(!f||f==='frei'||f==='horde'||!S.fac[f])return false;if(hasTech(f,'dombau')&&lvlOf(pi)>=4)return true;return hasTech(f,'bauhuette')&&capitalOf(f)===pi;}
-function bBusy(pi){const P=S.prov[pi];return!!P.build&&(!!P.build2||!parOk(pi));}
+function bBusy(pi){const P=S.prov[pi];return!!P.rb&&P.rb.f===P.owner||!!P.build&&(!!P.build2||!parOk(pi));}
 function bRun(P,k){return P.build&&P.build.k===k?P.build:P.build2&&P.build2.k===k?P.build2:null;}
 function buildSlotsTxt(pi){return parOk(pi)?(S.prov[pi].build2?'zwei Bauprojekte laufen':'zwei Bauprojekte gleichzeitig möglich'):'ein Bauprojekt gleichzeitig';}
 // ---------- Rüstung: Salpeter, Pulver, Geschütze ----------
@@ -25776,6 +25831,9 @@ function govRound(f){const F=S.fac[f],GS=govsOf(f),me=f===S.player&&!S.mp,human=
       if((P.gr||0)>=100&&D.b!==false&&canLvlUp(f,pi).ok&&afford(lvlUpCost(f,pi).total)){const c=lvlUpCost(f,pi).total;if(startLvlUp(f,pi)){spend(c);done=true;G.rep.lv++;G.xp+=5;okMark(G),G.rep.b.push(`Aufstieg ${PROV_DEF[pi].city||PROV_DEF[pi].name}`);break;}}
       const ok=Object.keys(BNAMES).find(k=>bOld(P,k));if(ok&&afford(modernCost(f,pi,ok))){const c=modernCost(f,pi,ok);startModernize(f,pi,ok);spend(c);done=true;okMark(G),G.rep.b.push(`Umbau ${bName(ok)}`);break;}}
     if(done)continue;
+    // Statthalter des Spielers arbeiten mit Stadtrollen: erst laufende Rollen ausbauen, dann Städten ohne Aufgabe eine geben
+    if(me)try{const vor={eco:['handel','werk'],mil:['festung','heer'],ord:['kultur'],grow:['korn','handel']}[G.dir]||[];let b=null,bv=-1;for(const pi of own){if(bBusy(pi)||S.prov[pi].build||S.prov[pi].up)continue;const ro=rolleVon(pi),E=rolleEignung(pi);for(const q in ROLLEN){if(ro&&q!==ro)continue;const c=rolleSchritt(pi,q);if(!c.ok||c.weg.length&&!ro||!afford(c.gold))continue;const v=E[q][0]+(vor.includes(q)?16:0)+(ro?20:0)-c.st*3;if(v>bv){bv=v;b=[pi,q,c];}}}
+      if(b){const[pi,q,c]=b;if(rolleStart(f,pi,q)){spend(c.gold);G.xp+=5;okMark(G);G.rep.b.push(`${rolleName(q)} ${RST_N[c.st]} (${PROV_DEF[pi].name})`);continue;}}}catch(e){console.warn('Rolle Statthalter',e);}
     for(let nb=0;nb<(ep()>=3?2:1);nb++){
     let best=null,bs=-1;const fr=frontierOf(f);
     for(const pi of own){const P=S.prov[pi];if(bBusy(pi)||P.up||(P.q&&P.q.length))continue;
@@ -26653,6 +26711,15 @@ html body .stances button,html body .gencard,html body .fban,html body .offc,htm
 @media (min-width:900px) and (min-height:600px){body.l2 #cityPanel{background:#1d1e1c;border:1px solid #45463e;border-radius:4px}body.l2.cityopen #rail,body.l2.cityopen #endMed,body.cityopen #sheet,body.cityopen #slotBar{visibility:hidden}}
 html body .rcard .btn.primary,html body[data-theme] .rcard .btn.primary{background:#35322a;border-color:#a98a5a;color:var(--bronze-hi)}html body .rcard .btn.primary:active{background:#b5935c;color:#1b160e}
 body.l2 #shBody .rcard .bline{display:none}
+/* Stadtrollen */
+.rolle{display:block;width:100%;box-sizing:border-box;margin:0 0 10px;padding:12px;background:#242521;border:1px solid #3b3c35;border-radius:3px;text-align:left;color:var(--parchment)}
+.rolle.leer{border:1px dashed var(--bronze-hi);cursor:pointer}.rolle>b,.rolle .roh b{display:block;font:400 18px/1.2 var(--f-display)}.rolle small{display:block;color:var(--muted);font-size:13.5px;line-height:1.35;margin-top:3px}
+.rolle,.rolle *,.rok,.rok *{letter-spacing:normal;white-space:normal;text-transform:none}
+.rolle .roh{display:flex;align-items:center;gap:12px}.rolle .roh>div{flex:1}.rop{width:52px;height:52px;object-fit:cover;border-radius:3px;flex:none}.rolle .rowe{background:none;border:0;color:var(--bronze-hi);min-height:44px;padding:0 2px;font-size:14px;cursor:pointer}
+.rost{display:flex;gap:4px;margin-top:6px}.rost i{width:26px;height:5px;background:#3f4039}.rost i.an{background:var(--bronze-hi)}
+.row1{margin:10px 0 2px;display:flex;flex-direction:column;gap:3px;font-size:14px;line-height:1.35;color:#c9c4b5}.row1 b{font-weight:600;color:var(--parchment)}.rolle .btn{width:100%;min-height:46px;margin-top:10px}.rolle .badc{color:#d98a72}
+.rolle .rob{height:5px;background:#3f4039;margin-bottom:10px}.rolle .rob i{display:block;height:100%;background:var(--bronze-hi)}
+.rogrid{display:grid;gap:8px}.rok{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;text-align:left;padding:10px 12px;background:#242521;border:1px solid #3b3c35;border-radius:3px;color:var(--parchment);cursor:pointer}.rok .rop{width:64px;height:64px}.rok b{display:block;font:400 18px/1.2 var(--f-display)}.rok small{display:block;color:var(--muted);font-size:13.5px}.rok em{display:inline-block;font-style:normal;font-size:12.5px;margin-top:4px;color:#b9b4a5}.rok em.best{color:var(--bronze-hi)}.rok .rop2{text-align:right;font-size:14px;min-width:120px}.rok.cur{border-color:var(--bronze-hi)}.rok:disabled{opacity:.5}
 /* Rat: die drei wichtigsten Entscheidungen */
 #ratK{display:flex;flex-direction:column;gap:8px;margin:2px 0 12px}
 #ratK .rk{display:grid;grid-template-columns:44px 1fr;gap:4px 12px;align-items:center;padding:10px 12px;background:#242521;border:1px solid #3b3c35;border-left:3px solid #6f6a5a;border-radius:3px;text-align:left;color:var(--parchment);width:100%}
@@ -26668,6 +26735,63 @@ body.l2 #shBody .rcard .bline{display:none}
 #ratK .rkr{margin:0;color:var(--muted);font-size:14.5px;line-height:1.4}
 </style>
 <script>
+/* ===================== Stadtrollen (22.12., Freigabe Moritz): eine Entscheidung je Stufe statt vieler Einzelbauten =====================
+   Die Rolle liegt über den vorhandenen Gebäuden: Eine Stufe baut ihr Gebäudebündel. Alte Spielstände, KI und Wirkungen bleiben dadurch gültig.
+   In jeder Epoche trägt die Rolle einen eigenen Namen und ein teils neues Bündel; beim Epochenwechsel bleibt sie, nur der Ausbau wird erneuert. */
+const ROLLEN={
+  korn:{n:['Kornkammer','Fronhofverband','Kornmark','Gutsland','Kornland'],ziel:'Ernährt das Reich und lässt Städte wachsen',b:[['farm','kornspeicher','wirtshaus'],['farm','kornspeicher','wirtshaus'],['farm','kornspeicher','hospital'],['farm','kornspeicher','hospital'],['farm','kornspeicher','hospital']]},
+  handel:{n:['Handelsplatz','Marktstadt','Zunftstadt','Handelsstadt','Börsenstadt'],ziel:'Bringt Gold',b:[['market','strasse','lagerhaus'],['market','strasse','lagerhaus'],['market','zunfthaus','lagerhaus'],['market','bank','zunfthaus'],['market','bank','zunfthaus']],sw:'handel'},
+  hafen:{n:['Hafenstadt','Strandmarkt','Seehafen','Werftstadt','Kriegshafen'],ziel:'Handel über See und starke Flotten',b:[['port','market','kontor'],['port','market','kontor'],['port','market','kontor'],['port','kontor','market'],['port','kontor','market']],sw:'hafen'},
+  heer:{n:['Heerlager','Heerlager','Waffenhof','Garnisonsstadt','Kasernenstadt'],ziel:'Mehr und bessere Truppen',b:[['barracks','farm','strasse'],['barracks','farm','strasse'],['barracks','lagerhaus','strasse'],['barracks','lagerhaus','strasse'],['barracks','lagerhaus','strasse']],burg:1,sw:'mark'},
+  festung:{n:['Kastell','Wallburg','Burg','Sternfestung','Festungsring'],ziel:'Hält die Grenze',b:[['walls','barracks','kornspeicher'],['walls','barracks','kornspeicher'],['walls','barracks','kornspeicher'],['walls','barracks','lagerhaus'],['walls','barracks','lagerhaus']],burg:1,sw:'mark'},
+  werk:{n:['Handwerkersiedlung','Handwerkerstadt','Gewerbestadt','Manufakturstadt','Industriestadt'],ziel:'Stellt Waren aus den Schätzen des Landes her',b:null},   // Bündel je Ort: die drei passendsten Betriebe
+  kultur:{n:['Tempelstadt','Klosterstadt','Domstadt','Universitätsstadt','Musenstadt'],ziel:'Ordnung und Forschung',b:[['temple','library','theater'],['temple','kloster','library'],['temple','library','kloster'],['library','temple','druckerei'],['library','theater','druckerei']],sw:'gelehrt'}
+};
+const RST=[null,[1,1,0],[2,2,1],[3,2,2]],RST_N=['','I','II','III'];
+const rolleName=(r,e)=>ROLLEN[r].n[clamp(e==null?ep():e,0,4)];
+// Geht dieses Gebäude hier grundsätzlich? (ohne Gold und Bauplatz, die Rolle regelt beides)
+function rolleGeht(f,pi,k,lvl){const P=S.prov[pi],B=BUILDINGS[k],h=P.b[k]||0;if(!B)return'gibt es nicht';if(B.ep!=null&&B.ep>ep())return`ab ${EPOCHS[B.ep].name}`;if(B.pk&&!addonOn(B.pk))return'Kapitel aus';
+  if(h===0){if(k==='strasse'&&roadKey(pi)==='karawanserei')return'Karawanserei';if(B.need&&!B.need(feat(pi)))return B.why||'hier nicht möglich';if(B.cul&&!B.cul.includes(facCul(f)))return'andere Kultur';if(B.rel&&!B.rel.includes(facRel(f)))return'anderer Glaube';if(B.need2&&B.kind==='b'&&!B.need2(pi))return'hier nicht möglich';if(BLVL[k]&&lvlOf(pi)<BLVL[k]-1)return`braucht ${LVLN[BLVL[k]-1]}`;}
+  if(lvl>=3&&B.req3&&!hasTech(f,B.req3))return`braucht ${TECH_BY[B.req3].name}`;if(k==='library'&&lvl>=3&&P.pop<1.6)return'braucht 1,6 Bevölkerung';return'';}
+// Bündel einer Rolle: fest je Epoche; Handwerk wählt die drei Betriebe, die Reich und Boden am besten brauchen, und behält sie je Epoche
+const WERK_C=new Map();
+function rolleKeys(pi,r){const D=ROLLEN[r];if(D.b)return D.b[clamp(ep(),0,4)];const P=S.prov[pi],f=P.owner,e=ep();if(P.ro&&P.ro.r==='werk'&&P.ro.f===f&&P.ro.w&&P.ro.we===e)return P.ro.w;const ck=pi+'|'+f+'|'+e+'|'+S.turn+'|'+EKEYS.map(k=>P.b[k]||0).join('');if(WERK_C.has(ck))return WERK_C.get(ck);
+  const fr=frontierOf(f),L=EKEYS.filter(k=>!rolleGeht(f,pi,k,1)||(P.b[k]||0)>0).map(k=>{let v=0;try{v=buildScore(f,pi,k,fr);}catch(x){}return[k,v+(P.b[k]||0)*3];}).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);if(WERK_C.size>400)WERK_C.clear();WERK_C.set(ck,L.length?L:['mill']);return WERK_C.get(ck);}
+function rolleBuendel(f,pi,r,st){const K=rolleKeys(pi,r),W=RST[st];return K.map((k,i)=>[k,W[i],rolleGeht(f,pi,k,W[i])]).filter(x=>x[1]>0);}
+// Erreichte Stufe: alle Gebäude des Bündels da und auf dem Stand der Zeit; was hier unmöglich ist, zählt nicht (das erste Gebäude ist Pflicht)
+function rolleStufe(pi,r){const P=S.prov[pi],f=P.owner;let st=0;for(let q=1;q<=3;q++){const L=rolleBuendel(f,pi,r,q);if(!L.length||L[0][2]&&(P.b[L[0][0]]||0)<L[0][1])break;if(L.every(([k,w,no],i)=>(P.b[k]||0)>=w||i>0&&no))st=q;else break;}return st;}
+function rolleVon(pi){const P=S&&S.prov[pi];if(!P||P.owner==='frei')return null;if(P.ro&&P.ro.f===P.owner&&ROLLEN[P.ro.r])return P.ro.r;return null;}
+function rolleGeschaetzt(pi){const a=rolleVon(pi);if(a)return a;let b=null,bv=0;for(const r in ROLLEN){const v=rolleStufe(pi,r);if(v>bv){bv=v;b=r;}}return b;}
+// Nächster Schritt: was wird gebaut, was kostet es, was weicht
+function rolleSchritt(pi,r){const P=S.prov[pi],f=P.owner,st=rolleStufe(pi,r)+1;if(st>3)return{fertig:true,st:3};const B=rolleBuendel(f,pi,r,st),L=[],mod=[],why=[];
+  if(B[0][2]&&(P.b[B[0][0]]||0)<B[0][1])return{st,why:`${bName(B[0][0])}: ${B[0][2]}`};
+  let gold=0,t=0;for(const[k,w,no]of B){const h=P.b[k]||0;if(h<w&&!no){let l=h;for(;l<w;l++){gold+=buildCost(f,k,l)*0.85;t=Math.max(t,BUILDINGS[k].turns[l]);}L.push([k,h,w]);}if(h>0&&bOld(P,k)){gold+=modernCost(f,pi,k);mod.push(k);}}
+  if(!L.length&&!mod.length)return{st,why:B.map(x=>x[2]).filter(Boolean)[0]||'hier nicht möglich'};
+  const wk=ROLLEN[r].b===null,neu=L.filter(x=>x[1]===0&&!BUILDINGS[x[0]].free).length,frei=wk?betrSlots(pi)-betrUsed(pi):slotsOf(pi)-slotsUsed(pi),weg=[];if(neu>frei){const ks=new Set(rolleKeys(pi,r)),ab=(wk?EKEYS:BKEYS).filter(k=>P.b[k]>0&&!BUILDINGS[k].free&&!ks.has(k)&&(BUILDINGS[k].kind==='b')===wk).sort((a,b)=>P.b[a]-P.b[b]||BUILDINGS[a].cost[0]-BUILDINGS[b].cost[0]);while(neu>frei+weg.length&&ab.length)weg.push(ab.shift());if(neu>frei+weg.length)return{st,why:'Kein Bauplatz frei'};}
+  gold=Math.round(gold*(govRet(f,PROV_DEF[pi].reg,'baumeister')?0.9:1)*lnBuildMul(f,pi));return{st,L,mod,weg,gold,t:t+(L.length>1?1:0)||1,ok:S.fac[f].gold>=gold&&!bBusy(pi)&&!P.build,why:P.rb?'wird gerade ausgebaut':P.build?`erst ${bName(P.build.k)} fertig bauen`:S.fac[f].gold<gold?'zu wenig Gold':''};}
+function rolleMerk(pi,r,f){return ROLLEN[r].b?{r,f}:{r,f,w:rolleKeys(pi,r).slice(),we:ep()};}
+function rolleStart(f,pi,r){const P=S.prov[pi];if(P.owner!==f)return false;const c=rolleSchritt(pi,r);if(!c.ok)return false;S.fac[f].gold-=c.gold;for(const[k,a,b]of c.L)for(let l=a;l<b;l++)takeGoods(f,buildGoods(k,l));P.ro=rolleMerk(pi,r,f);P.rb={f,r,st:c.st,t:c.t,t0:c.t,L:c.L,mod:c.mod,weg:c.weg,gold:c.gold,turn:S.turn};if(f===S.player)addLog(`${PROV_DEF[pi].city}: Ausbau zur Stufe ${RST_N[c.st]} (${rolleName(r)}) beginnt, ${c.t} ${c.t===1?'Runde':'Runden'}.`,true,'info');return true;}
+function rolleAbbruch(f,pi){const P=S.prov[pi],R=P.rb;if(!R||R.f!==f)return;const voll=R.turn===S.turn;S.fac[f].gold+=Math.round(R.gold*(voll?1:.5));if(voll&&rolleStufe(pi,R.r)===0)P.ro=null;P.rb=null;}
+function rolleRunde(i,f){const P=S.prov[i],R=P.rb;if(!R||R.f!==P.owner){P.rb=null;return;}if(--R.t>0)return;P.rb=null;P.bep=P.bep||{};for(const k of R.weg)P.b[k]=0;for(const[k,,w]of R.L){P.b[k]=Math.max(P.b[k]||0,w);P.bep[k]=ep();}for(const k of R.mod)P.bep[k]=ep();
+  const D=ROLLEN[R.r];if(lvlOf(i)>=3&&!isCapProv(i)&&!P.kchg)P.kind=D.burg&&lvlOf(i)<5?'burg':'stadt';if(R.st>=3&&D.sw&&SWAY[D.sw]&&SWAY[D.sw].k===pKind(i)&&(!SWAY[D.sw].need||SWAY[D.sw].need(i)))P.sw=D.sw;
+  if(f===S.player){S.doneB=S.doneB||{};(S.doneB[f]=S.doneB[f]||[]).push(i);addLog(`${PROV_DEF[i].city} ist jetzt ${rolleName(R.r)} ${RST_N[R.st]}.`,true,'good');}}
+// Wie gut passt die Rolle hierher? Gründe in Worten
+function rolleEignung(pi){const F=feat(pi),P=S.prov[pi],f=P.owner,o={};const front=isBorderProv(pi),krieg=[...ADJ[pi]].some(n=>isAct(n)&&S.prov[n].owner!=='frei'&&S.prov[n].owner!==f&&atWar(f,S.prov[n].owner)),ord=provOrder(pi);
+  o.korn=[(F.fert||3)*8-8,F.fert>=4?'Fruchtbares Land':''];o.handel=[10+PROV_DEF[pi].tax*.6+(F.river?5:0),F.river?'Liegt am Fluss':PROV_DEF[pi].tax>=18?'Reiche Gegend':''];o.hafen=[F.coast?18+PROV_DEF[pi].tax*.4:-99,F.coast?'Liegt am Meer':''];
+  o.heer=[8+(P.b.barracks||0)*5+(krieg?8:0),krieg?'Nah am Feind':P.b.barracks?'Kaserne vorhanden':''];o.festung=[(front?14:0)+(krieg?14:0)+(P.b.walls||0)*4,krieg?'Der Feind steht an der Grenze':front?'Grenzland':''];const sch=(F.dep||[]).length*5+(F.forest>0?3:0)+(F.stone>0?3:0)+(F.pasture||0)*2;o.werk=[4+sch,(F.dep||[]).length?`Lager: ${F.dep.map(d=>GOODS[d]?GOODS[d].n:d[0].toUpperCase()+d.slice(1)).join(', ')}`:F.forest>1?'Viel Holz':''];o.kultur=[10+(ord<2?14:0)+(isCapProv(pi)?8:0)+(P.b.temple||0)*3,ord<2?'Hier fehlt Ordnung':isCapProv(pi)?'Zierde der Hauptstadt':''];return o;}
+const RW_KURZ=(k,l)=>{const t=(BUILDINGS[k].fx[l-1]||'').split(/, (?![0-9])/);return t.slice(0,k==='barracks'?1:2).join(', ');};
+function rolleWirkung(c){return c.L.map(([k,,w])=>`<span><b>${esc(bName(k))}</b> ${esc(RW_KURZ(k,w))}</span>`).join('')+(c.mod.length?`<span><b>${c.mod.map(k=>esc(bName(k))).join(', ')}</b> auf den Stand der Zeit</span>`:'');}
+function rolleKarte(pi){const P=S.prov[pi],own=P.owner===S.player;if(P.owner==='frei')return'';const r=own?rolleVon(pi):rolleGeschaetzt(pi);
+  if(!own)return'';
+  if(P.rb&&P.rb.f===S.player){const R=P.rb;return`<div class="rolle bau"><div class="rob"><i style="width:${Math.round((1-R.t/R.t0)*100)}%"></i></div><b>${esc(rolleName(R.r))} ${RST_N[R.st]}</b><small>im Ausbau, noch ${R.t} ${R.t===1?'Runde':'Runden'}</small><button class="btn" data-ro="ab">Abbrechen</button></div>`;}
+  if(!r){const E=rolleEignung(pi),b=Object.keys(E).sort((x,y)=>E[y][0]-E[x][0])[0];return`<button class="rolle leer" data-ro="wahl"><b>Aufgabe der Stadt wählen</b><small>Vorschlag: ${esc(rolleName(b))}${E[b][1]?' · '+esc(E[b][1]):''}</small></button>`;}
+  const st=rolleStufe(pi,r),c=rolleSchritt(pi,r);
+  return`<div class="rolle"><div class="roh">${bImg(rolleKeys(pi,r)[0],'rop')}<div><b>${esc(rolleName(r))}</b><span class="rost">${[1,2,3].map(q=>`<i class="${q<=st?'an':''}"></i>`).join('')}</span></div><button class="rowe" data-ro="wahl">Ändern</button></div>
+    ${c.fertig?'<small>Voll ausgebaut.</small>':c.L?`<div class="row1">${rolleWirkung(c)}</div>${c.weg.length?`<small class="badc">Dafür weicht: ${c.weg.map(k=>esc(bName(k))).join(', ')}</small>`:''}<button class="btn primary" data-ro="bau"${c.ok?'':' disabled'}>${st?`Stufe ${RST_N[c.st]}`:'Ausbauen'} · ${c.gold} Gold · ${c.t} ${c.t===1?'Runde':'Runden'}</button>${c.ok?'':`<small>${esc(c.why)}</small>`}`:`<small>Nächste Stufe: ${esc(c.why)}</small>`}</div>`;}
+function rolleWahl(pi){const E=rolleEignung(pi),cur=rolleVon(pi),K=Object.keys(ROLLEN).filter(r=>E[r][0]>-50).sort((a,b)=>E[b][0]-E[a][0]);
+  showModal(`<h2>${esc(PROV_DEF[pi].city)}</h2><p class="sub">Welche Aufgabe soll die Stadt haben?</p><div class="rogrid">${K.map((r,i)=>{const c=rolleSchritt(pi,r),st=rolleStufe(pi,r);return`<button class="rok${cur===r?' cur':''}" data-rw="${r}"${c.ok||cur===r||st>0?'':' disabled'}>${bImg(rolleKeys(pi,r)[0],'rop')}<span><b>${esc(rolleName(r))}</b><small>${esc(ROLLEN[r].ziel)}</small>${E[r][1]?`<em${i===0?' class="best"':''}>${esc(E[r][1])}</em>`:''}</span><span class="rop2">${st?`Stufe ${RST_N[st]} vorhanden`:c.gold?`${c.gold} Gold · ${c.t} R.`:''}${c.weg&&c.weg.length&&!st?`<small class="badc">ersetzt ${c.weg.map(k=>esc(bName(k))).join(', ')}</small>`:''}${!c.ok&&!st&&c.why?`<small>${esc(c.why)}</small>`:''}</span></button>`;}).join('')}</div>`,[]);
+  document.querySelectorAll('#dialog [data-rw]').forEach(b=>b.onclick=()=>{const r=b.dataset.rw,P=S.prov[pi];if(P.rb)return;AUDIO.sfx('build');if(rolleStufe(pi,r)>0){P.ro=rolleMerk(pi,r,S.player);}else rolleStart(S.player,pi,r);closeModal();refresh();if(CITYV)renderCityPanel();});}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#shBody [data-ro],#cityPanel [data-ro]');if(!b||busy||UI.sel==null&&!CITYV)return;const pi=CITYV?CITYV.pi:UI.sel,a=b.dataset.ro;if(a==='wahl'){AUDIO.sfx('click');rolleWahl(pi);}else if(a==='bau'){if(rolleStart(S.player,pi,rolleVon(pi)))AUDIO.sfx('build');refresh();}else if(a==='ab'){rolleAbbruch(S.player,pi);AUDIO.sfx('click');refresh();}if(CITYV&&a!=='wahl')renderCityPanel();});
 /* ===================== Oberfläche v248: Leiste rechts, Blatt, Inhaltsspalte, Rat ===================== */
 const L2MQ=matchMedia('(min-width:900px) and (min-height:600px)');
 function ratGross(){return L2MQ.matches;}
@@ -26709,10 +26833,12 @@ $('#gl').addEventListener('pointerup',()=>{const m=$('#modal');if(!m.classList.c
 RAIL.el.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.classList.contains('an')&&b.id!=='menuBtn'){e.stopPropagation();e.preventDefault();AUDIO.sfx('click');closeModal();}},true);   // nochmal tippen schließt
 // Rat: die drei wichtigsten Entscheidungen als Karten; Rückgabe true, wenn die Karten die alte Chipleiste ersetzen
 let RAT_ALLE=false;
-const RAT_SUB={slots:'Bauplatz wählen und Bau beginnen.',res:'Eine neue Technik beginnen, sonst verfällt die Forschung dieser Runde.',army:'Antippen führt zum Heer.',unrest:'Ordnung unter null: Aufstand droht.',hof:'Ämter bringen dauerhafte Boni.',gov:'Statthalter bauen und verwalten selbst.',kind:'Legt fest, was die Siedlung am besten kann.',pol:'Unzufriedene Stände kosten Ordnung.',contract:'Angebot annehmen oder ablehnen.',rep:'Was in der letzten Runde geschah.',inv:'Ein Heerzug zieht auf dein Reich zu.',coal:'Mehrere Reiche haben sich verbündet.',rise:'Ein Nachbar wächst schnell.'};
+const RAT_SUB={slots:'Rolle wählen oder die nächste Stufe bauen.',res:'Eine neue Technik beginnen, sonst verfällt die Forschung dieser Runde.',army:'Antippen führt zum Heer.',unrest:'Ordnung unter null: Aufstand droht.',hof:'Ämter bringen dauerhafte Boni.',gov:'Statthalter bauen und verwalten selbst.',kind:'Legt fest, was die Siedlung am besten kann.',pol:'Unzufriedene Stände kosten Ordnung.',contract:'Angebot annehmen oder ablehnen.',rep:'Was in der letzten Runde geschah.',inv:'Ein Heerzug zieht auf dein Reich zu.',coal:'Mehrere Reiche haben sich verbündet.',rise:'Ein Nachbar wächst schnell.'};
+// Der Rat schlägt keine Einzelbauten vor, wo Rollen das regeln (Ausnahme: dringend)
+function ratListe(){return todoItems().filter(x=>!(x.rat&&x.rat.act&&x.rat.act.k==='build'&&!x.warn&&(x.rat.urg||0)<3));}
 function ratFuellen(){const k=$('#ratK');if(!k||!ratGross()||!S||$('#sheet').hidden||$('#sheet').classList.contains('collapsed'))return false;
   if(TODO_I.turn!==S.turn+':'+S.player){TODO_I={turn:S.turn+':'+S.player};RAT_ALLE=false;}
-  const L=todoItems(),V=RAT_ALLE?L:L.slice(0,3);
+  const L=ratListe(),V=RAT_ALLE?L:L.slice(0,3);
   k.innerHTML=V.map((x,i)=>{if(x.rat){const p=x.rat,sp=ratSpeaker(S.player,p.o),O2=OFFICES[sp.o]||{ico:'👤'},gold=S.fac[S.player].gold,poor=p.cost&&gold<p.cost&&p.act.k!=='build';
       return`<div class="rk${x.warn?' warn':''}" data-rato="${sp.o}"><span class="ratp">${hofPic('berater',O2.ico)}</span><b>${esc(p.txt)}</b><small>${esc(p.why&&p.why[0]||offName(sp.o,S.player))}</small><div class="rkb"><button class="btn primary" data-rkok="${i}"${poor?' disabled':''}>${p.cost?(p.act.k==='build'&&gold<p.cost?'Vormerken':'Annehmen · '+p.cost):'Annehmen'}</button><button class="btn" data-rksp="${i}">Später</button></div></div>`;}
     return`<button class="rk${x.warn?' warn':''}" data-rk="${i}">${x.img?`<img class="uico" src="img/ui_${x.img}.webp" alt="">`:`<span class="rki">${x.ico}</span>`}<b>${x.n!=null&&x.n!==''&&x.n!==1?x.n+' ':''}${esc(x.t)}</b><small>${RAT_SUB[x.k]||'Antippen führt hin.'}</small></button>`;}).join('')
@@ -26743,7 +26869,7 @@ function mehr(id,titel,L){L=L.filter(Boolean);if(!L.length)return null;const d=d
 function sheetOrdnen(){const B=$('#shBody'),m=UI.mode;if(!L2MQ.matches||!B||!S)return;const K=[...B.children];
   if(m==='prov'&&UI.sel!=null){const pi=UI.sel,P=S.prov[pi],own=P.owner===S.player,q=x=>K.filter(k=>k.matches(x)),has=(k,a)=>k.querySelector(`[data-act="${a}"]`)||k.dataset.act===a;
     const t=q('.ptitle')[0],note=q('p.note'),land=[],verw=[],oben=[];const h=document.createElement('div');h.className='sfoto';
-    h.innerHTML=`<div class="sfb"></div><div class="sft"></div>`;h.querySelector('.sft').appendChild(t.querySelector('.crest'));{const p2=document.createElement('span');p2.textContent=[isCapProv(pi)?'Hauptstadt':LVLN[lvlOf(pi)],PROV_DEF[pi].city,FACTIONS[P.owner].name].join(' · ');h.querySelector('.sft').appendChild(p2);}
+    h.innerHTML=`<div class="sfb"></div><div class="sft"></div>`;h.querySelector('.sft').appendChild(t.querySelector('.crest'));{const p2=document.createElement('span');p2.textContent=[isCapProv(pi)?'Hauptstadt':(!own&&P.owner!=='frei'&&rolleGeschaetzt(pi)?rolleName(rolleGeschaetzt(pi)):LVLN[lvlOf(pi)]),PROV_DEF[pi].city,FACTIONS[P.owner].name].join(' · ');h.querySelector('.sft').appendChild(p2);}
     t.remove();q('.pbchips').forEach(x=>x.remove());q('.sysimg').forEach(x=>x.remove());
     const akt=q('.row').find(k=>has(k,'recruit')),cv=q('[data-act="cityview"]')[0];
     if(akt)akt.classList.add('akt');if(cv){cv.className='sfgo';cv.innerHTML='Ansehen ›';cv.setAttribute('aria-label','Stadt ansehen');h.appendChild(cv);}
@@ -26758,7 +26884,9 @@ function sheetOrdnen(){const B=$('#shBody'),m=UI.mode;if(!L2MQ.matches||!B||!S)r
       if(k.matches('.sheet-slots')){continue;}
       land.push(k);}
     const st=oben.findIndex(k=>k.matches('.stats')),stats=oben.splice(st,1)[0];
-    B.prepend(h,stats,...(akt?[akt]:[]),...oben);const a=mehr('land','Land und Leute',land),b=mehr('verw','Verwaltung',verw);if(a)B.appendChild(a);if(b)B.appendChild(b);fotoSetzen(h,pi);}
+    let ro=null;if(own){const w=document.createElement('div');w.innerHTML=rolleKarte(pi);ro=w.firstElementChild;if(akt&&ro){const bm=has(akt,'buildmenu');if(bm){const z=document.createElement('div');z.className='row';bm.textContent='Einzelne Gebäude bauen';z.appendChild(bm);verw.unshift(z);}}}
+    const kb=land.findIndex(k=>k.matches('.kindbox'));if(own&&kb>=0)land.splice(kb,1)[0].remove();for(let q=oben.length-1;q>=0;q--)if(own&&oben[q].matches('.choose')){oben[q].remove();oben.splice(q,1);}
+    B.prepend(h,stats,...(ro?[ro]:[]),...(akt?[akt]:[]),...oben);const a=mehr('land','Land und Leute',land),b=mehr('verw','Verwaltung',verw);if(a)B.appendChild(a);if(b)B.appendChild(b);fotoSetzen(h,pi);}
   else if((m==='army'||m==='move')&&UI.army!=null){const N=K.filter(k=>k.matches('p.note')&&!/danger/.test(k.getAttribute('style')||''));const t=K.find(k=>k.matches('.ptitle'));if(t){const h=t.querySelector('h2');if(h)h.remove();}const d=mehr('heer','Regeln und Nachschub',N);if(d)B.appendChild(d);}}
 {const _rs=renderSheet;renderSheet=function(){const r=_rs.apply(this,arguments);try{sheetOrdnen();}catch(e){console.warn('Blatt ordnen',e);}try{if($('#ratK'))renderTodo();}catch(e){console.warn('Rat',e);}return r;};}
 </script>

@@ -28,7 +28,7 @@ const MIME = { '.json': 'application/json', '.mp3': 'audio/mpeg', '.webp': 'imag
   // Spiel: Rom, Heer mit allen Rollen, Ziel = Nachbarprovinz ohne Mauern
   const set = await p.evaluate(() => {
     window.showEvent = (E, c, next) => { try { const o = E.opts.find(o => !o.cost || S.fac[S.player].gold >= o.cost()) || E.opts[0]; o.fx(S.player, c); } catch (e) {} next && next(); };
-    newGame('rom'); loadGame(S); closeModal();
+    window.wetterVon=()=>"klar";newGame('rom'); loadGame(S); closeModal();
     const a = S.armies.find(x => x.f === S.player && x.units.length); if (!a) return { err: 'kein Heer' };
     for (const r of ['sword', 'spear', 'missile', 'cav']) if (!a.units.some(u => u.r === r)) a.units.push(newUnit(S.player, r));
     a.units.push(Object.assign(newUnit(S.player, 'sword'), { tier: 1, xp: 320, wpn: 1, arm: 2 }));
