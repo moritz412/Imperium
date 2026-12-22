@@ -327,9 +327,9 @@ def hain_nadel(N, r):
 # ---------------- Felsen ----------------
 def brocken(N, r, c, rx, ry, rz):
     bm = bmesh.new()
-    bmesh.ops.create_icosphere(bm, subdivisions=4, radius=1.0)
+    bmesh.ops.create_icosphere(bm, subdivisions=4, radius=1.15)
     off = Vector((r.random() * 30, r.random() * 30, r.random() * 30))
-    schnitt = [(zufall_richtung(r), r.uniform(.66, .9)) for _ in range(11)]   # Bruchflächen
+    schnitt = [(zufall_richtung(r), r.uniform(.5, .85)) for _ in range(16)]   # Bruchflächen
     rot = Matrix.Rotation(r.random() * math.tau, 3, 'Z')
     V = []
     for v in bm.verts:
@@ -346,31 +346,30 @@ def brocken(N, r, c, rx, ry, rz):
         n = (P[1] - P[0]).cross(P[2] - P[0]).normalized()
         m = (P[0] + P[1] + P[2]) / 3
         k = noise.noise(m * .55 + off)
-        grund = (128, 120, 106) if k < .1 else (112, 98, 80) if k < .35 else (142, 134, 120)
-        if n.z > .82 and noise.noise(m * .9 + off) > .12:
+        grund = (138, 138, 136) if k < .1 else (116, 108, 98) if k < .35 else (164, 162, 156)
+        if n.z > .9 and noise.noise(m * .9 + off) > .25:
             grund = (88, 96, 50)   # Moos/Gras oben
         N.flaeche(mat(variiere(grund, r, .07, .02)), P)
     bm.free()
 
 def fels(N, r, art):
-    if art == 1:      # ein Block mit Trümmern
-        brocken(N, r, (0, 0, 1.6), 3.2, 2.6, 2.8)
-        brocken(N, r, (2.9, -1.4, .7), 1.6, 1.3, 1.3)
-    elif art == 2:    # Felsgruppe / Kamm
-        for x, y, s, h in ((-2.4, .6, 2.0, 3.4), (.2, -.2, 2.5, 4.4), (2.7, .5, 1.8, 2.6), (.9, -2.2, 1.3, 1.3)):
-            brocken(N, r, (x, y, h * .32), s, s * .85, h * .7)
-    else:             # Schuttfeld
-        for x, y in streu(r, 9, 4.6, 3.2, 1.7):
-            s = r.uniform(.6, 1.5)
-            brocken(N, r, (x, y, s * .3), s, s * .9, s * .75)
-    for x, y in streu(r, 34, 6.0, 4.4, .7):
-        s = r.uniform(.18, .5)
+    if art == 1:      # schroffer Zacken mit Nebenblöcken
+        brocken(N, r, (0, 0, 2.2), 2.3, 2.0, 4.2)
+        brocken(N, r, (2.4, -1.0, 1.0), 1.7, 1.4, 2.0)
+        brocken(N, r, (-2.3, -.6, .8), 1.5, 1.3, 1.5)
+    elif art == 2:    # Felsgrat
+        for x, y, s, h in ((-3.2, 1.0, 1.7, 3.4), (-1.0, .3, 2.0, 5.4), (1.3, -.3, 1.8, 4.0), (3.3, -1.0, 1.4, 2.4), (.2, -2.4, 1.1, 1.2)):
+            brocken(N, r, (x, y, h * .34), s, s * .75, h * .72)
+    else:             # Schuttfeld mit kantigen Blöcken
+        for x, y in streu(r, 8, 4.6, 3.2, 1.9):
+            s = r.uniform(.7, 1.6)
+            brocken(N, r, (x, y, s * .35), s, s * .8, s * .95)
+    for x, y in streu(r, 40, 6.0, 4.4, .7):
+        s = r.uniform(.16, .46)
         brocken_klein(N, r, (x, y, s * .3), s)
-    for x, y in streu(r, 6, 5.2, 4.0, 2.0):
-        buschel(N, r, (x, y, .3), r.uniform(.5, .85), variiere((110, 112, 58), r, .2, .1), 70, .18, .09, .6, kern=False)
 
 def brocken_klein(N, r, c, s):
-    kugel(N, mat(variiere((122, 112, 98), r, .16, .04)), c, s, s * .85, s * .7, r, .45, 1)
+    kugel(N, mat(variiere((132, 130, 126), r, .2, .03)), c, s, s * .85, s * .7, r, .45, 1)
 
 # ---------------- Modelle: Name -> (Bauer, Weltmaß je Blender-Einheit) ----------------
 MODELLE = {}
@@ -390,7 +389,7 @@ modell('dattelpalme', lambda N, r, v: dattelpalme(N, r), .0185, saat=19)
 modell('hain_med', lambda N, r, v: hain_med(N, r), .0150, saat=21)
 modell('hain_laub', lambda N, r, v: hain_laub(N, r), .0150, saat=22)
 modell('hain_nadel', lambda N, r, v: hain_nadel(N, r), .0150, saat=23)
-modell('fels', lambda N, r, v: fels(N, r, v), .0125, saat=31)
+modell('fels', lambda N, r, v: fels(N, r, v), .0185, saat=31)
 
 # ---------------- Szene ----------------
 def szene():
