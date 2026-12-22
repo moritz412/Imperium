@@ -5,7 +5,7 @@ const {chromium}=require('playwright');const fs=require('fs'),path=require('path
  await p.route(/\/proto\//,r=>{const f=path.join(D,'proto',decodeURIComponent(new URL(r.request().url()).pathname.replace(/^.*\/proto\//,'')));fs.existsSync(f)?r.fulfill({body:fs.readFileSync(f)}):r.fulfill({status:404,body:''});});
  await p.goto(`http://localhost:${PORT}/imperium.html`,{timeout:300000});await p.waitForFunction(()=>document.getElementById('loading').hidden,null,{timeout:300000});
  const w=await p.evaluate(()=>{window.showEvent=()=>{};window.picMsg=()=>{};newGame('rom');loadGame(S);closeModal();const a=S.armies.find(x=>x.f==='rom');const ti=[...ADJ[a.p]].find(j=>S.prov[j].owner!=='rom'&&!isSeaLink(a.p,j));const P=S.prov[ti];if(P.owner!=='frei')dip('rom',P.owner).st='war';P.b.walls=2;P.gar=10;S.sieges={};window.__a=a;window.__ti=ti;const n=siegeNeed('rom',ti,a),vor=eschGeeignet(a,ti);S.sieges[ti]={f:'rom',aid:a.id,t:n+1};const nach=eschGeeignet(a,ti);S.sieges={};return{n,vor,nach};});
- ok('Vor den Toren neu, Sturm alt',w.n>0&&w.vor&&!w.nach,w);
+ ok('Vor den Toren und Sturm in der neuen Schlacht',w.n>0&&w.vor&&w.nach,w);
  await p.evaluate(()=>startBattle({a:__a,ti:__ti,playerAttacker:true,done(){}}));await p.waitForFunction(()=>ESCH&&ESCH.api&&ESCH.api.phase==='aufstellung',null,{timeout:300000});
  const g=await p.evaluate(()=>{const G=ESCH.api.units.filter(u=>u.name.startsWith('Garnison'))[0];return{def:G&&+G.def.def.toFixed(1),mor:G&&G.def.mor};});ok('Garnison kämpft vor ihrer Mauer standhafter',g.mor>=65,g);
  await p.evaluate(()=>{ESCH.api.start();ESCH.api.rechne&&ESCH.api.rechne(20);});await p.waitForTimeout(3000);

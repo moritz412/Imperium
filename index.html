@@ -7599,7 +7599,7 @@ PROV_DEF.forEach(d=>{if(d.ep==null)d.ep=0;});
 const PI={};PROV_DEF.forEach((p,i)=>PI[p.id]=i);
 const OAS_E0_OWN={guanzhong:'qin',sichuan:'qin',hubei:'chu',hunan:'chu',jiangnan:'chu',shandong:'qi',shanxi:'zhao',zhili:'zhao',
   orchon:'xiongnu',onon:'xiongnu',shangdu:'xiongnu',pjongan:'gojoseon',liaodong:'gojoseon',daiviet:'aulac',angkor:'funan'};
-for(const id in OAS_E0_OWN)PROV_DEF[PI[id]].owner=OAS_E0_OWN[id];
+for(const id in OAS_E0_OWN)PROV_DEF[PI[id]][OWN()]=OAS_E0_OWN[id];
 const SEA_ROUTES=[["zeila","mogadischu"],["sansibar","mombasa"],["sansibar","kilwa"],["boina","mosambik"],["menabe","sofala"],["dahlak","adulis"],["gades", "kanaren"],["kanaren", "hispaniola"],["senegambia", "pernambuco"],["dumnonier", "neuengland"],["armorika", "neufundland"],["hormus", "sindh"],["hadramaut", "malabar"],["oman", "gujarat"],["adulis", "jemen"],["zeila", "hadramaut"],["hasa", "hormus"],["kuba", "florida"],["kuba", "yucatan"],["kuba", "hispaniola"],["jamaika", "kuba"],["jamaika", "cartagena"],["hispaniola", "puertorico"],["puertorico", "caracas"],["kuba", "veracruz"],["neufundland", "akadien"],["panama", "lima"],["ceylon", "madurai"],["ceylon", "malabar"],["messana", "bruttium"], ["lilybaeum", "karthago"], ["sardinien_s", "karthago"], ["sardinien_n", "korsika"], ["korsika", "etrurien"], ["sardinien_n", "latium"], ["syrakus", "lakonien"], ["kreta", "lakonien"], ["kreta", "kyrenaika"], ["kreta", "karien"], ["byzantion", "bithynien"], ["abdera", "troas"], ["attika", "ionien"], ["taulantier", "tarent"], ["chaonien", "tarent"], ["turdetaner", "mauretanien"], ["gades", "mauretanien"], ["zypern", "kilikien"], ["zypern", "phoenikien"], ["zypern", "pelusion"], ["cantium", "atrebaten"], ["belgae_b", "lexovier"], ["dumnonier", "armorika"], ["laigin", "silurer"], ["ulaid", "votadiner"], ["ulaid", "kaledonier"], ["trinovanten", "friesen"], ["kimbern", "viken"], ["kimbern", "gautar"], ["angeln", "skane"], ["skane", "rugier"], ["svear", "fennen"], ["svear", "esten"], ["ostgauten", "aestier"], ["smaland", "kuren"], ["chersonesos", "dobrudscha"], ["bosporus", "maeoten"], ["kolchis", "trapezus"], ["malaka", "westnumidien"], ["contestaner", "caesariensis"], ["edetaner", "sardinien_s"]];
 const OCEAN_ROUTES=[["oman","mombasa"],["hormus","mogadischu"],["kanaren","hispaniola"],["senegambia","pernambuco"],["dumnonier","neuengland"],["armorika","neufundland"],["hormus","sindh"],["hadramaut","malabar"],["oman","gujarat"]];
 const COLONY_SEEDS=[["gades","hispaniola"],["lusitanien","pernambuco"],["konier","goa"],["dumnonier","virginia"],["armorika","quebec"],["friesen","newyork"]];
@@ -8594,7 +8594,7 @@ function canColonize(f,pi){
   return{ok:true,cost};
 }
 function colonize(f,pi){const c=canColonize(f,pi);if(!c.ok)return false;const P=S.prov[pi];S.fac[f].gold-=c.cost;
-  P.owner=f;P.tier=0;P.tierP=0;P.sh={c:0,n:0};P.gar=Math.max(3,Math.round(PROV_DEF[pi].gar*0.4));P.unrest=2;P.uw='Neue Kolonie';P.pop=Math.min(P.pop||1,0.7);P.build=null;
+  P[OWN()]=f;P.tier=0;P.tierP=0;P.sh={c:0,n:0};P.gar=Math.max(3,Math.round(PROV_DEF[pi].gar*0.4));P.unrest=2;P.uw='Neue Kolonie';P.pop=Math.min(P.pop||1,0.7);P.build=null;
   if(f===S.player)S.known[pi]=true;addLog(`${FACTIONS[f].name} gründet die Kolonie ${PROV_DEF[pi].name}.`,f===S.player,'good');try{amkOnColony(f,pi);}catch(e){}return true;}
 function aiColonize(f){const F=S.fac[f];if(ep()<3||F.gold<colonyCost()*1.4||Math.random()>0.3)return;
   // Ostasiatische KI-Reiche gründen Kolonien nur in Ostasien (sonst Đại Việt in Kalkutta)
@@ -8826,7 +8826,7 @@ function ecoRound(f){
   const HOLD=F.hold||{};for(const g of GKEYS){const v=st[g]||0,hold=HOLD[g]&&g!=='edel',sell=g==='edel'?v:hold?0:Math.max(0,v-cap);if(sell>0){st[g]=v-sell;sale+=sell*priceOf(g)*(g==='edel'?1:saleRate(f));}if(hold&&v>cap*2)st[g]=cap*2;st[g]=Math.round((st[g]||0)*10)/10;}
   F.eco={prod,use,foodProd:Math.round(foodProd*10)/10,foodNeed:Math.round(need*10)/10,foodArmy:Math.round(0.3*units*10)/10,foodStock:Math.round(((st.getreide||0)+(st.fisch||0)*GOODS.fisch.food+(st.brot||0)*GOODS.brot.food)*10)/10,foodR:need>0?Math.min(1.2,got/need):1,civR,civN,sale:Math.round(sale*EPOCH_INC[ep()]),buy,cap,isoFr,iso:[...NETW.iso],schrR,libs,luxR,tierPop,tierR,needR};
 }
-function goodsCost(f,req){const st=(S.fac[f]&&S.fac[f].store)||{};let sur=0;for(const g in req){const miss=Math.max(0,req[g]-(st[g]||0));sur+=miss*priceOf(g)*(GMILD[g]||(saleRate(f)>0.5?3:4));}return Math.round(sur*EPOCH_COST[ep()]);}
+function goodsCost(f,req){const st=(S.fac[f]&&S.fac[f].store)||{};let sur=0,sr=0;for(const g in req){const miss=Math.max(0,req[g]-(st[g]||0));if(miss>0)sur+=miss*priceOf(g)*(GMILD[g]||sr||(sr=saleRate(f)>0.5?3:4));}return Math.round(sur*EPOCH_COST[ep()]);}
 function takeGoods(f,req){const st=S.fac[f].store||(S.fac[f].store={});for(const g in req)st[g]=Math.max(0,Math.round(((st[g]||0)-req[g])*10)/10);}
 function buildGoods(key,lvl){if(BUILDINGS[key].kind==='b')return{holz:2+lvl,stein:1+lvl};const e=S?ep():0,o={holz:2+2*lvl,stein:e>=2?1+lvl:2+2*lvl};if(e>=2)o.ziegel=2+2*lvl;if(e>=4&&lvl>=1)o.eisen=lvl;return o;}
 function goodsTag(f,req){const st=(S.fac[f]&&S.fac[f].store)||{};const sur=goodsCost(f,req);return Object.entries(req).map(([g,n])=>`<span class="gt${(st[g]||0)<n?' miss':''}">${gIcon(g,'gis')} ${n}</span>`).join('')+(sur?`<span class="gt miss">+${sur} Gold Zukauf</span>`:'');}
@@ -8939,7 +8939,7 @@ function hireAux(f,pi){const c=canHireAux(f,pi);if(!c.ok)return false;S.fac[f].g
 function freeRound(){S.prov.forEach((P,pi)=>{if(P.owner!=='frei'||!isAct(pi))return;
   // Schutzvertrag: Zahlung je Runde, nach 10 Runden friedlicher Anschluss
   if(P.prot){const f=P.prot.f,c=protCost(pi);if(!alive(f)||S.fac[f].gold<c||!provsOf(f).some(q=>ADJ[q].has(pi))){if(f===S.player)addLog(`Der Schutzvertrag mit ${freeInfo(pi).name} endet.`,true,'bad');P.prot=null;}
-    else{S.fac[f].gold-=c;if(S.turn-P.prot.since>=10){const nm=freeInfo(pi).name;P.owner=f;P.prot=null;P.unrest=1;P.uw='Anschluss';P.gar=Math.max(2,Math.round(P.gar*0.6));const G=S.fac[f];G.gains=(G.gains||[]).filter(t=>S.turn-t<12);G.gains.push(S.turn);
+    else{S.fac[f].gold-=c;if(S.turn-P.prot.since>=10){const nm=freeInfo(pi).name;P[OWN()]=f;P.prot=null;P.unrest=1;P.uw='Anschluss';P.gar=Math.max(2,Math.round(P.gar*0.6));const G=S.fac[f];G.gains=(G.gains||[]).filter(t=>S.turn-t<12);G.gains.push(S.turn);
       if(f===S.player){addLog(`${nm} schließt sich deinem Reich an.`,true,'good');provNews(f,'conq',pi,'frei');}}}return;}
   // Stämme überfallen Nachbarn
   if(freeInfo(pi).type==='tribe'&&Math.random()<0.015){const ns=[...ADJ[pi]].filter(n=>{const o=S.prov[n].owner;return o!=='frei'&&o!=='horde'&&!isSeaLink(pi,n)&&!armiesAt(n).some(a=>a.f===o);});
@@ -8948,7 +8948,7 @@ function holyCount(f){const r=facRel(f);if(!r)return 0;let n=0;for(const id of H
 // ---------- Gebiete per Diplomatie ----------
 function provValue(pi){const P=S.prov[pi];return Math.round((PROV_DEF[pi].tax*22+lvlOf(pi)*70+BKEYS.concat(EKEYS).reduce((s,k)=>s+(P.b[k]||0),0)*25)*EPOCH_COST[ep()]);}
 function cedeCands(f,x){return provsOf(x).filter(pi=>!PROV_DEF[pi].cap&&pi!==capitalOf(x)&&provsOf(f).some(q=>ADJ[q].has(pi))).sort((a,b)=>provValue(a)-provValue(b)).slice(0,3);}
-function transferProv(from,to,pi){const P=S.prov[pi];if(from===S.player||isHuman(from))provNews(from,'lost',pi,to);P.owner=to;P.unrest=Math.max(P.unrest||0,1.5);P.uw='Machtwechsel';P.build=null;P.build2=null;P.q=null;P.prot=null;
+function transferProv(from,to,pi){const P=S.prov[pi];if(from===S.player||isHuman(from))provNews(from,'lost',pi,to);P[OWN()]=to;P.unrest=Math.max(P.unrest||0,1.5);P.uw='Machtwechsel';P.build=null;P.build2=null;P.q=null;P.prot=null;
   for(const a of S.armies)if(a.p===pi&&a.f===from){const back=[...ADJ[pi]].find(n=>S.prov[n].owner===from);if(back!=null)a.p=back;}if(S.sieges&&S.sieges[pi])delete S.sieges[pi];
   const G=S.fac[to];G.gains=(G.gains||[]).filter(t=>S.turn-t<12);G.gains.push(S.turn);checkElimination();}
 function buyEval(ai,p,pi){const rel=relation(ai,p),ratio=warPower(p)/Math.max(1,warPower(ai)),n=provsOf(ai).length;
@@ -10241,7 +10241,7 @@ function oasEvents(){if(!S||scenNoEpoch())return;S.oasEv=S.oasEv||{};try{jpUnify
     const prev=new Set(ps.map(i=>S.prov[i].owner).filter(o=>o!=='frei'));S.armies=S.armies.filter(a=>!ps.includes(a.p)||isHumanP(a.f));
     for(const k in S.dip){const[a,b]=k.split('|');if(a===ev.slot||b===ev.slot)delete S.dip[k];}for(const x in S.fac){const M=S.fac[x].met;if(M)delete M[ev.slot];}
     Object.assign(F,{gold:450*EPOCH_COST[ep()],alive:true,born:true,was:null,people:SLOT_PEOPLE[ev.slot],res:null,saved:{},taxRate:'normal'});if(!F.tech)F.tech={};grantOldTechs(F,ep());applyPeople(ev.slot);
-    ps.forEach((pi,k)=>{const P=S.prov[pi];P.owner=ev.slot;P.unrest=0;P.build=null;P.b.barracks=Math.max(1,P.b.barracks);createArmy(ev.slot,pi,k===0?ev.army:ev.army.slice(0,4),1);});
+    ps.forEach((pi,k)=>{const P=S.prov[pi];P[OWN()]=ev.slot;P.unrest=0;P.build=null;P.b.barracks=Math.max(1,P.b.barracks);createArmy(ev.slot,pi,k===0?ev.army:ev.army.slice(0,4),1);});
     for(const o of prev)if(alive(o)&&!atWar(ev.slot,o)){dip(ev.slot,o).st='war';dip(ev.slot,o).warT=0;}
     addLog(ev.log,true,'warn');}}
 // ===== Asien Stufe 1: Mandat des Himmels (China), Tributsystem, Shogunat (Japan) =====
@@ -10301,7 +10301,7 @@ function shoRound(){
     let sum=0,n=0;const sk=F.sankin>S.turn;
     for(const pi of own){const P=S.prov[pi];if(pi===cap){P.dl=100;continue;}if(P.dl==null)P.dl=60;const ds=dist[pi]==null?6:dist[pi],o=provOrder(pi);
       const tg=clamp(62-ds*4+(o>3?5:o<0?-15:0)+(sk?22:0)+(F.shogun&&S.shogun===f?8:0),5,95);P.dl=Math.round(clamp(P.dl+(tg-P.dl)*0.08,0,100)*10)/10;sum+=P.dl;n++;
-      if(P.dl<15&&own.length>2&&Math.random()<0.03){const nm=PROV_DEF[pi].name;try{weltLoose(f,pi);}catch(er){P.owner='frei';}P.dl=null;
+      if(P.dl<15&&own.length>2&&Math.random()<0.03){const nm=PROV_DEF[pi].name;try{weltLoose(f,pi);}catch(er){P[OWN()]='frei';}P.dl=null;
         if(f===S.player||knows(f))addLog(`Der Daimyō von ${nm} sagt sich von ${FACTIONS[f].name} los.`,true,f===S.player?'bad':'info');}}
     F.dlAvg=n?Math.round(sum/n):100;
     if(!isHuman(f)&&!sk&&n&&F.dlAvg<45&&F.gold>sankinCost(f)*2&&Math.random()<0.2)sankinIssue(f);}}
@@ -10345,7 +10345,7 @@ function unitName(f,role,e0){const e=e0!=null?e0:ep(),pid=S&&S.fac[f]&&S.fac[f].
 let CONT_SEL=(()=>{try{const v=JSON.parse(localStorage.getItem('imperium.conts')||'null');if(v)return{oas:v.oas!==false,am:v.am!==false};}catch(e){}return{oas:true,am:true};})();
 const CONT_TH={oas:4,am:2},CONT_N={oas:'Ostasien',am:'Amerika'};let COFF=null;
 function contsApply(){COFF=null;if(!S||S.scen||!S.conts)return;const off=Object.keys(CONT_TH).filter(k=>S.conts[k]===false).map(k=>CONT_TH[k]);if(!off.length)return;COFF=PROV_DEF.map((p,i)=>off.includes(PCENTER[i].th));}
-function contsClear(){if(!COFF)return;const had=new Set();S.prov.forEach((P,i)=>{if(!COFF[i])return;if(P.owner!=='frei'&&P.owner!=='horde')had.add(P.owner);P.owner='frei';P.act=false;P.build=null;P.q=[];});
+function contsClear(){if(!COFF)return;const had=new Set();S.prov.forEach((P,i)=>{if(!COFF[i])return;if(P.owner!=='frei'&&P.owner!=='horde')had.add(P.owner);P[OWN()]='frei';P.act=false;P.build=null;P.q=[];});
   S.armies=S.armies.filter(a=>!COFF[a.p]);for(const f of had){if(f===S.player||!S.fac[f])continue;if(!S.prov.some(P=>P.owner===f)){S.fac[f].alive=false;for(const k in S.dip){const[a,b]=k.split('|');if(a===f||b===f)delete S.dip[k];}}}}
 function contsStart(){S.conts=Object.assign({},CONT_SEL);contsApply();contsClear();try{refreshAdj();}catch(e){}}
 const isAct=i=>S?(S.prov[i].act!==false&&!(COFF&&COFF[i])):PROV_DEF[i].ep===0;
@@ -10458,12 +10458,12 @@ function doEpoch(){
     Object.assign(F,{gold:350*EPOCH_COST[e],alive:true,born:true,was:null,people:SLOT_PEOPLE[sp.slot],res:null,saved:{},taxRate:'normal'});
     grantOldTechs(F,e);
     applyPeople(sp.slot);
-    ps.forEach((pi,k)=>{S.prov[pi].owner=sp.slot;S.prov[pi].unrest=0;S.prov[pi].build=null;S.prov[pi].b.barracks=Math.max(1,S.prov[pi].b.barracks);if(k===0)S.prov[pi].b.temple=1;createArmy(sp.slot,pi,k===0?sp.army:sp.army.slice(0,3),1);});
+    ps.forEach((pi,k)=>{S.prov[pi][OWN()]=sp.slot;S.prov[pi].unrest=0;S.prov[pi].build=null;S.prov[pi].b.barracks=Math.max(1,S.prov[pi].b.barracks);if(k===0)S.prov[pi].b.temple=1;createArmy(sp.slot,pi,k===0?sp.army:sp.army.slice(0,3),1);});
     news.spawned.push(sp.slot);for(const o of prev)if(alive(o)&&!atWar(sp.slot,o)){dip(sp.slot,o).st='war';dip(sp.slot,o).warT=0;}
     addLog(`${FACTIONS[sp.slot].name} betreten die Bühne der Geschichte.`,true,'info');
   }
   if(e===3)for(const[port,land]of COLONY_SEEDS){const pi=PI[port],li=PI[land];if(pi==null||li==null)continue;if(COFF&&COFF[li])continue;const o=S.prov[pi].owner;if(o==='frei'||!alive(o)||S.prov[li].owner!=='frei')continue;
-    const P=S.prov[li];P.owner=o;P.unrest=0;P.gar=Math.max(4,Math.round(PROV_DEF[li].gar*0.6));createArmy(o,li,['spear','missile','missile','cav'],1);
+    const P=S.prov[li];P[OWN()]=o;P.unrest=0;P.gar=Math.max(4,Math.round(PROV_DEF[li].gar*0.6));createArmy(o,li,['spear','missile','missile','cav'],1);
     news.colonies=(news.colonies||[]).concat([[o,li]]);if(o===S.player)S.known[li]=true;addLog(`${FACTIONS[o].name} gründet eine Niederlassung in ${PROV_DEF[li].name}.`,o===S.player,'info');}
   // Menschliche Spieler wählen später; ihre Optionen werden vorab reserviert, damit keine KI dasselbe Volk nimmt
   const RESV=new Set(),order=PLAYABLE.filter(f=>isHumanP(f)).concat(PLAYABLE.filter(f=>!isHumanP(f)));
@@ -10511,7 +10511,7 @@ function buildBridge(a,j){if(!canBridge(a))return false;S.fac[a.f].gold-=bridgeC
 function cruelAdd(f,v){const F=S.fac[f];if(!F)return;F.cruel=(F.cruel||0)+v;}
 function bundRound(){for(const f of PLAYABLE){const F=S.fac[f];if(!F||!alive(f)||!F.cruel)continue;F.cruel=Math.max(0,F.cruel-0.05);if(F.cruel<5)continue;
   const fc=facCul(f),cand=provsOf(f).filter(pi=>!isCapProv(pi)&&S.prov[pi].cul!==fc&&!armiesAt(pi).some(a=>a.f===f)).slice(0,3);if(cand.length<2)continue;
-  F.cruel=2;for(const pi of cand){const P=S.prov[pi];P.owner='frei';P.gar=Math.max(P.gar,8);P.unrest=0;}
+  F.cruel=2;for(const pi of cand){const P=S.prov[pi];P[OWN()]='frei';P.gar=Math.max(P.gar,8);P.unrest=0;}
   if(f===S.player)addLog(`Bund der Unterworfenen: ${cand.map(pi=>PROV_DEF[pi].name).join(', ')} erheben sich gemeinsam gegen deine harte Herrschaft.`,true,'bad');
   if(S.scen&&f===S.player)S.scen.flags.bund=(S.scen.flags.bund||0)+1;}}
 
@@ -10562,9 +10562,9 @@ const SCEN={
    {t:'Akt IV · Bürgerkrieg',txt:'Die Würfel sind gefallen. Rom öffnet die Tore, Pompeius und die Senatoren fliehen über die Adria. In Hispanien stehen ihre Legionen, in Italien zögern die Städte. Cäsar begnadigt Gegner, die sich ergeben, und lässt den Staatsschatz öffnen. Wer jetzt zögert, verliert alles.',g:{hold:['etrurien','latium','kampanien']},rew:{gold:500}}],
    end:{t:'Diktator',txt:'Cäsar zieht als Sieger in Rom ein. Der Senat überhäuft ihn mit Ehren und ernennt ihn zum Diktator. Doch in den Säulenhallen wird schon geflüstert, er wolle König werden. Was macht Cäsar aus seiner Macht?',opts:[
      {l:'Diktator auf Lebenszeit',d:'Ordnung +2 und Angriff +10 % für 40 Runden',fx:{order:2,atk:0.1}},{l:'Die Republik erneuern',d:'Ordnung +3 für 40 Runden',fx:{order:3}},{l:'Den Kalender reformieren',d:'Forschung +20 % für 40 Runden',fx:{rp:0.2}}]}},
-  hooks:{6:f=>{const L=provsOf(f).filter(pi=>['gallien_mitte','gallien_nord'].includes(PROV_DEF[pi].reg)).slice(0,3);for(const pi of L){S.prov[pi].owner='arverner';S.prov[pi].gar=Math.max(8,S.prov[pi].gar);}
+  hooks:{6:f=>{const L=provsOf(f).filter(pi=>['gallien_mitte','gallien_nord'].includes(PROV_DEF[pi].reg)).slice(0,3);for(const pi of L){S.prov[pi][OWN()]='arverner';S.prov[pi].gar=Math.max(8,S.prov[pi].gar);}
      const A=S.fac.arverner;if(!A.alive){A.alive=true;A.born=true;}A.people='gallbund';applyPeople('arverner');declareWar('arverner',f,true);
-     const c=PI.arverner;if(S.prov[c].owner!=='arverner'&&L.length)S.prov[L[0]].owner='arverner';const p0=S.prov[c].owner==='arverner'?c:L[0];if(p0!=null){const a=scenArmy('arverner',p0,[['sword','soldurii'],['sword','soldurii'],['sword','langschw'],['sword','langschw'],['spear'],['cav'],['cav'],['missile']]);a.gen.n='Vercingetorix';a.gen.lvl=4;}
+     const c=PI.arverner;if(S.prov[c].owner!=='arverner'&&L.length)S.prov[L[0]][OWN()]='arverner';const p0=S.prov[c].owner==='arverner'?c:L[0];if(p0!=null){const a=scenArmy('arverner',p0,[['sword','soldurii'],['sword','soldurii'],['sword','langschw'],['sword','langschw'],['spear'],['cav'],['cav'],['missile']]);a.gen.n='Vercingetorix';a.gen.lvl=4;}
      addLog('Vercingetorix ruft die Stämme Galliens zum Aufstand. Mehrere Provinzen fallen ab.',true,'bad');}},
   gold:(f)=>S.turn-S.scen.t0<=50&&!S.scen.flags.bund&&provsOf(f).filter(pi=>['gallien_mitte','gallien_nord'].includes(PROV_DEF[pi].reg)).length>=12}
 };
@@ -10575,8 +10575,8 @@ function startScenario(id){const D=SCEN[id];if(!D)return;newGame(D.slot);S.addon
   S.epochNews=null;S.bookShow=null;S.books=[];for(const f in S.fac)if(S.fac[f])S.fac[f].epPend=null;
   S.scen={id,t0:S.turn,ruhm:0,einfl:D.rules&&D.rules.senat?60:null,flags:{},over:false};S.year=D.year;
   // Besitz
-  const setP=new Set();for(const f in D.own)for(const id2 of D.own[f]){const i=PI[id2];if(i==null)continue;const P=S.prov[i];P.owner=f;P.act=true;P.unrest=0;setP.add(i);const F=S.fac[f];if(!F.alive){F.alive=true;F.born=true;F.gold=Math.max(F.gold||0,200);}}
-  for(const id2 of D.free||[]){const i=PI[id2];if(i==null)continue;const P=S.prov[i];P.owner='frei';P.act=true;P.unrest=0;setP.add(i);}// Provinzen ohne Herrn für die Geschichte
+  const setP=new Set();for(const f in D.own)for(const id2 of D.own[f]){const i=PI[id2];if(i==null)continue;const P=S.prov[i];P[OWN()]=f;P.act=true;P.unrest=0;setP.add(i);const F=S.fac[f];if(!F.alive){F.alive=true;F.born=true;F.gold=Math.max(F.gold||0,200);}}
+  for(const id2 of D.free||[]){const i=PI[id2];if(i==null)continue;const P=S.prov[i];P[OWN()]='frei';P.act=true;P.unrest=0;setP.add(i);}// Provinzen ohne Herrn für die Geschichte
   for(const f in (D.peopleOf||{})){S.fac[f].people=D.peopleOf[f];}
   if(D.cul)S.fac[D.slot].culO=D.cul;
   // Geliehene Reichs-Slots (z. B. Chimor im Slot von Epirus): Kultur aus den Szenario-Provinzen, nicht aus der alten Hauptstadt
@@ -10584,7 +10584,7 @@ function startScenario(id){const D=SCEN[id];if(!D)return;newGame(D.slot);S.addon
   // Verstreute Altbesitze geliehener Slots an den Nachbarn abgeben, Hauptstadt ins Szenario-Gebiet
   {const keep=new Set(Object.keys(D.own));for(const f in D.own){if(f===D.slot||!S.fac[f]||!S.fac[f].culO||f===D.slot)continue;const ids=new Set(D.own[f].map(x=>PI[x]).filter(i=>i!=null));if(!ids.size)continue;
     S.fac[f].capP=[...ids][0];
-    for(let pass=0;pass<4;pass++)for(const i of provsOf(f)){if(ids.has(i))continue;const cnt={};for(const q of ADJ[i]||[]){const o=S.prov[q].owner;if(o&&o!==f&&!keep.has(o)&&S.fac[o]&&S.fac[o].alive)cnt[o]=(cnt[o]||0)+1;}const to=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||provsOf(b).length-provsOf(a).length)[0];if(to){S.prov[i].owner=to;S.prov[i].unrest=Math.max(S.prov[i].unrest||0,2);}}
+    for(let pass=0;pass<4;pass++)for(const i of provsOf(f)){if(ids.has(i))continue;const cnt={};for(const q of ADJ[i]||[]){const o=S.prov[q].owner;if(o&&o!==f&&!keep.has(o)&&S.fac[o]&&S.fac[o].alive)cnt[o]=(cnt[o]||0)+1;}const to=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||provsOf(b).length-provsOf(a).length)[0];if(to){S.prov[i][OWN()]=to;S.prov[i].unrest=Math.max(S.prov[i].unrest||0,2);}}
     S.armies=S.armies.filter(a=>a.f!==f||ids.has(a.p)||S.prov[a.p].owner===f);}}
   for(const f in S.fac)if(S.fac[f]&&typeof S.fac[f].gold==='number')S.fac[f].gold=Math.round(S.fac[f].gold);
   for(const f in S.fac)if(S.fac[f]){delete S.fac[f].cul;delete S.fac[f].rel;delete S.fac[f].culK;}
@@ -11312,7 +11312,7 @@ function hnWahlDo(k){const F=hnFl(),f=S.player;if(F.hn_wahl)return null;F.hn_wah
   const L=S.armies.filter(a=>a.f===f&&a.units.length&&!a.boat&&HN_ITALY.has(hnReg(a.p)));
   for(const a of L){if(a.st==='belagern')try{liftSiege(a);}catch(e){}a.goal=null;a.goalPt=null;try{clearStance(a);}catch(e){}
     a.hnPass={heim:1,t0:S.turn,arr:S.turn+2,day:0,dur:2,wait:0,pl:1,r:'heim',v:100,t:100,m:100,seen:{}};}
-  let n=0;for(const pi of provsOf(f).slice())if(HN_ITALY.has(hnReg(pi))){const P=S.prov[pi];if(S.sieges)delete S.sieges[pi];P.owner='rom';P.unrest=0;P.gar=Math.max(P.gar||0,8);n++;}
+  let n=0;for(const pi of provsOf(f).slice())if(HN_ITALY.has(hnReg(pi))){const P=S.prov[pi];if(S.sieges)delete S.sieges[pi];P[OWN()]='rom';P.unrest=0;P.gar=Math.max(P.gar||0,8);n++;}
   try{refreshOwnership();}catch(e){}
   hnGunstAdd(15);addLog(`Karthago ruft, und Hannibal folgt: ${L.length} Heer${L.length===1?'':'e'} fahren nach Zeugitana (Ankunft in 2 Runden). ${n} Provinz${n===1?'':'en'} in Italien fallen an Rom. Gunst +15.`,true,'info');return'Heimkehr: Ankunft in 2 Runden';}
 function hnWahlRound(){const F=hnFl(),f=S.player;
@@ -11415,7 +11415,7 @@ function defectChance(f,pi){const P=S.prov[pi],o=P.owner;let c=0.2;try{if(provOr
   c+=Math.min(0.2,0.05*((S.fac[f].st&&S.fac[f].st.win)||0)/5);if(armiesAt(pi).some(a=>a.f===o))c-=0.2;return clamp(c,0.05,0.75);}
 function canDefect(f,pi){const P=S.prov[pi],o=P.owner;if(o===f||o==='frei'||o==='horde'||!atWar(f,o))return false;if((P.defT||-99)+6>S.turn)return false;return S.armies.some(a=>a.f===f&&a.units.length&&(a.p===pi||ADJ[a.p].has(pi)));}
 function tryDefect(f,pi){if(!canDefect(f,pi)||S.fac[f].gold<defectCost())return false;S.fac[f].gold-=defectCost();const P=S.prov[pi];P.defT=S.turn;const ok=Math.random()<defectChance(f,pi);
-  if(ok){const o=P.owner;P.owner=f;P.unrest=1;if(ep()===0)P.integ=0;for(const a of S.armies)if(a.p===pi&&a.f===o){const back=[...ADJ[pi]].find(n=>S.prov[n].owner===o);if(back!=null)a.p=back;}if(S.scen&&f===S.player){S.scen.flags.abw=(S.scen.flags.abw||0)+1;try{hnDefected(pi);}catch(e){}}
+  if(ok){const o=P.owner;P[OWN()]=f;P.unrest=1;if(ep()===0)P.integ=0;for(const a of S.armies)if(a.p===pi&&a.f===o){const back=[...ADJ[pi]].find(n=>S.prov[n].owner===o);if(back!=null)a.p=back;}if(S.scen&&f===S.player){S.scen.flags.abw=(S.scen.flags.abw||0)+1;try{hnDefected(pi);}catch(e){}}
     if(f===S.player)addLog(`${PROV_DEF[pi].name} fällt von ${FACTIONS[o].name} ab und schließt sich dir an.`,true,'good');try{refreshOwnership();}catch(e){}}
   else if(f===S.player)addLog(`Die Gesandten in ${PROV_DEF[pi].name} kehren mit leeren Händen zurück.`,true,'info');return ok;}
 function defectHtml(pi){const f=S.player;if(!S||!canDefect(f,pi))return'';return`<div class="row" style="margin:6px 0"><button class="btn" data-act="defect" data-p="${pi}"${S.fac[f].gold>=defectCost()?'':' disabled'}>Zum Abfall bewegen · ${defectCost()} Gold · ${Math.round(defectChance(f,pi)*100)} %</button></div><p class="note" style="margin:2px 0 6px">Gelingt es, wechselt die Provinz zu dir (Unruhe 1), feindliche Heere dort weichen zurück. Misslingt es, ist das Gold verloren. Neuer Versuch nach 6 Runden.</p>`;}
@@ -11517,7 +11517,7 @@ Object.assign(SCEN,{
   rules:{noSubmit:{rom:'Rom oder Zama'}},
   hooks:{0:f=>{hnStart(f);},1:f=>{if(!atWar(f,'rom')){try{declareWar('rom',f,true);}catch(e){}}},
    8:f=>{const c=PI.tarraco!=null&&S.prov[PI.tarraco].owner===f?PI.tarraco:capitalOf(f);const a=scenArmy(f,c,[['cav','elef'],['spear','libyer'],['spear','libyer'],['sword','scutar'],['cav','numid'],['missile','balear']],'Hasdrubal Barkas');a.hasd=true;addLog('Hasdrubal bricht mit einem zweiten Heer nach Italien auf.',true,'info');try{hnHasdStart(a);}catch(e){console.warn('Hasdrubal',e);}},
-   9:f=>{const p=PI.byzacena;const a=scenArmy('rom',p,[['sword','manipel'],['sword','manipel'],['sword','manipel'],['spear','socii'],['cav','numid'],['cav'],['missile']],'Scipio der Jüngere');a.scip=true;S.scen.flags.scip=1;S.prov[p].owner='rom';addLog('Scipio landet in Africa und nimmt Byzacena.',true,'bad');try{hnWahlStart();}catch(e){console.warn('Wahl',e);}}},
+   9:f=>{const p=PI.byzacena;const a=scenArmy('rom',p,[['sword','manipel'],['sword','manipel'],['sword','manipel'],['spear','socii'],['cav','numid'],['cav'],['missile']],'Scipio der Jüngere');a.scip=true;S.scen.flags.scip=1;S.prov[p][OWN()]='rom';addLog('Scipio landet in Africa und nimmt Byzacena.',true,'bad');try{hnWahlStart();}catch(e){console.warn('Wahl',e);}}},
   gold:(f)=>(S.scen.flags.abw||0)>=5&&S.armies.some(a=>a.f===f&&a.units.some(u=>u.v==='elef'))},
  karl:{n:'Karl der Große',sub:'Das Reich der Franken',ep:1,year:768,ypt:0.5,slot:'arverner',people:'frankenreich',turns:80,img:'hist_kaiser',
   desc:'768. König Pippin ist tot, seine Söhne Karl und Karlmann teilen das Frankenreich. Ringsum Sachsen, Langobarden, Basken, Mauren und Awaren. Am Ende dieses Weges steht eine Kaiserkrone in Rom.',win:'Karl stirbt im Januar 814 in Aachen und wird in seiner Kapelle begraben. Sein Sohn Ludwig erbt das Reich, doch unter den Enkeln zerfällt es. Aus den Teilen werden einmal Frankreich und Deutschland. Die Abschriften antiker Bücher aus seinen Schulen bewahren vieles, was sonst verloren wäre.',lose:'Das Frankenreich zerfällt, ehe es ein Kaiserreich werden kann. Sachsen, Langobarden und die Großen des eigenen Landes gehen ihre eigenen Wege. In den Klosterchroniken bleibt Karl einer von vielen Königen.',
@@ -11592,16 +11592,16 @@ Object.assign(SCEN,{
    end:{t:'Saga',img:'vk_kap_heimkehr',txt:'Die Skalden versammeln sich in der Halle und stimmen ihre Lieder an. Zwei Jahrhunderte Fahrten, Kämpfe und Handel sollen zu einer Saga werden. Was soll sie erzählen?',opts:[
      {l:'Vom König des Nordens',d:'Ordnung +2 für 40 Runden',fx:{order:2}},{l:'Vom Schrecken der Küsten',d:'Angriff +12 % für 40 Runden',fx:{atk:0.12}},{l:'Vom Händler zwischen den Welten',d:'Steuern +15 % für 40 Runden',fx:{tax:0.15}}]}},
   christ:['briten','usa','mogul','vijaya','arverner'],
-  hooks:{0:f=>{addLog('Die Nachbarn kennen dich noch nicht: In den ersten 25 Runden erklärt dir kein Reich neu den Krieg. Dein Heer kostet im Feindesland und auf See nur halben Sold.',true,'info');},3:f=>{for(const id of ['trondelag','haelsingland']){const i=PI[id];if(i!=null){S.prov[i].owner=f;}}S.armies.filter(a=>a.f==='polen').forEach(a=>{a.f=f;});try{S.fac.polen.alive=false;}catch(e){}addLog('Das Thing hat entschieden: Die Jarle von Lade folgen dir als König.',true,'good');try{wikGrossesHeer(f);}catch(e){console.warn('Großes Heer',e);}},4:f=>{try{wikAlfred();}catch(e){console.warn('Alfred',e);}},5:f=>{try{wikStep5();}catch(e){console.warn('Wedmore-Phase',e);}}},
+  hooks:{0:f=>{addLog('Die Nachbarn kennen dich noch nicht: In den ersten 25 Runden erklärt dir kein Reich neu den Krieg. Dein Heer kostet im Feindesland und auf See nur halben Sold.',true,'info');},3:f=>{for(const id of ['trondelag','haelsingland']){const i=PI[id];if(i!=null){S.prov[i][OWN()]=f;}}S.armies.filter(a=>a.f==='polen').forEach(a=>{a.f=f;});try{S.fac.polen.alive=false;}catch(e){}addLog('Das Thing hat entschieden: Die Jarle von Lade folgen dir als König.',true,'good');try{wikGrossesHeer(f);}catch(e){console.warn('Großes Heer',e);}},4:f=>{try{wikAlfred();}catch(e){console.warn('Alfred',e);}},5:f=>{try{wikStep5();}catch(e){console.warn('Wedmore-Phase',e);}}},
   gold:(f)=>(S.scen.flags.beute||0)>=1500&&S.scen.flags.vinland}
 });
 Object.assign(SC_COND,{});
 function scenChoice2(act){const Z=S.scen,f=S.player;if(!Z)return;try{scenChoice3(act);}catch(e){console.warn('Geschichte Wahl',e);}
-  if(act==='karl_all'){Z.flags.karlmann=1;for(const i of provsOf('belger'))S.prov[i].owner=f;S.armies.filter(a=>a.f==='belger').forEach(a=>{a.f=f;});try{S.fac.belger.alive=false;}catch(e){}try{declareWar('etrusker',f,true);}catch(e){}addLog('Karl übernimmt das Reich seines Bruders.',true,'good');}
+  if(act==='karl_all'){Z.flags.karlmann=1;for(const i of provsOf('belger'))S.prov[i][OWN()]=f;S.armies.filter(a=>a.f==='belger').forEach(a=>{a.f=f;});try{S.fac.belger.alive=false;}catch(e){}try{declareWar('etrusker',f,true);}catch(e){}addLog('Karl übernimmt das Reich seines Bruders.',true,'good');}
   if(act==='karl_share'){Z.flags.karlmann=1;addMod(f,'order',1,20,'Brüderliche Einigung');}
   if(act==='erbe_eins'){Z.flags.erbe=1;addMod(f,'order',-1,10,'Unruhe im Adel');}
-  if(act==='erbe_teilen'){Z.flags.erbe=1;Z.flags.erbe_teilen=1;const L=provsOf(f).filter(pi=>!isCapProv(pi));const n=Math.floor(L.length/3);const sl='belger';const F=S.fac[sl];F.alive=true;F.born=true;F.people='karlmann';applyPeople(sl);L.slice(-n).forEach(pi=>S.prov[pi].owner=sl);const d=dip(f,sl);d.st='ally';d.rel=60;addLog(`Das Reich wird geteilt: ${n} Provinzen gehen an einen Sohn.`,true,'info');}
-  if(act==='normandie_ja'){Z.flags.normandie=1;const NI=[];for(const id of ['kaleter','lexovier']){const i=PI[id];if(i!=null){const fo=S.prov[i].owner;S.prov[i].owner=f;NI.push([i,fo]);}}try{for(const a of S.armies.slice()){const nj=NI.find(x=>x[0]===a.p&&a.f!==f&&a.f===x[1]);if(!nj)continue;if(a.st==='belagern')liftSiege(a);const seen=new Set([a.p]);let q=[a.p],back=null;while(q.length&&back==null){const nx=[];for(const c of q)for(const n of ADJ[c]){if(seen.has(n)||isSeaLink(c,n))continue;seen.add(n);if(S.prov[n].owner===a.f){back=n;break;}nx.push(n);}q=nx;}if(back!=null){a.p=back;a.pos=null;a.mp=0;}}}catch(e){console.warn('Normandie Heere',e);}try{const d=dip(f,'arverner');d.st='peace';d.truce=10;}catch(e){}}
+  if(act==='erbe_teilen'){Z.flags.erbe=1;Z.flags.erbe_teilen=1;const L=provsOf(f).filter(pi=>!isCapProv(pi));const n=Math.floor(L.length/3);const sl='belger';const F=S.fac[sl];F.alive=true;F.born=true;F.people='karlmann';applyPeople(sl);L.slice(-n).forEach(pi=>S.prov[pi][OWN()]=sl);const d=dip(f,sl);d.st='ally';d.rel=60;addLog(`Das Reich wird geteilt: ${n} Provinzen gehen an einen Sohn.`,true,'info');}
+  if(act==='normandie_ja'){Z.flags.normandie=1;const NI=[];for(const id of ['kaleter','lexovier']){const i=PI[id];if(i!=null){const fo=S.prov[i].owner;S.prov[i][OWN()]=f;NI.push([i,fo]);}}try{for(const a of S.armies.slice()){const nj=NI.find(x=>x[0]===a.p&&a.f!==f&&a.f===x[1]);if(!nj)continue;if(a.st==='belagern')liftSiege(a);const seen=new Set([a.p]);let q=[a.p],back=null;while(q.length&&back==null){const nx=[];for(const c of q)for(const n of ADJ[c]){if(seen.has(n)||isSeaLink(c,n))continue;seen.add(n);if(S.prov[n].owner===a.f){back=n;break;}nx.push(n);}q=nx;}if(back!=null){a.p=back;a.pos=null;a.mp=0;}}}catch(e){console.warn('Normandie Heere',e);}try{const d=dip(f,'arverner');d.st='peace';d.truce=10;}catch(e){}}
   if(act==='normandie_nein'){Z.flags.normandie=1;S.fac[f].gold+=400;Z.flags.beute=(Z.flags.beute||0)+400;}
   if(act==='mikla_garde'){Z.flags.miklagard=1;const c=capitalOf(f);if(c!=null)scenArmy(f,c,[['sword','varanger'],['sword','varanger']],'Harald Hardrada');S.fac[f].gold+=400;}
   if(act==='mikla_handel'){Z.flags.miklagard=1;addMod(f,'tax',0.1,30,'Handel mit Miklagard');}
@@ -12093,7 +12093,7 @@ Object.assign(SCEN,{
    end:{t:'Das goldene Zeitalter',txt:'Harun ar-Raschid hinterlässt ein Reich der Bücher, Märkte und Moscheen. Einen Elefanten hat er Karl dem Großen geschickt, eine Wasseruhr hat die Franken staunen lassen. Was soll bleiben?',opts:[
      {l:'Die Gelehrten',d:'Forschung +20 % für 40 Runden',fx:{rp:0.2}},{l:'Die Märkte',d:'Steuern +15 % für 40 Runden',fx:{tax:0.15}},{l:'Die Grenzfestungen',d:'Garnison +25 % für 40 Runden',fx:{gar:0.25}}]}},
   hooks:{5:f=>{const L=['chorasan','herat','parthien','kerman'].map(id=>PI[id]).filter(i=>i!=null&&S.prov[i].owner===f);if(!L.length)return;const R='polen',F=S.fac[R];F.alive=true;F.born=true;F.people='rafi';applyPeople(R);F.gold=Math.max(F.gold||0,300);
-     for(const i of L){S.prov[i].owner=R;S.prov[i].gar=Math.max(8,S.prov[i].gar);}S.armies.filter(a=>a.f===f&&L.includes(a.p)).forEach(a=>{a.f=R;});scenArmy(R,L[0],[['cav','khurasani'],['cav','harch'],['spear'],['spear'],['missile']],'Rafi ibn al-Layth');
+     for(const i of L){S.prov[i][OWN()]=R;S.prov[i].gar=Math.max(8,S.prov[i].gar);}S.armies.filter(a=>a.f===f&&L.includes(a.p)).forEach(a=>{a.f=R;});scenArmy(R,L[0],[['cav','khurasani'],['cav','harch'],['spear'],['spear'],['missile']],'Rafi ibn al-Layth');
      try{declareWar(R,f,true);}catch(e){}refreshOwnership();addLog('Chorasan erhebt sich gegen den Kalifen.',true,'bad');}},
   gold:f=>(S.scen.flags.gel||0)>=3&&provsOf(f).length>=S.startN},
  saladin:{n:'Saladin',sub:'Der Weg nach Jerusalem',ep:2,year:1169,ypt:0.33,slot:'ptolemaeer',turns:75,img:'hist_kreuzzug',
@@ -12125,7 +12125,7 @@ Object.assign(SCEN,{
      {l:'Der Ruf der Großmut',d:'Ordnung +2 für 40 Runden',fx:{order:2}},{l:'Die Zitadelle von Kairo',d:'Garnison +25 % für 40 Runden',fx:{gar:0.25}},{l:'Das Heer der Mamluken',d:'Angriff +10 % für 40 Runden',fx:{atk:0.1}}]}},
   hooks:{1:f=>{try{const d=dip(f,'seldsch');d.st='peace';d.rel=0;}catch(e){}addLog('Nur ad-Din ist tot. Seine Erben trauen Saladin nicht.',true,'info');},
    3:f=>{try{declareWar(f,'rom',true);}catch(e){}addLog('Krieg mit dem Königreich Jerusalem.',true,'bad');},
-   6:f=>{const R='rom',F=S.fac[R];const ak=PI.phoenikien;if(S.prov[ak].owner!==R){S.prov[ak].owner=R;F.alive=true;}const a=scenArmy(R,ak,[['cav','ritter'],['cav','ritter'],['cav','templer'],['spear','sergeant'],['spear','sergeant'],['missile','armbr'],['missile','lang'],['sword','hellebarde']],'Richard Löwenherz');a.gen.lvl=6;
+   6:f=>{const R='rom',F=S.fac[R];const ak=PI.phoenikien;if(S.prov[ak].owner!==R){S.prov[ak][OWN()]=R;F.alive=true;}const a=scenArmy(R,ak,[['cav','ritter'],['cav','ritter'],['cav','templer'],['spear','sergeant'],['spear','sergeant'],['missile','armbr'],['missile','lang'],['sword','hellebarde']],'Richard Löwenherz');a.gen.lvl=6;
      try{declareWar(R,f,true);}catch(e){}refreshOwnership();addLog('Richard Löwenherz landet bei Akkon.',true,'bad');}},
   gold:f=>S.scen.flags.gnade_ja&&S.prov[PI.judaea].owner===f},
  mongolen:{n:'Der Mongolensturm',sub:'Batu und Subutai im Westen',ep:2,year:1236,ypt:0.12,slot:'osmanen',turns:70,img:'hist_hunnen',
@@ -12290,9 +12290,9 @@ Object.assign(SCEN,{
    {t:'Akt IV · Die Silberflotte',txt:'In Potosí, auf über viertausend Metern Höhe, steht ein Berg aus Silber. Indigene Arbeiter schuften in seinen Stollen unter furchtbaren Bedingungen. Jedes Jahr segeln Galeonen in festen Flotten nach Sevilla, verfolgt von Stürmen und Freibeutern.',g:{gold:3000},rew:{gold:0}}],
    end:{t:'Ein Reich, in dem die Sonne nicht untergeht',txt:'Kastilien ist die erste Weltmacht. Unter König Philipp sagt man, in seinem Reich gehe die Sonne nicht unter. Was soll bleiben?',opts:[
      {l:'Die Universitäten',d:'Forschung +20 % für 40 Runden',fx:{rp:0.2}},{l:'Die Silberflotte',d:'Steuern +15 % für 40 Runden',fx:{tax:0.15}},{l:'Die Tercios',d:'Angriff +10 % für 40 Runden',fx:{atk:0.1}}]}},
-  hooks:{3:f=>{const v=PI.veracruz;S.prov[v].owner=f;S.prov[v].act=true;S.known[v]=true;scenArmy(f,v,[['sword','conquist'],['sword','conquist'],['missile','arkebus'],['cav','kuerass'],['spear','tlaxcal'],['spear','tlaxcal'],['spear','tlaxcal']],'Hernán Cortés');
+  hooks:{3:f=>{const v=PI.veracruz;S.prov[v][OWN()]=f;S.prov[v].act=true;S.known[v]=true;scenArmy(f,v,[['sword','conquist'],['sword','conquist'],['missile','arkebus'],['cav','kuerass'],['spear','tlaxcal'],['spear','tlaxcal'],['spear','tlaxcal']],'Hernán Cortés');
      REG.neuspanien.provs.forEach(i=>S.known[i]=true);try{declareWar(f,'azteken',true);discover();}catch(e){}refreshOwnership();addLog('Cortés landet in Villa Rica.',true,'good');},
-   5:f=>{const v=PI.cajamarca;if(S.prov[v].owner!==f){S.prov[v].owner=f;}S.known[v]=true;scenArmy(f,v,[['sword','conquist'],['sword','conquist'],['missile','arkebus'],['cav','kuerass']],'Francisco Pizarro');REG.peru.provs.forEach(i=>S.known[i]=true);
+   5:f=>{const v=PI.cajamarca;if(S.prov[v].owner!==f){S.prov[v][OWN()]=f;}S.known[v]=true;scenArmy(f,v,[['sword','conquist'],['sword','conquist'],['missile','arkebus'],['cav','kuerass']],'Francisco Pizarro');REG.peru.provs.forEach(i=>S.known[i]=true);
      try{declareWar(f,'inka',true);discover();}catch(e){}refreshOwnership();addLog('Pizarro steht in Cajamarca.',true,'good');}},
   gold:f=>['tenochtitlan','cusco'].every(id=>S.prov[PI[id]].owner===f)&&S.turn-S.scen.t0<=70},
  portugal:{n:'Portugal',sub:'Der Seeweg nach Indien',ep:3,year:1487,ypt:0.33,slot:'lusitaner',turns:75,img:'t_ostindien',
@@ -12320,7 +12320,7 @@ Object.assign(SCEN,{
    {t:'Akt IV · Pfeffer und Zimt',txt:'Am Tejo entsteht die Casa da Índia, wo jedes Pfefferkorn gewogen und versteuert wird. Lissabon wird zum reichsten Hafen Europas, und Händler aus Antwerpen und Genua kommen hierher statt nach Venedig.',g:{gold:2500},rew:{gold:0}}],
    end:{t:'Das Reich der Häfen',txt:'Von Lissabon bis Macau reicht eine Kette von Festungen und Häfen. Ein kleines Land am Rand Europas hat die Welt umspannt. Was soll bleiben?',opts:[
      {l:'Die Karavellen',d:'Angriff +10 % für 40 Runden',fx:{atk:0.1}},{l:'Die Casa da Índia',d:'Steuern +15 % für 40 Runden',fx:{tax:0.15}},{l:'Die Seekarten',d:'Forschung +20 % für 40 Runden',fx:{rp:0.2}}]}},
-  hooks:{4:f=>{const m=PI.malabar;if(S.prov[m].owner!==f){S.prov[m].owner=f;S.prov[m].act=true;}S.known[m]=true;scenArmy(f,m,[['missile','arkebus'],['missile','arkebus'],['spear','pikenier'],['sword','landsk'],['art','feldkan']],'Afonso de Albuquerque');
+  hooks:{4:f=>{const m=PI.malabar;if(S.prov[m].owner!==f){S.prov[m][OWN()]=f;S.prov[m].act=true;}S.known[m]=true;scenArmy(f,m,[['missile','arkebus'],['missile','arkebus'],['spear','pikenier'],['sword','landsk'],['art','feldkan']],'Afonso de Albuquerque');
      try{declareWar(f,'pontus',true);discover();}catch(e){}refreshOwnership();addLog('Albuquerque landet in Calicut.',true,'good');}},
   gold:f=>faktOf(f).length>=5},
  ostindien:{house:'Clive',cul:'britisch',n:'Die Ostindien-Kompanie',sub:'Kaufleute mit Kanonen',ep:3,year:1757,ypt:0.33,slot:'usa',turns:75,img:'t_ostindien',
@@ -12523,7 +12523,7 @@ Object.assign(SCEN,{
      const c=capitalOf(f);if(c!=null)scenArmy(f,c,[['sword','grenad'],['sword','grenad'],['cav','kuerass'],['cav','husar'],['art','feldkan']],'Kurt Christoph von Schwerin');
      try{declareWar(f,'boier',true);}catch(e){}addLog('Krieg um Schlesien.',true,'bad');},
    8:f=>{try{S.fac.arverner.people='frankreich_kaiser';applyPeople('arverner');}catch(e){}
-     for(const id of ['chatten','hermunduren']){const i=PI[id];if(i!=null&&S.prov[i].owner!==f)S.prov[i].owner='arverner';}try{refreshOwnership();}catch(e){}
+     for(const id of ['chatten','hermunduren']){const i=PI[id];if(i!=null&&S.prov[i].owner!==f)S.prov[i][OWN()]='arverner';}try{refreshOwnership();}catch(e){}
      try{declareWar('arverner',f,true);}catch(e){}const j=PI.hermunduren;if(j!=null&&S.prov[j].owner==='arverner')scenArmy('arverner',j,[['sword','grenad'],['sword','grenad'],['spear'],['spear'],['spear'],['missile'],['cav','kuerass'],['cav','husar'],['art','feldkan'],['art','feldkan']],'Napoleon Bonaparte');
      addLog('Napoleon marschiert durch Thüringen auf Berlin.',true,'bad');}},
   gold:f=>S.scen.flags.hug&&PI.lugier!=null&&S.prov[PI.lugier].owner===f&&S.turn-S.scen.t0<=70}
@@ -12803,7 +12803,7 @@ function wikDanelag(){const Z=S.scen,F=Z.flags,f=S.player;if(F.danelag!=null)ret
   // Belagerungen zwischen den Vertragsparteien enden
   try{for(const a of S.armies.slice())if((a.f===f||a.f==='usa')&&a.st==='belagern'&&a.sieg!=null){const o=S.prov[a.sieg]&&S.prov[a.sieg].owner;if((a.f===f&&o==='usa')||(a.f==='usa'&&o===f))liftSiege(a);}}catch(e){}
   try{makePeace(f,'usa');}catch(e){}const d=dip(f,'usa');d.truce=WIK.peace;d.nap=S.turn+WIK.peace;
-  const mv=(pi,to)=>{const P=S.prov[pi];if(S.sieges&&S.sieges[pi])delete S.sieges[pi];P.owner=to;P.build=null;P.build2=null;P.q=null;P.prot=null;P.rebel=0;P.unrest=Math.max(P.unrest||0,1);P.uw='Grenzvertrag';P.gar=Math.max(P.gar,2);};
+  const mv=(pi,to)=>{const P=S.prov[pi];if(S.sieges&&S.sieges[pi])delete S.sieges[pi];P[OWN()]=to;P.build=null;P.build2=null;P.q=null;P.prot=null;P.rebel=0;P.unrest=Math.max(P.unrest||0,1);P.uw='Grenzvertrag';P.gar=Math.max(P.gar,2);};
   toMe.forEach(pi=>mv(pi,f));toWes.forEach(pi=>mv(pi,'usa'));
   // Heere stehen nicht im Land der anderen Seite
   for(const a of S.armies.slice()){const o=S.prov[a.p].owner;if(a.boat)continue;if((a.f===f&&o==='usa')||(a.f==='usa'&&o===f))wikRelocate(a);}
@@ -12847,7 +12847,7 @@ const SCX={
   revive(slot,people,ids,units,gen){const f=S.player,F=S.fac[slot];if(!F)return null;let pi=null;
     if(F.alive&&provsOf(slot).length)pi=capitalOf(slot)??provsOf(slot)[0];
     else{for(const id of ids){const i=PI[id];if(i!=null&&S.prov[i].owner!==f){pi=i;break;}}if(pi==null)return null;
-      const P=S.prov[pi];P.owner=slot;P.act=true;P.unrest=0;P.build=null;Object.assign(F,{alive:true,born:true,gold:Math.max(F.gold||0,300)});if(!F.tech)F.tech={};try{grantOldTechs(F,ep());}catch(e){}F.capP=pi;}
+      const P=S.prov[pi];P[OWN()]=slot;P.act=true;P.unrest=0;P.build=null;Object.assign(F,{alive:true,born:true,gold:Math.max(F.gold||0,300)});if(!F.tech)F.tech={};try{grantOldTechs(F,ep());}catch(e){}F.capP=pi;}
     if(people&&F.people!==people){F.people=people;try{applyPeople(slot);}catch(e){}}
     const a=units?scenArmy(slot,pi,units,gen):null;try{refreshOwnership();}catch(e){}return a;},
   war(a,b){try{const d=dip(a,b);if(d.st==='ally')d.st='peace';declareWar(a,b,true);}catch(e){}}};
@@ -13370,11 +13370,11 @@ Object.assign(SCEN,{
   hooks:{0:f=>{S.scen.yoff=0;S.hau=null;hauSt();const i=PI.irokesen;if(i!=null){const P=S.prov[i];P.b.walls=Math.max(P.b.walls||0,1);P.gar=Math.max(P.gar||0,12);}addLog('Der Friedensstifter und Hiawatha brechen auf. Die Mohawk haben das Große Gesetz angenommen.',true,'good');},
    2:f=>{const H=hauSt();addLog('Am Ratsfeuer von Onondaga sitzen nun drei Nationen.',true,'good');},
    3:f=>{hauYear(1609);const nl=SCX.revive('bithynien','niederlande',['newyork','pennsylvanien','neuengland'],[['spear'],['missile']],'Fort Oranje');const fr=SCX.revive('zhao','neufrankreich',['quebec','akadien','montreal'],[['spear'],['missile']],'Samuel de Champlain');
-     for(const[x,ids]of[['zhao',['akadien']]])for(const id of ids){const k=PI[id];if(k!=null&&S.prov[k].owner==='frei'){S.prov[k].owner=x;S.prov[k].act=true;}}try{refreshOwnership();}catch(e){}
+     for(const[x,ids]of[['zhao',['akadien']]])for(const id of ids){const k=PI[id];if(k!=null&&S.prov[k].owner==='frei'){S.prov[k][OWN()]=x;S.prov[k].act=true;}}try{refreshOwnership();}catch(e){}
      for(const x of['bithynien','zhao']){try{const d=dip(f,x);d.st='peace';d.rel=Math.max(d.rel||0,30);}catch(e){}}addLog('Niederländer am Hudson, Franzosen am Sankt-Lorenz-Strom: Fremde wollen Biberpelze.',true,'info');},
    4:f=>{hauYear(1649);const Z=S.scen;Z.flags.hauFree=1;SCX.war(f,'epirus');Z.flags.hauFree=0;try{relAdd('epirus','zhao',30,'Pelzbund');}catch(e){}addLog('Der Krieg um den Pelzhandel mit den Wendat beginnt.',true,'bad');},
    5:f=>{hauYear(1664);try{if(dip(f,'epirus').st==='war')makePeace(f,'epirus');}catch(e){}addMod(f,'order',1,10,'Aufgenommene Wendat');const en=SCX.revive('qi','england',['neuengland'],[['spear'],['missile'],['art']],'Edmund Andros');
-     {const k=PI.newyork;if(k!=null&&S.prov[k].owner==='bithynien'){S.prov[k].owner='qi';try{refreshOwnership();}catch(e){}}}try{const d=dip(f,'qi');d.st='peace';d.rel=Math.max(d.rel||0,45);}catch(e){}addLog('Die Engländer übernehmen Neu-Niederland und bieten die Kovenantkette an.',true,'info');},
+     {const k=PI.newyork;if(k!=null&&S.prov[k].owner==='bithynien'){S.prov[k][OWN()]='qi';try{refreshOwnership();}catch(e){}}}try{const d=dip(f,'qi');d.st='peace';d.rel=Math.max(d.rel||0,45);}catch(e){}addLog('Die Engländer übernehmen Neu-Niederland und bieten die Kovenantkette an.',true,'info');},
    6:f=>{hauYear(1687);const Z=S.scen;Z.flags.hauFree=1;SCX.war('zhao',f);Z.flags.hauFree=0;try{const H=hauSt();H.e=Math.max(H.e,52);}catch(e){}addLog('Neufrankreich führt Krieg gegen den Bund. Am Ratsfeuer wird über eine Gesandtschaft beraten.',true,'bad');}},
   gold:f=>{try{const H=hauSt();return hauJoined().length>=5&&SCX.own('huronen',f)&&H.e>=60;}catch(e){return false;}}}});
 function scenChoiceHau(act){const Z=S.scen,f=S.player;if(!Z||Z.id!=='haudenosaunee')return;const H=hauSt();
@@ -13425,7 +13425,7 @@ function scenChoice3(act){const Z=S.scen,f=S.player;if(!Z)return;try{scenChoiceD
   case 'mong_horde':Z.flags.kurultai=1;scenFame(f,20);mod('order',1,30,'Die Goldene Horde');break;
   case 'ven_zara':{Z.flags.zara=1;const v=PI.venetien;if(S.prov[v].owner===f)scenArmy(f,v,[['cav','ritter'],['cav','feudal'],['spear','sergeant']],'Bonifatius von Montferrat');try{declareWar(f,'iberer',true);}catch(e){}refreshOwnership();break;}
   case 'ven_geld':Z.flags.zara=1;F.gold+=600;try{declareWar(f,'iberer',true);}catch(e){}break;
-  case 'ven_haefen':Z.flags.teilung=1;for(const id of ['kreta','messenien']){const i=PI[id];if(i!=null&&S.prov[i].owner!==f){const o=S.prov[i].owner;S.prov[i].owner=f;S.armies.filter(a=>a.p===i&&a.f===o).forEach(a=>{a.units=[];});}}try{removeEmpty();}catch(e){}refreshOwnership();break;
+  case 'ven_haefen':Z.flags.teilung=1;for(const id of ['kreta','messenien']){const i=PI[id];if(i!=null&&S.prov[i].owner!==f){const o=S.prov[i].owner;S.prov[i][OWN()]=f;S.armies.filter(a=>a.p===i&&a.f===o).forEach(a=>{a.units=[];});}}try{removeEmpty();}catch(e){}refreshOwnership();break;
   case 'ven_gold':Z.flags.teilung=1;F.gold+=1000;break;
   case 'nap_aegypten':if(!pay(500))return;Z.flags.aegypten=1;scenFame(f,25);mod('rp',0.15,30,'Gelehrte aus Ägypten');break;
   case 'nap_bleiben':Z.flags.aegypten=1;F.gold+=400;break;
@@ -13433,12 +13433,12 @@ function scenChoice3(act){const Z=S.scen,f=S.player;if(!Z)return;try{scenChoiceD
   case 'nap_konsul':Z.flags.kaiser=1;mod('tax',0.1,30,'Konsulat');break;
   case 'nap_sperre':Z.flags.sperre=1;try{const d=dip(f,'briten');d.trade=false;}catch(e){}mod('tax',-0.05,20,'Kontinentalsperre');scenFame(f,10);break;
   case 'nap_schmuggel':Z.flags.sperre=1;mod('tax',0.1,20,'Schmuggel');break;
-  case 'kast_kolumbus':{if(!pay(300))return;Z.flags.kolumbus=1;const h=PI.hispaniola;S.prov[h].owner=f;S.prov[h].act=true;REG.karibik.provs.forEach(i=>S.known[i]=true);scenArmy(f,h,[['sword','conquist'],['missile','arkebus']],'Kolumbus');try{discover();}catch(e){}refreshOwnership();addLog('Kolumbus landet auf La Española.',true,'good');break;}
+  case 'kast_kolumbus':{if(!pay(300))return;Z.flags.kolumbus=1;const h=PI.hispaniola;S.prov[h][OWN()]=f;S.prov[h].act=true;REG.karibik.provs.forEach(i=>S.known[i]=true);scenArmy(f,h,[['sword','conquist'],['missile','arkebus']],'Kolumbus');try{discover();}catch(e){}refreshOwnership();addLog('Kolumbus landet auf La Española.',true,'good');break;}
   case 'kast_gesetze':Z.flags.encomienda=1;mod('order',2,30,'Die Neuen Gesetze');mod('tax',-0.05,30,'Die Neuen Gesetze');break;
   case 'kast_encomienda':Z.flags.encomienda=1;mod('tax',0.15,30,'Encomienda');unrestIn(REG.neuspanien.provs.map(i=>PROV_DEF[i].id),3);break;
   case 'por_dias':if(!pay(200))return;Z.flags.kap=1;['swahili','madagaskar','simbabwe'].forEach(r=>REG[r]&&REG[r].provs.forEach(i=>S.known[i]=true));try{discover();}catch(e){}addLog('Dias umrundet das Kap der Guten Hoffnung.',true,'good');break;
   case 'por_gama':{if(!pay(400))return;Z.flags.gama=1;['sued_r','dekkan_r','gujarat_r'].forEach(r=>REG[r]&&REG[r].provs.forEach(i=>S.known[i]=true));const m=PI.malabar;if(S.prov[m].owner!==f)S.prov[m].fakt=f;try{discover();}catch(e){}addLog('Vasco da Gama erreicht Calicut.',true,'good');break;}
-  case 'por_cabral':{Z.flags.cabral=1;const b=PI.bahia;S.prov[b].owner=f;S.prov[b].act=true;REG.brasilien.provs.forEach(i=>S.known[i]=true);try{discover();}catch(e){}refreshOwnership();break;}
+  case 'por_cabral':{Z.flags.cabral=1;const b=PI.bahia;S.prov[b][OWN()]=f;S.prov[b].act=true;REG.brasilien.provs.forEach(i=>S.known[i]=true);try{discover();}catch(e){}refreshOwnership();break;}
   case 'por_holz':Z.flags.cabral=1;F.gold+=300;break;
   case 'eic_diwani':Z.flags.diwani=1;mod('tax',0.2,30,'Diwani von Bengalen');Z.einfl=(Z.einfl||0)+20;break;
   case 'eic_nawab':Z.flags.diwani=1;mod('order',1,30,'Nawab als Partner');break;
@@ -13970,7 +13970,7 @@ function newGame(player){COFF=null;
   S.addons=Object.assign({},ADDON_SEL);migrate(S);seedBuildings();initDiplomacy();S.diff=startDiff;S.bdiff=startBDiff;initFaith(S,true);
   startArmies().forEach(a=>createArmy(a.f,a.p,a.u,1));
   // Ausgeschaltete Kapitel: deren Völker beginnen nicht auf der Karte (außer man spielt sie selbst)
-  for(const f in SPAWN_PK){if(f===player||!S.fac[f]||!S.fac[f].alive||S.addons[SPAWN_PK[f]]!==false)continue;S.prov.forEach(P=>{if(P.owner===f)P.owner='frei';});S.armies=S.armies.filter(a=>a.f!==f);S.fac[f].alive=false;S.fac[f].born=false;}
+  for(const f in SPAWN_PK){if(f===player||!S.fac[f]||!S.fac[f].alive||S.addons[SPAWN_PK[f]]!==false)continue;S.prov.forEach(P=>{if(P.owner===f)P[OWN()]='frei';});S.armies=S.armies.filter(a=>a.f!==f);S.fac[f].alive=false;S.fac[f].born=false;}
   S.known=PROV_DEF.map(()=>false);if(S.fac[S.player]){/* Bekannte Reiche zu Beginn: nur der eigene Kontinent (vorher fälschlich alle Reiche der Welt) */const M={},c0=capitalOf(S.player),th=c0!=null&&PCENTER[c0]?PCENTER[c0].th:null;S.prov.forEach((P,i)=>{if(P.owner&&P.owner!=='frei'&&P.owner!==S.player&&PCENTER[i]&&PCENTER[i].th===th)M[P.owner]=true;});S.fac[S.player].met=M;}discover();try{S.startN=provsOf(S.player).length;}catch(e){}
   addLog(`${FACTIONS[player].name} betritt die Bühne der Geschichte.`,true,'info');
 }
@@ -13982,7 +13982,10 @@ function createArmy(f,pi,roles,mp){
 }
 const getArmy=id=>S.armies.find(a=>a.id===id);
 const armiesAt=pi=>S.armies.filter(a=>a.p===pi&&!a.boat);
-function provsOf(f){const o=[];S.prov.forEach((p,i)=>{if(p.owner===f)o.push(i);});return o;}
+// Provinzen eines Reichs (22.12.): Verzeichnis je Besitzstand statt Suche über alle Provinzen; jede Zuweisung läuft über X[OWN()]=…, zur Sicherheit verfällt es nach 40 ms
+var PRV,PRI;function OWN(){PRV=(PRV||0)+1;return'owner';}
+function provIdx(){if(!PRI)PRI={v:-1,p:null,t:0,m:null};PRV=PRV||0;const t=performance.now();if(PRI.v!==PRV||PRI.p!==S.prov||t-PRI.t>40){const m=new Map(),L=S.prov;for(let i=0;i<L.length;i++){const o=L[i].owner,q=m.get(o);if(q)q.push(i);else m.set(o,[i]);}PRI={v:PRV,p:L,t,m};}return PRI.m;}
+function provsOf(f){const q=provIdx().get(f);return q?q.slice():[];}
 /* ===================== HEER & FELDZÜGE (Phase 1): Heeresgröße, Moral, Kriegsmüdigkeit, Kriegsstand, Ruhm, Musterung ===================== */
 // Heeresgröße wächst mit der Epoche: Antike und Völkerwanderung 10, Mittelalter und Frühe Neuzeit 12, Napoleonisches Zeitalter 14 Einheiten
 function armyMax(f){const e=S?ep():0;return e>=4?14:e>=2?12:10;}
@@ -14285,6 +14288,7 @@ const RUL_TRAITS={
 // v263 (22.12.): Kampagnenkarte vertieft – Gewanne mit Streifenfeldern (Neuzeit: Hecken) um Städte und Dörfer, Dorfwege, Flüsse mit Strömung und Ufer, Festungsgürtel im Maßstab, Oppida statt Zeltburgen, verwüstetes Land fleckig statt schwarz, Hänge heller, Herbst und Vieh ruhiger.
 // v264 (22.12.): Echtzeitschlacht – Stadt im Hintergrund neu (Straßenzeilen mit Fassaden, Dächern, Wahrzeichen je Epoche, Mauer mit Tor und Türmen), Krater und Erdfontänen, Kugeltreffer in der Mauer, nach Belagerung Breschen und brennende Häuser.
 // v265 (22.12.): Sturm auf die Stadt in der neuen Echtzeitschlacht – Tor rammen, Leitern anlegen, Breschen schießen (auf Tor oder Mauer tippen), Kampf auf dem Platz, Marktplatz 45 s halten; Stadtfarben gedeckter.
+// v266 (22.12.): Schneller – Besitzverzeichnis statt Provinzsuche (provIdx, Zuweisung über X[OWN()]=), Städte erst beim Heranfahren aufbauen (c.alt), Heeresfiguren der Karte ohne unnötige Texturen, Heeresmarken nur bei Änderung neu.
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
@@ -14581,7 +14585,7 @@ function dynRevolt(f,k){const D=dynOf(f),cap=capitalOf(f),c=cap!=null?PROV_DEF[c
   if(own.length<5||!c){addMod(f,'order',-3,6,'Thronstreit');if(f===S.player)addLog(`${k.n} sammelt Anhänger gegen ${D.ruler.n}. Das Reich ist zu klein für eine Spaltung, doch der Adel ist zerstritten: Ordnung −3 für 6 Runden.`,true,'bad');return[];}
   const L=own.filter(pi=>pi!==cap&&!isCapProv(pi)&&!armiesAt(pi).some(a=>a.f===f)).map(pi=>[pi,(PROV_DEF[pi].lon-c.lon)**2+(PROV_DEF[pi].lat-c.lat)**2]).sort((a,b)=>b[1]-a[1]);
   const n=Math.min(3,Math.max(1,Math.round(own.length*0.12))),ps=L.slice(0,n).map(x=>x[0]);
-  for(const pi of ps){const P=S.prov[pi];P.owner='frei';P.gar=Math.max(P.gar||0,Math.ceil(garMax(pi)*0.8));P.unrest=0;P.rebel=0;P.build=null;P.flip=S.turn;P.flipFrom=f;P.pret=k.n;}
+  for(const pi of ps){const P=S.prov[pi];P[OWN()]='frei';P.gar=Math.max(P.gar||0,Math.ceil(garMax(pi)*0.8));P.unrest=0;P.rebel=0;P.build=null;P.flip=S.turn;P.flipFrom=f;P.pret=k.n;}
   addMod(f,'order',-2,8,'Thronstreit');D.pret={n:k.n,ps,t:S.turn};
   if(f===S.player){addLog(`Thronstreit: ${k.n} lässt sich zum Gegenkönig ausrufen. ${ps.map(pi=>PROV_DEF[pi].name).join(', ')} ${ps.length>1?'fallen':'fällt'} von dir ab. Erobere ${ps.length>1?'sie':'sie'} zurück, um den Streit zu beenden.`,true,'bad');try{chronAdd('lost',`Thronstreit: ${k.n} ruft sich zum Gegenkönig aus`);}catch(e){}}
   else if(knows(f))addLog(`In ${FACTIONS[f].name} ruft sich ${k.n} zum Gegenkönig aus. ${ps.length} Provinz${ps.length>1?'en':''} sagen sich los.`,false);return ps;}
@@ -14791,7 +14795,7 @@ function showConquest(){if(!S||!S.capQ||!S.capQ.length||!$('#modal').hidden||BAT
   const d=PROV_DEF[pi];showModal(`${heroHtml('ev_conq',S.turn+'_'+pi,true)}<p class="eyebrow" style="margin:0 0 6px">Eroberung</p><h2>${esc(d.city)} ist gefallen</h2><p class="sub">${esc(d.name)} · ${fmtYear(S.year)}</p><p>Was geschieht mit der Stadt?</p><div class="list">${Object.keys(CONQ).map(k=>`<div class="rcard"><b>${CONQ[k].n}${k!=='besetzen'?` · +${conqGold(pi,k)} Gold`:''}</b><small>${CONQ[k].d}</small></div>`).join('')}</div>`,
     Object.keys(CONQ).map(k=>({label:CONQ[k].n,cls:k==='besetzen'?'primary':'',fn:()=>{applyConquest(S.player,pi,k);AUDIO.sfx(k==='besetzen'?'click':'coin');refreshOwnership();refresh();setTimeout(showConquest,50);}})));}
 function captureBySiege(a,ti){faithReset();const P=S.prov[ti],prev=P.owner,s=S.sieges[ti];try{const _cn=PROV_DEF[ti].city||PROV_DEF[ti].name;if(a.f===S.player)chronAdd('conq',`${_cn} nach Belagerung eingenommen`);else if(prev===S.player)chronAdd('lost',`${_cn} fällt nach Belagerung an ${FACTIONS[a.f].name}`);}catch(e){}stat(a.f,'siege');if(prev!=='frei'){stat(a.f,'conq');a.hold=S.turn+1;const dw=dip(a.f,prev);dw.won=dw.won||{};dw.won[a.f]=(dw.won[a.f]||0)+1;try{warNote(a.f,prev,10);wwAdd(prev,2);fameRefresh(a);}catch(e){}}delete S.sieges[ti];provNews(prev,'lost',ti,a.f);provNews(a.f,'conq',ti,prev);
-  const _wc=holdConq(a.f)&&isCapP(ti);P.tier=Math.max(0,(P.tier||0)-1);P.tierP=0;shCut(P,0.6,0.4);P.owner=a.f;try{epochKit(ti);}catch(e){}P.gar=Math.max(2,Math.round(garMax(ti)*0.3));P.build=null;P.build2=null;P.pop=Math.max(0.6,P.pop*0.9);P.unrest=(hasTech(a.f,'citizenship')?1.5:3)+(!S.scen&&P.cul&&P.cul!==facCul(a.f)?1:0);P.uw='Eroberung';P.rebel=0;if(holdConq(a.f)){P.gar=Math.max(2,Math.round(garMax(ti)*0.6));P.unrest=Math.min(P.unrest,2);holdCapFall(a.f,prev,_wc,ti);}
+  const _wc=holdConq(a.f)&&isCapP(ti);P.tier=Math.max(0,(P.tier||0)-1);P.tierP=0;shCut(P,0.6,0.4);P[OWN()]=a.f;try{epochKit(ti);}catch(e){}P.gar=Math.max(2,Math.round(garMax(ti)*0.3));P.build=null;P.build2=null;P.pop=Math.max(0.6,P.pop*0.9);P.unrest=(hasTech(a.f,'citizenship')?1.5:3)+(!S.scen&&P.cul&&P.cul!==facCul(a.f)?1:0);P.uw='Eroberung';P.rebel=0;if(holdConq(a.f)){P.gar=Math.max(2,Math.round(garMax(ti)*0.6));P.unrest=Math.min(P.unrest,2);holdCapFall(a.f,prev,_wc,ti);}
   a.p=ti;a.st=null;a.sieg=null;a.mp=0;const G=S.fac[a.f];G.gains=(G.gains||[]).filter(t=>S.turn-t<12);G.gains.push(S.turn);genXP(a,70);genDeed(a,'c');try{conquestDecide(a,ti);}catch(e){console.warn('Eroberung',e);}
   addLog(`${PROV_DEF[ti].name} ergibt sich nach ${s?s.t:'einigen'} Runden Belagerung ${FACTIONS[a.f].name}.`,a.f===S.player||prev===S.player,a.f===S.player?'good':prev===S.player?'bad':'info');checkElimination();}
 // Mindestbelagerung: Dörfer und Marktflecken ohne Mauern lassen sich direkt stürmen, Städte und ummauerte Orte erst nach Belagerung
@@ -14863,7 +14867,7 @@ const CRISES=[
   {id:'tataren',ep:3,after:10,people:'krimkhanat',lon:34.5,lat:46,np:3,armies:4,size:10,roles:['cav','cav','missile','missile','spear'],dur:16,title:'Der Tatarensturm',text:'Reiterscharen von der Krim fallen in die Länder am Schwarzen Meer ein.'},
   {id:'revolution',ep:4,after:8,people:'rebellen',dom:true,np:3,armies:3,size:9,roles:['spear','spear','missile','missile','cav','art'],dur:16,title:'Volksaufstand',text:'Im größten Reich der Welt erheben sich die Massen gegen ihre Herren. Revolutionsheere marschieren.'},
 ];
-function dissolveHorde(){const F=S.fac.horde;if(!F||!F.alive)return;for(const pi of provsOf('horde')){const P=S.prov[pi];P.owner='frei';P.gar=Math.max(P.gar,Math.round(garMax(pi)*0.6));}
+function dissolveHorde(){const F=S.fac.horde;if(!F||!F.alive)return;for(const pi of provsOf('horde')){const P=S.prov[pi];P[OWN()]='frei';P.gar=Math.max(P.gar,Math.round(garMax(pi)*0.6));}
   S.armies=S.armies.filter(a=>a.f!=='horde');if(S.sieges)for(const k in S.sieges)if(S.sieges[k].f==='horde')delete S.sieges[k];F.alive=false;addLog(`${FACTIONS.horde.name}: Der Heerzug zerfällt. Die Länder fallen an die freien Völker zurück.`,true,'good');}
 function hordeActive(){const F=S.fac.horde;return!!(F&&F.alive);}
 function crisisRound(){if(S.scen)return;S.crisis=S.crisis||{};const F=S.fac.horde;
@@ -14880,7 +14884,7 @@ function spawnCrisis(C,PL){let lon=C.lon,lat=C.lat,victim=null;
   const tg=PL&&PL.tgt&&alive(PL.tgt)?PL.tgt:null,hk=tg&&isHumanP(tg)?pk1F():1,szM=(tg?1+Math.min(0.5,0.1*Math.floor(provsOf(tg).length/10))*hk:1)*(tg&&isHumanP(tg)?epF('inv'):1),nA=tg&&isHumanP(tg)&&hk<1?Math.max(1,C.armies-1):C.armies;
   const F=S.fac.horde;Object.assign(F,{alive:true,born:true,people:C.people,gold:300,res:null,saved:{},taxRate:'normal',hz:{id:C.id,t0:S.turn,dur:C.dur,tgt:tg},tech:{},store:{},gains:[]});
   grantOldTechs(F,ep());applyPeople('horde');
-  for(const pi of ps){const P=S.prov[pi],prev=P.owner;P.owner='horde';P.gar=4;P.build=null;P.unrest=0;for(const a of S.armies)if(a.p===pi&&a.f!=='horde'){const back=[...ADJ[pi]].find(n=>S.prov[n].owner===a.f);if(back!=null)a.p=back;else a.units=[];}
+  for(const pi of ps){const P=S.prov[pi],prev=P.owner;P[OWN()]='horde';P.gar=4;P.build=null;P.unrest=0;for(const a of S.armies)if(a.p===pi&&a.f!=='horde'){const back=[...ADJ[pi]].find(n=>S.prov[n].owner===a.f);if(back!=null)a.p=back;else a.units=[];}
     if(prev!=='frei'&&prev!==S.player&&provsOf(prev).length===0)checkElimination();}
   removeEmpty();
   for(let k=0;k<nA;k++){const pi=ps[k%ps.length],roles=[];for(let j=0;j<Math.min(16,Math.round(C.size*szM));j++)roles.push(C.roles[j%C.roles.length]);const a=createArmy('horde',pi,roles,1);a.gen.lvl=3;a.gen.xp=GEN_LV[2];for(const u of a.units)u.xp=200;}
@@ -15753,7 +15757,7 @@ function agentRound(f){const L=agentsOf(f);for(const ag of L.slice()){
     else if(ag.act==='unruhe'){if(provOrder(pi)<0)P.rebel=Math.max(P.rebel||0,1);P.unrest=Math.min(8,(P.unrest||0)+3);P.uw='Aufwiegler';}
     else if(ag.act==='netz'){const F=S.fac[f];F.net=F.net||{};F.net[owner]=true;if(me)for(const q of provsOf(owner))S.known[q]=true;}
     else if(ag.act==='bez'){relAdd(f,owner,(10),'Einflussnahme');}
-    else if(ag.act==='beste'){const prev=owner;provNews(prev,'lost',pi,f);P.owner=f;P.unrest=Math.max(P.unrest||0,2);P.uw='Eroberung';P.gar=Math.max(2,Math.round(P.gar*0.6));P.build=null;const G=S.fac[f];G.gains=(G.gains||[]).filter(t=>S.turn-t<12);G.gains.push(S.turn);if(prev!=='frei')relAdd(f,prev,-(25),'Provinz erobert');checkElimination();}
+    else if(ag.act==='beste'){const prev=owner;provNews(prev,'lost',pi,f);P[OWN()]=f;P.unrest=Math.max(P.unrest||0,2);P.uw='Eroberung';P.gar=Math.max(2,Math.round(P.gar*0.6));P.build=null;const G=S.fac[f];G.gains=(G.gains||[]).filter(t=>S.turn-t<12);G.gains.push(S.turn);if(prev!=='frei')relAdd(f,prev,-(25),'Provinz erobert');checkElimination();}
     else if(ag.act==='bekehr'){if(owner!==f){P.rel=facRel(f);P.rp=0;}else P.rp=(P.rp||0)+50;}
     else if(ag.act==='kultur'){P.cp=(P.cp||0)+40;}
     if(me||owner===S.player)addLog(`${tag} (${FACTIONS[f].name}): ${A.n} in ${PN} gelungen.`,true,me?'good':'bad');
@@ -16090,7 +16094,7 @@ function concludeAttack(ctx,win){faithReset();const _po=S.prov[ctx.ti].owner;
     if(!(S.sieges&&S.sieges[ti])&&(a.p===ti||ADJ[a.p].has(ti)||a._land)){if(a.st==='belagern'&&a.sieg!==ti)liftSiege(a);S.sieges=S.sieges||{};S.sieges[ti]={f:a.f,aid:a.id,t:0};a.st='belagern';a.sieg=ti;siegeCamp(a,ti);res.siegeStarted=true;hnSiegeBegin(a,ti);}
     if(a.f===S.player||P.owner===S.player)addLog(`${PROV_DEF[ti].city||PROV_DEF[ti].name}: Die Verteidiger sind geschlagen, doch die Stadt hält stand. ${res.siegeStarted?'Die Belagerung beginnt.':''} Sturm erst nach ${minSiege(ti)} Runden Belagerung.`,true,a.f===S.player?'info':'bad');}
   if(rz){try{rzLand(a,ti,res);}catch(e){console.warn('Raubzug',e);}}
-  if(win&&a.units.length&&!rz&&stormOk(a.f,ti,a)){try{const _cn=PROV_DEF[ti].city||PROV_DEF[ti].name;if(a.f===S.player)chronAdd('conq',`${_cn} erobert${P.owner!=='frei'?' (von '+FACTIONS[P.owner].name+')':''}`);else if(P.owner===S.player)chronAdd('lost',`${_cn} an ${FACTIONS[a.f].name} verloren`);}catch(e){}if(P.owner!=='frei'){stat(a.f,'conq');a.hold=S.turn+1;const dw=dip(a.f,P.owner);dw.won=dw.won||{};dw.won[a.f]=(dw.won[a.f]||0)+1;}if(P.owner==='frei')try{leagueStrike(a.f,ti);}catch(e){}P.prot=null;const _pv=P.owner,_wc=holdConq(a.f)&&isCapP(ti);provNews(P.owner,'lost',ti,a.f);P.tier=Math.max(0,(P.tier||0)-1);P.tierP=0;shCut(P,0.6,0.4);P.owner=a.f;try{epochKit(ti);}catch(e){}P.gar=Math.max(2,Math.round(garMax(ti)*0.3));P.build=null;P.pop=Math.max(0.6,P.pop*0.85);P.unrest=hasTech(a.f,'citizenship')?2:4;P.uw='Eroberung';P.rebel=0;if(holdConq(a.f)){P.gar=Math.max(2,Math.round(garMax(ti)*0.6));P.unrest=Math.min(P.unrest,2);holdCapFall(a.f,_pv,_wc,ti);}a.p=ti;res.captured=true;try{conquestDecide(a,ti);}catch(e){console.warn('Eroberung',e);}const G=S.fac[a.f];G.gains=(G.gains||[]).filter(t=>S.turn-t<12);G.gains.push(S.turn);}
+  if(win&&a.units.length&&!rz&&stormOk(a.f,ti,a)){try{const _cn=PROV_DEF[ti].city||PROV_DEF[ti].name;if(a.f===S.player)chronAdd('conq',`${_cn} erobert${P.owner!=='frei'?' (von '+FACTIONS[P.owner].name+')':''}`);else if(P.owner===S.player)chronAdd('lost',`${_cn} an ${FACTIONS[a.f].name} verloren`);}catch(e){}if(P.owner!=='frei'){stat(a.f,'conq');a.hold=S.turn+1;const dw=dip(a.f,P.owner);dw.won=dw.won||{};dw.won[a.f]=(dw.won[a.f]||0)+1;}if(P.owner==='frei')try{leagueStrike(a.f,ti);}catch(e){}P.prot=null;const _pv=P.owner,_wc=holdConq(a.f)&&isCapP(ti);provNews(P.owner,'lost',ti,a.f);P.tier=Math.max(0,(P.tier||0)-1);P.tierP=0;shCut(P,0.6,0.4);P[OWN()]=a.f;try{epochKit(ti);}catch(e){}P.gar=Math.max(2,Math.round(garMax(ti)*0.3));P.build=null;P.pop=Math.max(0.6,P.pop*0.85);P.unrest=hasTech(a.f,'citizenship')?2:4;P.uw='Eroberung';P.rebel=0;if(holdConq(a.f)){P.gar=Math.max(2,Math.round(garMax(ti)*0.6));P.unrest=Math.min(P.unrest,2);holdCapFall(a.f,_pv,_wc,ti);}a.p=ti;res.captured=true;try{conquestDecide(a,ti);}catch(e){console.warn('Eroberung',e);}const G=S.fac[a.f];G.gains=(G.gains||[]).filter(t=>S.turn-t<12);G.gains.push(S.turn);}
   a.mp=0;if(!(a.st==='belagern'&&a.sieg===ti&&S.prov[ti].owner!==a.f)){clearStance(a);a.st=null;}res.attLost=Math.max(0,res.attMen0-armyMen(a));
   {const dif=clamp(res.def/Math.max(1,res.att),0.3,1.6),dif2=clamp(res.att/Math.max(1,res.def),0.3,1.6);gainXP(a,win?50+60*dif:25);defArmies.forEach(d=>gainXP(d,win?25:50+60*dif2));genXP(a,win?60+80*dif:30);defArmies.forEach(d=>genXP(d,win?30:60+80*dif2));genDeed(a,win?'w':'l');if(win)try{retinueOnWin(a);}catch(e){}if(win&&res.captured)genDeed(a,'c');defArmies.forEach(d=>genDeed(d,win?'l':'d'));try{res.ti=ti;armyWarHook(a,_po,defArmies,win,res);}catch(e){console.warn('Kriegsstand',e);}
    for(const x of[a,...defArmies]){const lost=(x===a)!==win;if(!ctx.eschGen&&lost&&x.units.length&&Math.random()<0.12){const old=genOf(x).n;x.gen=newGeneral(x.f);if(x.f===S.player)addLog(`${old} ist in der Schlacht gefallen. ${x.gen.n} übernimmt ${x.name}.`,true,'bad');}}}
@@ -16301,7 +16305,7 @@ function weltLate(W,e,t){const hc=hortCap();
         if(weltMe(f))W.Q.push({k:'ind',ctx:{pi,grp}});else if(!isHumanP(f))weltIndAI(W,f,grp,t);}}}
     if(F.gold>2*hc&&t-(cd.fin==null?-99:cd.fin)>=40&&Math.random()<0.02){cd.fin=t;if(weltMe(f))W.Q.push({k:'fin',ctx:{}});else if(!isHumanP(f))F.gold=Math.round(F.gold*0.75);}
     if(F.taxRate==='high'&&n>=6&&t-(cd.zorn==null?-99:cd.zorn)>=20&&Math.random()<0.04){cd.zorn=t;if(weltMe(f))W.Q.push({k:'zorn',ctx:{pi:capitalOf(f)}});else if(!isHumanP(f)){F.taxRate='normal';addMod(f,'order',-1,4,'Volkszorn');}}}}
-function weltLoose(f,pi){const P=S.prov[pi];P.owner='frei';P.gar=Math.ceil(garMax(pi)*0.7);P.unrest=0;P.rebel=0;P.build=null;P.q=null;try{provNews(f,'revolt',pi);}catch(e){}}
+function weltLoose(f,pi){const P=S.prov[pi];P[OWN()]='frei';P.gar=Math.ceil(garMax(pi)*0.7);P.unrest=0;P.rebel=0;P.build=null;P.q=null;try{provNews(f,'revolt',pi);}catch(e){}}
 function weltIndAI(W,f,grp,t){const nm=grp.map(q=>PROV_DEF[q].name).join(', ');
   if(Math.random()<0.5){for(const q of grp)W.aut[q]={u:t+20};if(grp.some(isKnown))addLog(`${FACTIONS[f].name} gewährt ${nm} die Selbstverwaltung.`,true,'info');return;}
   const gone=grp.filter(q=>!S.armies.some(a=>a.f===f&&a.p===q));for(const q of gone)weltLoose(f,q);for(const q of grp)if(!gone.includes(q))W.sup[q]=t+8;
@@ -16545,7 +16549,7 @@ function amkAltRound(){if(S.scen)return;const done={};
     if(Math.random()>=p)continue;done[f]=1;const nm=PROV_DEF[pi].name;
     if(S.armies.some(a=>a.f===f&&a.p===pi&&a.units.length>=2)){P.unrest=Math.min(8,(P.unrest||0)+1);P.uw='Murren über den Tribut';if(f===S.player)addLog(`In ${nm} murren die Fürsten über den Tribut. Dein Heer vor Ort hält sie noch in Schach.`,true,'warn');continue;}
     delete P.alt;
-    if(foe){P.owner=foe;P.amkO=foe;P.unrest=1;P.uw='Überläufer';P.build=null;P.rebel=0;if(foe===S.player)S.known[pi]=true;
+    if(foe){P[OWN()]=foe;P.amkO=foe;P.unrest=1;P.uw='Überläufer';P.build=null;P.rebel=0;if(foe===S.player)S.known[pi]=true;
       if(f===S.player||foe===S.player||knows(f))addLog(`${nm} verweigert ${FACTIONS[f].name} den Tribut und schließt sich ${FACTIONS[foe].name} an.`,true,f===S.player?'bad':foe===S.player?'good':'info');}
     else{weltLoose(f,pi);P.amkO='frei';if(f===S.player||knows(f))addLog(`${nm} verweigert den Tribut und sagt sich von ${FACTIONS[f].name} los.`,true,f===S.player?'bad':'info');}}
   // KI gliedert sehr selten ein, wenn sie reich und ruhig ist
@@ -16581,7 +16585,7 @@ function amkRatDo(f,k,arg){if(!amkRatCan(f))return false;const R=amkRat(f),me=f=
   if(k==='frieden'){addMod(f,'order',1,12,'Großer Frieden');for(const x of amNb(f))relAdd(f,x,6,'Großer Frieden');R.v=clamp(R.v+10,0,100);if(me)addLog(`${RN}: Die Clanmütter und Sachems erneuern das Gesetz des Großen Friedens. Die Nationen sprechen mit einer Stimme.`,true,'good');}
   else if(k==='kette'){const e=arg||amkRatChain(f)[0];if(!e||!amkEur(e)||atWar(f,e))return false;const d=dip(f,e);d.nap=S.turn+20;relAdd(f,e,20,'Bundeskette');addMod(f,'trade',3,15,'Bundeskette');R.v=clamp(R.v-5,0,100);
     if(me||e===S.player||knows(f))addLog(`${RN} knüpft mit ${FACTIONS[e].name} die Bundeskette: ein Bund aus Wampum-Gürteln, Geschenken und Versprechen. 20 Runden lang herrscht Frieden zwischen ihnen.`,true,'info');}
-  else if(k==='aufnahme'){const q=amkRatJoin(f);if(q==null||R.v<60)return false;const P=S.prov[q];P.owner=f;P.amkO=f;P.unrest=1;P.uw='Aufnahme in den Bund';P.build=null;P.rebel=0;R.v=clamp(R.v-30,0,100);
+  else if(k==='aufnahme'){const q=amkRatJoin(f);if(q==null||R.v<60)return false;const P=S.prov[q];P[OWN()]=f;P.amkO=f;P.unrest=1;P.uw='Aufnahme in den Bund';P.build=null;P.rebel=0;R.v=clamp(R.v-30,0,100);
     const tus=['irokesen_v','haudeno'].includes(facPid(f))&&!R.tus;if(tus)R.tus=1;if(me)S.known[q]=true;
     if(me||knows(f))addLog(tus?`Die Tuscarora, aus dem Süden vertrieben, werden als sechste Nation in den Bund aufgenommen. Sie sitzen nun am Ratsfeuer von Onondaga. ${PROV_DEF[q].name} gehört zu ${FACTIONS[f].name}.`:`Ein Nachbarvolk in ${PROV_DEF[q].name} tritt dem Bund von ${FACTIONS[f].name} bei.`,true,me?'good':'info');}
   else if(k==='krieg'){if(R.v<40)return false;addMod(f,'atk',0.1,10,'Kriegsbeschluss des Rates');R.v=clamp(R.v-20,0,100);if(me)addLog(`${RN}: Die Kriegshäuptlinge erhalten den Auftrag. Das Kriegsbeil ist ausgegraben.`,true,'warn');}
@@ -18255,7 +18259,7 @@ function setGhq(f,r,k){if(!canGhq(f,r,k).ok)return false;const F=S.fac[f];F.gold
 function heirClaim(g){let best=null,bv=-999;for(const x of PLAYABLE){if(x===g||x==='horde'||!alive(x))continue;const D=dynOf(x),d=dip(x,g),tie=(D.ruler.sp&&D.ruler.sp.from===g)||(d.wed!=null&&S.turn-d.wed<=40);if(!tie)continue;const v=relation(g,x);if(v>bv){bv=v;best=x;}}return best;}
 function inheritOk(x,g){return!isHumanP(g)&&!atWar(x,g)&&relation(g,x)>=40&&provsOf(g).length<=Math.max(2,Math.round(provsOf(x).length*0.6));}
 function addClaim(x,g){const X=S.fac[x];X.claims=X.claims||{};X.claims[g]=S.turn+30;addLog(`Das Haus von ${FACTIONS[x].name} ist mit dem erloschenen Herrscherhaus von ${FACTIONS[g].name} verschwägert und erhebt Anspruch auf den Thron (Kriegsgrund für 30 Runden).`,x===S.player||g===S.player||knows(x),x===S.player?'good':g===S.player?'bad':'info');if(x===S.player)try{chronAdd('hist',`Erbanspruch auf ${FACTIONS[g].name}`);}catch(e){}}
-function inheritRealm(x,g){const n=provsOf(g).length;for(const pi of provsOf(g)){const P=S.prov[pi];P.owner=x;P.flip=S.turn;P.flipFrom=g;P.unrest=Math.max(P.unrest||0,1);P.fief=null;}
+function inheritRealm(x,g){const n=provsOf(g).length;for(const pi of provsOf(g)){const P=S.prov[pi];P[OWN()]=x;P.flip=S.turn;P.flipFrom=g;P.unrest=Math.max(P.unrest||0,1);P.fief=null;}
   for(const a of S.armies)if(a.f===g){a.f=x;a.st=null;a.sieg=null;a.camp=null;a.goal=null;a.fz=null;}for(const fl of S.fleets||[])if(fl.f===g)fl.f=x;
   if(S.sieges)for(const k of Object.keys(S.sieges))if(S.sieges[k].f===g)delete S.sieges[k];
   S.fac[x].gold+=Math.max(0,S.fac[g].gold);S.fac[g].gold=0;S.fac[g].alive=false;try{S.fac[g].dyn.ruler.age=30;}catch(e){}faithReset();
@@ -18370,7 +18374,7 @@ function makeVassal(lord,v){const d=dip(lord,v);d.st='ally';d.vas=v;d.vasT=S.tur
   for(const x of rivals(v))if(x!==lord&&isAlly(v,x))dip(v,x).st='peace';
   addLog(`${FACTIONS[v].name} unterwirft sich ${FACTIONS[lord].name} und wird Vasall.`,lord===S.player||v===S.player,'good');}
 function integrateVassal(lord,v){const d=dip(lord,v);
-  for(const pi of provsOf(v)){const P=S.prov[pi];P.owner=lord;P.unrest=Math.max(P.unrest,2);}
+  for(const pi of provsOf(v)){const P=S.prov[pi];P[OWN()]=lord;P.unrest=Math.max(P.unrest,2);}
   for(const a of S.armies)if(a.f===v){a.f=lord;a.goal=null;a.fz=null;}
   const G=S.fac[lord];G.gains=(G.gains||[]).filter(t=>S.turn-t<12);provsOf(lord).slice(0,0);G.gains.push(S.turn);
   d.vas=null;S.fac[v].alive=false;
@@ -19409,7 +19413,7 @@ function newRound(){try{advisorHints();}catch(e){}try{if(season()===0||!S.harv)h
       P.rebel++;
       if(P.rebel===1)provNews(f,'unrest',i);
       if(P.rebel===1&&f===S.player)addLog(_hA?`Unruhen in ${PROV_DEF[i].name}! Selbst die Truppen halten die Lage nicht mehr (Ordnung ${fmtNum(Math.round(o*10)/10)}). Nächste Runde droht ein Aufstand: ${FEST_N[ep()]} oder Steuern senken.`:`Unruhen in ${PROV_DEF[i].name}! Nächste Runde droht ein Aufstand: Truppen hineinschicken, ${FEST_N[ep()]} oder Steuern senken.`,true,'bad');
-      if(P.rebel>=2){provNews(f,'revolt',i);P.owner='frei';P.gar=Math.ceil(garMax(i)*0.6);P.unrest=0;P.rebel=0;P.build=null;addLog(`Aufstand in ${PROV_DEF[i].name}: Die Provinz sagt sich von ${FACTIONS[f].name} los.`,f===S.player,f===S.player?'bad':'info');}
+      if(P.rebel>=2){provNews(f,'revolt',i);P[OWN()]='frei';P.gar=Math.ceil(garMax(i)*0.6);P.unrest=0;P.rebel=0;P.build=null;addLog(`Aufstand in ${PROV_DEF[i].name}: Die Provinz sagt sich von ${FACTIONS[f].name} los.`,f===S.player,f===S.player?'bad':'info');}
     }else P.rebel=0;
     if(P.unrest>0)P.unrest=Math.max(0,P.unrest-((hasTech(f,'citizenship')?1.2:0.75)+techBonus(f,'unrest'))*(lagerOn(i)?2:1));
   }finally{S.player=_pp;}});
@@ -21037,7 +21041,7 @@ function syncCityKit(c,i,tier,own){const e=ep(),K=KIT[e];if(!K){loadKit(e);retur
 const ROOFMAT={s:new THREE.MeshLambertMaterial({color:'#b8562f'}),n:new THREE.MeshLambertMaterial({color:'#6b5038'}),sl:new THREE.MeshLambertMaterial({color:'#5b5650'}),w:new THREE.MeshLambertMaterial({color:'#7a6a52'})};
 const VCMAT2=new THREE.MeshLambertMaterial({vertexColors:true});
 function lodOk(c){const R=CAM.d*3.4;const dx=c.g.position.x-CAM.tx,dz=c.g.position.z-CAM.tz;return dx*dx+dz*dz<R*R;}
-let lodCk='';function lodCities(){const k=Math.round(CAM.tx*2)+'|'+Math.round(CAM.tz*2)+'|'+Math.round(CAM.d);if(k===lodCk)return;lodCk=k;const near=CAM.d<10;{const op=CAM.d>=17?0.45:CAM.d>=10?0.75:1;for(const m of Object.values(GROUNDMAT))m.opacity=op;}for(const c of CITY){if(c.vis!=null)c.g.visible=c.vis&&lodOk(c)&&!c.kw;if(c.props)c.props.visible=near;}rebuildKit();}
+let lodCk='';function lodCities(){const k=Math.round(CAM.tx*2)+'|'+Math.round(CAM.tz*2)+'|'+Math.round(CAM.d);if(k===lodCk)return;lodCk=k;const near=CAM.d<10;{const op=CAM.d>=17?0.45:CAM.d>=10?0.75:1;for(const m of Object.values(GROUNDMAT))m.opacity=op;}let na=0;for(let i=0;i<CITY.length;i++){const c=CITY[i];if(c.vis!=null)c.g.visible=c.vis&&lodOk(c)&&!c.kw;if(c.alt&&c.g.visible){if(na++<5)try{cityOne(c,i,CCAPS,true);}catch(e){c.alt=false;console.warn('Stadt',e);}else{lodCk='';needRender=Math.max(needRender,2);}}if(c.props)c.props.visible=near;}rebuildKit();}
 const CITY=PROV_DEF.map((p,i)=>{
   const c=CAP[i],g=new THREE.Group();g.position.set(c.x,c.hd,c.z);
   const pole=new THREE.Mesh(PG.cyl,MAT.wood);pole.scale.set(0.003,0.17,0.003);pole.position.set(0.02,0.125,-0.02);g.add(pole);
@@ -21124,8 +21128,12 @@ function syncKeep(c,i){const k=S?pKind(i):null,burg=k==='burg'&&c.vis;
   {const kg=keepGeo();if(!c.keep){c.keep=new THREE.Mesh(kg,KEEPMAT);c.g.add(c.keep);}else if(c.keep.geometry!==kg)c.keep.geometry=kg;}
   const x=-R*0.78,z=-R*0.5,gx=c.g.position.x+x,gz=c.g.position.z+z;c.keep.position.set(x,Math.max(0,heightAt(gx,gz))-c.g.position.y,z);const sc=.42+R*.3;c.keep.scale.set(sc,sc,sc);c.keep.visible=true;
   if(ep()>=3){let ri=R*.8;if(c.dio&&c.dio.geometry.boundingSphere)ri=clamp(c.dio.geometry.boundingSphere.radius*c.dio.scale.x*1.0,R*.45,R*1.15);const o=c.dio?c.dio.position:{x:0,z:0},sg=ri.toFixed(3)+'|'+o.x.toFixed(3)+'|'+o.z.toFixed(3);if(c.starS!==sg){c.starS=sg;if(c.star){c.g.remove(c.star);c.star.geometry.dispose();}c.star=new THREE.Mesh(festungGeo(c.g.position.x+o.x,c.g.position.z+o.z,ri,c.g.position.y,i),STARMAT);c.star.position.set(o.x,0,o.z);c.g.add(c.star);}c.star.visible=true;c.keep.visible=false;}else if(c.star)c.star.visible=false;}
-function syncCities(){const caps=cityCaps();CITY.forEach((c,i)=>{
+// Städte (22.12.): nur im Umkreis der Kamera voll aufbauen; ferne bekommen c.alt und folgen beim Heranfahren (lodCities, höchstens 5 je Bild)
+let CCAPS=null;
+function syncCities(){const caps=CCAPS=cityCaps();CITY.forEach((c,i)=>cityOne(c,i,caps,false));if(KIT_ON&&KIT[ep()])rebuildKit();else hideKit();}
+function cityOne(c,i,caps,nach){
   c.vis=isAct(i)&&isKnown(i);c.kw=false;c.g.visible=c.vis&&lodOk(c);const own=S?S.prov[i].owner:PROV_DEF[i].owner;c.flag.material=FLAGMAT[own];
+  if(!nach&&KIT_ON&&KIT[ep()]&&!c.g.visible&&!(CITYV&&CITYV.pi===i)&&UI.sel!==i){c.alt=true;c.tier=cityTier(i,caps);return;}c.alt=false;
   try{syncKeep(c,i);}catch(e){console.warn('Burg',e);}
   if(MODELS_READY){try{syncCityProps(c,i);}catch(e){console.warn(e);}}
   if(KIT_ON&&KIT[ep()]){const tier=cityTier(i,caps);c.tier=tier;syncCityKit(c,i,tier,own);try{syncKeep(c,i);}catch(e){}
@@ -21148,7 +21156,7 @@ function syncCities(){const caps=cityCaps();CITY.forEach((c,i)=>{
   const sig=(S?S.prov[i].b.walls:0)+'|'+ep();if(sig===c.sig)return;c.sig=sig;
   if(c.mesh){c.g.remove(c.mesh);c.mesh.geometry.dispose();}
   c.mesh=new THREE.Mesh(mergeParts(cityParts(i)),VCMAT);c.mesh.scale.setScalar(PROV_DEF[i].cap?1.7:1.25);c.g.add(c.mesh);
-});if(KIT_ON&&KIT[ep()])rebuildKit();else hideKit();}
+}
 function hideKit(){for(const p of KPOOL.values()){p.im.visible=false;p.im.count=0;}kitSig='';}
 // Heere: Feldherr zu Pferd mit Banner
 const GEO={disc:new THREE.CylinderGeometry(0.15,0.16,0.012,24),flag:new THREE.PlaneGeometry(0.13,0.2),ring:new THREE.RingGeometry(0.18,0.22,32)};
@@ -21424,7 +21432,7 @@ function mdlFit(M,P,fh,ry,Ha){P.b.computeBoundingBox();const bb=P.b.boundingBox,
     G.setAttribute('position',new THREE.BufferAttribute(p,3));G.setAttribute('normal',new THREE.BufferAttribute(n,3));G.setAttribute('color',new THREE.BufferAttribute(g.c,3));return G;};return{b:mk(M[0]),f:mk(M[1]),mdl:true};}
 // feste Höhen (Karteneinheiten je Maßstab 1): Fußfigur wie die bisherige römische Figur, Reiter 1,3-fach
 const FIG_H={foot:0.21,rider:0.273},FIG_RY=Math.PI/2;
-function heroMapPart(ty,kind,sc,pv,fs,lo){sc=sc||1;pv=pv|0;const fid=fs?(kind==='g'?fs.g:kind==='c'||kind==='ca'?fs.c:kind==='a'?(fs.a||fs.s):kind==='e'?fs.ele:kind==='k'?fs.kam:kind==='t'?fs.art:kind==='w'?fs.chr:fs.s):null,fok=fid&&GFX.q!=='leicht'&&mdlNeed(fid);lo=!!(lo&&fok);const k=ty+'|'+kind+'|'+ep()+'|'+sc+'|'+pv+(fok?'|'+fid:'')+(lo?'|L':'');if(HMAP[k])return HMAP[k];const t1=ty,t0=t1==='ko'?'kn':t1==='eo'?'em':t1==='ind'||t1==='afr'||t1==='ara'||t1==='hin'?'barb':t1,o={type:t0,lo:true,F:0.5,pose:pv,shield:'#d8d8d8',orient:t1==='ko'||t1==='eo',archer:kind==='a'};let r;
+function heroMapPart0(ty,kind,sc,pv,fs,lo){sc=sc||1;pv=pv|0;const fid=fs?(kind==='g'?fs.g:kind==='c'||kind==='ca'?fs.c:kind==='a'?(fs.a||fs.s):kind==='e'?fs.ele:kind==='k'?fs.kam:kind==='t'?fs.art:kind==='w'?fs.chr:fs.s):null,fok=fid&&GFX.q!=='leicht'&&mdlNeed(fid);lo=!!(lo&&fok);const k=ty+'|'+kind+'|'+ep()+'|'+sc+'|'+pv+(fok?'|'+fid:'')+(lo?'|L':'');if(HMAP[k])return HMAP[k];const t1=ty,t0=t1==='ko'?'kn':t1==='eo'?'em':t1==='ind'||t1==='afr'||t1==='ara'||t1==='hin'?'barb':t1,o={type:t0,lo:true,F:0.5,pose:pv,shield:'#d8d8d8',orient:t1==='ko'||t1==='eo',archer:kind==='a'};let r;
   if(kind==='g'&&t1==='ind'){r=buildHero(Object.assign({},o,{pose:1,genCloak:true,cloak:'#8a2a22',crest:'#c0302a',archer:false}));}else if(kind==='g'){r=buildCav(Object.assign({},o,{genPose:true,genCloak:true,cloak:'#8a2a22',crest:'#c0302a',archer:false}));}else if(kind==='c'||kind==='ca'){r=buildCav(Object.assign({},o,{archer:kind==='ca'},kind==='ca'?{caparison:false}:{}));}else r=buildHero(o);
   const S=0.094*sc;const P=heroBake(r,S,{ao:true,coat:(kind==='g'&&t1!=='ind')||kind==='c'||kind==='ca'?'#5a3a24':null,tex:true,cs:kind==='g'?0.0016:0.0022});if(ty==='ind')try{indLook(P,kind);}catch(e){console.warn('Neue Welt',e);}else if(CULT_LOOK[ty])try{cultLook(P,ty);}catch(e){console.warn('Volk',e);}
   if(fok)try{const rid=MDL_RIDER.has(fid),Q=mdlFit(MDL[fid],P,0,FIG_RY,(FIG_HX[fid]||(rid?FIG_H.rider:FIG_H.foot))*sc);P.b.dispose();P.f.dispose();P.b=Q.b;P.f=Q.f;if(lo){const cs=(FIG_HX[fid]||(rid?FIG_H.rider:FIG_H.foot))*sc/16,b2=vclust(Q.b,cs),f2=vclust(Q.f,cs);Q.b.dispose();Q.f.dispose();P.b=b2;P.f=f2;}P.bb=null;P.mdl=true;P.fid=fid;if(rid)P.horse=true;}catch(e){console.warn('Detailfigur',e);}
@@ -21434,6 +21442,7 @@ function heroMapPart(ty,kind,sc,pv,fs,lo){sc=sc||1;pv=pv|0;const fid=fs?(kind===
     const cn2=cn.clone();const pp=cn2.attributes.position;for(let i=0;i<pp.count;i+=3){for(const a of['position','normal','color']){const A=cn2.attributes[a];const x=A.getX(i+1),y=A.getY(i+1),z=A.getZ(i+1);A.setXYZ(i+1,A.getX(i+2),A.getY(i+2),A.getZ(i+2));A.setXYZ(i+2,x,y,z);}}cn2.computeVertexNormals();
     P.b=mergeGeo([[P.b,0,0,0],[pn,0,0,0]]);P.f=mergeGeo([[P.f,0,0,0],[cn,0,0,0],[cn2,0,0,0]]);}
   P.horse=P.horse||(kind==='g'&&t1!=='ind')||kind==='c'||kind==='ca';return HMAP[k]=P;}
+const FIGK_CV=(()=>{const c=document.createElement('canvas');c.width=c.height=1;return c;})();function heroMapPart(){const a=FIGKLEIN;FIGKLEIN=FIGK_CV;try{return heroMapPart0.apply(null,arguments);}finally{FIGKLEIN=a;}}
 const MDL_RIDER=new Set(['cnr','mon','pla','gen','kav_rit','kav_kur','kav_ant','kav_bar','kav_ori','kav_ind','kav_afr','kav_jp','gen_rit','gen_fnz','gen_nap','gen_bar','gen_ori','gen_ind','gen_hab','gen_jp','kam','ele','chr']);
 // Sonderhöhen (Modelle sind auf Höhe 1 normiert): Elefant größer, Geschütze niedrig
 const FIG_HX={ele:0.36,kam:0.3,chr:0.22,art_kan:0.15,art_bom:0.14,art_ant:0.15,p_bauer:0.17,p_volk:0.17};
@@ -21574,7 +21583,8 @@ function syncTokens(){needRender=3;figPreload();
     const mine=a.f===S.player,sel=UI.army===a.id;
     t.ring.visible=sel;const kn=isKnown(a.p);t.g.visible=kn;t.chip.style.display=kn?'':'none';
     t.chip.className='achip'+(sel?' sel':mine&&a.mp>0&&!S.over?' ready':'');
-    t.chip.innerHTML=`<i style="${cst(a.f)}"></i><span class="num">${a.units.length}</span>${shaken(a)?'<em class="shk" title="Erschüttert">↯</em>':''}${a.fz&&a.f===S.player?'<em class="fzf" title="Feldzug">⚑</em>':''}<small class="pw">${Math.round(armyPower(a))}</small>${compBar(a)}${a.st?`<em class="stc">${STANCES[a.st].ico}</em>`:''}${a.camp!=null?'<em class="campb">⚑</em>':''}`+(mine&&!S.over?`<b class="mpb"><u style="width:${Math.round(clamp(a.mp/maxMP(a),0,1)*100)}%"></u></b>`:'')+(mine&&a.goal!=null?'<em class="gl">➜</em>':'');
+    if(!kn){t.a=a;return;}   // unbekannte Heere: nichts aufbauen
+    const ch=`<i style="${cst(a.f)}"></i><span class="num">${a.units.length}</span>${shaken(a)?'<em class="shk" title="Erschüttert">↯</em>':''}${a.fz&&a.f===S.player?'<em class="fzf" title="Feldzug">⚑</em>':''}<small class="pw">${Math.round(armyPower(a))}</small>${compBar(a)}${a.st?`<em class="stc">${STANCES[a.st].ico}</em>`:''}${a.camp!=null?'<em class="campb">⚑</em>':''}`+(mine&&!S.over?`<b class="mpb"><u style="width:${Math.round(clamp(a.mp/maxMP(a),0,1)*100)}%"></u></b>`:'')+(mine&&a.goal!=null?'<em class="gl">➜</em>':'');if(t.ch!==ch){t.ch=ch;t.chip.innerHTML=ch;}
     t.chip.setAttribute('aria-label',`${a.name}, ${a.units.length} ${a.units.length===1?'Einheit':'Einheiten'}`);
     if(MODELS_READY||ARMY[ep()])applyTokModel(t,a);
     if(P&&P.face!=null&&t.g.position.distanceToSquared(t.target)<1e-4)t.face=Math.atan2(-Math.cos(P.face),Math.sin(P.face));
@@ -22591,7 +22601,7 @@ function pk2Realm(par,ps,o){const sl=pk2Slot();if(!sl||!ps.length)return null;co
   if(cul)F.culO=cul;else delete F.culO;
   F.tech=Object.assign({},P0.tech||{});try{grantOldTechs(F,ep());}catch(e){}
   delete F.dyn;try{const D=dynOf(sl);D.ruler.n=o.ruler;D.ruler.sex='m';D.ruler.age=Math.max(28,D.ruler.age);if(o.house)D.house=o.house;D.since=S.turn;D.pret=null;}catch(e){}
-  for(const pi of ps){const P=S.prov[pi];P.owner=sl;P.gar=Math.max(P.gar||0,Math.ceil(garMax(pi)*0.8));P.unrest=0;P.rebel=0;P.build=null;P.q=null;P.flip=S.turn;P.flipFrom=par;P.pk2o=sl;if(S.sieges&&S.sieges[pi])delete S.sieges[pi];}
+  for(const pi of ps){const P=S.prov[pi];P[OWN()]=sl;P.gar=Math.max(P.gar||0,Math.ceil(garMax(pi)*0.8));P.unrest=0;P.rebel=0;P.build=null;P.q=null;P.flip=S.turn;P.flipFrom=par;P.pk2o=sl;if(S.sieges&&S.sieges[pi])delete S.sieges[pi];}
   applyPeople(sl);R.R[sl]={c:col,k:o.k,from:par,t:S.turn,n0:ps.length,img:o.img||null};
   if(isHumanP(par)){(S.fac[me].met||(S.fac[me].met={}))[sl]=true;try{revealFaction(sl);}catch(e){}}
   {const nu=Math.round((o.units||0)*(isHumanP(par)?pk2F():1));if(nu>0)try{createArmy(sl,ps[0],PK2_ROLES.slice(0,clamp(nu,1,10)),1);}catch(e){console.warn('Paket 2 Heer',e);}}
@@ -22604,7 +22614,7 @@ function pk2Of(f){const F=S&&S.fac&&S.fac[f];return F&&F.alive&&F.pk2?F.pk2:null
 function pk2Mine(f){const X=pk2Of(f);return!!(X&&X.from===S.player);}
 const PK2_KIND={pret:{eb:'Thronstreit',img:'ev_gegenkoenig'},gov:{eb:'Abfall eines Statthalters',img:'ev_statthalterkrone'},feld:{eb:'Putsch',get img(){return ep()<=1?'hist_rubikon':'ev_putsch';}},umb:{eb:'Zeitenwende',img:'ev_zeitenwende'},fod:{eb:'Aufstand der Föderaten',img:'ev_wanderzug'}};
 function pk2BribeCost(sl){return pk2Gold(70*Math.max(1,provsOf(sl).length)+40);}
-function pk2Bribe(sl){const me=S.player,ps=provsOf(sl);for(const pi of ps){const P=S.prov[pi];P.owner=me;P.unrest=Math.max(P.unrest||0,1);delete P.pk2o;}
+function pk2Bribe(sl){const me=S.player,ps=provsOf(sl);for(const pi of ps){const P=S.prov[pi];P[OWN()]=me;P.unrest=Math.max(P.unrest||0,1);delete P.pk2o;}
   for(const a of S.armies)if(a.f===sl){a.f=me;a.id=S.nextId++;a.goal=null;a.fz=null;a.st=null;}
   try{UI.army=null;}catch(e){}const F=S.fac[sl];F.alive=false;for(const k in S.dip){const[a,b]=k.split('|');if(a===sl||b===sl)delete S.dip[k];}
   const L=pk1L();L.c=Math.max(0,(L.c||0)-ps.length);addMod(me,'order',-1,4,'Gerede über Bestechung');const R=pk2S().R[sl];if(R)R.end=S.turn;
@@ -23136,7 +23146,7 @@ function ubDo(f,mode,ai){const c=ubCan(f);if(!c.ok||!UB_MODES.includes(mode))ret
     makeVassal(f,sl);relAdd(f,sl,30,'Lehen vergeben');const R=pk2S().R[sl];if(R)R.vas=S.turn;
     msg=`Der Hof ist übersiedelt: ${newN} ist jetzt das Kernland. ${FACTIONS[sl].name} (${n} ${n===1?'Provinz':'Provinzen'}) ist dein Vasall, verbündet, und zahlt dir ein Viertel seiner Steuern, etwa ${c.tr} Gold je Runde. Deine Heere dort ziehen in die neue Heimat.`;}
   else{ubArmiesHome(f,c);F.gold+=c.give;
-    for(const q of c.ps){const P=S.prov[q];P.owner='frei';P.gar=Math.ceil(garMax(q)*0.7);P.unrest=0;P.rebel=0;P.build=null;P.q=null;P.ln=0;P.lnF=null;if(S.sieges&&S.sieges[q])delete S.sieges[q];}
+    for(const q of c.ps){const P=S.prov[q];P[OWN()]='frei';P.gar=Math.ceil(garMax(q)*0.7);P.unrest=0;P.rebel=0;P.build=null;P.q=null;P.ln=0;P.lnF=null;if(S.sieges&&S.sieges[q])delete S.sieges[q];}
     const roles=(UB.roles[raidKind(f)]||UB.roles.see).slice(0,UB.units);let add=0;
     for(const r of roles){const A=S.armies.filter(a=>a.f===f&&!a.boat&&PROV_DEF[a.p]&&PROV_DEF[a.p].reg===c.newReg&&a.units.length<armyMax(f)).sort((a,b)=>a.units.length-b.units.length)[0];
       if(A)A.units.push(newUnit(f,r));else createArmy(f,c.pi,[r],1);add++;}
@@ -24129,7 +24139,7 @@ function catchUpSpawns(){
     Object.assign(F,{gold:350*EPOCH_COST[ep()],alive:true,born:true,people:SLOT_PEOPLE[sp.slot],res:null,saved:{},taxRate:'normal'});
     grantOldTechs(F,ep());
     applyPeople(sp.slot);
-    ps.forEach((pi,k)=>{const P=S.prov[pi];P.owner=sp.slot;P.unrest=0;P.b.barracks=Math.max(1,P.b.barracks||0);if(k===0)P.b.temple=1;createArmy(sp.slot,pi,k===0?sp.army:sp.army.slice(0,3),1);});
+    ps.forEach((pi,k)=>{const P=S.prov[pi];P[OWN()]=sp.slot;P.unrest=0;P.b.barracks=Math.max(1,P.b.barracks||0);if(k===0)P.b.temple=1;createArmy(sp.slot,pi,k===0?sp.army:sp.army.slice(0,3),1);});
   }
 }
 // v181 Ladeschirm bis die sichtbare Welt bereit ist (Moritz: älteres iPad ruckelt anfangs): Pakete der sichtbaren Welt abwarten
@@ -24516,6 +24526,7 @@ function gunFrame(B){if(!B.gunList||!B.gunList.length)return;
     for(const m of G.meshes){if(m.userData.w){_DM2.copy(_GM).multiply(_GW.makeTranslation(T0.wp.x,T0.wp.y,T0.wp.z)).multiply(_GW.makeRotationX(g.wa));m.setMatrixAt(g.gk,_DM2);}else m.setMatrixAt(g.gk,_GM);
       if(g.dead){m.setColorAt(g.gk,_C.set('#5a5550'));m.instanceColor.needsUpdate=true;}m.instanceMatrix.needsUpdate=true;}}}
 // Detaillierter Feldherr, prozedural (Y oben, Front +Z, Höhe ~1,8)
+var FIGKLEIN;   // gesetzt, solange Figuren für die Karte gebaut werden: dort zählt nur die mittlere Farbe
 function buildHero(opt){opt=opt||{};const TAU=Math.PI*2,TY=opt.type,LEG=TY==='leg',HOP=TY==='hop',BARB=TY==='barb',KN=TY==='kn',EM=TY==='em',NP=TY==='np',CL=KN||EM||NP,GUN=EM||NP,SOL=LEG||HOP||BARB||KN||EM||NP,ARCH=!!opt.archer,OR=!!opt.orient,CAV=!!opt.cav,F=opt.lo?(opt.F||0.34):1,R0=THREE,rs=(n,m)=>Math.max(m,Math.round(n*F));
   const T=F===1?THREE:Object.assign(Object.create(THREE),{SphereGeometry:function(r,w,h,a,b,c,d){return new R0.SphereGeometry(r,rs(w||8,5),rs(h||6,3),a,b,c,d);},
     CylinderGeometry:function(a,b,h,s,hs,o,ts,tl){return new R0.CylinderGeometry(a,b,h,rs(s||8,4),1,o,ts,tl);},TorusGeometry:function(r,t,a,b,arc){return new R0.TorusGeometry(r,t,rs(a||8,3),rs(b||12,6),arc);},
@@ -24523,8 +24534,8 @@ function buildHero(opt){opt=opt||{};const TAU=Math.PI*2,TY=opt.type,LEG=TY==='le
   const cloakCol=opt.cloak||'#8e1c1c',crestCol=opt.crest||'#a3161a';
   // ---------- Texturen ----------
   function cv(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return[c,c.getContext('2d')];}
-  function noise(x,w,h,a,n,sz){for(let i=0;i<n;i++){const v=Math.random();x.fillStyle=`rgba(${v>0.5?255:0},${v>0.5?255:0},${v>0.5?255:0},${Math.random()*a})`;const s=sz*(0.5+Math.random());x.fillRect(Math.random()*w,Math.random()*h,s,s);}}
-  function normalFrom(hc,str){const w=hc.width,h=hc.height,src=hc.getContext('2d').getImageData(0,0,w,h).data,[c,x]=cv(w,h),o=x.createImageData(w,h),d=o.data;
+  function noise(x,w,h,a,n,sz){if(FIGKLEIN)return;for(let i=0;i<n;i++){const v=Math.random();x.fillStyle=`rgba(${v>0.5?255:0},${v>0.5?255:0},${v>0.5?255:0},${Math.random()*a})`;const s=sz*(0.5+Math.random());x.fillRect(Math.random()*w,Math.random()*h,s,s);}}
+  function normalFrom(hc,str){if(FIGKLEIN)return new T.CanvasTexture(FIGKLEIN);const w=hc.width,h=hc.height,src=hc.getContext('2d').getImageData(0,0,w,h).data,[c,x]=cv(w,h),o=x.createImageData(w,h),d=o.data;
     const H=(i,j)=>src[(((j+h)%h)*w+((i+w)%w))*4]/255;
     for(let j=0;j<h;j++)for(let i=0;i<w;i++){const dx=(H(i+1,j)-H(i-1,j))*str,dy=(H(i,j+1)-H(i,j-1))*str,l=Math.hypot(dx,dy,1),k=(j*w+i)*4;d[k]=(-dx/l*0.5+0.5)*255;d[k+1]=(dy/l*0.5+0.5)*255;d[k+2]=(1/l*0.5+0.5)*255;d[k+3]=255;}
     x.putImageData(o,0,0);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;return t;}
@@ -24669,7 +24680,7 @@ function buildHero(opt){opt=opt||{};const TAU=Math.PI*2,TY=opt.type,LEG=TY==='le
   for(const s of[-1,1])mesh(new T.SphereGeometry(0.022,10,8),M.skin,head,[s*0.104,0.0,-0.005],null,[0.45,1,0.8]);
   // Bart als Schale
   const bg=new T.SphereGeometry(0.1065,40,24,Math.PI*0.12,Math.PI*0.76,Math.PI*0.6,Math.PI*0.3);{const p=bg.attributes.position;for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);if(y<-0.03){const j=(-0.03-y);x*=1-j*1.3;z*=1-j*0.6;}p.setXYZ(i,x,y*1.12,z*1.02+0.003);}bg.computeVertexNormals();}
-  const beardTex=(()=>{const[c,x]=cv(256,256);for(let i=0;i<14000;i++){const X=Math.random()*256,Y=Math.random()*256,e=Math.min(X,256-X,Y*1.6,256-Y)/50;if(Math.random()>Math.min(1,e))continue;x.fillStyle=`rgba(${28+Math.random()*30},${18+Math.random()*18},10,${0.6+Math.random()*0.4})`;x.fillRect(X,Y,1.4,3+Math.random()*5);}return tex(c);})();
+  const beardTex=(()=>{const[c,x]=cv(256,256);const fk=FIGKLEIN?4:1;for(let i=0;i<14000/fk;i++){const X=Math.random()*256,Y=Math.random()*256,e=Math.min(X,256-X,Y*1.6,256-Y)/50;if(Math.random()>Math.min(1,e))continue;x.fillStyle=`rgba(${28+Math.random()*30},${18+Math.random()*18},10,${0.6+Math.random()*0.4})`;x.fillRect(X,Y,1.4*fk,3+Math.random()*5);}return tex(c);})();
   mesh(bg,P({map:beardTex,shininess:5,transparent:true,alphaTest:0.25,side:T.DoubleSide}),head);
   // ---------- Helm ----------
   const helm=grp(head,[0,0.035,-0.008]);if(LEG||KN)M.helm=M.iron;if(EM)M.helm=OR?M.white:M.steel;if(NP)M.helm=M.black;if(BARB)M.helm=M.bronze;
@@ -24797,7 +24808,7 @@ function buildHorse(opt){opt=opt||{};const T=THREE,TAU=Math.PI*2,F=opt.lo?0.45:1
   const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return[c,c.getContext('2d')];};
   // Fell: u = rundum (Naht unten), v = längs -> Bauch/Kehle/Beinrückseite dunkler, Haarstrich längs
   const coat=(()=>{const[c,x]=cv(256,256);const g=x.createLinearGradient(0,0,256,0);g.addColorStop(0,'#8c8c8c');g.addColorStop(0.25,'#dcdcdc');g.addColorStop(0.5,'#ffffff');g.addColorStop(0.75,'#dcdcdc');g.addColorStop(1,'#8c8c8c');x.fillStyle=g;x.fillRect(0,0,256,256);
-    for(let i=0;i<5200;i++){x.fillStyle=`rgba(0,0,0,${Math.random()*0.06})`;x.fillRect(Math.random()*256,Math.random()*256,1,3+Math.random()*3);}for(let i=0;i<1400;i++){x.fillStyle=`rgba(255,255,255,${Math.random()*0.06})`;x.fillRect(Math.random()*256,Math.random()*256,1,3);}
+    if(!FIGKLEIN)for(let i=0;i<5200;i++){x.fillStyle=`rgba(0,0,0,${Math.random()*0.06})`;x.fillRect(Math.random()*256,Math.random()*256,1,3+Math.random()*3);}for(let i=0;i<1400;i++){x.fillStyle=`rgba(255,255,255,${Math.random()*0.06})`;x.fillRect(Math.random()*256,Math.random()*256,1,3);}
     const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;return t;})();
   const hairT=(()=>{const[c,x]=cv(128,128);x.fillStyle='#ffffff';x.fillRect(0,0,128,128);for(let i=0;i<300;i++){x.fillStyle=`rgba(0,0,0,${0.12+Math.random()*0.4})`;x.fillRect(Math.random()*128,0,1+Math.random()*1.5,128);}for(let i=0;i<80;i++){x.fillStyle=`rgba(255,255,255,${0.1+Math.random()*0.2})`;x.fillRect(Math.random()*128,0,1,128);}const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;return t;})();
   const clothT=(()=>{const[c,x]=cv(256,256);x.fillStyle='#d8d8d8';x.fillRect(0,0,256,256);x.fillStyle='#c9a24e';x.fillRect(0,0,256,14);x.fillRect(0,242,256,14);for(let i=0;i<256;i+=18){x.beginPath();x.moveTo(i,242);x.lineTo(i+9,256);x.lineTo(i+18,242);x.fill();}return new T.CanvasTexture(c);})();
