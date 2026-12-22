@@ -20545,7 +20545,30 @@ function mdlParse(buf){const h=new Uint32Array(buf,0,2),out=[];let o=8;for(const
 const MDL_FIX={m_hafen_med:{dd:[0.045,0.15],g:0.8,lift:0.24},m_hafen_ori:{dd:[0.045,0.15],g:0.8,lift:0.24},m_hafen_asia:{dd:[0.045,0.15],g:0.8,lift:0.24},m_hafen_nord:{dd:[0.045,0.15],g:0.8,lift:0.24},pla:{s:0.75,l:0.95},meso_tempel:{s:0.38,l:0.84},ger:{g:0.62,ry:Math.PI/2},gen_azt:{g:0.62},
   w_akademie:{sink:0.093},w_amphitheater:{sink:0.069},w_basilika:{sink:0.059},w_bibliothek:{sink:0.138},w_kathedrale:{sink:0.034},w_universitas:{sink:0.064},w_arsenal:{sink:0.087},w_triumph:{sink:0.059},w_boerse:{sink:0.05},
   lmk_stelen:{sink:0.07},lmk_lalibela:{sink:0.077},lmk_djenne:{sink:0.069},lmk_hagia:{sink:0.102},lmk_alhambra:{sink:0.113},lmk_kolosseum:{sink:0.086},lmk_parthenon:{sink:0.105},lmk_kaiserburg:{sink:0.048},lmk_stadtschloss:{sink:0.064},lmk_templomayor:{sink:0.037},lmk_angkor:{sink:0.085},lmk_himeji:{sink:0.073},lmk_taj:{sink:0.079}};
-function mdlFix(id,M){const f=MDL_FIX[id];if(!f||!M)return M;if(f.drop)return null;const c=new THREE.Color(),hs={h:0,s:0,l:0},co=Math.cos(f.ry||0),si=Math.sin(f.ry||0);
+// Antikes Geschütz (Torsionsballiste) aus Grundkörpern – das PC-Modell art_ant war misslungen (sah aus wie eine Spinne). Format wie mdlParse: [Modell, Reichsfarbteile], Höhe 1, Schussrichtung +z
+function ballisteMdl(){const L=[],F=[],box=PG.box,cyl=new THREE.CylinderGeometry(1,1,1,7),V=(x,y,z)=>new THREE.Vector3(x,y,z),one=V(0,1,0);
+  const teil=(A,geo,pos,sc,col,q)=>A.push({geo,m:new THREE.Matrix4().compose(pos,q||new THREE.Quaternion(),sc),col:new THREE.Color(col)});
+  const b=(x,y,z,sx,sy,sz,col,A)=>teil(A||L,box,V(x,y,z),V(sx,sy,sz),col);
+  const st=(a,c,r,col)=>{const d=c.clone().sub(a),l=d.length();teil(L,cyl,a.clone().add(c).multiplyScalar(0.5),V(r,l,r),col,new THREE.Quaternion().setFromUnitVectors(one,d.normalize()));};
+  const HOLZ='#8a5d32',DUNKEL='#63411f',EISEN='#5b5a57',BRONZE='#b08a45',SEIL='#d8c59a';
+  // Gestell: Säule auf Dreibein mit Querfüßen
+  st(V(0,0.02,0),V(0,0.56,0),0.085,HOLZ);for(const a of[0.4,2.75,4.7]){const x=Math.sin(a)*0.52,z=Math.cos(a)*0.52;st(V(x,0.03,z),V(0,0.4,0),0.052,DUNKEL);b(x,0.03,z,0.17,0.06,0.17,DUNKEL);}
+  b(0,0.58,0,0.2,0.08,0.2,BRONZE);
+  // Schlitten mit Rinne, leicht nach vorn ansteigend
+  st(V(0,0.6,-0.78),V(0,0.72,0.66),0.082,HOLZ);st(V(0,0.69,-0.74),V(0,0.82,0.74),0.028,DUNKEL);
+  // Spannrahmen vorn mit zwei Sehnenbündeln
+  b(0,0.6,0.46,0.8,0.09,0.17,HOLZ);b(0,0.96,0.46,0.8,0.09,0.17,HOLZ);for(const x of[-0.37,-0.11,0.11,0.37])b(x,0.78,0.46,0.07,0.34,0.14,DUNKEL);
+  for(const sx of[-0.24,0.24]){st(V(sx,0.62,0.46),V(sx,0.95,0.46),0.085,SEIL);for(const y of[0.54,1.0])st(V(sx,y,0.46),V(sx,y+0.035,0.46),0.11,BRONZE);
+    const k=Math.sign(sx),ende=V(k*0.88,0.79,0.14);st(V(sx,0.79,0.46),ende,0.045,DUNKEL);st(ende,V(0,0.8,-0.34),0.014,SEIL);}
+  // Bolzen, Winde mit Speichen am Ende
+  st(V(0,0.79,-0.34),V(0,0.87,0.86),0.024,HOLZ);teil(L,new THREE.ConeGeometry(1,1,6),V(0,0.882,0.94),V(0.055,0.17,0.055),EISEN,new THREE.Quaternion().setFromUnitVectors(one,V(0,0.066,1).normalize()));
+  st(V(-0.24,0.6,-0.72),V(0.24,0.6,-0.72),0.06,HOLZ);for(const sx of[-0.24,0.24])for(let k=0;k<4;k++){const a=k*Math.PI/4;st(V(sx,0.6+Math.cos(a)*0.17,-0.72+Math.sin(a)*0.17),V(sx,0.6-Math.cos(a)*0.17,-0.72-Math.sin(a)*0.17),0.018,DUNKEL);}
+  // Vorrat an Bolzen im Gestell
+  for(let i=0;i<4;i++){const x=0.5+i*0.07;st(V(x,0.035,-0.55),V(x,0.035,0.2),0.02,HOLZ);b(x,0.035,0.24,0.04,0.04,0.07,EISEN);}
+  // Schutzblech und Tuch in Reichsfarbe
+  for(const sx of[-0.44,0.44]){b(sx,0.78,0.52,0.13,0.4,0.035,'#ffffff',F);}b(0,1.04,0.46,0.34,0.06,0.2,'#ffffff',F);
+  return[L,F].map(A=>{const g=mergeParts(A);return{p:g.attributes.position.array,n:g.attributes.normal.array,c:g.attributes.color.array};});}
+function mdlFix(id,M){if(id==='art_ant')return ballisteMdl();const f=MDL_FIX[id];if(!f||!M)return M;if(f.drop)return null;const c=new THREE.Color(),hs={h:0,s:0,l:0},co=Math.cos(f.ry||0),si=Math.sin(f.ry||0);
   const kp=(g,ok)=>{const keep=[];for(let t=0;t<g.p.length;t+=9)if(ok(t))keep.push(t);if(keep.length*9<g.p.length){const p=new Float32Array(keep.length*9),n=new Float32Array(keep.length*9),cc=new Float32Array(keep.length*9);keep.forEach((t,k)=>{p.set(g.p.subarray(t,t+9),k*9);n.set(g.n.subarray(t,t+9),k*9);cc.set(g.c.subarray(t,t+9),k*9);});g.p=p;g.n=n;g.c=cc;}};
   // v197: lift entsättigt dunkle Flächen (sonst bunte Dreiecke am Hafen, iPad-Test 28.10.)
   // v181 Optik: dd=[yMax,lMax] – dunkle Bodenplatte (TRELLIS-Häfen: schwarze Wasserplatte/Unterseite) entfällt; lift = Helligkeits-Boden für fast schwarze Flächen
