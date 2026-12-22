@@ -208,3 +208,15 @@ Spielregeln (Entscheidung nötig):
 - Leiste rechts (`#rail`), Blatt neben der Karte (`blattSync`), Inhaltsspalte (`BL_IDX`), Rat (`ratFuellen`), Provinzfenster (`sheetOrdnen`, `stadtFoto`), Diplomatie als Karten (`dipKarten`). Nur ab 900×600, darunter alter Aufbau.
 - Geprüft: chkf, smoke 4/4, neuer Test `oberflaeche_t.js` 19/19. **Nicht getestet:** iPad, Bildrate, `menu_t`/`jw_t` (prüfen den alten Aufbau, brauchen Dateiargument).
 - Offen nach der Mission „jede Ansicht ein Vorzeigebild“: Stadtansicht (`openCityView`) und Gebäudeleiste, Hof (großer Titel ohne Bild), Reich (Text), Wirtschaft, Heerfenster (Haltungen, Aufrüsten), Forschung, Startmenü, große Heerfiguren auf der Karte.
+
+## v249 Kampagnenkarte (22.12.) und der große Plan
+Moritz: „Echtzeit sieht aktuell fast besser als Kampagnenkarte aus“, „Karte vergrößern, wenn es dadurch besser wird“ (Laufwege bleiben), „nicht nur Mikroverbesserungen“.
+Umgesetzt: BODTEX-Boden, Strand, Wellen, Relief, Felder, Pergamentland, WELT_K 0,8, Heerfiguren nach Zoom, Werkstätten im Maßstab.
+**Große Schritte, Reihenfolge:**
+1. Karte Maßstab II: Zoom näher heran, Gelände- und Küstenauflösung verdoppeln, Dinge noch einmal kleiner, Orte dafür als Städtekette (Hauptort plus Dörfer) – Wege und Reichweiten unverändert.
+2. Echtes Gebirge: Höhen im Netz statt nur im Licht, Pässe sichtbar, Schneegrenze.
+3. Lebendes Land: Straßen zwischen allen Orten, Felder nach Jahreszeit, sichtbarer Handel, Verwüstung.
+4. Krieg auf der Karte: Heere als Marschkolonne nach Größe, Belagerungsring, Frontlinie, Rauch.
+5. Übergang Karte zu Schlacht: Kamerafahrt an den Ort, gleiches Gelände, gleiches Wetter, danach Schlachtfeldspuren auf der Karte.
+6. Stadtrollen durch fünf Epochen, sichtbar in Stadtbild und Stadtansicht (Entscheidung freigegeben).
+7. Geheimauftrag statt Agentenfiguren; Diplomatie mit Gesichtern und Forderungen statt Knopflisten.
