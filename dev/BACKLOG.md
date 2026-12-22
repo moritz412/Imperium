@@ -203,3 +203,8 @@ Spielregeln (Entscheidung nötig):
 - **Neue Echtzeitschlacht**: wird Standard, sobald die Tests bestehen; alte Schlacht bleibt in den Einstellungen wählbar.
 - **Balance und KI**: vorsichtig anpassen, nur mit Vorher-Nachher-Messung und Eintrag im Verlauf.
 - **Sonnet-Agenten** (Moritz, 22.12., 10:53: „immer überlegen, wo Sonnet-Agenten einsetzbar sind“): vor jedem Paket prüfen; einer gleichzeitig, `model: sonnet`, knapper Auftrag mit Dateistellen. Geeignet: Testläufe samt Auswertung, Proportionen messen (Gebäude/Mauern/Figuren), Fenster nach fertigem Muster umstellen, Rollen-Daten und Texte je Epoche, Balance-Messreihen, Doku. Im Hauptchat: Look, Interface-Entwurf, KI/Balance-Entscheidungen, Prüfung, Veröffentlichung.
+
+## v248 Oberfläche (22.12.) – veröffentlicht
+- Leiste rechts (`#rail`), Blatt neben der Karte (`blattSync`), Inhaltsspalte (`BL_IDX`), Rat (`ratFuellen`), Provinzfenster (`sheetOrdnen`, `stadtFoto`), Diplomatie als Karten (`dipKarten`). Nur ab 900×600, darunter alter Aufbau.
+- Geprüft: chkf, smoke 4/4, neuer Test `oberflaeche_t.js` 19/19. **Nicht getestet:** iPad, Bildrate, `menu_t`/`jw_t` (prüfen den alten Aufbau, brauchen Dateiargument).
+- Offen nach der Mission „jede Ansicht ein Vorzeigebild“: Stadtansicht (`openCityView`) und Gebäudeleiste, Hof (großer Titel ohne Bild), Reich (Text), Wirtschaft, Heerfenster (Haltungen, Aufrüsten), Forschung, Startmenü, große Heerfiguren auf der Karte.

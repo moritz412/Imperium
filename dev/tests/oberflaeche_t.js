@@ -1,0 +1,30 @@
+// node -r ./cloud.js oberflaeche_t.js [port] – Oberfläche v248: Leiste, Blatt, Inhaltsspalte, Rat, Provinzfenster, kleiner Bildschirm
+const {chromium}=require('playwright');const fs=require('fs'),path=require('path');const PORT=process.argv[2]||'8772',F=path.join(__dirname,'../imperium.html');
+const R=[];const ok=(n,c,i='')=>{R.push(!!c);console.log((c?'PASS ':'FAIL ')+n+(i!==''?'  '+JSON.stringify(i):''));};
+(async()=>{const b=await chromium.launch();const errs=[];
+ const auf=async vp=>{const p=await(await b.newContext({viewport:vp,hasTouch:true})).newPage();p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(/Blatt|Rat|Stadtbild|Kartenwetter/.test(m.text())&&m.type()==='warning')errs.push(m.text().slice(0,200));});
+  await p.addInitScript(()=>{try{localStorage.setItem('imperium.gfx',JSON.stringify({q:'mittel'}));}catch(e){}});await p.route(/fonts\.g/,r=>r.abort());await p.route(/\/imperium\.html$/,r=>r.fulfill({body:fs.readFileSync(F),contentType:'text/html; charset=utf-8'}));
+  await p.goto(`http://localhost:${PORT}/imperium.html`,{timeout:300000});await p.waitForFunction(()=>document.getElementById('loading').hidden,null,{timeout:300000});
+  await p.evaluate(()=>{window.showEvent=()=>{};window.picMsg=()=>{};newGame('rom');loadGame(S);closeModal();});await p.waitForTimeout(3000);return p;};
+ const p=await auf({width:1180,height:820});
+ const kl=q=>p.evaluate(q=>{const e=document.querySelector(q);e&&e.click();return!!e;},q);
+ ok('Leiste mit 7 Knöpfen',await p.evaluate(()=>!document.querySelector('#rail').hidden&&document.querySelectorAll('#rail>button').length===7));
+ ok('Rat zeigt höchstens drei Entscheidungen',await p.evaluate(()=>{const n=document.querySelectorAll('#ratK .rk').length;return n>0&&n<=3;}));
+ const S0={};for(const[id,min]of[['navReich',4],['navDip',3],['navEco',3],['navHof',8],['navLog',4]]){await kl('#'+id);await p.waitForTimeout(250);
+  const r=await p.evaluate(async()=>{const T=[];const n=document.querySelectorAll('#dialog .inhalt button').length;for(let i=0;i<n;i++){const q=document.querySelectorAll('#dialog .inhalt button')[i];const t=q.textContent;q.click();await new Promise(r=>setTimeout(r,150));const an=[...document.querySelectorAll('#dialog .inhalt button')].findIndex(x=>x.classList.contains('an'));T.push([t,an===i&&document.querySelector('#modal').classList.contains('blatt')&&document.querySelector('#dialog').textContent.length>60]);}return T;});
+  ok(id+': alle Seiten mit zwei Tippern',r.length>=min&&r.every(x=>x[1]),r.filter(x=>!x[1]).map(x=>x[0]));}
+ await kl('#navLog');await p.waitForTimeout(200);ok('aktiver Knopf schließt das Blatt',await p.evaluate(()=>document.querySelector('#modal').hidden));
+ await kl('#resBtn');await p.waitForTimeout(300);ok('Forschung als breites Blatt',await p.evaluate(()=>document.querySelector('#modal').classList.contains('breit')));
+ await kl('#navReich');await p.waitForTimeout(200);ok('Karte bleibt frei neben dem Blatt',await p.evaluate(()=>document.elementFromPoint(330,150).id==='gl'));
+ await p.evaluate(()=>closeModal());
+ await p.evaluate(()=>selProv(capitalOf(S.player)));await p.waitForFunction(()=>document.querySelector('.sfoto canvas'),null,{timeout:40000}).catch(()=>{});
+ ok('Provinz: Stadtbild da',await p.evaluate(()=>!!document.querySelector('.sfoto canvas')));
+ ok('Provinz: Ausheben und Bauen ohne Rollen sichtbar',await p.evaluate(()=>{const s=document.querySelector('#shBody').getBoundingClientRect();return['recruit','buildmenu'].every(a=>{const r=document.querySelector(`#shBody [data-act="${a}"]`).getBoundingClientRect();return r.height>=44&&r.bottom<=s.bottom&&r.top>=s.top;});}));
+ ok('Provinz: Hintergrundwissen eingeklappt und vollständig',await p.evaluate(()=>{const d=[...document.querySelectorAll('#shBody details.shm')];return d.length===2&&d.every(x=>!x.open)&&!!document.querySelector('#shBody details.shm .regline')&&!!document.querySelector('#shBody details.shm [data-act="regview"]');}));
+ await p.evaluate(()=>document.querySelector('#shBody [data-act="buildmenu"]').click());ok('Bauen öffnet Bauliste',await p.evaluate(()=>UI.mode==='buildmenu'));
+ await p.evaluate(()=>selProv(capitalOf(S.player)));await kl('.sfgo');await p.waitForTimeout(600);ok('Antippen des Bildes öffnet die Stadt',await p.evaluate(()=>!!CITYV));await p.evaluate(()=>closeCityView(true));
+ await p.evaluate(()=>selectArmy(S.armies.find(a=>a.f===S.player).id));await p.waitForTimeout(200);ok('Heerfenster mit Bewegung',await p.evaluate(()=>/Bewegung/.test(document.querySelector('#shBody').textContent)));
+ await p.evaluate(()=>{UI.mode='idle';UI.sel=null;UI.army=null;refresh();});await p.setViewportSize({width:844,height:390});await p.waitForTimeout(500);
+ ok('Kleiner Bildschirm: Knöpfe zurück in der Kopfleiste',await p.evaluate(()=>document.querySelector('#rail').hidden&&document.querySelectorAll('.topnav .navbtn').length===5&&document.querySelector('#menuBtn').closest('#top')!==null));
+ await p.setViewportSize({width:1180,height:820});await p.waitForTimeout(500);ok('Zurück auf iPad: Leiste wieder da',await p.evaluate(()=>document.querySelectorAll('#rail>button').length===7));
+ ok('keine Fehler',!errs.length,errs.slice(0,3));console.log(R.filter(Boolean).length+'/'+R.length);await b.close();process.exit(R.every(Boolean)?0:1);})().catch(e=>{console.log('ABBRUCH',e.message.slice(0,300));process.exit(1);});

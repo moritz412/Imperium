@@ -13843,6 +13843,7 @@ const RUL_TRAITS={
 // v245 (22.12.): Echtzeitschlacht jetzt auch im Früh- und Hochmittelalter (ohne Mauern): 17 neue Figuren (Orient, Steppe, Westafrika, Indien, Pikenier, Hellebardier), Bogenreiter schießen vom Pferd, veraltete Truppen kämpfen schwächer; neue Bäume, Wiesen, Berge; Feldzeichen mit Emblem je Kultur
 // v246 (22.12.): Schlachtfelder mit echten Höhen (Ebene, Hügelland, Höhenzug, Talkessel, Gebirgspass), Feldern, Dörfern, Fluss und Küste passend zur Provinz; Linienkampf statt Knäuel (Fühlung, Atempausen, Nachrücken, Umfassung, Hang zählt), Gegner hält Höhen und umfasst; Angriffsbewegungen neu, Bogen in der linken Hand; Kampagnenkarte: neue Wälder, Felsen, Dörfer in Nordeuropa, Steinbrücke, Balliste
 // v247 (22.12.): Look – gemeinsame gedeckte Farbstimmung für Karte und Schlacht (STIMMUNG), Tageszeiten, nasser Boden und Pfützen, zertretene Erde, kleinere Feldzeichen; Wetter je Provinz sichtbar auf der Karte (wetterVon, KWET) und identisch in der Schlacht; Städte in echten Verhältnissen (stadtBau: viele kleine Häuser, schlanke Mauern, auf Gelände gesetzt, weichen Flüssen aus).
+// v248 (22.12.): Oberfläche – Bereiche in einer Spalte rechts, Fenster als Blatt neben der bedienbaren Karte, Inhaltsspalte statt Reiter in Reitern, Rat mit den drei wichtigsten Entscheidungen, Provinzfenster mit Live-Bild der Stadt und nur dem Nötigen, Diplomatie als Karten nach Dringlichkeit, Farben Eisen und Pergament (ab 900×600; kleine Bildschirme behalten den alten Aufbau).
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
@@ -17348,8 +17349,8 @@ const TUT=[
   {t:'Willkommen! Verschiebe die Karte mit einem Finger, zoome mit zwei. Deine Provinzen tragen deine Farbe, Pergament ist unerforschtes Land. Halte den Finger auf etwas gedrückt, dann siehst du Infos dazu.'},
   {t:'Tippe auf eine Provinz. Im Blatt am Rand stehen Steuern, Ordnung und Gebäude, dort baust du und hebst Truppen aus. Mit dem Pfeil oben im Blatt klappst du es ein und wieder auf.',el:'#sheet'},
   {t:'Heere bewegen: Tippe ein Heer an, dann ein Ziel. Am Ziel erscheint ein Knopf, etwa „⚔ Angreifen“ oder „Marschieren“. Ein Tipp darauf bestätigt. Du kannst die Figur auch direkt ans Ziel ziehen. Einen Marsch ohne Kampf nimmst du mit „↶ Rückgängig“ zurück.'},
-  {t:'Oben findest du die Bereiche Reich, Diplomatie, Wirtschaft, Hof und Chronik, daneben „Forschung“ für die nächste Erfindung. Jeder Bereich hat Reiter und ein „?“ mit kurzer Erklärung. Fenster schließt du mit ✕, „‹“ führt zurück. Halte einen Knopf gedrückt, wenn du nicht weißt, wofür er steht.',el:'#resBtn,.topnav'},
-  {t:'„Jetzt wichtig“ oben links zeigt die drei dringendsten Punkte: Vorschläge deiner Berater, Heere ohne Befehl, Unruhen und mehr. Ein Tipp führt hin, bei Beratern öffnet sich der Vorschlag mit „Annehmen“. „Alle anzeigen“ zeigt den Rest, die volle Liste des Rats steht unter Hof → Rat. Über den Kartenknopf rechts wechselst du die Ansicht. Speichern, Einstellungen und Hilfe stehen im Menü ☰.',el:'#todo,#modeBtn'},
+  {t:'In der Leiste findest du Reich, Diplomatie, Wirtschaft, Hof, Forschung und Chronik. Das Blatt öffnet sich neben der Karte. Ein Tipp auf die Karte oder ✕ schließt es.',el:innerWidth>=900&&innerHeight>=600?'#rail':'#resBtn,.topnav'},
+  {t:'Der Rat nennt dir die wichtigsten Entscheidungen dieser Runde. Antippen führt hin, „Annehmen“ setzt einen Vorschlag sofort um.',el:innerWidth>=900&&innerHeight>=600?'#sheet':'#todo'},
   {t:'Tipp für den Anfang: Freie Städte und Stämme (graues Wappen) sind schwach verteidigt. Erobere sie in den ersten Runden, dann wachsen Steuern und Heer schneller. Reiche im Krieg mit dir greifen erst nach einer Schonfrist an (Leicht 16, Normal 10, Schwer 5 Runden).'},
   {t:'Bist du fertig, tippe auf „Runde beenden“. Führe dein Volk durch fünf Epochen bis zu Napoleon. Viel Erfolg!',el:innerWidth>700&&innerHeight>560?'#endMed':'#endBtn'},
 ];
@@ -26570,7 +26571,7 @@ html body #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:rg
   body.l2 #rail>button.an{background:#36372f;color:#f1ebdc;box-shadow:inset 3px 0 0 var(--bronze-hi)}
   body.l2 #rail>button.an .uico{filter:none}
   body.l2 #rail>#resBtn.offen{color:var(--bronze-hi)}
-  body.l2 #thSel{right:calc(var(--sar) + 152px)}body.l2 #modeBtn{right:calc(var(--sar) + 100px)}body.l2 #modePop{right:calc(var(--sar) + 152px)}body.l2 #legend{right:calc(var(--sar) + 100px)}
+  body.l2 #thSel{right:calc(var(--sar) + 152px)}body.l2 #modeBtn{right:calc(var(--sar) + 100px)}body.l2 #modePop{right:calc(var(--sar) + 152px)}body.l2 #legend,body.l2 #hint{right:calc(var(--sar) + 100px)}
   body.l2 #endMed{right:calc(var(--sar) + 10px);width:80px;height:80px;border-radius:50%}body.l2 #endMed .eml{letter-spacing:0;text-transform:none;font-size:11.5px;padding:2px 5px;white-space:nowrap}
   body.l2 #todo .jwlab{display:none}
   body.l2 #sheet{width:372px}
@@ -26591,6 +26592,12 @@ details.mehr{margin:6px 0 12px;border-left:2px solid #3b3c35;padding-left:12px}d
 .dkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-bottom:12px}
 .dk{display:grid;grid-template-columns:38px 1fr;gap:1px 10px;align-items:center;text-align:left;padding:10px 12px;background:#242521;border:1px solid #3b3c35;border-left:4px solid var(--c);border-radius:3px;color:var(--parchment);cursor:pointer}
 .dk .crest{grid-row:1/3;width:32px;height:38px;margin:0;background-size:contain}.dk b{font-size:16px;font-weight:600}.dk small{color:var(--muted);font-size:13px;line-height:1.25}.dk .dkt{grid-column:1/3;display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}.dk.krieg{background:#2e2220}
+.sfoto{position:relative;height:166px;margin:0 -16px 12px;background:#2a2c29;overflow:hidden}
+.sfoto .sfb,.sfoto canvas{position:absolute;inset:0;width:100%;height:100%}.sfoto canvas{object-fit:cover;opacity:0;animation:sfan .35s ease-out forwards}@keyframes sfan{to{opacity:1}}
+.sfoto .sft{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 10px;display:flex;align-items:center;gap:10px;background:linear-gradient(transparent,rgba(16,17,15,.85));font-size:14.5px;color:#e9e3d4}.sfoto .crest{width:26px;height:31px;flex:none}
+.sfoto .sfgo{position:absolute;inset:0;width:100%;border:0;background:none;display:flex;align-items:flex-end;justify-content:flex-end;padding:0 16px 14px;color:var(--bronze-hi);font-size:14.5px;cursor:pointer}
+#shBody .row.akt{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin:0 0 12px}#shBody .row.akt .btn{min-height:48px;padding:6px 8px;justify-content:center;text-align:center;line-height:1.15}#shBody .row.akt .bico{display:none}
+@media (min-width:900px) and (min-height:600px){body.l2 #sheet .sh-head{padding-bottom:8px;border-bottom:0}body.l2 #shTitle{font-size:21px;color:var(--parchment)}body.l2 #shBody{max-height:min(62vh,calc(100vh - 200px))}body.l2 #shBody>.ptitle{margin-bottom:8px}}
 /* Rat: die drei wichtigsten Entscheidungen */
 #ratK{display:flex;flex-direction:column;gap:8px;margin:2px 0 12px}
 #ratK .rk{display:grid;grid-template-columns:44px 1fr;gap:4px 12px;align-items:center;padding:10px 12px;background:#242521;border:1px solid #3b3c35;border-left:3px solid #6f6a5a;border-radius:3px;text-align:left;color:var(--parchment);width:100%}
@@ -26660,5 +26667,43 @@ function ratFuellen(){const k=$('#ratK');if(!k||!ratGross()||!S||$('#sheet').hid
   k.querySelectorAll('[data-rkok]').forEach(b=>rat(b,j=>ratAccept(j)));k.querySelectorAll('[data-rksp]').forEach(b=>rat(b,j=>ratLater(j,false)));
   const m=k.querySelector('[data-rkm]');if(m)m.onclick=e=>{e.stopPropagation();RAT_ALLE=!RAT_ALLE;ratFuellen();};
   $('#resBtn').classList.toggle('offen',!S.fac[S.player].res);return true;}
-{const _rs=renderSheet;renderSheet=function(){const r=_rs.apply(this,arguments);try{if($('#ratK'))renderTodo();}catch(e){console.warn('Rat',e);}return r;};}
+// Bild der Stadt: Blick schräg über die eigene Kartenlandschaft (kein Archivbild), je Provinz, Epoche, Größe, Jahreszeit und Wetter einmal gerendert
+const SFOTO=new Map(),SF_W=744,SF_H=330;let SF_RT=null,SF_CAM=null;
+function stadtFoto(pi){const c=CITY[pi];if(!c||!c.dio||!isKnown(pi))return null;const key=pi+'|'+c.ksig+'|'+season()+'|'+wetterVon(pi);if(SFOTO.has(key))return SFOTO.get(key);
+  if(!SF_RT){SF_RT=new THREE.WebGLRenderTarget(SF_W,SF_H);SF_CAM=new THREE.PerspectiveCamera(30,SF_W/SF_H,.02,60);}
+  const g=c.g.position,m=c.dio.position,x=g.x+m.x,z=g.z+m.z,W=c.dio.scale.x,y=Math.max(0,heightAt(x,z)),weg=[];
+  const aus=o=>{if(o&&o.visible){o.visible=false;weg.push(o);}};for(const t of TOK.values())aus(t.g);for(const t of FLT.values())aus(t.g);aus(c.flag);aus(c.pole);if(c.gnd)c.gnd.visible=true;
+  SF_CAM.position.set(x+W*.25,y+W*.78,z+W*1.75);SF_CAM.lookAt(x,y+W*.02,z);SF_CAM.updateMatrixWorld();
+  const fog=[scene.fog.near,scene.fog.far,TU.fogNear.value,TU.fogFar.value],pr=needRender;let cv=null;
+  try{scene.fog.near=TU.fogNear.value=4;scene.fog.far=TU.fogFar.value=14;renderer.setRenderTarget(SF_RT);renderer.clear();renderer.render(scene,SF_CAM);const b=new Uint8Array(SF_W*SF_H*4);renderer.readRenderTargetPixels(SF_RT,0,0,SF_W,SF_H,b);
+    cv=document.createElement('canvas');cv.width=SF_W;cv.height=SF_H;const im=new ImageData(SF_W,SF_H);for(let q=0;q<SF_H;q++){im.data.set(b.subarray((SF_H-1-q)*SF_W*4,(SF_H-q)*SF_W*4),q*SF_W*4);}for(let i=3;i<im.data.length;i+=4)im.data[i]=255;cv.getContext('2d').putImageData(im,0,0);}
+  catch(e){console.warn('Stadtbild',e);cv=null;}
+  finally{renderer.setRenderTarget(null);[scene.fog.near,scene.fog.far,TU.fogNear.value,TU.fogFar.value]=fog;weg.forEach(o=>o.visible=true);needRender=Math.max(pr,2);}
+  if(SFOTO.size>24)SFOTO.delete(SFOTO.keys().next().value);SFOTO.set(key,cv);return cv;}
+let SF_N=0;
+function fotoSetzen(h,pi){const n=++SF_N;let v=0;const los=()=>{if(n!==SF_N||!h.isConnected||UI.sel!==pi)return;if(camTween&&v++<40){setTimeout(los,60);return;}try{const c=stadtFoto(pi);if(c){h.querySelector('.sfb').replaceChildren(c);h.classList.add('da');}else if(v++<12)setTimeout(los,300);}catch(e){console.warn('Stadtbild',e);}};los();}
+// Provinz- und Heerfenster ordnen: oben Bild, Zahlen, Entscheidungen; Hintergrundwissen auf Antippen
+const SH_AUF=new Set();
+function mehr(id,titel,L){L=L.filter(Boolean);if(!L.length)return null;const d=document.createElement('details');d.className='mehr shm';d.open=SH_AUF.has(id);d.innerHTML=`<summary>${titel}</summary>`;L.forEach(x=>d.appendChild(x));d.addEventListener('toggle',e=>{if(e.target===d)d.open?SH_AUF.add(id):SH_AUF.delete(id);});return d;}
+function sheetOrdnen(){const B=$('#shBody'),m=UI.mode;if(!L2MQ.matches||!B||!S)return;const K=[...B.children];
+  if(m==='prov'&&UI.sel!=null){const pi=UI.sel,P=S.prov[pi],own=P.owner===S.player,q=x=>K.filter(k=>k.matches(x)),has=(k,a)=>k.querySelector(`[data-act="${a}"]`)||k.dataset.act===a;
+    const t=q('.ptitle')[0],note=q('p.note'),land=[],verw=[],oben=[];const h=document.createElement('div');h.className='sfoto';
+    h.innerHTML=`<div class="sfb"></div><div class="sft"></div>`;h.querySelector('.sft').appendChild(t.querySelector('.crest'));{const p2=document.createElement('span');p2.textContent=[isCapProv(pi)?'Hauptstadt':LVLN[lvlOf(pi)],PROV_DEF[pi].city,FACTIONS[P.owner].name].join(' · ');h.querySelector('.sft').appendChild(p2);}
+    t.remove();q('.pbchips').forEach(x=>x.remove());q('.sysimg').forEach(x=>x.remove());
+    const akt=q('.row').find(k=>has(k,'recruit')),cv=q('[data-act="cityview"]')[0];
+    if(akt)akt.classList.add('akt');if(cv){cv.className='sfgo';cv.innerHTML='Ansehen ›';cv.setAttribute('aria-label','Stadt ansehen');h.appendChild(cv);}
+    let vor=null;for(const k of K){if(!k.isConnected&&k!==akt)continue;if(k===akt||k===cv)continue;
+      if(k.matches('.siegebox,.choose,.dipline,.crisisline')||k.matches('.stats')){oben.push(k);vor=k;continue;}
+      if(k.matches('.tierbox,.kindbox,.regline,.faith,.feat')){land.push(k);vor=null;continue;}
+      if(k.matches('[data-act="regview"],details.brk')){verw.push(k);vor=null;continue;}
+      if(k.matches('.row')){const wichtig=!own||k.querySelector('.btn.primary');(wichtig?oben:verw).push(k);vor=wichtig?k:null;if(!wichtig)k._v=1;continue;}
+      if(k.matches('h3')){vor=k;const n=k.nextElementSibling;if(n&&n.matches('.list')&&n.querySelector('.arow')){oben.push(k);}else k.remove();continue;}
+      if(k.matches('.list')){if(k.querySelector('.arow'))oben.push(k);else k.remove();continue;}
+      if(k.matches('p.note')){const tx=k.textContent;if(/^Grenzt an/.test(tx)){land.push(k);continue;}const pr=k.previousElementSibling;if(vor&&vor.matches('.row')&&pr===vor){oben.push(k);vor=null;}else if(/danger/.test(k.getAttribute('style')||''))oben.push(k);else if(pr&&pr._v)verw.push(k);else land.push(k);continue;}
+      if(k.matches('.sheet-slots')){continue;}
+      land.push(k);}
+    const st=oben.findIndex(k=>k.matches('.stats')),stats=oben.splice(st,1)[0];
+    B.prepend(h,stats,...(akt?[akt]:[]),...oben);const a=mehr('land','Land und Leute',land),b=mehr('verw','Verwaltung',verw);if(a)B.appendChild(a);if(b)B.appendChild(b);fotoSetzen(h,pi);}
+  else if((m==='army'||m==='move')&&UI.army!=null){const N=K.filter(k=>k.matches('p.note')&&!/danger/.test(k.getAttribute('style')||''));const t=K.find(k=>k.matches('.ptitle'));if(t){const h=t.querySelector('h2');if(h)h.remove();}const d=mehr('heer','Regeln und Nachschub',N);if(d)B.appendChild(d);}}
+{const _rs=renderSheet;renderSheet=function(){const r=_rs.apply(this,arguments);try{sheetOrdnen();}catch(e){console.warn('Blatt ordnen',e);}try{if($('#ratK'))renderTodo();}catch(e){console.warn('Rat',e);}return r;};}
 </script>
