@@ -1,4 +1,4 @@
-# Vorschläge Spielsysteme (22.12.2026) – wartet auf Antworten von Moritz, nichts davon ist gebaut
+# Vorschläge Spielsysteme (22.12.2026) – Entscheidungen siehe unten
 Auftrag: Bau, Forschung, Navigation, See, Flüsse, Rom-Kampagne, Agenten, Diplomatie, Verwaltung hinterfragen. **Vor der Umsetzung immer erst fragen.**
 Grundlage: audit_systeme.md (64 Gebäude, 145 Techniken, 40 Waren, 19 Geldposten, ~40 Ordnungsfaktoren), Code v245.
 Leitsatz: *Weniger Knöpfe, größere Entscheidungen.* Je Runde 1–3 Entscheidungen, die man auf der Karte sieht.
@@ -23,8 +23,9 @@ Fünf Akte, jeder führt ein System ein und endet mit einer Wendeschlacht auf ei
 5. **Republik oder Alleinherrschaft:** Reichtum, Senat, Feldherren mit eigenen Heeren; der Spieler entscheidet das Ende.
 Roter Faden: jährlich **Konsulwahl** (Feldherr mit Stärken und Ehrgeiz), Aufträge des Senats, Triumphzug nach großen Siegen, sichtbar wachsendes Rom. Ruhm als eine Währung statt vieler Kleinwerte.
 
-## Offene Fragen (22.12. gestellt)
-1. Rom-Kampagne: Umfang (alle fünf Akte oder erst Akt 1–2 richtig gut)?
-2. Bauen: Städte mit Rollen statt 64 Einzelgebäude – auch im freien Spiel oder erst in Rom?
-3. Agenten als Figuren ganz abschaffen?
-4. Seeschlachten: Taktikwahl oder Echtzeit?
+## Entscheidungen Moritz (22.12., 10:44)
+- Vorschläge insgesamt gut. **Reihenfolge jetzt:** erst Optik (3D), Interface/Navigation und fehlerhafte Spielmechaniken, „wo du die höchsten Mehrwerte generieren kannst“.
+- **Bauen mit Stadtrollen: ja**, aber gesamtheitlich durchdenken: Es muss in allen fünf Epochen Sinn ergeben und beim Epochenwechsel zusammenpassen.
+- **Agentenfiguren abschaffen: ja.**
+- **Seeschlachten:** gehören dazu, aber ganz am Ende.
+- **Rom-Kampagne:** danach (Umfang nicht entschieden).

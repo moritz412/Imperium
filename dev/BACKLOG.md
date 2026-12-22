@@ -2,7 +2,7 @@
 
 > **Ableger Städte Roms** (Stadtaufbau, seit 31.10.): eigener Backlog in `dev/staedte/BACKLOG.md`, Konzept `dev/staedte/docs/konzept.md`.
 
-## VORSCHLÄGE SPIELSYSTEME (22.12.): `dev/docs/vorschlaege_spielsysteme.md` – wartet auf Antworten von Moritz, vorher nichts davon bauen
+## VORSCHLÄGE SPIELSYSTEME (22.12.): `dev/docs/vorschlaege_spielsysteme.md` – Moritz hat entschieden (Abschnitt „Entscheidungen“): jetzt Optik, Interface, Mechanikfehler; dann Bauen/Agenten; Rom; See ganz am Ende
 
 ## PRIORITÄTEN (22.12., Auftrag Moritz): `dev/docs/plan_rundes_spiel.md` – **zuerst lesen**, Europa zuerst, Pakete 1–6 der Reihe nach
 - Test offen: `schlacht_elefant_t.js` wird in der Cloud nicht fertig (Zeitgrenze), `schlacht_verst_t.js` nicht gelaufen. Prüfen: Einheit hängt am Gehöft, wenn das Ziel im Hof liegt (Vergleich mit v245 steht aus).
@@ -191,3 +191,9 @@ Spielregeln (Entscheidung nötig):
 - `pk2_t.js` „3 Runden mit neuen Reichen“ schlägt unter Last gelegentlich fehl (nur 2 Runden in der Wartezeit).
 - Klick-Zeitüberschreitungen in `reach_*` unter hoher Last (Software-Rendering) – kein Spielfehler.
 
+
+## Zwischenstand 22.12., 10:50 (v247 Look, NICHT veröffentlicht)
+- In `dev/`: gemeinsame Farbstimmung (`STIMMUNG`), Tageszeit in der Schlacht (`TAGZ`), nasser Boden/Pfützen, Neuschnee, zertretener Boden (`trittSpuren`), Wetter auf der Karte (`wetterVon`, `KWET`, `uWet`).
+- Nur Syntaxprüfung und vier Schlachtbilder gemacht; smoke, eschlacht_* und Kartenansicht noch nicht getestet.
+- Mängel: Felder zu gelb, Pfützen zu groß mit Ringen, Grasbüschel im Regen, Banner zu groß.
+- Moritz: Realismus vor Effekt. Gebäude und Mauern waren bei Rom viel zu groß; Proportionen prüfen und angleichen.
