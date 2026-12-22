@@ -28,7 +28,9 @@ const G=[['Rom',[['A1_hastatus','Hastatus'],['A1_triarius','Triarier'],['A1_legi
 ['Indien',[['S1_in_speer','Speerkämpfer'],['S1_in_schwert','Schwertkämpfer'],['S1_in_bogen','Bogenschütze'],['S1_in_reiter','Ashvarohi-Reiter',1]]],
 ['Hochmittelalter',[['M2_pike','Pikenier'],['M2_hellebarde','Hellebardier'],['M2_ritter','Ritter',1],['M2_knecht','Schwertknecht'],['M2_sergeant','Sergeant'],['M2_armbrust','Armbrustschütze'],['M2_langbogen','Langbogenschütze']]],
 ['China',[['O1_cn_speer','Speerträger'],['O1_cn_dao','Dao-Kämpfer'],['O1_cn_armbrust','Armbrustschütze'],['O1_cn_reiter','Panzerreiter',1]]],
-['Japan',[['O1_jp_tachi','Samurai mit Tachi'],['O1_jp_speer','Speerkämpfer'],['O1_jp_bogen','Bogenschütze'],['O1_jp_reiter','Berittener Bogenschütze',1]]]];
+['Japan',[['O1_jp_tachi','Samurai mit Tachi'],['O1_jp_speer','Speerkämpfer'],['O1_jp_bogen','Bogenschütze'],['O1_jp_reiter','Berittener Bogenschütze',1]]],
+['Frühe Neuzeit',[['N1_musketier','Musketier'],['N1_reiter','Kürassier',1]]],
+['Napoleon',[['N2_linie','Linieninfanterist'],['N2_grenadier','Grenadier'],['N2_reiter','Ulan',1]]]];
 const FUSS=[['stehen','Ruhe'],['stehen_bereit','Bereit'],['gehen','Marsch'],['laufen','Sturm'],['angriff','Angriff'],['jubeln','Jubel']],REIT=[['stehen','Ruhe'],['schritt','Schritt'],['trab','Trab'],['galopp','Galopp'],['angriff','Angriff']],ELE=[['stehen','Ruhe'],['gehen','Marsch'],['ansturm','Ansturm'],['trompeten','Trompeten']];
 const b64=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer;},$=i=>document.getElementById(i);
 const R=new THREE.WebGLRenderer({canvas:$('cv'),antialias:true});R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -41,7 +43,7 @@ async function lade(id){if(cache[id])return cache[id];const pk=await(await fetch
 function stelle(F,clip,y,z){const g=F2.geometrie(F.pk.stufen[0],b64),c=F.B.d.clips.find(k=>k.n===clip)||F.B.d.clips.find(k=>k.n==='stehen')||F.B.d.clips[0],m=new THREE.InstancedMesh(g,F2.material({tex:F.tex,anim:F.B.t,gr:F.B.gr,zeit,pal:PAL,palN:2}),1);
   const A=new Float32Array([c.row,c.len,0,1]);g.setAttribute('aAnim',new THREE.InstancedBufferAttribute(A,4));g.setAttribute('aAnimAlt',new THREE.InstancedBufferAttribute(A,4));g.setAttribute('aLoop',new THREE.InstancedBufferAttribute(new Float32Array([1,1,-9]),3));g.setAttribute('aTon',new THREE.InstancedBufferAttribute(new Float32Array([0,F.pk.clips==='pferd'?1:0,1,1]),4));
   m.setMatrixAt(0,new THREE.Matrix4().makeTranslation(0,y,z));m.frustumCulled=false;m.castShadow=m.receiveShadow=true;m.customDepthMaterial=m.material.userData.depth;S.add(m);teile.push(m);}
-const ANGR={speer:['stoss_speer'],wurf:['speerwurf'],schleuder:['schleuder'],bogen:['bogen'],armbrust:['bogen'],sarissa:['sarissa_stoss'],r_bogen:['bogen_reiter'],r_lanze:['stoss_reiter'],r_wurf:['wurf_reiter']};   // Angriff je Kampfart; Schwerter wechseln Hieb und Stich
+const ANGR={speer:['stoss_speer'],wurf:['speerwurf'],schleuder:['schleuder'],bogen:['bogen'],armbrust:['bogen'],muskete:['bogen'],sarissa:['sarissa_stoss'],r_bogen:['bogen_reiter'],r_lanze:['stoss_reiter'],r_wurf:['wurf_reiter']};   // Angriff je Kampfart; Schwerter wechseln Hieb und Stich
 let jetzt=null,hiebN=0;
 async function zeige(e,clip){const n=++lauf,[id,name,art]=e;document.querySelectorAll('#liste button').forEach(b=>b.classList.toggle('an',b.dataset.i===id));$('name').textContent=name+' …';
   const F=await lade(id),P=art===1?await lade('P_pferd'):null,M=art===2?await lade('A2_numidisch'):null;if(n!==lauf)return;

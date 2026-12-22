@@ -291,4 +291,76 @@ def hellebarde(f, lang):
     def bl(pts, d): P = np.array([b + ax * u + t * v for u, v in pts]); m = len(P); i = np.arange(m); c = P.mean(0); A_ = np.r_[P + no * .001, [c + no * d]]; B_ = np.r_[P - no * .001, [c - no * d]]; F = np.r_[np.stack([i, np.roll(i, -1), i * 0 + m, i * 0 + m], 1), np.stack([np.roll(i, -1), i, i * 0 + m, i * 0 + m], 1) + m + 1, np.stack([np.roll(i, -1), i, i + m + 1, np.roll(i, -1) + m + 1], 1)]; return np.r_[A_, B_], F
     blatt = [(.02, .015), (-.05, .09), (-.07, .20), (.05, .215), (.17, .20), (.15, .09), (.09, .015)]; haken = [(.03, -.015), (.02, -.08), (-.05, -.15), (.06, -.10), (.09, -.015)]
     for n, pts in (('blatt', blatt), ('haken', haken)): h = bl(pts, .008); v = h[0][T.N.tri(h[1])]; h = h if np.einsum('ij,ij->', v[:, 0], np.cross(v[:, 1], v[:, 2])) > np.einsum('ij,ij->', np.broadcast_to(b, v[:, 0].shape), np.cross(v[:, 1] - v[:, 0], v[:, 2] - v[:, 0])) else (h[0], h[1][:, ::-1]); T._w(f, 'hb_' + n, h, h, lambda p, n: L.eisen(p, 3, .15, 1.1), 1.)
+# ===== Frühe Neuzeit und Napoleon (22.12.) =====
+def rock(f, saum=.58, aufschlag=(.70, .16, .12), kreuz=False, knopf=True, tief=900, weit=.018, borte=None):
+    """Uniformrock in Volksfarbe: Aufschläge, Knopfreihe, auf Wunsch weißes Kreuzbandelier (gemalt mit Relief)"""
+    h, l = f.gewand(saum=saum, armlang=1.80, weit=weit, falten=.55, tief=tief, rockw=(.225, .19))
+    def mal(p, n):
+        m = L.stoff(p, (.62, .60, .56), True, saum); x, y, z = p[:, 0], p[:, 1], p[:, 2]; v = y < T.KY; rumpf = np.abs(x) < .23; arm = np.abs(x) > .235
+        a = np.zeros(len(p)); a = np.maximum(a, ss(1.462, 1.470, z) * rumpf); a = np.maximum(a, arm * ss(.035, .025, np.minimum(np.linalg.norm(p - f.Gr[0], axis=1), np.linalg.norm(p - f.Gl[0], axis=1) if hasattr(f, 'Gl') else 9) - .13))
+        a = np.maximum(a, linie(np.abs(x) - .0, .034, .003) * v * (z > 1.06) * (z < 1.46) * (1 if knopf else 0) * .0)
+        m['c'] = L.mix(m['c'], A(*aufschlag) * (.8 + .3 * vn(p, 50))[:, None], a); m['k'] = np.where(a > .5, 0, m['k'])
+        if knopf:
+            q = np.hypot(np.abs(x) - .012, ((z + .02) % .048) - .024) * 1.; b = ss(.0085, .0065, q) * v * (z > 1.05) * (z < 1.45); mm = L.bronze(p, 4)
+            m['c'] = L.mix(m['c'], mm['c'], b); m['m'] = m['m'] * (1 - b) + b; m['r'] = m['r'] * (1 - b) + .4 * b; m['h'] += .004 * b; m['k'] = np.where(b > .5, 0, m['k']); m['h'] -= .003 * linie(x - .024, .002, .002) * v * (z < 1.45)
+        if kreuz:
+            d = np.minimum(np.abs(x * .82 - (z - 1.24) * .57), np.abs(x * .82 + (z - 1.24) * .57)); b = ss(.027, .023, d) * rumpf * (z > .99) * (z < 1.475); m['c'] = L.mix(m['c'], A(.84, .82, .75) * (.88 + .16 * vn(p, 40))[:, None], b); m['h'] += .005 * b; m['k'] = np.where(b > .5, 0, m['k']); m['r'] = m['r'] * (1 - b) + .7 * b
+        return m
+    f.teil('rock', h, l, mal, gew=f.rockgew, dichte=.8)
+def drehteil(f, name, pr, mal, oval=1.10, z=0., d=1.2, seg=(48, 14), y=.004):
+    def g(n, r): P, F = T.dreher(T.lin(pr, r) if r > 8 else pr, n, (0, 0, 0)); return P * [1, oval, 1] + [0, T.KY - y, z], F
+    T._k(f, name, g(seg[0], 30), g(seg[1], 0), mal, d)
+def filzhut(f, farbe=(.13, .105, .085), feder=(.62, .12, .09)):
+    pr = [(.196, 1.706), (.150, 1.700), (.104, 1.706), (.101, 1.735), (.096, 1.790), (.084, 1.822), (.046, 1.834), (.001, 1.836)]
+    def mal(p, n):
+        m = L.stoff(p, farbe, False); b = linie(p[:, 2] - 1.722, .012, .002) * (np.hypot(p[:, 0], p[:, 1] - T.KY) < .125); m['c'] = L.mix(m['c'], A(.40, .30, .16), b * .9); return m
+    pr2 = lambda P: P
+    def g(n, r): P, F = T.dreher(T.lin(pr, r) if r > 8 else pr, n, (0, 0, 0)); a = np.arctan2(P[:, 0], P[:, 1] + 1e-6); w = ss(.11, .19, np.hypot(P[:, 0], P[:, 1])); P[:, 2] += w * (.040 * np.sin(a - .7) ** 2 * (P[:, 0] > 0) - .012 * np.cos(a * 2)); return P * [1, 1.08, 1] + [0, T.KY - .002, 0], F
+    T._k(f, 'hut', g(56, 30), g(16, 0), mal, 1.2)
+    if feder: T.feder(f, (.085, T.KY + .03, 1.745), .16, .045, .9, lambda p, n: T.federmal(p, feder), name='hutfeder')
+def tschako(f, busch=(.72, .10, .08)):
+    pr = [(.101, 1.672), (.1035, 1.700), (.104, 1.765), (.110, 1.822), (.111, 1.834), (.100, 1.836), (.001, 1.832)]
+    def mal(p, n):
+        m = L.leder(p, (.055, .050, .048), 3); z = p[:, 2]; b = np.maximum(ss(1.814, 1.818, z) * ss(1.838, 1.834, z), linie(z - 1.684, .007, .002)); m['c'] = L.mix(m['c'], A(.80, .76, .66), b); r = np.hypot(p[:, 0], (z - 1.755) * 1.) * (p[:, 1] < T.KY); s = ss(.036, .032, np.where(p[:, 1] < T.KY, np.hypot(p[:, 0], z - 1.755), 9)); mm = L.bronze(p, 3, .2, 1.1); m['c'] = L.mix(m['c'], mm['c'], s); m['m'] = m['m'] * (1 - s) + s; m['h'] += .004 * s; m['r'] = m['r'] * (1 - s) + .38 * s; return m
+    drehteil(f, 'tschako', pr, mal)
+    g = lambda nu, nv: T.schale(f, lambda u, v: (u - .5) * 2.0, lambda u, v: 1.682 - .026 * v, lambda u, v: .016 + .048 * v * np.sin(np.pi * np.clip(u, .02, .98)) ** .6, .003, nu, nv); T._k(f, 'schirm', g(30, 6), g(8, 2), lambda p, n: L.leder(p, (.045, .040, .038), 5), 1.)
+    if busch: T.busch(f, np.stack([np.zeros(8), np.full(8, T.KY - .115), np.linspace(1.82, 1.925, 8)], 1), .030, .024, busch, 'pompon', .7, seg=8)
+def baermuetze(f):
+    pr = [(.104, 1.668), (.118, 1.72), (.132, 1.82), (.130, 1.92), (.104, 1.985), (.050, 2.008), (.001, 2.012)]
+    def mal(p, n): m = L.haar(p, np.stack([0 * p[:, 0], 0 * p[:, 0] - .2, 0 * p[:, 0] - 1], 1), (.060, .048, .040), 5); m['h'] += .010 * fbm(p, 60, 3, 4); s = ss(.050, .044, np.where(p[:, 1] < T.KY, np.hypot(p[:, 0], (p[:, 2] - 1.735) * .9), 9)); b = L.bronze(p, 3, .2, 1.1); m['c'] = L.mix(m['c'], b['c'], s); m['m'] = m['m'] * (1 - s) + s; m['h'] = m['h'] * (1 - s); return m
+    drehteil(f, 'baer', pr, mal, 1.08)
+def tornister(f):
+    o = np.array([0, .175, 1.27]); a = A(.155, .055, .125)
+    def g(n):
+        u = np.linspace(-1, 1, n); X, Y, Z = np.meshgrid(u, u, u, indexing='ij'); q = np.stack([X, Y, Z], -1).reshape(-1, 3); m = np.abs(q).max(1) > .999; q = q[m]; import scipy.spatial as sp; r = np.linalg.norm(q, axis=1, keepdims=True); P = np.sign(q) * np.abs(q) ** 1. * a; P = P * (1 - .08 * (np.abs(q).min(1, keepdims=True)) - .05 * (np.sort(np.abs(q), 1)[:, 1:2])); H = sp.ConvexHull(P); F = H.simplices; v = P[F]; nn = np.cross(v[:, 1] - v[:, 0], v[:, 2] - v[:, 0]); F = np.where((np.einsum('ij,ij->i', nn, v.mean(1)) < 0)[:, None], F[:, ::-1], F); return P + o, F
+    def mal(p, n): m = L.leder(p, (.40, .27, .16), 4); m['h'] += .004 * fbm(p, 50, 3, 2); b = linie(np.abs(p[:, 0]) - .085, .011, .002); m['c'] = L.mix(m['c'], A(.80, .77, .70), b); m['h'] += .004 * b; return m
+    f.teil('tornister', g(7), g(2), mal, gew=f.starr('Spine1') if 'Spine1' in f.bones else None, dichte=.8)
+    f.teil('mantel', T.schlauch(np.stack([np.linspace(-.175, .175, 12), np.full(12, .172), np.full(12, 1.425)], 1), .047, 12), T.schlauch(np.stack([np.linspace(-.175, .175, 3), np.full(3, .172), np.full(3, 1.425)], 1), .05, 5), lambda p, n: L.stoff(p, (.42, .40, .36), False), gew=f.starr('Spine1'), dichte=.7)
+def muskete(f, bajonett=False, lang=1.):
+    """Lage wie die Armbrust (gleiche Bewegungen: anlegen, laden, tragen); Schaft, Lauf, Schloss, auf Wunsch Tüllenbajonett"""
+    q = np.array([-.86, .48, .16]); ax = T.norm(np.cross(np.array([-.12, -.49, .86]), q)); ax = ax if ax @ T.WAFFE > 0 else -ax; up = T.norm(np.array([-.12, -.49, .86])); m = f.Gr[0] + ax * .10; h = lambda p, n: L.holz(p, ax, (.34, .20, .11), 3); e = lambda p, n: L.eisen(p, 4, .12, 1.05)
+    s = np.array([m - ax * .46 - up * .055, m - ax * .26 - up * .035, m - ax * .06, m + ax * .30, m + ax * .74 * lang]); r = lambda n: np.interp(np.linspace(0, 1, n), [0, .16, .36, .6, 1], [.036, .030, .020, .018, .015])
+    T._w(f, 'schaft', T.schlauch(T.lin(s, 26), r(26), 8), T.schlauch(s, np.array([.036, .030, .021, .018, .015]), 4), h, .8)
+    l = lambda n: T.lin(np.array([m - ax * .02 + up * .020, m + ax * .92 * lang + up * .020]), n); T._w(f, 'lauf', T.schlauch(l(8), .0105, 8), T.schlauch(l(2), .012, 4), e, .8)
+    T._w(f, 'schloss', T.schlauch(np.array([m - ax * .05 + up * .012, m + ax * .0 + up * .034, m + ax * .045 + up * .030]), .012, 6), T.schlauch(np.array([m - ax * .05 + up * .012, m + ax * .045 + up * .034]), .013, 3), e, .5)
+    if bajonett: b = lambda n: T.lin(np.array([m + ax * .86 * lang + up * .032, m + ax * .96 * lang + up * .040, m + ax * 1.36 * lang + up * .040]), n); R = lambda n: np.interp(np.linspace(0, 1, n), [0, .2, .3, 1], [.008, .008, .011, .002]); T._w(f, 'bajonett', T.schlauch(b(10), R(10), 6), T.schlauch(b(3), R(3), 3), lambda p, n: L.eisen(p, 5, .05, 1.2), .7)
+def bandelier(f): 
+    def mal(p, n): m = L.leder(p, (.30, .19, .11), 5); return m
+    for k in range(9):
+        t = k / 8; x = .135 - .27 * t; z = 1.40 - .30 * t; o = np.array([x, 0, z]); y = -(.150 + .035 * np.sin(np.pi * t)); pr = [(.001, .0), (.011, -.004), (.013, -.03), (.012, -.062), (.001, -.068)]; f.teil('pulver%d' % k, T.dreher(pr, 10, np.array([x, y, z])), T.dreher(pr[1:4], 4, np.array([x, y, z])), lambda p, n: L.holz(p, np.array([0, 0, 1.]), (.42, .28, .15), 2), gew=lambda P: T._rumpf(f, P), dichte=.6)
+@kit('N1_musketier', 'muskete', 'schwert', 'leer')
+def _(f): rock(f, .74, (.74, .68, .54), knopf=True, weit=.022); T.hose(f, (.40, .34, .25), weit=.010); haut(f, .5, bart=.9, haar=BRAUN, bein=False, arm=.45); T.guertel(f, ab=.024, breit=.05); T.haarschopf(f, BRAUN, .06); filzhut(f); T.schuhe(f, 'stiefel', .22, (.20, .13, .08)); bandelier(f); T.scheide(f, lang=.72, breit=.030, gurt=False, beschlag='eisen'); muskete(f, lang=1.12)
+@kit('N1_reiter', 'r_lanze', 'speer', 'leer')
+def _(f): rock(f, .56, (.74, .68, .54), knopf=False, weit=.018); T.hose(f, (.46, .38, .26), weit=.008); haut(f, .5, bart=.85, haar=BRAUN, bein=False, arm=.45); brustplatte(f); T.guertel(f, ab=.034, breit=.075, farbe=(.62, .14, .10), schnalle=None); T.helm_haube(f, 'eisen', spitz=.95, top=1.82, knauf=.012, wangen=True, nackenschutz=.075, naht=4, off=.022); T.schuhe(f, 'stiefel', .42, (.13, .095, .07)); T.scheide(f, lang=.84, breit=.036, gurt=False, beschlag='eisen'); T.speer(f, 2.9, spitze=.17, breit=.030)
+@kit('N1_ar_musket', 'muskete', 'schwert', 'leer')
+def _(f): kaftan(f, .52, borte=(.76, .62, .30)); T.hose(f, (.60, .54, .42), weit=.010); haut(f, .5, bart=.9, **AR); T.guertel(f, breit=.07, farbe=(.62, .16, .10), schnalle=None); turban(f, (.80, .77, .68)); T.schuhe(f, 'stiefel', .24, (.42, .16, .10)); bandelier(f); muskete(f, lang=1.10)
+@kit('N1_as_musket', 'muskete', 'schwert', 'leer', rasse='as')
+def _(f): tunika(f, .60, 1.70, toenen=True); T.hose(f, (.30, .26, .24), weit=.010); haut(f, .5, ton='ost', bart=.2, haar=DUNK, bein=False, arm=.44); brustplatte(f); f.teile[-1]['mal'] = lambda p, n: L.leder(p, (.09, .07, .06), 4); T.guertel(f, breit=.05, farbe=(.20, .16, .14), schnalle=None); strohhut(f); T.schuhe(f, 'bund', .11); bandelier(f); muskete(f, lang=1.02)
+def napoleon(f, hut): rock(f, .80, (.80, .77, .70), kreuz=True); T.hose(f, (.80, .77, .69), weit=.010); haut(f, .5, bart=.3, haar=BRAUN, bein=False, arm=.45); T.haarschopf(f, BRAUN, .0, voll=.012); hut(f); T.schuhe(f, 'stiefel', .40, (.085, .080, .078)); tornister(f)
+@kit('N2_linie', 'muskete', 'schwert', 'leer')
+def _(f): napoleon(f, tschako); muskete(f, True)
+@kit('N2_grenadier', 'muskete', 'schwert', 'leer')
+def _(f): napoleon(f, baermuetze); schnurrbart(f, BRAUN); T.scheide(f, lang=.56, breit=.034, gurt=False, beschlag='bronze'); muskete(f, True)
+@kit('N2_reiter', 'r_lanze', 'speer', 'leer')
+def _(f): rock(f, .74, (.80, .20, .14), kreuz=False, weit=.014); T.hose(f, (.66, .63, .57), weit=.012); haut(f, .5, bart=.5, haar=BRAUN, bein=False, arm=.45); T.guertel(f, ab=.024, breit=.055, farbe=(.80, .74, .60)); T.haarschopf(f, BRAUN, .0, voll=.012); tschako(f, (.84, .82, .76)); T.schuhe(f, 'stiefel', .44, (.075, .070, .068)); T.scheide(f, lang=.84, breit=.036, gurt=False, beschlag='bronze'); T.speer(f, 2.9, spitze=.20, breit=.030, fahne=(.74, .14, .12))
 def baue(name, ordner): art, r, l, ra, fn = K[name]; f = figur.Figur(ordner, r, l, ra); fn(f); f.art = art; return f

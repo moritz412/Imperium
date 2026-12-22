@@ -1,5 +1,5 @@
-// Echtzeitschlacht in Epoche 1 und 2 aus der Kampagne (22.12.). Aufruf: node eschlacht_epoche_t.js [port]   (Server aus der Repo-Wurzel, Port 8772)
-// Prüft je Epoche: Freigabe, Start, Figurenpakete der Zeit, Abschluss, veraltete Truppen schwächer; Epoche 3 bleibt bei der alten Schlacht.
+// Echtzeitschlacht in Epoche 1 bis 4 aus der Kampagne (22.12.). Aufruf: node eschlacht_epoche_t.js [port]   (Server aus der Repo-Wurzel, Port 8772)
+// Prüft je Epoche: Freigabe, Start, Figurenpakete der Zeit, Abschluss, veraltete Truppen schwächer.
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
 const PORT = process.argv[2] || '8772';
 const FILE = path.join(__dirname, '..', 'imperium.html'), PROTO = path.join(__dirname, '..', 'proto');
@@ -23,7 +23,7 @@ const MIME = { '.json': 'application/json', '.mp3': 'audio/mpeg', '.webp': 'imag
   await p.goto(`http://localhost:${PORT}/imperium.html?eschlacht=1`, { timeout: 300000 });
   await p.waitForFunction(() => document.getElementById('loading').hidden, null, { timeout: 300000 });
   await p.evaluate(() => { window.showEvent = (E, c, next) => { try { const o = E.opts.find(o => !o.cost || S.fac[S.player].gold >= o.cost()) || E.opts[0]; o.fx(S.player, c); } catch (e) {} next && next(); }; });
-  for (const e of [1, 2]) {
+  for (const e of (process.env.EPOCHEN || '1,2,3,4').split(',').map(Number)) {
     const set = await p.evaluate(e => {
       newGame('rom'); loadGame(S); closeModal(); S.epoch = e;
       const a = S.armies.find(x => x.f === S.player && x.units.length); a.units = [];
@@ -31,14 +31,14 @@ const MIME = { '.json': 'application/json', '.mp3': 'audio/mpeg', '.webp': 'imag
       a.units.push(Object.assign(newUnit(S.player, 'sword'), { ep: 0 }));
       let ti = null; for (const n of ADJ[a.p]) { if (isSeaLink(a.p, n) || S.prov[n].owner === S.player) continue; ti = n; break; }
       const P = S.prov[ti]; if (P.b) P.b.walls = 0; if (P.gar < 4) P.gar = 8;
-      window.__a = a; window.__ti = ti; window.__done = 0; S.epoch = 3; const g3 = eschGeeignet(a, ti); S.epoch = e;
+      window.__a = a; window.__ti = ti; window.__done = 0; const g3 = false;
       const g = eschGeeignet(a, ti); startBattle({ a, ti, playerAttacker: true, done: () => { window.__done++; } }); return { g, g3, eps: a.units.map(u => u.r + ':' + u.ep) };
     }, e);
-    ok('Epoche ' + e + ' freigegeben, Epoche 3 nicht', set.g && !set.g3, JSON.stringify(set));
+    ok('Epoche ' + e + ' freigegeben', set.g && !set.g3, JSON.stringify(set));
     await p.waitForFunction(() => ESCH && ESCH.api && ESCH.api.phase === 'aufstellung', null, { timeout: 300000 });
     const u = await p.evaluate(() => ESCH.api.units.map(u => ({ s: u.side, n: u.name, p: u.def.pakId, a: +u.def.atk.toFixed(2), fig: u.np })));
     console.log(JSON.stringify(u));
-    ok('Epoche ' + e + ': eigene Seite mit Figuren der Zeit', u.filter(x => !x.s && !/^M|^O|^S/.test(x.p)).every(x => /^(Hastati|Triarii)/.test(x.n)), u.filter(x => !x.s).map(x => x.p).join(' '));
+    ok('Epoche ' + e + ': eigene Seite mit Figuren der Zeit', u.filter(x => !x.s && !/^M|^N|^O|^S/.test(x.p)).every(x => /^(Hastati|Triarii)/.test(x.n)), u.filter(x => !x.s).map(x => x.p).join(' '));
     const at = n => (u.find(x => !x.s && x.n.startsWith(n)) || {}).a;
     ok('Epoche ' + e + ': alte Hastati schwächer als Schwertkämpfer der Zeit', at('Hastati') < u[0].a, at('Hastati') + ' < ' + u[0].a);
     await p.screenshot({ path: 'shot/eschlacht_epoche' + e + '.png' }).catch(() => {});
