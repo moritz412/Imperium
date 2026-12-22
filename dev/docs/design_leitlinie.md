@@ -50,3 +50,13 @@ Klare Übersicht ja, aber über Bilder, Material und Gestaltung – nicht über 
 - **Hilfe „Steuerung und Regeln“:** eine lange Textliste. → Kapitelkarten mit Bild (Karte, Heer, Bauen …),
   ein Absatz je Karte, Suche optional.
 - **Mehrspieler-Fenster:** technische Statuszeilen. → Sitzordnung als Wappenreihe, „am Zug“ als leuchtendes Wappen.
+
+## Mission (Moritz, 22.12.2026)
+„Ich hätte es gerne so schön, dass ich von allem einen Screenshot machen könnte und es würde immer gut aussehen.“ Jede Seite, jede Ecke.
+Prüffragen für jede Ansicht, vor der Veröffentlichung am Bild beantwortet:
+1. **Vorzeigebild?** Würde genau dieser Bildschirm als Werbebild taugen? Wenn nicht: was stört?
+2. **Welche Entscheidung trifft der Mensch hier?** Sie steht oben, mit Bild und höchstens zwei Knöpfen.
+3. **Welcher Satz ändert keine Entscheidung?** Weg damit. Regeln und Herleitungen nur auf Antippen („Mehr“).
+4. **Doppeltes?** Jede Angabe steht genau einmal auf dem Bildschirm (kein Titel doppelt, keine Gebäudeliste neben der Gebäudeleiste).
+5. **Was fehlt?** Folge einer Handlung vor dem Tippen sichtbar (Kosten, Dauer, Wirkung).
+6. Kein Füllstoff: keine Emojis als Ersatz für Bilder, keine erklärenden Untertitel, keine Phrasen, keine Kästen in Kästen.
