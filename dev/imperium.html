@@ -19235,16 +19235,35 @@ const RIVMAT=new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSid
 const RIVVERGE=(()=>{const m=new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});
   m.onBeforeCompile=sh=>{sh.vertexShader='attribute float aSide;varying float vSide;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvSide=aSide;');
     sh.fragmentShader='varying float vSide;\n'+sh.fragmentShader.replace('#include <dithering_fragment>','#include <dithering_fragment>\ngl_FragColor.a*=pow(1.0-abs(vSide),1.6)*0.55;');};m.customProgramCacheKey=()=>'rverge';return m;})();
-let BRIDGEG=null;const bridgeG=()=>BRIDGEG||(BRIDGEG=(()=>{const L=[],pm=(geo,x,y,z,sx,sy,sz,col)=>L.push({geo,m:new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion(),new THREE.Vector3(sx,sy,sz)),col:new THREE.Color(col)});
-  pm(PG.box,0,0.012,0,0.11,0.008,0.03,'#a89c88');for(const s of[-1,1])pm(PG.box,0,0.019,s*0.0145,0.11,0.006,0.003,'#8e826e');for(const x of[-0.03,0.03])pm(PG.box,x,0.0,0,0.012,0.022,0.028,'#7e735f');return mergeParts(L);})());
-const BRIDGEMAT=new THREE.MeshLambertMaterial({vertexColors:true});
+// Steinbrücke (Länge entlang x): gewölbte Fahrbahn auf drei Bögen, Brüstungen, Strompfeiler mit Eisbrechern; die Bögen sind offen, der Fluss scheint durch
+let BRIDGEG=null;const bridgeG=()=>BRIDGEG||(BRIDGEG=(()=>{const P=[],N=[],C=[],col=new THREE.Color();
+  const tri=(a,b,c,n,hex,k)=>{col.set(hex);for(const v of[a,b,c]){P.push(v[0],v[1],v[2]);N.push(n[0],n[1],n[2]);const t=k*(v[1]<0.004?0.7:1);C.push(col.r*t,col.g*t,col.b*t);}};
+  const quad=(a,b,c,d,n,hex,k=1)=>{tri(a,b,c,n,hex,k);tri(a,c,d,n,hex,k);};
+  const HL=0.074,W=0.022,top=x=>0.02+0.019*(1-(x/HL)**2),
+    bot=x=>{for(const[cx,r,h]of[[-0.04,0.015,0.019],[0,0.019,0.027],[0.04,0.015,0.019]]){const d=(x-cx)/r;if(Math.abs(d)<1)return-0.008+Math.sqrt(1-d*d)*(h+0.008);}return-0.008;};
+  const xs=[];for(let i=0;i<=64;i++)xs.push(-HL+i/64*HL*2);
+  for(let i=0;i<64;i++){const a=xs[i],b=xs[i+1],k=0.9+hash(i,3)*0.2,ta=top(a),tb=top(b),ba=bot(a),bb=bot(b);
+    for(const z of[W,-W]){quad([a,ba,z],[b,bb,z],[b,tb,z],[a,ta,z],[0,0,Math.sign(z)],'#a2937a',k);
+      // Bogensteine (hellerer Ring) und Gesims
+      if(ba>-0.0079||bb>-0.0079)quad([a,ba,z*1.04],[b,bb,z*1.04],[b,bb+0.0065,z*1.04],[a,ba+0.0065,z*1.04],[0,0,Math.sign(z)],i%3?'#d8ccb0':'#a8997e');
+      // Brüstung: außen, oben
+      const zi=z*0.76,h=0.0085;quad([a,ta,z*1.08],[b,tb,z*1.08],[b,tb+h,z*1.08],[a,ta+h,z*1.08],[0,0,Math.sign(z)],'#c2b396',k);
+      quad([a,ta+h,z*1.08],[b,tb+h,z*1.08],[b,tb+h,zi],[a,ta+h,zi],[0,1,0],'#ddd2ba',k);
+      quad([a,ta+h,zi],[b,tb+h,zi],[b,tb,zi],[a,ta,zi],[0,0,-Math.sign(z)],'#8c7f69');}
+    quad([a,ta,W*0.76],[b,tb,W*0.76],[b,tb,-W*0.76],[a,ta,-W*0.76],[0,1,0],'#8f826c',0.85+hash(i,7)*0.3);
+    quad([a,ba,-W],[b,bb,-W],[b,bb,W],[a,ba,W],[0,-1,0],'#4e4536');}
+  for(const x of[-HL,HL])quad([x,-0.008,W],[x,top(x),W],[x,top(x),-W],[x,-0.008,-W],[Math.sign(x),0,0],'#a2937a');
+  for(const x of[-0.022,0.022])for(const s of[-1,1]){const z=s*W,sp=[x,-0.008,z+s*0.014],spo=[x,0.014,z+s*0.01],l=[x-0.006,-0.008,z],r=[x+0.006,-0.008,z],lo=[x-0.006,0.014,z],ro=[x+0.006,0.014,z];
+    quad(l,sp,spo,lo,[-0.8,0,s*0.6],'#b4a58a');quad(sp,r,ro,spo,[0.8,0,s*0.6],'#968970');tri(lo,spo,ro,[0,1,0],'#d8ccb0',1);}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));g.computeBoundingSphere();return g;})());
+const BRIDGEMAT=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide});
 let RIVLINES=[];
 function riverBridges(){const R=RIVLINES;if(!R.length)return;const M=new THREE.Matrix4(),Q=new THREE.Quaternion(),Y=new THREE.Vector3(0,1,0),out=[],seen=new Set();
   for(const i of PROV_DEF.keys()){if(!CAP[i]||!isAct(i))continue;for(const j of(ADJ_ALL&&ADJ_ALL[i]||ADJ[i])){if(j<=i||!CAP[j]||isSeaLink(i,j)||PCENTER[i].poly!==PCENTER[j].poly||PCENTER[i].th!==PCENTER[j].th)continue;if(typeof isKnown==='function'&&(!isKnown(i)||!isKnown(j)))continue;
     const pts=roadPts(i,j,0.012,true);if(!pts)continue;for(let k=1;k<pts.length;k++){const a=pts[k-1],b=pts[k];for(const ln of R){if(Math.max(a.x,b.x)<ln.x0-0.05||Math.min(a.x,b.x)>ln.x1+0.05||Math.max(a.z,b.z)<ln.z0-0.05||Math.min(a.z,b.z)>ln.z1+0.05)continue;
       for(let q=1;q<ln.p.length;q++){const c=ln.p[q-1],d=ln.p[q],den=(b.x-a.x)*(d.z-c.z)-(b.z-a.z)*(d.x-c.x);if(Math.abs(den)<1e-9)continue;const t=((c.x-a.x)*(d.z-c.z)-(c.z-a.z)*(d.x-c.x))/den,u=((c.x-a.x)*(b.z-a.z)-(c.z-a.z)*(b.x-a.x))/den;
         if(t<0||t>1||u<0||u>1)continue;const x=a.x+(b.x-a.x)*t,z=a.z+(b.z-a.z)*t,key=Math.round(x*40)+'|'+Math.round(z*40);if(seen.has(key)||out.some(m=>Math.hypot(m.elements[12]-x,m.elements[14]-z)<0.16))continue;seen.add(key);
-        Q.setFromAxisAngle(Y,Math.atan2(-(b.z-a.z),b.x-a.x));const s=0.75+Math.min(1.4,ln.w[q]*22);M.compose(new THREE.Vector3(x,Math.max(c.y,d.y)-0.004,z),Q,new THREE.Vector3(s,1,1));out.push(M.clone());}}}}}
+        Q.setFromAxisAngle(Y,Math.atan2(-(b.z-a.z),b.x-a.x));const s=0.75+Math.min(1.4,ln.w[q]*22);M.compose(new THREE.Vector3(x,Math.max(c.y,d.y)-0.004,z),Q,new THREE.Vector3(s*0.8,0.82,0.82));out.push(M.clone());}}}}}
   if(!out.length)return;const im=new THREE.InstancedMesh(bridgeG(),BRIDGEMAT,out.length);out.forEach((m,k)=>im.setMatrixAt(k,m));im.renderOrder=4;RIVG.add(im);}
 function buildRivers(){const bank=[],water=[],shine=[],verge=[];RIVLINES=[];const cB=new THREE.Color('#4e5a40'),cW=new THREE.Color('#3a7080'),cS=new THREE.Color('#6f9ca6'),cV=new THREE.Color('#4f6a2c');
   for(const rv of RIVERS_DEF){const P=rv.map(([lon,lat])=>toXZ(lon,lat));if(P.length<2)continue;const th=thOfLL(rv[0][0],rv[0][1]);if(rv.some(([lo,la])=>thOfLL(lo,la)!==th))continue;
