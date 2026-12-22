@@ -852,7 +852,7 @@ const WA=GEL&&GEL.mauer&&GEL.mauer.sturm?(function(){const M=GEL.mauer,holz=M.ar
 const wandD=z=>WA.s*z-WA.z0,wandZ=d=>WA.s*(d+WA.z0);
 function wandReset(){const sch=Math.max(0,Math.min(1,+GEL.mauer.schaden||0));WA.o.length=0;WA.towU=WA.towQ=null;for(const q of WA.L){q.hp=q.max*(1-sch*.6);q.offen=q.leiter=false;q.stein=0;}if(WA.neu)WA.neu(null);if(sch>=.75)wandOffen(WA.L[sch>.9?1:5]);}
 function wandOffen(q){if(q.offen)return;q.offen=true;q.hp=0;q.leiter=false;for(let i=WA.o.length-1;i>=0;i--)if(WA.o[i].q===q)WA.o.splice(i,1);WA.o.push({q,x:q.x,hw:q.k?5.2:2.9,art:q.k?'bresche':'tor'});if(WA.neu)WA.neu(q);}
-function wandLeiter(q,turm){if(q.offen||q.leiter)return;q.leiter=true;if(turm)WA.towQ=q;WA.o.push({q,x:q.x,hw:turm?2.6:3.4,art:'leiter',turm:!!turm});if(WA.neu)WA.neu(q);}
+function wandLeiter(q,turm){if(q.offen||q.leiter)return;ereignis('leiter',q.x,wandZ(-2));q.leiter=true;if(turm)WA.towQ=q;WA.o.push({q,x:q.x,hw:turm?2.6:3.4,art:'leiter',turm:!!turm});if(WA.neu)WA.neu(q);}
 function wandBei(x,rand,fest){for(let i=0;i<WA.o.length;i++){const o=WA.o[i];if(fest&&o.art==='leiter')continue;if(Math.abs(x-o.x)<o.hw+rand)return o;}return null;}
 function wandZiel(sx,sz,tx,tz,fest){   // Mauer zwischen Standort und Ziel -> Zwischenpunkt _fx,_fz (wie furtZiel); fest = Reiter, Geschütze, Elefanten (keine Leitern)
   const a=wandD(sz),b=wandD(tz),sa=a>=0?1:-1,sb=b>=0?1:-1,aa=a<0?-a:a;let best=null;
@@ -2056,7 +2056,7 @@ function erde(x,y,z,n,k,rx,rz){for(let i0=0;i0<n;i0++){const i=pHead,a=Math.rand
     pVel[i*3]=Math.cos(a)*(.6+v)*k+(rx||0)*3;pVel[i*3+1]=(3+Math.random()*5)*k;pVel[i*3+2]=Math.sin(a)*(.6+v)*k+(rz||0)*3;pAge[i]=0;pLife[i]=.5+Math.random()*.6;pSz0[i]=(.5+Math.random()*.7)*k;pAl0[i]=.85;pHell[i]=3;}}
 function krater(x,z,gr){const i=krH;krH=(krH+1)%KRN;KRW[i]=1e9;KR.boden++;_bp.set(x,H(x,z)+.035,z);
   const e=.6,nx=H(x-e,z)-H(x+e,z),nz=H(x,z-e)-H(x,z+e);_bq.setFromUnitVectors(_by,new THREE.Vector3(nx,2*e,nz).normalize()).multiply(new THREE.Quaternion().setFromAxisAngle(_by,Math.random()*6.28));_bs.set(gr,1,gr*(.85+Math.random()*.3));_bm.compose(_bp,_bq,_bs);kraterMesh.setMatrixAt(i,_bm);kraterMesh.instanceMatrix.needsUpdate=true;}
-function mauerTreffer(x){const M=STADTWAND&&STADTWAND.userData.mauer;if(!M)return false;const o=M(x);if(!o)return false;const i=krH;krH=(krH+1)%KRN;KRW[i]=o.x;KR.mauer++;_bp.set(o.x,o.y,o.z);_bq.setFromUnitVectors(_by,new THREE.Vector3(o.nx,0,o.nz));const q=1.5+Math.random()*1.3;_bs.set(q,1,q);_bm.compose(_bp,_bq,_bs);kraterMesh.setMatrixAt(i,_bm);kraterMesh.instanceMatrix.needsUpdate=true;
+function mauerTreffer(x){const M=STADTWAND&&STADTWAND.userData.mauer;if(!M)return false;const o=M(x);if(!o)return false;const i=krH;krH=(krH+1)%KRN;KRW[i]=o.x;KR.mauer++;ereignis('mauer_treffer',o.x,o.z);_bp.set(o.x,o.y,o.z);_bq.setFromUnitVectors(_by,new THREE.Vector3(o.nx,0,o.nz));const q=1.5+Math.random()*1.3;_bs.set(q,1,q);_bm.compose(_bp,_bq,_bs);kraterMesh.setMatrixAt(i,_bm);kraterMesh.instanceMatrix.needsUpdate=true;
   erde(o.x,o.y,o.z,7,.7,o.nx,o.nz);for(let k=0;k<5;k++){const j=pHead;pHead=(pHead+1)%pMax;pPos[j*3]=o.x+(Math.random()-.5)*2;pPos[j*3+1]=o.y+(Math.random()-.5);pPos[j*3+2]=o.z+o.nz*.6;pVel[j*3]=(Math.random()-.5)*1.2;pVel[j*3+1]=.3+Math.random()*.5;pVel[j*3+2]=o.nz*(1+Math.random());pAge[j]=0;pLife[j]=2+Math.random()*2;pSz0[j]=2+Math.random();pAl0[j]=.5;pHell[j]=0;}return true;}
 function kraterLeeren(){_bm.makeScale(0,0,0);for(let i=0;i<KRN;i++)kraterMesh.setMatrixAt(i,_bm);kraterMesh.instanceMatrix.needsUpdate=true;krH=0;KR.boden=KR.mauer=0;}
 function blutLeeren(){kraterLeeren();_bm.makeScale(0,0,0);for(let i=0;i<BMAX;i++)blutMesh.setMatrixAt(i,_bm);blutMesh.instanceMatrix.needsUpdate=true;bHead=0;qLife.fill(0);}
@@ -2698,7 +2698,7 @@ function abwurf(i){   // Geschoss startet: ballistische Bahn, Streuung wächst m
   gT[q]=0;gL[q]=T;gA[q]=1;gTX[q]=tx;gTZ[q]=tz;gSX[q]=sX[i];gSZ[q]=sZ[i];gS[q]=sSide[i];gUq[q]=sUnit[i];gUz[q]=u.fZ>=0?u.fZ:255;
   if(u.fZ>=0){const V=U[u.fZ];V.beschuss=Math.max(V.beschuss,T+.8);}
   G.gesamt++;G.fliegend++;if(k)G.steine++;else if(F.typ==='pfeil')G.pfeile=(G.pfeile||0)+1;else G.speere++;
-  u.schiessT=1.3;ereignis(k?'schleuder':F.typ==='pfeil'?'pfeil':F.typ==='kugel'?'muskete':F.typ==='kanone'?'kanone':'wurf',sX[i],sZ[i]);
+  u.schiessT=1.3;ereignis(k?'schleuder':F.typ==='pfeil'?'pfeil':F.typ==='kugel'?'muskete':F.typ==='kanone'?'kanone':u.art?'katapult':'wurf',sX[i],sZ[i]);
 }
 function durchTreffer(j,nx,nz,u0,F){   // zweiter Mann in der Schusslinie hinter j (R6)
   let b=-1,bd=9;const cx=((sX[j]-GX0)/ZELLE)|0,cz=((sZ[j]-GZ0)/ZELLE)|0;
@@ -3905,7 +3905,7 @@ function sturmBefehl(i,q){   // Einheit gegen Abschnitt q: Geschütze beschieße
   if(q.k&&q.leiter){befehl(i,q.x,wandZ(WA.b+9),true);return true;}
   if(WA.towU===u&&u.wA!==q)WA.towU=null;if(q.k&&WA.tow&&!WA.towU&&!WA.towQ)WA.towU=u;   // der erste Trupp gegen die Mauer schiebt den Belagerungsturm
   u.wA=q;u.wT=0;u.atkT=-1;u.fBef=-1;u.loesen=false;u.destX=q.x;u.destZ=wandZ(-WA.b-(u.ele?4:3.6));u.hasDest=true;u.run=!u.faNoRun&&WA.towU!==u;if(WA.towU===u)u.destZ=wandZ(-WA.b-8.5);return true;}
-function wandSchaden(q,n){if(q.offen)return;q.hp-=n;if(q.hp<=0){wandOffen(q);mauerLochWeg(q.x);erde(q.x,H(q.x,wandZ(0))+2,wandZ(-2),26,1.5);staub(q.x,wandZ(-3),16,3.4,.75);staub(q.x,wandZ(2),12,3,.6);ereignis('aufprall',q.x,wandZ(0));
+function wandSchaden(q,n){if(q.offen)return;q.hp-=n;if(q.hp<=0){wandOffen(q);mauerLochWeg(q.x);erde(q.x,H(q.x,wandZ(0))+2,wandZ(-2),26,1.5);staub(q.x,wandZ(-3),16,3.4,.75);staub(q.x,wandZ(2),12,3,.6);ereignis(q.k?'mauer_sturz':'tor_bruch',q.x,wandZ(0));
   for(const v of U)if(!gone(v)&&v.state!=='flieht')v.morale=Math.min(v.def.mor,v.morale+(v.side===angr()?6:-5));
   hinweis(q.k?'Die Mauer ist gebrochen!':'Das Tor ist offen!');
   for(const v of U)if(v.wehr===q){for(let s=0;s<PRO;s++){const id=v.occ[s];if(id>=0&&sSt[id]<=S_KAMPF&&Math.random()<.35)sterbeDir(id,0,WA.s,U.find(w=>w.side===angr())||v,1);}wehrAb(v);}for(let i=0;i<NA;i++)if(sSt[i]>=S_STIRBT&&Math.abs(sX[i]-q.x)<8.5&&sWY[i]>0)sWY[i]=0;}}
@@ -3920,7 +3920,7 @@ function sturmTick(dt){
     if(q.offen||q.leiter){u.wA=null;if(!u.engaged&&(u.side===1||KIS[0]||!u.hasDest))befehl(u.i,q.x,wandZ(WA.b+10),true);continue;}
     const tw=WA.towU===u;if(u.engaged||Math.abs(u.cx-q.x)>5||d<(tw?-13:-9))continue;
     const n=u.strength/Math.max(1,u.np);u.wT+=dt;
-    if(!q.k){wandSchaden(q,(u.ele?5.5:WA.nz?2.6:WA.ram?3.1:1.15)*n*(1+(u.anfT>0?.2:0))*dt);if(Math.random()<dt*(WA.ram||u.ele?.8:2)){ereignis(WA.ram||u.ele?'aufprall':'schild',q.x,wandZ(-2));staub(q.x,wandZ(-2.4),2,.8,.35);}}
+    if(!q.k){wandSchaden(q,(u.ele?5.5:WA.nz?2.6:WA.ram?3.1:1.15)*n*(1+(u.anfT>0?.2:0))*dt);if(Math.random()<dt*(WA.ram||u.ele?.8:2)){ereignis(WA.ram||u.ele?'ramme':'schild',q.x,wandZ(-2));staub(q.x,wandZ(-2.4),2,.8,.35);}}
     else if(tw){if(u.wT>3){wandLeiter(q,true);hinweis(u.side===0?'Der Belagerungsturm steht an der Mauer!':'Der Feind hat einen Belagerungsturm an der Mauer!');}}
     else if(u.wT>6.5)wandLeiter(q),hinweis(u.side===0?'Die Leitern stehen!':'Der Feind legt Leitern an!');
     if(Math.random()<dt*7){const id=u.occ[(Math.random()*Math.min(u.np,u.br))|0];if(id>=0&&sSt[id]===S_FORM&&sAct[id]===A_NIX&&!q.k&&!u.ele){const t=setClip(id,C.schlag_a,sJit[id],true);sAct[id]=A_REAKT;sActT[id]=t;sFace[id]=-1;sKX[id]=sKZ[id]=0;}}}
@@ -4244,7 +4244,8 @@ for(const id of['bBegin','bHalt','bPlaenk','bLoesen','bForm','bFaeh','bSammeln',
 const TON=(()=>{
   const DIR=AS+'ton/',MAXM=7,POLY=12,HOER=60,FADE=3.5;
   const SFX={klirren:8,schild:6,schildstoss:4,treffer:6,tod:6,speer:4,ruestung:4,kriegsgeschrei:4,horn:4,sieg_jubel:2,marsch:2,sturm:2,kampflaerm_nah:3,kampflaerm_fern:2,wind:2,wiese:1,wald:1,wueste:1,kueste:1,fluss:1,regen:1,pfeil:4,pfeil_treffer:4,schleuder:3,wurf:3,muskete:5,kanone:3,
-    hufe_galopp:2,hufe_trab:1,wiehern:4,reiter_aufprall:3,pferd_tod:2,elefant_trompete:4,elefant_schritte:1,elefant_panik:2,elefant_tod:2,feldherr_ruf:3,anfeuern_jubel:2,flucht:1};   // Reiterei (30.10.): Dateien entstehen am PC, fehlende werden still übergangen
+    hufe_galopp:2,hufe_trab:1,wiehern:4,reiter_aufprall:3,pferd_tod:2,elefant_trompete:4,elefant_schritte:1,elefant_panik:2,elefant_tod:2,feldherr_ruf:3,anfeuern_jubel:2,flucht:1,
+    ramme:3,mauer_treffer:3,mauer_sturz:2,tor_bruch:1,leiter:2,katapult:2,feuer:1,glocke:1,gong:1,trommel_marsch:1,trommel_krieg:1,donner:2};   // Sturm, Trommeln, Donner (22.12.): gerechnet mit dev/pc/ton_sturm.py   // Reiterei (30.10.): Dateien entstehen am PC, fehlende werden still übergangen
   /* Musik nach der Kultur der Spielerseite (31.10.): Aufmarsch- und Kampfstück des eigenen Volkes, sonst die allgemeinen Stücke */
   const KMUS={latein:'rom',griechisch:'hellen',punisch:'karthago',berber:'karthago',iberisch:'karthago',aegyptisch:'karthago',semitisch:'karthago',keltisch:'kelt',germanisch:'kelt'};
   let KULT='rom';
@@ -4261,20 +4262,28 @@ const TON=(()=>{
     klirren:{a:'klirren',v:.8,t:.07},schild:{a:'schild',v:.8,t:.09},schildstoss:{a:'schildstoss',v:.8,t:.2},treffer:{a:'treffer',v:.45,t:.9},tod:{a:'tod',v:.42,t:2.2},speer:{a:'speer',v:.8,t:.15},
     pfeil:{a:'pfeil',v:.55,t:.12},wurf:{a:'wurf',v:.7,t:.2},muskete:{a:'muskete',v:.75,t:.05,w:260},kanone:{a:'kanone',v:1,t:.2,w:900},schleuder:{a:'schleuder',v:.7,t:.15},treffer_fern:{a:'pfeil_treffer',v:.8,t:.15},abgewehrt:{a:'schild',v:.7,t:.2},
     kriegsgeschrei:{a:'kriegsgeschrei',v:.6,t:6,w:140},feldherr_ruf:{a:'feldherr_ruf',v:.9,t:4,w:220},anfeuern:{a:'anfeuern_jubel',v:.9,t:4,w:220},flucht:{a:'flucht',v:.6,t:4,w:160},
-    aufprall:{a:'reiter_aufprall',v:.8,t:.18,w:110},wiehern:{a:'wiehern',v:.5,t:5,w:120},pferd_tod:{a:'pferd_tod',v:.55,t:1.8},trompeten:{a:'elefant_trompete',v:.7,t:3.5,w:260},elefant_panik:{a:'elefant_panik',v:.8,t:2.5,w:220},elefant_tod:{a:'elefant_tod',v:.75,t:2},horn:{a:'horn',v:1,t:4,w:400},sieg_jubel:{a:'sieg_jubel',v:1,t:5,w:1e5}};
+    aufprall:{a:'reiter_aufprall',v:.8,t:.18,w:110},wiehern:{a:'wiehern',v:.5,t:5,w:120},pferd_tod:{a:'pferd_tod',v:.55,t:1.8},trompeten:{a:'elefant_trompete',v:.7,t:3.5,w:260},elefant_panik:{a:'elefant_panik',v:.8,t:2.5,w:220},elefant_tod:{a:'elefant_tod',v:.75,t:2},horn:{a:'horn',v:1,t:4,w:400},
+    ramme:{a:'ramme',v:1,t:.7,w:260},mauer_treffer:{a:'mauer_treffer',v:.9,t:.25,w:320},mauer_sturz:{a:'mauer_sturz',v:1,t:1.5,w:600},tor_bruch:{a:'tor_bruch',v:1,t:1.5,w:500},leiter:{a:'leiter',v:.8,t:.6,w:180},katapult:{a:'katapult',v:.75,t:.12,w:220},glocke:{a:'glocke',v:.42,t:20,w:900},gong:{a:'gong',v:.5,t:20,w:900},donner:{a:'donner',v:.55,t:9,w:1e5},sieg_jubel:{a:'sieg_jubel',v:1,t:5,w:1e5}};
   for(const k in EV)EV[k].l=-1e9;
   /* Ladeliste: Musik (je Stück zuerst Fassung a, sonst b; höchstens MAXM Stück im Speicher) und Geräusche; Reihenfolge = Wichtigkeit */
   const LISTE=[];
   const M_FEHLT={m_aufmarsch_rom_a:1};   // beim Erzeugen aussortiert: gleich die andere Fassung laden (kein 404)
   const mItem=id=>({alt:['m_'+id+'_a','m_'+id+'_b'].filter(n=>!M_FEHLT[n]),id,art:null,ok:false});
-  LISTE.push(mItem('kampf_1'));
+  const OM=OPT.musik||{},KAM=id=>({alt:[id],id,art:null,ok:false,lad:()=>OM.laden(id)});   // Musik der Kampagne nach Volk und Epoche (22.12.)
+  const OML=[...new Set([OM.marsch,OM.kampf].filter(Boolean))];for(const id of OML)LISTE.push(KAM(id));
+  if(!OM.kampf)LISTE.push(mItem('kampf_1'));
   const SFX_FEHLT={s_speer_1:1};   // beim Erzeugen aussortiert (fast stumm)
-  const KLB={wald:GKL==='wald',wueste:GKL==='wueste',kueste:!!(GEL&&GEL.kueste),fluss:!!FLU,regen:WET==='regen'};   // Klima-Teppiche nur laden, wenn gebraucht
-  for(const a in SFX)for(let n=1;n<=SFX[a];n++)if((!(a in KLB)||KLB[a])&&!SFX_FEHLT['s_'+a+'_'+n])LISTE.push({alt:['s_'+a+'_'+n],id:null,art:a,ok:false});
+  const KLB={wald:GKL==='wald',wueste:GKL==='wueste',kueste:!!(GEL&&GEL.kueste),fluss:!!FLU,regen:WET==='regen',donner:WET==='regen'};   // Klima-Teppiche nur laden, wenn gebraucht
+  {const m=GEL&&GEL.mauer,ep0=m?m.ep:0,st=m&&m.stil||'',B=!!(m&&(m.sturm||m.schaden>.1));for(const a of['ramme','mauer_treffer','mauer_sturz','tor_bruch','leiter'])KLB[a]=!!(m&&m.sturm);KLB.feuer=B;
+    KLB.gong=!!(m&&m.sturm&&/^ostasien|suedost/.test(st));KLB.glocke=!!(m&&m.sturm&&!st&&m.art==='stein'&&ep0>=1&&ep0<=3);}
+  const VORN={ramme:1,leiter:1,tor_bruch:1,mauer_sturz:1,mauer_treffer:1,feuer:1,glocke:1,gong:1};   // im Sturm zuerst, sonst gar nicht geladen
+  for(const a of Object.keys(SFX).sort((x,y)=>(VORN[y]||0)-(VORN[x]||0)))for(let n=1;n<=SFX[a];n++)if((!(a in KLB)||KLB[a])&&!SFX_FEHLT['s_'+a+'_'+n])LISTE.push({alt:['s_'+a+'_'+n],id:null,art:a,ok:false});
   for(const id of ['ruhe_1','aufmarsch_%','kampf_%','sieg_1','niederlage_1','hoehepunkt_1','kampf_2','kampf_3','hoehepunkt_2','sieg_2','ruhe_2','niederlage_2']){const m=mItem(id);if(id.endsWith('%'))m.kz=id;LISTE.push(m);}
   function kultSetzen(){   // stärkste Kultur der Spielerseite (nach Figuren); noch nicht geladene Volksstücke umstellen
     const z={};for(const u of U){const k=u.side===0&&u.ein&&KMUS[u.ein.kultur];if(k)z[k]=(z[k]||0)+u.np;}
     KULT='rom';for(const k in z)if(z[k]>(z[KULT]||0))KULT=k;
+    if(OM.marsch){GR.ruhe=[[OM.marsch],['ruhe_1','ruhe_2']];GR.aufmarsch=[[OM.marsch],KAMPF];if(OM.kampf)GR.kampf=[[OM.kampf,'kampf_2','kampf_3']];GR.hoehepunkt[1]=GR.kampf[0];
+      for(const it of LISTE)if(it.id&&/%|^kampf_1$|^ruhe_1$/.test(it.kz||it.id))it.ok=true;return;}   // Stücke für Rom, Karthago, Kelten und Griechen passen hier nicht
     GR.aufmarsch[0]=['aufmarsch_'+KULT];GR.kampf=[KAMPF.concat('kampf_'+KULT)];GR.hoehepunkt[1]=GR.kampf[0];
     for(const it of LISTE)if(it.kz&&!it.ok){it.id=it.kz.replace('%',KULT);it.alt=['m_'+it.id+'_a','m_'+it.id+'_b'].filter(n=>!M_FEHLT[n]);}
   }
@@ -4326,21 +4335,22 @@ const TON=(()=>{
   async function lade(){
     if(laedt||!ctx||!figFertig||abgebaut)return;laedt=true;
     try{
-      for(const it of LISTE){
+      let i=0,nR=nM;const arbeiter=async()=>{while(i<LISTE.length){const it=LISTE[i++];   // vier Dateien gleichzeitig, Reihenfolge = Wichtigkeit
         if(abgebaut||!ctx)break;
         if(it.ok)continue;
-        if(it.id&&nM>=MAXM)continue;
+        if(it.id){if(nR>=MAXM)continue;nR++;}
         for(const name of it.alt){
           try{
-            const r=await fetch(DIR+name+'.mp3');
-            if(!r.ok)continue;
-            const ab=await r.arrayBuffer();
+            let ab;if(it.lad){ab=await it.lad();if(!ab)continue;}else{const r=await fetch(DIR+name+'.mp3');if(!r.ok)continue;ab=await r.arrayBuffer();}
             const b=await new Promise((ok,no)=>{try{const p=ctx.decodeAudioData(ab,ok,no);if(p&&p.catch)p.catch(no);}catch(e){no(e);}});
+            if(abgebaut)break;
             if(it.id){MB[it.id]=b;nM++;}else{(SB[it.art]||(SB[it.art]=[])).push(b);nS++;}
             it.ok=true;break;
           }catch(e){}
         }
-      }
+        if(it.id&&!it.ok)nR--;
+      }};
+      await Promise.all([0,1,2,3].map(arbeiter));
     }catch(e){}
     laedt=false;
   }
@@ -4361,11 +4371,12 @@ const TON=(()=>{
     let pan=(dx*Math.cos(az)-dz*Math.sin(az))/(d+10);pan=pan>.85?.85:pan<-.85?-.85:pan;   // rechts der Kamera = positiv
     const src=ctx.createBufferSource(),g=ctx.createGain();let p=null;
     src.buffer=arr[k];src.playbackRate.value=.92+Math.random()*.16;g.gain.value=gv;
-    src.connect(g);
+    const d3=Math.hypot(d,dist);let fl=null;   // Entfernung zur Kamera: Luft schluckt die Höhen, der Schall braucht Zeit
+    if(d3>60){fl=ctx.createBiquadFilter();fl.type='lowpass';fl.frequency.value=Math.max(700,17000*Math.exp(-d3/170));src.connect(fl);fl.connect(g);}else src.connect(g);
     if(ctx.createStereoPanner){p=ctx.createStereoPanner();p.pan.value=pan;g.connect(p);p.connect(busS);}else g.connect(busS);
     nAkt++;gespielt++;
-    src.onended=()=>{nAkt--;try{src.disconnect();g.disconnect();if(p)p.disconnect();}catch(er){}};
-    src.start();
+    src.onended=()=>{nAkt--;try{src.disconnect();g.disconnect();if(fl)fl.disconnect();if(p)p.disconnect();}catch(er){}};
+    src.start(typ==='donner'||typ==='sieg_jubel'?0:now+Math.min(.9,d3/343));
   }
 
   /* ---- Teppiche: Dauerschleifen, Lautstärke folgt der Zahl nahe kämpfender / marschierender Soldaten ---- */
@@ -4386,10 +4397,19 @@ const TON=(()=>{
     }
   }
   const mn=(a,b)=>a<b?a:b;
+  function feuerNah(){   // Brände der Stadt: laut nahe den Flammen, leises Prasseln über dem Feld
+    const B=STADTWAND&&STADTWAND.userData.brand;if(!B||!B.length)return 0;let d=1e9;for(const q of B)d=Math.min(d,Math.hypot(q[0]-ziel.x,q[2]-ziel.z));return Math.max(.05,.6*Math.exp(-Math.hypot(d,dist*.6)/70));}
+  let trA,marschS=0;
+  function trommelArt(){   // Feldmusik der eigenen Seite: Rührtrommeln ab der Frühen Neuzeit in Europa, große Felltrommeln in Asien, Afrika, Amerika und im Orient
+    marschS=0;for(let i=0;i<NA;i++)if(sSide[i]===0&&sSt[i]===S_FORM&&sVX[i]*sVX[i]+sVZ[i]*sVZ[i]>.6)marschS++;
+    if(trA===undefined){const z={};for(const u of U)if(u.side===0&&u.ein)z[u.ein.kultur+'|'+(u.ein.epoche|0)]=(z[u.ein.kultur+'|'+(u.ein.epoche|0)]||0)+1;const k=Object.keys(z).sort((a,b)=>z[b]-z[a])[0]||'';trA=/chines|japan|korea|suedost|khmer|indisch|steppe|afrikan|habescha|indigen|arabisch|persisch/.test(k)?'krieg':+k.split('|')[1]>=3?'marsch':null;}
+    return trA;}
   function teppiche(){
     const n=ctx.currentTime,sz=.5+.5/(1+dist/140),ruhig=phase==='schlacht'&&!pausiert;
     const nah=ruhig?mn(1,nahK/40):0,fern=ruhig?mn(1,fernK/70)*(1-.7*nah):0,mar=ruhig?mn(1,marschK/50)*(1-.6*nah):0,stu=ruhig?mn(1,sturmK/40)*(1-.5*nah):0;
-    const T={kampflaerm_nah:.95*nah*sz,kampflaerm_fern:.8*fern,marsch:.7*mar*sz,sturm:.8*stu*sz,wind:GKL==='schnee'?.4:.3,wiese:(GKL==='mittelmeer'||GKL==='steppe'?.25:GKL==='schnee'?.08:0)*(1-.8*nah),wald:KLB.wald?.3*(1-.8*nah):0,wueste:KLB.wueste?.3*(1-.7*nah):0,kueste:KLB.kueste?.28*(1-.8*nah):0,fluss:KLB.fluss?.22*(1-.8*nah):0,regen:KLB.regen?.4*(1-.5*nah):0};
+    const T={kampflaerm_nah:.95*nah*sz,kampflaerm_fern:.8*fern,marsch:.7*mar*sz,sturm:.8*stu*sz,wind:GKL==='schnee'?.4:.3,wiese:(GKL==='mittelmeer'||GKL==='steppe'?.25:GKL==='schnee'?.08:0)*(1-.8*nah),wald:KLB.wald?.3*(1-.8*nah):0,wueste:KLB.wueste?.3*(1-.7*nah):0,kueste:KLB.kueste?.28*(1-.8*nah):0,fluss:KLB.fluss?.22*(1-.8*nah):0,regen:KLB.regen?.4*(1-.5*nah):0,feuer:KLB.feuer?feuerNah()*(1-.35*nah):0};
+    {const tr=ruhig?trommelArt():null,mt=tr?Math.min(1,marschS/45):0;T.trommel_marsch=tr==='marsch'?.34*mt*(1-.8*nah)*sz:0;T.trommel_krieg=tr==='krieg'?.42*mt*(1-.7*nah)*sz:0;}
+    if(busM)busM.gain.setTargetAtTime(kurve(volM)*(1-.28*nah),n,1.2);   // im Getümmel tritt die Musik zurück
     for(const k in T){if(!AMB[k]&&T[k]>0)ambStart(k);const a=AMB[k];if(a)a.g.gain.setTargetAtTime(T[k],n,.6);}
   }
 
@@ -4466,6 +4486,7 @@ const TON=(()=>{
     spielen(id);
   }
 
+  let donT=0,gloT=0;
   /* ---- Takt 5 Hz (aus der Hauptschleife) ---- */
   function schritt(t){
     if(!aktiv||t-tT<200)return;tT=t;
@@ -4475,6 +4496,8 @@ const TON=(()=>{
     else if(cur&&ctx.currentTime>cur.t0+cur.dur-FADE-.2)neuWaehlen(false);
     else if(!cur)neuWaehlen(false);
     teppiche();hufe();
+    if(phase==='schlacht'&&!pausiert){if(KLB.donner&&t>donT){if(donT)ereignis('donner',ziel.x,ziel.z);donT=t+22000+Math.random()*30000;}
+      if((KLB.glocke||KLB.gong)&&t>gloT){gloT=t+(gloT?38000:24000);ereignis(KLB.gong?'gong':'glocke',0,wandZ(70));}}   // Sturmglocke über der Stadt
     if(t-retryT>60000){retryT=t;lade();}   // fehlende Dateien später nachholen (ok-Marken bleiben, nur Fehlendes wird erneut angefragt)
   }
   function start(){ereignis('horn',ziel.x,ziel.z);lade();retryT=performance.now();}
@@ -4831,7 +4854,7 @@ const STADTWAND=(function(){
       const u=WA.ram&&!WA.nz?U.find(v=>v.wA&&!v.wA.k&&!gone(v)&&!v.ele):null;if(!u){ram.visible=false;return;}ram.visible=true;const da=!u.hasDest&&!u.engaged,z=wandD(u.cz)+3.4;ram.position.set(u.cx+(da?(u.wA.x-u.cx):0),boden(0),wandZ(Math.min(-4.3,z)+(da?Math.max(0,Math.sin(t*2.6))*1.1:0)));ram.rotation.y=dz>0?0:PI;};
   }
   if(WA)for(const o of WA.o)WA.neu(o.q);
-  m.userData.mauer=x=>{if(Math.abs(x)>230)return null;const nz1=-dz;if(WA){const q=wandAbschnitt(x);if(q.offen)return null;}const k=2*x/1500*dz,l=Math.hypot(k,1),nx=-k*nz1*dz*-1/l;return{x,y:boden(x)+1.5+Math.random()*(h-2.4),z:lz(x)+nz1*(holz?.95:1.95+(nz?1.0:0)),nx:nx*0,nz:nz1,s:1,ry:0};};
+  m.userData.brand=FEUER;m.userData.mauer=x=>{if(Math.abs(x)>230)return null;const nz1=-dz;if(WA){const q=wandAbschnitt(x);if(q.offen)return null;}const k=2*x/1500*dz,l=Math.hypot(k,1),nx=-k*nz1*dz*-1/l;return{x,y:boden(x)+1.5+Math.random()*(h-2.4),z:lz(x)+nz1*(holz?.95:1.95+(nz?1.0:0)),nx:nx*0,nz:nz1,s:1,ry:0};};
   if(FEUER.length){   // Brände: Flammen und Rauchsäulen, ganz im Vertex-Shader bewegt
     const F0=FEUER.slice(0,9),np=96,A=[],I=[];for(const[x,y,z,b,hh]of F0)for(let k=0;k<np;k++){A.push(x+(zf()-.5)*b*.8,y+hh+.4,z+(zf()-.5)*4);I.push(zf(),k<20?1:0,.7+zf()*.6);}
     const fg=new THREE.BufferGeometry();fg.setAttribute('position',new THREE.Float32BufferAttribute(A,3));fg.setAttribute('aI',new THREE.Float32BufferAttribute(I,3));
