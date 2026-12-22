@@ -241,6 +241,8 @@ Messlatte (Moritz, 13:13): **besser als Rome 2**, nicht nur so gut.
 **v259 (erledigt):** `STADTWAND` im Kern (`gelaende.mauer`), `eschGeeignet` nur noch bei sturmreifen Mauern alt. Test `tore_t.js` 4/4. Offen: Sturm auf Mauern in der neuen Schlacht, FLUX-Bilder für Stadtrollen (Kontingent am 22.12. leer, Rolle nutzt Gebäudebilder).
 
 **v260 (erledigt):** Schlachtoberfläche matt (CSS-Block „Matt wie die Kampagne“ im Kern).
+**v261 (erledigt):** Heere ziehen repariert – am Heeresschild fehlte `touch-action:none`, der Browser riss die Geste ab. Größerer Griff fürs gewählte Heer, Fenster weichen beim Ziehen, Karte schiebt verdeckte Heere frei. Test `ziehen_t.js`.
+**v262 (erledigt):** Telefon im Querformat nutzt das neue Layout (Medienabfrage `KPMQ`, CSS-Block „Telefon quer“).
 
 Fokus Europa → durch die Epochen → Nebenschauplätze. Bilder selbst generieren oder Platzhalter. Auch Sound Design.
 - [x] v250 Gebirge, Dörfer, Zoom (Seewege/Häfen/Gelände per `nav.js` als unverändert geprüft)

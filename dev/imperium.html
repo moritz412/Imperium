@@ -14011,6 +14011,7 @@ const RUL_TRAITS={
 // v259 (22.12.): Schlacht vor den Toren – befestigte Städte ohne sturmreife Mauern werden in der neuen Echtzeitschlacht ausgefochten, die Stadt steht im Hintergrund (Mauer, Türme, Dächer je Epoche und Volk); Garnison dort standhafter. Der Sturm selbst läuft weiter in der alten Schlacht.
 // v260 (22.12.): Schlachtoberfläche matt wie die Kampagne, Einheitennamen zweizeilig lesbar, Kräftebalken in den Farben beider Reiche.
 // v261 (22.12.): Heere ziehen repariert (am Schild riss die Geste ab: touch-action, Zeiger jetzt an der Karte), größere Greiffläche, Fenster blenden beim Ziehen aus, gewähltes Heer rückt unter dem Fenster hervor, abgebrochene Gesten lösen nichts aus.
+// v262 (22.12.): Telefon quer im neuen Layout – Leiste rechts, Fenster links, Rat startet zugeklappt, Zielvorschau lässt die Karte frei.
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
@@ -23555,7 +23556,7 @@ function onProvinceTap(pi){
           a.mp-=c;clearStance(a);setPos(a,pi,pt);try{undoSet(us,a);}catch(e){UNDO=null;}UI.preview=null;UI.previewPt=null;AUDIO.sfx('march');UI.mode=a.mp>0?'move':'army';refresh();return;}
         UI.preview=pi;UI.previewPt=pt;AUDIO.sfx('click');refresh();return;}
       AUDIO.sfx('click');UI.preview=null;UI.previewPt=null;UI.sel=pi;UI.army=null;UI.mode='prov';refresh();return;}
-    if(a){const R=reachMap(a);if(R.has(pi)){const pt=UI.tapPt;if(UI.preview===pi){marchTo(a,pi,pt);return;}UI.preview=pi;UI.previewPt=pt;AUDIO.sfx('click');$('#sheet').classList.remove('collapsed');refresh();return;}}
+    if(a){const R=reachMap(a);if(R.has(pi)){const pt=UI.tapPt;if(UI.preview===pi){marchTo(a,pi,pt);return;}UI.preview=pi;UI.previewPt=pt;AUDIO.sfx('click');if(!KPMQ.matches)$('#sheet').classList.remove('collapsed');refresh();return;}}
     UI.preview=null;UI.previewPt=null;UI.army=null;UI.sel=pi;UI.mode='prov';AUDIO.sfx('click');toast('Außer Reichweite: Heer abgewählt.');refresh();return;
   }
   AUDIO.sfx('click');UI.sel=pi;UI.army=null;UI.preview=null;UI.mode='prov';$('#sheet').classList.remove('collapsed');refresh();
@@ -26876,7 +26877,7 @@ html body .btn{border-radius:3px}
 html body .stats>div,html body .arow,html body .dynline{border-radius:3px;background:#232421;border-color:#3b3c35;box-shadow:none}
 html body #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,13,12,.55)}
 #rail{display:none}
-@media (min-width:900px) and (min-height:600px){
+@media (min-width:900px) and (min-height:600px),(min-width:640px) and (max-height:599px) and (orientation:landscape){
   body.l2 #rail{position:fixed;z-index:22;right:calc(var(--sar) + 12px);top:calc(var(--sat) + var(--sx,0px) + 78px);width:76px;display:flex;flex-direction:column;background:rgba(27,28,26,.94);border:1px solid #45463e;border-radius:4px;box-shadow:0 10px 26px rgba(0,0,0,.45)}
   body.l2 #rail[hidden]{display:none}
   body.l2 #rail>button{position:relative;width:100%;min-width:0;height:62px;margin:0;padding:5px 2px 4px;border:0;border-radius:0;border-bottom:1px solid #34352f;background:none;box-shadow:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#b9b4a5}
@@ -26913,20 +26914,20 @@ details.mehr{margin:6px 0 12px;border-left:2px solid #3b3c35;padding-left:12px}d
 .sfoto .sft{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 10px;display:flex;align-items:center;gap:10px;background:linear-gradient(transparent,rgba(16,17,15,.85));font-size:14.5px;color:#e9e3d4}.sfoto .crest{width:26px;height:31px;flex:none}
 .sfoto .sfgo{position:absolute;inset:0;width:100%;border:0;background:none;display:flex;align-items:flex-end;justify-content:flex-end;padding:0 16px 14px;color:var(--bronze-hi);font-size:14.5px;cursor:pointer}
 #shBody .row.akt{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin:0 0 12px}#shBody .row.akt .btn{min-height:48px;padding:6px 8px;justify-content:center;text-align:center;line-height:1.15}#shBody .row.akt .bico{display:none}
-@media (min-width:900px) and (min-height:600px){body.l2 #sheet .sh-head{padding-bottom:8px;border-bottom:0}body.l2 #shTitle{font-size:21px;color:var(--parchment)}body.l2 #shBody{max-height:min(62vh,calc(100vh - 200px))}body.l2 #shBody>.ptitle{margin-bottom:8px}}
+@media (min-width:900px) and (min-height:600px),(min-width:640px) and (max-height:599px) and (orientation:landscape){body.l2 #sheet .sh-head{padding-bottom:8px;border-bottom:0}body.l2 #shTitle{font-size:21px;color:var(--parchment)}body.l2 #shBody{max-height:min(62vh,calc(100vh - 200px))}body.l2 #shBody>.ptitle{margin-bottom:8px}}
 /* Knöpfe: Bronze matt statt Goldglanz; Karten in voller Breite */
 html body .btn{background:#2f302b;border-color:#54554b;box-shadow:none;color:var(--parchment)}
 html body .btn.primary,html body[data-theme] .btn.primary{background:#b5935c;border-color:#c9a974;color:#1b160e;box-shadow:none;text-shadow:none}
 html body .btn.primary:hover{background:#c4a26a}html body .btn:disabled{opacity:.45}
 html body .rcard{border-radius:3px;background:#242521;border-color:#3b3c35;box-shadow:none}
-@media (min-width:900px) and (min-height:600px){
+@media (min-width:900px) and (min-height:600px),(min-width:640px) and (max-height:599px) and (orientation:landscape){
 body.l2 #shBody .rcard.pic{grid-template-columns:76px 1fr 1fr;gap:2px 12px;padding:10px}
 body.l2 #shBody .rcard.pic>img,body.l2 #shBody .rcard.pic>.uimg,body.l2 #shBody .rcard.pic>:first-child{grid-column:1;grid-row:1/3;width:76px;height:76px;border-radius:3px}
 body.l2 #shBody .rcard.pic>b,body.l2 #shBody .rcard.pic>small,body.l2 #shBody .rcard.pic>.bline{grid-column:2/4}
 body.l2 #shBody .rcard.pic>.btn{grid-column:auto;grid-row:9;min-height:44px;margin-top:6px}
 body.l2 #shBody .rcard.pic>.btn:nth-last-of-type(2){grid-column:1/3}body.l2 #shBody .rcard.pic>.btn:last-of-type{grid-column:3}body.l2 #shBody .rcard.pic>.btn:only-of-type{grid-column:1/4}}
 html body .stances button,html body .gencard,html body .fban,html body .offc,html body .tierbox,html body .kindbox{border-radius:3px}
-@media (min-width:900px) and (min-height:600px){body.l2 #cityPanel{background:#1d1e1c;border:1px solid #45463e;border-radius:4px}body.l2.cityopen #rail,body.l2.cityopen #endMed,body.cityopen #sheet,body.cityopen #slotBar{visibility:hidden}}
+@media (min-width:900px) and (min-height:600px),(min-width:640px) and (max-height:599px) and (orientation:landscape){body.l2 #cityPanel{background:#1d1e1c;border:1px solid #45463e;border-radius:4px}body.l2.cityopen #rail,body.l2.cityopen #endMed,body.cityopen #sheet,body.cityopen #slotBar{visibility:hidden}}
 html body .rcard .btn.primary,html body[data-theme] .rcard .btn.primary{background:#35322a;border-color:#a98a5a;color:var(--bronze-hi)}html body .rcard .btn.primary:active{background:#b5935c;color:#1b160e}
 body.l2 #shBody .rcard .bline{display:none}
 /* Forschung */
@@ -26993,6 +26994,25 @@ body.l2 #top .stat .k{max-width:none;white-space:nowrap}
 #ratK .rkb .btn{min-height:44px;padding:6px 14px}
 #ratK .rkm{align-self:flex-start;background:none;border:0;color:var(--bronze-hi);padding:8px 2px;min-height:40px;font-size:14px}
 #ratK .rkr{margin:0;color:var(--muted);font-size:14.5px;line-height:1.4}
+/* Telefon quer (22.12.): dasselbe Layout wie auf dem iPad, eng gesetzt */
+@media (min-width:640px) and (max-height:599px) and (orientation:landscape){
+body.l2{--kt:calc(var(--sat) + var(--sx,0px) + 50px)}
+body.l2 #rail{width:48px;top:var(--kt);right:calc(var(--sar) + 6px)}body.l2 #rail>button{height:min(44px,calc((100vh - 66px)/7));padding:2px}body.l2 #rail>button .uico{width:27px;height:27px}body.l2 #rail>button span{display:none!important}
+body.l2 #top{min-height:0;padding-top:calc(var(--sat) + 4px);padding-bottom:4px}body.l2 #top .btn,body.l2 #top button{min-height:38px}
+body.l2 #sheet{left:calc(var(--sal) + 6px);right:auto;top:var(--kt);bottom:calc(var(--sab)*.4 + 6px);width:min(292px,36vw);max-height:none;display:flex;flex-direction:column}body.l2 #sheet[hidden]{display:none}body.l2 #sheet.collapsed{bottom:auto}
+body.l2 #sheet .sh-head{padding:6px 12px 5px;min-height:40px}body.l2 #shTitle{font-size:17px}body.l2 #shBody{max-height:none;flex:1;min-height:0;padding:0 12px 12px}
+body.l2 .hkopf{height:104px;margin:0 -12px}body.l2 .hkt{padding:0 12px 8px}body.l2 .hkt b{font-size:18px}body.l2 .hkt small{display:none}body.l2 .hzahl{margin:0 -12px 8px}body.l2 .hzahl>*{padding:6px 0 6px 12px}body.l2 .hzahl b{font-size:15px}
+body.l2 .hbe{gap:5px}body.l2 .hb{padding:7px 8px;grid-template-columns:20px 1fr;column-gap:8px}body.l2 .hb svg{width:20px;height:20px}body.l2 .hb b{font-size:13.5px}body.l2 .hb small{display:none}body.l2 .hb.an small{display:block}
+body.l2 .sfoto{height:112px;margin:0 -12px 8px}body.l2 .sfoto .sft{padding:18px 12px 7px}
+body.l2 #todo{left:calc(var(--sal) + 6px);max-width:236px}body.l2 #todo .tdsub,body.l2 #todo small{display:none}
+body.l2 #endMed{left:auto;right:calc(var(--sar) + 62px);bottom:calc(var(--sab)*.4 + 8px);width:62px;height:62px}body.l2 #endMed .uico{width:38px;height:38px}body.l2.shopen #endMed{opacity:1;pointer-events:auto}
+body.l2 #thSel{top:auto;bottom:calc(var(--sab)*.4 + 10px);left:auto;right:calc(var(--sar) + 136px)}body.l2 #modeBtn{right:calc(var(--sar) + 62px);top:var(--kt)}body.l2 #modePop{right:calc(var(--sar) + 112px);top:var(--kt)}
+body.l2 #hint,body.l2 #legend{top:var(--kt);right:calc(var(--sar) + 112px);max-width:300px;padding:5px 6px 5px 12px;font-size:13px}
+#modal.blatt .dialog,#modal.blatt.breit .dialog{left:calc(var(--sal) + 6px);right:calc(var(--sar) + 60px);top:var(--kt);bottom:calc(var(--sab)*.4 + 6px);width:auto!important;padding:12px 14px 14px}
+#modal.blatt.idx .dialog{padding-left:138px}#modal.blatt .inhalt{width:118px;margin-left:-128px}#modal.blatt .inhalt button{min-height:36px;padding:5px 8px 5px 10px;font-size:13.5px}
+body.l2 .aud{height:172px}body.l2 .aut>b{font-size:23px}body.l2 .aut q{font-size:16px;margin-top:7px}.rkopf{height:138px}.fng{grid-template-columns:repeat(4,1fr)}.fnb{height:82px}.fnp{top:79px}.fnt{padding:7px 9px 9px}.fnt b{font-size:16px}.fnt small{font-size:12.5px}
+.rgrid{grid-template-columns:1fr 1fr}.dgk{grid-template-columns:1fr 1fr}.aut{width:62%}
+}
 </style>
 <script>
 /* ===================== Stadtrollen (22.12., Freigabe Moritz): eine Entscheidung je Stufe statt vieler Einzelbauten =====================
@@ -27093,7 +27113,9 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
   else if(d.gkarte){closeModal();AUDIO.sfx('click');selProv(+d.gkarte);}
   else if(d.gwahl!=null){AUDIO.sfx('click');gehWahl(UI.sel);}});
 /* ===================== Oberfläche v248: Leiste rechts, Blatt, Inhaltsspalte, Rat ===================== */
-const L2MQ=matchMedia('(min-width:900px) and (min-height:600px)');
+const KPMQ=matchMedia('(min-width:640px) and (max-height:599px) and (orientation:landscape)');   // Telefon quer
+{let alt=null;const _rs=renderSheet;renderSheet=function(){if(KPMQ.matches&&UI.mode!==alt){if(UI.mode==='idle')$('#sheet').classList.add('collapsed');alt=UI.mode;}return _rs.apply(this,arguments);};}   // Rat startet zugeklappt: erst die Karte
+const L2MQ=matchMedia('(min-width:900px) and (min-height:600px),(min-width:640px) and (max-height:599px) and (orientation:landscape)');
 function ratGross(){return L2MQ.matches;}
 const RAIL=(()=>{const el=document.createElement('nav');el.id='rail';el.setAttribute('aria-label','Bereiche');el.hidden=true;$('#top').after(el);
   const ids=['navReich','navDip','navEco','navHof','resBtn','navLog','menuBtn'],home=ids.map(id=>{const b=$('#'+id);return{b,p:b.parentNode,n:b.nextSibling};}),nav=document.querySelector('.topnav');
