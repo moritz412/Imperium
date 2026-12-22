@@ -203,3 +203,4 @@ Spielregeln (Entscheidung nötig):
 - **Interface**: komplett umbauen (Karte ist das Menü, Rat mit drei Entscheidungen, höchstens zwei Tipper, keine Reiter in Reitern); alle Funktionen bleiben erreichbar.
 - **Neue Echtzeitschlacht**: wird Standard, sobald die Tests bestehen; alte Schlacht bleibt in den Einstellungen wählbar.
 - **Balance und KI**: vorsichtig anpassen, nur mit Vorher-Nachher-Messung und Eintrag im Verlauf.
+- **Sonnet-Agenten** (Moritz, 22.12., 10:53: „immer überlegen, wo Sonnet-Agenten einsetzbar sind“): vor jedem Paket prüfen; einer gleichzeitig, `model: sonnet`, knapper Auftrag mit Dateistellen. Geeignet: Testläufe samt Auswertung, Proportionen messen (Gebäude/Mauern/Figuren), Fenster nach fertigem Muster umstellen, Rollen-Daten und Texte je Epoche, Balance-Messreihen, Doku. Im Hauptchat: Look, Interface-Entwurf, KI/Balance-Entscheidungen, Prüfung, Veröffentlichung.
