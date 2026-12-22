@@ -108,6 +108,9 @@ class Figur:
         """Dreiecke entfernen, die unter einer spaeteren Huelle (Panzer, Rock, Helm, Schuh) liegen; ein Ring am Saum bleibt"""
         n0 = sum(len(t['l'][1]) for t in s.teile); H = ('kette', 'schuppen', 'panzer', 'rock', 'gambeson', 'do', 'haube', 'helm', 'schuh', 'tunika', 'haar', 'topf', 'hose', 'kusazuri', 'schiene')
         for i, t in enumerate(s.teile):
+            if t['n'] == 'hose':   # Hose unter dem Rock abschneiden, sonst stoesst sie an der Huefte durch
+                rock = [u['l'][0][:, 2].min() for u in s.teile if u['g'] == 'koerper' and u['n'] in ('tunika', 'rock', 'gambeson')]
+                if rock: P, F = t['l']; F = N.tri(F); F = F[P[F][:, :, 2].min(1) < min(rock) + .14]; q, F = np.unique(F, return_inverse=True); t['l'] = (P[q], F.reshape(-1, 3))
             if t['g'] != 'koerper' or not any(t['n'].startswith(x) for x in ('haut', 'tunika', 'hose', 'kette', 'schuppen', 'haar', 'haube', 'gambeson')): continue
             O = [u['l'] for j, u in enumerate(s.teile) if j != i and u['g'] == 'koerper' and any(u['n'].startswith(x) for x in H) and (j > i or (t['n'].startswith('haut'))) and not (t['n'].startswith('hose') and u['n'].startswith('haut'))]
             if not O: continue

@@ -8464,7 +8464,7 @@ const FPSMON=(()=>{let el=null,n=0,cost=0,t0=0,last=0;
 function openGfx(){const D={leicht:['Leicht','Einfache Kartenfiguren, kein Kartenleben, keine Figurenschatten, geringere Auflösung. Für ältere Geräte.'],mittel:['Mittel','Detaillierte Figuren mit Schatten, weniger Kartenleben (Herden, Karren, Boote, Lagerfeuer).'],hoch:['Hoch','Alles an, volle Auflösung. Das Gerät wird schneller warm.']};
   showModal(`<h2>Grafik</h2><p class="plintro">Ruckelt das Spiel oder wird das iPad warm, wähle eine Stufe niedriger.</p><div class="gqc">${['leicht','mittel','hoch'].map(q=>`<button type="button" class="gqk q-${q}${GFX.q===q?' on':''}" data-gq="${q}"><span class="gqi" style="background-image:url('${pkUrl('ui_gfx_'+q)||`img/ep_${ep()}.webp`}')"></span><b>${D[q][0]}</b><small>${D[q][1]}</small>${GFX.q===q?'<span class="gqs">✓</span>':''}</button>`).join('')}</div>
   <div class="plqs"><div class="plq"><img class="uico" src="img/ui_runde.webp" alt=""><div class="plt"><b>Leistungsanzeige</b><small>Zeigt die Bilder pro Sekunde am Kartenrand.</small></div><div class="plc"><label class="sw"><span>An</span><input type="checkbox" id="gFps"${GFX.fps?' checked':''}></label></div></div>
-  <div class="plq"><img class="uico" src="img/ui_hof.webp" alt=""><div class="plt"><b>Neue Echtzeitschlacht (Test)</b><small>Einzelne Soldaten, Reiterei, Fernkampf. Nur Antike, ohne Mauern. Braucht mehr Leistung, auf dem iPad noch nicht getestet.</small></div><div class="plc"><label class="sw"><span>An</span><input type="checkbox" id="gEsch"${ESCFG.an?' checked':''}></label></div></div>
+  <div class="plq"><img class="uico" src="img/ui_hof.webp" alt=""><div class="plt"><b>Neue Echtzeitschlacht (Test)</b><small>Einzelne Soldaten, Reiterei, Fernkampf. Antike bis Hochmittelalter, ohne Mauern. Braucht mehr Leistung, auf dem iPad noch nicht getestet.</small></div><div class="plc"><label class="sw"><span>An</span><input type="checkbox" id="gEsch"${ESCFG.an?' checked':''}></label></div></div>
   <div class="plq"><img class="uico" src="img/ui_hilfe.webp" alt=""><div class="plt"><b>Schwierigkeit der Schlachten</b><small>Gilt nur für den Gegner in der neuen Echtzeitschlacht.</small></div><div class="plc"><div class="seg" id="gBd">${BDIFF_N.map((n,i)=>`<button data-gbd="${i}" class="${i===(S?bdiffNow():startBDiff)?'on':''}">${n}</button>`).join('')}</div></div></div></div>`,[]);
   document.querySelectorAll('[data-gq]').forEach(b=>b.onclick=()=>{GFX.q=b.dataset.gq;gfxSave();gfxApply();openGfx();});
   $('#gFps').onchange=e=>{GFX.fps=e.target.checked;gfxSave();FPSMON.show(GFX.fps);};
@@ -23677,16 +23677,16 @@ let startBDiff=1;try{const d=localStorage.getItem('imperium.bdiff');if(d!=null)s
 const bdiffNow=()=>S&&S.bdiff!=null?Math.max(0,Math.min(3,S.bdiff|0)):1;   // alte Spielstände ohne bdiff: Normal
 function eschGewollt(){try{if(/[?&]eschlacht=1(&|$)/.test(location.search))return true;}catch(e){}return!!ESCFG.an;}
 function eschGeeignet(a,ti){
-  try{if(ESCH||!eschGewollt()||!S||S.mp||ep()!==0||typeof schlachtKern!=='function')return false;
+  try{if(ESCH||!eschGewollt()||!S||S.mp||ep()>2||typeof schlachtKern!=='function')return false;
     const P=S.prov[ti];if((P.b.walls||0)>0&&P.gar>0)return false;   // Mauern: alte Schlacht (Leitern, Tore)
     return!!window.WebGLRenderingContext;}catch(e){return false;}
 }
 const eschMult=(f,ga,role)=>{try{return{atk:(hasTech(f,'drill')?1.1:1)*(1+techBonus(f,'atk'))*(1+genFx(ga,'atk')+(role==='cav'?genFx(ga,'cav'):0)),def:(hasTech(f,'iron')?1.1:1)*(1+techBonus(f,'def'))*(1+genFx(ga,'def')),mor:genFx(ga,'mor')};}catch(e){return{atk:1,def:1,mor:0};}};
 function eschDesc(sp,seite){   // Kampagnen-Einheit oder Garnison -> Beschreibung für schlachtEinheit (x, z kommen aus eschAufstellen)
   const f=sp.f,cu=facCul(f)||'latein';
-  if(sp.mil)return{s:seite,volk:f,kultur:cu,rolle:'spear',epoche:0,mann:sp.men,name:'Garnison',mil:1,minFig:8,mult:{atk:0.85,def:0.85}};
+  if(sp.mil)return{s:seite,volk:f,kultur:cu,rolle:'spear',epoche:ep(),mann:sp.men,name:'Garnison',mil:1,minFig:8,mult:{atk:0.85,def:0.85}};
   const u=sp.ref;
-  return{s:seite,volk:f,kultur:cu,rolle:u.r,variante:u.v||undefined,epoche:0,ausruestungEpoche:u.ep==null?0:u.ep,mann:u.men,waffen:u.wpn||0,ruestung:u.arm||0,tier:u.tier?1:0,rang:rankOf(u),minFig:8,mult:eschMult(f,sp.ga,u.r)};
+  return{s:seite,volk:f,kultur:cu,rolle:u.r,variante:u.v||undefined,epoche:ep(),ausruestungEpoche:u.ep==null?0:u.ep,mann:u.men,waffen:u.wpn||0,ruestung:u.arm||0,tier:u.tier?1:0,rang:rankOf(u),minFig:8,mult:eschMult(f,sp.ga,u.r)};
 }
 function eschAufstellen(L,seite){   // Fußtruppen in Reihen (bis 6 nebeneinander), Fernkämpfer davor, Reiter auf den Flügeln, Leibwache hinter der Mitte
   const dz=seite===0?-1:1,z0=dz*60,W=26,per=6;
@@ -23716,7 +23716,7 @@ function eschStart(args){
     const out=[],vis=L.slice(0,9),ver=L.slice(9,13);weg[seite]=L.length-vis.length-ver.length;
     for(const sp of vis){const d=eschDesc(sp,seite);d.tag=tags.length;tags.push(sp);out.push(d);}
     if(gaMain){const f=gaMain.f,m=eschMult(f,gaMain,'cav'),h=noHorse(f,'cav'),gn=(gaMain.gen&&gaMain.gen.n)||'Feldherr';   // Feldherr: Leibwache als Reiter (Fußtruppe bei Völkern ohne Pferd), Werte ×1,8 bis zur Kappe; Aura aus den Eigenschaften (genFx mor)
-      out.push({s:seite,volk:f,kultur:facCul(f)||'latein',rolle:h?'sword':'cav',epoche:0,mann:60,name:'Leibwache des '+gn,feldherr:gn,aura:1+Math.max(0,m.mor)/50,tag:'gen',minFig:8,mult:{atk:1.8*m.atk,def:1.8*m.def,mor:m.mor}});}
+      out.push({s:seite,volk:f,kultur:facCul(f)||'latein',rolle:h?'sword':'cav',epoche:ep(),mann:60,name:'Leibwache des '+gn,feldherr:gn,aura:1+Math.max(0,m.mor)/50,tag:'gen',minFig:8,mult:{atk:1.8*m.atk,def:1.8*m.def,mor:m.mor}});}
     eschAufstellen(out,seite);
     ver.forEach((sp,k)=>{const d=eschDesc(sp,seite);d.tag=tags.length;tags.push(sp);d.verst={t:60+20*k,rand:['links','rechts','hinten'][k%3]};d.x=0;d.z=seite===0?-120:120;out.push(d);});   // Ankunft ab 60 s, alle 20 s eine (Regeln im Kern: verstTick)
     return out;
@@ -23807,7 +23807,7 @@ function eschEnde(r){
   refreshOwnership();refresh();showBattle(res,B.done);
 }
 function startBattle(args){const{a,ti,playerAttacker,done}=args;
-  if(!args.alt&&eschGeeignet(a,ti)){eschStart(args);return;}   // neue Echtzeitschlacht (Schalter, Antike, ohne Mauern); sonst die alte
+  if(!args.alt&&eschGeeignet(a,ti)){eschStart(args);return;}   // neue Echtzeitschlacht (Schalter, Antike bis Hochmittelalter, ohne Mauern); sonst die alte
   try{if(!S.mp){save(KEY_BATTLE);toast('Vor der Schlacht gespeichert');}}catch(e){}
   const ctx=startAttackCtx(a,ti),P=S.prov[ti];
   const atk=a.units.map(u=>({ref:u,f:a.f,role:u.r,ga:a}));
