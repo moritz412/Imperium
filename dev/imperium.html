@@ -1813,6 +1813,14 @@ body{height:100%;min-height:-webkit-fill-available}
 #esch h3::before,#esch h3::after{content:none;display:none}
 #esch button{margin:0;min-height:0}
 #esch p{margin:0}
+/* Matt wie die Kampagne (22.12.) */
+#esch{--holz:#1f201df0;--bronze:#4b4c43;--ink:#ece5d5;--mut:#aaa595}
+#esch #kraft,#esch #hinweis,#esch .fk,#esch .karte{border-width:1px;border-radius:3px;box-shadow:0 3px 10px rgba(0,0,0,.4)}
+#esch #kraft .kb{height:9px;border-radius:0;box-shadow:none;border:0;background:var(--sc1,#7a3fa0)}#esch #kraft .kb i{background:var(--sc0,#b02a22)}#esch #kraft .kb b{background:#f0e7d3}#esch #kraft .kn.r,#esch #kraft .kn.k{color:#f0e7d3}
+#esch .plak{background:#1f201df0;color:var(--ink);border:1px solid #45463e;border-radius:3px;box-shadow:0 2px 8px rgba(0,0,0,.35);min-height:44px}#esch .plak b{font:600 14.5px/1.15 Inter,system-ui,sans-serif}#esch .plak small{font:12px/1.2 Inter,system-ui,sans-serif;color:var(--mut);opacity:1}#esch .plak svg.ic{color:#d9b36a;width:26px;height:26px;stroke-width:1.7}
+#esch .plak.gross{background:#c7a05c;color:#1b1a15;border-color:#d9b670}#esch .plak.gross small{color:#3b3222}#esch .plak.gross svg.ic{color:#1b1a15}#esch .plak.an{background:#34301f;border-color:#d9b36a;box-shadow:none}#esch .plak.rot{background:#6e2a20;border-color:#8a4030}
+#esch #karten{gap:4px}#esch .karte .n{font:600 12.5px/1.15 Inter,system-ui,sans-serif;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;hyphens:auto;overflow-wrap:anywhere;min-height:29px}#esch .karte .zst{bottom:68px;border:0;border-radius:2px;background:#14150fcc;color:#ece5d5}#esch .karte .stz .zbar,#esch .karte .stz .zbar i,#esch .karte .mud{border-radius:0;border:0}#esch .karte .stz .zbar{height:5px}#esch .karte .stz .zbar i{background:var(--sc0,#b04a3a)}#esch .karte .stz b{color:#f0e7d3;font:600 13.5px Inter,system-ui,sans-serif}#esch .karte .info span{border-color:#6a6b60;font:600 12px/20px Inter,system-ui,sans-serif;color:#ece5d5}
+#esch .karte.sel{border-color:#e3c17c;box-shadow:0 0 0 1px #e3c17c}#esch .fk .b i{background:var(--sc1,#7a3fa0)}
 /*ESCH-CSS-END*/
 #esch{position:fixed;inset:0;z-index:9;pointer-events:none;--sheetimg:url(img/u_sheet.webp)}
 #esch[hidden]{display:none}
@@ -14001,6 +14009,7 @@ const RUL_TRAITS={
 // v257 (22.12.): Echtzeitschlacht in allen fünf Epochen – Musketiere, Kürassiere, Linieninfanterie, Grenadiere, Ulanen, orientalische und ostasiatische Schützen, Feldgeschütze; Musketenfeuer mit Pulverdampf, Salve und Bajonett, eigene KI und Klänge. Gefallene liegen auf dem Boden (schwebten bisher).
 // v258 (22.12.): Uniformfarben je Reich ab der Frühen Neuzeit (gleiche Farbe: Gegner trägt die zweite); Karte: Baugerüst, Straßen und Belagerungsspuren im Stadtmaßstab, Heerfiguren heller.
 // v259 (22.12.): Schlacht vor den Toren – befestigte Städte ohne sturmreife Mauern werden in der neuen Echtzeitschlacht ausgefochten, die Stadt steht im Hintergrund (Mauer, Türme, Dächer je Epoche und Volk); Garnison dort standhafter. Der Sturm selbst läuft weiter in der alten Schlacht.
+// v260 (22.12.): Schlachtoberfläche matt wie die Kampagne, Einheitennamen zweizeilig lesbar, Kräftebalken in den Farben beider Reiche.
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
