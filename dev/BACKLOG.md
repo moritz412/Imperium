@@ -192,11 +192,10 @@ Spielregeln (Entscheidung nötig):
 - Klick-Zeitüberschreitungen in `reach_*` unter hoher Last (Software-Rendering) – kein Spielfehler.
 
 
-## Zwischenstand 22.12., 10:50 (v247 Look, NICHT veröffentlicht)
-- In `dev/`: gemeinsame Farbstimmung (`STIMMUNG`), Tageszeit in der Schlacht (`TAGZ`), nasser Boden/Pfützen, Neuschnee, zertretener Boden (`trittSpuren`), Wetter auf der Karte (`wetterVon`, `KWET`, `uWet`).
-- Nur Syntaxprüfung und vier Schlachtbilder gemacht; smoke, eschlacht_* und Kartenansicht noch nicht getestet.
-- Mängel: Felder zu gelb, Pfützen zu groß mit Ringen, Grasbüschel im Regen, Banner zu groß.
-- Moritz: Realismus vor Effekt. Gebäude und Mauern waren bei Rom viel zu groß; Proportionen prüfen und angleichen.
+## v247 Look und Proportionen (22.12.) – veröffentlicht
+- `STIMMUNG`, `TAGZ`, Regen/Schnee am Boden, `trittSpuren`, `wetterVon`/`KWET`/`uWet`, `stadtBau`/`stadtSetzen` (Städte eu_ant, eu_ma, eu_nz, orient in echten Verhältnissen). Alter Fehler behoben: `dioRiverShift` rechnete mit NaN, Städte wichen Flüssen nie aus.
+- Geprüft: chkf, smoke 4/4, eschlacht_epoche 11/11, schlacht_wetter Regen/Nebel/Schnee ok. **Nicht getestet:** Wettertest Hitze (Zeitlimit), iPad, Bildrate.
+- Offen: Heerfiguren auf der Karte sehr groß im Verhältnis zur Stadt; einzelne Gehöfte noch im alten großen Maßstab; Städte anderer Kulturen (Asien, Amerika, Afrika) noch alte Dioramen; Stadtansicht (`openCityView`) noch nicht geprüft.
 
 ## Freigaben von Moritz (22.12., 10:50) – ohne weitere Rückfrage umsetzen
 - **Stadtrollen** durch alle fünf Epochen: direkt bauen; Rolle bleibt beim Epochenwechsel, nur der Ausbau wird erneuert; alte Spielstände umrechnen.
