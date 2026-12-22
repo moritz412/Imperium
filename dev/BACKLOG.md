@@ -228,6 +228,8 @@ Messlatte (Moritz, 13:13): **besser als Rome 2**, nicht nur so gut.
 
 **v253 (erledigt):** Weg in die Schlacht (`zurSchlacht`, `schlachtHeim`), Angriffs- und Ergebnisfenster neu (`angriffHtml`), bleibende Schlachtfelder (`S.feld`, `feldMerken`, `mkFelder`, höchstens 30), Belagerungszelte und Vögel im Maßstab, Flüsse liegen auf dem Gelände. Test `schlachtweg_t.js` 7/7.
 
+**v254 (erledigt):** `heerOrdnen` (ab 900×600), `reichHtml`/`reichWire`. Als Nächstes: Diplomatie mit Gegenüber, Wirtschaft/Waren, Forschung.
+
 Fokus Europa → durch die Epochen → Nebenschauplätze. Bilder selbst generieren oder Platzhalter. Auch Sound Design.
 - [x] v250 Gebirge, Dörfer, Zoom (Seewege/Häfen/Gelände per `nav.js` als unverändert geprüft)
 - [x] v251 Echtzeitschlacht ist Standard. Rom–Karthago 8:16 (vorher 1:7), Elefanten hp ×3 statt ×4, mehr Panik; Tests elefant, verst 22/22, art 11/11 bestanden; integ 23/24 (Testannahme „klares Wetter“ korrigiert, danach nicht erneut gelaufen); wetter lief beim Veröffentlichen noch
