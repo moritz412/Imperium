@@ -332,14 +332,17 @@ def speer(f, lang=2.4, griff=.42, spitze=.24, breit=.042, r=.0125, schuh=True, f
     if art == 'pilum': _w(f, name + '_h', *[blech(np.array([[b - ax * .10 + t * x + q * .016, b + ax * .03 + t * x * .7 + q * .012] for x in np.linspace(-.02, .02, k)]), .03) for k in (4, 2)], lambda p, n: L.holz(p, ax, holz_, 6), .6, knochen)
     if schuh: _w(f, name + '_f', dreher([(.004, -.07), (.013, -.02), (.015, .05)], 10, a, ax), dreher([(.003, -.07), (.016, .05)], 5, a, ax), lambda p, n: L.eisen(p, 6), .5, knochen)
 def bogen(f, hoch=1.2, art='komposit', holz_=(.38, .24, .14)):
-    """Bogen in der rechten Hand (alte Pakete), Sehne zum Koerper"""
-    G = f.Gr[0]; ax = BOGEN; zi = norm(np.array([-.50, -.83, -.71]) - ax * (np.array([-.50, -.83, -.71]) @ ax)); alt = np.array([.83, -.54, -.14]); vo = norm(np.cross(alt, ax)); vo = vo if vo @ np.array([-.3, -.8, 0]) > 0 else -vo; H = hoch / 2
+    """Bogen in der linken Hand (22.12., vorher rechts), Sehne zum Koerper, Pfeil aufgelegt"""
+    G = f.d['G_schild'][0]; ax = norm(BOGEN * [-1, 1, 1]); zi = np.array([.50, -.83, -.71]); zi = norm(zi - ax * (zi @ ax)); vo = -zi; H = hoch / 2
     def b_(n):
         s_ = np.linspace(-1, 1, n); a = np.abs(s_); 
         z = (-.18 * a ** 1.4 + (.16 * ss(.72, 1., a)) + .03 * np.exp(-(s_ / .18) ** 2)) if art == 'komposit' else -.17 * a ** 1.8
         return G + ax * (s_ * H * (1 - .06 * a))[:, None] + vo * (z * hoch / 1.2)[:, None], np.interp(a, [0, .1, .7, 1], [.014, .0155, .012, .006])
-    p1, r1 = b_(48); p2, r2 = b_(13); f.teil('bogen', schlauch(p1, r1, 10, flach=.7), schlauch(p2, r2, 5, flach=.7), lambda p, n: L.ueber(L.holz(p, ax, holz_, 3), L.leder(p, (.22, .13, .08), 4), ss(.055, .045, np.abs((p - G) @ ax))), gew=f.starr('RightHand'), dichte=.8, gruppe='waffe')
-    f.teil('sehne', schlauch(lin([p1[0], p1[-1]], 6), .0022, 5), schlauch(np.array([p1[0], p1[-1]]), .0028, 3), lambda p, n: L.M(len(p), (.72, .66, .52), 0, .8), gew=f.starr('RightHand'), dichte=.4, gruppe='waffe')
+    p1, r1 = b_(48); p2, r2 = b_(13); f.teil('bogen', schlauch(p1, r1, 10, flach=.7), schlauch(p2, r2, 5, flach=.7), lambda p, n: L.ueber(L.holz(p, ax, holz_, 3), L.leder(p, (.22, .13, .08), 4), ss(.055, .045, np.abs((p - G) @ ax))), gew=f.starr('LeftHand'), dichte=.8, gruppe='waffe')
+    f.teil('sehne', schlauch(lin([p1[0], p1[-1]], 6), .0022, 5), schlauch(np.array([p1[0], p1[-1]]), .0028, 3), lambda p, n: L.M(len(p), (.72, .66, .52), 0, .8), gew=f.starr('LeftHand'), dichte=.4, gruppe='waffe')
+    q = norm(np.cross(ax, zi)); a_, e_ = G + q * .016 - zi * .20, G + q * .016 + zi * .52
+    f.teil('pfeil', schlauch(lin([a_, e_], 10), .0042, 6), schlauch(np.array([a_, e_]), .005, 3), lambda p, n: L.holz(p, zi, (.55, .43, .27), 4), gew=f.starr('LeftHand'), dichte=.5, gruppe='waffe')
+    X = lambda s_: np.array([[e_ - zi * .11 - s_ * .013, e_ - zi * .02 - s_ * .013], [e_ - zi * .11 + s_ * .013, e_ - zi * .02 + s_ * .013]]); f.teil('feder', blech(X(ax), .001), blech(X(ax), .001), lambda p, n: L.stoff(p, (.80, .77, .70), False), gew=f.starr('LeftHand'), dichte=.5, gruppe='waffe')
 def koecher(f, ort='ruecken', farbe=(.30, .18, .10), pfeil=(.75, .72, .66)):
     if ort == 'ruecken': a, b, kn = np.array([.10, .155, 1.17]), np.array([-.13, .165, 1.56]), 'Spine1'
     else: a, b, kn = np.array([-.235, .10, .62]), np.array([-.185, .02, 1.05]), 'Hips'

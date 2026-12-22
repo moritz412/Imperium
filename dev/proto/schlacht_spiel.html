@@ -1684,7 +1684,7 @@ float art=korn>.4?(r1<.75?8.0:7.0):r1<${BLUMEN.toFixed(3)}*smoothstep(.45,.65,ho
 if(art==8.0)sc*=1.12;
 float cs=cos(aSeed.z*6.2832);float sn=sin(aSeed.z*6.2832);
 vec3 p=position;float tip=position.y;
-p.xz=vec2(p.x*cs-p.z*sn,p.x*sn+p.z*cs)*uBW*(.75+aSeed.w*.5)*(keep>0.0?1.0:0.0)*(art==8.0?.75:1.0);
+p.xz=vec2(p.x*cs-p.z*sn,p.x*sn+p.z*cs)*uBW*(.75+aSeed.w*.5)*clamp(keep*3.0-.05,0.0,1.0)*(art==8.0?.75:1.0);
 p.y*=sc;
 float vh=position.y*(1.0-steil);
 float ph=wp.x*.35+wp.y*.27;
@@ -2032,7 +2032,7 @@ const TON_ANTEIL={tod:.25,treffer:.3,wiehern:.6,pferd_tod:.35};   // 30.10. Mori
 function ereignis(typ,x,z){evZ[typ]=(evZ[typ]||0)+1;if(tonAn&&!(TON_ANTEIL[typ]&&Math.random()>TON_ANTEIL[typ]))TON.ereignis(typ,x,z);}
 
 function einheitenAnlegen(){
-  verstLetzt[0]=verstLetzt[1]=-99;U.length=0;cHead.fill(-1);sCell.fill(-1);sSt.fill(S_WEG);sGen.fill(0);genTonSetzen();FK[0].s=FK[0].a=FK[1].s=FK[1].a=0;
+  verstLetzt[0]=verstLetzt[1]=-99;HALT[0]=HALT[1]=false;U.length=0;cHead.fill(-1);sCell.fill(-1);sSt.fill(S_WEG);sGen.fill(0);genTonSetzen();FK[0].s=FK[0].a=FK[1].s=FK[1].a=0;
   for(const k in zaehler)zaehler[k]=0;for(const k in G)G[k]=0;for(const k in evZ)evZ[k]=0;gA.fill(0);sAmmo.fill(0);
   NU=ROSTER.length;NA=NU*PRO;
   ROSTER.forEach((r,i)=>{
@@ -2044,7 +2044,7 @@ function einheitenAnlegen(){
       occ:new Int16Array(PRO).fill(-1),charge:0,runT:0,engaged:false,kT:0,sperre:0,kontakt:false,nahF:false,foeU:-1,curSpeed:0,aiT:Math.random()*.5,
       wpK:-1,wpS:0,stX:0,stZ:0,feindD:999,sarT:0,fx:0,fz:(side===0?-1:1),fAng:0,fled:0,flank:1,pr:0,loose:0,startX:r.x,startZ:r.z,
       mx:r.x,mz:r.z,sn:np,ax:0,az:0,an:0,nF:0,fatS:0,nL:np,cnt:new Int16Array(NU),
-      lebend:np,kaempfend:0,muede:0,hoehe:0,dAcc:0,
+      lebend:np,kaempfend:0,muede:0,hoehe:0,dAcc:0,linie:!K.reit&&!K.ele&&!K.art,lnN:0,nahE:-1,lueck:2,ringT:0,ringZ:16+Math.random()*10,pauseT:0,stoss:false,wendT:0,
       gen:r.tag==='gen',gname:r.fname||'Feldherr',auraW:Math.max(1,Math.min(1.6,r.aura||1)),genId:-1,genAlive:false,genHP0:1,genWund:false,aura:0,m0:K.mor,anfT:0,festT:0,druck:0,kiW:0,reserve:false,fern:K.fern||null,fBef:-1,fZ:-1,plaenk:true,rueck:false,zurueck:false,beschuss:0,schiessT:0,mun:K.fern?K.fern.vorrat*np:0,munS:0,eng:true,fk:1,gef:0,weichT:0,fa:null,faV:1,faNoRun:false,salveT:0,salveVerbr:false,vers:false,aufT:0};
     if(r.verst){u.state='wartet';u.ank={t:Math.max(0,+r.verst.t||60),rand:r.verst.rand==='links'||r.verst.rand==='rechts'?r.verst.rand:'hinten'};}
     U.push(u);
@@ -2052,7 +2052,7 @@ function einheitenAnlegen(){
       const id=i*PRO+s;
       sKit[id]=KITIX[r.paket];sUnit[id]=i;sTon.fill(-1,id*4,id*4+4);if(!K.ele)tonSetzen(id,u);sSide[id]=side;sSt[id]=r.verst?S_WEG:S_FORM;sAct[id]=0;sSlot[id]=s;u.occ[s]=id;sMov[id]=0;sFoe[id]=-1;sAtt[id]=-1;sTgt[id]=-1;sFace[id]=-1;
       sJit[id]=.88+Math.random()*.24;sJX[id]=(Math.random()-.5)*.5;sJZ[id]=(Math.random()-.5)*.5;sJR[id]=(Math.random()-.5)*.14;
-      sHP[id]=K.hp;sFat[id]=0;sDelay[id]=0;sCool[id]=K.fern?Math.random()*K.fern.nachl[1]:Math.random()*.8;sAmmo[id]=K.fern?K.fern.vorrat:0;sVar[id]=Math.random()<.5?1:0;sRet[id]=Math.random()*.2;sBackT[id]=Math.random()*2;
+      sHP[id]=K.hp;sFat[id]=0;sFrei[id]=0;sDelay[id]=0;sCool[id]=K.fern?Math.random()*K.fern.nachl[1]:Math.random()*.8;sAmmo[id]=K.fern?K.fern.vorrat:0;sVar[id]=Math.random()<.5?1:0;sRet[id]=Math.random()*.2;sBackT[id]=Math.random()*2;
       sPX[id]=NOGOAL;sPZ[id]=0;sVX[id]=sVZ[id]=0;sKX[id]=sKZ[id]=0;sJub[id]=0;sNAtt[id]=0;sFOff[id]=0;sFA[id]=0;sFSp[id]=1;
       sRt[id]=K.reit?1:0;sRad[id]=K.ele?1.6:K.reit?.75:.375;sCh[id]=0;sRush[id]=0;sImp[id]=0;pT[id]=0;sSd[id]=K.ele?-1:Math.random()<.5?1:-1;pCur[id]=-1;
       sMk[id]=K.reit?(K.ele?EFK:PFK):255;sPanK[id]=0;sPan[id]=0;sTr[id]=0;sTw[id]=0;sTT[id]=0;sHurt[id]=0;
@@ -2189,8 +2189,58 @@ function slotFrei(u,id){   // Hintermann der Spalte rückt nach
   const br=u.br,c=slot%br;
   for(let r=(slot/br)|0;r<u.tief-1;r++){const s1=r*br+c,s2=(r+1)*br+c;u.occ[s1]=u.occ[s2];if(u.occ[s1]>=0)sSlot[u.occ[s1]]=s1;u.occ[s2]=-1;}
   u.occ[(u.tief-1)*br+c]=-1;
+  if(u.linie&&u.occ[c]<0){   // Spalte leer: letzter Mann der vollsten Spalte schließt die Lücke
+    let bc=-1,bn=1;for(let q=0;q<br;q++){let n=0;while(n<u.tief&&u.occ[n*br+q]>=0)n++;if(n>bn||(n===bn&&bc>=0&&Math.abs(q-c)<Math.abs(bc-c))){bn=n;bc=q;}}
+    if(bc>=0&&bn>1){const s2=(bn-1)*br+bc,m=u.occ[s2];u.occ[s2]=-1;u.occ[c]=m;sSlot[m]=c;}
+  }
 }
 
+/* ---- Linienkampf (22.12.): Fußtruppen fechten in Reihe und Glied statt im Knäuel.
+   Quellen für das Modell: Sabin, The Face of Roman Battle (Schübe mit Atempausen, Sieger meist um 5 % Verluste); Krentz, Casualties in Hoplite Battles (Verlierer grob das Dreifache, das meiste auf der Flucht).
+   - Jeder Mann bleibt an seinem Platz angeleint (LEINE je Glied); nur vorn wird gefochten, hinten nachgerückt (slotFrei).
+   - Der Anker der Einheit hält die Fühlung: rückt nach, weicht unter Druck, langsamer bergauf.
+   - Ringen 16-26 s, dann Atempause 5-7 s: beide Linien lösen sich auf etwa 3 m, müde Männer vorn werden abgelöst.
+   - Wer an den Enden keinen Gegner hat, schwenkt nach einigen Sekunden ein (Umfassung). ---- */
+const LSCHILD=.84,LTAKT=1.85,LEINE=[1.7,1.15,.6,.45],sFrei=new Float32Array(60*64);
+function gliedVon(i){const u=U[sUnit[i]];return(sSlot[i]/u.br)|0;}
+function abloesen(u){   // Atempause: müde Männer des ersten Glieds tauschen mit dem Hintermann
+  for(let c=0;c<u.br;c++){const a=u.occ[c],b=u.occ[u.br+c];if(a<0||b<0||sFat[a]<sFat[b]+.04||a===u.genId||b===u.genId)continue;u.occ[c]=b;u.occ[u.br+c]=a;sSlot[b]=c;sSlot[a]=u.br+c;sFoe[a]=sFoe[b]=-1;}
+}
+function linienTick(u,dt){   // je Kampfschritt: Fühlung, Ringen und Atempause
+  let n=0,g=0;const K=u.def;
+  for(let c=0;c<u.br;c++){const i=u.occ[c];if(i<0||sSt[i]!==S_KAMPF)continue;const f=sFoe[i];
+    if(f>=0&&sSt[f]<=S_KAMPF){const dx=sX[f]-sX[i],dz=sZ[f]-sZ[i];if(dx*Math.sin(u.f)+dz*Math.cos(u.f)>0){n++;g+=Math.sqrt(dx*dx+dz*dz)-K.reach-(K.sar?.5:0);}}}
+  if(u.foeU>=0&&!gone(U[u.foeU]))u.nahE=u.foeU;else{const e=naechster(u,true);u.nahE=e&&Math.hypot(e.mx-u.mx,e.mz-u.mz)<30?e.i:-1;}   // Fühlung fehlt: auf den nächsten zu
+  u.lnN=n;u.lueck=n?g/n:2;
+  if(n>=2&&u.lueck<.7)u.stoss=false;
+  const F=u.nahE>=0?U[u.nahE]:null;
+  if(u.pauseT>0){u.pauseT-=dt;if(!F||!F.linie||F.pauseT<=0||u.flank>1)u.pauseT=0;if(u.pauseT<=0){u.ringT=0;}return;}
+  if(n>=2)u.ringT+=dt;
+  if(F&&F.linie&&F.nahE===u.i&&u.ringT>u.ringZ&&F.ringT>8&&u.flank<=1&&F.flank<=1&&F.pauseT<=0&&F.state!=='flieht'&&!(u.fa==='schildwall'&&F.fa==='schildwall')){
+    u.pauseT=F.pauseT=5+Math.random()*2;u.ringZ=16+Math.random()*10;F.ringZ=16+Math.random()*10;abloesen(u);abloesen(F);zaehler.pausen=(zaehler.pausen||0)+1;}
+}
+function linienAnker(u,dt){   // Anker im Nahkampf (ersetzt das Nachziehen auf den Schwerpunkt)
+  const F=u.nahE>=0?U[u.nahE]:null;let v=0;
+  if(F&&F.sn>0){
+    const dx=F.mx-u.cx,dz=F.mz-u.cz,h=Math.atan2(dx,dz),df=wrap(h-u.f),ad=Math.abs(df);
+    if(ad<1.1||u.lnN===0)u.wendT+=dt;else u.wendT=0;
+    if(ad<1.1)u.f+=Math.max(-.35*dt,Math.min(.35*dt,df));else if(u.wendT>1.5&&u.lnN===0)u.f+=Math.max(-.8*dt,Math.min(.8*dt,df));   // vorn frei: Front zum Gegner drehen
+    if(F.state==='flieht')v=u.stance==='halten'&&u.side===0?0:2.2;   // Verfolgung, außer der Spieler lässt halten
+    else if(u.pauseT>0){const D=(F.cx-u.cx)*Math.sin(u.f)+(F.cz-u.cz)*Math.cos(u.f),so=(u.tief-1)/2*u.abz+(F.tief-1)/2*F.abz+3.4;v=D<so?-.75:0;}
+    else{
+      const halten=u.stance==='halten'&&u.atkT<0&&!u.hasDest;
+      v=u.stoss&&u.charge>0?Math.min(u.def.run*.85,u.lueck*2+.6):Math.max(-.35,Math.min(halten?.45:1.1,(u.lueck-.15)*1.1));
+      if(ad<1.1&&F.linie&&Math.abs(wrap(F.f-u.f))>2){   // Front gegen Front: Abstand der ersten Glieder regeln, Blöcke schieben sich nicht ineinander
+        const D=(F.cx-u.cx)*Math.sin(u.f)+(F.cz-u.cz)*Math.cos(u.f),so=(u.tief-1)/2*u.abz*u.fk+(F.tief-1)/2*F.abz*F.fk+Math.max(u.def.reach,F.def.reach)+.25+(u.def.sar||F.def.sar?.5:0);u.lueckF=D-so;
+        v=u.stoss&&u.charge>0&&u.lueckF>.3?Math.min(u.def.run*.85,u.lueckF*1.5+.3):Math.max(-1.6,Math.min(halten?.45:1.1,u.lueckF*(u.lueckF<0?1.6:.8)));if(u.lueckF<.4)u.stoss=false;
+      }
+      if(ad>1.1)v*=.2;
+      if(u.pr>.1)v-=.75*u.pr;   // unterlegene Linie wird zurückgedrückt, die andere rückt über die Lücke nach
+    }
+  }
+  if(v){const sx=Math.sin(u.f),sz=Math.cos(u.f);grad(u.cx,u.cz);const st=(_gx*sx+_gz*sz)*(v>0?1:-1);v*=st>0?Math.max(.45,1-st*2.2):1;u.cx+=sx*v*dt;u.cz+=sz*v*dt;}
+  if(u.sn>0){const ex=u.mx-u.cx,ez=u.mz-u.cz,l=Math.hypot(ex,ez);if(l>3.5){const k=Math.min(1,dt*.8)*(l-3.5)/l;u.cx+=ex*k;u.cz+=ez*k;}}
+}
 /* ====================================================================================================
    4  KAMPFREGELN  (feste Schritte 20 Hz; Verluste nur aus Zweikämpfen)
    ==================================================================================================== */
@@ -2217,7 +2267,7 @@ function floh(u){
     sSt[id]=S_FLIEH;sFoe[id]=-1;sAct[id]=0;sKX[id]=sKZ[id]=0;sDelay[id]=Math.random()*.7;
     sFOff[id]=(Math.random()-.5)*.87;sFSp[id]=.9+Math.random()*.25;sFA[id]=u.fAng+sFOff[id];zaehler.fliehende++;}
   // Nachbarflucht nur, wenn die Nachbareinheit selbst schon Verluste hat oder bedrängt ist
-  for(const v of U)if(v.side===u.side&&v!==u&&!gone(v)&&v.state!=='flieht'&&(v.strength<v.np||v.engaged)&&Math.hypot(v.cx-u.cx,v.cz-u.cz)<70)v.morale-=4;
+  for(const v of U)if(v.side===u.side&&v!==u&&!gone(v)&&v.state!=='flieht'&&(v.strength<v.np||v.engaged)&&Math.hypot(v.cx-u.cx,v.cz-u.cz)<60)v.morale-=v.linie?7:4;
   if(sel===u.i)uiAuswahl();
 }
 function soldatWeg(i){   // Flüchtling verlässt das Feld
@@ -2228,6 +2278,7 @@ function beginEngage(u){
   let foe=null,bd=1e9;
   for(const v of U){if(v.side===u.side||gone(v))continue;const d=Math.hypot(v.mx-u.mx,v.mz-u.mz);if(d<bd){bd=d;foe=v;}}
   if(u.runT>0&&foe){ereignis('kriegsgeschrei',u.mx,u.mz);u.charge=u.reit?1.5:2;if(!u.reit)foe.morale-=3+(u.def.ans>1.6?4:0);if(u.ele){foe.morale-=7;zaehler.furcht++;}}   // Ansturm (Reiterei: Wirkung erst beim Aufprall, aufprall())
+  u.stoss=u.runT>0;u.nahE=foe?foe.i:-1;u.ringT=0;u.pauseT=0;u.wendT=0;
   let arm=0;
   for(let s=0;s<PRO;s++){const id=u.occ[s];if(id<0||sSt[id]!==S_FORM)continue;
     sSt[id]=S_KAMPF;sDelay[id]=Math.random()*.3;sRet[id]=Math.random()*.2;sPX[id]=NOGOAL;
@@ -2242,14 +2293,17 @@ function endEngage(u){
 function suche(i){   // Gegner für Soldat i; setzt sFoe oder das Drängel-Ziel sPX/sPZ
   const side=sSide[i],cx=((sX[i]-GX0)/ZELLE)|0,cz=((sZ[i]-GZ0)/ZELLE)|0;
   let best=-1,bs=1e12,near=-1,nd=1e12;
+  const uL=U[sUnit[i]],ln=uL.linie,gl=ln?Math.min(3,(sSlot[i]/uL.br)|0):0;let R2=1e12;
+  if(ln){let R=[3.6,2.9,2.3,2.1][gl];if(uL.def.sar)R+=1.3;if(uL.stoss)R+=1.6;if(sFrei[i]>3&&gl<2)R=6.5;const F=uL.foeU>=0?U[uL.foeU]:null;if(F&&F.state==='flieht'&&uL.lnN<2)R=7;R2=R*R;}
   const a=sAtt[i];   // bevorzugt der, der mich angreift -> echte Paare
-  if(a>=0&&sSt[a]===S_KAMPF&&sFoe[a]===i&&sNAtt[a]<(sRad[a]>1?6:MAXANG)){const dx=sX[a]-sX[i],dz=sZ[a]-sZ[i];if(dx*dx+dz*dz<64)best=a;}
+  if(a>=0&&sSt[a]===S_KAMPF&&sFoe[a]===i&&sNAtt[a]<(sRad[a]>1?6:MAXANG)){const dx=sX[a]-sX[i],dz=sZ[a]-sZ[i];if(dx*dx+dz*dz<(R2<64?R2:64))best=a;}
   for(let pass=0;pass<2&&best<0;pass++){
+    if(ln&&pass&&R2<40)break;
     const R=pass?SUCH2:SUCH1,g0=Math.max(0,cx-R),g1=Math.min(GW-1,cx+R),h0=Math.max(0,cz-R),h1=Math.min(GH-1,cz+R);
     for(let gz=h0;gz<=h1;gz++)for(let gx=g0;gx<=g1;gx++){
       for(let j=cHead[gz*GW+gx];j>=0;j=sNext[j]){
         if(sSide[j]===side||sSt[j]>S_FLIEH)continue;
-        const dx=sX[j]-sX[i],dz=sZ[j]-sZ[i],d2=dx*dx+dz*dz;
+        const dx=sX[j]-sX[i],dz=sZ[j]-sZ[i],d2=dx*dx+dz*dz;if(d2>R2)continue;
         if(d2<nd){nd=d2;near=j;}
         if(sNAtt[j]>=(sRad[j]>1?6:MAXANG))continue;
         const sc=d2+sNAtt[j]*6+(sSt[j]===S_FLIEH?40:0);
@@ -2258,7 +2312,7 @@ function suche(i){   // Gegner für Soldat i; setzt sFoe oder das Drängel-Ziel 
     }
   }
   if(best>=0){sFoe[i]=best;sNAtt[best]++;sAtt[best]=i;sPX[i]=NOGOAL;return;}
-  sFoe[i]=-1;
+  sFoe[i]=-1;if(ln){sPX[i]=NOGOAL;return;}
   if(near>=0){sPX[i]=sX[near];sPZ[i]=sZ[near];}
   else{const e=naechster(U[sUnit[i]],false)||naechster(U[sUnit[i]],true);if(e){sPX[i]=e.mx;sPZ[i]=e.mz;}else sPX[i]=NOGOAL;}
 }
@@ -2270,7 +2324,7 @@ function startSwing(i,f){
   else if(r<.35){ci=Math.random()<.4?C.schlag_a_b:C.schlag_a;dm=1;}else if(r<.6){ci=Math.random()<.4?C.schlag_b_b:C.schlag_b;dm=1.5;}else if(r<.85){ci=C.schlag_c;dm=1.1;}else{ci=C.schild_stoss;dm=.5;}
   const dur=setClip(i,ci,sJit[i]*(1-.15*sFat[i]),true);
   sAct[i]=A_SCHLAG;sAT[i]=0;sDur[i]=dur;sHitT[i]=dur*.5;sReaT[i]=Math.max(0,dur*.5-.15);sPh[i]=0;sDmg[i]=dm;sTgt[i]=f;sOut[i]=0;
-  sPer[i]=(1.1+Math.random()*.7)*(1+.4*sFat[i]);
+  sPer[i]=(1.1+Math.random()*.7)*(1+.4*sFat[i])*(U[sUnit[i]].linie?LTAKT:1);
   sFat[i]=Math.min(1,sFat[i]+.02*WFATK);zaehler.schlaege++;
 }
 /* Ergebnis des Schlags festlegen (kurz vor dem Treffer) und Verteidiger reagieren lassen */
@@ -2280,8 +2334,8 @@ function reaktion(i){
   const UA=U[sUnit[i]],A=UA.def,D=U[sUnit[j]].def;
   if(sRt[j]&&(sCh[j]===1||sRush[j]>0)){sOut[i]=Math.random()<.5?0:3;return;}   // anstürmender Reiter: keine Abwehrbewegung, wird nicht aufgehalten (Treffer wirken weiter)
   const dh=H(sX[i],sZ[i])-H(sX[j],sZ[j]);                       // Höhenunterschied Angreifer − Verteidiger
-  const hang=Math.max(-.12,Math.min(.15,dh*.03));                // bergab +, bergauf −  (höchstens +15 % / −12 %)
-  const ansF=UA.charge>0?1+(A.ans-1)*.7*(1+(dh>0?Math.min(.35,dh*.06):0)):1;   // Ansturm bergab wuchtiger
+  const nei=dh/Math.max(.8,Math.hypot(sX[i]-sX[j],sZ[i]-sZ[j])),hang=Math.max(-.18,Math.min(.22,nei*.75));   // Neigung zählt (22.12.): bergab bis +22 %, bergauf bis −18 %
+  const ansF=UA.charge>0?1+(A.ans-1)*.7*(1+(nei>0?Math.min(.35,nei*1.2):0)):1;   // Ansturm bergab wuchtiger
   const ang=Math.abs(wrap(Math.atan2(sX[i]-sX[j],sZ[i]-sZ[j])-sR[j]));
   const pikeF=(D.pike&&UA.charge>0&&ang<1.15)?1.5:1;      // Pike: Abwehr gegen Ansturm von vorn ×1,5
   const reitM=(A.reit&&!(UA.charge>0))?.8:1;   // Reiter im Nahkampf ohne Schwung: schwächer
@@ -2291,7 +2345,9 @@ function reaktion(i){
   const pP=(ang<1.15&&!fliehend&&!steif)?Math.max(.08,Math.min(.65,.42/ratio))*(busy?.5:1):0;     // Parade nur von vorn
   const pD=(ang<2.4&&!fliehend&&!steif)?Math.max(.02,Math.min(.3,.16/ratio*(1-sFat[j])))*(busy?.6:1):0;   // Ausweichen nicht von hinten
   const r=Math.random();
-  const out=r<pP?1:r<pP+pD?2:3;sOut[i]=out;
+  let out=r<pP?1:r<pP+pD?2:3;
+  if(out===3&&UD.linie&&ang<1.15&&!fliehend&&!steif&&UD.pauseT<=0&&Math.random()<LSCHILD*(D.schild>0?1:.8)*(1-.35*sFat[j])/(UA.charge>0?Math.max(1,A.ans*.8):1))out=1;   // geschlossene Reihe: von vorn trifft fast alles nur Schild und Deckung (22.12.)
+  sOut[i]=out;
   if(out===3)return;
   if(busy)sCool[j]=.3;
   let ci;
@@ -2302,7 +2358,7 @@ function reaktion(i){
 }
 function wirkung(i){
   const j=sTgt[i];if(j<0||sSt[j]>S_FLIEH)return;
-  const dx=sX[j]-sX[i],dz=sZ[j]-sZ[i],r=U[sUnit[i]].def.rg+.8+(sRad[j]>1?1.3:0);
+  const dx=sX[j]-sX[i],dz=sZ[j]-sZ[i],r=U[sUnit[i]].def.rg+.8+(sRad[j]>1?1.3:0)+(U[sUnit[i]].linie&&U[sUnit[i]].def.speer?Math.min(3,gliedVon(i))*(U[sUnit[i]].def.sar?1.15:.55)+(U[sUnit[i]].def.sar?.5:0):0);
   if(dx*dx+dz*dz>r*r)return;   // Ziel weggetreten: Fehlschlag
   let out=sOut[i];
   if(out!==3&&sAct[j]===A_TREFFER)out=3;   // inzwischen von anderem getroffen: keine Abwehr mehr
@@ -2348,7 +2404,7 @@ function sterbeDir(j,dx,dz,ua,fm){   // (dx,dz) zeigt vom Gefallenen zum Angreif
   slotFrei(u,j);u.strength--;u.gef++;gefallen[u.side]++;zaehler.kills++;if(ua&&ua!==u)ua.kills=(ua.kills||0)+1;   // Abschüsse je Einheit (31.10., R7: Erfahrung in der Kampagne)
   staub(sX[j],sZ[j],2,1.3,.4);
   {const ex=-dx,ez=-dz,el=Math.hypot(ex,ez)+1e-6,f=von_vorn?1:-1;blutFleck(sX[j]+ex/el*.7*f,sZ[j]+ez/el*.7*f,1.4);}   // Lache unter dem Körper (fällt vom Schlag weg)
-  u.morale-=0.6*fm;                       // je Gefallenem (30.10.: 1,2 brach zu schnell)
+  u.morale-=(u.linie?2.1*40/Math.max(20,u.np):.6)*fm;   // je Gefallenem; Linienkampf (22.12.): weniger, aber schwerer wiegende Verluste
   ua.morale=Math.min(ua.def.mor,ua.morale+.25);
   if(u.strength<=0){u.strength=0;u.state=u.fled>0?'geflohen':'aufgerieben';}
   if(j===u.genId&&u.genAlive)genFaellt(u,ua);
@@ -2421,7 +2477,7 @@ function fernZiel(u){   // Ziel-Einheit u.fZ : befohlene, sonst nächste in Reic
   const R=Math.min(F.reich+3,WSICHT);
   if(u.fBef>=0){const T=U[u.fBef];if(T.side!==u.side&&!gone(T)&&T.sn>0&&!T.vers){if(Math.hypot(T.mx-u.mx,T.mz-u.mz)<=R){u.fZ=u.fBef;return;}}else u.fBef=-1;}
   let bd=R;
-  for(const v of U){if(v.side===u.side||gone(v)||v.sn<=0||v.vers)continue;const d=Math.hypot(v.mx-u.mx,v.mz-u.mz);if(d<bd){bd=d;u.fZ=v.i;}}
+  for(const v of U){if(v.side===u.side||gone(v)||v.sn<=0||v.vers)continue;const d=Math.hypot(v.mx-u.mx,v.mz-u.mz)/(1+Math.max(-.12,Math.min(.25,(u.hoehe-v.hoehe)*.02)));if(d<bd){bd=d;u.fZ=v.i;}}   // von oben weiter (22.12.)
 }
 function artSchuetze(u,i){   // Geschütz: nur der erste lebende, nicht fliehende Mann der Bedienung schießt
   const c=u.art.crew,b=((sSlot[i]/c)|0)*c;
@@ -2600,17 +2656,21 @@ function kampfTick(dt){
       continue;
     }
     let f=sFoe[i];
+    if(u.linie){if(f>=0)sFrei[i]=0;else if(u.lnN>1&&u.pauseT<=0)sFrei[i]+=dt;}
     if(f>=0){u.nF++;const dx=sX[f]-sX[i],dz=sZ[f]-sZ[i];if(dx*dx+dz*dz<4.5)u.kaempfend++;}
     if(sAct[i]!==A_NIX||sDelay[i]>0||sCh[i]===1||sPanK[i]||sTr[i]>0)continue;
     if(f>=0&&sRet[i]<=0){const dx=sX[f]-sX[i],dz=sZ[f]-sZ[i];if(dx*dx+dz*dz>12.25){sNAtt[f]--;sFoe[i]=-1;f=-1;}}
     if(f<0&&sRet[i]<=0){suche(i);f=sFoe[i];sRet[i]=.2+Math.random()*.2;}
     if(f<0)continue;
     const dx=sX[f]-sX[i],dz=sZ[f]-sZ[i],d2=dx*dx+dz*dz,K=u.def,rg=K.rg+(sRad[f]>1?1.3:0);   // Elefanten sind groß: Schlagweite wächst
-    if(sCool[i]<=0&&d2<rg*rg){startSwing(i,f);continue;}
-    if(u.pr>.12&&sBackT[i]<=0&&d2<4){   // unterlegene Seite weicht Schritt für Schritt zurück
+    if(u.linie&&u.pauseT>0)continue;
+    const rgL=u.linie&&K.speer?rg+Math.min(3,(sSlot[i]/u.br)|0)*(K.sar?1.15:.55)+(K.sar?.5:0):rg;   // Speere der hinteren Glieder reichen nach vorn, Sarissen aus drei Gliedern
+    if(sCool[i]<=0&&d2<rgL*rgL){startSwing(i,f);continue;}
+    if(!u.linie&&u.pr>.12&&sBackT[i]<=0&&d2<4){   // unterlegene Seite weicht Schritt für Schritt zurück
       sBackT[i]=(1.6+Math.random()*2.4)/(.6+u.pr*1.5);rueckweichen(i,f);
     }
   }
+  for(const u of U)if(u.linie&&u.engaged&&!gone(u)&&u.state!=='flieht')linienTick(u,dt);
   // --- Einheiten: Druck, Moral
   for(const u of U){
     if(gone(u))continue;
@@ -2631,7 +2691,8 @@ function kampfTick(dt){
       const dH=u.hoehe-F.hoehe;u.pr*=dH>2?.85:dH<-2?1.12:1;   // Hügelkuppe: wer oben steht, wankt weniger (Sicht/Moral)
       if(u.pr>1)u.pr=1;
       if(u.pr>.3)u.morale-=.35*u.pr*dt;                 // Übermacht im Zweikampf
-      if(u.flank>1)u.morale-=1.5*dt;                     // Flanke / Rücken
+      if(u.flank>1)u.morale-=(u.linie?(u.flank>1.6?3.2:1.8):1.5)*dt;                     // Flanke / Rücken
+      if(u.linie&&u.lnN)u.morale-=.13*(.5+u.muede)*dt;   // Zermürbung
     }else if(!u.engaged){u.morale=Math.min(u.def.mor,u.morale+1.2*dt);}
     if(u.druck)u.morale-=u.druck*dt;   // nur für Tests: gleichmäßiger Moralverlust je Sekunde
     if(u.aura>0){const d=u.morale-u.m0;if(d<0)u.morale=u.m0+d*(1-.35*u.aura);   // Aura: Moralverlust ×0,65 (bei Stärke 1), Erholung schneller
@@ -2642,7 +2703,8 @@ function kampfTick(dt){
     if(u.morale<FLIEH_MORAL&&u.strength>0)floh(u);
   }
   // --- Fluchtrichtung weg vom nächsten Feind (je Soldat gestreut)
-  for(const u of U){if(u.state!=='flieht'||gone(u))continue;
+  for(const u of U){if(u.state!=='flieht'){u.fluT=0;continue;}if(gone(u))continue;
+    u.fluT=(u.fluT||0)+dt;if(u.fluT>70){for(let s=0;s<PRO;s++){const id=u.i*PRO+s;if(sSt[id]===S_FLIEH)soldatWeg(id);}continue;}   // versprengt: verlässt das Feld endgültig
     const e=naechster(u,true);let dx=u.fx,dz=u.fz;
     if(e){dx=u.cx-e.cx;dz=u.cz-e.cz;const l=Math.hypot(dx,dz)||1;dx/=l;dz/=l;}
     u.fx=dx;u.fz=dz;u.fAng=Math.atan2(dx,dz);}
@@ -2920,6 +2982,15 @@ function reitKI(u){
   }
   auftrag(u,best.i,true);
 }
+const HALT=[false,false];   // Höhenstellung aufgegeben, je Seite
+function hoeheHalten(u){
+  if(!LP||LFORM!=='hoehenzug'||(LP.vs<0?0:1)!==u.side||HALT[u.side]||u.ai==='sturm')return false;
+  if(schlachtZ<2)return true;
+  if(schlachtZ>300)HALT[u.side]=true;
+  else for(const w of U){if(w.side!==u.side||gone(w)||w.def.reit)continue;if(w.linie&&(w.engaged||w.strength<w.np*.85)){HALT[u.side]=true;break;}
+    for(const v of U)if(v.side!==w.side&&!gone(v)&&!v.def.reit&&!v.fern&&v.sn>0&&Math.hypot(v.cx-w.cx,v.cz-w.cz)<34){HALT[u.side]=true;break;}}
+  return!HALT[u.side];
+}
 const KIS=[false,true];   // welche Seite die Computer-Führung hat (Seite 0 = Spieler; nur Tests schalten sie, kiSeiten)
 function ki(u){
   if(u.gen&&KIS[u.side]&&u.genAlive){genFaehigKI(u);genKI(u);return;}
@@ -2934,8 +3005,22 @@ function ki(u){
     else{halt(u);return;}
   }
   if(PK&&punktKI(u))return;
-  const T=naechster(u,false)||naechster(u,true);if(!T){vorVerstecktem(u);return;}
-  const d=Math.hypot(T.cx-u.cx,T.cz-u.cz);
+  let T=naechster(u,false)||naechster(u,true);if(!T){vorVerstecktem(u);return;}
+  let d=Math.hypot(T.cx-u.cx,T.cz-u.cz);
+  if(hoeheHalten(u)){halt(u);return;}   // 22.12.: wer den Höhenzug hat, lässt den Gegner kommen
+  if(u.linie&&u.ai!=='sturm'&&T.state!=='flieht'){   // 22.12.: nicht stapeln – freien Gegner nehmen oder umfassen
+    const belegt=v=>{let n=0;for(const w of U)if(w!==u&&w.side===u.side&&w.linie&&!gone(w)&&w.state!=='flieht'&&(w.nahE===v.i&&w.engaged||w.atkT===v.i&&Math.hypot(w.cx-v.cx,w.cz-v.cz)<d-2))n++;return n;};
+    if(belegt(T)){
+      let b=null,bd=d+45;for(const v of U){if(v.side===u.side||gone(v)||v.state==='flieht'||v.vers||v===T||v.def.reit)continue;const q=Math.hypot(v.cx-u.cx,v.cz-u.cz);if(q<bd&&!belegt(v)){bd=q;b=v;}}
+      if(b){T=b;d=bd;}
+      else if((!BD||BD.flanke)&&d>14){   // alle belegt: um den Flügel in die Seite
+        const fx=Math.sin(T.f),fz=Math.cos(T.f),rx=fz,rz=-fx,sg=u.umS||(u.umS=((u.cx-T.cx)*rx+(u.cz-T.cz)*rz)>=0?1:-1),q=(u.cx-T.cx)*rx*sg+(u.cz-T.cz)*rz*sg,l=(u.cx-T.cx)*fx+(u.cz-T.cz)*fz;
+        if(q<13||l>9){const wx=T.cx+rx*sg*20+fx*Math.min(l,4),wz=T.cz+rz*sg*20+fz*Math.min(l,4);
+          u.destX=Math.max(-FELD_X+6,Math.min(FELD_X-6,wx));u.destZ=Math.max(-FELD_Z+6,Math.min(FELD_Z-6,wz));u.hasDest=true;u.atkT=-1;u.run=false;return;}
+        auftrag(u,T.i,true);return;
+      }
+    }
+  }
   if(u.ai==='sturm'){auftrag(u,T.i,true);return;}                // Kelten stürmen zuerst
   // geschlossene Linie: nicht weit vor den anderen
   let dm=1e9;for(const v of U){if(v.side!==u.side||v===u||v.ai==='sturm'||v.ai==='reit'||v.fern||gone(v)||v.state==='flieht')continue;
@@ -2985,6 +3070,8 @@ function bewegen(dt){
     if(phase==='ende'){u.curSpeed=0;continue;}
     if(u.atkT>=0){const T=U[u.atkT];
       if(gone(T)){u.atkT=-1;u.hasDest=false;}else{u.destX=T.cx;u.destZ=T.cz;u.hasDest=true;}}
+    if(u.engaged&&u.linie){linienAnker(u,dt);u.curSpeed=0;u.loose=Math.max(0,u.loose-dt*.9);u.state='kampf';
+      u.hoehe=H(u.cx,u.cz);u.cx=Math.max(-FELD_X,Math.min(FELD_X,u.cx));u.cz=Math.max(-FELD_Z,Math.min(FELD_Z,u.cz));if(HN){hindPush(u.cx,u.cz,1.5);u.cx=_hx;u.cz=_hz;}if(FLU&&flussPush(u.cx,u.cz,0))u.cz=_hz;continue;}
     if(u.engaged){   // Anker folgt den Kämpfenden
       if(u.sn>0){const k=Math.min(1,dt*1.5);u.cx+=(u.mx-u.cx)*k;u.cz+=(u.mz-u.cz)*k;}
       const F=u.foeU>=0?U[u.foeU]:null;
@@ -2993,7 +3080,7 @@ function bewegen(dt){
     }
     let moving=false;
     if(u.hasDest){
-      let dx=u.destX-u.cx,dz=u.destZ-u.cz,d=Math.hypot(dx,dz);
+      let dx=u.destX-u.cx,dz=u.destZ-u.cz,d=Math.hypot(dx,dz)||1e-3;   // nie 0: sonst NaN, wenn Einheit und Ziel aufeinanderstehen
       if(d<.6&&u.atkT<0)u.hasDest=false;
       else{
         if(FLU&&furtZiel(u.cx,u.cz,u.destX,u.destZ)){dx=_fx-u.cx;dz=_fz-u.cz;d=Math.hypot(dx,dz)||1e-3;}   // Fluss dazwischen: über die Furt
@@ -3097,6 +3184,21 @@ function figuren(dt){
       const sp=sImp[i]*.38;dvx=Math.sin(sR[i])*sp;dvz=Math.cos(sR[i])*sp;face=sR[i];hf=true;
       if(u.ele){sTT[i]-=dt;if(sTT[i]<=0){sTT[i]=.3;elefTrampel(i,3.4,1.2,.6,false);}}
     }
+    else if(st===S_KAMPF&&u.linie){   // Linienkampf: an der Leine um den eigenen Platz
+      const f=sFoe[i],gl=Math.min(3,(sSlot[i]/u.br)|0);slotPos(u,sSlot[i],i);
+      if(FLU&&furtZiel(sX[i],sZ[i],_tx,_tz)){_tx=_fx;_tz=_fz;}
+      let gx=_tx,gz=_tz;hf=true;face=u.f+sJR[i]*.6;
+      if(f>=0){
+        const dx=sX[f]-sX[i],dz=sZ[f]-sZ[i],d=Math.sqrt(dx*dx+dz*dz)+1e-6;face=Math.atan2(dx,dz);
+        if(u.pauseT<=0){
+          const re=K.reach+(sRad[f]>1?1.3:0)+(K.sar?.5+gl*1.1:K.speer?gl*.5:0);gx=sX[f]-dx/d*re;gz=sZ[f]-dz/d*re;
+          let L=LEINE[gl];if(sFrei[i]>3||(U[sUnit[f]].state==='flieht'&&u.lnN<2))L=5.5;else if(Math.abs(wrap(face-u.f))>1.2)L=Math.max(L,1.6);
+          const ex=gx-_tx,ez=gz-_tz,l=Math.hypot(ex,ez);if(l>L){gx=_tx+ex/l*L;gz=_tz+ez/l*L;}
+        }
+      }
+      if(sDelay[i]<=0){const dx=gx-sX[i],dz=gz-sZ[i],d=Math.sqrt(dx*dx+dz*dz)+1e-6;
+        if(d>.18){const ds=Math.min(((u.stoss&&u.charge>0)||d>5?K.run:K.walk*1.25)*sJit[i]*(1-.25*sFat[i]),d*2.2+.1);dvx=dx/d*ds;dvz=dz/d*ds;}}
+    }
     else if(st===S_KAMPF){
       const f=sFoe[i];
       if(sDelay[i]>0){hf=true;face=u.f;}
@@ -3168,7 +3270,7 @@ function figuren(dt){
     // Ermüdung
     let ft=sFat[i];
     if(slope>.04&&sp>.3)ft+=Math.min(.02,slope*.05)*dt*WFATK;   // Anstieg kostet Kraft
-    if(sp>2.7)ft+=.012*WFATK*dt;else if(sp>.3)ft+=.002*WFATK*dt;else if(st===S_KAMPF)ft+=.0025*WFATK*dt;else if(st===S_FORM)ft-=.012*dt;
+    if(sp>2.7)ft+=.012*WFATK*dt;else if(sp>.3)ft+=.002*WFATK*dt;else if(st===S_KAMPF)ft+=u.linie&&(u.pauseT>0||sSlot[i]>=u.br*2)?-.010*dt:.0025*WFATK*dt;else if(st===S_FORM)ft-=.012*dt;
     sFat[i]=ft<0?0:ft>1?1:ft;
     // Abstand halten (Raster-Hash, nur Nachbarzellen)
     {
@@ -3192,8 +3294,8 @@ function figuren(dt){
       if(hx>=0&&hz>=0&&hx<HIW&&hz<HIH){const L=HGR[hz*HIW+hx];
         if(L)for(let k=0;k<L.length;k+=3){const dx=sX[i]-L[k],dz=sZ[i]-L[k+1],rr=L[k+2]+sRad[i],d2=dx*dx+dz*dz;
           if(d2<rr*rr){const d=Math.sqrt(d2)||1e-3,nx=dx/d,nz=dz/d;sX[i]=L[k]+nx*rr;sZ[i]=L[k+1]+nz*rr;const vn=sVX[i]*nx+sVZ[i]*nz;if(vn<0){sVX[i]-=vn*nx;sVZ[i]-=vn*nz;
-            const f=st===S_KAMPF?sFoe[i]:-1,gx=(f>=0?sX[f]:u.stX)-sX[i],gz=(f>=0?sZ[f]:u.stZ)-sZ[i],tg=(gx*-nz+gz*nx)>=0?1:-1;   // nicht frontal drücken: seitlich am Hindernis entlanggleiten, auf der Seite des Ziels
-            sX[i]+=-nz*tg*1.8*dt;sZ[i]+=nx*tg*1.8*dt;}}}}}
+            const f=st===S_KAMPF?sFoe[i]:-1,gx=st===S_FLIEH?Math.sin(sFA[i]):(f>=0?sX[f]:u.stX)-sX[i],gz=st===S_FLIEH?Math.cos(sFA[i]):(f>=0?sZ[f]:u.stZ)-sZ[i],tg=(gx*-nz+gz*nx)>=0?1:-1;   // nicht frontal drücken: seitlich am Hindernis entlanggleiten, auf der Seite des Ziels
+            const vt=st===S_FLIEH?3.6:1.8;sX[i]+=-nz*tg*vt*dt;sZ[i]+=nx*tg*vt*dt;}}}}}
     // Fluss: Tiefwasser außerhalb der Furten ist nicht begehbar; am Ufer entlang zur nächsten Furt gleiten
     if(FLU&&flussPush(sX[i],sZ[i],0)){
       const sg=_hz>sZ[i]?1:-1;sZ[i]=_hz;if(sVZ[i]*sg<0)sVZ[i]=0;

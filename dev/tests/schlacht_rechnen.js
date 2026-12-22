@@ -16,6 +16,8 @@ const FAELLE = [
   g('flanke', [E(ROM, 0, -13, -50), E(ROM, 0, 13, -50), E(ROM, 1, -13, 50), E(ROM, 1, 13, 50), E(ROM, 0, 60, 30, { f: 1 })]),   // eine Einheit mehr, greift aus der Seite an
   g('huegel', X.flatMap(x => [E(ROM, 0, x, -50), E(ROM, 1, x, 50)]), 'gel=rough&klima=mittelmeer&form=hoehenzug&vorteil=1&saat=7&acker=0&wald=0'),   // Seite 1 hält den Rücken
   g('reiter_ruecken', [E(ROM, 0, -13, -50), E(ROM, 0, 13, -50), E(EQ, 0, 70, 60), E(ROM, 1, -13, 50), E(ROM, 1, 13, 50)]),
+  g('ueberzahl_ki', [-26, 0, 26, 52].map(x => E(ROM, 0, x, -50)).concat([-13, 13].map(x => E(TRI, 1, x, 50)))),   // vier gegen zwei: umfasst die KI?
+  g('huegel_ki', X.flatMap(x => [E(ROM, 0, x, -50), E(ROM, 1, x, 50)]), 'gel=rough&klima=mittelmeer&form=hoehenzug&vorteil=1&saat=7&acker=0&wald=0'),   // beide KI, Seite 1 soll oben warten
   { id: 'karthago' }, { id: 'kreuzzug' },
 ].filter(f => !NUR || NUR.includes(f.id));
 (async () => {
