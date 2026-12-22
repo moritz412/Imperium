@@ -2406,7 +2406,7 @@ function gefechtAufloesen(g){   // Beschreibungen -> Einheiten mit Echtzeitwerte
     if(d.mult)multAnwenden(r,d.mult);
     if(d.name)r.name=d.name;
     if(d.minFig)r.figuren=Math.min(60,Math.max(d.minFig,r.figuren));
-    r.verst=d.verst||null;r.kultur=d.kultur;r.tag=d.tag;r.mil=!!d.mil;r.fname=d.feldherr||null;r.aura=d.aura||1;   // tag 'gen': Leibwache mit Feldherr (feldherr = Name, aura = Stärke ab 1)
+    r.verst=d.verst||null;r.volk=d.volk;r.kultur=d.kultur;r.tag=d.tag;r.mil=!!d.mil;r.fname=d.feldherr||null;r.aura=d.aura||1;   // tag 'gen': Leibwache mit Feldherr (feldherr = Name, aura = Stärke ab 1)
     r.werte.bild=r.bild;r.s=d.s;r.x=d.x;r.z=d.z;R.push(r);const k=d.s+r.name;anz[k]=(anz[k]||0)+1;}
   const ZIF=['','I','II','III','IV','V','VI'];
   for(const r of R){const k=r.s+r.name;zaehl[k]=(zaehl[k]||0)+1;r.anzeige=anz[k]>1?r.name+' '+ZIF[zaehl[k]]:r.name;}
@@ -3875,7 +3875,6 @@ const sTon=new Float32Array(N*4).fill(-1);   // je Soldat: Palettenindex Kleidun
 /* Farben je Kultur (31.10., F2): Stoffe nach dem, was die Völker färben konnten (ungefärbte Wolle/Leinen, Krapp-Rot, Waid-Blau, Ocker,
    Purpur bei Karthago). Mehrfach genannte Farben kommen häufiger vor. bunt: Schild je Soldat (Stammeskrieger), sonst je Einheit. */
 const KFARB={
-  napoleon_:{s:[[44,54,104]],h:[[44,54,104]]},
   latein:{s:[[150,42,32],[150,42,32],[188,174,148],[132,36,28]],h:[[146,36,28],[118,30,24]]},
   griechisch:{s:[[200,190,165],[200,190,165],[160,48,36],[66,74,112]],h:[[168,42,32],[200,190,162],[52,62,104],[150,112,52]]},
   punisch:{s:[[206,196,172],[206,196,172],[112,42,84]],h:[[202,192,164],[140,42,36]]},
@@ -3890,12 +3889,19 @@ const KFARB={
 for(const k in KFARB){const F=KFARB[k];for(const t of['s','h'])F[t+'i']=F[t].map(c=>{UPAL.value.push(new THREE.Vector3(...c.map(v=>Math.pow(v/255,2.2))));return UPAL.value.length-1;});}   // Palette (linear) für den Figuren-Shader
 const FELL0=UPAL.value.length,FELLE=[[126,74,42],[126,74,42],[96,54,32],[150,92,52],[62,44,34],[176,166,150],[112,66,40],[44,36,32]];   // Pferde: Braune, Füchse, Rappen, Schimmel
 for(const c of FELLE)UPAL.value.push(new THREE.Vector3(...c.map(v=>Math.pow(v/255,2.2))));
+/* Uniformen je Reich ab der Frühen Neuzeit (22.12.), nach den gebräuchlichen Rockfarben; Ersatz: Farbton der Kultur. Gleiche Farbe auf beiden Seiten: der Gegner trägt seine zweite */
+const UNIFORM={frankreich_nz:[[38,52,104],[176,168,148]],frankreich:[[38,52,104],[176,168,148]],england:[[146,34,30],[52,66,108]],grossbritannien:[[146,34,30],[40,62,50]],habsburg:[[204,197,178],[112,82,52]],oesterreich:[[204,197,178],[112,82,52]],brandenburg:[[36,44,74],[96,96,100]],preussen:[[30,38,64],[96,96,100]],
+  moskau_gf:[[48,76,54],[150,44,34]],russland:[[42,68,48],[206,198,178]],schweden:[[46,76,122],[206,176,70]],daenemark:[[140,34,32],[40,54,78]],niederlande:[[44,62,98],[196,112,48]],spanien:[[194,186,162],[60,72,110]],kastilien:[[150,116,52],[120,40,34]],portugal:[[46,62,92],[104,74,46]],
+  polen:[[128,38,48],[44,58,98]],osmanen:[[134,40,34],[40,94,72]],neapel:[[206,198,178],[58,86,132]],venedig:[[132,40,36],[204,197,178]],sachsen:[[190,184,166],[62,92,66]],usa:[[42,54,88],[120,96,66]]};
+for(const k in UNIFORM)UNIFORM[k]=UNIFORM[k].map(c=>{UPAL.value.push(new THREE.Vector3(...c.map(v=>Math.pow(v/255,2.2))));return{i:UPAL.value.length-1,c};});
+function uniformVon(u){const L=UNIFORM[u.ein&&u.ein.volk];if(!L||u.ein.epoche<3||!/^N\d/.test(u.ein.paket||''))return null;if(u.side===0)return L[0];
+  const g=ROSTER.find(r=>r.s===0&&UNIFORM[r.volk]),a=g&&UNIFORM[g.volk][0];return a&&Math.hypot(a.c[0]-L[0].c[0],a.c[1]-L[0].c[1],a.c[2]-L[0].c[2])<52?L[1]:L[0];}
 KFARB.nordisch=KFARB.slawisch=KFARB.germanisch;KFARB.britisch=KFARB.thrakisch=KFARB.keltisch;   // verwandte Kulturen (Frühmittelalter)
 const tonWahl=(L,h)=>L[Math.floor(h*L.length)%L.length],tonHell=a=>Math.pow(.9+.2*a,2.2);
 function tonSetzen(id,u){
   const F=KFARB[u.ein&&u.ein.kultur];if(!F)return;
   const h1=u.ein.epoche>=3?.01:hash2(id,17),h2=hash2(id,29),hu=hash2(u.i,31),hs=hash2(u.i,43);
-  const o=id*4;sTon[o]=tonWahl(F.si,h1);sTon[o+1]=tonWahl(F.hi,F.bunt?h2:hu);sTon[o+2]=tonHell(h2);sTon[o+3]=tonHell(F.bunt?h1:hs);
+  const uf=uniformVon(u),o=id*4;sTon[o]=uf?uf.i:tonWahl(F.si,h1);sTon[o+1]=tonWahl(F.hi,F.bunt?h2:hu);sTon[o+2]=tonHell(h2);sTon[o+3]=tonHell(F.bunt?h1:hs);
 }
 const AURA_R=40,SAMMEL_R=60,ANF_R=60,SAMMEL_CD=45,ANF_CD=60,ANF_DAUER=20,GEN_HP=3,GEN_SCHOCK=18;   // Meter · Sekunden · Lebensfaktor · Moralschock bei Tod der eigenen Seite
 const FK=[{s:0,a:0},{s:0,a:0}];   // Abklingzeit-Ende (schlachtZ) je Seite: Sammeln, Anfeuern
@@ -13985,6 +13991,7 @@ const RUL_TRAITS={
 // v255 (22.12.): Diplomatie als Audienz – Herrscher mit Bild und Antwort, Beziehung mit den stärksten Gründen, Kräftevergleich, Angebote nach Aussicht geordnet; Regeln unverändert (openDiplomacy rechnet, audienz ordnet).
 // v256 (22.12.): Forschung beginnt mit der Entscheidung (mögliche Techniken als Bildkarten), Weg zur nächsten Epoche schmal; Waren als Regal, drei klare Aussagen statt Ringe, Horten im Warenblatt.
 // v257 (22.12.): Echtzeitschlacht in allen fünf Epochen – Musketiere, Kürassiere, Linieninfanterie, Grenadiere, Ulanen, orientalische und ostasiatische Schützen, Feldgeschütze; Musketenfeuer mit Pulverdampf, Salve und Bajonett, eigene KI und Klänge. Gefallene liegen auf dem Boden (schwebten bisher).
+// v258 (22.12.): Uniformfarben je Reich ab der Frühen Neuzeit (gleiche Farbe: Gegner trägt die zweite); Karte: Baugerüst, Straßen und Belagerungsspuren im Stadtmaßstab, Heerfiguren heller.
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
@@ -19668,11 +19675,11 @@ function buildRivers(){const bank=[],water=[],shine=[],verge=[];RIVLINES=[];cons
   mergeStrips(verge,RIVVERGE,RIVG);{const m=RIVG.children[RIVG.children.length-1];if(m&&m.material===RIVVERGE){const n=m.geometry.attributes.position.count,a=new Float32Array(n);for(let k=0;k<n;k++)a[k]=k%2?-1:1;m.geometry.setAttribute('aSide',new THREE.BufferAttribute(a,1));m.renderOrder=1;}}
   mergeStrips(bank,RIVMAT,RIVG);mergeStrips(water,RIVMAT,RIVG);mergeStrips(shine,RIVMAT,RIVG);try{riverBridges();}catch(e){console.warn('Brücken',e);}needRender=3;}
 let ROADSIG='',RIV_KN=-2;
-function syncRoads(){if(!RIVG.children.length)try{buildRivers();}catch(e){console.warn('Flüsse',e);}if(!S)return;const ROADC=[null,new THREE.Color('#8a6a44'),new THREE.Color('#a49c8e'),new THREE.Color('#b3a487')];
+function syncRoads(){if(!RIVG.children.length)try{buildRivers();}catch(e){console.warn('Flüsse',e);}if(!S)return;const ROADC=[null,new THREE.Color('#7d674b'),new THREE.Color('#968f82'),new THREE.Color('#b3a487')];
   const segs=[];for(let i=0;i<S.prov.length;i++){const ri=S.prov[i].b?roadLv(i):0;if(!ri||!isKnown(i))continue;for(const j of ADJ[i]){if(j<=i||isSeaLink(i,j))continue;const rj=S.prov[j].b?roadLv(j):0;if(!rj||!isKnown(j)||PCENTER[i].poly!==PCENTER[j].poly)continue;segs.push([i,j,Math.min(ri,rj)]);}}
   const sig=segs.map(s=>s.join(':')).join(',');if(sig===ROADSIG)return;ROADSIG=sig;
   while(ROADG.children.length){const m=ROADG.children.pop();m.geometry.dispose();}
-  const list=[];for(const[i,j,l]of segs){const pts=roadPts(i,j,0.012,true);if(!pts)continue;list.push(strip(pts,pts.map(()=>ROADC[l]),0.012+0.007*l));}
+  const list=[];for(const[i,j,l]of segs){const pts=roadPts(i,j,0.012,true);if(!pts)continue;list.push(strip(pts,pts.map(()=>ROADC[l]),0.0055+0.0032*l));}
   mergeStrips(list,ROADMAT,ROADG);needRender=3;}
 let FLOWSIG='';
 function syncFlow(){const fsig=S&&MAPMODE==='net'?(supplyNet(S.player),SN_CACHE.get(S.player).sig):'';if(fsig===FLOWSIG)return;FLOWSIG=fsig;while(FLOWG.children.length){const m=FLOWG.children.pop();m.geometry.dispose();}
@@ -21175,7 +21182,7 @@ function armyMatPatch(au,fac){return sh=>{sh.uniforms.uT=AU_T;sh.uniforms.uW=au.
 // Matter Look: Glanzlichter dämpfen, Metall behält etwas Glanz
 function matteM(m){if(!m||!m.isMeshPhongMaterial||m.userData.mt)return m;m.userData.mt=1;const c=m.color,met=m.shininess>=45&&(c.r+c.g+c.b>0.45||!!m.map);m.specular.multiplyScalar(met?0.45:0.3);if(!met)m.shininess=Math.max(4,m.shininess*0.8);return m;}
 function armyMats(t,f){if(t.am&&t.am.f===f)return t.am;const au={uW:{value:0},uA:{value:0}};
-  const b=new THREE.MeshPhongMaterial({vertexColors:true,shininess:42,specular:0x5a5650}),fm=new THREE.MeshPhongMaterial({vertexColors:true,color:FACTIONS[f]?FACTIONS[f].color:'#888',shininess:14,specular:0x303030});
+  const b=new THREE.MeshPhongMaterial({vertexColors:true,shininess:42,specular:0x5a5650}),hell=ep()>=3?1.75:1.4;b.color.setRGB(hell,hell*.98,hell*.95);const fm=new THREE.MeshPhongMaterial({vertexColors:true,color:FACTIONS[f]?FACTIONS[f].color:'#888',shininess:14,specular:0x303030});
   b.onBeforeCompile=armyMatPatch(au,false);b.customProgramCacheKey=()=>'armyanim2';fm.onBeforeCompile=armyMatPatch(au,true);fm.customProgramCacheKey=()=>'armyanim2f';
   return t.am={f,b,fm,au};}
 // Angriff auf der Karte: Figuren stürmen vor, stoßen zweimal zu, Verteidiger halten dagegen, dann das Ergebnis
@@ -21552,7 +21559,7 @@ const AMB=(()=>{const g=new THREE.Group();g.renderOrder=3;
   const tentG=(()=>{const L=[],pm=(geo,x,y,z,sx,sy,sz,col,ry)=>L.push({geo,m:new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(0,ry||0,0)),new THREE.Vector3(sx,sy,sz)),col:new THREE.Color(col)});
     const ridge=new THREE.CylinderGeometry(1,1,1,3,1);ridge.rotateZ(Math.PI/2);ridge.rotateX(Math.PI/6*0);pm(ridge,0,0.012,0,0.05,0.024,0.026,'#d8ccb0');pm(PG.cyl,0.022,0.032,0,0.0012,0.03,0.0012,'#4a3424');pm(PG.box,0.022,0.044,0.006,0.0015,0.008,0.012,'#9a2a22');return mergeParts(L);})();
   const NTE=90,te=new THREE.InstancedMesh(tentG,new THREE.MeshLambertMaterial({vertexColors:true,color:'#c9b896'}),NTE);te.frustumCulled=false;te.count=0;g.add(te);
-  const scT=(()=>{const L=[];for(let k=0;k<7;k++)L.push([16+Math.random()*32,16+Math.random()*32,1,10+Math.random()*12,[[0,30,22,16,0.7],[1,30,22,16,0]]]);return softTex(L);})();
+  const scT=(()=>{const L=[];for(let k=0;k<7;k++)L.push([16+Math.random()*32,16+Math.random()*32,1,10+Math.random()*12,[[0,88,70,48,0.42],[1,88,70,48,0]]]);return softTex(L);})();
   const NSC=60,sc=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({map:scT,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}),NSC);sc.frustumCulled=false;sc.count=0;sc.renderOrder=1;g.add(sc);
   const hsh=(a,b)=>{const s=Math.sin(a*12.9898+b*78.233)*43758.5453;return s-Math.floor(s);};
   const HB={},HBMAT=new THREE.MeshLambertMaterial({vertexColors:true}),hbM=(k,mk)=>{if(!HB[k]){const m=new THREE.InstancedMesh(mk(),HBMAT,48);m.frustumCulled=false;m.count=0;g.add(m);HB[k]=m;}return HB[k];};
@@ -21583,7 +21590,7 @@ const AMB=(()=>{const g=new THREE.Group();g.renderOrder=3;
         for(let j=0;j<9&&ti<NTE;j++){const a=j/9*6.283+hsh(pi,j)*0.4,rr=r0+hsh(j,pi)*0.12,x=c.x+Math.cos(a)*rr,z=c.z+Math.sin(a)*rr;if(groundAt(x,z)<=0.025)continue;Q.setFromEuler(E.set(0,-a+Math.PI/2,0));M.compose(P.set(x,groundAt(x,z)-0.004,z),Q,Sc.set(.85,.85,.85));te.setMatrixAt(ti++,M);
           if(j%3===0&&si<NS){const ph=((T*0.25+j*0.31+pi*0.17)%1),sz=0.01+ph*0.03;M.compose(P.set(x+ph*0.04,groundAt(x,z)+0.03+ph*0.22,z-ph*0.02),Q.copy(camera.quaternion),Sc.set(sz,sz,sz));sm.setMatrixAt(si++,M);}}}
       for(let pi=0;pi<CAP.length&&ci<NSC;pi++){const P2=S.prov[pi];if(!P2||!near(pi))continue;const age=Math.min(P2.raid!=null?S.turn-P2.raid:99,P2.flip!=null?S.turn-P2.flip:99),sv=P2.dv?dvSev(pi):0;if(age>3&&sv<=0)continue;const c=CAP[pi],k=Math.max(age>3?0:1-age/4,sv),r0=cr(pi);
-        for(let j=0;j<(sv>0?14:9)&&ci<NSC;j++){const a=hsh(pi,j*3)*6.283,rr=r0+0.06+hsh(j,pi*2)*0.42,x=c.x+Math.cos(a)*rr,z=c.z+Math.sin(a)*rr;if(groundAt(x,z)<=0.025)continue;const s=(0.32+hsh(pi*3,j)*0.3)*(0.5+0.5*k);Q.setFromEuler(E.set(0,a,0));M.compose(P.set(x,groundAt(x,z)+0.004,z),Q,Sc.set(s,1,s));sc.setMatrixAt(ci++,M);
+        for(let j=0;j<(sv>0?14:9)&&ci<NSC;j++){const a=hsh(pi,j*3)*6.283,rr=r0+0.06+hsh(j,pi*2)*0.42,x=c.x+Math.cos(a)*rr,z=c.z+Math.sin(a)*rr;if(groundAt(x,z)<=0.025)continue;const s=(0.16+hsh(pi*3,j)*0.16)*(0.5+0.5*k);Q.setFromEuler(E.set(0,a,0));M.compose(P.set(x,groundAt(x,z)+0.004,z),Q,Sc.set(s,1,s));sc.setMatrixAt(ci++,M);
           if((age<=1||sv>=0.6)&&(age<=1?j%2===0:j%4===0)&&si<NS){const ph=((T*0.2+j*0.27+pi*0.13)%1),sz=0.014+ph*0.04;M.compose(P.set(x+ph*0.05,groundAt(x,z)+0.02+ph*0.3,z),Q.copy(camera.quaternion),Sc.set(sz,sz,sz));sm.setMatrixAt(si++,M);}}}}
       te.count=ti;te.instanceMatrix.needsUpdate=true;sc.count=ci;sc.instanceMatrix.needsUpdate=true;}
     // Staub hinter marschierenden Heeren
@@ -25626,8 +25633,8 @@ const SCARM=[];
 function mk(geo,mat,x,y,z,sx,sy,sz){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.scale.set(sx,sy==null?sx:sy,sz==null?sx:sz);MARKG.add(m);return m;}
 function mkSmoke(x,z,k,dark){const y=groundAt(x,z),M=dark?MKM.dsmoke:MKM.smoke;[[0.022,0.12],[0.028,0.2],[0.034,0.29],[0.04,0.39],[0.048,0.5],[0.056,0.62]].forEach(([r,h],i)=>mk(MKG.sph,M,x+0.018*i*k,y+h*k,z-0.01*i*k,r*k));}
 function mkFire(x,z){const y=groundAt(x,z);mk(MKG.cone,MKM.fire,x,y+0.065,z,0.05,0.13,0.05);mk(MKG.cone,MKM.fire2,x+0.008,y+0.045,z+0.006,0.026,0.08,0.026);}
-function mkScaffold(x,z){if(mkM('m_geruest',0.2,x,z,0))return;const y=groundAt(x,z),a=new THREE.LineSegments(MKG.box,MKM.wood);a.position.set(x,y+0.09,z);a.scale.set(0.16,0.18,0.16);MARKG.add(a);
-  const b=new THREE.LineSegments(MKG.box,MKM.wood);b.position.set(x,y+0.23,z);b.scale.set(0.11,0.1,0.11);MARKG.add(b);mk(MKG.pole,MKM.pole,x+0.1,y+0.2,z,0.006,0.4,0.006);const j=mk(MKG.pole,MKM.pole,x+0.04,y+0.39,z,0.005,0.16,0.005);j.rotation.z=Math.PI/2;}
+function mkScaffold(x,z){if(mkM('m_geruest',0.065,x,z,0))return;const y=groundAt(x,z),a=new THREE.LineSegments(MKG.box,MKM.wood);a.position.set(x,y+0.04,z);a.scale.set(0.06,0.07,0.06);MARKG.add(a);
+  const b=new THREE.LineSegments(MKG.box,MKM.wood);b.position.set(x,y+0.09,z);b.scale.set(0.04,0.035,0.04);MARKG.add(b);mk(MKG.pole,MKM.pole,x+0.035,y+0.07,z,0.0025,0.15,0.0025);const j=mk(MKG.pole,MKM.pole,x+0.015,y+0.145,z,0.002,0.06,0.002);j.rotation.z=Math.PI/2;}
 function mkPlague(x,z){const y=groundAt(x,z);mk(MKG.pole,MKM.pole,x,y+0.18,z,0.007,0.36,0.007);const f=mk(MKG.flag,MKM.plague,x+0.07,y+0.3,z,0.14,0.09,1);f.rotation.y=0.4;}
 function mkScar(x,z,k){if(!isLandTex(x,z)||[[.12,0],[-.12,0],[0,.12],[0,-.12]].some(([a,b])=>!isLandTex(x+a,z+b)||Math.abs(heightAt(x+a,z+b)-heightAt(x,z))>.05))return;const y=groundAt(x,z),i=Math.min(SCARM.length,5);let M=SCARM.find(m=>Math.abs(m.userData.k-k)<0.01);
   if(!M){M=new THREE.MeshBasicMaterial({color:'#3a2c1e',map:mkScar.t||(mkScar.t=softTex([[30,32,1,26,[[0,255,255,255,.75],[1,255,255,255,0]]],[42,26,1,16,[[0,255,255,255,.5],[1,255,255,255,0]]]])),transparent:true,opacity:0.3*k,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4});M.userData.k=k;SCARM.push(M);}

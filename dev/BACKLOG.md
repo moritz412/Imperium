@@ -234,7 +234,9 @@ Messlatte (Moritz, 13:13): **besser als Rome 2**, nicht nur so gut.
 
 **v256 (erledigt):** `forschOrdnen`, Warenregal (`.lagz`, `.wkgrid`).
 
-**v257 (erledigt):** Schießpulver in der neuen Echtzeitschlacht (Epoche 3–4): Kits `N1_*`, `N2_*` in `dev/pc/figur2/kits.py`, Bewegungen `muskete.py`, `boden.py` (Fallbewegungen), Kern: `paketNeuzeit`, `ECHT_FERN.kugel/kanone`, `SALVE_K`, `pulver()`, `KANONE`, KI in `fernKI` (`u.bajo`). Testgefechte `neuzeit`, `napoleon` (KI gegen KI je 4:2). Offen: Völker Amerikas (alte Schlacht), Mauern/Belagerung, Uniformfarben je Reich, Klang nicht angehört.
+**v257 (erledigt):** Schießpulver in der neuen Echtzeitschlacht (Epoche 3–4): Kits `N1_*`, `N2_*` in `dev/pc/figur2/kits.py`, Bewegungen `muskete.py`, `boden.py` (Fallbewegungen), Kern: `paketNeuzeit`, `ECHT_FERN.kugel/kanone`, `SALVE_K`, `pulver()`, `KANONE`, KI in `fernKI` (`u.bajo`). Testgefechte `neuzeit`, `napoleon` (KI gegen KI je 4:2). Offen: Völker Amerikas (alte Schlacht), Mauern/Belagerung, Klang nicht angehört.
+
+**v258 (erledigt):** Uniformen je Reich (`UNIFORM`), Gerüst/Straßen/Spuren im Maßstab. Messung Wirtschaft Epoche 5 (SATT_K 3,6, 30 Runden KI): Median-Überschuss 527 → 703, 2 Pleiten von 33 Reichen.
 
 Fokus Europa → durch die Epochen → Nebenschauplätze. Bilder selbst generieren oder Platzhalter. Auch Sound Design.
 - [x] v250 Gebirge, Dörfer, Zoom (Seewege/Häfen/Gelände per `nav.js` als unverändert geprüft)
