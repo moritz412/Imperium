@@ -716,7 +716,7 @@ function wetterWerte(w){   // Kopie der Einheitenwerte mit Wettereinfluss (Tempo
 }
 const GEL=OPT.gelaende||null,GKL=GEL&&GEL.klima||'mittelmeer',GTYP=GEL&&GEL.typ||'plain',GSAAT=GEL?((GEL.saat|0)>>>0):0;
 const KV=({mittelmeer:{b:1,olive:1,busch:1,stein:1,gras:1},steppe:{b:.3,olive:.2,busch:.55,stein:.8,gras:.8},wueste:{b:.04,olive:0,busch:.1,stein:2.4,gras:.12},
-  wald:{b:1,olive:0,busch:1,stein:.7,gras:1},schnee:{b:.8,olive:0,busch:.4,stein:1.2,gras:.3}})[GKL]||{b:1,olive:1,busch:1,stein:1,gras:1};
+  wald:{b:1,olive:0,busch:1,stein:.7,gras:1},gemaessigt:{b:1,olive:0,busch:.9,stein:.45,gras:1.1},schnee:{b:.8,olive:0,busch:.4,stein:1.2,gras:.3}})[GKL]||{b:1,olive:1,busch:1,stein:1,gras:1};
 const rnd=mulberry(20261030+GSAAT*7919);
 /* Fluss mit Furten (31.10.): OPT.gelaende.fluss={z,fords:[x1,x2]} · quer zwischen den Heeren, leicht geschwungen, 12 m breit; Furten 16 m. Ohne Angabe: kein Fluss. */
 const FLU=GEL&&GEL.fluss?{z:+GEL.fluss.z||0,fords:(GEL.fluss.fords&&GEL.fluss.fords.length?GEL.fluss.fords:[-60,60]).map(Number)}:null;
@@ -757,29 +757,33 @@ const disp=(r,g,b)=>new THREE.Color(r/255,g/255,b/255);                         
 
 /* ---- Höhenfunktion: Rolling Hills, flache Senke in der Mitte, Rücken auf der Ostflanke, Kuppen hinter beiden Heeren ---- */
 function gauss(x,z,cx,cz,sx,sz,a){const u=(x-cx)/sx,v=(z-cz)/sz;return a*Math.exp(-(u*u+v*v));}
-const GHILL=[];   // Kuppen und Kämme je Provinz-Gelände: [cx,cz,sx,sz,a]
-if(GEL){
-  const gr=mulberry((GSAAT*2654435761+12345)>>>0),R=(a,b)=>a+(b-a)*gr();
-  const pl=GTYP==='plain',mo=GTYP==='mountain';
-  const nK=pl?4:mo?3:9;
-  for(let k=0;k<nK;k++){   // Kuppen außerhalb der Kampfebene (|x|>135 oder |z|>115)
-    let cx,cz,sx=R(25,55),sz=R(25,55),t=0;do{cx=R(-290,290);cz=R(-235,235);t++;}while(Math.abs(cx)<135+sx*.9&&Math.abs(cz)<115+sz*.9&&t<40);
-    GHILL.push([cx,cz,sx,sz,pl?R(2,5):mo?R(4,8):R(5,11)]);
-  }
-  if(GTYP==='rough')for(let k=0;k<2;k++)GHILL.push([R(-90,90),R(-70,70),R(18,28),R(14,22),R(1.4,2.6)]);   // flache Buckel in der Kampfebene
-  if(mo){   // hohe Kämme an den Flanken, freier Durchgang in der Mitte
-    for(const sx of[-1,1])for(let z=-250;z<=250;z+=55)GHILL.push([sx*R(188,206),z+R(-12,12),R(36,48),R(40,58),R(10,18)]);
-    for(const sz of[-1,1])for(let x=-210;x<=210;x+=70)GHILL.push([x+R(-15,15),sz*R(215,240),R(46,60),R(26,36),R(8,15)]);
-  }
-}
-const GAMP=!GEL?1:GTYP==='plain'?.5:GTYP==='rough'?1.5:1.1,GPH=GEL?[GSAAT*1.7%6.28,GSAAT*.9%6.28,GSAAT*2.3%6.28]:[1.3,.4,2];
+const GHILL=[];
+/* Landschaft III (22.12.): Landschaftsform je Provinz, stetig bis zum Horizont (kein flacher Rand mehr).
+   GEL.form: 'ebene' | 'huegel' | 'hoehenzug' | 'talkessel' | 'pass' (fehlt: aus typ und saat) · GEL.wald 0..1 Waldanteil · GEL.acker 0..1 Felder ·
+   GEL.vorteil 0|1: Seite, die den Höhenzug hält (Verteidiger wählt das Gelände) · GEL.kueste: Meer an einer Flanke · GEL.jahr 0..3 Jahreszeit */
+const LFORM=!GEL?null:GEL.form||(GTYP==='mountain'?(GSAAT%3?'pass':'talkessel'):GTYP==='rough'?['huegel','hoehenzug','talkessel','huegel'][GSAAT%4]:['ebene','hoehenzug','ebene','huegel'][GSAAT%4]);
+const LNAME={ebene:'Weite Ebene',huegel:'Hügelland',hoehenzug:'Höhenzug',talkessel:'Talkessel',pass:'Gebirgspass'};
+const LWALD=!GEL?0:GEL.wald!=null?+GEL.wald:GKL==='wald'?.6:GKL==='wueste'?0:GKL==='steppe'?.08:GTYP==='mountain'?.5:GTYP==='rough'?.35:.18;
+const LACKER=!GEL?0:GEL.acker!=null?+GEL.acker:(GKL==='mittelmeer'||GKL==='gemaessigt')&&GTYP!=='mountain'?(GTYP==='plain'?.6:.3):0;
+const LP=!GEL?null:(function(){const q=mulberry((GSAAT*2654435761+4711)>>>0),v=()=>q()*90;q();
+  return{a:v(),b:v(),c:v(),d:v(),w:(q()-.5)*.55,vs:GEL.vorteil===0?-1:GEL.vorteil===1?1:q()<.5?-1:1,z0:30+q()*16,ks:!GEL.kueste?0:q()<.5?-1:1,feld:(q()-.5)*1.1,wz:(q()-.5)*56,wp:q()*6.28,wx:(q()<.5?-1:1)*(62+q()*60),wq:q()*6.28};})();
+function lrau(x,z,s,o){return(vn(x/s+LP.a+o,z/s+LP.b-o)-.5)*1.35+(vn(x/s*2.07+LP.c-o,z/s*2.07+LP.d+o)-.5)*.62+(vn(x/s*4.3+LP.b,z/s*4.3+LP.a)-.5)*.22;}   // etwa -1..1
+function kuestS(x,z){return LP.ks*x-(FELD_X+16+13*lrau(x*.1,z,85,7));}   // >0: im Meer
 function hoeheFormel(x,z){
   if(GEL){
-    const r=Math.max(Math.abs(x)/HX,Math.abs(z)/HZ),mask=1-sst(.70,.97,r);
-    let h=1.5*Math.sin(x*.017+GPH[0])*Math.cos(z*.021+GPH[1])+1.0*Math.sin(x*.041-z*.033+GPH[2])+.35*Math.sin(x*.09+z*.07)+.25*Math.sin(z*.11-x*.05);
-    h*=GAMP*(.35+.65*sst(40,150,Math.hypot(x*.8,z*1.1)));
-    for(let k=0;k<GHILL.length;k++){const q=GHILL[k];h+=gauss(x,z,q[0],q[1],q[2],q[3],q[4]);}
-    h*=mask;return FLU?flussHoehe(x,z,h):h;
+    const R=Math.hypot(x*.8,z),ruhe=.42+.58*sst(50,170,R),fern=sst(230,620,Math.hypot(x,z))*(1-sst(1700,2500,Math.hypot(x,z)));
+    let h;
+    if(LFORM==='pass'||LFORM==='talkessel'){   // Tal entlang der Marschrichtung, Hänge an den Flanken
+      const pa=LFORM==='pass',m=26*Math.sin(z*.0075+LP.a),d=Math.abs(x-m)+16*lrau(x,z,75,3);
+      h=(pa?44:26)*sst(pa?88:84,pa?238:260,d)+(pa?60:26)*sst(240,900,Math.abs(x-m))*(.6+.6*lrau(x,z,260,5))+(pa?3:2.2)*lrau(x,z,95,1)*ruhe+(pa?9:5)*sst(110,240,d)*lrau(x,z,48,9);
+    }else if(LFORM==='hoehenzug'){   // langer Rücken auf der Seite des Verteidigers, vorn steiler als hinten, mit Sätteln
+      const c=Math.cos(LP.w*.6),n=Math.sin(LP.w*.6),v=(z*c-x*n)*LP.vs-LP.z0-9*Math.sin(x*.014+LP.b),k=v<0?Math.exp(-v*v/(2*27*27)):Math.exp(-v*v/(2*85*85));
+      h=(12.5+4.5*lrau(x,z*.3,90,2))*k+4.2*lrau(x,z,120,1)*ruhe+20*fern*(.55+lrau(x,z,240,5));
+    }else if(LFORM==='huegel')h=20*lrau(x,z,135,1)*(.25+.75*ruhe)+2*lrau(x,z,50,4)+30*fern*(.55+lrau(x,z,260,5))+1.5;
+    else h=5*lrau(x,z,150,1)*ruhe+1.1*lrau(x,z,52,4)+16*fern*(.45+lrau(x,z,280,5));
+    if(LP.ks){const t=kuestS(x,z);h=h*(1-.9*sst(-95,-4,t))+1.5*(1-sst(-14,6,t))-3.2*sst(-4,26,t);if(t>26)h=-3.2;}
+    if(FLU){const a=Math.abs(z-flussZ(x)),w=1-sst(FLHW+3,FLHW+62,a);h+=(.6-h)*w;h-=(1-sst(FLHW*.6,FLHW,a))*(1.6-1.2*fordS(x));}
+    return h;
   }
   const r=Math.max(Math.abs(x)/HX,Math.abs(z)/HZ),mask=1-sst(.70,.97,r);
   let h=1.5*Math.sin(x*.017+1.3)*Math.cos(z*.021+.4)+1.0*Math.sin(x*.041-z*.033+2)+.35*Math.sin(x*.09+z*.07)+.25*Math.sin(z*.11-x*.05);
@@ -790,6 +794,9 @@ function hoeheFormel(x,z){
 }
 const HG=new Float32Array(GNX*GNZ);
 for(let j=0;j<GNZ;j++)for(let i=0;i<GNX;i++)HG[j*GNX+i]=hoeheFormel(-HX+i*2,-HZ+j*2);
+if(GEL&&!FLU)for(let j=0;j<GNZ;j++)for(let i=0;i<GNX;i++)if((i|j)&1){   // Zwischenpunkte auf das 4-m-Netz legen: Füße stehen genau auf der gezeichneten Fläche
+  const o=j*GNX+i;HG[o]=(i&1)&&(j&1)?(HG[o+GNX-1]+HG[o-GNX+1])*.5:(i&1)?(HG[o-1]+HG[o+1])*.5:(HG[o-GNX]+HG[o+GNX])*.5;}
+function HA(x,z){return GEL&&(x<-HX||x>HX||z<-HZ||z>HZ)?hoeheFormel(x,z):H(x,z);}   // auch außerhalb des Rasters
 function H(x,z){   // Gelände-Höhe (bilinear aus dem 2-m-Raster), keine Speicheranforderung
   let fx=(x+HX)*.5,fz=(z+HZ)*.5;
   fx=fx<0?0:fx>GNX-1.001?GNX-1.001:fx;fz=fz<0?0:fz>GNZ-1.001?GNZ-1.001:fz;
@@ -802,7 +809,16 @@ function grad(x,z){_gx=(H(x+1,z)-H(x-1,z))*.5;_gz=(H(x,z+1)-H(x,z-1))*.5;}   // 
 /* ---- Wälder (Ellipsen mit Rauschrand), Feldwege ---- */
 const WALD0=[[-135,10,38,55],[95,100,40,28],[-70,-108,30,22],[150,-120,40,30],[-205,-185,55,42],[215,150,55,48],[-255,120,45,55],[262,-70,45,55],
   [0,-262,110,36],[40,268,120,36],[-345,0,30,190],[352,10,30,190]];
-const WALD=GKL==='wueste'?[]:GKL==='steppe'?WALD0.filter((q,k)=>k%3===1||k>9):GKL==='wald'?WALD0.map(q=>[q[0],q[1],q[2]*1.3,q[3]*1.3]).concat([[-70,100,40,34],[100,-60,36,40],[-20,-170,60,30],[30,190,60,30]]):WALD0;
+const WALD=GEL?waldNeu():GKL==='wueste'?[]:GKL==='steppe'?WALD0.filter((q,k)=>k%3===1||k>9):GKL==='wald'?WALD0.map(q=>[q[0],q[1],q[2]*1.3,q[3]*1.3]).concat([[-70,100,40,34],[100,-60,36,40],[-20,-170,60,30],[30,190,60,30]]):WALD0;
+function waldNeu(){   // Waldstücke je Provinz: Dichte aus LWALD, Kampfmitte und Aufstellung bleiben frei
+  const L=[],q=mulberry((GSAAT*7919+99)>>>0),n=Math.round(LWALD*26);
+  for(let k=0,t=0;k<n&&t<400;t++){const a=20+q()*30*(1+LWALD),b=18+q()*26*(1+LWALD),x=(q()*2-1)*(HX-10),z=(q()*2-1)*(HZ-10);
+    if(Math.abs(x)<74+a*.7&&Math.abs(z)<92+b*.7)continue;if(FLU&&Math.abs(z-flussZ(x))<FLHW+8+b*.5)continue;if(LP.ks&&kuestS(x,z)>-20-a*.5)continue;
+    const h=hoeheFormel(x,z);if(LACKER>.3&&h<1&&q()<.5)continue;   // Wald eher auf den Höhen, Felder in den Senken
+    L.push([x,z,a,b]);k++;}
+  for(let k=0;k<Math.round(LWALD*18);k++){const an=q()*TAU,x=Math.cos(an)*(HX+30+q()*90),z=Math.sin(an)*(HZ+30+q()*90);if(LP.ks&&kuestS(x,z)>-60)continue;L.push([x,z,40+q()*50,34+q()*40]);}
+  return L;
+}
 function wald(x,z){
   let m=0;const n=(vn(x*.06,z*.06)-.5)*.4;
   for(let k=0;k<WALD.length;k++){const p=WALD[k],d=Math.hypot((x-p[0])/p[2],(z-p[1])/p[3])+n,v=1-sst(.6,1,d);if(v>m)m=v;}
@@ -811,9 +827,10 @@ function wald(x,z){
 const FWX=HX/2+1,FWZ=HZ/2+1,FW=new Uint8Array(FWX*FWZ);   // Waldmaske, 4-m-Raster
 for(let j=0;j<FWZ;j++)for(let i=0;i<FWX;i++)FW[j*FWX+i]=Math.round(wald(-HX+i*4,-HZ+j*4)*255);
 function WF(x,z){const i=((x+HX)*.25+.5)|0,j=((z+HZ)*.25+.5)|0;if(i<0||j<0||i>=FWX||j>=FWZ)return 0;return FW[j*FWX+i]*(1/255);}
+const WG=GEL?[LP.wz,LP.wp,LP.wx,LP.wq]:[24,0,-92,1];   // Lage der Feldwege
 function wegD(x,z){   // ungefährer Abstand zum nächsten Feldweg (m)
-  const z1=24+18*Math.sin(x*.011)+6*Math.sin(x*.037),s1=Math.hypot(1,18*.011*Math.cos(x*.011)+6*.037*Math.cos(x*.037));
-  const x2=-92+16*Math.sin(z*.016+1)+5*Math.sin(z*.05),s2=Math.hypot(1,16*.016*Math.cos(z*.016+1)+5*.05*Math.cos(z*.05));
+  const z1=WG[0]+18*Math.sin(x*.011+WG[1])+6*Math.sin(x*.037+WG[1]),s1=Math.hypot(1,18*.011*Math.cos(x*.011+WG[1])+6*.037*Math.cos(x*.037+WG[1]));
+  const x2=WG[2]+16*Math.sin(z*.016+WG[3])+5*Math.sin(z*.05+WG[3]-1),s2=Math.hypot(1,16*.016*Math.cos(z*.016+WG[3])+5*.05*Math.cos(z*.05+WG[3]-1));
   return Math.min(Math.abs(z-z1)/s1,Math.abs(x-x2)/s2);
 }
 
@@ -824,12 +841,13 @@ for(let j=0;j<SPZ;j++){
   for(let i=0;i<SPX;i++){
     const x=-HX+(i+.5)/SPX*2*HX,h=H(x,z);grad(x,z);const s=Math.hypot(_gx,_gz);
     const n1=vn(x*.02+3.1,z*.02+1.7),n2=vn(x*.07,z*.07+9),n3=vn(x*.25,z*.25);
-    let dry=sst(.5,.8,n1*.65+n2*.35)*.7+sst(4,9,h)*.35-sst(0,-1.6,h)*.3;dry=dry<0?0:dry>1?1:dry;
+    let dry=sst(.5,.8,n1*.65+n2*.35)*.7+(GEL?sst(7,20,h)*.3:sst(4,9,h)*.35)-sst(0,-1.6,h)*.3;dry=dry<0?0:dry>1?1:dry;
     const w=wald(x,z);
     const pd=wegD(x,z)+(n2-.5)*1.5;let path=(1-sst(1.4,3.4,pd))*(.6+.4*n3);
-    const dirt=Math.max(path,sst(.11,.22,s)*.8,sst(.8,.92,n2*.5+n3*.5)*.45);
+    const dirt=Math.max(path,(GEL?sst(.26,.5,s)*.7:sst(.11,.22,s)*.8),sst(.8,.92,n2*.5+n3*.5)*.45);
     const o=(j*SPX+i)*4;
-    SPL[o]=Math.round(Math.min(1,dirt)*255);SPL[o+1]=Math.round(dry*(1-path)*255);SPL[o+2]=Math.round(w*.9*(1-path)*255);SPL[o+3]=Math.round(sst(.2,.34,s)*255);
+    SPL[o]=Math.round(Math.min(1,dirt)*255);SPL[o+1]=Math.round(dry*(1-path)*255);SPL[o+2]=Math.round(w*.9*(1-path)*255);SPL[o+3]=Math.round((GEL?sst(GKL==='gemaessigt'||GKL==='wald'?.42:.33,GKL==='gemaessigt'||GKL==='wald'?.68:.56,s+(n2-.5)*.22):sst(.2,.34,s))*255);
+    if(LP&&LP.ks){const t=kuestS(x,z),k=sst(-15,-3,t);if(k>0){SPL[o]=Math.max(SPL[o],Math.round(k*225));SPL[o+1]=Math.max(SPL[o+1],Math.round(k*200));SPL[o+2]*=1-k;SPL[o+3]*=1-k;}}   // Strand
     if(FLU){   // Flussbett und Ufer: Erde, in der Furt heller Kies
       const fa=Math.abs(z-flussZ(x)),rw=1-sst(235,275,Math.abs(x)),bd=(1-sst(FLHW*.8,FLHW+2.5,fa))*rw;
       if(bd>0){const kk=1-bd,gr=fordS(x)*(1-sst(FLHW+.5,FLHW+3,fa))*rw;
@@ -837,6 +855,25 @@ for(let j=0;j<SPZ;j++){
     }
   }
 }
+/* ---- Felder (22.12.): Flurstücke nach Jahreszeit (Korn, Stoppel, Acker, Grünland); A = Deckkraft, Farbe linear ---- */
+const FELDC=(function(){const w=[170,138,76],st=[146,126,84],ak=[98,77,56],gr=[74,88,46],br=[112,110,64],sn=[176,182,190],j=GEL&&GEL.jahr!=null?GEL.jahr:1;
+  return(GKL==='schnee'?[sn,sn,ak,sn,sn]:j===0?[gr,ak,gr,br,gr]:j===1?[w,gr,w,br,st]:j===2?[st,ak,ak,br,st]:[ak,st,ak,br,ak]).map(c=>c.map(v=>Math.round(255*Math.pow(v/255,2.2))));})();
+const FHECK=[];   // Heckenpunkte an den Feldrändern
+const feldTex=(function(){
+  const n=LACKER>0?1:0,W=n?SPX:1,Z=n?SPZ:1,D=new Uint8Array(W*Z*4);
+  if(n){const c=Math.cos(LP.feld),e=Math.sin(LP.feld);
+    for(let j=0;j<Z;j++){const z=-HZ+(j+.5)/Z*2*HZ;for(let i=0;i<W;i++){
+      const x=-HX+(i+.5)/W*2*HX,u=x*c-z*e+3*Math.sin(z*.03),v=x*e+z*c+3*Math.sin(x*.027),iu=Math.floor(u/54),fu=u-iu*54,vv=v+hash2(iu,5)*60,L=58+hash2(iu,9)*38,iv=Math.floor(vv/L),fv=vv-iv*L;
+      if(hash2(iu*7+iv,iv*3-iu)>LACKER)continue;
+      const rand=Math.min(fu,54-fu,fv,L-fv);grad(x,z);
+      let a=sst(.8,1.9,rand)*(1-sst(.13,.24,Math.hypot(_gx,_gz)))*(1-sst(.04,.2,wald(x,z)))*sst(3,5.5,wegD(x,z));
+      if(FLU)a*=sst(FLHW+7,FLHW+14,Math.abs(z-flussZ(x)));if(LP.ks)a*=1-sst(-42,-28,kuestS(x,z));
+      if(a<=0)continue;
+      if(rand<1.9&&fu<54/2&&hash2(iu,iv+77)<.6&&hash2(i,j)<.3)FHECK.push(x,z);
+      const k=FELDC[(hash2(iu+31,iv-17)*5)|0],m=.9+.2*hash2(iu-3,iv+8),o=(j*W+i)*4;D[o]=k[0]*m;D[o+1]=k[1]*m;D[o+2]=k[2]*m;D[o+3]=a*255;}}
+  }
+  const t=new THREE.DataTexture(D,W,Z,THREE.RGBAFormat,THREE.UnsignedByteType);t.minFilter=t.magFilter=THREE.LinearFilter;t.generateMipmaps=false;t.needsUpdate=true;return t;
+})();
 const splTex=new THREE.DataTexture(SPL,SPX,SPZ,THREE.RGBAFormat,THREE.UnsignedByteType);
 splTex.minFilter=splTex.magFilter=THREE.LinearFilter;splTex.generateMipmaps=false;splTex.wrapS=splTex.wrapT=THREE.ClampToEdgeWrapping;splTex.needsUpdate=true;
 const hmData=new Float32Array(GNX*GNZ*4);for(let k=0;k<GNX*GNZ;k++)hmData[k*4]=HG[k];
@@ -906,10 +943,10 @@ const DUNST=(y)=>`#include <fog_fragment>
 gl_FragColor.rgb=mix(gl_FragColor.rgb,fogColor,.3*smoothstep(70.,480.,fogDepth)*(1.0-smoothstep(-1.,8.,${y})));`;
 /* gemeinsame Boden-Uniforms (Gelände und Gras färben gleich) */
 const GCOL=({steppe:[[126,114,70],[154,134,86],[94,86,54],[134,108,78],[128,118,104]],wueste:[[166,134,92],[184,152,106],[146,118,84],[158,126,88],[140,120,98]],
-  wald:[[68,84,44],[102,104,60],[52,58,36],[104,86,62],[112,110,102]],schnee:[[160,170,184],[138,144,150],[112,122,130],[100,96,92],[120,124,132]]})[GKL]||[[90,99,52],[152,132,84],[70,70,44],[140,113,80],[134,126,112]];
-const GU={uSplat:{value:splTex},uSplO:{value:new THREE.Vector2(-HX,-HZ)},uSplK:{value:new THREE.Vector2(1/(2*HX),1/(2*HZ))},uDet:{value:TG},
+  wald:[[68,84,44],[102,104,60],[52,58,36],[104,86,62],[112,110,102]],gemaessigt:[[78,92,48],[122,116,68],[56,62,38],[112,88,62],[128,124,114]],schnee:[[160,170,184],[138,144,150],[112,122,130],[100,96,92],[120,124,132]]})[GKL]||[[90,99,52],[152,132,84],[70,70,44],[140,113,80],[134,126,112]];
+const GU={uFeld:{value:feldTex},uFR:{value:LP?new THREE.Vector2(Math.cos(LP.feld),-Math.sin(LP.feld)):new THREE.Vector2(1,0)},uWg:{value:new THREE.Vector4(WG[0],WG[1],WG[2],WG[3])},uSplat:{value:splTex},uSplO:{value:new THREE.Vector2(-HX,-HZ)},uSplK:{value:new THREE.Vector2(1/(2*HX),1/(2*HZ))},uDet:{value:TG},
   uC0:{value:lin(...GCOL[0])},uC1:{value:lin(...GCOL[1])},uC2:{value:lin(...GCOL[2])},uC3:{value:lin(...GCOL[3])},uC4:{value:lin(...GCOL[4])}};
-const GDECL='uniform sampler2D uSplat;uniform sampler2D uDet;uniform vec2 uSplO;uniform vec2 uSplK;uniform vec3 uC0;uniform vec3 uC1;uniform vec3 uC2;uniform vec3 uC3;uniform vec3 uC4;\n'
+const GDECL='uniform sampler2D uFeld;uniform vec2 uFR;uniform vec4 uWg;uniform sampler2D uSplat;uniform sampler2D uDet;uniform vec2 uSplO;uniform vec2 uSplK;uniform vec3 uC0;uniform vec3 uC1;uniform vec3 uC2;uniform vec3 uC3;uniform vec3 uC4;\n'
   +'vec3 groundCol(vec4 sp){vec3 c=mix(uC0,uC1,sp.g);c=mix(c,uC2,sp.b);c=mix(c,uC3,sp.r);return mix(c,uC4,sp.a);}\n';
 const HDECL='uniform sampler2D uHM;uniform vec2 uHS;uniform vec2 uHO;\n'
   +'float hgt(vec2 p){vec2 q=clamp((p-uHO)*0.5,vec2(0.0),uHS-vec2(1.001));vec2 i=floor(q);vec2 f=q-i;\n'
@@ -932,6 +969,10 @@ float fk=smoothstep(25.,130.,dd);
 vec4 mA=texture2D(uCloud,w*.027+vec2(.37,.11));
 vec4 mB=texture2D(uCloud,w*.0061+vec2(.61,.27));
 vec4 sp=texture2D(uSplat,(w+(mA.rg-.5)*1.2-uSplO)*uSplK);
+${GEL?`float au=smoothstep(-8.,34.,max(abs(w.x)-${HX.toFixed(1)},abs(w.y)-${HZ.toFixed(1)}));   // jenseits der Bodenkarte: Wälder und Felder aus Rauschen
+vec4 mC=texture2D(uCloud,w*.0021+vec2(.13,.71));
+sp=mix(sp,vec4(0.,clamp(mB.r*1.5-.35,0.,1.),smoothstep(${(.72-LWALD*.42).toFixed(3)},${(.80-LWALD*.42).toFixed(3)},mC.r*.7+mA.r*.3),0.),au);`:''}
+vec4 fe=texture2D(uFeld,(w-uSplO)*uSplK);
 vec4 tG=(texture2D(uDet,w*.37)+texture2D(uDet,mat2(.8,.6,-.6,.8)*w*.149+vec2(.19,.43)))*.5;
 vec4 tE=vec4(.5),tR=vec4(.5);
 if(sp.r>.02||sp.b>.02)tE=texture2D(uTE,w*.23);
@@ -944,12 +985,19 @@ float lk=1.0-fk*.75;
 vec3 c=mix(uC0,uC1,dry);
 c*=mix(vec3(1.0),vec3(1.3,1.08,.68),smoothstep(.45,.95,tG.g)*.55*lk);
 c*=1.0+hG*1.25*lk;
+${LACKER>0?`if(au>.01){vec2 q=vec2(dot(w,uFR),dot(w,vec2(-uFR.y,uFR.x)));q.y+=30.*floor(q.x/86.);vec2 fz=floor(q/vec2(86.,120.)),fr=abs(fract(q/vec2(86.,120.))-.5);
+  float hh=fract(sin(dot(fz,vec2(12.9898,78.233)))*43758.5453);
+  vec3 fc=hh<.4?vec3(${FELDC[0].map(v=>(v/255).toFixed(3))}):hh<.7?vec3(${FELDC[1].map(v=>(v/255).toFixed(3))}):vec3(${FELDC[2].map(v=>(v/255).toFixed(3))});
+  float fa=step(fract(hh*7.31),${(LACKER*.9).toFixed(3)})*(1.-smoothstep(.47,.49,max(fr.x,fr.y)))*au*(1.-smoothstep(7.,16.,vWP.y))*(1.-smoothstep(500.,1500.,length(w)));
+  fe=mix(fe,vec4(fc,1.),au);fe.a=mix(fe.a,fa,au);}
+float fu=sin(dot(w,uFR)*3.1+(mA.g-.5)*.8);
+c=mix(c,fe.rgb*(1.0+hG*.9*lk)*(1.0+fu*.10*lk),fe.a*.93);`:''}
 c=mix(c,uC2*(1.0+(hE*.9+hG*.5)*lk),sp.b);
 c=mix(c,uC3*(1.0+(hE*1.9+hG*.35)*lk),wd);
 c=mix(c,uC4*(1.0+(tR.r-.5)*1.6*lk),wr);
 vec2 nx=mix(tG.ba-.5,tE.ba-.5,max(wd,sp.b*.6));nx=mix(nx,(tR.ba-.5)*1.4,wr);
 // Feldwege: festgetretene Spur mit zwei Fahrrinnen und Grasnarbe in der Mitte
-float z1=24.+18.*sin(w.x*.011)+6.*sin(w.x*.037),x2=-92.+16.*sin(w.y*.016+1.)+5.*sin(w.y*.05);
+float z1=uWg.x+18.*sin(w.x*.011+uWg.y)+6.*sin(w.x*.037+uWg.y),x2=uWg.z+16.*sin(w.y*.016+uWg.w)+5.*sin(w.y*.05+uWg.w-1.);
 float pd=min(abs(w.y-z1)*.95,abs(w.x-x2)*.95)+(mA.g-.5)*.9;
 if(pd<3.4){
   vec4 tP=texture2D(uTP,w*.29);
@@ -965,28 +1013,32 @@ c*=makroAus(mA,mB)*wsch(w,uWT)*(1.0+dot(nx,vec2(-.55,.41))*(1.0-fk));
 diffuseColor.rgb=c;`)
     .replace('#include <fog_fragment>',DUNST('vWP.y'));
 };
-matGel.customProgramCacheKey=()=>'gelaende3';GMATS.push(matGel);
+matGel.customProgramCacheKey=()=>'gelaende4|'+(GEL?1:0)+LWALD+'|'+LACKER+GKL+(GEL?GEL.jahr:'');GMATS.push(matGel);
 const gelNetz=(function(){
-  const g=new THREE.PlaneGeometry(2*HX,2*HZ,FLU?HX/1.5:HX/3,FLU?HZ/1.5:HZ/3);g.rotateX(-PI/2);   // mit Fluss 3-m-Netz (Bett 12 m breit)
+  const g=new THREE.PlaneGeometry(2*HX,2*HZ,FLU?HX/1.5:GEL?HX/2:HX/3,FLU?HZ/1.5:GEL?HZ/2:HZ/3);g.rotateX(-PI/2);   // mit Fluss 3-m-Netz (Bett 12 m breit)
   const p=g.attributes.position,n=g.attributes.normal;
-  for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i);p.setY(i,H(x,z));grad(x,z);const l=Math.hypot(_gx,1,_gz);n.setXYZ(i,-_gx/l,1/l,-_gz/l);}
+  for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i);p.setY(i,H(x,z));grad(x,z);if(GEL){_gx*=1.6;_gz*=1.6;}const l=Math.hypot(_gx,1,_gz);n.setXYZ(i,-_gx/l,1/l,-_gz/l);}
   const m=new THREE.Mesh(g,matGel);m.receiveShadow=true;scene.add(m);return m;
 })();
 const gelAussen=(function(){
+  if(GEL){   // Ringe um das Feld, jeder weiter außen: gleiche Höhenformel, nahtlos am Rand (22.12.)
+    const st=FLU?3:4,RD=[];for(let x=-HX;x<HX;x+=st)RD.push([x,-HZ]);for(let z=-HZ;z<HZ;z+=st)RD.push([HX,z]);for(let x=HX;x>-HX;x-=st)RD.push([x,HZ]);for(let z=HZ;z>-HZ;z-=st)RD.push([-HX,z]);
+    const K=[1,1.05,1.11,1.18,1.26,1.35,1.46,1.6,1.78,2,2.3,2.7,3.3,4.2,5.6,8,13],n=RD.length,pos=[],nor=[],idx=[];
+    for(let k=0;k<K.length;k++)for(let i=0;i<n;i++){const x=RD[i][0]*K[k],z=RD[i][1]*K[k],e=1+k,h=k?hoeheFormel(x,z):H(x,z),gx=1.6*(hoeheFormel(x+e,z)-hoeheFormel(x-e,z))/(2*e),gz=1.6*(hoeheFormel(x,z+e)-hoeheFormel(x,z-e))/(2*e),l=Math.hypot(gx,1,gz);
+      pos.push(x,h,z);nor.push(-gx/l,1/l,-gz/l);}
+    for(let k=0;k<K.length-1;k++)for(let i=0;i<n;i++){const j=(i+1)%n,a=k*n+i,b=k*n+j,c=a+n,d=b+n;idx.push(a,b,c,b,d,c);}
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));g.setIndex(idx);
+    const m=new THREE.Mesh(g,matGel);m.receiveShadow=true;scene.add(m);return m;
+  }
   const sh=new THREE.Shape();sh.moveTo(-4000,-4000);sh.lineTo(4000,-4000);sh.lineTo(4000,4000);sh.lineTo(-4000,4000);sh.closePath();
   const hole=new THREE.Path();hole.moveTo(-HX,-HZ);hole.lineTo(-HX,HZ);hole.lineTo(HX,HZ);hole.lineTo(HX,-HZ);hole.closePath();sh.holes.push(hole);
   const g=new THREE.ShapeGeometry(sh);g.rotateX(-PI/2);
   const m=new THREE.Mesh(g,matGel);m.receiveShadow=true;scene.add(m);return m;
 })();
 /* Wasserfläche des Flusses: schmaler Streifen auf Wasserhöhe, leicht durchsichtig (Phong, vorhandene Lichter), Ufer verdeckt das Gelände */
-const flussWasser=FLU?(function(){
-  const NX=121,pos=[],idx=[],nor=[],uv=[];
-  for(let i=0;i<NX;i++){const x=-240+i*4,r=flussZ(x),wy=FLWL-.34*fordS(x);for(const o of[-1,0,1]){pos.push(x,wy,r+o*(FLHW+1));   // in der Furt unter dem Kies: dort liegt nur eine dünne Mulde, der helle Kies bleibt sichtbar
-    nor.push(0,1,0);uv.push(i*.4,o*.5+.5);}}
-  for(let i=0;i<NX-1;i++){const a=i*3;idx.push(a,a+3,a+1,a+1,a+3,a+4,a+1,a+4,a+2,a+2,a+4,a+5);}
-  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);
+function wasserMat(){
   const wc=({schnee:[132,160,176],wueste:[84,150,142],steppe:[100,128,122],wald:[58,104,100]})[GKL]||[84,136,152];
-  const m=new THREE.MeshPhongMaterial({color:lin(...wc).multiplyScalar(.55),specular:0x334455,shininess:70,transparent:true,opacity:.58,depthWrite:false,side:THREE.DoubleSide});GMATS.push(m);
+  const m=new THREE.MeshPhongMaterial({color:lin(...wc).multiplyScalar(.55),specular:0x1a2229,shininess:160,transparent:true,opacity:.58,depthWrite:false,side:THREE.DoubleSide});GMATS.push(m);
   m.onBeforeCompile=sh=>{
     Object.assign(sh.uniforms,{uDet:{value:TG},uWT:UWT});
     sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;').replace('#include <begin_vertex>','#include <begin_vertex>\nvWP=(modelMatrix*vec4(transformed,1.0)).xyz;');
@@ -999,7 +1051,20 @@ outgoingLight=mix(outgoingLight,vec3(.17,.25,.34),fr*.55);diffuseColor.a=mix(dif
 #include <envmap_fragment>`);
   };
   m.customProgramCacheKey=()=>'wasser1';
+  return m;
+}
+const flussWasser=FLU?(function(){
+  const NX=GEL?301:121,pos=[],idx=[],nor=[],uv=[];
+  for(let i=0;i<NX;i++){const x=(GEL?-600:-240)+i*4,r=flussZ(x),wy=FLWL-.34*fordS(x);for(const o of[-1,0,1]){pos.push(x,wy,r+o*(FLHW+1));   // in der Furt unter dem Kies: dort liegt nur eine dünne Mulde, der helle Kies bleibt sichtbar
+    nor.push(0,1,0);uv.push(i*.4,o*.5+.5);}}
+  for(let i=0;i<NX-1;i++){const a=i*3;idx.push(a,a+3,a+1,a+1,a+3,a+4,a+1,a+4,a+2,a+2,a+4,a+5);}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);
+  const m=wasserMat();
   const me=new THREE.Mesh(g,m);me.renderOrder=2;me.receiveShadow=false;scene.add(me);return me;
+})():null;
+const meer=LP&&LP.ks?(function(){   // Meer an einer Flanke
+  const g=new THREE.PlaneGeometry(4000,7000);g.rotateX(-PI/2);const m=wasserMat();m.opacity=.8;m.color.multiplyScalar(.8);
+  const me=new THREE.Mesh(g,m);me.position.set(LP.ks*(FELD_X-12+2000),.12,0);me.renderOrder=2;scene.add(me);return me;
 })():null;
 // Grenzsteine am Spielfeldrand
 (function(){
@@ -1307,10 +1372,11 @@ const NEARGEO={laub:[],pinie:[],zypresse:[],olive:[],busch:[]},VEGGEO={},FERN={}
 const VEG={};     // Steine: {m,n,f}
 const LODV=[];    // Bäume/Büsche mit Fern-/Nahstufe
 (function(){
-  const L={laub:[],pinie:[],zypresse:[],olive:[],busch:[],stein:[]},CAP={laub:560,pinie:190,zypresse:150,olive:110,busch:560,stein:90};
+  const L={laub:[],pinie:[],zypresse:[],olive:[],busch:[],stein:[]},CAP=GEL?{laub:760,pinie:240,zypresse:170,olive:130,busch:700,stein:110}:{laub:560,pinie:190,zypresse:150,olive:110,busch:560,stein:90};
+  const nass=(x,z)=>!!(LP&&LP.ks&&kuestS(x,z)>-9);
   const zone=(x,z)=>Math.abs(x)<78&&Math.abs(z)<96;   // Aufstellungszone bleibt frei
-  const add=(t,x,z,s)=>{if(L[t].length>=CAP[t])return;if(KV.b<1&&t!=='busch'&&t!=='stein'&&t!=='olive'&&rnd()>KV.b)return;L[t].push([x,z,s,rnd()*TAU]);};
-  const baum=(r,h)=>GKL==='wald'?(r<.72?'laub':r<.86?'pinie':'zypresse'):GKL==='schnee'?(r<.3?'laub':r<.55?'pinie':'zypresse'):(r<(h>4?.25:.55)?'laub':r<(h>4?.7:.8)?'pinie':'zypresse');
+  const add=(t,x,z,s)=>{if(L[t].length>=CAP[t]||nass(x,z))return;if(KV.b<1&&t!=='busch'&&t!=='stein'&&t!=='olive'&&rnd()>KV.b)return;L[t].push([x,z,s,rnd()*TAU]);};
+  const baum=(r,h)=>GKL==='gemaessigt'?(r<.9?'laub':r<.96?'pinie':'zypresse'):GKL==='wald'?(r<.72?'laub':r<.86?'pinie':'zypresse'):GKL==='schnee'?(r<.3?'laub':r<.55?'pinie':'zypresse'):(r<(h>4?.25:.55)?'laub':r<(h>4?.7:.8)?'pinie':'zypresse');
   for(let k=0;k<WALD.length;k++){
     const p=WALD[k],sp=(Math.abs(p[0])>300||Math.abs(p[1])>240||Math.hypot(p[0],p[1])>300)?11:6.6;
     for(let x=p[0]-p[2]*1.2;x<=p[0]+p[2]*1.2;x+=sp)for(let z=p[1]-p[3]*1.2;z<=p[1]+p[3]*1.2;z+=sp){
@@ -1325,7 +1391,8 @@ const LODV=[];    // Bäume/Büsche mit Fern-/Nahstufe
     if(zone(x,z)||wald(x,z)>.2||wegD(x,z)<4)continue;grad(x,z);if(Math.hypot(_gx,_gz)>.25)continue;
     if(rnd()>.28)continue;const r=rnd();add(GKL==='mittelmeer'||GKL==='steppe'?(r<.5?'laub':r<.8?'pinie':'zypresse'):baum(r,0),x,z,.9+rnd()*.5);
   }
-  if(GKL==='mittelmeer')for(let x=-310;x<=-190;x+=13){const z=24+18*Math.sin(x*.011)+6*Math.sin(x*.037);add('zypresse',x,z+5.5,1.1);add('zypresse',x+6,z-5.5,1.05);}   // Zypressenallee
+  for(let k=0;k<FHECK.length;k+=2){const x=FHECK[k],z=FHECK[k+1];if(Math.abs(x)<92&&Math.abs(z)<84)continue;add(rnd()<.1&&GKL!=='steppe'?'laub':'busch',x,z,.7+rnd()*.5);}   // Hecken an Feldrändern
+  if(GKL==='mittelmeer')for(let x=-310;x<=-190;x+=13){const z=WG[0]+18*Math.sin(x*.011+WG[1])+6*Math.sin(x*.037+WG[1]);add('zypresse',x,z+5.5,1.1);add('zypresse',x+6,z-5.5,1.05);}   // Zypressenallee
   // Olivenhaine auf freiem, flachem Gelände
   for(let g=0,tries=0;g<Math.round(5*KV.olive)&&tries<400;tries++){
     const cx=(rnd()*2-1)*(HX-40),cz=(rnd()*2-1)*(HZ-40);
@@ -1360,7 +1427,7 @@ const LODV=[];    // Bäume/Büsche mit Fern-/Nahstufe
     const X=new Float32Array(n),Y=new Float32Array(n),Z=new Float32Array(n),V=new Uint8Array(n);
     for(let i=0;i<n;i++){
       const e=a[i],y=tree?e[2]*(.92+rnd()*.2):e[2];
-      q.setFromAxisAngle(ax,e[3]);sc.set(e[2]*(t==='zypresse'?.9:1),y,e[2]*(t==='zypresse'?.9:1));ps.set(e[0],H(e[0],e[1])-.15,e[1]);
+      q.setFromAxisAngle(ax,e[3]);sc.set(e[2]*(t==='zypresse'?.9:1),y,e[2]*(t==='zypresse'?.9:1));ps.set(e[0],HA(e[0],e[1])-.15,e[1]);
       m4.compose(ps,q,sc);for(let k=0;k<16;k++)M[i*16+k]=m4.elements[k];
       const v=.82+rnd()*.3,wm=rnd()*rnd();C[i*3]=v*(1+wm*.22);C[i*3+1]=v*(.96+rnd()*.06);C[i*3+2]=v*(.92-wm*.2+rnd()*.1);
       X[i]=e[0];Y[i]=ps.y;Z[i]=e[1];V[i]=(rnd()*3)|0;   // Formvariante: fest je Baum
@@ -1413,7 +1480,7 @@ function vegInfo(){   // Dreiecke je Art/Stufe und aktuelle Instanzzahlen
 
 /* ---- Feste Umgebungsteile (30.10.): Felsen, Gehöft oder Rundhäuser, Zäune, Mauern, Heu. Teile aus figuren/umgebung.json (ein Fetch), je Teil ein InstancedMesh mit Vertexfarben.
    Platzierung je Gefecht deterministisch (Saat aus dem Gefecht). Hindernisse sind Kreise (x,z,r), aus denen Soldaten herausgeschoben werden; Gras und Bäume weichen den Gebäuden. Die Balliste wird nicht verteilt, sondern von den Geschützeinheiten gezeichnet (baueGeschuetze). ---- */
-const UMW={},UMCAP={fels_gross:10,fels_mittel:24,fels_klein:48,fels_platte:12,haus_mittelmeer:2,rundhaus_kelt:4,flechtzaun:24,steinmauer:12,heuhaufen:8,balliste:24};
+const UMW={},UMCAP={fels_gross:10,fels_mittel:24,fels_klein:48,fels_platte:12,haus_mittelmeer:10,rundhaus_kelt:12,flechtzaun:24,steinmauer:12,heuhaufen:8,balliste:24};
 let UMD=null,UMFETCH=false;
 const HIND=[],HIW=Math.ceil(2*HX/8)+2,HIH=Math.ceil(2*HZ/8)+2,HGR=new Array(HIW*HIH).fill(null);   // Hindernisliste und 8-m-Raster
 let HN=0,_hx=0,_hz=0;
@@ -1512,7 +1579,7 @@ function umweltBauen(g){   // je Gefecht neu: Bodenkarte und Bäume zurücksetze
     let sd=7;const sk=String(g.id||'')+'|'+String(g.n||'')+'|'+(g.seiten||[]).join(',')+'|'+((g.einheiten||[]).length)+'|'+(g.saat||0);
     for(let i=0;i<sk.length;i++)sd=(Math.imul(sd,31)+sk.charCodeAt(i))|0;
     const rn=mulberry(sd>>>0);
-    const wue=GKL==='wueste',feind=(g.einheiten||[]).filter(e=>e.s===1),kel=!wue&&(g.umgebung==='kelt'||(g.umgebung!=='mittelmeer'&&feind.length&&feind.filter(e=>e.kultur==='keltisch').length>feind.length/2));
+    const wue=GKL==='wueste',feind=(g.einheiten||[]).filter(e=>e.s===1),kel=!wue&&(g.umgebung==='kelt'||(GEL&&GEL.dorf==='kelt')||(g.umgebung!=='mittelmeer'&&feind.length&&feind.filter(e=>e.kultur==='keltisch').length>feind.length/2));
     // Gehöft / Rundhäuser an einer Flanke: flachste Stelle aus 48 Versuchen
     const sg=rn()<.5?-1:1;let bx=sg*140,bz=40,bs=1e9;
     for(let t=0;t<48;t++){const x=sg*(128+rn()*36),z=12+rn()*56,sc=hoeheSpanne(x,z,11)*3+WF(x,z)*8+(wegD(x,z)<9?3:0)+(FLU&&Math.abs(z-flussZ(x))<FLHW+16?60:0);if(sc<bs){bs=sc;bx=x;bz=z;}}
@@ -1543,6 +1610,13 @@ function umweltBauen(g){   // je Gefecht neu: Bodenkarte und Bäume zurücksetze
       }
       teil('heuhaufen',(nh-1)/2*17+9,-3,rn()*TAU,1);
     }
+    if(GEL&&!wue){   // Dorf außerhalb des Kampffelds (22.12.)
+      let dx=0,dz=0,ds=1e9;for(let t=0;t<90;t++){const x=(rn()<.5?-1:1)*(222+rn()*62),z=(rn()*2-1)*190,sc=hoeheSpanne(x,z,24)*2+WF(x,z)*20+(FLU&&Math.abs(z-flussZ(x))<FLHW+30?60:0)+(LP.ks&&kuestS(x,z)>-34?90:0)+Math.hypot(x-bx,z-bz)*.02;if(sc<ds){ds=sc;dx=x;dz=z;}}
+      const hn=kel?'rundhaus_kelt':'haus_mittelmeer',w=UMW[hn];
+      if(w&&ds<40)for(let k=0;k<8;k++){const a=k*.8+rn()*.4,rr=k?13+rn()*17:0,x=dx+Math.cos(a)*rr,z=dz+Math.sin(a)*rr*1.2,sc=.9+rn()*.25;
+        if(Math.abs(x)>HX-6||FUSS.some(f=>Math.hypot(f[0]-x,f[1]-z)<f[2]+w.r*sc+1.5))continue;
+        if(umPut(hn,x,hoeheMin(x,z,w.r*sc*.7)-.04,z,rn()*TAU,sc)>=0)FUSS.push([x,z,w.r*sc+1.6]);}
+    }
     // Felsen: verstreut am Rand und auf Hügeln, nie in Kampfmitte und Aufstellungszonen (|x|<118 und |z|<100)
     const fm=wue||GTYP==='mountain'?1.6:1,felsen=[['fels_gross',Math.round(5*fm),.75,.5],['fels_platte',Math.round(6*fm),.75,.5],['fels_mittel',Math.round(11*fm),.75,.5],['fels_klein',Math.round(24*fm),.7,.6]];
     for(const[name,anz,s0,sv]of felsen){
@@ -1550,7 +1624,7 @@ function umweltBauen(g){   // je Gefecht neu: Bodenkarte und Bäume zurücksetze
       for(let t=0;t<400&&ok<anz;t++){
         const x=(rn()*2-1)*215,z=(rn()*2-1)*170;
         if(Math.abs(x)<118&&Math.abs(z)<100)continue;
-        if(WF(x,z)>.45||wegD(x,z)<4)continue;
+        if(WF(x,z)>.45||wegD(x,z)<4||(LP&&LP.ks&&kuestS(x,z)>-6))continue;
         const h=H(x,z);if(name!=='fels_klein'&&rn()>.2+Math.min(.8,Math.max(0,h)/6))continue;   // Hügel bevorzugt
         if(Math.hypot(x-bx,z-bz)<22)continue;
         if(FLU&&Math.abs(z-flussZ(x))<FLHW+6)continue;
@@ -1596,15 +1670,17 @@ function grasSchicht(n,R,bh,bw){
 vec2 bs=aSeed.xy*uP;
 vec2 wp=uCen+mod(bs-uCen+uP*.5,uP)-uP*.5;
 float dc=length(wp-uCen);
-vec4 sp=texture2D(uSplat,(wp-uSplO)*uSplK);
+vec4 sp=texture2D(uSplat,(wp-uSplO)*uSplK);vec4 fe=texture2D(uFeld,(wp-uSplO)*uSplK);
+float korn=fe.a*smoothstep(.22,.42,fe.r-fe.b),acker=fe.a*(1.0-smoothstep(.15,.24,fe.r))*step(fe.g,fe.r);   // Kornfeld hoch und dicht, Acker kahl
 float r1=fract(aSeed.w*17.31+aSeed.z*5.7),r2=fract(aSeed.w*53.77);
 float keep=(1.0-smoothstep(uRad*.55,uRad,dc))*(1.0-smoothstep(.2,.6,sp.r+(r2-.5)*.3))*(1.0-smoothstep(.3,.7,sp.a))*(1.0-smoothstep(.5,.9,sp.b)*.6);
 float horst=texture2D(uCloud,wp*.035).r;
 vec3 bl=cameraPosition-vec3(wp.x,hgt(wp),wp.y);
 float steil=smoothstep(.34,.58,bl.y/length(bl));   // von oben sähe man die gekreuzten Karten: dann in den Boden absenken
 keep*=1.0-steil;
-float sc=uBH*(.86+aSeed.w*.28)*(.92+horst*.16)*keep;
-float art=r1<${BLUMEN.toFixed(3)}*smoothstep(.45,.65,horst)*4.0?9.0:(r1>1.0-${DUERR.toFixed(3)}*(.4+sp.g*1.4)?8.0:(r2<.5?6.0:7.0));
+keep*=1.0-acker;
+float sc=uBH*(.86+aSeed.w*.28)*(.92+horst*.16)*keep*(1.0+korn*1.25);
+float art=korn>.4?(r1<.75?8.0:7.0):r1<${BLUMEN.toFixed(3)}*smoothstep(.45,.65,horst)*4.0?9.0:(r1>1.0-${DUERR.toFixed(3)}*(.4+sp.g*1.4)?8.0:(r2<.5?6.0:7.0));
 if(art==8.0)sc*=1.12;
 float cs=cos(aSeed.z*6.2832);float sn=sin(aSeed.z*6.2832);
 vec3 p=position;float tip=position.y;
@@ -1619,13 +1695,13 @@ vGU=vec2((mod(art,4.0)+.015+uv.x*.97)/4.0,(floor(art/4.0)+.015+uv.y*.97)/4.0);
 vec3 mk=makro(wp)*wsch(wp,uWT);
 vGK=step(7.5,art);
 vGH=vh;
-vGC=vGK>.5?vec3(wsch(wp,uWT))*(.46+r2*.2):groundCol(sp)*mk*mix(vec3(1.0),(.94+r2*.12)*mix(vec3(1.0),vec3(1.08,1.03,.82),step(.82,aSeed.z)),vh);`);
+vGC=vGK>.5?vec3(wsch(wp,uWT))*mix(vec3(.46+r2*.2),vec3(1.0,.86,.6)*(.8+r2*.3),korn):mix(groundCol(sp),fe.rgb,fe.a*.93)*mk*mix(vec3(1.0),(.94+r2*.12)*mix(vec3(1.0),vec3(1.08,1.03,.82),step(.82,aSeed.z)),vh);`);
     sh.fragmentShader=sh.fragmentShader.split('gl_FrontFacing').join('true')
       .replace('#include <common>','#include <common>\nuniform sampler2D uAtlas;varying vec2 vGU;varying vec3 vGC;varying float vGK;varying float vGH;')
       .replace('#include <map_fragment>',`vec4 gt=texture2D(uAtlas,vGU);
 diffuseColor=vec4(vGK>.5?pow(gt.rgb,vec3(2.2))*vGC:vGC*mix(vec3(1.0),clamp(gt.rgb/vec3(.5,.51,.47),.74,1.3),vGH),gt.a);`);
   };
-  mat.customProgramCacheKey=()=>'gras2';GMATS.push(mat);
+  mat.customProgramCacheKey=()=>'gras3';GMATS.push(mat);
   const m=new THREE.Mesh(ig,mat);m.frustumCulled=false;scene.add(m);GRAS.push({m,uni,max:n});return m;
 }
 grasSchicht(Math.round(13000*KV.gras),24,.35,.4);  // nah, dicht (Wadenhöhe 0,25–0,4 m)
@@ -1636,7 +1712,7 @@ sun.color.set(0xffdcac);sun.intensity=2.45;hemi.color.set(0xb2c8f2);hemi.groundC
 if(GKL==='schnee'){sun.intensity*=.8;hemi.intensity*=.85;hemi.groundColor.set(0x8890a0);}else if(GKL==='wueste'){sun.intensity*=.88;hemi.intensity*=.9;}
 /* ---- Himmel (Kuppel mit Verlauf, Sonnenhof, Wolken), Dunst, ferne Hügelketten ---- */
 const SD=new THREE.Vector3(-.60,.50,.45).normalize();   // Richtung zur Sonne (tief, von rechts vorn)
-const HZK=({wueste:[[228,214,190],[100,138,192]],schnee:[[212,220,230],[112,138,176]],wald:[[198,210,220],[74,114,178]],steppe:[[220,216,204],[84,126,190]]})[GKL]||[[214,216,214],[76,118,184]];
+const HZK=({gemaessigt:[[206,216,222],[70,114,182]],wueste:[[228,214,190],[100,138,192]],schnee:[[212,220,230],[112,138,176]],wald:[[198,210,220],[74,114,178]],steppe:[[220,216,204],[84,126,190]]})[GKL]||[[214,216,214],[76,118,184]];
 const HOR=disp(...HZK[0]),ZEN=disp(...HZK[1]),SUNC=disp(255,218,160);
 let FOG_N=55,FOG_F=2500,DECK=0;
 {   // Wetter: Dunst/Himmel/Licht (nur Farb- und Intensitätswerte, keine neue Beleuchtung)
@@ -3379,7 +3455,7 @@ function camSetzen(){
   el=Math.max(.06,Math.min(1.38,el));dist=Math.max(5,Math.min(300,dist));   // nah heran für Zweikämpfe (30.10.)
   ziel.y=H(ziel.x,ziel.z);
   camera.position.set(ziel.x+dist*Math.sin(az)*Math.cos(el),ziel.y+dist*Math.sin(el),ziel.z+dist*Math.cos(az)*Math.cos(el));
-  const hc=H(camera.position.x,camera.position.z)+2.2;if(camera.position.y<hc)camera.position.y=hc;   // nicht unter den Boden
+  const hc=HA(camera.position.x,camera.position.z)+2.2;if(camera.position.y<hc)camera.position.y=hc;   // nicht unter den Boden
   camera.lookAt(ziel);camera.updateMatrixWorld();
 }
 const _v=new THREE.Vector3(),_g={x:0,z:0},_g0={x:0,z:0};
@@ -3389,7 +3465,7 @@ function bodenAn(px,py,out){   // Strahl gegen das Höhenfeld (Schrittsuche + Ha
   let tt=0,pt=0,step=1.5,hit=false;
   for(let k=0;k<1000;k++){
     const y=oy+dy*tt;
-    if(dy>0&&y>40)return false;
+    if(dy>0&&y>90)return false;
     if(y<H(ox+dx*tt,oz+dz*tt)){hit=true;break;}
     pt=tt;tt+=step;if(step<6)step*=1.012;if(tt>2800)return false;
   }
@@ -4219,6 +4295,7 @@ async function beginne(g,grafik){
   if(OPT.fps===false)$('fps').style.display='none';   // Bilderanzeige nur auf Wunsch (Hauptspiel: Einstellung Leistungsanzeige)
   groesse();
   const ladeBar=f=>{if(!abbauT)$('balki').style.width=Math.round(f*100)+'%';};
+  if(LFORM){const t=$('lade').querySelector('.titel');if(t)t.textContent=(GEL.name?GEL.name+' – ':'')+LNAME[LFORM]+(FLU?' am Fluss':LP.ks?' an der Küste':'');}
   $('ladez').textContent='Kampagnendaten …';
   KAMP=await (await fetch(AS+'einheiten_kampagne.json')).json();
   GEFECHT=g;ROSTER=gefechtAufloesen(GEFECHT);SEITE=GEFECHT.seiten;
@@ -4303,12 +4380,17 @@ return{
   pause(p){pausiert=p===undefined?!pausiert:!!p;uiAktualisieren();},
   stellen(i,x,z){if(phase==='aufstellung'&&U[i])platziere(U[i],x,z);},
   versetzen(i,x,z){const u=U[i];if(!u)return;const dx=x-u.cx,dz=z-u.cz;u.cx=x;u.cz=z;u.mx+=dx;u.mz+=dz;for(let s=0;s<PRO;s++){const id=u.occ[s];if(id>=0){sX[id]+=dx;sZ[id]+=dz;}}},   // nur für Tests: Einheit samt Soldaten umsetzen
-  hoehe(x,z){return H(x,z);},get wetter(){return WET;},get gelaende(){return{typ:GTYP,klima:GKL,saat:GSAAT,gesetzt:!!GEL,huegel:GHILL.length,fluss:FLU?{z:FLU.z,fords:FLU.fords.slice()}:null};},
+  hoehe(x,z){return H(x,z);},get wetter(){return WET;},get gelaende(){return{typ:GTYP,klima:GKL,saat:GSAAT,gesetzt:!!GEL,form:LFORM,name:LFORM?LNAME[LFORM]:'',wald:LWALD,acker:LACKER,vorteil:LP?(LP.vs<0?0:1):-1,fluss:FLU?{z:FLU.z,fords:FLU.fords.slice()}:null};},
   fluss:{aktiv:!!FLU,zAt(x){return FLU?flussZ(x):null;},tief(x,z){return!!FLU&&Math.abs(z-flussZ(x))<FLWB-.6&&!FLU.fords.some(f=>Math.abs(x-f)<FLFW);},furt:imFurt},
   bildPos(x,z){const v=new THREE.Vector3(x,H(x,z),z).project(camera);return[(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight];},
   verst(i){const u=U[i];return u?{vers:!!u.vers,aufT:+u.aufT.toFixed(2),wald:+WF(u.cx,u.cz).toFixed(2),zustand:zustand(u)[1],ring:u.ring?u.ring.visible:null,bannerAus:u.side===1&&!!u.vers,fkVerst:!!(feinde.find(f=>f.i===i)&&feinde.find(f=>f.i===i).d.classList.contains('verst'))}:null;},
   get hinterhalt(){return zaehler.hinterhalt;},
-  haltung(i,s){if(U[i])U[i].stance=s;},kiSeiten(a,b){KIS[0]=!!a;KIS[1]=!!b;},   // nur für Tests: true = Computer-Führung, false = Haltung/Befehle (Spielerseite)
+  haltung(i,s){if(U[i])U[i].stance=s;},rechne(sek,dt){dt=dt||1/30;for(let t=0;t<sek&&phase==='schlacht';t+=dt)schritt(dt);return phase;},   // nur Tests: Rechenlauf ohne Bild
+  ordnung(){   // nur Tests: je kämpfender Fußeinheit Anteil der Männer mit Feind im Rücken (Knäuel) und mittlerer Abstand zum Platz
+    let n=0,m=0,ab=0;for(let i=0;i<NA;i++){if(sSt[i]!==S_KAMPF||sRt[i])continue;const u=U[sUnit[i]];if(u.art||!u.engaged)continue;n++;slotPos(u,sSlot[i],i);ab+=Math.hypot(_tx-sX[i],_tz-sZ[i]);
+      const fx=Math.sin(u.f),fz=Math.cos(u.f);let hit=0;for(let j=0;j<NA&&!hit;j++){if(sSide[j]===sSide[i]||sSt[j]!==S_KAMPF)continue;const dx=sX[j]-sX[i],dz=sZ[j]-sZ[i],l=Math.hypot(dx,dz);if(l<3.5&&(dx*fx+dz*fz)/(l+1e-6)<-.35)hit=1;}m+=hit;}
+    return{n,mix:n?m/n:0,ab:n?ab/n:0};},
+  kiSeiten(a,b){KIS[0]=!!a;KIS[1]=!!b;},   // nur für Tests: true = Computer-Führung, false = Haltung/Befehle (Spielerseite)
 
   einheit(d){return schlachtEinheit(d);},gefecht(n){return gefechtWaehlen(n);},get gefechte(){return GEFECHTE.map(g=>g.id);},get aktuellesGefecht(){return GEFECHT.id;},
   get pakete(){return Object.keys(GELADEN);},
@@ -4318,7 +4400,7 @@ return{
 //ESCH-KERN-END
 </script>
 <script>
-window.SCHLACHT=schlachtKern({standalone:true,limit:1200,punkt:(function(){const q=new URLSearchParams(location.search).get('punkt');return q==null?undefined:{seite:+q?1:0};})(),gelaende:(function(){const q=new URLSearchParams(location.search),g=q.get('gel'),k=q.get('klima'),fl=q.get('fluss')==='1';return g||k||q.get('saat')||fl?{wetter:q.get('wetter')||undefined,typ:g||'plain',klima:k||'mittelmeer',saat:+q.get('saat')||0,kueste:q.get('kueste')==='1',fluss:fl?{z:((+q.get('saat')||0)%9)-4,fords:[-70,55]}:undefined}:undefined;})(),wetter:new URLSearchParams(location.search).get('wetter')||undefined,bdiff:(function(){const q=new URLSearchParams(location.search).get('bdiff');return q==null?undefined:+q;})()});
+window.SCHLACHT=schlachtKern({standalone:true,limit:1200,punkt:(function(){const q=new URLSearchParams(location.search).get('punkt');return q==null?undefined:{seite:+q?1:0};})(),gelaende:(function(){const q=new URLSearchParams(location.search),g=q.get('gel'),k=q.get('klima'),fl=q.get('fluss')==='1';return g||k||q.get('saat')||fl?{wetter:q.get('wetter')||undefined,typ:g||'plain',klima:k||'mittelmeer',form:q.get('form')||undefined,wald:q.get('wald')==null?undefined:+q.get('wald'),acker:q.get('acker')==null?undefined:+q.get('acker'),jahr:q.get('jahr')==null?undefined:+q.get('jahr'),dorf:q.get('dorf')||undefined,vorteil:q.get('vorteil')==null?undefined:+q.get('vorteil'),saat:+q.get('saat')||0,kueste:q.get('kueste')==='1',fluss:fl?{z:((+q.get('saat')||0)%9)-4,fords:[-70,55]}:undefined}:undefined;})(),wetter:new URLSearchParams(location.search).get('wetter')||undefined,bdiff:(function(){const q=new URLSearchParams(location.search).get('bdiff');return q==null?undefined:+q;})()});
 </script>
 </body>
 </html>

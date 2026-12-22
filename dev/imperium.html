@@ -24056,8 +24056,11 @@ function eschStart(args){
   let gel;try{   // Gelände aus der Provinz: Typ wie in der alten Schlacht, Klima aus Trockenheit, Breite, Jahreszeit
     const pd=PROV_DEF[ti],ar=aridAt(pd.lon,pd.lat),se=season(),ft=feat(ti),h=((ti*131+(S.turn||0)*17)>>>0)%100;
     const ty=pter(ti),dry=isAfr(pd.lon,pd.lat)||pd.lat<38.6||ar>0.55;
-    const kl=(se===3&&(pd.lat>46||(pd.lat>41&&h<20)))?'schnee':ar>0.7?'wueste':ar>0.4?'steppe':(ty==='rough'&&!dry)?'wald':'mittelmeer';
-    gel={typ:ty,klima:kl,saat:ti*131+(S.turn||0),kueste:!!(ft&&ft.coast)};
+    let mg=0,fg=0,nn=0;for(const c of PROV_TILES[ti]){mg+=sampleGrid(MG,c.x,c.z);fg+=sampleGrid(FG,c.x,c.z);nn++;}mg/=nn||1;fg/=nn||1;   // Gebirge und Wald der Provinz auf der Karte
+    const kl=(se===3&&(pd.lat>46||(pd.lat>41&&h<20)))?'schnee':ar>0.7?'wueste':ar>0.4?'steppe':(!dry&&pd.lat>44.5)?((fg>0.45||pd.lat>56)?'wald':'gemaessigt'):'mittelmeer';
+    const fer=ft&&ft.fert||3,wa=kl==='wueste'?0:Math.max(0.06,Math.min(0.8,fg*1.05*(kl==='steppe'?0.4:1)+mg*0.25)),ak=(kl==='wueste'||mg>0.42)?0:Math.max(0,Math.min(0.75,(fer-1)*0.17*(1-fg*0.6)*(kl==='steppe'?0.4:1)));
+    const cul0=(()=>{try{return facCul(P.owner)||'';}catch(e){return'';}})();
+    gel={typ:ty,klima:kl,saat:ti*131+(S.turn||0),kueste:!!(ft&&ft.coast)&&((ti*37+(S.turn||0)*13)%5<2),wald:wa,acker:ak,jahr:se,vorteil:playerAttacker?1:0,name:pd.city||pd.name,dorf:/kelt|german|brit|nord|slaw|thrak|iber/.test(cul0)?'kelt':undefined};   // Landschaft III (22.12.): Verteidiger hält den Höhenzug
     {   // Wetter: gleiche Verteilung wie in der alten Schlacht (nach Klima und Jahreszeit), aber deterministisch aus Provinz und Runde
       const hh=k=>((Math.sin((ti*57+(S.turn||0)*23)*12.9898+k*78.233)*43758.5453)%1+1)%1,r=hh(1),nth=pd.lat>50;
       let w=dry?(r<0.6?'klar':r<0.9?'hitze':r<0.95?'nebel':'regen'):nth?(r<0.4?'klar':r<0.65?'regen':r<0.8?'nebel':'schnee'):(r<0.55?'klar':r<0.8?'regen':r<0.93?'nebel':pd.lat>44?'schnee':'regen');

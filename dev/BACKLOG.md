@@ -2,6 +2,11 @@
 
 > **Ableger Städte Roms** (Stadtaufbau, seit 31.10.): eigener Backlog in `dev/staedte/BACKLOG.md`, Konzept `dev/staedte/docs/konzept.md`.
 
+## VORSCHLÄGE SPIELSYSTEME (22.12.): `dev/docs/vorschlaege_spielsysteme.md` – wartet auf Antworten von Moritz, vorher nichts davon bauen
+
+## PRIORITÄTEN (22.12., Auftrag Moritz): `dev/docs/plan_rundes_spiel.md` – **zuerst lesen**, Europa zuerst, Pakete 1–6 der Reihe nach
+- Rückmeldung Moritz zu v245 (iPad): „Sieht super aus“. Später: **Pferde sehen noch etwas komisch aus, manche Bewegungen leicht holprig**. Schlachtfeld: „nur grün“, sehr simpel, Höhe fehlt; soll grob zur Provinz passen. Schlachten: kein Zusammentreffen von Knäueln, realistisch, durchgerechnet.
+
 ## ZUERST – Stand 22.12. (v245): Grafik mit neuer KI
 - **Figuren v2** (`dev/pc/figur2/README.md`): neue Truppe = wenige Zeilen in `kits.py`, Bau in der Cloud (~12 s je Figur), danach `einheiten_karte_bauen.js`, `sync_schlacht.js`, `off_schlacht.js --ver`. Ansicht: `proto/figuren_ansicht.html` („Waffensaal“). 57 Truppen, Pferd, Elefant.
 - Echtzeitschlacht läuft jetzt in Epoche 0–2 (`eschGeeignet`), weiter hinter dem Schalter, ohne Mauern.

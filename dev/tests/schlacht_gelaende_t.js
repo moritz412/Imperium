@@ -2,7 +2,7 @@
 // Aufruf: node schlacht_gelaende_t.js [port]
 const { chromium } = require('playwright');
 const PORT = process.argv[2] || 8772;
-const FAELLE = [['plain', 'mittelmeer', 3], ['rough', 'steppe', 5], ['plain', 'wueste', 7], ['rough', 'wald', 11], ['plain', 'schnee', 13], ['mountain', 'mittelmeer', 17]];
+const FAELLE = [['plain', 'mittelmeer', 3], ['rough', 'steppe', 5], ['plain', 'wueste', 7], ['rough', 'wald', 11], ['plain', 'schnee', 13], ['mountain', 'mittelmeer', 17], ['rough', 'gemaessigt', 10], ['plain', 'gemaessigt', 9]];
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] });
   let bad = 0;
@@ -24,8 +24,8 @@ const FAELLE = [['plain', 'mittelmeer', 3], ['rough', 'steppe', 5], ['plain', 'w
       const u = SCHLACHT.einheiten ? SCHLACHT.einheiten.length : -1;
       return { mn, mx, maxSt, ymn, ymx, gel: SCHLACHT.gelaende, u };
     });
-    const spanne = r.mx - r.mn, grenze = gel === 'plain' ? 5 : 8;
-    const ok = fehler.length === 0 && spanne <= grenze && r.maxSt <= 0.35 && r.gel.klima === klima && r.gel.typ === gel;
+    const spanne = r.mx - r.mn, grenze = gel === 'plain' ? 20 : 30;
+    const ok = fehler.length === 0 && spanne <= grenze && spanne >= 2 && r.maxSt <= 0.62 && r.gel.klima === klima && r.gel.typ === gel;
     if (!ok) bad++;
     console.log((ok ? 'ok   ' : 'FAIL ') + `${gel}/${klima}/${saat} ebene ${r.mn.toFixed(1)}..${r.mx.toFixed(1)} (Spanne ${spanne.toFixed(1)}, Grenze ${grenze}), max. Steigung ${r.maxSt.toFixed(2)}, gesamt ${r.ymn.toFixed(1)}..${r.ymx.toFixed(1)}`, fehler.length ? fehler.slice(0, 4) : '');
     if (gel !== 'mountain' || klima === 'mittelmeer') await p.screenshot({ path: `shot/gel_${gel}_${klima}.png` });
