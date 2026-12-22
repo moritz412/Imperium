@@ -15,7 +15,7 @@ const R=[];const ok=(n,c,i='')=>{R.push(!!c);console.log((c?'PASS ':'FAIL ')+n+(
   ok(id+': alle Seiten mit zwei Tippern',r.length>=min&&r.every(x=>x[1]),r.filter(x=>!x[1]).map(x=>x[0]));}
  await kl('#navLog');await p.waitForTimeout(200);ok('aktiver Knopf schließt das Blatt',await p.evaluate(()=>document.querySelector('#modal').hidden));
  await kl('#resBtn');await p.waitForTimeout(300);ok('Forschung als breites Blatt',await p.evaluate(()=>document.querySelector('#modal').classList.contains('breit')));
- await kl('#navReich');await p.waitForTimeout(200);ok('Karte bleibt frei neben dem Blatt',await p.evaluate(()=>document.elementFromPoint(330,150).id==='gl'));
+ await kl('#navReich');await p.waitForTimeout(200);ok('Karte bleibt frei neben dem Blatt',await p.evaluate(()=>document.elementFromPoint(200,300).id==='gl'));
  await p.evaluate(()=>closeModal());
  await p.evaluate(()=>selProv(capitalOf(S.player)));await p.waitForFunction(()=>document.querySelector('.sfoto canvas'),null,{timeout:40000}).catch(()=>{});
  ok('Provinz: Stadtbild da',await p.evaluate(()=>!!document.querySelector('.sfoto canvas')));
