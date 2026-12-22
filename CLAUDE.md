@@ -13,6 +13,7 @@ Moritz schreibt Deutsch, will knappe, direkte Antworten.
 - `dev/tests/` – Playwright-Tests (`npm install` einmalig). Aufruf: `node smoke.js [html] [port]`.
 - `dev/r3/` – Nachbearbeitung von TRELLIS-3D-Modellen (siehe `dev/r3/README.md`).
 - `dev/pc/` – Skripte/Aufträge für die PC-Pipeline (FLUX-Bilder, XTTS-Sprecher, Whisper-Prüfung `tts_pruef.py`).
+- `dev/pc/figur2/` – Schlachtfiguren v2, per Skript in der Cloud gebaut (kein PC/GPU nötig), siehe README dort.
 - `dev/docs/` – Konzepte (`konzept_*.md`), Audits, Leitlinie `design_leitlinie.md`, Verlauf `verlauf.md`.
 - `dev/BACKLOG.md` – offene Themen und Entscheidungen. **Zuerst lesen.**
 

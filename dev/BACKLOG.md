@@ -1,8 +1,14 @@
-# Backlog – Imperium der Epochen 2 (Stand 05.11.2026, v242 veröffentlicht)
+# Backlog – Imperium der Epochen 2 (Stand 22.12.2026, v245)
 
 > **Ableger Städte Roms** (Stadtaufbau, seit 31.10.): eigener Backlog in `dev/staedte/BACKLOG.md`, Konzept `dev/staedte/docs/konzept.md`.
 
-## ZUERST – Stand 05.11. abends (v242 veröffentlicht)
+## ZUERST – Stand 22.12. (v245): Grafik mit neuer KI
+- **Figuren v2** (`dev/pc/figur2/README.md`): neue Truppe = wenige Zeilen in `kits.py`, Bau in der Cloud (~12 s je Figur), danach `einheiten_karte_bauen.js`, `sync_schlacht.js`, `off_schlacht.js --ver`. Ansicht: `proto/figuren_ansicht.html` („Waffensaal“). 57 Truppen, Pferd, Elefant.
+- Echtzeitschlacht läuft jetzt in Epoche 0–2 (`eschGeeignet`), weiter hinter dem Schalter, ohne Mauern.
+- **Moritz prüfen (iPad):** Bildrate auf „Mittel“, vor allem im Wald (sonst `STUFEN.mittel.nahR` 45→30), Stärke der Bogenreiter und Pikeniere (Balance nicht untersucht).
+- **Nächste Schritte:** (1) Epoche 3–4: Muskete, Arkebuse, Bajonett, Kanone (Clips laden/schießen, Rauch), Amerika-Kits; (2) mittelalterliche Geschütze statt Balliste (Katapult, Blide); (3) Kampagnenkarte mit derselben Pipeline: Heerfiguren, 33 fehlende Kulturhäuser, Steinbrücke (`dev/docs/audit_3d.md`); (4) Mauern/Belagerung R8b.
+
+## Stand 05.11. abends (v242 veröffentlicht)
 - **Hannibal-Kampagne komplett veröffentlicht** (v234 H1 Akt I, v235 H2 Pass/Kelten, v236 H3 Cannae/Fabius/Rat, v237 H4 Hasdrubal/Zama/Enden, v238 Prüfung, v239–v241 Nachbesserungen). Tests hn1–hn4_t.js, Bot-Spieler hn_kampagne_t.js (20–35 Min), Bericht `dev/docs/pruef_hannibal_kampagne.md`. iPad nicht getestet.
 - v238: Rom nahm Karthago in Runde 13–15 (`hnNoLand`), Held-Heer still gelöscht, Herrscher „Hannibal Barkas“ starb, Rhone-Umweg, Pass-Ziel 1/2. v239: Ankunft Poebene ohne Zwangskampf (Ziel mit bester Aussicht, Insubrer Garnison ×0,6, sonst Lager am Pass), Cannae-Text ohne Jahreszahl, Rats-Countdown sichtbar. v240: Knopf „Söldner“ (200 Gold +60, 1×/Runde). v241: fremde KI greift Roms Italien vor Akt IV nicht an (`hnNoIt`). v242 (alle Geschichten): Altern nach Szenario-ypt (`AGE_TURN`, Test age_t.js).
 - **Moritz bewerten beim Spielen:** Sold ×0,5 in Italien, Boten +10 Gunst, Frist vor Abberufung, Seeweg-Ausnahme Süditalien, Söldnerpreis, Elefanten-Schrecken jetzt auch KI gegen KI.

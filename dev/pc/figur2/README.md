@@ -16,3 +16,5 @@ Git-Verlauf: `git show 46a01a3:dev/proto/figuren/k_A1_hastatus.json`.
 - `teile.py` Ausrüstung, `malen.py` Materialien (Stoff, Leder, Bronze, Eisen, Kettengeflecht, Haut …), `backen2.py` Atlas und Texturen, `netz.py` Werkzeuge.
 - Drei Stufen: nah 6.500–9.900 Dreiecke, mittel 1.700, fern 480; Schatten immer aus der Fernstufe. Grenzen je Grafikstufe: `f0/f1/fmax` in `STUFEN`.
 - Tönung in Volksfarbe über Maske (1 Stoff, 2 Schild bzw. Fell beim Pferd). Material `F2.material` im Schlachtkern (`dev/proto/schlacht_spiel.html`), Kopie `dev/proto/figur2.js` für die Ansichtsseite `dev/proto/figuren_ansicht.html`.
+
+Nach `bewegung.py` noch `python3 reiterbogen.py ../../proto/figuren/b2_r_bogen.json` (Clip „bogen_reiter“, Bogenschuss im Sattel).
