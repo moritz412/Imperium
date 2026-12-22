@@ -5,6 +5,7 @@
 ## VORSCHLÄGE SPIELSYSTEME (22.12.): `dev/docs/vorschlaege_spielsysteme.md` – wartet auf Antworten von Moritz, vorher nichts davon bauen
 
 ## PRIORITÄTEN (22.12., Auftrag Moritz): `dev/docs/plan_rundes_spiel.md` – **zuerst lesen**, Europa zuerst, Pakete 1–6 der Reihe nach
+- Test offen: `schlacht_elefant_t.js` wird in der Cloud nicht fertig (Zeitgrenze), `schlacht_verst_t.js` nicht gelaufen. Prüfen: Einheit hängt am Gehöft, wenn das Ziel im Hof liegt (Vergleich mit v245 steht aus).
 - **Stand v246:** Paket 1a/1b erledigt, 1c teilweise (Gegner hält Höhen, umfasst). **Als Nächstes:** Reiter und Elefanten ins neue Kampfmodell (gemischte Heere verlieren noch 30–50 %), Rom gegen Karthago ausgleichen (KI gegen KI 1 : 7), danach Schalter „Test“ weg. Paket 2 zur Hälfte (offen: Heerfiguren, Boden der Karte, Städte).
 - Weitere Rückmeldung 22.12.: Angriffe von Bogen, Pferd und Schwert passten nicht → in v246 neu gebaut.
 - Rückmeldung Moritz zu v245 (iPad): „Sieht super aus“. Später: **Pferde sehen noch etwas komisch aus, manche Bewegungen leicht holprig**. Schlachtfeld: „nur grün“, sehr simpel, Höhe fehlt; soll grob zur Provinz passen. Schlachten: kein Zusammentreffen von Knäueln, realistisch, durchgerechnet.
