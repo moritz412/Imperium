@@ -6254,6 +6254,28 @@ async function figurLaden(id,i,n,ladeBar){   // Figuren v2: Netze, 3 Texturen, B
   await new Promise(r=>setTimeout(r,8));
   pk.bew=BEW[pk.clips];pk.clips=pk.bew.clips.map(c=>Object.assign({},c));pk.tex=tex;kitBauen(KIT.length,pk,id);GELADEN[id]=true;ladeBar((i+1)/n);
 }
+/* Stadt hinter dem Verteidiger (22.12.): OPT.gelaende.mauer={seite,stufe,ep,art}. Nur Kulisse außerhalb des Feldes: Mauer mit Türmen und Tor, dahinter ansteigende Dächer; eine Zeichnung */
+const STADTWAND=(function(){
+  const W=GEL&&GEL.mauer;if(!W)return null;let sd=(W.ep*97+(GEL.saat||1)*31)%9973;const zf=()=>{sd=(sd*7919+17)%9973;return sd/9973;};
+  const P=[],Nn=[],Cc=[],M=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),dz=W.seite===0?-1:1,lz=x=>dz*(FELD_Z+30+x*x/1500);
+  const add=(g,x,y,z,ry,c,k)=>{g=g.index?g.toNonIndexed():g;M.compose(new THREE.Vector3(x,y,z),q.setFromEuler(e.set(0,ry,0)),new THREE.Vector3(1,1,1));g.applyMatrix4(M);const a=g.attributes.position.array,n=g.attributes.normal.array;k=k||1;
+    for(let i=0;i<a.length;i++){P.push(a[i]);Nn.push(n[i]);}for(let i=0;i<a.length/3;i++){const v=k*(.94+.12*zf());Cc.push(c[0]*v,c[1]*v,c[2]*v);}};
+  const lin=(a,b,c)=>[a,b,c].map(v=>Math.pow(v/255,2.2)),B=THREE.BoxGeometry,Z=THREE.CylinderGeometry,holz=W.art==='holz',nz=W.ep>=3;
+  const st=GKL==='wueste'?lin(206,176,130):holz?lin(122,96,68):lin(186,170,142),dk=lin(64,52,42),putz=GKL==='wueste'||W.ep===0?[lin(196,178,146),lin(184,162,128),lin(206,192,164)]:[lin(178,166,144),lin(160,146,124),lin(190,180,160)],dach=holz?[lin(116,96,62),lin(104,86,56)]:GKL==='wald'||GKL==='schnee'?[lin(92,74,62),lin(110,62,48),lin(82,80,82)]:[lin(150,84,58),lin(136,74,52),lin(162,98,70)];
+  const h=(nz?5.2:holz?4.6:6.4)+W.stufe*.8,seg=17;let hin=[];
+  for(let i=-15;i<=15;i++){const x=i*seg,z=lz(x),x1=x+seg,z1=lz(x1),mx=(x+x1)/2,mz=(z+z1)/2,ry=-Math.atan2(z1-z,x1-x),y=H(Math.max(-FELD_X,Math.min(FELD_X,mx)),dz*FELD_Z),L=Math.hypot(x1-x,z1-z)+.4;if(i===15)break;
+    if(i!==0)add(new B(L,h+3,nz?5:2.6),mx,y+h/2-1.5,mz,ry,st);
+    if(!nz&&i!==0)for(let k=0;k<7;k++)add(new B(1.25,1.1,.7),mx+(k-3)*2.4*Math.cos(ry),y+h+.55,mz-(k-3)*2.4*Math.sin(ry)-dz*.9,ry,st,.96);
+    if(i%3===0&&i!==0){const th=h+(nz?.6:3.2);if(nz)add(new Z(6.5,8.5,th+3,5),x,y+th/2-1.5,z-dz*3,.3,st,.95);else if(W.ep>=1&&!holz){add(new Z(3.4,3.8,th+3,10),x,y+th/2-1.5,z,0,st,.95);if(W.ep===2)add(new THREE.ConeGeometry(4.1,4.6,10),x,y+th+2.3,z,0,dach[0]);}else{add(new B(6,th+3,6),x,y+th/2-1.5,z,ry,st,.95);add(new THREE.ConeGeometry(5,2.4,4),x,y+th+1.2,z,ry+PI/4,dach[0]);}}
+    if(i===0){for(const u of[-1,1]){add(new B(5.5,h+6,6.5),mx+u*5.6,y+(h+6)/2-1.5,mz,0,st,.97);if(!nz)add(new THREE.ConeGeometry(4.6,2.6,4),mx+u*5.6,y+h+5.8,mz,PI/4,dach[0]);}add(new B(6.2,h-1.6,3),mx,y+h-.6,mz,0,st);add(new B(5.6,5.4,.5),mx,y+2.2,mz-dz*.6,0,dk);}}
+  for(let k=0;k<190;k++){const x=(zf()-.5)*470,t=zf(),z=lz(x)+dz*(9+t*78),y=H(Math.max(-FELD_X,Math.min(FELD_X,x)),dz*FELD_Z)+t*(holz?3:9),b=5+zf()*6,tb=5+zf()*4,hh=(nz?6.5:4.2)+zf()*3.4,ry=(zf()-.5)*.5+(zf()<.5?0:PI/2);if(hin.some(q=>Math.hypot(q[0]-x,q[1]-z)<7.5))continue;hin.push([x,z]);
+    add(new B(b,hh+6,tb),x,y+hh/2-3,z,ry,putz[k%3]);const g=new Z(.01,.74,1,4,1);g.rotateY(PI/4);g.scale(b*1.08,2+zf()*1.4,tb*1.12);add(g,x,y+hh+1.2,z,ry,dach[k%dach.length]);}
+  const gx=(zf()-.5)*150,gz=lz(gx)+dz*62,gy=H(Math.max(-FELD_X,Math.min(FELD_X,gx)),dz*FELD_Z)+9;   // ein Bau überragt die Dächer
+  if(!holz){if(W.ep===0){add(new B(26,8,16),gx,gy,gz,.1,st);for(let k=0;k<6;k++)add(new Z(.9,1,8,8),gx-11+k*4.4,gy+8,gz-dz*7,0,putz[2]);add(new B(20,8,11),gx,gy+8,gz+dz*1.5,.1,putz[2]);const g=new Z(.01,.72,1,4,1);g.rotateY(PI/4);g.scale(28,4.6,19);add(g,gx,gy+14.3,gz,.1,dach[0]);}
+    else{add(new B(12,16,26),gx,gy+4,gz,.1,st);const g=new Z(.01,.72,1,4,1);g.rotateY(PI/4);g.scale(14,8,28);add(g,gx,gy+16,gz,.1,dach[0]);for(const u of W.ep>=2?[-1,1]:[0]){add(new B(6,27,6),gx+u*6.5,gy+9.5,gz-dz*13,.1,st);add(new THREE.ConeGeometry(4.6,W.ep>=3?6:11,W.ep>=3?8:4),gx+u*6.5,gy+(W.ep>=3?26:28.4),gz-dz*13,PI/4,dach[dach.length-1]);}}}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(Nn,3));g.setAttribute('color',new THREE.Float32BufferAttribute(Cc,3));
+  const m=new THREE.Mesh(g,steinDetail(new THREE.MeshStandardMaterial({vertexColors:true,flatShading:true,roughness:.96,metalness:0}),'stein3',.5,.8));m.frustumCulled=false;m.receiveShadow=true;scene.add(m);return m;
+})();
 const KANONE=(function(){   // Feldgeschütz: Bronzerohr, Lafette mit Sporn, zwei Speichenräder (Rohr zeigt nach +z)
   const P=[],Nn=[],Cc=[],M=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler();
   const add=(g,x,y,z,rx,ry,rz,c)=>{g=g.index?g.toNonIndexed():g;q.setFromEuler(e.set(rx,ry,rz));M.compose(new THREE.Vector3(x,y,z),q,new THREE.Vector3(1,1,1));g.applyMatrix4(M);const a=g.attributes.position.array,n=g.attributes.normal.array;for(let k=0;k<a.length;k++){P.push(a[k]);Nn.push(n[k]);}for(let k=0;k<a.length/3;k++)Cc.push(c[0],c[1],c[2]);};
@@ -9105,7 +9127,7 @@ const FPSMON=(()=>{let el=null,n=0,cost=0,t0=0,last=0;
 function openGfx(){const D={leicht:['Leicht','Einfache Kartenfiguren, kein Kartenleben, keine Figurenschatten, geringere Auflösung. Für ältere Geräte.'],mittel:['Mittel','Detaillierte Figuren mit Schatten, weniger Kartenleben (Herden, Karren, Boote, Lagerfeuer).'],hoch:['Hoch','Alles an, volle Auflösung. Das Gerät wird schneller warm.']};
   showModal(`<h2>Grafik</h2><p class="plintro">Ruckelt das Spiel oder wird das iPad warm, wähle eine Stufe niedriger.</p><div class="gqc">${['leicht','mittel','hoch'].map(q=>`<button type="button" class="gqk q-${q}${GFX.q===q?' on':''}" data-gq="${q}"><span class="gqi" style="background-image:url('${pkUrl('ui_gfx_'+q)||`img/ep_${ep()}.webp`}')"></span><b>${D[q][0]}</b><small>${D[q][1]}</small>${GFX.q===q?'<span class="gqs">✓</span>':''}</button>`).join('')}</div>
   <div class="plqs"><div class="plq"><img class="uico" src="img/ui_runde.webp" alt=""><div class="plt"><b>Leistungsanzeige</b><small>Zeigt die Bilder pro Sekunde am Kartenrand.</small></div><div class="plc"><label class="sw"><span>An</span><input type="checkbox" id="gFps"${GFX.fps?' checked':''}></label></div></div>
-  <div class="plq"><img class="uico" src="img/ui_hof.webp" alt=""><div class="plt"><b>Echtzeitschlacht mit Einzelsoldaten</b><small>Einzelne Soldaten, Reiterei, Fernkampf. Alle Epochen, ohne Mauern. Braucht mehr Leistung, auf dem iPad noch nicht getestet.</small></div><div class="plc"><label class="sw"><span>An</span><input type="checkbox" id="gEsch"${ESCFG.an?' checked':''}></label></div></div>
+  <div class="plq"><img class="uico" src="img/ui_hof.webp" alt=""><div class="plt"><b>Echtzeitschlacht mit Einzelsoldaten</b><small>Einzelne Soldaten, Reiterei, Fernkampf. Alle Epochen; der Sturm auf Mauern läuft noch in der älteren Schlacht. Braucht mehr Leistung, auf dem iPad noch nicht getestet.</small></div><div class="plc"><label class="sw"><span>An</span><input type="checkbox" id="gEsch"${ESCFG.an?' checked':''}></label></div></div>
   <div class="plq"><img class="uico" src="img/ui_hilfe.webp" alt=""><div class="plt"><b>Schwierigkeit der Schlachten</b><small>Gilt nur für den Gegner in der neuen Echtzeitschlacht.</small></div><div class="plc"><div class="seg" id="gBd">${BDIFF_N.map((n,i)=>`<button data-gbd="${i}" class="${i===(S?bdiffNow():startBDiff)?'on':''}">${n}</button>`).join('')}</div></div></div></div>`,[]);
   document.querySelectorAll('[data-gq]').forEach(b=>b.onclick=()=>{GFX.q=b.dataset.gq;BRIDGEG=null;RIV_KN=-1;try{applyKnown();}catch(e){}gfxSave();gfxApply();openGfx();});
   $('#gFps').onchange=e=>{GFX.fps=e.target.checked;gfxSave();FPSMON.show(GFX.fps);};
@@ -13992,6 +14014,7 @@ const RUL_TRAITS={
 // v256 (22.12.): Forschung beginnt mit der Entscheidung (mögliche Techniken als Bildkarten), Weg zur nächsten Epoche schmal; Waren als Regal, drei klare Aussagen statt Ringe, Horten im Warenblatt.
 // v257 (22.12.): Echtzeitschlacht in allen fünf Epochen – Musketiere, Kürassiere, Linieninfanterie, Grenadiere, Ulanen, orientalische und ostasiatische Schützen, Feldgeschütze; Musketenfeuer mit Pulverdampf, Salve und Bajonett, eigene KI und Klänge. Gefallene liegen auf dem Boden (schwebten bisher).
 // v258 (22.12.): Uniformfarben je Reich ab der Frühen Neuzeit (gleiche Farbe: Gegner trägt die zweite); Karte: Baugerüst, Straßen und Belagerungsspuren im Stadtmaßstab, Heerfiguren heller.
+// v259 (22.12.): Schlacht vor den Toren – befestigte Städte ohne sturmreife Mauern werden in der neuen Echtzeitschlacht ausgefochten, die Stadt steht im Hintergrund (Mauer, Türme, Dächer je Epoche und Volk); Garnison dort standhafter. Der Sturm selbst läuft weiter in der alten Schlacht.
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
@@ -24654,7 +24677,8 @@ function eschGewollt(){try{if(/[?&]eschlacht=1(&|$)/.test(location.search))retur
 function eschGeeignet(a,ti){
   try{if(ESCH||!eschGewollt()||!S||S.mp||typeof schlachtKern!=='function')return false;
     if(ep()>2&&[a,...armiesAt(ti)].some(x=>facCul(x.f)==='indigen'))return false;   // Völker Amerikas: noch keine eigenen Figuren
-    const P=S.prov[ti];if((P.b.walls||0)>0&&P.gar>0)return false;   // Mauern: alte Schlacht (Leitern, Tore)
+    const P=S.prov[ti];if((P.b.walls||0)>0&&P.gar>0&&stormOk(a.f,ti,a))return false;   // Sturm auf die Mauer: alte Schlacht; vorher treffen sich die Heere vor den Toren (22.12.)
+       // Mauern: alte Schlacht (Leitern, Tore)
     return!!window.WebGLRenderingContext;}catch(e){return false;}
 }
 const eschMult=(f,ga,role)=>{try{return{atk:(hasTech(f,'drill')?1.1:1)*(1+techBonus(f,'atk'))*(1+genFx(ga,'atk')+(role==='cav'?genFx(ga,'cav'):0)),def:(hasTech(f,'iron')?1.1:1)*(1+techBonus(f,'def'))*(1+genFx(ga,'def')),mor:genFx(ga,'mor')};}catch(e){return{atk:1,def:1,mor:0};}};
@@ -24667,7 +24691,7 @@ function wetterVon(ti){   // Wetter einer Provinz in dieser Runde: fest je Runde
 }
 function eschDesc(sp,seite){   // Kampagnen-Einheit oder Garnison -> Beschreibung für schlachtEinheit (x, z kommen aus eschAufstellen)
   const f=sp.f,cu=facCul(f)||'latein';
-  if(sp.mil)return{s:seite,volk:f,kultur:cu,rolle:'spear',epoche:ep(),mann:sp.men,name:'Garnison',mil:1,minFig:8,mult:{atk:0.85,def:0.85}};
+  if(sp.mil)return{s:seite,volk:f,kultur:cu,rolle:'spear',epoche:ep(),mann:sp.men,name:'Garnison',mil:1,minFig:8,mult:{atk:0.85,def:0.85+.07*(sp.mw||0),mor:4*(sp.mw||0)}};
   const u=sp.ref;
   return{s:seite,volk:f,kultur:cu,rolle:u.r,variante:u.v||undefined,epoche:ep(),ausruestungEpoche:u.ep==null?0:u.ep,mann:u.men,waffen:u.wpn||0,ruestung:u.arm||0,tier:u.tier?1:0,rang:rankOf(u),minFig:8,mult:eschMult(f,sp.ga,u.r)};
 }
@@ -24691,7 +24715,7 @@ function eschStart(args){
   const ctx=startAttackCtx(a,ti),P=S.prov[ti];
   const atk=a.units.map(u=>({ref:u,f:a.f,ga:a})),def=[];
   for(const d of ctx.defArmies)for(const u of d.units)def.push({ref:u,f:d.f,ga:d});
-  if(P.gar>0){const n=clamp(Math.ceil(P.gar/7),1,3);for(let i=0;i<n;i++)def.push({mil:true,f:P.owner,ga:ctx.defArmies[0]||null,men:Math.max(20,Math.min(150,Math.round(120*(P.gar/n)/7)))});}
+  if(P.gar>0){const n=clamp(Math.ceil(P.gar/7),1,3);for(let i=0;i<n;i++)def.push({mil:true,f:P.owner,ga:ctx.defArmies[0]||null,men:Math.max(20,Math.min(150,Math.round(120*(P.gar/n)/7))),mw:P.b.walls||0});}
   const reA=[],reD=[];for(const x of ctx.attRe)for(const u of x.units)reA.push({ref:u,f:x.f,ga:x});for(const x of ctx.defRe)for(const u of x.units)reD.push({ref:u,f:x.f,ga:x});
   const mine=(playerAttacker?atk:def).concat(playerAttacker?reA:reD),foe=(playerAttacker?def:atk).concat(playerAttacker?reD:reA);
   const tags=[],weg=[0,0];
@@ -24725,6 +24749,7 @@ function eschStart(args){
     const fer=ft&&ft.fert||3,wa=kl==='wueste'?0:Math.max(0.06,Math.min(0.8,fg*1.05*(kl==='steppe'?0.4:1)+mg*0.25)),ak=(kl==='wueste'||mg>0.42)?0:Math.max(0,Math.min(0.75,(fer-1)*0.17*(1-fg*0.6)*(kl==='steppe'?0.4:1)));
     const cul0=(()=>{try{return facCul(P.owner)||'';}catch(e){return'';}})();
     gel={typ:ty,klima:kl,saat:ti*131+(S.turn||0),kueste:!!(ft&&ft.coast)&&((ti*37+(S.turn||0)*13)%5<2),wald:wa,acker:ak,jahr:se,vorteil:playerAttacker?1:0,name:pd.city||pd.name,dorf:/kelt|german|brit|nord|slaw|thrak|iber/.test(cul0)?'kelt':undefined};   // Landschaft III (22.12.): Verteidiger hält den Höhenzug
+    if((P.b.walls||0)>0||lvlOf(ti)>=3)gel.mauer={seite:playerAttacker?1:0,stufe:Math.max(1,P.b.walls||0),ep:ep(),art:ep()<=1&&!(P.b.walls>1)&&/kelt|german|nord|slaw|thrak|brit/.test(cul0)?'holz':'stein'};
     gel.wetter=wetterVon(ti);   // dasselbe Wetter, das die Karte zeigt
     if(ty!=='mountain'){   // Fluss wie in der alten Schlacht: Provinz am Fluss (RIVER_PTS nahe der Hauptstadt / Angriff über einen Fluss), sonst 10 % Zufall
       const cap=CAP[ti],nearR=(cap&&RIVER_PTS.some(q=>Math.hypot(q[0]-cap.x,q[1]-cap.z)<0.9))||!!(ctx&&ctx.res&&ctx.res.river);
@@ -24819,7 +24844,7 @@ function startBattle(args){const{a,ti,playerAttacker,done}=args;
   const ctx=startAttackCtx(a,ti),P=S.prov[ti];
   const atk=a.units.map(u=>({ref:u,f:a.f,role:u.r,ga:a}));
   const def=[];for(const d of ctx.defArmies)for(const u of d.units)def.push({ref:u,f:d.f,role:u.r,ga:d});
-  if(P.gar>0){const n=clamp(Math.ceil(P.gar/7),1,3);for(let i=0;i<n;i++)def.push({mil:true,f:P.owner,role:'spear',men:Math.max(20,Math.min(150,Math.round(120*(P.gar/n)/7)))});}
+  if(P.gar>0){const n=clamp(Math.ceil(P.gar/7),1,3);for(let i=0;i<n;i++)def.push({mil:true,f:P.owner,role:'spear',men:Math.max(20,Math.min(150,Math.round(120*(P.gar/n)/7))),mw:P.b.walls||0});}
   const B={ctx,ti,done,attSide:playerAttacker?0:1,units:[],t:0,limit:480,paused:true,speed:1,sel:new Set(),arrows:[],hits:[],aiT:0,aiAggro:false,ended:false,uiT:0,markT:0,
     enemyF:playerAttacker?P.owner:a.f};
   BATTLE=B;
