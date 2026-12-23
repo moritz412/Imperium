@@ -84,7 +84,7 @@ const mk = (s, rolle, x, z, extra) => Object.assign({ s, volk: s ? 'karthago' : 
   // ---------------- Teil B: ?verst=1 ----------------
   p = await neueSeite(`http://localhost:${PORT}/dev/proto/schlacht_spiel.html?g=niedrig&verst=1`);
   const sb = await p.evaluate(() => ({ n: SCHLACHT.units.length, w: SCHLACHT.units.filter(u => u.state === 'wartet').length }));
-  ok('?verst=1: 24 Einheiten, 4 wartend', sb.n === 24 && sb.w === 4, JSON.stringify(sb));
+  ok('?verst=1: 18 Einheiten, 4 wartend', sb.n === 18 && sb.w === 4, JSON.stringify(sb));
   await p.evaluate(() => { SCHLACHT.kiSeiten(true, true); SCHLACHT.start(); SCHLACHT.tempo(8); });
   let m0 = 0, m1 = 0, vor = false, ende = false; const tB = Date.now();
   while (Date.now() - tB < 400000) {
@@ -99,7 +99,7 @@ const mk = (s, rolle, x, z, extra) => Object.assign({ s, volk: s ? 'karthago' : 
   ok('?verst=1: höchstens 10 je Seite gleichzeitig', m0 <= 10 && m1 <= 10, 'max ' + m0 + '/' + m1);
   ok('?verst=1: keine Ankunft vor 58 s', !vor);
   ok('?verst=1: mindestens eine Verstärkung eingetroffen', arr.some(x => x[2] >= 60), JSON.stringify(arr));
-  const e2 = await p.evaluate(() => SCHLACHT.ergebnisDaten(false)); ok('?verst=1: Ergebnisdaten mit allen 24 Einheiten', e2.einheiten.length === 24, 'n=' + e2.einheiten.length);
+  const e2 = await p.evaluate(() => SCHLACHT.ergebnisDaten(false)); ok('?verst=1: Ergebnisdaten mit allen 18 Einheiten', e2.einheiten.length === 18, 'n=' + e2.einheiten.length);
   await p.close();
   ok('Keine Seitenfehler', fehler.length === 0, fehler.slice(0, 3).join(' | '));
   await b.close(); console.log(R.filter(x => !x).length ? 'FEHLER: ' + R.filter(x => !x).length : 'ALLES OK', '(' + R.length + ' Prüfungen)'); process.exit(R.every(x => x) ? 0 : 1);

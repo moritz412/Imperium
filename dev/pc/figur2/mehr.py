@@ -5,7 +5,7 @@ import sys, json, glob, os, numpy as np
 from scipy.spatial.transform import Rotation as Ro, Slerp
 from figur import WAFFE
 from angriffe import Fig
-NEU = ('ueberkopf', 'tiefstich', 'draengen', 'niederstoss', 'bruell', 'sterben_wurf', 'sterben_dreh', 'sterben_langsam')
+NEU = ('ueberkopf', 'tiefstich', 'draengen', 'niederstoss', 'bruell', 'sterben_wurf', 'sterben_dreh', 'sterben_langsam', 'testudo_dach', 'testudo_vorn', 'testudo_links', 'testudo_rechts')
 glatt = lambda t: t * t * (3 - 2 * t)
 def kuerze(F):
     alt = [c for c in F.d['clips'] if c['n'] in NEU]
@@ -71,5 +71,12 @@ def alles(ordner, ax_schwert):
             F.schreibe('ausweichen', s1 + [(.34, M((22, -24, 14), -.26, .10, ((.35, -.45, -.70), (-.10, -.98, .10)), ((-.55, .10, -.80), (-.30, -.85, .10))), 'schnell'), (.58, M((18, -16, 10), -.24, .12, ((.35, -.45, -.70), (-.10, -.98, .10)), ((-.5, .1, -.8), (-.3, -.85, .1))), 'weich'), (1, b, 'weich')])
             deck = ((.20, -.86, -.12), (-.42, -.62, .62)); F.schreibe('abwehr_schild', s1 + [(.26, M((26, 12, 0), .10, .13, deck, ((-.45, .45, -.75), (-.15, -.92, .10))), 'schnell'), (.44, M((20, 4, 0), .02, .17, deck, ((-.45, .48, -.74), (-.15, -.92, .05))), 'weich'), (.6, M((22, 8, 0), .06, .14, deck, ((-.45, .45, -.75), (-.15, -.92, .10))), 'weich'), (1, b, 'weich')])
             if ax is not WAFFE: F.schreibe('parade', s1 + [(.34, M((20, -4, -4), .04, .07, ((.30, -.55, -.70), (-.10, -.98, .10)), ((-.30, -.80, .20), (.45, -.55, .65)), (.75, -.25, .60)), 'schnell'), (.55, M((14, -8, -4), -.02, .09, ((.30, -.55, -.70), (-.10, -.98, .10)), ((-.35, -.72, .12), (.42, -.50, .70)), (.80, -.10, .58)), 'weich'), (1, b, 'weich')])
+        if art in ('schwert', 'lang', 'speer', 'wurf'):   # Schildkröte: Beine gehen langsam, Schild über dem Kopf, vor dem Leib oder zur Seite
+            g = F.cl['gehen']; rx = lambda w: Ro.from_euler('x', w, degrees=True).as_matrix(); rz = lambda w: Ro.from_euler('z', w, degrees=True).as_matrix()
+            for name, l, dreh, neig in (('testudo_dach', ((.42, -.50, .62), (-.62, -.10, .72)), rx(-84), 10), ('testudo_vorn', ((.22, -.52, -.82), (-.35, -.92, .12)), rx(-6), 14), ('testudo_links', ((.62, -.30, -.72), (.42, -.80, .22)), rz(78), 8), ('testudo_rechts', ((-.10, -.72, -.68), (-.92, -.30, .10)), rz(-78), 8)):
+                c = anlegen(F, name, g['len'], True)
+                for j in range(g['len']):
+                    f = g['row'] + j; G, h = F.haltung(f, (0, neig, 0), reiter=True, arme={'Left': l, 'Right': ((-.30, .30, -.90), (-.10, -.92, -.05))}); L0 = F.mats(f0)[0][F.ix['LeftHand']]; F.dreh(G, 'LeftHand', dreh @ L0 @ G[F.ix['LeftHand']].T)
+                    F.q[c['row'] + j] = Ro.from_matrix(G).as_quat(); F.hip[c['row'] + j] = h
         F.sichere(p); print(art, F.d['h'], 'fertig')
 if __name__ == '__main__': alles(sys.argv[1], np.load(sys.argv[2] if len(sys.argv) > 2 else '/home/claude/fig/koerper_eu.npz')['A_schwert'])

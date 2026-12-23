@@ -871,7 +871,7 @@ const WA=GEL&&GEL.mauer&&GEL.mauer.sturm?(function(){const M=GEL.mauer,holz=M.ar
   const max=(holz?70:100)+M.stufe*(holz?20:40),sch=Math.max(0,Math.min(1,+M.schaden||0));for(let k=-3;k<=3;k++)w.L.push({k,x:k*17,max:k?max:max*.8,hp:(k?max:max*.8)*(1-sch*.6),offen:false,leiter:false,stein:0});return w;})():null;
 const wandD=z=>WA.s*z-WA.z0,wandZ=d=>WA.s*(d+WA.z0);
 function wandReset(){const sch=Math.max(0,Math.min(1,+GEL.mauer.schaden||0));WA.o.length=0;WA.towU=WA.towQ=null;for(const q of WA.L){q.hp=q.max*(1-sch*.6);q.offen=q.leiter=false;q.stein=0;}if(WA.neu)WA.neu(null);if(sch>=.75)wandOffen(WA.L[sch>.9?1:5]);}
-function wandOffen(q){if(q.offen)return;q.offen=true;q.hp=0;q.leiter=false;for(let i=WA.o.length-1;i>=0;i--)if(WA.o[i].q===q)WA.o.splice(i,1);WA.o.push({q,x:q.x,hw:q.k?5.2:2.9,art:q.k?'bresche':'tor'});if(WA.neu)WA.neu(q);}
+function wandOffen(q){if(q.offen)return;if(!q.k&&phase==='schlacht')setTimeout(()=>{if(!abbauT)augenblick('tor',q.x);},250);q.offen=true;q.hp=0;q.leiter=false;for(let i=WA.o.length-1;i>=0;i--)if(WA.o[i].q===q)WA.o.splice(i,1);WA.o.push({q,x:q.x,hw:q.k?5.2:2.9,art:q.k?'bresche':'tor'});if(WA.neu)WA.neu(q);}
 function wandLeiter(q,turm){if(q.offen||q.leiter)return;ereignis('leiter',q.x,wandZ(-2));q.leiter=true;if(turm)WA.towQ=q;WA.o.push({q,x:q.x,hw:turm?2.6:3.4,art:'leiter',turm:!!turm});if(WA.neu)WA.neu(q);}
 function wandBei(x,rand,fest){for(let i=0;i<WA.o.length;i++){const o=WA.o[i];if(fest&&o.art==='leiter')continue;if(Math.abs(x-o.x)<o.hw+rand)return o;}return null;}
 function wandZiel(sx,sz,tx,tz,fest){   // Mauer zwischen Standort und Ziel -> Zwischenpunkt _fx,_fz (wie furtZiel); fest = Reiter, Geschütze, Elefanten (keine Leitern)
@@ -2164,9 +2164,9 @@ const CN=['stehen','gehen','laufen','fliehen','stehen_bereit','kampf_bereit','sc
   'abwehr_schild','parade','ausweichen','treffer','sterben_vorn','sterben_hinten','jubeln',
   'speerwurf','schleuder','bogen','schild_hoch','gehen_b','laufen_b','stehen_b','schlag_a_b','schlag_b_b','sterben_knie',
   'stolpern','reiten','lanze_gesenkt','stoss_reiter','schlag_reiter','treffer_reiter','wurf_reiter','sarissa_bereit','sarissa_stoss','gehen_sarissa','bogen_reiter',
-  'ueberkopf','tiefstich','draengen','niederstoss','bruell','sterben_wurf','sterben_dreh','sterben_langsam'];
+  'ueberkopf','tiefstich','draengen','niederstoss','bruell','sterben_wurf','sterben_dreh','sterben_langsam','testudo_dach','testudo_vorn','testudo_links','testudo_rechts'];
 const CN_ERSATZ={gehen_b:'gehen',laufen_b:'laufen',stehen_b:'stehen_bereit',schlag_a_b:'schlag_a',schlag_b_b:'schlag_b',sterben_knie:'sterben_vorn',schild_hoch:'stehen_bereit',
-  stolpern:'treffer',reiten:'stehen',lanze_gesenkt:'stehen',stoss_reiter:'schlag_a',schlag_reiter:'schlag_a',treffer_reiter:'treffer',wurf_reiter:'speerwurf',sarissa_bereit:'kampf_bereit',sarissa_stoss:'stoss_speer',gehen_sarissa:'gehen',bogen_reiter:'wurf_reiter',ueberkopf:'schlag_b',tiefstich:'schlag_a',draengen:'kampf_bereit',niederstoss:'schlag_b',bruell:'kampf_bereit',sterben_wurf:'sterben_hinten',sterben_dreh:'sterben_vorn',sterben_langsam:'sterben_knie'};   // fehlt ein Clip im Paket
+  stolpern:'treffer',reiten:'stehen',lanze_gesenkt:'stehen',stoss_reiter:'schlag_a',schlag_reiter:'schlag_a',treffer_reiter:'treffer',wurf_reiter:'speerwurf',sarissa_bereit:'kampf_bereit',sarissa_stoss:'stoss_speer',gehen_sarissa:'gehen',bogen_reiter:'wurf_reiter',ueberkopf:'schlag_b',tiefstich:'schlag_a',draengen:'kampf_bereit',niederstoss:'schlag_b',bruell:'kampf_bereit',sterben_wurf:'sterben_hinten',sterben_dreh:'sterben_vorn',sterben_langsam:'sterben_knie',testudo_dach:'schild_hoch',testudo_vorn:'schild_hoch',testudo_links:'schild_hoch',testudo_rechts:'schild_hoch'};   // fehlt ein Clip im Paket
 /* Reiterpakete (haben den Clip „reiten“): die Fußclips werden durch Sitzclips ersetzt, damit der übrige Kampfcode unverändert bleibt */
 const RIT={stehen:'reiten',gehen:'reiten',laufen:'reiten',fliehen:'reiten',stehen_bereit:'reiten',kampf_bereit:'reiten',stehen_b:'reiten',gehen_b:'reiten',laufen_b:'reiten',schild_hoch:'reiten',
   parade:'reiten',abwehr_schild:'reiten',ausweichen:'reiten',jubeln:'reiten',treffer:'treffer_reiter',schlag_a:'stoss_reiter',schlag_a_b:'stoss_reiter',schlag_b:'schlag_reiter',schlag_b_b:'schlag_reiter',
@@ -2262,7 +2262,7 @@ function einheitenAnlegen(){
       lebend:np,kaempfend:0,muede:0,hoehe:0,dAcc:0,linie:!K.reit&&!K.ele&&!K.art,lnN:0,nahE:-1,lueck:2,ringT:0,ringZ:16+Math.random()*10,pauseT:0,stoss:false,wendT:0,
       gen:r.tag==='gen',gname:r.fname||'Feldherr',auraW:Math.max(1,Math.min(1.6,r.aura||1)),genId:-1,genAlive:false,genHP0:1,genWund:false,aura:0,m0:K.mor,anfT:0,festT:0,druck:0,kiW:0,reserve:false,fern:K.fern||null,fBef:-1,fZ:-1,plaenk:true,rueck:false,zurueck:false,beschuss:0,schiessT:0,mun:K.fern?K.fern.vorrat*np:0,munS:0,eng:true,fk:1,gef:0,weichT:0,fa:null,faV:1,faNoRun:false,salveT:0,salveVerbr:false,vers:false,aufT:0};
     if(r.f0!=null)u.f=r.f0;
-    if(r.verst){u.state='wartet';u.ank={t:Math.max(0,+r.verst.t||60),rand:r.verst.rand==='links'||r.verst.rand==='rechts'?r.verst.rand:'hinten'};}
+    if(r.verst){u.state='wartet';u.ank={t:Math.max(0,+r.verst.t||60),rand:['links','rechts','ruecken'].includes(r.verst.rand)?r.verst.rand:'hinten',grp:r.verst.grp,heer:r.verst.heer||''};}
     U.push(u);
     for(let s=0;s<np;s++){
       const id=i*PRO+s;
@@ -2295,8 +2295,8 @@ function slotPos(u,s,id){   // Weltposition des Platzes s -> _tx,_tz ; lockert s
   if(WA&&u.wehr){const n=Math.max(1,Math.ceil(u.np/2)),c=s%n,rw=(s/n)|0,ab=Math.min(.86,14.5/n);_tx=u.wehr.x+(c-(n-1)/2)*ab+(rw?.2:0)+sJX[id]*.3;_tz=wandZ(.05+rw*.85);return;}
   const br=u.br,col=s%br,row=(s/br)|0,L=u.loose;
   const fk=u.fk;
-  const lx=(col-(br-1)/2)*u.abx*fk*(1+.10*L)+((row&1)?.3:-.3)+sJX[id];
-  const lz=((u.tief-1)/2-row)*u.abz*fk*(1+.35*L)-row*.25*L+sJZ[id];
+  const tz=u.fa==='schildkroete',lx=tz?(col-(br-1)/2)*u.abx*fk+sJX[id]*.12:(col-(br-1)/2)*u.abx*fk*(1+.10*L)+((row&1)?.3:-.3)+sJX[id];   // Schildkröte: Mann an Mann, ohne Versatz
+  const lz=tz?((u.tief-1)/2-row)*u.abz*.8+sJZ[id]*.12:((u.tief-1)/2-row)*u.abz*fk*(1+.35*L)-row*.25*L+sJZ[id];
   const c=Math.cos(u.f),sn=Math.sin(u.f);
   _tx=u.cx+lx*c+lz*sn;_tz=u.cz-lx*sn+lz*c;
 }
@@ -3020,10 +3020,19 @@ function regieSchritt(dt){
 }
 // Augenblicke in jeder Schlacht: höchstens drei, mit Abstand, nie während der Spieler zieht
 function augenblick(typ,i,f){
-  if(OPT.regie===false||REG||phase!=='schlacht'||AUG.n>=AUG.max||schlachtZ-AUG.z<28||selZieht()||tempoV>2)return false;
+  if(OPT.regie===false||REG||phase!=='schlacht'||KIS[0]||selZieht()||tempoV>2||typ==='flanke'&&(AUG.n>=AUG.max||schlachtZ-AUG.z<28))return false;
   if(typ==='flanke'){const a=U[sUnit[i]],b=U[sUnit[f]];if(!a.reit||a.ele||KIS[0]||b.state==='flieht'||b.lebend<12)return false;const w=Math.abs(wrap(Math.atan2(sX[i]-sX[f],sZ[i]-sZ[f])-b.f));if(w<1.2||a.augT&&schlachtZ-a.augT<60)return false;a.augT=schlachtZ;
     AUG.n++;AUG.z=schlachtZ;const x=sX[f],z=sZ[f],rx=Math.sin(a.f),rz=Math.cos(a.f),M={az,el,dist,x:ziel.x,z:ziel.z};
     return regie([{d:2.9,z:.3,f(t){REG.z=t<.6?.26:.26+.74*sanft((t-.6)/.4);const s=7.5+1.5*t;_rp.set(x-rx*(5-2*t)+rz*s,0,z-rz*(5-2*t)-rx*s);_rp.y=H(_rp.x,_rp.z)+1.6+.9*t;_rb.set(x+rx*2,H(x,z)+1.5,z+rz*2);},heim(){az=M.az;el=M.el;dist=M.dist;ziel.x=M.x;ziel.z=M.z;}}],()=>hinweis(a.name+(w>2.3?' bricht dem Feind in den Rücken!':' schlägt in die Flanke!')));}
+  const M0={az,el,dist,x:ziel.x,z:ziel.z},zur=()=>{az=M0.az;el=M0.el;dist=M0.dist;ziel.x=M0.x;ziel.z=M0.z;};
+  if(typ==='heer'){const u=U[i];AUG.z=schlachtZ;const cx=u.cx,cz=u.cz,mx=0,mz=0,l=Math.hypot(mx-cx,mz-cz)||1,vx=(mx-cx)/l,vz=(mz-cz)/l,eig=u.side===0;   // Horn, Kamera steigt hinter dem Heer auf, das Feld öffnet sich
+    return regie([{d:2.4,z:.9,fov:32,f(t){const s=7-3*t;_rp.set(cx+vx*13+vz*s,0,cz+vz*13-vx*s);_rp.y=H(_rp.x,_rp.z)+1.5;_rb.set(cx-vx*2,H(cx,cz)+1.7,cz-vz*2);}},
+      {d:3.6,z:.8,fov:44,f(t){const k=sanft(t);_rp.set(cx-vx*(9+16*k)+vz*(8-4*k),0,cz-vz*(9+16*k)-vx*(8-4*k));_rp.y=H(cx,cz)+2.6+19*k;_rb.set(cx+vx*(16+34*k),H(cx,cz)+1.5,cz+vz*(16+34*k));},heim:zur}]);}
+  if(typ==='tor'&&WA){AUG.z=schlachtZ;const x=i,a=angr()===0,s=a?1:-1,W=d=>wandZ(d*s),y0=H(x,wandZ(0));   // Sturmfahrt: Splitter und Staub, dann mit der ersten Welle hindurch in die Stadt; der Verteidiger sieht es von innen
+    if(!a)return regie([{d:3.4,z:.4,fov:40,f(t){_rp.set(x+7-3*t,y0+2.1+.6*t,W(-24+5*t));_rb.set(x,y0+2.4,W(0));},heim:zur}],()=>hinweis('Das Tor ist gefallen! Schließt die Lücke!'));
+    return regie([{d:2.2,z:.32,fov:36,f(t){_rp.set(x-5+1.5*t,y0+1.7,W(-15+3*t));_rb.set(x,y0+3-.6*t,W(0));}},
+      {d:4.4,z:.75,fov:52,f(t){const k=sanft(t);_rp.set(x+.5*Math.sin(t*9),y0+2.3+.06*Math.sin(t*26)+(k>.75?(k-.75)*14:0),W(-12+23*k));_rb.set(x+3*k,y0+2.1+.5*k,W(6+46*k));}},
+      {d:1.8,z:1,fov:45,an(){this.v=camera.position.clone();},f(t){const k=sanft(t);az=a===(WA.s>0)?PI:0;el=.5;dist=62;ziel.x=x;ziel.z=W(8);const y=H(ziel.x,ziel.z);_rp.set(x+dist*Math.sin(az)*Math.cos(el),y+dist*Math.sin(el),ziel.z+dist*Math.cos(az)*Math.cos(el)).lerp(this.v,1-k);_rb.set(x,y+1.5,ziel.z+20*(1-k)*s);},heim(){}}],()=>hinweis('Das Tor ist offen! Hinein, zum Marktplatz!'));}
   return false;
 }
 let ZIEHT=0;const selZieht=()=>performance.now()-ZIEHT<900;
@@ -3038,18 +3047,30 @@ function verstTick(){
     let w=null;for(const u of U)if(u.side===sd&&u.state==='wartet'&&(!w||u.ank.t<w.ank.t))w=u;
     if(!w)continue;
     let feld=0,leer=true;for(const u of U)if(u.side===sd&&!gone(u)){feld++;if(u.state!=='flieht')leer=false;}
-    if(leer||(schlachtZ>=w.ank.t&&feld<VERST_MAX&&schlachtZ-verstLetzt[sd]>=VERST_ABST))verstAnkunft(w);
+    if(leer||(schlachtZ>=w.ank.t&&feld<VERST_MAX&&schlachtZ-verstLetzt[sd]>=VERST_ABST)){
+      if(w.ank.grp==null)verstAnkunft(w,0,1);
+      else{const G=U.filter(u=>u.side===sd&&u.state==='wartet'&&u.ank.grp===w.ank.grp).slice(0,Math.max(1,VERST_MAX-feld));G.forEach((u,k)=>verstAnkunft(u,k,G.length));heerAnkunft(G);}}
   }
 }
-function verstAnkunft(u){
-  const sd=u.side,zs=sd===0?-1:1,rd=u.ank.rand;let x=0,z=zs*(FELD_Z-12),f=sd===0?0:PI,ex=0,ez=zs*80;
+/* Ein ganzes Heer trifft ein (Zange, 23.12.): aus der Richtung, in der es auf der Karte steht. In Flanke oder Rücken erschüttert es den Gegner und macht den eigenen Reihen Mut. */
+function heerAnkunft(G){
+  const u=G[0],sd=u.side,rd=u.ank.rand,wo=rd==='ruecken'?(sd===0?'im Rücken des Feindes':'in deinem Rücken'):rd==='hinten'?(sd===0?'hinter deinen Reihen':'hinter dem Feind'):'von '+((rd==='links')?'rechts':'links');   // Blick des Spielers nach +z: x>0 liegt links
+  const n=u.ank.heer||(sd===0?'Verstärkung':'Ein feindliches Heer');hinweis(n+' erscheint '+wo+'!');ereignis('horn',u.cx,u.cz);
+  if(rd!=='hinten')for(const v of U){if(gone(v)||v.state==='wartet'||v.state==='flieht')continue;if(v.side===sd)v.morale=Math.min(v.def.mor,v.morale+5);else v.morale-=rd==='ruecken'?8:5;}
+  if(sd===0)for(const v of G)befehl(v.i,v.ank.ex,v.ank.ez,false);
+  augenblick('heer',u.i,G.length);
+}
+function verstAnkunft(u,k=0,n=1){
+  const sd=u.side,zs=sd===0?-1:1,rd=u.ank.rand==='ruecken'&&WA?'links':u.ank.rand,vs=(k-(n-1)/2)*24,rs=rd==='ruecken'?-1:1;let x=0,z=zs*(FELD_Z-12),f=sd===0?0:PI,ex=0,ez=zs*80;
   if(rd==='links'){x=-FELD_X+12;z=zs*50;f=PI/2;ex=-FELD_X+80;ez=z;}else if(rd==='rechts'){x=FELD_X-12;z=zs*50;f=-PI/2;ex=FELD_X-80;ez=z;}
+  if(rd==='ruecken'){z=-zs*(FELD_Z-12);f=sd===0?PI:0;ez=-zs*84;x=ex=vs;}else if(rd==='hinten')x=ex=vs;else{z+=vs;ez=z;}
+  z=Math.max(-FELD_Z+8,Math.min(FELD_Z-8,z));u.ank.ex=ex;u.ank.ez=ez;
   if(WA&&sd===WA.seite){x=(Math.random()-.5)*50;z=wandZ(WA.t-9);f=sd===0?0:PI;ex=x;ez=wandZ(40);}
   u.state='steht';u.ank.da=true;u.ank.zeit=Math.round(schlachtZ);verstLetzt[sd]=schlachtZ;
   u.cx=u.mx=u.startX=x;u.cz=u.mz=u.startZ=z;u.f=f;u.hasDest=false;u.aiT=0;
   for(let s=0;s<PRO;s++){const id=u.occ[s];if(id<0)continue;sSt[id]=S_FORM;slotPos(u,s,id);sX[id]=_tx;sZ[id]=_tz;sR[id]=f+sJR[id];sVX[id]=sVZ[id]=0;sKX[id]=sKZ[id]=0;sMov[id]=0;sFoe[id]=-1;sDelay[id]=Math.random()*.5;}
   if(sd===0)befehl(u.i,ex,ez,false);
-  hinweis((sd===0?'Verstärkung trifft ein: ':'Feindliche Verstärkung: ')+u.name+' ('+(rd==='hinten'?'von hinten':'von '+rd)+')');
+  if(u.ank.grp==null)hinweis((sd===0?'Verstärkung trifft ein: ':'Feindliche Verstärkung: ')+u.name+' ('+(rd==='hinten'?'von hinten':'von '+(rd==='links'?'rechts':'links'))+')');
 }
 function ende(was){
   sPanK.fill(0);sTr.fill(0);sTw.fill(0);
@@ -3106,7 +3127,7 @@ function faehigListe(u){const L=FAEH[u.def.pakId]||[];return u.def.ele||u.def.ar
 function salveZiel(u){let b=-1,bd=PULVER_PAK[u.def.pakId]?54:30;for(const v of U){if(v.side===u.side||gone(v)||v.sn<=0||v.vers)continue;const d=Math.hypot(v.mx-u.mx,v.mz-u.mz);if(d<bd){bd=d;b=v.i;}}return b;}
 function salveBereit(u){return phase==='schlacht'&&!u.salveVerbr&&u.salveT<=0&&!u.engaged&&!u.fern&&!gone(u)&&u.state!=='flieht'&&u.fa!=='schildkroete'&&salveZiel(u)>=0;}
 function faehigWahl(u){const L=faehigListe(u);if(!L.length)return null;if(L.includes('salve')&&salveBereit(u))return'salve';return L.find(n=>n!=='salve')||'salve';}
-function faehigFk(u){u.fk=u.fa==='schildkroete'?.78:u.fa==='schildwall'?FORM_K.eng:u.eng?FORM_K.eng:FORM_K.locker;}
+function faehigFk(u){u.fk=u.fa==='schildkroete'?.62:u.fa==='schildwall'?FORM_K.eng:u.eng?FORM_K.eng:FORM_K.locker;}
 function faehigAnwenden(u,n){
   if(!u||gone(u)||u.state==='flieht'||phase!=='schlacht'||!faehigListe(u).includes(n))return false;
   if(n==='salve'){
@@ -3575,7 +3596,7 @@ function figuren(dt){
       slotPos(u,sSlot[i],i);
       if(FLU&&furtZiel(sX[i],sZ[i],_tx,_tz)||WA&&!u.wehr&&wandZiel(sX[i],sZ[i],_tx,_tz,reit===1||sSide[i]===WA.seite)){_tx=_fx;_tz=_fz;}   // Fluss zwischen Soldat und Platz: über die Furt
       const dx=_tx-sX[i],dz=_tz-sZ[i],d=Math.sqrt(dx*dx+dz*dz)+1e-6;
-      if(sMov[i]){if(d<.12)sMov[i]=0;}else if(d>.45){sMov[i]=1;sDelay[i]=Math.random()*.4;}
+      if(sMov[i]){if(d<.12)sMov[i]=0;}else if(d>(u.fa==='schildkroete'?.16:.45)){sMov[i]=1;sDelay[i]=u.fa==='schildkroete'?0:Math.random()*.4;}
       if(sMov[i]&&sDelay[i]<=0){
         const base=((((u.hasDest&&u.run)||u.runT>0)&&!u.faNoRun)?K.run:K.walk)*u.faV;
         const vmax=base*sJit[i]*(1-.25*sFat[i])*(d>2.5?1.3:d>1?1.12:1);
@@ -3610,6 +3631,9 @@ function figuren(dt){
       if(st===S_FLIEH){
         if(sDelay[i]>0)setClip(i,C.kampf_bereit,sJit[i]);else setClip(i,C.fliehen,Math.max(.7,Math.min(1.5,sp/(K.run*.9))));
       }else{
+        if(st===S_FORM&&(u.fa==='schildkroete'||u.fa==='schildwall'&&sSlot[i]<u.br&&phase==='schlacht')&&K.schild>0&&!K.sar){   // Schilddach, Front und Flanken
+          const c=sSlot[i]%u.br,w=(sSlot[i]/u.br)|0;setClip(i,w===0?C.testudo_vorn:c===0?C.testudo_rechts:c===u.br-1||sSlot[i]===u.np-1?C.testudo_links:C.testudo_dach,Math.max(.02,Math.min(1.2,sp/(KIT[sKit[i]].cl[C.gehen].speed||K.walk))));
+        }else{
         const cur=sCur[i],laeuft=cur===C.gehen||cur===C.laufen||cur===C.gehen_b||cur===C.laufen_b||cur===C.gehen_sarissa;
         if(sp>(laeuft?.12:.3)){
           const lauf=sp>2.7||((cur===C.laufen||cur===C.laufen_b)&&sp>2.2),cl=KIT[sKit[i]].cl;
@@ -3622,6 +3646,7 @@ function figuren(dt){
           let tp=Math.max(.55,Math.min(1.6,sp/ref));if(!lauf&&(sVX[i]*Math.sin(sR[i])+sVZ[i]*Math.cos(sR[i]))<-.3*sp)tp=-tp;   // weicht zurück: Schritte rückwärts
           setClip(i,ci,tp);
         }else setClip(i,(K.sar&&phase==='schlacht'&&(st===S_KAMPF||u.feindD<40))?C.sarissa_bereit:st===S_KAMPF?(u.linie&&!K.sar&&(i&1)&&u.pauseT<=0&&sFoe[i]>=0&&sSlot[i]<u.br*2&&!u.fern?C.draengen:C.kampf_bereit):(st===S_FORM&&((u.beschuss>0&&K.schild>0)||u.fa==='schildkroete'||u.fa==='schildwall')?C.schild_hoch:(phase==='aufstellung'&&sVar[i]?C.stehen_b:C.stehen_bereit)),sJit[i]);
+        }
       }
     }
     // Ermüdung
@@ -4825,7 +4850,8 @@ function schleife(t){
   if(WA&&WA.bild)WA.bild(spielzeit);
   if(!pausiert&&phase!=='aufstellung')staubEmission(Math.min(.1,dt));
   if(!pausiert){staubSchritt(Math.min(.1,dt));spritzSchritt(Math.min(.1,dt)*(REG?REG.z:tempoV));}
-  renderer.render(scene,camera);bildN++;
+  let vb=null;if(REG){vb=[];for(const u of U)for(const o of[u.ring,u.auraR])if(o&&o.visible){o.visible=false;vb.push(o);}if(PK)for(const o of[PK.ring,PK.fill])if(o&&o.visible){o.visible=false;vb.push(o);}}   // keine Spielmarken im Film
+  renderer.render(scene,camera);bildN++;if(vb)for(const o of vb)o.visible=true;
   if(t-uiT>250){uiT=t;uiAktualisieren();}
   TON.schritt(t);
   if(t-bannerT>66){bannerT=t;bannerSchritt();}   // ~15 Hz

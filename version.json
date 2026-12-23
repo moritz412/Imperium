@@ -1,5 +1,5 @@
 {
-"version": "v230-fe3329959c",
+"version": "v231-af000792ed",
 "files": {
 "img/pk_fu.json": "df18dbbacb64d0fd",
 "img/pk_fb.json": "81a02eb87983b054",
@@ -150,19 +150,19 @@
 "snd/g_world.json": "03bd41e568b2fc6e",
 "proto/einheiten_kampagne.json": "5a2a5a0605ff3a07",
 "proto/figuren/b2_armbrust.json": "dd4a2cf498ef9184",
-"proto/figuren/b2_bogen.json": "e63a063435f6e7b9",
+"proto/figuren/b2_bogen.json": "5a3d66a3b9fa0352",
 "proto/figuren/b2_elefant.json": "75c744fbd8d56750",
-"proto/figuren/b2_lang.json": "cbd5e46e111cb768",
+"proto/figuren/b2_lang.json": "988807f9f191f02f",
 "proto/figuren/b2_muskete.json": "76c6fe4c2c1d9811",
 "proto/figuren/b2_pferd.json": "c53a5a4bf45dcb86",
 "proto/figuren/b2_r_bogen.json": "7675e224bf19b110",
 "proto/figuren/b2_r_lanze.json": "8461f184183196fa",
-"proto/figuren/b2_r_wurf.json": "0f2cd8b851922f59",
+"proto/figuren/b2_r_wurf.json": "cb931366623e2fbe",
 "proto/figuren/b2_sarissa.json": "9e7eca043c4be7c3",
-"proto/figuren/b2_schleuder.json": "ab1d98da5052fe3f",
-"proto/figuren/b2_schwert.json": "432de90a511c5563",
-"proto/figuren/b2_speer.json": "3e2f9a1a54c1f62c",
-"proto/figuren/b2_wurf.json": "0ab01dbdf5cf31ec",
+"proto/figuren/b2_schleuder.json": "1284926e49f5cf58",
+"proto/figuren/b2_schwert.json": "28131cc5c94076ad",
+"proto/figuren/b2_speer.json": "4b8c3872ccc8cd32",
+"proto/figuren/b2_wurf.json": "eece32ef1f10a054",
 "proto/figuren/f2_A1_eques.json": "ecc4c9c9a52f7d1f",
 "proto/figuren/f2_A1_eques_a.webp": "0bd51dc5fda80a0b",
 "proto/figuren/f2_A1_eques_n.webp": "7efe5f80e33cd458",
@@ -707,6 +707,6 @@
 "proto/ton/s_wurf_1.mp3": "de7bf5abdf6cea59",
 "proto/ton/s_wurf_2.mp3": "88f739c7bad00df0",
 "proto/ton/s_wurf_3.mp3": "b315c140796b30c1",
-"index.html": "e358dfbe3efa5924"
+"index.html": "200d7f9b87d8a7c2"
 }
 }
