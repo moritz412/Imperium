@@ -220,6 +220,14 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 #esch .karte.sel{border-color:#e3c17c;box-shadow:0 0 0 1px #e3c17c}#esch .fk .b i{background:var(--sc1,#7a3fa0)}
 #esch #regie{position:absolute;inset:0;z-index:60;pointer-events:none;opacity:0;transition:opacity .25s}#esch #regie.an{opacity:1;pointer-events:auto}#esch #regie i{position:absolute;left:0;right:0;height:0;background:#050505;transition:height .45s cubic-bezier(.2,.7,.2,1)}#esch #regie i:first-child{top:0}#esch #regie i:nth-child(2){bottom:0}#esch #regie.an i{height:11.5vh}#esch #regie small{position:absolute;right:22px;bottom:4vh;color:#cfc6b2;font:500 14px/1 Alegreya,serif;opacity:.7}
 #esch.regie>*:not(#regie):not(#eingabe){opacity:0!important;pointer-events:none!important;transition:opacity .25s}
+/* iPhone quer (Spieltest 23.12.): schmale Spalte, flache Karten, freie Sicht; Grafik, Ton und Rückzug nur in Aufstellung und Pause */
+@media (max-height:500px){
+#esch #spalte{top:calc(var(--st) + 4px);width:122px;gap:3px}#esch .plak,#esch .plak.gross{min-height:30px;padding:1px 8px 1px 6px;gap:6px}#esch .plak.gross{min-height:40px}#esch .plak small{display:none}#esch .plak b,#esch .plak.gross b{font-size:13.5px}#esch .plak svg.ic{width:20px;height:20px}
+#esch.kampf #spalte #bGrafik,#esch.kampf #spalte #bTon,#esch.kampf #spalte #bRueck{display:none}
+#esch #kraft{padding:3px 8px 2px}#esch #kraft .wap{width:20px;height:24px}#esch #kraft .kn{font-size:15px}#esch #kraft .kz{font-size:11.5px}
+#esch .fk{height:26px!important}#esch .fk .n{font-size:10.5px!important}#esch .fk .bild,#esch .fk .z{display:none!important}
+#esch #karten{left:calc(var(--sl) + 6px);right:calc(var(--sr) + 128px)}#esch .karte{height:84px;width:72px}#esch .karte .info,#esch .karte .zst,#esch .karte .mud{display:none}#esch .karte .ring{right:2px;top:2px;transform:scale(.72);transform-origin:100% 0}#esch .karte .n{font-size:11px;min-height:0;-webkit-line-clamp:1}#esch .karte .band{padding:12px 4px 4px}#esch .karte .stz b{font-size:12px}
+}
 /*ESCH-CSS-END*/
 </style>
 </head>
@@ -275,6 +283,8 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 <div id="spalte">
   <button class="plak gross" id="bBegin"><svg class="ic"><use href="#ic-speere"/></svg><span><b>Beginnen</b><small>Heere rücken vor</small></span></button>
   <button class="plak" id="bGefecht"><svg class="ic"><use href="#ic-schild"/></svg><span><b>Gefecht</b><small></small></span></button>
+  <button class="plak" id="bAlle"><svg class="ic"><use href="#ic-speere"/></svg><span><b>Alle</b><small></small></span></button>
+  <button class="plak" id="bLauf"><svg class="ic"><use href="#ic-loesen"/></svg><span><b>Laufen</b><small></small></span></button>
   <button class="plak" id="bHalt"><svg class="ic"><use href="#ic-schild"/></svg><span><b>Halten</b><small></small></span></button>
   <button class="plak" id="bPlaenk"><svg class="ic"><use href="#ic-pfeil"/></svg><span><b>Plänkeln</b><small></small></span></button>
   <button class="plak" id="bLoesen" hidden><svg class="ic"><use href="#ic-loesen"/></svg><span><b>Lösen</b><small></small></span></button>
@@ -3965,7 +3975,7 @@ function tippen(px,py){
   if(sel<0||U[sel].state==='flieht'||gone(U[sel]))return;
   if(u&&u.side===1){for(const a of selListe())angriff(a.i,u.i);return;}
   letzterTipp.boden=true;
-  gruppenBefehl(_g.x,_g.z,dop);
+  gruppenBefehl(_g.x,_g.z,dop||laufAn);
 }
 function select(i,add){   // add (langer Druck auf eine zweite Karte): zur Auswahl hinzufügen / entfernen
   if(i>=0&&U[i]&&U[i].state==='wartet')return;
@@ -4078,6 +4088,7 @@ function angriff(i,t){
    7  OBERFLÄCHE
    ==================================================================================================== */
 const karten=[],feinde=[],BN=[],selM=new Set();   // Kartenleiste (eigene), Feindliste, Banner über den Einheiten (Index = Einheit), Auswahl
+let laufAn=false;   // Knopf „Laufen“: neue Marschbefehle im Laufschritt
 const kz={on:false,x:0,z:0};                  // Kamera gleitet zu einer Einheit
 let schlachtZ=0,lastZ='',hinweisTm=0,fensterId=-2,fw=null,bannerT=0,infoId=-1;   // 30.10. Moritz: Fenster nur auf Wunsch (i auf der Karte), nicht bei jeder Auswahl
 const txt=(e,v)=>{if(e._v!==v){e._v=v;e.textContent=v;}};          // DOM nur schreiben, wenn sich der Wert ändert
@@ -4225,10 +4236,13 @@ function uiAktualisieren(){
   const L=selListe(),hz=L.length?L[0]:null;
   $('bBegin').hidden=phase!=='aufstellung'&&!(LAU&&LAU.an);if(HINT)btnText('bBegin',LAU&&LAU.an?'Zuschlagen':'Auf die Lauer legen',LAU&&LAU.an?LAU.txt:'Der Feind kommt die Straße entlang');
   $('bGefecht').hidden=phase!=='aufstellung'||!!OPT.onEnde;btnText('bGefecht','Gefecht',GEFECHT.n.replace('Rom gegen ',''));
+  klasse($('kraft').parentElement.parentElement,'kampf',phase==='schlacht'&&!pausiert);
   $('bRueck').hidden=!(OPT.onEnde&&(phase==='aufstellung'||phase==='schlacht'));
   if(BD&&BD.hilfe)flankenHinweis();
   if(phase!=='aufstellung')gefechteZu();
   $('bPause').hidden=$('bTempo').hidden=phase!=='schlacht';
+  {const n=U.filter(u=>u.side===0&&!gone(u)&&u.state!=='wartet'&&u.state!=='flieht').length,al=n>0&&selM.size>=n;btnText('bAlle','Alle',al?'Auswahl aufheben':'ganzes Heer wählen');klasse($('bAlle'),'an',al);$('bAlle').hidden=phase==='ende';
+   $('bLauf').hidden=phase!=='schlacht';btnText('bLauf','Laufen',laufAn?'an: Laufschritt':'aus: im Schritt');klasse($('bLauf'),'an',laufAn);}
   $('bPlaenk').hidden=!(hz&&hz.fern);
   $('bLoesen').hidden=!(hz&&hz.def.reit&&!hz.def.ele&&phase==='schlacht');
   {const gu=phase==='schlacht'?genU(0):null;$('bSammeln').hidden=$('bAnfeuern').hidden=!gu;
@@ -4317,6 +4331,8 @@ $('bRueck').onclick=()=>{   // zweimal tippen: Schlacht verlassen = Rückzug
   if(!rueckBereit){rueckBereit=true;btnText('bRueck','Wirklich?','Noch einmal tippen');setTimeout(()=>{rueckBereit=false;if(!abbauT)btnText('bRueck','Rückzug','Schlacht verlassen');},3500);return;}
   OPT.onEnde(ergebnisDaten(true));
 };
+$('bAlle').onclick=()=>{const L=U.filter(u=>u.side===0&&!gone(u)&&u.state!=='wartet'&&u.state!=='flieht');if(selM.size>=L.length&&L.length){select(-1);return;}selM.clear();for(const u of L)selM.add(u.i);sel=L.length?L[0].i:-1;uiAuswahl();};
+$('bLauf').onclick=()=>{laufAn=!laufAn;for(const u of selListe())if(u.hasDest&&u.state!=='flieht'){u.run=laufAn&&!u.faNoRun;}hinweis(laufAn?'Befehle im Laufschritt. Laufen macht müde.':'Befehle im Schritt.');uiAktualisieren();};
 $('bHalt').onclick=()=>{
   const L=selListe();if(!L.length)return;const s=L[0].stance==='angreifen'?'halten':'angreifen';
   for(const u of L){u.stance=s;if(s==='angreifen'&&!u.fern&&!u.engaged&&u.atkT<0&&phase==='schlacht')autoZiel(u);}uiAktualisieren();};
@@ -4330,7 +4346,7 @@ $('bPause').onclick=()=>{pausiert=!pausiert;uiAktualisieren();};
 $('bTempo').onclick=()=>{const T=[1,2,4];tempoV=T[(T.indexOf(tempoV)+1)%T.length]||1;uiAktualisieren();};
 $('bGrafik').onclick=()=>setGrafik(GRAFIK_ORDNUNG[(GRAFIK_ORDNUNG.indexOf(grafikName)+1)%3]);
 try{tonAn=localStorage.getItem('schlachtTon')!=='0';}catch(e){}
-for(const id of['bBegin','bHalt','bPlaenk','bLoesen','bForm','bFaeh','bSammeln','bAnfeuern','bPause','bTempo','bGrafik','bTon','bRueck'])$(id).addEventListener('pointerdown',e=>e.stopPropagation());
+for(const id of['bBegin','bAlle','bLauf','bHalt','bPlaenk','bLoesen','bForm','bFaeh','bSammeln','bAnfeuern','bPause','bTempo','bGrafik','bTon','bRueck'])$(id).addEventListener('pointerdown',e=>e.stopPropagation());
 
 
 /* ====================================================================================================
@@ -4396,14 +4412,16 @@ const TON=(()=>{
     if(!ctx)return;const n=ctx.currentTime;
     master.gain.setTargetAtTime(tonAn?1:0,n,.05);busM.gain.setTargetAtTime(kurve(volM),n,.05);busS.gain.setTargetAtTime(kurve(volG),n,.05);
   }
+  let geteilt=null;
   function ctxMachen(){
     if(ctx)return;
     const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
-    try{ctx=new AC();}catch(e){ctx=null;return;}
+    geteilt=null;try{const q=OPT.ton&&OPT.ton.ac;if(q&&q.state==='running')geteilt=q;}catch(e){}   // laufender Tonkontext der Kampagne: kein erneutes Antippen nötig
+    try{ctx=geteilt||new AC();}catch(e){ctx=null;return;}
     const comp=ctx.createDynamicsCompressor();master=ctx.createGain();busM=ctx.createGain();busS=ctx.createGain();
     busM.connect(master);busS.connect(master);master.connect(comp);comp.connect(ctx.destination);
     master.gain.value=tonAn?1:0;busM.gain.value=kurve(volM);busS.gain.value=kurve(volG);
-    const c0=ctx;ctx.onstatechange=()=>{if(ctx===c0)aktiv=ctx.state==='running';};
+    const c0=ctx;ctx.addEventListener('statechange',()=>{if(ctx===c0)aktiv=ctx.state==='running';});
   }
   // iPhone: Web Audio ist bei eingeschaltetem Stummschalter still (iPad hat keinen). Abhilfe (30.10.): Audio-Profil „Wiedergabe“ melden
   // (Safari 16.4+) und beim ersten Tippen ein stilles, endloses <audio> starten – dann behandelt iOS den Ton wie Videoton.
@@ -4571,7 +4589,7 @@ const TON=(()=>{
     const n=ctx.currentTime,b=MB[id],fa=FAC[zust]||1,src=ctx.createBufferSource(),g=ctx.createGain();
     const fi=cur?FADE:1.5;if(cur)ausblenden(cur,FADE);
     src.buffer=b;g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(fa,n+fi);src.connect(g);g.connect(busM);src.start();
-    cur={src,g,id,t0:n,dur:b.duration};letzteId=id;
+    cur={src,g,id,t0:n,dur:b.duration};letzteId=id;if(OPT.ton&&OPT.ton.anfang){const f=OPT.ton.anfang;OPT.ton.anfang=null;try{f();}catch(e){}}
   }
   function neuWaehlen(wechsel){
     const id=waehle(zust);
@@ -4600,7 +4618,7 @@ const TON=(()=>{
   let DI=1;
   function dicht(an){DI=an?.2:1;try{if(ctx&&busM)busM.gain.setTargetAtTime(kurve(volM)*DI,ctx.currentTime,an?.1:.8);}catch(e){}}   // Regie: Musik tritt zurück, Horn und Schreie tragen
   function start(){ereignis('horn',ziel.x,ziel.z);lade();retryT=performance.now();}
-  function bereit(){kultSetzen();figFertig=true;lade();}
+  function bereit(){kultSetzen();figFertig=true;if(OPT.ton&&OPT.ton.ac&&OPT.ton.ac.state==='running'){ctxMachen();aktiv=!!ctx&&ctx.state==='running';}lade();}
 
   /* ---- Bedienung: Knopf „Ton“ (kurz: an/aus · lang: Tonkarte mit Reglern) ---- */
   const kt=$('tonkarte');
@@ -4627,7 +4645,7 @@ const TON=(()=>{
     try{if(cur)cur.src.stop();}catch(e){}
     for(const k in AMB)try{AMB[k].src.stop();}catch(e){}
     for(const k in HUF)try{HUF[k].src.stop();}catch(e){}
-    if(ctx){try{ctx.onstatechange=null;}catch(e){}if(ctx.state!=='closed')try{ctx.close();}catch(e){}}
+    if(ctx){try{master.disconnect();}catch(e){}if(!geteilt&&ctx.state!=='closed')try{ctx.close();}catch(e){}}
     if(stillAudio){try{stillAudio.pause();URL.revokeObjectURL(stillAudio.src);}catch(e){}stillAudio=null;}
     for(const k in MB)delete MB[k];for(const k in SB)delete SB[k];
     ctx=null;aktiv=false;cur=null;
@@ -4738,6 +4756,7 @@ function staubEmission(dt){
 }
 let abbauT=false;
 let letzt=0,fz=0,ft=0,uiT=0,lodT=0;const fpsLog=[];
+let bildN=0;   // gezeichnete Bilder
 function schleife(t){
   if(!OPT.extern)requestAnimationFrame(schleife);
   if(abbauT)return;
@@ -4760,7 +4779,7 @@ function schleife(t){
   if(WA&&WA.bild)WA.bild(spielzeit);
   if(!pausiert&&phase!=='aufstellung')staubEmission(Math.min(.1,dt));
   if(!pausiert){staubSchritt(Math.min(.1,dt));spritzSchritt(Math.min(.1,dt)*(REG?REG.z:tempoV));}
-  renderer.render(scene,camera);
+  renderer.render(scene,camera);bildN++;
   if(t-uiT>250){uiT=t;uiAktualisieren();}
   TON.schritt(t);
   if(t-bannerT>66){bannerT=t;bannerSchritt();}   // ~15 Hz
@@ -5023,23 +5042,25 @@ lis(document,'pointerdown',e=>{if($('gefechte').classList.contains('an')&&!$('ge
 async function beginne(g,grafik){
   if(OPT.fps===false)$('fps').style.display='none';   // Bilderanzeige nur auf Wunsch (Hauptspiel: Einstellung Leistungsanzeige)
   groesse();
-  const ladeBar=f=>{if(!abbauT)$('balki').style.width=Math.round(f*100)+'%';};
+  const balken=f=>{if(!abbauT)$('balki').style.width=Math.round(f*100)+'%';},ladeBar=f=>balken(f*.7),luft=()=>new Promise(r=>setTimeout(r,30));
   if(LFORM){const t=$('lade').querySelector('.titel');if(t)t.textContent=(GEL.name?GEL.name+' – ':'')+LNAME[LFORM]+(FLU?' am Fluss':LP.ks?' an der Küste':'');}
   $('ladez').textContent='Kampagnendaten …';
   KAMP=await (await fetch(AS+'einheiten_kampagne.json')).json();
   GEFECHT=g;ROSTER=gefechtAufloesen(GEFECHT);SEITE=GEFECHT.seiten;
   $('kS0').textContent=SEITE[0];$('kS1').textContent=SEITE[1];
   await paketeFuer(ROSTER,ladeBar);
-  await umgebungLaden();
+  balken(.74);await umgebungLaden();
   if(abbauT)return false;
-  umweltBauen(g);
+  $('ladez').textContent='Gelände …';balken(.8);await luft();if(abbauT)return false;
+  umweltBauen(g);balken(.9);$('ladez').textContent='Aufstellung …';await luft();if(abbauT)return false;
   einheitenAnlegen();marker();uiBauen();
   {let gr=grafik;
    if(!STUFEN[gr])gr=(('ontouchstart' in window)||navigator.maxTouchPoints>0)?'mittel':'hoch';   // iPad: Mittel; PC: Hoch
    setGrafik(gr);}
-  phase='aufstellung';TON.bereit();
-  $('lade').style.display='none';
+  phase='aufstellung';TON.bereit();balken(.96);
   uiAktualisieren();
+  if(OPT.extern){const b0=bildN,t0=performance.now();while(!abbauT&&bildN<b0+3&&performance.now()-t0<20000)await new Promise(r=>setTimeout(r,60));if(abbauT)return false;}   // Schirm bleibt, bis das Feld wirklich gezeichnet ist
+  balken(1);$('lade').style.display='none';
   return true;
 }
 async function laden(){

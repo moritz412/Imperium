@@ -1,5 +1,5 @@
 {
-"version": "v228-42a8779dc1",
+"version": "v228-7cf7a61bd4",
 "files": {
 "img/pk_fu.json": "df18dbbacb64d0fd",
 "img/pk_fb.json": "81a02eb87983b054",
@@ -630,6 +630,6 @@
 "proto/ton/s_wurf_1.mp3": "de7bf5abdf6cea59",
 "proto/ton/s_wurf_2.mp3": "88f739c7bad00df0",
 "proto/ton/s_wurf_3.mp3": "b315c140796b30c1",
-"index.html": "ef9c1a4e36f623a8"
+"index.html": "721212d847546e3c"
 }
 }

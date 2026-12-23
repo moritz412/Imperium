@@ -250,6 +250,7 @@ Messlatte (Moritz, 13:13): **besser als Rome 2**, nicht nur so gut.
 **Neu ab 23.12. – Vorrang:** `docs/gesamtbild.md`: Paket 1 Oberfläche (ein Gerüst, fünf Materialwelten; Richtung wartet auf Moritz), danach Paket 2 Mechaniken epochenübergreifend (Bauen, Diplomatie, Epochenregeln, Spätspiel). Keine Einzelkampagnen.
 **Neu 23.12. (Moritz):** `docs/konzept_momente.md`: begeisternde Augenblicke auf Karte und in der Schlacht; später Ego-Perspektive am Geschütz und als Bogenschütze.
 **VORRANG: `docs/spieltest_2312.md`** (17 Punkte aus Moritz' Spieltest).
+**v279 (erledigt):** Spieltest Block Bedienung (Punkte 1, 2, 8, 9, 14, 16), Tests `ziehen_t.js`, `ladeschirm_t.js`.
 **v278 (erledigt):** Überfall aus dem Wald (Karte → Angebot → Lauer → Film → Schlacht → Folgen), Tests `hinterhalt_t.js`, `hinterhalt_k_t.js`. Offen: umgekehrte Rolle (Spieler wird überfallen).
 **v277 (erledigt):** Neue Oberfläche in allen fünf Epochen (Stilblock `look3`, `HELL3` färbt alle Fenster um, `X3` umgezeichnete Bilder; Bauwerkzeuge `pc/oberflaeche/pack.py`, `pack2.py`; Test `lesbar_t.js` prüft Kontrast in 78 Ansichten). Offen: Startmenü, Kinoszenen und Schlacht-Oberfläche sind noch im alten Look; Waren-Emojis durch Zeichnungen ersetzen; alte Einheiten in späteren Epochen (Hastati im Jahr 922).
 **v276 (erledigt):** Die Republik blieb in mehreren Bot-Partien stecken, weil Verbündete (Makedonien, Syrakus) Lukanien, Bruttium oder Lilybaeum hielten. Behoben (`rmSueden`, `rmInsel`, `hnNoIt`/`RM_ITAL`), Anleihe bei leerer Kasse.
