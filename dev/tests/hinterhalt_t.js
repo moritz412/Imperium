@@ -1,0 +1,19 @@
+// node -r ./cloud.js hinterhalt_t.js [port] – Überfall aus dem Wald: Kolonne zieht, Falle, Regie, Schreck, Abbruch per Tipp. BILD=<ordner>
+const {chromium}=require('playwright');const PORT=process.argv[2]||'8772',B=process.env.BILD,Q=process.env.Q||'niedrig';const R=[];const ok=(n,c,i='')=>{R.push(!!c);console.log((c?'PASS ':'FAIL ')+n+(i!==''?'  '+JSON.stringify(i):''));};
+(async()=>{const b=await chromium.launch();const errs=[];const p=await(await b.newContext({viewport:{width:1180,height:820}})).newPage();p.on('pageerror',e=>errs.push(e.message+(e.stack||'').split('\n')[1]));await p.route(/fonts\.g/,r=>r.abort());
+await p.goto(`http://localhost:${PORT}/dev/proto/schlacht_spiel.html?g=${Q}&szene=hinterhalt&klima=gemaessigt&saat=${process.env.SAAT||7}`,{timeout:200000});await p.waitForFunction(()=>window.SCHLACHT&&SCHLACHT.phase==='aufstellung',null,{timeout:240000});
+await p.evaluate(()=>SCHLACHT.gefecht('hinterhalt'));await p.waitForFunction(()=>SCHLACHT.phase==='aufstellung'&&SCHLACHT.units.length>10,null,{timeout:240000});
+const shot=async n=>{if(B)await p.screenshot({path:`${B}/hh_${n}.png`,timeout:120000}).catch(()=>{});};
+await p.evaluate(()=>SCHLACHT.kamera(Math.PI,.16,30,8,-30));await p.waitForTimeout(1500);await shot('0');
+await p.evaluate(()=>SCHLACHT.start());const v0=await p.evaluate(()=>SCHLACHT.units.map(u=>[u.side,u.cx,u.f]));await p.evaluate(()=>SCHLACHT.rechne(12,1/20));
+const v1=await p.evaluate(()=>({u:SCHLACHT.units.map(u=>[u.side,u.cx,u.cz,u.f,u.vers,u.engaged]),l:SCHLACHT.lauer}));
+ok('Kolonne zieht die Straße entlang',v1.u.every((u,i)=>u[0]===0||u[1]<v0[i][1]-8&&Math.abs(u[2])<14),v1.u.filter(u=>u[0]).map(u=>[Math.round(u[1]),Math.round(u[2])]));
+ok('Eigene Leute versteckt und still',v1.u.filter(u=>!u[0]).every(u=>u[4]&&!u[5]),v1.u.filter(u=>!u[0]).map(u=>[Math.round(u[1]),Math.round(u[2]),u[4]]));
+let l;for(let k=0;k<20;k++){l=await p.evaluate(()=>{SCHLACHT.rechne(4,1/20);return SCHLACHT.lauer;});if(!l.an||l.teil>.7)break;}ok('Falle füllt sich',l.teil>.6,l);await p.waitForTimeout(800);await shot('1');
+const m0=await p.evaluate(()=>SCHLACHT.units.filter(u=>u.side).map(u=>u.morale));await p.evaluate(()=>SCHLACHT.zuschlagen());ok('Moral der Überfallenen bricht ein',await p.evaluate(m=>SCHLACHT.units.filter(u=>u.side).every((u,i)=>u.morale<=m[i]-8||u.morale<=12),m0));
+ok('Regie läuft',await p.evaluate(()=>!!SCHLACHT.regie));let k=-1,n=0;const ges=[];for(let q=0;q<140;q++){const r=await p.evaluate(()=>SCHLACHT.regie);if(!r)break;if(r.k!==k){k=r.k;n=0;ges.push(k);}if(B&&(n===1||n===4||n===8)){await shot('r'+k+'_'+n);}n++;await p.waitForTimeout(B?60:120);}
+ok('Alle fünf Einstellungen, danach Ende',ges.join()==='0,1,2,3,4'&&await p.evaluate(()=>!SCHLACHT.regie),ges);await p.waitForTimeout(500);await shot('9');
+const e=await p.evaluate(()=>{SCHLACHT.rechne(25,1/20);const f=s=>SCHLACHT.units.filter(u=>u.side===s).reduce((a,u)=>a+u.strength,0),g=s=>SCHLACHT.units.filter(u=>u.side===s).reduce((a,u)=>a+u.np,0);return{ich:f(0)/g(0),er:f(1)/g(1),kampf:SCHLACHT.units.filter(u=>u.engaged).length};});ok('Kampf ist im Gang, Überfallene verlieren mehr',e.kampf>2&&e.er<e.ich,e);await shot('10');
+await p.evaluate(()=>SCHLACHT.kiSeiten(true,true));for(let q=0;q<30&&await p.evaluate(()=>SCHLACHT.phase)==='schlacht';q++)await p.evaluate(()=>{SCHLACHT.regieAus();SCHLACHT.rechne(20,1/20);});ok('Schlacht endet',await p.evaluate(()=>SCHLACHT.phase)==='ende',await p.evaluate(()=>[SCHLACHT.ergebnis,SCHLACHT.zeit|0,SCHLACHT.gefallen]));
+await p.evaluate(()=>SCHLACHT.neu());ok('Neustart setzt die Falle zurück',await p.evaluate(()=>!SCHLACHT.lauer&&!SCHLACHT.regie));
+ok('keine Fehler',!errs.length,errs.slice(0,3));console.log(R.filter(Boolean).length+'/'+R.length);await b.close();process.exit(0);})().catch(e=>{console.log('ABBRUCH',e.message.slice(0,600));process.exit(1);});
