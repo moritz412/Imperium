@@ -250,6 +250,7 @@ Messlatte (Moritz, 13:13): **besser als Rome 2**, nicht nur so gut.
 **Neu ab 23.12. – Vorrang:** `docs/gesamtbild.md`: Paket 1 Oberfläche (ein Gerüst, fünf Materialwelten; Richtung wartet auf Moritz), danach Paket 2 Mechaniken epochenübergreifend (Bauen, Diplomatie, Epochenregeln, Spätspiel). Keine Einzelkampagnen.
 **Neu 23.12. (Moritz):** `docs/konzept_momente.md`: begeisternde Augenblicke auf Karte und in der Schlacht; später Ego-Perspektive am Geschütz und als Bogenschütze.
 **VORRANG: `docs/spieltest_2312.md`** (17 Punkte aus Moritz' Spieltest).
+**v281 (erledigt):** Spieltest Block Karte (Punkte 3 bis 7). Kartenfiguren über `pc/kartenfiguren/backen.py`. Offen: Geschütze, Kamele und Streitwagen fehlen als Kartenfigur (zeigt die nächsten Truppen).
 **v280 (erledigt):** Spieltest Block Schlacht (Punkte 10, 11, 12, 13, 15, 17), Test `schlacht_umweg_t.js`, Clips über `pc/figur2/mehr.py`, Klang über `pc/siegklang.py`. Befund: `sterben_hinten` hatte keinen Sturz (Figur lag sofort).
 **v279 (erledigt):** Spieltest Block Bedienung (Punkte 1, 2, 8, 9, 14, 16), Tests `ziehen_t.js`, `ladeschirm_t.js`.
 **v278 (erledigt):** Überfall aus dem Wald (Karte → Angebot → Lauer → Film → Schlacht → Folgen), Tests `hinterhalt_t.js`, `hinterhalt_k_t.js`. Offen: umgekehrte Rolle (Spieler wird überfallen).

@@ -314,3 +314,9 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - Testsatz: 25 Tests auf `[OWN()]=` umgestellt. Keil: Schaden des Ansturms gestreut (±25 %, Mittel unverändert), Messung je 8 Läufe: Keil 1,35 → 1,65, Schildwall 0,80 → 0,56 je Stoß; Ballisten 50 Treffer von 96.
 - Nicht getestet: echtes iPad, Bildrate, Klang.
 - v276: Die Republik konnte in Akt III stecken bleiben (Verbündete auf den Zielprovinzen). Behoben; danach ein Durchgang von Anfang an und einer ab Akt III jeweils bis zum Ende gespielt (Bot).
+
+## 23.12.2026, tagsüber: v277 bis v281
+- v277 neue Oberfläche in allen Epochen, v278 Überfall aus dem Wald (Karte, Lauer, Film, Schlacht).
+- Großer Spieltest von Moritz um 10:40 (`spieltest_2312.md`), abgearbeitet in drei Blöcken: v279 Bedienung, v280 Schlacht, v281 Karte.
+- Wichtigster Befund: `sterben_hinten` enthielt keinen Sturz, Treffer und Deckung waren kaum sichtbar. Neu über `pc/figur2/mehr.py`.
+- Balance nach v280: Karthago-Gefecht alt 2 zu 6, neu etwa gleich verteilt (kleine Stichproben), Hastati gegen Kelten unverändert zugunsten der Kelten. Kein Eingriff.

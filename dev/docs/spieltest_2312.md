@@ -6,11 +6,11 @@ Stand je Punkt pflegen: offen / erledigt vNNN.
 2. Bewegen geht nur auf Städte. Er möchte frei positionieren. – erledigt v279
 
 ## Karte: Look
-3. Neues Menü einen Tick zu clean, harte Ränder, wirkt wie darübergelegt; soll weicher ausfaden und zur Karte passen. – offen
-4. Kampagnenfiguren noch altes Design, zu pixelig (Struktur aber gut). – offen
-5. Städte blank, ohne Textur; Truppen, Karte und Städte sollen ein Gesamtbild ergeben. – offen
-6. Gelände stellenweise zu hügelig, Italien flacher. Klippe an Italiens Ostseite viel zu hoch. – offen
-7. Brücken verschwinden im Fluss. Steinvorkommen schweben in der Luft. – offen
+3. Neues Menü einen Tick zu clean, harte Ränder, wirkt wie darübergelegt; soll weicher ausfaden und zur Karte passen. – erledigt v281
+4. Kampagnenfiguren noch altes Design, zu pixelig (Struktur aber gut). – erledigt v281
+5. Städte blank, ohne Textur; Truppen, Karte und Städte sollen ein Gesamtbild ergeben. – erledigt v281
+6. Gelände stellenweise zu hügelig, Italien flacher. Klippe an Italiens Ostseite viel zu hoch. – erledigt v281
+7. Brücken verschwinden im Fluss. Steinvorkommen schweben in der Luft. – erledigt v281
 
 ## Weg in die Schlacht
 8. Erst schwarzer Bildschirm, dann Ladebildschirm ohne Hintergrundbild; Balken voll, aber noch nichts da. – erledigt v279

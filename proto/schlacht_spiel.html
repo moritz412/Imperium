@@ -665,6 +665,7 @@ const BDIFF=[{n:'Leicht',am:.9,mor:-10,iv:2,flanke:false,loesen:false,gezielt:fa
   {n:'Schwer',am:1,mor:5,iv:.5,flanke:true,loesen:true,gezielt:true,reserve:false,hilfe:false,sam:true,anf:true},{n:'Sehr schwer',am:1.1,mor:10,iv:.5,flanke:true,loesen:true,gezielt:true,reserve:true,hilfe:false,sam:true,anf:true}];
 const BD=OPT.bdiff==null?null:BDIFF[Math.max(0,Math.min(3,OPT.bdiff|0))];
 const KI_IV=BD?BD.iv:.5;
+if(OPT.nurPaket){KAMP=OPT.nurPaket;return schlachtEinheit;}   // Kartenfiguren: nur die Zuordnung Einheit -> Figurenpaket
 const PRO=60,BREIT=10,ABST=1.2;            // höchstens 60 Figuren je Einheit (Platz-Raster 10 breit), Abstand 1,2 m
 const MAXU=28;                              // höchstens 28 Einheiten im Gefecht: je Seite 10 gleichzeitig auf dem Feld, dazu bis zu 4 Verstärkungen (R5)
 let NU=0,NA=0;                              // NU Einheiten, NA = NU × PRO belegte Soldaten-Plätze

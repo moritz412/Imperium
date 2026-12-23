@@ -16,7 +16,7 @@ for d in ('img', 'audio', 'models', 'snd', 'saves'):
     if os.path.isdir(os.path.join(ROOT, d)): shutil.copytree(os.path.join(ROOT, d), os.path.join(A, d))
 # Echtzeitschlacht (I5): Figuren, Ton, Einheitendaten stehen in OFF_MAN unter proto/ (Liste: node dev/tools/off_schlacht.js)
 P0 = os.path.join(ROOT, 'dev', 'proto')
-for d in ('figuren', 'ton'):
+for d in ('figuren', 'ton', 'kf'):
     if os.path.isdir(os.path.join(P0, d)): shutil.copytree(os.path.join(P0, d), os.path.join(A, 'proto', d))
 if os.path.exists(os.path.join(P0, 'einheiten_kampagne.json')): shutil.copy2(os.path.join(P0, 'einheiten_kampagne.json'), os.path.join(A, 'proto', 'einheiten_kampagne.json'))
 r = subprocess.run([sys.executable, os.path.join(ROOT, 'dev', 'tools', 'build.py'), os.path.join(ROOT, 'dev', 'imperium.html'),
