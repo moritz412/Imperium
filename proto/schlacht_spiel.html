@@ -220,6 +220,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 #esch .karte.sel{border-color:#e3c17c;box-shadow:0 0 0 1px #e3c17c}#esch .fk .b i{background:var(--sc1,#7a3fa0)}
 #esch #regie{position:absolute;inset:0;z-index:60;pointer-events:none;opacity:0;transition:opacity .25s}#esch #regie.an{opacity:1;pointer-events:auto}#esch #regie i{position:absolute;left:0;right:0;height:0;background:#050505;transition:height .45s cubic-bezier(.2,.7,.2,1)}#esch #regie i:first-child{top:0}#esch #regie i:nth-child(2){bottom:0}#esch #regie.an i{height:11.5vh}#esch #regie small{position:absolute;right:22px;bottom:4vh;color:#cfc6b2;font:500 14px/1 Alegreya,serif;opacity:.7}
 #esch.regie>*:not(#regie):not(#eingabe){opacity:0!important;pointer-events:none!important;transition:opacity .25s}
+#esch #ortsch{position:fixed;left:0;top:0;display:none;pointer-events:none;text-align:center;padding:5px 12px 6px;background:#1f201dd9;border-top:3px solid var(--oc,#d9b36a);white-space:nowrap;z-index:1}#esch #ortsch b{display:block;font:600 15px/1.2 Alegreya,Georgia,serif}#esch #ortsch span{font:13px/1.2 Alegreya,Georgia,serif;color:#cfc8b6}#esch #ortsch i{display:block;height:3px;margin-top:4px;background:#fff2}#esch #ortsch u{display:block;height:100%;width:0;background:var(--oc,#d9b36a)}
 /* iPhone quer (Spieltest 23.12.): schmale Spalte, flache Karten, freie Sicht; Grafik, Ton und Rückzug nur in Aufstellung und Pause */
 @media (max-height:500px){
 #esch #spalte{top:calc(var(--st) + 4px);width:122px;gap:3px}#esch .plak,#esch .plak.gross{min-height:30px;padding:1px 8px 1px 6px;gap:6px}#esch .plak.gross{min-height:40px}#esch .plak small{display:none}#esch .plak b,#esch .plak.gross b{font-size:13.5px}#esch .plak svg.ic{width:20px;height:20px}
@@ -268,6 +269,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 <!--ESCH-DOM-BEGIN-->
 <div id="eingabe"></div>
 <div id="banner"></div>
+<div id="ortsch"><b></b><span></span><i><u></u></i></div>
 <div id="oben">
   <div id="kraft">
     <div class="kk"><div class="wap"><svg viewBox="0 0 44 52"><path d="M3 3h38v25c0 12-10 18-19 22C13 46 3 40 3 28z"/><g><use href="#sy-schwert" x="9" y="7" width="26" height="26"/></g></svg></div>
@@ -1789,18 +1791,18 @@ function umweltBauen(g){   // je Gefecht neu: Bodenkarte und Bäume zurücksetze
         if(umPut(hn,x,hoeheMin(x,z,w.r*sc*.7)-.04,z,rn()*TAU,sc)>=0)FUSS.push([x,z,w.r*sc+1.6]);}
     }
     // Felsen: verstreut am Rand und auf Hügeln, nie in Kampfmitte und Aufstellungszonen (|x|<118 und |z|<100)
-    const fm=wue||GTYP==='mountain'?1.6:1,felsen=[['fels_gross',Math.round(5*fm),.75,.5],['fels_platte',Math.round(6*fm),.75,.5],['fels_mittel',Math.round(11*fm),.75,.5],['fels_klein',Math.round(24*fm),.7,.6]];
+    const fm=wue||GTYP==='mountain'?1.6:1,felsen=[['fels_gross',Math.round(3*fm),.75,.5],['fels_platte',Math.round(3*fm),.7,.4],['fels_mittel',Math.round(6*fm),.7,.45],['fels_klein',Math.round(20*fm),.6,.6]],gruppe=[];
     for(const[name,anz,s0,sv]of felsen){
       const w=UMW[name];if(!w)continue;let ok=0;
       for(let t=0;t<400&&ok<anz;t++){
-        const x=(rn()*2-1)*215,z=(rn()*2-1)*170;
+        let x=(rn()*2-1)*215,z=(rn()*2-1)*170;if(gruppe.length&&name!=='fels_gross'){const g=gruppe[(rn()*gruppe.length)|0],w=rn()*TAU,d=g[2]+1+rn()*(name==='fels_klein'?7:4);x=g[0]+Math.cos(w)*d;z=g[1]+Math.sin(w)*d;}   // Gruppen am Hang statt einzelner Brocken im Feld
         if(Math.abs(x)<118&&Math.abs(z)<100)continue;
         if(WF(x,z)>.45||wegD(x,z)<4||(LP&&LP.ks&&kuestS(x,z)>-6))continue;
-        const h=H(x,z);if(name!=='fels_klein'&&rn()>.2+Math.min(.8,Math.max(0,h)/6))continue;   // Hügel bevorzugt
+        const h=H(x,z);if(name==='fels_gross'){grad(x,z);if(rn()>Math.min(1,Math.max(0,h)/8+Math.hypot(_gx,_gz)*2.2)&&t<330)continue;}   // Hügel bevorzugt
         if(Math.hypot(x-bx,z-bz)<22)continue;
         if(FLU&&Math.abs(z-flussZ(x))<FLHW+6)continue;
         const sc=s0+rn()*sv,o=umPut(name,x,h-.07*sc,z,rn()*TAU,sc,(rn()-.5)*.14,(rn()-.5)*.14);
-        if(o<0)break;ok++;
+        if(o<0)break;ok++;if(name==='fels_gross')gruppe.push([x,z,w.r*sc]);
         if(w.r*sc>1)hindAdd(x,z,w.r*sc,name,o);
       }
     }
@@ -2160,13 +2162,14 @@ const GX0=-(FELD_X+30),GZ0=-(FELD_Z+30),GW=Math.ceil(2*(FELD_X+30)/ZELLE),GH=Mat
 const CN=['stehen','gehen','laufen','fliehen','stehen_bereit','kampf_bereit','schlag_a','schlag_b','schlag_c','stoss_speer','schild_stoss',
   'abwehr_schild','parade','ausweichen','treffer','sterben_vorn','sterben_hinten','jubeln',
   'speerwurf','schleuder','bogen','schild_hoch','gehen_b','laufen_b','stehen_b','schlag_a_b','schlag_b_b','sterben_knie',
-  'stolpern','reiten','lanze_gesenkt','stoss_reiter','schlag_reiter','treffer_reiter','wurf_reiter','sarissa_bereit','sarissa_stoss','gehen_sarissa','bogen_reiter'];
+  'stolpern','reiten','lanze_gesenkt','stoss_reiter','schlag_reiter','treffer_reiter','wurf_reiter','sarissa_bereit','sarissa_stoss','gehen_sarissa','bogen_reiter',
+  'ueberkopf','tiefstich','draengen','niederstoss','bruell','sterben_wurf','sterben_dreh','sterben_langsam'];
 const CN_ERSATZ={gehen_b:'gehen',laufen_b:'laufen',stehen_b:'stehen_bereit',schlag_a_b:'schlag_a',schlag_b_b:'schlag_b',sterben_knie:'sterben_vorn',schild_hoch:'stehen_bereit',
-  stolpern:'treffer',reiten:'stehen',lanze_gesenkt:'stehen',stoss_reiter:'schlag_a',schlag_reiter:'schlag_a',treffer_reiter:'treffer',wurf_reiter:'speerwurf',sarissa_bereit:'kampf_bereit',sarissa_stoss:'stoss_speer',gehen_sarissa:'gehen',bogen_reiter:'wurf_reiter'};   // fehlt ein Clip im Paket
+  stolpern:'treffer',reiten:'stehen',lanze_gesenkt:'stehen',stoss_reiter:'schlag_a',schlag_reiter:'schlag_a',treffer_reiter:'treffer',wurf_reiter:'speerwurf',sarissa_bereit:'kampf_bereit',sarissa_stoss:'stoss_speer',gehen_sarissa:'gehen',bogen_reiter:'wurf_reiter',ueberkopf:'schlag_b',tiefstich:'schlag_a',draengen:'kampf_bereit',niederstoss:'schlag_b',bruell:'kampf_bereit',sterben_wurf:'sterben_hinten',sterben_dreh:'sterben_vorn',sterben_langsam:'sterben_knie'};   // fehlt ein Clip im Paket
 /* Reiterpakete (haben den Clip „reiten“): die Fußclips werden durch Sitzclips ersetzt, damit der übrige Kampfcode unverändert bleibt */
 const RIT={stehen:'reiten',gehen:'reiten',laufen:'reiten',fliehen:'reiten',stehen_bereit:'reiten',kampf_bereit:'reiten',stehen_b:'reiten',gehen_b:'reiten',laufen_b:'reiten',schild_hoch:'reiten',
   parade:'reiten',abwehr_schild:'reiten',ausweichen:'reiten',jubeln:'reiten',treffer:'treffer_reiter',schlag_a:'stoss_reiter',schlag_a_b:'stoss_reiter',schlag_b:'schlag_reiter',schlag_b_b:'schlag_reiter',
-  schlag_c:'schlag_reiter',stoss_speer:'stoss_reiter',schild_stoss:'schlag_reiter',speerwurf:'wurf_reiter',schleuder:'wurf_reiter',bogen:'bogen_reiter'};
+  schlag_c:'schlag_reiter',stoss_speer:'stoss_reiter',schild_stoss:'schlag_reiter',speerwurf:'wurf_reiter',schleuder:'wurf_reiter',bogen:'bogen_reiter',ueberkopf:'schlag_reiter',niederstoss:'schlag_reiter',tiefstich:'stoss_reiter',draengen:'reiten',bruell:'reiten',stolpern:'treffer_reiter'};
 /* Pferd (Paket P_pferd): eigene Clipliste, unabhängig von CN */
 const PFN=['stehen','schritt','trab','galopp','ansturm','steigen','treffer','sterben','panik','trompeten'];
 const EFN=['stehen','gehen','gehen','ansturm','ansturm','stampfen','treffer','sterben','panik','trompeten'];   // Elefant: gleiche Plätze wie beim Pferd (Steigen = Stampfen)
@@ -2302,15 +2305,17 @@ function initClip(id,ci){
   sAn[o+8]=sAn[o+9]=c.loop?1:0;sAn[o+10]=-10;sCur[id]=ci;
 }
 /* Clip wechseln (Überblendung im Shader). sp = absolute Abspielgeschwindigkeit. Gibt Dauer in Sekunden zurück. */
-function setClip(id,ci,sp,force){
-  const A=sAn,o=id*12,c=KIT[sKit[id]].cl[ci],dur=c.len/30/sp;
+const CLIP_HALT=.3;   // ohne Zwang bleibt ein Clip mindestens so lange (vorher sprangen Gehen und Stehen mitten in der Überblendung um)
+function setClip(id,ci,sp,force){   // sp < 0: rückwärts (weicht mit Blick zum Feind)
+  const A=sAn,o=id*12,c=KIT[sKit[id]].cl[ci],dur=c.len/30/Math.abs(sp);
+  if(!force&&sCur[id]!==ci&&A[o+8]>.5&&spielzeit-A[o+10]<CLIP_HALT)return dur;
   if(sCur[id]===ci&&!force){
-    if(A[o+8]>.5&&Math.abs(sp-A[o+3])>.08*A[o+3]){const ph=(spielzeit-A[o+2])*A[o+3];A[o+3]=sp;A[o+2]=spielzeit-ph/sp;}   // Phase bleibt stetig
+    if(A[o+8]>.5&&Math.abs(sp-A[o+3])>.08*Math.abs(A[o+3])){const L=c.len/30;let ph=((spielzeit-A[o+2])*A[o+3])%L;if(ph<0)ph+=L;if(sp<0)ph-=L;A[o+3]=sp;A[o+2]=spielzeit-ph/sp;}   // Phase bleibt stetig
     return dur;
   }
   A[o+4]=A[o];A[o+5]=A[o+1];A[o+6]=A[o+2];A[o+7]=A[o+3];A[o+9]=A[o+8];
   A[o]=c.row;A[o+1]=c.len;A[o+3]=sp;A[o+8]=c.loop?1:0;
-  A[o+2]=spielzeit-(c.loop?Math.random()*c.len/30/sp:0);
+  A[o+2]=spielzeit-(c.loop?Math.random()*dur:0);
   A[o+10]=spielzeit;sCur[id]=ci;
   return dur;
 }
@@ -2534,8 +2539,8 @@ function startSwing(i,f){
   const K=U[sUnit[i]].def;let ci,dm=1;const r=Math.random();
   if(K.ele){elefStampf(i,f);return;}
   if(K.sar){ci=C.sarissa_stoss;dm=1.2;}   // Pikenphalanx: Stoß mit der gesenkten Sarissa
-  else if(K.speer){if(r<.9){ci=C.stoss_speer;dm=1.2;}else{ci=C.schild_stoss;dm=.5;}}
-  else if(r<.35){ci=Math.random()<.4?C.schlag_a_b:C.schlag_a;dm=1;}else if(r<.6){ci=Math.random()<.4?C.schlag_b_b:C.schlag_b;dm=1.5;}else if(r<.85){ci=C.schlag_c;dm=1.1;}else{ci=C.schild_stoss;dm=.5;}
+  else if(K.speer){if(r<.62){ci=C.stoss_speer;dm=1.2;}else if(r<.9){ci=C.ueberkopf;dm=1.2;}else{ci=C.schild_stoss;dm=.5;}}
+  else if(r<.22){ci=Math.random()<.4?C.schlag_a_b:C.schlag_a;dm=1;}else if(r<.35){ci=C.tiefstich;dm=1;}else if(r<.48){ci=Math.random()<.4?C.schlag_b_b:C.schlag_b;dm=1.5;}else if(r<.6){ci=C.ueberkopf;dm=1.5;}else if(r<.85){ci=C.schlag_c;dm=1.1;}else{ci=C.schild_stoss;dm=.5;}
   const dur=setClip(i,ci,sJit[i]*(1-.15*sFat[i]),true);
   sAct[i]=A_SCHLAG;sAT[i]=0;sDur[i]=dur;sHitT[i]=dur*.5;sReaT[i]=Math.max(0,dur*.5-.15);sPh[i]=0;sDmg[i]=dm;sTgt[i]=f;sOut[i]=0;
   sPer[i]=(1.1+Math.random()*.7)*(1+.4*sFat[i])*(U[sUnit[i]].linie?LTAKT:1);
@@ -2598,19 +2603,24 @@ function trefferWirkung(i,j){
   const dx=sX[j]-sX[i],dz=sZ[j]-sZ[i],d=Math.hypot(dx,dz)+1e-6;
   let kb=1.1,hold=0;
   if(sDmg[i]<.9||UA.ele||(UA.charge>0&&Math.random()<.4)){hold=1.2;kb=2.4;zaehler.umgeworfen++;}   // Schildstoß / Ansturm wirft um
-  const dur=setClip(j,C.treffer,sJit[j],true);
+  const dur=setClip(j,hold?C.stolpern:C.treffer,sJit[j],true);
   if(sRt[j]&&pT[j]<=0&&Math.random()<.4)pferdZuck(j,P_TREFF,.5);
   if(sAct[j]===A_SCHLAG)sCool[j]=.3;
   sAct[j]=A_TREFFER;sActT[j]=Math.max(dur,hold);sFace[j]=i;sKX[j]=sKZ[j]=0;
   sVX[j]+=dx/d*kb;sVZ[j]+=dz/d*kb;
 }
-function sterbe(j,i,fm){sterbeDir(j,sX[i]-sX[j],sZ[i]-sZ[j],U[sUnit[i]],fm);}
+const nachT=new Int32Array(N);   // nach dem Todesstoß: 1 = Aufschrei, -(j+1) = Gnadenstoß auf j
+function sterbe(j,i,fm){sterbeDir(j,sX[i]-sX[j],sZ[i]-sZ[j],U[sUnit[i]],fm);
+  const z=Math.random();if(!sRt[i]&&sRad[i]<=1&&z<.2)nachT[i]=z<.09?-(j+1):1;}
 function sterbeDir(j,dx,dz,ua,fm){   // (dx,dz) zeigt vom Gefallenen zum Angreifer / Schützen; ua = Einheit des Angreifers
   const u=U[sUnit[j]];ereignis('tod',sX[j],sZ[j]);
   const von_vorn=(Math.sin(sR[j])*dx+Math.cos(sR[j])*dz)>=0;   // Schlag von vorn -> fällt nach hinten
   sDeath[j]=von_vorn?1:0;
-  sSt[j]=S_STIRBT;sAct[j]=0;sFoe[j]=-1;if(!sRt[j])sVX[j]=sVZ[j]=0;
-  sActT[j]=setClip(j,Math.random()<.2?C.sterben_knie:(von_vorn?C.sterben_hinten:C.sterben_vorn),1,true);
+  sSt[j]=S_STIRBT;sAct[j]=0;sFoe[j]=-1;
+  let ct,z=Math.random();const wucht=!sRt[j]&&ua&&(ua.reit||ua.ele||ua.charge>0||ua.art);
+  if(wucht&&von_vorn&&z<.75){ct=C.sterben_wurf;const l=Math.hypot(dx,dz)+1e-6,v=ua.reit||ua.ele||ua.art?4.6:2.6;sR[j]=Math.atan2(dx,dz);sVX[j]=-dx/l*v;sVZ[j]=-dz/l*v;}   // weggeschleudert
+  else{if(!sRt[j])sVX[j]=sVZ[j]=0;ct=wucht?(z<.6?C.sterben_dreh:C.sterben_vorn):z<.18?C.sterben_dreh:z<.34?C.sterben_langsam:z<.44?C.sterben_knie:von_vorn?(z<.88?C.sterben_hinten:C.sterben_vorn):C.sterben_vorn;}
+  sActT[j]=setClip(j,ct,.9+Math.random()*.25,true);
   if(sRt[j]){   // Pferd stürzt und bleibt liegen, der Reiter wird neben ihm zur Leiche
     pT[j]=99;sCh[j]=0;sRush[j]=0;if(u.ele&&sPanK[j]===1)u.panikN=Math.max(0,u.panikN-1);sPanK[j]=0;sTr[j]=0;setClipP(j,P_STERB,1,true);ereignis(u.ele?'elefant_tod':'pferd_tod',sX[j],sZ[j]);
     blutFleck(sX[j]+(Math.random()-.5)*1.2,sZ[j]+(Math.random()-.5)*1.2,1.6);
@@ -2872,7 +2882,8 @@ function kampfTick(dt){
       sAT[i]+=dt;
       if(sPh[i]===0&&sAT[i]>=sReaT[i]){sPh[i]=1;reaktion(i);}
       if(sPh[i]===1&&sAT[i]>=sHitT[i]){sPh[i]=2;wirkung(i);}
-      if(sAct[i]===A_SCHLAG&&sAT[i]>=sDur[i]){sAct[i]=A_NIX;sCool[i]=Math.max(.05,sPer[i]-sDur[i]);}
+      if(sAct[i]===A_SCHLAG&&sAT[i]>=sDur[i]){sAct[i]=A_NIX;sCool[i]=Math.max(.05,sPer[i]-sDur[i]);
+        if(nachT[i]!==0){const q=nachT[i];nachT[i]=0;if(sAtt[i]<0||sSt[sAtt[i]]!==S_KAMPF){const dn=setClip(i,q<0?C.niederstoss:C.bruell,sJit[i],true);sAct[i]=A_REAKT;sActT[i]=dn*.96;sFace[i]=-1;sKX[i]=sKZ[i]=0;if(q<0){const j=-q-1;spritzer(sX[j],sZ[j],0,0,3);}else ereignis('kriegsgeschrei',sX[i],sZ[i]);}}}
     }else if(act!==A_NIX){
       sActT[i]-=dt;if(sActT[i]<=0){sAct[i]=A_NIX;sKX[i]=sKZ[i]=0;}
     }
@@ -2937,6 +2948,7 @@ function kampfTick(dt){
   for(let i=0;i<NA;i++)if(sSt[i]===S_FLIEH)sFA[i]=U[sUnit[i]].fAng+sFOff[i];
   // --- Ende?
   if(phase==='schlacht'){
+    stillT=U.some(u=>u.engaged||u.schiessT>0)||LAU&&LAU.an?0:stillT+dt;   // lange kein Kontakt: Suchende finden auch Versteckte, Reiter reiten geradeaus (sonst zog sich etwa jede zwanzigste Schlacht bis zur Zeitgrenze)
     const r=U.some(u=>u.side===0&&(aktiv(u)||u.state==='wartet')),k=U.some(u=>u.side===1&&(aktiv(u)||u.state==='wartet'));   // R5: solange Verstärkung im Anmarsch ist, endet die Schlacht nicht
     if(!k)ende('sieg');else if(!r)ende('niederlage');
   }
@@ -3054,9 +3066,10 @@ function ende(was){
 /* ====================================================================================================
    5  KI  (einfach und vorsichtig)
    ==================================================================================================== */
+let stillT=0;const verst0=v=>v.vers&&!(stillT>45&&KIS[1-v.side]);
 function naechster(u,mitFl){
   let best=null,bd=1e9;
-  for(const v of U){if(v.side===u.side||gone(v)||v.vers)continue;if(!mitFl&&v.state==='flieht')continue;
+  for(const v of U){if(v.side===u.side||gone(v)||verst0(v))continue;if(!mitFl&&v.state==='flieht')continue;
     const d=Math.hypot(v.cx-u.cx,v.cz-u.cz);if(d<bd){bd=d;best=v;}}
   return best;
 }
@@ -3273,7 +3286,7 @@ function reitKI(u){
   u.nahT=0;
   let best=null,bs=1e9;
   for(const v of U){
-    if(v.side===u.side||gone(v)||v.vers)continue;
+    if(v.side===u.side||gone(v)||verst0(v))continue;
     const d=Math.hypot(v.cx-u.cx,v.cz-u.cz);let sc=d;
     if(v.fern&&v.mun>0)sc*=(!BD||BD.gezielt)?.55:.9;else if(v.def.speer)sc*=v.def.pike?2.6:1.9;
     if(v.state==='flieht')sc*=.5;if(v.def.reit)sc*=1.3;
@@ -3367,6 +3380,30 @@ function wegpunkt(u){   // Liegt ein Hindernis auf der Geraden zum Ziel, steht e
   if(!hit){u.wpK=-1;return false;}
   _wx=tx;_wz=tz;return true;
 }
+/* Reiter reiten um Truppen herum (Spieltest 23.12.): Rechteck um jede Einheit im Weg (Feinde mit Abstand, eigene stehende knapp), Umweg über die günstigere Seite -> _wx,_wz */
+function truppenWeg(u){
+  if(stillT>45)return false;
+  const T=u.atkT>=0?U[u.atkT]:null,sx=u.cx,sz=u.cz;let tx=u.destX,tz=u.destZ,hit=false,skip=null;
+  for(let it=0;it<3;it++){
+    let best=null,bt=2,B=null;const D=Math.hypot(tx-sx,tz-sz);if(D<6)break;
+    for(const v of U){
+      if(v===u||v===T||v===skip||gone(v)||v.state==='flieht'||v.state==='wartet')continue;
+      const eig=v.side===u.side;if(eig&&(v.reit||v.curSpeed>1&&!v.engaged)||!eig&&v.vers)continue;
+      const eng=v.engaged&&v.sn>0,ox=eng?v.mx:v.cx,oz=eng?v.mz:v.cz,L=v.rx+u.rx*(eig?.6:.8)+(eig?1.5:4),Q=v.rz+(eig?4:v.def.pike?11:8),c=Math.cos(v.f),s=Math.sin(v.f);
+      const lok=(x,z)=>[(x-ox)*c-(z-oz)*s,(x-ox)*s+(z-oz)*c],a=lok(sx,sz),b=lok(tx,tz);
+      if(Math.abs(a[0])<L&&Math.abs(a[1])<Q||Math.abs(b[0])<L*.9&&Math.abs(b[1])<Q*.8)continue;   // schon daran vorbei oder Ziel steht dicht daneben
+      let t0=0,t1=1,ok=true;for(let k=0;k<2&&ok;k++){const M=k?Q:L,d=b[k]-a[k];if(Math.abs(d)<1e-6){if(Math.abs(a[k])>=M)ok=false;continue;}let p=(-M-a[k])/d,q=(M-a[k])/d;if(p>q){const h=p;p=q;q=h;}if(p>t0)t0=p;if(q<t1)t1=q;if(t0>=t1)ok=false;}
+      if(ok&&t0<bt){bt=t0;best=v;B={ox,oz,c,s,L:L+1.5,Q:Q+1.5,a,b};}
+    }
+    if(!best)break;
+    const {a,b,Q}=B,kante=sg=>{let L=B.L;for(let k=0,neu=true;k<6&&neu;k++){neu=false;for(const w of U){if(w===best||w===u||w===T||gone(w)||w.state==='flieht'||w.state==='wartet'||w.vers&&w.side!==u.side)continue;if(w.side===u.side&&(w.reit||w.curSpeed>1&&!w.engaged))continue;   // Nachbarn in derselben Reihe mit umgehen
+      const wx=w.engaged&&w.sn>0?w.mx:w.cx,wz=w.engaged&&w.sn>0?w.mz:w.cz,lw=((wx-B.ox)*B.c-(wz-B.oz)*B.s)*sg,qw=(wx-B.ox)*B.s+(wz-B.oz)*B.c,g=w.rx+u.rx*.8+5.5;if(Math.abs(qw)<Q+w.rz+2&&Math.abs(lw-L)<g&&lw+g>L+.5){L=lw+g;neu=true;}}}return L;},weg=sg=>{const L=kante(sg),n=[sg*L,(a[1]>=0?1:-1)*Q],f=[sg*L,(b[1]>=0?1:-1)*Q],d1=Math.hypot(a[0]-n[0],a[1]-n[1]),d2=Math.hypot(n[0]-f[0],n[1]-f[1]),d3=Math.hypot(f[0]-b[0],f[1]-b[1]),wx=B.ox+sg*L*B.c,wz=B.oz-sg*L*B.s;return{L,n,f,k:d1+d2+d3+(Math.abs(wx)>FELD_X-4||Math.abs(wz)>FELD_Z-4?400:0)};};
+    const p=weg(1),q=weg(-1);let sg=p.k<=q.k?1:-1;if(u.twK===best.i&&u.twS&&spielzeit-u.twZ<1&&(u.twS>0?p.k-q.k:q.k-p.k)<45)sg=u.twS;
+    u.twK=best.i;u.twS=sg;u.twZ=spielzeit;const w=sg>0?p:q,z=a[0]*sg>=w.L-3||Math.hypot(a[0]-w.n[0],a[1]-w.n[1])<5?w.f:w.n;
+    tx=Math.max(-FELD_X+3,Math.min(FELD_X-3,B.ox+z[0]*B.c+z[1]*B.s));tz=Math.max(-FELD_Z+3,Math.min(FELD_Z-3,B.oz-z[0]*B.s+z[1]*B.c));skip=best;hit=true;
+  }
+  if(!hit)return false;_wx=tx;_wz=tz;return true;
+}
 function bewegen(dt){
   for(const u of U){
     if(gone(u))continue;
@@ -3398,6 +3435,7 @@ function bewegen(dt){
       else{
         if(WA&&wandZiel(u.cx,u.cz,u.destX,u.destZ,u.reit||u.ele||!!u.art||u.side===WA.seite)){dx=_fx-u.cx;dz=_fz-u.cz;d=Math.hypot(dx,dz)||1e-3;if(d<.8&&u.atkT<0&&!WA.o.length)u.hasDest=false;}   // Mauer dazwischen: über Tor, Bresche oder Leiter
         else if(FLU&&furtZiel(u.cx,u.cz,u.destX,u.destZ)){dx=_fx-u.cx;dz=_fz-u.cz;d=Math.hypot(dx,dz)||1e-3;}   // Fluss dazwischen: über die Furt
+        else if(u.reit&&!u.ele&&!WA&&d>10&&phase==='schlacht'&&truppenWeg(u)){dx=_wx-u.cx;dz=_wz-u.cz;d=Math.hypot(dx,dz)||1e-3;}   // Truppen im Weg: außen herum
         else if(HC.length&&d>8&&wegpunkt(u)){dx=_wx-u.cx;dz=_wz-u.cz;d=Math.hypot(dx,dz)||1e-3;}   // Hindernis im Weg: erst zum Zwischenpunkt
         u.stX=u.cx+dx;u.stZ=u.cz+dz;
         const h=Math.atan2(dx,dz),df=wrap(h-u.f);
@@ -3410,7 +3448,9 @@ function bewegen(dt){
         if(u.run&&u.curSpeed>2)u.runT=.7;
       }
     }
-    if(!moving){u.curSpeed=0;u.rueck=false;u.stX=u.cx;u.stZ=u.cz;}
+    if(!moving){u.curSpeed=0;u.rueck=false;u.stX=u.cx;u.stZ=u.cz;
+      if(phase==='schlacht'&&!u.ele&&!(LAU&&LAU.an)){if((u.blT=(u.blT||0)-dt)<=0){u.blT=.4+Math.random()*.2;const e=naechster(u,false),R=KIS[u.side]?150:60;u.blF=e&&Math.hypot(e.cx-u.cx,e.cz-u.cz)<R?Math.atan2(e.cx-u.cx,e.cz-u.cz):null;}   // steht: dreht die Front zum nächsten Feind, der Spieler nur bei naher Gefahr
+        if(u.blF!=null&&!u.wehr){const df=wrap(u.blF-u.f);if(Math.abs(df)>.3)u.f+=Math.max(-.3*dt,Math.min(.3*dt,df));}}}
     u.hoehe=H(u.cx,u.cz);
     {const wd=WF(u.cx,u.cz),lz=Math.max(moving?1:0,.85*wd);u.loose+=(lz-u.loose)*Math.min(1,dt*(lz>u.loose?.6:.9));}   // Wald lockert die Formation
     u.cx=Math.max(-FELD_X,Math.min(FELD_X,u.cx));u.cz=Math.max(-FELD_Z,Math.min(FELD_Z,u.cz));
@@ -3460,7 +3500,7 @@ function figuren(dt){
   for(let i=0;i<NA;i++){
     let st=sSt[i];
     if(st>=S_STIRBT){
-      if(st===S_STIRBT){sActT[i]-=dt;if(sActT[i]<=0)sSt[i]=S_TOT;if(sRt[i]){sX[i]+=sVX[i]*dt;sZ[i]+=sVZ[i]*dt;const kk=Math.max(0,1-3*dt);sVX[i]*=kk;sVZ[i]*=kk;}}   // gestürztes Pferd rutscht aus
+      if(st===S_STIRBT){sActT[i]-=dt;if(sActT[i]<=0)sSt[i]=S_TOT;if(sRt[i]||sVX[i]!==0||sVZ[i]!==0){sX[i]+=sVX[i]*dt;sZ[i]+=sVZ[i]*dt;const kk=Math.max(0,1-3*dt);sVX[i]*=kk;sVZ[i]*=kk;}}   // gestürztes Pferd rutscht aus
       continue;
     }
     const u=U[sUnit[i]],K=u.def,act=sAct[i],reit=sRt[i];
@@ -3578,8 +3618,9 @@ function figuren(dt){
             if(cl[cb]!==cl[ci]&&r>(war?.6:.75)&&r<(war?1.7:1.4)){ci=cb;ref=rb;}
           }
           if(K.sar&&!lauf&&u.feindD<40&&phase==='schlacht'){ci=C.gehen_sarissa;ref=cl[ci].speed||K.walk;}   // Vorrücken in Formation nahe am Feind: Pike gesenkt
-          setClip(i,ci,Math.max(.55,Math.min(1.6,sp/ref)));
-        }else setClip(i,(K.sar&&phase==='schlacht'&&(st===S_KAMPF||u.feindD<40))?C.sarissa_bereit:st===S_KAMPF?C.kampf_bereit:(st===S_FORM&&((u.beschuss>0&&K.schild>0)||u.fa==='schildkroete'||u.fa==='schildwall')?C.schild_hoch:(phase==='aufstellung'&&sVar[i]?C.stehen_b:C.stehen_bereit)),sJit[i]);
+          let tp=Math.max(.55,Math.min(1.6,sp/ref));if(!lauf&&(sVX[i]*Math.sin(sR[i])+sVZ[i]*Math.cos(sR[i]))<-.3*sp)tp=-tp;   // weicht zurück: Schritte rückwärts
+          setClip(i,ci,tp);
+        }else setClip(i,(K.sar&&phase==='schlacht'&&(st===S_KAMPF||u.feindD<40))?C.sarissa_bereit:st===S_KAMPF?(u.linie&&!K.sar&&(i&1)&&u.pauseT<=0&&sFoe[i]>=0&&sSlot[i]<u.br*2&&!u.fern?C.draengen:C.kampf_bereit):(st===S_FORM&&((u.beschuss>0&&K.schild>0)||u.fa==='schildkroete'||u.fa==='schildwall')?C.schild_hoch:(phase==='aufstellung'&&sVar[i]?C.stehen_b:C.stehen_bereit)),sJit[i]);
       }
     }
     // Ermüdung
@@ -4289,6 +4330,10 @@ function flankenHinweis(){   // Leicht: Hinweis, wenn feindliche Reiterei einer 
 const _bnp=new THREE.Vector3();
 function bannerSchritt(){
   const W=innerWidth,Hh=innerHeight;
+  {const e=$('ortsch');let an=false;if(PK&&!PK.fertig&&(phase==='aufstellung'||phase==='schlacht')&&!REG){_bnp.set(PK.x,H(PK.x,PK.z)+6,PK.z);const D=camera.position.distanceTo(_bnp);_bnp.project(camera);const x=(_bnp.x+1)*.5*W,y=(1-_bnp.y)*.5*Hh;
+    if(_bnp.z<1&&x>40&&x<W-40&&y>Hh*.12&&y<Hh*.8&&D>30){an=true;const ich=PK.seite===1;e.style.display='block';e.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) translate(-50%,-100%)';e.style.setProperty('--oc',ich?'#d9b36a':'#c4503f');
+      txt(e.children[0],ich?(WA?'Marktplatz einnehmen':'Siedlung einnehmen'):(WA?'Marktplatz halten':'Siedlung halten'));txt(e.children[1],PK.uhr>0?'noch '+Math.ceil(PK.zeit-PK.uhr)+' s'+(PK.d&&PK.a?', umkämpft':''):ich?PK.zeit+' s ohne Feind im Kreis stehen: Sieg':'Kein Feind darf '+PK.zeit+' s allein im Kreis stehen');wid(e.children[2].firstChild,PK.uhr/PK.zeit*100);}}
+   if(!an&&e.style.display!=='none')e.style.display='none';}
   for(let i=0;i<NU;i++){
     const u=U[i],b=BN[i];if(!b)continue;
     let op=0,x=0,y=0,s=1;
@@ -4665,7 +4710,7 @@ if(!OPT.onEnde)window.SCHLACHT_TON={ereignis:TON.ereignis};
    ==================================================================================================== */
 function start(){
   if(phase!=='aufstellung')return false;
-  phase='schlacht';pausiert=false;tickAcc=0;kiAcc=.5;TON.start();
+  phase='schlacht';pausiert=false;stillT=0;tickAcc=0;kiAcc=.5;TON.start();
   for(const u of U)if(u.side===0&&u.stance==='angreifen')u.aiT=0;
   if(HINT){lauerStart();uiAktualisieren();return true;}
   if(WA)hinweis(angr()===0?'Tippe auf Tor oder Mauer. Dann den Marktplatz '+PK.zeit+' s halten.':'Halte Tor und Mauer. Kein Feind darf den Marktplatz halten.');

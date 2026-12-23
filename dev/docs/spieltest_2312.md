@@ -17,12 +17,12 @@ Stand je Punkt pflegen: offen / erledigt vNNN.
 9. Kein Ton beim Hereinkommen (Aufstellung), Musik erst ab Beginn. – erledigt v279
 
 ## Schlacht
-10. Karte gefällt. Felsbrocken wirken unmotiviert. – offen
-11. Weißer Kreis beim Gegner (Einnahmepunkt) unverständlich. – offen
-12. Figurenanimation holprig, unnatürlich; mehr Bewegungsvielfalt, mehr Gemetzel, epischer. – offen
-13. Reiter verfolgen Flüchtende und rennen blind in Truppen davor; sollen außen herum. – offen
+10. Karte gefällt. Felsbrocken wirken unmotiviert. – erledigt v280
+11. Weißer Kreis beim Gegner (Einnahmepunkt) unverständlich. – erledigt v280
+12. Figurenanimation holprig, unnatürlich; mehr Bewegungsvielfalt, mehr Gemetzel, epischer. – erledigt v280
+13. Reiter verfolgen Flüchtende und rennen blind in Truppen davor; sollen außen herum. – erledigt v280
 14. Alle auswählen fehlt oder nicht gefunden. – erledigt v279
-15. Feind schaut zeitweise in die falsche Richtung. – offen
+15. Feind schaut zeitweise in die falsche Richtung. – erledigt v280
 16. Sprinten nicht gefunden. – erledigt v279
-17. Klang bei gewonnener Schlacht abgenutzt, soll saftiger klingen. – offen
+17. Klang bei gewonnener Schlacht abgenutzt, soll saftiger klingen. – erledigt v280
 Gelobt: Schlachtkarte, Marschklang, Steuerung in der Schlacht.

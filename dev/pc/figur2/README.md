@@ -20,3 +20,4 @@ Git-Verlauf: `git show 46a01a3:dev/proto/figuren/k_A1_hastatus.json`.
 Nach `bewegung.py` noch `python3 reiterbogen.py ../../proto/figuren/b2_r_bogen.json` (Clip „bogen_reiter“, Bogenschuss im Sattel).
 Danach `python3 muskete.py ../../proto/figuren <koerper_eu.npz>` (Musketenträger) und zuletzt `python3 boden.py ../../proto/figuren` (Gefallene liegen auf dem Boden).
 Danach `python3 angriffe.py ../../proto/figuren` (Hieb, Stich, Lanze, Bogenschuss aus Schlüsselhaltungen; auf frischen b2-Dateien aufrufen, nicht zweimal).
+Zuletzt `python3 mehr.py ../../proto/figuren [koerper_eu.npz]`: Stürze, Treffer, Deckung und die Zusatzclips (Überkopfhieb, tiefer Stich, Drängen, Gnadenstoß, Schrei, drei Tode). Danach `node dev/tools/off_schlacht.js` und OFF_VER erhöhen.
