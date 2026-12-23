@@ -1,0 +1,107 @@
+[
+ {
+  "f": "b_schiess_e0",
+  "p": "ancient Mediterranean archery range, walled sand yard with round straw targets, bow racks, isometric strategy game building illustration, painted and inked, muted earthy colours, warm light, seen from above at 35 degrees, whole object centred on a small patch of ground, plain white background, no text, no lettering, no people close up",
+  "r": "1:1",
+  "g": "Truppengebaeude",
+  "seed": 61000
+ },
+ {
+  "f": "b_schiess_e1",
+  "p": "late antique frontier archery yard with wooden palisade, straw targets, isometric strategy game building illustration, painted and inked, muted earthy colours, warm light, seen from above at 35 degrees, whole object centred on a small patch of ground, plain white background, no text, no lettering, no people close up",
+  "r": "1:1",
+  "g": "Truppengebaeude",
+  "seed": 61001
+ },
+ {
+  "f": "b_schiess_e2",
+  "p": "medieval archery butts beside a timber hall, earth mounds with targets, isometric strategy game building illustration, painted and inked, muted earthy colours, warm light, seen from above at 35 degrees, whole object centred on a small patch of ground, plain white background, no text, no lettering, no people close up",
+  "r": "1:1",
+  "g": "Truppengebaeude",
+  "seed": 61002
+ },
+ {
+  "f": "b_schiess_e3",
+  "p": "early modern musket shooting house, brick hall with long covered range, isometric strategy game building illustration, painted and inked, muted earthy colours, warm light, seen from above at 35 degrees, whole object centred on a small patch of ground, plain white background, no text, no lettering, no people close up",
+  "r": "1:1",
+  "g": "Truppengebaeude",
+  "seed": 61003
+ },
+ {
+  "f": "b_schiess_e4",
+  "p": "Napoleonic era rifle range with brick lodge, long lanes and target boards, isometric strategy game building illustration, painted and inked, muted earthy colours, warm light, seen from above at 35 degrees, whole object centred on a small patch of ground, plain white background, no text, no lettering, no people close up",
+  "r": "1:1",
+  "g": "Truppengebaeude",
+  "seed": 61004
+ },
+ {
+  "f": "b_stall_e0",
+  "p": "ancient Mediterranean cavalry stables with terracotta roof and fenced riding yard, horses, isometric strategy game building illustration, painted and inked, muted earthy colours, warm light, seen from above at 35 degrees, whole object centred on a small patch of ground, plain white background, no text, no lettering, no people close up",
+  "r": "1:1",
+  "g": "Truppengebaeude",
+  "seed": 61010
+ },
+ {
+  "f": "b_stall_e1",
+  "p": "migration period horse paddocks with thatched timber stables, horses, isometric strategy game building illustration, painted and inked, muted earthy colours, warm light, seen from above at 35 degrees, whole object centred on a small patch of ground, plain white background, no text, no lettering, no people close up",
+  "r": "1:1",
+  "g": "Truppengebaeude",
+  "seed": 61011
+ },
+ {
+  "f": "b_stall_e2",
+  "p": "medieval castle mews and stables with timber framing, horses, riding yard, isometric strategy game building illustration, painted and inked, muted earthy colours, warm light, seen from above at 35 degrees, whole object centred on a small patch of ground, plain white background, no text, no lettering, no people close up",
+  "r": "1:1",
+  "g": "Truppengebaeude",
+  "seed": 61012
+ },
+ {
+  "f": "b_stall_e3",
+  "p": "baroque riding school with arcaded stables and sand arena, horses, isometric strategy game building illustration, painted and inked, muted earthy colours, warm light, seen from above at 35 degrees, whole object centred on a small patch of ground, plain white background, no text, no lettering, no people close up",
+  "r": "1:1",
+  "g": "Truppengebaeude",
+  "seed": 61013
+ },
+ {
+  "f": "b_stall_e4",
+  "p": "Napoleonic cavalry barracks with long stable wings and parade yard, horses, isometric strategy game building illustration, painted and inked, muted earthy colours, warm light, seen from above at 35 degrees, whole object centred on a small patch of ground, plain white background, no text, no lettering, no people close up",
+  "r": "1:1",
+  "g": "Truppengebaeude",
+  "seed": 61014
+ },
+ {
+  "f": "b_werkst_e0",
+  "p": "ancient siege workshop, open timber shed with ballista and catapult under construction, isometric strategy game building illustration, painted and inked, muted earthy colours, warm light, seen from above at 35 degrees, whole object centred on a small patch of ground, plain white background, no text, no lettering, no people close up",
+  "r": "1:1",
+  "g": "Truppengebaeude",
+  "seed": 61020
+ },
+ {
+  "f": "b_werkst_e1",
+  "p": "late antique siege yard with onager and battering ram, timber stacks, isometric strategy game building illustration, painted and inked, muted earthy colours, warm light, seen from above at 35 degrees, whole object centred on a small patch of ground, plain white background, no text, no lettering, no people close up",
+  "r": "1:1",
+  "g": "Truppengebaeude",
+  "seed": 61021
+ },
+ {
+  "f": "b_werkst_e2",
+  "p": "medieval siege works with half built trebuchet, carpenters shed, isometric strategy game building illustration, painted and inked, muted earthy colours, warm light, seen from above at 35 degrees, whole object centred on a small patch of ground, plain white background, no text, no lettering, no people close up",
+  "r": "1:1",
+  "g": "Truppengebaeude",
+  "seed": 61022
+ },
+ {
+  "f": "b_werkst_e3",
+  "p": "early modern arsenal of brick with bronze cannons and stacked cannonballs, isometric strategy game building illustration, painted and inked, muted earthy colours, warm light, seen from above at 35 degrees, whole object centred on a small patch of ground, plain white background, no text, no lettering, no people close up",
+  "r": "1:1",
+  "g": "Truppengebaeude",
+  "seed": 61023
+ },
+ {
+  "f": "b_werkst_e4",
+  "p": "Napoleonic arsenal with field guns, limbers and wheel workshop, isometric strategy game building illustration, painted and inked, muted earthy colours, warm light, seen from above at 35 degrees, whole object centred on a small patch of ground, plain white background, no text, no lettering, no people close up",
+  "r": "1:1",
+  "g": "Truppengebaeude",
+  "seed": 61024
+ }
+]
