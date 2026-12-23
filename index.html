@@ -15071,6 +15071,7 @@ const RUL_TRAITS={
 // v309 (23.12.): Karte in späteren Epochen – kein Grauschleier mehr, spitze Bastionen mit Graben und Grasnarbe, Steinbruch/Grube/Holzplatz/Pflanzungen neu gebaut, Schauplatz-Umschalter als Wörter
 // v310 (23.12.): Wald aus mehr, kleineren Bäumen mit Licht und eigenem Grün; ruhigere Fluren; Mauern Ostasiens mit Zinnen und Tortürmen; Gartenbüsche des alten Baukastens entfernt
 // v311 (23.12.): Alle übrigen Hauptfenster bildfüllend mit gemaltem Bild (Reich, Regionen, Wirtschaft, Rat, Chronik, Bedrohungen, Bericht, Person), Reiter als Wörter, keine Kästen; gemalte Warenbilder statt Emojis
+// v312 (23.12.): Häfen als kleine Orte im Stadtmaßstab (Kai, Speicher, Stege, Mole, Schiffe) statt klobiger Blöcke; Macchia, Streuobst und Einzelbäume im offenen Land
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
@@ -16769,17 +16770,35 @@ let BOATS=null;const mkBoats=()=>(()=>{const N=160,P=[part(PG.box,0,0.008,0,0.05
       vC=color*(0.75+0.25*max(0.0,normal.y));gl_Position=projectionMatrix*modelViewMatrix*vec4(c+p,1.0);}`,fragmentShader:`varying vec3 vC;void main(){gl_FragColor=vec4(vC,1.0);}`});
   const m=new THREE.Mesh(geo,mat);m.frustumCulled=false;m.renderOrder=2;scene.add(m);
   return{m,set(L){let n=0;for(const[x,z,k]of L)for(let j=0;j<k&&n<N;j++){off[n*4]=x;off[n*4+1]=0.012;off[n*4+2]=z;off[n*4+3]=((x*3.1+z*5.7+j*0.37)%1+1)%1;n++;}geo.instanceCount=n;geo.attributes.aOff.needsUpdate=true;m.visible=n>0;}};})();
+// Hafen als kleiner Ort im Maßstab der Städte (v312): Kaimauer, zwei Stege auf Pfählen, Mole mit Feuer, Speicher, Kran, Stapel, vertäute Schiffe. +x zeigt an Land.
+const HAFENG={};function hafenGeo(t,e){const st=t.slice(8),nz=e>=3,key=st+(nz?'n':e>=1?'m':'a');if(HAFENG[key])return HAFENG[key];const L=[],P=(g,x,y,z,sx,sy,sz,c,ry)=>L.push(part(g,x,y,z,sx,sy,sz,c,ry||0)),B=PG.box;
+  const mk=F=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(F.flat(),3));g.computeVertexNormals();return g;},a=[-.5,0,.5],b=[.5,0,.5],c=[.5,0,-.5],d=[-.5,0,-.5],f1=[-.5,1,0],f2=[.5,1,0],h1=[-.28,1,0],h2=[.28,1,0];
+  const giebel=mk([a,b,f2,a,f2,f1,c,d,f1,c,f1,f2,b,c,f2,d,a,f1]),walm=mk([a,b,h2,a,h2,h1,c,d,h1,c,h1,h2,b,c,h2,d,a,h1]);
+  const rumpf=(()=>{const g=new THREE.BoxGeometry(1,1,1,6,1,1).toNonIndexed(),q=g.attributes.position;for(let i=0;i<q.count;i++){const x=q.getX(i),y=q.getY(i),w=(1-Math.pow(Math.abs(x)*2,2.6)*.94)*(y<0?.55:1);q.setZ(i,q.getZ(i)*w);if(y>0)q.setY(i,y+Math.pow(Math.abs(x)*2,3)*.45);}g.computeVertexNormals();return g;})();
+  const F={med:{w:['#b9a27e','#a98f6b','#c2ae8c'],d:['#94563a','#86503a','#9c6245'],s:'#988a72'},nord:{w:['#75614a','#66543f','#84705a'],d:nz?['#7c4636','#6a4a40','#5c5a58']:['#5f5340','#54493a','#6a5b44'],s:'#7e7868'},ori:{w:['#c0a57c','#b2956a','#cbb38e'],d:['#a98c62','#9c8058','#b59a70'],s:'#a8946f'},asia:{w:['#8a735a','#9a8468','#75604a'],d:['#54544e','#4a4b48','#605c52'],s:'#86806f'}}[st]||{w:['#a98f6b'],d:['#94563a'],s:'#988a72'};
+  let sd=7;const R=()=>(sd=(sd*16807)%2147483647)/2147483647,pk=A=>A[Math.floor(R()*A.length)],holz=['#5e4830','#6b5338','#523f2a'];
+  P(B,.045,-.027,0,.105,.082,.36,F.s);for(let z=-.17;z<=.171;z+=.034)P(B,-.0085,-.005,z,.004,.05,.03,pk(['#8b7e67','#7b705c','#a0937a']));   // Kaimauer mit Steinlagen
+  for(const z of[-.115,.03]){const l=z<0?.17:.21;for(let k=0;k<l/.0085;k++)P(B,-.006-k*.0085,.0075-.036*Math.min(1,k*.0085/.07),z,.0073,.003,.024,pk(holz));for(let k=0;k<5;k++)for(const q of[-1,1])P(B,-.02-k*l/5,-.022-.036*Math.min(1,(.02+k*l/5)/.07),z+q*.011,.004,.066,.004,'#3f3021');}
+  for(let k=0;k<15;k++){const w=k/14,x=.02-.27*w,z=.185-.055*w*w;P(B,x,-.034+(k%3)*.001-.052*Math.min(1,w*1.4),z,.026,.076,.030,pk([F.s,'#7d7360','#8d826c']),.2+w*.3);}   // Mole aus Blöcken
+  if(nz||st==='med'){for(const q of[0])P(PG.cyl,-.25,.035-.052,.13,.010,.07,.010,'#b7aa90');P(PG.cyl,-.25,.020,.13,.0125,.004,.0125,'#6d5c47');P(PG.cyl,-.25,.028,.13,.006,.013,.006,'#e8b45a');P(PG.cone,-.25,.039,.13,.0095,.011,.0095,'#54412f');}else{P(B,-.25,-.030,.13,.006,.045,.006,'#4b3925');P(PG.sph,-.25,-.005,.13,.006,.006,.006,'#e8a24a');}
+  for(const row of[0,1])for(let k=0;k<11;k++){const z=-.163+k*.0325+(row?.008:0),h=(nz?.021:.013)*(.8+R()*.45),l=.026+R()*.005,x=.044+row*.032+R()*.003,q=R()<.25?0:Math.PI/2;if(!row&&(k===4||k===8)||R()<.06)continue;P(B,x,h/2-.004,z,q?l:.024,h+.026,q?l*.92:.026,pk(F.w));const Y=h+.009;if(st==='ori')P(B,x,Y+.001,z,q?l*1.04:.026,.003,q?l*.96:.028,pk(F.d));else P(st==='asia'?walm:giebel,x,Y,z,.030,nz?.015:.011,.029,pk(F.d),q);P(B,x-.0137,.011,z,.0015,.011,.006,'#2b2118');if(nz)for(const u of[-.007,.007])P(B,x-.0137,h*.75,z+u,.0015,.005,.004,'#2b2118');}   // Speicher
+  P(B,.004,.03,-.04,.006,.052,.006,'#4f3b26');P(B,-.012,.058,-.04,.05,.004,.004,'#5e4830',.25);P(B,-.034,.042,-.035,.001,.03,.001,'#2b2118');P(B,-.034,.026,-.035,.008,.007,.008,'#8a6a42');P(B,.004,.014,-.04,.014,.012,.014,'#5e4830');   // Kran
+  for(let k=0;k<20;k++){const z=-.165+R()*.33,x=.008+R()*.014;if(R()<.4)P(PG.cyl,x,.019,z,.0036,.009,.0036,pk(['#7a5836','#6a4a2c']));else P(B,x,.0185,z,.006+R()*.005,.006+R()*.005,.007,pk(['#8d7146','#a48a5e','#6e5636','#9a8a6a']),R());}   // Fässer, Kisten, Säcke
+  const schiff=(x,z,l,m,ry,segel)=>{const w=l*.27,L0=L.length;P(rumpf,x,.006,z,l,l*.15,w,pk(['#4c3623','#5a402a','#3f2d1e']),ry);P(rumpf,x,.006+l*.085,z,l*.96,l*.02,w*.86,'#8a6f4a',ry);for(let k=0;k<m;k++){const o=(m===1?0:(k-(m-1)/2)*.3)*l,X=x+Math.cos(ry)*o,Z=z-Math.sin(ry)*o,H=l*(nz?.75:.62)*(m===3&&k!==1?.85:1);P(B,X,H/2,Z,.0026,H,.0026,'#3a2a1c',ry);P(B,X,H*.82,Z,.0022,.0022,w*1.5,'#4a3725',ry);P(PG.cyl,X,H*.80,Z,.0028,.0028,.0028,'#cdbd98');P(B,X,H*.795,Z,.0052,.0052,w*1.35,segel,ry);if(nz){P(B,X,H*.56,Z,.0022,.0022,w*1.7,'#4a3725',ry);P(B,X,H*.54,Z,.0052,.005,w*1.5,segel,ry);}}for(let k=L0;k<L.length;k++)L[k].m.elements[13]-=.034;};
+  const sg=st==='asia'?'#8c6a48':st==='ori'?'#c9b48c':'#bfae8c';schiff(-.105,-.088,.085,nz?2:1,0,sg);schiff(-.10,.060,nz?.115:.09,nz?3:1,0,sg);schiff(-.14,.004,.062,1,.05,sg);schiff(-.045,-.143,.05,1,-.05,sg);for(const[x,z,q]of[[-.03,.095,.5],[-.05,.115,.2],[-.026,-.02,1.4],[-.19,-.12,.9]])P(rumpf,x,-.036,z,.028,.006,.010,'#6a4d31',q);
+  const G=mergeParts(L),po=G.attributes.position,co=G.attributes.color;for(let i=0;i<po.count;i++){const k=.60+.24*clamp((po.getY(i)+.045)/.09,0,1);co.setXYZ(i,co.getX(i)*k,co.getY(i)*k,co.getZ(i)*k);}[giebel,walm,rumpf].forEach(x=>x.dispose());return HAFENG[key]=G;}
 function syncPorts(){if(!S)return;if(!PORTG.parent)scene.add(PORTG);const list=[];for(let i=0;i<S.prov.length;i++){const P=S.prov[i];if(!(P.b&&P.b.port>0)||!isAct(i)||!isKnown(i))continue;list.push([i,blockaded(i)?1:0]);}
-  const sig=list.map(x=>x.join(':')).join(',')+'|'+CAM.th;if(sig===PORTSIG)return;PORTSIG=sig;while(PORTG.children.length){const m=PORTG.children.pop();if(m.geometry&&m.isInstancedMesh)m.dispose&&m.dispose();}
+  const sig=list.map(x=>x.join(':')).join(',')+'|'+CAM.th+'|'+ep();if(sig===PORTSIG)return;PORTSIG=sig;while(PORTG.children.length){const m=PORTG.children.pop();if(m.geometry&&m.isInstancedMesh)m.dispose&&m.dispose();}
   const vis=list.filter(([i])=>PCENTER[i].th===CAM.th);if(!vis.length)return;const M=new THREE.Matrix4(),Q=new THREE.Quaternion(),Y=new THREE.Vector3(0,1,0);
   const ptype=i=>{try{const cu=cultOfProv(i),d=PROV_DEF[i],th=PCENTER[i].th;if(th===4||['chinesisch','japanisch','koreanisch','suedostasiatisch'].includes(cu))return'm_hafen_asia';if(['arabisch','berber','persisch','indisch','afrikanisch','habescha','orient'].includes(cu)||d.lat<31&&d.lon>25)return'm_hafen_ori';if(d.lat>=48||['nordisch','germanisch','britisch','slawisch','baltisch'].includes(cu))return'm_hafen_nord';return'm_hafen_med';}catch(e){return'm_hafen_med';}};
-  const grp={};for(const v of vis){const t=ptype(v[0]),G=mdlStat(t,0,0.3,0);(grp[G?t:'-']=grp[G?t:'-']||[]).push(v);}
-  for(const t in grp){const L=grp[t],im=new THREE.InstancedMesh(t==='-'?PORTGEO():mdlStat(t,0,0.3,0),t==='-'?PORTMAT:OBJMAT,L.length);
+  const grp={};for(const v of vis){const t=ptype(v[0]);(grp[t]=grp[t]||[]).push(v);}
+  for(const t in grp){const L=grp[t],im=new THREE.InstancedMesh(hafenGeo(t,ep()),PORTMAT,L.length);im.frustumCulled=false;
   try{/* v300: die Klötzchenboote entfallen, vor den Häfen liegen schon richtige Schiffe (HB) */}catch(e){}
-  L.forEach(([i],k)=>{const h=fleetSeaPos(i),c=CAP[i],ln=Math.hypot(h.x-c.x,h.z-c.z)||1,ux=(c.x-h.x)/ln,uz=(c.z-h.z)/ln;let a=Math.atan2(-(h.z-c.z),h.x-c.x),sx=h.x,sz=h.z;
+  L.forEach(([i],k)=>{const h=fleetSeaPos(i),c=CAP[i],ln=Math.hypot(h.x-c.x,h.z-c.z)||1,ux=(c.x-h.x)/ln,uz=(c.z-h.z)/ln;let a=Math.atan2(-(h.z-c.z),h.x-c.x),sx=h.x,sz=h.z,hu=.05;
     // v300: Hafen genau an die sichtbare Uferlinie, quer zur Küste; das Landende steht auf dem Strand
-    for(let t=0;t<ln;t+=0.012){const x=h.x+ux*t,z=h.z+uz*t;const W=worldAt(x,z);if(W&&W.cd?W.cd(x,z)>.6:isLandTex(x,z)){let nx=-ux,nz=-uz;if(W&&W.cd){const e=.09,gx=W.cd(x+e,z)-W.cd(x-e,z),gz=W.cd(x,z+e)-W.cd(x,z-e),gl=Math.hypot(gx,gz);if(gl>.5){nx=-gx/gl;nz=-gz/gl;}}sx=x+nx*.03;sz=z+nz*.03;a=Math.atan2(-nz,nx);break;}}
-    Q.setFromAxisAngle(Y,a+Math.PI);M.compose(new THREE.Vector3(sx,Math.max(.012,heightAt(sx,sz)+.006),sz),Q,new THREE.Vector3(.55,.55,.55));im.setMatrixAt(k,M);});PORTG.add(im);}
+    for(let t=0;t<ln;t+=0.012){const x=h.x+ux*t,z=h.z+uz*t;const W=worldAt(x,z);if(W&&W.cd?W.cd(x,z)>.6:isLandTex(x,z)){let nx=-ux,nz=-uz;if(W&&W.cd){const e=.09,gx=W.cd(x+e,z)-W.cd(x-e,z),gz=W.cd(x,z+e)-W.cd(x,z-e),gl=Math.hypot(gx,gz);if(gl>.5){nx=-gx/gl;nz=-gz/gl;}}hu=heightAt(x,z);sx=x+nx*.056;sz=z+nz*.056;a=Math.atan2(-nz,nx);break;}}
+    const hy=clamp(hu*.78,.03,.105);   // das Ufer steigt steil: Kai knapp unter Strandhöhe, Mauer und Pfähle reichen tief ins Wasser
+    Q.setFromAxisAngle(Y,a+Math.PI);M.compose(new THREE.Vector3(sx,hy,sz),Q,new THREE.Vector3(.86,1.12,.86));im.setMatrixAt(k,M);});PORTG.add(im);}
   for(const[i,b]of vis)if(b){const h=fleetSeaPos(i),r=new THREE.Mesh(new THREE.RingGeometry(BLOCK_R*0.92,BLOCK_R,40).rotateX(-Math.PI/2),PORTRING);r.position.set(h.x,0.02,h.z);PORTG.add(r);}needRender=3;}
 function syncFleets(){if(!S)return;fleetsInit();const live=new Set((S.fleets||[]).map(x=>x.id));for(const[id,t]of FLT)if(!live.has(id)){scene.remove(t.g);t.chip.remove();FLT.delete(id);}
   for(const fl of S.fleets||[]){let t=FLT.get(fl.id);if(!t){t=makeFleetTok(fl);FLT.set(fl.id,t);t.g.position.set(fl.x,0,fl.z);}
@@ -21331,7 +21350,8 @@ function lodTrees(){const k=Math.round(CAM.tx)+'|'+Math.round(CAM.tz)+'|'+Math.r
   const hB=mergeParts([P2(PG.box,0,0.014,0,0.064,0.028,0.034,'#8a6e4c'),P2(PG.roof,0,0.038,0,0.07,0.026,0.04,'#a08550'),P2(PG.box,0.05,0.008,0.03,0.018,0.016,0.018,'#c9b071')]);
   {const n0=TREES.length;mkH(houses.filter(h=>h[3]===0),hS);mkH(houses.filter(h=>h[3]===1),hN);mkH(houses.filter(h=>h[3]===2),hT);mkH(houses.filter(h=>h[3]===3),hB);VEGPC.houses=TREES.slice(n0);VEGPC.mkH=mkH;}
 }
-function dimTrees(){const Z=new THREE.Matrix4().makeScale(0,0,0),e=ep();for(const T of TREES){T.list.forEach((p,i)=>{const id=pidAt(p[0],p[1]),on=id<NOPB?isAct(id)&&isKnown(id):id<SEA&&id-NOPB<=e;T.im.setMatrixAt(i,on?T.mats[i]:Z);});T.im.instanceMatrix.needsUpdate=true;}}
+function dimTrees(){const Z=new THREE.Matrix4().makeScale(0,0,0),e=ep();for(const T of TREES){if(T.H){const a=T.im.instanceMatrix.array,an=[];let neu=false;for(let i=0;i<T.H.length;i++){const id=T.id[i];let on=an[id];if(on===undefined)on=an[id]=id<NOPB?isAct(id)&&isKnown(id):id<SEA&&id-NOPB<=e;const h=on?T.H[i]:0,o=i*16;if(a[o]!==h){a[o]=a[o+5]=a[o+10]=h;neu=true;}}if(neu)T.im.instanceMatrix.needsUpdate=true;continue;}
+    T.list.forEach((p,i)=>{const id=pidAt(p[0],p[1]),on=id<NOPB?isAct(id)&&isKnown(id):id<SEA&&id-NOPB<=e;T.im.setMatrixAt(i,on?T.mats[i]:Z);});T.im.instanceMatrix.needsUpdate=true;}}
 // ---------- Bewuchs und Felsen als Bildkarten: ein Atlas (img/veg_bb.json), je Art 3 Varianten; ersetzt die prozeduralen Grundkörper ----------
 // Europa/Mittelmeer (Bäume, Haine, Felsen): in Blender modelliert und im Blickwinkel der Karte gerendert (dev/pc/karte_bb); diese Einträge haben
 // zusätzlich Fußpunkt (anker) und Größe in Karteneinheiten, stehen der Kamera voll zugewandt und werden nicht gespiegelt (Licht von links).
@@ -21410,14 +21430,14 @@ function vegBBMesh(all){// all: [x,z,h,nadel,scale], Art in p.art
   const M=VEGBB.meta,V={};let n=0;
   for(const L of vegChunks(all)){const base=new THREE.PlaneGeometry(1,1);base.translate(0,0.5,0);const B=vegBounds(base,L),g=new THREE.InstancedBufferGeometry();
     g.index=B.g.index;g.setAttribute('position',B.g.attributes.position);g.setAttribute('uv',B.g.attributes.uv);g.boundingSphere=B.g.boundingSphere;
-    const uvA=new Float32Array(L.length*4),kA=new Float32Array(L.length*4),aA=new Float32Array(L.length),mats=[],im=new THREE.InstancedMesh(g,VEGBB.mat,Math.max(1,L.length));
+    const uvA=new Float32Array(L.length*4),kA=new Float32Array(L.length*4),aA=new Float32Array(L.length),Hs=new Float32Array(L.length),ids=new Uint16Array(L.length),mats=null,m=new THREE.Matrix4(),im=new THREE.InstancedMesh(g,VEGBB.mat,Math.max(1,L.length));
     L.forEach((p,i)=>{const art=p.art,vars=V[art]||(V[art]=[1,2,3].map(v=>M[art+'_'+v]).filter(Boolean));
       const r=hash(p[0]*13.7,p[1]*7.3),v=vars[Math.floor(r*vars.length)%vars.length],neu=v.length>5,h1=hash(p[0]*7,p[1]*5);
       const H=(art==='fels'?.62:1)*(neu?v[6]*(0.86+h1*0.3)*((p[4]||1)<1?0.85:1):(VEGBB.H[art]||0.18)*1.15*(0.78+h1*0.5)*(p[4]||1));
       uvA.set([v[0],v[1],v[2],v[3]],i*4);kA.set([v[4],!neu&&hash(p[1]*3.3,p[0]*1.7)<0.5?1:0,(art==='fels'?0.42:neu?1.02:0.88)+hash(p[0]*2.1,p[1]*9.7)*0.22,VEGBB.SEA[art]||0],i*4);aA[i]=neu?Math.max(v[5],0.002):0;
-      const m=new THREE.Matrix4().makeScale(H,H,H);m.setPosition(p[0],p[2]-(art==='fels'?H*.2:0.006),p[1]);mats.push(m);im.setMatrixAt(i,m);});
+      m.makeScale(H,H,H);m.setPosition(p[0],p[2]-(art==='fels'?H*.2:0.006),p[1]);Hs[i]=H;ids[i]=pidAt(p[0],p[1]);im.setMatrixAt(i,m);});
     g.setAttribute('aUV',new THREE.InstancedBufferAttribute(uvA,4));g.setAttribute('aK',new THREE.InstancedBufferAttribute(kA,4));g.setAttribute('aA',new THREE.InstancedBufferAttribute(aA,1));
-    im.onBeforeRender=vegHeer;{const sg=new THREE.InstancedBufferGeometry(),f=new THREE.PlaneGeometry(2,2).rotateX(-Math.PI/2);sg.index=f.index;sg.setAttribute('position',f.attributes.position);sg.setAttribute('aK',g.attributes.aK);sg.setAttribute('aA',g.attributes.aA);const sh=new THREE.InstancedMesh(sg,VEGSH(),1);sh.instanceMatrix=im.instanceMatrix;sh.count=L.length;sh.frustumCulled=false;sh.renderOrder=3.6;sh.onBeforeRender=vegHeer;im.add(sh);}scene.add(im);TREES.push({im,list:L,mats,c:B.c,r:B.r+0.3,bb:true});n+=L.length;}
+    im.onBeforeRender=vegHeer;{const sg=new THREE.InstancedBufferGeometry(),f=new THREE.PlaneGeometry(2,2).rotateX(-Math.PI/2);sg.index=f.index;sg.setAttribute('position',f.attributes.position);sg.setAttribute('aK',g.attributes.aK);sg.setAttribute('aA',g.attributes.aA);const sh=new THREE.InstancedMesh(sg,VEGSH(),1);sh.instanceMatrix=im.instanceMatrix;sh.count=L.length;sh.frustumCulled=false;sh.renderOrder=3.6;sh.onBeforeRender=vegHeer;im.add(sh);}scene.add(im);TREES.push({im,list:L,mats,H:Hs,id:ids,c:B.c,r:B.r+0.3,bb:true});n+=L.length;}
   return n;}
 // Waldboden und Schlagschatten in die Bodenkarte malen (einmalig): dunkler Unterwuchs unter Hainen, Schatten nach Osten (Sonne von Westen)
 function vegGround(all){for(const Wd of WORLDS){if(!Wd.texc)continue;const g=Wd.texc.getContext('2d'),kx=Wd.texc.width/Wd.MW,kz=Wd.texc.height/Wd.MH;let n=0;
@@ -21430,13 +21450,18 @@ function vegGround(all){for(const Wd of WORLDS){if(!Wd.texc)continue;const g=Wd.
   g.restore();g.setTransform(1,0,0,1,0,0);if(n)Wd.tex.needsUpdate=true;}}
 function vegBBBuild(){const all=[],by={},add=(p,vk)=>{const q=p.slice(0,5);q.art=vegBBArt(p,vk);all.push(q);by[q.art]=(by[q.art]||0)+1;
     // v310: kleinere Kronen, dafür Nachbarbäume – gleiche gezeichnete Fläche, aber Wald statt einzelner Riesen
-    if(/^(fels|schilf|steppengras|saguaro)$/.test(q.art))return;const nb=q.art.startsWith('hain')?2:hash(p[0]*4.7,p[1]*8.3)<.62?1:0;
+    if(/^(fels|schilf|steppengras|saguaro)$/.test(q.art))return;const W0=worldAt(p[0],p[1]),l0=W0?W0.T.lon(p[0]):0,b0=W0?W0.T.lat(p[1]):0,kern=l0>-12&&l0<60&&b0>28;const nb=q.art.startsWith('hain')?(kern?2:hash(p[0],p[1]*3)<.5?1:0):!kern?0:hash(p[0]*4.7,p[1]*8.3)<.62?1:0;
     for(let k=0;k<nb;k++){const w=hash(p[0]*5.1+k,p[1]*3.7)*6.283,d=(q.art.startsWith('hain')?.1:.075)*(.7+.6*hash(p[0]*2.2,p[1]*6.6+k)),x=p[0]+Math.cos(w)*d,z=p[1]+Math.sin(w)*d*.8;
       if(!isLandTex(x,z)||pidAt(x,z)!==pidAt(p[0],p[1]))continue;const h=heightAt(x,z);if(h<.012)continue;const e=[x,z,h,p[3],(p[4]||1)*(.72+.35*hash(z*3.1,x*7.7))];e.art=q.art;all.push(e);}};
   // prozedurale Klima-Bäume und Felsen aus, ihre Standorte als Bildkarten; dazu Palmen, Savanne, Kakteen, Steppengras und Schilf
   for(const vk in VEGPC.old){if(!VEGBB.VK[vk])continue;for(const T of VEGPC.old[vk]){T.off=true;T.im.visible=false;for(const p of T.list)add(p,vk);}}
   for(const xk of['vpalm','vsagu','vbaob','vakaz','vgras'])for(const p of VEGPC.extra[xk]||[])add(p,xk);
   for(const p of vegReedPts())add(p,'vschilf');
+  // v312: Streuobst, Macchia und Einzelbäume im offenen Land, damit zwischen Wald und Stadt keine leere Fläche bleibt
+  let str=0;for(const Wd of WORLDS){const T=Wd.T;if(!T)continue;for(let gz=Wd.Z0+.2;gz<Wd.Z0+Wd.MH;gz+=.34)for(let gx=Wd.X0+.2;gx<Wd.X0+Wd.MW;gx+=.34){const r=hash(gx*3.3,gz*7.9);if(r>.5)continue;
+    const x=gx+(hash(gx*9.1,gz)-.5)*.3,z=gz+(hash(gz*5.7,gx)-.5)*.3;if(!isLandTex(x,z))continue;const lat=T.lat(z),lon=T.lon(x);if(lat>64||!(lon>-12&&lon<60&&lat>28)&&r>.2||aridAt(lon,lat)>.55)continue;const h=heightAt(x,z);if(h<.018||h>.5)continue;const id=pidAt(x,z);if(id>=NOPB||!CAP[id]||Math.hypot(x-CAP[id].x,z-CAP[id].z)<.62)continue;
+    const n=r<.12?3:r<.3?2:1,med=lat<44&&lat>28,w=worldAt(x,z);for(let k=0;k<n;k++){const X=x+(hash(x*7+k,z)-.5)*.13,Z=z+(hash(z*7+k,x)-.5)*.11;if(!isLandTex(X,Z))continue;const q=hash(X*17,Z*13),e=[X,Z,heightAt(X,Z),0,.7+.4*q];e.art=k===0&&r<.2?(med?(q<.5?'olive':'pinie'):lat>=44?(q<.5?'eiche':'birke'):'busch'):'busch';if(!e.art||!VEGBB.meta[e.art+'_1'])e.art='busch';all.push(e);str++;}}}
+  by.streu=str;
   VEGBB.n=vegBBMesh(all);VEGBB.by=by;
   try{vegGround(all);}catch(e){console.warn('Waldboden',e);}
   try{dimTrees();}catch(e){}vegCk='';try{lodTrees();}catch(e){}needRender=3;}
@@ -22619,7 +22644,7 @@ function lifeModels(){try{if(typeof LIFE==='undefined'||!LIFE.IM||GFX.q==='leich
 // Handelskarren
 // v181 Optik: Karrenmodell zeigt roh schon mit den Ochsen nach +x (wie VCARTG) – keine Vierteldrehung wie bei den Tieren (fuhr seitwärts)
 function vcartGeo(){return mdlStat('v_ochsenkarren',0,0.115,0)||VCARTG;}
-function objPreload(){if(GFX.q==='leicht')return;for(const id of['t_schaf','m_hafen_med'])mdlNeed(id);}
+function objPreload(){if(GFX.q==='leicht')return;for(const id of['t_schaf'])mdlNeed(id);}
 // Figur je Kultur und Epoche (Moritz' Zuordnung); null = bisherige Figur
 const FIG_EU=new Set(['latein','griechisch','germanisch','keltisch','nordisch','britisch','iberisch','slawisch','thrakisch','baltisch','ungarisch','italisch','punisch']);
 function figAmer(f){try{const c=capitalOf(f),d=c!=null?PROV_DEF[c]:null,pid=facPid(f)||'';if(/maya|tikal|calakmul|yucat|quiche|mayap/i.test(pid)||d&&/yucat|maya/i.test((d.reg||'')+(d.id||'')))return'may';
