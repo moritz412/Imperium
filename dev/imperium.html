@@ -15052,6 +15052,7 @@ const RUL_TRAITS={
 // v304 (23.12.): Verhandlungstisch als Szene (vszZeigen, SIEG-Symbole), Startbildschirm mit ganzem Bild und einer Spalte, Geschichten als Bildkacheln mit eigener Seite, Völkerwahl als Wappen.
 // v305 (23.12.): Hof-Unterseiten als Szenen (HZS): Familie, Feldherren, Stände, Statthalter, Geheimes, Glaube; Seltenes bleibt über „Mehr“ im alten Fenster.
 // v306 (23.12.): Ereignisse, Angebote, Eroberung und Schlachtausgang mit bildfüllendem Bild und einer Spalte Entscheidungen (Klasse vbild an #modal); Einstellungen breiter.
+// v307 (23.12.): Hinweise ruhen nach zwei Runden (hinweisFrisch), roter Faden mit neun Schritten für neue Spiele der Antike (FADEN), „Umschlagplatz“ statt des dritten Handelspostens.
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
@@ -18141,8 +18142,8 @@ const EVENTS=[
   {id:'gelehrte',title:()=>'Alte Schriften',text:()=>'Gelehrte haben in einem Archiv vergessene Schriften entdeckt.',ctx:()=>({}),opts:[
     {label:'Schriften studieren',desc:()=>'Die laufende Forschung macht einen großen Sprung',fx:f=>{const F=S.fac[f];if(F.res)F.res.prog+=TECH_BY[F.res.id].cost*0.4;else addMod(f,'rp',0.2,6,'Alte Schriften');}},
     {label:'An Händler verkaufen',desc:()=>`+${Math.round(70*G())} Gold`,fx:f=>{S.fac[f].gold+=Math.round(70*G());}}]},
-  {id:'haendler',title:()=>'Händler aus der Ferne',text:()=>'Eine Karawane bietet an, einen festen Handelsposten zu gründen.',ctx:()=>({}),opts:[
-    {label:'Handelsposten finanzieren',cost:()=>Math.round(100*G()),desc:()=>'Steuern +10 % für 12 Runden',fx:f=>addMod(f,'tax',0.1,12,'Handelsposten')},NOTHING]},
+  {id:'haendler',title:()=>'Händler aus der Ferne',text:()=>'Eine Karawane bietet an, einen festen Markt in deiner Hauptstadt zu gründen.',ctx:()=>({}),opts:[
+    {label:'Den Markt bezahlen',cost:()=>Math.round(100*G()),desc:()=>'Steuern +10 % für 12 Runden',fx:f=>addMod(f,'tax',0.1,12,'Markt der Fremden')},NOTHING]},
   {id:'soeldner',title:()=>'Söldner',text:()=>'Ein Söldnerhauptmann bietet dir seine Truppe an.',ctx:f=>{const c=capitalOf(f);return c!=null?{pi:c}:null;},opts:[
     {label:'Anwerben',cost:()=>Math.round(140*G()),desc:()=>`Zwei Einheiten ${unitStat(S.player,ep()>=3?'missile':'sword').name} in der Hauptstadt`,fx:(f,c)=>{const r=ep()>=3?'missile':'sword',m=unitStat(f,r).men;const a=S.armies.find(x=>x.f===f&&x.p===c.pi&&x.units.length<=8)||createArmy(f,c.pi,[],0);a.units.push(newUnit(f,r),newUnit(f,r));}},NOTHING]},
   {id:'ueberfall',title:()=>'Plünderer',text:c=>`Räuberbanden überfallen Dörfer in ${PROV_DEF[c.pi].name}.`,ctx:f=>{const o=frontierOf(f);return o.length?{pi:rnd1(o)}:null;},opts:[
@@ -29565,7 +29566,7 @@ let LLP=null;{const _v=variantsNow;variantsNow=function(f){const L=_v(f);if(f===
 {const _f=truFehlt;truFehlt=function(f,pi,r,v){if(v&&landsleute(pi).includes(v)&&!(noHorse(f,'cav')&&r==='cav'))return'';return _f(f,pi,r,v);};}
 
 // Fuß fassen: ein bis wenige Orte in einer fremden Gegend haben eine eigene Stärke
-const FUSS={handel:{n:'Handelsposten',d:'Verdient am Handel mit den Nachbarn. Im Krieg mit ihnen versiegt er.'},vor:{n:'Vorposten',d:'Du siehst die ganze Gegend, Heere erholen sich dort, und du hast einen Kriegsgrund auf den Rest.'}};
+const FUSS={handel:{n:'Umschlagplatz',d:'Verdient am Handel mit den Nachbarn. Im Krieg mit ihnen versiegt er.'},vor:{n:'Vorposten',d:'Du siehst die ganze Gegend, Heere erholen sich dort, und du hast einen Kriegsgrund auf den Rest.'}};
 function fussGeht(reg){if(!landAn()||!REG[reg])return false;const n=landEig(reg).length,N=REG[reg].provs.filter(isAct),fremd=N.filter(i=>S.prov[i].owner!=='frei'&&S.prov[i].owner!==S.player).length;return n>0&&n<=Math.max(2,Math.floor(N.length/3))&&fremd>0&&!landEig(reg).some(isCapProv);}
 const fussVon=reg=>landAn()&&S.fuss&&S.fuss[reg]&&S.fuss[reg].f===S.player&&fussGeht(reg)?S.fuss[reg]:null,fussPreis=()=>Math.round(90*EPOCH_COST[ep()]);
 function fussHandel(pi){const reg=PROV_DEF[pi].reg,X=fussVon(reg);if(!X||X.a!=='handel')return 0;const me=S.player,L=REG[reg].provs.filter(i=>isAct(i)&&S.prov[i].owner!==me&&S.prov[i].owner!=='frei'&&!atWar(me,S.prov[i].owner)&&!embargoBetween(me,S.prov[i].owner));return Math.round(Math.min(PROV_DEF[pi].tax*1.4,L.reduce((s,i)=>s+PROV_DEF[i].tax*.16,0))*EPOCH_INC[ep()]*10)/10;}
@@ -29694,7 +29695,7 @@ const RSZ_B={unrest:'unrest',slots:'ernte',land:'ernte',kind:'ernte',res:'gelehr
 function rszKarten(){if(RSZ.reg){const r=RSZ.reg,L=[],X=landAn()?landVon(r):null;
     if(landAn()&&umland(r).length)L.push({b:'ernte',t:X&&X.st?`${landName(X.a)}`:'Das Land ringsum',s:X&&X.st?'Weiter ausbauen oder umwidmen':'Korn, Handel oder Grenze?',go:()=>landWahl(r)});
     for(const i of(landAn()?hauptorte(r):landEig(r)).slice(0,4))L.push({b:'conq',t:PROV_DEF[i].city,s:rolleVon(i)?rolleName(rolleVon(i))+' '+RST_N[Math.max(1,rolleStufe(i,rolleVon(i)))]:'Noch ohne Aufgabe',go:()=>selProv(i)});return L.slice(0,4);}
-  return ratListe().slice(0,4).map(x=>x.rat?{b:RSZ_O[ratSpeaker(S.player,x.rat.o).o]||'talent',t:x.rat.act&&x.rat.act.k==='res'?'Die Gelehrten sitzen untätig':String(x.rat.txt).split(/(?<=[a-zäöüß\d%])[.:] /)[0].replace(/\.$/,''),s:'Rat: '+offName(ratSpeaker(S.player,x.rat.o).o,S.player),go:()=>openRat()}:{b:RSZ_B[x.k]||'talent',t:(x.n!=null&&x.n!==''&&x.n!==1?x.n+' ':'')+x.t,s:RAT_SUB[x.k]||'',go:()=>x.go(0)});}
+  return(R=>{const F=ratListe();return F.concat(ratAlles().filter(x=>!F.some(y=>hzKey(y)===hzKey(x))));})().slice(0,4).map(x=>x.rat?{b:RSZ_O[ratSpeaker(S.player,x.rat.o).o]||'talent',t:x.rat.act&&x.rat.act.k==='res'?'Die Gelehrten sitzen untätig':String(x.rat.txt).split(/(?<=[a-zäöüß\d%])[.:] /)[0].replace(/\.$/,''),s:'Rat: '+offName(ratSpeaker(S.player,x.rat.o).o,S.player),go:()=>openRat()}:{b:RSZ_B[x.k]||'talent',t:(x.n!=null&&x.n!==''&&x.n!==1?x.n+' ':'')+x.t,s:RAT_SUB[x.k]||'',go:()=>x.go(0)});}
 function rszRegs(){const me=S.player,m={};for(const i of provsOf(me))(m[PROV_DEF[i].reg]=m[PROV_DEF[i].reg]||[]).push(i);return m;}
 let RSZ_K=[];
 function rszHtml(){const me=S.player,R=rszRegs(),D=dynOf(me),n=provsOf(me).length;RSZ_K=rszKarten();
@@ -30186,4 +30187,30 @@ const vbAn=()=>{try{return innerWidth>=900&&innerHeight>=600&&!!S&&!BATTLE;}catc
 #modal.vbild .dlgx{position:fixed!important;right:max(26px,env(safe-area-inset-right))!important;top:calc(18px + env(safe-area-inset-top))!important;left:auto!important;width:48px!important;height:48px!important;border-radius:50%!important;background:#1a1510e6!important;border:1px solid #e8c98a55!important}
 #modal.vbild .list>button,#modal.vbild .list .btn{border:0!important;background:none!important;box-shadow:none!important;padding:11px 14px 12px 40px!important}#modal.vbild .actions .btn:not(.primary){border:0!important;background:none!important;box-shadow:none!important;padding:0!important}#modal.vtext .actions{border:0!important}
 #modal #dialog:has(.plqs){width:min(860px,94vw)!important;max-width:none!important}#modal .plq{grid-template-columns:64px 1fr 340px!important;display:grid!important;align-items:center}`;document.head.appendChild(st);}
+/* ===================== Weniger Hinweise, ein roter Faden (v307) =====================
+   Hinweise: ein Hinweis zählt zwei Runden lang, danach ruht er zwölf Runden, außer er ist dringend oder wird größer. Die Zahl an „Runde beenden“ nennt nur noch Neues und Dringendes.
+   Roter Faden: im neuen freien Spiel der Antike führt oben links immer genau ein nächster Schritt durch die ersten Runden, vom ersten Forschungsauftrag bis zur ganzen Region. */
+const hzKey=x=>(x.k||'')+'|'+String(x.t||'').replace(/\d+/g,'#').slice(0,60);
+const hzImmer=x=>x.warn&&!/brauch(t|en) /.test(x.t||'')||/^(built|rep|res)$/.test(x.k||'')||x.rat&&x.rat.act&&x.rat.act.k==='res'||/Forschung wählen/.test(x.t||'');
+function hinweisFrisch(L){const M=S.hz||(S.hz={}),T=S.turn;return L.filter(x=>{const k=hzKey(x),n=x.n||1;let m=M[k];if(!m||T-m.l>1||T<m.a||n>m.n)m=M[k]={a:T,l:T,n};else{m.l=T;m.n=Math.min(m.n,n);}return hzImmer(x)||T-m.a<2||(T-m.a)%12===0;});}
+let ratAlles=()=>[];{const _r=ratListe;ratAlles=()=>_r();ratListe=function(){const L=_r();try{return lstAn()?hinweisFrisch(L):L;}catch(e){return L;}};}
+const FADEN=[
+ {t:'Lass deine Gelehrten forschen',w:'Exerzieren öffnet den Weg zu besseren Truppen.',i:'buch',ok:f=>!!S.fac[f].res||Object.keys(S.fac[f].tech||{}).length>0,go:()=>openResearch(null,'drill')},
+ {t:'Gib deiner Hauptstadt eine Aufgabe',w:'Sie zeigt dir dann, welche Bauten zu ihr passen.',i:'prov',ok:f=>provsOf(f).some(i=>rolleVon(i)),go:()=>rolleWahl(capitalOf(S.player))},
+ {t:'Verstärke dein Heer',w:'Mit fünf Einheiten wagt sich ein Heer an den ersten Nachbarn.',i:'krieg',ok:f=>S.armies.some(a=>a.f===f&&a.units.length>=5),go:()=>{const c=capitalOf(S.player);UI.sel=c;UI.army=null;UI.mode='prov';focusProv(c,7);LKEY='null|'+c;LTAB='recruit';refresh();}},
+ {t:'Erobere eine Nachbarprovinz',w:'Freie Orte tragen ein graues Wappen und sind schwach bewacht.',i:'vas',ok:f=>provsOf(f).length>(S.fd.p||1),go:()=>{const f=S.player,Z=new Set();for(const i of provsOf(f))for(const n of ADJ[i])if(S.prov[n].owner==='frei'&&PCENTER[n].th===PCENTER[capitalOf(f)].th&&!isSeaLink(i,n))Z.add(n);const z=[...Z].sort((a,b)=>provDefense(a,f)-provDefense(b,f))[0];if(z!=null)selProv(z);else selProv(capitalOf(f));}},
+ {t:'Baue deine Kaserne aus',w:'Auf der zweiten Stufe werden aus dem Aufgebot richtige Soldaten.',i:'prov',ok:f=>provsOf(f).some(i=>(S.prov[i].b.barracks||0)>=2),go:()=>{const f=S.player,i=provsOf(f).find(i=>(S.prov[i].b.barracks||0)===1&&canBuild(f,i,'barracks').ok)||provsOf(f).find(i=>S.prov[i].b.barracks>0)||capitalOf(f);szStadt(i,'barracks');}},
+ {t:'Bilde dein Aufgebot aus',w:'Führe ein Heer in die Provinz mit der Kaserne und tippe auf „Ausbilden“.',i:'nap',ok:f=>{const A=S.armies.filter(a=>a.f===f);return A.some(a=>a.units.filter(u=>!istAufg(u)&&u.r!=='missile'&&u.r!=='art').length>=2);},go:()=>{const a=S.armies.filter(a=>a.f===S.player&&!a.boat).sort((x,y)=>aufgReif(y).length-aufgReif(x).length||y.units.length-x.units.length)[0];if(a){selectArmy(a.id);focusProv(a.p,7);}}},
+ {t:'Schließ einen Vertrag',w:'Handel bringt jede Runde Gold, ein Pakt hält dir den Rücken frei.',i:'trade',ok:f=>rivals(f).some(x=>{const d=dip(f,x);return d.trade||d.st==='ally'||d.nap>S.turn;}),go:()=>szDip()},
+ {t:'Besetze ein Amt am Hof',w:'Ein guter Mann macht das ganze Reich stärker.',i:'hos',ok:f=>Object.keys(S.fac[f].hof||{}).length>0,go:()=>openHof()},
+ {t:'Vereine deine Heimatregion',w:'Wer eine ganze Region hält, bekommt mehr Steuern und Ordnung.',i:'karte',ok:f=>{const c=capitalOf(f),r=PROV_DEF[S.fd.c!=null?S.fd.c:c].reg,P=REG[r]?REG[r].provs.filter(isAct):[];return P.length>0&&P.every(i=>S.prov[i].owner===f);},go:()=>openOverview()}
+];
+const fadenAn=()=>{try{return lstAn()&&!!S.fd&&!S.fd.x&&S.fd.i<FADEN.length&&ep()===0&&S.fd.f===S.player;}catch(e){return false;}};
+{const _a=aufgStart;aufgStart=function(){const r=_a.apply(this,arguments);try{S.fd={i:0,f:S.player,p:provsOf(S.player).length,c:capitalOf(S.player)};}catch(e){}return r;};}
+// Erledigte Schritte einlösen: kleine Belohnung, höchstens ein Hinweis zugleich
+function fadenPruef(){if(!fadenAn())return;let n=0,g=0,t='';while(S.fd.i<FADEN.length){let ok=false;try{ok=FADEN[S.fd.i].ok(S.player);}catch(e){}if(!ok)break;t=FADEN[S.fd.i].t;S.fd.i++;n++;g+=20;}if(!n)return;S.fac[S.player].gold+=g;AUDIO.sfx('tech');toast(S.fd.i>=FADEN.length?`Dein Reich steht auf eigenen Beinen. ${g} Gold aus der Staatskasse.`:`Geschafft: ${t}. ${g} Gold`);}
+{const _l=leiste;leiste=function(){try{fadenPruef();}catch(e){}const r=_l.apply(this,arguments);try{const el=LST.el;if(!el.hidden&&fadenAn()){const F=FADEN[S.fd.i],d=document.createElement('div');d.className='lfad';d.innerHTML=`<button data-lt="faden"><i>${SIEG(F.i)}</i><span><b>${esc(F.t)}</b><small>${esc(F.w)}</small></span></button><button class="lfx" data-lt="fadweg" aria-label="Schritte ausblenden">✕</button>`;el.appendChild(d);}}catch(e){console.warn('Leiste Faden',e);}return r;};}
+LST.el.addEventListener('click',e=>{const b=e.target.closest('[data-lt="faden"],[data-lt="fadweg"]');if(!b||busy)return;AUDIO.sfx('click');if(b.dataset.lt==='fadweg'){S.fd.x=1;leiste();toast('Du findest alle Ziele weiter unter „Reich“.');return;}try{FADEN[S.fd.i].go();}catch(er){console.warn('Faden',er);}});
+{const st=document.createElement('style');st.textContent=`
+.lfad{position:absolute;left:var(--l);top:92px;display:flex;align-items:center;gap:2px;max-width:min(400px,42vw)}body.neu #slotBar{display:none!important}#lst .lfx{flex:none}#lst .lfad>button:first-child{flex:0 1 auto;min-width:0;display:grid;grid-template-columns:50px 1fr;gap:12px;align-items:center;padding:7px 14px 7px 7px;border-radius:32px;background:linear-gradient(90deg,#15110bd8,#15110ba0 80%,#15110b00);text-shadow:0 1px 5px #000}.lfad i{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 50% 32%,#3a3022,#15110b 72%);border:2px solid #ffdf9a;box-shadow:0 0 16px #ffcf6a55}.lfad svg{width:30px;height:30px}.lfad b{display:block;font:700 18px/1.1 Alegreya,serif;color:#ffe3a3}.lfad small{display:block;font-size:15px;line-height:1.2;color:#e0d3b4;margin-top:2px}#lst .lfx{width:40px;height:40px;display:grid;place-items:center;font:14px/1 sans-serif;color:#cbbd9f;opacity:.75}#lst .lfad>button:first-child:active{filter:brightness(1.25)}`;document.head.appendChild(st);}
 </script>
