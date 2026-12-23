@@ -251,7 +251,8 @@ Messlatte (Moritz, 13:13): **besser als Rome 2**, nicht nur so gut.
 **Neu 23.12. (Moritz):** `docs/konzept_momente.md`: begeisternde Augenblicke auf Karte und in der Schlacht; später Ego-Perspektive am Geschütz und als Bogenschütze.
 **VORRANG: `docs/spieltest_2312.md`** (17 Punkte aus Moritz' Spieltest).
 - **Moritz 23.12. 17:05: Gesamtkonzept vor weiterem Umbau.** Oberfläche nicht mehr stückweise ändern. Ist-Stand: `docs/ist_oberflaeche.md`, `ist_systeme.md`, `ist_kartengrafik.md`, `ist_schlacht.md`, Vorbilder `recherche_oberflaeche.md`; daraus `docs/strategie.md`.
-- **Freigabe Moritz 23.12. 20:27:** Roadmap (`docs/strategie.md`) und einfache Starttruppen. **Als Nächstes:** Starttruppen (Schritt 2), danach Rest von Schritt 1 (Dörfer, Baukräne, Geräusche nah, Tageslauf).
+- **Freigabe Moritz 23.12. 20:27:** Roadmap (`docs/strategie.md`) und einfache Starttruppen.
+- **v301 (erledigt):** Vom Aufgebot zur Legion. Neues freies Spiel der Antike (`S.aufg`, gesetzt in `fdPrep`): alle Völker starten mit `aufg_sp/_sw/_rt` (Stärke 0,85, Kosten 0,65). Grundtruppen brauchen Truppengebäude II, Knopf „Ausbilden“ (`aufgReif`). Messung KI gegen KI, je 5 Partien zu 60 Runden (`AUFG=1 partie_epochen.js`): Reiche 36,8 → 36,2, größtes 27,4 → 28,8, Kriege 49,8 → 43,4; Rom als KI im Mittel 7,4 → 5,2 Provinzen (große Streuung). Offen: eigene Bilder für die drei Truppen. **Als Nächstes:** Rest von Schritt 1 (Dörfer, Baukräne, Geräusche nah, Tageslauf).
 - **v300 (erledigt):** Landboden als Luftbild, Häfen an der Uferlinie, alte Stege und Klotzboote weg, Wurfspeere stärker (`sSpk`: Speere im Schild). Messung Velites gegen Hastati (6 Läufe): Verluste Hastati 3 → 10 %.
 - **Roadmap:** `docs/strategie.md` (Entwurf, wartet auf Moritz).
 - **v299 (erledigt):** Baugrund benachbarter Städte angeglichen, Arena mit Rängen, Heerlager neu, Firstfarben berichtigt.

@@ -461,7 +461,7 @@ function schlachtEinheit(e){
     sq=Math.sqrt(q/Math.max(.5,(B.atk||1)*(B.def||1)));   // 31.10.: die Kampagnenstärke der Sondereinheit enthält ihre Boni b.atk/b.def bereits; sie nicht noch einmal aufschlagen (Libyer Abwehr ×1,23, Hopliten, Phalanx waren sonst überstark)
   const G=ECHT_ROLLE[rolle],atkM=(1+RG.b)*(1+.08*wpn),defM=(1+RG.b)*(1+.08*arm),spd=B.spd||1;
   // Figurenpaket (Fernkämpfer brauchen ein Paket mit Wurf-Clips)
-  let pak=P.paket,genau=P.paketGenau!==false;
+  let pak=(P.paketKultur&&P.paketKultur[e.kultur])||P.paket,genau=P.paketGenau!==false;
   if(ue>=3&&P.reittier!=='E_elefant'){const q=paketNeuzeit(P,pid,rolle,pak);if(q!==pak){pak=q;genau=true;}}
   if(e.kultur==='indigen'&&ue>=2&&!(ue>=4&&rolle==='art')){pak=paketAmerika(P,pid,rolle,e);genau=true;}
   if(rolle==='missile'&&!FERN_PAKET[pak]){pak=ue>0?'M1_bogen':'A1_veles';genau=false;}   // 22.12.: ab dem Frühmittelalter Bogen statt Velites

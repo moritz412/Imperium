@@ -24,6 +24,7 @@ const SZ = [
   { id: 'karthago' }, { id: 'makedonien' }, { id: 'kelten' },
   { g: spiegel('sp_hastati', ROM_S, 4) }, { g: tausch(spiegel('sp_hastati', ROM_S, 4)) }, { g: spiegel('sp_libyer', LIB, 4) }, { g: spiegel('sp_kelten', KEL, 4) },
   { g: paar('p_veles_hastati', { volk: 'rom', kultur: 'latein', rolle: 'missile', epoche: 0 }, ROM_S, 3) }, { g: paar('p_hastati_libyer', ROM_S, LIB, 4) }, { g: paar('p_hastati_kelten', ROM_S, KEL, 4) }, { g: paar('p_hastati_phalanx', ROM_S, PHA, 4) },
+  { g: paar('p_auf_hastati', { volk: 'rom', kultur: 'latein', rolle: 'sword', variante: 'aufg_sw', epoche: 0 }, ROM_S, 4) }, { g: paar('p_aufsp_libyer', { volk: 'rom', kultur: 'latein', rolle: 'spear', variante: 'aufg_sp', epoche: 0 }, LIB, 4) },
   { g: paar('p_hastati_hoplit', ROM_S, HOP, 4) }, { g: paar('p_hastati_triarier', ROM_S, ROM_SP, 4) },
 ].filter(s => !NUR || NUR.includes(s.id || s.g.id));
 (async () => {

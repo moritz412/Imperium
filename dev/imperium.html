@@ -2242,7 +2242,7 @@ function schlachtEinheit(e){
     sq=Math.sqrt(q/Math.max(.5,(B.atk||1)*(B.def||1)));   // 31.10.: die Kampagnenstärke der Sondereinheit enthält ihre Boni b.atk/b.def bereits; sie nicht noch einmal aufschlagen (Libyer Abwehr ×1,23, Hopliten, Phalanx waren sonst überstark)
   const G=ECHT_ROLLE[rolle],atkM=(1+RG.b)*(1+.08*wpn),defM=(1+RG.b)*(1+.08*arm),spd=B.spd||1;
   // Figurenpaket (Fernkämpfer brauchen ein Paket mit Wurf-Clips)
-  let pak=P.paket,genau=P.paketGenau!==false;
+  let pak=(P.paketKultur&&P.paketKultur[e.kultur])||P.paket,genau=P.paketGenau!==false;
   if(ue>=3&&P.reittier!=='E_elefant'){const q=paketNeuzeit(P,pid,rolle,pak);if(q!==pak){pak=q;genau=true;}}
   if(e.kultur==='indigen'&&ue>=2&&!(ue>=4&&rolle==='art')){pak=paketAmerika(P,pid,rolle,e);genau=true;}
   if(rolle==='missile'&&!FERN_PAKET[pak]){pak=ue>0?'M1_bogen':'A1_veles';genau=false;}   // 22.12.: ab dem Frühmittelalter Bogen statt Velites
@@ -7364,6 +7364,10 @@ const ROLE_ORDER=['spear','sword','missile','cav'];
 const WEST=['latein','keltisch','iberisch','germanisch','nordisch','britisch','slawisch'],NORD=['germanisch','nordisch','britisch','slawisch'],
   ORIENT=['arabisch','aegyptisch','semitisch','persisch','berber'],STEPPE=['steppe','persisch','kaukasisch'],BARB=['keltisch','germanisch','iberisch','britisch','thrakisch','nordisch','slawisch'];
 const VARIANTS={
+  // Aufgebot (v301): damit beginnt jedes Volk; mit Exerzieren und besserem Truppengebäude werden daraus die berühmten Truppen
+  aufg_sp:{role:'spear',ep:0,e1:0,auf:1,n:'Aufgebot',m:{str:0.85,cost:0.65,upk:0.65},b:{def:0.9,mor:-6},d:'Bauern mit Speer und Schild. Billig, aber rasch entmutigt.',up:[]},
+  aufg_sw:{role:'sword',ep:0,e1:0,auf:1,n:'Landwehr',m:{str:0.85,cost:0.65,upk:0.65},b:{def:0.85,mor:-6},d:'Leichtes Fußvolk ohne Rüstung und Drill.',up:[]},
+  aufg_rt:{role:'cav',ep:0,e1:0,auf:1,n:'Späher',m:{str:0.85,cost:0.65,upk:0.65},b:{spd:1.1,chg:0.7,mor:-4},d:'Junge Reiter auf eigenen Pferden: schnell, aber ohne Wucht.',up:[]},
   // Antike
   schleud:{role:'missile',ep:0,e1:1,n:'Schleuderer',m:{str:0.85,cost:0.7,upk:0.75},b:{range:0.8,ratk:0.85,spd:1.1,skirm:1},d:'Billige Plänkler mit kurzer Reichweite.',up:['bogen']},
   speerw:{role:'missile',ep:0,e1:1,n:'Speerwerfer',m:{str:0.95,cost:0.8,upk:0.8},b:{range:0.55,ratk:1.35,ammo:0.5,spd:1.15,skirm:1},d:'Wenige, aber wuchtige Würfe aus kurzer Distanz, dann zurück.',up:['bogen']},
@@ -7486,12 +7490,13 @@ const SP_IMGS=['schleud','hoplit','phalanx','legion','langschw','falx','leichtr'
 const VKEY={};for(const k in VARIANTS)VKEY[VARIANTS[k].n]=k;
 // Grundeinheiten können in diese Typen umgeschult werden
 const BASE_UP={spear:['hoplit','phalanx','speerwall','sergeant','pikenier','tercio','garde'],sword:['legion','langschw','falx','foeder','husk','varanger','ghazi','hellebarde','landsk','grenad'],missile:['bogen','nubbow','armbr','lang','janits','jaeger'],cav:['kata','feudal','ritter','kuerass','sowar','dragoner','ulan'],art:['torsion','bombarde','feldkan','haubitze']};
-function typeAvail(f,k){const V=VARIANTS[k],e=ep();if(!V||e<V.ep||e>V.e1)return false;if((V.role==='cav'||V.role==='art')&&typeof noHorse==='function'&&noHorse(f,V.role))return false;if(V.tech&&!hasTech(f,V.tech))return false;if(V.pp&&!V.pp.includes(facPid(f)))return false;if(V.nog&&V.nog.includes(facCul(f)))return false;if(!V.g&&e<=3&&facCul(f)==='indigen')return false;if(V.g){const c=facCul(f);if(!V.g.includes(c)&&!(V.fac&&V.fac.includes(f)))return false;}return true;}
+const noHorseR=(f,r)=>r==='cav'&&typeof noHorse==='function'&&noHorse(f,r);
+function typeAvail(f,k){const V=VARIANTS[k],e=ep();if(!V||e<V.ep||e>V.e1)return false;if(V.auf)return!!(S.aufg&&f===S.player&&!noHorseR(f,V.role));if((V.role==='cav'||V.role==='art')&&typeof noHorse==='function'&&noHorse(f,V.role))return false;if(V.tech&&!hasTech(f,V.tech))return false;if(V.pp&&!V.pp.includes(facPid(f)))return false;if(V.nog&&V.nog.includes(facCul(f)))return false;if(!V.g&&e<=3&&facCul(f)==='indigen')return false;if(V.g){const c=facCul(f);if(!V.g.includes(c)&&!(V.fac&&V.fac.includes(f)))return false;}return true;}
 function variantsNow(f){return Object.keys(VARIANTS).filter(k=>typeAvail(f,k));}
 // Umschulung: mögliche Zieltypen einer Einheit (gleiche Klasse, jetzt verfügbar)
 function retrainTargets(f,u){const L=(u.v&&VARIANTS[u.v]?VARIANTS[u.v].up:BASE_UP[u.r])||[];return L.filter(k=>VARIANTS[k]&&VARIANTS[k].role===u.r&&k!==u.v&&typeAvail(f,k)).slice(0,2);}
 function retrainCost(f,u,k){const a=unitStat(f,u.r,u.v).cost,b=unitStat(f,u.r,k).cost;return Math.round(Math.max(20*EPOCH_COST[ep()],(b-a)*0.8+15*EPOCH_COST[ep()]));}
-function canRetrain(f,a,u,k){const P=S.prov[a.p],V=VARIANTS[k];if(P.owner!==f)return{ok:false,why:'Nur im eigenen Land'};if(truAn(f)?truLv(f,a.p,V.role)<varLv(k):(P.b.barracks||0)<(V.bar||1))return{ok:false,why:truAn(f)?`Braucht ${bName(TRU_L[V.role])} ${roman(varLv(k))} in ${PROV_DEF[a.p].name}`:`Braucht Kaserne ${roman(V.bar||1)} in ${PROV_DEF[a.p].name}`};const c=retrainCost(f,u,k);if(S.fac[f].gold<c)return{ok:false,why:'Zu wenig Gold',cost:c};return{ok:true,cost:c};}
+function canRetrain(f,a,u,k){const P=S.prov[a.p],V=VARIANTS[k];if(P.owner!==f)return{ok:false,why:'Nur im eigenen Land'};if(truAn(f)?truLv(f,a.p,V.role)<aufgLv(k,V.role):(P.b.barracks||0)<(V.bar||1))return{ok:false,why:truAn(f)?`Braucht ${bName(TRU_L[V.role])} ${roman(aufgLv(k,V.role))} in ${PROV_DEF[a.p].name}`:`Braucht Kaserne ${roman(V.bar||1)} in ${PROV_DEF[a.p].name}`};const c=retrainCost(f,u,k);if(S.fac[f].gold<c)return{ok:false,why:'Zu wenig Gold',cost:c};return{ok:true,cost:c};}
 function doRetrain(f,a,u,k){const c=canRetrain(f,a,u,k);if(!c.ok)return false;S.fac[f].gold-=c.cost;const r=u.men/unitStat(f,u.r,u.v).men;u.v=k;u.ep=ep();u.tier=0;u.men=Math.max(1,Math.round(unitStat(f,u.r,k).men*Math.min(1,r)));return true;}
 const UNIT_NAMES={
   rom:{spear:'Triarii',sword:'Hastati',missile:'Velites',cav:'Equites'},
@@ -15040,6 +15045,7 @@ const RUL_TRAITS={
 // v298 (23.12.): Feuer und Rauch auf der Karte neu (PLUME statt Kegel und Kugeln), Kompass neben den Ortssymbolen.
 // v299 (23.12.): Arena auf Sockel mit gestuften Rängen, Stadt steht über dem gemalten Boden, Heerlager mit Wall, Türmen und Zeltreihen, türkise Firstziegel berichtigt.
 // v300 (23.12.): Landboden als Luftbild (boden_luft.webp, Skript pc/boden), Häfen an der Uferlinie, Wurfspeere weiter und wirksamer, beschwerte Schilde.
+// v301 (23.12.): Vom Aufgebot zur Legion – im freien Spiel der Antike beginnen alle Völker mit Aufgebot, Landwehr und Spähern; Grundtruppen brauchen Truppengebäude II, Knopf „Ausbilden“ am Heer; KI stellt nach Exerzieren um.
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
@@ -28422,7 +28428,7 @@ function fdHtml(f,e,wn){const pid=facPid(f),FA=FACTIONS[f],P=PEOPLE[pid]||{},own
   <div>${mech.length?`<h3>Besonderheiten</h3><ul class="fdmech">${mech.map(([t,d])=>`<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ul>`:''}
   <h3>Heer</h3><div class="fdunits">${units}</div>${sp?`<h3>Eigene Truppen</h3><div class="fdunits">${sp}</div>`:''}
   ${nb.length?`<h3>Nachbarn</h3><div class="fdnb">${nb.slice(0,8).map(x=>`<span><span class="crest" style="${cst(x)}"></span>${esc(NF(x))}<small>${provsOf(x).length}</small></span>`).join('')}</div>`:''}</div></div></div>`;}
-function fdPrep(e,f){return e===0?Promise.resolve(()=>{newGame(f);contsStart();return true;}):wjGet(e).then(t=>()=>prepWorld(e,f,t));}
+function fdPrep(e,f){return e===0?Promise.resolve(()=>{newGame(f);contsStart();aufgStart();return true;}):wjGet(e).then(t=>()=>prepWorld(e,f,t));}
 function openFacDetail(e,f,wn){AUDIO.sfx&&AUDIO.sfx('click');
   showModal(`<p class="eyebrow">Wähle dein Volk</p><h2>${esc(wn||(FACTIONS[f]&&FACTIONS[f].name)||'')}</h2><p class="note">Die Lage wird erkundet …</p>`,[{label:'Zurück'}]);
   fdPrep(e,f).then(run=>{if($('#modal').hidden)return;const S0=S,C0=COFF;let html=null,PV=null,CV=null;
@@ -29457,7 +29463,7 @@ const truLv=(f,pi,r)=>truAn(f)?S.prov[pi].b[TRU_L[r]]||0:S.prov[pi].b.barracks||
 const varLv=v=>{const V=VARIANTS[v];return V?V.bar===2&&V.tech?3:V.bar===2||V.tech?2:1:1;};
 // Hauptorte des Spielers haben einen Bauplatz mehr, sonst wäre die Hauptstadt mit dem zweiten Truppengebäude sofort voll
 {const _s=slotsOf;slotsOf=function(pi){const n=_s(pi);return S&&truAn(S.prov[pi].owner)&&istHauptort(pi)?n+1:n;};}
-function truFehlt(f,pi,r,v){if(noHorse(f,r)&&(r==='cav'||r==='art'))return r==='cav'?'In diesem Land gibt es keine Pferde':'Geschütze sind hier unbekannt';const L=v?varLv(v):r==='spear'?0:1,h=truLv(f,pi,r);if(h>=L)return'';const k=TRU_L[r],t=truTech(f,k,L);return`Braucht ${bName(k)}${L>1?' '+roman(L):''}${t?` und die Forschung ${tName(f,t)}`:''}`;}
+function truFehlt(f,pi,r,v){if(noHorse(f,r)&&(r==='cav'||r==='art'))return r==='cav'?'In diesem Land gibt es keine Pferde':'Geschütze sind hier unbekannt';const L=aufgLv(v,r),h=truLv(f,pi,r);if(h>=L)return'';const k=TRU_L[r],t=truTech(f,k,L);return`Braucht ${bName(k)}${L>1?' '+roman(L):''}${t?` und die Forschung ${tName(f,t)}`:''}`;}
 {const _c=canRecruit;canRecruit=function(f,pi,r,v){return truAn(f)?!truFehlt(f,pi,r,v):_c(f,pi,r,v);};}
 {const _m=recMax;recMax=function(pi){if(!truAn(S.prov[pi].owner))return _m(pi);const L=TRU_K.map(k=>S.prov[pi].b[k]||0);return(pSway(pi)==='mark'?1:0)+2+[0,1,2,3][Math.max(...L)]+Math.max(0,L.filter(x=>x>0).length-1);};}
 {const _c=recruitCost;recruitCost=function(f,pi,r,v){const c=_c(f,pi,r,v);if(!truAn(f))return c;return Math.round(c/[1,1,.9,.8][S.prov[pi].b.barracks||0]*[1,1,.9,.8][truLv(f,pi,r)]);};}
@@ -29677,7 +29683,7 @@ function lHeer(a){const mine=a.f===S.player,W=innerWidth-166-150-26;let s='',n=0
     if(bel)sy('belagern',stormOk(a.f,a.sieg)?'Stürmen':'Belagert','sturm',{an:true,zu:a.mp>0&&stormOk(a.f,a.sieg)?'':`Sturm frühestens ab Runde ${siegeNeed(a.f,a.sieg,a)} der Belagerung.`});
     else{if(lagert(a))sy('bedrohung','Angreifen','angriff',{zu:a.mp>0?'':'Angriff ab der nächsten Runde.'});else sy('gewalt','Eilmarsch','st:gewalt',c('gewalt'));
       sy('lager','Lagern','st:fest',c('fest'));sy('lauer','Hinterhalt','st:hinter',c('hinter'));if(a.st==='pluendern'||canStance(a,'pluendern').ok&&(feind||raidTarget(a)!=null))sy('unruhe','Plündern','st:pluendern',c('pluendern'));}
-    const x=S.armies.find(q=>q!==a&&q.f===a.f&&q.p===a.p&&!q.boat&&q.units.length+a.units.length<=armyMax(a.f));if(x&&n<6)sy('mehrspieler','Vereinen','ver:'+x.id);}
+    const x=S.armies.find(q=>q!==a&&q.f===a.f&&q.p===a.p&&!q.boat&&q.units.length+a.units.length<=armyMax(a.f));if(x&&n<6)sy('mehrspieler','Vereinen','ver:'+x.id);const A=aufgReif(a);if(A.length)sy('ausheben','Ausbilden','drill',{zu:A.some(u=>canUpgrade(a.f,a,u).ok)?'':'Zu wenig Gold zum Ausbilden.'});}
   const zust=a.st==='belagern'&&a.sieg!=null?[`belagert ${PROV_DEF[a.sieg].city}`,'']:UI.mode==='move'?['Tippe auf der Karte auf das Ziel','']:a.goal!=null?[`auf dem Weg nach ${PROV_DEF[a.goal].name}`,'']:a.st&&STANCES[a.st]?[{gewalt:'im Eilmarsch',fest:'hat sich verschanzt',hinter:'liegt auf der Lauer',pluendern:'plündert'}[a.st]||STANCES[a.st].n,'']:mine?a.mp>0?['bereit','gut']:['ruht bis zur nächsten Runde','']:[armyPower(a)>0?`${zahl(armyMen(a))} Mann`:'',''];
   const br=innerWidth<=1100?76:86,frei=Math.max(0,Math.floor((W-Math.max(n*(br+2),260))/81));
   return`<button class="lbild" data-lt="profil" aria-label="${esc(genOf(a).n)}">${genPortrait(a,'')}</button><div class="lmitte"><div class="lname"><h2>${esc(a.name)}</h2>${zust[0]?`<span class="${zust[1]}">${esc(zust[0])}</span>`:''}</div>${n?`<div class="lsym">${s}</div>`:`<p style="margin:0 0 40px 8px;color:#cbbd9f;font-size:17px">${esc(FACTIONS[a.f].name)}, geführt von ${esc(genOf(a).n)}</p>`}</div><div class="lreihe">${isKnown(a.p)?lEinheiten(a,Math.min(6,frei)):''}</div>`;}
@@ -29722,7 +29728,7 @@ function leiste(){const el=LST.el,an=lstAn()&&!$('#top').hidden;document.body.cl
   const fo=el.querySelector('[data-lfoto]');if(fo&&S.prov[pi].owner===me){fo.style.backgroundImage=`url('img/ep_${ep()}.webp')`;const u=pkUrl('ep_'+ep());if(u)fo.style.backgroundImage=`url('${u}')`;try{const c=!camTween&&stadtFoto(pi);if(c){const k=document.createElement('canvas');k.width=c.width;k.height=c.height;k.getContext('2d').drawImage(c,0,0);fo.replaceChildren(k);}else if(leiste.v!==pi+'|'+S.turn){leiste.v=pi+'|'+S.turn;setTimeout(leiste,900);}}catch(e){}}}
 LST.el.addEventListener('pointerdown',e=>{if(e.target.closest('button,.ltab'))e.stopPropagation();});
 LST.el.addEventListener('click',e=>{const b=e.target.closest('[data-lt]');if(!b||b.disabled||busy)return;if(b.dataset.lz){toast(b.dataset.lz);return;}const[k,x,y]=b.dataset.lt.split(':'),a=getArmy(UI.army),pi=UI.sel,f=S.player,kl=()=>AUDIO.sfx('click');
-  const T={marsch(){if(UI.mode==='move'){UI.mode='army';UI.preview=null;UI.previewPt=null;refresh();}else tun('move');kl();},st:()=>tun('stance',{s:x}),sturm:()=>tun('storm',{id:a.id}),angriff:()=>orderMove(a,a.p),ver:()=>tun('mergeWith',{id:x}),profil(){LTAB=LTAB==='profil'?null:'profil';kl();leiste();},alt(){LALT=true;LTAB=null;kl();refresh();},
+  const T={marsch(){if(UI.mode==='move'){UI.mode='army';UI.preview=null;UI.previewPt=null;refresh();}else tun('move');kl();},st:()=>tun('stance',{s:x}),sturm:()=>tun('storm',{id:a.id}),angriff:()=>orderMove(a,a.p),ver:()=>tun('mergeWith',{id:x}),drill(){const N={};let c=0;for(const u of aufgReif(a)){const q=canUpgrade(f,a,u);if(!q.ok||!doUpgrade(f,a,u))continue;c+=q.cost;const n=uStat(f,u).name;N[n]=(N[n]||0)+1;}if(!c)return;AUDIO.sfx('recruit');toast(`${Object.entries(N).map(([n,z])=>`${z} × ${n}`).join(', ')} ausgebildet für ${c} Gold`);refresh();},profil(){LTAB=LTAB==='profil'?null:'profil';kl();leiste();},alt(){LALT=true;LTAB=null;kl();refresh();},
     tab(){LTAB=LTAB===x?null:x;LSEITE=0;kl();leiste();},s(){LSEITE+=+x;kl();leiste();},zu(){LTAB=null;kl();leiste();},betreten(){LTAB=null;kl();openCityView(pi);},geb(){LTAB=null;kl();if(lstAn())szStadt(pi,x);},auf(){if(startLvlUp(f,pi))AUDIO.sfx('recruit');refresh();},land(){kl();szReich(PROV_DEF[pi].reg);},heer(){const h=getArmy(+x);if(h){UI.army=h.id;UI.sel=h.p;UI.mode='army';kl();refresh();}},
     dip(){kl();const o=pi!=null&&S.prov[pi].owner;if(o&&o!=='frei'&&o!=='horde'&&o!==f)openDiplomacy(o);},geheim(){kl();gehWahl(pi);},an:()=>tun('attackFrom',{id:x}),
     heb(){const v=y||undefined;if(S.prov[pi].rec<=0||S.fac[f].gold<recruitCost(f,pi,x,v)||!canRecruit(f,pi,x,v))return;if(!S.armies.some(q=>q.f===f&&q.p===pi&&q.units.length<armyMax(f))&&!canNewArmy(f)){toast('Mehr Heere kannst du gerade nicht führen.');return;}const h=recruit(f,pi,x,v);AUDIO.sfx('recruit');toast(`${unitStat(f,x,v).name} ausgehoben${h?' für '+h.name:''}`);if(S.prov[pi].rec<=0)LTAB=null;refresh();},
@@ -29889,4 +29895,26 @@ SZ.el.addEventListener('click',e=>{if(!dkAuf())return;const b=e.target.closest('
 /* Statusleiste des iPads (Uhr, WLAN, Akku): neue Oberfläche beginnt darunter */
 #lst{top:env(safe-area-inset-top)!important}.lkopfs{top:calc(-1*env(safe-area-inset-top))!important;height:calc(96px + env(safe-area-inset-top))!important}
 #szene:not(.karte){top:env(safe-area-inset-top);box-shadow:0 -80px 0 80px #0d0a07}#szene.karte{top:env(safe-area-inset-top);overflow:visible}body.neu #thSel{top:calc(18px + env(safe-area-inset-top))!important}`;document.head.appendChild(st);}
+/* ===================== Vom Aufgebot zur Legion (v301, Freigabe Moritz 23.12.) =====================
+   Neues freies Spiel in der Antike: alle Völker beginnen mit Aufgebot. Hastati, Hopliten, Langschwertkrieger usw. brauchen Truppengebäude II (Exerzieren), schwere Reiter Stallungen II (Eisenwaffen).
+   Fernkämpfer bleiben. KI: bis Exerzieren Aufgebot, danach stellt sie im eigenen Land gegen Gold um. Geschichten und Startwelten späterer Epochen sind nicht betroffen. */
+const AUFG={spear:'aufg_sp',sword:'aufg_sw',cav:'aufg_rt'},aufgAn=()=>{try{return!!S&&!!S.aufg&&!S.scen&&ep()===0;}catch(e){return false;}},istAufg=u=>!!(u&&u.v&&VARIANTS[u.v]&&VARIANTS[u.v].auf);
+const AUFG_FREI=['harch','kamel','leichtr'];// Reiter- und Wüstenvölker behalten ihre leichten Reiter von Anfang an
+const aufgZu=(r,v)=>!!AUFG[r]&&!(v&&(VARIANTS[v].auf||AUFG_FREI.includes(v)));// braucht erst Ausbildung
+function aufgLv(v,r){const a=v?varLv(v):r==='spear'?0:1;if(!aufgAn())return a;if(v&&VARIANTS[v].auf)return r==='spear'?0:1;return aufgZu(r,v)?Math.max(2,a):a;}
+const aufgGeuebt=(f,r)=>hasTech(f,'drill')||truAn(f)&&provsOf(f).some(i=>(S.prov[i].b[TRU_L[r]]||0)>=2);
+function aufgVar(f,r,v){return aufgAn()&&S.fac[f]&&aufgZu(r,v)&&!noHorseR(f,r)&&!aufgGeuebt(f,r)?AUFG[r]:v;}
+function aufgStart(){S.aufg=1;for(const a of S.armies)a.units=a.units.map(u=>{const v=aufgVar(a.f,u.r,u.v);if(v===u.v)return u;const n=newUnit(a.f,u.r,v);n.xp=u.xp||0;return n;});}
+{const _n=newUnit;newUnit=function(f,r,v){return _n(f,r,v&&truAn(f)?v:aufgVar(f,r,v));};}
+{const _c=recruitCost;recruitCost=function(f,pi,r,v){return _c(f,pi,r,truAn(f)?v:aufgVar(f,r,v));};}
+{const _c=canRecruit;canRecruit=function(f,pi,r,v){return _c(f,pi,r,v)&&!(v&&!truAn(f)&&aufgAn()&&aufgZu(r,v)&&!aufgGeuebt(f,r));};}
+// Ausbilden: aus Aufgebot wird die Grundtruppe des Volkes
+{const _i=upgradeInfo;upgradeInfo=function(f,a,u){if(!istAufg(u)||ep()>0)return _i(f,a,u);const c=unitStat(f,u.r).cost-unitStat(f,u.r,u.v).cost;return{kind:'basis',label:`Zu ${unitName(f,u.r)} ausbilden`,gold:Math.max(8,Math.round(c*.8+6)),goods:{},need:2,why:null};};
+ const _d=doUpgrade;doUpgrade=function(f,a,u){if(!istAufg(u)||ep()>0)return _d(f,a,u);const k=canUpgrade(f,a,u);if(!k.ok)return false;S.fac[f].gold-=k.cost;aufgHoch(f,u);return true;};}
+// Einheiten, die hier und jetzt ausgebildet werden können (Knopf „Ausbilden“ in der Leiste)
+function aufgReif(a){return aufgAn()&&a&&!a.boat&&S.prov[a.p].owner===a.f?a.units.filter(u=>istAufg(u)&&truLv(a.f,a.p,u.r)>=2):[];}
+function aufgHoch(f,u){const q=u.men/unitStat(f,u.r,u.v).men;delete u.v;u.ep=ep();u.men=Math.max(1,Math.round(unitStat(f,u.r).men*Math.min(1,q)));}
+{const _a=aiUnits;aiUnits=function(f){if(aufgAn()&&hasTech(f,'drill'))for(const a of S.armies){if(a.f!==f||S.prov[a.p].owner!==f)continue;const u=a.units.find(istAufg);if(!u)continue;const c=upgradeInfo(f,a,u).gold;if(S.fac[f].gold<c+30)break;S.fac[f].gold-=c;aufgHoch(f,u);}return _a(f);};}
+// Neue Einheitenbilder gibt es noch nicht: verwandte Bilder zeigen
+VKEY['Aufgebot']='heerbann';VKEY['Landwehr']='speerw';VKEY['Späher']='numid';
 </script>
