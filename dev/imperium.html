@@ -20167,7 +20167,7 @@ const TF=STIMMUNG+`uniform sampler2D map,pid,pal,det,aux,bod;uniform vec2 wsz,ts
     vec4 ax=texture2D(aux,vUv);float dd=abs(ax.r*9.0-1.0),cd=(ax.b-0.5)*32.0;
     if(abs(cd)<6.0){vec2 o1=vec2(1.3,0.6)/tsz,o2=vec2(-0.6,1.3)/tsz;
       cd=cd*0.2+((texture2D(aux,vUv+o1).b+texture2D(aux,vUv-o1).b+texture2D(aux,vUv+o2).b+texture2D(aux,vUv-o2).b)*0.25-0.5)*25.6;   // Treppen glätten
-      cd+=(texture2D(bod,W*0.47+0.11).g-0.5)*2.3+(texture2D(bod,mat2(0.8,0.6,-0.6,0.8)*W*1.7).g-0.5)*0.85+(texture2D(bod,W*4.3).r-0.5)*0.32;}
+      cd+=(texture2D(bod,W*0.47+0.11).g-0.5)*2.3+(texture2D(bod,mat2(0.8,0.6,-0.6,0.8)*W*1.7).g-0.5)*0.85+(texture2D(bod,W*4.3).r-0.5)*0.16;}
     if(id<65533.5&&dd<4.0){vec2 tp=vUv*tsz-0.5,fq=fract(tp),b0=(floor(tp)+0.5)/tsz,e1=vec2(1.0/tsz.x,0.0),e2=vec2(0.0,1.0/tsz.y);
       float s00=bsd(b0,id,dd),s10=bsd(b0+e1,id,dd),s01=bsd(b0+e2,id,dd),s11=bsd(b0+e1+e2,id,dd);
       float sd=mix(mix(s00,s10,fq.x),mix(s01,s11,fq.x),fq.y);
@@ -20201,11 +20201,12 @@ const TF=STIMMUNG+`uniform sampler2D map,pid,pal,det,aux,bod;uniform vec2 wsz,ts
     float kueste=0.0,fels=0.0;
     if(cd>-3.0&&cd<4.5){
       float zug=texture2D(det,W*0.043+0.21).r*0.6+texture2D(det,W*0.11).r*0.4;   // welche Küstenabschnitte felsig sind
-      fels=clamp(smoothstep(0.67,0.72,zug)+smoothstep(0.12,0.3,vW.y)*smoothstep(0.46,0.6,zug)+smoothstep(0.16,0.3,1.0-normalize(vN).y)*0.7,0.0,1.0);
+      fels=clamp(smoothstep(0.67,0.72,zug)+smoothstep(0.12,0.3,vW.y)*smoothstep(0.46,0.6,zug),0.0,1.0);
       kueste=1.0-smoothstep(0.6+b2.g*1.3,1.4+b2.g*1.6+b1.r*0.5,cd);
-      vec3 sand=mix(vec3(0.56,0.50,0.38),vec3(0.68,0.62,0.48),b3.g)*(0.9+0.2*b1.r);
+      vec3 sand=mix(vec3(0.55,0.53,0.43),vec3(0.70,0.68,0.56),b3.g)*(0.9+0.2*b1.r);
       sand*=1.0-0.16*smoothstep(0.62,0.7,texture2D(bod,W*3.1).g)+0.05*sin(cd*9.0+b2.r*7.0);   // Kiesflecken und Spülsaum
-      sand=mix(sand,sand*vec3(0.56,0.57,0.58),1.0-smoothstep(0.45,1.0,cd+(b1.r-0.5)*0.4));   // nass
+      sand=mix(sand,sand*vec3(0.66,0.69,0.71),1.0-smoothstep(0.45,1.0,cd+(b1.r-0.5)*0.4));   // nass
+      {float auf=0.35+0.3*sin(time*0.9+(texture2D(det,W*0.21).r-0.6)*9.0);sand=mix(sand,vec3(0.82,0.84,0.80),(1.0-smoothstep(0.05,0.2,abs(cd-auf)))*smoothstep(0.4,0.6,texture2D(bod,W*2.7).g)*0.6);}   // auslaufender Schaum
       vec4 fb=texture2D(bod,W*1.9+0.5);float blk=fb.g*0.6+b1.r*0.4;
       vec3 stein=mix(vec3(0.17,0.19,0.19),vec3(0.50,0.54,0.52),smoothstep(0.38,0.68,blk+(fb.a-0.5)*1.1+(texture2D(bod,W*6.1).b-0.5)*0.5));
       stein*=1.0-0.5*(1.0-smoothstep(0.05,0.45,cd));stein=mix(stein,vec3(0.30,0.32,0.18),smoothstep(0.55,0.7,b3.g)*smoothstep(0.7,1.6,cd));
@@ -20312,7 +20313,7 @@ const TF=STIMMUNG+`uniform sampler2D map,pid,pal,det,aux,bod;uniform vec2 wsz,ts
         sfm=max(sfm,bnd*smoothstep(0.0,0.3,ph)*smoothstep(0.40,0.60,lace+bnd*0.12+(texture2D(det,W*0.33+float(i)*0.37).r-0.6)*0.8));}
       sfm=max(sfm,(1.0-smoothstep(0.0,0.35+0.25*sin(time*0.9+u1*9.0),sd))*smoothstep(0.36,0.56,lace)*0.85);
       {float riff=smoothstep(0.60,0.68,texture2D(bod,W*1.9+0.5).g)*(1.0-smoothstep(0.3,1.9,sd))*smoothstep(0.55,0.66,texture2D(det,W*0.043+0.21).r*0.6+texture2D(det,W*0.11).r*0.4);
-       sfm=max(sfm,riff*smoothstep(0.35,0.6,lace));wc=mix(wc,vec3(0.15,0.15,0.13),smoothstep(0.66,0.73,texture2D(bod,W*1.9+0.5).g)*(1.0-smoothstep(0.3,1.4,sd))*step(0.01,riff)*0.85);}
+       sfm=max(sfm,riff*smoothstep(0.35,0.6,lace));wc=mix(wc,vec3(0.25,0.27,0.24),smoothstep(0.66,0.73,texture2D(bod,W*1.9+0.5).g)*(1.0-smoothstep(0.3,1.4,sd))*step(0.01,riff)*0.85);}
     }
     wc=mix(wc,vec3(0.78,0.83,0.82),sfm*0.66*wf+sfm*0.22*(1.0-wf));
     wc*=1.0-0.2*smoothstep(0.50,0.70,cs+(g2-0.6)*0.2)*(1.0-smoothstep(0.05,0.2,pxw));             // Wolkenschatten ziehen übers Meer
@@ -20326,7 +20327,7 @@ const TF=STIMMUNG+`uniform sampler2D map,pid,pal,det,aux,bod;uniform vec2 wsz,ts
         if(st>8.5){c2=locked(pc);}
         else if(st<0.5){c2=parch(pc,g);if(id<65527.5&&nb<65527.5&&palAt(nb).a>0.002&&palAt(nb).a<0.034){float aa=max(fwidth(dd)*0.8,0.04);float wU=clamp(1.6*fwidth(dd),0.10,0.34);c2=mix(c2,vec3(0.17,0.13,0.09),0.62*(1.0-smoothstep(wU-aa,wU+aa,dd)));c2*=1.0-0.16*(1.0-smoothstep(0.0,2.2,dd));}}
         else{
-          c2=mix(c2,dp.a>0.3?dp.rgb*(0.45+0.75*g):c2*0.6+dp.rgb*0.55,dp.a);c2*=0.95+0.1*fract(sin(own*12.9898)*43758.5453);
+          c2=mix(c2,dp.a>0.3?dp.rgb*(0.45+0.75*g):c2*0.6+dp.rgb*0.55,dp.a*(1.0-0.75*kueste));c2*=0.95+0.1*fract(sin(own*12.9898)*43758.5453);
           if(st>1.5&&st<2.5){c2=mix(c2,vec3(0.95,0.93,0.86),0.05);float pz=fwidth(dd),bw=clamp(5.0*pz,0.12,1.6),gw=clamp(26.0*pz,0.5,4.2),dr=min(dd,max(cd,0.0));c2=mix(c2,vec3(0.93,0.80,0.50),max((1.0-smoothstep(bw*0.6,bw,dr))*0.9,(1.0-smoothstep(0.0,gw,dr))*0.34)*(0.92+0.08*sin(time*2.4)));}
           else if(st>2.5&&st<3.5)c2=mix(c2,vec3(0.78,0.70,0.50),0.16);
           else if(st>3.5&&st<4.5)c2=mix(c2,vec3(0.75,0.28,0.21),0.27);
