@@ -2625,7 +2625,7 @@ function aufprall(i,f){
       return;
     }
   }
-  const dmg=1.25*w;
+  const dmg=1.25*w*(.75+Math.random()*.5);   // 23.12.: gestreut, sonst verpuffte der Keil an der Lebensschwelle (2,25 und 2,81 bei 3 Leben)
   sHP[f]-=dmg;zaehler.treffer++;sFat[f]=Math.min(1,sFat[f]+.03*WFATK);
   spritzer(sX[f],sZ[f],nx,nz,3+(Math.random()*3|0));if(Math.random()<.5)blutFleck(sX[f]+nx*.5,sZ[f]+nz*.5,.6);
   ud.morale-=.45*w*(ua.ele?2.2:1);

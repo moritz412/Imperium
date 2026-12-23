@@ -307,3 +307,9 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - Leistung (Cloud, nur im Vergleich): refresh 298 → 80 ms, Rundenwechsel etwa 2,0 → 1,5 s.
 - Sturm KI gegen KI, gleich stark, ohne Geschütze, 10 Läufe: Angreifer 2 Siege, 7 Niederlagen, 1 offen.
 - Nicht getestet: echtes iPad, Bildrate, Klang nicht angehört. FLUX-Kontingent leer, keine neuen Bilder.
+
+## Nacht 22./23.12.2026 (v271–v275)
+- Schlachtton nach Volk und Epoche, Sturmgeräusche (gerechnet, nicht angehört).
+- Neue Geschichte „Die Republik“ in drei Akten; Bot gewinnt sie in 48 Runden ohne Fehler (vor der Umstellung der Kosten, danach bis Akt II geprüft). Sechs eigene Bilder.
+- Testsatz: 25 Tests auf `[OWN()]=` umgestellt. Keil: Schaden des Ansturms gestreut (±25 %, Mittel unverändert), Messung je 8 Läufe: Keil 1,35 → 1,65, Schildwall 0,80 → 0,56 je Stoß; Ballisten 50 Treffer von 96.
+- Nicht getestet: echtes iPad, Bildrate, Klang.
