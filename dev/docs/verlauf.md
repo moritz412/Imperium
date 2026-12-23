@@ -338,3 +338,4 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - v292 (23.12.): Neue Oberfläche Teil 3, Stadt betreten. Tests: szene 9/9, leiste 10/10. iPad nicht getestet.
 - v293 (23.12.): Neue Oberfläche Teil 4, Hof und Diplomatie. Test leiste 11. iPad nicht getestet.
 - v294 (23.12.): Neue Oberfläche Teil 5, Schatzkammer. iPad nicht getestet.
+- v295 (23.12.): Kartengrafik Stadt, Küste, Meer (Unteragent). iPad und Bildrate nicht getestet.

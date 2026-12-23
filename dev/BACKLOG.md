@@ -251,6 +251,7 @@ Messlatte (Moritz, 13:13): **besser als Rome 2**, nicht nur so gut.
 **Neu 23.12. (Moritz):** `docs/konzept_momente.md`: begeisternde Augenblicke auf Karte und in der Schlacht; später Ego-Perspektive am Geschütz und als Bogenschütze.
 **VORRANG: `docs/spieltest_2312.md`** (17 Punkte aus Moritz' Spieltest).
 - **Moritz 23.12. 17:05: Gesamtkonzept vor weiterem Umbau.** Oberfläche nicht mehr stückweise ändern. Ist-Stand: `docs/ist_oberflaeche.md`, `ist_systeme.md`, `ist_kartengrafik.md`, `ist_schlacht.md`, Vorbilder `recherche_oberflaeche.md`; daraus `docs/strategie.md`.
+- **v295 (erledigt):** Kartengrafik: Stadtboden (`stadtBoden`), Tore, Häuserreihen, Küste/Meer (`TF`), Mündung, Kielwasser (`KIEL`). **Offen:** außereuropäische Städte und Norddörfer haben nur den neuen Boden; Stufe „leicht“ bekommt den teureren Küstenshader ohne Abspeckung (auf dem iPad prüfen); offene See aus mittlerer Höhe gleichförmig.
 - **v294 (erledigt):** Oberfläche Teil 5: Schatzkammer (`szEco`, `wsz*`). Einzelseiten (Haushalt, Siedlungen, Warenketten, Handel) noch alt.
 - **v293 (erledigt):** Oberfläche Teil 4: Hof und Diplomatie (`szHof`, `szDip`). Unterseiten des Hofs, Audienz/Verhandlungstisch, Wirtschaft und Menü noch alt.
 - **v292 (erledigt):** Oberfläche Teil 3: Stadt betreten (`szStadt`, `stz*`), ein Bauweg; Stadtaufgabe hebt nur hervor (Bündelbau `rolleStart` nur noch im alten Blatt). **Als Nächstes:** Hof, Diplomatie, Wirtschaft, Menü; Geschichten auf die Leiste umstellen; Texte mit alten Regeln (K4, K5, K9, K10 in `ist_systeme.md`).
