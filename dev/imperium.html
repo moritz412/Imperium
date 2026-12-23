@@ -4287,6 +4287,11 @@ function hashBauen(){
     const c=iz*GW+ix;sNext[i]=cHead[c];cHead[c]=i;sCell[i]=c;
   }
 }
+/* Sturm (23.12.): in Tor und Bresche steht der Gegner zwangsläufig schräg und jede Flucht dicht daneben. Einheiten mit kaum Verlusten
+   brachen deshalb fast nur aus diesen zwei Gründen (gemessen: je frisch geflohener Einheit Flanke -16 bis -20, Nachbarflucht -12 bis -17).
+   Deshalb wachsen beide Wirkungen (für beide Seiten) mit den eigenen Verlusten von 30 % auf 100 % (voll ab etwa einem Viertel Verlust); dafür
+   treffen die Steine von der Mauer härter, damit der Sturm nicht leichter wird. Feldschlacht unverändert. */
+const frisch=u=>WA?Math.min(1,.3+2.8*(1-u.strength/Math.max(1,u.np))):1;
 function floh(u){
   if(u.state==='flieht'||gone(u))return;
   ereignis('horn',u.mx,u.mz);ereignis('flucht',u.mx,u.mz);u.state='flieht';u.atkT=-1;u.hasDest=false;u.stance='halten';u.engaged=false;u.kT=0;
@@ -4298,7 +4303,7 @@ function floh(u){
     sDelay[id]=u.linie?(1-((s/u.br)|0)/Math.max(1,u.tief-1))*.8+Math.random()*.3:Math.random()*.7;   // die Hinteren zuerst, die Front begreift es zuletzt
     sFOff[id]=(Math.random()-.5)*.87;sFSp[id]=.9+Math.random()*.25;sFA[id]=u.fAng+sFOff[id];zaehler.fliehende++;}
   // Nachbarflucht nur, wenn die Nachbareinheit selbst schon Verluste hat oder bedrängt ist
-  for(const v of U)if(v.side===u.side&&v!==u&&!gone(v)&&v.state!=='flieht'&&(v.strength<v.np||v.engaged)&&Math.hypot(v.cx-u.cx,v.cz-u.cz)<60)v.morale-=v.linie?7:4;
+  for(const v of U)if(v.side===u.side&&v!==u&&!gone(v)&&v.state!=='flieht'&&(v.strength<v.np||v.engaged)&&Math.hypot(v.cx-u.cx,v.cz-u.cz)<60)v.morale-=(v.linie?7:4)*frisch(v);   // Sturm: am Tor steht alles dicht – wer kaum Verluste hat, lässt sich wenig anstecken
   let jubel=false;   // wer den Feind laufen sieht und selbst frei ist, jubelt (nur Darstellung)
   for(const v of U){if(v.side===u.side||gone(v)||v.state==='flieht'||v.engaged||v.def.reit||v.art||v.ele||v.curSpeed>.5||Math.hypot(v.mx-u.mx,v.mz-u.mz)>45)continue;
     for(let s=0;s<PRO;s++){const id=v.occ[s];if(id>=0&&sSt[id]===S_FORM&&sAct[id]===0&&Math.random()<.45){setClip(id,C.jubeln,.9+Math.random()*.4,true);sGest[id]=1+Math.random()*1.2;sDreh[id]=0;jubel=true;}}}
@@ -4736,7 +4741,7 @@ function kampfTick(dt){
     let best=0;u.foeU=-1;for(let k=0;k<NU;k++)if(u.cnt[k]>best){best=u.cnt[k];u.foeU=k;}
     if(u.foeU<0){for(let k=0;k<NU;k++)if(U[k].cnt[u.i]>best){best=U[k].cnt[u.i];u.foeU=k;}}
     u.pr=0;u.flank=1;
-    for(let k=0;k<NU;k++)if(U[k].cnt[u.i]>0&&!gone(U[k])){const f=flankF(u,U[k]);if(f>u.flank)u.flank=f;}
+    for(let k=0;k<NU;k++)if(U[k].cnt[u.i]>(WA?2:0)&&!gone(U[k])){const f=flankF(u,U[k]);if(f>u.flank)u.flank=f;}
     if(u.state==='flieht')continue;
     if(u.engaged&&u.foeU>=0){
       const F=U[u.foeU];
@@ -4745,7 +4750,7 @@ function kampfTick(dt){
       const dH=u.hoehe-F.hoehe;u.pr*=dH>2?.85:dH<-2?1.12:1;   // Hügelkuppe: wer oben steht, wankt weniger (Sicht/Moral)
       if(u.pr>1)u.pr=1;
       if(u.pr>.3)u.morale-=.35*u.pr*dt;                 // Übermacht im Zweikampf
-      if(u.flank>1)u.morale-=(u.linie?(u.flank>1.6?3.2:1.8):1.5)*dt;                     // Flanke / Rücken
+      if(u.flank>1)u.morale-=(u.linie?(u.flank>1.6?3.2:1.8):1.5)*frisch(u)*dt;      // Flanke / Rücken (im Sturm für frische Einheiten gedämpft)
       if(u.linie&&u.lnN)u.morale-=.13*(.5+u.muede)*dt;   // Zermürbung
     }else if(!u.engaged){u.morale=Math.min(u.def.mor,u.morale+1.2*dt);}
     if(u.druck)u.morale-=u.druck*dt;   // nur für Tests: gleichmäßiger Moralverlust je Sekunde
@@ -5847,6 +5852,7 @@ function markerUpdate(t){
    6  STEUERUNG  (Zeiger: Tippen, Doppeltippen, Ziehen, zwei Finger, Maus)
    ==================================================================================================== */
 let az=PI,el=GEL&&GEL.mauer&&GEL.mauer.seite===1?.2:.4,dist=95;const ziel=new THREE.Vector3(0,0,-38);
+if(WA&&WA.seite===1){el=.43;dist=112;ziel.z=-12;}   // Sturm als Angreifer (23.12.): Mauer, Tor und Gerät gleich im Blick
 function camSetzen(){
   ziel.x=Math.max(-FELD_X,Math.min(FELD_X,ziel.x));ziel.z=Math.max(-FELD_Z,Math.min(FELD_Z,ziel.z));
   el=Math.max(.06,Math.min(1.38,el));dist=Math.max(5,Math.min(300,dist));   // nah heran für Zweikämpfe (30.10.)
@@ -6010,8 +6016,8 @@ function sturmTick(dt){
   for(const u of U){if(u.side!==angr())continue;if(gone(u)||u.state==='flieht'){u.wA=null;if(WA.towU===u)WA.towU=null;continue;}
     if(u.wZ&&(u.wZ.offen||u.mun<=0))u.wZ=null;
     const d=wandD(u.cz);
-    if(d<0&&d>-11&&!u.engaged&&(u.wA||wandBei(u.cx,2,false))){const v=ab.find(v=>Math.abs(v.cx-u.cx)<20);if(v){u.stT=(u.stT||0)-dt;if(u.stT<=0&&WA.towU!==u){u.stT=1.9+Math.random()*1.6;   // Steine und Speere von der Mauer
-      for(let t=0;t<6;t++){const id=u.occ[(Math.random()*u.np)|0];if(id<0||sSt[id]>S_KAMPF)continue;if(u.fa==='schildkroete'&&Math.random()<.7)break;sHP[id]-=.55;spritzer(sX[id],sZ[id],0,-WA.s,3);ereignis('treffer_fern',sX[id],sZ[id]);u.morale-=.35;if(sHP[id]<=0)sterbeDir(id,0,WA.s,v,1);break;}}}}
+    if(d<0&&d>-11&&!u.engaged&&(u.wA||wandBei(u.cx,2,false))){const v=ab.find(v=>Math.abs(v.cx-u.cx)<20);if(v){u.stT=(u.stT||0)-dt;if(u.stT<=0&&WA.towU!==u){u.stT=1.2+Math.random()*1.0;   // Steine und Speere von der Mauer
+      for(let t=0;t<6;t++){const id=u.occ[(Math.random()*u.np)|0];if(id<0||sSt[id]>S_KAMPF)continue;if(u.fa==='schildkroete'&&Math.random()<.7)break;sHP[id]-=.9;spritzer(sX[id],sZ[id],0,-WA.s,3);ereignis('treffer_fern',sX[id],sZ[id]);u.morale-=.35;if(sHP[id]<=0)sterbeDir(id,0,WA.s,v,1);break;}}}}
     const q=u.wA;if(!q)continue;
     if(q.offen||q.leiter){u.wA=null;if(!u.engaged&&(u.side===1||KIS[0]||!u.hasDest))befehl(u.i,q.x,wandZ(WA.b+10),true);continue;}
     const tw=WA.towU===u;if(u.engaged||Math.abs(u.cx-q.x)>5||d<(tw?-13:-9))continue;
@@ -6317,7 +6323,7 @@ const _bnp=new THREE.Vector3();
 function bannerSchritt(){
   const W=innerWidth,Hh=innerHeight;
   {const e=$('ortsch');let an=false;if(PK&&!PK.fertig&&(phase==='aufstellung'||phase==='schlacht')&&!REG){_bnp.set(PK.x,H(PK.x,PK.z)+6,PK.z);const D=camera.position.distanceTo(_bnp);_bnp.project(camera);const x=(_bnp.x+1)*.5*W,y=(1-_bnp.y)*.5*Hh;
-    if(_bnp.z<1&&x>40&&x<W-40&&y>Hh*.12&&y<Hh*.8&&D>30){an=true;const ich=PK.seite===1;e.style.display='block';e.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) translate(-50%,-100%)';e.style.setProperty('--oc',ich?'#d9b36a':'#c4503f');
+    if(_bnp.z<1&&x>40&&x<W-40&&y>Hh*.24&&y<Hh*.8&&D>30){an=true;const ich=PK.seite===1;e.style.display='block';e.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) translate(-50%,-100%)';e.style.setProperty('--oc',ich?'#d9b36a':'#c4503f');
       txt(e.children[0],ich?(WA?'Marktplatz einnehmen':'Siedlung einnehmen'):(WA?'Marktplatz halten':'Siedlung halten'));txt(e.children[1],PK.uhr>0?'noch '+Math.ceil(PK.zeit-PK.uhr)+' s'+(PK.d&&PK.a?', umkämpft':''):ich?PK.zeit+' s ohne Feind im Kreis stehen: Sieg':'Kein Feind darf '+PK.zeit+' s allein im Kreis stehen');wid(e.children[2].firstChild,PK.uhr/PK.zeit*100);}}
    if(!an&&e.style.display!=='none')e.style.display='none';}
   for(let i=0;i<NU;i++){
@@ -7036,20 +7042,57 @@ const STADTWAND=(function(){
     const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.Float32BufferAttribute(px,3));pg.setAttribute('normal',new THREE.Float32BufferAttribute(pn,3));pg.setAttribute('color',new THREE.Float32BufferAttribute(pc,3));pg.setAttribute('uv',new THREE.Float32BufferAttribute(pu,2));
     const pm=new THREE.Mesh(pg,new THREE.MeshStandardMaterial({map:tex,vertexColors:true,roughness:1,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}));pm.receiveShadow=true;pm.renderOrder=1;scene.add(pm);
     const PA=geo.attributes.position,Y0=Float32Array.from(PA.array),heb=(b,dy)=>{for(let k=b[0]+1;k<b[1];k+=3)PA.array[k]=dy===0?Y0[k]:Y0[k]+dy;PA.needsUpdate=true;};
-    const hm=new THREE.MeshLambertMaterial({color:new THREE.Color(0x6e5538).convertSRGBToLinear()}),lg=[];
-    const teilH=(g,b,hh,t,x,y,z,rx)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(b,hh,t),hm);o.position.set(x,y,z);o.rotation.x=rx||0;o.castShadow=true;g.add(o);return o;};
-    const leitern=q=>{const g=new THREE.Group(),y=boden(0),H1=h+1.4,nei=Math.atan2(1.5,H1),Ll=Math.hypot(1.5,H1);for(const dx of[-2.3,0,2.3]){const l=new THREE.Group();for(const s2 of[-.32,.32])teilH(l,.09,Ll,.09,s2,Ll/2,0);for(let k=1;k<Ll/.42;k++)teilH(l,.64,.055,.055,0,k*.42,0);l.position.set(dx,0,-1.55);l.rotation.x=nei;g.add(l);}
-      const ns=12;for(let k=0;k<ns;k++)teilH(g,5.6,.12,.62,0,h*(1-(k+.6)/ns),2.9+k*.48);for(const s2 of[-2.7,2.7]){teilH(g,.14,.22,Math.hypot(5.8,h),s2,h/2-.1,5.5,Math.atan2(h,5.8));for(const v of[.15,.5,.8])teilH(g,.18,h*(1-v),.18,s2,h*(1-v)/2,2.8+v*5.6);}g.position.set(q.x,y,wandZ(-1.6));if(dz<0)g.rotation.y=PI;scene.add(g);lg.push(g);};
-    const ram=new THREE.Group();{teilH(ram,.55,.55,5.2,0,1.15,0);const k=teilH(ram,.7,.7,.7,0,1.15,2.8);k.material=new THREE.MeshLambertMaterial({color:new THREE.Color(0x34302c).convertSRGBToLinear()});for(const a of[-1.1,1.1]){for(const b of[-1.8,1.8]){teilH(ram,.16,2.5,.16,a,1.25,b);const w=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.14,10),hm);w.rotation.z=PI/2;w.position.set(a*1.15,.42,b);ram.add(w);}const d=teilH(ram,1.5,.1,4.8,a*.52,2.75,0);d.rotation.z=-Math.sign(a)*.5;}ram.visible=false;scene.add(ram);}
+    /* Belagerungsgerät (23.12. neu): je Gerät ein zusammengefügtes Netz mit Farben je Bauteil – dicker, heller und damit auch aus Feldherrensicht erkennbar */
+    const hm=new THREE.MeshLambertMaterial({vertexColors:true}),lg=[],tz_=mulberry(4711);
+    const HOLZ=0xb08a58,DUNKEL=0x6a4a2c,EISEN=0x3a3734,HAUT=0x8a4a33,HAUT2=0x9a7448,TUCH=0x9c2a1e;
+    const bau=()=>{const P=[],N=[],C=[],M=new THREE.Matrix4(),Q=new THREE.Quaternion(),E=new THREE.Euler(),V=new THREE.Vector3(),EINS=new THREE.Vector3(1,1,1);
+      const add=(g,x,y,z,rx,ry,rz,farbe)=>{g=g.index?g.toNonIndexed():g;g.applyMatrix4(M.compose(V.set(x,y,z),Q.setFromEuler(E.set(rx,ry,rz)),EINS));const a=g.attributes.position.array,n=g.attributes.normal.array,c=new THREE.Color(farbe).convertSRGBToLinear(),v=.82+.36*tz_();for(let k=0;k<a.length;k+=3){P.push(a[k],a[k+1],a[k+2]);N.push(n[k],n[k+1],n[k+2]);C.push(c.r*v,c.g*v,c.b*v);}g.dispose();};
+      return{kasten:(b,h_,t,x,y,z,f,rx,ry,rz)=>add(new THREE.BoxGeometry(b,h_,t),x,y,z,rx||0,ry||0,rz||0,f),
+        rad:(r,d,x,y,z)=>{add(new THREE.CylinderGeometry(r,r,d,12),x,y,z,0,0,PI/2,DUNKEL);add(new THREE.CylinderGeometry(r*.28,r*.28,d+.14,8),x,y,z,0,0,PI/2,EISEN);},
+        kegel:(r,h_,x,y,z,f)=>add(new THREE.ConeGeometry(r,h_,8),x,y,z,PI/2,0,0,f),
+        netz:()=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));const m=new THREE.Mesh(g,hm);m.castShadow=true;m.receiveShadow=true;return m;}};};
+    const leiter=(Ll,br)=>{const B=bau();for(const s2 of[-br/2,br/2])B.kasten(.2,Ll,.16,s2,Ll/2,0,HOLZ);for(let k=1;k<Ll/.5;k++)B.kasten(br,.11,.11,0,k*.5,0,k%5?HOLZ:DUNKEL);return B.netz();};
+    const nei=Math.atan2(1.5,h+1.4),Ll=Math.hypot(1.5,h+1.4),LEITER=leiter(Ll,1.0);
+    const teilH=(g,o,x,y,z,rx)=>{o.position.set(x,y,z);o.rotation.x=rx||0;g.add(o);return o;};
+    const treppe=(()=>{const B=bau(),ns=12;for(let k=0;k<ns;k++)B.kasten(5.6,.14,.62,0,h*(1-(k+.6)/ns),2.9+k*.48,HOLZ);for(const s2 of[-2.7,2.7]){B.kasten(.16,.24,Math.hypot(5.8,h),s2,h/2-.1,5.5,DUNKEL,Math.atan2(h,5.8));for(const v of[.15,.5,.8])B.kasten(.2,h*(1-v),.2,s2,h*(1-v)/2,2.8+v*5.6,DUNKEL);}return B.netz();})();
+    const leitern=q=>{const g=new THREE.Group(),y=boden(0);for(const dx of[-2.5,0,2.5]){const l=new THREE.Group();l.name='leiter';teilH(l,LEITER.clone(),0,0,0);l.position.set(dx,0,-1.6);l.rotation.x=nei;g.add(l);}
+      g.add(treppe.clone());g.position.set(q.x,y,wandZ(-1.6));if(dz<0)g.rotation.y=PI;scene.add(g);lg.push(g);};
+    // Leitern, die die Trupps sichtbar zur Mauer tragen (waagrecht in Schulterhöhe)
+    const trag=[],tragVorlage=leiter(Ll,.9);for(let k=0;k<6;k++){const g=new THREE.Group();for(const dx of[-2.2,2.2])teilH(g,tragVorlage.clone(),dx,1.75,-Ll/2,PI/2);g.visible=false;scene.add(g);trag.push(g);}
+    const ram=(()=>{const B=bau();   // Rammbock unter einem Schutzdach: Gerüst, Dach aus Häuten und Brettern, Balken mit Eisenkopf
+      for(const a of[-1.5,1.5]){B.kasten(.34,.34,6.4,a,.95,0,DUNKEL);for(const c of[-2.7,0,2.7]){B.kasten(.26,2.3,.26,a,2,c,HOLZ);}B.kasten(.24,.24,6.4,a,3.1,0,DUNKEL);for(const c of[-2.3,0,2.3])B.rad(.66,.3,a*1.22,.66,c);}
+      for(const c of[-2.7,0,2.7]){B.kasten(3.2,.24,.24,0,3.1,c,DUNKEL);B.kasten(.2,1.1,.2,0,3.7,c,HOLZ);}B.kasten(.3,.3,7,0,4.3,0,DUNKEL);
+      for(const a of[-1,1])for(let k=0;k<8;k++)B.kasten(2.25,.14,.82,a*.95,3.68,-2.98+k*.85,k%3===1?HAUT2:HAUT,0,0,-a*.6);
+      B.kasten(.62,.62,6.8,0,1.6,.5,HOLZ);B.kasten(.86,.86,.7,0,1.6,4.1,EISEN);B.kegel(.5,.9,0,1.6,4.85,EISEN);for(const c of[-1.6,1.6])B.kasten(.07,1.5,.07,0,2.45,c,EISEN);
+      const m=B.netz();m.visible=false;scene.add(m);return m;})();
     for(let k=-3;k<=3;k++)if(k)heb(TEILE[k].schutt,-80);
-    const turm=new THREE.Group();{const b=4.4,th=h+2.6,wa=new THREE.MeshLambertMaterial({color:new THREE.Color(0x5b4833).convertSRGBToLinear()}),p=(...a)=>{const o=teilH(turm,...a);o.material=wa;return o;};
-      for(const a of[-1,1])for(const c of[-1,1])teilH(turm,.32,th+1,.32,a*b/2,(th+1)/2,c*2);for(const a of[-1,1]){for(let k=0;k<Math.floor(th/.62);k++)p(.1,.54,4,a*b/2,.95+k*.62,0);}for(let k=0;k<Math.floor((h-.2)/.62);k++)p(b,.54,.1,0,.95+k*.62,2);for(const y of[h*.5,h])teilH(turm,b,.14,4,0,y,0);
-      const br=teilH(turm,2.6,.12,3,0,h+.05,3.4);for(const a of[-1,1])teilH(turm,.08,.7,3,a*1.3,h+.4,3.4);const d=teilH(turm,b+.5,.12,2.5,0,th+1.2,1);d.rotation.x=.42;const e=teilH(turm,b+.5,.12,2.5,0,th+1.2,-1);e.rotation.x=-.42;
-      for(const a of[-1,1])for(const c of[-1.4,1.4]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.62,.62,.22,12),hm);w.rotation.z=PI/2;w.position.set(a*(b/2+.25),.62,c);w.castShadow=true;turm.add(w);}turm.userData.br=br;turm.visible=false;turm.rotation.y=dz>0?0:PI;scene.add(turm);}
-    WA.neu=q=>{if(!q){turm.visible=false;for(let k=-3;k<=3;k++)if(k){heb(TEILE[k].heil,0);heb(TEILE[k].schutt,-80);}heb(TEILE.tor,0);for(const g of lg)scene.remove(g);lg.length=0;ram.visible=false;return;}
-      if(q.offen){if(q.k){heb(TEILE[q.k].heil,-80);heb(TEILE[q.k].schutt,0);}else heb(TEILE.tor,-80);}else if(q.leiter){leitern(q);if(WA.towQ===q)for(const c of lg[lg.length-1].children)if(c.isGroup)c.visible=false;}};
-    WA.bild=t=>{{const v=WA.towU,q=WA.towQ;if(q){turm.visible=!q.offen;turm.position.set(q.x,boden(0),wandZ(-6.2));}else if(v&&!gone(v)){turm.visible=true;const dd=Math.min(-6.2,wandD(v.cz)+5.2);turm.position.set(v.cx,boden(0),wandZ(dd));}else turm.visible=false;turm.userData.br.visible=!!q;}
-      const u=WA.ram&&!WA.nz?U.find(v=>v.wA&&!v.wA.k&&!gone(v)&&!v.ele):null;if(!u){ram.visible=false;return;}ram.visible=true;const da=!u.hasDest&&!u.engaged,z=wandD(u.cz)+3.4;ram.position.set(u.cx+(da?(u.wA.x-u.cx):0),boden(0),wandZ(Math.min(-4.3,z)+(da?Math.max(0,Math.sin(t*2.6))*1.1:0)));ram.rotation.y=dz>0?0:PI;};
+    const turm=new THREE.Group(),br_=(()=>{const B=bau();B.kasten(2.8,.16,3.2,0,h+.05,3.5,HOLZ);for(const a of[-1,1])B.kasten(.12,.8,3.2,a*1.4,h+.45,3.5,DUNKEL);return B.netz();})();
+    {const B=bau(),b=4.8,th=h+2.8;
+      for(const a of[-1,1])for(const c of[-1,1])B.kasten(.4,th+.6,.4,a*b/2,(th+.6)/2,c*2.2,DUNKEL);
+      for(const a of[-1,1])for(let k=0;k*.66<th-.9;k++)B.kasten(.16,.58,4.4,a*b/2,1.2+k*.66,0,HOLZ);
+      for(let k=0;k*.66<h-1.4;k++)B.kasten(b,.58,.16,0,1.2+k*.66,2.2,k%2?HAUT:HAUT2);   // Vorderwand mit nassen Häuten
+      for(const y of[h*.5,h,th])B.kasten(b+.4,.22,4.8,0,y,0,DUNKEL);
+      for(const a of[-1,1]){for(let k=-2;k<=2;k++)B.kasten(.5,.75,.2,k*1.05,th+.45,a*2.3,HOLZ);B.kasten(.2,.75,.6,a*(b/2),th+.45,0,HOLZ);}
+      for(const a of[-1,1])for(const c of[-1.6,1.6])B.rad(.8,.34,a*(b/2+.3),.8,c);
+      B.kasten(.12,2.6,.12,0,th+1.6,0,DUNKEL);B.kasten(.06,.8,1.5,0,th+2.4,.82,TUCH);
+      turm.add(B.netz(),br_);turm.userData.br=br_;turm.visible=false;turm.rotation.y=dz>0?0:PI;scene.add(turm);}
+    WA.neu=q=>{if(!q){turm.visible=false;for(let k=-3;k<=3;k++)if(k){heb(TEILE[k].heil,0);heb(TEILE[k].schutt,-80);}heb(TEILE.tor,0);for(const g of lg)scene.remove(g);lg.length=0;ram.visible=false;for(const g of trag)g.visible=false;return;}
+      if(q.offen){if(q.k){heb(TEILE[q.k].heil,-80);heb(TEILE[q.k].schutt,0);}else heb(TEILE.tor,-80);}else if(q.leiter){leitern(q);if(WA.towQ===q)for(const c of lg[lg.length-1].children)if(c.name==='leiter')c.visible=false;}};
+    /* Vor dem ersten Befehl steht das Gerät bereit zwischen Heer und Mauer; danach bleibt es dort, wo sein Trupp es zuletzt hatte */
+    const liegt=[];for(let k=0;k<2;k++){const g=new THREE.Group();for(const dx of[-1.3,1.3])teilH(g,tragVorlage.clone(),dx,.3,-Ll/2,PI/2);g.visible=false;scene.add(g);liegt.push(g);}
+    const PARK=-52,dreh=dz>0?0:PI;
+    WA.bild=t=>{const vor=phase==='aufstellung';
+      {const v=WA.towU,q=WA.towQ;if(q){turm.visible=!q.offen;turm.position.set(q.x,boden(0),wandZ(-6.2));}else if(v&&!gone(v)){turm.visible=true;const dd=Math.min(-6.2,wandD(v.cz)+5.2);turm.position.set(v.cx,H(v.cx,v.cz),wandZ(dd));}
+        else if(vor){turm.visible=WA.tow;turm.position.set(-24,H(-24,wandZ(PARK)),wandZ(PARK));}turm.userData.br.visible=!!q;}
+      {let n=0,weg=false;if(WA.lad)for(const v of U){const q=v.wA;if(!q||!q.k)continue;weg=true;if(n>=trag.length||q.leiter||q.offen||v===WA.towU||gone(v)||v.state==='flieht')continue;
+          const g=trag[n++],da=!v.hasDest&&!v.engaged&&wandD(v.cz)>-9;g.visible=!da||v.wT<3.2;g.position.set(v.cx,H(v.cx,v.cz),v.cz);g.rotation.y=v.f;}   // am Fuß der Mauer werden sie aufgerichtet
+        for(;n<trag.length;n++)trag[n].visible=false;
+        const da=WA.lad&&!weg&&!WA.L.some(q=>q.leiter);liegt.forEach((g,k)=>{const x=17+k*11;g.visible=da;if(da){g.position.set(x,H(x,wandZ(PARK)),wandZ(PARK));g.rotation.y=dreh;}});}
+      if(!WA.ram||WA.nz){ram.visible=false;return;}
+      const u=U.find(v=>v.wA&&!v.wA.k&&!gone(v)&&v.state!=='flieht'&&!v.ele);
+      if(u){const da=!u.hasDest&&!u.engaged,x=u.cx+(da?(u.wA.x-u.cx):0),z=wandZ(Math.min(-4.3,wandD(u.cz)+3.4)+(da?Math.max(0,Math.sin(t*2.6))*1.1:0));ram.visible=true;ram.position.set(x,H(x,z),z);ram.rotation.y=dreh;}
+      else if(vor){ram.visible=true;ram.position.set(0,H(0,wandZ(PARK)),wandZ(PARK));ram.rotation.y=dreh;}
+    };
   }
   if(WA)for(const o of WA.o)WA.neu(o.q);
   m.userData.brand=FEUER;m.userData.mauer=x=>{if(Math.abs(x)>230)return null;const nz1=-dz;if(WA){const q=wandAbschnitt(x);if(q.offen)return null;}const k=2*x/1500*dz,l=Math.hypot(k,1),nx=-k*nz1*dz*-1/l;return{x,y:boden(x)+1.5+Math.random()*(h-2.4),z:lz(x)+nz1*(holz?.95:1.95+(nz?1.0:0)),nx:nx*0,nz:nz1,s:1,ry:0};};
