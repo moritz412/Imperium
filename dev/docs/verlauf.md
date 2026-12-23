@@ -335,3 +335,4 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - v289 (23.12.): Lager im Feindesland, Kreis zum Markieren, Wege um Truppenblöcke (Reiter quer durch fremde Blöcke in je 6 Rechenläufen: Karthago 97 → 48, Makedonien 100 → 58), Schlachtknöpfe, Ortsstufe, Ostasien. Tests: lager 11, kreis 5/5, smoke 4/4, truppenbau 14/14, zange 6/6, land 11/11. iPad nicht getestet.
 - v290 (23.12.): Neue Oberfläche Teil 1, Forschung und Reich. Tests: szene 7/7, smoke 4/4, land 11/11. Handy behält vorerst die alten Fenster. iPad nicht getestet.
 - v291 (23.12.): Neue Oberfläche Teil 2, Rahmen und Leiste mit Bronze-Symbolen (`pc/symbole/bronze.py`). Tests: leiste 10/10, szene 7/7, smoke 4/4. iPad nicht getestet.
+- v292 (23.12.): Neue Oberfläche Teil 3, Stadt betreten. Tests: szene 9/9, leiste 10/10. iPad nicht getestet.
