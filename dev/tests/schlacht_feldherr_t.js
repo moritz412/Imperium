@@ -10,7 +10,7 @@ const T = (n, c, info) => { if (c) ok++; else bad++; console.log((c ? 'OK   ' : 
   const p = await b.newPage({ viewport: { width: 1194, height: 834 } }); const fehler = [];
   p.on('pageerror', e => fehler.push(String(e))); p.on('console', m => { if (m.type() === 'error' && !/404|Failed to load resource/.test(m.text())) fehler.push(m.text()); });
   await p.goto(`http://localhost:${PORT}/dev/proto/schlacht_spiel.html?g=mittel`);
-  await p.waitForFunction(() => window.SCHLACHT && SCHLACHT.phase === 'aufstellung' && SCHLACHT.pakete.includes('P_pferd'), null, { timeout: 120000 });
+  await p.waitForFunction(() => window.SCHLACHT && SCHLACHT.phase === 'aufstellung' && SCHLACHT.pakete.includes('P_pferd'), null, { timeout: 120000 }); await p.evaluate(() => SCHLACHT.gefecht('karthago')); await p.waitForFunction(() => SCHLACHT.phase === 'aufstellung' && SCHLACHT.units.some(u => u.gen), null, { timeout: 180000 });
   await p.waitForTimeout(1500);
   const ev = f => p.evaluate(f);
   // --- Aufstellung: beide Feldherren da
