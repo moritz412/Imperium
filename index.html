@@ -10904,7 +10904,7 @@ function applyEpochNames(){if(typeof S==='undefined'||!S)return;const e=ep();try
 function applyEpochLook(){needRender=3;try{syncTowns();}catch(e){console.warn('Siedlungen',e);}try{document.body.dataset.ep=ep();if(!document.getElementById('mapVig')){const v=document.createElement('div');v.id='mapVig';const gl=document.getElementById('gl');(gl&&gl.parentNode?gl.parentNode:document.body).insertBefore(v,gl?gl.nextSibling:null);}}catch(e){}ROADSIG='x';try{syncRoads();}catch(e){}try{applyEpochNames();}catch(e){console.warn('Namen',e);}try{scenNames();}catch(e){}
   const E=EPOCHS[ep()].look,haze=new THREE.Color(E.bg).lerp(new THREE.Color('#c2d4de'),0.8);
   scene.background.copy(haze);scene.fog.color.copy(haze);TMAT.uniforms.fogCol.value.copy(haze);
-  TMAT.uniforms.tint.value.set(E.tint);TMAT.uniforms.tintA.value=E.ta*0.6;
+  TMAT.uniforms.tint.value.set(E.tint);TMAT.uniforms.tintA.value=E.ta*0.22;/* v309: späte Epochen nicht mehr grau verschleiert */
   sea.material.color.set('#13303f').lerp(new THREE.Color(E.tint),E.ta*0.6);
   syncTiles();dimTrees();syncCities();
   SEA_LINES.forEach(s=>s.ln.visible=isAct(s.a)&&isAct(s.b)&&isKnown(s.a)&&isKnown(s.b));syncOcean();
@@ -15068,6 +15068,7 @@ const RUL_TRAITS={
 // v306 (23.12.): Ereignisse, Angebote, Eroberung und Schlachtausgang mit bildfüllendem Bild und einer Spalte Entscheidungen (Klasse vbild an #modal); Einstellungen breiter.
 // v307 (23.12.): Hinweise ruhen nach zwei Runden (hinweisFrisch), roter Faden mit neun Schritten für neue Spiele der Antike (FADEN), „Umschlagplatz“ statt des dritten Handelspostens.
 // v308 (23.12.): Spätspiel – jede Epoche schreibt ein Kapitel (KAP, kapWerte), 1821 schließt sich das Buch mit Sieg unter den ersten drei; Hofhaltung in drei Stufen und Reichsfest als Goldziele.
+// v309 (23.12.): Karte in späteren Epochen – kein Grauschleier mehr, spitze Bastionen mit Graben und Grasnarbe, Steinbruch/Grube/Holzplatz/Pflanzungen neu gebaut, Schauplatz-Umschalter als Wörter
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
@@ -22152,7 +22153,7 @@ function stadtBau(q,n,v,ro,rs){if(q==='nord')return nordDorf(n,v);if(WELT_ART.in
   const pt=w=>{const k=RD*stadtRad(v,w)*1.03;return[Math.cos(w)*k,Math.sin(w)*k];};for(const w of TW)BD.T.push(pt(w));
   for(const[tx,tz]of BD.T){const d=Math.hypot(tx,tz),ux=tx/d,uz=tz/d;for(let k=1;k<=4;k++){const r=d+k*.028;for(const s2 of[-1,1])if(R()<.6)(q==='eu_nz'||q==='eu_ma'?baum:zypr)(ux*r-uz*s2*hl*(n>1?1.3:.62),uz*r+ux*s2*hl*(n>1?1.3:.62),.6+R()*.4);}}
   // Mauer ab Größe 3: durchgehend, mit Zinnen, Türmen und Torbauten; Neuzeit: niedrige Bastionen
-  if(n===3){const h=q==='eu_nz'?6:9,dk=q==='eu_nz'?7:3.6,st=ton(F.s,1.12),st2=ton(F.s,.94),rund=q==='eu_ma';
+  if(n===3){const basG=(()=>{const V=[[-.5,0],[-.56,.42],[0,1],[.56,.42],[.5,0]],o=[],f=(...x)=>o.push(...x.flat()),u=v=>[v[0],0,v[1]],t=v=>[v[0],1,v[1]];for(let i=0;i<5;i++){const a=V[i],b=V[(i+1)%5];f(u(a),u(b),t(b),u(a),t(b),t(a));}f(t(V[0]),t(V[1]),t(V[4]),t(V[1]),t(V[3]),t(V[4]),t(V[1]),t(V[2]),t(V[3]));const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(o,3));g.computeVertexNormals();return g;})();const h=q==='eu_nz'?6:9,dk=q==='eu_nz'?7:3.6,st=ton(F.s,1.12),st2=ton(F.s,.94),rund=q==='eu_ma';
     const turm=(x,z,b2,hh,ry)=>{if(rund){M(cy,x,(hh*m-T)/2,z,b2*.55*m,hh*m+T,b2*.55*m,st);P(ko,x,(hh+3.4)*m,z,b2*.72*m,6.8*m,b2*.72*m,pick(['#5c4a40','#6e4436','#54504c']));}
       else{M(block,x,-T,z,b2*m,hh*m+T,b2*m,st,ry);for(const[a,c2]of[[-1,-1],[1,-1],[1,1],[-1,1]]){const o=lok(x,z,ry,a*b2*.36*m,c2*b2*.36*m);M(block,o[0],hh*m,o[1],b2*.28*m,1.6*m,b2*.28*m,st,ry);}if(q==='eu_ant')P(walm,x,(hh+.4)*m,z,b2*.66*m,2.8*m,b2*.66*m,'#8a5a40',ry);}};
     // Mauerzug: gerade Stücke zwischen den Türmen, an jedem Tor ein kurzes Torstück
@@ -22162,7 +22163,8 @@ function stadtBau(q,n,v,ro,rs){if(q==='nord')return nordDorf(n,v);if(WELT_ART.in
       if(!tor){M(block,mx,-T,mz,l*1.02,h*m+T,dk*m,st,ry);if(q!=='eu_nz'){const zj=Math.max(2,Math.round(l/.024));for(let j=0;j<zj;j++){const o=lok(mx,mz,ry,((j+.5)/zj-.5)*l,aussen*dk*.34*m);M(block,o[0],h*m,o[1],l*.56/zj,1.8*m,1.3*m,st,ry);}}}
       else{for(const s2 of[-.36,.36]){const o=lok(mx,mz,ry,s2*l,0);M(block,o[0],-T,o[1],l*.4,h*m+T,dk*m,st,ry);const o2=lok(mx,mz,ry,s2*l*1.1,aussen*2*m);turm(o2[0],o2[1],8,h+5,ry);}
         M(block,mx,(h-3.6)*m,mz,l*.36,5*m,(dk+1.6)*m,st,ry);if(q==='eu_nz')P(giebel,mx,(h+1.4)*m,mz,l*.44,3.6*m,(dk+2)*m,F.d[2]||F.d[0],ry);else P(walm,mx,(h+1.4)*m,mz,l*.46,3.4*m,(dk+3.4)*m,F.d[0],ry);}
-      if(q==='eu_nz'){if(!tor&&!MZ[(k+MZ.length-1)%MZ.length][2]){const o=1.09;M(cy,A[0]*o,(6*m-T)/2,A[1]*o,20*m,6*m+T,20*m,st2,.6);P(cy,A[0]*o,6*m,A[1]*o,17*m,.5*m,17*m,'#6f7048');}}
+      if(q==='eu_nz'){if(!tor&&!MZ[(k+MZ.length-1)%MZ.length][2]){const w9=Math.atan2(A[0],A[1]);   // v309: fünfeckige Bastion mit Spitze nach außen, Graben davor, Grasnarbe und Brustwehr oben
+          M(basG,A[0]*.985,-T,A[1]*.985,46*m,6.4*m+T,37*m,st2,w9);P(basG,A[0]*.985,6.2*m,A[1]*.985,38*m,1.1*m,30*m,'#5f6640',w9);P(basG,A[0]*.985,-T*.2,A[1]*.985,66*m,T*.2+.7*m,54*m,'#4d4835',w9);}}
       else if(!tor&&!MZ[(k+MZ.length-1)%MZ.length][2])turm(A[0],A[1],rund?7.6:6.4,h+4,ry);}}
   const g=mergeParts(L),po=g.attributes.position,co=g.attributes.color,am=new Float32Array(po.count);{let o=0;g.userData.teile=L.map(t=>{const n0=t.geo.index&&!g.index?t.geo.index.count:t.geo.attributes.position.count,e=t.m.elements,x=[o,n0,e[12],e[14],t.w||t.k==='m'&&(e[12]*e[12]+e[14]*e[14]>RD*RD*.6)];am.fill(t.k==='o'?0:t.k==='m'?-m:t.k==='a'?-m-10:m,o,o+n0);o+=n0;return x;});if(o!==po.count)g.userData.teile=null;}g.setAttribute('aM',new THREE.BufferAttribute(am,1));
   for(let i=0;i<po.count;i++){const k=.64+.36*clamp(po.getY(i)/(9*m*HY),0,1);co.setXYZ(i,co.getX(i)*k,co.getY(i)*k,co.getZ(i)*k);}
@@ -22307,12 +22309,15 @@ function propParts(k,lvl,e,x,y,z,a){const P=[],sc=(1+0.18*(lvl-1))*(KIT_ON&&KIT[
     case'library':p(PG.box,0,0.025,0,0.1,0.05,0.1,'#e2d8c2');p(PG.sph,0,0.055,0,0.04,0.04,0.04,'#7a8a86');break;
     case'lagerhaus':p(PG.box,0,0.03,0,0.14,0.06,0.09,'#8a6a48');p(PG.roof,0,0.075,0,0.14,0.035,0.09,'#5b4632');break;
     case'kontor':p(PG.box,0,0.035,0,0.1,0.07,0.08,'#c8b896');p(PG.roof,0,0.085,0,0.1,0.03,0.08,'#7a3a2a');break;
-    case'mine':p(PG.sph,0,0.01,0,0.06,0.035,0.05,'#7a746a');p(PG.box,0.04,0.035,0,0.008,0.07,0.008,'#5a4030');p(PG.box,-0.0,0.035,0,0.008,0.07,0.008,'#5a4030');p(PG.box,0.02,0.07,0,0.05,0.008,0.008,'#5a4030');break;
-    case'quarry':for(const[dx,dz]of[[0,0],[0.04,0.02],[-0.03,0.03],[0.01,-0.04]])p(PG.box,dx,0.012,dz,0.035,0.025,0.03,'#a8a294');break;
-    case'lumber':for(const[dx,dz]of[[0,0],[0.03,0.01],[-0.02,0.03]])p(PG.box,dx,0.01,dz,0.07,0.018,0.018,'#7a5a3a',0.3);p(PG.cyl,0.06,0.01,-0.03,0.01,0.02,0.01,'#6a4a30');break;
+    // v309: Gruben, Steinbruch, Holzplatz aus vielen kleinen, gedeckten Teilen statt Kugel und weißer Würfel
+    case'mine':for(const[dx,dz,q,h]of[[0,0,.075,.05],[-.06,.02,.055,.035],[.045,-.045,.06,.04],[-.02,-.06,.05,.045]])p(PG.roof,dx,h*.42,dz,q*1.5,h,q*1.3,['#5c5140','#6a5d49','#4f4637','#665a45'][Math.round(q*200)%4],dx*20);
+      p(PG.box,.052,.018,.05,.022,.034,.012,'#17110b');for(const q of[-.013,.013])p(PG.box,.052+q,.02,.057,.005,.042,.006,'#6d5234');p(PG.box,.052,.042,.057,.038,.006,.008,'#7a5d3b');for(const[dx,dz]of[[.1,.075],[.12,.06],[.105,.055]])p(PG.roof,dx,.008,dz,.03,.018,.028,'#4a3f33',dx*30);p(PG.box,.07,.008,.085,.02,.012,.013,'#5a4327',.4);p(PG.box,-.09,.018,.07,.04,.03,.032,'#7a6546',.3);p(PG.roof,-.09,.043,.07,.046,.022,.038,'#5d4e36',.3);break;
+    case'quarry':for(let q=0;q<4;q++)for(let w=0;w<3+q;w++){const a2=-1.1+w*2.2/(2+q),r2=.035+q*.024;p(PG.box,Math.cos(a2)*r2-.03,.006+q*.011,Math.sin(a2)*r2,.03,.014+q*.02,.034,['#85796390','#777059','#8c8069','#6c634f'][(w+q)%4].slice(0,7),a2);}
+      for(const[dx,dz,w]of[[.05,.05,.2],[.07,.03,.9],[.045,.075,1.3],[.085,.06,.5]])p(PG.box,dx,.005,dz,.016,.011,.011,'#9a8e75',w);p(PG.box,.02,.035,-.01,.004,.07,.004,'#5a4327');p(PG.box,.036,.066,-.01,.05,.004,.004,'#5a4327');break;
+    case'lumber':for(let q=0;q<3;q++)for(let w=0;w<4-q;w++)p(PG.box,(w-(3-q)/2)*.0135,.007+q*.0115,0,.011,.011,.085,['#7a5a3a','#6d4f32','#846543'][(w+q)%3],.3);for(const[dx,dz]of[[.07,.02],[.085,-.02],[.06,-.05],[-.06,.05],[-.075,.01]])p(PG.cyl,dx,.006,dz,.007,.012,.007,'#8a6d48');p(PG.box,-.05,.018,-.05,.045,.03,.034,'#6d5638',.5);p(PG.roof,-.05,.043,-.05,.05,.022,.04,'#4e4130',.5);break;
     case'sheep':for(const[dx,dz]of[[0,0],[0.04,0.02],[-0.03,0.03],[0.02,-0.04],[-0.04,-0.02]])p(PG.sph,dx,0.012,dz,0.014,0.011,0.018,'#f0ece0');break;
     case'stud':for(const[dx,dz]of[[-0.06,0],[0.06,0],[0,-0.05],[0,0.05]])p(PG.box,dx,0.012,dz,dx?0.006:0.12,0.02,dz?0.006:0.1,'#6a5038');p(PG.box,0,0.02,0,0.04,0.02,0.012,'#5a3a24');p(PG.box,0.03,0.02,0.02,0.04,0.02,0.012,'#3a2a20');break;
-    case'vineyard':case'plantage':case'gewuerzgarten':for(let i=-2;i<=2;i++)p(PG.box,i*0.025,0.01,0,0.008,0.02,0.11,k==='vineyard'?'#4a6a2a':k==='plantage'?'#7a9a3a':'#5a7a3a');break;
+    case'vineyard':case'plantage':case'gewuerzgarten':for(let i=-2;i<=2;i++){for(let w=-3;w<=3;w++)p(PG.box,i*0.024+(w%2)*.002,0.008,w*.017,0.010,0.015+(w%2?.003:0),0.012,k==='vineyard'?['#4c5a2c','#5a6834'][w&1]:k==='plantage'?['#6f7d3a','#626f33'][w&1]:['#55663a','#4a5932'][w&1]);};break;
     case'mill':if(e<=1){p(PG.box,0,0.025,0,0.06,0.05,0.06,'#a08864');p(PG.roof,0,0.06,0,0.06,0.025,0.06,'#6a4a34');p(PG.cyl,0.04,0.03,0,0.03,0.008,0.03,'#5a4030');}
       else{p(PG.cyl,0,0.04,0,0.022,0.08,0.022,'#d8ccb0');p(PG.cone,0,0.09,0,0.026,0.03,0.026,'#6a4a34');p(PG.box,0,0.07,0.025,0.1,0.008,0.003,'#e8e0cc');p(PG.box,0,0.07,0.025,0.008,0.1,0.003,'#e8e0cc');}break;
     default:{const c=WORK_COL[k]||'#9a8064';p(PG.box,0,0.025,0,0.08,0.05,0.07,c);p(PG.roof,0,0.06,0,0.08,0.025,0.07,'#6a4a34');if(k!=='weaver'&&k!=='scriptorium')p(PG.cyl,0.025,0.075,0.02,0.007,0.04,0.007,'#3a3430');}
@@ -30244,7 +30249,7 @@ function kapWerte(){const f=S.player,own=provsOf(f),n=Math.max(1,own.length),B=c
    handel:tradeCount(f)/3.5+postsOf(f).length*.35+clamp((q(I.trade)+q(I.sale))/Math.max(1,I.tax),0,1)*1.6,
    bau:sum(P=>BKEYS.reduce((s,k)=>s+(P.b[k]||0),0))/n/(4.5+ep()*1.6)+sum((P,pi)=>lvlOf(pi))/n/6+Object.values(S.wonders||{}).filter(w=>S.prov[w.pi]&&S.prov[w.pi].owner===f).length*.5,
    glaube:sum(P=>P.b.temple||0)/n/1.7+sum(P=>!P.rel||P.rel===facRel(f)?1:0)/n*.45+(pilgrimGold(f)>0?.4:0)};
-  const e=ep(),N={erob:1.2,gesetz:1/(1+e*.2),handel:1/(1+e*.45),bau:1.4,glaube:1.7};for(const k in W)W[k]*=N[k];// geeicht an KI-Partien in Epoche 0, 2 und 4, damit kein Pfad von allein gewinnt
+  const e=ep(),N={erob:1.2,gesetz:1/(1+e*.2),handel:1/(1+e*.45),bau:1.4/(1+e*.24),glaube:1.7};for(const k in W)W[k]*=N[k];// geeicht an KI-Partien in Epoche 0, 2 und 4, damit kein Pfad von allein gewinnt
   return Object.entries(W).sort((a,b)=>b[1]-a[1]);}
 function kapSchreiben(){if(!kapAn())return null;const L=S.kap||(S.kap=[]),e=ep();if(L.some(x=>x.e===e))return null;const w=kapWerte()[0],x={e,k:w[0],y:S.year,h:dynOf(S.player).ruler.n,p:provsOf(S.player).length};L.push(x);try{chronAdd('hist',`Kapitel: Zeit der ${kapPl(x.k)}`);}catch(er){}return x;}
 const kapPl=k=>({erob:'Eroberer',gesetz:'Gesetzgeber',handel:'Handelsherren',bau:'Erbauer',glaube:'Hüter des Glaubens'})[k];
@@ -30268,6 +30273,8 @@ SZ.el.addEventListener('click',e=>{if(!SZ.el.classList.contains('hsz'))return;co
 {const st=document.createElement('style');st.textContent=`
 .kapl{list-style:none;margin:6px 0 14px;padding:0;display:grid;gap:8px}.kapl li{display:grid;grid-template-columns:50px 1fr;gap:13px;align-items:center;margin:0!important;padding:0!important;border:0!important;background:none!important}.kapl li:before{content:none!important}.kapl i{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 50% 32%,#3a3022,#15110b 72%);border:2px solid #8a6a38;box-shadow:0 4px 12px #000a}.kapl .jetzt i{border-color:#ffdf9a}.kapl svg{width:30px;height:30px}.kapl b{display:block;font:700 19px/1.1 Alegreya,serif;color:#f3ead6}.kapl .jetzt b{color:#ffe3a3}.kapl small{display:block;font:500 15.5px/1.25 'Alegreya Sans',sans-serif;color:#cbbd9f}
 .hofh{position:absolute;right:calc(var(--r) + 76px);top:24px;display:flex;align-items:center}.hofh span{font-size:17px;color:#cbbd9f;margin-right:4px}#szene .hofh button{height:44px;padding:0 11px;font:700 17px/44px Alegreya,serif;color:#a89a7c}#szene .hofh button.an{color:#ffdf9a;box-shadow:inset 0 -2px #ffdf9a}#szene .hofh .fe{margin-left:16px;color:#e9c277}#szene .hofh .fe[disabled]{opacity:.45}`;document.head.appendChild(st);}
+// Schauplätze oben: Wörter statt Kasten (v309)
+{const st=document.createElement('style');st.textContent=`body.neu #thSel{background:none!important;border:0!important;box-shadow:none!important;gap:0!important;padding:0!important}body.neu #thSel button{font:700 17px/40px Alegreya,serif!important;padding:0 11px!important;color:#cbbd9f!important;background:none!important;border-radius:0!important;text-shadow:0 1px 5px #000,0 0 10px #000}body.neu #thSel button.on{color:#ffdf9a!important;box-shadow:inset 0 -2px #ffdf9a!important}`;document.head.appendChild(st);}
 </script>
 
 </html>
