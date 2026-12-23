@@ -21609,7 +21609,7 @@ float mn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(mh(
   if(vMa!=0.0){vec3 n=normalize(vMn);vec2 tg=normalize(vec2(n.z,-n.x)+1e-5);float u=dot(vMp.xz,tg),px=max(length(fwidth(vMp)),1e-4);
     float fl=mn((vMp.xz+vMp.y*vec2(0.7,0.4))*0.22),f2=mn((vMp.xz-vMp.y*vec2(0.3,0.9))*0.75);
     diffuseColor.rgb*=1.0+0.24*(fl-0.5)+0.16*(f2-0.5)*(1.0-smoothstep(0.8,2.2,px));
-    if(vMa<-5.0&&abs(n.y)<0.4){vec2 c=vec2(u/4.4,vMp.y/5.2),f=fract(c);float o=step(abs(f.x-0.5),0.3)*step(f.y,0.52)+step(length(vec2((f.x-0.5),(f.y-0.52)*1.18)),0.3)*step(0.52,f.y);
+    if(vMa<-5.0&&abs(n.y)<0.4){vec2 c=vec2(u/6.0,vMp.y/5.4),f=fract(c);float o=step(abs(f.x-0.5),0.3)*step(f.y,0.52)+step(length(vec2((f.x-0.5),(f.y-0.52)*1.18)),0.3)*step(0.52,f.y);
       diffuseColor.rgb*=1.0-0.62*clamp(o,0.0,1.0)*step(0.0,vMp.y)*(1.0-smoothstep(1.4,3.2,px));diffuseColor.rgb*=1.0+0.2*step(0.86,f.y);}
     else if(vMa<0.0&&abs(n.y)<0.4){float r=vMp.y/2.2;vec2 c=vec2(u/4.2+0.5*mod(floor(r),2.0),r),f=fract(c);float k=1.0-smoothstep(0.6,1.7,px);
       diffuseColor.rgb*=1.0+k*(0.26*(mh(floor(c))-0.5)-0.28*max(step(f.y,0.2),step(f.x,0.1)));diffuseColor.rgb*=mix(vec3(0.72,0.74,0.62),vec3(1.0),smoothstep(0.0,3.5,vMp.y+2.0*(fl-0.5)));}
@@ -21748,7 +21748,7 @@ function stadtBau(q,n,v,ro,rs){if(q==='nord')return nordDorf(n,v);if(WELT_ART.in
       tempel(fx-hl*2.3,fz,40*m,0);saeulen(fx-hl*.7,fz-hl*1.85,fx+hl*3.4,fz-hl*1.85,14,6*m);saeulen(fx-hl*.7,fz+hl*1.85,fx+hl*3.4,fz+hl*1.85,14,6*m);
       palast(fx+hl*2.7,fz,26*m,-1.5708);P(block,fx+hl*.3,-T,fz,5*m,T+3*m,5*m,'#b3a88f');P(cy,fx+hl*.3,9*m,fz,.9*m,13*m,.9*m,'#d8cdb2');P(block,fx+hl*.3,15.5*m,fz,2*m,3.4*m,1.6*m,'#6f7a5c',.6);
       markt(0,hl*1.7,hl*1.7,hl*.7,14);platz(0,hl*1.7,hl*1.5);
-      if(n===3){arena(RD*.52,rz*.46,34*m,26*m,17*m);platz(RD*.52,rz*.46,38*m);BD.P.push([RD*.52,rz*.46,80*m,64*m,0,'platz']);tempel(-RD*.55,rz*.4,24*m,1.5708);platz(-RD*.55,rz*.4,17*m);BD.P.push([-RD*.55,rz*.4,34*m,38*m,0,'hof']);}}
+      if(n===3){arena(RD*.52,rz*.46,42*m,33*m,8*m);platz(RD*.52,rz*.46,43*m);BD.P.push([RD*.52,rz*.46,92*m,74*m,0,'platz']);tempel(-RD*.55,rz*.4,24*m,1.5708);platz(-RD*.55,rz*.4,17*m);BD.P.push([-RD*.55,rz*.4,34*m,38*m,0,'hof']);}}
     else{tempel(0,0,17*m,1.5708);platz(0,0,13*m);markt(0,13*m,9*m,3*m,4);}}
   else if(q==='orient'){palast(0,-hl*.5,[20,34,46][n-1]*m,0);platz(0,-hl*.5,[14,25,33][n-1]*m);BD.P.push([0,-hl*.5,[26,46,62][n-1]*m,[26,46,62][n-1]*m,0,'platz']);for(const s2 of[-1,1])for(let k=0;k<n;k++)zypr(s2*[5,8,11][n-1]*m,-hl*.5+(k-(n-1)/2)*6*m,1);
     if(n>1){P(kup,0,[0,7,9][n-1]*m,-hl*.5-[0,12,16.5][n-1]*m,5*m,5*m,5*m,'#8f9a90');markt(0,hl*[0,1.9,2.4][n-1],hl*1.6,hl*.55,8+n*4);platz(0,hl*[0,1.9,2.4][n-1],hl*1.4);}}
@@ -21854,7 +21854,7 @@ function stadtBoden(g){const B=g.userData.boden,key=g.uuid;let t=SBODEN.get(key)
   for(let i=0;i<N*4;i++){x.globalAlpha=.25+R()*.4;x.fillStyle=R()<.5?'#3f3628':R()<.7?'#cdbf9c':'#6d6a44';const s=(1+R()*2.2)*N/1024;x.fillRect(R()*N,R()*N,s,s);}
   x.globalAlpha=1;
   const tex=new THREE.CanvasTexture(cv);tex.anisotropy=4;tex.minFilter=THREE.LinearMipmapLinearFilter;
-  const mat=new THREE.MeshLambertMaterial({map:tex,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-40,emissive:0x141414,emissiveIntensity:typeof MAPDIMK!=='undefined'?MAPDIMK:1});
+  const mat=new THREE.MeshLambertMaterial({map:tex,color:'#b9b4ab',transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-40,emissive:0x141414,emissiveIntensity:typeof MAPDIMK!=='undefined'?MAPDIMK:1});
   const re=(B?(n===1?B.RD*.7:B.RD*1.14):.5)/(2*SB_R);
   mat.onBeforeCompile=sh=>{sh.uniforms.uRe={value:re};sh.uniforms.bod=TU.bod;sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute float aA;varying float vA;').replace('#include <begin_vertex>','#include <begin_vertex>\nvA=aA;');
     sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform float uRe;uniform sampler2D bod;varying float vA;').replace('#include <map_fragment>',`#include <map_fragment>
