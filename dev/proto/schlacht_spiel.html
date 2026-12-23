@@ -80,6 +80,9 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 #esch .fk.fl .bild{filter:grayscale(.7)}
 #esch .fk.kampf{border-color:var(--gold)}
 
+/* Grafik und Ton gehören in die Einstellungen, nicht in die Schlacht (Moritz 23.12.) */
+#esch #bGrafik,#esch #bTon{display:none!important}
+#esch #kreis{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none;z-index:1}#esch #kreis path{fill:#e3c17c22;stroke:#e3c17c;stroke-width:2.5;stroke-linejoin:round;stroke-dasharray:9 6}
 /* Befehle rechts: immer EINE Spalte */
 #esch #spalte{position:fixed;right:var(--sr);top:calc(var(--st) + 30px);display:flex;flex-direction:column;gap:5px;width:152px;z-index:2}
 #esch .plak{display:flex;align-items:center;gap:8px;text-align:left;padding:4px 10px 4px 8px;border-radius:11px;
@@ -3410,7 +3413,7 @@ function truppenWeg(u){
     let best=null,bt=2,B=null;const D=Math.hypot(tx-sx,tz-sz);if(D<6)break;
     for(const v of U){
       if(v===u||v===T||v===skip||gone(v)||v.state==='flieht'||v.state==='wartet')continue;
-      const eig=v.side===u.side;if(eig&&(v.reit||v.curSpeed>1&&!v.engaged)||!eig&&v.vers)continue;
+      const eig=v.side===u.side;if(eig&&v.curSpeed>1&&!v.engaged||!eig&&(v.vers||!u.reit))continue;   // Fußvolk umgeht nur die eigenen Reihen
       const eng=v.engaged&&v.sn>0,ox=eng?v.mx:v.cx,oz=eng?v.mz:v.cz,L=v.rx+u.rx*(eig?.6:.8)+(eig?1.5:4),Q=v.rz+(eig?4:v.def.pike?11:8),c=Math.cos(v.f),s=Math.sin(v.f);
       const lok=(x,z)=>[(x-ox)*c-(z-oz)*s,(x-ox)*s+(z-oz)*c],a=lok(sx,sz),b=lok(tx,tz);
       if(Math.abs(a[0])<L&&Math.abs(a[1])<Q||Math.abs(b[0])<L*.9&&Math.abs(b[1])<Q*.8)continue;   // schon daran vorbei oder Ziel steht dicht daneben
@@ -3418,15 +3421,38 @@ function truppenWeg(u){
       if(ok&&t0<bt){bt=t0;best=v;B={ox,oz,c,s,L:L+1.5,Q:Q+1.5,a,b};}
     }
     if(!best)break;
-    const {a,b,Q}=B,kante=sg=>{let L=B.L;for(let k=0,neu=true;k<6&&neu;k++){neu=false;for(const w of U){if(w===best||w===u||w===T||gone(w)||w.state==='flieht'||w.state==='wartet'||w.vers&&w.side!==u.side)continue;if(w.side===u.side&&(w.reit||w.curSpeed>1&&!w.engaged))continue;   // Nachbarn in derselben Reihe mit umgehen
+    const {a,b,Q}=B,kante=sg=>{let L=B.L;for(let k=0,neu=true;k<6&&neu;k++){neu=false;for(const w of U){if(w===best||w===u||w===T||gone(w)||w.state==='flieht'||w.state==='wartet'||w.vers&&w.side!==u.side)continue;if(w.side===u.side?w.curSpeed>1&&!w.engaged:!u.reit)continue;   // Nachbarn in derselben Reihe mit umgehen
       const wx=w.engaged&&w.sn>0?w.mx:w.cx,wz=w.engaged&&w.sn>0?w.mz:w.cz,lw=((wx-B.ox)*B.c-(wz-B.oz)*B.s)*sg,qw=(wx-B.ox)*B.s+(wz-B.oz)*B.c,g=w.rx+u.rx*.8+5.5;if(Math.abs(qw)<Q+w.rz+2&&Math.abs(lw-L)<g&&lw+g>L+.5){L=lw+g;neu=true;}}}return L;},weg=sg=>{const L=kante(sg),n=[sg*L,(a[1]>=0?1:-1)*Q],f=[sg*L,(b[1]>=0?1:-1)*Q],d1=Math.hypot(a[0]-n[0],a[1]-n[1]),d2=Math.hypot(n[0]-f[0],n[1]-f[1]),d3=Math.hypot(f[0]-b[0],f[1]-b[1]),wx=B.ox+sg*L*B.c,wz=B.oz-sg*L*B.s;return{L,n,f,k:d1+d2+d3+(Math.abs(wx)>FELD_X-4||Math.abs(wz)>FELD_Z-4?400:0)};};
     const p=weg(1),q=weg(-1);let sg=p.k<=q.k?1:-1;if(u.twK===best.i&&u.twS&&spielzeit-u.twZ<1&&(u.twS>0?p.k-q.k:q.k-p.k)<45)sg=u.twS;
+    if(!u.reit&&(sg>0?p:q).k>Math.hypot(b[0]-a[0],b[1]-a[1])+55)break;   // zu weit für Männer zu Fuß
     u.twK=best.i;u.twS=sg;u.twZ=spielzeit;const w=sg>0?p:q,z=a[0]*sg>=w.L-3||Math.hypot(a[0]-w.n[0],a[1]-w.n[1])<5?w.f:w.n;
     tx=Math.max(-FELD_X+3,Math.min(FELD_X-3,B.ox+z[0]*B.c+z[1]*B.s));tz=Math.max(-FELD_Z+3,Math.min(FELD_Z-3,B.oz-z[0]*B.s+z[1]*B.c));skip=best;hit=true;
   }
   if(!hit)return false;_wx=tx;_wz=tz;return true;
 }
+/* Fremde Blöcke in der Nähe: Der einzelne Mann geht an ihnen entlang statt mitten hindurch (nur unterwegs, nicht im Kampf und nicht gegen das eigene Ziel) */
+function bloeckeSuchen(){
+  for(const u of U){const L=u.blk||(u.blk=[]);L.length=0;if(WA||gone(u)||u.ele||u.engaged||phase!=='schlacht'||stillT>45)continue;
+    for(const v of U){if(v===u||v.ele||gone(v)||v.state==='flieht'||v.state==='wartet'||u.atkT===v.i)continue;
+      const eig=v.side===u.side;if(eig?v.curSpeed>1&&!v.engaged:v.vers||!u.reit)continue;
+      const e=v.engaged&&v.sn>0,x=e?v.mx:v.cx,z=e?v.mz:v.cz,dx=x-u.cx,dz=z-u.cz;if(dx*dx+dz*dz>4900)continue;
+      L.push({x,z,c:Math.cos(v.f),s:Math.sin(v.f),hx:v.rx+(u.reit?1.2:.5),hz:v.rz+(u.reit?1.2:.5)});}}
+}
+let _dx=0,_dz=0;
+function blockWeg(u,x,z,tx,tz,vx,vz){   // Geschwindigkeit an den Blöcken entlanglenken -> _dx,_dz
+  const sp=Math.hypot(vx,vz),T=u.reit?.9:.5;
+  for(const B of u.blk){
+    const qx=(tx-B.x)*B.c-(tz-B.z)*B.s,qz=(tx-B.x)*B.s+(tz-B.z)*B.c;if(Math.abs(qx)<B.hx&&Math.abs(qz)<B.hz)continue;   // der eigene Platz liegt darin
+    const px=(x-B.x)*B.c-(z-B.z)*B.s,pz=(x-B.x)*B.s+(z-B.z)*B.c;let wx=vx*B.c-vz*B.s,wz=vx*B.s+vz*B.c;const ix=Math.abs(px)<B.hx,iz=Math.abs(pz)<B.hz;
+    if(ix&&iz){if(B.hx-Math.abs(px)<B.hz-Math.abs(pz)){wx=(px>=0?1:-1)*sp;wz*=.4;}else{wz=(pz>=0?1:-1)*sp;wx*=.4;}}
+    else{const nx=px+wx*T,nz=pz+wz*T;let t0=0,t1=1,ok=true;for(let k=0;k<2&&ok;k++){const M=k?B.hz:B.hx,a=k?pz:px,d=(k?nz:nx)-a;if(Math.abs(d)<1e-6){if(Math.abs(a)>=M)ok=false;continue;}let p=(-M-a)/d,q=(M-a)/d;if(p>q){const h=p;p=q;q=h;}if(p>t0)t0=p;if(q<t1)t1=q;if(t0>=t1)ok=false;}
+      if(!ok)continue;
+      if(!iz){wz=0;wx=(px+qx>=0?1:-1)*sp;}else{wx=0;wz=(pz+qz>=0?1:-1)*sp;}}
+    vx=wx*B.c+wz*B.s;vz=-wx*B.s+wz*B.c;}
+  _dx=vx;_dz=vz;
+}
 function bewegen(dt){
+  bloeckeSuchen();
   for(const u of U){
     if(gone(u))continue;
     if(u.runT>0)u.runT-=dt;
@@ -3457,7 +3483,7 @@ function bewegen(dt){
       else{
         if(WA&&wandZiel(u.cx,u.cz,u.destX,u.destZ,u.reit||u.ele||!!u.art||u.side===WA.seite)){dx=_fx-u.cx;dz=_fz-u.cz;d=Math.hypot(dx,dz)||1e-3;if(d<.8&&u.atkT<0&&!WA.o.length)u.hasDest=false;}   // Mauer dazwischen: über Tor, Bresche oder Leiter
         else if(FLU&&furtZiel(u.cx,u.cz,u.destX,u.destZ)){dx=_fx-u.cx;dz=_fz-u.cz;d=Math.hypot(dx,dz)||1e-3;}   // Fluss dazwischen: über die Furt
-        else if(u.reit&&!u.ele&&!WA&&d>10&&phase==='schlacht'&&truppenWeg(u)){dx=_wx-u.cx;dz=_wz-u.cz;d=Math.hypot(dx,dz)||1e-3;}   // Truppen im Weg: außen herum
+        else if(!u.ele&&!u.art&&!WA&&d>10&&phase==='schlacht'&&truppenWeg(u)){dx=_wx-u.cx;dz=_wz-u.cz;d=Math.hypot(dx,dz)||1e-3;}   // Truppen im Weg: außen herum
         else if(HC.length&&d>8&&wegpunkt(u)){dx=_wx-u.cx;dz=_wz-u.cz;d=Math.hypot(dx,dz)||1e-3;}   // Hindernis im Weg: erst zum Zwischenpunkt
         u.stX=u.cx+dx;u.stZ=u.cz+dz;
         const h=Math.atan2(dx,dz),df=wrap(h-u.f);
@@ -3600,8 +3626,8 @@ function figuren(dt){
       if(sMov[i]&&sDelay[i]<=0){
         const base=((((u.hasDest&&u.run)||u.runT>0)&&!u.faNoRun)?K.run:K.walk)*u.faV;
         const vmax=base*sJit[i]*(1-.25*sFat[i])*(d>2.5?1.3:d>1?1.12:1);
-        const ds=Math.min(vmax,2.2*d+.15);dvx=dx/d*ds;dvz=dz/d*ds;
-        if(d>(reit?1:1.5)){face=Math.atan2(dx,dz);hf=true;}else{face=u.f+sJR[i];hf=true;}
+        const ds=Math.min(vmax,2.2*d+.15);dvx=dx/d*ds;dvz=dz/d*ds;if(u.blk&&u.blk.length&&d>1){blockWeg(u,sX[i],sZ[i],_tx,_tz,dvx,dvz);dvx=_dx;dvz=_dz;}
+        if(d>(reit?1:1.5)){face=Math.atan2(dvx,dvz);hf=true;}else{face=u.f+sJR[i];hf=true;}
       }else{face=u.f+sJR[i];hf=true;}
     }
     if(reit&&act===A_NIX&&!sJub[i]&&(dvx!==0||dvz!==0)){   // Pferde laufen nur in Blickrichtung (keine Seitwärtsschritte)
@@ -3970,6 +3996,18 @@ function einheitBei(x,z,r,nurSeite){
     const d=Math.hypot(u.cx-x,u.cz-z);if(d<bd){bd=d;best=u;}}
   return best;
 }
+/* Kreis um Truppen ziehen = alle darin wählen. Nach kurzem Halten zeichnet der Zug sofort; sonst schiebt er das Feld, bis die Bahn sich zum Bogen krümmt (bei eigenen Männern früher; dann springt die Kamera zurück an den Anfang). */
+const KREIS=(()=>{const NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg'),pl=document.createElementNS(NS,'path');svg.id='kreis';svg.appendChild(pl);cvEl().parentNode.appendChild(svg);
+  function cvEl(){return $('eingabe');}
+  const auf=u=>{_v.set(u.cx,H(u.cx,u.cz)+1,u.cz).project(camera);return _v.z>1?null:[(_v.x+1)/2*innerWidth,(1-_v.y)/2*innerHeight];};
+  const drin=(P,x,y)=>{let n=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])n=!n;}return n;};
+  const nahe=(x,y)=>U.some(u=>{if(u.side!==0||gone(u)||u.state==='flieht'||u.state==='wartet')return false;const q=auf(u);return q&&Math.hypot(q[0]-x,q[1]-y)<Math.max(34,Math.min(120,2600/dist));});
+  // Summe der Richtungsänderungen (Grad) auf geglätteter Bahn
+  const kruemmung=P=>{let s=0,v=null,l=P[0];for(const q of P){const dx=q[0]-l[0],dy=q[1]-l[1];if(dx*dx+dy*dy<400)continue;const w=Math.atan2(dy,dx);if(v!=null)s+=wrap(w-v);v=w;l=q;}return Math.abs(s)*180/PI;};
+  const zeigen=P=>{svg.style.display='block';pl.setAttribute('d','M'+P.map(q=>q[0].toFixed(0)+' '+q[1].toFixed(0)).join('L')+(P.length>8?'Z':''));};
+  const waehlen=P=>{const L=U.filter(u=>{if(u.side!==0||gone(u)||u.state==='flieht'||u.state==='wartet')return false;const q=auf(u);return q&&(drin(P,q[0],q[1])||P.some(a=>Math.hypot(a[0]-q[0],a[1]-q[1])<16));});if(!L.length)return 0;selM.clear();for(const u of L)selM.add(u.i);sel=L[0].i;uiAuswahl();return L.length;};
+  return{zeigen,waehlen,nahe,kruemmung,weg(){svg.style.display='none';}};
+})();
 const zeiger=new Map();let gest=null,letzterTipp={t:0,x:0,y:0,boden:false};
 const cv=$('eingabe');
 lis(cv,'contextmenu',e=>e.preventDefault());
@@ -3977,12 +4015,12 @@ lis(cv,'pointerdown',e=>{
   cv.setPointerCapture(e.pointerId);kz.on=false;
   zeiger.set(e.pointerId,{x:e.clientX,y:e.clientY,btn:e.button});
   if(zeiger.size===1){
-    gest={mode:'tipp',x0:e.clientX,y0:e.clientY,t0:performance.now(),bewegt:false,u:null};
+    gest={mode:'tipp',x0:e.clientX,y0:e.clientY,t0:performance.now(),bewegt:false,u:null,P:[[e.clientX,e.clientY]],cam:[ziel.x,ziel.z]};if(phase!=='aufstellung'&&KREIS.nahe(e.clientX,e.clientY))gest.kreis=true;
     if(e.pointerType==='mouse'&&e.button===2)gest.mode='dreh';
     else if(phase==='aufstellung'&&bodenAn(e.clientX,e.clientY,_g)){
       const u=einheitBei(_g.x,_g.z,7,0);if(u){gest.mode='ziehen';gest.u=u;select(u.i);}
     }
-  }else if(zeiger.size===2){
+  }else if(zeiger.size===2){KREIS.weg();
     const [a,b]=[...zeiger.values()];
     gest={mode:'zwei',bewegt:true,ang:Math.atan2(b.y-a.y,b.x-a.x),abst:Math.hypot(a.x-b.x,a.y-b.y),mx:(a.x+b.x)/2,my:(a.y+b.y)/2,t0:0};
   }
@@ -3999,6 +4037,10 @@ lis(cv,'pointermove',e=>{
   if(zeiger.size!==1)return;
   if(!gest.bewegt&&Math.hypot(e.clientX-gest.x0,e.clientY-gest.y0)>10)gest.bewegt=true;
   if(!gest.bewegt)return;
+  if(gest.P&&gest.mode!=='ziehen'&&gest.mode!=='dreh'){gest.P.push([e.clientX,e.clientY]);
+    if(gest.mode==='tipp'&&performance.now()-gest.t0>350)gest.mode='kreis';
+    else if(gest.mode==='schieben'&&gest.P.length>8&&performance.now()-gest.t0<4000&&KREIS.kruemmung(gest.P)>(gest.kreis?85:165)){gest.mode='kreis';ziel.x=gest.cam[0];ziel.z=gest.cam[1];camSetzen();}
+    if(gest.mode==='kreis'){KREIS.zeigen(gest.P);return;}}
   if(gest.mode==='ziehen'){
     if(bodenAn(e.clientX,e.clientY,_g))platziere(gest.u,_g.x,_g.z);
   }else if(gest.mode==='dreh'){
@@ -4011,6 +4053,7 @@ lis(cv,'pointermove',e=>{
 function zeigerEnde(e){
   const p=zeiger.get(e.pointerId);zeiger.delete(e.pointerId);if(!p||!gest)return;
   if(e.type==='pointerup'&&gest.mode==='tipp'&&!gest.bewegt&&zeiger.size===0&&performance.now()-gest.t0<600)tippen(e.clientX,e.clientY);
+  if(gest.mode==='kreis'&&zeiger.size===0){KREIS.weg();if(e.type==='pointerup'){const n=KREIS.waehlen(gest.P);hinweis(n?n+(n===1?' Einheit gewählt':' Einheiten gewählt'):'Keine Truppen im Kreis');}}
   if(zeiger.size===0)gest=null;else if(zeiger.size===1&&gest.mode==='zwei'){gest={mode:'schieben',bewegt:true,x0:0,y0:0,t0:0};}
 }
 lis(cv,'pointerup',zeigerEnde);lis(cv,'pointercancel',zeigerEnde);
@@ -4309,7 +4352,7 @@ function uiAktualisieren(){
   if(phase!=='aufstellung')gefechteZu();
   $('bPause').hidden=$('bTempo').hidden=phase!=='schlacht';
   {const n=U.filter(u=>u.side===0&&!gone(u)&&u.state!=='wartet'&&u.state!=='flieht').length,al=n>0&&selM.size>=n;btnText('bAlle','Alle',al?'Auswahl aufheben':'ganzes Heer wählen');klasse($('bAlle'),'an',al);$('bAlle').hidden=phase==='ende';
-   $('bLauf').hidden=phase!=='schlacht';btnText('bLauf','Laufen',laufAn?'an: Laufschritt':'aus: im Schritt');klasse($('bLauf'),'an',laufAn);}
+   $('bLauf').hidden=phase!=='schlacht'||!hz;$('bHalt').hidden=$('bForm').hidden=!hz;btnText('bLauf','Laufen',laufAn?'an: Laufschritt':'aus: im Schritt');klasse($('bLauf'),'an',laufAn);}
   $('bPlaenk').hidden=!(hz&&hz.fern);
   $('bLoesen').hidden=!(hz&&hz.def.reit&&!hz.def.ele&&phase==='schlacht');
   {const gu=phase==='schlacht'?genU(0):null;$('bSammeln').hidden=$('bAnfeuern').hidden=!gu;
@@ -4317,7 +4360,7 @@ function uiAktualisieren(){
      btnText('bSammeln','Sammeln',cs>0?'noch '+cs+' s':'Fliehende kehren um');btnText('bAnfeuern','Anfeuern',ca>0?'noch '+ca+' s':'Moral und Angriff');
      $('bSammeln').style.opacity=cs>0?.55:1;$('bAnfeuern').style.opacity=ca>0?.55:1;}}
   $('bHalt').style.opacity=$('bForm').style.opacity=hz?1:.55;
-  {const wn=hz&&phase==='schlacht'?faehigWahl(hz):null;$('bFaeh').style.opacity=wn?1:.45;$('bFaeh').hidden=phase==='aufstellung';
+  {const wn=hz&&phase==='schlacht'?faehigWahl(hz):null;$('bFaeh').hidden=!wn;
    btnText('bFaeh','Fähigkeit',!hz?'Einheit wählen':!wn?'keine':FAEH_NAME[wn]+' · '+(wn==='salve'?'bereit':hz.fa===wn?'an':'aus'));klasse($('bFaeh'),'an',!!(hz&&hz.fa));}
   if(hz){
     const ang=hz.stance==='angreifen';
@@ -4416,7 +4459,6 @@ $('bFaeh').onclick=()=>{for(const u of selListe()){const n=faehigWahl(u);if(n)fa
 $('bPause').onclick=()=>{pausiert=!pausiert;uiAktualisieren();};
 $('bTempo').onclick=()=>{const T=[1,2,4];tempoV=T[(T.indexOf(tempoV)+1)%T.length]||1;uiAktualisieren();};
 $('bGrafik').onclick=()=>setGrafik(GRAFIK_ORDNUNG[(GRAFIK_ORDNUNG.indexOf(grafikName)+1)%3]);
-try{tonAn=localStorage.getItem('schlachtTon')!=='0';}catch(e){}
 for(const id of['bBegin','bAlle','bLauf','bHalt','bPlaenk','bLoesen','bForm','bFaeh','bSammeln','bAnfeuern','bPause','bTempo','bGrafik','bTon','bRueck'])$(id).addEventListener('pointerdown',e=>e.stopPropagation());
 
 
@@ -4757,7 +4799,7 @@ const STUFEN={   // pr Pixeldichte-Grenze · schatten Kartengröße (0 = aus) ·
   mittel:{n:'Mittel',umw:.75,nahR:45,pr:1.5,schatten:2048,grasN:7000,grasF:4200,baum:.75,busch:.7,staub:200,figS:1,blob:2,f0:12,f1:42,fmax:36},
   hoch:{n:'Hoch',umw:1,nahR:70,pr:2,schatten:2048,grasN:13000,grasF:9000,baum:1,busch:1,staub:320,figS:2,blob:0,f0:20,f1:70,fmax:90},
 };
-let grafikName='mittel',STUFE=STUFEN.mittel,shExt=0;
+let zaeh=0,grafikName='mittel',STUFE=STUFEN.mittel,shExt=0;
 function setGrafik(nm){
   const S=STUFEN[nm];if(!S)return false;
   grafikName=nm;STUFE=S;
@@ -4856,7 +4898,7 @@ function schleife(t){
   TON.schritt(t);
   if(t-bannerT>66){bannerT=t;bannerSchritt();}   // ~15 Hz
   fz++;if(!ft)ft=t;
-  if(t-ft>=2000){const f=fz*1000/(t-ft);if(OPT.fps!==false)$('fps').textContent=fmt(f)+' B/s';fpsLog.push(Math.round(f*10)/10);fz=0;ft=t;}
+  if(t-ft>=2000){const f=fz*1000/(t-ft);if(OPT.fps!==false)$('fps').textContent=fmt(f)+' B/s';fpsLog.push(Math.round(f*10)/10);fz=0;ft=t;zaeh=f<24&&phase==='schlacht'?zaeh+1:0;if(zaeh>=3&&renderer.getPixelRatio()>1.25){zaeh=0;renderer.setPixelRatio(Math.max(1.25,renderer.getPixelRatio()-.25));groesse();}}   // wird es eng, sinkt nur die Pixeldichte, nicht die Ausstattung
 }
 
 const GELADEN={};   // Paket-Id -> true (Figurenpakete werden nur für das gewählte Gefecht geladen)
@@ -5127,7 +5169,7 @@ async function beginne(g,grafik){
   umweltBauen(g);balken(.9);$('ladez').textContent='Aufstellung …';await luft();if(abbauT)return false;
   einheitenAnlegen();marker();uiBauen();
   {let gr=grafik;
-   if(!STUFEN[gr])gr=(('ontouchstart' in window)||navigator.maxTouchPoints>0)?'mittel':'hoch';   // iPad: Mittel; PC: Hoch
+   if(!STUFEN[gr])gr='hoch';
    setGrafik(gr);}
   phase='aufstellung';TON.bereit();balken(.96);
   uiAktualisieren();
@@ -5214,6 +5256,7 @@ return{
     let n=0,m=0,ab=0;for(let i=0;i<NA;i++){if(sSt[i]!==S_KAMPF||sRt[i])continue;const u=U[sUnit[i]];if(u.art||!u.engaged)continue;n++;slotPos(u,sSlot[i],i);ab+=Math.hypot(_tx-sX[i],_tz-sZ[i]);
       const fx=Math.sin(u.f),fz=Math.cos(u.f);let hit=0;for(let j=0;j<NA&&!hit;j++){if(sSide[j]===sSide[i]||sSt[j]!==S_KAMPF)continue;const dx=sX[j]-sX[i],dz=sZ[j]-sZ[i],l=Math.hypot(dx,dz);if(l<3.5&&(dx*fx+dz*fz)/(l+1e-6)<-.35)hit=1;}m+=hit;}
     return{n,mix:n?m/n:0,ab:n?ab/n:0};},
+  durchritt(){let n=0;const D=this._d||(this._d=new Map());let g=0;for(let i=0;i<NA;i++){if(sSt[i]!==S_FORM&&sSt[i]!==S_KAMPF)continue;const u=U[sUnit[i]];if(!u.reit||u.ele)continue;g++;for(const v of U){const key=i*100+v.i;if(v===u||gone(v)||v.state==='flieht'||v.state==='wartet'||u.atkT===v.i||u.foeU===v.i||u.engaged||v.side===u.side&&v.curSpeed>1&&!v.engaged){D.delete(key);continue;}const e=v.engaged&&v.sn>0,dx=sX[i]-(e?v.mx:v.cx),dz=sZ[i]-(e?v.mz:v.cz),c=Math.cos(v.f),q=Math.sin(v.f),a=dx*c-dz*q,b=dx*q+dz*c,rin=Math.abs(a)<v.rx+1&&Math.abs(b)<v.rz+1.5;if(!rin){D.delete(key);continue;}const s=b>v.rz*.5?1:b<-v.rz*.5?-1:0,w=D.get(key);if(!w){if(s)D.set(key,{s});}else if(s&&s!==w.s){n++;w.s=s;}}}return[n,g];},   // nur Tests: Reiter unterwegs, die quer durch einen fremden Block geritten sind
   kiSeiten(a,b){KIS[0]=!!a;KIS[1]=!!b;},   // nur für Tests: true = Computer-Führung, false = Haltung/Befehle (Spielerseite)
 
   einheit(d){return schlachtEinheit(d);},gefecht(n){return gefechtWaehlen(n);},get gefechte(){return GEFECHTE.map(g=>g.id);},get aktuellesGefecht(){return GEFECHT.id;},

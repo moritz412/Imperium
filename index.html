@@ -1697,6 +1697,9 @@ body{height:100%;min-height:-webkit-fill-available}
 #esch .fk.fl .bild{filter:grayscale(.7)}
 #esch .fk.kampf{border-color:var(--gold)}
 
+/* Grafik und Ton gehören in die Einstellungen, nicht in die Schlacht (Moritz 23.12.) */
+#esch #bGrafik,#esch #bTon{display:none!important}
+#esch #kreis{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none;z-index:1}#esch #kreis path{fill:#e3c17c22;stroke:#e3c17c;stroke-width:2.5;stroke-linejoin:round;stroke-dasharray:9 6}
 /* Befehle rechts: immer EINE Spalte */
 #esch #spalte{position:fixed;right:var(--sr);top:calc(var(--st) + 30px);display:flex;flex-direction:column;gap:5px;width:152px;z-index:2}
 #esch .plak{display:flex;align-items:center;gap:8px;text-align:left;padding:4px 10px 4px 8px;border-radius:11px;
@@ -5205,7 +5208,7 @@ function truppenWeg(u){
     let best=null,bt=2,B=null;const D=Math.hypot(tx-sx,tz-sz);if(D<6)break;
     for(const v of U){
       if(v===u||v===T||v===skip||gone(v)||v.state==='flieht'||v.state==='wartet')continue;
-      const eig=v.side===u.side;if(eig&&(v.reit||v.curSpeed>1&&!v.engaged)||!eig&&v.vers)continue;
+      const eig=v.side===u.side;if(eig&&v.curSpeed>1&&!v.engaged||!eig&&(v.vers||!u.reit))continue;   // Fußvolk umgeht nur die eigenen Reihen
       const eng=v.engaged&&v.sn>0,ox=eng?v.mx:v.cx,oz=eng?v.mz:v.cz,L=v.rx+u.rx*(eig?.6:.8)+(eig?1.5:4),Q=v.rz+(eig?4:v.def.pike?11:8),c=Math.cos(v.f),s=Math.sin(v.f);
       const lok=(x,z)=>[(x-ox)*c-(z-oz)*s,(x-ox)*s+(z-oz)*c],a=lok(sx,sz),b=lok(tx,tz);
       if(Math.abs(a[0])<L&&Math.abs(a[1])<Q||Math.abs(b[0])<L*.9&&Math.abs(b[1])<Q*.8)continue;   // schon daran vorbei oder Ziel steht dicht daneben
@@ -5213,15 +5216,38 @@ function truppenWeg(u){
       if(ok&&t0<bt){bt=t0;best=v;B={ox,oz,c,s,L:L+1.5,Q:Q+1.5,a,b};}
     }
     if(!best)break;
-    const {a,b,Q}=B,kante=sg=>{let L=B.L;for(let k=0,neu=true;k<6&&neu;k++){neu=false;for(const w of U){if(w===best||w===u||w===T||gone(w)||w.state==='flieht'||w.state==='wartet'||w.vers&&w.side!==u.side)continue;if(w.side===u.side&&(w.reit||w.curSpeed>1&&!w.engaged))continue;   // Nachbarn in derselben Reihe mit umgehen
+    const {a,b,Q}=B,kante=sg=>{let L=B.L;for(let k=0,neu=true;k<6&&neu;k++){neu=false;for(const w of U){if(w===best||w===u||w===T||gone(w)||w.state==='flieht'||w.state==='wartet'||w.vers&&w.side!==u.side)continue;if(w.side===u.side?w.curSpeed>1&&!w.engaged:!u.reit)continue;   // Nachbarn in derselben Reihe mit umgehen
       const wx=w.engaged&&w.sn>0?w.mx:w.cx,wz=w.engaged&&w.sn>0?w.mz:w.cz,lw=((wx-B.ox)*B.c-(wz-B.oz)*B.s)*sg,qw=(wx-B.ox)*B.s+(wz-B.oz)*B.c,g=w.rx+u.rx*.8+5.5;if(Math.abs(qw)<Q+w.rz+2&&Math.abs(lw-L)<g&&lw+g>L+.5){L=lw+g;neu=true;}}}return L;},weg=sg=>{const L=kante(sg),n=[sg*L,(a[1]>=0?1:-1)*Q],f=[sg*L,(b[1]>=0?1:-1)*Q],d1=Math.hypot(a[0]-n[0],a[1]-n[1]),d2=Math.hypot(n[0]-f[0],n[1]-f[1]),d3=Math.hypot(f[0]-b[0],f[1]-b[1]),wx=B.ox+sg*L*B.c,wz=B.oz-sg*L*B.s;return{L,n,f,k:d1+d2+d3+(Math.abs(wx)>FELD_X-4||Math.abs(wz)>FELD_Z-4?400:0)};};
     const p=weg(1),q=weg(-1);let sg=p.k<=q.k?1:-1;if(u.twK===best.i&&u.twS&&spielzeit-u.twZ<1&&(u.twS>0?p.k-q.k:q.k-p.k)<45)sg=u.twS;
+    if(!u.reit&&(sg>0?p:q).k>Math.hypot(b[0]-a[0],b[1]-a[1])+55)break;   // zu weit für Männer zu Fuß
     u.twK=best.i;u.twS=sg;u.twZ=spielzeit;const w=sg>0?p:q,z=a[0]*sg>=w.L-3||Math.hypot(a[0]-w.n[0],a[1]-w.n[1])<5?w.f:w.n;
     tx=Math.max(-FELD_X+3,Math.min(FELD_X-3,B.ox+z[0]*B.c+z[1]*B.s));tz=Math.max(-FELD_Z+3,Math.min(FELD_Z-3,B.oz-z[0]*B.s+z[1]*B.c));skip=best;hit=true;
   }
   if(!hit)return false;_wx=tx;_wz=tz;return true;
 }
+/* Fremde Blöcke in der Nähe: Der einzelne Mann geht an ihnen entlang statt mitten hindurch (nur unterwegs, nicht im Kampf und nicht gegen das eigene Ziel) */
+function bloeckeSuchen(){
+  for(const u of U){const L=u.blk||(u.blk=[]);L.length=0;if(WA||gone(u)||u.ele||u.engaged||phase!=='schlacht'||stillT>45)continue;
+    for(const v of U){if(v===u||v.ele||gone(v)||v.state==='flieht'||v.state==='wartet'||u.atkT===v.i)continue;
+      const eig=v.side===u.side;if(eig?v.curSpeed>1&&!v.engaged:v.vers||!u.reit)continue;
+      const e=v.engaged&&v.sn>0,x=e?v.mx:v.cx,z=e?v.mz:v.cz,dx=x-u.cx,dz=z-u.cz;if(dx*dx+dz*dz>4900)continue;
+      L.push({x,z,c:Math.cos(v.f),s:Math.sin(v.f),hx:v.rx+(u.reit?1.2:.5),hz:v.rz+(u.reit?1.2:.5)});}}
+}
+let _dx=0,_dz=0;
+function blockWeg(u,x,z,tx,tz,vx,vz){   // Geschwindigkeit an den Blöcken entlanglenken -> _dx,_dz
+  const sp=Math.hypot(vx,vz),T=u.reit?.9:.5;
+  for(const B of u.blk){
+    const qx=(tx-B.x)*B.c-(tz-B.z)*B.s,qz=(tx-B.x)*B.s+(tz-B.z)*B.c;if(Math.abs(qx)<B.hx&&Math.abs(qz)<B.hz)continue;   // der eigene Platz liegt darin
+    const px=(x-B.x)*B.c-(z-B.z)*B.s,pz=(x-B.x)*B.s+(z-B.z)*B.c;let wx=vx*B.c-vz*B.s,wz=vx*B.s+vz*B.c;const ix=Math.abs(px)<B.hx,iz=Math.abs(pz)<B.hz;
+    if(ix&&iz){if(B.hx-Math.abs(px)<B.hz-Math.abs(pz)){wx=(px>=0?1:-1)*sp;wz*=.4;}else{wz=(pz>=0?1:-1)*sp;wx*=.4;}}
+    else{const nx=px+wx*T,nz=pz+wz*T;let t0=0,t1=1,ok=true;for(let k=0;k<2&&ok;k++){const M=k?B.hz:B.hx,a=k?pz:px,d=(k?nz:nx)-a;if(Math.abs(d)<1e-6){if(Math.abs(a)>=M)ok=false;continue;}let p=(-M-a)/d,q=(M-a)/d;if(p>q){const h=p;p=q;q=h;}if(p>t0)t0=p;if(q<t1)t1=q;if(t0>=t1)ok=false;}
+      if(!ok)continue;
+      if(!iz){wz=0;wx=(px+qx>=0?1:-1)*sp;}else{wx=0;wz=(pz+qz>=0?1:-1)*sp;}}
+    vx=wx*B.c+wz*B.s;vz=-wx*B.s+wz*B.c;}
+  _dx=vx;_dz=vz;
+}
 function bewegen(dt){
+  bloeckeSuchen();
   for(const u of U){
     if(gone(u))continue;
     if(u.runT>0)u.runT-=dt;
@@ -5252,7 +5278,7 @@ function bewegen(dt){
       else{
         if(WA&&wandZiel(u.cx,u.cz,u.destX,u.destZ,u.reit||u.ele||!!u.art||u.side===WA.seite)){dx=_fx-u.cx;dz=_fz-u.cz;d=Math.hypot(dx,dz)||1e-3;if(d<.8&&u.atkT<0&&!WA.o.length)u.hasDest=false;}   // Mauer dazwischen: über Tor, Bresche oder Leiter
         else if(FLU&&furtZiel(u.cx,u.cz,u.destX,u.destZ)){dx=_fx-u.cx;dz=_fz-u.cz;d=Math.hypot(dx,dz)||1e-3;}   // Fluss dazwischen: über die Furt
-        else if(u.reit&&!u.ele&&!WA&&d>10&&phase==='schlacht'&&truppenWeg(u)){dx=_wx-u.cx;dz=_wz-u.cz;d=Math.hypot(dx,dz)||1e-3;}   // Truppen im Weg: außen herum
+        else if(!u.ele&&!u.art&&!WA&&d>10&&phase==='schlacht'&&truppenWeg(u)){dx=_wx-u.cx;dz=_wz-u.cz;d=Math.hypot(dx,dz)||1e-3;}   // Truppen im Weg: außen herum
         else if(HC.length&&d>8&&wegpunkt(u)){dx=_wx-u.cx;dz=_wz-u.cz;d=Math.hypot(dx,dz)||1e-3;}   // Hindernis im Weg: erst zum Zwischenpunkt
         u.stX=u.cx+dx;u.stZ=u.cz+dz;
         const h=Math.atan2(dx,dz),df=wrap(h-u.f);
@@ -5395,8 +5421,8 @@ function figuren(dt){
       if(sMov[i]&&sDelay[i]<=0){
         const base=((((u.hasDest&&u.run)||u.runT>0)&&!u.faNoRun)?K.run:K.walk)*u.faV;
         const vmax=base*sJit[i]*(1-.25*sFat[i])*(d>2.5?1.3:d>1?1.12:1);
-        const ds=Math.min(vmax,2.2*d+.15);dvx=dx/d*ds;dvz=dz/d*ds;
-        if(d>(reit?1:1.5)){face=Math.atan2(dx,dz);hf=true;}else{face=u.f+sJR[i];hf=true;}
+        const ds=Math.min(vmax,2.2*d+.15);dvx=dx/d*ds;dvz=dz/d*ds;if(u.blk&&u.blk.length&&d>1){blockWeg(u,sX[i],sZ[i],_tx,_tz,dvx,dvz);dvx=_dx;dvz=_dz;}
+        if(d>(reit?1:1.5)){face=Math.atan2(dvx,dvz);hf=true;}else{face=u.f+sJR[i];hf=true;}
       }else{face=u.f+sJR[i];hf=true;}
     }
     if(reit&&act===A_NIX&&!sJub[i]&&(dvx!==0||dvz!==0)){   // Pferde laufen nur in Blickrichtung (keine Seitwärtsschritte)
@@ -5765,6 +5791,18 @@ function einheitBei(x,z,r,nurSeite){
     const d=Math.hypot(u.cx-x,u.cz-z);if(d<bd){bd=d;best=u;}}
   return best;
 }
+/* Kreis um Truppen ziehen = alle darin wählen. Nach kurzem Halten zeichnet der Zug sofort; sonst schiebt er das Feld, bis die Bahn sich zum Bogen krümmt (bei eigenen Männern früher; dann springt die Kamera zurück an den Anfang). */
+const KREIS=(()=>{const NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg'),pl=document.createElementNS(NS,'path');svg.id='kreis';svg.appendChild(pl);cvEl().parentNode.appendChild(svg);
+  function cvEl(){return $('eingabe');}
+  const auf=u=>{_v.set(u.cx,H(u.cx,u.cz)+1,u.cz).project(camera);return _v.z>1?null:[(_v.x+1)/2*innerWidth,(1-_v.y)/2*innerHeight];};
+  const drin=(P,x,y)=>{let n=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])n=!n;}return n;};
+  const nahe=(x,y)=>U.some(u=>{if(u.side!==0||gone(u)||u.state==='flieht'||u.state==='wartet')return false;const q=auf(u);return q&&Math.hypot(q[0]-x,q[1]-y)<Math.max(34,Math.min(120,2600/dist));});
+  // Summe der Richtungsänderungen (Grad) auf geglätteter Bahn
+  const kruemmung=P=>{let s=0,v=null,l=P[0];for(const q of P){const dx=q[0]-l[0],dy=q[1]-l[1];if(dx*dx+dy*dy<400)continue;const w=Math.atan2(dy,dx);if(v!=null)s+=wrap(w-v);v=w;l=q;}return Math.abs(s)*180/PI;};
+  const zeigen=P=>{svg.style.display='block';pl.setAttribute('d','M'+P.map(q=>q[0].toFixed(0)+' '+q[1].toFixed(0)).join('L')+(P.length>8?'Z':''));};
+  const waehlen=P=>{const L=U.filter(u=>{if(u.side!==0||gone(u)||u.state==='flieht'||u.state==='wartet')return false;const q=auf(u);return q&&(drin(P,q[0],q[1])||P.some(a=>Math.hypot(a[0]-q[0],a[1]-q[1])<16));});if(!L.length)return 0;selM.clear();for(const u of L)selM.add(u.i);sel=L[0].i;uiAuswahl();return L.length;};
+  return{zeigen,waehlen,nahe,kruemmung,weg(){svg.style.display='none';}};
+})();
 const zeiger=new Map();let gest=null,letzterTipp={t:0,x:0,y:0,boden:false};
 const cv=$('eingabe');
 lis(cv,'contextmenu',e=>e.preventDefault());
@@ -5772,12 +5810,12 @@ lis(cv,'pointerdown',e=>{
   cv.setPointerCapture(e.pointerId);kz.on=false;
   zeiger.set(e.pointerId,{x:e.clientX,y:e.clientY,btn:e.button});
   if(zeiger.size===1){
-    gest={mode:'tipp',x0:e.clientX,y0:e.clientY,t0:performance.now(),bewegt:false,u:null};
+    gest={mode:'tipp',x0:e.clientX,y0:e.clientY,t0:performance.now(),bewegt:false,u:null,P:[[e.clientX,e.clientY]],cam:[ziel.x,ziel.z]};if(phase!=='aufstellung'&&KREIS.nahe(e.clientX,e.clientY))gest.kreis=true;
     if(e.pointerType==='mouse'&&e.button===2)gest.mode='dreh';
     else if(phase==='aufstellung'&&bodenAn(e.clientX,e.clientY,_g)){
       const u=einheitBei(_g.x,_g.z,7,0);if(u){gest.mode='ziehen';gest.u=u;select(u.i);}
     }
-  }else if(zeiger.size===2){
+  }else if(zeiger.size===2){KREIS.weg();
     const [a,b]=[...zeiger.values()];
     gest={mode:'zwei',bewegt:true,ang:Math.atan2(b.y-a.y,b.x-a.x),abst:Math.hypot(a.x-b.x,a.y-b.y),mx:(a.x+b.x)/2,my:(a.y+b.y)/2,t0:0};
   }
@@ -5794,6 +5832,10 @@ lis(cv,'pointermove',e=>{
   if(zeiger.size!==1)return;
   if(!gest.bewegt&&Math.hypot(e.clientX-gest.x0,e.clientY-gest.y0)>10)gest.bewegt=true;
   if(!gest.bewegt)return;
+  if(gest.P&&gest.mode!=='ziehen'&&gest.mode!=='dreh'){gest.P.push([e.clientX,e.clientY]);
+    if(gest.mode==='tipp'&&performance.now()-gest.t0>350)gest.mode='kreis';
+    else if(gest.mode==='schieben'&&gest.P.length>8&&performance.now()-gest.t0<4000&&KREIS.kruemmung(gest.P)>(gest.kreis?85:165)){gest.mode='kreis';ziel.x=gest.cam[0];ziel.z=gest.cam[1];camSetzen();}
+    if(gest.mode==='kreis'){KREIS.zeigen(gest.P);return;}}
   if(gest.mode==='ziehen'){
     if(bodenAn(e.clientX,e.clientY,_g))platziere(gest.u,_g.x,_g.z);
   }else if(gest.mode==='dreh'){
@@ -5806,6 +5848,7 @@ lis(cv,'pointermove',e=>{
 function zeigerEnde(e){
   const p=zeiger.get(e.pointerId);zeiger.delete(e.pointerId);if(!p||!gest)return;
   if(e.type==='pointerup'&&gest.mode==='tipp'&&!gest.bewegt&&zeiger.size===0&&performance.now()-gest.t0<600)tippen(e.clientX,e.clientY);
+  if(gest.mode==='kreis'&&zeiger.size===0){KREIS.weg();if(e.type==='pointerup'){const n=KREIS.waehlen(gest.P);hinweis(n?n+(n===1?' Einheit gewählt':' Einheiten gewählt'):'Keine Truppen im Kreis');}}
   if(zeiger.size===0)gest=null;else if(zeiger.size===1&&gest.mode==='zwei'){gest={mode:'schieben',bewegt:true,x0:0,y0:0,t0:0};}
 }
 lis(cv,'pointerup',zeigerEnde);lis(cv,'pointercancel',zeigerEnde);
@@ -6104,7 +6147,7 @@ function uiAktualisieren(){
   if(phase!=='aufstellung')gefechteZu();
   $('bPause').hidden=$('bTempo').hidden=phase!=='schlacht';
   {const n=U.filter(u=>u.side===0&&!gone(u)&&u.state!=='wartet'&&u.state!=='flieht').length,al=n>0&&selM.size>=n;btnText('bAlle','Alle',al?'Auswahl aufheben':'ganzes Heer wählen');klasse($('bAlle'),'an',al);$('bAlle').hidden=phase==='ende';
-   $('bLauf').hidden=phase!=='schlacht';btnText('bLauf','Laufen',laufAn?'an: Laufschritt':'aus: im Schritt');klasse($('bLauf'),'an',laufAn);}
+   $('bLauf').hidden=phase!=='schlacht'||!hz;$('bHalt').hidden=$('bForm').hidden=!hz;btnText('bLauf','Laufen',laufAn?'an: Laufschritt':'aus: im Schritt');klasse($('bLauf'),'an',laufAn);}
   $('bPlaenk').hidden=!(hz&&hz.fern);
   $('bLoesen').hidden=!(hz&&hz.def.reit&&!hz.def.ele&&phase==='schlacht');
   {const gu=phase==='schlacht'?genU(0):null;$('bSammeln').hidden=$('bAnfeuern').hidden=!gu;
@@ -6112,7 +6155,7 @@ function uiAktualisieren(){
      btnText('bSammeln','Sammeln',cs>0?'noch '+cs+' s':'Fliehende kehren um');btnText('bAnfeuern','Anfeuern',ca>0?'noch '+ca+' s':'Moral und Angriff');
      $('bSammeln').style.opacity=cs>0?.55:1;$('bAnfeuern').style.opacity=ca>0?.55:1;}}
   $('bHalt').style.opacity=$('bForm').style.opacity=hz?1:.55;
-  {const wn=hz&&phase==='schlacht'?faehigWahl(hz):null;$('bFaeh').style.opacity=wn?1:.45;$('bFaeh').hidden=phase==='aufstellung';
+  {const wn=hz&&phase==='schlacht'?faehigWahl(hz):null;$('bFaeh').hidden=!wn;
    btnText('bFaeh','Fähigkeit',!hz?'Einheit wählen':!wn?'keine':FAEH_NAME[wn]+' · '+(wn==='salve'?'bereit':hz.fa===wn?'an':'aus'));klasse($('bFaeh'),'an',!!(hz&&hz.fa));}
   if(hz){
     const ang=hz.stance==='angreifen';
@@ -6211,7 +6254,6 @@ $('bFaeh').onclick=()=>{for(const u of selListe()){const n=faehigWahl(u);if(n)fa
 $('bPause').onclick=()=>{pausiert=!pausiert;uiAktualisieren();};
 $('bTempo').onclick=()=>{const T=[1,2,4];tempoV=T[(T.indexOf(tempoV)+1)%T.length]||1;uiAktualisieren();};
 $('bGrafik').onclick=()=>setGrafik(GRAFIK_ORDNUNG[(GRAFIK_ORDNUNG.indexOf(grafikName)+1)%3]);
-try{tonAn=localStorage.getItem('schlachtTon')!=='0';}catch(e){}
 for(const id of['bBegin','bAlle','bLauf','bHalt','bPlaenk','bLoesen','bForm','bFaeh','bSammeln','bAnfeuern','bPause','bTempo','bGrafik','bTon','bRueck'])$(id).addEventListener('pointerdown',e=>e.stopPropagation());
 
 
@@ -6552,7 +6594,7 @@ const STUFEN={   // pr Pixeldichte-Grenze · schatten Kartengröße (0 = aus) ·
   mittel:{n:'Mittel',umw:.75,nahR:45,pr:1.5,schatten:2048,grasN:7000,grasF:4200,baum:.75,busch:.7,staub:200,figS:1,blob:2,f0:12,f1:42,fmax:36},
   hoch:{n:'Hoch',umw:1,nahR:70,pr:2,schatten:2048,grasN:13000,grasF:9000,baum:1,busch:1,staub:320,figS:2,blob:0,f0:20,f1:70,fmax:90},
 };
-let grafikName='mittel',STUFE=STUFEN.mittel,shExt=0;
+let zaeh=0,grafikName='mittel',STUFE=STUFEN.mittel,shExt=0;
 function setGrafik(nm){
   const S=STUFEN[nm];if(!S)return false;
   grafikName=nm;STUFE=S;
@@ -6651,7 +6693,7 @@ function schleife(t){
   TON.schritt(t);
   if(t-bannerT>66){bannerT=t;bannerSchritt();}   // ~15 Hz
   fz++;if(!ft)ft=t;
-  if(t-ft>=2000){const f=fz*1000/(t-ft);if(OPT.fps!==false)$('fps').textContent=fmt(f)+' B/s';fpsLog.push(Math.round(f*10)/10);fz=0;ft=t;}
+  if(t-ft>=2000){const f=fz*1000/(t-ft);if(OPT.fps!==false)$('fps').textContent=fmt(f)+' B/s';fpsLog.push(Math.round(f*10)/10);fz=0;ft=t;zaeh=f<24&&phase==='schlacht'?zaeh+1:0;if(zaeh>=3&&renderer.getPixelRatio()>1.25){zaeh=0;renderer.setPixelRatio(Math.max(1.25,renderer.getPixelRatio()-.25));groesse();}}   // wird es eng, sinkt nur die Pixeldichte, nicht die Ausstattung
 }
 
 const GELADEN={};   // Paket-Id -> true (Figurenpakete werden nur für das gewählte Gefecht geladen)
@@ -6922,7 +6964,7 @@ async function beginne(g,grafik){
   umweltBauen(g);balken(.9);$('ladez').textContent='Aufstellung …';await luft();if(abbauT)return false;
   einheitenAnlegen();marker();uiBauen();
   {let gr=grafik;
-   if(!STUFEN[gr])gr=(('ontouchstart' in window)||navigator.maxTouchPoints>0)?'mittel':'hoch';   // iPad: Mittel; PC: Hoch
+   if(!STUFEN[gr])gr='hoch';
    setGrafik(gr);}
   phase='aufstellung';TON.bereit();balken(.96);
   uiAktualisieren();
@@ -7009,6 +7051,7 @@ return{
     let n=0,m=0,ab=0;for(let i=0;i<NA;i++){if(sSt[i]!==S_KAMPF||sRt[i])continue;const u=U[sUnit[i]];if(u.art||!u.engaged)continue;n++;slotPos(u,sSlot[i],i);ab+=Math.hypot(_tx-sX[i],_tz-sZ[i]);
       const fx=Math.sin(u.f),fz=Math.cos(u.f);let hit=0;for(let j=0;j<NA&&!hit;j++){if(sSide[j]===sSide[i]||sSt[j]!==S_KAMPF)continue;const dx=sX[j]-sX[i],dz=sZ[j]-sZ[i],l=Math.hypot(dx,dz);if(l<3.5&&(dx*fx+dz*fz)/(l+1e-6)<-.35)hit=1;}m+=hit;}
     return{n,mix:n?m/n:0,ab:n?ab/n:0};},
+  durchritt(){let n=0;const D=this._d||(this._d=new Map());let g=0;for(let i=0;i<NA;i++){if(sSt[i]!==S_FORM&&sSt[i]!==S_KAMPF)continue;const u=U[sUnit[i]];if(!u.reit||u.ele)continue;g++;for(const v of U){const key=i*100+v.i;if(v===u||gone(v)||v.state==='flieht'||v.state==='wartet'||u.atkT===v.i||u.foeU===v.i||u.engaged||v.side===u.side&&v.curSpeed>1&&!v.engaged){D.delete(key);continue;}const e=v.engaged&&v.sn>0,dx=sX[i]-(e?v.mx:v.cx),dz=sZ[i]-(e?v.mz:v.cz),c=Math.cos(v.f),q=Math.sin(v.f),a=dx*c-dz*q,b=dx*q+dz*c,rin=Math.abs(a)<v.rx+1&&Math.abs(b)<v.rz+1.5;if(!rin){D.delete(key);continue;}const s=b>v.rz*.5?1:b<-v.rz*.5?-1:0,w=D.get(key);if(!w){if(s)D.set(key,{s});}else if(s&&s!==w.s){n++;w.s=s;}}}return[n,g];},   // nur Tests: Reiter unterwegs, die quer durch einen fremden Block geritten sind
   kiSeiten(a,b){KIS[0]=!!a;KIS[1]=!!b;},   // nur für Tests: true = Computer-Führung, false = Haltung/Befehle (Spielerseite)
 
   einheit(d){return schlachtEinheit(d);},gefecht(n){return gefechtWaehlen(n);},get gefechte(){return GEFECHTE.map(g=>g.id);},get aktuellesGefecht(){return GEFECHT.id;},
@@ -8983,9 +9026,11 @@ BLVL.giesserei=3;
 function lvlOf(pi){const P=S.prov[pi];if(P.lvl==null){const d=PROV_DEF[pi],t=P.tier||0;P.lvl=Math.max(d.cap?(P.owner&&P.owner!=='frei'&&provsOf(P.owner).length>=5?3:2):d.tax>=24?2:1,t===2?4:t===1?3:1,(P.b&&P.b.market>=2)?3:(P.b&&P.b.market)?2:1);P.gr=25;P.bad=0;}return P.lvl;}
 function lvlUpCost(f,pi){const l=lvlOf(pi)+1,R=LVL_UP[l];if(!R)return null;const goods={};for(const g in R)if(g!=='gold')goods[g]=R[g];if(ep()>=2&&l>=3)goods.ziegel=10*(l-2);if(ep()>=4&&l>=4)goods.eisen=8*(l-3);
   return{l,goods,gold:Math.round((R.gold||0)*EPOCH_COST[ep()]),total:Math.round((R.gold||0)*EPOCH_COST[ep()])+goodsCost(f,goods)};}
-function canLvlUp(f,pi){const P=S.prov[pi];if(P.owner!==f)return{ok:false,why:'Nicht deine Provinz'};const l=lvlOf(pi);if(l>=5)return{ok:false,why:'Höchste Stufe'};if(l>=4&&pKind(pi)==='burg')return{ok:false,why:'Eine Burg wächst höchstens zur Großstadt'};if(l>=3&&!pKind(pi)&&!isCapProv(pi))return{ok:false,why:'Erst Burg oder Stadt wählen'};if(P.up)return{ok:false,why:'Aufstieg läuft'};
+// Freies Spiel: Burg oder Stadt folgt der Aufgabe des Orts, niemand muss es eigens wählen
+function artFolgt(f,pi){try{const P=S.prov[pi];if(truAn(f)&&!pKind(pi)&&!isCapProv(pi)){const r=rolleVon(pi);P.kind=r==='festung'||r==='heer'?'burg':'stadt';}}catch(e){}}
+function canLvlUp(f,pi){const P=S.prov[pi];if(P.owner!==f)return{ok:false,why:'Nicht deine Provinz'};const l=lvlOf(pi);if(l>=5)return{ok:false,why:'Höchste Stufe'};if(l>=4&&pKind(pi)==='burg')return{ok:false,why:'Eine Burg wächst höchstens zur Großstadt'};if(l>=3&&!pKind(pi)&&!isCapProv(pi)&&!truAn(f))return{ok:false,why:'Erst Burg oder Stadt wählen'};if(P.up)return{ok:false,why:'Aufstieg läuft'};
   if((P.gr||0)<100)return{ok:false,why:`Wachstum ${Math.round(P.gr||0)} von 100`};const c=lvlUpCost(f,pi);if(S.fac[f].gold<c.total)return{ok:false,why:'Zu wenig Gold',c};return{ok:true,c};}
-function startLvlUp(f,pi){const k=canLvlUp(f,pi);if(!k.ok)return false;S.fac[f].gold-=k.c.total;takeGoods(f,k.c.goods);S.prov[pi].up={t:2,l:k.c.l};
+function startLvlUp(f,pi){const k=canLvlUp(f,pi);if(!k.ok)return false;S.fac[f].gold-=k.c.total;takeGoods(f,k.c.goods);if(k.c.l>=3)artFolgt(f,pi);S.prov[pi].up={t:2,l:k.c.l};
   if(f===S.player)addLog(`${PROV_DEF[pi].city||PROV_DEF[pi].name}: Ausbau ${LVL_ZU[k.c.l]||'zur'} ${LVLN[k.c.l]} beginnt (2 Runden).`,true,'info');return true;}
 function tierReq(pi,t){const P=S.prov[pi];
   if(t===1)return[{ok:P.b.market>=1,n:'Markt'},{ok:P.pop>=1,n:'Bevölkerung 1,0'}];
@@ -9132,8 +9177,9 @@ function ecoRound(f){
     const sp=P.sup.s;
     // Wachstumsbalken
     if(P.up){}else if(sp>=0.75){if(l<5)P.gr=Math.min(100,(P.gr||0)+LVL_RATE[l]*(0.6+(sp-0.75)*1.6));P.bad=0;}
-    else if(sp<0.5){P.gr=Math.max(0,(P.gr||0)-6);if((P.gr||0)<=0){P.bad=(P.bad||0)+1;if(P.bad>=8&&l>1){P.lvl=l-1;P.gr=50;P.bad=0;if(f===S.player)addLog(`${PROV_DEF[pi].city||PROV_DEF[pi].name} verfällt zum ${LVLN[l-1]}: Seit Runden fehlen Waren.`,true,'bad');}}}
+    else if(sp<0.5){P.gr=Math.max(0,(P.gr||0)-6);if((P.gr||0)<=0){P.bad=(P.bad||0)+1;if(truAn(f))P.bad=0;else if(P.bad>=8&&l>1){P.lvl=l-1;P.gr=50;P.bad=0;if(f===S.player)addLog(`${PROV_DEF[pi].city||PROV_DEF[pi].name} verfällt zum ${LVLN[l-1]}: Seit Runden fehlen Waren.`,true,'bad');}}}
     else P.bad=0;
+    if(l===1&&(P.gr||0)>=100&&!P.up&&truAn(f)){P.up={t:1,l:2};P.grMsg=true;addLog(`${PROV_DEF[pi].city} wächst zum Marktflecken.`,true,'good');}
     if((P.gr||0)>=100&&l<5&&!P.up&&!P.grMsg&&f===S.player){P.grMsg=true;addLog(`${PROV_DEF[pi].city||PROV_DEF[pi].name} kann ${LVL_ZU[l+1]||'zur'} ${LVLN[l+1]} aufsteigen.`,true,'good');}
     // Stände aus der Stufe, Mangel trifft zuerst die höchste Schicht
     const T=LVL_SH[lvlOf(pi)];let c=T.c,n=T.n;if(sp<0.6){n*=0.4;c*=0.75;}else if(sp>=0.9){c+=0.03;n+=n>0?0.02:0;}
@@ -9562,6 +9608,7 @@ function openHof(tab){if(typeof tab!=='string')tab=null;if(tab)HOF_TAB=tab;if(ta
 
 function stanceHtml(a,mine){const at=attritionOf(a);let h='';
   if(a.st==='belagern'&&siegeAt(a.sieg)){const s=siegeAt(a.sieg),P=S.prov[a.sieg];h+=`<div class="siegebox">⛺ Belagert <b>${esc(PROV_DEF[a.sieg].name)}</b> seit ${s.t} ${s.t===1?'Runde':'Runden'} · Garnison ${P.gar} · Mauern ${Math.round(siegeMul(a.sieg)*100)} %<small>Spätestens nach acht Runden ergibt sich die Stadt. ${stormOk(a.f,a.sieg)?'Die Mauern sind sturmreif.':`Sturm ab Runde ${siegeNeed(a.f,a.sieg,a)}${artCut(a,a.sieg)?` (Geschütze sparen ${artCut(a,a.sieg)})`:''}.`}</small></div>${a.f===S.player?`<div class="row" style="margin:-2px 0 10px"><button class="btn${stormOk(a.f,a.sieg)?' primary':''}" data-act="storm" data-id="${a.id}"${a.mp>0?'':' disabled'}>⚔ Stadt angreifen</button><button class="btn" data-act="unsiege" data-id="${a.id}">Abziehen</button></div>`:''}${a.f===S.player?(s.ringT==null?`<div class="row" style="margin:-4px 0 10px"><button class="btn" data-act="ring" data-id="${a.id}">Belagerungsring bauen (2 Runden)</button></div><p class="note" style="margin:-8px 0 10px">Ist der Ring geschlossen, hungert die Stadt schneller aus und Entsatz kämpft gegen +30 %.</p>`:`<p class="note" style="margin:-4px 0 10px">${ringOn(s)?'Belagerungsring steht: Die Stadt hungert schneller aus, Entsatz kämpft gegen +30 %.':'Belagerungsring im Bau.'}</p>`):''}`;}
+  if(lagert(a)&&a.st!=='belagern'&&S.prov[a.p].owner!==a.f)h+=`<div class="siegebox">Lagert im Land von <b>${esc(FACTIONS[S.prov[a.p].owner].name)}</b><small>Der Feind kann das Lager angreifen. Die Stadt bleibt unberührt, bis du es befiehlst.</small></div>${mine?`<div class="row" style="margin:-2px 0 10px"><button class="btn primary" data-inlatk="${a.id}"${a.mp>0?'':' disabled'}>${a.mp>0?`${esc(PROV_DEF[a.p].city)} angreifen`:'Angriff ab der nächsten Runde'}</button></div>`:''}`;
   if(a.f===S.player)try{h+=hnPassHtml(a);}catch(e){}
   if(a.f===S.player)try{h+=armyStateHtml(a);}catch(e){}
   if(a.f===S.player&&a.st!=='belagern')h+=planHtml(a);
@@ -9699,7 +9746,7 @@ function openResearch(tab,sheet){
   {const b=$('#tecMap');if(b)b.onclick=()=>{AUDIO.sfx('click');TECVIEW=F.res.id;closeModal();if(MAPMODE==='tec')syncTiles();else setMapMode('tec');};}
 }
 // ---------- Grafikstufen und Leistungsanzeige ----------
-const GFX={q:'hoch',fps:false};try{Object.assign(GFX,JSON.parse(localStorage.getItem('imperium.gfx')||'{}'));}catch(e){}
+const GFX={q:'hoch',fps:false};try{Object.assign(GFX,JSON.parse(localStorage.getItem('imperium.gfx')||'{}'));if(GFX.q==='mittel'&&!GFX.v){GFX.q='hoch';}GFX.v=2;}catch(e){}
 const GFX_CAP={leicht:1.25,mittel:1.75,hoch:2};
 function gfxSave(){try{localStorage.setItem('imperium.gfx',JSON.stringify(GFX));}catch(e){}}
 function gfxApply(){try{const cap=Math.min(window.devicePixelRatio||1,GFX_CAP[GFX.q]||2);if(typeof PRATIO!=='undefined'&&typeof renderer!=='undefined'){PRATIO=Math.min(cap,Math.max(1,PRATIO>cap?cap:(GFX.q==='hoch'?cap:PRATIO)));renderer.setPixelRatio(PRATIO);resize();}}catch(e){}
@@ -14851,6 +14898,7 @@ const RUL_TRAITS={
 // v286 (23.12.): Epochenregeln Teil 2: Wanderzüge auf der Karte (S.zuege), Ständetag, Nation ausrufen, Koalition schmieden.
 // v287 (23.12.): Hauptorte und Land: je Region eine Bestimmung mit drei Stufen (S.land), Straßen inbegriffen; Statthalter des Spielers bauen nicht mehr von sich aus.
 // v288 (23.12.): Vier Truppengebäude mit Forschung je Epoche (TRU_REQ), Landsleute, Handels- und Vorposten in teilweise gehaltenen Regionen (S.fuss).
+// v289 (23.12.): Frei im Feindesland lagern (a.inl, einruecken), Schlacht: Kreis markiert Truppen, Reiter und Fußvolk gehen um Blöcke herum (bloeckeSuchen/blockWeg), Grafik/Ton nicht mehr in der Schlacht, Befehle nur bei Auswahl; Ostasien erst wenn bekannt; Dorf wächst selbst zum Marktflecken, Mangel stuft im freien Spiel nicht mehr herab, Burg/Stadt folgt der Aufgabe.
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
@@ -15324,17 +15372,18 @@ function campPt(ti,from){const C=CAP[ti];let dx=0.6,dz=0.4;if(from!=null&&CAP[fr
 function siegeCamp(a,ti){if(a.p!==ti){a.sFrom=a.p;a.p=ti;}a.goal=null;a.goalPt=null;const pt=campPt(ti,a.sFrom);try{setPos(a,ti,pt);}catch(e){}}
 function siegeRetreat(a,ti){const C=[a.sFrom,...ADJ[ti]].filter(j=>j!=null&&j!==ti&&ADJ[ti].has(j)&&isAct(j)&&walkOk(a.f,j));C.sort((x,y)=>(S.prov[y].owner===a.f)-(S.prov[x].owner===a.f));
   if(C.length){const j=C[0];a.p=j;try{a.pos=borderPt(j,ti);}catch(e){a.pos=null;}}a.sFrom=null;}
-function siegersIn(ti,f){return armiesAt(ti).filter(x=>x.f!==f&&x.units.length&&atWar(f,x.f)&&x.st==='belagern'&&x.sieg===ti);}
+function siegersIn(ti,f){return armiesAt(ti).filter(x=>x.f!==f&&x.units.length&&atWar(f,x.f)&&(x.st==='belagern'&&x.sieg===ti||lagert(x,ti)&&S.prov[ti].owner!==x.f));}
 // Entsatzschlacht: ein Heer greift die Belagerer im eigenen (oder verbündeten) Land an, die Garnison fällt aus
-function reliefBattle(a,ti){const foes=siegersIn(ti,a.f);if(!foes.length)return null;const P=S.prov[ti],own=P.owner===a.f||isAlly(a.f,P.owner);
+function reliefBattle(a,ti){const foes=siegersIn(ti,a.f);if(!foes.length)return null;const lgAll=foes.every(x=>lagert(x,ti));const P=S.prov[ti],own=P.owner===a.f||isAlly(a.f,P.owner);
   const sally=own?P.gar*EPOCH_STR[ep()]*0.35:0,att=armyPower(a)+sally,def=foes.reduce((s,x)=>s+armyPower(x),0)*(ringOn(S.sieges&&S.sieges[ti])?1.3:1);
   const attMen0=armyMen(a),defMen0=foes.reduce((s,x)=>s+armyMen(x),0);
   const ar=att*rnd(0.85,1.15),dr=def*rnd(0.85,1.15),win=ar>dr,r=win?dr/ar:ar/dr,wl=0.08+0.32*r,ll=0.5+0.35*(1-r);
-  if(win){applyLoss(a,wl);foes.forEach(d=>applyLoss(d,ll));for(const d of foes){liftSiege(d);d.mp=0;}}else{applyLoss(a,ll);foes.forEach(d=>applyLoss(d,wl));}
+  if(win){applyLoss(a,wl);foes.forEach(d=>applyLoss(d,ll));for(const d of foes){const lg=lagert(d,ti);liftSiege(d);if(lg&&d.p===ti)siegeRetreat(d,ti);d.inl=null;d.mp=0;}}else{applyLoss(a,ll);foes.forEach(d=>applyLoss(d,wl));}
   a.mp=0;try{gainXP(a,win?60:25);genXP(a,win?70:30);genDeed(a,win?'w':'l');foes.forEach(d=>{gainXP(d,win?20:50);genDeed(d,win?'l':'w');});}catch(e){}try{armyWarHook(a,(foes[0]||{}).f,foes,win,{});}catch(e){}
   const res={attF:a.f,defF:foes[0].f,prov:ti,from:null,win,att,def,attMen0,defMen0,attLost:Math.max(0,attMen0-armyMen(a)),defLost:Math.max(0,defMen0-foes.reduce((s,x)=>s+armyMen(x),0)),relief:true};
   removeEmpty();checkElimination();
-  if(a.f===S.player||foes[0].f===S.player)addLog(win?`Entsatz für ${PROV_DEF[ti].city||PROV_DEF[ti].name}: ${FACTIONS[a.f].name} schlägt die Belagerer.`:`Der Entsatzversuch für ${PROV_DEF[ti].city||PROV_DEF[ti].name} scheitert.`,true,(a.f===S.player)===win?'good':'bad');
+  if(lgAll){if(a.f===S.player||foes[0].f===S.player)addLog(win?`${FACTIONS[a.f].name} vertreibt ${foes[0].name} aus ${PROV_DEF[ti].name}.`:`${foes[0].name} behauptet sich in ${PROV_DEF[ti].name} gegen ${FACTIONS[a.f].name}.`,true,(a.f===S.player)===win?'good':'bad');}
+  else if(a.f===S.player||foes[0].f===S.player)addLog(win?`Entsatz für ${PROV_DEF[ti].city||PROV_DEF[ti].name}: ${FACTIONS[a.f].name} schlägt die Belagerer.`:`Der Entsatzversuch für ${PROV_DEF[ti].city||PROV_DEF[ti].name} scheitert.`,true,(a.f===S.player)===win?'good':'bad');
   return res;}
 function aiRelief(f){for(const a of S.armies.filter(x=>x.f===f)){if(!S.armies.includes(a)||a.mp<=0||a.boat||a.st==='belagern')continue;
     for(const n of[a.p,...ADJ[a.p]]){const o=S.prov[n].owner;if(o!==f&&!isAlly(f,o))continue;if(n!==a.p&&isSeaLink(a.p,n))continue;const fo=siegersIn(n,f);if(!fo.length)continue;
@@ -19637,6 +19686,17 @@ function trespass(a,j){if(!isNeutralFor(a.f,j))return;const o=S.prov[j].owner;S.
   if(a.f===S.player){addLog(`${a.name} betritt ${PROV_DEF[j].name}, Gebiet von ${FACTIONS[o].name}, ohne Durchmarschrecht. Beziehung −4.`,true,'info');toast(`Neutrales Gebiet: ${FACTIONS[o].name} · Beziehung −4`);}}
 function enemyNear(f,j){for(const n of ADJ[j])for(const x of S.armies)if(x.p===n&&!x.boat&&x.f!==f&&x.units.length&&atWar(f,x.f))return true;return false;}
 // Kürzeste Wege in (Runden, Restbewegung). Eigenes Land ist begehbar, fremdes Land ist nur Ziel.
+// Frei im Feindesland stehen (Moritz 23.12.): Der Spieler rückt ein, ohne die Stadt anzugreifen. a.inl = Provinz, in der das Heer lagert. Wege führen nur vorwärts durch Feindesland, nie als Abkürzung ins eigene.
+function feindland(f,j){if(!S||S.mp||f!==S.player)return false;const o=S.prov[j].owner;return o!==f&&(o==='frei'||o==='horde'||atWar(f,o));}
+const lagert=(a,ti)=>!!a&&a.inl!=null&&a.inl===a.p&&(ti==null||a.p===ti);
+function einruecken(a,dest,pt){
+  const R=reachMap(a),L=R.get(dest);if(!L||L.t>0||!feindland(a.f,dest)||a.boat||a.hnPass||a.mp<=0)return false;
+  if(wikRaidLock(a,dest)){wikLockModal(a,dest,()=>einruecken(a,dest,pt));return false;}
+  const prev=L.prev;if(prev!==a.p&&prev>=0){walkPath(a,R,prev);if(a.p!==prev)return false;}
+  if(a.st==='belagern')liftSiege(a);clearStance(a);a.sFrom=a.p;a.p=dest;a.inl=dest;a.mp=0;a.goal=null;a.goalPt=null;a.rein=0;
+  setPos(a,dest,pt&&ptIn(dest,pt)?pt:campPt(dest,a.sFrom));
+  if(S.known){let kn=false;for(const m of[dest,...ADJ[dest]])if(isAct(m)&&!S.known[m]){S.known[m]=true;kn=true;}if(kn)try{applyKnown();refreshOwnership();}catch(e){}}
+  return true;}
 function reachMap(a,maxT=8){if(a.boat)return new Map([[a.p,{t:0,r:0,prev:-1,own:true,c:0}]]);
   const mx=maxMP(a),R=new Map(),key=l=>l.t*1000-l.r,q=[a.p];
   R.set(a.p,{t:0,r:Math.max(0,a.mp),prev:-1,own:true,c:0});
@@ -19648,16 +19708,16 @@ function reachMap(a,maxT=8){if(a.boat)return new Map([[a.p,{t:0,r:0,prev:-1,own:
       const c=stepCost(a,i,j);let t=L.t,rr=L.r;
       if(!(rr>=c||rr>=mx&&rr>0)){t++;rr=mx;if(t>maxT)continue;}
       rr=Math.max(0,rr-c);
-      const own=walkOk(a.f,j);
+      const own=walkOk(a.f,j),fl=!own&&feindland(a.f,j);if(own&&i!==a.p&&!walkOk(a.f,i))continue;
       if(!own||enemyNear(a.f,j)||burgStop(a.f,j)!=null)rr=0;
       const N={t,r:rr,prev:i,own,c},O=R.get(j);
-      if(!O||key(N)<key(O)){R.set(j,N);if(own&&!q.includes(j))q.push(j);}
+      if(!O||key(N)<key(O)){R.set(j,N);if((own||fl)&&!q.includes(j))q.push(j);}
     }
   }
   return R;
 }
 function pathTo(R,dest){const p=[];let k=dest;while(k!=null&&k!==-1){p.unshift(k);const l=R.get(k);if(!l)return[];k=l.prev;}p.shift();return p;}
-function walkPath(a,R,dest){if(a.hnPass)return false;let moved=false,kn=false;const me=a.f===S.player&&S.known;for(const n of pathTo(R,dest)){const l=R.get(n);if(!l.own||l.t>0)break;a.p=n;a.mp=l.r;moved=true;trespass(a,n);if(me)for(const m of[n,...ADJ[n]])if(isAct(m)&&!S.known[m]){S.known[m]=true;kn=true;}}if(kn){try{applyKnown();refreshOwnership();}catch(e){}}if(moved)clearStance(a);return moved;}
+function walkPath(a,R,dest){if(a.hnPass)return false;let moved=false,kn=false;const me=a.f===S.player&&S.known;for(const n of pathTo(R,dest)){const l=R.get(n);if(!l.own&&l.t===0&&feindland(a.f,n)&&(n!==dest||a.rein)){const g=a.goal,gp=a.goalPt,rn=a.rein;if(einruecken(a,n,n===dest?gp:null)){moved=true;if(n!==dest){a.goal=g;a.goalPt=gp;a.rein=rn;}}break;}if(!l.own||l.t>0)break;a.p=n;a.mp=l.r;moved=true;trespass(a,n);if(me)for(const m of[n,...ADJ[n]])if(isAct(m)&&!S.known[m]){S.known[m]=true;kn=true;}}if(kn){try{applyKnown();refreshOwnership();}catch(e){}}if(moved)clearStance(a);return moved;}
 // Freie Aufstellung: a.pos={pi,x,z} gilt nur, solange das Heer in dieser Provinz steht
 function posOf(a){return a&&a.pos&&a.pos.pi===a.p?a.pos:null;}
 function ptIn(pi,pt){return!!pt&&pidAt(pt.x,pt.z)===pi;}
@@ -19678,6 +19738,10 @@ function marchTo(a,dest,pt){
     showModal(`<h2>Gebiet von ${esc(FACTIONS[o].name)}</h2><p class="sub">${esc(PROV_DEF[dest].name)} · Beziehung ${fmtNum(relation(a.f,o))}</p><p>Du hast kein Durchmarschrecht. Dein Heer kann trotzdem einrücken: ${esc(FACTIONS[o].name)} nimmt das übel (Beziehung −4, jede Runde im Land −2), es gibt aber keinen Krieg. Ein Durchmarschrecht kannst du in der Diplomatie aushandeln.</p>${d.st==='ally'?'':'<p class="note">Willst du die Provinz erobern, wähle Angreifen. Das ist eine Kriegserklärung.</p>'}`,
       [{label:'Abbrechen'},{label:'Angreifen',fn:()=>{orderMove(a,dest);}},{label:'Durchziehen',cls:'primary',fn:()=>{UI._neuOk=true;try{marchTo(a,dest,pt);}finally{UI._neuOk=false;}}}]);return;}
   const foreign=!walkOk(a.f,dest);
+  if(feindland(a.f,dest)&&!UI._stadt&&pt&&Math.hypot(pt.x-CAP[dest].x,pt.z-CAP[dest].z)>.34){UI.preview=null;UI.previewPt=null;UNDO=null;UI.army=a.id;
+    if(L.t===0){if(einruecken(a,dest,pt)){AUDIO.sfx('march');toast(`${a.name} lagert in ${PROV_DEF[dest].name}`);}UI.sel=a.p;UI.mode='army';refresh();return;}
+    a.rein=1;a.goal=dest;a.goalPt={x:pt.x,z:pt.z};if(walkPath(a,R,dest))AUDIO.sfx('march');a.goal=dest;a.goalPt={x:pt.x,z:pt.z};a.rein=1;UI.sel=a.p;UI.mode='army';toast(`${a.name} marschiert nach ${PROV_DEF[dest].name}, Ankunft ${turnsTxt(L.t)}`);refresh();return;}
+  a.rein=0;
   let us=null;try{us=undoPrep(a,R,dest);}catch(e){us=null;}UNDO=null;
   BEST_T=performance.now();if(walkPath(a,R,dest))AUDIO.sfx('march');
   UI.preview=null;UI.previewPt=null;UI.sel=a.p;UI.army=a.id;
@@ -22332,9 +22396,11 @@ cmdBub.addEventListener('click',e=>{const b=e.target.closest('[data-bub]');if(!b
   if(b.dataset.bub==='x'){AUDIO.sfx('click');UI.preview=null;UI.previewPt=null;refresh();return;}
   if(b.dataset.bub==='go'&&!b.disabled)bubGo();});
 function bubGo(){const a=getArmy(UI.army),pi=UI.preview;if(!a||pi==null||UI.mode!=='move')return;
+  if(pi===a.p&&lagert(a)&&a.mp>0&&UI.previewPt&&Math.hypot(UI.previewPt.x-CAP[pi].x,UI.previewPt.z-CAP[pi].z)<=.34){UI.preview=null;UI.previewPt=null;orderMove(a,pi);return;}
   if(pi===a.p){UI.tapPt=UI.previewPt;try{onProvinceTap(pi);}finally{UI.tapPt=null;}return;}
   marchTo(a,pi,UI.previewPt);}
 function bubLabel(a,dest,endPt){
+  if(dest===a.p&&lagert(a)&&a.mp>0&&endPt&&Math.hypot(endPt.x-CAP[dest].x,endPt.z-CAP[dest].z)<=.34)return{cls:'atk',go:'⚔ Stadt angreifen',sub:FACTIONS[S.prov[dest].owner].name};
   if(dest===a.p){const c=endPt?localCost(a,endPt):1,ok=a.mp>=c;return{cls:ok?'':'atk',go:ok?`↔ Umstellen · ${c} Bewegung`:null,sub:ok?'':`Zu weit · ${c} nötig, ${a.mp} übrig`};}
   const R=reachMap(a),L=R.get(dest);if(!L)return null;
   const o=S.prov[dest].owner,foreign=!L.own,now=L.t===0;
@@ -22342,6 +22408,7 @@ function bubLabel(a,dest,endPt){
   if(foreign&&now){let sub='';
     if(o!=='frei'&&o!=='horde'&&!atWar(a.f,o))sub='Bedeutet Krieg mit '+FACTIONS[o].name;
     else try{const cx=startAttackCtx(a,dest),att=cx.res.att,def=cx.res.def,pct=Math.round(clamp(att/(att+def),0.03,0.97)*100),[ot]=oddsText(att/Math.max(1,def));sub=`Aussicht ${pct} % · ${ot}`;}catch(e){}
+    if(feindland(a.f,dest)){const imLand=endPt&&Math.hypot(endPt.x-CAP[dest].x,endPt.z-CAP[dest].z)>.34;return imLand?{cls:'later',go:'➜ Hier lagern',sub:`Feindesland · ${sub}`,atk:1}:{cls:'atk',go:'⚔ Stadt angreifen',sub,lag:1};}
     return{cls:'atk',go:'⚔ Angreifen',sub};}
   if(now)return{cls:'',go:'➜ Marschieren',sub:'Ankunft diese Runde'};
   return{cls:'later',go:'⚑ Marschziel setzen',sub:`Ankunft ${turnsTxt(L.t)}${foreign?' · danach Angriff':''}`};}
@@ -22440,7 +22507,9 @@ function setTheater(ti,center){if(THEATERS[ti].ep>ep()&&S)return;if(S&&S.conts&&
   if(center||thOfXZ(CAM.tx,CAM.tz)!==ti){let c=null;if(S){const own=provsOf(S.player).filter(i=>PCENTER[i].th===ti);if(own.length)c=CAP[capitalOf(S.player)!=null&&PCENTER[capitalOf(S.player)].th===ti?capitalOf(S.player):own[0]];}
     const T=THEATERS[ti];CAM.tx=c?c.x:T.X0+T.MW/2;CAM.tz=c?c.z+0.6:T.Z0+T.MH/2;CAM.d=Math.min(CAM.d,CAM.b.d1);camTween=null;}
   clampCam();updateTheaterUI();needRender=3;}
-function updateTheaterUI(){const el=$('#thSel');if(!el)return;const off=S&&S.conts?Object.keys(CONT_TH).filter(k=>S.conts[k]===false).map(k=>CONT_TH[k]):[];const av=THEATERS.map((T,i)=>i).filter(i=>THEATERS[i].ep<=ep()&&!off.includes(i));el.hidden=!S||av.length<2;
+// Ein ferner Kontinent erscheint erst, wenn man ihn kennt: eigenes Land, entdeckte Provinz oder ab dem Hochmittelalter (Fernhandel)
+function thBekannt(i){if(!S||THEATERS[i].ep>0||ep()>=2||CAM.th===i)return true;const me=S.player;return S.prov.some((P,k)=>PCENTER[k].th===i&&isAct(k)&&(P.owner===me||S.known&&S.known[k]));}
+function updateTheaterUI(){const el=$('#thSel');if(!el)return;const off=S&&S.conts?Object.keys(CONT_TH).filter(k=>S.conts[k]===false).map(k=>CONT_TH[k]):[];const av=THEATERS.map((T,i)=>i).filter(i=>THEATERS[i].ep<=ep()&&!off.includes(i)&&thBekannt(i));el.hidden=!S||av.length<2;
   el.innerHTML=av.map(i=>`<button data-th="${i}" class="${CAM.th===i?'on':''}">${THEATERS[i].name}</button>`).join('');}
 CAM.b=theaterBounds(0);
 const BCAM={tx:0,tz:10,d:50,pitch:0.86,b:{x0:-34,x1:34,z0:-28,z1:34,d0:10,d1:90}};
@@ -24623,7 +24692,7 @@ function orderMove(a,pi){
   const msN=siegeNeed(a.f,pi,a),sgN=S.sieges&&S.sieges[pi]&&S.sieges[pi].f===a.f?S.sieges[pi].t:0;
   showModal(`<h2>Angriff auf ${esc(PROV_DEF[pi].name)}</h2><p class="sub">${esc(a.name)} gegen ${esc(FACTIONS[P.owner].name)}</p>${msN&&sgN<msN?`<p class="agh">Ein Sieg vertreibt die Verteidiger. Die Stadt selbst fällt frühestens nach ${msN} ${msN===1?'Runde':'Runden'} Belagerung${sgN?`, ${sgN} ${sgN===1?'ist':'sind'} geschafft`:''}.</p>`:''}${heroWarn(a,pct)}${P.b.walls?`<p class="note" style="margin:0 0 6px">${siegeEqTxt(a.f,pi)}</p>`:''}
   ${angriffHtml(a,pi,cx,pct,oc,ot)}${wikSiegeNote(a,pi)}`,
-  [{label:'Nicht angreifen',fn:()=>{toast(`${a.name} hält Stellung an der Grenze`);refresh();}},...(canSiege(a,pi).ok?[{label:'Belagern',fn:()=>{startSiege(a,pi);AUDIO.sfx('horn');UI.mode='army';refresh();showSiegeStart(a,pi);}}]:[]),{label:(P.b.walls||0)>0&&P.gar>0&&stormOk(a.f,pi,a)?'Stadt stürmen':'Schlacht schlagen',cls:'primary',fn:()=>zurSchlacht({a,ti:pi,playerAttacker:true,done:afterAction})},{label:'Berechnen',fn:()=>{busy=true;tokAttack(a,pi,()=>{busy=false;const res=resolveAttack(a,pi);battleLog(res);UI.mode=res.captured?'prov':'idle';UI.sel=res.captured?pi:null;UI.army=null;refreshOwnership();refresh();showBattle(res);});}}]);
+  [{label:lagert(a,pi)?'Im Lager bleiben':feindland(a.f,pi)?'Nur einrücken':'Nicht angreifen',cancel:true,fn:()=>{if(!lagert(a,pi)&&einruecken(a,pi)){AUDIO.sfx('march');toast(`${a.name} lagert in ${PROV_DEF[pi].name}`);UI.army=a.id;UI.sel=pi;UI.mode='army';}else toast(`${a.name} hält Stellung`);refresh();}},...(canSiege(a,pi).ok?[{label:'Belagern',fn:()=>{startSiege(a,pi);AUDIO.sfx('horn');UI.mode='army';refresh();showSiegeStart(a,pi);}}]:[]),{label:(P.b.walls||0)>0&&P.gar>0&&stormOk(a.f,pi,a)?'Stadt stürmen':'Schlacht schlagen',cls:'primary',fn:()=>zurSchlacht({a,ti:pi,playerAttacker:true,done:afterAction})},{label:'Berechnen',fn:()=>{busy=true;tokAttack(a,pi,()=>{busy=false;const res=resolveAttack(a,pi);battleLog(res);UI.mode=res.captured?'prov':'idle';UI.sel=res.captured?pi:null;UI.army=null;refreshOwnership();refresh();showBattle(res);});}}]);
 }
 function showBattle(res,cb){
   const me=res.attF===S.player;const good=me===res.win;AUDIO.sfx(good?'win':'lose');
@@ -26876,9 +26945,9 @@ function todoItems(){if(!S||S.over)return[];const me=S.player,out=[];try{const x
   {const F=S.fac[me],own=ratProv(me),fr=own.filter(pi=>{const P=S.prov[pi];if(bBusy(pi)||P.build||(govOf(me,PROV_DEF[pi].reg)||{}).auto)return false;return slotsOf(pi)-slotsUsed(pi)>0||betrSlots(pi)-betrUsed(pi)>0;});
    if(typeof rolleSchritt==='function'&&ratGross()){const q=own.filter(pi=>!S.prov[pi].rb&&!S.prov[pi].build&&(landAn()||!(govOf(me,PROV_DEF[pi].reg)||{}).auto)),o=q.filter(pi=>!rolleVon(pi)),b=q.filter(pi=>rolleVon(pi)&&rolleSchritt(pi,rolleVon(pi)).ok);if(o.length)out.push({k:'slots',ico:'🏗',img:'bau',n:o.length,t:o.length===1?`${PROV_DEF[o[0]].city} braucht eine Aufgabe`:'Städte ohne Aufgabe',go:i=>selProv(o[i%o.length])});else if(b.length)out.push({k:'slots',ico:'🏗',img:'bau',n:b.length,t:b.length===1?`${PROV_DEF[b[0]].city} kann ausgebaut werden`:'Städte können wachsen',go:i=>selProv(b[i%b.length])});}
    else if(fr.length&&F.gold>=150*EPOCH_COST[ep()])out.push({k:'slots',ico:'🏗',img:'bau',n:fr.length,t:fr.length===1?'Freier Bauplatz':'Provinzen mit freiem Bauplatz',go:i=>selProv(fr[i%fr.length])});}
-  {const ch=ratProv(me).filter(pi=>!pKind(pi)&&lvlOf(pi)>=3&&!S.prov[pi].kchg&&(landAn()||!(govOf(me,PROV_DEF[pi].reg)||{}).auto));if(ch.length)out.push({k:'kind',ico:'🏰',n:ch.length,t:ch.length===1?'Burg oder Stadt wählen':'Siedlungen: Burg oder Stadt wählen',go:i=>selProv(ch[i%ch.length])});}
+  {const ch=landAn()?[]:ratProv(me).filter(pi=>!pKind(pi)&&lvlOf(pi)>=3&&!S.prov[pi].kchg&&(landAn()||!(govOf(me,PROV_DEF[pi].reg)||{}).auto));if(ch.length)out.push({k:'kind',ico:'🏰',n:ch.length,t:ch.length===1?'Burg oder Stadt wählen':'Siedlungen: Burg oder Stadt wählen',go:i=>selProv(ch[i%ch.length])});}
   if(!S.fac[me].res)out.push({k:'res',ico:'📖',img:'forschung',t:'Forschung wählen',go:()=>$('#resBtn').click()});
-  if(!S.mp&&typeof gehVorschlaege==='function'){if(!gehAktiv(me)&&S.turn>3&&S.turn-((F0=>F0.geh&&F0.geh.t||0)(S.fac[me]))>=4){const V=gehVorschlaege()[0];if(V&&S.fac[me].gold>=V.k*2)out.push({k:'ag',ico:'🕵',img:'agent',t:V.t,go:()=>openHof('ag')});}}
+  if(!S.mp&&typeof gehVorschlaege==='function'){if(!gehAktiv(me)&&S.turn>3&&S.turn-((F0=>F0.geh&&F0.geh.t||0)(S.fac[me]))>=4){const V=gehVorschlaege()[0];if(V&&S.fac[me].gold>=V.k*2)out.push({k:'ag',ico:'🕵',img:'agent',t:V.txt,go:()=>openHof('ag')});}}
   const ag=S.mp?agentsOf(me).filter(x=>!x.act&&(x.idleT==null||S.turn-x.idleT>=3)):[];if(ag.length)out.push({k:'ag',ico:'🕵',img:'agent',n:ag.length,t:ag.length===1?'Agent ohne Auftrag':'Agenten ohne Auftrag',go:()=>openHof('ag')});
   {const of=(S.contracts||[]).filter(c=>c.to===me&&c.st==='offer');if(of.length)out.push({k:'contract',ico:'📦',img:'export',n:of.length,t:of.length===1?'Lieferauftrag':'Lieferaufträge',go:()=>openEconomy('trade')});}
   try{if(polOn(me)){const P=polOf(me),bad=PKEYS.filter(p=>P[p]<=30);if(bad.length)out.push({k:'pol',ico:POL[bad[0]].ico,img:'hof',n:'',t:bad.map(p=>POL[p].n).join(' und ')+' unzufrieden',go:()=>openHof('pol')});}}catch(e){}
@@ -28262,7 +28331,7 @@ const RST=[null,[1,1,0],[2,2,1],[3,2,2]],RST_N=['','I','II','III'];
 const rolleName=(r,e)=>ROLLEN[r].n[clamp(e==null?ep():e,0,4)];
 // Geht dieses Gebäude hier grundsätzlich? (ohne Gold und Bauplatz, die Rolle regelt beides)
 function rolleGeht(f,pi,k,lvl){const P=S.prov[pi],B=BUILDINGS[k],h=P.b[k]||0;if(!B)return'gibt es nicht';if(B.ep!=null&&B.ep>ep())return`ab ${EPOCHS[B.ep].name}`;if(B.pk&&!addonOn(B.pk))return'Kapitel aus';
-  if(h===0){if(k==='strasse'&&roadKey(pi)==='karawanserei')return'Karawanserei';if(B.need&&!B.need(feat(pi)))return B.why||'hier nicht möglich';if(B.cul&&!B.cul.includes(facCul(f)))return'andere Kultur';if(B.rel&&!B.rel.includes(facRel(f)))return'anderer Glaube';if(B.need2&&B.kind==='b'&&!B.need2(pi))return'hier nicht möglich';if(BLVL[k]&&lvlOf(pi)<BLVL[k]-1)return`braucht ${LVLN[BLVL[k]-1]}`;}
+  if(h===0){if(k==='strasse'&&roadKey(pi)==='karawanserei')return'Karawanserei';if(B.need&&!B.need(feat(pi)))return B.why||'hier nicht möglich';if(B.cul&&!B.cul.includes(facCul(f)))return'andere Kultur';if(B.rel&&!B.rel.includes(facRel(f)))return'anderer Glaube';if(B.need2&&B.kind==='b'&&!B.need2(pi))return'hier nicht möglich';if(BLVL[k]&&lvlOf(pi)<BLVL[k]-1)return`erst als ${LVLN[BLVL[k]-1]}. ${PROV_DEF[pi].city} ist noch ein ${LVLN[lvlOf(pi)]} und wächst von selbst (${Math.round(P.gr||0)} von 100)`;}
   if(lvl>=3&&B.req3&&!hasTech(f,B.req3))return`braucht ${TECH_BY[B.req3].name}`;if(k==='library'&&lvl>=3&&P.pop<1.6)return'braucht 1,6 Bevölkerung';return'';}
 // Bündel einer Rolle: fest je Epoche; Handwerk wählt die drei Betriebe, die Reich und Boden am besten brauchen, und behält sie je Epoche
 const WERK_C=new Map();
@@ -28325,7 +28394,7 @@ function gehAuf(f){const F=S.fac[f],L=F.agents||[];if(!L.length)return;const g=g
   F.agents=fort?[fort]:[];}
 {const _ar=agentRound;agentRound=function(f){const r=_ar.apply(this,arguments);if(f===S.player&&!S.mp)try{gehAuf(f);}catch(e){console.warn('Geheimauftrag',e);}return r;};}
 // Vorschläge: was lohnt sich gerade? Jede Art höchstens einmal, die beste zuerst
-function gehVorschlaege(){const f=S.player,O=[],own=provsOf(f),nah=new Set();for(const pi of own)for(const n of ADJ[pi])if(isAct(n)&&S.prov[n].owner!==f)nah.add(n);const add=(act,pi,v,t)=>{if(!AG_ACTS[act].ok(f,pi))return;O.push(Object.assign({act,pi,v,t},gehPlan(act,pi)));};
+function gehVorschlaege(){const f=S.player,O=[],own=provsOf(f),nah=new Set();for(const pi of own)for(const n of ADJ[pi])if(isAct(n)&&S.prov[n].owner!==f)nah.add(n);const add=(act,pi,v,txt)=>{if(!AG_ACTS[act].ok(f,pi))return;O.push(Object.assign({act,pi,v,txt},gehPlan(act,pi)));};
   for(const pi of nah){const P=S.prov[pi],o=P.owner,d=PROV_DEF[pi],krieg=o!=='frei'&&atWar(f,o);add('beste',pi,14+d.tax*.6-P.gar*.5,`${d.name} könnte die Seite wechseln`);
     if(krieg){add('sabot',pi,10+P.gar*.5,`Die Garnison von ${d.city} schwächen`);add('unruhe',pi,9+Math.max(0,3-provOrder(pi))*2,`In ${d.name} gärt es`);}
     else if(o!=='frei'&&o!=='horde'){add('anspr',pi,7+d.tax*.35,`Ein Anspruch auf ${d.name}`);const c=capitalOf(o);if(c!=null){add('bez',c,6+Math.max(0,-relation(o,f))*.12,`${FACTIONS[o].name} milder stimmen`);add('netz',c,5+provsOf(o).length*.4,`Ein Ohr am Hof von ${FACTIONS[o].name}`);}}
@@ -28816,6 +28885,11 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 {const _n=newGame;newGame=function(){const r=_n.apply(this,arguments);try{if(truAn(S.player)){const c=capitalOf(S.player);if(c!=null){const P=S.prov[c],k=!noHorse(S.player,'cav')&&feat(c).pasture>=2?'stall':'schiess';P.b.barracks=Math.max(1,P.b.barracks||0);P.b[k]=Math.max(1,P.b[k]||0);}}}catch(e){console.warn('Truppengebäude',e);}return r;};}
 // Startwelten: Die Hauptstadt bringt von jeder Waffengattung etwas mit
 {const _p=prepWorld;prepWorld=function(e,f,txt){const r=_p.apply(this,arguments);try{if(r&&truAn(f)){const c=capitalOf(f);if(c!=null){const P=S.prov[c],L=[['barracks',2],['schiess',1]].concat(noHorse(f,'cav')?[]:[['stall',1]],ep()>=3&&!noHorse(f,'art')?[['werkst',1]]:[]);for(const[k,w]of L){P.b[k]=Math.max(P.b[k]||0,w);(P.bep=P.bep||{})[k]=ep();}}}}catch(er){console.warn('Truppengebäude',er);}return r;};}
+
+/* Lager im Feindesland (v289) */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-inlatk]');if(!b||b.disabled||busy)return;e.stopPropagation();const a=getArmy(+b.dataset.inlatk);if(a&&lagert(a))orderMove(a,a.p);},true);
+{const _c=concludeAttack;concludeAttack=function(ctx,win){const a=ctx.a,ti=ctx.ti,war=lagert(a,ti);const r=_c.apply(this,arguments);if(a.p!==a.inl||S.prov[a.p].owner===a.f)a.inl=null;else if(war&&!win&&a.units.length&&a.st!=='belagern'){siegeRetreat(a,ti);a.inl=null;}return r;};}
+{const _n=newRound;newRound=function(){const r=_n.apply(this,arguments);try{for(const a of S.armies){if(a.inl==null)continue;if(a.inl!==a.p||S.prov[a.p].owner===a.f){a.inl=null;continue;}if(a.st!=='belagern'&&isNeutralFor(a.f,a.p)){const nm=PROV_DEF[a.p].name;siegeRetreat(a,a.p);a.inl=null;addLog(`Mit dem Frieden verlässt ${a.name} das Lager in ${nm}.`,true,'info',a.f);}}}catch(e){console.warn('Lager',e);}return r;};}
 </script>
 
 </html>
