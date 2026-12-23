@@ -33,4 +33,4 @@ Außerhalb Europas später eigene Materialwelten auf demselben Gerüst.
 Rückmeldung Moritz 23.12.: Rot auf Dauer zu viel, Napoleon zu grau. Zweite Fassung: Antike heller Putz, Rot nur als Akzent; Napoleon handkolorierte Stiche auf warmem Bütten.
 Zweite Rückmeldung 23.12.: Materialnachahmung (Steinknöpfe, Rahmen, Relief) wirkt wie Anfang der 2000er, „drüber“; Napoleon farblich unrund.
 Dritte Fassung (gilt): **Epoche nur durch Zeichnung, Schrift, Wortwahl und Bannerform.** Glatte ruhige Flächen, keine Rahmen, keine Materialtexturen, keine Reliefs, keine Verzierung an Knöpfen. Eine Akzentfarbe (Reichsfarbe) für Auswahl und Haupthandlung. Karten stehen frei auf der Landkarte, Jahr und Rundenende sind ein Knopf. Werkzeuge: `fig2.py`, `mock2.py`.
-Status: Freigabe für den Umbau steht aus.
+Status: freigegeben 23.12. („richtige Richtung“), eingebaut in v277.

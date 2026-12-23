@@ -62,7 +62,11 @@ if missing:
 
 # ---------- Schriften (lokal, SIL OFL) ----------
 FONTS = [('Marcellus', 400, 'fontsource-marcellus-5.3.0/files/marcellus-latin-400-normal.woff2')] + \
-        [('Alegreya Sans', w, f'fontsource-alegreya-sans-5.3.0/files/alegreya-sans-latin-{w}-normal.woff2') for w in (400, 500, 700, 800)]
+        [('Alegreya Sans', w, f'fontsource-alegreya-sans-5.3.0/files/alegreya-sans-latin-{w}-normal.woff2') for w in (400, 500, 700, 800)] + \
+        [('Alegreya', w, f'fontsource-alegreya-5.3.1/files/alegreya-latin-{w}-normal.woff2') for w in (400, 500, 700)] + \
+        [('Cinzel', 600, 'fontsource-cinzel-5.3.1/files/cinzel-latin-600-normal.woff2'), ('Metamorphous', 400, 'fontsource-metamorphous-5.3.1/files/metamorphous-latin-400-normal.woff2'),
+         ('Almendra', 700, 'fontsource-almendra-5.3.1/files/almendra-latin-700-normal.woff2'), ('IM Fell DW Pica', 400, 'fontsource-im-fell-dw-pica-5.3.1/files/im-fell-dw-pica-latin-400-normal.woff2'),
+         ('Bodoni Moda', 500, 'fontsource-bodoni-moda-5.3.1/files/bodoni-moda-latin-500-normal.woff2')]
 font_css = []
 font_files = []
 have_fonts = all(os.path.exists(os.path.join(A.fonts, f)) for _, _, f in FONTS)
@@ -73,7 +77,7 @@ if have_fonts:
         shutil.copy2(os.path.join(A.fonts, f), os.path.join(A.out, 'fonts', bn))
         font_files.append('fonts/' + bn)
         font_css.append(f"@font-face{{font-family:'{fam}';font-style:normal;font-weight:{w};font-display:swap;src:url({bn}) format('woff2');}}")
-    for pkg in ('fontsource-marcellus-5.3.0', 'fontsource-alegreya-sans-5.3.0'):
+    for pkg in ('fontsource-marcellus-5.3.0', 'fontsource-alegreya-sans-5.3.0', 'fontsource-alegreya-5.3.1', 'fontsource-cinzel-5.3.1', 'fontsource-metamorphous-5.3.1', 'fontsource-almendra-5.3.1', 'fontsource-im-fell-dw-pica-5.3.1', 'fontsource-bodoni-moda-5.3.1'):
         shutil.copy2(os.path.join(A.fonts, pkg, 'LICENSE'), os.path.join(A.out, 'fonts', pkg.split('-', 1)[1].rsplit('-', 1)[0] + '-OFL.txt'))
 else:
     print('Hinweis: Schriften nicht gefunden, Systemschrift als Rückfall')
@@ -166,7 +170,7 @@ LIZ = f'''<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name=
 <h2>Bilder</h2><p>Bilder erzeugt mit FLUX.1 [schnell] (Black Forest Labs), Apache License 2.0. Freistellen mit rembg/IS-Net (MIT/Apache 2.0).</p>
 <h2>3D-Modelle</h2><p>3D-Modelle erzeugt mit TRELLIS (Microsoft), MIT License.</p>
 <h2>Software</h2><ul><li>three.js r128 – MIT License, Copyright 2010-2021 three.js authors.</li></ul>
-<h2>Schriften</h2><ul><li>Marcellus – SIL Open Font License 1.1 (<a href="fonts/marcellus-OFL.txt">Lizenz</a>)</li><li>Alegreya Sans – SIL Open Font License 1.1, Copyright 2013 The Alegreya Sans Project Authors (<a href="fonts/alegreya-sans-OFL.txt">Lizenz</a>)</li><li>Eingebunden über Fontsource.</li></ul>
+<h2>Schriften</h2><ul><li>Alegreya, Cinzel, Metamorphous, Almendra, IM Fell DW Pica, Bodoni Moda – SIL Open Font License 1.1 (Lizenztexte im Ordner fonts)</li><li>Marcellus – SIL Open Font License 1.1 (<a href="fonts/marcellus-OFL.txt">Lizenz</a>)</li><li>Alegreya Sans – SIL Open Font License 1.1, Copyright 2013 The Alegreya Sans Project Authors (<a href="fonts/alegreya-sans-OFL.txt">Lizenz</a>)</li><li>Eingebunden über Fontsource.</li></ul>
 <h2>Inhalte</h2><p>Texte, Spielregeln und historische Darstellungen: eigene Texte.</p>
 <p><small>Stand {OFF_VER}. Einschätzung ohne Rechtsberatung.</small></p>
 <p><a href="./">Zurück zum Spiel</a></p></main></body></html>

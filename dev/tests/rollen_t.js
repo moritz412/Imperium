@@ -5,8 +5,8 @@ const R=[];const ok=(n,c,i='')=>{R.push(!!c);console.log((c?'PASS ':'FAIL ')+n+(
  await p.addInitScript(()=>{try{localStorage.setItem('imperium.gfx',JSON.stringify({q:'leicht'}));}catch(e){}});await p.route(/fonts\.g/,r=>r.abort());await p.route(/\/imperium\.html$/,r=>r.fulfill({body:fs.readFileSync(F),contentType:'text/html; charset=utf-8'}));
  await p.goto(`http://localhost:${PORT}/imperium.html`,{timeout:300000});await p.waitForFunction(()=>document.getElementById('loading').hidden,null,{timeout:300000});
  await p.evaluate(()=>{window.showEvent=()=>{};window.picMsg=()=>{};newGame('rom');loadGame(S);closeModal();S.fac.rom.gold=99999;selProv(capitalOf('rom'));});await p.waitForTimeout(800);
- ok('Provinzfenster bietet Aufgabe an',await p.evaluate(()=>!!document.querySelector('#shBody .rolle.leer')));
- await p.evaluate(()=>document.querySelector('#shBody .rolle.leer').click());await p.waitForTimeout(300);
+ ok('Provinzfenster bietet Aufgabe an',await p.evaluate(()=>document.querySelectorAll('#shBody .ro3 [data-r3]').length===3));
+ await p.evaluate(()=>document.querySelector('#shBody .ro3 [data-ro="wahl"]').click());await p.waitForTimeout(300);
  ok('Auswahl zeigt mindestens fünf Rollen',await p.evaluate(()=>document.querySelectorAll('#dialog [data-rw]').length>=6));
  const w=await p.evaluate(()=>{const pi=capitalOf('rom'),g=S.fac.rom.gold;document.querySelector('#dialog [data-rw="handel"]').click();const P=S.prov[pi];return{rb:!!P.rb,ro:P.ro&&P.ro.r,gold:g-S.fac.rom.gold,t:P.rb&&P.rb.t,busy:bBusy(pi),einzeln:canBuild('rom',pi,'theater').why};});
  ok('Handelsplatz im Ausbau, Gold bezahlt, Einzelbau gesperrt',w.rb&&w.ro==='handel'&&w.gold>50&&w.busy&&/ausgebaut/.test(w.einzeln),w);

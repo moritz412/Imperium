@@ -1,6 +1,12 @@
 {
-"version": "v227-710b16ba5f",
+"version": "v228-c564fbfe57",
 "files": {
+"img/pk_fu.json": "df18dbbacb64d0fd",
+"img/pk_fb.json": "81a02eb87983b054",
+"img/pk_fk0.json": "58f8220602465617",
+"img/pk_fk1.json": "ea329ee61aef63e0",
+"img/pk_fk2.json": "ccc9b14e562714b6",
+"img/pk_fk3.json": "9983e55576fab968",
 "img/pk_rom.json": "ffb2d2cf05429732",
 "img/pk_lk.json": "1e42421565c2d897",
 "img/pk_lb.json": "3c38083e6e69af9f",
@@ -624,6 +630,6 @@
 "proto/ton/s_wurf_1.mp3": "de7bf5abdf6cea59",
 "proto/ton/s_wurf_2.mp3": "88f739c7bad00df0",
 "proto/ton/s_wurf_3.mp3": "b315c140796b30c1",
-"index.html": "75aa29697d720f19"
+"index.html": "e3c1f25c47841650"
 }
 }
