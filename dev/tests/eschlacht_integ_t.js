@@ -43,6 +43,7 @@ const MIME = { '.json': 'application/json', '.mp3': 'audio/mpeg', '.webp': 'imag
   ok('Aufbau: Heer und Ziel gefunden', !set.err, set.err || '');
   if (set.err) { await b.close(); process.exit(1); }
   ok('S.bdiff gesetzt (Standard Normal)', set.bdiff === 1, 'bdiff=' + set.bdiff);
+  await p.waitForTimeout(15000);   // Kartenfiguren laden nach
   const mem0 = await p.evaluate(() => ({ g: renderer.info.memory.geometries, t: renderer.info.memory.textures, enc: renderer.outputEncoding, tm: renderer.toneMapping, sh: renderer.shadowMap.enabled }));
   console.log('RENDERER vor Schlacht', JSON.stringify(mem0));
   const warte = (fn, arg, to = 240000) => p.waitForFunction(fn, arg, { timeout: to });
