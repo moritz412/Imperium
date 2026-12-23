@@ -129,7 +129,7 @@ const check = (n, c, info) => { (c ? ok : fail).push(n); console.log((c ? 'OK   
   await aufbau([[11, 0, 0, Math.PI]]); await p.evaluate(() => { SCHLACHT.start(); SCHLACHT.waehle(6); });
   await p.waitForTimeout(300);
   const ui2 = await p.evaluate(() => ({ b: document.querySelector('#bFaeh').innerText.replace(/\s+/g, ' '), op: getComputedStyle(document.querySelector('#bFaeh')).opacity }));
-  check('Knopf ausgegraut ohne Fähigkeit (Velites)', /keine/.test(ui2.b) && +ui2.op < 0.6, ui2.b + ' Deckkraft ' + ui2.op);
+  check('Kein Fähigkeits-Knopf ohne Fähigkeit (Velites)', /keine/.test(ui2.b) && await p.evaluate(() => document.querySelector('#bFaeh').hidden), ui2.b);
 
   // ---------- KI: Schildwall gegen anstürmende Reiter, nicht sonst ----------
   await aufbau([[7, 0, -90, 0], [11, 0, 0, Math.PI]], true);
