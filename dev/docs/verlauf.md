@@ -320,3 +320,8 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - Großer Spieltest von Moritz um 10:40 (`spieltest_2312.md`), abgearbeitet in drei Blöcken: v279 Bedienung, v280 Schlacht, v281 Karte.
 - Wichtigster Befund: `sterben_hinten` enthielt keinen Sturz, Treffer und Deckung waren kaum sichtbar. Neu über `pc/figur2/mehr.py`.
 - Balance nach v280: Karthago-Gefecht alt 2 zu 6, neu etwa gleich verteilt (kleine Stichproben), Hastati gegen Kelten unverändert zugunsten der Kelten. Kein Eingriff.
+
+## v282–v283 (23.12.)
+- v282: Hilfsheere kommen geschlossen aus ihrer Kartenrichtung, Sturmfahrt durchs Tor, Schildkröte.
+- v283: Verhandlungstisch. Moritz: „Man soll natürlich trotzdem ein Gefühl habe. Ob es in die richtige Richtung geht“ → Waage und Miene in groben Stufen, nahe der Grenze offen.
+- v283: Startwelten nach echten Grenzen statt aus KI-Partien. Prüfläufe je 40 Runden ohne Fehler. Kulturen berichtigt (Habsburg, Goten, Hunnen, Venedig u. a.).

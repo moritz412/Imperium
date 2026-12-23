@@ -1,5 +1,5 @@
 {
-"version": "v231-af000792ed",
+"version": "v232-b6dac592fc",
 "files": {
 "img/pk_fu.json": "df18dbbacb64d0fd",
 "img/pk_fb.json": "81a02eb87983b054",
@@ -139,11 +139,11 @@
 "saves/e3.json": "e262c40f9bccfd03",
 "saves/e4.json": "f587570088af3724",
 "saves/index.json": "a7e3f3683625d6c4",
-"saves/w1.json": "6bc494edd4970fcf",
-"saves/w2.json": "cc9a4f7432e6ac82",
-"saves/w3.json": "65c126415624172d",
-"saves/w4.json": "3758b561b467e641",
-"saves/worlds.json": "85498641f4e1db5c",
+"saves/w1.json": "af903a0cfa962c67",
+"saves/w2.json": "fe803869bc52aad0",
+"saves/w3.json": "ded44f542b465836",
+"saves/w4.json": "d16017266df9b83a",
+"saves/worlds.json": "3de1767d8e00fe9a",
 "snd/g_asia.json": "99be58715f9f2ab3",
 "snd/g_base.json": "7e56cd25bc1a869e",
 "snd/g_folk.json": "560cf27c252cf123",
@@ -707,6 +707,6 @@
 "proto/ton/s_wurf_1.mp3": "de7bf5abdf6cea59",
 "proto/ton/s_wurf_2.mp3": "88f739c7bad00df0",
 "proto/ton/s_wurf_3.mp3": "b315c140796b30c1",
-"index.html": "200d7f9b87d8a7c2"
+"index.html": "1dcf035c9e16e2d2"
 }
 }
