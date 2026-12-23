@@ -336,3 +336,4 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - v290 (23.12.): Neue Oberfläche Teil 1, Forschung und Reich. Tests: szene 7/7, smoke 4/4, land 11/11. Handy behält vorerst die alten Fenster. iPad nicht getestet.
 - v291 (23.12.): Neue Oberfläche Teil 2, Rahmen und Leiste mit Bronze-Symbolen (`pc/symbole/bronze.py`). Tests: leiste 10/10, szene 7/7, smoke 4/4. iPad nicht getestet.
 - v292 (23.12.): Neue Oberfläche Teil 3, Stadt betreten. Tests: szene 9/9, leiste 10/10. iPad nicht getestet.
+- v293 (23.12.): Neue Oberfläche Teil 4, Hof und Diplomatie. Test leiste 11. iPad nicht getestet.
