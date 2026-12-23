@@ -1,4 +1,4 @@
-# Konzept Bauen ohne Kleinkram (23.12.2026) – Vorschlag, wartet auf Moritz
+# Konzept Bauen ohne Kleinkram (23.12.2026) – Punkte 3 und 4 umgesetzt in v287, Punkte 1 und 2 von Moritz abgelehnt
 Moritz: Bauen und Vielfalt machen Spaß, aber im großen Reich kein Micromanagement (überall Straßen anlegen und ausbauen). Zugleich kein Gefühl von Kontrollverlust, keine Autoberater, keine Autoverwaltung wie in Rome 2.
 
 Messung (Startwelten, offene Handgriffe): Westrom 75 Provinzen: 225 Straßenstufen, 225 Rollenstufen. Byzanz 33: 98/98. Osmanen 40: 114/112. Russland 36: 92/97. Regionen: 6 bis 13.
