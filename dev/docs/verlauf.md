@@ -340,3 +340,4 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - v294 (23.12.): Neue Oberfläche Teil 5, Schatzkammer. iPad nicht getestet.
 - v295 (23.12.): Kartengrafik Stadt, Küste, Meer (Unteragent). iPad und Bildrate nicht getestet.
 - v296 (23.12.): Fenster, Menü, Hilfe im neuen Kleid; Kartenfiguren, Fahnen, Schatten (Unteragent). iPad und Bildrate nicht getestet.
+- v297 (23.12.): Städte mit gewachsenem Umriss auf ebenem Grund, Tore an den Landstraßen; Schlacht mit Eigenleben und tieferem Klang. iPad: v296 laut Moritz flüssig, v297 nicht getestet.
