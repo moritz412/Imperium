@@ -15062,6 +15062,7 @@ const RUL_TRAITS={
 // v300 (23.12.): Landboden als Luftbild (boden_luft.webp, Skript pc/boden), Häfen an der Uferlinie, Wurfspeere weiter und wirksamer, beschwerte Schilde.
 // v301 (23.12.): Vom Aufgebot zur Legion – im freien Spiel der Antike beginnen alle Völker mit Aufgebot, Landwehr und Spähern; Grundtruppen brauchen Truppengebäude II, Knopf „Ausbilden“ am Heer; KI stellt nach Exerzieren um.
 // v302 (23.12.): Karte lebt – Dörfer mit eigenen Modellen je Kultur (dorfModell), Baustellen mit schwenkendem Tretradkran (BAUKRAN) bei allen Reichen, Tageslauf des Lichts (TAG), Zimmerleute in der Nähe zu hören.
+// v303 (23.12.): Belagerung erreichbar – Hauptstädte und Großstädte, die auf der Karte Mauern zeigen, werden als Sturm mit Tor, Leitern und Breschen gespielt (hatMauer); vorher fehlte dort die Mauer im Spiel.
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
@@ -15573,6 +15574,8 @@ function captureBySiege(a,ti){faithReset();const P=S.prov[ti],prev=P.owner,s=S.s
   a.p=ti;a.st=null;a.sieg=null;a.mp=0;const G=S.fac[a.f];G.gains=(G.gains||[]).filter(t=>S.turn-t<12);G.gains.push(S.turn);genXP(a,70);genDeed(a,'c');try{conquestDecide(a,ti);}catch(e){console.warn('Eroberung',e);}
   addLog(`${PROV_DEF[ti].name} ergibt sich nach ${s?s.t:'einigen'} Runden Belagerung ${FACTIONS[a.f].name}.`,a.f===S.player||prev===S.player,a.f===S.player?'good':prev===S.player?'bad':'info');checkElimination();}
 // Mindestbelagerung: Dörfer und Marktflecken ohne Mauern lassen sich direkt stürmen, Städte und ummauerte Orte erst nach Belagerung
+// v303: Was auf der Karte ummauert ist, wird auch als Sturm auf Mauern gespielt (Hauptstädte, Großstädte); Werte der Kampagne bleiben unverändert
+function hatMauer(ti){try{return(S.prov[ti].b.walls||0)>0||lvlOf(ti)>=3||isCapP(ti)||!!(CITY[ti]&&CITY[ti].tier>=3);}catch(e){return false;}}
 function isCapP(ti){const o=S.prov[ti].owner;return o!=='frei'&&capitalOf(o)===ti;}
 // Belagerungsgerät wächst mit jeder Belagerungsrunde: Leitern, dann Rammbock, dann Belagerungsturm (nur vor Mauern II+, vor dem Schießpulver)
 function siegeEq(f,ti){const s=S.sieges&&S.sieges[ti],t=s&&s.f===f?s.t:0,w=S.prov[ti].b.walls||0,old=ep()<=2,st=techBonus(f,'storm')>0||hasTech(f,'siege');return{lad:t>=1||st,ram:old&&t>=2,tow:old&&w>=2&&t>=3};}
@@ -26618,7 +26621,7 @@ function hinterStellen(L){const m=L.filter(d=>d.s===0&&!d.verst),f=L.filter(d=>d
   nah.sort((a,b)=>(a.rolle==='spear')-(b.rolle==='spear'));const setz=(R,z,w)=>R.forEach((d,k)=>{const j=(k%2?1:-1)*Math.ceil(k/2);d.x=8+j*w;d.z=z;});setz(nah.slice(0,7),-50,24);setz(nah.slice(7),-64,24);setz(hint,-60,22);cav.forEach((d,k)=>{d.x=(k%2?-1:1)*(96+Math.floor(k/2)*22);d.z=-48;});
   const r={cav:0,sword:1,spear:2,missile:3,art:4},rg=d=>d.tag==='gen'?1.5:r[d.rolle]??2;f.sort((a,b)=>rg(a)-rg(b));const w=Math.min(15,170/Math.max(1,f.length));f.forEach((d,k)=>{d.x=16+k*w;d.z=0;d.f0=-Math.PI/2;});}
 function ladeBild(ti,HI){const e=ep(),m=eraOf(e);try{if(!CINE_EU.includes(facCul(S.player)))return'img/load_1.webp';}catch(x){}
-  if(!HI&&((S.prov[ti].b.walls||0)>0||lvlOf(ti)>=3)){const u=heroImg('siege',ti);if(u)return u;}
+  if(!HI&&hatMauer(ti)){const u=heroImg('siege',ti);if(u)return u;}
   return e===0?'img/start_1.webp':e===4?'img/start_5.webp':heroImg(e===1?'hist_katalaun':e===2?'ev_heerfolge':'siege',ti)||`img/ep_${e}.webp`;}
 function ladeSchirm(ti,HI,root){   // übernimmt den Titel der Kamerafahrt; bleibt stehen, bis das Schlachtfeld gezeichnet ist
   let el=document.getElementById('flug');if(!el){el=document.createElement('div');el.id='flug';el.innerHTML=`<div><small>${fmtYear(S.year)}</small><h2>${esc(PROV_DEF[ti].city||PROV_DEF[ti].name)}</h2><p>${HI?'Hinterhalt an der Straße':''}</p></div>`;document.body.appendChild(el);}
@@ -26677,15 +26680,15 @@ function eschStart(args){
     const cul0=(()=>{try{return facCul(P.owner)||'';}catch(e){return'';}})();
     gel={typ:ty,klima:kl,flora,saat:ti*131+(S.turn||0),kueste:!!(ft&&ft.coast)&&((ti*37+(S.turn||0)*13)%5<2),wald:wa,acker:ak,jahr:se,vorteil:playerAttacker?1:0,name:pd.city||pd.name,dorf:stil0&&stil0!=='indien'||/kelt|german|brit|nord|slaw|thrak|iber/.test(cul0)?'kelt':undefined};   // Landschaft III (22.12.): Verteidiger hält den Höhenzug
     if(HI){gel.hinterhalt=1;gel.kueste=false;gel.dorf=undefined;if(gel.klima==='wueste')gel.klima='steppe';}
-    if(!HI&&((P.b.walls||0)>0||lvlOf(ti)>=3))gel.mauer={stil:stil0==='nordam'?undefined:stil0,seite:playerAttacker?1:0,stufe:Math.max(1,P.b.walls||0),ep:ep(),art:stil0==='nordam'||ep()<=1&&!(P.b.walls>1)&&/kelt|german|nord|slaw|thrak|brit/.test(cul0)?'holz':OST_C.includes(cul0)?'orient':'stein',schaden:Math.max((()=>{const z=S.sieges&&S.sieges[ti];return z?Math.min(1,.12+(z.t||0)*.2):0;})(),Math.min(.6,dvSev(ti)*.6))};
-    if(gel.mauer&&(P.b.walls||0)>0&&P.gar>0&&stormOk(a.f,ti,a)){const e=siegeEq(a.f,ti);gel.mauer.sturm=true;gel.mauer.geraet={lad:e.lad,ram:e.ram||e.tow,tow:e.tow};}   // Belagerung und Verwüstung sieht man der Stadt an
+    if(!HI&&hatMauer(ti))gel.mauer={stil:stil0==='nordam'?undefined:stil0,seite:playerAttacker?1:0,stufe:Math.max(1,P.b.walls||0),ep:ep(),art:stil0==='nordam'||ep()<=1&&!(P.b.walls>1)&&/kelt|german|nord|slaw|thrak|brit/.test(cul0)?'holz':OST_C.includes(cul0)?'orient':'stein',schaden:Math.max((()=>{const z=S.sieges&&S.sieges[ti];return z?Math.min(1,.12+(z.t||0)*.2):0;})(),Math.min(.6,dvSev(ti)*.6))};
+    if(gel.mauer&&P.gar>0&&stormOk(a.f,ti,a)){const e=siegeEq(a.f,ti);gel.mauer.sturm=true;gel.mauer.geraet={lad:e.lad,ram:e.ram||e.tow,tow:e.tow};}   // Belagerung und Verwüstung sieht man der Stadt an
     gel.wetter=wetterVon(ti);   // dasselbe Wetter, das die Karte zeigt
     if(ty!=='mountain'&&!HI){   // Fluss wie in der alten Schlacht: Provinz am Fluss (RIVER_PTS nahe der Hauptstadt / Angriff über einen Fluss), sonst 10 % Zufall
       const cap=CAP[ti],nearR=(cap&&RIVER_PTS.some(q=>Math.hypot(q[0]-cap.x,q[1]-cap.z)<0.9))||!!(ctx&&ctx.res&&ctx.res.river);
       if(nearR||((ti*977+(S.turn||0)*31)>>>0)%100<10){const fr=k=>((Math.sin((ti*131+(S.turn||0))*12.9898+k*78.233)*43758.5453)%1+1)%1;gel.fluss={z:(fr(1)-.5)*12,fords:[-(40+fr(2)*70),40+fr(3)*70]};}
     }
   }catch(e){gel=undefined;}
-  const api=schlachtKern({root,renderer,canvas,extern:true,regie:GFX.film!==false&&!REDUCED,musik:eschMusik(),assets:'proto/',img:'img/',bdiff:bdiffNow(),limit:gel&&gel.mauer&&gel.mauer.sturm?780:600,punkt:(HI||(P.b.walls||0)>0||!P.owner)?undefined:{seite:playerAttacker?1:0},gelaende:gel,zeitSieg:playerAttacker?'niederlage':'sieg',
+  const api=schlachtKern({root,renderer,canvas,extern:true,regie:GFX.film!==false&&!REDUCED,musik:eschMusik(),assets:'proto/',img:'img/',bdiff:bdiffNow(),limit:gel&&gel.mauer&&gel.mauer.sturm?780:600,punkt:(HI||hatMauer(ti)||!P.owner)?undefined:{seite:playerAttacker?1:0},gelaende:gel,zeitSieg:playerAttacker?'niederlage':'sieg',
     farben:[c0!=null?c0:0xb02a22,c1!=null?c1:0x7a3fa0],fps:!!GFX.fps,ton:{ac:(()=>{try{return AUDIO.ac();}catch(e){return null;}})(),anfang:()=>{if(ESCH&&ESCH.B===B)AUDIO.hush(true);},an:!!(au.sfx||au.music),m:Math.round((au.mv==null?0.6:au.mv)*100),g:Math.round((au.sv==null?0.8:au.sv)*100)},
     onEnde:r=>setTimeout(()=>eschEnde(r),0)});
   ESCH.api=api;
