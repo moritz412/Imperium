@@ -328,3 +328,4 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - v284 (Mechanik Schritt 2): KI-Reiche schließen Frieden mit Bedingungen (`kiFrieden`), Vasallen bleiben und fallen von schwachen Herren ab (`kiAbfall`), Kriegserklärungen verärgern nur Nachbarn, Verbündete und Bedrängte, höchstens 2–4 Bündnisse je KI-Reich.
   Messung je 40 Runden (vorher → nachher, je ein Lauf): Beziehung im Schnitt 418: −15 → −3, 922: −32 → −7, 1510: −36 → −6, 1792: −54 → −4. Vasallen 2 → 7, 1 → 5, 5 → 15, 2 → 28. Lebende Reiche 44 → 52, 68 → 69, 55 → 62, 41 → 59.
   Offen: Gold sammelt sich 1792 weiter (Osmanen über 10.000), Spätspiel ruhig; beides gehört zu Schritt 5.
+- v285 (Mechanik Schritt 3a): Epochenregeln nur als Zusatz. Eroberungsfenster: Karten sind die Knöpfe, vierte Wahl „Zum Bundesgenossen machen“ in der Antike. Lehnsleute mit eigener Treue, Bild „Der Ruf zu den Waffen“.
