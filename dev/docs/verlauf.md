@@ -345,3 +345,4 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - v299 (23.12.): Arena, Heerlager, gemeinsamer Baugrund benachbarter Städte. iPad nicht getestet.
 - v300 (23.12.): Landboden als Luftbild, Häfen am Ufer, Wurfspeere stärker. iPad nicht getestet.
 - v301 (23.12.): Alle Völker der Antike beginnen mit Aufgebot, Ausbildung zur Grundtruppe mit Truppengebäude II. iPad nicht getestet.
+- v302 (23.12.): Dörfer, Baustellen mit Kran, Tageslauf des Lichts. iPad nicht getestet, keine Bildrate gemessen.
