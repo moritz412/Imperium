@@ -12,3 +12,6 @@ Ruhm ist die Währung für Bundesgenossen (`rmBund`: 6 + 4 je Bund, höchstens 3
 | III Sizilien (264) | Messana, drei Schiffe, Mylae, Westsizilien | Hieron als Verbündeter, Wrack, Enterbrücke (+35 % Flottenstärke) |
 
 Triumph: nach Sentinum, Beneventum und nach je drei Siegen (Abstand mindestens 8 Runden).
+
+## Fehlende Bilder (Z-Image-Turbo, 1248x832, Stil: „Historical oil painting, muted earthy colors, gritty realism“)
+Beneventum mit Elefanten ohne Türme · Theater von Tarent mit römischen Schiffen im Hafen · nächtliche Überfahrt nach Messana · Werft am Strand mit übenden Ruderern · Enterbrücke bei Mylae · Bau der Via Appia · Triumphzug mit vier Elefanten · Hieron mit dem jungen Archimedes. Paket `img/pk_rom.json`, Schlüssel `rm_*_x1`.
