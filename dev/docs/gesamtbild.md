@@ -30,4 +30,5 @@ Plätze und Bedienung bleiben in allen Epochen gleich, Material, Schrift, Bildte
 Antike: Wandputz, Marmor, Mäander, Fresko · Völkerwanderung: Holz, Eisen, Flechtband · Mittelalter: Pergament, Initialen, Wachssiegel, Buchmalerei · Frühe Neuzeit: Leder, Kartusche, Holzschnitt · Napoleon: Bütten, Kupferstich, Uniformtuch, Messing.
 Entwürfe: `bilder/entwurf_*.jpg`, Werkzeuge `dev/pc/oberflaeche/`. Vorhandene Bilder werden per Rechnung umgezeichnet, keine neuen Aufträge nötig.
 Außerhalb Europas später eigene Materialwelten auf demselben Gerüst.
-Status: Richtung wartet auf Moritz.
+Rückmeldung Moritz 23.12.: Rot auf Dauer zu viel, Napoleon zu grau. Zweite Fassung: Antike heller Putz, Rot nur als Akzent; Napoleon handkolorierte Stiche auf warmem Bütten.
+Status: Freigabe für den Umbau steht aus.

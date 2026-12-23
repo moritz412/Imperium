@@ -16,24 +16,24 @@ def ikon(e):  # sechs einfache Zeichnungen
     return P
 CSS={
 0:"""
-.top{background:linear-gradient(#0000,#0003),url(a/marmor.jpg);background-size:auto,1500px;color:#3a2a22;border-bottom:3px solid #6d1f17;box-shadow:inset 0 2px 0 #fff8,inset 0 -9px 0 -2px #cbbf a5,0 5px 14px #0009}
+.top{background:linear-gradient(#0000,#0003),url(a/marmor.jpg);background-size:auto,1500px;color:#3a2a22;border-bottom:3px solid #57452c;box-shadow:inset 0 2px 0 #fff8,inset 0 -9px 0 -2px #cbbf a5,0 5px 14px #0009}
 .top:after{content:'';position:absolute;left:0;right:0;bottom:-13px;height:9px;background:%MA_D% repeat-x #d9b46c;background-size:9px 9px;box-shadow:0 3px 6px #0008}
 .tuch{background:linear-gradient(90deg,#0004,#0000 15% 80%,#0004),url(a/putz_rot.jpg);color:#f2dfb4;clip-path:polygon(0 0,100% 0,100% 88%,83% 100%,67% 88%,50% 100%,33% 88%,17% 100%,0 88%)}
 .zahl{font-weight:600}
-.pan{background:url(a/putz_rot.jpg);color:#f3e5c6;box-shadow:0 0 0 2px #2a1512,0 0 0 7px #d3a95a,0 0 0 9px #2a1512,0 14px 34px #000a}
-.pan:before{content:'';position:absolute;inset:11px;border:1.500px solid #e8cf94;opacity:.75;pointer-events:none}
-.pan h1{color:#f8e9c4;letter-spacing:.06em}.kopfbild{box-shadow:0 0 0 2px #2a1512,0 0 0 4px #e0bd74}
-.rolle .b{background:url(a/putz_ocker.jpg);background-size:260px;box-shadow:0 0 0 2px #2a1512,0 0 0 3.500px #e8cf94}
-.rolle.an .b{box-shadow:0 0 0 2px #2a1512,0 0 0 5px #f5e2ae}
-.gut{color:#f0c96a}
-.kn{background:url(a/marmor.jpg);background-size:900px;color:#5c1a13;box-shadow:inset 0 2px 0 #fff9,inset 0 -3px 0 #a3957a,0 3px 0 #4c1410,0 5px 9px #0008;font-weight:700;letter-spacing:.03em}
+.pan{background:linear-gradient(#0000 calc(100% - 92px),#7b2a1f 0 calc(100% - 89px),#0000 0),linear-gradient(#0000 calc(100% - 89px),#2c2623e8 0),url(a/putz_creme.jpg);color:#33251c;box-shadow:0 0 0 2px #2b211a,0 0 0 6px #b08a4c,0 0 0 8px #2b211a,0 14px 34px #000a}
+.pan:before{content:'';position:absolute;inset:11px 11px 101px;border:1.500px solid #7b2a1f;opacity:.55;pointer-events:none}
+.pan h1{color:#6f2419;letter-spacing:.06em}.kopfbild{box-shadow:0 0 0 2px #2a1512,0 0 0 4px #c9a45c}
+.rolle .b{background:url(a/putz_ocker.jpg);background-size:260px;box-shadow:0 0 0 2px #2a1512,0 0 0 3.500px #b08a4c}
+.rolle.an .b{box-shadow:0 0 0 2px #2a1512,0 0 0 5px #7b2a1f}
+.gut{color:#573a0e}
+.kn{background:url(a/marmor.jpg);background-size:900px;margin-top:36px!important;color:#33251c;box-shadow:inset 0 2px 0 #fff9,inset 0 -3px 0 #a3957a,0 3px 0 #120d0b,0 5px 9px #0008;font-weight:700;letter-spacing:.03em}
 .trenn{height:9px;background:%MA_L% repeat-x center;background-size:9px 9px;opacity:.8}
-.heer{background:url(a/putz_schwarz.jpg);color:#efdcb4;box-shadow:0 0 0 2px #1a0f0c,0 0 0 6px #b9552f,0 0 0 8px #1a0f0c,0 10px 30px #000a}
-.karte{background:url(a/putz_ocker.jpg);background-size:330px;box-shadow:0 0 0 2px #1a0f0c}.karte .m{background:#7a261c;color:#f8e9c4}.karte .n{color:#3b1d12}
+.heer{background:url(a/putz_schwarz.jpg);color:#efdcb4;box-shadow:0 0 0 2px #1a0f0c,0 0 0 6px #b08a4c,0 0 0 8px #1a0f0c,0 10px 30px #000a}
+.karte{background:url(a/putz_ocker.jpg);background-size:330px;box-shadow:0 0 0 2px #1a0f0c}.karte .m{background:#2c2320;color:#f3dfb2}.karte .n{color:#3b1d12}
 .port{box-shadow:0 0 0 2px #1a0f0c,0 0 0 5px #d3a95a}
-.med{background:radial-gradient(circle at 35% 30%,#d98b56,#a94f2b 60%,#7d3319);color:#2b130b;box-shadow:inset 0 0 0 2px #2b130b,inset 0 0 0 4px #d98b56,inset 0 0 0 5px #2b130b,0 4px 9px #0009}
+.med{background:radial-gradient(circle at 35% 30%,#4a4038,#2c2521 60%,#191412);color:#e6b069;box-shadow:inset 0 0 0 2px #191412,inset 0 0 0 4px #b08a4c,inset 0 0 0 5px #191412,0 4px 9px #0009}
 .schild{background:url(a/marmor.jpg);background-size:700px;color:#46261c;box-shadow:0 2px 4px #0008}
-.runde{background:radial-gradient(circle,#0000 58%,#0002 59% 62%,#0000 63%),url(a/marmor.jpg);background-size:auto,600px;color:#6d1f17;box-shadow:0 0 0 3px #6d1f17,0 0 0 8px #d9ceb6,0 0 0 10px #6d1f17,0 8px 20px #000a}
+.runde{background:radial-gradient(circle,#0000 58%,#0002 59% 62%,#0000 63%),url(a/marmor.jpg);background-size:auto,600px;color:#33251c;box-shadow:0 0 0 3px #57452c,0 0 0 8px #d9ceb6,0 0 0 10px #57452c,0 8px 20px #000a}
 """,
 2:"""
 .top{background:linear-gradient(#0002,#0004),url(a/eiche.jpg);color:#f0dfb8;border-bottom:4px solid #2a1a0d;box-shadow:inset 0 2px 0 #fff2,0 5px 14px #0009}
@@ -59,21 +59,21 @@ CSS={
 .top{background:linear-gradient(#0001,#0004),url(a/mahagoni.jpg);color:#efe6d0;border-bottom:2px solid #c2a25c;box-shadow:inset 0 2px 0 #fff3,0 5px 14px #0009}
 .tuch{background:linear-gradient(90deg,#0004,#0000 15% 80%,#0004),linear-gradient(#24477f 0 50%,#ece5d3 50%);color:#fff;clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%)}.tuch small{color:#24324e!important}
 .pan{background:url(a/buetten.jpg);color:#22201f;box-shadow:0 0 0 1px #6a604c,0 14px 34px #000a}
-.pan:before{content:'';position:absolute;inset:9px;border:3px double #22201f;pointer-events:none}.pan:after{content:'';position:absolute;inset:16px;border:1px solid #22201f;pointer-events:none;opacity:.6}
-.pan h1{font-weight:500;letter-spacing:.01em}.kopfbild{filter:none;box-shadow:0 0 0 1px #22201f}
-.rolle .b{background:none;box-shadow:0 0 0 1px #22201f}.rolle.an .b{box-shadow:0 0 0 1px #22201f,0 0 0 4px #ece5d3,0 0 0 6px #22201f}
-.gut{color:#22201f;font-style:italic}
+.pan:before{content:'';position:absolute;inset:9px;border:3px double #8a6a2e;pointer-events:none}.pan:after{content:'';position:absolute;inset:16px;border:1px solid #22201f;pointer-events:none;opacity:.6}
+.pan h1{font-weight:500;letter-spacing:.01em;color:#24427a}.kopfbild{filter:none;box-shadow:0 0 0 1px #22201f}
+.rolle .b{background:none;box-shadow:0 0 0 1px #22201f}.rolle.an .b{box-shadow:0 0 0 1px #22201f,0 0 0 4px #ece0c2,0 0 0 6px #a5382b}
+.gut{color:#8a2d22}
 .kn{background:url(a/tuch_blau.jpg);color:#f3ead2;box-shadow:inset 0 0 0 3px #263a66,inset 0 0 0 4px #c2a25c,0 3px 8px #0006;font-weight:500}
-.trenn{height:9px;background:linear-gradient(#0000 2px,#22201f 2px 4px,#0000 4px 6px,#22201f 6px 7px,#0000 7px)}
+.trenn{height:9px;background:linear-gradient(90deg,#24427a 33.3%,#efe4c8 0 66.6%,#24427a 0);box-shadow:0 0 0 1px #8a6a2e;height:5px}
 .heer{background:url(a/tuch_blau.jpg);color:#f0e6cc;box-shadow:0 0 0 2px #c2a25c,0 0 0 5px #1d2a48,0 0 0 6px #c2a25c,0 10px 30px #000a}
-.karte{background:url(a/buetten.jpg);background-size:500px;box-shadow:0 2px 5px #0009}.karte .m{background:#22201f;color:#f0e6cc}.karte .n{color:#22201f}
+.karte{background:url(a/buetten.jpg);background-size:500px;box-shadow:0 2px 5px #0009}.karte .m{background:#8f3026;color:#f8ecd0}.karte .n{color:#22201f}
 .port{box-shadow:0 0 0 1px #22201f,0 0 0 4px #c2a25c;background:#e8e0cb}
 .med{background:radial-gradient(circle at 35% 28%,#f0d894,#c2a25c 45%,#8c6d31);color:#2b2113;box-shadow:inset 0 0 0 2px #8c6d31,inset 0 0 0 3px #f0d894,0 4px 9px #0009}
 .schild{background:url(a/buetten.jpg);color:#22201f;box-shadow:0 2px 4px #0008}
 .runde{background:radial-gradient(circle,#f4eedd 0 60%,#c2a25c 61% 64%,#f0d894 66%,#8c6d31);color:#22201f;box-shadow:0 0 0 1px #4a3a1a,0 8px 20px #000a}
 """}
 for e,d in S.items():
-    css=CSS[e].replace('#cbbf a5','#cbbfa5').replace('%MA_D%',maeander('#6d1f17')).replace('%MA_L%',maeander('#e8cf94'))
+    css=CSS[e].replace('#cbbf a5','#cbbfa5').replace('%MA_D%',maeander('#4a3622')).replace('%MA_L%',maeander('#7b2a1f'))
     ik=ikon(e);rail=''.join(f'<div class="rk"><div class="med"><span style="-webkit-mask:url(a/i_{b}.png) center/contain no-repeat"></span></div><div class="schild">{n}</div></div>' for n,b in [('Reich','reich'),('Verträge','export'),('Schatz','laden'),('Hof','hof'),('Wissen','forschung'),('Chronik','chronik'),('Menü','menu')])
     roll=''.join(f'<div class="rolle{" an" if i==0 else ""}"><div class="b"><img src="a/{b}.png"></div><b>{n}</b><i class="gut">{w}</i></div>' for i,(b,n,w) in enumerate(d['rollen']))
     kart=''.join(f'<div class="karte"><img src="a/{b}.png"><div class="n">{n}</div><div class="m">{m}</div></div>' for b,n,m in d['u'])
@@ -91,7 +91,7 @@ h1,h2,.kn,.reich,.jahr,.rundet{{font-family:{d['font']},serif}}
 .karte{{flex:1;position:relative;height:130px;overflow:hidden;text-align:center}}.karte img{{width:112%;margin:-2px -6% 0;height:92px;object-fit:contain;display:block}}.karte .n{{font-size:14px;font-weight:700;line-height:1;position:absolute;left:0;right:0;bottom:23px}}.karte .m{{position:absolute;left:0;right:0;bottom:0;height:19px;line-height:19px;font-size:14.500px;font-weight:700}}
 .rail{{position:absolute;right:20px;top:74px;z-index:2;display:flex;flex-direction:column;gap:7px}}.rk{{text-align:center;width:72px}}.med{{width:52px;height:52px;border-radius:50%;margin:0 auto -5px;display:grid;place-items:center}}.med span{{width:33px;height:33px;background:currentColor;display:block}}.schild{{position:relative;font-size:14px;font-weight:700;line-height:18px;padding:0 4px;display:inline-block}}
 .runde{{position:absolute;right:32px;bottom:26px;width:112px;height:112px;border-radius:50%;display:grid;place-items:center;text-align:center;z-index:2}}.rundet{{font-size:{'15px' if e==0 else '17px'};font-weight:700;line-height:1.1}}
-{css}</style><div class=top></div><div class=tuch><div class=reich>{d['reich']}</div><small>{d['titel']}</small></div><div class=gold style="color:{'#3a2a22' if e==0 else '#f0dfb8'}"><span class=mz></span>{d['gold']} <i>{d['plus']} je Runde</i></div><div class=jahr style="color:{'#5c1a13' if e==0 else '#f0dfb8'}">{d['jahr']}<i>{d['jt']}</i></div>
+{css}</style><div class=top></div><div class=tuch><div class=reich>{d['reich']}</div><small>{d['titel']}</small></div><div class=gold style="color:{'#3a2a22' if e==0 else '#f0dfb8'}"><span class=mz></span>{d['gold']} <i>{d['plus']} je Runde</i></div><div class=jahr style="color:{'#33251c' if e==0 else '#f0dfb8'}">{d['jahr']}<i>{d['jt']}</i></div>
 <div class=pan><div class=kopfbild style="background-image:url({'st%d.png'%e})"></div><h1>{d['stadt']}</h1><div class=land>{d['land']}</div><div class=satz>{d['satz']}</div><div class=trenn></div><div class=frage>{d['frage']}</div><div class=rollen>{roll}</div><div class=kn>{d['knopf']}</div></div>
 <div class=heer><div class=gen><div class=port><img src="a/{d['port']}.png"></div><b>{d['gen']}</b><br><i>{d['heer']}</i></div><div class=karten>{kart}</div></div><div class=rail>{rail}</div><div class=runde><div class=rundet>Runde<br>beenden</div></div>"""
     import re;html=re.sub(r'(\d\.\d)00(px|%)',r'\1\2',html)
