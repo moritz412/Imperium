@@ -20284,15 +20284,15 @@ const TF=STIMMUNG+`uniform sampler2D map,pid,pal,det,aux,bod;uniform vec2 wsz,ts
     float pxw=length(fwidth(W)),wf=1.0-smoothstep(0.012,0.05,pxw);
     // gerichtete Dünung in vier Größen: Sinuszüge quer zum Wind, durch Rauschen verzogen und in Gruppen an- und abschwellend
     vec2 wg=vec2(0.0);float kamm=0.0;
-    {float vz=(texture2D(det,W*0.052).r-0.6)*7.0+(g3-0.6)*4.0;
+    {float vz=(texture2D(det,W*0.052).r-0.6)*4.0+(g3-0.6)*2.5;
      vec2 d0=vec2(0.80,0.60),d1=vec2(0.93,0.36),d2=vec2(0.55,0.83),d3=vec2(0.99,0.11);
      float a0=smoothstep(0.42,0.75,g3),a1=smoothstep(0.42,0.75,texture2D(det,W*0.17+vec2(-time*0.002,time*0.001)).r),gr=smoothstep(0.45,0.72,texture2D(det,Wr*0.11).r);
-     float p0=dot(W,d0)*7.0-time*1.1+vz,p1=dot(W,d1)*13.0-time*1.5+vz*1.7+g2*9.0,p2=dot(W,d2)*24.0-time*2.1+vz*2.3+g1*31.0,p3=dot(W,d3)*47.0-time*2.9+vz*3.9+g2*40.0;
+     float p0=dot(W,d0)*7.0-time*1.1+vz,p1=dot(W,d1)*13.0-time*1.5+vz*1.7+g2*3.0,p2=dot(W,d2)*24.0-time*2.1+vz*2.3+g1*7.0,p3=dot(W,d3)*47.0-time*2.9+vz*3.9+g2*9.0;
      float f0=1.0-smoothstep(0.035,0.13,pxw),f1=1.0-smoothstep(0.025,0.09,pxw),f2=1.0-smoothstep(0.028,0.09,pxw),f3=1.0-smoothstep(0.014,0.045,pxw);
      wg=d0*cos(p0)*0.07*(0.35+a0)*f0+d1*cos(p1)*0.075*(0.3+a1)*f1+d2*cos(p2)*0.065*(0.3+gr)*f2+d3*cos(p3)*0.05*(0.4+a0)*f3;
      kamm=(sin(p0)*(0.35+a0)+sin(p1)*(0.3+a1))*0.4;}
     vec2 wu=vec2(dot(W,vec2(0.8,0.6)),dot(W,vec2(-0.6,0.8)));
-    vec2 rb1=texture2D(bod,wu*vec2(0.83,0.37)+vec2(-time*0.016,g1*0.6)).ba-0.5,rb2=texture2D(bod,Wr*0.37+vec2(-time*0.007,time*0.005)+g2*0.4).ba-0.5;
+    vec2 rb1=texture2D(bod,wu*vec2(0.83,0.37)+vec2(-time*0.016,g1*0.07)).ba-0.5,rb2=texture2D(bod,Wr*0.37+vec2(-time*0.007,time*0.005)+g2*0.05).ba-0.5;
     vec2 rg=(vec2(0.8,0.6)*rb1.x+vec2(-0.6,0.8)*rb1.y*0.45)*0.75+rb2*0.55;rg*=0.55*(1.0-0.7*smoothstep(0.008,0.03,pxw));
     vec3 wn=normalize(vec3(-wg.x-rg.x,1.0,-wg.y-rg.y));
     wc*=1.0+clamp(dot(vec2(wn.x,wn.z),vec2(-0.75,0.45))*1.25,-0.32,0.36)+kamm*0.07*(1.0-smoothstep(0.06,0.2,pxw));
