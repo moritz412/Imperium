@@ -251,6 +251,7 @@ Messlatte (Moritz, 13:13): **besser als Rome 2**, nicht nur so gut.
 **Neu 23.12. (Moritz):** `docs/konzept_momente.md`: begeisternde Augenblicke auf Karte und in der Schlacht; später Ego-Perspektive am Geschütz und als Bogenschütze.
 **VORRANG: `docs/spieltest_2312.md`** (17 Punkte aus Moritz' Spieltest).
 - **Moritz 23.12. 17:05: Gesamtkonzept vor weiterem Umbau.** Oberfläche nicht mehr stückweise ändern. Ist-Stand: `docs/ist_oberflaeche.md`, `ist_systeme.md`, `ist_kartengrafik.md`, `ist_schlacht.md`, Vorbilder `recherche_oberflaeche.md`; daraus `docs/strategie.md`.
+- **Roadmap:** `docs/strategie.md` (Entwurf, wartet auf Moritz).
 - **v299 (erledigt):** Baugrund benachbarter Städte angeglichen, Arena mit Rängen, Heerlager neu, Firstfarben berichtigt.
 - **v298 (erledigt):** Feuer und Rauch nach Plünderung, Belagerung, Verwüstung neu (`PLUME`), Kompass frei gestellt.
 - **v297 (erledigt):** Städte neu (`STADT_TOR`, `stadtRad`, `stadtLage`), Baugrund bis an die Küste eben; Schlacht: Eigenleben, Klang (Zweig arbeit-schlacht). **Beobachten:** Kelten gegen Rom etwas zugunsten der Kelten verschoben (18 → 12 Siege von 32), Gefechte teils länger. Moritz (23.12. 19:18): v296 läuft auf seinem Gerät deutlich flüssiger.
