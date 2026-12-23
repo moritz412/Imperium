@@ -22456,7 +22456,7 @@ ${SKIN}void main(){mat4 s=haut();vec3 p=(s*vec4(position,1.0)).xyz+normalize((s*
     const bild=(c,ph)=>c.loop?(ph*30)%c.len:Math.min(ph*30,c.len-1);
     A.aAnim.array.set([C.row,C.len,bild(C,f.cph),0],k*4);A.aAlt.array.set([B.row,B.len,bild(B,f.aph),0],k*4);A.aLoop.array.set([C.loop?1:0,B.loop?1:0,f.bl],k*3);A.aT1.array.set([t1[0],t1[1],t1[2],boden],k*4);A.aT2.array.set(t2,k*3);}
   function fuss(x,y,z,sx,sz,ry){if(nF>=fleck.instanceMatrix.count)return;M.compose(P.set(x,y+.0028,z),Q.setFromAxisAngle(Y,ry),Sc.set(sx,1,sz));fleck.setMatrixAt(nF++,M);}
-  function beginn(t){dt=lt?Math.min(.12,(t-lt)/1000):0;lt=t;nF=0;lv=CAM.d<2.1?0:1;aktiv=new Set();
+  function beginn(t){dt=lt?Math.min(.12,(t-lt)/1000):0;lt=t;nF=0;lv=CAM.d<1.5?0:1;aktiv=new Set();
     for(const k in PK)if(PK[k].lv)for(const L of PK[k].lv)L.n=0;
     camera.updateMatrixWorld();FM.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);FR.setFromProjectionMatrix(FM);
     if(S&&!CITYV&&!REDUCED&&GFX.q!=='leicht'&&CAM.d<FERN){const C=[];for(const o of TOK.values()){if(!o.kf||!o.g.visible||!o.mg||!o.a)continue;const p=o.g.position;SP.center.copy(p);SP.radius=5*SC*o.g.scale.x;if(!FR.intersectsSphere(SP))continue;C.push([(p.x-CAM.tx)**2+(p.z-CAM.tz)**2,o]);}
