@@ -20911,18 +20911,21 @@ const FAHNE=(()=>{const G=new THREE.Group();scene.add(G);const POOL={},CAP_=40,s
     if(hang){const q=part(PG.cyl,0,3.07,.02,.03,1.24,.03,h);q.m.multiply(new THREE.Matrix4().makeRotationZ(Math.PI/2));L.push(q);
       for(const s of[-1,1]){L.push(part(PG.sph,s*.64,3.07,.02,.055,.055,.055,go),part(PG.cyl,s*.62,2.82,.02,.012,.46,.012,'#a8823a'),part(PG.cone,s*.62,2.52,.02,.055,.18,.055,go));}}
     else L.push(part(PG.cyl,0,2.3,0,.05,.07,.05,go));return mergeParts(L);}
-  const SG={},SM=new THREE.MeshPhongMaterial({vertexColors:true,shininess:36,specular:0x5a4a20,emissive:0x0c0a06}),shS=SCHATTEN.inst(.3,0,'0.003');
+  const SG={},SM=new THREE.MeshPhongMaterial({vertexColors:true,shininess:36,specular:0x5a4a20,emissive:0x0c0a06}),shS=SCHATTEN.mat(.34,'uniform float uW;varying float vK;void main(){vK=1.0;gl_Position=projectionMatrix*viewMatrix*modelMatrix*instanceMatrix*vec4(position+vec3(normal.x,0.,normal.z)*uW,1.);}',{uW:{value:0}}),shP=SCHATTEN.mat(.3,shS.vertexShader,{uW:{value:.05}});
   // Schatten des Tuchs: feste Fläche in Tuchgröße (ohne Wellen)
-  const shT={};const tuchSch=hang=>{const g=new THREE.PlaneGeometry(hang?1.08:1.55,hang?1.32:1,1,1);g.translate(hang?0:.8,hang?2.39:2.8,.05);return g;};
+  const shT={};const tuchSch=hang=>{const g=new THREE.PlaneGeometry(hang?1.08:1.55,hang?1.32:1,1,1);g.rotateY(hang?1.05:.45);g.translate(hang?0:.8,hang?2.39:2.8,.05);return g;};
   function pool(f,hang){const k=f+'|'+hang;let p=POOL[k];const t=bild(f,hang);if(p)return p;
     const mk=(g,m)=>{const im=new THREE.InstancedMesh(g,m,CAP_);im.frustumCulled=false;im.count=0;G.add(im);return im;};
     SG[hang]=SG[hang]||schaftGeo(hang);shT[hang]=shT[hang]||tuchSch(hang);
-    const a=mk(SG[hang],SM),b=mk(tuchGeo(hang),tuchMat(t,hang)),sa=SCHATTEN.begleit(a,shS),sb=mk(shT[hang],shS);sb.instanceMatrix=b.instanceMatrix;sb.renderOrder=3;G.add(sa);
+    const a=mk(SG[hang],SM),b=mk(tuchGeo(hang),tuchMat(t,hang)),sa=mk(SG[hang],shP),sb=mk(shT[hang],shS);sa.renderOrder=sb.renderOrder=3;
     return POOL[k]={a,b,sa,sb,n:0};}
-  const M=new THREE.Matrix4(),Q=new THREE.Quaternion(),Y=new THREE.Vector3(0,1,0),P=new THREE.Vector3(),Sc=new THREE.Vector3();
+  const M=new THREE.Matrix4(),Q=new THREE.Quaternion(),Y=new THREE.Vector3(0,1,0),P=new THREE.Vector3(),Sc=new THREE.Vector3(),SM2=new THREE.Matrix4();
+  // Schattenmatrix: entlang der Sonne auf die Hangebene am Fuß der Stange gedrückt
+  function aufBoden(e){const d=.06,y0=Math.max(heightAt(e.x,e.z),0),sx=(Math.max(heightAt(e.x+d,e.z),0)-y0)/d,sz=(Math.max(heightAt(e.x,e.z+d),0)-y0)/d,Dx=SCHATTEN.uS.value.x,Dz=SCHATTEN.uS.value.y,nd=Math.max(.3,1-sx*Dx-sz*Dz),
+      k=(e.y-sx*e.x-sz*e.z)/nd;return SM2.set(1+Dx*sx/nd,-Dx/nd,Dx*sz/nd,Dx*k, sx/nd,1-1/nd,sz/nd,k+.006, Dz*sx/nd,-Dz/nd,1+Dz*sz/nd,Dz*k, 0,0,0,1).multiply(M);}
   function zeichnen(){for(const k in POOL)POOL[k].n=0;const hang=(S?ep():0)<3;
-    for(const L of[heer,stadt])for(const e of L){const p=pool(e.f,hang);if(p.n>=CAP_)continue;M.compose(P.set(e.x,e.y,e.z),Q.setFromAxisAngle(Y,e.ry),Sc.setScalar(e.q));p.a.setMatrixAt(p.n,M);p.b.setMatrixAt(p.n,M);p.n++;}
-    for(const k in POOL){const p=POOL[k],n=p.n;for(const m of[p.a,p.b,p.sa,p.sb]){m.count=n;m.visible=n>0;}if(n){p.a.instanceMatrix.needsUpdate=true;p.b.instanceMatrix.needsUpdate=true;}}}
+    for(const L of[heer,stadt])for(const e of L){const p=pool(e.f,hang);if(p.n>=CAP_)continue;M.compose(P.set(e.x,e.y,e.z),Q.setFromAxisAngle(Y,e.ry),Sc.setScalar(e.q));p.a.setMatrixAt(p.n,M);p.b.setMatrixAt(p.n,M);aufBoden(e);p.sa.setMatrixAt(p.n,SM2);p.sb.setMatrixAt(p.n,SM2);p.n++;}
+    for(const k in POOL){const p=POOL[k],n=p.n;for(const m of[p.a,p.b,p.sa,p.sb]){m.count=n;m.visible=n>0;}if(n)for(const m of[p.a,p.b,p.sa,p.sb])m.instanceMatrix.needsUpdate=true;}}
   return{G,heer,stadt,zeichnen};})();
 const DISCMAT={};for(const f in FACTIONS)DISCMAT[f]=new THREE.MeshBasicMaterial({color:FACTIONS[f].color,transparent:true,opacity:0.5,depthWrite:false});
 
@@ -21585,13 +21588,13 @@ let SAILS=null;const mkSails=()=>(()=>{const N=120;
 function rebuildKit(force){const e=ep(),K=KIT[e];if(!K)return;if(kitE!==e){if(kitE>=0)purgeEpochGeo(e);kitE=e;}const L=kitLevel();
   camera.updateMatrixWorld();KFM.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);KFR.setFromProjectionMatrix(KFM);
   const vis=CITY.filter(c=>{if(!(c.vis&&c.kit&&c.ke===e&&lodOk(c)))return false;const p=CAP[c.i];KSPH.center.set(p.x,c.g.position.y,p.z);KSPH.radius=CITY_R[c.tier||1]*1.9+0.15;return KFR.intersectsSphere(KSPH);}),sig=e+'|'+L+'|'+vis.map(c=>c.i+':'+c.ksig).join(',');if(!force&&sig===kitSig)return;kitSig=sig;
-  const cnt=new Map();FAHNE.stadt.length=0;for(const c of vis){const own=S?S.prov[c.i].owner:PROV_DEF[c.i].owner;for(const I of c.kit)if(I.lv<=L){if(I.k==='flag'){const g=K.flag;if(!g.boundingBox)g.computeBoundingBox();const m=I.m;FAHNE.stadt.push({f:own,x:m[12],y:m[13],z:m[14],ry:(CAM.yaw||0)-.12,q:Math.max(.028,g.boundingBox.max.y*(I.s||1)/3.9)});}else cnt.set(I.k,(cnt.get(I.k)||0)+1);}}
+  const cnt=new Map();FAHNE.stadt.length=0;for(const c of vis){const own=S?S.prov[c.i].owner:PROV_DEF[c.i].owner;for(const I of c.kit)if(I.lv<=L){if(I.k.startsWith('flag')){if(I.k!=='flag')continue;const g=K.flag;if(!g.boundingBox)g.computeBoundingBox();const m=I.m;FAHNE.stadt.push({f:own,x:m[12],y:m[13],z:m[14],ry:(CAM.yaw||0)-.12,q:Math.max(.028,g.boundingBox.max.y*(I.s||1)/3.9)});}else cnt.set(I.k,(cnt.get(I.k)||0)+1);}}
   for(const[k,p]of KPOOL){if(!cnt.has(k)||p.e!==e){p.im.count=0;p.im.visible=false;p.sh.count=0;p.sh.visible=false;}}
   for(const[k,n]of cnt){let p=KPOOL.get(k);if(!p||p.cap<n||p.e!==e){if(p){scene.remove(p.im,p.sh);p.im.dispose&&p.im.dispose();}
       const cap=Math.ceil(n*1.5)+4,im=new THREE.InstancedMesh(K[k],k.startsWith('flag')?KITMATFL:k.endsWith('_F')?KITMATF:KITMAT,cap);im.frustumCulled=false;im.setColorAt(0,new THREE.Color(1,1,1));scene.add(im);const sh=SCHATTEN.begleit(im,KITSH,3);scene.add(sh);p={im,sh,cap,e};KPOOL.set(k,p);}
     p.im.visible=true;p.n=0;}
   const FAR=L===0,FS=1.75,TM=new Float32Array(16);
-  for(const c of vis)for(const I of c.kit){if(I.lv>L||I.k==='flag')continue;const p=KPOOL.get(I.k);if(FAR&&I.k.startsWith('h_')){TM.set(I.m);for(const q of[0,1,2,4,5,6,8,9,10])TM[q]*=FS;p.im.instanceMatrix.array.set(TM,p.n*16);}else p.im.instanceMatrix.array.set(I.m,p.n*16);p.im.instanceColor.array.set(I.col,p.n*3);p.n++;}
+  for(const c of vis)for(const I of c.kit){if(I.lv>L||I.k.startsWith('flag'))continue;const p=KPOOL.get(I.k);if(FAR&&I.k.startsWith('h_')){TM.set(I.m);for(const q of[0,1,2,4,5,6,8,9,10])TM[q]*=FS;p.im.instanceMatrix.array.set(TM,p.n*16);}else p.im.instanceMatrix.array.set(I.m,p.n*16);p.im.instanceColor.array.set(I.col,p.n*3);p.n++;}
   for(const[k,p]of KPOOL)if(cnt.has(k)&&p.e===e){p.im.count=p.n;p.sh.count=p.n;p.sh.visible=true;p.im.instanceMatrix.needsUpdate=true;p.im.instanceColor.needsUpdate=true;}
   try{const WM=K.windmill;if(WM){if(!WM.boundingBox)WM.computeBoundingBox();const bb=WM.boundingBox,L2=[];for(const c of vis)for(const I of c.kit){if(I.k!=='windmill'||I.lv>L)continue;const s=I.s||1,hy=bb.max.y*0.8*s,fz=bb.max.z*s+0.004,cr=Math.cos(I.ry),sr=Math.sin(I.ry);L2.push([I.x+sr*fz,I.y+hy,I.z+cr*fz,I.ry]);}
     (SAILS||(SAILS=mkSails())).set(L2,Math.max(0.15,bb.max.y*0.62/0.07));}}catch(er){console.warn('Flügel',er);}
@@ -22490,7 +22493,7 @@ ${SKIN}void main(){mat4 s=haut();vec3 p=(s*vec4(position,1.0)).xyz+normalize((s*
       // Standarte: in der rechten Hand des Trägers, Schaft am Boden
       if(f.rolle==='std'){const ox=-.4*Math.cos(ry)+.1*Math.sin(ry),oz=.4*Math.sin(ry)+.1*Math.cos(ry);fahnen.push({f:o.kfF,x:wx+ox*fq,y:wy,z:wz+oz*fq,ry:(CAM.yaw||0)+.22,q:fq*.84});}}
     return true;}
-  function ende(){lebt=aktiv.size>0;for(const k in PK){const D=PK[k];if(!D.lv)continue;for(const L of D.lv){const n=L.n;for(const x of[L.im,L.sh[0],L.sh[1]]){x.count=n;x.visible=n>0;}
+  function ende(){lebt=aktiv.size>0;for(const k in PK){const D=PK[k];if(!D.lv)continue;for(const L of D.lv){const n=L.n;for(const x of[L.im,L.sh[0],L.sh[1]]){x.count=n;x.visible=n>0;}L.sh[1].visible=n>0&&CAM.d<3.5;
       if(n){L.im.instanceMatrix.needsUpdate=true;for(const a of['aAnim','aAlt','aLoop','aT1','aT2'])L.g.attributes[a].needsUpdate=true;}}}
     fleck.count=nF;fleck.visible=nF>0;fleck.instanceMatrix.needsUpdate=true;}
   return{beginn,zeichne,ende,lebt:()=>lebt,PK,G};})();
