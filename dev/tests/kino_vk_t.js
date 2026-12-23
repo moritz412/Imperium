@@ -56,7 +56,7 @@ const v2=await p.evaluate(()=>{const me=S.player,s=stState(me);s.i=3;stMsg(me,{k
 ok('Sequenz 2 nur einmal',v2.every(x=>!x),JSON.stringify(v2));
 
 // 3. Edington vor der Wahl in Wedmore
-await p.evaluate(()=>{const me=S.player,s=stState(me),C=stCh(me),pi=PI.briganten;S.prov[pi].owner=me;S.prov[pi].cul='britisch';S.prov[pi].ln=2;S.prov[pi].lnF=me;S.prov[pi].lnT=S.turn-8;s.i=5;s.g=stResolve(me,C.steps[5].g);/* W6: k3 läuft vor der Edington-Schlacht (wikK3), nicht mehr beim Schrittbeginn */const F=S.scen.flags;F.fyrd=1;const fy=S.armies.find(x=>x.f==='usa');fy.fyrd=1;S.prov[PI.dumnonier].owner=me;const pa=S.armies.find(x=>x.f===me);pa.p=PI.dumnonier;window.__d=0;const c=wikK3(fy,PI.dumnonier);window.__k3obj=!!c;playCine(c,()=>{window.__d=1;});});
+await p.evaluate(()=>{const me=S.player,s=stState(me),C=stCh(me),pi=PI.briganten;S.prov[pi][OWN()]=me;S.prov[pi].cul='britisch';S.prov[pi].ln=2;S.prov[pi].lnF=me;S.prov[pi].lnT=S.turn-8;s.i=5;s.g=stResolve(me,C.steps[5].g);/* W6: k3 läuft vor der Edington-Schlacht (wikK3), nicht mehr beim Schrittbeginn */const F=S.scen.flags;F.fyrd=1;const fy=S.armies.find(x=>x.f==='usa');fy.fyrd=1;S.prov[PI.dumnonier][OWN()]=me;const pa=S.armies.find(x=>x.f===me);pa.p=PI.dumnonier;window.__d=0;const c=wikK3(fy,PI.dumnonier);window.__k3obj=!!c;playCine(c,()=>{window.__d=1;});});
 const k3=await waitCine('Edington');
 const k3s=await p.evaluate(()=>({i:stState(S.player).i,flag:S.scen.flags.vk_k3,imgs:[...document.querySelectorAll('.cine .ci')].length,sieg:Object.values(VK_KINO.k3.ikeys).includes('vk_k3_sieg')}));
 ok('Sequenz 3 „Edington“ vor der Edington-Schlacht (W6, wikK3), ohne Siegbild',k3&&k3s.i===5&&k3s.flag===1&&!k3s.sieg,JSON.stringify(k3s));

@@ -16,8 +16,8 @@ const SETUP=`startScenario('wikinger');loadGame(S);try{closeModal();}catch(e){}w
   var me=S.player,F=S.fac[me];F.gold=5000;S.turn=S.scen.t0+40;
   var cap0=capitalOf(me),reg0=PROV_DEF[cap0].reg;lnRound();
   var old=[cap0,...provsOf(me).filter(q=>q!==cap0&&PROV_DEF[q].reg===reg0)];
-  var extra=S.prov.map((P,i)=>i).filter(i=>PROV_DEF[i].reg===reg0&&S.prov[i].owner!==me&&!old.includes(i)).slice(0,2);for(const q of extra){S.prov[q].owner=me;old.push(q);}
-  var pi=PI.briganten;S.prov[pi].owner=me;S.prov[pi].cul='britisch';S.prov[pi].ln=3;S.prov[pi].lnF=me;S.prov[pi].lnT=S.turn-30;
+  var extra=S.prov.map((P,i)=>i).filter(i=>PROV_DEF[i].reg===reg0&&S.prov[i].owner!==me&&!old.includes(i)).slice(0,2);for(const q of extra){S.prov[q][OWN()]=me;old.push(q);}
+  var pi=PI.briganten;S.prov[pi][OWN()]=me;S.prov[pi].cul='britisch';S.prov[pi].ln=3;S.prov[pi].lnF=me;S.prov[pi].lnT=S.turn-30;
   S.armies=S.armies.filter(a=>a.f!==me||a.boat);createArmy(me,old[0],['sword','spear','missile'],1);createArmy(me,pi,['sword','spear'],1);F.capP=pi;`;
 const EV=code=>p.evaluate("(()=>{"+SETUP+code+"})()");
 const fresh=()=>EV(`return{me,reg0,regN:PROV_DEF[pi].reg,old:old.length,cap:capitalOf(me)===pi,home0:F.home0,slot:pk2Slot(),rk:raidKind(me),regs:REG[reg0]&&REG[reg0].name};`);
@@ -29,7 +29,7 @@ const a=await p.evaluate(()=>{const me=S.player,F=S.fac[me],pi=PI.briganten,out=
   out.ok=ubCan(me);
   S.prov[pi].ln=2;out.ln2=ubCan(me).why;S.prov[pi].ln=3;
   F.capP=PI.viken;out.nocap=ubCan(me).why;out.nocap2=ubCan(me,pi).why;F.capP=pi;
-  const keep=S.prov.map(P=>P.owner);const oldPs=ubCan(me).ps.slice();for(const q of oldPs)S.prov[q].owner='frei';out.noold=ubCan(me).why;oldPs.forEach((q,i)=>S.prov[q].owner=keep[q]);
+  const keep=S.prov.map(P=>P.owner);const oldPs=ubCan(me).ps.slice();for(const q of oldPs)S.prov[q][OWN()]='frei';out.noold=ubCan(me).why;oldPs.forEach((q,i)=>S.prov[q][OWN()]=keep[q]);
   const h=F.home0;F.home0=PROV_DEF[pi].reg;out.same=ubCan(me).why;F.home0=h;
   out.usa=ubCan('usa').why;
   F.ubT=S.turn-10;out.gap=ubCan(me).why;F.ubT=null;
@@ -78,7 +78,7 @@ ok('aufgeben: Gefolge +2 Einheiten, Kernland neu',c3.du===2&&c3.kern===c3.newReg
 
 // 5. Taufe-Ordnung trifft danach die neue Region
 const t=await EV(`
-  const pn=PI.dobunner;S.prov[pn].owner=me;S.prov[pn].cul='britisch';
+  const pn=PI.dobunner;S.prov[pn][OWN()]=me;S.prov[pn].cul='britisch';
   const oldP=old.find(q=>q!==cap0)||old[0],part=q=>{const x=orderParts(q).find(y=>/Gefolgsleute|Jarlen/.test(y[0]));return x?x[1]:0;};
   lnBapt(me,'tauf');
   const pre={neu:part(pi),neu2:part(pn),alt:part(oldP),alt0:part(cap0),core:[lnCore(me,pi),lnCore(me,pn),lnCore(me,oldP)]};
@@ -96,7 +96,7 @@ ok('Spieler: Angebot kommt einmal in die Warteschlange (nicht doppelt)',q.n1===1
 const k=await p.evaluate(()=>{
   startScenario('wikinger');loadGame(S);try{closeModal();}catch(e){}window.picMsg=()=>{};
   const me=S.player,f=PLAYABLE.find(x=>x!==me&&x!=='horde'&&alive(x)&&raidKind(x)&&provsOf(x).length>=2);if(!f)return{skip:'kein KI-Raubvolk'};
-  const F=S.fac[f],ps=provsOf(f),home=ps[0];const nw=S.prov.findIndex((P,i)=>PROV_DEF[i].reg!==PROV_DEF[home].reg&&P.owner==='frei');if(nw<0)return{skip:'keine freie Provinz'};S.prov[nw].owner=f;F.capP=nw;S.prov[nw].ln=3;S.prov[nw].lnF=f;
+  const F=S.fac[f],ps=provsOf(f),home=ps[0];const nw=S.prov.findIndex((P,i)=>PROV_DEF[i].reg!==PROV_DEF[home].reg&&P.owner==='frei');if(nw<0)return{skip:'keine freie Provinz'};S.prov[nw][OWN()]=f;F.capP=nw;S.prov[nw].ln=3;S.prov[nw].lnF=f;
   F.home0=PROV_DEF[home].reg;F.kern=null;F.ubT=null;S.turn=S.scen.t0+50;
   const ub0=ubDo;let n=0;window.ubDo=function(){n++;return true;};
   const N=3000;for(let i=0;i<N;i++){lnRound();}
@@ -122,7 +122,7 @@ await EV(`UI.sel=pi;UI.army=null;UI.mode='prov';focusProv(pi,10);refresh();`);
 await p.waitForTimeout(1500);
 const btn=await p.evaluate(()=>{const b=document.querySelector('[data-act="uebopen"]');if(b)b.scrollIntoView({block:'center'});return b?{dis:b.disabled,t:b.textContent.trim()}:null;});
 ok('Provinzfenster der Heimat zeigt „Die Heimat verlegen“',btn&&!btn.dis&&/Die Heimat verlegen/.test(btn.t),JSON.stringify(btn));
-const nb=await p.evaluate(()=>{const P=S.prov[PI.dobunner];const me=S.player;const o=P.owner;P.owner=me;P.ln=3;P.lnF=me;UI.sel=PI.dobunner;refresh();const b=document.querySelector('[data-act="uebopen"]');const r=b?{dis:b.disabled,note:b.closest('.row').nextElementSibling.textContent}:null;P.owner=o;P.ln=0;return r;});
+const nb=await p.evaluate(()=>{const P=S.prov[PI.dobunner];const me=S.player;const o=P.owner;P[OWN()]=me;P.ln=3;P.lnF=me;UI.sel=PI.dobunner;refresh();const b=document.querySelector('[data-act="uebopen"]');const r=b?{dis:b.disabled,note:b.closest('.row').nextElementSibling.textContent}:null;P[OWN()]=o;P.ln=0;return r;});
 ok('Heimat-Provinz ohne Hof: Knopf gesperrt mit Grund',nb&&nb.dis&&/Hof muss hier stehen/.test(nb.note),JSON.stringify(nb));
 await EV(`UI.sel=pi;UI.army=null;UI.mode='prov';focusProv(pi,10);refresh();document.querySelector('[data-act="uebopen"]').click();`);
 await p.waitForTimeout(1800);
@@ -139,7 +139,7 @@ ok('Klick auf „behalten“ im Fenster: Kernland gesetzt, Fenster zu',cl.kern==
 const st=await p.evaluate(()=>{const st2=SCEN.wikinger.chapter.steps.find(x=>/Landnahme/.test(x.t));return!!st2&&/Die Heimat verlegen/.test(st2.txt);});
 ok('Wikinger: Landnahme-Schritt-Text erwähnt „Die Heimat verlegen“',st);
 // Hauptstadt-Hook merkt die erste Region
-const mh=await p.evaluate(()=>{startScenario('wikinger');loadGame(S);try{closeModal();}catch(e){}const me=S.player,F=S.fac[me],cap0=capitalOf(me),r0=PROV_DEF[cap0].reg;F.home0=undefined;delete F.home0;F.gold=9999;const pi=PI.briganten;S.prov[pi].owner=me;
+const mh=await p.evaluate(()=>{startScenario('wikinger');loadGame(S);try{closeModal();}catch(e){}const me=S.player,F=S.fac[me],cap0=capitalOf(me),r0=PROV_DEF[cap0].reg;F.home0=undefined;delete F.home0;F.gold=9999;const pi=PI.briganten;S.prov[pi][OWN()]=me;
   const _c=canMoveCap;canMoveCap=()=>({ok:true});const r=moveCap(me,pi);canMoveCap=_c;return{r,h:F.home0,r0};});
 ok('Hauptstadt verlegen merkt die Region der ersten Hauptstadt',mh.r&&mh.h===mh.r0,JSON.stringify(mh));
 ok('Keine Seiten-/Konsolenfehler',!errs.length,errs.slice(0,4).join(' | '));

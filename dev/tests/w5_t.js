@@ -67,7 +67,7 @@ const C=await p.evaluate(()=>{setup();const f=S.player,a=S.armies.find(x=>x.f===
  closeAll();UI.army=a.id;UI.mode='army';onProvinceTap(ti);o.txt=mTxt();o.raub=hasBtn(/Raubzug einschalten und angreifen/);o.stillBoat=a.boat===fl.id;
  o.click=clickBtn(/Raubzug einschalten und angreifen/);o.rz=!!a.rz;
  // danach läuft die Landung (Angriff aus dem Raubzug) – nie erobert
- o.afterModal=mTxt().slice(0,60);o.owner=S.prov[ti].owner;o.landed=a.boat==null;
+ o.afterModal=mTxt().slice(0,60);o[OWN()]=S.prov[ti].owner;o.landed=a.boat==null;
  closeAll();
  // Landung in einer freien Provinz (Irland) und vor Frankenland nicht gesperrt
  o.lockFr=wikRaidLock(a,PI.parisier,false,true);o.lockIr=wikRaidLock(a,PI.laigin,false,true);
@@ -142,7 +142,7 @@ ok('Wessex nie Marionette; vor Schritt 3 kein Angebot',G.wessex.q===0&&G.wessex.
 
 // ---- (h) Winterlager ----
 const H=await p.evaluate(()=>{setup();const f=S.player,a=S.armies.find(x=>x.f===f&&x.p===PI.viken),o={};S.fac[f].gold=1000;
- const T1=PI.cantium,T2=PI.trinovanten,T3=PI.dumnonier;for(const t of [T1,T2,T3]){S.prov[t].owner=f;}
+ const T1=PI.cantium,T2=PI.trinovanten,T3=PI.dumnonier;for(const t of [T1,T2,T3]){S.prov[t][OWN()]=f;}
  a.p=T1;a.rz=false;a.boat=null;
  o.cost=lagerCost();o.html0=lagerHtml(a);gotoStep(0);o.html0=lagerHtml(a);
  gotoStep(1);o.btn=stanceHtml(a,true);o.btnHas=/Winterlager aufschlagen · 66 Gold/.test(o.btn);o.garMax=garMax(T1);
@@ -165,8 +165,8 @@ const H=await p.evaluate(()=>{setup();const f=S.player,a=S.armies.find(x=>x.f===
  // Speicherfeld bleibt im Speicherstand
  o.saved=JSON.parse(JSON.stringify(S)).prov[T1].lager===P.lager;
  // Versorgung folgt unten; hier Verlust der Provinz
- S.prov[T1].owner='usa';o.lostOn=lagerOn(T1);o.lostField=S.prov[T1].lager===undefined;S.prov[T1].owner=f;o.backOn=lagerOn(T1);
- S.prov[T2].owner='usa';lagerRound();o.lostRound=S.prov[T2].lager===undefined&&lagerList().length===0;
+ S.prov[T1][OWN()]='usa';o.lostOn=lagerOn(T1);o.lostField=S.prov[T1].lager===undefined;S.prov[T1][OWN()]=f;o.backOn=lagerOn(T1);
+ S.prov[T2][OWN()]='usa';lagerRound();o.lostRound=S.prov[T2].lager===undefined&&lagerList().length===0;
  return o;});
 ok('Winterlager: Knopf erst ab Schritt 1, nennt „aufschlagen · 66 Gold“ (60 × Epochenfaktor)',H.cost===66&&H.html0===''&&H.btnHas,[H.cost,H.html0.slice(0,20)]);
 ok('Winterlager daheim in Skandinavien: Knopf grau mit Grund',/Daheim braucht ihr kein Lager/.test(H.home||'')&&H.homeHtml,H.home);
@@ -188,7 +188,7 @@ const I=await p.evaluate(()=>{setup();const f=S.player,a=S.armies.find(x=>x.f===
      pick=[x,L];break;}}}
  if(!pick){o.err='kein Paar';return o;}
  const [x,L]=pick;a.p=x;a.rz=false;a.st=null;a.boat=null;a.tr=false;const m0=a.units.map(u=>u.men);
- S.prov[L].owner=f;// Lagerprovinz in Reichweite 3
+ S.prov[L][OWN()]=f;// Lagerprovinz in Reichweite 3
  supplyRound();o.ohne=a.units.map(u=>u.men).reduce((s,v)=>s+v,0)<m0.reduce((s,v)=>s+v,0);
  a.units.forEach((u,i)=>u.men=m0[i]);a.unsup=null;S.prov[L].lager=S.turn;supplyRound();o.mit=a.units.map(u=>u.men).every((v,i)=>v===m0[i]);o.reach=lagerReach(a);
  delete S.prov[L].lager;a.unsup=null;

@@ -41,7 +41,7 @@ await p.waitForTimeout(600);const tx1=await p.evaluate(()=>CAM.tx);ok('Kamera ve
 // Städte reagieren auf Zustandsänderungen
 const ct=await p.evaluate(()=>{const pi=CITY.findIndex((c,i)=>c.tier===1&&isAct(i)&&isKnown(i)&&S.prov[i].owner!=='frei');const before=CITY[pi].tier;S.prov[pi].b.walls=1;refresh();const mid=CITY[pi].tier;S.prov[pi].b.walls=0;refresh();return{pi,before,mid,after:CITY[pi].tier};});
 ok('Stadtstufe folgt Mauern (1->3->1)',ct.before===1&&ct.mid===3&&ct.after===1,JSON.stringify(ct));
-const ow=await p.evaluate(()=>{const pi=CITY.findIndex((c,i)=>c.tier===1&&isAct(i)&&S.prov[i].owner==='frei');const f=S.player;const o=S.prov[pi].owner;S.prov[pi].owner=f;refreshOwnership();refresh();const m=CITY[pi].fac?CITY[pi].fac.material===FMAT[f]:null;S.prov[pi].owner=o;refreshOwnership();refresh();return{pi,m,back:CITY[pi].fac?CITY[pi].fac.material===(FMAT[o]||FMAT.frei):null};});
+const ow=await p.evaluate(()=>{const pi=CITY.findIndex((c,i)=>c.tier===1&&isAct(i)&&S.prov[i].owner==='frei');const f=S.player;const o=S.prov[pi].owner;S.prov[pi][OWN()]=f;refreshOwnership();refresh();const m=CITY[pi].fac?CITY[pi].fac.material===FMAT[f]:null;S.prov[pi][OWN()]=o;refreshOwnership();refresh();return{pi,m,back:CITY[pi].fac?CITY[pi].fac.material===(FMAT[o]||FMAT.frei):null};});
 ok('Stadt-Fraktionsfarbe nach Besitzwechsel',ow.m!==false&&ow.back!==false,JSON.stringify(ow));
 const caps=await p.evaluate(()=>{let bad=0,n=0;const cs=cityCaps();for(const c of cs){n++;if(CITY[c].tier!==4)bad++;}return{n,bad};});ok('Alle Reichshauptstädte Stufe 4',caps.bad===0,JSON.stringify(caps));
 // Städte schweben/versinken nicht: Stadtgruppe auf Geländehöhe

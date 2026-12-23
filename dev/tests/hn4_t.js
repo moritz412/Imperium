@@ -26,7 +26,7 @@ await p.evaluate(()=>{window.playCine=(o,d)=>{d&&d();};
  window.evIds=()=>popEv().map(x=>x.E.id);
  window.logs=(n0)=>S.log.slice(n0).map(e=>e.t);
  // Hannibal steht mit voller Stärke in Provinz id (Besitz: Karthago), Zug frei
- window.heroAt=(id,own)=>{const h=hero(),pi=PI[id];if(own)S.prov[pi].owner=S.player;h.p=pi;h.pos=null;h.goal=null;h.mp=85;h.st=null;h.hnPass=undefined;delete h.hnPass;for(const u of h.units)u.men=unitStat(S.player,u.r,u.v).men;return h;};
+ window.heroAt=(id,own)=>{const h=hero(),pi=PI[id];if(own)S.prov[pi][OWN()]=S.player;h.p=pi;h.pos=null;h.goal=null;h.mp=85;h.st=null;h.hnPass=undefined;delete h.hnPass;for(const u of h.units)u.men=unitStat(S.player,u.r,u.v).men;return h;};
  window.romAt=(id,units,gen)=>{const a=scenArmy('rom',PI[id],units,gen||null);a.mp=85;return a;};
  window.RU=n=>{const L=[];for(let i=0;i<n;i++)L.push(i%3===2?['spear','socii']:i%7===6?['cav']:['sword','manipel']);return L;};
  window.clearRom=()=>{for(const a of S.armies)if(a.f==='rom'&&!a.boat)a.units=[];removeEmpty();};
@@ -42,12 +42,12 @@ await p.evaluate(()=>{window.playCine=(o,d)=>{d&&d();};
   if(S.fac[f].gold>400)for(const n of ADJ[h.p]){try{if(canDefect(f,n)&&tryDefect(f,n)){did+='+defect';break;}}catch(e){}}
   return did;};
  window.bigClose=()=>{try{closeModal();}catch(e){}try{S.q=[];}catch(e){}};
- window.reachUp=(id)=>{for(const i of ['taurini','insubrien','cenomanen','aemilia'])if(PI[i]!=null)S.prov[PI[i]].owner=S.player;};
+ window.reachUp=(id)=>{for(const i of ['taurini','insubrien','cenomanen','aemilia'])if(PI[i]!=null)S.prov[PI[i]][OWN()]=S.player;};
 });
 
 
 await p.evaluate(()=>{
- window.prep=()=>{setup();const f=S.player,F=hnFl();S.prov[PI.tarraco].owner=f;F.hn_gunst=50;F.hn_gw=stW(f);F.hn_ga=F.abw||0;F.hn_gn=F.hn_nied||0;F.hn_pn=provsOf(f).length;F.hn_gLast=S.turn;F.hn_ratEnd=1;F.hn_pass=S.turn;F.hn_jagd=S.turn;F.hn_can='skip';F.hn_fabOff=1;clearRom();stState(f).q=[];};
+ window.prep=()=>{setup();const f=S.player,F=hnFl();S.prov[PI.tarraco][OWN()]=f;F.hn_gunst=50;F.hn_gw=stW(f);F.hn_ga=F.abw||0;F.hn_gn=F.hn_nied||0;F.hn_pn=provsOf(f).length;F.hn_gLast=S.turn;F.hn_ratEnd=1;F.hn_pass=S.turn;F.hn_jagd=S.turn;F.hn_can='skip';F.hn_fabOff=1;clearRom();stState(f).q=[];};
  window.spawnH=()=>{gotoStep(8);stHook(S.player,8);return{H:S.armies.find(x=>x.hasd&&x.f===S.player),N:S.armies.find(x=>x.hnNero)};};
  window.nr=n=>{for(let i=0;i<n;i++){S.turn++;hnRound();}};
  window.evAll=()=>popEv();
@@ -70,7 +70,7 @@ ok('Nero rührt sich nicht, solange Hasdrubal nicht in Italien ist',A.still);
 
 // ---- (b) Pass in Kurzform: 2 Tage, genau 2 Ereignisse, Heer steht still, Ankunft in der Poebene ----
 const B=await p.evaluate(()=>{const o={};prep();const f=S.player,F=hnFl();const r=spawnH();const H=r.H,N=r.N;evAll();heroAt('kampanien',true);
- S.prov[PI.salasser].owner=f;H.p=PI.salasser;H.pos=null;H.goal=null;const men0=hnMen(H);
+ S.prov[PI.salasser][OWN()]=f;H.p=PI.salasser;H.pos=null;H.goal=null;const men0=hnMen(H);
  nr(1);o.pass=!!(H.hnPass&&H.hnPass.hasd);o.dur=H.hnPass&&H.hnPass.dur;o.day0=H.hnPass&&H.hnPass.day;o.noNero=!F.hn_neroGo;
  let ev=evAll();o.e1=ev.map(x=>x.E.id);const berg=ev.find(x=>x.E.id==='hn_hasd_berg');o.bergOpts=berg.E.opts.map(x=>x.label);const m1=hnMen(H);berg.E.opts[0].fx();o.bergCut=Math.round((1-hnMen(H)/m1)*100);
  o.txtStill=hnPassTxt(H);o.html=hnPassHtml(H).length>0;
@@ -89,7 +89,7 @@ ok('Nero-Fenster: Eilmarsch 2 Provinzen je Runde, Ankunftsbericht, Kino-Stelle o
 
 // ---- (c) Nero-Drehbuch: Eilmarsch (höchstens 2 Provinzen je Runde), Angriff auf Hasdrubal ----
 const C=await p.evaluate(()=>{const o={};prep();const f=S.player,F=hnFl();const r=spawnH();const H=r.H,N=r.N;evAll();heroAt('kampanien',true);
- H.p=PI.taurini;H.pos=null;S.prov[PI.taurini].owner=f;const D=hnDist(H.p);o.d0=D[N.p];const tr=[D[N.p]];
+ H.p=PI.taurini;H.pos=null;S.prov[PI.taurini][OWN()]=f;const D=hnDist(H.p);o.d0=D[N.p];const tr=[D[N.p]];
  for(let i=0;i<8;i++){const ps=N.p;nr(1);tr.push(D[N.p]);if(!N.units.length||!H.units.length||F.hn_hasd!=='lauf')break;o.step=Math.max(o.step||0,D[ps]-D[N.p]);}
  o.tr=tr;o.go=F.hn_neroGo;o.lg=logs(0).filter(x=>/Nero/.test(x)).slice(0,6);o.state=F.hn_hasd;o.ev=evAll().map(x=>x.E.id);return o;});
 console.log(JSON.stringify(C).slice(0,500));
@@ -98,13 +98,13 @@ ok('Meldung „Nero marschiert“ als Ereignis in der Warteschlange',C.ev.includ
 
 // ---- (d) Vereinigung: beide Heere in einer Provinz → Ziel erfüllt, Gunst +10, Ereignis ----
 const Dd=await p.evaluate(()=>{const o={};prep();const f=S.player,F=hnFl();const r=spawnH();const H=r.H,N=r.N;evAll();
- H.p=PI.taurini;S.prov[PI.taurini].owner=f;H.pos=null;heroAt('taurini',true);const g0=F.hn_gunst;F.hn_neroGo=S.turn;nr(1);
+ H.p=PI.taurini;S.prov[PI.taurini][OWN()]=f;H.pos=null;heroAt('taurini',true);const g0=F.hn_gunst;F.hn_neroGo=S.turn;nr(1);
  o.state=F.hn_hasd;o.how=F.hn_hasdHow;o.gunst=F.hn_gunst-g0;o.nero0=!N.hnNero;o.prog=SC_COND.hasdrubal(f,{});o.ev=evAll().map(x=>x.E.id);return o;});
 ok('Vereinigung in einer Provinz: hn_hasd=won (vereint), Gunst +10, Nero-Skript endet, Ziel [2,2], Ereignis „Brüder vereint“',Dd.state==='won'&&Dd.how==='vereint'&&Dd.gunst===10&&Dd.nero0&&Dd.prog[0]===2&&Dd.ev.includes('hn_hasd_vereint'),Dd);
 
 // ---- (e) Neros Heer geschlagen (Hannibal greift Nero an) → Ziel erfüllt, Gunst +5 ----
 const E=await p.evaluate(()=>{const o={};prep();const f=S.player,F=hnFl();const r=spawnH();const H=r.H,N=r.N;evAll();
- H.p=PI.taurini;S.prov[PI.taurini].owner=f;H.pos=null;F.hn_neroGo=S.turn;
+ H.p=PI.taurini;S.prov[PI.taurini][OWN()]=f;H.pos=null;F.hn_neroGo=S.turn;
  const h=heroAt('kampanien',true);const tgt=N.p===PI.kampanien?[...ADJ[N.p]].find(n=>isAct(n)&&!isSeaLink(N.p,n)):PI.kampanien;
  // Nero in eine römische Nachbarprovinz von Hannibal, Hannibal riesig, Nero klein
  N.p=[...ADJ[h.p]].find(n=>S.prov[n].owner==='rom'&&isAct(n)&&!isSeaLink(h.p,n));N.units=N.units.slice(0,1);for(let i=0;i<8;i++)h.units.push(newUnit(f,'sword','scutar'));for(const u of h.units)u.men=unitStat(f,u.r,u.v).men;
@@ -141,9 +141,9 @@ ok('Seeweg nach Italien: in Akt III gesperrt, in Akt IV (Schritt 9/10) aufgehobe
 ok('Hook 9: „Scipio der Jüngere“ landet in Byzacena, Wahlfenster mit zwei Wegen und Wirkung/Kosten',G.scName==='Scipio der Jüngere'&&G.scProv==='byzacena'&&G.ids.includes('hn_wahl')&&G.opts.join()==='Rom angreifen,Heimkehren'&&/Gunst −10/.test(G.d0)&&/Gunst \+15/.test(G.d1)&&/40 %/.test(G.d1)&&/Italien geht verloren/.test(G.d1),[G.opts]);
 ok('Wahl „Rom angreifen“: Latium Mauern ≥ 4, Garnison ≥ 46, Bürgerheer, Gunst −10, Heimkehr (Landung in Africa) gesperrt, zweite Wahl unmöglich',G.rom.walls>=4&&G.rom.gar>=46&&G.rom.bue===1&&G.rom.wahl==='rom'&&G.rom.gunst===-10&&/Heimkehr ist abgeschnitten/.test(G.rom.lock||'')&&G.again===null,G.rom);
 
-const H2=await p.evaluate(()=>{const o={};prep();const f=S.player,F=hnFl();const h=heroAt('kampanien',true);S.prov[PI.apulien].owner=f;S.prov[PI.lukanien].owner=f;const nIt0=provsOf(f).filter(i=>HN_ITALY.has(hnReg(i))).length;
+const H2=await p.evaluate(()=>{const o={};prep();const f=S.player,F=hnFl();const h=heroAt('kampanien',true);S.prov[PI.apulien][OWN()]=f;S.prov[PI.lukanien][OWN()]=f;const nIt0=provsOf(f).filter(i=>HN_ITALY.has(hnReg(i))).length;
  const hs=spawnH();evAll();gotoStep(9);stHook(f,9);const w=evAll().find(x=>x.E.id==='hn_wahl');const g0=F.hn_gunst;const m=w.E.opts[1].fx();
- o.msg=m;o.wahl=F.hn_wahl;o.gunst=F.hn_gunst-g0;o.heim=!!h.hnPass&&!!h.hnPass.heim;o.arr=h.hnPass&&h.hnPass.arr-S.turn;o.nIt0=nIt0;o.nIt=provsOf(f).filter(i=>HN_ITALY.has(hnReg(i))).length;o.owner=S.prov[PI.apulien].owner;
+ o.msg=m;o.wahl=F.hn_wahl;o.gunst=F.hn_gunst-g0;o.heim=!!h.hnPass&&!!h.hnPass.heim;o.arr=h.hnPass&&h.hnPass.arr-S.turn;o.nIt0=nIt0;o.nIt=provsOf(f).filter(i=>HN_ITALY.has(hnReg(i))).length;o[OWN()]=S.prov[PI.apulien].owner;
  o.txt=hnPassTxt(h);o.html=hnPassHtml(h);
  nr(1);o.after1=!!h.hnPass;o.at1=PROV_DEF[h.p].id;nr(1);o.after2=!h.hnPass;o.at2=PROV_DEF[h.p].id;o.ev=evAll().map(x=>x.E.id);
  o.noLockHome=hnSeaLock({f:S.player,name:'x'},PI.karthago);return o;});
@@ -169,7 +169,7 @@ const Z=await p.evaluate(()=>{const o={};prep();const f=S.player,F=hnFl();const 
  // ohne Elefanten: Plan nicht angeboten
  const h2=h.units.filter(u=>!hnIsEle(u));const save=h.units;h.units=h2;h.plan='frontal';o.planOhne=/Elefanten zurückhalten/.test(planHtml(h));h.units=save;h.plan='frontal';
  // Scipio greift Karthago an (Hannibal verteidigt)
- S.prov[PI.karthago].owner=f;h.p=PI.karthago;sc.p=PI.byzacena;o.sideAtt=hnZamaSide(sc,PI.karthago);
+ S.prov[PI.karthago][OWN()]=f;h.p=PI.karthago;sc.p=PI.byzacena;o.sideAtt=hnZamaSide(sc,PI.karthago);
  // andere Schlacht (nicht Scipio): keine Zama-Regel
  o.sideNone=hnZamaSide(h,PI.kampanien);
  return o;});
@@ -207,7 +207,7 @@ ok('Im berechneten Kampf: mit pan=1 Ausbruch gemeldet, mit Plan „Elefanten zur
 
 // ---- (k) Ende A durch Roms Fall; Ende B durch Abberufung, Zeit, Heldentod ----
 const En=await p.evaluate(()=>{const o={};
- {prep();const f=S.player,F=hnFl();heroAt('kampanien',true);spawnH();evAll();gotoStep(9);S.prov[PI.latium].owner=f;stHook(f,9);o.noWahl=!evAll().some(x=>x.E.id==='hn_wahl');o.prog=SC_COND.zama(f,{});scenWin();o.a=hnEndInfo(true);o.aE=S.scen.hnEnd;}
+ {prep();const f=S.player,F=hnFl();heroAt('kampanien',true);spawnH();evAll();gotoStep(9);S.prov[PI.latium][OWN()]=f;stHook(f,9);o.noWahl=!evAll().some(x=>x.E.id==='hn_wahl');o.prog=SC_COND.zama(f,{});scenWin();o.a=hnEndInfo(true);o.aE=S.scen.hnEnd;}
  {prep();const f=S.player,F=hnFl();heroAt('kampanien',true);gotoStep(7);F.hn_ratEnd=0;F.hn_gunst=10;F.hn_gw=stW(f);F.hn_ga=F.abw||0;F.hn_gn=F.hn_nied||0;F.hn_pn=provsOf(f).length;F.hn_gLast=S.turn;F.hn_low=0;
   nr(1);o.low1=F.hn_low;o.ovr1=!!S.scen.over;nr(1);o.rat={over:!!S.scen.over,res:S.scen.res,e:S.scen.hnEnd,why:S.scen.why};o.ratI=hnEndInfo(false);const se=scenEvents().map(x=>x.E).find(x=>x.id==='scen_end');o.ratT=se&&se.text();o.ratTi=se&&se.title();}
  {prep();const f=S.player;heroAt('kampanien',true);gotoStep(8);const D=SCEN.hannibal;S.turn=S.scen.t0+D.turns+3;scenRound();o.zeit={res:S.scen.res,e:S.scen.hnEnd,why:S.scen.why};o.zeitI=hnEndInfo(false);}

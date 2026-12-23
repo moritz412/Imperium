@@ -12,7 +12,7 @@ async function page(file,vp){const ctx=await b.newContext({viewport:vp||{width:1
   await p.waitForFunction(()=>!document.querySelector('#loading[data-gate]'),null,{timeout:120000}).catch(()=>{});return{p,errs,ctx};}
 const SETUP=()=>{newGame('rom');loadGame(S);closeModal();const me=S.player;S.turn=40;S.fac[me].gold=5000;S.diff=1;
   const caps=new Set(PLAYABLE.filter(f=>f!==me&&alive(f)).map(f=>capitalOf(f)));const seen=new Set(provsOf(me));let q=[...seen];
-  while(q.length&&provsOf(me).length<50){const nq=[];for(const pi of q)for(const n of ADJ[pi]){if(seen.has(n)||!isAct(n)||isSeaLink(pi,n))continue;seen.add(n);if(caps.has(n))continue;S.prov[n].owner=me;S.prov[n].unrest=0;nq.push(n);if(provsOf(me).length>=50)break;}q=nq;}
+  while(q.length&&provsOf(me).length<50){const nq=[];for(const pi of q)for(const n of ADJ[pi]){if(seen.has(n)||!isAct(n)||isSeaLink(pi,n))continue;seen.add(n);if(caps.has(n))continue;S.prov[n][OWN()]=me;S.prov[n].unrest=0;nq.push(n);if(provsOf(me).length>=50)break;}q=nq;}
   try{checkElimination();}catch(e){}refreshOwnership();refresh();S.pk1L=null;return provsOf(me).length;};
 let OLDSAVE=null;
 if(OLD){const {p,ctx}=await page(OLD);OLDSAVE=await p.evaluate(SETUP=>{eval('('+SETUP+')')();try{endTurn();}catch(e){}return new Promise(z=>setTimeout(()=>{closeModal();z(JSON.stringify(S));},4000));},SETUP.toString());
@@ -77,7 +77,7 @@ const a14=await p.evaluate(()=>{const me=S.player;const f=PLAYABLE.filter(x=>x!=
   // KI-Reich künstlich vergrößern mit fremdem Volk
   const fc=facCul(f),free=i=>isAct(i)&&S.prov[i].owner!==me&&S.prov[i].owner!==f&&!isCapProv(i)&&!(S.prov[i].owner!=='frei'&&alive(S.prov[i].owner)&&capitalOf(S.prov[i].owner)===i);
   const cc={};for(let i=0;i<S.prov.length;i++)if(free(i)&&S.prov[i].cul!==fc)cc[S.prov[i].cul]=(cc[S.prov[i].cul]||0)+1;const cx=Object.keys(cc).sort((a,b)=>cc[b]-cc[a])[0];
-  let ad=0;for(let i=0;i<S.prov.length&&ad<12;i++)if(free(i)&&S.prov[i].cul===cx){S.prov[i].owner=f;ad++;}for(let i=0;i<S.prov.length&&provsOf(f).length<40;i++)if(free(i))S.prov[i].owner=f;
+  let ad=0;for(let i=0;i<S.prov.length&&ad<12;i++)if(free(i)&&S.prov[i].cul===cx){S.prov[i][OWN()]=f;ad++;}for(let i=0;i<S.prov.length&&provsOf(f).length<40;i++)if(free(i))S.prov[i][OWN()]=f;
   const c0=[cx,provsOf(f).filter(pi=>S.prov[pi].cul===cx).length];
   for(const pi of provsOf(f))if(S.prov[pi].cul===c0[0])S.prov[pi].unrest=8;refreshOwnership();
   const avg=provsOf(f).filter(pi=>S.prov[pi].cul===c0[0]).reduce((s,pi)=>s+provOrder(pi),0)/c0[1];S.vmAi=-99;const t0=S.turn;S.turn=Math.ceil(S.turn/6)*6;const r0=Math.random;Math.random=()=>0.01;const R0=Object.keys(S.pk2.R).length;try{vmAiRound();}finally{Math.random=r0;}

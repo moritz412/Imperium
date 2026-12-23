@@ -13,7 +13,7 @@ async function page(file){const ctx=await b.newContext({viewport:{width:1024,hei
 // Gemeinsamer Aufbau: Rom auf ~45 Provinzen, Runde 40
 const SETUP=()=>{newGame('rom');loadGame(S);closeModal();const me=S.player;S.turn=40;S.fac[me].gold=5000;
   const caps=new Set(PLAYABLE.filter(f=>f!==me&&alive(f)).map(f=>capitalOf(f)));const seen=new Set(provsOf(me));let q=[...seen];
-  while(q.length&&provsOf(me).length<45){const nq=[];for(const pi of q)for(const n of ADJ[pi]){if(seen.has(n)||!isAct(n)||isSeaLink(pi,n))continue;seen.add(n);if(caps.has(n))continue;S.prov[n].owner=me;S.prov[n].unrest=0;nq.push(n);if(provsOf(me).length>=45)break;}q=nq;}
+  while(q.length&&provsOf(me).length<45){const nq=[];for(const pi of q)for(const n of ADJ[pi]){if(seen.has(n)||!isAct(n)||isSeaLink(pi,n))continue;seen.add(n);if(caps.has(n))continue;S.prov[n][OWN()]=me;S.prov[n].unrest=0;nq.push(n);if(provsOf(me).length>=45)break;}q=nq;}
   try{checkElimination();}catch(e){}refreshOwnership();refresh();S.pk1L=null;return provsOf(me).length;};
 let OLDSAVE=null;
 if(OLD){const {p,errs,ctx}=await page(OLD);OLDSAVE=await p.evaluate(SETUP=>{eval('('+SETUP+')')();for(let i=0;i<1;i++)try{endTurn();}catch(e){}return new Promise(z=>setTimeout(()=>{closeModal();z(JSON.stringify(S));},4000));},SETUP.toString());

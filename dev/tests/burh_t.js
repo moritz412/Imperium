@@ -30,7 +30,7 @@ ok('Kriege: nur Nord gegen Northumbria, keine unter den Angelsachsen',s.intra.le
 ok('Englische Reiche sind keine Raubvölker, Kultur britisch',s.raid.every(x=>x===null)&&s.cul.every(c=>c==='britisch'),s.cul.join());
 // Burh: Bau
 const r=await p.evaluate(()=>{const me=S.player;S.fac[me].gold=5000;const pi=PI.dobunner,ot=PI.viken;
-  S.prov[pi].owner=me;S.prov[pi].b.burh=0;const P=S.prov[pi];
+  S.prov[pi][OWN()]=me;S.prov[pi].b.burh=0;const P=S.prov[pi];
   const c1=canBuild(me,pi,'burh');const vis1=bVisP(pi,'burh');
   const c2=canBuild(me,ot,'burh');const vis2=bVisP(ot,'burh');
   const e0=S.epoch;S.epoch=3;const c3=canBuild(me,pi,'burh'),vis3=bVisP(pi,'burh');S.epoch=e0;
@@ -43,7 +43,7 @@ const w=await p.evaluate(()=>{const pi=PI.dobunner,P=S.prov[pi];const ep0=S.epoc
   for(let l=0;l<=3;l++){P.b.burh=l;const d=rzDef(pi,'see');out.m.push(Math.round(d.m*100)/100);out.g.push(garMax(pi));out.w.push(d.why.join('+'));}
   S.epoch=3;P.b.burh=3;const late=Math.round(rzDef(pi,'see').m*100)/100,lateG=garMax(pi);S.epoch=ep0;
   // Plündern reißt Burh nicht ab
-  const me=S.player;let lost=0;P.owner='briten';if(!atWar(me,'briten'))declareWar(me,'briten');
+  const me=S.player;let lost=0;P[OWN()]='briten';if(!atWar(me,'briten'))declareWar(me,'briten');
   for(let i=0;i<200;i++){P.b.burh=2;P.b.market=1;P.dv=null;const a=createArmy(me,PI.viken,['sword'],1);try{plunderProv(a,pi,'rz');}catch(e){}if(P.b.burh<2)lost++;S.armies=S.armies.filter(x=>x!==a);}
   return{out,late,lateG,lost};});
 ok('rzDef sinkt mit Burh: 1,0 → 0,8 → 0,65 → 0,5',JSON.stringify(w.out.m)===JSON.stringify([1,0.8,0.65,0.5])&&w.out.w[1]==='Burh',JSON.stringify(w.out.m)+' '+w.out.w.join('|'));

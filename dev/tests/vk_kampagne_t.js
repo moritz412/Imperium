@@ -85,7 +85,7 @@ info('Frist-Verlängerung je Schritt (scenNeed, Runden)',s3.need);
 const s4=await p.evaluate(()=>{setup();const f=S.player;S.fac[f].gold=2000;const C=SCEN.wikinger.chapter,evs=[],o=[];const w0=errsW.length;let endE=null;
  const drain=tag=>{for(const e of stEvents(f)){const x=e.E;if(x.id==='st_end')endE=x;let ti='';try{ti=x.title();}catch(er){ti='FEHLER '+er.message;}evs.push({tag,id:x.id,ti,cine:!!x.cine,vk:x.vk,img:x.img,opts:x.opts.length});}};
  drain('start');const pick=k=>{const s=S.story[f];const E=choiceEv(s.i);E.opts[k].fx(f);};
- const sat=[()=>{S.scen.flags.beute=100;},()=>{S.scen.flags.beute=400;},()=>{S.scen.ruhm=60;},()=>{S.prov[PI.briganten].owner=f;},()=>{const P=S.prov[PI.briganten];P.ln=2;P.lnF=f;P.lnT=S.turn-7;},()=>pick(0),()=>pick(0),()=>pick(0),()=>pick(0)];/* W6: 9 Schritte (Paris, Waräger, Island entfallen) */
+ const sat=[()=>{S.scen.flags.beute=100;},()=>{S.scen.flags.beute=400;},()=>{S.scen.ruhm=60;},()=>{S.prov[PI.briganten][OWN()]=f;},()=>{const P=S.prov[PI.briganten];P.ln=2;P.lnF=f;P.lnT=S.turn-7;},()=>pick(0),()=>pick(0),()=>pick(0),()=>pick(0)];/* W6: 9 Schritte (Paris, Waräger, Island entfallen) */
  const yrs=[S.year];let hook=null;for(let i=0;i<sat.length;i++){if(S.story[f].i!==i){o.push('Index '+S.story[f].i+' statt '+i);break;}const g0=S.fac[f].gold;sat[i]();storyRound();drain(i);yrs.push(S.year);o.push([i,S.story[f].i,Math.round(S.fac[f].gold-g0)]);
   if(i===2)hook={tron:S.prov[PI.trondelag].owner,hael:S.prov[PI.haelsingland].owner,polen:alive('polen')};}
  const end=S.story[f].end;let fin=null;if(endE){const m0=S.mods.length;endE.opts[1].fx(f);fin={over:S.scen.over,res:S.scen.res,rank:S.scen.rank,mods:S.mods.length-m0,gold:!!SCEN.wikinger.gold(f)};}
@@ -114,8 +114,8 @@ ok('„Noch warten“ lässt das Ziel offen',s5.islWart.prog[0]===0&&s5.vinWart.
 ok('Island/Vinland: Beschreibungen versprechen nur Ruhm (keine Bevölkerung/Siedlungswirkung); „Noch warten“ nennt den Geschichte-Knopf',!/Bevölkerung|Siedlungen/.test(s5.descIsland+s5.descVinland)&&/Ruhm [+]50/.test(s5.descIsland)&&/Ruhm [+]30/.test(s5.descVinland)&&/Geschichte-Knopf/.test(s5.warteIsland)&&!/kommt wieder/.test(s5.warteIsland+s5.warteVinland),[s5.descIsland,s5.descVinland,s5.warteIsland]);
 {const x=await p.evaluate(()=>{setup();const f=S.player;const o={};
  // Eroberungs-Plünderung zählt als Beute
- S.prov[PI.briganten].owner='briten';const b0=S.scen.flags.beute||0,g0=S.fac[f].gold;applyConquest(f,PI.briganten,'pluendern');o.plu={beute:(S.scen.flags.beute||0)-b0,gold:Math.round(S.fac[f].gold-g0)};
- const b1=S.scen.flags.beute||0;S.prov[PI.votadiner].owner='briten';applyConquest(f,PI.votadiner,'ausloeschen');o.aus=(S.scen.flags.beute||0)-b1;
+ S.prov[PI.briganten][OWN()]='briten';const b0=S.scen.flags.beute||0,g0=S.fac[f].gold;applyConquest(f,PI.briganten,'pluendern');o.plu={beute:(S.scen.flags.beute||0)-b0,gold:Math.round(S.fac[f].gold-g0)};
+ const b1=S.scen.flags.beute||0;S.prov[PI.votadiner][OWN()]='briten';applyConquest(f,PI.votadiner,'ausloeschen');o.aus=(S.scen.flags.beute||0)-b1;
  // Danegeld erhalten zählt als Beute
  const sm=window.showModal,sp=window.showProposals;let btn=null;window.showModal=(h,bs)=>{btn=bs;};window.showProposals=()=>{};S.fac.briten.gold=1000;const b2=S.scen.flags.beute||0,g2=S.fac[f].gold;showDane({from:'briten',to:f,type:'dane',amt:60},()=>{});if(btn)btn[1].fn();window.showModal=sm;window.showProposals=sp;o.dane={beute:(S.scen.flags.beute||0)-b2,gold:Math.round(S.fac[f].gold-g2),btn:!!btn};
  // Szenario-Fremder: außerhalb eines Szenarios kein Fehler (flags fehlt)
@@ -123,7 +123,7 @@ ok('Island/Vinland: Beschreibungen versprechen nur Ruhm (keine Bevölkerung/Sied
  info('Beute aus Eroberungs-Plünderung / Danegeld',x);
  ok('Eroberungs-Plünderung und erhaltenes Danegeld zählen auf die Szenario-Beute (Auslöschen nicht)',x.plu.beute>0&&x.plu.beute===x.plu.gold&&x.aus===0&&x.dane.btn&&x.dane.beute===60&&x.dane.gold===60,x);}
 // ===== 6. Landnahme: Voraussetzungen (Abkürzung: Besitz Briganten, Heer dort)
-const s6=await p.evaluate(()=>{setup();const f=S.player;const P=S.prov[PI.briganten];P.owner=f;const a=S.armies.find(x=>x.f===f&&x.p===PI.viken);a.p=PI.briganten;S.fac[f].gold=1000;const r=[];
+const s6=await p.evaluate(()=>{setup();const f=S.player;const P=S.prov[PI.briganten];P[OWN()]=f;const a=S.armies.find(x=>x.f===f&&x.p===PI.viken);a.p=PI.briganten;S.fac[f].gold=1000;const r=[];
  r.push(lnCan(f,PI.briganten).why);S.turn=S.scen.t0+12;r.push(lnCan(f,PI.briganten).why);S.fac[f].rzReg={britannien:3};const ok0=lnCan(f,PI.briganten);r.push(ok0.ok+':'+ok0.cost);
  const st=lnStart(f,PI.briganten);const L1=lnOf(PI.briganten);const g=S.story[f];return{r,st,L1,lnt:LN.t2,cost:lnCost(),need:Math.round(scenNeed(f,{cond:'landnahme'}))};});
 ok('Landnahme-Voraussetzungen: ab Runde 10, 3 Plünderungen in der Region, Heer in der Provinz, 165 Gold; Lager startet',/Frühestens/.test(s6.r[0])&&/Erst 3 Plünderungen/.test(s6.r[1])&&s6.r[2]==='true:165'&&s6.st&&s6.L1===1,s6);

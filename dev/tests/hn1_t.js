@@ -59,7 +59,7 @@ ok('Messziel: Sagunt fällt in 10 Läufen mit täglichem Angriff nie vor Runde 3
 
 // ---- (b) Besatzung zurücklassen ----
 const B=await p.evaluate(()=>{const o={};
- const prep=()=>{setup();const f=S.player,a=hero();S.prov[PI.tarraco].owner=f;S.prov[PI.ilergeten].owner=f;const n=[...ADJ[PI.vasconen]].find(i=>hnHisp(i));a.p=n;a.mp=85;closeAll();return a;};
+ const prep=()=>{setup();const f=S.player,a=hero();S.prov[PI.tarraco][OWN()]=f;S.prov[PI.ilergeten][OWN()]=f;const n=[...ADJ[PI.vasconen]].find(i=>hnHisp(i));a.p=n;a.mp=85;closeAll();return a;};
  // Fenster
  let a=prep();const u0=a.units.length;orderMove(a,PI.vasconen);o.txt=mTxt();o.btn={a:hasBtn(/Hanno bleibt/),b:hasBtn(/Alle ziehen mit/),c:hasBtn(/Iberer heimschicken/)};
  // a
@@ -89,17 +89,17 @@ ok('Rückfall (ohne Dialog gezogen): Besatz-Wahl b wird gesetzt, Meldung',B.fall
 
 // ---- (c) Landung der Scipionen: Ausgang hängt an der Wahl ----
 const C=await p.evaluate(()=>{const o={a:{abgewehrt:0,gefallen:0,belagert:0},b:{abgewehrt:0,gefallen:0,belagert:0},c:{abgewehrt:0,gefallen:0,belagert:0}};
- for(const m of['a','b','c']){for(let i=0;i<30;i++){setup();const f=S.player,a=hero();S.prov[PI.tarraco].owner=f;S.prov[PI.tarraco].gar=9;S.prov[PI.ilergeten].owner=f;hnBesatzDo(a,m);
+ for(const m of['a','b','c']){for(let i=0;i<30;i++){setup();const f=S.player,a=hero();S.prov[PI.tarraco][OWN()]=f;S.prov[PI.tarraco].gar=9;S.prov[PI.ilergeten][OWN()]=f;hnBesatzDo(a,m);
    if(m==='a'&&i===0){o.hannoThere=armiesAt(PI.tarraco).some(x=>x.hnHanno);}
    hnLanding();o[m][S.scen.flags.hn_scipio]++;}}
  // Zeitplan
- setup();{const f=S.player,Z=S.scen,a=hero();S.prov[PI.tarraco].owner=f;S.prov[PI.ilergeten].owner=f;hnBesatzDo(a,'a');S.scen.flags.hn_besatzT=Z.t0+7;
+ setup();{const f=S.player,Z=S.scen,a=hero();S.prov[PI.tarraco][OWN()]=f;S.prov[PI.ilergeten][OWN()]=f;hnBesatzDo(a,'a');S.scen.flags.hn_besatzT=Z.t0+7;
   S.turn=Z.t0+7;hnRound();o.t1=!!Z.flags.hn_landung;S.turn=Z.t0+8;hnRound();o.warn=!!Z.flags.hn_warn;o.t2=!!Z.flags.hn_landung;S.turn=Z.t0+9;hnRound();o.t3=!!Z.flags.hn_landung;
   o.ev=evs().map(x=>x.id);o.log=S.log.slice(-6).map(e=>e.t);}
  setup();{const Z=S.scen;S.turn=Z.t0+5;hnRound();o.noChoice5=!!Z.flags.hn_landung;S.turn=Z.t0+14;hnRound();o.noChoice14=!!Z.flags.hn_landung;S.turn=Z.t0+15;hnRound();o.noChoice15=!!Z.flags.hn_landung;}
  // Fenstertexte
- setup();{const f=S.player,a=hero();S.prov[PI.tarraco].owner=f;S.prov[PI.ilergeten].owner=f;hnBesatzDo(a,'b');hnLanding();const E=evs().find(x=>x.id==='hn_landung');o.evB=E?E.title()+' | '+E.text():'';}
- setup();{const f=S.player,a=hero();S.prov[PI.tarraco].owner=f;S.prov[PI.tarraco].gar=9;S.prov[PI.ilergeten].owner=f;hnBesatzDo(a,'a');let k=0;while(k++<30){setup();const f2=S.player,a2=hero();S.prov[PI.tarraco].owner=f2;S.prov[PI.tarraco].gar=9;S.prov[PI.ilergeten].owner=f2;hnBesatzDo(a2,'a');hnLanding();if(S.scen.flags.hn_scipio==='abgewehrt')break;}
+ setup();{const f=S.player,a=hero();S.prov[PI.tarraco][OWN()]=f;S.prov[PI.ilergeten][OWN()]=f;hnBesatzDo(a,'b');hnLanding();const E=evs().find(x=>x.id==='hn_landung');o.evB=E?E.title()+' | '+E.text():'';}
+ setup();{const f=S.player,a=hero();S.prov[PI.tarraco][OWN()]=f;S.prov[PI.tarraco].gar=9;S.prov[PI.ilergeten][OWN()]=f;hnBesatzDo(a,'a');let k=0;while(k++<30){setup();const f2=S.player,a2=hero();S.prov[PI.tarraco][OWN()]=f2;S.prov[PI.tarraco].gar=9;S.prov[PI.ilergeten][OWN()]=f2;hnBesatzDo(a2,'a');hnLanding();if(S.scen.flags.hn_scipio==='abgewehrt')break;}
    const E=evs().find(x=>x.id==='hn_landung');o.evA=E?E.title()+' | '+E.text():'';o.scipRest=S.armies.some(x=>x.hnScip);}
  return o;});
 const rate=(x,k)=>x[k]/30;
@@ -113,7 +113,7 @@ ok('Abgewehrte Landung: kein Scipionen-Heer bleibt auf der Karte',C.scipRest===f
 
 // ---- (d) Rhone-Übergang ----
 const D=await p.evaluate(()=>{const o={};
- const prep=()=>{setup();const a=hero();a.p=PI.tarraco;S.prov[PI.tarraco].owner=S.player;a.mp=85;S.scen.flags.hn_besatz='b';closeAll();return a;};
+ const prep=()=>{setup();const a=hero();a.p=PI.tarraco;S.prov[PI.tarraco][OWN()]=S.player;a.mp=85;S.scen.flags.hn_besatz='b';closeAll();return a;};
  // Fenster, Flöße
  let a=prep();const en0=a.units.filter(hnIsEle).map(u=>u.men);orderMove(a,PI.narbo);o.txt=mTxt();o.btn={f:hasBtn(/Flöße bauen/),s:hasBtn(/Sofort übersetzen/)};
  o.fl={click:clickBtn(/Flöße bauen/),mp:a.mp,ele:a.units.filter(hnIsEle).map(u=>u.men),ele0:en0,flag:S.scen.flags.hn_rhone,rh:!!a.hnRhone,modal:mTxt()};closeAll();
@@ -231,7 +231,7 @@ const N=await p.evaluate(()=>{setup();const f=S.player,o={};const names=S.armies
 ok('Scipio: Vater „Publius Cornelius Scipio (Konsul)“ (Latium), Sohn „Scipio der Jüngere“ (Hook 9), keine doppelten Namen',N.start.includes('Publius Cornelius Scipio (Konsul)')&&N.h9==='Scipio der Jüngere'&&N.dup,N);
 
 // ---- (i) Spielstand ----
-const S1=await p.evaluate(()=>{setup();const f=S.player,a=hero();S.prov[PI.tarraco].owner=f;hnBesatzDo(a,'a');hnRhoneDo(a,PI.narbo,'floss');hnLanding();
+const S1=await p.evaluate(()=>{setup();const f=S.player,a=hero();S.prov[PI.tarraco][OWN()]=f;hnBesatzDo(a,'a');hnRhoneDo(a,PI.narbo,'floss');hnLanding();
  const j=JSON.stringify({scen:S.scen,armies:S.armies.filter(x=>x.hnHanno||x.hnRhone||x.hnScip)});const back=JSON.parse(j);
  return{flags:back.scen.flags,n:back.armies.length,hnR:back.armies.some(x=>x.hnRhone)};});
 ok('Spielstand: Zustand nur in Flaggen und Heerfeldern, übersteht JSON',S1.flags.hn_besatz==='a'&&S1.flags.hn_rhone>0&&S1.flags.hn_landung>0&&typeof S1.flags.hn_scipio==='string'&&S1.n>=1&&S1.hnR,S1);
@@ -244,7 +244,7 @@ const I=await p.evaluate(()=>{const o={};for(const k in HN_IMG){const x=hnImg(k)
 ok('HN_IMG: jeder Schlüssel fällt auf ein vorhandenes Bild zurück (TODO Job 40: hn_u_*)',Object.values(I).filter(v=>/:ja$/.test(v)).length>=6,I);
 
 // Screenshots nur zur Sichtprüfung (Cloud: Timeouts erlaubt)
-await p.evaluate(()=>{setup();const a=hero();S.prov[PI.tarraco].owner=S.player;S.prov[PI.ilergeten].owner=S.player;const n=[...ADJ[PI.vasconen]].find(i=>hnHisp(i));a.p=n;a.mp=85;closeAll();orderMove(a,PI.vasconen);});
+await p.evaluate(()=>{setup();const a=hero();S.prov[PI.tarraco][OWN()]=S.player;S.prov[PI.ilergeten][OWN()]=S.player;const n=[...ADJ[PI.vasconen]].find(i=>hnHisp(i));a.p=n;a.mp=85;closeAll();orderMove(a,PI.vasconen);});
 await p.waitForTimeout(500);await p.screenshot({path:'/tmp/hn1_besatzung.png',timeout:20000}).catch(()=>{});
 await p.evaluate(()=>{closeAll();const a=hero();S.scen.flags.hn_besatz='b';a.p=PI.tarraco;orderMove(a,PI.narbo);});
 await p.waitForTimeout(500);await p.screenshot({path:'/tmp/hn1_rhone.png',timeout:20000}).catch(()=>{});

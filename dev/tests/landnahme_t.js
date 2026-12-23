@@ -14,7 +14,7 @@ await p.waitForFunction(()=>!document.querySelector('#loading[data-gate]'),null,
 const fresh=()=>p.evaluate(()=>{startScenario('wikinger');loadGame(S);try{closeModal();}catch(e){}window.picMsg=()=>{};
   const me=S.player;S.fac[me].gold=5000;
   // Heer der Spielerin in Northumbria (Briganten), Provinz gehört ihr
-  const pi=PI.briganten;S.prov[pi].owner=me;S.prov[pi].cul='britisch';S.armies=S.armies.filter(a=>a.p!==pi||a.f===me);
+  const pi=PI.briganten;S.prov[pi][OWN()]=me;S.prov[pi].cul='britisch';S.armies=S.armies.filter(a=>a.p!==pi||a.f===me);
   if(!S.armies.some(a=>a.f===me&&a.p===pi))createArmy(me,pi,['sword','spear'],1);
   return{me,rel:facRel(me),cul:facCul(me),rk:raidKind(me),t:S.turn,t0:S.scen.t0};});
 let s=await fresh();
@@ -25,7 +25,7 @@ const a=await p.evaluate(()=>{const me=S.player,pi=PI.briganten,F=S.fac[me];if(!
   const c0=lnCan(me,pi);// zu früh
   S.turn=S.scen.t0+12;F.gold=5000;
   const c1=lnCan(me,pi);// zu wenig Plünderungen
-  const tg=PI.votadiner;S.prov[tg].owner='briten';const ar=S.armies.find(x=>x.f===me&&x.p===pi);
+  const tg=PI.votadiner;S.prov[tg][OWN()]='briten';const ar=S.armies.find(x=>x.f===me&&x.p===pi);
   for(let i=0;i<3;i++){S.prov[tg].dv=null;plunderProv(ar,tg,'rz');}
   const n=lnRaids(me,'britannien');
   const c2=lnCan(me,pi);
@@ -63,9 +63,9 @@ ok('Unruhe sinkt auf Stufe 3 (um 0,3 pro Runde)',b2.un<=1.75,String(b2.un));
 ok('Doppelte Landnahme gesperrt',/schon gesiedelt/.test(b2.again),b2.again);
 
 // 3. Beute-Faktor ab 3 Siedlungen, Bauen billiger
-const c=await p.evaluate(()=>{const me=S.player,F=S.fac[me];const tg=PI.votadiner;S.prov[tg].owner='briten';if(!atWar(me,'briten'))declareWar(me,'briten');
+const c=await p.evaluate(()=>{const me=S.player,F=S.fac[me];const tg=PI.votadiner;S.prov[tg][OWN()]='briten';if(!atWar(me,'briten'))declareWar(me,'briten');
   const ar=S.armies.find(x=>x.f===me);const _gf=genFx;genFx=function(){return 0;};const one=()=>{S.prov[tg].dv=null;const g=F.gold;const r=plunderProv(ar,tg,'rz');return r?r.loot:-1;};
-  const own=[PI.briganten,PI.viken,PI.vestland,PI.gautar];for(const q of own){S.prov[q].owner=me;S.prov[q].ln=0;S.prov[q].lnF=null;}
+  const own=[PI.briganten,PI.viken,PI.vestland,PI.gautar];for(const q of own){S.prov[q][OWN()]=me;S.prov[q].ln=0;S.prov[q].lnF=null;}
   const sample=()=>{let s=0;for(let i=0;i<4;i++)s+=one();return s/4;};
   const mk=n=>{for(let i=0;i<own.length;i++){const P=S.prov[own[i]];if(i<n){P.ln=2;P.lnF=me;P.lnT=S.turn-7;}else{P.ln=0;P.lnF=null;}}};
   F.gold=9000;const bk=['market','farm','barracks','walls','temple','port','library'].find(k=>canBuild(me,own[0],k).cost&&canBuild(me,own[3],k).cost);
@@ -78,7 +78,7 @@ ok('Bauen −10 % in gesiedelter, nicht in ungesiedelter Provinz ('+c.key+')',Ma
 
 // 4. Mischkultur (Danelag)
 const d=await p.evaluate(()=>{const me=S.player,pi=PI.briganten,P=S.prov[pi];const nb=[...ADJ[pi]].find(q=>S.prov[q].owner==='frei'||true);
-  const adj=[...ADJ[pi]].find(q=>q!==pi&&PROV_DEF[q].reg==='britannien');S.prov[adj].owner=me;S.prov[adj].cul='britisch';S.prov[adj].ln=0;S.prov[adj].lnF=null;
+  const adj=[...ADJ[pi]].find(q=>q!==pi&&PROV_DEF[q].reg==='britannien');S.prov[adj][OWN()]=me;S.prov[adj].cul='britisch';S.prov[adj].ln=0;S.prov[adj].lnF=null;
   const run=(pi,ln)=>{const Q=S.prov[pi];Q.cul='britisch';Q.cp=0;Q.ln=ln;Q.lnF=ln?me:null;Q.lnT=S.turn;const t=S.turn;faithRound();return Q.cp;};
   // Nachbar ohne Landnahme erst, wenn die Hauptprovinz Landnahme hat
   P.ln=2;P.lnF=me;P.lnT=S.turn-7;
@@ -98,7 +98,7 @@ const t=await p.evaluate(()=>{startScenario('wikinger');loadGame(S);try{closeMod
   const cand=eng.filter(q=>S.prov[q].owner!==me&&[...ADJ[q]].some(n=>{const o=S.prov[n].owner;return o&&o!=='frei'&&o!==me&&chr(o);}));
   const mine=[];for(const q of cand){const bd=[...ADJ[q]].filter(n=>eng.includes(n)&&S.prov[n].owner!==me&&chr(S.prov[n].owner));if(mine.length<2&&bd.length)mine.push(q);}
   // Besitz: unsere zwei Provinzen; die Nachbarn bleiben bei den Reichen
-  for(const q of mine){S.prov[q].owner=me;S.prov[q].ln=2;S.prov[q].lnF=me;S.prov[q].lnT=S.turn-8;}
+  for(const q of mine){S.prov[q][OWN()]=me;S.prov[q].ln=2;S.prov[q].lnF=me;S.prov[q].lnT=S.turn-8;}
   const eg={};['usa','mogul','vijaya','briten'].forEach(f=>eg[f]=facRel(f));
   const I=lnBaptInfo(me);const old=facRel(me);
   const wasWar=I.giver?atWar(me,I.giver):null;if(I.giver&&!wasWar)declareWar(me,I.giver);
@@ -138,7 +138,7 @@ ok('Nachgeben: alter Glaube kehrt zurück',r.back===r.old&&r.c==='rueck',r.back+
 const tr=await p.evaluate(()=>{startScenario('wikinger');loadGame(S);try{closeModal();}catch(e){}window.picMsg=()=>{};const me=S.player;
   const eng=['briganten','corieltauver','icener','dobunner'].map(x=>PI[x]);const chr=f=>CHR.includes(facRel(f));
   const mine=[];for(const q of eng){if(mine.length<2&&[...ADJ[q]].some(n=>{const o=S.prov[n].owner;return o&&o!=='frei'&&o!==me&&chr(o)&&!mine.includes(n);}))mine.push(q);}
-  for(const q of mine){S.prov[q].owner=me;S.prov[q].ln=2;S.prov[q].lnF=me;S.prov[q].lnT=S.turn-8;}
+  for(const q of mine){S.prov[q][OWN()]=me;S.prov[q].ln=2;S.prov[q].lnF=me;S.prov[q].lnT=S.turn-8;}
   const I=lnBaptInfo(me);const g=I.nb[0];const rel0=relation(me,g);const old=facRel(me);const core=provsOf(me).find(q=>lnCore(me,q)&&lnOf(q)===0);const o0=provOrder(core);const ruhm0=S.scen.ruhm||0;
   lnEvTauf().E.opts[1].fx(me);
   return{rel0,rel1:relation(me,g),same:facRel(me)===old,o0,o1:provOrder(core),ruhm:(S.scen.ruhm||0)-ruhm0,c:S.fac[me].bapt.c,loot:lnLoot(me)};});
@@ -151,12 +151,12 @@ const k=await p.evaluate(()=>{startScenario('wikinger');loadGame(S);try{closeMod
   if(!f)return{skip:'kein KI-Raubvolk'};
   isHumanP.__x=1;
   // KI-Reich mit Heer und Plünderungen in Britannien
-  const pi=PI.briganten;S.prov[pi].owner=f;S.prov[pi].cul='britisch';if(!S.armies.some(a=>a.f===f&&a.p===pi))createArmy(f,pi,['sword'],1);
+  const pi=PI.briganten;S.prov[pi][OWN()]=f;S.prov[pi].cul='britisch';if(!S.armies.some(a=>a.f===f&&a.p===pi))createArmy(f,pi,['sword'],1);
   S.fac[f].gold=5000;S.fac[f].rzReg={britannien:5};S.turn=S.scen.t0+30;
   const aiP=LN.aiP;let n0=0;for(let i=0;i<300;i++){S.prov[pi].ln=0;S.prov[pi].lnF=null;S.fac[f].lnAiT=null;S.turn++;lnRound();if(S.prov[pi].ln)n0++;}
   const rate=n0/300;
   LN.aiP=1;S.prov[pi].ln=0;S.prov[pi].lnF=null;S.fac[f].lnAiT=null;S.turn++;lnRound();const first=lnOf(pi)>0;
-  const second=(()=>{const q=[...ADJ[pi]].find(x=>PROV_DEF[x].reg==='britannien');S.prov[q].owner=f;S.prov[q].cul='britisch';createArmy(f,q,['sword'],1);S.turn++;lnRound();return lnOf(q)>0;})();
+  const second=(()=>{const q=[...ADJ[pi]].find(x=>PROV_DEF[x].reg==='britannien');S.prov[q][OWN()]=f;S.prov[q].cul='britisch';createArmy(f,q,['sword'],1);S.turn++;lnRound();return lnOf(q)>0;})();
   S.turn+=LN.aiGap;const third=(()=>{const q=[...ADJ[pi]].find(x=>PROV_DEF[x].reg==='britannien');lnRound();return lnOf(q)>0;})();
   LN.aiP=aiP;
   return{f,rate,first,second,third};});
@@ -170,7 +170,7 @@ const w=await p.evaluate(()=>{startScenario('wikinger');loadGame(S);try{closeMod
   storyRound();const s=stState(me);const vk=C.steps.map((st,i)=>stVk('wikinger',st,{i}).join());
   s.i=iL;s.g=stResolve(me,C.steps[iL].g);s.t0=S.turn;
   const p0=stProg(me,s.g,s);
-  const pi=PI.briganten;S.prov[pi].owner=me;S.prov[pi].ln=1;S.prov[pi].lnF=me;S.prov[pi].lnT=S.turn;
+  const pi=PI.briganten;S.prov[pi][OWN()]=me;S.prov[pi].ln=1;S.prov[pi].lnF=me;S.prov[pi].lnT=S.turn;
   const p1=stProg(me,s.g,s);
   S.prov[pi].ln=2;const p2=stProg(me,s.g,s);storyRound();const after=s.i;
   const st=C.steps[iW];s.g=stResolve(me,st.g);const q0=stProg(me,s.g,s);scenChoice('wedmore_tauf');const q1=stProg(me,s.g,s);storyRound();
@@ -182,7 +182,7 @@ ok('Schritt Wedmore: Wahl erfüllt das Ziel, Taufe wirkt',w.q0[0]===0&&w.q1[0]==
 ok('Frist wird für Landnahme verlängert (scenNeed 16)',w.need===16,String(w.need));
 
 // 10. Bilder
-await p.evaluate(()=>{startScenario('wikinger');loadGame(S);try{closeModal();}catch(e){}const me=S.player,pi=PI.briganten;S.prov[pi].owner=me;S.prov[pi].cul='britisch';S.fac[me].gold=5000;S.turn=S.scen.t0+14;S.fac[me].rzReg={britannien:4};
+await p.evaluate(()=>{startScenario('wikinger');loadGame(S);try{closeModal();}catch(e){}const me=S.player,pi=PI.briganten;S.prov[pi][OWN()]=me;S.prov[pi].cul='britisch';S.fac[me].gold=5000;S.turn=S.scen.t0+14;S.fac[me].rzReg={britannien:4};
   if(!S.armies.some(a=>a.f===me&&a.p===pi))createArmy(me,pi,['sword','spear'],1);UI.sel=pi;UI.army=null;UI.mode='prov';focusProv(pi,10);refresh();});
 await p.waitForTimeout(1500);
 const btn=await p.evaluate(()=>{const b=document.querySelector('[data-act="landnahme"]');if(b)b.scrollIntoView({block:'center'});return b?{dis:b.disabled,t:b.textContent}:null;});
@@ -194,7 +194,7 @@ ok('Klick auf den Knopf gründet das Lager, Fenster zeigt es',after.ln===1&&afte
 await p.waitForTimeout(300);await p.screenshot({path:SH+'w3_landnahme_lager.png'});
 // Taufe-Fenster
 await p.evaluate(()=>{const me=S.player;const eng=['corieltauver','icener','dobunner'].map(x=>PI[x]);
-  for(const q of [PI.briganten,eng[0]]){S.prov[q].owner=me;S.prov[q].ln=2;S.prov[q].lnF=me;S.prov[q].lnT=S.turn-8;}
+  for(const q of [PI.briganten,eng[0]]){S.prov[q][OWN()]=me;S.prov[q].ln=2;S.prov[q].lnF=me;S.prov[q].lnT=S.turn-8;}
   const x=lnEvTauf();showEvent(x.E,x.ctx,()=>{});});
 await p.waitForTimeout(1500);await p.screenshot({path:SH+'w3_taufe.png'});
 const tf=await p.evaluate(()=>{const o=[...document.querySelectorAll('.evopt')].map(b=>b.textContent.trim().slice(0,60));return{o,h:document.querySelector('#dialog h2')&&document.querySelector('#dialog h2').textContent};});

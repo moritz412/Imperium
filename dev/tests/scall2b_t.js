@@ -21,12 +21,12 @@ for(const id of IDS){
     // durchspielen per Zwang
     const s=stState(f),log=[];S.scen.einfl=200;S.fac[f].gold=5000;
     for(let k=0;k<16&&s&&!s.end;k++){const C=stCh(f),st=C.steps[s.i],g=s.g;
-      if(g.any)stIds(g.any[0]).slice(0,g.any[1]).forEach(i=>S.prov[i].owner=f);if(g.hold)stIds(g.hold).forEach(i=>S.prov[i].owner=f);if(g.wins)stat(f,'win',g.wins);
-      if(g.build){const i=PI[g.build[2]];S.prov[i].owner=f;S.prov[i].b[g.build[0]]=g.build[1];}
+      if(g.any)stIds(g.any[0]).slice(0,g.any[1]).forEach(i=>S.prov[i][OWN()]=f);if(g.hold)stIds(g.hold).forEach(i=>S.prov[i][OWN()]=f);if(g.wins)stat(f,'win',g.wins);
+      if(g.build){const i=PI[g.build[2]];S.prov[i][OWN()]=f;S.prov[i].b[g.build[0]]=g.build[1];}
       if(g.cond==='rhein'){S.scen.flags.bridge=1;S.scen.flags.in_ubier=1;}if(g.cond==='pass'){S.scen.flags.in_salasser=1;S.scen.flags.in_taurini=1;}if(g.cond==='hasdrubal')S.scen.flags.hasd=1;
-      if(g.cond==='holdfor'){g.ids.forEach(id=>S.prov[PI[id]].owner=f);S.scen.flags[g.k]=S.turn-g.n;}if(g.cond==='gel')S.scen.flags.gel=g.n;if(g.cond==='hadsch')S.scen.flags.hadsch=1;if(g.cond==='kanun')S.fac[f].kanun=1;if(g.cond==='dort')S.scen.flags['in_'+g.ids[0]]=1;
+      if(g.cond==='holdfor'){g.ids.forEach(id=>S.prov[PI[id]][OWN()]=f);S.scen.flags[g.k]=S.turn-g.n;}if(g.cond==='gel')S.scen.flags.gel=g.n;if(g.cond==='hadsch')S.scen.flags.hadsch=1;if(g.cond==='kanun')S.fac[f].kanun=1;if(g.cond==='dort')S.scen.flags['in_'+g.ids[0]]=1;
       if(g.cond==='fakt'){S.prov.forEach((P,i)=>{if(faktOf(f).length<g.n&&P.owner!==f&&P.owner!=='frei'&&coastal(i))P.fakt=f;});}if(g.trade){rivals(f).slice(0,g.trade).forEach(x=>{const d=dip(f,x);d.st='peace';d.trade=true;});}
-      if(g.cond==='zama')S.prov[PI.latium].owner=f;if(g.cond==='kroenung'){S.scen.flags.in_latium=1;S.prov[PI.insubrien].owner=f;}if(g.cond==='beute')S.scen.flags.beute=g.n;if(g.cond==='ruhm')S.scen.ruhm=g.n;
+      if(g.cond==='zama')S.prov[PI.latium][OWN()]=f;if(g.cond==='kroenung'){S.scen.flags.in_latium=1;S.prov[PI.insubrien][OWN()]=f;}if(g.cond==='beute')S.scen.flags.beute=g.n;if(g.cond==='ruhm')S.scen.ruhm=g.n;
       if(st.choice)scenChoice(st.choice[0].act);
       try{storyRound();}catch(e){log.push("E:"+e.message);}log.push(s.i+":"+JSON.stringify(stProg(f,s.g,s)));}
     const E=stEvents(f);const end=E.find(x=>x.E.id==='st_end');if(end)end.E.opts[0].fx(f);out.log=log.join(',');out.endRes=S.scen.res;out.rank=S.scen.rank;return out;},id);

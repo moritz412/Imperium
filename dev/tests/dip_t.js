@@ -12,7 +12,7 @@ const ok=(n,c,i='')=>console.log((c?'PASS ':'FAIL ')+n+(i?'  '+i:''));
 // 1 Bildung gegen ein großes KI-Reich
 let r=await p.evaluate(()=>{const me=S.player;for(const f of PLAYABLE)if(alive(f)&&f!==me)S.fac[f].met=Object.fromEntries(PLAYABLE.map(x=>[x,1]));S.fac[me].met=Object.fromEntries(PLAYABLE.map(x=>[x,1]));
   const big='karthago';const A=[];S.prov.forEach((P,i)=>{if(isAct(i)&&P.owner!==me&&P.owner!==big&&PROV_DEF[i].reg&&Math.random()<0.4)A.push(i);});
-  for(const i of A.slice(0,Math.round(activeCount()*0.3))){S.prov[i].owner=big;S.prov[i].flip=S.turn;S.prov[i].flipFrom='frei';}refreshOwnership();
+  for(const i of A.slice(0,Math.round(activeCount()*0.3))){S.prov[i][OWN()]=big;S.prov[i].flip=S.turn;S.prov[i].flipFrom='frei';}refreshOwnership();
   for(const c of rivals(big))dip(c,big).rel=-30;S.turn=30;S.coal=null;S.coalCd=0;coalitionRound();const C=S.coal;
   return{th:threatOf(big).v,coal:C?{t:C.t,m:C.m}:null,dq:(S.dipQ||[]).map(x=>x.k)};});
 ok('Koalition bildet sich gegen großes Reich',r.coal&&r.coal.t==='karthago'&&r.coal.m.length>=2,JSON.stringify(r));
@@ -20,7 +20,7 @@ ok('Koalition bildet sich gegen großes Reich',r.coal&&r.coal.t==='karthago'&&r.
 r=await p.evaluate(()=>{const C=S.coal;if(!C)return null;const m0=C.m[0];for(const c of C.m)if(atWar(c,C.t))makePeace(c,C.t);C.war=false;declareWar(C.t,m0);return C.m.map(c=>[c,atWar(c,C.t)]);});
 ok('Koalition steht angegriffenem Mitglied bei',r&&r.every(x=>x[1]),JSON.stringify(r));
 // 3 Auflösung, wenn Bedrohung sinkt
-r=await p.evaluate(()=>{const C=S.coal;const t=C.t;for(const pi of provsOf(t).slice(5)){S.prov[pi].owner='frei';}refreshOwnership();for(let k=0;k<4;k++){S.turn++;coalitionRound();}return{coal:!!S.coal,th:threatOf(t).v,d:S.dstat};});
+r=await p.evaluate(()=>{const C=S.coal;const t=C.t;for(const pi of provsOf(t).slice(5)){S.prov[pi][OWN()]='frei';}refreshOwnership();for(let k=0;k<4;k++){S.turn++;coalitionRound();}return{coal:!!S.coal,th:threatOf(t).v,d:S.dstat};});
 ok('Koalition löst sich bei geringer Bedrohung auf',!r.coal,JSON.stringify(r));
 // 4 Garantie durch KI greift
 r=await p.evaluate(()=>{const me=S.player;const small=PLAYABLE.filter(f=>alive(f)&&f!==me&&f!=='horde'&&provsOf(f).length<=3);const s=small[0];const g=PLAYABLE.find(f=>alive(f)&&f!==me&&f!==s&&f!=='horde'&&provsOf(f).length>=3&&!atWar(f,s));

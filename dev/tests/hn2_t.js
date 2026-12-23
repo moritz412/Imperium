@@ -25,7 +25,7 @@ await p.evaluate(()=>{window.playCine=(o,d)=>{d&&d();};
  window.hero=()=>S.armies.find(x=>x.id===S.scen.hero);
  window.popEv=()=>stEvents(S.player);
  // Einstieg: Heer steht im Pass (Provinz erobert), Route gewählt, Runde auf einer Jahreszeit
- window.inPass=(route,turn,prov)=>{setup();const f=S.player,h=hero();S.turn=turn;const pi=PI[prov||'seealpen'];S.prov[pi].owner=f;h.p=pi;h.mp=85;h.hnPick=route||null;closeAll();return h;};
+ window.inPass=(route,turn,prov)=>{setup();const f=S.player,h=hero();S.turn=turn;const pi=PI[prov||'seealpen'];S.prov[pi][OWN()]=f;h.p=pi;h.mp=85;h.hnPick=route||null;closeAll();return h;};
  // Wahl nach Regel: best = historisch/klug, gier = sparsam/riskant, rand = zufällig
  window.HPOL={best:{berg:/Bestechen/,fuehrer:/Ablehnen/,fels:/Feuer/,frost:/schlachten/,absturz:/Seilen/,vorraete:/essen/},gier:{berg:/Kämpfen/,fuehrer:/vertrauen/,fels:/Umgehen/,frost:/Ausharren/,absturz:/Zurücklassen/,vorraete:/kürzen/}};
  window.applyEv=(x,pol)=>{const E=x.E,key=E.id.replace('hn_p_',''),f=S.player;let i=-1;
@@ -202,7 +202,7 @@ const H=await p.evaluate(()=>{const o={};setup();const f=S.player,h=hero();
 ok(`Plan „Hinterhalt“ als Angreifer: Fluss im Winter +20 % (${H.rivIt.join(',')}), im Sommer/ohne Fluss −8 %`,H.attRiverWinter===1.2&&H.attRiverSummer===0.92&&(H.attDry==null||H.attDry===0.92)&&H.planMulAtt===1.2&&H.noPlan===1,H);
 ok('Plan „Hinterhalt“ als Verteidiger in Italien (Feind marschiert ein): +25 %; außerhalb Italiens kein Bonus',H.defItaly===1.25&&H.defOutside===1,[H.defItaly,H.defOutside]);
 ok('Plan-Knopf „Hinterhalt“ nur in Italien (und nur in der Hannibal-Geschichte)',H.btnItaly&&!H.btnSpain&&H.caesar===1&&!H.caesarBtn,[H.btnItaly,H.btnSpain,H.caesar,H.caesarBtn]);
-const HB=await p.evaluate(()=>{const o={};const PCT=0.3;const run=(plan,n)=>{let w=0,lau=0;for(let i=0;i<n;i++){setup();const f=S.player,h=hero();const ti=PI.taurini;S.prov[ti].owner=f;h.p=ti;h.plan=plan;S.turn=7;
+const HB=await p.evaluate(()=>{const o={};const PCT=0.3;const run=(plan,n)=>{let w=0,lau=0;for(let i=0;i<n;i++){setup();const f=S.player,h=hero();const ti=PI.taurini;S.prov[ti][OWN()]=f;h.p=ti;h.plan=plan;S.turn=7;
    const rom=scenArmy('rom',PI.ligurien,[['sword','manipel'],['sword','manipel'],['sword','manipel'],['sword','manipel'],['spear','socii'],['spear','socii'],['spear','socii'],['cav'],['cav'],['sword','manipel']],'Test');rom.mp=85;try{declareWar('rom',f,true);}catch(e){}
    const hm=hnMen(h);for(const u of h.units)u.men=Math.round(u.men*PCT);const res=resolveAttack(rom,ti);if(!res.win)w++;if(res.lauer)lau++;}return{w:w/n,lau:lau/n};};
  o.front=run('frontal',80);o.lauer=run('lauer',80);return o;});
@@ -267,7 +267,7 @@ if(PL){console.log('Spielerlauf (Bot, kluge Wahl, greift jede Runde an):',JSON.s
  ok('Messziel Spielerlauf (Einzelläufe streuen): Männer bei Ankunft 30–75 %, Ankunft Runde 9–15 (Soll 9–12 nur mit kurzer Route erreicht, siehe Ausgabe)',PL.runs.every(x=>x.arrive>=9&&x.arrive<=15&&x.pct>=30&&x.pct<=75),PL.runs.map(x=>[x.route,x.arrive,x.pct]));}
 
 // ---- Screenshots (nur Sichtprüfung) ----
-await p.evaluate(()=>{setup();const h=hero();S.prov[PI.seealpen].owner=S.player;h.p=PI.vocontier;h.mp=85;closeAll();orderMove(h,PI.seealpen);});
+await p.evaluate(()=>{setup();const h=hero();S.prov[PI.seealpen][OWN()]=S.player;h.p=PI.vocontier;h.mp=85;closeAll();orderMove(h,PI.seealpen);});
 await p.waitForTimeout(600);await p.screenshot({path:SHOT+'/hn2_route.jpg',type:'jpeg',quality:70,timeout:120000}).catch(()=>{});
 await p.evaluate(()=>{closeAll();const h=inPass('kurz',6);hnRound();const s=stState(S.player);s.q=[];UI.army=h.id;UI.sel=h.p;UI.mode='army';$('#sheet').classList.remove('collapsed');refresh();});
 await p.waitForTimeout(600);await p.screenshot({path:SHOT+'/hn2_blatt.jpg',type:'jpeg',quality:70,timeout:120000}).catch(()=>{});

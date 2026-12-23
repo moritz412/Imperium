@@ -103,7 +103,7 @@ ok('Chippenham: danach wieder gesperrt, Garnison aufgefüllt, Ereignis nur einma
 // ---- (e) Fyrd-Auslösung auf beiden Wegen ----
 const E=await p.evaluate(()=>{const o={};
  // Weg 1: Spieler hat eine Wessex-Provinz erobert
- {const F=step5(),f=S.player;S.turn=50;F.s5T=48;F.wxP=provsOf('usa');const a=S.armies.find(x=>x.f===f);S.prov[PI.dumnonier].owner=f;a.p=PI.dumnonier;
+ {const F=step5(),f=S.player;S.turn=50;F.s5T=48;F.wxP=provsOf('usa');const a=S.armies.find(x=>x.f===f);S.prov[PI.dumnonier][OWN()]=f;a.p=PI.dumnonier;
   const best=Math.max(...S.armies.filter(x=>x.f===f).map(armyPower));wikRound();const fy=S.armies.filter(x=>x.fyrd);
   o.w1={n:fy.length,flag:F.fyrd,pi:fy[0]&&PROV_DEF[fy[0].p].id,units:fy[0]&&fy[0].units.length,ratio:fy[0]&&armyPower(fy[0])/best,ratioF:F.fyrdR,gen:fy[0]&&fy[0].gen.n,roles:fy[0]&&[...new Set(fy[0].units.map(u=>u.r+(u.v?':'+u.v:'')))].join(),
    war:atWar(f,'usa'),ev:(S.story[f].q||[]).some(m=>m.k==='wik'&&m.id==='fyrd'),log:logHas(/Alfred sammelt den Fyrd/),alfOld:S.armies.filter(x=>x.alf).length};
@@ -112,9 +112,9 @@ const E=await p.evaluate(()=>{const o={};
  {const F=step5(),f=S.player;S.turn=60;F.s5T=60;F.wxP=provsOf('usa');const res=[];for(const t of [61,64,66,67,68,69]){S.turn=t;wikRound();res.push(!!F.fyrd);}
   const fy=S.armies.filter(x=>x.fyrd);o.w2={res:res.join(),pi:fy[0]&&PROV_DEF[fy[0].p].id,war:atWar(f,'usa'),turn:F.fyrdT};}
  // Weg 1b: Dumnonia schon verloren → nächste Wessex-Provinz
- {const F=step5(),f=S.player;S.turn=70;F.s5T=70;F.wxP=provsOf('usa');S.prov[PI.dumnonier].owner='frei';S.turn=79;wikRound();const fy=S.armies.filter(x=>x.fyrd);o.w3={pi:fy[0]&&PROV_DEF[fy[0].p].id,own:fy[0]&&S.prov[fy[0].p].owner};}
+ {const F=step5(),f=S.player;S.turn=70;F.s5T=70;F.wxP=provsOf('usa');S.prov[PI.dumnonier][OWN()]='frei';S.turn=79;wikRound();const fy=S.armies.filter(x=>x.fyrd);o.w3={pi:fy[0]&&PROV_DEF[fy[0].p].id,own:fy[0]&&S.prov[fy[0].p].owner};}
  // vor Schritt 5 nie
- {setup();gotoStep(4);hook(4);const F=S.scen.flags;F.wxP=provsOf('usa');S.prov[PI.dumnonier].owner=S.player;S.turn=90;wikRound();o.early=!F.fyrd&&!S.armies.some(x=>x.fyrd);}
+ {setup();gotoStep(4);hook(4);const F=S.scen.flags;F.wxP=provsOf('usa');S.prov[PI.dumnonier][OWN()]=S.player;S.turn=90;wikRound();o.early=!F.fyrd&&!S.armies.some(x=>x.fyrd);}
  return o;});
 ok('Fyrd Weg 1 (Wessex-Provinz erobert): Heer „Alfreds Fyrd“ in Wessex-Gebiet, angelsächsische Grundrollen (Fyrd-Speerträger, Schwert, Bogen, Reiter), ≤ 10 Einheiten, ca. 1,5× größtes Spielerheer, Feldherr Alfred, Krieg, Ereignis',E.w1.n===1&&E.w1.flag===50&&E.w1.units<=10&&E.w1.units>=6&&E.w1.ratio>=1.2&&E.w1.ratio<=1.9&&Math.abs(E.w1.ratio-E.w1.ratioF)<0.06&&E.w1.gen==='Alfred'&&/spear:fyrd/.test(E.w1.roles)&&E.w1.war&&E.w1.ev&&E.w1.log&&E.w1.alfOld===0,E.w1);
 ok('Fyrd-Ereignisfenster „Alfred sammelt den Fyrd“ mit Bild (Rückfall vk_k3_schildwall)',E.w1.title==='Alfred sammelt den Fyrd'&&E.w1.img==='vk_k3_schildwall'&&E.w1.imgOk,[E.w1.title,E.w1.img]);
@@ -124,7 +124,7 @@ ok('Fyrd: ist Dumnonia verloren, erscheint er in der nächsten Wessex-Provinz; v
 // ---- (f) Marsch, Edington (verloren/gewonnen), Kino k3 davor ----
 const F1=await p.evaluate(async()=>{const o={};
  const wait=ms=>new Promise(r=>setTimeout(r,ms));
- const run=async(res)=>{const F=step5(),f=S.player;S.turn=50;F.s5T=48;F.wxP=provsOf('usa');const a=S.armies.find(x=>x.f===f);S.prov[PI.dumnonier].owner=f;a.p=PI.dumnonier;wikRound();
+ const run=async(res)=>{const F=step5(),f=S.player;S.turn=50;F.s5T=48;F.wxP=provsOf('usa');const a=S.armies.find(x=>x.f===f);S.prov[PI.dumnonier][OWN()]=f;a.p=PI.dumnonier;wikRound();
   const fy=S.armies.find(x=>x.fyrd);const out={spawn:PROV_DEF[fy.p].id,chain:[]};
   S.turn=51;wikRound();out.hold=fy.hold>=S.turn;out.pend=PENDING.length&&{aid:PENDING[0].aid===fy.id,ti:PROV_DEF[PENDING[0].ti].id};out.stageFyrd=PROV_DEF[fy.p].id;
   // ausgehen lassen
@@ -144,7 +144,7 @@ ok('Edington ist die erste Schlacht: danach zählt keine weitere mehr',F1.again=
 // Spieler greift das Fyrd-Heer an (statt verteidigt): Ergebnis aus Sicht des Angreifers
 const F2=await p.evaluate(async()=>{const o={};
  const wait=ms=>new Promise(r=>setTimeout(r,ms));
- for(const res of ['won','lost']){const F=step5(),f=S.player;S.turn=50;F.s5T=48;F.wxP=provsOf('usa');const a=S.armies.find(x=>x.f===f);S.prov[PI.dumnonier].owner=f;wikRound();
+ for(const res of ['won','lost']){const F=step5(),f=S.player;S.turn=50;F.s5T=48;F.wxP=provsOf('usa');const a=S.armies.find(x=>x.f===f);S.prov[PI.dumnonier][OWN()]=f;wikRound();
   const fy=S.armies.find(x=>x.fyrd);a.p=PI.dumnonier;if(!ADJ[a.p].has(fy.p)){fy.p=[...ADJ[a.p]].find(n=>S.prov[n].owner==='usa'&&!isSeaLink(n,a.p));}
   const ti=fy.p;a.mp=3;if(res==='won'){fy.units.length=Math.min(fy.units.length,2);fy.units.forEach(u=>u.men=1);S.prov[ti].gar=0;}else a.units.forEach(u=>u.men=Math.max(1,Math.round(u.men*0.15)));
   window.__cine.length=0;let st=0;const sb=window.startBattle;
@@ -164,7 +164,7 @@ const G=await p.evaluate(()=>{const o={};
   o[res]={n:evs.length,title:E&&E.title(),opts:E&&E.opts.map(x=>x.label),vk:E&&E.vk,img:E&&E.img,text:E&&E.text().slice(0,50),eb:E&&E.eb};}
  {const F=step5(),f=S.player;wikEdSet('won');F.wedQ=S.turn-5;S.turn+=1;wikQ('wedmore');wikQ('wedmore');o.dedupe=(S.story[f].q||[]).filter(m=>m.id==='wedmore').length;}
  // Wessex tot: keine dritte Wahl
- {const F=step5(),f=S.player;for(const pi of provsOf('usa'))S.prov[pi].owner=f;S.fac.usa.alive=false;S.armies=S.armies.filter(a=>a.f!=='usa');S.turn=100;wikRound();o.dead={ed:F.edington,fyrd:F.fyrd};const evs=stEvents(f).filter(x=>x.E.id==='st_choice');o.dead.n=evs[0]&&evs[0].E.opts.length;}
+ {const F=step5(),f=S.player;for(const pi of provsOf('usa'))S.prov[pi][OWN()]=f;S.fac.usa.alive=false;S.armies=S.armies.filter(a=>a.f!=='usa');S.turn=100;wikRound();o.dead={ed:F.edington,fyrd:F.fyrd};const evs=stEvents(f).filter(x=>x.E.id==='st_choice');o.dead.n=evs[0]&&evs[0].E.opts.length;}
  return o;});
 ok('Schritt 5 beginnt ohne Sofort-Wahl: Alfred-Phase als normales Schrittfenster (kein st_choice), kein „Entscheidung wartet“-Knopf, Ziel offen, Wedmore-Sprecher noch nicht',!G.startChoice&&G.start[0]==='st_step:Akt II · Wedmore'&&!G.gate&&G.prog===0&&G.vkStart.length===0&&G.noEd===0,[G.start,G.gate,G.prog,G.noEd]);
 ok('Edington verloren: Wedmore-Wahl wie bisher (Taufe / alte Götter), Sprecher wikinger_wedmore, Kapitelbild Burhbau, historischer Text',G.lost.n===1&&G.lost.opts.join('|')==='Die Taufe annehmen|Den alten Göttern treu bleiben'&&G.lost.vk[0]==='wikinger_wedmore'&&G.lost.img==='vk_kap_burhbau'&&/^878\. König Alfred von Wessex schlägt/.test(G.lost.text),G.lost);
@@ -173,8 +173,8 @@ ok('Wedmore-Ereignis wird nicht doppelt eingereiht; Wessex untergegangen → Edi
 
 // ---- (h) Wahlen und Folgen: Danelag-Vertrag, Unterwerfung ----
 const H=await p.evaluate(()=>{const o={};const prep=()=>{const F=step5(),f=S.player;F.fyrd=1;F.wxP=provsOf('usa');
-  S.prov[PI.icener].owner='usa';S.prov[PI.corieltauver].owner='usa';S.prov[PI.briganten].owner='usa';// Danelag-Provinzen in Wessex-Hand
-  S.prov[PI.cantium].owner=f;S.prov[PI.dobunner].owner=f;// Spielerbesitz im Wessex-Teil
+  S.prov[PI.icener][OWN()]='usa';S.prov[PI.corieltauver][OWN()]='usa';S.prov[PI.briganten][OWN()]='usa';// Danelag-Provinzen in Wessex-Hand
+  S.prov[PI.cantium][OWN()]=f;S.prov[PI.dobunner][OWN()]=f;// Spielerbesitz im Wessex-Teil
   const own=S.armies.find(x=>x.f===f);own.p=PI.cantium;own.boat=null;
   const wa=S.armies.find(x=>x.f==='usa');wa.p=PI.trinovanten;
   return{F,f,own,wa};};
@@ -196,10 +196,10 @@ await p.waitForTimeout(900);
 const H2=await p.evaluate(()=>({m:mTxt().slice(0,120),shown:!!(S.scen.dane&&S.scen.dane.shown)}));
 ok('Danelag: Fenster „Das Danelag“ mit Bild (Rückfall vk_e1_danelag) erscheint, sobald kein anderes Fenster offen ist',/Das Danelag/.test(H2.m)&&/Vertrag von Wedmore/i.test(H2.m)&&H2.shown,H2.m);
 const H3=await p.evaluate(()=>{const o={};closeAll();
- for(const act of ['wedmore_treue']){const F=step5(),f=S.player;F.fyrd=1;S.prov[PI.trinovanten].owner='usa';S.prov[PI.cantium].owner=f;scenChoice(act);o.treue={own:S.prov[PI.trinovanten].owner,cantium:S.prov[PI.cantium].owner,ruhm:S.scen.ruhm,wed:F.wedmore,peace:dip(f,'usa').truce};}
+ for(const act of ['wedmore_treue']){const F=step5(),f=S.player;F.fyrd=1;S.prov[PI.trinovanten][OWN()]='usa';S.prov[PI.cantium][OWN()]=f;scenChoice(act);o.treue={own:S.prov[PI.trinovanten].owner,cantium:S.prov[PI.cantium].owner,ruhm:S.scen.ruhm,wed:F.wedmore,peace:dip(f,'usa').truce};}
  closeAll();
  // Unterwerfen (nur nach Sieg)
- {const F=step5(),f=S.player;F.fyrd=1;wikEdSet('won');S.prov[PI.trinovanten].owner='usa';S.prov[PI.cantium].owner=f;const r0=S.scen.ruhm||0;const Eev=stEvents(f).find(x=>x.E.id==='st_choice').E;Eev.opts[2].fx(f);
+ {const F=step5(),f=S.player;F.fyrd=1;wikEdSet('won');S.prov[PI.trinovanten][OWN()]='usa';S.prov[PI.cantium][OWN()]=f;const r0=S.scen.ruhm||0;const Eev=stEvents(f).find(x=>x.E.id==='st_choice').E;Eev.opts[2].fx(f);
   const d=dip(f,'usa');o.sub={vas:d.vas,st:d.st,ruhm:S.scen.ruhm-r0,wed:F.wedmore,dane:F.danelag==null,tri:S.prov[PI.trinovanten].owner,cantium:S.prov[PI.cantium].owner,lord:lordOf('usa')===f,log:logHas(/Alfred beugt das Knie/),step:stProg(f,S.story[f].g,S.story[f])[0]};
   storyRound();o.sub.next=S.story[f].i;}
  return o;});

@@ -20,8 +20,8 @@ const r=await p.evaluate(async()=>{const e=ep(),out={ep:e,prov:{}};
   const one=id=>{const i=PI[id],c=CITY[i],P=S.prov[i];const g=c.dio&&c.dio.geometry;return{owner:P.owner,tier:c.tier,pre:enPre(i,e),dio:!!c.dio,en:!!(g&&g.userData.en),tipre:g&&g.userData.pre,n:g&&g.userData.n,tri:g&&Math.round(g.userData.tri)};};
   for(const id of['belgae_b','cantium','trinovanten','dumnonier','dobunner','icener','corieltauver','briganten','votadiner','silurer','kaledonier','parisier'])try{out.prov[id]=one(id);}catch(er){out.prov[id]='ERR '+er.message;}
   // Besitzwechsel an Nord -> dane
-  const i=PI.belgae_b;const o0=S.prov[i].owner;S.prov[i].owner='nord';syncCities();await new Promise(z=>setTimeout(z,600));out.nord=one('belgae_b');out.nordRaid=raidKind('nord');
-  S.prov[i].owner=o0;syncCities();await new Promise(z=>setTimeout(z,600));out.back=one('belgae_b');
+  const i=PI.belgae_b;const o0=S.prov[i].owner;S.prov[i][OWN()]='nord';syncCities();await new Promise(z=>setTimeout(z,600));out.nord=one('belgae_b');out.nordRaid=raidKind('nord');
+  S.prov[i][OWN()]=o0;syncCities();await new Promise(z=>setTimeout(z,600));out.back=one('belgae_b');
   // Geometrie je Stufe/Art
   out.geo={};for(const pre of['angel','dane'])for(const n of[1,2,3]){const t=[];for(let v=0;v<4;v++){const g=enCityGeo(pre,n,v);t.push(g?Math.round(g.userData.tri):null);}out.geo[pre+n]=t;}
   out.pcc=typeof dioPre==='function'?dioPre(PI.parisier,cityStyle(PI.parisier,e),e):null;

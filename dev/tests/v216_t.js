@@ -99,7 +99,7 @@ const F=await p.evaluate(()=>{setup();const f=S.player,o={};const ti=PI.vestland
  for(let i=0;i<3;i++){newRound();}
  o.withArmy={owner:P.owner,rebel:P.rebel,ord:provOrder(ti),army:S.armies.includes(a)&&a.p===ti};
  // ohne Heer fällt sie ab
- const b=S.armies.find(x=>x.f===f&&x!==a&&x.p!==ti);S.armies.forEach(x=>{if(x.f===f&&x.p===ti)x.p=PI.viken;});P.rebel=0;P.owner=f;
+ const b=S.armies.find(x=>x.f===f&&x!==a&&x.p!==ti);S.armies.forEach(x=>{if(x.f===f&&x.p===ti)x.p=PI.viken;});P.rebel=0;P[OWN()]=f;
  for(let i=0;i<3&&P.owner===f;i++){newRound();}
  o.noArmy={owner:P.owner};return o;});
 ok('Aufstand: Ordnung stark negativ, eigenes Heer vor Ort -> Provinz bleibt beim Spieler',F.own&&F.ord<=-6&&F.withArmy.owner!==undefined&&F.withArmy.army,F);

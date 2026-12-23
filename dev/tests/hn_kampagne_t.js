@@ -204,15 +204,15 @@ if(!SKIP.includes('PASSIV')){const Pz=await p.evaluate(async()=>{setup();const f
 if(!SKIP.includes('FIX')){const X=await p.evaluate(async()=>{const o={};setup();const f=S.player,F=hnFl(),h=hero();
   o.noLand0=hnNoLand(PI.karthago);o.noLandSpain=hnNoLand(PI.tarraco);gotoStep(8);o.noLand8=hnNoLand(PI.karthago);gotoStep(0);
   // Rhone-Tor am Allobroger
-  F.hn_besatz='b';F.hn_rhone=null;S.prov[PI.arverner].owner=f;h.p=PI.arverner;h.pos=null;h.mp=maxMP(h);orderMove(h,PI.allobroger);await sl(120);o.rhone=/Der Strom ist breit/.test(mText());o.rhoneBtns=mBtns().length;closeModal();
+  F.hn_besatz='b';F.hn_rhone=null;S.prov[PI.arverner][OWN()]=f;h.p=PI.arverner;h.pos=null;h.mp=maxMP(h);orderMove(h,PI.allobroger);await sl(120);o.rhone=/Der Strom ist breit/.test(mText());o.rhoneBtns=mBtns().length;closeModal();
   // Pass-Ziel nach Ankunft
   F.hn_ankunft={t:S.turn};S.scen.flags.in_segusiner=1;o.pass=SC_COND.pass(f,{});delete F.hn_ankunft;
   // Herrscher stirbt nicht
   const D=dynOf(f),n0=D.ruler.n;D.ruler.age=95;for(let i=0;i<60;i++)dynRound(f);o.ruler=[n0,D.ruler.n];
   // Held ohne eigene Nachbarprovinz: Rückzug statt Löschung
-  setup();{const F2=hnFl();F2.hn_besatz='b';F2.hn_rhone=1;const h2=hero(),v=PI.venetien;for(const a of S.armies)if(a.id!==h2.id&&a.f===S.player)a.units=[];removeEmpty();for(const n of ADJ[v])if(S.prov[n].owner===S.player)S.prov[n].owner='rom';S.prov[v].owner=S.player;h2.p=v;h2.pos=null;for(const u of h2.units)u.men=30;
+  setup();{const F2=hnFl();F2.hn_besatz='b';F2.hn_rhone=1;const h2=hero(),v=PI.venetien;for(const a of S.armies)if(a.id!==h2.id&&a.f===S.player)a.units=[];removeEmpty();for(const n of ADJ[v])if(S.prov[n].owner===S.player)S.prov[n][OWN()]='rom';S.prov[v][OWN()]=S.player;h2.p=v;h2.pos=null;for(const u of h2.units)u.men=30;
    let alive=0,fell=0,moved=0,wins=0,tries=18;for(let i=0;i<tries;i++){const ro=scenArmy('rom',[...ADJ[v]].find(n=>!isSeaLink(v,n)&&isAct(n)),RU(14),null);ro.mp=85;S.scen.heroFell=false;const r=resolveAttack(ro,v);const hh=S.armies.find(x=>x.id===S.scen.hero&&x.units.length);if(r.win){wins++;if(hh){alive++;if(hh.p!==v)moved++;}else if(S.scen.heroFell)fell++;}
-    h2.units=h2.units.length?h2.units:[newUnit(S.player,'spear','libyer')];if(!S.armies.includes(h2)){S.armies.push(h2);}h2.p=v;S.prov[v].owner=S.player;for(const u of h2.units)u.men=30;S.scen.heroFell=false;removeEmpty();for(const a of S.armies.filter(x=>x.f==='rom'&&x.id!==ro.id))a.units=[];}
+    h2.units=h2.units.length?h2.units:[newUnit(S.player,'spear','libyer')];if(!S.armies.includes(h2)){S.armies.push(h2);}h2.p=v;S.prov[v][OWN()]=S.player;for(const u of h2.units)u.men=30;S.scen.heroFell=false;removeEmpty();for(const a of S.armies.filter(x=>x.f==='rom'&&x.id!==ro.id))a.units=[];}
    o.rout={wins,alive,fell,moved,still:wins-alive-fell};}
   return o;});
  info('Korrekturen v238',X);

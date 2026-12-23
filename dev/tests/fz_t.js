@@ -53,7 +53,7 @@ await p.evaluate(a=>{UI.army=a;UI.sel=null;UI.mode='army';refresh();},setup.aid)
 const eb=p.locator('[data-act="fzEnd"]');ok('Knopf „Feldzug abbrechen“',await eb.count()>0);if(await eb.count())await eb.first().tap();await p.waitForTimeout(300);
 ok('Abbrechen löscht Feldzug',await p.evaluate(a=>!getArmy(a).fz,setup.aid));
 // Erfolg: Ziel gehört uns
-const win=await p.evaluate(a=>{const A=getArmy(a);const C=fzCands(A);if(!C.length)return'keine Ziele';fzStart(A,C[0].n);const w0=wwOf(S.player);S.prov[A.fz.t].owner=S.player;fzStep(A);return{fz:!!A.fz,ww:[w0,wwOf(S.player)],log:S.log.slice(-1)[0].t,fame:fameOf(A.gen)};},setup.aid);
+const win=await p.evaluate(a=>{const A=getArmy(a);const C=fzCands(A);if(!C.length)return'keine Ziele';fzStart(A,C[0].n);const w0=wwOf(S.player);S.prov[A.fz.t][OWN()]=S.player;fzStep(A);return{fz:!!A.fz,ww:[w0,wwOf(S.player)],log:S.log.slice(-1)[0].t,fame:fameOf(A.gen)};},setup.aid);
 ok('Ziel genommen: Erfolg, Ruhm, Kriegsmüdigkeit sinkt',win&&win.fz===false&&/erfolgreich/.test(win.log),JSON.stringify(win).slice(0,240));
 // Frist abgelaufen
 const fail=await p.evaluate(a=>{const A=getArmy(a);const C=fzCands(A);if(!C.length)return'keine Ziele';fzStart(A,C[0].n);A.fz.dl=S.turn-1;fzStep(A);return{fz:!!A.fz,log:S.log.slice(-1)[0].t};},setup.aid);

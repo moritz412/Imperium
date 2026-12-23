@@ -85,7 +85,7 @@ await p.evaluate(()=>{
  window.akt3=()=>{setup();for(let i=0;i<8&&mOpen();i++){answer('start');}
   const Z=S.scen,D=SCEN.hannibal,f=S.player,F=hnFl();
   S.turn=Z.t0+52;S.year=D.year+Math.floor(52*(D.ypt||1));// Akt IV beginnt im Spielerlauf um Runde 53 (Jahr ~207 v. Chr.)
-  for(const id of['kampanien','lukanien','bruttium','apulien',...(window.NOPO?[]:['insubrien','taurini'])])S.prov[PI[id]].owner=f;S.prov[PI.tarraco].owner=f;
+  for(const id of['kampanien','lukanien','bruttium','apulien',...(window.NOPO?[]:['insubrien','taurini'])])S.prov[PI[id]][OWN()]=f;S.prov[PI.tarraco][OWN()]=f;
   try{refreshOwnership();}catch(e){}
   const h=hero();h.p=PI.kampanien;h.pos=null;h.goal=null;h.st=null;h.mp=maxMP(h);for(const u of h.units)u.men=Math.max(1,Math.round(unitStat(f,u.r,u.v).men*0.65));
   F.hn_besatz='b';F.hn_rhone=1;F.hn_landung=1;F.hn_krieg=Z.t0+3;F.hn_pass=Z.t0+10;F.hn_ankunft={t:Z.t0+14,men:men(h),pct:50};F.hn_jagd=Z.t0+16;F.hn_kelt=60;

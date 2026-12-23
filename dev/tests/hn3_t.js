@@ -27,7 +27,7 @@ await p.evaluate(()=>{window.playCine=(o,d)=>{d&&d();};
  window.evIds=()=>popEv().map(x=>x.E.id);
  window.logs=(n0)=>S.log.slice(n0).map(e=>e.t);
  // Hannibal steht mit voller Stärke in Provinz id (Besitz: Karthago), Zug frei
- window.heroAt=(id,own)=>{const h=hero(),pi=PI[id];if(own)S.prov[pi].owner=S.player;h.p=pi;h.pos=null;h.goal=null;h.mp=85;h.st=null;h.hnPass=undefined;delete h.hnPass;for(const u of h.units)u.men=unitStat(S.player,u.r,u.v).men;return h;};
+ window.heroAt=(id,own)=>{const h=hero(),pi=PI[id];if(own)S.prov[pi][OWN()]=S.player;h.p=pi;h.pos=null;h.goal=null;h.mp=85;h.st=null;h.hnPass=undefined;delete h.hnPass;for(const u of h.units)u.men=unitStat(S.player,u.r,u.v).men;return h;};
  window.romAt=(id,units,gen)=>{const a=scenArmy('rom',PI[id],units,gen||null);a.mp=85;return a;};
  window.RU=n=>{const L=[];for(let i=0;i<n;i++)L.push(i%3===2?['spear','socii']:i%7===6?['cav']:['sword','manipel']);return L;};
  window.clearRom=()=>{for(const a of S.armies)if(a.f==='rom'&&!a.boat)a.units=[];removeEmpty();};
@@ -43,7 +43,7 @@ await p.evaluate(()=>{window.playCine=(o,d)=>{d&&d();};
   if(S.fac[f].gold>400)for(const n of ADJ[h.p]){try{if(canDefect(f,n)&&tryDefect(f,n)){did+='+defect';break;}}catch(e){}}
   return did;};
  window.bigClose=()=>{try{closeModal();}catch(e){}try{S.q=[];}catch(e){}};
- window.reachUp=(id)=>{for(const i of ['taurini','insubrien','cenomanen','aemilia'])if(PI[i]!=null)S.prov[PI[i]].owner=S.player;};
+ window.reachUp=(id)=>{for(const i of ['taurini','insubrien','cenomanen','aemilia'])if(PI[i]!=null)S.prov[PI[i]][OWN()]=S.player;};
 });
 
 // ---- (a) Cannae-Drehbuch: erst mit Schritt 7 (Index 6), Riesenheer in Apulien, marschiert auf Hannibal ----
@@ -77,7 +77,7 @@ const B=await p.evaluate(()=>{const o={};setup();const f=S.player;gotoStep(6);co
  o.note=/Varro und Paullus/.test(planHtml(h));gotoStep(5);o.noteOff=/Varro und Paullus/.test(planHtml(h));gotoStep(6);
  // Rechnung: Hannibal greift Paullus an (Provinz-Schlacht), mit und ohne Umfassung
  const run=(plan,n)=>{let w=0,lau=0;for(let i=0;i<n;i++){setup();gotoStep(6);const hh=heroAt('taurini',true);S.turn++;hnRound();
-   const rr=S.armies.find(x=>x.hnCan&&x.gen.n==='Lucius Aemilius Paullus');S.armies.filter(x=>x.hnCan&&x!==rr).forEach(x=>x.units=[]);rr.p=PI.ligurien;rr.hold=999;S.prov[PI.ligurien].owner='rom';
+   const rr=S.armies.find(x=>x.hnCan&&x.gen.n==='Lucius Aemilius Paullus');S.armies.filter(x=>x.hnCan&&x!==rr).forEach(x=>x.units=[]);rr.p=PI.ligurien;rr.hold=999;S.prov[PI.ligurien][OWN()]='rom';
    hh.p=PI.taurini;hh.plan=plan;hh.mp=85;for(const u of hh.units)u.men=Math.round(u.men*0.6);const res=resolveAttack(hh,PI.ligurien);if(res.win)w++;if(res.lauer)lau++;}return{w:w/n,lau:lau/n};};
  o.fr=run('frontal',60);o.um=run('umfassung',60);
  return o;});
@@ -90,14 +90,14 @@ const C=await p.evaluate(()=>{const o={};
  // Sieg
  setup();let f=S.player,F=hnFl();gotoStep(6);let h=heroAt('taurini',true);S.turn++;hnRound();
  const ca=S.armies.filter(x=>x.hnCan);o.ids=ca.length;const g0=S.fac[f].gold;
- const hit=(r)=>{for(const u of r.units)u.men=Math.max(2,Math.round(u.men*0.05));r.p=PI.ligurien;S.prov[PI.ligurien].owner='rom';h.p=PI.taurini;h.mp=85;return resolveAttack(h,PI.ligurien);};
+ const hit=(r)=>{for(const u of r.units)u.men=Math.max(2,Math.round(u.men*0.05));r.p=PI.ligurien;S.prov[PI.ligurien][OWN()]='rom';h.p=PI.taurini;h.mp=85;return resolveAttack(h,PI.ligurien);};
  const r1=hit(ca[0]);o.w1=r1.win;S.turn++;hnRound();o.prog1=stProg(f,S.story[f].g,S.story[f]);o.flag1=F.hn_can;
  const r2=hit(ca[1]);o.w2=r2.win;S.turn++;hnRound();o.prog2=stProg(f,S.story[f].g,S.story[f]);o.flag2=F.hn_can;
  o.q=evIds();const gb=S.fac[f].gold;storyRound();o.step=S.story[f].i;o.dg=S.fac[f].gold-gb;o.q2=evIds();
  S.turn++;hnRound();o.fabAfter=F.hn_fab!=null;
  // Niederlage (Versuche, bis Rom gewinnt und Hannibals Heer überlebt)
  for(let k=0;k<40;k++){setup();f=S.player;F=hnFl();gotoStep(6);h=heroAt('taurini',true);S.turn++;hnRound();
-  const ca2=S.armies.filter(x=>x.hnCan);const rr=ca2[0];ca2[1].hold=999;rr.p=PI.ligurien;S.prov[PI.ligurien].owner=f;h.p=PI.ligurien;for(const u of h.units)u.men=Math.round(u.men*0.45);
+  const ca2=S.armies.filter(x=>x.hnCan);const rr=ca2[0];ca2[1].hold=999;rr.p=PI.ligurien;S.prov[PI.ligurien][OWN()]=f;h.p=PI.ligurien;for(const u of h.units)u.men=Math.round(u.men*0.45);
   for(let q=0;q<3;q++)rr.units.push(newUnit('rom','sword','manipel'));
   const gunst0=F.hn_gunst;rr.mp=85;const lr=resolveAttack(rr,PI.ligurien);o.tries=k+1;if(!lr.win)continue;
   o.lWin=lr.win;o.lFlag=F.hn_can;o.lHeroAlive=!!hero();
@@ -127,12 +127,12 @@ const D=await p.evaluate(()=>{const o={};
  prep();const r3=romAt('apulien',RU(8),'Fabius Drei');const sm=createArmy(f,PI.daunien,['spear','sword'],1);sm.name='Lockvogel';sm.mp=85;const l3=S.log.length;S.turn++;hnRound();
  o.att3=logs(l3).some(x=>/kleine Heer „Lockvogel“/.test(x));o.heroSafe3=!logs(l3).some(x=>/greift an: Rom ist stark/.test(x));
  // 4. abgefallene Städte: Angriff mit Pause, höchstens zweimal; andere Provinzen des Spielers nicht
- prep();const r4=romAt('daunien',RU(10),'Fabius Vier');S.prov[PI.tarent].owner=f;S.prov[PI.tarent].gar=1;F.hn_abf=[PI.tarent];S.prov[PI.lukanien].owner=f;S.prov[PI.lukanien].gar=1;clearMine();
+ prep();const r4=romAt('daunien',RU(10),'Fabius Vier');S.prov[PI.tarent][OWN()]=f;S.prov[PI.tarent].gar=1;F.hn_abf=[PI.tarent];S.prov[PI.lukanien][OWN()]=f;S.prov[PI.lukanien].gar=1;clearMine();
  r4.hnCool=0;const l4=S.log.length;S.turn++;hnRound();o.abf1=(F.hn_abfN||{})[PI.tarent]||0;o.cd=(F.hn_abfCd||{})[PI.tarent]>S.turn;o.abfMsg=logs(l4).some(x=>/Tarent|Taras/.test(x));
  const luk=S.prov[PI.lukanien].owner===f;
  S.turn++;hnRound();o.abf2=(F.hn_abfN||{})[PI.tarent]||0;o.luk=luk&&S.prov[PI.lukanien].owner===f;
  // Köder: steht Hannibal neben der abgefallenen Stadt, lohnt der Angriff nicht (Verteidigungshilfe)
- prep();const r8=romAt('samnium',RU(6),'Fabius Acht');S.prov[PI.hirpinien].owner=f;S.prov[PI.hirpinien].gar=1;F.hn_abf=[PI.hirpinien];clearMine();r8.hnCool=0;S.turn++;hnRound();o.koeder=(F.hn_abfN||{})[PI.hirpinien]||0;
+ prep();const r8=romAt('samnium',RU(6),'Fabius Acht');S.prov[PI.hirpinien][OWN()]=f;S.prov[PI.hirpinien].gar=1;F.hn_abf=[PI.hirpinien];clearMine();r8.hnCool=0;S.turn++;hnRound();o.koeder=(F.hn_abfN||{})[PI.hirpinien]||0;
  // 5. Marcellus greift an, auch bei Verhältnis < 1,5
  prep();const mq=S.armies.find(x=>x.hnMarc);const mm=mq||romAt('samnium',RU(6),'Marcellus');if(!mq){mm.hnMarc=1;mm.gen.n='Marcus Claudius Marcellus';}else{mm.p=PI.samnium;}
  let fr=1;while(hnRatio(mm,h)<0.8&&fr>0.2){fr-=0.05;for(const u of h.units)u.men=Math.round(unitStat(f,u.r,u.v).men*fr);}
@@ -143,7 +143,7 @@ const D=await p.evaluate(()=>{const o={};
  prep();const r7=romAt('apulien',RU(6),'Fabius Sieben');const l7=S.log.length;S.turn++;hnRound();
  const burnt=[...ADJ[PI.kampanien]].filter(n=>S.prov[n].dv&&S.prov[n].dv.by==='rom');o.burnt=burnt.map(n=>PROV_DEF[n].id);o.burnMsg=logs(l7).some(x=>/verbrennt die Felder/.test(x));o.sev=burnt.length&&dvSev(burnt[0])>0;
  // Hunger in verbrannter Erde (Hannibal steht in Roms Land), kein Hunger mit Winterlager
- prep();clearRom();S.prov[PI.samnium].owner='rom';hnBurn(PI.samnium);h=heroAt('samnium',false);const mh=hnMen(h);S.turn++;hnRound();o.hunger=hnMen(h)<mh;
+ prep();clearRom();S.prov[PI.samnium][OWN()]='rom';hnBurn(PI.samnium);h=heroAt('samnium',false);const mh=hnMen(h);S.turn++;hnRound();o.hunger=hnMen(h)<mh;
  // Kontrolle: Endlosspiel / Caesar: nichts passiert
  startScenario('caesar');try{closeModal();}catch(e){}const cr=S.armies.find(x=>x.f==='rom')||S.armies[0];hnRound();hnFabRound();o.caesar=cr.hnFab==null&&cr.hold==null;
  return o;});
@@ -167,7 +167,7 @@ const E=await p.evaluate(()=>{const o={};
  // zweite Auslösung erst nach 8 Runden
  F.hn_kessel=2;o.cd=F.hn_ochT===S.turn;
  // Kein Kessel, wenn ein Ausgang frei ist
- h=prep();const r2=['samnium','hirpinien'].map(id=>{const a=romAt(id,RU(5),'R'+id);a.hnCool=S.turn+9;return a;});S.prov[PI.latium].owner=S.player;o.free=hnTrap(h)===null;
+ h=prep();const r2=['samnium','hirpinien'].map(id=>{const a=romAt(id,RU(5),'R'+id);a.hnCool=S.turn+9;return a;});S.prov[PI.latium][OWN()]=S.player;o.free=hnTrap(h)===null;
  // Durchbruch
  h=prep();for(const id of['samnium','latium','hirpinien']){const a=romAt(id,RU(2),'S'+id);a.hnCool=S.turn+9;}const r0=hnDurchbruch();o.dbr=typeof r0==='string'&&/Durchbruch/.test(r0);
  return o;});
@@ -274,9 +274,9 @@ ok('Spielstand: Zustand übersteht JSON; Alt-Stand (Schritt 7/8 ohne hn_*-Zustan
 ok('Endlosspiel und Caesar: keine Gunst-Leiste, kein Fabius, kein Sonderwert',!K.endless.on&&!K.endless.fab&&!K.endless.rat&&!K.endless.bar&&K.endless.mul!==1.25&&!K.caesar.fab&&!K.caesar.rat&&!K.caesar.bar,[K.endless,K.caesar]);
 
 // ---- (i) Messung: Bilanz in Italien (Steuern der Provinzen dort minus Unterhalt der Heere dort), ohne und mit drei abgefallenen Städten ----
-const BI=SKIP.includes('BI')?null:await p.evaluate(()=>{const o={};setup();const f=S.player;gotoStep(7);clearRom();clearMine();heroAt('kampanien',false);S.prov[PI.kampanien].owner='rom';
+const BI=SKIP.includes('BI')?null:await p.evaluate(()=>{const o={};setup();const f=S.player;gotoStep(7);clearRom();clearMine();heroAt('kampanien',false);S.prov[PI.kampanien][OWN()]='rom';
  const it=()=>provsOf(f).filter(pi=>HN_ITALY.has(hnReg(pi)));const bil=()=>Math.round(it().reduce((s,pi)=>s+provIncome(pi),0)-income(f).upk);
- o.ohne=bil();o.unterhalt=Math.round(income(f).upk);for(const id of['kampanien','lukanien','tarent']){S.prov[PI[id]].owner=f;S.prov[PI[id]].gar=10;}
+ o.ohne=bil();o.unterhalt=Math.round(income(f).upk);for(const id of['kampanien','lukanien','tarent']){S.prov[PI[id]][OWN()]=f;S.prov[PI[id]].gar=10;}
  o.mit3=bil();o.steuer3=it().reduce((s,pi)=>s+provIncome(pi),0);o.n=it().length;
  // Unterhalt ohne die Regel (zur Kontrolle): Caesar/Endlos zahlen den vollen Unterhalt
  const keep=S.armies.filter(a=>a.f===f);o.halb=hnUpkMul(keep[0]);const savedP=keep[0].p;keep[0].p=PI.contestaner;o.heim=hnUpkMul(keep[0]);keep[0].p=savedP;

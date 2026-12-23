@@ -13,7 +13,7 @@ await p.goto(`http://localhost:${PORT}/imperium.html`,{timeout:300000});await p.
 await p.waitForFunction(()=>!document.querySelector('#loading[data-gate]'),null,{timeout:120000}).catch(()=>{});
 await p.evaluate(()=>{newGame('rom');loadGame(S);window.picMsg=()=>{};closeModal();try{document.getElementById('tut').hidden=true;}catch(e){}const me=S.player;S.turn=40;S.fac[me].gold=5000;S.diff=1;
   const caps=new Set(PLAYABLE.filter(f=>f!==me&&alive(f)).map(f=>capitalOf(f)));const seen=new Set(provsOf(me));let q=[...seen];
-  while(q.length&&provsOf(me).length<50){const nq=[];for(const pi of q)for(const n of ADJ[pi]){if(seen.has(n)||!isAct(n)||isSeaLink(pi,n))continue;seen.add(n);if(caps.has(n))continue;S.prov[n].owner=me;S.prov[n].unrest=0;nq.push(n);if(provsOf(me).length>=50)break;}q=nq;}
+  while(q.length&&provsOf(me).length<50){const nq=[];for(const pi of q)for(const n of ADJ[pi]){if(seen.has(n)||!isAct(n)||isSeaLink(pi,n))continue;seen.add(n);if(caps.has(n))continue;S.prov[n][OWN()]=me;S.prov[n].unrest=0;nq.push(n);if(provsOf(me).length>=50)break;}q=nq;}
   try{checkElimination();}catch(e){}refreshOwnership();refresh();S.pk1L=null;vmRound();openHof('pol');});
 await p.waitForTimeout(1500);await p.waitForFunction(()=>document.getElementById("loading").hidden||!document.querySelector("#loading[data-gate]"),null,{timeout:120000}).catch(()=>{});await p.waitForTimeout(1500);
 await p.evaluate(()=>{const t=document.querySelector('.rktile');if(t)t.scrollIntoView({block:'start'});});await p.waitForTimeout(400);

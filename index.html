@@ -14615,6 +14615,7 @@ const RUL_TRAITS={
 // v271 (22.12.): Ton der Schlacht: Musik nach Volk und Epoche (22 vorhandene Stücke), Rammbock, Leitern, Torbruch, Mauersturz, Steintreffer, Katapult, Feuer, Sturmglocke/Tempelgong, Feldtrommeln, Donner; ferne Geräusche dumpfer und später; Musik tritt im Getümmel zurück; vier Dateien gleichzeitig laden.
 // v272 (23.12.): Neue Geschichte „Die Republik“ (SCEN.republik, Kürzel rm*): Akt I Samniten und Sentinum, Akt II Pyrrhus, Akt III Sizilien; jährliche Konsulwahl mit Versprechen und Aushebung, Bundesgenossen, Triumph, Zermürbung, Enterbrücke. Roms Herrschertitel im Stadtstaat ist Konsul statt Princeps.
 // v273 (23.12.): Sechs eigene Bilder für „Die Republik“ (pk_rom).
+// v274 (23.12.): Erklärtexte (langes Drücken) für die Reiter in Wirtschaft und Hof; Belagerungen ohne Heer enden sofort.
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
@@ -19753,6 +19754,7 @@ function newRound(){try{advisorHints();}catch(e){}try{if(season()===0||!S.harv)h
   for(const f of PLAYABLE)if(alive(f)){try{govRound(f);}catch(e){console.warn('Statthalter',e);}}
   try{if(!S.mp&&alive(S.player)){hofRound2(S.player);ratRound(S.player);}}catch(e){console.warn('Rat',e);}
   try{freeRound();}catch(e){console.warn('Freie',e);}
+  for(const k in S.sieges||{}){const g=S.sieges[k];if(g&&!getArmy(g.aid))delete S.sieges[k];}   // Belagerungen ohne Heer (vernichtet oder zusammengelegt) sofort beenden
   S.turn++;if(S.scen&&SCEN[S.scen.id]){const D=SCEN[S.scen.id];S.year=D.year+Math.floor((S.turn-S.scen.t0)*(D.ypt||1))+(S.scen.yoff||0);if(D.year<0&&S.year>=0)S.year+=1;}else{const E=EPOCHS[ep()],N=EPOCHS[ep()+1];let st=E.ypt;if(N){const cap=N.year-E.ypt,rem=cap-S.year;if(rem<=E.ypt*4)st=Math.max(0,Math.min(E.ypt,Math.ceil(rem/4)));S.year=Math.min(S.year+st,cap);}else S.year+=st;if(S.year===0)S.year=1;}
   try{oasEvents();}catch(e){console.warn('Ostasien',e);}
   checkEpoch();
@@ -24194,7 +24196,9 @@ function helpText(el){const h=el.closest('[data-help]');if(h&&h.dataset.help)ret
   for(const k of helpKeys(el)){let v=HELP_ACT[k];if(v==null)continue;try{if(typeof v==='function')v=v(el,k);}catch(e){v=null;}if(v)return String(v);}
   const ti=el.getAttribute('title')||(el.closest('[title]')||{}).title;if(ti&&ti.length>3)return ti;
   const sm=el.querySelector&&el.querySelector('small');if(sm&&sm.textContent.trim().length>3)return sm.textContent.trim();
-  return null;}
+  return el.closest('#modal')?HELP_NAV[(el.textContent||'').trim()]||null:null;}
+const HELP_NAV={Schatzkammer:'Was Gold bringt und was es kostet: Steuern, Handel, Sold und Gebäude.',Waren:'Was dein Reich herstellt, verbraucht und lagert, und woran es fehlt.',Siedlungen:'Alle Städte auf einen Blick: Aufgabe, Ordnung, Wachstum und Bauten.',Handel:'Handelsrouten, Partner und Lieferaufträge.',
+  'Ämter':'Wer dein Reich mitregiert. Gute Leute in den richtigen Ämtern bringen Boni.',Statthalter:'Wer die Regionen verwaltet, wie treu er ist und was er dort bewirkt.','Stände':'Welche Gruppen im Reich Einfluss haben und was sie zufrieden macht.',Parteien:'Welche Gruppen im Reich Einfluss haben und was sie zufrieden macht.','Stände und Völker':'Welche Gruppen und Völker im Reich Einfluss haben und was sie zufrieden macht.',Familie:'Dein Herrscherhaus: Erben, Ehen und das Gesetz der Nachfolge.',Feldherren:'Deine Heerführer mit Fähigkeiten, Gefolge und Verletzungen.',Geheimes:'Spione, Gesandte und andere verdeckte Aufträge.',Agenten:'Spione, Gesandte und andere verdeckte Aufträge.',Glaube:'Religion, Tempel und Bekehrung.',Rat:'Was als Nächstes ansteht.'};
 function helpLabel(el){const c=el.cloneNode(true);c.querySelectorAll('small,img,svg,.crest').forEach(x=>x.remove());let t=(c.textContent||'').replace(/\s+/g,' ').trim();if(!t)t=(el.getAttribute('aria-label')||el.title||'').trim();const i=t.indexOf(' · ');if(i>3)t=t.slice(0,i);return t.replace(/^[^\p{L}\p{N}]+/u,'').slice(0,60);}
 (()=>{const SEL='button,[data-act],[data-help],.arow,.rcard,.stb,.kindopt',OLD='#top button,#top [role=button],#modeBtn,#endMed,#northBtn';
   let tm=null,card=null,sw=false,swT=null,sx=0,sy=0;
