@@ -370,7 +370,7 @@ const ECHT_ROLLE={   // Echtzeit-Grundwerte je Kampagnenrolle (Gehen/Laufen in m
 /* Waffenarten des Fernkampfs (reich m · nachl [min,max] s · vorrat je Mann · schaden · moral = Zusatzabzug je Treffer · wurfT Zeitpunkt des Abwurfs im Clip
    · v Fluggeschwindigkeit m/s · weich = Plänkler weicht, wenn Nahkämpfer näher als m · rueck = so weit weicht er zurück) */
 const ECHT_FERN={
-  speer:{typ:'speer',reich:30,nachl:[4,6],vorrat:5,schaden:1.6,moral:.5,clip:'speerwurf',wurfT:.55,v:24,weich:14,rueck:22},
+  speer:{typ:'speer',reich:48,nachl:[4,6],vorrat:7,schaden:2.2,moral:.7,clip:'speerwurf',wurfT:.55,v:30,weich:18,rueck:28,schildW:.85},
   pfeil:{typ:'pfeil',reich:110,nachl:[3,4.5],vorrat:20,schaden:1.0,moral:.3,clip:'bogen',wurfT:.72,v:55,weich:20,rueck:30},   // Kompositbogen (E2, 30.10.)
   bolzen:{typ:'bolzen',reich:220,nachl:[8,10],vorrat:4,schaden:4.5,moral:1,clip:'bogen',wurfT:.72,v:70,weich:0,rueck:0,streu:.3,schildW:.25,durch:true},   // Torsionsgeschütz (R6, 31.10.): Bolzen, Schild hilft wenig, trifft ggf. noch einen Nachbarn
   kugel:{typ:'kugel',reich:85,nachl:[11,15],vorrat:16,schaden:2.7,moral:.9,clip:'bogen',wurfT:.735,v:190,weich:0,rueck:0,streu:1.15,schildW:.12},   // Muskete (22.12.): langsam zu laden, durchschlägt Schilde, erschüttert
@@ -408,7 +408,7 @@ const FAEH_TEXT={
   keil:'Keil: die Reiter formieren sich zur Spitze. Der Ansturm wiegt ein Viertel mehr (×1,25), die Abwehr sinkt (×0,85), solange der Keil steht.',
   schildwall:'Schildwall: die Einheit hält die Stellung. Abwehr von vorn ×1,2, Reiteransturm von vorn nur noch ×0,5 – aber kein Laufen.',
   salve:'Salve: einmal je Schlacht wirft jeder Mann seinen Speer oder feuert seine Muskete auf die nächste Einheit (Speer 32 m, Muskete 55 m, nicht im Nahkampf).'};
-const SALVE_F={typ:'speer',reich:32,nachl:[.6,1.8],vorrat:1,schaden:1.3,moral:.4,clip:'speerwurf',wurfT:.55,v:24,weich:0,rueck:0};
+const SALVE_F={typ:'speer',schildW:.9,reich:32,nachl:[.6,1.8],vorrat:1,schaden:1.3,moral:.4,clip:'speerwurf',wurfT:.55,v:24,weich:0,rueck:0};
 const SALVE_K={typ:'kugel',reich:58,nachl:[.4,1.4],vorrat:1,schaden:2.4,moral:.9,clip:'bogen',wurfT:.735,v:190,weich:0,rueck:0,streu:1.1,schildW:.12},salveF=u=>PULVER_PAK[u.def.pakId]?SALVE_K:SALVE_F;
 const ECHT_RANG=[{n:'Rekruten',b:0,m:0},{n:'Erprobt',b:.05,m:5},{n:'Veteranen',b:.1,m:10},{n:'Elite',b:.15,m:15},{n:'Legendär',b:.2,m:25}];   // wie RANKS der Kampagne
 const STUFE_NAME=['einfach','verbessert','beste'];
@@ -2191,6 +2191,7 @@ const sActT=new Float32Array(N),sAT=new Float32Array(N),sDur=new Float32Array(N)
 const sKit=new Uint8Array(N),sUnit=new Uint8Array(N),sSide=new Uint8Array(N),sSt=new Uint8Array(N),sAct=new Uint8Array(N),sSlot=new Uint8Array(N),sMov=new Uint8Array(N);
 const sDeath=new Uint8Array(N),sOut=new Uint8Array(N),sPh=new Uint8Array(N),sNAtt=new Uint8Array(N),sJub=new Uint8Array(N);
 const sCur=new Int8Array(N),sFoe=new Int16Array(N),sAtt=new Int16Array(N),sTgt=new Int16Array(N),sFace=new Int16Array(N),sCell=new Int32Array(N),sNext=new Int16Array(N);
+const sSpk=new Uint8Array(N);   // im Schild steckende Wurfspeere (23.12.): ein beschwerter Schild deckt schlechter
 const sAmmo=new Uint8Array(N),sVar=new Uint8Array(N),sAX=new Float32Array(N),sAZ=new Float32Array(N);   // Fernkampf: Vorrat, Clip-Variante (b), Zielpunkt des Wurfs
 const sAn=new Float32Array(N*12);   // je Soldat: [row,len,start,spd, rowAlt,lenAlt,startAlt,spdAlt, loop,loopAlt,blendStart, -]
 /* Reiterei: Pferd und Reiter teilen sich einen Platz (Ort, Richtung, Tempo); das Pferd hat eigenen Clipzustand pAn (wie sAn) */
@@ -2277,7 +2278,7 @@ function einheitenAnlegen(){
       sKit[id]=KITIX[r.paket];sUnit[id]=i;sTon.fill(-1,id*4,id*4+4);if(!K.ele)tonSetzen(id,u);sSide[id]=side;sSt[id]=r.verst?S_WEG:S_FORM;sAct[id]=0;sSlot[id]=s;u.occ[s]=id;sMov[id]=0;sFoe[id]=-1;sAtt[id]=-1;sTgt[id]=-1;sFace[id]=-1;
       sJit[id]=.88+Math.random()*.24;sJX[id]=(Math.random()-.5)*.5;sJZ[id]=(Math.random()-.5)*.5;sJR[id]=(Math.random()-.5)*.14;
       sOX[id]=sOZ[id]=sNg[id]=sGest[id]=sDreh[id]=0;sScheu[id]=0;sGT[id]=Math.random()*5;sWild[id]=u.gat==='wild'&&Math.random()<.55?.6+Math.random()*2.2:0;
-      sHP[id]=K.hp;sFat[id]=0;sFrei[id]=0;sDelay[id]=0;sCool[id]=K.fern?Math.random()*K.fern.nachl[1]:Math.random()*.8;sAmmo[id]=K.fern?K.fern.vorrat:0;sVar[id]=Math.random()<.5?1:0;sRet[id]=Math.random()*.2;sBackT[id]=Math.random()*2;
+      sHP[id]=K.hp;sSpk[id]=0;sFat[id]=0;sFrei[id]=0;sDelay[id]=0;sCool[id]=K.fern?Math.random()*K.fern.nachl[1]:Math.random()*.8;sAmmo[id]=K.fern?K.fern.vorrat:0;sVar[id]=Math.random()<.5?1:0;sRet[id]=Math.random()*.2;sBackT[id]=Math.random()*2;
       sPX[id]=NOGOAL;sPZ[id]=0;sVX[id]=sVZ[id]=0;sKX[id]=sKZ[id]=0;sJub[id]=0;sNAtt[id]=0;sFOff[id]=0;sFA[id]=0;sFSp[id]=1;
       sRt[id]=K.reit?1:0;sRad[id]=K.ele?1.6:K.reit?.75:.375;sCh[id]=0;sRush[id]=0;sImp[id]=0;pT[id]=0;sSd[id]=K.ele?-1:Math.random()<.5?1:-1;pCur[id]=-1;
       sMk[id]=K.reit?(K.ele?EFK:PFK):255;sPanK[id]=0;sPan[id]=0;sTr[id]=0;sTw[id]=0;sTT[id]=0;sHurt[id]=0;
@@ -2810,8 +2811,8 @@ function geschossAufprall(q){
   const j=best,Ud=U[sUnit[j]],Kd=Ud.def;
   if(WA&&Ud.wehr&&F.typ!=='kanone'&&Math.random()<.5){G.abgewehrt++;ereignis('abgewehrt',sX[j],sZ[j]);return;}   // Zinnen decken
   const von=Math.abs(wrap(Math.atan2(gSX[q]-sX[j],gSZ[q]-sZ[j])-sR[j]));
-  if(Kd.schild>0&&von<SCHILD_WINKEL&&sSt[j]!==S_FLIEH&&sAct[j]!==A_TREFFER&&Math.random()<Kd.schild*(F.schildW||1)){   // Schild fängt es ab
-    G.abgewehrt++;ereignis('abgewehrt',sX[j],sZ[j]);
+  if(Kd.schild>0&&von<SCHILD_WINKEL&&sSt[j]!==S_FLIEH&&sAct[j]!==A_TREFFER&&Math.random()<Kd.schild*(F.schildW||1)*(1-.3*Math.min(2,sSpk[j]))){   // Schild fängt es ab
+    G.abgewehrt++;if(F.typ==='speer'&&sSpk[j]<9)sSpk[j]++;ereignis('abgewehrt',sX[j],sZ[j]);
     if(sAct[j]===A_NIX){const dur=setClip(j,C.abwehr_schild,sJit[j],true);sAct[j]=A_REAKT;sActT[j]=dur;sFace[j]=-1;sKX[j]=sKZ[j]=0;}
     return;
   }

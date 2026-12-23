@@ -1,4 +1,4 @@
-# Strategie und Roadmap (23.12.2026, Entwurf für Moritz, noch nicht freigegeben)
+# Strategie und Roadmap (23.12.2026, von Moritz freigegeben 23.12. 20:27)
 Fasst zusammen: `ist_oberflaeche.md`, `ist_systeme.md`, `ist_kartengrafik.md`, `ist_schlacht.md`, `konzept_oberflaeche.md`, `konzept_mechanik.md`, Spieltest 23.12. abends.
 
 ## Ziel
@@ -28,6 +28,3 @@ Jeder Schritt ist einzeln spielbar und wird einzeln veröffentlicht.
 ## Leitplanken
 Grundprinzip bleibt. Kein Kontrollverlust, keine Autoverwaltung, kein Straßenziehen. Neu ersetzt alt ganz. Balance nur mit Messung. Flüssigkeit auf dem iPad geht vor Detail: nach jedem Grafikpaket Rückmeldung vom Gerät abwarten.
 
-## Offene Entscheidungen
-1. Reihenfolge so in Ordnung?
-2. Einfache Starttruppen (Schritt 2)?

@@ -343,3 +343,4 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - v297 (23.12.): Städte mit gewachsenem Umriss auf ebenem Grund, Tore an den Landstraßen; Schlacht mit Eigenleben und tieferem Klang. iPad: v296 laut Moritz flüssig, v297 nicht getestet.
 - v298 (23.12.): Feuer und Rauch auf der Karte neu, Kompass neben den Ortssymbolen. iPad nicht getestet.
 - v299 (23.12.): Arena, Heerlager, gemeinsamer Baugrund benachbarter Städte. iPad nicht getestet.
+- v300 (23.12.): Landboden als Luftbild, Häfen am Ufer, Wurfspeere stärker. iPad nicht getestet.
