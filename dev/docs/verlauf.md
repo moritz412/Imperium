@@ -313,3 +313,4 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - Neue Geschichte „Die Republik“ in drei Akten; Bot gewinnt sie in 48 Runden ohne Fehler (vor der Umstellung der Kosten, danach bis Akt II geprüft). Sechs eigene Bilder.
 - Testsatz: 25 Tests auf `[OWN()]=` umgestellt. Keil: Schaden des Ansturms gestreut (±25 %, Mittel unverändert), Messung je 8 Läufe: Keil 1,35 → 1,65, Schildwall 0,80 → 0,56 je Stoß; Ballisten 50 Treffer von 96.
 - Nicht getestet: echtes iPad, Bildrate, Klang.
+- v276: Die Republik konnte in Akt III stecken bleiben (Verbündete auf den Zielprovinzen). Behoben; danach ein Durchgang von Anfang an und einer ab Akt III jeweils bis zum Ende gespielt (Bot).

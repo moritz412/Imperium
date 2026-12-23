@@ -56,7 +56,8 @@ await p.evaluate(()=>{
     for(let j=0;j<300&&(busy||!mOpen());j++){await sl(40);if(mOpen())break;}
     for(let j=0;j<5&&mOpen();j++){answer('kampf');await sl(40);}break;}
    else if(/Krieg|Frieden mit/.test(t)&&bs.find(x=>/Krieg erklären/.test(x.textContent))){bs.find(x=>/Krieg erklären/.test(x.textContent)).click();res='krieg';await sl(80);}
-   else answer('weg');}
+   else{res='nichts';BOT.weg=mText().slice(0,160);answer('weg');}}
+  if(res==='nichts'){const o=S.prov[pi].owner;res='nichts ['+(BOT.weg||'')+'| Meldung: '+[...document.querySelectorAll('.toast,#toast')].map(e=>e.textContent).join('/').slice(0,160)+'| '+o+' '+(o?dip(f,o).st:'')+' mp'+a.mp+' '+PROV_DEF[a.p].id+']';BOT.weg='';}
   return res;};
  // Heer zum Ziel: Schritt für Schritt (jeder Hop ist ein Marsch- oder Angriffsbefehl), solange Bewegung übrig ist
  window.stepTo=async(h,path)=>{let hops=0;while(path&&path.length&&h.mp>0&&hops++<7&&!h.hnPass&&h.units.length){const nx=path[0];if(h.p===nx){path.shift();continue;}const o=S.prov[nx].owner,own=o===S.player;
@@ -87,7 +88,7 @@ for(let r=1;r<=RUNDEN;r++){
    let path=(st===3||st===6||st===7)&&!kern.length?bfs(h.p,i=>sen.includes(i)):need?bfs(h.p,i=>need.some(id=>PI[id]===i)&&S.prov[i].owner!==f):null;
    if(!path&&need&&need.includes('messana')&&S.prov[PI.messana].owner!==f){if(h.p===PI.bruttium)path=[PI.messana];else path=bfs(h.p,i=>i===PI.bruttium);}
    if(st===12&&S.prov[PI.messana].owner===f&&S.prov[PI.lilybaeum].owner!==f)path=h.p===PI.messana?[PI.lilybaeum]:h.p===PI.bruttium?[PI.messana,PI.lilybaeum]:(bfs(h.p,i=>i===PI.bruttium)||[]).concat([PI.messana,PI.lilybaeum]);
-   if(!path||!path.length){if(need)acts.push('kein Weg');continue;}
+   if(!path||!path.length){if(need)acts.push('kein Weg ('+['samnium','hirpinien','apulien','tarent','lukanien','bruttium'].filter(k=>S.prov[PI[k]].owner!==f).map(k=>k+':'+S.prov[PI[k]].owner)+')');continue;}
    const nx=path[path.length-1];let q=9;const prev=path.length>1?path[path.length-2]:h.p;
    if(path.length>1){if(S.prov[prev].owner===f){marchTo(h,path.includes(PI.messana)&&h.p!==PI.bruttium&&h.p!==PI.messana?PI.bruttium:prev);for(let j=0;j<4&&mOpen();j++){answer('m');await sl(40);}}else{await stepTo(h,path.slice(0,1));}}
    if(ADJ[h.p].has(nx)&&h.mp>0){try{const c=startAttackCtx(h,nx).res;q=c.att/Math.max(1,c.def);}catch(e){}if(q>1.05){acts.push('Angriff '+PROV_DEF[nx].id+' '+q.toFixed(2)+' '+await attack(h,nx));}else acts.push('warte '+q.toFixed(2));}}
