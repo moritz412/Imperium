@@ -16562,7 +16562,7 @@ function fleetSeaPos(pi){if(FLEETPOS[pi])return FLEETPOS[pi];const c=CAP[pi];let
   for(let r=0.3;r<3.2&&!best;r+=0.25)for(let k=0;k<20;k++){const a=k/20*Math.PI*2,x=c.x+Math.cos(a)*r,z=c.z+Math.sin(a)*r;const Wc=worldAt(x,z);if(!isLandTex(x,z)&&!isLandTex(x+0.15,z)&&!isLandTex(x-0.15,z)&&!isLandTex(x,z+0.15)&&!isLandTex(x,z-0.15)&&heightAt(x,z)<0.06&&(!Wc||!Wc.cd||Wc.cd(x,z)<-4)){best={x,z};break;}}
   if(!best)for(let r=0.3;r<3.2&&!best;r+=0.25)for(let k=0;k<20;k++){const a=k/20*Math.PI*2,x=c.x+Math.cos(a)*r,z=c.z+Math.sin(a)*r;if(!isLandTex(x,z)&&!isLandTex(x+0.15,z)&&!isLandTex(x-0.15,z)){best={x,z};break;}}
   return FLEETPOS[pi]=best||{x:c.x+0.6,z:c.z+0.6};}
-function makeFleetTok(fl){const g=new THREE.Group();const ships=[];const fe=clamp(fl.e!=null?fl.e:ep(),0,4),SG0=SHIPLIB.get(fe,false);let SG=SG0;try{if(GFX.q!=='leicht'){const sid=shipOf(fl.f,fe),Q=shipGeo(sid,SG0);if(Q)SG=Q;}}catch(er){}for(let k=0;k<3;k++){const m=new THREE.Group();m.add(new THREE.Mesh(SG.b,VCMAT));m.add(new THREE.Mesh(SG.f,FMAT[fl.f]||FMAT.frei));m.scale.setScalar(k?0.36:0.42);m.position.set([0,-0.24,0.22][k],0.005,[0,0.2,0.16][k]);m.rotation.y=0.6+(k?0.15*k:0);g.add(m);ships.push(m,m);}
+function makeFleetTok(fl){const g=new THREE.Group();const ships=[];const fe=clamp(fl.e!=null?fl.e:ep(),0,4),SG0=SHIPLIB.get(fe,false);let SG=SG0;try{if(GFX.q!=='leicht'){const sid=shipOf(fl.f,fe),Q=shipGeo(sid,SG0);if(Q)SG=Q;}}catch(er){}for(let k=0;k<3;k++){const m=new THREE.Group();m.add(new THREE.Mesh(SG.b,VCMAT));m.add(new THREE.Mesh(SG.f,FMAT[fl.f]||FMAT.frei));{const kw=KIEL();kw.scale.setScalar(0.62);kw.position.y=0.004;m.add(kw);}m.scale.setScalar(k?0.36:0.42);m.position.set([0,-0.24,0.22][k],0.005,[0,0.2,0.16][k]);m.rotation.y=0.6+(k?0.15*k:0);g.add(m);ships.push(m,m);}
   const ring=new THREE.Mesh(new THREE.RingGeometry(0.3,0.35,32).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:'#f0d080',transparent:true,opacity:0.85,depthWrite:false}));ring.position.y=0.012;ring.visible=false;g.add(ring);
   scene.add(g);const chip=document.createElement('button');chip.className='achip fchip';chip.style.setProperty('--c',FACTIONS[fl.f].color);
   chip.dataset.help='Flotte. Mit gewähltem Heer antippen: einschiffen. Mit Ladung eine Küstenprovinz antippen: anlanden.';chip.addEventListener('click',e=>{e.stopPropagation();if(performance.now()-suppressClick<400)return;onFleetChip(fl.id);});labelsEl.appendChild(chip);return{g,chip,ships,ring,seed:Math.random()*6};}
@@ -20165,6 +20165,9 @@ const TF=STIMMUNG+`uniform sampler2D map,pid,pal,det,aux,bod;uniform vec2 wsz,ts
     vec2 W=vUv*wsz;
     vec4 pv=texture2D(pid,vUv);float id=floor(pv.r*255.0+0.5)+floor(pv.g*255.0+0.5)*256.0,nb=floor(pv.b*255.0+0.5)+floor(pv.a*255.0+0.5)*256.0;
     vec4 ax=texture2D(aux,vUv);float dd=abs(ax.r*9.0-1.0),cd=(ax.b-0.5)*32.0;
+    if(abs(cd)<6.0){vec2 o1=vec2(1.3,0.6)/tsz,o2=vec2(-0.6,1.3)/tsz;
+      cd=cd*0.2+((texture2D(aux,vUv+o1).b+texture2D(aux,vUv-o1).b+texture2D(aux,vUv+o2).b+texture2D(aux,vUv-o2).b)*0.25-0.5)*25.6;   // Treppen glätten
+      cd+=(texture2D(bod,W*0.47+0.11).g-0.5)*2.3+(texture2D(bod,mat2(0.8,0.6,-0.6,0.8)*W*1.7).g-0.5)*0.85+(texture2D(bod,W*4.3).r-0.5)*0.32;}
     if(id<65533.5&&dd<4.0){vec2 tp=vUv*tsz-0.5,fq=fract(tp),b0=(floor(tp)+0.5)/tsz,e1=vec2(1.0/tsz.x,0.0),e2=vec2(0.0,1.0/tsz.y);
       float s00=bsd(b0,id,dd),s10=bsd(b0+e1,id,dd),s01=bsd(b0+e2,id,dd),s11=bsd(b0+e1+e2,id,dd);
       float sd=mix(mix(s00,s10,fq.x),mix(s01,s11,fq.x),fq.y);
@@ -20195,10 +20198,22 @@ const TF=STIMMUNG+`uniform sampler2D map,pid,pal,det,aux,bod;uniform vec2 wsz,ts
      else if(uSea<1.5){lc=mix(lc,lc*vec3(1.05,1.02,0.88),0.55);}
      else if(uSea<2.5){lc=mix(lc,lc*vec3(1.06,0.93,0.78),0.55*smoothstep(28.0,38.0,al));}
      else{float sn=max(smoothstep(44.0,52.0,al+(dn-0.5)*5.0),smoothstep(0.32,0.6,vW.y+(dn-0.5)*0.1)*smoothstep(28.0,36.0,al));lc=mix(lc*vec3(0.9,0.9,0.93),vec3(0.9,0.92,0.96)*(0.86+0.14*dn),sn*0.88);}}
-    {float bk=cd+(b2.r-0.5)*2.2;float str=(1.0-smoothstep(0.5,2.4,bk))*(1.0-smoothstep(0.02,0.10,vW.y));
-     lc=mix(lc,vec3(0.60,0.53,0.41)*(0.8+0.4*b1.r),str*0.85);lc*=1.0-0.42*(1.0-smoothstep(0.0,0.55,cd));}
+    float kueste=0.0,fels=0.0;
+    if(cd>-3.0&&cd<4.5){
+      float zug=texture2D(det,W*0.043+0.21).r*0.6+texture2D(det,W*0.11).r*0.4;   // welche Küstenabschnitte felsig sind
+      fels=clamp(smoothstep(0.64,0.70,zug)+smoothstep(0.12,0.3,vW.y)*smoothstep(0.46,0.6,zug)+smoothstep(0.16,0.3,1.0-normalize(vN).y)*0.7,0.0,1.0);
+      kueste=1.0-smoothstep(0.6+b2.g*1.3,1.4+b2.g*1.6+b1.r*0.5,cd);
+      vec3 sand=mix(vec3(0.56,0.50,0.38),vec3(0.68,0.62,0.48),b3.g)*(0.9+0.2*b1.r);
+      sand*=1.0-0.16*smoothstep(0.62,0.7,texture2D(bod,W*3.1).g)+0.05*sin(cd*9.0+b2.r*7.0);   // Kiesflecken und Spülsaum
+      sand=mix(sand,sand*vec3(0.56,0.57,0.58),1.0-smoothstep(0.45,1.0,cd+(b1.r-0.5)*0.4));   // nass
+      vec4 fb=texture2D(bod,W*1.9+0.5);float blk=fb.g*0.6+b1.r*0.4;
+      vec3 stein=mix(vec3(0.21,0.215,0.20),vec3(0.55,0.55,0.50),smoothstep(0.3,0.75,blk+(fb.a-0.5)*0.9));
+      stein*=1.0-0.5*(1.0-smoothstep(0.05,0.45,cd));stein=mix(stein,vec3(0.30,0.32,0.18),smoothstep(0.55,0.7,b3.g)*smoothstep(0.7,1.6,cd));
+      lc=mix(lc,mix(sand,stein,fels),kueste*0.94);
+      lc=mix(lc,lc*vec3(0.78,0.88,0.66),(1.0-kueste)*(1.0-smoothstep(2.0,4.5,cd))*smoothstep(0.45,0.65,b2.g)*0.6);   // Strandhafer und Gestrüpp dahinter
+    }
     vec3 lc0=lc;
-    float fm=ax.g;
+    float fm=ax.g*(1.0-kueste)*smoothstep(1.2,2.8,cd)*(1.0-smoothstep(0.012,0.055,1.0-normalize(vN).y));   // keine Felder an Hängen und am Strand
     if(fm>0.02){
       vec2 wq=W+(vec2(texture2D(det,W*0.0675).r,texture2D(det,W*0.0612+0.5).r)-0.5)*0.10;
       // Gewanne (Voronoi) mit Streifenfeldern; ab der Neuzeit größere, eingehegte Schläge (22.12.)
@@ -20237,6 +20252,7 @@ const TF=STIMMUNG+`uniform sampler2D map,pid,pal,det,aux,bod;uniform vec2 wsz,ts
     float rk=smoothstep(0.24-0.10*mtn,0.46-0.16*mtn,slope+(bh-0.02)*0.10)*smoothstep(0.03,0.09,vW.y);
     rk=max(rk,gK*smoothstep(0.30,0.62,gR)*0.85);
     rk=max(rk,smoothstep(2.6,0.6,cd)*step(0.0,cd)*smoothstep(0.1,0.22,vW.y)*smoothstep(0.06,0.16,slope));
+    rk*=1.0-kueste*(1.0-fels);
     float strata=0.5+0.5*sin(vW.y*95.0+dn*5.0+texture2D(det,W*0.9).r*3.0);
     vec3 rockC=mix(vec3(0.47,0.45,0.41),vec3(0.70,0.67,0.61),dn)*(0.94+0.09*strata);rockC=mix(rockC,base*1.1,0.18);rockC*=mix(1.0,0.60+0.72*gR,gK);
     rockC*=mix(1.0,0.72,smoothstep(0.45,0.75,slope)*smoothstep(0.55,0.75,texture2D(det,W*2.3).r));
@@ -20252,25 +20268,49 @@ const TF=STIMMUNG+`uniform sampler2D map,pid,pal,det,aux,bod;uniform vec2 wsz,ts
     vec3 Lf=amb*uAmbC+uSunC*dif*0.98*shd*(0.75+0.25*ao)*(1.0-cld);lc*=Lf;pc*=Lf;
     float sd=max(0.0,-cd);
     float dw=texture2D(det,W*0.05).r-0.5;float lb=dot(texture2D(map,vUv+vec2(dw,-dw)*0.004,3.5).rgb,vec3(0.3,0.59,0.11));
-    float dep=smoothstep(0.08,0.5,1.0-lb*2.2);dep=mix(dep,max(dep,smoothstep(3.0,18.0,sd)),0.55);
-    vec3 wc=mix(vec3(0.225,0.375,0.415),vec3(0.135,0.235,0.29),dep);
-    {float mw=texture2D(det,W*0.013+0.7).r;wc*=0.93+0.14*mw;}
-    wc=mix(wc,vec3(0.18,0.40,0.43),(1.0-smoothstep(0.0,5.0,sd))*0.55);
-    wc=mix(wc,vec3(0.47,0.58,0.49),(1.0-smoothstep(0.0,1.2,sd))*0.38);
-    float w1=texture2D(det,W*0.27+vec2(time*0.004,time*0.003)).r,w2=texture2D(det,W*0.19+vec2(-time*0.003,time*0.004)).r;
-    float wf=1.0-smoothstep(0.012,0.05,length(fwidth(W)));
-    vec2 ws1=texture2D(bod,W*0.36+vec2(time*0.010,time*0.006)).ba-0.5,ws2=texture2D(bod,Wr*0.83+vec2(-time*0.012,time*0.009)).ba-0.5;
-    vec3 wn=normalize(vec3((w1-0.5)*0.2*wf,1.0,(w2-0.5)*0.2*wf)+vec3(ws1.x+ws2.x*0.7,0.0,ws1.y+ws2.y*0.7)*0.9);
-    wc*=0.9+0.55*max(0.0,dot(wn,sunDir)-0.42)+0.16*(ws1.x+ws2.y);
+    float dep=smoothstep(0.08,0.5,1.0-lb*2.2);dep=mix(dep,max(dep,smoothstep(3.0,15.0,sd)),0.62);
+    float g1=texture2D(det,W*0.013+0.7).r,g2=texture2D(det,Wr*0.031+0.2).r,g3=texture2D(det,W*0.083+vec2(time*0.0009,0.0)).r;
+    vec3 wc=mix(vec3(0.150,0.288,0.335),vec3(0.062,0.138,0.215),dep);
+    wc*=1.0+0.3*(g1-0.6)+0.16*(g2-0.6);                                              // Strömungen und Untergrund
+    wc=mix(wc,vec3(0.135,0.335,0.355),(1.0-smoothstep(0.0,6.0,sd+(g3-0.6)*5.0))*0.7);   // Türkis im Flachen
+    wc=mix(wc,vec3(0.36,0.47,0.40),(1.0-smoothstep(0.0,1.6,sd))*0.6);
+    wc=mix(wc,wc*0.62,smoothstep(0.55,0.68,b3.g*0.5+b2.g*0.5)*(1.0-smoothstep(1.0,4.0,sd)));   // Seegras und Riffe
+    float pxw=length(fwidth(W)),wf=1.0-smoothstep(0.012,0.05,pxw);
+    // gerichtete Dünung in vier Größen: Sinuszüge quer zum Wind, durch Rauschen verzogen und in Gruppen an- und abschwellend
+    vec2 wg=vec2(0.0);float kamm=0.0;
+    {float vz=(texture2D(det,W*0.052).r-0.6)*14.0+(g3-0.6)*7.0;
+     vec2 d0=vec2(0.80,0.60),d1=vec2(0.93,0.36),d2=vec2(0.55,0.83),d3=vec2(0.99,0.11);
+     float a0=smoothstep(0.42,0.75,g3),a1=smoothstep(0.42,0.75,texture2D(det,W*0.17+vec2(-time*0.002,time*0.001)).r),gr=smoothstep(0.45,0.72,texture2D(det,Wr*0.11).r);
+     float p0=dot(W,d0)*7.0-time*1.1+vz,p1=dot(W,d1)*13.0-time*1.5+vz*1.7+g2*9.0,p2=dot(W,d2)*24.0-time*2.1+vz*2.3+g1*31.0,p3=dot(W,d3)*47.0-time*2.9+vz*3.9+g2*40.0;
+     float f0=1.0-smoothstep(0.08,0.3,pxw),f1=1.0-smoothstep(0.05,0.17,pxw),f2=1.0-smoothstep(0.028,0.09,pxw),f3=1.0-smoothstep(0.014,0.045,pxw);
+     wg=d0*cos(p0)*0.07*(0.35+a0)*f0+d1*cos(p1)*0.075*(0.3+a1)*f1+d2*cos(p2)*0.065*(0.3+gr)*f2+d3*cos(p3)*0.05*(0.4+a0)*f3;
+     kamm=(sin(p0)*(0.35+a0)+sin(p1)*(0.3+a1))*0.4;}
+    vec2 wu=vec2(dot(W,vec2(0.8,0.6)),dot(W,vec2(-0.6,0.8)));
+    vec2 rb1=texture2D(bod,wu*vec2(0.83,0.37)+vec2(-time*0.016,g1*0.6)).ba-0.5,rb2=texture2D(bod,Wr*0.37+vec2(-time*0.007,time*0.005)+g2*0.4).ba-0.5;
+    vec2 rg=(vec2(0.8,0.6)*rb1.x+vec2(-0.6,0.8)*rb1.y*0.45)*0.75+rb2*0.55;rg*=0.55;
+    vec3 wn=normalize(vec3(-wg.x-rg.x,1.0,-wg.y-rg.y));
+    wc*=1.0+clamp(dot(vec2(wn.x,wn.z),vec2(-0.75,0.45))*1.25,-0.32,0.36)+kamm*0.07*(1.0-smoothstep(0.06,0.2,pxw));
     vec3 V=normalize(cameraPosition-vW);
-    float spc=pow(max(dot(reflect(-sunDir,wn),V),0.0),60.0),fre=pow(1.0-max(dot(V,wn),0.0),3.0);
-    wc=mix(wc,mix(fogCol,vec3(0.72,0.82,0.88),0.5),fre*0.3);
-    wc*=1.0+0.09*(w1+w2-1.0)*wf;
-    wc+=vec3(1.0,0.93,0.8)*(spc*0.3+pow(max(dot(reflect(-sunDir,wn),V),0.0),9.0)*0.05*wf);
-    float foam=(1.0-smoothstep(0.0,0.9,sd))*(0.55+0.45*sin(sd*4.0-time*1.1+w1*4.0));
-    wc=mix(wc,vec3(0.80,0.84,0.82),foam*0.26*(0.4+1.2*b2.r));
-    {float sb=fract(sd*0.55-time*0.09+w1*0.35),band=smoothstep(0.0,0.06,sb)*(1.0-smoothstep(0.08,0.22,sb))*(1.0-smoothstep(0.2,1.6,sd))*wf;wc=mix(wc,vec3(0.92,0.95,0.93),band*0.38);}
-    wc*=1.0-cld*0.6;
+    float fre=pow(1.0-max(dot(V,wn),0.0),3.0);
+    wc=mix(wc,mix(fogCol,vec3(0.56,0.66,0.74),0.55),clamp(fre*0.75+0.02,0.0,0.45));
+    {vec3 G=normalize(vec3(-0.30,0.80,-0.52));float r=max(dot(reflect(-G,wn),V),0.0),bahn=pow(r,7.0),fu=texture2D(bod,W*3.3+vec2(time*0.031,-time*0.017)).r*texture2D(bod,Wr*2.6-vec2(time*0.023,0.0)).r;
+     wc+=vec3(1.0,0.91,0.72)*(pow(r,28.0)*0.12+bahn*0.035+smoothstep(0.37,0.48,fu)*smoothstep(0.75,0.99,r)*0.5*(1.0-smoothstep(0.02,0.07,pxw)));}
+    // vereinzelte Schaumkronen auf den Kämmen
+    {float wo=texture2D(det,Wr*0.071-vec2(time*0.0032,0.0)).r,flk=texture2D(bod,wu*vec2(2.6,1.1)-vec2(time*0.04,0.0)).r;
+     wc=mix(wc,vec3(0.80,0.84,0.84),smoothstep(0.66,0.76,wo)*smoothstep(0.35,0.85,kamm)*smoothstep(0.55,0.72,flk)*smoothstep(2.0,6.0,sd)*wf*0.6);}
+    // Brandung: zwei Wellen mit versetztem Takt laufen auf, reißen ab und zerfallen in Spitzenschaum; vor Fels Gischt
+    float sfm=0.0;
+    if(sd<4.0&&cd<0.8){
+      float u1=texture2D(det,W*0.21).r-0.6,lace=texture2D(bod,W*2.7+vec2(time*0.012,time*0.008)).g*0.6+texture2D(bod,Wr*5.3-vec2(time*0.02,0.0)).r*0.4;
+      for(int i=0;i<2;i++){float ph=fract(time*0.085+float(i)*0.5+u1*1.1),lage=(1.0-ph)*2.1,br=0.07+0.24*ph,q=(sd-lage)/br;
+        float bnd=(q<0.0?smoothstep(-0.5,0.0,q):1.0-smoothstep(0.0,1.6,q));
+        sfm=max(sfm,bnd*smoothstep(0.0,0.3,ph)*smoothstep(0.40,0.60,lace+bnd*0.12+(texture2D(det,W*0.33+float(i)*0.37).r-0.6)*0.8));}
+      sfm=max(sfm,(1.0-smoothstep(0.0,0.35+0.25*sin(time*0.9+u1*9.0),sd))*smoothstep(0.36,0.56,lace)*0.85);
+      {float riff=smoothstep(0.60,0.68,texture2D(bod,W*1.9+0.5).g)*(1.0-smoothstep(0.3,1.9,sd))*smoothstep(0.55,0.66,texture2D(det,W*0.043+0.21).r*0.6+texture2D(det,W*0.11).r*0.4);
+       sfm=max(sfm,riff*smoothstep(0.35,0.6,lace));wc=mix(wc,vec3(0.15,0.15,0.13),smoothstep(0.66,0.73,texture2D(bod,W*1.9+0.5).g)*(1.0-smoothstep(0.3,1.4,sd))*step(0.01,riff)*0.85);}
+    }
+    wc=mix(wc,vec3(0.78,0.83,0.82),sfm*0.66*wf+sfm*0.22*(1.0-wf));
+    wc*=1.0-0.2*smoothstep(0.50,0.70,cs+(g2-0.6)*0.2)*(1.0-smoothstep(0.05,0.2,pxw));             // Wolkenschatten ziehen übers Meer
     vec3 col=mix(wc,lc,landK);
     float own=id>65533.5?nb:id;
     if(own<65533.5&&landK>0.001){
@@ -20587,17 +20627,22 @@ function roadPtsOld(i,j,lift){const A=CAP[i],B=CAP[j],L=Math.hypot(B.x-A.x,B.z-A
 const RIVG=new THREE.Group();RIVG.renderOrder=2;scene.add(RIVG);
 // Ein Band je Fluss: Aue, Uferkante, flaches und tiefes Wasser mit Strömung (22.12.); aS quer −1…1, aL Länge, RIV_B Bandbreite in Wasserbreiten
 const RIV_B=2.4,RIVMAT=new THREE.ShaderMaterial({uniforms:{bod:TU.bod,time:TU.time,fogCol:TU.fogCol,fogNear:TU.fogNear,fogFar:TU.fogFar,sunDir:TU.sunDir,uSea:TU.uSea,uSunC:TU.uSunC},side:THREE.DoubleSide,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,
-  vertexShader:'attribute float aS,aL,aB;varying float vS,vL,vB,vD;varying vec3 vW;void main(){vS=aS;vL=aL;vB=aB;vec4 w=modelMatrix*vec4(position,1.0);vW=w.xyz;vec4 m=viewMatrix*w;vD=-m.z;gl_Position=projectionMatrix*m;}',
-  fragmentShader:STIMMUNG+`uniform sampler2D bod;uniform float time,fogNear,fogFar,uSea;uniform vec3 fogCol,sunDir,uSunC;varying float vS,vL,vB,vD;varying vec3 vW;
+  vertexShader:'attribute float aS,aL,aB,aF;varying float vF,vS,vL,vB,vD;varying vec3 vW;void main(){vF=aF;vS=aS;vL=aL;vB=aB;vec4 w=modelMatrix*vec4(position,1.0);vW=w.xyz;vec4 m=viewMatrix*w;vD=-m.z;gl_Position=projectionMatrix*m;}',
+  fragmentShader:STIMMUNG+`uniform sampler2D bod;uniform float time,fogNear,fogFar,uSea;uniform vec3 fogCol,sunDir,uSunC;varying float vF,vS,vL,vB,vD;varying vec3 vW;
   void main(){vec4 a=texture2D(bod,vW.xz*2.3),b=texture2D(bod,vW.xz*0.62+0.3);float s=abs(vS)*${2.4}+(a.r-0.5)*0.34+(b.r-0.5)*0.7;
-    float px=fwidth(vS)*2.4,was=1.0-smoothstep(1.0-px,1.0+px,s),bank=1.0-smoothstep(1.22,1.42+px,s),aue=(1.0-smoothstep(1.2,2.3,s))*0.5;
+    float px=fwidth(vS)*2.4,was=1.0-smoothstep(1.0-px-vF*0.8,1.0+px+vF*0.8,s),bank=1.0-smoothstep(1.22,1.42+px,s),aue=(1.0-smoothstep(1.2,2.3,s))*0.5;
     vec2 u=vec2(vL,vS*vB*2.4);vec2 n=(texture2D(bod,u*vec2(2.2,4.4)-vec2(time*0.030,0.0)).ba-0.5)+(texture2D(bod,u*vec2(4.7,8.0)+vec2(-time*0.052,0.35)).ba-0.5)*0.7;
     vec3 tief=vec3(0.135,0.215,0.225),flach=vec3(0.29,0.335,0.275),w=mix(tief,flach,smoothstep(0.35,1.0,s));
     vec3 N=normalize(vec3(n.x*1.3,1.0,n.y*1.3)),V=normalize(cameraPosition-vW);float fr=pow(1.0-max(dot(V,N),0.0),2.0);
     w=mix(w,mix(fogCol,vec3(0.70,0.78,0.82),0.5),0.16+fr*0.45);w*=0.92+0.5*(n.x+n.y*0.4);w+=uSunC*pow(max(dot(reflect(-sunDir,N),V),0.0),24.0)*0.30;
     w=mix(w,vec3(0.72,0.75,0.72),smoothstep(0.86,1.0,s)*0.22*(0.5+a.r));
     vec3 uf=mix(vec3(0.30,0.255,0.18),vec3(0.46,0.40,0.29),a.r),gr=uSea>2.5?vec3(0.42,0.42,0.38):uSea>1.5?vec3(0.36,0.32,0.17):vec3(0.24,0.31,0.14);
-    vec3 c=mix(mix(gr*(0.7+0.6*a.r),uf,bank),w,was);float al=max(max(was*0.97,bank*0.85),aue);
+    uf=mix(uf,vec3(0.62,0.57,0.45),smoothstep(0.58,0.68,b.g)*0.7);
+    uf=mix(uf,mix(vec3(0.20,0.25,0.11),vec3(0.42,0.40,0.18),a.r),smoothstep(0.55,0.66,a.g)*smoothstep(0.35,0.55,b.r)*(1.0-smoothstep(1.35,1.7,s))*smoothstep(0.92,1.08,s)*step(uSea,2.5));
+    w=mix(w,vec3(0.27,0.36,0.31),smoothstep(0.0,0.35,vF));w=mix(w,vec3(0.15,0.29,0.32),smoothstep(0.4,1.0,vF));
+    float land=1.0-smoothstep(0.0,0.3,vF);
+    vec3 c=mix(mix(gr*(0.7+0.6*a.r),uf,bank),w,was);float al=max(max(was*0.97,bank*0.9*land),aue*land);
+    al*=1.0-smoothstep(0.2,1.0,vF+(b.g-0.5)*0.35);
     c=mix(c,stimmung(c),0.62);c=mix(c,fogCol,clamp((vD-fogNear)/(fogFar-fogNear),0.0,1.0));gl_FragColor=vec4(c,al);}`,extensions:{derivatives:true}});
 // Steinbrücke (Länge entlang x): gewölbte Fahrbahn auf drei Bögen, Brüstungen, Strompfeiler mit Eisbrechern; die Bögen sind offen, der Fluss scheint durch
 let BRIDGEG=null;const bridgeG=()=>BRIDGEG||(BRIDGEG=(()=>{if(GFX.q==='leicht'){const L=[],pm=(x,y,z,sx,sy,sz,col)=>L.push(part(PG.box,x,y,z,sx,sy,sz,col));// Stufe leicht: schlichter Steg wie bisher
@@ -20632,20 +20677,25 @@ function riverBridges(){const R=RIVLINES;if(!R.length)return;const M=new THREE.M
         Q.setFromAxisAngle(Y,Math.atan2(-(b.z-a.z),b.x-a.x));const s=(3.4*ln.w[q]+.03)/.148,vx=(b.x-a.x)/(Math.hypot(b.x-a.x,b.z-a.z)||1)*.074*s,vz=(b.z-a.z)/(Math.hypot(b.x-a.x,b.z-a.z)||1)*.074*s;
         const by=Math.max(c.y,d.y,heightAt(x+vx,z+vz)+.012,heightAt(x-vx,z-vz)+.012)+.004;M.compose(new THREE.Vector3(x,by,z),Q,new THREE.Vector3(s,Math.max(.62,s*.85),.5));out.push(M.clone());}}}}}
   const im=new THREE.InstancedMesh(bridgeG(),BRIDGEMAT,out.length);out.forEach((m,k)=>im.setMatrixAt(k,m));im.renderOrder=4;RIVG.add(im);}
-function buildRivers(){const water=[],aS=[],aL=[],aB=[];RIVLINES=[];const cW=new THREE.Color('#33535c');
+function buildRivers(){const water=[],aS=[],aL=[],aB=[],aF=[];RIVLINES=[];const cW=new THREE.Color('#33535c');
   for(const rv of RIVERS_DEF){const P=rv.map(([lon,lat])=>toXZ(lon,lat));if(P.length<2)continue;const th=thOfLL(rv[0][0],rv[0][1]);if(rv.some(([lo,la])=>thOfLL(lo,la)!==th))continue;
     const pts=[];for(let i=0;i<P.length-1;i++){const p0=P[Math.max(0,i-1)],p1=P[i],p2=P[i+1],p3=P[Math.min(P.length-1,i+2)],L=Math.hypot(p2[0]-p1[0],p2[1]-p1[1]),n=Math.max(2,Math.ceil(L/0.035));
       for(let k=0;k<n;k++){const t=k/n,t2=t*t,t3=t2*t;const f=(a,b,c,d)=>0.5*(2*b+(-a+c)*t+(2*a-5*b+4*c-d)*t2+(-a+3*b-3*c+d)*t3);pts.push([f(p0[0],p1[0],p2[0],p3[0]),f(p0[1],p1[1],p2[1],p3[1])]);}}
     pts.push(P.at(-1));
     for(let i=1;i<pts.length-1;i++){const a=pts[i-1],b=pts[i+1],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)||1,m=(vnoise(pts[i][0]*2.2,pts[i][1]*2.2)-0.5)*0.2;pts[i]=[pts[i][0]-dz/l*m,pts[i][1]+dx/l*m];}
     for(let it=0;it<3;it++)for(let i=1;i<pts.length-1;i++)pts[i]=[(pts[i-1][0]+2*pts[i][0]+pts[i+1][0])/4,(pts[i-1][1]+2*pts[i][1]+pts[i+1][1])/4];
-    let run=[];const flush=()=>{if(run.length>2){const n=run.length;const V=run.map(([x,z])=>new THREE.Vector3(x,Math.max(0.02,heightAt(x,z))+0.014,z));
-        const wv=run.map((_,i)=>0.007+0.022*Math.pow(i/(n-1),0.8));
+    let run=[];const flush=()=>{if(run.length>2){const nL=run.length;
+        // Mündung: liegt das Meer in Flussrichtung nah, läuft das Band als Trichter hinein und verliert sich
+        const F=run.map(()=>0),M=[];{const[ax,az]=run[Math.max(0,nL-8)],[bx,bz]=run[nL-1],l=Math.hypot(bx-ax,bz-az)||1,ux=(bx-ax)/l*.035,uz=(bz-az)/l*.035;let x=bx,z=bz,meer=0;
+          for(let k=0;k<22&&meer<9;k++){x+=ux;z+=uz;if(meer||pidAt(x,z)===SEA||!isLandTex(x,z))meer++;M.push([x,z,meer/9]);}if(meer<9)M.length=0;}
+        const alle=run.concat(M.map(p=>[p[0],p[1]]));M.forEach(p=>F.push(p[2]));const n=alle.length;
+        const V=alle.map(([x,z],i)=>new THREE.Vector3(x,F[i]>0?Math.max(0,heightAt(x,z))+0.012:Math.max(0.02,heightAt(x,z))+0.014,z));
+        const wv=alle.map((_,i)=>(0.007+0.022*Math.pow(Math.min(1,i/(nL-1)),0.8))*(1+(M.length?1.5*sstep(nL-9,nL+2,i)+2.2*F[i]:0)));
         const mk=(scale,col,lift)=>{const s=strip(V.map(v=>v.clone().setY(v.y+lift)),V.map(()=>col),1);for(let i=0;i<n;i++){const w=wv[i]*scale,P0=V[i],ax=s.pos[i*6]-P0.x,az=s.pos[i*6+2]-P0.z;s.pos[i*6]=P0.x+ax*w;s.pos[i*6+2]=P0.z+az*w;s.pos[i*6+3]=P0.x-ax*w;s.pos[i*6+5]=P0.z-az*w;for(const q of[0,3]){const h=heightAt(s.pos[i*6+q],s.pos[i*6+q+2]);s.pos[i*6+q+1]=Math.max(s.pos[i*6+q+1],h+.012+lift);}}return s;};
-        water.push(mk(RIV_B,cW,0.002));{let l=0;for(let i=0;i<n;i++){if(i)l+=Math.hypot(V[i].x-V[i-1].x,V[i].z-V[i-1].z);aS.push(1,-1);aL.push(l,l);aB.push(wv[i],wv[i]);}}
-        let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const v of V){x0=Math.min(x0,v.x);x1=Math.max(x1,v.x);z0=Math.min(z0,v.z);z1=Math.max(z1,v.z);}RIVLINES.push({p:V,w:wv,x0,x1,z0,z1});}run=[];};
+        water.push(mk(RIV_B,cW,0.002));{let l=0;for(let i=0;i<n;i++){if(i)l+=Math.hypot(V[i].x-V[i-1].x,V[i].z-V[i-1].z);aS.push(1,-1);aL.push(l,l);aB.push(wv[i],wv[i]);aF.push(F[i],F[i]);}}
+        const R=V.slice(0,nL);let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const v of R){x0=Math.min(x0,v.x);x1=Math.max(x1,v.x);z0=Math.min(z0,v.z);z1=Math.max(z1,v.z);}RIVLINES.push({p:R,w:wv.slice(0,nL),x0,x1,z0,z1});}run=[];};
     for(const p of pts){const id=pidAt(p[0],p[1]);if(id===SEA||(id<NOPB&&!isKnown(id))){flush();continue;}run.push(p);}flush();}
-  if(water.length){mergeStrips(water,RIVMAT,RIVG);const G=RIVG.children[RIVG.children.length-1].geometry;for(const[a,L]of[['aS',aS],['aL',aL],['aB',aB]])G.setAttribute(a,new THREE.Float32BufferAttribute(L,1));}try{riverBridges();}catch(e){console.warn('Brücken',e);}needRender=3;}
+  if(water.length){mergeStrips(water,RIVMAT,RIVG);const G=RIVG.children[RIVG.children.length-1].geometry;for(const[a,L]of[['aS',aS],['aL',aL],['aB',aB],['aF',aF]])G.setAttribute(a,new THREE.Float32BufferAttribute(L,1));}try{riverBridges();}catch(e){console.warn('Brücken',e);}needRender=3;}
 let ROADSIG='',RIV_KN=-2;
 function syncRoads(){if(!RIVG.children.length)try{buildRivers();}catch(e){console.warn('Flüsse',e);}if(!S)return;const ROADC=[null,new THREE.Color('#7d674b'),new THREE.Color('#968f82'),new THREE.Color('#b3a487')];
   const segs=[];for(let i=0;i<S.prov.length;i++){const ri=S.prov[i].b?roadLv(i):0;if(!ri||!isKnown(i))continue;for(const j of ADJ[i]){if(j<=i||isSeaLink(i,j))continue;const rj=S.prov[j].b?roadLv(j):0;if(!rj||!isKnown(j)||PCENTER[i].poly!==PCENTER[j].poly)continue;segs.push([i,j,Math.min(ri,rj)]);}}
@@ -21212,6 +21262,12 @@ const SHIPLIB=(()=>{const T=THREE,V=(x,y,z)=>new T.Vector3(x,y,z),C=c=>new T.Col
 
 const SHIP_GEO=mergeParts([part(PG.box,0,0.02,0,0.05,0.03,0.17,'#5a4030'),part(PG.box,0,0.04,0.075,0.03,0.02,0.04,'#5a4030'),part(PG.cyl,0,0.1,0,0.004,0.13,0.004,'#3a2a1c'),part(PG.box,0,0.11,0.005,0.11,0.08,0.004,'#e8dfc8')]);
 const SHIPS=SEA_LINES.map((sl,k)=>{const m=new THREE.Mesh(SHIPLIB.get(0,true).b,VCMAT);m.scale.setScalar(0.15);scene.add(m);return{sl,m,ph:k*1.7,sp:0.025+(k%3)*0.008,e:0};});
+// Kielwasser: zwei auseinanderlaufende Bugwellen und Schraubenschaum hinter jedem Schiff (Bug = +z)
+const KIEL=(()=>{const g=new THREE.PlaneGeometry(1.5,2.6,1,1).rotateX(-Math.PI/2).translate(0,0,-0.95);
+  const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,uniforms:{bod:TU.bod,time:TU.time},vertexShader:'varying vec2 vU;varying vec3 vW;void main(){vU=uv;vec4 w=modelMatrix*vec4(position,1.0);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
+    fragmentShader:'uniform sampler2D bod;uniform float time;varying vec2 vU;varying vec3 vW;void main(){float t=1.0-vU.y,x=abs(vU.x-0.5)*2.0;float n=texture2D(bod,vW.xz*3.1+vec2(time*0.03,0.0)).g;float arm=1.0-smoothstep(0.0,0.07+0.12*t,abs(x-(0.12+0.8*t)+(n-0.5)*0.12));float mid=(1.0-smoothstep(0.05,0.16+0.22*t,x+(n-0.5)*0.4))*(1.0-smoothstep(0.15,0.75,t));float a=(arm*0.55*(1.0-t)+mid*smoothstep(0.3,0.65,n+0.15)*0.8)*smoothstep(0.02,0.16,t);if(a<0.02)discard;gl_FragColor=vec4(0.78,0.84,0.84,a);}'});
+  return()=>{const k=new THREE.Mesh(g,m);k.renderOrder=3;return k;};})();
+for(const sh of SHIPS){const k=KIEL();k.position.y=-0.02;sh.m.add(k);}
 function updateShips(t){const e0=typeof S!=='undefined'&&S?ep():0;for(const[,ft]of FLT)ft.ships.forEach((m,i)=>{if(i%2)return;m.rotation.z=Math.sin(t/900+ft.seed+i)*0.035;m.rotation.x=Math.sin(t/1300+ft.seed*2+i)*0.02;m.position.y=0.005+Math.sin(t/700+ft.seed+i)*0.004;});
   for(const sh of SHIPS){const on=sh.sl.ln.visible;sh.m.visible=on;if(!on)continue;{const ow=S&&S.prov[sh.sl.a]?S.prov[sh.sl.a].owner:null,gk=shipLoKey(e0,ow);if(sh.e!==gk){sh.e=gk;sh.m.geometry=shipLoGeo(e0,ow);}}const A=CAP[sh.sl.a],B=CAP[sh.sl.b],u=0.5-0.5*Math.cos(t/1000*sh.sp+sh.ph),x=A.x+(B.x-A.x)*u,z=A.z+(B.z-A.z)*u,dir=Math.sin(t/1000*sh.sp+sh.ph)>=0?1:-1;
   sh.m.position.set(x+Math.sin(u*Math.PI)*0.25*(B.z-A.z)/Math.max(0.1,Math.hypot(B.x-A.x,B.z-A.z)),0.01+Math.sin(t/600+sh.ph)*0.006,z-Math.sin(u*Math.PI)*0.25*(B.x-A.x)/Math.max(0.1,Math.hypot(B.x-A.x,B.z-A.z)));sh.m.rotation.y=Math.atan2((B.x-A.x)*dir,(B.z-A.z)*dir);sh.m.rotation.z=Math.sin(t/800+sh.ph)*0.04;}}
