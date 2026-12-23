@@ -66,7 +66,7 @@ def schild_dumpf():
 def schritt_nah():
     y = np.zeros(n_(1.0))
     for k, t in enumerate(np.cumsum([.03, R.uniform(.22, .3), R.uniform(.22, .3)])):
-        setz(y, stoss(R.uniform(60, 95), .035, 300), t, R.uniform(.6, 1)); setz(y, norm(band(rau(.12), 400, 3200)) * np.exp(-T(.12) / .03), t + .012, R.uniform(.12, .26)); setz(y, ruestung(.14, 2, 4200), t + .03, .08)
+        setz(y, stoss(R.uniform(115, 170), .03, 500), t, R.uniform(.6, 1)); setz(y, norm(band(rau(.12), 400, 3200)) * np.exp(-T(.12) / .03), t + .012, R.uniform(.12, .26)); setz(y, ruestung(.14, 2, 4200), t + .03, .08)
     return raum(y, .4, .12, 2000)
 def schleife(x, uebl=1.):
     m = n_(uebl); a = np.sqrt(np.linspace(0, 1, m)); y = x[:-m].copy(); y[:m] = x[:m] * a + x[-m:] * a[::-1]; return y
