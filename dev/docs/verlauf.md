@@ -325,3 +325,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - v282: Hilfsheere kommen geschlossen aus ihrer Kartenrichtung, Sturmfahrt durchs Tor, Schildkröte.
 - v283: Verhandlungstisch. Moritz: „Man soll natürlich trotzdem ein Gefühl habe. Ob es in die richtige Richtung geht“ → Waage und Miene in groben Stufen, nahe der Grenze offen.
 - v283: Startwelten nach echten Grenzen statt aus KI-Partien. Prüfläufe je 40 Runden ohne Fehler. Kulturen berichtigt (Habsburg, Goten, Hunnen, Venedig u. a.).
+- v284 (Mechanik Schritt 2): KI-Reiche schließen Frieden mit Bedingungen (`kiFrieden`), Vasallen bleiben und fallen von schwachen Herren ab (`kiAbfall`), Kriegserklärungen verärgern nur Nachbarn, Verbündete und Bedrängte, höchstens 2–4 Bündnisse je KI-Reich.
+  Messung je 40 Runden (vorher → nachher, je ein Lauf): Beziehung im Schnitt 418: −15 → −3, 922: −32 → −7, 1510: −36 → −6, 1792: −54 → −4. Vasallen 2 → 7, 1 → 5, 5 → 15, 2 → 28. Lebende Reiche 44 → 52, 68 → 69, 55 → 62, 41 → 59.
+  Offen: Gold sammelt sich 1792 weiter (Osmanen über 10.000), Spätspiel ruhig; beides gehört zu Schritt 5.
