@@ -10759,10 +10759,175 @@ function scenHtml(){if(!S||!S.scen)return'';const Z=S.scen,D=SCEN[Z.id];if(Z.ove
   if(D.rules&&D.rules.senat&&!Z.flags.rubikon)h+=` · ${D.sen?D.sen.bar:'Einfluss im Senat'} <b style="color:${Z.einfl<20?'var(--danger)':'inherit'}">${Math.round(Z.einfl)}</b> <button class="btn small" data-act="scenbribe">${D.sen?D.sen.btn:'Freunde in Rom'} (${Math.round(150*G())} Gold)</button>`;
   try{if(hnKeltOn()){const K=Z.flags.hn_kelt;h+=` · <span title="Sieg +15, Plündern keltischen Landes −20, 3 Runden ohne Sieg −5 je Runde. Ab 50 stellen die Kelten Krieger, unter 20 laufen sie davon.">Kelten-Treue</span> <span class="pbar" style="display:inline-block;width:70px;vertical-align:middle;margin:0 4px"><i style="width:${Math.round(K)}%;background:${K<20?'#c2412f':K>=50?'#6aa84f':'#d6a43a'}"></i></span><b style="color:${K<20?'var(--danger)':'inherit'}">${Math.round(K)}</b>`+hnSoeldBtn();}}catch(e){}
   try{if(hnRatOn())h+=hnRatBar(Z);}catch(e){}
+  h+=rmBar();
   return h+'</div>';}
-function scenChoice(act){const Z=S.scen;if(!Z)return;try{scenChoiceAS(act);}catch(e){console.warn('Wahl AS',e);}try{scenChoice2(act);}catch(e){console.warn('Wahl',e);}if(act==='rubikon'){Z.flags.rubikon=1;const f=S.player;for(const x of PLAYABLE)if(x==='samniten'&&alive(x))try{const d=dip(f,x);d.st='peace';declareWar(f,x,true);}catch(e){}addLog('Alea iacta est: Cäsar überschreitet den Rubikon. Krieg gegen den Senat.',true,'bad');scenFame(f,20);}
+function scenChoice(act){const Z=S.scen;if(!Z)return;try{if(rmOn())rmChoice(act);}catch(e){console.warn('Wahl Republik',e);}try{scenChoiceAS(act);}catch(e){console.warn('Wahl AS',e);}try{scenChoice2(act);}catch(e){console.warn('Wahl',e);}if(act==='rubikon'){Z.flags.rubikon=1;const f=S.player;for(const x of PLAYABLE)if(x==='samniten'&&alive(x))try{const d=dip(f,x);d.st='peace';declareWar(f,x,true);}catch(e){}addLog('Alea iacta est: Cäsar überschreitet den Rubikon. Krieg gegen den Senat.',true,'bad');scenFame(f,20);}
   if(act==='entlassen'){scenWin(true);}}
 
+
+/* ===== v272 (R1): Die Republik – Akt I Der Krieg um Italien: Konsulwahl mit Versprechen, Bundesgenossen, Triumph, Sentinum =====
+   Gilt nur in der Geschichte „republik“ (rmOn). Zustand in S.scen.flags (rm_*), Bundesgenossen an P.bund. */
+const rmOn=()=>{try{return!!(S&&S.scen&&!S.scen.over&&S.scen.id==='republik'&&!S.mp);}catch(e){return false;}};
+const rmFl=()=>(S.scen.flags=S.scen.flags||{});
+const rmQ=m=>{const s=stState(S.player);if(s){s.q=s.q||[];s.q.push(Object.assign({k:'rm'},m));}};
+const RM_KON=[   // Männer der Zeit; m = Wahlversprechen (siehe RM_VER), fx gilt ein Jahr (4 Runden)
+ {n:'Quintus Fabius Rullianus',w:'Der alte Feldherr',d:'Fünfmal Konsul. Er wartet, bis der Feind müde ist.',fx:{atk:.10},m:'sieg'},
+ {n:'Publius Decius Mus',w:'Der Opferbereite',d:'Sein Vater weihte sich in der Schlacht den Göttern. Die Soldaten lieben ihn.',fx:{atk:.06,def:.06},m:'land'},
+ {n:'Appius Claudius Caecus',w:'Der Baumeister',d:'Straße und Wasserleitung tragen seinen Namen. Feinde hat er im ganzen Senat.',fx:{tax:.12},m:'bau'},
+ {n:'Lucius Volumnius',w:'Der Mann des Volkes',d:'Ohne Ahnenbilder, aber mit offenem Ohr. Bündnisse kosten in seinem Jahr halb so viel Gold.',fx:{order:1},bund:.5,m:'bund'},
+ {n:'Lucius Papirius Cursor',w:'Der Strenge',d:'Bei ihm schläft keine Wache. Die Männer fürchten ihn mehr als die Samniten.',fx:{def:.15},m:'sieg'},
+ {n:'Manius Curius Dentatus',w:'Der Unbestechliche',d:'Er isst aus Tongeschirr und lehnt jedes Geschenk ab.',fx:{order:2},m:'schatz'},
+ {n:'Lucius Postumius Megellus',w:'Der Ehrgeizige',d:'Er will den Triumph, mit dem Senat oder gegen ihn.',fx:{atk:.15,order:-1},m:'land'},
+ {n:'Lucius Cornelius Scipio Barbatus',w:'Der Gebildete',d:'Tapfer und klug, so steht es auf seinem Grab.',fx:{rp:.15},m:'bund'},
+ {a:2,n:'Publius Valerius Laevinus',w:'Der Standhafte',d:'Er verliert gegen Pyrrhus und stellt sich am nächsten Tag wieder auf.',fx:{def:.15},m:'sieg'},
+ {a:2,n:'Gaius Fabricius Luscinus',w:'Der Ehrliche',d:'Pyrrhus will ihn kaufen und dann mit einem Elefanten erschrecken. Beides misslingt.',fx:{order:2},m:'bund'},
+ {a:2,n:'Tiberius Coruncanius',w:'Der Rechtsgelehrte',d:'Er lehrt das Recht als Erster öffentlich, für jeden, der zuhört.',fx:{rp:.15,order:.5},m:'bau'},
+ {a:2,n:'Manius Curius Dentatus',w:'Der Unbestechliche',d:'Er kennt die Samniten und fürchtet keine Elefanten.',fx:{atk:.12},m:'sieg'},
+ {a:2,n:'Spurius Carvilius Maximus',w:'Der Eroberer',d:'Aus erbeuteten Rüstungen lässt er ein Standbild gießen, das man vom Albaner Berg aus sieht.',fx:{atk:.08,tax:.06},m:'land'},
+ {a:2,n:'Quintus Ogulnius Gallus',w:'Der Münzmeister',d:'In seinem Jahr prägt Rom die ersten eigenen Silbermünzen.',fx:{tax:.15},m:'schatz'},
+ {a:3,n:'Appius Claudius Caudex',w:'Der Wagemutige',d:'Er setzt bei Nacht über die Meerenge, auf geliehenen Booten.',fx:{atk:.12},m:'land'},
+ {a:3,n:'Gaius Duilius',w:'Der Mann der Schiffe',d:'Sein Denkmal auf dem Forum trägt die Schnäbel der Feinde.',fx:{atk:.06,tax:.06},m:'bau'},
+ {a:3,n:'Marcus Atilius Regulus',w:'Der Eidestreue',d:'Er gibt sein Wort und hält es, auch als es ihn das Leben kostet.',fx:{atk:.15,def:-.05},m:'sieg'},
+ {a:3,n:'Lucius Caecilius Metellus',w:'Der Elefantenfänger',d:'Bei Panormus erbeutet er über hundert Tiere und führt sie durch Rom.',fx:{def:.15},m:'sieg'},
+ {a:3,n:'Aulus Atilius Calatinus',w:'Der Vertraute',d:'Alle Stämme sagen, er sei der erste Mann des Volkes gewesen.',fx:{order:2},m:'schatz'},
+ {a:3,n:'Gaius Lutatius Catulus',w:'Der Letzte Versuch',d:'Die Kasse ist leer. Reiche Bürger zahlen die Flotte aus eigener Tasche.',fx:{tax:.15},m:'schatz'}];
+const rmAkt=()=>{const i=scenStepI();return i<5?1:i<9?2:3;};
+const rmBauSum=ids=>ids.reduce((n,i)=>S.prov[i].owner===S.player?n+Object.values(S.prov[i].b||{}).reduce((a,v)=>a+(typeof v==='number'?v:0),0):n,0);
+const RM_VER={   // Versprechen: Text, Stand [ist, soll]
+ sieg:{t:'eine Schlacht gewinnen',p:K=>[stW(S.player)-K.w0,1]},land:{t:'eine Provinz erobern oder verbünden',p:K=>[provsOf(S.player).length-K.p0,1]},
+ bund:{t:'einen Bundesgenossen gewinnen',p:K=>[(rmFl().rm_bund||0)-K.b0,1]},bau:{t:'zwei Bauten vollenden',p:K=>[rmBauSum(K.ids)-K.s0,2]},schatz:{t:'am Jahresende 350 Gold in der Kasse haben',p:K=>[Math.floor(S.fac[S.player].gold),350]}};
+const RM_FXN={atk:'Angriff',def:'Verteidigung',tax:'Steuern',rp:'Forschung',order:'Ordnung'};
+const rmFxT=fx=>Object.keys(fx).map(k=>`${RM_FXN[k]} ${fx[k]>0?'+':'−'}${k==='order'?Math.abs(fx[k]):Math.round(Math.abs(fx[k])*100)+' %'}`).join(', ');
+function rmStart(f){const Z=S.scen;Z.ruhm=15;const F=rmFl();F.rm_bund=0;F.rm_ok=0;F.rm_w=stW(f);rmWahl();}
+function rmWahl(){const F=rmFl();F.rm_next=S.turn+4;const old=F.rm_last||[];let L=RM_KON.map((k,i)=>i).filter(i=>(RM_KON[i].a||1)===rmAkt()&&!old.includes(i)&&!(RM_KON[i].m==='bund'&&!rmBundCand().length));
+  if(!F.rm_last)L=[0,2,3];else for(let i=L.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[L[i],L[j]]=[L[j],L[i]];}
+  const out=[];for(const i of L){if(out.length<3&&!out.some(j=>RM_KON[j].m===RM_KON[i].m))out.push(i);}rmQ({id:'wahl',L:out});}
+function rmGewaehlt(i){const F=rmFl(),K=RM_KON[i],f=S.player;F.rm_last=[i,...(F.rm_last||[])].slice(0,3);const ids=provsOf(f).slice();
+  F.rm_kon={i,t:S.turn,w0:stW(f),p0:provsOf(f).length,b0:F.rm_bund||0,ids,s0:rmBauSum(ids)};for(const k in K.fx)addMod(f,k,K.fx[k],4,`Konsul ${K.n}`);
+  // Aushebung: jedes neue Konsulpaar stellt frische Männer auf
+  const A=S.armies.filter(a=>a.f===f&&a.units.length&&!a.boat&&S.prov[a.p].owner===f&&a.units.length<armyMax(f)).sort((a,b)=>a.units.length-b.units.length);let wo='';
+  if(A.length){A[0].units.push(newUnit(f,'sword','manipel'));wo=A[0].name;}else{const c=PI.latium;if(S.prov[c].owner===f){scenArmy(f,c,[['sword','manipel'],['spear','socii']],K.n);wo='Rom';}}
+  const L=S.prov[PI.latium];if(L.owner===f)L.gar=Math.max(L.gar,Math.min(30,L.gar+4));
+  try{const D=dynOf(f);D.ruler.n=K.n;D.ruler.sex='m';D.ruler.age=45;}catch(e){}
+  addLog(`${K.n} ist Konsul. Er hat versprochen: ${RM_VER[K.m].t}.${wo?` Die neue Aushebung stellt eine Einheit (${wo}).`:''}`,true,'info');}
+function rmJahr(){const F=rmFl(),Kn=F.rm_kon;if(!Kn)return;const K=RM_KON[Kn.i],[c,n]=RM_VER[K.m].p(Kn),ok=c>=n;F.rm_kon=null;
+  if(ok){F.rm_ok=(F.rm_ok||0)+1;scenFame(S.player,10);S.fac[S.player].gold+=120;addLog(`${K.n} hat Wort gehalten (${RM_VER[K.m].t}). Ruhm +10, 120 Gold.`,true,'good');}
+  else{scenFame(S.player,-5);S.scen.ruhm=Math.max(0,S.scen.ruhm);addMod(S.player,'order',-0.5,4,'Gebrochenes Versprechen');addLog(`${K.n} hat sein Versprechen gebrochen (${RM_VER[K.m].t}). Ruhm −5, Ordnung −0,5 für ein Jahr.`,true,'bad');}
+  F.rm_bil={n:K.n,ok,t:RM_VER[K.m].t};}
+/* ---- Bundesgenossen ---- */
+const rmIt=pi=>/^it_/.test(PROV_DEF[pi].reg)||(pi===PI.messana&&scenStepI()>=9);
+function rmBundCand(){const f=S.player;return S.prov.map((P,i)=>i).filter(i=>rmIt(i)&&isAct(i)&&S.prov[i].owner==='frei'&&[...ADJ[i]].some(n=>S.prov[n].owner===f&&(!isSeaLink(i,n)||i===PI.messana)));}
+function rmBundPreis(){const F=rmFl(),n=F.rm_bund||0,K=F.rm_kon?RM_KON[F.rm_kon.i]:null;return{r:Math.min(30,6+4*n),g:Math.round((40+15*n)*(K&&K.bund||1))};}
+function rmBundWhy(pi){const c=rmBundPreis();if((S.scen.ruhm||0)<c.r)return`Rom ist hier noch nicht angesehen genug (${c.r} Ruhm nötig).`;if(S.fac[S.player].gold<c.g)return`${c.g} Gold nötig.`;if(siegeAt(pi))return'Die Stadt wird belagert.';return null;}
+function rmBund(pi){const f=S.player,F=rmFl();if(!rmOn()||!rmBundCand().includes(pi)||rmBundWhy(pi))return false;const c=rmBundPreis(),P=S.prov[pi];S.fac[f].gold-=c.g;S.scen.ruhm-=c.r;
+  P[OWN()]=f;P.unrest=0;P.bund=1;P.integ=60;F.rm_bund=(F.rm_bund||0)+1;let wo='Garnison';
+  const a=S.armies.filter(x=>x.f===f&&x.units.length&&!x.boat&&x.units.length<armyMax(f)).sort((x,y)=>(ADJ[pi].has(y.p)?1:0)-(ADJ[pi].has(x.p)?1:0)||x.units.length-y.units.length)[0];
+  if(a){a.units.push(newUnit(f,'spear','socii'));wo=a.name;}else P.gar+=4;
+  addLog(`${PROV_DEF[pi].name} wird Bundesgenosse Roms. Die Stadt behält ihre Gesetze und schickt Männer (${wo}).`,true,'good');try{refreshOwnership();}catch(e){}return true;}
+function rmBundHtml(pi){try{if(!rmOn())return'';if(S.prov[pi].bund&&S.prov[pi].owner===S.player)return'<p class="note" style="margin:4px 0">Bundesgenosse Roms: eigene Gesetze, keine Unruhe durch die Übernahme.</p>';if(!rmBundCand().includes(pi))return'';const c=rmBundPreis(),w=rmBundWhy(pi);
+  return`<div class="row" style="margin:6px 0"><button class="btn primary" data-act="rmbund" data-p="${pi}"${w?' disabled':''}>Als Bundesgenossen gewinnen · ${c.r} Ruhm, ${c.g} Gold</button></div><p class="note" style="margin:2px 0 6px">${w||'Die Provinz kommt ohne Kampf zu dir und stellt sofort eine Einheit Socii. Bundesgenossen zahlen mehr als die Hälfte ihres Solds selbst.'} Dein Ruhm: ${Math.round(S.scen.ruhm||0)}.</p>`;}catch(e){return'';}}
+/* ---- Sentinum: das Heer des großen Bundes ---- */
+function rmSentinum(f){const F=rmFl();if(F.rm_sen)return;F.rm_sen='lauf';F.rm_senT=S.turn;const fr=S.fac.samniten;fr.alive=true;fr.born=true;fr.gold=Math.max(fr.gold||0,200);
+  const T=['umbrien','picenum','arretium','etrurien','aemilia','samnium','hirpinien','apulien','lukanien'].map(id=>PI[id]).find(i=>i!=null&&S.prov[i].owner!==f);if(T==null){F.rm_sen='won';return;}
+  if(S.prov[T].owner!=='samniten'){S.prov[T][OWN()]='samniten';S.prov[T].gar=Math.min(S.prov[T].gar,6);}F.rm_senP=T;if(!atWar(f,'samniten'))try{declareWar('samniten',f,true);}catch(e){}
+  const mk=(gen,name,u)=>{const a=scenArmy('samniten',T,u,gen);a.name=name;a.rmSen=1;a.hold=S.turn+1;return a.id;};
+  F.rm_ids=[mk('Gellius Egnatius','Heer des Gellius Egnatius',[['spear'],['spear'],['sword'],['sword'],['missile']]),mk('Brennus der Senonen','Gallische Senonen',[['sword','langschw'],['sword','langschw'],['sword'],['cav']]),mk('Lars Tolumnius','Aufgebot der Etrusker',[['spear'],['spear'],['missile']])];F.rm_n=3;F.rm_b=[];
+  try{refreshOwnership();}catch(e){}addLog(`Der große Bund sammelt sich in ${PROV_DEF[T].name}: Samniten, Gallier und Etrusker mit 12 Einheiten.`,true,'bad');rmQ({id:'sentinum',p:T});}
+function rmSenRound(){const F=rmFl();if(F.rm_sen!=='lauf')return;const B=F.rm_b=F.rm_b||[];for(const id of F.rm_ids||[])if(!B.includes(id)&&!S.armies.some(x=>x.id===id&&x.units.length))B.push(id);
+  if(B.length>=F.rm_n){rmSenWon();return;}
+  const age=S.turn-F.rm_senT,L=S.armies.filter(x=>x.rmSen&&x.units.length&&!B.includes(x.id));
+  if(!atWar(S.player,'samniten')){try{declareWar('samniten',S.player,true);}catch(e){}addLog('Solange der große Bund im Feld steht, gibt es keinen Frieden.',true,'bad');}
+  for(const x of L)x.hold=S.turn+1;   // die Heere bleiben beisammen und getrennt: sonst legte die KI sie zusammen
+  if(age<10){if(age===7)addLog('Der große Bund bricht bald auf: In drei Runden ziehen die Heere gegen Rom.',true,'bad');}
+  else if((age-10)%3===0){   // Aufbruch nach Rom: alle drei Runden greift das stärkste Heer eine römische Nachbarprovinz an
+    const x=L.sort((a,b)=>armyMen(b)-armyMen(a))[0],T=[...ADJ[x.p]].filter(n=>S.prov[n].owner===S.player&&!isSeaLink(x.p,n)).sort((a,b)=>(PROV_DEF[b].id==='latium')-(PROV_DEF[a].id==='latium')||S.prov[a].gar-S.prov[b].gar)[0];
+    if(T!=null)try{x.mp=maxMP(x);const res=resolveAttack(x,T);addLog(res&&res.win?`${x.name} bricht in ${PROV_DEF[T].name} ein!`:`${PROV_DEF[T].name} schlägt ${x.name} zurück.`,true,res&&res.win?'bad':'good');}catch(e){console.warn('Bund greift an',e);}}}
+function rmSenWon(){const F=rmFl();if(F.rm_sen!=='lauf')return;F.rm_sen='won';scenFame(S.player,20);for(const x of S.armies)if(x.rmSen)delete x.hold;
+  addLog('Sentinum! Der große Bund ist zerschlagen. Ruhm +20.',true,'good');if(F.rm_dev)rmQ({id:'decius'});F.rm_tri=S.turn;rmQ({id:'triumph',g:1});}
+function rmTally(A,D,aWon){try{if(!rmOn())return;const F=rmFl(),f=S.player;
+  for(const[L,lost]of[[A,!aWon],[D,aWon]])for(const x of L)if(x.rmSen&&lost&&F.rm_b&&!F.rm_b.includes(x.id)){F.rm_b.push(x.id);delete x.rmSen;addLog(`${x.name} ist geschlagen.`,true,'good');}
+  try{rmPyrTally(A,D,aWon);}catch(e){console.warn('Pyrrhus-Bilanz',e);}
+  const win=(A.some(x=>x.f===f)&&aWon)||(D.some(x=>x.f===f)&&!aWon);if(win){scenFame(f,5);F.rm_sieg=(F.rm_sieg||0)+1;}
+  if(F.rm_sen==='lauf'&&F.rm_b&&F.rm_b.length>=F.rm_n)rmSenWon();
+  else if(win&&F.rm_sieg>=3&&S.turn-(F.rm_tri==null?-99:F.rm_tri)>=8){F.rm_tri=S.turn;F.rm_sieg=0;rmQ({id:'triumph'});}}catch(e){console.warn('Republik-Bilanz',e);}}
+function rmRound(){if(!rmOn())return;const F=rmFl();if(F.rm_next==null)return;rmSenRound();try{rmPyrRound();}catch(e){console.warn('Pyrrhus',e);}if(S.turn>=F.rm_next){rmJahr();rmWahl();}}
+SC_COND.rmbund=(f,g)=>[Math.min(g.n||1,rmFl().rm_bund||0),g.n||1];
+SC_COND.sentinum=()=>{const F=rmFl();return F.rm_sen==='won'?[1,1]:[Math.min((F.rm_b||[]).length,(F.rm_n||3)-1),F.rm_n||3];};
+SC_COND.rmfriede=f=>[['samnium','hirpinien'].filter(id=>S.prov[PI[id]].owner===f).length+Math.min(5,S.prov.filter((P,i)=>P.owner===f&&/^it_/.test(PROV_DEF[i].reg)&&i!==PI.samnium&&i!==PI.hirpinien).length),7];
+{const _sn=scenNeed;scenNeed=function(f,g){if(g&&g.cond==='sentinum')return 14;if(g&&g.cond==='rmfriede')return 16;if(g&&g.cond==='rmbund')return 6;if(g&&(g.cond==='pyrrhus'||g.cond==='benevent'))return 16;if(g&&g.cond==='rmflotte')return 10;return _sn(f,g);};}
+const RM_LEG=50;
+function rmLegWhy(){const F=rmFl();if((S.scen.ruhm||0)<RM_LEG)return`${RM_LEG} Ruhm nötig.`;if(F.rm_legT!=null&&S.turn-F.rm_legT<4)return`Erst in ${4-(S.turn-F.rm_legT)} Runden wieder möglich.`;if(S.prov[PI.latium].owner!==S.player)return'Latium ist nicht in deiner Hand.';return null;}
+function rmLegion(){if(!rmOn()||rmLegWhy())return false;const f=S.player,c=PI.latium;S.scen.ruhm-=RM_LEG;rmFl().rm_legT=S.turn;const u=[['sword','manipel'],['spear','socii']],a=S.armies.find(x=>x.f===f&&x.p===c&&!x.boat&&x.units.length&&x.units.length+2<=armyMax(f));
+  if(a)a.units.push(...u.map(([x,v])=>newUnit(f,x,v)));else scenArmy(f,c,u);addLog('Roms Ansehen zieht Freiwillige an: Eine neue Legion sammelt sich in Latium.',true,'good');return true;}
+function rmBar(){try{if(!rmOn())return'';const F=rmFl(),Kn=F.rm_kon;let h=` · Bundesgenossen ${F.rm_bund||0}`;if(Kn){const K=RM_KON[Kn.i],[c,n]=RM_VER[K.m].p(Kn),ok=c>=n;
+  h+=`<div style="margin-top:4px">Konsul <b>${esc(K.n)}</b> <span class="muted">(${rmFxT(K.fx)})</span><br>Versprechen: ${RM_VER[K.m].t} · <b style="color:${ok?'#8fbf6a':'inherit'}">${ok?'erfüllt':K.m==='schatz'?`${Math.max(0,c)} von ${n}`:'offen'}</b> · Neuwahl in ${Math.max(0,F.rm_next-S.turn)} Runden</div>`;}
+  const w=rmLegWhy();h+=`<div style="margin-top:6px"><button class="btn small" data-act="rmlegion"${w?' disabled':''} title="${esc(w||'Zwei Einheiten in Latium')}">Legion ausheben (${RM_LEG} Ruhm)</button></div>`;return h;}catch(e){return'';}}
+function rmEv(id,m){const F=rmFl(),f=S.player;{const e2=rmEv2(id,m);if(e2)return e2;}
+  if(id==='wahl'){const B=F.rm_bil;F.rm_bil=null;return{E:{id:'rm_wahl',img:'ev_thron',eb:'Rom wählt',title:()=>'Wer wird Konsul?',text:()=>`${B?(B.ok?`${B.n} hat Wort gehalten. `:`${B.n} ist an seinem Versprechen gescheitert. `):''}Jeder Bewerber bringt seine Stärke mit und verspricht dem Volk etwas. Hält er es bis zur nächsten Wahl, wächst Roms Ruhm. Bricht er es, murrt die Stadt. Mit jeder Wahl hebt Rom außerdem eine neue Einheit aus.`,
+    opts:m.L.map(i=>{const K=RM_KON[i];return{label:K.n,desc:()=>`${K.w}. ${K.d} ${rmFxT(K.fx)}. Verspricht: ${RM_VER[K.m].t}.`,fx:()=>{rmGewaehlt(i);return null;}};})},ctx:{}};}
+  if(id==='sentinum'){const pn=PROV_DEF[m.p].name;return{E:{id:'rm_sentinum',img:'ev_feldherr',eb:'Akt I · Sentinum',title:()=>'Der große Bund lagert vor uns',text:()=>`In ${pn} stehen drei Heere: Samniten, gallische Senonen und Etrusker, zusammen zwölf Einheiten. Sie warten zehn Runden, dann ziehen sie gegen Rom. Wie gehst du vor?`,opts:[
+    {label:'Etrurien plündern lassen',cost:()=>120,desc:()=>'Eine kleine Truppe verwüstet das Land der Etrusker. Ihr Aufgebot kehrt um, der Bund hat drei Einheiten weniger. So machten es die Konsuln wirklich.',fx:()=>{const x=S.armies.find(a=>a.id===F.rm_ids[2]);if(x){x.units=[];S.armies=S.armies.filter(a=>a!==x);}F.rm_ids=F.rm_ids.slice(0,2);F.rm_n=2;addLog('Die Etrusker ziehen ab, um ihre Felder zu schützen.',true,'good');return'Das Aufgebot der Etrusker zieht ab.';}},
+    {label:'Decius weiht sich den Göttern',desc:()=>'Angriff +20 % für 8 Runden. Siegt Rom bei Sentinum, bezahlt Decius Mus mit seinem Leben.',fx:()=>{F.rm_dev=1;addMod(f,'atk',.2,8,'Die Weihe des Decius');return'Die Männer schwören, ihm zu folgen.';}},
+    {label:'Mit Fabius abwarten',desc:()=>'Verteidigung +20 % und Angriff +5 % für 8 Runden. Fabius lässt die Gallier sich müde kämpfen.',fx:()=>{addMod(f,'def',.2,8,'Der Plan des Fabius');addMod(f,'atk',.05,8,'Der Plan des Fabius');return'Fabius wartet auf seine Stunde.';}}]},ctx:{}};}
+  if(id==='decius')return{E:{id:'rm_decius',img:'ev_lost',eb:'Akt I · Sentinum',title:()=>'Decius Mus ist gefallen',text:()=>'Als sein Flügel wich, sprach Decius die alten Worte, trieb sein Pferd in die dichtesten Reihen der Gallier und kam nicht zurück. Fabius ließ den Leichnam einen Tag lang suchen und hielt ihm selbst die Grabrede. Drei Generationen seiner Familie sollen so gestorben sein.',opts:[{label:'Rom trauert',desc:()=>'Ruhm +5',fx:()=>{scenFame(f,5);const a=S.armies.find(x=>x.f===f&&x.gen&&/Decius/.test(x.gen.n));if(a)a.gen.n='Lucius Livius Denter';return null;}}]},ctx:{}};
+  if(id==='triumph'){const c=PI.latium;return{E:{id:'rm_triumph',img:'ev_triumph',eb:m.g===2?'Triumph über Pyrrhus':m.g?'Triumph über den großen Bund':'Der Senat bewilligt einen Triumph',title:()=>'Der Feldherr zieht durch die Stadt',text:()=>'Vier weiße Pferde ziehen den Wagen über die Heilige Straße. Vor ihm gehen die Gefangenen und die Wagen mit der Beute, hinter ihm singen die Soldaten Spottlieder. Ein Sklave hält ihm den Kranz über das Haupt und flüstert: Bedenke, dass du ein Mensch bist. Was geschieht mit der Beute?',opts:[
+    {label:'Ein Fest für das Volk',desc:()=>'Ordnung +2 für 8 Runden, Ruhm +5',fx:()=>{addMod(f,'order',2,8,'Triumph');scenFame(f,5);return'Ganz Rom feiert.';}},
+    {label:'Einen Tempel geloben',desc:()=>'In Latium entsteht ein Tempel (eine Stufe), Ruhm +10',fx:()=>{const P=S.prov[c];if(P.owner===f)P.b.temple=Math.min(3,(P.b.temple||0)+1);scenFame(f,10);return'Der Tempel wird gelobt.';}},
+    {label:'Beute an die Soldaten',desc:()=>'Alle Heere gewinnen Erfahrung und füllen ihre Reihen auf',fx:()=>{for(const a of S.armies)if(a.f===f&&a.units.length&&!a.boat){gainXP(a,60);for(const u of a.units)u.men=Math.max(u.men,Math.round(unitStat(f,u.r,u.v).men*.9));}return'Die Legionen jubeln.';}}]},ctx:{}};}
+  return null;}
+
+/* ---- Akt II: Zeitsprung, Pyrrhus (Zermürbung), Beneventum ---- */
+function rmSprung(f,y){const alt=S.year;try{hauYear(y);}catch(e){}for(const a of S.armies)if(a.f===f)for(const u of a.units)u.men=Math.max(u.men,Math.round(unitStat(f,u.r,u.v).men*.95));S.fac[f].gold+=150;if(S.year>alt)addLog(`${S.year-alt} Jahre vergehen. Die Heere sind wieder aufgefüllt.`,true,'info');}
+SC_COND.pyrrhus=()=>{const F=rmFl(),y=F.rm_py;return!y?[0,50]:[y.ende?50:Math.max(0,Math.min(49,Math.round(rmPyrLoss()*100))),50];};
+SC_COND.benevent=()=>[rmFl().rm_ben==='won'?1:0,1];
+SC_COND.rmflotte=(f,g)=>[Math.min(g.n,(S.fleets||[]).filter(x=>x.f===f).reduce((n,x)=>n+x.n,0)),g.n];
+const rmPyrA=()=>{const y=rmFl().rm_py;return y?S.armies.find(a=>a.id===y.id&&a.units.length):null;};
+const rmPyrLoss=()=>{const y=rmFl().rm_py,a=rmPyrA();return!y?0:!a?1:1-armyMen(a)/y.m0;};
+function rmPyrLand(f,nr){const F=rmFl();if(nr===2&&F.rm_ben)return;const E=S.fac.epirus;E.alive=true;E.born=true;E.gold=Math.max(E.gold||0,300);
+  const own=i=>S.prov[i].owner===f;let T=['tarent','lukanien','bruttium','apulien'].map(id=>PI[id]).find(i=>!own(i));
+  if(T==null){T=PI.tarent;S.prov[T][OWN()]='tarent';S.fac.tarent.alive=true;S.prov[T].gar=Math.max(S.prov[T].gar,8);for(const a of S.armies)if(a.p===T&&a.f===f){const b=[...ADJ[T]].find(n=>own(n));if(b!=null)a.p=b;}addLog('Tarent öffnet Pyrrhus die Tore und vertreibt die römische Besatzung.',true,'bad');}
+  if(S.prov[T].owner!=='tarent'&&S.prov[T].owner!=='epirus'){S.prov[T][OWN()]='epirus';}
+  for(const x of['epirus','tarent'])if(alive(x)&&!atWar(f,x))try{declareWar(x,f,true);}catch(e){}
+  try{const d=dip('epirus','tarent');d.st='ally';d.rel=60;}catch(e){}
+  const u=nr===1?[['cav','elef'],['cav','elef'],['cav'],['cav'],['spear'],['spear'],['spear'],['spear'],['sword'],['sword'],['missile'],['missile']]:[['cav','elef'],['cav','elef'],['cav'],['cav'],['spear'],['spear'],['spear'],['sword'],['sword'],['missile']];
+  const a=scenArmy('epirus',T,u,'Pyrrhus von Epirus');a.name='Heer des Pyrrhus';a.hold=S.turn+1;a.gen.lvl=5;for(const x of a.units)x.men=Math.round(x.men*(x.v==='elef'?1:nr===1?1.25:1.1));try{refreshOwnership();}catch(e){}
+  if(nr===1){F.rm_py={id:a.id,m0:armyMen(a),t:S.turn,sch:0};addLog(`Pyrrhus landet in ${PROV_DEF[T].name}: zwölf Einheiten, darunter zwei mit Kriegselefanten.`,true,'bad');rmQ({id:'pyrrhus',p:T});}
+  else{F.rm_ben='lauf';F.rm_py={id:a.id,m0:armyMen(a),t:S.turn,sch:0,nr:2};addLog(`Pyrrhus ist aus Sizilien zurück und steht in ${PROV_DEF[T].name}.`,true,'bad');rmQ({id:'benevent',p:T});}}
+function rmTarent(f){for(const P of S.prov)if(P.owner==='epirus'&&/^it_/.test(PROV_DEF[S.prov.indexOf(P)].reg)){const T=S.fac.tarent;T.alive=true;T.born=true;P[OWN()]='tarent';}const i=PI.tarent;if(S.prov[i].owner!==f){if(S.prov[i].owner!=='tarent')S.prov[i][OWN()]='tarent';S.fac.tarent.alive=true;try{const d=dip(f,'tarent');d.truce=0;if(!atWar(f,'tarent'))declareWar(f,'tarent',true);}catch(e){}}try{refreshOwnership();}catch(e){}}
+function rmPyrRound(){const F=rmFl();if(F.rm_benT!=null&&S.turn>=F.rm_benT&&!F.rm_ben)rmPyrLand(S.player,2);const y=F.rm_py;if(y&&y.ende&&!y.weg){y.weg=1;const x=rmPyrA();if(x)S.armies=S.armies.filter(q=>q!==x);}if(!y||y.ende)return;const a=rmPyrA(),f=S.player;
+  if(!a||(!y.nr&&rmPyrLoss()>=.5)){rmPyrEnde();return;}
+  a.hold=S.turn+1;if(!atWar(f,'epirus'))try{declareWar('epirus',f,true);}catch(e){}
+  if((y.pause||0)>S.turn)return;const age=S.turn-y.t;if(age<3||age%3)return;   // alle drei Runden greift Pyrrhus eine römische Nachbarprovinz an
+  const T=[...ADJ[a.p]].filter(n=>S.prov[n].owner===f&&!isSeaLink(a.p,n)).sort((p,q)=>S.prov[p].gar-S.prov[q].gar)[0];
+  if(T==null){const w=[...ADJ[a.p]].filter(n=>isAct(n)&&!isSeaLink(a.p,n)&&/^it_/.test(PROV_DEF[n].reg)).find(n=>[...ADJ[n]].some(m=>S.prov[m].owner===f));if(w!=null)a.p=w;return;}
+  a.mp=maxMP(a);const res=resolveAttack(a,T);addLog(res&&res.win?`Pyrrhus siegt in ${PROV_DEF[T].name}. Es hat ihn viele seiner besten Männer gekostet.`:`${PROV_DEF[T].name} hält gegen Pyrrhus.`,true,res&&res.win?'bad':'good');}
+function rmPyrTally(A,D,aWon){const F=rmFl(),y=F.rm_py;if(!y||y.ende)return;const inA=A.find(x=>x.id===y.id),inD=D.find(x=>x.id===y.id),a=inA||inD;if(!a)return;const sieg=inA?aWon:!aWon;y.sch++;
+  if(sieg&&a.units.length){for(const u of a.units)u.men=Math.max(1,Math.round(u.men*.9));addLog(`Ein Pyrrhussieg: Das Heer des Königs hat ${Math.round(rmPyrLoss()*100)} % seiner Männer verloren.`,true,'info');}
+  if(y.nr&&!sieg){F.rm_ben='won';y.ende=1;scenFame(S.player,20);addLog('Beneventum! Pyrrhus ist geschlagen und verlässt Italien. Ruhm +20.',true,'good');try{makePeace(S.player,'epirus');}catch(e){}F.rm_tri=S.turn;rmQ({id:'elefanten'});rmQ({id:'triumph',g:2});return;}
+  if(!y.nr&&y.sch===1)rmQ({id:'kineas'});}
+function rmPyrEnde(){const F=rmFl(),y=F.rm_py,a=rmPyrA();if(!y||y.ende)return;y.ende=1;if(a)S.armies=S.armies.filter(x=>x!==a);
+  if(y.nr){if(F.rm_ben!=='won'){F.rm_ben='won';scenFame(S.player,15);addLog('Das Heer des Pyrrhus hat sich aufgelöst. Er verlässt Italien.',true,'good');try{makePeace(S.player,'epirus');}catch(e){}}}
+  else{scenFame(S.player,15);addLog('Pyrrhus gibt Italien vorerst auf und segelt nach Sizilien. Ruhm +15.',true,'good');rmQ({id:'fort'});}}
+/* ---- Akt III: Hieron, Krieg mit Karthago, Flotte, Enterbrücke ---- */
+function rmHieron(f){const M=S.prov[PI.messana];if(M.owner!==f){for(const a of S.armies)if(a.p===PI.messana&&a.f!==f){const b=[...ADJ[a.p]].find(n=>S.prov[n].owner===a.f);if(b!=null)a.p=b;else a.units=[];}M[OWN()]='frei';M.gar=Math.max(9,Math.min(12,M.gar));try{refreshOwnership();}catch(e){}}rmQ({id:'hieron'});}
+function rmPunisch(f){if(!atWar(f,'karthago'))try{const d=dip(f,'karthago');d.truce=0;d.nap=0;if(d.st==='ally')d.st='peace';declareWar('karthago',f,true);}catch(e){}addLog('Karthago will Rom nicht auf Sizilien dulden. Der Krieg beginnt.',true,'bad');rmQ({id:'wrack'});}
+function rmMylae(f){try{SCX.fleet('karthago','messana',2,'Flotte des Hannibal Gisko');}catch(e){}rmQ({id:'rabe'});}
+{const _fp=fleetPower;fleetPower=function(fl){const p=_fp(fl);try{return rmOn()&&fl.f===S.player&&rmFl().rm_rabe?p*1.35:p;}catch(e){return p;}};}
+const rmHafen=()=>['latium','kampanien','bruttium','messana','lukanien','tarent'].map(id=>PI[id]).find(i=>S.prov[i].owner===S.player);
+// Der Gegner des laufenden Schritts schließt keinen Frieden: Ein Waffenstillstand würde das Ziel zehn Runden lang sperren
+function rmKeinFriede(x){try{if(!rmOn())return false;const i=scenStepI();return x==='samniten'?i>=1&&i<=4:x==='epirus'?i===6||i===7&&!!rmFl().rm_ben:x==='tarent'?i>=6&&i<=9:x==='karthago'&&i>=10&&i<=12;}catch(e){return false;}}
+function rmChoice(act){const f=S.player,F=rmFl();if(act==='rm_gesandte'){F.rm_tar=1;addMod(f,'order',1,12,'Gerechter Krieg');scenFame(f,5);addLog('Postumius spricht schlechtes Griechisch, das Theater lacht, und jemand beschmutzt seine Toga. Lacht nur, sagt er, dieses Kleid werdet ihr mit Blut waschen.',true,'info');}
+  if(act==='rm_marsch'){F.rm_tar=1;addMod(f,'atk',.1,8,'Marsch auf Tarent');}if(F.rm_tar&&alive('tarent')&&!atWar(f,'tarent'))try{declareWar(f,'tarent',true);}catch(e){}}
+function rmEv2(id,m){const F=rmFl(),f=S.player,E=(o)=>({E:o,ctx:{}}),W=[{label:'Weiter',desc:()=>'',fx:()=>null}];
+  if(id==='pyrrhus')return E({id:'rm_pyrrhus',img:'sc_hannibal',eb:'Akt II · Pyrrhus',title:()=>'Der König und seine Elefanten',text:()=>`Pyrrhus steht in ${PROV_DEF[m.p].name}. Alle drei Runden greift er an. Er ist stark, aber sein Nachschub liegt jenseits des Meeres: Nach jedem Sieg verliert er ein Zehntel der Männer, die ihm noch bleiben. Halte deine Städte, schlage zu, wenn er geschwächt ist, und wähle gegen die Elefanten den Plan „Gassen öffnen“.`,opts:[{label:'Die Mauern verstärken',cost:()=>120,desc:()=>'Garnison +6 in allen Provinzen neben Pyrrhus',fx:()=>{for(const n of ADJ[m.p])if(S.prov[n].owner===f)S.prov[n].gar+=6;return'Die Städte rüsten sich.';}},{label:'Alle Männer zu den Fahnen',desc:()=>'Zwei neue Einheiten in Rom, Ordnung −1 für 8 Runden',fx:()=>{const c=PI.latium;if(S.prov[c].owner===f)scenArmy(f,c,[['sword','manipel'],['spear','socii']],'Publius Valerius Laevinus');addMod(f,'order',-1,8,'Aushebung');return'Selbst die Ärmsten werden bewaffnet.';}},{label:'Abwarten',desc:()=>'Keine Kosten',fx:()=>null}]});
+  if(id==='kineas')return E({id:'rm_kineas',img:'ev_thron',eb:'Akt II · Der Senat',title:()=>'Kineas bietet Frieden',text:()=>'Pyrrhus schickt seinen Redner Kineas nach Rom. Er merkt sich über Nacht die Namen aller Senatoren und verspricht einen milden Frieden, wenn Rom den Süden aufgibt. Viele nicken schon. Da lässt sich der blinde Appius Claudius in die Kurie tragen.',opts:[{label:'Auf Appius Claudius hören',desc:()=>'Kein Frieden, solange Pyrrhus in Italien steht. Ruhm +10, Verteidigung +10 % für 8 Runden.',fx:()=>{scenFame(f,10);addMod(f,'def',.1,8,'Die Rede des Appius');return'Kineas berichtet, der Senat sei eine Versammlung von Königen gewesen.';}},{label:'Auf Zeit verhandeln',desc:()=>'Pyrrhus hält sechs Runden still, die Heere füllen sich auf. Ruhm −10.',fx:()=>{S.scen.ruhm=Math.max(0,S.scen.ruhm-10);if(F.rm_py)F.rm_py.pause=S.turn+6;for(const a of S.armies)if(a.f===f)for(const u of a.units)u.men=Math.max(u.men,Math.round(unitStat(f,u.r,u.v).men*.9));return'Die Gesandten reisen hin und her.';}}]});
+  if(id==='fort')return E({id:'rm_fort',img:'naval_win',eb:'Akt II · Pyrrhus',title:()=>'Pyrrhus segelt nach Sizilien',text:()=>'Die Griechen Siziliens rufen den König gegen Karthago. Er lässt eine Besatzung zurück und nimmt die Schiffe. Beim Ablegen soll er gesagt haben: Was für einen Ringplatz hinterlassen wir da den Römern und Karthagern. Er wird wiederkommen.',opts:W});
+  if(id==='benevent')return E({id:'rm_benevent',img:'ev_feldherr',eb:'Akt II · Beneventum',title:()=>'Die letzte Schlacht des Königs',text:()=>`Pyrrhus steht mit zehn Einheiten in ${PROV_DEF[m.p].name}. Diesmal zählt nur der Sieg. Was lässt der Konsul vorbereiten?`,opts:[{label:'Brandpfeile gegen die Elefanten',cost:()=>120,desc:()=>'Die Tiere gehen durch: Pyrrhus verliert seine beiden Elefanten-Einheiten.',fx:()=>{const a=rmPyrA();if(a){a.units=a.units.filter(u=>u.v!=='elef');F.rm_py.m0=armyMen(a);}return'Ein verwundetes Jungtier ruft nach seiner Mutter, und die Herde stürmt durch die eigenen Reihen.';}},{label:'Auf dem Hügel lagern',desc:()=>'Verteidigung +25 % für 8 Runden',fx:()=>{addMod(f,'def',.25,8,'Lager bei Beneventum');return'Curius wartet auf gute Zeichen.';}},{label:'Im Morgengrauen angreifen',desc:()=>'Angriff +15 % für 6 Runden',fx:()=>{addMod(f,'atk',.15,6,'Angriff im Morgengrauen');return'Die Fackeln des Königs sind in der Nacht erloschen, sein Heer hat sich verirrt.';}}]});
+  if(id==='elefanten')return E({id:'rm_eleph',img:'sc_hannibal',eb:'Akt II · Beneventum',title:()=>'Aus schlechtem Ausgang wird guter',text:()=>'Die Stadt Maleventum heißt von nun an Beneventum, guter Ausgang. Im Triumph führt Curius vier Elefanten durch Rom, die ersten, die man hier je gesehen hat. Pyrrhus stirbt zwei Jahre später in einer Gasse von Argos. Eine alte Frau hat ihm vom Dach einen Ziegel auf den Kopf geworfen.',opts:W});
+  if(id==='hieron')return E({id:'rm_hieron',img:'ev_haendler',eb:'Akt III · Sizilien',title:()=>'Hieron von Syrakus',text:()=>'König Hieron belagert die Mamertiner mit gutem Recht. Er ist reich, klug und noch unentschieden. Ein Bündnis mit ihm wäre Korn und Hafen zugleich. Archimedes, ein junger Verwandter des Königs, zeichnet Kreise in den Sand.',opts:[{label:'Hieron ein Bündnis anbieten',cost:()=>150,desc:()=>'Syrakus wird Verbündeter Roms. So kam es wirklich, und er blieb fünfzig Jahre treu.',fx:()=>{if(alive('syrakus')&&S.prov[PI.syrakus].owner==='syrakus'){try{if(atWar(f,'syrakus'))makePeace(f,'syrakus');const d=dip(f,'syrakus');d.st='ally';d.rel=70;}catch(e){}return'Syrakus steht zu Rom.';}scenFame(f,5);return'Hieron herrscht nicht mehr. Sein Volk dankt Rom dennoch.';}},{label:'Keine Bindungen eingehen',desc:()=>'Ruhm +5',fx:()=>{scenFame(f,5);return null;}}]});
+  if(id==='wrack')return E({id:'rm_wrack',img:'naval_win',eb:'Akt III · Die Flotte',title:()=>'Das Wrack am Strand',text:()=>'Der gestrandete Fünfruderer liegt halb im Sand. Die Zimmerleute haben jede Planke gezeichnet. Wie baut Rom seine erste Flotte?',opts:[{label:'Bäume fällen, sofort bauen',cost:()=>200,desc:()=>'Zwei Kriegsschiffe und ein Hafen stehen sofort bereit. Sechzig Tage vom Baum zum Schiff, schreibt Plinius.',fx:()=>{const i=rmHafen();if(i!=null){S.prov[i].b.port=Math.max(1,S.prov[i].b.port||0);SCX.fleet(f,PROV_DEF[i].id,2,'Erste Flotte Roms');}return'Die ersten Schiffe laufen vom Stapel.';}},{label:'Einen Hafen anlegen',desc:()=>'Kostenloser Hafen, die Schiffe baust du selbst.',fx:()=>{const i=rmHafen();if(i!=null)S.prov[i].b.port=Math.max(1,S.prov[i].b.port||0);return'Der Hafen ist fertig.';}}]});
+  if(id==='rabe')return E({id:'rm_rabe',img:'naval_win',eb:'Akt III · Mylae',title:()=>'Der Rabe',text:()=>'Ein Unbekannter bringt dem Konsul eine Zeichnung: eine Brücke am Mast, elf Meter lang, mit einem Eisendorn wie der Schnabel eines Raben. Fällt sie, hängt der Feind fest. Bei Sturm macht sie die Schiffe schwer.',opts:[{label:'Alle Schiffe umrüsten',cost:()=>100,desc:()=>'Kampfkraft deiner Flotten +35 % in dieser Geschichte',fx:()=>{F.rm_rabe=1;return'Die Raben sitzen an den Masten.';}},{label:'Lieber rudern üben',desc:()=>'Eine zusätzliche Flotte mit einem Schiff',fx:()=>{const i=rmHafen();if(i!=null)SCX.fleet(f,PROV_DEF[i].id,1,'Übungsflotte');return'Bänke am Strand, Takt der Flöte.';}}]});
+  return null;}
 
 /* ===== v234 (H1): Hannibal Paket 1 – Akt I Hispanien, gesperrte falsche Wege, Elefanten-Regeln =====
    Alles Szenariospezifische gilt nur, solange die Hannibal-Geschichte läuft (hnOn). Die Elefanten-Regeln Schrecken und Panik (eleFx, elePanic)
@@ -10882,7 +11047,7 @@ function hnKaelte(){if(season()!==3)return;const f=S.player;
     if(n){a.units=a.units.filter(u=>u.men>0);addLog(`Kälte in ${PROV_DEF[a.p].name}: ${n===1?'Ein Elefant erfriert':n+' Elefanten erfrieren'} (${a.name}).`,true,'bad');}}}
 
 /* ---- Runde der Geschichte ---- */
-function hnRound(){if(!hnOn())return;const Z=S.scen,F=hnFl(),f=S.player;
+function hnRound(){try{rmRound();}catch(e){console.warn('Republik',e);}if(!hnOn())return;const Z=S.scen,F=hnFl(),f=S.player;
   const h=S.armies.find(x=>x.id===Z.hero&&x.f===f&&x.units.length&&!x.boat);
   if(h){const r=hnReg(h.p);// Rückfall: Heer ist ohne Angriffsdialog (verbündetes oder eigenes Land) über die Pyrenäen bzw. an die Rhone gelangt
     if(!F.hn_besatz&&HN_FAR.has(r))hnBesatzDo(h,'b',true);
@@ -11165,7 +11330,7 @@ function hnStrike(r,t){const ti=t.p,own=S.prov[ti].owner===t.f;let win=false;
     else win=!hnFeld(r,t);}catch(e){console.warn('Römischer Angriff',e);}
   r.hnCool=S.turn+2;return win;}
 // Ergebnis jeder Schlacht (concludeAttack, hnFeld): Cannae-Heere geschlagen, Niederlage des Hauptheeres bei Cannae, Niederlagen für den Rat
-function hnTally(A,D,aWon,po){try{if(!hnOn())return;const F=hnFl(),f=S.player;
+function hnTally(A,D,aWon,po){rmTally(A,D,aWon);try{if(!hnOn())return;const F=hnFl(),f=S.player;
   for(const[L,lost]of[[A,!aWon],[D,aWon]])for(const x of L){if(x.hnCan&&!x.hnBeaten&&lost)hnCanBeat(x);if(x.hnNero&&!x.hnBeaten&&lost){x.hnBeaten=1;F.hn_neroB=1;addLog('Claudius Nero ist geschlagen.',true,'good');}}
   try{hnZamaTally(A,D,aWon,po);}catch(e){console.warn('Zama-Ergebnis',e);}
   if(F.hn_gunst!=null&&((A.some(x=>x.f===f)&&!aWon)||(D.some(x=>x.f===f)&&aWon)))F.hn_nied=(F.hn_nied||0)+1;
@@ -11593,6 +11758,39 @@ Object.assign(SC_COND,{
   beute:(f,g)=>[Math.min(g.n,Math.round(S.scen.flags.beute||0)),g.n],
   choice:(f,g)=>[S.scen.flags[g.flag]?1:0,1]});
 Object.assign(SCEN,{
+ republik:{cul:'latein',n:'Die Republik',sub:'Italien, Pyrrhus, Sizilien',ep:0,year:-298,ypt:0.25,slot:'rom',people:'rom',turns:110,img:'ev_triumph',startGold:380,
+  desc:'298 v. Chr. Rom ist eine Stadt von Bauern, die jedes Jahr zwei Konsuln wählt. In den Bergen rüsten die Samniten zum dritten Krieg. Danach landet ein König mit Elefanten, und jenseits der Meerenge wartet Karthago. Drei Akte vom Stadtstaat zur Seemacht.',
+  win:'Im Jahr 241 vor Christus räumt Karthago Sizilien. Rom, das vor einer Generation noch kein Kriegsschiff besaß, gewinnt seine erste Provinz jenseits des Meeres. Hamilkar Barkas, der letzte karthagische Feldherr auf der Insel, zieht ungeschlagen ab. Zu Hause erzieht er einen Sohn namens Hannibal.',
+  lose:'Rom bleibt eine Stadt unter vielen. Die Samniten halten die Pässe, die Etrusker den Norden, und in den Städten Kampaniens spricht bald niemand mehr vom Bund mit Rom.',
+  feats:['Jährliche Konsulwahl mit Wahlversprechen','Städte als Bundesgenossen gewinnen statt erobern','Triumphzug nach großen Siegen','Sentinum mit eigenem Schlachtplan','Pyrrhus zermürben, Elefanten vertreiben','Die erste Flotte und die Enterbrücke'],
+  own:{rom:['latium','sabina','kampanien'],samniten:['samnium','hirpinien'],etrusker:['etrurien','arretium']},
+  free:['umbrien','picenum','apulien','lukanien','bruttium','aemilia'],
+  armies:[{f:'rom',p:'latium',gen:'Quintus Fabius Maximus Rullianus',u:[['sword'],['sword'],['sword','manipel'],['spear'],['cav'],['missile']]},
+   {f:'rom',p:'kampanien',gen:'Publius Decius Mus',u:[['sword'],['sword'],['spear'],['spear','socii'],['missile']]},
+   {f:'samniten',p:'samnium',gen:'Gellius Egnatius',u:[['spear'],['spear'],['sword'],['missile'],['cav']]},{f:'samniten',p:'hirpinien',gen:'Statius Gellius',u:[['spear'],['sword'],['missile']]},
+   {f:'etrusker',p:'arretium',u:[['spear'],['spear'],['cav']]}],
+  allies:[],wars:[['rom','samniten']],cap:'latium',reveal:['it_mitte','it_sued','aemilia'],
+  names:{kampanien:['Kampanien','Capua'],umbrien:['Umbrien','Sentinum']},
+  chapter:{t:'Die Republik: Der Krieg um Italien',txt:'Rom im Jahr 298 vor Christus. Auf dem Marsfeld stehen die Bürger in ihren Hundertschaften und wählen. Zwei Konsuln führen die Stadt, aber nur ein Jahr lang, und keiner darf zu groß werden. Gesandte aus Lukanien bitten um Hilfe: Die Samniten sind aus ihren Bergen herabgestiegen. Der Senat zögert nicht.',steps:[
+   {t:'Akt I · Freunde statt Untertanen',txt:'Rom hat zu wenige Männer, um ganz Italien zu besetzen. Darum macht es ein Angebot: Wer sich mit Rom verbündet, behält seine Gesetze, seine Götter und seine Felder. Dafür schickt er Soldaten, wenn die Republik ruft. Gewinne eine freie Nachbarstadt als Bundesgenossen. Tippe dazu auf eine freie Provinz neben deinem Land.',vo:'Rom hat zu wenige Männer, um ganz Italien zu besetzen. Darum macht es ein Angebot: Wer sich mit Rom verbündet, behält seine Gesetze, seine Götter und seine Felder. Dafür schickt er Soldaten, wenn die Republik ruft.',g:{cond:'rmbund',n:1,txt:'Eine freie Nachbarprovinz als Bundesgenossen gewinnen (Knopf in der Provinz).'},rew:{gold:120},img:'ev_grenzmark'},
+   {t:'Akt I · In die Berge',txt:'Vor gut zwanzig Jahren krochen römische Legionen bei Caudium entwaffnet unter einem Joch aus Speeren hindurch. Die Samniten kämpfen in kleinen Gruppen, kennen jeden Pfad und weichen aus, wenn es ihnen passt. Rom hat von ihnen gelernt und stellt seine Männer nun in Manipeln auf. Nimm Samnium oder Hirpinien.',vo:'Vor gut zwanzig Jahren krochen römische Legionen bei Caudium entwaffnet unter einem Joch aus Speeren hindurch. Die Samniten kämpfen in kleinen Gruppen, kennen jeden Pfad und weichen aus, wenn es ihnen passt. Rom hat von ihnen gelernt und stellt seine Männer nun in Manipeln auf.',g:{any:[['samnium','hirpinien'],1]},rew:{gold:200}},
+   {t:'Akt I · Die Königin der Straßen',txt:'Appius Claudius hat eine Straße begonnen, wie sie noch keiner gebaut hat: gerade durch die Sümpfe, mit Kies und behauenem Stein. Auf ihr marschiert ein Heer in fünf Tagen von Rom nach Capua. Baue eine Straßenstation in Kampanien.',vo:'Appius Claudius hat eine Straße begonnen, wie sie noch keiner gebaut hat: gerade durch die Sümpfe, mit Kies und behauenem Stein. Auf ihr marschiert ein Heer in fünf Tagen von Rom nach Capua.',g:{build:['strasse',1,'kampanien']},rew:{gold:150,order:1},img:'ev_haendler'},
+   {t:'Akt I · Sentinum',txt:'Gellius Egnatius hat geschafft, was Rom immer gefürchtet hat. Samniten, Etrusker und gallische Senonen lagern gemeinsam in Umbrien. Beide Konsuln ziehen nach Norden. Livius schreibt, vor der Schlacht sei eine Hirschkuh, von einem Wolf gejagt, zwischen die Heere gelaufen: Sie floh zu den Galliern, der Wolf zu den Römern. Schlage das Heer der Verbündeten.',vo:'Gellius Egnatius hat geschafft, was Rom immer gefürchtet hat. Samniten, Etrusker und gallische Senonen lagern gemeinsam in Umbrien. Beide Konsuln ziehen nach Norden. Livius schreibt, vor der Schlacht sei eine Hirschkuh, von einem Wolf gejagt, zwischen die Heere gelaufen: Sie floh zu den Galliern, der Wolf zu den Römern.',g:{cond:'sentinum',txt:'Alle Heere des großen Bundes schlagen. Sie lagern zusammen in Mittelitalien.'},rew:{gold:300,atk:0.05},img:'hist_cannae'},
+   {t:'Akt I · Der Friede von Samnium',txt:'Der große Bund ist zerbrochen, doch in den Bergen brennen noch die Wachfeuer. Manius Curius führt die letzten Feldzüge. Er lebt von gekochten Rüben, und als samnitische Gesandte ihm Gold bieten, schickt er sie fort: Er herrsche lieber über Leute, die Gold haben. Beende den Krieg. Halte ganz Samnium und führe sieben Landschaften Italiens unter Rom zusammen, ob erobert oder verbündet.',vo:'Der große Bund ist zerbrochen, doch in den Bergen brennen noch die Wachfeuer. Manius Curius führt die letzten Feldzüge. Er lebt von gekochten Rüben, und als samnitische Gesandte ihm Gold bieten, schickt er sie fort: Er herrsche lieber über Leute, die Gold haben.',g:{cond:'rmfriede',txt:'Samnium, Hirpinien und insgesamt sieben Provinzen in Italien halten.'},rew:{gold:400,order:1}},
+   {t:'Akt II · Der Hafen von Tarent',txt:'Zehn Jahre sind vergangen. Zehn römische Schiffe laufen in den Golf von Tarent ein, obwohl ein alter Vertrag es verbietet. Die Tarentiner sitzen gerade im Theater am Meer, sehen die Segel und stürmen hinunter zum Hafen. Vier Schiffe sinken. Rom muss antworten.',g:{cond:'choice',flag:'rm_tar',txt:'Über Tarent entscheiden.'},rew:{gold:150},img:'naval_lose',choice:[
+     {l:'Gesandte schicken',d:'Rom verlangt Genugtuung. Die Bundesgenossen sehen einen gerechten Krieg: Ordnung +1 für 12 Runden, Ruhm +5.',act:'rm_gesandte'},
+     {l:'Sofort marschieren',d:'Kein Wort mehr. Angriff +10 % für 8 Runden.',act:'rm_marsch'}]},
+   {t:'Akt II · Ein Sieg wie dieser',txt:'König Pyrrhus von Epirus ist gelandet, ein Verwandter Alexanders und der beste Feldherr seiner Zeit. Seine Phalanx steht wie eine Mauer, und vor ihr gehen Tiere, die kein Römer je gesehen hat. Doch Pyrrhus kämpft fern der Heimat. Jeder Mann, den er verliert, fehlt ihm für immer. Noch so ein Sieg, soll er sagen, und wir sind verloren. Zermürbe sein Heer.',vo:'König Pyrrhus von Epirus ist gelandet, ein Verwandter Alexanders und der beste Feldherr seiner Zeit. Seine Phalanx steht wie eine Mauer, und vor ihr gehen Tiere, die kein Römer je gesehen hat. Doch Pyrrhus kämpft fern der Heimat. Jeder Mann, den er verliert, fehlt ihm für immer. Noch so ein Sieg, soll er sagen, und wir sind verloren.',g:{cond:'pyrrhus',txt:'Das Heer des Pyrrhus auf die Hälfte bringen. Auch verlorene Schlachten kosten ihn Männer.'},rew:{gold:300},img:'ev_ueberfall'},
+   {t:'Akt II · Beneventum',txt:'Pyrrhus ist nach Sizilien gezogen und hat dort nichts gewonnen. Nun kommt er zurück, mit müden Männern und seinen letzten Elefanten. Bei einer Stadt, die bisher Maleventum hieß, schlechter Ausgang, will er die Entscheidung. Manius Curius wartet auf einem Hügel. Schlage Pyrrhus.',vo:'Pyrrhus ist nach Sizilien gezogen und hat dort nichts gewonnen. Nun kommt er zurück, mit müden Männern und seinen letzten Elefanten. Bei einer Stadt, die bisher Maleventum hieß, schlechter Ausgang, will er die Entscheidung. Manius Curius wartet auf einem Hügel.',g:{cond:'benevent',txt:'Das zweite Heer des Pyrrhus schlagen.'},rew:{gold:300,atk:0.05},img:'sc_hannibal'},
+   {t:'Akt II · Tarent öffnet die Tore',txt:'Der König ist fort, und in Tarent streiten die Ratsherren, wer schuld war. Auf den Mauern steht noch eine kleine Besatzung aus Epirus. Livius Andronicus, ein Junge aus der Stadt, wird als Sklave nach Rom kommen und dort die Odyssee ins Lateinische übertragen. Nimm Tarent.',vo:'Der König ist fort, und in Tarent streiten die Ratsherren, wer schuld war. Auf den Mauern steht noch eine kleine Besatzung aus Epirus. Livius Andronicus, ein Junge aus der Stadt, wird als Sklave nach Rom kommen und dort die Odyssee ins Lateinische übertragen.',g:{hold:['tarent']},rew:{gold:300,order:1}},
+   {t:'Akt III · Die Männer des Mars',txt:'264 vor Christus. In Messana sitzen entlassene Söldner, die sich Mamertiner nennen, Söhne des Mars. Sie haben die Stadt geraubt, werden von Syrakus belagert und rufen zwei Mächte zugleich um Hilfe: Karthago und Rom. Die Meerenge ist so schmal, dass man drüben die Feuer sieht. Bringe Messana auf deine Seite, als Bundesgenossen oder mit einem Heer über die Meerenge. Dafür brauchst du Bruttium.',vo:'264 vor Christus. In Messana sitzen entlassene Söldner, die sich Mamertiner nennen, Söhne des Mars. Sie haben die Stadt geraubt, werden von Syrakus belagert und rufen zwei Mächte zugleich um Hilfe: Karthago und Rom. Die Meerenge ist so schmal, dass man drüben die Feuer sieht.',g:{hold:['messana']},rew:{gold:200},img:'ev_soeldner'},
+   {t:'Akt III · Eine Flotte aus dem Nichts',txt:'Karthago hat Hunderte Kriegsschiffe, Rom keines. Da strandet an der Küste ein karthagischer Fünfruderer. Zimmerleute zerlegen ihn und bauen ihn nach, Planke für Planke. An Land sitzen Bauern auf Holzbänken und lernen im Takt zu rudern. Bringe drei Kriegsschiffe aufs Meer.',vo:'Karthago hat Hunderte Kriegsschiffe, Rom keines. Da strandet an der Küste ein karthagischer Fünfruderer. Zimmerleute zerlegen ihn und bauen ihn nach, Planke für Planke. An Land sitzen Bauern auf Holzbänken und lernen im Takt zu rudern.',g:{cond:'rmflotte',n:3,txt:'Drei Kriegsschiffe besitzen (Hafen bauen, dort Schiffe auslaufen lassen).'},rew:{gold:200},img:'naval_win'},
+   {t:'Akt III · Mylae',txt:'Die Karthager lachen, als sie die plumpen römischen Schiffe sehen. Dann fallen vom Bug schwere Brücken mit einem eisernen Dorn und nageln Schiff an Schiff. Aus der Seeschlacht wird ein Kampf zu Fuß, und darin ist Rom zu Hause. Konsul Duilius darf sich fortan abends mit Fackeln und Flötenspieler heimbegleiten lassen. Gewinne eine Seeschlacht.',vo:'Die Karthager lachen, als sie die plumpen römischen Schiffe sehen. Dann fallen vom Bug schwere Brücken mit einem eisernen Dorn und nageln Schiff an Schiff. Aus der Seeschlacht wird ein Kampf zu Fuß, und darin ist Rom zu Hause. Konsul Duilius darf sich fortan abends mit Fackeln und Flötenspieler heimbegleiten lassen.',g:{cond:'seesieg',n:1,foe:'karthago',at:'messana',txt:'Eine karthagische Flotte vor Messana in einer Seeschlacht schlagen.'},rew:{gold:300},img:'naval_win'},
+   {t:'Akt III · Die Insel',txt:'Im Westen Siziliens halten die Karthager Lilybaeum, eine Festung zwischen Klippen und Untiefen. Seit Jahren verschlingt sie Männer, Schiffe und Geld auf beiden Seiten. Wer hier zuletzt noch zahlen kann, gewinnt den Krieg. Nimm Westsizilien und halte Messana.',vo:'Im Westen Siziliens halten die Karthager Lilybaeum, eine Festung zwischen Klippen und Untiefen. Seit Jahren verschlingt sie Männer, Schiffe und Geld auf beiden Seiten. Wer hier zuletzt noch zahlen kann, gewinnt den Krieg.',g:{hold:['messana','lilybaeum']},rew:{gold:500,order:1}}],
+   end:{t:'Die erste Provinz',img:'ev_triumph',txt:'Karthago zahlt und räumt die Insel. Zum ersten Mal gehört Rom Land jenseits des Meeres, und niemand weiß recht, wie man es regiert. Bundesgenossen sind die Sizilier nicht, Bürger auch nicht. Der Senat erfindet ein neues Wort dafür: Provinz.',opts:[
+     {l:'Kolonien gründen',d:'Steuern +10 % für 40 Runden',fx:{tax:0.1}},{l:'Die Bünde erneuern',d:'Ordnung +2 für 40 Runden',fx:{order:2}},{l:'Die Legion weiter schulen',d:'Angriff +10 % für 40 Runden',fx:{atk:0.1}}]}},
+  hooks:{0:f=>{rmStart(f);},3:f=>{rmSentinum(f);},5:f=>rmSprung(f,-282),6:f=>rmPyrLand(f,1),7:f=>{rmFl().rm_benT=S.turn+5;addLog('Pyrrhus kämpft auf Sizilien. In fünf Runden kehrt er zurück: Zeit, die Legionen aufzufüllen.',true,'info');},8:f=>rmTarent(f),9:f=>{rmSprung(f,-264);rmHieron(f);},10:f=>rmPunisch(f),11:f=>rmMylae(f)},
+  gold:f=>(rmFl().rm_ok||0)>=9},
  hannibal:{n:'Hannibal',sub:'Über die Alpen',ep:0,year:-219,ypt:0.25,slot:'karthago',people:'karthago',turns:72,img:'battle_win',
   desc:'219 v. Chr. Hannibal Barkas, achtundzwanzig Jahre alt, führt das Heer Karthagos in Hispanien. Als Kind schwor er seinem Vater ewige Feindschaft gegen Rom. Zwischen ihm und Rom liegen Pyrenäen, Rhone und Alpen.',win:'In dieser Chronik siegt Karthago. Die wirkliche Geschichte nahm einen anderen Weg: Hannibal verlor 202 vor Christus bei Zama gegen Scipio. Er wurde Suffet in Karthago, musste später fliehen und starb im Exil, weil er Rom nicht in die Hände fallen wollte. Seine Schlacht von Cannae lernen Offiziere bis heute.',lose:'Hannibals Heer schmilzt in Italien dahin, Hilfe aus Karthago kommt zu spät. Rom hat gewartet und gewonnen. Am Ende steht ein Frieden, der Karthago die Flotte, die Elefanten und Hispanien kostet.',
   feats:['Gebirgspässe','Kriegselefanten im Kampf','Bundesgenossen abwerben','Fern vom Nachschub','Schlachtplan','Neue Einheiten: Balearische Schleuderer, Numidische Reiter, Scutarii, Libysche Speerträger, Manipellegion, Socii'],
@@ -14186,7 +14384,7 @@ function admMax(f){return ADM_MAX+(S&&!S.scen?0.1*clamp((provsOf(f).length-60)/4
 function admRate(f){return Math.min(admMax(f),ADM_PER*Math.max(0,provsOf(f).length-ADM_FREE));}
 // v213 Wikinger: Raubvolk lebt im Feindesland (und auf See) aus dem Land, halber Sold (Szenario-Regel raidUpkeep)
 // Hannibal lebt in Italien vom Land: der Unterhalt seiner Heere dort ist halb (Messziel Bilanz: ohne Abfall leicht negativ, mit drei abgefallenen Städten ausgeglichen)
-function hnUpkMul(a){try{return hnOn()&&a.f===S.player&&!a.boat&&HN_ITALY.has(hnReg(a.p))?0.5:1;}catch(e){return 1;}}
+function hnUpkMul(a){try{if(rmOn()&&a.f===S.player&&a.units.length)return 1-.6*a.units.filter(u=>u.v==='socii').length/a.units.length;return hnOn()&&a.f===S.player&&!a.boat&&HN_ITALY.has(hnReg(a.p))?0.5:1;}catch(e){return 1;}}
 function raidUpkMul(a){try{const hm=hnUpkMul(a);if(hm!==1)return hm;const Z=S.scen;if(!Z||Z.over||a.f!==S.player)return 1;const R=SCEN[Z.id].rules,m=R&&R.raidUpkeep;if(!m||raidKind(a.f)!=='see')return 1;if(a.boat)return m;const o=S.prov[a.p].owner;return o===a.f?(R.homeUpkeep||1):atWar(a.f,o)?m:1;}catch(e){return 1;}}
 function raidLootMul(rf){try{const Z=S.scen;if(!Z||Z.over||rf!==S.player||raidKind(rf)!=='see')return 1;const R=SCEN[Z.id].rules;return(R&&R.raidLoot)||1;}catch(e){return 1;}}
 function income(f){
@@ -14401,6 +14599,7 @@ const RUL_TRAITS={
 // v269 (22.12.): Völker Amerikas in der neuen Schlacht: 11 eigene Figuren (Mesoamerika, Anden, Nordamerika), Städte in der Schlacht im Stil Chinas, Japans, Südostasiens, Indiens, Afrikas, Mexikos und der Anden, Garnisonen freier Städte aus der Gegend, Truppenbilder des eigenen Volkes, flachere Startkamera vor Städten.
 // v270 (22.12.): Pflanzenwelt der Schlacht nach Weltgegend (Palmen, Bambus, keine Oliven außerhalb des Mittelmeers), Klima und Höfe außerhalb Europas, Garnisonen freier Städte aus der Gegend, Kartenbilder für Leibwache und Garnison.
 // v271 (22.12.): Ton der Schlacht: Musik nach Volk und Epoche (22 vorhandene Stücke), Rammbock, Leitern, Torbruch, Mauersturz, Steintreffer, Katapult, Feuer, Sturmglocke/Tempelgong, Feldtrommeln, Donner; ferne Geräusche dumpfer und später; Musik tritt im Getümmel zurück; vier Dateien gleichzeitig laden.
+// v272 (23.12.): Neue Geschichte „Die Republik“ (SCEN.republik, Kürzel rm*): Akt I Samniten und Sentinum, Akt II Pyrrhus, Akt III Sizilien; jährliche Konsulwahl mit Versprechen und Aushebung, Bundesgenossen, Triumph, Zermürbung, Enterbrücke. Roms Herrschertitel im Stadtstaat ist Konsul statt Princeps.
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
@@ -14603,7 +14802,7 @@ function dynJump(years){if(!(years>=20))return;const yy=Math.min(years,60);for(c
     let g=0;while(D.ruler.age>70&&g++<4)succeed(f,'tod');}}
 function dynRound(f){const D=dynOf(f);if(!D)return;const me=f===S.player,dy=AGE_TURN(),R=D.ruler;
   R.age+=dy;if(R.sp)R.sp.age+=dy;
-  if(!(me&&typeof quietStart==='function'&&quietStart())&&!(me&&S.scen&&S.scen.id==='hannibal')&&Math.random()<deathRisk(R)){succeed(f,'tod');return;}
+  if(!(me&&typeof quietStart==='function'&&quietStart())&&!(me&&S.scen&&(S.scen.id==='hannibal'||S.scen.id==='republik'))&&Math.random()<deathRisk(R)){succeed(f,'tod');return;}
   for(const k of D.kids){k.age+=dy;if(k.age>=16&&(!k.tr.length||k.tal===1)){if(k.tal===1){k.tal=2;const keep=k.tr.slice();adultTraits(k,null);k.tr=[...new Set(keep.concat(k.tr.filter(t=>RUL_TRAITS[t].neg)))];}else adultTraits(k,k.id===dynHeir(f)?.id?D.edu:null);if(me)addLog(`${k.n} aus dem Haus der ${D.house} ist volljährig: ${k.tr.map(t=>RUL_TRAITS[t].n).join(', ')}.`,true,'good');}}
   for(const k of D.kin){k.age+=dy;}D.kin=D.kin.filter(k=>Math.random()>deathRisk(k));
   // Kindersterblichkeit (gering)
@@ -15227,7 +15426,7 @@ function stGoalText(g){if(g.cond)return g.txt||'';const nm=L=>stIds(L).map(i=>PR
   if(g.trade)return`Halte ${g.trade} Handelsabkommen.`;
   if(g.wins)return`Gewinne ${g.wins} Schlachten.`;
   if(g.region)return`Halte die ganze Region ${REG[g.region]?REG[g.region].name:''}.`;return'';}
-function stTarget(f,g){if(g.cond==='cannae'){const r=S.armies.find(x=>x.hnCan&&x.units.length);return r?r.p:null;}const L=g.hold?stIds(g.hold):g.any?stIds(g.any[0]):g.build&&g.build[2]?stIds([g.build[2]]):g.region&&REG[g.region]?REG[g.region].provs.filter(isAct):[];return L.find(i=>S.prov[i].owner!==f)??L[0]??null;}
+function stTarget(f,g){if(g.cond==='pyrrhus'||g.cond==='benevent'){const x=rmPyrA();return x?x.p:null;}if(g.cond==='sentinum'){const x=S.armies.find(q=>q.rmSen&&q.units.length);return x?x.p:null;}if(g.cond==='rmbund'||g.cond==='rmfriede'){const x=['samnium','hirpinien'].map(id=>PI[id]).find(i=>S.prov[i].owner!==f);return g.cond==='rmfriede'&&x!=null?x:(rmBundCand()[0]??null);}if(g.cond==='cannae'){const r=S.armies.find(x=>x.hnCan&&x.units.length);return r?r.p:null;}const L=g.hold?stIds(g.hold):g.any?stIds(g.any[0]):g.build&&g.build[2]?stIds([g.build[2]]):g.region&&REG[g.region]?REG[g.region].provs.filter(isAct):[];return L.find(i=>S.prov[i].owner!==f)??L[0]??null;}
 // Gelehrten-Bild zeigt Mönche mit christlichem Altar: nur für lateinisch-christliche Reiche, sonst Händlerbild
 function stLatin(){try{const r=facRel(S.player),c=facCul(S.player);return(r==='christ'||r==='evang')&&CINE_EU.includes(c);}catch(e){return false;}}
 const stImg=(st,g)=>st.img||(g.wins?'battle_win':g.trade||g.gold?'ev_haendler':g.build?(stLatin()?'ev_gelehrte':'ev_haendler'):'ev_conq');
@@ -15303,6 +15502,7 @@ function stEvents(f){const s=stState(f);if(!s||!s.q||!s.q.length)return[];const 
   for(const m of s.q.splice(0)){
     const sid=S.scen&&f===S.player?S.scen.id:(f===S.player&&!s.gen&&STORY[s.pid]&&STORY[s.pid][s.e]?stPack(s.pid,s.e):null),gk=!sid&&f===S.player&&!!(s.gen||C.gen);
     if(m.k==='wik'){try{const W=wikEv(m.id);if(W)out.push(W);}catch(e){console.warn('Wikinger-Ereignis',e);}continue;}
+    if(m.k==='rm'){try{const W=rmEv(m.id,m);if(W)out.push(W);}catch(e){console.warn('Republik-Ereignis',e);}continue;}
     if(m.k==='hn'){try{const W=hnEv(m.id,m);if(W)out.push(W);}catch(e){console.warn('Hannibal-Ereignis',e);}continue;}
     if(m.k==='end'){if(s.done)continue;const E=C.end;out.push({E:{id:'st_end',img:E.img||C.img||'ev_thron',eb:'Geschichte · Abschluss',vo:(E.vo||E.txt),vk:sid?[sid+'_ende']:gk?genVk(C,s,'ende'):[],title:()=>E.t,text:()=>(m.done?`Erfüllt: ${m.done}. `:'')+E.txt,
       opts:E.opts.map(o=>({label:o.l,desc:()=>o.d,fx:ff=>{const x=o.fx;if(x.cul)S.culture[ff]=(S.culture[ff]||0)+x.cul;for(const k of['order','tax','atk','rp','grow','gar'])if(x[k])addMod(ff,k,x[k],40,'Vermächtnis');const z=stState(ff);if(z)z.done=true;if(S.scen&&ff===S.player)scenWin();try{chronAdd('hist',`${C.t}: ${o.l}`);}catch(e){}return`Kapitel abgeschlossen: ${C.t}`;}}))},ctx:{}});continue;}
@@ -18501,6 +18701,7 @@ function aiVassals(f){
 }
 // KI-Bewertung eines Angebots von p an ai
 function aiEval(ai,p,type,o={}){
+  if(type==='peace'&&(p===S.player&&rmKeinFriede(ai)||ai===S.player&&rmKeinFriede(p)))return{ok:false,why:'In dieser Geschichte wird der Krieg erst ausgefochten. Frieden gibt es, wenn der Akt entschieden ist.'};
   if((type==='vassal'||type==='demand')&&p===S.player&&scenNoSubmit(ai))return{ok:false,why:S.scen&&S.scen.id==='hannibal'&&ai==='rom'?'Rom beugt sich keinem Feind. Es verhandelt nur über Frieden.':`${FACTIONS[ai].name} beugt sich nicht – noch nicht.`};
   if(type!=='peace'&&!inContact(ai,p))return{ok:false,why:'Kein Kontakt: Eure Reiche kennen sich kaum. Erst eine Grenze, derselbe Kontinent oder ein Seeweg bringt Gesandte zusammen.'};
   const d=dip(ai,p),rel=relation(ai,p),ratio=warPower(p)/Math.max(1,warPower(ai));
@@ -18579,7 +18780,7 @@ function aiDiplomacy(f){if(f==='horde')return;try{warPendRound(f);}catch(er){con
     const sated=((d.won&&d.won[f])||0)>=2&&d.warT>=4;
     const tired=wwOf(f)>=60&&Math.random()<0.35;if(!(losing||tired||(sated&&Math.random()<0.4)||(d.warT>15&&Math.random()<0.2)))continue;
     if(isHumanP(e)&&!metBy(e,f)){d.st='peace';d.warT=0;d.truce=6;continue;}
-    if(isHumanP(e)){if(S.turn-d.prop>=5){d.prop=S.turn;const wsc=warScore(f,e),g=(losing||wsc<=-30)?Math.min(150+Math.max(0,-wsc),Math.floor(S.fac[f].gold*(wsc<=-50?0.45:0.3))):0;S.props.push({from:f,to:e,type:'peace',gold:g});}}
+    if(isHumanP(e)){if(S.turn-d.prop>=5&&!(e===S.player&&rmKeinFriede(f))){d.prop=S.turn;const wsc=warScore(f,e),g=(losing||wsc<=-30)?Math.min(150+Math.max(0,-wsc),Math.floor(S.fac[f].gold*(wsc<=-50?0.45:0.3))):0;S.props.push({from:f,to:e,type:'peace',gold:g});}}
     else if(aiEval(e,f,'peace').ok)makePeace(f,e);
   }
   if(wars.length<2&&S.turn>=4&&wwOf(f)<50){// kriegsmüde Reiche fangen keinen neuen Krieg an
@@ -22372,7 +22573,7 @@ function titleSet(f){const e=ep(),cu=facCul(f),pid=facPid(f),F=S&&S.fac[f],rel=(
     return T(['Scheich','Emir','Sultan','Sultan'],['Scheichtum','Emirat','Sultanat','Großsultanat']);}
   if(cu==='kaukasisch')return T(['Nakharar','Fürst','König','König der Könige'],['Fürstentum','Fürstentum','Königreich','Großreich']);
   // Mittelmeer
-  if(cu==='latein'){if(e===0)return T(['Princeps','Konsul','Diktator','Imperator'],['Stadtstaat','Republik','Republik','Imperium']);
+  if(cu==='latein'){if(e===0)return T(['Konsul','Konsul','Diktator','Imperator'],['Stadtstaat','Republik','Republik','Imperium']);
     if(e===1)return T(['Dux','Herzog','König',emp?'Augustus':'König'],['Dukat','Herzogtum','Königreich',emp?'Imperium':'Großreich']);
     return T(['Signore','Herzog','König',emp?'Kaiser':'König'],['Signoria','Herzogtum','Königreich',emp?'Kaiserreich':'Großreich']);}
   if(cu==='griechisch'){if(e===0)return T(['Archon','Strategos','Basileus','Basileus'],['Polis','Bund','Königreich','Großreich']);
@@ -23550,7 +23751,8 @@ function renderSheet(){
     const unrest=provsOf(S.player).filter(pi=>provOrder(pi)<0);
     if(!RG&&unrest.length)html+=`<p class="note" style="color:var(--danger)">Unruhe in ${unrest.map(pi=>esc(PROV_DEF[pi].name)).join(', ')}.</p>`;
     if(hordeActive()){const F=S.fac.horde,left=F.hz?F.hz.dur-(S.turn-F.hz.t0):0;html+=`<p class="note crisisline">🔥 ${esc(FACTIONS.horde.name)} ziehen über das Land: ${provsOf('horde').length} Provinzen, ${S.armies.filter(a=>a.f==='horde').length} Heere. Der Heerzug zerfällt in etwa ${Math.max(1,left)} Runden.</p>`;}
-    {const D=dynOf(S.player),R=D.ruler,hh=dynHeir(S.player);html+=`<button class="dynline" data-act="fam"><span>👑 ${esc(R.n)} (${R.age})${D.regent?' · Regentschaft':''}</span><small class="${hh?'':'badc'}">${hh?'Erbe: '+esc(hh.n)+' ('+hh.age+')':'Kein Erbe'}</small></button>`;}
+    if(rmOn()&&rmFl().rm_kon){html+=`<div class="dynline"><span>Konsul ${esc(RM_KON[rmFl().rm_kon.i].n)}</span><small>Neuwahl in ${Math.max(0,rmFl().rm_next-S.turn)} Runden</small></div>`;}
+    else{const D=dynOf(S.player),R=D.ruler,hh=dynHeir(S.player);html+=`<button class="dynline" data-act="fam"><span>👑 ${esc(R.n)} (${R.age})${D.regent?' · Regentschaft':''}</span><small class="${hh?'':'badc'}">${hh?'Erbe: '+esc(hh.n)+' ('+hh.age+')':'Kein Erbe'}</small></button>`;}
     html+=scenHtml()+storyHtml();html+=missionsHtml();
     html+=`<h3>Deine Heere · ${ready.length} bereit</h3><div class="list">${mine.map(a=>armyRow(a)).join('')||'<p class="note">Keine Heere. Hebe in einer eigenen Provinz Truppen aus.</p>'}</div>`;
     {const E=S.fac[S.player].eco;if(E&&(E.foodR<1||(E.civN>0&&E.civR<0.9)))html+=`<p class="note" style="color:var(--bronze-hi)">${E.foodR<1?`Nahrung nur ${Math.round(E.foodR*100)} %. `:''}${E.civN>0&&E.civR<0.75?'Siedlungen unterversorgt. ':''}Details unter Wirtschaft.</p>`;}
@@ -23567,7 +23769,7 @@ function renderSheet(){
     <p class="note" style="margin:-6px 0 8px">${!free?`<span class="${HARV[harvOf(pi)].c}">${HARV[harvOf(pi)].n}${harvOf(pi)!==2?` (Getreide ${harvMul(pi)>=1?'+':'−'}${Math.round(Math.abs(harvMul(pi)-1)*100)} %)`:''}</span>${messeOn(P)?' · Messe läuft':''}${P.jm===S.turn?' · Jahrmarkt':''} · `:''}${Math.round(d.tax*420*P.pop).toLocaleString('de-DE')} Einwohner · Verteidigung ${Math.round(provDefense(pi))}${P.b.walls>0?` · Mauern ${roman(P.b.walls)}: Sturm ohne Belagerung schwer`:''} · ${TER[pter(pi)].n}</p>${bChips(pi)}<div class="sheet-slots">${slotBarHtml(pi)}</div>`;
     {const sv=dvSev(pi);if(sv>0){const D=P.dv,rec=!(D.a>0);html+=`<div class="siegebox">🔥 ${rec?'Erholt sich von der Verwüstung':'Verwüstet'} · noch ${rec?D.r:D.a} ${(rec?D.r:D.a)===1?'Runde':'Runden'}<small>${rec?'Die Wirkung klingt Runde um Runde ab.':'Danach folgen '+(D.r0||RZ_REC)+' Runden Erholung.'} Steuern −${Math.round((1-dvTaxMul(pi))*100)} %, Wachstum −${Math.round((1-dvGrow(pi))*100)} %, neue Plünderung bringt nur ${Math.round((1-0.85*sv)*100)} % der Beute.</small></div>`;}}
     {const R=REG[d.reg],mine=R.provs.filter(i=>S.prov[i].owner===S.player).length,full=regionHeld(S.player,d.reg);
-     html+=integHtml(pi)+defectHtml(pi)+kbHtml(pi)+feat3ProvHtml(pi)+tierHtml(pi)+kindHtml(pi)+capMoveHtml(pi)+fiefHtml(pi)+inqHtml(pi)+lnHtml(pi);
+     html+=rmBundHtml(pi)+integHtml(pi)+defectHtml(pi)+kbHtml(pi)+feat3ProvHtml(pi)+tierHtml(pi)+kindHtml(pi)+capMoveHtml(pi)+fiefHtml(pi)+inqHtml(pi)+lnHtml(pi);
      html+=`<button class="regline${full?' full':''}${REGHL===d.reg?' on':''}" data-act="region"><span>Region</span><b>${esc(R.name)}</b><em>${mine}/${R.provs.length}</em><i class="regshow">${REGHL===d.reg?'Ausblenden':'Zeigen'}</i></button>`+(full?'<p class="note" style="margin:4px 0 0;color:var(--good)">Vereint: Steuern +'+Math.round(REG_TAX*100)+' %, Ordnung +1 in allen Provinzen der Region.</p>':'');}
     if(own)html+=`<button class="dynline" data-act="regview"><span>🗺 Regionsansicht: ${esc(REG[d.reg].name)}</span><small>Alle Siedlungen, Bauen, Bauschlange</small></button>`;
     html+=`<button class="dynline" data-act="cityview"><span>🏛 Stadtansicht: ${esc(d.city)}</span><small>Gebäude, Betriebe, Ausbau</small></button>`;
@@ -23737,6 +23939,8 @@ $('#shBody').addEventListener('click',e=>{
   else if(act==='scenbribe'){const c=Math.round(150*G());if(S.fac[S.player].gold>=c&&S.scen){S.fac[S.player].gold-=c;S.scen.einfl+=12;AUDIO.sfx('click');toast('Einfluss +12');renderTop();refresh();}}
   else if(act==='hnrat'){hnRatAct(b.dataset.k);renderTop();refresh();}
   else if(act==='hnsold'){const w=hnSoeld();if(w){toast(w);AUDIO.sfx('error');}else{AUDIO.sfx('click');toast('Söldner angeworben');}renderTop();refresh();}
+  else if(act==='rmlegion'){if(rmLegion())AUDIO.sfx('win');else AUDIO.sfx('error');renderTop();refresh();}
+  else if(act==='rmbund'){if(rmBund(+b.dataset.p))AUDIO.sfx('win');else AUDIO.sfx('error');renderTop();refreshOwnership();refresh();}
   else if(act==='defect'){if(tryDefect(S.player,+b.dataset.p))AUDIO.sfx('win');else AUDIO.sfx('error');renderTop();refreshOwnership();refresh();}
   else if(act==='kb'){if(sendKb(S.player,UI.sel)){AUDIO.sfx('click');renderTop();refresh();}}
   else if(act==='f3'){feat3Act(b.dataset.k,+b.dataset.p);}
@@ -26920,6 +27124,7 @@ function renderScenarios(){const el=$('#scenGrid');if(!el)return;let W={};try{W=
   el.querySelectorAll('[data-scen]').forEach(b=>b.onclick=()=>{AUDIO.sfx('click');startScenario(b.dataset.scen);try{storyRound();}catch(e){}save(KEY_AUTO);loadGame(S);setTimeout(()=>{try{$('#tut').hidden=true;runEvents(()=>refresh());}catch(e){}},900);});}
 // ---------- Chronik-Galerie: gesammelte Geschichten (füllt sich mit jedem Sieg) ----------
 const CHRON_TXT={
+  republik:'298 v. Chr. begann der dritte Krieg zwischen Rom und den Samniten. 295 besiegten die Konsuln Fabius Rullianus und Decius Mus bei Sentinum ein Bündnis aus Samniten, Galliern, Etruskern und Umbrern. Von 280 bis 275 kämpfte Rom gegen Pyrrhus von Epirus. Der Erste Punische Krieg begann 264, 260 siegte Duilius bei Mylae, 241 gab Karthago Sizilien auf.',
   hannibal:'Im Jahr 218 v. Chr. führte Hannibal ein Heer mit Kriegselefanten von Hispanien über Pyrenäen und Alpen nach Italien. Bei Cannae vernichtete er 216 ein römisches Heer, doch Rom gab nicht auf. 202 wurde er bei Zama von Scipio geschlagen.',
   kleopatra:'Kleopatra VII. war die letzte Herrscherin der Ptolemäer, einer makedonischen Dynastie, die seit Alexander dem Großen über Ägypten regierte. Sie sprach als Erste ihres Hauses Ägyptisch und verbündete sich nacheinander mit Cäsar und Marcus Antonius.',
   caesar:'Zwischen 58 und 50 v. Chr. unterwarf Gaius Iulius Cäsar ganz Gallien. Bei Alesia schloss er Vercingetorix mit einem doppelten Belagerungsring ein. 49 v. Chr. überschritt er mit seiner Legion den Rubikon und begann den Bürgerkrieg.',
