@@ -38,7 +38,7 @@ class Tier:
     hP = None; S = None
     def __init__(s, bones, seg): s.bones, s.seg, s.teile = bones, seg, []
     def verdecke(s): pass
-    def teil(s, n, h, l, mal, gew, dichte=1., gruppe='koerper', weit=.03, **k): h = (h[0], N.tri(h[1])); s.teile.append(dict(n=n, h=h, l=(l[0], N.tri(l[1])), mal=mal, gew=gew, d=dichte, g=gruppe, weit=weit))
+    def teil(s, n, h, l, mal, gew, dichte=1., gruppe='koerper', weit=.03, **k): h = (h[0], N.tri(h[1])); s.teile.append(dict(n=n, h=h, l=(l[0], N.tri(l[1])), mal=mal, gew=gew, d=dichte, g=gruppe, weit=weit, var=255))
     def starr(s, b):
         def f(P): W = np.zeros((len(P), len(s.bones))); W[:, s.bones.index(b)] = 1; return W
         return f
@@ -69,6 +69,8 @@ def pferd():
     v.ell((.165, -.56, 1.13), (.085, .13, .25), .05, (-14, 0, 0), sym=True).ell((.155, -.50, .98), (.075, .13, .12), .05, sym=True).ell((.085, -.80, 1.05), (.075, .075, .12), .05, sym=True)
     v.keg([(0, -.60, 1.22), (0, -.80, 1.42), (0, -.95, 1.60), (0, -1.06, 1.735)], [.205, .145, .112, .096], .06, .62).keg([(0, -.55, 1.44), (0, -.80, 1.63), (0, -.97, 1.775), (0, -1.06, 1.835)], [.05, .040, .036, .03], .05)
     v.keg([(0, -1.09, 1.755), (0, -1.20, 1.665), (0, -1.36, 1.505)], [.078, .066, .048], .03, .92).ell((.032, -1.135, 1.655), (.040, .080, .092), .035, (38, 0, 0), sym=True).ell((0, -1.395, 1.475), (.047, .052, .050), .03).ell((.024, -1.415, 1.485), (.022, .028, .026), .015, sym=True).ell((0, -1.385, 1.430), (.034, .036, .022), .02).ell((.060, -1.150, 1.732), (.020, .030, .022), .018, sym=True).keg([(0, -1.13, 1.79), (0, -1.37, 1.55)], [.030, .022], .03)
+    # Unterkiefer (24.12., Hinweis Moritz): Ganasche als breite Scheibe, zwei Kieferäste, Kinn
+    v.ell((.036, -1.128, 1.632), (.030, .082, .098), .022, (40, 0, 0), sym=True).keg([(.026, -1.150, 1.585), (.020, -1.232, 1.512), (.010, -1.335, 1.436)], [.036, .027, .023], .016, 1., True).ell((0, -1.362, 1.418), (.028, .034, .022), .016)
     v.keg([(.046, -1.055, 1.825), (.055, -1.05, 1.875), (.056, -1.06, 1.935)], [.018, .023, .004], .014, .8, True)
     v.keg([(.150, -.575, 1.04), (.150, -.615, .84), (.150, -.632, .62)], [.098, .070, .047], .05, sym=True).ell((.150, -.636, .578), (.046, .050, .062), .025, sym=True).keg([(.150, -.628, .54), (.150, -.616, .20)], [.034, .029], .02, .9, True).ell((.150, -.606, .155), (.037, .043, .042), .02, sym=True).keg([(.150, -.612, .13), (.150, -.648, .075)], [.031, .037], .02, 1., True)
     v.ell((.150, .59, .96), (.105, .19, .25), .06, (8, 0, 0), sym=True).ell((.135, .40, .93), (.07, .10, .14), .06, sym=True).keg([(.152, .62, .84), (.151, .70, .68), (.150, .742, .60)], [.088, .058, .044], .045, sym=True).ell((.150, .748, .575), (.040, .050, .062), .025, sym=True).ell((.150, .788, .615), (.018, .022, .040), .025, sym=True).keg([(.150, .742, .53), (.150, .655, .20)], [.037, .032], .02, .9, True).ell((.150, .640, .155), (.038, .044, .043), .02, sym=True).keg([(.150, .635, .13), (.150, .655, .075)], [.032, .037], .02, 1., True)
@@ -117,7 +119,7 @@ def pferd():
     def maehne(nu, nv):
         i = np.linspace(0, 39, nu).round().astype(int); X = []
         for j in i:
-            t = j / 39; L_ = .20 * (.55 + .5 * np.sin(np.clip(t * 1.1 + .1, 0, 1) * np.pi)) * (1 + .22 * np.sin(j * 1.9) + .12 * np.sin(j * 4.3)); q = np.linspace(0, 1, nv); dick = .070 + .050 * (1 - t); X.append(np.stack([-.030 * np.sin(np.clip(q * 4, 0, 1) * np.pi) + .006 + dick * np.sin(np.clip(q * 1.7, 0, 1) * np.pi / 2) + .010 * np.sin(j * 1.3) * q, c[j, 1] + .045 * q + .012 * np.sin(j * 1.9 + q * 3) * q, c[j, 2] + .040 * np.sin(np.clip(q * 5 + .2, 0, 1) * np.pi) - L_ * q ** 1.15], 1))
+            t = j / 39; L_ = .20 * (.55 + .5 * np.sin(np.clip(t * 1.1 + .1, 0, 1) * np.pi)) * (1 + .22 * np.sin(j * 1.9) + .12 * np.sin(j * 4.3)); q = np.linspace(0, 1, nv); dick = .070 + .050 * (1 - t); X.append(np.stack([-.030 * np.sin(np.clip(q * 4, 0, 1) * np.pi) + .018 + dick * 1.12 * np.sin(np.clip(q * 1.7, 0, 1) * np.pi / 2) + .010 * np.sin(j * 1.3) * q, c[j, 1] + .045 * q + .012 * np.sin(j * 1.9 + q * 3) * q, c[j, 2] + .040 * np.sin(np.clip(q * 5 + .2, 0, 1) * np.pi) - L_ * q ** 1.15], 1))
         X = np.array(X); P_, F_ = blech(X, .016); return (P_, F_) if N.normalen(*gitter(X))[:, 0].mean() > 0 else blech(X[::-1], .016)
     T.teil('maehne', maehne(40, 14), maehne(14, 4), mal_h((.1, .15, -1)), lambda P: gg(np.c_[P[:, 0] * .5, P[:, 1:]]), .7)
     sch = bez((0, -1.05, 1.90), (.008, -1.14, 1.90), (.008, -1.23, 1.80), (.0, -1.265, 1.70), n=14); T.teil('schopf', schlauch(sch, np.interp(np.linspace(0, 1, 14), [0, .5, 1], [.022, .026, .006]), 8, flach=.5), schlauch(sch[[0, 5, 9, 13]], [.022, .026, .02, .006], 4, flach=.5), mal_h((0, -.5, -.8)), T.starr('pf_kopf'), .7)
