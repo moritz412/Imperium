@@ -386,3 +386,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v348 (24.12.)
 - Häfen: Kai vor der Uferlinie knapp über dem Wasser (`syncPorts`). Steile Hänge mit Seitenprojektion im Geländeshader, Strandfarbe endet mit der Höhe, Einzelberge mit Rinnen. Kothon nur bis 698.
+
+## v349 (24.12.)
+- Streitwagen auf der Karte: `wagen()` in HEER, Kennung `_wk/_ws/_wc` an der Paketnummer. Seeschlacht-Probe um Konstantinopel (`?ep=2`) erweitert.

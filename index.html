@@ -15763,6 +15763,7 @@ const RUL_TRAITS={
 // v346 (24.12.): Schlachtfeld: Büsche, trockene Halme und Steine neu gebaut, die spitzen Dreiecke und grauen Klötze sind weg
 // v347 (24.12.): Bildfehler behoben: Sturmtrupps klettern auf den Leitern Sprosse um Sprosse statt daneben zu schweben, Kriegselefanten knicken ein und rollen schwer auf die Seite, Zügel der Streitwagen enden am Pferd, Karthagos runder Kriegshafen liegt am Meer
 // v348 (24.12.): Karte: Häfen liegen jetzt am Wasser statt hoch auf dem Strand, der Vesuv hat Rinnen, Weinberghänge und Fels statt einer verwaschenen Fläche, steile Hänge zeigen ihr Muster unverzerrt
+// v349 (24.12.): Streitwagen stehen jetzt auch auf der Karte: Heere mit Streitwagen zeigen Wagen, Gespann und drehende Räder, bei Qin, Chu und Qi mit Schirm
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
@@ -23629,7 +23630,7 @@ const KF=(()=>{const K={},W=6,CAPN=150,G=new THREE.Group();scene.add(G);const DI
   const b64=(s,T)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return T?new T(u.buffer):u;};
   const neu=()=>{for(const t of TOK.values())t.mk=null;try{if(S&&!BATTLE)syncTokens();}catch(e){}needRender=3;};
   let KD=null,EH=null;const kamp=()=>{if(EH)return true;if(!kampL){kampL=1;fetch('proto/einheiten_kampagne.json').then(r=>r.ok?r.json():null).then(j=>{if(j){KD=j;EH=schlachtKern({nurPaket:j});neu();}else an=false;}).catch(()=>{an=false;neu();});}return false;};
-  function lade(k){if(K[k])return K[k];const o=K[k]={st:0};fetch(DIR+k+'.json').then(r=>{if(!r.ok)throw new Error(k);return r.json();}).then(d=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok([d,im]);im.onerror=no;im.src='data:image/webp;base64,'+d.t;})).then(([d,im])=>{
+  function lade(k){if(K[k])return K[k];const o=K[k]={st:0};fetch(DIR+k.replace(/_w[ksc]$/,'')+'.json').then(r=>{if(!r.ok)throw new Error(k);return r.json();}).then(d=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok([d,im]);im.onerror=no;im.src='data:image/webp;base64,'+d.t;})).then(([d,im])=>{
       const n=d.n,q=b64(d.p,Uint16Array),P=new Float32Array(n*3),nr=b64(d.nr,Int8Array),N=new Float32Array(n*3),V=new Float32Array(n);for(let i=0;i<n;i++){V[i]=i;for(let c=0;c<3;c++){P[i*3+c]=q[i*3+c]/65535*d.sp[c]+d.lo[c];N[i*3+c]=nr[i*3+c]/127;}}
       const uv=new Uint16Array(b64(d.uv,Uint16Array)),D=new Uint8Array(n*W*4);d.w.forEach((w,j)=>{const x=b64(w,Int8Array);for(let i=0;i<n;i++)for(let c=0;c<3;c++)D[(j*n+i)*4+c]=x[i*3+c]+128;});
       const dt=new THREE.DataTexture(D,n,W,THREE.RGBAFormat);dt.magFilter=dt.minFilter=THREE.NearestFilter;dt.generateMipmaps=false;dt.needsUpdate=true;const map=new THREE.Texture(im);map.flipY=false;map.anisotropy=4;map.needsUpdate=true;
@@ -23640,12 +23641,12 @@ const KF=(()=>{const K={},W=6,CAPN=150,G=new THREE.Group();scene.add(G);const DI
         sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vTn;').replace('#include <map_fragment>','vec4 tx=texture2D(map,vUv);vec3 bc=tx.rgb;float m1=1.0-smoothstep(0.76,0.9,tx.a),m2=1.0-smoothstep(0.54,0.7,tx.a);float gl=dot(bc,vec3(0.3,0.59,0.11));vec3 t2=mix(vTn,vec3(0.72,0.66,0.55),0.45);bc=mix(bc,mix(vTn,t2,m2)*(gl*1.9+0.08),m1*0.92);diffuseColor.rgb=bc*1.02;');};m.customProgramCacheKey=()=>'kf1';
       const im2=new THREE.InstancedMesh(g,m,CAPN);im2.frustumCulled=false;im2.count=0;im2.instanceMatrix.setUsage(THREE.DynamicDrawUsage);G.add(im2);o.im=im2;o.st=1;neu();}).catch(e=>{o.st=2;console.warn('Kartenfigur',k);neu();});return o;}
   const cache={};
-  const paket=(f,r,v)=>{const k=f+'|'+r+'|'+(v||'')+'|'+ep();if(cache[k]!==undefined)return cache[k];let p=null;try{const w=EH({volk:f,kultur:facCul(f)||'latein',rolle:r,variante:v&&KD.VARIANTS[v]?v:undefined,epoche:ep()}).werte;p=w.ele?'E_elefant':w.art?null:w.wagen?{kelt:'A6_reiter',sichel:'A7_hetairos',cn:'O1_cn_reiter'}[w.wagen]:w.kamel&&/^(M3_ar_reiter|A2_numidisch)$/.test(w.pakId)?w.pakId+'_kam':w.pakId||null;}catch(e){}return cache[k]=p;};
+  const paket=(f,r,v)=>{const k=f+'|'+r+'|'+(v||'')+'|'+ep();if(cache[k]!==undefined)return cache[k];let p=null;try{const w=EH({volk:f,kultur:facCul(f)||'latein',rolle:r,variante:v&&KD.VARIANTS[v]?v:undefined,epoche:ep()}).werte;p=w.ele?'E_elefant':w.art?null:w.wagen?{kelt:'A6_reiter_wk',sichel:'A7_hetairos_ws',cn:'O1_cn_reiter_wc'}[w.wagen]:w.kamel&&/^(M3_ar_reiter|A2_numidisch)$/.test(w.pakId)?w.pakId+'_kam':w.pakId||null;}catch(e){}return cache[k]=p;};
   const FO=[[1.15,0],[-.75,-1.15],[-.75,1.15],[-2.15,-.35],[-2.2,1.5],[-.2,-2.3]];
   function plan(a){   // Figuren eines Heeres: Anführer zu Pferd, dann die häufigsten Waffen
     const f=a.f,z={};for(const u of a.units){const r=u.r==='art'?null:u.r;if(!r)continue;const k=r+'|'+(u.v||'');z[k]=(z[k]||0)+1;}
     const L=Object.entries(z).sort((x,y)=>y[1]-x[1]).map(([k,n])=>{const[r,v]=k.split('|');return{p:paket(f,r,v),n,r};}).filter(x=>x.p),n=Math.min(5,Math.max(1,Math.ceil(a.units.length/1.8))),out=[];
-    const pf=paket(f,noHorse(f,'cav')?'sword':'cav');if(pf)out.push(pf);const Q=L.map(x=>({...x}));while(out.length<n+1&&Q.length){Q.sort((x,y)=>y.n-x.n);out.push(Q[0].p);Q[0].n=Q[0].n*.5-.01;if(Q[0].n<.12)Q.shift();}
+    const wg=L.find(x=>/_w[ksc]$/.test(x.p)),pf=wg?wg.p:paket(f,noHorse(f,'cav')?'sword':'cav');if(pf)out.push(pf);const Q=L.map(x=>({...x}));while(out.length<n+1&&Q.length){Q.sort((x,y)=>y.n-x.n);out.push(Q[0].p);Q[0].n=Q[0].n*.5-.01;if(Q[0].n<.12)Q.shift();}
     return out;}
   const TON={},ton=f=>TON[f]||(TON[f]=(()=>{const c=new THREE.Color(FACTIONS[f]?FACTIONS[f].color:'#777'),h={};c.getHSL(h);c.setHSL(h.h,Math.min(.62,h.s*.9),clamp(h.l,.26,.52));return c;})());
   const M=new THREE.Matrix4(),Q=new THREE.Quaternion(),Y=new THREE.Vector3(0,1,0),P=new THREE.Vector3(),Sc=new THREE.Vector3();
@@ -23723,7 +23724,7 @@ if(lt>1e-20&&lb>1e-20)normal=normalize(T*inversesqrt(lt)*mn.x+B*inversesqrt(lb)*
   function schattenMat(B,alpha,weit){return SCHATTEN.mat(alpha,`attribute vec4 aT1;uniform vec2 uS;uniform float uW;varying float vK;
 ${SKIN}void main(){mat4 s=haut();vec3 p=(s*vec4(position,1.0)).xyz+normalize((s*vec4(normal,0.0)).xyz)*uW;vec4 wp=modelMatrix*instanceMatrix*vec4(p,1.0);float h=max(wp.y-aT1.w,0.0);vK=1.0;wp.xz-=uS*h;wp.y=aT1.w+0.0025;gl_Position=projectionMatrix*viewMatrix*wp;}`,{uAnim:B.uAnim,uGr:B.uGr,uW:{value:weit}});}
   const PK={};   // Paket-Id -> {st: 0 lädt, 1 bereit, 2 fehlt}
-  function lade(id){if(PK[id])return PK[id];const o=PK[id]={st:0,id};const P=DIR+'f2_'+id.replace(/_kam$/,'');
+  function lade(id){if(PK[id])return PK[id];const o=PK[id]={st:0,id};const P=DIR+'f2_'+id.replace(/_(kam|w[ksc])$/,'');
     fetch(P+'.json').then(r=>{if(!r.ok)throw new Error(id);return r.json();}).then(pk=>Promise.all([bew(pk.clips),bildL(P+'_a.webp'),bildL(P+'_n.webp'),bildL(P+'_r.webp')]).then(([B,a,n,r])=>{
       o.clips=B.clips;o.reiter=/^r_/.test(pk.clips);const mat=material({a,n,r},B),s1=schattenMat(B,.42,0),s2=schattenMat(B,.18,.085);
       o.lv=[0,1].map(l=>{const g=geometrie(pk.stufen[l]),at={aAnim:4,aAlt:4,aLoop:3,aT1:4,aT2:3};for(const k in at){const x=new THREE.InstancedBufferAttribute(new Float32Array(CAPI*at[k]),at[k]);x.setUsage(THREE.DynamicDrawUsage);g.setAttribute(k,x);}
@@ -23740,7 +23741,7 @@ ${SKIN}void main(){mat4 s=haut();vec3 p=(s*vec4(position,1.0)).xyz+normalize((s*
   const RUHE={gen:[.6,.1,.3],std:[.25,-1.55,.25],redA:[-.5,2.0],redB:[-1.65,1.55],lehn:[-1.6,-.1,.5],schau:[-2.0,-1.75,2.4],wache:[1.9,-1.7,.8]};
   const MARSCH={gen:[1.6,0],std:[.35,-1.2],redA:[-.75,.65],redB:[-.95,-.55],lehn:[-2.1,.5],schau:[-2.3,-.65],wache:[-3.4,0]};
   const FOLGE=['redA','redB','lehn','schau','wache'];
-  function gruppe(a,L){const R=rnd(a.id*7919+17),out=[];const gen=L[0],fuss=L.slice(1).filter(id=>!/reiter|eques|ritter|numid|_r_/.test(id));if(!fuss.length)fuss.push(L[1]||gen);
+  function gruppe(a,L){const R=rnd(a.id*7919+17),out=[];const gen=L[0],fuss=L.slice(1).filter(id=>!/reiter|eques|ritter|numid|hetairos|_r_/.test(id));if(!fuss.length)fuss.push(L[1]||gen);
     const n=clamp(Math.ceil(a.units.length/1.8)+1,3,5),mk=(rolle,id)=>{const r=RUHE[rolle];const f={rolle,id,x:r[0]+(R()-.5)*.3,z:r[1]+(R()-.5)*.3,h:r[2]!=null?r[2]+(R()-.5)*.4:0,gr:.94+R()*.12,ph:R()*9,tp:.85+R()*.3,clip:'stehen',cph:R()*3,alt:null,aph:0,bl:1,t:R()*6,cx:0,cz:0,ch:0};out.push(f);return f;};
     mk('gen',gen).gr=1.06;mk('std',fuss[0]).gr=1.02;for(let i=0;i<n;i++)mk(FOLGE[i],fuss[(i+1)%fuss.length]);
     // die beiden Redenden schauen sich an
@@ -23762,7 +23763,17 @@ ${SKIN}void main(){mat4 s=haut();vec3 p=(s*vec4(position,1.0)).xyz+normalize((s*
     const bild=(c,ph)=>c.loop?(ph*30)%c.len:Math.min(ph*30,c.len-1);
     A.aAnim.array.set([C.row,C.len,bild(C,f.cph),0],k*4);A.aAlt.array.set([B.row,B.len,bild(B,f.aph),0],k*4);A.aLoop.array.set([C.loop?1:0,B.loop?1:0,f.bl],k*3);A.aT1.array.set([t1[0],t1[1],t1[2],boden],k*4);A.aT2.array.set(t2,k*3);}
   function fuss(x,y,z,sx,sz,ry){if(nF>=fleck.instanceMatrix.count)return;M.compose(P.set(x,y+.0028,z),Q.setFromAxisAngle(Y,ry),Sc.set(sx,1,sz));fleck.setMatrixAt(nF++,M);}
-  function beginn(t){dt=lt?Math.min(.12,(t-lt)/1000):0;lt=t;nF=0;lv=CAM.d<1.5?0:1;aktiv=new Set();
+  /* Streitwagen auf der Karte (24.12.): Wagen in Metern, +z = Fahrtrichtung; Räder drehen mit dem Weg */
+  const WB={},WR=.52,wagenBau=k=>{if(WB[k])return WB[k];const L=[],B=(x,y,z,sx,sy,sz,c,ry)=>L.push(part(PG.box,x,y,z,sx,sy,sz,c,ry||0)),C=(x,y,z,a,h,c)=>L.push(part(PG.cyl,x,y,z,a,h,a,c)),ho='#6f5334',dk='#43301f',b=k==='c'?.70:.57,h=k==='s'?.95:k==='c'?.50:.46,kl={k:'#a58a5c',s:'#5e1f18',c:'#5a1f17'}[k];
+    B(0,.62,0,b*2,.06,1.1,ho);B(0,.52,0,b*2+.5,.07,.07,dk);B(0,.66,1.55,.07,.07,2.3,ho);B(0,1.24,2.72,1.35,.06,.07,dk);B(0,.95,2.6,.06,.55,.06,ho);
+    if(k==='k'){for(const v of[-1,1])for(let j=0;j<7;j++)B(v*b,.66+h*(.35+.6*Math.sin(j/6*3.14))/2,-.45+j*.15,.035,h*(.35+.6*Math.sin(j/6*3.14)),.05,j%2?kl:ho);for(let j=0;j<5;j++)B(-.3+j*.15,1.2,-.52,.022,1.15,.022,ho);}
+    else{for(const v of[-1,1]){B(v*b,.65+h/2,0,.05,h,1.05,kl);B(v*b,.66+h,0,.075,.05,1.1,k==='s'?'#a07c3c':dk);for(let j=0;j<4;j++)B(v*(b+.015),.66+h/2,-.42+j*.28,.05,h*.96,.03,k==='s'?'#a07c3c':dk);}B(0,.65+h*.55,.52,b*2,h*1.1,.05,kl);B(0,.66+h*1.1,.52,b*2+.05,.05,.075,k==='s'?'#a07c3c':dk);}
+    if(k==='s')for(const v of[-1,1]){B(v*1.18,WR,0,.75,.025,.07,'#8d8f90',v*.12);B(v*.85,1.24,2.75,.45,.03,.06,'#8d8f90');}
+    if(k==='c'){C(0,1.75,.05,.028,2.2,dk);for(let j=0;j<3;j++)L.push(part(PG.cone,0,2.92-j*.03,.05,.95-j*.28,.30+j*.05,.95-j*.28,j%2?'#a88443':'#6b2419'));for(const v of[-1,1])B(v*(b+.05),1.6,-.4,.025,2.1,.025,ho);}
+    const R=[],T=new THREE.TorusGeometry(WR-.045,.045,6,20).rotateY(Math.PI/2),S1=new THREE.BoxGeometry(.045,(WR-.05)*2,.04);R.push(part(T,0,0,0,1,1,1,k==='c'?'#6b2419':dk));for(let j=0;j<(k==='c'?6:4);j++){const g=S1.clone().rotateX(j*Math.PI/(k==='c'?6:4));R.push(part(g,0,0,0,1,1,1,ho));}R.push(part(new THREE.CylinderGeometry(.09,.09,.20,10).rotateZ(Math.PI/2),0,0,0,1,1,1,'#96743a'));
+    const mk=(g,n)=>{const m=new THREE.InstancedMesh(mergeParts(g),WMAT,n);m.frustumCulled=false;m.count=0;m.renderOrder=4;G.add(m);return m;};return WB[k]={w:mk(L,24),r:mk(R,48)};},WMAT=new THREE.MeshLambertMaterial({vertexColors:true}),WE=new THREE.Euler(0,0,0,'YXZ');
+  function wagen(k,x,y,z,ry,q,weg){const W=wagenBau(k);if(W.w.count>=24)return;const c=Math.cos(ry),s=Math.sin(ry),b=(k==='c'?.70:.57)+.17,X=x-s*2.75*q,Z=z-c*2.75*q;W.w.setMatrixAt(W.w.count++,M.compose(P.set(X,y,Z),Q.setFromAxisAngle(Y,ry),Sc.setScalar(q)));for(const v of[-1,1])W.r.setMatrixAt(W.r.count++,M.compose(P.set(X+c*b*v*q,y+WR*q,Z-s*b*v*q),Q.setFromEuler(WE.set(weg/WR,ry,0)),Sc.setScalar(q)));W.w.instanceMatrix.needsUpdate=W.r.instanceMatrix.needsUpdate=true;fuss(X,y,Z,1.7*q,1.7*q,ry);}
+  function beginn(t){for(const k in WB)WB[k].w.count=WB[k].r.count=0;dt=lt?Math.min(.12,(t-lt)/1000):0;lt=t;nF=0;lv=CAM.d<1.5?0:1;aktiv=new Set();
     for(const k in PK)if(PK[k].lv)for(const L of PK[k].lv)L.n=0;
     camera.updateMatrixWorld();FM.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);FR.setFromProjectionMatrix(FM);
     if(S&&!CITYV&&!REDUCED&&GFX.q!=='leicht'&&CAM.d<FERN){const C=[];for(const o of TOK.values()){if(!o.kf||!o.g.visible||!o.mg||!o.a)continue;const p=o.g.position;SP.center.copy(p);SP.radius=5*SC*o.g.scale.x;if(!FR.intersectsSphere(SP))continue;C.push([(p.x-CAM.tx)**2+(p.z-CAM.tz)**2,o]);}
@@ -23786,6 +23797,7 @@ ${SKIN}void main(){mat4 s=haut();vec3 p=(s*vec4(position,1.0)).xyz+normalize((s*
       else if(lauf>.25||o.atk){if(ross){c='reiten';rate=clamp(lauf/3,.6,1.8);}else if(lauf>2.1){c='laufen';rate=clamp(lauf/3.6,.7,2);}else{c='gehen';rate=clamp(lauf/1.35,.55,1.7);}}
       else if(H.jub>0&&!ross&&(f.rolle==='std'||f.rolle==='redB'||f.rolle==='schau')){c='jubeln';rate=1;}
       else{c=ross?'reiten':ruheClip(f,dt);rate=(TEMPO[c]||.8)*f.tp;}
+      const wag=ross&&/_w([ksc])$/.exec(f.id);if(wag)c='stehen';
       if(!D.clips[c])c=D.clips.stehen_b&&c==='lehnen'?'stehen_b':'stehen';
       if(f.clip!==c){const neu=!f.gestartet;setze(f,c);if(neu){f.cph=f.ph;f.bl=1;}}f.gestartet=1;f.cph+=dt*rate;f.aph+=dt*rate;f.bl=Math.min(1,f.bl+dt/.35);
       const wx=bx+(f.cx*co+f.cz*si)*q,wz=bz+(-f.cx*si+f.cz*co)*q,wy=Math.max(.02,by+clamp(heightAt(wx,wz)-hb,-.03,.03)),ry=ph+Math.PI/2+f.ch,fq=q*f.gr;
@@ -23793,6 +23805,7 @@ ${SKIN}void main(){mat4 s=haut();vec3 p=(s*vec4(position,1.0)).xyz+normalize((s*
         if(lauf>.25||o.atk){if(lauf>5){hc='galopp';hr=clamp(lauf/7.5,.7,1.7);}else if(lauf>2){hc='trab';hr=clamp(lauf/3.8,.6,1.4);}else{hc='schritt';hr=clamp(lauf/1.6,.5,1.4);}}
         else{h.t-=dt;if(h.t<=0){h.wahl=h.wahl==='kopf'?'stehen':'kopf';h.t=h.wahl==='kopf'?6:4+Math.random()*7;}hc=h.wahl||'stehen';hr=.85;}
         setze(h,R.clips[hc]?hc:'stehen');h.cph+=dt*hr;h.aph+=dt*hr;h.bl=Math.min(1,h.bl+dt/.4);
+        if(wag){f.weg=(f.weg||0)+lauf*dt;const c=Math.cos(ry)*fq,s=Math.sin(ry)*fq;for(const v of[-.46,.46])schreib(R,wx+c*v,wy,wz-s*v,ry,fq*.95,h,wy,t1,H.fell);wagen(wag[1],wx,wy,wz,ry,fq,f.weg);schreib(D,wx-s*2.72,wy+.63*fq,wz-c*2.72,ry,fq*1.02,f,wy,t1,hell);fuss(wx,wy,wz,1.7*fq,2.4*fq,ry);continue;}
         schreib(R,wx,wy,wz,ry,fq,h,wy,t1,kam?[.64,.46,.28]:H.fell);const k=-.05*fq;schreib(D,wx+Math.sin(ry)*k,wy+(kam?1.30:.62)*fq,wz+Math.cos(ry)*k,ry,fq*1.02,f,wy,t1,hell);
         fuss(wx,wy,wz,.95*fq,2.5*fq,ry);}
       else{schreib(D,wx,wy,wz,ry,fq,f,wy,t1,f.rolle==='std'?t1:hell);fuss(wx,wy,wz,.85*fq,.8*fq,ry);}
