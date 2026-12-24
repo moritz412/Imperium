@@ -2552,16 +2552,20 @@ function material(o){   // o: {tex,anim,gr,zeit,pal,palN}
   m.onBeforeCompile=sh=>{
     Object.assign(sh.uniforms,U);
     sh.vertexShader=sh.vertexShader
-    .replace('#include <common>','#include <common>\nvarying vec2 vU2;varying vec3 vTon;varying vec3 vTon2;varying float vGr;attribute vec4 aTon;uniform vec3 uPal['+o.palN+'];'+SKIN)
+    .replace('#include <common>','#include <common>\nvarying vec2 vU2;varying vec3 vTon;varying vec3 vTon2;varying float vGr;varying vec2 vSm;attribute vec4 aTon;uniform vec3 uPal['+o.palN+'];'+SKIN)
     .replace('#include <beginnormal_vertex>','vec3 objectNormal=normal;\n'+SKMAT+'\nobjectNormal=(skM*vec4(objectNormal,0.0)).xyz;')
     .replace('#include <begin_vertex>',`vec3 transformed=(skM*vec4(position,1.0)).xyz;vU2=uv;
-vTon=aTon.x>=0.0?uPal[int(aTon.x+0.5)]*aTon.z:vec3(.5);vTon2=aTon.y>=0.0?uPal[int(aTon.y+0.5)]*aTon.w:vec3(.5);vGr=fract(aTon.z*7.7+aTon.w*3.1);`)
+vTon=aTon.x>=0.0?uPal[int(aTon.x+0.5)]*aTon.z:vec3(.5);vTon2=aTon.y>=0.0?uPal[int(aTon.y+0.5)]*aTon.w:vec3(.5);vGr=fract(aTon.z*7.7+aTon.w*3.1);vSm=vec2(transformed.y,clamp((uTime-20.0)/110.0,0.0,1.0));`)
     .replace('#include <color_vertex>','#ifdef USE_INSTANCING_COLOR\nvColor=instanceColor;\n#endif');
     sh.fragmentShader=sh.fragmentShader
-    .replace('#include <common>','#include <common>\nuniform sampler2D tA;uniform sampler2D tN;uniform sampler2D tR;varying vec2 vU2;varying vec3 vTon;varying vec3 vTon2;varying float vGr;')
+    .replace('#include <common>','#include <common>\nuniform sampler2D tA;uniform sampler2D tN;uniform sampler2D tR;varying vec2 vU2;varying vec3 vTon;varying vec3 vTon2;varying float vGr;varying vec2 vSm;')
     .replace('#include <map_fragment>',`vec3 tn=texture2D(tN,vU2).rgb;vec3 tr=texture2D(tR,vU2).rgb;vec3 bc=pow(texture2D(tA,vU2).rgb,vec3(2.2));
 float mk=tn.b;vec3 tf=mk>.75?vTon2:vTon;float gl=dot(bc,vec3(.3,.59,.11));tf=mix(vec3(dot(tf,vec3(.3,.59,.11))),tf,.86);
-bc=mix(bc,tf*pow(mix(vec3(gl),bc,.25)*2.35,vec3(1.35)),smoothstep(.2,.4,mk));diffuseColor.rgb=bc*(.88+.24*vGr);`)
+bc=mix(bc,tf*pow(mix(vec3(gl),bc,.25)*2.35,vec3(1.35)),smoothstep(.2,.4,mk));bc*=.88+.24*vGr;
+{float fl=texture2D(tN,vU2*3.1+vGr*1.7).r*.6+texture2D(tR,vU2*5.3+vGr).r*.4,sl=smoothstep(.95,.08,vSm.x+(fl-.5)*.7)*(.22+.5*vSm.y);   // Schlamm an Beinen und Schildrand, mit der Schlacht mehr
+bc=mix(bc,vec3(.105,.076,.048)*(.7+.6*fl),sl);
+float bl=smoothstep(.50,.60,texture2D(tR,vU2*2.3+vGr*5.1).r*.5+fl*.5)*smoothstep(.45,.75,vGr+vSm.y*.35)*vSm.y*smoothstep(.35,.8,vSm.x);bc=mix(bc,vec3(.11,.010,.008),bl*.5);tr.g=mix(tr.g,min(tr.g,.5),bl);tr.b*=1.0-max(bl,sl)*.8;}
+diffuseColor.rgb=bc;`)
     .replace('#include <roughnessmap_fragment>','float roughnessFactor=clamp(tr.g,.12,1.0);')
     .replace('#include <metalnessmap_fragment>','float metalnessFactor=tr.b;')
     .replace('#include <normal_fragment_maps>',`{vec3 q0=dFdx(vViewPosition),q1=dFdy(vViewPosition);vec2 s0=dFdx(vU2),s1=dFdy(vU2);float sd=sign(s1.t*s0.s-s0.t*s1.s);
@@ -2571,7 +2575,7 @@ if(lt>1e-20&&lb>1e-20)normal=normalize(T*inversesqrt(lt)*mn.x+B*inversesqrt(lb)*
 {vec3 V=normalize(vViewPosition);vec3 rw=inverseTransformDirection(reflect(-V,normal),viewMatrix);float h=rw.y;vec3 sky=mix(vec3(.62,.66,.70),vec3(.30,.42,.62),clamp(h*1.3,0.,1.));vec3 env=mix(vec3(.16,.14,.09),sky,smoothstep(-.18-.4*roughnessFactor,.12+.4*roughnessFactor,h));
 float nv=clamp(dot(normal,V),0.,1.);vec3 F0=material.specularColor;vec3 F=F0+(max(vec3(1.0-roughnessFactor),F0)-F0)*pow(1.0-nv,5.0);reflectedLight.indirectSpecular+=env*F*ao*ao*mix(1.0,.55,roughnessFactor);}`);
   };
-  m.customProgramCacheKey=()=>'f2a'+o.palN;m.userData.U=U;
+  m.customProgramCacheKey=()=>'f2b'+o.palN;m.userData.U=U;
   const d=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking});
   d.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>'+SKIN).replace('#include <begin_vertex>',SKMAT+'\nvec3 transformed=(skM*vec4(position,1.0)).xyz;');};
   d.customProgramCacheKey=()=>'f2d';m.userData.depth=d;return m;}
@@ -15287,6 +15291,7 @@ const RUL_TRAITS={
 // v323 (23.12.): Einheitennamen in der Schlacht werden nur an Wortfugen getrennt
 // v324 (24.12.): Echte Gebirge: Grate, Rinnen und Schnee aus gerechneter Erosion, Täler entlang der Flüsse; Bäume im offenen Land in Gruppen
 // v325 (24.12.): Fluren als Gewanne mit gemeinsamer Richtung statt Wabenmuster, grünes Niltal, Wüste ohne verstreute Äcker
+// v326 (24.12.): Kämpfer werden im Lauf der Schlacht schlammig und blutig; Meldungen dunkel statt Pergament und in der Schlacht unten
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
@@ -30623,6 +30628,8 @@ const BLBILD={openRegion:()=>evImg('statthalterkrone',REGV||'r'),openThreats:()=
 #modal.blv #dialog .nemcard *,#modal.blv #dialog [class*="tr"]>span,#modal.blv #dialog [class^="trt"],#modal.blv #dialog .trait,#modal.blv #dialog .chip,#modal.blv #dialog em,#modal.blv #dialog span[class*="tag"],#modal.blv #dialog .gtc>span,#modal.blv #dialog .gtc span{font-size:15px!important;letter-spacing:0!important;text-transform:none!important}
 #modal.vbild .ag,#modal.vbild .agw,#modal.vbild .agt,#modal.vbild .odds,#modal.vbild .vs{width:min(500px,48vw)!important}#modal.vbild .ag{margin:6px 0 10px!important}#modal.vbild .ags{border-top-width:3px;background:none!important}#modal.vbild .agm{font:700 40px/1 Alegreya,serif!important;color:#f7edd5}#modal.vbild .ags small,#modal.vbild .agz span,#modal.vbild .agt{font-size:16.5px!important}#modal.vbild .agt b{font:700 21px/1.1 Alegreya,serif}#modal.vbild #dialog:has(.agw) .actions,#modal.vbild #dialog .actions{display:flex!important}
 #modal.vbild .vs>div{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}#modal.vbild .vs *{font-size:17px}#modal.vbild .agt{margin-top:8px!important}#modal.vbild .odds{background:none!important;border:0!important;padding:0!important;margin:8px 0 12px!important}
+}
+@media (min-width:900px){body.neu #toast{background:linear-gradient(90deg,#15110b00,#15110be6 14%,#15110be6 86%,#15110b00)!important;color:#f3ead6!important;box-shadow:none!important;padding:11px 54px!important;font:700 18px/1.25 Alegreya,serif!important;text-shadow:0 1px 5px #000}body:has(#esch:not([hidden])) #toast{top:auto!important;bottom:190px!important;z-index:70}
 }`;document.head.appendChild(st);}
 </script>
 
