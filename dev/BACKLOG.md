@@ -350,3 +350,5 @@ Fokus Europa → durch die Epochen → Nebenschauplätze. Bilder selbst generier
 - [ ] Stadtbilder und Karte in Epoche 1–4 ansehen und verbessern
 - [ ] Geheimauftrag statt Agentenfiguren
 - **Sturm hängt selten (24.12.):** `sturm_t` „Schlacht endet“ schlug bei v335 einmal fehl (KI gegen KI, 800 s ohne Ende), danach 47 Läufe in Folge ohne Hänger. Verdacht: übrig gebliebene Plänkler stehen am offenen Tor (`steht`), niemand greift an. Ursache nicht gefunden, bei Wiederauftreten Einheitenliste ausgeben.
+
+- **Langlauf (24.12., `tools/langlauf.js`):** 80 Runden als Rom, je ein Lauf. Nur Hauptstadt ausbauen bringt etwa gleich viel Netto wie die KI-Spielweise (51 bis 67 gegen 31 bis 40 in Runde 31 bis 41), die Viertel sind also nicht zu stark. Untätig bleibt Rom mit 1 bis 2 Provinzen übrig. Einzelläufe, große Streuung.
