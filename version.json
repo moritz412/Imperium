@@ -1,5 +1,5 @@
 {
-"version": "v237-22b5996714",
+"version": "v238-267667ee12",
 "files": {
 "img/boden_luft.webp": "52fb55c803c4020b",
 "img/berge.webp": "94c0f4e6ad362704",
@@ -486,10 +486,10 @@
 "proto/figuren/f2_O1_jp_tachi_a.webp": "5f4c47b35eb35b4e",
 "proto/figuren/f2_O1_jp_tachi_n.webp": "f2f5c79e7925faf5",
 "proto/figuren/f2_O1_jp_tachi_r.webp": "fcb297a23227ce8e",
-"proto/figuren/f2_P_pferd.json": "c3bced83a07ded96",
-"proto/figuren/f2_P_pferd_a.webp": "aff43c3fabe2042a",
-"proto/figuren/f2_P_pferd_n.webp": "da118fc2d01571a1",
-"proto/figuren/f2_P_pferd_r.webp": "40af31267f3ae41d",
+"proto/figuren/f2_P_pferd.json": "7240883baadbac3c",
+"proto/figuren/f2_P_pferd_a.webp": "b009aacb366a5d8d",
+"proto/figuren/f2_P_pferd_n.webp": "8f970bc2aac80e8f",
+"proto/figuren/f2_P_pferd_r.webp": "a23c222d022c6e8e",
 "proto/figuren/f2_S1_in_bogen.json": "912b6592ec37c9f1",
 "proto/figuren/f2_S1_in_bogen_a.webp": "856063ca5b778a07",
 "proto/figuren/f2_S1_in_bogen_n.webp": "3390249d96b7736d",
@@ -832,6 +832,6 @@
 "proto/ton/s_wurf_1.mp3": "de7bf5abdf6cea59",
 "proto/ton/s_wurf_2.mp3": "88f739c7bad00df0",
 "proto/ton/s_wurf_3.mp3": "b315c140796b30c1",
-"index.html": "abbb4bb9c2569b7e"
+"index.html": "5a603f2c0a049ebf"
 }
 }
