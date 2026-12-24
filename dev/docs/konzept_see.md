@@ -23,3 +23,4 @@ Grundsatz: ergänzen, nicht ersetzen. Kein zusätzliches Klein-Klein, keine Auto
 - Probe online: https://moritz412.github.io/Imperium/staedte/see/ (Trafalgar: `?ep=4`). Der Umweg über `staedte/` ist nötig, weil der Service Worker des Hauptspiels andere Adressen abfängt.
 - Quelle `proto/seeschlacht.html` + `.js` (`LZ` = Linienschiffe), Tests `see_t`, `see4_t`. Moritz: „sieht gut aus bis auf die Felsen“ → Klippen neu, Kielwasser war gespiegelt → behoben.
 - Offen: Urteil zur Bedienung, dann Mittelalter/Frühe Neuzeit/Ostasien, Einbau in die Kampagne, Seegebiete, Handelswege, Landungen.
+- **Mittelalter (24.12.):** `?ep=2` „Vor Konstantinopel“, Dromonen gegen Drachenboote der Rus (`MA`, `dromone()`, `drachen()`). Feuerrohr am Bug: speit bis 23 m nach vorn, Kessel hält 8,5 s und heizt 32 s nach (`siphon`, `speien`). Rus rudern schneller und kämpfen an Deck stärker. KI gegen KI gewinnt Byzanz meist, oft mit 2 bis 4 Schiffen übrig. Test `see2_t`.
