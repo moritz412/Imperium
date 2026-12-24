@@ -407,3 +407,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v356 (25.12.)
 - `.stk` (Übersicht) traf auch gestapelte Heeresschilder und machte sie 128 px hoch.
+
+## v357
+- Schlachtfeld Mittelgrund (v357): Baumgruppen, Feldreihen, Horizontberge, Geschosse nah an der Kamera ausgeblendet. iPad nicht getestet.
