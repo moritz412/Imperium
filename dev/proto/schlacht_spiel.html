@@ -517,7 +517,7 @@ function schlachtEinheit(e){
   }
   // Kappen (30.10.): einzelne Kampagnen-Boni kumulieren sonst zu Ausreißern (Pikenphalanx Abwehr 18,2, Soldurii Moral 98)
   const kap=(v,g)=>Math.min(v,g*1.6);
-  const werte={atk:kap(G.atk*sq*(B.atk||1)*atkM,G.atk),def:kap(G.def*sq*(B.def||1)*defM,G.def),mor:Math.min(ele?72:90,G.mor+2*(B.mor||0)+RG.m),hp:ele?G.hp*3:wagen?G.hp*1.5:G.hp,
+  const werte={atk:kap(G.atk*sq*(B.atk||1)*atkM,G.atk),def:kap(G.def*sq*(B.def||1)*defM,G.def),mor:Math.min(ele?72:90,G.mor+2*(B.mor||0)+RG.m),hp:ele?G.hp*3:wagen?G.hp*2.3:G.hp,
     walk:G.walk*spd,run:ele?Math.min(G.run*spd,5.5):G.run*spd,ans:G.ans*(B.chg||1),pike:B.pike||0,skirm:B.skirm?1:(rolle==='missile'?1:0),
     schild:PK.schild,bloss:!!PK.bloss,speer:rolle==='spear',sar:rolle==='spear'&&!ele&&SARISSA[pak]===1,sym:ele?'elefant':reit?G.sym:fern?(fern.typ==='stein'?'schleuder':fern.typ==='pfeil'||fern.typ==='kugel'?'bogen':'wurfspeer'):G.sym,fern,art:art?{guns:artN,crew:3,kan:/kanone|haubitze|bombarde/.test(geraet||''),geraet}:null,pakId:pak,
     reit,ele,wagen,kamel,lanze:reit&&!ele&&!wagen&&pak!=='A2_numidisch'&&pak!=='N2_husar'&&pak!=='N2_kuerass'&&!FERN_PAKET[pak],rg:ele?3.0:reit?2.1:rolle==='spear'?(B.pike?1.9:1.7):1.6,reach:ele?2.4:reit?1.7:rolle==='spear'?(B.pike?1.35:1.2):1.1};   // Speerlänge: nur wenig weiter als das Schwert (war 2,0/1,45; schon 0,1 m mehr Schlagweite entschied Paargefechte)   // reit = Reiter (Pferd + Reiter je Figur) · lanze = Ansturm mit gesenkter Lanze · rg Schlagweite · reach Standabstand
@@ -3562,6 +3562,7 @@ function fernKI(u){   // true = Fernkampf-Verhalten führt die Einheit (Aufruf a
   }
   if(u.rueck&&u.hasDest)return true;
   if(!eigen&&u.def.reit){   // Reiter-Plänkler (Feind): in Wurfweite heranreiten, werfen, bei Nahkämpfern wieder ausweichen
+    if(u.wagen){const T=naechster(u,false);if(T&&T.fern&&!T.reit)return false;}   // Streitwagen fahren Schützen nieder, statt sich beschießen zu lassen
     u.zurueck=false;
     if(!u.hasDest&&u.fZ<0){
       const T=naechster(u,false);

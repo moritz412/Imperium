@@ -21,8 +21,8 @@ def haut(s, art, f):
     return P, N / (np.linalg.norm(N, axis=1, keepdims=True) + 1e-9)
 def bild(k):
     a = Image.open(FI + f'f2_{k}_a.webp').convert('RGB').resize((TX, TX), Image.LANCZOS); n = np.asarray(Image.open(FI + f'f2_{k}_n.webp').convert('RGB').resize((TX, TX), Image.BOX))[..., 2]; ao = np.asarray(Image.open(FI + f'f2_{k}_r.webp').convert('RGB').resize((TX, TX), Image.LANCZOS))[..., 0] / 255
-    if k == 'P_pferd':   # Fell braun statt Volksfarbe, nur die Decke bleibt gefaerbt
-        A = np.asarray(a).astype('f4'); l = A @ [.3, .59, .11]; fell = n > 191; A[fell] = (np.array([1.02, .72, .48]) * l[fell][:, None] * .82).clip(0, 255); a = Image.fromarray(A.astype('u1')); n = np.where(fell, 0, n)
+    if k in ('P_pferd', 'K_kamel'):   # Fell braun statt Volksfarbe, nur die Decke bleibt gefaerbt
+        A = np.asarray(a).astype('f4'); l = A @ [.3, .59, .11]; fell = n > 191; A[fell] = (np.array([1.02, .72, .48] if k == 'P_pferd' else [1.12, .86, .60]) * l[fell][:, None] * .82).clip(0, 255); a = Image.fromarray(A.astype('u1')); n = np.where(fell, 0, n)
     m = np.where(n > 191, 130, np.where(n > 76, 190, 255)).astype('u1'); c = np.asarray(a) * (.55 + .45 * ao)[..., None]; return np.dstack([c.clip(0, 255).astype('u1'), m])
 def teil(k, still, geh):
     d = json.load(open(FI + f'f2_{k}.json')); s = d['stufen'][1]; art = d['clips']; cl = anim(art)[4]; st = cl.get(still) or cl.get('stehen'); g = cl.get(geh) or st
@@ -35,11 +35,12 @@ def schreibe(k, T):
 pf = teil('P_pferd', 'stehen', 'trab'); s = 0
 for f in sorted(glob.glob(FI + 'f2_*.json')):
     k = os.path.basename(f)[3:-5]
-    if k == 'P_pferd' or len(sys.argv) > 1 and k not in sys.argv[1:]: continue
+    if k in ('P_pferd', 'K_kamel') or len(sys.argv) > 1 and k not in sys.argv[1:]: continue
     art = json.load(open(f))['clips']
     if k == 'E_elefant': T = [teil(k, 'stehen', 'gehen')]
     elif art.startswith('r_'):
         r = teil(k, 'reiten', 'reiten'); v = np.array([0, .62, -.05]); T = [(r[0] + v, r[1], [w + v for w in r[2]], *r[3:]), pf]
     else: T = [teil(k, 'stehen_bereit', 'gehen')]
+    if k in ('M3_ar_reiter', 'A2_numidisch'): v = np.array([0, 1.30, -.06]); schreibe(k + '_kam', [(r[0] + v, r[1], [w + v for w in r[2]], *r[3:]), teil('K_kamel', 'stehen', 'trab')])   # Kamelreiter
     schreibe(k, T); s += os.path.getsize(Z + k + '.json')
 print('Summe MB', round(s / 1e6, 1), 'Dateien', len(os.listdir(Z)))
