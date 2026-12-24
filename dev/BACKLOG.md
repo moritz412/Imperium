@@ -254,6 +254,7 @@ Messlatte (Moritz, 13:13): **besser als Rome 2**, nicht nur so gut.
 - **Freigabe Moritz 23.12. 20:27:** Roadmap (`docs/strategie.md`) und einfache Starttruppen.
 - **NACHTAUFTRAG Moritz 23.12. 21:47/21:48:** Roadmap Schritte 3–6 der Reihe nach abarbeiten (Seeschlachten nicht, erst besprechen). Wenn fertig: alles grafisch verbessern, vor allem Schlachtfeld, Bäume, spätere Epochen und ihre Städte. Er hat noch nie eine Belagerung gesehen (Rammböcke usw.) → **vorgezogen: Weg zur Belagerungsschlacht prüfen.** Morgens ehrliche Übersicht: was ist online, was offen.
 - **Grafikfehler aus der Bilderserie (24.12., offen):** Kletterer neben den Leitern beim Mauersturm; toter Elefant wirkt wie Rohre, Schatten versetzt; Hafen von Karthago liegt im Binnenland, Neuzeithäfen zu groß; Rom und Karthago haben schon 300 v. Chr. ein Kolosseum/Amphitheater; harte Kanten der Bodenflecken am Waldrand.
+- **v350 (erledigt):** Waldrand und Feldkanten, Seeschlacht-Proben Lepanto und Hansando
 - **v349 (erledigt):** Streitwagen auf der Karte erledigt
 - **v348 (erledigt):** Häfen am Wasser, Vesuv und steile Hänge erledigt
 - **v347 (erledigt):** Bildfehler aus der Bilderserie: Leitern, Elefantentod, Zügel, Kothon am Ufer erledigt
