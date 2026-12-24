@@ -4046,6 +4046,37 @@ function fahnenBild(z,hoch,gold,farbe){
   else{x.globalCompositeOperation='destination-out';x.fillStyle='#000';x.beginPath();x.moveTo(W,H_*.16);x.lineTo(W*.74,H_/2);x.lineTo(W,H_*.84);x.fill();}   // Schwalbenschwanz
   const t=new THREE.CanvasTexture(cv);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return FAHNTEX[key]=t;
 }
+// Landesfahnen ab dem Hochmittelalter (24.12.): geschichtliche Farben je Volk, am Mast ein Streifen in der Farbe der Seite
+const LANDFAHNE={frankreich_nz:['kreuzM','#1d2f63','#e8e2d2'],frankrep:['senk','#22366e','#e8e2d2','#9c2624'],frankreich_kaiser:['senk','#22366e','#e8e2d2','#9c2624'],england:['kreuzM','#e8e2d2','#a32420'],genua:['kreuzM','#e8e2d2','#a32420'],georgien_kgr:['kreuzM','#e8e2d2','#a32420'],grossbritannien:['union'],eic:['union'],
+  kastilien:['schraeg','#e8e2d2','#a03024'],neuspanien_v:['schraeg','#e8e2d2','#a03024'],peru_v:['schraeg','#e8e2d2','#a03024'],neugranada_v:['schraeg','#e8e2d2','#a03024'],la_plata_v:['schraeg','#e8e2d2','#a03024'],schottland:['schraeg','#22406e','#e8e2d2'],spanien:['quer','#a32a22','#d8a83a','#d8a83a','#a32a22'],
+  aragon:['senk','#d8a83a','#a32a22','#d8a83a','#a32a22','#d8a83a','#a32a22','#d8a83a','#a32a22','#d8a83a'],portugal:['kreuzT','#e8e2d2','#a32420'],habsburg:['quer','#a32a22','#e8e2d2','#a32a22'],oesterreich:['quer','#a32a22','#e8e2d2','#a32a22'],toskana:['quer','#a32a22','#e8e2d2','#a32a22'],
+  reichsfuersten:['adler','#d8a83a','#1b1815'],hrr:['adler','#d8a83a','#1b1815'],preussen:['adler','#e8e2d2','#1b1815'],brandenburg:['adler','#e8e2d2','#9c2624'],polen:['adler','#a32a22','#ece6d8'],deutschorden:['kreuzM','#e8e2d2','#1b1815'],russland:['quer','#e8e2d2','#27407a','#9c2624'],
+  schweden:['kreuzN','#27508a','#d8a83a'],daenemark:['kreuzN','#9f2420','#e8e2d2'],schweiz:['kreuzM','#9f2420','#e8e2d2'],sardinien_p:['kreuzM','#9f2420','#e8e2d2'],niederlande:['quer','#a5371f','#e8e2d2','#27407a'],ungarn:['quer','#a32a22','#e8e2d2','#a32a22','#e8e2d2','#a32a22','#e8e2d2','#a32a22','#e8e2d2'],
+  kursachsen:['quer','#1b1815','#d8a83a','#1b1815','#d8a83a','#1b1815','#d8a83a'],kirchenstaat:['senk','#8f2420','#d8a83a'],byzanz:['kreuzM','#8f2420','#d8a83a'],usa:['usa'],haiti:['quer','#27407a','#9c2624'],osmanen:['mond','#9c2420','#ece6d8'],tunis:['mond','#9c2420','#ece6d8'],algier:['quer','#9c2420','#d8a83a','#3d6a3c'],marokko:['senk','#962420'],
+  krimkhanat:['mond','#2f6a86','#d8a83a'],marathen:['senk','#c8702a'],mogulreich:['mond','#37603a','#d8a83a'],qing:['scheibe','#d6a838','#27508a'],venedig:['kreuzT','#8a2420','#d8a83a'],neapel:['schraeg','#e8e2d2','#a03024']};
+function landFahne(pid,farbe,gold){const L=LANDFAHNE[pid],key='L'+pid+farbe+(gold?'g':'');if(!L)return null;if(FAHNTEX[key])return FAHNTEX[key];
+  const W=256,H_=176,cv=document.createElement('canvas');cv.width=W;cv.height=H_;const x=cv.getContext('2d'),[art,...f]=L,st=26,B=W-st,ro=(c,a,b,w,h)=>{x.fillStyle=c;x.fillRect(a,b,w,h);};
+  x.save();x.translate(st,0);x.beginPath();x.rect(0,0,B,H_);x.clip();const cx=B/2,cy=H_/2,diag=(c,w)=>{x.strokeStyle=c;x.lineWidth=w;x.beginPath();x.moveTo(-10,-10*H_/B);x.lineTo(B+10,H_+10*H_/B);x.moveTo(B+10,-10*H_/B);x.lineTo(-10,H_+10*H_/B);x.stroke();};
+  if(art==='senk')f.forEach((c,i)=>ro(c,i*B/f.length,0,B/f.length+1,H_));
+  else if(art==='quer')f.forEach((c,i)=>ro(c,0,i*H_/f.length,B,H_/f.length+1));
+  else if(art==='kreuzM'){ro(f[0],0,0,B,H_);ro(f[1],cx-17,0,34,H_);ro(f[1],0,cy-17,B,34);}
+  else if(art==='kreuzN'){ro(f[0],0,0,B,H_);ro(f[1],B*.30,0,32,H_);ro(f[1],0,cy-16,B,32);}
+  else if(art==='kreuzT'){ro(f[0],0,0,B,H_);x.fillStyle=f[1];for(let i=0;i<4;i++){x.save();x.translate(cx,cy);x.rotate(i*Math.PI/2);x.beginPath();x.moveTo(-9,0);x.lineTo(-22,-62);x.lineTo(22,-62);x.lineTo(9,0);x.fill();x.restore();}}
+  else if(art==='schraeg'){ro(f[0],0,0,B,H_);diag(f[1],24);}
+  else if(art==='union'){ro('#22366e',0,0,B,H_);diag('#e8e2d2',32);ro('#e8e2d2',cx-24,0,48,H_);ro('#e8e2d2',0,cy-24,B,48);ro('#a32420',cx-15,0,30,H_);ro('#a32420',0,cy-15,B,30);}
+  else if(art==='usa'){for(let i=0;i<13;i++)ro(i%2?'#e8e2d2':'#a32a22',0,i*H_/13,B,H_/13+1);ro('#22366e',0,0,B*.42,H_*7/13);x.fillStyle='#ece6d8';for(let i=0;i<13;i++){const a=i/13*6.283;x.beginPath();x.arc(B*.21+Math.cos(a)*32,H_*.27+Math.sin(a)*32,4.6,0,7);x.fill();}}
+  else if(art==='mond'){ro(f[0],0,0,B,H_);x.fillStyle=f[1];x.beginPath();x.arc(cx-12,cy,46,0,7);x.fill();x.fillStyle=f[0];x.beginPath();x.arc(cx+6,cy,38,0,7);x.fill();x.fillStyle=f[1];x.save();x.translate(cx+40,cy);x.beginPath();for(let i=0;i<16;i++){const a=i/16*6.283,r=i%2?8:19;x.lineTo(Math.cos(a)*r,Math.sin(a)*r);}x.fill();x.restore();}
+  else if(art==='scheibe'){ro(f[0],0,0,B,H_);x.strokeStyle=f[1];x.lineWidth=12;x.strokeRect(6,6,B-12,H_-12);x.fillStyle='#9c2624';x.beginPath();x.arc(cx,cy,34,0,7);x.fill();}
+  else if(art==='adler'){ro(f[0],0,0,B,H_);x.fillStyle=f[1];x.save();x.translate(cx,cy+4);x.scale(1.16,1.16);
+    for(const s of[-1,1]){x.save();x.scale(s,1);x.beginPath();x.moveTo(5,-26);x.quadraticCurveTo(20,-50,38,-58);x.quadraticCurveTo(34,-48,48,-48);x.quadraticCurveTo(43,-38,56,-32);x.quadraticCurveTo(46,-27,57,-12);x.quadraticCurveTo(45,-12,52,5);x.quadraticCurveTo(40,0,42,16);x.quadraticCurveTo(28,4,28,19);x.quadraticCurveTo(17,6,5,12);x.fill();
+      x.beginPath();x.moveTo(3,24);x.lineTo(20,34);x.lineTo(29,30);x.lineTo(24,39);x.lineTo(28,48);x.lineTo(17,43);x.lineTo(1,33);x.fill();x.restore();}
+    x.beginPath();x.ellipse(0,0,11,31,0,0,7);x.fill();x.beginPath();x.moveTo(-6,26);x.lineTo(-16,60);x.lineTo(-7,56);x.lineTo(0,66);x.lineTo(7,56);x.lineTo(16,60);x.lineTo(6,26);x.fill();
+    x.beginPath();x.moveTo(-6,-22);x.lineTo(-6,-46);x.quadraticCurveTo(-4,-57,6,-55);x.quadraticCurveTo(17,-53,19,-43);x.lineTo(7,-44);x.lineTo(7,-22);x.fill();x.restore();}
+  x.restore();{const c=new THREE.Color(farbe);x.fillStyle='#'+c.getHexString();}x.fillRect(0,0,st,H_);x.fillStyle=gold?'#e6bd5c':'rgba(20,14,8,.45)';x.fillRect(st-3,0,3,H_);
+  if(gold){x.strokeStyle='#d9ad4c';x.lineWidth=9;x.setLineDash([5,3]);x.strokeRect(st,4,B-4,H_-8);x.setLineDash([]);}   // goldene Fransen für den Feldherrn
+  for(let i=0;i<W;i+=2){x.fillStyle='rgba(20,14,8,'+(.03+.09*Math.abs(Math.sin(i*.09)*Math.sin(i*.031+1)))+')';x.fillRect(i,0,2,H_);}for(let i=0;i<420;i++){x.fillStyle=Math.random()<.6?'rgba(40,28,16,.10)':'rgba(255,245,220,.07)';x.fillRect(Math.random()*W,Math.random()*H_,2+Math.random()*14,1+Math.random()*4);}
+  for(let i=0;i<9;i++){x.clearRect(W-Math.random()*7,Math.random()*H_,9,3+Math.random()*9);}   // ausgefranste Flugkante
+  const t=new THREE.CanvasTexture(cv);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return FAHNTEX[key]=t;}
 function fahnenStoff(tex,hoch){
   const m=new THREE.MeshLambertMaterial({map:tex,alphaTest:.5,side:THREE.DoubleSide});
   m.onBeforeCompile=sh=>{sh.uniforms.uWT=UWT;
@@ -5948,7 +5979,8 @@ function marker(){
     const teil=(ge,ma,x,y)=>{const o=new THREE.Mesh(ge,ma);o.position.set(x,y,0);o.castShadow=true;g.add(o);return o;};
     teil(STANGEGEO,FAHNHOLZ,0,2.6);teil(SPITZGEO,FAHNGOLD,0,5.42);teil(KNAUFGEO,FAHNGOLD,0,5.2);
     if(hoch){const q=teil(QUERGEO,FAHNHOLZ,0,4.95);q.rotation.z=Math.PI/2;teil(KNAUFGEO,FAHNGOLD,-.51,4.95).scale.setScalar(.7);teil(KNAUFGEO,FAHNGOLD,.51,4.95).scale.setScalar(.7);}
-    const fl=teil(hoch?TUCHGEO:FAHNEGEO,fahnenStoff(fahnenBild(z,hoch,!!u.gen,FARBE[u.side]),hoch),hoch?0:.77,hoch?4.42:4.62);if(hoch)fl.position.z=.06;
+    const pid=GEFECHT.fahnen?GEFECHT.fahnen[u.side]:({Frankreich:'frankrep','Österreich':'oesterreich',Spanien:'kastilien',England:'england'})[SEITE[u.side]],lf=!hoch&&(ep>=3||pid==='byzanz')&&landFahne(pid,FARBE[u.side],!!u.gen);
+    const fl=teil(hoch?TUCHGEO:FAHNEGEO,fahnenStoff(lf||fahnenBild(z,hoch,!!u.gen,FARBE[u.side]),hoch),hoch?0:.77,hoch?4.42:4.62);if(hoch)fl.position.z=.06;
     g.scale.setScalar(.84);u.flag=g;scene.add(g);   // Stange 4,3 m, Tuch rund 70 × 85 cm (echte Vexilla: 50 × 50 cm, für die Lesbarkeit etwas größer)
     if(u.gen){   // Feldherr: höhere Standarte in Gold, Aura-Ring (nur bei Auswahl sichtbar)
       g.scale.setScalar(1);
@@ -15337,6 +15369,7 @@ const RUL_TRAITS={
 // v332 (24.12.): Stammesdörfer sind jetzt richtige Dörfer: Fürstenhalle, Hütten, Zaun und Viehpferche, deutlich größer als die Weiler; kleine Städte aller Kulturen etwas größer
 // v333 (24.12.): Wälder in China, Korea und Japan als geschlossene Mischwälder statt verstreuter Einzelkiefern; Herbst mit wärmeren Farben
 // v334 (24.12.): Belagerung sieht neu aus: Mauern aus unregelmäßigen Quadern, echte Dachziegel, römisches Straßenpflaster, Türme, Leitern und Rammbock aus gemasertem Holz
+// v335 (24.12.): Landesfahnen in der Schlacht ab der Neuzeit: Trikolore, Union Jack, Burgunderkreuz, Preußenadler, Halbmond und über 30 weitere; Streifen am Mast zeigt die Seite
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
@@ -27017,7 +27050,7 @@ function eschStart(args){
   const hex=f=>{try{return parseInt(String(FACTIONS[f].color).replace('#',''),16);}catch(e){return null;}};
   let c0=hex(pf),c1=hex(ef);
   if(c0!=null&&c1!=null){const d=Math.hypot(((c0>>16)&255)-((c1>>16)&255),((c0>>8)&255)-((c1>>8)&255),(c0&255)-(c1&255));if(d<70)c1=null;}   // zu ähnlich: Gegner in der Standardfarbe
-  const g={id:'kampagne',n:PROV_DEF[ti].city||PROV_DEF[ti].name,seiten:[FACTIONS[pf].name,FACTIONS[ef].name],text:'',einheiten};
+  const g={id:'kampagne',n:PROV_DEF[ti].city||PROV_DEF[ti].name,seiten:[FACTIONS[pf].name,FACTIONS[ef].name],fahnen:[facPid(pf),facPid(ef)],text:'',einheiten};
   const B=BATTLE={esch:true,ti,ctx,done,attSide:playerAttacker?0:1,ended:false,units:[],sel:new Set(),paused:true,t:0};   // Platzhalter: andere Teile des Spiels warten, solange eine Schlacht läuft
   ESCH={B,ctx,ti,tags,a,playerAttacker,done,err:0,api:null,args};
   $('#top').hidden=true;$('#sheet').hidden=true;$('#hint').hidden=true;$('#tut').hidden=true;labelsEl.style.display='none';

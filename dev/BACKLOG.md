@@ -253,6 +253,7 @@ Messlatte (Moritz, 13:13): **besser als Rome 2**, nicht nur so gut.
 - **Moritz 23.12. 17:05: Gesamtkonzept vor weiterem Umbau.** Oberfläche nicht mehr stückweise ändern. Ist-Stand: `docs/ist_oberflaeche.md`, `ist_systeme.md`, `ist_kartengrafik.md`, `ist_schlacht.md`, Vorbilder `recherche_oberflaeche.md`; daraus `docs/strategie.md`.
 - **Freigabe Moritz 23.12. 20:27:** Roadmap (`docs/strategie.md`) und einfache Starttruppen.
 - **NACHTAUFTRAG Moritz 23.12. 21:47/21:48:** Roadmap Schritte 3–6 der Reihe nach abarbeiten (Seeschlachten nicht, erst besprechen). Wenn fertig: alles grafisch verbessern, vor allem Schlachtfeld, Bäume, spätere Epochen und ihre Städte. Er hat noch nie eine Belagerung gesehen (Rammböcke usw.) → **vorgezogen: Weg zur Belagerungsschlacht prüfen.** Morgens ehrliche Übersicht: was ist online, was offen.
+- **v335 (erledigt):** v335 Landesfahnen (landFahne, g.fahnen)
 - **v334 (erledigt):** v334 Belagerung Materialien (steine, Dachziegel, PF, aG)
 - **v333 (erledigt):** v333 Wälder Ostasien, Herbstfarben
 - **v332 (erledigt):** v332 Stammesdörfer (nordDorf n=1)
@@ -331,3 +332,4 @@ Fokus Europa → durch die Epochen → Nebenschauplätze. Bilder selbst generier
 - [x] v271 Sound der Echtzeitschlacht und Musik (nicht angehört)
 - [ ] Stadtbilder und Karte in Epoche 1–4 ansehen und verbessern
 - [ ] Geheimauftrag statt Agentenfiguren
+- **Sturm hängt selten (24.12.):** `sturm_t` „Schlacht endet“ schlug bei v335 einmal fehl (KI gegen KI, 800 s ohne Ende), danach 47 Läufe in Folge ohne Hänger. Verdacht: übrig gebliebene Plänkler stehen am offenen Tor (`steht`), niemand greift an. Ursache nicht gefunden, bei Wiederauftreten Einheitenliste ausgeben.
