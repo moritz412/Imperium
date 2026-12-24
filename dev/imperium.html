@@ -15194,6 +15194,7 @@ const RUL_TRAITS={
 // v315 (23.12.): Hauptorte kleiner Inseln und schmaler Küsten stehen an Land statt im Meer (Japan, Sumatra, Formosa …), Heere, Fahnen und Werkplätze ebenso; Häfen an Steilküsten sinken nicht mehr ein
 // v316 (23.12.): Schlachtfeld: strukturierter Boden, Steine, Sträucher und Grashorste, warmes Licht, Stadt mit Tiefe, Dunst; weiche Feldgrenzen, Regen lesbar
 // v317 (23.12.): Schrift in den großen Fenstern nirgends mehr winzig, Steuerwahl ohne Kästen
+// v318 (23.12.): Entsatz und Angriff auf ein Lager als echte Schlacht: Vorschau mit Aussicht, berechnen oder selbst schlagen, vor belagerter Stadt macht die Garnison einen Ausfall
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
@@ -15669,20 +15670,31 @@ function siegeRetreat(a,ti){const C=[a.sFrom,...ADJ[ti]].filter(j=>j!=null&&j!==
   if(C.length){const j=C[0];a.p=j;try{a.pos=borderPt(j,ti);}catch(e){a.pos=null;}}a.sFrom=null;}
 function siegersIn(ti,f){return armiesAt(ti).filter(x=>x.f!==f&&x.units.length&&atWar(f,x.f)&&(x.st==='belagern'&&x.sieg===ti||lagert(x,ti)&&S.prov[ti].owner!==x.f));}
 // Entsatzschlacht: ein Heer greift die Belagerer im eigenen (oder verbündeten) Land an, die Garnison fällt aus
-function reliefBattle(a,ti){const foes=siegersIn(ti,a.f);if(!foes.length)return null;const lgAll=foes.every(x=>lagert(x,ti));const P=S.prov[ti],own=P.owner===a.f||isAlly(a.f,P.owner);
+function reliefBattle(a,ti,FE){const foes=siegersIn(ti,a.f);if(!foes.length)return null;const lgAll=foes.every(x=>lagert(x,ti));const P=S.prov[ti],own=P.owner===a.f||isAlly(a.f,P.owner);
   const sally=own?P.gar*EPOCH_STR[ep()]*0.35:0,att=armyPower(a)+sally,def=foes.reduce((s,x)=>s+armyPower(x),0)*(ringOn(S.sieges&&S.sieges[ti])?1.3:1);
-  const attMen0=armyMen(a),defMen0=foes.reduce((s,x)=>s+armyMen(x),0);
-  const ar=att*rnd(0.85,1.15),dr=def*rnd(0.85,1.15),win=ar>dr,r=win?dr/ar:ar/dr,wl=0.08+0.32*r,ll=0.5+0.35*(1-r);
-  if(win){applyLoss(a,wl);foes.forEach(d=>applyLoss(d,ll));for(const d of foes){const lg=lagert(d,ti);liftSiege(d);if(lg&&d.p===ti)siegeRetreat(d,ti);d.inl=null;d.mp=0;}}else{applyLoss(a,ll);foes.forEach(d=>applyLoss(d,wl));}
+  const attMen0=FE?FE.am:armyMen(a),defMen0=FE?FE.dm:foes.reduce((s,x)=>s+armyMen(x),0);
+  const ar=att*rnd(0.85,1.15),dr=def*rnd(0.85,1.15),win=FE?FE.win:ar>dr,r=FE?1:win?dr/ar:ar/dr,wl=FE?0:0.08+0.32*r,ll=FE?0:0.5+0.35*(1-r);
+  if(FE&&win)foes.forEach(d=>applyLoss(d,.12));else if(FE)applyLoss(a,.12);   // Verfolgung nach geschlagener Schlacht
+  if(win){if(!FE){applyLoss(a,wl);foes.forEach(d=>applyLoss(d,ll));}for(const d of foes){const lg=lagert(d,ti);liftSiege(d);if(lg&&d.p===ti)siegeRetreat(d,ti);d.inl=null;d.mp=0;}}else if(!FE){applyLoss(a,ll);foes.forEach(d=>applyLoss(d,wl));}
   a.mp=0;try{gainXP(a,win?60:25);genXP(a,win?70:30);genDeed(a,win?'w':'l');foes.forEach(d=>{gainXP(d,win?20:50);genDeed(d,win?'l':'w');});}catch(e){}try{armyWarHook(a,(foes[0]||{}).f,foes,win,{});}catch(e){}
   const res={attF:a.f,defF:foes[0].f,prov:ti,from:null,win,att,def,attMen0,defMen0,attLost:Math.max(0,attMen0-armyMen(a)),defLost:Math.max(0,defMen0-foes.reduce((s,x)=>s+armyMen(x),0)),relief:true};
   removeEmpty();checkElimination();
   if(lgAll){if(a.f===S.player||foes[0].f===S.player)addLog(win?`${FACTIONS[a.f].name} vertreibt ${foes[0].name} aus ${PROV_DEF[ti].name}.`:`${foes[0].name} behauptet sich in ${PROV_DEF[ti].name} gegen ${FACTIONS[a.f].name}.`,true,(a.f===S.player)===win?'good':'bad');}
   else if(a.f===S.player||foes[0].f===S.player)addLog(win?`Entsatz für ${PROV_DEF[ti].city||PROV_DEF[ti].name}: ${FACTIONS[a.f].name} schlägt die Belagerer.`:`Der Entsatzversuch für ${PROV_DEF[ti].city||PROV_DEF[ti].name} scheitert.`,true,(a.f===S.player)===win?'good':'bad');
   return res;}
+// Entsatz und Angriff auf ein Lager als echte Schlacht (v318): Vorschau mit Aussicht, dann berechnen oder selbst schlagen. Vor belagerter Stadt kämpft ein Teil der Garnison beim Entsatzheer mit.
+function lagerSelbst(a,ti){try{return!S.mp&&isHumanP(S.player)&&eschGeeignet(a,ti);}catch(e){return false;}}
+function lagerWahl(a,ti,done){const foes=siegersIn(ti,a.f);if(!foes.length){done(null);return;}const P=S.prov[ti],own=P.owner===a.f||isAlly(a.f,P.owner),bel=foes.some(x=>!lagert(x,ti)),ich=a.f===S.player,F0=foes[0],ort=PROV_DEF[ti].city||PROV_DEF[ti].name,
+   sally=own?P.gar*EPOCH_STR[ep()]*.35:0,A=armyPower(a)+sally,D=foes.reduce((s,x)=>s+armyPower(x),0)*(ringOn(S.sieges&&S.sieges[ti])?1.3:1),me=ich?A:D,er=ich?D:A,[ot,oc]=oddsText(me/Math.max(1,er)),pct=Math.round(clamp(me/(me+er),.03,.97)*100),men=L=>zahl(L.reduce((s,x)=>s+armyMen(x),0));
+  const aus=()=>{const res=reliefBattle(a,ti);refreshOwnership();refresh();done(res);};
+  const t=ich?bel?`Entsatz für ${esc(ort)}`:`Angriff auf das Lager in ${esc(PROV_DEF[ti].name)}`:bel?`Ein Entsatzheer greift deine Belagerer an`:`Angriff auf dein Lager`;
+  showModal(`${heroHtml('siege',S.turn+'_e'+ti,true)}<h2>${t}</h2><p class="sub">${esc(a.name||FACTIONS[a.f].name)} gegen ${esc(F0.name||FACTIONS[F0.f].name)} · ${esc(PROV_DEF[ti].name)}</p>
+  <div class="ag"><div class="ags" style="--fc:${esc(FACTIONS[a.f].color)}"><div class="who"><span class="crest" style="${cst(a.f)}"></span>${esc(FACTIONS[a.f].name)}</div><b class="agm">${men([a])}</b><small>Mann${own&&bel&&P.gar>3?', dazu ein Ausfall der Garnison':''}</small></div><span class="agx">gegen</span><div class="ags" style="--fc:${esc(FACTIONS[F0.f].color)}"><div class="who"><span class="crest" style="${cst(F0.f)}"></span>${esc(FACTIONS[F0.f].name)}</div><b class="agm">${men(foes)}</b><small>Mann im ${bel?'Belagerungsring':'Lager'}</small></div></div>
+  <div class="odds"><span>Aussicht</span><span class="meter"><i style="width:${pct}%;background:${oc}"></i></span><span style="color:${oc}">${ot}</span></div>`,
+  [{label:'Berechnen',fn:aus},{label:'Schlacht schlagen',cls:'primary',fn:()=>eschStart({a,ti,playerAttacker:ich,lager:{foes:ich?foes:[...foes].sort((x,y)=>(y.f===S.player)-(x.f===S.player)),bel,sally:own&&bel&&P.gar>3},done})}]);}
 function aiRelief(f){for(const a of S.armies.filter(x=>x.f===f)){if(!S.armies.includes(a)||a.mp<=0||a.boat||a.st==='belagern')continue;
     for(const n of[a.p,...ADJ[a.p]]){const o=S.prov[n].owner;if(o!==f&&!isAlly(f,o))continue;if(n!==a.p&&isSeaLink(a.p,n))continue;const fo=siegersIn(n,f);if(!fo.length)continue;
-      const dp=fo.reduce((s,x)=>s+armyPower(x),0);if(armyPower(a)+S.prov[n].gar*EPOCH_STR[ep()]*0.35<dp*1.15)continue;a.p=n;a.pos=null;reliefBattle(a,n);break;}}}
+      const dp=fo.reduce((s,x)=>s+armyPower(x),0);if(armyPower(a)+S.prov[n].gar*EPOCH_STR[ep()]*0.35<dp*1.15)continue;a.p=n;a.pos=null;if(fo.some(x=>x.f===S.player)&&S.player!==f&&lagerSelbst(a,n)){a.mp=0;PENDING.push({aid:a.id,ti:n,lager:1});break;}reliefBattle(a,n);break;}}}
 function startSiege(a,ti){if(!canSiege(a,ti).ok)return false;if(a.st==='belagern')liftSiege(a);a.rz=false;S.sieges=S.sieges||{};S.sieges[ti]={f:a.f,aid:a.id,t:0};a.st='belagern';a.sieg=ti;a.mp=0;siegeCamp(a,ti);hnSiegeBegin(a,ti);
   const o=S.prov[ti].owner;if(a.f!==S.player)provNews(o,'siege',ti,a.f);addLog(`${FACTIONS[a.f].name} belagert ${PROV_DEF[ti].name}.`,a.f===S.player||o===S.player,o===S.player?'bad':'info');return true;}
 function liftSiege(a){const ti=a?a.sieg:null;if(a&&a.sieg!=null&&S.sieges)delete S.sieges[a.sieg];if(a){a.sieg=null;if(a.st==='belagern')a.st=null;if(ti!=null&&a.p===ti&&S.prov[ti].owner!==a.f)siegeRetreat(a,ti);}}
@@ -20075,7 +20087,7 @@ function marchTo(a,dest,pt){
   let us=null;try{us=undoPrep(a,R,dest);}catch(e){us=null;}UNDO=null;
   BEST_T=performance.now();if(walkPath(a,R,dest))AUDIO.sfx('march');
   UI.preview=null;UI.previewPt=null;UI.sel=a.p;UI.army=a.id;
-  if(a.p===dest&&siegersIn(dest,a.f).length&&(S.prov[dest].owner===a.f||isAlly(a.f,S.prov[dest].owner))){a.goal=null;a.goalPt=null;const res=reliefBattle(a,dest);UI.mode='army';refreshOwnership();refresh();if(res)showBattle(res);return;}
+  if(a.p===dest&&siegersIn(dest,a.f).length&&(S.prov[dest].owner===a.f||isAlly(a.f,S.prov[dest].owner))){a.goal=null;a.goalPt=null;UI.mode='army';if(a.f===S.player&&lagerSelbst(a,dest)){refresh();lagerWahl(a,dest,res=>{if(res)showBattle(res);});return;}const res=reliefBattle(a,dest);refreshOwnership();refresh();if(res)showBattle(res);return;}
   if(foreign&&L.t===0){a.goal=null;a.goalPt=null;a.pos=borderPt(a.p,dest);UI.mode='army';refresh();orderMove(a,dest);return;}
   if(us&&!(foreign&&L.t===0))us.ok=true;
   if(a.p!==dest){a.goal=dest;a.goalPt=ptIn(dest,pt)?{x:pt.x,z:pt.z}:null;if(!foreign&&a.p!==dest)a.pos=null;toast(`${a.name} marschiert nach ${PROV_DEF[dest].name}, Ankunft ${turnsTxt(L.t)}`);}
@@ -26812,10 +26824,11 @@ function eschStart(args){
   try{AUDIO.siegLaden();}catch(e){}
   const{a,ti,playerAttacker,done}=args;
   try{if(!S.mp){save(KEY_BATTLE);toast('Vor der Schlacht gespeichert');}}catch(e){}
-  const HI=args.hinter||null,ctx=HI?{a,defArmies:[HI.e],attRe:[],defRe:[],res:{}}:startAttackCtx(a,ti),P=S.prov[ti];
+  const HI=args.hinter||null,LG=args.lager||null,ctx=HI?{a,defArmies:[HI.e],attRe:[],defRe:[],res:{}}:LG?{a,ti,defArmies:LG.foes,attRe:[],defRe:[],res:{}}:startAttackCtx(a,ti),P=S.prov[ti];
   const atk=a.units.map(u=>({ref:u,f:a.f,ga:a})),def=[];
   for(const d of ctx.defArmies)for(const u of d.units)def.push({ref:u,f:d.f,ga:d});
-  if(P.gar>0&&!HI){const n=clamp(Math.ceil(P.gar/7),1,3);for(let i=0;i<n;i++)def.push({mil:true,ti,f:P.owner,ga:ctx.defArmies[0]||null,men:Math.max(20,Math.min(150,Math.round(120*(P.gar/n)/7))),mw:P.b.walls||0});}
+  if(LG){LG.m0=[armyMen(a),LG.foes.reduce((s,x)=>s+armyMen(x),0)];if(LG.sally)atk.splice(Math.min(atk.length,8),0,{mil:true,ti,f:P.owner,ga:a,men:Math.max(20,Math.min(120,Math.round(P.gar*7))),mw:0});}   // Ausfall der Garnison
+  if(P.gar>0&&!HI&&!LG){const n=clamp(Math.ceil(P.gar/7),1,3);for(let i=0;i<n;i++)def.push({mil:true,ti,f:P.owner,ga:ctx.defArmies[0]||null,men:Math.max(20,Math.min(150,Math.round(120*(P.gar/n)/7))),mw:P.b.walls||0});}
   const reA=[],reD=[];for(const x of ctx.attRe)for(const u of x.units)reA.push({ref:u,f:x.f,ga:x});for(const x of ctx.defRe)for(const u of x.units)reD.push({ref:u,f:x.f,ga:x});
   const mine=(playerAttacker?atk:def).concat(playerAttacker?reA:reD),foe=(playerAttacker?def:atk).concat(playerAttacker?reD:reA);
   if(HI)HI.m0=[armyMen(HI.x),armyMen(HI.e)];
@@ -26832,7 +26845,7 @@ function eschStart(args){
   };
   const einheiten=bau(mine,0,playerAttacker?a:ctx.defArmies[0]).concat(bau(foe,1,playerAttacker?ctx.defArmies[0]:a));
   if(HI)hinterStellen(einheiten);
-  const pf=S.player,ef=HI?HI.e.f:playerAttacker?P.owner:a.f;
+  const pf=S.player,ef=HI?HI.e.f:LG?(playerAttacker?LG.foes[0].f:a.f):playerAttacker?P.owner:a.f;
   const hex=f=>{try{return parseInt(String(FACTIONS[f].color).replace('#',''),16);}catch(e){return null;}};
   let c0=hex(pf),c1=hex(ef);
   if(c0!=null&&c1!=null){const d=Math.hypot(((c0>>16)&255)-((c1>>16)&255),((c0>>8)&255)-((c1>>8)&255),(c0&255)-(c1&255));if(d<70)c1=null;}   // zu ähnlich: Gegner in der Standardfarbe
@@ -26854,7 +26867,8 @@ function eschStart(args){
     const cul0=(()=>{try{return facCul(P.owner)||'';}catch(e){return'';}})();
     gel={typ:ty,klima:kl,flora,saat:ti*131+(S.turn||0),kueste:!!(ft&&ft.coast)&&((ti*37+(S.turn||0)*13)%5<2),wald:wa,acker:ak,jahr:se,vorteil:playerAttacker?1:0,name:pd.city||pd.name,dorf:stil0&&stil0!=='indien'||/kelt|german|brit|nord|slaw|thrak|iber/.test(cul0)?'kelt':undefined};   // Landschaft III (22.12.): Verteidiger hält den Höhenzug
     if(HI){gel.hinterhalt=1;gel.kueste=false;gel.dorf=undefined;if(gel.klima==='wueste')gel.klima='steppe';}
-    if(!HI&&hatMauer(ti))gel.mauer={stil:stil0==='nordam'?undefined:stil0,seite:playerAttacker?1:0,stufe:Math.max(1,P.b.walls||0),ep:ep(),art:stil0==='nordam'||ep()<=1&&!(P.b.walls>1)&&/kelt|german|nord|slaw|thrak|brit/.test(cul0)?'holz':OST_C.includes(cul0)?'orient':'stein',schaden:Math.max((()=>{const z=S.sieges&&S.sieges[ti];return z?Math.min(1,.12+(z.t||0)*.2):0;})(),Math.min(.6,dvSev(ti)*.6))};
+    if(LG){gel.lager={seite:playerAttacker?1:0,ring:!!LG.bel};gel.kueste=false;}
+    if(!HI&&!LG&&hatMauer(ti))gel.mauer={stil:stil0==='nordam'?undefined:stil0,seite:playerAttacker?1:0,stufe:Math.max(1,P.b.walls||0),ep:ep(),art:stil0==='nordam'||ep()<=1&&!(P.b.walls>1)&&/kelt|german|nord|slaw|thrak|brit/.test(cul0)?'holz':OST_C.includes(cul0)?'orient':'stein',schaden:Math.max((()=>{const z=S.sieges&&S.sieges[ti];return z?Math.min(1,.12+(z.t||0)*.2):0;})(),Math.min(.6,dvSev(ti)*.6))};
     if(gel.mauer&&P.gar>0&&stormOk(a.f,ti,a)){const e=siegeEq(a.f,ti);gel.mauer.sturm=true;gel.mauer.geraet={lad:e.lad,ram:e.ram||e.tow,tow:e.tow};}   // Belagerung und Verwüstung sieht man der Stadt an
     gel.wetter=wetterVon(ti);   // dasselbe Wetter, das die Karte zeigt
     if(ty!=='mountain'&&!HI){   // Fluss wie in der alten Schlacht: Provinz am Fluss (RIVER_PTS nahe der Hauptstadt / Angriff über einen Fluss), sonst 10 % Zufall
@@ -26862,7 +26876,7 @@ function eschStart(args){
       if(nearR||((ti*977+(S.turn||0)*31)>>>0)%100<10){const fr=k=>((Math.sin((ti*131+(S.turn||0))*12.9898+k*78.233)*43758.5453)%1+1)%1;gel.fluss={z:(fr(1)-.5)*12,fords:[-(40+fr(2)*70),40+fr(3)*70]};}
     }
   }catch(e){gel=undefined;}
-  const api=schlachtKern({root,renderer,canvas,extern:true,regie:GFX.film!==false&&!REDUCED,musik:eschMusik(),assets:'proto/',img:'img/',bdiff:bdiffNow(),limit:gel&&gel.mauer&&gel.mauer.sturm?780:600,punkt:(HI||hatMauer(ti)||!P.owner)?undefined:{seite:playerAttacker?1:0},gelaende:gel,zeitSieg:playerAttacker?'niederlage':'sieg',
+  const api=schlachtKern({root,renderer,canvas,extern:true,regie:GFX.film!==false&&!REDUCED,musik:eschMusik(),assets:'proto/',img:'img/',bdiff:bdiffNow(),limit:gel&&gel.mauer&&gel.mauer.sturm?780:600,punkt:(HI||LG||hatMauer(ti)||!P.owner)?undefined:{seite:playerAttacker?1:0},gelaende:gel,zeitSieg:playerAttacker?'niederlage':'sieg',
     farben:[c0!=null?c0:0xb02a22,c1!=null?c1:0x7a3fa0],fps:!!GFX.fps,ton:{ac:(()=>{try{return AUDIO.ac();}catch(e){return null;}})(),anfang:()=>{if(ESCH&&ESCH.B===B)AUDIO.hush(true);},an:!!(au.sfx||au.music),m:Math.round((au.mv==null?0.6:au.mv)*100),g:Math.round((au.sv==null?0.8:au.sv)*100)},
     onEnde:r=>setTimeout(()=>eschEnde(r),0)});
   ESCH.api=api;
@@ -26884,7 +26898,7 @@ function eschAbbau(){   // Szene und Oberfläche der neuen Schlacht abbauen, Kam
   return E;
 }
 function eschAbbruch(args){   // Laden fehlgeschlagen (z. B. offline): zurück zur alten Echtzeitschlacht
-  eschAbbau();if(args.hinter){const{x,e}=args.hinter;toast('Schlacht nicht verfügbar, der Überfall wird berechnet');ambushBattle(x,e,armyPower(x)*ambushMul(x),armyPower(e)*.85);args.done();return;}toast('Neue Schlacht nicht verfügbar, alte Schlacht startet');
+  eschAbbau();if(args.lager){toast('Schlacht nicht verfügbar, sie wird berechnet');const res=reliefBattle(args.a,args.ti);refreshOwnership();refresh();args.done(res);return;}if(args.hinter){const{x,e}=args.hinter;toast('Schlacht nicht verfügbar, der Überfall wird berechnet');ambushBattle(x,e,armyPower(x)*ambushMul(x),armyPower(e)*.85);args.done();return;}toast('Neue Schlacht nicht verfügbar, alte Schlacht startet');
   startBattle(Object.assign({alt:true},args));
 }
 let eschFeldherr=null;   // letztes Ergebnis der Feldherren {name,lebt,verwundet} je Seite (Seite 0 = Spieler); die alte Schlacht wertet den Tod nicht aus, daher hier ebenfalls nur über concludeAttack (Ersatz des Verlierers mit 12 %)
@@ -26912,8 +26926,9 @@ function eschEnde(r){
       if(e.seite===0&&(!best||e.kills>best.k))best={k:e.kills,n:e.name,add,r0:rk0(sp.ref,add)};}
   }
   if(best&&best.k>=5)addLog(`Herausragend in der Schlacht: ${best.n} mit ${best.k} Abschüssen (+${best.add} Erfahrung${best.r0?', jetzt '+RANKS[rankOf(best.r0)].n:''}).`,false,'good');
-  if(!attWin&&milN)P.gar=clamp(Math.round(gar/120*7),1,PROV_DEF[B.ti].gar);   // Garnison zurück (Verteidiger gewinnt)
+  if(!attWin&&milN&&!E.args.lager)P.gar=clamp(Math.round(gar/120*7),1,PROV_DEF[B.ti].gar);   // Garnison zurück (Verteidiger gewinnt)
   eschAbbau();try{schlachtHeim(E.args);}catch(e){}
+  if(E.args.lager){const L=E.args.lager;try{eschGenSchicksal(B,eschFeldherr);}catch(er){}const res=reliefBattle(E.args.a,B.ti,{win:attWin,am:L.m0[0],dm:L.m0[1]});removeEmpty();if(res)res.feldherr=eschFeldherr;refreshOwnership();refresh();B.done(res);return;}
   if(E.args.hinter){const{x,e,m0}=E.args.hinter,gut=winSide===0;try{eschGenSchicksal(B,eschFeldherr);}catch(er){}const v=ambushFolge(x,e,gut,m0[0],m0[1]);removeEmpty();refreshOwnership();refresh();
     showModal(`${heroHtml(gut?'battle_win':'battle_lose',S.turn,true)}<h2>${gut?'Der Überfall ist geglückt':'Der Überfall ist gescheitert'}</h2><p>${gut?`${esc(genOf(x).n)} hat die Kolonne zerschlagen. ${e.units.length?'Der Rest flieht.':'Niemand bringt die Nachricht nach Hause.'}`:'Der Feind hat sich auf der Straße gesammelt. Der Wald hat euch nicht geholfen.'}</p><div class="stats"><div><span>Verluste des Feindes</span><b>${zahl(v.le)}</b></div><div><span>Eigene Verluste</span><b>${zahl(v.lx)}</b></div></div>`,[{label:'Weiter',cls:'primary',fn:()=>B.done()}]);return;}
   B.ctx.eschGen=!!eschFeldherr;   // neue Schlacht: Schicksal des Feldherrn aus dem Gefecht statt Würfel 12 %
@@ -27727,6 +27742,7 @@ function canRetreatManual(a){if(!a||a.f!==S.player||a.mp<=0)return{ok:false,why:
 function processPending(done){
   const n=PENDING.shift();if(!n){done();return;}
   const a=getArmy(n.aid);
+  if(n.lager){if(!a||S.over||a.p!==n.ti||!siegersIn(n.ti,a.f).some(x=>x.f===S.player)){processPending(done);return;}refreshOwnership();refresh();const c=CAP[n.ti];camTween={tx:c.x,tz:c.z+.6,d:9};lagerWahl(a,n.ti,res=>{if(res)showBattle(res,()=>processPending(done));else processPending(done);});return;}
   if(!a||S.over||S.prov[n.ti].owner!==S.player||!ADJ[a.p].has(n.ti)||S.prov[a.p].owner!==a.f){processPending(done);return;}
   if(S.mp||!armiesAt(n.ti).some(x=>x.f===S.player)){battleLog(resolveAttack(a,n.ti));refreshOwnership();processPending(done);return;}
   refreshOwnership();refresh();const c=CAP[n.ti];camTween={tx:c.x,tz:c.z+0.6,d:12};
