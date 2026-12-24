@@ -12046,7 +12046,7 @@ function hnSiegeBegin(a,ti){try{if(!hnOn()||!a||a.f!==S.player||ti!==PI.edetaner
 function hnSeaLock(a,pi){try{if(hnOn()&&a&&a.f===S.player&&hnFl().hn_wahl==='rom'&&hnReg(pi)===hnReg(PI.karthago))return HN_TXT_HEIM;if(!hnOn()||!a||a.f!==S.player||!HN_ITALY.has(hnReg(pi)))return null;if(scenStepI()>=HN_STEP_SEE||(hnFl().hn_seeOk&&hnReg(pi)==='it_sued'))return null;return HN_TXT_SEE;}catch(e){}return null;}
 /* v238: Roms KI landet nicht in Karthagos Heimat (Africa), solange Hannibal unterwegs ist (bis Akt IV; dort landet Scipio per Skript) – sonst fiel die Hauptstadt in Runde 12–15 */
 // v241: In der Hannibal-Geschichte greifen fremde KI-Reiche (Epirus, Makedonien …) Roms Italien vor Akt IV nicht an – Italien ist Hannibals Bühne (Prüfbericht: Epirus nahm Tarent schon in Runde 8)
-function hnNoIt(f,o,j){if(rmOn()&&/^it_/.test(PROV_DEF[j].reg)&&!RM_ITAL.includes(f))return true;if(rmOn()&&f!=='karthago'&&(j===PI.messana||j===PI.lilybaeum))return true;try{return o==='rom'&&f!=='rom'&&f!==S.player&&hnOn()&&scenStepI()<HN_STEP_SEE&&HN_ITALY.has(hnReg(j));}catch(e){return false;}}
+function hnNoIt(f,o,j){if(scenSchon(f,j))return true;if(rmOn()&&/^it_/.test(PROV_DEF[j].reg)&&!RM_ITAL.includes(f))return true;if(rmOn()&&f!=='karthago'&&(j===PI.messana||j===PI.lilybaeum))return true;try{return o==='rom'&&f!=='rom'&&f!==S.player&&hnOn()&&scenStepI()<HN_STEP_SEE&&HN_ITALY.has(hnReg(j));}catch(e){return false;}}
 function hnNoLand(j){try{return hnOn()&&scenStepI()<HN_STEP_SEE&&hnReg(j)===hnReg(PI.karthago);}catch(e){return false;}}
 function hnLockModal(a,pi,why){const hm=why===HN_TXT_HEIM;showModal(`${heroOr(hnImg('seeweg'),'ev_lost',S.turn)}<h2>${hm?'Es gibt keinen Weg zurück':'Der Seeweg ist versperrt'}</h2><p class="sub">${esc(a.name)} vor ${esc(isKnown(pi)?PROV_DEF[pi].name:'der Küste')}</p><p>${esc(why)}</p><p class="note">${hm?'Du hast dich für den Angriff auf Rom entschieden. Karthago muss sich ohne Hannibal halten.':'Rom hält die Häfen und die See. Erst wenn Karthago selbst Schiffe schicken kann, ändert sich das.'}</p>`,[{label:'Verstanden',cls:'primary'}]);}
 function hnRomLage(a,pi){const P=S.prov[pi],rom=S.armies.filter(x=>x.f==='rom'&&x.units.length&&!x.boat),un=rom.reduce((s,x)=>s+x.units.length,0);let r=1;try{const cx=startAttackCtx(a,pi);r=cx.res.att/Math.max(1,cx.res.def);}catch(e){}
@@ -14769,7 +14769,12 @@ const CINE_EXTRA={nobunaga:{a:'oa_jp_ev_sekigahara',b:'oa_jp_yashiki'},temujin:{
 /* ===================== Kampagnen-Pflege: heutige Regeln + zusätzliche Entscheidungen ===================== */
 // 1) Sold: Viele Geschichten begannen nach den Umbauten (Dörfer, Steuern, Sold) tief im Minus. Die Heimat trägt den Fehlbetrag
 //    vom Start als festen Betrag, höchstens den jetzigen Sold. Neue Truppen und Eroberungen rechnen wie immer.
-const scenSold=(f,upk)=>{const Z=S&&S.scen;return Z&&Z.stz&&f===S.player?Math.min(Z.stz,Math.round(upk)):0;};
+// Nach dem Sieg läuft die Stütze in 20 Runden gleichmäßig aus.
+const STZ_AUS=20;
+const scenSold=(f,upk)=>{const Z=S&&S.scen;if(!Z||!Z.stz||f!==S.player)return 0;const rest=Z.stzT==null?1:clamp(1-(S.turn-Z.stzT)/STZ_AUS,0,1);return Math.min(Math.round(Z.stz*rest),Math.round(upk));};
+{const _w=scenWin;scenWin=function(quiet){const Z=S.scen,neu=Z&&!Z.over;_w.apply(this,arguments);if(neu&&!quiet&&Z.res==='win'&&Z.stz){Z.stzT=S.turn;addLog(`Die Stütze aus Heimat und Hausschatz läuft aus. In ${STZ_AUS} Runden fehlen dir ${Z.stz} Gold je Runde.`,true,'info');}};}
+// USA und Kaleb: 20 Runden Schonfrist, in denen keine fremde Macht die Hauptstadt angreift oder belagert.
+function scenSchon(f,j){const Z=S&&S.scen;if(!Z||Z.over||(Z.id!=='usa'&&Z.id!=='kaleb')||f===S.player)return false;return S.turn<Z.t0+20&&j===PI[SCEN[Z.id].cap]&&S.prov[j].owner===S.player;}
 // 2) Bauziele: Ist der Ort für das Gebäude zu klein, wächst er mit dem Schritt. Ist kein Bauplatz frei, kommt einer dazu (je Vorhaben einmal).
 function scenBauReif(){const Z=S.scen;if(!Z||Z.over)return;const f=S.player,s=stState(f),g=s&&!s.done&&!s.end&&s.g;if(!g)return;
   const ks=g.build?[g.build[0]]:g.cond==='bau'?g.k:null,i=ks?PI[g.build?g.build[2]:g.p]:null;if(i==null||S.prov[i].owner!==f)return;
@@ -14799,7 +14804,7 @@ const kMann=(a,k)=>{for(const u of a.units)u.men=Math.max(1,Math.round(u.men*k))
 
 // ---- Augustus
 kampEin('augustus','Akt I · Agrippas Flotte','Akt I · Das Testament','ev_thron',
- 'Die Vestalinnen verwahren das Testament des Antonius. Es soll Kleopatras Kinder reich bedenken und sein Grab in Alexandria bestimmen. Wer es öffnet, bricht heiliges Recht, hat aber den Senat auf seiner Seite.','Über das Testament entscheiden.',
+ 'Die Vestalinnen verwahren das Testament des Antonius. Es soll Kleopatras Kinder reich bedenken und sein Grab in Alexandria bestimmen. Wer es öffnet, bricht heiliges Recht. Sein Inhalt kann Rom gegen Antonius aufbringen.','Über das Testament entscheiden.',
  [{l:'Vor dem Senat verlesen',d:'Angriff +8 % für 20 Runden, Ordnung −1 für 8 Runden',act:'au_lesen'},{l:'Das Siegel achten',d:'Ordnung +1 für 30 Runden',act:'au_siegel'}]);
 kampW('au_lesen','au_lesen',0,(f,m)=>{m('atk',0.08,20,'Italien gegen Antonius');m('order',-1,8,'Gebrochenes Siegel');});
 kampW('au_siegel','au_lesen',0,(f,m)=>m('order',1,30,'Achtung vor den Vestalinnen'));
@@ -14821,7 +14826,7 @@ kampEin('cuauhtemoc','Akt I · Die Fremden','Akt I · Freunde gewinnen','av_ev_t
 kampW('cu_tlax','cu_tlax',400,f=>{let n=2;for(const a of S.armies){if(a.f!=='iberer')continue;a.units=a.units.filter(u=>!(n>0&&u.v==='tlaxcal'&&n--));}S.armies=S.armies.filter(a=>a.units.length||a.boat);addLog('Ein Teil der Krieger aus Tlaxcala kehrt heim.',true,'good');});
 kampW('cu_tribut','cu_tlax',0,(f,m)=>{kHeer(f,'tenochtitlan',[['sword','jaguar'],['spear'],['spear'],['missile']],'Krieger der Tributstädte');m('tax',-0.15,12,'Erlassener Tribut');});
 kampEin('cuauhtemoc','Akt II · Die Nacht der Trauer','Akt III · Die eisernen Waffen','av_ev_hochfelder',
- 'Auf den Dämmen und im Schlamm liegen Schwerter der Fremden. Die Waffenmeister könnten die Klingen auf lange Stangen binden, gegen Pferde. Die Priester wollen sie den Göttern weihen.','Über die Beute entscheiden.',
+ 'Auf den Dämmen und im Schlamm liegen Schwerter der Fremden. Die Waffenmeister könnten die Klingen auf lange Stangen binden, gegen Pferde. Man kann sie auch den Göttern im Großen Tempel weihen.','Über die Beute entscheiden.',
  [{l:'Klingen auf Stangen',d:'Angriff +10 % für 30 Runden',act:'cu_stangen'},{l:'Den Göttern weihen',d:'Ordnung +2 für 30 Runden',act:'cu_weihe'}]);
 kampW('cu_stangen','cu_stangen',0,(f,m)=>m('atk',0.1,30,'Erbeutete Klingen'));
 kampW('cu_weihe','cu_stangen',0,(f,m)=>m('order',2,30,'Weihe im Großen Tempel'));
@@ -14833,14 +14838,14 @@ kampEin('hundert','Akt I · Die Armee des Nordens','Akt I · Die Zusatzakte','ev
 kampW('hu_akte','hu_akte',0,(f,m)=>{m('order',2,30,'Die Zusatzakte');m('tax',-0.08,30,'Kammern bewilligen die Steuern');});
 kampW('hu_allein','hu_akte',0,(f,m)=>{m('tax',0.1,30,'Kriegssteuern');m('order',-1,30,'Unmut im Land');});
 kampEin('hundert','Akt II · Ligny','Akt II · Grouchy','battle_win',
- 'Blüchers Preußen weichen, aber sie sind nicht vernichtet. Marschall Grouchy kann mit einem Drittel der Armee nachsetzen. Oder alle Korps bleiben beisammen für Wellington.','Über die Verfolgung entscheiden.',
+ 'Blüchers Preußen weichen, aber sie sind nicht vernichtet. Marschall Grouchy kann mit rund dreißigtausend Mann nachsetzen. Oder alle Korps bleiben beisammen für Wellington.','Über die Verfolgung entscheiden.',
  [{l:'Grouchy setzt nach',d:'Die preußischen Heere verlieren ein Viertel ihrer Männer. Dein Angriff −8 % für 8 Runden',act:'hu_nach'},{l:'Die Armee bleibt beisammen',d:'Dein Angriff +10 % für 8 Runden',act:'hu_bei'}]);
 kampW('hu_nach','hu_nach',0,(f,m)=>{for(const a of S.armies)if(a.f==='germanen')kMann(a,0.75);m('atk',-0.08,8,'Grouchy ist fern');});
 kampW('hu_bei','hu_nach',0,(f,m)=>m('atk',0.1,8,'Alle Korps beisammen'));
 
 // ---- Süleyman
 kampEin('suleiman','Akt I · Rhodos','Akt II · Der Brief aus Frankreich','ev_haendler',
- 'König Franz von Frankreich saß nach Pavia in Gefangenschaft des Kaisers. Seine Mutter bittet den Sultan um Hilfe. Die Janitscharen fragen derweil nach ihrem Geschenk.','Über Frankreich entscheiden.',
+ 'König Franz von Frankreich saß nach Pavia in Gefangenschaft des Kaisers. Seine Mutter bittet den Sultan um Hilfe. Im selben Jahr 1525 meutern in Istanbul die Janitscharen.','Über Frankreich entscheiden.',
  [{l:'Hilfe zusagen, Kaufleute empfangen',d:'Steuern +8 % für 40 Runden',act:'su_fr'},{l:'Zuerst die Janitscharen beschenken',d:'500 Gold. Angriff +10 % für 25 Runden',act:'su_jan'}]);
 kampW('su_fr','su_fr',0,(f,m)=>m('tax',0.08,40,'Handel mit Frankreich'));
 kampW('su_jan','su_fr',500,(f,m)=>m('atk',0.1,25,'Geschenk an die Janitscharen'));
@@ -14864,7 +14869,7 @@ kampW('mm_statt','mm_prinz',0,(f,m)=>{m('tax',0.1,30,'Abgaben aus Gao');kUnruhe(
 
 // ---- Yi Sun-sin
 kampEin('yisunsin','Akt II · Okpo','Akt II · Felder und Kanonen','ev_haendler',
- 'Der Hof schickt weder Reis noch Eisen. Yi kann Seeleute und Flüchtlinge auf den Inseln Felder bestellen lassen oder alles in neue Geschütze stecken.','Über die Versorgung entscheiden.',
+ 'Vom Hof kommt wenig Nachschub. Yi kann Seeleute und Flüchtlinge auf den Inseln Felder bestellen lassen oder alles in neue Geschütze stecken.','Über die Versorgung entscheiden.',
  [{l:'Felder auf den Inseln',d:'200 Gold. Sold −15 % für 40 Runden',act:'ys_feld'},{l:'Geschütze gießen',d:'200 Gold. Angriff +10 % für 25 Runden',act:'ys_kanone'},{l:'Nichts ändern',d:'Kein Aufwand',act:'ys_nichts'}]);
 kampW('ys_feld','ys_feld',200,(f,m)=>m('upk',-0.15,40,'Militärfelder'));
 kampW('ys_kanone','ys_feld',200,(f,m)=>m('atk',0.1,25,'Neue Geschütze'));
@@ -14888,6 +14893,110 @@ kampEin('naresuan','Akt IV · Lovek','Akt V · Die Fremden in Ayutthaya','ev_hae
  [{l:'Portugiesische Schützen anwerben',d:'500 Gold. Zwei Einheiten Arkebusiere',act:'nr_port'},{l:'Den Vertrag mit Manila schließen',d:'Steuern +12 % für 30 Runden',act:'nr_manila'}]);
 kampW('nr_port','nr_port',500,f=>kHeer(f,'ayutthaya',[['missile','arkebus'],['missile','arkebus']],'Söldner der Portugiesen'));
 kampW('nr_manila','nr_port',0,(f,m)=>m('tax',0.12,30,'Vertrag mit Manila'));
+// ---- Zweite Runde: jede Wahl kostet etwas
+const kHeld=k=>{const h=S.armies.find(a=>a.id===S.scen.hero);if(h)kMann(h,k);};
+const kRel=(f,x,d)=>{try{if(S.fac[x])relAdd(f,x,d,'Entscheidung der Geschichte');}catch(e){}};
+// Haken eines Schritts auf die vorangehende Entscheidung vorziehen
+function kampHaken(id,von,auf){const D=SCEN[id],L=D.chapter.steps,a=L.findIndex(x=>x.t===auf),b=L.findIndex(x=>x.t===von);if(a>=0&&D.hooks[b]){D.hooks[a]=D.hooks[b];delete D.hooks[b];}}
+
+// ---- Cäsar
+kampEin('caesar','Akt I · Die Belger','Akt I · Die Aduatuker','ev_conq',
+ 'Die Aduatuker haben sich ergeben und in der Nacht doch angegriffen. Nun liegt ihre Stadt offen. Der Verkauf der Einwohner bringt viel Geld und viel Hass.','Über die Stadt entscheiden.',
+ [{l:'Die Einwohner verkaufen',d:'+900 Gold, Ordnung −1 für 15 Runden',act:'ca_verkauf'},{l:'Nur die Anführer strafen',d:'Ordnung +1 für 20 Runden, Angriff −5 % für 15 Runden: die Legionen gehen leer aus',act:'ca_schonen'}]);
+kampW('ca_verkauf','ca_verkauf',0,(f,m)=>{S.fac[f].gold+=900;m('order',-1,15,'Verkaufte Stadt');});
+kampW('ca_schonen','ca_verkauf',0,(f,m)=>{m('order',1,20,'Schonung');m('atk',-0.05,15,'Keine Beute');});
+kampEin('caesar','Akt II · Britannien','Akt III · Die Winterlager','ev_unrest',
+ 'Nach einer schlechten Ernte reicht das Korn im Herbst 54 nicht für alle an einem Ort. Verteilt man die Legionen, sind sie leichter zu versorgen und leichter zu schlagen.','Über die Winterlager entscheiden.',
+ [{l:'Die Legionen verteilen',d:'Sold −15 % für 15 Runden. Jedes deiner Heere verliert ein Zehntel der Männer',act:'ca_verteilt'},{l:'Beisammen bleiben, Korn kaufen',d:'700 Gold',act:'ca_beisammen'}]);
+kampW('ca_verteilt','ca_verteilt',0,(f,m)=>{for(const a of S.armies)if(a.f===f)kMann(a,0.9);m('upk',-0.15,15,'Verteilte Winterlager');});
+kampW('ca_beisammen','ca_verteilt',700,()=>{});
+
+// ---- Kleopatra
+kampEin('kleopatra','Akt I · Ein Teppich für Caesar','Akt I · Die Schulden des Vaters','ev_haendler',
+ 'Ihr Vater hat sich seinen Thron in Rom mit geliehenem Geld erkauft. Cäsar braucht Mittel für sein Heer und fordert einen Teil der Schuld ein.','Über die Schuld entscheiden.',
+ [{l:'Aus dem Schatz zahlen',d:'700 Gold',act:'kl_schatz'},{l:'Auf das Land umlegen',d:'Ordnung −1 für 15 Runden, Unruhe in Memphis und Theben +2',act:'kl_land'}]);
+kampW('kl_schatz','kl_schatz',700,()=>{});
+kampW('kl_land','kl_schatz',0,(f,m)=>{m('order',-1,15,'Sondersteuer für Rom');kUnruhe(f,['memphis','thebais'],2);});
+kampEin('kleopatra','Akt II · Die Bibliothek','Akt II · Der Nil bleibt aus','ev_unrest',
+ 'Zwei Jahre nacheinander steigt der Nil nicht genug. In den Dörfern fehlt das Korn, in der Kasse bald das Geld.','Über das Korn entscheiden.',
+ [{l:'Die Speicher öffnen',d:'Steuern −20 % für 12 Runden, Ordnung +1 für 20 Runden',act:'kl_speicher'},{l:'Die Abgaben eintreiben',d:'+600 Gold, Unruhe in Alexandria, Memphis und Theben +2',act:'kl_abgabe'}]);
+kampW('kl_speicher','kl_speicher',0,(f,m)=>{m('tax',-0.2,12,'Geöffnete Speicher');m('order',1,20,'Brot in der Not');});
+kampW('kl_abgabe','kl_speicher',0,f=>{S.fac[f].gold+=600;kUnruhe(f,['alexandria','memphis','thebais'],2);});
+
+// ---- Mongolen
+kampEin('mongolen','Akt II · Winterfeldzug','Akt II · Tauwetter','ev_unrest',
+ 'Nowgorod ist noch gut hundert Kilometer entfernt. Der Schnee taut, die Wege werden zu Sumpf. Dort wartet eine reiche Handelsstadt, hinter dem Heer liegen die Weiden.','Über Nowgorod entscheiden.',
+ [{l:'Weiter nach Norden',d:'+900 Gold Beute, Batus Heer verliert ein Fünftel der Männer',act:'mo_nord'},{l:'Umkehren',d:'Keine Beute, Ordnung −1 für 8 Runden',act:'mo_kehrt'}]);
+kampW('mo_nord','mo_nord',0,f=>{S.fac[f].gold+=900;kHeld(0.8);});
+kampW('mo_kehrt','mo_nord',0,(f,m)=>m('order',-1,8,'Entgangene Beute'));
+kampEin('mongolen','Akt II · Kiew','Akt II · Streit beim Festmahl','ev_thron',
+ 'Güyük, der Sohn des Großkhans, und Büri haben Batu beim Festmahl verhöhnt. Batu kann beim Großkhan Klage führen oder schweigen.','Über den Streit entscheiden.',
+ [{l:'Klage beim Großkhan',d:'Deine Heere geben je eine Einheit ab, Ordnung +1 für 30 Runden',act:'mo_klage'},{l:'Schweigen',d:'Angriff −8 % für 15 Runden',act:'mo_schweigen'}]);
+kampW('mo_klage','mo_klage',0,(f,m)=>{for(const a of S.armies)if(a.f===f&&a.units.length>3)a.units.pop();m('order',1,30,'Batus Ansehen');});
+kampW('mo_schweigen','mo_klage',0,(f,m)=>m('atk',-0.08,15,'Zwist der Prinzen'));
+
+// ---- Saladin
+kampEin('saladin','Akt I · Damaskus','Akt I · Die Assassinen','ev_revolt',
+ 'Zweimal haben die Männer aus den Bergburgen Syriens versucht, Saladin zu töten. Er kann vor ihre Burg Masyaf ziehen oder sich mit ihrem Herrn Sinan verständigen.','Über Masyaf entscheiden.',
+ [{l:'Masyaf belagern',d:'Saladins Heer verliert ein Sechstel der Männer, Ordnung +1 für 30 Runden',act:'sa_masyaf'},{l:'Sich verständigen',d:'500 Gold',act:'sa_sinan'}]);
+kampW('sa_masyaf','sa_masyaf',0,(f,m)=>{kHeld(0.83);m('order',1,30,'Keine Furcht vor Dolchen');});
+kampW('sa_sinan','sa_masyaf',500,()=>{});
+kampEin('saladin','Akt III · Gnade oder Rache','Akt III · Tyros','siege',
+ 'Konrad von Montferrat hält Tyros. Es ist Winter, die Emire wollen mit ihren Leuten nach Hause. Wer jetzt abzieht, lässt den Franken einen Hafen.','Über die Belagerung entscheiden.',
+ [{l:'Weiter belagern',d:'Deine Heere verlieren je ein Sechstel der Männer, die Franken ebenso ein Viertel',act:'sa_bleiben'},{l:'Das Heer entlassen',d:'Sold −20 % für 12 Runden, die Franken gewinnen zwei Einheiten',act:'sa_heim'}]);
+kampW('sa_bleiben','sa_bleiben',0,f=>{for(const a of S.armies){if(a.f===f)kMann(a,0.83);else if(a.f==='rom')kMann(a,0.75);}});
+kampW('sa_heim','sa_bleiben',0,(f,m)=>{m('upk',-0.2,12,'Entlassene Aufgebote');const a=S.armies.find(x=>x.f==='rom'&&x.units.length&&!x.boat);if(a)for(const r of['spear','missile'])a.units.push(newUnit('rom',r));else{const i=capitalOf('rom');if(i!=null)scenArmy('rom',i,[['spear'],['missile']]);}});
+
+// ---- Akbar
+kampEin('akbar','Akt I · Panipat','Akt I · Bairam Khan','ev_thron',
+ 'Bairam Khan hat als Regent das Reich gerettet. Akbar ist nun erwachsen, und am Hof drängt man ihn, den Alten zu entlassen. Bairam Khan hat viele Anhänger im Heer.','Über den Regenten entscheiden.',
+ [{l:'Ihn entlassen',d:'Steuern +8 % für 30 Runden, Ordnung −1 und Angriff −5 % für 10 Runden',act:'ak_selbst'},{l:'Ihn im Amt lassen',d:'Angriff +8 % für 20 Runden, Steuern −8 % für 20 Runden',act:'ak_bairam'}]);
+kampW('ak_selbst','ak_selbst',0,(f,m)=>{m('tax',0.08,30,'Akbar regiert selbst');m('order',-1,10,'Bairams Aufstand');m('atk',-0.05,10,'Gespaltenes Heer');});
+kampW('ak_bairam','ak_selbst',0,(f,m)=>{m('atk',0.08,20,'Bairam Khan führt');m('tax',-0.08,20,'Hof der Günstlinge');});
+kampEin('akbar','Akt II · Gujarat','Akt II · Ränge und Pferdebrand','ev_reform',
+ 'Jeder Amtsträger soll einen Rang erhalten und seine Pferde brennen lassen, damit niemand Reiter abrechnet, die es nicht gibt. Die Emire sehen ihre Einkünfte schwinden.','Über die Reform entscheiden.',
+ [{l:'Die Reform durchsetzen',d:'Sold −12 % für 40 Runden, Ordnung −1 für 15 Runden, Unruhe in Delhi und Agra +2',act:'ak_brand'},{l:'Den Emiren ihre Lehen lassen',d:'Ordnung +1 für 20 Runden, Sold +10 % für 30 Runden',act:'ak_lehen'}]);
+kampW('ak_brand','ak_brand',0,(f,m)=>{m('upk',-0.12,40,'Pferdebrand');m('order',-1,15,'Murrende Emire');kUnruhe(f,['delhi','awadh'],2);});
+kampW('ak_lehen','ak_brand',0,(f,m)=>{m('order',1,20,'Zufriedene Emire');m('upk',0.1,30,'Reiter nur auf dem Papier');});
+
+// ---- Pachacútec
+kampEin('pachacutec','Akt I · Cusco halten','Akt I · Vater und Sohn','ev_thron',
+ 'Die Chroniken erzählen: Der alte Inka Viracocha war vor den Chanka aus Cusco gewichen und hatte einen anderen Sohn zum Erben bestimmt. Der Sieger kann jetzt selbst die Stirnbinde nehmen oder den Vater im Amt ehren.','Über die Herrschaft entscheiden.',
+ [{l:'Die Stirnbinde nehmen',d:'Angriff +8 % für 30 Runden, Ordnung −1 für 12 Runden',act:'pa_binde'},{l:'Den Vater ehren',d:'Ordnung +1 für 30 Runden, Steuern −10 % für 20 Runden',act:'pa_vater'}]);
+kampW('pa_binde','pa_binde',0,(f,m)=>{m('atk',0.08,30,'Der neue Inka');m('order',-1,12,'Streit der Sippen');});
+kampW('pa_vater','pa_binde',0,(f,m)=>{m('order',1,30,'Der alte Inka bleibt');m('tax',-0.1,20,'Güter des Vaters');});
+kampEin('pachacutec','Akt II · Der Titicacasee','Akt II · Umsiedler','ev_wanderzug',
+ 'Die Inka versetzen ganze Dorfgemeinschaften: treue Familien in unruhiges Land, unruhige weit fort. Das hält die Ruhe und kostet Ernten.','Über die Colla entscheiden.',
+ [{l:'Dörfer umsiedeln',d:'Unruhe im Collao −4, Steuern −10 % für 15 Runden',act:'pa_mitma'},{l:'Die Dörfer lassen',d:'Steuern +8 % für 30 Runden, Unruhe im Collao +3',act:'pa_bleiben'}]);
+kampW('pa_mitma','pa_mitma',0,(f,m)=>{kUnruhe(f,['collao'],-4);m('tax',-0.1,15,'Umsiedlung');});
+kampW('pa_bleiben','pa_mitma',0,(f,m)=>{m('tax',0.08,30,'Herden und Wolle');kUnruhe(f,['collao'],3);});
+
+// ---- Kaleb
+kampEin('kaleb','Akt I · Ein Hilferuf aus Nadschran','Akt I · Schiffe für die Überfahrt','naval_win',
+ 'Für das Heer fehlen Schiffe. In den Häfen liegen Kaufleute aus Rom, Persien und Indien. Eine alte christliche Schrift berichtet, der König habe solche Schiffe für den Feldzug genommen.','Über die Schiffe entscheiden.',
+ [{l:'Kaufschiffe beschlagnahmen',d:'Zwei Schiffe in Adulis, Steuern −10 % für 20 Runden',act:'ka_nehmen'},{l:'Eigene Schiffe bauen',d:'700 Gold. Zwei Schiffe in Adulis',act:'ka_bauen'}]);
+const kSchiffe=(f,id,n)=>{try{const i=PI[id];if(i!=null&&S.prov[i].owner===f)SCX.fleet(f,id,n,'Flotte von Adulis');}catch(e){}};
+kampW('ka_nehmen','ka_nehmen',0,(f,m)=>{kSchiffe(f,'adulis',2);m('tax',-0.1,20,'Kaufleute meiden den Hafen');});
+kampW('ka_bauen','ka_nehmen',700,f=>kSchiffe(f,'adulis',2));
+kampEin('kaleb','Akt III · Der Weihrauch','Akt III · Die Seide','ev_haendler',
+ 'Kaiser Justinian bittet Aksum, in Indien Seide zu kaufen und an Rom weiterzugeben. So verlöre Persien das Geschäft. In den indischen Häfen sitzen persische Händler allerdings fest im Sattel.','Über die Bitte entscheiden.',
+ [{l:'Schiffe nach Indien schicken',d:'600 Gold. Steuern +10 % für 30 Runden',act:'ka_seide'},{l:'Höflich ablehnen',d:'Byzanz ist verstimmt, Steuern −5 % für 15 Runden',act:'ka_nein'}]);
+kampW('ka_seide','ka_seide',600,(f,m)=>{m('tax',0.1,30,'Indienhandel');kRel(f,'ptolemaeer',10);});
+kampW('ka_nein','ka_seide',0,(f,m)=>{kRel(f,'ptolemaeer',-25);m('tax',-0.05,15,'Weniger Schiffe aus Byzanz');});
+
+// ---- Venedig
+kampEin('venedig','Akt I · Zara','Akt I · Der Bann','ev_mission',
+ 'Weil eine christliche Stadt angegriffen wurde, belegt der Papst die Venezianer mit dem Bann. Sie können um Lösung bitten oder weitersegeln, als wäre nichts.','Über den Bann entscheiden.',
+ [{l:'Um Lösung bitten',d:'500 Gold Buße',act:'ve_busse'},{l:'Weitersegeln',d:'Ordnung −1 für 15 Runden, Angriff +5 % für 15 Runden',act:'ve_trotz'}]);
+kampW('ve_busse','ve_busse',500,()=>{});
+kampW('ve_trotz','ve_busse',0,(f,m)=>{m('order',-1,15,'Unter dem Bann');m('atk',0.05,15,'Die Flotte segelt');});
+kampEin('venedig','Akt III · Stato da Mar','Akt III · Vettor Pisani','naval_lose',
+ 'Genua steht im Krieg gegen Venedig. Admiral Pisani sitzt nach seiner Niederlage vor Pola im Kerker. Die Seeleute wollen nur unter ihm fahren.','Über den Admiral entscheiden.',
+ [{l:'Pisani freilassen',d:'Angriff +10 % für 20 Runden, Ordnung −1 für 10 Runden: der Rat hat nachgegeben',act:'ve_pisani'},{l:'Das Urteil gilt',d:'Ordnung +1 für 15 Runden, Angriff −8 % für 15 Runden',act:'ve_urteil'}]);
+kampW('ve_pisani','ve_pisani',0,(f,m)=>{m('atk',0.1,20,'Pisani führt');m('order',-1,10,'Der Rat gibt nach');});
+kampW('ve_urteil','ve_pisani',0,(f,m)=>{m('order',1,15,'Das Recht gilt');m('atk',-0.08,15,'Verdrossene Seeleute');});
+kampHaken('venedig','Akt III · Chioggia','Akt III · Vettor Pisani');
+
 function scenChoiceDE(act){const Z=S.scen,f=S.player;if(!Z)return;const F=S.fac[f],cap=capitalOf(f),mod=(k,v,t,l)=>addMod(f,k,v,t,l);
   const pay=n=>{if(F.gold<n){toast('Zu wenig Gold');return false;}F.gold-=n;return true;};
   const unrestIn=(ids,n)=>{for(const id of ids){const i=PI[id];if(i!=null&&S.prov[i].owner===f)S.prov[i].unrest=Math.min(8,(S.prov[i].unrest||0)+n);}};
@@ -16337,7 +16446,7 @@ function clearStance(a){if(!a)return;if(a.st==='belagern')liftSiege(a);if(a.st!=
 // Belagerung
 function siegeAt(ti){const s=S.sieges&&S.sieges[ti];if(!s)return null;const a=getArmy(s.aid);if(!a||a.st!=='belagern'||a.sieg!==ti||S.prov[ti].owner===a.f||!atWar(a.f,S.prov[ti].owner)||!(a.p===ti||ADJ[a.p].has(ti))){delete S.sieges[ti];if(a&&a.sieg===ti){a.st=null;a.sieg=null;if(a.p===ti&&S.prov[ti].owner!==a.f)siegeRetreat(a,ti);}return null;}return s;}
 function siegeMul(ti){const s=siegeAt(ti);return s?1-Math.min(0.5,0.12*s.t):1;}
-function canSiege(a,ti){const P=S.prov[ti];if(!a||a.mp<=0)return{ok:false,why:'Keine Bewegung mehr'};if(P.owner===a.f||!atWar(a.f,P.owner))return{ok:false,why:'Kein Krieg'};{const lk=wikRaidLock(a,ti,true);if(lk)return{ok:false,why:lk};}if(a.p!==ti&&!ADJ[a.p].has(ti))return{ok:false,why:'Nur von einer Nachbarprovinz aus'};if(a.p!==ti&&isSeaLink(a.p,ti)&&seaBlocked(a.f,a.p,ti))return{ok:false,why:'Die Meerenge wird von feindlichen Schiffen blockiert'};
+function canSiege(a,ti){const P=S.prov[ti];if(!a||a.mp<=0)return{ok:false,why:'Keine Bewegung mehr'};if(a.f!==S.player&&scenSchon(a.f,ti))return{ok:false,why:'Schonfrist'};if(P.owner===a.f||!atWar(a.f,P.owner))return{ok:false,why:'Kein Krieg'};{const lk=wikRaidLock(a,ti,true);if(lk)return{ok:false,why:lk};}if(a.p!==ti&&!ADJ[a.p].has(ti))return{ok:false,why:'Nur von einer Nachbarprovinz aus'};if(a.p!==ti&&isSeaLink(a.p,ti)&&seaBlocked(a.f,a.p,ti))return{ok:false,why:'Die Meerenge wird von feindlichen Schiffen blockiert'};
   if(armiesAt(ti).some(x=>x.f===P.owner))return{ok:false,why:'Ein Heer verteidigt die Stadt, erst schlagen'};if(siegeAt(ti))return{ok:false,why:'Wird schon belagert'};if(P.gar<=0)return{ok:false,why:'Keine Garnison'};return{ok:true};}
 function showSiegeStart(a,ti){const d=PROV_DEF[ti],P=S.prov[ti];
   showModal(`${heroHtml('siege',S.turn+'_'+ti,true)}<p class="eyebrow" style="margin:0 0 6px">Belagerung</p><h2>${esc(d.city||d.name)} wird eingeschlossen</h2><p class="sub">${esc(d.name)} · ${fmtYear(S.year)}</p><p>${esc(a.name||'Dein Heer')} schließt die Stadt ein. Jede Runde schwindet die Garnison, Hunger und Krankheit tun ihr Übriges. Hält dein Heer aus, ergibt sich die Stadt ohne Sturm.</p><div class="evstat"><span>Garnison <b>${P.gar}</b></span><span>Mauern <b>${P.b.walls?roman(P.b.walls):'keine'}</b></span></div><p class="note">Das Heer bleibt dabei an Ort und Stelle. Wird es angegriffen oder zieht es ab, endet die Belagerung. Jede Runde baut es Belagerungsgerät: nach 1 Runde Sturmleitern, nach 2 einen Rammbock, nach 3 vor starken Mauern einen Belagerungsturm.</p>`,[{label:'Weiter',cls:'primary'}]);}
