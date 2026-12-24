@@ -15281,6 +15281,7 @@ const RUL_TRAITS={
 // v327 (24.12.): Wahrzeichen der Welt: Akropolis, Pyramiden, Pharos, Aquädukt vor Rom, Kothon von Karthago, Zikkurat, Artemision, Karnak, Persepolis, Stonehenge, Hadrianswall, Chinesische Mauer; Vesuv und Ätna rauchen
 // v328 (24.12.): Winter neu: Schnee statt blauer Fläche, verschneite Wälder und Dächer im Norden, Stoppelfelder schauen durch; doppeltes Kolosseum neben Rom entfernt
 // v329 (24.12.): Regenwald in Mittelamerika, Amazonien und Südostasien als geschlossenes Kronendach mit herausragenden Palmen; tropischer Wald bleibt im Winter grün
+// v330 (24.12.): Kolonialstädte: Unter europäischer Herrschaft stehen in Amerika ab 1792 Kirchen, Ziegeldächer und Bastionen statt Pyramiden
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
@@ -21979,8 +21980,10 @@ function loadKit(e){if(KIT[e]||KIT_LOADING[e]||typeof fetch==='undefined')return
   fetch(`models/kit${e}.json`).then(r=>{if(!r.ok)throw new Error('kit'+e);return r.json();}).then(j=>{KIT[e]=decodeKit(j);try{muteKit(KIT[e]);harmKit(KIT[e]);}catch(er){console.warn('Farben',er);}try{addHabKit(KIT[e]);addEafKit(KIT[e]);addCulKit(KIT[e]);}catch(er){console.warn('Habescha-Modelle',er);}try{pcKit(KIT[e]);}catch(er){console.warn('Großbauten',er);}try{vegHouseApply();}catch(er){}KIT_LOADING[e]=false;if(S&&ep()===e){CITY.forEach(c=>{c.sig='';c.ksig='';});syncCities();WMESH.forEach(m=>m.visible=false);}needRender=3;})
     .catch(err=>{KIT_LOADING[e]=false;KIT_FAIL[e]=(KIT_FAIL[e]||0)+1;console.warn('Baukasten',err);try{if(S&&ep()===e){CITY.forEach(c=>{c.sig='';});syncCities();needRender=3;}}catch(er){}});}
 const OST_C=['aegyptisch','semitisch','persisch','arabisch','berber','kaukasisch'],MED_C=['latein','griechisch','punisch','iberisch'];
+// v330: Städte in Amerika unter europäischer Herrschaft bekommen ab der letzten Epoche Kirche, Palast und Ziegeldächer der Kolonialzeit
+function kolonial(i,e){try{if(e<4||!S)return null;const P=S.prov[i],o=P&&P.owner;if(!o||o==='frei')return null;const f=facCul(o);return MED_C.includes(f)?'med':['britisch','keltisch','germanisch','nordisch','slawisch'].includes(f)?'nor':null;}catch(er){return null;}}
 function cityStyle(i,e){const c=cultOfProv(i),d=PROV_DEF[i];
-  if(c==='habescha')return'hab';if(c==='chinesisch'||c==='koreanisch')return'cn';if(c==='japanisch')return'jp';if(c==='suedostasiatisch'||c==='khmer'||c==='suedost')return'sea';if(c==='indisch')return'ind';if(c==='indigen')return'ame';if(c==='afrikanisch')return'afr';if(c==='steppe')return'stp';
+  if(c==='habescha')return'hab';if(c==='chinesisch'||c==='koreanisch')return'cn';if(c==='japanisch')return'jp';if(c==='suedostasiatisch'||c==='khmer'||c==='suedost')return'sea';if(c==='indisch')return'ind';if(c==='indigen')return kolonial(i,e)||'ame';if(c==='afrikanisch')return'afr';if(c==='steppe')return'stp';
   if(OST_C.includes(c))return'ost';if(MED_C.includes(c))return'med';
   if(c==='thrakisch')return e<=1?'bar':'med';
   if(c==='keltisch'){if(e===0)return'bar';return d.lat<45.5?'med':e===1?'bar':'nor';}
@@ -21997,7 +22000,7 @@ const LMK={med:[['temple','forum','amphi','temple_s'],['basilica','amphi','aqued
   ame:[['pyramid','pyramid','pyramid'],['pyramid','pyramid','pyramid'],['pyramid','pyramid','pyramid'],['pyramid','pyramid','pyramid'],['pyramid','pyramid','pyramid']]};
 const CITY_R=[0,0.19,0.3,0.42,0.55];
 const LM_MOS=new Set(['mosque','mosque_b','mudmosque']),LM_CHR=new Set(['basilica','cath_rom','cath_goth','church_nor','dome','baroque','tsion','felsk','gondar']);
-function lmList(i,st,e){const d=PROV_DEF[i],P=S&&S.prov?S.prov[i]:null,c=(P&&P.cul)||cultOfProv(i);let rel=P&&P.rel;if(!rel)try{rel=relFor(i,c,e);}catch(er){rel=null;}
+function lmList(i,st,e){const d=PROV_DEF[i],P=S&&S.prov?S.prov[i]:null,c=(P&&P.cul)||cultOfProv(i);let rel=P&&P.rel;if(st!=='ame'&&c==='indigen')rel='christ';if(!rel)try{rel=relFor(i,c,e);}catch(er){rel=null;}
   const isl=rel==='islam',chr=['christ','ortho','evang','tewahedo'].includes(rel);let L=((LMK[st]||LMK.med)[e]||[]).slice();
   if(c==='aegyptisch')L=e===0?['egy','epyr','egy']:e===1?(chr?['basilica','egy','temple_s']:['egy','temple','egy']):L;
   else if(c==='griechisch')L=e===0?['temple','theater','temple_s']:e===1?['basilica','theater','temple_s']:L;
