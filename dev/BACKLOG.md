@@ -253,6 +253,7 @@ Messlatte (Moritz, 13:13): **besser als Rome 2**, nicht nur so gut.
 - **Moritz 23.12. 17:05: Gesamtkonzept vor weiterem Umbau.** Oberfläche nicht mehr stückweise ändern. Ist-Stand: `docs/ist_oberflaeche.md`, `ist_systeme.md`, `ist_kartengrafik.md`, `ist_schlacht.md`, Vorbilder `recherche_oberflaeche.md`; daraus `docs/strategie.md`.
 - **Freigabe Moritz 23.12. 20:27:** Roadmap (`docs/strategie.md`) und einfache Starttruppen.
 - **NACHTAUFTRAG Moritz 23.12. 21:47/21:48:** Roadmap Schritte 3–6 der Reihe nach abarbeiten (Seeschlachten nicht, erst besprechen). Wenn fertig: alles grafisch verbessern, vor allem Schlachtfeld, Bäume, spätere Epochen und ihre Städte. Er hat noch nie eine Belagerung gesehen (Rammböcke usw.) → **vorgezogen: Weg zur Belagerungsschlacht prüfen.** Morgens ehrliche Übersicht: was ist online, was offen.
+- **v316 (erledigt):** Merge Zweig nacht-schlacht (befed29, 5e90d08).
 - **v315 (erledigt):** `CAP`-Korrektur nach gezeichneter Küste (25 → 9 knappe Orte; Jamaika, Puerto Rico, Orkney, Sansibar, Dahlak, Molukken sind als Insel kaum gezeichnet und bleiben offen), Helfer `trocken`.
 - **v314 (erledigt):** Merge aus Zweig nacht-schlacht (4d57ce6, 6cc8f4b). Moralverlust durch Flanke/Nachbarflucht wächst im Sturm mit eigenen Verlusten; Steine von der Mauer härter. Icons: `tools/schlacht_icons.py`.
 - **v313 (erledigt):** `FADEN_E` (je Epoche vier Schritte, startet mit der Wende oder beim Einstieg in spätere Epochen), `BLWEIT` erweitert `blv` auf Einstellungen usw. Test `faden_t` um einen Fall erweitert.
