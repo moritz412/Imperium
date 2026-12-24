@@ -383,3 +383,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - `pc/figur2/elefant_tod.py`: Tod des Elefanten neu (vorn einknicken, sinken, auf die Seite rollen), Bodenhöhe aus dem echten Netz.
 - Streitwagen: Zügel enden am Hals. Kothon: `amUfer()` setzt den Kriegshafen an die sichtbare Küste.
 - Geprüft mit Bildern und Tests in der Cloud, echtes iPad nicht getestet.
+
+## v348 (24.12.)
+- Häfen: Kai vor der Uferlinie knapp über dem Wasser (`syncPorts`). Steile Hänge mit Seitenprojektion im Geländeshader, Strandfarbe endet mit der Höhe, Einzelberge mit Rinnen. Kothon nur bis 698.
