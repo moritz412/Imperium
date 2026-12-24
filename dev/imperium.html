@@ -15200,6 +15200,7 @@ const RUL_TRAITS={
 // v317 (23.12.): Schrift in den großen Fenstern nirgends mehr winzig, Steuerwahl ohne Kästen
 // v318 (23.12.): Entsatz und Angriff auf ein Lager als echte Schlacht: Vorschau mit Aussicht, berechnen oder selbst schlagen, vor belagerter Stadt macht die Garnison einen Ausfall
 // v319 (23.12.): Schlachten späterer Epochen: dichterer Pulverdampf, Bedienung an den Geschützen, Nebel lichter, Fluss dem Wetter angepasst; Häfen etwas kleiner
+// v320 (23.12.): Angriff, Abwehr und Entsatz mit bildfüllendem Bild und einer Spalte Entscheidungen
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
@@ -25576,7 +25577,7 @@ function orderMove(a,pi){
   const P=S.prov[pi],cx=startAttackCtx(a,pi),att=cx.res.att,def=cx.res.def,[ot,oc]=oddsText(att/Math.max(1,def));
   const defA=armiesAt(pi);const pct=Math.round(clamp(att/(att+def),0.03,0.97)*100);
   const msN=siegeNeed(a.f,pi,a),sgN=S.sieges&&S.sieges[pi]&&S.sieges[pi].f===a.f?S.sieges[pi].t:0;
-  showModal(`<h2>Angriff auf ${esc(PROV_DEF[pi].name)}</h2><p class="sub">${esc(a.name)} gegen ${esc(FACTIONS[P.owner].name)}</p>${msN&&sgN<msN?`<p class="agh">Ein Sieg vertreibt die Verteidiger. Die Stadt selbst fällt frühestens nach ${msN} ${msN===1?'Runde':'Runden'} Belagerung${sgN?`, ${sgN} ${sgN===1?'ist':'sind'} geschafft`:''}.</p>`:''}${heroWarn(a,pct)}${P.b.walls?`<p class="note" style="margin:0 0 6px">${siegeEqTxt(a.f,pi)}</p>`:''}
+  showModal(`${vbAn()?heroHtml(hatMauer(pi)?'siege':'ev_feldherr',S.turn+'_a'+pi,true):''}<h2>Angriff auf ${esc(PROV_DEF[pi].name)}</h2><p class="sub">${esc(a.name)} gegen ${esc(FACTIONS[P.owner].name)}</p>${msN&&sgN<msN?`<p class="agh">Ein Sieg vertreibt die Verteidiger. Die Stadt selbst fällt frühestens nach ${msN} ${msN===1?'Runde':'Runden'} Belagerung${sgN?`, ${sgN} ${sgN===1?'ist':'sind'} geschafft`:''}.</p>`:''}${heroWarn(a,pct)}${P.b.walls?`<p class="note" style="margin:0 0 6px">${siegeEqTxt(a.f,pi)}</p>`:''}
   ${angriffHtml(a,pi,cx,pct,oc,ot)}${wikSiegeNote(a,pi)}`,
   [{label:lagert(a,pi)?'Im Lager bleiben':feindland(a.f,pi)?'Nur einrücken':'Nicht angreifen',cancel:true,fn:()=>{if(!lagert(a,pi)&&einruecken(a,pi)){AUDIO.sfx('march');toast(`${a.name} lagert in ${PROV_DEF[pi].name}`);UI.army=a.id;UI.sel=pi;UI.mode='army';}else toast(`${a.name} hält Stellung`);refresh();}},...(canSiege(a,pi).ok?[{label:'Belagern',fn:()=>{startSiege(a,pi);AUDIO.sfx('horn');UI.mode='army';refresh();showSiegeStart(a,pi);}}]:[]),{label:(P.b.walls||0)>0&&P.gar>0&&stormOk(a.f,pi,a)?'Stadt stürmen':'Schlacht schlagen',cls:'primary',fn:()=>zurSchlacht({a,ti:pi,playerAttacker:true,done:afterAction})},{label:'Berechnen',fn:()=>{busy=true;tokAttack(a,pi,()=>{busy=false;const res=resolveAttack(a,pi);battleLog(res);UI.mode=res.captured?'prov':'idle';UI.sel=res.captured?pi:null;UI.army=null;refreshOwnership();refresh();showBattle(res);});}}]);
 }
@@ -27752,7 +27753,7 @@ function processPending(done){
   if(S.mp||!armiesAt(n.ti).some(x=>x.f===S.player)){battleLog(resolveAttack(a,n.ti));refreshOwnership();processPending(done);return;}
   refreshOwnership();refresh();const c=CAP[n.ti];camTween={tx:c.x,tz:c.z+0.6,d:12};
   const cx=startAttackCtx(a,n.ti),att=cx.res.att,def=cx.res.def,[ot,oc]=oddsText(def/Math.max(1,att)),pct=Math.round(clamp(def/(att+def),0.03,0.97)*100);
-  showModal(`<h2>${esc(FACTIONS[a.f].name)} greift an</h2><p class="sub">${esc(a.name)} marschiert auf ${esc(PROV_DEF[n.ti].name)}</p>
+  showModal(`${vbAn()?heroHtml('dip_krieg',S.turn+'_v'+n.ti,true)||heroHtml('siege',S.turn+'_v'+n.ti,true):''}<h2>Angriff durch ${esc(FACTIONS[a.f].name)}</h2><p class="sub">${esc(a.name)} marschiert auf ${esc(PROV_DEF[n.ti].name)}</p>
   <div class="vs"><div><div class="who"><span class="crest" style="${cst(S.player)}"></span>Du</div><dl><dt>Stärke</dt><dd>${Math.round(def)}</dd><dt>Garnison</dt><dd>${S.prov[n.ti].gar}</dd></dl></div>
   <div><div class="who"><span class="crest" style="${cst(a.f)}"></span>${esc(FACTIONS[a.f].name)}</div><dl><dt>Stärke</dt><dd>${Math.round(att)}</dd><dt>Einheiten</dt><dd>${a.units.length}</dd></dl></div></div>
   <div class="odds"><span>Aussicht</span><span class="meter"><i style="width:${pct}%;background:${oc}"></i></span><span style="color:${oc}">${ot}</span></div><p class="note">Rückzug: Deine Heere weichen mit 10 % Verlusten in eine sichere Nachbarprovinz aus. Dann kämpft nur die Garnison.</p>`,
@@ -30519,5 +30520,7 @@ const BLBILD={openRegion:()=>evImg('statthalterkrone',REGV||'r'),openThreats:()=
 #modal.blv [class^="bk"] h3,#modal.blv .book h3,#modal.blv .bkpage *,#modal.blv .bktxt *{color:#3a2a18!important}#modal.blv .bkey{color:#8a5a2a!important}#modal.blv #dialog .bkcover,#modal.blv #dialog .bkcover *{color:#f0dcae!important}#modal.blv .mmenu button,#modal.blv .mmenu button *{text-align:left!important;justify-content:flex-start!important;justify-items:start!important}
 #modal.blv .rtile span,#modal.blv .rtile{font-size:14.5px!important;line-height:1.15!important}#modal.blv .eyebrow,#modal.blv .diffrow>span,#modal.blv .lbl,#modal.blv .muted,#modal.blv .nemtag,#modal.blv .nemcard *,#modal.blv .seglab{font-size:15px!important;letter-spacing:0!important;text-transform:none!important}
 #modal.blv #dialog .nemcard *,#modal.blv #dialog [class*="tr"]>span,#modal.blv #dialog [class^="trt"],#modal.blv #dialog .trait,#modal.blv #dialog .chip,#modal.blv #dialog em,#modal.blv #dialog span[class*="tag"],#modal.blv #dialog .gtc>span,#modal.blv #dialog .gtc span{font-size:15px!important;letter-spacing:0!important;text-transform:none!important}
+#modal.vbild .ag,#modal.vbild .agw,#modal.vbild .agt,#modal.vbild .odds,#modal.vbild .vs{width:min(500px,48vw)!important}#modal.vbild .ag{margin:6px 0 10px!important}#modal.vbild .ags{border-top-width:3px;background:none!important}#modal.vbild .agm{font:700 40px/1 Alegreya,serif!important;color:#f7edd5}#modal.vbild .ags small,#modal.vbild .agz span,#modal.vbild .agt{font-size:16.5px!important}#modal.vbild .agt b{font:700 21px/1.1 Alegreya,serif}#modal.vbild #dialog:has(.agw) .actions,#modal.vbild #dialog .actions{display:flex!important}
+#modal.vbild .vs>div{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}#modal.vbild .vs *{font-size:17px}#modal.vbild .agt{margin-top:8px!important}#modal.vbild .odds{background:none!important;border:0!important;padding:0!important;margin:8px 0 12px!important}
 }`;document.head.appendChild(st);}
 </script>
