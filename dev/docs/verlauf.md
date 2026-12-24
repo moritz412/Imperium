@@ -392,3 +392,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v351
 - Platz hinter der Mauer: Stadtnetz wirft Schatten, Marktrand (Stände, Karren, Fässer), Pflasterfarbe je Ecke
+
+## v352
+- Stillstand im Sturm: nach 40 bzw. 75 s ohne Kampf greift die Computerführung an

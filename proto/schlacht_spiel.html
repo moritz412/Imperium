@@ -4601,6 +4601,8 @@ function sturmTick(dt){
 }
 function sturmKI(u){   // Führung im Sturm; true = Einheit ist versorgt, false = gewöhnliches Verhalten
   const innen=wandInnen(u.cz);
+  if(stillT>(u.side===angr()?40:75)&&WA.o.length&&!u.art&&!u.engaged&&!(u.def.reit&&!WA.o.some(o=>o.art!=='leiter'))){   // Stillstand (24.12.): niemand kämpft oder schießt mehr, obwohl ein Weg offen ist → auf den nächsten Gegner
+    let e=null,ed=1e9;for(const v of U){if(v.side===u.side||gone(v)||v.state==='flieht'||v.sn<=0)continue;const q=Math.hypot(v.mx-u.cx,v.mz-u.cz)+(wandInnen(v.cz)===innen?0:25);if(q<ed){ed=q;e=v;}}if(e){u.wA=null;auftrag(u,e.i,true);return true;}}
   if(u.side===angr()){
     if(innen)return false;const frei=WA.o.some(o=>o.art!=='leiter'),auf=WA.o.length>0;
     if(u.art){if(!u.wZ&&!frei&&u.mun>0)sturmBefehl(u.i,WA.L.reduce((b,q)=>q.hp/q.max+Math.abs(q.x-u.cx)*.004<b.hp/b.max+Math.abs(b.x-u.cx)*.004?q:b,WA.L[3]));return!!u.wZ||frei;}

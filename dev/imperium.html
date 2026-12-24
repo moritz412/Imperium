@@ -6381,6 +6381,8 @@ function sturmTick(dt){
 }
 function sturmKI(u){   // Führung im Sturm; true = Einheit ist versorgt, false = gewöhnliches Verhalten
   const innen=wandInnen(u.cz);
+  if(stillT>(u.side===angr()?40:75)&&WA.o.length&&!u.art&&!u.engaged&&!(u.def.reit&&!WA.o.some(o=>o.art!=='leiter'))){   // Stillstand (24.12.): niemand kämpft oder schießt mehr, obwohl ein Weg offen ist → auf den nächsten Gegner
+    let e=null,ed=1e9;for(const v of U){if(v.side===u.side||gone(v)||v.state==='flieht'||v.sn<=0)continue;const q=Math.hypot(v.mx-u.cx,v.mz-u.cz)+(wandInnen(v.cz)===innen?0:25);if(q<ed){ed=q;e=v;}}if(e){u.wA=null;auftrag(u,e.i,true);return true;}}
   if(u.side===angr()){
     if(innen)return false;const frei=WA.o.some(o=>o.art!=='leiter'),auf=WA.o.length>0;
     if(u.art){if(!u.wZ&&!frei&&u.mun>0)sturmBefehl(u.i,WA.L.reduce((b,q)=>q.hp/q.max+Math.abs(q.x-u.cx)*.004<b.hp/b.max+Math.abs(b.x-u.cx)*.004?q:b,WA.L[3]));return!!u.wZ||frei;}
@@ -15766,6 +15768,7 @@ const RUL_TRAITS={
 // v349 (24.12.): Streitwagen stehen jetzt auch auf der Karte: Heere mit Streitwagen zeigen Wagen, Gespann und drehende Räder, bei Qin, Chu und Qi mit Schirm
 // v350 (24.12.): Karte: Feldränder laufen weich ins Gras aus
 // v351 (24.12.): Belagerung: Mauer, Türme und Häuser werfen Schatten auf den Platz, am Rand stehen Marktstände, Karren, Fässer und Heu, das Pflaster geht in Erde über
+// v352 (24.12.): Belagerung: Steht ein Weg in die Stadt offen und niemand kämpft mehr, gehen beide Seiten auf den nächsten Gegner los statt zu warten
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
