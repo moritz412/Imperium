@@ -376,3 +376,4 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - **v343 (24.12.):** Gehöfte neu (`HOFB`, `hofMat`, `hofBauen`), Fernberge mit Rippen und Licht, Fernboden mit Wald und Wiesen.
 - **v344 (24.12.):** Kamel als eigenes Reittier (`K_kamel`, `b2_kamel`), Streitwagen (`WAGEN`: Gespann, nachlaufender Wagen, Lenker, Sturz), höchstens 10 Wagen je Einheit, KI-Wagen fahren Schützen nieder. Karte: `_kam`-Figuren. Test `wagen_t`.
 - **v345 (24.12.):** Viertel Handelshafen, Villen, Gewerbe und Palast mit festem Ertrag. **Probe Seeschlacht** unter `proto/seeschlacht.html` (+ `.js`), Konzept `docs/konzept_see.md`, Test `see_t`. Noch nicht im Spiel.
+- **v346 (24.12.):** Streugut auf dem Schlachtfeld neu (`KRAM`): Büsche und Halme als Blattkarten aus dem Atlas, Steine aus Schnittebenen mit Felstextur.

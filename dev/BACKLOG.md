@@ -253,7 +253,8 @@ Messlatte (Moritz, 13:13): **besser als Rome 2**, nicht nur so gut.
 - **Moritz 23.12. 17:05: Gesamtkonzept vor weiterem Umbau.** Oberfläche nicht mehr stückweise ändern. Ist-Stand: `docs/ist_oberflaeche.md`, `ist_systeme.md`, `ist_kartengrafik.md`, `ist_schlacht.md`, Vorbilder `recherche_oberflaeche.md`; daraus `docs/strategie.md`.
 - **Freigabe Moritz 23.12. 20:27:** Roadmap (`docs/strategie.md`) und einfache Starttruppen.
 - **NACHTAUFTRAG Moritz 23.12. 21:47/21:48:** Roadmap Schritte 3–6 der Reihe nach abarbeiten (Seeschlachten nicht, erst besprechen). Wenn fertig: alles grafisch verbessern, vor allem Schlachtfeld, Bäume, spätere Epochen und ihre Städte. Er hat noch nie eine Belagerung gesehen (Rammböcke usw.) → **vorgezogen: Weg zur Belagerungsschlacht prüfen.** Morgens ehrliche Übersicht: was ist online, was offen.
-- **Grafikfehler aus der Bilderserie (24.12., offen):** spitze Dreiecke bei Kräutern und Agaven, graue Klötze als Steine und blasse Stachelbüschel auf dem Schlachtfeld; Kletterer neben den Leitern beim Mauersturm; toter Elefant wirkt wie Rohre, Schatten versetzt; Hafen von Karthago liegt im Binnenland, Neuzeithäfen zu groß; Rom und Karthago haben schon 300 v. Chr. ein Kolosseum/Amphitheater; harte Kanten der Bodenflecken am Waldrand.
+- **Grafikfehler aus der Bilderserie (24.12., offen):** Kletterer neben den Leitern beim Mauersturm; toter Elefant wirkt wie Rohre, Schatten versetzt; Hafen von Karthago liegt im Binnenland, Neuzeithäfen zu groß; Rom und Karthago haben schon 300 v. Chr. ein Kolosseum/Amphitheater; harte Kanten der Bodenflecken am Waldrand.
+- **v346 (erledigt):** v346 KRAM
 - **v345 (erledigt):** v345 VT_GOLD, Probe Seeschlacht (docs/konzept_see.md)
 - **v344 (erledigt):** v344 Kamel (pc/figur2/kamel.py), WAGEN
 - **v343 (erledigt):** v343 HOFB
