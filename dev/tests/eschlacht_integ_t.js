@@ -44,6 +44,8 @@ const MIME = { '.json': 'application/json', '.mp3': 'audio/mpeg', '.webp': 'imag
   if (set.err) { await b.close(); process.exit(1); }
   ok('S.bdiff gesetzt (Standard Normal)', set.bdiff === 1, 'bdiff=' + set.bdiff);
   await p.waitForTimeout(15000);   // Kartenfiguren laden nach
+  // Kartenfiguren (Netze, Bilder, Bewegungen) laden je nach Rechner verschieden schnell nach: warten, bis der Speicherstand 4 x 6 s gleich bleibt
+  for (let k = 0, gleich = 0, alt = ''; k < 25 && gleich < 4; k++) { await p.waitForTimeout(6000); const j = await p.evaluate(() => renderer.info.memory.geometries + '/' + renderer.info.memory.textures); gleich = j === alt ? gleich + 1 : 0; alt = j; }
   const mem0 = await p.evaluate(() => ({ g: renderer.info.memory.geometries, t: renderer.info.memory.textures, enc: renderer.outputEncoding, tm: renderer.toneMapping, sh: renderer.shadowMap.enabled }));
   console.log('RENDERER vor Schlacht', JSON.stringify(mem0));
   const warte = (fn, arg, to = 240000) => p.waitForFunction(fn, arg, { timeout: to });

@@ -376,14 +376,16 @@ const ECHT_ROLLE={   // Echtzeit-Grundwerte je Kampagnenrolle (Gehen/Laufen in m
 const ECHT_FERN={
   speer:{typ:'speer',reich:48,nachl:[4,6],vorrat:7,schaden:2.2,moral:.7,clip:'speerwurf',wurfT:.55,v:30,weich:18,rueck:28,schildW:.85},
   pfeil:{typ:'pfeil',reich:110,nachl:[3,4.5],vorrat:20,schaden:1.0,moral:.3,clip:'bogen',wurfT:.72,v:55,weich:20,rueck:30},   // Kompositbogen (E2, 30.10.)
-  bolzen:{typ:'bolzen',reich:220,nachl:[8,10],vorrat:4,schaden:4.5,moral:1,clip:'bogen',wurfT:.72,v:70,weich:0,rueck:0,streu:.3,schildW:.25,durch:true},   // Torsionsgeschütz (R6, 31.10.): Bolzen, Schild hilft wenig, trifft ggf. noch einen Nachbarn
+  bolzen:{typ:'bolzen',reich:220,nachl:[8,10],vorrat:4,schaden:4.5,moral:1,clip:'zuenden',wurfT:.735,v:70,weich:0,rueck:0,streu:.3,schildW:.25,durch:true},   // Torsionsgeschütz (R6, 31.10.): Bolzen, Schild hilft wenig, trifft ggf. noch einen Nachbarn
+  brocken:{typ:'brocken',reich:220,nachl:[9,12],vorrat:9,schaden:5,moral:1.6,clip:'zuenden',wurfT:.735,v:40,weich:0,rueck:0,streu:.55,schildW:.05,durch:true},   // Onager und Blide (24.12.): Steinbrocken in hohem Bogen, streut stärker als der Bolzen, wuchtiger im Ziel
   kugel:{typ:'kugel',reich:85,nachl:[11,15],vorrat:16,schaden:2.7,moral:.9,clip:'bogen',wurfT:.735,v:190,weich:0,rueck:0,streu:1.15,schildW:.12},   // Muskete (22.12.): langsam zu laden, durchschlägt Schilde, erschüttert
-  kanone:{typ:'kanone',reich:260,nachl:[11,14],vorrat:12,schaden:6,moral:2.4,clip:'bogen',wurfT:.735,v:150,weich:0,rueck:0,streu:.45,schildW:.01,durch:true},   // Feldgeschütz: Vollkugel, reißt mehrere Männer mit
+  kanone:{typ:'kanone',reich:260,nachl:[11,14],vorrat:12,schaden:6,moral:2.4,clip:'zuenden',wurfT:.735,v:150,weich:0,rueck:0,streu:.45,schildW:.01,durch:true},   // Feldgeschütz: Vollkugel, reißt mehrere Männer mit
   stein:{typ:'stein',reich:70,nachl:[2.5,4],vorrat:25,schaden:.8,ungeschuetzt:1.6,clip:'schleuder',wurfT:.65,v:40,weich:24,rueck:34},
 };
 const SARISSA={A7_phalangit:1,M2_pike:1};   // Pakete mit langer Pike (eigene Haltung und Stich)
-const FERN_PAKET={A1_veles:'speer',A4_balearisch:'stein',A7_toxotes:'pfeil',A6_plaenkler:'speer',A8_nubisch:'pfeil',M1_bogen:'pfeil',M3_toxotes:'pfeil',M2_langbogen:'pfeil',M2_armbrust:'pfeil',O1_cn_armbrust:'pfeil',O1_jp_bogen:'pfeil',O1_jp_reiter:'pfeil',M3_ar_bogen:'pfeil',M3_st_bogen:'pfeil',M4_af_bogen:'pfeil',S1_in_bogen:'pfeil',N1_musketier:'kugel',N1_ar_musket:'kugel',N1_as_musket:'kugel',N2_linie:'kugel',N2_grenadier:'kugel',U1_az_wurf:'speer',U1_in_schleuder:'stein',U1_pl_bogen:'pfeil',U1_pl_muskete:'kugel'};   // Pakete mit Fern-Clip; andere Fernkämpfer bekommen A1_veles
-const ECHT_PAKET={   // Ausrüstung der Figuren: schild = Chance, ein Geschoss von vorn abzuwehren · bloss = ungeschützt (Steine ×1,6)
+const FERN_PAKET={A1_veles:'speer',A4_balearisch:'stein',A7_toxotes:'pfeil',A6_plaenkler:'speer',A8_nubisch:'pfeil',M1_bogen:'pfeil',M3_toxotes:'pfeil',M2_langbogen:'pfeil',M2_armbrust:'pfeil',O1_cn_armbrust:'pfeil',O1_jp_bogen:'pfeil',O1_jp_reiter:'pfeil',M3_ar_bogen:'pfeil',M3_st_bogen:'pfeil',M4_af_bogen:'pfeil',S1_in_bogen:'pfeil',N1_musketier:'kugel',N1_ar_musket:'kugel',N1_as_musket:'kugel',N2_linie:'kugel',N2_grenadier:'kugel',N1_janitschar:'kugel',N2_jaeger:'kugel',U1_az_wurf:'speer',U1_in_schleuder:'stein',U1_pl_bogen:'pfeil',U1_pl_muskete:'kugel'};   // Pakete mit Fern-Clip; andere Fernkämpfer bekommen A1_veles
+const ECHT_PAKET={A6_speer:{schild:.4},A6_nackt:{schild:.35,bloss:true},A6_reiter:{schild:.35},A7_hetairos:{schild:0},M1_berserker:{schild:.35,bloss:true},M2_templer:{schild:.5},N1_landsknecht:{schild:0},N1_rodela:{schild:.4},N1_janitschar:{schild:0},N2_husar:{schild:0},N2_kuerass:{schild:0},N2_jaeger:{schild:0},O1_ashigaru:{schild:0},
+  // Ausrüstung der Figuren: schild = Chance, ein Geschoss von vorn abzuwehren · bloss = ungeschützt (Steine ×1,6)
   A1_hastatus:{schild:.68},A1_veles:{schild:.4},A2_libysch:{schild:.45},A3_iberisch:{schild:.45},
   A4_balearisch:{schild:0,bloss:true},A6_keltisch:{schild:.35,bloss:true},A7_hellenistisch:{schild:.5},
   A7_phalangit:{schild:.3},A7_hoplit:{schild:.6},A7_toxotes:{schild:0,bloss:true},A6_plaenkler:{schild:.3,bloss:true},
@@ -401,8 +403,8 @@ const ECHT_PAKET={   // Ausrüstung der Figuren: schild = Chance, ein Geschoss v
 /* Fähigkeiten (31.10., R1): je Paket höchstens zwei; ein Knopf „Fähigkeit“ schaltet sie. Schildkröte/Schildwall/Keil sind An/Aus-Haltungen, die Wurfsalve gibt es einmal je Schlacht.
    Schildkröte: Fernschaden ×0,25 (von allen Seiten, Schilde auch oben), Tempo ×0,4, Angriff ×0,8, enger Verband · Keil (nur berittene Schwerreiter): Ansturm ×1,25, Abwehr ×0,85
    Schildwall: Abwehr ×1,2 von vorn, Reiteransturm von vorn ×0,5 (31.10. abgeschwächt), kein Laufen · Wurfsalve: eine Pilum-Salve je Mann auf die nächste Einheit in 32 m (wie Plänkler-Speere) */
-const PULVER_PAK={N1_musketier:1,N1_ar_musket:1,N1_as_musket:1,N2_linie:1,N2_grenadier:1,U1_pl_muskete:1};   // tragen Musketen: Fußvolk ohne Fernrolle feuert einmal eine Salve, dann Bajonett
-const FAEH={N2_linie:['salve'],N2_grenadier:['salve'],M2_hellebarde_:[],A1_hastatus:['schildkroete','salve'],A1_legion:['schildkroete','salve'],A1_eques:['keil'],A6_adlig:['keil'],A7_hoplit:['schildwall'],A7_phalangit:['schildwall'],A2_libysch:['schildwall'],
+const PULVER_PAK={N1_musketier:1,N1_ar_musket:1,N1_as_musket:1,N2_linie:1,N2_grenadier:1,N1_janitschar:1,N2_jaeger:1,U1_pl_muskete:1};   // tragen Musketen: Fußvolk ohne Fernrolle feuert einmal eine Salve, dann Bajonett
+const FAEH={N2_linie:['salve'],N2_grenadier:['salve'],M2_hellebarde_:[],A1_hastatus:['schildkroete','salve'],A1_legion:['schildkroete','salve'],A1_eques:['keil'],A7_hetairos:['keil'],A6_reiter:['keil'],M2_templer:['keil'],N2_kuerass:['keil'],A6_adlig:['keil'],A7_hoplit:['schildwall'],A7_phalangit:['schildwall'],A2_libysch:['schildwall'],
   M1_heerbann:['schildwall'],M3_skutatos:['schildwall'],M1_panzerreiter:['keil'],M3_kataphrakt:['keil'],M2_sergeant:['schildwall'],M2_ritter:['keil'],
   A1_triarius:['schildwall'],O1_cn_speer:['schildwall'],O1_cn_reiter:['keil'],M3_ar_speer:['schildwall'],M4_af_speer:['schildwall'],S1_in_speer:['schildwall'],M2_pike:['schildwall'],M3_ar_reiter:['keil'],M3_st_lanze:['keil']};
 const FAEH_KURZ={schildkroete:'Testudo',schildwall:'Wall'};
@@ -431,7 +433,7 @@ function profilFinden(e,ue){   // Sondereinheit -> ihr Profil; Grundeinheit -> e
 }
 const PULVER_NAME=/musket|lunte|tufang|barqandaz|tepp|sepoy|janitsch|arkebus|j[äa]ger|voltig|minute|sch[üu]tzen$/i;
 function paketNeuzeit(P,pid,rolle,pak){   // 22.12.: Figuren ab der Frühen Neuzeit; die Profile nennen dort noch antike Ersatzpakete
-  const k=P.kit||'',feuer=rolle==='missile'&&PULVER_NAME.test(P.n)&&!/bogen|schleuder|atlatl/i.test(P.n);
+  const k=P.kit||'',feuer=rolle==='missile'&&PULVER_NAME.test(P.n)&&!/bogen|schleuder|atlatl|armbrust/i.test(P.n);
   if(rolle==='art')return/orient/.test(pid)||pid==='topcu'?'N1_ar_musket':/china|japan|korea/.test(pid)?'N1_as_musket':P.epochen.indexOf(4)>=0&&P.epochen.length===1?'N2_linie':'N1_musketier';
   if(k==='N1_pulver_frueh')return pid==='grenad'?'N2_grenadier':rolle==='cav'?'N1_reiter':rolle==='missile'?'N1_musketier':rolle==='spear'?'M2_pike':'M2_hellebarde';
   if(k==='N2_linie')return rolle==='cav'?'N2_reiter':rolle==='sword'||pid==='garde'?'N2_grenadier':'N2_linie';
@@ -450,6 +452,22 @@ function paketAmerika(P,pid,rolle,e){   // 22.12.: Völker Amerikas – Mesoamer
   if(rolle==='spear')return nord?'U1_pl_speer':and?'U1_in_speer':'U1_az_speer';
   return nord?'U1_pl_keule':and?'U1_in_keule':'U1_az_schwert';
 }
+const PAK_EIGEN={galater:'A6_nackt',berserker:'M1_berserker',templer:'M2_templer',landsk:'N1_landsknecht',conquist:'N1_rodela',janits:'N1_janitschar',husar:'N2_husar',chasseur:'N2_husar',jaeger:'N2_jaeger',voltig:'N2_jaeger',minute:'N2_jaeger',streitw:'A6_reiter',germreit:'A6_reiter',auxreit:'A6_reiter'};
+function eigenePaket(pid,rolle,ue,kultur,pak){   // 24.12.: eigene Figuren für Einheiten, die vorher das Modell einer anderen trugen
+  if(PAK_EIGEN[pid])return PAK_EIGEN[pid];if(pid==='kuerass')return ue>=4?'N2_kuerass':'N1_reiter';
+  const kel=/kelt|german|britisch|nordisch|slaw/.test(kultur||''),basis=pid.slice(0,6)==='basis_';if(!basis)return null;
+  if(ue===0){if(rolle==='spear'&&(kel||/kelten/.test(pid)))return'A6_speer';if(rolle==='cav'){if(/griech/.test(kultur)||/hellen/.test(pid))return'A7_hetairos';if(kel||/kelten|thrak/.test(pid)||kultur==='thrakisch')return'A6_reiter';}if(rolle==='sword'&&kel)return'A6_keltisch';if(rolle==='missile'&&kel)return'A6_plaenkler';}
+  const T=(a,b,c,d)=>({sword:a,spear:b,missile:c,cav:d})[rolle]||null;   // Antike außerhalb Roms und Lücken späterer Epochen
+  if(ue===0){if(kultur==='punisch')return T('A3_iberisch','A2_libysch','A4_balearisch','A2_numidisch');if(kultur==='iberisch')return T('A3_iberisch',null,null,null);if(kultur==='steppe')return T('M3_st_speer','M3_st_speer','M3_st_bogen','M3_st_bogen');
+    if(/persisch|aegypt/.test(kultur))return T('A7_hellenistisch','A2_libysch','A7_toxotes',kultur==='persisch'?'M3_kataphrakt':'A7_hetairos');if(/arab|semit|berber|kaukas/.test(kultur))return T('A2_libysch','A2_libysch',kultur==='berber'?'A4_balearisch':'A7_toxotes','A2_numidisch');}
+  if(ue===0&&kultur==='japanisch')return T('O1_jp_tachi','O1_jp_speer','O1_jp_bogen','O1_jp_reiter');
+  if((ue===0&&kultur==='chinesisch')||(kultur==='koreanisch'&&(ue<3||rolle!=='missile')))return T('O1_cn_dao','O1_cn_speer','O1_cn_armbrust','O1_cn_reiter');
+  if(ue===0&&/indisch|suedost|khmer/.test(kultur))return T('S1_in_schwert','S1_in_speer','S1_in_bogen','S1_in_reiter');
+  if(ue===0&&/habesch/.test(kultur))return T('A8_aksum','A8_aksum','A8_nubisch','M4_af_reiter');if(ue===0&&kultur==='afrikanisch')return T('M4_af_schwert','M4_af_speer','M4_af_bogen','M4_af_reiter');
+  if(ue>=3&&rolle==='spear'&&kultur==='japanisch')return'O1_ashigaru';
+  if(ue===3&&rolle==='sword'){if(/iberisch/.test(kultur))return'N1_rodela';if(/german|latein|nordisch/.test(kultur)&&/west/.test(pid))return'N1_landsknecht';}
+  return null;
+}
 function schlachtEinheit(e){
   const D=KAMP;if(!D)throw new Error('Kampagnendaten nicht geladen');
   const ep=e.epoche|0,ue=e.ausruestungEpoche==null?ep:Math.min(ep,e.ausruestungEpoche|0);
@@ -467,10 +485,14 @@ function schlachtEinheit(e){
   // Figurenpaket (Fernkämpfer brauchen ein Paket mit Wurf-Clips)
   let pak=(P.paketKultur&&P.paketKultur[e.kultur])||P.paket,genau=P.paketGenau!==false;
   if(ue>=3&&P.reittier!=='E_elefant'){const q=paketNeuzeit(P,pid,rolle,pak);if(q!==pak){pak=q;genau=true;}}
-  if(e.kultur==='indigen'&&ue>=2&&!(ue>=4&&rolle==='art')){pak=paketAmerika(P,pid,rolle,e);genau=true;}
+  if(e.kultur==='indigen'&&!(ue>=4&&rolle==='art')){pak=paketAmerika(P,pid,rolle,e);genau=true;}
+  {const q=eigenePaket(pid,rolle,ue,e.kultur,pak);if(q){pak=q;genau=true;}}
   if(rolle==='missile'&&!FERN_PAKET[pak]){pak=ue>0?'M1_bogen':'A1_veles';genau=false;}   // 22.12.: ab dem Frühmittelalter Bogen statt Velites
   const art=rolle==='art',artN=art?Math.max(2,Math.min(5,Math.round((e.mann!=null?e.mann|0:R0.men*(M.men||1))/10))):0;   // R6: je 10 Mann ein Geschütz (2 bis 5), je Geschütz 3 Mann Bedienung (Figurenpaket Velites)
-  if(art&&ue<3){pak=ue>0?'M1_bogen':'A1_veles';genau=false;}
+  const schl=art&&e.kultur==='indigen'&&!e.gewehr,KA=e.kultur,ost=/chines|japan|korea|suedost|khmer/.test(KA),mor=/arab|semit|aegypt|berber|pers|steppe|indisch|afrik|habesch|punisch/.test(KA);
+  const geraet=!art||schl?null:/haubitze/.test(pid)?'haubitze':pid==='bombarde'?(ue>2?'kanone3':'bombarde'):pid==='topcu'?'kanone3o':ue>=4?'kanone4':ue===3?'kanone3':ue===2?'blide':ue===1&&pid!=='torsion'?'onager':'balliste';
+  if(art&&!schl){pak=ue<2&&!mor&&!ost&&ue===0?'G0_mann':ost?'G6_mann':mor&&ue>0?'G5_mann':ue<2?(ue===1&&!/latein|griech/.test(KA)?'G2_mann':'G0_mann'):ue===2?'G2_mann':ue===3?'G3_mann':'G4_mann';genau=true;}
+  if(schl){pak='U1_in_schleuder';genau=true;}
   const ele=rolle==='cav'&&P.reittier==='E_elefant';   // Kriegselefant: Treiber (Reiterpaket) auf dem Reittier E_elefant
   const PK=ele?{schild:0}:art?{schild:.2}:(ECHT_PAKET[pak]||{schild:.4});
   let fern=null;
@@ -479,7 +501,7 @@ function schlachtEinheit(e){
     const W=ECHT_FERN[FERN_PAKET[pak]];
     fern=Object.assign({},W,{reich:W.reich*(B.range||1),schaden:W.schaden*(B.ratk||1),vorrat:Math.max(1,Math.round(W.vorrat*(B.ammo||1)))});
   }else if(art){
-    {const W=ue>=3?ECHT_FERN.kanone:ECHT_FERN.bolzen;fern=Object.assign({},W,{reich:W.reich*(B.range||1)});}
+    {const W=schl?Object.assign({},ECHT_FERN.stein,{reich:90,schaden:1.6,streu:.7}):/kanone|haubitze|bombarde/.test(geraet)?ECHT_FERN.kanone:geraet==='balliste'?ECHT_FERN.bolzen:ECHT_FERN.brocken;fern=Object.assign({},W,{reich:W.reich*(B.range||1)});}
   }else if(reit&&B.range&&pak==='A2_numidisch'){   // Reiter-Plänkler (Numider): Wurfspeere vom Pferd, weichen früher und weiter aus als Fußplänkler
     const W=ECHT_FERN.speer;
     fern=Object.assign({},W,{clip:'wurf_reiter',reich:W.reich*B.range,schaden:W.schaden*(B.ratk||1),vorrat:Math.max(1,Math.round(W.vorrat*(B.ammo||1))),weich:22,rueck:45});
@@ -492,8 +514,8 @@ function schlachtEinheit(e){
   const kap=(v,g)=>Math.min(v,g*1.6);
   const werte={atk:kap(G.atk*sq*(B.atk||1)*atkM,G.atk),def:kap(G.def*sq*(B.def||1)*defM,G.def),mor:Math.min(ele?72:90,G.mor+2*(B.mor||0)+RG.m),hp:ele?G.hp*3:G.hp,
     walk:G.walk*spd,run:ele?Math.min(G.run*spd,5.5):G.run*spd,ans:G.ans*(B.chg||1),pike:B.pike||0,skirm:B.skirm?1:(rolle==='missile'?1:0),
-    schild:PK.schild,bloss:!!PK.bloss,speer:rolle==='spear',sar:rolle==='spear'&&!ele&&SARISSA[pak]===1,sym:ele?'elefant':reit?G.sym:fern?(fern.typ==='stein'?'schleuder':fern.typ==='pfeil'||fern.typ==='kugel'?'bogen':'wurfspeer'):G.sym,fern,art:art?{guns:artN,crew:3,kan:ue>=3}:null,pakId:pak,
-    reit,ele,lanze:reit&&!ele&&pak!=='A2_numidisch'&&!FERN_PAKET[pak],rg:ele?3.0:reit?2.1:rolle==='spear'?(B.pike?1.9:1.7):1.6,reach:ele?2.4:reit?1.7:rolle==='spear'?(B.pike?1.35:1.2):1.1};   // Speerlänge: nur wenig weiter als das Schwert (war 2,0/1,45; schon 0,1 m mehr Schlagweite entschied Paargefechte)   // reit = Reiter (Pferd + Reiter je Figur) · lanze = Ansturm mit gesenkter Lanze · rg Schlagweite · reach Standabstand
+    schild:PK.schild,bloss:!!PK.bloss,speer:rolle==='spear',sar:rolle==='spear'&&!ele&&SARISSA[pak]===1,sym:ele?'elefant':reit?G.sym:fern?(fern.typ==='stein'?'schleuder':fern.typ==='pfeil'||fern.typ==='kugel'?'bogen':'wurfspeer'):G.sym,fern,art:art?{guns:artN,crew:3,kan:/kanone|haubitze|bombarde/.test(geraet||''),geraet}:null,pakId:pak,
+    reit,ele,lanze:reit&&!ele&&pak!=='A2_numidisch'&&pak!=='N2_husar'&&pak!=='N2_kuerass'&&!FERN_PAKET[pak],rg:ele?3.0:reit?2.1:rolle==='spear'?(B.pike?1.9:1.7):1.6,reach:ele?2.4:reit?1.7:rolle==='spear'?(B.pike?1.35:1.2):1.1};   // Speerlänge: nur wenig weiter als das Schwert (war 2,0/1,45; schon 0,1 m mehr Schlagweite entschied Paargefechte)   // reit = Reiter (Pferd + Reiter je Figur) · lanze = Ansturm mit gesenkter Lanze · rg Schlagweite · reach Standabstand
   const f=[];
   if(art){f.push(ue>=3?'Geschütze: größte Reichweite, lange Nachladezeit, die Vollkugel reißt ganze Reihen':'Geschütze: größte Reichweite, lange Nachladezeit, durchschlagender Bolzen');f.push('Sehr langsam; die Bedienung wehrt sich im Nahkampf kaum');}
   else if(fern)f.push(fern.typ==='stein'?'Schleuderer: große Reichweite':fern.typ==='pfeil'?'Bogenschützen: größte Reichweite':fern.typ==='kugel'?'Musketen: schwere Treffer, langsam zu laden, Schilde helfen kaum':'Wurfspeere: kurze Reichweite');
@@ -506,7 +528,7 @@ function schlachtEinheit(e){
   if(werte.ans>=1.6&&!reit)f.push('Wuchtiger Ansturm');
   if(spd>1.05)f.push('Schnell');else if(spd<.95)f.push('Langsam');
   const mann=e.mann!=null?e.mann|0:Math.round(R0.men*(M.men||1));
-  const bild=e.bildUrl?{typ:'url',url:e.bildUrl}:e.kultur==='indigen'&&!(P.sheet>=0)?{typ:'wappen'}:P.sheet>=0?{typ:'sheet',sheet:P.sheet}:{typ:'ui',key:'u_e'+ue+'_'+rolle};
+  const bild=e.bildUrl?{typ:'url',url:e.bildUrl}:e.kultur==='indigen'&&!(P.sheet>=0)?{typ:'wappen'}:P.sheet>=0?{typ:'sheet',sheet:P.sheet}:art&&D.profile[ue<3?'torsion':'feldkan'].sheet>=0?{typ:'sheet',sheet:D.profile[ue<3?'torsion':'feldkan'].sheet}:{typ:'ui',key:'u_e'+ue+'_'+rolle};
   return{id:pid,name:P.n+(tier?' (Veteranen)':''),rolle,epoche:ep,ausruestungEpoche:ue,kit:P.kit,paket:pak,paketGenau:genau,reittier:ele?'E_elefant':null,
     figuren:art?artN*3:Math.max(4,Math.min(ele?10:60,Math.round(mann/3))),mann,bild,str,q,werte,faehigkeiten:f,beschreibung:V?V.d:'',
     waffen:wpn,ruestung:arm,tier,rang:rk,rangName:RG.n,sondereinheit:!!V};
@@ -712,7 +734,7 @@ const UPAL={value:[]};   // Farbpalette der Völker (aus KFARB, beim Start gefü
 /* ---- Figuren v2 (Dez. 2026): eigene Figuren aus dev/pc/figur2 (3 Stufen, Farb-/Normal-/Materialtextur, gemeinsame Bewegungen je Kampfart) ---- */
 const F2=(()=>{
 const SKIN=`
-attribute vec4 aBone;attribute vec4 aWeight;attribute vec4 aAnim;attribute vec4 aAnimAlt;attribute vec3 aLoop;
+attribute vec4 aBone;attribute vec4 aWeight;attribute vec4 aAnim;attribute vec4 aAnimAlt;attribute vec3 aLoop;attribute float aVG;
 uniform float uTime;uniform highp sampler2D uAnimTex;uniform vec2 uTexSize;
 vec4 bTex(float bone,float row,float k){return texture2D(uAnimTex,vec2((bone*4.0+k+0.5)/uTexSize.x,(row+0.5)/uTexSize.y));}
 mat4 bMat(float bone,float r0,float r1,float fr){
@@ -726,9 +748,10 @@ mat4 skinClip(vec4 an,float lp){
   mat4 sk=mat4(0.0);
   for(int i=0;i<4;i++){float w=aWeight[i];if(w>0.0){sk+=w*bMat(aBone[i],rowA,rowB,fF);}}
   return sk;}`;
-const SKMAT=`mat4 skM=aAnim.x<-0.5?mat4(1.0):skinClip(aAnim,aLoop.x);
+const SKMAT=`mat4 skM=aAnim.x<-0.5?mat4(1.0):skinClip(aAnim,mod(aLoop.x,2.0));
 float blN=clamp((uTime-aLoop.z)/0.2,0.0,1.0);
-if(blN<1.0){mat4 skO=skinClip(aAnimAlt,aLoop.y);skM=skO+(skM-skO)*blN;}`;
+if(blN<1.0){mat4 skO=skinClip(aAnimAlt,aLoop.y);skM=skO+(skM-skO)*blN;}
+if(aVG<254.5&&mod(floor(aVG/exp2(floor(aLoop.x*0.5))+0.001),2.0)<0.5)skM=mat4(0.0);`;
 function bewegung(d,b64){   // b2_*.json -> Animations-Textur (4 Spalten je Knochen, three-Achsen) wie bisher
   const nb=d.bones.length,Q=new Int16Array(b64(d.q)),H=new Float32Array(b64(d.hip)),F=new Float32Array(d.h*nb*16),R=new Float32Array(nb*9),X=new Float32Array(nb*3),J=d.j;
   for(let f=0;f<d.h;f++)for(let i=0;i<nb;i++){
@@ -746,6 +769,7 @@ function geometrie(s,b64){
   g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('normal',new THREE.BufferAttribute(n4,4,true));
   g.setAttribute('uv',new THREE.BufferAttribute(new Uint16Array(b64(s.uv)),2,true));
   g.setAttribute('aBone',new THREE.BufferAttribute(new Uint8Array(b64(s.si)),4));g.setAttribute('aWeight',new THREE.BufferAttribute(new Uint8Array(b64(s.sw)),4,true));
+  {const v=s.vg?new Uint8Array(b64(s.vg)):new Uint8Array(s.n),w=new Float32Array(s.n);let m=0;for(let i=0;i<s.n;i++){w[i]=v[i]||255;if(w[i]<255)m|=v[i];}g.setAttribute('aVG',new THREE.BufferAttribute(w,1));g.userData.looks=m;}   // Looks je Ecke (24.12.)
   g.setIndex(new THREE.BufferAttribute(new Uint16Array(b64(s.idx)),1));g.userData.tris=s.tris;return g;}
 const leer=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false});   // reine Schattenwerfer: im Hauptbild ohne Fläche
 leer.onBeforeCompile=sh=>{sh.vertexShader='void main(){gl_Position=vec4(2.0,2.0,2.0,1.0);}';sh.fragmentShader='void main(){gl_FragColor=vec4(0.0);}';};leer.customProgramCacheKey=()=>'f2leer';
@@ -791,16 +815,21 @@ let PFK=-1,EFK=-1;     // Kit-Index des Pferdes (Paket P_pferd) / des Elefanten 
 const KIT=[],KITIX={};   // KITIX: Paket-Id -> Index in KIT   // je Kit: {pk, mat, im:[nah,mittel], clip:{name:{row,len,loop}}, n:[0,0]}
 function kitBauen(i,pk,id){
   const v2=true,mat=F2.material({tex:pk.tex,anim:pk.bew.tex,gr:pk.bew.gr,zeit:{value:0},pal:UPAL,palN:UPAL.value.length}),im=[];
+  let looks=1;
   for(const stufe of [0,1,2,'schatten']){
-    const g=F2.geometrie(pk.stufen[stufe==='schatten'?2:stufe],b64);
-    g.setAttribute('aAnim',new THREE.InstancedBufferAttribute(new Float32Array(N*4),4));
-    g.setAttribute('aAnimAlt',new THREE.InstancedBufferAttribute(new Float32Array(N*4),4));
-    g.setAttribute('aLoop',new THREE.InstancedBufferAttribute(new Float32Array(N*3),3));
-    g.setAttribute('aTon',new THREE.InstancedBufferAttribute(new Float32Array(N*4).fill(-1),4));   // Farben je Volk (Palettenindex, Helligkeit)
-    const m=new THREE.InstancedMesh(g,stufe==='schatten'?F2.leer:mat,N);m.frustumCulled=false;m.count=0;m.customDepthMaterial=mat.userData.depth;
-    m.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(N*3).fill(1),3);   // Tönung je Instanz (Feldherr); sonst 1 = unverändert
+    const g0=F2.geometrie(pk.stufen[stufe==='schatten'?2:stufe],b64);if(!stufe)looks=g0.userData.looks?4:1;
+    const teil=looks>1&&stufe!=='schatten';   // je Look ein eigenes Netz (gemeinsame Ecken), damit unsichtbare Varianten nichts kosten; nur der Schatten bleibt in einem
+    for(let k=0;k<(teil?looks:1);k++){
+    let g=g0;if(teil){g=new THREE.BufferGeometry();for(const a in g0.attributes)g.setAttribute(a,g0.attributes[a]);const I=g0.index.array,V=g0.attributes.aVG.array,o=[];for(let q=0;q<I.length;q+=3)if(V[I[q]]>254||V[I[q]]>>k&1)o.push(I[q],I[q+1],I[q+2]);g.setIndex(new THREE.BufferAttribute(new Uint16Array(o),1));g.userData={tris:o.length/3,looks:g0.userData.looks};}
+    const cap=teil?(stufe?Math.ceil(N*.5):Math.min(N,96)):N;
+    g.setAttribute('aAnim',new THREE.InstancedBufferAttribute(new Float32Array(cap*4),4));
+    g.setAttribute('aAnimAlt',new THREE.InstancedBufferAttribute(new Float32Array(cap*4),4));
+    g.setAttribute('aLoop',new THREE.InstancedBufferAttribute(new Float32Array(cap*3),3));
+    g.setAttribute('aTon',new THREE.InstancedBufferAttribute(new Float32Array(cap*4).fill(-1),4));   // Farben je Volk (Palettenindex, Helligkeit)
+    const m=new THREE.InstancedMesh(g,stufe==='schatten'?F2.leer:mat,cap);m.frustumCulled=false;m.count=0;m.customDepthMaterial=mat.userData.depth;m.userData.cap=cap;
+    m.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(cap*3).fill(1),3);   // Tönung je Instanz (Feldherr); sonst 1 = unverändert
     for(const k of ['aAnim','aAnimAlt','aLoop','aTon'])g.attributes[k].setUsage(THREE.DynamicDrawUsage);m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-    scene.add(m);im.push(m);
+    scene.add(m);im.push(m);}
   }
   const sch=v2?im.pop():null;if(v2)pk.stufen=null;
   const clip={};pk.clips.forEach((c,k)=>{c.k=k;clip[c.n]=c;});
@@ -808,7 +837,8 @@ function kitBauen(i,pk,id){
   KITIX[id]=i;if(clip.galopp&&clip.sterben)PFK=i;if(clip.stampfen&&clip.trompeten&&clip.ansturm)EFK=i;
   for(const n of['sarissa_bereit','gehen_sarissa'])if(clip[n])clip[n].loop=true;   // Pike gesenkt: Schleifen (in der Paketdatei als einmalig gekennzeichnet)
   const rit=!!clip.reiten;
-  KIT[i]={pk,mat,im,sch,v2,n:im.map(()=>0),clip,cl:CN.map(n=>(rit&&RIT[n]&&clip[RIT[n]])||clip[n]||clip[CN_ERSATZ[n]]||clip.stehen||pk.clips[0]),pcl:clip.galopp?PFN.map(n=>clip[n]||clip.stehen):(clip.stampfen&&clip.trompeten?EFN.map(n=>clip[n]||clip.stehen):null),tris:im[0].geometry.userData.tris};
+  const cl=CN.map(n=>(rit&&RIT[n]&&clip[RIT[n]])||clip[n]||clip[CN_ERSATZ[n]]||clip.stehen||pk.clips[0]);
+  KIT[i]={alt:cl.map(c=>ALT[c.n]?[c,...ALT[c.n].map(n=>clip[n]).filter(Boolean)]:null),pk,mat,im,sch,v2,n:im.map(()=>0),clip,cl,looks,ix:looks>1?[0,looks,2*looks]:[0,1,2],nah:0,mann:!!clip.kurbeln,pcl:clip.galopp?PFN.map(n=>clip[n]||clip.stehen):(clip.stampfen&&clip.trompeten?EFN.map(n=>clip[n]||clip.stehen):null),tris:im[0].geometry.userData.tris};
 }
 
 /* ====================================================================================================
@@ -2317,13 +2347,16 @@ const CN=['stehen','gehen','laufen','fliehen','stehen_bereit','kampf_bereit','sc
   'abwehr_schild','parade','ausweichen','treffer','sterben_vorn','sterben_hinten','jubeln',
   'speerwurf','schleuder','bogen','schild_hoch','gehen_b','laufen_b','stehen_b','schlag_a_b','schlag_b_b','sterben_knie',
   'stolpern','reiten','lanze_gesenkt','stoss_reiter','schlag_reiter','treffer_reiter','wurf_reiter','sarissa_bereit','sarissa_stoss','gehen_sarissa','bogen_reiter',
-  'ueberkopf','tiefstich','draengen','niederstoss','bruell','sterben_wurf','sterben_dreh','sterben_langsam','testudo_dach','testudo_vorn','testudo_links','testudo_rechts','nachsetzen'];
+  'ueberkopf','tiefstich','draengen','niederstoss','bruell','sterben_wurf','sterben_dreh','sterben_langsam','testudo_dach','testudo_vorn','testudo_links','testudo_rechts','nachsetzen','kurbeln','wischen','laden','zuenden','ohren','heben','schieben','hinken','umsehen','helm','schultern','strecken','waffe_heben','reiten_umsehen'];
+/* Varianten (24.12.): beim Wechsel in einen dieser Clips nimmt jeder Mann zufällig den Grundclip oder eine Spielart; Treffpunkt und Ablauf sind gleich */
+const ALT={schlag_a:['schlag_a2','schlag_a3'],schlag_a_b:['schlag_a3'],schlag_b:['schlag_b2','schlag_b3'],schlag_b_b:['schlag_b2'],schlag_c:['schlag_c2','schlag_c3'],ueberkopf:['ueberkopf2'],stoss_speer:['stoss_speer2','stoss_speer3'],schild_stoss:['schild_stoss2'],treffer:['treffer2','treffer3'],stolpern:['stolpern2'],ausweichen:['ausweichen2'],abwehr_schild:['abwehr_schild2'],
+  sterben_hinten:['sterben_starr','sterben_seite'],sterben_vorn:['sterben_bauch','sterben_seite'],jubeln:['jubeln2','jubeln3'],bruell:['bruell2'],fliehen:['fliehen2'],stoss_reiter:['stoss_reiter2'],schlag_reiter:['schlag_reiter2','schlag_reiter3'],treffer_reiter:['treffer_reiter2']};
 const CN_ERSATZ={gehen_b:'gehen',laufen_b:'laufen',stehen_b:'stehen_bereit',schlag_a_b:'schlag_a',schlag_b_b:'schlag_b',sterben_knie:'sterben_vorn',schild_hoch:'stehen_bereit',
-  stolpern:'treffer',reiten:'stehen',lanze_gesenkt:'stehen',stoss_reiter:'schlag_a',schlag_reiter:'schlag_a',treffer_reiter:'treffer',wurf_reiter:'speerwurf',sarissa_bereit:'kampf_bereit',sarissa_stoss:'stoss_speer',gehen_sarissa:'gehen',bogen_reiter:'wurf_reiter',ueberkopf:'schlag_b',tiefstich:'schlag_a',draengen:'kampf_bereit',niederstoss:'schlag_b',bruell:'kampf_bereit',sterben_wurf:'sterben_hinten',sterben_dreh:'sterben_vorn',sterben_langsam:'sterben_knie',testudo_dach:'schild_hoch',testudo_vorn:'schild_hoch',testudo_links:'schild_hoch',testudo_rechts:'schild_hoch',nachsetzen:'gehen'};   // fehlt ein Clip im Paket
+  stolpern:'treffer',reiten:'stehen',lanze_gesenkt:'stehen',stoss_reiter:'schlag_a',schlag_reiter:'schlag_a',treffer_reiter:'treffer',wurf_reiter:'speerwurf',sarissa_bereit:'kampf_bereit',sarissa_stoss:'stoss_speer',gehen_sarissa:'gehen',bogen_reiter:'wurf_reiter',ueberkopf:'schlag_b',tiefstich:'schlag_a',draengen:'kampf_bereit',niederstoss:'schlag_b',bruell:'kampf_bereit',sterben_wurf:'sterben_hinten',sterben_dreh:'sterben_vorn',sterben_langsam:'sterben_knie',testudo_dach:'schild_hoch',testudo_vorn:'schild_hoch',testudo_links:'schild_hoch',testudo_rechts:'schild_hoch',nachsetzen:'gehen',kurbeln:'stehen_bereit',wischen:'stehen_bereit',laden:'stehen_bereit',zuenden:'speerwurf',ohren:'stehen_bereit',heben:'stehen_bereit',schieben:'gehen',hinken:'gehen',umsehen:'stehen_bereit',helm:'stehen_bereit',schultern:'stehen_bereit',strecken:'stehen_bereit',waffe_heben:'stehen_bereit',reiten_umsehen:'stehen'};   // fehlt ein Clip im Paket
 /* Reiterpakete (haben den Clip „reiten“): die Fußclips werden durch Sitzclips ersetzt, damit der übrige Kampfcode unverändert bleibt */
 const RIT={stehen:'reiten',gehen:'reiten',laufen:'reiten',fliehen:'reiten',stehen_bereit:'reiten',kampf_bereit:'reiten',stehen_b:'reiten',gehen_b:'reiten',laufen_b:'reiten',schild_hoch:'reiten',
   parade:'reiten',abwehr_schild:'reiten',ausweichen:'reiten',jubeln:'reiten',treffer:'treffer_reiter',schlag_a:'stoss_reiter',schlag_a_b:'stoss_reiter',schlag_b:'schlag_reiter',schlag_b_b:'schlag_reiter',
-  schlag_c:'schlag_reiter',stoss_speer:'stoss_reiter',schild_stoss:'schlag_reiter',speerwurf:'wurf_reiter',schleuder:'wurf_reiter',bogen:'bogen_reiter',ueberkopf:'schlag_reiter',niederstoss:'schlag_reiter',tiefstich:'stoss_reiter',draengen:'reiten',bruell:'reiten',stolpern:'treffer_reiter',nachsetzen:'reiten'};
+  schlag_c:'schlag_reiter',stoss_speer:'stoss_reiter',schild_stoss:'schlag_reiter',speerwurf:'wurf_reiter',schleuder:'wurf_reiter',bogen:'bogen_reiter',ueberkopf:'schlag_reiter',niederstoss:'schlag_reiter',tiefstich:'stoss_reiter',draengen:'reiten',bruell:'reiten',stolpern:'treffer_reiter',nachsetzen:'reiten',reiten_umsehen:'reiten_umsehen',hinken:'reiten',umsehen:'reiten',helm:'reiten'};
 /* Pferd (Paket P_pferd): eigene Clipliste, unabhängig von CN */
 const PFN=['stehen','schritt','trab','galopp','ansturm','steigen','treffer','sterben','panik','trompeten'];
 const EFN=['stehen','gehen','gehen','ansturm','ansturm','stampfen','treffer','sterben','panik','trompeten'];   // Elefant: gleiche Plätze wie beim Pferd (Steigen = Stampfen)
@@ -2448,10 +2481,7 @@ function reserveWaehlen(){   // Sehr schwer: letzte Fußeinheit der KI (bei mind
 let _tx=0,_tz=0;
 const ART_ABST=8;   // Abstand der Geschütze (m)
 function slotPos(u,s,id){   // Weltposition des Platzes s -> _tx,_tz ; lockert sich beim Marsch (u.loose 0..1)
-  if(u.art){   // Geschützmannschaft (R6): Geschütz g in der Reihe, Richtschütze (k=0) hinter dem Rohr, zwei Helfer seitlich
-    const c=u.art.crew,g=(s/c)|0,k=s%c,x0=(g-(u.art.guns-1)/2)*ART_ABST+(k===0?0:k===1?-1.7:1.7),z0=k===0?-2.6:-1.1,cs=Math.cos(u.f),sn=Math.sin(u.f);
-    const lx=x0+sJX[id],lz=z0+sJZ[id];_tx=u.cx+lx*cs+lz*sn;_tz=u.cz-lx*sn+lz*cs;return;
-  }
+  if(u.art){const p=artPlatz(u,s),cs=Math.cos(u.f),sn=Math.sin(u.f),lx=p[0]+sJX[id]*.3,lz=p[1]+sJZ[id]*.3;_tx=u.cx+lx*cs+lz*sn;_tz=u.cz-lx*sn+lz*cs;return;}   // Geschützmannschaft: Richtschütze, Wischer/Kurbler, Träger
   if(WA&&u.wehr){const n=Math.max(1,Math.ceil(u.np/2)),c=s%n,rw=(s/n)|0,ab=Math.min(.86,14.5/n);_tx=u.wehr.x+(c-(n-1)/2)*ab+(rw?.2:0)+sJX[id]*.3;_tz=wandZ(.05+rw*.85);return;}
   const br=u.br,col=s%br,row=(s/br)|0,L=u.loose;
   const fk=u.fk;
@@ -2468,12 +2498,13 @@ function initClip(id,ci){
 /* Clip wechseln (Überblendung im Shader). sp = absolute Abspielgeschwindigkeit. Gibt Dauer in Sekunden zurück. */
 const CLIP_HALT=.3;   // ohne Zwang bleibt ein Clip mindestens so lange (vorher sprangen Gehen und Stehen mitten in der Überblendung um)
 function setClip(id,ci,sp,force){   // sp < 0: rückwärts (weicht mit Blick zum Feind)
-  const A=sAn,o=id*12,c=KIT[sKit[id]].cl[ci],dur=c.len/30/Math.abs(sp);
+  const A=sAn,o=id*12,K_=KIT[sKit[id]];let c=K_.cl[ci],dur=c.len/30/Math.abs(sp);
   if(!force&&sCur[id]!==ci&&A[o+8]>.5&&spielzeit-A[o+10]<CLIP_HALT)return dur;
   if(sCur[id]===ci&&!force){
-    if(A[o+8]>.5&&Math.abs(sp-A[o+3])>.08*Math.abs(A[o+3])){const L=c.len/30;let ph=((spielzeit-A[o+2])*A[o+3])%L;if(ph<0)ph+=L;if(sp<0)ph-=L;A[o+3]=sp;A[o+2]=spielzeit-ph/sp;}   // Phase bleibt stetig
+    if(A[o+8]>.5&&Math.abs(sp-A[o+3])>.08*Math.abs(A[o+3])){const L=A[o+1]/30;let ph=((spielzeit-A[o+2])*A[o+3])%L;if(ph<0)ph+=L;if(sp<0)ph-=L;A[o+3]=sp;A[o+2]=spielzeit-ph/sp;}   // Phase bleibt stetig
     return dur;
   }
+  const al=K_.alt[ci];if(al){c=al[(Math.random()*al.length)|0];dur=c.len/30/Math.abs(sp);}
   A[o+4]=A[o];A[o+5]=A[o+1];A[o+6]=A[o+2];A[o+7]=A[o+3];A[o+9]=A[o+8];
   A[o]=c.row;A[o+1]=c.len;A[o+3]=sp;A[o+8]=c.loop?1:0;
   A[o+2]=spielzeit-(c.loop?Math.random()*dur:0);
@@ -2902,7 +2933,7 @@ function wurfStart(i,u){
   const F=u.def.fern||salveF(u),T=U[u.fZ];
   if(sVX[i]*sVX[i]+sVZ[i]*sVZ[i]>.25){sCool[i]=.3;return;}   // nur im Stehen
   if(u.wZ){const tx=u.wZ.x+(Math.random()-.5)*5,tz=wandZ(-1.2);if(Math.hypot(tx-sX[i],tz-sZ[i])>F.reich){sCool[i]=.6;return;}
-    sAX[i]=tx;sAZ[i]=tz;sTgt[i]=-1;const dur=setClip(i,C[F.clip],sJit[i],true);sAct[i]=A_WURF;sAT[i]=0;sDur[i]=dur;sHitT[i]=dur*F.wurfT;sPh[i]=0;sPer[i]=F.nachl[0]+Math.random()*(F.nachl[1]-F.nachl[0]);return;}
+    sAX[i]=tx;sAZ[i]=tz;sTgt[i]=-1;const dur=setClip(i,C[F.clip],sJit[i],true);sAct[i]=A_WURF;sAT[i]=0;sDur[i]=dur;sHitT[i]=dur*F.wurfT;sPh[i]=0;sPer[i]=F.nachl[0]+Math.random()*(F.nachl[1]-F.nachl[0]);artSchuss(u,i,dur*F.wurfT);return;}
   let j=-1;for(let k=0;k<6;k++){const id=T.occ[(Math.random()*T.np)|0];if(id>=0&&sSt[id]<=S_FLIEH){j=id;break;}}   // Zielpunkt: eine zufällige Figur der Zieleinheit
   let tx,tz;if(j>=0){tx=sX[j];tz=sZ[j];}else{tx=T.mx;tz=T.mz;}
   const dx=tx-sX[i],dz=tz-sZ[i],d=Math.hypot(dx,dz);
@@ -2911,14 +2942,18 @@ function wurfStart(i,u){
   sAX[i]=tx;sAZ[i]=tz;sTgt[i]=-1;
   const dur=setClip(i,C[F.clip],sJit[i],true);
   sAct[i]=A_WURF;sAT[i]=0;sDur[i]=dur;sHitT[i]=dur*F.wurfT;sPh[i]=0;
-  sPer[i]=F.nachl[0]+Math.random()*(F.nachl[1]-F.nachl[0]);
+  sPer[i]=F.nachl[0]+Math.random()*(F.nachl[1]-F.nachl[0]);artSchuss(u,i,sHitT[i]);
+}
+function artSchuss(u,i,in_){   // Gerät und Helfer wissen vorher, wann der Schuss fällt
+  if(!u.art||!u.gun)return;const g=(sSlot[i]/u.art.crew)|0,q=u.gun[g];if(!q)return;q.tS=spielzeit+in_;q.dauer=Math.max(5,sPer[i]*.92);
+  if(u.art.kan)for(let k=1;k<u.art.crew;k++){const id=u.occ[g*u.art.crew+k];if(id>=0&&sSt[id]===S_FORM&&sAct[id]===A_NIX&&!sMov[id]){const d=setClip(id,C.ohren,.8,true);sGest[id]=d;}}   // Hände an die Ohren
 }
 function abwurf(i){   // Geschoss startet: ballistische Bahn, Streuung wächst mit der Entfernung
   const u=U[sUnit[i]],F=u.def.fern||(u.salveT>0?salveF(u):null);if(!F||sAmmo[i]<=0)return;
   sAmmo[i]--;
-  const k=F.typ==='stein'?1:0,q=k*GN+gHead[k];gHead[k]=(gHead[k]+1)%GN;gSk[q]=F.typ==='pfeil'?.55:F.typ==='bolzen'?1.6:F.typ==='kugel'?.001:F.typ==='kanone'?.12:1;
+  const k=F.typ==='stein'||F.typ==='brocken'?1:0,q=k*GN+gHead[k];gHead[k]=(gHead[k]+1)%GN;gSk[q]=F.typ==='brocken'?u.art&&u.art.geraet==='blide'?4.2:2.6:F.typ==='pfeil'?.55:F.typ==='bolzen'?1.6:F.typ==='kugel'?.001:F.typ==='kanone'?.12:1;
   if(gA[q]===1)G.fliegend--;
-  const fx=Math.sin(sR[i]),fz=Math.cos(sR[i]),ov=u.art?3.4:.35,ox=sX[i]+fx*ov,oz=sZ[i]+fz*ov,oy=H(sX[i],sZ[i])+(WA?sWY[i]:0)+(u.art?1.25:1.65+(sRt[i]?.75:0));
+  const aq=u.art&&u.art.geraet&&u.gun&&u.gun[(sSlot[i]/u.art.crew)|0],am=aq&&ARTG.mund(u.art.geraet),fx=Math.sin(aq?u.f:sR[i]),fz=Math.cos(aq?u.f:sR[i]),ox=aq?aq.x+fx*am[0]:sX[i]+fx*.35,oz=aq?aq.z+fz*am[0]:sZ[i]+fz*.35,oy=aq?H(aq.x,aq.z)+am[1]:H(sX[i],sZ[i])+(WA?sWY[i]:0)+1.65+(sRt[i]?.75:0);
   const d=Math.hypot(sAX[i]-ox,sAZ[i]-oz),blei=F.typ==='kugel'||F.typ==='kanone',T=Math.max(blei?.08:.35,d/F.v);if(blei)pulver(ox,oy,oz,fx,fz,F.typ==='kanone');
   const sg=(STREU0+STREU1*d)*(F.streu||1),a=Math.random()*TAU,r=sg*Math.sqrt(Math.random());
   const tx=sAX[i]+Math.cos(a)*r,tz=sAZ[i]+Math.sin(a)*r,ty=H(tx,tz)+.9+(WA&&u.fZ>=0&&U[u.fZ].wehr?WA.h:0);
@@ -2944,7 +2979,7 @@ function durchTreffer(j,nx,nz,u0,F){   // zweiter Mann in der Schusslinie hinter
 function geschossAufprall(q){
   const tx=gTX[q],tz=gTZ[q],side=gS[q],k=q>=GN?1:0,u0=U[gUq[q]],F=u0.def.fern||salveF(u0);
   gA[q]=0;G.fliegend--;
-  if(WA&&u0.art&&side!==WA.seite&&(u0.wZ||Math.abs(wandD(tz))<3.5)&&wandD(tz)>-7&&wandD(tz)<9&&Math.abs(tx)<60){const a=wandAbschnitt(tx);if(!a.offen){mauerTreffer(tx);wandSchaden(a,F.typ==='kanone'?8.5:WA.holz?6:3.4);G.treffer++;ereignis('aufprall',tx,tz);return;}}
+  if(WA&&u0.art&&side!==WA.seite&&(u0.wZ||Math.abs(wandD(tz))<3.5)&&wandD(tz)>-7&&wandD(tz)<9&&Math.abs(tx)<60){const a=wandAbschnitt(tx);if(!a.offen){mauerTreffer(tx);wandSchaden(a,F.typ==='kanone'?8.5:F.typ==='brocken'?(WA.holz?6.5:4.4):WA.holz?6:3.4);G.treffer++;ereignis('aufprall',tx,tz);return;}}
   const cx=((tx-GX0)/ZELLE)|0,cz=((tz-GZ0)/ZELLE)|0;let best=-1,bq=1;
   for(let gz=Math.max(0,cz-1);gz<=Math.min(GH-1,cz+1);gz++)for(let gx=Math.max(0,cx-1);gx<=Math.min(GW-1,cx+1);gx++)
     for(let j=cHead[gz*GW+gx];j>=0;j=sNext[j]){
@@ -2975,6 +3010,7 @@ function geschossAufprall(q){
   if(F.durch&&Math.random()<.5)durchTreffer(j,nx,nz,u0,F);   // Bolzen schlägt durch: noch ein Mann dahinter
   const dmg=F.schaden*WFERN*((F.ungeschuetzt&&Kd.bloss)?F.ungeschuetzt:1)*(Kd.ele?1.5:1)*(Ud.fa==='schildkroete'?.25:1);   // Schildkröte: Schilde auch oben
   sHP[j]-=dmg;G.treffer++;zaehler.fernTreffer++;sFat[j]=Math.min(1,sFat[j]+.01*WFATK);ereignis('treffer_fern',sX[j],sZ[j]);
+  if(F.typ==='brocken'){krater(tx,tz,.9+Math.random()*.4);erde(tx,H(tx,tz),tz,5,.6);}
   if(F.typ==='kanone'){krater(tx,tz,1.7+Math.random()*.7);erde(tx,H(tx,tz),tz,7,.85);}
   spritzer(sX[j],sZ[j],nx,nz,3+(Math.random()*3|0));if(Math.random()<.5)blutFleck(sX[j]+nx*.4,sZ[j]+nz*.4,.5);
   if(F.moral)Ud.morale-=F.moral;
@@ -3747,6 +3783,9 @@ function eigenleben(i,u,st,sp,dt){
   sDreh[i]=0;
   if((sGT[i]-=dt)>0)return;
   const zog=u.zoeg>0;sGT[i]=zog?.4+Math.random():1.2+Math.random()*4.5;
+  if(st===S_FORM&&sp<.2&&!u.fa&&!zog&&u.feindD>45&&!u.art){   // Ruhe vor dem Kampf: umsehen, Helm richten, Schultern lockern, Waffe prüfen
+    if(Math.random()<.34){const L=[C.umsehen,C.helm,C.schultern,u.fern?C.strecken:C.waffe_heben],c=L[(Math.random()*4)|0],K=KIT[sKit[i]];if(K.cl[c]!==K.cl[C.stehen_bereit])sGest[i]=setClip(i,c,.8+Math.random()*.4,true);}
+    return;}
   if(st===S_FLIEH||sp>(zog?1.8:.7)||u.fa||u.fern||!u.linie||sFoe[i]>=0&&(sSlot[i]<u.br||u.def.sar))return;
   const nah=st===S_KAMPF||u.feindD<45,rw=(sSlot[i]/u.br)|0,r=Math.random();let ci,d,tp=.8+Math.random()*.45;
   if(!nah){if(r>.04)return;ci=C.schild_hoch;d=.85;}
@@ -3866,8 +3905,8 @@ function figuren(dt){
         const base=((((u.hasDest&&u.run)||u.runT>0)&&!u.faNoRun)?K.run:K.walk)*u.faV;
         const vmax=base*sJit[i]*(1-.25*sFat[i])*(d>2.5?1.3:d>1?1.12:1);
         const ds=Math.min(vmax,2.2*d+.15);dvx=dx/d*ds;dvz=dz/d*ds;if(u.blk&&u.blk.length&&d>1){blockWeg(u,sX[i],sZ[i],_tx,_tz,dvx,dvz);dvx=_dx;dvz=_dz;}
-        if(d>(reit?1:1.5)){face=Math.atan2(dvx,dvz);hf=true;}else{face=u.f+sJR[i];hf=true;}
-      }else{face=u.f+sJR[i];hf=true;}
+        if(d>(reit?1:1.5)){face=Math.atan2(dvx,dvz);hf=true;}else{face=u.f+(u.art?artPlatz(u,sSlot[i])[2]:sJR[i]);hf=true;}
+      }else{face=u.f+(u.art?artPlatz(u,sSlot[i])[2]:sJR[i]);hf=true;}
     }
     if(reit&&act===A_NIX&&!sJub[i]&&(dvx!==0||dvz!==0)){   // Pferde laufen nur in Blickrichtung (keine Seitwärtsschritte)
       const l=Math.sqrt(dvx*dvx+dvz*dvz),e=Math.abs(wrap(Math.atan2(dvx,dvz)-sR[i])),k=sCh[i]===1?1:e<.35?1:e>1.5?0:(1.5-e)/1.15;   // Ansturm: Tempo bleibt, gelenkt wird über die Drehrate
@@ -3890,7 +3929,7 @@ function figuren(dt){
     if(hf){face+=sDreh[i];const df=wrap(face-sR[i]),mx=(reit?(u.ele?(sPanK[i]?2.4:Math.min(1.6,.5+sp*.22)):Math.min(DREH*.62,1.4+sp*.4)):DREH)*dt;sR[i]+=df>mx?mx:df<-mx?-mx:df;}   // Wenderadius: im Stand langsam, im Lauf weit
     // Clip nach tatsächlicher Geschwindigkeit
     if(reit){
-      if(act===A_NIX&&!sJub[i]){const ch=sCh[i]===1||sRush[i]>0||(u.atkT>=0&&u.run&&sp>6);setClip(i,ch&&K.lanze?C.lanze_gesenkt:C.reiten,ch&&K.lanze?1.3:Math.max(.8,Math.min(1.5,.8+sp*.12)));}
+      if(act===A_NIX&&!sJub[i]){const ch=sCh[i]===1||sRush[i]>0||(u.atkT>=0&&u.run&&sp>6);if(sGest[i]>0&&!ch&&sp<4)sGest[i]-=dt;else if(!ch&&sp<1.2&&!u.ele&&(sGT[i]-=dt)<0){sGT[i]=5+Math.random()*9;sGest[i]=setClip(i,C.reiten_umsehen,.8+Math.random()*.4,true);}else setClip(i,ch&&K.lanze?C.lanze_gesenkt:C.reiten,ch&&K.lanze?1.3:Math.max(.8,Math.min(1.5,.8+sp*.12)));}
       pferdClip(i,sp,u);
     }else if(act===A_NIX&&!sJub[i]){
       eigenleben(i,u,st,sp,dt);
@@ -3901,6 +3940,7 @@ function figuren(dt){
         if(st===S_FORM&&(u.fa==='schildkroete'||u.fa==='schildwall'&&sSlot[i]<u.br&&phase==='schlacht')&&K.schild>0&&!K.sar){   // Schilddach, Front und Flanken
           const c=sSlot[i]%u.br,w=(sSlot[i]/u.br)|0;setClip(i,w===0?C.testudo_vorn:c===0?C.testudo_rechts:c===u.br-1||sSlot[i]===u.np-1?C.testudo_links:C.testudo_dach,Math.max(.02,Math.min(1.2,sp/(KIT[sKit[i]].cl[C.gehen].speed||K.walk))));
         }else{
+        if(u.art&&st===S_FORM&&u.hasDest&&sSlot[i]%u.art.crew<2&&u.art.geraet&&sp>.25&&sp<2.4)setClip(i,C.schieben,Math.max(.5,Math.min(1.5,sp/1.35)));else{
         const cur=sCur[i],laeuft=cur===C.gehen||cur===C.laufen||cur===C.gehen_b||cur===C.laufen_b||cur===C.gehen_sarissa;
         // Kampf: kein Trippeln – erst ab deutlichem Tempo Gehschritte, und Gehen/Stehen wechseln nicht schneller als alle 0,6 s
         if(st===S_KAMPF&&sAn[i*12+8]>.5&&spielzeit-sAn[i*12+10]<.6){}
@@ -3914,15 +3954,15 @@ function figuren(dt){
           if(K.sar&&!lauf&&u.feindD<40&&phase==='schlacht'){ci=C.gehen_sarissa;ref=cl[ci].speed||K.walk;}   // Vorrücken in Formation nahe am Feind: Pike gesenkt
           let tp=Math.max(.55,Math.min(1.6,sp/ref));if(!lauf&&(sVX[i]*Math.sin(sR[i])+sVZ[i]*Math.cos(sR[i]))<-.3*sp)tp=-tp;   // weicht zurück: Schritte rückwärts
           if(st===S_KAMPF&&u.linie&&!K.sar&&!lauf&&tp>0&&sp<2&&i%3){tp=Math.max(.8,Math.min(1.4,sp));setClip(i,C.nachsetzen,tp,true);sGest[i]=.75/tp;sDreh[i]=0;}   // Vorruecken: Ausfallschritt statt Spaziergang
-          else setClip(i,ci,tp);
+          else setClip(i,ci===C.gehen&&tp>0&&u.def.hp>1&&sHP[i]<u.def.hp*.45&&!u.fa?C.hinken:ci,tp);
         }else{   // Stehen: jeder in seiner Haltung und seinem Takt
           const h=(i*13)%12,rw=(sSlot[i]/u.br)|0;let ci;
           if(K.sar&&phase==='schlacht'&&(st===S_KAMPF||u.feindD<40))ci=C.sarissa_bereit;
           else if(st===S_KAMPF)ci=!u.linie||u.fern?C.kampf_bereit:u.pauseT>0?(h<5?C.stehen_bereit:C.kampf_bereit):(rw&&h<(u.gat==='hoplit'?8:4))||(!rw&&(i&1)&&h<6&&sFoe[i]>=0)?C.draengen:h===6&&K.schild>0?C.schild_hoch:h===7&&rw>1?C.stehen_bereit:C.kampf_bereit;
           else if(st===S_FORM&&((u.beschuss>0&&K.schild>0)||u.fa==='schildkroete'||u.fa==='schildwall'))ci=C.schild_hoch;
-          else if(u.art&&st===S_FORM)ci=C.stehen;
+          else if(u.art&&st===S_FORM)ci=(sCur[i]===C.zuenden?null:artPlatz(u,sSlot[i])[3])??C.stehen;
           else ci=u.linie&&u.feindD<35&&h<5?C.kampf_bereit:(phase==='aufstellung'&&sVar[i]||h<3)?C.stehen_b:C.stehen_bereit;
-          setClip(i,ci,u.fa?sJit[i]:sJit[i]*(.7+((i*31)%61)/100));}
+          setClip(i,ci,u.fa?sJit[i]:sJit[i]*(.7+((i*31)%61)/100));}}
         }
       }
     }
@@ -3999,14 +4039,18 @@ function schritt(dt){
 /* ====================================================================================================
    Darstellung der Figuren, Ringe, Fahnen
    ==================================================================================================== */
+/* Looks (24.12.): jede Figur trägt mehrere Köpfe, Gesichter und Schilde; welcher Mann welchen hat, steht fest. LOOKS_FUER: Einheiten, die nur bestimmte zeigen */
+const lookVon=(i,K)=>{if(K.mann)return sSlot[i]%3;const h=hash2(i,131);return h<.34?0:h<.58?1%K.looks:h<.80?2%K.looks:3%K.looks;};
+let _li=0;
 function instSchreiben(K,l,rot,gr,px,py,pz,An,w,p,br){   // eine Instanz (Matrix + Clipdaten) in Kit K, Stufe l; p = Neigung nach vorn (Pferd am Hang)
-  const m=l<0?K.sch:K.im[l],k=l<0?K.ns++:K.n[l]++,M=m.instanceMatrix.array,o=k*16,b=br||1,c=Math.cos(rot)*gr*b,s=Math.sin(rot)*gr*b,cp=p?Math.cos(p):1,sp=p?Math.sin(p):0;
+  const lk=An===sAn&&K.looks>1?lookVon(w/12,K):0,li=l<0?-1:K.ix[l]+lk,m=l<0?K.sch:K.im[li];let k;if(l<0)k=K.ns++;else{if(K.n[li]>=m.userData.cap)return;k=K.n[li]++;if(!l)K.nah++;_li=li;}
+  const M=m.instanceMatrix.array,o=k*16,b=br||1,c=Math.cos(rot)*gr*b,s=Math.sin(rot)*gr*b,cp=p?Math.cos(p):1,sp=p?Math.sin(p):0;
   M[o]=c;M[o+1]=0;M[o+2]=-s;M[o+3]=0;M[o+4]=-sp*s;M[o+5]=cp*gr;M[o+6]=-sp*c;M[o+7]=0;M[o+8]=cp*s;M[o+9]=sp*gr;M[o+10]=cp*c;M[o+11]=0;
   M[o+12]=px;M[o+13]=py;M[o+14]=pz;M[o+15]=1;
   const g=m.geometry.attributes,A=g.aAnim.array,B=g.aAnimAlt.array,L=g.aLoop.array,a=k*4,q=k*3;
   A[a]=An[w];A[a+1]=An[w+1];A[a+2]=An[w+2];A[a+3]=An[w+3];
   B[a]=An[w+4];B[a+1]=An[w+5];B[a+2]=An[w+6];B[a+3]=An[w+7];
-  L[q]=An[w+8];L[q+1]=An[w+9];L[q+2]=An[w+10];
+  L[q]=An[w+8]+2*lk;L[q+1]=An[w+9];L[q+2]=An[w+10];
   const T=g.aTon.array,tw=(w/12)*4;T[a]=sTon[tw];T[a+2]=sTon[tw+2];   // Kleidung bzw. Satteldecke in Volksfarbe
   if(An===sAn){T[a+1]=sTon[tw+1];T[a+3]=sTon[tw+3];}else{const h=hash2(tw,71);T[a+1]=FELL0+Math.floor(h*FELLE.length);T[a+3]=.8+.45*hash2(tw,83);}   // Reittier: Fellfarbe je Tier
 }
@@ -4014,14 +4058,14 @@ const GEN_TON=[[1,1,1],[1,1,1]];   // Tönung des Feldherrn je Seite (aus den Wa
 function genTonSetzen(){for(let k=0;k<2;k++){const c=FARBE[k];GEN_TON[k]=[1.5,1.2-.25*((c&255)/255),.5+.35*((c&255)/255)];}}   // goldener Stich, Blauanteil der Wappenfarbe schimmert durch
 function baueInstanzen(){
   const cx=camera.position.x,cz=camera.position.z,cy=camera.position.y;
-  for(const k of KIT){k.n.fill(0);k.ns=0;if(k.tint){for(const m of k.im)m.instanceColor.array.fill(1);k.tint=false;k.tintD=true;}}
+  for(const k of KIT){k.n.fill(0);k.ns=0;k.nah=0;if(k.tint){for(const m of k.im)m.instanceColor.array.fill(1);k.tint=false;k.tintD=true;}}
   const schat=renderer.shadowMap.enabled?STUFE.figS:0,L0=STUFE.f0*STUFE.f0,L1=STUFE.f1*STUFE.f1;   // Feldherr-Tönung zurücksetzen
   let nb=0;const BM=blobMesh.instanceMatrix.array,bm=STUFE.blob;
   for(let i=0;i<NA;i++){
     if(sSt[i]===S_WEG)continue;
     {const ue=U[sUnit[i]];if(ue.vers&&ue.side===1)continue;}   // versteckter Feind: nicht zeichnen
     const K=KIT[sKit[i]];
-    const dx=sX[i]-cx,dz=sZ[i]-cz,d2=dx*dx+dz*dz+cy*cy,la=d2<NAH*NAH?0:1,l=K.v2?(d2<L0&&K.n[0]<STUFE.fmax?0:d2<L1?1:2):la;
+    const dx=sX[i]-cx,dz=sZ[i]-cz,d2=dx*dx+dz*dz+cy*cy,la=d2<NAH*NAH?0:1,l=K.v2?(d2<L0&&K.nah<STUFE.fmax?0:d2<L1?1:2):la;
     const gr=.91+((i*7919)%101)/101*.14,br=.93+((i*6101)%97)/97*.15;   // feste Koerpergroesse und Breite je Figur (weniger „Klonheer“, keine Zusatzdaten)
     const gy=H(sX[i],sZ[i])+(WA?Math.max(sWY[i],sSt[i]<S_STIRBT?wandHoehe(sX[i],sZ[i]):0):0),rt=sRt[i];
     if(rt&&KIT[sMk[i]]){   // Reiter: Pferd am Platz, Reiter darüber (+0,62 m, 0,05 m nach hinten); Elefant: Treiber 2,45 m hoch, 1,05 m vor dem Nullpunkt; gestürzt liegt der Reiter daneben am Boden
@@ -4033,7 +4077,7 @@ function baueInstanzen(){
       else{const cp=Math.cos(p),sp=Math.sin(p),f=gr*(-mh*sp+mf*cp);px=sX[i]+sn*f;pz=sZ[i]+cs*f;py=gy+gr*(mh*cp+mf*sp);}
       instSchreiben(K,l,sR[i],sGen[i]?gr*1.1:gr,px,py,pz,sAn,i*12,sSt[i]>=S_STIRBT?0:p);if(K.sch&&schat&&(schat>1||la===0))instSchreiben(K,-1,sR[i],sGen[i]?gr*1.1:gr,px,py,pz,sAn,i*12,sSt[i]>=S_STIRBT?0:p);
     }else{const px=sX[i]+sOX[i],pz=sZ[i]+sOZ[i],p=sSt[i]<S_STIRBT?sNg[i]:0;instSchreiben(K,l,sR[i],sGen[i]?gr*1.1:gr,px,gy,pz,sAn,i*12,p,br);if(K.sch&&schat&&(schat>1||la===0))instSchreiben(K,-1,sR[i],sGen[i]?gr*1.1:gr,px,gy,pz,sAn,i*12,p,br);}
-    if(sGen[i]){const ic=K.im[l].instanceColor.array,q=(K.n[l]-1)*3,tc=GEN_TON[sSide[i]];ic[q]=tc[0];ic[q+1]=tc[1];ic[q+2]=tc[2];K.tint=true;}
+    if(sGen[i]){const ic=K.im[_li].instanceColor.array,q=(K.n[_li]-1)*3,tc=GEN_TON[sSide[i]];ic[q]=tc[0];ic[q+1]=tc[1];ic[q+2]=tc[2];K.tint=true;}
     if(bm===1||(bm===2&&la===1)){   // weicher Kontaktschatten, leicht vom Licht weg versetzt
       const q=nb++*16,bs=rt?(U[sUnit[i]].ele?5.2:2.7):1.9;BM[q]=bs;BM[q+1]=0;BM[q+2]=0;BM[q+3]=0;BM[q+4]=0;BM[q+5]=1;BM[q+6]=0;BM[q+7]=0;BM[q+8]=0;BM[q+9]=0;BM[q+10]=bs;BM[q+11]=0;
       BM[q+12]=sX[i]+sOX[i]+.35;BM[q+13]=gy+.07;BM[q+14]=sZ[i]+sOZ[i]-.28;BM[q+15]=1;
@@ -4071,7 +4115,7 @@ function baueGeschosse(){   // Speere liegen in Flugrichtung (Bahn-Tangente), St
       const o3=q*3,o=n*16;let px,py,pz,vx,vy,vz;
       if(a===1){const t=gT[q];px=gO[o3]+gV[o3]*t;py=gO[o3+1]+gV[o3+1]*t-.5*GRAV*t*t;pz=gO[o3+2]+gV[o3+2]*t;vx=gV[o3];vy=gV[o3+1]-GRAV*t;vz=gV[o3+2];}
       else{px=gO[o3];py=gO[o3+1];pz=gO[o3+2];vx=gV[o3];vy=gV[o3+1];vz=gV[o3+2];}
-      if(k===1){M[o]=1;M[o+1]=0;M[o+2]=0;M[o+3]=0;M[o+4]=0;M[o+5]=1;M[o+6]=0;M[o+7]=0;M[o+8]=0;M[o+9]=0;M[o+10]=1;M[o+11]=0;}
+      if(k===1){const e=gSk[q]||1;M[o]=e;M[o+1]=0;M[o+2]=0;M[o+3]=0;M[o+4]=0;M[o+5]=e;M[o+6]=0;M[o+7]=0;M[o+8]=0;M[o+9]=0;M[o+10]=e;M[o+11]=0;}
       else{
         const l=Math.sqrt(vx*vx+vy*vy+vz*vz)||1,fx=vx/l,fy=vy/l,fz=vz/l;let rl=Math.sqrt(fx*fx+fz*fz),rx,rz;
         if(rl<1e-4){rx=1;rz=0;}else{rx=fz/rl;rz=-fx/rl;}
@@ -4087,25 +4131,20 @@ function baueGeschosse(){   // Speere liegen in Flugrichtung (Bahn-Tangente), St
 }
 /* Geschütze (R6): je Geschütz eine Balliste (Teil aus umgebung.json) am Platz der Mannschaft; aufgegeben (bleibt stehen), wenn die ganze Bedienung tot ist oder flieht */
 function baueGeschuetze(){
-  geschuetzReihe(KANONE,true);const w=UMW.balliste;if(w)geschuetzReihe(w.m,false);
-}
-function geschuetzReihe(m,kan){
-  const M=m.instanceMatrix.array,cap=m.instanceMatrix.count;let n=0;
+  ARTG.neu();
   for(const u of U){
-    const A=u.def.art;if(!A||u.state==='wartet'||!!A.kan!==kan)continue;
-    if(!u.gun)u.gun=[];
-    for(let g=0;g<A.guns&&n<cap;g++){
-      const q=u.gun[g]||(u.gun[g]={x:0,z:0,r:u.f,tot:false});
+    const A=u.def.art;if(!A||!A.geraet||u.state==='wartet')continue;if(!u.gun)u.gun=[];
+    for(let g=0;g<A.guns;g++){
+      const q=u.gun[g]||(u.gun[g]={x:0,z:0,r:u.f,tot:false,weg:0});
       if(!q.tot){
         let leb=false;for(let k=0;k<A.crew;k++){const id=u.occ[g*A.crew+k];if(id>=0&&sSt[id]<=S_KAMPF){leb=true;break;}}
-        if(leb||!q.gesetzt){const cs=Math.cos(u.f),sn=Math.sin(u.f),lx=(g-(A.guns-1)/2)*ART_ABST;q.x=u.cx+lx*cs;q.z=u.cz-lx*sn;q.r=u.f;q.gesetzt=true;}
+        if(leb||!q.gesetzt){const cs=Math.cos(u.f),sn=Math.sin(u.f),lx=(g-(A.guns-1)/2)*ART_ABST,nx=u.cx+lx*cs,nz=u.cz-lx*sn;if(q.gesetzt){const d=(nx-q.x)*sn+(nz-q.z)*cs;q.weg+=d;q.fahrt=u.hasDest&&phase==='schlacht';}q.x=nx;q.z=nz;q.r=u.f;q.gesetzt=true;}
         if(!leb)q.tot=true;
       }
-      const c=Math.cos(q.r),sn=Math.sin(q.r),o=n*16;
-      M[o]=c;M[o+1]=0;M[o+2]=-sn;M[o+3]=0;M[o+4]=0;M[o+5]=1;M[o+6]=0;M[o+7]=0;M[o+8]=sn;M[o+9]=0;M[o+10]=c;M[o+11]=0;M[o+12]=q.x;M[o+13]=H(q.x,q.z);M[o+14]=q.z;M[o+15]=1;n++;
+      ARTG.zeichne(q,A.geraet);
     }
   }
-  m.count=n;m.instanceMatrix.needsUpdate=true;
+  ARTG.fertig();
 }
 /* gemalte Pfeil-Marken (Sprites) für Marschziel und Angriffsziel */
 function pfeilTextur(c1,c2){
@@ -5256,6 +5295,33 @@ async function figurLaden(id,i,n,ladeBar){   // Figuren v2: Netze, 3 Texturen, B
 }
 /* Stadt hinter dem Verteidiger (22.12., Fassung 2): OPT.gelaende.mauer={seite,stufe,ep,art}. Nur Kulisse außerhalb des Feldes: Mauer mit Wehrgang, Türmen und Tor,
    dahinter Straßenzeilen am Hang mit Fassaden, Dächern und Wahrzeichen je Epoche. Alles in einer Zeichnung, Bilder gerechnet (Atlas 4 × 4, keine Datei) */
+/* Baukasten für Geräte aus Holz, Eisen, Bronze, Seil, Stein: Farbe je Bauteil, Oberfläche aus dem Shader */
+const GERAET=(function(){
+    const tz_=mulberry(4712);
+    const hm=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.92});
+    // Holz mit Maserung, Bohlenfugen und Rissen; Häute fleckig, Eisen glatt (24.12.) – Koordinaten je Bauteil in aG: längs, quer, Art
+    hm.onBeforeCompile=q=>{q.vertexShader=q.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 aG;varying vec4 vG;').replace('#include <begin_vertex>','#include <begin_vertex>\nvG=aG;');
+      q.fragmentShader=q.fragmentShader.replace('#include <common>',`#include <common>
+varying vec4 vG;float gh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}float gn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(gh(i),gh(i+vec2(1,0)),f.x),mix(gh(i+vec2(0,1)),gh(i+vec2(1,1)),f.x),f.y);}`).replace('#include <color_fragment>',`#include <color_fragment>
+{vec2 q=vG.xy+vG.w*vec2(7.3,3.1);if(vG.z<.5){float b=floor(q.y/.34),f=fract(q.y/.34);float a=gn(vec2(q.x*1.1+b*5.,q.y*30.)),c=gn(vec2(q.x*.5+b*9.,q.y*8.));diffuseColor.rgb*=(.52+.36*a+.42*c)*(.84+.3*gh(vec2(b,3.)));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(dot(diffuseColor.rgb,vec3(.33)))*vec3(.98,.93,.86),.28);diffuseColor.rgb*=1.-.55*smoothstep(.09,.02,min(f,1.-f));diffuseColor.rgb*=1.-.5*smoothstep(.80,.9,gn(vec2(q.x*.8,q.y*17.+b)));}
+ else if(vG.z<1.5){float a=gn(q*1.6),c=gn(q*9.);diffuseColor.rgb*=.55+.45*a+.32*c;}
+ else if(vG.z<2.5){float a=gn(q*7.),c=gn(q*34.);diffuseColor.rgb*=.62+.5*a+.25*c;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.20,.085,.035),.55*smoothstep(.62,.82,gn(q*4.3+9.)*.7+c*.3));}   // Eisen mit Rost
+ else if(vG.z<3.5){float a=gn(q*5.),c=gn(q*26.);diffuseColor.rgb*=.66+.4*a+.2*c;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.10,.17,.12),.42*smoothstep(.60,.80,gn(q*3.1+4.)*.75+c*.25));}   // Bronze mit Grünspan
+ else if(vG.z<4.5){float w=sin(q.x*95.+q.y*60.);diffuseColor.rgb*=.62+.32*smoothstep(-.6,.7,w)+.2*gn(q*40.);}   // gedrehtes Seil
+ else{float a=gn(q*4.),c=gn(q*22.);diffuseColor.rgb*=.58+.45*a+.3*c;diffuseColor.rgb*=1.-.4*smoothstep(.78,.86,gn(q*13.+2.));}}`).replace('#include <roughnessmap_fragment>','float roughnessFactor=vG.z>1.5&&vG.z<3.5?.42+.25*gn(vG.xy*9.):.93;').replace('#include <metalnessmap_fragment>','float metalnessFactor=vG.z>1.5&&vG.z<3.5?.45:0.0;');};
+    const HOLZ=0x8f6c40,DUNKEL=0x5c4028,EISEN=0x3a3734,HAUT=0x8a4a33,HAUT2=0x9a7448,TUCH=0x9c2a1e,SEIL=0xb09a6c,BRONZE=0xa87a34,STEIN=0x9a9382;
+    const bau=()=>{const P=[],N=[],C=[],G4=[],M=new THREE.Matrix4(),Q=new THREE.Quaternion(),E=new THREE.Euler(),V=new THREE.Vector3(),EINS=new THREE.Vector3(1,1,1);
+      const add=(g,x,y,z,rx,ry,rz,farbe)=>{g=g.index?g.toNonIndexed():g;{g.computeBoundingBox();const z2=new THREE.Vector3();g.boundingBox.getSize(z2);const l=z2.x>=z2.y&&z2.x>=z2.z?0:z2.y>=z2.z?1:2,p=g.attributes.position.array,ar=farbe===EISEN?2:farbe===HOLZ||farbe===DUNKEL?0:farbe===BRONZE?3:farbe===SEIL?4:farbe===STEIN?5:1,zu=(G4.length*.13)%9;for(let k=0;k<p.length;k+=3)G4.push(p[k+l],p[k+(l+1)%3]+p[k+(l+2)%3],ar,zu);}g.applyMatrix4(M.compose(V.set(x,y,z),Q.setFromEuler(E.set(rx,ry,rz)),EINS));const a=g.attributes.position.array,n=g.attributes.normal.array,c=new THREE.Color(farbe).convertSRGBToLinear(),v=.82+.36*tz_();for(let k=0;k<a.length;k+=3){P.push(a[k],a[k+1],a[k+2]);N.push(n[k],n[k+1],n[k+2]);C.push(c.r*v,c.g*v,c.b*v);}g.dispose();};
+      const balk=(b,h_,t,x,y,z,f,rx,ry,rz)=>{   // Balken mit gebrochenen Kanten statt scharfer Kiste
+        const d=[b,h_,t],l=b>=h_&&b>=t?0:h_>=t?1:2,u=d[(l+1)%3]/2,w=d[(l+2)%3]/2,c=Math.min(.035,Math.min(u,w)*.42),sh=new THREE.Shape();[[u-c,-w],[u,-w+c],[u,w-c],[u-c,w],[-u+c,w],[-u,w-c],[-u,-w+c],[-u+c,-w]].forEach((p,i)=>i?sh.lineTo(p[0],p[1]):sh.moveTo(p[0],p[1]));
+        const g=new THREE.ExtrudeGeometry(sh,{depth:d[l],bevelEnabled:false});g.translate(0,0,-d[l]/2);const M2=new THREE.Matrix4(),e=[0,1,2].map(i=>new THREE.Vector3().setComponent(i,1));M2.makeBasis(e[(l+1)%3],e[(l+2)%3],e[l]);g.applyMatrix4(M2);add(g,x,y,z,rx||0,ry||0,rz||0,f);};
+      return{roh:add,balk,zyl:(r0,r1,l,x,y,z,f,rx,ry,rz,n)=>add(new THREE.CylinderGeometry(r1,r0,l,n||12),x,y,z,rx||0,ry||0,rz||0,f),geo:()=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));g.setAttribute('aG',new THREE.Float32BufferAttribute(G4,4));return g;},
+        kasten:(b,h_,t,x,y,z,f,rx,ry,rz)=>add(new THREE.BoxGeometry(b,h_,t),x,y,z,rx||0,ry||0,rz||0,f),
+        rad:(r,d,x,y,z)=>{add(new THREE.CylinderGeometry(r,r,d,12),x,y,z,0,0,PI/2,DUNKEL);add(new THREE.CylinderGeometry(r*.28,r*.28,d+.14,8),x,y,z,0,0,PI/2,EISEN);},
+        kegel:(r,h_,x,y,z,f)=>add(new THREE.ConeGeometry(r,h_,8),x,y,z,PI/2,0,0,f),
+        netz:()=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));g.setAttribute('aG',new THREE.Float32BufferAttribute(G4,4));const m=new THREE.Mesh(g,hm);m.castShadow=true;m.receiveShadow=true;return m;}};};
+    return{hm,bau,F:{HOLZ,DUNKEL,EISEN,HAUT,HAUT2,TUCH,SEIL,BRONZE,STEIN}};
+})();
 const STADTWAND=(function(){
   const W=GEL&&GEL.mauer;if(!W)return null;let sd=(W.ep*97+(GEL.saat||1)*31+W.stufe*7)%9973;const zf=()=>{sd=(sd*7919+17)%9973;return sd/9973;},wahl=a=>a[Math.floor(zf()*a.length)%a.length];
   const stil=W.stil||'',jap=stil==='ostasien_jp',sea=stil==='suedost',osa=jap||sea||stil==='ostasien_cn',ind=stil==='indien',afr=stil==='afrika',meso=stil==='meso',andn=stil==='anden',ame=meso||andn,
@@ -5448,20 +5514,7 @@ const STADTWAND=(function(){
     const pm=new THREE.Mesh(pg,new THREE.MeshStandardMaterial({map:PF[0],normalMap:PF[1],vertexColors:true,roughness:.95,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}));pm.receiveShadow=true;pm.renderOrder=1;scene.add(pm);
     const PA=geo.attributes.position,Y0=Float32Array.from(PA.array),heb=(b,dy)=>{for(let k=b[0]+1;k<b[1];k+=3)PA.array[k]=dy===0?Y0[k]:Y0[k]+dy;PA.needsUpdate=true;};
     /* Belagerungsgerät (23.12. neu): je Gerät ein zusammengefügtes Netz mit Farben je Bauteil – dicker, heller und damit auch aus Feldherrensicht erkennbar */
-    const hm=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.92}),lg=[],tz_=mulberry(4711);
-    // Holz mit Maserung, Bohlenfugen und Rissen; Häute fleckig, Eisen glatt (24.12.) – Koordinaten je Bauteil in aG: längs, quer, Art
-    hm.onBeforeCompile=q=>{q.vertexShader=q.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 aG;varying vec4 vG;').replace('#include <begin_vertex>','#include <begin_vertex>\nvG=aG;');
-      q.fragmentShader=q.fragmentShader.replace('#include <common>',`#include <common>
-varying vec4 vG;float gh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}float gn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(gh(i),gh(i+vec2(1,0)),f.x),mix(gh(i+vec2(0,1)),gh(i+vec2(1,1)),f.x),f.y);}`).replace('#include <color_fragment>',`#include <color_fragment>
-{vec2 q=vG.xy+vG.w*vec2(7.3,3.1);if(vG.z<.5){float b=floor(q.y/.34),f=fract(q.y/.34);float a=gn(vec2(q.x*1.1+b*5.,q.y*30.)),c=gn(vec2(q.x*.5+b*9.,q.y*8.));diffuseColor.rgb*=(.52+.36*a+.42*c)*(.84+.3*gh(vec2(b,3.)));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(dot(diffuseColor.rgb,vec3(.33)))*vec3(.98,.93,.86),.28);diffuseColor.rgb*=1.-.55*smoothstep(.09,.02,min(f,1.-f));diffuseColor.rgb*=1.-.5*smoothstep(.80,.9,gn(vec2(q.x*.8,q.y*17.+b)));}
- else if(vG.z<1.5){float a=gn(q*1.6),c=gn(q*9.);diffuseColor.rgb*=.55+.45*a+.32*c;}}`);};
-    const HOLZ=0xa8824f,DUNKEL=0x6a4a2c,EISEN=0x3a3734,HAUT=0x8a4a33,HAUT2=0x9a7448,TUCH=0x9c2a1e;
-    const bau=()=>{const P=[],N=[],C=[],G4=[],M=new THREE.Matrix4(),Q=new THREE.Quaternion(),E=new THREE.Euler(),V=new THREE.Vector3(),EINS=new THREE.Vector3(1,1,1);
-      const add=(g,x,y,z,rx,ry,rz,farbe)=>{g=g.index?g.toNonIndexed():g;{g.computeBoundingBox();const z2=new THREE.Vector3();g.boundingBox.getSize(z2);const l=z2.x>=z2.y&&z2.x>=z2.z?0:z2.y>=z2.z?1:2,p=g.attributes.position.array,ar=farbe===EISEN?2:farbe===HOLZ||farbe===DUNKEL?0:1,zu=(G4.length*.13)%9;for(let k=0;k<p.length;k+=3)G4.push(p[k+l],p[k+(l+1)%3]+p[k+(l+2)%3],ar,zu);}g.applyMatrix4(M.compose(V.set(x,y,z),Q.setFromEuler(E.set(rx,ry,rz)),EINS));const a=g.attributes.position.array,n=g.attributes.normal.array,c=new THREE.Color(farbe).convertSRGBToLinear(),v=.82+.36*tz_();for(let k=0;k<a.length;k+=3){P.push(a[k],a[k+1],a[k+2]);N.push(n[k],n[k+1],n[k+2]);C.push(c.r*v,c.g*v,c.b*v);}g.dispose();};
-      return{kasten:(b,h_,t,x,y,z,f,rx,ry,rz)=>add(new THREE.BoxGeometry(b,h_,t),x,y,z,rx||0,ry||0,rz||0,f),
-        rad:(r,d,x,y,z)=>{add(new THREE.CylinderGeometry(r,r,d,12),x,y,z,0,0,PI/2,DUNKEL);add(new THREE.CylinderGeometry(r*.28,r*.28,d+.14,8),x,y,z,0,0,PI/2,EISEN);},
-        kegel:(r,h_,x,y,z,f)=>add(new THREE.ConeGeometry(r,h_,8),x,y,z,PI/2,0,0,f),
-        netz:()=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));g.setAttribute('aG',new THREE.Float32BufferAttribute(G4,4));const m=new THREE.Mesh(g,hm);m.castShadow=true;m.receiveShadow=true;return m;}};};
+    const{hm,bau}=GERAET,{HOLZ,DUNKEL,EISEN,HAUT,HAUT2,TUCH}=GERAET.F,lg=[],tz_=mulberry(4711);
     const leiter=(Ll,br)=>{const B=bau();for(const s2 of[-br/2,br/2])B.kasten(.2,Ll,.16,s2,Ll/2,0,HOLZ);for(let k=1;k<Ll/.5;k++)B.kasten(br,.11,.11,0,k*.5,0,k%5?HOLZ:DUNKEL);return B.netz();};
     const nei=Math.atan2(1.5,h+1.4),Ll=Math.hypot(1.5,h+1.4),LEITER=leiter(Ll,1.0);
     const teilH=(g,o,x,y,z,rx)=>{o.position.set(x,y,z);o.rotation.x=rx||0;g.add(o);return o;};
@@ -5516,17 +5569,101 @@ varying vec4 vG;float gh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*4375
     fm.frustumCulled=false;fm.renderOrder=3;scene.add(fm);m.userData.feuer=fm;}
   return m;
 })();
-const KANONE=(function(){   // Feldgeschütz: Bronzerohr, Lafette mit Sporn, zwei Speichenräder (Rohr zeigt nach +z)
-  const P=[],Nn=[],Cc=[],M=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler();
-  const add=(g,x,y,z,rx,ry,rz,c)=>{g=g.index?g.toNonIndexed():g;q.setFromEuler(e.set(rx,ry,rz));M.compose(new THREE.Vector3(x,y,z),q,new THREE.Vector3(1,1,1));g.applyMatrix4(M);const a=g.attributes.position.array,n=g.attributes.normal.array;for(let k=0;k<a.length;k++){P.push(a[k]);Nn.push(n[k]);}for(let k=0;k<a.length/3;k++)Cc.push(c[0],c[1],c[2]);};
-  const br=[.30,.20,.075],ho=[.105,.075,.045],ei=[.035,.034,.036],Z=THREE.CylinderGeometry;
-  add(new Z(.085,.125,1.75,12),0,.98,.42,PI/2-.05,0,0,br);add(new Z(.112,.105,.10,12),0,1.02,1.27,PI/2-.05,0,0,br);add(new Z(.135,.135,.07,12),0,.955,-.12,PI/2-.05,0,0,br);add(new Z(.128,.128,.05,12),0,.975,.32,PI/2-.05,0,0,br);add(new THREE.SphereGeometry(.10,8,6),0,.935,-.48,0,0,0,br);
-  for(const sg of[-1,1]){add(new THREE.BoxGeometry(.075,.24,1.05),sg*.155,.80,.12,-.06,0,0,ho);add(new THREE.BoxGeometry(.075,.17,1.35),sg*.12,.46,-.92,-.40,sg*.05,0,ho);
-    const rx=sg*.66;add(new THREE.TorusGeometry(.62,.045,6,20),rx,.66,.18,0,PI/2,0,ho);add(new THREE.TorusGeometry(.655,.018,4,20),rx,.66,.18,0,PI/2,0,ei);add(new Z(.10,.10,.20,8),rx,.66,.18,0,0,PI/2,ho);for(let k=0;k<6;k++)add(new THREE.BoxGeometry(.045,1.2,.05),rx,.66,.18,k*PI/6,0,0,ho);}
-  add(new Z(.045,.045,1.4,6),0,.66,.18,0,0,PI/2,ei);add(new THREE.BoxGeometry(.34,.10,.12),0,.12,-1.5,0,0,0,ei);
-  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(Nn,3));g.setAttribute('color',new THREE.Float32BufferAttribute(Cc,3));
-  const m=new THREE.InstancedMesh(g,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.6,metalness:.25}),24);m.frustumCulled=false;m.count=0;m.castShadow=m.receiveShadow=true;m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);scene.add(m);return m;
+/* ==== Geschütze (24.12. neu): Balliste, Onager, Blide, Bombarde, Kanone, Haubitze – bewegliche Teile je Geschütz, eigene Mannschaft mit Kurbeln, Laden, Wischen, Zünden ==== */
+const ARTG=(function(){
+  const cap=20,{HOLZ,DUNKEL,EISEN,HAUT,TUCH,SEIL,BRONZE,STEIN}=GERAET.F,mk=g=>{const m=new THREE.InstancedMesh(g,GERAET.hm,cap*4);m.frustumCulled=false;m.count=0;m.castShadow=m.receiveShadow=true;m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);scene.add(m);return m;};
+  const dreh=(pr,s)=>new THREE.LatheGeometry(pr.map(p=>new THREE.Vector2(p[0],p[1])),s||20),B=()=>GERAET.bau();
+  const rad=(r,b,n)=>{const q=B(),R=(pr,f,s)=>q.roh(dreh(pr,s||28),0,0,0,0,0,PI/2,f);R([[r*.86,-b/2],[r,-b/2],[r,b/2],[r*.86,b/2],[r*.86,-b/2]],HOLZ);R([[r,-b/2-.004],[r+.018,-b/2-.004],[r+.018,b/2+.004],[r,b/2+.004]],EISEN);
+    R([[.02,-.17],[.07,-.17],[.085,-.09],[.115,-.04],[.115,.04],[.085,.09],[.07,.17],[.02,.17]],DUNKEL,14);R([[.074,-.16],[.092,-.16],[.092,-.12],[.080,-.12]],EISEN,14);R([[.080,.12],[.092,.12],[.092,.16],[.074,.16]],EISEN,14);
+    for(let k=0;k<n;k++){const a=k/n*TAU;q.zyl(.036,.027,r*.80,0,Math.cos(a)*r*.47,Math.sin(a)*r*.47,HOLZ,a,0,0,6);}return q.geo();};
+  const seite=(pts,d,x,q,f)=>{const s=new THREE.Shape(pts.map(p=>new THREE.Vector2(p[0],p[1]))),g=new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelSize:.012,bevelThickness:.012,bevelSegments:1,steps:1});g.translate(0,0,-d/2);g.rotateY(-PI/2);q.roh(g,x,0,0,0,0,0,f);};   // Umriss (z,y), d Dicke in x
+  const kugeln=(q,x,z,r)=>{for(const[a,b,c]of[[0,0,0],[2,0,0],[1,0,1.73],[1,0,-1.73],[3,0,-1.73],[-1,0,1.73],[1,1.63,.58],[0,1.63,-1.1],[2,1.63,-1.1]].slice(0,9))q.roh(new THREE.IcosahedronGeometry(r,2),x+(a-1)*r,r+b*r,z+c*r,0,0,0,EISEN);};
+  const kiste=(q,x,z)=>{q.balk(.62,.34,.42,x,.20,z,HOLZ);for(const a of[-.22,.22])q.balk(.05,.36,.45,x+a,.20,z,EISEN);q.balk(.66,.05,.46,x,.40,z,DUNKEL);};
+  function rohr(L,r,f,rin){   // Umriss des Rohrs, Achse +y, Stoßboden bei 0
+    const p=[[.001,-r*1.9],[r*.45,-r*1.75],[r*.55,-r*1.35],[r*.28,-r*.95],[r*.34,-r*.7],[r*1.02,-r*.45],[r*1.30,-r*.2],[r*1.30,0],[r*1.12,r*.12]],t=(a,k)=>{const R=r*(1.12-.34*a);p.push([R,L*a-.03],[R*k,L*a-.018],[R*k,L*a+.018],[R,L*a+.03]);};for(let k=0;k<rin.length;k++)t(rin[k],1.13);
+    const e=r*.78;p.push([e,L*.93],[e*1.28,L*.965],[e*1.34,L*.985],[e*1.22,L],[e*.62,L+.004],[e*.58,L*.93]);return dreh(p,24);}
+  const T={};
+  // --- Kanonen: fest = Beiwerk am Boden, ganz = Lafette mit Rohr (Rückstoß), rad = zwei Räder
+  const kan=(o)=>{const q=B(),y=o.y,f=o.f||BRONZE;q.roh(rohr(o.L,o.r,f,o.ringe),0,y,-o.L*.42,PI/2-o.hoch,0,0,f);
+    if(o.zier)for(const s of[-1,1]){q.roh(new THREE.TorusGeometry(.055,.014,6,10,PI),s*.05,y+o.r*1.0+Math.sin(o.hoch)*.1,-.02,0,PI/2,0,f);}
+    q.zyl(o.r*.42,o.r*.42,o.b*2+.16,0,y-.01,.02,f,0,0,PI/2,12);
+    seite(o.wange,.075,o.b,q,HOLZ);seite(o.wange,.075,-o.b,q,HOLZ);for(const s of[-1,1]){q.balk(.02,.045,.34,s*(o.b+.045),y+.055,.02,EISEN,.02);for(const z of[-.35,-.85,.3])q.balk(.018,.22,.04,s*(o.b+.046),y-.13+(z<-.5?-.16:0),z,EISEN);}
+    q.balk(o.b*2+.1,.11,.10,0,y-.20,.42,DUNKEL);q.balk(o.b*2,.10,.12,0,y-.30,-.42,DUNKEL);q.balk(o.b*2+.02,.12,.16,0,.16,o.sporn,DUNKEL);q.balk(o.b*2+.16,.07,.24,0,.10,o.sporn-.06,EISEN);
+    q.balk(1.36,.13,.14,0,o.R,.10,DUNKEL);q.zyl(.035,.035,1.62,0,o.R,.10,EISEN,0,0,PI/2,8);
+    q.zyl(.022,.022,.30,0,y-.20,-o.L*.36,EISEN,0,0,0,8);q.balk(.20,.02,.02,0,y-.32,-o.L*.36,EISEN);q.zyl(.075,.09,.19,.34,o.R-.22,-.18,DUNKEL,0,0,0,12);q.roh(new THREE.TorusGeometry(.075,.007,4,12,PI),.34,o.R-.13,-.18,0,0,0,EISEN);
+    q.roh(new THREE.TorusGeometry(.085,.016,5,14),-(o.b+.09),y-.24,-.62,0,PI/2,.2,SEIL);q.zyl(.012,.012,1.5,-(o.b+.07),y-.33,-.55,HOLZ,PI/2-.32,0,0,6);
+    const h=B();kugeln(h,1.95,-1.15,.075);kiste(h,-1.9,-1.9);if(o.fass){h.roh(dreh([[.001,0],[.17,0],[.205,.12],[.215,.25],[.205,.38],[.17,.50],[.001,.50]],16),-1.25,0,-2.3,0,0,0,HOLZ);for(const y2 of[.09,.41])h.roh(dreh([[.196,-.02],[.212,-.02],[.212,.02],[.196,.02]],16),-1.25,y2,-2.3,0,0,0,EISEN);}
+    return{fest:mk(h.geo()),ganz:mk(q.geo()),rad:mk(rad(o.R,o.rb,o.n)),R:o.R,rx:.70,rz:.10,mund:[o.L*.58*Math.cos(o.hoch),y+o.L*.58*Math.sin(o.hoch)],rueck:o.rueck};};
+  const W4=[[.62,.92],[.60,1.06],[.18,1.10],[.12,1.02],[-.10,1.02],[-.18,1.08],[-.62,.98],[-1.02,.70],[-1.78,.24],[-1.98,.16],[-2.02,.05],[-1.80,.06],[-1.20,.32],[-.55,.62],[.10,.72],[.52,.78]];
+  const def={
+    kanone4:()=>kan({L:1.72,r:.125,y:1.06,hoch:.05,b:.155,R:.70,rb:.075,n:12,sporn:-1.88,rueck:.85,zier:1,ringe:[.18,.36,.52,.72],wange:W4}),
+    haubitze:()=>kan({L:1.02,r:.165,y:1.08,hoch:.30,b:.20,R:.70,rb:.075,n:12,sporn:-1.88,rueck:.70,zier:1,ringe:[.22,.5],wange:W4}),
+    kanone3:()=>kan({L:2.55,r:.150,y:1.02,hoch:.045,b:.185,R:.72,rb:.10,n:10,sporn:-2.10,rueck:.65,zier:1,fass:1,ringe:[.10,.22,.34,.46,.60,.74],wange:[[.80,.84],[.80,1.04],[.20,1.08],[.10,.98],[-.10,.98],[-.20,1.06],[-1.10,.92],[-1.60,.60],[-2.10,.30],[-2.26,.18],[-2.26,.04],[-1.9,.05],[-1.0,.44],[0,.66],[.6,.70]]}),
+    kanone3o:()=>kan({L:2.9,r:.185,y:1.02,hoch:.045,b:.22,R:.74,rb:.12,n:8,sporn:-2.10,rueck:.55,zier:1,fass:1,ringe:[.06,.16,.30,.44,.58,.72,.84],wange:[[.80,.84],[.80,1.04],[.20,1.08],[.10,.98],[-.10,.98],[-.20,1.06],[-1.10,.92],[-1.60,.60],[-2.10,.30],[-2.26,.18],[-2.26,.04],[-1.9,.05],[-1.0,.44],[0,.66],[.6,.70]]}),
+    bombarde(){const q=B();   // geschmiedete Stäbe und Reifen in einem Balkenbett
+      const p=[[.001,-1.30],[.13,-1.30],[.16,-1.24],[.16,-.62],[.20,-.58],[.21,-.40]];for(let k=0;k<11;k++){const y=-.34+k*.155;p.push([.215,y],[.250,y+.012],[.250,y+.055],[.215,y+.067]);}p.push([.27,1.40],[.29,1.44],[.28,1.50],[.16,1.51],[.155,1.30]);q.roh(dreh(p,22),0,.78,0,PI/2-.10,0,0,EISEN);
+      for(const s of[-1,1]){q.balk(.24,.30,3.1,s*.31,.44,-.15,HOLZ);for(const z of[-1.2,-.3,.6,1.1])q.balk(.27,.33,.06,s*.31,.44,z,EISEN);q.balk(.20,.95,.20,s*.52,.60,-1.35,DUNKEL,.25);}
+      q.balk(1.0,.24,.26,0,.20,1.05,DUNKEL);q.balk(1.0,.24,.26,0,.20,-1.25,DUNKEL);q.balk(1.1,.40,.34,0,.62,-1.62,DUNKEL);for(const z of[-.55,.35])q.roh(new THREE.TorusGeometry(.30,.030,6,20,PI*1.1),0,.70+z*.10,z,0,0,-.16,SEIL);
+      const h=B();for(const s of[-1,1]){h.balk(.16,2.1,.16,s*1.0,1.05,1.95,DUNKEL);h.balk(.12,2.2,.12,s*1.0,.85,1.35,DUNKEL,-.62);}for(let k=0;k<7;k++)if(k!==3)h.balk(.27,1.55,.07,-.84+k*.28,1.42,2.02,k%2?HOLZ:DUNKEL,-.10);h.balk(2.1,.10,.10,0,2.0,2.0,DUNKEL);h.balk(2.1,.10,.10,0,1.25,2.08,DUNKEL);
+      for(const[a,b,c]of[[0,0,0],[.36,0,.06],[.17,.29,.03],[.16,0,.33]])h.roh(new THREE.IcosahedronGeometry(.165,2),1.6+a,.165+b,-1.3+c,0,0,0,STEIN);kiste(h,-1.9,-1.8);
+      return{fest:mk(h.geo()),ganz:mk(q.geo()),mund:[1.5,.95],rueck:.28};},
+    balliste(){const q=B();   // Torsionsrahmen auf Dreibein, Schieber und Winde
+      q.zyl(.075,.065,1.05,0,.72,0,HOLZ,0,0,0,10);for(let k=0;k<3;k++){const a=k*TAU/3+PI;q.balk(.09,1.15,.09,Math.sin(a)*.38,.42,Math.cos(a)*.38,HOLZ,Math.cos(a)*-.72,0,Math.sin(a)*.72);}q.zyl(.11,.11,.12,0,1.24,0,BRONZE);
+      q.balk(.17,.14,2.15,0,1.36,-.35,HOLZ);for(const s of[-1,1])q.balk(.035,.07,2.05,s*.085,1.46,-.33,EISEN);q.balk(1.30,.10,.26,0,1.16,.52,HOLZ);q.balk(1.30,.10,.26,0,1.74,.52,HOLZ);
+      for(const s of[-1,1]){for(const x of[.24,.60])q.balk(.07,.56,.24,s*x,1.45,.52,DUNKEL);q.balk(.02,.50,.20,s*.642,1.45,.52,BRONZE);q.zyl(.095,.095,.72,s*.42,1.45,.52,SEIL,0,0,0,14);for(const y of[1.08,1.82]){q.roh(dreh([[.05,-.03],[.135,-.03],[.140,.0],[.120,.035],[.05,.035]],16),s*.42,y,.52,0,0,0,BRONZE);q.balk(.24,.03,.035,s*.42,y+(y>1.4?.045:-.045),.52,EISEN);}q.balk(1.2,.012,.27,0,1.45+s*.348,.52,EISEN);}
+      q.zyl(.06,.06,.44,0,1.36,-1.32,DUNKEL,0,0,PI/2,10);for(const s of[-1,1]){for(let k=0;k<2;k++)q.balk(.03,.52,.045,s*.25,1.36,-1.32,HOLZ,k*PI/2+.4);q.balk(.06,.22,.20,s*.13,1.38,-1.30,DUNKEL);}
+      const h=B();for(let k=0;k<7;k++){h.zyl(.018,.018,.95,1.55+k*.05,.20+(k%2)*.045,-.9,HOLZ,PI/2,.05*(k-3),0,6);h.roh(new THREE.ConeGeometry(.03,.12,4),1.55+k*.05,.20+(k%2)*.045,-.38,PI/2,0,0,EISEN);}for(const z of[-1.2,-.6]){h.balk(.55,.06,.06,1.7,.12,z,DUNKEL);}
+      const a=B();a.zyl(.050,.030,.66,.33,0,0,HOLZ,0,0,-PI/2,8);a.roh(new THREE.TorusGeometry(.036,.012,5,8),.645,0,0,0,PI/2,0,EISEN);a.balk(.03,.055,.055,.12,0,0,EISEN);
+      const b=B();b.zyl(.020,.020,1.0,0,0,.50,HOLZ,PI/2,0,0,7);b.roh(new THREE.ConeGeometry(.036,.17,4),0,0,1.08,PI/2,0,0,EISEN);for(let k=0;k<3;k++)b.balk(.006,.075,.18,Math.sin(k*2.09)*.04,Math.cos(k*2.09)*.04,.10,TUCH,0,0,-k*2.09);b.balk(.10,.035,.30,0,-.035,.02,DUNKEL);
+      const s=B();s.zyl(.013,.013,1,0,0,.5,SEIL,PI/2,0,0,6);return{fest:mk(h.geo()),ganz:mk(q.geo()),arm:mk(a.geo()),bolz:mk(b.geo()),seil:mk(s.geo()),mund:[1.2,1.5],rueck:.03};},
+    onager(){const q=B();
+      for(const s of[-1,1]){q.balk(.17,.26,3.0,s*.55,.46,-.25,HOLZ);q.balk(.15,1.55,.17,s*.55,1.30,.82,HOLZ,.10);q.balk(.11,1.45,.12,s*.55,1.02,.30,DUNKEL,.80);for(const z of[-1.5,-.4,1.0])q.balk(.19,.28,.05,s*.55,.46,z,EISEN);q.roh(dreh([[.05,-.04],[.20,-.04],[.21,.0],[.18,.05],[.05,.05]],18),s*.67,.50,.22,0,0,s*-PI/2,BRONZE);q.balk(.05,.36,.04,s*.74,.50,.22,EISEN);}
+      for(const z of[-1.55,-.75,1.05])q.balk(1.0,.18,.16,0,.42,z,DUNKEL);q.balk(1.34,.20,.20,0,2.02,.90,HOLZ);q.zyl(.17,.17,.86,0,1.86,.74,HAUT,0,0,PI/2,12);for(const x of[-.3,0,.3])q.roh(new THREE.TorusGeometry(.175,.016,5,14),x,1.86,.74,0,PI/2,0,SEIL);
+      q.zyl(.13,.13,1.02,0,.50,.22,SEIL,0,0,PI/2,14);q.zyl(.085,.085,1.24,0,.66,-1.42,DUNKEL,0,0,PI/2,10);for(const s of[-1,1]){q.balk(.10,.36,.22,s*.55,.66,-1.42,DUNKEL);for(let k=0;k<2;k++)q.zyl(.022,.018,.86,s*.72,.66,-1.42,HOLZ,k*PI/2+.5,0,0,7);q.roh(new THREE.CylinderGeometry(.12,.12,.03,14),s*.64,.66,-1.42,0,0,PI/2,EISEN);}
+      const a=B();a.zyl(.085,.050,1.86,0,.93,0,HOLZ,0,0,0,10);for(const y of[.35,.8,1.3])a.roh(dreh([[.05,-.03],[.095-.02*y,-.03],[.095-.02*y,.03],[.05,.03]],12),0,y,0,0,0,0,y>1?EISEN:SEIL);a.roh(new THREE.SphereGeometry(.17,14,6,0,TAU,0,PI*.5),0,1.90,.05,PI*.5,0,0,DUNKEL);a.balk(.30,.05,.05,0,1.72,0,EISEN);
+      const st=B();{const g=new THREE.IcosahedronGeometry(.135,2),p=g.attributes.position;for(let i=0;i<p.count;i++){const k=1+.10*Math.sin(p.getX(i)*31+p.getY(i)*17)+.07*Math.sin(p.getZ(i)*43);p.setXYZ(i,p.getX(i)*k,p.getY(i)*k,p.getZ(i)*k);}g.computeVertexNormals();st.roh(g,0,0,0,0,0,0,STEIN);}
+      const s=B();s.zyl(.018,.018,1,0,0,.5,SEIL,PI/2,0,0,6);const h=B();for(const[x,y,z]of[[0,.13,0],[.29,.13,.05],[.13,.13,.27],[.42,.13,.31],[.16,.35,.12]])h.roh(new THREE.IcosahedronGeometry(.14,1),1.5+x,y,-.6+z,x*9,z*7,0,STEIN);
+      return{fest:mk(h.geo()),ganz:mk(q.geo()),rad:mk(rad(.42,.09,8)),R:.42,rx:.78,rz:.9,rz2:-1.2,arm:mk(a.geo()),stein:mk(st.geo()),seil:mk(s.geo()),mund:[.9,2.6],rueck:.10,onager:1};},
+    blide(){const q=B(),H0=3.7;
+      for(const s of[-1,1]){q.balk(.24,.24,5.4,s*.85,.14,-.55,HOLZ);q.balk(.20,4.0,.22,s*.74,1.95,.85,HOLZ,-.40,0,s*.06);q.balk(.20,4.0,.22,s*.74,1.95,-.75,HOLZ,.40,0,s*.06);q.balk(.18,3.6,.20,s*.70,1.85,.05,DUNKEL,0,0,s*.06);q.balk(.12,.14,1.75,s*.72,1.7,.05,DUNKEL);q.balk(.10,2.2,.12,s*1.35,1.0,.05,DUNKEL,0,0,s*.50);q.balk(.34,.30,.40,s*.62,H0+.02,.05,DUNKEL);q.balk(.36,.05,.42,s*.62,H0+.19,.05,EISEN);q.balk(.5,.16,.16,s*1.55,.12,.05,DUNKEL);}
+      for(const z of[-3.1,-1.7,.05,1.95])q.balk(1.95,.20,.22,0,.18,z,DUNKEL);q.zyl(.085,.085,1.62,0,H0,.05,EISEN,0,0,PI/2,12);for(let k=0;k<4;k++)q.balk(.17,.06,3.1,-.27+k*.18,.32,-1.2,HOLZ);
+      q.zyl(.12,.12,1.75,0,.62,-2.85,DUNKEL,0,0,PI/2,12);for(const s of[-1,1]){q.balk(.14,.72,.30,s*.86,.48,-2.85,DUNKEL);for(let k=0;k<3;k++)q.zyl(.026,.022,1.25,s*1.0,.62,-2.85,HOLZ,k*PI/3+.3,0,0,7);}
+      const a=B();a.zyl(.17,.075,6.3,0,1.75,0,HOLZ,0,0,0,10);for(let k=0;k<8;k++)a.roh(dreh([[.05,-.05],[.186-.0125*(k*.75),-.05],[.186-.0125*(k*.75),.05],[.05,.05]],12),0,-1.1+k*.78,0,0,0,0,k%2?EISEN:SEIL);a.balk(.40,.34,.36,0,0,0,DUNKEL);a.zyl(.05,.05,.7,0,-1.32,0,EISEN,0,0,PI/2,8);a.zyl(.02,.012,.24,0,4.98,0,EISEN,0,0,0,6);
+      const g=B();for(const s of[-1,1])g.balk(.07,1.05,.12,s*.30,-.50,0,EISEN);g.balk(1.15,1.10,1.10,0,-1.35,0,HOLZ);for(const y of[-.88,-1.35,-1.82])g.balk(1.21,.10,1.16,0,y,0,EISEN);for(const s of[-1,1])g.balk(.10,1.12,1.18,s*.55,-1.35,0,DUNKEL);for(let k=0;k<9;k++)g.roh(new THREE.IcosahedronGeometry(.19+.05*(k%3),0),-.36+(k%3)*.36,-.80,-.34+((k/3)|0)*.34,k,k*2,0,STEIN);
+      const st=B();st.roh(new THREE.IcosahedronGeometry(.23,1),0,0,0,0,0,0,STEIN);st.roh(new THREE.TorusGeometry(.235,.018,5,16),0,0,0,PI/2,0,0,HAUT);const s=B();s.zyl(.020,.020,1,0,0,.5,SEIL,PI/2,0,0,6);const h=B();for(const[x,y,z]of[[0,.22,0],[.48,.22,.08],[.22,.22,.45],[.68,.22,.5],[.28,.58,.2]])h.roh(new THREE.IcosahedronGeometry(.23,1),2.0+x,y,-2.2+z,x*9,z*7,0,STEIN);
+      return{fest:mk(h.geo()),ganz:mk(q.geo()),arm:mk(a.geo()),gew:mk(g.geo()),stein:mk(st.geo()),seil:mk(s.geo()),mund:[1.2,8.2],rueck:.05,blide:1,H0};}
+  };
+  // Mannschaft: [x,z,Blick] in Ruhe, beim Laden, beim Marsch
+  const PL={kan:[[-.62,-1.55,.35],[1.35,.25,-1.2],[1.75,-1.75,.2]],kanL:[[-.62,-1.55,.35],[.30,2.55,PI],[1.95,-1.70,0]],balliste:[[-.95,-.75,1.2],[0,-1.98,0],[1.45,-1.25,.2]],onager:[[-1.15,-1.1,.9],[0,-2.02,0],[1.6,-1.25,.1]],blide:[[-1.75,-1.3,1.2],[0,-3.45,0],[2.15,-2.75,.1]]};
+  const m=new THREE.Matrix4(),b=new THREE.Matrix4(),a=new THREE.Matrix4(),va=new THREE.Vector3(),vb=new THREE.Vector3(),qu=new THREE.Quaternion(),eu=new THREE.Euler(),ei=new THREE.Vector3(1,1,1),ZA=new THREE.Vector3(0,0,1);
+  const setz=(t,M)=>{if(t.count<cap*4)t.setMatrixAt(t.count++,M);},teil=(t,x,y,z,rx,ry,rz,k)=>{a.compose(va.set(x,y,z),qu.setFromEuler(eu.set(rx,ry||0,rz||0)),ei);if(k)a.multiply(k);setz(t,m.multiplyMatrices(b,a));};
+  const seil=(t,x0,y0,z0,x1,y1,z1)=>{va.set(x1-x0,y1-y0,z1-z0);const l=va.length()||.01;qu.setFromUnitVectors(ZA,va.multiplyScalar(1/l));a.compose(vb.set(x0,y0,z0),qu,va.set(1,1,l));setz(t,m.multiplyMatrices(b,a));};
+  const wt=x=>x<=0?0:x>=1?1:x*x*(3-2*x),ruck=x=>{const n=9,f=x*n%1;return(Math.floor(x*n)+wt(f*1.6))/n;};   // Winde: ruckweise mit Sperrklinke
+  function zeichne(q,g){   // ein Geschütz g an Stelle q (x,z,r) – t: Sekunden seit dem Schuss (negativ = gleich)
+    const G_=T[g]||(T[g]=def[g]()),t=spielzeit-(q.tS==null?-99:q.tS),D=q.dauer||10,re=t<0||t>5?0:t<.10?wt(t/.10):t<1.1?1:1-wt((t-1.1)/2.6),rz=-re*G_.rueck,ni=t>0&&t<.5?Math.sin(t*12)*Math.exp(-t*7)*.05:0,kip=G_.arm?0:-ni*1.4;
+    qu.setFromEuler(eu.set(0,q.r,0));const c=Math.cos(q.r),s=Math.sin(q.r);b.compose(va.set(q.x,H(q.x,q.z),q.z),qu,ei);if(!q.fahrt)setz(G_.fest,b);
+    b.compose(va.set(q.x+s*rz,H(q.x+s*rz,q.z+c*rz),q.z+c*rz),qu,ei);teil(G_.ganz,0,0,0,kip,0,0);
+    if(G_.rad)for(const x of[-1,1])for(const z of G_.rz2?[G_.rz,G_.rz2]:[G_.rz])teil(G_.rad,x*G_.rx,G_.R,z,((q.weg||0)+rz)/G_.R,0,0);
+    const sp=t<0?1:t<D*.18?0:t<D*.72?ruck((t-D*.18)/(D*.54)):1;   // Spannung 0..1
+    if(G_.bolz){const lo=t>=0&&t<.07?1-t/.07:0,p=t>=0&&t<.07?lo:sp,w=.10+.88*p,L=.645,zn=.52-L*Math.sin(w)-1.02*p*.9-.03,tx=.42+L*Math.cos(w),tz=.52-L*Math.sin(w);for(const x of[-1,1]){teil(G_.arm,x*.42,1.45,.52,0,x>0?w:PI-w,0);seil(G_.seil,x*tx,1.47,tz,0,1.50,zn);}if(sp>.98&&t<0||t>D*.80)teil(G_.bolz,0,1.525,zn,0,0,0);}
+    if(G_.onager){const p=t>=-.10&&t<.03?1-Math.pow((t+.10)/.13,1.7):t<-.10?1:sp,w=.14-1.60*p+(t>0&&t<1.2?Math.sin(t*24)*Math.exp(-t*4.5)*.12:0),y=.50+1.88*Math.cos(w),z=.22+1.88*Math.sin(w);teil(G_.arm,0,.50,.22,w,0,0);if(p>.02&&(t>.2||t<-.1))seil(G_.seil,0,y-.1,z,0,.70,-1.42);if(t<-.02||t>D*.82)teil(G_.stein,0,y+.10,z+.02,0,0,0);}
+    if(G_.blide){const H0=G_.H0,p=t>=-.62&&t<.25?1-Math.pow((t+.62)/.87,1.9):t<-.62?1:sp,nach=t>0&&t<4?Math.sin((t-.1)*3.4)*Math.exp(-t*1.1)*.26:0,w=.18-2.42*p+nach,cy=Math.cos(w),sy=Math.sin(w),ty=H0+4.95*cy,tz=.05+4.95*sy;teil(G_.arm,0,H0,.05,w,0,0);teil(G_.gew,0,H0-1.32*cy,.05-1.32*sy,nach*.9,0,0);
+      if(t<-.62||t>D*.74){const z=.05;for(const x of[-.10,.10])seil(G_.seil,0,ty,tz,x,.55,z-.2);if(t<-.62||t>D*.84)teil(G_.stein,0,.60,z-.2,0,0,0);}
+      else if(t<0){const u=(t+.62)/.62,an=w-1.5+3.0*u*u;for(const x of[-.06,.06])seil(G_.seil,0,ty,tz,x,ty+1.7*Math.cos(an),tz+1.7*Math.sin(an));teil(G_.stein,0,ty+1.8*Math.cos(an),tz+1.8*Math.sin(an),0,0,0);}
+      else seil(G_.seil,0,ty,tz,0,ty-1.7*Math.cos(nach*2),tz+1.7*Math.sin(nach*2));
+      if(t>D*.18&&t<D*.72)seil(G_.seil,0,ty,tz,0,.70,-2.85);}
+  }
+  return{T,PL,zeichne,neu(){for(const k in T)for(const n in T[k])if(T[k][n].isInstancedMesh)T[k][n].count=0;},fertig(){for(const k in T)for(const n in T[k]){const o=T[k][n];if(o.isInstancedMesh){o.visible=o.count>0;o.instanceMatrix.needsUpdate=true;}}},mund:g=>(T[g]||(T[g]=def[g]())).mund};
 })();
+const artTakt=(u,g)=>{const q=u.gun&&u.gun[g];if(!q||q.tS==null)return null;const t=spielzeit-q.tS;return t<0||t>q.dauer?null:t/q.dauer;};   // Fortschritt des Ladens 0..1, sonst null
+function artPlatz(u,s){   // Platz, Blick und Tätigkeit eines Kanoniers -> [x,z,Blick,Clip]
+  const A=u.def.art,c=A.crew,g=(s/c)|0,k=s%c,x0=(g-(A.guns-1)/2)*ART_ABST,mar=u.hasDest&&phase==='schlacht';
+  if(!A.geraet)return[x0+(k-1)*1.6,k===0?-.6:0,0,null];
+  if(mar)return[x0+[-.55,.55,1.7][k%3],(A.kan?-2.5:A.geraet==='blide'?-3.9:-2.2)+(k===2?1.2:0),0,k<2?C.schieben:null];
+  const p=phase==='schlacht'&&u.mun>0?artTakt(u,g):null,L=A.kan&&p!==null&&p>.24&&p<.78,P=ARTG.PL[A.kan?(L?'kanL':'kan'):A.geraet],o=P[k%3];let cl=null;
+  if(p!==null){if(k===1)cl=A.kan?(L&&p>.30?C.wischen:null):p>.18&&p<.72?C.kurbeln:null;else if(k===2)cl=p>.10&&p<.84?C.laden:null;else if(p>.45&&p<.72)cl=C.heben;}
+  return[x0+o[0],o[1],o[2],cl];
+}
 async function paketLaden(id,i,n,ladeBar){
   return figurLaden(id,i,n,ladeBar);
 }
@@ -5633,10 +5770,10 @@ function abbau(){   // Szene, Geometrien, Texturen, Ton, Zuhörer freigeben; gem
 if(OPT.standalone){try{if(new URLSearchParams(location.search).get('verst')==='1')for(const g of GEFECHTE)for(const sd of [0,1]){
   const L=g.einheiten.filter(d=>d.s===sd&&d.tag!=='gen'&&(d.rolle==='sword'||d.rolle==='spear'));
   for(let k=0;k<2&&L.length;k++)g.einheiten.push(Object.assign({},L[k%L.length],{x:k?60:-60,z:sd?96:-96,verst:{t:60+20*k,rand:k?'rechts':'links'}}));}}catch(e){console.warn(e);}}
-/* Testseite ?art=1 (R6): jedes Gefecht bekommt je Seite eine Artillerie-Einheit (Torsionsgeschütze) hinter der Linie, seitlich versetzt */
-if(OPT.standalone){try{if(new URLSearchParams(location.search).get('art')==='1')for(const g of GEFECHTE)for(const sd of [0,1]){
+/* Testseite ?art=<Epoche>,<Variante>,<Kultur> (R6): jedes Gefecht bekommt je Seite eine Artillerie-Einheit (Torsionsgeschütze) hinter der Linie, seitlich versetzt */
+if(OPT.standalone){try{if(new URLSearchParams(location.search).get('art'))for(const g of GEFECHTE)for(const sd of [0,1]){
   const b=g.einheiten.find(d=>d.s===sd&&d.tag!=='gen'&&d.rolle==='sword')||g.einheiten.find(d=>d.s===sd);if(!b)continue;
-  g.einheiten.push({s:sd,volk:b.volk,kultur:b.kultur,rolle:'art',epoche:0,x:sd?-110:110,z:sd?112:-112});}}catch(e){console.warn(e);}}
+  const q=new URLSearchParams(location.search).get('art').split(',');g.einheiten.push({s:sd,volk:b.volk,kultur:q[2]||b.kultur,rolle:'art',variante:q[1]||undefined,epoche:+q[0],x:sd?-110:110,z:sd?112:-112});}}catch(e){console.warn(e);}}
 if(OPT.standalone)laden().catch(e=>{$('ladez').textContent='Fehler: '+e.message;console.error(e);});
 
 /* Test-Schnittstelle (Testseite: window.SCHLACHT; Hauptspiel: ESCH.api) */
