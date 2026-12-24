@@ -374,3 +374,4 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - **v341 (24.12.):** Stadtviertel, Verbindungen, Beinamen. Bekannt: `truppenbau_t` „Forschungskarten zeigen das Gebäude“ schlägt schon seit v338 oder früher fehl.
 - **v342 (24.12.):** Festungsteile auf der Karte für alle Kulturen, eigene Stadttruppe je Hauptort.
 - **v343 (24.12.):** Gehöfte neu (`HOFB`, `hofMat`, `hofBauen`), Fernberge mit Rippen und Licht, Fernboden mit Wald und Wiesen.
+- **v344 (24.12.):** Kamel als eigenes Reittier (`K_kamel`, `b2_kamel`), Streitwagen (`WAGEN`: Gespann, nachlaufender Wagen, Lenker, Sturz), höchstens 10 Wagen je Einheit, KI-Wagen fahren Schützen nieder. Karte: `_kam`-Figuren. Test `wagen_t`.

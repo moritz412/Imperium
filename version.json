@@ -1,5 +1,5 @@
 {
-"version": "v239-56be9ccaee",
+"version": "v240-e483e5c881",
 "files": {
 "img/boden_luft.webp": "52fb55c803c4020b",
 "img/berge.webp": "94c0f4e6ad362704",
@@ -155,6 +155,7 @@
 "proto/figuren/b2_bogen.json": "752a775aa3c2c4bb",
 "proto/figuren/b2_elefant.json": "4363fea975d659f5",
 "proto/figuren/b2_geschuetz.json": "e6f30d501e433f2f",
+"proto/figuren/b2_kamel.json": "c4681a03f5d9c2b1",
 "proto/figuren/b2_lang.json": "84df7f959b549ec9",
 "proto/figuren/b2_muskete.json": "38c86c7ee69e7ee1",
 "proto/figuren/b2_pferd.json": "a5ba1d3bcd489505",
@@ -286,6 +287,10 @@
 "proto/figuren/f2_G6_mann_a.webp": "894f73f374fff036",
 "proto/figuren/f2_G6_mann_n.webp": "46e8b234bd0e8504",
 "proto/figuren/f2_G6_mann_r.webp": "ef6fbeec212a6c1c",
+"proto/figuren/f2_K_kamel.json": "d9beb0d3522d6ebb",
+"proto/figuren/f2_K_kamel_a.webp": "825bf790dbfad3c4",
+"proto/figuren/f2_K_kamel_n.webp": "95f8d860dc0ab98b",
+"proto/figuren/f2_K_kamel_r.webp": "97aa64d9faedf0ce",
 "proto/figuren/f2_M1_berserker.json": "733841eef54f8182",
 "proto/figuren/f2_M1_berserker_a.webp": "7100a28da106f676",
 "proto/figuren/f2_M1_berserker_n.webp": "bd4bbb7b59a8abb2",
@@ -557,7 +562,8 @@
 "proto/kf/A1_triarius.json": "b217ceef9e483024",
 "proto/kf/A1_veles.json": "86da86cfe4d1611a",
 "proto/kf/A2_libysch.json": "b79547f9b17dcaf2",
-"proto/kf/A2_numidisch.json": "52abbfa264c7bd3e",
+"proto/kf/A2_numidisch.json": "f8ff3f0acb210373",
+"proto/kf/A2_numidisch_kam.json": "73f101deedab37b3",
 "proto/kf/A3_iberisch.json": "3b7b31acdd67cbc1",
 "proto/kf/A4_balearisch.json": "ed3070742df867eb",
 "proto/kf/A6_adlig.json": "1131ccc2e3a1b744",
@@ -583,7 +589,8 @@
 "proto/kf/M2_ritter.json": "3b6c613be8bd0eff",
 "proto/kf/M2_sergeant.json": "d9cccd3cf872773e",
 "proto/kf/M3_ar_bogen.json": "92ede717ccab1ee0",
-"proto/kf/M3_ar_reiter.json": "9d1761a87398b392",
+"proto/kf/M3_ar_reiter.json": "316a5081b8d1ce64",
+"proto/kf/M3_ar_reiter_kam.json": "7730fb8674688f6e",
 "proto/kf/M3_ar_schwert.json": "0fd0bc89985fe49d",
 "proto/kf/M3_ar_speer.json": "d9663c5e6004c55c",
 "proto/kf/M3_kataphrakt.json": "687f480e028dec57",
@@ -832,6 +839,6 @@
 "proto/ton/s_wurf_1.mp3": "de7bf5abdf6cea59",
 "proto/ton/s_wurf_2.mp3": "88f739c7bad00df0",
 "proto/ton/s_wurf_3.mp3": "b315c140796b30c1",
-"index.html": "13ff0f1f3a7d452e"
+"index.html": "579f18e9b98c3e20"
 }
 }
