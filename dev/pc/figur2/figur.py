@@ -30,7 +30,7 @@ class Figur:
         s.augen = N.fuege(*e); eye = e[0][0]; l = P[g('lips') > .1]; kopf = s.bP[s.bP[:, 2] > 1.58]; nas = s.bP[(np.abs(s.bP[:, 0]) < .01) & (s.bP[:, 2] > 1.585) & (s.bP[:, 2] < 1.64)]
         s.G = dict(auge=np.r_[eye[:, 0].mean(), eye[:, 1].min(), eye[:, 2].mean()], mund=np.r_[0, l[:, 1].min(), l[:, 2].mean()], nase=nas[nas[:, 1].argmin()], top=s.bP[:, 2].max()); s.teile = []
     # Radius um senkrechte Achse (theta 0 = vorn, + = links)
-    SK = None
+    SK = None; marke = 255   # marke: Bitmaske der Looks, in denen neue Teile sichtbar sind (255 = immer)
     def richtig(s, m):
         P, F = m; F = N.tri(F); 
         if P is s.hP: return m
@@ -53,7 +53,7 @@ class Figur:
     def starr(s, b):
         def f(P): W = np.zeros((len(P), len(s.bones))); W[:, s.bones.index(b)] = 1; return W
         return f
-    def teil(s, name, hoch, tief, mal, gew=None, dichte=1., gruppe='koerper', weit=.025): hoch, tief = s.richtig(hoch), s.richtig(tief); s.teile.append(dict(weit=weit, n=name, h=hoch, l=(tief[0], N.tri(tief[1])), mal=mal, gew=gew or s.gew, d=dichte, g=gruppe))
+    def teil(s, name, hoch, tief, mal, gew=None, dichte=1., gruppe='koerper', weit=.025): hoch, tief = s.richtig(hoch), s.richtig(tief); s.teile.append(dict(weit=weit, n=name, h=hoch, l=(tief[0], N.tri(tief[1])), mal=mal, gew=gew or s.gew, d=dichte, g=gruppe, var=s.marke))
 
     # ---------- Haut ----------
     def haut(s, bereiche, **kw):
@@ -112,7 +112,7 @@ class Figur:
                 rock = [u['l'][0][:, 2].min() for u in s.teile if u['g'] == 'koerper' and u['n'] in ('tunika', 'rock', 'gambeson')]
                 if rock: P, F = t['l']; F = N.tri(F); F = F[P[F][:, :, 2].min(1) < min(rock) + .14]; q, F = np.unique(F, return_inverse=True); t['l'] = (P[q], F.reshape(-1, 3))
             if t['g'] != 'koerper' or not any(t['n'].startswith(x) for x in ('haut', 'tunika', 'hose', 'kette', 'schuppen', 'haar', 'haube', 'gambeson')): continue
-            O = [u['l'] for j, u in enumerate(s.teile) if j != i and u['g'] == 'koerper' and any(u['n'].startswith(x) for x in H) and (j > i or (t['n'].startswith('haut'))) and not (t['n'].startswith('hose') and u['n'].startswith('haut'))]
+            O = [u['l'] for j, u in enumerate(s.teile) if j != i and (u['var'] & t['var']) == t['var'] and u['g'] == 'koerper' and any(u['n'].startswith(x) for x in H) and (j > i or (t['n'].startswith('haut'))) and not (t['n'].startswith('hose') and u['n'].startswith('haut'))]
             if not O: continue
             S = N.Strahl(*N.fuege(*O)); P, F = t['l']; F = N.tri(F); n = N.normalen(P, F); c = P[F].mean(1); nc = N.norm(n[F].mean(1)); zu = lambda p, q: S.treffer(p - q * .003, q)[0] < .065
             vp = zu(P, n); fc = zu(c, nc); offen = ~vp; o2 = offen.copy(); o2[F[offen[F].any(1)]] = True; weg = fc & ~o2[F].any(1)

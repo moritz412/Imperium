@@ -412,4 +412,107 @@ def _(f): wald(f); federkranz(f, [(.80, .77, .70)], 3, .22, .3); T.schild(f, .54
 def _(f): wald(f); federkranz(f, [(.80, .77, .70), (.20, .17, .15)], 7, .25, 1.); T.speer(f, 2.7, spitze=.18, breit=.030, schuh=False, fahne=(.55, .16, .10))
 @kit('U1_pl_muskete', 'muskete', 'schwert', 'leer', rasse='as')
 def _(f): wald(f); federkranz(f, [(.80, .77, .70)], 2, .22, .2); beutel(f); muskete(f, lang=1.08)
-def baue(name, ordner): art, r, l, ra, fn = K[name]; f = figur.Figur(ordner, r, l, ra); fn(f); f.art = art; return f
+def morion(f):   # Morion: Kammhelm mit geschwungener Krempe
+    e = lambda p, s=3: L.eisen(p, s, .15, 1.05); T.helm_haube(f, 'eisen', spitz=.80, top=1.83, knauf=0, wangen=False, nackenschutz=0, naht=2, off=.022, rand=False)
+    g = lambda nu, nv: T.schale(f, lambda u, v: u * 2 * np.pi * .9999, lambda u, v: 1.690 + (.060 * np.cos(u * 4 * np.pi) - .012) * v, lambda u, v: .020 + .070 * v, .003, nu, nv); T._k(f, 'krempe', g(64, 6), g(20, 2), lambda p, n: e(p, 5), 1.)
+    def kamm(n): t = np.linspace(.35, 2.8, n); return np.stack([0 * t, T.KY - .112 * np.cos(t), 1.700 + .150 * np.sin(t)], 1)
+    T._k(f, 'kamm', T.schlauch(kamm(30), .019, 8, flach=.35), T.schlauch(kamm(8), .02, 4, flach=.4), lambda p, n: e(p, 7), .9)
+def boerk(f):   # Börk der Janitscharen: hohe weiße Filzmütze, hinten herabfallend
+    m = lambda p, n: L.ueber(L.stoff(p, (.82, .79, .71), False, None, 1.4, 5), L.bronze(p, 3), ss(.030, .024, np.abs(p[:, 2] - 1.705)) * (p[:, 1] < T.KY + .06) * .9)
+    P = lambda n: T.bez((0, T.KY - .006, 1.690), (0, T.KY - .01, 1.86), (0, T.KY + .05, 1.98), (0, T.KY + .17, 1.93), (0, T.KY + .185, 1.70), n=n); r = lambda n: np.interp(np.linspace(0, 1, n), [0, .3, .5, .8, 1], [.103, .100, .085, .062, .055]); T._k(f, 'muetze', T.schlauch(P(30), r(30), 28), T.schlauch(P(8), r(8), 9), m, 1.)
+def lagermuetze(f):   # Feldmütze mit Zipfel
+    pr = [(.104, 1.690), (.110, 1.725), (.104, 1.765), (.070, 1.790), (.001, 1.796)]; drehteil(f, 'muetze', pr, lambda p, n: L.ueber(L.stoff(p, (.62, .60, .56), True, None, 1.4, 5), L.stoff(p, (.74, .18, .12), False), ss(.012, .009, np.abs(p[:, 2] - 1.712)) * 1.))
+# ===== Geschützmannschaften (24.12.): Look 0 Richtschütze mit Lunte bzw. Abzugstab, 1 Wischer/Hebebaum, 2 Kugelträger, 3 Helfer =====
+def werkzeug(f, neu):
+    import looks as K_
+    ax = T.WAFFE; g = f.Gr[0]; h = lambda p, n: L.holz(p, ax, (.44, .31, .18), 3); e = lambda p, n: L.eisen(p, 4)
+    st = lambda a, b, r, m, name, n=4: T._w(f, name, T.schlauch(T.lin(np.array([g + ax * a, g + ax * b]), n * 2), r, 9), T.schlauch(np.array([g + ax * a, g + ax * b]), r * 1.05, 4), m, .7)
+    with K_.nur(f, 1):
+        st(-.30, .55, .012, h, 'lunte'); 
+        if neu: st(.52, .60, .016, e, 'zwinge'); st(.58, .66, .007, lambda p, n: L.M(len(p), (.55, .10, .03), 0, .9), 'glut', 2)
+        else: st(.52, .60, .020, e, 'haken')
+    with K_.nur(f, 2):
+        st(-.55, 1.35, .016, h, 'stange')
+        if neu: st(1.28, 1.52, .047, lambda p, n: L.haar(p, (.3, .3, 1), (.62, .55, .42), 4), 'wischer')
+        else: st(1.30, 1.42, .024, e, 'spitze')
+@kit('G0_mann', 'geschuetz', 'speer', 'leer')
+def _(f): tunika(f, .58, .55, toenen=True); haut(f, .58, ton='oliv', bart=.5, haar=DUNK); T.guertel(f, breit=.045); T.haarschopf(f, DUNK, .02, strubbel=1.6); T.schuhe(f); T.armreif(f, 'Right'); werkzeug(f, False)
+@kit('G2_mann', 'geschuetz', 'speer', 'leer')
+def _(f): tunika(f, .64, 1.6, toenen=True); T.hose(f, (.36, .30, .20), None, wickel=True); haut(f, .5, bart=.7, haar=BRAUN, bein=False, arm=.42); T.guertel(f, breit=.045); T.haarschopf(f, BRAUN, .04); T.schuhe(f, 'bund', .12); beutel(f); werkzeug(f, True)
+@kit('G3_mann', 'geschuetz', 'speer', 'leer')
+def _(f): rock(f, .70, (.74, .68, .54), knopf=True, weit=.020); T.hose(f, (.40, .34, .25), weit=.010); haut(f, .5, bart=.8, haar=BRAUN, bein=False, arm=.45); T.guertel(f, ab=.024, breit=.05); T.haarschopf(f, BRAUN, .05); filzhut(f); T.schuhe(f, 'stiefel', .24, (.20, .13, .08)); werkzeug(f, True)
+@kit('G4_mann', 'geschuetz', 'speer', 'leer')
+def _(f): rock(f, .80, (.70, .16, .12), kreuz=True); T.hose(f, (.80, .77, .69), weit=.010); haut(f, .5, bart=.3, haar=BRAUN, bein=False, arm=.45); T.haarschopf(f, BRAUN, .0, voll=.012); tschako(f, (.70, .10, .08)); T.schuhe(f, 'stiefel', .40, (.085, .080, .078)); werkzeug(f, True)
+@kit('G5_mann', 'geschuetz', 'speer', 'leer')
+def _(f): kaftan(f, .56, borte=(.76, .62, .30)); T.hose(f, (.60, .54, .42), weit=.010); haut(f, .5, bart=.9, **AR); T.guertel(f, breit=.07, farbe=(.62, .16, .10), schnalle=None); turban(f, (.80, .77, .68)); T.schuhe(f, 'stiefel', .24, (.42, .16, .10)); werkzeug(f, True)
+@kit('G6_mann', 'geschuetz', 'speer', 'leer', rasse='as')
+def _(f): tunika(f, .58, 1.70, toenen=True); T.hose(f, (.30, .26, .24), weit=.010); haut(f, .5, ton='ost', bart=.2, haar=DUNK, bein=False, arm=.44); T.guertel(f, breit=.05, farbe=(.20, .16, .14), schnalle=None); strohhut(f); T.schuhe(f, 'bund', .11); werkzeug(f, True)
+# ===== Neue Einheitenfiguren (24.12.): vorher trugen diese Truppen das Modell einer anderen Einheit =====
+def bloss(f, ton='hell', bart=.5, haar=BRAUN, saum=.60):   # nackter Oberkörper über Hose
+    f.ton = ton; f.haut([('kopf', lambda P, W_: (P[:, 2] > 1.47) & (np.abs(P[:, 0]) < .125) & (P[:, 2] < 1.735), 1250, 1.6), ('rumpf', lambda P, W_: (P[:, 2] > .98) & (P[:, 2] < 1.50) & (np.abs(P[:, 0]) < .26), 950, .95), ('armR', lambda P, W_: (P[:, 0] < -.235) & (P[:, 2] > .8), 850, .95), ('armL', lambda P, W_: (P[:, 0] > .235) & (P[:, 2] > .8), 800, .9)], ton=ton, bart=bart, haarf=haar)
+def kurzrock(f, saum, farbe, toenen=True):
+    h, l = f.gewand(saum=saum, armlang=.5, tief=700, hals=1.055, guertel=1.03); f.SK = None; f.teil('rock', h, l, lambda p, n: L.stoff(p, farbe, toenen, saum), gew=f.rockgew, dichte=.7)
+@kit('A6_speer', 'speer', 'speer')
+def _(f): tunika(f, .66, .85, toenen=True, borte=(.62, .30, .16)); T.hose(f, (.34, .32, .22), (.50, .34, .16)); haut(f, .5, bart=.7, haar=BRAUN, bein=False, arm=.27); T.guertel(f, breit=.04); T.haarschopf(f, BRAUN, .06, voll=.020, strubbel=1.8); schnurrbart(f, BRAUN); T.schuhe(f, 'bund', .10); T.schild(f, .62, 1.10, 'sechseck', zyl=.01, spina=True, mal=m_wirbel(3, W, 3.4), vor=.05, oben=.05); T.speer(f, 2.4, spitze=.36, breit=.055)
+@kit('A6_nackt', 'lang')
+def _(f): T.hose(f, (.30, .34, .40), (.62, .50, .26)); kurzrock(f, .86, (.52, .40, .26)); bloss(f, bart=.25, haar=BLOND); T.guertel(f, breit=.06, platten=8); T.haarschopf(f, (.66, .54, .34), .02, voll=.030, strubbel=3.4); schnurrbart(f, BLOND); torques(f); T.armreif(f, 'Right', metall=True); T.armreif(f, 'Left', metall=True); T.schuhe(f, 'bund', .10); T.schild(f, .58, 1.14, 'oval', zyl=.01, spina=True, mal=m_spirale, vor=.05, oben=.05); T.klinge(f, f.Gr[0], f.d['A_schwert'], FB, .76, .052, 'spatha', knauf='bronze')
+@kit('A6_reiter', 'r_lanze', 'speer')
+def _(f): tunika(f, .62, .85, tief=600, toenen=True); T.hose(f, (.38, .14, .09), (.55, .45, .22)); haut(f, .5, bart=.6, haar=ROTB, bein=False, arm=.27); T.kettenhemd(f, .74, .50, tief=760); T.guertel(f, ab=.026, platten=8); T.helm_haube(f, 'eisen', spitz=.85, top=1.80, knauf=.04, nackenschutz=.05, stirnband=True); T.busch(f, T.bahn_kamm(f, 1.80, .035, 1.2, 2.3), .09, .016, (.12, .10, .09)); schnurrbart(f, ROTB); T.umhang(f, (.50, .40, .26), 1, .80); T.schuhe(f, 'bund', .12); T.schild(f, .74, .74, 'rund', woelb=.03, buckel='rund', rand='bronze', mal=m_wirbel(5, G, 2.8), vor=.045); T.speer(f, 2.7, spitze=.30, breit=.048)
+@kit('A7_hetairos', 'r_lanze', 'speer', 'leer')
+def _(f): tunika(f, .60, .30, tief=620, toenen=True, borte=(.80, .70, .40)); haut(f, .60, ton='oliv', bart=.15, haar=DUNK, arm=.20); T.linothorax(f, farbe=(.82, .78, .68), saum=.80, rand=(.50, .12, .10)); T.guertel(f, ab=.024, breit=.03); boeot(f); T.umhang(f, (.70, .60, .40), 1, .85); T.schuhe(f, 'stiefel', .28, (.30, .19, .11)); T.scheide(f); T.speer(f, 3.4, spitze=.28, breit=.040)
+def boeot(f):   # boiotischer Helm: tief gezogene, geschwungene Krempe
+    T.helm_haube(f, 'bronze', spitz=.92, top=1.79, knauf=0, wangen=False, nackenschutz=0, off=.018, rand=False)
+    g = lambda nu, nv: T.schale(f, lambda u, v: u * 2 * np.pi * .9999, lambda u, v: 1.688 - (.040 + .022 * np.cos(u * 6 * np.pi)) * v, lambda u, v: .016 + .062 * v, .003, nu, nv); T._k(f, 'krempe', g(72, 8), g(22, 2), lambda p, n: L.bronze(p, 5, .25), 1.)
+@kit('M1_berserker', 'lang')
+def _(f): T.hose(f, (.36, .28, .19), None, wickel=True); kurzrock(f, .88, (.34, .25, .16), False); bloss(f, bart=1., haar=ROTB); T.guertel(f, breit=.09, schnalle='eisen'); T.haarschopf(f, ROTB, .08, voll=.026, strubbel=2.6); T.fell(f, (.20, .135, .085)); T.armreif(f, 'Right'); T.armreif(f, 'Left'); T.schuhe(f, 'bund', .14); T.schild(f, .86, .86, 'rund', buckel='rund', mal=m_wirbel(4, S, 2.), vor=.045); T.klinge(f, f.Gr[0], f.d['A_schwert'], FB, .74, .054, 'spatha', knauf='eisen')
+@kit('M2_templer', 'r_lanze', 'speer')
+def _(f):
+    T.hose(f, (.4, .4, .4), None, weit=.010); f.teile[-1]['mal'] = lambda p, n: L.kette(np.arctan2(np.abs(p[:, 0]) - .15, -p[:, 1]) * .07, p[:, 2], p, 4); T.kettenhemd(f, .60, 1.85, tief=900, schulter=False, d=.7); haut(f, .5, bart=.9, bein=False, arm=.46, kopfz=700)
+    h, l = f.gewand(saum=.46, armlang=.12, weit=.034, tief=900, falten=1.2, rockw=(.262, .225))
+    def mal(p, n): m = L.stoff(p, (.84, .82, .76), False, .46); v = p[:, 1] < T.KY; k = np.maximum(linie(p[:, 0], .022, .003) * (np.abs(p[:, 2] - 1.28) < .115), linie(p[:, 2] - 1.31, .022, .003) * (np.abs(p[:, 0]) < .085)) * v; m['c'] = L.mix(m['c'], A(.52, .06, .05), k); return m
+    f.teil('rock', h, l, mal, gew=f.rockgew, dichte=.8); T.guertel(f, ab=.034, breit=.035); T.maschenhaube(f); topfhelm(f); T.umhang(f, (.84, .82, .76), 0, .60); T.schuhe(f, 'bund', .11); T.schild(f, .62, .84, 'dreieck', zyl=.05, buckel=None, grund=(.86, .84, .78), toenen=0, mal=m_kreuz(R), vor=.05); T.speer(f, 3.2, spitze=.22, breit=.038, fahne=(.84, .82, .76))
+def geschlitzt(f, saum, a, b, tief=950):   # geschlitzte Landsknechtstracht: Pluderärmel, Streifen
+    h, l = f.gewand(saum=saum, armlang=1.75, weit=.030, falten=1.5, tief=tief, rockw=(.235, .20))
+    def mal(p, n):
+        m = L.stoff(p, (.62, .60, .56), True, saum); th = np.arctan2(p[:, 0], -p[:, 1]); arm = np.abs(p[:, 0]) > .225; q = np.where(arm, np.abs((np.arctan2(p[:, 1], np.abs(p[:, 0]) - .40) * 1.6) % 1 - .5), np.abs((th * 2.55) % 1 - .5)); s = ss(.24, .21, q); r = np.abs((p[:, 2] / .115) % 1 - .5) < .43; s = s * r
+        m['c'] = L.mix(m['c'], A(*a) * (.75 + .35 * vn(p, 40))[:, None], s); m['k'] = np.where(s > .5, 0, m['k']); m['h'] += .006 * s; return m
+    f.teil('tunika', h, l, mal, gew=f.rockgew, dichte=.85)
+@kit('N1_landsknecht', 'speer', 'speer', 'leer')
+def _(f): geschlitzt(f, .66, (.80, .66, .26), None); T.hose(f, (.72, .60, .28), (.30, .10, .08), weit=.018); haut(f, .5, bart=.95, haar=ROTB, bein=False, arm=.44); brustplatte(f); T.guertel(f, ab=.034, breit=.05); T.haarschopf(f, ROTB, .04); barett(f); T.schuhe(f, 'bund', .09, (.16, .12, .10)); T.scheide(f, seite=1, lang=.52, breit=.05, gurt=False); T.speer(f, 2.3, .42, spitze=.34, breit=.030); hellebarde(f, 2.3)
+def barett(f, farbe=(.42, .08, .07), feder=(.86, .82, .72)):   # breites Barett mit Straußenfedern
+    pr = [(.100, 1.712), (.168, 1.712), (.188, 1.728), (.180, 1.750), (.120, 1.778), (.040, 1.790), (.001, 1.791)]
+    def g(n, r): P, F = T.dreher(T.lin(pr, r) if r > 8 else pr, n, (0, 0, 0)); a = np.arctan2(P[:, 0], P[:, 1] + 1e-6); w = ss(.10, .18, np.hypot(P[:, 0], P[:, 1])); P[:, 2] += w * (.045 * np.sin(a - .5) + .008 * np.sin(a * 7)); return P + [0, T.KY, 0], F
+    T._k(f, 'hut', g(60, 30), g(16, 0), lambda p, n: L.stoff(p, farbe, True, None, 1.4, 5), 1.2)
+    for i, c in enumerate((feder, (.80, .62, .22), feder)): T.feder(f, (.06 + .03 * i, T.KY + .02 + .03 * i, 1.765), .24, .040, .9 + .25 * i, lambda p, n, c=c: T.federmal(p, c), name='hutfeder%d' % i)
+@kit('N1_rodela', 'schwert')
+def _(f): rock(f, .62, (.74, .68, .54), knopf=False, weit=.020); T.hose(f, (.50, .14, .10), (.72, .58, .26), weit=.020); haut(f, .5, ton='oliv', bart=.9, haar=DUNK, bein=False, arm=.45); brustplatte(f); T.guertel(f, ab=.034, breit=.045); T.haarschopf(f, DUNK, .02); morion(f); T.schuhe(f, 'stiefel', .34, (.24, .15, .09)); T.scheide(f, seite=1, lang=.78, breit=.034, gurt=False, beschlag='eisen'); T.schild(f, .62, .62, 'rund', woelb=.06, buckel='rund', rand='eisen', grund=(.46, .46, .47), toenen=0, mal=m_stern(12, (.62, .50, .26)), vor=.045); T.klinge(f, f.Gr[0], f.d['A_schwert'], FB, .82, .034, 'spatha', knauf='eisen')
+@kit('N1_janitschar', 'muskete', 'schwert', 'leer')
+def _(f): kaftan(f, .40, borte=(.80, .66, .30)); T.hose(f, (.66, .20, .13), weit=.014); haut(f, .5, bart=.0, **AR); schnurrbart(f, DUNK); T.guertel(f, breit=.09, farbe=(.80, .66, .30), schnalle=None); boerk(f); T.schuhe(f, 'stiefel', .30, (.62, .36, .12)); T.scheide(f, seite=1, lang=.60, breit=.040, gurt=False, neig=.3); bandelier(f); muskete(f, lang=1.10)
+def saebel(f, lang=.86, breit=.034, krumm=.10, form='dao'): T.klinge(f, f.Gr[0], T.WAFFE, T.norm(np.cross(T.WAFFE, [1., 0, 0])), lang, breit, form, krumm=krumm, knauf='bronze', parier=.05)
+def schnuere(m, p, farbe=(.84, .78, .58)):   # Husaren-Verschnürung auf der Brust
+    v = p[:, 1] < T.KY; q = ss(.0075, .0050, np.abs(((p[:, 2] + .06 * np.abs(p[:, 0])) % .030) - .015)) * (np.abs(p[:, 0]) < .125) * (p[:, 2] > 1.06) * (p[:, 2] < 1.45) * v; m['c'] = L.mix(m['c'], A(*farbe), q); m['h'] += .004 * q; m['k'] = np.where(q > .5, 0, m['k']); return m
+@kit('N2_husar', 'r_lanze', 'speer', 'leer')
+def _(f):
+    rock(f, .92, (.80, .70, .40), kreuz=False, knopf=False, weit=.014); alt = f.teile[-1]['mal']; f.teile[-1]['mal'] = lambda p, n: schnuere(alt(p, n), p); T.hose(f, (.60, .16, .12), weit=.010); haut(f, .5, bart=.2, haar=BRAUN, bein=False, arm=.45); schnurrbart(f, BRAUN); T.guertel(f, ab=.024, breit=.075, farbe=(.76, .22, .14), schnalle=None); T.haarschopf(f, BRAUN, .03, voll=.012); kolpak(f); dolman(f); T.schuhe(f, 'stiefel', .42, (.075, .070, .068)); T.scheide(f, lang=.80, breit=.036, gurt=False, beschlag='bronze', neig=.3); saebel(f)
+def kolpak(f):   # Pelzmütze mit Beutel und Stutz
+    pr = [(.104, 1.668), (.118, 1.70), (.126, 1.78), (.122, 1.855), (.090, 1.872), (.001, 1.874)]; drehteil(f, 'baer', pr, lambda p, n: L.haar(p, np.stack([0 * p[:, 0], 0 * p[:, 0] - .2, 0 * p[:, 0] - 1], 1), (.10, .075, .058), 5), 1.08)
+    P = lambda n: T.bez((0, T.KY, 1.87), (.10, T.KY, 1.90), (.17, T.KY + .02, 1.80), (.150, T.KY + .02, 1.70), n=n); r = lambda n: np.interp(np.linspace(0, 1, n), [0, .4, 1], [.07, .045, .010]); T._k(f, 'beutelm', T.schlauch(P(20), r(20), 12), T.schlauch(P(5), r(5), 5), lambda p, n: L.stoff(p, (.66, .14, .10), False), .9)
+    T.busch(f, np.stack([np.zeros(8), np.full(8, T.KY - .125), np.linspace(1.83, 2.02, 8)], 1), .026, .020, (.84, .80, .72), 'pompon', .7, seg=8)
+def dolman(f):   # Pelzjacke über der linken Schulter
+    o = f.J['LeftArm']; P = lambda n: T.bez(o + [-.12, .09, .06], o + [.02, .13, .02], o + [.06, .13, -.20], o + [.04, .10, -.46], n=n); r = lambda n: np.interp(np.linspace(0, 1, n), [0, .3, 1], [.06, .095, .085]); m = lambda p, n: schnuere(L.stoff(p, (.62, .60, .56), True), p)
+    f.teil('umhang', T.schlauch(P(24), r(24), 16, flach=.55), T.schlauch(P(6), r(6), 7, flach=.55), m, gew=f.starr('Spine1'), dichte=.8)
+@kit('N2_kuerass', 'r_lanze', 'speer', 'leer')
+def _(f):
+    rock(f, .80, (.78, .72, .56), kreuz=False, knopf=False, weit=.014); T.hose(f, (.82, .80, .72), weit=.010); haut(f, .5, bart=.3, haar=BRAUN, bein=False, arm=.45); brustplatte(f); T.guertel(f, ab=.034, breit=.05, farbe=(.80, .76, .64)); T.haarschopf(f, BRAUN, .0, voll=.012)
+    T.helm_haube(f, 'eisen', spitz=.88, top=1.80, knauf=0, wangen=True, nackenschutz=.05, stirnband=True, off=.020); g = lambda nu: T.schale(f, lambda u, v: (u - .5) * 2.0, lambda u, v: 1.690 - .024 * v, lambda u, v: .018 + .046 * v * np.sin(np.pi * np.clip(u, .02, .98)) ** .6, .003, nu, 3); T._k(f, 'schirm', g(30), g(8), lambda p, n: L.eisen(p, 5, .1, .9), 1.)
+    T.busch(f, T.bahn_kamm(f, 1.80, .030, .30, 2.9), .075, .020, (.10, .085, .08)); T.schuhe(f, 'stiefel', .52, (.060, .056, .054)); T.scheide(f, lang=.92, breit=.036, gurt=False, beschlag='eisen'); saebel(f, .96, .034, .0, 'spatha')
+@kit('N2_jaeger', 'muskete', 'schwert', 'leer')
+def _(f): rock(f, .84, (.62, .14, .10), kreuz=False, weit=.018); T.hose(f, (.34, .36, .30), weit=.012); haut(f, .5, bart=.4, haar=BRAUN, bein=False, arm=.45); T.guertel(f, ab=.024, breit=.05, farbe=(.10, .085, .075)); T.haarschopf(f, BRAUN, .0, voll=.012); jaegerhut(f); T.schuhe(f, 'stiefel', .20, (.085, .080, .078)); bandelier(f); beutel(f); T.scheide(f, lang=.46, breit=.036, gurt=False, beschlag='bronze'); muskete(f, lang=.88)
+def jaegerhut(f):   # runder Filzhut, eine Krempe hochgeschlagen, Federstutz
+    filzhut(f, (.085, .080, .075), None); T.feder(f, (.115, T.KY - .01, 1.735), .20, .030, .25, lambda p, n: T.federmal(p, (.20, .34, .16)), name='hutfeder')
+@kit('O1_ashigaru', 'speer', 'speer', 'leer', 'as')
+def _(f):
+    tunika(f, .60, 1.70, toenen=True); T.hose(f, (.24, .23, .26), None, wickel=True, weit=.012); haut(f, .5, ton='ost', bart=.15, haar=DUNK, bein=False, arm=.43); brustplatte(f); f.teile[-1]['mal'] = lambda p, n: _lack(p, *T.panzerkoord(f, p)); T.guertel(f, ab=.034, breit=.04, farbe=(.75, .70, .60), schnalle=None)
+    pr = [(.215, -.030), (.15, .005), (.08, .040), (.02, .062), (.001, .064)]; T._k(f, 'hut', T.dreher(T.lin(pr, 18), 48, (0, T.KY, 1.775)), T.dreher(pr, 14, (0, T.KY, 1.775)), lambda p, n: L.ueber(L.leder(p, (.085, .065, .055), 4), L.stoff(p, (.80, .66, .28), False), ss(.030, .026, np.abs(np.hypot(p[:, 0], p[:, 1] - T.KY + .11) - .03)) * 1.), 1.); T.schuhe(f, 'bund', .10, (.45, .36, .22)); T.scheide(f, seite=1, lang=.60, breit=.036, farbe=(.10, .08, .08), gurt=False, neig=.35); T.speer(f, 3.4, spitze=.22, breit=.028)
+def baue(name, ordner):
+    import looks; art, r, l, ra, fn = K[name]; f = figur.Figur(ordner, r, l, ra); fn(f); looks.dazu(f, name); f.art = art; return f

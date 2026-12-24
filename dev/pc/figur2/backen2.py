@@ -41,7 +41,8 @@ def backe(fig, res=1024, strahlen=40, ss_=1, ruhe=True):
     fig.verdecke(); T = fig.teile; t0 = time.time(); tpu = uvpack(T, res); R = res * ss_; PT, ID, B = raster(T, R); print('  Raster', round(time.time() - t0, 1))
     alb = np.zeros((R, R, 3), 'f4'); nor = np.zeros((R, R, 3), 'f4'); nor[..., 2] = 1; orm = np.zeros((R, R, 3), 'f4'); orm[..., 0] = 1; msk = np.zeros((R, R), 'f4'); H = np.zeros((R, R), 'f4')
     szenen = {}
-    for g in {t['g'] for t in T}: szenen[g] = N.Strahl(*N.fuege(*[t['l'] for t in T if t['g'] == g]))
+    sicht = lambda t: t['var'] if t['var'] != 255 else 1   # Verschattung nur durch Teile, die im selben Look zu sehen sind
+    for g in {(t['g'], sicht(t)) for t in T}: szenen[g] = N.Strahl(*N.fuege(*[t['l'] for t in T if t['g'] == g[0] and (t['var'] & g[1]) == g[1]]))
     for k, t in enumerate(T):
         P, F = t['l'][0][t['vm']], t['F']; n0 = N.normalen(*t['l']); 
         if t.get('hart'): n0 = None
@@ -50,7 +51,7 @@ def backe(fig, res=1024, strahlen=40, ss_=1, ruhe=True):
         y, x = np.nonzero(PT == k)
         if not len(y): continue
         f = F[ID[y, x]]; b = B[y, x][..., None]; p = (P[f] * b).sum(1); n = norm((t['N'][f] * b).sum(1)); hs = t.setdefault('hs', fig.S if t['h'][0] is fig.hP else N.Strahl(*t['h'])); q, hn = hs.projiziere(p, n, t.get('weit', .025))
-        A = N.ao(szenen[t['g']], p + n * .001, n, strahlen); m = t['mal'](q, hn)
+        A = N.ao(szenen[(t['g'], sicht(t))], p + n * .001, n, strahlen); m = t['mal'](q, hn)
         # Tangentenrahmen aus UV (wie im Shader: dP/du, dP/dv)
         u = t['uv'] * R; a0, a1, a2 = P[F[:, 0]], P[F[:, 1]], P[F[:, 2]]; d1, d2 = u[F[:, 1]] - u[F[:, 0]], u[F[:, 2]] - u[F[:, 0]]; det = d1[:, 0] * d2[:, 1] - d2[:, 0] * d1[:, 1]; det = np.where(np.abs(det) < 1e-9, 1e-9, det)[:, None]
         S = ((a1 - a0) * d2[:, 1:] - (a2 - a0) * d1[:, 1:]) / det; Tt = ((a2 - a0) * d1[:, :1] - (a1 - a0) * d2[:, :1]) / det; mpt = (np.linalg.norm(S, axis=1) + np.linalg.norm(Tt, axis=1)) / 2; S, Tt = norm(S)[ID[y, x]], norm(Tt)[ID[y, x]]
@@ -68,23 +69,26 @@ def backe(fig, res=1024, strahlen=40, ss_=1, ruhe=True):
     if ss_ > 1: z = lambda i: cv2.resize(i, (res, res), interpolation=cv2.INTER_AREA); alb, nor, orm, mk = z(alb), norm(z(nor)), z(orm), z(mk)
     fig.tex = dict(a=np.clip(alb, 0, 1), n=np.dstack([nor[..., 0] * .5 + .5, nor[..., 1] * .5 + .5, np.round(mk) / 2]), r=np.clip(orm, 0, 1)); fig.tpu = tpu; print('  gebacken', round(time.time() - t0, 1), 's'); return fig
 def stufen(fig, ziele=(None, 1700, 480)):
-    """alle Teile zu einem Netz, Gewichte je Ecke, dann Dezimieren mit UV"""
+    """alle Teile zu einem Netz, Gewichte je Ecke, dann je Look-Gruppe getrennt Dezimieren mit UV (Varianten liegen ineinander)"""
     P = []; Nn = []; U = []; W = []; F = []; G = []; o = 0
     for t in fig.teile:
-        w = t['gew'](t['P']); P.append(t['P']); Nn.append(t['N']); U.append(t['uv']); W.append(w); F.append(t['F'] + o); G.append(np.full(len(t['P']), t.get('var', 0))); o += len(t['P'])
-    P, Nn, U, W, F, G = map(np.concatenate, (P, Nn, U, W, F, G)); aus = [pack(P, Nn, U, W, F, G)]
-    from scipy.spatial import cKDTree; tr = cKDTree(P)
+        w = t['gew'](t['P']); P.append(t['P']); Nn.append(t['N']); U.append(t['uv']); W.append(w); F.append(t['F'] + o); G.append(np.full(len(t['P']), t['var'])); o += len(t['P'])
+    P, Nn, U, W, F, G = map(np.concatenate, (P, Nn, U, W, F, G)); aus = [pack(P, Nn, U, W, F, G)]; gF = G[F[:, 0]]; eins = (gF & 1).astype(bool).sum()
     for z in ziele[1:]:
-        me = bpy.data.meshes.new('l'); 
-        # verschweisste Ecken, UV je Schleife
-        kP, inv = np.unique(np.round(P, 5), axis=0, return_inverse=True); inv = inv.reshape(-1); f2 = inv[F]; ok = (f2[:, 0] != f2[:, 1]) & (f2[:, 1] != f2[:, 2]) & (f2[:, 0] != f2[:, 2]); f2 = f2[ok]; F2 = F[ok]
-        _, ui = np.unique(np.sort(f2, 1), axis=0, return_index=True); ui.sort(); f2, F2 = f2[ui], F2[ui]
-        me.from_pydata(kP.tolist(), [], f2.tolist()); uvl = me.uv_layers.new(name='u'); uvl.data.foreach_set('uv', U[F2].reshape(-1)); me.update(); ob = bpy.data.objects.new('l', me); bpy.context.scene.collection.objects.link(ob); m = ob.modifiers.new('d', 'DECIMATE'); m.ratio = min(1, z / len(f2)); m.use_collapse_triangulate = True
-        e = ob.evaluated_get(bpy.context.evaluated_depsgraph_get()); mm = e.to_mesh(); mm.calc_loop_triangles(); p = np.empty(len(mm.vertices) * 3); mm.vertices.foreach_get('co', p); p = p.reshape(-1, 3); l = np.empty(len(mm.loop_triangles) * 3, 'i4'); mm.loop_triangles.foreach_get('loops', l); lv = np.empty(len(mm.loops), 'i4'); mm.loops.foreach_get('vertex_index', lv); lu = np.empty(len(mm.loops) * 2); mm.uv_layers[0].data.foreach_get('uv', lu); lu = lu.reshape(-1, 2); e.to_mesh_clear(); bpy.data.objects.remove(ob)
-        key = np.c_[lv[l], np.round(lu[l] * 4096)]; _, i, iv = np.unique(key, axis=0, return_index=True, return_inverse=True); pv = p[lv[l][i]]; uv = lu[l][i]; f = iv.reshape(-1, 3)
-        d, j = tr.query(pv, k=3); w = 1 / np.maximum(d, 1e-5); w /= w.sum(1, keepdims=True); ww = (W[j] * w[..., None]).sum(1); 
-        hart = (W[j[:, 0]].max(1) > .999); ww[hart] = W[j[hart, 0]]; aus.append(pack(pv, N.normalen(*(lambda a, b: (a, b))(p, lv[l].reshape(-1, 3)))[lv[l][i]], uv, ww, f, G[j[:, 0]]))
-    fig.stufen = aus; print('  Dreiecke', [s['tris'] for s in aus], 'Ecken', [s['n'] for s in aus]); return fig
+        T = []; n = 0
+        for g in np.unique(G):
+            kg = G == g; mp = np.cumsum(kg) - 1; Fg = mp[F[gF == g]]; p, nn, uv, ww, f = dez(P[kg], U[kg], W[kg], Fg, min(1, z / eins) * (1.15 if g != 255 and z < 1000 else 1)); T.append((p, nn, uv, ww, f + n, np.full(len(p), g))); n += len(p)
+        aus.append(pack(*[np.concatenate([t[k] for t in T]) for k in range(6)]))
+    fig.stufen = aus; print('  Dreiecke', [s['tris'] for s in aus], 'davon Look 1', eins, 'Ecken', [s['n'] for s in aus]); return fig
+def dez(P, U, W, F, anteil):
+    from scipy.spatial import cKDTree; tr = cKDTree(P); me = bpy.data.meshes.new('l')
+    kP, inv = np.unique(np.round(P, 5), axis=0, return_inverse=True); inv = inv.reshape(-1); f2 = inv[F]; ok = (f2[:, 0] != f2[:, 1]) & (f2[:, 1] != f2[:, 2]) & (f2[:, 0] != f2[:, 2]); f2 = f2[ok]; F2 = F[ok]
+    _, ui = np.unique(np.sort(f2, 1), axis=0, return_index=True); ui.sort(); f2, F2 = f2[ui], F2[ui]
+    me.from_pydata(kP.tolist(), [], f2.tolist()); uvl = me.uv_layers.new(name='u'); uvl.data.foreach_set('uv', U[F2].reshape(-1)); me.update(); ob = bpy.data.objects.new('l', me); bpy.context.scene.collection.objects.link(ob); m = ob.modifiers.new('d', 'DECIMATE'); m.ratio = anteil; m.use_collapse_triangulate = True
+    e = ob.evaluated_get(bpy.context.evaluated_depsgraph_get()); mm = e.to_mesh(); mm.calc_loop_triangles(); p = np.empty(len(mm.vertices) * 3); mm.vertices.foreach_get('co', p); p = p.reshape(-1, 3); l = np.empty(len(mm.loop_triangles) * 3, 'i4'); mm.loop_triangles.foreach_get('loops', l); lv = np.empty(len(mm.loops), 'i4'); mm.loops.foreach_get('vertex_index', lv); lu = np.empty(len(mm.loops) * 2); mm.uv_layers[0].data.foreach_get('uv', lu); lu = lu.reshape(-1, 2); e.to_mesh_clear(); bpy.data.objects.remove(ob)
+    key = np.c_[lv[l], np.round(lu[l] * 4096)]; _, i, iv = np.unique(key, axis=0, return_index=True, return_inverse=True); pv = p[lv[l][i]]; uv = lu[l][i]; f = iv.reshape(-1, 3)
+    d, j = tr.query(pv, k=min(3, len(P))); w = 1 / np.maximum(d, 1e-5); w /= w.sum(1, keepdims=True); ww = (W[j] * w[..., None]).sum(1)
+    hart = (W[j[:, 0]].max(1) > .999); ww[hart] = W[j[hart, 0]]; return pv, N.normalen(p, lv[l].reshape(-1, 3))[lv[l][i]], uv, ww, f
 b64 = lambda a: base64.b64encode(a.tobytes()).decode()
 def pack(P, Nn, U, W, F, G):
     i = np.argsort(-W, 1)[:, :4]; w = np.take_along_axis(W, i, 1); w /= np.maximum(w.sum(1, keepdims=True), 1e-9); w8 = np.round(w * 255).astype(int); w8[:, 0] += 255 - w8.sum(1); T = lambda v: np.stack([v[:, 0], v[:, 2], -v[:, 1]], 1); p = T(P); lo, sp = p.min(0), np.ptp(p, 0)
