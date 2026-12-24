@@ -15143,6 +15143,7 @@ const RUL_TRAITS={
 // v312 (23.12.): Häfen als kleine Orte im Stadtmaßstab (Kai, Speicher, Stege, Mole, Schiffe) statt klobiger Blöcke; Macchia, Streuobst und Einzelbäume im offenen Land
 // v313 (23.12.): Roter Faden auch zu Beginn der späteren Epochen; Einstellungen, Speichern, Erfolge, Warenbeschaffung und Mehr im neuen Kleid
 // v314 (23.12.): Schlacht im neuen Kleid (Bronze-Knöpfe mit Namen, Rundbogen-Karten); im Sturm fliehen frische Einheiten nicht mehr grundlos; Rammbock, Leitern und Türme deutlich sichtbar, Startblick auf Mauer und Tor
+// v315 (23.12.): Hauptorte kleiner Inseln und schmaler Küsten stehen an Land statt im Meer (Japan, Sumatra, Formosa …), Heere, Fahnen und Werkplätze ebenso; Häfen an Steilküsten sinken nicht mehr ein
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
@@ -16850,8 +16851,8 @@ const HAFENG={};function hafenGeo(t,e){const st=t.slice(8),nz=e>=3,key=st+(nz?'n
   let sd=7;const R=()=>(sd=(sd*16807)%2147483647)/2147483647,pk=A=>A[Math.floor(R()*A.length)],holz=['#5e4830','#6b5338','#523f2a'];
   P(B,.045,-.027,0,.105,.082,.36,F.s);for(let z=-.17;z<=.171;z+=.034)P(B,-.0085,-.005,z,.004,.05,.03,pk(['#8b7e67','#7b705c','#a0937a']));   // Kaimauer mit Steinlagen
   for(const z of[-.115,.03]){const l=z<0?.17:.21;for(let k=0;k<l/.0085;k++)P(B,-.006-k*.0085,.0075-.036*Math.min(1,k*.0085/.07),z,.0073,.003,.024,pk(holz));for(let k=0;k<5;k++)for(const q of[-1,1])P(B,-.02-k*l/5,-.022-.036*Math.min(1,(.02+k*l/5)/.07),z+q*.011,.004,.066,.004,'#3f3021');}
-  for(let k=0;k<15;k++){const w=k/14,x=.02-.27*w,z=.185-.055*w*w;P(B,x,-.034+(k%3)*.001-.052*Math.min(1,w*1.4),z,.026,.076,.030,pk([F.s,'#7d7360','#8d826c']),.2+w*.3);}   // Mole aus Blöcken
-  if(nz||st==='med'){for(const q of[0])P(PG.cyl,-.25,.035-.052,.13,.010,.07,.010,'#b7aa90');P(PG.cyl,-.25,.020,.13,.0125,.004,.0125,'#6d5c47');P(PG.cyl,-.25,.028,.13,.006,.013,.006,'#e8b45a');P(PG.cone,-.25,.039,.13,.0095,.011,.0095,'#54412f');}else{P(B,-.25,-.030,.13,.006,.045,.006,'#4b3925');P(PG.sph,-.25,-.005,.13,.006,.006,.006,'#e8a24a');}
+  for(let k=0;k<15;k++){const w=k/14,x=.02-.27*w,z=.185-.055*w*w;P(B,x,-.034+(k%3)*.001-.030*Math.min(1,w*1.4),z,.026,.076,.030,pk([F.s,'#7d7360','#8d826c']),.2+w*.3);}   // Mole aus Blöcken
+  if(nz||st==='med'){P(PG.cyl,-.25,.035-.030,.13,.010,.07,.010,'#b7aa90');P(PG.cyl,-.25,.042,.13,.0125,.004,.0125,'#6d5c47');P(PG.cyl,-.25,.050,.13,.006,.013,.006,'#e8b45a');P(PG.cone,-.25,.061,.13,.0095,.011,.0095,'#54412f');}else{P(B,-.25,-.030,.13,.006,.045,.006,'#4b3925');P(PG.sph,-.25,-.005,.13,.006,.006,.006,'#e8a24a');}
   for(const row of[0,1])for(let k=0;k<11;k++){const z=-.163+k*.0325+(row?.008:0),h=(nz?.021:.013)*(.8+R()*.45),l=.026+R()*.005,x=.044+row*.032+R()*.003,q=R()<.25?0:Math.PI/2;if(!row&&(k===4||k===8)||R()<.06)continue;P(B,x,h/2-.004,z,q?l:.024,h+.026,q?l*.92:.026,pk(F.w));const Y=h+.009;if(st==='ori')P(B,x,Y+.001,z,q?l*1.04:.026,.003,q?l*.96:.028,pk(F.d));else P(st==='asia'?walm:giebel,x,Y,z,.030,nz?.015:.011,.029,pk(F.d),q);P(B,x-.0137,.011,z,.0015,.011,.006,'#2b2118');if(nz)for(const u of[-.007,.007])P(B,x-.0137,h*.75,z+u,.0015,.005,.004,'#2b2118');}   // Speicher
   P(B,.004,.03,-.04,.006,.052,.006,'#4f3b26');P(B,-.012,.058,-.04,.05,.004,.004,'#5e4830',.25);P(B,-.034,.042,-.035,.001,.03,.001,'#2b2118');P(B,-.034,.026,-.035,.008,.007,.008,'#8a6a42');P(B,.004,.014,-.04,.014,.012,.014,'#5e4830');   // Kran
   for(let k=0;k<20;k++){const z=-.165+R()*.33,x=.008+R()*.014;if(R()<.4)P(PG.cyl,x,.019,z,.0036,.009,.0036,pk(['#7a5836','#6a4a2c']));else P(B,x,.0185,z,.006+R()*.005,.006+R()*.005,.007,pk(['#8d7146','#a48a5e','#6e5636','#9a8a6a']),R());}   // Fässer, Kisten, Säcke
@@ -16868,7 +16869,7 @@ function syncPorts(){if(!S)return;if(!PORTG.parent)scene.add(PORTG);const list=[
   L.forEach(([i],k)=>{const h=fleetSeaPos(i),c=CAP[i],ln=Math.hypot(h.x-c.x,h.z-c.z)||1,ux=(c.x-h.x)/ln,uz=(c.z-h.z)/ln;let a=Math.atan2(-(h.z-c.z),h.x-c.x),sx=h.x,sz=h.z,hu=.05;
     // v300: Hafen genau an die sichtbare Uferlinie, quer zur Küste; das Landende steht auf dem Strand
     for(let t=0;t<ln;t+=0.012){const x=h.x+ux*t,z=h.z+uz*t;const W=worldAt(x,z);if(W&&W.cd?W.cd(x,z)>.6:isLandTex(x,z)){let nx=-ux,nz=-uz;if(W&&W.cd){const e=.09,gx=W.cd(x+e,z)-W.cd(x-e,z),gz=W.cd(x,z+e)-W.cd(x,z-e),gl=Math.hypot(gx,gz);if(gl>.5){nx=-gx/gl;nz=-gz/gl;}}hu=heightAt(x,z);sx=x+nx*.056;sz=z+nz*.056;a=Math.atan2(-nz,nx);break;}}
-    const hy=clamp(hu*.78,.03,.105);   // das Ufer steigt steil: Kai knapp unter Strandhöhe, Mauer und Pfähle reichen tief ins Wasser
+    const hy=clamp(hu*.8,.03,.2);   // das Ufer steigt steil: Kai knapp unter Strandhöhe, Mauer und Pfähle reichen tief ins Wasser
     Q.setFromAxisAngle(Y,a+Math.PI);M.compose(new THREE.Vector3(sx,hy,sz),Q,new THREE.Vector3(.86,1.12,.86));im.setMatrixAt(k,M);});PORTG.add(im);}
   for(const[i,b]of vis)if(b){const h=fleetSeaPos(i),r=new THREE.Mesh(new THREE.RingGeometry(BLOCK_R*0.92,BLOCK_R,40).rotateX(-Math.PI/2),PORTRING);r.position.set(h.x,0.02,h.z);PORTG.add(r);}needRender=3;}
 function syncFleets(){if(!S)return;fleetsInit();const live=new Set((S.fleets||[]).map(x=>x.id));for(const[id,t]of FLT)if(!live.has(id)){scene.remove(t.g);t.chip.remove();FLT.delete(id);}
@@ -20881,6 +20882,9 @@ for(let i=0;i<THEATERS.length;i++)buildWorld(i);
 for(const[a,b]of SEA_ROUTES){ADJ_ALL[PI[a]].add(PI[b]);ADJ_ALL[PI[b]].add(PI[a]);}
 for(const[a,b]of LAND_LINKS){ADJ_ALL[PI[a]].add(PI[b]);ADJ_ALL[PI[b]].add(PI[a]);}
 refreshAdj();
+// v315: Hauptorte kleiner Inseln und schmaler Küsten standen im gezeichneten Meer; sie rücken auf den nächsten festen Boden der eigenen Provinz
+CAP.forEach((c,i)=>{try{const W0=worldAt(c.x,c.z);if(!W0||!W0.cd)return;const gut=(x,z)=>{let m=99;for(let k=0;k<8;k++){const a=k*.7854,q=W0.cd(x+Math.cos(a)*.15,z+Math.sin(a)*.15);if(q<m)m=q;}return Math.min(m,W0.cd(x,z)-1);};let b=gut(c.x,c.z);if(b>0)return;let X=c.x,Z=c.z;
+  for(let r=.08;r<1.4;r+=.07)for(let k=0;k<20;k++){const a=k/20*6.2832,x=c.x+Math.cos(a)*r,z=c.z+Math.sin(a)*r;if(pidAt(x,z)!==i||!isLandTex(x,z))continue;const g=Math.min(gut(x,z),1.2)-r*.6;if(g>b+.15){b=g;X=x;Z=z;}}c.x=X;c.z=Z;}catch(e){}});
 CAP.forEach(c=>{c.hd=Math.max(0.02,heightAt(c.x,c.z));});
 const TMAT=WORLDS[0].mat;
 
@@ -21505,7 +21509,7 @@ function vegBBMesh(all){// all: [x,z,h,nadel,scale], Art in p.art
     L.forEach((p,i)=>{const art=p.art,vars=V[art]||(V[art]=[1,2,3].map(v=>M[art+'_'+v]).filter(Boolean));
       const r=hash(p[0]*13.7,p[1]*7.3),v=vars[Math.floor(r*vars.length)%vars.length],neu=v.length>5,h1=hash(p[0]*7,p[1]*5);
       const H=(art==='fels'?.62:1)*(neu?v[6]*(0.86+h1*0.3)*((p[4]||1)<1?0.85:1):(VEGBB.H[art]||0.18)*1.15*(0.78+h1*0.5)*(p[4]||1));
-      uvA.set([v[0],v[1],v[2],v[3]],i*4);kA.set([v[4],!neu&&hash(p[1]*3.3,p[0]*1.7)<0.5?1:0,(art==='fels'?0.42:neu?1.02:0.88)+hash(p[0]*2.1,p[1]*9.7)*0.22,VEGBB.SEA[art]||0],i*4);aA[i]=neu?Math.max(v[5],0.002):0;
+      uvA.set([v[0],v[1],v[2],v[3]],i*4);kA.set([v[4],!neu&&hash(p[1]*3.3,p[0]*1.7)<0.5?1:0,(art==='fels'?0.62:neu?1.02:0.88)+hash(p[0]*2.1,p[1]*9.7)*0.22,VEGBB.SEA[art]||0],i*4);aA[i]=neu?Math.max(v[5],0.002):0;
       m.makeScale(H,H,H);m.setPosition(p[0],p[2]-(art==='fels'?H*.2:0.006),p[1]);Hs[i]=H;ids[i]=pidAt(p[0],p[1]);im.setMatrixAt(i,m);});
     g.setAttribute('aUV',new THREE.InstancedBufferAttribute(uvA,4));g.setAttribute('aK',new THREE.InstancedBufferAttribute(kA,4));g.setAttribute('aA',new THREE.InstancedBufferAttribute(aA,1));
     im.onBeforeRender=vegHeer;{const sg=new THREE.InstancedBufferGeometry(),f=new THREE.PlaneGeometry(2,2).rotateX(-Math.PI/2);sg.index=f.index;sg.setAttribute('position',f.attributes.position);sg.setAttribute('aK',g.attributes.aK);sg.setAttribute('aA',g.attributes.aA);const sh=new THREE.InstancedMesh(sg,VEGSH(),1);sh.instanceMatrix=im.instanceMatrix;sh.count=L.length;sh.frustumCulled=false;sh.renderOrder=3.6;sh.onBeforeRender=vegHeer;im.add(sh);}scene.add(im);TREES.push({im,list:L,mats,H:Hs,id:ids,c:B.c,r:B.r+0.3,bb:true});n+=L.length;}
@@ -21934,7 +21938,7 @@ function cityLayout(i,K,e,tier){
       for(let t=0;t<64&&!ok;t++){const a=(gates.length?gates[(li+1)%gates.length]:0)+0.9+rnd()*0.6+t*0.61,rr=(walls?R*1.05:R*0.7)+r+t*0.008;x=c.x+Math.cos(a)*rr;z=c.z+Math.sin(a)*rr;ok=free(x,z,r*0.85)&&land(x,z);}
       if(ok){add(k,x,z,Math.atan2(c.x-x,c.z-z),{lv:0,pad:0.9});li++;}}}
   // Fahnen in Reichsfarbe
-  const fl=tier>=3?2:1;for(let k=0;k<fl;k++){const a=gates[k%gates.length]+0.15,rr=walls?R*1.0:R*0.3,x=c.x+Math.cos(a)*rr,z=c.z+Math.sin(a)*rr;add('flag',x,z,-a+Math.PI/2,{lv:0,occ:false,s:tier>=3?1.2:1,force:true});}
+  const fl=tier>=3?2:1;for(let k=0;k<fl;k++){const a=gates[k%gates.length]+0.15,rr0=walls?R*1.0:R*0.3,rr=[1,.8,.6,.4,.2].map(q=>rr0*q).find(q=>trocken(c.x+Math.cos(a)*q,c.z+Math.sin(a)*q,.4))||rr0*.2,x=c.x+Math.cos(a)*rr,z=c.z+Math.sin(a)*rr;add('flag',x,z,-a+Math.PI/2,{lv:0,occ:false,s:tier>=3?1.2:1,force:true});}
   // Matrizen vorberechnen
   const M=new THREE.Matrix4(),Q=new THREE.Quaternion(),V=new THREE.Vector3(),Sc=new THREE.Vector3(),Y=new THREE.Vector3(0,1,0);
   for(const I of out){Q.setFromAxisAngle(Y,I.ry);M.compose(V.set(I.x,I.y,I.z),Q,Sc.set(I.s*I.sx,I.s,I.s));I.m=M.toArray(new Float32Array(16));}
@@ -22437,7 +22441,7 @@ function syncCityProps(c,i){const P=S?S.prov[i]:null;if(!P||!c.vis){if(c.props)c
   if(sig===c.psig)return;c.psig=sig;if(c.props){c.g.remove(c.props);c.props.geometry.dispose();c.props=null;}
   const cx=c.g.position.x,cz=c.g.position.z,cy=c.g.position.y,parts=[];let ai=0;
   for(const k of keys){let placed=false;for(let t=0;t<PROP_ANG.length&&!placed;t++){const a=PROP_ANG[(ai+t)%PROP_ANG.length],r=(ai+t)%2?0.82:0.66,x=Math.cos(a)*r,z=Math.sin(a)*r;
-      if(!isLandTex(cx+x,cz+z))continue;ai=ai+t+1;placed=true;parts.push(...propParts(k,P.b[k],e,x,heightAt(cx+x,cz+z)-cy,z,-a));}}
+      if(!trocken(cx+x,cz+z))continue;ai=ai+t+1;placed=true;parts.push(...propParts(k,P.b[k],e,x,heightAt(cx+x,cz+z)-cy,z,-a));}}
   // Hafen: Steg Richtung Wasser
   if(P.b.port>0&&GFX.q==='leicht'){/* v300: alter Steg nur noch ohne Hafenmodell */let best=null;for(let a=0;a<6.28;a+=0.39){for(let r=0.5;r<1.4;r+=0.1){if(!isLandTex(cx+Math.cos(a)*r,cz+Math.sin(a)*r)){if(!best||r<best.r)best={a,r};break;}}}
     if(best){const n=2+P.b.port,dx=Math.cos(best.a),dz=Math.sin(best.a);for(let k=0;k<n;k++){const r=best.r-0.06+k*0.06;parts.push(part(PG.box,dx*r,-cy+0.005,dz*r,0.05,0.012,0.05,'#6b5034',-best.a));}
@@ -23082,7 +23086,9 @@ function makeToken(a){
 }
 const SLOT=[[0.5,0.34],[-0.5,0.34],[0,0.66],[0.56,-0.36],[-0.56,-0.36],[0,-0.68]];
 loadModels();
-function slotPos(pi,k){const c=CAP[pi],[ox0,oz0]=SLOT[k%SLOT.length],cc=CITY[pi],f=KIT_ON&&KIT[ep()]&&cc&&cc.tier?Math.max(1,(CITY_R[cc.tier]*1.15+0.22)/0.6):1,ox=ox0*f,oz=oz0*f;const x=c.x+ox,z=c.z+oz;return new THREE.Vector3(x,groundAt(x,z),z);}
+// trockener Platz nach der gezeichneten Küste, nicht nur nach dem gröberen Landraster (v315)
+function trocken(x,z,m){if(!isLandTex(x,z))return false;const W=worldAt(x,z);return!W||!W.cd||W.cd(x,z)>(m==null?.8:m);}
+function slotPos(pi,k){const c=CAP[pi];let kk=k;for(let q=0;q<SLOT.length;q++){const a=SLOT[(k+q)%SLOT.length],cc=CITY[pi],f=KIT_ON&&KIT[ep()]&&cc&&cc.tier?Math.max(1,(CITY_R[cc.tier]*1.15+0.22)/0.6):1;if(trocken(c.x+a[0]*f,c.z+a[1]*f)){kk=k+q;break;}}const[ox0,oz0]=SLOT[kk%SLOT.length],cc=CITY[pi],f=KIT_ON&&KIT[ep()]&&cc&&cc.tier?Math.max(1,(CITY_R[cc.tier]*1.15+0.22)/0.6):1,ox=ox0*f,oz=oz0*f;const x=c.x+ox,z=c.z+oz;return new THREE.Vector3(x,groundAt(x,z),z);}
 let FIGPRE=null;
 // Figurenpakete: zuerst das eigene Reich, dann Reiche auf demselben Schauplatz (gestaffelt), fremde Kontinente erst bei Bedarf
 function figPreload(){try{if(!S||GFX.q==='leicht')return;if(KF.an()){if(!FIGPRE)setTimeout(objPreload,6000);FIGPRE='kf';try{const c=S.player,sh=shipOf(c,ep());if(sh)mdlNeed(sh);}catch(e){}return;}const k=ep()+'|'+Object.keys(S.fac).length;if(FIGPRE===k)return;FIGPRE=k;
