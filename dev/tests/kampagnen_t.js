@@ -1,8 +1,8 @@
-// node -r ./cloud.js kampagnen_t.js [port] – alle historischen Kampagnen: Start, Verweise, Aufgabenkette, Entscheidungen, Runden ohne Spielerhandeln
+// node -r ./cloud.js kampagnen_t.js [port] [voll] – alle historischen Kampagnen: Start, Verweise, Aufgabenkette, Entscheidungen, Runden ohne Spielerhandeln
 // Jede Aufgabe wird künstlich erfüllt (Besitz, Siege, Flaggen gesetzt); das ersetzt kein Durchspielen. Echtes iPad nicht getestet.
-// Umgebung: IDS=a,b (nur diese), N=30 (Runden ohne Handeln, 0 = aus)
+// Ohne „voll“: 8 Runden ohne Handeln je Kampagne (USA und Kaleb 20). Mit „voll“: 30 Runden. Umgebung: IDS=a,b (nur diese)
 const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
-const PORT=process.argv[2]||'8772',F=path.join(__dirname,'../imperium.html'),N=process.env.N==null?30:+process.env.N;
+const VOLL=process.argv.includes('voll'),PORT=process.argv.slice(2).find(x=>/^\d+$/.test(x))||'8772',F=path.join(__dirname,'../imperium.html'),T0=Date.now();
 const R=[];const ok=(n,c,i='')=>{R.push(!!c);console.log((c?'PASS ':'FAIL ')+n+(i!==''?'  '+JSON.stringify(i):''));};
 (async()=>{const b=await chromium.launch();const errs=[];const p=await(await b.newContext({viewport:{width:1024,height:768},hasTouch:true})).newPage();
 p.on('pageerror',e=>errs.push('PAGE '+e.message));p.on('console',m=>{const t=m.text();if(/^(TEXT|DESC|FX|Geschichte|Wahl|nem)|Schritt fehlt/.test(t)||m.type()==='error'&&!/Failed to load|WebGL|GPU stall|Baukasten|Kartenfigur|Heerfiguren/.test(t))errs.push('CON '+t.slice(0,240));});
@@ -24,7 +24,7 @@ const all=await p.evaluate(()=>Object.keys(SCEN)),ids=process.env.IDS?process.en
 ok('34 Kampagnen vorhanden',all.length===34,all.length);
 for(const id of ids){const e0=errs.length;
  try{
-  const st=await p.evaluate(id=>{const D=SCEN[id],bad=[];startScenario(id);storyRound();
+  const st=await p.evaluate(id=>{const D=SCEN[id],bad=[];startScenario(id);storyRound();window.SNAP=JSON.stringify(S);
    const P=x=>{if(PI[x]==null)bad.push('Provinz '+x);else if(!isAct(PI[x]))bad.push('inaktiv '+x);};
    for(const f in D.own){if(!FACTIONS[f])bad.push('Slot '+f);D.own[f].forEach(P);}(D.free||[]).forEach(P);D.armies.forEach(a=>{P(a.p);for(const[r,v]of a.u)if(v&&(!VARIANTS[v]||VARIANTS[v].role!==r))bad.push('Einheit '+r+'/'+v);});
    for(const k in(D.peopleOf||{}))if(!PEOPLE[D.peopleOf[k]])bad.push('Volk '+D.peopleOf[k]);if(D.cap)P(D.cap);
@@ -34,7 +34,7 @@ for(const id of ids){const e0=errs.length;
    const I=income(S.player);return{bad,net:Math.round(I.net),stz:I.stz||0,n:C.steps.length};},id);
   ok(id+': Start, Verweise, Bilder',!st.bad.length,st.bad);
   ok(id+': Sold-Bilanz zu Beginn nicht tief im Minus',st.net>=-30,{bilanz:st.net,heimat:st.stz});
-  const ch=await p.evaluate(id=>{const D=SCEN[id];startScenario(id);storyRound();drain(false);const f=S.player,C=D.chapter,bad=[],bau=[];let end=null;
+  const ch=await p.evaluate(id=>{const D=SCEN[id];drain(false);const f=S.player,C=D.chapter,bad=[],bau=[];let end=null;
    const own=i=>{const P=S.prov[i];if(P.owner!==f){P.owner=f;P.act=true;P.unrest=0;P.gar=30;}};
    for(let n=0;n<C.steps.length;n++){const s=S.story[f],st=C.steps[n],g=s.g,c=g.cond;if(s.i!==n){bad.push('Schritt '+n+' erwartet, steht bei '+s.i);break;}
     const goal=g.build?[[g.build[0]],g.build[1],g.build[2]]:c==='bau'?[g.k,g.lv,g.p]:null;
@@ -68,9 +68,12 @@ for(const id of ids){const e0=errs.length;
    return{bad,bau,res:S.scen.res||null};},id);
   ok(id+': Bauziele nach heutigen Regeln möglich',!ch.bau.length,ch.bau);
   ok(id+': Aufgabenkette ('+st.n+' Schritte) bis zum Sieg',!ch.bad.length&&ch.res==='win',ch.bad.length?ch.bad:ch.res);
-  if(N){const sim=await p.evaluate(n=>{startScenario(S.scen.id);storyRound();drain(true);const t0=S.turn;for(let i=0;i<n&&!S.scen.over&&!S.over;i++){window.sim();drain(true);}
-     return{r:S.turn-t0,res:S.scen.res||(S.over?'Reich untergegangen':null),why:S.scen.why||'',provs:provsOf(S.player).length};},N);
-   ok(id+': '+N+' Runden ohne Handeln, nicht vor Runde 9 verloren',!sim.res||sim.r>=9,sim);}
+  const schon=id==='usa'||id==='kaleb',n=VOLL?30:schon?20:8;
+  const sim=await p.evaluate(n=>{S=JSON.parse(SNAP);RCACHE.clear();drain(true);const D=SCEN[S.scen.id],t0=S.turn,c=PI[D.cap];let weg=null;
+    for(let i=0;i<n&&!S.scen.over&&!S.over;i++){window.sim();drain(true);if(weg==null&&c!=null&&S.prov[c].owner!==S.player)weg=S.turn-t0;}
+    return{r:S.turn-t0,res:S.scen.res||(S.over?'Reich untergegangen':null),why:S.scen.why||'',provs:provsOf(S.player).length,hauptstadtWeg:weg};},n);
+  ok(id+': '+n+' Runden ohne Handeln, in den ersten 8 nicht verloren',!sim.res||sim.r>8,sim);
+  if(schon)ok(id+': Hauptstadt hält 20 Runden ohne Handeln',sim.hauptstadtWeg==null||sim.hauptstadtWeg>20,sim.hauptstadtWeg);
  }catch(e){ok(id+': läuft ohne Abbruch',false,e.message.slice(0,300));}
  const neu=[...new Set(errs.slice(e0))];ok(id+': keine Fehler in Konsole und Texten',!neu.length,neu.slice(0,4));
 }
@@ -78,7 +81,11 @@ for(const id of ids){const e0=errs.length;
 const z=await p.evaluate(()=>{const o={};startScenario('augustus');storyRound();const f=S.player;S.fac[f].gold=100;const a0=S.armies.length;scenChoice('au_zahlen');o.arm=S.armies.length===a0&&!S.scen.flags.k_au_zahlen;S.fac[f].gold=1000;scenChoice('au_zahlen');o.heer=S.armies.length===a0+1;o.gold=S.fac[f].gold;scenChoice('au_zahlen');o.einmal=S.fac[f].gold===o.gold;
   startScenario('mansa');storyRound();const g=S.player,c=capitalOf(g);S.fac[g].gold=1e6;o.moschee=canBuild(g,c,'lehmmoschee').ok;o.islam=facRel(g);
   startScenario('portugal');o.fakt=faktMax(S.player);startScenario('haudenosaunee');o.bund=SC_COND.bund(S.player,{n:1,ids:['bithynien','zhao','qi']});return o;});
+const q=await p.evaluate(()=>{const o={};startScenario('usa');storyRound();const c=PI[SCEN.usa.cap];o.schon=[scenSchon('qi',c),scenSchon(S.player,c)];const g=rivals(S.player).find(x=>x!==S.player&&atWar(x,S.player));S.turn+=20;o.nach=scenSchon(g,c);startScenario('temujin');storyRound();o.fremd=scenSchon('qi',PI[SCEN.temujin.cap]);
+  const f=S.player,Z=S.scen,v=()=>income(f).stz;o.voll=v();o.soll=Z.stz;scenWin();o.log=S.log.slice(-3).some(e=>/läuft aus/.test(e.t));o.w=[0,10,19,20,30].map(k=>{const t=S.turn;S.turn=Z.stzT+k;const x=v();S.turn=t;return x;});return o;});
+ok('Schonfrist: nur fremde Mächte, nur 20 Runden, nur USA und Kaleb',q.schon[0]&&!q.schon[1]&&!q.nach&&!q.fremd,q);
+ok('Heimat-Sold läuft nach dem Sieg in 20 Runden aus, mit Meldung',q.voll>0&&q.log&&q.w[0]===q.voll&&Math.abs(q.w[1]-q.voll/2)<=1&&q.w[2]>0&&q.w[3]===0&&q.w[4]===0,q);
 ok('Entscheidung mit Kosten: ohne Gold nichts, mit Gold Heer, nur einmal',z.arm&&z.heer&&z.einmal&&z.gold===400,z);
 ok('Mansa Musa: Lehmmoschee in Niani baubar, Glaube passt zur Pilgerfahrt',z.moschee&&z.islam==='islam',[z.moschee,z.islam]);
 ok('Portugal: drei Faktoreien möglich',z.fakt>=3,z.fakt);
-console.log(R.filter(Boolean).length+'/'+R.length);await b.close();process.exit(R.every(Boolean)?0:1);})().catch(e=>{console.log('ABBRUCH',e.message.slice(0,400));process.exit(1);});
+console.log('Dauer '+Math.round((Date.now()-T0)/1000)+' s');console.log(R.filter(Boolean).length+'/'+R.length);await b.close();process.exit(R.every(Boolean)?0:1);})().catch(e=>{console.log('ABBRUCH',e.message.slice(0,400));process.exit(1);});
