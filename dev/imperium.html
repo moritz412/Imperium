@@ -16930,9 +16930,9 @@ function syncPorts(){if(!S)return;if(!PORTG.parent)scene.add(PORTG);const list=[
   try{/* v300: die Klötzchenboote entfallen, vor den Häfen liegen schon richtige Schiffe (HB) */}catch(e){}
   L.forEach(([i],k)=>{const h=fleetSeaPos(i),c=CAP[i],ln=Math.hypot(h.x-c.x,h.z-c.z)||1,ux=(c.x-h.x)/ln,uz=(c.z-h.z)/ln;let a=Math.atan2(-(h.z-c.z),h.x-c.x),sx=h.x,sz=h.z,hu=.05;
     // v300: Hafen genau an die sichtbare Uferlinie, quer zur Küste; das Landende steht auf dem Strand
-    for(let t=0;t<ln;t+=0.012){const x=h.x+ux*t,z=h.z+uz*t;const W=worldAt(x,z);if(W&&W.cd?W.cd(x,z)>.6:isLandTex(x,z)){let nx=-ux,nz=-uz;if(W&&W.cd){const e=.09,gx=W.cd(x+e,z)-W.cd(x-e,z),gz=W.cd(x,z+e)-W.cd(x,z-e),gl=Math.hypot(gx,gz);if(gl>.5){nx=-gx/gl;nz=-gz/gl;}}hu=heightAt(x,z);sx=x+nx*.056;sz=z+nz*.056;a=Math.atan2(-nz,nx);break;}}
+    for(let t=0;t<ln;t+=0.012){const x=h.x+ux*t,z=h.z+uz*t;const W=worldAt(x,z);if(W&&W.cd?W.cd(x,z)>.6:isLandTex(x,z)){let nx=-ux,nz=-uz;if(W&&W.cd){const e=.09,gx=W.cd(x+e,z)-W.cd(x-e,z),gz=W.cd(x,z+e)-W.cd(x,z-e),gl=Math.hypot(gx,gz);if(gl>.5){nx=-gx/gl;nz=-gz/gl;}}hu=heightAt(x,z);sx=x+nx*.046;sz=z+nz*.046;a=Math.atan2(-nz,nx);break;}}
     const hy=clamp(hu*.8,.03,.2);   // das Ufer steigt steil: Kai knapp unter Strandhöhe, Mauer und Pfähle reichen tief ins Wasser
-    Q.setFromAxisAngle(Y,a+Math.PI);M.compose(new THREE.Vector3(sx,hy,sz),Q,new THREE.Vector3(.86,1.12,.86));im.setMatrixAt(k,M);});PORTG.add(im);}
+    Q.setFromAxisAngle(Y,a+Math.PI);M.compose(new THREE.Vector3(sx,hy,sz),Q,new THREE.Vector3(.70,.92,.70));im.setMatrixAt(k,M);});PORTG.add(im);}
   for(const[i,b]of vis)if(b){const h=fleetSeaPos(i),r=new THREE.Mesh(new THREE.RingGeometry(BLOCK_R*0.92,BLOCK_R,40).rotateX(-Math.PI/2),PORTRING);r.position.set(h.x,0.02,h.z);PORTG.add(r);}needRender=3;}
 function syncFleets(){if(!S)return;fleetsInit();const live=new Set((S.fleets||[]).map(x=>x.id));for(const[id,t]of FLT)if(!live.has(id)){scene.remove(t.g);t.chip.remove();FLT.delete(id);}
   for(const fl of S.fleets||[]){let t=FLT.get(fl.id);if(!t){t=makeFleetTok(fl);FLT.set(fl.id,t);t.g.position.set(fl.x,0,fl.z);}

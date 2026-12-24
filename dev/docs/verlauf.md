@@ -346,3 +346,12 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - v300 (23.12.): Landboden als Luftbild, Häfen am Ufer, Wurfspeere stärker. iPad nicht getestet.
 - v301 (23.12.): Alle Völker der Antike beginnen mit Aufgebot, Ausbildung zur Grundtruppe mit Truppengebäude II. iPad nicht getestet.
 - v302 (23.12.): Dörfer, Baustellen mit Kran, Tageslauf des Lichts. iPad nicht getestet, keine Bildrate gemessen.
+- v303 (23.12.): Sturm auf Hauptstädte und Großstädte erreichbar (`hatMauer`); vorher hatte von 37 gezeichneten Mauern nur eine eine echte. sturm_t 13/13.
+- v304–v306: Verhandlungstisch, Startbildschirm, Geschichten, Hof-Unterseiten, Ereignisse bildfüllend. v304 ging trotz zweier veralteter Testfälle hinaus, seitdem Testsperre vor dem Veröffentlichen.
+- v307: weniger Hinweise (Rom 15 Runden: 6–9 je Runde → 1–4), roter Faden. v308: Kapitel, Buchende 1821, Hofhaltung, Reichsfest.
+- v309–v310 (Nacht zum 24.12.): Karte in späteren Epochen ohne Grauschleier, spitze Bastionen, Wald aus mehr und kleineren Bäumen, ruhigere Fluren, Mauern Ostasiens.
+- v311, v313, v317: alle übrigen Fenster bildfüllend (`blv`), roter Faden je Epoche, Test `blatt_t` 26/26.
+- v312, v315: Häfen als kleine Orte, Streubewuchs, Inselstädte an Land (25 → 9 knappe Orte).
+- v314, v316: Schlachtoberfläche, Sturm (frische Truppen fliehen nicht mehr grundlos), Gerät sichtbar, Schlachtfeld-Grafik (Unteragent). v318: Entsatz und Lagerangriff als echte Schlacht, entsatz_t 6/6.
+- Kapitelverteilung nach Eichung, KI-Partien: Welt 4 Glaube 11, Eroberer 11, Erbauer 15, Handel 5, Gesetz 5 (vorher Erbauer 41 von 46).
+- iPad: v297–v318 nicht getestet, keine Bildrate gemessen.
