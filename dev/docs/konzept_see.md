@@ -18,3 +18,8 @@ Neuzeit: Linienschiff mit Breitseiten, Wind entscheidet. Ostasien: Dschunke, Ata
 - **Handelswege** sichtbar mit Schiffen; Flottenauftrag „Schützen“ oder „Sperren“. Aufträge sind Entscheidungen, keine Selbstläufer mit Rat.
 - **Landung und Hafensturm:** Flotte mit Truppen greift Hafenstadt an, Sturm vom Wasser aus auf die Seeseite.
 Grundsatz: ergänzen, nicht ersetzen. Kein zusätzliches Klein-Klein, keine Automatik, die Entscheidungen abnimmt.
+
+## Stand 24.12.2026, 17 Uhr
+- Probe online: https://moritz412.github.io/Imperium/staedte/see/ (Trafalgar: `?ep=4`). Der Umweg über `staedte/` ist nötig, weil der Service Worker des Hauptspiels andere Adressen abfängt.
+- Quelle `proto/seeschlacht.html` + `.js` (`LZ` = Linienschiffe), Tests `see_t`, `see4_t`. Moritz: „sieht gut aus bis auf die Felsen“ → Klippen neu, Kielwasser war gespiegelt → behoben.
+- Offen: Urteil zur Bedienung, dann Mittelalter/Frühe Neuzeit/Ostasien, Einbau in die Kampagne, Seegebiete, Handelswege, Landungen.
