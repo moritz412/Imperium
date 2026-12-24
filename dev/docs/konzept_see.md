@@ -1,0 +1,20 @@
+# Seeschlachten und die See (Entscheidungen von Moritz, 24.12.2026)
+
+**Gewählt:** Echtzeit wie an Land · 6–10 große Schiffe je Seite, jedes einzeln lenkbar, Mannschaft an Deck sichtbar ·
+Rammen und Ruder brechen, Entern mit Kampf an Deck, Feuer/Geschütze/Breitseiten, Wind/Wellen/Untiefen ·
+Karte: Handelswege schützen und sperren, Truppen landen und Häfen stürmen, Seegebiete beherrschen.
+
+## Schritt 1 – Probeschlacht (eigene Seite `proto/seeschlacht.html`, Spiel bleibt unberührt)
+- Antike: Rom gegen Karthago, Ruderschiffe mit Rammsporn, Rabe (Enterbrücke), Bolzengeschütz.
+- Bedienung wie an Land: Schiff antippen, aufs Wasser tippen = Kurs, auf den Feind = Angriff (Rammen, Entern, Beschießen).
+- Zustand sichtbar am Schiff: gebrochene Ruder, Lecks und Schlagseite, Feuer und Rauch, Mannschaft an Deck. Wenige Zahlen.
+- Danach Moritz fragen, bevor es ins Spiel kommt.
+## Schritt 2 – Epochen
+Frühmittelalter: Dromone mit Siphon (Griechisches Feuer), Langschiff. Hochmittelalter: Kogge mit Kastellen. Frühe Neuzeit: Galeone, Galeere.
+Neuzeit: Linienschiff mit Breitseiten, Wind entscheidet. Ostasien: Dschunke, Atakebune.
+## Schritt 3 – Einbau: Kampagnenflotte (`S.fleets`, `navalBattle`) → Schlacht, Ergebnis zurück; automatisch auflösen bleibt möglich.
+## Schritt 4 – Karte
+- **Seegebiete** (Tyrrhenisches Meer, Adria, Ägäis …): Wer dort die stärkste Flotte hält, herrscht. Wirkung: Handel sicher, Feinde können schwerer übersetzen.
+- **Handelswege** sichtbar mit Schiffen; Flottenauftrag „Schützen“ oder „Sperren“. Aufträge sind Entscheidungen, keine Selbstläufer mit Rat.
+- **Landung und Hafensturm:** Flotte mit Truppen greift Hafenstadt an, Sturm vom Wasser aus auf die Seeseite.
+Grundsatz: ergänzen, nicht ersetzen. Kein zusätzliches Klein-Klein, keine Automatik, die Entscheidungen abnimmt.
