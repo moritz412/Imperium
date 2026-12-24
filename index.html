@@ -1694,7 +1694,7 @@ body{height:100%;min-height:-webkit-fill-available}
 #esch .fk:active{transform:scale(.95)}
 #esch .fk .bild{position:relative;height:var(--fh,54px);border-radius:31px 31px 5px 5px;border:1.5px solid var(--bronze);box-shadow:0 3px 8px #000b,inset 0 -14px 12px -6px #000d}
 #esch .fk .t{position:static}
-#esch .fk .n{font:700 12px/1.05 var(--f1);margin-top:2px;hyphens:manual}
+#esch .fk .n{font:700 12px/1.05 var(--f1);margin:2px -2.5px 0;hyphens:manual}
 #esch .fk .b{position:absolute;left:6px;right:6px;top:calc(var(--fh,54px) - 9px);height:4px;border-radius:2px;background:#000a;overflow:hidden}
 #esch .fk .b i{display:block;height:100%;width:100%;background:var(--sc1,#b47be0);filter:brightness(1.5)}
 #esch .fk .z b{position:absolute;right:-2px;top:-1px;min-width:21px;height:17px;padding:0 3px;border-radius:9px;background:#15110be6;box-shadow:0 0 0 1px var(--bronze);color:var(--gold);font:700 12px/17px var(--f1);text-shadow:none}
@@ -6319,14 +6319,16 @@ function btnText(id,b,s){const e=$(id);txt(e.querySelector('b'),b);txt(e.querySe
 function btnBild(id,k){const e=$(id).querySelector('img');if(e&&e._k!==k){e._k=k;e.src=SYMB[k]||'';}}
 function btnMarke(id,t){const e=$(id).querySelector('i');if(e._m!==t){e._m=t;e.setAttribute('data-m',t);}}   // kleine Bronze-Marke am Symbol (Sekunden, Tempo)
 /* Namen ganz zeigen: erst kleiner setzen, nur notfalls an der Wortfuge trennen – nie abschneiden */
-const FUGE=/(?<=\p{L}{3})(kämpfer|krieger|reiter|schützen|schleuderer|werfer|träger|wache|wachen|söldner|kohorte|grenadiere|husaren|dragoner|kavallerie|infanterie|artillerie|geschütze|regiment|milizen|truppen|phalanx|elefanten)/giu;
+const FUGE=/(?<=\p{L}{3})(kämpfer|knechte|knecht|sergeanten|sergeant|bardiere|schützinnen|bogner|miliz(?!en)|reiterei|krieger|reiter|schützen|schleuderer|werfer|träger|wache|wachen|söldner|kohorte|grenadiere|husaren|dragoner|kavallerie|infanterie|artillerie|geschütze|regiment|milizen|truppen|phalanx|elefanten)/giu;
 function namePassen(e,max,min){
   if(!e.clientWidth)return false;
+  if(e._n===undefined)e._n=e.textContent;e.textContent=e._n;e.style.overflowWrap='';   // neu einpassen immer vom vollen Namen aus
   const zu=()=>e.scrollWidth>e.clientWidth+.5||e.offsetHeight>parseFloat(getComputedStyle(e).fontSize)*2.45;
   let g=max;e.style.fontSize=g+'px';
   while(g>min&&zu()){g-=.5;e.style.fontSize=g+'px';}
   if(zu()){e.textContent=e.textContent.replace(FUGE,'\u00AD$1');g=max-1;e.style.fontSize=g+'px';while(g>min&&zu()){g-=.5;e.style.fontSize=g+'px';}}
-  if(e.scrollWidth>e.clientWidth+.5)e.style.overflowWrap='anywhere';   // sonst lieber drei Zeilen als ein zerrissenes Wort
+  while(g>8.5&&e.scrollWidth>e.clientWidth+.5){g-=.5;e.style.fontSize=g+'px';}
+  if(e.scrollWidth>e.clientWidth+.5)e.textContent=e.textContent.replace(/\p{L}{9,}/gu,w=>{const m=Math.ceil(w.length/2);return w.slice(0,m).replace(/\u00AD/g,'')+'\u00AD'+w.slice(m);});   // Notfall: in der Mitte trennen, nie ein Rest von ein, zwei Buchstaben
   return true;
 }
 let kartenB='';
@@ -15282,6 +15284,7 @@ const RUL_TRAITS={
 // v320 (23.12.): Angriff, Abwehr und Entsatz mit bildfüllendem Bild und einer Spalte Entscheidungen
 // v321 (23.12.): Bei Entsatz und Lagerangriff steht das Feldlager der Epoche hinter dem Gegner
 // v322 (23.12.): Seewege und Frachtschiffe enden an der Küste, kein Schiff fährt mehr über die Stadt
+// v323 (23.12.): Einheitennamen in der Schlacht werden nur an Wortfugen getrennt
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
