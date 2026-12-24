@@ -22689,7 +22689,7 @@ function stadtBau(q,n,v,ro,rs){if(q==='nord')return nordDorf(n,v);if(WELT_ART.in
     if(n>1){P(kup,0,[0,7,9][n-1]*m,-hl*.5-[0,12,16.5][n-1]*m,5*m,5*m,5*m,'#8f9a90');markt(0,hl*[0,1.9,2.4][n-1],hl*1.6,hl*.55,8+n*4);platz(0,hl*[0,1.9,2.4][n-1],hl*1.4);}}
   else{kirche(0,0,[20,36,48][n-1]*m,.25);platz(-3*m,0,[14,22,29][n-1]*m);markt(0,[13,24,30][n-1]*m,[8,16,24][n-1]*m,[3,5,7][n-1]*m,[4,10,16][n-1]);BD.P.push([0,0,[30,50,70][n-1]*m,[24,40,56][n-1]*m,0,'platz']);if(n>1)platz(0,26*m,11*m);
     if(n===3){if(q==='eu_ma'){burg(O1[0],O1[1],34*m,.3);platz(O1[0],O1[1],28*m);BD.P.push([O1[0],O1[1],44*m,44*m,.3,'platz']);}else{palast(O1[0],O1[1],54*m,0);platz(O1[0],O1[1],36*m);BD.P.push([O1[0],O1[1],60*m,48*m,0,'hof']);for(let k=0;k<12;k++)baum(O1[0]+((k%4)-1.5)*10*m,O1[1]+((k/4|0)-.6)*8*m,.8);}}}
-  const maxH=[16,95,430][n-1];let nh=0;
+  const VF=n===3&&q==='eu_nz'?.125:0,maxH=[16,95,430][n-1];let nh=0;   // VF: Tiefe von Bastion, Graben und Glacis
   // Hauptstraßen laufen von jedem Tor zur Mitte; je Straße ein Viertel mit Häuserzeilen, Parallelgassen und Querstraßen
   {const ch=q==='eu_nz'?8.5:q==='eu_ma'?6.8:q==='orient'?5:6.4,tt=hl*.6,hs=hl*.36,gas=hl*.3,pa=2*tt+hl*.04+gas,bl=hl*3.7,Z=[],drin=(x,z,k)=>form(x,z)<k,mx=TW.length;
     TW.forEach((w,i)=>{const ux=Math.cos(w),uz=Math.sin(w),hv=((TW[(i+1)%mx]-w+6.2832)%6.2832)/2,hz2=((w-TW[(i+mx-1)%mx]+6.2832)%6.2832)/2,ab=hl*(.6+R()*1.2),P0=(a,b2)=>[a*ux-b2*uz,a*uz+b2*ux];
@@ -22700,13 +22700,13 @@ function stadtBau(q,n,v,ro,rs){if(q==='nord')return nordDorf(n,v);if(WELT_ART.in
             for(let a=hl*.5;a<RD*1.25;){const l=hl*(.46+R()*.6),im=((a-ab)%(bl+gas)+bl+gas)%(bl+gas);if(im+l>bl){a+=bl+gas-im+hl*.02;continue;}const am2=a+l/2;a+=l+hl*(R()<.1?.18:.015);
               if(!ok(am2-l*.5,b2+tt*.5)||!ok(am2,b2))continue;const p2=P0(am2,s2*b2),fo=form(p2[0],p2[1]);if(fo>.92||!frei(p2[0],p2[1],hl*.36))continue;Z.push([fo+R()*.22,p2[0],p2[1],l,fo,s2*r2,-w]);}}}}
       // Vorstadt: Häuser und Schenken an der Straße vor dem Tor
-      if(n>1){const g0=RD*stadtRad(v,w)*1.03+hl*.9;for(let k=0;k<(n===3?5:3);k++)for(const s2 of[-1,1])if(R()<.8-k*.12){const p2=P0(g0+k*hl*.95,s2*hl*(.68+R()*.12));haus(p2[0],p2[1],hl*(.45+R()*.35),hl*.5,ch*m*(.6+R()*.35),-w);}}});
+      if(n>1){const g0=RD*stadtRad(v,w)*1.03+hl*.9+VF*.75;for(let k=0;k<(n===3?5:3);k++)for(const s2 of[-1,1])if(R()<.8-k*.12){const p2=P0(g0+k*hl*.95,s2*hl*(.68+R()*.12));haus(p2[0],p2[1],hl*(.45+R()*.35),hl*.5,ch*m*(.6+R()*.35),-w);}}});
     Z.sort((a,b)=>a[0]-b[0]);
     for(const[,x,z,l,fo,,ry]of Z){if(nh>=maxH)break;if(R()<(n===1?.3:.02+.24*fo*fo)){if(R()<.6)(R()<.45?zypr:baum)(x,z,.8+R()*.5);continue;}
       if(R()<.05&&l>hl*.8){hof(x,z,l*1.02,tt*1.04,ch*m*.8,ry);nh+=2;continue;}
       haus(x,z,l,tt*(.86+R()*.2),ch*m*(.68+R()*.64)*(R()<.06?1.4:1),ry+(R()<.5?0:3.1416)+(R()-.5)*(q==='eu_ma'||q==='orient'?.12:.04));nh++;}}
   // Rolle der Stadt (22.12.): sichtbarer Ausbau vor und in der Stadt, wächst mit der Stufe
-  if(ro&&rs>0){const mr=[.05,.03,.024][n-1],AR=(x)=>raster?1/form(Math.cos(x),Math.sin(x)):1/form(Math.cos(x),Math.sin(x)),am=(w,d)=>{const k=AR(w)*1.03+d;return[Math.cos(w)*k,Math.sin(w)*k];};
+  if(ro&&rs>0){const mr=[.05,.03,.024][n-1],AR=(x)=>raster?1/form(Math.cos(x),Math.sin(x)):1/form(Math.cos(x),Math.sin(x)),am=(w,d)=>{const k=AR(w)*1.03+d+VF;return[Math.cos(w)*k,Math.sin(w)*k];};
     const feld=(x,z,l,t,ry,c1)=>{P(block,x,-T,z,l,T+.016,t,c1,ry);for(let k=0;k<5;k++){const o=lok(x,z,ry,0,(k/4-.5)*t*.86);P(block,o[0],0,o[1],l*.96,.021,t*.055,'#6f6a3c',ry);}};
     if(ro==='heer'){// Heerlager (23.12. neu): Erdwall mit Pfählen, vier Tore mit Holztürmen, Lagerstraßen, Zeltreihen, Feldherrnzelt; ab Stufe 2 festes Lager mit Steinmauer und Unterkünften
       const g0=.15+.035*rs,hg=g0/2,ry=-TG[0],c0=am(TG[0],hg+.045),fest=rs>1,G=(x,z)=>lok(c0[0],c0[1],ry,x,z),e0=.004,q=m*1.15,Q=(g,x,y,z,sx,sy,sz,col,rr)=>{const o=G(x,z);P(g,o[0],y,o[1],sx,sy,sz,col,ry+(rr||0));L[L.length-1].k='o';if(sx>9*q||sz>9*q)L[L.length-1].w=1;};
@@ -22726,7 +22726,7 @@ function stadtBau(q,n,v,ro,rs){if(q==='nord')return nordDorf(n,v);if(WELT_ART.in
     }
     if(ro==='korn')for(let k=0;k<3+rs*3;k++){const w=TG[1]-.7+k*.43+(k%2)*.1;if(amTor(w,.27))continue;const c0=am(w,.06+(k%3)*.05);feld(c0[0],c0[1],mr*3.2,mr*2.2,R()*3,pick(['#8a7c46','#7a7440','#94824c','#6d7040']));if(k<rs*2){const o=am(w+.16,.03);P(cy,o[0],5*m,o[1],4*m,10*m,4*m,'#a5977a');P(ko,o[0],12.5*m,o[1],5*m,5*m,5*m,F.d[0]);}}
     if(ro==='handel'||ro==='hafen')for(let k=0;k<4+rs*4;k++){const w=TW[0]+.5+(k-(4+rs*4)/2)*.055,c0=am(w+(ro==='hafen'?1.6:0),.028+(k%3)*.036);if(k%3===2)P(block,c0[0],-T,c0[1],24*m,T+7*m,12*m,'#94836a',-w);else P(giebel,c0[0],2.5*m,c0[1],8*m,3*m,8*m,pick(['#8c4a3a','#8d7a4c','#5d6b6c']),-w);}
-    if(ro==='festung'){const N=6+rs*2;for(let k=0;k<N;k++){const w=k/N*6.2832,o=am(w,.012),h=(13+rs*3)*m;P(q==='eu_ant'||q==='orient'?block:cy,o[0],q==='eu_ant'||q==='orient'?-T:h/2,o[1],(q==='eu_ant'||q==='orient'?9:5)*m,q==='eu_ant'||q==='orient'?h+T:h,(q==='eu_ant'||q==='orient'?9:5)*m,F.s,-w);}
+    if(ro==='festung'){const N=VF?0:6+rs*2;for(let k=0;k<N;k++){const w=k/N*6.2832,o=am(w,.012),h=(13+rs*3)*m;P(q==='eu_ant'||q==='orient'?block:cy,o[0],q==='eu_ant'||q==='orient'?-T:h/2,o[1],(q==='eu_ant'||q==='orient'?9:5)*m,q==='eu_ant'||q==='orient'?h+T:h,(q==='eu_ant'||q==='orient'?9:5)*m,F.s,-w);}
       if(n<3||rs>1){const L0=(n===3?38:30)*m;burg(O3[0],O3[1],L0,.2);}}
     if(ro==='kultur'){const o=am(TG[TG.length-1],.075);if(q==='eu_ant')tempel(o[0],o[1],(26+rs*7)*m,.4);else if(q==='orient'){palast(o[0],o[1],(26+rs*6)*m,.4);P(kup,o[0],9*m,o[1],7*m,7*m,7*m,'#8f9a90');}else kirche(o[0],o[1],(24+rs*6)*m,.6);for(let k=0;k<5+rs*3;k++){const a2=k/(5+rs*3)*6.283;P(new THREE.IcosahedronGeometry(1,0),o[0]+Math.cos(a2)*30*m,3.5*m,o[1]+Math.sin(a2)*24*m,3*m,5*m,3*m,'#48523a');}}
   }
@@ -22734,9 +22734,29 @@ function stadtBau(q,n,v,ro,rs){if(q==='nord')return nordDorf(n,v);if(WELT_ART.in
   for(let k=0;k<n*22;k++){const w=R()*6.2832,rr=Math.sqrt(R())*RD*.92,x=Math.cos(w)*rr,z=Math.sin(w)*rr*.9;if(form(x,z)>.9||!frei(x,z,hl*.2)||TW.some(w2=>x*Math.cos(w2)+z*Math.sin(w2)>0&&Math.abs(-x*Math.sin(w2)+z*Math.cos(w2))<hl*.4))continue;(R()<.35?zypr:baum)(x,z,.6+R()*.4);BD.W.push([x,z]);}
   // Tore: Richtungen für Straßen; bei Mauerstädten die Mitten der Torstücke
   const pt=w=>{const k=RD*stadtRad(v,w)*1.03;return[Math.cos(w)*k,Math.sin(w)*k];};for(const w of TW)BD.T.push(pt(w));
-  for(const[tx,tz]of BD.T){const d=Math.hypot(tx,tz),ux=tx/d,uz=tz/d;for(let k=1;k<=4;k++){const r=d+k*.028;for(const s2 of[-1,1])if(R()<.6)(q==='eu_nz'||q==='eu_ma'?baum:zypr)(ux*r-uz*s2*hl*(n>1?1.3:.62),uz*r+ux*s2*hl*(n>1?1.3:.62),.6+R()*.4);}}
+  for(const[tx,tz]of BD.T){const d=Math.hypot(tx,tz),ux=tx/d,uz=tz/d;for(let k=1;k<=4;k++){const r=d+VF+k*.028;for(const s2 of[-1,1])if(R()<.6)(q==='eu_nz'||q==='eu_ma'?baum:zypr)(ux*r-uz*s2*hl*(n>1?1.3:.62),uz*r+ux*s2*hl*(n>1?1.3:.62),.6+R()*.4);}}
+  // Festung der Neuzeit (v339): ein durchgehender Zug. Bastionen stehen zwischen den Toren und werden aus den Richtungen ihrer beiden Nachbarmauern gebaut, Graben und Glacis folgen derselben Linie
+  function festungsZug(){const st=ton(F.s,1.12),h=6.4*m,G=.052,SL=.03,SP=.098,H9=TW.length,K=[],sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],ein=a=>{const l=Math.hypot(a[0],a[1])||1;return[a[0]/l,a[1]/l];},add=(a,d,l)=>[a[0]+d[0]*l,a[1]+d[1]*l],quer=d=>[d[1],-d[0]];
+    TW.forEach((w,i)=>{const gap=(i+1<H9?TW[i+1]:TW[0]+6.2832)-w,k=Math.max(1,Math.round(gap/.74));for(let j=0;j<k;j++)K.push({p:pt(w+(j+.5)/k*gap),tor:j===0?i:-1});});   // tor: im Mauerstück vor dieser Bastion liegt Tor i
+    const N=K.length,fl=(V,c,y0,y1,col,k9,w9)=>{// Vieleck V (Umlauf wie die Stadt) als Block zwischen y0 und y1, eigener Mittelpunkt c
+      const o=[],A=V.map(a=>sub(a,c)),n9=A.length;if(y1>y0)for(let i=0;i<n9;i++){const a=A[i],b=A[(i+1)%n9];o.push([a[0],y0,a[1]],[b[0],y1,b[1]],[b[0],y0,b[1]],[a[0],y0,a[1]],[a[0],y1,a[1]],[b[0],y1,b[1]]);}
+      for(let i=1;i<n9-1;i++)o.push([A[0][0],y1,A[0][1]],[A[i+1][0],y1,A[i+1][1]],[A[i][0],y1,A[i][1]]);
+      const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(o.flat(),3));g.computeVertexNormals();P(g,c[0],0,c[1],1,1,1,col);const t=L[L.length-1];t.k=k9;if(w9)t.w=1;};
+    for(let i=0;i<N;i++){const a=K[(i+N-1)%N].p,b=K[i].p,c=K[(i+1)%N].p,da=ein(sub(a,b)),dc=ein(sub(c,b)),na=quer(ein(sub(b,a))),nc=quer(dc),bis=ein([na[0]+nc[0],na[1]+nc[1]]);
+      const f1=add(b,da,G),f2=add(b,dc,G),s1=add(f1,na,SL),s2=add(f2,nc,SL),sp=add(b,bis,SP);K[i].V=[f1,s1,sp,s2,f2];K[i].bis=bis;}
+    // Außenlinie einmal rundherum, davon Graben und Glacis nach außen versetzt (Gehrung begrenzt)
+    const U=K.flatMap(k=>k.V),versatz=d=>U.map((b,i)=>{const a=U[(i+U.length-1)%U.length],c=U[(i+1)%U.length],n1=quer(ein(sub(b,a))),n2=quer(ein(sub(c,b))),q9=ein([n1[0]+n2[0],n1[1]+n2[1]]);return add(b,q9,d/Math.max(.55,q9[0]*n1[0]+q9[1]*n1[1]));}),G1=versatz(8.5*m),G2=versatz(15*m);
+    for(let i=0;i<U.length;i++){const j=(i+1)%U.length,c=[(U[i][0]+U[j][0])/2,(U[i][1]+U[j][1])/2];fl([U[i],G1[i],G1[j],U[j]],c,.0022,.0022,'#4a4a36','l',1);fl([G1[i],G2[i],G2[j],G1[j]],c,.0036,.0036,'#5d6240','l',1);}
+    for(let i=0;i<N;i++){const V=K[i].V,c=[(V[0][0]+V[2][0]+V[4][0])/3,(V[0][1]+V[2][1]+V[4][1])/3],klein=k=>V.map(a=>[c[0]+(a[0]-c[0])*k,c[1]+(a[1]-c[1])*k]);
+      fl(V,c,-T,h,st,'m');fl(klein(.93),c,h,h+1.1*m,ton(F.s,.98),'m');fl(klein(.8),c,h+1.1*m,h+1.25*m,'#56603a','l');
+      for(const k of[1,2])for(const u of[.3,.62]){const a=V[k],b=V[k+1],x=c[0]+(a[0]+(b[0]-a[0])*u-c[0])*.76,z=c[1]+(a[1]+(b[1]-a[1])*u-c[1])*.76;P(block,x,h+1.2*m,z,3.4*m,1.3*m,1.2*m,'#3a342c',-Math.atan2(z-c[1],x-c[0]));L[L.length-1].k='h';}
+      // Mauerstück bis zur nächsten Bastion, darin höchstens ein Tor
+      const A=V[4],Z=K[(i+1)%N].V[0],l=Math.hypot(Z[0]-A[0],Z[1]-A[1]),ry=-Math.atan2(Z[1]-A[1],Z[0]-A[0]),nx=quer(ein(sub(Z,A))),ti9=K[(i+1)%N].tor,wand9=(u0,u1)=>{const a=(u0+u1)/2,x=A[0]+(Z[0]-A[0])*a-nx[0]*3.5*m,z=A[1]+(Z[1]-A[1])*a-nx[1]*3.5*m,ll=(u1-u0)*l;if(ll<=0)return;M(block,x,-T,z,ll,h+T,7*m,st,ry);P(block,x,h,z,ll,.25*m,5.4*m,'#56603a',ry);L[L.length-1].k='l';M(block,x+nx[0]*3*m,h,z+nx[1]*3*m,ll,1.2*m,1*m,st,ry);};
+      if(ti9<0)wand9(0,1);else{const w=TW[ti9],cx9=Math.cos(w),cz9=Math.sin(w),ex=Z[0]-A[0],ez=Z[1]-A[1],D9=cx9*ez-cz9*ex,r9=(A[0]*ez-A[1]*ex)/D9,x=cx9*r9,z=cz9*r9,u=clamp(((x-A[0])*ex+(z-A[1])*ez)/(l*l),.2,.8),x1=A[0]+ex*u,z1=A[1]+ez*u,b9=7*m/l;
+        BD.T[ti9]=[x1+nx[0]*9*m,z1+nx[1]*9*m];wand9(0,u-b9);wand9(u+b9,1);const gx=x1-nx[0]*3.5*m,gz=z1-nx[1]*3.5*m;for(const s2 of[-1,1]){const o=lok(gx,gz,ry,s2*5.2*m,0);M(block,o[0],-T,o[1],4.2*m,h*1.25+T,9*m,st,ry);}M(block,gx,h*.72,gz,6.6*m,h*.53,9*m,st,ry);P(giebel,gx,h*1.25,gz,15.5*m,3.8*m,10.5*m,F.d[0],ry);
+        P(block,x1+nx[0]*5*m,-T*.3,z1+nx[1]*5*m,5*m,T*.3+1.5*m,11*m,'#8a7a62',ry);L[L.length-1].k='h';}}}
   // Mauer ab Größe 3: durchgehend, mit Zinnen, Türmen und Torbauten; Neuzeit: niedrige Bastionen
-  if(n===3){const basG=(()=>{const V=[[-.5,0],[-.56,.42],[0,1],[.56,.42],[.5,0]],o=[],f=(...x)=>o.push(...x.flat()),u=v=>[v[0],0,v[1]],t=v=>[v[0],1,v[1]];for(let i=0;i<5;i++){const a=V[i],b=V[(i+1)%5];f(u(a),u(b),t(b),u(a),t(b),t(a));}f(t(V[0]),t(V[1]),t(V[4]),t(V[1]),t(V[3]),t(V[4]),t(V[1]),t(V[2]),t(V[3]));const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(o,3));g.computeVertexNormals();return g;})();const h=q==='eu_nz'?6:9,dk=q==='eu_nz'?7:3.6,st=ton(F.s,1.12),st2=ton(F.s,.94),rund=q==='eu_ma';
+  if(n===3&&q==='eu_nz')festungsZug();else if(n===3){const basG=(()=>{const V=[[-.5,0],[-.56,.42],[0,1],[.56,.42],[.5,0]],o=[],f=(...x)=>o.push(...x.flat()),u=v=>[v[0],0,v[1]],t=v=>[v[0],1,v[1]];for(let i=0;i<5;i++){const a=V[i],b=V[(i+1)%5];f(u(a),u(b),t(b),u(a),t(b),t(a));}f(t(V[0]),t(V[1]),t(V[4]),t(V[1]),t(V[3]),t(V[4]),t(V[1]),t(V[2]),t(V[3]));const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(o,3));g.computeVertexNormals();return g;})();const h=q==='eu_nz'?6:9,dk=q==='eu_nz'?7:3.6,st=ton(F.s,1.12),st2=ton(F.s,.94),rund=q==='eu_ma';
     const turm=(x,z,b2,hh,ry)=>{if(rund){M(cy,x,(hh*m-T)/2,z,b2*.55*m,hh*m+T,b2*.55*m,st);P(ko,x,(hh+3.4)*m,z,b2*.72*m,6.8*m,b2*.72*m,pick(['#5c4a40','#6e4436','#54504c']));}
       else{M(block,x,-T,z,b2*m,hh*m+T,b2*m,st,ry);for(const[a,c2]of[[-1,-1],[1,-1],[1,1],[-1,1]]){const o=lok(x,z,ry,a*b2*.36*m,c2*b2*.36*m);M(block,o[0],hh*m,o[1],b2*.28*m,1.6*m,b2*.28*m,st,ry);}if(q==='eu_ant')P(walm,x,(hh+.4)*m,z,b2*.66*m,2.8*m,b2*.66*m,'#8a5a40',ry);}};
     // Mauerzug: gerade Stücke zwischen den Türmen, an jedem Tor ein kurzes Torstück
@@ -22749,7 +22769,7 @@ function stadtBau(q,n,v,ro,rs){if(q==='nord')return nordDorf(n,v);if(WELT_ART.in
       if(q==='eu_nz'){if(!tor&&!MZ[(k+MZ.length-1)%MZ.length][2]){const w9=Math.atan2(A[0],A[1]);   // v309: fünfeckige Bastion mit Spitze nach außen, Graben davor, Grasnarbe und Brustwehr oben
           M(basG,A[0]*.985,-T,A[1]*.985,46*m,6.4*m+T,37*m,st2,w9);P(basG,A[0]*.985,6.2*m,A[1]*.985,38*m,1.1*m,30*m,'#5f6640',w9);P(basG,A[0]*.985,-T*.2,A[1]*.985,66*m,T*.2+.7*m,54*m,'#4d4835',w9);}}
       else if(!tor&&!MZ[(k+MZ.length-1)%MZ.length][2])turm(A[0],A[1],rund?7.6:6.4,h+4,ry);}}
-  stadtUmland({P,L,R,m,n,am:(w,d)=>{const k=RD*stadtRad(v,w)*1.03+d;return[Math.cos(w)*k,Math.sin(w)*k];},tor:TW,stil:q,wand:F.w,dach:F.d,dh:q==='orient'?.3:F.dh});
+  stadtUmland({P,L,R,m,n,am:(w,d)=>{const k=RD*stadtRad(v,w)*1.03+d+VF;return[Math.cos(w)*k,Math.sin(w)*k];},tor:TW,stil:q,wand:F.w,dach:F.d,dh:q==='orient'?.3:F.dh});
   const g=mergeParts(L),po=g.attributes.position,co=g.attributes.color,am=new Float32Array(po.count);{let o=0;g.userData.teile=L.map(t=>{const n0=t.geo.index&&!g.index?t.geo.index.count:t.geo.attributes.position.count,e=t.m.elements,x=[o,n0,e[12],e[14],t.w||t.k==='m'&&(e[12]*e[12]+e[14]*e[14]>RD*RD*.6)];{const k9=t.k==='o'?(t.geo===giebel?'s':'h'):t.k!=null?t.k:t.geo===bu||t.geo===ko&&t.col.g>t.col.r?'l':t.geo===kup||t.geo===cy&&t.col.r>.35?'m':0;am.fill(k9==='m'?-m:k9==='a'?-m-10:m+(AM_ART[k9]||0),o,o+n0);}o+=n0;return x;});if(o!==po.count)g.userData.teile=null;}g.setAttribute('aM',new THREE.BufferAttribute(am,1));
   for(let i=0;i<po.count;i++){const k=.64+.36*clamp(po.getY(i)/(9*m*HY),0,1);co.setXYZ(i,co.getX(i)*k,co.getY(i)*k,co.getZ(i)*k);}
   g.userData.boden={S:BD.S,P:BD.P,W:BD.W,T:n>0?BD.T:[],hl,RD,rx,rz,raster,q,n,form:raster?'r':'o',v,mauer:n===3};
