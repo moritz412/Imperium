@@ -404,3 +404,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v355 (24.12.)
 - Kampagnen zweite Runde, siehe `docs/kampagnen_pruefung.md`.
+
+## v356 (25.12.)
+- `.stk` (Übersicht) traf auch gestapelte Heeresschilder und machte sie 128 px hoch.
