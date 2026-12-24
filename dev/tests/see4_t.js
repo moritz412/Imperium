@@ -1,0 +1,11 @@
+// Seeschlacht-Probe, Linienschiffe (?ep=4): Breitseite, Munition, Mastbruch, Ende. node see4_t.js [port]
+const { chromium } = require('playwright');const PORT = process.argv[2] || 8772;
+(async () => { const b = await chromium.launch(), F = []; let g = 0, n = 0; const ok = (t, k, z) => { n++; if (k) g++; console.log(k ? 'PASS' : 'FAIL', t, z == null ? '' : z); };
+  const p = await b.newPage({ viewport: { width: 1194, height: 834 } }); p.setDefaultTimeout(400000); p.on('pageerror', e => F.push(String(e))); await p.route(/fonts\.g/, r => r.abort());
+  await p.goto(`http://localhost:${PORT}/dev/proto/seeschlacht.html?g=niedrig&test&ep=4`); await p.waitForFunction(() => window.SEE && SEE.bereit, null, { polling: 500 }); await p.click('#los');
+  ok('Acht Befehle, gleich groß', await p.evaluate(() => { const r = [...document.querySelectorAll('#bef button')].map(x => x.getBoundingClientRect()); return r.length === 8 && new Set(r.map(x => x.height + '|' + x.left)).size === 1 && r[7].bottom <= innerHeight; }));
+  await p.click('[data-b=kette]'); const r = await p.evaluate(() => { const a = SEE.U.find(u => u.mun === 'kette'), z = SEE.U[12]; for (const u of SEE.U) if (u.s) { u.kT = 9999; u.ord = null; } a.x = 0; a.z = 0; a.a = 0; a.lad = [0, 0]; z.x = 45; z.z = 0; z.a = 0; z.sp = 0; const t = z.takel, h = z.hull; SEE.rechne(4); return [t - z.takel, h - z.hull, a.lad[0]]; });
+  ok('Ketten treffen die Takelage stärker als den Rumpf', r[0] > r[1] && r[0] > .03 && r[2] > 5, r.map(x => x.toFixed(3)).join(' '));
+  const m = await p.evaluate(() => { const z = SEE.U[13]; z.takel = .2; const a = SEE.U[4]; a.x = z.x - 45; a.z = z.z; a.a = z.a; a.lad = [0, 0]; a.mun = 'kette'; SEE.rechne(5); return z.ma.filter(q => q.userData.fall).length; }); ok('Masten fallen', m === 3, m);
+  const z = await p.evaluate(() => { SEE.KIS[0] = true; for (const u of SEE.U) u.kT = 0; let k = 0; while (SEE.phase === 'schlacht' && k++ < 120) SEE.rechne(10); return [SEE.phase, SEE.zeit | 0]; }); await p.evaluate(() => { for (let i = 0; i < 3; i++) SEE.bild(.03); }); ok('Schlacht endet', z[0] === 'ende', z.join(' ')); ok('keine Seitenfehler', !F.length, F[0]);
+  console.log(g + '/' + n); await b.close(); process.exit(g === n ? 0 : 1); })();
