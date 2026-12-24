@@ -365,3 +365,7 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - Auf dem echten iPad nicht getestet, keine Bildraten gemessen.
 - v333: geschlossene Wälder in Ostasien, wärmerer Herbst. v334: Belagerung mit neuem Quadermauerwerk (`steine`), Dachziegeln, Pflaster (`PF`) und gemasertem Holzgerät (`aG`).
 - v335: Landesfahnen in der Schlacht (`landFahne`, `g.fahnen`). `eschlacht_integ_t` 24 PASS, `sturm_t` 13/13 (davor einmal 12/13, siehe BACKLOG).
+
+- **v336 (24.12.):** Vier Looks je Figur (`looks.py`, Attribut `aVG`), 13 neue Einheitenfiguren, Geschütze neu (`ARTG`, `geschuetz.py`), zweite Bewegungslage (`mehr2.py`, `ALT`). Reihenfolge der Werkzeuge: bau.py … mehr.py → geschuetz.py → mehr2.py → tiere2.py.
+- **v337 (24.12.):** Kartenstädte: acht Grundrisse (`STADT_POLY`), Umland (`stadtUmland`), Materialart im ganzzahligen Teil von `aM` (`teileFertig`).
+- **v338 (24.12.):** Mauerzüge bis ins Mittelalter weich (`stadtRad`, v 0–7), Neuzeit gerade (v 8–15) nach Rückmeldung Moritz. Pferd 8→19, Elefant 8→15 Bewegungen (`tiere2.py`), Reiter folgt dem Sattel (`sattelBahn`), Felsen neu.
