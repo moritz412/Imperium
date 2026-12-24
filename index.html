@@ -9330,7 +9330,7 @@ function bVisP(pi,k){if(k==='burh'&&!(S.prov[pi].b.burh>0))return burhCul(pi)&&e
 function bVis(f,k){const B=BUILDINGS[k];if(B.tru&&!truAn(f))return false;if(B.pk&&!addonOn(B.pk))return false;if(B.cul&&!B.cul.includes(facCul(f)))return false;if(B.rel&&!B.rel.includes(facRel(f)))return false;return true;}
 function isBorderProv(pi){const o=S.prov[pi].owner;return[...ADJ[pi]].some(n=>!isSeaLink(pi,n)&&isAct(n)&&S.prov[n].owner!==o&&!isAlly(o,S.prov[n].owner));}
 function gwLv(pi){return(S.prov[pi].b&&S.prov[pi].b.grenzwall)||0;}
-function slotsOf(pi){if(!S)return 3;return(pKind(pi)==='burg'?1:0)+1+lvlOf(pi)+(PROV_DEF[pi].cap?1:0);}
+function slotsOf(pi){if(!S)return 3;return(pKind(pi)==='burg'?1:0)+1+lvlOf(pi)+(PROV_DEF[pi].cap?1:0)+(S.prov[pi].sp||0);}
 function demolish(f,pi,k){const P=S.prov[pi];if(P.owner!==f||!(P.b[k]>0)||(P.build&&P.build.k===k))return false;P.b[k]=0;if(P.bep)delete P.bep[k];if(f===S.player)addLog(`${PROV_DEF[pi].name}: ${bName(k)} abgerissen, der Platz ist frei.`,true,'info');return true;}
 function slotsUsed(pi){const P=S.prov[pi],nb=B=>B&&!P.b[B.k]&&BUILDINGS[B.k].kind!=='b'&&!BUILDINGS[B.k].free?1:0;return BKEYS.filter(k=>P.b[k]>0&&!BUILDINGS[k].free).length+nb(P.build)+nb(P.build2);}
 function garMax(pi){return Math.round((pKind(pi)==='burg'?1.5:1)*(fiefOn(pi)?1.5:1)*(ordenSeat(pi)?1.3:1)*(pSway(pi)==='hafenf'?1.25:1)*PROV_DEF[pi].gar*(S.prov[pi].owner==='frei'?1.35:1)*(S.prov[pi].owner!=='frei'&&capitalOf(S.prov[pi].owner)===pi?1.5:1)*(1+0.4*bLv(S.prov[pi],'walls')+0.15*burhLv(pi)+techBonus(S.prov[pi].owner,'gar')));}
@@ -11856,7 +11856,7 @@ function scenHtml(){if(!S||!S.scen)return'';const Z=S.scen,D=SCEN[Z.id];if(Z.ove
   try{if(hnRatOn())h+=hnRatBar(Z);}catch(e){}
   h+=rmBar();
   return h+'</div>';}
-function scenChoice(act){const Z=S.scen;if(!Z)return;try{if(rmOn())rmChoice(act);}catch(e){console.warn('Wahl Republik',e);}try{scenChoiceAS(act);}catch(e){console.warn('Wahl AS',e);}try{scenChoice2(act);}catch(e){console.warn('Wahl',e);}if(act==='rubikon'){Z.flags.rubikon=1;const f=S.player;for(const x of PLAYABLE)if(x==='samniten'&&alive(x))try{const d=dip(f,x);d.st='peace';declareWar(f,x,true);}catch(e){}addLog('Alea iacta est: Cäsar überschreitet den Rubikon. Krieg gegen den Senat.',true,'bad');scenFame(f,20);}
+function scenChoice(act){const Z=S.scen;if(!Z)return;try{if(rmOn())rmChoice(act);}catch(e){console.warn('Wahl Republik',e);}try{scenChoiceAS(act);}catch(e){console.warn('Wahl AS',e);}try{scenChoiceK(act);}catch(e){console.warn('Wahl Entscheidung',e);}try{scenChoice2(act);}catch(e){console.warn('Wahl',e);}if(act==='rubikon'){Z.flags.rubikon=1;const f=S.player;for(const x of PLAYABLE)if(x==='samniten'&&alive(x))try{const d=dip(f,x);d.st='peace';declareWar(f,x,true);}catch(e){}addLog('Alea iacta est: Cäsar überschreitet den Rubikon. Krieg gegen den Senat.',true,'bad');scenFame(f,20);}
   if(act==='entlassen'){scenWin(true);}}
 
 
@@ -13259,7 +13259,7 @@ function kanun(f){if(!kanReady(f)||S.fac[f].gold<kanCost())return false;S.fac[f]
   if(S.scen&&f===S.player)S.scen.flags.kanun=1;if(f===S.player)addLog('Ein Gesetzbuch gilt nun im ganzen Reich: Ordnung +1, Steuern +5 % dauerhaft.',true,'good');return true;}
 // Faktorei: Handelsposten in einem fremden Küstenort; bringt Gold, solange Frieden herrscht
 const faktCost=()=>Math.round(150*EPOCH_COST[ep()]);
-const faktMax=f=>2+Math.floor(provsOf(f).length/8);
+const faktMax=f=>2+Math.floor(provsOf(f).length/8)+(f===S.player&&scenRuleV('fakt')||0);
 const faktOf=f=>S.prov.map((P,i)=>P.fakt===f?i:-1).filter(i=>i>=0);
 function faktOk(f,pi){const P=S.prov[pi],o=P.owner;if(ep()<3||o===f||o==='frei'||o==='horde'||P.fakt||!coastal(pi)||atWar(f,o))return false;if(!provsOf(f).some(i=>(S.prov[i].b.port||0)>=1))return false;return faktOf(f).length<faktMax(f);}
 function buildFakt(f,pi){if(!faktOk(f,pi)||S.fac[f].gold<faktCost())return false;S.fac[f].gold-=faktCost();S.prov[pi].fakt=f;try{const d=dip(f,S.prov[pi].owner);d.rel=Math.min(100,(d.rel||0)+5);}catch(e){}
@@ -14795,6 +14795,129 @@ SC_IMGS.forEach(k=>{IMGLIB['sc_'+k]=['x1'];if(SCEN[k])SCEN[k].chapter.img='sc_'+
 ['hist_alesia','hist_cannae','hist_kroenung','hist_lindisfarne','hist_vinland','hist_rubikon'].forEach(k=>IMGLIB[k]=['x1']);
 const CINE_EXTRA={nobunaga:{a:'oa_jp_ev_sekigahara',b:'oa_jp_yashiki'},temujin:{a:'oa_mn_ev_kurultai',b:'oa_mn_jurten'},dreibund:{a:'av_ev_hochfelder',b:'av_ev_tlaxcala'},atahualpa:{a:'av_tiwanaku',b:'av_ev_ankunft'},nuernberg:{a:'de_kaiserburg',b:'de_ev_hoftag',c:'de_ev_markt',d:'de_ev_duerer'},berlin:{a:'de_berlincoelln',b:'de_ev_hugenotten',c:'de_sanssouci',d:'de_ev_tafelrunde',e:'de_ev_napoleon1806'},kaleb:{a:'hb_ev_stelen',b:'hb_ev_adulis'},mongolen:{k:'oa_mn_ev_kurultai'},cuauhtemoc:{t:'av_ev_tlaxcala'},harun:{g:'ep_gold'},caesar:{'Akt III · Alesia':'hist_alesia','Akt IV · Der Rubikon':'hist_rubikon'},hannibal:{'Akt III · Cannae':'hist_cannae'},karl:{'Akt IV · Weihnachten 800':'hist_kroenung'},wikinger:{'Akt I · Lindisfarne':'hist_lindisfarne'}};{const M=CINE_EXTRA;
  for(const k in M)if(SCEN[k])SCEN[k].chapter.steps.forEach(st=>{if(M[k][st.t])st.img=M[k][st.t];});}
+
+/* ===================== Kampagnen-Pflege: heutige Regeln + zusätzliche Entscheidungen ===================== */
+// 1) Sold: Viele Geschichten begannen nach den Umbauten (Dörfer, Steuern, Sold) tief im Minus. Die Heimat trägt den Fehlbetrag
+//    vom Start als festen Betrag, höchstens den jetzigen Sold. Neue Truppen und Eroberungen rechnen wie immer.
+const scenSold=(f,upk)=>{const Z=S&&S.scen;return Z&&Z.stz&&f===S.player?Math.min(Z.stz,Math.round(upk)):0;};
+// 2) Bauziele: Ist der Ort für das Gebäude zu klein, wächst er mit dem Schritt. Ist kein Bauplatz frei, kommt einer dazu (je Vorhaben einmal).
+function scenBauReif(){const Z=S.scen;if(!Z||Z.over)return;const f=S.player,s=stState(f),g=s&&!s.done&&!s.end&&s.g;if(!g)return;
+  const ks=g.build?[g.build[0]]:g.cond==='bau'?g.k:null,i=ks?PI[g.build?g.build[2]:g.p]:null;if(i==null||S.prov[i].owner!==f)return;
+  const P=S.prov[i];if(ks.some(k=>(P.b[k]||0)>0||(P.build&&P.build.k===k)))return;
+  const k=ks.reduce((a,b)=>(BLVL[b]||1)<(BLVL[a]||1)?b:a),B=BUILDINGS[k],need=BLVL[k]||1,ort=PROV_DEF[i].city||PROV_DEF[i].name;
+  if(lvlOf(i)<need){P.lvl=need;P.gr=25;P.bad=0;addLog(`${ort} ist zur ${LVLN[need]} gewachsen. Damit kannst du hier bauen.`,true,'good');}
+  if(B.kind!=='b'&&!B.free&&P.spk!==k&&slotsUsed(i)>=slotsOf(i)){P.spk=k;P.sp=(P.sp||0)+slotsUsed(i)-slotsOf(i)+1;addLog(`${ort} bekommt einen Bauplatz für dieses Vorhaben.`,true,'good');}}
+{const _h=stHook;stHook=function(f,i){_h.apply(this,arguments);try{if(S.scen&&!S.scen.over&&f===S.player){if(i===0&&S.scen.stz==null){const I=income(f);S.scen.stz=I.net<-20?Math.ceil(-I.net):0;if(S.scen.stz)addLog(`Heimat und Hausschatz tragen ${S.scen.stz} Gold vom Sold deiner Heere, jede Runde.`,true,'info');}scenBauReif();}}catch(e){console.warn('Geschichte Pflege',e);}};}
+{const _r=storyRound;storyRound=function(){try{if(S&&S.scen)scenBauReif();}catch(e){console.warn('Geschichte Pflege',e);}return _r.apply(this,arguments);};}
+{const _sn=scenNeed;scenNeed=function(f,g){if(g&&g.cond==='gel')return 4+15*Math.max(1,(g.n||1)-(S.scen.flags.gel||0));return _sn(f,g);};}
+SCEN.portugal.rules=Object.assign({},SCEN.portugal.rules,{fakt:1});// drei Faktoreien waren mit 5 bis 7 Provinzen nicht möglich
+for(const st of SCEN.haudenosaunee.chapter.steps)if(st.g.cond==='bund')st.g.ids=['bithynien','zhao','qi'];// nur europäische Mächte zählen
+for(const st of SCEN.mansa.chapter.steps)if(st.g.cond==='gel')st.g.txt='Zweimal Gelehrte fördern (Übersicht, Zeichen der Zeit). Dafür braucht Niani eine Bibliothek oder Lehmmoschee.';
+// 3) Zusätzliche Entscheidungen. Ohne Ton (ki:0); die alten Schritte behalten ihre Sprecher-Schlüssel, Haken rücken mit.
+function kampEin(id,nach,t,img,txt,frage,choice){const D=SCEN[id],L=D.chapter.steps;L.forEach((x,i)=>{if(x.ki==null)x.ki=i+1;});
+  const at=L.findIndex(x=>x.t===nach)+1;if(!at){console.warn('Schritt fehlt',id,nach);return;}
+  L.splice(at,0,{t,ki:0,img,txt,g:{cond:'choice',flag:'k_'+choice[0].act,txt:frage},rew:{},choice});
+  const H={};for(const k in D.hooks||{})H[+k>=at?+k+1:k]=D.hooks[k];D.hooks=H;}
+const KW={};// Wirkungen: act -> {flag, kost, fx(f, mod)}
+function kampW(act,flag,kost,fx){KW[act]={flag:'k_'+flag,kost,fx};}
+function scenChoiceK(act){const Z=S.scen,f=S.player,W=Z&&KW[act];if(!W||Z.flags[W.flag])return;
+  if(W.kost){if(S.fac[f].gold<W.kost){toast('Zu wenig Gold');return;}S.fac[f].gold-=W.kost;}
+  Z.flags[W.flag]=act;W.fx(f,(k,v,t,l)=>addMod(f,k,v,t,l));try{refreshOwnership();}catch(e){}}
+const kHeer=(f,id,u,name)=>{let i=PI[id];if(i==null||S.prov[i].owner!==f)i=capitalOf(f);if(i!=null)scenArmy(f,i,u,name);};
+const kUnruhe=(f,ids,n)=>{for(const id of ids){const i=PI[id];if(i!=null&&S.prov[i].owner===f)S.prov[i].unrest=clamp((S.prov[i].unrest||0)+n,0,8);}};
+const kMann=(a,k)=>{for(const u of a.units)u.men=Math.max(1,Math.round(u.men*k));};
+
+// ---- Augustus
+kampEin('augustus','Akt I · Agrippas Flotte','Akt I · Das Testament','ev_thron',
+ 'Die Vestalinnen verwahren das Testament des Antonius. Es soll Kleopatras Kinder reich bedenken und sein Grab in Alexandria bestimmen. Wer es öffnet, bricht heiliges Recht, hat aber den Senat auf seiner Seite.','Über das Testament entscheiden.',
+ [{l:'Vor dem Senat verlesen',d:'Angriff +8 % für 20 Runden, Ordnung −1 für 8 Runden',act:'au_lesen'},{l:'Das Siegel achten',d:'Ordnung +1 für 30 Runden',act:'au_siegel'}]);
+kampW('au_lesen','au_lesen',0,(f,m)=>{m('atk',0.08,20,'Italien gegen Antonius');m('order',-1,8,'Gebrochenes Siegel');});
+kampW('au_siegel','au_lesen',0,(f,m)=>m('order',1,30,'Achtung vor den Vestalinnen'));
+kampEin('augustus','Akt I · Actium','Akt II · Die Veteranen','ev_unrest',
+ 'In Brundisium fordern die entlassenen Soldaten Land und Geld. Ägyptens Schatz ist noch nicht erobert. Octavian muss mitten im Winter zurück und eine Antwort geben.','Über die Veteranen entscheiden.',
+ [{l:'Land kaufen und auszahlen',d:'600 Gold. Ein Heer aus drei Veteranenlegionen tritt wieder ein, Ordnung +1 für 20 Runden',act:'au_zahlen'},{l:'Auf Ägyptens Schatz vertrösten',d:'Ordnung −1 für 12 Runden, Steuern +8 % für 20 Runden',act:'au_warten'}]);
+kampW('au_zahlen','au_zahlen',600,(f,m)=>{kHeer(f,'tarent',[['sword','legion'],['sword','legion'],['sword','legion']],'Veteranen');m('order',1,20,'Versorgte Veteranen');});
+kampW('au_warten','au_zahlen',0,(f,m)=>{m('order',-1,12,'Wartende Veteranen');m('tax',0.08,20,'Keine Landkäufe');});
+kampEin('augustus','Akt III · Vor Alexandria','Akt III · Cäsarion','ev_conq',
+ 'Kleopatras ältester Sohn gilt als Sohn Cäsars. Octavian selbst ist Cäsar nur durch Adoption. Seine Berater sagen, zwei Erben seien einer zu viel.','Über Cäsarion entscheiden.',
+ [{l:'Ihn töten lassen',d:'Ordnung +1 für 40 Runden, Unruhe in Alexandria +3',act:'au_tod'},{l:'Ihn in die Verbannung schicken',d:'Steuern +10 % für 30 Runden, Ordnung −1 für 20 Runden',act:'au_bann'}]);
+kampW('au_tod','au_tod',0,(f,m)=>{m('order',1,40,'Ein einziger Erbe');kUnruhe(f,['alexandria'],3);});
+kampW('au_bann','au_tod',0,(f,m)=>{m('tax',0.1,30,'Ägypten fügt sich');m('order',-1,20,'Ein zweiter Sohn Cäsars lebt');});
+
+// ---- Cuauhtémoc
+kampEin('cuauhtemoc','Akt I · Die Fremden','Akt I · Freunde gewinnen','av_ev_tlaxcala',
+ 'Ohne die Krieger aus Tlaxcala wären die Fremden verloren. Der Rat kann Gesandte dorthin schicken, zum alten Feind. Oder er erlässt den eigenen Städten den Tribut, damit sie treu bleiben.','Über die Verbündeten entscheiden.',
+ [{l:'Gesandte nach Tlaxcala',d:'400 Gold. Bis zu zwei Einheiten aus Tlaxcala verlassen die Fremden',act:'cu_tlax'},{l:'Den Tribut erlassen',d:'Ein neues Heer in Tenochtitlan, Steuern −15 % für 12 Runden',act:'cu_tribut'}]);
+kampW('cu_tlax','cu_tlax',400,f=>{let n=2;for(const a of S.armies){if(a.f!=='iberer')continue;a.units=a.units.filter(u=>!(n>0&&u.v==='tlaxcal'&&n--));}S.armies=S.armies.filter(a=>a.units.length||a.boat);addLog('Ein Teil der Krieger aus Tlaxcala kehrt heim.',true,'good');});
+kampW('cu_tribut','cu_tlax',0,(f,m)=>{kHeer(f,'tenochtitlan',[['sword','jaguar'],['spear'],['spear'],['missile']],'Krieger der Tributstädte');m('tax',-0.15,12,'Erlassener Tribut');});
+kampEin('cuauhtemoc','Akt II · Die Nacht der Trauer','Akt III · Die eisernen Waffen','av_ev_hochfelder',
+ 'Auf den Dämmen und im Schlamm liegen Schwerter der Fremden. Die Waffenmeister könnten die Klingen auf lange Stangen binden, gegen Pferde. Die Priester wollen sie den Göttern weihen.','Über die Beute entscheiden.',
+ [{l:'Klingen auf Stangen',d:'Angriff +10 % für 30 Runden',act:'cu_stangen'},{l:'Den Göttern weihen',d:'Ordnung +2 für 30 Runden',act:'cu_weihe'}]);
+kampW('cu_stangen','cu_stangen',0,(f,m)=>m('atk',0.1,30,'Erbeutete Klingen'));
+kampW('cu_weihe','cu_stangen',0,(f,m)=>m('order',2,30,'Weihe im Großen Tempel'));
+
+// ---- Die Hundert Tage
+kampEin('hundert','Akt I · Die Armee des Nordens','Akt I · Die Zusatzakte','ev_thron',
+ 'Frankreich will keinen Kaiser wie früher. Eine Zusatzakte zur Verfassung verspricht zwei Kammern und eine freie Presse. Sie kostet Napoleon Macht über den Staatsschatz.','Über die Verfassung entscheiden.',
+ [{l:'Die Zusatzakte verkünden',d:'Ordnung +2 für 30 Runden, Steuern −8 % für 30 Runden',act:'hu_akte'},{l:'Allein regieren',d:'Steuern +10 % für 30 Runden, Ordnung −1 für 30 Runden',act:'hu_allein'}]);
+kampW('hu_akte','hu_akte',0,(f,m)=>{m('order',2,30,'Die Zusatzakte');m('tax',-0.08,30,'Kammern bewilligen die Steuern');});
+kampW('hu_allein','hu_akte',0,(f,m)=>{m('tax',0.1,30,'Kriegssteuern');m('order',-1,30,'Unmut im Land');});
+kampEin('hundert','Akt II · Ligny','Akt II · Grouchy','battle_win',
+ 'Blüchers Preußen weichen, aber sie sind nicht vernichtet. Marschall Grouchy kann mit einem Drittel der Armee nachsetzen. Oder alle Korps bleiben beisammen für Wellington.','Über die Verfolgung entscheiden.',
+ [{l:'Grouchy setzt nach',d:'Die preußischen Heere verlieren ein Viertel ihrer Männer. Dein Angriff −8 % für 8 Runden',act:'hu_nach'},{l:'Die Armee bleibt beisammen',d:'Dein Angriff +10 % für 8 Runden',act:'hu_bei'}]);
+kampW('hu_nach','hu_nach',0,(f,m)=>{for(const a of S.armies)if(a.f==='germanen')kMann(a,0.75);m('atk',-0.08,8,'Grouchy ist fern');});
+kampW('hu_bei','hu_nach',0,(f,m)=>m('atk',0.1,8,'Alle Korps beisammen'));
+
+// ---- Süleyman
+kampEin('suleiman','Akt I · Rhodos','Akt II · Der Brief aus Frankreich','ev_haendler',
+ 'König Franz von Frankreich saß nach Pavia in Gefangenschaft des Kaisers. Seine Mutter bittet den Sultan um Hilfe. Die Janitscharen fragen derweil nach ihrem Geschenk.','Über Frankreich entscheiden.',
+ [{l:'Hilfe zusagen, Kaufleute empfangen',d:'Steuern +8 % für 40 Runden',act:'su_fr'},{l:'Zuerst die Janitscharen beschenken',d:'500 Gold. Angriff +10 % für 25 Runden',act:'su_jan'}]);
+kampW('su_fr','su_fr',0,(f,m)=>m('tax',0.08,40,'Handel mit Frankreich'));
+kampW('su_jan','su_fr',500,(f,m)=>m('atk',0.1,25,'Geschenk an die Janitscharen'));
+kampEin('suleiman','Akt I · Rhodos','Akt I · Die Ritter','ev_conq',
+ 'Die Johanniter bieten die Übergabe an, wenn sie mit Waffen und Schiffen abziehen dürfen. Wer sie gehen lässt, sieht sie vielleicht wieder.','Über die Ritter entscheiden.',
+ [{l:'Freien Abzug gewähren',d:'Ordnung +1 für 40 Runden',act:'su_frei'},{l:'Die Schätze des Ordens nehmen',d:'+700 Gold, Ordnung −1 für 15 Runden',act:'su_beute'}]);
+kampW('su_frei','su_frei',0,(f,m)=>m('order',1,40,'Das Wort des Sultans'));
+kampW('su_beute','su_frei',0,(f,m)=>{S.fac[f].gold+=700;m('order',-1,15,'Gebrochene Zusage');});
+
+// ---- Mansa Musa
+kampEin('mansa','Akt II · Die Pilgerfahrt','Akt II · Gold in Kairo','ev_haendler',
+ 'In Kairo erwartet man vom Herrn des Goldes Geschenke. Gibt er mit vollen Händen, spricht die Welt von Mali, aber der Weg zurück wird teuer.','Über die Geschenke entscheiden.',
+ [{l:'Mit vollen Händen schenken',d:'500 Gold. Forschung +15 % und Ordnung +1 für 30 Runden, die Mamluken sind dir gewogen',act:'mm_gold'},{l:'Sparsam reisen',d:'Steuern +5 % für 20 Runden',act:'mm_spar'}]);
+kampW('mm_gold','mm_gold',500,(f,m)=>{m('rp',0.15,30,'Gelehrte folgen dem Gold');m('order',1,30,'Ruhm in Kairo');try{relAdd(f,'ptolemaeer',25,'Geschenke in Kairo');}catch(e){}});
+kampW('mm_spar','mm_gold',0,(f,m)=>m('tax',0.05,20,'Volle Truhen'));
+kampEin('mansa','Akt II · Gao','Akt II · Die Prinzen von Gao','ev_thron',
+ 'Die Chroniken aus Timbuktu berichten von zwei Prinzen aus Gao am Hof von Mali. Als Geiseln halten sie ihre Stadt ruhig. Ein Statthalter aus Niani holt mehr Abgaben heraus.','Über Gao entscheiden.',
+ [{l:'Die Prinzen an den Hof holen',d:'Unruhe in Gao −4, Ordnung +1 für 20 Runden',act:'mm_prinz'},{l:'Einen Statthalter einsetzen',d:'Steuern +10 % für 30 Runden, Unruhe in Gao +2',act:'mm_statt'}]);
+kampW('mm_prinz','mm_prinz',0,(f,m)=>{kUnruhe(f,['gao'],-4);m('order',1,20,'Geiseln aus Gao');});
+kampW('mm_statt','mm_prinz',0,(f,m)=>{m('tax',0.1,30,'Abgaben aus Gao');kUnruhe(f,['gao'],2);});
+
+// ---- Yi Sun-sin
+kampEin('yisunsin','Akt II · Okpo','Akt II · Felder und Kanonen','ev_haendler',
+ 'Der Hof schickt weder Reis noch Eisen. Yi kann Seeleute und Flüchtlinge auf den Inseln Felder bestellen lassen oder alles in neue Geschütze stecken.','Über die Versorgung entscheiden.',
+ [{l:'Felder auf den Inseln',d:'200 Gold. Sold −15 % für 40 Runden',act:'ys_feld'},{l:'Geschütze gießen',d:'200 Gold. Angriff +10 % für 25 Runden',act:'ys_kanone'},{l:'Nichts ändern',d:'Kein Aufwand',act:'ys_nichts'}]);
+kampW('ys_feld','ys_feld',200,(f,m)=>m('upk',-0.15,40,'Militärfelder'));
+kampW('ys_kanone','ys_feld',200,(f,m)=>m('atk',0.1,25,'Neue Geschütze'));
+kampW('ys_nichts','ys_feld',0,()=>{});
+kampEin('yisunsin','Akt IV · Pjöngjang und Haengju','Akt V · Dreizehn Schiffe','ev_thron',
+ 'Yi hielt einen Befehl des Hofes für eine Falle, verweigerte ihn und kam in den Kerker. Sein Nachfolger verlor fast die ganze Flotte. Nun ist Yi zurück, und der Hof will die letzten Schiffe auflösen und die Seeleute ins Landheer stecken.','Über die letzten Schiffe entscheiden.',
+ [{l:'Die Flotte behalten',d:'Angriff +15 % für 20 Runden',act:'ys_see'},{l:'Seeleute ins Landheer',d:'Ein neues Heer in Jeolla, du gibst zwei Schiffe ab, Ordnung +1 für 20 Runden',act:'ys_land'}]);
+kampW('ys_see','ys_see',0,(f,m)=>m('atk',0.15,20,'Die letzten Schiffe'));
+kampW('ys_land','ys_see',0,(f,m)=>{kHeer(f,'jeolla',[['spear'],['spear'],['missile'],['missile']],'Seeleute von Jeolla');let n=2;for(const x of(S.fleets||[]).filter(x=>x.f===f).sort((a,b)=>b.n-a.n)){const k=Math.min(n,x.n-1);x.n-=k;n-=k;}m('order',1,20,'Gehorsam gegen den Hof');});
+// Der Verlust der Flotte geschieht schon mit dieser Entscheidung (vorher erst mit Myeongnyang)
+{const D=SCEN.yisunsin,L=D.chapter.steps,a=L.findIndex(x=>x.t==='Akt V · Dreizehn Schiffe'),b=L.findIndex(x=>x.t==='Akt V · Myeongnyang');if(a>=0&&D.hooks[b]){D.hooks[a]=D.hooks[b];delete D.hooks[b];}}
+
+// ---- Naresuan
+kampEin('naresuan','Akt III · Nong Sarai','Akt III · Die säumigen Feldherren','ev_thron',
+ 'In der Schlacht blieben Naresuans Generäle zurück, und er stand fast allein unter Feinden. Nach Kriegsrecht droht ihnen der Tod. Die Mönche bitten um Gnade.','Über die Feldherren entscheiden.',
+ [{l:'Gnade gewähren',d:'Die Feldherren machen es gut: ein neues Heer, Ordnung +1 für 20 Runden',act:'nr_gnade'},{l:'Nach Kriegsrecht richten',d:'Angriff +10 % für 30 Runden, Ordnung −1 für 10 Runden',act:'nr_recht'}]);
+kampW('nr_gnade','nr_gnade',0,(f,m)=>{kHeer(f,'ayutthaya',[['spear'],['spear'],['sword'],['missile']],'Phraya Chakri');m('order',1,20,'Gnade auf Bitte der Mönche');});
+kampW('nr_recht','nr_gnade',0,(f,m)=>{m('atk',0.1,30,'Strenges Kriegsrecht');m('order',-1,10,'Hinrichtungen');});
+kampEin('naresuan','Akt IV · Lovek','Akt V · Die Fremden in Ayutthaya','ev_haendler',
+ 'Portugiesen dienen als Büchsenschützen für Sold. Aus Manila bieten Spanier einen Vertrag über Freundschaft und Handel an.','Über die Fremden entscheiden.',
+ [{l:'Portugiesische Schützen anwerben',d:'500 Gold. Zwei Einheiten Arkebusiere',act:'nr_port'},{l:'Den Vertrag mit Manila schließen',d:'Steuern +12 % für 30 Runden',act:'nr_manila'}]);
+kampW('nr_port','nr_port',500,f=>kHeer(f,'ayutthaya',[['missile','arkebus'],['missile','arkebus']],'Söldner der Portugiesen'));
+kampW('nr_manila','nr_port',0,(f,m)=>m('tax',0.12,30,'Vertrag mit Manila'));
 function scenChoiceDE(act){const Z=S.scen,f=S.player;if(!Z)return;const F=S.fac[f],cap=capitalOf(f),mod=(k,v,t,l)=>addMod(f,k,v,t,l);
   const pay=n=>{if(F.gold<n){toast('Zu wenig Gold');return false;}F.gold-=n;return true;};
   const unrestIn=(ids,n)=>{for(const id of ids){const i=PI[id];if(i!=null&&S.prov[i].owner===f)S.prov[i].unrest=Math.min(8,(S.prov[i].unrest||0)+n);}};
@@ -15495,7 +15618,8 @@ function income(f){
   const trade=tradeIncome(f),trib=tributeNet(f),sale=(S.fac[f].eco&&S.fac[f].eco.sale)||0,buy=(S.fac[f].eco&&S.fac[f].eco.buy)||0,loan=S.fac[f].loan?S.fac[f].loan.pay:0;
   const ez=isHumanP(f)&&!(S&&S.mp)?Math.round(tax*((dif().pl||1)-1)):0;// Leicht: +15 % Steuern für den Spieler
   const mono=monoIncome(f),priv=privIncome(f),merch=merchantIncome(f),post=postIncome(f),cred=lendIncome(f),kir=kirCost(f,tax),comp=compIncome(f),gk=goldCaravan(f),fx=featIncome(f),hort=hortCost(f,tax);
-  return{tax,adm,upk,hof,trade,trib,sale,buy,loan,ez,mono,priv,merch,post,cred,kir,comp,gk,fx,hort,net:fx+gk+comp-hort-kir+cred+post+merch+mono+priv+tax-adm+ez-upk-hof+trade+trib+sale-buy-loan};
+  const stz=scenSold(f,upk);
+  return{tax,adm,upk,stz,hof,trade,trib,sale,buy,loan,ez,mono,priv,merch,post,cred,kir,comp,gk,fx,hort,net:stz+fx+gk+comp-hort-kir+cred+post+merch+mono+priv+tax-adm+ez-upk-hof+trade+trib+sale-buy-loan};
 }
 // Haushalt gebündelt: 6 Gruppen mit Summe, Einzelposten aufklappbar (Rechnung unverändert)
 // Haushaltsgruppen (für Schatzkammer und Einzelposten)
@@ -15506,7 +15630,7 @@ function budgetGroups(f,I){const fm=v=>Math.round(v).toLocaleString('de-DE');
     armyRows=raw.sort((x,y)=>y.v-x.v).map(x=>[('Heer'+(x.a.gen&&x.a.gen.n?' '+x.a.gen.n:''))+' · '+x.a.units.length+' Einh.'+(x.a.units.some(u=>u.merc)?' · Söldner':'')+' ('+(PROV_DEF[x.a.p]?PROV_DEF[x.a.p].name:'')+')',-I.upk*x.v/sum]);}catch(e){}
   let hc=0,fu=0,tu=0;try{hc=hofCost(f);fu=fleetUpk(f);tu=trossUpk(f);}catch(e){}
   const G=[
-   ['💰','Steuern und Verwaltung',[['Steuern',I.tax-al],['Altepetl-Tribut (Kakao, Mäntel, Federn)',al],['Bonus Schwierigkeit „Leicht“ (+15 % Steuern)',I.ez],['Verwaltungslast ('+provsOf(f).length+' Provinzen: ab '+(ADM_FREE+1)+' kostet jede weitere 0,8 % der Steuern, höchstens '+Math.round(admMax(f)*100)+' %; jetzt '+Math.round(admRate(f)*1000)/10+' %)',-I.adm],['Verwahrung des Schatzes (5 % über '+fm(hortCap())+', 12 % über '+fm(2*hortCap())+', 20 % über '+fm(4*hortCap())+' Gold, höchstens '+Math.round(HORT_MAX*100)+' % der Steuern)',-I.hort]]],
+   ['💰','Steuern und Verwaltung',[['Steuern',I.tax-al],['Altepetl-Tribut (Kakao, Mäntel, Federn)',al],['Bonus Schwierigkeit „Leicht“ (+15 % Steuern)',I.ez],['Verwaltungslast ('+provsOf(f).length+' Provinzen: ab '+(ADM_FREE+1)+' kostet jede weitere 0,8 % der Steuern, höchstens '+Math.round(admMax(f)*100)+' %; jetzt '+Math.round(admRate(f)*1000)/10+' %)',-I.adm],['Sold aus Heimat und Hausschatz (Geschichte)',I.stz],['Verwahrung des Schatzes (5 % über '+fm(hortCap())+', 12 % über '+fm(2*hortCap())+', 20 % über '+fm(4*hortCap())+' Gold, höchstens '+Math.round(HORT_MAX*100)+' % der Steuern)',-I.hort]]],
    ['⚖','Handel und Waren',[['Handelsverträge',I.trade],['Warenverkauf',I.sale],['Monopolrente',I.mono],['Händler',I.merch],['Handelsposten',I.post],['Kompanie und Dividenden',I.comp],['Goldkarawanen',I.gk],['Faktoreien und Seehandel',I.fx],['Zunftabgaben',I.priv],['Getreidekauf',-I.buy]]],
    ['🏺','Tribut und Vasallen',[['Tribut aus Verträgen',T.dip||0],['Vasallenabgaben',T.vas||0],['Tributgesandtschaften (Gegengeschenke)',T.tri||0]]],
    ['⚔','Heer (Sold)',armyRows.length?armyRows:[['Sold der Heere',-I.upk]]],
@@ -15784,6 +15908,7 @@ const RUL_TRAITS={
 // v351 (24.12.): Belagerung: Mauer, Türme und Häuser werfen Schatten auf den Platz, am Rand stehen Marktstände, Karren, Fässer und Heu, das Pflaster geht in Erde über
 // v352 (24.12.): Belagerung: Steht ein Weg in die Stadt offen und niemand kämpft mehr, gehen beide Seiten auf den nächsten Gegner los statt zu warten
 // v353 (24.12.): Karte: 16 neue Wahrzeichen für Mittelalter und Neuzeit, von der Hagia Sophia über Alhambra, Angkor und Himeji bis Groß-Simbabwe; alle Wahrzeichen mit Mauerwerk und Spuren von Regen, Bäume ragen nicht mehr hinein
+// v354 (24.12.): Kampagnen: alle 34 durchgeprüft, blockierte Bauziele und Starts tief im Minus behoben, 15 neue Entscheidungen bei Augustus, Cuauhtémoc, Hundert Tage, Süleyman, Mansa Musa, Yi Sun-sin und Naresuan
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
@@ -16704,7 +16829,7 @@ function storyRound(){if(!S||S.over)return;S.story=S.story||{};
     if(s.done||s.end)continue;const C=stCh(f),st=C.steps[s.i];if(!st){s.end=true;stMsg(f,{k:'end'});continue;}
     const[c,n]=stProg(f,s.g,s);if(c<n&&n>0)continue;
     const rw=(S.scen&&f===S.player&&S.scen.id==='hannibal'&&s.i===HN_STEP_CAN&&S.scen.flags.hn_can==='lost')?{gold:Math.round((st.rew.gold||0)/4)}:(st.rew||{});// Cannae verloren: nur ein Viertel der Belohnung
-    stGrant(f,rw);addLog(`Geschichte: ${st.t} erfüllt. ${stRew(rw)}.`,f===S.player,'good');try{if(f===S.player)chronAdd('hist',`${C.t}: ${st.t}`);}catch(e){}
+    stGrant(f,rw);addLog(`Geschichte: ${st.t} erfüllt.${stRew(rw)?' '+stRew(rw)+'.':''}`,f===S.player,'good');try{if(f===S.player)chronAdd('hist',`${C.t}: ${st.t}`);}catch(e){}
     s.i++;s.t0=S.turn;s.w0=stW(f);s.sw0=stv(f,'seewin');
     if(S.scen&&S.scen.einfl!=null&&f===S.player)S.scen.einfl+=6;
     if(s.i<C.steps.length){s.g=stResolve(f,C.steps[s.i].g);stMsg(f,{k:'step',done:st.t});stHook(f,s.i);}else{s.end=true;stMsg(f,{k:'end',done:st.t});}}}
@@ -26564,7 +26689,7 @@ function audienz(f,msg){const d0=$('#dialog'),K=[...d0.children],q=x=>K.filter(k
 function reichHtml(I){const f=S.player,cap=capitalOf(f),own=provsOf(f),D=dynOf(f),R=D&&D.ruler,h=dynHeir(f),e=ep(),n=x=>Math.round(x||0).toLocaleString('de-DE');
   const bild=herrscherBild(f);
   const M=PLAYABLE.filter(x=>S.fac[x].alive&&S.fac[x].born&&(x===f||knows(x))).map(x=>({x,p:facPower(x),n:provsOf(x).length})).sort((a,b)=>b.p-a.p),rg=M.findIndex(m=>m.x===f),T=M.slice(0,5);if(rg>4)T[4]=M[rg];const mx=Math.max(1,T[0].p);
-  const ein=(I.tax||0)+Math.max(0,I.trade)+Math.max(0,I.trib)+(I.sale||0)+(I.mono||0)+(I.priv||0)+(I.merch||0)+(I.post||0)+(I.cred||0)+(I.comp||0)+(I.gk||0)+(I.fx||0)+Math.max(0,I.ez||0),aus=Math.max(0,ein-I.net),mb=Math.max(1,ein,aus);
+  const ein=(I.tax||0)+Math.max(0,I.trade)+Math.max(0,I.trib)+(I.sale||0)+(I.mono||0)+(I.priv||0)+(I.merch||0)+(I.post||0)+(I.cred||0)+(I.comp||0)+(I.gk||0)+(I.fx||0)+(I.stz||0)+Math.max(0,I.ez||0),aus=Math.max(0,ein-I.net),mb=Math.max(1,ein,aus);
   const O=own.map(pi=>({pi,o:provOrder(pi)})).sort((a,b)=>a.o-b.o),bad=O.filter(x=>x.o<0),mid=O.filter(x=>x.o>=0&&x.o<2),gut=O.length-bad.length-mid.length,ziel=winTarget(),ac=adminCap(f);
   let out=`<h2>${esc(FACTIONS[f].name)}</h2><div class="rkopf" id="rkopf"><div class="sfb"></div><div class="rkt"><span class="crest" style="${cst(f)}"></span><div><b>${esc(mainTitle(f))}</b><small>${esc(EPOCHS[e].name)} · ${fmtYear(S.year)} · ${staatsform(f)}</small></div></div></div>`;
   if(R)out+=`<button class="rher" data-rgo="fam">${bild}<span><b>${esc(R.n)}, ${Math.floor(R.age)}</b><small>${R.tr.map(t=>RUL_TRAITS[t]?RUL_TRAITS[t].n:'').filter(Boolean).join(', ')||'Noch ohne Ruf'}</small></span><span class="rhe"><small>Erbe</small><b class="${h?'':'badc'}">${h?`${esc(h.n)}, ${Math.floor(h.age)}`:'niemand'}</b></span></button>`;

@@ -398,3 +398,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v353 (24.12.)
 - 16 Wahrzeichen für Mittelalter und Neuzeit in `WAHR` (Jahresgrenzen y0/y1), Mauerwerk-Shader, `roden()` entfernt Bäume im Umkreis. Test `wahrzeichen_t`.
+
+## v354 (24.12.)
+- Kampagnen geprüft und ergänzt, Einzelheiten in `docs/kampagnen_pruefung.md`, Test `kampagnen_t` (208 Punkte, Aufgaben künstlich erfüllt).
