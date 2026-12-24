@@ -15272,6 +15272,7 @@ const RUL_TRAITS={
 // v322 (23.12.): Seewege und Frachtschiffe enden an der Küste, kein Schiff fährt mehr über die Stadt
 // v323 (23.12.): Einheitennamen in der Schlacht werden nur an Wortfugen getrennt
 // v324 (24.12.): Echte Gebirge: Grate, Rinnen und Schnee aus gerechneter Erosion, Täler entlang der Flüsse; Bäume im offenen Land in Gruppen
+// v325 (24.12.): Fluren als Gewanne mit gemeinsamer Richtung statt Wabenmuster, grünes Niltal, Wüste ohne verstreute Äcker
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
@@ -20610,6 +20611,8 @@ const TF=STIMMUNG+`uniform sampler2D map,pid,pal,det,aux,bod,luft,berg;uniform f
     float aaC=max(fwidth(cd)*0.8,0.18);float landK=smoothstep(-aaC,aaC,cd);
     vec3 base=texture2D(map,vUv).rgb;base=mix(base,vec3(0.42,0.46,0.27),smoothstep(0.02,0.10,base.b-base.r)*landK);   // Meerfarbe unter schmalem Land
     vec2 Wr=mat2(0.8,0.6,-0.6,0.8)*W;float pxW=length(fwidth(W)),nr=1.0-smoothstep(0.004,0.02,pxW);
+    {vec2 wp=vec2(texture2D(bod,W*0.21).r+texture2D(bod,W*0.77).g*0.4,texture2D(bod,W.yx*0.23+0.4).r+texture2D(bod,W.yx*0.71+0.2).g*0.4)-0.7;ax.g=texture2D(aux,vUv+wp*0.85/wsz).g;}   // v325: Ackerland mit unregelmäßigem Rand
+    float wue=smoothstep(0.5,0.68,base.r)*smoothstep(0.1,0.2,base.r-base.b)*smoothstep(0.015,0.05,base.r-base.g);
     float dn=texture2D(det,W*1.56).r*0.6+texture2D(det,Wr*0.38+0.37).r*0.4;
     float dn2=texture2D(det,Wr*5.15).r;
     vec3 lc=base*(0.84+0.32*dn)*(1.0+(0.1+0.14*nr)*(dn2-0.5));
@@ -20619,7 +20622,7 @@ const TF=STIMMUNG+`uniform sampler2D map,pid,pal,det,aux,bod,luft,berg;uniform f
      float dz=dot(Wr,vec2(2.7,0.9))+(texture2D(det,W*0.011).r-0.6)*13.0+(texture2D(det,W*0.043).r-0.6)*2.2,dt=fract(dz),dm=smoothstep(0.55,0.68,texture2D(det,W*0.0043+0.6).r);
      lc*=1.0-sk*0.20;lc*=1.0+sk*dm*0.30*(smoothstep(0.0,0.72,dt)*(1.0-smoothstep(0.72,0.86,dt))-0.45);
      lc=mix(lc,lc*vec3(1.05,0.93,0.82),sk*smoothstep(0.5,0.66,texture2D(det,W*0.0071+0.2).r)*0.7);
-     float tal=smoothstep(0.10,0.62,ax.g+(dn-0.6)*0.35)*sk;lc=mix(lc,vec3(0.34,0.40,0.19)*(0.72+0.5*dn),tal*0.86);}
+     float tal=smoothstep(0.10,0.62,ax.g+(dn-0.6)*0.35)*sk;lc=mix(lc,vec3(0.30,0.385,0.165)*(0.72+0.5*dn),tal*0.92);}
     vec4 b1=texture2D(bod,W*1.15),b2=texture2D(bod,Wr*0.31+0.19),b3=texture2D(bod,W*0.083+0.4);
     vec2 bnm=(b1.ba-0.5)*0.9+(b2.ba-0.5)*0.75;float bh=(b1.r-0.5)*0.6+(b2.r-0.5)*0.55;
     {float erd=smoothstep(0.60,0.80,b2.g*0.55+b3.g*0.45+(0.5-b1.r)*0.18);   // offene Erde zwischen dem Gras
@@ -20659,13 +20662,14 @@ const TF=STIMMUNG+`uniform sampler2D map,pid,pal,det,aux,bod,luft,berg;uniform f
        lc=mix(lc,vec3(0.68,0.64,0.54),step(0.86,k2.r)*step(0.6,k1.g)*gk*0.45);}}
     vec3 lc0=lc;
     float fm=ax.g*(1.0-kueste)*smoothstep(1.2,2.8,cd)*(1.0-smoothstep(0.012,0.055,1.0-normalize(vN).y));   // keine Felder an Hängen und am Strand
+    fm*=mix(1.0,smoothstep(0.22,0.5,fm),wue);   // in der Wüste nur am Wasser
     if(fm>0.02){
-      vec2 wq=W+(vec2(texture2D(det,W*0.0675).r,texture2D(det,W*0.0612+0.5).r)-0.5)*0.10;
+      vec2 wq=W+(vec2(texture2D(det,W*0.0675).r,texture2D(det,W*0.0612+0.5).r)-0.5)*0.10+(vec2(texture2D(det,W*0.0041).r,texture2D(det,W*0.0037+0.5).r)-0.5)*0.7;
       // Gewanne (Voronoi) mit Streifenfeldern; ab der Neuzeit größere, eingehegte Schläge (22.12.)
-      float neu=step(2.5,uEp);vec2 q=mat2(0.94,0.34,-0.34,0.94)*wq*mix(vec2(11.5,8.0),vec2(8.6,6.4),neu);
+      float neu=step(2.5,uEp);vec2 q=mat2(0.94,0.34,-0.34,0.94)*wq*mix(vec2(13.5,7.4),vec2(8.6,6.4),neu);
       vec2 ip=floor(q),fp=fract(q);float d1=8.0,d2=8.0;vec2 bc=ip,br=vec2(0.0);
-      for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 g=vec2(float(i),float(j)),o=vec2(h21(ip+g),h21(ip+g+5.31))*0.8+0.1,r=g+o-fp;float dq=dot(r,r);if(dq<d1){d2=d1;d1=dq;bc=ip+g;br=r;}else if(dq<d2)d2=dq;}
-      float h=h21(bc),h2=h21(bc+17.31),an=h*6.2832;
+      for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 g=vec2(float(i),float(j)),o=vec2(h21(ip+g),h21(ip+g+5.31))*0.8+0.1,r=g+o-fp;vec2 r2=r*r;float dq=sqrt(r2.x*r2.x+r2.y*r2.y);if(dq<d1){d2=d1;d1=dq;bc=ip+g;br=r;}else if(dq<d2)d2=dq;}
+      float h=h21(bc),h2=h21(bc+17.31),an=(h<0.68?0.0:1.5708)+(h2-0.5)*0.16;
       float su=dot(br,vec2(cos(an),sin(an)))*mix(5.0+4.0*h2,2.4+1.4*h2,neu)+40.0,si=floor(su),sf=fract(su),hs=h21(bc*1.7+vec2(si,si*0.37));
       float pxq=length(fwidth(q)),pxs=pxq*6.0,nah=1.0-smoothstep(0.5,1.6,pxs);hs=mix(h,hs,nah);
       float k=step(h2,fm*1.05)*(1.0-smoothstep(0.5,1.3,pxq))*smoothstep(0.02,0.2,fm);
@@ -20674,7 +20678,7 @@ const TF=STIMMUNG+`uniform sampler2D map,pid,pal,det,aux,bod,luft,berg;uniform f
       else if(uSea<1.5)fc=mix(fc,hs<0.55?vec3(0.80,0.68,0.37):fc,0.5);
       else if(uSea<2.5)fc=mix(fc,hs<0.5?vec3(0.66,0.56,0.38):vec3(0.47,0.37,0.26),0.5);
       else fc=mix(fc,vec3(0.60,0.57,0.50),0.6);
-      fc=mix(fc,vec3(0.585,0.55,0.36)*(0.90+0.22*h),0.34);   // v310: ruhigere Fluren, Unterschiede eher zwischen den Schlägen als zwischen den Streifen
+      fc=mix(fc,vec3(0.585,0.55,0.36)*(0.90+0.22*h),0.34);fc=mix(fc,hs<0.6?vec3(0.33,0.43,0.19):vec3(0.52,0.53,0.27),wue*0.62);   // v310: ruhigere Fluren, Unterschiede eher zwischen den Schlägen als zwischen den Streifen
       fc*=1.0+(0.06*sin(sf*31.4)*(1.0-smoothstep(0.1,0.5,pxs))+0.10*(b1.r-0.5))*nah;
       fc*=1.0-0.22*(1.0-smoothstep(0.03,0.12+pxs*0.5,min(sf,1.0-sf)))*nah;
       float e=(sqrt(d2)-sqrt(d1));
@@ -20857,7 +20861,7 @@ function buildWorld(ti){
   }
   // Flusstäler (v324): Flüsse laufen im Tal statt über den Grat; zur Quelle hin darf das Tal höher liegen
   {const cx=(HGW-1)/MW,cz=(HGH-1)/MH;for(const rv of RIVERS_DEF){const n=rv.length;for(let k=0;k+1<n;k++){for(let q=0;q<1;q+=.05){const lon=rv[k][0]+(rv[k+1][0]-rv[k][0])*q,lat=rv[k][1]+(rv[k+1][1]-rv[k][1])*q,x=T.x(lon),z=T.z(lat);if(x<X0||x>=X0+MW||z<Z0||z>=Z0+MH)continue;
-     const t=(k+q)/(n-1),b=.14+.34*Math.pow(1-t,3),R=1.25,c0=(x-X0)*cx,r0=(z-Z0)*cz;for(let r=Math.max(1,Math.floor(r0-R*cz));r<=Math.min(HGH-2,Math.ceil(r0+R*cz));r++)for(let c=Math.max(1,Math.floor(c0-R*cx));c<=Math.min(HGW-2,Math.ceil(c0+R*cx));c++){const i=r*HGW+c;if(hg[i]<=b)continue;const d=Math.hypot((c-c0)/cx,(r-r0)/cz);if(d>R)continue;const g=b+.95*Math.max(0,d-.1);if(hg[i]>g){const w=sstep(R,R*.6,d);hg[i]=hg[i]*(1-w)+g*w;}}}}}}
+     const t=(k+q)/(n-1),b=.14+.34*Math.pow(1-t,3),R=1.25,c0=(x-X0)*cx,r0=(z-Z0)*cz;for(let r=Math.max(1,Math.floor(r0-R*cz));r<=Math.min(HGH-2,Math.ceil(r0+R*cz));r++)for(let c=Math.max(1,Math.floor(c0-R*cx));c<=Math.min(HGW-2,Math.ceil(c0+R*cx));c++){const i=r*HGW+c;if(hg[i]<=b)continue;const d=Math.hypot((c-c0)/cx,(r-r0)/cz);if(d>R)continue;const g=b+.95*Math.max(0,d-.26);if(hg[i]>g){const w=sstep(R,R*.6,d);hg[i]=hg[i]*(1-w)+g*w;}}}}}}
   // Küsten und Hänge zähmen (Spieltest 23.12.: Klippe an der Adria): Höhe wächst mit dem Abstand vom Meer, kein Hang steiler als etwa 38 Grad
   {const N=HGW*HGH,sx=MW/(HGW-1),sz=MH/(HGH-1),dg=Math.hypot(sx,sz),D=new Float32Array(N);for(let i=0;i<N;i++)D[i]=lf[i]<0.36?0:1e6;
     const pass=(f)=>{for(let r=1;r<HGH-1;r++)for(let c=1;c<HGW-1;c++)f(r*HGW+c,-1);for(let r=HGH-2;r>0;r--)for(let c=HGW-2;c>0;c--)f(r*HGW+c,1);};
