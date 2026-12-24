@@ -372,3 +372,4 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - **v339 (24.12.):** Neuzeit-Festung als ein Zug (`festungsZug`), Pferd mit Unterkiefer (`tiere.py`).
 - **v340 (24.12.):** Festung aus Teilen, siehe `konzept_hauptstadt.md`.
 - **v341 (24.12.):** Stadtviertel, Verbindungen, Beinamen. Bekannt: `truppenbau_t` „Forschungskarten zeigen das Gebäude“ schlägt schon seit v338 oder früher fehl.
+- **v342 (24.12.):** Festungsteile auf der Karte für alle Kulturen, eigene Stadttruppe je Hauptort.
