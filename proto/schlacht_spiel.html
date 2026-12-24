@@ -938,6 +938,9 @@ function wandTrennt(ax,az,bx,bz){const a=wandD(az),b=wandD(bz);if(a*b>=0)return 
 function wandHoehe(x,z){const d=wandD(z),a=d<0?-d:d;if(a>8)return 0;const o=wandBei(x,.6,false);if(!o)return 0;
   if(o.art==='bresche')return 1.5*(1-sst(1,5.5,a))*(1-sst(o.hw-1.5,o.hw+.6,Math.abs(x-o.x))*.4);if(o.art==='tor')return 0;
   return d<0?WA.h*(o.turm?sst(-WA.b-5,-WA.b-.6,d):sst(-WA.b-.5,-WA.b+.3,d)):WA.h*(1-sst(WA.b-.8,WA.b+5.2,d));}   // Leiter hinauf, Wehrgang, Holzrampe hinab
+/* Leiter (24.12.): Wer in der Steigzone steht, hängt sichtbar an einer der drei Leitern, die Sprossen vor der Brust; Bewegung und Regeln bleiben gleich */
+let _lx=0,_lz=0,_ly=0;function leiterT(x,z){const d=wandD(z);if(d<=-WA.b-.5||d>=-WA.b+.3)return-1;const o=wandBei(x,.6,false);if(!o||o.art!=='leiter'||o.turm)return-1;
+  const t=(d+WA.b+.5)/.8,k=x-o.x;_lx=o.x+(k<-1.25?-2.5:k>1.25?2.5:0);_ly=WA.h*t;_lz=wandZ(-3.6+1.5*WA.h/(WA.h+1.4)*t);return t;}
 function wandTempo(x,z){const d=wandD(z);if(WA.fest.graben&&d<-7.4&&d>-14.4&&Math.abs(x)>4.6&&Math.abs(x)<150)return WA.fest.graben==='wasser'?.3:WA.fest.graben==='pfahl'?.6:.48;if(d<-WA.b-1.6||d>WA.b+5)return 1;const o=wandBei(x,.6,false);return!o?1:o.art==='leiter'?(o.turm?.85:d<-WA.b-.55?1:d<-WA.b+.35?.13:.8):o.art==='bresche'?.62:.9;}
 function grabenBauen(){   // Graben, Wassergraben oder Pfahlreihen vor der Mauer; in der Mitte bleibt der Damm zum Tor
   const a=WA&&WA.fest.graben;if(!a)return;const P=[],C=[],I=[],rn=mulberry(911),er=lin(112,92,64),du=lin(58,48,36),gr=lin(104,104,62);
@@ -2469,12 +2472,12 @@ const CN=['stehen','gehen','laufen','fliehen','stehen_bereit','kampf_bereit','sc
   'abwehr_schild','parade','ausweichen','treffer','sterben_vorn','sterben_hinten','jubeln',
   'speerwurf','schleuder','bogen','schild_hoch','gehen_b','laufen_b','stehen_b','schlag_a_b','schlag_b_b','sterben_knie',
   'stolpern','reiten','lanze_gesenkt','stoss_reiter','schlag_reiter','treffer_reiter','wurf_reiter','sarissa_bereit','sarissa_stoss','gehen_sarissa','bogen_reiter',
-  'ueberkopf','tiefstich','draengen','niederstoss','bruell','sterben_wurf','sterben_dreh','sterben_langsam','testudo_dach','testudo_vorn','testudo_links','testudo_rechts','nachsetzen','kurbeln','wischen','laden','zuenden','ohren','heben','schieben','hinken','umsehen','helm','schultern','strecken','waffe_heben','reiten_umsehen'];
+  'ueberkopf','tiefstich','draengen','niederstoss','bruell','sterben_wurf','sterben_dreh','sterben_langsam','testudo_dach','testudo_vorn','testudo_links','testudo_rechts','nachsetzen','kurbeln','wischen','laden','zuenden','ohren','heben','schieben','hinken','umsehen','helm','schultern','strecken','waffe_heben','reiten_umsehen','klettern'];
 /* Varianten (24.12.): beim Wechsel in einen dieser Clips nimmt jeder Mann zufällig den Grundclip oder eine Spielart; Treffpunkt und Ablauf sind gleich */
 const ALT={schlag_a:['schlag_a2','schlag_a3'],schlag_a_b:['schlag_a3'],schlag_b:['schlag_b2','schlag_b3'],schlag_b_b:['schlag_b2'],schlag_c:['schlag_c2','schlag_c3'],ueberkopf:['ueberkopf2'],stoss_speer:['stoss_speer2','stoss_speer3'],schild_stoss:['schild_stoss2'],treffer:['treffer2','treffer3'],stolpern:['stolpern2'],ausweichen:['ausweichen2'],abwehr_schild:['abwehr_schild2'],
   sterben_hinten:['sterben_starr','sterben_seite'],sterben_vorn:['sterben_bauch','sterben_seite'],jubeln:['jubeln2','jubeln3'],bruell:['bruell2'],fliehen:['fliehen2'],stoss_reiter:['stoss_reiter2'],schlag_reiter:['schlag_reiter2','schlag_reiter3'],treffer_reiter:['treffer_reiter2']};
 const CN_ERSATZ={gehen_b:'gehen',laufen_b:'laufen',stehen_b:'stehen_bereit',schlag_a_b:'schlag_a',schlag_b_b:'schlag_b',sterben_knie:'sterben_vorn',schild_hoch:'stehen_bereit',
-  stolpern:'treffer',reiten:'stehen',lanze_gesenkt:'stehen',stoss_reiter:'schlag_a',schlag_reiter:'schlag_a',treffer_reiter:'treffer',wurf_reiter:'speerwurf',sarissa_bereit:'kampf_bereit',sarissa_stoss:'stoss_speer',gehen_sarissa:'gehen',bogen_reiter:'wurf_reiter',ueberkopf:'schlag_b',tiefstich:'schlag_a',draengen:'kampf_bereit',niederstoss:'schlag_b',bruell:'kampf_bereit',sterben_wurf:'sterben_hinten',sterben_dreh:'sterben_vorn',sterben_langsam:'sterben_knie',testudo_dach:'schild_hoch',testudo_vorn:'schild_hoch',testudo_links:'schild_hoch',testudo_rechts:'schild_hoch',nachsetzen:'gehen',kurbeln:'stehen_bereit',wischen:'stehen_bereit',laden:'stehen_bereit',zuenden:'speerwurf',ohren:'stehen_bereit',heben:'stehen_bereit',schieben:'gehen',hinken:'gehen',umsehen:'stehen_bereit',helm:'stehen_bereit',schultern:'stehen_bereit',strecken:'stehen_bereit',waffe_heben:'stehen_bereit',reiten_umsehen:'stehen'};   // fehlt ein Clip im Paket
+  stolpern:'treffer',reiten:'stehen',lanze_gesenkt:'stehen',stoss_reiter:'schlag_a',schlag_reiter:'schlag_a',treffer_reiter:'treffer',wurf_reiter:'speerwurf',sarissa_bereit:'kampf_bereit',sarissa_stoss:'stoss_speer',gehen_sarissa:'gehen',bogen_reiter:'wurf_reiter',ueberkopf:'schlag_b',tiefstich:'schlag_a',draengen:'kampf_bereit',niederstoss:'schlag_b',bruell:'kampf_bereit',sterben_wurf:'sterben_hinten',sterben_dreh:'sterben_vorn',sterben_langsam:'sterben_knie',testudo_dach:'schild_hoch',testudo_vorn:'schild_hoch',testudo_links:'schild_hoch',testudo_rechts:'schild_hoch',nachsetzen:'gehen',kurbeln:'stehen_bereit',wischen:'stehen_bereit',laden:'stehen_bereit',zuenden:'speerwurf',ohren:'stehen_bereit',heben:'stehen_bereit',schieben:'gehen',hinken:'gehen',klettern:'gehen',umsehen:'stehen_bereit',helm:'stehen_bereit',schultern:'stehen_bereit',strecken:'stehen_bereit',waffe_heben:'stehen_bereit',reiten_umsehen:'stehen'};   // fehlt ein Clip im Paket
 /* Reiterpakete (haben den Clip „reiten“): die Fußclips werden durch Sitzclips ersetzt, damit der übrige Kampfcode unverändert bleibt */
 const RIT={stehen:'reiten',gehen:'reiten',laufen:'reiten',fliehen:'reiten',stehen_bereit:'reiten',kampf_bereit:'reiten',stehen_b:'reiten',gehen_b:'reiten',laufen_b:'reiten',schild_hoch:'reiten',
   parade:'reiten',abwehr_schild:'reiten',ausweichen:'reiten',jubeln:'reiten',treffer:'treffer_reiter',schlag_a:'stoss_reiter',schlag_a_b:'stoss_reiter',schlag_b:'schlag_reiter',schlag_b_b:'schlag_reiter',
@@ -4091,7 +4094,8 @@ function figuren(dt){
         if(st===S_FORM&&(u.fa==='schildkroete'||u.fa==='schildwall'&&sSlot[i]<u.br&&phase==='schlacht')&&K.schild>0&&!K.sar){   // Schilddach, Front und Flanken
           const c=sSlot[i]%u.br,w=(sSlot[i]/u.br)|0;setClip(i,w===0?C.testudo_vorn:c===0?C.testudo_rechts:c===u.br-1||sSlot[i]===u.np-1?C.testudo_links:C.testudo_dach,Math.max(.02,Math.min(1.2,sp/(KIT[sKit[i]].cl[C.gehen].speed||K.walk))));
         }else{
-        if(u.art&&st===S_FORM&&u.hasDest&&sSlot[i]%u.art.crew<2&&u.art.geraet&&sp>.25&&sp<2.4)setClip(i,C.schieben,Math.max(.5,Math.min(1.5,sp/1.35)));else{
+        if(WA&&WA.o.length&&!reit&&!u.wehr&&leiterT(sX[i],sZ[i])>=0)setClip(i,C.klettern,2.1);
+        else if(u.art&&st===S_FORM&&u.hasDest&&sSlot[i]%u.art.crew<2&&u.art.geraet&&sp>.25&&sp<2.4)setClip(i,C.schieben,Math.max(.5,Math.min(1.5,sp/1.35)));else{
         const cur=sCur[i],laeuft=cur===C.gehen||cur===C.laufen||cur===C.gehen_b||cur===C.laufen_b||cur===C.gehen_sarissa;
         // Kampf: kein Trippeln – erst ab deutlichem Tempo Gehschritte, und Gehen/Stehen wechseln nicht schneller als alle 0,6 s
         if(st===S_KAMPF&&sAn[i*12+8]>.5&&spielzeit-sAn[i*12+10]<.6){}
@@ -4149,6 +4153,7 @@ function figuren(dt){
             const f=st===S_KAMPF?sFoe[i]:-1,gx=st===S_FLIEH?Math.sin(sFA[i]):(f>=0?sX[f]:u.stX)-sX[i],gz=st===S_FLIEH?Math.cos(sFA[i]):(f>=0?sZ[f]:u.stZ)-sZ[i],tg=(gx*-nz+gz*nx)>=0?1:-1;   // nicht frontal drücken: seitlich am Hindernis entlanggleiten, auf der Seite des Ziels
             const vt=st===S_FLIEH?3.6:1.8;sX[i]+=-nz*tg*vt*dt;sZ[i]+=nx*tg*vt*dt;}}}}}
     if(WA){const zy=u.wehr&&Math.abs(wandD(sZ[i]))<3.2?WA.h:0;if(sWY[i]!==zy)sWY[i]+=(zy-sWY[i])*Math.min(1,dt*(zy?3.5:5));if(u.wehr){const d=wandD(sZ[i]);if(d<-.55)sZ[i]=wandZ(-.55);else if(d>1.35&&sWY[i]>WA.h*.6)sZ[i]=wandZ(1.35);}}
+    if(WA&&WA.o.length&&!u.wehr&&!reit){const d=wandD(sZ[i]);if(d>-WA.b-2.4&&d<-WA.b+.3){const o=wandBei(sX[i],.3,false);if(o&&o.art==='leiter'&&!o.turm){const k=sX[i]-o.x,z=o.x+(k<-1.25?-2.5:k>1.25?2.5:0);sX[i]+=(z-sX[i])*Math.min(1,dt*2.5);}}}   // unten an einer Leiter anstellen
     if(WA&&!u.wehr&&wandPush(sX[i],sZ[i],sRad[i]*.6,reit===1)){if(st===S_FLIEH&&wandInnen(sZ[i])&&(Math.abs(sX[i])>WA.xs-2||wandD(sZ[i])>WA.t-2)){soldatWeg(i);continue;}   // Flüchtende verschwinden in den Gassen
       sX[i]=_hx;if(_hz!==sZ[i]){sZ[i]=_hz;sVZ[i]=0;}}
     // Fluss: Tiefwasser außerhalb der Furten ist nicht begehbar; am Ufer entlang zur nächsten Furt gleiten
@@ -4233,7 +4238,9 @@ function baueInstanzen(){
           sSat[q]+=(SB[f]-sSat[q])*k;sSat[q+1]+=(SB[f+1]-sSat[q+1])*k;sSat[q+2]+=(SB[f+2]-sSat[q+2])*k;vo=sSat[q];ho=sSat[q+1];p=Math.max(-.7,Math.min(.8,p+sSat[q+2]*.8));}
         const mh=ue.mh+ho,mf=ue.mf+vo,cp=Math.cos(p),sp=Math.sin(p),f=gr*(-ue.mh*(SB?Math.sin(p-sSat[q+2]*.8):sp)+mf*cp);px=sX[i]+sn*f;pz=sZ[i]+cs*f;py=gy+gr*(mh*(SB?Math.cos(p-sSat[q+2]*.8):cp)+(SB?0:mf*sp));}
       instSchreiben(K,l,sR[i],sGen[i]?gr*1.1:gr,px,py,pz,sAn,i*12,sSt[i]>=S_STIRBT?0:p);if(K.sch&&schat&&(schat>1||la===0))instSchreiben(K,-1,sR[i],sGen[i]?gr*1.1:gr,px,py,pz,sAn,i*12,sSt[i]>=S_STIRBT?0:p);
-    }else{const px=sX[i]+sOX[i],pz=sZ[i]+sOZ[i],p=sSt[i]<S_STIRBT?sNg[i]:0;instSchreiben(K,l,sR[i],sGen[i]?gr*1.1:gr,px,gy,pz,sAn,i*12,p,br);if(K.sch&&schat&&(schat>1||la===0))instSchreiben(K,-1,sR[i],sGen[i]?gr*1.1:gr,px,gy,pz,sAn,i*12,p,br);}
+    }else{let px=sX[i]+sOX[i],pz=sZ[i]+sOZ[i],p=sSt[i]<S_STIRBT?sNg[i]:0,py=gy,ro=sR[i];if(WA&&WA.o.length&&sSt[i]<S_STIRBT&&!U[sUnit[i]].wehr&&leiterT(sX[i],sZ[i])>=0){px=_lx+((i*7)%5-2)*.03;pz=_lz;py=H(px,pz)+_ly;ro=WA.s>0?0:PI;p=0;}
+      else if(WA&&WA.o.length&&sSt[i]<S_STIRBT){const d=wandD(pz);if(d>-3.7&&d<-WA.b-.45){const o=wandBei(px,.6,false);if(o&&o.art==='leiter'&&!o.turm)pz=wandZ(-3.7);}}   // Wartende stehen vor dem Leiterfuß, nicht darunter
+      instSchreiben(K,l,ro,sGen[i]?gr*1.1:gr,px,py,pz,sAn,i*12,p,br);if(K.sch&&schat&&(schat>1||la===0))instSchreiben(K,-1,ro,sGen[i]?gr*1.1:gr,px,py,pz,sAn,i*12,p,br);}
     if(sGen[i]){const ic=K.im[_li].instanceColor.array,q=(K.n[_li]-1)*3,tc=GEN_TON[sSide[i]];ic[q]=tc[0];ic[q+1]=tc[1];ic[q+2]=tc[2];K.tint=true;}
     if(bm===1||(bm===2&&la===1)){   // weicher Kontaktschatten, leicht vom Licht weg versetzt
       const q=nb++*16,bs=rt?(U[sUnit[i]].ele?5.2:2.7):1.9;BM[q]=bs;BM[q+1]=0;BM[q+2]=0;BM[q+3]=0;BM[q+4]=0;BM[q+5]=1;BM[q+6]=0;BM[q+7]=0;BM[q+8]=0;BM[q+9]=0;BM[q+10]=bs;BM[q+11]=0;
@@ -5845,7 +5852,7 @@ const WAGEN=(function(){
     for(const s of[-1,1]){for(const a of[-.17,.17])q.zyl(.012,.012,.11,s*.46+a,jy+.11,2.80,BRONZE,0,0,0,7);for(const a of[-.17,.17])q.roh(new THREE.TorusGeometry(.026,.007,5,10),s*.46+a,jy+.18,2.80,0,0,0,BRONZE);
       q.roh(bogen([[s*.46-.25,jy-.02,2.80],[s*.46-.20,jy-.30,2.98],[s*.46,jy-.44,3.12],[s*.46+.20,jy-.30,2.98],[s*.46+.25,jy-.02,2.80]],.024,16,6),0,0,0,0,0,0,HAUT);
       for(const a of[-.27,.27])q.roh(bogen([[s*.46+a,jy-.34,2.92],[s*.46+a*1.08,jy-.42,2.1],[s*.30+a*.5,R+.12,.55]],.011,12,5),0,0,0,0,0,0,HAUT);
-      for(const a of[-.085,.085])q.roh(bogen([[-.27+s*.05,bo+1.00,.44],[s*.30+a*.5,jy+.10,1.6],[s*.46+a*1.9,jy+.18,2.80],[s*.46+a,jy+.10,3.62]],.007,18,4),0,0,0,0,0,0,HAUT);}};
+      for(const a of[-.085,.085])q.roh(bogen([[-.27+s*.05,bo+1.00,.44],[s*.30+a*.5,jy+.10,1.6],[s*.46+a*1.9,jy+.18,2.80],[s*.46+a*.5,jy+.17,3.08]],.006,14,4),0,0,0,0,0,0,DUNKEL);}};
   const korb=(q,P,h,f,d)=>{for(let k=0;k<P.length-1;k++){const[a,b]=[P[k],P[k+1]],l=Math.hypot(b[0]-a[0],b[1]-a[1]);q.balk(d||.03,h(k),l+.01,(a[0]+b[0])/2,q.bo+h(k)/2,(a[1]+b[1])/2,f,0,Math.atan2(b[0]-a[0],b[1]-a[1]));}};
   const def={
     kelt(){const q=GERAET.bau(),R=.48,bo=q.bo=.60,b=.56;grund(q,R,bo,b,1.12,1.36);
@@ -6019,6 +6026,7 @@ return{
   get punkt(){return PK?{x:PK.x,z:PK.z,r:PK.r,seite:PK.seite,zeit:PK.zeit,uhr:PK.uhr,a:PK.a,d:PK.d,fertig:PK.fertig,ring:!!PK.ring}:null;},
   get tris(){return KIT.map(k=>k.tris);},get zaehler(){return zaehler;},
   get zeichnen(){return{aufrufe:renderer.info.render.calls,dreiecke:renderer.info.render.triangles,geometrien:renderer.info.memory.geometries,texturen:renderer.info.memory.textures};},
+  stirb(id){sterbeDir(id,0,1,U.find(v=>v.side!==sSide[id]),false);},   /* nur für Bilder und Tests */
   soldat(id){return{x:sX[id],z:sZ[id],st:sSt[id],act:sAct[id],hp:sHP[id],fat:sFat[id],clip:CN[sCur[id]],foe:sFoe[id],unit:sUnit[id],pferd:pCur[id]>=0?(U[sUnit[id]].ele?EFN:PFN)[pCur[id]]:null,ch:sCh[id],rush:sRush[id],v:Math.hypot(sVX[id],sVZ[id]),reit:sRt[id],ele:!!(sRt[id]&&U[sUnit[id]].ele),pan:sPanK[id],hurt:sHurt[id],rad:sRad[id]};},
   elefPanik(i,w){const u=U[i];if(!u||!u.ele)return -1;for(let s=0;s<PRO;s++){const id=u.occ[s];if(id>=0&&sSt[id]<=S_KAMPF&&!sPanK[id]){panikStart(id,u);if(w!=null)sPA[id]=w;return id;}}return -1;},   // nur für Tests / Bilder
   get umwelt(){const o={hindernisse:HN,gruppen:HC.slice(),teile:{}};for(const k in UMW)o.teile[k]={n:UMW[k].n,sichtbar:UMW[k].m.count};o.liste=HIND.map(h=>[h.k||'',Math.round(h.x*10)/10,Math.round(h.z*10)/10,h.r]);return o;},
@@ -6036,7 +6044,7 @@ return{
   pause(p){pausiert=p===undefined?!pausiert:!!p;uiAktualisieren();},
   stellen(i,x,z){if(phase==='aufstellung'&&U[i])platziere(U[i],x,z);},
   versetzen(i,x,z){const u=U[i];if(!u)return;const dx=x-u.cx,dz=z-u.cz;u.cx=x;u.cz=z;u.mx+=dx;u.mz+=dz;for(let s=0;s<PRO;s++){const id=u.occ[s];if(id>=0){sX[id]+=dx;sZ[id]+=dz;}}},   // nur für Tests: Einheit samt Soldaten umsetzen
-  get sturm(){return WA?{o:WA.o.map(o=>({x:o.x,art:o.art})),L:WA.L.map(q=>({k:q.k,hp:Math.round(q.hp),max:q.max,offen:q.offen,leiter:q.leiter})),pk:PK&&{uhr:PK.uhr,a:PK.a,d:PK.d}}:null;},sturmBefehl(i,k){return!!WA&&sturmBefehl(i,WA.L[k+3]);},wandAn(x,y){const q=WA&&wandAn(x,y);return q?q.k:null;},
+  leiterZahl(){let n=0,b=null;if(WA&&WA.o.length)for(let i=0;i<NA;i++)if(sSt[i]<S_STIRBT&&!U[sUnit[i]].wehr&&!sRt[i]){const t=leiterT(sX[i],sZ[i]);if(t>=0){n++;if(t>.2&&t<.8)b=[_lx,_lz];}}return[n,b];},get sturm(){return WA?{o:WA.o.map(o=>({x:o.x,art:o.art})),L:WA.L.map(q=>({k:q.k,hp:Math.round(q.hp),max:q.max,offen:q.offen,leiter:q.leiter})),pk:PK&&{uhr:PK.uhr,a:PK.a,d:PK.d}}:null;},sturmBefehl(i,k){return!!WA&&sturmBefehl(i,WA.L[k+3]);},wandAn(x,y){const q=WA&&wandAn(x,y);return q?q.k:null;},
   hoehe(x,z){return H(x,z);},get wetter(){return WET;},get gelaende(){return{typ:GTYP,klima:GKL,saat:GSAAT,gesetzt:!!GEL,form:LFORM,name:LFORM?LNAME[LFORM]:'',wald:LWALD,acker:LACKER,vorteil:LP?(LP.vs<0?0:1):-1,fluss:FLU?{z:FLU.z,fords:FLU.fords.slice()}:null};},
   fluss:{aktiv:!!FLU,zAt(x){return FLU?flussZ(x):null;},tief(x,z){return!!FLU&&Math.abs(z-flussZ(x))<FLWB-.6&&!FLU.fords.some(f=>Math.abs(x-f)<FLFW);},furt:imFurt},
   bildPos(x,z){const v=new THREE.Vector3(x,H(x,z),z).project(camera);return[(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight];},

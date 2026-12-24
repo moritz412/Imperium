@@ -1,5 +1,5 @@
 {
-"version": "v240-29a22b418a",
+"version": "v241-48660842f8",
 "files": {
 "img/boden_luft.webp": "52fb55c803c4020b",
 "img/berge.webp": "94c0f4e6ad362704",
@@ -151,22 +151,22 @@
 "snd/g_folk.json": "560cf27c252cf123",
 "snd/g_world.json": "03bd41e568b2fc6e",
 "proto/einheiten_kampagne.json": "5feb0650de25e74e",
-"proto/figuren/b2_armbrust.json": "bc48d2e0a7fe34b2",
-"proto/figuren/b2_bogen.json": "752a775aa3c2c4bb",
-"proto/figuren/b2_elefant.json": "4363fea975d659f5",
-"proto/figuren/b2_geschuetz.json": "e6f30d501e433f2f",
+"proto/figuren/b2_armbrust.json": "1a8d6b6046e1dd60",
+"proto/figuren/b2_bogen.json": "0ce7b208e08e4a82",
+"proto/figuren/b2_elefant.json": "62c3c527fc51489d",
+"proto/figuren/b2_geschuetz.json": "9286a6a3644f7072",
 "proto/figuren/b2_kamel.json": "c4681a03f5d9c2b1",
-"proto/figuren/b2_lang.json": "84df7f959b549ec9",
-"proto/figuren/b2_muskete.json": "38c86c7ee69e7ee1",
+"proto/figuren/b2_lang.json": "061ba0e81e1e0159",
+"proto/figuren/b2_muskete.json": "6959f57e970956aa",
 "proto/figuren/b2_pferd.json": "a5ba1d3bcd489505",
 "proto/figuren/b2_r_bogen.json": "e309c327c16bfdd4",
 "proto/figuren/b2_r_lanze.json": "15cea0f2f33f93bd",
 "proto/figuren/b2_r_wurf.json": "0568b2ba1286e917",
-"proto/figuren/b2_sarissa.json": "3e60e8b069028fcb",
-"proto/figuren/b2_schleuder.json": "159c95c5baee59ba",
-"proto/figuren/b2_schwert.json": "c850bf0f5b9c31f8",
-"proto/figuren/b2_speer.json": "70ea5d153ef6a982",
-"proto/figuren/b2_wurf.json": "20fe589a8f1a9a22",
+"proto/figuren/b2_sarissa.json": "ba09bfc818633ba0",
+"proto/figuren/b2_schleuder.json": "51791a7c35ada740",
+"proto/figuren/b2_schwert.json": "a33225c170603cd4",
+"proto/figuren/b2_speer.json": "ef5fa8c4bc2785e2",
+"proto/figuren/b2_wurf.json": "c4f67dcd3de4db93",
 "proto/figuren/f2_A1_eques.json": "5f40d4604d83a3ec",
 "proto/figuren/f2_A1_eques_a.webp": "a4c1aaa1f3f9987c",
 "proto/figuren/f2_A1_eques_n.webp": "af8ff843bbcf5737",
@@ -839,6 +839,6 @@
 "proto/ton/s_wurf_1.mp3": "de7bf5abdf6cea59",
 "proto/ton/s_wurf_2.mp3": "88f739c7bad00df0",
 "proto/ton/s_wurf_3.mp3": "b315c140796b30c1",
-"index.html": "111ce04f2dce8777"
+"index.html": "920cac43059b7dd1"
 }
 }

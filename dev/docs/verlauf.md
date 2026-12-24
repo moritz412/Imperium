@@ -377,3 +377,9 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - **v344 (24.12.):** Kamel als eigenes Reittier (`K_kamel`, `b2_kamel`), Streitwagen (`WAGEN`: Gespann, nachlaufender Wagen, Lenker, Sturz), höchstens 10 Wagen je Einheit, KI-Wagen fahren Schützen nieder. Karte: `_kam`-Figuren. Test `wagen_t`.
 - **v345 (24.12.):** Viertel Handelshafen, Villen, Gewerbe und Palast mit festem Ertrag. **Probe Seeschlacht** unter `proto/seeschlacht.html` (+ `.js`), Konzept `docs/konzept_see.md`, Test `see_t`. Noch nicht im Spiel.
 - **v346 (24.12.):** Streugut auf dem Schlachtfeld neu (`KRAM`): Büsche und Halme als Blattkarten aus dem Atlas, Steine aus Schnittebenen mit Felstextur.
+
+## v347 (24.12.) – Bildfehler aus der Bilderserie
+- `pc/figur2/klettern.py`: Clip „klettern“ in allen Fußkits. `leiterT()` hängt Kletterer nur sichtbar an die nächste der drei Leitern, die Regeln bleiben gleich; Wartende stehen vor dem Leiterfuß.
+- `pc/figur2/elefant_tod.py`: Tod des Elefanten neu (vorn einknicken, sinken, auf die Seite rollen), Bodenhöhe aus dem echten Netz.
+- Streitwagen: Zügel enden am Hals. Kothon: `amUfer()` setzt den Kriegshafen an die sichtbare Küste.
+- Geprüft mit Bildern und Tests in der Cloud, echtes iPad nicht getestet.
