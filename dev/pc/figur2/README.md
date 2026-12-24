@@ -23,3 +23,5 @@ Danach `python3 angriffe.py ../../proto/figuren` (Hieb, Stich, Lanze, Bogenschus
 Zuletzt `python3 mehr.py ../../proto/figuren [koerper_eu.npz]`: Stürze, Treffer, Deckung und die Zusatzclips (Überkopfhieb, tiefer Stich, Drängen, Gnadenstoß, Schrei, drei Tode). Danach `node dev/tools/off_schlacht.js` und OFF_VER erhöhen.
 
 Reihenfolge aller Zusatzläufe: mehr.py → geschuetz.py → mehr2.py → tiere2.py → `python3 kamel.py ../../proto/figuren` (Dromedar auf dem Pferdegerüst, nimmt die Bewegungen aus b2_pferd), danach pc/kartenfiguren/backen.py.
+
+Danach `python3 klettern.py ../../proto/figuren` (Leitern) und `python3 elefant_tod.py ../../proto/figuren` (Tod des Elefanten).
