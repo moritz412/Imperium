@@ -908,8 +908,8 @@ function flussPush(x,z,pad){   // Punkt aus dem Tiefwasser auf das nähere Ufer 
 }
 /* Sturm auf die Stadt (22.12.): OPT.gelaende.mauer.sturm=true stellt die Mauer ins Feld. Ein gerader Mauerzug quer über das Feld mit sieben angreifbaren Abschnitten (Mitte: Tor),
    dahinter Platz und Häuser. Durch die Mauer geht es nur über Öffnungen: Tor (gerammt), Bresche (beschossen), Leitern (nur zu Fuß). d = Abstand zur Mauerachse, >0 in der Stadt. */
-const WA=GEL&&GEL.mauer&&GEL.mauer.sturm?(function(){const M=GEL.mauer,holz=M.art==='holz',nz=M.ep>=3&&!M.stil,w={s:M.seite===0?-1:1,z0:38,b:2.1,xs:46,t:94,seg:17,seite:M.seite?1:0,holz,nz,h:(nz?5.4:holz?4.8:7)+M.stufe*.9,ram:M.geraet?!!M.geraet.ram:true,lad:M.geraet?!!M.geraet.lad:true,tow:!nz&&(M.geraet?!!M.geraet.tow:M.stufe>=2),towU:null,towQ:null,L:[],o:[],neu:null};
-  const max=(holz?70:100)+M.stufe*(holz?20:40),sch=Math.max(0,Math.min(1,+M.schaden||0));for(let k=-3;k<=3;k++)w.L.push({k,x:k*17,max:k?max:max*.8,hp:(k?max:max*.8)*(1-sch*.6),offen:false,leiter:false,stein:0});return w;})():null;
+const WA=GEL&&GEL.mauer&&GEL.mauer.sturm?(function(){const M=GEL.mauer,holz=M.art==='holz',nz=M.ep>=3&&!M.stil,fe=M.fest||{},w={fest:fe,TU:fe.turm?[-59.5,-42.5,-25.5,25.5,42.5,59.5].map((x,i)=>({x,z:2+i*.7})):[],s:M.seite===0?-1:1,z0:38,b:2.1,xs:46,t:94,seg:17,seite:M.seite?1:0,holz,nz,h:(nz?5.4:holz?4.8:7)+M.stufe*.9+(fe.wall==='hoch'?1.8:0),ram:M.geraet?!!M.geraet.ram:true,lad:M.geraet?!!M.geraet.lad:true,tow:!nz&&fe.graben!=='wasser'&&(M.geraet?!!M.geraet.tow:M.stufe>=2),towU:null,towQ:null,L:[],o:[],neu:null};
+  const max=((holz?70:100)+M.stufe*(holz?20:40))*(fe.wall==='dick'?1.5:1),sch=Math.max(0,Math.min(1,+M.schaden||0));for(let k=-3;k<=3;k++)w.L.push({k,x:k*17,max:k?max:max*(fe.tor?1.3:.8)*(fe.tor==='doppel'?1.3:1),hp:(k?max:max*(fe.tor?1.3:.8)*(fe.tor==='doppel'?1.3:1))*(1-sch*.6),offen:false,leiter:false,stein:0});return w;})():null;
 const wandD=z=>WA.s*z-WA.z0,wandZ=d=>WA.s*(d+WA.z0);
 function wandReset(){const sch=Math.max(0,Math.min(1,+GEL.mauer.schaden||0));WA.o.length=0;WA.towU=WA.towQ=null;for(const q of WA.L){q.hp=q.max*(1-sch*.6);q.offen=q.leiter=false;q.stein=0;}if(WA.neu)WA.neu(null);if(sch>=.75)wandOffen(WA.L[sch>.9?1:5]);}
 function wandOffen(q){if(q.offen)return;if(!q.k&&phase==='schlacht')setTimeout(()=>{if(!abbauT)augenblick('tor',q.x);},250);q.offen=true;q.hp=0;q.leiter=false;for(let i=WA.o.length-1;i>=0;i--)if(WA.o[i].q===q)WA.o.splice(i,1);WA.o.push({q,x:q.x,hw:q.k?5.2:2.9,art:q.k?'bresche':'tor'});if(WA.neu)WA.neu(q);}
@@ -930,7 +930,18 @@ function wandTrennt(ax,az,bx,bz){const a=wandD(az),b=wandD(bz);if(a*b>=0)return 
 function wandHoehe(x,z){const d=wandD(z),a=d<0?-d:d;if(a>8)return 0;const o=wandBei(x,.6,false);if(!o)return 0;
   if(o.art==='bresche')return 1.5*(1-sst(1,5.5,a))*(1-sst(o.hw-1.5,o.hw+.6,Math.abs(x-o.x))*.4);if(o.art==='tor')return 0;
   return d<0?WA.h*(o.turm?sst(-WA.b-5,-WA.b-.6,d):sst(-WA.b-.5,-WA.b+.3,d)):WA.h*(1-sst(WA.b-.8,WA.b+5.2,d));}   // Leiter hinauf, Wehrgang, Holzrampe hinab
-function wandTempo(x,z){const d=wandD(z);if(d<-WA.b-1.6||d>WA.b+5)return 1;const o=wandBei(x,.6,false);return!o?1:o.art==='leiter'?(o.turm?.85:d<-WA.b-.55?1:d<-WA.b+.35?.13:.8):o.art==='bresche'?.62:.9;}
+function wandTempo(x,z){const d=wandD(z);if(WA.fest.graben&&d<-7.4&&d>-14.4&&Math.abs(x)>4.6&&Math.abs(x)<150)return WA.fest.graben==='wasser'?.3:WA.fest.graben==='pfahl'?.6:.48;if(d<-WA.b-1.6||d>WA.b+5)return 1;const o=wandBei(x,.6,false);return!o?1:o.art==='leiter'?(o.turm?.85:d<-WA.b-.55?1:d<-WA.b+.35?.13:.8):o.art==='bresche'?.62:.9;}
+function grabenBauen(){   // Graben, Wassergraben oder Pfahlreihen vor der Mauer; in der Mitte bleibt der Damm zum Tor
+  const a=WA&&WA.fest.graben;if(!a)return;const P=[],C=[],I=[],rn=mulberry(911),er=lin(112,92,64),du=lin(58,48,36),gr=lin(104,104,62);
+  if(a!=='pfahl'){const Q=[[-6.3,-.06,gr],[-7.2,.62,er],[-7.7,.6,er],[-8.5,.07,du],[-13.2,.07,du],[-14,.66,er],[-14.6,.64,er],[-16,-.06,gr]],n=Q.length;
+    for(const sd of[-1,1]){const b0=P.length/3,K=25;for(let i=0;i<=K;i++){const x=sd*(4.6+i*5.9),e=i?1:0;Q.forEach(([d,y,c],k)=>{const j=(rn()-.5)*.5*e,z=wandZ(d+j),v=.85+rn()*.3;P.push(x,H(x,z)+(i?y:Math.min(y,0)-.05)+(k&&k<n-1?rn()*.08:0),z);C.push(c.r*v,c.g*v,c.b*v);});}
+      for(let i=0;i<K;i++)for(let k=0;k<n-1;k++){const p=b0+i*n+k,q=p+1,r2=p+n,s2=r2+1;sd*WA.s>0?I.push(p,q,r2,q,s2,r2):I.push(p,r2,q,q,r2,s2);}}
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));g.setIndex(I);g.computeVertexNormals();{let y=0;const N=g.attributes.normal.array;for(let i=1;i<N.length;i+=3)y+=N[i];if(y<0){for(let i=0;i<I.length;i+=3){const t=I[i];I[i]=I[i+1];I[i+1]=t;}g.setIndex(I);g.computeVertexNormals();}}
+    const m=new THREE.Mesh(g,steinDetail(new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,side:THREE.DoubleSide}),'stein2',.5,1.2));m.receiveShadow=m.castShadow=true;m.frustumCulled=false;scene.add(m);
+    if(a==='wasser'){const w=[],wi=[];for(const sd of[-1,1])for(let i=0;i<=25;i++){const x=sd*(5.4+i*5.9),b=w.length/3;for(const d of[-7.9,-13.7]){const z=wandZ(d);w.push(x,H(x,z)+.36,z);}if(i)wi.push(b-2,b-1,b,b-1,b+1,b);}const wg=new THREE.BufferGeometry();wg.setAttribute('position',new THREE.Float32BufferAttribute(w,3));wg.setAttribute('normal',new THREE.Float32BufferAttribute(w.map((_,i)=>i%3===1?1:0),3));wg.setIndex(wi);const wm=wasserMat();wm.opacity=.88;wm.color.copy(lin(66,82,70));const wa=new THREE.Mesh(wg,wm);wa.frustumCulled=false;wa.renderOrder=2;scene.add(wa);}
+  }else{const g=new THREE.CylinderGeometry(.03,.13,2.5,6);g.translate(0,.75,0);const n=330,im=new THREE.InstancedMesh(g,steinDetail(new THREE.MeshStandardMaterial({color:0x7a5f40,roughness:1}),'stein2',.5,.8),n),M=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),v=new THREE.Vector3(),s1=new THREE.Vector3();
+    for(let i=0;i<n;i++){const r3=i%3,sd=i%2?1:-1,x=sd*(5.6+rn()*110),z=wandZ(-8.6-r3*2.1-rn()*.7);e.set(-WA.s*(.62+rn()*.3),0,(rn()-.5)*.4);q.setFromEuler(e);s1.setScalar(.8+rn()*.35);M.compose(v.set(x,H(x,z),z),q,s1);im.setMatrixAt(i,M);}im.castShadow=im.receiveShadow=true;im.frustumCulled=false;scene.add(im);}
+}
 function wandInnen(z){return wandD(z)>WA.b;}
 function wandAbschnitt(x){let b=WA.L[0];for(const q of WA.L)if(Math.abs(q.x-x)<Math.abs(b.x-x))b=q;return b;}
 const lin=(r,g,b)=>new THREE.Color(r/255,g/255,b/255).convertSRGBToLinear();   // sRGB-Wert -> Arbeitsfarbe
@@ -2981,9 +2992,27 @@ function durchTreffer(j,nx,nz,u0,F){   // zweiter Mann in der Schusslinie hinter
   if(F.moral)Ud.morale-=F.moral;
   if(sHP[b]<=0)sterbeDir(b,-nx,-nz,u0,1);
 }
+const gFT=[];   // Geschosse der Mauertürme bringen ihre eigene Art mit
+function turmSchuss(t,F,u0,v){   // Turm bei t.x schießt auf Einheit v; Zurechnung an die Verteidiger u0
+  let j=-1;for(let k=0;k<6;k++){const id=v.occ[(Math.random()*v.np)|0];if(id>=0&&sSt[id]<=S_FLIEH){j=id;break;}}if(j<0)return;
+  const k=F.typ==='brocken'?1:0,q=k*GN+gHead[k];gHead[k]=(gHead[k]+1)%GN;if(gA[q]===1)G.fliegend--;gFT[q]=F;gSk[q]=F.typ==='brocken'?2.6:F.typ==='pfeil'?.55:F.typ==='bolzen'?1.6:.12;
+  const ox=t.x+(Math.random()-.5)*2.4,oz=wandZ(-2.6),oy=H(t.x,wandZ(0))+WA.h+4.6,d=Math.hypot(sX[j]-ox,sZ[j]-oz),T=Math.max(F.typ==='kanone'?.08:.35,d/F.v),r=(STREU0+STREU1*d)*(F.streu||1)*Math.sqrt(Math.random()),a=Math.random()*TAU,tx=sX[j]+sVX[j]*T+Math.cos(a)*r,tz=sZ[j]+sVZ[j]*T+Math.sin(a)*r,ty=H(tx,tz)+.9,o3=q*3;
+  gO[o3]=ox;gO[o3+1]=oy;gO[o3+2]=oz;gV[o3]=(tx-ox)/T;gV[o3+1]=(ty-oy)/T+.5*GRAV*T;gV[o3+2]=(tz-oz)/T;gT[q]=0;gL[q]=T;gA[q]=1;gTX[q]=tx;gTZ[q]=tz;gSX[q]=ox;gSZ[q]=oz;gS[q]=WA.seite;gUq[q]=u0.i;gUz[q]=v.i;v.beschuss=Math.max(v.beschuss||0,T+.8);G.gesamt++;G.fliegend++;
+  if(F.typ==='kanone')pulver(ox,oy,oz,0,-WA.s,true);ereignis(F.typ==='pfeil'?'pfeil':F.typ==='kanone'?'kanone':'katapult',ox,oz);
+}
+function festungTick(dt,ab){   // Türme schießen, solange jemand die Stadt verteidigt; Pfähle treffen Reiter, Feuer trifft, was an der Mauer steht (24.12.)
+  const fe=WA.fest;if(!ab.length&&(fe.turm||fe.tor==='torburg'))return;const feind=U.filter(v=>v.side===angr()&&!gone(v)&&v.state!=='wartet'&&!v.ank);
+  if(fe.turm==='schuetzen'||fe.turm==='geschuetz')for(const t of WA.TU){t.z-=dt;if(t.z>0)continue;const F=fe.turm==='schuetzen'?ECHT_FERN.pfeil:GEL.mauer.ep>=3?ECHT_FERN.kanone:ECHT_FERN.bolzen,re=fe.turm==='schuetzen'?78:170;let b=null,bd=re;for(const v of feind){const dd=wandD(v.cz);if(dd>-1.5)continue;const d=Math.hypot(v.cx-t.x,dd)-(fe.turm==='geschuetz'&&(v.art||v.ele)?60:0);if(d<bd){bd=d;b=v;}}
+    if(!b){t.z=1.2;continue;}t.z=fe.turm==='schuetzen'?3.2+Math.random()*1.4:F.typ==='kanone'?17+Math.random()*6:11+Math.random()*4;for(let k=0;k<(fe.turm==='schuetzen'?2:1);k++)turmSchuss(t,F,ab[0],b);}
+  WA.feT=(WA.feT||0)-dt;if(WA.feT>0)return;WA.feT=1;const treff=(v,n,w,m)=>{for(let k=0,c=0;k<n*4&&c<n;k++){const id=v.occ[(Math.random()*v.np)|0];if(id<0||sSt[id]>S_KAMPF)continue;c++;sHP[id]-=w;spritzer(sX[id],sZ[id],0,-WA.s,3);ereignis('treffer_fern',sX[id],sZ[id]);if(sHP[id]<=0)sterbeDir(id,0,WA.s,ab[0]||v,1);}v.morale-=m;};
+  for(const v of feind){const d=wandD(v.cz);
+    if(fe.graben==='pfahl'&&d>-15&&d<-7&&Math.abs(v.cx)>6&&v.curSpeed>.4)treff(v,v.def.reit?2:1,v.def.reit?1.4:.5,v.def.reit?1.6:.3);
+    if(fe.turm==='feuer'&&d>-11&&d<-1&&Math.random()<.34){treff(v,2,1.3,1.4);for(let k=0;k<5;k++)staub(v.cx+(Math.random()-.5)*7,wandZ(-3-Math.random()*2.5),1,.9,.55);if(WA.towU===v&&Math.random()<.16){WA.towU=null;WA.tow=false;v.wA=null;hinweis(v.side===0?'Der Belagerungsturm brennt!':'Der feindliche Belagerungsturm brennt!');}}
+    if(fe.tor==='torburg'&&Math.abs(v.cx)<8&&d>-10&&d<9&&Math.random()<.5)treff(v,2,1.0,.8);}
+}
 function geschossAufprall(q){
-  const tx=gTX[q],tz=gTZ[q],side=gS[q],k=q>=GN?1:0,u0=U[gUq[q]],F=u0.def.fern||salveF(u0);
-  gA[q]=0;G.fliegend--;
+  const tx=gTX[q],tz=gTZ[q],side=gS[q],k=q>=GN?1:0,u0=U[gUq[q]],F=gFT[q]||u0.def.fern||salveF(u0);
+  gA[q]=0;G.fliegend--;gFT[q]=null;
   if(WA&&u0.art&&side!==WA.seite&&(u0.wZ||Math.abs(wandD(tz))<3.5)&&wandD(tz)>-7&&wandD(tz)<9&&Math.abs(tx)<60){const a=wandAbschnitt(tx);if(!a.offen){mauerTreffer(tx);wandSchaden(a,F.typ==='kanone'?8.5:F.typ==='brocken'?(WA.holz?6.5:4.4):WA.holz?6:3.4);G.treffer++;ereignis('aufprall',tx,tz);return;}}
   const cx=((tx-GX0)/ZELLE)|0,cz=((tz-GZ0)/ZELLE)|0;let best=-1,bq=1;
   for(let gz=Math.max(0,cz-1);gz<=Math.min(GH-1,cz+1);gz++)for(let gx=Math.max(0,cx-1);gx<=Math.min(GW-1,cx+1);gx++)
@@ -3004,7 +3033,7 @@ function geschossAufprall(q){
     return;
   }
   const j=best,Ud=U[sUnit[j]],Kd=Ud.def;
-  if(WA&&Ud.wehr&&F.typ!=='kanone'&&Math.random()<.5){G.abgewehrt++;ereignis('abgewehrt',sX[j],sZ[j]);return;}   // Zinnen decken
+  if(WA&&Ud.wehr&&F.typ!=='kanone'&&Math.random()<(WA.fest.wall==='wehrgang'?.76:.5)){G.abgewehrt++;ereignis('abgewehrt',sX[j],sZ[j]);return;}   // Zinnen decken
   const von=Math.abs(wrap(Math.atan2(gSX[q]-sX[j],gSZ[q]-sZ[j])-sR[j]));
   if(Kd.schild>0&&von<SCHILD_WINKEL&&sSt[j]!==S_FLIEH&&sAct[j]!==A_TREFFER&&Math.random()<Kd.schild*(F.schildW||1)*(1-.3*Math.min(2,sSpk[j]))){   // Schild fängt es ab
     G.abgewehrt++;if(F.typ==='speer'&&sSpk[j]<9)sSpk[j]++;ereignis('abgewehrt',sX[j],sZ[j]);
@@ -4183,7 +4212,7 @@ const destPfeil=pfeilSprite('#f3d27a','#b9812f'),zielPfeil=pfeilSprite('#e8705e'
 const FARBE=OPT.farben?OPT.farben.slice():[0xb02a22,0x7a3fa0];
 /* Eroberungspunkt (R8a, 31.10.): Kreis hinter dem Verteidiger (Siedlung ohne Mauern). Steht der Angreifer (nicht fliehend) im Kreis und kein Verteidiger, läuft die Uhr hoch; bei PK.zeit Sekunden siegt er.
    Verteidiger im Kreis hält die Uhr an; ohne Angreifer im Kreis sinkt sie halb so schnell zurück. */
-const PKO=WA?{seite:WA.seite,x:0,z:wandZ(66),r:17,zeit:45}:OPT.punkt;
+const PKO=WA?{seite:WA.seite,x:0,z:wandZ(66),r:17,zeit:WA.fest.innen==='zitadelle'?80:45}:OPT.punkt;
 const PK=PKO?{seite:PKO.seite?1:0,x:PKO.x||0,r:PKO.r||22,zeit:PKO.zeit||60,uhr:0,a:0,d:0,fertig:false,los:false,besetzt:false,ring:null,fill:null}:null;
 if(PK)PK.z=PKO.z!=null?PKO.z:(PK.seite?120:-120);
 if(OPT.farben)FARBE.forEach((c,i)=>WURZ.style.setProperty('--sc'+i,'#'+(c+0x1000000).toString(16).slice(1)));   // Wappenfarben der Reiche für Banner und Kräftebalken
@@ -4438,18 +4467,19 @@ function wandSchaden(q,n){if(q.offen)return;q.hp-=n;if(q.hp<=0){wandOffen(q);mau
   for(const v of U)if(v.wehr===q){for(let s=0;s<PRO;s++){const id=v.occ[s];if(id>=0&&sSt[id]<=S_KAMPF&&Math.random()<.35)sterbeDir(id,0,WA.s,U.find(w=>w.side===angr())||v,1);}wehrAb(v);}for(let i=0;i<NA;i++)if(sSt[i]>=S_STIRBT&&Math.abs(sX[i]-q.x)<8.5&&sWY[i]>0)sWY[i]=0;}}
 function sturmTick(dt){
   const ab=U.filter(v=>v.side===WA.seite&&!gone(v)&&v.state!=='flieht'&&!v.def.reit&&v.sn>0&&(v.wehr||wandInnen(v.cz))&&wandD(v.cz)<18);
+  festungTick(dt,ab.length?ab:U.filter(v=>v.side===WA.seite&&!gone(v)&&v.state!=='flieht'&&wandInnen(v.cz)));
   for(const u of U){if(u.side!==angr())continue;if(gone(u)||u.state==='flieht'){u.wA=null;if(WA.towU===u)WA.towU=null;continue;}
     if(u.wZ&&(u.wZ.offen||u.mun<=0))u.wZ=null;
     const d=wandD(u.cz);
-    if(d<0&&d>-11&&!u.engaged&&(u.wA||wandBei(u.cx,2,false))){const v=ab.find(v=>Math.abs(v.cx-u.cx)<20);if(v){u.stT=(u.stT||0)-dt;if(u.stT<=0&&WA.towU!==u){u.stT=1.2+Math.random()*1.0;   // Steine und Speere von der Mauer
+    if(d<0&&d>-11&&!u.engaged&&(u.wA||wandBei(u.cx,2,false))){const v=ab.find(v=>Math.abs(v.cx-u.cx)<20);if(v){u.stT=(u.stT||0)-dt;if(u.stT<=0&&WA.towU!==u){u.stT=(1.2+Math.random()*1.0)*(WA.fest.wall==='wehrgang'?.6:1);   // Steine und Speere von der Mauer
       for(let t=0;t<6;t++){const id=u.occ[(Math.random()*u.np)|0];if(id<0||sSt[id]>S_KAMPF)continue;if(u.fa==='schildkroete'&&Math.random()<.7)break;sHP[id]-=.9;spritzer(sX[id],sZ[id],0,-WA.s,3);ereignis('treffer_fern',sX[id],sZ[id]);u.morale-=.35;if(sHP[id]<=0)sterbeDir(id,0,WA.s,v,1);break;}}}}
     const q=u.wA;if(!q)continue;
     if(q.offen||q.leiter){u.wA=null;if(!u.engaged&&(u.side===1||KIS[0]||!u.hasDest))befehl(u.i,q.x,wandZ(WA.b+10),true);continue;}
     const tw=WA.towU===u;if(u.engaged||Math.abs(u.cx-q.x)>5||d<(tw?-13:-9))continue;
     const n=u.strength/Math.max(1,u.np);u.wT+=dt;
-    if(!q.k){wandSchaden(q,(u.ele?5.5:WA.nz?2.6:WA.ram?3.1:1.15)*n*(1+(u.anfT>0?.2:0))*dt);if(Math.random()<dt*(WA.ram||u.ele?.8:2)){ereignis(WA.ram||u.ele?'ramme':'schild',q.x,wandZ(-2));staub(q.x,wandZ(-2.4),2,.8,.35);}}
+    if(!q.k){wandSchaden(q,(u.ele?5.5:WA.nz?2.6:WA.ram?3.1:1.15)*(WA.fest.graben==='wasser'?.75:1)*n*(1+(u.anfT>0?.2:0))*dt);if(Math.random()<dt*(WA.ram||u.ele?.8:2)){ereignis(WA.ram||u.ele?'ramme':'schild',q.x,wandZ(-2));staub(q.x,wandZ(-2.4),2,.8,.35);}}
     else if(tw){if(u.wT>3){wandLeiter(q,true);hinweis(u.side===0?'Der Belagerungsturm steht an der Mauer!':'Der Feind hat einen Belagerungsturm an der Mauer!');}}
-    else if(u.wT>6.5)wandLeiter(q),hinweis(u.side===0?'Die Leitern stehen!':'Der Feind legt Leitern an!');
+    else if(u.wT>(WA.fest.wall==='hoch'?11:6.5))wandLeiter(q),hinweis(u.side===0?'Die Leitern stehen!':'Der Feind legt Leitern an!');
     if(Math.random()<dt*7){const id=u.occ[(Math.random()*Math.min(u.np,u.br))|0];if(id>=0&&sSt[id]===S_FORM&&sAct[id]===A_NIX&&!q.k&&!u.ele){const t=setClip(id,C.schlag_a,sJit[id],true);sAct[id]=A_REAKT;sActT[id]=t;sFace[id]=-1;sKX[id]=sKZ[id]=0;}}}
 }
 function sturmKI(u){   // Führung im Sturm; true = Einheit ist versorgt, false = gewöhnliches Verhalten
@@ -5173,12 +5203,13 @@ if(!OPT.onEnde)window.SCHLACHT_TON={ereignis:TON.ereignis};
 /* ====================================================================================================
    8  ABLAUF, HAUPTSCHLEIFE, TEST-SCHNITTSTELLE
    ==================================================================================================== */
+function festText(){const f=WA.fest,L=[f.graben&&{graben:'Graben',wasser:'Wassergraben',pfahl:'Pfahlreihen'}[f.graben],f.turm&&{schuetzen:'Schützentürme',geschuetz:'Geschütztürme',feuer:'Feuertöpfe'}[f.turm],f.tor&&{doppel:'Doppeltor',torburg:'Torburg',ausfall:'Ausfallpforte'}[f.tor],f.innen==='zitadelle'&&'Zitadelle'].filter(Boolean);return L.length?'Vor dir: '+L.join(', ')+'. ':'';}
 function start(){
   if(phase!=='aufstellung')return false;
   phase='schlacht';pausiert=false;stillT=0;tickAcc=0;kiAcc=.5;TON.start();
   for(const u of U)if(u.side===0&&u.stance==='angreifen')u.aiT=0;
   if(HINT){lauerStart();uiAktualisieren();return true;}
-  if(WA)hinweis(angr()===0?'Tippe auf Tor oder Mauer. Dann den Marktplatz '+PK.zeit+' s halten.':'Halte Tor und Mauer. Kein Feind darf den Marktplatz halten.');
+  if(WA)hinweis(angr()===0?festText()+'Tippe auf Tor oder Mauer. Dann den Marktplatz '+PK.zeit+' s halten.':'Halte Tor und Mauer. Kein Feind darf den Marktplatz halten.');
   else if(PK)hinweis(PK.seite===1?'Nimm die Siedlung ein: halte den Kreis '+PK.zeit+' s allein.':'Verteidige die Siedlung: kein Feind darf allein im Kreis stehen.');
   uiAktualisieren();return true;
 }
@@ -5435,7 +5466,7 @@ const STADTWAND=(function(){
   const boden=(x)=>H(Math.max(-FELD_X,Math.min(FELD_X,x)),WA?wandZ(3):dz*FELD_Z),HV=-dz;   // HV: Richtung zum Feld (lokale z-Achse der Fassaden zeigt zum Feld)
   const vorn=HV>0?0:PI;   // Drehung, mit der lokales +z zum Schlachtfeld schaut
   // --- Mauer
-  const h=(nz?5.4:holz?4.8:7)+W.stufe*.9,seg=17,scha=Math.max(0,Math.min(1,+W.schaden||0)),BR=new Map(),FEUER=[];   // schaden 0–1 nach Dauer der Belagerung: Breschen, rußige Mauern, brennende Häuser
+  const FE=W.fest||{},h=(nz?5.4:holz?4.8:7)+W.stufe*.9+(FE.wall==='hoch'?1.8:0),seg=17,scha=Math.max(0,Math.min(1,+W.schaden||0)),BR=new Map(),FEUER=[];   // schaden 0–1 nach Dauer der Belagerung: Breschen, rußige Mauern, brennende Häuser
   if(scha>.15&&!WA)for(let k=0;k<1+Math.round(scha*3);k++){const i=(zf()<.5?-1:1)*(2+(zf()*8|0));BR.set(i,.25+zf()*.35);}
   const truemmer=(b,zt)=>{for(let k=0;k<16;k++){const q=.6+zf()*1.5,x=(zf()-.5)*b,z=zt+(zf()-.2)*5;quader(x,-.6,z,q,q*.55*(1.3-Math.abs(x)/b),q*(.7+zf()*.5),12,12,12,stein.map(v=>v*(.6+zf()*.35)));}};
   const TEILE={};   // Sturm: Eckpunktbereiche je Abschnitt (heil, Trümmer, Torflügel)
@@ -5457,10 +5488,11 @@ const STADTWAND=(function(){
     else if(nz){const c=stein;vier([-L/2,-2,3.4],[L/2,-2,3.4],[L/2,h,2.2],[-L/2,h,2.2],12,c,null);vier([-L/2,h,2.5],[L/2,h,2.5],[L/2,h+.5,2.5],[-L/2,h+.5,2.5],12,c,[0,0,1,.1]);vier([-L/2,h+.5,2.5],[L/2,h+.5,2.5],[L/2,h+1.6,.4],[-L/2,h+1.6,.4],11,gruen);vier([-L/2,h+1.6,.4],[L/2,h+1.6,.4],[L/2,h+.4,-6],[-L/2,h+.4,-6],11,gruen,null,.85);if(i%2){quader(-2,h+.4,1.7,1.4,h+1.5,1.8,12,12,12,c,0,c);quader(2,h+.4,1.7,1.4,h+1.5,1.8,12,12,12,c,0,c);}}
     else{quader(0,-2,0,L,h,2.8,(i%2)?13:12,12,12,stein,8.6);quader(0,-2,.35,L+.1,.9,3.1,12,12,12,stein,0);quader(0,h-.35,.25,L,h,3.4,12,12,12,stein);if(ame)quader(0,h,1.4,L,h+.95,.7,12,12,12,stein);else if(jap){quader(0,h,1.35,L,h+1.2,.6,3,3,null,putz[0],3);schweif(0,h+1.2,1.35,L,.6,.7,8,dach[0],.35,0);}else zinnen(-L/2,L/2,h,1.35,stein);
       if(W.ep===2&&!stil&&i%4===1){quader(0,h-.2,2.1,L*.8,h+2.1,1.6,15,15,15,holzf,5);satteldach(0,h+2.1,1.4,L*.8,3.6,1.5,10,dach[1%dach.length],15,holzf);}}
+    if(FE.wall==='wehrgang'&&!nz&&!osa&&!jap&&!(W.ep===2&&!stil&&i%4===1)){for(const u of[-.42,-.14,.14,.42])for(const f of[1.5,-.9])quader(u*L,h-.2,f,.26,h+2.5,.26,15,15,15,holzf);satteldach(0,h+2.4,.3,L,3.6,1.5,ant||ori?8:11,dach[Math.abs(i)%dach.length],15,holzf,.35);}
     if(WA&&Math.abs(i)<=3){TEILE[i]={heil:[an,P.length]};const b0=P.length,n=8,ru=stein.map(v=>v*.74);ort(mx,y,mz,ry);   // Trümmer: Stümpfe links und rechts, Schutt in der Lücke
       for(let k=0;k<n;k++){const e=Math.abs(k-(n-1)/2)/((n-1)/2),hh=h*Math.pow(e,2.4)*(.8+zf()*.2)+.25;quader(-L/2+(k+.5)*L/n,-2,0,L/n+.02,hh,holz?.8:2.8,holz?15:12,holz?15:12,holz?15:12,holz?holzf:ru);}
       truemmer(L*.7,2.4);truemmer(L*.7,-3.2);TEILE[i].schutt=[b0,P.length];}
-    if(i%3===0||nz&&i%4===0){const yT=boden(x);ort(x,yT,z,ry);const th=h+3.4;
+    if(i%3===0||nz&&i%4===0||FE.turm&&i!==1&&Math.abs(i)<5){const yT=boden(x);ort(x,yT,z,ry);const th=h+3.4;
       if(nz){if(i%4===0){const q=[[-8,1],[-6.4,8],[0,13.5],[6.4,8],[8,1]];for(let k=0;k<4;k++){const a=q[k],b=q[k+1];vier([a[0]*1.05,-2,a[1]+1.2],[b[0]*1.05,-2,b[1]+1.2],[b[0],h+.2,b[1]],[a[0],h+.2,a[1]],12,stein);vier([a[0],h+.2,a[1]],[b[0],h+.2,b[1]],[b[0]*.8,h+1.5,b[1]-1.6],[a[0]*.8,h+1.5,a[1]-1.6],11,gruen);}vier([-6.4,h+1.4,6.4],[0,h+1.4,11.9],[6.4,h+1.4,6.4],[0,h+1.4,-1],11,gruen,null,.85);ort(x,yT,z+0,ry);rundum(0,12.2,8,[[1,h],[1.05,h+2.6]],12,stein);rundum(0,12.2,8,[[1.3,h+2.5],[0,h+3.9]],10,schiefer);}}
       else if(holz){quader(0,-1,0,4.6,th,4.6,15,15,15,holzf,5);quader(0,th,0,5.6,th+1.1,5.6,15,15,null,holzf);satteldach(0,th+2.4,0,5.6,5.6,2.6,11,dach[0],15,holzf);for(const a of[-2.5,2.5])for(const b of[-2.5,2.5])quader(a,th,b,.35,th+2.4,.35,15,15,15,holzf);}
       else if(osa){quader(0,-2,.8,7,h+.6,7,13,13,12,stein,8);halle(0,h+.6,.8,6.2,6,i%2?1:2,2.9,4,jap?putz[0]:lin(196,150,124),dach[Math.abs(i)%dach.length]);}
@@ -5468,9 +5500,12 @@ const STADTWAND=(function(){
       else if(ame){quader(0,-2,.8,7,th-1.6,7,12,12,12,stein,8);quader(0,th-1.6,.8,7.6,th-1,7.6,12,12,12,stein);if(andn&&i%2===0)satteldach(0,th+.9,.8,5,5,3.4,11,dach[0],0,stein,.6),quader(0,th-1,.8,5,th+.9,5,0,0,null,stein);}
       else if(ant||ori){quader(0,-2,.8,6.4,th,6.4,13,13,12,stein,8);quader(0,th-.3,.8,6.9,th+.1,6.9,12,12,12,stein);if(ant&&i%2===0)walmdach(0,th+.1,.8,6.4,6.4,2.1,8,dach[0]);else for(const s of[-1,1]){zinnen(-3.2,3.2,th+.1,.8+s*3,stein);}}
       else{rundum(0,.6,14,[[4.1,-2],[3.5,1.5],[3.4,th],[3.9,th+.7],[3.9,th+1.8]],13,stein,3);if(W.ep===2||i%2===0)rundum(0,.6,14,[[4.4,th+1.6],[0,th+7.4]],10,i%2?dach[0]:schiefer,2);}}}
+  // Zitadelle hinter dem Markt, überdachter Wehrgang
+  const zitadelle=()=>{if(!WA||FE.innen!=='zitadelle')return;const o=[-30,wandZ(82),boden(0)];ort(o[0],o[2],o[1],vorn);const zi=holz?15:12,c=holz?holzf:stein;quader(0,-3,0,20,13,15,zi,zi,12,c,7);quader(-3,13,-1,10,22,9,holz?15:13,holz?15:13,12,c,7);for(const e of[-1,1])for(const f of[-1,1])quader(e*9.4,-3,f*7,4.6,17,4.6,holz?15:13,holz?15:13,12,c,6);if(!holz){for(const f of[-1,1]){zinnen(-7,7,13,f*7.2,c);zinnen(-8,2,22,-1+f*4.2,c);for(const e of[-1,1])zinnen(e*9.4-2.3,e*9.4+2.3,17,f*7,c);}}else satteldach(-3,22,-1,10,9,4,11,dach[0],15,holzf);vier([-1.8,-1,7.6],[1.8,-1,7.6],[1.8,4.4,7.6],[-1.8,4.4,7.6],14,lin(200,178,146));};
   // --- Straßenzeilen am Hang: Haus an Haus, Traufe zur Straße, Lücken als Gassen; vorn verdeckt die Mauer das Erdgeschoss
   const hang=t=>WA?Math.max(0,t-98)*.17:t*(holz?.05:.155),platzfrei=(x,t)=>WA&&Math.abs(x)<56&&t<104,LM=[],frei=(x,z,b)=>!LM.some(q=>Math.abs(q[0]-x)<q[2]+b/2&&Math.abs(q[1]-z)<q[3]);
   const lm=(x,t,rb,rt)=>{if(WA)t+=66;const z=t;LM.push([x,z,rb,rt]);return[x,lz(x)+dz*t,boden(x)+hang(t)];},setz=(o,d)=>ort(o[0],o[2],o[1],vorn+(d||0)),sg=zf()<.5?-1:1;
+  zitadelle();
   if(!holz){
     if(osa){const rot=lin(206,124,96),gelb=lin(224,186,116);let o=lm(sg*42,70,26,20);setz(o,sg*.05);   // Palasthalle auf Terrassen bzw. Burgturm, Stufenpagode, Tempel
       if(jap&&W.ep>=2){quader(0,-8,0,27,2,25,12,12,12,stein,7);{const n=4,q=[[13.4,2],[11,9]];for(let k=0;k<4;k++){const a=k*PI/2,c=Math.cos(a),e=Math.sin(a),P2=(x,z,y)=>[x*c+z*e,y,-x*e+z*c];vier(P2(-13.4,13.4,2),P2(13.4,13.4,2),P2(10.6,10.6,9),P2(-10.6,10.6,9),12,stein);}}halle(0,9,0,19,18,4,3.6,4,lin(226,220,206),dach[0]);}
@@ -5596,6 +5631,7 @@ const STADTWAND=(function(){
     fm.frustumCulled=false;fm.renderOrder=3;scene.add(fm);m.userData.feuer=fm;}
   return m;
 })();
+grabenBauen();
 /* ==== Geschütze (24.12. neu): Balliste, Onager, Blide, Bombarde, Kanone, Haubitze – bewegliche Teile je Geschütz, eigene Mannschaft mit Kurbeln, Laden, Wischen, Zünden ==== */
 const ARTG=(function(){
   const cap=20,{HOLZ,DUNKEL,EISEN,HAUT,TUCH,SEIL,BRONZE,STEIN}=GERAET.F,mk=g=>{const m=new THREE.InstancedMesh(g,GERAET.hm,cap*4);m.frustumCulled=false;m.count=0;m.castShadow=m.receiveShadow=true;m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);scene.add(m);return m;};
@@ -5850,7 +5886,7 @@ return{
 //ESCH-KERN-END
 </script>
 <script>
-window.SCHLACHT=schlachtKern({standalone:true,limit:1200,punkt:(function(){const q=new URLSearchParams(location.search).get('punkt');return q==null?undefined:{seite:+q?1:0};})(),gelaende:(function(){const q=new URLSearchParams(location.search),g=q.get('gel'),k=q.get('klima'),fl=q.get('fluss')==='1',lg=q.get('lager');return g||k||lg||q.get('saat')||fl||q.get('szene')?{lager:lg==null?undefined:{seite:+lg.split(',')[0]?1:0,ring:lg.split(',')[1]==='ring'},hinterhalt:q.get('szene')==='hinterhalt'?1:0,wetter:q.get('wetter')||undefined,typ:g||'plain',klima:k||'mittelmeer',form:q.get('form')||undefined,flora:q.get('flora')||undefined,wald:q.get('wald')==null?undefined:+q.get('wald'),acker:q.get('acker')==null?undefined:+q.get('acker'),jahr:q.get('jahr')==null?undefined:+q.get('jahr'),mauer:q.get('mauer')?{seite:1,stufe:+q.get('mauer').split(',')[0],schaden:+q.get('mauer').split(',')[3]||0,sturm:q.get('mauer').split(',')[4]==='sturm',ep:+q.get('mauer').split(',')[1]||0,art:q.get('mauer').split(',')[2]||'stein',stil:q.get('stil')||undefined}:undefined,dorf:q.get('dorf')||undefined,vorteil:q.get('vorteil')==null?undefined:+q.get('vorteil'),saat:+q.get('saat')||0,kueste:q.get('kueste')==='1',fluss:fl?{z:((+q.get('saat')||0)%9)-4,fords:[-70,55]}:undefined}:undefined;})(),wetter:new URLSearchParams(location.search).get('wetter')||undefined,bdiff:(function(){const q=new URLSearchParams(location.search).get('bdiff');return q==null?undefined:+q;})()});
+window.SCHLACHT=schlachtKern({standalone:true,limit:1200,punkt:(function(){const q=new URLSearchParams(location.search).get('punkt');return q==null?undefined:{seite:+q?1:0};})(),gelaende:(function(){const q=new URLSearchParams(location.search),g=q.get('gel'),k=q.get('klima'),fl=q.get('fluss')==='1',lg=q.get('lager');return g||k||lg||q.get('saat')||fl||q.get('szene')?{lager:lg==null?undefined:{seite:+lg.split(',')[0]?1:0,ring:lg.split(',')[1]==='ring'},hinterhalt:q.get('szene')==='hinterhalt'?1:0,wetter:q.get('wetter')||undefined,typ:g||'plain',klima:k||'mittelmeer',form:q.get('form')||undefined,flora:q.get('flora')||undefined,wald:q.get('wald')==null?undefined:+q.get('wald'),acker:q.get('acker')==null?undefined:+q.get('acker'),jahr:q.get('jahr')==null?undefined:+q.get('jahr'),mauer:q.get('mauer')?{seite:1,stufe:+q.get('mauer').split(',')[0],schaden:+q.get('mauer').split(',')[3]||0,sturm:q.get('mauer').split(',')[4]==='sturm',ep:+q.get('mauer').split(',')[1]||0,art:q.get('mauer').split(',')[2]||'stein',stil:q.get('stil')||undefined,fest:q.get('fest')?(f=>({graben:f[0]||undefined,turm:f[1]||undefined,tor:f[2]||undefined,wall:f[3]||undefined,innen:f[4]||undefined}))(q.get('fest').split(',')):undefined}:undefined,dorf:q.get('dorf')||undefined,vorteil:q.get('vorteil')==null?undefined:+q.get('vorteil'),saat:+q.get('saat')||0,kueste:q.get('kueste')==='1',fluss:fl?{z:((+q.get('saat')||0)%9)-4,fords:[-70,55]}:undefined}:undefined;})(),wetter:new URLSearchParams(location.search).get('wetter')||undefined,bdiff:(function(){const q=new URLSearchParams(location.search).get('bdiff');return q==null?undefined:+q;})()});
 </script>
 </body>
 </html>

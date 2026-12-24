@@ -1,4 +1,4 @@
-# Konzept Hauptstädte mit Charakter (24.12.2026) – ENTWURF, wartet auf Entscheidung Moritz
+# Konzept Hauptstädte mit Charakter (24.12.2026) – von Moritz freigegeben (24.12., 12:30)
 Wunsch: Nur noch die Hauptstädte ausbauen, der Rest bekommt einen Schwerpunkt (steht seit v287). Die Hauptstadt soll eine viel größere Rolle spielen und sich je nach Bau stark unterscheiden. Vorbild der Richtung: Medieval 3 (Gebiete unterscheiden sich nach Vorkommen, neue Orte und Burgen an passender Stelle, Bevölkerung und Kultur bestimmen die Truppen, enge Burgen mit mehreren Verteidigungslinien; Vorschau vom 2.12.2026). Nichts davon wird kopiert.
 
 **Leitsatz: Eine Region, eine Stadt mit Gesicht. Jede Wahl schließt eine andere aus und ist auf Karte und Schlachtfeld zu sehen.**
@@ -38,3 +38,9 @@ Gemessen sind 6 bis 13 Regionen bei großen Reichen, also 6 bis 13 Städte. Fün
 
 ## Offene Entscheidungen
 A Einzelgebäude in Hauptstädten: gehen in den fünf Orten auf (empfohlen) oder bleiben daneben? · B Darf man neue Burgen frei an Pässe und Furten setzen? (Empfehlung: später, höchstens eine je Region) · C KI baut nach Profil ihres Volks mit (empfohlen).
+
+## Entscheidungen (24.12., 12:30)
+Moritz folgt der Empfehlung: Festung zuerst, Einzelgebäude gehen in den fünf Orten auf (A), B später, C KI baut mit.
+
+## Stand
+- **Schritt 1 Festung – v340 fertig:** `FEST`, `festVon`, `festKI`, `festStart`, `festRunde`, `festFoto` (Aufnahme aus dem Kartenmodell), Karte über `festCode` in `stadtBau`, Sturm über `GEL.mauer.fest` (`WA.fest`, `festungTick`, `grabenBauen`). Test `festung_t.js`. Offen: Städte außerhalb Europas und des Orients zeigen die Bauten auf der Karte noch nicht (im Sturm schon), dort Zeichnung statt Aufnahme.
