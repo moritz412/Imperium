@@ -3581,6 +3581,69 @@ function kramStreuen(g){
         Q.setFromAxisAngle(Y,rn()*TAU);M.compose(V.set(x,H(x,z)-.04,z),Q,S.set(q,q*(.8+rn()*.4),q));K.m.setMatrixAt(K.n++,M);}}
     K.m.instanceMatrix.needsUpdate=true;}
 }
+/* ---- Feldlager (GEL.lager={seite,ring}): hinter der Aufstellung der Lagernden – nur Bild, keine Hindernisse, keine Regeln.
+   Alles Feste in EINEM Netz (Zelte, Wall/Palisade, Karren), die Flammen in einem zweiten; der Rauch nutzt den vorhandenen Partikelring. ---- */
+const LAGER={netz:null,feuer:null,pos:[],t:0};
+function lagerBauen(g){
+  for(const k of['netz','feuer'])if(LAGER[k]){scene.remove(LAGER[k]);LAGER[k].geometry.dispose();LAGER[k].material.dispose();LAGER[k]=null;}
+  LAGER.pos.length=0;
+  const L=GEL&&GEL.lager;if(!L)return;const seite=L.seite?1:0;if(WA&&seite===WA.seite)return;   // hinter dieser Seite steht schon die Stadt
+  const s=seite?1:-1,zc=s*(FELD_Z-22),rn=mulberry(4177+(GSAAT|0));
+  const E=(g&&g.einheiten||[]),ep=Math.max(0,...E.filter(e=>(e.s?1:0)===seite).map(e=>e.epoche|0));
+  const P=[],N=[],C=[],FP=[],FC=[],v=[new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3()],e1=new THREE.Vector3(),n=new THREE.Vector3();
+  const lin3=h=>{const c=new THREE.Color(h).convertSRGBToLinear();return[c.r,c.g,c.b];};
+  // lokale Koordinaten: x quer, d = Tiefe vom Feld weg; die Höhe folgt dem Boden
+  const tri=(a,b,c,k)=>{v[0].set(...a);v[1].set(...b);v[2].set(...c);n.subVectors(v[2],v[1]).cross(e1.subVectors(v[0],v[1])).normalize();for(const q of v){P.push(q.x,q.y,q.z);N.push(n.x,n.y,n.z);C.push(k[0],k[1],k[2]);}};
+  const quad=(a,b,c,d,k)=>{tri(a,b,c,k);tri(a,c,d,k);};
+  const welt=(x,d,h,y0)=>[x,y0+h,zc+s*d];
+  const haus=(x,d,dreh)=>{const y=H(x,zc+s*d),c=Math.cos(dreh),sn=Math.sin(dreh);return(lx,h,ld)=>welt(x+lx*c-ld*sn,d+lx*sn+ld*c,h,y);};
+  const beid=(a,b,c,k)=>{tri(a,b,c,k);tri(a,c,b,k);};
+  const viereck=(a,b,c,d,k)=>{beid(a,b,c,k);beid(a,c,d,k);};
+  const kasten=(W,x0,x1,h0,h1,d0,d1,k)=>{viereck(W(x0,h0,d0),W(x1,h0,d0),W(x1,h1,d0),W(x0,h1,d0),k);viereck(W(x0,h0,d1),W(x1,h0,d1),W(x1,h1,d1),W(x0,h1,d1),k);viereck(W(x0,h0,d0),W(x0,h0,d1),W(x0,h1,d1),W(x0,h1,d0),k);viereck(W(x1,h0,d0),W(x1,h0,d1),W(x1,h1,d1),W(x1,h1,d0),k);viereck(W(x0,h1,d0),W(x1,h1,d0),W(x1,h1,d1),W(x0,h1,d1),k);};
+  const tuch=ep===0?[0x8a6b47,0x7d5f3e,0x94744f]:ep<3?[0xc9bda0,0xb8a988,0xd3c8ac]:[0xd9d3c2,0xcfc8b4,0xe0dbcb],holz=lin3(0x5a4028),dunkel=lin3(0x1e160f),erde=lin3(0x6e5a3c),erdeH=lin3(0x84704a);
+  const wappen=lin3((OPT.farben||[0xb02a22,0x7a3fa0])[seite]);
+  const first=(x,d,b,l,h,k)=>{const W=haus(x,d,(rn()-.5)*.08),a=W(-b/2,0,-l/2),B=W(b/2,0,-l/2),c=W(b/2,0,l/2),D=W(-b/2,0,l/2),f=W(0,h,-l/2),gg=W(0,h,l/2);
+    viereck(a,D,gg,f,k);viereck(B,c,gg,f,k.map(q=>q*.86));beid(a,B,f,k.map(q=>q*.74));beid(D,c,gg,k.map(q=>q*.74));
+    beid(W(-b*.16,0,-l/2-.03),W(b*.16,0,-l/2-.03),W(0,h*.62,-l/2-.03),dunkel);kasten(W,-.05,.05,h-.05,h+.35,-l/2-.05,-l/2+.05,holz);};
+  const rund=(x,d,R,hw,h,k,band)=>{const W=haus(x,d,rn()*.6),N8=10;for(let i=0;i<N8;i++){const a=i/N8*TAU,b=(i+1)/N8*TAU,p=(w,r,y)=>W(Math.cos(w)*r,y,Math.sin(w)*r),kk=i%2&&band?wappen:k;
+      viereck(p(a,R,0),p(b,R,0),p(b,R,hw),p(a,R,hw),kk);beid(p(a,R*1.12,hw),p(b,R*1.12,hw),W(0,h,0),kk.map(q=>q*.92));}
+    kasten(W,-.05,.05,h-.1,h+.9,-.05,.05,holz);beid(W(0,h+.9,0),W(.9,h+.7,0),W(0,h+.5,0),wappen);beid(W(-.45,0,-R*1.02),W(.45,0,-R*1.02),W(0,hw+.2,-R*1.02),dunkel);};
+  const karren=(x,d,dreh)=>{const W=haus(x,d,dreh),hz=lin3(0x6b4c2e);kasten(W,-1,1,.75,.95,-1.6,1.6,hz);for(const q of[-1,1]){kasten(W,q*.95-.06,q*.95+.06,.95,1.45,-1.6,1.6,holz);
+      for(let i=0;i<8;i++){const a=i/8*TAU,b=(i+1)/8*TAU,p=w=>W(q*1.18,.65+Math.sin(w)*.65,-.3+Math.cos(w)*.65);beid(p(a),p(b),W(q*1.18,.65,-.3),i%2?dunkel:holz);}}
+    kasten(W,-.08,.08,.7,.82,1.6,3.4,holz);if(rn()<.6)for(let i=0;i<4;i++)kasten(W,-.7+i%2*.75,-.05+i%2*.75,.95,1.55+rn()*.3,-1.3+(i>>1)*1.3,-.45+(i>>1)*1.3,lin3(0x9a855c));};
+  const nass=(x,d)=>{const z=zc+s*d;return!!(FLU&&Math.abs(z-flussZ(x))<FLHW+3)||!!(LP&&LP.ks&&kuestS(x,z)>-8);};
+  // Zelte in Reihen mit freier Lagergasse; hinten in der Mitte das Feldherrenzelt
+  for(let rh=0;rh<3;rh++)for(let i=-6;i<=6;i++){if(!i||(rh===2&&Math.abs(i)<2))continue;const x=i*7.4,d=-7+rh*9.5;if(nass(x,d))continue;
+    const k=lin3(tuch[(rn()*3)|0]);if((ep===1||ep===2)&&(i+rh*2)%3===0)rund(x,d,2.1,1.6,3.6,k,rh===1);else first(x,d,3.6,ep<3?4.4:4,ep<3?2.2:2.4,k);}
+  if(!nass(0,14)){if(ep===0)first(0,14,7,8,4,lin3(0x8e3b2a));else if(ep<3)rund(0,14,4,2.4,5.6,lin3(0xd8ceb4),true);else first(0,14,6.5,7.5,3.8,lin3(0xe4dfd0));}
+  for(const[x,d,w]of[[-52,12,.4],[-50,2,1.7],[51,10,-.5],[47,-4,1.2],[-16,17,1.5],[19,16,-1.4]])if(!nass(x,d))karren(x,d,w+(rn()-.5)*.3);
+  // Umwehrung: Front mit breiter Lücke, zwei Flanken, hinten offen
+  const strecke=(x0,d0,x1,d1)=>{const lg=Math.hypot(x1-x0,d1-d0),m=Math.ceil(lg/3),ux=(x1-x0)/lg,ud=(d1-d0)/lg;
+    for(let i=0;i<m;i++){const a=i*lg/m,b=(i+1)*lg/m,p=(t,q,h)=>{const x=x0+ux*t-ud*q,d=d0+ud*t+ux*q;return welt(x,d,h,H(x,zc+s*d)-.05);};
+      if(nass(x0+ux*a,d0+ud*a)||nass(x0+ux*b,d0+ud*b))continue;const wh=ep>=3?1.25:.7;
+      viereck(p(a,-1.3,0),p(b,-1.3,0),p(b,-.4,wh),p(a,-.4,wh),erde);viereck(p(a,.4,wh),p(b,.4,wh),p(b,1.3,0),p(a,1.3,0),erde.map(q=>q*.85));viereck(p(a,-.4,wh),p(b,-.4,wh),p(b,.4,wh),p(a,.4,wh),erdeH);
+      beid(p(a,-1.3,0),p(a,-.4,wh),p(a,.4,wh),erde);beid(p(a,-1.3,0),p(a,.4,wh),p(a,1.3,0),erde);beid(p(b,-1.3,0),p(b,-.4,wh),p(b,.4,wh),erde);beid(p(b,-1.3,0),p(b,.4,wh),p(b,1.3,0),erde);
+      if(ep<4)for(let t=a+.25;t<b;t+=ep===3?1.1:.55){const hh=(ep===3?.6:1.35)+rn()*.3,k=holz.map(q=>q*(.85+rn()*.5)),f=p(t,(rn()-.5)*.1,wh+hh+.3),A=p(t-.2,-.14,wh-.1),B=p(t+.2,-.14,wh-.1),Cc=p(t,.2,wh-.1);beid(A,B,f,k);beid(B,Cc,f,k.map(q=>q*.8));beid(Cc,A,f,k.map(q=>q*.65));}
+    }};
+  strecke(-58,-16,-14,-16);strecke(14,-16,58,-16);strecke(-58,-16,-58,15);strecke(58,-16,58,15);
+  if(L.ring){strecke(-58,15,-14,15);strecke(14,15,58,15);}   // Belagerungsring: auch nach außen gegen den Entsatz befestigt
+  // Feuer mit Steinkranz
+  for(const[x,d]of[[-33,-2.3],[-18,7.2],[3,3],[25,-2.3],[40,7.2],[-3,-10]]){if(nass(x,d))continue;const y=H(x,zc+s*d),W=haus(x,d,rn()*TAU);
+    for(let i=0;i<7;i++){const a=i/7*TAU,cx=Math.cos(a)*.7,cz=Math.sin(a)*.7;kasten(W,cx-.16,cx+.16,0,.22,cz-.16,cz+.16,lin3(0x77716a));}
+    kasten(W,-.5,.5,.05,.2,-.09,.09,dunkel);kasten(W,-.09,.09,.08,.23,-.5,.5,dunkel);
+    for(let i=0;i<4;i++){const a=i*PI/4,cx=Math.cos(a)*.42,cz=Math.sin(a)*.42,h=.9+rn()*.7;for(const[p,q]of[[W(-cx,.15,-cz),W(cx,.15,cz)],[W(cx,.15,cz),W(-cx,.15,-cz)]]){FP.push(...p,...q,...W((rn()-.5)*.3,h,(rn()-.5)*.3));FC.push(1,.22,.03,1,.22,.03,1,.72,.18);}}
+    LAGER.pos.push(x,y+1.4,zc+s*d);}
+  const netz=(pos,nor,col,mat)=>{const gg=new THREE.BufferGeometry();gg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));if(nor)gg.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));gg.setAttribute('color',new THREE.Float32BufferAttribute(col,3));const m=new THREE.Mesh(gg,mat);scene.add(m);return m;};
+  LAGER.netz=netz(P,N,C,new THREE.MeshLambertMaterial({vertexColors:true}));LAGER.netz.castShadow=LAGER.netz.receiveShadow=true;
+  if(FP.length)LAGER.feuer=netz(FP,null,FC,new THREE.MeshBasicMaterial({vertexColors:true}));
+  // Boden festgetreten, Bäume und Büsche weichen
+  umHide(0,0,0,(px,pz)=>Math.abs(px)<64&&(pz-zc)*s>-22&&(pz-zc)*s<46);for(let i=-6;i<=6;i++)for(let j=0;j<3;j++)umPaint(i*9,zc+s*(-9+j*10),7);
+}
+function lagerRauch(dt){
+  if((LAGER.t-=dt)>0)return;LAGER.t=.55;
+  for(let k=0;k<LAGER.pos.length;k+=3){const i=pHead;pHead=(pHead+1)%pMax;pPos[i*3]=LAGER.pos[k]+(Math.random()-.5)*.4;pPos[i*3+1]=LAGER.pos[k+1];pPos[i*3+2]=LAGER.pos[k+2]+(Math.random()-.5)*.4;
+    pVel[i*3]=WIND.x*.5;pVel[i*3+1]=1.6+Math.random()*.5;pVel[i*3+2]=WIND.y*.5;pAge[i]=0;pLife[i]=3.5+Math.random()*1.5;pSz0[i]=1.1;pAl0[i]=.3;pHell[i]=1;}
+}
 function umweltBauen(g){   // je Gefecht neu: Bodenkarte und Bäume zurücksetzen, Teile setzen, Hindernisse bauen
   SPL.set(SPL0);kramStreuen(g);
   for(let k=UMTREE.length-1;k>=0;k--){const t=UMTREE[k];t.a.set(t.v,t.o);}UMTREE.length=0;
@@ -3648,6 +3711,7 @@ function umweltBauen(g){   // je Gefecht neu: Bodenkarte und Bäume zurücksetze
     for(const f of FUSS){umHide(f[0],f[1],f[2]);umPaint(f[0],f[1],f[2]+1.6);}
   }
   if(WA){umHide(0,0,0,(px,pz)=>wandD(pz)>-9);for(let i=-6;i<=6;i++)for(let j=0;j<11;j++)umPaint(i*9,wandZ(4+j*9),9);}
+  lagerBauen(g);
   if(FLU)umHide(0,0,0,(px,pz)=>Math.abs(pz-flussZ(px))<FLHW+2.5);   // keine Bäume, Büsche, Steine im Flussbett
   for(const k in UMW)UMW[k].m.instanceMatrix.needsUpdate=true;
   hindGridBauen();
@@ -3930,6 +3994,7 @@ function mauerTreffer(x){const M=STADTWAND&&STADTWAND.userData.mauer;if(!M)retur
 function kraterLeeren(){_bm.makeScale(0,0,0);for(let i=0;i<KRN;i++)kraterMesh.setMatrixAt(i,_bm);kraterMesh.instanceMatrix.needsUpdate=true;krH=0;KR.boden=KR.mauer=0;}
 function blutLeeren(){kraterLeeren();_bm.makeScale(0,0,0);for(let i=0;i<BMAX;i++)blutMesh.setMatrixAt(i,_bm);blutMesh.instanceMatrix.needsUpdate=true;bHead=0;qLife.fill(0);}
 function staubSchritt(dt){
+  if(LAGER.pos.length)lagerRauch(dt);
   for(let i=0;i<PN;i++){
     if(pLife[i]<=0){pAl[i]=0;continue;}
     pAge[i]+=dt;const a=pAge[i]/pLife[i];
@@ -15215,6 +15280,7 @@ const RUL_TRAITS={
 // v318 (23.12.): Entsatz und Angriff auf ein Lager als echte Schlacht: Vorschau mit Aussicht, berechnen oder selbst schlagen, vor belagerter Stadt macht die Garnison einen Ausfall
 // v319 (23.12.): Schlachten späterer Epochen: dichterer Pulverdampf, Bedienung an den Geschützen, Nebel lichter, Fluss dem Wetter angepasst; Häfen etwas kleiner
 // v320 (23.12.): Angriff, Abwehr und Entsatz mit bildfüllendem Bild und einer Spalte Entscheidungen
+// v321 (23.12.): Bei Entsatz und Lagerangriff steht das Feldlager der Epoche hinter dem Gegner
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
