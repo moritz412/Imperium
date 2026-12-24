@@ -15267,6 +15267,7 @@ const RUL_TRAITS={
 // v319 (23.12.): Schlachten späterer Epochen: dichterer Pulverdampf, Bedienung an den Geschützen, Nebel lichter, Fluss dem Wetter angepasst; Häfen etwas kleiner
 // v320 (23.12.): Angriff, Abwehr und Entsatz mit bildfüllendem Bild und einer Spalte Entscheidungen
 // v321 (23.12.): Bei Entsatz und Lagerangriff steht das Feldlager der Epoche hinter dem Gegner
+// v322 (23.12.): Seewege und Frachtschiffe enden an der Küste, kein Schiff fährt mehr über die Stadt
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
@@ -21342,9 +21343,11 @@ for(const[a,b]of SEA_ROUTES){
       const el=document.createElement('button');el.className='ocean';el.textContent='⛵ '+THEATERS[PCENTER[q].th].name;el.onclick=e=>{e.stopPropagation();setTheater(PCENTER[q].th);focusProv(q,14);};$('#labels').appendChild(el);
       OCEAN_STUBS.push({a:p,b:q,ln,el,x:A.x+dir*2.4,z:A.z+0.4});}continue;}
   const A=CAP[PI[a]],B=CAP[PI[b]];const pts=[];
-  for(let i=0;i<=24;i++){const t=i/24;pts.push(new THREE.Vector3(A.x+(B.x-A.x)*t,0.1+Math.sin(t*Math.PI)*0.35,A.z+(B.z-A.z)*t));}
+  // v322: Seewege beginnen und enden an der gezeichneten Küste, nicht im Stadtzentrum
+  let u0=0,u1=1,meer=0;{const nass=t=>{const x=A.x+(B.x-A.x)*t,z=A.z+(B.z-A.z)*t,W=worldAt(x,z);return W&&W.cd?W.cd(x,z)<-1.2:!isLandTex(x,z);};let p=0;while(p<.49&&!nass(p))p+=.01;let q=1;while(q>.51&&!nass(q))q-=.01;if(p<.48&&q>.52){u0=p;u1=q;}for(let k=0;k<20;k++)if(nass(u0+(u1-u0)*(k+.5)/20))meer++;}
+  for(let i=0;i<=24;i++){const t=u0+(u1-u0)*i/24;pts.push(new THREE.Vector3(A.x+(B.x-A.x)*t,0.1+Math.sin(t*Math.PI)*0.35,A.z+(B.z-A.z)*t));}
   const ln=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineDashedMaterial({color:'#e8dcc0',dashSize:0.16,gapSize:0.12,transparent:true,opacity:0.6}));
-  ln.computeLineDistances();scene.add(ln);SEA_LINES.push({a:PI[a],b:PI[b],ln});
+  ln.computeLineDistances();if(meer<8)ln.material.opacity=0;scene.add(ln);SEA_LINES.push({a:PI[a],b:PI[b],ln,u0,u1});
 }
 // Materialien
 const MAT={stone:new THREE.MeshLambertMaterial({color:'#bfb197'}),bronze:new THREE.MeshLambertMaterial({color:'#b48a52'}),wood:new THREE.MeshLambertMaterial({color:'#5a4330'}),ring:new THREE.MeshBasicMaterial({color:'#e4b86c'})};
@@ -21803,7 +21806,7 @@ const KIEL=(()=>{const g=new THREE.PlaneGeometry(1.5,2.6,1,1).rotateX(-Math.PI/2
   return()=>{const k=new THREE.Mesh(g,m);k.renderOrder=3;return k;};})();
 for(const sh of SHIPS){const k=KIEL();k.position.y=-0.02;sh.m.add(k);}
 function updateShips(t){const e0=typeof S!=='undefined'&&S?ep():0;for(const[,ft]of FLT)ft.ships.forEach((m,i)=>{if(i%2)return;m.rotation.z=Math.sin(t/900+ft.seed+i)*0.035;m.rotation.x=Math.sin(t/1300+ft.seed*2+i)*0.02;m.position.y=0.005+Math.sin(t/700+ft.seed+i)*0.004;});
-  for(const sh of SHIPS){const on=sh.sl.ln.visible;sh.m.visible=on;if(!on)continue;{const ow=S&&S.prov[sh.sl.a]?S.prov[sh.sl.a].owner:null,gk=shipLoKey(e0,ow);if(sh.e!==gk){sh.e=gk;sh.m.geometry=shipLoGeo(e0,ow);}}const A=CAP[sh.sl.a],B=CAP[sh.sl.b],u=0.5-0.5*Math.cos(t/1000*sh.sp+sh.ph),x=A.x+(B.x-A.x)*u,z=A.z+(B.z-A.z)*u,dir=Math.sin(t/1000*sh.sp+sh.ph)>=0?1:-1;
+  for(const sh of SHIPS){const on=sh.sl.ln.visible;sh.m.visible=on;if(!on)continue;{const ow=S&&S.prov[sh.sl.a]?S.prov[sh.sl.a].owner:null,gk=shipLoKey(e0,ow);if(sh.e!==gk){sh.e=gk;sh.m.geometry=shipLoGeo(e0,ow);}}const A=CAP[sh.sl.a],B=CAP[sh.sl.b],u=(sh.sl.u0||0)+((sh.sl.u1||1)-(sh.sl.u0||0))*(0.5-0.5*Math.cos(t/1000*sh.sp+sh.ph)),x=A.x+(B.x-A.x)*u,z=A.z+(B.z-A.z)*u,dir=Math.sin(t/1000*sh.sp+sh.ph)>=0?1:-1;{const W=worldAt(x,z);if(W&&W.cd&&W.cd(x,z)>-.6){sh.m.visible=false;continue;}}
   sh.m.position.set(x+Math.sin(u*Math.PI)*0.25*(B.z-A.z)/Math.max(0.1,Math.hypot(B.x-A.x,B.z-A.z)),0.01+Math.sin(t/600+sh.ph)*0.006,z-Math.sin(u*Math.PI)*0.25*(B.x-A.x)/Math.max(0.1,Math.hypot(B.x-A.x,B.z-A.z)));sh.m.rotation.y=Math.atan2((B.x-A.x)*dir,(B.z-A.z)*dir);sh.m.rotation.z=Math.sin(t/800+sh.ph)*0.04;}}
 // ---------- 3D-Miniaturen aus Blender (GLB) ----------
 const MODELS={};let MODELS_READY=false;
