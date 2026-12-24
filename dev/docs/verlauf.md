@@ -363,3 +363,5 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - v328: Winter mit Schnee auf Boden, Bäumen und Dächern (`schneeLand`). v329: Regenwald (`hain_tropen`). v330: Kolonialstädte (`kolonial`).
 - v331: Staubwolken (`schwaden`) und feinere Blutspritzer. v332: Stammesdörfer größer (`nordDorf`).
 - Auf dem echten iPad nicht getestet, keine Bildraten gemessen.
+- v333: geschlossene Wälder in Ostasien, wärmerer Herbst. v334: Belagerung mit neuem Quadermauerwerk (`steine`), Dachziegeln, Pflaster (`PF`) und gemasertem Holzgerät (`aG`).
+- v335: Landesfahnen in der Schlacht (`landFahne`, `g.fahnen`). `eschlacht_integ_t` 24 PASS, `sturm_t` 13/13 (davor einmal 12/13, siehe BACKLOG).
