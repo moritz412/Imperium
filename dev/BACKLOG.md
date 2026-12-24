@@ -253,6 +253,7 @@ Messlatte (Moritz, 13:13): **besser als Rome 2**, nicht nur so gut.
 - **Moritz 23.12. 17:05: Gesamtkonzept vor weiterem Umbau.** Oberfläche nicht mehr stückweise ändern. Ist-Stand: `docs/ist_oberflaeche.md`, `ist_systeme.md`, `ist_kartengrafik.md`, `ist_schlacht.md`, Vorbilder `recherche_oberflaeche.md`; daraus `docs/strategie.md`.
 - **Freigabe Moritz 23.12. 20:27:** Roadmap (`docs/strategie.md`) und einfache Starttruppen.
 - **NACHTAUFTRAG Moritz 23.12. 21:47/21:48:** Roadmap Schritte 3–6 der Reihe nach abarbeiten (Seeschlachten nicht, erst besprechen). Wenn fertig: alles grafisch verbessern, vor allem Schlachtfeld, Bäume, spätere Epochen und ihre Städte. Er hat noch nie eine Belagerung gesehen (Rammböcke usw.) → **vorgezogen: Weg zur Belagerungsschlacht prüfen.** Morgens ehrliche Übersicht: was ist online, was offen.
+- **v331 (erledigt):** v331 Schlachtstaub (schwaden), Blutspritzer
 - **v330 (erledigt):** v330 Kolonialstädte (kolonial in cityStyle)
 - **v329 (erledigt):** v329 Regenwald (hain_tropen)
 - **v328 (erledigt):** v328 Winteransicht (schneeLand, vSn, Dächer uZs), Kolosseum-Dublette aus PC_LMK

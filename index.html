@@ -3908,8 +3908,8 @@ const staubMesh=(function(){
   g.setAttribute('aSize',new THREE.BufferAttribute(pSz,1).setUsage(THREE.DynamicDrawUsage));
   g.setAttribute('aAlpha',new THREE.BufferAttribute(pAl,1).setUsage(THREE.DynamicDrawUsage));g.setAttribute('aHell',new THREE.BufferAttribute(pHell,1).setUsage(THREE.DynamicDrawUsage));
   const m=new THREE.Points(g,new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:DU,
-    vertexShader:'attribute float aSize;attribute float aAlpha;attribute float aHell;varying float vA;varying float vH;uniform float uPx;void main(){vec4 mv=modelViewMatrix*vec4(position,1.0);vA=aAlpha;vH=aHell;gl_PointSize=min(160.0,aSize*uPx/max(1.0,-mv.z));gl_Position=projectionMatrix*mv;}',
-    fragmentShader:'varying float vA;varying float vH;uniform vec3 uCol;void main(){vec2 q=gl_PointCoord-.5;float r=length(q)*2.0;if(vH>.5&&vH<1.5){r+=(sin(q.x*13.0+vA*40.0)*sin(q.y*11.0-vA*23.0)+.6*sin((q.x+q.y)*23.0))*.13;r=min(r,1.0);}float a=1.0-smoothstep(vH>2.5?.55:.0,1.0,r);vec3 c=vH>2.5?vec3(.20,.145,.095):vH>1.5?vec3(1.0,.72,.30):vH>.5?mix(vec3(.86,.86,.84),vec3(.66,.66,.65),smoothstep(.2,.85,gl_PointCoord.y)):uCol;gl_FragColor=vec4(c,(vH>1.5?a:a*a)*vA);}'}));
+    vertexShader:'attribute float aSize;attribute float aAlpha;attribute float aHell;varying float vA;varying float vH;uniform float uPx;void main(){vec4 mv=modelViewMatrix*vec4(position,1.0);vA=aAlpha;vH=aHell;gl_PointSize=min(aHell>3.5?300.0:160.0,aSize*uPx/max(1.0,-mv.z));gl_Position=projectionMatrix*mv;}',
+    fragmentShader:'varying float vA;varying float vH;uniform vec3 uCol;void main(){vec2 q=gl_PointCoord-.5;float r=length(q)*2.0;if(vH<1.5||vH>3.5){r+=(sin(q.x*13.0+vA*40.0)*sin(q.y*11.0-vA*23.0)+.6*sin((q.x+q.y)*23.0))*.13;r=min(r,1.0);}float a=1.0-smoothstep(vH>2.5&&vH<3.5?.55:.0,1.0,r);vec3 c=vH<.5||vH>3.5?uCol*mix(1.08,.80,smoothstep(.15,.9,gl_PointCoord.y)):vH>2.5?vec3(.20,.145,.095):vH>1.5?vec3(1.0,.72,.30):vH>.5?mix(vec3(.86,.86,.84),vec3(.66,.66,.65),smoothstep(.2,.85,gl_PointCoord.y)):uCol;gl_FragColor=vec4(c,(vH>1.5&&vH<3.5?a:a*a)*vA);}'}));
   m.frustumCulled=false;m.renderOrder=3;scene.add(m);return m;
 })();
 function staub(x,z,n,gr,al){   // n Wölkchen am Boden bei (x,z); keine Speicheranforderung
@@ -3919,6 +3919,12 @@ function staub(x,z,n,gr,al){   // n Wölkchen am Boden bei (x,z); keine Speicher
     pVel[i*3]=(Math.random()-.5)*.8+WIND.x*.5;pVel[i*3+1]=.5+Math.random()*.6;pVel[i*3+2]=(Math.random()-.5)*.8+WIND.y*.5;
     pAge[i]=0;pLife[i]=1.6+Math.random()*1.2;pSz0[i]=gr*(.7+Math.random()*.6);pAl0[i]=al;pHell[i]=0;
   }
+}
+function schwaden(x,z,gr,al){   // 24.12.: große, träge Staubwolke über Gemenge und Reiterei, zieht mit dem Wind
+  const i=pHead;pHead=(pHead+1)%pMax;const a=Math.random()*6.283,d=Math.random()*1.6;
+  pPos[i*3]=x+Math.cos(a)*d;pPos[i*3+1]=H(x,z)+.5+Math.random()*.5;pPos[i*3+2]=z+Math.sin(a)*d;
+  pVel[i*3]=(Math.random()-.5)*.5+WIND.x*.6;pVel[i*3+1]=.35+Math.random()*.35;pVel[i*3+2]=(Math.random()-.5)*.5+WIND.y*.6;
+  pAge[i]=0;pLife[i]=4.5+Math.random()*3;pSz0[i]=gr*(.75+Math.random()*.6);pAl0[i]=al;pHell[i]=4;
 }
 function pulver(x,y,z,fx,fz,kan){   // Mündungsfeuer und Pulverdampf, zieht mit dem Wind ab und bleibt lange stehen
   const l=kan?1.3:1.05,n=kan?14:2;
@@ -3951,22 +3957,23 @@ function blutFleck(x,z,gr){
   _bp.set(x,H(x,z)+.03,z);_bq.setFromAxisAngle(_by,Math.random()*6.28);const q=gr*(.7+Math.random()*.6);_bs.set(q,1,q*(.6+Math.random()*.5));
   _bm.compose(_bp,_bq,_bs);blutMesh.setMatrixAt(i,_bm);blutMesh.instanceMatrix.needsUpdate=true;
 }
-const SN=240,qPos=new Float32Array(SN*3),qVel=new Float32Array(SN*3),qLife=new Float32Array(SN),qAl=new Float32Array(SN),qSz=new Float32Array(SN);let qHead=0;
+const SN=420,qPos=new Float32Array(SN*3),qVel=new Float32Array(SN*3),qLife=new Float32Array(SN),qAl=new Float32Array(SN),qSz=new Float32Array(SN);let qHead=0;
 const spritzMesh=(function(){
   const g=new THREE.BufferGeometry();
   g.setAttribute('position',new THREE.BufferAttribute(qPos,3).setUsage(THREE.DynamicDrawUsage));
   g.setAttribute('aSize',new THREE.BufferAttribute(qSz,1).setUsage(THREE.DynamicDrawUsage));
   g.setAttribute('aAlpha',new THREE.BufferAttribute(qAl,1).setUsage(THREE.DynamicDrawUsage));
   const m=new THREE.Points(g,new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uPx:DU.uPx,uCol:{value:new THREE.Color(.35,.02,.02)}},
-    vertexShader:staubMesh.material.vertexShader,fragmentShader:'varying float vA;uniform vec3 uCol;void main(){float r=length(gl_PointCoord-.5)*2.0;if(r>1.0)discard;gl_FragColor=vec4(uCol,vA*(1.0-r*r));}'}));
+    vertexShader:staubMesh.material.vertexShader,fragmentShader:'varying float vA;uniform vec3 uCol;void main(){float w=fract(vA*977.0)*6.283;vec2 q=gl_PointCoord-.5;q=vec2(q.x*cos(w)+q.y*sin(w),(q.y*cos(w)-q.x*sin(w))*2.6);float r=length(q)*2.0;if(r>1.0)discard;gl_FragColor=vec4(uCol,min(1.0,vA)*(1.0-r*r*r));}'}));
   m.frustumCulled=false;m.renderOrder=3;scene.add(m);return m;
 })();
 function spritzer(x,z,dx,dz,n){   // vom Treffer weg (dx,dz Richtung), Brusthöhe
+  n=n*2;const y0=1.05+Math.random()*.35;
   for(let k=0;k<n;k++){
     const i=qHead;qHead=(qHead+1)%SN;
-    qPos[i*3]=x;qPos[i*3+1]=H(x,z)+1.1+Math.random()*.3;qPos[i*3+2]=z;
+    qPos[i*3]=x;qPos[i*3+1]=H(x,z)+y0+Math.random()*.08;qPos[i*3+2]=z;
     qVel[i*3]=dx*(1+Math.random()*1.5)+(Math.random()-.5)*1.2;qVel[i*3+1]=.8+Math.random()*1.4;qVel[i*3+2]=dz*(1+Math.random()*1.5)+(Math.random()-.5)*1.2;
-    qLife[i]=.45+Math.random()*.35;qSz[i]=.05+Math.random()*.06;qAl[i]=.95;
+    qLife[i]=.45+Math.random()*.35;qSz[i]=k<2?.085:.03+Math.random()*.035;qAl[i]=.82+Math.random()*.16;
   }
 }
 function spritzSchritt(dt){
@@ -4005,7 +4012,7 @@ function staubSchritt(dt){
     if(a>=1){pLife[i]=0;pAl[i]=0;pPos[i*3+1]=-999;continue;}
     pPos[i*3]+=pVel[i*3]*dt;pPos[i*3+1]+=pVel[i*3+1]*dt;pPos[i*3+2]+=pVel[i*3+2]*dt;
     pVel[i*3]*=.985;pVel[i*3+1]*=.97;pVel[i*3+2]*=.985;
-    pSz[i]=pSz0[i]*(.5+a*2);if(pHell[i]===1){const u=H(pPos[i*3],pPos[i*3+2])+pSz[i]*.3;if(pPos[i*3+1]<u)pPos[i*3+1]=u;}   // Pulverdampf quillt über dem Boden statt darin zu versinken
+    pSz[i]=pSz0[i]*(.5+a*2);if(pHell[i]===1||pHell[i]===4){const u=H(pPos[i*3],pPos[i*3+2])+pSz[i]*.3;if(pPos[i*3+1]<u)pPos[i*3+1]=u;}   // Pulverdampf quillt über dem Boden statt darin zu versinken
    pAl[i]=pAl0[i]*Math.min(1,a*8)*(1-a);
   }
   const g=staubMesh.geometry.attributes;g.position.needsUpdate=true;g.aSize.needsUpdate=true;g.aAlpha.needsUpdate=true;g.aHell.needsUpdate=true;
@@ -6956,6 +6963,7 @@ function staubEmission(dt){
     let rate=0;
     if(u.state==='flieht')rate=5;else if(u.curSpeed>2.2)rate=6;else if(u.kaempfend>0)rate=Math.min(6,u.kaempfend*.3);
     if(rate<=0){u.dAcc=0;continue;}
+    if(WET!=='regen'&&WET!=='schnee'&&(u.sAcc=(u.sAcc||Math.random())+dt*Math.min(1.5,Math.max(.7,pf))*(u.reit&&u.curSpeed>2.2?2.2:u.kaempfend>0?Math.min(1.8,.4+u.kaempfend*.08):u.curSpeed>2.2?1:.4))>=1){u.sAcc=0;for(let tr=0;tr<4;tr++){const id=u.i*PRO+((Math.random()*u.np)|0);if(sSt[id]<=S_FLIEH){schwaden(sX[id],sZ[id],u.reit?3.6:3.0,.52);break;}}}
     u.dAcc+=rate*pf*dt;
     while(u.dAcc>=1){
       u.dAcc-=1;
@@ -7395,7 +7403,7 @@ return{
   bildPos(x,z){const v=new THREE.Vector3(x,H(x,z),z).project(camera);return[(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight];},
   verst(i){const u=U[i];return u?{vers:!!u.vers,aufT:+u.aufT.toFixed(2),wald:+WF(u.cx,u.cz).toFixed(2),zustand:zustand(u)[1],ring:u.ring?u.ring.visible:null,bannerAus:u.side===1&&!!u.vers,fkVerst:!!(feinde.find(f=>f.i===i)&&feinde.find(f=>f.i===i).d.classList.contains('verst'))}:null;},
   get hinterhalt(){return zaehler.hinterhalt;},
-  haltung(i,s){if(U[i])U[i].stance=s;},rechne(sek,dt){dt=dt||1/30;for(let t=0;t<sek&&phase==='schlacht';t+=dt)schritt(dt);return phase;},   // nur Tests: Rechenlauf ohne Bild
+  haltung(i,s){if(U[i])U[i].stance=s;},partikel(sek){for(let t=0;t<sek;t+=.05){staubEmission(.05);staubSchritt(.05);}},rechne(sek,dt){dt=dt||1/30;for(let t=0;t<sek&&phase==='schlacht';t+=dt)schritt(dt);return phase;},   // nur Tests: Rechenlauf ohne Bild
   ordnung(){   // nur Tests: je kämpfender Fußeinheit Anteil der Männer mit Feind im Rücken (Knäuel) und mittlerer Abstand zum Platz
     let n=0,m=0,ab=0;for(let i=0;i<NA;i++){if(sSt[i]!==S_KAMPF||sRt[i])continue;const u=U[sUnit[i]];if(u.art||!u.engaged)continue;n++;slotPos(u,sSlot[i],i);ab+=Math.hypot(_tx-sX[i],_tz-sZ[i]);
       const fx=Math.sin(u.f),fz=Math.cos(u.f);let hit=0;for(let j=0;j<NA&&!hit;j++){if(sSide[j]===sSide[i]||sSt[j]!==S_KAMPF)continue;const dx=sX[j]-sX[i],dz=sZ[j]-sZ[i],l=Math.hypot(dx,dz);if(l<3.5&&(dx*fx+dz*fz)/(l+1e-6)<-.35)hit=1;}m+=hit;}
@@ -15296,6 +15304,7 @@ const RUL_TRAITS={
 // v328 (24.12.): Winter neu: Schnee statt blauer Fläche, verschneite Wälder und Dächer im Norden, Stoppelfelder schauen durch; doppeltes Kolosseum neben Rom entfernt
 // v329 (24.12.): Regenwald in Mittelamerika, Amazonien und Südostasien als geschlossenes Kronendach mit herausragenden Palmen; tropischer Wald bleibt im Winter grün
 // v330 (24.12.): Kolonialstädte: Unter europäischer Herrschaft stehen in Amerika ab 1792 Kirchen, Ziegeldächer und Bastionen statt Pyramiden
+// v331 (24.12.): Schlacht: Staubwolken stehen über Gemenge und Reiterei und ziehen mit dem Wind (nicht bei Regen und Schnee); Blut als feine Spritzer statt runder Punkte
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
