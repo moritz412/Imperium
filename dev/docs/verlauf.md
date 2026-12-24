@@ -395,3 +395,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v352
 - Stillstand im Sturm: nach 40 bzw. 75 s ohne Kampf greift die Computerführung an
+
+## v353 (24.12.)
+- 16 Wahrzeichen für Mittelalter und Neuzeit in `WAHR` (Jahresgrenzen y0/y1), Mauerwerk-Shader, `roden()` entfernt Bäume im Umkreis. Test `wahrzeichen_t`.
