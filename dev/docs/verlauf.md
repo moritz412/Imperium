@@ -389,3 +389,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v349 (24.12.)
 - Streitwagen auf der Karte: `wagen()` in HEER, Kennung `_wk/_ws/_wc` an der Paketnummer. Seeschlacht-Probe um Konstantinopel (`?ep=2`) erweitert.
+
+## v351
+- Platz hinter der Mauer: Stadtnetz wirft Schatten, Marktrand (Stände, Karren, Fässer), Pflasterfarbe je Ecke
