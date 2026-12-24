@@ -355,3 +355,11 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - v314, v316: Schlachtoberfläche, Sturm (frische Truppen fliehen nicht mehr grundlos), Gerät sichtbar, Schlachtfeld-Grafik (Unteragent). v318: Entsatz und Lagerangriff als echte Schlacht, entsatz_t 6/6.
 - Kapitelverteilung nach Eichung, KI-Partien: Welt 4 Glaube 11, Eroberer 11, Erbauer 15, Handel 5, Gesetz 5 (vorher Erbauer 41 von 46).
 - iPad: v297–v318 nicht getestet, keine Bildrate gemessen.
+
+## 24.12.2026 – Grafikschicht (v319–v332)
+- v319–v323: Insel- und Küstenstädte an Land, Schlachtoberfläche, Entsatz- und Lagerschlacht, Angriffsfenster bildfüllend, Seewege bis zur Küste.
+- v324: Gebirge aus Erosionsrechnung (`img/berge.webp`, Werkzeug `tools/berge/`), feineres Höhenraster. v325: Fluren als Gewanne, grünes Niltal.
+- v326: Schlamm und Blut an Kämpfern, Meldungen dunkel. v327: Wahrzeichen (`WAHR`), Vesuv/Ätna/Olymp als Einzelberge.
+- v328: Winter mit Schnee auf Boden, Bäumen und Dächern (`schneeLand`). v329: Regenwald (`hain_tropen`). v330: Kolonialstädte (`kolonial`).
+- v331: Staubwolken (`schwaden`) und feinere Blutspritzer. v332: Stammesdörfer größer (`nordDorf`).
+- Auf dem echten iPad nicht getestet, keine Bildraten gemessen.
