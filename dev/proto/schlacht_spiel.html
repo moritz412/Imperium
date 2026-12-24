@@ -494,6 +494,10 @@ function schlachtEinheit(e){
   if(art&&!schl){pak=ue<2&&!mor&&!ost&&ue===0?'G0_mann':ost?'G6_mann':mor&&ue>0?'G5_mann':ue<2?(ue===1&&!/latein|griech/.test(KA)?'G2_mann':'G0_mann'):ue===2?'G2_mann':ue===3?'G3_mann':'G4_mann';genau=true;}
   if(schl){pak='U1_in_schleuder';genau=true;}
   const ele=rolle==='cav'&&P.reittier==='E_elefant';   // Kriegselefant: Treiber (Reiterpaket) auf dem Reittier E_elefant
+  // Reittier (24.12.): Kamel und Streitwagen mit eigenem Modell
+  const vk=e.volk||'',wagen=rolle!=='cav'||ele?null:pid==='streitw'||pid==='wagen'?(/persisch/.test(e.kultur||'')?'sichel':'kelt'):ue===0&&!V&&/^(qin|chu|qi)$/.test(vk)?'cn':null,
+    kamel=rolle==='cav'&&!ele&&!wagen&&ue<4&&(pid==='kamel'||!V&&/^(araber|garamanten|almoraviden|tuareg)$/.test(vk));
+  if(wagen){pak=wagen==='cn'?'O1_cn_speer':wagen==='sichel'?'A2_libysch':B.range?'A6_plaenkler':'A6_speer';genau=true;}
   const PK=ele?{schild:0}:art?{schild:.2}:(ECHT_PAKET[pak]||{schild:.4});
   let fern=null;
   const reit=rolle==='cav';
@@ -502,6 +506,7 @@ function schlachtEinheit(e){
     fern=Object.assign({},W,{reich:W.reich*(B.range||1),schaden:W.schaden*(B.ratk||1),vorrat:Math.max(1,Math.round(W.vorrat*(B.ammo||1)))});
   }else if(art){
     {const W=schl?Object.assign({},ECHT_FERN.stein,{reich:90,schaden:1.6,streu:.7}):/kanone|haubitze|bombarde/.test(geraet)?ECHT_FERN.kanone:geraet==='balliste'?ECHT_FERN.bolzen:ECHT_FERN.brocken;fern=Object.assign({},W,{reich:W.reich*(B.range||1)});}
+  }else if(wagen){if(B.range){const W=ECHT_FERN.speer;fern=Object.assign({},W,{reich:W.reich*B.range*1.6,schaden:W.schaden*(B.ratk||1),vorrat:Math.max(1,Math.round(W.vorrat*(B.ammo||1))),weich:22,rueck:45});}
   }else if(reit&&B.range&&pak==='A2_numidisch'){   // Reiter-Plänkler (Numider): Wurfspeere vom Pferd, weichen früher und weiter aus als Fußplänkler
     const W=ECHT_FERN.speer;
     fern=Object.assign({},W,{clip:'wurf_reiter',reich:W.reich*B.range,schaden:W.schaden*(B.ratk||1),vorrat:Math.max(1,Math.round(W.vorrat*(B.ammo||1))),weich:22,rueck:45});
@@ -512,10 +517,10 @@ function schlachtEinheit(e){
   }
   // Kappen (30.10.): einzelne Kampagnen-Boni kumulieren sonst zu Ausreißern (Pikenphalanx Abwehr 18,2, Soldurii Moral 98)
   const kap=(v,g)=>Math.min(v,g*1.6);
-  const werte={atk:kap(G.atk*sq*(B.atk||1)*atkM,G.atk),def:kap(G.def*sq*(B.def||1)*defM,G.def),mor:Math.min(ele?72:90,G.mor+2*(B.mor||0)+RG.m),hp:ele?G.hp*3:G.hp,
+  const werte={atk:kap(G.atk*sq*(B.atk||1)*atkM,G.atk),def:kap(G.def*sq*(B.def||1)*defM,G.def),mor:Math.min(ele?72:90,G.mor+2*(B.mor||0)+RG.m),hp:ele?G.hp*3:wagen?G.hp*1.5:G.hp,
     walk:G.walk*spd,run:ele?Math.min(G.run*spd,5.5):G.run*spd,ans:G.ans*(B.chg||1),pike:B.pike||0,skirm:B.skirm?1:(rolle==='missile'?1:0),
     schild:PK.schild,bloss:!!PK.bloss,speer:rolle==='spear',sar:rolle==='spear'&&!ele&&SARISSA[pak]===1,sym:ele?'elefant':reit?G.sym:fern?(fern.typ==='stein'?'schleuder':fern.typ==='pfeil'||fern.typ==='kugel'?'bogen':'wurfspeer'):G.sym,fern,art:art?{guns:artN,crew:3,kan:/kanone|haubitze|bombarde/.test(geraet||''),geraet}:null,pakId:pak,
-    reit,ele,lanze:reit&&!ele&&pak!=='A2_numidisch'&&pak!=='N2_husar'&&pak!=='N2_kuerass'&&!FERN_PAKET[pak],rg:ele?3.0:reit?2.1:rolle==='spear'?(B.pike?1.9:1.7):1.6,reach:ele?2.4:reit?1.7:rolle==='spear'?(B.pike?1.35:1.2):1.1};   // Speerlänge: nur wenig weiter als das Schwert (war 2,0/1,45; schon 0,1 m mehr Schlagweite entschied Paargefechte)   // reit = Reiter (Pferd + Reiter je Figur) · lanze = Ansturm mit gesenkter Lanze · rg Schlagweite · reach Standabstand
+    reit,ele,wagen,kamel,lanze:reit&&!ele&&!wagen&&pak!=='A2_numidisch'&&pak!=='N2_husar'&&pak!=='N2_kuerass'&&!FERN_PAKET[pak],rg:ele?3.0:reit?2.1:rolle==='spear'?(B.pike?1.9:1.7):1.6,reach:ele?2.4:reit?1.7:rolle==='spear'?(B.pike?1.35:1.2):1.1};   // Speerlänge: nur wenig weiter als das Schwert (war 2,0/1,45; schon 0,1 m mehr Schlagweite entschied Paargefechte)   // reit = Reiter (Pferd + Reiter je Figur) · lanze = Ansturm mit gesenkter Lanze · rg Schlagweite · reach Standabstand
   const f=[];
   if(art){f.push(ue>=3?'Geschütze: größte Reichweite, lange Nachladezeit, die Vollkugel reißt ganze Reihen':'Geschütze: größte Reichweite, lange Nachladezeit, durchschlagender Bolzen');f.push('Sehr langsam; die Bedienung wehrt sich im Nahkampf kaum');}
   else if(fern)f.push(fern.typ==='stein'?'Schleuderer: große Reichweite':fern.typ==='pfeil'?'Bogenschützen: größte Reichweite':fern.typ==='kugel'?'Musketen: schwere Treffer, langsam zu laden, Schilde helfen kaum':'Wurfspeere: kurze Reichweite');
@@ -523,14 +528,16 @@ function schlachtEinheit(e){
   if(B.skirm)f.push('Plänkeln: weicht dem Nahkampf aus');else if(rolle==='missile')f.push('Plänkeln (Fernkämpfer weichen aus)');
   if(B.pike)f.push('Pike: Abwehr ×1,5 gegen Ansturm von vorn');
   if(ele){f.push('Kriegselefanten: trampeln Gegner nieder, Fußvolk fürchtet sie, Pferde scheuen');f.push('Sehr zäh, aber gegen Wurfspeere und Pfeile verwundbar; einzelne Tiere können in Panik geraten');}
+  else if(wagen){f.push('Streitwagen: Wucht im Ansturm, wenden weit, im Stand verwundbar');if(fern)f.push('Speere vom Wagen: weicht früh aus');}
+  else if(kamel)f.push('Kamelreiter: ausdauernd, Pferde scheuen vor ihnen');
   else if(reit)f.push('Reiterei: Ansturm bricht Linien (von der Seite am stärksten), im Nahkampf schwächer; Speere von vorn halten sie ab');
-  if(reit&&fern)f.push(fern.typ==='pfeil'?'Pfeile vom Pferd'+(B.skirm?': weicht früh aus':''):'Wurfspeere vom Pferd: weicht früh aus');
+  if(reit&&fern&&!wagen)f.push(fern.typ==='pfeil'?'Pfeile vom Pferd'+(B.skirm?': weicht früh aus':''):'Wurfspeere vom Pferd: weicht früh aus');
   if(werte.ans>=1.6&&!reit)f.push('Wuchtiger Ansturm');
   if(spd>1.05)f.push('Schnell');else if(spd<.95)f.push('Langsam');
   const mann=e.mann!=null?e.mann|0:Math.round(R0.men*(M.men||1));
   const bild=e.bildUrl?{typ:'url',url:e.bildUrl}:e.kultur==='indigen'&&!(P.sheet>=0)?{typ:'wappen'}:P.sheet>=0?{typ:'sheet',sheet:P.sheet}:art&&D.profile[ue<3?'torsion':'feldkan'].sheet>=0?{typ:'sheet',sheet:D.profile[ue<3?'torsion':'feldkan'].sheet}:{typ:'ui',key:'u_e'+ue+'_'+rolle};
-  return{id:pid,name:P.n+(tier?' (Veteranen)':''),rolle,epoche:ep,ausruestungEpoche:ue,kit:P.kit,paket:pak,paketGenau:genau,reittier:ele?'E_elefant':null,
-    figuren:art?artN*3:Math.max(4,Math.min(ele?10:60,Math.round(mann/3))),mann,bild,str,q,werte,faehigkeiten:f,beschreibung:V?V.d:'',
+  return{id:pid,name:P.n+(tier?' (Veteranen)':''),rolle,epoche:ep,ausruestungEpoche:ue,kit:P.kit,paket:pak,paketGenau:genau,reittier:ele?'E_elefant':kamel?'K_kamel':null,
+    figuren:art?artN*3:Math.max(4,Math.min(ele||wagen?10:60,Math.round(mann/3))),mann,bild,str,q,werte,faehigkeiten:f,beschreibung:V?V.d:'',
     waffen:wpn,ruestung:arm,tier,rang:rk,rangName:RG.n,sondereinheit:!!V};
 }
 function EP_STR(ue,rolle){return KAMP.EPOCH_STR[ue]*(rolle==='missile'?KAMP.FERN_EPOCHE[ue]:1);}
@@ -810,6 +817,7 @@ float nv=clamp(dot(normal,V),0.,1.);vec3 F0=material.specularColor;vec3 F=F0+(ma
   d.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>'+SKIN).replace('#include <begin_vertex>',SKMAT+'\nvec3 transformed=(skM*vec4(position,1.0)).xyz;');};
   d.customProgramCacheKey=()=>'f2d';m.userData.depth=d;return m;}
 return{leer,bewegung,geometrie,texturen,material};})();
+const WAG_LENKER={kelt:'G2_mann',sichel:'G5_mann',cn:'G6_mann'};   // Lenker des Streitwagens
 const BEW={};   // Kampfart -> {clips, tex, gr}
 let PFK=-1,EFK=-1;     // Kit-Index des Pferdes (Paket P_pferd) / des Elefanten (Paket E_elefant)
 const KIT=[],KITIX={};   // KITIX: Paket-Id -> Index in KIT   // je Kit: {pk, mat, im:[nah,mittel], clip:{name:{row,len,loop}}, n:[0,0]}
@@ -834,11 +842,11 @@ function kitBauen(i,pk,id){
   const sch=v2?im.pop():null;if(v2)pk.stufen=null;
   const clip={};pk.clips.forEach((c,k)=>{c.k=k;clip[c.n]=c;});
   GMATS.push(mat,mat.userData.depth);
-  KITIX[id]=i;if(clip.galopp&&clip.sterben)PFK=i;if(clip.stampfen&&clip.trompeten&&clip.ansturm)EFK=i;
+  KITIX[id]=i;if(id==='P_pferd')PFK=i;if(clip.stampfen&&clip.trompeten&&clip.ansturm)EFK=i;
   for(const n of['sarissa_bereit','gehen_sarissa'])if(clip[n])clip[n].loop=true;   // Pike gesenkt: Schleifen (in der Paketdatei als einmalig gekennzeichnet)
   const rit=!!clip.reiten;
   const cl=CN.map(n=>(rit&&RIT[n]&&clip[RIT[n]])||clip[n]||clip[CN_ERSATZ[n]]||clip.stehen||pk.clips[0]);
-  KIT[i]={alt:cl.map(c=>ALT[c.n]?[c,...ALT[c.n].map(n=>clip[n]).filter(Boolean)]:null),pk,mat,im,sch,v2,n:im.map(()=>0),clip,cl,looks,ix:looks>1?[0,looks,2*looks]:[0,1,2],nah:0,mann:!!clip.kurbeln,pcl:clip.galopp?PFN.map(n=>clip[n]||clip.stehen):(clip.stampfen&&clip.trompeten?EFN.map(n=>clip[n]||clip.stehen):null),tris:im[0].geometry.userData.tris};
+  KIT[i]={alt:cl.map(c=>ALT[c.n]?[c,...ALT[c.n].map(n=>clip[n]).filter(Boolean)]:null),pk,mat,im,sch,v2,n:im.map(()=>0),clip,cl,looks,ix:looks>1?[0,looks,2*looks]:[0,1,2],nah:0,mann:!!clip.kurbeln,kamel:id==='K_kamel',pcl:clip.galopp?PFN.map(n=>clip[n]||clip.stehen):(clip.stampfen&&clip.trompeten?EFN.map(n=>clip[n]||clip.stehen):null),tris:im[0].geometry.userData.tris};
 }
 
 /* ====================================================================================================
@@ -2487,6 +2495,7 @@ const sAn=new Float32Array(N*12);   // je Soldat: [row,len,start,spd, rowAlt,len
 /* Reiterei: Pferd und Reiter teilen sich einen Platz (Ort, Richtung, Tempo); das Pferd hat eigenen Clipzustand pAn (wie sAn) */
 const sRt=new Uint8Array(N),sCh=new Uint8Array(N),sSd=new Int8Array(N);          // Reiter? · Ansturm 0 nein / 1 bereit / 2 vollzogen · Seite, auf die der Reiter fällt
 const sCT=new Int16Array(N).fill(-1),sChT=new Float32Array(N),sRush=new Float32Array(N),sImp=new Float32Array(N),sRad=new Float32Array(N).fill(.375),pT=new Float32Array(N);   // Eindringzeit · Aufprallgeschwindigkeit · Kollisionsradius · Sonderclip des Pferdes läuft noch
+const sWA=new Float32Array(N*4);   // Streitwagen: Achse x, z, Raddrehung, bereit
 const pAn=new Float32Array(N*12),pCur=new Int8Array(N).fill(-1);
 /* Elefanten: Reittier-Kit je Soldat · Panik (0 nein, 1 läuft, 2 läuft vom Feld) mit Dauer und Richtung · Trompeten (Warten/Dauer) · Trampel-Takt · Fernkampf-Wunden */
 const sMk=new Uint8Array(N).fill(255),sPanK=new Uint8Array(N),sPan=new Float32Array(N),sPA=new Float32Array(N),sTr=new Float32Array(N),sTw=new Float32Array(N),sTT=new Float32Array(N),sHurt=new Float32Array(N);
@@ -2513,8 +2522,8 @@ const KFARB={
   chinesisch:{s:[[122,32,26],[96,28,22],[58,50,44]],h:[[150,112,52],[122,34,26]]},japanisch:{s:[[42,54,98],[112,32,26],[50,48,46]],h:[[60,50,40]]},   // Lack und Schnürung (31.10.)
   habescha:{s:[[222,212,190],[160,52,42]],h:[[132,96,62]]},afrikanisch:{s:[[222,212,190],[160,52,42]],h:[[132,96,62]]}};
 for(const k in KFARB){const F=KFARB[k];for(const t of['s','h'])F[t+'i']=F[t].map(c=>{UPAL.value.push(new THREE.Vector3(...c.map(v=>Math.pow(v/255,2.2))));return UPAL.value.length-1;});}   // Palette (linear) für den Figuren-Shader
-const FELL0=UPAL.value.length,FELLE=[[126,74,42],[126,74,42],[96,54,32],[150,92,52],[62,44,34],[176,166,150],[112,66,40],[44,36,32]];   // Pferde: Braune, Füchse, Rappen, Schimmel
-for(const c of FELLE)UPAL.value.push(new THREE.Vector3(...c.map(v=>Math.pow(v/255,2.2))));
+const FELL0=UPAL.value.length,FELLE=[[126,74,42],[126,74,42],[96,54,32],[150,92,52],[62,44,34],[176,166,150],[112,66,40],[44,36,32]],KAMF=FELL0+FELLE.length,KAMELE=[[168,122,74],[156,110,64],[178,138,92],[134,92,56],[186,152,108]];   // Pferde: Braune, Füchse, Rappen, Schimmel
+for(const c of FELLE.concat(KAMELE))UPAL.value.push(new THREE.Vector3(...c.map(v=>Math.pow(v/255,2.2))));
 /* Uniformen je Reich ab der Frühen Neuzeit (22.12.), nach den gebräuchlichen Rockfarben; Ersatz: Farbton der Kultur. Gleiche Farbe auf beiden Seiten: der Gegner trägt seine zweite */
 const UNIFORM={frankreich_nz:[[38,52,104],[176,168,148]],frankreich:[[38,52,104],[176,168,148]],england:[[146,34,30],[52,66,108]],grossbritannien:[[146,34,30],[40,62,50]],habsburg:[[204,197,178],[112,82,52]],oesterreich:[[204,197,178],[112,82,52]],brandenburg:[[36,44,74],[96,96,100]],preussen:[[30,38,64],[96,96,100]],
   moskau_gf:[[48,76,54],[150,44,34]],russland:[[42,68,48],[206,198,178]],schweden:[[46,76,122],[206,176,70]],daenemark:[[140,34,32],[40,54,78]],niederlande:[[44,62,98],[196,112,48]],spanien:[[194,186,162],[60,72,110]],kastilien:[[150,116,52],[120,40,34]],portugal:[[46,62,92],[104,74,46]],
@@ -2550,8 +2559,8 @@ function einheitenAnlegen(){
   if(WA){wandReset();for(const r of ROSTER)if(r.s===WA.seite&&!r.wandOk){r.wandOk=1;r.x=Math.max(-37,Math.min(37,r.x*.55));const t=Math.abs(r.z);r.z=wandZ(r.werte.art?74:r.werte.reit?56+(Math.abs(r.x)<14?14:0):r.werte.fern?9:Math.max(16,Math.min(70,16+(t-60)*.75)));if(r.werte.reit)r.x=r.x<0?-34:34;}}
   ROSTER.forEach((r,i)=>{
     const K=wetterWerte((BD&&r.s===1)?Object.assign({},r.werte,{atk:r.werte.atk*BD.am,def:r.werte.def*BD.am,mor:Math.max(20,Math.min(98,r.werte.mor+BD.mor))}):r.werte),np=r.figuren,side=r.s;
-    const u={i,side,name:r.anzeige,def:K,ein:r,np,art:K.art||null,tief:K.art?1:Math.ceil(np/(K.ele?5:BREIT)),br:K.art?np:K.ele?5:BREIT,ele:!!K.ele,mk:K.ele?EFK:PFK,mh:K.ele?1.98:.62,mf:K.ele?1.05:-.05,scheu:0,trumT:0,panikN:0,panikCool:0,panikGes:0,ai:K.reit?'reit':K.ans>=1.6?'sturm':K.speer?'linie':r.rolle==='sword'?'spaet':'linie',
-      reit:!!K.reit,abx:K.ele?4.2:K.reit?1.6:ABST,abz:K.ele?6.4:K.reit?3.0:ABST,rx:K.art?(K.art.guns-1)*ART_ABST/2+4:K.ele?(Math.min(np,5)-1)*2.1+4.2:K.reit?(Math.min(np,BREIT)-1)*.8+2.6:7.4,rz:K.art?5:K.ele?(Math.ceil(np/5)-1)*3.2+5.2:K.reit?(Math.ceil(np/BREIT)-1)*1.5+3.2:4.4,nahT:0,loesen:false,sammelT:0,reitW:null,chF:-1,
+    const u={i,side,name:r.anzeige,def:K,ein:r,np,art:K.art||null,tief:K.art?1:Math.ceil(np/(K.ele||K.wagen?5:BREIT)),br:K.art?np:K.ele||K.wagen?5:BREIT,ele:!!K.ele,wagen:K.wagen||null,mk:K.ele?EFK:K.kamel?KITIX.K_kamel:PFK,mh:K.ele?1.98:K.kamel?1.30:.62,mf:K.ele?1.05:K.kamel?-.06:-.05,scheu:0,trumT:0,panikN:0,panikCool:0,panikGes:0,ai:K.reit?'reit':K.ans>=1.6?'sturm':K.speer?'linie':r.rolle==='sword'?'spaet':'linie',
+      reit:!!K.reit,abx:K.ele?4.2:K.wagen?4.4:K.reit?1.6:ABST,abz:K.ele?6.4:K.wagen?8.2:K.reit?3.0:ABST,rx:K.art?(K.art.guns-1)*ART_ABST/2+4:K.ele||K.wagen?(Math.min(np,5)-1)*2.1+4.2:K.reit?(Math.min(np,BREIT)-1)*.8+2.6:7.4,rz:K.art?5:K.ele||K.wagen?(Math.ceil(np/5)-1)*3.2+5.2:K.reit?(Math.ceil(np/BREIT)-1)*1.5+3.2:4.4,nahT:0,loesen:false,sammelT:0,reitW:null,chF:-1,
       strength:np,morale:K.mor,state:'steht',
       gat:gattung(K,r),zoeg:0,zogen:false,zT:Math.random()*.3,knall:0,knallZ:-9,wank:0,
       cx:r.x,cz:r.z,f:side===0?0:PI,destX:0,destZ:0,hasDest:false,run:false,atkT:-1,stance:side===0?'halten':'angreifen',
@@ -2570,8 +2579,8 @@ function einheitenAnlegen(){
       sOX[id]=sOZ[id]=sNg[id]=sGest[id]=sDreh[id]=0;sScheu[id]=0;sGT[id]=Math.random()*5;sWild[id]=u.gat==='wild'&&Math.random()<.55?.6+Math.random()*2.2:0;
       sHP[id]=K.hp;sSpk[id]=0;sFat[id]=0;sFrei[id]=0;sDelay[id]=0;sCool[id]=K.fern?Math.random()*K.fern.nachl[1]:Math.random()*.8;sAmmo[id]=K.fern?K.fern.vorrat:0;sVar[id]=Math.random()<.5?1:0;sRet[id]=Math.random()*.2;sBackT[id]=Math.random()*2;
       sPX[id]=NOGOAL;sPZ[id]=0;sVX[id]=sVZ[id]=0;sKX[id]=sKZ[id]=0;sJub[id]=0;sNAtt[id]=0;sFOff[id]=0;sFA[id]=0;sFSp[id]=1;
-      sRt[id]=K.reit?1:0;sRad[id]=K.ele?1.6:K.reit?.75:.375;sCh[id]=0;sRush[id]=0;sImp[id]=0;pT[id]=0;sSd[id]=K.ele?-1:Math.random()<.5?1:-1;pCur[id]=-1;
-      sMk[id]=K.reit?(K.ele?EFK:PFK):255;sPanK[id]=0;sPan[id]=0;sTr[id]=0;sTw[id]=0;sTT[id]=0;sHurt[id]=0;
+      sRt[id]=K.reit?1:0;sRad[id]=K.ele?1.6:K.wagen?1.3:K.reit?.75:.375;sCh[id]=0;sRush[id]=0;sImp[id]=0;pT[id]=0;sSd[id]=K.ele?-1:Math.random()<.5?1:-1;pCur[id]=-1;
+      sMk[id]=K.reit?u.mk:255;sWA[id*4+3]=0;sPanK[id]=0;sPan[id]=0;sTr[id]=0;sTw[id]=0;sTT[id]=0;sHurt[id]=0;
       slotPos(u,s,id);sX[id]=_tx;sZ[id]=_tz;sR[id]=u.f+sJR[id];sCur[id]=-1;
       initClip(id,C.stehen_bereit);if(K.reit)initClipP(id,P_ST);
     }
@@ -3175,6 +3184,7 @@ function kampfTick(dt){
       if(v.def.reit){if(d<32){v.scheu=1;v.morale-=.6*k*dt;}}
       else if(d<28)v.morale-=.55*k*(1-d/40)*dt;}
   }
+  for(const e of U){if(!e.def.kamel||gone(e)||e.state==='flieht')continue;for(const v of U)if(v.side!==e.side&&!gone(v)&&v.def.reit&&!v.ele&&!v.def.kamel&&Math.hypot(v.mx-e.mx,v.mz-e.mz)<24){v.scheu=1;v.morale-=.25*dt;}}   // Pferde scheuen vor Kamelen
   for(const u of U){if(gone(u)||u.state==='flieht')continue;
     for(const v of U){if(v.side===u.side||gone(v))continue;if(Math.hypot(u.mx-v.mx,u.mz-v.mz)<55){u.nahF=true;break;}}}
   // --- Kontakt (Raster) : Feind näher als 6 m
@@ -4059,10 +4069,10 @@ function figuren(dt){
     sX[i]+=sVX[i]*dt;sZ[i]+=sVZ[i]*dt;
     const sp=Math.sqrt(sVX[i]*sVX[i]+sVZ[i]*sVZ[i]);
     if(!hf&&sp>.5){face=Math.atan2(sVX[i],sVZ[i]);hf=true;}
-    if(hf){face+=sDreh[i];const df=wrap(face-sR[i]),mx=(reit?(u.ele?(sPanK[i]?2.4:Math.min(1.6,.5+sp*.22)):Math.min(DREH*.62,1.4+sp*.4)):DREH)*dt;sR[i]+=df>mx?mx:df<-mx?-mx:df;}   // Wenderadius: im Stand langsam, im Lauf weit
+    if(hf){face+=sDreh[i];const df=wrap(face-sR[i]),mx=(reit?(u.wagen?Math.min(1.7,.5+sp*.2):u.ele?(sPanK[i]?2.4:Math.min(1.6,.5+sp*.22)):Math.min(DREH*.62,1.4+sp*.4)):DREH)*dt;sR[i]+=df>mx?mx:df<-mx?-mx:df;}   // Wenderadius: im Stand langsam, im Lauf weit
     // Clip nach tatsächlicher Geschwindigkeit
     if(reit){
-      if(act===A_NIX&&!sJub[i]){const ch=sCh[i]===1||sRush[i]>0||(u.atkT>=0&&u.run&&sp>6);if(sGest[i]>0&&!ch&&sp<4)sGest[i]-=dt;else if(!ch&&sp<1.2&&!u.ele&&(sGT[i]-=dt)<0){sGT[i]=5+Math.random()*9;sGest[i]=setClip(i,C.reiten_umsehen,.8+Math.random()*.4,true);}else setClip(i,ch&&K.lanze?C.lanze_gesenkt:C.reiten,ch&&K.lanze?1.3:Math.max(.8,Math.min(1.5,.8+sp*.12)));}
+      if(act===A_NIX&&!sJub[i]){const ch=sCh[i]===1||sRush[i]>0||(u.atkT>=0&&u.run&&sp>6);if(sGest[i]>0&&!ch&&sp<4)sGest[i]-=dt;else if(!ch&&sp<1.2&&!u.ele&&!u.wagen&&(sGT[i]-=dt)<0){sGT[i]=5+Math.random()*9;sGest[i]=setClip(i,C.reiten_umsehen,.8+Math.random()*.4,true);}else setClip(i,ch&&K.lanze?C.lanze_gesenkt:C.reiten,ch&&K.lanze?1.3:Math.max(.8,Math.min(1.5,.8+sp*.12)));}
       pferdClip(i,sp,u);
     }else if(act===A_NIX&&!sJub[i]){
       eigenleben(i,u,st,sp,dt);
@@ -4177,7 +4187,7 @@ let sSat=new Float32Array(0);
 const lookVon=(i,K)=>{if(K.mann)return sSlot[i]%3;const h=hash2(i,131);return h<.34?0:h<.58?1%K.looks:h<.80?2%K.looks:3%K.looks;};
 let _li=0;
 function instSchreiben(K,l,rot,gr,px,py,pz,An,w,p,br){   // eine Instanz (Matrix + Clipdaten) in Kit K, Stufe l; p = Neigung nach vorn (Pferd am Hang)
-  const lk=An===sAn&&K.looks>1?lookVon(w/12,K):0,li=l<0?-1:K.ix[l]+lk,m=l<0?K.sch:K.im[li];let k;if(l<0)k=K.ns++;else{if(K.n[li]>=m.userData.cap)return;k=K.n[li]++;if(!l)K.nah++;_li=li;}
+  const lk=(An===sAn||An===WAGEN.dAn)&&K.looks>1?lookVon(w/12,K):0,li=l<0?-1:K.ix[l]+lk,m=l<0?K.sch:K.im[li];let k;if(l<0)k=K.ns++;else{if(K.n[li]>=m.userData.cap)return;k=K.n[li]++;if(!l)K.nah++;_li=li;}
   const M=m.instanceMatrix.array,o=k*16,b=br||1,c=Math.cos(rot)*gr*b,s=Math.sin(rot)*gr*b,cp=p?Math.cos(p):1,sp=p?Math.sin(p):0;
   M[o]=c;M[o+1]=0;M[o+2]=-s;M[o+3]=0;M[o+4]=-sp*s;M[o+5]=cp*gr;M[o+6]=-sp*c;M[o+7]=0;M[o+8]=cp*s;M[o+9]=sp*gr;M[o+10]=cp*c;M[o+11]=0;
   M[o+12]=px;M[o+13]=py;M[o+14]=pz;M[o+15]=1;
@@ -4186,13 +4196,13 @@ function instSchreiben(K,l,rot,gr,px,py,pz,An,w,p,br){   // eine Instanz (Matrix
   B[a]=An[w+4];B[a+1]=An[w+5];B[a+2]=An[w+6];B[a+3]=An[w+7];
   L[q]=An[w+8]+2*lk;L[q+1]=An[w+9];L[q+2]=An[w+10];
   const T=g.aTon.array,tw=(w/12)*4;T[a]=sTon[tw];T[a+2]=sTon[tw+2];   // Kleidung bzw. Satteldecke in Volksfarbe
-  if(An===sAn){T[a+1]=sTon[tw+1];T[a+3]=sTon[tw+3];}else{const h=hash2(tw,71);T[a+1]=FELL0+Math.floor(h*FELLE.length);T[a+3]=.8+.45*hash2(tw,83);}   // Reittier: Fellfarbe je Tier
+  if(An===sAn||An===WAGEN.dAn){T[a+1]=sTon[tw+1];T[a+3]=sTon[tw+3];}else{const h=hash2(tw,71);T[a+1]=K.kamel?KAMF+Math.floor(h*KAMELE.length):FELL0+Math.floor(h*FELLE.length);T[a+3]=.8+.45*hash2(tw,83);}   // Reittier: Fellfarbe je Tier
 }
 const GEN_TON=[[1,1,1],[1,1,1]];   // Tönung des Feldherrn je Seite (aus den Wappenfarben)
 function genTonSetzen(){for(let k=0;k<2;k++){const c=FARBE[k];GEN_TON[k]=[1.5,1.2-.25*((c&255)/255),.5+.35*((c&255)/255)];}}   // goldener Stich, Blauanteil der Wappenfarbe schimmert durch
 function baueInstanzen(){
   if(sSat.length<NA*3)sSat=new Float32Array(NA*3).fill(99);
-  const cx=camera.position.x,cz=camera.position.z,cy=camera.position.y;
+  const cx=camera.position.x,cz=camera.position.z,cy=camera.position.y;WAGEN.neu();
   for(const k of KIT){k.n.fill(0);k.ns=0;k.nah=0;if(k.tint){for(const m of k.im)m.instanceColor.array.fill(1);k.tint=false;k.tintD=true;}}
   const schat=renderer.shadowMap.enabled?STUFE.figS:0,L0=STUFE.f0*STUFE.f0,L1=STUFE.f1*STUFE.f1;   // Feldherr-Tönung zurücksetzen
   let nb=0;const BM=blobMesh.instanceMatrix.array,bm=STUFE.blob;
@@ -4203,7 +4213,8 @@ function baueInstanzen(){
     const dx=sX[i]-cx,dz=sZ[i]-cz,d2=dx*dx+dz*dz+cy*cy,la=d2<NAH*NAH?0:1,l=K.v2?(d2<L0&&K.nah<STUFE.fmax?0:d2<L1?1:2):la;
     const gr=.91+((i*7919)%101)/101*.14,br=.93+((i*6101)%97)/97*.15;   // feste Koerpergroesse und Breite je Figur (weniger „Klonheer“, keine Zusatzdaten)
     const gy=H(sX[i],sZ[i])+(WA?Math.max(sWY[i],sSt[i]<S_STIRBT?wandHoehe(sX[i],sZ[i]):0):0),rt=sRt[i];
-    if(rt&&KIT[sMk[i]]){   // Reiter: Pferd am Platz, Reiter darüber (+0,62 m, 0,05 m nach hinten); Elefant: Treiber 2,45 m hoch, 1,05 m vor dem Nullpunkt; gestürzt liegt der Reiter daneben am Boden
+    if(rt&&U[sUnit[i]].wagen){WAGEN.zeichne(i,U[sUnit[i]],l,gr,gy,schat&&(schat>1||la===0));}
+    else if(rt&&KIT[sMk[i]]){   // Reiter: Pferd am Platz, Reiter darüber (+0,62 m, 0,05 m nach hinten); Elefant: Treiber 2,45 m hoch, 1,05 m vor dem Nullpunkt; gestürzt liegt der Reiter daneben am Boden
       const sn=Math.sin(sR[i]),cs=Math.cos(sR[i]),ue=U[sUnit[i]],mh=ue.mh,mf=ue.mf,hs=ue.ele?2:1.1;
       let p=0;if(sSt[i]<S_STIRBT){p=Math.atan2(H(sX[i]+sn*hs,sZ[i]+cs*hs)-H(sX[i]-sn*hs,sZ[i]-cs*hs),hs*2);p=Math.max(-.35,Math.min(.35,p));}
       instSchreiben(KIT[sMk[i]],l,sR[i],gr,sX[i],gy,sZ[i],pAn,i*12,p);if(schat&&(schat>1||la===0))instSchreiben(KIT[sMk[i]],-1,sR[i],gr,sX[i],gy,sZ[i],pAn,i*12,p);
@@ -4221,7 +4232,7 @@ function baueInstanzen(){
       BM[q+12]=sX[i]+sOX[i]+.35;BM[q+13]=gy+.07;BM[q+14]=sZ[i]+sOZ[i]-.28;BM[q+15]=1;
     }
   }
-  blobMesh.count=nb;blobMesh.instanceMatrix.needsUpdate=true;
+  WAGEN.fertig();blobMesh.count=nb;blobMesh.instanceMatrix.needsUpdate=true;
   // nur den belegten Teil der Instanzpuffer hochladen (vorher alle Plätze je Bild)
   const hoch=(m,n,farbe)=>{const g=m.geometry.attributes;m.count=n;m.visible=n>0;if(!n)return;
     for(const A of [m.instanceMatrix,g.aAnim,g.aAnimAlt,g.aLoop,g.aTon]){A.updateRange.offset=0;A.updateRange.count=n*A.itemSize;A.needsUpdate=true;}
@@ -5426,7 +5437,7 @@ const GELADEN={};   // Paket-Id -> true (Figurenpakete werden nur für das gewä
 /* Sattelbahn (24.12.): wohin sich der Sitz des Reiters je Einzelbild bewegt (vor, hoch, Neigung), aus den Knochen des Tiers gerechnet. Vorher saß der Reiter starr in der Luft, auch wenn das Pferd stieg */
 function sattelBahn(d){
   const nm=d.bones.map(b=>b.n),pf=nm.includes('pf_ruecken'),k=nm.indexOf(pf?'pf_ruecken':'el_brust');if(k<0)return null;
-  const Q=new Int16Array(b64(d.q)),P=new Float32Array(b64(d.hip)),n=nm.length,J=d.j,o=new Float32Array(d.h*3),S=pf?[0,.12,1.45]:[0,-1.05,2.6],kette=[];for(let b=k;b>=0;b=d.bones[b].p)kette.unshift(b);
+  const Q=new Int16Array(b64(d.q)),P=new Float32Array(b64(d.hip)),n=nm.length,J=d.j,o=new Float32Array(d.h*3),S=d.sitz||(pf?[0,.12,1.45]:[0,-1.05,2.6]),kette=[];for(let b=k;b>=0;b=d.bones[b].p)kette.unshift(b);
   const dreh=(f,b,x,y,z)=>{const w=(f*n+b)*4,a=Q[w]/32767,e=Q[w+1]/32767,c=Q[w+2]/32767,q=Q[w+3]/32767,tx=2*(e*z-c*y),ty=2*(c*x-a*z),tz=2*(a*y-e*x);return[x+q*tx+e*tz-c*ty,y+q*ty+c*tx-a*tz,z+q*tz+a*ty-e*tx];};
   for(let f=0;f<d.h;f++){let X=[P[f*3],P[f*3+1],P[f*3+2]];for(let m=1;m<kette.length;m++){const a=kette[m-1],b=kette[m],v=dreh(f,a,J[b][0]-J[a][0],J[b][1]-J[a][1],J[b][2]-J[a][2]);X=[X[0]+v[0],X[1]+v[1],X[2]+v[2]];}
     const v=dreh(f,k,S[0]-J[k][0],S[1]-J[k][1],S[2]-J[k][2]),g=dreh(f,k,0,-1,0);o[f*3]=-(X[1]+v[1]-S[1]);o[f*3+1]=X[2]+v[2]-S[2];o[f*3+2]=Math.atan2(g[2],Math.hypot(g[0],g[1]));}
@@ -5809,6 +5820,68 @@ const ARTG=(function(){
   }
   return{T,PL,zeichne,neu(){for(const k in T)for(const n in T[k])if(T[k][n].isInstancedMesh)T[k][n].count=0;},fertig(){for(const k in T)for(const n in T[k]){const o=T[k][n];if(o.isInstancedMesh){o.visible=o.count>0;o.instanceMatrix.needsUpdate=true;}}},mund:g=>(T[g]||(T[g]=def[g]())).mund};
 })();
+/* ==== Streitwagen (24.12.): zwei Pferde, Wagen läuft an der Deichsel nach, Lenker und Kämpfer stehen auf dem Korb. Britannisch-keltisch, persischer Sichelwagen, chinesischer Wagen mit Schirm ==== */
+const WAGEN=(function(){
+  const CAP=120,L=2.35,{HOLZ,DUNKEL,EISEN,HAUT,HAUT2,TUCH,SEIL,BRONZE}=GERAET.F,LACK=0x6e2318,SCHW=0x2b211b;
+  const mk=(g,n)=>{const m=new THREE.InstancedMesh(g,GERAET.hm,n);m.frustumCulled=false;m.count=0;m.castShadow=m.receiveShadow=true;m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);scene.add(m);return m;};
+  const dreh=(pr,s)=>new THREE.LatheGeometry(pr.map(p=>new THREE.Vector2(p[0],p[1])),s||24),bogen=(P,r,n,s)=>new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P.map(p=>new THREE.Vector3(...p))),n||14,r,s||6,false);
+  const rad=(r,n,b,f,sichel)=>{const q=GERAET.bau(),R=(p,c,s)=>q.roh(dreh(p,s||30),0,0,0,0,0,PI/2,c);
+    R([[r*.90,-b/2],[r*.985,-b/2],[r*.985,b/2],[r*.90,b/2],[r*.90,-b/2]],f);R([[r*.985,-b/2-.003],[r,-b/2-.003],[r,b/2+.003],[r*.985,b/2+.003]],EISEN);R([[.02,-.17],[.05,-.17],[.062,-.10],[.085,-.045],[.085,.045],[.062,.10],[.05,.17],[.02,.17]],DUNKEL,14);for(const y of[-.12,.12])R([[.056,y-.02],[.072,y-.02],[.072,y+.02],[.056,y+.02]],BRONZE,14);
+    for(let k=0;k<n;k++){const a=k/n*TAU;q.zyl(.021,.016,r*.84,0,Math.cos(a)*r*.49,Math.sin(a)*r*.49,f,a,0,0,6);}
+    if(sichel){const s=new THREE.Shape();s.moveTo(0,-.05);s.quadraticCurveTo(.45,-.08,.82,.10);s.quadraticCurveTo(.42,.02,0,.05);const g=new THREE.ExtrudeGeometry(s,{depth:.012,bevelEnabled:false});q.roh(g,.12,0,-.006,0,0,0,EISEN);q.zyl(.035,.028,.18,.18,0,0,EISEN,0,0,PI/2,8);}
+    return q.geo();};
+  const grund=(q,R,bo,b,t,jy)=>{   // Achse, Boden, Deichsel, Joch, Stränge, Zügel
+    q.zyl(.036,.036,b*2+.44,0,R,0,DUNKEL,0,0,PI/2,10);q.balk(b*2,.05,t,0,bo-.025,.02,HOLZ);for(const z of[-t/2+.05,t/2-.02])q.balk(b*2+.06,.07,.06,0,bo-.06,z,DUNKEL);for(const s of[-1,1])q.balk(.06,.07,t,s*(b-.02),bo-.06,.02,DUNKEL);
+    q.roh(bogen([[0,R+.04,-.2],[0,R+.06,.7],[0,R+.24,1.5],[0,jy-.10,2.25],[0,jy,2.95]],.036,24,8),0,0,0,0,0,0,HOLZ);q.roh(new THREE.SphereGeometry(.055,10,8),0,jy+.01,2.99,0,0,0,BRONZE);
+    q.roh(bogen([[-.70,jy-.04,2.80],[-.46,jy+.09,2.80],[-.2,jy+.02,2.80],[0,jy+.03,2.80],[.2,jy+.02,2.80],[.46,jy+.09,2.80],[.70,jy-.04,2.80]],.034,28,8),0,0,0,0,0,0,DUNKEL);q.roh(new THREE.TorusGeometry(.055,.020,6,12),0,jy+.01,2.80,PI/2,0,0,SEIL);
+    for(const s of[-1,1]){for(const a of[-.17,.17])q.zyl(.012,.012,.11,s*.46+a,jy+.11,2.80,BRONZE,0,0,0,7);for(const a of[-.17,.17])q.roh(new THREE.TorusGeometry(.026,.007,5,10),s*.46+a,jy+.18,2.80,0,0,0,BRONZE);
+      q.roh(bogen([[s*.46-.25,jy-.02,2.80],[s*.46-.20,jy-.30,2.98],[s*.46,jy-.44,3.12],[s*.46+.20,jy-.30,2.98],[s*.46+.25,jy-.02,2.80]],.024,16,6),0,0,0,0,0,0,HAUT);
+      for(const a of[-.27,.27])q.roh(bogen([[s*.46+a,jy-.34,2.92],[s*.46+a*1.08,jy-.42,2.1],[s*.30+a*.5,R+.12,.55]],.011,12,5),0,0,0,0,0,0,HAUT);
+      for(const a of[-.085,.085])q.roh(bogen([[-.27+s*.05,bo+1.00,.44],[s*.30+a*.5,jy+.10,1.6],[s*.46+a*1.9,jy+.18,2.80],[s*.46+a,jy+.10,3.62]],.007,18,4),0,0,0,0,0,0,HAUT);}};
+  const korb=(q,P,h,f,d)=>{for(let k=0;k<P.length-1;k++){const[a,b]=[P[k],P[k+1]],l=Math.hypot(b[0]-a[0],b[1]-a[1]);q.balk(d||.03,h(k),l+.01,(a[0]+b[0])/2,q.bo+h(k)/2,(a[1]+b[1])/2,f,0,Math.atan2(b[0]-a[0],b[1]-a[1]));}};
+  const def={
+    kelt(){const q=GERAET.bau(),R=.48,bo=q.bo=.60,b=.56;grund(q,R,bo,b,1.12,1.36);
+      for(const s of[-1,1]){for(const z of[-.27,.29]){q.roh(bogen([[s*b,bo-.02,z-.28],[s*(b+.02),bo+.40,z-.22],[s*(b+.03),bo+.56,z],[s*(b+.02),bo+.40,z+.22],[s*b,bo-.02,z+.28]],.022,20,7),0,0,0,0,0,0,HOLZ);q.roh(new THREE.SphereGeometry(.035,8,6),s*(b+.03),bo+.57,z,0,0,0,BRONZE);
+          for(let k=0;k<5;k++)q.balk(.022,.045,.50-.045*k,s*(b+.004*k),bo+.05+k*.085,z,k%2?HAUT2:0xa58a5c);for(let k=0;k<4;k++)q.zyl(.010,.010,.40-.10*Math.abs(k-1.5)/1.5,s*(b+.012),bo+.20,z-.17+k*.113,DUNKEL,0,0,0,5);}
+        q.roh(dreh([[.001,.045],[.05,.04],[.09,.012],[.27,.0],[.285,-.012],[.27,-.02]],20),s*(b+.075),bo+.26,.02,0,0,-s*PI/2,s>0?TUCH:0x33502f);q.roh(new THREE.TorusGeometry(.275,.012,5,24),s*(b+.078),bo+.26,.02,0,PI/2,0,BRONZE);}
+      for(let k=0;k<6;k++)q.zyl(.012,.010,1.25,-.30+k*.12,bo+.42,-.54,HOLZ,-.12,0,.05*(k-2.5),5);q.balk(.95,.05,.05,0,bo+.16,-.53,DUNKEL);   // Wurfspeere hinten
+      return{R,bo,b:b+.20,ganz:q.geo(),rad:rad(R,12,.055,HOLZ),lenk:[-.24,.22],kmpf:[.24,-.12]};},
+    sichel(){const q=GERAET.bau(),R=.60,bo=q.bo=.74,b=.58;grund(q,R,bo,b,1.05,1.40);
+      const P=[[-b,-.50],[-b,.22],[-.42,.48],[-.16,.58],[.16,.58],[.42,.48],[b,.22],[b,-.50]],h=k=>[.62,.86,.98,1.02,.98,.86,.62][k];korb(q,P,h,LACK,.035);for(const y of[.10,.34,.58])for(let k=0;k<7;k++){const[a,c]=[P[k],P[k+1]],l=Math.hypot(c[0]-a[0],c[1]-a[1]);q.balk(.05,.028,l+.03,(a[0]+c[0])/2*1.01,bo+y,(a[1]+c[1])/2*1.01,BRONZE,0,Math.atan2(c[0]-a[0],c[1]-a[1]));}
+      for(let k=0;k<7;k++){const[a,c]=[P[k],P[k+1]],l=Math.hypot(c[0]-a[0],c[1]-a[1]);q.balk(.06,.05,l+.05,(a[0]+c[0])/2,bo+h(k),(a[1]+c[1])/2,DUNKEL,0,Math.atan2(c[0]-a[0],c[1]-a[1]));q.balk(.055,h(k)+.02,.055,a[0],bo+h(k)/2,a[1],DUNKEL);}
+      q.roh(dreh([[.001,.05],[.06,.045],[.10,.015],[.17,.008],[.18,-.01]],20),0,bo+.62,.605,PI/2,0,0,BRONZE);
+      for(const s of[-1,1]){const g=new THREE.ConeGeometry(.035,.75,4);q.roh(g,s*.95,1.36,2.86,0,0,-s*PI/2,EISEN);q.balk(.05,.10,.55,s*(b+.05),bo+.40,-.10,HAUT);for(let k=0;k<4;k++)q.zyl(.010,.008,1.1,s*(b+.07),bo+.72,-.28+k*.09,HOLZ,-.10,0,0,5);}
+      return{R,bo,b:b+.21,ganz:q.geo(),rad:rad(R,10,.07,DUNKEL,true),lenk:[-.25,.22],kmpf:[.24,-.10]};},
+    cn(){const q=GERAET.bau(),R=.68,bo=q.bo=.80,b=.70;grund(q,R,bo,b,.98,1.42);
+      const gel=(x0,z0,x1,z1,h)=>{const l=Math.hypot(x1-x0,z1-z0),a=Math.atan2(x1-x0,z1-z0),n=Math.round(l/.13);for(let k=0;k<=n;k++){const t=k/n;q.zyl(.012,.012,h,x0+(x1-x0)*t,bo+h/2,z0+(z1-z0)*t,k%n?SCHW:LACK,0,0,0,6);}for(const y of[.06,h*.5,h])q.balk(.032,.030,l+.03,(x0+x1)/2,bo+y,(z0+z1)/2,LACK,0,a);};
+      gel(-b,.46,b,.46,.52);for(const s of[-1,1]){gel(s*b,-.44,s*b,.46,.46);gel(s*b,-.44,s*.34,-.44,.46);q.balk(.02,.30,.66,s*(b+.03),bo+.25,.02,HAUT);q.roh(dreh([[.001,.03],[.05,.025],[.08,0]],14),s*(b+.045),bo+.26,.02,0,0,-s*PI/2,BRONZE);for(let k=0;k<3;k++){q.zyl(.012,.012,2.3,s*(b+.05),bo+1.0,-.40+k*.05,HOLZ,-.07,0,-s*.04,6);q.roh(new THREE.ConeGeometry(.03,.20,4),s*(b+.05)+s*.09,bo+2.24,-.48+k*.05,-.07,0,0,BRONZE);}}
+      q.roh(bogen([[-b,bo+.52,.46],[-.3,bo+.66,.52],[.3,bo+.66,.52],[b,bo+.52,.46]],.022,16,7),0,0,0,0,0,0,LACK);
+      q.zyl(.028,.024,2.05,0,bo+1.02,.10,LACK,0,0,0,8);const sh=dreh([[.001,.30],[.10,.285],[.45,.20],[.86,.03],[.90,-.02],[.88,-.03],[.84,0],[.44,.165],[.001,.26]],16);q.roh(sh,0,bo+1.98,.10,0,0,0,0x7a2a1c);for(let k=0;k<16;k++){const a=k/16*TAU;q.balk(.012,.012,.84,Math.sin(a)*.44,bo+2.10,.10+Math.cos(a)*.44,DUNKEL,.36,a);}q.roh(new THREE.SphereGeometry(.045,8,6),0,bo+2.30,.10,0,0,0,BRONZE);
+      for(let k=0;k<16;k++){const a=(k+.5)/16*TAU;q.balk(.30,.09,.012,Math.sin(a)*.875,bo+1.92,.10+Math.cos(a)*.875,k%2?0xb98a3c:0x7a2a1c,0,a);}
+      return{R,bo,b:b+.24,ganz:q.geo(),rad:rad(R,20,.055,LACK),lenk:[-.32,.20],kmpf:[.32,-.02]};}
+  };
+  const T={},hol=k=>{if(T[k])return T[k];const d=def[k]();d.G=mk(d.ganz,CAP);d.W=mk(d.rad,CAP*2);return T[k]=d;};
+  const dAn=new Float32Array(N*12),sWR=new Float32Array(N).fill(99),M=new THREE.Matrix4(),b=new THREE.Matrix4(),a=new THREE.Matrix4(),v=new THREE.Vector3(),q=new THREE.Quaternion(),e=new THREE.Euler(0,0,0,'YXZ'),e2=new THREE.Euler(),EI=new THREE.Vector3(1,1,1),SP=new THREE.Vector3(-1,1,1);
+  function zeichne(i,u,l,gr,gy,sch){
+    const D=hol(u.wagen),w=i*4,o=i*12,PF=KIT[PFK],K=KIT[sKit[i]],LK=KIT[KITIX[WAG_LENKER[u.wagen]]],tot=sSt[i]>=S_STIRBT,t=tot?Math.min(1,(spielzeit-sAn[o+2])/.55):0,x=sX[i],z=sZ[i],sr=Math.sin(sR[i]),cr=Math.cos(sR[i]);if(D.G.count>=CAP)return;
+    if(!sWA[w+3]||Math.hypot(x-sWA[w],z-sWA[w+1])>7){sWA[w]=x-sr*L;sWA[w+1]=z-cr*L;sWA[w+3]=1;}
+    let dx=x-sWA[w],dz=z-sWA[w+1],d=Math.hypot(dx,dz)||1;dx/=d;dz/=d;
+    if(dx*sr+dz*cr<.62){dx+=(sr-dx)*.08;dz+=(cr-dz)*.08;const n=Math.hypot(dx,dz)||1;dx/=n;dz/=n;}   // Deichsel knickt nicht weiter als etwa 50 Grad
+    const nx=x-dx*L,nz=z-dz*L,vor=(nx-sWA[w])*dx+(nz-sWA[w+1])*dz;sWA[w]=nx;sWA[w+1]=nz;sWA[w+2]=(sWA[w+2]+vor/D.R)%TAU;
+    const ya=H(nx,nz),yw=Math.atan2(dx,dz),p=Math.max(-.4,Math.min(.4,Math.atan2(gy-ya,L))),sp=Math.hypot(sVX[i],sVZ[i]),r=Math.min(1,sp/6)*.022,rt=Math.sin(spielzeit*21+i*1.7)*r,sd=sSd[i],kipp=sd*.95*t*t+rt*.9,c=Math.cos(yw),s=Math.sin(yw);
+    b.compose(v.set(nx+c*sd*.5*t,ya+rt*.6+t*.10,nz-s*sd*.5*t),q.setFromEuler(e.set(-p,yw,-kipp)),EI);D.G.setMatrixAt(D.G.count++,b);
+    for(const k of[-1,1]){a.compose(v.set(k*D.b,D.R,0),q.setFromEuler(e2.set(k<0?-sWA[w+2]:sWA[w+2],k<0?PI:0,0)),EI);D.W.setMatrixAt(D.W.count++,M.multiplyMatrices(b,a));}
+    const sr2=Math.sin(sR[i]),pf=Math.max(-.35,Math.min(.35,Math.atan2(H(x+sr*1.1,z+cr*1.1)-H(x-sr*1.1,z-cr*1.1),2.2)));
+    for(const k of[-1,1]){const hx=x+cr*k*.46,hz=z-sr2*k*.46,st=pAn[o+2],sa=pAn[o+6];if(k>0){pAn[o+2]=st-.09;pAn[o+6]=sa-.09;}instSchreiben(PF,l,sR[i],gr*.95,hx,H(hx,hz),hz,pAn,o,tot?0:pf);if(sch)instSchreiben(PF,-1,sR[i],gr*.95,hx,H(hx,hz),hz,pAn,o,tot?0:pf);pAn[o+2]=st;pAn[o+6]=sa;}
+    // Lenker: Hände vorn an den Zügeln; fällt mit dem Wagen
+    const ck=tot?LK.clip.sterben_seite||LK.clip.sterben_vorn:LK.clip.schieben||LK.clip.stehen;dAn[o]=ck.row;dAn[o+1]=ck.len;dAn[o+2]=tot?sAn[o+2]:0;dAn[o+3]=tot?1:0;for(let k=0;k<4;k++)dAn[o+4+k]=dAn[o+k];dAn[o+8]=dAn[o+9]=0;dAn[o+10]=-9;
+    const steh=(KT,An,lx,lz,rot,aus)=>{const f=tot?aus*t:0,X=nx+c*(lx+f)+s*lz,Z=nz-s*(lx+f)+c*lz,g=tot?(1-t)*(1-t):1,Y=(ya+D.bo+Math.sin(p)*lz+rt)*g+H(X,Z)*(1-g);instSchreiben(KT,l,rot,gr,X,Y,Z,An,o,tot?0:p*.5);if(sch&&KT.sch)instSchreiben(KT,-1,rot,gr,X,Y,Z,An,o,tot?0:p*.5);};
+    steh(LK,dAn,D.lenk[0],D.lenk[1],yw,-1.5*sd);
+    const fo=sFoe[i]>=0?sFoe[i]:sTgt[i],zi=!tot&&fo>=0&&sAct[i]!==A_NIX?Math.atan2(sX[fo]-nx,sZ[fo]-nz):yw+.22;if(sWR[i]===99)sWR[i]=zi;if(!tot)sWR[i]+=wrap(zi-sWR[i])*.18;
+    steh(K,sAn,D.kmpf[0],D.kmpf[1],sWR[i],1.7*sd);
+  }
+  return{T,dAn,zeichne,neu(){for(const k in T)T[k].G.count=T[k].W.count=0;},fertig(){for(const k in T)for(const o of[T[k].G,T[k].W]){o.visible=o.count>0;o.instanceMatrix.needsUpdate=true;}}};
+})();
 const artTakt=(u,g)=>{const q=u.gun&&u.gun[g];if(!q||q.tS==null)return null;const t=spielzeit-q.tS;return t<0||t>q.dauer?null:t/q.dauer;};   // Fortschritt des Ladens 0..1, sonst null
 function artPlatz(u,s){   // Platz, Blick und Tätigkeit eines Kanoniers -> [x,z,Blick,Clip]
   const A=u.def.art,c=A.crew,g=(s/c)|0,k=s%c,x0=(g-(A.guns-1)/2)*ART_ABST,mar=u.hasDest&&phase==='schlacht';
@@ -5822,7 +5895,7 @@ async function paketLaden(id,i,n,ladeBar){
   return figurLaden(id,i,n,ladeBar);
 }
 async function paketeFuer(R,ladeBar){
-  const need=[...new Set(R.map(r=>r.paket).concat(R.some(r=>r.werte.reit&&!r.werte.ele)?['P_pferd']:[]).concat(R.some(r=>r.werte.ele)?['E_elefant']:[]))].filter(id=>!GELADEN[id]);
+  const need=[...new Set(R.map(r=>r.paket).concat(R.some(r=>r.werte.reit&&!r.werte.ele)?['P_pferd']:[]).concat(R.some(r=>r.werte.kamel)?['K_kamel']:[]).concat(R.filter(r=>r.werte.wagen).map(r=>WAG_LENKER[r.werte.wagen])).concat(R.some(r=>r.werte.ele)?['E_elefant']:[]))].filter(id=>!GELADEN[id]);
   for(let i=0;i<need.length;i++)await paketLaden(need[i],i,need.length,ladeBar);
 }
 function markerWeg(){punktWeg();for(const u of U){for(const o of [u.ring,u.flag,u.auraR])if(o){scene.remove(o);o.traverse(c=>{if(c.geometry&&!FAHNGEOS.has(c.geometry))c.geometry.dispose();});}}}
