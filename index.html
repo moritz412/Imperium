@@ -15306,6 +15306,7 @@ const RUL_TRAITS={
 // v330 (24.12.): Kolonialstädte: Unter europäischer Herrschaft stehen in Amerika ab 1792 Kirchen, Ziegeldächer und Bastionen statt Pyramiden
 // v331 (24.12.): Schlacht: Staubwolken stehen über Gemenge und Reiterei und ziehen mit dem Wind (nicht bei Regen und Schnee); Blut als feine Spritzer statt runder Punkte
 // v332 (24.12.): Stammesdörfer sind jetzt richtige Dörfer: Fürstenhalle, Hütten, Zaun und Viehpferche, deutlich größer als die Weiler; kleine Städte aller Kulturen etwas größer
+// v333 (24.12.): Wälder in China, Korea und Japan als geschlossene Mischwälder statt verstreuter Einzelkiefern; Herbst mit wärmeren Farben
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
@@ -20671,7 +20672,7 @@ const TF=STIMMUNG+`uniform sampler2D map,pid,pal,det,aux,bod,luft,berg;uniform f
     {float lat=uLat.x-(vW.z-uLat.y)/uLat.z,al=abs(lat);
      if(uSea<0.5){lc*=vec3(0.96,1.05,0.94);}
      else if(uSea<1.5){lc=mix(lc,lc*vec3(1.05,1.02,0.88),0.55);}
-     else if(uSea<2.5){lc=mix(lc,lc*vec3(1.06,0.93,0.78),0.55*smoothstep(28.0,38.0,al));}
+     else if(uSea<2.5){float he=smoothstep(28.0,38.0,al);lc=mix(lc,lc*vec3(1.11,0.98,0.76),0.55*he);lc=mix(lc,lc*vec3(1.16,0.86,0.62),he*0.42*smoothstep(0.48,0.66,b2.g*0.5+b3.r*0.5));}
      else{float sn=max(smoothstep(43.5,48.5,al+(dn-0.5)*5.0),smoothstep(0.32,0.6,vW.y+(dn-0.5)*0.1)*smoothstep(28.0,36.0,al));float fl=0.62*smoothstep(0.42,0.62,b1.r*0.45+b2.g*0.55)+0.38*smoothstep(0.35,0.6,b3.g);lc=mix(lc*vec3(0.90,0.89,0.86),vec3(0.90,0.885,0.865)*(0.84+0.16*dn+0.10*(b1.r-0.5)),sn*(1.0-0.30*fl));}}   // v328: Schnee warm-weiß und lückenhaft statt blauer Fläche
     float kueste=0.0,fels=0.0;
     if(cd>-3.0&&cd<4.5){
@@ -21564,7 +21565,7 @@ function lodTrees(){const k=Math.round(CAM.tx)+'|'+Math.round(CAM.tz)+'|'+Math.r
     const con=Math.abs(lat)>48||m>0.3?1:0,vk=vegKindF(lon,lat,dry,jx,jz,con);
     const eu=VEG_EU.has(vk);
     if(eu&&fo>=0.37){if(hash(jx*3.1,jz*2.7)<=fo*1.7&&hainOk(jx,jz)){if(frei(jx,jz,0.15))haine.push([jx,jz,h,con,1,'vhain']);}else if(hash(jz*3.7,jx)<0.3)wp.push([jx,jz,h,con,0.85,vk]);}
-    else if(!eu&&/^v(dsch|koko|bamb)$/.test(vk)&&fo>=0.34){if(hash(jx*3.1,jz*2.7)<=fo*1.9&&hainOk(jx,jz)&&frei(jx,jz,0.15)){haine.push([jx,jz,h,0,1,'vhain']);if(hash(jz*5.9,jx*2.3)<0.22)wp.push([jx+0.03,jz+0.04,h,0,1.1,vk]);}else if(hash(jz*3.7,jx)<0.1)wp.push([jx,jz,h,0,1,vk]);}// v329: Regenwald als geschlossenes Kronendach
+    else if(!eu&&/^v(dsch|koko|bamb|kief|kirs)$/.test(vk)&&fo>=(/kief|kirs/.test(vk)?0.26:0.34)){if(hash(jx*3.1,jz*2.7)<=fo*1.9&&hainOk(jx,jz)&&frei(jx,jz,0.15)){haine.push([jx,jz,h,0,1,'vhain']);if(hash(jz*5.9,jx*2.3)<0.22)wp.push([jx+0.03,jz+0.04,h,0,1.1,vk]);}else if(hash(jz*3.7,jx)<0.1)wp.push([jx,jz,h,0,1,vk]);}// v329: Regenwald als geschlossenes Kronendach
     else if(eu?fo>=0.18&&hash(jx*3.1,jz*2.7)<=fo*0.55:fo>=0.25&&hash(jx*3.1,jz*2.7)<=fo*0.95)wp.push([jx,jz,h,con,1,vk]);
     else if(dry<0.7&&m<0.35&&hash(jx*7.7,jz*1.9)<0.045)wp.push([jx,jz,h,con&&hash(jx,jz*9)<0.5?1:0,0.75,vegKindF(lon,lat,dry,jx,jz,con&&hash(jx,jz*9)<0.5?1:0)]);
     else if(h<0.8){const xk=vegExtraF(lon,lat,dry,fo,h,jx,jz);if(xk)(VEGPC.extra[xk]=VEGPC.extra[xk]||[]).push([jx,jz,h,0,1]);}
@@ -21633,6 +21634,7 @@ function vegBBArt(p,vk){const r=hash(p[0]*3.9,p[1]*6.1);if(vk==='vpalm')return r
   const W=worldAt(p[0],p[1]);if(!W)return V;const lon=W.T.lon(p[0]),lat=W.T.lat(p[1]),dry=aridAt(lon,lat),tr=tropAt(lon,lat);
   if(V==='fels')return V;
   if(vk==='vhain'&&(tr>0.3||Math.abs(lat)<26))return'hain_tropen';
+  if(vk==='vhain'&&lon>95)return r<(lat>42?0.6:0.3)?'hain_nadel':'hain_laub';
   if(vk==='vhain')return lat>57||(p[3]&&r<(lat>45?0.8:0.3))?'hain_nadel':lat<44.5?'hain_med':'hain_laub';
   if(lon>-13&&lon<46&&lat>27){// Europa und Mittelmeerraum
     if(vk==='vbirk')return'birke';if(lat<34&&dry>0.4)return r<0.55?'dattelpalme':r<0.8?'olive':'pinie';
