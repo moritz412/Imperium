@@ -401,3 +401,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v354 (24.12.)
 - Kampagnen geprüft und ergänzt, Einzelheiten in `docs/kampagnen_pruefung.md`, Test `kampagnen_t` (208 Punkte, Aufgaben künstlich erfüllt).
+
+## v355 (24.12.)
+- Kampagnen zweite Runde, siehe `docs/kampagnen_pruefung.md`.
