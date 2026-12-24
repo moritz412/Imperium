@@ -369,3 +369,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - **v336 (24.12.):** Vier Looks je Figur (`looks.py`, Attribut `aVG`), 13 neue Einheitenfiguren, Geschütze neu (`ARTG`, `geschuetz.py`), zweite Bewegungslage (`mehr2.py`, `ALT`). Reihenfolge der Werkzeuge: bau.py … mehr.py → geschuetz.py → mehr2.py → tiere2.py.
 - **v337 (24.12.):** Kartenstädte: acht Grundrisse (`STADT_POLY`), Umland (`stadtUmland`), Materialart im ganzzahligen Teil von `aM` (`teileFertig`).
 - **v338 (24.12.):** Mauerzüge bis ins Mittelalter weich (`stadtRad`, v 0–7), Neuzeit gerade (v 8–15) nach Rückmeldung Moritz. Pferd 8→19, Elefant 8→15 Bewegungen (`tiere2.py`), Reiter folgt dem Sattel (`sattelBahn`), Felsen neu.
+- **v339 (24.12.):** Neuzeit-Festung als ein Zug (`festungsZug`), Pferd mit Unterkiefer (`tiere.py`).
+- **v340 (24.12.):** Festung aus Teilen, siehe `konzept_hauptstadt.md`.
+- **v341 (24.12.):** Stadtviertel, Verbindungen, Beinamen. Bekannt: `truppenbau_t` „Forschungskarten zeigen das Gebäude“ schlägt schon seit v338 oder früher fehl.
