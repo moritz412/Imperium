@@ -488,3 +488,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v382
 - Bergkette je Schlacht aus der Saat (Gebirge hoeher, schroffer, Schnee), mehr Rueckstrahlung auf Figuren, Ringe nah ausgeblendet.
+
+## v383
+- Dachfarben im Orient aufgefuellt; neuer Ladetest tests/laden_t.js ueber 99 Verbindungen aus Klima, Epoche, Mauer, Baustil.
