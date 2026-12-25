@@ -452,3 +452,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v370
 - Großvorhaben (letzter Script-Block: GV_T, gvStart, gvRunde, gvSync, GV_M). Test gross_t.js 8/8.
+
+## v371
+- Das eigene Heer kann in einen Hinterhalt geraten und der Spieler entscheidet (durchbrechen, berechnen, kämpfen: eigene Kolonne, Feind auf beiden Hängen). Regeln, wann die KI lauert, unverändert. iPad nicht getestet.

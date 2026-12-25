@@ -5177,7 +5177,16 @@ function kampfTick(dt){
    LAU: Der Feind zieht in Marschkolonne die Straße entlang, die eigenen Leute liegen im Wald. Der Spieler wählt den Augenblick; je mehr der Kolonne vor ihm ist, desto größer der Schreck.
    REG: kurze Einstellungen (Kamera, Zeitlupe, Balken), nur nach eigener Leistung des Spielers, Antippen beendet sie. OPT.regie===false schaltet sie ab. */
 let LAU=null,REG=null;const AUG={n:0,z:-99,max:3};
-const lauerAn=()=>HINT;
+const HUNS=HINT&&GEL.hinterhalt===2;   // v371: wir sind die Überfallenen: eigene Kolonne auf der Straße, Feind auf beiden Hängen
+const lauerAn=()=>HINT&&!HUNS;
+function hunsStart(){   // der Feind bricht aus dem Wald: Schreck für die Kolonne, kleiner, wenn die Vorhut gewarnt hat
+  const gw=!!GEL.gewarnt,Z=U.filter(u=>u.side===0&&!gone(u)),bel=new Map();
+  for(const u of Z){const v=gw?3:u.gen?5:13;u.morale=Math.max(14,u.morale-v);u.m0=Math.max(14,(u.m0||u.morale)-v*.5);}
+  for(const u of U.filter(u=>u.side===1&&!gone(u)&&u.state!=='wartet')){let b=null,bd=1e9;for(const v of Z){const d=Math.abs(v.cx-u.cx)*1.3+Math.abs(v.cz-u.cz)+24*(bel.get(v.i)||0);if(d<bd){bd=d;b=v;}}if(b){bel.set(b.i,(bel.get(b.i)||0)+1);u.stance='angreifen';if(u.fern)angriff(u.i,b.i);else auftrag(u,b.i,true);}}
+  zaehler.hinterhalt++;setTimeout(()=>{if(!abbauT)for(const u of U)if(u.side===1&&!gone(u))ereignis('kriegsgeschrei',u.cx,u.cz);},350);
+  az=-PI/2-.32;el=.4;dist=92;ziel.x=6;ziel.z=wegZ(6);camSetzen();   // Blick die Straße entlang: beide Hänge sind im Bild
+  hinweis(gw?'Die Vorhut hat gewarnt: Sie kommen von beiden Hängen! Schließt die Reihen!':'Hinterhalt! Sie kommen von beiden Hängen!');
+}
 function lauerStart(){
   LAU={an:true,bis:0,teil:0,txt:'Warte, bis die Kolonne vor dir ist',t0:schlachtZ};
   for(const u of U)if(u.side===1&&!gone(u)){u.run=false;u.atkT=-1;u.destX=-FELD_X+14;u.destZ=wegZ(-FELD_X+14);u.hasDest=true;}
@@ -6690,7 +6699,7 @@ function uiAktualisieren(){
   }else{fe.classList.remove('an');fensterId=-2;}
   // Knöpfe
   const L=selListe(),hz=L.length?L[0]:null;
-  $('bBegin').hidden=phase!=='aufstellung'&&!(LAU&&LAU.an);if(HINT)btnText('bBegin',LAU&&LAU.an?'Zuschlagen':'Auf die Lauer',LAU&&LAU.an?LAU.txt:'');btnBild('bBegin',HINT&&!(LAU&&LAU.an)?'lauer':'angreifen');klasse($('bBegin'),'mitText',!!(LAU&&LAU.an));
+  $('bBegin').hidden=phase!=='aufstellung'&&!(LAU&&LAU.an);if(HINT&&!HUNS)btnText('bBegin',LAU&&LAU.an?'Zuschlagen':'Auf die Lauer',LAU&&LAU.an?LAU.txt:'');btnBild('bBegin',HINT&&!HUNS&&!(LAU&&LAU.an)?'lauer':'angreifen');klasse($('bBegin'),'mitText',!!(LAU&&LAU.an));
   if(!HINT){btnText('bBegin','Beginnen','');btnBild('bBegin','angreifen');klasse($('bBegin'),'mitText',false);}
   btnBild('bGefecht','gefecht');btnBild('bAlle','alle');btnBild('bRueck','rueckzug');btnBild('bSammeln','sammeln');btnBild('bAnfeuern','anfeuern');btnBild('bLoesen','loesen');btnBild('bPlaenk','plaenkeln');
   $('bGefecht').hidden=phase!=='aufstellung'||!!OPT.onEnde;btnText('bGefecht','Gefecht',GEFECHT.n.replace('Rom gegen ',''));
@@ -7178,7 +7187,7 @@ function start(){
   if(phase!=='aufstellung')return false;
   phase='schlacht';pausiert=false;stillT=0;tickAcc=0;kiAcc=.5;TON.start();
   for(const u of U)if(u.side===0&&u.stance==='angreifen')u.aiT=0;
-  if(HINT){lauerStart();uiAktualisieren();return true;}
+  if(HUNS)hunsStart();else if(HINT){lauerStart();uiAktualisieren();return true;}
   if(WA)hinweis(angr()===0?festText()+'Tippe auf Tor oder Mauer. Dann den Marktplatz '+PK.zeit+' s halten.':'Halte Tor und Mauer. Kein Feind darf den Marktplatz halten.');
   else if(PK)hinweis(PK.seite===1?'Nimm die Siedlung ein: halte den Kreis '+PK.zeit+' s allein.':'Verteidige die Siedlung: kein Feind darf allein im Kreis stehen.');
   uiAktualisieren();return true;
@@ -16341,6 +16350,7 @@ const RUL_TRAITS={
 // v368 (24.12.): Religion als Machtpolitik: grosser Glaubenskrieg mit zwei Lagern, Papst als Person mit Konklave, Kreuzzug mit Folgen, Begegnungen zwischen Religionen, Sunniten und Schiiten; Staatsreligionen der Startwelten berichtigt.
 // v369 (24.12.): Nachgeschichte der Schlacht: gefangene Feldherren (Loesegeld, freilassen, anwerben, hinrichten) mit spaeteren Folgen; Heeresruhm in drei Stufen mit Beinamen und Feldzeichen.
 // v370 (24.12.): Grossvorhaben ab 1510: sechs Prachtbauten in drei Ausbaustufen, sichtbar auf der Karte, Preis waechst mit den Einnahmen; Zugang unter Reich.
+// v371 (24.12.): Hinterhalt gegen das eigene Heer: durchbrechen, berechnen oder auf der Waldstrasse kaempfen; Reiter und gute Feldherren warnen.
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
@@ -17090,15 +17100,26 @@ function hinterSelbst(x){try{while(HINTER_Q.length&&HINTER_Q[0].t<S.turn)HINTER_
 // Nach dem Rundenwechsel: Ein Feind zieht am Versteck vorbei
 function hinterAngebot(weiter){const q=HINTER_Q.shift();if(!q){weiter();return;}const x=getArmy(q.x),e=getArmy(q.e);
   if(!x||!e||!x.units.length||!e.units.length||x.st!=='hinter'||S.over||!atWar(x.f,e.f)){hinterAngebot(weiter);return;}
+  if(e.f===S.player){hinterErlitten(x,e,weiter);return;}
   const ap=armyPower(x)*ambushMul(x),dp=armyPower(e)*.85,[ot,oc]=oddsText(ap/Math.max(1,dp)),wald=feat(x.p).forest,c=CAP[e.p],zu=()=>{removeEmpty();refreshOwnership();refresh();hinterAngebot(weiter);};
   refresh();if(c)camTween={tx:c.x,tz:c.z+.5,d:7};try{AUDIO.sfx('march');}catch(er){}
   const seite=(a,t)=>`<div class="ags" style="--fc:${esc(FACTIONS[a.f].color)}"><div class="who"><span class="crest" style="${cst(a.f)}"></span>${esc(a.name)}</div><b class="agm">${zahl(armyMen(a))}</b><small>${t}</small></div>`;
-  showModal(`${heroHtml('ev_ueberfall',q.e,true)}<h2>Sie kommen die Straße entlang</h2><p>${esc(FACTIONS[e.f].name)} zieht ${wald?'durch den Wald':'durch die Hügel'} von ${esc(PROV_DEF[e.p].name)}, in langer Kolonne und ohne Vorhut. ${esc(genOf(x).n)} liegt mit seinen Männern im Unterholz. Noch hat euch niemand gesehen.</p><div class="ag">${seite(x,'Mann im Versteck')}<span class="agx">gegen</span>${seite(e,'Mann auf dem Marsch')}</div><p class="agt"><b style="color:${oc}">${ot}</b></p>`,
+  showModal(`${heroHtml(eraOf(ep())==='a'?'ev_feldherr':'ev_ueberfall',q.e,true)}<h2>Sie kommen die Straße entlang</h2><p>${esc(FACTIONS[e.f].name)} zieht ${wald?'durch den Wald':'durch die Hügel'} von ${esc(PROV_DEF[e.p].name)}, in langer Kolonne und ohne Vorhut. ${esc(genOf(x).n)} liegt mit seinen Männern im Unterholz. Noch hat euch niemand gesehen.</p><div class="ag">${seite(x,'Mann im Versteck')}<span class="agx">gegen</span>${seite(e,'Mann auf dem Marsch')}</div><p class="agt"><b style="color:${oc}">${ot}</b></p>`,
     [{label:'Ziehen lassen',fn:()=>zu()},{label:'Berechnen',fn:()=>{ambushBattle(x,e,ap,dp);zu();}},{label:'Selbst zuschlagen',cls:'primary',fn:()=>eschStart({a:x,ti:e.p,playerAttacker:true,hinter:{x,e},done:zu})}]);}
+// v371: Der Spieler wird überfallen und entscheidet selbst (früher nur ausgewürfelt). Die Regeln, wann die KI lauert, sind unverändert
+function vorhut(e){const g=genOf(e),cav=e.units.filter(u=>u.r==='cav').length/Math.max(1,e.units.length);return Math.min(.75,.1+cav*.9+(g.tr.includes('taktiker')||g.tr.includes('reiter')?.2:0));}
+function hinterErlitten(x,e,weiter){const gw=Math.random()<vorhut(e),m0x=armyMen(x),m0e=armyMen(e),ap=armyPower(x)*(gw?1.05:ambushMul(x)),dp=armyPower(e)*(gw?1:.85),[ot,oc]=oddsText(dp/Math.max(1,ap)),wald=feat(x.p).forest,c=CAP[e.p],zu=()=>{removeEmpty();refreshOwnership();refresh();naZeigen(()=>hinterAngebot(weiter));};
+  refresh();if(c)camTween={tx:c.x,tz:c.z+.5,d:7};try{AUDIO.sfx('horn');}catch(er){}
+  const seite=(a,t)=>`<div class="ags" style="--fc:${esc(FACTIONS[a.f].color)}"><div class="who"><span class="crest" style="${cst(a.f)}"></span>${esc(a.name)}</div><b class="agm">${zahl(armyMen(a))}</b><small>${t}</small></div>`;
+  const nachher=(gut,lx,le,txt)=>showModal(`${heroHtml(gut?'battle_win':'battle_lose',S.turn,true)}<h2>${txt[0]}</h2><p>${esc(txt[1])}</p><div class="stats"><div><span>Eigene Verluste</span><b>${zahl(le)}</b></div><div><span>Verluste des Feindes</span><b>${zahl(lx)}</b></div></div>`,[{label:'Weiter',cls:'primary',fn:zu}]);
+  const aus=()=>{applyLoss(e,gw?.08:.16);applyLoss(x,.03);x.st=null;x.mp=0;e.mp=0;const zr=[...ADJ[e.p]].find(n=>!isSeaLink(e.p,n)&&isAct(n)&&S.prov[n].owner===e.f);if(zr!=null){e.p=zr;e.pos=null;}else if(S.prov[e.p].owner!==e.f&&S.prov[e.p].owner!==x.f)e.pos=null;const lx=Math.max(0,m0x-armyMen(x)),le=Math.max(0,m0e-armyMen(e));addLog(`${e.name} gerät bei ${PROV_DEF[x.p].name} in einen Hinterhalt von ${FACTIONS[x.f].name} und schlägt sich durch. Verluste ${le} Mann.`,true,'bad');removeEmpty();nachher(false,lx,le,['Durchgebrochen',`Die Wagen bleiben zurück, die Verwundeten auch. ${genOf(e).n} bringt den Rest heraus${zr!=null?`, zurück nach ${PROV_DEF[zr].name}`:''}.`]);};
+  const wuerfel=()=>{const v=ambushBattle(x,e,ap,dp);nachher(!v.win,v.lx,v.le,v.win?['Die Straße gehört ihnen','Als es still wird, steht die Kolonne nicht mehr. Was noch laufen konnte, ist gelaufen.']:['Der Hinterhalt ist zerschlagen','Sie hatten mit einer Kolonne gerechnet und eine Schlachtreihe gefunden.']);};
+  const B=[{label:'Durchbrechen',fn:aus},{label:'Berechnen',fn:wuerfel}];if(eschGeeignet(x,x.p))B.push({label:'Ring bilden und kämpfen',cls:'primary',fn:()=>eschStart({a:x,ti:e.p,playerAttacker:false,hinter:{x,e,uns:1,gw},done:zu})});
+  showModal(`${heroHtml(eraOf(ep())==='a'?'ev_feldherr':'ev_ueberfall',x.id,true)}<h2>${gw?'Die Vorhut kommt im Galopp zurück':'Die Vögel sind verstummt'}</h2><p>${gw?`„${wald?'Im Wald':'Hinter den Hügeln'}, beide Seiten!“ Sie haben an der Straße bei ${esc(PROV_DEF[x.p].name)} auf euch gewartet. Es bleibt gerade genug Zeit, die Reihen zu schließen.`:`Dann das Horn, von links und von rechts. Feindliche Krieger brechen bei ${esc(PROV_DEF[x.p].name)} aus ${wald?'dem Wald':'den Hügeln'}, und deine Männer tragen die Schilde noch auf dem Rücken.`} ${esc(genOf(e).n)} braucht einen Befehl.</p><div class="ag">${seite(e,'Mann auf der Straße')}<span class="agx">gegen</span>${seite(x,'Mann im Hinterhalt')}</div><p class="agt"><b style="color:${oc}">${ot}</b><span>Durchbrechen kostet Männer und Zeit, aber das Heer bleibt bestehen.</span></p>`,B);}
 function ambushRound(){const out=[];for(const x of S.armies.slice()){if(x.st!=='hinter'||!x.units.length||!S.armies.includes(x))continue;if(pter(x.p)==='plain'){x.st=null;continue;}
     const e=ambushTarget(x);if(!e)continue;const ap=armyPower(x)*ambushMul(x),dp=armyPower(e)*0.85;
     if(x.f===S.player&&hinterSelbst(x)){if(ap>=dp*.45&&!HINTER_Q.some(q=>q.e===e.id))HINTER_Q.push({x:x.id,e:e.id,t:S.turn});continue;}   // der Spieler entscheidet selbst, ob er zuschlägt
-    if(ap<dp*0.95)continue;out.push(ambushBattle(x,e,ap,dp));}
+    if(ap<dp*0.95)continue;if(e.f===S.player&&!S.mp&&!S.scen){if(!HINTER_Q.some(q=>q.e===e.id))HINTER_Q.push({x:x.id,e:e.id,t:S.turn});continue;}out.push(ambushBattle(x,e,ap,dp));}
   removeEmpty();return out;}
 function ambushBattle(x,e,ap,dp){const m0x=armyMen(x),m0e=armyMen(e);
   const ar=ap*rnd(0.85,1.15),dr=dp*rnd(0.85,1.15),win=ar>dr,r=win?dr/ar:ar/dr,wl=0.06+0.25*r,ll=0.45+0.35*(1-r);
@@ -28601,6 +28622,10 @@ function eschAufstellen(L,seite){   // Fußtruppen in Reihen (bis 6 nebeneinande
 function hinterStellen(L){const m=L.filter(d=>d.s===0&&!d.verst),f=L.filter(d=>d.s===1&&!d.verst),nah=m.filter(d=>d.tag!=='gen'&&(d.rolle==='sword'||d.rolle==='spear')),cav=m.filter(d=>d.tag!=='gen'&&d.rolle==='cav'),hint=m.filter(d=>!nah.includes(d)&&!cav.includes(d));
   nah.sort((a,b)=>(a.rolle==='spear')-(b.rolle==='spear'));const setz=(R,z,w)=>R.forEach((d,k)=>{const j=(k%2?1:-1)*Math.ceil(k/2);d.x=8+j*w;d.z=z;});setz(nah.slice(0,7),-50,24);setz(nah.slice(7),-64,24);setz(hint,-60,22);cav.forEach((d,k)=>{d.x=(k%2?-1:1)*(96+Math.floor(k/2)*22);d.z=-48;});
   const r={cav:0,sword:1,spear:2,missile:3,art:4},rg=d=>d.tag==='gen'?1.5:r[d.rolle]??2;f.sort((a,b)=>rg(a)-rg(b));const w=Math.min(15,170/Math.max(1,f.length));f.forEach((d,k)=>{d.x=16+k*w;d.z=0;d.f0=-Math.PI/2;});}
+function hinterStellenUns(L){   // v371: eigene Kolonne auf der Straße, der Feind zu zwei Dritteln auf dem einen, zu einem Drittel auf dem anderen Hang
+  const f=L.filter(d=>d.s===0&&!d.verst),m=L.filter(d=>d.s===1&&!d.verst),r={cav:0,sword:1,spear:2,missile:3,art:4},rg=d=>d.tag==='gen'?1.5:r[d.rolle]??2;f.sort((a,b)=>rg(a)-rg(b));const w=Math.min(17,170/Math.max(1,f.length));f.forEach((d,k)=>{d.x=((f.length-1)/2-k)*w;d.z=0;d.f0=Math.PI/2;});
+  const nah=m.filter(d=>d.rolle==='sword'||d.rolle==='spear'),rest=m.filter(d=>!nah.includes(d)),A=[],B=[];nah.forEach((d,k)=>(k%3===2?B:A).push(d));rest.forEach((d,k)=>(d.tag==='gen'||k%3!==1?A:B).push(d));
+  const setz=(R,sg)=>{const v=R.filter(d=>nah.includes(d)),h=R.filter(d=>!nah.includes(d));v.forEach((d,k)=>{d.x=(k%2?1:-1)*Math.ceil(k/2)*25;d.z=sg*52;});h.forEach((d,k)=>{d.x=(k%2?-1:1)*(d.rolle==='cav'?86+Math.floor(k/2)*20:12+Math.floor(k/2)*24);d.z=sg*(d.rolle==='cav'?50:66);});R.forEach(d=>{d.f0=sg>0?Math.PI:0;});};setz(A,1);setz(B,-1);}
 function ladeBild(ti,HI){const e=ep(),m=eraOf(e);try{if(!CINE_EU.includes(facCul(S.player)))return'img/load_1.webp';}catch(x){}
   if(!HI&&hatMauer(ti)){const u=heroImg('siege',ti);if(u)return u;}
   return e===0?'img/start_1.webp':e===4?'img/start_5.webp':heroImg(e===1?'hist_katalaun':e===2?'ev_heerfolge':'siege',ti)||`img/ep_${e}.webp`;}
@@ -28639,8 +28664,8 @@ function eschStart(args){
     return out;
   };
   const einheiten=bau(mine,0,playerAttacker?a:ctx.defArmies[0]).concat(bau(foe,1,playerAttacker?ctx.defArmies[0]:a));
-  if(HI)hinterStellen(einheiten);
-  const pf=S.player,ef=HI?HI.e.f:LG?(playerAttacker?LG.foes[0].f:a.f):playerAttacker?P.owner:a.f;
+  if(HI)(HI.uns?hinterStellenUns:hinterStellen)(einheiten);
+  const pf=S.player,ef=HI?(HI.uns?HI.x.f:HI.e.f):LG?(playerAttacker?LG.foes[0].f:a.f):playerAttacker?P.owner:a.f;
   const hex=f=>{try{return parseInt(String(FACTIONS[f].color).replace('#',''),16);}catch(e){return null;}};
   let c0=hex(pf),c1=hex(ef);
   if(c0!=null&&c1!=null){const d=Math.hypot(((c0>>16)&255)-((c1>>16)&255),((c0>>8)&255)-((c1>>8)&255),(c0&255)-(c1&255));if(d<70)c1=null;}   // zu ähnlich: Gegner in der Standardfarbe
@@ -28661,7 +28686,7 @@ function eschStart(args){
     const fer=ft&&ft.fert||3,wa=kl==='wueste'?0:Math.max(0.06,Math.min(0.8,fg*1.05*(kl==='steppe'?0.4:1)+mg*0.25)),ak=(kl==='wueste'||mg>0.42)?0:Math.max(0,Math.min(0.75,(fer-1)*0.17*(1-fg*0.6)*(kl==='steppe'?0.4:1)));
     const cul0=(()=>{try{return facCul(P.owner)||'';}catch(e){return'';}})();
     gel={typ:ty,klima:kl,flora,saat:ti*131+(S.turn||0),kueste:!!(ft&&ft.coast)&&((ti*37+(S.turn||0)*13)%5<2),wald:wa,acker:ak,jahr:se,vorteil:playerAttacker?1:0,name:pd.city||pd.name,dorf:stil0&&stil0!=='indien'||/kelt|german|brit|nord|slaw|thrak|iber/.test(cul0)?'kelt':undefined};   // Landschaft III (22.12.): Verteidiger hält den Höhenzug
-    if(HI){gel.hinterhalt=1;gel.kueste=false;gel.dorf=undefined;if(gel.klima==='wueste')gel.klima='steppe';}
+    if(HI){gel.hinterhalt=HI.uns?2:1;if(HI.uns)gel.gewarnt=HI.gw?1:0;gel.kueste=false;gel.dorf=undefined;if(gel.klima==='wueste')gel.klima='steppe';}
     if(LG){gel.lager={seite:playerAttacker?1:0,ring:!!LG.bel};gel.kueste=false;}
     if(!HI&&!LG&&hatMauer(ti))gel.mauer={fest:festVon(ti),stil:stil0==='nordam'?undefined:stil0,seite:playerAttacker?1:0,stufe:Math.max(1,P.b.walls||0),ep:ep(),art:stil0==='nordam'||ep()<=1&&!(P.b.walls>1)&&/kelt|german|nord|slaw|thrak|brit/.test(cul0)?'holz':OST_C.includes(cul0)?'orient':'stein',schaden:Math.max((()=>{const z=S.sieges&&S.sieges[ti];return z?Math.min(1,.12+(z.t||0)*.2):0;})(),Math.min(.6,dvSev(ti)*.6))};
     if(gel.mauer&&P.gar>0&&stormOk(a.f,ti,a)){const e=siegeEq(a.f,ti);gel.mauer.sturm=true;gel.mauer.geraet={lad:e.lad,ram:e.ram||e.tow,tow:e.tow};}   // Belagerung und Verwüstung sieht man der Stadt an
@@ -28677,6 +28702,7 @@ function eschStart(args){
   ESCH.api=api;
   api.beginne(g,gq).then(ok=>{
     LS.weg();if(ok===false||!ESCH||ESCH.api!==api)return;
+    if(HI&&HI.uns)setTimeout(()=>{if(ESCH&&ESCH.api===api)try{api.start();}catch(e){}},900);   // überfallen: keine Zeit zum Aufstellen
     setTimeout(()=>{if(ESCH&&ESCH.api===api)try{AUDIO.hush(true);}catch(e){}},9000);   // spätestens dann schweigt die Karte
     if(weg[0]||weg[1])toast('Nicht alle Einheiten passen aufs Feld'+(weg[0]?' (eigene zurückgehalten: '+weg[0]+')':'')+(weg[1]?' (Gegner zurückgehalten: '+weg[1]+')':''));
   }).catch(err=>{LS.weg();console.warn('Echtzeitschlacht nicht gestartet, alte Schlacht',err);if(ESCH&&ESCH.api===api)eschAbbruch(args);});
@@ -28693,7 +28719,7 @@ function eschAbbau(){   // Szene und Oberfläche der neuen Schlacht abbauen, Kam
   return E;
 }
 function eschAbbruch(args){   // Laden fehlgeschlagen (z. B. offline): zurück zur alten Echtzeitschlacht
-  eschAbbau();if(args.lager){toast('Schlacht nicht verfügbar, sie wird berechnet');const res=reliefBattle(args.a,args.ti);refreshOwnership();refresh();args.done(res);return;}if(args.hinter){const{x,e}=args.hinter;toast('Schlacht nicht verfügbar, der Überfall wird berechnet');ambushBattle(x,e,armyPower(x)*ambushMul(x),armyPower(e)*.85);args.done();return;}toast('Neue Schlacht nicht verfügbar, alte Schlacht startet');
+  eschAbbau();if(args.lager){toast('Schlacht nicht verfügbar, sie wird berechnet');const res=reliefBattle(args.a,args.ti);refreshOwnership();refresh();args.done(res);return;}if(args.hinter){const{x,e,gw}=args.hinter;toast('Schlacht nicht verfügbar, der Überfall wird berechnet');ambushBattle(x,e,armyPower(x)*(gw?1.05:ambushMul(x)),armyPower(e)*(gw?1:.85));args.done();return;}toast('Neue Schlacht nicht verfügbar, alte Schlacht startet');
   startBattle(Object.assign({alt:true},args));
 }
 let eschFeldherr=null;   // letztes Ergebnis der Feldherren {name,lebt,verwundet} je Seite (Seite 0 = Spieler); die alte Schlacht wertet den Tod nicht aus, daher hier ebenfalls nur über concludeAttack (Ersatz des Verlierers mit 12 %)
@@ -28724,7 +28750,8 @@ function eschEnde(r){
   if(!attWin&&milN&&!E.args.lager)P.gar=clamp(Math.round(gar/120*7),1,PROV_DEF[B.ti].gar);   // Garnison zurück (Verteidiger gewinnt)
   eschAbbau();try{schlachtHeim(E.args);}catch(e){}
   if(E.args.lager){const L=E.args.lager;try{eschGenSchicksal(B,eschFeldherr);}catch(er){}const res=reliefBattle(E.args.a,B.ti,{win:attWin,am:L.m0[0],dm:L.m0[1]});removeEmpty();if(res)res.feldherr=eschFeldherr;refreshOwnership();refresh();B.done(res);return;}
-  if(E.args.hinter){const{x,e,m0}=E.args.hinter,gut=winSide===0;try{eschGenSchicksal(B,eschFeldherr);}catch(er){}const v=ambushFolge(x,e,gut,m0[0],m0[1]);removeEmpty();refreshOwnership();refresh();
+  if(E.args.hinter){const{x,e,m0,uns}=E.args.hinter,gut=winSide===0;try{eschGenSchicksal(B,eschFeldherr);}catch(er){}const v=ambushFolge(x,e,uns?!gut:gut,m0[0],m0[1]);removeEmpty();refreshOwnership();refresh();
+    if(uns){showModal(`${heroHtml(gut?'battle_win':'battle_lose',S.turn,true)}<h2>${gut?'Der Hinterhalt ist zerschlagen':'Die Straße gehört ihnen'}</h2><p>${gut?`Sie hatten eine Kolonne erwartet. ${esc(genOf(e).n)} hat ihnen eine Schlacht gegeben.`:'Zwischen den Hängen war kein Platz zum Fliehen. Wenige kommen zurück.'}</p><div class="stats"><div><span>Eigene Verluste</span><b>${zahl(v.le)}</b></div><div><span>Verluste des Feindes</span><b>${zahl(v.lx)}</b></div></div>`,[{label:'Weiter',cls:'primary',fn:()=>B.done()}]);return;}
     showModal(`${heroHtml(gut?'battle_win':'battle_lose',S.turn,true)}<h2>${gut?'Der Überfall ist geglückt':'Der Überfall ist gescheitert'}</h2><p>${gut?`${esc(genOf(x).n)} hat die Kolonne zerschlagen. ${e.units.length?'Der Rest flieht.':'Niemand bringt die Nachricht nach Hause.'}`:'Der Feind hat sich auf der Straße gesammelt. Der Wald hat euch nicht geholfen.'}</p><div class="stats"><div><span>Verluste des Feindes</span><b>${zahl(v.le)}</b></div><div><span>Eigene Verluste</span><b>${zahl(v.lx)}</b></div></div>`,[{label:'Weiter',cls:'primary',fn:()=>B.done()}]);return;}
   B.ctx.eschGen=!!eschFeldherr;   // neue Schlacht: Schicksal des Feldherrn aus dem Gefecht statt Würfel 12 %
   const res=concludeAttack(B.ctx,attWin);res.feldherr=eschFeldherr;eschGenSchicksal(B,eschFeldherr);battleLog(res);
@@ -32620,7 +32647,7 @@ SZ.el.addEventListener('click',e=>{if(!SZ.el.classList.contains('gvsz'))return;c
   if(b.dataset.gv){GSZ.k=null;szGv();return;}
   if(b.dataset.gvk){const k=b.dataset.gvk;if(gvVon(f)[k]){if(gvStart(f,k)){AUDIO.sfx('build');toast(`${GV_T[k].n}: Die Arbeit geht weiter`);}}else GSZ.k=k;szGv();return;}
   if(gvStart(f,GSZ.k,+b.dataset.gvo)){AUDIO.sfx('build');toast(`${GV_T[GSZ.k].n}: Der Grundstein liegt`);GSZ.k=null;try{gvSync();}catch(x){}renderTop();szGv();}});
-{const st=document.createElement('style');st.textContent=`.gvg{grid-template-columns:repeat(3,minmax(0,1fr))!important}.gvg .hst2{margin:8px 0 0;gap:5px}#szene .gvg .hst2 i{flex:none;min-height:0;width:12px;height:12px;filter:none}#szene .gvg button[disabled]{opacity:1;cursor:default}#szene .gvg button[disabled]:not(.an) i:first-child,#szene .gvg button[disabled]:not(.an) small{opacity:.55}#szene .gvg small{height:auto}`;document.head.appendChild(st);}
+{const st=document.createElement('style');st.textContent=`.gvg{grid-template-columns:repeat(3,minmax(0,1fr))!important}.gvg .hst2{margin:8px 0 0;gap:5px}#szene .gvg .hst2 i{flex:none;min-height:0;width:12px;height:12px;filter:none}#szene .gvg button[disabled]{opacity:1;cursor:default}#szene .gvg button[disabled]:not(.an)>i:first-child,#szene .gvg button[disabled]:not(.an) small{opacity:.55}#szene .gvg small{height:auto}`;document.head.appendChild(st);}
 {const _r=rszHtml;rszHtml=function(){const h=_r.apply(this,arguments);return gvAn()?h.replace('<nav class="rszr">','<nav class="rszr"><button data-gvauf="1">Großbauten</button>'):h;};}
 SZ.el.addEventListener('click',e=>{const b=e.target.closest('[data-gvauf]');if(b){AUDIO.sfx('click');SZ.weg();szGv();}});
 // Auf der Karte: eigene Modelle, die mit jeder Stufe wachsen (Baustelle mit Gerüst, solange gebaut wird)
