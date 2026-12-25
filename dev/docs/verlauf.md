@@ -413,3 +413,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v358
 - Meer und Fels (v358): Brandung läuft draußen glatt und bricht weich ab, kein Konfetti-Glitzer, Wolkenschatten ohne harte Ränder; Akropolis und Alhambra auf zusammenhängender Klippe (klippe()), Mauern lückenlos. iPad nicht getestet.
+
+## v359
+- Gebirge (v359): Kreta, Zypern, Korsika, Sardinien, Sizilien, Peloponnes, Mallorca und Britische Inseln mit eigenen Höhenzügen; Vesuv und Ätna mit breitem Krater; Fels bricht an Hängen durch den Schnee, Runsen an allen Steilhängen; Orte im Hochgebirge liegen im Tal. iPad nicht getestet.

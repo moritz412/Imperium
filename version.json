@@ -1,5 +1,5 @@
 {
-"version": "v241-299ec10a91",
+"version": "v241-cc8567db70",
 "files": {
 "img/boden_luft.webp": "52fb55c803c4020b",
 "img/berge.webp": "94c0f4e6ad362704",
@@ -839,6 +839,6 @@
 "proto/ton/s_wurf_1.mp3": "de7bf5abdf6cea59",
 "proto/ton/s_wurf_2.mp3": "88f739c7bad00df0",
 "proto/ton/s_wurf_3.mp3": "b315c140796b30c1",
-"index.html": "34d444cf02cffcb7"
+"index.html": "e2b4b8ea2916982e"
 }
 }
