@@ -473,3 +473,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v377
 - Knopf Blick: Feldherrenblick von oben, dann mitten bei der gewaehlten Einheit, dann zurueck; Paare ringen kurz Schild an Schild; Halten wird an der Beruehrungszeit gemessen. Test blick_t. Enthaelt v376.
+
+## v378
+- Sturm: Schutzwaende, steckende Pfeile, zerbrochene Leitern, liegende Schilde und Feuerstellen vor der Mauer (nur Bild). Wald: Laub zwischen Kamera und Truppen verschwindet ganz, mehr Himmelslicht im Waldschatten.
