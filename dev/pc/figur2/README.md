@@ -25,3 +25,6 @@ Zuletzt `python3 mehr.py ../../proto/figuren [koerper_eu.npz]`: Stürze, Treffer
 Reihenfolge aller Zusatzläufe: mehr.py → geschuetz.py → mehr2.py → tiere2.py → `python3 kamel.py ../../proto/figuren` (Dromedar auf dem Pferdegerüst, nimmt die Bewegungen aus b2_pferd), danach pc/kartenfiguren/backen.py.
 
 Danach `python3 klettern.py ../../proto/figuren` (Leitern) und `python3 elefant_tod.py ../../proto/figuren` (Tod des Elefanten).
+
+**Ganz zuletzt, einmal:** `python3 glatt.py ../../proto/figuren` (25.12.2026): macht aus den Gangarten nahtlose Schrittzyklen (vorher sprang ein Bein bei jedem Durchlauf), glättet alle Clips, belebt die Kampfhaltung und misst das Schritttempo. Kennzeichen `glatt` in der Datei verhindert einen zweiten Lauf.
+Reife Köpfe: `NUR=eu_reif,af_reif,as_reif python3 koerper.py <ordner>`; `figur.py` nimmt sie automatisch, wenn die Dateien da sind.

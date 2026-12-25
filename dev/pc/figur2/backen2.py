@@ -52,6 +52,11 @@ def backe(fig, res=1024, strahlen=40, ss_=1, ruhe=True):
         if not len(y): continue
         f = F[ID[y, x]]; b = B[y, x][..., None]; p = (P[f] * b).sum(1); n = norm((t['N'][f] * b).sum(1)); hs = t.setdefault('hs', fig.S if t['h'][0] is fig.hP else N.Strahl(*t['h'])); q, hn = hs.projiziere(p, n, t.get('weit', .025))
         A = N.ao(szenen[(t['g'], sicht(t))], p + n * .001, n, strahlen); m = t['mal'](q, hn)
+        if t['g'] == 'koerper':   # Feldzugsschmutz (25.12.2026): Staub und Schlamm von unten, Griffspuren, weniger satte Farben
+            zz = p[:, 2]; fl = N.fbm(p, 8, 3, 31); sk = np.clip((.62 - zz) / .55, 0, 1) ** 1.3 * (.35 + .9 * fl); lu = m['c'] @ np.array([.3, .59, .11]); m['c'] = lu[:, None] + (m['c'] - lu[:, None]) * .88
+            m['c'] = N.mix(m['c'], np.array([.36, .295, .215]) * (.75 + .5 * fl)[:, None], np.clip(sk, 0, .72)); m['r'] = np.clip(m['r'] + sk * .25, 0, 1); m['m'] = m['m'] * (1 - np.clip(sk, 0, .7)); m['c'] = m['c'] * (1 - .16 * N.ss(.52, .78, fl))[:, None]
+        else:   # Schild und Waffen: abgegriffen, matter, Schrammen
+            fl = N.fbm(p, 9, 3, 37); lu = m['c'] @ np.array([.3, .59, .11]); m['c'] = (lu[:, None] + (m['c'] - lu[:, None]) * .86) * (1 - .24 * N.ss(.48, .78, fl) - .06)[:, None]
         # Tangentenrahmen aus UV (wie im Shader: dP/du, dP/dv)
         u = t['uv'] * R; a0, a1, a2 = P[F[:, 0]], P[F[:, 1]], P[F[:, 2]]; d1, d2 = u[F[:, 1]] - u[F[:, 0]], u[F[:, 2]] - u[F[:, 0]]; det = d1[:, 0] * d2[:, 1] - d2[:, 0] * d1[:, 1]; det = np.where(np.abs(det) < 1e-9, 1e-9, det)[:, None]
         S = ((a1 - a0) * d2[:, 1:] - (a2 - a0) * d1[:, 1:]) / det; Tt = ((a2 - a0) * d1[:, :1] - (a1 - a0) * d2[:, :1]) / det; mpt = (np.linalg.norm(S, axis=1) + np.linalg.norm(Tt, axis=1)) / 2; S, Tt = norm(S)[ID[y, x]], norm(Tt)[ID[y, x]]

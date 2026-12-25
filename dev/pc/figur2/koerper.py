@@ -57,6 +57,12 @@ def hand(a, s, ziel, anteil, kipp=0, roll=0.):
     K = (kopf(a, 'finger2-1.'+s) - kopf(a, 'finger5-1.'+s)).normalized()
     return np.array(c), np.array(K), np.array(pal)
 
+# Reife Köpfe (25.12.2026, Moritz: Gesichter zu kindlich): gleiche Grundnetze, älter, markanter, weniger Fett; figur.py nimmt nur den Kopf daraus
+VAR.update({'eu_reif': dict(muscle=.90, weight=.36, age=.70, race=dict(african=0, asian=0, caucasian=1)),
+            'af_reif': dict(muscle=.86, weight=.36, age=.66, race=dict(african=1, asian=0, caucasian=0)),
+            'as_reif': dict(muscle=.86, weight=.38, age=.68, race=dict(african=0, asian=1, caucasian=0))})
+NUR = os.environ.get('NUR'); VAR = {k: v for k, v in VAR.items() if not NUR or k in NUR.split(',')}
+
 for name, v in VAR.items():
     bpy.ops.wm.read_factory_settings(use_empty=True); addon_utils.enable('bl_ext.user_default.mpfb')
     v = dict(v); race = v.pop('race')
