@@ -521,3 +521,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v393
 - Unerkundetes Land als alte Landkarte (Tuschezeichen im Shader).
+
+## v394
+- Seeschlacht aus der Kampagne als Wahl (Probe), Ergebnis wird uebernommen, geenterte Schiffe wechseln die Flagge.
