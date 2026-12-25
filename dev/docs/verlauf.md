@@ -509,3 +509,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v389
 - Goldwert im Spaetspiel: ruest() fuer Truppen und Sold, EPOCH_COST der Gebaeude leicht erhoeht. Vergleich 30 Runden Welt 2 und 4 alt/neu: rund 9 bzw. 27 % weniger Truppen, keine zusaetzlichen Pleiten.
+
+## v390
+- sZei je Mann, FUND (liegende Waffen), Stadtgrundriss je Saat (Gassen, Plaetze, Lage der grossen Bauten, Farbton).

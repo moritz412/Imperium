@@ -2570,19 +2570,21 @@ function material(o){   // o: {tex,anim,gr,zeit,pal,palN}
   m.onBeforeCompile=sh=>{
     Object.assign(sh.uniforms,U);
     sh.vertexShader=sh.vertexShader
-    .replace('#include <common>','#include <common>\nvarying vec2 vU2;varying vec3 vTon;varying vec3 vTon2;varying float vGr;varying vec2 vSm;attribute vec4 aTon;uniform vec3 uPal['+o.palN+'];'+SKIN)
+    .replace('#include <common>','#include <common>\nvarying vec2 vU2;varying vec3 vTon;varying vec3 vTon2;varying float vGr;varying float vZei;varying vec2 vSm;attribute vec4 aTon;uniform vec3 uPal['+o.palN+'];'+SKIN)
     .replace('#include <beginnormal_vertex>','vec3 objectNormal=normal;\n'+SKMAT+'\nobjectNormal=(skM*vec4(objectNormal,0.0)).xyz;')
     .replace('#include <begin_vertex>',`vec3 transformed=(skM*vec4(position,1.0)).xyz;vU2=uv;
+vZei=aTon.x>=0.0?fract(aTon.x)/.44:(-1.0-aTon.x)/.44;vZei=clamp(vZei,0.0,1.0);
 vTon=aTon.x>=0.0?uPal[int(aTon.x+0.5)]*aTon.z:vec3(.5);vTon2=aTon.y>=0.0?uPal[int(aTon.y+0.5)]*aTon.w:vec3(.5);vGr=fract(aTon.z*7.7+aTon.w*3.1);vSm=vec2(transformed.y,clamp((uTime-20.0)/110.0,0.0,1.0));`)
     .replace('#include <color_vertex>','#ifdef USE_INSTANCING_COLOR\nvColor=instanceColor;\n#endif');
     sh.fragmentShader=sh.fragmentShader
-    .replace('#include <common>','#include <common>\nuniform sampler2D tA;uniform sampler2D tN;uniform sampler2D tR;varying vec2 vU2;varying vec3 vTon;varying vec3 vTon2;varying float vGr;varying vec2 vSm;')
+    .replace('#include <common>','#include <common>\nuniform sampler2D tA;uniform sampler2D tN;uniform sampler2D tR;varying vec2 vU2;varying vec3 vTon;varying vec3 vTon2;varying float vGr;varying float vZei;varying vec2 vSm;')
     .replace('#include <map_fragment>',`vec3 tn=texture2D(tN,vU2).rgb;vec3 tr=texture2D(tR,vU2).rgb;vec3 bc=pow(texture2D(tA,vU2).rgb,vec3(2.2));
 float mk=tn.b;vec3 tf=mk>.75?vTon2:vTon;float gl=dot(bc,vec3(.3,.59,.11));tf=mix(vec3(dot(tf,vec3(.3,.59,.11))),tf,.86);
 bc=mix(bc,tf*pow(mix(vec3(gl),bc,.25)*2.35,vec3(1.35)),smoothstep(.2,.4,mk));bc*=.88+.24*vGr;
-{float fl=texture2D(tN,vU2*3.1+vGr*1.7).r*.6+texture2D(tR,vU2*5.3+vGr).r*.4,sl=smoothstep(.95,.08,vSm.x+(fl-.5)*.7)*(.22+.5*vSm.y);   // Schlamm an Beinen und Schildrand, mit der Schlacht mehr
+{float fl=texture2D(tN,vU2*3.1+vGr*1.7).r*.6+texture2D(tR,vU2*5.3+vGr).r*.4,sl=smoothstep(.95,.08,vSm.x+(fl-.5)*.7)*(.22+.4*vSm.y+.3*vZei);   // Schlamm an Beinen und Schildrand, mit der Schlacht mehr
 bc=mix(bc,vec3(.105,.076,.048)*(.7+.6*fl),sl);
-float bl=smoothstep(.50,.60,texture2D(tR,vU2*2.3+vGr*5.1).r*.5+fl*.5)*smoothstep(.45,.75,vGr+vSm.y*.35)*vSm.y*smoothstep(.35,.8,vSm.x);bc=mix(bc,vec3(.11,.010,.008),bl*.5);tr.g=mix(tr.g,min(tr.g,.5),bl);tr.b*=1.0-max(bl,sl)*.8;}
+float bl=smoothstep(.50,.60,texture2D(tR,vU2*2.3+vGr*5.1).r*.5+fl*.5)*smoothstep(.45,.75,vGr+vSm.y*.35)*vSm.y*smoothstep(.35,.8,vSm.x);{float zb=smoothstep(.62-.24*vZei,.70-.20*vZei,texture2D(tR,vU2*3.7+vGr*3.3).r*.42+texture2D(tN,vU2*1.9+vGr*6.1).g*.22+fl*.36)*smoothstep(.12,.45,vZei)*smoothstep(.15,.7,vSm.x);bl=max(bl*.6,zb);bc=mix(bc,bc*vec3(.66,.60,.54),vZei*.35);}   // 25.12.: je mehr Treffer ein Mann gab und nahm, desto gezeichneter
+bc=mix(bc,mix(vec3(.17,.014,.010),vec3(.055,.008,.006),fl),bl*.72);tr.g=mix(tr.g,min(tr.g,.5),bl);tr.b*=1.0-max(bl,sl)*.8;}
 diffuseColor.rgb=bc;`)
     .replace('#include <roughnessmap_fragment>','float roughnessFactor=clamp(tr.g,.12,1.0);')
     .replace('#include <metalnessmap_fragment>','float metalnessFactor=tr.b;')
@@ -2594,7 +2596,7 @@ reflectedLight.directDiffuse*=mix(.55,1.0,ao);reflectedLight.directSpecular*=ao;
 {vec3 V=normalize(vViewPosition);vec3 rw=inverseTransformDirection(reflect(-V,normal),viewMatrix);float h=rw.y;vec3 sky=mix(vec3(.62,.66,.70),vec3(.30,.42,.62),clamp(h*1.3,0.,1.));vec3 env=mix(vec3(.16,.14,.09),sky,smoothstep(-.18-.4*roughnessFactor,.12+.4*roughnessFactor,h));
 float nv=clamp(dot(normal,V),0.,1.);vec3 F0=material.specularColor;vec3 F=F0+(max(vec3(1.0-roughnessFactor),F0)-F0)*pow(1.0-nv,5.0);reflectedLight.indirectSpecular+=env*F*ao*ao*mix(1.0,.55,roughnessFactor);}`);
   };
-  m.customProgramCacheKey=()=>'f2c'+o.palN;m.userData.U=U;
+  m.customProgramCacheKey=()=>'f2d'+o.palN+'z';m.userData.U=U;
   const d=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking});
   d.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>'+SKIN).replace('#include <begin_vertex>',SKMAT+'\nvec3 transformed=(skM*vec4(position,1.0)).xyz;');};
   d.customProgramCacheKey=()=>'f2d';m.userData.depth=d;return m;}
@@ -4166,7 +4168,7 @@ const blutTex=(function(){   // weiß + Alpha: unregelmäßige Lache mit Tropfen
 const blutMesh=(function(){
   const g=new THREE.PlaneGeometry(1,1);g.rotateX(-PI/2);
   const m=new THREE.InstancedMesh(g,new THREE.MeshBasicMaterial({map:blutTex,color:0xffffff,transparent:true,opacity:.9,depthWrite:false,toneMapped:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3}),BMAX);
-  const c=new THREE.Color();for(let i=0;i<BMAX;i++){m.setMatrixAt(i,new THREE.Matrix4().makeScale(0,0,0));c.setRGB(.24+Math.random()*.08,.012,.01);m.setColorAt(i,c);}
+  const c=new THREE.Color();for(let i=0;i<BMAX;i++){m.setMatrixAt(i,new THREE.Matrix4().makeScale(0,0,0));c.setRGB(.15+Math.random()*.07,.012,.010);m.setColorAt(i,c);}
   m.frustumCulled=false;m.count=BMAX;m.renderOrder=2;scene.add(m);return m;
 })();
 const _bm=new THREE.Matrix4(),_bq=new THREE.Quaternion(),_bs=new THREE.Vector3(),_bp=new THREE.Vector3(),_by=new THREE.Vector3(0,1,0);
@@ -4221,7 +4223,25 @@ function krater(x,z,gr){const i=krH;krH=(krH+1)%KRN;KRW[i]=1e9;KR.boden++;_bp.se
 function mauerTreffer(x){const M=STADTWAND&&STADTWAND.userData.mauer;if(!M)return false;const o=M(x);if(!o)return false;const i=krH;krH=(krH+1)%KRN;KRW[i]=o.x;KR.mauer++;ereignis('mauer_treffer',o.x,o.z);_bp.set(o.x,o.y,o.z);_bq.setFromUnitVectors(_by,new THREE.Vector3(o.nx,0,o.nz));const q=1.5+Math.random()*1.3;_bs.set(q,1,q);_bm.compose(_bp,_bq,_bs);kraterMesh.setMatrixAt(i,_bm);kraterMesh.instanceMatrix.needsUpdate=true;
   erde(o.x,o.y,o.z,7,.7,o.nx,o.nz);for(let k=0;k<5;k++){const j=pHead;pHead=(pHead+1)%pMax;pPos[j*3]=o.x+(Math.random()-.5)*2;pPos[j*3+1]=o.y+(Math.random()-.5);pPos[j*3+2]=o.z+o.nz*.6;pVel[j*3]=(Math.random()-.5)*1.2;pVel[j*3+1]=.3+Math.random()*.5;pVel[j*3+2]=o.nz*(1+Math.random());pAge[j]=0;pLife[j]=2+Math.random()*2;pSz0[j]=2+Math.random();pAl0[j]=.5;pHell[j]=0;}return true;}
 function kraterLeeren(){_bm.makeScale(0,0,0);for(let i=0;i<KRN;i++)kraterMesh.setMatrixAt(i,_bm);kraterMesh.instanceMatrix.needsUpdate=true;krH=0;KR.boden=KR.mauer=0;}
-function blutLeeren(){kraterLeeren();_bm.makeScale(0,0,0);for(let i=0;i<BMAX;i++)blutMesh.setMatrixAt(i,_bm);blutMesh.instanceMatrix.needsUpdate=true;bHead=0;qLife.fill(0);}
+/* Verlorene Waffen (25.12.): Schild, Speer, Schwert, Helm, ab der Neuzeit Muskete und Hut bleiben auf dem Feld liegen. Je Sorte ein Ringpuffer, reine Zierde */
+const FUND=(function(){const MX=170,c=(h,k)=>{const q=new THREE.Color(h).convertSRGBToLinear();return[q.r*(k||1),q.g*(k||1),q.b*(k||1)];};
+  const netz=T=>{const P=[],Nn=[],C=[];for(const[g0,f]of T){const g=g0.index?g0.toNonIndexed():g0;g.computeVertexNormals();P.push(...g.attributes.position.array);Nn.push(...g.attributes.normal.array);for(let i=0;i<g.attributes.position.count;i++)C.push(...f);}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(Nn,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));return g;};
+  const zyl=(r0,r1,l,n,x,y,z,quer)=>{const g=new THREE.CylinderGeometry(r0,r1,l,n);if(quer)g.rotateZ(PI/2);g.translate(x,y,z);return g;},box=(a,b,d,x,y,z)=>{const g=new THREE.BoxGeometry(a,b,d);g.translate(x,y,z);return g;},kugel=(r,sy,x,y,z)=>{const g=new THREE.SphereGeometry(r,12,6,0,TAU,0,PI/2);g.scale(1,sy,1);g.translate(x,y,z);return g;};
+  const holz=c(0x6d4f33),eisen=c(0x7d8086,.8),bronze=c(0x8d6b36),leder=c(0x3f2c1e),tuch=[.62,.62,.62];
+  const schild=()=>{const g=new THREE.SphereGeometry(1.1,18,5,0,TAU,0,.42);g.translate(0,-1.0,0);const r=new THREE.TorusGeometry(.447,.022,5,20);r.rotateX(PI/2);r.translate(0,.005,0);return netz([[g,tuch],[r,bronze],[kugel(.09,.8,0,.095,0),eisen]]);};
+  const G={schild:schild(),speer:netz([[zyl(.016,.016,2.2,5,0,.03,0,true),holz],[(()=>{const g=new THREE.ConeGeometry(.045,.26,4);g.rotateZ(-PI/2);g.translate(1.22,.03,0);return g;})(),eisen]]),
+    schwert:netz([[box(.62,.012,.055,.2,.025,0),eisen],[box(.03,.035,.17,-.12,.025,0),bronze],[zyl(.017,.017,.14,5,-.2,.025,0,true),leder]]),helm:netz([[kugel(.135,1.15,0,.0,0),bronze],[zyl(.165,.165,.012,14,0,.012,0),bronze]]),
+    muskete:netz([[zyl(.013,.013,1.05,5,.3,.045,0,true),eisen],[box(.9,.045,.05,.02,.025,0),holz],[box(.32,.1,.045,-.5,.02,.02),holz]]),hut:netz([[zyl(.10,.11,.13,10,0,.075,0),leder],[zyl(.2,.2,.014,10,0,.012,0),leder]])};
+  const mat=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide}),M={},O=new THREE.Matrix4().makeScale(0,0,0);
+  for(const k in G){const m=new THREE.InstancedMesh(G[k],mat,MX);m.frustumCulled=false;m.receiveShadow=true;for(let i=0;i<MX;i++){m.setMatrixAt(i,O);m.setColorAt(i,new THREE.Color(1,1,1));}m.count=0;scene.add(m);M[k]={m,h:0};}
+  const _m=new THREE.Matrix4(),_q=new THREE.Quaternion(),_e=new THREE.Euler(),_p=new THREE.Vector3(),_s=new THREE.Vector3(),_c=new THREE.Color();
+  return{MX,M,leg(k,x,z,f){const F=M[k],i=F.h;F.h=(i+1)%MX;F.m.count=Math.max(F.m.count,i+1);const q=.94+Math.random()*.14;_e.set((Math.random()-.5)*.3,Math.random()*TAU,(Math.random()-.5)*.26+(k==='helm'&&Math.random()<.5?1.2:0));_m.compose(_p.set(x,H(x,z)+.035,z),_q.setFromEuler(_e),_s.set(q*(k==='schild'&&f&&f.oval?.82:1),q,q*(k==='schild'&&f&&f.oval?1.32:1)));F.m.setMatrixAt(i,_m);
+      if(k==='schild'){_c.setHex(f&&f.farbe!=null?f.farbe:0x9a8a70).convertSRGBToLinear();{const h_=[[.20,.115,.055],[.30,.20,.10],[.28,.045,.03],[.36,.31,.22]][Math.random()*4|0];_c.setRGB(_c.r*.08+h_[0]*.9,_c.g*.08+h_[1]*.9,_c.b*.08+h_[2]*.9);}const l=_c.r*.3+_c.g*.59+_c.b*.11,w=.5+Math.random()*.35;_c.setRGB((l+(_c.r-l)*.7)*w*1.5+.03,(l+(_c.g-l)*.7)*w*1.5+.025,(l+(_c.b-l)*.7)*w*1.5+.02);}else _c.setScalar(.7+Math.random()*.4);F.m.setColorAt(i,_c);F.m.instanceMatrix.needsUpdate=F.m.instanceColor.needsUpdate=true;},
+    leer(){for(const k in M){M[k].m.count=0;M[k].h=0;}}};})();
+function fundLegen(j,u){if(u.art||u.ele)return;const D=u.def,x=sX[j],z=sZ[j],weg=()=>{const a=Math.random()*TAU,r=.7+Math.random()*1.1;return[x+Math.cos(a)*r,z+Math.sin(a)*r];},leg=(k,f)=>{const[a,b]=weg();if(WA&&Math.abs(wandD(b)-3)<7)return;FUND.leg(k,a,b,f);},pul=PULVER_PAK[D.pakId]||D.ep>=3;
+  if(pul){if(Math.random()<.45)leg('muskete');if(Math.random()<.5)leg('hut');return;}
+  if(!u.fern&&Math.random()<.42)leg('schild',{farbe:FARBE[u.side],oval:!!D.speer||u.side===0});if(Math.random()<.4)leg(D.speer||D.reit?'speer':'schwert');if(Math.random()<.22)leg('helm');}
+function blutLeeren(){FUND.leer();kraterLeeren();_bm.makeScale(0,0,0);for(let i=0;i<BMAX;i++)blutMesh.setMatrixAt(i,_bm);blutMesh.instanceMatrix.needsUpdate=true;bHead=0;qLife.fill(0);}
 function staubSchritt(dt){
   if(LAGER.pos.length)lagerRauch(dt);
   for(let i=0;i<PN;i++){
@@ -4350,7 +4370,7 @@ const A_NIX=0,A_SCHLAG=1,A_REAKT=2,A_TREFFER=3,A_WURF=4;
 // Soldaten (SoA), Index = Einheit*PRO + laufende Nummer
 const sX=new Float32Array(N),sZ=new Float32Array(N),sVX=new Float32Array(N),sVZ=new Float32Array(N),sR=new Float32Array(N);
 const sHP=new Float32Array(N),sFat=new Float32Array(N),sJit=new Float32Array(N),sJX=new Float32Array(N),sJZ=new Float32Array(N),sJR=new Float32Array(N);
-const sDelay=new Float32Array(N),sCool=new Float32Array(N),sLeih=new Float32Array(N),sRet=new Float32Array(N),sBackT=new Float32Array(N),sPX=new Float32Array(N),sPZ=new Float32Array(N);
+const sDelay=new Float32Array(N),sCool=new Float32Array(N),sLeih=new Float32Array(N),sZei=new Float32Array(N),sRet=new Float32Array(N),sBackT=new Float32Array(N),sPX=new Float32Array(N),sPZ=new Float32Array(N);
 const sFOff=new Float32Array(N),sFA=new Float32Array(N),sFSp=new Float32Array(N),sKX=new Float32Array(N),sKZ=new Float32Array(N);
 const sActT=new Float32Array(N),sAT=new Float32Array(N),sDur=new Float32Array(N),sHitT=new Float32Array(N),sReaT=new Float32Array(N),sPer=new Float32Array(N),sDmg=new Float32Array(N);
 const sKit=new Uint8Array(N),sUnit=new Uint8Array(N),sSide=new Uint8Array(N),sSt=new Uint8Array(N),sAct=new Uint8Array(N),sSlot=new Uint8Array(N),sMov=new Uint8Array(N);
@@ -4445,7 +4465,7 @@ function einheitenAnlegen(){
       sKit[id]=KITIX[r.paket];sUnit[id]=i;sTon.fill(-1,id*4,id*4+4);if(!K.ele)tonSetzen(id,u);sSide[id]=side;sSt[id]=r.verst?S_WEG:S_FORM;sAct[id]=0;sSlot[id]=s;u.occ[s]=id;sMov[id]=0;sFoe[id]=-1;sAtt[id]=-1;sTgt[id]=-1;sFace[id]=-1;
       sJit[id]=.88+Math.random()*.24;sJX[id]=(Math.random()-.5)*.5;sJZ[id]=(Math.random()-.5)*.5;sJR[id]=(Math.random()-.5)*.14;
       sOX[id]=sOZ[id]=sNg[id]=sGest[id]=sDreh[id]=0;sScheu[id]=0;sGT[id]=Math.random()*5;sWild[id]=u.gat==='wild'&&Math.random()<.55?.6+Math.random()*2.2:0;
-      sHP[id]=K.hp;sLeih[id]=0;sSpk[id]=0;sFat[id]=0;sFrei[id]=0;sDelay[id]=0;sCool[id]=K.fern?Math.random()*K.fern.nachl[1]:Math.random()*.8;sAmmo[id]=K.fern?K.fern.vorrat:0;sVar[id]=Math.random()<.5?1:0;sRet[id]=Math.random()*.2;sBackT[id]=Math.random()*2;
+      sHP[id]=K.hp;sLeih[id]=0;sZei[id]=0;sSpk[id]=0;sFat[id]=0;sFrei[id]=0;sDelay[id]=0;sCool[id]=K.fern?Math.random()*K.fern.nachl[1]:Math.random()*.8;sAmmo[id]=K.fern?K.fern.vorrat:0;sVar[id]=Math.random()<.5?1:0;sRet[id]=Math.random()*.2;sBackT[id]=Math.random()*2;
       sPX[id]=NOGOAL;sPZ[id]=0;sVX[id]=sVZ[id]=0;sKX[id]=sKZ[id]=0;sJub[id]=0;sNAtt[id]=0;sFOff[id]=0;sFA[id]=0;sFSp[id]=1;
       sRt[id]=K.reit?1:0;sRad[id]=K.ele?1.6:K.wagen?1.3:K.reit?.75:.375;sCh[id]=0;sRush[id]=0;sImp[id]=0;pT[id]=0;sSd[id]=K.ele?-1:Math.random()<.5?1:-1;pCur[id]=-1;
       sMk[id]=K.reit?u.mk:255;sWA[id*4+3]=0;sPanK[id]=0;sPan[id]=0;sTr[id]=0;sTw[id]=0;sTT[id]=0;sHurt[id]=0;
@@ -4799,7 +4819,7 @@ function trefferWirkung(i,j){
   const ang=Math.abs(wrap(Math.atan2(sX[i]-sX[j],sZ[i]-sZ[j])-sR[j]));
   const fm=ang<1.15?1:ang<2.4?1.5:2;
   const dmg=sDmg[i]*(fm>1.6?1.35:fm>1?1.15:1)*(FLU&&imFurt(sX[j],sZ[j])?1.25:1)*(WA&&sSide[j]!==WA.seite&&Math.abs(wandD(sZ[j])-3)<9&&WA.o.length?.62:1);   // Sturm: an der Mauer kämpfen beide auf engem Raum, der Angreifer mit Schild voran;   // Furt: Abwehr ×0,8
-  sHP[j]-=dmg;zaehler.treffer++;sFat[j]=Math.min(1,sFat[j]+.01*WFATK);
+  sHP[j]-=dmg;zaehler.treffer++;sZei[j]=Math.min(1,sZei[j]+.3);sZei[i]=Math.min(1,sZei[i]+.12);sFat[j]=Math.min(1,sFat[j]+.01*WFATK);
   if(sHP[j]>0)ereignis(sDmg[i]<.9?'schildstoss':U[sUnit[i]].def.speer?'speer':'treffer',sX[j],sZ[j]);
   if(Math.random()<.18)staub(sX[j],sZ[j],1,.9,.3);
   {const ex=sX[j]-sX[i],ez=sZ[j]-sZ[i],el=Math.hypot(ex,ez)+1e-6;spritzer(sX[j],sZ[j],ex/el,ez/el,3+(Math.random()*4|0));if(Math.random()<.55)blutFleck(sX[j]+ex/el*.4,sZ[j]+ez/el*.4,.55);}
@@ -4824,7 +4844,7 @@ function sterbeDir(j,dx,dz,ua,fm){   // (dx,dz) zeigt vom Gefallenen zum Angreif
   const u=U[sUnit[j]];ereignis('tod',sX[j],sZ[j]);ereignis('koerperfall',sX[j],sZ[j],.55+Math.random()*.35);
   const von_vorn=(Math.sin(sR[j])*dx+Math.cos(sR[j])*dz)>=0;   // Schlag von vorn -> fällt nach hinten
   sDeath[j]=von_vorn?1:0;
-  sSt[j]=S_STIRBT;sAct[j]=0;sFoe[j]=-1;
+  sSt[j]=S_STIRBT;sAct[j]=0;sFoe[j]=-1;sZei[j]=Math.max(.75,sZei[j]);fundLegen(j,u);
   let ct,z=Math.random();const wucht=!sRt[j]&&ua&&(ua.reit||ua.ele||ua.charge>0||ua.art);
   if(wucht&&von_vorn&&z<.75){ct=C.sterben_wurf;const l=Math.hypot(dx,dz)+1e-6,v=ua.reit||ua.ele||ua.art?5.6:2.6;sR[j]=Math.atan2(dx,dz);sVX[j]=-dx/l*v;sVZ[j]=-dz/l*v;}   // weggeschleudert
   else{if(!sRt[j])sVX[j]=sVZ[j]=0;ct=wucht?(z<.6?C.sterben_dreh:C.sterben_vorn):z<.18?C.sterben_dreh:z<.34?C.sterben_langsam:z<.44?C.sterben_knie:von_vorn?(z<.88?C.sterben_hinten:C.sterben_vorn):C.sterben_vorn;}
@@ -6085,7 +6105,8 @@ function instSchreiben(K,l,rot,gr,px,py,pz,An,w,p,br){   // eine Instanz (Matrix
   A[a]=An[w];A[a+1]=An[w+1];A[a+2]=An[w+2];A[a+3]=An[w+3];
   B[a]=An[w+4];B[a+1]=An[w+5];B[a+2]=An[w+6];B[a+3]=An[w+7];
   L[q]=An[w+8]+2*lk;L[q+1]=An[w+9];L[q+2]=An[w+10];
-  const T=g.aTon.array,tw=(w/12)*4;T[a]=sTon[tw];T[a+2]=sTon[tw+2];   // Kleidung bzw. Satteldecke in Volksfarbe
+  const T=g.aTon.array,tw=(w/12)*4;T[a]=sTon[tw];if(An===sAn){const z=sZei[w/12]*.44;T[a]+=T[a]<0?-z:z;}T[a+2]=sTon[tw+2];   // Nachkommateil = wie gezeichnet der Mann ist (Blut, Schmutz)
+    // Kleidung bzw. Satteldecke in Volksfarbe
   if(An===sAn||An===WAGEN.dAn){T[a+1]=sTon[tw+1];T[a+3]=sTon[tw+3];}else{const h=hash2(tw,71);T[a+1]=K.kamel?KAMF+Math.floor(h*KAMELE.length):FELL0+Math.floor(h*FELLE.length);T[a+3]=.8+.45*hash2(tw,83);}   // Reittier: Fellfarbe je Tier
 }
 const GEN_TON=[[1,1,1],[1,1,1]];   // Tönung des Feldherrn je Seite (aus den Wappenfarben)
@@ -7566,8 +7587,9 @@ const STADTWAND=(function(){
   const zitadelle=()=>{if(!WA||FE.innen!=='zitadelle')return;const o=[-30,wandZ(82),boden(0)];ort(o[0],o[2],o[1],vorn);const zi=holz?15:12,c=holz?holzf:stein;quader(0,-3,0,20,13,15,zi,zi,12,c,7);quader(-3,13,-1,10,22,9,holz?15:13,holz?15:13,12,c,7);for(const e of[-1,1])for(const f of[-1,1])quader(e*9.4,-3,f*7,4.6,17,4.6,holz?15:13,holz?15:13,12,c,6);if(!holz){for(const f of[-1,1]){zinnen(-7,7,13,f*7.2,c);zinnen(-8,2,22,-1+f*4.2,c);for(const e of[-1,1])zinnen(e*9.4-2.3,e*9.4+2.3,17,f*7,c);}}else satteldach(-3,22,-1,10,9,4,11,dach[0],15,holzf);vier([-1.8,-1,7.6],[1.8,-1,7.6],[1.8,4.4,7.6],[-1.8,4.4,7.6],14,lin(200,178,146));};
   // --- Straßenzeilen am Hang: Haus an Haus, Traufe zur Straße, Lücken als Gassen; vorn verdeckt die Mauer das Erdgeschoss
   const hang=t=>WA?Math.max(0,t-98)*.17:t*(holz?.05:.155),platzfrei=(x,t)=>WA&&Math.abs(x)<56&&t<104,LM=[],frei=(x,z,b)=>!LM.some(q=>Math.abs(q[0]-x)<q[2]+b/2&&Math.abs(q[1]-z)<q[3]);
-  const lm=(x,t,rb,rt)=>{if(WA)t+=66;const z=t;LM.push([x,z,rb,rt]);return[x,lz(x)+dz*t,boden(x)+hang(t)];},setz=(o,d)=>ort(o[0],o[2],o[1],vorn+(d||0)),sg=zf()<.5?-1:1;
-  zitadelle();
+  const vz=mulberry(((GEL.saat|0)*7919+W.ep*131+77)>>>0),sv=GEL.saat?1:0;vz();   // 25.12.: jede Stadt eigener Grundriss – Lage der großen Bauten, Straßen, Plätze, Farbton
+  let lmV=0;const lm=(x,t,rb,rt)=>{if(lmV&&sv){const ax=Math.abs(x);x=x*(.86+vz()*.42)+(ax<20?(vz()-.5)*30:0);t+=(vz()-.3)*20;if(WA&&t<40)t=40;if(!holz&&ax>30&&ax<70&&LM.length&&Math.abs(Math.abs(LM[0][0])-Math.abs(x))<30)x*=1.1;}if(WA)t+=66;const z=t;LM.push([x,z,rb,rt]);return[x,lz(x)+dz*t,boden(x)+hang(t)];},setz=(o,d)=>ort(o[0],o[2],o[1],vorn+(d||0)),sg=zf()<.5?-1:1;
+  zitadelle();lmV=1;
   if(!holz){
     if(osa){const rot=lin(206,124,96),gelb=lin(224,186,116);let o=lm(sg*42,70,26,20);setz(o,sg*.05);   // Palasthalle auf Terrassen bzw. Burgturm, Stufenpagode, Tempel
       if(jap&&W.ep>=2){quader(0,-8,0,27,2,25,12,12,12,stein,7);{const n=4,q=[[13.4,2],[11,9]];for(let k=0;k<4;k++){const a=k*PI/2,c=Math.cos(a),e=Math.sin(a),P2=(x,z,y)=>[x*c+z*e,y,-x*e+z*c];vier(P2(-13.4,13.4,2),P2(13.4,13.4,2),P2(10.6,10.6,9),P2(-10.6,10.6,9),12,stein);}}halle(0,9,0,19,18,4,3.6,4,lin(226,220,206),dach[0]);}
@@ -7606,9 +7628,13 @@ const STADTWAND=(function(){
       else{quader(0,-6,-2,15,25,13,13,13,12,stein,8);for(const s of[-1,1])zinnen(-7.5,7.5,25,-2+s*6.1,stein);for(const u of[-1,1]){rundum(u*17,5,12,[[4.4,-6],[4.2,17],[4.8,17.8],[4.8,19.4]],13,stein,3);rundum(u*17,5,12,[[5.2,19.2],[0,27]],10,schiefer,2);quader(u*9,-6,6,15,12,2.4,12,12,12,stein,8);zinnen(u*9-7,u*9+7,12,7,stein);}}
       for(const[x,t,q]of[[sg*104,50,.62],[-sg*112,62,.7],[-sg*14,40,.5]]){o=lm(x,t,7,10);setz(o,(zf()-.5)*.3);const ky=11*q+3;quader(0,-5,-4,8*q+2,ky,16*q+3,2,2,null,wand,8);satteldach2(0,ky,-4,8*q+2,16*q+3,6*q+1,9,wahl(dach),wand);quader(0,-5,6*q+2,5,ky+12*q+3,5,13,13,12,wand,7);rundum(0,6*q+2,nz?10:4,nz?[[3,ky+12*q+3],[3,ky+12*q+5],[1.2,ky+12*q+7],[0,ky+12*q+10]]:[[3.6,ky+12*q+3],[0,ky+24*q+4]],10,nz?kupfer:schiefer,1);}}}
   function satteldach2(mx,y,mz,b,t,hh,zd,col,cg){const ue=.6,x0=mx-b/2-ue,x1=mx+b/2+ue,z0=mz-t/2-ue,z1=mz+t/2+ue;vier([x1,y-.4,z1],[x1,y-.4,z0],[mx,y+hh,z0],[mx,y+hh,z1],zd,col);vier([x0,y-.4,z0],[x0,y-.4,z1],[mx,y+hh,z1],[mx,y+hh,z0],zd,col,null,.94);for(const[zz,s]of[[mz+t/2,1],[mz-t/2,-1]])vier([mx-s*b/2,y,zz],[mx+s*b/2,y,zz],[mx,y+hh*.98,zz],[mx,y+hh*.98,zz],12,cg,[.2,.2,.8,.8]);}
+  // Straßen quer durch die Zeilen (gerade in der Antike, krumm im Mittelalter), dazu ein bis zwei kleine Plätze
+  const krumm=!sv||ant&&!ori?0:nz?1.5+vz()*2:3+vz()*4,kw=.018+vz()*.022,kp=vz()*TAU,GAS=[],PL=[];if(sv&&!holz){for(let k=0,n=2+(vz()*3|0);k<n;k++)GAS.push([(k-(n-1)/2)*(300/n)+(vz()-.5)*50,(vz()-.5)*(ant?.12:.7),2.6+vz()*2.2]);for(let k=0,n=1+(vz()*2|0);k<n;k++)PL.push([(vz()<.5?-1:1)*(70+vz()*70),(WA?92:44)+vz()*44,9+vz()*6]);
+    const f=[.93+vz()*.12,.93+vz()*.10,.90+vz()*.14],g=[.88+vz()*.22,.90+vz()*.16,.90+vz()*.18];for(const c of putz)for(let i=0;i<3;i++)c[i]*=f[i];for(const c of dach)for(let i=0;i<3;i++)c[i]*=g[i];}
+  const gasse=(x,t,b)=>GAS.some(q=>Math.abs(x-q[0]-q[1]*(t-60))<q[2]+b/2)||PL.some(q=>Math.abs(x-q[0])<q[2]+b/2&&Math.abs(t-q[1])<q[2]);
   const reihen=(holz?5:8)+(WA?4:0);for(let r=0;r<reihen;r++){const t0=11+r*(holz?15:12.5)+r*r*.25,X=holz?150:235-(WA?0:r*4);
-    for(let x=-X+zf()*8;x<X;){const b=(holz?7+zf()*7:ant?9+zf()*6:nz?9+zf()*7:7+zf()*5.5),t=t0+(zf()-.5)*(holz?7:2.6),tb=(holz?5.5:8)+zf()*2.4,hh=(holz?2.8:ori?4.4+(zf()*(afr?2:3)|0)*2.7:osa?4+(zf()*1.9|0)*3:ame?3.6+(zf()*1.4|0)*2.4:ant?5+(zf()*2.4|0)*2.8:nz?8.5+(zf()*2.5|0)*2.6:6.2+(zf()*2.3|0)*2.4);x+=b/2;
-      if(!platzfrei(x,t)&&frei(x,t,b)&&zf()>(holz?.42:.05+r*.012)){const z=lz(x)+dz*t,y=boden(x)+hang(t);ort(x,y,z,vorn+(holz?(zf()-.5)*1.6:-Math.atan2(2*x*dz,1500)*HV*-1*0+(zf()-.5)*.07));const brand=scha>.1&&r<6&&zf()<scha*.16;if(brand)FEUER.push([x,y,z,b,hh]);const c=brand?wahl(putz).map(v=>v*.3):wahl(putz),vo=zf()<.16,f=(vo?4:0)+(zf()*4|0),giebelvorn=!eck&&!holz&&zf()<(nz?.12:.42);
+    for(let x=-X+zf()*8;x<X;){const b=(holz?7+zf()*7:ant?9+zf()*6:nz?9+zf()*7:7+zf()*5.5),t=t0+(zf()-.5)*(holz?7:2.6)+krumm*Math.sin(x*kw+kp),tb=(holz?5.5:8)+zf()*2.4,hh=(holz?2.8:ori?4.4+(zf()*(afr?2:3)|0)*2.7:osa?4+(zf()*1.9|0)*3:ame?3.6+(zf()*1.4|0)*2.4:ant?5+(zf()*2.4|0)*2.8:nz?8.5+(zf()*2.5|0)*2.6:6.2+(zf()*2.3|0)*2.4);x+=b/2;
+      if(!platzfrei(x,t)&&frei(x,t,b)&&!gasse(x,t,b)&&zf()>(holz?.42:.05+r*.012)){const z=lz(x)+dz*t,y=boden(x)+hang(t);ort(x,y,z,vorn+(holz?(zf()-.5)*1.6:-Math.atan2(2*x*dz,1500)*HV*-1*0+(zf()-.5)*.07));const brand=scha>.1&&r<6&&zf()<scha*.16;if(brand)FEUER.push([x,y,z,b,hh]);const c=brand?wahl(putz).map(v=>v*.3):wahl(putz),vo=zf()<.16,f=(vo?4:0)+(zf()*4|0),giebelvorn=!eck&&!holz&&zf()<(nz?.12:.42);
         quader(0,-5,0,b,hh,tb,f,(zf()*4)|0,ori?3:null,c,0,putz[1]);if(ori){quader(0,hh,tb/2-.2,b,hh+.7,.4,3,3,3,c);if(zf()<.35)quader(b*.2,hh,-tb*.2,b*.4,hh+2.4,tb*.4,1,1,3,wahl(putz),0,putz[1]);if(!afr&&zf()<.12)rundum(-b*.2,0,10,[[2.2,hh],[2.1,hh+1],[1.3,hh+2],[0,hh+2.6]],12,putz[2],1);}
         else if(osa)schweif(0,hh,0,b,tb,tb*(sea?.62:.42),8,brand?lin(58,50,46):wahl(dach),jap?.7:.9,.28);else if(meso&&zf()<.62){quader(0,hh,0,b+.3,hh+.8,tb+.3,3,3,3,c,0,putz[3]);}else if(ame)satteldach(0,hh,0,b,tb,tb*(andn?.62:.5),11,brand?lin(58,50,46):wahl(dach),3,c.map(v=>v*.55),.7);
         else if(giebelvorn)satteldach2(0,hh,0,b,tb,b*(nz?.42:.62),zDach(),brand?lin(58,50,46):wahl(dach),c);else if(ant&&zf()<.5)walmdach(0,hh,0,b,tb,tb*.2,8,wahl(dach));else satteldach(0,hh,0,b,tb,tb*(ant?.2:holz?.62:nz?.44:.52),zDach(),brand?lin(58,50,46):wahl(dach),3,c);
@@ -7619,6 +7645,8 @@ const STADTWAND=(function(){
       x+=b/2+(zf()<.13?3.5+zf()*3:holz?4+zf()*8:.15);}
     for(let k=0;k<(holz?9:7);k++){const x=(zf()-.5)*X*1.8,t=t0+6.2;
       if(!PALM&&!(platzfrei(x,t)||!frei(x,t,4))){ort(x,boden(x)+hang(t),lz(x)+dz*t,zf()*3);baum(ant&&zf()<.5||ori&&!afr&&!ind&&zf()<.7);continue;}if(platzfrei(x,t)||!frei(x,t,4))continue;ort(x,boden(x)+hang(t),lz(x)+dz*t,zf()*3);const q=2+zf()*1.5,gc=wahl([lin(74,86,50),lin(86,96,56),lin(64,78,48)]);PALM?(rundum(0,0,5,[[.4,-2],[.25,8]],15,holzf),rundum(0,0,7,[[.3,7.4],[3,6.6],[2.2,8.4],[0,9.2]],11,lin(84,104,58),1)):ant||ori&&!afr&&!ind?rundum(0,0,6,[[.4,-2],[1.25,2],[1,6.5],[0,10.5]],11,lin(62,76,50),1):rundum(0,0,7,[[.4,-2],[.4,2.4],[q,4],[q*1.1,6],[q*.6,8.4],[0,9.2]],11,gc,1);}}
+  for(const[x,t,r]of PL){if(!frei(x,t,6))continue;ort(x,boden(x)+hang(t),lz(x)+dz*t,0);const c1=lin(206,196,176);rundum(0,0,10,[[2.3,-1],[2.3,.8],[1.9,.82],[1.85,.5]],12,c1,2);rundum(0,0,10,[[1.86,.52],[0,.54]],12,lin(86,120,128));rundum(0,0,6,[[.3,.2],[.26,2.2],[.6,2.5],[0,2.9]],12,c1,1);
+    for(let k=0;k<5;k++){const a=k/5*TAU+vz();ort(x+Math.cos(a)*r*.72,boden(x)+hang(t),lz(x)+dz*t+Math.sin(a)*r*.6,vz()*3);if(PALM)rundum(0,0,5,[[.4,-2],[.25,8]],15,holzf),rundum(0,0,7,[[.3,7.4],[3,6.6],[2.2,8.4],[0,9.2]],11,lin(84,104,58),1);else baum(ant||ori&&!ind);}}
   // Denkmal bzw. Brunnen am hinteren Rand des Platzes (25.12.)
   if(WA&&!holz&&FE.innen!=='zitadelle'){ort(0,boden(0),wandZ(86),vorn);const c1=lin(214,204,184),br=lin(92,104,82);
     if(ori||osa||afr||ame){rundum(0,0,8,[[4.6,-.6],[4.6,.32],[3.9,.34],[3.9,1.15],[3.5,1.18],[3.45,.8]],12,c1,2);rundum(0,0,8,[[3.46,.82],[0,.86]],12,lin(86,120,128));rundum(0,0,8,[[.55,.4],[.42,2.1],[1.5,2.5],[1.55,2.75],[.3,2.7],[.22,3.7],[0,4.0]],12,c1,2);}
@@ -16468,6 +16496,7 @@ const RUL_TRAITS={
 // v387 (24.12.): Schlacht: Gegenschlag nach abgewehrtem Hieb, letzte Feindeinheit bleibt nicht mehr stehen
 // v388 (24.12.): iPad hochkant zeigt jetzt die neue Oberflaeche; Bild bei Umland fehlte; festgefahrener Sturm des Computers wird abgebrochen
 // v389 (24.12.): Gold zaehlt auch im Spaetspiel: Truppen und Sold werden je Epoche teurer, sehr grosse Reiche zahlen mehr
+// v390 (24.12.): Schlacht: Kaempfer werden sichtbar gezeichnet, verlorene Waffen bleiben liegen; jede Stadt hat ihren eigenen Grundriss
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
