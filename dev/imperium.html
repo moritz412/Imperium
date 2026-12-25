@@ -2839,7 +2839,7 @@ for(let j=0;j<SPZ;j++){
     let dry=sst(.5,.8,n1*.65+n2*.35)*.7+(GEL?sst(7,20,h)*.3:sst(4,9,h)*.35)-sst(0,-1.6,h)*.3;dry=dry<0?0:dry>1?1:dry;
     const w=wald(x,z);
     const pd=wegD(x,z)+(n2-.5)*1.5;let path=(1-sst(1.4,3.4,pd))*(.6+.4*n3);
-    const dirt=Math.max(path,(GEL?sst(.26,.5,s)*.7:sst(.11,.22,s)*.8),sst(.8,.92,n2*.5+n3*.5)*.45);
+    const dirt=Math.max(path,(GEL?sst(.26,.5,s)*.7:sst(.11,.22,s)*.8),sst(.8,.92,n2*.5+n3*.5)*.45,WA?.85*sst(-85,-30,wandD(z))*(1-sst(-3,3,wandD(z)))*sst(.40,.60,n1*.35+n2*.45+n3*.2):0);
     const o=(j*SPX+i)*4;
     SPL[o]=Math.round(Math.min(1,dirt)*255);SPL[o+1]=Math.round(dry*(1-path)*255);SPL[o+2]=Math.round(w*.9*(1-path)*255);SPL[o+3]=Math.round((GEL?sst(GKL==='gemaessigt'||GKL==='wald'?.42:.33,GKL==='gemaessigt'||GKL==='wald'?.68:.56,s+(n2-.5)*.22):sst(.2,.34,s))*255);
     if(LP&&LP.ks){const t=kuestS(x,z),k=sst(-15,-3,t);if(k>0){SPL[o]=Math.max(SPL[o],Math.round(k*225));SPL[o+1]=Math.max(SPL[o+1],Math.round(k*200));SPL[o+2]*=1-k;SPL[o+3]*=1-k;}}   // Strand
@@ -2858,10 +2858,11 @@ const feldTex=(function(){
   const n=LACKER>0?1:0,W=n?SPX:1,Z=n?SPZ:1,D=new Uint8Array(W*Z*4);
   if(n){const c=Math.cos(LP.feld),e=Math.sin(LP.feld);
     for(let j=0;j<Z;j++){const z=-HZ+(j+.5)/Z*2*HZ;for(let i=0;i<W;i++){
-      const x=-HX+(i+.5)/W*2*HX,u=x*c-z*e+3*Math.sin(z*.03)+9*(vn(x*.045,z*.045)-.5)+3*(vn(x*.17,z*.17)-.5),v=x*e+z*c+3*Math.sin(x*.027)+9*(vn(x*.045+31,z*.045+17)-.5)+3*(vn(x*.17+5,z*.17+9)-.5),iu=Math.floor(u/54),fu=u-iu*54,vv=v+hash2(iu,5)*60,L=58+hash2(iu,9)*38,iv=Math.floor(vv/L),fv=vv-iv*L;
+      const x=-HX+(i+.5)/W*2*HX,u=x*c-z*e+LP.a+3*Math.sin(z*.03)+9*(vn(x*.045,z*.045)-.5)+3*(vn(x*.17,z*.17)-.5),v=x*e+z*c+LP.b+3*Math.sin(x*.027)+9*(vn(x*.045+31,z*.045+17)-.5)+3*(vn(x*.17+5,z*.17+9)-.5),iu0=Math.floor(u/54),fu=u-iu0*54,iu=iu0+Math.floor(LP.c),vv=v+hash2(iu,5)*60,L=58+hash2(iu,9)*38,iv=Math.floor(vv/L),fv=vv-iv*L;
       if(hash2(iu*7+iv,iv*3-iu)>LACKER)continue;
       const rand=Math.min(fu,54-fu,fv,L-fv);grad(x,z);
       let a=sst(.3,5.5,rand+4*(vn(x*.11+13,z*.11+7)-.5))*(.8+.2*vn(x*.03,z*.03))*(1-sst(.13,.24,Math.hypot(_gx,_gz)))*(1-sst(.04,.2,wald(x,z)))*sst(3,5.5,wegD(x,z));
+      if(WA)a*=1-.95*sst(-100,-38,wandD(z)+24*(vn(x*.035+3,z*.035)-.5));   // vor belagerten Mauern ist der Acker zertrampelt
       if(FLU)a*=sst(FLHW+7,FLHW+14,Math.abs(z-flussZ(x)));if(LP.ks)a*=1-sst(-42,-28,kuestS(x,z));
       if(a<=0)continue;
       if(rand<1.9&&fu<54/2&&hash2(iu,iv+77)<.6&&hash2(i,j)<.3)FHECK.push(x,z);
@@ -16455,6 +16456,7 @@ const RUL_TRAITS={
 // v382 (24.12.): Schlacht: jede Gegend mit eigener Bergkette am Horizont, Truppen heller auf Schnee und Sand, Einheitenringe verschwinden in Nahansicht
 // v383 (24.12.): Behoben: Sturm auf antike Staedte im Orient und in der Wueste (Karthago, Aegypten) stuerzte beim Laden ab
 // v384 (24.12.): Schlacht: keine Streifen mehr am Horizont; Forschung zeigt bei den Lehren wieder die Dauer in Runden
+// v385 (24.12.): Schlacht: Aecker liegen in jeder Gegend anders, vor belagerten Mauern ist der Boden zertrampelt
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},

@@ -494,3 +494,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v384
 - Ferne Bodenmuster gehen in ruhige Flaechen ueber; Forschung: NaN bei wiederholbaren Lehren behoben; Klicktest tests/klick_t.js ueber alle Epochen.
+
+## v385
+- Flurstuecke je Saat versetzt, zertretene Erde vor der Mauer.
