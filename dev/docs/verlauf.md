@@ -449,3 +449,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v369
 - Nachgeschichte (Block vor kirHtml: naVor/naNach, NA_EV, ruhmPlus, zeichenFaellt, newGeneral-Reserve S.genRes). Test nach_t.js 9/9.
+
+## v370
+- Großvorhaben (letzter Script-Block: GV_T, gvStart, gvRunde, gvSync, GV_M). Test gross_t.js 8/8.
