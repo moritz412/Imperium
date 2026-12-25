@@ -15980,7 +15980,7 @@ function compBar(a){const n={inf:0,mis:0,cav:0,art:0};let t=0;for(const u of a.u
 function armyMen(a){return a.units.reduce((s,u)=>s+u.men,0);}
 function fortMul(pi,attF){const P=S.prov[pi],w=Math.max(0,(P.b.walls||0)-(pKind(pi)==='stadt'&&!isCapProv(pi)?1:0));return 1.25*(1+0.3*w)*(PROV_DEF[pi].cap?1.2:1)*(attF&&w>0&&!siegeAt(pi)?1.3:1);}
 function provDefense(pi,attF,vis){const g=attF&&attF!==S.prov[pi].owner?gwLv(pi):0;return provDefense0(pi,attF,vis)*(g>=3?1.3:g>=2?1.15:1)*(attF&&attF!==S.prov[pi].owner&&lagerOn(pi)?2:1);}
-function provDefense0(pi,attF,vis){return S.prov[pi].gar*EPOCH_STR[ep()]*fortMul(pi,attF)*(attF&&hasTech(attF,'siege')?0.75:1)*siegeMul(pi)+armiesAt(pi).filter(a=>a.f===S.prov[pi].owner||isAlly(a.f,S.prov[pi].owner)&&(!attF||atWar(a.f,attF))).reduce((s,a)=>s+(vis&&a.st==='hinter'?0:armyPower(a)*stanceDef(a)),0);}
+function provDefense0(pi,attF,vis){return S.prov[pi].gar*EPOCH_STR[ep()]*fortMul(pi,attF)*(attF&&hasTech(attF,'siege')?0.75:1)*siegeMul(pi)+armiesAt(pi).filter(a=>!a.hnPass&&(a.f===S.prov[pi].owner||isAlly(a.f,S.prov[pi].owner)&&(!attF||atWar(a.f,attF)))).reduce((s,a)=>s+(vis&&a.st==='hinter'?0:armyPower(a)*stanceDef(a)),0);}
 // Verwaltungslast: ab 16 Provinzen kostet jede weitere 0,8 % der Steuern, höchstens 20 % (gilt für alle Reiche)
 const ADM_FREE=15,ADM_PER=0.008,ADM_MAX=0.2;
 function admMax(f){return ADM_MAX+(S&&!S.scen?0.1*clamp((provsOf(f).length-60)/40,0,1):0);}// ab 60 Provinzen sanft bis 30 %
@@ -16295,6 +16295,7 @@ const RUL_TRAITS={
 // v360 (24.12.): Häfen am Ufer, neue Steinbrüche, Koppeln und Werkstätten, heller Taj Mahal; 38 neue Entscheidungen in 19 Kampagnen, dazu Flottenziele
 // v361 (24.12.): Schlachtfelder nach Klima: verschneite Fichten und kahle Bäume im Winter, Birken und Pappeln in der Steppe, Palmenoasen, Akazien und Windrippen in der Wüste, Fichten in den Wäldern des Nordens
 // v362 (24.12.): Schlachtfeld: Bäume direkt vor der Kamera lösen sich auf, Gras und Boden bleiben überall scharf, Dörfer passen zur Gegend und tragen im Winter Schnee
+// v363 (24.12.): Hannibal: Das Heer ist auf dem Alpenpass vor Angriffen sicher, solange es keine Befehle annimmt
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
@@ -18120,14 +18121,14 @@ function applyLoss(a,frac){frac*=1+genFx(a,'loss');
   try{if(!a.units.length&&S.scen&&a.id===S.scen.hero&&!S.scen.heroFell){S.scen.heroFell=true;try{chronAdd('hero',`${a.gen&&a.gen.n?a.gen.n:'Der Held'} fällt in der Schlacht`);}catch(e){}}}catch(e){}
 }
 function removeEmpty(){S.armies=S.armies.filter(a=>a.units.length>0);}
-function reinforcements(f,ti,skip,foe){if(!f||f==='frei')return[];const out=[];for(const n of ADJ[ti])if(!isSeaLink(n,ti))for(const x of S.armies){if(x.p!==n||x===skip||!x.units.length)continue;const own=x.f===f&&S.prov[n].owner===f,ally=x.f!==f&&foe&&x.f!==foe&&isAlly(x.f,f)&&atWar(x.f,foe)&&(S.prov[n].owner===x.f||S.prov[n].owner===f);if(own||ally)out.push(x);}return out.sort((p,q)=>armyPower(q)-armyPower(p)).slice(0,3);}
+function reinforcements(f,ti,skip,foe){if(!f||f==='frei')return[];const out=[];for(const n of ADJ[ti])if(!isSeaLink(n,ti))for(const x of S.armies){if(x.p!==n||x===skip||!x.units.length||x.hnPass)continue;const own=x.f===f&&S.prov[n].owner===f,ally=x.f!==f&&foe&&x.f!==foe&&isAlly(x.f,f)&&atWar(x.f,foe)&&(S.prov[n].owner===x.f||S.prov[n].owner===f);if(own||ally)out.push(x);}return out.sort((p,q)=>armyPower(q)-armyPower(p)).slice(0,3);}
 // Berechnete Schlacht: gemischte Heere +3 % je weiterer Waffengattung (höchstens +9 %); Reiterei +25 % ihres Anteils gegen Heere fast ohne Speere
 const MIX_STEP=0.03,MIX_MAX=0.09,CAV_VS=0.25;
 function unitsMen(us,r){return us.reduce((t,u)=>t+(r==null||u.r===r?u.men:0),0);}
 function matchMul(own,foe){const tot=unitsMen(own);if(!tot)return 1;const kinds=['spear','sword','missile','cav','art'].filter(r=>unitsMen(own,r)>=tot*0.08).length;
   const mix=Math.min(MIX_MAX,MIX_STEP*Math.max(0,kinds-1));const ft=unitsMen(foe);const cav=ft&&unitsMen(foe,'spear')<ft*0.1?CAV_VS*unitsMen(own,'cav')/tot:0;return 1+mix+cav;}
 function startAttackCtx(a,ti){
-  const P=S.prov[ti],defArmies=armiesAt(ti).filter(x=>x.f===P.owner||isAlly(x.f,P.owner)&&atWar(x.f,a.f)),attRe=reinforcements(a.f,ti,a,P.owner),defRe=P.owner==='frei'?[]:reinforcements(P.owner,ti,null,a.f);
+  const P=S.prov[ti],defArmies=armiesAt(ti).filter(x=>!x.hnPass&&(x.f===P.owner||isAlly(x.f,P.owner)&&atWar(x.f,a.f))),attRe=reinforcements(a.f,ti,a,P.owner),defRe=P.owner==='frei'?[]:reinforcements(P.owner,ti,null,a.f);
   const reA=attRe.reduce((s,x)=>s+armyPower(x),0)*0.6,reD=defRe.reduce((s,x)=>s+armyPower(x),0)*0.6;
   const gp=P.gar*EPOCH_STR[ep()]*(hasTech(a.f,'siege')?0.75:1)*siegeMul(ti)*genFx(a,'siege');
   const rvx=riverDef(a,ti);

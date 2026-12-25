@@ -426,3 +426,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v362
 - Schlachtfeld (v362): Fehler behoben, durch den Boden, Gras und Laub die Kameraposition nicht kannten (Three.js r128 übergibt sie Lambert-Materialien nicht); Laub vor der Kamera löst sich auf; Rundhäuser im antiken Norden und in der Steppe; Schnee auf Dächern und Bäumen bei Schneewetter. iPad nicht getestet.
+
+## v363
+- Hannibal (v363): Heere im Alpenpass (nicht steuerbar) können nicht mehr angegriffen und geschlagen werden; sie zählen dort auch nicht zur Verteidigung. iPad nicht getestet.
