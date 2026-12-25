@@ -10068,7 +10068,7 @@ const NEEDS=[[],
 const LVL_ART=['','ein','ein','eine','eine','eine'],LVL_ZU=['','zum','zum','zur','zur','zur'];const LVLN=['','Dorf','Marktflecken','Stadt','Großstadt','Metropole'],LVL_COL=['#8f8676','#e0c86a','#58c23a','#2a86ea','#a24fe8','#ff9f10'];
 const LVL_NEEDS=[[],[],
   [{id:'kleid',g:['tuch'],k:0.3,n:'Kleidung (Tuch)',b:'Schäferei und Weberei'},{id:'geschirr',g:['keramik'],k:0.2,n:'Geschirr',b:'Töpferei'}],
-  [{id:'trank',g:['wein','bier','met'],k:0.3,n:'Wein, Bier oder Met',b:'Weingut, Brauerei oder Imkerei und Metsiederei'},{id:'werkzeug',g:['werkzeug'],k:0.15,n:'Werkzeug',b:'Mine, Schmelze und Werkzeugschmiede'}],
+  [{id:'trank',g:['wein','bier','met'],k:0.3,n:'Wein, Bier oder Met',b:'Weingut, Brauerei oder Imkerei und Metsiederei'},{id:'werkzeug',g:['werkzeug','metall'],k:0.15,n:'Werkzeug',b:'Mine, Schmelze und Werkzeugschmiede'}],
   [{id:'moebel',g:['moebel'],k:0.2,n:'Möbel',b:'Holzfäller und Tischlerei'},{id:'schmuck',g:['schmuck'],k:0.15,n:'Schmuck',b:'Gold- oder Silbermine und Goldschmied'},{id:'buecher',g:['schreib'],k:0.12,n:'Bücher (Schreibstoff)',b:'Schreibstube, später Papiermühle und Druckerei'},
    {id:'glas',g:['glas'],k:0.12,n:'Glas',b:'Glashütte an Küste oder Fluss',ep:1},{id:'kolonial',g:['zucker','kaffee','tabak','gewuerz'],k:0.15,n:'Kolonialwaren',b:'Plantagen in den Tropen oder Handel',ep:3}],
   [{id:'fern',g:['seide','weihrauch','purpur','bernstein','gewuerz','zucker','pelz'],k:0.15,n:'Fernwaren',b:'Handel mit fernen Ländern oder eigene Fundorte'},{id:'porzellan',g:['porzellan'],k:0.1,n:'Porzellan',b:'Kohlenzeche und Porzellanmanufaktur',ep:4}]];
@@ -10078,7 +10078,7 @@ const needOn=N=>!N.ep||ep()>=N.ep;
 const LVL_ALL=new Proxy(LVL_ALL0,{get(t,p){if(p==='filter'||p==='forEach'||p==='map'||p===Symbol.iterator||p==='length'||p==='find'||p==='some'){const a=t.filter(needOn);const v=a[p];return typeof v==='function'?v.bind(a):v;}return t[p];}});
 const lvlNeeds=l=>LVL_NEEDS.slice(2,l+1).flat().filter(needOn);
 const LVL_UP=[null,null,{holz:20,stein:10},{stein:30,metall:10},{stein:40,werkzeug:15,gold:300},{stein:60,schmuck:20,gold:600}];
-const LVL_RATE=[0,9,7,3.6,2.2,0];
+const LVL_RATE=[0,9,7,4.8,3.8,0];   // 25.12.: Metropolen kamen in 90 Runden nie zustande (vorher 3,6 und 2,2)
 const LVL_SH=[null,{c:0,n:0},{c:0.2,n:0},{c:0.35,n:0.05},{c:0.45,n:0.1},{c:0.5,n:0.15}];
 const BLVL={boerse:4,weisheit:4,garten:2,werkschmied:2,theater:3,aquaedukt:3,kloster:2,zunfthaus:3,hospital:3,bank:4,druckerei:3,manufaktur:3,fabrik:4,market:2,barracks:2,schiess:2,stall:2,werkst:3,weaver:2,toepferei:2,mill:2,brauerei:2,smelter:2,port:2,temple:3,scriptorium:3,walls:3,smith:2,lagerhaus:3,tischlerei:3,library:3,kontor:4,goldschmied:4};
 BLVL.giesserei=3;
@@ -10133,14 +10133,14 @@ function tierHtml(pi){const P=S.prov[pi];if(P.owner==='frei')return'';const own=
 // Handelspartner liefern Überschüsse an Waren, die dir fehlen (gegen Bezahlung)
 // 25.12.: Auch Waren, die ganz fehlen, werden eingekauft (vorher nur solche, die schon verbraucht wurden – wer kein Tuch hatte, bekam nie welches). RUEST_G: Rüstungswaren, von denen jedes Reich einen kleinen Vorrat hält (ab Epoche, +1)
 const RUEST_G={waffen:1,pferde:1,metall:1,werkzeug:1,pulver:3,geschuetz:4};
-function importGoods(f){const F=S.fac[f],E=F.eco;if(!E)return;const st=F.store||(F.store={}),cap=storeCap(f);F.imp={};let paid=0;
+function importGoods(f){const F=S.fac[f],E=F.eco;if(!E)return;const st=F.store||(F.store={}),cap=storeCap(f);F.imp={};F.expAlt=F.exp||0;F.expGA=F.expG||{};F.exp=0;F.expG={};let paid=0;
   for(const x of rivals(f)){const d=dip(f,x);if(!d.trade||d.st==='war'||d.robT===S.turn)continue;const X=S.fac[x],Ex=X&&X.eco,sx=X&&X.store;if(!Ex||!sx)continue;
     let left=routeInfo(f,x).cap-(d.used||0);if(left<0.1)continue;
     for(const g of GKEYS){if(left<0.1)break;const luecke=(F.fehlt&&F.fehlt[g]||0)>.05&&(st[g]||0)<2*F.fehlt[g]+1||RUEST_G[g]&&RUEST_G[g]<=ep()+1&&(st[g]||0)<4,want=luecke||(E.use[g]||0)>(E.prod[g]||0)+0.05||((st[g]||0)<3&&(E.use[g]||0)>0)||(g==='erz'&&(st[g]||0)<3&&provsOf(f).some(pi=>(S.prov[pi].b.smelter||0)>0));if(!want)continue;
       const sur=(Ex.prod[g]||0)-(Ex.use[g]||0);if(sur<0.3||(sx[g]||0)<2)continue;
-      const amt=Math.round(Math.min(1.5,sur*0.4,(sx[g]||0)-2,cap-(st[g]||0),left)*10)/10;if(amt<0.1)continue;
-      const cost=Math.round(amt*priceOf(g)*EPOCH_INC[ep()]*0.8);if(F.gold<cost)continue;
-      sx[g]-=amt;st[g]=(st[g]||0)+amt;F.gold-=cost;X.gold+=cost;paid+=cost;d.used=(d.used||0)+amt;left-=amt;const I=F.imp[g]||(F.imp[g]={amt:0,from:[]});I.amt+=amt;if(!I.from.includes(x))I.from.push(x);}}
+      const amt=Math.round(Math.min(2.5,sur*0.6,(sx[g]||0)-2,cap-(st[g]||0),left)*10)/10;if(amt<0.1)continue;
+      const cost=Math.round(amt*priceOf(g)*EPOCH_INC[ep()]*0.8);if(F.gold-paid<cost)continue;
+      sx[g]-=amt;st[g]=(st[g]||0)+amt;X.exp=(X.exp||0)+cost;X.expG=X.expG||{};X.expG[g]=(X.expG[g]||0)+amt;paid+=cost;d.used=(d.used||0)+amt;left-=amt;const I=F.imp[g]||(F.imp[g]={amt:0,from:[]});I.amt+=amt;if(!I.from.includes(x))I.from.push(x);}}
   F.impPaid=paid;}
 function goodSrcHtml(g){const f=S.player,F=S.fac[f],G=GOODS[g],own=provsOf(f),PP={};for(const pi of own)PP[pi]=provProd(pi);
   const fm=v=>(Math.round(v*10)/10).toLocaleString('de-DE');let h=`<h2>${G.i} ${G.n}: woher?</h2><p class="sub">Lager ${fm((F.store||{})[g]||0)} · Preis ${fm(priceOf(g))}</p>`;
@@ -10158,7 +10158,7 @@ function goodSrcHtml(g){const f=S.player,F=S.fac[f],G=GOODS[g],own=provsOf(f),PP
   const sellers=rivals(f).filter(x=>x!=='horde'&&knows(x)&&S.fac[x].eco&&((S.fac[x].eco.prod[g]||0)-(S.fac[x].eco.use[g]||0))>=0.3).map(x=>[x,dip(f,x).trade?3:dip(f,x).st==='war'?0:tradeEval(x,f).ok?2:1]).sort((a,b)=>b[1]-a[1]||(S.fac[b[0]].eco.prod[g]||0)-(S.fac[a[0]].eco.prod[g]||0)).map(x=>x[0]);   // wer liefert oder liefern würde, steht oben
 
   h+=sellers.length?`<div class="list">${sellers.slice(0,6).map(x=>{const d=dip(f,x),te=d.trade?null:tradeEval(x,f);return`<button class="arow" data-gdip="${x}"><span class="crest" style="${cst(x)}"></span><span class="nm"><b>${esc(FACTIONS[x].name)}</b><small>Überschuss ${fm((S.fac[x].eco.prod[g]||0)-(S.fac[x].eco.use[g]||0))} je Runde · ${d.st==='war'?'Krieg':d.trade?'Handelspartner, liefert':te.ok?'würde Handel zustimmen':'kein Handel: '+esc(te.why)}</small></span></button>`;}).join('')}</div>`:'<p class="note">Kein bekanntes Reich hat davon einen Überschuss.</p>';
-  h+=`<p class="note">Handelspartner liefern Waren, die dir fehlen, aus ihrem Überschuss (bis 1,5 je Partner und Runde). Du zahlst 80 % des Marktpreises.</p>`;
+  h+=`<p class="note">Handelspartner liefern Waren, die dir fehlen, aus ihrem Überschuss (bis 2,5 je Partner und Runde). Du zahlst 80 % des Marktpreises.</p>`;
   if(deps.length){const foreign=PROV_DEF.map((d,i)=>i).filter(i=>isAct(i)&&isKnown(i)&&S.prov[i].owner!==f&&feat(i).dep.some(dp=>deps.includes(dp))).slice(0,6);
     if(foreign.length)h+=`<h3>Erobern</h3><div class="pchips">${foreign.map(i=>`<button class="pchip" data-goprov="${i}">${esc(PROV_DEF[i].name)} · ${esc(FACTIONS[S.prov[i].owner].name)}</button>`).join('')}</div>`;}
   h+=`<p class="note">Fehlt eine Ware ganz, zahlst du beim Bauen und Ausheben einen Aufpreis.</p>`;return h;}
@@ -10234,8 +10234,8 @@ function ecoRound(f){
   let civS=0,civN=0,cS=0,nS=0,nN=0;
   for(const pi of own){const P=S.prov[pi];const l=lvlOf(pi);
     if(NETW.iso.has(pi)){const f0=clamp(isoFr[pi]!=null?isoFr[pi]:0,0,1);P.sup={c:0,n:0,k:0,s:f0*0.5,by:{food:f0}};}
-    else{const k=clamp(transLoss(f,NETW.dist[pi]),0.3,1),by={food:clamp(fr,0,1)};let sum=by.food,cnt=1,cs=0,cn=0,ls=0,ln=0;
-      for(const N of lvlNeeds(l)){const r=autoCover(N,pi)?1:clamp((needR[N.id]!=null?needR[N.id]:0)*k,0,1);by[N.id]=r;sum+=r;cnt++;if(N.lvl<=3){cs+=r;cn++;}else{ls+=r;ln++;}}
+    else{const k=clamp(transLoss(f,NETW.dist[pi]),0.3,1),by={food:clamp(fr,0,1)};let sum=by.food,cnt=1,cs=0,cn=0,ls=0,ln=0;const neu=P.upT!=null?clamp((S.turn-P.upT)/10,.1,1):1;   // 25.12.: Ansprüche der neuen Stufe wachsen über zehn Runden, statt die Stadt am Tag nach dem Aufstieg einbrechen zu lassen
+      for(const N of lvlNeeds(l)){const r=autoCover(N,pi)?1:clamp((needR[N.id]!=null?needR[N.id]:0)*k,0,1);const w=N.lvl===l?neu:1;by[N.id]=r;sum+=r*w;cnt+=w;if(N.lvl<=3){cs+=r*w;cn+=w;}else{ls+=r*w;ln+=w;}}
       P.sup={c:cn?cs/cn:by.food,n:ln?ls/ln:0,k,s:sum/cnt,by};}
     const sp=P.sup.s;
     // Wachstumsbalken
@@ -16203,9 +16203,9 @@ function income(f){
   const upk=Math.round(ruest(f,true)*(ep()>=3?1.1:1)*S.armies.filter(a=>a.f===f&&a.levy==null).reduce((s,a)=>s+a.units.reduce((t,u)=>t+uStat(f,u).upk*(1+milUpk(f,u.r)),0)*(1+genFx(a,'upk'))*(winterQ(a)?0.8:1)*raidUpkMul(a),0)*(1+techBonus(f,'upk'))*(1+0.15*armyOver(f))),hof=hofCost(f)+fleetUpk(f)+trossUpk(f);
   const trade=tradeIncome(f),trib=tributeNet(f),sale=(S.fac[f].eco&&S.fac[f].eco.sale)||0,buy=(S.fac[f].eco&&S.fac[f].eco.buy)||0,loan=S.fac[f].loan?S.fac[f].loan.pay:0;
   const ez=isHumanP(f)&&!(S&&S.mp)?Math.round(tax*((dif().pl||1)-1)):0;// Leicht: +15 % Steuern für den Spieler
-  const mono=monoIncome(f),priv=privIncome(f),merch=merchantIncome(f),post=postIncome(f),cred=lendIncome(f),kir=kirCost(f,tax),comp=compIncome(f),gk=goldCaravan(f),fx=featIncome(f),hort=hortCost(f,tax);
+  const mono=monoIncome(f),priv=privIncome(f),merch=merchantIncome(f),post=postIncome(f),cred=lendIncome(f),aus=S.fac[f].expAlt||0,ein=S.fac[f].impPaid||0,kir=kirCost(f,tax),comp=compIncome(f),gk=goldCaravan(f),fx=featIncome(f),hort=hortCost(f,tax);
   const stz=scenSold(f,upk);
-  return{tax,adm,upk,stz,hof,trade,trib,sale,buy,loan,ez,mono,priv,merch,post,cred,kir,comp,gk,fx,hort,net:stz+fx+gk+comp-hort-kir+cred+post+merch+mono+priv+tax-adm+ez-upk-hof+trade+trib+sale-buy-loan};
+  return{tax,adm,upk,stz,hof,trade,trib,sale,buy,aus,ein,loan,ez,mono,priv,merch,post,cred,kir,comp,gk,fx,hort,net:aus-ein+stz+fx+gk+comp-hort-kir+cred+post+merch+mono+priv+tax-adm+ez-upk-hof+trade+trib+sale-buy-loan};
 }
 // Haushalt gebündelt: 6 Gruppen mit Summe, Einzelposten aufklappbar (Rechnung unverändert)
 // Haushaltsgruppen (für Schatzkammer und Einzelposten)
@@ -16217,7 +16217,7 @@ function budgetGroups(f,I){const fm=v=>Math.round(v).toLocaleString('de-DE');
   let hc=0,fu=0,tu=0;try{hc=hofCost(f);fu=fleetUpk(f);tu=trossUpk(f);}catch(e){}
   const G=[
    ['💰','Steuern und Verwaltung',[['Steuern',I.tax-al],['Altepetl-Tribut (Kakao, Mäntel, Federn)',al],['Bonus Schwierigkeit „Leicht“ (+15 % Steuern)',I.ez],['Verwaltungslast ('+provsOf(f).length+' Provinzen: ab '+(ADM_FREE+1)+' kostet jede weitere 0,8 % der Steuern, höchstens '+Math.round(admMax(f)*100)+' %; jetzt '+Math.round(admRate(f)*1000)/10+' %)',-I.adm],['Sold aus Heimat und Hausschatz (Geschichte)',I.stz],['Verwahrung des Schatzes (5 % über '+fm(hortCap())+', 12 % über '+fm(2*hortCap())+', 20 % über '+fm(4*hortCap())+' Gold, höchstens '+Math.round(HORT_MAX*100)+' % der Steuern)',-I.hort]]],
-   ['⚖','Handel und Waren',[['Handelsverträge',I.trade],['Warenverkauf',I.sale],['Monopolrente',I.mono],['Händler',I.merch],['Handelsposten',I.post],['Kompanie und Dividenden',I.comp],['Goldkarawanen',I.gk],['Faktoreien und Seehandel',I.fx],['Zunftabgaben',I.priv],['Getreidekauf',-I.buy]]],
+   ['⚖','Handel und Waren',[['Handelsverträge',I.trade],['Ausfuhr an Handelspartner',I.aus],['Einfuhr von Handelspartnern',-I.ein],['Verkauf vom Markt (volle Lager)',I.sale],['Monopolrente',I.mono],['Händler',I.merch],['Handelsposten',I.post],['Kompanie und Dividenden',I.comp],['Goldkarawanen',I.gk],['Faktoreien und Seehandel',I.fx],['Zunftabgaben',I.priv],['Getreidekauf',-I.buy]]],
    ['🏺','Tribut und Vasallen',[['Tribut aus Verträgen',T.dip||0],['Vasallenabgaben',T.vas||0],['Tributgesandtschaften (Gegengeschenke)',T.tri||0]]],
    ['⚔','Heer (Sold)',armyRows.length?armyRows:[['Sold der Heere',-I.upk]]],
    ['👑','Hof, Flotte und Kirche',[['Ämter und Statthalter',-hc],['Flotte',-fu],['Tross',-tu],['Kirche und Orden',-I.kir]]],
@@ -16537,6 +16537,7 @@ const RUL_TRAITS={
 // v394 (24.12.): Seeschlachten der Kampagne kannst du selbst fuehren (Probe): bei einem Angriff deiner Flotte waehlst du
 // v395 (24.12.): Behoben: Schlacht konnte abbrechen, wenn eine Neuzeit-Mauer stueckweise zerschossen wurde
 // v396 (24.12.): Sturmangriff: gefällte Speere, Bajonette und vorgestreckte Schwerter; die letzten Schritte rennt jede angreifende Truppe; Reiterlanzen früher gesenkt; jeder Mann eigene Haut, Haarfarbe und Falten im Stoff
+// v397 (24.12.): Wirtschaft: Ausfuhr und Einfuhr stehen im Haushalt, Handelspartner tauschen größere Mengen; neue Stadtstufen stellen ihre Ansprüche allmählich; Metall ersetzt zur Not Werkzeug; Metropolen sind erreichbar
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
@@ -22221,7 +22222,7 @@ function newRound(){try{advisorHints();}catch(e){}try{if(season()===0||!S.harv)h
     const F=S.fac[f];if(!F.alive)continue;
     if(f!=='horde'){try{lendRound(f);}catch(e){console.warn('Kredite',e);}try{dynRound(f);}catch(e){console.warn('Dynastie',e);}try{kindRound(f);}catch(e){console.warn('Burg/Stadt',e);}try{kirRound(f);fiefRound(f);}catch(e){console.warn('Kirche',e);}try{headRound(f);}catch(e){console.warn('Glaubenshaupt',e);}}ecoRound(f);try{importGoods(f);}catch(e){console.warn(e);}replenish(f);try{hofRound(f);}catch(e){console.warn('Hof',e);}
     {const n=income(f).net;F.gold+=Math.round(!isHumanP(f)&&n>0?n*dif().ai*(f===nemF()&&atWar(f,S.player)?1.2:1)*(1+0.15*riseStr(f)):n);if(F.loan){F.loan.left--;if(F.loan.left<=0){F.loan=null;if(f===S.player)addLog('Die Anleihe ist vollständig zurückgezahlt.',true,'good');}}
-      if(f===S.player){S.finH=S.finH||[];const I=income(f);S.finH.push([S.turn,Math.round(F.gold),Math.round(I.net),Math.round(I.tax),Math.round(I.trade+I.sale),Math.round(I.upk)]);if(S.finH.length>40)S.finH.shift();}}
+      if(f===S.player){S.finH=S.finH||[];const I=income(f);S.finH.push([S.turn,Math.round(F.gold),Math.round(I.net),Math.round(I.tax),Math.round(I.trade+I.sale+(I.aus||0)),Math.round(I.upk)]);if(S.finH.length>40)S.finH.shift();}}
     S.culture[f]=(S.culture[f]||0)+culturePerTurn(f);
     let _sg=0;if(F.gold<0&&isHumanP(f))try{_sg=sldUnpaid(f);}catch(e){console.warn('Söldner',e);}
     if(F.gold<0&&bankruptOk(f)){F.bkT=S.turn;(S.kirQ=S.kirQ||[]).push({k:'bankrott'});}
@@ -22241,7 +22242,7 @@ function newRound(){try{advisorHints();}catch(e){}try{if(season()===0||!S.harv)h
     const f=P.owner,thr=f!=='frei'&&S.armies.some(a=>a.f!==f&&ADJ[i].has(a.p)&&atWar(a.f,f)),mx=Math.round(garMax(i)*(thr?1.25:1));P.levy=thr?1:0;
     if(P.gar<mx&&!siegeAt(i))P.gar=Math.min(mx,P.gar+(f==='frei'?1:2)+(P.b.walls?1:0)+(thr?3+(techBonus(f,'levy')>0?2:0):0));
     P.rec=recMax(i);
-    if(P.up){P.up.t--;if(P.up.t<=0){P.lvl=P.up.l;P.up=null;P.gr=0;P.grMsg=false;if(f===S.player){addLog(`${PROV_DEF[i].city||PROV_DEF[i].name} ist jetzt ${LVL_ART[P.lvl]||'ein'} ${LVLN[P.lvl]}.`,true,'good');provNews(f,'lvl',i);}}}
+    if(P.up){P.up.t--;if(P.up.t<=0){P.lvl=P.up.l;P.upT=S.turn;P.up=null;P.gr=0;P.grMsg=false;if(f===S.player){addLog(`${PROV_DEF[i].city||PROV_DEF[i].name} ist jetzt ${LVL_ART[P.lvl]||'ein'} ${LVLN[P.lvl]}.`,true,'good');provNews(f,'lvl',i);}}}
     else if(f!=='frei'&&!isHumanP(f)&&(P.gr||0)>=100&&S.fac[f].gold>((lvlUpCost(f,i)||{}).total||1e9)*1.4)startLvlUp(f,i);
     if(P.build&&P.build.mod){P.build.t--;if(P.build.t<=0){const k=P.build.k;P.bep=P.bep||{};P.bep[k]=ep();if(f===S.player)addLog(`${PROV_DEF[i].name}: ${bName(k)} ist umgebaut und wieder auf dem Stand der Zeit.`,true,'good');P.build=null;}}
     else if(f!=='frei'&&!isHumanP(f)&&!P.build&&P.bep){const k=Object.keys(BNAMES).find(k=>bOld(P,k));if(k&&S.fac[f].gold>modernCost(f,i,k)*3)startModernize(f,i,k);}
@@ -27877,7 +27878,7 @@ function audienz(f,msg){const d0=$('#dialog'),K=[...d0.children],q=x=>K.filter(k
 function reichHtml(I){const f=S.player,cap=capitalOf(f),own=provsOf(f),D=dynOf(f),R=D&&D.ruler,h=dynHeir(f),e=ep(),n=x=>Math.round(x||0).toLocaleString('de-DE');
   const bild=herrscherBild(f);
   const M=PLAYABLE.filter(x=>S.fac[x].alive&&S.fac[x].born&&(x===f||knows(x))).map(x=>({x,p:facPower(x),n:provsOf(x).length})).sort((a,b)=>b.p-a.p),rg=M.findIndex(m=>m.x===f),T=M.slice(0,5);if(rg>4)T[4]=M[rg];const mx=Math.max(1,T[0].p);
-  const ein=(I.tax||0)+Math.max(0,I.trade)+Math.max(0,I.trib)+(I.sale||0)+(I.mono||0)+(I.priv||0)+(I.merch||0)+(I.post||0)+(I.cred||0)+(I.comp||0)+(I.gk||0)+(I.fx||0)+(I.stz||0)+Math.max(0,I.ez||0),aus=Math.max(0,ein-I.net),mb=Math.max(1,ein,aus);
+  const ein=(I.tax||0)+Math.max(0,I.trade)+Math.max(0,I.trib)+(I.sale||0)+(I.aus||0)+(I.mono||0)+(I.priv||0)+(I.merch||0)+(I.post||0)+(I.cred||0)+(I.comp||0)+(I.gk||0)+(I.fx||0)+(I.stz||0)+Math.max(0,I.ez||0),aus=Math.max(0,ein-I.net),mb=Math.max(1,ein,aus);
   const O=own.map(pi=>({pi,o:provOrder(pi)})).sort((a,b)=>a.o-b.o),bad=O.filter(x=>x.o<0),mid=O.filter(x=>x.o>=0&&x.o<2),gut=O.length-bad.length-mid.length,ziel=winTarget(),ac=adminCap(f);
   let out=`<h2>${esc(FACTIONS[f].name)}</h2><div class="rkopf" id="rkopf"><div class="sfb"></div><div class="rkt"><span class="crest" style="${cst(f)}"></span><div><b>${esc(mainTitle(f))}</b><small>${esc(EPOCHS[e].name)} · ${fmtYear(S.year)} · ${staatsform(f)}</small></div></div></div>`;
   if(R)out+=`<button class="rher" data-rgo="fam">${bild}<span><b>${esc(R.n)}, ${Math.floor(R.age)}</b><small>${R.tr.map(t=>RUL_TRAITS[t]?RUL_TRAITS[t].n:'').filter(Boolean).join(', ')||'Noch ohne Ruf'}</small></span><span class="rhe"><small>Erbe</small><b class="${h?'':'badc'}">${h?`${esc(h.n)}, ${Math.floor(h.age)}`:'niemand'}</b></span></button>`;
