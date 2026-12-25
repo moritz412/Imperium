@@ -1,0 +1,1958 @@
+[
+{
+"id": "v_adj_beginn_1",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Die Reihen stehen, Herr. Wir warten auf dein Zeichen."
+},
+{
+"id": "v_adj_beginn_2",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Das Heer ist bereit."
+},
+{
+"id": "v_adj_beginn_3",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Der Feind rückt an. Deine Befehle?"
+},
+{
+"id": "v_adj_flanke_1",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Sie kommen von der Seite! Achtet auf die Flanke!"
+},
+{
+"id": "v_adj_flanke_2",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Unsere Flanke liegt offen!"
+},
+{
+"id": "v_adj_flanke_3",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Reiter an der Flanke!"
+},
+{
+"id": "v_adj_flanke_wir_1",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Wir sind in ihrer Flanke!"
+},
+{
+"id": "v_adj_flanke_wir_2",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Wir fallen ihnen in den Rücken!"
+},
+{
+"id": "v_adj_flanke_wir_3",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Jetzt haben wir sie von der Seite."
+},
+{
+"id": "v_adj_wankt_1",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Die Männer wanken! Sie brauchen dich."
+},
+{
+"id": "v_adj_wankt_2",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Die Reihe hält nicht mehr lange."
+},
+{
+"id": "v_adj_wankt_3",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Sie verlieren den Mut, Herr."
+},
+{
+"id": "v_adj_flieht_1",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Eine unserer Einheiten flieht!"
+},
+{
+"id": "v_adj_flieht_2",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Sie laufen davon! Sammelt sie!"
+},
+{
+"id": "v_adj_flieht_3",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Die Reihe ist gebrochen!"
+},
+{
+"id": "v_adj_feind_flieht_1",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Der Feind flieht!"
+},
+{
+"id": "v_adj_feind_flieht_2",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Sie brechen! Setzt nach!"
+},
+{
+"id": "v_adj_feind_flieht_3",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Seht, sie werfen die Schilde weg!"
+},
+{
+"id": "v_adj_general_tot_1",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Der Feldherr ist gefallen!"
+},
+{
+"id": "v_adj_general_tot_2",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Unser General! Er ist gefallen!"
+},
+{
+"id": "v_adj_feind_general_tot_1",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Ihr Feldherr ist tot!"
+},
+{
+"id": "v_adj_feind_general_tot_2",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Der feindliche General ist gefallen. Jetzt wanken sie!"
+},
+{
+"id": "v_adj_verst_1",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Verstärkung! Unsere Männer sind da!"
+},
+{
+"id": "v_adj_verst_2",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Dort, am Rand des Feldes: Das sind unsere!"
+},
+{
+"id": "v_adj_feind_verst_1",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Noch mehr von ihnen. Der Feind bekommt Verstärkung."
+},
+{
+"id": "v_adj_feind_verst_2",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Neue Banner am Horizont. Es sind nicht unsere."
+},
+{
+"id": "v_adj_leer_1",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Die Köcher sind leer, Herr."
+},
+{
+"id": "v_adj_leer_2",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Wir haben nichts mehr zu schießen!"
+},
+{
+"id": "v_adj_tor_offen_1",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Das Tor ist offen! Hinein!"
+},
+{
+"id": "v_adj_tor_offen_2",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Das Tor ist gebrochen!"
+},
+{
+"id": "v_adj_tor_weg_1",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Das Tor ist gefallen! Schließt die Lücke!"
+},
+{
+"id": "v_adj_tor_weg_2",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Sie sind durch das Tor!"
+},
+{
+"id": "v_adj_mauer_offen_1",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Die Mauer stürzt ein! Vorwärts!"
+},
+{
+"id": "v_adj_mauer_offen_2",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Eine Bresche! Dort hinein!"
+},
+{
+"id": "v_adj_mauer_weg_1",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Die Mauer ist gebrochen! Haltet die Bresche!"
+},
+{
+"id": "v_adj_leiter_wir_1",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Die Leitern stehen! Hinauf!"
+},
+{
+"id": "v_adj_leiter_wir_2",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Die ersten sind auf der Mauer!"
+},
+{
+"id": "v_adj_leiter_feind_1",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Leitern an der Mauer! Stoßt sie um!"
+},
+{
+"id": "v_adj_leiter_feind_2",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Sie klettern herauf!"
+},
+{
+"id": "v_adj_turm_wir_1",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Der Turm steht an der Mauer!"
+},
+{
+"id": "v_adj_turm_feind_1",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Ein Belagerungsturm! Macht euch bereit!"
+},
+{
+"id": "v_adj_platz_wir_1",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Der Marktplatz gehört uns. Haltet ihn!"
+},
+{
+"id": "v_adj_platz_feind_1",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Sie stehen auf dem Marktplatz! Werft sie hinaus!"
+},
+{
+"id": "v_adj_hinterhalt_1",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Ein Hinterhalt! Sie kommen aus dem Wald!"
+},
+{
+"id": "v_adj_hinterhalt_2",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Überfall! Zu den Waffen!"
+},
+{
+"id": "v_adj_hinterhalt_wir_1",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Jetzt! Aus dem Wald!"
+},
+{
+"id": "v_adj_hinterhalt_wir_2",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Sie ahnen nichts. Schlagt zu!"
+},
+{
+"id": "v_adj_elefant_1",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Die Elefanten gehen durch!"
+},
+{
+"id": "v_adj_elefant_2",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Die Tiere sind außer sich! Geht ihnen aus dem Weg!"
+},
+{
+"id": "v_adj_vorteil_1",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Wir gewinnen die Oberhand."
+},
+{
+"id": "v_adj_vorteil_2",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Sie werden müde. Haltet den Druck."
+},
+{
+"id": "v_adj_nachteil_1",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Es steht nicht gut, Herr."
+},
+{
+"id": "v_adj_nachteil_2",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Wir verlieren zu viele Männer."
+},
+{
+"id": "v_adj_sieg_1",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Der Sieg ist unser!"
+},
+{
+"id": "v_adj_sieg_2",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Das Feld gehört uns, Herr."
+},
+{
+"id": "v_adj_sieg_3",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Es ist vorbei. Wir haben gesiegt."
+},
+{
+"id": "v_adj_niederlage_1",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Die Schlacht ist verloren. Rettet, wen ihr retten könnt."
+},
+{
+"id": "v_adj_niederlage_2",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Wir sind geschlagen, Herr."
+},
+{
+"id": "v_adj_sturm_beginn_1",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Dort ist die Mauer. Leitern nach vorn!"
+},
+{
+"id": "v_adj_sturm_beginn_2",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Die Stadt liegt vor uns. Gib das Zeichen."
+},
+{
+"id": "v_adj_wacht_beginn_1",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Sie kommen. Alle Mann auf die Mauer!"
+},
+{
+"id": "v_adj_wacht_beginn_2",
+"lang": "de",
+"spk": "Viktor Menelaos",
+"text": "Haltet das Tor, was auch geschieht."
+},
+{
+"id": "v_rede_allg_1",
+"lang": "de",
+"spk": "Damien Black",
+"text": "Männer! Ihr seid weit marschiert für diesen Tag. Seht nach links, seht nach rechts. Der Mann neben euch hält euren Schild. Haltet ihr den seinen. Dann hält uns nichts auf."
+},
+{
+"id": "v_rede_allg_2",
+"lang": "de",
+"spk": "Craig Gutsy",
+"text": "Ich verspreche euch keinen leichten Tag. Ich verspreche euch nur, dass ich dort stehe, wo ihr steht."
+},
+{
+"id": "v_rede_allg_3",
+"lang": "de",
+"spk": "Baldur Sanjin",
+"text": "Sie sind Männer wie wir. Sie frieren, sie haben Hunger, und sie haben Angst. Der Unterschied ist: Wir gehen vorwärts."
+},
+{
+"id": "v_rede_allg_4",
+"lang": "de",
+"spk": "Torcull Diarmuid",
+"text": "Hört ihr sie dort drüben brüllen? Wer Angst hat, brüllt laut. Wir gehen schweigend, bis wir ihre Gesichter sehen."
+},
+{
+"id": "v_rede_minder_1",
+"lang": "de",
+"spk": "Damien Black",
+"text": "Sie sind mehr als wir. Gut. Dann findet jeder von euch einen Gegner. Bleibt eng beieinander, und sie werden an uns zerbrechen."
+},
+{
+"id": "v_rede_minder_2",
+"lang": "de",
+"spk": "Craig Gutsy",
+"text": "Zählt sie nicht. Zählt eure Brüder. Solange die Reihe steht, steht auch unser Name."
+},
+{
+"id": "v_rede_mehr_1",
+"lang": "de",
+"spk": "Baldur Sanjin",
+"text": "Wir sind stärker, und sie wissen es. Lasst ihnen keine Zeit, Mut zu fassen."
+},
+{
+"id": "v_rede_mehr_2",
+"lang": "de",
+"spk": "Torcull Diarmuid",
+"text": "Heute entscheidet nicht der Mut allein. Haltet die Ordnung, und der Tag gehört uns."
+},
+{
+"id": "v_rede_sturm_1",
+"lang": "de",
+"spk": "Damien Black",
+"text": "Hinter dieser Mauer liegen Brot, Wein und ein Dach. Davor liegt nur Schlamm. Ich weiß, wo ich heute Nacht schlafen will."
+},
+{
+"id": "v_rede_sturm_2",
+"lang": "de",
+"spk": "Craig Gutsy",
+"text": "Mauern sind aus Stein. Die Männer darauf sind es nicht. Leitern nach vorn!"
+},
+{
+"id": "v_rede_wacht_1",
+"lang": "de",
+"spk": "Baldur Sanjin",
+"text": "Hinter uns liegen unsere Häuser. Es gibt keinen Ort, an den wir zurückweichen könnten. Also weichen wir nicht."
+},
+{
+"id": "v_rede_wacht_2",
+"lang": "de",
+"spk": "Torcull Diarmuid",
+"text": "Sie wollen durch dieses Tor. Heute Abend sollen sie wissen, was es kostet."
+},
+{
+"id": "v_rede_heimat_1",
+"lang": "de",
+"spk": "Damien Black",
+"text": "Das ist unsere Erde. Unsere Väter haben sie bestellt, und unsere Kinder sollen es auch tun. Kein Schritt zurück!"
+},
+{
+"id": "v_rede_nacht_1",
+"lang": "de",
+"spk": "Craig Gutsy",
+"text": "Der Schnee macht uns alle gleich langsam. Aber wir haben den längeren Atem. Vorwärts, dann wird euch warm."
+},
+{
+"id": "v_la_los_1",
+"lang": "it",
+"spk": "Marcos Rudaski",
+"text": "Statim, domine!"
+},
+{
+"id": "v_la_los_2",
+"lang": "it",
+"spk": "Gilberto Mathias",
+"text": "Procedite!"
+},
+{
+"id": "v_la_los_3",
+"lang": "it",
+"spk": "Marcos Rudaski",
+"text": "Sequimini signa!"
+},
+{
+"id": "v_la_an_1",
+"lang": "it",
+"spk": "Gilberto Mathias",
+"text": "Impetum facite!"
+},
+{
+"id": "v_la_an_2",
+"lang": "it",
+"spk": "Marcos Rudaski",
+"text": "Gladios stringite!"
+},
+{
+"id": "v_la_an_3",
+"lang": "it",
+"spk": "Gilberto Mathias",
+"text": "In hostem!"
+},
+{
+"id": "v_la_halt_1",
+"lang": "it",
+"spk": "Marcos Rudaski",
+"text": "Consistite!"
+},
+{
+"id": "v_la_halt_2",
+"lang": "it",
+"spk": "Gilberto Mathias",
+"text": "Ordines servate!"
+},
+{
+"id": "v_la_halt_3",
+"lang": "it",
+"spk": "Marcos Rudaski",
+"text": "Manete!"
+},
+{
+"id": "v_la_ruf_1",
+"lang": "it",
+"spk": "Gilberto Mathias",
+"text": "Roma victrix!"
+},
+{
+"id": "v_la_ruf_2",
+"lang": "it",
+"spk": "Marcos Rudaski",
+"text": "Pro Roma!"
+},
+{
+"id": "v_la_ruf_3",
+"lang": "it",
+"spk": "Gilberto Mathias",
+"text": "Mars ultor!"
+},
+{
+"id": "v_la_flucht_1",
+"lang": "it",
+"spk": "Marcos Rudaski",
+"text": "Fugite!"
+},
+{
+"id": "v_la_flucht_2",
+"lang": "it",
+"spk": "Gilberto Mathias",
+"text": "Omnia perdita sunt!"
+},
+{
+"id": "v_gr_los_1",
+"lang": "es",
+"spk": "Viktor Eka",
+"text": "Málista, strategé!"
+},
+{
+"id": "v_gr_los_2",
+"lang": "es",
+"spk": "Zacharie Aimilios",
+"text": "Embrós!"
+},
+{
+"id": "v_gr_los_3",
+"lang": "es",
+"spk": "Viktor Eka",
+"text": "Próita!"
+},
+{
+"id": "v_gr_an_1",
+"lang": "es",
+"spk": "Zacharie Aimilios",
+"text": "Epíthesis!"
+},
+{
+"id": "v_gr_an_2",
+"lang": "es",
+"spk": "Viktor Eka",
+"text": "Alalá! Alalá!"
+},
+{
+"id": "v_gr_an_3",
+"lang": "es",
+"spk": "Zacharie Aimilios",
+"text": "Epí tous polemíous!"
+},
+{
+"id": "v_gr_halt_1",
+"lang": "es",
+"spk": "Viktor Eka",
+"text": "Stíte!"
+},
+{
+"id": "v_gr_halt_2",
+"lang": "es",
+"spk": "Zacharie Aimilios",
+"text": "Ménete!"
+},
+{
+"id": "v_gr_halt_3",
+"lang": "es",
+"spk": "Viktor Eka",
+"text": "Fylásete tin táxin!"
+},
+{
+"id": "v_gr_ruf_1",
+"lang": "es",
+"spk": "Zacharie Aimilios",
+"text": "Eleléu! Eleléu!"
+},
+{
+"id": "v_gr_ruf_2",
+"lang": "es",
+"spk": "Viktor Eka",
+"text": "Alalalalá!"
+},
+{
+"id": "v_gr_ruf_3",
+"lang": "es",
+"spk": "Zacharie Aimilios",
+"text": "Níki!"
+},
+{
+"id": "v_gr_flucht_1",
+"lang": "es",
+"spk": "Viktor Eka",
+"text": "Févgete!"
+},
+{
+"id": "v_gr_flucht_2",
+"lang": "es",
+"spk": "Zacharie Aimilios",
+"text": "Pánta apólonto!"
+},
+{
+"id": "v_it_los_1",
+"lang": "it",
+"spk": "Marcos Rudaski",
+"text": "Subito, signore!"
+},
+{
+"id": "v_it_los_2",
+"lang": "it",
+"spk": "Eugenio Mataracı",
+"text": "Avanti!"
+},
+{
+"id": "v_it_los_3",
+"lang": "it",
+"spk": "Marcos Rudaski",
+"text": "In marcia!"
+},
+{
+"id": "v_it_an_1",
+"lang": "it",
+"spk": "Eugenio Mataracı",
+"text": "All'attacco!"
+},
+{
+"id": "v_it_an_2",
+"lang": "it",
+"spk": "Marcos Rudaski",
+"text": "Addosso!"
+},
+{
+"id": "v_it_an_3",
+"lang": "it",
+"spk": "Eugenio Mataracı",
+"text": "Caricate!"
+},
+{
+"id": "v_it_halt_1",
+"lang": "it",
+"spk": "Marcos Rudaski",
+"text": "Fermi!"
+},
+{
+"id": "v_it_halt_2",
+"lang": "it",
+"spk": "Eugenio Mataracı",
+"text": "Tenete la posizione!"
+},
+{
+"id": "v_it_halt_3",
+"lang": "it",
+"spk": "Marcos Rudaski",
+"text": "Alt!"
+},
+{
+"id": "v_it_ruf_1",
+"lang": "it",
+"spk": "Eugenio Mataracı",
+"text": "Vittoria!"
+},
+{
+"id": "v_it_ruf_2",
+"lang": "it",
+"spk": "Marcos Rudaski",
+"text": "Per la città!"
+},
+{
+"id": "v_it_ruf_3",
+"lang": "it",
+"spk": "Eugenio Mataracı",
+"text": "San Giorgio!"
+},
+{
+"id": "v_it_flucht_1",
+"lang": "it",
+"spk": "Marcos Rudaski",
+"text": "Si salvi chi può!"
+},
+{
+"id": "v_it_flucht_2",
+"lang": "it",
+"spk": "Eugenio Mataracı",
+"text": "Via! Via!"
+},
+{
+"id": "v_fr_los_1",
+"lang": "fr",
+"spk": "Zacharie Aimilios",
+"text": "À vos ordres!"
+},
+{
+"id": "v_fr_los_2",
+"lang": "fr",
+"spk": "Luis Moray",
+"text": "En avant, marche!"
+},
+{
+"id": "v_fr_los_3",
+"lang": "fr",
+"spk": "Zacharie Aimilios",
+"text": "En route!"
+},
+{
+"id": "v_fr_an_1",
+"lang": "fr",
+"spk": "Luis Moray",
+"text": "À la charge!"
+},
+{
+"id": "v_fr_an_2",
+"lang": "fr",
+"spk": "Zacharie Aimilios",
+"text": "En avant! À l’attaque!"
+},
+{
+"id": "v_fr_an_3",
+"lang": "fr",
+"spk": "Luis Moray",
+"text": "Chargez!"
+},
+{
+"id": "v_fr_halt_1",
+"lang": "fr",
+"spk": "Zacharie Aimilios",
+"text": "Halte!"
+},
+{
+"id": "v_fr_halt_2",
+"lang": "fr",
+"spk": "Luis Moray",
+"text": "Tenez bon!"
+},
+{
+"id": "v_fr_halt_3",
+"lang": "fr",
+"spk": "Zacharie Aimilios",
+"text": "Serrez les rangs!"
+},
+{
+"id": "v_fr_ruf_1",
+"lang": "fr",
+"spk": "Luis Moray",
+"text": "Vive la France!"
+},
+{
+"id": "v_fr_ruf_2",
+"lang": "fr",
+"spk": "Zacharie Aimilios",
+"text": "Montjoie! Saint Denis!"
+},
+{
+"id": "v_fr_ruf_3",
+"lang": "fr",
+"spk": "Luis Moray",
+"text": "Pour l’honneur!"
+},
+{
+"id": "v_fr_flucht_1",
+"lang": "fr",
+"spk": "Zacharie Aimilios",
+"text": "Sauve qui peut!"
+},
+{
+"id": "v_fr_flucht_2",
+"lang": "fr",
+"spk": "Luis Moray",
+"text": "Reculez! Reculez!"
+},
+{
+"id": "v_es_los_1",
+"lang": "es",
+"spk": "Marcos Rudaski",
+"text": "¡A la orden!"
+},
+{
+"id": "v_es_los_2",
+"lang": "es",
+"spk": "Ferran Simen",
+"text": "¡Adelante!"
+},
+{
+"id": "v_es_los_3",
+"lang": "es",
+"spk": "Marcos Rudaski",
+"text": "¡En marcha!"
+},
+{
+"id": "v_es_an_1",
+"lang": "es",
+"spk": "Ferran Simen",
+"text": "¡Al ataque!"
+},
+{
+"id": "v_es_an_2",
+"lang": "es",
+"spk": "Marcos Rudaski",
+"text": "¡A ellos!"
+},
+{
+"id": "v_es_an_3",
+"lang": "es",
+"spk": "Ferran Simen",
+"text": "¡Cargad!"
+},
+{
+"id": "v_es_halt_1",
+"lang": "es",
+"spk": "Marcos Rudaski",
+"text": "¡Alto!"
+},
+{
+"id": "v_es_halt_2",
+"lang": "es",
+"spk": "Ferran Simen",
+"text": "¡Mantened la línea!"
+},
+{
+"id": "v_es_halt_3",
+"lang": "es",
+"spk": "Marcos Rudaski",
+"text": "¡Quietos!"
+},
+{
+"id": "v_es_ruf_1",
+"lang": "es",
+"spk": "Ferran Simen",
+"text": "¡Santiago y cierra!"
+},
+{
+"id": "v_es_ruf_2",
+"lang": "es",
+"spk": "Marcos Rudaski",
+"text": "¡Por la victoria!"
+},
+{
+"id": "v_es_ruf_3",
+"lang": "es",
+"spk": "Ferran Simen",
+"text": "¡Sin cuartel!"
+},
+{
+"id": "v_es_flucht_1",
+"lang": "es",
+"spk": "Marcos Rudaski",
+"text": "¡Huid!"
+},
+{
+"id": "v_es_flucht_2",
+"lang": "es",
+"spk": "Ferran Simen",
+"text": "¡Sálvese quien pueda!"
+},
+{
+"id": "v_de_los_1",
+"lang": "de",
+"spk": "Wulf Carlevaro",
+"text": "Jawohl, Herr!"
+},
+{
+"id": "v_de_los_2",
+"lang": "de",
+"spk": "Ludvig Milivoj",
+"text": "Vorwärts, marsch!"
+},
+{
+"id": "v_de_los_3",
+"lang": "de",
+"spk": "Wulf Carlevaro",
+"text": "Wir rücken vor!"
+},
+{
+"id": "v_de_an_1",
+"lang": "de",
+"spk": "Ludvig Milivoj",
+"text": "Angriff!"
+},
+{
+"id": "v_de_an_2",
+"lang": "de",
+"spk": "Wulf Carlevaro",
+"text": "Drauf und dran!"
+},
+{
+"id": "v_de_an_3",
+"lang": "de",
+"spk": "Ludvig Milivoj",
+"text": "Schlagt sie nieder!"
+},
+{
+"id": "v_de_halt_1",
+"lang": "de",
+"spk": "Wulf Carlevaro",
+"text": "Halt! Schilde hoch!"
+},
+{
+"id": "v_de_halt_2",
+"lang": "de",
+"spk": "Ludvig Milivoj",
+"text": "Reihen schließen!"
+},
+{
+"id": "v_de_halt_3",
+"lang": "de",
+"spk": "Wulf Carlevaro",
+"text": "Stellung halten!"
+},
+{
+"id": "v_de_ruf_1",
+"lang": "de",
+"spk": "Ludvig Milivoj",
+"text": "Für unser Land!"
+},
+{
+"id": "v_de_ruf_2",
+"lang": "de",
+"spk": "Wulf Carlevaro",
+"text": "Zum Sieg!"
+},
+{
+"id": "v_de_ruf_3",
+"lang": "de",
+"spk": "Ludvig Milivoj",
+"text": "Keiner weicht!"
+},
+{
+"id": "v_de_flucht_1",
+"lang": "de",
+"spk": "Wulf Carlevaro",
+"text": "Zurück! Alles zurück!"
+},
+{
+"id": "v_de_flucht_2",
+"lang": "de",
+"spk": "Ludvig Milivoj",
+"text": "Rette sich, wer kann!"
+},
+{
+"id": "v_en_los_1",
+"lang": "en",
+"spk": "Royston Min",
+"text": "Aye, my lord!"
+},
+{
+"id": "v_en_los_2",
+"lang": "en",
+"spk": "Torcull Diarmuid",
+"text": "Forward, march!"
+},
+{
+"id": "v_en_los_3",
+"lang": "en",
+"spk": "Royston Min",
+"text": "On the move!"
+},
+{
+"id": "v_en_an_1",
+"lang": "en",
+"spk": "Torcull Diarmuid",
+"text": "Charge!"
+},
+{
+"id": "v_en_an_2",
+"lang": "en",
+"spk": "Royston Min",
+"text": "At them, lads!"
+},
+{
+"id": "v_en_an_3",
+"lang": "en",
+"spk": "Torcull Diarmuid",
+"text": "Give them steel!"
+},
+{
+"id": "v_en_halt_1",
+"lang": "en",
+"spk": "Royston Min",
+"text": "Hold the line!"
+},
+{
+"id": "v_en_halt_2",
+"lang": "en",
+"spk": "Torcull Diarmuid",
+"text": "Stand fast!"
+},
+{
+"id": "v_en_halt_3",
+"lang": "en",
+"spk": "Royston Min",
+"text": "Halt!"
+},
+{
+"id": "v_en_ruf_1",
+"lang": "en",
+"spk": "Torcull Diarmuid",
+"text": "For the king!"
+},
+{
+"id": "v_en_ruf_2",
+"lang": "en",
+"spk": "Royston Min",
+"text": "Saint George!"
+},
+{
+"id": "v_en_ruf_3",
+"lang": "en",
+"spk": "Torcull Diarmuid",
+"text": "Victory or death!"
+},
+{
+"id": "v_en_flucht_1",
+"lang": "en",
+"spk": "Royston Min",
+"text": "Fall back!"
+},
+{
+"id": "v_en_flucht_2",
+"lang": "en",
+"spk": "Torcull Diarmuid",
+"text": "Run for your lives!"
+},
+{
+"id": "v_no_los_1",
+"lang": "de",
+"spk": "Ludvig Milivoj",
+"text": "Fram! Fram!"
+},
+{
+"id": "v_no_los_2",
+"lang": "de",
+"spk": "Baldur Sanjin",
+"text": "Já, herra!"
+},
+{
+"id": "v_no_los_3",
+"lang": "de",
+"spk": "Ludvig Milivoj",
+"text": "Göngum!"
+},
+{
+"id": "v_no_an_1",
+"lang": "de",
+"spk": "Baldur Sanjin",
+"text": "Höggvið thá!"
+},
+{
+"id": "v_no_an_2",
+"lang": "de",
+"spk": "Ludvig Milivoj",
+"text": "Til vápna!"
+},
+{
+"id": "v_no_an_3",
+"lang": "de",
+"spk": "Baldur Sanjin",
+"text": "Fram, drengir!"
+},
+{
+"id": "v_no_halt_1",
+"lang": "de",
+"spk": "Ludvig Milivoj",
+"text": "Skjaldborg!"
+},
+{
+"id": "v_no_halt_2",
+"lang": "de",
+"spk": "Baldur Sanjin",
+"text": "Standið!"
+},
+{
+"id": "v_no_halt_3",
+"lang": "de",
+"spk": "Ludvig Milivoj",
+"text": "Haldið!"
+},
+{
+"id": "v_no_ruf_1",
+"lang": "de",
+"spk": "Baldur Sanjin",
+"text": "Odin! Odin!"
+},
+{
+"id": "v_no_ruf_2",
+"lang": "de",
+"spk": "Ludvig Milivoj",
+"text": "Thor hjálpi oss!"
+},
+{
+"id": "v_no_ruf_3",
+"lang": "de",
+"spk": "Baldur Sanjin",
+"text": "Sigur!"
+},
+{
+"id": "v_no_flucht_1",
+"lang": "de",
+"spk": "Ludvig Milivoj",
+"text": "Flýið!"
+},
+{
+"id": "v_no_flucht_2",
+"lang": "de",
+"spk": "Baldur Sanjin",
+"text": "Til skipanna!"
+},
+{
+"id": "v_ru_los_1",
+"lang": "ru",
+"spk": "Damjan Chapman",
+"text": "Слушаюсь!"
+},
+{
+"id": "v_ru_los_2",
+"lang": "ru",
+"spk": "Viktor Eka",
+"text": "Вперёд!"
+},
+{
+"id": "v_ru_los_3",
+"lang": "ru",
+"spk": "Damjan Chapman",
+"text": "Шагом марш!"
+},
+{
+"id": "v_ru_an_1",
+"lang": "ru",
+"spk": "Viktor Eka",
+"text": "В атаку!"
+},
+{
+"id": "v_ru_an_2",
+"lang": "ru",
+"spk": "Damjan Chapman",
+"text": "Бей их!"
+},
+{
+"id": "v_ru_an_3",
+"lang": "ru",
+"spk": "Viktor Eka",
+"text": "Руби!"
+},
+{
+"id": "v_ru_halt_1",
+"lang": "ru",
+"spk": "Damjan Chapman",
+"text": "Стой!"
+},
+{
+"id": "v_ru_halt_2",
+"lang": "ru",
+"spk": "Viktor Eka",
+"text": "Держать строй!"
+},
+{
+"id": "v_ru_halt_3",
+"lang": "ru",
+"spk": "Damjan Chapman",
+"text": "Ни шагу назад!"
+},
+{
+"id": "v_ru_ruf_1",
+"lang": "ru",
+"spk": "Viktor Eka",
+"text": "Ура! Ура!"
+},
+{
+"id": "v_ru_ruf_2",
+"lang": "ru",
+"spk": "Damjan Chapman",
+"text": "За землю нашу!"
+},
+{
+"id": "v_ru_ruf_3",
+"lang": "ru",
+"spk": "Viktor Eka",
+"text": "С нами Бог!"
+},
+{
+"id": "v_ru_flucht_1",
+"lang": "ru",
+"spk": "Damjan Chapman",
+"text": "Бегите!"
+},
+{
+"id": "v_ru_flucht_2",
+"lang": "ru",
+"spk": "Viktor Eka",
+"text": "Спасайся!"
+},
+{
+"id": "v_tr_los_1",
+"lang": "tr",
+"spk": "Ilkin Urbano",
+"text": "Emredersin!"
+},
+{
+"id": "v_tr_los_2",
+"lang": "tr",
+"spk": "Eugenio Mataracı",
+"text": "İleri!"
+},
+{
+"id": "v_tr_los_3",
+"lang": "tr",
+"spk": "Ilkin Urbano",
+"text": "Yürüyün!"
+},
+{
+"id": "v_tr_an_1",
+"lang": "tr",
+"spk": "Eugenio Mataracı",
+"text": "Hücum!"
+},
+{
+"id": "v_tr_an_2",
+"lang": "tr",
+"spk": "Ilkin Urbano",
+"text": "Saldırın!"
+},
+{
+"id": "v_tr_an_3",
+"lang": "tr",
+"spk": "Eugenio Mataracı",
+"text": "Üzerlerine!"
+},
+{
+"id": "v_tr_halt_1",
+"lang": "tr",
+"spk": "Ilkin Urbano",
+"text": "Durun!"
+},
+{
+"id": "v_tr_halt_2",
+"lang": "tr",
+"spk": "Eugenio Mataracı",
+"text": "Safları sıklaştırın!"
+},
+{
+"id": "v_tr_halt_3",
+"lang": "tr",
+"spk": "Ilkin Urbano",
+"text": "Yerinizde kalın!"
+},
+{
+"id": "v_tr_ruf_1",
+"lang": "tr",
+"spk": "Eugenio Mataracı",
+"text": "Yiğitler, ileri!"
+},
+{
+"id": "v_tr_ruf_2",
+"lang": "tr",
+"spk": "Ilkin Urbano",
+"text": "Zafer bizim!"
+},
+{
+"id": "v_tr_ruf_3",
+"lang": "tr",
+"spk": "Eugenio Mataracı",
+"text": "Vur ha!"
+},
+{
+"id": "v_tr_flucht_1",
+"lang": "tr",
+"spk": "Ilkin Urbano",
+"text": "Kaçın!"
+},
+{
+"id": "v_tr_flucht_2",
+"lang": "tr",
+"spk": "Eugenio Mataracı",
+"text": "Geri çekilin!"
+},
+{
+"id": "v_pe_los_1",
+"lang": "tr",
+"spk": "Ilkin Urbano",
+"text": "Be çeşm, serdar!"
+},
+{
+"id": "v_pe_los_2",
+"lang": "tr",
+"spk": "Suad Qasim",
+"text": "Be piş!"
+},
+{
+"id": "v_pe_los_3",
+"lang": "tr",
+"spk": "Ilkin Urbano",
+"text": "Harekat!"
+},
+{
+"id": "v_pe_an_1",
+"lang": "tr",
+"spk": "Suad Qasim",
+"text": "Hamle!"
+},
+{
+"id": "v_pe_an_2",
+"lang": "tr",
+"spk": "Ilkin Urbano",
+"text": "Bezenid!"
+},
+{
+"id": "v_pe_an_3",
+"lang": "tr",
+"spk": "Suad Qasim",
+"text": "Betazid!"
+},
+{
+"id": "v_pe_halt_1",
+"lang": "tr",
+"spk": "Ilkin Urbano",
+"text": "İst!"
+},
+{
+"id": "v_pe_halt_2",
+"lang": "tr",
+"spk": "Suad Qasim",
+"text": "Saf bebendid!"
+},
+{
+"id": "v_pe_halt_3",
+"lang": "tr",
+"spk": "Ilkin Urbano",
+"text": "Paydar!"
+},
+{
+"id": "v_pe_ruf_1",
+"lang": "tr",
+"spk": "Suad Qasim",
+"text": "Piruzi!"
+},
+{
+"id": "v_pe_ruf_2",
+"lang": "tr",
+"spk": "Ilkin Urbano",
+"text": "Javid Şah!"
+},
+{
+"id": "v_pe_ruf_3",
+"lang": "tr",
+"spk": "Suad Qasim",
+"text": "İran! İran!"
+},
+{
+"id": "v_pe_flucht_1",
+"lang": "tr",
+"spk": "Ilkin Urbano",
+"text": "Fırar konid!"
+},
+{
+"id": "v_pe_flucht_2",
+"lang": "tr",
+"spk": "Suad Qasim",
+"text": "Begorizid!"
+},
+{
+"id": "v_ar_los_1",
+"lang": "ar",
+"spk": "Suad Qasim",
+"text": "أمرك يا سيدي!"
+},
+{
+"id": "v_ar_los_2",
+"lang": "ar",
+"spk": "Ilkin Urbano",
+"text": "إلى الأمام!"
+},
+{
+"id": "v_ar_los_3",
+"lang": "ar",
+"spk": "Suad Qasim",
+"text": "سيروا!"
+},
+{
+"id": "v_ar_an_1",
+"lang": "ar",
+"spk": "Ilkin Urbano",
+"text": "هجوم!"
+},
+{
+"id": "v_ar_an_2",
+"lang": "ar",
+"spk": "Suad Qasim",
+"text": "عليهم!"
+},
+{
+"id": "v_ar_an_3",
+"lang": "ar",
+"spk": "Ilkin Urbano",
+"text": "اضربوا!"
+},
+{
+"id": "v_ar_halt_1",
+"lang": "ar",
+"spk": "Suad Qasim",
+"text": "قفوا!"
+},
+{
+"id": "v_ar_halt_2",
+"lang": "ar",
+"spk": "Ilkin Urbano",
+"text": "اثبتوا!"
+},
+{
+"id": "v_ar_halt_3",
+"lang": "ar",
+"spk": "Suad Qasim",
+"text": "رصوا الصفوف!"
+},
+{
+"id": "v_ar_ruf_1",
+"lang": "ar",
+"spk": "Ilkin Urbano",
+"text": "النصر لنا!"
+},
+{
+"id": "v_ar_ruf_2",
+"lang": "ar",
+"spk": "Suad Qasim",
+"text": "يا أبطال!"
+},
+{
+"id": "v_ar_ruf_3",
+"lang": "ar",
+"spk": "Ilkin Urbano",
+"text": "إلى النصر!"
+},
+{
+"id": "v_ar_flucht_1",
+"lang": "ar",
+"spk": "Suad Qasim",
+"text": "اهربوا!"
+},
+{
+"id": "v_ar_flucht_2",
+"lang": "ar",
+"spk": "Ilkin Urbano",
+"text": "تراجعوا!"
+},
+{
+"id": "v_zh_los_1",
+"lang": "zh-cn",
+"spk": "Xavier Hayasaka",
+"text": "遵命！"
+},
+{
+"id": "v_zh_los_2",
+"lang": "zh-cn",
+"spk": "Kazuhiko Atallah",
+"text": "前进！"
+},
+{
+"id": "v_zh_los_3",
+"lang": "zh-cn",
+"spk": "Xavier Hayasaka",
+"text": "跟我来！"
+},
+{
+"id": "v_zh_an_1",
+"lang": "zh-cn",
+"spk": "Kazuhiko Atallah",
+"text": "杀！"
+},
+{
+"id": "v_zh_an_2",
+"lang": "zh-cn",
+"spk": "Xavier Hayasaka",
+"text": "冲啊！"
+},
+{
+"id": "v_zh_an_3",
+"lang": "zh-cn",
+"spk": "Kazuhiko Atallah",
+"text": "进攻！"
+},
+{
+"id": "v_zh_halt_1",
+"lang": "zh-cn",
+"spk": "Xavier Hayasaka",
+"text": "停！"
+},
+{
+"id": "v_zh_halt_2",
+"lang": "zh-cn",
+"spk": "Kazuhiko Atallah",
+"text": "守住！"
+},
+{
+"id": "v_zh_halt_3",
+"lang": "zh-cn",
+"spk": "Xavier Hayasaka",
+"text": "列阵！"
+},
+{
+"id": "v_zh_ruf_1",
+"lang": "zh-cn",
+"spk": "Kazuhiko Atallah",
+"text": "必胜！必胜！"
+},
+{
+"id": "v_zh_ruf_2",
+"lang": "zh-cn",
+"spk": "Xavier Hayasaka",
+"text": "杀敌报国！"
+},
+{
+"id": "v_zh_ruf_3",
+"lang": "zh-cn",
+"spk": "Kazuhiko Atallah",
+"text": "万胜！"
+},
+{
+"id": "v_zh_flucht_1",
+"lang": "zh-cn",
+"spk": "Xavier Hayasaka",
+"text": "快跑！"
+},
+{
+"id": "v_zh_flucht_2",
+"lang": "zh-cn",
+"spk": "Kazuhiko Atallah",
+"text": "撤退！撤退！"
+},
+{
+"id": "v_ja_los_1",
+"lang": "ja",
+"spk": "Kazuhiko Atallah",
+"text": "承知！"
+},
+{
+"id": "v_ja_los_2",
+"lang": "ja",
+"spk": "Xavier Hayasaka",
+"text": "進め！"
+},
+{
+"id": "v_ja_los_3",
+"lang": "ja",
+"spk": "Kazuhiko Atallah",
+"text": "行くぞ！"
+},
+{
+"id": "v_ja_an_1",
+"lang": "ja",
+"spk": "Xavier Hayasaka",
+"text": "かかれ！"
+},
+{
+"id": "v_ja_an_2",
+"lang": "ja",
+"spk": "Kazuhiko Atallah",
+"text": "突撃！"
+},
+{
+"id": "v_ja_an_3",
+"lang": "ja",
+"spk": "Xavier Hayasaka",
+"text": "討ち取れ！"
+},
+{
+"id": "v_ja_halt_1",
+"lang": "ja",
+"spk": "Kazuhiko Atallah",
+"text": "止まれ！"
+},
+{
+"id": "v_ja_halt_2",
+"lang": "ja",
+"spk": "Xavier Hayasaka",
+"text": "守りを固めよ！"
+},
+{
+"id": "v_ja_halt_3",
+"lang": "ja",
+"spk": "Kazuhiko Atallah",
+"text": "動くな！"
+},
+{
+"id": "v_ja_ruf_1",
+"lang": "ja",
+"spk": "Xavier Hayasaka",
+"text": "えいえいおう！"
+},
+{
+"id": "v_ja_ruf_2",
+"lang": "ja",
+"spk": "Kazuhiko Atallah",
+"text": "勝ちどきを上げよ！"
+},
+{
+"id": "v_ja_ruf_3",
+"lang": "ja",
+"spk": "Xavier Hayasaka",
+"text": "我に続け！"
+},
+{
+"id": "v_ja_flucht_1",
+"lang": "ja",
+"spk": "Kazuhiko Atallah",
+"text": "退け！退け！"
+},
+{
+"id": "v_ja_flucht_2",
+"lang": "ja",
+"spk": "Xavier Hayasaka",
+"text": "逃げろ！"
+},
+{
+"id": "v_ko_los_1",
+"lang": "ko",
+"spk": "Kazuhiko Atallah",
+"text": "예, 장군!"
+},
+{
+"id": "v_ko_los_2",
+"lang": "ko",
+"spk": "Xavier Hayasaka",
+"text": "전진하라!"
+},
+{
+"id": "v_ko_los_3",
+"lang": "ko",
+"spk": "Kazuhiko Atallah",
+"text": "나를 따르라!"
+},
+{
+"id": "v_ko_an_1",
+"lang": "ko",
+"spk": "Xavier Hayasaka",
+"text": "공격하라!"
+},
+{
+"id": "v_ko_an_2",
+"lang": "ko",
+"spk": "Kazuhiko Atallah",
+"text": "돌격!"
+},
+{
+"id": "v_ko_an_3",
+"lang": "ko",
+"spk": "Xavier Hayasaka",
+"text": "쳐라!"
+},
+{
+"id": "v_ko_halt_1",
+"lang": "ko",
+"spk": "Kazuhiko Atallah",
+"text": "멈춰라!"
+},
+{
+"id": "v_ko_halt_2",
+"lang": "ko",
+"spk": "Xavier Hayasaka",
+"text": "자리를 지켜라!"
+},
+{
+"id": "v_ko_halt_3",
+"lang": "ko",
+"spk": "Kazuhiko Atallah",
+"text": "대열을 맞춰라!"
+},
+{
+"id": "v_ko_ruf_1",
+"lang": "ko",
+"spk": "Xavier Hayasaka",
+"text": "승리하리라!"
+},
+{
+"id": "v_ko_ruf_2",
+"lang": "ko",
+"spk": "Kazuhiko Atallah",
+"text": "나라를 위하여!"
+},
+{
+"id": "v_ko_ruf_3",
+"lang": "ko",
+"spk": "Xavier Hayasaka",
+"text": "와! 와!"
+},
+{
+"id": "v_ko_flucht_1",
+"lang": "ko",
+"spk": "Kazuhiko Atallah",
+"text": "도망쳐라!"
+},
+{
+"id": "v_ko_flucht_2",
+"lang": "ko",
+"spk": "Xavier Hayasaka",
+"text": "후퇴하라!"
+},
+{
+"id": "v_hi_los_1",
+"lang": "hi",
+"spk": "Kumar Dahl",
+"text": "जो आज्ञा!"
+},
+{
+"id": "v_hi_los_2",
+"lang": "hi",
+"spk": "Suad Qasim",
+"text": "आगे बढ़ो!"
+},
+{
+"id": "v_hi_los_3",
+"lang": "hi",
+"spk": "Kumar Dahl",
+"text": "चलो!"
+},
+{
+"id": "v_hi_an_1",
+"lang": "hi",
+"spk": "Suad Qasim",
+"text": "आक्रमण!"
+},
+{
+"id": "v_hi_an_2",
+"lang": "hi",
+"spk": "Kumar Dahl",
+"text": "टूट पड़ो!"
+},
+{
+"id": "v_hi_an_3",
+"lang": "hi",
+"spk": "Suad Qasim",
+"text": "मारो!"
+},
+{
+"id": "v_hi_halt_1",
+"lang": "hi",
+"spk": "Kumar Dahl",
+"text": "रुको!"
+},
+{
+"id": "v_hi_halt_2",
+"lang": "hi",
+"spk": "Suad Qasim",
+"text": "डटे रहो!"
+},
+{
+"id": "v_hi_halt_3",
+"lang": "hi",
+"spk": "Kumar Dahl",
+"text": "पंक्ति बनाओ!"
+},
+{
+"id": "v_hi_ruf_1",
+"lang": "hi",
+"spk": "Suad Qasim",
+"text": "विजय हमारी है!"
+},
+{
+"id": "v_hi_ruf_2",
+"lang": "hi",
+"spk": "Kumar Dahl",
+"text": "जय हो!"
+},
+{
+"id": "v_hi_ruf_3",
+"lang": "hi",
+"spk": "Suad Qasim",
+"text": "वीरों, आगे!"
+},
+{
+"id": "v_hi_flucht_1",
+"lang": "hi",
+"spk": "Kumar Dahl",
+"text": "भागो!"
+},
+{
+"id": "v_hi_flucht_2",
+"lang": "hi",
+"spk": "Suad Qasim",
+"text": "पीछे हटो!"
+},
+{
+"id": "v_sw_los_1",
+"lang": "es",
+"spk": "Abrahan Mack",
+"text": "Ndiyo, bwana!"
+},
+{
+"id": "v_sw_los_2",
+"lang": "es",
+"spk": "Dionisio Schuyler",
+"text": "Mbele!"
+},
+{
+"id": "v_sw_los_3",
+"lang": "es",
+"spk": "Abrahan Mack",
+"text": "Twendeni!"
+},
+{
+"id": "v_sw_an_1",
+"lang": "es",
+"spk": "Dionisio Schuyler",
+"text": "Shambulia!"
+},
+{
+"id": "v_sw_an_2",
+"lang": "es",
+"spk": "Abrahan Mack",
+"text": "Piga! Piga!"
+},
+{
+"id": "v_sw_an_3",
+"lang": "es",
+"spk": "Dionisio Schuyler",
+"text": "Wapigeni!"
+},
+{
+"id": "v_sw_halt_1",
+"lang": "es",
+"spk": "Abrahan Mack",
+"text": "Simama!"
+},
+{
+"id": "v_sw_halt_2",
+"lang": "es",
+"spk": "Dionisio Schuyler",
+"text": "Shika mstari!"
+},
+{
+"id": "v_sw_halt_3",
+"lang": "es",
+"spk": "Abrahan Mack",
+"text": "Tulieni!"
+},
+{
+"id": "v_sw_ruf_1",
+"lang": "es",
+"spk": "Dionisio Schuyler",
+"text": "Ushindi!"
+},
+{
+"id": "v_sw_ruf_2",
+"lang": "es",
+"spk": "Abrahan Mack",
+"text": "Simba! Simba!"
+},
+{
+"id": "v_sw_ruf_3",
+"lang": "es",
+"spk": "Dionisio Schuyler",
+"text": "Tutashinda!"
+},
+{
+"id": "v_sw_flucht_1",
+"lang": "es",
+"spk": "Abrahan Mack",
+"text": "Kimbia!"
+},
+{
+"id": "v_sw_flucht_2",
+"lang": "es",
+"spk": "Dionisio Schuyler",
+"text": "Rudi nyuma!"
+},
+{
+"id": "v_na_los_1",
+"lang": "es",
+"spk": "Dionisio Schuyler",
+"text": "¡Quema, tecutli!"
+},
+{
+"id": "v_na_los_2",
+"lang": "es",
+"spk": "Abrahan Mack",
+"text": "¡Ma tiyacan!"
+},
+{
+"id": "v_na_los_3",
+"lang": "es",
+"spk": "Dionisio Schuyler",
+"text": "¡Xinechtocacan!"
+},
+{
+"id": "v_na_an_1",
+"lang": "es",
+"spk": "Abrahan Mack",
+"text": "¡Xicmictican!"
+},
+{
+"id": "v_na_an_2",
+"lang": "es",
+"spk": "Dionisio Schuyler",
+"text": "¡Yaoyotl!"
+},
+{
+"id": "v_na_an_3",
+"lang": "es",
+"spk": "Abrahan Mack",
+"text": "¡Xiquimanacan!"
+},
+{
+"id": "v_na_halt_1",
+"lang": "es",
+"spk": "Dionisio Schuyler",
+"text": "¡Ximoquetzacan!"
+},
+{
+"id": "v_na_halt_2",
+"lang": "es",
+"spk": "Abrahan Mack",
+"text": "¡Oncan xiecan!"
+},
+{
+"id": "v_na_ruf_1",
+"lang": "es",
+"spk": "Dionisio Schuyler",
+"text": "¡Tlatoani!"
+},
+{
+"id": "v_na_ruf_2",
+"lang": "es",
+"spk": "Abrahan Mack",
+"text": "¡Ocelotl! ¡Cuauhtli!"
+},
+{
+"id": "v_na_ruf_3",
+"lang": "es",
+"spk": "Dionisio Schuyler",
+"text": "¡Huitzilopochtli!"
+},
+{
+"id": "v_na_flucht_1",
+"lang": "es",
+"spk": "Abrahan Mack",
+"text": "¡Xicholocan!"
+}
+]
