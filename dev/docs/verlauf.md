@@ -497,3 +497,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v385
 - Flurstuecke je Saat versetzt, zertretene Erde vor der Mauer.
+
+## v386
+- Weltteilleiste richtet sich nach der Goldanzeige; weisse Flaechen der Stadtbausaetze (Stufe Leicht) begrenzt.
