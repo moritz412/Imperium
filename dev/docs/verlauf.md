@@ -458,3 +458,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v372
 - Sturm ab 1500: geboeschte Mauer mit Bastionen und Mauergeschuetzen, Graben mit Zugbruecke; nach einer Runde Belagerung steht eine Belagerungsbatterie in der Schanze bereit; Steinmauern aller Epochen broeckeln in zwei Stufen, bevor sie fallen. Test bresche_t.
+
+## v373
+- Nach Moritz' Bildern vom iPhone: Tafel schmaler, Hinweis einzeilig, Runde-Knopf neben der Leiste, Truppenkarten zum Wischen; Elefanten stehen auseinander; helle Flecken auf der Karte weg; Kielwasser richtig herum.
