@@ -500,3 +500,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v386
 - Weltteilleiste richtet sich nach der Goldanzeige; weisse Flaechen der Stadtbausaetze (Stufe Leicht) begrenzt.
+
+## v387
+- gegenschlag(): geborgte Wartezeit, keine zusaetzlichen Schlaege; ki(): letzte Einheit wartet nicht mehr auf Nachbarn (Schlacht endete sonst nie).
