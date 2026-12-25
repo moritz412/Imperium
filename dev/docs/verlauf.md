@@ -438,3 +438,7 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v366
 - Fehler aus dem Prüfbericht 25.12. behoben (Truppennamen in der Schlacht, 13 Kartenfiguren, Hagia Sophia, lose Grenzschlaufe, abgeschnittene Texte, Regen dezenter, weniger Belagerungsmeldungen). iPad nicht getestet.
+
+## v367
+- Namen je Volk und Epoche (VN_T, vnPool, asiaFull, nmDoppelt).
+- Entscheidungen 25.12.: Religion 1–5 wird gebaut (Konfessionskrieg, Papst als Akteur, Kreuzzug mit Folgen, Islam/Christentum mit zwei Seiten, Sunniten/Schiiten); Handel und Bündnisse über Glaubensgrenzen bleiben immer möglich, nichts absolut; kein Missionieren als Aufgabe. Stimmen: gut, aber mehr Film statt Hörbuch.
