@@ -16385,6 +16385,7 @@ const RUL_TRAITS={
 // v372 (24.12.): Sturm der Neuzeit: Bastionen, Belagerungsbatterie in der Schanze, Laufgraeben, sichtbar wachsende Bresche
 // v373 (24.12.): iPhone quer: schmalere Tafel, nichts liegt uebereinander, Truppenkarten zum Wischen; Elefanten mit Abstand; Karte ohne helle Flecken; Kielwasser richtig herum
 // v374 (24.12.): iPhone quer: Tafel verschwindet hinter geoeffneten Fenstern
+// v375 (24.12.): iPhone quer: Menueband und Tafel ruecken auf der Seite ohne Kamera-Insel an den Rand
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
@@ -31181,6 +31182,10 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
   else if(d.gwahl!=null){AUDIO.sfx('click');gehWahl(UI.sel);}});
 /* ===================== Oberfläche v248: Leiste rechts, Blatt, Inhaltsspalte, Rat ===================== */
 const KPMQ=matchMedia('(min-width:640px) and (max-height:599px) and (orientation:landscape)');   // Telefon quer
+// iPhone quer (v375): iOS meldet links und rechts denselben Sicherheitsrand, obwohl die Kamera-Insel nur auf einer Seite sitzt. Die freie Seite rückt an den Rand.
+function randSetzen(l,r,w){const st=document.documentElement.style;let L='',R='';if(KPMQ.matches&&l>30&&Math.abs(l-r)<2){if(w===90)R='14px';else if(w===-90||w===270)L='14px';}for(const[k,v]of[['--sal',L],['--sar',R]])v?st.setProperty(k,v):st.removeProperty(k);}
+function randSync(){try{const p=document.createElement('div');p.style.cssText='position:fixed;visibility:hidden;padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)';document.body.appendChild(p);const c=getComputedStyle(p),l=parseFloat(c.paddingLeft)||0,r=parseFloat(c.paddingRight)||0;p.remove();randSetzen(l,r,typeof window.orientation==='number'?window.orientation:screen.orientation?screen.orientation.angle:0);}catch(e){}}
+for(const e of['resize','orientationchange'])window.addEventListener(e,()=>{setTimeout(randSync,80);setTimeout(randSync,500);});randSync();
 {let alt=null;const _rs=renderSheet;renderSheet=function(){if(KPMQ.matches&&UI.mode!==alt){if(UI.mode==='idle')$('#sheet').classList.add('collapsed');alt=UI.mode;}return _rs.apply(this,arguments);};}   // Rat startet zugeklappt: erst die Karte
 const L2MQ=matchMedia('(min-width:900px) and (min-height:600px),(min-width:640px) and (max-height:599px) and (orientation:landscape)');
 function ratGross(){return L2MQ.matches;}
@@ -31411,7 +31416,7 @@ body.l2 #sheet{width:min(300px,37vw)}body.l2 #sheet .sfoto{height:126px;margin:0
 body.l2 #sheet .hun{left:calc(var(--sal) + min(300px,37vw) + 14px);right:calc(var(--sar) + 200px);bottom:8px;gap:4px}body.l2 #sheet .hu{height:92px;flex-basis:58px}body.l2 #sheet .hub{width:min(64px,122%);height:64px;top:-8px}.hunn{display:none}body.l2 #thSel{display:none}}
 /* Telefon quer, enger gesetzt (v373, Moritz' Bilder vom iPhone): schmale Tafel, nichts liegt übereinander, Truppenkarten zum Wischen */
 @media (min-width:640px) and (max-height:599px) and (orientation:landscape){
-body.l2{--shw:min(236px,29vw)}
+body.l2{--shw:min(236px,29vw)}body.l2 #rail{box-sizing:border-box!important}
 body.l2 #sheet{width:min(236px,29vw)!important;top:calc(var(--sat) + var(--sx,0px) + 52px)!important}
 body.l2 #sheet.collapsed{width:auto!important;max-width:min(236px,29vw);bottom:auto!important;min-height:0!important;height:auto!important}body.l2 #sheet.collapsed .sh-head{padding:3px 14px 3px 8px!important;min-height:36px!important}body.l2 #sheet.collapsed #shTitle{font-size:16px!important}
 body.l2 #sheet .hkopf,body.l2 #sheet .hkopf .hport{height:92px!important}body.l2 #sheet .hkt{padding:0 40% 6px 12px!important}body.l2 #sheet .hkt b{font-size:16px!important;line-height:1.05!important}
@@ -31420,12 +31425,12 @@ body.l2 #sheet:not(.collapsed):has(.hkopf,.sfoto) .sh-head{position:absolute!imp
 body.l2 #sheet .hzahl>*{padding:4px 0 4px 12px!important}body.l2 #sheet .hzahl b{font-size:15px!important}body.l2 #sheet .hzahl :is(small,span){font-size:11.5px!important}
 body.l2 #sheet .hb{padding:6px 7px!important;min-height:38px!important;grid-template-columns:17px 1fr!important;column-gap:6px!important}body.l2 #sheet .hb svg{width:17px!important;height:17px!important}body.l2 #sheet .hb b{font-size:12.5px!important}
 body.l2 #sheet .btn{min-height:36px!important;font-size:13px!important;padding:5px 9px!important}
-body.l2 #endMed{right:calc(var(--sar) + 88px)!important;width:104px!important;min-height:44px!important;padding:4px!important}
-body.l2 #sheet .hun{left:calc(var(--sal) + min(236px,29vw) + 14px)!important;right:calc(var(--sar) + 204px)!important;overflow-x:auto;overflow-y:hidden;padding:12px 2px 2px;bottom:6px;pointer-events:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x}body.l2 #sheet .hun::-webkit-scrollbar{display:none}
+body.l2 #endMed{right:calc(var(--sar) + 70px)!important;width:104px!important;min-height:44px!important;padding:4px!important}
+body.l2 #sheet .hun{left:calc(var(--sal) + min(236px,29vw) + 14px)!important;right:calc(var(--sar) + 186px)!important;overflow-x:auto;overflow-y:hidden;padding:12px 2px 2px;bottom:6px;pointer-events:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x}body.l2 #sheet .hun::-webkit-scrollbar{display:none}
 body.l2 #sheet .hu,body.l2 #sheet .hun.viel .hu{height:78px!important;flex:0 0 46px!important}body.l2 #sheet .hub{width:50px!important;height:50px!important;top:-6px!important}body.l2 #sheet .hu small{font-size:13px!important;padding:2px 0 4px!important}body.l2 #sheet .hum{margin:0 6px;height:3px}
-body.l2 #hint{left:auto!important;right:calc(var(--sar) + 88px)!important;top:calc(var(--sat) + var(--sx,0px) + 52px)!important;padding:2px 2px 2px 10px!important;gap:8px;font-size:13.5px!important;max-width:none}body.l2 #hint small{display:none!important}body.l2 #hint .btn{min-height:36px!important;padding:4px 10px!important;font-size:13px!important}
+body.l2 #hint{left:auto!important;right:calc(var(--sar) + 70px)!important;top:calc(var(--sat) + var(--sx,0px) + 52px)!important;padding:2px 2px 2px 10px!important;gap:8px;font-size:13.5px!important;max-width:none}body.l2 #hint small{display:none!important}body.l2 #hint .btn{min-height:36px!important;padding:4px 10px!important;font-size:13px!important}
 body.l2:has(#modal.blatt:not([hidden])) :is(#sheet,#hint,#northBtn){visibility:hidden}
-body.l2 #northBtn{right:calc(var(--sar) + 88px)!important;top:auto!important;bottom:calc(var(--sab)*.4 + 62px)!important;width:40px;height:40px;min-width:0}
+body.l2 #northBtn{right:calc(var(--sar) + 70px)!important;top:auto!important;bottom:calc(var(--sab)*.4 + 62px)!important;width:40px;height:40px;min-width:0}
 }
 
 /* Weiche Ränder und Papierton (Spieltest 23.12.: „zu clean, harte Ränder, wie darübergelegt“) */

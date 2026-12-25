@@ -464,3 +464,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v374
 - iPhone quer: Tafel und Hinweis sind weg, solange ein Fenster offen ist.
+
+## v375
+- iPhone quer: Die Seite ohne Kamera-Insel rueckt an den Rand (randSetzen/randSync), wechselt beim Drehen mit.
