@@ -442,3 +442,7 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 ## v367
 - Namen je Volk und Epoche (VN_T, vnPool, asiaFull, nmDoppelt).
 - Entscheidungen 25.12.: Religion 1–5 wird gebaut (Konfessionskrieg, Papst als Akteur, Kreuzzug mit Folgen, Islam/Christentum mit zwei Seiten, Sunniten/Schiiten); Handel und Bündnisse über Glaubensgrenzen bleiben immer möglich, nichts absolut; kein Missionieren als Aufgabe. Stimmen: gut, aber mehr Film statt Hörbuch.
+
+## v368
+- Religion 1–5 (Block vor kirHtml: papst*, konf*, kz*, beg*, GL_EV, VREL_T, refoRound). Test relig_t.js 19/19. Osmanen 1510, 26 Runden Bot: Ordnung stabil, Glaubenskrieg ausgebrochen.
+- Bilder ev_predigt, hs_judaea: Menschen in moderner Kleidung, am PC neu.
