@@ -470,3 +470,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v376
 - Schlachtfiguren neu gebacken (reife Koepfe, matte Farben, Schmutz), Bewegungen geglaettet (glatt.py: das rechte Bein sprang bisher bei jedem Doppelschritt), Front aufziehen (halten und Linie), Reiteraufprall, Marschstaub, Laub zwischen Kamera und Truppen loest sich auf. Test front_t.
+
+## v377
+- Knopf Blick: Feldherrenblick von oben, dann mitten bei der gewaehlten Einheit, dann zurueck; Paare ringen kurz Schild an Schild; Halten wird an der Beruehrungszeit gemessen. Test blick_t. Enthaelt v376.
