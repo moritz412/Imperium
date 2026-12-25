@@ -479,3 +479,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v379
 - Inselstaedte (Dahlak, Orkney, Jamaika, Puerto Rico, Sansibar, Molukken, Ezo) stehen auf einem eigenen Eiland mit Strand und Brandung.
+
+## v380
+- Stadtbilder (Tafel, Reich) waren fast schwarz: Bildpuffer hatte keinen Stempelpuffer. Behoben, Heere und Fahnen im Bild ausgeblendet.

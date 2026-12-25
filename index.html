@@ -16449,6 +16449,7 @@ const RUL_TRAITS={
 // v377 (24.12.): Neue Soldaten (erwachsene Gesichter, matte Farben, Schmutz), fluessiger Gang, Front aufziehen, Blick von oben und mittendrin, Ringen Schild an Schild, wuchtigerer Reiteraufprall, mehr Staub
 // v378 (24.12.): Belagerungsspuren vor der Mauer; Laub gibt den Blick auf Truppen frei, Waldschatten heller
 // v379 (24.12.): Inselstaedte wie Dahlak, Orkney und Jamaika stehen auf einem Eiland mit Strand und Brandung statt im Wasser
+// v380 (24.12.): Stadtbilder in Tafel und Reichsuebersicht zeigen die Stadt wieder hell und klar, ohne Heere im Bild
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
@@ -24844,7 +24845,7 @@ function tokAttack(a,ti,cb){const t=a&&TOK.get(a.id);if(REDUCED||!t||!t.mg||!t.a
   requestAnimationFrame(step);}
 /* Kartenfiguren (23.12., Spieltest „altes Design, zu pixelig“): dieselben Figuren wie in der Schlacht, eingefroren gebacken (pc/kartenfiguren/backen.py -> proto/kf).
    Ein InstancedMesh je Paket, Gehen über eine Versatz-Textur mit sechs Haltungen, Volksfarbe über die Maske im Alphakanal. */
-const KF=(()=>{const K={},W=6,CAPN=150,G=new THREE.Group();scene.add(G);const DIR='proto/kf/',SC=ARMY_SC*1.4;let an=true,kampL=0;
+const KF=(()=>{const K={},W=6,CAPN=150,G=new THREE.Group();G.name='heerfig';scene.add(G);const DIR='proto/kf/',SC=ARMY_SC*1.4;let an=true,kampL=0;
   const b64=(s,T)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return T?new T(u.buffer):u;};
   const neu=()=>{for(const t of TOK.values())t.mk=null;try{if(S&&!BATTLE)syncTokens();}catch(e){}needRender=3;};
   let KD=null,EH=null;const kamp=()=>{if(EH)return true;if(!kampL){kampL=1;fetch('proto/einheiten_kampagne.json').then(r=>r.ok?r.json():null).then(j=>{if(j){KD=j;EH=schlachtKern({nurPaket:j});neu();}else an=false;}).catch(()=>{an=false;neu();});}return false;};
@@ -24888,7 +24889,7 @@ const KF=(()=>{const K={},W=6,CAPN=150,G=new THREE.Group();scene.add(G);const DI
 /* Lebende Heerfiguren (23.12.): die Schlachtfiguren (proto/figuren: Pakete f2_ und Bewegungen b2_) mit Skelettbewegung nah an der Kamera – schlanke Kartenfassung
    außerhalb des Schlachtkerns. Feldherr zu Pferd, Standartenträger, lockere Gruppe (zwei reden, einer stützt sich); eigener Zeitversatz je Figur.
    Fern, bei „leicht“ oder reduzierter Bewegung zeichnet wie bisher KF. */
-const HEER=(()=>{const G=new THREE.Group();scene.add(G);const DIR='proto/figuren/',CAPI=64,FERN=8,MAXH=10,SC=ARMY_SC*1.4;
+const HEER=(()=>{const G=new THREE.Group();G.name='heerfig';scene.add(G);const DIR='proto/figuren/',CAPI=64,FERN=8,MAXH=10,SC=ARMY_SC*1.4;
   const b64=(s,T)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return T?new T(u.buffer):u;};
   const SKIN=`attribute vec4 aBone;attribute vec4 aWeight;attribute vec4 aAnim;attribute vec4 aAlt;attribute vec3 aLoop;uniform highp sampler2D uAnim;uniform vec2 uGr;
 vec4 bT(float b,float r,float k){return texture2D(uAnim,vec2((b*4.0+k+0.5)/uGr.x,(r+0.5)/uGr.y));}
@@ -31321,9 +31322,9 @@ function ratFuellen(){const k=$('#ratK');if(!k||!ratGross()||!S||$('#sheet').hid
 // Bild der Stadt: Blick schräg über die eigene Kartenlandschaft (kein Archivbild), je Provinz, Epoche, Größe, Jahreszeit und Wetter einmal gerendert
 const SFOTO=new Map(),SF_W=744,SF_H=330;let SF_RT=null,SF_CAM=null;
 function stadtFoto(pi){const c=CITY[pi];if(!c||!c.dio||!isKnown(pi))return null;const key=pi+'|'+c.ksig+'|'+season()+'|'+wetterVon(pi);if(SFOTO.has(key))return SFOTO.get(key);
-  if(!SF_RT){SF_RT=new THREE.WebGLRenderTarget(SF_W,SF_H);SF_CAM=new THREE.PerspectiveCamera(30,SF_W/SF_H,.02,60);}
+  if(!SF_RT){SF_RT=new THREE.WebGLRenderTarget(SF_W,SF_H,{stencilBuffer:true});/* ohne Stempelpuffer stapeln sich die flachen Schatten bis schwarz */SF_CAM=new THREE.PerspectiveCamera(30,SF_W/SF_H,.02,60);}
   const g=c.g.position,m=c.dio.position,x=g.x+m.x,z=g.z+m.z,W=c.dio.scale.x,y=Math.max(0,heightAt(x,z)),weg=[];
-  const aus=o=>{if(o&&o.visible){o.visible=false;weg.push(o);}};for(const t of TOK.values())aus(t.g);for(const t of FLT.values())aus(t.g);aus(c.flag);aus(c.pole);if(c.gnd)c.gnd.visible=true;
+  const aus=o=>{if(o&&o.visible){o.visible=false;weg.push(o);}};for(const t of TOK.values())aus(t.g);for(const t of FLT.values())aus(t.g);aus(FAHNE.G);for(const o of scene.children)if(o.name==='heerfig')aus(o);aus(c.flag);aus(c.pole);if(c.gnd)c.gnd.visible=true;
   SF_CAM.position.set(x+W*.25,y+W*.78,z+W*1.75);SF_CAM.lookAt(x,y+W*.02,z);SF_CAM.updateMatrixWorld();
   const fog=[scene.fog.near,scene.fog.far,TU.fogNear.value,TU.fogFar.value],pr=needRender;let cv=null;
   try{scene.fog.near=TU.fogNear.value=4;scene.fog.far=TU.fogFar.value=14;renderer.setRenderTarget(SF_RT);renderer.clear();renderer.render(scene,SF_CAM);const b=new Uint8Array(SF_W*SF_H*4);renderer.readRenderTargetPixels(SF_RT,0,0,SF_W,SF_H,b);
