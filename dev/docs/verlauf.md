@@ -446,3 +446,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 ## v368
 - Religion 1–5 (Block vor kirHtml: papst*, konf*, kz*, beg*, GL_EV, VREL_T, refoRound). Test relig_t.js 19/19. Osmanen 1510, 26 Runden Bot: Ordnung stabil, Glaubenskrieg ausgebrochen.
 - Bilder ev_predigt, hs_judaea: Menschen in moderner Kleidung, am PC neu.
+
+## v369
+- Nachgeschichte (Block vor kirHtml: naVor/naNach, NA_EV, ruhmPlus, zeichenFaellt, newGeneral-Reserve S.genRes). Test nach_t.js 9/9.

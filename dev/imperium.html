@@ -16325,6 +16325,7 @@ const RUL_TRAITS={
 // v366 (24.12.): Fehler aus dem Pruefbericht: Truppen heissen in der Schlacht wie in der Kampagne, 13 fehlende Kartenfiguren, Hagia Sophia an der Stadt, lose Grenzschlaufen weg, Texte nicht mehr abgeschnitten, Regen dezenter, Belagerungsmeldung nicht jede Runde.
 // v367 (24.12.): Eigene Namen je Volk und Epoche fuer Generaele, Hof, Statthalter, Familien; Herrscherhaeuser und Herrscher um 300 v. Chr. passend.
 // v368 (24.12.): Religion als Machtpolitik: grosser Glaubenskrieg mit zwei Lagern, Papst als Person mit Konklave, Kreuzzug mit Folgen, Begegnungen zwischen Religionen, Sunniten und Schiiten; Staatsreligionen der Startwelten berichtigt.
+// v369 (24.12.): Nachgeschichte der Schlacht: gefangene Feldherren (Loesegeld, freilassen, anwerben, hinrichten) mit spaeteren Folgen; Heeresruhm in drei Stufen mit Beinamen und Feldzeichen.
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
@@ -19888,6 +19889,7 @@ function chainPush(f,nx){if(!nx)return;S.chainQ=S.chainQ||[];S.chainQ.push({id:n
 function quietStart(){return!!S&&S.wsT!=null&&S.turn-S.wsT<2;}
 function runEvents(done){
   if(HINTER_Q.length&&!S.mp){hinterAngebot(()=>runEvents(done));return;}
+  if(S.naQ&&S.naQ.length&&alive(S.player)){naZeigen(()=>runEvents(done));return;}
   const q=[],e=ep(),qs=quietStart();
   for(const H of (S.scen||qs?[]:HIST)){
     if(H.chain||H.ep!==e||S.events[H.id]||S.turn-S.epochTurn<H.after)continue;
@@ -20676,7 +20678,7 @@ const VREL_W=new Set(['osmanen','safawiden','seldschuken','cordoba','mamluken','
 function volkGlaubeRound(){if(!glOn()||S.turn!==S.epochTurn+1||S.worldStart===ep())return;for(const f of PLAYABLE)if(S.fac[f]&&alive(f)&&!isHumanP(f)&&VREL_W.has(facPid(f))&&(VREL[ep()]||{})[facPid(f)]!==facRel(f))volksGlaube(f,ep(),.5);faithReset();}
 const kurzN=f=>FACTIONS[f].name.replace(/^(Königreich|Republik|Kurfürstentum|Herzogtum|Großfürstentum) /,'');
 let GL_VOR=-1;function glBilder(){if(GL_VOR===ep()||ep()<1||ep()>3)return;GL_VOR=ep();try{for(const k in GL_EV)heroImg(GL_EV[k].img,0,false);}catch(e){}}   // Bildpakete früh laden, sonst zeigt das erste Fenster das Ersatzbild
-function glRunde(){glBilder();try{volkGlaubeRound();refoRound();}catch(e){console.warn('Glaube der Völker',e);}try{papstRound();}catch(e){console.warn('Papst',e);}try{konfRound();}catch(e){console.warn('Glaubenskrieg',e);}try{kzRound();}catch(e){console.warn('Kreuzzug',e);}try{begRound();}catch(e){console.warn('Begegnung',e);}}
+function glRunde(){glBilder();try{naRound();}catch(e){console.warn('Nachgeschichte',e);}try{volkGlaubeRound();refoRound();}catch(e){console.warn('Glaube der Völker',e);}try{papstRound();}catch(e){console.warn('Papst',e);}try{konfRound();}catch(e){console.warn('Glaubenskrieg',e);}try{kzRound();}catch(e){console.warn('Kreuzzug',e);}try{begRound();}catch(e){console.warn('Begegnung',e);}}
 const glPi=(f,v,d)=>{S.fac[f].piety=clamp(pietyOf(f)+v,0,100);if(d)polV(f,'klerus',d);};
 function polV(f,k,v){try{if(polOn(f)){const Q=polOf(f);Q[k]=clamp(Q[k]+v,0,100);}}catch(e){}}
 const cName=pi=>PROV_DEF[pi].city||PROV_DEF[pi].name;
@@ -20751,6 +20753,89 @@ function glEvents(){const out=[];if(!S.glQ||!S.glQ.length)return out;for(const x
   out.push({E:{id:'gl_'+x.k,img:E.img,eb:E.eb,title:()=>E.title(c),text:()=>E.text(c),opts:O},ctx:{}});}catch(e){console.warn('Religion',x.k,e);}}return out;}
 function papstHtml(f){const A=papstVon();if(!A)return'';const Z=PAPST_Z[A.z];return`<p class="note"><b>Papst ${esc(A.n)}</b>, ${Z.n}${A.lieb===f?', dir zu Dank verpflichtet':''}. ${Z.d}</p>`;}
 function konfHtml(){const K=S.konf;if(!K||K.ende)return'';const z=l=>`<b>${LAGER[l]}</b>: ${konfMit(l).map(NFg).join(', ')||'niemand mehr'} · ${K.sco[l]} ${K.sco[l]===1?'Eroberung':'Eroberungen'}`;return`<h3>Der große Glaubenskrieg</h3><div class="siegebox">${z('christ')}<br>${z('evang')}<small>${K.mem[S.player]?`Du kämpfst für ${ligaDie(K.mem[S.player])}: Angriff +8 % gegen das andere Lager.`:'Du bist neutral.'}</small></div>`;}
+
+/* ===================== NACHGESCHICHTE DER SCHLACHT (v369, 25.12.): gefangene Feldherren und Heeresruhm =====================
+   Nur Folgen, die der Spieler selbst entscheidet; die KI entscheidet still nach einfachen Regeln. Nicht in Geschichten, nicht im Mehrspieler. */
+const naOn=()=>!!S&&!S.scen&&!S.mp&&!S.over;
+function naPush(k,ctx){(S.naQ=S.naQ||[]).push({k,ctx});}
+const gefPreis=g=>Math.round((90+70*g.lvl)*G());
+const vorN=n=>String(n).split(' ')[0];
+// ---- Reserve: freigekaufte oder angeworbene Feldherren führen das nächste Heer ----
+{const _n=newGeneral;newGeneral=function(f){const R=S&&S.genRes&&S.genRes[f];if(R)for(let i=0;i<R.length;i++)if(R[i].e===ep()){const g=R.splice(i,1)[0];return g;}return _n.apply(this,arguments);};}
+function genEinsatz(f,g){   // führt sofort das Heer mit dem schwächsten Feldherrn, wenn er besser ist; der alte geht in die Reserve
+  const L=S.armies.filter(a=>a.f===f&&a.units.length&&!a.boat).sort((p,q)=>genOf(p).lvl-genOf(q).lvl),a=L.find(x=>!genOf(x).leg&&!genOf(x).fam&&genOf(x).lvl<g.lvl);S.genRes=S.genRes||{};const R=S.genRes[f]=S.genRes[f]||[];
+  if(!a){R.push(g);return null;}const alt=a.gen;a.gen=g;if(alt.lvl>1){alt.e=ep();R.push(alt);}return a;}
+function genZeuge(g,f){const o={n:g.n,lvl:g.lvl,xp:g.xp,tr:(g.tr||[]).slice(),e:g.e,face:g.face|0};if(g.dd)o.dd=g.dd;if(f)o.von=f;return o;}
+// ---- Schlachtausgang beobachten ----
+function naVor(L){return L.filter(a=>a&&a.units&&a.units.length&&a.f!=='horde'&&a.f!=='frei').map(a=>({id:a.id,f:a.f,g:genOf(a),n:a.name,r:a.ruhm?Object.assign({},a.ruhm):null,m:armyMen(a),b:a.nameB}));}
+function naNach(V,sieger,ort,I){if(!naOn()||!sieger||!alive(sieger))return;const me=S.player;
+  for(const v of V){if(v.f===sieger)continue;const a=getArmy(v.id),weg=!a||!a.units.length;
+    if(weg&&v.r&&v.r.s>0)zeichenFaellt(v,sieger,ort);
+    if(sieger==='horde'||sieger==='frei'||I.tot===v.f||v.g.fam||v.g.leg||!alive(v.f))continue;
+    if(I.gef||Math.random()>(weg?.55:.1))continue;I.gef=1;const g=genZeuge(v.g,v.f);if(!weg&&a.gen===v.g)a.gen=newGeneral(a.f);
+    if(sieger===me)naPush('gefangen',{g,von:v.f,ort});
+    else if(v.f===me){const q=Math.random();if(q<.2){genEinsatz(me,g);addLog(`${g.n} geriet bei ${ort} in Gefangenschaft. ${FACTIONS[sieger].name} lässt ihn ohne Lösegeld ziehen.`,true,'good');relAdd(me,sieger,6,'Feldherr freigelassen');}else naPush('verloren',{g,bei:sieger,ort});}
+    else if(Math.random()<.25)relAdd(v.f,sieger,-10,'Feldherr hingerichtet');}}
+{const _c=concludeAttack;concludeAttack=function(ctx,win){let V=null,wer=null,ort='';try{if(naOn()){V=naVor([ctx.a,...ctx.defArmies]);const o=S.prov[ctx.ti].owner;wer=win?ctx.a.f:(ctx.defArmies.find(d=>d.units.length)||{}).f||o;ort=PROV_DEF[ctx.ti].city||PROV_DEF[ctx.ti].name;}}catch(e){}
+  const res=_c.apply(this,arguments);
+  try{if(V){const I={};if(ctx.eschGen&&eschFeldherr)for(let s=0;s<2;s++){const f=eschFeldherr[s];if(f&&!f.lebt)I.tot=s===0?S.player:(ctx.a.f===S.player?res.defF:ctx.a.f);}
+    const q=res.att/Math.max(1,res.def);if(win&&ctx.a.units.length)ruhmPlus(ctx.a,1+(q<.95?1:0)+(res.captured&&res.defF!=='frei'?1:0),{ort,er:res.captured,un:q<.95});
+    if(!win)for(const d of ctx.defArmies)if(d.units.length)ruhmPlus(d,1+(q>1.05?1:0),{ort,un:q>1.05,ab:1});
+    naNach(V,wer,ort,I);}}catch(e){console.warn('Nachgeschichte',e);}return res;};}
+{const _a=ambushFolge;ambushFolge=function(x,e,win){let V=null;const ort=PROV_DEF[e.p].name;try{if(naOn())V=naVor([x,e]);}catch(er){}const r=_a.apply(this,arguments);try{if(V){const s=win?x:e;if(s.units.length)ruhmPlus(s,1,{ort,hi:win});naNach(V,s.f,ort,{});}}catch(er){console.warn('Nachgeschichte',er);}return r;};}
+// ---- Heeresruhm: drei Stufen, Beiname vom Spieler gewählt, geht mit dem Heer unter ----
+const RUHM_AB=[0,4,9,16],RUHM_N=['','Bewährt','Berühmt','Legendär'],RUHM_FX=['','Moral +4, Angriff und Verteidigung +2 %','Moral +8, Angriff und Verteidigung +4 %','Moral +12, Angriff und Verteidigung +6 %'];
+const ruhmS=a=>a&&a.ruhm&&naOn()?a.ruhm.s|0:0;
+{const _g=genFx;genFx=function(a,k){const v=_g.apply(this,arguments),s=ruhmS(a);return!s?v:k==='mor'?v+4*s:k==='atk'||k==='def'?v+.02*s:v;};}
+function beiNamen(a,I){const g=genOf(a),L=[];if(I.un)L.push('die Unbeugsamen','die Todesverächter');if(I.er)L.push('die Mauerbrecher',`die Eroberer von ${I.ort}`);if(I.ab)L.push('die Standhaften',`die Wacht von ${I.ort}`);if(I.hi)L.push('die Schatten');
+  if(a.units.filter(u=>u.r==='cav').length>=a.units.length*.45)L.push(ep()>=1?'die Donnerreiter':'die Sturmreiter');if(a.units.filter(u=>u.r==='art').length>=2)L.push('die Donnerer');L.push(`die Sieger von ${I.ort}`,`die Männer des ${vorN(g.n)}`,'die Eisernen','die Grauen','die Wölfe');
+  const used=new Set(S.armies.map(x=>x.ruhm&&x.ruhm.n));return[...new Set(L)].filter(n=>!used.has(n)).slice(0,3);}
+function ruhmName(a,n){if(!a.nameB)a.nameB=a.name;a.ruhm.n=n;a.name=`${a.nameB} „${n}“`;}
+function ruhmPlus(a,v,I){if(!naOn()||a.f==='horde'||a.f==='frei')return;const R=a.ruhm||(a.ruhm={p:0,s:0});R.p+=v;let s=0;for(let k=1;k<4;k++)if(R.p>=RUHM_AB[k])s=k;if(s<=R.s)return;R.s=s;
+  if(a.f===S.player){if(s===1)naPush('ruhm',{id:a.id,w:beiNamen(a,I),ort:I.ort});else addLog(`${a.name}: Der Ruf dieses Heeres eilt ihm voraus. Es gilt jetzt als ${RUHM_N[s].toLowerCase()} (${RUHM_FX[s]}).`,true,'good');}
+  else if(s===1){ruhmName(a,beiNamen(a,I)[0]);if(knows(a.f)&&atWar(a.f,S.player))addLog(`Man spricht von einem Heer aus ${FACTIONS[a.f].name}: ${a.name}.`,true,'info');}}
+function ruhmHtml(a){const R=a.ruhm;if(!naOn()||!R||!R.p)return'';const nx=RUHM_AB[(R.s|0)+1],v0=RUHM_AB[R.s|0];return`<div class="polrow mid"><div class="polh"><span class="pico">⚑</span><b>${R.s?RUHM_N[R.s]+'es Heer':'Heer ohne Namen'}</b><span class="pbar"><i style="width:${nx?Math.round((R.p-v0)/(nx-v0)*100):100}%"></i></span></div><small>${R.s?RUHM_FX[R.s]+'. ':''}${nx?'Siege bringen Ruhm, besonders gegen eine Übermacht.':'Mehr Ruhm kann ein Heer nicht erwerben.'}${R.s?' Geht das Heer unter, ist auch sein Feldzeichen verloren.':''}</small></div>`;}
+// Feldzeichen: verloren mit dem Heer, zurückzuholen durch einen Sieg über den Besitzer
+function zeichenFaellt(v,sieger,ort){const me=S.player,n=v.n;if(sieger==='horde'||sieger==='frei')return;S.zeichen=(S.zeichen||[]).filter(z=>alive(z.von)&&alive(z.bei)).slice(-11);S.zeichen.push({n,von:v.f,bei:sieger,t:S.turn,ort});
+  if(v.f===me){addMod(me,'order',-1,8,'Verlorenes Feldzeichen');addLog(`${n} ist bei ${ort} untergegangen. ${FACTIONS[sieger].name} führt das Feldzeichen als Beute nach Hause (Ordnung −1 für 8 Runden). Ein Sieg über sie kann es zurückbringen.`,true,'bad');try{chronAdd('lost',`${n} vernichtet, das Feldzeichen verloren`);}catch(e){}}
+  else if(sieger===me){addMod(me,'order',1,8,'Erbeutetes Feldzeichen');addLog(`${n} ist vernichtet. Das Feldzeichen wird in deiner Hauptstadt gezeigt (Ordnung +1 für 8 Runden).`,true,'good');try{chronAdd('win',`Feldzeichen erbeutet: ${n}`);}catch(e){}}}
+{const _n=naNach;naNach=function(V,sieger){const r=_n.apply(this,arguments);try{if(naOn()&&S.zeichen&&sieger===S.player){const me=S.player,vb=new Set(V.map(v=>v.f)),z=S.zeichen.find(q=>q.von===me&&vb.has(q.bei)&&S.turn>q.t);if(z&&Math.random()<.5){S.zeichen.splice(S.zeichen.indexOf(z),1);addMod(me,'order',2,10,'Feldzeichen zurückgeholt');addLog(`Unter der Beute liegt ein altes Tuch: das Feldzeichen von ${z.n}, verloren bei ${z.ort}. Es kehrt heim (Ordnung +2 für 10 Runden).`,true,'good');try{chronAdd('win',`Feldzeichen von ${z.n} zurückgeholt`);}catch(e){}}}}catch(e){}return r;};}
+// ---- Spätere Folgen ----
+function naRound(){if(!naOn())return;const me=S.player,Q=S.naSpaet||[];S.naSpaet=Q.filter(q=>q.at>S.turn);for(const q of Q)if(q.at<=S.turn&&alive(q.f))naPush(q.k,q);if(S.gefTot)for(const f in S.gefTot)if(S.turn-S.gefTot[f]>30||!alive(f))delete S.gefTot[f];}
+function naSpaeter(k,o,a,b){(S.naSpaet=S.naSpaet||[]).push(Object.assign({k,at:S.turn+a+Math.floor(Math.random()*(b-a+1))},o));}
+{const _g=grollParts;grollParts=function(f,me){const P=_g.apply(this,arguments);if(S.gefTot&&S.gefTot[f]!=null&&me===S.player&&alive(f))P.push(['Hingerichteter Feldherr',18,'gef']);return P;};}
+const treuT=g=>{let h=0;for(const c of g.n)h=(h*31+c.charCodeAt(0))%997;return(h%100)/100;};   // je Mann fest, damit ein zweiter Blick nichts ändert
+const NA_EV={
+ ruhm:{img:'ev_triumph',eb:'Heer',ok:c=>{const a=getArmy(c.id);return!!a&&a.units.length&&a.ruhm&&!a.ruhm.n;},title:()=>'Ein Heer bekommt einen Namen',text:c=>{const a=getArmy(c.id);return`Nach ${c.ort} sitzen die Männer von ${a.name} am Feuer, und zum ersten Mal reden sie nicht vom Heimweg. Sie wollen einen Namen auf dem Feldzeichen. ${genOf(a).n} fragt, was darauf stehen soll.`;},
+  mk:c=>c.w.map((n,i)=>({label:n[0].toUpperCase()+n.slice(1),desc:()=>i===0?`${RUHM_N[1]}es Heer: ${RUHM_FX[1]}. Der Name bleibt, solange das Heer besteht`:'Derselbe Ruhm, ein anderes Wort auf dem Tuch',fx:()=>{const a=getArmy(c.id);if(a){ruhmName(a,n);try{chronAdd('win',`${a.nameB} heißt nun „${n}“`);}catch(e){}}}}))},
+ gefangen:{img:'war_frieden',eb:'Nach der Schlacht',ok:c=>alive(c.von),title:c=>`${c.g.n} ist dein Gefangener`,text:c=>`Sie bringen ihn ohne Helm, den Arm in einer Schlinge. ${c.g.lvl>=3?`Den Namen ${c.g.n} kennt jeder deiner Soldaten, und keiner sagt ihn freundlich.`:`Er kämpfte für ${kurzN(c.von)}, bis bei ${c.ort} kein Heer mehr da war, das er führen konnte.`} ${treuT(c.g)<.45?'Er mustert deine Truppen lange, wie jemand, der rechnet.':'Er sieht an dir vorbei, als wärst du nicht im Raum.'}`,
+  mk:c=>{const p=Math.max(0,Math.min(gefPreis(c.g),Math.round(S.fac[c.von].gold*.5))),O=[];const f0=FACTIONS[c.von].name;
+   O.push({label:'Lösegeld verlangen',desc:()=>p>=glG(40)?`Sein Hof bietet ${p} Gold. Er kehrt zurück und wird wieder gegen dich reiten`:'Sein Hof hat kaum noch Gold. Viel wird nicht kommen',fx:f=>{S.fac[c.von].gold-=p;S.fac[f].gold+=p;gefHeim(c);addLog(`${f0} zahlt ${p} Gold für ${c.g.n}.`,true,'good');}});
+   O.push({label:'Freilassen, mit seinem Schwert',desc:()=>'Kein Gold. Ein Mann wie er vergisst so etwas nicht, und sein Hof auch nicht',fx:f=>{gefHeim(c);relAdd(f,c.von,14,'Feldherr freigelassen');trustAdd(f,4,'Ritterlich gegen Gefangene');naSpaeter('schuld',{f:c.von,g:c.g},6,12);}});
+   O.push({label:'Ihm ein Kommando anbieten',desc:()=>`Stufe ${c.g.lvl}: ${c.g.tr.map(t=>GEN_TRAITS[t]?GEN_TRAITS[t].n:'').filter(Boolean).join(', ')||'ohne besondere Gabe'}. Er kann ablehnen, und sein alter Herr wird toben`,fx:f=>{relAdd(f,c.von,-12,'Feldherr abgeworben');if(treuT(c.g)<.45){const a=genEinsatz(f,Object.assign({},c.g,{von:undefined,fremd:c.von}));addLog(`${c.g.n} tritt in deinen Dienst${a?` und führt ${a.name}`:' und wartet auf ein Heer'}.`,true,'good');naSpaeter('heimruf',{f:c.von,g:c.g},7,14);}else{addLog(`${c.g.n} lehnt ab. „Ich habe schon einen Herrn.“ Ein paar Tage später ist er verschwunden, mit einem deiner besten Pferde.`,true,'bad');gefHeim(c);}}});
+   O.push({label:'Hinrichten',desc:()=>'Deine Soldaten jubeln: Angriff +5 % für 6 Runden. Sein Volk wird es dir nie verzeihen, andere Höfe trauen dir weniger',fx:f=>{addMod(f,'atk',.05,6,'Der Feldherr des Feindes ist tot');relAdd(f,c.von,-30,'Feldherr hingerichtet');trustAdd(f,-8,'Hinrichtung eines Gefangenen');(S.gefTot=S.gefTot||{})[c.von]=S.turn;naSpaeter('raecher',{f:c.von,g:c.g},4,9);}});return O;}},
+ verloren:{img:'ev_lost',eb:'Nach der Schlacht',ok:c=>alive(c.bei),title:c=>`${c.g.n} ist gefangen`,text:c=>`Ein Bote von ${FACTIONS[c.bei].name}, sehr höflich. ${c.g.n} lebe, er esse gut, und er habe nach dir gefragt. Dann nennt er eine Zahl.`,
+  mk:c=>{const p=gefPreis(c.g);return[{label:'Zahlen',cost:()=>p,desc:()=>`${c.g.n} (Stufe ${c.g.lvl}) kommt nach Hause und übernimmt wieder ein Heer`,fx:f=>{S.fac[c.bei].gold+=p;const a=genEinsatz(f,c.g);addLog(`${c.g.n} ist frei${a?` und führt nun ${a.name}`:' und wartet auf ein neues Heer'}.`,true,'good');}},
+   {label:'Handeln',cost:()=>Math.round(p*.5),desc:()=>'Die Hälfte bieten. Vielleicht genügt es, vielleicht beleidigt es sie',fx:f=>{S.fac[c.bei].gold+=Math.round(p*.5);if(Math.random()<.55){genEinsatz(f,c.g);addLog(`Sie nehmen das halbe Lösegeld. ${c.g.n} ist frei.`,true,'good');}else{addLog(`Sie behalten das Gold und ${c.g.n} dazu.`,true,'bad');relAdd(f,c.bei,-8,'Streit um Lösegeld');}}},
+   {label:'Nicht verhandeln',desc:()=>'Er kennt das Spiel. Seine Männer weniger: Ordnung −1 für 5 Runden',fx:f=>{addMod(f,'order',-1,5,'Feldherr aufgegeben');if(Math.random()<.4){addLog(`${FACTIONS[c.bei].name} lässt ${c.g.n} hinrichten.`,true,'bad');relAdd(f,c.bei,-20,'Feldherr hingerichtet');}else addLog(`${c.g.n} bleibt in Gefangenschaft. Man hört nichts mehr von ihm.`,true,'bad');}}];}},
+ schuld:{img:'ev_urkunden',eb:'Eine alte Schuld',ok:c=>alive(c.f),title:c=>`Ein Brief von ${c.g.n}`,text:c=>`Du hast ihn einst mit seinem Schwert nach Hause geschickt. ${atWar(S.player,c.f)?`„Mein Hof ist des Krieges müde“, schreibt er, „und ich habe laut gesagt, wem ich mein Leben verdanke. Jetzt wäre ein guter Moment.“`:`„Ich sitze inzwischen im Rat von ${FACTIONS[c.f].name}“, schreibt er. „Man fragt mich dort nach dir. Was soll ich sagen?“`}`,
+  mk:c=>atWar(S.player,c.f)?[{label:'Frieden anbieten',desc:()=>'Er wird für dich sprechen. Ganz sicher ist es nicht',fx:f=>{if(Math.random()<.75)makePeace(f,c.f);else addLog(`${FACTIONS[c.f].name} lehnt ab, trotz ${c.g.n}.`,true,'info');}},{label:'Fragen, wo ihre Heere stehen',desc:()=>'Das würde ihn die Ehre kosten',fx:f=>{addLog(`${c.g.n} antwortet nicht. Es war sein letzter Brief.`,true,'info');relAdd(f,c.f,-6,'Zumutung');}},{label:'Ihm danken, mehr nicht',desc:()=>'Der Krieg geht weiter, aber die Achtung bleibt',fx:f=>{relAdd(f,c.f,8,'Achtung unter Feinden');}}]
+   :[{label:'Dass wir Freunde sein könnten',desc:()=>'Die Beziehung bessert sich deutlich',fx:f=>{relAdd(f,c.f,18,`${c.g.n} spricht für dich`);}},{label:'Dass wir Handel wollen',desc:()=>dip(S.player,c.f).trade?'Der Handel läuft schon, man legt etwas drauf':'Ein Handelsabkommen',fx:f=>{if(!dip(f,c.f).trade)try{setTrade(f,c.f,true);}catch(e){}relAdd(f,c.f,6,`${c.g.n} spricht für dich`);}},{label:'Die Wahrheit',desc:()=>'Man hält dein Wort danach für verlässlicher',fx:f=>{trustAdd(f,6,'Offenes Wort');}}]},
+ heimruf:{img:'ev_verschwoerung',eb:'Der Überläufer',ok:c=>alive(c.f)&&S.armies.some(a=>a.f===S.player&&a.gen&&a.gen.n===c.g.n),title:c=>`Post für ${c.g.n}`,text:c=>`Deine Leute haben einen Brief abgefangen. ${FACTIONS[c.f].name} verspricht ${c.g.n} Vergebung, sein altes Haus und einen Titel, wenn er heimkehrt. Am besten nicht allein. Der Brief ist geöffnet. Er weiß nicht, dass du ihn kennst.`,
+  opts:[{label:'Ihm den Brief geben und ihn wählen lassen',desc:()=>'Vertrauen gegen Vertrauen. Viele Männer bleiben, wenn man sie nicht hält',fx:(f,c)=>{const a=S.armies.find(x=>x.f===f&&x.gen&&x.gen.n===c.g.n);if(Math.random()<.7){a.gen.tr=[...new Set([...(a.gen.tr||[]),'beliebt'])];addLog(`${c.g.n} liest, lacht und wirft den Brief ins Feuer. Seine Männer erzählen es weiter.`,true,'good');}else{a.gen=newGeneral(f);gefHeim({g:c.g,von:c.f});addLog(`Am Morgen ist das Zelt von ${c.g.n} leer.`,true,'bad');}}},
+   {label:'Sein Haus hier größer machen als das alte',cost:()=>glG(160),desc:()=>'Er bleibt',fx:(f,c)=>{addLog(`${c.g.n} bekommt Land und Titel. Von einem Brief war nie die Rede.`,true,'good');}},
+   {label:'Ihn ablösen',desc:()=>'Sicher ist sicher. Du verlierst einen guten Mann',fx:(f,c)=>{const a=S.armies.find(x=>x.f===f&&x.gen&&x.gen.n===c.g.n);a.gen=newGeneral(f);addLog(`${c.g.n} verliert sein Kommando. ${a.gen.n} übernimmt ${a.name}.`,true,'info');}}]},
+ raecher:{img:'ev_feldherr',eb:'Blutschuld',ok:c=>alive(c.f)&&S.armies.some(a=>a.f===c.f&&a.units.length),title:c=>`Der Bruder des ${vorN(c.g.n)}`,text:c=>`${FACTIONS[c.f].name} hat einen neuen Feldherrn. Er trägt den Namen des Mannes, den du hinrichten ließest, und dessen Mantel. Er hat geschworen, ihn erst abzulegen, wenn er dir gegenübersteht.`,
+  opts:[{label:'Soll er kommen',desc:()=>'Er führt nun ihr stärkstes Heer',fx:(f,c)=>raecherKommt(c,3)},
+   {label:'Der Familie ein Blutgeld schicken',cost:()=>glG(220),desc:()=>'Es bringt niemanden zurück. Aber es nimmt dem Schwur die Kraft',fx:(f,c)=>{relAdd(f,c.f,15,'Blutgeld gezahlt');if(S.gefTot)delete S.gefTot[c.f];}},
+   {label:'Die Grenze besetzen lassen',desc:()=>'Deine Garnisonen gegen dieses Reich wachsen um 2, er kommt trotzdem',fx:(f,c)=>{raecherKommt(c,2);for(const pi of provsOf(f))if([...ADJ[pi]].some(n=>S.prov[n].owner===c.f))S.prov[pi].gar=Math.min(garMax(pi),S.prov[pi].gar+2);}}]}};
+function raecherKommt(c,l){const a=S.armies.filter(x=>x.f===c.f&&x.units.length).sort((p,q)=>armyPower(q)-armyPower(p))[0];if(!a)return;const t=String(c.g.n).split(' ').slice(1).join(' ');let v=null;for(let i=0;i<6;i++){v=cGiven(c.f,'m');if(v&&vorN(v)!==vorN(c.g.n))break;}
+  a.gen={n:(vorN(v||'Alexander')+' '+t).trim(),lvl:Math.min(5,Math.max(l,c.g.lvl)),xp:GEN_LV[Math.min(5,Math.max(l,c.g.lvl))-1]||0,tr:['tapfer'],e:ep(),face:c.g.face|0};addLog(`${a.gen.n} führt nun ${a.name} von ${FACTIONS[c.f].name}.`,true,'bad');}
+function gefHeim(c){const g=Object.assign({},c.g);delete g.von;(S.genRes=S.genRes||{});(S.genRes[c.von]=S.genRes[c.von]||[]).push(g);}
+function naEvents(){const out=[];if(!S.naQ||!S.naQ.length)return out;for(const x of S.naQ.splice(0)){const E=NA_EV[x.k];if(!E)continue;try{const c=x.ctx;if(E.ok&&!E.ok(c))continue;const O=(E.mk?E.mk(c):E.opts).map(o=>({label:o.label,desc:()=>o.desc(c),cost:o.cost,fx:f=>o.fx(f,c)}));
+  out.push({E:{id:'na_'+x.k,img:E.img,eb:E.eb,title:()=>E.title(c),text:()=>E.text(c),opts:O},ctx:{}});}catch(e){console.warn('Nachgeschichte',x.k,e);}}return out;}
+function naZeigen(next){const L=naOn()?naEvents():[];const go=()=>{const x=L.shift();if(!x){next&&next();return;}showEvent(x.E,x.ctx,go);};go();}
+{const _s=showBattle;showBattle=function(res,cb){return _s.call(this,res,()=>naZeigen(cb||afterAction));};}
 
 function kirHtml(f){const F=S.fac[f];let h='';
   if(kirOn(f)){const p=pietyOf(f),P=kirParts(f),v=P.reduce((s,x)=>s+x[1],0);
@@ -26844,7 +26929,7 @@ function renderSheet(){
   }else if(m==='army'||m==='move'){
     const a=getArmy(UI.army);if(!a){UI.mode='idle';return renderSheet();}
     const mine=a.f===S.player;title=a.name;
-    html=`<div class="ptitle"><span class="crest" style="${cst(a.f)}"></span><div><h2>${esc(a.name)}</h2><p>${esc(FACTIONS[a.f].name)} · in ${esc(PROV_DEF[a.p].name)} · Stärke ${Math.round(armyPower(a))}${a.st?` · ${STANCES[a.st].ico} ${STANCES[a.st].n}`:''}</p></div></div>@@CMD@@${genHtml(a,true)}${stanceHtml(a,mine)}${mine?armoryHtml(a)+retinueHtml(a):''}<div>`;
+    html=`<div class="ptitle"><span class="crest" style="${cst(a.f)}"></span><div><h2>${esc(a.name)}</h2><p>${esc(FACTIONS[a.f].name)} · in ${esc(PROV_DEF[a.p].name)} · Stärke ${Math.round(armyPower(a))}${a.st?` · ${STANCES[a.st].ico} ${STANCES[a.st].n}`:''}</p></div></div>@@CMD@@${genHtml(a,true)}${stanceHtml(a,mine)}${ruhmHtml(a)}${mine?armoryHtml(a)+retinueHtml(a):''}<div>`;
     a.units.forEach((u,i)=>{html+=unitCardHtml(a,u,i,mine);});
     html+='</div>';
     let cmd='';
