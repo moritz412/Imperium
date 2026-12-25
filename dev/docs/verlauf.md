@@ -432,3 +432,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v364
 - Kornfelder und Horizont (v364): enge Saatreihen statt breiter Bahnen, Garben auf abgeernteten Feldern am Rand (reine Zierde, höchstens 220), Waldstücke und Wiesen auf den fernen Hügeln. iPad nicht getestet.
+
+## v365
+- Stadtplatz (v365): Pflaster auch hinter und neben dem Platz (vorher verzerrte Bretterfläche), Steinbänder, Siegessäule/Obelisk/Brunnen am hinteren Platzrand. Brunnen (Osten, Afrika, Amerika) nicht einzeln angesehen. iPad nicht getestet.
