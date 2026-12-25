@@ -39,3 +39,26 @@ Fenster, Balance der neuen Entscheidungen.
 - Andere Tests: `kapitel_t.js` 9/9, `hn1_t.js` 57/57, `hn4_t.js` 39/39. `hn2_t.js` und `hn3_t.js` hatten je einmal einen
   FAIL bei einem streuenden Messziel und liefen beim Wiederholen grün (45/45, 38/38).
   `rm_kampagne_t.js`, `vk_kampagne_t.js`, `hn_kampagne_t.js`: nicht ausgeführt.
+
+## Zweite Runde (v355)
+| Kampagne | Gefunden | Behoben / Verbessert | Offen |
+|---|---|---|---|
+| Kaleb, USA | ohne Handeln Hauptstadt früh verloren | Hauptstadt 20 Runden vor fremden Angriffen geschützt | |
+| Alle mit Heimat-Sold | Sold fiel nach dem Sieg nicht geregelt weg | läuft in 20 Runden aus, mit Meldung | |
+| Cäsar, Kleopatra, Mongolen, Saladin, Akbar, Pachacútec, Aksum, Venedig | ohne eigene neue Entscheidungen | je 2 belegte Entscheidungen | Balance nicht getestet |
+
+## Dritte Runde
+| Kampagne | Gefunden | Behoben / Verbessert | Offen |
+|---|---|---|---|
+| die übrigen 19 | keine neuen Entscheidungen | je 2 belegte Entscheidungen (38). Bei Republik, Hannibal und Wikinger als Frage neben der Kette, die Schrittnummern bleiben | Balance nicht getestet. Wird die Frage geschlossen, ohne zu wählen, kommt sie nicht wieder |
+| USA, Ostindien, Saladin | Kette fast nur Eroberungen | neuer Schritt: Flotte bauen bzw. vor Pondichéry ankern. Fehlt ein Hafen, legt der Schritt einen an | |
+| Akbar, Temüjin, Atahualpa, Naresuan | ebenso | neuer Schritt: zwei Heere gleichzeitig an zwei Orten (Feldherren) | |
+| Mongolen | Liegnitz verlangte nur ein Heer | zwei Heere: Polen und Ungarn | |
+
+Test dritte Runde: `kampagnen_t.js` in drei Läufen über alle 34 Kampagnen, ohne Fehlschlag (unter 4 Minuten je Lauf).
+Aufgaben werden darin weiterhin künstlich erfüllt. Nicht getestet: echtes iPad, Aussehen der neuen Fenster, Ton
+(die neuen Schritte und Fragen haben keinen Sprecher).
+Weitere Tests nach der dritten Runde: `hn1_t.js` 57/57, `hn2_t.js` 45/45, `hn3_t.js` 37/38 (streuendes Messziel Pingpong),
+Wiederholung 38/38, `vk_kampagne_t.js`, `hn_kampagne_t.js`, `rm_kampagne_t.js` (5/5) ohne FAIL. `hn_kampagne_t.js` meldet
+weiter BEFUND: Ankunft in der Poebene später als Ziel, Provinzen wechseln mehrfach den Besitzer, Eroberungsfenster gilt
+dem Bot als blockiert. Nicht untersucht.

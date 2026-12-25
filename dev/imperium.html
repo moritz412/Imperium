@@ -15021,6 +15021,239 @@ kampW('ve_pisani','ve_pisani',0,(f,m)=>{m('atk',0.1,20,'Pisani führt');m('order
 kampW('ve_urteil','ve_pisani',0,(f,m)=>{m('order',1,15,'Das Recht gilt');m('atk',-0.08,15,'Verdrossene Seeleute');});
 kampHaken('venedig','Akt III · Chioggia','Akt III · Vettor Pisani');
 
+// ---- Ziele statt nur Eroberung: getrennte Heere, Flotte, Blockade
+function kampZiel(id,nach,t,img,txt,g,rew,hook){const D=SCEN[id],L=D.chapter.steps;L.forEach((x,i)=>{if(x.ki==null)x.ki=i+1;});
+  const at=L.findIndex(x=>x.t===nach)+1;if(!at){console.warn('Schritt fehlt',id,nach);return;}
+  L.splice(at,0,{t,ki:0,img,txt,g,rew});
+  const H={};for(const k in D.hooks||{})H[+k>=at?+k+1:k]=D.hooks[k];if(hook)H[at]=hook;D.hooks=H;}
+// Jeder Eintrag in g.orte braucht ein eigenes Heer mit mindestens drei Einheiten
+SC_COND.heere=(f,g)=>{const A=S.armies.filter(a=>a.f===f&&a.units.length>=3);
+  const best=(k,used)=>{if(k>=g.orte.length)return 0;let m=best(k+1,used);for(const a of A)if(!used.has(a)&&g.orte[k].includes(PROV_DEF[a.p].id)){used.add(a);m=Math.max(m,1+best(k+1,used));used.delete(a);}return m;};
+  return[best(0,new Set()),g.orte.length];};
+const kHafen=ids=>f=>{if(provsOf(f).some(i=>S.prov[i].b.port>0))return;for(const id of ids){const i=PI[id];if(i!=null&&S.prov[i].owner===f){S.prov[i].b.port=1;addLog(`${PROV_DEF[i].name}: Die Werft hat einen Hafen angelegt.`,true,'good');return;}}};
+kampZiel('usa','Akt I · Die Erklärung','Akt II · Die Kontinentalmarine','naval_win',
+ 'Im Herbst 1775 beschließt der Kongress eine eigene Marine. Handelsschiffe bekommen Kanonen. John Paul Jones wird später die britische Küste selbst heimsuchen.',
+ {cond:'rmflotte',n:2,txt:'Zwei Kriegsschiffe in Dienst stellen.'},{gold:300},kHafen(['neuengland','pennsylvanien','virginia','carolina']));
+kampZiel('ostindien','Akt I · Der Diwan von Bengalen','Akt II · Die Blockade','naval_win',
+ 'Eine Festung am Meer lebt vom Nachschub. Legt sich die Flotte vor Pondichéry, bekommt die französische Besatzung weder Reis noch Verstärkung.',
+ {cond:'anker',ids:['madurai'],txt:'Mit einer Flotte vor Pondichéry ankern.'},{gold:300},kHafen(['kalkutta','konkan','koromandel']));
+kampZiel('saladin','Akt II · Aleppo und Mossul','Akt II · Die Flotte Ägyptens','naval_win',
+ 'Die Franken beherrschen das Meer, ihre Häfen bekommen Pilger, Pferde und Waffen aus Europa. Saladin lässt in Alexandria und Damietta Galeeren bauen und gibt der Flotte eine eigene Behörde.',
+ {cond:'rmflotte',n:3,txt:'Drei Kriegsschiffe aufs Meer bringen.'},{gold:300},kHafen(['alexandria','pelusion']));
+kampZiel('akbar','Akt III · Sulh-i-kul','Akt III · Der Marsch im Monsun','ev_feldherr',
+ 'Akbar zieht 1574 mitten in der Regenzeit den Ganges hinab nach Osten, mit Booten und zu Land. Die Hauptstadt darf dabei nicht ohne Schutz bleiben.',
+ {cond:'heere',orte:[['awadh','bihar'],['delhi','punjab']],txt:'Ein Heer in Agra oder Bihar, ein zweites in Delhi oder Pandschab.'},{gold:300});
+kampZiel('temujin','Akt II · Merkiten und Naiman','Akt II · Jebe und Subutai','ev_feldherr',
+ 'Temüjin gibt seinen besten Männern eigene Aufträge. Subutai verfolgt die Söhne des Merkitenfürsten, Jebe den Naiman-Prinzen Küchlüg. Beide führen ihre Heere weit vom Khan entfernt.',
+ {cond:'heere',orte:[['selenge'],['khovd','dsungarei']],txt:'Gleichzeitig ein Heer an der Selenge und eines am Altai oder in der Dsungarei.'},{gold:200});
+{const L=SCEN.mongolen.chapter.steps,st=L.find(x=>x.t==='Akt III · Liegnitz');if(st)st.g={cond:'heere',orte:[['lugier','kotiner'],['aquincum','jazygen','transsilvanien','pannonien']],txt:'Zwei Heere: eines in Schlesien oder Kleinpolen, eines in Ungarn, Pest, der Theißebene oder Transsilvanien.'};}
+kampZiel('atahualpa','Akt II · Die Küste','Akt III · Zwei Feldherren','ev_feldherr',
+ 'Atahualpa führt den Krieg nicht selbst bis ans Ende. Chalcuchímac und Quisquis ziehen nach Süden gegen Cusco, der Inka bleibt mit eigenen Truppen im Norden.',
+ {cond:'heere',orte:[['cajamarca'],['lima','cusco']],txt:'Ein Heer in Cajamarca, ein zweites an der Küste oder in Tawantinsuyu.'},{gold:300});
+kampZiel('naresuan','Akt III · Die säumigen Feldherren','Akt III · Zwei Fronten','ev_grenzmark',
+ 'Birma kann nach jeder Regenzeit wiederkommen, und im Osten wartet Kambodscha. Bevor Naresuan gegen Lovek zieht, müssen Norden und Hauptstadt gedeckt sein.',
+ {cond:'heere',orte:[['sukhothai'],['ayutthaya']],txt:'Je ein Heer in Sukhothai und in Ayutthaya.'},{gold:300});
+
+// ---- Entscheidungen für Republik, Hannibal und Wikinger: Frage neben der Kette (deren Schrittnummern bleiben)
+function kampNeben(id,bei,t,img,txt,choice){const D=SCEN[id];if(!D.chapter.steps.some(x=>x.t===bei)){console.warn('Schritt fehlt',id,bei);return;}(D.neben=D.neben||{})[bei]={t,img,txt,choice};}
+function kampNebenEv(k){const N=S.scen&&SCEN[S.scen.id].neben,q=N&&N[k];if(!q||S.scen.flags['k_'+q.choice[0].act])return null;
+  return{E:{id:'st_neben',img:q.img,eb:'Geschichte · Entscheidung',title:()=>q.t,text:()=>q.txt,opts:q.choice.map(o=>({label:o.l,desc:()=>o.d,fx:()=>{scenChoice(o.act);return null;}}))},ctx:{}};}
+{const _h=stHook;stHook=function(f,i){const r=_h.apply(this,arguments);try{if(S.scen&&!S.scen.over&&f===S.player){const D=SCEN[S.scen.id],st=D.chapter.steps[i];if(st&&D.neben&&D.neben[st.t])stMsg(f,{k:'neben',n:st.t});}}catch(e){console.warn('Nebenfrage',e);}return r;};}
+const kW2=(a,fa,b,fb)=>{kampW(a,a,0,fa);kampW(b,a,0,fb);};
+const kGold=(f,n)=>{S.fac[f].gold+=n;};
+const kF=(id,nach,t,img,txt,frage,a,b)=>kampEin(id,nach,t,img,txt,frage,[{l:a[0],d:a[1],act:a[2]},{l:b[0],d:b[1],act:b[2]}]);
+const kN=(id,bei,t,img,txt,a,b)=>kampNeben(id,bei,t,img,txt,[{l:a[0],d:a[1],act:a[2]},{l:b[0],d:b[1],act:b[2]}]);
+
+// ---- Republik
+kN('republik','Akt I · Der Friede von Samnium','Der Auszug der Plebejer','ev_unrest',
+ 'Viele Bürger sind nach den Kriegen verschuldet. Um 287 v. Chr. ziehen die Plebejer auf den Ianiculum. Der Diktator Hortensius soll entscheiden, ob ihre Beschlüsse künftig für alle Römer gelten.',
+ ['Die Beschlüsse gelten für alle','Ordnung +1 für 30 Runden, Steuern −6 % für 15 Runden','re_plebs'],['Beim alten Recht bleiben','Steuern +8 % für 20 Runden, Ordnung −1 für 12 Runden','re_senat']);
+kW2('re_plebs',(f,m)=>{m('order',1,30,'Lex Hortensia');m('tax',-0.06,15,'Erlassene Schulden');},'re_senat',(f,m)=>{m('tax',0.08,20,'Schulden werden eingetrieben');m('order',-1,12,'Grollende Plebs');});
+kN('republik','Akt III · Die Insel','Die letzte Flotte','ev_haendler',
+ 'Die Staatskasse ist nach Jahren auf See erschöpft. Wohlhabende Bürger bieten an, neue Schiffe auf eigene Kosten zu stellen. Sie wollen ihr Geld zurück, wenn der Krieg gewonnen ist.',
+ ['Das Angebot annehmen','600 Gold, Steuern −8 % für 30 Runden','re_leihe'],['Eine Kriegssteuer erheben','Steuern +12 % für 15 Runden, Ordnung −1 für 15 Runden','re_trib']);
+kW2('re_leihe',(f,m)=>{kGold(f,600);m('tax',-0.08,30,'Rückzahlung an die Bürger');},'re_trib',(f,m)=>{m('tax',0.12,15,'Tributum');m('order',-1,15,'Kriegssteuer');});
+
+// ---- Hannibal
+kN('hannibal','Akt III · Cannae','Die Gefangenen','dip_frieden',
+ 'Nach seinen Siegen trennt Hannibal die Gefangenen. Die Römer behält er. Ihren italischen Verbündeten sagt er, er führe Krieg gegen Rom und nicht gegen sie.',
+ ['Die Italiker ohne Lösegeld heimschicken','Ordnung +1 für 30 Runden, Steuern −6 % für 15 Runden','ha_frei'],['Für alle Lösegeld fordern','500 Gold, Angriff −5 % für 15 Runden','ha_geld']);
+kW2('ha_frei',(f,m)=>{m('order',1,30,'Befreier Italiens');m('tax',-0.06,15,'Kein Lösegeld');},'ha_geld',(f,m)=>{kGold(f,500);m('atk',-0.05,15,'Italien hält zu Rom');});
+kN('hannibal','Akt III · Capua','Capuas Bedingungen','dip_buendnis',
+ 'Capua, die zweite Stadt Italiens, will sich anschließen. Seine Bedingung: Kein Bürger Capuas darf gegen seinen Willen zum Kriegsdienst gezwungen werden.',
+ ['Die Bedingung annehmen','Ordnung +1 für 30 Runden, Unterhalt +8 % für 20 Runden','ha_capua'],['Aushebungen verlangen','Ein Heer aus drei Einheiten, Ordnung −1 für 20 Runden','ha_heer']);
+kW2('ha_capua',(f,m)=>{m('order',1,30,'Wort gehalten');m('upk',0.08,20,'Nur Söldner');},'ha_heer',(f,m)=>{kHeer(f,'kampanien',[['spear'],['spear'],['sword']],'Vibius');m('order',-1,20,'Zwang zum Kriegsdienst');});
+
+// ---- Wikinger
+kN('wikinger','Akt I · Das Thing','Winter in Irland','ev_wanderzug',
+ 'Um 841 ziehen Nordmänner an der Liffey ihre Schiffe an Land und bleiben über den Winter. Aus dem befestigten Lager wird Dublin, ein Markt für Silber und Sklaven.',
+ ['Auch ein Winterlager anlegen','Steuern +8 % für 25 Runden, Unterhalt +8 % für 25 Runden','wi_long'],['Im Herbst heimfahren','Ordnung +1 für 30 Runden, Steuern −6 % für 15 Runden','wi_heim']);
+kW2('wi_long',(f,m)=>{m('tax',0.08,25,'Handel im Winterlager');m('upk',0.08,25,'Wachen in der Fremde');},'wi_heim',(f,m)=>{m('order',1,30,'Höfe gut bestellt');m('tax',-0.06,15,'Kein Winterhandel');});
+kN('wikinger','Akt III · Miklagard','Das Allthing in Island','ev_glaubenswelle',
+ 'Um das Jahr 1000 streiten auf Island Christen und Anhänger der alten Götter. Der Gesetzessprecher Thorgeir liegt einen Tag und eine Nacht unter seinem Mantel. Dann soll er sagen, welches Recht gilt.',
+ ['Alle sollen getauft werden','Steuern +8 % für 30 Runden, Ordnung −1 für 12 Runden','wi_taufe'],['Bei den alten Göttern bleiben','Angriff +6 % für 20 Runden, Steuern −6 % für 20 Runden','wi_asen']);
+kW2('wi_taufe',(f,m)=>{m('tax',0.08,30,'Christliche Händler');m('order',-1,12,'Alte Bräuche verboten');},'wi_asen',(f,m)=>{m('atk',0.06,20,'Odins Krieger');m('tax',-0.06,20,'Christliche Märkte meiden uns');});
+
+// ---- Karl
+kF('karl','Akt II · Die Sachsenkriege','Akt III · Das Sachsengesetz','ev_glaubenswelle',
+ 'Ein Gesetz für Sachsen droht mit dem Tod, wer die Taufe verweigert oder nach heidnischem Brauch Tote verbrennt. Der Gelehrte Alkuin warnt: Glaube lässt sich nicht erzwingen.','Über das Gesetz entscheiden.',
+ ['Das strenge Gesetz erlassen','Steuern +8 % für 30 Runden, Unruhe in Westfalen und Engern +3','kl_streng'],['Auf Alkuin hören','Ordnung +1 für 25 Runden, Steuern −6 % für 20 Runden','kl_milde']);
+kW2('kl_streng',(f,m)=>{m('tax',0.08,30,'Der Zehnt wird eingetrieben');kUnruhe(f,['sugambrer','cherusker'],3);},'kl_milde',(f,m)=>{m('order',1,25,'Mission ohne Todesstrafe');m('tax',-0.06,20,'Kein erzwungener Zehnt');});
+kF('karl','Akt IV · Aachen','Akt IV · Der Heerbann','ev_heerfolge',
+ 'Jeder Freie soll in den Krieg ziehen, doch ein Feldzug kostet einen Bauern Ernte und Vieh. In seinen letzten Jahren lässt Karl kleinere Höfe zusammenlegen: Einer zieht, die anderen rüsten ihn aus.','Über den Heerbann entscheiden.',
+ ['Die Höfe gemeinsam rüsten lassen','Unterhalt −10 % für 30 Runden, Angriff −5 % für 15 Runden','kl_hufe'],['Jeden Freien aufbieten','Angriff +6 % für 20 Runden, Ordnung −1 für 15 Runden','kl_alle']);
+kW2('kl_hufe',(f,m)=>{m('upk',-0.1,30,'Geteilte Rüstung');m('atk',-0.05,15,'Kleineres Aufgebot');},'kl_alle',(f,m)=>{m('atk',0.06,20,'Volles Aufgebot');m('order',-1,15,'Verlassene Höfe');});
+
+// ---- Harun
+kF('harun','Akt I · Sommerfeldzug','Akt II · Die Grenzstädte','ev_grenzmark',
+ 'Zwischen Syrien und Byzanz liegt umkämpftes Land. Harun fasst die Grenzfestungen zu einem eigenen Bezirk zusammen, den Awasim, und lässt Tarsus neu besiedeln.','Über die Grenze entscheiden.',
+ ['Die Festungen ausbauen','Besatzungen +25 % für 40 Runden, Steuern −6 % für 20 Runden','hr_awasim'],['Auf die Sommerzüge setzen','Angriff +6 % für 20 Runden, Besatzungen −15 % für 20 Runden','hr_zug']);
+kW2('hr_awasim',(f,m)=>{m('gar',0.25,40,'Awasim');m('tax',-0.06,20,'Geld für die Grenze');},'hr_zug',(f,m)=>{m('atk',0.06,20,'Jährliche Feldzüge');m('gar',-0.15,20,'Schwache Grenzfestungen');});
+kF('harun','Akt II · Übersetzer','Akt III · Die Urkunden von Mekka','ev_erbstreit',
+ 'Im Jahr 802 pilgert Harun nach Mekka. Al-Amin soll Kalif werden, sein Halbbruder al-Ma’mun danach folgen und bis dahin Chorasan fast selbständig regieren. Beide Urkunden werden an der Kaaba aufgehängt.','Über die Nachfolge entscheiden.',
+ ['Das Reich zwischen den Brüdern ordnen','Ordnung +1 für 25 Runden, Steuern −8 % für 25 Runden','hr_teil'],['Nur al-Amin einsetzen','Steuern +6 % für 25 Runden, Unruhe in Chorasan +3','hr_amin']);
+kW2('hr_teil',(f,m)=>{m('order',1,25,'Geregelte Nachfolge');m('tax',-0.08,25,'Chorasan behält Einnahmen');},'hr_amin',(f,m)=>{m('tax',0.06,25,'Alle Kassen nach Bagdad');kUnruhe(f,['chorasan'],3);});
+
+// ---- Napoleon
+kF('napoleon','Akt II · Die Krone','Akt II · Der Code civil','ev_hausgesetz',
+ 'Das neue Gesetzbuch kennt Gleichheit vor dem Gesetz und freies Eigentum. Napoleon will es auch in die abhängigen Länder tragen, wo Adel und Kirche auf alten Rechten bestehen.','Über das Gesetzbuch entscheiden.',
+ ['Überall einführen','Steuern +8 % für 30 Runden, Ordnung −1 für 12 Runden','np_code'],['Den Ländern ihr Recht lassen','Ordnung +1 für 20 Runden, Steuern −5 % für 20 Runden','np_alt']);
+kW2('np_code',(f,m)=>{m('tax',0.08,30,'Code civil');m('order',-1,12,'Adel und Klerus grollen');},'np_alt',(f,m)=>{m('order',1,20,'Alte Rechte bleiben');m('tax',-0.05,20,'Flickwerk der Gesetze');});
+kF('napoleon','Akt III · Die Kontinentalsperre','Akt IV · Die Polen','dip_buendnis',
+ 'Im Sommer 1812 ruft der Landtag in Warschau die Wiederherstellung Polens aus und bittet um Napoleons Wort. Gibt er es, gibt es mit dem Zaren kaum noch einen Frieden.','Über Polen entscheiden.',
+ ['Den Polen das Königreich zusagen','Ein polnisches Korps unter Poniatowski, Unterhalt +10 % für 20 Runden','np_polen'],['Ausweichend antworten','Ordnung +1 für 20 Runden, Angriff −5 % für 15 Runden','np_nein']);
+kW2('np_polen',(f,m)=>{kHeer(f,'parisier',[['spear'],['spear'],['missile'],['cav']],'Józef Poniatowski');m('upk',0.1,20,'Ein zweites Heer in Polen');},'np_nein',(f,m)=>{m('order',1,20,'Keine neue Verpflichtung');m('atk',-0.05,15,'Enttäuschte Verbündete');});
+
+// ---- Kastilien
+kF('kastilien','Akt II · Tenochtitlan','Akt III · Die Comuneros','ev_revolt',
+ 'Während in Mexiko gekämpft wird, erheben sich 1520 Toledo, Segovia und andere Städte Kastiliens. Der junge König Karl ist fern, seine flämischen Räte sind verhasst, die neuen Steuern auch.','Über die Städte entscheiden.',
+ ['Den Städten Zugeständnisse machen','Ordnung +1 für 30 Runden, Steuern −10 % für 20 Runden','ks_nach'],['Den Aufstand niederschlagen','Steuern +10 % für 30 Runden, Ordnung −1 für 20 Runden','ks_villalar']);
+kW2('ks_nach',(f,m)=>{m('order',1,30,'Frieden mit den Städten');m('tax',-0.1,20,'Verzicht auf Abgaben');},'ks_villalar',(f,m)=>{m('tax',0.1,30,'Die Krone setzt sich durch');m('order',-1,20,'Villalar ist nicht vergessen');});
+kF('kastilien','Akt III · Peru','Akt IV · Das Geleit','naval_win',
+ 'Französische und englische Kaper lauern den Schiffen aus Amerika auf. Die Krone kann befehlen, dass alle nur noch gemeinsam unter dem Schutz von Kriegsschiffen segeln. Das kostet, und die Kaufleute müssen warten.','Über die Fahrt entscheiden.',
+ ['Nur im Geleit segeln','Steuern +8 % für 40 Runden, Unterhalt +10 % für 40 Runden','ks_flota'],['Freie Fahrt lassen','800 Gold, Steuern −6 % für 30 Runden','ks_frei']);
+kW2('ks_flota',(f,m)=>{m('tax',0.08,40,'Sichere Silberfracht');m('upk',0.1,40,'Geleitschiffe');},'ks_frei',(f,m)=>{kGold(f,800);m('tax',-0.06,30,'Verluste an Kaper');});
+
+// ---- Portugal
+kF('portugal','Akt I · Das Kap der Stürme','Akt II · Tordesillas','dip_frieden',
+ 'Kolumbus ist für Kastilien nach Westen gesegelt, und der Papst zieht eine Linie durch den Ozean. König Johann II. will sie weiter nach Westen schieben. Das verlangt zähe Verhandlungen.','Über die Linie entscheiden.',
+ ['Auf 370 Meilen im Westen bestehen','Steuern +8 % für 30 Runden, Ordnung −1 für 10 Runden','pt_westen'],['Die Linie des Papstes hinnehmen','Ordnung +1 für 25 Runden, Steuern −6 % für 25 Runden','pt_papst']);
+kW2('pt_westen',(f,m)=>{m('tax',0.08,30,'Weiter Seeraum');m('order',-1,10,'Streit mit Kastilien');},'pt_papst',(f,m)=>{m('order',1,25,'Friede mit Kastilien');m('tax',-0.06,25,'Enger Seeraum');});
+kF('portugal','Akt III · Goa','Akt III · Die Siedler von Goa','ev_heirat',
+ 'Aus Lissabon kommen zu wenige Menschen, um die Stadt zu halten. Albuquerque will, dass seine Männer Frauen aus Goa heiraten, und gibt den Paaren Land und Geld.','Über die Besiedlung entscheiden.',
+ ['Die Ehen fördern','Unruhe in Goa sinkt um 4, Steuern −5 % für 20 Runden','pt_casados'],['Nur Soldaten aus Lissabon','Angriff +6 % für 20 Runden, Unterhalt +10 % für 30 Runden','pt_garnison']);
+kW2('pt_casados',(f,m)=>{kUnruhe(f,['goa'],-4);m('tax',-0.05,20,'Mitgift und Land');},'pt_garnison',(f,m)=>{m('atk',0.06,20,'Geschulte Soldaten');m('upk',0.1,30,'Nachschub aus Europa');});
+
+// ---- Ostindien
+kF('ostindien','Akt I · Plassey','Akt I · Die Geschenke','ev_haendler',
+ 'Der neue Nawab Mir Jafar verdankt der Kompanie den Thron. Er bietet ihren Offizieren riesige Geschenke an. In London wird man eines Tages fragen, woher die Vermögen stammen.','Über die Geschenke entscheiden.',
+ ['Die Offiziere annehmen lassen','900 Gold, Ordnung −1 für 20 Runden','oi_nehmen'],['Geschenke verbieten','Ordnung +1 für 30 Runden, Angriff −6 % für 12 Runden','oi_verbot']);
+kW2('oi_nehmen',(f,m)=>{kGold(f,900);m('order',-1,20,'Ausgeplündertes Bengalen');},'oi_verbot',(f,m)=>{m('order',1,30,'Strengere Aufsicht');m('atk',-0.06,12,'Verärgerte Offiziere');});
+kF('ostindien','Akt III · Mysore','Akt III · Die Grundsteuer','ev_hausgesetz',
+ 'Cornwallis will die Grundsteuer Bengalens für immer festschreiben. Die Zamindare würden Eigentümer des Landes und wüssten, was sie schulden. Steigen die Erträge, hat die Kompanie nichts davon.','Über die Steuer entscheiden.',
+ ['Für immer festschreiben','Ordnung +1 für 40 Runden, Steuern −5 % für 40 Runden','oi_fest'],['Jedes Jahr neu schätzen','Steuern +10 % für 30 Runden, Ordnung −1 für 30 Runden','oi_jahr']);
+kW2('oi_fest',(f,m)=>{m('order',1,40,'Feste Abgaben');m('tax',-0.05,40,'Die Steuer wächst nicht mit');},'oi_jahr',(f,m)=>{m('tax',0.1,30,'Hohe Schätzungen');m('order',-1,30,'Unsichere Bauern');});
+
+// ---- USA
+kF('usa','Akt II · Frankreich','Akt II · Valley Forge','ev_heerfolge',
+ 'Der Winter in Valley Forge kostet viele Soldaten das Leben. Ein Offizier aus Preußen, Friedrich Wilhelm von Steuben, bietet an, das Heer zu drillen.','Über das Heer entscheiden.',
+ ['Steuben drillen lassen','Angriff +8 % für 30 Runden, Unterhalt +10 % für 20 Runden','us_steuben'],['Viele nach Hause schicken','Unterhalt −15 % für 20 Runden, Angriff −6 % für 15 Runden','us_heim']);
+kW2('us_steuben',(f,m)=>{m('atk',0.08,30,'Steubens Drill');m('upk',0.1,20,'Ein stehendes Heer');},'us_heim',(f,m)=>{m('upk',-0.15,20,'Weniger Mäuler');m('atk',-0.06,15,'Ungeübte Miliz');});
+kF('usa','Akt III · Die Verfassung','Akt III · Die Schulden','ev_haendler',
+ 'Die Staaten haben im Krieg hohe Schulden gemacht. Finanzminister Hamilton will, dass der Bund sie übernimmt. Staaten wie Virginia, die schon viel bezahlt haben, sehen nicht ein, für andere aufzukommen.','Über die Schulden entscheiden.',
+ ['Der Bund übernimmt sie','Steuern +10 % für 40 Runden, Ordnung −1 für 15 Runden','us_bund'],['Jeder Staat zahlt selbst','Ordnung +1 für 20 Runden, Steuern −8 % für 30 Runden','us_staat']);
+kW2('us_bund',(f,m)=>{m('tax',0.1,40,'Kredit des Bundes');m('order',-1,15,'Streit zwischen den Staaten');},'us_staat',(f,m)=>{m('order',1,20,'Die Staaten sind zufrieden');m('tax',-0.08,30,'Schlechter Kredit');});
+
+// ---- Nürnberg
+kF('nuernberg','Akt II · Die Reichskleinodien','Akt II · Die Burg','ev_hausgesetz',
+ 'Die Burg der Burggrafen über der Stadt ist 1420 ausgebrannt. 1427 ist Friedrich, nun Markgraf von Brandenburg, bereit, die Ruine samt Rechten zu verkaufen. Der Preis ist hoch.','Über den Kauf entscheiden.',
+ ['Die Burg kaufen','Besatzungen +25 % für 40 Runden, Steuern −10 % für 20 Runden','nb_kauf'],['Das Geld behalten','Steuern +6 % für 20 Runden, Ordnung −1 für 20 Runden','nb_nein']);
+kW2('nb_kauf',(f,m)=>{m('gar',0.25,40,'Die Burg gehört der Stadt');m('tax',-0.1,20,'Kaufpreis in Raten');},'nb_nein',(f,m)=>{m('tax',0.06,20,'Volle Kassen');m('order',-1,20,'Streit um die Burg');});
+kF('nuernberg','Akt III · Das Landgebiet','Akt III · Die Kornhäuser','ev_ernte',
+ 'Eine große Stadt kann man aushungern. Der Rat lässt Getreide in Speichern lagern, und gegen 1500 entsteht ein gewaltiges neues Kornhaus. Volle Speicher binden viel Geld.','Über den Vorrat entscheiden.',
+ ['Die Speicher füllen','Wachstum +15 % für 40 Runden, Steuern −8 % für 20 Runden','nb_korn'],['Das Korn verkaufen','600 Gold, Ordnung −1 für 20 Runden','nb_markt']);
+kW2('nb_korn',(f,m)=>{m('grow',0.15,40,'Volle Kornhäuser');m('tax',-0.08,20,'Geld liegt im Speicher');},'nb_markt',(f,m)=>{kGold(f,600);m('order',-1,20,'Angst vor dem Hunger');});
+
+// ---- Berlin
+kF('berlin','Akt II · Die Königskrone','Akt III · Das Kantonsystem','ev_levee',
+ 'Werber fangen junge Männer ein, viele fliehen außer Landes. Friedrich Wilhelm I. teilt das Land in Kantone: Jedes Regiment hebt in seinem Bezirk aus, die Bauernsöhne dienen und kehren zur Ernte heim.','Über die Aushebung entscheiden.',
+ ['Das Kantonsystem einführen','Unterhalt −12 % für 40 Runden, Steuern −6 % für 20 Runden','be_kanton'],['Weiter Söldner werben','Ordnung +1 für 25 Runden, Unterhalt +10 % für 30 Runden','be_werb']);
+kW2('be_kanton',(f,m)=>{m('upk',-0.12,40,'Kantonisten');m('tax',-0.06,20,'Söhne fehlen auf den Höfen');},'be_werb',(f,m)=>{m('order',1,25,'Die Söhne bleiben');m('upk',0.1,30,'Teure Werbung');});
+kF('berlin','Akt III · Wasserwege','Akt III · Der Oderbruch','ev_ernte',
+ 'An der Oder liegt ein Sumpfland, das jedes Jahr überflutet wird. Deiche und Gräben könnten daraus Äcker für Tausende Siedler machen. Friedrich soll gesagt haben, er habe im Frieden eine Provinz erobert.','Über den Oderbruch entscheiden.',
+ ['Trockenlegen und besiedeln','Wachstum +18 % für 40 Runden, Steuern −10 % für 20 Runden','be_bruch'],['Die Kasse für den Krieg füllen','Steuern +8 % für 25 Runden, Wachstum −12 % für 25 Runden','be_kasse']);
+kW2('be_bruch',(f,m)=>{m('grow',0.18,40,'Neue Dörfer');m('tax',-0.1,20,'Deiche und Siedler');},'be_kasse',(f,m)=>{m('tax',0.08,25,'Kriegsschatz');m('grow',-0.12,25,'Land bleibt Sumpf');});
+
+// ---- Nobunaga
+kF('nobunaga','Akt I · Das Siegel','Akt II · Freie Märkte','dip_handel',
+ 'In der Stadt unter der Burg Gifu dürfen nur die Zünfte handeln, die Tempel und Herren dafür bezahlen. Nobunaga kann Markt und Zunftzwang freigeben, wie es die Rokkaku vor ihm versucht haben.','Über die Märkte entscheiden.',
+ ['Freien Handel ausrufen','Steuern +10 % für 30 Runden, Ordnung −1 für 15 Runden','ob_frei'],['Die Zünfte schützen','Ordnung +1 für 25 Runden, Steuern −6 % für 20 Runden','ob_zunft']);
+kW2('ob_frei',(f,m)=>{m('tax',0.1,30,'Rakuichi-rakuza');m('order',-1,15,'Entmachtete Zünfte');},'ob_zunft',(f,m)=>{m('order',1,25,'Alte Rechte gewahrt');m('tax',-0.06,20,'Handel bleibt eng');});
+kF('nobunaga','Akt III · Asakura und Azai','Akt III · Der Berg Hiei','ev_feuer',
+ 'Die Mönche des Enryaku-ji auf dem Berg Hiei haben den Truppen der Asakura und Azai Schutz gewährt. 1571 steht Nobunagas Heer am Fuß des Berges.','Über das Kloster entscheiden.',
+ ['Den Berg niederbrennen','Angriff +8 % für 25 Runden, Ordnung −1 für 25 Runden','ob_brand'],['Die Mönche schonen','Ordnung +1 für 20 Runden, Unruhe in Kinai +3','ob_schon']);
+kW2('ob_brand',(f,m)=>{m('atk',0.08,25,'Kein Feind im Rücken');m('order',-1,25,'Der Berg hat gebrannt');},'ob_schon',(f,m)=>{m('order',1,20,'Die Tempel atmen auf');kUnruhe(f,['kinai'],3);});
+
+// ---- Temüjin
+kF('temujin','Akt I · Ong Khan','Akt II · Die Kereit','ev_wanderzug',
+ 'Das Volk der Kereit ist besiegt. Temüjin kann es auf seine eigenen Verbände verteilen, damit kein Stamm mehr geschlossen gegen ihn aufsteht.','Über die Kereit entscheiden.',
+ ['Auf die eigenen Verbände verteilen','Angriff +8 % für 30 Runden, Ordnung −1 für 12 Runden','tm_teil'],['Unter eigenen Führern lassen','Ein Heer der Kereit, Angriff −5 % für 20 Runden','tm_lassen']);
+kW2('tm_teil',(f,m)=>{m('atk',0.08,30,'Gemischte Tausendschaften');m('order',-1,12,'Zerrissene Familien');},'tm_lassen',(f,m)=>{kHeer(f,'orchon',[['cav'],['cav'],['cav']],'Kereit');m('atk',-0.05,20,'Alte Treue bleibt');});
+kF('temujin','Akt III · Die Uiguren','Akt IV · Die Belagerer','ev_gelehrte',
+ 'Reiter nehmen keine Mauern. Chinesische und kitanische Handwerker kennen Wurfmaschinen und Sturmgerät. Sie zu halten kostet Geld, und viele Krieger verachten diese Art zu kämpfen.','Über die Belagerer entscheiden.',
+ ['Handwerker in den Dienst nehmen','Angriff +8 % für 30 Runden, Unterhalt +10 % für 30 Runden','tm_bauer'],['Auf die Reiter vertrauen','Unterhalt −10 % für 30 Runden, Angriff −6 % für 20 Runden','tm_reiter']);
+kW2('tm_bauer',(f,m)=>{m('atk',0.08,30,'Belagerungsgerät');m('upk',0.1,30,'Sold für Handwerker');},'tm_reiter',(f,m)=>{m('upk',-0.1,30,'Ein leichtes Heer');m('atk',-0.06,20,'Ratlos vor Mauern');});
+
+// ---- Dreibund
+kF('dreibund','Akt I · Eins Kaninchen','Akt I · Die Speicher','ev_ernte',
+ 'Der Hunger ist so groß, dass Familien ihre Kinder für Mais an Händler von der Golfküste geben. In den Speichern des Herrschers liegt noch Korn.','Über die Vorräte entscheiden.',
+ ['Die Speicher für alle öffnen','Ordnung +1 für 30 Runden, Angriff −6 % für 15 Runden','db_offen'],['Das Korn dem Heer lassen','Angriff +8 % für 20 Runden, Wachstum −15 % für 25 Runden','db_heer']);
+kW2('db_offen',(f,m)=>{m('order',1,30,'Gespeiste Stadt');m('atk',-0.06,15,'Knappe Kost im Feld');},'db_heer',(f,m)=>{m('atk',0.08,20,'Satte Krieger');m('grow',-0.15,25,'Hungernde Familien');});
+kF('dreibund','Akt III · Soconusco','Akt IV · Die Rangordnung','ev_hausgesetz',
+ 'Moctezuma erlässt Gesetze über Kleidung und Schmuck. Baumwolle und Federn zeigen den Rang. Die Frage ist, ob auch ein Bauernsohn durch Taten im Krieg aufsteigen darf.','Über den Rang entscheiden.',
+ ['Krieger aus dem Volk erheben','Angriff +8 % für 30 Runden, Steuern −6 % für 25 Runden','db_krieger'],['Den Rang an die Geburt binden','Steuern +8 % für 30 Runden, Ordnung −1 für 15 Runden','db_adel']);
+kW2('db_krieger',(f,m)=>{m('atk',0.08,30,'Aufstieg durch Gefangene');m('tax',-0.06,25,'Neue Vorrechte');},'db_adel',(f,m)=>{m('tax',0.08,30,'Der Adel führt die Abgaben');m('order',-1,15,'Verschlossene Türen');});
+
+// ---- Atahualpa
+kF('atahualpa','Akt I · Ambato','Akt II · Die Cañari','ev_revolt',
+ 'Die Cañari bei Tomebamba haben zu Huáscar gehalten. Atahualpas Feldherren fordern ein Exempel. Wer jetzt verschont wird, vergisst es vielleicht nicht, wer bestraft wird, sicher nicht.','Über die Cañari entscheiden.',
+ ['Hart bestrafen','Angriff +8 % für 20 Runden, Ordnung −1 für 30 Runden','at_straf'],['Verschonen','Ordnung +1 für 25 Runden, Angriff −5 % für 15 Runden','at_gnade']);
+kW2('at_straf',(f,m)=>{m('atk',0.08,20,'Niemand wagt Widerstand');m('order',-1,30,'Die Cañari vergessen nicht');},'at_gnade',(f,m)=>{m('order',1,25,'Gnade für die Cañari');m('atk',-0.05,15,'Zweifel an der Härte des Inka');});
+kF('atahualpa','Akt II · Cajamarca','Akt II · Die Speicher der Berge','ev_ernte',
+ 'An den Königsstraßen liegen Reihen von Speichern voller Mais, Kartoffeln und Tuch. Davon kann das Heer leben. Oder die Dörfer liefern mehr und die Vorräte bleiben.','Über die Versorgung entscheiden.',
+ ['Aus den Speichern leben','Unterhalt −12 % für 25 Runden, Wachstum −15 % für 25 Runden','at_qollqa'],['Die Dörfer liefern lassen','Steuern +10 % für 25 Runden, Ordnung −1 für 15 Runden','at_dorf']);
+kW2('at_qollqa',(f,m)=>{m('upk',-0.12,25,'Versorgung aus den Speichern');m('grow',-0.15,25,'Leere Speicher');},'at_dorf',(f,m)=>{m('tax',0.1,25,'Höhere Abgaben');m('order',-1,15,'Belastete Dörfer');});
+
+// ---- Kublai
+kF('kublai','Akt II · Dadu','Akt II · Das Papiergeld','ev_haendler',
+ 'Kublai lässt Scheine ausgeben, die im ganzen Reich gelten sollen. Gedeckt durch Silber und Seide bleiben sie stabil. Druckt man mehr, ist die Kasse rasch voll und das Geld bald weniger wert.','Über das Geld entscheiden.',
+ ['Reichlich drucken','1200 Gold, Steuern −8 % für 40 Runden','kb_druck'],['Knapp und gedeckt halten','Steuern +8 % für 30 Runden, Forschung −10 % für 20 Runden','kb_deck']);
+kW2('kb_druck',(f,m)=>{kGold(f,1200);m('tax',-0.08,40,'Entwertete Scheine');},'kb_deck',(f,m)=>{m('tax',0.08,30,'Verlässliches Geld');m('rp',-0.1,20,'Kein Geld für Gelehrte');});
+kF('kublai','Akt V · Der Süden','Akt V · Reis für Dadu','ev_ernte',
+ 'Die Hauptstadt im Norden lebt vom Reis des Südens. Man kann den Großen Kanal bis nach Norden verlängern, mit Zehntausenden Fronarbeitern, oder das Korn über das offene Meer schicken.','Über den Weg entscheiden.',
+ ['Den Kanal ausbauen','Steuern +10 % für 40 Runden, Ordnung −1 für 20 Runden','kb_kanal'],['Über das Meer verschiffen','500 Gold gespart, Wachstum −10 % für 30 Runden','kb_see']);
+kW2('kb_kanal',(f,m)=>{m('tax',0.1,40,'Der Große Kanal');m('order',-1,20,'Fronarbeit');},'kb_see',(f,m)=>{kGold(f,500);m('grow',-0.1,30,'Schiffe gehen im Sturm verloren');});
+
+// ---- Zheng He
+kF('zhenghe','Akt I · Die Werften von Longjiang','Akt II · Die Ladung','ev_haendler',
+ 'Auf den Schatzschiffen fahren über zwanzigtausend Menschen. Der Platz reicht für Seide und Porzellan als Geschenke oder für mehr Soldaten und Pferde.','Über die Ladung entscheiden.',
+ ['Mehr Waren laden','Steuern +8 % für 30 Runden, Angriff −6 % für 20 Runden','zh_waren'],['Mehr Soldaten einschiffen','Angriff +8 % für 30 Runden, Unterhalt +10 % für 30 Runden','zh_sold']);
+kW2('zh_waren',(f,m)=>{m('tax',0.08,30,'Tributhandel');m('atk',-0.06,20,'Wenig Bewaffnete');},'zh_sold',(f,m)=>{m('atk',0.08,30,'Starke Besatzungen');m('upk',0.1,30,'Verpflegung der Truppen');});
+kF('zhenghe','Akt V · Ceylon','Akt VI · Die Kritiker','ev_denker',
+ 'Die Fahrten, der Feldzug nach Norden und der Bau Pekings leeren die Kassen. Finanzminister Xia Yuanji rät, die Schatzschiffe nicht mehr auszusenden.','Über die Flotte entscheiden.',
+ ['Auf die Kritiker hören','Unterhalt −12 % für 30 Runden, Forschung −10 % für 30 Runden','zh_spar'],['Die Fahrten fortsetzen','Forschung +10 % für 30 Runden, Steuern −8 % für 25 Runden','zh_weiter']);
+kW2('zh_spar',(f,m)=>{m('upk',-0.12,30,'Schiffe bleiben im Hafen');m('rp',-0.1,30,'Kein Wissen aus der Ferne');},'zh_weiter',(f,m)=>{m('rp',0.1,30,'Karten und Berichte');m('tax',-0.08,25,'Teure Fahrten');});
+
+// ---- Haudenosaunee
+kF('haudenosaunee','Der Pelzhandel','Gewehre oder Kessel','dip_handel',
+ 'Die Händler am Hudson geben für Biberfelle Kessel, Äxte und Tuch, manche auch Gewehre. Wer Gewehre will, muss weit mehr Felle bringen.','Über den Tausch entscheiden.',
+ ['Vor allem Gewehre','Angriff +8 % für 30 Runden, Wachstum −12 % für 25 Runden','hd_gewehr'],['Vor allem Gerät und Tuch','Wachstum +15 % für 30 Runden, Angriff −6 % für 20 Runden','hd_kessel']);
+kW2('hd_gewehr',(f,m)=>{m('atk',0.08,30,'Gewehre aus Europa');m('grow',-0.12,25,'Jäger ständig unterwegs');},'hd_kessel',(f,m)=>{m('grow',0.15,30,'Eisen im Langhaus');m('atk',-0.06,20,'Wenige Gewehre');});
+kF('haudenosaunee','Die Kovenantkette','Die Trauerkriege','ev_seuche',
+ 'Seuchen und Krieg haben die Langhäuser geleert. Die Clanmütter können Krieger aussenden, um Gefangene zu holen, die an die Stelle der Toten treten.','Über die Trauer entscheiden.',
+ ['Gefangene in die Clans aufnehmen','Wachstum +20 % für 30 Runden, Ordnung −1 für 20 Runden','hd_adopt'],['Die Toten ohne Krieg betrauern','Ordnung +1 für 30 Runden, Wachstum −10 % für 20 Runden','hd_still']);
+kW2('hd_adopt',(f,m)=>{m('grow',0.2,30,'Neue Verwandte');m('order',-1,20,'Fremde am Feuer');},'hd_still',(f,m)=>{m('order',1,30,'Kondolenz am Ratsfeuer');m('grow',-0.1,20,'Leere Langhäuser');});
+
 function scenChoiceDE(act){const Z=S.scen,f=S.player;if(!Z)return;const F=S.fac[f],cap=capitalOf(f),mod=(k,v,t,l)=>addMod(f,k,v,t,l);
   const pay=n=>{if(F.gold<n){toast('Zu wenig Gold');return false;}F.gold-=n;return true;};
   const unrestIn=(ids,n)=>{for(const id of ids){const i=PI[id];if(i!=null&&S.prov[i].owner===f)S.prov[i].unrest=Math.min(8,(S.prov[i].unrest||0)+n);}};
@@ -16947,6 +17180,7 @@ function stSkip(f){const s=stState(f);if(!s||s.done||s.end)return;const C=stCh(f
 function stEvents(f){const s=stState(f);if(!s||!s.q||!s.q.length)return[];const C=stCh(f),out=[];
   for(const m of s.q.splice(0)){
     const sid=S.scen&&f===S.player?S.scen.id:(f===S.player&&!s.gen&&STORY[s.pid]&&STORY[s.pid][s.e]?stPack(s.pid,s.e):null),gk=!sid&&f===S.player&&!!(s.gen||C.gen);
+    if(m.k==='neben'){try{const W=kampNebenEv(m.n);if(W)out.push(W);}catch(e){console.warn('Nebenfrage',e);}continue;}
     if(m.k==='wik'){try{const W=wikEv(m.id);if(W)out.push(W);}catch(e){console.warn('Wikinger-Ereignis',e);}continue;}
     if(m.k==='rm'){try{const W=rmEv(m.id,m);if(W)out.push(W);}catch(e){console.warn('Republik-Ereignis',e);}continue;}
     if(m.k==='hn'){try{const W=hnEv(m.id,m);if(W)out.push(W);}catch(e){console.warn('Hannibal-Ereignis',e);}continue;}

@@ -34,7 +34,7 @@ for(const id of ids){const e0=errs.length;
    const I=income(S.player);return{bad,net:Math.round(I.net),stz:I.stz||0,n:C.steps.length};},id);
   ok(id+': Start, Verweise, Bilder',!st.bad.length,st.bad);
   ok(id+': Sold-Bilanz zu Beginn nicht tief im Minus',st.net>=-30,{bilanz:st.net,heimat:st.stz});
-  const ch=await p.evaluate(id=>{const D=SCEN[id];drain(false);const f=S.player,C=D.chapter,bad=[],bau=[];let end=null;
+  const ch=await p.evaluate(id=>{const D=SCEN[id];drain(false);const f=S.player,C=D.chapter,bad=[],bau=[];let end=null,neben=0;
    const own=i=>{const P=S.prov[i];if(P.owner!==f){P.owner=f;P.act=true;P.unrest=0;P.gar=30;}};
    for(let n=0;n<C.steps.length;n++){const s=S.story[f],st=C.steps[n],g=s.g,c=g.cond;if(s.i!==n){bad.push('Schritt '+n+' erwartet, steht bei '+s.i);break;}
     const goal=g.build?[[g.build[0]],g.build[1],g.build[2]]:c==='bau'?[g.k,g.lv,g.p]:null;
@@ -50,6 +50,8 @@ for(const id of ids){const e0=errs.length;
     else if(c==='seesieg'){stat(f,'seewin',g.n||1);(g.ids||[]).forEach(x=>own(PI[x]));}else if(c==='anker')g.ids.forEach(x=>SCX.fleet(f,x,1));else if(c==='anlegen')g.ids.forEach(x=>{const h=anlPos(PI[x]),fl=SCX.fleet(f,x,1);fl.x=h.x;fl.z=h.z;});
     else if(c==='cannae'){z.hn_can='won';z.hn_canN=2;}else if(c==='pass'){z.in_salasser=1;z.in_taurini=1;}else if(c==='hasdrubal')z.hn_hasd='won';else if(c==='zama')own(PI.latium);
     else if(c==='gel')z.gel=g.n;else if(c==='hadsch')z.hadsch=1;else if(c==='kanun')z.kanun=1;else if(c==='dort')own(PI[g.ids[0]]);
+    else if(c==='heere'){const A=S.armies.filter(a=>a.f===f&&a.units.length>=3);g.orte.forEach((L,k)=>{const i=PI[L[0]];own(i);if(A[k])A[k].p=i;else scenArmy(f,i,[['spear'],['spear'],['spear']],'Testheer '+k);});
+      const erst=S.armies.filter(a=>a.f===f&&g.orte[0].includes(PROV_DEF[a.p].id)),alle=S.armies.filter(a=>a.f===f),weg=alle.map(a=>a.p);alle.forEach(a=>a.p=PI[g.orte[0][0]]);if(SC_COND.heere(f,g)[0]>=g.orte.length)bad.push(st.t+': an einem Ort zählt für beide');alle.forEach((a,k)=>a.p=weg[k]);}
     else if(c==='fakt'){if(faktMax(f)<g.n)bad.push(st.t+': nur '+faktMax(f)+' Faktoreien möglich');let k=0;for(let i=0;i<S.prov.length&&k<g.n;i++)if(isAct(i)&&coastal(i)&&S.prov[i].owner!==f){S.prov[i].fakt=f;k++;}}
     else if(c==='rat'){const H=hauSt();Object.keys(H.nat).slice(0,g.n).forEach(k=>H.nat[k].j=true);}
     else if(c==='bund'){const L=(g.ids||rivals(f)).filter(alive);if(!L.length)bad.push(st.t+': kein Partner da');L.slice(0,g.n||1).forEach(x=>{dip(f,x).st='ally';});}
@@ -63,8 +65,9 @@ for(const id of ids){const e0=errs.length;
     else if(c==='choice')z[g.flag]=1;
     const pr=stProg(f,g,s);
     if(pr[0]<pr[1]){const bak=SC_COND[c];if(bak&&(c==='beute'||c==='kroenung'||c==='landnahme')){SC_COND[c]=()=>[1,1];storyRound();SC_COND[c]=bak;}else{bad.push(st.t+': Stand '+pr.join('/'));break;}}else storyRound();
-    const ev=drain(false);end=ev.find(e=>e.E.id==='st_end')||end;if(S.scen.over){bad.push(st.t+': vorzeitig '+S.scen.res+' '+(S.scen.why||''));break;}}
+    const ev=drain(false);for(const q of ev.filter(e=>e.E.id==='st_neben')){neben++;const snap=JSON.stringify(S);for(let k=0;k<q.E.opts.length;k++){S=JSON.parse(snap);const vor=S.mods.length,g0=S.fac[f].gold,a0=S.armies.length;try{q.E.opts[k].fx(f);income(f);}catch(e){bad.push('Nebenfrage '+e.message);}if(S.mods.length===vor&&S.fac[f].gold===g0&&S.armies.length===a0)bad.push('Nebenfrage ohne Wirkung: '+q.E.opts[k].label);}S=JSON.parse(snap);}end=ev.find(e=>e.E.id==='st_end')||end;if(S.scen.over){bad.push(st.t+': vorzeitig '+S.scen.res+' '+(S.scen.why||''));break;}}
    if(end){end.E.opts[0].fx(f);scenEvents().forEach(q=>q.E.text());}
+   if(neben!==Object.keys(D.neben||{}).length)bad.push('Nebenfragen erschienen: '+neben);
    return{bad,bau,res:S.scen.res||null};},id);
   ok(id+': Bauziele nach heutigen Regeln möglich',!ch.bau.length,ch.bau);
   ok(id+': Aufgabenkette ('+st.n+' Schritte) bis zum Sieg',!ch.bad.length&&ch.res==='win',ch.bad.length?ch.bad:ch.res);
@@ -78,6 +81,10 @@ for(const id of ids){const e0=errs.length;
  const neu=[...new Set(errs.slice(e0))];ok(id+': keine Fehler in Konsole und Texten',!neu.length,neu.slice(0,4));
 }
 // Zusatzentscheidungen: Kosten, Wirkung, nur einmal
+// Neue Ziele: getrennte Heere
+const h=await p.evaluate(()=>{const o=[];for(const id of Object.keys(SCEN))for(const s of SCEN[id].chapter.steps)if(s.g.cond==='heere')for(const L of s.g.orte)for(const x of L)if(PI[x]==null)o.push(id+' '+x);
+  const n={};for(const id of Object.keys(SCEN))n[id]=SCEN[id].chapter.steps.filter(s=>s.ki===0&&s.choice).length+2*0+Object.keys(SCEN[id].neben||{}).length;return{o,ohne:Object.keys(n).filter(k=>n[k]<2)};});
+ok('Jede Kampagne hat mindestens zwei zusätzliche Entscheidungen, Orte der Heeresziele gültig',!h.o.length&&!h.ohne.length,h);
 const z=await p.evaluate(()=>{const o={};startScenario('augustus');storyRound();const f=S.player;S.fac[f].gold=100;const a0=S.armies.length;scenChoice('au_zahlen');o.arm=S.armies.length===a0&&!S.scen.flags.k_au_zahlen;S.fac[f].gold=1000;scenChoice('au_zahlen');o.heer=S.armies.length===a0+1;o.gold=S.fac[f].gold;scenChoice('au_zahlen');o.einmal=S.fac[f].gold===o.gold;
   startScenario('mansa');storyRound();const g=S.player,c=capitalOf(g);S.fac[g].gold=1e6;o.moschee=canBuild(g,c,'lehmmoschee').ok;o.islam=facRel(g);
   startScenario('portugal');o.fakt=faktMax(S.player);startScenario('haudenosaunee');o.bund=SC_COND.bund(S.player,{n:1,ids:['bithynien','zhao','qi']});return o;});
