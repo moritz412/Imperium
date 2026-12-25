@@ -455,3 +455,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v371
 - Das eigene Heer kann in einen Hinterhalt geraten und der Spieler entscheidet (durchbrechen, berechnen, kämpfen: eigene Kolonne, Feind auf beiden Hängen). Regeln, wann die KI lauert, unverändert. iPad nicht getestet.
+
+## v372
+- Sturm ab 1500: geboeschte Mauer mit Bastionen und Mauergeschuetzen, Graben mit Zugbruecke; nach einer Runde Belagerung steht eine Belagerungsbatterie in der Schanze bereit; Steinmauern aller Epochen broeckeln in zwei Stufen, bevor sie fallen. Test bresche_t.
