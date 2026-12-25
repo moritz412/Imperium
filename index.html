@@ -3009,6 +3009,9 @@ float fu=sin(dot(w,uFR)*3.1+(mA.g-.5)*.8);
 vec3 fz=fe.rgb*(1.0+hG*1.15*lk)*(1.0+(mB.r-.5)*.5);fz=mix(fz,fz*vec3(.62,.60,.58),smoothstep(-.1,.75,fu)*(.30+.40*br)*zl);fz=mix(fz,uC3*(1.05+hE*.8*lk),lu*.42);
 c=mix(c,fz,fe.a*(.93-.45*smoothstep(.56,.74,mA.r*.5+mD.g*.5)));}`:''}
 c=mix(c,uC2*(1.0+(hE*.9+hG*.5)*lk),sp.b);
+${GKL==='wueste'?`{float rf=smoothstep(.40,.62,mD.r*.6+mB.r*.4)*(1.-smoothstep(70.,220.,dd)),wq=dot(w,vec2(.82,.57))*4.4+(mA.r-.5)*8.+(mB.g-.5)*16.+(tH.g-.5)*2.4,rs=sin(wq);   // 25.12.: Windrippen im Sand, dazwischen Kiesflächen, lange Dünenrücken
+c*=1.+(rs*.115+pow(max(0.,rs),6.)*.10)*rf;float ki=smoothstep(.52,.66,(1.-mD.r)*.6+mB.b*.4+(tG.g-.45)*.3);c=mix(c,vec3(.36,.27,.185)*(.72+tE.r*.62+(tG.r-.5)*.5*lk),ki*.62);
+float du=sin(dot(w,vec2(.78,-.62))*.062+(mB.r-.5)*7.+(mD.g-.5)*2.);c*=1.+.17*du*abs(du)+.10*smoothstep(.86,1.,du);}`:''}
 c=mix(c,uC3*(1.0+(hE*1.9+hG*.35)*lk),wd);
 c=mix(c,uC4*(1.0+(tR.r-.5)*1.6*lk),wr);
 vec2 nx=mix(tG.ba-.5,tE.ba-.5,max(wd,sp.b*.6));nx=mix(nx,(tR.ba-.5)*1.4,wr);
@@ -3038,7 +3041,7 @@ c*=makroAus(mA,mB)*wsch(w,uWT)*(1.0+dot(nx,vec2(-.55,.41))*(1.0-fk));
 diffuseColor.rgb=c;`)
     .replace('#include <fog_fragment>',DUNST('vWP.y'));
 };
-matGel.customProgramCacheKey=()=>'gelaende9|'+WET+'|'+(GEL?1:0)+LWALD+'|'+LACKER+GKL+(GEL?GEL.jahr:'');GMATS.push(matGel);
+matGel.customProgramCacheKey=()=>'gelaende10|'+WET+'|'+(GEL?1:0)+LWALD+'|'+LACKER+GKL+(GEL?GEL.jahr:'');GMATS.push(matGel);
 const gelNetz=(function(){
   const g=new THREE.PlaneGeometry(2*HX,2*HZ,FLU?HX/1.5:GEL?HX/2:HX/3,FLU?HZ/1.5:GEL?HZ/2:HZ/3);g.rotateX(-PI/2);   // mit Fluss 3-m-Netz (Bett 12 m breit)
   const p=g.attributes.position,n=g.attributes.normal;
@@ -3101,6 +3104,9 @@ const meer=LP&&LP.ks?(function(){   // Meer an einer Flanke
 })();
 
 /* ---- Laub-/Gras-Atlas (1024², 4×4 Kacheln zu 256): 0,1 Eiche · 2 Pinie · 3 Zypresse · 4 Olive · 5 Busch · 6,7 Grasbüschel · 8 Trockenhalme · 9 Blumen · 10 Rinde · 11–15 Fernbilder (beim Laden aus der Nahstufe gerendert) ---- */
+const PALM=FLO==='tropen'||FLO==='palme'||(!FLO&&GKL==='wueste'),BAMB=FLO==='bambus';
+/* 25.12.: Bäume nach Klima. Die Plätze „pinie“ und „zypresse“ tragen im Norden Fichte und Birke, in der Steppe Birke und Pappel, in der Wüste Schirmakazie und Palme; im Schnee sind Laubbäume kahl. */
+const NORD=!FLO&&(GKL==='schnee'||GKL==='wald'||GKL==='gemaessigt'),STEPP=!FLO&&GKL==='steppe',KAHL=NORD&&GKL==='schnee',AKAZ=!FLO&&GKL==='wueste';
 const AT=1024,AK=256,atlasD=new Uint8Array(AT*AT*4);
 function atlasMips(){   // eigene Verkleinerungsstufen: Farbe nach Deckung gewichtet, Deckung je Kachel erhalten (sonst wird das Laub in der Ferne durchsichtig)
   const M=[{data:atlasD,width:AT,height:AT}],deck=[];
@@ -3145,14 +3151,22 @@ function laubKachel(farbe,warm,anz,la,lb,rx,ry){return(g,r)=>{
     if(t>.6&&r()<.5)strich(g,x-Math.cos(an)*L*.7,y-Math.sin(an)*L*.7,x+Math.cos(an)*L*.7,y+Math.sin(an)*L*.7,1,rgb(f,hell*1.3));}
   schneeAuf(g,r,90);
 };}
-atlasKachel(0,laubKachel(lfarbe(84,100,48),lfarbe(128,126,56),430,11.5,6.5,1,.92),101);
-atlasKachel(1,laubKachel(lfarbe(72,92,46),lfarbe(112,116,52),380,12.5,7,.94,1),102);
-atlasKachel(2,(g,r)=>{const c=lfarbe(66,92,56),w=lfarbe(110,116,60);   // Pinie: Nadelbüschel
+function zweigKachel(dicht){return(g,r)=>{   // kahle Krone: feines Astwerk mit Schnee auf den Ästen
+  const ast=(x,y,an,L,w,t)=>{const x1=x+Math.cos(an)*L,y1=y+Math.sin(an)*L,k=.62+r()*.4;strich(g,x,y,x1,y1,w,rgb([86,74,62],k));if(w>1.6)strich(g,x,y-w*.42,x1,y1-w*.42,w*.5,'rgba(226,232,240,.85)');if(t<=0)return;const m=2+(r()<dicht?1:0);for(let q=0;q<m;q++)ast(x+(x1-x)*(.55+.45*q/(m-1||1)),y+(y1-y)*(.55+.45*q/(m-1||1)),an+(r()-.5)*1.5,L*(.62+r()*.2),w*.66,t-1);};
+  for(let k=0;k<9;k++)ast(128,140,-PI/2+(k/8-.5)*PI*1.75+(r()-.5)*.3,34+r()*16,4.4,4);};}
+if(KAHL){atlasKachel(0,zweigKachel(.7),101);atlasKachel(1,zweigKachel(.5),102);}
+if(!KAHL)atlasKachel(0,laubKachel(lfarbe(84,100,48),lfarbe(128,126,56),430,11.5,6.5,1,.92),101);
+if(!KAHL)atlasKachel(1,laubKachel(lfarbe(72,92,46),lfarbe(112,116,52),380,12.5,7,.94,1),102);
+if(NORD)atlasKachel(2,(g,r)=>{const c=KAHL?lfarbe(46,68,46):[74,98,62],w=KAHL?lfarbe(82,96,52):[112,126,70];   // Fichtenast: vom Stamm (unten) zur Spitze (oben), Seitenzweige mit Nadeln
+  for(let k=0;k<30;k++){const t=k/29,y=250-t*232,B=(1-t*.86)*104*(.8+r()*.3);for(const s2 of[-1,1]){const a=-PI/2+s2*(1.05-t*.35+(r()-.5)*.2),x1=128+Math.cos(a)*B,y1=y+Math.sin(a)*B*.75;strich(g,128,y,x1,y1,2.2,'rgb(64,50,38)');const n=Math.ceil(B/3.2);for(let q=0;q<n;q++){const u=q/n,x=128+(x1-128)*u,yy=y+(y1-y)*u,h=(.55+.55*u)*(.8+r()*.4),f=r()<.12?w:c;for(const s3 of[-1,1]){const b=a+s3*(.75+r()*.35);strich(g,x,yy,x+Math.cos(b)*(9+r()*7),yy+Math.sin(b)*(9+r()*7),2.1,rgb(f,h));}}}}
+  strich(g,128,254,128,14,4,'rgb(70,54,40)');schneeAuf(g,r,230);},103);
+else if(STEPP||AKAZ)atlasKachel(2,AKAZ?laubKachel([108,112,62],[150,140,84],620,5.2,2.5,1,.72):laubKachel([122,126,58],[158,146,66],430,7,4.6,.95,1),103);
+else atlasKachel(2,(g,r)=>{const c=lfarbe(66,92,56),w=lfarbe(110,116,60);   // Pinie: Nadelbüschel
   for(let k=0;k<12;k++){const a=k/12*TAU,d=50+r()*45;strich(g,128,150,128+Math.cos(a)*d,128+Math.sin(a)*d*.7,3,'rgb(86,64,46)');}
   for(let k=0;k<150;k++){const t=k/150,a=r()*TAU,d=Math.pow(r(),.6),x=128+Math.cos(a)*d*98,y=132+Math.sin(a)*d*78,hell=(.55+t*.7)*(.85+r()*.3),f=r()<.14?w:c;
     for(let q=0;q<22;q++){const an=-PI*.5+(r()-.5)*PI*1.75,L=13+r()*14;strich(g,x,y,x+Math.cos(an)*L,y+Math.sin(an)*L,1.7,rgb(f,hell*(.85+r()*.35)));}}
   schneeAuf(g,r,120);},103);
-const PALM=FLO==='tropen'||FLO==='palme',BAMB=FLO==='bambus';
+
 if(PALM)atlasKachel(3,(g,r)=>{const c=[92,112,54],w=[150,140,72];   // Palmwedel: Mittelrippe von unten nach oben, Fiedern zu beiden Seiten
   for(let k=0;k<64;k++){const t=k/63,y=250-t*240,L=(26+92*Math.sin(Math.min(1,t*.92+.1)*PI)*.98)*(.86+r()*.2);for(const s2 of[-1,1]){const a=-PI/2+s2*(1.12-t*.55+(r()-.5)*.14),h=(.72+.5*r())*(s2>0?1.06:.88),f=r()<.13?w:c;strich(g,128,y,128+Math.cos(a)*L,y+Math.sin(a)*L*.8,5.2-t*1.8,rgb(f,h));}}
   strich(g,128,254,128,8,4.5,'rgb(150,136,84)');},104);
@@ -3160,6 +3174,7 @@ else if(BAMB)atlasKachel(3,(g,r)=>{const c=[80,100,48],w=[126,128,68];   // Bamb
   for(let k=0;k<30;k++){const a=-PI/2+(r()-.5)*PI*1.5,L=60+r()*60;strich(g,128,150,128+Math.cos(a)*L,150+Math.sin(a)*L,2,'rgb(118,128,66)');}
   for(let k=0;k<330;k++){const t=k/330,a=r()*TAU,d=Math.pow(r(),.6)*104,x=128+Math.cos(a)*d,y=126+Math.sin(a)*d*.96,an=PI*.5+(r()-.5)*1.7,f=r()<.15?w:c;fleck(g,x,y,15+r()*9,3.1+r()*1.4,an,rgb(f,(.55+t*.6)*(.85+r()*.3)));}
   schneeAuf(g,r,90);},104);
+else if(NORD||STEPP)atlasKachel(3,KAHL?zweigKachel(.25):STEPP?laubKachel([96,108,56],[136,132,64],430,7.5,5,.8,1.05):laubKachel([104,124,58],[146,144,66],360,7,4.8,.9,1.04),104);   // Birken- bzw. Pappellaub
 else atlasKachel(3,(g,r)=>{const c=lfarbe(56,78,46),w=lfarbe(92,102,52);   // Zypresse: aufrechte Schuppenzweige
   for(let k=0;k<900;k++){const t=k/900,y=30+r()*200,b=Math.sin(Math.min(1,(y-14)/232)*PI*.86+.18)*84,x=128+(r()*2-1)*b,an=-PI*.5+(x-128)/110+(r()-.5)*.6,L=10+r()*17,hell=(.5+t*.75)*(.85+r()*.3),f=r()<.08?w:c;
     strich(g,x,y+6,x+Math.cos(an)*L,y+6+Math.sin(an)*L,3+r()*2.5,rgb(f,hell));}
@@ -3322,7 +3337,25 @@ const NEARGEO={laub:[],pinie:[],zypresse:[],olive:[],busch:[]},VEGGEO={},FERN={}
       }
       NEARGEO.laub.push(geoVon(P));
     }
-    { // Schirmpinie: langer rötlicher Stamm, flacher breiter Schirm
+    const birke=(ziel,tile)=>{   // Birke: heller schlanker Stamm, lockere hängende Krone
+      P=rb();const H=[9.4,10.8,8.2][v],l=[.5,-.6,.3][v],K={x:l*.7,y:H*.66,z:0,r:2.5,h:H*.42},at=t=>[l*t*t+Math.sin(t*4+v)*.12,t*H-.1,Math.sin(t*3+v*2)*.16*t];
+      rohr(P,[0,.12,.35,.62,.85,1].map(at),[.30,.21,.17,.12,.07,.03],6,1.25,[1.75,1.72,1.66]);
+      const n=11;for(let k=0;k<n;k++){const t=.40+.56*k/(n-1),a=k*2.399963+v,q=at(t),d=(.35+1.35*Math.sin(Math.min(1,(1-t)*1.5+.12)*PI*.62))*(.85+rnd()*.3),bx=q[0]+Math.cos(a)*d,bz=q[2]+Math.sin(a)*d,by=q[1]+.35;
+        rohr(P,[[q[0],q[1]-.5,q[2]],[(q[0]+bx)/2,q[1]+.1,(q[2]+bz)/2],[bx,by,bz]],[.07,.05,.02],3,.8,[1.1,1.0,.9]);ballen(P,K,bx,by-.15,bz,.78+.35*(1-t),1.15,12,1.15,tile,{hoch:1.25,roll:.5});}
+      ballen(P,K,at(1)[0],H-.35,at(1)[2],.55,1.3,9,.95,tile,{hoch:1.3,roll:.4});NEARGEO[ziel].push(geoVon(P));};
+    if(NORD){ // Fichte: Etagen hängender Äste, unten breit, oben spitz
+      P=rb();const H=[12.4,14.6,10.2][v],R=[2.7,2.9,2.5][v],y0=[1.3,2.0,.8][v];rohr(P,[[0,-.1,0],[0,H*.45,0],[0,H*.96,0]],[.34,.2,.03],6,.75,[1.05,.86,.72]);
+      const et=19;let nr=0;for(let e=0;e<et;e++){const t=e/(et-1),y=y0+(H-y0-.25)*Math.pow(t,.93),b=R*Math.pow(1-t,.86)*(.86+.24*rnd())+.20,m=Math.max(4,Math.round(9-t*5));for(let k=0;k<m;k++){const a=(nr++)*2.399963+(rnd()-.5)*.35,L=b*(.84+rnd()*.3),th=.42+.34*(1-t)+(rnd()-.5)*.22-(e>et-3?.9:0),ca=Math.cos(a),sa=Math.sin(a),w=L*.50+.10,hv=(.78+rnd()*.36)*(.72+.28*t),dy=-Math.sin(th)*L,dx=Math.cos(th)*L,yy=y+(rnd()-.5)*(H-y0)/et*1.5;
+          const V=[[-1,0,0,1],[1,0,1,1],[-1,1,0,0],[1,1,1,0]].map(([u,q,tu,tv])=>{const x=q*dx+.03,p=[ca*x-sa*u*w,yy+q*dy+(Math.abs(u)?-.10*w:0),sa*x+ca*u*w],ao=(q?1:.40)*hv;return[p,norm(ca*.8-sa*u*.35,.62,sa*.8+ca*u*.35),[ao,ao,ao],kUV(2,tu,tv),.35];});
+          for(const i of[0,1,2,1,3,2])ecke(P,...V[i]);}}
+      NEARGEO.pinie.push(geoVon(P));
+    }else if(STEPP)birke('pinie',2);
+    else if(AKAZ){ // Schirmakazie: mehrere dünne Stämme, flacher zweistöckiger Schirm
+      P=rb();const H=[5.4,6.2,4.7][v],R=[3.3,3.7,2.8][v],K={x:0,y:H+.1,z:0,r:R*1.1,h:1.1},ns=[3,2,3][v];
+      for(let k=0;k<ns;k++){const a=k*TAU/ns+v,ex=Math.cos(a)*R*.42,ez=Math.sin(a)*R*.42;rohr(P,[[Math.cos(a)*.1,-.1,Math.sin(a)*.1],[ex*.25,H*.3,ez*.25],[ex*.7,H*.72,ez*.7],[ex*1.2,H,ez*1.2]],[.27,.18,.12,.05],5,.95,[1.15,.98,.8]);
+        for(let q=0;q<3;q++){const b=a+(q-1)*.85,bx=Math.cos(b)*R*.72,bz=Math.sin(b)*R*.72;rohr(P,[[ex*.6,H*.62,ez*.6],[(ex+bx)*.5,H*.86,(ez+bz)*.5],[bx,H+.05,bz]],[.08,.06,.02],3,.9,[1.15,.98,.8]);ballen(P,K,bx,H+.1+rnd()*.35,bz,R*.36,.26,11,1.35,2,{flach:.95,oben:true,roll:.7});}}
+      ballen(P,K,0,H+.45,0,R*.5,.24,20,1.45,2,{flach:1.1,oben:true,roll:.7});NEARGEO.pinie.push(geoVon(P));
+    }else{ // Schirmpinie: langer rötlicher Stamm, flacher breiter Schirm
       P=rb();const l=[1.0,-1.3,.5][v],H=[8.4,9.2,7.6][v],R=[4.5,5.0,4.1][v],cx=l*1.3,K={x:cx,y:H+.2,z:0,r:R*1.1,h:1.9};
       const pts=[];for(let k=0;k<6;k++){const t=k/5;pts.push([l*t*t*1.3+Math.sin(t*3+v)*.25,t*H-.1,Math.sin(t*2.2+v*2)*.3*t]);}
       rohr(P,pts,[.55,.4,.34,.3,.24,.16],7,1,TON_PINIE);
@@ -3344,8 +3377,9 @@ const NEARGEO={laub:[],pinie:[],zypresse:[],olive:[],busch:[]},VEGGEO={},FERN={}
       P=rb();const n=17,K={x:0,y:5.6,z:0,r:3.1,h:3.6};for(let k=0;k<n;k++){const a=k*2.399963+v,d=.15+.95*Math.sqrt(k/n),H=(7.4+rnd()*2.6)*[1,1.12,.9][v],b=.5+d*1.1+rnd()*.5,x0=Math.cos(a)*d,z0=Math.sin(a)*d,Q=[0,.35,.65,.86,1].map(t=>[x0+Math.cos(a)*b*t*t,t*H*(1-.1*t*t)-.1,z0+Math.sin(a)*b*t*t]);
         rohr(P,Q,[.075,.07,.055,.04,.015],4,1.25,[1.0,1.28,.62]);for(const[i,q]of[[2,.62],[3,.85],[4,.8]])ballen(P,K,Q[i][0],Q[i][1]-.1,Q[i][2],q,.9,i===3?5:4,1.7,3,{roll:.5});}
       NEARGEO.zypresse.push(geoVon(P));
-    }else{ // Zypresse: schlanke, dichte Säule
-      P=rb();const H=[11,12.6,9.5][v],w=[1.25,1.05,1.5][v],lean=[0,.25,-.2][v],K={x:lean*.5,y:H*.52,z:0,r:w*1.05,h:H*.56};
+    }else if(NORD)birke('zypresse',3);
+    else{ // Zypresse: schlanke, dichte Säule (in der Steppe als Pappel, breiter)
+      P=rb();const H=[11,12.6,9.5][v],w=[1.25,1.05,1.5][v]*(STEPP?1.45:1),lean=[0,.25,-.2][v],K={x:lean*.5,y:H*.52,z:0,r:w*1.05,h:H*.56};
       rohr(P,[[0,-.1,0],[0,1.5,0],[lean*.5,H*.55,0]],[.32,.22,.08],5,.75,TON_RINDE);
       const n=120;
       for(let k=0;k<n;k++){const t=(k+.5)/n,y=.9+t*(H-1.25),b=w*Math.pow(Math.sin(Math.min(1,t*.86+.1)*PI),.7)*(.9+rnd()*.2),a=k*2.399963+v,cx=lean*t,d=b*.62;
@@ -3375,7 +3409,7 @@ const NEARGEO={laub:[],pinie:[],zypresse:[],olive:[],busch:[]},VEGGEO={},FERN={}
     }
   }
   /* ---- Fernstufe: die Nahform (Variante 0) einmal von der Seite gerendert -> Bild im Atlas; drei gekreuzte Karten + eine liegende Kronenkarte ---- */
-  const arten=['laub','pinie','zypresse','olive','busch'],krone={laub:0,pinie:2,zypresse:-1,olive:4,busch:5};
+  const arten=['laub','pinie','zypresse','olive','busch'],krone={laub:0,pinie:NORD?-1:STEPP?-1:2,zypresse:-1,olive:4,busch:5};
   const rt=new THREE.WebGLRenderTarget(AK,AK),sc=new THREE.Scene(),cam=new THREE.OrthographicCamera(-1,1,1,-1,.1,100),px=new Uint8Array(AK*AK*4);
   const bm=new THREE.ShaderMaterial({side:THREE.DoubleSide,uniforms:{m:{value:atlas}},
     vertexShader:'attribute vec3 color;varying vec3 vC;varying vec2 vU;varying float vL;void main(){vC=color;vU=uv;vL=.82+.3*max(0.0,normal.y)+.1*normal.x;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
@@ -3390,7 +3424,7 @@ const NEARGEO={laub:[],pinie:[],zypresse:[],olive:[],busch:[]},VEGGEO={},FERN={}
     for(let k=0;k<px.length;k+=4)if(px[k+3]>127){r+=px[k];gg+=px[k+1];b+=px[k+2];n++;}
     for(let y=0;y<AK;y++)for(let x=0;x<AK;x++){const s=((AK-1-y)*AK+x)*4,d=((oy+y)*AT+x0+x)*4,on=px[s+3]>127&&x>2&&x<AK-3&&y>2&&y<AK-3;
       atlasD[d]=on?px[s]:r/(n||1);atlasD[d+1]=on?px[s+1]:gg/(n||1);atlasD[d+2]=on?px[s+2]:b/(n||1);atlasD[d+3]=on?255:0;}
-    const P=rb(),cy=a==='zypresse'?h*.5:a==='busch'?h*.35:h*.68,ch=Math.max(.8,h-cy),nrm=p=>norm(p[0]/w,(p[1]-cy)/ch*.8+.45,p[2]/w);
+    const P=rb(),cy=a==='zypresse'||(a==='pinie'&&(NORD||STEPP))?h*.5:a==='busch'?h*.35:h*.68,ch=Math.max(.8,h-cy),nrm=p=>norm(p[0]/w,(p[1]-cy)/ch*.8+.45,p[2]/w);
     for(let k=0;k<3;k++){const an=k*PI/3,ux=Math.cos(an),uz=Math.sin(an);
       const V=[[-1,y0,0,1],[1,y0,1,1],[-1,h,0,0],[1,h,1,0]].map(([u,y,tu,tv])=>{const p=[ux*u*w,y,uz*u*w];return[p,nrm(p),[1,1,1],kUV(t,tu,tv),0];});
       for(const q of[0,1,2,1,3,2])ecke(P,...V[q]);}
@@ -3416,12 +3450,12 @@ const NEARGEO={laub:[],pinie:[],zypresse:[],olive:[],busch:[]},VEGGEO={},FERN={}
 const VEG={};     // Steine: {m,n,f}
 const LODV=[];    // Bäume/Büsche mit Fern-/Nahstufe
 (function(){
-  const L={laub:[],pinie:[],zypresse:[],olive:[],busch:[],stein:[]},CAP=HINT?{laub:900,pinie:330,zypresse:60,olive:0,busch:900,stein:110}:GEL?{laub:760,pinie:240,zypresse:170,olive:130,busch:700,stein:110}:{laub:560,pinie:190,zypresse:150,olive:110,busch:560,stein:90};
+  const L={laub:[],pinie:[],zypresse:[],olive:[],busch:[],stein:[]},CAP=HINT?{laub:900,pinie:330,zypresse:60,olive:0,busch:900,stein:110}:GEL?{laub:KAHL?300:760,pinie:NORD?480:240,zypresse:170,olive:130,busch:700,stein:110}:{laub:560,pinie:190,zypresse:150,olive:110,busch:560,stein:90};
   const nass=(x,z)=>!!(LP&&LP.ks&&kuestS(x,z)>-9);
   const zone=(x,z)=>!HINT&&Math.abs(x)<78&&Math.abs(z)<96;   // Aufstellungszone bleibt frei
   const add=(t,x,z,s)=>{if(L[t].length>=CAP[t]||nass(x,z))return;if(KV.b<1&&t!=='busch'&&t!=='stein'&&t!=='olive'&&rnd()>KV.b)return;L[t].push([x,z,s,rnd()*TAU]);};
   if(HINT)for(let x=-215;x<215;x+=3.1)for(const[z0,b]of[[-37,7],[58,7]]){if(rnd()<.25)continue;const z=z0+(rnd()-.5)*b;L.busch.length<CAP.busch&&L.busch.push([x+(rnd()-.5)*2,z,.6+rnd()*.75,rnd()*TAU]);}   // Unterholz am Waldrand
-  const baum=(r,h)=>HINT&&(GKL==='gemaessigt'||GKL==='wald')?(r<.74?'laub':'pinie'):FLO==='tropen'?(r<.62?'laub':'zypresse'):BAMB?(r<.5?'laub':r<.74?'pinie':'zypresse'):FLO==='karg'?(r<.6?'laub':'pinie'):GKL==='gemaessigt'?(r<.9?'laub':r<.96?'pinie':'zypresse'):GKL==='wald'?(r<.72?'laub':r<.86?'pinie':'zypresse'):GKL==='schnee'?(r<.3?'laub':r<.55?'pinie':'zypresse'):(r<(h>4?.25:.55)?'laub':r<(h>4?.7:.8)?'pinie':'zypresse');
+  const baum=(r,h)=>HINT&&(GKL==='gemaessigt'||GKL==='wald')?(r<.74?'laub':'pinie'):FLO==='tropen'?(r<.62?'laub':'zypresse'):BAMB?(r<.5?'laub':r<.74?'pinie':'zypresse'):FLO==='karg'?(r<.6?'laub':'pinie'):GKL==='gemaessigt'?(r<.72?'laub':r<.86?'pinie':'zypresse'):GKL==='wald'?(r<.56?'laub':r<.88?'pinie':'zypresse'):GKL==='schnee'?(r<.22?'laub':r<.84?'pinie':'zypresse'):(r<(h>4?.25:.55)?'laub':r<(h>4?.7:.8)?'pinie':'zypresse');
   for(let k=0;k<WALD.length;k++){
     const p=WALD[k],sp=(Math.abs(p[0])>300||Math.abs(p[1])>240||Math.hypot(p[0],p[1])>300)?11:HINT?(p[1]>100||p[1]<-90?13:p[1]>0?8.6:Math.abs(p[0])>110?9.5:7.4):6.6;
     for(let x=p[0]-p[2]*1.2;x<=p[0]+p[2]*1.2;x+=sp)for(let z=p[1]-p[3]*1.2;z<=p[1]+p[3]*1.2;z+=sp){
@@ -3431,9 +3465,9 @@ const LODV=[];    // Bäume/Büsche mit Fern-/Nahstufe
       add(baum(r,h),xx,zz,s);
     }
   }
-  if(!HINT&&!WA&&GKL!=='wueste'&&GKL!=='steppe'){   // Baumgruppen im Mittelgrund rund ums Feld (25.12.), eigener Zufall
-    const g=mulberry(5531),N=GKL==='mittelmeer'?11:9;for(let n=0,v=0;n<N&&v<120;v++){const a=g()*TAU,rr=1+g()*.75,cx=Math.cos(a)*98*rr,cz=Math.sin(a)*116*rr;if(zone(cx,cz)||wald(cx,cz)>.15||wegD(cx,cz)<9||nass(cx,cz))continue;grad(cx,cz);if(Math.hypot(_gx,_gz)>.22)continue;n++;
-      const m=3+Math.floor(g()*5),art=baum(g(),0);for(let k=0;k<m;k++){const w=g()*TAU,d=2.5+Math.sqrt(g())*9,x=cx+Math.cos(w)*d,z=cz+Math.sin(w)*d;if(!zone(x,z)&&wegD(x,z)>4&&!nass(x,z))L[art].length<CAP[art]&&L[art].push([x,z,.85+g()*.55,g()*TAU]);}
+  if(!HINT&&!WA){   // Baumgruppen im Mittelgrund rund ums Feld (25.12.), eigener Zufall
+    const g=mulberry(5531),N=GKL==='mittelmeer'?11:GKL==='wueste'?5:GKL==='steppe'?6:9;for(let n=0,v=0;n<N&&v<120;v++){const a=g()*TAU,rr=1+g()*.75,cx=Math.cos(a)*98*rr,cz=Math.sin(a)*116*rr;if(zone(cx,cz)||wald(cx,cz)>.15||wegD(cx,cz)<9||nass(cx,cz))continue;grad(cx,cz);if(Math.hypot(_gx,_gz)>.22)continue;n++;
+      const m=3+Math.floor(g()*5)+(AKAZ?2:0),art=AKAZ?(g()<.62?'zypresse':'pinie'):baum(g(),0);for(let k=0;k<m;k++){const w=g()*TAU,d=2.5+Math.sqrt(g())*9,x=cx+Math.cos(w)*d,z=cz+Math.sin(w)*d;if(!zone(x,z)&&wegD(x,z)>4&&!nass(x,z))L[art].length<CAP[art]&&L[art].push([x,z,.85+g()*.55,g()*TAU]);}
       for(let k=0;k<6;k++){const w=g()*TAU,d=3+g()*11,x=cx+Math.cos(w)*d,z=cz+Math.sin(w)*d;if(!zone(x,z)&&wegD(x,z)>3&&!nass(x,z))L.busch.push([x,z,.6+g()*.8,g()*TAU]);}}}
   for(let k=0;k<300&&L.laub.length+L.pinie.length+L.zypresse.length<800;k++){   // Einzelbäume
     const x=(rnd()*2-1)*(HX-10),z=(rnd()*2-1)*(HZ-10);
@@ -3547,7 +3581,7 @@ async function umgebungLaden(){
     let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;
     for(let k=0;k<n;k++){
       for(let c=0;c<3;c++)C[k*3+c]=Math.pow(t.col[k*3+c]/255,2.2);
-      if(MOOSK&&name.startsWith('fels')&&t.col[k*3+1]>t.col[k*3]*1.08){const q=MOOSK;C[k*3]=q[0];C[k*3+1]=q[1];C[k*3+2]=q[2];}   // Moos -> Klima (Schnee, trockener Boden)
+      if(MOOSK&&name.startsWith('fels')&&t.col[k*3+1]>t.col[k*3]*1.08){const q=MOOSK;C[k*3]=q[0];C[k*3+1]=q[1];C[k*3+2]=q[2];}else if(GKL==='wueste'&&name.startsWith('fels')){const q=(C[k*3]+C[k*3+1]+C[k*3+2])/3;C[k*3]=q*1.75;C[k*3+1]=q*1.22;C[k*3+2]=q*.72;}   // Moos -> Klima (Schnee, trockener Boden)
       const x=t.pos[k*3],z=t.pos[k*3+2];if(x<x0)x0=x;if(x>x1)x1=x;if(z<z0)z0=z;if(z>z1)z1=z;
     }
     let g=new THREE.BufferGeometry();
@@ -3930,17 +3964,17 @@ vGU=vec2((mod(art,4.0)+.015+uv.x*.97)/4.0,(floor(art/4.0)+.015+uv.y*.97)/4.0);
 vec3 mk=makro(wp)*wsch(wp,uWT)${WET==='regen'?'*.66':''};
 vGK=step(7.5,art);
 vGH=vh;
-vGC=vGK>.5?vec3(wsch(wp,uWT)${WET==='regen'?'*.6':''})*mix(vec3(.46+r2*.2),vec3(1.0,.86,.6)*(.8+r2*.3),korn):mix(groundCol(sp),fe.rgb,fe.a*.93)*mk*mix(vec3(1.0),(.94+r2*.12)*mix(vec3(1.0),vec3(1.08,1.03,.82),step(.82,aSeed.z)),vh);`);
+vGC=vGK>.5?vec3(wsch(wp,uWT)${WET==='regen'?'*.6':''})*mix(vec3(.46+r2*.2),vec3(1.0,.86,.6)*(.8+r2*.3),korn):mix(groundCol(sp),fe.rgb,fe.a*.93)*mk*mix(vec3(1.0),(.94+r2*.12)*mix(vec3(1.0),vec3(1.08,1.03,.82),step(.82,aSeed.z)),vh)*(uBW>.6?mix(.86,1.16+.16*r1,vh):1.0);`);
     sh.fragmentShader=sh.fragmentShader.split('gl_FrontFacing').join('true')
       .replace('#include <common>','#include <common>\nuniform sampler2D uAtlas;varying vec2 vGU;varying vec3 vGC;varying float vGK;varying float vGH;')
       .replace('#include <map_fragment>',`vec4 gt=texture2D(uAtlas,vGU);
 diffuseColor=vec4(vGK>.5?pow(gt.rgb,vec3(2.2))*vGC:vGC*mix(vec3(1.0),clamp(gt.rgb/vec3(.5,.51,.47),.74,1.3),vGH),gt.a);`);
   };
-  mat.customProgramCacheKey=()=>'gras3';GMATS.push(mat);
+  mat.customProgramCacheKey=()=>'gras4';GMATS.push(mat);
   const m=new THREE.Mesh(ig,mat);m.frustumCulled=false;scene.add(m);GRAS.push({m,uni,max:n});return m;
 }
 grasSchicht(Math.round(13000*KV.gras),24,.35,.4);  // nah, dicht (Wadenhöhe 0,25–0,4 m)
-grasSchicht(Math.round(9000*KV.gras),85,.34,.8);  // fern, breitere Büschel
+grasSchicht(Math.round(9000*KV.gras),85,GKL==='wald'||GKL==='gemaessigt'||GKL==='steppe'?.50:.38,.85);  // fern, breitere Büschel
 
 /* ---- Licht: tiefe, warme Sonne und kühles Himmelslicht (nur Farbe/Stärke der vorhandenen Lichter) ---- */
 sun.color.set(0xffdcac);sun.intensity=2.45;hemi.color.set(0xb2c8f2);hemi.groundColor.set(0x7c6a46);hemi.intensity=.86;
@@ -9490,7 +9524,13 @@ function showAgentEvent(n,next){const ag=agentsOf(S.player).find(a=>a.id===n.ag)
   const v=V[(n.ag+S.turn)%V.length],ok=!v.cost||S.fac[S.player].gold>=v.cost;
   showModal(`<p class="eyebrow" style="margin:0 0 6px">Agent · ${A.n}</p><h2>${esc(ag.n)} in ${esc(pn)}</h2><p>${esc(v.t)}</p><p class="note">Stand: ${Math.round(ag.prog||0)} %.</p>`,
     [{label:v.a,cls:ok?'primary':'',fn:()=>{if(ok)v.fx();next();}},{label:'Ablehnen',fn:next}]);}
-function showProvNews(done){const i=NEWS.findIndex(n=>n.f===S.player);if(i<0){done();return;}if(NEWS[i].k==='agev'){const n=NEWS.splice(i,1)[0];showAgentEvent(n,()=>showProvNews(done));return;}const n=NEWS.splice(i,1)[0],T=newsText(n),pi=n.pi,P=S.prov[pi],next=()=>showProvNews(done);
+// v362: mehrere gleiche Meldungen einer Runde in einem Fenster statt acht nacheinander; Antippen führt zum Ort
+const NEWS_BUND={lvl:[2,'Meldung · Wachstum',n=>`${n} Orte sind gewachsen`,'Neue Viertel, Werkstätten und Märkte: Mehr Bürger zahlen Steuern, und neue Gebäude sind möglich.','good'],lost:[3,'Meldung · Verlust',n=>`${n} Provinzen sind gefallen`,'Rauch steht über den Dächern, Flüchtlinge ziehen mit ihrer Habe über die Straßen.','bad'],revolt:[3,'Meldung · Aufstand',n=>`${n} Provinzen haben sich erhoben`,'Aufständische haben die Garnisonen vertrieben. Mit einem Heer kannst du die Provinzen zurückholen.','bad'],unrest:[3,'Meldung · Aufruhr',n=>`Unruhen in ${n} Provinzen`,'Es gärt. Bleibt die Lage so, sagen sich diese Provinzen in der nächsten Runde los. Ein Heer vor Ort, ein Fest oder niedrigere Steuern helfen.','bad']};
+function showNewsBund(k,done){const D=NEWS_BUND[k];if(!D)return false;const L=NEWS.filter(n=>n.f===S.player&&n.k===k);if(L.length<D[0])return false;
+  for(const n of L)NEWS.splice(NEWS.indexOf(n),1);const row=n=>{const d=PROV_DEF[n.pi],by=n.by&&FACTIONS[n.by]?FACTIONS[n.by].name:'';return k==='lvl'?LVLN[lvlOf(n.pi)]:k==='unrest'?'Ordnung '+fmtNum(provOrder(n.pi)):by?'an '+by:'jetzt frei';};
+  showModal(`<div class="ephero evhero" style="background-image:url('${evImg(k,S.turn+'_'+L[0].pi)}')"></div><p class="eyebrow" style="margin:0 0 6px">${D[1]}</p><h2>${D[2](L.length)}</h2><p>${D[3]}</p><div class="list nbund" style="margin-top:12px">${L.map(n=>`<button class="rcard" type="button" data-nb="${n.pi}"><b>${esc(PROV_DEF[n.pi].city||PROV_DEF[n.pi].name)}</b><small>${esc(row(n))}</small></button>`).join('')}</div>`,[{label:'Weiter',cls:'primary',fn:()=>showProvNews(done)}]);
+  document.querySelectorAll('#dialog [data-nb]').forEach(b=>b.onclick=()=>{const pi=+b.dataset.nb;closeModal();focusProv(pi,6);UI.sel=pi;UI.mode='prov';UI.army=null;refresh();showProvNews(done);});AUDIO.sfx(D[4]==='good'?'win':'horn');return true;}
+function showProvNews(done){const i=NEWS.findIndex(n=>n.f===S.player);if(i<0){done();return;}if(NEWS[i].k==='agev'){const n=NEWS.splice(i,1)[0];showAgentEvent(n,()=>showProvNews(done));return;}if(showNewsBund(NEWS[i].k,done))return;const n=NEWS.splice(i,1)[0],T=newsText(n),pi=n.pi,P=S.prov[pi],next=()=>showProvNews(done);
   let extra='';const btns=[];
   if(n.k==='unrest'&&P.owner===S.player){const neg=orderParts(pi).filter(p=>p[1]<0).sort((a,b)=>a[1]-b[1]).slice(0,4);
     extra=`<div class="evstat"><span>Ordnung <b class="ord-neg">${fmtNum(provOrder(pi))}</b></span>${neg.map(p=>`<span>${esc(p[0])} <b>${fmtNum(p[1])}</b></span>`).join('')}</div><p class="note">Abhilfe: ein Heer in die Provinz schicken, ${FEST_N[ep()]} veranstalten oder die Steuern senken.</p>`;
@@ -16265,6 +16305,7 @@ const RUL_TRAITS={
 // v358 (24.12.): Meer: ruhigere Brandung ohne Zacken, kein eckiger Glitzer; Akropolis und Alhambra stehen auf echtem Fels
 // v359 (24.12.): Karte: Gebirge mit Fels, Rippen und Runsen statt glatter Schneekuppen, Kreta, Korsika, Zypern und andere Inseln haben Berge, Vesuv und Ätna mit Krater
 // v360 (24.12.): Häfen am Ufer, neue Steinbrüche, Koppeln und Werkstätten, heller Taj Mahal; 38 neue Entscheidungen in 19 Kampagnen, dazu Flottenziele
+// v361 (24.12.): Schlachtfelder nach Klima: verschneite Fichten und kahle Bäume im Winter, Birken und Pappeln in der Steppe, Palmenoasen, Akazien und Windrippen in der Wüste, Fichten in den Wäldern des Nordens
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},

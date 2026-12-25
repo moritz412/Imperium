@@ -419,3 +419,7 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v360
 - Ferne Regionen und Kampagnen (v360): Häfen sitzen am Ufer statt davor, Steinbruch als abgestufter Hügel, Koppeln mit Zaun und Tieren, Werkstätten aus mehreren Teilen (Teile drehen sich jetzt mit dem Bau), Taj Mahal hell; 38 neue Entscheidungen in den übrigen 19 Kampagnen, Flotten- und Zwei-Heere-Ziele. Balance der Entscheidungen offen, iPad nicht getestet.
+
+## v361
+- Schlachtfeld-Klima (v361): eigene Bäume je Klima (Fichte, Birke, Pappel, Akazie, Palme, kahle Bäume), Wüstenboden mit Rippen, Dünen und Kies, Felsen in Landesfarbe, Gras in mittlerer Entfernung sichtbarer. Offen: Bauernhöfe im Schnee ohne Schneedächer. iPad nicht getestet.
+- Dazu: mehrere gleiche Meldungen einer Runde (Wachstum, Verlust, Aufstand, Aufruhr) in einem Fenster statt nacheinander.
