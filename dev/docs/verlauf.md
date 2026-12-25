@@ -429,3 +429,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v363
 - Hannibal (v363): Heere im Alpenpass (nicht steuerbar) können nicht mehr angegriffen und geschlagen werden; sie zählen dort auch nicht zur Verteidigung. iPad nicht getestet.
+
+## v364
+- Kornfelder und Horizont (v364): enge Saatreihen statt breiter Bahnen, Garben auf abgeernteten Feldern am Rand (reine Zierde, höchstens 220), Waldstücke und Wiesen auf den fernen Hügeln. iPad nicht getestet.

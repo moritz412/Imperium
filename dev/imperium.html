@@ -2990,9 +2990,9 @@ ${LACKER>0?`if(au>.01){vec2 q=vec2(dot(w,uFR),dot(w,vec2(-uFR.y,uFR.x)))+(mB.rg-
   vec3 fc=hh<.4?vec3(${FELDC[0].map(v=>(v/255).toFixed(3))}):hh<.7?vec3(${FELDC[1].map(v=>(v/255).toFixed(3))}):vec3(${FELDC[2].map(v=>(v/255).toFixed(3))});
   float fa=step(fract(hh*7.31),${(LACKER*.9).toFixed(3)})*(1.-smoothstep(.44,.495,max(fr.x,fr.y)))*au*(1.-smoothstep(7.,16.,vWP.y))*(1.-smoothstep(500.,1500.,length(w)));
   fe=mix(fe,vec4(fc,1.),au);fe.a=mix(fe.a,fa,au);}
-float fu=sin(dot(w,uFR)*3.1+(mA.g-.5)*.8);
+float fq=dot(w,uFR)+(mA.g-.5)*.26,fu=sin(fq*8.4),fb=sin(fq*.73+(mB.g-.5)*3.);   // enge Saatreihen, darüber nur schwach die breiten Bahnen der Schnitter
 {float zl=1.-smoothstep(60.,190.,dd),br=smoothstep(.35,.62,tH.r*.55+tG.r*.45),lu=smoothstep(.50,.70,mD.r*.5+tH.g*.3+mA.b*.2);   // 25.12.: Reihen sichtbar, dazwischen Erde, ausgetretene und verkrautete Stellen statt glatter Fläche
-vec3 fz=fe.rgb*(1.0+hG*1.15*lk)*(1.0+(mB.r-.5)*.5);fz=mix(fz,fz*vec3(.62,.60,.58),smoothstep(-.1,.75,fu)*(.30+.40*br)*zl);fz=mix(fz,uC3*(1.05+hE*.8*lk),lu*.42);
+vec3 fz=fe.rgb*(1.0+hG*1.15*lk)*(1.0+(mB.r-.5)*.5);fz=mix(fz,fz*vec3(.62,.60,.58),smoothstep(-.1,.75,fu)*(.26+.40*br)*mix(.38,1.,step(fe.g,fe.r))*(1.-smoothstep(22.,80.,dd)));fz*=1.+fb*.055*(.4+br)*zl+(tH.r-.5)*.34*lk+(mD.g-.5)*.22;fz=mix(fz,uC3*(1.05+hE*.8*lk),lu*.42);
 c=mix(c,fz,fe.a*(.93-.45*smoothstep(.56,.74,mA.r*.5+mD.g*.5)));}`:''}
 c=mix(c,uC2*(1.0+(hE*.9+hG*.5)*lk),sp.b);
 ${GKL==='wueste'?`{float rf=smoothstep(.40,.62,mD.r*.6+mB.r*.4)*(1.-smoothstep(70.,220.,dd)),wq=dot(w,vec2(.82,.57))*4.4+(mA.r-.5)*8.+(mB.g-.5)*16.+(tH.g-.5)*2.4,rs=sin(wq);   // 25.12.: Windrippen im Sand, dazwischen Kiesflächen, lange Dünenrücken
@@ -3027,7 +3027,7 @@ c*=makroAus(mA,mB)*wsch(w,uWT)*(1.0+dot(nx,vec2(-.55,.41))*(1.0-fk));
 diffuseColor.rgb=c;`)
     .replace('#include <fog_fragment>',DUNST('vWP.y'));
 };
-matGel.customProgramCacheKey=()=>'gelaende11|'+WET+'|'+(GEL?1:0)+LWALD+'|'+LACKER+GKL+(GEL?GEL.jahr:'');GMATS.push(matGel);
+matGel.customProgramCacheKey=()=>'gelaende13|'+WET+'|'+(GEL?1:0)+LWALD+'|'+LACKER+GKL+(GEL?GEL.jahr:'');GMATS.push(matGel);
 const gelNetz=(function(){
   const g=new THREE.PlaneGeometry(2*HX,2*HZ,FLU?HX/1.5:GEL?HX/2:HX/3,FLU?HZ/1.5:GEL?HZ/2:HZ/3);g.rotateX(-PI/2);   // mit Fluss 3-m-Netz (Bett 12 m breit)
   const p=g.attributes.position,n=g.attributes.normal;
@@ -3822,8 +3822,19 @@ function hofBauen(g,kel,wue){   // Netze der Umgebungsteile gegen die gebauten t
   const setz=(n,geo,r)=>{let w=UMW[n];if(!w){const im=new THREE.InstancedMesh(geo,mat,14);im.frustumCulled=false;im.count=0;im.castShadow=im.receiveShadow=true;scene.add(im);w=UMW[n]={m:im,n:0,r,cx:0,cz:0};}else{w.m.geometry.dispose();w.m.geometry=geo;w.m.material=mat;w.cx=w.cz=0;}};
   setz('haus_mittelmeer',HOFB[art](),4.2);setz('schuppen',HOFB.schuppen(art==='neu'?'nord':art),2.6);setz('rundhaus_kelt',HOFB.rund(),4.3);setz('heuhaufen',HOFB.heu(),1.2);setz('steinmauer',HOFB.mauer(6.1),3);setz('flechtzaun',HOFB.zaun(4.0),2);
 }
+/* Korngarben (25.12.): zu Hocken gestellt auf abgeernteten Feldern am Rand des Schlachtfelds, reine Zierde */
+let GARB=null;
+function garbenStellen(){
+  if(!(LACKER>0)||WA||GKL==='schnee'||WET==='schnee'||GKL==='wueste'){if(GARB)GARB.count=0;return;}
+  if(!GARB){const B=hofTeil();for(const[x,z,h]of[[0,0,1.18],[.42,.12,1.05],[-.40,.16,1.08],[.10,-.42,1.02],[-.16,.44,1.0]])B.rund(x,z,7,[[.27,-.12],[.21,.34*h],[.135,.62*h],[.23,.92*h],[.29,1.10*h],[.05,1.20*h]],2,'#b48b42',.18);GARB=new THREE.InstancedMesh(B.geo(),hofMat(),220);GARB.frustumCulled=false;GARB.castShadow=GARB.receiveShadow=true;scene.add(GARB);}
+  const D=feldTex.image.data,r=mulberry(6203+(GSAAT|0)),c=Math.cos(LP.feld),e=Math.sin(LP.feld),M=new THREE.Matrix4(),Q=new THREE.Quaternion(),Y=new THREE.Vector3(0,1,0),V=new THREE.Vector3(),S=new THREE.Vector3(),ord=[];
+  for(let u=-300;u<300;u+=15)for(let v=-300;v<300;v+=9.5){const uu=u+(r()-.5)*1.1,vv=v+(r()-.5)*1.4,x=uu*c+vv*e,z=-uu*e+vv*c;if(Math.abs(x)>HX-8||Math.abs(z)>HZ-8||(Math.abs(x)<104&&Math.abs(z)<96)||r()<.12)continue;
+    if(vn(x*.012+40,z*.012+9)<.44)continue;const o=(Math.min(SPZ-1,((z+HZ)/(2*HZ)*SPZ)|0)*SPX+Math.min(SPX-1,((x+HX)/(2*HX)*SPX)|0))*4;if(D[o+3]<205||D[o]<48||D[o]<D[o+1]*1.15)continue;ord.push([x,z,r()]);}
+  ord.sort((a,b)=>a[2]-b[2]);let n=0;for(const[x,z,q]of ord){if(n>=220)break;const k=1.38+.28*((q*7)%1);GARB.setMatrixAt(n++,M.compose(V.set(x,H(x,z),z),Q.setFromAxisAngle(Y,q*TAU*3),S.set(k,k,k)));}
+  GARB.count=n;GARB.instanceMatrix.needsUpdate=true;
+}
 function umweltBauen(g){   // je Gefecht neu: Bodenkarte und Bäume zurücksetzen, Teile setzen, Hindernisse bauen
-  SPL.set(SPL0);kramStreuen(g);
+  SPL.set(SPL0);kramStreuen(g);garbenStellen();
   for(let k=UMTREE.length-1;k>=0;k--){const t=UMTREE[k];t.a.set(t.v,t.o);}UMTREE.length=0;
   for(const k in UMW){UMW[k].n=0;UMW[k].m.count=0;}
   HIND.length=0;
@@ -4068,8 +4079,10 @@ function nSchritt(t){   // Kasten folgt dem Blick (Mitte zwischen Kamera und Zie
   mt.onBeforeCompile=q=>{q.vertexShader=q.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vFp;').replace('#include <begin_vertex>','#include <begin_vertex>\nvFp=position;');
     q.fragmentShader=q.fragmentShader.replace('#include <common>',`#include <common>
 varying vec3 vFp;float fh(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}float fn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(fh(i),fh(i+vec2(1,0)),f.x),mix(fh(i+vec2(0,1)),fh(i+vec2(1,1)),f.x),f.y);}`).replace('#include <color_fragment>',`#include <color_fragment>
-{float rr=length(vFp.xz);vec2 q=vec2(atan(vFp.z,vFp.x)*1500.,vFp.y*2.2);float nah=1.-smoothstep(1350.,2150.,rr);q+=30.*vec2(fn(q*.009+7.),fn(q*.009+19.));float n=fn(q*.012)*.5+fn(q*.035)*.32+fn(q*.11)*.18,n2=fn(q*.012+vec2(.11,-.09))*.5+fn(q*.035+vec2(.3,-.25))*.32+fn(q*.11+vec2(.5,-.4))*.18;
-diffuseColor.rgb*=1.+(n-n2)*(.7+1.5*nah)+(n-.5)*.14;diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*${GKL==='wueste'?'vec3(.90,.86,.82)':'vec3(.74,.80,.70)'},smoothstep(.40,.72,n)*nah*.75);}`);};
+{float rr=length(vFp.xz);vec2 q=vec2(atan(vFp.z,vFp.x)*1500.,vFp.y*2.2);float nah=1.-smoothstep(1350.,2150.,rr);q+=26.*vec2(fn(q*.009+7.),fn(q*.009+19.));float n=fn(q*.012)*.55+fn(q*.035)*.45,n2=fn(q*.012+vec2(.11,-.09))*.55+fn(q*.035+vec2(.3,-.25))*.45;
+diffuseColor.rgb*=1.+(n-n2)*(.35+.45*nah);
+${GKL==='wueste'?'diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.88,.83,.79),smoothstep(.35,.75,fn(vec2(q.x*.004,q.y*.09+fn(q*.01)*3.)))*(.3+.5*nah));':`float wn=fn(q*vec2(.0052,.0085)+3.)*.62+fn(q*.021)*.24+fn(q*.085)*.14,wm=smoothstep(.47,.515,wn)*(1.-smoothstep(${GKL==='steppe'?'60.,90.':'190.,270.'},vFp.y)),kr=fn(q*vec2(.17,.30));   // 25.12.: Waldstücke mit klarem Saum und Wiesen dazwischen statt Tarnmuster
+diffuseColor.rgb=mix(diffuseColor.rgb*(1.+.07*(fn(q*.007+31.)-.5)),diffuseColor.rgb*${GKL==='schnee'?'vec3(.70,.75,.80)':'vec3(.74,.81,.69)'}*(.86+.30*kr),wm*(.35+.65*nah));`}}`);};
   const m=new THREE.Mesh(g,mt);m.frustumCulled=false;scene.add(m);
 })();
 
@@ -16296,6 +16309,7 @@ const RUL_TRAITS={
 // v361 (24.12.): Schlachtfelder nach Klima: verschneite Fichten und kahle Bäume im Winter, Birken und Pappeln in der Steppe, Palmenoasen, Akazien und Windrippen in der Wüste, Fichten in den Wäldern des Nordens
 // v362 (24.12.): Schlachtfeld: Bäume direkt vor der Kamera lösen sich auf, Gras und Boden bleiben überall scharf, Dörfer passen zur Gegend und tragen im Winter Schnee
 // v363 (24.12.): Hannibal: Das Heer ist auf dem Alpenpass vor Angriffen sicher, solange es keine Befehle annimmt
+// v364 (24.12.): Schlachtfeld: Kornfelder mit engen Saatreihen und goldenen Garben, bewaldete Hügel am Horizont
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
