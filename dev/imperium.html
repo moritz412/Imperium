@@ -2696,7 +2696,7 @@ function flussPush(x,z,pad){   // Punkt aus dem Tiefwasser auf das nähere Ufer 
 }
 /* Sturm auf die Stadt (22.12.): OPT.gelaende.mauer.sturm=true stellt die Mauer ins Feld. Ein gerader Mauerzug quer über das Feld mit sieben angreifbaren Abschnitten (Mitte: Tor),
    dahinter Platz und Häuser. Durch die Mauer geht es nur über Öffnungen: Tor (gerammt), Bresche (beschossen), Leitern (nur zu Fuß). d = Abstand zur Mauerachse, >0 in der Stadt. */
-const WA=GEL&&GEL.mauer&&GEL.mauer.sturm?(function(){const M=GEL.mauer,holz=M.art==='holz',nz=M.ep>=3&&!M.stil,fe=M.fest||{},w={fest:fe,TU:fe.turm?[-59.5,-42.5,-25.5,25.5,42.5,59.5].map((x,i)=>({x,z:2+i*.7})):[],s:M.seite===0?-1:1,z0:38,b:2.1,xs:46,t:94,seg:17,seite:M.seite?1:0,holz,nz,h:(nz?5.4:holz?4.8:7)+M.stufe*.9+(fe.wall==='hoch'?1.8:0),ram:M.geraet?!!M.geraet.ram:true,lad:M.geraet?!!M.geraet.lad:true,tow:!nz&&fe.graben!=='wasser'&&(M.geraet?!!M.geraet.tow:M.stufe>=2),towU:null,towQ:null,L:[],o:[],neu:null};
+const WA=GEL&&GEL.mauer&&GEL.mauer.sturm?(function(){const M=GEL.mauer,holz=M.art==='holz',nz=M.ep>=3&&!M.stil,fe=Object.assign({},M.fest||{});if(nz&&!fe.graben)fe.graben='graben';const w={fest:fe,BA:nz?[{x:-73,z:9,d:-18},{x:73,z:15,d:-18}]:[],BT:nz&&(!M.geraet||M.geraet.bat)?[{x:-88,d:-86},{x:88,d:-86}]:[],TU:fe.turm?[-59.5,-42.5,-25.5,25.5,42.5,59.5].map((x,i)=>({x,z:2+i*.7})):[],s:M.seite===0?-1:1,z0:38,b:2.1,xs:46,t:94,seg:17,seite:M.seite?1:0,holz,nz,h:(nz?5.4:holz?4.8:7)+M.stufe*.9+(fe.wall==='hoch'?1.8:0),ram:M.geraet?!!M.geraet.ram:true,lad:M.geraet?!!M.geraet.lad:true,tow:!nz&&fe.graben!=='wasser'&&(M.geraet?!!M.geraet.tow:M.stufe>=2),towU:null,towQ:null,L:[],o:[],neu:null};
   const max=((holz?70:100)+M.stufe*(holz?20:40))*(fe.wall==='dick'?1.5:1),sch=Math.max(0,Math.min(1,+M.schaden||0));for(let k=-3;k<=3;k++)w.L.push({k,x:k*17,max:k?max:max*(fe.tor?1.3:.8)*(fe.tor==='doppel'?1.3:1),hp:(k?max:max*(fe.tor?1.3:.8)*(fe.tor==='doppel'?1.3:1))*(1-sch*.6),offen:false,leiter:false,stein:0});return w;})():null;
 const wandD=z=>WA.s*z-WA.z0,wandZ=d=>WA.s*(d+WA.z0);
 function wandReset(){const sch=Math.max(0,Math.min(1,+GEL.mauer.schaden||0));WA.o.length=0;WA.towU=WA.towQ=null;for(const q of WA.L){q.hp=q.max*(1-sch*.6);q.offen=q.leiter=false;q.stein=0;}if(WA.neu)WA.neu(null);if(sch>=.75)wandOffen(WA.L[sch>.9?1:5]);}
@@ -2712,6 +2712,7 @@ function wandZiel(sx,sz,tx,tz,fest){   // Mauer zwischen Standort und Ziel -> Zw
 function wandPush(x,z,pad,fest){   // aus Mauer und Häuserblöcken schieben -> _hx,_hz
   _hx=x;_hz=z;const d=wandD(z),wb=WA.b+pad;let r=false;
   if(d>-wb&&d<wb&&!wandBei(x,-.35,fest)){_hz=wandZ(d<0?-wb:wb);r=true;}
+  if(WA.nz&&d<0&&d>-28-pad){const e=x<0?-1:1,q=Math.abs(x)-78,w=d>-15?15.6:15.6*Math.max(0,(28+pad+d)/(13+pad));if(Math.abs(q)<w+pad*.6){if(d<-15||q>6)_hz=wandZ(-28.5-pad+Math.max(0,Math.abs(q)-1)*.8);else _hx=e*(78-15.8-pad*.6);r=true;}}
   if(d>=wb-.01){if(Math.abs(x)>WA.xs-pad){_hx=(x<0?-1:1)*(WA.xs-pad);r=true;}if(d>WA.t-pad){_hz=wandZ(WA.t-pad);r=true;}}
   return r;}
 function wandTrennt(ax,az,bx,bz){const a=wandD(az),b=wandD(bz);if(a*b>=0)return false;const o=wandBei(ax+(bx-ax)*(a/(a-b)),.6,false);return!o||o.art==='leiter'&&Math.min(a,b)<-WA.b+.15;}   // wer noch auf der Leiter steht, kämpft nicht mit denen oben
@@ -2721,11 +2722,11 @@ function wandHoehe(x,z){const d=wandD(z),a=d<0?-d:d;if(a>8)return 0;const o=wand
 /* Leiter (24.12.): Wer in der Steigzone steht, hängt sichtbar an einer der drei Leitern, die Sprossen vor der Brust; Bewegung und Regeln bleiben gleich */
 let _lx=0,_lz=0,_ly=0;function leiterT(x,z){const d=wandD(z);if(d<=-WA.b-.5||d>=-WA.b+.3)return-1;const o=wandBei(x,.6,false);if(!o||o.art!=='leiter'||o.turm)return-1;
   const t=(d+WA.b+.5)/.8,k=x-o.x;_lx=o.x+(k<-1.25?-2.5:k>1.25?2.5:0);_ly=WA.h*t;_lz=wandZ(-3.6+1.5*WA.h/(WA.h+1.4)*t);return t;}
-function wandTempo(x,z){const d=wandD(z);if(WA.fest.graben&&d<-7.4&&d>-14.4&&Math.abs(x)>4.6&&Math.abs(x)<150)return WA.fest.graben==='wasser'?.3:WA.fest.graben==='pfahl'?.6:.48;if(d<-WA.b-1.6||d>WA.b+5)return 1;const o=wandBei(x,.6,false);return!o?1:o.art==='leiter'?(o.turm?.85:d<-WA.b-.55?1:d<-WA.b+.35?.13:.8):o.art==='bresche'?.62:.9;}
+function wandTempo(x,z){const d=wandD(z);if(WA.fest.graben&&d<-7.4&&d>-14.4&&Math.abs(x)>4.6&&Math.abs(x)<(WA.nz?61:150))return WA.fest.graben==='wasser'?.3:WA.fest.graben==='pfahl'?.6:.48;if(d<-WA.b-1.6||d>WA.b+5)return 1;const o=wandBei(x,.6,false);return!o?1:o.art==='leiter'?(o.turm?.85:d<-WA.b-.55?1:d<-WA.b+.35?.13:.8):o.art==='bresche'?.62:.9;}
 function grabenBauen(){   // Graben, Wassergraben oder Pfahlreihen vor der Mauer; in der Mitte bleibt der Damm zum Tor
   const a=WA&&WA.fest.graben;if(!a)return;const P=[],C=[],I=[],rn=mulberry(911),er=lin(112,92,64),du=lin(58,48,36),gr=lin(104,104,62);
   if(a!=='pfahl'){const Q=[[-6.3,-.06,gr],[-7.2,.62,er],[-7.7,.6,er],[-8.5,.07,du],[-13.2,.07,du],[-14,.66,er],[-14.6,.64,er],[-16,-.06,gr]],n=Q.length;
-    for(const sd of[-1,1]){const b0=P.length/3,K=25;for(let i=0;i<=K;i++){const x=sd*(4.6+i*5.9),e=i?1:0;Q.forEach(([d,y,c],k)=>{const j=(rn()-.5)*.5*e,z=wandZ(d+j),v=.85+rn()*.3;P.push(x,H(x,z)+(i?y:Math.min(y,0)-.05)+(k&&k<n-1?rn()*.08:0),z);C.push(c.r*v,c.g*v,c.b*v);});}
+    for(const sd of[-1,1]){const b0=P.length/3,K=WA.nz?9:25;for(let i=0;i<=K;i++){const x=sd*(4.6+i*(WA.nz?6.2:5.9)),e=i?1:0;Q.forEach(([d,y,c],k)=>{const j=(rn()-.5)*.5*e,z=wandZ(d+j),v=.85+rn()*.3;P.push(x,H(x,z)+(i?y:Math.min(y,0)-.05)+(k&&k<n-1?rn()*.08:0),z);C.push(c.r*v,c.g*v,c.b*v);});}
       for(let i=0;i<K;i++)for(let k=0;k<n-1;k++){const p=b0+i*n+k,q=p+1,r2=p+n,s2=r2+1;sd*WA.s>0?I.push(p,q,r2,q,s2,r2):I.push(p,r2,q,q,r2,s2);}}
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));g.setIndex(I);g.computeVertexNormals();{let y=0;const N=g.attributes.normal.array;for(let i=1;i<N.length;i+=3)y+=N[i];if(y<0){for(let i=0;i<I.length;i+=3){const t=I[i];I[i]=I[i+1];I[i+1]=t;}g.setIndex(I);g.computeVertexNormals();}}
     const m=new THREE.Mesh(g,steinDetail(new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,side:THREE.DoubleSide}),'stein2',.5,1.2));m.receiveShadow=m.castShadow=true;m.frustumCulled=false;scene.add(m);
@@ -4402,7 +4403,8 @@ function einheitenAnlegen(){
   verstLetzt[0]=verstLetzt[1]=-99;HALT[0]=HALT[1]=false;U.length=0;cHead.fill(-1);sCell.fill(-1);sSt.fill(S_WEG);sGen.fill(0);genTonSetzen();FK[0].s=FK[0].a=FK[1].s=FK[1].a=0;
   for(const k in zaehler)zaehler[k]=0;for(const k in G)G[k]=0;for(const k in evZ)evZ[k]=0;gA.fill(0);sAmmo.fill(0);
   NU=ROSTER.length;NA=NU*PRO;
-  if(WA){wandReset();for(const r of ROSTER)if(r.s===WA.seite&&!r.wandOk){r.wandOk=1;r.x=Math.max(-37,Math.min(37,r.x*.55));const t=Math.abs(r.z);r.z=wandZ(r.werte.art?74:r.werte.reit?56+(Math.abs(r.x)<14?14:0):r.werte.fern?9:Math.max(16,Math.min(70,16+(t-60)*.75)));if(r.werte.reit)r.x=r.x<0?-34:34;}}
+  if(WA){wandReset();for(const r of ROSTER)if(r.s===WA.seite&&!r.wandOk){r.wandOk=1;r.x=Math.max(-37,Math.min(37,r.x*.55));const t=Math.abs(r.z);r.z=wandZ(r.werte.art?74:r.werte.reit?56+(Math.abs(r.x)<14?14:0):r.werte.fern?9:Math.max(16,Math.min(70,16+(t-60)*.75)));if(r.werte.reit)r.x=r.x<0?-34:34;}
+    if(WA.BT.length){let k=0;for(const r of ROSTER)if(r.s!==WA.seite&&r.werte.art&&!r.verst&&!r.wandOk&&k<2){r.wandOk=1;const b=WA.BT[k++];r.x=b.x;r.z=wandZ(b.d);}}}
   ROSTER.forEach((r,i)=>{
     const K=wetterWerte((BD&&r.s===1)?Object.assign({},r.werte,{atk:r.werte.atk*BD.am,def:r.werte.def*BD.am,mor:Math.max(20,Math.min(98,r.werte.mor+BD.mor))}):r.werte),np=r.figuren,side=r.s;
     const u={i,side,name:r.anzeige,def:K,ein:r,np,art:K.art||null,tief:K.art?1:Math.ceil(np/(K.ele||K.wagen?5:BREIT)),br:K.art?np:K.ele||K.wagen?5:BREIT,ele:!!K.ele,wagen:K.wagen||null,mk:K.ele?EFK:K.kamel?KITIX.K_kamel:PFK,mh:K.ele?1.98:K.kamel?1.30:.62,mf:K.ele?1.05:K.kamel?-.06:-.05,scheu:0,trumT:0,panikN:0,panikCool:0,panikGes:0,ai:K.reit?'reit':K.ans>=1.6?'sturm':K.speer?'linie':r.rolle==='sword'?'spaet':'linie',
@@ -4942,7 +4944,7 @@ const gFT=[];   // Geschosse der Mauertürme bringen ihre eigene Art mit
 function turmSchuss(t,F,u0,v){   // Turm bei t.x schießt auf Einheit v; Zurechnung an die Verteidiger u0
   let j=-1;for(let k=0;k<6;k++){const id=v.occ[(Math.random()*v.np)|0];if(id>=0&&sSt[id]<=S_FLIEH){j=id;break;}}if(j<0)return;
   const k=F.typ==='brocken'?1:0,q=k*GN+gHead[k];gHead[k]=(gHead[k]+1)%GN;if(gA[q]===1)G.fliegend--;gFT[q]=F;gSk[q]=F.typ==='brocken'?2.6:F.typ==='pfeil'?.55:F.typ==='bolzen'?1.6:.12;
-  const ox=t.x+(Math.random()-.5)*2.4,oz=wandZ(-2.6),oy=H(t.x,wandZ(0))+WA.h+4.6,d=Math.hypot(sX[j]-ox,sZ[j]-oz),T=Math.max(F.typ==='kanone'?.08:.35,d/F.v),r=(STREU0+STREU1*d)*(F.streu||1)*Math.sqrt(Math.random()),a=Math.random()*TAU,tx=sX[j]+sVX[j]*T+Math.cos(a)*r,tz=sZ[j]+sVZ[j]*T+Math.sin(a)*r,ty=H(tx,tz)+.9,o3=q*3;
+  const ox=t.x+(Math.random()-.5)*2.4,oz=wandZ(t.d||-2.6),oy=H(t.x,wandZ(0))+WA.h+(t.d?1.5:WA.nz?.6:4.6),d=Math.hypot(sX[j]-ox,sZ[j]-oz),T=Math.max(F.typ==='kanone'?.08:.35,d/F.v),r=(STREU0+STREU1*d)*(F.streu||1)*Math.sqrt(Math.random()),a=Math.random()*TAU,tx=sX[j]+sVX[j]*T+Math.cos(a)*r,tz=sZ[j]+sVZ[j]*T+Math.sin(a)*r,ty=H(tx,tz)+.9,o3=q*3;
   gO[o3]=ox;gO[o3+1]=oy;gO[o3+2]=oz;gV[o3]=(tx-ox)/T;gV[o3+1]=(ty-oy)/T+.5*GRAV*T;gV[o3+2]=(tz-oz)/T;gT[q]=0;gL[q]=T;gA[q]=1;gTX[q]=tx;gTZ[q]=tz;gSX[q]=ox;gSZ[q]=oz;gS[q]=WA.seite;gUq[q]=u0.i;gUz[q]=v.i;v.beschuss=Math.max(v.beschuss||0,T+.8);G.gesamt++;G.fliegend++;
   if(F.typ==='kanone')pulver(ox,oy,oz,0,-WA.s,true);ereignis(F.typ==='pfeil'?'pfeil':F.typ==='kanone'?'kanone':'katapult',ox,oz);
 }
@@ -4950,6 +4952,7 @@ function festungTick(dt,ab){   // Türme schießen, solange jemand die Stadt ver
   const fe=WA.fest;if(!ab.length&&(fe.turm||fe.tor==='torburg'))return;const feind=U.filter(v=>v.side===angr()&&!gone(v)&&v.state!=='wartet'&&!v.ank);
   if(fe.turm==='schuetzen'||fe.turm==='geschuetz')for(const t of WA.TU){t.z-=dt;if(t.z>0)continue;const F=fe.turm==='schuetzen'?ECHT_FERN.pfeil:GEL.mauer.ep>=3?ECHT_FERN.kanone:ECHT_FERN.bolzen,re=fe.turm==='schuetzen'?78:170;let b=null,bd=re;for(const v of feind){const dd=wandD(v.cz);if(dd>-1.5)continue;const d=Math.hypot(v.cx-t.x,dd)-(fe.turm==='geschuetz'&&(v.art||v.ele)?60:0);if(d<bd){bd=d;b=v;}}
     if(!b){t.z=1.2;continue;}t.z=fe.turm==='schuetzen'?3.2+Math.random()*1.4:F.typ==='kanone'?17+Math.random()*6:11+Math.random()*4;for(let k=0;k<(fe.turm==='schuetzen'?2:1);k++)turmSchuss(t,F,ab[0],b);}
+  for(const t of WA.BA){t.z-=dt;if(t.z>0||!ab.length)continue;let b=null,bd=150;for(const v of feind){const dd=wandD(v.cz);if(dd>-6)continue;const d=Math.hypot(v.cx-t.x,dd-t.d);if(d<bd){bd=d;b=v;}}if(!b){t.z=2;continue;}t.z=22+Math.random()*8;turmSchuss(t,ECHT_FERN.kanone,ab[0],b);}   // Geschütze auf den Bastionen (v372)
   WA.feT=(WA.feT||0)-dt;if(WA.feT>0)return;WA.feT=1;const treff=(v,n,w,m)=>{for(let k=0,c=0;k<n*4&&c<n;k++){const id=v.occ[(Math.random()*v.np)|0];if(id<0||sSt[id]>S_KAMPF)continue;c++;sHP[id]-=w;spritzer(sX[id],sZ[id],0,-WA.s,3);ereignis('treffer_fern',sX[id],sZ[id]);if(sHP[id]<=0)sterbeDir(id,0,WA.s,ab[0]||v,1);}v.morale-=m;};
   for(const v of feind){const d=wandD(v.cz);
     if(fe.graben==='pfahl'&&d>-15&&d<-7&&Math.abs(v.cx)>6&&v.curSpeed>.4)treff(v,v.def.reit?2:1,v.def.reit?1.4:.5,v.def.reit?1.6:.3);
@@ -4966,6 +4969,7 @@ function geschossAufprall(q){
       if(sSide[j]===side||sSt[j]>S_FLIEH)continue;
       const dx=sX[j]-tx,dz=sZ[j]-tz,d2=dx*dx+dz*dz,q=d2/(sRad[j]>1?3.2:TREFF_R*TREFF_R);if(q<bq){bq=q;best=j;}   // Elefanten: größere Trefferfläche
     }
+  if(best>=0&&WA&&WA.BT.length&&side===WA.seite&&Math.random()<.5&&WA.BT.some(b=>Math.abs(tx-b.x)<11&&Math.abs(wandD(tz)-b.d)<9)){staub(tx,tz,5,1.4,.5);erde(tx,H(tx,tz)+.8,tz,8,.8);best=-1;}   // Schanzkörbe fangen die Hälfte ab (v372)
   if(best<0){   // Fehlschuss: Speere bleiben kurz im Boden stecken, Steine verschwinden
     G.verfehlt++;ereignis('verfehlt',tx,tz);
     if(F.typ==='kanone'){const dz=tz-gSZ[q];if(STADTWAND&&GEL.mauer.seite!==side&&Math.random()<.3&&mauerTreffer(gSX[q]+(tx-gSX[q])*Math.min(3,Math.abs((FELD_Z+30)-Math.abs(gSZ[q]))/Math.max(20,Math.abs(dz)))))return;   // zu weit: Kugel fliegt über das Feld in die Mauer
@@ -7174,7 +7178,7 @@ function start(){
   phase='schlacht';pausiert=false;stillT=0;tickAcc=0;kiAcc=.5;TON.start();
   for(const u of U)if(u.side===0&&u.stance==='angreifen')u.aiT=0;
   if(HUNS)hunsStart();else if(HINT){lauerStart();uiAktualisieren();return true;}
-  if(WA)hinweis(angr()===0?festText()+'Tippe auf Tor oder Mauer. Dann den Marktplatz '+PK.zeit+' s halten.':'Halte Tor und Mauer. Kein Feind darf den Marktplatz halten.');
+  if(WA)hinweis(angr()===0?festText()+(WA.BT.length&&U.some(u=>u.side===0&&u.art)?'Deine Batterie schießt die Bresche: tippe sie an, dann die Mauer. ':'Tippe auf Tor oder Mauer. ')+'Dann den Marktplatz '+PK.zeit+' s halten.':'Halte Tor und Mauer. Kein Feind darf den Marktplatz halten.');
   else if(PK)hinweis(PK.seite===1?'Nimm die Siedlung ein: halte den Kreis '+PK.zeit+' s allein.':'Verteidige die Siedlung: kein Feind darf allein im Kreis stehen.');
   uiAktualisieren();return true;
 }
@@ -7403,7 +7407,7 @@ const STADTWAND=(function(){
   const P=[],Nn=[],Cc=[],Uv=[],dz=W.seite===0?-1:1,lz=x=>WA?wandZ(0):dz*(FELD_Z+30+x*x/1500),lin=(a,b,c)=>[a,b,c].map(v=>Math.pow(v/255,2.2)),vA=new THREE.Vector3(),vB=new THREE.Vector3(),vN=new THREE.Vector3();
   const ORT={x:0,y:0,z:0,c:1,s:0},ort=(x,y,z,ry)=>{ORT.x=x;ORT.y=y;ORT.z=z;ORT.c=Math.cos(ry);ORT.s=Math.sin(ry);},w=(p)=>[ORT.x+p[0]*ORT.c+p[2]*ORT.s,ORT.y+p[1],ORT.z-p[0]*ORT.s+p[2]*ORT.c];
   // Viereck a (unten links) b (unten rechts) c (oben rechts) d (oben links) in Bauteil-Koordinaten; Zelle, Ausschnitt [u0,v0,u1,v1]
-  const vier=(a,b,c,d,zelle,col,uv,k)=>{const A=w(a),B=w(b),C=w(c),E=w(d);vA.set(B[0]-A[0],B[1]-A[1],B[2]-A[2]);vB.set(E[0]-A[0],E[1]-A[1],E[2]-A[2]);if(vB.lengthSq()<1e-6)vB.set(C[0]-A[0],C[1]-A[1],C[2]-A[2]);vN.crossVectors(vA,vB).normalize();const M0=matt(col);
+  const vier=(a,b,c,d,zelle,col,uv,k)=>{if(zelle===16){zelle=12;const e=.30+zf()*.03,g_=.28+zf()*.03;uv=[e,g_,e+.005,g_+.005];}const A=w(a),B=w(b),C=w(c),E=w(d);vA.set(B[0]-A[0],B[1]-A[1],B[2]-A[2]);vB.set(E[0]-A[0],E[1]-A[1],E[2]-A[2]);if(vB.lengthSq()<1e-6)vB.set(C[0]-A[0],C[1]-A[1],C[2]-A[2]);vN.crossVectors(vA,vB).normalize();const M0=matt(col);
     const zx=zelle%4,zy=zelle>>2,e=.012,u0=(zx+e+(uv?uv[0]:0)*(1-2*e))/4,u1=(zx+e+(uv?uv[2]:1)*(1-2*e))/4,v0=1-(zy+1-e-(uv?uv[1]:0)*(1-2*e))/4,v1=1-(zy+1-e-(uv?uv[3]:1)*(1-2*e))/4;k=k||1;
     for(const[p,u,v]of[[A,u0,v0],[B,u1,v0],[C,u1,v1],[A,u0,v0],[C,u1,v1],[E,u0,v1]]){P.push(p[0],p[1],p[2]);Nn.push(vN.x,vN.y,vN.z);Uv.push(u,v);Cc.push(M0[0]*k,M0[1]*k,M0[2]*k);}};
   // Quader um die Mitte: b breit (x), t tief (z), von y0 bis y1; vorn/hinten Zelle zv, Seiten zs, oben zo (null = offen); kachel: Meter je Bildbreite
@@ -7433,30 +7437,69 @@ const STADTWAND=(function(){
   // --- Mauer
   const FE=W.fest||{},h=(nz?5.4:holz?4.8:7)+W.stufe*.9+(FE.wall==='hoch'?1.8:0),seg=17,scha=Math.max(0,Math.min(1,+W.schaden||0)),BR=new Map(),FEUER=[];   // schaden 0–1 nach Dauer der Belagerung: Breschen, rußige Mauern, brennende Häuser
   if(scha>.15&&!WA)for(let k=0;k<1+Math.round(scha*3);k++){const i=(zf()<.5?-1:1)*(2+(zf()*8|0));BR.set(i,.25+zf()*.35);}
+  const zieg=W.ep>=4?lin(172,132,104):lin(186,164,134),band=lin(204,196,174),erde=lin(142,126,90);
+  const rohr=(x,y,z)=>{const c=lin(62,60,56);for(let k=0;k<6;k++){const a=k/6*TAU,b=(k+1)/6*TAU,r0=.3,r1=.2;vier([x+Math.cos(a)*r0,y+Math.sin(a)*r0,z-1.3],[x+Math.cos(b)*r0,y+Math.sin(b)*r0,z-1.3],[x+Math.cos(b)*r1,y+Math.sin(b)*r1+.08,z+1.9],[x+Math.cos(a)*r1,y+Math.sin(a)*r1+.08,z+1.9],12,c);}for(const u of[-1,1])quader(x+u*.55,y-.65,z-.5,.16,y+.35,1.5,15,15,15,holzf);};
+  const ortRel=(x,z,r)=>{const c=Math.cos(r),q=Math.sin(r),X=ORT.x+x*ORT.c+z*ORT.s,Z=ORT.z-x*ORT.s+z*ORT.c,C1=ORT.c*c-ORT.s*q,S1=ORT.s*c+ORT.c*q;ORT.x=X;ORT.z=Z;ORT.c=C1;ORT.s=S1;};
+  const korb=(x,z,y,r,hh)=>{rundum(x,z,9,[[r,y-.4],[r*1.06,y+hh*.5],[r*.96,y+hh]],15,lin(250,222,170),1);rundum(x,z,9,[[r*.96,y+hh],[r*.6,y+hh+.22],[0,y+hh+.28]],16,erde,1);};   // Schanzkorb
+  const bastion=(u)=>{const mx=u*78,yB=Math.min(boden(mx),H(mx,wandZ(-20))),HB=h+.3+boden(mx)-yB;ort(mx,yB,wandZ(0),vorn);const F=[[-15,-3],[-13.6,15],[0,27],[13.6,15],[15,-3]],inn=(p,t)=>[p[0]*(1-t*.075),p[1]-t*(p[1]>0?1.9:0)];
+    for(let k=0;k<4;k++){const a=F[k],b=F[k+1],o=p=>[p[0]*1.045,p[1]+(p[1]>0?1:0)],a0=o(a),b0=o(b),n=Math.max(2,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/6)),m_=(p,q_,t)=>[p[0]+(q_[0]-p[0])*t,p[1]+(q_[1]-p[1])*t];
+      for(let j=0;j<n;j++){const p0=m_(a0,b0,j/n),p1=m_(a0,b0,(j+1)/n),q0=m_(a,b,j/n),q1=m_(a,b,(j+1)/n);vier([p0[0],-3,p0[1]],[p1[0],-3,p1[1]],[q1[0],HB-.5,q1[1]],[q0[0],HB-.5,q0[1]],12,zieg.map(v=>v*(.94+zf()*.1)),null);
+        vier([q0[0]*1.012,HB-.55,q0[1]+.14],[q1[0]*1.012,HB-.55,q1[1]+.14],[q1[0]*1.012,HB-.1,q1[1]+.14],[q0[0]*1.012,HB-.1,q0[1]+.14],12,band);
+        const i0=inn(q0,1),i1=inn(q1,1),k0=inn(q0,2.2),k1=inn(q1,2.2),sp=j>0&&j<n-1||n===2;vier([q0[0],HB-.1,q0[1]],[q1[0],HB-.1,q1[1]],[i1[0],HB+1.5,i1[1]],[i0[0],HB+1.5,i0[1]],16,erde.map(v=>v*(.95+zf()*.1)));vier([i0[0],HB+1.5,i0[1]],[i1[0],HB+1.5,i1[1]],[k1[0],HB+1.3,k1[1]],[k0[0],HB+1.3,k0[1]],11,gruen);vier([k1[0],HB-.2,k1[1]],[k0[0],HB-.2,k0[1]],[k0[0],HB+1.3,k0[1]],[k1[0],HB+1.3,k1[1]],15,holzf);}}
+    for(let k=0;k<4;k++){const a=inn(F[k],2),b=inn(F[k+1],2);vier([a[0],HB-.15,a[1]],[b[0],HB-.15,b[1]],[0,HB-.15,2],[0,HB-.15,2],11,lin(150,134,98));}
+    for(const[x_,z_,r_]of[[-7.4,16.6,-.72],[7.4,16.6,.72],[-3.6,20,-.72],[3.6,20,.72],[-12.6,6,-1.5],[12.6,6,1.5]]){const O=Object.assign({},ORT);ortRel(x_,z_,r_);rohr(0,HB+1.05,.4);Object.assign(ORT,O);}
+    rundum(0,25.4,8,[[.2,HB-2.4],[1.15,HB-.3],[1.15,HB+2.5],[1.4,HB+2.55],[0,HB+4]],12,band,1);};
   const truemmer=(b,zt)=>{for(let k=0;k<16;k++){const q=.6+zf()*1.5,x=(zf()-.5)*b,z=zt+(zf()-.2)*5;quader(x,-.6,z,q,q*.55*(1.3-Math.abs(x)/b),q*(.7+zf()*.5),12,12,12,stein.map(v=>v*(.6+zf()*.35)));}};
+  // Belagerungsschanzen der Angreifer: zwei Batterien mit Schanzkörben, dazu Laufgräben im Zickzack zur Festung
+  const oben_=(a,b,c,d,z,col)=>(b[2]-a[2])*(d[0]-a[0])-(b[0]-a[0])*(d[2]-a[2])>0?vier(a,b,c,d,z,col):vier(d,c,b,a,z,col);
+  const schanzen=()=>{for(const b of WA.BT){const u=Math.sign(b.x),z0=wandZ(b.d),y0=H(b.x,z0);ort(b.x,y0,z0,vorn+PI);   // lokales +z zeigt zur Mauer
+      const by=(x,z)=>H(b.x-dz*-x*0,z0)-y0;for(let k=0;k<11;k++){const x=(k-5)*1.75;if(k===2||k===5||k===8)continue;korb(x,6.2,0,.84,1.35);if(k!==1&&k!==4&&k!==7)korb(x+.87,7.3,0,.8,1.3);}
+      for(const[p,q_]of[[-9.7,-6.1],[-4.4,-.9],[.9,4.4],[6.1,9.7]]){vier([p,-.5,10.6],[q_,-.5,10.6],[q_,1.0,7.7],[p,1.0,7.7],16,erde);vier([p,1.0,7.7],[q_,1.0,7.7],[q_,1.05,6.6],[p,1.05,6.6],16,erde);}
+      for(const e of[-1,1]){for(let k=0;k<5;k++)korb(e*9.9,4.6-k*1.75,0,.82,1.3-k*.08);vier([e*12.6,-.5,e>0?7:-4.5],[e*12.6,-.5,e>0?-4.5:7],[e*10.6,1,e>0?-4:6.4],[e*10.6,1,e>0?6.4:-4],16,erde);}
+      for(let k=0;k<3;k++)for(let j=0;j<4-k;j++)rundum(-8+j*.52+k*.26,-4.4,7,[[0,.02+k*.42],[.24,.12+k*.42],[.24,.34+k*.42],[0,.46+k*.42]],12,lin(70,68,66),1);
+      for(let k=0;k<5;k++)rundum(6.4+k%3*.95,-4.6-(k/3|0)*.95,8,[[.36,-.1],[.42,.5],[.36,1.05],[0,1.06]],15,lin(170,136,92),1);
+      ort(0,0,0,0);const L=[[u*(Math.abs(b.x)-13),b.d+2],[u*66,b.d+16],[u*96,b.d+30],[u*60,b.d+44]],boden2=lin(112,94,68);let kn=0;
+      for(let s_=0;s_<3;s_++){const A=L[s_],B_=L[s_+1],zz=Math.hypot(B_[0]-A[0],B_[1]-A[1]),n=Math.round(zz/1.7),tx=(B_[0]-A[0])/zz,td=(B_[1]-A[1])/zz,nx=-td,nd=tx,vz=nd>0?1:-1,PR=[[-2.5,-.08],[-1.7,.72],[-1.0,.66],[-.6,.05],[.7,.05],[1.0,.30],[1.7,.34],[2.4,-.08]].map(p=>[p[0]*-vz,p[1]]);   // hoher Erdwurf zur Festung, flacher nach hinten
+        for(let k=0;k<n;k++){const P2=(t,q)=>{const x=A[0]+tx*t+nx*q[0],d=A[1]+td*t+nd*q[0],z=wandZ(d);return[x,H(x,z)+q[1],z];},t0=k/n*zz-(k?0:.8),t1=(k+1)/n*zz+(k<n-1?0:.8);for(let j=0;j<PR.length-1;j++)oben_(P2(t0,PR[j]),P2(t1,PR[j]),P2(t1,PR[j+1]),P2(t0,PR[j+1]),16,(j===3||j===2||j===4?boden2:erde).map(v=>v*(.9+zf()*.16)));
+          if(k%1===0){const p=P2((t0+t1)/2,[1.25*vz,0]);korb(p[0],p[2],p[1],.66,1.12);kn++;}}}
+    }};
+  const HU_=(L,z0,m)=>{for(let i=0;i<8;i++)for(let j=0;j<8;j++){const pt=(a,b)=>{const x=-L/2+a/8*L,z=z0[0]+b/8*(z0[1]-z0[0]);return[x,m(x,z),z];};oben_(pt(i,j),pt(i,j+1),pt(i+1,j+1),pt(i+1,j),16,(nz?erde:stein.map(v=>v*.7)).map(v=>v*(.82+zf()*.3)));}};   // Schuttkegel als geschlossener Hügel
   const TEILE={};   // Sturm: Eckpunktbereiche je Abschnitt (heil, Trümmer, Torflügel)
   for(let i=-15;i<15;i++){const an=P.length,x=i*seg-(WA?seg/2:0),z=lz(x),x1=x+seg,z1=lz(x1),mx=(x+x1)/2,mz=(z+z1)/2,y=boden(mx),L=Math.hypot(x1-x,z1-z)+.5,ry=vorn-Math.atan2(z1-z,x1-x);ort(mx,y,mz,ry);
     if(i===0){   // Tor: zwei Türme, Torbogen, Flügel, Zugang
       for(const u of[-1,1]){if(holz){quader(u*5.8,-2,0,5,h+3.4,5.4,15,15,15,holzf,5);satteldach(u*5.8,h+3.4,0,5,5.4,2.6,11,dach[0],15,holzf);}
-        else if(nz){quader(u*7,-2,0,8,h+1.6,5.6,12,12,12,stein,8);quader(u*3.9,-2,3,1.5,h+1.4,1,12,12,12,stein);}
+        else if(nz){quader(u*7.6,-2,0,7,h-.2,5,12,12,11,zieg,8,gruen);quader(u*7.6,h-.6,.1,7.2,h-.15,5.3,12,12,12,band,4);quader(u*4.9,-2,1,3,h+1.1,5.2,12,12,12,band,2.2);for(const e of[3.95,5.75])rundum(u*e,3.75,9,[[.52,-2],[.5,.4],[.42,.6],[.38,h-.3],[.56,h]],12,band,1);}
         else if(eck){quader(u*6.2,-2,.6,6.4,h+(osa?1.5:4.4),7,13,13,12,stein,8);if(osa){if(jap)halle(u*6.2,h+1.5,.6,5.6,5.6,1,3,4,putz[0],dach[0]);}else if(ame){quader(u*6.2,h+4.4,.6,7,h+5.1,7.6,12,12,12,stein);}else if(ant)walmdach(u*6.2,h+4.4,.6,6.4,7,2,8,dach[0]);else for(const s of[-1,1])zinnen(u*6.2-3.2,u*6.2+3.2,h+4.4,.6+s*3.2,stein);}
         else{rundum(u*6.2,.8,14,[[4,-2],[3.7,h+4.2],[4.2,h+4.8],[4.2,h+6]],13,stein,3);rundum(u*6.2,.8,14,[[4.7,h+5.8],[0,h+12.5]],10,wahl([schiefer,dach[0]]),2);}}
       const bo=h-.6;if(holz)quader(0,4.9,0,6.8,h+1.4,3.4,15,15,15,holzf,5);else quader(0,4.9,0,6.4,h+1.4,3.4,12,12,12,stein,6);{const a0=P.length;vier([-3,-1,.9],[3,-1,.9],[3,5,.9],[-3,5,.9],14,lin(210,190,160));vier([3,-1,.4],[-3,-1,.4],[-3,5,.4],[3,5,.4],14,lin(190,170,140));TEILE.tor=[a0,P.length];}for(const u of[-1,1])quader(u*3,-2,1.4,.8,5.2,1.6,12,12,12,stein);quader(0,4.6,1.4,6.8,5.5,1.7,12,12,12,stein);
-      if(nz){quader(0,h+1.4,0,7,h+3,2.6,12,12,12,stein);satteldach(0,h+3,0,8,3,1.8,12,stein,12,stein,.2);}else if(osa&&!jap)halle(0,h+1.45,.3,19,6.4,2,3.2,4,lin(196,150,124),dach[0]);else if(jap)halle(0,h+1.4,0,7,4.6,1,2.6,4,putz[0],dach[0]);else if(ame)quader(0,h+1.4,.6,6.4,h+2.2,3.8,12,12,12,stein);else if(!holz)zinnen(-3.2,3.2,h+1.4,1.3,stein);
-      for(const u of[-1,1]){const bx=u*(holz?5.8:6.2),bz=holz?2.8:nz?2.95:4.2+(eck?0:.65),f=lin(142,44,36);vier([bx-.85,h-3.6,bz],[bx+.85,h-3.6,bz],[bx+.85,h+1,bz+.06],[bx-.85,h+1,bz+.06],11,f,[.1,.1,.4,.9]);}
+      if(nz){quader(0,h+.05,1,13.2,h+1.25,6.2,12,12,12,band,0);quader(0,h+1.25,1,12.4,h+1.6,5.8,12,12,12,band,0);satteldach(0,h+1.6,1,12.6,6,2.3,12,band,12,band,.15);quader(0,h+1.9,4.05,2.1,h+3.2,.25,12,12,12,lin(150,122,70),0);for(const u of[-1,1]){rundum(u*6.4,3.4,7,[[.5,h+1.6],[.62,h+2.2],[.2,h+2.6],[.5,h+3.1],[0,h+3.6]],12,band,1);quader(u*3.5,-2,8.4,.5,3.2,.5,15,15,15,holzf);quader(u*3.5,2.9,5.6,.22,3.2,6,15,15,15,holzf);}quader(0,-.35,7,5.6,.12,6.4,15,15,15,holzf,3);}else if(osa&&!jap)halle(0,h+1.45,.3,19,6.4,2,3.2,4,lin(196,150,124),dach[0]);else if(jap)halle(0,h+1.4,0,7,4.6,1,2.6,4,putz[0],dach[0]);else if(ame)quader(0,h+1.4,.6,6.4,h+2.2,3.8,12,12,12,stein);else if(!holz)zinnen(-3.2,3.2,h+1.4,1.3,stein);
+      if(!nz||!WA)for(const u of[-1,1]){const bx=u*(holz?5.8:6.2),bz=holz?2.8:nz?2.95:4.2+(eck?0:.65),f=lin(142,44,36);vier([bx-.85,h-3.6,bz],[bx+.85,h-3.6,bz],[bx+.85,h+1,bz+.06],[bx-.85,h+1,bz+.06],11,f,[.1,.1,.4,.9]);}
       if(!WA)for(let k=0;k<5;k++)vier([-2.7+k*.12,.06,3+k*8],[2.7-k*.12,.06,3+k*8],[2.7,.06,-1],[-2.7,.06,-1],11,lin(150,128,96),[.1,.1,.4,.3]);
       continue;}
     if(BR.has(i)){const f=BR.get(i),n=8,ru=stein.map(v=>v*.72);for(let k=0;k<n;k++){const e=Math.abs(k-(n-1)/2)/((n-1)/2),hh=h*(f+(1-f)*Math.pow(e,1.7))*(.88+zf()*.2);quader(-L/2+(k+.5)*L/n,-2,0,L/n+.02,hh,holz?1:2.8,holz?15:12,holz?15:12,holz?15:12,holz?holzf:ru,holz?0:0);}
       ort(mx,y,mz,ry);truemmer(L*.8,2.2);continue;}
     if(holz){quader(0,-2,0,L,h*.45,4.6,3,3,3,lin(112,108,72));quader(0,h*.4,.5,L,h+1.2,.7,15,15,15,holzf,6);quader(0,h*.4,-1.2,L,h*.62,2.6,15,15,15,holzf,8);}
-    else if(nz&&WA){quader(0,-2,0,L,h,4.4,12,12,12,stein,8.6);quader(0,h-.3,1.8,L,h+1.3,.9,12,12,12,stein);quader(0,h-.35,.2,L,h,4.9,12,12,11,stein,0,gruen);}
+    else if(nz&&WA){   // v372: geböschte Ziegelmauer mit Steinband, darauf Erdwall mit Schießscharten und Geschützen
+      vier([-L/2,-2,3.5],[L/2,-2,3.5],[L/2,h-.5,2.35],[-L/2,h-.5,2.35],12,zieg,[0,0,2.1,1]);quader(0,h-.55,.3,L,h-.15,4.5,12,12,12,band,4);quader(0,-2,-.6,L,h-.3,4.2,12,12,11,zieg,8,gruen);
+      const sch=[-5.6,0,5.6];for(let k=0;k<4;k++){const a=k?sch[k-1]+.8:-L/2,b=k<3?sch[k]-.8:L/2;vier([a,h-.15,2.45],[b,h-.15,2.45],[b,h+1.15,1.75],[a,h+1.15,1.75],16,erde,[.1,.1,.6,.4]);vier([a,h+1.15,1.75],[b,h+1.15,1.75],[b,h+1.2,.75],[a,h+1.2,.75],11,gruen);vier([b,h-.3,.7],[a,h-.3,.7],[a,h+1.2,.75],[b,h+1.2,.75],15,holzf,[0,0,.8,.5]);
+        for(const[x_,e]of[[a,-1],[b,1]])if(Math.abs(x_)<L/2-.1){const A=[x_,h-.15,2.45],B_=[x_,h+1.15,1.75],C_=[x_,h+1.2,.75],D_=[x_,h-.3,.7];e>0?vier(A,D_,C_,B_,12,zieg):vier(D_,A,B_,C_,12,zieg);}}
+      for(const x_ of sch)if(((i*3+x_*2)|0)%2===0||x_===0)rohr(x_,h+.32,1.2);}
     else if(nz){const c=stein;vier([-L/2,-2,3.4],[L/2,-2,3.4],[L/2,h,2.2],[-L/2,h,2.2],12,c,null);vier([-L/2,h,2.5],[L/2,h,2.5],[L/2,h+.5,2.5],[-L/2,h+.5,2.5],12,c,[0,0,1,.1]);vier([-L/2,h+.5,2.5],[L/2,h+.5,2.5],[L/2,h+1.6,.4],[-L/2,h+1.6,.4],11,gruen);vier([-L/2,h+1.6,.4],[L/2,h+1.6,.4],[L/2,h+.4,-6],[-L/2,h+.4,-6],11,gruen,null,.85);if(i%2){quader(-2,h+.4,1.7,1.4,h+1.5,1.8,12,12,12,c,0,c);quader(2,h+.4,1.7,1.4,h+1.5,1.8,12,12,12,c,0,c);}}
     else{quader(0,-2,0,L,h,2.8,(i%2)?13:12,12,12,stein,8.6);quader(0,-2,.35,L+.1,.9,3.1,12,12,12,stein,0);quader(0,h-.35,.25,L,h,3.4,12,12,12,stein);if(ame)quader(0,h,1.4,L,h+.95,.7,12,12,12,stein);else if(jap){quader(0,h,1.35,L,h+1.2,.6,3,3,null,putz[0],3);schweif(0,h+1.2,1.35,L,.6,.7,8,dach[0],.35,0);}else zinnen(-L/2,L/2,h,1.35,stein);
       if(W.ep===2&&!stil&&i%4===1){quader(0,h-.2,2.1,L*.8,h+2.1,1.6,15,15,15,holzf,5);satteldach(0,h+2.1,1.4,L*.8,3.6,1.5,10,dach[1%dach.length],15,holzf);}}
     if(FE.wall==='wehrgang'&&!nz&&!osa&&!jap&&!(W.ep===2&&!stil&&i%4===1)){for(const u of[-.42,-.14,.14,.42])for(const f of[1.5,-.9])quader(u*L,h-.2,f,.26,h+2.5,.26,15,15,15,holzf);satteldach(0,h+2.4,.3,L,3.6,1.5,ant||ori?8:11,dach[Math.abs(i)%dach.length],15,holzf,.35);}
-    if(WA&&Math.abs(i)<=3){TEILE[i]={heil:[an,P.length]};const b0=P.length,n=8,ru=stein.map(v=>v*.74);ort(mx,y,mz,ry);   // Trümmer: Stümpfe links und rechts, Schutt in der Lücke
-      for(let k=0;k<n;k++){const e=Math.abs(k-(n-1)/2)/((n-1)/2),hh=h*Math.pow(e,2.4)*(.8+zf()*.2)+.25;quader(-L/2+(k+.5)*L/n,-2,0,L/n+.02,hh,holz?.8:2.8,holz?15:12,holz?15:12,holz?15:12,holz?holzf:ru);}
-      truemmer(L*.7,2.4);truemmer(L*.7,-3.2);TEILE[i].schutt=[b0,P.length];}
+    if(WA&&Math.abs(i)<=3){TEILE[i]={heil:[an,P.length]};
+      if(!holz){const mt=nz?zieg:stein,kern=nz?erde.map(v=>v*.9):stein.map(v=>v*.62),T=nz?2.2:1.4,Tb=nz?-2.7:-1.4;for(const[st,ti_,rh]of[['s1',.34,.9],['s2',.86,2.2]]){const c0=P.length,n=10;ort(mx,y,mz,ry);   // die Verkleidung bricht vorn heraus, der Wehrgang dahinter steht noch
+          quader(0,-2,(Tb+.5+T*.25)/2,L,h-.05,T*.25-Tb-.5,nz?16:12,12,nz?16:12,kern,8);quader(0,-2,Tb+.25,L,h-.05,.5,12,12,12,mt,8.6);
+          for(let k=0;k<n;k++){const x=-L/2+(k+.5)*L/n,e=Math.abs(k-4.5)/4.5,ab=Math.max(0,1-Math.pow(e/(st==='s1'?.62:.86),2)),hh=h*(1-ti_*ab*(.8+zf()*.35)),vo=T+(nz?.35:0);quader(x,-2,(T*.2+vo)/2,L/n+.03,Math.max(.4,hh),vo-T*.2,12,12,12,mt.map(v=>v*(ab>.02?.72+zf()*.2:.96)),6);if(ab<.02&&!holz)quader(x,h,1.35,L/n,h+1.1,nz?1.6:.7,nz?16:12,nz?16:12,nz?16:12,nz?erde:stein);}
+          HU_(L*(st==='s1'?.6:.85),[T-.3,T+rh*2.1],(x,z)=>{const a=Math.max(0,1-Math.pow(Math.abs(x)/(L*(st==='s1'?.3:.425)),2)),b=Math.max(0,1-(z-T)/(rh*2.1));return rh*a*b*(.82+.36*vn(x*.9+i*9,z*.9))-.12;});
+          for(let k=0;k<(st==='s1'?9:18);k++){const q=.35+zf()*.7,x=(zf()-.5)*L*.7,z=T+zf()*rh*2.4;quader(x,-.3,z,q,q*.7+rh*.5*zf()*Math.max(0,1-(z-T)/(rh*2)),q*(.6+zf()*.6),12,12,12,mt.map(v=>v*(.7+zf()*.3)));}
+          TEILE[i][st]=[c0,P.length];}}
+      const b0=P.length,n=8,ru=(nz?zieg:stein).map(v=>v*.8);ort(mx,y,mz,ry);
+      if(!holz)HU_(L*.92,[7.2,-6.6],(x,z)=>{const a=Math.abs(z),k=Math.max(0,Math.min(1,(a-1)/5.2)),c=Math.max(0,Math.min(1,(Math.abs(x)-3.4)/2.4));return(1.46+c*1.1*vn(x+i*5,z*.8))*(1-k*k*(3-2*k))*(1-c*.25)-.05+.08*vn(x*2,z*2);});   // Trümmer: Stümpfe links und rechts, Schutt in der Lücke
+      for(let k=0;k<n;k++){const e=Math.abs(k-(n-1)/2)/((n-1)/2),hh=h*Math.pow(e,2.4)*(.8+zf()*.2)+.25;quader(-L/2+(k+.5)*L/n,-2,0,L/n+.02,hh,holz?.8:nz?4.6:2.8,holz?15:12,holz?15:12,holz?15:12,holz?holzf:ru);}
+      if(holz){truemmer(L*.7,2.4);truemmer(L*.7,-3.2);}else for(let k=0;k<26;k++){const q=.4+zf()*.9,x=(zf()-.5)*L*.95,z=(zf()-.5)*12.5,y_=Math.max(0,1.45*(1-Math.abs(z)/6.4)),ra=Math.abs(x)>3.6?1:.45;quader(x,-.6,z,q*ra,y_+q*.5*ra,q*ra*(.6+zf()*.6),12,12,12,(nz?zieg:stein).map(v=>v*(.65+zf()*.4)));}TEILE[i].schutt=[b0,P.length];}
+    if(nz&&WA){if(i===-8)bastion(-1),bastion(1),schanzen();if(Math.abs(i)<=7)continue;}
     if(i%3===0||nz&&i%4===0||FE.turm&&i!==1&&Math.abs(i)<5){const yT=boden(x);ort(x,yT,z,ry);const th=h+3.4;
       if(nz){if(i%4===0){const q=[[-8,1],[-6.4,8],[0,13.5],[6.4,8],[8,1]];for(let k=0;k<4;k++){const a=q[k],b=q[k+1];vier([a[0]*1.05,-2,a[1]+1.2],[b[0]*1.05,-2,b[1]+1.2],[b[0],h+.2,b[1]],[a[0],h+.2,a[1]],12,stein);vier([a[0],h+.2,a[1]],[b[0],h+.2,b[1]],[b[0]*.8,h+1.5,b[1]-1.6],[a[0]*.8,h+1.5,a[1]-1.6],11,gruen);}vier([-6.4,h+1.4,6.4],[0,h+1.4,11.9],[6.4,h+1.4,6.4],[0,h+1.4,-1],11,gruen,null,.85);ort(x,yT,z+0,ry);rundum(0,12.2,8,[[1,h],[1.05,h+2.6]],12,stein);rundum(0,12.2,8,[[1.3,h+2.5],[0,h+3.9]],10,schiefer);}}
       else if(holz){quader(0,-1,0,4.6,th,4.6,15,15,15,holzf,5);quader(0,th,0,5.6,th+1.1,5.6,15,15,null,holzf);satteldach(0,th+2.4,0,5.6,5.6,2.6,11,dach[0],15,holzf);for(const a of[-2.5,2.5])for(const b of[-2.5,2.5])quader(a,th,b,.35,th+2.4,.35,15,15,15,holzf);}
@@ -7581,7 +7624,9 @@ float ab=sin(p.x*.31+sin(p.y*.23)*2.)*sin(p.y*.27+sin(p.x*.19)*2.)*.5+.5;vec3 hc
       for(const a of[-1,1])for(let k=0;k<8;k++)B.kasten(2.25,.14,.82,a*.95,3.68,-2.98+k*.85,k%3===1?HAUT2:HAUT,0,0,-a*.6);
       B.kasten(.62,.62,6.8,0,1.6,.5,HOLZ);B.kasten(.86,.86,.7,0,1.6,4.1,EISEN);B.kegel(.5,.9,0,1.6,4.85,EISEN);for(const c of[-1.6,1.6])B.kasten(.07,1.5,.07,0,2.45,c,EISEN);
       const m=B.netz();m.visible=false;scene.add(m);return m;})();
-    for(let k=-3;k<=3;k++)if(k)heb(TEILE[k].schutt,-80);
+    const stufeSetzen=q=>{const T=TEILE[q.k];if(!q.k||!T.s1)return;const s=q.offen?3:q.hp<q.max*.34?2:q.hp<q.max*.68?1:0;if(s===q.st)return;const alt=q.st;q.st=s;heb(T.heil,s?-80:0);heb(T.s1,s===1?0:-80);heb(T.s2,s===2?0:-80);heb(T.schutt,s===3?0:-80);   // die Bresche wächst sichtbar (v372)
+      if(s&&s<3&&alt!=null&&phase==='schlacht'){mauerLochWeg(q.x);erde(q.x,H(q.x,wandZ(0))+h*.6,wandZ(-2.4),16,1.2);staub(q.x,wandZ(-4),12,2.8,.7);ereignis('mauer_treffer',q.x,wandZ(-2));hinweis(s===1?'Die Mauer bekommt Risse.':'Die Mauer bröckelt. Noch ein paar Treffer.');}};
+    for(let k=-3;k<=3;k++)if(k){heb(TEILE[k].schutt,-80);if(TEILE[k].s1){heb(TEILE[k].s1,-80);heb(TEILE[k].s2,-80);}}
     const turm=new THREE.Group(),br_=(()=>{const B=bau();B.kasten(2.8,.16,3.2,0,h+.05,3.5,HOLZ);for(const a of[-1,1])B.kasten(.12,.8,3.2,a*1.4,h+.45,3.5,DUNKEL);return B.netz();})();
     {const B=bau(),b=4.8,th=h+2.8;
       for(const a of[-1,1])for(const c of[-1,1])B.kasten(.4,th+.6,.4,a*b/2,(th+.6)/2,c*2.2,DUNKEL);
@@ -7592,12 +7637,12 @@ float ab=sin(p.x*.31+sin(p.y*.23)*2.)*sin(p.y*.27+sin(p.x*.19)*2.)*.5+.5;vec3 hc
       for(const a of[-1,1])for(const c of[-1.6,1.6])B.rad(.8,.34,a*(b/2+.3),.8,c);
       B.kasten(.12,2.6,.12,0,th+1.6,0,DUNKEL);B.kasten(.06,.8,1.5,0,th+2.4,.82,TUCH);
       turm.add(B.netz(),br_);turm.userData.br=br_;turm.visible=false;turm.rotation.y=dz>0?0:PI;scene.add(turm);}
-    WA.neu=q=>{if(!q){turm.visible=false;for(let k=-3;k<=3;k++)if(k){heb(TEILE[k].heil,0);heb(TEILE[k].schutt,-80);}heb(TEILE.tor,0);for(const g of lg)scene.remove(g);lg.length=0;ram.visible=false;for(const g of trag)g.visible=false;return;}
-      if(q.offen){if(q.k){heb(TEILE[q.k].heil,-80);heb(TEILE[q.k].schutt,0);}else heb(TEILE.tor,-80);}else if(q.leiter){leitern(q);if(WA.towQ===q)for(const c of lg[lg.length-1].children)if(c.name==='leiter')c.visible=false;}};
+    WA.neu=q=>{if(!q){turm.visible=false;for(let k=-3;k<=3;k++)if(k){heb(TEILE[k].heil,0);heb(TEILE[k].schutt,-80);WA.L[k+3].st=0;if(TEILE[k].s1){heb(TEILE[k].s1,-80);heb(TEILE[k].s2,-80);}stufeSetzen(WA.L[k+3]);}heb(TEILE.tor,0);for(const g of lg)scene.remove(g);lg.length=0;ram.visible=false;for(const g of trag)g.visible=false;return;}
+      if(q.offen){if(q.k){if(TEILE[q.k].s1)stufeSetzen(q);else{heb(TEILE[q.k].heil,-80);heb(TEILE[q.k].schutt,0);}}else heb(TEILE.tor,-80);}else if(q.leiter){leitern(q);if(WA.towQ===q)for(const c of lg[lg.length-1].children)if(c.name==='leiter')c.visible=false;}};
     /* Vor dem ersten Befehl steht das Gerät bereit zwischen Heer und Mauer; danach bleibt es dort, wo sein Trupp es zuletzt hatte */
     const liegt=[];for(let k=0;k<2;k++){const g=new THREE.Group();for(const dx of[-1.3,1.3])teilH(g,tragVorlage.clone(),dx,.3,-Ll/2,PI/2);g.visible=false;scene.add(g);liegt.push(g);}
     const PARK=-52,dreh=dz>0?0:PI;
-    WA.bild=t=>{const vor=phase==='aufstellung';
+    WA.bild=t=>{const vor=phase==='aufstellung';for(const q of WA.L)stufeSetzen(q);
       {const v=WA.towU,q=WA.towQ;if(q){turm.visible=!q.offen;turm.position.set(q.x,boden(0),wandZ(-6.2));}else if(v&&!gone(v)){turm.visible=true;const dd=Math.min(-6.2,wandD(v.cz)+5.2);turm.position.set(v.cx,H(v.cx,v.cz),wandZ(dd));}
         else if(vor){turm.visible=WA.tow;turm.position.set(-24,H(-24,wandZ(PARK)),wandZ(PARK));}turm.userData.br.visible=!!q;}
       {let n=0,weg=false;if(WA.lad)for(const v of U){const q=v.wA;if(!q||!q.k)continue;weg=true;if(n>=trag.length||q.leiter||q.offen||v===WA.towU||gone(v)||v.state==='flieht')continue;
@@ -7917,7 +7962,7 @@ return{
   pause(p){pausiert=p===undefined?!pausiert:!!p;uiAktualisieren();},
   stellen(i,x,z){if(phase==='aufstellung'&&U[i])platziere(U[i],x,z);},
   versetzen(i,x,z){const u=U[i];if(!u)return;const dx=x-u.cx,dz=z-u.cz;u.cx=x;u.cz=z;u.mx+=dx;u.mz+=dz;for(let s=0;s<PRO;s++){const id=u.occ[s];if(id>=0){sX[id]+=dx;sZ[id]+=dz;}}},   // nur für Tests: Einheit samt Soldaten umsetzen
-  leiterZahl(){let n=0,b=null;if(WA&&WA.o.length)for(let i=0;i<NA;i++)if(sSt[i]<S_STIRBT&&!U[sUnit[i]].wehr&&!sRt[i]){const t=leiterT(sX[i],sZ[i]);if(t>=0){n++;if(t>.2&&t<.8)b=[_lx,_lz];}}return[n,b];},get sturm(){return WA?{o:WA.o.map(o=>({x:o.x,art:o.art})),L:WA.L.map(q=>({k:q.k,hp:Math.round(q.hp),max:q.max,offen:q.offen,leiter:q.leiter})),pk:PK&&{uhr:PK.uhr,a:PK.a,d:PK.d}}:null;},sturmBefehl(i,k){return!!WA&&sturmBefehl(i,WA.L[k+3]);},wandAn(x,y){const q=WA&&wandAn(x,y);return q?q.k:null;},
+  _wand(L){for(const[k,a]of L){const w=WA.L[k+3];w.hp=w.max*a;if(a<=0)wandSchaden(w,1);}},leiterZahl(){let n=0,b=null;if(WA&&WA.o.length)for(let i=0;i<NA;i++)if(sSt[i]<S_STIRBT&&!U[sUnit[i]].wehr&&!sRt[i]){const t=leiterT(sX[i],sZ[i]);if(t>=0){n++;if(t>.2&&t<.8)b=[_lx,_lz];}}return[n,b];},get sturm(){return WA?{bt:WA.BT.length,o:WA.o.map(o=>({x:o.x,art:o.art})),L:WA.L.map(q=>({k:q.k,hp:Math.round(q.hp),max:q.max,offen:q.offen,leiter:q.leiter})),pk:PK&&{uhr:PK.uhr,a:PK.a,d:PK.d}}:null;},sturmBefehl(i,k){return!!WA&&sturmBefehl(i,WA.L[k+3]);},wandAn(x,y){const q=WA&&wandAn(x,y);return q?q.k:null;},
   hoehe(x,z){return H(x,z);},get wetter(){return WET;},get gelaende(){return{typ:GTYP,klima:GKL,saat:GSAAT,gesetzt:!!GEL,form:LFORM,name:LFORM?LNAME[LFORM]:'',wald:LWALD,acker:LACKER,vorteil:LP?(LP.vs<0?0:1):-1,fluss:FLU?{z:FLU.z,fords:FLU.fords.slice()}:null};},
   fluss:{aktiv:!!FLU,zAt(x){return FLU?flussZ(x):null;},tief(x,z){return!!FLU&&Math.abs(z-flussZ(x))<FLWB-.6&&!FLU.fords.some(f=>Math.abs(x-f)<FLFW);},furt:imFurt},
   bildPos(x,z){const v=new THREE.Vector3(x,H(x,z),z).project(camera);return[(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight];},
@@ -17056,8 +17101,8 @@ function captureBySiege(a,ti){faithReset();const P=S.prov[ti],prev=P.owner,s=S.s
 function hatMauer(ti){try{return(S.prov[ti].b.walls||0)>0||lvlOf(ti)>=3||isCapP(ti)||!!(CITY[ti]&&CITY[ti].tier>=3);}catch(e){return false;}}
 function isCapP(ti){const o=S.prov[ti].owner;return o!=='frei'&&capitalOf(o)===ti;}
 // Belagerungsgerät wächst mit jeder Belagerungsrunde: Leitern, dann Rammbock, dann Belagerungsturm (nur vor Mauern II+, vor dem Schießpulver)
-function siegeEq(f,ti){const s=S.sieges&&S.sieges[ti],t=s&&s.f===f?s.t:0,w=S.prov[ti].b.walls||0,old=ep()<=2,st=techBonus(f,'storm')>0||hasTech(f,'siege');return{lad:t>=1||st,ram:old&&t>=2,tow:old&&w>=2&&t>=3};}
-function siegeEqTxt(f,ti){const fx=typeof festVon==='function'?festVon(ti):{},fL=Object.keys(fx).map(o=>festName(o,fx[o])),fT=fL.length?`Festung: ${fL.join(', ')}. `:'',e=siegeEq(f,ti),L=[e.lad&&'Sturmleitern',e.ram&&'Rammbock',e.tow&&'Belagerungsturm'].filter(Boolean);const s=S.sieges&&S.sieges[ti],t=s&&s.f===f?s.t:0,old=ep()<=2,w=S.prov[ti].b.walls||0;
+function siegeEq(f,ti){const s=S.sieges&&S.sieges[ti],t=s&&s.f===f?s.t:0,w=S.prov[ti].b.walls||0,old=ep()<=2,st=techBonus(f,'storm')>0||hasTech(f,'siege');return{lad:t>=1||st,ram:old&&t>=2,tow:old&&w>=2&&t>=3,bat:!old&&t>=1};}
+function siegeEqTxt(f,ti){const fx=typeof festVon==='function'?festVon(ti):{},fL=Object.keys(fx).map(o=>festName(o,fx[o])),fT=fL.length?`Festung: ${fL.join(', ')}. `:'',e=siegeEq(f,ti),L=[e.lad&&'Sturmleitern',e.ram&&'Rammbock',e.tow&&'Belagerungsturm',e.bat&&'Belagerungsbatterie'].filter(Boolean);const s=S.sieges&&S.sieges[ti],t=s&&s.f===f?s.t:0,old=ep()<=2,w=S.prov[ti].b.walls||0;
   const nx=!e.lad?'Leitern nach 1 Runde':old&&!e.ram?`Rammbock nach ${fx.graben==='wasser'?3:2} Runden`:old&&w>=2&&!e.tow&&fx.graben!=='wasser'?`Belagerungsturm nach ${fx.graben==='graben'?4:3} Runden`:'';return fT+(L.length?'Belagerungsgerät: '+L.join(', ')+'.':'Noch kein Belagerungsgerät.')+(nx?' Als Nächstes: '+nx+'.':'');}
 function minSiege(ti){const P=S.prov[ti],l=lvlOf(ti),k=pKind(ti),w=Math.max(0,(P.b.walls||0)-(k==='stadt'&&!isCapProv(ti)?1:0));return Math.max(isCapP(ti)?2:0,Math.max(0,l-2)+w+(k==='burg'?2:0));}
 // Belagerungsgeschütz verkürzt die Belagerung: ab der Frühen Neuzeit je Geschütz eine Runde (höchstens drei), davor zwei Geschütze eine Runde. Gegen Spieler höchstens eine Runde.
@@ -28675,7 +28720,8 @@ function eschStart(args){
     if(HI){gel.hinterhalt=HI.uns?2:1;if(HI.uns)gel.gewarnt=HI.gw?1:0;gel.kueste=false;gel.dorf=undefined;if(gel.klima==='wueste')gel.klima='steppe';}
     if(LG){gel.lager={seite:playerAttacker?1:0,ring:!!LG.bel};gel.kueste=false;}
     if(!HI&&!LG&&hatMauer(ti))gel.mauer={fest:festVon(ti),stil:stil0==='nordam'?undefined:stil0,seite:playerAttacker?1:0,stufe:Math.max(1,P.b.walls||0),ep:ep(),art:stil0==='nordam'||ep()<=1&&!(P.b.walls>1)&&/kelt|german|nord|slaw|thrak|brit/.test(cul0)?'holz':OST_C.includes(cul0)?'orient':'stein',schaden:Math.max((()=>{const z=S.sieges&&S.sieges[ti];return z?Math.min(1,.12+(z.t||0)*.2):0;})(),Math.min(.6,dvSev(ti)*.6))};
-    if(gel.mauer&&P.gar>0&&stormOk(a.f,ti,a)){const e=siegeEq(a.f,ti);gel.mauer.sturm=true;gel.mauer.geraet={lad:e.lad,ram:e.ram||e.tow,tow:e.tow};}   // Belagerung und Verwüstung sieht man der Stadt an
+    if(gel.mauer&&P.gar>0&&stormOk(a.f,ti,a)){const e=siegeEq(a.f,ti);gel.mauer.sturm=true;gel.mauer.geraet={lad:e.lad,ram:e.ram||e.tow,tow:e.tow,bat:e.bat&&!gel.mauer.stil};
+      if(gel.mauer.geraet.bat&&gel.mauer.art!=='holz'){const f=a.f,sd=playerAttacker?0:1;einheiten.push({s:sd,volk:f,...eschVolk(f),kultur:facCul(f)||'latein',rolle:'art',variante:'kanone',epoche:ep(),mann:40,name:'Belagerungsbatterie',tag:'batterie',minFig:8,x:sd?88:-88,z:sd?48:-48,mult:{atk:1,def:1,mor:10}});}}   // v372: die schweren Geschütze der Belagerung, gehören nicht zum Heer   // Belagerung und Verwüstung sieht man der Stadt an
     gel.wetter=wetterVon(ti);   // dasselbe Wetter, das die Karte zeigt
     if(ty!=='mountain'&&!HI){   // Fluss wie in der alten Schlacht: Provinz am Fluss (RIVER_PTS nahe der Hauptstadt / Angriff über einen Fluss), sonst 10 % Zufall
       const cap=CAP[ti],nearR=(cap&&RIVER_PTS.some(q=>Math.hypot(q[0]-cap.x,q[1]-cap.z)<0.9))||!!(ctx&&ctx.res&&ctx.res.river);
