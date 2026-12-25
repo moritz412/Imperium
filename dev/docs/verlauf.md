@@ -506,3 +506,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v388
 - Hochkant: Viewport 1024 (build.py), l2 ab 740 px; Umland-Symbol; Sturm-Stillstand 150 s -> Abbruch durch Angreifer-KI.
+
+## v389
+- Goldwert im Spaetspiel: ruest() fuer Truppen und Sold, EPOCH_COST der Gebaeude leicht erhoeht. Vergleich 30 Runden Welt 2 und 4 alt/neu: rund 9 bzw. 27 % weniger Truppen, keine zusaetzlichen Pleiten.
