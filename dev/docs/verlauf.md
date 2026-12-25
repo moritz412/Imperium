@@ -476,3 +476,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v378
 - Sturm: Schutzwaende, steckende Pfeile, zerbrochene Leitern, liegende Schilde und Feuerstellen vor der Mauer (nur Bild). Wald: Laub zwischen Kamera und Truppen verschwindet ganz, mehr Himmelslicht im Waldschatten.
+
+## v379
+- Inselstaedte (Dahlak, Orkney, Jamaika, Puerto Rico, Sansibar, Molukken, Ezo) stehen auf einem eigenen Eiland mit Strand und Brandung.
