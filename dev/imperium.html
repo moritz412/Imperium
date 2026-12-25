@@ -6058,6 +6058,7 @@ function schritt(dt){
     verstTick();punktTick(dt);
     kiAcc+=dt;
     if(kiAcc>=.5){kiAcc=0;for(const u of U){if(LAU&&(LAU.an||u.side===1&&schlachtZ<LAU.bis))continue;if(u.side===1&&KI_IV>.5){u.kiW+=.5;if(u.kiW<KI_IV-1e-6)continue;u.kiW=0;}ki(u);}}
+    if(WA&&stillT>150&&KIS[angr()]&&phase==='schlacht'){ende(angr()===1?'sieg':'niederlage');return;}   // 25.12.: führt der Computer den Sturm und kommt er zweieinhalb Minuten lang nirgends hinein, bricht er ab
     if(OPT.limit&&schlachtZ>=OPT.limit){   // Zeitgrenze: wer deutlich mehr Soldaten auf dem Feld hat, gewinnt; sonst der Verteidiger (OPT.zeitSieg)
       let m0=0,m1=0;for(const u of U){if(gone(u))continue;if(u.side===0)m0+=u.strength;else m1+=u.strength;}
       ende(m0>m1*1.05?'sieg':m1>m0*1.05?'niederlage':(OPT.zeitSieg||'niederlage'));
@@ -16462,6 +16463,7 @@ const RUL_TRAITS={
 // v385 (24.12.): Schlacht: Aecker liegen in jeder Gegend anders, vor belagerten Mauern ist der Boden zertrampelt
 // v386 (24.12.): Weltteile oben ueberlappen das Gold nicht mehr; helle Hoefe und Mauern der Staedte brennen auf Leicht nicht mehr aus
 // v387 (24.12.): Schlacht: Gegenschlag nach abgewehrtem Hieb, letzte Feindeinheit bleibt nicht mehr stehen
+// v388 (24.12.): iPad hochkant zeigt jetzt die neue Oberflaeche; Bild bei Umland fehlte; festgefahrener Sturm des Computers wird abgebrochen
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},

@@ -503,3 +503,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v387
 - gegenschlag(): geborgte Wartezeit, keine zusaetzlichen Schlaege; ki(): letzte Einheit wartet nicht mehr auf Nachbarn (Schlacht endete sonst nie).
+
+## v388
+- Hochkant: Viewport 1024 (build.py), l2 ab 740 px; Umland-Symbol; Sturm-Stillstand 150 s -> Abbruch durch Angreifer-KI.
