@@ -15035,6 +15035,239 @@ kampW('ve_pisani','ve_pisani',0,(f,m)=>{m('atk',0.1,20,'Pisani führt');m('order
 kampW('ve_urteil','ve_pisani',0,(f,m)=>{m('order',1,15,'Das Recht gilt');m('atk',-0.08,15,'Verdrossene Seeleute');});
 kampHaken('venedig','Akt III · Chioggia','Akt III · Vettor Pisani');
 
+// ---- Ziele statt nur Eroberung: getrennte Heere, Flotte, Blockade
+function kampZiel(id,nach,t,img,txt,g,rew,hook){const D=SCEN[id],L=D.chapter.steps;L.forEach((x,i)=>{if(x.ki==null)x.ki=i+1;});
+  const at=L.findIndex(x=>x.t===nach)+1;if(!at){console.warn('Schritt fehlt',id,nach);return;}
+  L.splice(at,0,{t,ki:0,img,txt,g,rew});
+  const H={};for(const k in D.hooks||{})H[+k>=at?+k+1:k]=D.hooks[k];if(hook)H[at]=hook;D.hooks=H;}
+// Jeder Eintrag in g.orte braucht ein eigenes Heer mit mindestens drei Einheiten
+SC_COND.heere=(f,g)=>{const A=S.armies.filter(a=>a.f===f&&a.units.length>=3);
+  const best=(k,used)=>{if(k>=g.orte.length)return 0;let m=best(k+1,used);for(const a of A)if(!used.has(a)&&g.orte[k].includes(PROV_DEF[a.p].id)){used.add(a);m=Math.max(m,1+best(k+1,used));used.delete(a);}return m;};
+  return[best(0,new Set()),g.orte.length];};
+const kHafen=ids=>f=>{if(provsOf(f).some(i=>S.prov[i].b.port>0))return;for(const id of ids){const i=PI[id];if(i!=null&&S.prov[i].owner===f){S.prov[i].b.port=1;addLog(`${PROV_DEF[i].name}: Die Werft hat einen Hafen angelegt.`,true,'good');return;}}};
+kampZiel('usa','Akt I · Die Erklärung','Akt II · Die Kontinentalmarine','naval_win',
+ 'Im Herbst 1775 beschließt der Kongress eine eigene Marine. Handelsschiffe bekommen Kanonen. John Paul Jones wird später die britische Küste selbst heimsuchen.',
+ {cond:'rmflotte',n:2,txt:'Zwei Kriegsschiffe in Dienst stellen.'},{gold:300},kHafen(['neuengland','pennsylvanien','virginia','carolina']));
+kampZiel('ostindien','Akt I · Der Diwan von Bengalen','Akt II · Die Blockade','naval_win',
+ 'Eine Festung am Meer lebt vom Nachschub. Legt sich die Flotte vor Pondichéry, bekommt die französische Besatzung weder Reis noch Verstärkung.',
+ {cond:'anker',ids:['madurai'],txt:'Mit einer Flotte vor Pondichéry ankern.'},{gold:300},kHafen(['kalkutta','konkan','koromandel']));
+kampZiel('saladin','Akt II · Aleppo und Mossul','Akt II · Die Flotte Ägyptens','naval_win',
+ 'Die Franken beherrschen das Meer, ihre Häfen bekommen Pilger, Pferde und Waffen aus Europa. Saladin lässt in Alexandria und Damietta Galeeren bauen und gibt der Flotte eine eigene Behörde.',
+ {cond:'rmflotte',n:3,txt:'Drei Kriegsschiffe aufs Meer bringen.'},{gold:300},kHafen(['alexandria','pelusion']));
+kampZiel('akbar','Akt III · Sulh-i-kul','Akt III · Der Marsch im Monsun','ev_feldherr',
+ 'Akbar zieht 1574 mitten in der Regenzeit den Ganges hinab nach Osten, mit Booten und zu Land. Die Hauptstadt darf dabei nicht ohne Schutz bleiben.',
+ {cond:'heere',orte:[['awadh','bihar'],['delhi','punjab']],txt:'Ein Heer in Agra oder Bihar, ein zweites in Delhi oder Pandschab.'},{gold:300});
+kampZiel('temujin','Akt II · Merkiten und Naiman','Akt II · Jebe und Subutai','ev_feldherr',
+ 'Temüjin gibt seinen besten Männern eigene Aufträge. Subutai verfolgt die Söhne des Merkitenfürsten, Jebe den Naiman-Prinzen Küchlüg. Beide führen ihre Heere weit vom Khan entfernt.',
+ {cond:'heere',orte:[['selenge'],['khovd','dsungarei']],txt:'Gleichzeitig ein Heer an der Selenge und eines am Altai oder in der Dsungarei.'},{gold:200});
+{const L=SCEN.mongolen.chapter.steps,st=L.find(x=>x.t==='Akt III · Liegnitz');if(st)st.g={cond:'heere',orte:[['lugier','kotiner'],['aquincum','jazygen','transsilvanien','pannonien']],txt:'Zwei Heere: eines in Schlesien oder Kleinpolen, eines in Ungarn, Pest, der Theißebene oder Transsilvanien.'};}
+kampZiel('atahualpa','Akt II · Die Küste','Akt III · Zwei Feldherren','ev_feldherr',
+ 'Atahualpa führt den Krieg nicht selbst bis ans Ende. Chalcuchímac und Quisquis ziehen nach Süden gegen Cusco, der Inka bleibt mit eigenen Truppen im Norden.',
+ {cond:'heere',orte:[['cajamarca'],['lima','cusco']],txt:'Ein Heer in Cajamarca, ein zweites an der Küste oder in Tawantinsuyu.'},{gold:300});
+kampZiel('naresuan','Akt III · Die säumigen Feldherren','Akt III · Zwei Fronten','ev_grenzmark',
+ 'Birma kann nach jeder Regenzeit wiederkommen, und im Osten wartet Kambodscha. Bevor Naresuan gegen Lovek zieht, müssen Norden und Hauptstadt gedeckt sein.',
+ {cond:'heere',orte:[['sukhothai'],['ayutthaya']],txt:'Je ein Heer in Sukhothai und in Ayutthaya.'},{gold:300});
+
+// ---- Entscheidungen für Republik, Hannibal und Wikinger: Frage neben der Kette (deren Schrittnummern bleiben)
+function kampNeben(id,bei,t,img,txt,choice){const D=SCEN[id];if(!D.chapter.steps.some(x=>x.t===bei)){console.warn('Schritt fehlt',id,bei);return;}(D.neben=D.neben||{})[bei]={t,img,txt,choice};}
+function kampNebenEv(k){const N=S.scen&&SCEN[S.scen.id].neben,q=N&&N[k];if(!q||S.scen.flags['k_'+q.choice[0].act])return null;
+  return{E:{id:'st_neben',img:q.img,eb:'Geschichte · Entscheidung',title:()=>q.t,text:()=>q.txt,opts:q.choice.map(o=>({label:o.l,desc:()=>o.d,fx:()=>{scenChoice(o.act);return null;}}))},ctx:{}};}
+{const _h=stHook;stHook=function(f,i){const r=_h.apply(this,arguments);try{if(S.scen&&!S.scen.over&&f===S.player){const D=SCEN[S.scen.id],st=D.chapter.steps[i];if(st&&D.neben&&D.neben[st.t])stMsg(f,{k:'neben',n:st.t});}}catch(e){console.warn('Nebenfrage',e);}return r;};}
+const kW2=(a,fa,b,fb)=>{kampW(a,a,0,fa);kampW(b,a,0,fb);};
+const kGold=(f,n)=>{S.fac[f].gold+=n;};
+const kF=(id,nach,t,img,txt,frage,a,b)=>kampEin(id,nach,t,img,txt,frage,[{l:a[0],d:a[1],act:a[2]},{l:b[0],d:b[1],act:b[2]}]);
+const kN=(id,bei,t,img,txt,a,b)=>kampNeben(id,bei,t,img,txt,[{l:a[0],d:a[1],act:a[2]},{l:b[0],d:b[1],act:b[2]}]);
+
+// ---- Republik
+kN('republik','Akt I · Der Friede von Samnium','Der Auszug der Plebejer','ev_unrest',
+ 'Viele Bürger sind nach den Kriegen verschuldet. Um 287 v. Chr. ziehen die Plebejer auf den Ianiculum. Der Diktator Hortensius soll entscheiden, ob ihre Beschlüsse künftig für alle Römer gelten.',
+ ['Die Beschlüsse gelten für alle','Ordnung +1 für 30 Runden, Steuern −6 % für 15 Runden','re_plebs'],['Beim alten Recht bleiben','Steuern +8 % für 20 Runden, Ordnung −1 für 12 Runden','re_senat']);
+kW2('re_plebs',(f,m)=>{m('order',1,30,'Lex Hortensia');m('tax',-0.06,15,'Erlassene Schulden');},'re_senat',(f,m)=>{m('tax',0.08,20,'Schulden werden eingetrieben');m('order',-1,12,'Grollende Plebs');});
+kN('republik','Akt III · Die Insel','Die letzte Flotte','ev_haendler',
+ 'Die Staatskasse ist nach Jahren auf See erschöpft. Wohlhabende Bürger bieten an, neue Schiffe auf eigene Kosten zu stellen. Sie wollen ihr Geld zurück, wenn der Krieg gewonnen ist.',
+ ['Das Angebot annehmen','600 Gold, Steuern −8 % für 30 Runden','re_leihe'],['Eine Kriegssteuer erheben','Steuern +12 % für 15 Runden, Ordnung −1 für 15 Runden','re_trib']);
+kW2('re_leihe',(f,m)=>{kGold(f,600);m('tax',-0.08,30,'Rückzahlung an die Bürger');},'re_trib',(f,m)=>{m('tax',0.12,15,'Tributum');m('order',-1,15,'Kriegssteuer');});
+
+// ---- Hannibal
+kN('hannibal','Akt III · Cannae','Die Gefangenen','dip_frieden',
+ 'Nach seinen Siegen trennt Hannibal die Gefangenen. Die Römer behält er. Ihren italischen Verbündeten sagt er, er führe Krieg gegen Rom und nicht gegen sie.',
+ ['Die Italiker ohne Lösegeld heimschicken','Ordnung +1 für 30 Runden, Steuern −6 % für 15 Runden','ha_frei'],['Für alle Lösegeld fordern','500 Gold, Angriff −5 % für 15 Runden','ha_geld']);
+kW2('ha_frei',(f,m)=>{m('order',1,30,'Befreier Italiens');m('tax',-0.06,15,'Kein Lösegeld');},'ha_geld',(f,m)=>{kGold(f,500);m('atk',-0.05,15,'Italien hält zu Rom');});
+kN('hannibal','Akt III · Capua','Capuas Bedingungen','dip_buendnis',
+ 'Capua, die zweite Stadt Italiens, will sich anschließen. Seine Bedingung: Kein Bürger Capuas darf gegen seinen Willen zum Kriegsdienst gezwungen werden.',
+ ['Die Bedingung annehmen','Ordnung +1 für 30 Runden, Unterhalt +8 % für 20 Runden','ha_capua'],['Aushebungen verlangen','Ein Heer aus drei Einheiten, Ordnung −1 für 20 Runden','ha_heer']);
+kW2('ha_capua',(f,m)=>{m('order',1,30,'Wort gehalten');m('upk',0.08,20,'Nur Söldner');},'ha_heer',(f,m)=>{kHeer(f,'kampanien',[['spear'],['spear'],['sword']],'Vibius');m('order',-1,20,'Zwang zum Kriegsdienst');});
+
+// ---- Wikinger
+kN('wikinger','Akt I · Das Thing','Winter in Irland','ev_wanderzug',
+ 'Um 841 ziehen Nordmänner an der Liffey ihre Schiffe an Land und bleiben über den Winter. Aus dem befestigten Lager wird Dublin, ein Markt für Silber und Sklaven.',
+ ['Auch ein Winterlager anlegen','Steuern +8 % für 25 Runden, Unterhalt +8 % für 25 Runden','wi_long'],['Im Herbst heimfahren','Ordnung +1 für 30 Runden, Steuern −6 % für 15 Runden','wi_heim']);
+kW2('wi_long',(f,m)=>{m('tax',0.08,25,'Handel im Winterlager');m('upk',0.08,25,'Wachen in der Fremde');},'wi_heim',(f,m)=>{m('order',1,30,'Höfe gut bestellt');m('tax',-0.06,15,'Kein Winterhandel');});
+kN('wikinger','Akt III · Miklagard','Das Allthing in Island','ev_glaubenswelle',
+ 'Um das Jahr 1000 streiten auf Island Christen und Anhänger der alten Götter. Der Gesetzessprecher Thorgeir liegt einen Tag und eine Nacht unter seinem Mantel. Dann soll er sagen, welches Recht gilt.',
+ ['Alle sollen getauft werden','Steuern +8 % für 30 Runden, Ordnung −1 für 12 Runden','wi_taufe'],['Bei den alten Göttern bleiben','Angriff +6 % für 20 Runden, Steuern −6 % für 20 Runden','wi_asen']);
+kW2('wi_taufe',(f,m)=>{m('tax',0.08,30,'Christliche Händler');m('order',-1,12,'Alte Bräuche verboten');},'wi_asen',(f,m)=>{m('atk',0.06,20,'Odins Krieger');m('tax',-0.06,20,'Christliche Märkte meiden uns');});
+
+// ---- Karl
+kF('karl','Akt II · Die Sachsenkriege','Akt III · Das Sachsengesetz','ev_glaubenswelle',
+ 'Ein Gesetz für Sachsen droht mit dem Tod, wer die Taufe verweigert oder nach heidnischem Brauch Tote verbrennt. Der Gelehrte Alkuin warnt: Glaube lässt sich nicht erzwingen.','Über das Gesetz entscheiden.',
+ ['Das strenge Gesetz erlassen','Steuern +8 % für 30 Runden, Unruhe in Westfalen und Engern +3','kl_streng'],['Auf Alkuin hören','Ordnung +1 für 25 Runden, Steuern −6 % für 20 Runden','kl_milde']);
+kW2('kl_streng',(f,m)=>{m('tax',0.08,30,'Der Zehnt wird eingetrieben');kUnruhe(f,['sugambrer','cherusker'],3);},'kl_milde',(f,m)=>{m('order',1,25,'Mission ohne Todesstrafe');m('tax',-0.06,20,'Kein erzwungener Zehnt');});
+kF('karl','Akt IV · Aachen','Akt IV · Der Heerbann','ev_heerfolge',
+ 'Jeder Freie soll in den Krieg ziehen, doch ein Feldzug kostet einen Bauern Ernte und Vieh. In seinen letzten Jahren lässt Karl kleinere Höfe zusammenlegen: Einer zieht, die anderen rüsten ihn aus.','Über den Heerbann entscheiden.',
+ ['Die Höfe gemeinsam rüsten lassen','Unterhalt −10 % für 30 Runden, Angriff −5 % für 15 Runden','kl_hufe'],['Jeden Freien aufbieten','Angriff +6 % für 20 Runden, Ordnung −1 für 15 Runden','kl_alle']);
+kW2('kl_hufe',(f,m)=>{m('upk',-0.1,30,'Geteilte Rüstung');m('atk',-0.05,15,'Kleineres Aufgebot');},'kl_alle',(f,m)=>{m('atk',0.06,20,'Volles Aufgebot');m('order',-1,15,'Verlassene Höfe');});
+
+// ---- Harun
+kF('harun','Akt I · Sommerfeldzug','Akt II · Die Grenzstädte','ev_grenzmark',
+ 'Zwischen Syrien und Byzanz liegt umkämpftes Land. Harun fasst die Grenzfestungen zu einem eigenen Bezirk zusammen, den Awasim, und lässt Tarsus neu besiedeln.','Über die Grenze entscheiden.',
+ ['Die Festungen ausbauen','Besatzungen +25 % für 40 Runden, Steuern −6 % für 20 Runden','hr_awasim'],['Auf die Sommerzüge setzen','Angriff +6 % für 20 Runden, Besatzungen −15 % für 20 Runden','hr_zug']);
+kW2('hr_awasim',(f,m)=>{m('gar',0.25,40,'Awasim');m('tax',-0.06,20,'Geld für die Grenze');},'hr_zug',(f,m)=>{m('atk',0.06,20,'Jährliche Feldzüge');m('gar',-0.15,20,'Schwache Grenzfestungen');});
+kF('harun','Akt II · Übersetzer','Akt III · Die Urkunden von Mekka','ev_erbstreit',
+ 'Im Jahr 802 pilgert Harun nach Mekka. Al-Amin soll Kalif werden, sein Halbbruder al-Ma’mun danach folgen und bis dahin Chorasan fast selbständig regieren. Beide Urkunden werden an der Kaaba aufgehängt.','Über die Nachfolge entscheiden.',
+ ['Das Reich zwischen den Brüdern ordnen','Ordnung +1 für 25 Runden, Steuern −8 % für 25 Runden','hr_teil'],['Nur al-Amin einsetzen','Steuern +6 % für 25 Runden, Unruhe in Chorasan +3','hr_amin']);
+kW2('hr_teil',(f,m)=>{m('order',1,25,'Geregelte Nachfolge');m('tax',-0.08,25,'Chorasan behält Einnahmen');},'hr_amin',(f,m)=>{m('tax',0.06,25,'Alle Kassen nach Bagdad');kUnruhe(f,['chorasan'],3);});
+
+// ---- Napoleon
+kF('napoleon','Akt II · Die Krone','Akt II · Der Code civil','ev_hausgesetz',
+ 'Das neue Gesetzbuch kennt Gleichheit vor dem Gesetz und freies Eigentum. Napoleon will es auch in die abhängigen Länder tragen, wo Adel und Kirche auf alten Rechten bestehen.','Über das Gesetzbuch entscheiden.',
+ ['Überall einführen','Steuern +8 % für 30 Runden, Ordnung −1 für 12 Runden','np_code'],['Den Ländern ihr Recht lassen','Ordnung +1 für 20 Runden, Steuern −5 % für 20 Runden','np_alt']);
+kW2('np_code',(f,m)=>{m('tax',0.08,30,'Code civil');m('order',-1,12,'Adel und Klerus grollen');},'np_alt',(f,m)=>{m('order',1,20,'Alte Rechte bleiben');m('tax',-0.05,20,'Flickwerk der Gesetze');});
+kF('napoleon','Akt III · Die Kontinentalsperre','Akt IV · Die Polen','dip_buendnis',
+ 'Im Sommer 1812 ruft der Landtag in Warschau die Wiederherstellung Polens aus und bittet um Napoleons Wort. Gibt er es, gibt es mit dem Zaren kaum noch einen Frieden.','Über Polen entscheiden.',
+ ['Den Polen das Königreich zusagen','Ein polnisches Korps unter Poniatowski, Unterhalt +10 % für 20 Runden','np_polen'],['Ausweichend antworten','Ordnung +1 für 20 Runden, Angriff −5 % für 15 Runden','np_nein']);
+kW2('np_polen',(f,m)=>{kHeer(f,'parisier',[['spear'],['spear'],['missile'],['cav']],'Józef Poniatowski');m('upk',0.1,20,'Ein zweites Heer in Polen');},'np_nein',(f,m)=>{m('order',1,20,'Keine neue Verpflichtung');m('atk',-0.05,15,'Enttäuschte Verbündete');});
+
+// ---- Kastilien
+kF('kastilien','Akt II · Tenochtitlan','Akt III · Die Comuneros','ev_revolt',
+ 'Während in Mexiko gekämpft wird, erheben sich 1520 Toledo, Segovia und andere Städte Kastiliens. Der junge König Karl ist fern, seine flämischen Räte sind verhasst, die neuen Steuern auch.','Über die Städte entscheiden.',
+ ['Den Städten Zugeständnisse machen','Ordnung +1 für 30 Runden, Steuern −10 % für 20 Runden','ks_nach'],['Den Aufstand niederschlagen','Steuern +10 % für 30 Runden, Ordnung −1 für 20 Runden','ks_villalar']);
+kW2('ks_nach',(f,m)=>{m('order',1,30,'Frieden mit den Städten');m('tax',-0.1,20,'Verzicht auf Abgaben');},'ks_villalar',(f,m)=>{m('tax',0.1,30,'Die Krone setzt sich durch');m('order',-1,20,'Villalar ist nicht vergessen');});
+kF('kastilien','Akt III · Peru','Akt IV · Das Geleit','naval_win',
+ 'Französische und englische Kaper lauern den Schiffen aus Amerika auf. Die Krone kann befehlen, dass alle nur noch gemeinsam unter dem Schutz von Kriegsschiffen segeln. Das kostet, und die Kaufleute müssen warten.','Über die Fahrt entscheiden.',
+ ['Nur im Geleit segeln','Steuern +8 % für 40 Runden, Unterhalt +10 % für 40 Runden','ks_flota'],['Freie Fahrt lassen','800 Gold, Steuern −6 % für 30 Runden','ks_frei']);
+kW2('ks_flota',(f,m)=>{m('tax',0.08,40,'Sichere Silberfracht');m('upk',0.1,40,'Geleitschiffe');},'ks_frei',(f,m)=>{kGold(f,800);m('tax',-0.06,30,'Verluste an Kaper');});
+
+// ---- Portugal
+kF('portugal','Akt I · Das Kap der Stürme','Akt II · Tordesillas','dip_frieden',
+ 'Kolumbus ist für Kastilien nach Westen gesegelt, und der Papst zieht eine Linie durch den Ozean. König Johann II. will sie weiter nach Westen schieben. Das verlangt zähe Verhandlungen.','Über die Linie entscheiden.',
+ ['Auf 370 Meilen im Westen bestehen','Steuern +8 % für 30 Runden, Ordnung −1 für 10 Runden','pt_westen'],['Die Linie des Papstes hinnehmen','Ordnung +1 für 25 Runden, Steuern −6 % für 25 Runden','pt_papst']);
+kW2('pt_westen',(f,m)=>{m('tax',0.08,30,'Weiter Seeraum');m('order',-1,10,'Streit mit Kastilien');},'pt_papst',(f,m)=>{m('order',1,25,'Friede mit Kastilien');m('tax',-0.06,25,'Enger Seeraum');});
+kF('portugal','Akt III · Goa','Akt III · Die Siedler von Goa','ev_heirat',
+ 'Aus Lissabon kommen zu wenige Menschen, um die Stadt zu halten. Albuquerque will, dass seine Männer Frauen aus Goa heiraten, und gibt den Paaren Land und Geld.','Über die Besiedlung entscheiden.',
+ ['Die Ehen fördern','Unruhe in Goa sinkt um 4, Steuern −5 % für 20 Runden','pt_casados'],['Nur Soldaten aus Lissabon','Angriff +6 % für 20 Runden, Unterhalt +10 % für 30 Runden','pt_garnison']);
+kW2('pt_casados',(f,m)=>{kUnruhe(f,['goa'],-4);m('tax',-0.05,20,'Mitgift und Land');},'pt_garnison',(f,m)=>{m('atk',0.06,20,'Geschulte Soldaten');m('upk',0.1,30,'Nachschub aus Europa');});
+
+// ---- Ostindien
+kF('ostindien','Akt I · Plassey','Akt I · Die Geschenke','ev_haendler',
+ 'Der neue Nawab Mir Jafar verdankt der Kompanie den Thron. Er bietet ihren Offizieren riesige Geschenke an. In London wird man eines Tages fragen, woher die Vermögen stammen.','Über die Geschenke entscheiden.',
+ ['Die Offiziere annehmen lassen','900 Gold, Ordnung −1 für 20 Runden','oi_nehmen'],['Geschenke verbieten','Ordnung +1 für 30 Runden, Angriff −6 % für 12 Runden','oi_verbot']);
+kW2('oi_nehmen',(f,m)=>{kGold(f,900);m('order',-1,20,'Ausgeplündertes Bengalen');},'oi_verbot',(f,m)=>{m('order',1,30,'Strengere Aufsicht');m('atk',-0.06,12,'Verärgerte Offiziere');});
+kF('ostindien','Akt III · Mysore','Akt III · Die Grundsteuer','ev_hausgesetz',
+ 'Cornwallis will die Grundsteuer Bengalens für immer festschreiben. Die Zamindare würden Eigentümer des Landes und wüssten, was sie schulden. Steigen die Erträge, hat die Kompanie nichts davon.','Über die Steuer entscheiden.',
+ ['Für immer festschreiben','Ordnung +1 für 40 Runden, Steuern −5 % für 40 Runden','oi_fest'],['Jedes Jahr neu schätzen','Steuern +10 % für 30 Runden, Ordnung −1 für 30 Runden','oi_jahr']);
+kW2('oi_fest',(f,m)=>{m('order',1,40,'Feste Abgaben');m('tax',-0.05,40,'Die Steuer wächst nicht mit');},'oi_jahr',(f,m)=>{m('tax',0.1,30,'Hohe Schätzungen');m('order',-1,30,'Unsichere Bauern');});
+
+// ---- USA
+kF('usa','Akt II · Frankreich','Akt II · Valley Forge','ev_heerfolge',
+ 'Der Winter in Valley Forge kostet viele Soldaten das Leben. Ein Offizier aus Preußen, Friedrich Wilhelm von Steuben, bietet an, das Heer zu drillen.','Über das Heer entscheiden.',
+ ['Steuben drillen lassen','Angriff +8 % für 30 Runden, Unterhalt +10 % für 20 Runden','us_steuben'],['Viele nach Hause schicken','Unterhalt −15 % für 20 Runden, Angriff −6 % für 15 Runden','us_heim']);
+kW2('us_steuben',(f,m)=>{m('atk',0.08,30,'Steubens Drill');m('upk',0.1,20,'Ein stehendes Heer');},'us_heim',(f,m)=>{m('upk',-0.15,20,'Weniger Mäuler');m('atk',-0.06,15,'Ungeübte Miliz');});
+kF('usa','Akt III · Die Verfassung','Akt III · Die Schulden','ev_haendler',
+ 'Die Staaten haben im Krieg hohe Schulden gemacht. Finanzminister Hamilton will, dass der Bund sie übernimmt. Staaten wie Virginia, die schon viel bezahlt haben, sehen nicht ein, für andere aufzukommen.','Über die Schulden entscheiden.',
+ ['Der Bund übernimmt sie','Steuern +10 % für 40 Runden, Ordnung −1 für 15 Runden','us_bund'],['Jeder Staat zahlt selbst','Ordnung +1 für 20 Runden, Steuern −8 % für 30 Runden','us_staat']);
+kW2('us_bund',(f,m)=>{m('tax',0.1,40,'Kredit des Bundes');m('order',-1,15,'Streit zwischen den Staaten');},'us_staat',(f,m)=>{m('order',1,20,'Die Staaten sind zufrieden');m('tax',-0.08,30,'Schlechter Kredit');});
+
+// ---- Nürnberg
+kF('nuernberg','Akt II · Die Reichskleinodien','Akt II · Die Burg','ev_hausgesetz',
+ 'Die Burg der Burggrafen über der Stadt ist 1420 ausgebrannt. 1427 ist Friedrich, nun Markgraf von Brandenburg, bereit, die Ruine samt Rechten zu verkaufen. Der Preis ist hoch.','Über den Kauf entscheiden.',
+ ['Die Burg kaufen','Besatzungen +25 % für 40 Runden, Steuern −10 % für 20 Runden','nb_kauf'],['Das Geld behalten','Steuern +6 % für 20 Runden, Ordnung −1 für 20 Runden','nb_nein']);
+kW2('nb_kauf',(f,m)=>{m('gar',0.25,40,'Die Burg gehört der Stadt');m('tax',-0.1,20,'Kaufpreis in Raten');},'nb_nein',(f,m)=>{m('tax',0.06,20,'Volle Kassen');m('order',-1,20,'Streit um die Burg');});
+kF('nuernberg','Akt III · Das Landgebiet','Akt III · Die Kornhäuser','ev_ernte',
+ 'Eine große Stadt kann man aushungern. Der Rat lässt Getreide in Speichern lagern, und gegen 1500 entsteht ein gewaltiges neues Kornhaus. Volle Speicher binden viel Geld.','Über den Vorrat entscheiden.',
+ ['Die Speicher füllen','Wachstum +15 % für 40 Runden, Steuern −8 % für 20 Runden','nb_korn'],['Das Korn verkaufen','600 Gold, Ordnung −1 für 20 Runden','nb_markt']);
+kW2('nb_korn',(f,m)=>{m('grow',0.15,40,'Volle Kornhäuser');m('tax',-0.08,20,'Geld liegt im Speicher');},'nb_markt',(f,m)=>{kGold(f,600);m('order',-1,20,'Angst vor dem Hunger');});
+
+// ---- Berlin
+kF('berlin','Akt II · Die Königskrone','Akt III · Das Kantonsystem','ev_levee',
+ 'Werber fangen junge Männer ein, viele fliehen außer Landes. Friedrich Wilhelm I. teilt das Land in Kantone: Jedes Regiment hebt in seinem Bezirk aus, die Bauernsöhne dienen und kehren zur Ernte heim.','Über die Aushebung entscheiden.',
+ ['Das Kantonsystem einführen','Unterhalt −12 % für 40 Runden, Steuern −6 % für 20 Runden','be_kanton'],['Weiter Söldner werben','Ordnung +1 für 25 Runden, Unterhalt +10 % für 30 Runden','be_werb']);
+kW2('be_kanton',(f,m)=>{m('upk',-0.12,40,'Kantonisten');m('tax',-0.06,20,'Söhne fehlen auf den Höfen');},'be_werb',(f,m)=>{m('order',1,25,'Die Söhne bleiben');m('upk',0.1,30,'Teure Werbung');});
+kF('berlin','Akt III · Wasserwege','Akt III · Der Oderbruch','ev_ernte',
+ 'An der Oder liegt ein Sumpfland, das jedes Jahr überflutet wird. Deiche und Gräben könnten daraus Äcker für Tausende Siedler machen. Friedrich soll gesagt haben, er habe im Frieden eine Provinz erobert.','Über den Oderbruch entscheiden.',
+ ['Trockenlegen und besiedeln','Wachstum +18 % für 40 Runden, Steuern −10 % für 20 Runden','be_bruch'],['Die Kasse für den Krieg füllen','Steuern +8 % für 25 Runden, Wachstum −12 % für 25 Runden','be_kasse']);
+kW2('be_bruch',(f,m)=>{m('grow',0.18,40,'Neue Dörfer');m('tax',-0.1,20,'Deiche und Siedler');},'be_kasse',(f,m)=>{m('tax',0.08,25,'Kriegsschatz');m('grow',-0.12,25,'Land bleibt Sumpf');});
+
+// ---- Nobunaga
+kF('nobunaga','Akt I · Das Siegel','Akt II · Freie Märkte','dip_handel',
+ 'In der Stadt unter der Burg Gifu dürfen nur die Zünfte handeln, die Tempel und Herren dafür bezahlen. Nobunaga kann Markt und Zunftzwang freigeben, wie es die Rokkaku vor ihm versucht haben.','Über die Märkte entscheiden.',
+ ['Freien Handel ausrufen','Steuern +10 % für 30 Runden, Ordnung −1 für 15 Runden','ob_frei'],['Die Zünfte schützen','Ordnung +1 für 25 Runden, Steuern −6 % für 20 Runden','ob_zunft']);
+kW2('ob_frei',(f,m)=>{m('tax',0.1,30,'Rakuichi-rakuza');m('order',-1,15,'Entmachtete Zünfte');},'ob_zunft',(f,m)=>{m('order',1,25,'Alte Rechte gewahrt');m('tax',-0.06,20,'Handel bleibt eng');});
+kF('nobunaga','Akt III · Asakura und Azai','Akt III · Der Berg Hiei','ev_feuer',
+ 'Die Mönche des Enryaku-ji auf dem Berg Hiei haben den Truppen der Asakura und Azai Schutz gewährt. 1571 steht Nobunagas Heer am Fuß des Berges.','Über das Kloster entscheiden.',
+ ['Den Berg niederbrennen','Angriff +8 % für 25 Runden, Ordnung −1 für 25 Runden','ob_brand'],['Die Mönche schonen','Ordnung +1 für 20 Runden, Unruhe in Kinai +3','ob_schon']);
+kW2('ob_brand',(f,m)=>{m('atk',0.08,25,'Kein Feind im Rücken');m('order',-1,25,'Der Berg hat gebrannt');},'ob_schon',(f,m)=>{m('order',1,20,'Die Tempel atmen auf');kUnruhe(f,['kinai'],3);});
+
+// ---- Temüjin
+kF('temujin','Akt I · Ong Khan','Akt II · Die Kereit','ev_wanderzug',
+ 'Das Volk der Kereit ist besiegt. Temüjin kann es auf seine eigenen Verbände verteilen, damit kein Stamm mehr geschlossen gegen ihn aufsteht.','Über die Kereit entscheiden.',
+ ['Auf die eigenen Verbände verteilen','Angriff +8 % für 30 Runden, Ordnung −1 für 12 Runden','tm_teil'],['Unter eigenen Führern lassen','Ein Heer der Kereit, Angriff −5 % für 20 Runden','tm_lassen']);
+kW2('tm_teil',(f,m)=>{m('atk',0.08,30,'Gemischte Tausendschaften');m('order',-1,12,'Zerrissene Familien');},'tm_lassen',(f,m)=>{kHeer(f,'orchon',[['cav'],['cav'],['cav']],'Kereit');m('atk',-0.05,20,'Alte Treue bleibt');});
+kF('temujin','Akt III · Die Uiguren','Akt IV · Die Belagerer','ev_gelehrte',
+ 'Reiter nehmen keine Mauern. Chinesische und kitanische Handwerker kennen Wurfmaschinen und Sturmgerät. Sie zu halten kostet Geld, und viele Krieger verachten diese Art zu kämpfen.','Über die Belagerer entscheiden.',
+ ['Handwerker in den Dienst nehmen','Angriff +8 % für 30 Runden, Unterhalt +10 % für 30 Runden','tm_bauer'],['Auf die Reiter vertrauen','Unterhalt −10 % für 30 Runden, Angriff −6 % für 20 Runden','tm_reiter']);
+kW2('tm_bauer',(f,m)=>{m('atk',0.08,30,'Belagerungsgerät');m('upk',0.1,30,'Sold für Handwerker');},'tm_reiter',(f,m)=>{m('upk',-0.1,30,'Ein leichtes Heer');m('atk',-0.06,20,'Ratlos vor Mauern');});
+
+// ---- Dreibund
+kF('dreibund','Akt I · Eins Kaninchen','Akt I · Die Speicher','ev_ernte',
+ 'Der Hunger ist so groß, dass Familien ihre Kinder für Mais an Händler von der Golfküste geben. In den Speichern des Herrschers liegt noch Korn.','Über die Vorräte entscheiden.',
+ ['Die Speicher für alle öffnen','Ordnung +1 für 30 Runden, Angriff −6 % für 15 Runden','db_offen'],['Das Korn dem Heer lassen','Angriff +8 % für 20 Runden, Wachstum −15 % für 25 Runden','db_heer']);
+kW2('db_offen',(f,m)=>{m('order',1,30,'Gespeiste Stadt');m('atk',-0.06,15,'Knappe Kost im Feld');},'db_heer',(f,m)=>{m('atk',0.08,20,'Satte Krieger');m('grow',-0.15,25,'Hungernde Familien');});
+kF('dreibund','Akt III · Soconusco','Akt IV · Die Rangordnung','ev_hausgesetz',
+ 'Moctezuma erlässt Gesetze über Kleidung und Schmuck. Baumwolle und Federn zeigen den Rang. Die Frage ist, ob auch ein Bauernsohn durch Taten im Krieg aufsteigen darf.','Über den Rang entscheiden.',
+ ['Krieger aus dem Volk erheben','Angriff +8 % für 30 Runden, Steuern −6 % für 25 Runden','db_krieger'],['Den Rang an die Geburt binden','Steuern +8 % für 30 Runden, Ordnung −1 für 15 Runden','db_adel']);
+kW2('db_krieger',(f,m)=>{m('atk',0.08,30,'Aufstieg durch Gefangene');m('tax',-0.06,25,'Neue Vorrechte');},'db_adel',(f,m)=>{m('tax',0.08,30,'Der Adel führt die Abgaben');m('order',-1,15,'Verschlossene Türen');});
+
+// ---- Atahualpa
+kF('atahualpa','Akt I · Ambato','Akt II · Die Cañari','ev_revolt',
+ 'Die Cañari bei Tomebamba haben zu Huáscar gehalten. Atahualpas Feldherren fordern ein Exempel. Wer jetzt verschont wird, vergisst es vielleicht nicht, wer bestraft wird, sicher nicht.','Über die Cañari entscheiden.',
+ ['Hart bestrafen','Angriff +8 % für 20 Runden, Ordnung −1 für 30 Runden','at_straf'],['Verschonen','Ordnung +1 für 25 Runden, Angriff −5 % für 15 Runden','at_gnade']);
+kW2('at_straf',(f,m)=>{m('atk',0.08,20,'Niemand wagt Widerstand');m('order',-1,30,'Die Cañari vergessen nicht');},'at_gnade',(f,m)=>{m('order',1,25,'Gnade für die Cañari');m('atk',-0.05,15,'Zweifel an der Härte des Inka');});
+kF('atahualpa','Akt II · Cajamarca','Akt II · Die Speicher der Berge','ev_ernte',
+ 'An den Königsstraßen liegen Reihen von Speichern voller Mais, Kartoffeln und Tuch. Davon kann das Heer leben. Oder die Dörfer liefern mehr und die Vorräte bleiben.','Über die Versorgung entscheiden.',
+ ['Aus den Speichern leben','Unterhalt −12 % für 25 Runden, Wachstum −15 % für 25 Runden','at_qollqa'],['Die Dörfer liefern lassen','Steuern +10 % für 25 Runden, Ordnung −1 für 15 Runden','at_dorf']);
+kW2('at_qollqa',(f,m)=>{m('upk',-0.12,25,'Versorgung aus den Speichern');m('grow',-0.15,25,'Leere Speicher');},'at_dorf',(f,m)=>{m('tax',0.1,25,'Höhere Abgaben');m('order',-1,15,'Belastete Dörfer');});
+
+// ---- Kublai
+kF('kublai','Akt II · Dadu','Akt II · Das Papiergeld','ev_haendler',
+ 'Kublai lässt Scheine ausgeben, die im ganzen Reich gelten sollen. Gedeckt durch Silber und Seide bleiben sie stabil. Druckt man mehr, ist die Kasse rasch voll und das Geld bald weniger wert.','Über das Geld entscheiden.',
+ ['Reichlich drucken','1200 Gold, Steuern −8 % für 40 Runden','kb_druck'],['Knapp und gedeckt halten','Steuern +8 % für 30 Runden, Forschung −10 % für 20 Runden','kb_deck']);
+kW2('kb_druck',(f,m)=>{kGold(f,1200);m('tax',-0.08,40,'Entwertete Scheine');},'kb_deck',(f,m)=>{m('tax',0.08,30,'Verlässliches Geld');m('rp',-0.1,20,'Kein Geld für Gelehrte');});
+kF('kublai','Akt V · Der Süden','Akt V · Reis für Dadu','ev_ernte',
+ 'Die Hauptstadt im Norden lebt vom Reis des Südens. Man kann den Großen Kanal bis nach Norden verlängern, mit Zehntausenden Fronarbeitern, oder das Korn über das offene Meer schicken.','Über den Weg entscheiden.',
+ ['Den Kanal ausbauen','Steuern +10 % für 40 Runden, Ordnung −1 für 20 Runden','kb_kanal'],['Über das Meer verschiffen','500 Gold gespart, Wachstum −10 % für 30 Runden','kb_see']);
+kW2('kb_kanal',(f,m)=>{m('tax',0.1,40,'Der Große Kanal');m('order',-1,20,'Fronarbeit');},'kb_see',(f,m)=>{kGold(f,500);m('grow',-0.1,30,'Schiffe gehen im Sturm verloren');});
+
+// ---- Zheng He
+kF('zhenghe','Akt I · Die Werften von Longjiang','Akt II · Die Ladung','ev_haendler',
+ 'Auf den Schatzschiffen fahren über zwanzigtausend Menschen. Der Platz reicht für Seide und Porzellan als Geschenke oder für mehr Soldaten und Pferde.','Über die Ladung entscheiden.',
+ ['Mehr Waren laden','Steuern +8 % für 30 Runden, Angriff −6 % für 20 Runden','zh_waren'],['Mehr Soldaten einschiffen','Angriff +8 % für 30 Runden, Unterhalt +10 % für 30 Runden','zh_sold']);
+kW2('zh_waren',(f,m)=>{m('tax',0.08,30,'Tributhandel');m('atk',-0.06,20,'Wenig Bewaffnete');},'zh_sold',(f,m)=>{m('atk',0.08,30,'Starke Besatzungen');m('upk',0.1,30,'Verpflegung der Truppen');});
+kF('zhenghe','Akt V · Ceylon','Akt VI · Die Kritiker','ev_denker',
+ 'Die Fahrten, der Feldzug nach Norden und der Bau Pekings leeren die Kassen. Finanzminister Xia Yuanji rät, die Schatzschiffe nicht mehr auszusenden.','Über die Flotte entscheiden.',
+ ['Auf die Kritiker hören','Unterhalt −12 % für 30 Runden, Forschung −10 % für 30 Runden','zh_spar'],['Die Fahrten fortsetzen','Forschung +10 % für 30 Runden, Steuern −8 % für 25 Runden','zh_weiter']);
+kW2('zh_spar',(f,m)=>{m('upk',-0.12,30,'Schiffe bleiben im Hafen');m('rp',-0.1,30,'Kein Wissen aus der Ferne');},'zh_weiter',(f,m)=>{m('rp',0.1,30,'Karten und Berichte');m('tax',-0.08,25,'Teure Fahrten');});
+
+// ---- Haudenosaunee
+kF('haudenosaunee','Der Pelzhandel','Gewehre oder Kessel','dip_handel',
+ 'Die Händler am Hudson geben für Biberfelle Kessel, Äxte und Tuch, manche auch Gewehre. Wer Gewehre will, muss weit mehr Felle bringen.','Über den Tausch entscheiden.',
+ ['Vor allem Gewehre','Angriff +8 % für 30 Runden, Wachstum −12 % für 25 Runden','hd_gewehr'],['Vor allem Gerät und Tuch','Wachstum +15 % für 30 Runden, Angriff −6 % für 20 Runden','hd_kessel']);
+kW2('hd_gewehr',(f,m)=>{m('atk',0.08,30,'Gewehre aus Europa');m('grow',-0.12,25,'Jäger ständig unterwegs');},'hd_kessel',(f,m)=>{m('grow',0.15,30,'Eisen im Langhaus');m('atk',-0.06,20,'Wenige Gewehre');});
+kF('haudenosaunee','Die Kovenantkette','Die Trauerkriege','ev_seuche',
+ 'Seuchen und Krieg haben die Langhäuser geleert. Die Clanmütter können Krieger aussenden, um Gefangene zu holen, die an die Stelle der Toten treten.','Über die Trauer entscheiden.',
+ ['Gefangene in die Clans aufnehmen','Wachstum +20 % für 30 Runden, Ordnung −1 für 20 Runden','hd_adopt'],['Die Toten ohne Krieg betrauern','Ordnung +1 für 30 Runden, Wachstum −10 % für 20 Runden','hd_still']);
+kW2('hd_adopt',(f,m)=>{m('grow',0.2,30,'Neue Verwandte');m('order',-1,20,'Fremde am Feuer');},'hd_still',(f,m)=>{m('order',1,30,'Kondolenz am Ratsfeuer');m('grow',-0.1,20,'Leere Langhäuser');});
+
 function scenChoiceDE(act){const Z=S.scen,f=S.player;if(!Z)return;const F=S.fac[f],cap=capitalOf(f),mod=(k,v,t,l)=>addMod(f,k,v,t,l);
   const pay=n=>{if(F.gold<n){toast('Zu wenig Gold');return false;}F.gold-=n;return true;};
   const unrestIn=(ids,n)=>{for(const id of ids){const i=PI[id];if(i!=null&&S.prov[i].owner===f)S.prov[i].unrest=Math.min(8,(S.prov[i].unrest||0)+n);}};
@@ -16031,6 +16264,7 @@ const RUL_TRAITS={
 // v357 (24.12.): Schlachtfeld: Baumgruppen im Mittelgrund, Felder mit Reihen und kahlen Stellen, Berge am Horizont mit echtem Relief, keine riesigen Speere mehr direkt vor der Kamera
 // v358 (24.12.): Meer: ruhigere Brandung ohne Zacken, kein eckiger Glitzer; Akropolis und Alhambra stehen auf echtem Fels
 // v359 (24.12.): Karte: Gebirge mit Fels, Rippen und Runsen statt glatter Schneekuppen, Kreta, Korsika, Zypern und andere Inseln haben Berge, Vesuv und Ätna mit Krater
+// v360 (24.12.): Häfen am Ufer, neue Steinbrüche, Koppeln und Werkstätten, heller Taj Mahal; 38 neue Entscheidungen in 19 Kampagnen, dazu Flottenziele
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
@@ -16961,6 +17195,7 @@ function stSkip(f){const s=stState(f);if(!s||s.done||s.end)return;const C=stCh(f
 function stEvents(f){const s=stState(f);if(!s||!s.q||!s.q.length)return[];const C=stCh(f),out=[];
   for(const m of s.q.splice(0)){
     const sid=S.scen&&f===S.player?S.scen.id:(f===S.player&&!s.gen&&STORY[s.pid]&&STORY[s.pid][s.e]?stPack(s.pid,s.e):null),gk=!sid&&f===S.player&&!!(s.gen||C.gen);
+    if(m.k==='neben'){try{const W=kampNebenEv(m.n);if(W)out.push(W);}catch(e){console.warn('Nebenfrage',e);}continue;}
     if(m.k==='wik'){try{const W=wikEv(m.id);if(W)out.push(W);}catch(e){console.warn('Wikinger-Ereignis',e);}continue;}
     if(m.k==='rm'){try{const W=rmEv(m.id,m);if(W)out.push(W);}catch(e){console.warn('Republik-Ereignis',e);}continue;}
     if(m.k==='hn'){try{const W=hnEv(m.id,m);if(W)out.push(W);}catch(e){console.warn('Hannibal-Ereignis',e);}continue;}
@@ -17766,8 +18001,9 @@ function syncPorts(){if(!S)return;if(!PORTG.parent)scene.add(PORTG);const list=[
   try{/* v300: die Klötzchenboote entfallen, vor den Häfen liegen schon richtige Schiffe (HB) */}catch(e){}
   L.forEach(([i],k)=>{const h=fleetSeaPos(i),c=CAP[i],ln=Math.hypot(h.x-c.x,h.z-c.z)||1,ux=(c.x-h.x)/ln,uz=(c.z-h.z)/ln;let a=Math.atan2(-(h.z-c.z),h.x-c.x),sx=h.x,sz=h.z,hu=.05;
     // v300: Hafen genau an die sichtbare Uferlinie, quer zur Küste; das Landende steht auf dem Strand
-    for(let t=0;t<ln;t+=0.012){const x=h.x+ux*t,z=h.z+uz*t;const W=worldAt(x,z);if(W&&W.cd?W.cd(x,z)>.6:isLandTex(x,z)){let nx=-ux,nz=-uz;if(W&&W.cd){const e=.09,gx=W.cd(x+e,z)-W.cd(x-e,z),gz=W.cd(x,z+e)-W.cd(x,z-e),gl=Math.hypot(gx,gz);if(gl>.5){nx=-gx/gl;nz=-gz/gl;}}hu=0;sx=x+nx*.108;sz=z+nz*.108;a=Math.atan2(-nz,nx);break;}}
-    const hy=hu?.05:.040;   // v348: Kai vor dem Ufer knapp über dem Wasser statt oben auf dem steilen Strand
+    for(let t=0;t<ln;t+=0.012){const x=h.x+ux*t,z=h.z+uz*t;const W=worldAt(x,z);if(W&&W.cd?W.cd(x,z)>.6:isLandTex(x,z)){let nx=-ux,nz=-uz;if(W&&W.cd){const e=.09,gx=W.cd(x+e,z)-W.cd(x-e,z),gz=W.cd(x,z+e)-W.cd(x,z-e),gl=Math.hypot(gx,gz);if(gl>.5){nx=-gx/gl;nz=-gz/gl;}}hu=0;let of=.058;for(;of<.125;of+=.011){let hi=0;for(const q of[-.09,0,.09])for(const b of[.03,.062])hi=Math.max(hi,heightAt(x+nx*(of-b)-nz*q,z+nz*(of-b)+nx*q));if(hi<.07)break;}sx=x+nx*of;sz=z+nz*of;a=Math.atan2(-nz,nx);break;}}
+    let hy=hu?.05:.040;if(!hu)hy=clamp(heightAt(sx-Math.cos(a)*.045,sz+Math.sin(a)*.045)+.002,.040,.078);   // v360: Speicherzeile steht auf dem Strand, Kai davor im Wasser
+      // v348: Kai vor dem Ufer knapp über dem Wasser statt oben auf dem steilen Strand
     Q.setFromAxisAngle(Y,a+Math.PI);M.compose(new THREE.Vector3(sx,hy,sz),Q,new THREE.Vector3(.64,.80,.64));im.setMatrixAt(k,M);});PORTG.add(im);}
   for(const[i,b]of vis)if(b){const h=fleetSeaPos(i),r=new THREE.Mesh(new THREE.RingGeometry(BLOCK_R*0.92,BLOCK_R,40).rotateX(-Math.PI/2),PORTRING);r.position.set(h.x,0.02,h.z);PORTG.add(r);}needRender=3;}
 function syncFleets(){if(!S)return;fleetsInit();const live=new Set((S.fleets||[]).map(x=>x.id));for(const[id,t]of FLT)if(!live.has(id)){scene.remove(t.g);t.chip.remove();FLT.delete(id);}
@@ -21474,7 +21710,7 @@ const TF=STIMMUNG+`uniform sampler2D map,pid,pal,det,aux,bod,luft,berg;uniform f
     {float st=smoothstep(0.10,0.24,slope)*smoothstep(0.13,0.24,vW.y)*(1.0-gK*0.45);   // v348: steile Hänge bekommen ihr Muster von der Seite, sonst zieht sich die Bodentextur in die Länge
      if(st>0.01){vec2 sw=abs(N.x)>abs(N.z)?vec2(vW.z,vW.y*0.8):vec2(vW.x,vW.y*0.8);vec4 s1=texture2D(bod,sw*2.3+0.17);float s2=texture2D(det,vec2(sw.x*1.9,sw.y*0.55)).r,s3=texture2D(det,sw*0.43+0.4).r;
       float gr=smoothstep(0.42,0.60,s3*0.6+s1.g*0.4-smoothstep(0.35,0.75,vW.y)*0.22);vec3 hang=mix(vec3(0.42,0.375,0.31),vec3(0.55,0.50,0.42),s2)*(0.62+0.72*s1.r);hang=mix(hang,vec3(0.33,0.36,0.20)*(0.60+0.75*s1.r),gr);
-      if(uBerg>0.01){vec2 u2=W/2.1+0.31;vec3 e0=texture2D(berg,u2).rgb,e1=texture2D(berg,u2,4.0).rgb;float ce=clamp(0.5+(e0.b-e1.b)*12.0,0.0,1.0);N=normalize(N+vec3((e0.r-e1.r)*2.0,0.0,(e0.g-e1.g)*2.0)*2.4*st*uBerg*(1.0-gK*0.9));hang=mix(hang,vec3(0.50,0.475,0.43)*(0.7+0.5*s1.r),smoothstep(0.55,0.85,ce)*smoothstep(0.2,0.45,vW.y)*0.75);hang*=0.48+0.98*ce;}   // v359: Runsen und Felsrippen auch an kleinen Bergen
+      float bh2=uBerg*smoothstep(0.24,0.42,vW.y);if(bh2>0.01){vec2 u2=W/2.1+0.31;vec3 e0=texture2D(berg,u2).rgb,e1=texture2D(berg,u2,4.0).rgb;float ce=clamp(0.5+(e0.b-e1.b)*12.0,0.0,1.0);N=normalize(N+vec3((e0.r-e1.r)*2.0,0.0,(e0.g-e1.g)*2.0)*2.4*st*bh2*(1.0-gK*0.9));hang=mix(hang,vec3(0.50,0.475,0.43)*(0.7+0.5*s1.r),smoothstep(0.55,0.85,ce)*bh2*0.75);hang*=mix(1.0,0.48+0.98*ce,bh2);}   // v359: Runsen und Felsrippen auch an kleinen Bergen
 
       lc=mix(lc,hang,st*0.92);}}
     vec3 pc=mix(lc0,lc,max(rk,0.6*smoothstep(0.12,0.26,slope)*smoothstep(0.13,0.24,vW.y)));
@@ -23445,7 +23681,13 @@ const MONU={};function monumentGeo(e){if(MONU[e])return MONU[e];const P=[];
 
 // ---------- Gebäude rund um die Stadt (je Stadt eine zusammengeführte Geometrie, nur nah sichtbar) ----------
 const WORK_COL={smith:'#5a4a40',smelter:'#4a3e38',brauerei:'#8a6a3a',toepferei:'#b07a4a',tischlerei:'#8a6448',goldschmied:'#c9a86a',weaver:'#a89a7a',scriptorium:'#d8ccb0',fishery:'#7a6a50',pelzposten:'#6a5038'};
-function propParts(k,lvl,e,x,y,z,a){const P=[],sc=(1+0.18*(lvl-1))*(KIT_ON&&KIT[e]?0.34:1),p=(g,dx,dy,dz,sx,sy,sz,col,ry)=>P.push(part(g,x+dx*sc,y+dy*sc,z+dz*sc,sx*sc,sy*sc,sz*sc,col,(ry||0)+a));
+// Steinbruch (v360): Hügel mit abgestuftem Anschnitt als kleines Höhenfeld
+let BRUCHG=null;const pk2=(A,x)=>A[Math.floor(Math.abs(x)*997)%A.length];
+function bruchTeil(X,Y,Z,ry,sc){if(!BRUCHG){const n=26,H=(u,v)=>{const r=Math.hypot(u,v*1.08)+(vnoise(u*2.3+5,v*2.3+2)-.5)*.34,hg=.062*Math.pow(Math.max(0,1-r*r),.8)*(.75+.5*vnoise(u*3+1,v*3+7)),d=Math.hypot(u*.95,v-.42)+(vnoise(u*5+2,v*5+3)-.5)*.10;if(d>.92||v>.95)return[hg-.004,0];const st=Math.max(0,d-.36)/.56,f=Math.floor(st*4)/4+Math.min(1,(st*4%1)*6)/4*0,t=.062*Math.min(1,f);return t<hg?[t+(vnoise(u*14,v*14)-.5)*.003,1]:[hg-.004,0];},F=[],C=[],V=(i,j)=>{const u=i/n*2-1,v=j/n*2-1,h=H(u,v);return[u*.082,h[0],v*.075,h[1]];},st=[[.52,.48,.41],[.45,.415,.35],[.58,.54,.46]],gr=[[.30,.30,.16],[.36,.345,.19],[.27,.28,.15]];
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++){const a=V(i,j),b=V(i,j+1),c=V(i+1,j+1),d=V(i+1,j);for(const T of[[a,b,c],[a,c,d]]){if(Math.max(T[0][1],T[1][1],T[2][1])<=-.0035)continue;const fels=T[0][3]+T[1][3]+T[2][3]>0||Math.max(T[0][1],T[1][1],T[2][1])-Math.min(T[0][1],T[1][1],T[2][1])>.009,q=(fels?st:gr)[Math.floor(vnoise(i*1.7+T[1][0]*90,j*1.9)*2.99)];for(const p of T){F.push(p[0],p[1],p[2]);C.push(q[0],q[1],q[2]);}}}
+    BRUCHG=new THREE.BufferGeometry();BRUCHG.setAttribute('position',new THREE.Float32BufferAttribute(F,3));BRUCHG.setAttribute('color',new THREE.Float32BufferAttribute(C,3));BRUCHG.computeVertexNormals();}
+  const t=part(BRUCHG,X,Y,Z,sc,sc,sc,'#fff',ry);t.col=null;return t;}
+function propParts(k,lvl,e,x,y,z,a){const P=[],sc=(1+0.18*(lvl-1))*(KIT_ON&&KIT[e]?0.34:1)*(['quarry','stud','sheep','lumber','mine'].includes(k)?1.65:1),ca=Math.cos(a),sa=Math.sin(a),p=(g,dx,dy,dz,sx,sy,sz,col,ry)=>P.push(part(g,x+(dx*ca+dz*sa)*sc,y+dy*sc,z+(dz*ca-dx*sa)*sc,sx*sc,sy*sc,sz*sc,col,(ry||0)+a));   // v360: Teile drehen sich mit dem Bau
   switch(k){
     case'market':[-1,0,1].forEach(i=>{p(PG.box,i*0.07,0.02,0,0.05,0.04,0.05,'#8a6a48');p(PG.box,i*0.07,0.05,0,0.066,0.012,0.066,['#8a5a44','#6e6a5c','#a8925a'][i+1]);});break;
     case'temple':if(e<=1){p(PG.box,0,0.01,0,0.16,0.02,0.11,'#d9cfb8');for(const cx of[-0.06,-0.02,0.02,0.06])for(const cz of[-0.04,0.04])p(PG.cyl,cx,0.045,cz,0.007,0.05,0.007,'#f4eee2');p(PG.box,0,0.075,0,0.16,0.012,0.11,'#e8e0cc');p(PG.roof,0,0.095,0,0.16,0.035,0.11,'#b0552f');}
@@ -23458,15 +23700,23 @@ function propParts(k,lvl,e,x,y,z,a){const P=[],sc=(1+0.18*(lvl-1))*(KIT_ON&&KIT[
     // v309: Gruben, Steinbruch, Holzplatz aus vielen kleinen, gedeckten Teilen statt Kugel und weißer Würfel
     case'mine':for(const[dx,dz,q,h]of[[0,0,.075,.05],[-.06,.02,.055,.035],[.045,-.045,.06,.04],[-.02,-.06,.05,.045]])p(PG.roof,dx,h*.42,dz,q*1.5,h,q*1.3,['#5c5140','#6a5d49','#4f4637','#665a45'][Math.round(q*200)%4],dx*20);
       p(PG.box,.052,.018,.05,.022,.034,.012,'#17110b');for(const q of[-.013,.013])p(PG.box,.052+q,.02,.057,.005,.042,.006,'#6d5234');p(PG.box,.052,.042,.057,.038,.006,.008,'#7a5d3b');for(const[dx,dz]of[[.1,.075],[.12,.06],[.105,.055]])p(PG.roof,dx,.008,dz,.03,.018,.028,'#4a3f33',dx*30);p(PG.box,.07,.008,.085,.02,.012,.013,'#5a4327',.4);p(PG.box,-.09,.018,.07,.04,.03,.032,'#7a6546',.3);p(PG.roof,-.09,.043,.07,.046,.022,.038,'#5d4e36',.3);break;
-    case'quarry':for(let q=0;q<4;q++)for(let w=0;w<3+q;w++){const a2=-1.1+w*2.2/(2+q),r2=.035+q*.024;p(PG.box,Math.cos(a2)*r2-.03,.006+q*.011,Math.sin(a2)*r2,.03,.014+q*.02,.034,['#85796390','#777059','#8c8069','#6c634f'][(w+q)%4].slice(0,7),a2);}
-      for(const[dx,dz,w]of[[.05,.05,.2],[.07,.03,.9],[.045,.075,1.3],[.085,.06,.5]])p(PG.box,dx,.005,dz,.016,.011,.011,'#9a8e75',w);p(PG.box,.02,.035,-.01,.004,.07,.004,'#5a4327');p(PG.box,.036,.066,-.01,.05,.004,.004,'#5a4327');break;
+    case'quarry':P.push(bruchTeil(x,y,z,a,sc));for(const[dx,dz,w]of[[.03,.052,.2],[.045,.045,.5],[.036,.064,1.3],[-.02,.066,.9],[-.034,.056,.3]])p(PG.box,dx,.0035,dz,.011,.007,.007,pk2(['#a3977e','#8f846d','#b0a48a'],dx),w);p(PG.box,.034,.0105,.05,.010,.007,.007,'#a89c82',.4);
+      for(const q of[-1,1])p(PG.box,-.004+q*.006,.022,.03,.0016,.044,.0016,'#5a4327',.2);p(PG.box,.008,.043,.031,.034,.0018,.0018,'#5a4327',.2);p(PG.box,.023,.034,.028,.0006,.018,.0006,'#2b2118');p(PG.box,.023,.023,.028,.007,.005,.005,'#a3977e');
+      p(PG.box,-.062,.007,.066,.024,.014,.016,'#84725a',.3);p(PG.roof,-.062,.019,.066,.029,.010,.021,'#6a4c38',.3);break;
     case'lumber':for(let q=0;q<3;q++)for(let w=0;w<4-q;w++)p(PG.box,(w-(3-q)/2)*.0135,.007+q*.0115,0,.011,.011,.085,['#7a5a3a','#6d4f32','#846543'][(w+q)%3],.3);for(const[dx,dz]of[[.07,.02],[.085,-.02],[.06,-.05],[-.06,.05],[-.075,.01]])p(PG.cyl,dx,.006,dz,.007,.012,.007,'#8a6d48');p(PG.box,-.05,.018,-.05,.045,.03,.034,'#6d5638',.5);p(PG.roof,-.05,.043,-.05,.05,.022,.04,'#4e4130',.5);break;
-    case'sheep':for(const[dx,dz]of[[0,0],[0.04,0.02],[-0.03,0.03],[0.02,-0.04],[-0.04,-0.02]])p(PG.sph,dx,0.012,dz,0.014,0.011,0.018,'#f0ece0');break;
-    case'stud':for(const[dx,dz]of[[-0.06,0],[0.06,0],[0,-0.05],[0,0.05]])p(PG.box,dx,0.012,dz,dx?0.006:0.12,0.02,dz?0.006:0.1,'#6a5038');p(PG.box,0,0.02,0,0.04,0.02,0.012,'#5a3a24');p(PG.box,0.03,0.02,0.02,0.04,0.02,0.012,'#3a2a20');break;
+    case'sheep':case'stud':{const pf=k==='stud',W=pf?.074:.056,D2=pf?.054:.044,zc=['#6b573f','#7a6549','#5d4b36'];   // v360: Koppel mit Zaun, Stall und Tieren statt vier Balken
+      for(const[ax,az,bx,bz]of[[-W,-D2,W,-D2],[W,-D2,W,D2],[W,D2,.018,D2],[-.004,D2,-W,D2],[-W,D2,-W,-D2]]){const l=Math.hypot(bx-ax,bz-az),n=Math.max(2,Math.round(l/.015)),w=-Math.atan2(bz-az,bx-ax);for(let q=0;q<=n;q++)p(PG.box,ax+(bx-ax)*q/n,.0045,az+(bz-az)*q/n,.0018,.011+(q%3)*.001,.0018,zc[q%3],q);for(const h of pf?[.0045,.0085]:[.003,.0055,.008])p(PG.box,(ax+bx)/2,h,(az+bz)/2,l,.0011,.0009,zc[1],w);}
+      const st=pf?[-.044,-.032,.046,.018]:[-.034,-.026,.030,.015];p(PG.box,st[0],.007,st[1],st[2],.014,st[3],e>=3?'#8d7a63':'#7d6a50');p(PG.roof,st[0],.019,st[1],st[2]*1.12,.011,st[3]*1.35,e>=3?'#7b4d3a':'#87764e');for(let q=-1;q<=1;q++)p(PG.box,st[0]+q*st[2]*.3,.005,st[1]+st[3]*.5,.006,.009,.0008,'#2a2018');p(PG.box,W*.55,.002,D2*.55,.016,.004,.005,'#5b4630',.4);
+      const m2=pf?7:13;for(let q=0;q<m2;q++){const hx=(((q*.618+.13)%1)*2-1)*W*.8,hz=(((q*.377+.31)%1)*1.35-.45)*D2*.8,w=q*2.3,c=Math.cos(w),s2=Math.sin(w),f=pf?['#5a3a24','#3b2a20','#7a5434','#8a7a68','#4a2f1e'][q%5]:['#cfc6b0','#c2b89f','#d8d0bd'][q%3],a=pf?1:.62;
+        p(PG.box,hx,(pf?.0092:.0058),hz,.0125*a,.0048*(pf?1:1.15),.0042*(pf?1:1.1),f,w);for(const u of[-1,1])p(PG.box,hx+c*u*.0044*a,.0034*(pf?1:.62),hz-s2*u*.0044*a,.0012,.0070*a,.0030*a,pf?f:'#4a4136',w);
+        if(pf){p(PG.box,hx+c*.0068,.0132,hz-s2*.0068,.0030,.0066,.0020,f,w);p(PG.box,hx+c*.0092,.0158,hz-s2*.0092,.0052,.0024,.0018,f,w);p(PG.box,hx-c*.0068,.0084,hz+s2*.0068,.0012,.0056,.0012,'#241a13',w);}else p(PG.box,hx+c*.0046,.0068,hz-s2*.0046,.0026,.0022,.0018,'#4a4136',w);}}break;
     case'vineyard':case'plantage':case'gewuerzgarten':for(let i=-2;i<=2;i++){for(let w=-3;w<=3;w++)p(PG.box,i*0.024+(w%2)*.002,0.008,w*.017,0.010,0.015+(w%2?.003:0),0.012,k==='vineyard'?['#4c5a2c','#5a6834'][w&1]:k==='plantage'?['#6f7d3a','#626f33'][w&1]:['#55663a','#4a5932'][w&1]);};break;
     case'mill':if(e<=1){p(PG.box,0,0.025,0,0.06,0.05,0.06,'#a08864');p(PG.roof,0,0.06,0,0.06,0.025,0.06,'#6a4a34');p(PG.cyl,0.04,0.03,0,0.03,0.008,0.03,'#5a4030');}
       else{p(PG.cyl,0,0.04,0,0.022,0.08,0.022,'#d8ccb0');p(PG.cone,0,0.09,0,0.026,0.03,0.026,'#6a4a34');p(PG.box,0,0.07,0.025,0.1,0.008,0.003,'#e8e0cc');p(PG.box,0,0.07,0.025,0.008,0.1,0.003,'#e8e0cc');}break;
-    default:{const c=WORK_COL[k]||'#9a8064';p(PG.box,0,0.025,0,0.08,0.05,0.07,c);p(PG.roof,0,0.06,0,0.08,0.025,0.07,'#6a4a34');if(k!=='weaver'&&k!=='scriptorium')p(PG.cyl,0.025,0.075,0.02,0.007,0.04,0.007,'#3a3430');}
+    default:{const c=WORK_COL[k]||'#9a8064',rf=e<=1?'#8a4f38':'#6f4635',wd='#6b5338';p(PG.box,-.012,.013,-.008,.050,.026,.030,c);p(PG.roof,-.012,.034,-.008,.057,.016,.038,rf);p(PG.box,.028,.009,.000,.032,.018,.024,'#8c775c');p(PG.roof,.028,.023,0,.037,.011,.030,'#7b5a42');   // v360: Werkstatt aus Haus, Anbau, Schuppen und Hof statt eines Klotzes
+      p(PG.box,-.012,.008,.0075,.010,.014,.001,'#2a2018');for(const q of[-.028,.004])p(PG.box,q,.017,.0075,.005,.005,.001,'#2a2018');for(const q of[-.03,-.016,-.002])p(PG.box,q,.009,.040,.0016,.018,.0016,wd);p(PG.box,-.016,.0185,.036,.036,.0018,.016,'#75603f',.02);p(PG.box,-.016,.004,.034,.026,.008,.008,wd);
+      for(const[dx,dz,q]of[[.022,.030,0],[.029,.034,1],[.024,.040,0],[.036,.028,1],[.044,.036,0]])q?p(PG.cyl,dx,.004,dz,.0032,.008,.0032,'#7a5836'):p(PG.box,dx,.0032,dz,.007,.0064,.006,'#8d7146',dx*40);
+      if(k!=='weaver'&&k!=='scriptorium'){p(PG.box,.010,.036,-.016,.0075,.036,.0075,'#6b5a4c');p(PG.box,.010,.0548,-.016,.009,.002,.009,'#4a3e35');}for(const[ax,az,l,w]of[[-.052,.012,.075,1.571],[0,.052,.104,0]])for(let q=0;q<l/.008;q++)p(PG.box,ax+(w?0:-l/2+q*.008),.004,az+(w?-l/2+q*.008:0),.0014,.009,.0014,wd);}
   }
   return P;}
 const PROP_ANG=[0.35,1.0,1.65,2.3,2.95,3.6,5.6,6.1,0.68,1.33,1.98,2.63,3.28,3.93,5.25];
@@ -23696,7 +23946,7 @@ function mdlParse(buf){const h=new Uint32Array(buf,0,2),out=[];let o=8;for(const
 // Nachbesserungen einzelner PC-Modelle (Audit 3D, 26.10.): Farbe dämpfen/aufhellen (s/l/g), Drehung um y (ry), Bodenplatte versenken (sink, Modelleinheiten), drop = Modell nicht verwenden (Ersatz prozedural)
 const MDL_FIX={m_hafen_med:{dd:[0.045,0.15],g:0.8,lift:0.24},m_hafen_ori:{dd:[0.045,0.15],g:0.8,lift:0.24},m_hafen_asia:{dd:[0.045,0.15],g:0.8,lift:0.24},m_hafen_nord:{dd:[0.045,0.15],g:0.8,lift:0.24},pla:{s:0.75,l:0.95},meso_tempel:{s:0.38,l:0.84},ger:{g:0.62,ry:Math.PI/2},gen_azt:{g:0.62},
   w_akademie:{sink:0.093},w_amphitheater:{sink:0.069},w_basilika:{sink:0.059},w_bibliothek:{sink:0.138},w_kathedrale:{sink:0.034},w_universitas:{sink:0.064},w_arsenal:{sink:0.087},w_triumph:{sink:0.059},w_boerse:{sink:0.05},
-  lmk_stelen:{sink:0.07},lmk_lalibela:{sink:0.077},lmk_djenne:{sink:0.069},lmk_hagia:{sink:0.102},lmk_alhambra:{sink:0.113},lmk_kolosseum:{sink:0.086},lmk_parthenon:{sink:0.105},lmk_kaiserburg:{sink:0.048},lmk_stadtschloss:{sink:0.064},lmk_templomayor:{sink:0.037},lmk_angkor:{sink:0.085},lmk_himeji:{sink:0.073},lmk_taj:{sink:0.079}};
+  lmk_stelen:{sink:0.07},lmk_lalibela:{sink:0.077},lmk_djenne:{sink:0.069},lmk_hagia:{sink:0.102},lmk_alhambra:{sink:0.113},lmk_kolosseum:{sink:0.086},lmk_parthenon:{sink:0.105},lmk_kaiserburg:{sink:0.048},lmk_stadtschloss:{sink:0.064},lmk_templomayor:{sink:0.037},lmk_angkor:{sink:0.085},lmk_himeji:{sink:0.073},lmk_taj:{sink:0.079,s:0.55,lift:0.68}};
 // Antikes Geschütz (Torsionsballiste) aus Grundkörpern – das PC-Modell art_ant war misslungen (sah aus wie eine Spinne). Format wie mdlParse: [Modell, Reichsfarbteile], Höhe 1, Schussrichtung +z
 function ballisteMdl(){const L=[],F=[],box=PG.box,cyl=new THREE.CylinderGeometry(1,1,1,7),V=(x,y,z)=>new THREE.Vector3(x,y,z),one=V(0,1,0);
   const teil=(A,geo,pos,sc,col,q)=>A.push({geo,m:new THREE.Matrix4().compose(pos,q||new THREE.Quaternion(),sc),col:new THREE.Color(col)});

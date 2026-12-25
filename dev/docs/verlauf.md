@@ -416,3 +416,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v359
 - Gebirge (v359): Kreta, Zypern, Korsika, Sardinien, Sizilien, Peloponnes, Mallorca und Britische Inseln mit eigenen Höhenzügen; Vesuv und Ätna mit breitem Krater; Fels bricht an Hängen durch den Schnee, Runsen an allen Steilhängen; Orte im Hochgebirge liegen im Tal. iPad nicht getestet.
+
+## v360
+- Ferne Regionen und Kampagnen (v360): Häfen sitzen am Ufer statt davor, Steinbruch als abgestufter Hügel, Koppeln mit Zaun und Tieren, Werkstätten aus mehreren Teilen (Teile drehen sich jetzt mit dem Bau), Taj Mahal hell; 38 neue Entscheidungen in den übrigen 19 Kampagnen, Flotten- und Zwei-Heere-Ziele. Balance der Entscheidungen offen, iPad nicht getestet.
