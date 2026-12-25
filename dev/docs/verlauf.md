@@ -515,3 +515,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v391
 - Wirtschaft durchgemessen: Computer baute kaum Betriebe (13 von 326 Plaetzen), Einfuhr ganz fehlender Waren war defekt, Schatzkammer verschwieg Mangel. Alles drei behoben (aiBetrieb, F.fehlt, wszHtml).
+
+## v392
+- Bastionsgeschuetze nach Schaden (ab 50  0.000000e+00ins, ab 80 eide aus); Abbruch bei 170 s ohne Gefallene; aiBetrieb baut Haefen.

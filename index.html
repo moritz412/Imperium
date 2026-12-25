@@ -5015,7 +5015,8 @@ function festungTick(dt,ab){   // Türme schießen, solange jemand die Stadt ver
   const fe=WA.fest;if(!ab.length&&(fe.turm||fe.tor==='torburg'))return;const feind=U.filter(v=>v.side===angr()&&!gone(v)&&v.state!=='wartet'&&!v.ank);
   if(fe.turm==='schuetzen'||fe.turm==='geschuetz')for(const t of WA.TU){t.z-=dt;if(t.z>0)continue;const F=fe.turm==='schuetzen'?ECHT_FERN.pfeil:GEL.mauer.ep>=3?ECHT_FERN.kanone:ECHT_FERN.bolzen,re=fe.turm==='schuetzen'?78:170;let b=null,bd=re;for(const v of feind){const dd=wandD(v.cz);if(dd>-1.5)continue;const d=Math.hypot(v.cx-t.x,dd)-(fe.turm==='geschuetz'&&(v.art||v.ele)?60:0);if(d<bd){bd=d;b=v;}}
     if(!b){t.z=1.2;continue;}t.z=fe.turm==='schuetzen'?3.2+Math.random()*1.4:F.typ==='kanone'?17+Math.random()*6:11+Math.random()*4;for(let k=0;k<(fe.turm==='schuetzen'?2:1);k++)turmSchuss(t,F,ab[0],b);}
-  for(const t of WA.BA){t.z-=dt;if(t.z>0||!ab.length)continue;let b=null,bd=150;for(const v of feind){const dd=wandD(v.cz);if(dd>-6)continue;const d=Math.hypot(v.cx-t.x,dd-t.d);if(d<bd){bd=d;b=v;}}if(!b){t.z=2;continue;}t.z=22+Math.random()*8;turmSchuss(t,ECHT_FERN.kanone,ab[0],b);}   // Geschütze auf den Bastionen (v372)
+  const bsch=Math.max(0,Math.min(1,+GEL.mauer.schaden||0));   // 25.12.: beschossene Bastionen verlieren Geschütze (ab halber Zerstörung eins, ab 80 % beide) und laden langsamer nach
+  for(const t of WA.BA){t.z-=dt;if(t.z>0||!ab.length||bsch>=.8||bsch>=.5&&t===WA.BA[0])continue;let b=null,bd=150;for(const v of feind){const dd=wandD(v.cz);if(dd>-6)continue;const d=Math.hypot(v.cx-t.x,dd-t.d);if(d<bd){bd=d;b=v;}}if(!b){t.z=2;continue;}t.z=(22+Math.random()*8)*(1+bsch*1.2);turmSchuss(t,ECHT_FERN.kanone,ab[0],b);}   // Geschütze auf den Bastionen (v372)
   WA.feT=(WA.feT||0)-dt;if(WA.feT>0)return;WA.feT=1;const treff=(v,n,w,m)=>{for(let k=0,c=0;k<n*4&&c<n;k++){const id=v.occ[(Math.random()*v.np)|0];if(id<0||sSt[id]>S_KAMPF)continue;c++;sHP[id]-=w;spritzer(sX[id],sZ[id],0,-WA.s,3);ereignis('treffer_fern',sX[id],sZ[id]);if(sHP[id]<=0)sterbeDir(id,0,WA.s,ab[0]||v,1);}v.morale-=m;};
   for(const v of feind){const d=wandD(v.cz);
     if(fe.graben==='pfahl'&&d>-15&&d<-7&&Math.abs(v.cx)>6&&v.curSpeed>.4)treff(v,v.def.reit?2:1,v.def.reit?1.4:.5,v.def.reit?1.6:.3);
@@ -6094,7 +6095,8 @@ function schritt(dt){
     verstTick();punktTick(dt);
     kiAcc+=dt;
     if(kiAcc>=.5){kiAcc=0;for(const u of U){if(LAU&&(LAU.an||u.side===1&&schlachtZ<LAU.bis))continue;if(u.side===1&&KI_IV>.5){u.kiW+=.5;if(u.kiW<KI_IV-1e-6)continue;u.kiW=0;}ki(u);}}
-    if(WA&&stillT>150&&KIS[angr()]&&phase==='schlacht'){ende(angr()===1?'sieg':'niederlage');return;}   // 25.12.: führt der Computer den Sturm und kommt er zweieinhalb Minuten lang nirgends hinein, bricht er ab
+    if(WA){if(WA.kz!==zaehler.kills){WA.kz=zaehler.kills;WA.kT=0;}else WA.kT=(WA.kT||0)+dt;}
+    if(WA&&(stillT>150||WA.kT>170)&&schlachtZ>170&&KIS[angr()]&&phase==='schlacht'){ende(angr()===1?'sieg':'niederlage');return;}   // 25.12.: führt der Computer den Sturm und kommt er zweieinhalb Minuten lang nirgends hinein, bricht er ab
     if(OPT.limit&&schlachtZ>=OPT.limit){   // Zeitgrenze: wer deutlich mehr Soldaten auf dem Feld hat, gewinnt; sonst der Verteidiger (OPT.zeitSieg)
       let m0=0,m1=0;for(const u of U){if(gone(u))continue;if(u.side===0)m0+=u.strength;else m1+=u.strength;}
       ende(m0>m1*1.05?'sieg':m1>m0*1.05?'niederlage':(OPT.zeitSieg||'niederlage'));
@@ -9882,6 +9884,8 @@ const BETR_IN={weaver:['wolle'],toepferei:['holz'],brauerei:['getreide'],smelter
 function aiBetrieb(f){const F=S.fac[f],E=F.eco;if(!E||isHumanP(f)||F.betrT>S.turn)return;const own=provsOf(f);if(own.length<2)return;
   const st=F.store||{},net=g=>(E.prod[g]||0)-(E.use[g]||0),W=[];for(const N of LVL_ALL){const r=E.needR?E.needR[N.id]:null;if(r!=null&&r<.85)for(const g of N.g)W.push([g,1-r]);}
   if((st.waffen||0)<3&&net('waffen')<=0)W.push(['waffen',.55]);if((st.pferde||0)<3&&net('pferde')<=0)W.push(['pferde',.4]);if((st.werkzeug||0)<3&&net('werkzeug')<=0)W.push(['werkzeug',.45]);if(ep()>=2&&(st.ziegel||0)<3)W.push(['ziegel',.5]);if(ep()>=3&&(st.pulver||0)<3)W.push(['pulver',.6]);if(ep()>=4&&(st.eisen||0)<3)W.push(['eisen',.5]);
+  if(E.iso&&E.iso.length){const iso=new Set(E.iso),K=own.filter(pi=>feat(pi).coast&&!(S.prov[pi].b.port>0)&&!bBusy(pi)),haupt=own.some(pi=>!iso.has(pi)&&S.prov[pi].b.port>0),Z=K.filter(pi=>haupt?iso.has(pi):!iso.has(pi));   // übers Meer getrennte Provinzen: erst ein Hafen im Kernland, dann drüben
+    for(const pi of Z){const c=canBuild(f,pi,'port');if(c.ok&&F.gold-c.cost>=20){startBuild(f,pi,'port');F.betrT=S.turn+2;return;}}}
   W.sort((a,b)=>b[1]-a[1]);const krieg=rivals(f).some(x=>x!=='horde'&&atWar(f,x)),rest=krieg?45:20;
   const kette=(g,t)=>{if(t>3)return null;for(const k of EKEYS){if(BUILDINGS[k].g!==g||(BUILDINGS[k].ep||0)>ep())continue;for(const x of BETR_IN[k]||[])if(net(x)<.4&&(st[x]||0)<4){const v=kette(x,t+1);if(v)return v;}
       let b=null,bs=-1;for(const pi of own){if(bBusy(pi))continue;const c=canBuild(f,pi,k);if(!c.ok||F.gold-c.cost<rest)continue;const v=1+(S.prov[pi].b[k]>0?.4:0)+lvlOf(pi)*.1+(frontierOf(f).includes(pi)?-.5:0)+Math.random()*.3;if(v>bs){bs=v;b=pi;}}if(b!=null)return[b,k];}return null;};
@@ -16528,6 +16532,7 @@ const RUL_TRAITS={
 // v389 (24.12.): Gold zaehlt auch im Spaetspiel: Truppen und Sold werden je Epoche teurer, sehr grosse Reiche zahlen mehr
 // v390 (24.12.): Schlacht: Kaempfer werden sichtbar gezeichnet, verlorene Waffen bleiben liegen; jede Stadt hat ihren eigenen Grundriss
 // v391 (24.12.): Wirtschaft: Computer-Reiche bauen Betriebe, fehlende Waren werden vom Handelspartner geliefert, Schatzkammer zeigt was den Staedten fehlt
+// v392 (24.12.): Sturm auf Bastionen: beschossene Festungen verlieren Geschuetze; haengende Stuerme enden; Computer baut Haefen fuer abgeschnittene Provinzen
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
