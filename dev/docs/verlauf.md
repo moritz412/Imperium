@@ -524,3 +524,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v394
 - Seeschlacht aus der Kampagne als Wahl (Probe), Ergebnis wird uebernommen, geenterte Schiffe wechseln die Flagge.
+
+## v395
+- erde/erdWurf: Farbe verdeckte die Funktion beim Bruchstufenwechsel.

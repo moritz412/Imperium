@@ -2436,6 +2436,7 @@ const kraterMesh=(function(){const g=new THREE.PlaneGeometry(1,1);g.rotateX(-PI/
   const z=new THREE.Matrix4().makeScale(0,0,0);for(let i=0;i<KRN;i++)m.setMatrixAt(i,z);m.frustumCulled=false;m.renderOrder=2;m.receiveShadow=true;scene.add(m);return m;})();
 const KR={boden:0,mauer:0},KRW=new Float32Array(KRN).fill(1e9);   // KRW: x der Löcher in der Mauer (verschwinden mit dem Abschnitt)
 function mauerLochWeg(x){for(let i=0;i<KRN;i++)if(Math.abs(KRW[i]-x)<9){KRW[i]=1e9;_bm.makeScale(0,0,0);kraterMesh.setMatrixAt(i,_bm);}kraterMesh.instanceMatrix.needsUpdate=true;}
+const erdWurf=(...a)=>erde(...a);   // unter diesem Namen auch dort erreichbar, wo „erde“ eine Farbe ist
 function erde(x,y,z,n,k,rx,rz){for(let i0=0;i0<n;i0++){const i=pHead,a=Math.random()*6.283,v=Math.random();pHead=(pHead+1)%pMax;pPos[i*3]=x+Math.cos(a)*.4*k;pPos[i*3+1]=y+.2;pPos[i*3+2]=z+Math.sin(a)*.4*k;
     pVel[i*3]=Math.cos(a)*(.6+v)*k+(rx||0)*3;pVel[i*3+1]=(3+Math.random()*5)*k;pVel[i*3+2]=Math.sin(a)*(.6+v)*k+(rz||0)*3;pAge[i]=0;pLife[i]=.5+Math.random()*.6;pSz0[i]=(.5+Math.random()*.7)*k;pAl0[i]=.85;pHell[i]=3;}}
 function krater(x,z,gr){const i=krH;krH=(krH+1)%KRN;KRW[i]=1e9;KR.boden++;_bp.set(x,H(x,z)+.035,z);
@@ -5940,7 +5941,7 @@ float ab=sin(p.x*.31+sin(p.y*.23)*2.)*sin(p.y*.27+sin(p.x*.19)*2.)*.5+.5;vec3 hc
       B.kasten(.62,.62,6.8,0,1.6,.5,HOLZ);B.kasten(.86,.86,.7,0,1.6,4.1,EISEN);B.kegel(.5,.9,0,1.6,4.85,EISEN);for(const c of[-1.6,1.6])B.kasten(.07,1.5,.07,0,2.45,c,EISEN);
       const m=B.netz();m.visible=false;scene.add(m);return m;})();
     const stufeSetzen=q=>{const T=TEILE[q.k];if(!q.k||!T.s1)return;const s=q.offen?3:q.hp<q.max*.34?2:q.hp<q.max*.68?1:0;if(s===q.st)return;const alt=q.st;q.st=s;heb(T.heil,s?-80:0);heb(T.s1,s===1?0:-80);heb(T.s2,s===2?0:-80);heb(T.schutt,s===3?0:-80);   // die Bresche wächst sichtbar (v372)
-      if(s&&s<3&&alt!=null&&phase==='schlacht'){mauerLochWeg(q.x);erde(q.x,H(q.x,wandZ(0))+h*.6,wandZ(-2.4),16,1.2);staub(q.x,wandZ(-4),12,2.8,.7);ereignis('mauer_treffer',q.x,wandZ(-2));hinweis(s===1?'Die Mauer bekommt Risse.':'Die Mauer bröckelt. Noch ein paar Treffer.');}};
+      if(s&&s<3&&alt!=null&&phase==='schlacht'){mauerLochWeg(q.x);erdWurf(q.x,H(q.x,wandZ(0))+h*.6,wandZ(-2.4),16,1.2);staub(q.x,wandZ(-4),12,2.8,.7);ereignis('mauer_treffer',q.x,wandZ(-2));hinweis(s===1?'Die Mauer bekommt Risse.':'Die Mauer bröckelt. Noch ein paar Treffer.');}};
     for(let k=-3;k<=3;k++)if(k){heb(TEILE[k].schutt,-80);if(TEILE[k].s1){heb(TEILE[k].s1,-80);heb(TEILE[k].s2,-80);}}
     const turm=new THREE.Group(),br_=(()=>{const B=bau();B.kasten(2.8,.16,3.2,0,h+.05,3.5,HOLZ);for(const a of[-1,1])B.kasten(.12,.8,3.2,a*1.4,h+.45,3.5,DUNKEL);return B.netz();})();
     {const B=bau(),b=4.8,th=h+2.8;
