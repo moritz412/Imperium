@@ -435,3 +435,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v365
 - Stadtplatz (v365): Pflaster auch hinter und neben dem Platz (vorher verzerrte Bretterfläche), Steinbänder, Siegessäule/Obelisk/Brunnen am hinteren Platzrand. Brunnen (Osten, Afrika, Amerika) nicht einzeln angesehen. iPad nicht getestet.
+
+## v366
+- Fehler aus dem Prüfbericht 25.12. behoben (Truppennamen in der Schlacht, 13 Kartenfiguren, Hagia Sophia, lose Grenzschlaufe, abgeschnittene Texte, Regen dezenter, weniger Belagerungsmeldungen). iPad nicht getestet.
