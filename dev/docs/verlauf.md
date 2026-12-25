@@ -423,3 +423,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 ## v361
 - Schlachtfeld-Klima (v361): eigene Bäume je Klima (Fichte, Birke, Pappel, Akazie, Palme, kahle Bäume), Wüstenboden mit Rippen, Dünen und Kies, Felsen in Landesfarbe, Gras in mittlerer Entfernung sichtbarer. Offen: Bauernhöfe im Schnee ohne Schneedächer. iPad nicht getestet.
 - Dazu: mehrere gleiche Meldungen einer Runde (Wachstum, Verlust, Aufstand, Aufruhr) in einem Fenster statt nacheinander.
+
+## v362
+- Schlachtfeld (v362): Fehler behoben, durch den Boden, Gras und Laub die Kameraposition nicht kannten (Three.js r128 übergibt sie Lambert-Materialien nicht); Laub vor der Kamera löst sich auf; Rundhäuser im antiken Norden und in der Steppe; Schnee auf Dächern und Bäumen bei Schneewetter. iPad nicht getestet.
