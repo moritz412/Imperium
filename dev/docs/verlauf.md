@@ -410,3 +410,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v357
 - Schlachtfeld Mittelgrund (v357): Baumgruppen, Feldreihen, Horizontberge, Geschosse nah an der Kamera ausgeblendet. iPad nicht getestet.
+
+## v358
+- Meer und Fels (v358): Brandung läuft draußen glatt und bricht weich ab, kein Konfetti-Glitzer, Wolkenschatten ohne harte Ränder; Akropolis und Alhambra auf zusammenhängender Klippe (klippe()), Mauern lückenlos. iPad nicht getestet.

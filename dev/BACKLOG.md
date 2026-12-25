@@ -254,6 +254,7 @@ Messlatte (Moritz, 13:13): **besser als Rome 2**, nicht nur so gut.
 - **Freigabe Moritz 23.12. 20:27:** Roadmap (`docs/strategie.md`) und einfache Starttruppen.
 - **NACHTAUFTRAG Moritz 23.12. 21:47/21:48:** Roadmap Schritte 3–6 der Reihe nach abarbeiten (Seeschlachten nicht, erst besprechen). Wenn fertig: alles grafisch verbessern, vor allem Schlachtfeld, Bäume, spätere Epochen und ihre Städte. Er hat noch nie eine Belagerung gesehen (Rammböcke usw.) → **vorgezogen: Weg zur Belagerungsschlacht prüfen.** Morgens ehrliche Übersicht: was ist online, was offen.
 - **Grafikfehler aus der Bilderserie (24.12., offen):** Kletterer neben den Leitern beim Mauersturm; toter Elefant wirkt wie Rohre, Schatten versetzt; Hafen von Karthago liegt im Binnenland, Neuzeithäfen zu groß; Rom und Karthago haben schon 300 v. Chr. ein Kolosseum/Amphitheater; harte Kanten der Bodenflecken am Waldrand.
+- **v358 (erledigt):** Meer und Fels (v358): Brandung läuft draußen glatt und bricht weich ab, kein Konfetti-Glitzer, Wolkenschatten ohne harte Ränder; Akropolis und Alhambra auf zusammenhängender Klippe (klippe()), Mauern lückenlos. iPad nicht getestet.
 - **v357 (erledigt):** Schlachtfeld Mittelgrund (v357): Baumgruppen, Feldreihen, Horizontberge, Geschosse nah an der Kamera ausgeblendet. iPad nicht getestet.
 - **v356 (erledigt):** Heeresschilder auf dem Handy: Namensgleichheit .stk behoben
 - **v355 (erledigt):** Kampagnen zweite Runde: 16 Entscheidungen, Schonfrist USA/Kaleb, Heimat-Sold läuft aus
