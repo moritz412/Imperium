@@ -809,7 +809,7 @@ diffuseColor.rgb=bc;`)
     .replace('#include <normal_fragment_maps>',`{vec3 q0=dFdx(vViewPosition),q1=dFdy(vViewPosition);vec2 s0=dFdx(vU2),s1=dFdy(vU2);float sd=sign(s1.t*s0.s-s0.t*s1.s);
 vec3 T=-(q0*s1.t-q1*s0.t)*sd,B=-(-q0*s1.s+q1*s0.s)*sd;vec2 mn=tn.xy*2.0-1.0;float mz=sqrt(max(1.0-dot(mn,mn),.04));float lt=dot(T,T),lb=dot(B,B);
 if(lt>1e-20&&lb>1e-20)normal=normalize(T*inversesqrt(lt)*mn.x+B*inversesqrt(lb)*mn.y+normal*mz);}`)
-    .replace('#include <aomap_fragment>',`float fw=smoothstep(12.0,80.0,length(vViewPosition)),ao=mix(tr.r,1.0,fw*.6);reflectedLight.indirectDiffuse*=ao*(1.12+${HINT?'.25':'1.05'}*fw);   // in der Ferne mehr Himmelslicht, sonst werden Truppen im Gegenlicht zu schwarzen Flecken (25.12.)
+    .replace('#include <aomap_fragment>',`float fw=smoothstep(12.0,80.0,length(vViewPosition)),ao=mix(tr.r,1.0,fw*.6);reflectedLight.indirectDiffuse*=ao*(${GKL==='schnee'||GKL==='wueste'?'1.6+2.2':HINT?'1.12+.25':'1.3+1.5'}*fw);   // in der Ferne mehr Himmelslicht, sonst werden Truppen im Gegenlicht zu schwarzen Flecken (25.12.)
 reflectedLight.directDiffuse*=mix(.55,1.0,ao);reflectedLight.directSpecular*=ao;
 {vec3 V=normalize(vViewPosition);vec3 rw=inverseTransformDirection(reflect(-V,normal),viewMatrix);float h=rw.y;vec3 sky=mix(vec3(.62,.66,.70),vec3(.30,.42,.62),clamp(h*1.3,0.,1.));vec3 env=mix(vec3(.16,.14,.09),sky,smoothstep(-.18-.4*roughnessFactor,.12+.4*roughnessFactor,h));
 float nv=clamp(dot(normal,V),0.,1.);vec3 F0=material.specularColor;vec3 F=F0+(max(vec3(1.0-roughnessFactor),F0)-F0)*pow(1.0-nv,5.0);reflectedLight.indirectSpecular+=env*F*ao*ao*mix(1.0,.55,roughnessFactor);}`);
@@ -2286,14 +2286,15 @@ function nSchritt(t){   // Kasten folgt dem Blick (Mitte zwischen Kamera und Zie
 }
 (function(){   // drei Höhenzüge in einem Netz: je weiter, desto mehr Dunst; Hänge zur Sonne heller, Fuß im Dunst
   const seg=480,Z=18,pos=[],col=[],idx=[];
-  const rn=(a,f,s,h)=>vnp(a/TAU*f+s,s*3.7+(h||0),f)-.5;
+  const S0=GEL?(Math.abs(GSAAT|0)%83)*1.37+(GKL?GKL.length*5.3+GKL.charCodeAt(0):0):0,HK=GTYP==='mountain'?1.75:GTYP==='rough'?1.15:GEL?.82:1,ZACK=GTYP==='mountain'?1.9:1;   // 25.12.: jede Schlacht hat ihre eigene Bergkette, im Gebirge höher und schroffer
+  const rn=(a,f,s,h)=>vnp(a/TAU*f+s,(s+S0)*3.7+(h||0),f)-.5;
   const misch=(c,k)=>[c[0]+(HOR.r*255-c[0])*k,c[1]+(HOR.g*255-c[1])*k,c[2]+(HOR.b*255-c[2])*k];
   const berg=GKL==='wueste'?[176,138,104]:GKL==='schnee'?[150,164,184]:GKL==='steppe'?[134,128,100]:[96,108,88];
   for(const[r,hb,hv,sd,dunst,wald]of[[2150,60,235,2,.66,0],[1760,35,150,9,.45,.3],[1380,10,82,17,.24,.8]]){
     const o0=pos.length/3;
     for(let i=0;i<=seg;i++){
-      const a=(i%seg)/seg*TAU,grat=rn(a,9,sd)*1.1+rn(a,23,sd+1)*.55+rn(a,61,sd+2)*.22+rn(a,157,sd+3)*.07;
-      const hh=hb+hv*Math.max(.08,.5+grat);
+      const a=(i%seg)/seg*TAU,grat=rn(a,9,sd)*1.1+rn(a,23,sd+1)*.55*ZACK+rn(a,61,sd+2)*.22*ZACK+rn(a,157,sd+3)*.07*ZACK;
+      const hh=(hb+hv*Math.max(.08,.5+grat))*HK;
       // Rinnen und Rippen (24.12.): der Hang springt vor und zurück, Licht aus der Neigung zum Nachbarn statt fester Farbfelder
       // Rippen verzweigen sich mit der Höhe (25.12.), sonst standen senkrechte Streifen am Hang
       const ripp=(w,t)=>{const m=Math.pow(t,.7);return(1-Math.abs(rn(w,61,sd+5,t*2.6)*2))*62*(1-t)*m*2+(1-Math.abs(rn(w,149,sd+6,t*6.5)*2))*22*(1-t)+rn(w,31,sd+7,t*1.4)*70*(1-t);},da=TAU/seg;
@@ -2302,7 +2303,7 @@ function nSchritt(t){   // Kasten folgt dem Blick (Mitte zwischen Kamera und Zie
         pos.push(Math.cos(a)*rr,y,Math.sin(a)*rr);
         const st=(ripp((a+da)%TAU,t)-ripp((a-da+TAU)%TAU,t))/(2*da*r)*(hv/120+.35),nx=-Math.cos(a)+Math.sin(a)*st*.95,nz=-Math.sin(a)-Math.cos(a)*st*.95,ln=Math.hypot(nx,.75,nz),li=Math.max(0,(nx*SD.x+.75*SD.y+nz*SD.z)/ln);
         const k=.60+.62*li;let c=[berg[0]*k,berg[1]*k,berg[2]*k];
-        if(GKL==='schnee'&&y>60+rn(a,70,sd)*50){const w=.7;c=[c[0]+(232-c[0])*w,c[1]+(236-c[1])*w,c[2]+(244-c[2])*w];}
+        if((GKL==='schnee'&&y>60+rn(a,70,sd)*50)||(GTYP==='mountain'&&GKL!=='wueste'&&y>255+rn(a,70,sd)*150)){const w=.7;c=[c[0]+(232-c[0])*w,c[1]+(236-c[1])*w,c[2]+(244-c[2])*w];}
         c=misch(c,Math.min(.9,dunst+(1-sst(0,.75,t))*.10));
         const l=lin(c[0],c[1],c[2]);col.push(l.r,l.g,l.b);
       }
@@ -4492,7 +4493,7 @@ function markerUpdate(t){
     ringSetzen(u.ring,u.cx,u.cz,u.f,u.rx*u.fk,u.rz*u.fk,.3);
     const s=selM.has(u.i);
     u.ring.material.color.setHex(s?0xe0b45a:FARBE[u.side]);
-    u.ring.material.opacity=s?.65+.3*Math.sin(t*.006):(u.state==='flieht'?.12:.2);if(u.vers&&u.side===0)u.ring.material.opacity*=.5;   // eigene versteckte Einheit: Ring halbtransparent; nicht gewählte Ringe zurückhaltender
+    u.ring.material.opacity=s?.65+.3*Math.sin(t*.006):(u.state==='flieht'?.12:.2);if(u.vers&&u.side===0)u.ring.material.opacity*=.5;u.ring.material.opacity*=Math.max(s?.25:0,Math.min(1,(dist-16)/26));   // eigene versteckte Einheit: Ring halbtransparent; nicht gewählte Ringe zurückhaltender
     const c=Math.cos(u.f),sn=Math.sin(u.f);let fx=u.cx-3.4*sn,fz=u.cz-3.4*c;
     if(u.gen&&u.genAlive&&u.genId>=0&&sSt[u.genId]<=S_FLIEH){fx=sX[u.genId]-1.1*sn+1.0*c;fz=sZ[u.genId]-1.1*c-1.0*sn;u.flag.visible=true;}   // Standarte steht beim Feldherrn
     u.flag.position.set(fx,H(fx,fz)+(WA&&u.wehr?WA.h:0),WA&&u.wehr?wandZ(1.2):fz);u.flag.rotation.y=u.f;

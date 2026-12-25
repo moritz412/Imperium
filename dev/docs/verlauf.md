@@ -485,3 +485,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v381
 - Ferne Figuren mit mehr Himmelslicht, Dunst gedeckelt (sonst weisser Horizont), Kronen verschwinden als Ganzes (vFrei je Instanz).
+
+## v382
+- Bergkette je Schlacht aus der Saat (Gebirge hoeher, schroffer, Schnee), mehr Rueckstrahlung auf Figuren, Ringe nah ausgeblendet.
