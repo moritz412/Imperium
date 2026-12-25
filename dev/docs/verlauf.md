@@ -512,3 +512,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v390
 - sZei je Mann, FUND (liegende Waffen), Stadtgrundriss je Saat (Gassen, Plaetze, Lage der grossen Bauten, Farbton).
+
+## v391
+- Wirtschaft durchgemessen: Computer baute kaum Betriebe (13 von 326 Plaetzen), Einfuhr ganz fehlender Waren war defekt, Schatzkammer verschwieg Mangel. Alles drei behoben (aiBetrieb, F.fehlt, wszHtml).
