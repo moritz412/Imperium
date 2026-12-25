@@ -15,8 +15,9 @@ class Figur:
         P0 = d['P']; P = P0.copy()
         for h in (rechts, links):
             if h: Q = d['H_' + h]; k = np.abs(Q - P0).max(1) > 1e-4; k &= (P0[:, 0] < 0) if h in ('schwert', 'speer', 'bogen') else (P0[:, 0] > 0); P[k] = Q[k]; s.__dict__['G' + ('r' if h in ('schwert', 'speer', 'bogen') else 'l')] = d['G_' + h]
-        if rasse != 'eu':   # Kopfform der anderen Grundnetze, an unser Skelett verschoben
-            e = np.load(os.path.join(ordner, 'koerper_%s.npz' % rasse)); wk = W[:, [s.names.index(x) for x in ('Head', 'Neck1')]].sum(1); jh = s.bones.index('Head'); Q = e['P'] - e['J'][jh] + d['J'][jh]; P = P + (Q - P) * np.clip(wk, 0, 1)[:, None]
+        kn = rasse + '_reif'; kp = os.path.join(ordner, 'koerper_%s.npz' % kn)   # reife Koepfe (25.12.2026); fehlt die Datei, bleibt der bisherige Kopf
+        if rasse != 'eu' or os.path.exists(kp):   # Kopfform der anderen Grundnetze, an unser Skelett verschoben
+            e = np.load(kp if os.path.exists(kp) else os.path.join(ordner, 'koerper_%s.npz' % rasse)); wk = W[:, [s.names.index(x) for x in ('Head', 'Neck1')]].sum(1); jh = s.bones.index('Head'); Q = e['P'] - e['J'][jh] + d['J'][jh]; P = P + (Q - P) * np.clip(wk, 0, 1)[:, None]
         s.d, s.W0 = d, W; g = lambda x: W[:, s.names.index(x)]
         BW = np.stack([g(b) for b in s.bones], 1); BW /= np.maximum(BW.sum(1, keepdims=True), 1e-6)
         F = d['F']; k = g('body') > .5; hb = [s.names.index(b) for b in s.bones]

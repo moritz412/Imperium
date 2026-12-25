@@ -467,3 +467,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v375
 - iPhone quer: Die Seite ohne Kamera-Insel rueckt an den Rand (randSetzen/randSync), wechselt beim Drehen mit.
+
+## v376
+- Schlachtfiguren neu gebacken (reife Koepfe, matte Farben, Schmutz), Bewegungen geglaettet (glatt.py: das rechte Bein sprang bisher bei jedem Doppelschritt), Front aufziehen (halten und Linie), Reiteraufprall, Marschstaub, Laub zwischen Kamera und Truppen loest sich auf. Test front_t.

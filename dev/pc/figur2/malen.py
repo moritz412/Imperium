@@ -11,8 +11,10 @@ def ueber(a, b, t):
     return dict(c=mix(a['c'], b['c'], t), h=mix(a['h'], b['h'], t), r=mix(a['r'], b['r'], t), m=mix(a['m'], b['m'], t), k=np.where(hart, b['k'], a['k']))
 def stoff(p, farbe=(.62, .60, .56), toenen=True, saum=None, grob=1., s=0.):
     n = len(p); g = fbm(p, 9, 4, s); f = fbm(p * [1, 1, .22], 260, 2, s + 3); q = fbm(p * [.25, .25, 1], 300, 2, s + 5)
-    v = .86 + .22 * g + .10 * (f - .5) + .08 * (q - .5); c = np.clip(A(*farbe) * v[:, None], 0, 1)
-    h = (f + q - 1) * .0006 * grob; d = np.zeros(n)
+    fa = fbm(p * [1, 1, .16], 34, 3, s + 15); fl_ = ss(.56, .80, fbm(p, 12, 3, s + 17)); ab = ss(.50, .78, fbm(p * [1, 1, .5], 27, 3, s + 19))   # Falten, Flecken, ausgeblichene Stellen (25.12.2026)
+    v = .80 + .24 * g + .16 * (f - .5) + .13 * (q - .5) + .34 * (fa - .5); c = np.clip(A(*farbe) * v[:, None], 0, 1)
+    c = mix(c, c * A(.66, .58, .48), fl_ * .6); c = mix(c, c * 1.13 + .02, ab * .5)
+    h = (f + q - 1) * .0008 * grob + (fa - .5) * .0016; d = np.zeros(n)
     if saum is not None: d = np.clip(1 - (p[:, 2] - saum) / .22, 0, 1) ** 1.6 * (.35 + .9 * fbm(p, 24, 3, s + 9)); c = mix(c, c * A(.62, .52, .42), np.clip(d, 0, .8))
     return M(n, c, h, .93, 0, 1. if toenen else 0.)
 def leder(p, farbe=(.30, .19, .115), s=0.):
@@ -20,7 +22,7 @@ def leder(p, farbe=(.30, .19, .115), s=0.):
     c = A(*farbe) * (.7 + .55 * w + .25 * (g - .5))[:, None]; return M(len(p), c, -.0007 * ss(.25, 0, k) + .0004 * g, .62 + .2 * w)
 def bronze(p, s=0., patina=.45, hell=1.):
     w = fbm(p, 16, 4, s); f = fbm(p, 75, 3, s + 2); kr = ss(.82, .9, fbm(p * [1, 1, .12], 330, 2, s + 6))
-    c = mix(A(.80, .60, .30) * hell, A(.55, .37, .17) * hell, ss(.35, .7, w)); t = patina * ss(.52, .75, f * .6 + w * .45); c = mix(c, A(.30, .33, .24), t); c = c + kr[:, None] * .08
+    c = mix(A(.665, .505, .285) * hell, A(.42, .295, .155) * hell, ss(.35, .7, w)); t = min(1, patina * 1.35) * ss(.52, .75, f * .6 + w * .45); c = mix(c, A(.30, .33, .24), t); c = c + kr[:, None] * .08
     hm = np.sin(fbm(p, 42, 2, s + 8) * 22) * .00025
     return M(len(p), np.clip(c, 0, 1), hm - kr * .0002, .34 + .28 * w + .35 * t, 1 - .55 * t)
 def eisen(p, s=0., rost=.35, hell=1.):
@@ -40,19 +42,29 @@ def kette(u, v, p, s=0., teil=.0105):
         h = np.maximum(h, np.sqrt(np.clip(1 - (d / ww) ** 2, 0, 1)) * (.65 + .35 * neig))
     w = fbm(p, 11, 4, s); c = A(.53, .53, .54) * (.22 + .85 * h * (.75 + .5 * w))[:, None]; c = mix(c, c * A(1.0, .74, .52), ss(.55, .8, fbm(p, 30, 3, s + 3)) * .6)
     return M(len(u), np.clip(c, 0, 1), h * .0022, .42 + .25 * w + .25 * (1 - h), .35 + .6 * h)
-HAUT = {'hell': (.80, .575, .455), 'oliv': (.70, .485, .355), 'braun': (.50, .325, .225), 'dunkel': (.315, .20, .145), 'ost': (.77, .575, .42)}
-def haut(p, n, G, ton='hell', bart=.5, haarf=(.17, .11, .07), alter=.4, s=0.):
+HAUT = {'hell': (.665, .468, .355), 'oliv': (.585, .405, .288), 'braun': (.445, .292, .200), 'dunkel': (.300, .192, .138), 'ost': (.640, .478, .345)}   # 25.12.2026: wettergegerbt statt rosig
+def haut(p, n, G, ton='hell', bart=.5, haarf=(.17, .11, .07), alter=.7, s=0.):
+    alter = max(alter, .7); bart = max(bart, .22)   # Stoppeln statt glatter Wangen
     """G: dict mit Gesichtspunkten (auge, mund, ohr, nase); bemalt den ganzen Koerper"""
     b = A(*HAUT[ton]); w = fbm(p, 22, 4, s); f = fbm(p, 170, 2, s + 4); c = b * (.88 + .2 * w + .1 * (f - .5))[:, None]; h = (f - .5) * .0005; r = .58 + .16 * w
     rot = lambda t: np.clip(t, 0, 1)[:, None] * (b * A(.92, .60, .52) - b) * 1.
     kopf = p[:, 2] > 1.50; x, y, z = np.abs(p[:, 0]), p[:, 1], p[:, 2]; e, mu, ns = G['auge'], G['mund'], G['nase']
     def fl(cx, cy, cz, rx, ry, rz): return np.exp(-(((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 + ((z - cz) / rz) ** 2))
-    c = c + rot(.75 * fl(0, ns[1], ns[2], .016, .03, .016) + .55 * fl(.045, e[1], ns[2] + .004, .022, .06, .02) + .9 * fl(.085, .0, e[2] - .02, .02, .04, .035))
+    c = c + rot(.38 * fl(0, ns[1], ns[2], .016, .03, .016) + .35 * fl(.045, e[1], ns[2] + .004, .022, .06, .02) + .9 * fl(.085, .0, e[2] - .02, .02, .04, .035))
     c = c * (1 - .32 * fl(e[0], e[1], e[2] - .001, .021, .03, .011) - .14 * fl(e[0], e[1], e[2] - .016, .02, .03, .007) * (1 + alter))[:, None]
     vorn = y < mu[1] + .035; lip = np.exp(-((x / .025) ** 4 + ((z - mu[2]) / .0085) ** 4)) * vorn; c = mix(c, b * A(.80, .50, .46), lip * .75); c = c * (1 - .5 * np.exp(-((x / .024) ** 4 + ((z - mu[2]) / .0022) ** 2)) * vorn)[:, None]
+    # Reife (25.12.2026): Stirnfalten, Kraehenfuesse, Nasolabialfalte, hohle Wangen, Sonnenbraeune, Schmutz
+    gz = (y < -.02) & kopf; fz = z - e[2]; wl = np.zeros(len(p)); dl = np.zeros(len(p))
+    for k, zf in enumerate((.036, .045, .054)): u = np.exp(-((fz - zf - .0022 * np.sin(x * 95 + k)) / .0013) ** 2) * ss(.050, .030, x) * gz; dl += u * .8
+    for a_ in (-.35, .0, .35): u = np.exp(-((fz - (x - .046) * a_) / .0011) ** 2) * ss(.043, .048, x) * ss(.064, .055, x) * gz; dl += u * .7
+    nl = .019 + (ns[2] - z) * .50; dl += np.exp(-((x - nl) / .0021) ** 2) * ss(ns[2] + .006, ns[2] - .004, z) * ss(mu[2] - .012, mu[2] - .002, z) * gz * 1.0
+    dl += np.exp(-((x - .0105) / .0012) ** 2) * np.exp(-((fz - .024) / .007) ** 2) * gz * .8   # Zornfalten
+    c = c * (1 - np.clip(dl, 0, 1) * .42 * (.5 + .6 * alter))[:, None]; h = h - np.clip(dl, 0, 1) * .0011
+    c = c * (1 - .20 * fl(.047, e[1] + .02, mu[2] + .016, .017, .05, .022) * gz - .14 * fl(.060, e[1] + .04, e[2] + .012, .016, .05, .022) * gz)[:, None]   # Wangen, Schlaefen
+    br_ = ss(.35, .75, fbm(p, 13, 3, s + 21)); c = mix(c, c * A(.74, .66, .56), br_ * .55 * np.where(kopf, .6, 1.)); po = fbm(p, 620, 2, s + 23); c = c * (1 + .16 * (po - .5))[:, None]; h = h + (po - .5) * .0004
     # Brauen
     bz = e[2] + .0195 + .004 * np.sin(np.clip((x - .012) / .042, 0, 1) * np.pi); br = np.exp(-((z - bz) / .0052) ** 2) * ss(.008, .016, x) * ss(.057, .044, x) * (y < e[1] + .05); bst = fbm(p * [1, 1, .4], 420, 2, s + 7); hf = A(*haarf)
-    c = mix(c, hf * .8, np.clip(br * (.5 + bst), 0, 1) * .9); h = h + br * .0012 * bst
+    c = mix(c, hf * .6, np.clip(br * (.65 + bst), 0, 1) * .95); h = h + br * .0012 * bst
     # Bart
     bg = ss(mu[2] + .021, mu[2] + .006, z) * ss(-.02, -.055, y) * kopf * ss(1.505, 1.53, z); ob = np.exp(-((x / .028) ** 4 + ((z - mu[2] - .0125) / .006) ** 2)) * vorn; koteletten = ss(-.012, -.03, y) * ss(-.075, -.06, y) * ss(e[2] + .01, e[2] - .02, z) * ss(1.51, 1.54, z) * (x > .045)
     bg = np.clip(np.maximum(np.maximum(bg, ob), koteletten) * (1 - lip * .9), 0, 1); st = fbm(p * [1, 1, .35], 380, 2, s + 11)
@@ -62,5 +74,5 @@ def haut(p, n, G, ton='hell', bart=.5, haarf=(.17, .11, .07), alter=.4, s=0.):
     return M(len(p), np.clip(c, 0, 1), h, np.clip(r, .3, 1))
 def auge(p, G, iris=(.24, .17, .10)):
     e = G['auge']; x = np.abs(p[:, 0]); d = np.hypot(x - e[0] + .0005, p[:, 2] - e[2]); v = p[:, 1] < e[1] + .004
-    c = mix(A(.56, .52, .47), A(*iris), ss(.0068, .0056, d) * v); c = mix(c, A(.03, .025, .02), ss(.0032, .0024, d) * v); c = mix(c, c * .45, ss(.0056, .0068, d) * ss(.008, .0068, d) * v)
+    c = mix(A(.43, .39, .345), A(*iris), ss(.0068, .0056, d) * v); c = mix(c, A(.03, .025, .02), ss(.0032, .0024, d) * v); c = mix(c, c * .45, ss(.0056, .0068, d) * ss(.008, .0068, d) * v)
     return M(len(p), c * (1 - .45 * np.clip(ss(e[2] + .001, e[2] + .008, p[:, 2]) + .7 * ss(e[2] - .004, e[2] - .009, p[:, 2]), 0, 1))[:, None], 0, .16)
