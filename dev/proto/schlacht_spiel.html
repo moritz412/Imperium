@@ -3219,7 +3219,8 @@ function festungTick(dt,ab){   // Türme schießen, solange jemand die Stadt ver
   const fe=WA.fest;if(!ab.length&&(fe.turm||fe.tor==='torburg'))return;const feind=U.filter(v=>v.side===angr()&&!gone(v)&&v.state!=='wartet'&&!v.ank);
   if(fe.turm==='schuetzen'||fe.turm==='geschuetz')for(const t of WA.TU){t.z-=dt;if(t.z>0)continue;const F=fe.turm==='schuetzen'?ECHT_FERN.pfeil:GEL.mauer.ep>=3?ECHT_FERN.kanone:ECHT_FERN.bolzen,re=fe.turm==='schuetzen'?78:170;let b=null,bd=re;for(const v of feind){const dd=wandD(v.cz);if(dd>-1.5)continue;const d=Math.hypot(v.cx-t.x,dd)-(fe.turm==='geschuetz'&&(v.art||v.ele)?60:0);if(d<bd){bd=d;b=v;}}
     if(!b){t.z=1.2;continue;}t.z=fe.turm==='schuetzen'?3.2+Math.random()*1.4:F.typ==='kanone'?17+Math.random()*6:11+Math.random()*4;for(let k=0;k<(fe.turm==='schuetzen'?2:1);k++)turmSchuss(t,F,ab[0],b);}
-  for(const t of WA.BA){t.z-=dt;if(t.z>0||!ab.length)continue;let b=null,bd=150;for(const v of feind){const dd=wandD(v.cz);if(dd>-6)continue;const d=Math.hypot(v.cx-t.x,dd-t.d);if(d<bd){bd=d;b=v;}}if(!b){t.z=2;continue;}t.z=22+Math.random()*8;turmSchuss(t,ECHT_FERN.kanone,ab[0],b);}   // Geschütze auf den Bastionen (v372)
+  const bsch=Math.max(0,Math.min(1,+GEL.mauer.schaden||0));   // 25.12.: beschossene Bastionen verlieren Geschütze (ab halber Zerstörung eins, ab 80 % beide) und laden langsamer nach
+  for(const t of WA.BA){t.z-=dt;if(t.z>0||!ab.length||bsch>=.8||bsch>=.5&&t===WA.BA[0])continue;let b=null,bd=150;for(const v of feind){const dd=wandD(v.cz);if(dd>-6)continue;const d=Math.hypot(v.cx-t.x,dd-t.d);if(d<bd){bd=d;b=v;}}if(!b){t.z=2;continue;}t.z=(22+Math.random()*8)*(1+bsch*1.2);turmSchuss(t,ECHT_FERN.kanone,ab[0],b);}   // Geschütze auf den Bastionen (v372)
   WA.feT=(WA.feT||0)-dt;if(WA.feT>0)return;WA.feT=1;const treff=(v,n,w,m)=>{for(let k=0,c=0;k<n*4&&c<n;k++){const id=v.occ[(Math.random()*v.np)|0];if(id<0||sSt[id]>S_KAMPF)continue;c++;sHP[id]-=w;spritzer(sX[id],sZ[id],0,-WA.s,3);ereignis('treffer_fern',sX[id],sZ[id]);if(sHP[id]<=0)sterbeDir(id,0,WA.s,ab[0]||v,1);}v.morale-=m;};
   for(const v of feind){const d=wandD(v.cz);
     if(fe.graben==='pfahl'&&d>-15&&d<-7&&Math.abs(v.cx)>6&&v.curSpeed>.4)treff(v,v.def.reit?2:1,v.def.reit?1.4:.5,v.def.reit?1.6:.3);
@@ -4298,7 +4299,8 @@ function schritt(dt){
     verstTick();punktTick(dt);
     kiAcc+=dt;
     if(kiAcc>=.5){kiAcc=0;for(const u of U){if(LAU&&(LAU.an||u.side===1&&schlachtZ<LAU.bis))continue;if(u.side===1&&KI_IV>.5){u.kiW+=.5;if(u.kiW<KI_IV-1e-6)continue;u.kiW=0;}ki(u);}}
-    if(WA&&stillT>150&&KIS[angr()]&&phase==='schlacht'){ende(angr()===1?'sieg':'niederlage');return;}   // 25.12.: führt der Computer den Sturm und kommt er zweieinhalb Minuten lang nirgends hinein, bricht er ab
+    if(WA){if(WA.kz!==zaehler.kills){WA.kz=zaehler.kills;WA.kT=0;}else WA.kT=(WA.kT||0)+dt;}
+    if(WA&&(stillT>150||WA.kT>170)&&schlachtZ>170&&KIS[angr()]&&phase==='schlacht'){ende(angr()===1?'sieg':'niederlage');return;}   // 25.12.: führt der Computer den Sturm und kommt er zweieinhalb Minuten lang nirgends hinein, bricht er ab
     if(OPT.limit&&schlachtZ>=OPT.limit){   // Zeitgrenze: wer deutlich mehr Soldaten auf dem Feld hat, gewinnt; sonst der Verteidiger (OPT.zeitSieg)
       let m0=0,m1=0;for(const u of U){if(gone(u))continue;if(u.side===0)m0+=u.strength;else m1+=u.strength;}
       ende(m0>m1*1.05?'sieg':m1>m0*1.05?'niederlage':(OPT.zeitSieg||'niederlage'));
