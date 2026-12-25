@@ -518,3 +518,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v392
 - Bastionsgeschuetze nach Schaden (ab 50 Prozent eins, ab 80 beide aus); Abbruch bei 170 s ohne Gefallene; aiBetrieb baut Haefen fuer abgeschnittene Provinzen.
+
+## v393
+- Unerkundetes Land als alte Landkarte (Tuschezeichen im Shader).

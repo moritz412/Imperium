@@ -2,7 +2,7 @@
 'use strict';
 /* Auftrag aus der Kampagne (vorbereitet, noch nicht angeschlossen): window.SEE_AUFTRAG vor dem Laden setzen.
    {ort:'Vor Tarent',seiten:[{name:'Rom',schiffe:[{n:'Aquila',men:1,hull:1}],mut:1},{…}],spieler:0|null}. men, hull, mut als Anteil 0..1. Ergebnis: Nachricht {typ:'seeschlacht',sieg,seiten:[[{n,st,men,hull}]]} an das Elternfenster. */
-const AUF=window.SEE_AUFTRAG||null;
+const AUF=window.SEE_AUFTRAG||(()=>{try{return parent!==window&&parent.SEE_AUFTRAG||null;}catch(e){return null;}})();   // im Spiel: Auftrag vom Elternfenster
 const PI=Math.PI,TAU=PI*2,$=i=>document.getElementById(i),cl=(x,a,b)=>x<a?a:x>b?b:x,mix=(a,b,t)=>a+(b-a)*t,ss=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x);},wrap=a=>{while(a>PI)a-=TAU;while(a<-PI)a+=TAU;return a;};
 const Q=new URLSearchParams(location.search),GR=Q.get('g')||'mittel',HOCH=GR==='hoch',NIED=GR==='niedrig',TEST=Q.has('test'),LZ=Q.get('ep')==='4',MA=Q.get('ep')==='2',RE=Q.get('ep')==='3',OA=Q.get('ep')==='5',EPQ=LZ?'4':RE?'3':MA?'2':OA?'5':'';   // LZ: Zeit der Linienschiffe
 let sd=+(Q.get('saat')||7);const rn=()=>{sd=(sd*16807)%2147483647;return sd/2147483647;};

@@ -16533,6 +16533,7 @@ const RUL_TRAITS={
 // v390 (24.12.): Schlacht: Kaempfer werden sichtbar gezeichnet, verlorene Waffen bleiben liegen; jede Stadt hat ihren eigenen Grundriss
 // v391 (24.12.): Wirtschaft: Computer-Reiche bauen Betriebe, fehlende Waren werden vom Handelspartner geliefert, Schatzkammer zeigt was den Staedten fehlt
 // v392 (24.12.): Sturm auf Bastionen: beschossene Festungen verlieren Geschuetze; haengende Stuerme enden; Computer baut Haefen fuer abgeschnittene Provinzen
+// v393 (24.12.): Unerkundetes Land sieht aus wie eine alte Karte: Pergament, gezeichnete Berge und Baeume
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
@@ -18358,9 +18359,11 @@ function buildShip(f,pi){const c=canBuildShip(f,pi);if(!c.ok)return null;S.fac[f
 function fleetUpk(f){return Math.round((S.fleets||[]).filter(x=>x.f===f).reduce((s,x)=>s+x.n*2,0)*EPOCH_INC[ep()]);}
 function homePort(fl){const W=worldAt(fl.x,fl.z);let best=null,bd=1e9;for(let i=0;i<S.prov.length;i++){const P=S.prov[i];if(P.owner!==fl.f||!(P.b.port>0)||blockaded(i))continue;const h=fleetSeaPos(i);if(worldAt(h.x,h.z)!==W)continue;const d=Math.hypot(h.x-fl.x,h.z-fl.z);if(d<bd){bd=d;best=i;}}return best;}
 function killFleet(fl){for(const id of fl.cargo||[]){const a=getArmy(id);if(a){S.armies.splice(S.armies.indexOf(a),1);if(a.f===S.player)addLog(`${a.name} ist mit ${fl.name} untergegangen.`,true,'bad');}}fl.cargo=[];const i=S.fleets.indexOf(fl);if(i>=0)S.fleets.splice(i,1);}
-function navalBattle(A,D){const pa=fleetPower(A)*rnd(0.85,1.15),pd=fleetPower(D)*rnd(0.85,1.15)*1.05,win=pa>pd,r=win?pd/pa:pa/pd,W=win?A:D,L=win?D:A;
+// erg (25.12.): Ausgang einer selbst geführten Seeschlacht {win,a:[übrig,hp],d:[übrig,hp],gen} statt der Rechnung
+function navalBattle(A,D,erg){const pa=fleetPower(A)*rnd(0.85,1.15),pd=fleetPower(D)*rnd(0.85,1.15)*1.05,win=erg?erg.win:pa>pd,r=win?pd/pa:pa/pd,W=win?A:D,L=win?D:A;
   const res={att:A.f,def:D.f,an:A.n,dn:D.n,p:D.p,win};const wl=Math.round(W.n*(0.08+0.3*r)),ll=Math.max(1,Math.round(L.n*(0.5+0.4*(1-r))));
-  W.n=Math.max(1,W.n-wl);W.hp=Math.max(20,W.hp-Math.round(15+25*r));L.n-=ll;L.hp=Math.max(15,L.hp-40);res.aLost=win?wl:ll;res.dLost=win?ll:wl;
+  if(erg){const an=A.n,dn=D.n;A.n=Math.min(FLEET_MAX,erg.a[0]+(win?erg.gen:0));D.n=Math.min(FLEET_MAX,erg.d[0]+(win?0:erg.gen));if(win&&A.n<1)A.n=1;if(!win&&D.n<1)D.n=1;A.hp=clamp(Math.round(erg.a[1]),15,100);D.hp=clamp(Math.round(erg.d[1]),15,100);res.aLost=Math.max(0,an-erg.a[0]);res.dLost=Math.max(0,dn-erg.d[0]);res.gen=erg.gen;res.selbst=true;}
+  else{W.n=Math.max(1,W.n-wl);W.hp=Math.max(20,W.hp-Math.round(15+25*r));L.n-=ll;L.hp=Math.max(15,L.hp-40);res.aLost=win?wl:ll;res.dLost=win?ll:wl;}
   if(L.n<=0){killFleet(L);res.sunk=true;}else{const h=homePort(L);if(h!=null){const p=fleetSeaPos(h);setFleetPos(L,p.x,p.z);L.mp=0;}else{killFleet(L);res.sunk=true;}}
   W.mp=0;const pl=A.f===S.player||D.f===S.player;addLog(`Seeschlacht bei ${PROV_DEF[res.p].name}: ${FACTIONS[W.f].name} siegt über ${FACTIONS[L.f].name}${res.sunk?', die feindliche Flotte ist vernichtet':''}.`,pl,pl?(W.f===S.player?'good':'bad'):'info');return res;}
 function fleetReveal(fl,pts){if(fl.f!==S.player||!S.known)return 0;let n=0;const W=worldAt(fl.x,fl.z);for(const i of coastList(W)){if(S.known[i]||!isAct(i))continue;const h=fleetSeaPos(i);if(pts.some(q=>Math.hypot(q.x-h.x,q.z-h.z)<3.2)){S.known[i]=true;n++;}}if(n){try{applyKnown();refreshOwnership();}catch(e){}}return n;}
@@ -18372,7 +18375,7 @@ function moveFleetTo(fl,x,z,opt){opt=opt||{};fleetInit(fl);if(fl.mp<=0.05)return
   for(let d=0.15;d<=reach;d+=0.15){const q=pathAt(path.pts,d),e=enemyFleetNear(fl,q.x,q.z,ENGAGE_R);if(e&&!(d<0.5&&Math.hypot(e.x-fl.x,e.z-fl.z)<ENGAGE_R)){stop=d;foe=e;break;}}
   const trail=pathCut(path.pts,stop),end=trail[trail.length-1];fl.anim=trail;setFleetPos(fl,end.x,end.z);fl.mp=Math.max(0,fl.mp-stop);
   fl.goal=(!foe&&path.cost>reach+0.05&&fl.f===S.player)?{x,z}:null;try{fleetReveal(fl,trail);}catch(e){}
-  if(foe)return navalBattle(fl,foe);
+  if(foe)return opt.wahl&&seeGeht()?{moved:true,see:foe}:navalBattle(fl,foe);
   for(let pi=0;pi<S.prov.length;pi++){if(!blockaded(pi))continue;const b=blockerOf(pi);if(b===fl&&(S.prov[pi].owner===S.player||fl.f===S.player)&&fl.blk!==pi){fl.blk=pi;addLog(`${fl.name} (${FACTIONS[fl.f].name}) blockiert den Hafen von ${PROV_DEF[pi].name}.`,true,fl.f===S.player?'good':'bad');}}
   return{moved:true,arrived:!fl.goal};}
 function oceanRoutesFor(fl){const o=[];if(!TRANS[ep()].ocean||fl.p==null)return o;const th=PCENTER[fl.p].th;
@@ -18523,7 +18526,7 @@ function onFleetChip(id){if(!S||busy)return;const fl=(S.fleets||[]).find(x=>x.id
 function fleetSailTap(fl,x,z,foe){if(!fl||fl.f!==S.player)return;
   const id=pidAt(x,z);if(id!==SEA&&id<NOPB&&!foe){const h=fleetSeaPos(id);if(coastal(id)){x=h.x;z=h.z;}else{toast('Kein Zugang zum Meer.');return;}}
   if(UI.fpv&&Math.hypot(UI.fpv.x-x,UI.fpv.z-z)<0.5){UI.fpv=null;fleetPreview(null);if(fl.mp<=0.05){toast('Keine Bewegung mehr in dieser Runde. Das Ziel bleibt gespeichert.');fl.goal={x,z};refresh();return;}
-    fl.ocean=null;const r=moveFleetTo(fl,x,z);AUDIO.sfx('sail');if(!r){toast('Dorthin gibt es keinen Seeweg.');return;}UI.sel=fl.p;UI.mode=fl.mp>0.3&&!fl.goal?'fsail':'fleet';refresh();if(r.p!=null)showNaval(r);landHint(fl);refresh();return;}
+    fl.ocean=null;const r=moveFleetTo(fl,x,z,{wahl:true});AUDIO.sfx('sail');if(!r){toast('Dorthin gibt es keinen Seeweg.');return;}UI.sel=fl.p;UI.mode=fl.mp>0.3&&!fl.goal?'fsail':'fleet';refresh();if(r.see){seeWahl(fl,r.see);return;}if(r.p!=null)showNaval(r);landHint(fl);refresh();return;}
   const path=fleetPreview(fl,x,z);if(!path){toast('Dorthin gibt es keinen Seeweg.');return;}UI.fpv={x,z};AUDIO.sfx('click');
   const turns=path.cost<=fl.mp?0:Math.ceil((path.cost-fl.mp)/fleetRange(fl));toast(`${foe?'Angriff auf '+foe.name+' · ':''}Strecke ${path.cost.toFixed(1)} · ${turns?`Ankunft in ${turns} ${turns===1?'Runde':'Runden'}`:'diese Runde'} · nochmal tippen zum Segeln`);}
 function fleetSheetHtml(){const fl=(S.fleets||[]).find(x=>x.id===UI.fleet);if(!fl)return null;fleetInit(fl);const mine=fl.f===S.player,T=SHIP_T[clamp(fl.e,0,4)],P=S.prov[fl.p],hp=homePort(fl),inPort=hp!=null&&Math.hypot(fleetSeaPos(hp).x-fl.x,fleetSeaPos(hp).z-fl.z)<0.9;
@@ -18553,8 +18556,22 @@ function fleetSheetHtml(){const fl=(S.fleets||[]).find(x=>x.id===UI.fleet);if(!f
   for(const o of S.fleets){if(o.f===fl.f||!atWar(fl.f,o.f)||o.x==null)continue;const d=Math.hypot(o.x-fl.x,o.z-fl.z);if(d>fl.mp*1.3||!isKnown(o.p))continue;const[t,cc]=oddsText(fleetPower(fl)/Math.max(1,fleetPower(o)));Q.push({foe:o,d,tag:`Seeschlacht · ${t}`,cls:cc});}
   Q.sort((a,b)=>a.d-b.d);if(Q.length&&fl.mp>0.05)h+=`<h3>Ziele in der Nähe</h3><div class="list">${Q.slice(0,10).map(x=>x.foe?`<button class="arow" data-act="fattack" data-id="${x.foe.id}"><span class="crest" style="${cst(x.foe.f)}"></span><span class="nm"><b>${esc(x.foe.name)}</b><small>${esc(FACTIONS[x.foe.f].name)} · <span style="color:${x.cls}">${x.tag}</span></small></span><span class="pw num">${x.d.toFixed(1)}</span></button>`:`<button class="arow" data-act="fport" data-p="${x.j}"><span class="crest" style="${cst(S.prov[x.j].owner)}"></span><span class="nm"><b>Hafen ${esc(PROV_DEF[x.j].name)}</b><small>${esc(FACTIONS[S.prov[x.j].owner].name)} · ${x.tag}</small></span><span class="pw num">${x.d.toFixed(1)}</span></button>`).join('')}</div>`;
   return h;}
+/* Seeschlacht selbst führen (25.12., Probe): eigene Seite staedte/see/ im Rahmen, Auftrag über window.SEE_AUFTRAG, Ergebnis per Nachricht. Nur wo die Seite erreichbar ist (Web-App) */
+const seeGeht=()=>!S.mp&&(window.IMP_ENV==='pwa'||/^(localhost|127\.)/.test(location.hostname));
+function seeWahl(A,D){const f=S.player,[t,cc]=oddsText(fleetPower(A)/Math.max(1,fleetPower(D))),aus=()=>{const r=navalBattle(A,D);refresh();showNaval(r);refresh();};
+  showModal(`${heroHtml('naval_win',S.turn+'_'+D.id,false)}<h2>Feindliche Flotte voraus</h2><p class="sub">${esc(D.name||'Flotte')} · ${esc(FACTIONS[D.f].name)} · <span style="color:${cc}">${t}</span></p><p>${A.n} ${A.n===1?'Schiff':'Schiffe'} gegen ${D.n}.</p>`,[{label:'Selbst führen (Probe)',cls:'primary',fn:()=>seeStart(A,D,aus)},{label:'Kapitäne kämpfen lassen',fn:aus}]);}
+function seeStart(A,D,aus){const e=ep(),ost=x=>/chines|japan|korea|suedost/.test(facCul(x)),q=e>=2&&ost(A.f)&&ost(D.f)?'5':e>=2?String(e):'',seite=fl=>{const k=Math.min(10,fl.n);return{name:FACTIONS[fl.f].name,mut:1,schiffe:Array.from({length:k},(_,i)=>({n:`${FACTIONS[fl.f].name} ${roman(i+1)}`,men:clamp(.5+fl.hp/200,.4,1),hull:clamp(fl.hp/100,.35,1)}))};};
+  const an=A.n,dn=D.n;window.SEE_AUFTRAG={ort:`Vor ${PROV_DEF[D.p]?PROV_DEF[D.p].city||PROV_DEF[D.p].name:'der Küste'}`,spieler:0,seiten:[seite(A),seite(D)]};
+  const h=document.createElement('div');h.id='seeRahmen';h.style.cssText='position:fixed;inset:0;z-index:9000;background:#39464c';const g=GFX.q==='leicht'?'niedrig':GFX.q==='hoch'?'hoch':'mittel';h.innerHTML=`<iframe src="staedte/see/index.html?g=${g}&saat=${S.turn*37+D.id}${q?'&ep='+q:''}" title="Seeschlacht" allow="autoplay; fullscreen" style="border:0;width:100%;height:100%"></iframe>`;document.body.appendChild(h);
+  let erg=null,fertig=false;try{AUDIO.pause&&AUDIO.pause();}catch(x){}
+  const weg=()=>{fertig=true;removeEventListener('message',hoer);h.remove();window.SEE_AUFTRAG=null;needRender=3;},notfall=setTimeout(()=>{if(!fertig&&!h.dataset.da){weg();toast('Die Seeschlacht ließ sich nicht laden. Die Kapitäne kämpfen allein.');aus();}},45000);
+  h.querySelector('iframe').addEventListener('load',()=>{try{if(h.querySelector('iframe').contentDocument.getElementById('start'))h.dataset.da=1;}catch(x){}});
+  function hoer(ev){if(ev.source!==h.querySelector('iframe').contentWindow||!ev.data)return;if(ev.data.typ==='seeschlacht'){erg=ev.data;return;}if(ev.data.typ!=='seeschlacht-zurueck'||fertig)return;clearTimeout(notfall);weg();if(!erg){aus();return;}
+    const zaehl=(L,n)=>{const da=L.filter(s=>s.st==='da'),k=L.length,rest=Math.round(da.length/k*n);return[rest,da.length?da.reduce((s,x)=>s+(x.hull*.65+x.men*.35)*100,0)/da.length:15];},gen=erg.seiten[erg.sieg?1:0].filter(s=>s.st==='genommen').length;
+    const r=navalBattle(A,D,{win:erg.sieg,a:zaehl(erg.seiten[0],an),d:zaehl(erg.seiten[1],dn),gen});refresh();showNaval(r);refresh();}
+  addEventListener('message',hoer);}
 function showNaval(res){if(!res||!res.p&&res.p!==0)return;const me=res.att===S.player?'att':'def',won=(me==='att')===res.win;AUDIO.sfx(won?'win':'horn');
-  showModal(`${heroHtml(won?'naval_win':'naval_lose',S.turn+'_'+res.p,false)}<h2>Seeschlacht bei ${esc(PROV_DEF[res.p].name)}</h2><p class="sub">${won?'Sieg':'Niederlage'}</p><div class="vs"><div><div class="who"><span class="crest" style="${cst(res.att)}"></span>${esc(FACTIONS[res.att].name)}</div><dl><dt>Schiffe</dt><dd>${res.an}</dd><dt>Verloren</dt><dd>${res.aLost}</dd></dl></div><div><div class="who"><span class="crest" style="${cst(res.def)}"></span>${esc(FACTIONS[res.def].name)}</div><dl><dt>Schiffe</dt><dd>${res.dn}</dd><dt>Verloren</dt><dd>${res.dLost}</dd></dl></div></div>${res.sunk?'<p class="note">Die unterlegene Flotte ist vernichtet.</p>':'<p class="note">Die unterlegene Flotte zieht sich in ihren Heimathafen zurück.</p>'}`,[{label:'Weiter',cls:'primary'}]);}
+  showModal(`${heroHtml(won?'naval_win':'naval_lose',S.turn+'_'+res.p,false)}<h2>Seeschlacht bei ${esc(PROV_DEF[res.p].name)}</h2><p class="sub">${won?'Sieg':'Niederlage'}</p><div class="vs"><div><div class="who"><span class="crest" style="${cst(res.att)}"></span>${esc(FACTIONS[res.att].name)}</div><dl><dt>Schiffe</dt><dd>${res.an}</dd><dt>Verloren</dt><dd>${res.aLost}</dd></dl></div><div><div class="who"><span class="crest" style="${cst(res.def)}"></span>${esc(FACTIONS[res.def].name)}</div><dl><dt>Schiffe</dt><dd>${res.dn}</dd><dt>Verloren</dt><dd>${res.dLost}</dd></dl></div></div>${res.sunk?'<p class="note">Die unterlegene Flotte ist vernichtet.</p>':'<p class="note">Die unterlegene Flotte zieht sich in ihren Heimathafen zurück.</p>'}${res.gen?`<p class="note">${res.gen} ${res.gen===1?'Schiff wurde':'Schiffe wurden'} geentert und fahren jetzt unter neuer Flagge.</p>`:''}`,[{label:'Weiter',cls:'primary'}]);}
 
 /* ===================== KAMPF (automatisch berechnet) ===================== */
 function applyLoss(a,frac){frac*=1+genFx(a,'loss');
@@ -22342,11 +22359,19 @@ const TF=STIMMUNG+`uniform sampler2D map,pid,pal,det,aux,bod,luft,berg;uniform f
   vec4 dispAt(float i){return texture2D(pal,vec2((i+0.5)/1024.0,0.5));}
   vec4 regAt(float i){return texture2D(pal,vec2((i+0.5)/1024.0,0.83333));}
   vec3 locked(vec3 c){float l=dot(c,vec3(0.3,0.59,0.11));return mix(vec3(0.80,0.71,0.55)*(0.32+1.0*l)*vec3(0.46,0.47,0.52),vec3(0.16,0.17,0.2),0.18);}
+  float gT=0.01;float str_(vec2 p,vec2 a,vec2 b,float w){vec2 d=b-a;float h=clamp(dot(p-a,d)/dot(d,d),0.0,1.0);float e=length(p-a-d*h),aa=gT;return 1.0-smoothstep(w-aa,w+aa,e);}
+  // Unerkundetes Land wie auf alten Karten: gezeichnete Berge und Bäumchen in Tusche (25.12.)
+  float tusche(vec2 w,float y){float R=0.0,fw=fwidth(w.y);for(int k=0;k<2;k++){float s=k==0?0.62:0.44;vec2 o=k==0?vec2(0.0):vec2(0.31,0.17),c=floor((w+o)/s),p=fract((w+o)/s)-0.5;float h=fract(sin(dot(c,vec2(12.9898,78.233))+float(k)*7.7)*43758.5453),h2=fract(h*37.7);
+      gT=fw/s*1.1+0.004;p-=vec2(h-0.5,h2-0.5)*0.40;p.y=-p.y;p+=(vec2(texture2D(bod,w*0.83).r,texture2D(bod,w*0.83+0.37).r)-0.5)*0.13;p*=1.0+0.55*fract(h*91.3);float da=texture2D(bod,(c+0.5)*0.137).r;
+      if(k==0){if(y>0.20&&da>0.46&&h>0.22){float m=0.10+0.13*h2,b=0.19+0.09*h;float a=max(max(str_(p,vec2(-b,-m*0.8),vec2(-b*0.35,m*0.35),0.007),str_(p,vec2(-b*0.35,m*0.35),vec2(0.0,m),0.007)),max(str_(p,vec2(0.0,m),vec2(b*0.45,m*0.05),0.015),str_(p,vec2(b*0.45,m*0.05),vec2(b*1.1,-m*0.9),0.011)));for(int i=1;i<4;i++){float t=float(i)*0.25;vec2 q=mix(vec2(0.0,m),vec2(b*1.05,-m*0.9),t);a=max(a,0.6*str_(p,q,q+vec2(-0.05-0.03*h2,-0.07-0.05*t),0.006));}R=max(R,a);}}
+      else if(y<0.26&&da>0.47&&h2>0.35){float r=length((p-vec2(0.0,0.05))*vec2(1.0,0.85)),aa=gT,a=(1.0-smoothstep(0.014,0.014+aa,abs(r-0.088)));a=max(a,str_(p,vec2(0.0,-0.05),vec2(0.0,-0.15),0.013));a=max(a,0.6*(1.0-smoothstep(0.06,0.06+aa,r))*step(0.0,p.x)*step(0.45,fract(p.y*26.0)));R=max(R,a*0.85);}}
+    return R*(1.0-smoothstep(0.020,0.060,fw));}
   vec3 parch(vec3 c,float g){float l=dot(c,vec3(0.3,0.59,0.11));float f=texture2D(bod,vW.xz*0.27).r*0.5+texture2D(bod,vW.xz*1.9).r*0.5;
-    vec3 q=vec3(0.62,0.545,0.42)*(0.80+0.30*f)*(0.80+0.30*smoothstep(0.15,0.75,l));
+    vec3 q=vec3(0.67,0.57,0.415)*(0.72+0.42*f)*(0.84+0.24*smoothstep(0.15,0.75,l));float f2=texture2D(bod,vW.xz*0.071+0.31).r;q*=mix(vec3(0.80,0.74,0.64),vec3(1.06,1.04,1.0),smoothstep(0.34,0.60,f2));   // altes Papier: Flecken und Vergilbung
+
     float sl=1.0-normalize(vN).y,hv=vW.y*11.0,hf=fwidth(hv)+1e-4,ln=1.0-smoothstep(0.55,1.5,abs(fract(hv)-0.5)/hf);
     float sch=smoothstep(0.02,0.11,sl)*step(0.0,dot(normalize(vN).xz,vec2(1.0,-0.25)))*(0.5+0.5*sin((vW.x*0.9+vW.z)*46.0+f*5.0));
-    return mix(q,vec3(0.23,0.17,0.11),clamp(ln*0.34*smoothstep(0.012,0.05,sl)+sch*0.26,0.0,0.6));}
+    return mix(q,vec3(0.20,0.135,0.08),max(clamp(ln*0.34*smoothstep(0.012,0.05,sl)+sch*0.26,0.0,0.6),tusche(vW.xz,vW.y)*0.78));}
   float grat(vec2 p){float a=clamp((texture2D(det,p*0.0165).r-0.50)*3.6,0.0,1.0),b=clamp((texture2D(det,p.yx*0.037+0.3).r-0.50)*3.6,0.0,1.0),c=clamp((texture2D(det,p*0.083+0.6).r-0.50)*3.6,0.0,1.0);a=a*a*(3.0-2.0*a);b=b*b*(3.0-2.0*b);a=1.0-abs(2.0*a-1.0);b=1.0-abs(2.0*b-1.0);c=1.0-abs(2.0*c-1.0);return a*a*0.60+b*b*(0.18+0.30*a)+c*0.13;}
   float gO=-1.0;float bsd(vec2 uv,float P,float dC){vec4 q=texture2D(pid,uv);float i2=floor(q.r*255.0+0.5)+floor(q.g*255.0+0.5)*256.0;if(i2>65533.5)return dC;float d2=texture2D(aux,uv).r*9.0-1.0;if(abs(i2-P)<0.5)return d2;gO=i2;return -d2;}
   void main(){
@@ -22533,7 +22558,7 @@ const TF=STIMMUNG+`uniform sampler2D map,pid,pal,det,aux,bod,luft,berg;uniform f
       else{
         vec4 p=palAt(own),dp=dispAt(own);float st=floor(p.a*255.0+0.5);
         if(st>8.5){c2=locked(pc);}
-        else if(st<0.5){c2=parch(pc,g);if(id<65527.5&&nb<65527.5&&palAt(nb).a>0.002&&palAt(nb).a<0.034){float aa=max(fwidth(dd)*0.8,0.04);float wU=clamp(1.6*fwidth(dd),0.10,0.34);c2=mix(c2,vec3(0.17,0.13,0.09),0.62*(1.0-smoothstep(wU-aa,wU+aa,dd)));c2*=1.0-0.16*(1.0-smoothstep(0.0,2.2,dd));}}
+        else if(st<0.5){c2=parch(pc,g);{float wl=cd>0.0&&cd<4.2?1.0-smoothstep(0.10,0.10+fwidth(cd)*1.4,abs(fract(cd*0.72+0.35)-0.5)*1.39):0.0;c2=mix(c2,vec3(0.20,0.135,0.08),wl*0.42*(1.0-cd/4.2));c2*=1.0-0.22*(1.0-smoothstep(0.0,3.5,abs(cd)));}if(id<65527.5&&nb<65527.5&&palAt(nb).a>0.002&&palAt(nb).a<0.034){float aa=max(fwidth(dd)*0.8,0.04);float wU=clamp(1.6*fwidth(dd),0.10,0.34);c2=mix(c2,vec3(0.17,0.13,0.09),0.62*(1.0-smoothstep(wU-aa,wU+aa,dd)));c2*=1.0-0.16*(1.0-smoothstep(0.0,2.2,dd));}}
         else{
           c2=mix(c2,dp.a>0.3?dp.rgb*(0.45+0.75*g):c2*0.6+dp.rgb*0.55,dp.a*(1.0-0.75*kueste));c2*=0.95+0.1*fract(sin(own*12.9898)*43758.5453);
           if(st>1.5&&st<2.5){c2=mix(c2,vec3(0.95,0.93,0.86),0.05);float pz=fwidth(dd),bw=clamp(5.0*pz,0.12,1.6),gw=clamp(26.0*pz,0.5,4.2),dr=min(dd,max(cd,0.0));c2=mix(c2,vec3(0.93,0.80,0.50),max((1.0-smoothstep(bw*0.6,bw,dr))*0.9,(1.0-smoothstep(0.0,gw,dr))*0.34)*(0.92+0.08*sin(time*2.4)));}
@@ -27242,7 +27267,7 @@ $('#shBody').addEventListener('click',e=>{
   else if(act==='fexplore'){const fl=(S.fleets||[]).find(x=>x.id===UI.fleet);if(fl){const n=fleetExplore(fl);AUDIO.sfx('march');toast(n?`${fl.name} hat ${n} Provinzen erkundet`:'Nichts Neues in Reichweite');refresh();}}
   else if(act==='fsail'){const fl=(S.fleets||[]).find(x=>x.id===UI.fleet);if(fl){UI.mode='fsail';UI.fpv=null;$('#sheet').classList.add('collapsed');toast('Ziel auf dem Meer antippen, zum Bestätigen nochmal tippen.');refresh();}}
   else if(act==='fport'){const fl=(S.fleets||[]).find(x=>x.id===UI.fleet);if(fl){const r=moveFleet(fl,+b.dataset.p);AUDIO.sfx('march');if(!r)toast('Dorthin gibt es keinen Seeweg.');UI.sel=fl.p;refresh();if(r&&r.p!=null)showNaval(r);landHint(fl);}}
-  else if(act==='fattack'){const fl=(S.fleets||[]).find(x=>x.id===UI.fleet),o=(S.fleets||[]).find(x=>x.id===+b.dataset.id);if(fl&&o){const r=moveFleetTo(fl,o.x,o.z);AUDIO.sfx('horn');if(!r)toast('Dorthin gibt es keinen Seeweg.');UI.sel=fl.p;refresh();if(r&&r.p!=null)showNaval(r);}}
+  else if(act==='fattack'){const fl=(S.fleets||[]).find(x=>x.id===UI.fleet),o=(S.fleets||[]).find(x=>x.id===+b.dataset.id);if(fl&&o){const r=moveFleetTo(fl,o.x,o.z,{wahl:true});AUDIO.sfx('horn');if(!r)toast('Dorthin gibt es keinen Seeweg.');UI.sel=fl.p;refresh();if(r&&r.see)seeWahl(fl,r.see);else if(r&&r.p!=null)showNaval(r);}}
   else if(act==='embark2'){const a=getArmy(+b.dataset.a),fl=(S.fleets||[]).find(x=>x.id===+b.dataset.id);doEmbark(a,fl);}
   else if(act==='land'){const a=getArmy(+b.dataset.a),fl=(S.fleets||[]).find(x=>x.cargo&&x.cargo.includes(+b.dataset.a));const pi=+b.dataset.p;if(a&&fl)doLand(a,fl,pi);}
   else if(act==='stance'&&(()=>{const a=getArmy(UI.army);return a&&a.f===S.player&&a.st==='belagern'&&b.dataset.s!=='belagern'&&siegeAt(a.sieg);})()){const a=getArmy(UI.army),s=b.dataset.s;showModal(`<h2>Belagerung abbrechen?</h2><p>Eine neue Haltung beendet die Belagerung von ${esc(PROV_DEF[a.sieg].name)}. Der Fortschritt geht verloren.</p>`,[{label:'Weiter belagern',cls:'primary'},{label:'Abbrechen und wechseln',fn:()=>{setStance(a,s);refresh();}}]);}
