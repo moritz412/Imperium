@@ -1,0 +1,280 @@
+# Quellen der Geräusche
+
+Alle Aufnahmen stammen von Freesound, bezogen über den Datensatz FSD50K (huggingface.co/datasets/Fhrozen/FSD50k). Lizenz je Clip laut FSD50K-Metadaten. Bearbeitet: geschnitten, geschichtet, Tonhöhe, Filter, Hall, Pegel.
+CC-BY verlangt Namensnennung; CC-BY-NC nur nicht kommerziell (unten gekennzeichnet).
+
+## Je Datei (s_<name>.mp3 und <name>.ogg)
+
+- klirren_1: 326838 (CC0)
+- klirren_2: 326802 (CC0)
+- klirren_3: 321889 (CC0)
+- klirren_4: 326841 (CC0)
+- klirren_5: 321889 (CC0)
+- klirren_6: 326850 (CC0)
+- klirren_7: 260626 (CC-BY)
+- klirren_8: 326848 (CC0)
+- schild_1: 193873 (CC0), 321889 (CC0), 66397 (CC0)
+- schild_2: 104001 (CC0), 326841 (CC0), 79391 (CC0)
+- schild_3: 190027 (CC-BY), 193869 (CC0), 321889 (CC0)
+- schild_4: 193873 (CC0), 326850 (CC0), 395282 (CC0)
+- schild_5: 104001 (CC0), 193871 (CC0), 260626 (CC-BY)
+- schild_6: 193869 (CC0), 326848 (CC0), 66397 (CC0)
+- schild_dumpf_1: 346694 (CC0), 79391 (CC0)
+- schild_dumpf_2: 190027 (CC-BY), 346693 (CC0)
+- schild_dumpf_3: 193873 (CC0), 346692 (CC0)
+- schild_dumpf_4: 104001 (CC0), 232358 (CC-BY)
+- schild_dumpf_5: 183602 (CC-BY), 193869 (CC0)
+- schild_dumpf_6: 232358 (CC-BY), 395282 (CC0)
+- schildstoss_1: 104001 (CC0), 263610 (CC-BY), 346694 (CC0), 350604 (CC0), 427972 (CC0), 66397 (CC0)
+- schildstoss_2: 193869 (CC0), 256603 (CC0), 263604 (CC-BY), 346693 (CC0), 350604 (CC0), 79391 (CC0)
+- schildstoss_3: 190027 (CC-BY), 340576 (CC0), 346692 (CC0), 350604 (CC0), 395282 (CC0), 427972 (CC0)
+- schildstoss_4: 193871 (CC0), 193873 (CC0), 232358 (CC-BY), 256603 (CC0), 340576 (CC0), 350604 (CC0)
+- speer_1: 190027 (CC-BY), 232358 (CC-BY), 326850 (CC0), 394181 (CC0)
+- speer_2: 183602 (CC-BY), 193873 (CC0), 260626 (CC-BY), 394181 (CC0)
+- speer_3: 104001 (CC0), 232358 (CC-BY), 326848 (CC0), 394181 (CC0)
+- speer_4: 193869 (CC0), 344131 (CC-BY), 346695 (CC0), 394181 (CC0)
+- treffer_1: 346694 (CC0), 427972 (CC0), 66397 (CC0)
+- treffer_2: 256603 (CC0), 346693 (CC0), 79391 (CC0)
+- treffer_3: 190027 (CC-BY), 346692 (CC0), 427972 (CC0)
+- treffer_4: 193873 (CC0), 232358 (CC-BY), 256603 (CC0)
+- treffer_5: 104001 (CC0), 183602 (CC-BY), 427972 (CC0)
+- treffer_6: 193869 (CC0), 232358 (CC-BY), 256603 (CC0)
+- tod_1: 346692 (CC0), 381943 (CC-BY)
+- tod_2: 232358 (CC-BY), 381944 (CC-BY)
+- tod_3: 183602 (CC-BY), 243376 (CC0)
+- tod_4: 220289 (CC-BY), 232358 (CC-BY)
+- tod_5: 346695 (CC0), 85554 (CC-BY)
+- tod_6: 187136 (CC0), 243380 (CC0)
+- koerperfall_1: 183602 (CC-BY), 263610 (CC-BY), 346694 (CC0)
+- koerperfall_2: 232358 (CC-BY), 263604 (CC-BY), 346693 (CC0)
+- koerperfall_3: 340576 (CC0), 346692 (CC0), 346695 (CC0)
+- koerperfall_4: 187136 (CC0), 232358 (CC-BY), 340576 (CC0)
+- koerperfall_5: 183602 (CC-BY), 232358 (CC-BY), 340574 (CC0)
+- koerperfall_6: 189224 (CC0), 232358 (CC-BY), 346694 (CC0)
+- koerperfall_7: 189224 (CC0), 346693 (CC0), 346695 (CC0)
+- koerperfall_8: 187136 (CC0), 263610 (CC-BY), 346692 (CC0)
+- aechz_1: 427972 (CC0)
+- aechz_2: 256603 (CC0)
+- aechz_3: 427972 (CC0)
+- aechz_4: 256603 (CC0)
+- aechz_5: 427972 (CC0)
+- aechz_6: 256603 (CC0)
+- aechz_7: 427972 (CC0)
+- aechz_8: 427972 (CC0)
+- ruf_nah_1: 323079 (CC-BY)
+- ruf_nah_2: 323080 (CC-BY)
+- ruf_nah_3: 323081 (CC-BY)
+- ruf_nah_4: 323082 (CC-BY)
+- ruf_nah_5: 323083 (CC-BY)
+- ruf_nah_6: 323084 (CC-BY)
+- kriegsgeschrei_1: 214147 (CC0), 221548 (CC0), 222589 (CC0), 249807 (CC0), 316645 (CC0), 323079 (CC-BY), 323080 (CC-BY), 323082 (CC-BY), 323083 (CC-BY), 346689 (CC0), 402645 (CC-BY)
+- kriegsgeschrei_2: 130568 (CC0), 157018 (CC-BY), 221548 (CC0), 222589 (CC0), 323079 (CC-BY), 323080 (CC-BY), 323082 (CC-BY), 323083 (CC-BY), 323084 (CC-BY), 400587 (CC0), 402645 (CC-BY)
+- kriegsgeschrei_3: 157018 (CC-BY), 221548 (CC0), 264377 (CC0), 316645 (CC0), 323079 (CC-BY), 323080 (CC-BY), 323082 (CC-BY), 323083 (CC-BY), 323084 (CC-BY), 346685 (CC0), 402645 (CC-BY)
+- kriegsgeschrei_4: 221548 (CC0), 222589 (CC0), 249807 (CC0), 323079 (CC-BY), 323080 (CC-BY), 323081 (CC-BY), 323082 (CC-BY), 323084 (CC-BY), 346689 (CC0), 365132 (CC0), 402645 (CC-BY)
+- anfeuern_jubel_1: 323079 (CC-BY), 323084 (CC-BY), 346685 (CC0), 365132 (CC0)
+- anfeuern_jubel_2: 157018 (CC-BY), 323080 (CC-BY), 346689 (CC0), 400586 (CC0)
+- sieg_jubel_1: 130568 (CC0), 214147 (CC0), 221548 (CC0), 249807 (CC0), 316645 (CC0), 323079 (CC-BY), 323081 (CC-BY), 323082 (CC-BY), 346689 (CC0), 400586 (CC0), 400587 (CC0)
+- sieg_jubel_2: 130568 (CC0), 221548 (CC0), 222589 (CC0), 249807 (CC0), 264377 (CC0), 316645 (CC0), 323079 (CC-BY), 323080 (CC-BY), 323082 (CC-BY), 346685 (CC0), 400587 (CC0), 99636 (CC-BY)
+- feldherr_ruf_1: 323080 (CC-BY)
+- feldherr_ruf_2: 323082 (CC-BY)
+- feldherr_ruf_3: 157018 (CC-BY)
+- masse_fern_1: 157018 (CC-BY), 214147 (CC0), 221548 (CC0), 222589 (CC0), 249807 (CC0), 323080 (CC-BY), 323081 (CC-BY), 323082 (CC-BY), 323084 (CC-BY), 346689 (CC0)
+- masse_fern_2: 130568 (CC0), 157018 (CC-BY), 221548 (CC0), 222589 (CC0), 249807 (CC0), 316645 (CC0), 323081 (CC-BY), 323082 (CC-BY), 323083 (CC-BY), 323084 (CC-BY), 400587 (CC0), 402645 (CC-BY)
+- gedraenge_tief_1: 104001 (CC0), 183602 (CC-BY), 187136 (CC0), 190027 (CC-BY), 193869 (CC0), 193871 (CC0), 193873 (CC0), 232358 (CC-BY), 243380 (CC0), 256603 (CC0), 260626 (CC-BY), 263604 (CC-BY), 263610 (CC-BY), 321889 (CC0), 326802 (CC0), 326838 (CC0), 340574 (CC0), 340576 (CC0), 346692 (CC0), 346695 (CC0), 381943 (CC-BY), 395282 (CC0), 427972 (CC0), 66397 (CC0), 79391 (CC0)
+- gedraenge_tief_2: 104001 (CC0), 183602 (CC-BY), 189224 (CC0), 190027 (CC-BY), 193869 (CC0), 193871 (CC0), 193873 (CC0), 232358 (CC-BY), 256603 (CC0), 260626 (CC-BY), 263604 (CC-BY), 263610 (CC-BY), 321889 (CC0), 326795 (CC0), 326841 (CC0), 340574 (CC0), 340576 (CC0), 346693 (CC0), 346695 (CC0), 381944 (CC-BY), 395282 (CC0), 427972 (CC0), 66397 (CC0), 79391 (CC0), 85554 (CC-BY)
+- gedraenge_tief_3: 104001 (CC0), 187136 (CC0), 189224 (CC0), 190027 (CC-BY), 193869 (CC0), 193871 (CC0), 193873 (CC0), 232358 (CC-BY), 243376 (CC0), 256603 (CC0), 263604 (CC-BY), 263610 (CC-BY), 321889 (CC0), 326802 (CC0), 326838 (CC0), 326850 (CC0), 340576 (CC0), 346692 (CC0), 346693 (CC0), 381943 (CC-BY), 395282 (CC0), 427972 (CC0), 66397 (CC0), 79391 (CC0)
+- kampflaerm_nah_1: 104001 (CC0), 183602 (CC-BY), 187136 (CC0), 189224 (CC0), 190027 (CC-BY), 193869 (CC0), 193871 (CC0), 193873 (CC0), 243380 (CC0), 256603 (CC0), 260626 (CC-BY), 263604 (CC-BY), 263610 (CC-BY), 321889 (CC0), 326795 (CC0), 326802 (CC0), 326838 (CC0), 326848 (CC0), 326850 (CC0), 340574 (CC0), 340576 (CC0), 346692 (CC0), 346693 (CC0), 346695 (CC0), 395282 (CC0), 427972 (CC0), 66397 (CC0), 79391 (CC0), 85554 (CC-BY)
+- kampflaerm_nah_2: 104001 (CC0), 183602 (CC-BY), 189224 (CC0), 190027 (CC-BY), 193869 (CC0), 193871 (CC0), 193873 (CC0), 232358 (CC-BY), 243380 (CC0), 256603 (CC0), 263604 (CC-BY), 263610 (CC-BY), 321889 (CC0), 326795 (CC0), 326838 (CC0), 326841 (CC0), 326848 (CC0), 340576 (CC0), 344131 (CC-BY), 346693 (CC0), 346694 (CC0), 381944 (CC-BY), 395282 (CC0), 427972 (CC0), 66397 (CC0)
+- kampflaerm_nah_3: 104001 (CC0), 187136 (CC0), 189224 (CC0), 190027 (CC-BY), 193869 (CC0), 193871 (CC0), 193873 (CC0), 232358 (CC-BY), 243376 (CC0), 243380 (CC0), 256603 (CC0), 263604 (CC-BY), 263610 (CC-BY), 321889 (CC0), 326795 (CC0), 326838 (CC0), 326841 (CC0), 326848 (CC0), 326850 (CC0), 340576 (CC0), 346692 (CC0), 346693 (CC0), 395282 (CC0), 427972 (CC0), 66397 (CC0), 79391 (CC0)
+- kampflaerm_fern_1: 104001 (CC0), 130568 (CC0), 183602 (CC-BY), 187136 (CC0), 189224 (CC0), 190027 (CC-BY), 193869 (CC0), 193871 (CC0), 193873 (CC0), 221548 (CC0), 222589 (CC0), 232358 (CC-BY), 243376 (CC0), 256603 (CC0), 260626 (CC-BY), 263604 (CC-BY), 263610 (CC-BY), 321889 (CC0), 323079 (CC-BY), 323081 (CC-BY), 323082 (CC-BY), 323083 (CC-BY), 323084 (CC-BY), 326795 (CC0), 326802 (CC0), 326838 (CC0), 326841 (CC0), 326848 (CC0), 326850 (CC0), 340576 (CC0), 344131 (CC-BY), 346693 (CC0), 346694 (CC0), 395282 (CC0), 400587 (CC0), 427972 (CC0), 66397 (CC0), 79391 (CC0)
+- kampflaerm_fern_2: 104001 (CC0), 183602 (CC-BY), 189224 (CC0), 190027 (CC-BY), 193869 (CC0), 193871 (CC0), 193873 (CC0), 221548 (CC0), 222535 (CC-BY), 222589 (CC0), 232358 (CC-BY), 243380 (CC0), 249807 (CC0), 256603 (CC0), 260626 (CC-BY), 263604 (CC-BY), 263610 (CC-BY), 264377 (CC0), 316645 (CC0), 321889 (CC0), 323080 (CC-BY), 323081 (CC-BY), 323082 (CC-BY), 323084 (CC-BY), 326795 (CC0), 326802 (CC0), 326838 (CC0), 326841 (CC0), 326848 (CC0), 326850 (CC0), 340574 (CC0), 340576 (CC0), 344131 (CC-BY), 346685 (CC0), 346693 (CC0), 346694 (CC0), 346695 (CC0), 395282 (CC0), 402645 (CC-BY), 427972 (CC0), 66397 (CC0), 79391 (CC0)
+- aufprall_linie_1: 104001 (CC0), 157018 (CC-BY), 183602 (CC-BY), 187136 (CC0), 190027 (CC-BY), 193869 (CC0), 193871 (CC0), 193873 (CC0), 214147 (CC0), 222589 (CC0), 232358 (CC-BY), 260626 (CC-BY), 316645 (CC0), 321889 (CC0), 323080 (CC-BY), 323081 (CC-BY), 326795 (CC0), 326841 (CC0), 326848 (CC0), 340574 (CC0), 340576 (CC0), 344131 (CC-BY), 346692 (CC0), 346694 (CC0), 346695 (CC0), 366086 (CC0), 402645 (CC-BY), 427972 (CC0), 66397 (CC0), 79391 (CC0)
+- aufprall_linie_2: 104001 (CC0), 130568 (CC0), 183602 (CC-BY), 187136 (CC0), 189224 (CC0), 190027 (CC-BY), 193869 (CC0), 193871 (CC0), 193873 (CC0), 221548 (CC0), 232358 (CC-BY), 256603 (CC0), 260626 (CC-BY), 321889 (CC0), 323079 (CC-BY), 323080 (CC-BY), 323082 (CC-BY), 323083 (CC-BY), 326795 (CC0), 326838 (CC0), 326841 (CC0), 326850 (CC0), 340576 (CC0), 344131 (CC-BY), 346692 (CC0), 346693 (CC0), 346694 (CC0), 366086 (CC0), 395282 (CC0), 66397 (CC0), 79391 (CC0)
+- aufprall_linie_3: 104001 (CC0), 157018 (CC-BY), 183602 (CC-BY), 187136 (CC0), 189224 (CC0), 190027 (CC-BY), 193869 (CC0), 193871 (CC0), 193873 (CC0), 221548 (CC0), 232358 (CC-BY), 249807 (CC0), 260626 (CC-BY), 263610 (CC-BY), 321889 (CC0), 323082 (CC-BY), 323084 (CC-BY), 326795 (CC0), 326802 (CC0), 326838 (CC0), 326848 (CC0), 326850 (CC0), 340576 (CC0), 344131 (CC-BY), 346685 (CC0), 346692 (CC0), 346695 (CC0), 366086 (CC0), 395282 (CC0), 402645 (CC-BY), 427972 (CC0), 66397 (CC0), 79391 (CC0)
+- aufprall_linie_4: 104001 (CC0), 187136 (CC0), 190027 (CC-BY), 193869 (CC0), 193871 (CC0), 193873 (CC0), 221548 (CC0), 222589 (CC0), 232358 (CC-BY), 260626 (CC-BY), 316645 (CC0), 321889 (CC0), 323079 (CC-BY), 323080 (CC-BY), 323083 (CC-BY), 323084 (CC-BY), 326795 (CC0), 326802 (CC0), 326838 (CC0), 326848 (CC0), 340574 (CC0), 340576 (CC0), 344131 (CC-BY), 346689 (CC0), 346694 (CC0), 346695 (CC0), 366086 (CC0), 395282 (CC0), 427972 (CC0), 66397 (CC0), 79391 (CC0)
+- marsch_1: 189224 (CC0), 263604 (CC-BY), 263610 (CC-BY), 273116 (CC0), 273117 (CC0), 278930 (CC0), 278931 (CC0), 340574 (CC0), 340576 (CC0)
+- marsch_2: 189224 (CC0), 263604 (CC-BY), 263610 (CC-BY), 273116 (CC0), 273117 (CC0), 278930 (CC0), 278931 (CC0), 340574 (CC0), 340576 (CC0)
+- marsch_3: 189224 (CC0), 262699 (CC0), 263604 (CC-BY), 263610 (CC-BY), 340574 (CC0), 340576 (CC0), 379207 (CC0), 379212 (CC0)
+- sturm_1: 130568 (CC0), 157018 (CC-BY), 189224 (CC0), 221548 (CC0), 222589 (CC0), 249807 (CC0), 263604 (CC-BY), 263610 (CC-BY), 273116 (CC0), 273117 (CC0), 278930 (CC0), 278931 (CC0), 316645 (CC0), 323081 (CC-BY), 323082 (CC-BY), 323084 (CC-BY), 340574 (CC0), 340576 (CC0), 400587 (CC0), 402645 (CC-BY)
+- sturm_2: 157018 (CC-BY), 189224 (CC0), 221548 (CC0), 222589 (CC0), 249807 (CC0), 263604 (CC-BY), 263610 (CC-BY), 264377 (CC0), 273116 (CC0), 273117 (CC0), 278930 (CC0), 278931 (CC0), 316645 (CC0), 323079 (CC-BY), 323080 (CC-BY), 323081 (CC-BY), 323082 (CC-BY), 323084 (CC-BY), 340574 (CC0), 340576 (CC0), 346685 (CC0)
+- schritt_nah_1: 263610 (CC-BY), 273116 (CC0), 273117 (CC0), 278930 (CC0), 278931 (CC0)
+- schritt_nah_2: 263604 (CC-BY), 278930 (CC0)
+- schritt_nah_3: 278930 (CC0), 340576 (CC0)
+- schritt_nah_4: 278931 (CC0), 340576 (CC0)
+- schritt_nah_5: 278931 (CC0), 340574 (CC0)
+- schritt_nah_6: 189224 (CC0), 273117 (CC0)
+- ruestung_1: 189224 (CC0), 263604 (CC-BY), 263610 (CC-BY), 340576 (CC0)
+- ruestung_2: 189224 (CC0), 263604 (CC-BY), 340574 (CC0), 340576 (CC0)
+- ruestung_3: 189224 (CC0), 263610 (CC-BY), 340576 (CC0)
+- ruestung_4: 189224 (CC0), 263610 (CC-BY), 340574 (CC0), 340576 (CC0)
+- pfeil_1: 394004 (CC0), 394180 (CC0), 394181 (CC0)
+- pfeil_2: 394004 (CC0), 394180 (CC0), 394181 (CC0)
+- pfeil_3: 394004 (CC0), 394180 (CC0), 394181 (CC0)
+- pfeil_4: 394004 (CC0), 394180 (CC0), 394181 (CC0)
+- pfeil_treffer_1: 218462 (CC-BY), 66397 (CC0)
+- pfeil_treffer_2: 218464 (CC-BY), 79391 (CC0)
+- pfeil_treffer_3: 190027 (CC-BY), 218463 (CC-BY)
+- pfeil_treffer_4: 193873 (CC0), 218462 (CC-BY)
+- muskete_1: 128981 (CC-BY)
+- muskete_2: 128981 (CC-BY)
+- muskete_3: 347647 (CC0)
+- muskete_4: 128979 (CC-BY)
+- muskete_5: 34708 (CC0)
+- kanone_1: 186949 (CC0)
+- kanone_2: 186929 (CC0)
+- kanone_3: 187767 (CC0)
+- mauer_treffer_1: 108641 (CC-BY), 186930 (CC0), 66397 (CC0)
+- mauer_treffer_2: 132929 (CC0), 186930 (CC0), 79391 (CC0)
+- mauer_treffer_3: 186930 (CC0), 190027 (CC-BY), 46654 (CC0)
+- mauer_sturz_1: 108641 (CC-BY), 132929 (CC0), 366086 (CC0)
+- mauer_sturz_2: 108641 (CC-BY), 366086 (CC0), 367622 (CC0)
+- ramme_1: 183453 (CC0), 346694 (CC0), 373928 (CC0), 422640 (CC0)
+- ramme_2: 183453 (CC0), 209517 (CC0), 346693 (CC0), 373928 (CC0)
+- ramme_3: 183453 (CC0), 250539 (CC0), 346692 (CC0), 373928 (CC0)
+- tor_bruch_1: 132929 (CC0), 183453 (CC0), 422640 (CC0), 89391 (CC-BY)
+- katapult_1: 394181 (CC0), 422640 (CC0), 66397 (CC0)
+- katapult_2: 209517 (CC0), 394181 (CC0), 79391 (CC0)
+- horn_1: 26198 (CC-BY)
+- horn_2: 99961 (CC-BY)
+- horn_3: 400163 (CC-BY)
+- horn_4: 26198 (CC-BY)
+- hufe_galopp_1: 182504 (CC0), 392237 (CC0)
+- hufe_galopp_2: 321942 (CC-BY), 392235 (CC0)
+- huf_donner_1: 194982 (CC-BY), 321692 (CC-BY), 392235 (CC0), 392237 (CC0)
+- huf_donner_2: 194982 (CC-BY), 321692 (CC-BY), 392235 (CC0), 392237 (CC0)
+- huf_donner_3: 194982 (CC-BY), 321692 (CC-BY), 392235 (CC0), 392237 (CC0)
+- hufe_trab_1: 182504 (CC0)
+- wiehern_1: 321957 (CC-BY)
+- wiehern_2: 347036 (CC0)
+- wiehern_3: 385947 (CC0)
+- wiehern_4: 149024 (CC0)
+- pferd_tod_1: 32043 (CC-BY), 321950 (CC-BY), 346694 (CC0)
+- pferd_tod_2: 32043 (CC-BY), 321947 (CC-BY), 346693 (CC0)
+- reiter_aufprall_1: 104001 (CC0), 183602 (CC-BY), 187136 (CC0), 189224 (CC0), 190027 (CC-BY), 193869 (CC0), 193871 (CC0), 193873 (CC0), 194982 (CC-BY), 214147 (CC0), 232358 (CC-BY), 249807 (CC0), 263610 (CC-BY), 321889 (CC0), 321957 (CC-BY), 323080 (CC-BY), 323081 (CC-BY), 323082 (CC-BY), 326795 (CC0), 326802 (CC0), 326838 (CC0), 326841 (CC0), 326848 (CC0), 344131 (CC-BY), 346692 (CC0), 346693 (CC0), 346694 (CC0), 346695 (CC0), 366086 (CC0), 395282 (CC0), 427972 (CC0), 66397 (CC0), 79391 (CC0)
+- reiter_aufprall_2: 104001 (CC0), 130568 (CC0), 183602 (CC-BY), 187136 (CC0), 189224 (CC0), 190027 (CC-BY), 193871 (CC0), 193873 (CC0), 221548 (CC0), 232358 (CC-BY), 256603 (CC0), 316645 (CC0), 321692 (CC-BY), 321889 (CC0), 323081 (CC-BY), 323082 (CC-BY), 326795 (CC0), 326802 (CC0), 326838 (CC0), 326841 (CC0), 326850 (CC0), 340576 (CC0), 344131 (CC-BY), 346693 (CC0), 346694 (CC0), 366086 (CC0), 385947 (CC0), 395282 (CC0), 427972 (CC0), 66397 (CC0), 79391 (CC0)
+- reiter_aufprall_3: 104001 (CC0), 149024 (CC0), 183602 (CC-BY), 187136 (CC0), 190027 (CC-BY), 193869 (CC0), 193871 (CC0), 193873 (CC0), 221548 (CC0), 222589 (CC0), 232358 (CC-BY), 249807 (CC0), 256603 (CC0), 316645 (CC0), 321889 (CC0), 323080 (CC-BY), 323081 (CC-BY), 323083 (CC-BY), 326795 (CC0), 326841 (CC0), 326848 (CC0), 340574 (CC0), 346685 (CC0), 346693 (CC0), 366086 (CC0), 392237 (CC0), 395282 (CC0), 427972 (CC0), 66397 (CC0), 79391 (CC0)
+- wind_1: 327771 (CC0)
+- wind_2: 407013 (CC0)
+- feuer_1: 400900 (CC0)
+- kueste_1: 350759 (CC0)
+- trommel_marsch_1: 34134 (CC-BY), 34135 (CC-BY), 373920 (CC0)
+- trommel_krieg_1: 183602 (CC-BY), 187136 (CC0), 232358 (CC-BY), 346692 (CC0), 346694 (CC0), 346695 (CC0), 369394 (CC0)
+
+## Verwendete Clips
+
+- FSD50K 26198 «Medieval Fanfare.aiff» von tobyk, CC-BY, https://freesound.org/s/26198/
+- FSD50K 32043 «horse snort 2.wav» von ERH, CC-BY, https://freesound.org/s/32043/
+- FSD50K 34134 «Marching drum 03.wav» von LG, CC-BY, https://freesound.org/s/34134/
+- FSD50K 34135 «Marching drum 04.wav» von LG, CC-BY, https://freesound.org/s/34135/
+- FSD50K 34708 «44_black_powder.wav» von Jon285, CC0, https://freesound.org/s/34708/
+- FSD50K 46654 «carbine debris.wav» von cognito perceptu, CC0, https://freesound.org/s/46654/
+- FSD50K 66397 «wood_knock.wav» von 110110010, CC0, https://freesound.org/s/66397/
+- FSD50K 79391 «wood_hit.wav» von j1987, CC0, https://freesound.org/s/79391/
+- FSD50K 85554 «male scream.aif» von MAJ061785, CC-BY, https://freesound.org/s/85554/
+- FSD50K 89391 «WoodSmashAndFall_04.wav» von zimbot, CC-BY, https://freesound.org/s/89391/
+- FSD50K 99636 «small crowd yelling 'YEAH'.wav» von Tomlija, CC-BY, https://freesound.org/s/99636/
+- FSD50K 99961 «Medieval Fanfare_neonaeon_tweaked by CGEffex.wav» von CGEffex, CC-BY, https://freesound.org/s/99961/
+- FSD50K 104001 «Wood_Knocks_4.aif» von RutgerMuller, CC0, https://freesound.org/s/104001/
+- FSD50K 108641 «Nearby explosion with debris.wav» von juskiddink, CC-BY, https://freesound.org/s/108641/
+- FSD50K 128979 «aaronsiler_musket 3.wav» von aaronsiler, CC-BY, https://freesound.org/s/128979/
+- FSD50K 128981 «aaronsiler_Musket-Battle.wav» von aaronsiler, CC-BY, https://freesound.org/s/128981/
+- FSD50K 130568 «RoaringCrowd.wav» von benfree, CC0, https://freesound.org/s/130568/
+- FSD50K 132929 «Explosion and Rubble/Debris» von CkSned, CC0, https://freesound.org/s/132929/
+- FSD50K 149024 «Horse_Whinny.wav» von foxen10, CC0, https://freesound.org/s/149024/
+- FSD50K 157018 «Elvis Battle Cry 1» von Slave2theLight, CC-BY, https://freesound.org/s/157018/
+- FSD50K 182504 «Horse Clip Clopping Downhill (stereo)» von swiftoid, CC0, https://freesound.org/s/182504/
+- FSD50K 183453 «Wood Crack 1» von corkscr3w, CC0, https://freesound.org/s/183453/
+- FSD50K 183602 «Body_impact_wood.aiff» von MaxDemianAGL, CC-BY, https://freesound.org/s/183602/
+- FSD50K 186929 «cannon_boom2.wav» von ReadeOnly, CC0, https://freesound.org/s/186929/
+- FSD50K 186930 «cannon_boom10.wav» von ReadeOnly, CC0, https://freesound.org/s/186930/
+- FSD50K 186949 «cannon_boom9.wav» von ReadeOnly, CC0, https://freesound.org/s/186949/
+- FSD50K 187136 «BodyFall.wav» von 000600, CC0, https://freesound.org/s/187136/
+- FSD50K 187767 «Cannon Shot» von qubodup, CC0, https://freesound.org/s/187767/
+- FSD50K 189224 «Fence Rattle 2 Front.wav» von Starvolt, CC0, https://freesound.org/s/189224/
+- FSD50K 190027 «Hits on wood» von Aiwha, CC-BY, https://freesound.org/s/190027/
+- FSD50K 193869 «Door Knock - 39.wav» von Ligidium, CC0, https://freesound.org/s/193869/
+- FSD50K 193871 «Door Knock - 40.wav» von Ligidium, CC0, https://freesound.org/s/193871/
+- FSD50K 193873 «Door Knock - 42.wav» von Ligidium, CC0, https://freesound.org/s/193873/
+- FSD50K 194982 «wild horses running.mp3» von soundmary, CC-BY, https://freesound.org/s/194982/
+- FSD50K 209517 «20131202_Slamming door_ZoomH2nXY.wav» von Soundscape_Leuphana, CC0, https://freesound.org/s/209517/
+- FSD50K 214147 «Large crowd outdoor screaming and yelling during a meeting in the street of Mexico City» von felix.blume, CC0, https://freesound.org/s/214147/
+- FSD50K 218462 «ArrowHit03.mp3» von Yap_Audio_Production, CC-BY, https://freesound.org/s/218462/
+- FSD50K 218463 «ArrowHit02.mp3» von Yap_Audio_Production, CC-BY, https://freesound.org/s/218463/
+- FSD50K 218464 «ArrowHit01.mp3» von Yap_Audio_Production, CC-BY, https://freesound.org/s/218464/
+- FSD50K 220289 «screaming_male_painII.mp3» von GabrielaUPF, CC-BY, https://freesound.org/s/220289/
+- FSD50K 221548 «Euphoric man/boy yell» von joseppujol, CC0, https://freesound.org/s/221548/
+- FSD50K 222535 «Male Screaming Out Loud» von AlbertTrepat, CC-BY, https://freesound.org/s/222535/
+- FSD50K 222589 «MAN SCREAM» von queen_westeros, CC0, https://freesound.org/s/222589/
+- FSD50K 232358 «Heavy Impacts» von RICHERlandTV, CC-BY, https://freesound.org/s/232358/
+- FSD50K 243376 «human male scream 2» von JohnsonBrandEditing, CC0, https://freesound.org/s/243376/
+- FSD50K 243380 «human male scream 4» von JohnsonBrandEditing, CC0, https://freesound.org/s/243380/
+- FSD50K 249807 «Battlecry.wav» von spookymodem, CC0, https://freesound.org/s/249807/
+- FSD50K 250539 «Door pounding - increasing intensity» von jhumbucker, CC0, https://freesound.org/s/250539/
+- FSD50K 256603 «Male Grunts» von Kodack, CC0, https://freesound.org/s/256603/
+- FSD50K 260626 «hammer-anvil-hit-1.mp3» von SoundEffectsPodcast_com, CC-BY, https://freesound.org/s/260626/
+- FSD50K 262699 «Walking on Snow » von mamos2, CC0, https://freesound.org/s/262699/
+- FSD50K 263604 «LoudMetalJingleCrash.WAV» von limbo63, CC-BY, https://freesound.org/s/263604/
+- FSD50K 263610 «MetalFoley7.WAV» von limbo63, CC-BY, https://freesound.org/s/263610/
+- FSD50K 264377 «small crowd cheering» von HowardV, CC0, https://freesound.org/s/264377/
+- FSD50K 273116 «paving_17c_boots_run.wav» von sturmankin, CC0, https://freesound.org/s/273116/
+- FSD50K 273117 «paving_18c_trekkingboots_run.wav» von sturmankin, CC0, https://freesound.org/s/273117/
+- FSD50K 278930 «soil_17c_boots_run.wav» von sturmankin, CC0, https://freesound.org/s/278930/
+- FSD50K 278931 «soil_18c_trekkingboots_run.wav» von sturmankin, CC0, https://freesound.org/s/278931/
+- FSD50K 316645 «man yell make us rich.aiff» von benjaminharveydesign, CC0, https://freesound.org/s/316645/
+- FSD50K 321692 «15Y08M20_Herd_Of_Horses 01 Mixdown 1.wav» von n_audioman, CC-BY, https://freesound.org/s/321692/
+- FSD50K 321889 «Hammer and anvil» von Duasun, CC0, https://freesound.org/s/321889/
+- FSD50K 321942 «Horse Running By In Dirt 01.WAV» von n_audioman, CC-BY, https://freesound.org/s/321942/
+- FSD50K 321947 «HorseNeigh02(03).wav» von n_audioman, CC-BY, https://freesound.org/s/321947/
+- FSD50K 321950 «Horse_Neigh 01.wav» von n_audioman, CC-BY, https://freesound.org/s/321950/
+- FSD50K 321957 «Horse_Neigh 02.wav» von n_audioman, CC-BY, https://freesound.org/s/321957/
+- FSD50K 323079 «Battle Cry 1» von LiamG_SFX, CC-BY, https://freesound.org/s/323079/
+- FSD50K 323080 «Battle Cry 2» von LiamG_SFX, CC-BY, https://freesound.org/s/323080/
+- FSD50K 323081 «Battle Cry 3» von LiamG_SFX, CC-BY, https://freesound.org/s/323081/
+- FSD50K 323082 «Battle Cry 4» von LiamG_SFX, CC-BY, https://freesound.org/s/323082/
+- FSD50K 323083 «Battle Cry 5» von LiamG_SFX, CC-BY, https://freesound.org/s/323083/
+- FSD50K 323084 «Battle Cry 6» von LiamG_SFX, CC-BY, https://freesound.org/s/323084/
+- FSD50K 326795 «Sword_Clash (46).wav» von JohnBuhr, CC0, https://freesound.org/s/326795/
+- FSD50K 326802 «Sword_Clash (52).wav» von JohnBuhr, CC0, https://freesound.org/s/326802/
+- FSD50K 326838 «Sword_Clash (22).wav» von JohnBuhr, CC0, https://freesound.org/s/326838/
+- FSD50K 326841 «Sword_Clash (2).wav» von JohnBuhr, CC0, https://freesound.org/s/326841/
+- FSD50K 326848 «Sword_Clash (40).wav» von JohnBuhr, CC0, https://freesound.org/s/326848/
+- FSD50K 326850 «Sword_Clash (39).wav» von JohnBuhr, CC0, https://freesound.org/s/326850/
+- FSD50K 327771 «Wind_Heulen_Wind howling_2.mp3» von Jeffreys2, CC0, https://freesound.org/s/327771/
+- FSD50K 340574 «Metallic_Rattle_Heavy_2.wav» von mickyman5000, CC0, https://freesound.org/s/340574/
+- FSD50K 340576 «Repeated_Metal_Rattles.wav» von mickyman5000, CC0, https://freesound.org/s/340576/
+- FSD50K 344131 «Sword Slice» von TheBuilder15, CC-BY, https://freesound.org/s/344131/
+- FSD50K 346685 «Crowd Cheer.wav» von Adam_N, CC0, https://freesound.org/s/346685/
+- FSD50K 346689 «Crowd cheer 2.wav» von Adam_N, CC0, https://freesound.org/s/346689/
+- FSD50K 346692 «Body fall_04.wav» von Adam_N, CC0, https://freesound.org/s/346692/
+- FSD50K 346693 «Body fall_03.wav» von Adam_N, CC0, https://freesound.org/s/346693/
+- FSD50K 346694 «Body fall_02.wav» von Adam_N, CC0, https://freesound.org/s/346694/
+- FSD50K 346695 «Body fall_01.wav» von Adam_N, CC0, https://freesound.org/s/346695/
+- FSD50K 347036 «horse's whinny» von Kubuzz, CC0, https://freesound.org/s/347036/
+- FSD50K 347647 «musket.wav» von fennelliott, CC0, https://freesound.org/s/347647/
+- FSD50K 350604 «2Ship_Hit_Shields.wav» von Lambich, CC0, https://freesound.org/s/350604/
+- FSD50K 350759 «incomingwaves.wav» von aerror, CC0, https://freesound.org/s/350759/
+- FSD50K 365132 «Crowd Cheering» von SoundsExciting, CC0, https://freesound.org/s/365132/
+- FSD50K 366086 «Huge Explosion Part 3 - Long Crash» von benjaminharveydesign, CC0, https://freesound.org/s/366086/
+- FSD50K 367622 «Explosion with Debris.wav» von FxKid2, CC0, https://freesound.org/s/367622/
+- FSD50K 369394 «Timpani C2» von Terry93D, CC0, https://freesound.org/s/369394/
+- FSD50K 373920 «Timpani - C#3 (Timpani3_Hit_v4_rr1_Sum.wav)» von Samulis, CC0, https://freesound.org/s/373920/
+- FSD50K 373928 «Timpani - F2 (Timpani1_Hit_v3_rr2_Sum.wav)» von Samulis, CC0, https://freesound.org/s/373928/
+- FSD50K 379207 «Walking in the snow» von 13F_Panska_Petruzelova_Anna, CC0, https://freesound.org/s/379207/
+- FSD50K 379212 «walking in the deep snow» von 13F_Panska_Petruzelova_Anna, CC0, https://freesound.org/s/379212/
+- FSD50K 381943 «Man Screaming II» von iplanella, CC-BY, https://freesound.org/s/381943/
+- FSD50K 381944 «Man Screaming III» von iplanella, CC-BY, https://freesound.org/s/381944/
+- FSD50K 385947 «Horse neigh» von felix.blume, CC0, https://freesound.org/s/385947/
+- FSD50K 392235 «Horse Galopp Race Pferderennen 01 .mp3» von taddeo67, CC0, https://freesound.org/s/392235/
+- FSD50K 392237 «Horse Galopp Race Pferderennen 02 .mp3» von taddeo67, CC0, https://freesound.org/s/392237/
+- FSD50K 394004 «Arrows Fly By.mp3» von DigPro120, CC0, https://freesound.org/s/394004/
+- FSD50K 394180 «Arrow Loose and Flyby» von saturdaysoundguy, CC0, https://freesound.org/s/394180/
+- FSD50K 394181 «ARCHERY flyby 2.wav» von saturdaysoundguy, CC0, https://freesound.org/s/394181/
+- FSD50K 395282 «wood knocking» von Sejebel, CC0, https://freesound.org/s/395282/
+- FSD50K 400163 «Fanfare short.wav» von vitovsky1, CC-BY, https://freesound.org/s/400163/
+- FSD50K 400586 «Medium crowd cheering 02» von misjoc, CC0, https://freesound.org/s/400586/
+- FSD50K 400587 «Medium crowd cheering 01» von misjoc, CC0, https://freesound.org/s/400587/
+- FSD50K 400900 «Campfire 2_01.aif» von bobv2, CC0, https://freesound.org/s/400900/
+- FSD50K 402645 «Warcry Yarghh! - British Male» von theuncertainman, CC-BY, https://freesound.org/s/402645/
+- FSD50K 407013 «Wind_Arctic_Storm_Breeze-001.wav» von erothebest, CC0, https://freesound.org/s/407013/
+- FSD50K 422640 «SFX Event: Door Bang One» von trullilulli, CC0, https://freesound.org/s/422640/
+- FSD50K 427972 «male grunt.wav» von lipalearning, CC0, https://freesound.org/s/427972/

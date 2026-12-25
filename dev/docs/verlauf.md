@@ -531,3 +531,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - Sturmangriff mit der Waffe voran (sturm.py: sturm, sturm_b, vorgehen für 7 Kampfarten), Sturmlauf auf den letzten 34 m bei Angriffsbefehl, Lanzen ab 70 m gesenkt; Figuren-Shader mit Haut-, Haar- und Faltenstreuung je Mann. Balance KI gegen KI 20 Schlachten: 9 zu 11, im Mittel 134 s
 ## v397
 - Wirtschaft: Ausfuhr und Einfuhr im Haushalt, größere Mengen, Schonfrist nach Aufstieg, Metall ersetzt Werkzeug, Metropolen erreichbar
+
+## v398
+- Alle Schlachtgeräusche außer Elefanten und Landschaften durch Mischungen echter Aufnahmen ersetzt (FSD50K, CC0/CC-BY, Nachweis in lizenzen_geraeusche.md und im Spiel). Klang nicht am Gerät abgehört
