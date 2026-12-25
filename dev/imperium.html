@@ -16384,6 +16384,7 @@ const RUL_TRAITS={
 // v371 (24.12.): Hinterhalt gegen das eigene Heer: durchbrechen, berechnen oder auf der Waldstrasse kaempfen; Reiter und gute Feldherren warnen.
 // v372 (24.12.): Sturm der Neuzeit: Bastionen, Belagerungsbatterie in der Schanze, Laufgraeben, sichtbar wachsende Bresche
 // v373 (24.12.): iPhone quer: schmalere Tafel, nichts liegt uebereinander, Truppenkarten zum Wischen; Elefanten mit Abstand; Karte ohne helle Flecken; Kielwasser richtig herum
+// v374 (24.12.): iPhone quer: Tafel verschwindet hinter geoeffneten Fenstern
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
@@ -31423,6 +31424,7 @@ body.l2 #endMed{right:calc(var(--sar) + 88px)!important;width:104px!important;mi
 body.l2 #sheet .hun{left:calc(var(--sal) + min(236px,29vw) + 14px)!important;right:calc(var(--sar) + 204px)!important;overflow-x:auto;overflow-y:hidden;padding:12px 2px 2px;bottom:6px;pointer-events:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x}body.l2 #sheet .hun::-webkit-scrollbar{display:none}
 body.l2 #sheet .hu,body.l2 #sheet .hun.viel .hu{height:78px!important;flex:0 0 46px!important}body.l2 #sheet .hub{width:50px!important;height:50px!important;top:-6px!important}body.l2 #sheet .hu small{font-size:13px!important;padding:2px 0 4px!important}body.l2 #sheet .hum{margin:0 6px;height:3px}
 body.l2 #hint{left:auto!important;right:calc(var(--sar) + 88px)!important;top:calc(var(--sat) + var(--sx,0px) + 52px)!important;padding:2px 2px 2px 10px!important;gap:8px;font-size:13.5px!important;max-width:none}body.l2 #hint small{display:none!important}body.l2 #hint .btn{min-height:36px!important;padding:4px 10px!important;font-size:13px!important}
+body.l2:has(#modal.blatt:not([hidden])) :is(#sheet,#hint,#northBtn){visibility:hidden}
 body.l2 #northBtn{right:calc(var(--sar) + 88px)!important;top:auto!important;bottom:calc(var(--sab)*.4 + 62px)!important;width:40px;height:40px;min-width:0}
 }
 
