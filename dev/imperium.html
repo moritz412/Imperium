@@ -3026,11 +3026,15 @@ ${WET==='schnee'&&GKL!=='schnee'?`{float sn=smoothstep(.30,.62,mA.g*.5+mB.r*.35+
 #define FH(p) fract(sin(dot(mod(p,97.),vec2(12.9898,78.233)))*4375.85)
   float n1=mix(mix(FH(i1),FH(i1+vec2(1,0)),f1.x),mix(FH(i1+vec2(0,1)),FH(i1+vec2(1,1)),f1.x),f1.y),n2=mix(mix(FH(i2),FH(i2+vec2(1,0)),f2.x),mix(FH(i2+vec2(0,1)),FH(i2+vec2(1,1)),f2.x),f2.y),nn=n1*.62+n2*.38;
   vec3 fa=mix(mix(uC1,uC0,n2)*.95,${GKL==='wueste'?'uC1*vec3(.80,.74,.66)':'uC0*vec3(.42,.50,.40)'},smoothstep(.44,.60,nn));fa=mix(fa,uC4*.9,smoothstep(.80,.92,n2)*.5);c=mix(c,fa*(.86+.3*n2),fw);nx*=1.-fw;}}
-c*=makroAus(mA,mB)*wsch(w,uWT)*(1.0+dot(nx,vec2(-.55,.41))*(1.0-fk));
+// 25.12.: flach gesehen werden Farbflecken und Wolkenschatten in der Ferne zu Streifen: dort in ruhige, großflächige Töne übergehen
+float fern=smoothstep(170.,520.,dd)*(1.0-smoothstep(.10,.32,(uKam.y-vWP.y)/max(dd,1.)));
+vec3 ruh=mix(mix(uC0,uC1,${GKL==='wald'?'.12':GKL==='gemaessigt'?'.22':'.42'}),uC2,${Math.min(.75,(HINT?.7:LWALD*.6)).toFixed(2)});
+c=mix(c,ruh*(.94+.12*texture2D(uCloud,w*.0006+.4).r),fern*.86);
+c*=mix(makroAus(mA,mB)*wsch(w,uWT),vec3(.92),fern*.9)*(1.0+dot(nx,vec2(-.55,.41))*(1.0-fk));
 diffuseColor.rgb=c;`)
     .replace('#include <fog_fragment>',DUNST('vWP.y'));
 };
-matGel.customProgramCacheKey=()=>'gelaende13|'+WET+'|'+(GEL?1:0)+LWALD+'|'+LACKER+GKL+(GEL?GEL.jahr:'');GMATS.push(matGel);
+matGel.customProgramCacheKey=()=>'gelaende14|'+HINT+WET+'|'+(GEL?1:0)+LWALD+'|'+LACKER+GKL+(GEL?GEL.jahr:'');GMATS.push(matGel);
 const gelNetz=(function(){
   const g=new THREE.PlaneGeometry(2*HX,2*HZ,FLU?HX/1.5:GEL?HX/2:HX/3,FLU?HZ/1.5:GEL?HZ/2:HZ/3);g.rotateX(-PI/2);   // mit Fluss 3-m-Netz (Bett 12 m breit)
   const p=g.attributes.position,n=g.attributes.normal;
@@ -16450,6 +16454,7 @@ const RUL_TRAITS={
 // v381 (24.12.): Schlacht: Truppen im Gegenlicht nicht mehr schwarz, Wald verdeckt Truppen nicht mehr und bleibt ganz, kein weisser Streifen am Horizont, Bueschel und Steine natuerlicher
 // v382 (24.12.): Schlacht: jede Gegend mit eigener Bergkette am Horizont, Truppen heller auf Schnee und Sand, Einheitenringe verschwinden in Nahansicht
 // v383 (24.12.): Behoben: Sturm auf antike Staedte im Orient und in der Wueste (Karthago, Aegypten) stuerzte beim Laden ab
+// v384 (24.12.): Schlacht: keine Streifen mehr am Horizont; Forschung zeigt bei den Lehren wieder die Dauer in Runden
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
