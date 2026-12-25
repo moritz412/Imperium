@@ -1436,10 +1436,10 @@ wq=instanceMatrix*wq;
 wq=modelMatrix*wq;
 vDurch=pow(max(dot(normalize(wq.xyz-uKam),uSD),0.0),3.0)*step(.001,aFl);
 vWS=wsch(wq.xz,uWT);vWY=wq.y;vNah=length(wq.xyz-uKam);
-vFrei=0.0;for(int i=0;i<10;i++){vec4 z=uSicht[i];if(z.w<.5)continue;vec3 a=z.xyz-uKam,b=wq.xyz-uKam;float L2=dot(a,a),t=dot(a,b)/L2;if(t>.25&&t<1.12)vFrei=max(vFrei,1.0-smoothstep(z.w*.7,z.w*1.35,length(b-a*min(t,1.0))));}`);
+vFrei=0.0;for(int i=0;i<10;i++){vec4 z=uSicht[i];if(z.w<.5)continue;vec3 a=z.xyz-uKam,b=wq.xyz-uKam;float L2=dot(a,a),t=dot(a,b)/L2;if(t>.25&&t<1.12)vFrei=max(vFrei,1.0-smoothstep(z.w*1.0,z.w*1.25,length(b-a*min(t,1.0))));}`);
   sh.fragmentShader=sh.fragmentShader.split('gl_FrontFacing').join('true')
     .replace('#include <common>','#include <common>\nvarying float vDurch;varying float vWS;varying float vWY;varying float vNah;varying float vFrei;uniform vec3 uSC;')
-    .replace('#include <map_fragment>','if(vFrei>.02&&fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715))))<vFrei*.86)discard;\nif(vNah<14.0&&fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715))))>smoothstep(9.0,14.0,vNah))discard;   // 25.12.: Laub direkt vor der Kamera löst sich auf\n#include <map_fragment>')
+    .replace('#include <map_fragment>','if(vFrei>.02&&fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715))))<vFrei*1.02)discard;\nif(vNah<14.0&&fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715))))>smoothstep(9.0,14.0,vNah))discard;   // 25.12.: Laub direkt vor der Kamera löst sich auf\n#include <map_fragment>')
     .replace('#include <envmap_fragment>','outgoingLight*=vWS;\noutgoingLight+=diffuseColor.rgb*uSC*(vDurch*1.1+.05);\n#include <envmap_fragment>')
     .replace('#include <fog_fragment>',DUNST('vWY'));
 };
@@ -2210,6 +2210,7 @@ const HOR=disp(...HZK[0]),ZEN=disp(...HZK[1]),SUNC=disp(255,218,160);
 if(TAGZ===0){HOR.lerp(disp(226,206,186),.55);ZEN.lerp(disp(92,112,146),.4);sun.color.set(0xffd2a0);sun.intensity*=1.02;hemi.intensity*=.9;}
 else if(TAGZ===2){HOR.lerp(disp(232,190,140),.6);ZEN.lerp(disp(84,98,134),.45);SUNC.set(0xffb468);sun.color.set(0xffbf7c);sun.intensity*=1.06;hemi.intensity*=.82;hemi.color.set(0xa3b4e0);}
 else{sun.intensity*=1.08;hemi.intensity*=.92;}
+if(HINT||LWALD>.5)hemi.intensity*=1.55;   // unter dichtem Laub kommt mehr Himmelslicht an: Truppen im Waldschatten bleiben lesbar (25.12.)
 if(GEL&&GEL.mauer&&GEL.mauer.sturm&&GEL.mauer.seite!==0)SD.z=-Math.abs(SD.z);   // Sturm als Angreifer: die Sonne steht im Rücken, Mauer und Fassaden liegen im warmen Licht
 let FOG_N=55,FOG_F=1350,DECK=0;   // Dunst nach hinten gibt Tiefe
 {   // Wetter: Dunst/Himmel/Licht (nur Farb- und Intensitätswerte, keine neue Beleuchtung)
@@ -5863,6 +5864,17 @@ float ab=sin(p.x*.31+sin(p.y*.23)*2.)*sin(p.y*.27+sin(p.x*.19)*2.)*.5+.5;vec3 hc
       const trog=(x,z)=>{B.kasten(.8,.7,2.4,x,yb+.35,z,STEIN);B.kasten(.56,.02,2.1,x,yb+.705,z,0x34474a);B.kasten(.22,1.5,.22,x+.5,yb+.75,z-1.3,STEIN);};
       for(const s of[-1,1]){let d=9+rn()*5;while(d<88){const x=s*(49.6+rn()*1.6),z=wandZ(d),r=rn();if(r<.38){stand(x,z,s);d+=5.5;}else if(r<.52){karren(x,z,dz*(rn()<.5?-1:1));d+=5;}else if(r<.70){const n=2+Math.floor(rn()*4);for(let k=0;k<n;k++)fass(x+(rn()-.5)*1.6,z+k*.95-n*.4);d+=4;}else if(r<.82){heu(x,z);d+=3.6;}else if(r<.92){stapel(x,z);d+=3.5;}else{trog(x,z);d+=4;}d+=1+rn()*5;}}
       const m=B.netz();m.castShadow=m.receiveShadow=true;scene.add(m);}
+    // Spuren der Belagerung vor der Mauer (25.12.): Schutzwände, zerbrochene Leitern, steckende Pfeile, liegende Schilde, Feuerstellen; nur Bild, kein Hindernis
+    {const B=bau(),rn=mulberry(4177),L_=!GEL.mauer.geraet||GEL.mauer.geraet.lad||scha>0,G_=(x,d)=>H(x,wandZ(d)),wz=d=>wandZ(d),vz=-WA.s,SCH=[0x7a3a2c,0x5f5a3e,0x8a7448,0x47505a,0x6d3a2a];   // vz: zum Feld
+      const pfeil=(x,d,k)=>{const y=G_(x,d),w=(rn()-.5)*.9,n=.45+rn()*.5;B.kasten(.035,.78*k,.035,x,y+.28*k,wz(d),0x8a7350,n*vz,0,w);B.kasten(.10,.18*k,.02,x+Math.sin(-w)*.32*k,y+.58*k,wz(d)+Math.sin(n*vz)*.32*k,0x9c9078,n*vz,rn()*3,w);};
+      for(let k=0;k<150;k++){const x=(rn()-.5)*118,d=-3.5-Math.pow(rn(),1.4)*44;pfeil(x,d,1);}
+      const wand=(x,d,w)=>{const y=G_(x,d),z=wz(d);for(let k=-3;k<=3;k++)B.kasten(.40,1.75+(rn()-.5)*.14,.09,x+Math.cos(w)*k*.42,y+.9,z-Math.sin(w)*k*.42,k%2?HOLZ:0x7d6142,-.14*vz,w);for(const h of[.5,1.35])B.kasten(3.0,.12,.10,x+Math.sin(w)*.08*vz,y+h,z+Math.cos(w)*.10*vz,DUNKEL,-.14*vz,w);for(const u of[-1,1])B.kasten(.10,1.7,.10,x+Math.cos(w)*u*1.1+Math.sin(w)*.5*vz,y+.72,z-Math.sin(w)*u*1.1+Math.cos(w)*.5*vz,DUNKEL,.62*vz,w);
+        for(let k=0;k<5;k++)B.kasten(.03,.03,.55,x+(rn()-.5)*2.4,y+.6+rn()*.9,z-vz*.3,0x8a7350,(rn()-.5)*.5,w+(rn()-.5)*.6);};
+      if(L_){for(const u of[-1,1])for(let k=0;k<4;k++)wand(u*(50+k*4.4+rn()*1.5),-30-rn()*9,(rn()-.5)*.35);
+        for(const[x,d,w]of[[-26,-4.6,.5],[27,-5.2,-.9],[43,-6,.2],[-45,-7,1.2]]){const y=G_(x,d)+.12,z=wz(d),c=Math.cos(w),s2=Math.sin(w),l=2.6+rn()*2;for(const u of[-.45,.45])B.kasten(l*(u>0?1:.72),.10,.12,x+s2*u,y,z+c*u,HOLZ,0,w,(rn()-.5)*.08);for(let k=-3;k<3;k++)if(rn()<.8)B.kasten(.09,.08,.95,x+c*k*.45,y+.03,z-s2*k*.45,DUNKEL,0,w+(rn()-.5)*.3);}
+        for(let k=0;k<16;k++){const x=(rn()-.5)*100,d=-4-rn()*26;B.zyl(.42,.42,.06,x,G_(x,d)+.10,wz(d),SCH[(rn()*5)|0],(rn()-.5)*.5,0,(rn()-.5)*.5,10);if(rn()<.6)B.kasten(.05,.05,1.7,x+.6,G_(x,d)+.08,wz(d)+.4,0x7d6142,0,rn()*3);}
+        for(const u of[-1,1]){const x=u*(57+rn()*5),d=-46-rn()*5;for(let k=0;k<6;k++)B.kasten(.16,.16,1.5,x,G_(x,d)+.12,wz(d),0x2e261f,.12,k*.55);for(let k=0;k<9;k++){const a=k*.7;B.zyl(.16,.2,.2,x+Math.cos(a)*.95,G_(x,d)+.08,wz(d)+Math.sin(a)*.95,0x77726a,0,a,0,6);}}}
+      const m=B.netz();m.castShadow=m.receiveShadow=true;m.frustumCulled=false;scene.add(m);}
     const leiter=(Ll,br)=>{const B=bau();for(const s2 of[-br/2,br/2])B.kasten(.2,Ll,.16,s2,Ll/2,0,HOLZ);for(let k=1;k<Ll/.5;k++)B.kasten(br,.11,.11,0,k*.5,0,k%5?HOLZ:DUNKEL);return B.netz();};
     const nei=Math.atan2(1.5,h+1.4),Ll=Math.hypot(1.5,h+1.4),LEITER=leiter(Ll,1.0);
     const teilH=(g,o,x,y,z,rx)=>{o.position.set(x,y,z);o.rotation.x=rx||0;g.add(o);return o;};
