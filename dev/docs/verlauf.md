@@ -482,3 +482,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v380
 - Stadtbilder (Tafel, Reich) waren fast schwarz: Bildpuffer hatte keinen Stempelpuffer. Behoben, Heere und Fahnen im Bild ausgeblendet.
+
+## v381
+- Ferne Figuren mit mehr Himmelslicht, Dunst gedeckelt (sonst weisser Horizont), Kronen verschwinden als Ganzes (vFrei je Instanz).
