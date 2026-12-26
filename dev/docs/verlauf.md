@@ -562,3 +562,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - Offline-Liste um neue Kartenfiguren ergänzt (OFF_VER v252)
 ## v411
 - Regimenter mit Namen und Ehrenbändern, Denkmäler auf Schlachtfeldern (Highlights 4 und 5)
+
+## v412
+- Highlight 3: GEL.nacht im Schlachtkern (Licht, Himmel, FACK), nachtOk/nachtKI in der Kampagne, höchstens alle 8 Runden
