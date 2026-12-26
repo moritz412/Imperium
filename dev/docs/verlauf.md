@@ -534,3 +534,5 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v398
 - Alle Schlachtgeräusche außer Elefanten und Landschaften durch Mischungen echter Aufnahmen ersetzt (FSD50K, CC0/CC-BY, Nachweis in lizenzen_geraeusche.md und im Spiel). Klang nicht am Gerät abgehört
+## v399
+- Griff neu (griff.py, koerper.py): Faust mit geradem Handgelenk, Waffe längs der Knöchel, Ellbogen und Unterarmdrehung anatomisch gesucht, neue Zweihandfassungen stange/zweihand/pike; leben.py: Schulterdrehung, Armschwung, Gewichtsverlagerung; alle 94 Kits und Kartenfiguren neu gebacken

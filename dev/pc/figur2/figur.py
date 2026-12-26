@@ -10,11 +10,11 @@ WAFFE = norm(np.array([-.53, -.72, -.46])); SN = norm(np.array([.66, -.57, -.49]
 BOGEN = norm(np.array([-.23, -.55, .80]))
 
 class Figur:
-    def __init__(s, ordner, rechts='schwert', links='schild', rasse='eu', muskel=0.):
+    def __init__(s, ordner, rechts='schwert', links='schild', rasse='eu', muskel=0., art=None):
         d = np.load(os.path.join(ordner, 'koerper_eu.npz')); s.names = list(d['names']); s.bones = list(d['bones']); W = d['W']; s.J = dict(zip(s.bones, d['J']))
-        P0 = d['P']; P = P0.copy()
+        P0 = d['P']; P = P0.copy(); s.art = art; j_ = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'griff.json'); s.griff = json.load(open(j_)).get(art) if art and os.path.exists(j_) else None   # Lage der Waffe in der Faust (griff.py)
         for h in (rechts, links):
-            if h: Q = d['H_' + h]; k = np.abs(Q - P0).max(1) > 1e-4; k &= (P0[:, 0] < 0) if h in ('schwert', 'speer', 'bogen') else (P0[:, 0] > 0); P[k] = Q[k]; s.__dict__['G' + ('r' if h in ('schwert', 'speer', 'bogen') else 'l')] = d['G_' + h]
+            if h: Q = d['H_' + ('faust' if h in ('schwert', 'speer', 'bogen') else 'faustl' if art in ('bogen', 'r_bogen', 'muskete', 'armbrust', 'stange', 'zweihand', 'pike') else h) if s.griff else 'H_' + h]; k = np.abs(Q - P0).max(1) > 1e-4; k &= (P0[:, 0] < 0) if h in ('schwert', 'speer', 'bogen') else (P0[:, 0] > 0); P[k] = Q[k]; s.__dict__['G' + ('r' if h in ('schwert', 'speer', 'bogen') else 'l')] = d['G_' + h]
         kn = rasse + '_reif'; kp = os.path.join(ordner, 'koerper_%s.npz' % kn)   # reife Koepfe (25.12.2026); fehlt die Datei, bleibt der bisherige Kopf
         if rasse != 'eu' or os.path.exists(kp):   # Kopfform der anderen Grundnetze, an unser Skelett verschoben
             e = np.load(kp if os.path.exists(kp) else os.path.join(ordner, 'koerper_%s.npz' % rasse)); wk = W[:, [s.names.index(x) for x in ('Head', 'Neck1')]].sum(1); jh = s.bones.index('Head'); Q = e['P'] - e['J'][jh] + d['J'][jh]; P = P + (Q - P) * np.clip(wk, 0, 1)[:, None]
@@ -53,8 +53,11 @@ class Figur:
         d, i = s.tree.query(P, k=k); w = 1 / np.maximum(d, 1e-4) ** 2; w /= w.sum(1, keepdims=True); return (s.hW[i] * w[..., None]).sum(1)
     def starr(s, b):
         def f(P): W = np.zeros((len(P), len(s.bones))); W[:, s.bones.index(b)] = 1; return W
-        return f
-    def teil(s, name, hoch, tief, mal, gew=None, dichte=1., gruppe='koerper', weit=.025): hoch, tief = s.richtig(hoch), s.richtig(tief); s.teile.append(dict(weit=weit, n=name, h=hoch, l=(tief[0], N.tri(tief[1])), mal=mal, gew=gew or s.gew, d=dichte, g=gruppe, var=s.marke))
+        f.knochen = b; return f
+    def teil(s, name, hoch, tief, mal, gew=None, dichte=1., gruppe='koerper', weit=.025):
+        if s.griff and gruppe == 'waffe' and getattr(gew, 'knochen', '') == s.griff['hand'] + 'Hand':   # Waffe aus der alten Lage in die Faust setzen; gemalt wird in alten Koordinaten
+            C, g, a = (np.array(s.griff[k]) for k in ('C', 'g', 'galt')); um = lambda m: (g + (m[0] - a) @ C, m[1]); hoch, tief = um(hoch), um(tief); m0 = mal; mal = lambda p, n: m0(a + (p - g) @ C.T, n @ C.T)
+        hoch, tief = s.richtig(hoch), s.richtig(tief); s.teile.append(dict(weit=weit, n=name, h=hoch, l=(tief[0], N.tri(tief[1])), mal=mal, gew=gew or s.gew, d=dichte, g=gruppe, var=s.marke))
 
     # ---------- Haut ----------
     def haut(s, bereiche, **kw):
