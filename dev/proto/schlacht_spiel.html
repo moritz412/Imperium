@@ -6480,7 +6480,7 @@ return{
   get phase(){return phase;},get pausiert(){return pausiert;},get tempoWert(){return tempoV;},get zeit(){return spielzeit;},
   get units(){return U;},get gefallen(){return gefallen.slice();},get ergebnis(){return ergebnis;},get fps(){return fpsLog;},
   get punkt(){return PK?{x:PK.x,z:PK.z,r:PK.r,seite:PK.seite,zeit:PK.zeit,uhr:PK.uhr,a:PK.a,d:PK.d,fertig:PK.fertig,ring:!!PK.ring}:null;},
-  get tris(){return KIT.map(k=>k.tris);},get zaehler(){return zaehler;},
+  get tris(){return KIT.map(k=>k.tris);},get _veg(){return{N:NEARGEO,S:VEGGEO.stein,A:atlas,T:THREE};},get zaehler(){return zaehler;},
   get zeichnen(){return{aufrufe:renderer.info.render.calls,dreiecke:renderer.info.render.triangles,geometrien:renderer.info.memory.geometries,texturen:renderer.info.memory.textures};},
   stirb(id){sterbeDir(id,0,1,U.find(v=>v.side!==sSide[id]),false);},   /* nur für Bilder und Tests */
   soldat(id){return{x:sX[id],z:sZ[id],st:sSt[id],act:sAct[id],hp:sHP[id],fat:sFat[id],clip:CN[sCur[id]],foe:sFoe[id],unit:sUnit[id],pferd:pCur[id]>=0?(U[sUnit[id]].ele?EFN:PFN)[pCur[id]]:null,ch:sCh[id],rush:sRush[id],v:Math.hypot(sVX[id],sVZ[id]),reit:sRt[id],ele:!!(sRt[id]&&U[sUnit[id]].ele),pan:sPanK[id],hurt:sHurt[id],rad:sRad[id],tr:U[sUnit[id]].traeger===id};},

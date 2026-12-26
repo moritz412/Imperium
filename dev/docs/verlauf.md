@@ -589,3 +589,5 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - v420: Belagerungsring (mkSiegeCamp, stadtRim), campPt außerhalb der Mauern, Symbole statt Emoji am Heer, Leitern langsamer und umstoßbar, Türme aller Steinmauern schießen, Rammbock macht Platz. Gemessen (18 Läufe, gleich starke Heere): Stadt hält 18-mal, vorher 16-mal. iPad nicht getestet.
 ## v421
 - v421: Laubbäume und Pinien mit gegabelten Ästen und Zweigballen, Fernbäume als Ansichten aus 18 Richtungen (matFern, FERNV), Felsen mit Bruchflächen. Enthält v420. iPad nicht getestet.
+## v422
+- v422: Karten-Bäume aus den Schlachtbäumen gerendert (pc/karte_bb/baeume_schlacht.js, atlas.py GROSS=1), Haine mit 28 bis 46 maßstäblichen Bäumen. iPad nicht getestet.
