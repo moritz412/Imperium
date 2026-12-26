@@ -3,7 +3,7 @@ Vor griff.py, einmal je Datei (Kennzeichen 'leben'):  python3 leben.py ../../pro
 import sys, json, glob, os, numpy as np
 from scipy.spatial.transform import Rotation as Ro
 from angriffe import Fig, eul
-RECHTS = {'schwert': (17, 26), 'lang': (17, 26), 'zweihand': (17, 24), 'schleuder': (18, 26), 'bogen': (17, 24), 'armbrust': (8, 12), 'wurf': (6, 9), 'speer': (4, 7), 'stange': (3, 5), 'sarissa': (2, 4), 'pike': (2, 4), 'muskete': (2, 3), 'geschuetz': (12, 20)}
+RECHTS = {'schwert': (17, 26), 'lang': (17, 26), 'zweihand': (17, 24), 'schleuder': (18, 26), 'bogen': (17, 24), 'armbrust': (8, 12), 'wurf': (6, 9), 'speer': (4, 7), 'stange': (3, 5), 'sarissa': (2, 4), 'pike': (2, 4), 'fahne': (2, 3), 'muskete': (2, 3), 'geschuetz': (12, 20)}
 LINKS = {'muskete': (18, 4), 'schleuder': (17, 24), 'geschuetz': (17, 24), 'zweihand': (14, 20), 'armbrust': (4, 6), 'bogen': (6, 10)}
 def messe(F, c):
     r, n = c['row'], c['len']; X = np.array([F.welt(*F.mats(r + f)) for f in range(n)]); return X

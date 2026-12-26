@@ -536,3 +536,5 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - Alle Schlachtgeräusche außer Elefanten und Landschaften durch Mischungen echter Aufnahmen ersetzt (FSD50K, CC0/CC-BY, Nachweis in lizenzen_geraeusche.md und im Spiel). Klang nicht am Gerät abgehört
 ## v399
 - Griff neu (griff.py, koerper.py): Faust mit geradem Handgelenk, Waffe längs der Knöchel, Ellbogen und Unterarmdrehung anatomisch gesucht, neue Zweihandfassungen stange/zweihand/pike; leben.py: Schulterdrehung, Armschwung, Gewichtsverlagerung; alle 94 Kits und Kartenfiguren neu gebacken
+## v400
+- Fahnenträger (F_*-Kits, Kampfart fahne, traegerFahne im Kern) statt im Boden steckender Stange; Gesichts- und Rumpfvarianten je Mann im Figuren-Shader
