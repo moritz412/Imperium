@@ -1534,6 +1534,21 @@ diffuseColor.rgb*=(1.0+dt*${staerke.toFixed(2)}+dg*.5)*wsch(vTP.xz,uWT);`)
   mat.customProgramCacheKey=()=>key;GMATS.push(mat);return mat;
 }
 const matVeg=steinDetail(new THREE.MeshPhongMaterial({vertexColors:true,specular:0x000000,shininess:1}),'stein1',.55,1.7);
+/* Fernbaum (v421): eine Karte je Baum, im Vertex-Programm zur Kamera gedreht; wählt die Ansicht nach Blickrichtung und Höhenwinkel. Gilt auch für den Schattenwurf (dort blickt die Sonne). */
+const FEL=[.12,.62,1.15];let FERNTEX=null,FERNRT=null;
+const FERNV=`attribute vec3 aArt;
+vec3 fN;vec3 fP;vec2 fU;
+void fernBild(){mat3 im=mat3(instanceMatrix);vec3 s=vec3(length(im[0]),length(im[1]),length(im[2]));mat3 vm=mat3(viewMatrix);float w=aArt.y,h=aArt.z;
+vec3 wc=(modelMatrix*instanceMatrix*vec4(0.0,h*.5,0.0,1.0)).xyz,t3=viewMatrix[3].xyz,cp=-vec3(dot(vm[0],t3),dot(vm[1],t3),dot(vm[2],t3)),d=projectionMatrix[2][3]<-.5?normalize(cp-wc):vec3(vm[0].z,vm[1].z,vm[2].z);
+vec3 dl=vec3(dot(im[0],d)/s.x,dot(im[1],d)/s.y,dot(im[2],d)/s.z);float el=asin(clamp(dl.y,-1.0,1.0)),e=el<.37?0.0:el<.88?1.0:2.0,E=el<.37?${FEL[0].toFixed(3)}:el<.88?${FEL[1].toFixed(3)}:${FEL[2].toFixed(3)};
+float k=mod(floor(atan(dl.z,dl.x)/6.2831853*6.0+6.5),6.0),n=aArt.x+e*6.0+k;fU=(vec2(mod(n,16.0),floor(n/16.0))+vec2(.012)+(position.xy*.5+.5)*.976)/vec2(16.0,8.0);
+vec3 r=normalize(cross(vec3(0.0,1.0,0.0),d)+vec3(1e-4,0.0,0.0)),u=cross(d,r),o=r*position.x*w*s.x+u*position.y*(h*.5*cos(E)*s.y+w*sin(E)*s.x),nw=normalize(r*position.x*.75+u*position.y*.7+d*.55+vec3(0.0,.25,0.0));
+fP=vec3(dot(im[0],o)/(s.x*s.x),dot(im[1],o)/(s.y*s.y),dot(im[2],o)/(s.z*s.z))+vec3(0.0,h*.5,0.0);fN=vec3(dot(im[0],nw),dot(im[1],nw),dot(im[2],nw));}
+`;
+const fernEin=sh=>{sh.vertexShader=FERNV.replace('attribute','\nattribute')+sh.vertexShader;sh.vertexShader=sh.vertexShader.replace('void main() {','void main() {\nfernBild();').replace('#include <beginnormal_vertex>','vec3 objectNormal=fN;').replace('#include <begin_vertex>','vec3 transformed=fP;\nvUv=fU;');};
+const matFern=new THREE.MeshLambertMaterial({map:atlas,vertexColors:true,side:THREE.DoubleSide,alphaTest:.36});matFern.alphaToCoverage=true;
+matFern.onBeforeCompile=sh=>{matLaub.onBeforeCompile(sh);fernEin(sh);};matFern.customProgramCacheKey=()=>'fern1';GMATS.push(matFern);
+const matFernTiefe=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:atlas,alphaTest:.4,side:THREE.DoubleSide});matFernTiefe.onBeforeCompile=fernEin;matFernTiefe.customProgramCacheKey=()=>'fernT1';GMATS.push(matFernTiefe);
 function weich(pos,nrm,anteil){   // Normalen gleicher Punkte mitteln (teilweise: Kanten bleiben lesbar)
   const M=new Map(),k=i=>Math.round(pos[i*3]*40)+','+Math.round(pos[i*3+1]*40)+','+Math.round(pos[i*3+2]*40),n=pos.length/3,K=[];
   for(let i=0;i<n;i++){const q=K[i]=k(i);let s=M.get(q);if(!s)M.set(q,s=[0,0,0]);s[0]+=nrm[i*3];s[1]+=nrm[i*3+1];s[2]+=nrm[i*3+2];}
@@ -1601,15 +1616,16 @@ const NEARGEO={laub:[],pinie:[],zypresse:[],olive:[],busch:[]},VEGGEO={},FERN={}
   for(let v=0;v<3;v++){
     let P;
     { // Steineiche / Laubbaum: kurzer gebogener Stamm mit Wurzelanlauf, Hauptäste, breite unregelmäßige Krone
-      P=rb();const l=[.5,-.7,.2][v],H=[6.3,7.0,5.9][v],R=[3.7,4.2,3.3][v],ns=[5,6,5][v],a0=v*1.3,cx=l*.55,K={x:cx,y:H,z:0,r:R*1.12,h:R*.86};
-      rohr(P,[[0,-.1,0],[l*.06,.5,l*.03],[l*.3,2,l*.1],[l*.5,3.5,-l*.1],[cx,H-.6,0]],[.66,.45,.37,.28,.12],7,.9,TON_RINDE);
-      ballen(P,K,cx,H,0,R*.5,.8,14,2.6,0,{hell:.55});
-      ballen(P,K,cx,H+R*.42,0,R*.55,.7,20,1.45,0);
-      for(let k=0;k<ns;k++){
-        const a=a0+k*(TAU/ns)+(rnd()-.5)*.6,rr=R*(.62+rnd()*.14),bx=cx+Math.cos(a)*rr,bz=Math.sin(a)*rr,by=H+(rnd()-.5)*R*.55-.25;
-        rohr(P,[[l*.42,2.7+k*.22,0],[(cx+bx)*.5,(3.6+by)*.5,bz*.48],[bx,by,bz]],[.2,.14,.05],4,.8,TON_RINDE);
-        ballen(P,K,bx,by,bz,R*.46*(.85+rnd()*.35),.8,23,1.3,0);
-      }
+      // v421: gegabelte Äste, viele kleine Zweigballen mit Lücken statt weniger großer Kugeln; Stamm schlanker
+      P=rb();const l=[.6,-.8,.3][v],H=[6.6,7.6,6.0][v],R=[3.7,4.1,3.4][v],ns=[6,7,6][v],a0=v*1.3,cx=l*.55,K={x:cx,y:H,z:0,r:R*1.14,h:R*.92},st=[l*.42,2.5,0];
+      rohr(P,[[0,-.1,0],[l*.05,.35,l*.03],[l*.24,1.4,l*.08],st],[.52,.31,.25,.21],8,.9,TON_RINDE);
+      rohr(P,[st,[l*.6,H*.62,-l*.16],[cx,H+R*.25,l*.1]],[.18,.12,.03],6,.85,TON_RINDE);
+      ballen(P,K,cx,H,0,R*.42,.8,9,2.1,0,{hell:.42});
+      for(let k=0;k<ns;k++){const a=a0+k*(TAU/ns)+(rnd()-.5)*.55,rr=R*(.60+rnd()*.16),tief=(k&1)?-.34:.10,bx=cx+Math.cos(a)*rr,bz=Math.sin(a)*rr,by=H+tief*R+(rnd()-.5)*.5,gx=st[0]+(bx-st[0])*.5,gy=st[1]+(by-st[1])*.62,gz=bz*.46;
+        {const s0=(k*.62)%1,an=[st[0]+(l*.6-st[0])*s0*.8,st[1]-.25+(H*.62-st[1])*s0*.9,-l*.16*s0];rohr(P,[an,[an[0]+(gx-an[0])*.6,an[1]+(gy-an[1])*.8+.1,an[2]+(gz-an[2])*.7],[gx,gy,gz],[bx,by,bz]],[.12,.10,.075,.028],5,.82,TON_RINDE);}
+        for(let q=0;q<4;q++){const b=a+(q-1.5)*.42+(rnd()-.5)*.25,d=rr+R*(.02+rnd()*.26)*(q===0||q===3?.45:1),x=cx+Math.cos(b)*d,z=Math.sin(b)*d,y=by+(rnd()-.35)*R*.42;
+          if(q<3)rohr(P,[[gx+(bx-gx)*.5,gy+(by-gy)*.5,gz+(bz-gz)*.5],[x,y,z]],[.045,.015],3,.75,TON_RINDE);ballen(P,K,x,y,z,R*(.23+rnd()*.12),.74,10,1.08,0);}}
+      for(let k=0;k<9;k++){const a=k*2.399963+v,d=R*.48*Math.sqrt((k+.4)/9),x=cx+Math.cos(a)*d,z=Math.sin(a)*d;ballen(P,K,x,H+R*(.62-.28*(d/R)/.48)+(rnd()-.5)*.35,z,R*(.22+rnd()*.09),.72,11,1.0,0);}
       NEARGEO.laub.push(geoVon(P));
     }
     const birke=(ziel,tile)=>{   // Birke: heller schlanker Stamm, lockere hängende Krone
@@ -1633,12 +1649,12 @@ const NEARGEO={laub:[],pinie:[],zypresse:[],olive:[],busch:[]},VEGGEO={},FERN={}
     }else{ // Schirmpinie: langer rötlicher Stamm, flacher breiter Schirm
       P=rb();const l=[1.0,-1.3,.5][v],H=[8.4,9.2,7.6][v],R=[4.5,5.0,4.1][v],cx=l*1.3,K={x:cx,y:H+.2,z:0,r:R*1.1,h:1.9};
       const pts=[];for(let k=0;k<6;k++){const t=k/5;pts.push([l*t*t*1.3+Math.sin(t*3+v)*.25,t*H-.1,Math.sin(t*2.2+v*2)*.3*t]);}
-      rohr(P,pts,[.55,.4,.34,.3,.24,.16],7,1,TON_PINIE);
-      for(let k=0;k<6;k++){const a=v*.9+k*1.047+(rnd()-.5)*.4,rr=R*.66,bx=cx+Math.cos(a)*rr,bz=Math.sin(a)*rr;
-        rohr(P,[[cx*.75,H*.76+k*.12,0],[cx+Math.cos(a)*rr*.45,H*.9,Math.sin(a)*rr*.45],[bx,H+.1,bz]],[.15,.11,.05],4,.9,TON_PINIE);
-        ballen(P,K,bx,H+.25+rnd()*.45,bz,R*.42,.42,21,1.55,2,{flach:.55,oben:true,roll:.7});}
-      ballen(P,K,cx,H+.85,0,R*.55,.45,40,1.7,2,{flach:.8,oben:true,roll:.7});
-      ballen(P,K,cx,H+.25,0,R*.45,.3,12,2.6,2,{hell:.6,flach:.3});
+      rohr(P,pts,[.42,.29,.25,.22,.18,.12],8,1,TON_PINIE);
+      for(let k=0;k<8;k++){const a=v*.9+k*.785+(rnd()-.5)*.3,rr=R*(.52+.2*rnd()),bx=cx+Math.cos(a)*rr,bz=Math.sin(a)*rr,my=H*(.78+.012*k);
+        rohr(P,[[cx*.75,my,0],[cx+Math.cos(a)*rr*.5,H*.92,Math.sin(a)*rr*.5],[bx,H+.12,bz]],[.10,.07,.025],5,.9,TON_PINIE);
+        for(let q=0;q<3;q++){const b=a+(q-1)*.36,d=rr+R*(.04+rnd()*.24)*(q===1?1:.5),x=cx+Math.cos(b)*d,z=Math.sin(b)*d;rohr(P,[[cx+Math.cos(a)*rr*.75,H,Math.sin(a)*rr*.75],[x,H+.2,z]],[.035,.012],3,.85,TON_PINIE);ballen(P,K,x,H+.28+rnd()*.35,z,R*(.17+rnd()*.06),.50,10,1.05,2,{flach:.55,oben:true,roll:.9});}}
+      for(let k=0;k<8;k++){const a=k*2.399963+v,d=R*.44*Math.sqrt((k+.3)/8);ballen(P,K,cx+Math.cos(a)*d,H+.75+rnd()*.35-d*.12,Math.sin(a)*d,R*(.18+rnd()*.06),.5,11,1.1,2,{flach:.7,oben:true,roll:.9});}
+      ballen(P,K,cx,H+.2,0,R*.42,.3,8,2.0,2,{hell:.5,flach:.3});
       NEARGEO.pinie.push(geoVon(P));
     }
     if(PALM){   // Palme: leicht geschwungener Stamm, Schopf aus gebogenen Wedeln, unten trockene
@@ -1683,40 +1699,31 @@ const NEARGEO={laub:[],pinie:[],zypresse:[],olive:[],busch:[]},VEGGEO={},FERN={}
       NEARGEO.busch.push(geoVon(P));
     }
   }
-  /* ---- Fernstufe: die Nahform (Variante 0) einmal von der Seite gerendert -> Bild im Atlas; drei gekreuzte Karten + eine liegende Kronenkarte ---- */
-  const arten=['laub','pinie','zypresse','olive','busch'],krone={laub:0,pinie:NORD?-1:STEPP?-1:2,zypresse:-1,olive:4,busch:5};
-  const rt=new THREE.WebGLRenderTarget(AK,AK),sc=new THREE.Scene(),cam=new THREE.OrthographicCamera(-1,1,1,-1,.1,100),px=new Uint8Array(AK*AK*4);
-  const bm=new THREE.ShaderMaterial({side:THREE.DoubleSide,uniforms:{m:{value:atlas}},
-    vertexShader:'attribute vec3 color;varying vec3 vC;varying vec2 vU;varying float vL;void main(){vC=color;vU=uv;vL=.82+.3*max(0.0,normal.y)+.1*normal.x;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
-    fragmentShader:'uniform sampler2D m;varying vec3 vC;varying vec2 vU;varying float vL;void main(){vec4 t=texture2D(m,vU);if(t.a<.5)discard;gl_FragColor=vec4(pow(pow(t.rgb,vec3(2.2))*vC*vL,vec3(1.0/2.2)),1.0);}'});
-  const alt=renderer.getRenderTarget(),altC=renderer.getClearColor(new THREE.Color()),altA=renderer.getClearAlpha();
-  arten.forEach((a,i)=>{
-    const g=NEARGEO[a][0];g.computeBoundingBox();const bb=g.boundingBox,w=Math.max(-bb.min.x,bb.max.x,-bb.min.z,bb.max.z),h=bb.max.y,y0=Math.max(bb.min.y,-.15);
-    cam.left=-w;cam.right=w;cam.bottom=y0;cam.top=h;cam.position.set(0,0,50);cam.updateProjectionMatrix();
-    const me=new THREE.Mesh(g,bm);me.frustumCulled=false;sc.add(me);
-    renderer.setRenderTarget(rt);renderer.setClearColor(0x000000,0);renderer.clear();renderer.render(sc,cam);renderer.readRenderTargetPixels(rt,0,0,AK,AK,px);sc.remove(me);
-    const t=11+i,x0=(t%4)*AK,oy=(t>>2)*AK;let r=0,gg=0,b=0,n=0;
-    for(let k=0;k<px.length;k+=4)if(px[k+3]>127){r+=px[k];gg+=px[k+1];b+=px[k+2];n++;}
-    for(let y=0;y<AK;y++)for(let x=0;x<AK;x++){const s=((AK-1-y)*AK+x)*4,d=((oy+y)*AT+x0+x)*4,on=px[s+3]>127&&x>2&&x<AK-3&&y>2&&y<AK-3;
-      atlasD[d]=on?px[s]:r/(n||1);atlasD[d+1]=on?px[s+1]:gg/(n||1);atlasD[d+2]=on?px[s+2]:b/(n||1);atlasD[d+3]=on?255:0;}
-    const P=rb(),cy=a==='zypresse'||(a==='pinie'&&(NORD||STEPP))?h*.5:a==='busch'?h*.35:h*.68,ch=Math.max(.8,h-cy),nrm=p=>norm(p[0]/w,(p[1]-cy)/ch*.8+.45,p[2]/w);
-    for(let k=0;k<3;k++){const an=k*PI/3,ux=Math.cos(an),uz=Math.sin(an);
-      const V=[[-1,y0,0,1],[1,y0,1,1],[-1,h,0,0],[1,h,1,0]].map(([u,y,tu,tv])=>{const p=[ux*u*w,y,uz*u*w];return[p,nrm(p),[1,1,1],kUV(t,tu,tv),0];});
-      for(const q of[0,1,2,1,3,2])ecke(P,...V[q]);}
-    if(krone[a]>=0){const s=w*.82,y=a==='pinie'?h-.55:a==='busch'?h*.62:cy+.2;
-      const V=[[-1,-1,0,1],[1,-1,1,1],[-1,1,0,0],[1,1,1,0]].map(([u,v,tu,tv])=>{const p=[u*s,y+(u*v)*.25,-v*s];return[p,norm(u*.8,.7,-v*.8),[.56,.56,.56],kUV(krone[a],tu,tv),0];});
-      for(const q of[0,1,2,1,3,2])ecke(P,...V[q]);}
-    FERN[a]=VEGGEO[a]=geoVon(P);
-  });
-  renderer.setRenderTarget(alt);renderer.setClearColor(altC,altA);rt.dispose();bm.dispose();
+  /* ---- Fernstufe (v421): jede Art wird aus 6 Richtungen und 3 Höhenwinkeln gerendert; in der Ferne steht eine einzige Karte, die die passende Ansicht zeigt. Vorher drei gekreuzte Bildkarten, von oben verzerrt. ---- */
+  const arten=['laub','pinie','zypresse','olive','busch'],alt=renderer.getRenderTarget(),altC=renderer.getClearColor(new THREE.Color()),altA=renderer.getClearAlpha(),FK=(()=>{try{return localStorage.getItem('schlachtGrafik')==='niedrig'}catch(e){}})()?128:192;
+  const rt=new THREE.WebGLRenderTarget(FK*16,FK*8,{generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter}),sc=new THREE.Scene(),cam=new THREE.OrthographicCamera(-1,1,1,-1,.1,120);
+  rt.texture.encoding=THREE.sRGBEncoding;rt.texture.anisotropy=Math.min(2,ANISO);
+  const bm=new THREE.ShaderMaterial({side:THREE.DoubleSide,blending:THREE.NoBlending,uniforms:{m:{value:atlas}},vertexShader:'attribute vec3 color;varying vec3 vC;varying vec2 vU;void main(){vC=color;vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+    fragmentShader:'uniform sampler2D m;varying vec3 vC;varying vec2 vU;void main(){vec4 t=texture2D(m,vU);if(t.a<.5)discard;gl_FragColor=vec4(pow(pow(t.rgb,vec3(2.2))*vC,vec3(1.0/2.2)),1.0);}'});
+  const grund=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({depthTest:false,depthWrite:false,blending:THREE.NoBlending,uniforms:{c:{value:new THREE.Color(.23,.27,.14)}},vertexShader:'void main(){gl_Position=vec4(position.xy,0.0,1.0);}',fragmentShader:'uniform vec3 c;void main(){gl_FragColor=vec4(c,0.0);}'}));grund.frustumCulled=false;grund.renderOrder=-9;
+  const altAuto=renderer.autoClear;renderer.autoClear=false;renderer.setRenderTarget(rt);renderer.setClearColor(0x000000,0);renderer.clear();{const s0=new THREE.Scene();s0.add(grund);renderer.render(s0,cam);}
+  arten.forEach((a,i)=>{const g=NEARGEO[a][0];g.computeBoundingBox();const bb=g.boundingBox,w=Math.max(-bb.min.x,bb.max.x,-bb.min.z,bb.max.z)*1.03,h=bb.max.y*1.02,me=new THREE.Mesh(g,bm);me.frustumCulled=false;sc.add(me);
+    for(let e=0;e<3;e++)for(let k=0;k<6;k++){const el=FEL[e],az=k/6*TAU,hh=h/2*Math.cos(el)+w*Math.sin(el),n=i*18+e*6+k,d=[Math.cos(az)*Math.cos(el),Math.sin(el),Math.sin(az)*Math.cos(el)];cam.left=-w;cam.right=w;cam.bottom=-hh;cam.top=hh;cam.position.set(d[0]*60,h/2+d[1]*60,d[2]*60);cam.up.set(0,1,0);cam.lookAt(0,h/2,0);cam.updateProjectionMatrix();cam.updateMatrixWorld();
+      rt.viewport.set((n%16)*FK+2,(n>>4)*FK+2,FK-4,FK-4);rt.scissor.copy(rt.viewport);rt.scissorTest=true;renderer.setRenderTarget(rt);renderer.clearDepth();renderer.render(sc,cam);}
+    sc.remove(me);
+    const G=new THREE.BufferGeometry(),q=[[-1,-1],[1,-1],[-1,1],[1,-1],[1,1],[-1,1]];G.setAttribute('position',new THREE.Float32BufferAttribute(q.flatMap(([u,v])=>[u,v,0]),3));G.setAttribute('normal',new THREE.Float32BufferAttribute(q.flatMap(()=>[0,1,0]),3));G.setAttribute('color',new THREE.Float32BufferAttribute(q.flatMap(()=>[1,1,1]),3));G.setAttribute('uv',new THREE.Float32BufferAttribute(q.flatMap(()=>[0,0]),2));G.setAttribute('aFl',new THREE.Float32BufferAttribute(q.map(()=>.002),1));G.setAttribute('aArt',new THREE.Float32BufferAttribute(q.flatMap(()=>[i*18,w,h]),3));
+    FERN[a]=VEGGEO[a]=G;});
+  rt.scissorTest=false;rt.viewport.set(0,0,FK*16,FK*8);renderer.setRenderTarget(alt);renderer.setClearColor(altC,altA);renderer.autoClear=altAuto;bm.dispose();FERNTEX=rt.texture;FERNRT=rt;matFern.map=matFernTiefe.map=FERNTEX;matFern.needsUpdate=matFernTiefe.needsUpdate=true;
   atlas.mipmaps=atlasMips();atlas.needsUpdate=true;
   /* ---- Fels mit Moos: Hauptblock + zwei Brocken, Oberseiten (Normale nach oben) bemoost ---- */
   const P={pos:[],nrm:[],col:[]};
   const gr=()=>srgbL(130,124,112,.85+rnd()*.25);
-  teil(P,new THREE.IcosahedronGeometry(1.2,2),0,.55,0,1.1,.7,.95,gr,.34);
-  teil(P,new THREE.IcosahedronGeometry(.62,1),1.15,.28,.4,1,.75,1,gr,.4);
-  teil(P,new THREE.IcosahedronGeometry(.45,1),-.9,.2,-.7,1,.7,1,gr,.4);
-  weich(P.pos,P.nrm,.65);
+  {const fels=(R,D,px,py,pz,sx,sy,sz,sd)=>{const g=new THREE.IcosahedronGeometry(R,D),p=g.attributes.position,E=[];for(let k=0;k<9;k++){const a=k*2.399963+sd,y=1-2*(k+.5)/9;E.push([Math.cos(a)*Math.sqrt(1-y*y),y,Math.sin(a)*Math.sqrt(1-y*y),.70+.22*hash2(k*7+sd*13|0,k*3+5)]);}   // v421: Bruchflächen, Schichten und Riefen statt eines eckigen Balls
+      for(let i=0;i<p.count;i++){let x=p.getX(i)/R,y=p.getY(i)/R,z=p.getZ(i)/R,m=1.02;for(const e of E){const d=x*e[0]+y*e[1]+z*e[2];if(d>.05)m=Math.min(m,e[3]/d);}
+        const n=vn(x*2.1+sd*9+y,z*2.1+y*1.7+sd)-.5,f=vn(x*6.3+sd*3,z*6.3+y*5.1)-.5,s=Math.sin((y*7+x*1.6+sd)*2.2)*.5;m*=1+n*.20+f*.075+s*.022;p.setXYZ(i,x*R*m,y*R*m,z*R*m);}
+      teil(P,g,px,py,pz,sx,sy,sz,(y,x,z)=>{const c=gr(),k=.86+.28*vn(x*3.1+sd,z*3.1+y*2.3);return c.map(v=>v*k);});};
+    fels(1.25,8,0,.52,0,1.12,.76,.96,.7);fels(.66,5,1.18,.24,.42,1,.75,1,2.9);fels(.46,4,-.95,.17,-.72,1,.7,1,5.1);fels(.24,3,.5,.08,1.05,1,.7,1,7.7);}
+  weich(P.pos,P.nrm,.85);
   const mo=GKL==='schnee'?[222,228,236]:(GKL==='steppe'||GKL==='wueste')?[154,136,98]:[84,94,50];
   for(let i=0;i<P.pos.length/3;i++){const m=sst(.45,.95,P.nrm[i*3+1])*(.4+.6*vn(P.pos[i*3]*2.3,P.pos[i*3+2]*2.3)),c=srgbL(...mo,1),u=.62+.38*sst(-.05,.7,P.pos[i*3+1]);
     for(let k=0;k<3;k++)P.col[i*3+k]=(P.col[i*3+k]*(1-m)+c[k]*m)*u;}
@@ -1795,10 +1802,10 @@ const LODV=[];    // Bäume/Büsche mit Fern-/Nahstufe
       for(let i=0;i<n;i++){m4.fromArray(M,i*16);im.setMatrixAt(i,m4);cl.setRGB(C[i*3],C[i*3+1],C[i*3+2]);im.setColorAt(i,cl);}
       im.frustumCulled=false;scene.add(im);VEG[t]={m:im,n,f:'stein'};continue;
     }
-    const mk=(geo,cap)=>{const im=new THREE.InstancedMesh(geo,matLaub,Math.max(1,cap));im.customDepthMaterial=matLaubTiefe;im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    const mk=(geo,cap,fern)=>{const im=new THREE.InstancedMesh(geo,fern?matFern:matLaub,Math.max(1,cap));im.customDepthMaterial=fern?matFernTiefe:matLaubTiefe;im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
       im.setColorAt(0,cl.setRGB(1,1,1));im.instanceColor.setUsage(THREE.DynamicDrawUsage);im.count=0;im.frustumCulled=false;scene.add(im);return im;};
     const cap=Math.min(n,t==='busch'?260:200);
-    LODV.push({t,n,M,C,X,Y,Z,V,st:new Uint8Array(n),far:mk(VEGGEO[t],n),near:NEARGEO[t].map(g=>mk(g,cap)),act:n,busch:t==='busch',cap,cv:[0,0,0]});
+    LODV.push({t,n,M,C,X,Y,Z,V,st:new Uint8Array(n),far:mk(VEGGEO[t],n,1),near:NEARGEO[t].map(g=>mk(g,cap)),act:n,busch:t==='busch',cap,cv:[0,0,0]});
   }
 })();
 /* Fern-/Nahstufe: Zuordnung je Baum alle ~0,5 s (Hysterese 22 %); nur bei Änderung werden die Instanzpuffer neu beschrieben; keine Zuweisungen */
@@ -6447,6 +6454,7 @@ function abbau(){   // Szene, Geometrien, Texturen, Ton, Zuhörer freigeben; gem
     try{if(o.customDepthMaterial)o.customDepthMaterial.dispose();}catch(e){}
     try{if(o.isInstancedMesh)o.dispose();}catch(e){}
   });
+  try{if(FERNRT)FERNRT.dispose();}catch(e){}
   for(const m of GMATS)try{m.dispose();}catch(e){}
   for(const k in FAHNTEX)FAHNTEX[k].dispose();for(const g of FAHNGEOS)g.dispose();
   for(const x of TEXS)try{x.dispose();}catch(e){}
