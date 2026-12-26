@@ -426,3 +426,5 @@ Fokus Europa → durch die Epochen → Nebenschauplätze. Bilder selbst generier
 - Offen, testet Moritz später selbst: Seeschlacht (Steuerung, Tempo) vor dem Einbau in die Kampagne; Schwierigkeit beim Sturm auf eine volle Festung.
 
 - **Mit PC malen:** antike Fassungen der Familien-/Hofszenen (fam_*_a1, ev_verschwoerung_a1, ev_steuerstreik_a1); bis dahin Ersatz über `ANTIK` in imperium.html.
+
+- **Warten auf Freigabe (26.12.):** `docs/konzept_wirtschaft2.md` (geführter Einstieg, Viertel, Ruf und Erbe) und `docs/konzept_burgen_truppen.md` (Grundrisse, Truppen, Kollision). Offen und noch nicht begonnen: Statthalter-Auswahl mit Porträts, Region aufräumen, unscharfes Stadtbild im Überblick.
