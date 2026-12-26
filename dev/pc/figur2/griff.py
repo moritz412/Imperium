@@ -10,8 +10,8 @@ from angriffe import Fig, rahmen, BL, ZL
 from figur import WAFFE
 HIER = os.path.dirname(os.path.abspath(__file__)); N_ = lambda v: v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-9); D2 = np.pi / 180
 MUS = N_(np.cross([-.12, -.49, .86], [-.86, .48, .16])); MUS = MUS if MUS @ WAFFE > 0 else -MUS; UP = N_(np.array([-.12, -.49, .86])); FB = np.array([.13, .46, -.88])
-ZWEI = ('muskete', 'armbrust', 'stange', 'zweihand', 'pike')   # linke Hand am Schaft
-STANGE = ('stange', 'pike'); GEWEHR = ('muskete', 'armbrust'); BOGENA = ('bogen', 'r_bogen'); KLINGE = ('schwert', 'lang', 'zweihand')
+ZWEI = ('muskete', 'armbrust', 'stange', 'zweihand', 'pike', 'fahne')   # linke Hand am Schaft
+STANGE = ('stange', 'pike', 'fahne'); GEWEHR = ('muskete', 'armbrust'); BOGENA = ('bogen', 'r_bogen'); KLINGE = ('schwert', 'lang', 'zweihand')
 aa = lambda ax, w: Ro.from_rotvec(np.asarray(ax) * np.asarray(w)[..., None]); wrap = lambda a: (a + np.pi) % (2 * np.pi) - np.pi
 def dot(a, b): return (a * b).sum(-1)
 def winkel(a, b, ax): return np.arctan2(dot(np.cross(a, b), ax), dot(a, b))   # von a nach b um ax
@@ -105,11 +105,14 @@ def lauf(p, d, art, D):
     C = dict(C=np.array(D[art]['C']), an=np.array(D[art]['an'])); vorh = {}
     for c in neu:
         Go, pw = welt(c); n = L.n; Gl0 = L.G[:, F.ix['LeftHand']].copy(); pl0 = L.X[:, F.ix['LeftHand']].copy(); tot = c['n'].startswith(FEST)
+        if art == 'fahne' and not c['n'].startswith('sterben'):   # Feldzeichen aufrecht vor der Brust, neigt sich etwas mit dem Schritt
+            br_ = L.X[:, F.ix['Spine1']]; q1 = L.G[:, F.ix['Spine1']]; vo_ = -q1[:, :, 1]; vo_[:, 2] = 0; vo_ = N_(vo_); re_ = np.cross(vo_, [0, 0, 1.]); kipp = np.clip((q1 @ np.array([0, 0, 1.])), -.5, .5); kipp = kipp * .35; kipp[:, 2] = 1; z_ = N_(kipp + vo_ * .05); pw = br_ + vo_ * .30 + re_ * .10 + np.array([0, 0, -.20])
+            pw = glatt(pw, L.loop, 3); wa = Go @ ax; q_ = np.cross(wa, z_); wi = np.arctan2(np.linalg.norm(q_, axis=-1), dot(wa, z_)); Go = aa(N_(q_), wi).as_matrix() @ Go
         if c['n'] in ('speerwurf', 'wurf_reiter') and not bog and art not in KLINGE + GEWEHR:   # Ausholen mit waagerechtem Speer, Spitze zum Feind
             t_ = np.arange(n) / (n - 1); w_ = np.clip((t_ - .03) / .13, 0, 1) * np.clip((.66 - t_) / .16, 0, 1); w_ = w_ * w_ * (3 - 2 * w_); z_ = N_(np.array([.05, -1, .14])); wa = Go @ ax; q_ = np.cross(wa, z_); wi = np.arctan2(np.linalg.norm(q_, axis=-1), wa @ z_); Go = aa(N_(q_), wi * w_).as_matrix() @ Go
-        VV = VERS[:1] if bog or tot else VKLEIN if c['n'] == 'bogen' and art in GEWEHR else (VGEW if c['n'].startswith(('stehen', 'gehen', 'hinken')) else VERS + [np.array(v) for v in ((0, -.10, .15), (.05, -.14, .20), (-.03, -.05, .20), (.06, -.05, .12))]) if art == 'muskete' else VZWEI if art in ZWEI else VERS
+        VV = VERS[:1] if bog or tot or art == 'fahne' else VKLEIN if c['n'] == 'bogen' and art in GEWEHR else (VGEW if c['n'].startswith(('stehen', 'gehen', 'hinken')) else VERS + [np.array(v) for v in ((0, -.10, .15), (.05, -.14, .20), (-.03, -.05, .20), (.06, -.05, .12))]) if art == 'muskete' else VZWEI if art in ZWEI else VERS
         RL = np.linalg.norm(F.J[F.ix['LeftForeArm']] - F.J[F.ix['LeftArm']]) + np.linalg.norm(F.J[F.ix['LeftHand']] - F.J[F.ix['LeftForeArm']]) + .06
-        li = ([.24, .3, .4, .5], ax, RL) if art in STANGE else ([.22], ax, RL) if art == 'armbrust' else ([-.145], ax, RL) if art == 'zweihand' else None
+        li = ([.36], ax, RL) if art == 'fahne' else ([.24, .3, .4, .5], ax, RL) if art in STANGE else ([.22], ax, RL) if art == 'armbrust' else ([-.145], ax, RL) if art == 'zweihand' else None
         g, dv, el, ch, Gh = L.suche(S, Go, pw, C, rol, VV, links=li); L.setze(S, el, ch, Gh, 35 if bog else (None if c['n'] == 'bogen' else 60) if art in GEWEHR else 85 if c['n'] in ('speerwurf', 'wurf_reiter') else 58); Gh = L.Gh; L.dv = dv
         if bog:   # freie Zughand: Handgelenk gerade
             H2 = L.H['Right']; U, Hd = F.ix['RightForeArm'], F.ix['RightHand']; dd = N_(L.X[:, Hd] - L.X[:, U]); el2 = L.X[:, U]; a2 = L.X[:, F.ix['RightArm']]; m = N_(a2 - el2); m = m - dd * dot(m, dd)[:, None]; m = N_(m + 1e-3 * np.array([0, 0, 1.])); R0 = np.stack([rahmen(H2.dj, H2.K)] * n); Rz = np.stack([dd, m, np.cross(dd, m)], -1); L.setze('Right', el2, L.X[:, Hd], Rz @ np.swapaxes(R0, 1, 2))
@@ -120,7 +123,7 @@ def lauf(p, d, art, D):
             else:
                 z0 = -.145 if art == 'zweihand' else .22; ziel = np.full(n, z0); w = np.ones(n) * (0 if tot and c['n'] != 'testudo' else 1)
                 if art in STANGE:
-                    t = np.clip(dot(as_ - gp, wd) + .02, .22, .50); ziel = np.full(n, np.median(t))
+                    t = np.clip(dot(as_ - gp, wd) + .02, .22, .50); ziel = np.full(n, .36 if art == 'fahne' else np.median(t))
             zp = gp + wd * ziel[:, None]; weit = np.linalg.norm(zp - as_, axis=-1); w = w * np.clip((RL + .05 - weit) / .05, 0, 1)
             if (w > .5).mean() > .25:
                 best = None
@@ -136,13 +139,14 @@ def lauf(p, d, art, D):
         elif not bog:
             for b in F.nk['LeftHand']: L.G[:, b] = L.G[:, F.ix['LeftHand']]
         L.fertig(); c['g'] = 1; vorh[c['n']] = np.round(dv, 2).tolist()
+    if art == 'fahne': F.d['faust'] = dict(g=D[art]['g'], an=D[art]['an'])   # Lage der Stange für den Schlachtkern (handBahn)
     F.sichere(p); z = [x for x in L.st if x[0] == S]; print(art, 'Knick Mittel %.0f' % np.mean([x[5] for x in z]), 'schlimmste', [(x[1], int(x[2]), int(x[3]), int(x[4])) for x in sorted(z, key=lambda x: -x[2])[:6]]); 
     if art in ZWEI: z = [x for x in L.st if x[0] == 'Left']; print('   links', len(z), 'von', len(neu), 'Knick Mittel %.0f' % (np.mean([x[5] for x in z]) if z else 0), [(x[1], int(x[2])) for x in sorted(z, key=lambda x: -x[2])[:5]])
     print('   versetzt', {k: v for k, v in vorh.items() if any(v)} if len(vorh) < 9 else sum(any(v) for v in vorh.values()), flush=True)
 if __name__ == '__main__':
     nur = '--ableiten' in sys.argv; A_ = [a for a in sys.argv[1:] if a != '--ableiten']; O, K = A_[:2] 
     J = os.path.join(HIER, 'griff.json'); D = json.load(open(J)) if os.path.exists(J) else {}
-    for neu, alt in (('stange', 'speer'), ('zweihand', 'lang'), ('pike', 'sarissa')):   # Zweihandfassungen aus den Einhandclips
+    for neu, alt in (('stange', 'speer'), ('zweihand', 'lang'), ('pike', 'sarissa'), ('fahne', 'speer')):   # Zweihandfassungen aus den Einhandclips
         q = f'{O}/b2_{neu}.json'
         if not os.path.exists(q) and os.path.exists(f'{O}/b2_{alt}.json'):
             x = json.load(open(f'{O}/b2_{alt}.json')); assert not any(c.get('g') for c in x['clips']), 'erst vor griff.py ableiten'; x['art'] = neu; json.dump(x, open(q, 'w'), separators=(',', ':'))
