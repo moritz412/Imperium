@@ -6194,7 +6194,7 @@ async function paketLaden(id,i,n,ladeBar){
 }
 async function paketeFuer(R,ladeBar){
   const need=[...new Set(R.map(r=>r.paket).concat(R.some(r=>r.werte.reit&&!r.werte.ele)?['P_pferd']:[]).concat(R.some(r=>r.werte.kamel)?['K_kamel']:[]).concat(R.filter(r=>r.werte.wagen).map(r=>WAG_LENKER[r.werte.wagen])).concat(R.some(r=>r.werte.ele)?['E_elefant']:[]).concat(R.map(traegerFuer).filter(Boolean)))].filter(id=>!GELADEN[id]);
-  for(let i=0;i<need.length;i++)await paketLaden(need[i],i,need.length,ladeBar);
+  for(let i=0;i<need.length;i++)try{await paketLaden(need[i],i,need.length,ladeBar);}catch(e){if(need[i].slice(0,2)!=='F_')throw e;console.warn('Fahnenträger fehlt',need[i]);}   // ohne Träger steckt das Feldzeichen wie früher im Boden
 }
 function markerWeg(){punktWeg();for(const u of U){for(const o of [u.ring,u.flag,u.auraR])if(o){scene.remove(o);o.traverse(c=>{if(c.geometry&&!FAHNGEOS.has(c.geometry))c.geometry.dispose();});}}}
 let gefechtBusy=false;
