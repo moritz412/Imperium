@@ -1,7 +1,7 @@
 {
-"version": "v251-dd88738bf1",
+"version": "v252-08547c699e",
 "files": {
-"img/u_sheet2.webp": "ba89803b4f1f144f",
+"img/u_sheet2.webp": "95903d71f5ead29b",
 "img/boden_luft.webp": "52fb55c803c4020b",
 "img/berge.webp": "94c0f4e6ad362704",
 "img/pk_fu.json": "df18dbbacb64d0fd",
@@ -151,7 +151,7 @@
 "snd/g_base.json": "7e56cd25bc1a869e",
 "snd/g_folk.json": "560cf27c252cf123",
 "snd/g_world.json": "03bd41e568b2fc6e",
-"proto/einheiten_kampagne.json": "5d595fc637b456e2",
+"proto/einheiten_kampagne.json": "4fa196c9e2661cae",
 "proto/figuren/b2_armbrust.json": "a0551c7204b63301",
 "proto/figuren/b2_bogen.json": "1fab1085e0e76522",
 "proto/figuren/b2_elefant.json": "f5cc580403645621",
@@ -771,6 +771,7 @@
 "proto/kf/A1_triarius.json": "491bf74c376cfa27",
 "proto/kf/A1_veles.json": "bc5063458bf0b57d",
 "proto/kf/A2_beduine.json": "3d9aefba97b164a6",
+"proto/kf/A2_beduine_kam.json": "774944fa15723c6b",
 "proto/kf/A2_libysch.json": "1d51563e75c1a10b",
 "proto/kf/A2_numidisch.json": "bac3ff65bfcc5e84",
 "proto/kf/A2_numidisch_kam.json": "9ad269c7f7306154",
@@ -845,6 +846,7 @@
 "proto/kf/M4_af_schwert.json": "375404e79f009590",
 "proto/kf/M4_af_speer.json": "403a379def6c1f9c",
 "proto/kf/M4_tuareg.json": "289883c1ef7f5ee4",
+"proto/kf/M4_tuareg_kam.json": "a7e0ec89416aa452",
 "proto/kf/N1_ar_musket.json": "415b25d1a2f6809a",
 "proto/kf/N1_as_musket.json": "3fa64a42042511c0",
 "proto/kf/N1_fluegelhusar.json": "d7414cd3c43ba746",
@@ -1119,6 +1121,6 @@
 "proto/ton/s_wurf_1.mp3": "de7bf5abdf6cea59",
 "proto/ton/s_wurf_2.mp3": "88f739c7bad00df0",
 "proto/ton/s_wurf_3.mp3": "b315c140796b30c1",
-"index.html": "64a0fb831d712f05"
+"index.html": "b704aa88361c5d0e"
 }
 }
