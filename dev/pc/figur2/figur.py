@@ -57,12 +57,12 @@ class Figur:
         return r
     def gew(s, P, k=6):
         d, i = s.tree.query(P, k=k); w = 1 / np.maximum(d, 1e-4) ** 2; w /= w.sum(1, keepdims=True); return (s.hW[i] * w[..., None]).sum(1)
-    def gesichtsform(s, rg, *netze):
+    def gesichtsform(s, rg, *netze, nase=1.):
         """eigene Kopfform (26.12.): Nase, Kiefer, Kinn, Wangen, Lippen, Ohren je Figur und Look verschieden; die Augen bleiben"""
-        z_ = rg.normal(0, 1, 14).clip(-1.9, 1.9); e, m, ns = s.G['auge'], s.G['mund'], s.G['nase']
+        z_ = rg.normal(0, 1, 14).clip(-1.35, 1.35); z_[:4] *= nase; e, m, ns = s.G['auge'], s.G['mund'], s.G['nase']
         for P in netze:
             x, y, z = P[:, 0], P[:, 1], P[:, 2]; ax = np.abs(x); sg = np.sign(x); k_ = (z > 1.49); K = lambda cx, cy, cz, rx, ry, rz: np.exp(-((ax - cx) / rx) ** 2 - ((y - cy) / ry) ** 2 - ((z - cz) / rz) ** 2) * k_; d = np.zeros_like(P); n1 = K(0, ns[1], ns[2], .016, .020, .014); ru = K(0, ns[1] + .012, (ns[2] + e[2]) / 2 + .004, .010, .018, .014); fl = K(.013, ns[1] + .016, ns[2] - .002, .009, .012, .009)
-            d[:, 1] -= .0028 * z_[0] * n1 + (.0022 * z_[1] + .0008) * ru; d[:, 2] -= .0036 * z_[2] * n1; d[:, 0] += sg * .0026 * z_[3] * fl                                             # Nasenlänge, Höcker, Spitze, Flügel
+            d[:, 1] -= .0022 * z_[0] * n1 + (.0016 * z_[1] + .0004) * ru; d[:, 2] -= .0018 * z_[2] * n1; d[:, 0] += sg * .0020 * z_[3] * fl                                             # Nasenlänge, Höcker, Spitze, Flügel
             ki = K(.052, .0, m[2] - .006, .024, .05, .024); d[:, 0] += sg * (.0042 * z_[4] + .0012) * ki; kn = K(0, m[1] + .006, m[2] - .036, .020, .022, .014); d[:, 1] -= (.0036 * z_[5] + .0012) * kn; d[:, 2] -= .0042 * z_[6] * K(0, m[1] + .010, m[2] - .040, .032, .04, .016)   # Kiefer, Kinn
             d[:, 0] += sg * .0032 * z_[7] * K(.052, e[1] + .026, e[2] - .024, .016, .024, .012); wa = K(.040, m[1] + .032, m[2] + .014, .015, .022, .016); d[:, 0] -= sg * (.0030 * z_[8] + .0010) * wa; d[:, 1] += (.0022 * z_[8] + .0008) * wa                          # Jochbein, hohle Wange
             d[:, 1] -= .0020 * z_[9] * K(0, m[1], m[2], .020, .014, .007); d[:, 2] += .0018 * z_[10] * K(.024, m[1] + .006, m[2], .010, .014, .007); d[:, 1] -= .0024 * z_[11] * K(.018, e[1] - .002, e[2] + .017, .020, .020, .008); d[:, 0] += sg * .0040 * max(z_[12], -.6) * K(.080, .005, e[2] - .012, .014, .03, .026); d[:, 0] += sg * .0022 * z_[13] * K(.055, .02, e[2] + .06, .03, .08, .04)

@@ -125,7 +125,7 @@ def muskete(F, d, D, art='muskete'):
     # --- Gewehr bei Fuß (Stehen) ---
     for n in ('stehen', 'stehen_b', 'umsehen', 'schultern', 'helm'):
         if n not in F.cl or arm_: continue
-        s.lade(F.cl[n]); fr = s.X[:, s.ix['RightFoot']].mean(0); B, br = s.brust(); w = np.arange(s.n) / s.n * 2 * np.pi; ti = np.stack([-.035 + .008 * np.sin(w), .055 + .006 * np.cos(w), np.ones(s.n)], 1); ti = N_(ti); fuss_ = np.array([fr[0] - .115, fr[1] - .165, .015]); p = fuss_ - ti * KOLB; R = rw(ti, (-.75, -.65, 0)); merke(R, p)
+        s.lade(F.cl[n]); fr = s.X[:, s.ix['RightFoot']].mean(0); B, br = s.brust(); w = np.arange(s.n) / s.n * 2 * np.pi; ti = np.stack([-.035 + .008 * np.sin(w), .055 + .006 * np.cos(w), np.ones(s.n)], 1); ti = N_(ti); fuss_ = np.array([fr[0] - .115, fr[1] - .165, .015]); p = fuss_ - ti * KOLB; R = rw(ti, (.30, .95, 0)); merke(R, p)
         s.hand('Right', p + ti * .56, ti, grenz=52)
         if n in ('stehen', 'stehen_b', 'umsehen'): s.frei('Left', .02 * np.sin(w))
         s.fertig()
@@ -141,7 +141,7 @@ def muskete(F, d, D, art='muskete'):
             s.lade(F.cl[n]); B, br = s.brust(3); t = np.zeros(s.n) if n.startswith(('stehen', 'ums')) else takt(s); p = br + np.einsum('hij,hj->hi', B, np.array([-.135, -.215, -.270]) + np.stack([.01 * t, 0 * t, .012 * np.abs(t)], 1)); a = N_(B @ N_(np.array([.62, -.42, .34 if n.startswith(('l', 'f', 'n')) else -.30]))); R = rw(a, B @ np.array([.1, -.45, .9])); merke(R, p); rechts(R, p, (-.3, .6, 0)); links(R, p, VO); s.fertig()
     for n in () if arm_ else ('laufen', 'fliehen2'):
         if n not in F.cl: continue
-        s.lade(F.cl[n]); B, br = s.brust(3); t = takt(s); off = np.array([-.215, -.215, -.235]) + np.stack([.012 * t, -.02 * np.abs(t), .018 * np.cos(2 * np.arcsin(np.clip(t, -1, 1)))], 1); ax = N_(np.array([.66, -.22, .72])); p = br + np.einsum('hij,hj->hi', B, off); a = N_(B @ ax); R = rw(a, B @ np.array([-.35, -.9, .05])); merke(R, p); rechts(R, p, (-.3, .5, 0)); links(R, p, .40); s.fertig()
+        s.lade(F.cl[n]); B, br = s.brust(3); t = takt(s); off = np.array([-.215, -.215, -.235]) + np.stack([.012 * t, -.02 * np.abs(t), .018 * np.cos(2 * np.arcsin(np.clip(t, -1, 1)))], 1); ax = N_(np.array([.66, -.22, .72])); p = br + np.einsum('hij,hj->hi', B, off); a = N_(B @ ax); R = rw(a, B @ np.array([-.70, -.12, .68])); merke(R, p); rechts(R, p, (-.3, .5, 0)); links(R, p, .40); s.fertig()
     for n in () if arm_ else ('laufen_b', 'fliehen', 'nachsetzen'):
         if n not in F.cl: continue
         s.lade(F.cl[n]); B, br = s.brust(3); t = takt(s); a = N_(np.stack([.05 + 0 * t, -1 + 0 * t, .20 + .07 * t], 1)); a = N_(np.einsum('hij,hj->hi', B * .5 + np.eye(3) * .5, a)); h_ = br + B @ np.array([-.285, .02, -.44]) + np.stack([0 * t, .10 * t, .02 * np.abs(t)], 1); p = h_ - a * .27; R = rw(a, (0, 0, 1)); merke(R, p); s.hand('Right', h_, a, grenz=45); s.frei('Left', -.42 * t, .55); s.fertig()
@@ -153,7 +153,7 @@ def muskete(F, d, D, art='muskete'):
         a = N_(np.stack([.13 + .012 * np.sin(w), -1 + 0 * w, (.06 if lauf else .20) + .015 * np.sin(2 * w) + hoch], 1)); re = np.array([-.205, -.055, -.245 if st else -.225]); q = B @ re; q[:, 1] = np.minimum(q[:, 1], .02); p = br + q + np.stack([0 * w, 0 * w, .5 * hoch + 0 * w], 1); R = rw(a, (.05, .1, 1)); merke(R, p); rechts(R, p, (-.2, .9, .2)); links(R, p, VO); s.fertig()
     # --- Anschlag und Schuss: Kolben in der Schulter, Wange am Schaft, rechter Ellbogen abgespreizt ---
     c = F.cl['bogen']; b = F.cl['kampf_bereit']; F.q[c['row']:c['row'] + c['len']] = F.q[b['row']]; F.hip[c['row']:c['row'] + c['len']] = F.hip[b['row']]; s.lade(c); t = np.arange(s.n) / (s.n - 1); an_ = smooth((t - .02) / .30) * smooth((1 - t) / .16); ru = np.exp(-((t - .775) / .035) ** 2) * (t > .735); w1 = an_
-    s.rumpf(-24 * w1 - 3 * ru, 1.5 * w1 - 5 * ru, None, -8 * w1, np.stack([0 * t, -.03 * w1 + .02 * ru, -.012 * w1], 1), (np.stack([4 * w1, 5 * w1, 8 * w1], 1),))
+    s.rumpf(-24 * w1 - 3 * ru, 1.5 * w1 - 5 * ru, None, -8 * w1, np.stack([0 * t, -.03 * w1 + .02 * ru, -.012 * w1], 1), (np.stack([4 * w1, 9 * w1, 10 * w1], 1),))
     sh = s.X[:, s.ix['RightArm']]; a1 = N_(np.stack([.045 + 0 * t, -1 + 0 * t, .015 + .10 * ru], 1)); kol = sh + np.array([.035, -.075, .035]) + a1 * (-.045 * ru)[:, None]; p1 = kol - a1 * KOLB; a0, p0 = leg(WR[b['row']][:1], None)[0], WP[b['row']][:1]; k_ = w1[:, None]; mid = np.sin(np.pi * w1)[:, None]
     a = N_(a0 * (1 - k_) + a1 * k_ + mid * np.array([0, 0, .22])); p = p0 * (1 - k_) + p1 * k_ + mid * np.array([0, -.05, .02]); R = rw(a, np.stack([.05 - .10 * w1, .1 + 0 * t, 1 + 0 * t], 1)); merke(R, p); s.handrot('Right', p, griffhand(p, R), np.array([-.9, .1, .75])[None] * k_ + (1 - k_) * np.array([-.2, .9, .2])); links(R, p, VO); s.fertig()
     if arm_:   # Spannen: Fuß im Steigbügel, Sehne mit beiden Händen hochziehen
