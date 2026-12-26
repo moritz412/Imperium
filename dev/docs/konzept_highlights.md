@@ -1,4 +1,4 @@
-# Konzept „Highlights“ (26.12.2026, Wunsch Moritz) – Vorschläge, noch nicht entschieden
+# Konzept „Highlights“ (26.12.2026, Wunsch Moritz) – 1 bis 6 umgesetzt (v411–v414), 7 offen
 
 Maßstab: ein Augenblick, von dem man erzählt. Kein Micromanagement, kein Kontrollverlust, Grundprinzip bleibt. Alles muss für jedes Volk funktionieren, nicht nur für Rom.
 

@@ -570,3 +570,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v413
 - Epochensprung und Fall einer Stadt als Szenen auf der Karte (Highlights 1 und 2)
+
+## v414
+- Sturm zieht über die Karte (Highlight 6)
