@@ -565,3 +565,8 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v412
 - Highlight 3: GEL.nacht im Schlachtkern (Licht, Himmel, FACK), nachtOk/nachtKI in der Kampagne, höchstens alle 8 Runden
+## v412
+- Nachtschlacht (Highlight 3)
+
+## v413
+- Epochensprung und Fall einer Stadt als Szenen auf der Karte (Highlights 1 und 2)
