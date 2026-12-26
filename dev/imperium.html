@@ -4589,7 +4589,7 @@ function slotPos(u,s,id){   // Weltposition des Platzes s -> _tx,_tz ; lockert s
   const br=u.br,col=s%br,row=(s/br)|0,L=u.loose;
   const fk=u.fk;
   const tz=u.fa==='schildkroete',lx=tz?(col-(br-1)/2)*u.abx*fk+sJX[id]*.12:(col-(br-1)/2)*u.abx*fk*(1+.10*L)+((row&1)?.3:-.3)+sJX[id];   // Schildkröte: Mann an Mann, ohne Versatz
-  const lz=tz?((u.tief-1)/2-row)*u.abz*.8+sJZ[id]*.12:((u.tief-1)/2-row)*u.abz*fk*(1+.35*L)-row*.25*L+sJZ[id];
+  const lz=tz?((u.tief-1)/2-row)*u.abz*.8+sJZ[id]*.12:((u.tief-1)/2-row)*u.abz*fk*(1+.35*L)-row*.25*L+sJZ[id]+(u.bf&&!tz?biegung(u,col):0);
   const c=Math.cos(u.f),sn=Math.sin(u.f);
   _tx=u.cx+lx*c+lz*sn;_tz=u.cz-lx*sn+lz*c;
 }
@@ -4721,6 +4721,37 @@ function gliedVon(i){const u=U[sUnit[i]];return(sSlot[i]/u.br)|0;}
 function abloesen(u){   // Atempause: müde Männer des ersten Glieds tauschen mit dem Hintermann
   for(let c=0;c<u.br;c++){const a=u.occ[c],b=u.occ[u.br+c];if(a<0||b<0||sFat[a]<sFat[b]+.04||a===u.genId||b===u.genId)continue;u.occ[c]=b;u.occ[u.br+c]=a;sSlot[b]=c;sSlot[a]=u.br+c;sFoe[a]=sFoe[b]=-1;}
 }
+/* ---- Zweikämpfe und Druck in der Linie (v418, 26.12.) ----
+   Zweikampf: Wer im ersten Glied demselben Mann gegenübersteht wie dieser ihm, löst sich mit ihm aus der Reihe. Andere halten sich heraus, die beiden umkreisen sich.
+   Dort zählt Können mehr (Verhältnis hoch 1,4), der Nachbarschild fehlt, der Kampf ist schneller und ermüdet stärker. Dichte Ordnungen (Piken, Hopliten, Schildwall) lassen kaum welche zu, wilde Haufen viele.
+   Druck: Die Front hat fünf Abschnitte. Masse, Tiefe, Frische, Mut und Anlauf schieben, die Linie biegt sich; wo sie lange nachgibt, bricht der Gegner durch und trifft dort wie aus der Flanke. */
+const sDu=new Int32Array(N).fill(-1),sDuT=new Float32Array(N),BFN=5;
+const duAnteil=u=>u.def.sar||u.fa==='schildkroete'?0:u.fa==='schildwall'?.06:u.gat==='hoplit'||u.gat==='pike'?.10:u.gat==='wild'?.55:.34;
+function duellEnde(i){const j=sDu[i];sDu[i]=-1;if(j>=0&&sDu[j]===i)sDu[j]=-1;}
+function duellTick(u,dt){let n=0;
+  for(let c=0;c<u.br*2;c++){const i=u.occ[c];if(i<0||sDu[i]<0)continue;const j=sDu[i],dx=sX[j]-sX[i],dz=sZ[j]-sZ[i];sDuT[i]-=dt;
+    if(sSt[i]!==S_KAMPF||sSt[j]!==S_KAMPF||sDu[j]!==i||sDuT[i]<=0||u.pauseT>0||dx*dx+dz*dz>14||U[sUnit[j]].state==='flieht')duellEnde(i);else{n++;sFoe[i]=j;}}
+  const mx=duAnteil(u)*u.br;if(u.pauseT>0||n>=mx)return;
+  for(let c=0;c<u.br&&n<mx;c++){const i=u.occ[c];if(i<0||sDu[i]>=0||sSt[i]!==S_KAMPF||Math.random()>dt*.45)continue;const j=sFoe[i];if(j<0||sDu[j]>=0||sFoe[j]!==i||sSt[j]!==S_KAMPF||sRt[j]||sRad[j]>1)continue;
+    const V=U[sUnit[j]],dx=sX[j]-sX[i],dz=sZ[j]-sZ[i];if(!V.linie||!duAnteil(V)||dx*dx+dz*dz>7.3||Math.random()>duAnteil(V)*2)continue;
+    sDu[i]=j;sDu[j]=i;sDuT[i]=sDuT[j]=8+Math.random()*9;n++;zaehler.duelle=(zaehler.duelle||0)+1;
+    for(const[W,z]of[[u,j],[V,i]])for(let q=0;q<W.br*2;q++){const k=W.occ[q];if(k>=0&&k!==i&&k!==j&&sFoe[k]===z&&sAct[k]!==A_SCHLAG){sFoe[k]=-1;}}}
+}
+function frontKraft(u,s){let p=0;const br=u.br,a=Math.floor(s*br/BFN),b=Math.max(a+1,Math.floor((s+1)*br/BFN));for(let c=a;c<b&&c<br;c++)for(let g=0;g<u.tief;g++){const i=u.occ[g*br+c];if(i>=0)p+=(g?g<2?.6:.35:1)*(1-.45*sFat[i]);}
+  return p/(b-a)*Math.max(.8,Math.min(1.4,u.def.def/9))*(u.def.sar?1.35:u.gat==='hoplit'||u.fa==='schildwall'?1.2:u.fa==='keil'&&s===2?1.3:1)*(.55+u.morale/150)*(u.charge>0?1+.35*u.def.ans:1)*u.bn[s];}
+function frontDruck(u,dt){if(!u.bf){u.bf=new Float32Array(BFN);u.bn=new Float32Array(BFN).fill(1);u.bt=new Float32Array(BFN);u.lochT=0;u.lochS=-1;u.brZ=-99;}
+  if(u.lochT>0)u.lochT-=dt;const F=u.nahE>=0?U[u.nahE]:null,B=u.bf,an=F&&F.linie&&F.bf&&u.engaged&&F.engaged&&F.nahE===u.i&&u.pauseT<=0&&F.pauseT<=0&&F.state!=='flieht'&&u.lnN>=3&&Math.abs(wrap(F.f-u.f))>2.2;
+  if(!an){for(let s=0;s<BFN;s++){B[s]*=Math.max(0,1-dt*(u.engaged?.35:1.2));u.bt[s]=0;}return;}
+  const w=u.br*u.abx*u.fk,cs=Math.cos(u.f),sn=Math.sin(u.f),cF=Math.cos(F.f),sF=Math.sin(F.f),wF=F.br*F.abx*F.fk;let m=0;
+  for(let s=0;s<BFN;s++){u.bn[s]=Math.max(.8,Math.min(1.25,u.bn[s]+(Math.random()-.5)*.5*Math.sqrt(dt)*.6+(1-u.bn[s])*.06*dt));
+    const lx=((s+.5)/BFN-.5)*w,ex=u.cx+lx*cs-F.cx,ez=u.cz-lx*sn-F.cz,q=Math.floor(((ex*cF-ez*sF)/wF+.5)*BFN);let v=0;
+    if(q>=0&&q<BFN){const a=frontKraft(u,s),b=frontKraft(F,q),d=(a-b)/Math.max(.1,a+b);v=Math.max(-.5,Math.min(.5,d*2.2));
+      if(B[s]>1.15&&d>0&&F.bf[q]<-.5)u.bt[s]+=dt;else u.bt[s]=Math.max(0,u.bt[s]-dt);
+      if(u.bt[s]>2.2&&schlachtZ-F.brZ>30&&F.lochT<=0){u.bt[s]=0;F.brZ=schlachtZ;F.lochT=7;F.lochS=q;F.morale-=5*frisch(F);u.morale=Math.min(u.def.mor,u.morale+3);zaehler.durchbruch=(zaehler.durchbruch||0)+1;ereignis('kriegsgeschrei',u.mx,u.mz);if(!REG&&typeof hinweis==='function')hinweis(u.side===0?u.name+' bricht durch die Reihen!':'Der Feind bricht bei '+F.name+' durch!');}}
+    B[s]+=v*dt;m+=B[s];}
+  m/=BFN;for(let s=0;s<BFN;s++){const l=s?B[s-1]:B[s+1],k=s<BFN-1?B[s+1]:B[s-1];B[s]=Math.max(-2.6,Math.min(2.6,B[s]-m+((l+k)/2-B[s])*Math.min(1,dt*.12)));}
+}
+const biegung=(u,col)=>{const x=(col+.5)/u.br*BFN-.5,a=Math.max(0,Math.min(BFN-1,Math.floor(x))),b=Math.min(BFN-1,a+1),k=Math.max(0,Math.min(1,x-a)),h=k*k*(3-2*k);return u.bf[a]*(1-h)+u.bf[b]*h;};
 function linienTick(u,dt){   // je Kampfschritt: Fühlung, Ringen und Atempause
   let n=0,g=0;const K=u.def;
   for(let c=0;c<u.br;c++){const i=u.occ[c];if(i<0||sSt[i]!==S_KAMPF)continue;const f=sFoe[i];
@@ -4848,7 +4879,7 @@ function suche(i){   // Gegner für Soldat i; setzt sFoe oder das Drängel-Ziel 
         const dx=sX[j]-sX[i],dz=sZ[j]-sZ[i],d2=dx*dx+dz*dz;if(d2>R2||WA&&wandTrennt(sX[i],sZ[i],sX[j],sZ[j]))continue;
         if(d2<nd){nd=d2;near=j;}
         if(sNAtt[j]>=(sRad[j]>1?6:MAXANG))continue;
-        const sc=d2+sNAtt[j]*6+(sSt[j]===S_FLIEH?40:0);
+        const sc=d2+(sDu[j]>=0&&sDu[j]!==i?14:0)+sNAtt[j]*6+(sSt[j]===S_FLIEH?40:0);
         if(sc<bs){bs=sc;best=j;}
       }
     }
@@ -4866,8 +4897,8 @@ function startSwing(i,f){
   else if(r<.22){ci=Math.random()<.4?C.schlag_a_b:C.schlag_a;dm=1;}else if(r<.35){ci=C.tiefstich;dm=1;}else if(r<.48){ci=Math.random()<.4?C.schlag_b_b:C.schlag_b;dm=1.5;}else if(r<.6){ci=C.ueberkopf;dm=1.5;}else if(r<.85){ci=C.schlag_c;dm=1.1;}else{ci=C.schild_stoss;dm=.5;}
   const dur=setClip(i,ci,sJit[i]*(1-.15*sFat[i]),true);
   sAct[i]=A_SCHLAG;sAT[i]=0;sDur[i]=dur;sHitT[i]=dur*.5;sReaT[i]=Math.max(0,dur*.5-.15);sPh[i]=0;sDmg[i]=dm;sTgt[i]=f;sOut[i]=0;
-  sPer[i]=(1.1+Math.random()*.7)*(1+.4*sFat[i])*(U[sUnit[i]].linie?LTAKT:1);
-  sFat[i]=Math.min(1,sFat[i]+.02*WFATK);zaehler.schlaege++;
+  sPer[i]=(1.1+Math.random()*.7)*(1+.4*sFat[i])*(U[sUnit[i]].linie?LTAKT*(sDu[i]===f?.8:1):1);
+  sFat[i]=Math.min(1,sFat[i]+(sDu[i]===f?.028:.02)*WFATK);zaehler.schlaege++;
 }
 /* Ergebnis des Schlags festlegen (kurz vor dem Treffer) und Verteidiger reagieren lassen */
 function reaktion(i){
@@ -4881,14 +4912,14 @@ function reaktion(i){
   const ang=Math.abs(wrap(Math.atan2(sX[i]-sX[j],sZ[i]-sZ[j])-sR[j]));
   const pikeF=(D.pike&&UA.charge>0&&ang<1.15)?1.5:1;      // Pike: Abwehr gegen Ansturm von vorn ×1,5
   const reitM=(A.reit&&!(UA.charge>0))?.8:1;   // Reiter im Nahkampf ohne Schwung: schwächer
-  const UD=U[sUnit[j]],atkE=A.atk*(UA.anfT>0?1.2:1)*(1-.4*sFat[i])*ansF*(1+hang)*reitM*(UA.fa==='schildkroete'?.8:1)*(UA.fa==='keil'&&UA.charge>0?1.25:1),defE=D.def*pikeF*(D.reit?1.1:1)*(1-.4*sFat[j])*(UD.fa==='schildwall'&&ang<1.15?1.2:UD.fa==='keil'?.85:1),ratio=atkE/defE;
+  const UD=U[sUnit[j]],atkE=A.atk*(UA.anfT>0?1.2:1)*(1-.4*sFat[i])*ansF*(1+hang)*reitM*(UA.fa==='schildkroete'?.8:1)*(UA.fa==='keil'&&UA.charge>0?1.25:1),defE=D.def*pikeF*(D.reit?1.1:1)*(1-.4*sFat[j])*(UD.fa==='schildwall'&&ang<1.15?1.2:UD.fa==='keil'?.85:1),du=sDu[i]===j,ratio=du?Math.pow(atkE/defE,1.4):atkE/defE;
   if(sRad[j]>1){sOut[i]=Math.random()<Math.min(.5,.28/ratio)?0:3;return;}   // Elefant: keine Parade, Hiebe prallen teils ab
   const fliehend=sSt[j]===S_FLIEH,steif=sAct[j]===A_TREFFER,busy=sAct[j]===A_SCHLAG;
   const pP=(ang<1.15&&!fliehend&&!steif)?Math.max(.08,Math.min(.65,.42/ratio))*(busy?.5:1):0;     // Parade nur von vorn
   const pD=(ang<2.4&&!fliehend&&!steif)?Math.max(.02,Math.min(.3,.16/ratio*(1-sFat[j])))*(busy?.6:1):0;   // Ausweichen nicht von hinten
   const r=Math.random();
   let out=r<pP?1:r<pP+pD?2:3;
-  if(out===3&&UD.linie&&ang<1.15&&!fliehend&&!steif&&UD.pauseT<=0&&Math.random()<LSCHILD*(D.schild>0?1:.8)*(1-.35*sFat[j])/(UA.charge>0?Math.max(1,A.ans*.8):1))out=1;   // geschlossene Reihe: von vorn trifft fast alles nur Schild und Deckung (22.12.)
+  if(out===3&&UD.linie&&ang<1.15&&!fliehend&&!steif&&UD.pauseT<=0&&Math.random()<LSCHILD*(du?.93:1)*(D.schild>0?1:.8)*(1-.35*sFat[j])/(UA.charge>0?Math.max(1,A.ans*.8):1))out=1;   // geschlossene Reihe: von vorn trifft fast alles nur Schild und Deckung (22.12.)
   sOut[i]=out;
   if(out===3)return;
   if(busy)sCool[j]=.3;
@@ -4917,7 +4948,7 @@ function wirkung(i){
 function trefferWirkung(i,j){
   const UA=U[sUnit[i]],UD=U[sUnit[j]];
   const ang=Math.abs(wrap(Math.atan2(sX[i]-sX[j],sZ[i]-sZ[j])-sR[j]));
-  const fm=ang<1.15?1:ang<2.4?1.5:2;
+  const fm=Math.max(UD.lochT>0&&((sSlot[j]%UD.br)*BFN/UD.br|0)===UD.lochS?1.5:1,ang<1.15?1:ang<2.4?1.5:2);   // im Durchbruch trifft es wie aus der Flanke
   const dmg=sDmg[i]*(fm>1.6?1.35:fm>1?1.15:1)*(FLU&&imFurt(sX[j],sZ[j])?1.25:1)*(WA&&sSide[j]!==WA.seite&&Math.abs(wandD(sZ[j])-3)<9&&WA.o.length?.62:1);   // Sturm: an der Mauer kämpfen beide auf engem Raum, der Angreifer mit Schild voran;   // Furt: Abwehr ×0,8
   sHP[j]-=dmg;zaehler.treffer++;sZei[j]=Math.min(1,sZei[j]+.3);sZei[i]=Math.min(1,sZei[i]+.12);sFat[j]=Math.min(1,sFat[j]+.01*WFATK);
   if(sHP[j]>0)ereignis(sDmg[i]<.9?'schildstoss':U[sUnit[i]].def.speer?'speer':'treffer',sX[j],sZ[j]);
@@ -4939,7 +4970,7 @@ function trefferWirkung(i,j){
 }
 const nachT=new Int32Array(N);   // nach dem Todesstoß: 1 = Aufschrei, -(j+1) = Gnadenstoß auf j
 function sterbe(j,i,fm){sterbeDir(j,sX[i]-sX[j],sZ[i]-sZ[j],U[sUnit[i]],fm);
-  const z=Math.random();if(!sRt[i]&&sRad[i]<=1&&z<.2)nachT[i]=z<.09?-(j+1):1;}
+  const z=Math.random(),du=sDu[j]===i;if(du){zaehler.duSieg=(zaehler.duSieg||0)+1;U[sUnit[i]].morale=Math.min(U[sUnit[i]].def.mor,U[sUnit[i]].morale+.35);}if(sDu[j]>=0)duellEnde(j);if(!sRt[i]&&sRad[i]<=1&&z<(du?.5:.2))nachT[i]=z<(du?.28:.09)?-(j+1):1;}
 function sterbeDir(j,dx,dz,ua,fm){   // (dx,dz) zeigt vom Gefallenen zum Angreifer / Schützen; ua = Einheit des Angreifers
   const u=U[sUnit[j]];ereignis('tod',sX[j],sZ[j]);ereignis('koerperfall',sX[j],sZ[j],.55+Math.random()*.35);
   const von_vorn=(Math.sin(sR[j])*dx+Math.cos(sR[j])*dz)>=0;   // Schlag von vorn -> fällt nach hinten
@@ -5266,7 +5297,7 @@ function kampfTick(dt){
       sBackT[i]=(1.6+Math.random()*2.4)/(.6+u.pr*1.5);rueckweichen(i,f);
     }
   }
-  for(const u of U)if(u.linie&&u.engaged&&!gone(u)&&u.state!=='flieht')linienTick(u,dt);
+  for(const u of U)if(u.linie&&!gone(u)&&u.state!=='flieht'){if(u.engaged){linienTick(u,dt);duellTick(u,dt);}if(u.engaged||u.bf)frontDruck(u,dt);}
   // --- Einheiten: Druck, Moral
   for(const u of U){
     if(gone(u))continue;
@@ -6029,7 +6060,8 @@ function figuren(dt){
         const dx=sX[f]-sX[i],dz=sZ[f]-sZ[i],d=Math.sqrt(dx*dx+dz*dz)+1e-6;face=Math.atan2(dx,dz);
         if(u.pauseT<=0){
           const re=K.reach+(sRad[f]>1?1.3:0)+(K.sar?.5+gl*1.1:K.speer?gl*.5:0);gx=sX[f]-dx/d*re;gz=sZ[f]-dz/d*re;
-          let L=LEINE[gl]+(u.gat==='wild'&&u.charge>0?sWild[i]*.25:0);if(sFrei[i]>3||(U[sUnit[f]].state==='flieht'&&u.lnN<2))L=5.5;else if(Math.abs(wrap(face-u.f))>1.2)L=Math.max(L,1.6);
+          let L=LEINE[gl]+(u.gat==='wild'&&u.charge>0?sWild[i]*.25:0);if(sDu[i]===f){L+=1.1;const q=((i+f)&1?1:-1)*.42;gx-=dz/d*q;gz+=dx/d*q;}   // Zweikampf: tritt vor die Reihe und umkreist den Gegner
+          if(sFrei[i]>3||(U[sUnit[f]].state==='flieht'&&u.lnN<2))L=5.5;else if(Math.abs(wrap(face-u.f))>1.2)L=Math.max(L,1.6);
           const ex=gx-_tx,ez=gz-_tz,l=Math.hypot(ex,ez);if(l>L){gx=_tx+ex/l*L;gz=_tz+ez/l*L;}
         }
       }
@@ -16802,6 +16834,7 @@ const RUL_TRAITS={
 // v415 (24.12.): Dein Feldherr hebt im eigenen Land direkt Truppen für sein Heer aus, und in Städten wirbst du neue Feldherren an, je nach Gebäuden. Schlacht: Schieben zieht keine Kreise mehr (kurz halten zum Einkreisen), Fernkämpfer zeigen ihre Reichweite, Speere durchschlagen öfter Schild und Mann, Plänkler laufen nicht mehr unnötig weg. Karten zeigen, was dir fehlt, und die Runde steht wieder oben.
 // v416 (24.12.): Zielmarken für jede Truppe, Blickrichtung einstellbar, antike Bilder bei Familienereignissen
 // v417 (24.12.): Feindliche Heere direkt im Feld angreifen, Schlacht hängt nicht mehr, Stadtboden, Verstärkung kommt nicht mehr aus der feindlichen Stadt
+// v418 (24.12.): Zweikämpfe in der Linie, Druck und Durchbrüche
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},

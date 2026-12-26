@@ -580,3 +580,5 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - v416: Zielmarken je Truppe (ZM) mit Weglinie, Knopf Drehen (festF), RW-Abbaufehler aus v415 behoben, antike Ersatzbilder (ANTIK). iPad nicht getestet.
 ## v417
 - v417: Feldangriff auf ein Heer (feldAngriff, FELDK), Hinweis Umland geplündert (brandGrund), Marken-Fehler hält die Schlacht nicht mehr an, Stadtboden ohne Sturm mit Pflaster, kein Wald vor der Mauer, Verstärkung umgeht die Stadt. iPad nicht getestet.
+## v418
+- v418: Zweikämpfe (sDu, duellTick), Frontdruck in fünf Abschnitten mit Biegung und Durchbruch (frontDruck). Gemessen mit schlacht_rechnen (10 Läufe): Hastati-Spiegel 7:3, Libyer 5:5, Kampf bis zur ersten Flucht 34 statt 47 s. iPad nicht getestet.

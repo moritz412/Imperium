@@ -40,12 +40,12 @@ const FAELLE = [
           SCHLACHT.rechne(1); const o = SCHLACHT.ordnung(); if (o.n > 12) { mix += o.mix; ab += o.ab; k++; if (erstK < 0) erstK = SCHLACHT.schlachtZeit; }
           if (!vor && U.some(u => u.state === 'flieht')) { const s = U.find(u => u.state === 'flieht'); vor = { s: s.side, g: SCHLACHT.gefallen.slice(), t: SCHLACHT.schlachtZeit }; }
         }
-        return { n0, g: SCHLACHT.gefallen.slice(), e: SCHLACHT.ergebnis, t: SCHLACHT.schlachtZeit, vor, mix: k ? mix / k : 0, ab: k ? ab / k : 0, erstK };
+        return { du: (SCHLACHT.zaehler.duelle||0), br: (SCHLACHT.zaehler.durchbruch||0), n0, g: SCHLACHT.gefallen.slice(), e: SCHLACHT.ergebnis, t: SCHLACHT.schlachtZeit, vor, mix: k ? mix / k : 0, ab: k ? ab / k : 0, erstK };
       }, f.id));
     }
     const s0 = L.filter(x => x.e === 'sieg').length, mw = h => { const v = L.map(h).filter(x => x != null && isFinite(x)); return v.length ? v.reduce((a, c) => a + c, 0) / v.length : NaN; }, pc = v => (100 * v).toFixed(0) + '%';
     const S = x => x.e === 'sieg' ? 0 : 1;
-    console.log(f.id.padEnd(16), `Siege A/B ${s0}/${L.length - s0}`.padEnd(16), `Dauer ${mw(x => x.t).toFixed(0)} s, Kampf bis 1. Flucht ${mw(x => x.vor ? x.vor.t - x.erstK : NaN).toFixed(0)} s`, `| Gefallene Sieger ${pc(mw(x => x.g[S(x)] / x.n0[S(x)]))} Verlierer ${pc(mw(x => x.g[1 - S(x)] / x.n0[1 - S(x)]))}, bis 1. Flucht je Seite ${pc(mw(x => x.vor ? (x.vor.g[0] + x.vor.g[1]) / (x.n0[0] + x.n0[1]) : NaN))}`, `| Knäuel ${pc(mw(x => x.mix))} Platzabstand ${mw(x => x.ab).toFixed(1)} m`);
+    console.log(f.id.padEnd(16), `Siege A/B ${s0}/${L.length - s0}`.padEnd(16), `Dauer ${mw(x => x.t).toFixed(0)} s, Kampf bis 1. Flucht ${mw(x => x.vor ? x.vor.t - x.erstK : NaN).toFixed(0)} s`, `| Gefallene Sieger ${pc(mw(x => x.g[S(x)] / x.n0[S(x)]))} Verlierer ${pc(mw(x => x.g[1 - S(x)] / x.n0[1 - S(x)]))}, bis 1. Flucht je Seite ${pc(mw(x => x.vor ? (x.vor.g[0] + x.vor.g[1]) / (x.n0[0] + x.n0[1]) : NaN))}`, `| Knäuel ${pc(mw(x => x.mix))} Platzabstand ${mw(x => x.ab).toFixed(1)} m | Duelle ${mw(x => x.du).toFixed(0)} Durchbrüche ${mw(x => x.br).toFixed(1)}`);
     await p.close();
   }
   console.log('FEHLER', fehler.length ? fehler.slice(0, 4).join(' | ') : 'keine'); await b.close();
