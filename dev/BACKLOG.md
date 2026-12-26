@@ -422,3 +422,5 @@ Fokus Europa → durch die Epochen → Nebenschauplätze. Bilder selbst generier
 - Amphitheater ab 300 v. Chr.: egal → bleibt wie es ist.
 - Orte wachsen bei Bauzielen von selbst mit: egal → bleibt wie es ist.
 - Offen, testet Moritz später selbst: Seeschlacht (Steuerung, Tempo) vor dem Einbau in die Kampagne; Schwierigkeit beim Sturm auf eine volle Festung.
+
+- **Mit PC malen:** antike Fassungen der Familien-/Hofszenen (fam_*_a1, ev_verschwoerung_a1, ev_steuerstreik_a1); bis dahin Ersatz über `ANTIK` in imperium.html.

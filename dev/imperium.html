@@ -33593,4 +33593,9 @@ function gwNimm(pi,i){const f=S.player,P=S.prov[pi],G=gwListe(pi)[i];if(!G||P.ow
   document.querySelectorAll('[data-gw]').forEach(b=>b.onclick=()=>{const k=b.dataset.gw;closeModal();k==='n'?neu():uber(getArmy(+k));});}
 {const s=document.createElement('style');s.textContent='#lst .lkart.gw{grid-template-columns:repeat(3,minmax(0,300px));grid-auto-rows:minmax(118px,auto)}#lst .lkart.gw .lk{overflow:visible}#lst .lkart.gw .lkb{background-position:50% 12%;background-size:cover}#lst .lkart.gw p{-webkit-line-clamp:6;display:block;max-height:none;overflow:visible}#lst .lkart.gw p b{display:inline;font-size:inherit}#lst .lkart.gw .gut{color:#cfe0a8}#lst .lkart.gw .schl{color:#eaa58c}';document.head.appendChild(s);}
 {const s=document.createElement('style');s.textContent='#lst .lk .fehlt{color:#ff8e72!important}#lst .lk b i{display:block;font:600 13.5px/1.2 "Alegreya Sans",sans-serif;color:inherit}#lst .lk[disabled]>*{opacity:1}#lst .lk[disabled] .lkb{opacity:.42;filter:saturate(.5)}#lst .lk[disabled] h3{opacity:.7}#lst .lk[disabled] b i{opacity:1}';document.head.appendChild(s);}
+
+/* v416: Familien- und Hofszenen gibt es nur als Mittelalter-/Renaissancebild; in der Antike treten passende antike Szenen an ihre Stelle. */
+const ANTIK={fam_regentschaft:'war_frieden',fam_zwist:'war_frieden',fam_enkel:'fest',fam_lehen:'dip_tribut',fam_onkelmacht:'ev_statthalterkrone',ev_verschwoerung:'ev_statthalterkrone',fam_personalunion:'dip_buendnis',fam_fremdheirat:'dip_buendnis',fam_verlobung:'dip_buendnis',fam_tochterhilfe:'dip_frieden',ev_steuerstreik:'hunger'};
+const antikKey=k=>{try{return S&&ANTIK[k]&&eraOf(ep())==='a'?ANTIK[k]:k;}catch(e){return k;}};
+{const _h=heroImg;heroImg=function(k,s,f){return _h(antikKey(k),s,f);};const _y=sysImg;sysImg=function(k,c){return _y(antikKey(k),c);};}
 </script>
