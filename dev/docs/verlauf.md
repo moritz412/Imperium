@@ -540,3 +540,5 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - Fahnenträger (F_*-Kits, Kampfart fahne, traegerFahne im Kern) statt im Boden steckender Stange; Gesichts- und Rumpfvarianten je Mann im Figuren-Shader
 ## v401
 - Reiterclips belebt (leben.py), lanze_gesenkt als Schleife mit waagerechter Lanze; Ersatzwaren für Schmuck und Porzellan
+## v402
+- Blutüberzug je Mann gedämpft (vorher waren lange Kämpfende ganz rot)
