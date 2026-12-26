@@ -8422,6 +8422,41 @@ const VARIANTS={
   minute:{role:'missile',ep:4,e1:4,g:['britisch'],fac:['usa'],n:'Minutemen',m:{str:0.95,cost:0.7,upk:0.65},b:{ratk:1.15,range:1.05,skirm:1},d:'Siedler, die in einer Minute bereit sind und aus der Deckung schießen.',up:['jaeger']},
   kontin:{role:'spear',ep:4,e1:4,g:['britisch'],fac:['usa'],n:'Kontinentalarmee',m:{str:1.2,cost:1.15,upk:1.1},b:{def:1.15,mor:6},d:'Gedrillte Linieninfanterie mit Bajonett.',up:['garde']},
   chasseur:{role:'cav',ep:4,e1:4,g:['keltisch','latein'],n:'Chasseurs à cheval',m:{str:1.1,cost:1.0,upk:0.95},b:{spd:1.3,atk:1.1},d:'Leichte Reiter für Aufklärung und Verfolgung.',up:[]},
+  // Asien, Afrika, Osteuropa (26.12.): Ostasien und Südostasien hatten bis dahin keine einzige eigene Truppe
+  cnarmbr:{role:'missile',ep:0,e1:1,g:['chinesisch'],n:'Armbrustschützen der Streitenden Reiche',m:{str:1.2,cost:1.2,upk:1.1},b:{range:1.15,ratk:1.2,ammo:0.8,spd:0.95},d:'Bronzene Abzüge, in Massen gegossen: Diese Armbrüste durchschlagen jeden Panzer ihrer Zeit.',up:[]},
+  tigerr:{role:'cav',ep:1,e1:1,g:['chinesisch'],n:'Tiger- und Leopardenreiter',m:{str:1.35,cost:1.4,upk:1.3},b:{chg:1.3,def:1.25},d:'Mann und Pferd in Lamellenpanzer. Die Stoßreiterei der nördlichen Dynastien.',up:[]},
+  modao:{role:'sword',ep:2,e1:2,g:['chinesisch'],n:'Modao-Krieger',m:{str:1.3,cost:1.35,upk:1.2},b:{atk:1.2,pike:1.7,spd:0.95},d:'Lange, zweischneidige Klingen, vor denen selbst Panzerreiter scheuen.',up:[]},
+  shenji:{role:'missile',ep:3,e1:3,g:['chinesisch'],pp:['ming'],n:'Shenjiying-Schützen',m:{str:1.2,cost:1.25,upk:1.15},b:{ratk:1.2,mor:6},d:'Die „Göttliche Maschine“, eine eigene Truppe für Feuerwaffen in der Hauptstadt der Ming.',up:[]},
+  mandente:{role:'spear',ep:3,e1:3,g:['chinesisch'],pp:['ming'],n:'Mandarinenten-Trupp',m:{str:1.2,cost:1.1,upk:1.05},b:{def:1.3,mor:6},d:'Schilde, Speere und Bambusäste in kleinen Trupps: General Qi Jiguang schlug damit die Seeräuber der Küste.',up:[]},
+  bannerr:{role:'cav',ep:4,e1:4,g:['chinesisch'],n:'Reiter der Acht Banner',m:{str:1.25,cost:1.2,upk:1.1},b:{spd:1.2,range:0.85,ratk:1.0,ammo:0.7,mor:6},d:'Mandschurische Bogenreiter, erblicher Kriegerstand der Qing.',up:[]},
+  gaema:{role:'cav',ep:1,e1:1,g:['koreanisch'],n:'Gaema-Panzerreiter',m:{str:1.4,cost:1.45,upk:1.35},b:{chg:1.3,def:1.3,spd:0.95},d:'Reiter und Pferd ganz in Eisen, wie auf den Grabwänden von Goguryeo gemalt.',up:[]},
+  hwarang:{role:'sword',ep:1,e1:2,g:['koreanisch'],pp:['silla'],n:'Hwarang',m:{str:1.3,cost:1.25,upk:1.15},b:{atk:1.15,mor:14},d:'„Blumenknaben“ von Silla: junge Adlige, in Waffen, Dichtung und Treue erzogen.',up:[]},
+  pyeonjeon:{role:'missile',ep:3,e1:4,g:['koreanisch'],n:'Pyeonjeon-Schützen',m:{str:1.2,cost:1.1,upk:1.0},b:{range:1.35,ratk:1.1},d:'Kurze Pfeile aus einer Führungsschiene fliegen weiter als jeder gewöhnliche Pfeil.',up:[]},
+  uibyeong:{role:'spear',ep:3,e1:3,g:['koreanisch'],n:'Uibyeong',m:{str:1.05,cost:0.8,upk:0.75},b:{mor:12,spd:1.1},d:'„Gerechte Heere“ aus Bauern und Mönchen, die freiwillig für ihr Land aufstehen.',up:[]},
+  bushi:{role:'cav',ep:1,e1:2,g:['japanisch'],n:'Berittene Bushi',m:{str:1.3,cost:1.3,upk:1.2},b:{spd:1.1,range:0.9,ratk:1.1,ammo:0.7,mor:6},d:'Der Weg des Bogens und des Pferdes: Landadlige, die den Zweikampf suchen.',up:[]},
+  sohei:{role:'spear',ep:2,e1:3,g:['japanisch'],n:'Sōhei',m:{str:1.15,cost:1.05,upk:1.0},b:{atk:1.15,mor:12},d:'Kriegermönche der großen Klöster, gefürchtet mit der Naginata.',up:[]},
+  samurai:{role:'sword',ep:2,e1:3,g:['japanisch'],n:'Samurai',m:{str:1.35,cost:1.4,upk:1.3},b:{atk:1.2,def:1.1,mor:10},d:'Krieger in geschnürter Rüstung, die Ehre über das Leben stellen.',up:[]},
+  yariashi:{role:'spear',ep:3,e1:3,g:['japanisch'],n:'Yari-Ashigaru',m:{str:0.95,cost:0.75,upk:0.7},b:{pike:2.2,spd:0.95},d:'Bauernsoldaten mit langen Speeren, eng gestaffelt gegen Reiterei.',up:[]},
+  teppo:{role:'missile',ep:3,e1:3,g:['japanisch'],n:'Teppō-Ashigaru',m:{str:1.2,cost:1.15,upk:1.05},b:{ratk:1.2},d:'Salvenfeuer in drei Reihen, wie Oda Nobunaga es bei Nagashino zeigte.',up:[]},
+  hatamoto:{role:'sword',ep:4,e1:4,g:['japanisch'],n:'Hatamoto',m:{str:1.3,cost:1.3,upk:1.2},b:{atk:1.2,mor:14},d:'„Unter dem Banner“: die unmittelbaren Gefolgsleute des Shōguns.',up:[]},
+  coloa:{role:'missile',ep:0,e1:1,g:['suedostasiatisch'],n:'Schützen von Cổ Loa',m:{str:1.15,cost:1.1,upk:1.0},b:{range:1.1,ratk:1.2,spd:1.05},d:'Um die Armbrust von Cổ Loa rankt sich eine Sage: Ihr Abzug sei eine Kralle der Goldenen Schildkröte.',up:[]},
+  chamkr:{role:'sword',ep:1,e1:2,g:['suedostasiatisch'],n:'Schildkrieger des Mekong',m:{str:1.15,cost:1.0,upk:0.95},b:{atk:1.1,spd:1.15},d:'Barfuß, mit hohem Schild und kurzer Klinge, schnell in Wald und Sumpf.',up:[]},
+  angkorg:{role:'spear',ep:2,e1:3,g:['suedostasiatisch'],pp:['khmer'],n:'Garde von Angkor',m:{str:1.35,cost:1.3,upk:1.2},b:{def:1.2,mor:12},d:'Die Leibwache des Gottkönigs, wie sie auf den Reliefs des Bayon marschiert.',up:[]},
+  thanhduc:{role:'spear',ep:2,e1:3,g:['suedostasiatisch'],pp:['daiviet'],n:'Thánh-Dực-Garde',m:{str:1.3,cost:1.25,upk:1.15},b:{def:1.2,pike:1.5,mor:10},d:'Palastgarde der Kaiser von Đại Việt, die selbst mongolischen Reitern standhielt.',up:[]},
+  siamkr:{role:'sword',ep:3,e1:4,g:['suedostasiatisch'],pp:['ayutthaya','siam'],n:'Doppelschwertkämpfer',m:{str:1.25,cost:1.15,upk:1.05},b:{atk:1.3,spd:1.1},d:'Meister der Klingenkunst aus Ayutthaya, die in der Schlacht um die Elefanten des Königs fechten.',up:[]},
+  kris:{role:'sword',ep:3,e1:4,g:['suedostasiatisch'],pp:['aceh_s','demak','malakka_s','brunei_s','mataram_h','johor'],n:'Kris-Kämpfer',m:{str:1.2,cost:1.05,upk:1.0},b:{atk:1.2,mor:10},d:'Dem geflammten Dolch wird eine eigene Seele nachgesagt.',up:[]},
+  shotel:{role:'sword',ep:2,e1:4,g:['habescha'],n:'Shotel-Krieger',m:{str:1.2,cost:1.1,upk:1.0},b:{atk:1.25},d:'Die sichelförmige Klinge greift um den Schild herum.',up:[]},
+  oromo:{role:'cav',ep:3,e1:4,g:['habescha'],n:'Oromo-Reiter',m:{str:1.2,cost:1.05,upk:0.95},b:{spd:1.25,chg:1.1},d:'Reiter aus dem Hochland, schnell zu sammeln und schwer zu stellen.',up:[]},
+  abid:{role:'missile',ep:4,e1:4,g:['berber'],pp:['marokko'],n:'Abid al-Buchari',m:{str:1.3,cost:1.25,upk:1.15},b:{ratk:1.15,mor:12},d:'Die Schwarze Garde des Sultans, auf das Buch des Buchari vereidigt.',up:[]},
+  fulber:{role:'cav',ep:4,e1:4,g:['afrikanisch'],pp:['fulbe','bornu'],n:'Panzerreiter des Sahel',m:{str:1.25,cost:1.2,upk:1.05},b:{def:1.25,chg:1.15},d:'Reiter und Pferde in dicken, gesteppten Panzern, von denen Pfeile abprallen.',up:[]},
+  bugkr:{role:'spear',ep:3,e1:4,g:['afrikanisch'],pp:['buganda','mutapa','rozvi'],n:'Königliche Speerträger',m:{str:1.2,cost:1.0,upk:0.9},b:{spd:1.15,mor:10,def:1.1},d:'Jahrgänge, die gemeinsam aufwuchsen und dem König persönlich dienen.',up:[]},
+  kizil:{role:'cav',ep:3,e1:3,g:['persisch'],pp:['safawiden'],n:'Kızılbaş-Reiter',m:{str:1.3,cost:1.25,upk:1.15},b:{atk:1.15,chg:1.15,mor:12},d:'Die „Rotköpfe“, benannt nach ihrer Mütze mit zwölf Falten, dem Schah bis in den Tod ergeben.',up:[]},
+  jazayer:{role:'missile',ep:4,e1:4,g:['persisch'],n:'Dschazayer-Schützen',m:{str:1.25,cost:1.2,upk:1.1},b:{range:1.25,ratk:1.2,spd:0.9,ammo:0.85},d:'Schwere Musketen mit Auflage, weit und wuchtig, aber mühsam zu laden.',up:[]},
+  fluegelh:{role:'cav',ep:3,e1:3,g:['slawisch'],pp:['polen'],n:'Flügelhusaren',m:{str:1.5,cost:1.6,upk:1.4},b:{chg:1.6,def:1.15,mor:12},d:'Fünf Meter lange Lanzen und rauschende Adlerfedern: hundert Jahre lang kaum geschlagen.',up:[]},
+  strelitze:{role:'missile',ep:3,e1:3,g:['slawisch'],pp:['moskau_gf'],n:'Strelitzen',m:{str:1.2,cost:1.15,upk:1.05},b:{def:1.2,mor:6},d:'Das erste stehende Fußvolk des Zaren, mit Muskete und Streitaxt.',up:[]},
+  hochland:{role:'sword',ep:4,e1:4,g:['britisch'],pp:['grossbritannien','schottland'],n:'Hochländer',m:{str:1.3,cost:1.25,upk:1.15},b:{atk:1.2,chg:1.2,mor:12},d:'Regimenter aus den schottischen Clans, berühmt für ihren Sturmangriff.',up:[]},
+  grenzer:{role:'missile',ep:4,e1:4,g:['germanisch'],pp:['habsburg'],n:'Grenzer',m:{str:1.1,cost:0.9,upk:0.85},b:{spd:1.15,ratk:1.1,skirm:1},d:'Wehrbauern von der Militärgrenze zum Osmanischen Reich, Meister des kleinen Krieges.',up:[]},
+  nizam:{role:'spear',ep:4,e1:4,g:['steppe','arabisch'],pp:['osmanen'],n:'Nizam-ı Cedid',m:{str:1.25,cost:1.2,upk:1.1},b:{def:1.15,mor:6},d:'Die „Neue Ordnung“ Selims III.: gedrillt nach europäischem Vorbild, von den Janitscharen gehasst.',up:[]},
 };
 // Gelieferte Einheitenbilder für Typen (img/u_sp_<key>.webp); fehlt eines, gilt das Bild der Grundklasse
 const SP_IMGS=['schleud','hoplit','phalanx','legion','langschw','falx','leichtr','harch','wagen','torsion','foeder','varanger','speerwall','husk','berserker','kata','nubbow','bombarde','hellebarde','pikenier','lang','mamluk','ghazi','armbr','ritter','ulan','haubitze','speermil','jaeger','voltig','husar','garde','feldkan','grenad','tercio','dragoner','kuerass','bogen','sergeant','feudal','landsk','janits','speerw','kosak','evocati','manipel','paladin','sachs','socii','heerbann','scara','numid','scutar','libyer','balear','germreit','streitw','himkav','khurasani','baske','bondi','fyrd','machimoi','soldurii','aksumsp','habbog','auxreit','langobr','galater','halqa','templer','mongbog','chinkat','mandinka','malibog','balestr','condott','sipahi','azab','topcu','conquist','chasseur','kontin','rajput','inkakeule','minute','mansab','tlaxcal','arkebus','sepoy','atlatl','adlerkr','mongpanz','naffat','comreit','waldkr','mapureit','mapulanz','guecha','orejon','tarbog','holkan','elef2','samurai','chinarmbr'];
@@ -9918,6 +9953,7 @@ const BETR_IN={weaver:['wolle'],toepferei:['holz'],brauerei:['getreide'],smelter
 function aiBetrieb(f){const F=S.fac[f],E=F.eco;if(!E||isHumanP(f)||F.betrT>S.turn)return;const own=provsOf(f);if(own.length<2)return;
   const st=F.store||{},net=g=>(E.prod[g]||0)-(E.use[g]||0),W=[];for(const N of LVL_ALL){const r=E.needR?E.needR[N.id]:null;if(r!=null&&r<.85)for(const g of N.g)W.push([g,1-r]);}
   if((st.waffen||0)<3&&net('waffen')<=0)W.push(['waffen',.55]);if((st.pferde||0)<3&&net('pferde')<=0)W.push(['pferde',.4]);if((st.werkzeug||0)<3&&net('werkzeug')<=0)W.push(['werkzeug',.45]);if(ep()>=2&&(st.ziegel||0)<3)W.push(['ziegel',.5]);if(ep()>=3&&(st.pulver||0)<3)W.push(['pulver',.6]);if(ep()>=4&&(st.eisen||0)<3)W.push(['eisen',.5]);
+  {const gr=own.filter(pi=>lvlOf(pi)>=3).length;if(gr>=3)for(const g of ['moebel','glas','schreib'])if(needOn(LVL_ALL0.find(N=>N.lvl===4&&N.g.includes(g)))&&net(g)<=0&&(st[g]||0)<2&&!W.some(w=>w[0]===g))W.push([g,.3]);}   // vorsorgen, bevor die erste Stadt zur Großstadt wird (26.12.)
   if(E.iso&&E.iso.length){const iso=new Set(E.iso),K=own.filter(pi=>feat(pi).coast&&!(S.prov[pi].b.port>0)&&!bBusy(pi)),haupt=own.some(pi=>!iso.has(pi)&&S.prov[pi].b.port>0),Z=K.filter(pi=>haupt?iso.has(pi):!iso.has(pi));   // übers Meer getrennte Provinzen: erst ein Hafen im Kernland, dann drüben
     for(const pi of Z){const c=canBuild(f,pi,'port');if(c.ok&&F.gold-c.cost>=20){startBuild(f,pi,'port');F.betrT=S.turn+2;return;}}}
   W.sort((a,b)=>b[1]-a[1]);const krieg=rivals(f).some(x=>x!=='horde'&&atWar(f,x)),rest=krieg?45:20;
@@ -9928,7 +9964,7 @@ function aiEconomy(f){
   try{aiBetrieb(f);}catch(e){console.warn('KI-Betriebe',e);}
   const F=S.fac[f];aiUnits(f);aiColonize(f);aiHof(f);try{aiEmbargo(f);aiPriv(f);}catch(e){console.warn('KI-Handel',e);}
   if(F.gold>350&&Math.random()<0.25){const regs=[...new Set(provsOf(f).map(pi=>PROV_DEF[pi].reg))].filter(r=>!govOf(f,r)&&REG[r].provs.filter(pi=>S.prov[pi].owner===f).length>=2);if(regs.length){const r=regs[0],L=govCands(f,r);if(appointGov(f,r,0)){const G=govOf(f,r);G.dir=frontierOf(f).some(pi=>PROV_DEF[pi].reg===r)?'mil':'grow';}}}
-  if(!S.wbuild[f]&&Math.random()<0.15){const W=WONDERS.find(W=>W.ep<=ep()&&!S.wonders[W.id]&&!Object.values(S.wbuild).some(b=>b&&b.id===W.id)),c=capitalOf(f);if(W&&c!=null&&F.gold>wonderCost(W)*1.8)startWonder(f,c,W.id);}
+  if(!S.wbuild[f]&&Math.random()<0.15){const W=WONDERS.find(W=>W.ep<=ep()&&W.ep>=ep()-1&&wonderDarf(f,W)&&!S.wonders[W.id]&&!Object.values(S.wbuild).some(b=>b&&b.id===W.id)),c=capitalOf(f);if(W&&c!=null&&F.gold>wonderCost(W)*1.8)startWonder(f,c,W.id);}
   if(!F.res){const av=TECHS.filter(t=>techAvail(f,t));if(av.length){let pick=av[Math.floor(Math.random()*av.length)];try{const w=av.map(t=>{const m=techMult(f,t);return Math.pow(1/m,1.5)*(t.wende?(S.turn>=S.epochTurn+EPOCH_MIN-8?14:6):1);}),sw=w.reduce((a,b)=>a+b,0);let r=Math.random()*sw;for(let i=0;i<av.length;i++){r-=w[i];if(r<=0){pick=av[i];break;}}}catch(e){}
     try{if(pick.wahl){const o=TECH_BY[pick.ex];if(o&&techAvail(f,o)&&wahlScore(f,o)>wahlScore(f,pick))pick=o;}}catch(e){}setResearch(f,pick.id);}else setResearch(f,REP[Math.floor(Math.random()*3)].id);}
   if(F.gold<200)return;
@@ -19262,7 +19298,52 @@ const WONDERS=[
   {id:'arsenal',ep:3,name:'Großes Arsenal',desc:'Angriff +10 %',cost:950,turns:6,fx:{atk:0.1},cult:6},
   {id:'triumph',ep:4,name:'Triumphbogen',desc:'Angriff +10 %, Ordnung +1',cost:1100,turns:6,fx:{atk:0.1,order:1},cult:10},
   {id:'boerse',ep:4,name:'Börse',desc:'Steuern +15 %',cost:1100,turns:6,fx:{tax:0.15},cult:8},
+  // Großbauten der übrigen Welt (26.12.): bis dahin gab es zehn, alle aus Europa. cu = Kulturraum, der sie errichten kann
+  {id:'ahnentempel',ep:0,cu:'cn',name:'Ahnentempel des Kaisers',desc:'Ordnung +1,5 überall',cost:470,turns:5,fx:{order:1.5},cult:6,al:['hall']},
+  {id:'kanal',ep:0,cu:'cn',name:'Großer Bewässerungskanal',desc:'Steuern +8 %',cost:520,turns:6,fx:{tax:0.08},cult:4,al:['hall']},
+  {id:'pagode',ep:1,cu:'cn',name:'Pagode von Luoyang',desc:'Ordnung +2 überall',cost:650,turns:6,fx:{order:2},cult:8,mdl:'lmk_pagode',al:['hindu']},
+  {id:'hofakademie',ep:1,cu:'cn',name:'Kaiserliche Hofakademie',desc:'Forschung +20 %',cost:650,turns:6,fx:{rp:0.2},cult:6,al:['hall']},
+  {id:'sternwarte',ep:2,cu:'cn',name:'Himmelsuhr und Sternwarte',desc:'Forschung +25 %',cost:850,turns:7,fx:{rp:0.25},cult:8,al:['hall']},
+  {id:'kaiserkanal',ep:2,cu:'cn',name:'Kaiserkanal',desc:'Steuern +10 %',cost:900,turns:7,fx:{tax:0.1},cult:6,al:['hall']},
+  {id:'verbotenestadt',ep:3,cu:'cn',name:'Verbotene Stadt',desc:'Steuern +8 %, Ordnung +1',cost:1050,turns:7,fx:{tax:0.08,order:1},cult:11,al:['palace']},
+  {id:'sommerpalast',ep:4,cu:'cn',name:'Alter Sommerpalast',desc:'Ordnung +2,5 überall',cost:1100,turns:6,fx:{order:2.5},cult:11,al:['palace']},
+  {id:'schreininsel',ep:1,cu:'jp',name:'Großer Schrein von Ise',desc:'Ordnung +2 überall',cost:640,turns:6,fx:{order:2},cult:8,al:['hall']},
+  {id:'grosserbuddha',ep:2,cu:'jp',name:'Großer Buddha von Nara',desc:'Ordnung +2 überall',cost:850,turns:7,fx:{order:2},cult:9,al:['hall']},
+  {id:'reiherburg',ep:3,cu:'jp',name:'Burg des Weißen Reihers',desc:'Verteidigung +12 %',cost:980,turns:6,fx:{def:0.12},cult:7,mdl:'lmk_himeji',al:['keep']},
+  {id:'kabuki',ep:4,cu:'jp',name:'Großes Theater von Edo',desc:'Ordnung +2,5 überall',cost:1050,turns:6,fx:{order:2.5},cult:10,al:['hall']},
+  {id:'stupa',ep:0,cu:'ind',name:'Große Stupa',desc:'Ordnung +1,5 überall',cost:470,turns:5,fx:{order:1.5},cult:7,al:['hindu']},
+  {id:'nalanda',ep:1,cu:'ind',name:'Klosteruniversität Nalanda',desc:'Forschung +22 %',cost:680,turns:6,fx:{rp:0.22},cult:8,al:['hindu']},
+  {id:'sonnentempel',ep:2,cu:'ind',name:'Sonnentempel',desc:'Ordnung +2 überall',cost:850,turns:7,fx:{order:2},cult:9,al:['hindu']},
+  {id:'mausoleum',ep:3,cu:'ind',name:'Marmornes Mausoleum',desc:'Steuern +8 %, Ordnung +1',cost:1050,turns:7,fx:{tax:0.08,order:1},cult:12,mdl:'lmk_taj',al:['mughal']},
+  {id:'sternhof',ep:4,cu:'ind',name:'Jantar Mantar',desc:'Forschung +20 %',cost:1050,turns:6,fx:{rp:0.2},cult:8,al:['mughal']},
+  {id:'bronzetrommel',ep:0,cu:'sea',name:'Heiligtum der Bronzetrommeln',desc:'Ordnung +1,5 überall',cost:440,turns:5,fx:{order:1.5},cult:6,al:['hindu']},
+  {id:'huegeltempel',ep:1,cu:'sea',name:'Tempelberg der Ahnen',desc:'Ordnung +2 überall',cost:640,turns:6,fx:{order:2},cult:7,al:['hindu']},
+  {id:'angkorwat',ep:2,cu:'sea',name:'Tempelstadt Angkor',desc:'Ordnung +2, Steuern +5 %',cost:920,turns:7,fx:{order:2,tax:0.05},cult:12,mdl:'lmk_angkor',al:['hindu']},
+  {id:'goldpagode',ep:3,cu:'sea',name:'Goldene Pagode',desc:'Ordnung +2,5 überall',cost:980,turns:6,fx:{order:2.5},cult:10,al:['hindu']},
+  {id:'koenigsdamm',ep:4,cu:'sea',name:'Königlicher Werfthafen',desc:'Steuern +12 %',cost:1050,turns:6,fx:{tax:0.12},cult:7,al:['hall']},
+  {id:'feuertempel',ep:1,cu:'ost',name:'Großer Feuertempel',desc:'Ordnung +2 überall',cost:650,turns:6,fx:{order:2},cult:7,al:['fire', 'apadana']},
+  {id:'hausderweisheit',ep:2,cu:'ost',name:'Sternwarte des Kalifen',desc:'Forschung +25 %',cost:850,turns:7,fx:{rp:0.25},cult:9,al:['mosque_b']},
+  {id:'alhambra',ep:2,cu:'ost',name:'Palast der Löwen',desc:'Steuern +8 %',cost:870,turns:7,fx:{tax:0.08},cult:9,mdl:'lmk_alhambra',al:['mosque_b']},
+  {id:'grossmoschee',ep:3,cu:'ost',name:'Große Kuppelmoschee',desc:'Ordnung +2,5 überall',cost:1000,turns:7,fx:{order:2.5},cult:11,al:['mosque_b']},
+  {id:'basar',ep:4,cu:'ost',name:'Gedeckter Basar',desc:'Steuern +14 %',cost:1050,turns:6,fx:{tax:0.14},cult:7,al:['mosque_b']},
+  {id:'koenigsstele',ep:0,cu:'afr',name:'Königsstelen',desc:'Ordnung +1,5 überall',cost:440,turns:5,fx:{order:1.5},cult:7,mdl:'lmk_stelen',al:['stele']},
+  {id:'goldmarkt',ep:1,cu:'afr',name:'Goldmarkt der Karawanen',desc:'Steuern +8 %',cost:600,turns:6,fx:{tax:0.08},cult:5,al:['chief']},
+  {id:'lehmmosch',ep:2,cu:'afr',name:'Große Lehmmoschee',desc:'Ordnung +2 überall',cost:830,turns:6,fx:{order:2},cult:9,mdl:'lmk_djenne',al:['mudmosque']},
+  {id:'gelehrtenstadt',ep:3,cu:'afr',name:'Gelehrtenviertel von Timbuktu',desc:'Forschung +22 %',cost:950,turns:7,fx:{rp:0.22},cult:9,al:['mudmosque']},
+  {id:'koenigsgraeber',ep:4,cu:'afr',name:'Königsgräber',desc:'Ordnung +2,5 überall',cost:1000,turns:6,fx:{order:2.5},cult:10,al:['chief']},
+  {id:'felsenkirchen',ep:2,cu:'hab',name:'Felsenkirchen von Lalibela',desc:'Ordnung +2,5 überall',cost:850,turns:7,fx:{order:2.5},cult:11,mdl:'lmk_lalibela',al:['felsk']},
+  {id:'gondarburg',ep:4,cu:'hab',name:'Palastburg von Gondar',desc:'Verteidigung +12 %',cost:1000,turns:6,fx:{def:0.12},cult:8,al:['gondar']},
+  {id:'grosserkurgan',ep:0,cu:'stp',name:'Großer Kurgan',desc:'Angriff +8 %',cost:430,turns:5,fx:{atk:0.08},cult:5,al:['khan']},
+  {id:'goldenejurte',ep:1,cu:'stp',name:'Goldene Jurte',desc:'Angriff +10 %',cost:600,turns:5,fx:{atk:0.1},cult:6,al:['khan']},
+  {id:'khanstadt',ep:2,cu:'stp',name:'Residenz des Großkhans',desc:'Steuern +10 %',cost:850,turns:6,fx:{tax:0.1},cult:7,al:['khan']},
+  {id:'grosspyramide',ep:2,cu:'ame',name:'Große Pyramide',desc:'Ordnung +2 überall',cost:820,turns:6,fx:{order:2},cult:9,al:['pyramid']},
+  {id:'haupttempel',ep:3,cu:'ame',name:'Haupttempel',desc:'Angriff +8 %, Ordnung +1',cost:950,turns:6,fx:{atk:0.08,order:1},cult:11,mdl:'lmk_templomayor',al:['pyramid']},
+  {id:'sonnenfestung',ep:3,cu:'ame',name:'Königsstraße der Anden',desc:'Steuern +10 %',cost:980,turns:7,fx:{tax:0.1},cult:7,al:['pyramid']},
+  {id:'ratshaus',ep:4,cu:'ame',name:'Haus des Großen Rates',desc:'Ordnung +3 überall',cost:950,turns:5,fx:{order:3},cult:9,al:['hall']},
 ];
+const WCU=f=>{const c=facCul(f);return{chinesisch:'cn',koreanisch:'cn',japanisch:'jp',indisch:'ind',suedostasiatisch:'sea',khmer:'sea',suedost:'sea',afrikanisch:'afr',habescha:'hab',steppe:facPid(f)==='osmanen'?'ost':'stp',indigen:'ame',arabisch:'ost',semitisch:'ost',persisch:'ost',aegyptisch:'ost',berber:'ost',punisch:ep()>=2?'ost':'eu',kaukasisch:'ost'}[c]||'eu';};
+const W_ALT={ost:{akademie:1,bibliothek:1,amphitheater:1,arsenal:1},afr:{},hab:{basilika:1},eu:1};   // welche der zehn alten Bauten andere Kulturräume ebenfalls kennen
+function wonderDarf(f,W){const c=WCU(f);if(W.cu)return W.cu===c||W.cu==='afr'&&c==='hab';return c==='eu'||!!(W_ALT[c]&&W_ALT[c][W.id]);}
 const WONDER_BY={};WONDERS.forEach(W=>WONDER_BY[W.id]=W);
 const wonderCost=W=>Math.round(W.cost*EPOCH_COST[ep()]);
 function wonderSum(f,k){let s=0;for(const id in(S&&S.wonders)||{}){const w=S.wonders[id];if(S.prov[w.pi].owner===f&&WONDER_BY[id].fx[k])s+=WONDER_BY[id].fx[k];}return s;}
@@ -19278,7 +19359,7 @@ function wonderRound(){
 function wondersHtml(){
   const f=S.player,wb=S.wbuild[f];let h=`<h3>Großbauten</h3>`;
   if(wb){const W=WONDER_BY[wb.id];h+=`<div class="prog" style="margin:0 0 10px"><span>${W.name} in ${esc(PROV_DEF[wb.pi].city)}</span><span class="pbar"><i style="width:${Math.round((1-wb.t/W.turns)*100)}%"></i></span><span class="num">${wb.t} R.</span></div>`;}
-  const list=WONDERS.filter(W=>W.ep<=ep()&&!S.wonders[W.id]);
+  const list=WONDERS.filter(W=>W.ep<=ep()&&W.ep>=ep()-1&&!S.wonders[W.id]&&wonderDarf(f,W)).reverse();
   if(list.length)h+='<div class="list">'+list.map(W=>{const c=wonderCost(W),ok=!wb&&S.fac[f].gold>=c;return`<div class="rcard"><b>${W.name}</b><small>${W.desc} · Kultur +${W.cult} pro Runde · ${W.turns} Runden${wb?' · Ein Großbau läuft bereits':''}</small><button class="btn${ok?' primary':''}" data-act="wonder" data-w="${W.id}"${ok?'':' disabled'}>${c} Gold</button></div>`;}).join('')+'</div>';
   else h+='<p class="note">Alle Großbauten dieser Zeit sind vergeben.</p>';
   return h+'<p class="note">Jeder Großbau existiert nur einmal. Wer zuerst fertig ist, bekommt ihn. Wer die Provinz erobert, übernimmt ihn.</p>';
@@ -20005,6 +20086,127 @@ const HIST=[
   {id:'kaiser',chain:true,hist:true,title:()=>'Die Kaiserkrönung (1804)',text:()=>'Ein siegreicher General setzt sich in Notre-Dame selbst die Krone auf. Die Revolution ist zu Ende, oder doch nicht?',opts:[
     {label:'Ein Kaiserreich ausrufen',desc:()=>'Ordnung +2 für 15 Runden, Kultur +100. Dein Herrscher trägt den Kaisertitel',fx:f=>{addMod(f,'order',2,15,'Kaiserreich');S.fac[f].emp=1;S.culture[f]=(S.culture[f]||0)+100;}},
     {label:'Republik bleiben',desc:()=>'Forschung +15 % für 15 Runden',fx:f=>addMod(f,'rp',0.15,15,'Republik')}]},
+  // ===== Weltgeschichte außerhalb Europas (26.12.): je Kulturraum Krisen und Wendepunkte aller Epochen =====
+  {id:'w_buecher',ep:0,after:12,hist:true,wk:['chinesisch'],img:'ev_gelehrte',eb:'Krise der Epoche',title:()=>'Verbrennung der Bücher',text:()=>'Ein Kanzler rät, die alten Schriften zu verbrennen. Wer die Vergangenheit lobe, tadle die Gegenwart. Hunderte Gelehrte warten auf dein Wort.',opts:[
+    {label:'Die Schriften verbrennen',desc:()=>'Ordnung +2 für 12 Runden, Forschung −15 % für 12 Runden',fx:f=>{addMod(f,'order',2,12,'Ein Reich, eine Schrift');addMod(f,'rp',-0.15,12,'Bücherverbrennung');}},
+    {label:'Schrift und Maße vereinheitlichen',cost:()=>Math.round(160*G()),desc:()=>'Steuern +8 % für 15 Runden',fx:f=>addMod(f,'tax',0.08,15,'Einheitliche Maße')},
+    {label:'Die Gelehrten schützen',desc:()=>'Forschung +15 % für 12 Runden, Ordnung −1 für 8 Runden',fx:f=>{addMod(f,'rp',0.15,12,'Schule der Gelehrten');addMod(f,'order',-1,8,'Streit der Schulen');}}]},
+  {id:'w_mauer',ep:0,after:26,hist:true,wk:['chinesisch','koreanisch'],img:'ev_grenzmark',title:()=>'Mauern gegen die Steppe',text:()=>'Reiter aus dem Norden brennen Dörfer nieder und sind fort, bevor ein Heer sie stellt. Deine Baumeister wollen alte Wälle zu einer einzigen Mauer verbinden.',opts:[
+    {label:'Hunderttausende zum Bau befehlen',desc:()=>'Garnisonen +35 % für 25 Runden, Ordnung −2 für 10 Runden',fx:f=>{addMod(f,'gar',0.35,25,'Lange Mauer');addMod(f,'order',-2,10,'Fron am Wall');}},
+    {label:'Seide und Prinzessinnen schicken',cost:()=>Math.round(140*G()),desc:()=>'Handel +12 % für 15 Runden',fx:f=>addMod(f,'trade',0.12,15,'Friede durch Heirat')},
+    {label:'Eigene Reiter aufstellen',cost:()=>Math.round(120*G()),desc:()=>'Angriff +8 % für 12 Runden',fx:f=>addMod(f,'atk',0.08,12,'Hosen und Steigbügel')}]},
+  {id:'w_seide',ep:1,after:10,hist:true,wk:['chinesisch','persisch','steppe','kaukasisch'],img:'ev_haendler',title:()=>'Seidenraupen im Wanderstab',text:()=>'Zwei Mönche sollen Eier der Seidenraupe in hohlen Stäben außer Landes gebracht haben. Wer das Geheimnis kennt, braucht die Karawanen nicht mehr.',opts:[
+    {label:'Die Straße sichern',cost:()=>Math.round(130*G()),desc:()=>'Handel +15 % für 15 Runden',fx:f=>addMod(f,'trade',0.15,15,'Sichere Karawanen')},
+    {label:'Hohe Zölle nehmen',desc:()=>'Steuern +8 % für 8 Runden, Handel −8 % für 12 Runden',fx:f=>{addMod(f,'tax',0.08,8,'Zoll auf Seide');addMod(f,'trade',-0.08,12,'Kaufleute meiden dich');}}]},
+  {id:'w_acht',ep:1,after:16,hist:true,wk:['chinesisch'],img:'ev_erbstreit',eb:'Krise der Epoche',title:()=>'Das geteilte Reich',text:()=>'Im Norden herrschen Reitervölker, im Süden die geflohenen Familien. Beide Höfe nennen sich Erben des Himmels.',opts:[
+    {label:'Fremde Sitten verbieten',desc:()=>'Ordnung −1 für 8 Runden, danach Forschung +15 % für 15 Runden',fx:f=>{addMod(f,'order',-1,8,'Neue Sitten');addMod(f,'rp',0.15,15,'Ein Volk, eine Sprache');}},
+    {label:'Jedem seine Sitten lassen',desc:()=>'Ordnung +1,5 für 12 Runden',fx:f=>addMod(f,'order',1.5,12,'Zwei Völker, ein Hof')},
+    {label:'Zum Feldzug rüsten',cost:()=>Math.round(170*G()),desc:()=>'Angriff +10 % für 12 Runden',fx:f=>addMod(f,'atk',0.1,12,'Marsch nach Süden')}]},
+  {id:'w_pruefung',ep:2,after:9,hist:true,wk:['chinesisch','koreanisch'],img:'ev_gelehrte',title:()=>'Die Prüfungen',text:()=>'Drei Tage sitzen die Bewerber in ihren Zellen und schreiben um ihr Leben. Der Adel murrt: Soll der Sohn eines Bauern über ihn richten?',opts:[
+    {label:'Ämter nur nach Leistung',desc:()=>'Forschung +15 % und Steuern +5 % für 15 Runden, Ordnung −1 für 8 Runden',fx:f=>{addMod(f,'rp',0.15,15,'Beamtenprüfung');addMod(f,'tax',0.05,15,'Fähige Beamte');addMod(f,'order',-1,8,'Adel verärgert');}},
+    {label:'Die großen Familien bevorzugen',desc:()=>'Ordnung +1,5 für 12 Runden',fx:f=>addMod(f,'order',1.5,12,'Adel zufrieden')}]},
+  {id:'w_papiergeld',ep:2,after:20,hist:true,wk:['chinesisch'],img:'ev_schatz',title:()=>'Fliegendes Geld',text:()=>'Kupfermünzen sind schwer. In Sichuan tauschen Kaufleute bedrucktes Papier, und jeder nimmt es an. Der Schatzmeister möchte es selbst drucken.',opts:[
+    {label:'Maßvoll drucken',desc:()=>'Handel +15 % für 18 Runden',fx:f=>addMod(f,'trade',0.15,18,'Papiergeld')},
+    {label:'So viel drucken, wie wir brauchen',desc:()=>`+${Math.round(320*G())} Gold sofort, Ordnung −2 für 12 Runden`,fx:f=>{S.fac[f].gold+=Math.round(320*G());addMod(f,'order',-2,12,'Wertloses Papier');}},
+    {label:'Beim Kupfer bleiben',desc:()=>'Nichts geschieht',fx:()=>{}}]},
+  {id:'w_mongolen',ep:2,after:16,hist:true,wk:['chinesisch','koreanisch','persisch','semitisch','arabisch','slawisch','kaukasisch','japanisch'],img:'ev_ueberfall',eb:'Krise der Epoche',title:()=>'Der Sturm aus der Steppe',text:()=>'Boten bringen eine kurze Botschaft: Ergebt euch, und ihr werdet leben. Wo man die Gesandten tötete, stehen heute keine Städte mehr.',opts:[
+    {label:'Tribut zahlen',cost:()=>Math.round(240*G()),desc:()=>'Handel +10 % für 15 Runden unter dem Frieden des Khans',fx:f=>addMod(f,'trade',0.1,15,'Friede des Khans')},
+    {label:'Die Städte befestigen',cost:()=>Math.round(120*G()),desc:()=>'Garnisonen +30 % für 14 Runden',fx:f=>addMod(f,'gar',0.3,14,'Wacht gegen die Steppe')},
+    {label:'Die Gesandten abweisen',desc:()=>'Verteidigung +10 % für 10 Runden, zwei Grenzprovinzen verlieren 15 % Bevölkerung',fx:f=>{addMod(f,'def',0.1,10,'Trotz');frontierOf(f).slice(0,2).forEach(pi=>popProv(pi,0.85));}}]},
+  {id:'w_haijin',ep:3,after:14,hist:true,wk:['chinesisch','koreanisch','japanisch'],img:'ev_haendler',eb:'Krise der Epoche',title:()=>'Kein Brett ins Meer',text:()=>'Seeräuber plündern die Küste, und Schmuggler verdienen an ihnen. Der Hof verlangt ein Verbot: Nicht einmal ein Brett soll noch ins Meer.',opts:[
+    {label:'Das Meer verbieten',desc:()=>'Ordnung +2 für 15 Runden, Handel −15 % für 15 Runden',fx:f=>{addMod(f,'order',2,15,'Geschlossene Küste');addMod(f,'trade',-0.15,15,'Verbotenes Meer');}},
+    {label:'Den Handel erlauben und besteuern',desc:()=>'Handel +15 % für 15 Runden, Ordnung −1 für 10 Runden',fx:f=>{addMod(f,'trade',0.15,15,'Offene Häfen');addMod(f,'order',-1,10,'Fremde im Hafen');}},
+    {label:'Küstenwachen bauen',cost:()=>Math.round(200*G()),desc:()=>'Garnisonen +20 % und Handel +5 % für 15 Runden',fx:f=>{addMod(f,'gar',0.2,15,'Küstenwacht');addMod(f,'trade',0.05,15,'Sichere Küste');}}]},
+  {id:'w_macartney',ep:4,after:8,hist:true,wk:['chinesisch'],img:'ev_haendler',title:()=>'Der Gesandte, der nicht kniet',text:()=>'Ein britischer Lord bringt Uhren, Kanonen und ein Planetarium. Er bittet um Häfen, aber er weigert sich, vor dem Thron die Stirn auf den Boden zu legen.',opts:[
+    {label:'„Wir brauchen eure Waren nicht“',desc:()=>'Ordnung +2 für 12 Runden',fx:f=>addMod(f,'order',2,12,'Mitte der Welt')},
+    {label:'Einen Hafen öffnen',desc:()=>'Handel +18 % für 15 Runden, Ordnung −1 für 10 Runden',fx:f=>{addMod(f,'trade',0.18,15,'Handel in Kanton');addMod(f,'order',-1,10,'Fremde Teufel');}},
+    {label:'Die Kanonen untersuchen lassen',cost:()=>Math.round(220*G()),desc:()=>'Forschung +18 % für 15 Runden',fx:f=>addMod(f,'rp',0.18,15,'Lernen von den Barbaren')}]},
+  {id:'w_lotus',ep:4,after:18,hist:true,wk:['chinesisch','suedostasiatisch'],img:'ev_revolt',eb:'Krise der Epoche',title:()=>'Der Weiße Lotus',text:()=>'In den Bergen predigen Geheimbünde das Ende der Dynastie. Bauern, denen man das Land nahm, hören zu.',opts:[
+    {label:'Steuern erlassen',desc:()=>'Steuern −10 % für 8 Runden, Ordnung +2 für 12 Runden',fx:f=>{addMod(f,'tax',-0.1,8,'Steuererlass');addMod(f,'order',2,12,'Beruhigte Dörfer');}},
+    {label:'Dorfwehren aufstellen',cost:()=>Math.round(180*G()),desc:()=>'Garnisonen +25 % für 12 Runden',fx:f=>addMod(f,'gar',0.25,12,'Dorfwehren')},
+    {label:'Hart durchgreifen',desc:()=>'Ordnung −2 für 6 Runden, Angriff +6 % für 10 Runden',fx:f=>{addMod(f,'order',-2,6,'Strafzüge');addMod(f,'atk',0.06,10,'Erprobte Truppen');}}]},
+  {id:'w_buddha',ep:1,after:8,hist:true,wk:['japanisch','koreanisch'],img:'ev_mission',eb:'Krise der Epoche',title:()=>'Ein goldenes Bild über dem Meer',text:()=>'Ein Gesandter schenkt dem Hof eine vergoldete Buddha-Figur. Die einen Familien wollen den neuen Gott ehren, die anderen fürchten den Zorn der alten.',opts:[
+    {label:'Einen Tempel stiften',cost:()=>Math.round(140*G()),desc:()=>'Forschung +15 % für 15 Runden, Kultur +60',fx:f=>{addMod(f,'rp',0.15,15,'Mönche und Schriften');S.culture[f]=(S.culture[f]||0)+60;}},
+    {label:'Bei den alten Göttern bleiben',desc:()=>'Ordnung +1,5 für 12 Runden',fx:f=>addMod(f,'order',1.5,12,'Die alten Götter')}]},
+  {id:'w_genji',ep:2,after:10,hist:true,wk:['japanisch'],img:'ev_denker',title:()=>'Die Geschichte vom Prinzen',text:()=>'Eine Hofdame schreibt einen Roman, und der ganze Hof wartet auf das nächste Kapitel. Draußen im Land sammeln die Krieger ihre eigenen Männer.',opts:[
+    {label:'Den Glanz des Hofes fördern',cost:()=>Math.round(130*G()),desc:()=>'Kultur +120, Ordnung +1 für 10 Runden',fx:f=>{S.culture[f]=(S.culture[f]||0)+120;addMod(f,'order',1,10,'Glanz des Hofes');}},
+    {label:'Die Krieger an den Hof binden',desc:()=>'Angriff +8 % für 12 Runden, Ordnung −1 für 8 Runden',fx:f=>{addMod(f,'atk',0.08,12,'Dienst der Krieger');addMod(f,'order',-1,8,'Raue Sitten');}}]},
+  {id:'w_schwertjagd',ep:3,after:22,hist:true,wk:['japanisch'],img:'ev_aufruhr',title:()=>'Die Jagd nach Schwertern',text:()=>'Bauern sollen Bauern sein und Krieger Krieger. Alle Klingen im Land sollen eingesammelt und zu Nägeln für einen großen Buddha geschmolzen werden.',opts:[
+    {label:'Die Schwerter einsammeln',desc:()=>'Ordnung +2,5 für 15 Runden, Garnisonen −15 % für 10 Runden',fx:f=>{addMod(f,'order',2.5,15,'Schwertjagd');addMod(f,'gar',-0.15,10,'Unbewaffnete Dörfer');}},
+    {label:'Dem Volk die Waffen lassen',desc:()=>'Garnisonen +20 % für 12 Runden, Ordnung −1 für 8 Runden',fx:f=>{addMod(f,'gar',0.2,12,'Bewaffnete Dörfer');addMod(f,'order',-1,8,'Bauernbünde');}}]},
+  {id:'w_rangaku',ep:4,after:10,hist:true,wk:['japanisch'],img:'ev_gelehrte',title:()=>'Die Holländer auf der Insel',text:()=>'Nur auf einer künstlichen Insel dürfen Europäer leben. Dort kaufen Ärzte ein Buch mit Zeichnungen des menschlichen Körpers und merken: Es stimmt.',opts:[
+    {label:'Fremdes Wissen übersetzen',cost:()=>Math.round(170*G()),desc:()=>'Forschung +22 % für 15 Runden',fx:f=>addMod(f,'rp',0.22,15,'Hollandkunde')},
+    {label:'Das Land geschlossen halten',desc:()=>'Ordnung +2 für 15 Runden',fx:f=>addMod(f,'order',2,15,'Geschlossenes Land')}]},
+  {id:'w_ashoka',ep:1,after:14,hist:true,wk:['indisch','suedostasiatisch'],img:'ev_denker',title:()=>'Die Null',text:()=>'Ein Rechenmeister malt einen Punkt, wo nichts steht, und gibt ihm einen Wert. Seine Schüler rechnen damit schneller als jeder Schreiber.',opts:[
+    {label:'Schulen für Rechnen und Sternkunde',cost:()=>Math.round(140*G()),desc:()=>'Forschung +20 % für 14 Runden',fx:f=>addMod(f,'rp',0.2,14,'Rechenschulen')},
+    {label:'Die Kaufleute lernen lassen',desc:()=>'Handel +12 % für 14 Runden',fx:f=>addMod(f,'trade',0.12,14,'Schnelle Rechner')}]},
+  {id:'w_chola',ep:2,after:13,hist:true,wk:['indisch','suedostasiatisch'],img:'naval_win',eb:'Krise der Epoche',title:()=>'Flotten über dem Golf',text:()=>'Ein König aus Südindien schickt seine Schiffe über das offene Meer und plündert die Häfen Sumatras. Die Meerenge gehört dem, der sie halten kann.',opts:[
+    {label:'Zölle an der Meerenge erheben',desc:()=>'Handel +15 % für 12 Runden, Ordnung −1 für 6 Runden',fx:f=>{addMod(f,'trade',0.15,12,'Zoll der Meerenge');addMod(f,'order',-1,6,'Angst vor Rache');}},
+    {label:'Die Häfen befestigen',cost:()=>Math.round(160*G()),desc:()=>'Garnisonen +25 % für 14 Runden',fx:f=>addMod(f,'gar',0.25,14,'Befestigte Häfen')}]},
+  {id:'w_wasser',ep:2,after:24,hist:true,wk:['suedostasiatisch'],img:'ev_ernte',eb:'Krise der Epoche',title:()=>'Die Kanäle verschlammen',text:()=>'Seit zwei Jahren bleibt der Monsun schwach, dann kommt er mit aller Gewalt. Die alten Becken laufen über, und niemand hat die Kanäle gereinigt.',opts:[
+    {label:'Das ganze Volk an die Dämme',desc:()=>'Ordnung −2 für 6 Runden, danach Steuern +8 % für 15 Runden',fx:f=>{addMod(f,'order',-2,6,'Arbeit an den Dämmen');addMod(f,'tax',0.08,15,'Volle Becken');}},
+    {label:'Näher ans Meer ziehen',cost:()=>Math.round(190*G()),desc:()=>'Handel +15 % für 15 Runden',fx:f=>addMod(f,'trade',0.15,15,'Neue Häfen')},
+    {label:'Den Göttern opfern',desc:()=>'Ordnung +1 für 6 Runden, zwei Provinzen verlieren 12 % Bevölkerung',fx:f=>{addMod(f,'order',1,6,'Große Opfer');provsOf(f).slice(0,2).forEach(pi=>popProv(pi,0.88));}}]},
+  {id:'w_gama',ep:3,after:7,hist:true,wk:['indisch','suedostasiatisch','arabisch','afrikanisch','persisch'],img:'ev_haendler',eb:'Krise der Epoche',title:()=>'Fremde Schiffe mit Kreuzen',text:()=>'Vier Schiffe sind um Afrika gekommen. Ihre Geschenke sind ärmlich, ihre Kanonen nicht. Der Kapitän fragt nach Pfeffer und nach Christen.',opts:[
+    {label:'Ihnen einen Stützpunkt geben',desc:()=>`+${Math.round(200*G())} Gold, Handel +8 % für 12 Runden, Ordnung −1 für 10 Runden`,fx:f=>{S.fac[f].gold+=Math.round(200*G());addMod(f,'trade',0.08,12,'Portugiesen im Hafen');addMod(f,'order',-1,10,'Fremde Kanonen');}},
+    {label:'Die alten Kaufleute schützen',cost:()=>Math.round(140*G()),desc:()=>'Handel +12 % für 12 Runden',fx:f=>addMod(f,'trade',0.12,12,'Bund der Kaufleute')},
+    {label:'Ihre Kanonen nachgießen',cost:()=>Math.round(180*G()),desc:()=>'Angriff +8 % für 14 Runden',fx:f=>addMod(f,'atk',0.08,14,'Neue Geschütze')}]},
+  {id:'w_dinilahi',ep:3,after:18,hist:true,wk:['indisch'],img:'ev_glaubensbund',title:()=>'Das Haus der Anbetung',text:()=>'Am Donnerstagabend lässt der Kaiser Muslime, Hindus, Christen, Jains und Parsen miteinander streiten. Bis zum Morgen hat keiner den anderen überzeugt, aber alle haben zugehört.',opts:[
+    {label:'Die Kopfsteuer abschaffen',desc:()=>'Steuern −6 % und Ordnung +2,5 für 14 Runden',fx:f=>{addMod(f,'tax',-0.06,14,'Kopfsteuer abgeschafft');addMod(f,'order',2.5,14,'Friede mit allen');}},
+    {label:'Den eigenen Glauben stärken',desc:()=>'Steuern +8 % für 12 Runden, Ordnung −1,5 für 12 Runden',fx:f=>{addMod(f,'tax',0.08,12,'Kopfsteuer');addMod(f,'order',-1.5,12,'Zorn der Hindus');}}]},
+  {id:'w_plassey',ep:4,after:9,hist:true,wk:['indisch'],img:'ev_verschwoerung',eb:'Krise der Epoche',title:()=>'Kaufleute mit einer Armee',text:()=>'Eine Handelsgesellschaft aus London treibt Steuern ein, setzt Fürsten ab und bezahlt mehr Soldaten als mancher König. Dein General hat Briefe von ihr bekommen.',opts:[
+    {label:'Die Fürsten vereinen',cost:()=>Math.round(230*G()),desc:()=>'Angriff +10 % und Verteidigung +5 % für 12 Runden',fx:f=>{addMod(f,'atk',0.1,12,'Bund der Fürsten');addMod(f,'def',0.05,12,'Bund der Fürsten');}},
+    {label:'Raketen und Geschütze bauen',cost:()=>Math.round(200*G()),desc:()=>'Angriff +12 % für 10 Runden',fx:f=>addMod(f,'atk',0.12,10,'Eiserne Raketen')},
+    {label:'Mit ihnen Geschäfte machen',desc:()=>`+${Math.round(350*G())} Gold, Ordnung −2 für 12 Runden`,fx:f=>{S.fac[f].gold+=Math.round(350*G());addMod(f,'order',-2,12,'Verkauftes Land');}}]},
+  {id:'w_hedschra',ep:1,after:20,hist:true,wk:['arabisch','semitisch','persisch','aegyptisch','berber','habescha'],img:'hs_hedschas',eb:'Krise der Epoche',title:()=>'Ein Prophet in Mekka',text:()=>'Ein Kaufmann spricht von dem einen Gott. Die Mächtigen seiner Stadt verfolgen ihn, doch seine Anhänger werden mit jedem Jahr mehr. Einige bitten auch bei dir um Schutz.',opts:[
+    {label:'Den Verfolgten Schutz geben',desc:()=>'Ordnung +1,5 für 12 Runden, Kultur +50',fx:f=>{addMod(f,'order',1.5,12,'Gerechter Herrscher');S.culture[f]=(S.culture[f]||0)+50;}},
+    {label:'Die Karawanenstraßen halten',cost:()=>Math.round(130*G()),desc:()=>'Handel +12 % für 14 Runden',fx:f=>addMod(f,'trade',0.12,14,'Sichere Karawanen')},
+    {label:'Die Grenzen bewachen',desc:()=>'Garnisonen +20 % für 12 Runden',fx:f=>addMod(f,'gar',0.2,12,'Wache an der Wüste')}]},
+  {id:'w_ibnsina',ep:2,after:7,hist:true,wk:['arabisch','semitisch','persisch','aegyptisch','berber','iberisch'],img:'ev_gelehrte',title:()=>'Der Kanon der Medizin',text:()=>'Ein Arzt, der mit achtzehn schon Fürsten heilte, will alles Wissen über den Körper in fünf Büchern ordnen. Er braucht Ruhe, Papier und einen Herrn, der ihn nicht einsperrt.',opts:[
+    {label:'Ihn an den Hof holen',cost:()=>Math.round(150*G()),desc:()=>'Forschung +20 % für 14 Runden',fx:f=>addMod(f,'rp',0.2,14,'Kanon der Medizin')},
+    {label:'Ein Krankenhaus bauen',cost:()=>Math.round(170*G()),desc:()=>'Ordnung +2 für 14 Runden',fx:f=>addMod(f,'order',2,14,'Haus der Kranken')}]},
+  {id:'w_tulpen',ep:4,after:7,hist:true,wk:['arabisch','semitisch','persisch','aegyptisch','berber','punisch'],alsoP:['osmanen'],img:'ev_reform',eb:'Krise der Epoche',title:()=>'Die Neue Ordnung',text:()=>'Fremde Offiziere drillen Rekruten im Takt der Trommel. Die alten Truppen kehren in den Kasernen die Kessel um, das Zeichen des Aufruhrs.',opts:[
+    {label:'Das neue Heer aufbauen',cost:()=>Math.round(240*G()),desc:()=>'Angriff +10 % für 15 Runden, Ordnung −2 für 8 Runden',fx:f=>{addMod(f,'atk',0.1,15,'Neue Ordnung');addMod(f,'order',-2,8,'Umgekehrte Kessel');}},
+    {label:'Den alten Truppen nachgeben',desc:()=>'Ordnung +2 für 12 Runden, Forschung −10 % für 10 Runden',fx:f=>{addMod(f,'order',2,12,'Alte Rechte');addMod(f,'rp',-0.1,10,'Keine Neuerungen');}}]},
+  {id:'w_ezana',ep:1,after:9,hist:true,wk:['habescha','afrikanisch'],img:'hs_aksum',title:()=>'Das Kreuz auf den Münzen',text:()=>'Ein schiffbrüchiger Syrer hat den jungen König unterrichtet. Nun fragt dieser, ob auf seinen Goldmünzen Sichel und Scheibe bleiben oder das Kreuz stehen soll.',opts:[
+    {label:'Das Kreuz prägen',desc:()=>'Handel +12 % für 14 Runden durch Freundschaft mit Byzanz, Ordnung −1 für 6 Runden',fx:f=>{addMod(f,'trade',0.12,14,'Freunde in Byzanz');addMod(f,'order',-1,6,'Alte Priester');}},
+    {label:'Sichel und Scheibe behalten',desc:()=>'Ordnung +1,5 für 12 Runden',fx:f=>addMod(f,'order',1.5,12,'Zeichen der Ahnen')}]},
+  {id:'w_salz',ep:2,after:9,hist:true,wk:['afrikanisch','berber'],img:'ev_goldkarawane_af',title:()=>'Gold gegen Salz',text:()=>'Am Rand der Wüste legen Händler ihr Salz nieder und gehen fort. Über Nacht liegt Gold daneben. Kein Wort wird gesprochen, und niemand betrügt.',opts:[
+    {label:'Den stummen Handel schützen',cost:()=>Math.round(110*G()),desc:()=>'Handel +18 % für 14 Runden',fx:f=>addMod(f,'trade',0.18,14,'Gold gegen Salz')},
+    {label:'Die Goldgruben selbst suchen',desc:()=>`+${Math.round(260*G())} Gold, Handel −10 % für 12 Runden`,fx:f=>{S.fac[f].gold+=Math.round(260*G());addMod(f,'trade',-0.1,12,'Gebrochenes Vertrauen');}}]},
+  {id:'w_timbuktu',ep:3,after:10,hist:true,wk:['afrikanisch','habescha'],img:'ev_gelehrte',title:()=>'Bücher wertvoller als Gold',text:()=>'In Timbuktu bringt kein Handel mehr ein als der mit Handschriften. Doch von Norden kommt ein Heer mit Musketen durch die Wüste.',opts:[
+    {label:'Die Schulen fördern',cost:()=>Math.round(170*G()),desc:()=>'Forschung +22 % für 14 Runden',fx:f=>addMod(f,'rp',0.22,14,'Handschriften')},
+    {label:'Selbst Musketen kaufen',cost:()=>Math.round(210*G()),desc:()=>'Angriff +10 % für 14 Runden',fx:f=>addMod(f,'atk',0.1,14,'Musketen aus dem Norden')},
+    {label:'Die Schätze verstecken',desc:()=>'Verteidigung +8 % für 12 Runden',fx:f=>addMod(f,'def',0.08,12,'Verborgene Schätze')}]},
+  {id:'w_sklaven',ep:3,after:24,hist:true,wk:['afrikanisch'],img:'ev_lost',eb:'Krise der Epoche',title:()=>'Schiffe an der Küste',text:()=>'Fremde bieten Gewehre und Tuch, und sie wollen Menschen dafür. Ein Nachbar hat schon zugesagt. Deine Grenzdörfer bitten um Schutz.',opts:[
+    {label:'Den Handel verbieten',desc:()=>'Ordnung +2,5 für 15 Runden, Handel −12 % für 12 Runden',fx:f=>{addMod(f,'order',2.5,15,'Schutz der Dörfer');addMod(f,'trade',-0.12,12,'Verschlossene Küste');}},
+    {label:'Die Dörfer bewaffnen',cost:()=>Math.round(190*G()),desc:()=>'Garnisonen +30 % für 14 Runden',fx:f=>addMod(f,'gar',0.3,14,'Bewaffnete Dörfer')},
+    {label:'Wegsehen',desc:()=>'Zwei Grenzprovinzen verlieren 20 % Bevölkerung, Ordnung −2 für 10 Runden',fx:f=>{frontierOf(f).slice(0,2).forEach(pi=>popProv(pi,0.8));addMod(f,'order',-2,10,'Verratene Dörfer');}}]},
+  {id:'w_dschihad',ep:4,after:12,hist:true,wk:['afrikanisch'],img:'ev_glaubenswelle',eb:'Krise der Epoche',title:()=>'Der Lehrer mit der Fahne',text:()=>'Ein Gelehrter klagt die Fürsten an, sie quälten die Armen und vergäßen Gott. Hirten und Bauern sammeln sich um ihn.',opts:[
+    {label:'Seine Reformen annehmen',desc:()=>'Forschung +12 % und Ordnung +1,5 für 14 Runden, Steuern −6 % für 10 Runden',fx:f=>{addMod(f,'rp',0.12,14,'Gelehrte im Rat');addMod(f,'order',1.5,14,'Gerechtere Herrschaft');addMod(f,'tax',-0.06,10,'Milde Abgaben');}},
+    {label:'Ihn aus dem Land weisen',desc:()=>'Ordnung −2 für 10 Runden, Angriff +8 % für 10 Runden',fx:f=>{addMod(f,'order',-2,10,'Zorn der Frommen');addMod(f,'atk',0.08,10,'Gerüstete Fürsten');}}]},
+  {id:'w_zeichen',ep:3,after:5,hist:true,wk:['indigen'],img:'hs_tenochtitlan',eb:'Krise der Epoche',title:()=>'Berge, die auf dem Wasser schwimmen',text:()=>'Boten beschreiben Türme auf dem Meer, Männer aus Eisen und Hirsche, die Menschen tragen. Die Priester streiten, ob es Götter sind.',opts:[
+    {label:'Sie beobachten und lernen',cost:()=>Math.round(120*G()),desc:()=>'Forschung +20 % für 14 Runden',fx:f=>addMod(f,'rp',0.2,14,'Wissen über die Fremden')},
+    {label:'Bündnisse mit alten Feinden suchen',desc:()=>'Verteidigung +12 % für 14 Runden',fx:f=>addMod(f,'def',0.12,14,'Bund gegen die Fremden')},
+    {label:'Ihnen Gold schicken, damit sie gehen',cost:()=>Math.round(200*G()),desc:()=>'Ordnung +1 für 8 Runden. Gold macht sie neugierig',fx:f=>addMod(f,'order',1,8,'Hoffnung auf Frieden')}]},
+  {id:'w_pocken',ep:3,after:13,hist:true,wk:['indigen'],img:'ev_seuche',eb:'Krise der Epoche',title:()=>'Die Krankheit ohne Namen',text:()=>'Erst kommt das Fieber, dann die Pusteln. Es trifft Dörfer, die nie einen Fremden gesehen haben. Die Heiler sind ratlos und sterben selbst.',opts:[
+    {label:'Die Wege sperren',desc:()=>'Handel −15 % für 10 Runden, Verluste gering',fx:f=>{addMod(f,'trade',-0.15,10,'Gesperrte Wege');provsOf(f).forEach(pi=>popProv(pi,0.95));}},
+    {label:'Die Kranken pflegen',cost:()=>Math.round(150*G()),desc:()=>'Ordnung +1,5 für 12 Runden, jede Provinz verliert 10 % Bevölkerung',fx:f=>{addMod(f,'order',1.5,12,'Niemand wird verlassen');provsOf(f).forEach(pi=>popProv(pi,0.9));}}]},
+  {id:'w_pferde',ep:4,after:7,hist:true,wk:['indigen'],img:'ev_talent',title:()=>'Der große Hund',text:()=>'So nannten die Alten das Pferd. Die Jungen reiten es, als hätten sie nie etwas anderes getan, und folgen den Büffeln bis zum Horizont.',opts:[
+    {label:'Ein Volk von Reitern werden',desc:()=>'Angriff +12 % für 15 Runden',fx:f=>addMod(f,'atk',0.12,15,'Reiter der Ebene')},
+    {label:'Pferde züchten und tauschen',desc:()=>'Handel +15 % für 15 Runden',fx:f=>addMod(f,'trade',0.15,15,'Pferdehandel')}]},
+  {id:'w_verfassung',ep:4,after:16,hist:true,wk:['indigen'],img:'ev_hausgesetz',title:()=>'Verträge aus Papier',text:()=>'Die Fremden legen einen Vertrag vor. Sie nennen es Freundschaft, solange das Gras wächst und das Wasser fließt. Die Mütter der Klans haben Zweifel.',opts:[
+    {label:'Unterschreiben',desc:()=>`+${Math.round(220*G())} Gold, Ordnung −1,5 für 12 Runden`,fx:f=>{S.fac[f].gold+=Math.round(220*G());addMod(f,'order',-1.5,12,'Verlorenes Land');}},
+    {label:'Auf die Mütter der Klans hören',desc:()=>'Ordnung +2 für 14 Runden, Verteidigung +6 % für 14 Runden',fx:f=>{addMod(f,'order',2,14,'Rat der Mütter');addMod(f,'def',0.06,14,'Einiges Volk');}}]},
+  {id:'w_maodun',ep:0,after:10,hist:true,wk:['steppe'],img:'ev_thron',title:()=>'Der pfeifende Pfeil',text:()=>'Ein Fürstensohn befiehlt seinen Reitern, dorthin zu schießen, wohin sein pfeifender Pfeil fliegt. Zuerst zielt er auf sein bestes Pferd.',opts:[
+    {label:'Bedingungslosen Gehorsam verlangen',desc:()=>'Angriff +10 % für 14 Runden, Ordnung −1 für 8 Runden',fx:f=>{addMod(f,'atk',0.1,14,'Der pfeifende Pfeil');addMod(f,'order',-1,8,'Furcht');}},
+    {label:'Die Stämme beschenken',cost:()=>Math.round(110*G()),desc:()=>'Ordnung +2 für 12 Runden',fx:f=>addMod(f,'order',2,12,'Geschenke des Khans')}]},
+  {id:'w_kurultai',ep:2,after:8,hist:true,wk:['steppe'],img:'ev_gegenkoenig',eb:'Krise der Epoche',title:()=>'Der Kurultai',text:()=>'Alle Stämme lagern an einem Fluss. Wer hier auf den weißen Filz gehoben wird, dem folgen sie bis ans Ende der Erde. Oder bis zum nächsten Streit.',opts:[
+    {label:'Ein Gesetz für alle Stämme',desc:()=>'Ordnung +2 und Angriff +5 % für 14 Runden',fx:f=>{addMod(f,'order',2,14,'Die Jassa');addMod(f,'atk',0.05,14,'Ein Heer');}},
+    {label:'Beute versprechen',desc:()=>'Angriff +14 % für 10 Runden, Ordnung −1,5 für 10 Runden',fx:f=>{addMod(f,'atk',0.14,10,'Hunger nach Beute');addMod(f,'order',-1.5,10,'Unruhige Stämme');}}]},
+  {id:'w_buddhasteppe',ep:3,after:12,hist:true,wk:['steppe'],img:'ev_glaubenswelle',title:()=>'Der Ozean der Weisheit',text:()=>'Ein Khan verleiht einem Lama einen neuen Titel und lässt sich dafür Wiedergeburt eines großen Ahnen nennen. Im Westen der Steppe rufen derweil die Muezzine.',opts:[
+    {label:'Lehrer einladen',cost:()=>Math.round(150*G()),desc:()=>'Forschung +15 % und Ordnung +1 für 14 Runden',fx:f=>{addMod(f,'rp',0.15,14,'Klöster und Schulen');addMod(f,'order',1,14,'Neuer Glaube');}},
+    {label:'Den ewigen blauen Himmel ehren',desc:()=>'Angriff +8 % für 14 Runden',fx:f=>addMod(f,'atk',0.08,14,'Der blaue Himmel')}]},
 ];
 // Wem ein historisches Ereignis begegnet: nach Kultur, Glaube und Lage (sonst bekäme Mali einen Kreuzzugsaufruf und die Osmanen die Reformation)
 {const EU=f=>{const c=facCul(f);return(CUL_GRP[c]==='med'||CUL_GRP[c]==='nord')&&c!=='punisch';},cu=f=>facCul(f),rl=f=>{try{return facRel(f);}catch(e){return null;}};
@@ -20013,9 +20215,9 @@ const HIST=[
     mansamusa:f=>facPid(f)!=='mali'&&cu(f)!=='indigen',
     kreuzzug:f=>rl(f)==='christ',pest:f=>cu(f)!=='indigen',
     neuewelt:f=>cu(f)!=='indigen'&&provsOf(f).some(i=>coastal(i)),
-    reformation:f=>rl(f)==='christ',
+    reformation:f=>['christ','ortho'].includes(rl(f)),
     revolution:f=>EU(f),industrie:f=>EU(f)||['arabisch','aegyptisch','persisch','semitisch','indisch'].includes(cu(f))};
-  for(const H of HIST)if(OK[H.id])H.ok=OK[H.id];}
+  for(const H of HIST){if(OK[H.id])H.ok=OK[H.id];else if(H.wk)H.ok=f=>H.wk.includes(cu(f))&&facPid(f)!=='osmanen'||!!(H.alsoP&&H.alsoP.includes(facPid(f)));}}
 function histOk(H,f){try{return!H.ok||!!H.ok(f);}catch(e){return true;}}
 // ===== Ereignisse zu den Bildpaketen: Glaube, Asien, deutsche Länder (nur Spieler; Merker in F.hbEv mit Vorsatz x_) =====
 const xOnce=(f,k)=>hbOnce(f,'x_'+k),xMark=(f,k)=>hbMark(f,'x_'+k);
@@ -23786,7 +23988,7 @@ const PCC_PART={eu_ant:{k:'haus',g:'villa',t:'tempel',w:'mauer'},eu_ma:{k:'haus'
 const pcPart=(pre,x)=>pre+'_'+((PCC_PART[pre]||{k:'haus_klein',g:'haus_gross',t:'tempel',w:'mauer'})[x]);
 // Europa: Antike → eu_ant, Mittelalter → eu_ma, Neuzeit → eu_nz; Norden/Barbaren → nord (Holz), im Norden ab Mittelalter eu_ma
 function pcPreEu(st,e){if(st==='med')return e<=1?'eu_ant':e===2?'eu_ma':'eu_nz';if(st==='nor')return e<=1?'nord':e<=3?'eu_ma':'eu_nz';if(st==='bar')return'nord';return null;}
-function pcPre(i,st,e){if(e==null)try{e=ep();}catch(er){e=0;}const eu=pcPreEu(st,e);if(eu)return eu;if(st==='ame'){const d=PROV_DEF[i],r=d.reg;return r==='mittelamerika'||r==='neuspanien'?'meso':d.lat>24||r==='westen'?'nordam':['karibik','brasilien','la_plata','chile_r','neugranada'].includes(r)?'meso':'anden';}return PCC_PRE[st]||null;}
+function pcPre(i,st,e){if(e==null)try{e=ep();}catch(er){e=0;}const eu=pcPreEu(st,e);if(eu)return eu;if(st==='ame'){const d=PROV_DEF[i],r=d.reg;return r==='mittelamerika'||r==='neuspanien'?'meso':d.lat>24||r==='westen'?'nordam':['karibik','brasilien','la_plata','chile_r'].includes(r)?'nordam':'anden';}return PCC_PRE[st]||null;}
 // Modell → Geometrie: längste Grundseite = L, Höhe höchstens H, optional längere Seite auf x (Mauerstücke), vereinfacht per Vertex-Clustering
 function pcModelGeo(id,o){const M=MDL[id]||MDL[PCC_FB[id]];if(!M)return null;const g0=M[0];let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9,y1=0;
   for(let i=0;i<g0.p.length;i+=3){const x=g0.p[i],y=g0.p[i+1],z=g0.p[i+2];if(x<x0)x0=x;if(x>x1)x1=x;if(z<z0)z0=z;if(z>z1)z1=z;if(y>y1)y1=y;}
@@ -23831,7 +24033,9 @@ const OST_C=['aegyptisch','semitisch','persisch','arabisch','berber','kaukasisch
 function kolonial(i,e){try{if(e<4||!S)return null;const P=S.prov[i],o=P&&P.owner;if(!o||o==='frei')return null;const f=facCul(o);return MED_C.includes(f)?'med':['britisch','keltisch','germanisch','nordisch','slawisch'].includes(f)?'nor':null;}catch(er){return null;}}
 function cityStyle(i,e){const c=cultOfProv(i),d=PROV_DEF[i];
   if(c==='habescha')return'hab';if(c==='chinesisch'||c==='koreanisch')return'cn';if(c==='japanisch')return'jp';if(c==='suedostasiatisch'||c==='khmer'||c==='suedost')return'sea';if(c==='indisch')return'ind';if(c==='indigen')return kolonial(i,e)||'ame';if(c==='afrikanisch')return'afr';if(c==='steppe')return'stp';
-  if(OST_C.includes(c))return'ost';if(MED_C.includes(c))return'med';
+  if(OST_C.includes(c))return'ost';
+  if(e>=2&&d.lat<42.5&&(MED_C.includes(c)||c==='thrakisch'))try{const P=S&&S.prov[i];if(P&&(/islam|sunn|schi/.test(P.rel||'')||P.owner==='osmanen'&&capitalOf(P.owner)===i))return'ost';}catch(x){}   // 26.12.: al-Andalus, Africa und Konstantinopel unter den Osmanen
+  if(MED_C.includes(c))return'med';if(d.id==='epirus'&&e<=1)return'med';
   if(c==='thrakisch')return e<=1?'bar':'med';
   if(c==='keltisch'){if(e===0)return'bar';return d.lat<45.5?'med':e===1?'bar':'nor';}
   return e<=1?'bar':'nor';}
@@ -23950,7 +24154,7 @@ function cityLayout(i,K,e,tier){
   // Weltwunder als Großbauten vor den Mauern
   if(S&&S.wonders){const WK={akademie:['temple','forum','dome'],amphitheater:['amphi'],basilika:['basilica','cath_rom'],bibliothek:['temple','apadana','dome'],kathedrale:['cath_goth','cath_rom'],universitas:['cath_rom','rathaus','dome'],
       palast:['palace','dome'],arsenal:['keep','citadel'],triumph:['arch'],boerse:['rathaus','palace']};let wi=0;
-    for(const id in S.wonders){if(S.wonders[id].pi!==i)continue;mdlNeed('w_'+id);const L=['pc_w_'+id].concat(WK[id]||[]).concat(lm,['temple','dome','cath_goth','keep','palace','mosque_b','hindu','hall']).map(k=>'L_'+k).filter(k=>K[k]);if(!L.length)continue;
+    for(const id in S.wonders){if(S.wonders[id].pi!==i)continue;const WB=WONDER_BY[id]||{},wm=WB.mdl||'w_'+id;if(!WB.cu||WB.mdl)mdlNeed(wm);const L=['pc_'+wm].concat(WK[id]||WB.al||[]).concat(lm,['temple','dome','cath_goth','keep','palace','mosque_b','hindu','hall']).map(k=>'L_'+k).filter(k=>K[k]);if(!L.length)continue;
       const k=L[0],r=K[k].userData.r*1.2;let ok=false,x=0,z=0;for(let t=0;t<48&&!ok;t++){const a=gates[wi%gates.length]+0.5+rnd()*0.8+(t>15?t*0.41:0),rr=(walls?R*1.08:R*0.6)+r*(1+t*0.025);x=c.x+Math.cos(a)*rr;z=c.z+Math.sin(a)*rr;ok=free(x,z,r*0.8)&&land(x,z);}
       if(ok){add(k,x,z,Math.atan2(c.x-x,c.z-z),{lv:0,s:k.startsWith('L_pc_')?1:1.2,pad:0.85});wi++;}}}
   // Wahrzeichen an ihrem historischen Ort (Moritz' Modelle), vor den Mauern
@@ -27765,6 +27969,7 @@ function openHelp(){showModal(`<h2>Steuerung und Regeln</h2><ul class="log">
   <li><span>Sieg</span>Herrschaft: 60 % der Provinzen im Napoleonischen Zeitalter oder alle Rivalen besiegt. Wirtschaft: 20.000 Gold. Kultur: 2.000 Punkte.</li></ul>`,[]);}
 function openLicenses(){showModal(`<h2>Lizenzen und Danksagung</h2><ul class="log">
   <li><span>Musik</span>Musik erzeugt mit MusicGen (Meta), CC-BY-NC 4.0. Nur nicht-kommerzielle Nutzung.</li>
+    <li><span>Pferd</span>Pferdemodell nach „1801005 - Ping Pong“ von Arty Lobster (sketchfab.com), CC BY 4.0, verändert.</li>
     <li><span>Geräusche</span>Schlachtgeräusche: Aufnahmen von freesound.org (über FSD50K), bearbeitet und gemischt. CC0 und CC-BY; Namensnennung: aaronsiler, Aiwha, AlbertTrepat, CGEffex, ERH, GabrielaUPF, iplanella, juskiddink, LG, LiamG_SFX, limbo63, MAJ061785, MaxDemianAGL, n_audioman, RICHERlandTV, Slave2theLight, SoundEffectsPodcast_com, soundmary, TheBuilder15, theuncertainman, tobyk, Tomlija, vitovsky1, Yap_Audio_Production, zimbot. Einzelnachweise: dev/docs/lizenzen_geraeusche.md im Repo.</li>
   <li><span>Klänge</span>Instrumentenklänge: FluidR3 GM Soundfont von Frank Wen, aufbereitet von midi-js-soundfonts, CC BY 3.0.</li>
   <li><span>Stimmen</span>Erzähler und Berater erzeugt mit XTTS (Coqui), nicht-kommerzielle Lizenz.</li>
@@ -28854,7 +29059,7 @@ function wetterVon(ti){   // Wetter einer Provinz in dieser Runde: fest je Runde
 }
 const eschVolk=(f,ti)=>{const F=S&&S.fac&&S.fac[f]||{};let g='';try{const c0=capitalOf(f),c=c0!=null&&c0>=0?c0:ti;if(facCul(f)==='indigen'&&c!=null&&!/azt|maya|taras|tlax/.test(facPid(f)||''))g={meso:'',anden:' inka',nordam:' irokesen'}[eschStil(c)]||'';}catch(e){}return{stamm:String(facPid(f)||F.people||f||'')+g,gewehr:!!F.gun};};   // für die Figuren der Völker Amerikas
 function eschBild(f,u){   // außerhalb Europas das Bild aus der Kampagne (dort hat jedes Volk seine eigenen), sonst die Schlachtkarten
-  try{return!u.v&&['cn','jp','sea','ind','afr','hab','ame','stp'].includes(CUL_ART(f))?PIC.unit(f,u.r,u.ep==null?0:u.ep,unitName(f,u.r,u.ep==null?0:u.ep),false)||undefined:undefined;}catch(e){return undefined;}
+  try{return(!u.v||!SP_IMGS.includes(u.v))&&['cn','jp','sea','ind','afr','hab','ame','stp'].includes(CUL_ART(f))?PIC.unit(f,u.r,u.ep==null?0:u.ep,unitName(f,u.r,u.ep==null?0:u.ep),false)||undefined:undefined;}catch(e){return undefined;}
 }
 const CUL_ART=f=>({habescha:'hab',chinesisch:'cn',koreanisch:'cn',japanisch:'jp',suedostasiatisch:'sea',khmer:'sea',suedost:'sea',indisch:'ind',indigen:'ame',afrikanisch:'afr',steppe:'stp'})[facCul(f)];
 function eschMusik(){   // Schlachtmusik nach Volk und Epoche; in der Antike bleiben die eigenen Stücke für Rom, Karthago, Kelten und Griechen
