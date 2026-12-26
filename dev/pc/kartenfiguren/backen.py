@@ -42,6 +42,6 @@ for f in sorted(glob.glob(FI + 'f2_*.json')):
     elif art.startswith('r_'):
         r = teil(k, 'reiten', 'reiten'); v = np.array([0, .62, -.05]); T = [(r[0] + v, r[1], [w + v for w in r[2]], *r[3:]), pf]
     else: T = [teil(k, 'stehen', 'gehen')]
-    if k in ('M3_ar_reiter', 'A2_numidisch'): v = np.array([0, 1.30, -.06]); schreibe(k + '_kam', [(r[0] + v, r[1], [w + v for w in r[2]], *r[3:]), teil('K_kamel', 'stehen', 'trab')])   # Kamelreiter
+    if k in ('M3_ar_reiter', 'A2_numidisch', 'A2_beduine', 'M4_tuareg'): v = np.array([0, 1.30, -.06]); schreibe(k + '_kam', [(r[0] + v, r[1], [w + v for w in r[2]], *r[3:]), teil('K_kamel', 'stehen', 'trab')])   # Kamelreiter
     schreibe(k, T); s += os.path.getsize(Z + k + '.json')
 print('Summe MB', round(s / 1e6, 1), 'Dateien', len(os.listdir(Z)))
