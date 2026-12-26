@@ -10,7 +10,7 @@ WAFFE = norm(np.array([-.53, -.72, -.46])); SN = norm(np.array([.66, -.57, -.49]
 BOGEN = norm(np.array([-.23, -.55, .80]))
 
 class Figur:
-    def __init__(s, ordner, rechts='schwert', links='schild', rasse='eu', muskel=0., art=None):
+    def __init__(s, ordner, rechts='schwert', links='schild', rasse='eu', muskel=0., art=None, kit=None):
         d = np.load(os.path.join(ordner, 'koerper_eu.npz')); s.names = list(d['names']); s.bones = list(d['bones']); W = d['W']; s.J = dict(zip(s.bones, d['J']))
         P0 = d['P']; P = P0.copy(); s.art = art; j_ = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'griff.json'); s.griff = json.load(open(j_)).get(art) if art and os.path.exists(j_) else None   # Lage der Waffe in der Faust (griff.py)
         for h in (rechts, links):
@@ -35,7 +35,7 @@ class Figur:
         def miene(P):   # Blick entschlossen: Brauenwulst innen tiefer, Oberlid gesenkt, Mundwinkel gerade (26.12.)
             e, m = s.G['auge'], s.G['mund']; x, y, z = np.abs(P[:, 0]), P[:, 1], P[:, 2]; v = ss(e[1] + .045, e[1] + .020, y); k = lambda cx, cz, rx, rz: np.exp(-((x - cx) / rx) ** 2 - ((z - cz) / rz) ** 2) * v
             P[:, 2] += -.0042 * k(.016, e[2] + .019, .016, .009) - .0022 * k(.034, e[2] + .017, .016, .007) - .0026 * k(e[0], e[2] + .0065, .016, .0045) + .0030 * k(.027, m[2] - .001, .010, .008); P[:, 1] -= .0016 * k(.020, e[2] + .015, .018, .007); return P
-        miene(s.bP); miene(s.hP)
+        miene(s.bP); miene(s.hP); s.form0 = np.random.default_rng(sum(ord(c) * (i + 7) for i, c in enumerate(kit or art or 'x')) % 9973); s.gesichtsform(s.form0, s.bP, s.hP)
     # Radius um senkrechte Achse (theta 0 = vorn, + = links)
     SK = None; marke = 255   # marke: Bitmaske der Looks, in denen neue Teile sichtbar sind (255 = immer)
     def richtig(s, m):
@@ -57,6 +57,16 @@ class Figur:
         return r
     def gew(s, P, k=6):
         d, i = s.tree.query(P, k=k); w = 1 / np.maximum(d, 1e-4) ** 2; w /= w.sum(1, keepdims=True); return (s.hW[i] * w[..., None]).sum(1)
+    def gesichtsform(s, rg, *netze, nase=1.):
+        """eigene Kopfform (26.12.): Nase, Kiefer, Kinn, Wangen, Lippen, Ohren je Figur und Look verschieden; die Augen bleiben"""
+        z_ = rg.normal(0, 1, 14).clip(-1.35, 1.35); z_[:4] *= nase; e, m, ns = s.G['auge'], s.G['mund'], s.G['nase']
+        for P in netze:
+            x, y, z = P[:, 0], P[:, 1], P[:, 2]; ax = np.abs(x); sg = np.sign(x); k_ = (z > 1.49); K = lambda cx, cy, cz, rx, ry, rz: np.exp(-((ax - cx) / rx) ** 2 - ((y - cy) / ry) ** 2 - ((z - cz) / rz) ** 2) * k_; d = np.zeros_like(P); n1 = K(0, ns[1], ns[2], .016, .020, .014); ru = K(0, ns[1] + .012, (ns[2] + e[2]) / 2 + .004, .010, .018, .014); fl = K(.013, ns[1] + .016, ns[2] - .002, .009, .012, .009)
+            d[:, 1] -= .0022 * z_[0] * n1 + (.0016 * z_[1] + .0004) * ru; d[:, 2] -= .0018 * z_[2] * n1; d[:, 0] += sg * .0020 * z_[3] * fl                                             # Nasenlänge, Höcker, Spitze, Flügel
+            ki = K(.052, .0, m[2] - .006, .024, .05, .024); d[:, 0] += sg * (.0042 * z_[4] + .0012) * ki; kn = K(0, m[1] + .006, m[2] - .036, .020, .022, .014); d[:, 1] -= (.0036 * z_[5] + .0012) * kn; d[:, 2] -= .0042 * z_[6] * K(0, m[1] + .010, m[2] - .040, .032, .04, .016)   # Kiefer, Kinn
+            d[:, 0] += sg * .0032 * z_[7] * K(.052, e[1] + .026, e[2] - .024, .016, .024, .012); wa = K(.040, m[1] + .032, m[2] + .014, .015, .022, .016); d[:, 0] -= sg * (.0030 * z_[8] + .0010) * wa; d[:, 1] += (.0022 * z_[8] + .0008) * wa                          # Jochbein, hohle Wange
+            d[:, 1] -= .0020 * z_[9] * K(0, m[1], m[2], .020, .014, .007); d[:, 2] += .0018 * z_[10] * K(.024, m[1] + .006, m[2], .010, .014, .007); d[:, 1] -= .0024 * z_[11] * K(.018, e[1] - .002, e[2] + .017, .020, .020, .008); d[:, 0] += sg * .0040 * max(z_[12], -.6) * K(.080, .005, e[2] - .012, .014, .03, .026); d[:, 0] += sg * .0022 * z_[13] * K(.055, .02, e[2] + .06, .03, .08, .04)
+            P += d
     def starr(s, b):
         def f(P): W = np.zeros((len(P), len(s.bones))); W[:, s.bones.index(b)] = 1; return W
         f.knochen = b; return f

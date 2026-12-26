@@ -546,3 +546,5 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - Anschlag der Muskete neu (griff.py): Kolben an Schulter, Wange am Schaft
 ## v404
 - Figuren: haltung.py (Zusatzknochen Waffe/Sehne/Pfeil), welt.py, Pferd aus Skulptur (CC BY), Mienen, weltPaket im Kern; Kampagne: Truppen, Großbauten und Ereignisse für Asien, Afrika, Amerika, Orient (Test welt_t). iPad nicht getestet.
+## v405
+- v405: Anatomie (Hals, Schultern, Nasen, Gewehrhaltung), Tiere und Gangarten neu, Brände in der Belagerung (Bresche und Mauertreffer zünden Häuser an), Epoche 4 ohne Lücken bei Ereignissen und Sondertruppen
