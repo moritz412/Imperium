@@ -609,3 +609,9 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - Trittspuren bleiben liegen (2000 Flecken, am Hang ausgerichtet); Stadtbäume je Weltgegend
 ## v431
 - Stadtbild im Reich schärfer
+
+## v432 (27.12.2026, nachts)
+- Belagerte Städte sind keine Kreise mehr: gewachsene Städte haben ungleiche Umrisse, krumme Straßen und einen unregelmäßigen Markt; geplante (Rom, China) sind eckig mit Achsenstraßen. Jede Provinz behält ihren Grundriss (`gel.mauer.form`, `plan`).
+- Wege in der Stadt und außen um Bastionen über ein Raster mit Kostenfeldern (`raster`, `o.gasse`, `o.aussen`) statt Regeln. Punktprobe innen: vorher 158 von 3.200 Wegen steckengeblieben, jetzt 4.
+- Fußvolk des Spielers darf auf die Mauer.
+- Tore der Sternfestung halten 1,9-fach, weil Angreifer jetzt zuverlässig um die Bastionen kommen.
