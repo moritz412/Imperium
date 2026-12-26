@@ -430,3 +430,6 @@ Fokus Europa → durch die Epochen → Nebenschauplätze. Bilder selbst generier
 - **Mit PC malen:** antike Fassungen der Familien-/Hofszenen (fam_*_a1, ev_verschwoerung_a1, ev_steuerstreik_a1); bis dahin Ersatz über `ANTIK` in imperium.html.
 
 - **Warten auf Freigabe (26.12.):** `docs/konzept_wirtschaft2.md` (geführter Einstieg, Viertel, Ruf und Erbe) und `docs/konzept_burgen_truppen.md` (Grundrisse, Truppen, Kollision). Offen und noch nicht begonnen: Statthalter-Auswahl mit Porträts, Region aufräumen, unscharfes Stadtbild im Überblick.
+
+- **Feedback Moritz 26.12. abends (offen):** Bäume in Schlacht und Karte abgefallen; Städte und Belagerungsgerät wie Playmobil; Feuer flach, soll räumlich sein; Mauer nur auf einer Seite, soll von mehreren Seiten angreifbar sein, unterschiedliche Befestigungsgrade; Feldlager ohne Rundumwall; Belagerungsgerät in der Kampagne gezielt wählen statt automatisch; Trailer: ein Sprecher („Dann marschieren sie“), „Schreibe deine Geschichte“ zieht das letzte Wort, Städtewischer am Anfang ersetzen; Statthalter-Bilder, Region, unscharfes Stadtbild. **Reihenfolge: `docs/konzept_grafik2.md`.** Moritz: „Entscheide frei selbst, wie du abarbeiten möchtest.“
+- Moritz bestätigt: neue Truppenbewegung (v418) „sehr gelungen“, Leistung „so gut“, dass grafisch mehr geht.
