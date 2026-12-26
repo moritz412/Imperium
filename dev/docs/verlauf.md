@@ -603,3 +603,5 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - Region und Statthalterwahl aufgeräumt
 ## v428
 - Planare Spiegelung für Fluss, Meer und Wassergraben: 512×320, jedes zweite Bild, ohne Soldaten und Gelände, nur Stufe Hoch, fällt mit dem Nachbild weg
+## v429
+- Gassenleben und Fassaden, Computer greift in zwei Keilen an; gemessen (Computer gegen Computer, Angreifer 1,5-fach): Grad 2 vier von fünf gewonnen, Grad 3 eine von fünf, Grad 4 und Sternfestung keine

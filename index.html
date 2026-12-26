@@ -2813,6 +2813,8 @@ const torL=()=>WA.L.find(q=>q.id===0||q.k===0);   // das Haupttor
 const wandD=(z,x)=>{if(!RI)return WA.s*z-WA.z0;RI.at(x,z);return _wgd;},wandZ=d=>WA.s*(d+WA.z0),wandS=(x,z)=>{if(!RI)return x;RI.at(x,z);return _wgs;},dS=(a,b)=>RI?RI.wrapS(a-b):a-b;
 const qx=(q,d,l)=>RI?q.x+q.nx*d+q.tx*(l||0):q.x+(l||0),qz=(q,d,l)=>RI?q.z+q.nz*d+q.tz*(l||0):wandZ(d),qs=q=>RI?q.s:q.x,qf=q=>RI?q.f:WA.s>0?PI:0;
 if(RI){RI.torN=()=>{let b=1e9;for(const i of RI.tor){const d=dS(_wgs,i*RI.seg);if(Math.abs(d)<Math.abs(b))b=d;}return b;};RI.damm=()=>Math.abs(RI.torN())<4.6;}   // nach RI.at: Abstand zum nächsten Tor entlang der Mauer
+// Führung des Computers im Ring: der Hauptstoß geht aufs Haupttor, bei großem Heer ein zweiter Keil aufs nächste Nebentor (geballt statt überall ein bisschen)
+if(RI)RI.keil=u=>{const T=[...RI.tor].map(i=>RI.wrapS(i*RI.seg)).sort((a,b)=>Math.abs(a)-Math.abs(b)),n=U.filter(v=>v.side===angr()&&!v.def.reit&&!v.art&&!v.fern).length;if(T.length<2||n<6)return 0;return u.i%3===2?T[1+GSAAT%(T.length-1)]:0;};
 function wandReset(){const sch=Math.max(0,Math.min(1,+GEL.mauer.schaden||0));WA.o.length=0;WA.towU=WA.towQ=null;for(const q of WA.L){q.hp=q.max*(1-sch*.6);q.offen=q.leiter=false;q.stein=0;}if(WA.neu)WA.neu(null);if(sch>=.75)wandOffen(RI?WA.L.find(q=>q.id===2):WA.L[sch>.9?1:5]);}
 function wandOffen(q){if(q.offen)return;if(!q.k&&phase==='schlacht')setTimeout(()=>{if(!abbauT)augenblick('tor',q.x);},250);q.offen=true;q.hp=0;q.leiter=false;for(let i=WA.o.length-1;i>=0;i--)if(WA.o[i].q===q)WA.o.splice(i,1);WA.o.push({q,x:q.x,s:qs(q),hw:q.k?5.2:2.9,art:q.k?'bresche':'tor'});if(WA.neu)WA.neu(q);if(phase==='schlacht'&&STADTWAND&&STADTWAND.userData.zuend){STADTWAND.userData.zuend(q.x,3,q.z);STADTWAND.userData.zuend(-q.x*.6+20,16,q.z);}}
 function wandLeiter(q,turm){if(q.offen||q.leiter)return;ereignis('leiter',qx(q,-2),qz(q,-2));q.leiter=true;if(turm)WA.towQ=q;WA.o.push({q,x:q.x,s:qs(q),hw:turm?2.6:3.4,art:'leiter',turm:!!turm});if(WA.neu)WA.neu(q);}
@@ -4072,7 +4074,7 @@ function umweltBauen(g){   // je Gefecht neu: Bodenkarte und Bäume zurücksetze
     }
     for(const f of FUSS){umHide(f[0],f[1],f[2]);umPaint(f[0],f[1],f[2]+1.6);}
   }
-  if(WA){umHide(0,0,0,(px,pz)=>wandD(pz,px)>-9);if(RI){for(let x=-70;x<=70;x+=8)for(let z=-62;z<=62;z+=8)if(wandD(RI.cz+z,RI.cx+x)>1)umPaint(RI.cx+x,RI.cz+z,8);}else for(let i=-6;i<=6;i++)for(let j=0;j<11;j++)umPaint(i*9,wandZ(4+j*9),9);}
+  if(WA){umHide(0,0,0,(px,pz)=>wandD(pz,px)>-9);if(RI){for(let x=-70;x<=70;x+=8)for(let z=-62;z<=62;z+=8)if(wandD(RI.cz+z,RI.cx+x)>1)umPaint(RI.cx+x,RI.cz+z,8);for(const i of RI.tor)for(let d=2;d<70;d+=3){const w=Math.sin(d*.07+i)*d*.10,p=RI.pos(i*RI.seg+w,-d);if(Math.abs(p[1])<HZ-8)umPaint(p[0],p[1],3.6+Math.max(0,5-d*.2));}}else for(let i=-6;i<=6;i++)for(let j=0;j<11;j++)umPaint(i*9,wandZ(4+j*9),9);}
   lagerBauen(g);
   if(FLU)umHide(0,0,0,(px,pz)=>Math.abs(pz-flussZ(px))<FLHW+2.5);   // keine Bäume, Büsche, Steine im Flussbett
   for(const k in UMW)UMW[k].m.instanceMatrix.needsUpdate=true;
@@ -5242,7 +5244,7 @@ function festungTick(dt,ab){   // Türme schießen, solange jemand die Stadt ver
   const fe=WA.fest;if(!ab.length)return;const feind=U.filter(v=>v.side===angr()&&!gone(v)&&v.state!=='wartet'&&!v.ank);
   const tb=!fe.turm&&!WA.nz;   // v420: auch einfache Steintürme sind besetzt, aber dünn
   if(fe.turm==='schuetzen'||fe.turm==='geschuetz'||tb)for(const t of WA.TU){t.z-=dt;if(t.z>0)continue;const F=fe.turm==='schuetzen'||tb?ECHT_FERN.pfeil:GEL.mauer.ep>=3?ECHT_FERN.kanone:ECHT_FERN.bolzen,re=fe.turm==='schuetzen'?78:tb?62:170;let b=null,bd=re;for(const v of feind){const dd=wandD(v.cz,v.cx);if(dd>-1.5)continue;const d=(RI?Math.hypot(v.cx-t.x,v.cz-t.q.z):Math.hypot(v.cx-t.x,dd))-(fe.turm==='geschuetz'&&(v.art||v.ele)?60:0);if(d<bd){bd=d;b=v;}}
-    if(!b){t.z=1.2;continue;}t.z=tb?5+Math.random()*2.5:fe.turm==='schuetzen'?3.2+Math.random()*1.4:F.typ==='kanone'?17+Math.random()*6:11+Math.random()*4;for(let k=0;k<(fe.turm==='schuetzen'?2:1);k++)turmSchuss(t,F,ab[0],b);}
+    if(!b){t.z=1.2;continue;}t.z=tb?5+Math.random()*2.5:fe.turm==='schuetzen'?(3.2+Math.random()*1.4)*(RI?2.1:1):F.typ==='kanone'?17+Math.random()*6:11+Math.random()*4;for(let k=0;k<(fe.turm==='schuetzen'?2:1);k++)turmSchuss(t,F,ab[0],b);}
   const bsch=Math.max(0,Math.min(1,+GEL.mauer.schaden||0));   // 25.12.: beschossene Bastionen verlieren Geschütze (ab halber Zerstörung eins, ab 80 % beide) und laden langsamer nach
   for(const t of WA.BA){t.z-=dt;if(t.z>0||!ab.length||bsch>=.8||bsch>=.5&&t===WA.BA[0])continue;let b=null,bd=150;for(const v of feind){const dd=wandD(v.cz,v.cx);if(dd>-6)continue;const d=RI?Math.hypot(v.cx-t.x,v.cz-t.zz):Math.hypot(v.cx-t.x,dd-t.d);if(d<bd){bd=d;b=v;}}if(!b){t.z=2;continue;}t.z=(22+Math.random()*8)*(1+bsch*1.2);turmSchuss(t,ECHT_FERN.kanone,ab[0],b);}   // Geschütze auf den Bastionen (v372)
   WA.feT=(WA.feT||0)-dt;if(WA.feT>0)return;WA.feT=1;const treff=(v,n,w,m)=>{for(let k=0,c=0;k<n*4&&c<n;k++){const id=v.occ[(Math.random()*v.np)|0];if(id<0||sSt[id]>S_KAMPF)continue;c++;sHP[id]-=w;spritzer(sX[id],sZ[id],0,-WA.s,3);ereignis('treffer_fern',sX[id],sZ[id]);if(sHP[id]<=0)sterbeDir(id,0,WA.s,ab[0]||v,1);}v.morale-=m;};
@@ -6809,7 +6811,7 @@ function sturmKI(u){   // Führung im Sturm; true = Einheit ist versorgt, false 
     // Aufgaben verteilen: erst Tor, dann Leitern neben dem Tor; stehen schon zwei Zugänge offen, dorthin
     const bel=q=>U.filter(v=>v!==u&&v.side===u.side&&v.wA===q&&!gone(v)).length,ziele=WA.L.filter(q=>!q.bas&&!q.offen&&!q.leiter&&(q.k?WA.lad&&(RI?Math.min(...[...RI.tor].map(i=>Math.abs(dS(q.s,i*RI.seg))))<RI.seg*2.2:Math.abs(q.k)<3):true)&&!bel(q));
     if(!torL().offen&&!bel(torL())&&auf&&sturmBefehl(u.i,torL()))return true;   // das Tor bleibt wichtig: nur dort kommen Reiter durch
-    if(WA.o.length<(RI?5:3)&&ziele.length&&(!frei||WA.lad&&WA.o.length<(RI?4:2))){const we=q=>(RI?Math.abs(dS(wandS(u.cx,u.cz),q.s)-(((u.i*7)%5)-2)*34):Math.abs(q.x-u.cx))-(q.k?0:14);ziele.sort((p,q)=>we(p)-we(q));if(sturmBefehl(u.i,ziele[0]))return true;}
+    if(WA.o.length<(RI?5:3)&&ziele.length&&(!frei||WA.lad&&WA.o.length<(RI?4:2))){const we=q=>(RI?Math.abs(dS(q.s,RI.keil(u)))*1.4+Math.abs(dS(wandS(u.cx,u.cz),q.s))*.15:Math.abs(q.x-u.cx))-(q.k?0:14);ziele.sort((p,q)=>we(p)-we(q));if(sturmBefehl(u.i,ziele[0]))return true;}
     if(!auf){if(!u.hasDest&&wandD(u.cz,u.cx)<-34){if(RI){RI.pos(_wgs,-26);u.destX=_wgx;u.destZ=_wgz;}else{u.destX=Math.max(-40,Math.min(40,u.cx));u.destZ=wandZ(-26);}u.hasDest=true;u.run=false;}return true;}
     return false;
   }
@@ -7765,9 +7767,17 @@ const STADTWAND=(function(){
         x0+=Bw[b]*ws;}
       y0+=hh;}
     g.putImageData(im,cx*SK,cy*SK);};
-  const fenster=(x,y,w,h,bo,laden)=>{if(bo){g.fillStyle='rgba(235,225,200,.55)';g.beginPath();g.arc(x+w/2,y+w/2,w/2+3,PI,0);g.fill();ro(x-3,y+w/2,w+6,h-w/2+3,'rgba(235,225,200,.55)');g.fillStyle='#1d1814';g.beginPath();g.arc(x+w/2,y+w/2,w/2,PI,0);g.fill();ro(x,y+w/2,w,h-w/2,'#1d1814');}
-      else{ro(x-3,y-3,w+6,h+6,'rgba(228,216,190,.6)');ro(x,y,w,h,'#1f1a16');if(nz){ro(x+w/2-1,y,2,h,'rgba(200,190,170,.7)');ro(x,y+h*.45,w,2,'rgba(200,190,170,.7)');}}
-      ro(x-4,y+h+2,w+8,4,'rgba(60,46,32,.45)');if(laden){ro(x-w*.55,y,w*.45,h,laden);ro(x+w*1.1,y,w*.45,h,laden);}},
+  const fenster=(x,y,w,h,bo,laden)=>{const pf=()=>{if(bo){g.beginPath();g.arc(x+w/2,y+w/2,w/2,PI,0);g.lineTo(x+w,y+h);g.lineTo(x,y+h);g.closePath();}else{g.beginPath();g.rect(x,y,w,h);}};
+      if(bo){g.fillStyle='rgba(235,225,200,.55)';g.beginPath();g.arc(x+w/2,y+w/2,w/2+3,PI,0);g.fill();ro(x-3,y+w/2,w+6,h-w/2+3,'rgba(235,225,200,.55)');}else ro(x-3,y-3,w+6,h+6,'rgba(228,216,190,.6)');
+      pf();g.fillStyle='#1f1a16';g.fill();g.save();pf();g.clip();   // Laibung mit Schatten, Sprossen oder Butzen, oft ein halb offener Laden
+      const zu=zf(),L2=laden||['#6a5236','#5d4a33','#66583f','#574434'][(zf()*4)|0],brett=(a,b)=>{ro(a,y,b,h,L2);for(let q=4;q<b;q+=5)ro(a+q,y,1,h,'rgba(20,14,8,.4)');for(const q of[.2,.78])ro(a,y+h*q,b,3,'rgba(24,17,10,.55)');};
+      if(nz){for(let q=0;q<=3;q++)ro(x+w*q/3-1,y,2,h,'rgba(206,196,176,.75)');for(let q=1;q<4;q++)ro(x,y+h*q/4-1,w,2,'rgba(206,196,176,.75)');const l=g.createLinearGradient(x,y,x+w,y+h);l.addColorStop(0,'rgba(150,170,185,.34)');l.addColorStop(.5,'rgba(120,140,155,.05)');g.fillStyle=l;g.fillRect(x,y,w,h);}
+      else if(W.ep>=1&&!ori&&!holz&&zu<.5){g.strokeStyle='rgba(120,112,92,.6)';g.lineWidth=1.1;for(let q=-h;q<w+h;q+=7){g.beginPath();g.moveTo(x+q,y);g.lineTo(x+q+h,y+h);g.moveTo(x+q+h,y);g.lineTo(x+q,y+h);g.stroke();}ro(x+w/2-1.5,y,3,h,'#4a3826');}
+      else if(ori&&zu<.6){for(let q=3;q<w;q+=5)ro(x+q,y,1.6,h,'rgba(120,92,58,.75)');for(let q=3;q<h;q+=6)ro(x,y+q,w,1.4,'rgba(120,92,58,.75)');}
+      else if(zu<.86)ro(x+w/2-1.5,y,3,h,'rgba(92,70,46,.9)'),ro(x,y+h*.42,w,3,'rgba(92,70,46,.9)');
+      if(zu>.72&&!nz)brett(x,w*(zu>.9?1:.46));const s=g.createLinearGradient(0,y,0,y+h*.5);s.addColorStop(0,'rgba(8,6,4,.75)');s.addColorStop(1,'rgba(8,6,4,0)');g.fillStyle=s;g.fillRect(x,y,w,h*.5);g.restore();
+      if(!nz&&!ori&&zf()<.4){for(const a of[x-w*.5-3,x+w+3]){ro(a,y,w*.5,h,L2);for(let q=4;q<w*.5;q+=5)ro(a+q,y,1,h,'rgba(20,14,8,.4)');ro(a,y+h,w*.5,3,'rgba(30,20,12,.4)');}}
+      ro(x-4,y+h+2,w+8,4,'rgba(60,46,32,.45)');if(laden&&nz){ro(x-w*.55,y,w*.45,h,laden);ro(x+w*1.1,y,w*.45,h,laden);}},
     tuer=(x,y,w,h,bo)=>{if(bo){g.fillStyle='#2a1e14';g.beginPath();g.arc(x+w/2,y+w/2,w/2,PI,0);g.fill();ro(x,y+w/2,w,h-w/2,'#2a1e14');}else ro(x,y,w,h,'#2d2016');ro(x+3,y+(bo?w/2:3),w-6,h-(bo?w/2:3),'#4a3624');ro(x+w/2-1,y+(bo?w/2:3),2,h,'#2a1e14');};
   const holzwerk=(cx,cy,st,r)=>{g.strokeStyle='#4b3725';g.lineWidth=9;const L=(a,b,c,d)=>{g.beginPath();g.moveTo(cx+a,cy+b);g.lineTo(cx+c,cy+d);g.stroke();};for(const y of[4,st,D-6])L(0,y,D,y);for(let k=0;k<=5;k++)L(k*D/5,0,k*D/5,D);g.lineWidth=7;for(let k=0;k<5;k++)if((k+r)%2===0){L(k*D/5,st,(k+1)*D/5,4);L(k*D/5,D-6,(k+1)*D/5,st);}};
   for(let k=0;k<8;k++){const cx=(k%4)*D,cy=(k>>2)*D,vor=k>3,t=['#d9cdb4','#cfc0a2','#e0d6c0','#c9b795'][k%4];
@@ -8007,7 +8017,7 @@ const STADTWAND=(function(){
       .replace('#include <color_fragment>','#include <color_fragment>\n{float gr=sn1(vNw.xz*.35+vNw.y*.21)*.6+sn1(vNw.xz*1.7+vNw.yy*1.3)*.4;diffuseColor.rgb*=.86+.28*gr;'+(schnee?'float up=smoothstep(.30,.62,vNn.y+(gr-.5)*.35);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.80,.85,.93),up*.92);':nassW?'diffuseColor.rgb*=.70;':'')+'}')
       .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n'+(nassW?'roughnessFactor=mix(.62,.30,smoothstep(.3,.9,vNn.y));':''))
       .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
-{vec3 gl=vec3(0.);for(int i=0;i<12;i++){float a=smoothstep(0.,14.,uTb-uBrf[i].w);if(a<=0.)continue;vec3 v=uBrf[i].xyz-vNw;float d2=dot(v,v);gl+=vec3(1.,.40,.11)*a*(.86+.14*sin(uTb*9.+float(i)*2.))*(.35+.65*max(0.,dot(normalize(v),vNn)))/(1.+d2*.022);}totalEmissiveRadiance+=diffuseColor.rgb*gl*${NACHT?'1.9':'.75'};}
+{vec3 gl=vec3(0.);for(int i=0;i<12;i++){float a=smoothstep(0.,14.,uTb-uBrf[i].w);if(a<=0.)continue;vec3 v=uBrf[i].xyz-vNw;float d2=dot(v,v);gl+=vec3(1.,.40,.11)*a*(.86+.14*sin(uTb*9.+float(i)*2.))*(.35+.65*max(0.,dot(normalize(v),vNn)))/(1.+d2*.022);}totalEmissiveRadiance+=diffuseColor.rgb*(gl*${NACHT?'1.9':'.75'}+vec3(${NACHT?'.0':'.055,.058,.066'})); }
 ${NACHT?"{vec3 z=floor(vNw/vec3(2.6,2.7,2.6)+.37);float h=fract(sin(dot(z,vec3(12.9898,78.233,37.719)))*43758.5453),l=dot(texture2D(map,vUv).rgb,vec3(1.));totalEmissiveRadiance+=vec3(1.,.34,.07)*step(.66,h)*smoothstep(.255,.285,l)*(1.-smoothstep(.36,.44,l))*(.55+.75*fract(h*31.));}":''}`);};m.material.customProgramCacheKey=()=>'stadt3'+(NACHT?1:0)+(schnee?1:0)+(nassW?1:0);
   const brfSetzen=K=>{K.filter(q=>q[5]<1e5).slice(-12).forEach((q,i)=>BRF[i].set(q[0],q[1]+q[4]+2.5,q[2],q[5]));};m.userData.hang0=HANG0;
   // Trefferpunkt auf der Feldseite der Mauer für verirrte Kanonenkugeln
@@ -8054,6 +8064,15 @@ float ab=sin(p.x*.31+sin(p.y*.23)*2.)*sin(p.y*.27+sin(p.x*.19)*2.)*.5+.5;vec3 hc
       const heu=(x,z)=>{for(let k=0;k<4;k++)B.zyl(1.15-k*.27,.95-k*.27,.55,x+(rn()-.5)*.2,yb+.27+k*.5,z+(rn()-.5)*.2,k%2?0xa8904e:0x9a8244,0,rn()*3,0,9);B.kasten(.06,1.8,.06,x+1.0,yb+1.0,z,DUNKEL,0,0,.35);};
       const stapel=(x,z)=>{for(let r=0;r<4;r++)for(let k=0;k<6-r;k++)B.zyl(.16,.16,1.5,x,yb+.17+r*.28,z+(k-(5-r)/2)*.33,k%3?0x7a5a38:0x6a4c30,0,0,PI/2,8);};
       const trog=(x,z)=>{B.kasten(.8,.7,2.4,x,yb+.35,z,STEIN);B.kasten(.56,.02,2.1,x,yb+.705,z,0x34474a);B.kasten(.22,1.5,.22,x+.5,yb+.75,z-1.3,STEIN);};
+      if(RI&&RI.box){const N=[...RI.box].filter(b=>b.hb>1.9&&b.ht>1.9),MARK=[0x8a4a33,0x9a7448,0x6d6a52,0x7d3a2c,0xa08c62,0x4f5a55];let n=0;   // vor den Häusern: Vordächer, Bänke, Kisten, Krüge, Leitern, Holz; über den Gassen Wäsche
+        for(const b of N){if(n>150)break;const q=rn();if(q>.72)continue;n++;const ry=Math.atan2(b.s,b.c),vx=b.s,vz=b.c,wx=b.c,wz=-b.s,P=(l,v)=>[b.x+wx*l+vx*(b.ht+v),b.z+wz*l+vz*(b.ht+v)],l=(rn()-.5)*b.hb*1.1;
+          if(q<.20){const w=1.6+rn()*1.2,[x,z]=P(l,.62),f=pk(MARK);B.kasten(w,.05,1.35,x,yb+2.42,z,f,.24,ry,0);const[x2,z2]=P(l,1.28);B.kasten(w,.20,.03,x2,yb+2.16,z2,f,0,ry,0);for(const u of[-1,1]){const[a,c]=P(l+u*(w/2-.08),1.2);B.kasten(.07,2.2,.07,a,yb+1.1,c,DUNKEL);}const[x3,z3]=P(l,.55);B.kasten(w*.8,.85,.6,x3,yb+.42,z3,HOLZ,0,ry,0);for(let k=0;k<4;k++){const[a,c]=P(l+(k-1.5)*w*.18,.55);B.zyl(.12,.14,.22,a,yb+.96,c,pk([0x9a5a3a,0x7f6a48,0xa08c46]),0,0,0,7);}}
+          else if(q<.34){const[x,z]=P(l,.42);B.kasten(1.5,.08,.38,x,yb+.46,z,HOLZ,0,ry,0);for(const u of[-1,1]){const[a,c]=P(l+u*.6,.42);B.kasten(.1,.44,.32,a,yb+.22,c,DUNKEL,0,ry,0);}}
+          else if(q<.50){for(let k=0;k<2+rn()*3;k++){const[x,z]=P(l+(k-1)*.62,.42+rn()*.2);rn()<.5?B.kasten(.55,.5,.5,x,yb+.25,z,pk([HOLZ,DUNKEL]),0,ry+(rn()-.5)*.4,0):(B.zyl(.17,.25,.38,x,yb+.19,z,0x9a5a3a,0,0,0,9),B.zyl(.25,.12,.26,x,yb+.51,z,0x9a5a3a,0,0,0,9));}}
+          else if(q<.58){const[x,z]=P(l,.55);for(const u of[-.24,.24])B.kasten(.07,3.6,.07,x+wx*u,yb+1.75,z+wz*u,HOLZ,-.24,ry,0);for(let k=1;k<9;k++){const v=k*.4;B.kasten(.48,.05,.05,x-vx*(v-1.75)*.24,yb+v,z-vz*(v-1.75)*.24,DUNKEL,0,ry,0);}}
+          else for(let r2=0;r2<3;r2++)for(let k=0;k<5-r2;k++){const[x,z]=P(l+(k-(4-r2)/2)*.25,.42);B.zyl(.12,.12,.75,x,yb+.13+r2*.21,z,k%3?0x7a5a38:0x6a4c30,PI/2,ry,0,6);}}
+        for(let k=0;k<16;k++){const a=RI.stra[k%RI.stra.length],q=RI.PR+9+rn()*24,mx=RI.cx+Math.sin(a)*q,mz=RI.cz-WA.s*Math.cos(a)*q,ex=Math.cos(a),ez=WA.s*Math.sin(a),h0=yb+4.3+rn()*.8;if(RI.haus(mx+ex*(RI.SB+.6),mz+ez*(RI.SB+.6),0)<=0||!RI.box.some(b=>Math.hypot(b.x-mx-ex*(RI.SB+3),b.z-mz-ez*(RI.SB+3))<4)||!RI.box.some(b=>Math.hypot(b.x-mx+ex*(RI.SB+3),b.z-mz+ez*(RI.SB+3))<4))continue;const ry=Math.atan2(-ez,ex);   // Wäscheleine von Haus zu Haus
+          B.kasten(RI.SB*2+.4,.025,.025,mx,h0,mz,0x8a7a58,0,ry,0);for(let j=0;j<6;j++){const l=(j-2.5)*RI.SB*.31,hh=.5+rn()*.6;B.kasten(.55+rn()*.4,hh,.025,mx+ex*l,h0-hh/2,mz+ez*l,pk([0xc9bda0,0xb8a988,0x8a5a44,0x6d7a80,0xd3c8ac]),(rn()-.5)*.2,ry,0);}}}
       if(RI)for(const s of[-1,1])for(let k=-3;k<=3;k++){const z=RI.cz+k*3.7,x=RI.cx+s*(Math.sqrt(Math.max(1,(RI.PR+2.4)**2-(k*3.7)**2)));let st=false;for(const b of RI.stra){const q=Math.atan2(x-RI.cx,-WA.s*(z-RI.cz));if(Math.abs(Math.atan2(Math.sin(q-b),Math.cos(q-b)))*RI.PR<RI.SB+1.8)st=true;}if(st)continue;const q=rn();q<.5?stand(x,z,s):q<.7?karren(x,z,1):q<.85?fass(x,z):heu(x,z);}
       else for(const s of[-1,1]){let d=9+rn()*5;while(d<88){const x=s*(49.6+rn()*1.6),z=wandZ(d),r=rn();if(r<.38){stand(x,z,s);d+=5.5;}else if(r<.52){karren(x,z,dz*(rn()<.5?-1:1));d+=5;}else if(r<.70){const n=2+Math.floor(rn()*4);for(let k=0;k<n;k++)fass(x+(rn()-.5)*1.6,z+k*.95-n*.4);d+=4;}else if(r<.82){heu(x,z);d+=3.6;}else if(r<.92){stapel(x,z);d+=3.5;}else{trog(x,z);d+=4;}d+=1+rn()*5;}}
       const m=B.netz();m.castShadow=m.receiveShadow=true;scene.add(m);}
@@ -17043,6 +17062,7 @@ const RUL_TRAITS={
 // v426 (24.12.): Sternfestungen mit Bastionen ringsum; Mauern, Dächer und Fachwerk mit Relief; Schnee auf Dächern, Pfützen bei Regen, Brände beleuchten die Häuser; echte Bäume in den Gärten
 // v427 (24.12.): Statthalter mit Gesicht wählen; Regionen aufgeräumt: erst Statthalter und eigene Städte, dann fremde Orte und fehlende Waren
 // v428 (24.12.): Wasser spiegelt Himmel, Berge, Bäume und Mauern (höchste Grafikstufe); mehr Staub und Rauch
+// v429 (24.12.): Städte belebter: Fenster mit Sprossen und Läden, Vordächer, Bänke, Kisten, Wäscheleinen, Wege zu den Toren; der Computer stürmt geballt; Türme schießen langsamer
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
