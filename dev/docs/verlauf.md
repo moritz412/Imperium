@@ -578,3 +578,5 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - Rückmeldung Moritz 26.12. abends: recruit(REKR), gwListe/gwTafel, HALTEN, RW (Reichweite), F.voll, fernKI kommt/weit, HALT nach Beschuss
 ## v416
 - v416: Zielmarken je Truppe (ZM) mit Weglinie, Knopf Drehen (festF), RW-Abbaufehler aus v415 behoben, antike Ersatzbilder (ANTIK). iPad nicht getestet.
+## v417
+- v417: Feldangriff auf ein Heer (feldAngriff, FELDK), Hinweis Umland geplündert (brandGrund), Marken-Fehler hält die Schlacht nicht mehr an, Stadtboden ohne Sturm mit Pflaster, kein Wald vor der Mauer, Verstärkung umgeht die Stadt. iPad nicht getestet.
