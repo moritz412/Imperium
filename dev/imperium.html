@@ -33930,8 +33930,7 @@ var STB={belagern:'belagern',fest:'lager',hinter:'lauer',gewalt:'gewalt'};
    else for(const da of[-.6,-.42,.42,.6]){const w=w0+da,[x,z]=pt(w,cityR+.17);if(sieht(x,z))mkM('art_kan',.055,x,z,blick(w)+Math.PI);}};}
 {const _s=startSiege;startSiege=function(){const r=_s.apply(this,arguments);if(r)try{syncMarks();needRender=5;}catch(e){}return r;};}
 /* ===================== Festung ringsum und Belagerungsgerät nach Wahl (v423, Wunsch Moritz 26.12.) ===================== */
-// Sternfestungen ab der Frühen Neuzeit behalten vorerst die Front mit Bastionen und Laufgräben
-const ringGeht=m=>m.ep<=2||!!m.stil||m.art==='holz'?1:0;
+const ringGeht=m=>1;
 function festGrad(ti,m){try{const w=Math.max(0,S.prov[ti].b.walls||0),n=Object.keys(m.fest||{}).length,l=lvlOf(ti);return Math.max(1,Math.min(4,Math.max(w,l>=3||isCapP(ti)?2:1)+(n>=2?1:0)));}catch(e){return 1;}}
 const SGER={lad:{n:'Sturmleitern',m:'sg_leiter',r:()=>1,d:'Fußvolk steigt über die Mauer'},ram:{n:'Rammbock',m:'ramme',r:f=>f.graben==='wasser'?2:1,d:'bricht das Tor auf'},tow:{n:'Belagerungsturm',m:'sg_turm',r:f=>f.graben?3:2,d:'bringt viele Männer geschützt nach oben'},bat:{n:'Batterie',m:'art_kan',r:()=>1,d:'schießt Breschen'}};
 function sgListe(ti){const f=festVon(ti),w=S.prov[ti].b.walls||0;return ep()>=3?['lad','bat']:['lad','ram'].concat(w>=2&&f.graben!=='wasser'?['tow']:[]);}
