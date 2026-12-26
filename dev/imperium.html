@@ -10103,9 +10103,9 @@ const LVL_ART=['','ein','ein','eine','eine','eine'],LVL_ZU=['','zum','zum','zur'
 const LVL_NEEDS=[[],[],
   [{id:'kleid',g:['tuch'],k:0.3,n:'Kleidung (Tuch)',b:'Schäferei und Weberei'},{id:'geschirr',g:['keramik'],k:0.2,n:'Geschirr',b:'Töpferei'}],
   [{id:'trank',g:['wein','bier','met'],k:0.3,n:'Wein, Bier oder Met',b:'Weingut, Brauerei oder Imkerei und Metsiederei'},{id:'werkzeug',g:['werkzeug','metall'],k:0.15,n:'Werkzeug',b:'Mine, Schmelze und Werkzeugschmiede'}],
-  [{id:'moebel',g:['moebel'],k:0.2,n:'Möbel',b:'Holzfäller und Tischlerei'},{id:'schmuck',g:['schmuck'],k:0.15,n:'Schmuck',b:'Gold- oder Silbermine und Goldschmied'},{id:'buecher',g:['schreib'],k:0.12,n:'Bücher (Schreibstoff)',b:'Schreibstube, später Papiermühle und Druckerei'},
+  [{id:'moebel',g:['moebel'],k:0.2,n:'Möbel',b:'Holzfäller und Tischlerei'},{id:'schmuck',g:['schmuck','edel','bernstein'],k:0.15,n:'Schmuck',b:'Gold- oder Silbermine und Goldschmied'},{id:'buecher',g:['schreib'],k:0.12,n:'Bücher (Schreibstoff)',b:'Schreibstube, später Papiermühle und Druckerei'},
    {id:'glas',g:['glas'],k:0.12,n:'Glas',b:'Glashütte an Küste oder Fluss',ep:1},{id:'kolonial',g:['zucker','kaffee','tabak','gewuerz'],k:0.15,n:'Kolonialwaren',b:'Plantagen in den Tropen oder Handel',ep:3}],
-  [{id:'fern',g:['seide','weihrauch','purpur','bernstein','gewuerz','zucker','pelz'],k:0.15,n:'Fernwaren',b:'Handel mit fernen Ländern oder eigene Fundorte'},{id:'porzellan',g:['porzellan'],k:0.1,n:'Porzellan',b:'Kohlenzeche und Porzellanmanufaktur',ep:4}]];
+  [{id:'fern',g:['seide','weihrauch','purpur','bernstein','gewuerz','zucker','pelz'],k:0.15,n:'Fernwaren',b:'Handel mit fernen Ländern oder eigene Fundorte'},{id:'porzellan',g:['porzellan','glas'],k:0.1,n:'Porzellan',b:'Kohlenzeche und Porzellanmanufaktur',ep:4}]];
 LVL_NEEDS.forEach((L,l)=>L.forEach(N=>N.lvl=l));
 const LVL_ALL0=LVL_NEEDS.flat();
 const needOn=N=>!N.ep||ep()>=N.ep;
