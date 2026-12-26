@@ -61,25 +61,61 @@ def bez(*p, n=24):
     from math import comb
     p = np.array(p, 'f8'); t = np.linspace(0, 1, n)[:, None]; k = len(p) - 1; return sum(comb(k, i) * (1 - t) ** (k - i) * t ** i * p[i] for i in range(k + 1))
 
+def grundnetz(KN):
+    """Grundnetz (pferd_grund.npz, Lizenz siehe dev/docs/lizenzen_modelle.md) stueckweise auf unser Pferdeskelett verformen"""
+    from scipy.interpolate import PchipInterpolator as PC
+    import scipy.sparse as sp
+    d = np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pferd_grund.npz')); Q = d['P'].astype('f8'); F = d['F'].astype('i8')
+    fy = PC([-125, -101, -75, -44, 17, 32, 60], [-1.86, -1.49, -1.085, -.60, .60, .84, 1.29]); gz = PC([-5, 0, 10, 33, 55, 90, 125, 140], [-.085, -.006, .11, .575, .93, 1.41, 1.95, 2.18])
+    M = lambda x, y, z: np.array([x * .0152, float(fy(y)), float(gz(z))])
+    P = np.stack([Q[:, 0] * .0152, fy(Q[:, 1]), gz(Q[:, 2])], 1)
+    # (Name, Quelle a, b, Ziel A, B, axial strecken)
+    T = [(n, np.array(KN[n][0], 'f8'), np.array(KN[n][1], 'f8'), np.array(KN[n][0], 'f8'), np.array(KN[n][1], 'f8'), False) for n in ('pf_becken', 'pf_ruecken', 'pf_brust')]
+    for n, a, b in (('hals1', (0, -52, 82), (0, -66, 98)), ('hals2', (0, -66, 98), (0, -80, 111)), ('kopf', (0, -80, 111), (0, -101, 91))):
+        T.append(('pf_' + n, M(*a), M(*b), np.array(KN['pf_' + n][0], 'f8'), np.array(KN['pf_' + n][1], 'f8'), n != 'kopf'))
+    for s, sx in (('l', 1), ('r', -1)):
+        for v, J in (('v', ((8.6, -50, 58), (7.3, -43, 33), (6.7, -38, 10))), ('h', ((8.6, 13, 60), (6.8, 20.5, 33), (6.1, 15.8, 10)))):
+            j = [M(x * sx, y, z) for x, y, z in J]; K = [np.array(KN[f'pf_{v}{s}_{t}'][0], 'f8') for t in ('ober', 'unter', 'huf')]
+            T.append((f'pf_{v}{s}_ober', j[0], j[1], K[0], K[1], True)); T.append((f'pf_{v}{s}_unter', j[1], j[2], K[1], K[2], True)); T.append((f'pf_{v}{s}_huf', j[2], j[2] + [0, 0, -.11], K[2], K[2] + [0, 0, -.11], False))
+    D = np.full((len(P), len(T)), np.inf); y, z = P[:, 1], P[:, 2]
+    for i, (n, a, b, A_, B_, st) in enumerate(T):
+        ab = b - a; t = np.clip((P - a) @ ab / (ab @ ab), 0, 1); dd = np.linalg.norm(P - a - t[:, None] * ab, axis=1); ok = np.ones(len(P), bool)
+        if n[3] in 'vh' and n[4] in 'lr':
+            ok = (P[:, 0] * (1 if n[4] == 'l' else -1) > 0) & (z < (1.08 if n[3] == 'v' else 1.12)) & ((y < -.30) if n[3] == 'v' else (y > .32))
+        elif 'hals' in n: ok = (y < -.62) & (z > 1.10)
+        elif n == 'pf_kopf': ok = (y < -1.0) & (z > 1.25)
+        else: ok = z > .72
+        D[ok, i] = dd[ok]
+    D[~np.isfinite(D).any(1), 1] = 1.
+    W = 1 / np.maximum(D, .03) ** 4; W /= W.sum(1, keepdims=True)
+    E = np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]); Ad = sp.coo_matrix((np.ones(len(E) * 2), (np.r_[E[:, 0], E[:, 1]], np.r_[E[:, 1], E[:, 0]])), (len(P),) * 2).tocsr(); Ad = sp.diags(1 / np.maximum(np.asarray(Ad.sum(1)).ravel(), 1)) @ Ad
+    huf = z < .085
+    for _ in range(60): W = .3 * W + .7 * (Ad @ W)
+    for i, t in enumerate(T):
+        if t[0].endswith('_huf'):
+            sel = huf & (P[:, 0] * (1 if t[0][4] == 'l' else -1) > 0) & ((y < 0) if t[0][3] == 'v' else (y > 0)); W[sel] = 0; W[sel, i] = 1
+    W /= W.sum(1, keepdims=True); R_ = np.zeros_like(P)
+    for i, (n, a, b, A_, B_, st) in enumerate(T):
+        u = norm(b - a); U = norm(B_ - A_); ax = np.cross(u, U); w = np.arctan2(np.linalg.norm(ax), u @ U); Rm = Ro.from_rotvec(norm(ax) * w).as_matrix()
+        x = P - a
+        if st: x = x + ((np.linalg.norm(B_ - A_) / np.linalg.norm(b - a) - 1) * (x @ u))[:, None] * u
+        if n.endswith('_huf'): Rm = np.eye(3)
+        R_ += W[:, i:i + 1] * (x @ Rm.T + A_)
+    R_ = N.glatt(R_, F, 2)
+    # Brustfurche und Schweifansatz beruhigen
+    y, z = R_[:, 1], R_[:, 2]; w = np.maximum(ss(.55, .63, y) * ss(.11, .06, np.abs(R_[:, 0])) * ss(1.30, 1.38, z), np.maximum(ss(-.70, -.80, y) * ss(.90, 1.0, z) * ss(1.34, 1.24, z) * ss(.20, .12, np.abs(R_[:, 0])), ss(.68, .76, y) * ss(.16, .09, np.abs(R_[:, 0])) * ss(.95, 1.05, z)))[:, None]
+    for _ in range(40): R_ = R_ + w * .6 * (Ad @ R_ - R_)
+    return R_, F
 def pferd():
     X = .15; KN = {'pf_becken': ((0, .55, 1.15), (0, .2, 1.18)), 'pf_ruecken': ((0, .2, 1.18), (0, -.35, 1.22)), 'pf_brust': ((0, -.35, 1.22), (0, -.7, 1.25)), 'pf_hals1': ((0, -.7, 1.3), (0, -.93, 1.55)), 'pf_hals2': ((0, -.93, 1.55), (0, -1.08, 1.76)), 'pf_kopf': ((0, -1.08, 1.76), (0, -1.42, 1.47)), 'pf_schweif': ((0, .82, 1.22), (0, 1.02, .82))}
     for s, x in (('l', X), ('r', -X)): KN.update({f'pf_v{s}_ober': ((x, -.6, 1.), (x, -.63, .58)), f'pf_v{s}_unter': ((x, -.63, .58), (x, -.61, .11)), f'pf_v{s}_huf': ((x, -.61, .11), (x, -.67, 0)), f'pf_h{s}_ober': ((x, .6, 1.02), (x, .74, .58)), f'pf_h{s}_unter': ((x, .74, .58), (x, .63, .11)), f'pf_h{s}_huf': ((x, .63, .11), (x, .67, 0))})
     p = lade_alt('P_pferd'); bones = [b['n'] for b in p['bones']]; bewegung(p, 'pferd', np.array([KN[b][0] for b in bones], 'f8')); T = Tier(bones, KN)
-    v = Vol(); v.ell((0, 0, 1.105), (.265, .56, .30)).ell((0, -.42, 1.10), (.235, .36, .335), .06).ell((0, -.70, 1.10), (.165, .17, .23), .07).ell((0, -.40, 1.36), (.065, .30, .105), .09).ell((0, .52, 1.185), (.245, .36, .262), .06).ell((.12, .40, 1.37), .075, .08, sym=True).ell((.115, .74, 1.07), (.125, .165, .25), .05, sym=True).ell((0, .86, 1.24), (.05, .06, .06), .05)
-    v.ell((.165, -.56, 1.13), (.085, .13, .25), .05, (-14, 0, 0), sym=True).ell((.155, -.50, .98), (.075, .13, .12), .05, sym=True).ell((.085, -.80, 1.05), (.075, .075, .12), .05, sym=True)
-    v.keg([(0, -.60, 1.22), (0, -.80, 1.42), (0, -.95, 1.60), (0, -1.06, 1.735)], [.205, .145, .112, .096], .06, .62).keg([(0, -.55, 1.44), (0, -.80, 1.63), (0, -.97, 1.775), (0, -1.06, 1.835)], [.05, .040, .036, .03], .05)
-    v.keg([(0, -1.09, 1.755), (0, -1.20, 1.665), (0, -1.36, 1.505)], [.078, .066, .048], .03, .92).ell((.032, -1.135, 1.655), (.040, .080, .092), .035, (38, 0, 0), sym=True).ell((0, -1.395, 1.475), (.047, .052, .050), .03).ell((.024, -1.415, 1.485), (.022, .028, .026), .015, sym=True).ell((0, -1.385, 1.430), (.034, .036, .022), .02).ell((.060, -1.150, 1.732), (.020, .030, .022), .018, sym=True).keg([(0, -1.13, 1.79), (0, -1.37, 1.55)], [.030, .022], .03)
-    # Unterkiefer (24.12., Hinweis Moritz): Ganasche als breite Scheibe, zwei Kieferäste, Kinn
-    v.ell((.036, -1.128, 1.632), (.030, .082, .098), .022, (40, 0, 0), sym=True).keg([(.026, -1.150, 1.585), (.020, -1.232, 1.512), (.010, -1.335, 1.436)], [.036, .027, .023], .016, 1., True).ell((0, -1.362, 1.418), (.028, .034, .022), .016)
-    v.keg([(.046, -1.055, 1.825), (.055, -1.05, 1.875), (.056, -1.06, 1.935)], [.018, .023, .004], .014, .8, True)
-    v.keg([(.150, -.575, 1.04), (.150, -.615, .84), (.150, -.632, .62)], [.098, .070, .047], .05, sym=True).ell((.150, -.636, .578), (.046, .050, .062), .025, sym=True).keg([(.150, -.628, .54), (.150, -.616, .20)], [.034, .029], .02, .9, True).ell((.150, -.606, .155), (.037, .043, .042), .02, sym=True).keg([(.150, -.612, .13), (.150, -.648, .075)], [.031, .037], .02, 1., True)
-    v.ell((.150, .59, .96), (.105, .19, .25), .06, (8, 0, 0), sym=True).ell((.135, .40, .93), (.07, .10, .14), .06, sym=True).keg([(.152, .62, .84), (.151, .70, .68), (.150, .742, .60)], [.088, .058, .044], .045, sym=True).ell((.150, .748, .575), (.040, .050, .062), .025, sym=True).ell((.150, .788, .615), (.018, .022, .040), .025, sym=True).keg([(.150, .742, .53), (.150, .655, .20)], [.037, .032], .02, .9, True).ell((.150, .640, .155), (.038, .044, .043), .02, sym=True).keg([(.150, .635, .13), (.150, .655, .075)], [.032, .037], .02, 1., True)
-    for i, q in enumerate(v.p):   # Kopf 14 % groesser um das Genick
-        o = np.array([0, -1.06, 1.80]); 
-        if q[0] == 'e' and q[1][1] < -1.10: v.p[i] = ('e', o + (q[1] - o) * 1.14, q[2] * 1.14, q[3], q[4])
-        elif q[0] == 'k' and q[1][1] < -1.04 and q[2][1] < -1.04 and q[2][2] != 1.835: v.p[i] = ('k', o + (q[1] - o) * 1.14, o + (q[2] - o) * 1.14, q[3] * 1.14, q[4] * 1.14, q[5], q[6])
-    hP, hF = v.netz((-.36, -1.62, .055), (.36, 1.0, 2.0), .0105); hP = N.glatt(hP, hF, 4)
-    P, F = N.schneide(hP, hF, hP[:, 2] - .075); beine = lambda n: '_v' in n or '_h' in n
+    P, F = grundnetz(KN); beine = lambda n: '_v' in n or '_h' in n
+    strahl = N.Strahl(P, F)
+    def seite(y, z):   # Oberflaeche links (x > 0) bei (y, z); 0 wenn daneben
+        y, z = np.atleast_1d(y), np.atleast_1d(z); o = np.stack([np.ones(len(y)), y, z], 1); t, X_, _ = strahl.treffer(o, np.tile([-1., 0, 0], (len(y), 1))); return np.where(np.isfinite(t), np.maximum(X_[:, 0], 0), 0.)
+    def oben(y, z0=2.6):   # Ruecken-/Kammlinie
+        o = np.stack([np.zeros(len(y)) + .001, y, np.full(len(y), z0)], 1); t, X_, _ = strahl.treffer(o, np.tile([0, 0, -1.], (len(y), 1))); return X_[:, 2]
     def erl(P, n):
         b = any(q in n for q in ('_ober', '_unter', '_huf'))
         if n == 'pf_schweif': return np.zeros(len(P), bool)
@@ -95,44 +131,74 @@ def pferd():
     import scipy.sparse as sp
     # Gewichte auf dem hohen Netz glaetten, dann abfragen
     Wh = gew(P); E = np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]); M_ = sp.coo_matrix((np.ones(len(E) * 2), (np.r_[E[:, 0], E[:, 1]], np.r_[E[:, 1], E[:, 0]])), (len(P),) * 2).tocsr(); M_ = sp.diags(1 / np.maximum(np.asarray(M_.sum(1)).ravel(), 1)) @ M_
-    for _ in range(9): Wh = .5 * Wh + .5 * (M_ @ Wh)
+    for i_, n_ in enumerate(bones):   # Bauch hinter dem Ellbogen und vor der Kniefalte bleibt am Rumpf (sonst klappt die Haut beim Ausgreifen um)
+        if not any(q in n_ for q in ('_ober', '_unter')): continue
+        v_ = n_[3] == 'v'; y_ = P[:, 1]; weg = Wh[:, i_] * ss(.72, .98, P[:, 2]) * (ss(-.58, -.40, y_) if v_ else ss(.52, .34, y_)); Wh[:, i_] -= weg; Wh[:, bones.index('pf_brust' if v_ else 'pf_becken')] += weg
+    for _ in range(30): Wh = .5 * Wh + .5 * (M_ @ Wh)
+    for n_ in bones:   # Hufe bleiben starr
+        if n_.endswith('_huf'): sel = (P[:, 2] < .08) & (P[:, 0] * (1 if n_[4] == 'l' else -1) > 0) & ((P[:, 1] < 0) if n_[3] == 'v' else (P[:, 1] > 0)); Wh[sel] = 0; Wh[sel, bones.index(n_)] = 1
     tr = N.cKDTree(P)
     def gg(Q): d, i = tr.query(Q, k=3); w = 1 / np.maximum(d, 1e-4); w /= w.sum(1, keepdims=True); return (Wh[i] * w[..., None]).sum(1)
+    def strecke(p, a, b):   # Abstand in der Seitenansicht (y, z) zur Strecke a-b
+        a, b = np.array(a), np.array(b); q = p[:, 1:] - a; ab = b - a; t = np.clip(q @ ab / (ab @ ab), 0, 1); return np.linalg.norm(q - t[:, None] * ab, axis=1)
     def fell(p, n):
-        o_ = np.array([0, -1.06, 1.80]); welt = p; k_ = (p[:, 1] < -1.06)[:, None]; p = np.where(k_, o_ + (p - o_) / 1.14, p)
-        w = fbm(p, 5, 3, 1); h = fbm(p * [1, .35, .5], 150, 2, 3); x, y, z = np.abs(p[:, 0]), p[:, 1], p[:, 2]; bein = ss(.62, .34, z); maul = ss(1.545, 1.47, z) * (y < -1.2); g = .60 * (.86 + .18 * w + .10 * (h - .5)); g = g * (1 - .62 * bein) * (1 - .55 * maul) * (1 - .18 * ss(1.0, .80, z)); c = np.repeat(g[:, None], 3, 1)
-        # Adern/Muskeln fein, Auge, Nuester, Maulspalte
-        m = L.M(len(p), c, (h - .5) * .0006, .50 + .16 * w, 0, 2.); e = np.hypot((y + 1.158) / 1.25, z - 1.735); au = ss(.0155, .012, e) * (x > .052); m['c'] = mix(m['c'], A(.035, .022, .016), au); m['r'] = np.where(au > .5, .10, m['r']); m['k'] = np.where(au > .5, 0, m['k']); m['h'] += .0035 * np.exp(-((e - .021) / .005) ** 2) * (x > .045)
-        nu = np.exp(-((np.hypot(y + 1.432, z - 1.488) / .0115) ** 4)) * (x > .012); m['c'] = m['c'] * (1 - .85 * nu)[:, None]; m['h'] -= .006 * nu; ma = np.exp(-(((z - 1.452) - .30 * (y + 1.40)) / .0035) ** 2) * (y < -1.345) * (z < 1.48); m['c'] = m['c'] * (1 - .6 * ma)[:, None]; m['h'] -= .003 * ma
+        w = fbm(p, 5, 3, 1); h = fbm(p * [1, .35, .5], 150, 2, 3); x, y, z = np.abs(p[:, 0]), p[:, 1], p[:, 2]; bein = ss(.66, .36, z); maul = ss(-1.34, -1.43, y) * ss(1.62, 1.54, z); g = .60 * (.90 + .10 * w + .10 * (h - .5)); g = g * (1 - .55 * bein) * (1 - .55 * maul) * (1 - .14 * ss(1.05, .88, z)); c = np.repeat(g[:, None], 3, 1)
+        c = c / (1 - .13 * ss(.52, .78, fbm(p, 8, 3, 31)) * ss(.55, .8, z))[:, None]   # gleicht die Feldzugsflecken aus backen2 am Fell aus
+        m = L.M(len(p), c, (h - .5) * .0006, .50 + .16 * w, 0, 2.)
+        # Auge, Nuester, Maulspalte
+        e = np.hypot((y + 1.279) / 1.3, z - 1.714); au = ss(.0148, .0118, e) * (x > .045); m['c'] = mix(m['c'], A(.035, .022, .016), au); m['r'] = np.where(au > .5, .10, m['r']); m['k'] = np.where(au > .5, 0, m['k']); m['h'] += .0018 * np.exp(-((e - .019) / .005) ** 2) * (x > .045)
+        nu = np.exp(-((strecke(p, (-1.437, 1.478), (-1.447, 1.458)) / .010) ** 4)) * (x > .012); m['c'] = m['c'] * (1 - .8 * nu)[:, None]; m['h'] -= .004 * nu
+        ma = np.exp(-((strecke(p, (-1.462, 1.437), (-1.385, 1.452)) / .0035) ** 2)); m['c'] = m['c'] * (1 - .6 * ma)[:, None]; m['h'] -= .002 * ma
+        # Hufe: dunkles Horn
+        hu = ss(.082, .068, z); m['c'] = mix(m['c'], A(.060, .050, .042) * (.7 + .5 * fbm(p * [1, 1, 4], 30, 2, 2))[:, None], hu); m['h'] = m['h'] * (1 - hu) + .0006 * np.sin(z * 420) * hu; m['r'] = np.where(hu > .5, .45, m['r']); m['k'] = np.where(hu > .5, 0, m['k'])
         # Zaumzeug: Riemen auf dem Kopf
-        ax = norm(np.array([0, -.75, -.66])); l = (p - [0, -1.10, 1.77]) @ ax; kopf = (y < -1.06) & (z > 1.40); r1 = np.abs(l - .215) < .0095; r2 = (np.abs(l - .028) < .0085); q = (p - [0, -1.10, 1.77]) @ np.array([0, -.66, .75]); r3 = (np.abs(q + .030 + .10 * (l - .02)) < .008) & (l > .02) & (l < .275) & (x > .02); r4 = np.abs(l - .285) < .006; z_ = kopf & (r1 | r2 | r3); le = L.leder(p, (.23, .13, .08), 4); le['h'] += .004; m = L.ueber(m, le, z_ * 1.)
-        kn = kopf & (np.hypot(q + .045, l - .215) < .016) & (x > .03); b_ = L.bronze(p, 3); b_['h'] += .005; m = L.ueber(m, b_, kn * 1.)
-        gu = (np.abs(y + .27) < .026) & (z < 1.36); le = L.leder(p, (.27, .16, .09), 6); le['h'] += .004; m = L.ueber(m, le, gu * 1.); br = (np.abs(z - 1.13 - .05 * np.cos((y + .5) * 5)) < .020) & (y < -.24) & (y > -1.0); m = L.ueber(m, le, br * 1.); return m
-    g_ = np.clip(1 - .75 * ss(-.95, -1.08, P[:, 1]) - .35 * ss(.80, .6, P[:, 2]), .1, 1); LP, LF = N.dezimiere(P, F, 3300, g_); c = LP[LF].mean(1); kopf = c[:, 1] < -1.0; bn = c[:, 2] < .80
+        ax = norm(np.array([0, -.675, -.738])); l = (p - [0, -1.14, 1.80]) @ ax; kopf = (y < -1.05) & (z > 1.38) & (z < 1.90)
+        r1 = np.abs(l - .295) < .0095; r2 = (np.abs(l - .040) < .0085) & (z > 1.70); r3 = (strecke(p, (-1.115, 1.845), (-1.385, 1.47)) < .0085) & (x > .02); r4 = strecke(p, (-1.115, 1.845), (-1.135, 1.57)) < .0065
+        le = L.leder(p, (.23, .13, .08), 4); le['h'] += .004; m = L.ueber(m, le, (kopf & (r1 | r2 | r3 | r4)) * 1.)
+        kn = kopf & (np.hypot(y + 1.385, z - 1.47) < .019) & (x > .02); b_ = L.bronze(p, 3); b_['h'] += .005; m = L.ueber(m, b_, kn * 1.)
+        gu = (np.abs(y + .27) < .026) & (z < 1.36); le = L.leder(p, (.27, .16, .09), 6); le['h'] += .004; m = L.ueber(m, le, gu * 1.); br = (np.abs(z - 1.14 - .05 * np.cos((y + .5) * 5)) < .020) & (y < -.24) & (y > -1.0); m = L.ueber(m, le, br * 1.); return m
+    g_ = np.clip(.8 - .55 * ss(-.95, -1.08, P[:, 1]) - .15 * ss(.80, .6, P[:, 2]) - .25 * ss(1.15, .95, P[:, 2]) * ss(.6, .3, np.abs(P[:, 1])), .15, 1); LP, LF = N.dezimiere(P, F, 6000, g_); c = LP[LF].mean(1); kopf = c[:, 1] < -1.0; bn = c[:, 2] < .80
     for nme, Fx, d in (('kopf', LF[kopf], 1.5), ('beine', LF[bn & ~kopf], .85), ('rumpf', LF[~bn & ~kopf], .75)): T.teil('fell_' + nme, (P, F), N.aufraeumen(LP, Fx), fell, gg, d)
-    # Hufe
-    for v_, y in (('v', -.655), ('h', .660)):
-        for s in (1, -1):
-            o = (s * .15, y, 0); b = f"pf_{v_}{'l' if s > 0 else 'r'}_huf"; g = lambda n: dreher([(.040, .098), (.045, .078), (.062, .004), (.056, 0), (.001, 0)], n, o); q = [(lambda M: (np.stack([M[0][:, 0], y + (M[0][:, 1] - y) * 1.12 - .020 * (1 - M[0][:, 2] / .09), M[0][:, 2]], 1), M[1]))(g(k)) for k in (28, 10)]; T.teil('huf' + b, q[0], q[1], lambda p, n: L.M(len(p), A(.13, .105, .085) * (.7 + .5 * fbm(p * [1, 1, 4], 30, 2, 2))[:, None], .0006 * np.sin(p[:, 2] * 420), .45), T.starr(b), .7)
     # Maehne, Schopf, Schweif
-    mal_h = lambda ri: (lambda p, n: L.haar(p, ri, (.115, .080, .055), 4)); kamm = N.cKDTree(np.zeros((1, 3))); c = bez((0, -.50, 1.485), (0, -.76, 1.64), (0, -.98, 1.80), (0, -1.085, 1.885), n=40)
+    mal_h = lambda ri: (lambda p, n: L.haar(p, ri, (.115, .080, .055), 4)); cy = np.linspace(-.50, -1.085, 40); c = np.stack([cy * 0, cy, oben(cy)], 1)
     def maehne(nu, nv):
         i = np.linspace(0, 39, nu).round().astype(int); X = []
         for j in i:
-            t = j / 39; L_ = .20 * (.55 + .5 * np.sin(np.clip(t * 1.1 + .1, 0, 1) * np.pi)) * (1 + .22 * np.sin(j * 1.9) + .12 * np.sin(j * 4.3)); q = np.linspace(0, 1, nv); dick = .070 + .050 * (1 - t); X.append(np.stack([-.030 * np.sin(np.clip(q * 4, 0, 1) * np.pi) + .018 + dick * 1.12 * np.sin(np.clip(q * 1.7, 0, 1) * np.pi / 2) + .010 * np.sin(j * 1.3) * q, c[j, 1] + .045 * q + .012 * np.sin(j * 1.9 + q * 3) * q, c[j, 2] + .040 * np.sin(np.clip(q * 5 + .2, 0, 1) * np.pi) - L_ * q ** 1.15], 1))
+            t = j / 39; L_ = .24 * (.55 + .5 * np.sin(np.clip(t * 1.1 + .1, 0, 1) * np.pi)) * (1 + .14 * np.sin(j * .9) + .10 * np.sin(j * 2.3)); q = np.linspace(0, 1, nv)
+            y = c[j, 1] + .045 * q + .012 * np.sin(j * 1.9 + q * 3) * q; z = c[j, 2] + .018 - L_ * q ** 1.25 - .012 * q
+            x = seite(y, z) + .012 + .006 * np.sin(j * 1.7) * np.sin(q * np.pi * .9) + .045 * np.sin(np.clip(q * 1.6, 0, 1) * np.pi / 2) + .012 * np.sin(j * 1.3) * q; x[0] = -.022; z[1:3] += .012; X.append(np.stack([x, y, z], 1))
         X = np.array(X); P_, F_ = blech(X, .016); return (P_, F_) if N.normalen(*gitter(X))[:, 0].mean() > 0 else blech(X[::-1], .016)
     T.teil('maehne', maehne(40, 14), maehne(14, 4), mal_h((.1, .15, -1)), lambda P: gg(np.c_[P[:, 0] * .5, P[:, 1:]]), .7)
-    sch = bez((0, -1.05, 1.90), (.008, -1.14, 1.90), (.008, -1.23, 1.80), (.0, -1.265, 1.70), n=14); T.teil('schopf', schlauch(sch, np.interp(np.linspace(0, 1, 14), [0, .5, 1], [.022, .026, .006]), 8, flach=.5), schlauch(sch[[0, 5, 9, 13]], [.022, .026, .02, .006], 4, flach=.5), mal_h((0, -.5, -.8)), T.starr('pf_kopf'), .7)
-    s_ = bez((0, .86, 1.255), (0, .99, 1.25), (0, 1.03, 1.0), (0, 1.035, .72), (0, 1.0, .44), n=30); r_ = np.interp(np.linspace(0, 1, 30), [0, .12, .45, .8, 1], [.030, .040, .068, .055, .012]); wel = lambda M, a: (M[0] + np.stack([.010 * np.sin(M[0][:, 2] * 22 + np.arctan2(M[0][:, 0], M[0][:, 1] - 1.) * 3), 0 * M[0][:, 0], 0 * M[0][:, 0]], 1) * a, M[1])
-    T.teil('schweif', wel(schlauch(s_, r_, 16), 1), schlauch(s_[[0, 4, 10, 16, 23, 29]], r_[[0, 4, 10, 16, 23, 29]], 6), mal_h((0, .1, -1)), lambda P: (lambda t: (lambda W: (W.__setitem__((slice(None), bones.index('pf_schweif')), t), W.__setitem__((slice(None), bones.index('pf_becken')), 1 - t), W)[2])(np.zeros((len(P), len(bones)))))(ss(.84, .93, P[:, 1])), .8)
+    sch = bez((0, -1.075, 1.885), (.008, -1.17, 1.925), (.010, -1.25, 1.85), (.004, -1.285, 1.765), n=14); T.teil('schopf', schlauch(sch, np.interp(np.linspace(0, 1, 14), [0, .5, 1], [.018, .024, .005]), 8, flach=.45), schlauch(sch[[0, 5, 9, 13]], [.018, .024, .018, .005], 4, flach=.45), mal_h((0, -.5, -.8)), T.starr('pf_kopf'), .7)
+    s_ = bez((0, .70, 1.355), (0, .95, 1.42), (0, 1.00, 1.05), (0, 1.02, .76), (0, .99, .42), n=30); r_ = np.interp(np.linspace(0, 1, 30), [0, .12, .45, .8, .94, 1], [.042, .076, .128, .125, .092, .045]); wel = lambda M, a: (M[0] + np.stack([.010 * np.sin(M[0][:, 2] * 22 + np.arctan2(M[0][:, 0], M[0][:, 1] - 1.) * 3), 0 * M[0][:, 0], 0 * M[0][:, 0]], 1) * a, M[1])
+    def schweif(n, seg):   # Straehnen um eine Mittelbahn, unten verschieden lang
+        t = np.linspace(0, 1, 30); teile = []
+        for k in range(n):
+            a = k * 2.4; ab = 0. if k == 0 else .80; ende = 29 if k == 0 else 21 + (k * 5) % 9; j = np.linspace(0, ende, 12 if n > 1 else 7).round().astype(int)
+            aus = r_[j] * ab * np.interp(t[j], [0, .15, .6, 1], [.2, .7, 1.1, .8]); bahn = s_[j] + np.stack([np.cos(a) * aus, np.sin(a) * aus * .7, .012 * np.sin(j * .7 + k)], 1)
+            rr = r_[j] * (.70 if k == 0 else .46) * (1. if n > 1 else 1.4); rr[-1] = .010; rr[-2] *= .75
+            teile.append(schlauch(bahn, rr, seg, flach=.75))
+        return N.fuege(*teile)
+    T.teil('schweif', schweif(8, 6), schweif(1, 6), mal_h((0, .1, -1)), lambda P: (lambda t: (lambda W: (W.__setitem__((slice(None), bones.index('pf_schweif')), t), W.__setitem__((slice(None), bones.index('pf_becken')), 1 - t), W)[2])(np.zeros((len(P), len(bones)))))(ss(.82, .93, P[:, 1])), .8)
     # Satteldecke mit Borte und Fransen, Zuegel
     nn = N.normalen(P, F); Q = P + nn * (.016 + .004 * (fbm(P, 9, 3, 5) - .5))[:, None]; fz = np.minimum(np.minimum(.29 - Q[:, 1], Q[:, 1] + .40), Q[:, 2] - .955 - .012 * np.sin(Q[:, 1] * 40)); a_, b_ = N.groesstes(*N.schneide(Q, F, fz)); a_ = N.glatt(a_, b_, 12)
     import figur as FG
     def decke(p, n):
         m = L.stoff(p, (.64, .61, .56), True, None, 1.6, 4); e = np.minimum(np.minimum(.29 - p[:, 1], p[:, 1] + .40), p[:, 2] - .955); k = ((e > .020) & (e < .042)) | ((e > .052) & (e < .058)); z = np.abs(((p[:, 1] + p[:, 2]) / .035) % 1 - .5) < .25; m['c'] = mix(m['c'], A(.74, .62, .36) * (.8 + .3 * vn(p, 60))[:, None], k * .9); m['k'] = np.where(k, 0, m['k']); fr = (e < .016); m['c'] = mix(m['c'], A(.60, .52, .36) * (.5 + .7 * (np.sin((p[:, 1] - p[:, 0] * .0) * 700) > 0))[:, None], fr * .9); m['k'] = np.where(fr, 0, m['k']); m['h'] += .002 * k; return m
     T.teil('decke', FG.Figur.kante(None, (a_, b_), .008, .02), FG.Figur.kante(None, N.dezimiere(a_, b_, 380), .008, .02), decke, gg, .8)
-    z = bez((.056, -1.375, 1.50), (.20, -1.12, 1.42), (.18, -.78, 1.56), (.055, -.44, 1.60), n=22)
-    for s in (1, -1): zz = z * [s, 1, 1]; T.teil('zuegel%d' % s, schlauch(zz, .006, 6), schlauch(zz[::7], .007, 3), lambda p, n: L.leder(p, (.23, .13, .08), 5), lambda P: gg(np.c_[P[:, 0] * .6, P[:, 1:]]), .4)
+    # Zuegel: vom Gebiss beidseits am Hals entlang in die linke Faust des Reiters (.09, -.27, 1.61), kurzes Ende haengt herab
+    from scipy.interpolate import PchipInterpolator as PC
+    faust = np.array([.09, -.27, 1.61]); yk = [-1.385, -1.22, -1.02, -.80, -.58, -.42, -.27]; zk = [1.47, 1.435, 1.415, 1.43, 1.485, 1.545, 1.61]
+    def zgew(P):
+        W = gg(np.c_[P[:, 0] * .6, P[:, 1:]]); R_ = np.zeros_like(W); t = ss(-.45, -.30, P[:, 1]); R_[:, bones.index('pf_brust')] = 1 - t; R_[:, bones.index('pf_ruecken')] = t
+        a = ss(-.70, -.55, P[:, 1])[:, None]; return W * (1 - a) + R_ * a
+    for s in (1, -1):
+        y = np.linspace(-1.385, -.27, 34); z = PC(yk, zk)(y); xs = seite(y, z) + .012
+        x = np.maximum(xs, np.interp(y, [-1.385, -1.1, -.80, -.55], [.05, .085, .12, .10]))
+        x = s * x; u = ss(-.62, -.30, y); x = x * (1 - u) + (faust[0] + .006 * s) * u
+        zz = np.stack([x, y, z], 1); T.teil('zuegel%d' % s, schlauch(zz, .0065, 6), schlauch(zz[::11], .008, 3), lambda p, n: L.leder(p, (.23, .13, .08), 5), zgew, .4)
+    ende = bez(faust, faust + [.004, .012, -.02], faust + [.012, .018, -.07], faust + [.010, .016, -.12], n=10)
+    T.teil('zuegelende', schlauch(ende, .007, 6), schlauch(ende[::3], .008, 3), lambda p, n: L.leder(p, (.23, .13, .08), 5), zgew, .4)
     return T
 def elefant():
     X = .42; KN = {'el_becken': ((0, 1., 2.05), (0, .4, 2.2)), 'el_ruecken': ((0, .4, 2.2), (0, -.4, 2.3)), 'el_brust': ((0, -.4, 2.3), (0, -1.1, 2.25)), 'el_kopf': ((0, -1.2, 2.3), (0, -1.85, 2.2)), 'el_ruessel1': ((0, -1.95, 1.95), (0, -2.15, 1.45)), 'el_ruessel2': ((0, -2.15, 1.45), (0, -2.2, .95)), 'el_ruessel3': ((0, -2.2, .95), (0, -2.18, .45)), 'el_ohr_l': ((.35, -1.45, 2.45), (.75, -1.3, 2.1)), 'el_ohr_r': ((-.35, -1.45, 2.45), (-.75, -1.3, 2.1)), 'el_schwanz': ((0, 1.45, 2.), (0, 1.6, 1.2))}
@@ -184,5 +250,5 @@ def elefant():
     def sm(p, n): m = L.bronze(p, 5, .3); x, z = np.abs(p[:, 0]), p[:, 2]; m['h'] += .008 * np.exp(-((x / (.20 * (1 - .62 * (2.66 - z) / .52)) - .86) / .05) ** 2) + .008 * np.exp(-((np.hypot(x, z - 2.50) - .075) / .012) ** 2) + .010 * np.exp(-(np.hypot(x, z - 2.50) / .03) ** 2); return m
     T.teil('stirn', stirn(24, 24), stirn(6, 6), sm, T.starr('el_kopf'), .55)
     return T
-if 'pferd' in WAS: t = pferd(); B.backe(t, 1024, 32); B.stufen(t, (None, 1350, 420)); B.schreibe(t, 'P_pferd', AUS, 'pferd')
+if 'pferd' in WAS: t = pferd(); B.backe(t, 1024, 32); B.stufen(t, (None, 1650, 470)); B.schreibe(t, 'P_pferd', AUS, 'pferd')
 if 'elefant' in WAS: t = elefant(); B.backe(t, 1024, 32); B.stufen(t, (None, 1900, 600)); B.schreibe(t, 'E_elefant', AUS, 'elefant')

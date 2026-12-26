@@ -336,13 +336,13 @@ def bogen(f, hoch=1.2, art='komposit', holz_=(.38, .24, .14)):
     G = f.d['G_schild'][0]; ax = norm(BOGEN * [-1, 1, 1]); zi = np.array([.50, -.83, -.71]); zi = norm(zi - ax * (zi @ ax)); vo = -zi; H = hoch / 2
     def b_(n):
         s_ = np.linspace(-1, 1, n); a = np.abs(s_); 
-        z = (-.18 * a ** 1.4 + (.16 * ss(.72, 1., a)) + .03 * np.exp(-(s_ / .18) ** 2)) if art == 'komposit' else -.17 * a ** 1.8
-        return G + ax * (s_ * H * (1 - .06 * a))[:, None] + vo * (z * hoch / 1.2)[:, None], np.interp(a, [0, .1, .7, 1], [.014, .0155, .012, .006])
+        z = -.24 * a ** 1.3 + .05 * ss(.74, 1., a) + .03 * np.exp(-(s_ / .18) ** 2) if art == 'komposit' else -.19 * a ** 1.8   # Sehne in Ruhe .19 vor dem Griff (26.12., haltung.BR)
+        return G + ax * (s_ * H * (1 - .06 * a))[:, None] + vo * z[:, None], np.interp(a, [0, .1, .7, 1], [.014, .0155, .012, .006])
     p1, r1 = b_(48); p2, r2 = b_(13); f.teil('bogen', schlauch(p1, r1, 10, flach=.7), schlauch(p2, r2, 5, flach=.7), lambda p, n: L.ueber(L.holz(p, ax, holz_, 3), L.leder(p, (.22, .13, .08), 4), ss(.055, .045, np.abs((p - G) @ ax))), gew=f.starr('LeftHand'), dichte=.8, gruppe='waffe')
-    f.teil('sehne', schlauch(lin([p1[0], p1[-1]], 6), .0022, 5), schlauch(np.array([p1[0], p1[-1]]), .0028, 3), lambda p, n: L.M(len(p), (.72, .66, .52), 0, .8), gew=f.starr('LeftHand'), dichte=.4, gruppe='waffe')
-    q = norm(np.cross(ax, zi)); a_, e_ = G + q * .016 - zi * .20, G + q * .016 + zi * .52
+    f.teil('sehne', schlauch(np.array([p1[0], (p1[0] + p1[-1]) / 2, p1[-1]]), .0024, 5), schlauch(np.array([p1[0], (p1[0] + p1[-1]) / 2, p1[-1]]), .0030, 3), lambda p, n: L.M(len(p), (.72, .66, .52), 0, .8), gew=f.starr('LeftHand'), dichte=.4, gruppe='waffe')
+    q = norm(np.cross(ax, zi)); e_, a_ = G + q * .016 + zi * .185, G + q * .016 - zi * .56
     f.teil('pfeil', schlauch(lin([a_, e_], 10), .0042, 6), schlauch(np.array([a_, e_]), .005, 3), lambda p, n: L.holz(p, zi, (.55, .43, .27), 4), gew=f.starr('LeftHand'), dichte=.5, gruppe='waffe')
-    X = lambda s_: np.array([[e_ - zi * .11 - s_ * .013, e_ - zi * .02 - s_ * .013], [e_ - zi * .11 + s_ * .013, e_ - zi * .02 + s_ * .013]]); f.teil('feder', blech(X(ax), .001), blech(X(ax), .001), lambda p, n: L.stoff(p, (.80, .77, .70), False), gew=f.starr('LeftHand'), dichte=.5, gruppe='waffe')
+    X = lambda s_: np.array([[e_ - zi * .12 - s_ * .013, e_ - zi * .03 - s_ * .013], [e_ - zi * .12 + s_ * .013, e_ - zi * .03 + s_ * .013]]); f.teil('feder', blech(X(ax), .001), blech(X(ax), .001), lambda p, n: L.stoff(p, (.80, .77, .70), False), gew=f.starr('LeftHand'), dichte=.5, gruppe='waffe')
 def koecher(f, ort='ruecken', farbe=(.30, .18, .10), pfeil=(.75, .72, .66)):
     if ort == 'ruecken': a, b, kn = np.array([.10, .155, 1.17]), np.array([-.13, .165, 1.56]), 'Spine1'
     else: a, b, kn = np.array([-.235, .10, .62]), np.array([-.185, .02, 1.05]), 'Hips'

@@ -5,14 +5,15 @@ from PIL import Image
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../proto/'); FI = D + 'figuren/'; Z = D + 'kf/'; os.makedirs(Z, exist_ok=True); NW = 6; TX = 320
 u = lambda s, t: np.frombuffer(base64.b64decode(s), t)
 ANIM = {}
+FREI = {}
 def anim(art):
     if art in ANIM: return ANIM[art]
     d = json.load(open(FI + f'b2_{art}.json')); n = len(d['bones']); q = u(d['q'], '<i2').reshape(-1, n, 4) / 32767; H = u(d['hip'], '<f4').reshape(-1, 3); J = np.array(d['j']); pa = [b['p'] for b in d['bones']]
-    ANIM[art] = (q, H, J, pa, {c['n']: c for c in d['clips']}); return ANIM[art]
+    fr = u(d['frei'], '<f4').reshape(d['h'], -1, 3) if 'frei' in d else None; ANIM[art] = (q, H, J, pa, {c['n']: c for c in d['clips']}); FREI[art] = fr; return ANIM[art]
 def matrizen(art, f):
     q, H, J, pa, _ = anim(art); x, y, z, w = q[f].T; R = np.stack([1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w), 2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w), 2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)], 1).reshape(-1, 3, 3)
     X = np.zeros((len(pa), 3))
-    for i, p in enumerate(pa): X[i] = H[f] if p < 0 else X[p] + R[p] @ (J[i] - J[p])
+    for i, p in enumerate(pa): X[i] = FREI[art][f][i - len(pa) + FREI[art].shape[1]] if p == -2 else H[f] if p < 0 else X[p] + R[p] @ (J[i] - J[p])
     t = X - np.einsum('bij,bj->bi', R, J); C = np.array([[1, 0, 0], [0, 0, 1], [0, -1, 0.]]); return C @ R @ C.T, t @ C.T
 def haut(s, art, f):
     p = u(s['pos'], '<u2').reshape(-1, 3) / 65535 * np.array(s['sp']) + np.array(s['lo']); n = u(s['nrm'], 'i1').reshape(-1, 3) / 127; b = u(s['si'], 'u1').reshape(-1, 4); w = u(s['sw'], 'u1').reshape(-1, 4) / 255; R, t = matrizen(art, f)
@@ -40,7 +41,7 @@ for f in sorted(glob.glob(FI + 'f2_*.json')):
     if k == 'E_elefant': T = [teil(k, 'stehen', 'gehen')]
     elif art.startswith('r_'):
         r = teil(k, 'reiten', 'reiten'); v = np.array([0, .62, -.05]); T = [(r[0] + v, r[1], [w + v for w in r[2]], *r[3:]), pf]
-    else: T = [teil(k, 'stehen_bereit', 'gehen')]
+    else: T = [teil(k, 'stehen', 'gehen')]
     if k in ('M3_ar_reiter', 'A2_numidisch'): v = np.array([0, 1.30, -.06]); schreibe(k + '_kam', [(r[0] + v, r[1], [w + v for w in r[2]], *r[3:]), teil('K_kamel', 'stehen', 'trab')])   # Kamelreiter
     schreibe(k, T); s += os.path.getsize(Z + k + '.json')
 print('Summe MB', round(s / 1e6, 1), 'Dateien', len(os.listdir(Z)))

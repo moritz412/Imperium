@@ -55,15 +55,16 @@ def haut(p, n, G, ton='hell', bart=.5, haarf=(.17, .11, .07), alter=.7, s=0.):
     vorn = y < mu[1] + .035; lip = np.exp(-((x / .025) ** 4 + ((z - mu[2]) / .0085) ** 4)) * vorn; c = mix(c, b * A(.80, .50, .46), lip * .75); c = c * (1 - .5 * np.exp(-((x / .024) ** 4 + ((z - mu[2]) / .0022) ** 2)) * vorn)[:, None]
     # Reife (25.12.2026): Stirnfalten, Kraehenfuesse, Nasolabialfalte, hohle Wangen, Sonnenbraeune, Schmutz
     gz = (y < -.02) & kopf; fz = z - e[2]; wl = np.zeros(len(p)); dl = np.zeros(len(p))
-    for k, zf in enumerate((.036, .045, .054)): u = np.exp(-((fz - zf - .0022 * np.sin(x * 95 + k)) / .0013) ** 2) * ss(.050, .030, x) * gz; dl += u * .8
+    for k, zf in enumerate((.036, .045, .054)): u = np.exp(-((fz - zf - .0022 * np.sin(x * 95 + k)) / .0013) ** 2) * ss(.050, .030, x) * gz; dl += u * .35
     for a_ in (-.35, .0, .35): u = np.exp(-((fz - (x - .046) * a_) / .0011) ** 2) * ss(.043, .048, x) * ss(.064, .055, x) * gz; dl += u * .7
     nl = .019 + (ns[2] - z) * .50; dl += np.exp(-((x - nl) / .0021) ** 2) * ss(ns[2] + .006, ns[2] - .004, z) * ss(mu[2] - .012, mu[2] - .002, z) * gz * 1.0
-    dl += np.exp(-((x - .0105) / .0012) ** 2) * np.exp(-((fz - .024) / .007) ** 2) * gz * .8   # Zornfalten
+    dl += np.exp(-((x - .0105) / .0012) ** 2) * np.exp(-((fz - .022) / .008) ** 2) * gz * 1.   # Zornfalten
     c = c * (1 - np.clip(dl, 0, 1) * .42 * (.5 + .6 * alter))[:, None]; h = h - np.clip(dl, 0, 1) * .0011
     c = c * (1 - .20 * fl(.047, e[1] + .02, mu[2] + .016, .017, .05, .022) * gz - .14 * fl(.060, e[1] + .04, e[2] + .012, .016, .05, .022) * gz)[:, None]   # Wangen, Schlaefen
     br_ = ss(.35, .75, fbm(p, 13, 3, s + 21)); c = mix(c, c * A(.74, .66, .56), br_ * .55 * np.where(kopf, .6, 1.)); po = fbm(p, 620, 2, s + 23); c = c * (1 + .16 * (po - .5))[:, None]; h = h + (po - .5) * .0004
     # Brauen
-    bz = e[2] + .0195 + .004 * np.sin(np.clip((x - .012) / .042, 0, 1) * np.pi); br = np.exp(-((z - bz) / .0052) ** 2) * ss(.008, .016, x) * ss(.057, .044, x) * (y < e[1] + .05); bst = fbm(p * [1, 1, .4], 420, 2, s + 7); hf = A(*haarf)
+    bz = e[2] + .0140 + .0062 * np.clip((x - .010) / .036, 0, 1) - .0035 * np.clip((x - .046) / .012, 0, 1)   # innen tief, außen höher: entschlossen statt erschrocken (26.12.)
+    bz = bz + .0012 * np.sin(np.clip((x - .012) / .042, 0, 1) * np.pi); br = np.exp(-((z - bz) / .0052) ** 2) * ss(.008, .016, x) * ss(.057, .044, x) * (y < e[1] + .05); bst = fbm(p * [1, 1, .4], 420, 2, s + 7); hf = A(*haarf)
     c = mix(c, hf * .6, np.clip(br * (.65 + bst), 0, 1) * .95); h = h + br * .0012 * bst
     # Bart
     bg = ss(mu[2] + .021, mu[2] + .006, z) * ss(-.02, -.055, y) * kopf * ss(1.505, 1.53, z); ob = np.exp(-((x / .028) ** 4 + ((z - mu[2] - .0125) / .006) ** 2)) * vorn; koteletten = ss(-.012, -.03, y) * ss(-.075, -.06, y) * ss(e[2] + .01, e[2] - .02, z) * ss(1.51, 1.54, z) * (x > .045)

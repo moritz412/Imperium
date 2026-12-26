@@ -384,7 +384,7 @@ const ECHT_FERN={
   stein:{typ:'stein',reich:70,nachl:[2.5,4],vorrat:25,schaden:.8,ungeschuetzt:1.6,clip:'schleuder',wurfT:.65,v:40,weich:24,rueck:34},
 };
 const SARISSA={A7_phalangit:1,M2_pike:1};   // Pakete mit langer Pike (eigene Haltung und Stich)
-const FERN_PAKET={A1_veles:'speer',A4_balearisch:'stein',A7_toxotes:'pfeil',A6_plaenkler:'speer',A8_nubisch:'pfeil',M1_bogen:'pfeil',M3_toxotes:'pfeil',M2_langbogen:'pfeil',M2_armbrust:'pfeil',O1_cn_armbrust:'pfeil',O1_jp_bogen:'pfeil',O1_jp_reiter:'pfeil',M3_ar_bogen:'pfeil',M3_st_bogen:'pfeil',M4_af_bogen:'pfeil',S1_in_bogen:'pfeil',N1_musketier:'kugel',N1_ar_musket:'kugel',N1_as_musket:'kugel',N2_linie:'kugel',N2_grenadier:'kugel',N1_janitschar:'kugel',N2_jaeger:'kugel',U1_az_wurf:'speer',U1_in_schleuder:'stein',U1_pl_bogen:'pfeil',U1_pl_muskete:'kugel'};   // Pakete mit Fern-Clip; andere Fernkämpfer bekommen A1_veles
+const FERN_PAKET={A1_veles:'speer',A4_balearisch:'stein',A7_toxotes:'pfeil',A6_plaenkler:'speer',A8_nubisch:'pfeil',M1_bogen:'pfeil',M3_toxotes:'pfeil',M2_langbogen:'pfeil',M2_armbrust:'pfeil',O1_cn_armbrust:'pfeil',O1_jp_bogen:'pfeil',O1_jp_reiter:'pfeil',M3_ar_bogen:'pfeil',M3_st_bogen:'pfeil',M4_af_bogen:'pfeil',S1_in_bogen:'pfeil',N1_musketier:'kugel',N1_ar_musket:'kugel',N1_as_musket:'kugel',N2_linie:'kugel',N2_grenadier:'kugel',N1_janitschar:'kugel',N2_jaeger:'kugel',U1_az_wurf:'speer',U1_in_schleuder:'stein',U1_pl_bogen:'pfeil',U1_pl_muskete:'kugel',S2_so_bogen:'pfeil',O1_kr_bogen:'pfeil',O1_qing_reiter:'pfeil',N1_strelitze:'kugel',N2_nizam:'kugel'};   // Pakete mit Fern-Clip; andere Fernkämpfer bekommen A1_veles
 const ECHT_PAKET={A6_speer:{schild:.4},A6_nackt:{schild:.35,bloss:true},A6_reiter:{schild:.35},A7_hetairos:{schild:0},M1_berserker:{schild:.35,bloss:true},M2_templer:{schild:.5},N1_landsknecht:{schild:0},N1_rodela:{schild:.4},N1_janitschar:{schild:0},N2_husar:{schild:0},N2_kuerass:{schild:0},N2_jaeger:{schild:0},O1_ashigaru:{schild:0},
   // Ausrüstung der Figuren: schild = Chance, ein Geschoss von vorn abzuwehren · bloss = ungeschützt (Steine ×1,6)
   A1_hastatus:{schild:.68},A1_veles:{schild:.4},A2_libysch:{schild:.45},A3_iberisch:{schild:.45},
@@ -399,13 +399,15 @@ const ECHT_PAKET={A6_speer:{schild:.4},A6_nackt:{schild:.35,bloss:true},A6_reite
   M3_ar_speer:{schild:.5},M3_ar_schwert:{schild:.5},M3_ar_bogen:{schild:0},M3_ar_reiter:{schild:.4},M3_st_bogen:{schild:0},M3_st_lanze:{schild:.35},M3_st_speer:{schild:.4},   // Orient, Steppe, Westafrika, Indien, Pike/Hellebarde (22.12.)
   M4_af_speer:{schild:.5},M4_af_schwert:{schild:.5},M4_af_bogen:{schild:0,bloss:true},M4_af_reiter:{schild:.4},S1_in_speer:{schild:.5,bloss:true},S1_in_schwert:{schild:.45},S1_in_bogen:{schild:0,bloss:true},S1_in_reiter:{schild:.35},M2_pike:{schild:0},M2_hellebarde:{schild:0},
   U1_az_schwert:{schild:.5},U1_az_speer:{schild:.5},U1_az_wurf:{schild:.3,bloss:true},U1_in_keule:{schild:.45},U1_in_speer:{schild:.45},U1_in_schleuder:{schild:0},U1_pl_bogen:{schild:0,bloss:true},U1_pl_keule:{schild:.4,bloss:true},U1_pl_speer:{schild:.4,bloss:true},U1_pl_reiter:{schild:.2,bloss:true},U1_pl_muskete:{schild:0,bloss:true},   // Völker Amerikas (22.12.)
-  // Hochmittelalter (31.10.)
+  // Völker außerhalb Roms (26.12.)
+  R1_comitat:{schild:.6},R1_speer:{schild:.6},S2_so_schwert:{schild:.55,bloss:true},S2_so_speer:{schild:.55,bloss:true},S2_so_bogen:{schild:0,bloss:true},S2_so_reiter:{schild:.3,bloss:true},O1_kr_speer:{schild:.4},O1_kr_schwert:{schild:.4},O1_kr_bogen:{schild:0},
+  O1_qing_speer:{schild:.45},O1_qing_schwert:{schild:.45},O1_qing_reiter:{schild:0},N1_strelitze:{schild:0},N1_fluegelhusar:{schild:0},N2_nizam:{schild:0},
 };
 /* Fähigkeiten (31.10., R1): je Paket höchstens zwei; ein Knopf „Fähigkeit“ schaltet sie. Schildkröte/Schildwall/Keil sind An/Aus-Haltungen, die Wurfsalve gibt es einmal je Schlacht.
    Schildkröte: Fernschaden ×0,25 (von allen Seiten, Schilde auch oben), Tempo ×0,4, Angriff ×0,8, enger Verband · Keil (nur berittene Schwerreiter): Ansturm ×1,25, Abwehr ×0,85
    Schildwall: Abwehr ×1,2 von vorn, Reiteransturm von vorn ×0,5 (31.10. abgeschwächt), kein Laufen · Wurfsalve: eine Pilum-Salve je Mann auf die nächste Einheit in 32 m (wie Plänkler-Speere) */
-const PULVER_PAK={N1_musketier:1,N1_ar_musket:1,N1_as_musket:1,N2_linie:1,N2_grenadier:1,N1_janitschar:1,N2_jaeger:1,U1_pl_muskete:1};   // tragen Musketen: Fußvolk ohne Fernrolle feuert einmal eine Salve, dann Bajonett
-const FAEH={N2_linie:['salve'],N2_grenadier:['salve'],M2_hellebarde_:[],A1_hastatus:['schildkroete','salve'],A1_legion:['schildkroete','salve'],A1_eques:['keil'],A7_hetairos:['keil'],A6_reiter:['keil'],M2_templer:['keil'],N2_kuerass:['keil'],A6_adlig:['keil'],A7_hoplit:['schildwall'],A7_phalangit:['schildwall'],A2_libysch:['schildwall'],
+const PULVER_PAK={N1_musketier:1,N1_ar_musket:1,N1_as_musket:1,N2_linie:1,N2_grenadier:1,N1_janitschar:1,N2_jaeger:1,U1_pl_muskete:1,N1_strelitze:1,N2_nizam:1};   // tragen Musketen: Fußvolk ohne Fernrolle feuert einmal eine Salve, dann Bajonett
+const FAEH={R1_comitat:['salve'],R1_speer:['schildwall'],S2_so_speer:['schildwall'],O1_kr_speer:['schildwall'],O1_qing_speer:['schildwall'],N1_fluegelhusar:['keil'],N1_strelitze:['salve'],N2_nizam:['salve'],N2_linie:['salve'],N2_grenadier:['salve'],M2_hellebarde_:[],A1_hastatus:['schildkroete','salve'],A1_legion:['schildkroete','salve'],A1_eques:['keil'],A7_hetairos:['keil'],A6_reiter:['keil'],M2_templer:['keil'],N2_kuerass:['keil'],A6_adlig:['keil'],A7_hoplit:['schildwall'],A7_phalangit:['schildwall'],A2_libysch:['schildwall'],
   M1_heerbann:['schildwall'],M3_skutatos:['schildwall'],M1_panzerreiter:['keil'],M3_kataphrakt:['keil'],M2_sergeant:['schildwall'],M2_ritter:['keil'],
   A1_triarius:['schildwall'],O1_cn_speer:['schildwall'],O1_cn_reiter:['keil'],M3_ar_speer:['schildwall'],M4_af_speer:['schildwall'],S1_in_speer:['schildwall'],M2_pike:['schildwall'],M3_ar_reiter:['keil'],M3_st_lanze:['keil']};
 const FAEH_KURZ={schildkroete:'Testudo',schildwall:'Wall'};
@@ -454,6 +456,25 @@ function paketAmerika(P,pid,rolle,e){   // 22.12.: Völker Amerikas – Mesoamer
   return nord?'U1_pl_keule':and?'U1_in_keule':'U1_az_schwert';
 }
 const PAK_EIGEN={galater:'A6_nackt',berserker:'M1_berserker',templer:'M2_templer',landsk:'N1_landsknecht',conquist:'N1_rodela',janits:'N1_janitschar',husar:'N2_husar',chasseur:'N2_husar',jaeger:'N2_jaeger',voltig:'N2_jaeger',minute:'N2_jaeger',streitw:'A6_reiter',germreit:'A6_reiter',auxreit:'A6_reiter'};
+function weltPaket(pid,rolle,ue,kultur,st,pak){   // 26.12.: Völker, die bisher fremde Figuren trugen; st = Volk aus der Kampagne
+  if(rolle==='art')return null;const T=(a,b,c,d)=>({sword:a,spear:b,missile:c,cav:d})[rolle]||null,basis=pid.slice(0,6)==='basis_',feuer=PULVER_PAK[pak]&&rolle==='missile';
+  if(pid==='legion'&&ue===1)return'R1_comitat';if(!basis)return null;
+  if(ue===1&&/latein|griech/.test(kultur))return T('R1_comitat','R1_speer','M3_toxotes','M3_kataphrakt');
+  if(kultur==='suedostasiatisch')return ue>=3&&feuer?'N1_as_musket':T('S2_so_schwert','S2_so_speer','S2_so_bogen','S2_so_reiter');
+  if(kultur==='koreanisch'&&ue>=2)return T('O1_kr_schwert','O1_kr_speer',feuer?null:'O1_kr_bogen','O1_cn_reiter');
+  if(kultur==='chinesisch'&&(ue===4||/qing|mandschu/.test(st)))return T('O1_qing_schwert','O1_qing_speer',null,'O1_qing_reiter');
+  if(/osman/.test(st)&&ue>=2)return ue===4?T('M3_ar_schwert','N2_nizam','N1_ar_musket','M3_ar_reiter'):T('M3_ar_schwert','M3_ar_speer',ue===3?'N1_ar_musket':'M3_ar_bogen','M3_ar_reiter');
+  if(/ungarn/.test(st)&&ue===3)return T('N1_landsknecht','M2_pike','N1_musketier','N1_reiter');
+  if(/haiti/.test(st))return T('N2_grenadier','N2_linie','N2_linie','N2_reiter');
+  if(/cordoba|granada/.test(st)&&ue>=1&&ue<=3)return T('M3_ar_schwert','M3_ar_speer','M3_ar_bogen','M3_ar_reiter');
+  if(ue===4&&rolle==='spear'&&/arab|semit|aegypt|berber|pers|kaukas|punisch/.test(kultur))return'M3_ar_speer';
+  if(ue===3&&/^polen/.test(st)&&rolle==='cav')return'N1_fluegelhusar';
+  if(ue===3&&kultur==='slawisch'&&rolle==='missile'&&!/^polen|boehm/.test(st))return'N1_strelitze';
+  if(ue===0&&/dakier|illyrer/.test(st))return T('A6_keltisch','A6_speer',null,null);
+  if(ue===0&&/seleuk/.test(st))return T('A7_hellenistisch','A7_hellenistisch','A7_toxotes','A7_hetairos');
+  if(ue>=1&&kultur==='habescha'&&rolle==='spear')return'A8_aksum';
+  return null;
+}
 function eigenePaket(pid,rolle,ue,kultur,pak){   // 24.12.: eigene Figuren für Einheiten, die vorher das Modell einer anderen trugen
   if(PAK_EIGEN[pid])return PAK_EIGEN[pid];if(pid==='kuerass')return ue>=4?'N2_kuerass':'N1_reiter';
   const kel=/kelt|german|britisch|nordisch|slaw/.test(kultur||''),basis=pid.slice(0,6)==='basis_';if(!basis)return null;
@@ -485,9 +506,9 @@ function schlachtEinheit(e){
   const G=ECHT_ROLLE[rolle],atkM=(1+RG.b)*(1+.08*wpn),defM=(1+RG.b)*(1+.08*arm),spd=B.spd||1;
   // Figurenpaket (Fernkämpfer brauchen ein Paket mit Wurf-Clips)
   let pak=(P.paketKultur&&P.paketKultur[e.kultur])||P.paket,genau=P.paketGenau!==false;
-  if(ue>=3&&P.reittier!=='E_elefant'){const q=paketNeuzeit(P,pid,rolle,pak);if(q!==pak){pak=q;genau=true;}}
+  if(ue>=3&&P.reittier!=='E_elefant'&&!P.fest){const q=paketNeuzeit(P,pid,rolle,pak);if(q!==pak){pak=q;genau=true;}}
   if(e.kultur==='indigen'&&!(ue>=4&&rolle==='art')){pak=paketAmerika(P,pid,rolle,e);genau=true;}
-  {const q=eigenePaket(pid,rolle,ue,e.kultur,pak);if(q){pak=q;genau=true;}}
+  {const q=weltPaket(pid,rolle,ue,e.kultur||'',String(e.stamm||e.volk||''),pak)||eigenePaket(pid,rolle,ue,e.kultur,pak);if(q){pak=q;genau=true;}}
   if(rolle==='missile'&&!FERN_PAKET[pak]){pak=ue>0?'M1_bogen':'A1_veles';genau=false;}   // 22.12.: ab dem Frühmittelalter Bogen statt Velites
   const art=rolle==='art',artN=art?Math.max(2,Math.min(5,Math.round((e.mann!=null?e.mann|0:R0.men*(M.men||1))/10))):0;   // R6: je 10 Mann ein Geschütz (2 bis 5), je Geschütz 3 Mann Bedienung (Figurenpaket Velites)
   const schl=art&&e.kultur==='indigen'&&!e.gewehr,KA=e.kultur,ost=/chines|japan|korea|suedost|khmer/.test(KA),mor=/arab|semit|aegypt|berber|pers|steppe|indisch|afrik|habesch|punisch/.test(KA);
@@ -761,11 +782,12 @@ float blN=clamp((uTime-aLoop.z)/0.2,0.0,1.0);
 if(blN<1.0){mat4 skO=skinClip(aAnimAlt,aLoop.y);skM=skO+(skM-skO)*blN;}
 if(aVG<254.5&&mod(floor(aVG/exp2(floor(aLoop.x*0.5))+0.001),2.0)<0.5)skM=mat4(0.0);`;
 function bewegung(d,b64){   // b2_*.json -> Animations-Textur (4 Spalten je Knochen, three-Achsen) wie bisher
-  const nb=d.bones.length,Q=new Int16Array(b64(d.q)),H=new Float32Array(b64(d.hip)),F=new Float32Array(d.h*nb*16),R=new Float32Array(nb*9),X=new Float32Array(nb*3),J=d.j;
+  const nb=d.bones.length,Q=new Int16Array(b64(d.q)),H=new Float32Array(b64(d.hip)),FR=d.frei?new Float32Array(b64(d.frei)):null,nf=FR?d.bones.filter(b=>b.p===-2).length:0,F=new Float32Array(d.h*nb*16),R=new Float32Array(nb*9),X=new Float32Array(nb*3),J=d.j;
   for(let f=0;f<d.h;f++)for(let i=0;i<nb;i++){
     const o=(f*nb+i)*4,x=Q[o]/32767,y=Q[o+1]/32767,z=Q[o+2]/32767,w=Q[o+3]/32767,r=i*9,p=d.bones[i].p,j=J[i];
     R[r]=1-2*(y*y+z*z);R[r+1]=2*(x*y-z*w);R[r+2]=2*(x*z+y*w);R[r+3]=2*(x*y+z*w);R[r+4]=1-2*(x*x+z*z);R[r+5]=2*(y*z-x*w);R[r+6]=2*(x*z-y*w);R[r+7]=2*(y*z+x*w);R[r+8]=1-2*(x*x+y*y);
-    if(p<0)for(let k=0;k<3;k++)X[i*3+k]=H[f*3+k];
+    if(p===-2)for(let k=0;k<3;k++)X[i*3+k]=FR[(f*nf+i-nb+nf)*3+k];   // Zusatzknochen (Muskete, Sehne, Pfeil): eigene Lage je Bild
+    else if(p<0)for(let k=0;k<3;k++)X[i*3+k]=H[f*3+k];
     else{const a=j[0]-J[p][0],b=j[1]-J[p][1],c=j[2]-J[p][2],s=p*9;for(let k=0;k<3;k++)X[i*3+k]=X[p*3+k]+R[s+k*3]*a+R[s+k*3+1]*b+R[s+k*3+2]*c;}
     const t=[0,1,2].map(k=>X[i*3+k]-R[r+k*3]*j[0]-R[r+k*3+1]*j[1]-R[r+k*3+2]*j[2]),e=(f*nb+i)*16;
     // Blender (x,y,z) -> three (x,z,-y): M'=C M C^T
@@ -2721,6 +2743,7 @@ function reserveWaehlen(){   // Sehr schwer: letzte Fußeinheit der KI (bei mind
 }
 /* Fahnenträger (26.12.): ein Mann je Fußtruppe trägt das Feldzeichen wirklich in beiden Händen; fällt er, sinkt es, und der Nächste hebt es auf */
 function traegerKit(pk){const P=/^([A-Z]\d)_(..)/.exec(pk||'');if(!P)return null;const a=P[1],b=P[2];
+  if(a==='R1')return'F_spaet';if(a==='S2')return'F_so';if(b==='kr')return'F_kr';if(b==='qi')return'F_qing';if(pk==='N2_nizam')return'F_orient';
   if(a==='A1'||a==='A3')return'F_rom';if(a==='A2'||a==='A7')return'F_hell';if(a==='A8'||a==='M4')return'F_afr';if(a==='A4'||a==='A6')return'F_kelt';if(a==='M1')return'F_frueh';
   if(a==='M3')return b==='ar'?'F_orient':b==='st'?'F_ost':'F_frueh';if(a==='M2')return'F_hoch';if(a==='O1')return'F_ost';if(a==='S1')return'F_ind';
   if(a==='N1')return b==='ar'||b==='ja'?'F_orient':b==='as'?'F_ost':'F_nz';if(a==='N2')return'F_nap';return null;}
@@ -3395,7 +3418,8 @@ function kampfTick(dt){
     if(act===A_WURF){
       sAT[i]+=dt;
       if(sPh[i]===0&&sAT[i]>=sHitT[i]){sPh[i]=1;abwurf(i);}
-      if(sAT[i]>=sDur[i]){sAct[i]=A_NIX;sCool[i]=Math.max(.3,sPer[i]-sDur[i]);}
+      if(sAT[i]>=sDur[i]){sAct[i]=A_NIX;sCool[i]=Math.max(.3,sPer[i]-sDur[i]);
+        const kc=KIT[sKit[i]].cl;if(u.fern&&!u.art&&!sRt[i]&&sSt[i]===S_FORM&&sAmmo[i]>0&&sCool[i]>1.6&&kc[C.laden]!==kc[C.stehen_bereit]){const L=kc[C.laden].len/30,tp=Math.max(.7,Math.min(2.2,L/Math.max(.5,sCool[i]-.25)));sGest[i]=setClip(i,C.laden,tp,true);sDreh[i]=0;}}   // 26.12.: Musketen und Armbrüste werden sichtbar geladen
     }else if(act===A_SCHLAG){
       sAT[i]+=dt;
       if(sPh[i]===0&&sAT[i]>=sReaT[i]){sPh[i]=1;reaktion(i);}
@@ -4277,7 +4301,8 @@ function figuren(dt){
           else if(st===S_KAMPF)ci=!u.linie||u.fern?C.kampf_bereit:u.pauseT>0?(h<5?C.stehen_bereit:C.kampf_bereit):(rw&&h<(u.gat==='hoplit'?8:4))||(!rw&&(i&1)&&h<6&&sFoe[i]>=0)?C.draengen:h===6&&K.schild>0?C.schild_hoch:h===7&&rw>1?C.stehen_bereit:C.kampf_bereit;
           else if(st===S_FORM&&((u.beschuss>0&&K.schild>0)||u.fa==='schildkroete'||u.fa==='schildwall'))ci=C.schild_hoch;
           else if(u.art&&st===S_FORM)ci=(sCur[i]===C.zuenden?null:artPlatz(u,sSlot[i])[3])??C.stehen;
-          else ci=u.linie&&u.feindD<35&&h<5?C.kampf_bereit:(phase==='aufstellung'&&sVar[i]||h<3)?C.stehen_b:C.stehen_bereit;
+          else if(!(u.beschuss>0)&&!u.engaged&&(phase!=='schlacht'||u.feindD>(u.fern?u.def.fern.reich+25:95)))ci=h<5?C.stehen_b:C.stehen;   // 26.12.: weit vom Feind steht die Truppe bei Fuß, Waffe aufrecht
+          else ci=u.linie&&u.feindD<35&&h<5?C.kampf_bereit:h<3&&!u.fern?C.stehen_b:C.stehen_bereit;
           setClip(i,ci,u.fa?sJit[i]:sJit[i]*(.7+((i*31)%61)/100));}}
         }
       }
