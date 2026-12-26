@@ -514,6 +514,8 @@ function schlachtEinheit(e){
   if(ue>=3&&P.reittier!=='E_elefant'&&!P.fest){const q=paketNeuzeit(P,pid,rolle,pak);if(q!==pak){pak=q;genau=true;}}
   if(e.kultur==='indigen'&&!(ue>=4&&rolle==='art')){pak=paketAmerika(P,pid,rolle,e);genau=true;}
   {const q=weltPaket(pid,rolle,ue,e.kultur||'',String(e.stamm||e.volk||''),pak)||eigenePaket(pid,rolle,ue,e.kultur,pak);if(q){pak=q;genau=true;}}
+  if(V&&/^(speermil|bogen|leichtr|aufg_sp|aufg_sw|aufg_rt)$/.test(pid)&&!/latein|griech|german|kelt|brit|nord|iber|slaw|thrak/.test(e.kultur||'')){   // 26.12.: Truppen, die jedes Volk hat, tragen die Tracht ihres Volkes
+    try{const q=schlachtEinheit(Object.assign({},e,{variante:undefined,rolle})).werte;if(!q.wagen&&!q.ele&&(rolle!=='missile'||FERN_PAKET[q.pakId]==='pfeil')){pak=q.pakId;genau=true;}}catch(x){}}
   if(rolle==='missile'&&!FERN_PAKET[pak]){pak=ue>0?'M1_bogen':'A1_veles';genau=false;}   // 22.12.: ab dem Frühmittelalter Bogen statt Velites
   const art=rolle==='art',artN=art?Math.max(2,Math.min(5,Math.round((e.mann!=null?e.mann|0:R0.men*(M.men||1))/10))):0;   // R6: je 10 Mann ein Geschütz (2 bis 5), je Geschütz 3 Mann Bedienung (Figurenpaket Velites)
   const schl=art&&e.kultur==='indigen'&&!e.gewehr,KA=e.kultur,ost=/chines|japan|korea|suedost|khmer/.test(KA),mor=/arab|semit|aegypt|berber|pers|steppe|indisch|afrik|habesch|punisch/.test(KA);

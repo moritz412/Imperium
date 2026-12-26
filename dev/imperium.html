@@ -2294,6 +2294,8 @@ function schlachtEinheit(e){
   if(ue>=3&&P.reittier!=='E_elefant'&&!P.fest){const q=paketNeuzeit(P,pid,rolle,pak);if(q!==pak){pak=q;genau=true;}}
   if(e.kultur==='indigen'&&!(ue>=4&&rolle==='art')){pak=paketAmerika(P,pid,rolle,e);genau=true;}
   {const q=weltPaket(pid,rolle,ue,e.kultur||'',String(e.stamm||e.volk||''),pak)||eigenePaket(pid,rolle,ue,e.kultur,pak);if(q){pak=q;genau=true;}}
+  if(V&&/^(speermil|bogen|leichtr|aufg_sp|aufg_sw|aufg_rt)$/.test(pid)&&!/latein|griech|german|kelt|brit|nord|iber|slaw|thrak/.test(e.kultur||'')){   // 26.12.: Truppen, die jedes Volk hat, tragen die Tracht ihres Volkes
+    try{const q=schlachtEinheit(Object.assign({},e,{variante:undefined,rolle})).werte;if(!q.wagen&&!q.ele&&(rolle!=='missile'||FERN_PAKET[q.pakId]==='pfeil')){pak=q.pakId;genau=true;}}catch(x){}}
   if(rolle==='missile'&&!FERN_PAKET[pak]){pak=ue>0?'M1_bogen':'A1_veles';genau=false;}   // 22.12.: ab dem Frühmittelalter Bogen statt Velites
   const art=rolle==='art',artN=art?Math.max(2,Math.min(5,Math.round((e.mann!=null?e.mann|0:R0.men*(M.men||1))/10))):0;   // R6: je 10 Mann ein Geschütz (2 bis 5), je Geschütz 3 Mann Bedienung (Figurenpaket Velites)
   const schl=art&&e.kultur==='indigen'&&!e.gewehr,KA=e.kultur,ost=/chines|japan|korea|suedost|khmer/.test(KA),mor=/arab|semit|aegypt|berber|pers|steppe|indisch|afrik|habesch|punisch/.test(KA);
@@ -16727,6 +16729,7 @@ const RUL_TRAITS={
 // v406 (24.12.): Äthiopien mit eigenen Städten durch alle Epochen, befestigte Steppenstädte statt Jurtenlager, Burgen je Kulturraum, weiche Ränder gesperrter Gebiete
 // v407 (24.12.): Forschung mit eigenen Namen für elf Kulturräume, Gesichter und Kulissen aus der eigenen Kultur am Hof und in der Forschung, Kopfzeile der Forschung repariert, Truppenpreise angeglichen
 // v408 (24.12.): Eigene Truppen für alle Völker: 21 neue Figuren und 26 neue, historisch belegte Einheiten, darunter Streitwagen (Kyrene, Gallien, Indien, China) und Kamelreiter (Nabatäer, Dromedarii, Beduinen, Tuareg). Helle Stoffe ohne Flecken.
+// v409 (24.12.): Truppenkarten zeigen jetzt die echte Tracht jedes Volkes (128 neue Bilder aus den Schlachtfiguren). Lange Namen brechen sauber um. Allgemeine Truppen wie Speermiliz tragen die Kleidung ihres Volkes, die Berufslegion gibt es nur noch im Mittelmeerraum und in Europa.
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
