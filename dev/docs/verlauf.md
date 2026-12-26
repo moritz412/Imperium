@@ -560,3 +560,5 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - Bogen img/u_sheet2.webp (pc/truppbilder/), PIC.figBild, KF.figur; Kamelreiter und Wagen auch als Kartenfiguren
 ## v410
 - Offline-Liste um neue Kartenfiguren ergänzt (OFF_VER v252)
+## v411
+- Regimenter mit Namen und Ehrenbändern, Denkmäler auf Schlachtfeldern (Highlights 4 und 5)
