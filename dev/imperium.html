@@ -3825,11 +3825,18 @@ function lagerBauen(g){
   const beid=(a,b,c,k)=>{tri(a,b,c,k);tri(a,c,b,k);};
   const viereck=(a,b,c,d,k)=>{beid(a,b,c,k);beid(a,c,d,k);};
   const kasten=(W,x0,x1,h0,h1,d0,d1,k)=>{viereck(W(x0,h0,d0),W(x1,h0,d0),W(x1,h1,d0),W(x0,h1,d0),k);viereck(W(x0,h0,d1),W(x1,h0,d1),W(x1,h1,d1),W(x0,h1,d1),k);viereck(W(x0,h0,d0),W(x0,h0,d1),W(x0,h1,d1),W(x0,h1,d0),k);viereck(W(x1,h0,d0),W(x1,h0,d1),W(x1,h1,d1),W(x1,h1,d0),k);viereck(W(x0,h1,d0),W(x1,h1,d0),W(x1,h1,d1),W(x0,h1,d1),k);};
-  const tuch=ep===0?[0x8a6b47,0x7d5f3e,0x94744f]:ep<3?[0xc9bda0,0xb8a988,0xd3c8ac]:[0xd9d3c2,0xcfc8b4,0xe0dbcb],holz=lin3(0x5a4028),dunkel=lin3(0x1e160f),erde=lin3(0x6e5a3c),erdeH=lin3(0x84704a);
+  const tuch=ep===0?[0x8a6b47,0x7d5f3e,0x94744f]:ep<3?[0xc9bda0,0xb8a988,0xd3c8ac]:[0xd9d3c2,0xcfc8b4,0xe0dbcb],holz=lin3(0x68523a),dunkel=lin3(0x1e160f),erde=lin3(0x6e5a3c),erdeH=lin3(0x84704a);
   const wappen=lin3((OPT.farben||[0xb02a22,0x7a3fa0])[seite]);
-  const first=(x,d,b,l,h,k)=>{const W=haus(x,d,(rn()-.5)*.08),a=W(-b/2,0,-l/2),B=W(b/2,0,-l/2),c=W(b/2,0,l/2),D=W(-b/2,0,l/2),f=W(0,h,-l/2),gg=W(0,h,l/2);
-    viereck(a,D,gg,f,k);viereck(B,c,gg,f,k.map(q=>q*.86));beid(a,B,f,k.map(q=>q*.74));beid(D,c,gg,k.map(q=>q*.74));
-    beid(W(-b*.16,0,-l/2-.03),W(b*.16,0,-l/2-.03),W(0,h*.62,-l/2-.03),dunkel);kasten(W,-.05,.05,h-.05,h+.35,-l/2-.05,-l/2+.05,holz);};
+  const stab=(A,B,r0,r1,k,n)=>{n=n||5;const a=new THREE.Vector3(...A),b=new THREE.Vector3(...B),q=b.clone().sub(a).normalize(),u=new THREE.Vector3(q.y,q.z,q.x).cross(q).normalize(),w=q.clone().cross(u),p=(c,r,i)=>{const g=i/n*TAU,x=Math.cos(g)*r,y=Math.sin(g)*r;return[c.x+u.x*x+w.x*y,c.y+u.y*x+w.y*y,c.z+u.z*x+w.z*y];};
+    for(let i=0;i<n;i++){const s=k.map(v=>v*(.82+.3*((i*7)%n)/n));quad(p(a,r0,i),p(a,r0,i+1),p(b,r1,i+1),p(b,r1,i),s);if(r1>.03)tri(p(b,r1,i),p(b,r1,i+1),B,s);}};
+  const seil=(A,B)=>stab(A,B,.018,.018,lin3(0x9a8a66),3);
+  const bahn=(f,nu,nv,k)=>{for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const s=k.map(q=>q*((i%2?.90:1.02)+(rn()-.5)*.10)*(.80+.24*(j+1)/nv));viereck(f(i/nu,j/nv),f((i+1)/nu,j/nv),f((i+1)/nu,(j+1)/nv),f(i/nu,(j+1)/nv),s);}};   // Stoffbahnen mit Nähten, unten schmutziger
+  const first=(x,d,b,l,h,k)=>{const W=haus(x,d,(rn()-.5)*.08),hw=h*.22;
+    for(const q of[-1,1])bahn((u,v)=>{const sag=Math.sin(u*PI)*Math.sin(v*PI)*.13+Math.sin(u*PI)*.07*v;return W(q*b/2*(1-v)*(1-.10*Math.sin(v*PI)),hw+(h-hw)*v-sag,(u-.5)*l);},6,3,k),bahn((u,v)=>W(q*(b/2+.06*(1-v)),hw*v,(u-.5)*l),6,1,k.map(z=>z*.8));
+    bahn((u,v)=>{const w=(u-.5)*b*(1-Math.max(0,v-.18)/.82);return W(w,h*v,l/2);},4,3,k.map(q=>q*.80));
+    bahn((u,v)=>{const w0=(b/2)*(1-Math.max(0,v-.18)/.82),o=.24*b*(1-v)*(v<.8?1:0);return W(-o-u*(w0-o),h*v,-l/2-.04*Math.sin(u*PI));},3,3,k.map(q=>q*.84));bahn((u,v)=>{const w0=(b/2)*(1-Math.max(0,v-.18)/.82),o=.24*b*(1-v)*(v<.8?1:0);return W(o+u*(w0-o),h*v,-l/2-.04*Math.sin(u*PI));},3,3,k.map(q=>q*.84));
+    beid(W(-.23*b,0,-l/2+.5),W(.23*b,0,-l/2+.5),W(0,h*.82,-l/2+.5),dunkel);stab(W(0,h+.02,-l/2-.35),W(0,h+.02,l/2+.25),.05,.05,holz);stab(W(0,0,-l/2-.1),W(0,h+.35,-l/2-.1),.055,.045,holz);
+    for(const q of[-1,1])for(const u of[-.42,0,.42])seil(W(q*b*.49,hw,u*l),W(q*(b*.5+.95),.02,u*l*1.12));};
   const rund=(x,d,R,hw,h,k,band)=>{const W=haus(x,d,rn()*.6),N8=10;for(let i=0;i<N8;i++){const a=i/N8*TAU,b=(i+1)/N8*TAU,p=(w,r,y)=>W(Math.cos(w)*r,y,Math.sin(w)*r),kk=i%2&&band?wappen:k;
       viereck(p(a,R,0),p(b,R,0),p(b,R,hw),p(a,R,hw),kk);beid(p(a,R*1.12,hw),p(b,R*1.12,hw),W(0,h,0),kk.map(q=>q*.92));}
     kasten(W,-.05,.05,h-.1,h+.9,-.05,.05,holz);beid(W(0,h+.9,0),W(.9,h+.7,0),W(0,h+.5,0),wappen);beid(W(-.45,0,-R*1.02),W(.45,0,-R*1.02),W(0,hw+.2,-R*1.02),dunkel);};
@@ -3842,27 +3849,44 @@ function lagerBauen(g){
     const k=lin3(tuch[(rn()*3)|0]);if((ep===1||ep===2)&&(i+rh*2)%3===0)rund(x,d,2.1,1.6,3.6,k,rh===1);else first(x,d,3.6,ep<3?4.4:4,ep<3?2.2:2.4,k);}
   if(!nass(0,14)){if(ep===0)first(0,14,7,8,4,lin3(0x8e3b2a));else if(ep<3)rund(0,14,4,2.4,5.6,lin3(0xd8ceb4),true);else first(0,14,6.5,7.5,3.8,lin3(0xe4dfd0));}
   for(const[x,d,w]of[[-52,12,.4],[-50,2,1.7],[51,10,-.5],[47,-4,1.2],[-16,17,1.5],[19,16,-1.4]])if(!nass(x,d))karren(x,d,w+(rn()-.5)*.3);
-  // Umwehrung: Front mit breiter Lücke, zwei Flanken, hinten offen
-  const strecke=(x0,d0,x1,d1)=>{const lg=Math.hypot(x1-x0,d1-d0),m=Math.ceil(lg/3),ux=(x1-x0)/lg,ud=(d1-d0)/lg;
-    for(let i=0;i<m;i++){const a=i*lg/m,b=(i+1)*lg/m,p=(t,q,h)=>{const x=x0+ux*t-ud*q,d=d0+ud*t+ux*q;return welt(x,d,h,H(x,zc+s*d)-.05);};
-      if(nass(x0+ux*a,d0+ud*a)||nass(x0+ux*b,d0+ud*b))continue;const wh=ep>=3?1.25:.7;
-      viereck(p(a,-1.3,0),p(b,-1.3,0),p(b,-.4,wh),p(a,-.4,wh),erde);viereck(p(a,.4,wh),p(b,.4,wh),p(b,1.3,0),p(a,1.3,0),erde.map(q=>q*.85));viereck(p(a,-.4,wh),p(b,-.4,wh),p(b,.4,wh),p(a,.4,wh),erdeH);
-      beid(p(a,-1.3,0),p(a,-.4,wh),p(a,.4,wh),erde);beid(p(a,-1.3,0),p(a,.4,wh),p(a,1.3,0),erde);beid(p(b,-1.3,0),p(b,-.4,wh),p(b,.4,wh),erde);beid(p(b,-1.3,0),p(b,.4,wh),p(b,1.3,0),erde);
-      if(ep<4)for(let t=a+.25;t<b;t+=ep===3?1.1:.55){const hh=(ep===3?.6:1.35)+rn()*.3,k=holz.map(q=>q*(.85+rn()*.5)),f=p(t,(rn()-.5)*.1,wh+hh+.3),A=p(t-.2,-.14,wh-.1),B=p(t+.2,-.14,wh-.1),Cc=p(t,.2,wh-.1);beid(A,B,f,k);beid(B,Cc,f,k.map(q=>q*.8));beid(Cc,A,f,k.map(q=>q*.65));}
-    }};
-  strecke(-58,-16,-14,-16);strecke(14,-16,58,-16);strecke(-58,-16,-58,15);strecke(58,-16,58,15);
-  if(L.ring){strecke(-58,15,-14,15);strecke(14,15,58,15);}   // Belagerungsring: auch nach außen gegen den Entsatz befestigt
+  // Umwehrung ringsum (v425): Graben, Erdwall mit Grassoden, Palisade aus Pfählen mit Querhölzern, vier Tore mit Türmen
+  const wh=ep>=3?1.5:1.35,HK_=28;
+  const strecke=(x0,d0,x1,d1)=>{const lg=Math.hypot(x1-x0,d1-d0),m=Math.ceil(lg/2.6),ux=(x1-x0)/lg,ud=(d1-d0)/lg,p=(t,q,h)=>{const x=x0+ux*t-ud*q,d=d0+ud*t+ux*q;return welt(x,d,h,H(x,zc+s*d)-.05);},dr=lin3(0x3d3020),gras=lin3(0x5d6236);
+    const PR=[[-4.6,.02,erdeH],[-4.0,.42,erde],[-3.5,.40,erde],[-3.0,.05,dr],[-1.9,.05,dr],[-1.5,.30,erde],[-.75,wh,gras],[.9,wh+.05,erdeH],[2.4,.0,erde]];
+    for(let i=0;i<m;i++){const a=i*lg/m,b=(i+1)*lg/m;if(nass(x0+ux*a,d0+ud*a)||nass(x0+ux*b,d0+ud*b))continue;
+      for(let k=0;k<PR.length-1;k++){const c=PR[k][2].map(q=>q*(.86+rn()*.26)),w=(q,t2)=>q+Math.sin(t2*1.7+k)*.06;viereck(p(a,w(PR[k][0],a),PR[k][1]),p(b,w(PR[k][0],b),PR[k][1]),p(b,w(PR[k+1][0],b),PR[k+1][1]),p(a,w(PR[k+1][0],a),PR[k+1][1]),c);}
+      for(const[e,g]of[[a,i===0],[b,i===m-1]])if(g){for(let k=5;k<PR.length-1;k++)beid(p(e,PR[k][0],0),p(e,PR[k][0],PR[k][1]),p(e,PR[k+1][0],PR[k+1][1]),erde);}
+      if(ep<4)for(let t=a+.18;t<b;t+=ep===3?1.0:.305){const hh=(ep===3?.7:1.75)+rn()*.22,k=holz.map(q=>q*(.8+rn()*.6)),q=-.45+(rn()-.5)*.07,f=p(t+(rn()-.5)*.06,q,wh+hh+.28),A=p(t,q,wh-.35),B=p(t+(rn()-.5)*.04,q,wh+hh);stab(A,B,.155,.14,k,5);const n_=5;stab(B,f,.14,.012,lin3(0xa98a5e),4);}
+      if(ep<3)for(const h of[.55,1.35])stab(p(a,-.22,wh+h),p(b,-.22,wh+h),.05,.05,holz,4);}};
+  const turm=(x,d)=>{if(nass(x,d))return;const W=haus(x,d,0),b=1.35,hh=ep<3?5.2:4.4;for(const u of[-1,1])for(const v of[-1,1])stab(W(u*b,-.3,v*b),W(u*b*.88,hh+(ep<3?2.2:.95),v*b*.88),.15,.12,holz,6);
+    for(const u of[-1,1]){stab(W(u*b,.4,-b),W(u*b*.92,hh-.4,b*.92),.06,.06,holz,4);stab(W(-b,.4,u*b),W(b*.92,hh-.4,u*b*.92),.06,.06,holz,4);}
+    for(let k=-4;k<=4;k++)kasten(W,k*.33-.15,k*.33+.15,hh-.1,hh,-1.5,1.5,holz.map(q=>q*(1+rn()*.5)));for(const u of[-1,1])for(let k=0;k<7;k++){const z=-1.4+k*.46;kasten(W,u*1.42-.04,u*1.42+.04,hh,hh+1.0,z-.2,z+.2,holz.map(q=>q*(.9+rn()*.6)));kasten(W,z-.2,z+.2,hh,hh+1.0,u*1.42-.04,u*1.42+.04,holz.map(q=>q*(.9+rn()*.6)));}
+    if(ep<3)for(const q of[-1,1])bahn((u,v)=>W(q*1.75*(1-v),hh+2.0+1.1*v-Math.sin(u*PI)*.06,(u-.5)*3.7),4,2,lin3(0x7a5636));for(const u of[-.25,.25])stab(W(u,0,1.9),W(u,hh,1.5),.045,.045,holz,4);for(let k=1;k<hh/.42;k++)stab(W(-.25,k*.42,1.9-.4*k*.42/hh),W(.25,k*.42,1.9-.4*k*.42/hh),.03,.03,holz,3);
+    stab(W(0,hh+2.9,0),W(0,hh+5,0),.04,.03,holz,4);bahn((u,v)=>W(.05+u*1.3,hh+4.0+v*.85+Math.sin(u*5)*.06,Math.sin(u*4.2)*.18),4,1,wappen);};
+  const T_=(x,d)=>[x,d];
+  strecke(-58,-16,-14,-16);strecke(14,-16,58,-16);strecke(-58,1,-58,-16);strecke(-58,HK_,-58,9);strecke(58,-16,58,1);strecke(58,9,58,HK_);strecke(-4.5,HK_,-58,HK_);strecke(58,HK_,4.5,HK_);
+  for(const[x,d]of[[-12.4,-16],[12.4,-16],[-57.6,-.8],[-57.6,10.8],[57.6,-.8],[57.6,10.8],[-6,HK_-.4],[6,HK_-.4]])turm(x,d);
+  // Lagerleben: Speerpyramiden, Schildreihen, Brennholz, Fässer, Pferdeleine
+  const bunt=[wappen.map(q=>q*.45+.03),lin3(0x6d5a3a),lin3(0x8a7448)];
+  for(const[x,d]of[[-26,-12],[-40,-11.5],[27,-12],[41,-11.5],[-9,8],[10,7.5]]){if(nass(x,d))continue;const W=haus(x,d,rn()*3);for(let k=0;k<7;k++){const a=k/7*TAU;stab(W(Math.cos(a)*.55,0,Math.sin(a)*.55),W(-Math.cos(a)*.10,2.25,-Math.sin(a)*.10),.025,.022,lin3(0x8a6c44),3);}for(let k=0;k<4;k++){const a=k*1.6,cx=Math.cos(a)*.95,cz=Math.sin(a)*.95,N8=8;for(let i=0;i<N8;i++){const g=i/N8*TAU,g2=(i+1)/N8*TAU,q=w=>W(cx-Math.sin(a)*Math.cos(w)*.42,.44+Math.sin(w)*.42,cz+Math.cos(a)*Math.cos(w)*.42);beid(q(g),q(g2),W(cx*1.12,.44,cz*1.12),bunt[k%3]);}}}
+  for(const[x,d]of[[-30,7.5],[33,7.3],[-46,17],[46,18]]){if(nass(x,d))continue;const W=haus(x,d,rn()*.5);for(let r2=0;r2<4;r2++)for(let k=0;k<6-r2;k++)stab(W(-.8,.14+r2*.24,(k-(5-r2)/2)*.29),W(.8,.14+r2*.24,(k-(5-r2)/2)*.29),.13,.13,lin3(k%3?0x74532f:0x8a6540),6);}
+  for(const[x,d]of[[-22,22],[-20.8,22.4],[-21.5,23.3],[22,22],[23.2,22.6],[4.6,17.5],[-5,17.8]]){if(nass(x,d))continue;const W=haus(x,d,0);stab(W(0,0,0),W(0,.45,0),.31,.38,lin3(0x7d5a36),9);stab(W(0,.45,0),W(0,.92,0),.38,.31,lin3(0x86623c),9);}
   // Feuer mit Steinkranz
   for(const[x,d]of[[-33,-2.3],[-18,7.2],[3,3],[25,-2.3],[40,7.2],[-3,-10]]){if(nass(x,d))continue;const y=H(x,zc+s*d),W=haus(x,d,rn()*TAU);
     for(let i=0;i<7;i++){const a=i/7*TAU,cx=Math.cos(a)*.7,cz=Math.sin(a)*.7;kasten(W,cx-.16,cx+.16,0,.22,cz-.16,cz+.16,lin3(0x77716a));}
     kasten(W,-.5,.5,.05,.2,-.09,.09,dunkel);kasten(W,-.09,.09,.08,.23,-.5,.5,dunkel);
-    for(let i=0;i<4;i++){const a=i*PI/4,cx=Math.cos(a)*.42,cz=Math.sin(a)*.42,h=.9+rn()*.7;for(const[p,q]of[[W(-cx,.15,-cz),W(cx,.15,cz)],[W(cx,.15,cz),W(-cx,.15,-cz)]]){FP.push(...p,...q,...W((rn()-.5)*.3,h,(rn()-.5)*.3));FC.push(1,.22,.03,1,.22,.03,1,.72,.18);}}
+    FP.push(x,y+.12,zc+s*d);
     LAGER.pos.push(x,y+1.4,zc+s*d);}
   const netz=(pos,nor,col,mat)=>{const gg=new THREE.BufferGeometry();gg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));if(nor)gg.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));gg.setAttribute('color',new THREE.Float32BufferAttribute(col,3));const m=new THREE.Mesh(gg,mat);scene.add(m);return m;};
-  LAGER.netz=netz(P,N,C,new THREE.MeshLambertMaterial({vertexColors:true}));LAGER.netz.castShadow=LAGER.netz.receiveShadow=true;
-  if(FP.length)LAGER.feuer=netz(FP,null,FC,new THREE.MeshBasicMaterial({vertexColors:true}));
+  LAGER.netz=netz(P,N,C,steinDetail(new THREE.MeshStandardMaterial({vertexColors:true,roughness:.95}),'stein2',.45,1.4));LAGER.netz.castShadow=LAGER.netz.receiveShadow=true;
+  if(FP.length){const q=new THREE.InstancedBufferGeometry(),iP=[],iA=[];q.setAttribute('position',new THREE.Float32BufferAttribute([-.5,0,0,.5,0,0,.5,1,0,-.5,1,0],3));q.setIndex([0,1,2,0,2,3]);for(let k=0;k<FP.length;k+=3)for(let j=0;j<3;j++){const a=j*2.09+k;iP.push(FP[k]+Math.cos(a)*.16,FP[k+1],FP[k+2]+Math.sin(a)*.16);iA.push(rn(),.8+rn()*.5);}
+    q.setAttribute('iP',new THREE.InstancedBufferAttribute(new Float32Array(iP),3));q.setAttribute('iA',new THREE.InstancedBufferAttribute(new Float32Array(iA),2));q.instanceCount=iP.length/3;   // Lagerfeuer: züngelnde Flammen statt fester Kegel
+    LAGER.feuer=new THREE.Mesh(q,new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,uniforms:{uT:UWT},
+      vertexShader:'attribute vec3 iP;attribute vec2 iA;uniform float uT;varying vec2 vU;varying float vS;void main(){vU=vec2(position.x,position.y);vS=iA.x;vec4 m=viewMatrix*vec4(iP,1.);float h=1.55*iA.y*(.85+.15*sin(uT*8.+iA.x*50.));m.x+=position.x*1.25*iA.y;m.xyz+=(viewMatrix*vec4(0.,position.y*h,0.,0.)).xyz;gl_Position=projectionMatrix*m;}',
+      fragmentShader:`uniform float uT;varying vec2 vU;varying float vS;float h2(vec2 p){p=fract(p*vec2(.1031,.1130));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
+void main(){float v=vU.y,n=n2(vec2(vU.x*4.+vS*23.,v*3.-uT*2.8-vS*9.))*.65+n2(vec2(vU.x*9.+vS*11.,v*6.-uT*5.))*.35,x=vU.x+(n-.5)*.5*v,f=(1.-abs(x)*2.6/(1.02-v*.78))*.95+(n-.5)*1.5*(.2+v)-v*.55;f*=smoothstep(0.,.1,v+.03);float a=smoothstep(.02,.4,f);vec3 c=mix(vec3(.62,.10,.015),vec3(1.,.40,.06),smoothstep(.05,.42,f));c=mix(c,vec3(1.,.80,.40),smoothstep(.45,1.,f));gl_FragColor=vec4(c*a,a*.7);}`}));LAGER.feuer.frustumCulled=false;LAGER.feuer.renderOrder=3;scene.add(LAGER.feuer);}
   // Boden festgetreten, Bäume und Büsche weichen
-  umHide(0,0,0,(px,pz)=>Math.abs(px)<64&&(pz-zc)*s>-22&&(pz-zc)*s<46);for(let i=-6;i<=6;i++)for(let j=0;j<3;j++)umPaint(i*9,zc+s*(-9+j*10),7);
+  umHide(0,0,0,(px,pz)=>Math.abs(px)<64&&(pz-zc)*s>-22&&(pz-zc)*s<46);for(let i=-6;i<=6;i++)for(let j=0;j<4;j++)umPaint(i*9,zc+s*(-9+j*10),7);
 }
 function lagerRauch(dt){
   if((LAGER.t-=dt)>0)return;LAGER.t=.55;
@@ -7973,7 +7997,7 @@ const STADTWAND=(function(){
 float ab=sin(p.x*.31+sin(p.y*.23)*2.)*sin(p.y*.27+sin(p.x*.19)*2.)*.5+.5;vec3 hc=vec3(.40,.36,.30)*(.72+.45*dot(diffuseColor.rgb,vec3(1.1)));diffuseColor.rgb=mix(diffuseColor.rgb,hc*(.55+.45*fu),max(ln,ri)*in_*(.10+.26*ab));}`);};pm.material.customProgramCacheKey=()=>'platz2'+dz+zq;}pm.receiveShadow=true;pm.renderOrder=1;scene.add(pm);
     const PA=geo.attributes.position,Y0=Float32Array.from(PA.array),heb=(b,dy)=>{for(let k=b[0]+1;k<b[1];k+=3)PA.array[k]=dy===0?Y0[k]:Y0[k]+dy;PA.needsUpdate=true;};
     /* Belagerungsgerät (23.12. neu): je Gerät ein zusammengefügtes Netz mit Farben je Bauteil – dicker, heller und damit auch aus Feldherrensicht erkennbar */
-    const{hm,bau}=GERAET,{HOLZ,DUNKEL,EISEN,HAUT,HAUT2,TUCH}=GERAET.F,lg=[],tz_=mulberry(4711);
+    const{hm,bau}=GERAET,{HOLZ,DUNKEL,EISEN,HAUT,HAUT2,TUCH,SEIL}=GERAET.F,lg=[],tz_=mulberry(4711);
     // Rand des Platzes (24.12.): Marktstände, Karren, Fässer, Säcke, Heu, Trog und Brennholz außerhalb der Kampffläche (|x| > 47)
     {const B=bau(),rn=mulberry(913),STEIN=0x9a9382,pk=A=>A[Math.floor(rn()*A.length)],yb=H(0,wandZ(40)),TU=[0x8a4a33,0x9a7448,0x6d6a52,0x7d3a2c,0xa08c62,0x5c5440];
       const stand=(x,z,s)=>{const t=pk(TU),b=3.4+rn();for(const u of[-1,1])for(const v of[-1,1])B.kasten(.14,v*s>0?2.9:2.3,.14,x+v*1.15,yb+(v*s>0?1.45:1.15),z+u*b/2,DUNKEL);B.kasten(2.9,.05,b+.5,x,yb+2.66,z,t,0,0,s*.23);for(let k=0;k<5;k++)B.kasten(.05,.28,(b+.5)/5-.04,x-s*1.42,yb+2.18,z-b/2+(k+.5)*(b+.5)/5-.25,k%2?t:TU[4]);B.kasten(1.0,.10,b,x-s*.7,yb+.95,z,HOLZ);for(const u of[-1,1])B.kasten(.8,.9,.1,x-s*.7,yb+.45,z+u*b*.42,DUNKEL);
@@ -8007,24 +8031,33 @@ float ab=sin(p.x*.31+sin(p.y*.23)*2.)*sin(p.y*.27+sin(p.x*.19)*2.)*.5+.5;vec3 hc
       g.add(treppe.clone());g.position.set(qx(q,-1.6),RI?H(q.x,q.z):y,qz(q,-1.6));if(RI)g.rotation.y=qf(q)+PI;else if(dz<0)g.rotation.y=PI;scene.add(g);lg.push(g);};
     // Leitern, die die Trupps sichtbar zur Mauer tragen (waagrecht in Schulterhöhe)
     const trag=[],tragVorlage=leiter(Ll,.9);for(let k=0;k<6;k++){const g=new THREE.Group();for(const dx of[-2.2,2.2])teilH(g,tragVorlage.clone(),dx,1.75,-Ll/2,PI/2);g.visible=false;scene.add(g);trag.push(g);}
-    const ram=(()=>{const B=bau();   // Rammbock unter einem Schutzdach: Gerüst, Dach aus Häuten und Brettern, Balken mit Eisenkopf
-      for(const a of[-1.5,1.5]){B.kasten(.34,.34,6.4,a,.95,0,DUNKEL);for(const c of[-2.7,0,2.7]){B.kasten(.26,2.3,.26,a,2,c,HOLZ);}B.kasten(.24,.24,6.4,a,3.1,0,DUNKEL);for(const c of[-2.3,0,2.3])B.rad(.66,.3,a*1.22,.66,c);}
-      for(const c of[-2.7,0,2.7]){B.kasten(3.2,.24,.24,0,3.1,c,DUNKEL);B.kasten(.2,1.1,.2,0,3.7,c,HOLZ);}B.kasten(.3,.3,7,0,4.3,0,DUNKEL);
-      for(const a of[-1,1])for(let k=0;k<8;k++)B.kasten(2.25,.14,.82,a*.95,3.68,-2.98+k*.85,k%3===1?HAUT2:HAUT,0,0,-a*.6);
-      B.kasten(.62,.62,6.8,0,1.6,.5,HOLZ);B.kasten(.86,.86,.7,0,1.6,4.1,EISEN);B.kegel(.5,.9,0,1.6,4.85,EISEN);for(const c of[-1.6,1.6])B.kasten(.07,1.5,.07,0,2.45,c,EISEN);
+    const HF=[0x6d4630,0x7a573a,0x5b3b29,0x6a4f38,0x7d5238,0x54402f],r9=mulberry(5151),fell=(B,b,l,x,y,z,rx,ry,rz)=>{B.kasten(b,.07+r9()*.05,l,x,y,z,HF[(r9()*6)|0],rx+(r9()-.5)*.07,ry+(r9()-.5)*.16,rz+(r9()-.5)*.05);};
+    const ram=(()=>{const B=bau();   // Rammbock (v425): Schutzdach aus überlappenden, nassen Häuten auf Sparren, runder Stamm mit Eisenbändern an Seilen, Widderkopf
+      for(const a of[-1.5,1.5]){B.balk(.34,.34,6.6,a,.95,0,DUNKEL);for(const c of[-2.7,0,2.7])B.balk(.26,2.35,.26,a,2,c,HOLZ);B.balk(.24,.24,6.6,a,3.12,0,DUNKEL);for(const s2 of[-1,1])B.balk(.13,2.9,.13,a,2.0,s2*1.35,HOLZ,s2*.88);for(const c of[-2.2,0,2.2])B.rad(.74,.26,a*1.24,.74,c);}
+      for(const c of[-2.7,0,2.7]){B.balk(3.3,.24,.24,0,3.1,c,DUNKEL);B.balk(.2,1.15,.2,0,3.7,c,HOLZ);B.balk(3.0,.2,.2,0,.95,c,DUNKEL);}B.balk(.26,.26,7.3,0,4.32,0,DUNKEL);
+      for(const a of[-1,1]){for(let k=0;k<9;k++)B.balk(2.3,.12,.12,a*.95,3.66,-3.2+k*.8,HOLZ,0,0,-a*.6);for(let r=0;r<3;r++)for(let k=0;k<6;k++)fell(B,1.0,1.42,a*(1.62-r*.66),3.36+r*.45,-3.0+k*1.2+(r%2)*.35,0,0,-a*.6);
+        for(let k=0;k<6;k++)B.kasten(.07,1.0+r9()*.35,1.18,a*1.72,2.62,-2.95+k*1.18,HF[(r9()*6)|0],(r9()-.5)*.06,0,a*.05);}   // Häute hängen seitlich herab
+      B.zyl(.40,.36,6.6,0,1.62,.4,HOLZ,PI/2,0,0,14);for(const c of[-2.4,-1.2,0,1.2,2.4,3.3])B.zyl(.42,.42,.16,0,1.62,c,EISEN,PI/2,0,0,14);B.zyl(.48,.40,.7,0,1.62,3.95,EISEN,PI/2,0,0,12);B.kegel(.40,.55,0,1.62,4.55,EISEN);
+      for(const a of[-1,1])for(let k=0;k<5;k++){const w=k*.75;B.zyl(.09,.075,.26,a*(.40+Math.sin(w)*.24),1.80-Math.sin(w*.9)*.22,4.05-.3*Math.cos(w)+.12,EISEN,PI/2-w,0,0,7);}   // Widderhörner
+      for(const c of[-1.7,1.7])for(const a of[-1,1])B.zyl(.045,.045,1.75,a*.28,2.45,c,SEIL,0,0,a*.30,6);for(const c of[-1.7,1.7])B.zyl(.45,.45,.12,0,1.62,c,SEIL,PI/2,0,0,12);
       const m=B.netz();m.visible=false;scene.add(m);return m;})();
     const stufeSetzen=q=>{const T=TEILE[q.k];if(!q.k||!T.s1)return;const s=q.offen?3:q.hp<q.max*.34?2:q.hp<q.max*.68?1:0;if(s===q.st)return;const alt=q.st;q.st=s;heb(T.heil,s?-80:0);heb(T.s1,s===1?0:-80);heb(T.s2,s===2?0:-80);heb(T.schutt,s===3?0:-80);   // die Bresche wächst sichtbar (v372)
       if(s&&s<3&&alt!=null&&phase==='schlacht'){mauerLochWeg(q.x);erdWurf(q.x,H(q.x,qz(q,0))+h*.6,qz(q,-2.4),16,1.2);staub(qx(q,-4),qz(q,-4),12,2.8,.7);ereignis('mauer_treffer',q.x,qz(q,-2));hinweis(s===1?'Die Mauer bekommt Risse.':'Die Mauer bröckelt. Noch ein paar Treffer.');}};
     for(const{k}of WA.L)if(k){heb(TEILE[k].schutt,-80);if(TEILE[k].s1){heb(TEILE[k].s1,-80);heb(TEILE[k].s2,-80);}}
     const turm=new THREE.Group(),br_=(()=>{const B=bau();B.kasten(2.8,.16,3.2,0,h+.05,3.5,HOLZ);for(const a of[-1,1])B.kasten(.12,.8,3.2,a*1.4,h+.45,3.5,DUNKEL);return B.netz();})();
-    {const B=bau(),b=4.8,th=h+2.8;
-      for(const a of[-1,1])for(const c of[-1,1])B.kasten(.4,th+.6,.4,a*b/2,(th+.6)/2,c*2.2,DUNKEL);
-      for(const a of[-1,1])for(let k=0;k*.66<th-.9;k++)B.kasten(.16,.58,4.4,a*b/2,1.2+k*.66,0,HOLZ);
-      for(let k=0;k*.66<h-1.4;k++)B.kasten(b,.58,.16,0,1.2+k*.66,2.2,k%2?HAUT:HAUT2);   // Vorderwand mit nassen Häuten
-      for(const y of[h*.5,h,th])B.kasten(b+.4,.22,4.8,0,y,0,DUNKEL);
-      for(const a of[-1,1]){for(let k=-2;k<=2;k++)B.kasten(.5,.75,.2,k*1.05,th+.45,a*2.3,HOLZ);B.kasten(.2,.75,.6,a*(b/2),th+.45,0,HOLZ);}
-      for(const a of[-1,1])for(const c of[-1.6,1.6])B.rad(.8,.34,a*(b/2+.3),.8,c);
-      B.kasten(.12,2.6,.12,0,th+1.6,0,DUNKEL);B.kasten(.06,.8,1.5,0,th+2.4,.82,TUCH);
+    {const B=bau(),b=4.8,th=h+2.8;   // Belagerungsturm (v425): Balkengerüst mit Streben, versetzte Bretter, Häute über Front und Seiten, Leitern innen
+      for(const a of[-1,1])for(const c of[-1,1])B.balk(.42,th+.6,.42,a*b/2,(th+.6)/2,c*2.2,DUNKEL);
+      const stock=[1.0,h*.5,h,th];for(const a of[-1,1])for(let k=0;k<3;k++){const y0=stock[k],y1=stock[k+1],l=Math.hypot(4.4,y1-y0),w=Math.atan2(4.4,y1-y0);for(const s2 of[-1,1])B.balk(.15,l,.15,a*(b/2+.2),(y0+y1)/2,0,DUNKEL,s2*w);}
+      for(const a of[-1,1])for(let k=0;k*.46<th-.9;k++){const kurz=r9()<.12;B.kasten(.13,.42,kurz?2.6:4.4,a*b/2,1.1+k*.46,kurz?(r9()-.5)*1.4:0,HOLZ,(r9()-.5)*.02,0,(r9()-.5)*.05);}
+      for(let k=0;k*.46<h-1.2;k++)B.kasten(b,.42,.13,0,1.1+k*.46,2.2,HOLZ,0,0,(r9()-.5)*.02);
+      for(let y=1.6;y<h-.2;y+=.95)for(let k=0;k<5;k++)if(r9()<.93)fell(B,1.2,1.12,-1.95+k*.98,y,2.34,PI/2+.05,0,0);   // nasse Häute gegen Brandpfeile
+      for(const a of[-1,1])for(let y=1.8;y<h+1.4;y+=1.05)for(let k=0;k<2;k++)if(r9()<.75)B.kasten(.09,1.1,1.0,a*(b/2+.12),y,.55+k*.95,HF[(r9()*6)|0],(r9()-.5)*.1,0,a*.04);
+      for(const y of[h*.5,h,th])B.balk(b+.5,.24,4.9,0,y,0,DUNKEL);for(const y of[h*.5,h,th])for(const c of[-1,1])B.balk(b+.9,.2,.2,0,y-.18,c*2.45,DUNKEL);
+      for(let s2=0;s2<3;s2++){const y0=stock[s2],y1=stock[s2+1],x=s2%2?1:-1;for(const u of[-.3,.3])B.balk(.1,(y1-y0)*1.05,.1,x+u,(y0+y1)/2,-2.05,HOLZ,.12);for(let k=1;k<(y1-y0)/.4;k++)B.kasten(.6,.07,.07,x,y0+k*.4,-2.05-.12*(k*.4-(y1-y0)/2)*-1,DUNKEL);}
+      for(const a of[-1,1]){for(let k=-2;k<=2;k++)B.kasten(.62,.95,.16,k*1.05,th+.5,a*2.3,HOLZ,0,0,(r9()-.5)*.04);for(let k=-1;k<=1;k++)B.kasten(.16,.95,.9,a*(b/2),th+.5,k*1.2,HOLZ);}
+      for(const a of[-1,1])for(const c of[-1.6,1.6]){B.rad(.95,.34,a*(b/2+.42),.95,c);}for(const c of[-1.6,1.6])B.balk(b+1.6,.26,.26,0,.95,c,DUNKEL);
+      for(const a of[-1,1]){B.zyl(.05,.05,3.6,a*1.5,h+1.4,2.9,SEIL,.72,0,0,6);}
+      B.balk(.12,2.9,.12,0,th+1.6,0,DUNKEL);B.kasten(.05,.8,1.5,0,th+2.5,.82,TUCH);
       turm.add(B.netz(),br_);turm.userData.br=br_;turm.visible=false;turm.rotation.y=dz>0?0:PI;scene.add(turm);}
     WA.neu=q=>{if(!q){turm.visible=false;for(const q1 of WA.L)if(q1.k){const k=q1.k;heb(TEILE[k].heil,0);heb(TEILE[k].schutt,-80);q1.st=0;if(TEILE[k].s1){heb(TEILE[k].s1,-80);heb(TEILE[k].s2,-80);}stufeSetzen(q1);}if(RI){for(const q1 of WA.L)if(!q1.k)heb(TEILE['tor'+q1.id],0);}else heb(TEILE.tor,0);for(const g of lg)scene.remove(g);lg.length=0;ram.visible=false;for(const g of trag)g.visible=false;return;}
       if(q.offen){if(q.k){if(TEILE[q.k].s1)stufeSetzen(q);else{heb(TEILE[q.k].heil,-80);heb(TEILE[q.k].schutt,0);}}else heb(RI?TEILE['tor'+q.id]:TEILE.tor,-80);}else if(q.leiter){leitern(q);if(WA.towQ===q)for(const c of lg[lg.length-1].children)if(c.name==='leiter')c.visible=false;}};
@@ -16959,6 +16992,7 @@ const RUL_TRAITS={
 // v422 (24.12.): Neue Wälder und Bäume auf der Karte
 // v423 (24.12.): Festung ringsum: Städte, Burgen und Palisaden haben Mauern auf allen Seiten, ein bis drei Tore, Straßen und Markt; Angriff von allen Seiten; vier Befestigungsgrade; Belagerungsgerät wird beim Belagern ausgewählt
 // v424 (24.12.): Licht: Dunst mit Streuung zur Sonne, Leuchten für Feuer, Lichtstrahlen, Verschattung an Häusern, erleuchtete Fenster bei Nacht; bei schwacher Bildrate schaltet es sich ab
+// v425 (24.12.): Feldlager mit Graben, Wall, Palisade und vier Toren ringsum; Rammbock und Belagerungsturm neu gebaut; Karte mit Lichtinseln, kräftigeren Wolkenschatten und warmem Dunst zur Sonne
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
