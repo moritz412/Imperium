@@ -601,3 +601,5 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - Sternfestung im Ring (Bastionen, Batterien, Laufgräben), Relief- und Wettermaterial der Stadt, Feuerschein, Stadtbäume
 ## v427
 - Region und Statthalterwahl aufgeräumt
+## v428
+- Planare Spiegelung für Fluss, Meer und Wassergraben: 512×320, jedes zweite Bild, ohne Soldaten und Gelände, nur Stufe Hoch, fällt mit dem Nachbild weg
