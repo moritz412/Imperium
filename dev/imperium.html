@@ -1958,6 +1958,7 @@ window.OFF=(function(){
         <button class="stbig" id="loadBtn"><b>Spielstand laden</b><small>Deine gespeicherten Spiele und die Cloud</small></button>
         <button class="stbig" data-stgo="stStory"><b>Geschichte spielen</b><small id="stStoryN">Geschichten mit Kapiteln, Zielen und Rang</small></button>
         <button class="stbig" data-stgo="stFree"><b>Endlos spielen</b><small>Wähle ein Volk und führe es durch fünf Epochen</small></button>
+        <button class="stbig" id="freiBtn"><b>Freie Schlacht</b><small>Stell zwei Heere zusammen und kämpfe sofort</small></button>
         <button class="stbig" id="stSetBtn"><b>Einstellungen</b><small>Ton, Grafik, Oberfläche</small></button>
         <button class="stbig" id="stMoreBtn" data-stgo="stMore"><b>Mehr …</b><small>Geschichten, Erfolge, Mehrspieler, Hilfe</small></button>
       </div>
@@ -16835,6 +16836,7 @@ const RUL_TRAITS={
 // v416 (24.12.): Zielmarken für jede Truppe, Blickrichtung einstellbar, antike Bilder bei Familienereignissen
 // v417 (24.12.): Feindliche Heere direkt im Feld angreifen, Schlacht hängt nicht mehr, Stadtboden, Verstärkung kommt nicht mehr aus der feindlichen Stadt
 // v418 (24.12.): Zweikämpfe in der Linie, Druck und Durchbrüche
+// v419 (24.12.): Freie Schlacht im Hauptmenü, Schiffbau in der Stadtleiste, Angriff aus dem Land des neuen Feindes
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
@@ -29400,7 +29402,7 @@ function lageText(x,a,ti,eigen){const w=reLage(x,a,ti,a.f===S.player),t=LAGE_T[w
 function eschStart(args){
   try{AUDIO.siegLaden();}catch(e){}
   const{a,ti,playerAttacker,done}=args;
-  try{if(!S.mp){save(KEY_BATTLE);toast('Vor der Schlacht gespeichert');}}catch(e){}
+  try{if(!S.mp&&!args.frei){save(KEY_BATTLE);toast('Vor der Schlacht gespeichert');}}catch(e){}
   const HI=args.hinter||null,LG=args.lager||null,ctx=HI?{a,defArmies:[HI.e],attRe:[],defRe:[],res:{}}:LG?{a,ti,defArmies:LG.foes,attRe:[],defRe:[],res:{}}:startAttackCtx(a,ti),P=S.prov[ti];
   const atk=a.units.map(u=>({ref:u,f:a.f,ga:a})),def=[];
   for(const d of ctx.defArmies)for(const u of d.units)def.push({ref:u,f:d.f,ga:d});
@@ -29445,13 +29447,13 @@ function eschStart(args){
     const cul0=(()=>{try{return facCul(P.owner)||'';}catch(e){return'';}})();
     gel={typ:ty,klima:kl,flora,saat:ti*131+(S.turn||0),kueste:!!(ft&&ft.coast)&&((ti*37+(S.turn||0)*13)%5<2),wald:wa,acker:ak,jahr:se,vorteil:playerAttacker?1:0,name:pd.city||pd.name,dorf:stil0&&stil0!=='indien'||/kelt|german|brit|nord|slaw|thrak|iber/.test(cul0)?'kelt':undefined};   // Landschaft III (22.12.): Verteidiger hält den Höhenzug
     if(HI){gel.hinterhalt=HI.uns?2:1;if(HI.uns)gel.gewarnt=HI.gw?1:0;gel.kueste=false;gel.dorf=undefined;if(gel.klima==='wueste')gel.klima='steppe';}
-    if(LG){gel.lager={seite:playerAttacker?1:0,ring:!!LG.bel};gel.kueste=false;}
+    if(LG&&!LG.offen){gel.lager={seite:playerAttacker?1:0,ring:!!LG.bel};gel.kueste=false;}
     if(!HI&&!LG&&hatMauer(ti))gel.mauer={fest:festVon(ti),stil:stil0==='nordam'?undefined:stil0,seite:playerAttacker?1:0,stufe:Math.max(1,P.b.walls||0),ep:ep(),art:stil0==='nordam'||ep()<=1&&!(P.b.walls>1)&&/kelt|german|nord|slaw|thrak|brit/.test(cul0)?'holz':OST_C.includes(cul0)?'orient':'stein',schaden:Math.max((()=>{const z=S.sieges&&S.sieges[ti];return z?Math.min(1,.12+(z.t||0)*.2):0;})(),Math.min(.6,dvSev(ti)*.6))};
     if(gel.mauer&&P.gar>0&&stormOk(a.f,ti,a)){const e=siegeEq(a.f,ti);gel.mauer.sturm=true;gel.mauer.geraet={lad:e.lad,ram:e.ram||e.tow,tow:e.tow,bat:e.bat&&!gel.mauer.stil};
       if(gel.mauer.geraet.bat&&gel.mauer.art!=='holz'){const f=a.f,sd=playerAttacker?0:1;einheiten.push({s:sd,volk:f,...eschVolk(f),kultur:facCul(f)||'latein',rolle:'art',variante:'kanone',epoche:ep(),mann:40,name:'Belagerungsbatterie',tag:'batterie',minFig:8,x:sd?88:-88,z:sd?48:-48,mult:{atk:1,def:1,mor:10}});}}   // v372: die schweren Geschütze der Belagerung, gehören nicht zum Heer   // Belagerung und Verwüstung sieht man der Stadt an
     if(args.nacht)gel.nacht={von:playerAttacker?0:1};
-    gel.wetter=wetterVon(ti);   // dasselbe Wetter, das die Karte zeigt
-    if(ty!=='mountain'&&!HI){   // Fluss wie in der alten Schlacht: Provinz am Fluss (RIVER_PTS nahe der Hauptstadt / Angriff über einen Fluss), sonst 10 % Zufall
+    gel.wetter=wetterVon(ti);if(args.frei)freiGel(gel,args.frei,ti,playerAttacker);   // dasselbe Wetter, das die Karte zeigt
+    if(ty!=='mountain'&&!HI&&!args.frei){   // Fluss wie in der alten Schlacht: Provinz am Fluss (RIVER_PTS nahe der Hauptstadt / Angriff über einen Fluss), sonst 10 % Zufall
       const cap=CAP[ti],nearR=(cap&&RIVER_PTS.some(q=>Math.hypot(q[0]-cap.x,q[1]-cap.z)<0.9))||!!(ctx&&ctx.res&&ctx.res.river);
       if(nearR||((ti*977+(S.turn||0)*31)>>>0)%100<10){const fr=k=>((Math.sin((ti*131+(S.turn||0))*12.9898+k*78.233)*43758.5453)%1+1)%1;gel.fluss={z:(fr(1)-.5)*12,fords:[-(40+fr(2)*70),40+fr(3)*70]};}
     }
@@ -29479,7 +29481,7 @@ function eschAbbau(){   // Szene und Oberfläche der neuen Schlacht abbauen, Kam
   return E;
 }
 function eschAbbruch(args){   // Laden fehlgeschlagen (z. B. offline): zurück zur alten Echtzeitschlacht
-  eschAbbau();if(args.lager){toast('Schlacht nicht verfügbar, sie wird berechnet');const res=reliefBattle(args.a,args.ti);refreshOwnership();refresh();args.done(res);return;}if(args.hinter){const{x,e,gw}=args.hinter;toast('Schlacht nicht verfügbar, der Überfall wird berechnet');ambushBattle(x,e,armyPower(x)*(gw?1.05:ambushMul(x)),armyPower(e)*(gw?1:.85));args.done();return;}toast('Neue Schlacht nicht verfügbar, alte Schlacht startet');
+  eschAbbau();if(args.frei){toast('Die Schlacht ließ sich nicht laden.');args.frei.ende(null);return;}if(args.lager){toast('Schlacht nicht verfügbar, sie wird berechnet');const res=reliefBattle(args.a,args.ti);refreshOwnership();refresh();args.done(res);return;}if(args.hinter){const{x,e,gw}=args.hinter;toast('Schlacht nicht verfügbar, der Überfall wird berechnet');ambushBattle(x,e,armyPower(x)*(gw?1.05:ambushMul(x)),armyPower(e)*(gw?1:.85));args.done();return;}toast('Neue Schlacht nicht verfügbar, alte Schlacht startet');
   startBattle(Object.assign({alt:true},args));
 }
 let eschFeldherr=null;   // letztes Ergebnis der Feldherren {name,lebt,verwundet} je Seite (Seite 0 = Spieler); die alte Schlacht wertet den Tod nicht aus, daher hier ebenfalls nur über concludeAttack (Ersatz des Verlierers mit 12 %)
@@ -29496,6 +29498,7 @@ function eschGenSchicksal(B,fh){
 }
 function eschEnde(r){
   const E=ESCH;if(!E||E.fertig)return;E.fertig=true;eschFeldherr=r.feldherr||null;
+  if(E.args.frei){eschAbbau();E.args.frei.ende(r);return;}
   const B=E.B,P=S.prov[B.ti],rz=!!r.rueckzug,winSide=(!rz&&r.sieg)?0:1,attWin=winSide===B.attSide;
   let gar=0,milN=0,best=null;const rk0=(u,add)=>rankOf({xp:(u.xp||0)-add})<rankOf(u)?u:null;   // Rang gestiegen?
   for(const e of r.einheiten){
@@ -33084,7 +33087,7 @@ function vszZeigen(f,msg){const D=$('#dialog'),p=S.player,d=dip(p,f),rel=relatio
 #start #stMain .stbig.primary{min-height:92px;grid-template-columns:64px 1fr}#start #stMain .stbig.primary:before{border-color:#ffdf9a;box-shadow:0 0 0 4px #ffdf9a33,0 0 28px #ffcf6a77,inset 0 0 0 3px #0008}#start #stMain .stbig.primary>b{font-size:31px!important;color:#ffe3a3!important}#start .stbig.primary .uico{display:none}
 #start #stMore .stbig:not(:has(b)){font:700 25px/1.05 Alegreya,serif;letter-spacing:0;text-shadow:0 2px 8px #000;align-content:center}#start #stMore .stbig[data-sub]:after{content:attr(data-sub)!important;grid-column:2;font:500 16px/1.2 'Alegreya Sans',sans-serif!important;color:#d0c3a6!important}#start #stMore .stbar h2{display:none}
 #start .stbar .btn{all:unset;cursor:pointer;font:700 19px/44px Alegreya,serif;color:#e9c277;padding:0 14px 0 0}
-${Object.entries({'#contBtn':'weiter','#loadBtn':'truhe','#stMain [data-stgo=stStory]':'buch','#stMain [data-stgo=stFree]':'karte','#stSetBtn':'rad','#stMoreBtn':'balken','#chronBtn':'buch','#achBtn':'kranz','#mpBtn':'leute','#impBtn':'pfeil','#offBtn':'truhe','#stHelpBtn':'frage'}).map(([a,b])=>`#start ${a}{--i:${SIEG.url(b)}}`).join('')}
+${Object.entries({'#contBtn':'weiter','#loadBtn':'truhe','#stMain [data-stgo=stStory]':'buch','#stMain [data-stgo=stFree]':'karte','#freiBtn':'krieg','#stSetBtn':'rad','#stMoreBtn':'balken','#chronBtn':'buch','#achBtn':'kranz','#mpBtn':'leute','#impBtn':'pfeil','#offBtn':'truhe','#stHelpBtn':'frage'}).map(([a,b])=>`#start ${a}{--i:${SIEG.url(b)}}`).join('')}
 #start .startmus{all:unset;cursor:pointer;position:fixed!important;right:max(28px,env(safe-area-inset-right))!important;top:calc(20px + env(safe-area-inset-top))!important;font:700 17px/44px Alegreya,serif;color:#e9c277;text-shadow:0 1px 6px #000;z-index:3}}`;document.head.appendChild(st);
  const s=$('#start'),akt=()=>{const z=$('#stSub');s.classList.toggle('sub',!!z&&!z.hidden);};new MutationObserver(akt).observe($('#stSub'),{attributes:true,attributeFilter:['hidden']});akt();
  // Geschichten: Kacheln als Bilder, Text erst auf der eigenen Seite der Geschichte
@@ -33667,10 +33670,87 @@ function feldAngriff(m,z){const ti=z.p,da=m.p===ti,L=da?{t:0}:reachMap(m).get(ti
   const hin=()=>{if(!da){const w=einruecken(m,ti,pt&&ptIn(ti,pt)?{x:pt.x+(CAP[m.p].x>pt.x?.18:-.18),z:pt.z+.1}:null);if(!w||m.p!==ti)return false;}else m.inl=ti;FELDK={ti,f:m.f,foes};return true;};
   const ende=res=>{FELDK=null;for(const x of foes)if(S.armies.includes(x)&&x.p===ti){x.inl=null;if(res&&res.win){x.pos=null;x.mp=0;}}if(res&&!res.win&&S.armies.includes(m)&&m.units.length){m.inl=null;siegeRetreat(m,ti);}UI.army=S.armies.includes(m)?m.id:null;UI.sel=UI.army!=null?m.p:null;UI.mode=UI.army!=null?'army':'idle';refreshOwnership();refresh();if(res)showBattle(res);};
   showModal(`${heroHtml('ev_feldherr',S.turn+'_f'+ti,true)}<h2>${esc(z.name||FACTIONS[z.f].name)} im Feld stellen</h2><p class="sub">${esc(PROV_DEF[ti].name)}. Die Garnison von ${esc(ort)} kämpft nicht mit, die Stadt bleibt unberührt.</p>${heroWarn(m,pct)}<div class="ag">${kopf(m.f,men([m]),'Mann')}<span class="agx">gegen</span>${kopf(z.f,men(foes),foes.length>1?`Mann in ${foes.length} Heeren`:'Mann')}</div><div class="odds"><span>Aussicht</span><span class="meter"><i style="width:${pct}%;background:${oc}"></i></span><span style="color:${oc}">${ot}</span></div>`,
-   [{label:'Nicht angreifen',cancel:true,fn:()=>refresh()},...(da&&!lagert(m,ti)?[]:[{label:`${ort} angreifen`,fn:()=>orderMove(m,ti)}]),{label:'Berechnen',fn:()=>{if(hin())ende(reliefBattle(m,ti));}},...(lagerSelbst(m,ti)?[{label:'Schlacht schlagen',cls:'primary',fn:()=>{if(hin())eschStart({a:m,ti,playerAttacker:true,lager:{foes,bel:false,sally:false},done:ende});}}]:[])]);return true;}
+   [{label:'Nicht angreifen',cancel:true,fn:()=>refresh()},...(da&&!lagert(m,ti)?[]:[{label:`${ort} angreifen`,fn:()=>orderMove(m,ti)}]),{label:'Berechnen',fn:()=>{if(hin())ende(reliefBattle(m,ti));}},...(lagerSelbst(m,ti)?[{label:'Schlacht schlagen',cls:'primary',fn:()=>{if(hin())eschStart({a:m,ti,playerAttacker:true,lager:{foes,bel:false,sally:false,offen:!foes.some(x=>x.st==='fest')},done:ende});}}]:[])]);return true;}
 {const _c=onArmyChip;onArmyChip=function(id){try{const z=getArmy(id),m=S&&!busy?getArmy(UI.army):null;if((UI.mode==='move'||UI.mode==='army')&&feldGeht(m,z)&&feldAngriff(m,z)){AUDIO.sfx('click');return;}}catch(e){console.warn('Feldangriff',e);}UI.tapPt=null;return _c.apply(this,arguments);};}
 {const _m=marchTo;marchTo=function(a,dest,pt){try{if(pt&&S&&!S.mp&&a&&a.f===S.player&&!UI._stadt){for(const[id,t]of TOK){const z=getArmy(id);if(z&&z.p===dest&&Math.hypot(t.target.x-pt.x,t.target.z-pt.z)<.24&&feldGeht(a,z)&&feldAngriff(a,z))return;}}}catch(e){console.warn('Feldangriff',e);}return _m.apply(this,arguments);};}
 /* v417: Wer sieht, dass es um seine Stadt brennt, liest dort auch, warum. */
 function brandGrund(pi){const P=S.prov[pi],D=P.dv,r=P.raid!=null?S.turn-P.raid:99;if(!(r<=2||D&&(D.a>0||D.r>0)))return'';const by=D&&D.by&&FACTIONS[D.by]&&D.by!==S.player?FACTIONS[D.by].name:'';return r<=2?`Umland geplündert${by?': '+by:''}`:'Umland erholt sich';}
 {const _o=lOrt;lOrt=function(pi){let h=_o.apply(this,arguments);try{if(S.prov[pi].owner===S.player){const g=brandGrund(pi);if(g)h=h.replace(/(<div class="lname"><h2>[^<]*<\/h2>)(<span[^>]*>[^<]*<\/span>)?/,(m,a)=>`${a}<span class="rot">${esc(g)}</span>`);}}catch(e){}return h;};}
+
+/* ===================== Freie Schlacht (v419, Wunsch Moritz 26.12.): Zeitalter, Art, Gelände und zwei Heere wählen, sofort kämpfen =====================
+   Rechnet auf einer Wegwerf-Welt der gewählten Epoche. Solange FREI gesetzt ist, wird nichts gespeichert: laufende Feldzüge bleiben unberührt. */
+let FREI=null;
+{const _s=save;save=function(){return FREI?true:_s.apply(this,arguments);};const _c=cloudSave;cloudSave=function(){return FREI?Promise.resolve(false):_c.apply(this,arguments);};}
+const FR_ART={feld:['Feldschlacht','ev_feldherr'],tor:['Vor der Stadt','conq'],sturm:['Stadt stürmen','siege'],halten:['Stadt verteidigen','grenzmark'],see:['Seeschlacht','naval_win']},
+ FR_LAND={heimat:'Heimat',ebene:'Ebene',huegel:'Hügel',berg:'Gebirge',wald:'Wald',wueste:'Wüste',fluss:'Fluss'},FR_WET={klar:'Klar',regen:'Regen',nebel:'Nebel',schnee:'Schnee',hitze:'Hitze'},FR_FEST=['Einfach','Stark','Gewaltig'],FR_MAX=12;
+function freiGel(g,F,ti,att){delete g.lager;delete g.hinterhalt;g.kueste=false;g.fluss=undefined;g.wetter=F.wet;g.saat=(Math.random()*9e4)|0;
+  const L={ebene:{typ:'plain',form:'ebene',wald:.12},huegel:{typ:'rough',form:'huegel',wald:.25},berg:{typ:'mountain',form:'pass',wald:.35,acker:0},wald:{typ:'rough',form:'huegel',klima:'wald',wald:.75,acker:0},wueste:{typ:'plain',klima:'wueste',wald:0,acker:0,flora:undefined},fluss:{typ:'plain',form:'ebene',fluss:{z:(Math.random()-.5)*12,fords:[-(40+Math.random()*60),40+Math.random()*60]}}}[F.land];if(L)Object.assign(g,L);
+  if(F.wet==='schnee'&&g.klima!=='wueste')g.klima='schnee';if(F.nacht)g.nacht={von:att?0:1};
+  if(F.art==='feld'){g.mauer=undefined;return;}
+  const st=eschStil(ti),cu=(()=>{try{return facCul(S.prov[ti].owner)||'';}catch(e){return'';}})(),e=ep(),fe=[{},{graben:'graben',turm:'schuetzen',tor:'doppel'},{graben:'wasser',turm:'geschuetz',tor:'torburg',wall:'hoch',innen:'zitadelle'}][F.fest],st_=F.art!=='tor';if(st_)g.fluss=undefined;
+  g.mauer={fest:fe,stil:st==='nordam'?undefined:st,seite:att?1:0,stufe:F.fest+1,ep:e,art:st==='nordam'||e<=1&&!F.fest&&/kelt|german|nord|slaw|thrak|brit/.test(cu)?'holz':OST_C.includes(cu)?'orient':'stein',schaden:st_?.2:0};
+  if(st_){g.mauer.sturm=true;g.mauer.geraet={lad:!!F.ger.lad,ram:!!F.ger.ram,tow:!!F.ger.tow&&e<=2&&fe.graben!=='wasser',bat:false};}}
+const freiVoelker=()=>PLAYABLE.filter(f=>S.fac[f]&&S.fac[f].alive&&FACTIONS[f]&&provsOf(f).length&&f!=='horde').sort((a,b)=>FACTIONS[a].name.localeCompare(FACTIONS[b].name,'de'));
+function freiTruppen(f){const e=ep(),c=facCul(f),O=[];for(const q of['spear','sword','missile','cav','art'])if(!((q==='cav'||q==='art')&&noHorse(f,q)))O.push({r:q});
+  for(const k in VARIANTS){const V=VARIANTS[k];if(V.auf||e<V.ep||e>V.e1||(V.role==='cav'||V.role==='art')&&noHorse(f,V.role)||V.pp&&!V.pp.includes(facPid(f))||V.nog&&V.nog.includes(c)||!V.g&&e<=3&&c==='indigen'||V.g&&!V.g.includes(c)&&!(V.fac&&V.fac.includes(f)))continue;O.push({r:V.role,v:k});}
+  const o={sword:0,spear:1,missile:2,cav:3,art:4};return O.sort((a,b)=>o[a.r]-o[b.r]);}
+const freiName=(f,u)=>{try{return unitStat(f,u.r,u.v).name;}catch(e){return u.v||u.r;}};
+function freiHeer(f){const T=freiTruppen(f),w=q=>{const L=T.filter(x=>x.r===q);return L.length?L[Math.floor(Math.random()*L.length)]:null;};return['spear','spear','sword','sword','sword','missile','missile','cav','cav',ep()>=2?'art':'spear'].map(w).filter(Boolean).map(x=>({...x}));}
+{const st=document.createElement('style');st.textContent=`#frei{position:fixed;inset:0;z-index:1200;color:#f3ead6;font:500 17px/1.3 'Alegreya Sans',sans-serif;background:#0d0a07;overflow:auto;-webkit-overflow-scrolling:touch}#frei[hidden]{display:none}
+#frei .fbg{position:fixed;inset:0;background-size:cover;background-position:50% 30%;filter:brightness(.42) saturate(.9)}#frei .fv{position:fixed;inset:0;background:linear-gradient(#0d0a07b0,#0d0a0766 30%,#0d0a07e6 78%)}
+#frei .fin{position:relative;max-width:1240px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) max(26px,env(safe-area-inset-right)) 104px max(26px,env(safe-area-inset-left))}
+#frei button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}#frei button:focus-visible{outline:2px solid #ffdf9a;outline-offset:2px}
+#frei h1{font:700 38px/1.1 Alegreya,serif;margin:0}#frei .fk{display:flex;justify-content:space-between;align-items:center;gap:20px}#frei .fk button{font:700 19px/46px Alegreya,serif;color:#e9c277}
+#frei .fz{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:10px}#frei .fz>span{width:104px;color:#cbbd9f;font-size:17px}#frei .fz button{font:700 18px/44px Alegreya,serif;padding:0 13px;border-radius:8px;color:#e9dcc0}#frei .fz button.an{background:linear-gradient(#c79a4c,#9a6f2c);color:#1c1408}
+#frei .fart{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:14px}#frei .fart button{height:104px;border-radius:10px;border:1px solid #6b5230;background-size:cover;background-position:50% 35%;display:flex;align-items:flex-end;padding:10px 12px;font:700 19px/1.1 Alegreya,serif;text-shadow:0 1px 6px #000,0 0 14px #000}#frei .fart button.an{border-color:#ffdf9a;box-shadow:0 0 0 2px #ffdf9a}
+#frei .fh{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:20px}#frei .fvo{display:flex;align-items:center;gap:12px;min-height:56px;width:100%}#frei .fvo .crest{width:40px;height:46px;flex:none}#frei .fvo b{font:700 25px/1.1 Alegreya,serif;display:block}#frei .fvo small{color:#cbbd9f;font-size:16px}#frei .fvo i{margin-left:auto;font:700 17px/44px Alegreya,serif;color:#e9c277}
+#frei .fu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:8px}#frei .fu button,#frei .ftr button{position:relative;height:112px;border-radius:9px;border:1px solid #6b5230;background:#241b13 center 22%/cover no-repeat;overflow:hidden}#frei .fu button.leer{background:#17110b99;border:2px dashed #8a6a38;display:grid;place-items:center;font:400 34px/1 Alegreya,serif;color:#e9c277}
+#frei .fu span,#frei .ftr span{position:absolute;left:0;right:0;bottom:0;padding:18px 7px 6px;font:700 15px/1.08 Alegreya,serif;text-align:center;background:linear-gradient(#0d0a0700,#0d0a07f0 60%);hyphens:auto;overflow-wrap:anywhere}
+#frei .fun{position:fixed;left:0;right:0;bottom:0;padding:12px max(26px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(26px,env(safe-area-inset-left));display:flex;justify-content:space-between;align-items:center;gap:20px;background:linear-gradient(#0d0a0700,#0d0a07 45%)}#frei .fun p{margin:0;font:700 20px/1.2 Alegreya,serif;color:#e9c277}#frei .fun button{margin-left:auto;font:700 23px/58px Alegreya,serif;padding:0 42px;border-radius:10px;color:#1c1408;background:linear-gradient(#e0b562,#9a6f2c)}#frei .fun button[disabled]{opacity:.45}
+#frei .fdr{position:fixed;inset:0;z-index:2;background:#0d0a07f2;padding:max(20px,env(safe-area-inset-top)) max(26px,env(safe-area-inset-right)) 30px max(26px,env(safe-area-inset-left));overflow:auto}#frei .ftr{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px;margin-top:16px}#frei .ftr button{height:140px}
+#frei .fvl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 18px;margin-top:14px}#frei .fvl button{display:flex;align-items:center;gap:12px;min-height:52px;font:700 19px/1.1 Alegreya,serif}#frei .fvl .crest{width:32px;height:37px;flex:none}
+#frei .fss{display:flex;align-items:center;gap:20px;margin-top:14px}#frei .fss button{width:56px;height:56px;border-radius:50%;border:2px solid #8a6a38;text-align:center;font:400 34px/50px Alegreya,serif;color:#e9c277}#frei .fss b{font:700 40px/1 Alegreya,serif;min-width:52px;text-align:center}
+@media(max-width:760px){#frei .fh{grid-template-columns:1fr}#frei .fart{grid-template-columns:repeat(2,minmax(0,1fr))}#frei h1{font-size:28px}}`;document.head.appendChild(st);}
+const FR_GER={lad:'Leitern',ram:'Rammbock',tow:'Belagerungsturm'};
+const FRW={ger:{lad:true,ram:true,tow:false},e:0,art:'feld',land:'heimat',wet:'klar',nacht:false,fest:1,v:[null,null],h:[[],[]],s:[4,4],wahl:null,txt:''};
+function freiEl(){let e=$('#frei');if(!e){e=document.createElement('div');e.id='frei';e.hidden=true;document.body.appendChild(e);e.addEventListener('click',freiKlick);}return e;}
+async function freiWelt(e){if(FRW.laedt)return;FRW.laedt=1;try{await freiWelt2(e);}finally{FRW.laedt=0;}}
+async function freiWelt2(e){FRW.e=e;const el=freiEl();el.hidden=false;el.innerHTML='<div class="fin"><h1>Die Zeit wird vorbereitet …</h1></div>';
+  try{try{if(KIT_ON)loadKit(e);}catch(x){}if(!e)newGame('rom');else{if(!WORLDS_IDX)await loadWorlds();const f=WORLDS_IDX[e].facs[0].f;if(!prepWorld(e,f,await wjGet(e)))throw new Error('Welt');}}catch(x){console.warn('Freie Schlacht',x);toast('Dieses Zeitalter ließ sich nicht laden.');freiZu();return;}
+  try{pkPreload();}catch(x){}try{refreshAdj();for(const f of PLAYABLE)applyPeople(f);applyEpochLook();}catch(x){console.warn('Freie Schlacht Aussehen',x);}
+  const V=freiVoelker(),G=V.filter(f=>CINE_EU.includes(facCul(f))).sort((a,b)=>provsOf(b).length-provsOf(a).length);FRW.v=e?[G[0]||V[0],G[1]||V[1]]:['rom','karthago'];S.player=FRW.v[0];FRW.h=FRW.v.map(freiHeer);FRW.txt='';freiBau();for(const q of[900,2500,5000])setTimeout(()=>{if(FREI&&!el.hidden&&!ESCH)freiBau();},q);}
+const freiKarte=(f,u,d)=>`<button data-fr="${d}" style="background-image:url('${PIC.unit(f,u.r,ep(),freiName(f,u),!!u.v)||''}')"><span lang="de">${trenn(esc(freiName(f,u)))}</span></button>`;
+function freiBau(){const el=freiEl(),W=FRW,see=W.art==='see',Y=el.scrollTop,z=(t,o,a,k)=>`<div class="fz"><span>${t}</span>${Object.entries(o).map(([i,n])=>`<button data-fr="${k}:${i}" class="${String(a)===String(i)?'an':''}">${esc(n)}</button>`).join('')}</div>`;
+  const bild=k=>k.startsWith('naval')?heroImg(k,1,true):k==='siege'?heroImg('siege',1,true):heroImg(k.startsWith('ev_')?k:'ev_'+k,1,true),st=W.art==='sturm'||W.art==='halten'||W.art==='tor';
+  const seite=i=>{const f=W.v[i];return`<section><button class="fvo" data-fr="volk:${i}"><span class="crest" style="${cst(f)}"></span><span><b>${esc(FACTIONS[f].name)}</b><small>${i?'Gegner':'Du'}</small></span><i>Volk ändern</i></button>${see?`<div class="fss"><button data-fr="s-:${i}" aria-label="Weniger">−</button><b>${W.s[i]}</b><button data-fr="s+:${i}" aria-label="Mehr">+</button><span>${W.s[i]===1?'Schiff':'Schiffe'}</span></div>`:`<div class="fu">${Array.from({length:FR_MAX},(_,k)=>W.h[i][k]?freiKarte(f,W.h[i][k],`weg:${i}:${k}`):`<button class="leer" data-fr="plus:${i}" aria-label="Truppe hinzufügen">+</button>`).join('')}</div>`}</section>`;};
+  let dr='';if(W.wahl){const[a,i]=W.wahl,f=W.v[i];dr=`<div class="fdr"><div class="fk"><h1>${a==='volk'?(i?'Wer ist dein Gegner?':'Welches Volk führst du?'):`Truppen für ${esc(FACTIONS[f].name)} (${W.h[i].length} von ${FR_MAX})`}</h1><button data-fr="zu">Fertig</button></div>${a==='volk'?`<div class="fvl">${freiVoelker().map(x=>`<button data-fr="nimm:${i}:${x}"><span class="crest" style="${cst(x)}"></span>${esc(FACTIONS[x].name)}</button>`).join('')}</div>`:`<div class="ftr">${freiTruppen(f).map(u=>freiKarte(f,u,`dazu:${i}:${u.r}:${u.v||''}`)).join('')}</div>`}</div>`;}
+  el.innerHTML=`<div class="fbg" style="background-image:url('${bild(FR_ART[W.art][1])}')"></div><div class="fv"></div><div class="fin"><div class="fk"><h1>Freie Schlacht</h1><button data-fr="raus">Zum Hauptmenü</button></div>
+   ${z('Zeitalter',Object.fromEntries(EPOCHS.map((x,i)=>[i,x.name])),W.e,'e')}<div class="fart">${Object.entries(FR_ART).filter(([k])=>k!=='see'||seeGeht()).map(([k,[n,b]])=>`<button data-fr="art:${k}" class="${W.art===k?'an':''}" style="background-image:linear-gradient(#0000 30%,#0009),url('${bild(b)}')">${n}</button>`).join('')}</div>
+   ${see?'':z('Gelände',st&&W.art!=='tor'?Object.fromEntries(Object.entries(FR_LAND).filter(([k])=>k!=='fluss'&&k!=='berg')):FR_LAND,W.land,'land')+z('Wetter',FR_WET,W.wet,'wet').replace(/<\/div>$/,`<button data-fr="nacht:${W.nacht?0:1}" class="${W.nacht?'an':''}" aria-pressed="${W.nacht}" style="margin-left:22px">Bei Nacht</button></div>`)}${st?z('Festung',FR_FEST,W.fest,'fest'):''}${W.art==='sturm'||W.art==='halten'?`<div class="fz"><span>Gerät</span>${Object.entries(FR_GER).filter(([k])=>k!=='tow'||W.e<=2&&W.fest<2).map(([k,n])=>`<button data-fr="ger:${k}" class="${W.ger[k]?'an':''}" aria-pressed="${!!W.ger[k]}">${n}</button>`).join('')}</div>`:''}
+   <div class="fh">${seite(0)}${seite(1)}</div></div><div class="fun">${W.txt?`<p>${esc(W.txt)}</p>`:''}<button data-fr="los"${see||W.h[0].length&&W.h[1].length?'':' disabled'}>In die Schlacht</button></div>${dr}`;el.scrollTop=Y;}
+function freiKlick(ev){const b=ev.target.closest('[data-fr]');if(!b||b.disabled)return;const[a,x,y,v]=b.dataset.fr.split(':'),W=FRW;AUDIO.sfx('click');
+  if(a==='raus'){freiZu();return;}if(a==='los'){freiLos();return;}if(a==='e'){if(+x!==W.e)freiWelt(+x);return;}
+  if(a==='art'){W.art=x;if(x!=='feld'&&x!=='tor'&&(W.land==='fluss'||W.land==='berg'))W.land='heimat';}else if(a==='land'||a==='wet')W[a]=x;else if(a==='nacht')W.nacht=x==='1';else if(a==='fest')W.fest=+x;else if(a==='ger')W.ger[x]=!W.ger[x];
+  else if(a==='volk'||a==='plus')W.wahl=[a,+x];else if(a==='zu')W.wahl=null;else if(a==='nimm'){if(y===W.v[1-x])W.v.reverse(),W.h.reverse();else{W.v[+x]=y;W.h[+x]=freiHeer(y);}W.wahl=null;S.player=W.v[0];}
+  else if(a==='dazu'){if(W.h[+x].length<FR_MAX)W.h[+x].push(v?{r:y,v}:{r:y});if(W.h[+x].length>=FR_MAX)W.wahl=null;}else if(a==='weg')W.h[+x].splice(+y,1);else if(a==='s+'||a==='s-')W.s[+x]=clamp(W.s[+x]+(a==='s+'?1:-1),1,10);
+  freiBau();}
+function freiLos(){const W=FRW,el=freiEl();S.player=W.v[0];if(W.art==='see'){freiSee();return;}
+  const hz=W.v.map((f,i)=>({id:900001+i,f,p:capitalOf(f),name:FACTIONS[f].name,mp:0,units:W.h[i].map(u=>newUnit(f,u.r,u.v))})),att=W.art!=='halten',ti=hz[att?1:0].p??provsOf(W.v[att?1:0])[0];el.hidden=true;$('#start').hidden=true;
+  try{eschStart({a:att?hz[0]:hz[1],ti,playerAttacker:att,lager:{foes:[att?hz[1]:hz[0]],bel:false,sally:false},done:()=>{},frei:{...W,ende(r){$('#start').hidden=false;el.hidden=false;if(r){const V=[0,1].map(s=>r.einheiten.filter(e=>e.seite===s).reduce((n,e)=>n+Math.max(0,e.np-e.rest-e.geflohen),0));W.txt=`${r.rueckzug?'Rückzug':r.sieg?'Sieg':'Niederlage'}. Gefallen: ${V[0]} eigene, ${V[1]} feindliche`;}freiBau();}}});}catch(x){console.warn('Freie Schlacht',x);el.hidden=false;$('#start').hidden=false;toast('Diese Schlacht ließ sich nicht beginnen.');}}
+function freiSee(){const W=FRW,e=ep(),ost=f=>/chines|japan|korea|suedost/.test(facCul(f)),q=e>=2&&W.v.every(ost)?'5':e>=2?String(e):'',h=document.createElement('div');window.SEE_AUFTRAG={ort:'Freie Seeschlacht',spieler:0,seiten:W.v.map((f,i)=>({name:FACTIONS[f].name,mut:1,schiffe:Array.from({length:W.s[i]},(_,k)=>({n:`${FACTIONS[f].name} ${roman(k+1)}`,men:1,hull:1}))}))};
+  h.id='seeRahmen';h.style.cssText='position:fixed;inset:0;z-index:9000;background:#39464c';h.innerHTML=`<iframe src="staedte/see/index.html?g=${GFX.q==='leicht'?'niedrig':GFX.q==='hoch'?'hoch':'mittel'}&saat=${(Math.random()*9e4)|0}${q?'&ep='+q:''}" title="Seeschlacht" allow="autoplay; fullscreen" style="border:0;width:100%;height:100%"></iframe>`;document.body.appendChild(h);let erg=null;
+  const hoer=ev=>{if(ev.source!==h.querySelector('iframe').contentWindow||!ev.data)return;if(ev.data.typ==='seeschlacht'){erg=ev.data;return;}if(ev.data.typ!=='seeschlacht-zurueck')return;removeEventListener('message',hoer);h.remove();window.SEE_AUFTRAG=null;W.txt=erg?(erg.sieg?'Sieg zur See':'Niederlage zur See'):'';freiBau();};addEventListener('message',hoer);}
+function freiZu(){const el=freiEl();el.hidden=true;el.innerHTML='';FREI=null;S=null;try{resetPeople();}catch(e){}try{showStart();}catch(e){location.reload();}}
+$('#freiBtn').addEventListener('click',()=>{AUDIO.sfx('click');FREI=1;S=null;freiWelt(FRW.e);});
+
+/* v419: Wer beim Kriegsausbruch schon im Land des Gegners steht, lagert dort und kann die Stadt oder ein Heer angreifen. */
+const imFeindland=()=>{try{if(!S||S.mp)return;for(const a of S.armies)if(a.f===S.player&&!a.boat&&a.st!=='belagern'&&a.inl!==a.p&&feindland(a.f,a.p)&&atWar(a.f,S.prov[a.p].owner))a.inl=a.p;}catch(e){}};
+{const _d=declareWar;declareWar=function(){const r=_d.apply(this,arguments);imFeindland();return r;};const _s=selectArmy;selectArmy=function(){imFeindland();return _s.apply(this,arguments);};}
+/* v419: Werft in der Leiste der Stadt. Vorher gab es den Schiffbau nur im Fenster einer schon vorhandenen Flotte. */
+function werftZeigen(pi){const f=S.player,c=canBuildShip(f,pi),F=S.fleets.filter(x=>x.f===f&&x.p===pi)[0],n=F?F.n:0;
+  showModal(`${heroHtml('naval_win',S.turn+'_w'+pi,true)}<h2>Werft von ${esc(PROV_DEF[pi].city)}</h2><p>${n?`${n} ${n===1?'Schiff liegt':'Schiffe liegen'} im Hafen.`:'Noch liegt kein Schiff im Hafen.'} Schiffe tragen Heere über See, schützen Händler und sperren feindliche Häfen.</p>${c.ok?'':`<p class="note">${esc(c.why||'Gerade nicht möglich.')}</p>`}`,
+   [{label:'Schließen',cancel:true},...(F?[{label:'Zur Flotte',fn:()=>onFleetChip(F.id)}]:[]),{label:`Schiff bauen · ${shipCost(f)} Gold`,cls:c.ok?'primary':'',zu:!c.ok,fn:()=>{if(!canBuildShip(f,pi).ok){toast(canBuildShip(f,pi).why||'Gerade nicht möglich.');return;}buildShip(f,pi);AUDIO.sfx('build');refresh();werftZeigen(pi);}}]);}
+LSYM.schiff='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d592"/><stop offset=".55" stop-color="#b98a44"/><stop offset="1" stop-color="#6f4b1f"/></linearGradient></defs><g fill="url(#g)" stroke="#2a1a0a" stroke-width="2.500" stroke-linejoin="round"><path d="M45 10h5v50h-5z"/><path d="M22 18c14 4 36 4 50 0 5 12 5 24 0 35-14 4-36 4-50 0 5-11 5-23 0-35z"/><path d="M8 58c10 5 24 6 40 6s30-1 38-8c3 4 3 8 0 10-3 12-12 18-22 18H32C20 84 11 76 8 58z"/><path d="M24 70l-9 18M38 72l-6 18M52 72l-3 18M66 72l1 17" fill="none" stroke="#b98a44" stroke-width="4" stroke-linecap="round"/></g></svg>');
+{const _o=lOrt;lOrt=function(pi){let h=_o.apply(this,arguments);try{if(S.prov[pi].owner===S.player&&S.prov[pi].b.port>0&&!S.mp){const k=lSym('schiff','Schiffe','werft:'+pi).replace('data-lt=','data-werft="'+pi+'" data-x=');h=h.replace('<div class="lsym">','<div class="lsym">\u0001').replace(/\u0001((?:<button[\s\S]*?<\/button>){0,2})/,(m,a)=>a+k);if(innerWidth<1200)h=h.replace(/<button class="ls[^"]*" data-lt="heer:\d+"[\s\S]*?<\/button>/,'');}}catch(e){console.warn('Werft',e);}return h;};}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-werft]');if(!b||!S||busy)return;e.stopPropagation();e.preventDefault();AUDIO.sfx('click');werftZeigen(+b.dataset.werft);},true);
 </script>
