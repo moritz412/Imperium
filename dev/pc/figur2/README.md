@@ -36,3 +36,13 @@ Fertige Clips tragen das Kennzeichen `g`, fertige Dateien `leben`; die Rohfassun
 `koerper.py` erzeugt die Fäuste mit geradem Handgelenk (`H_faust`, `H_faustl`).
 
 Reiter: `lanze_gesenkt` ist seit v401 eine Schleife (loop in der Datei gesetzt).
+
+## Haltung und Anatomie (26.12.2026)
+- `haltung.py <ordner> <koerper_eu.npz> [art]` ist seit v404/v405 der **letzte Schritt** nach `griff.py`: senkt hochgezogene Schultern, richtet Hals und Blick,
+  verbreitert die Spur, stellt Gewehr (bei Fuß, über, quer, am langen Arm, gefällt, Anschlag, Laden), Armbrust, Bogen (Vollauszug bis zum Kiefer), Pike/Hellebarde und die Zügelhand.
+  Zusatzknochen `Waffe`, `Sehne`, `Pfeil` (p = -2, Lage in `d['frei']`): Kits der Arten muskete/armbrust/bogen/r_bogen müssen dazu passend gebacken sein.
+  Ausgangsstand ohne `haltung`: `git show 91d3555:dev/proto/figuren/b2_<art>.json`.
+- `studie.py <ordner> [art]` misst Rumpf, Hals, Blick, Hüfte, Knie, Spur gegen Referenzwerte des Menschen. Nach jeder Änderung an Clips laufen lassen.
+- `welt.py`: Truppen außerhalb Roms (Spätrom, Südostasien, Korea, Qing, Strelitzen, Flügelhusaren, Nizam). Zuordnung im Schlachtkern: `weltPaket`.
+- Gesichter: `figur.miene` (Ausdruck), `figur.gesichtsform` (eigene Kopfform je Kit und Look), Hautbemalung `malen.haut`.
+- Pferd: `tiere.py <ordner mit k_P_pferd.json> <aus> pferd` (Grundnetz `pferd_grund.npz`, Lizenz in `dev/docs/lizenzen_modelle.md`); `b2_pferd.json` danach nicht übernehmen.

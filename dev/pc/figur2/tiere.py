@@ -105,6 +105,10 @@ def grundnetz(KN):
     # Brustfurche und Schweifansatz beruhigen
     y, z = R_[:, 1], R_[:, 2]; w = np.maximum(ss(.55, .63, y) * ss(.11, .06, np.abs(R_[:, 0])) * ss(1.30, 1.38, z), np.maximum(ss(-.70, -.80, y) * ss(.90, 1.0, z) * ss(1.34, 1.24, z) * ss(.20, .12, np.abs(R_[:, 0])), ss(.68, .76, y) * ss(.16, .09, np.abs(R_[:, 0])) * ss(.95, 1.05, z)))[:, None]
     for _ in range(40): R_ = R_ + w * .6 * (Ad @ R_ - R_)
+    # Bug (26.12., Hinweis Moritz „Knick im Brustkorb“): Vorderlinie von der Kehle bis zwischen die Vorderbeine als ein Bogen, statt unter dem Brustgurt zurückzuspringen
+    y, z = R_[:, 1], R_[:, 2]; dl = PC([.70, .84, .90, .95, 1.0, 1.05, 1.10, 1.15, 1.25, 1.35, 1.6], [0, -.002, -.026, -.042, -.050, -.042, -.016, .008, .018, .008, 0])(np.clip(z, .70, 1.6)); vo = ss(-.52, -.74, y) * ss(.26, .17, np.abs(R_[:, 0])) * (z < 1.6); R_[:, 1] += dl * vo
+    w = (ss(-.50, -.62, y) * ss(.80, .88, z) * ss(1.42, 1.32, z))[:, None]
+    for _ in range(14): R_ = R_ + w * .5 * (Ad @ R_ - R_)
     return R_, F
 def pferd():
     X = .15; KN = {'pf_becken': ((0, .55, 1.15), (0, .2, 1.18)), 'pf_ruecken': ((0, .2, 1.18), (0, -.35, 1.22)), 'pf_brust': ((0, -.35, 1.22), (0, -.7, 1.25)), 'pf_hals1': ((0, -.7, 1.3), (0, -.93, 1.55)), 'pf_hals2': ((0, -.93, 1.55), (0, -1.08, 1.76)), 'pf_kopf': ((0, -1.08, 1.76), (0, -1.42, 1.47)), 'pf_schweif': ((0, .82, 1.22), (0, 1.02, .82))}
@@ -134,6 +138,7 @@ def pferd():
     for i_, n_ in enumerate(bones):   # Bauch hinter dem Ellbogen und vor der Kniefalte bleibt am Rumpf (sonst klappt die Haut beim Ausgreifen um)
         if not any(q in n_ for q in ('_ober', '_unter')): continue
         v_ = n_[3] == 'v'; y_ = P[:, 1]; weg = Wh[:, i_] * ss(.72, .98, P[:, 2]) * (ss(-.58, -.40, y_) if v_ else ss(.52, .34, y_)); Wh[:, i_] -= weg; Wh[:, bones.index('pf_brust' if v_ else 'pf_becken')] += weg
+    tb = (.80 * ss(-.64, -.76, P[:, 1]) * ss(.84, .96, P[:, 2]) * ss(1.30, 1.20, P[:, 2]))[:, None]; Wh = Wh * (1 - tb); Wh[:, bones.index('pf_brust')] += tb[:, 0]   # Bug bleibt am Rumpf, wenn die Vorderbeine ausgreifen
     for _ in range(30): Wh = .5 * Wh + .5 * (M_ @ Wh)
     for n_ in bones:   # Hufe bleiben starr
         if n_.endswith('_huf'): sel = (P[:, 2] < .08) & (P[:, 0] * (1 if n_[4] == 'l' else -1) > 0) & ((P[:, 1] < 0) if n_[3] == 'v' else (P[:, 1] > 0)); Wh[sel] = 0; Wh[sel, bones.index(n_)] = 1

@@ -25,13 +25,13 @@ def sampot(f, kurz=.62, farbe=(.62, .60, .56)):   # gewickelter Hüftrock mit he
 def _saum(p): m = L.stoff(p, (.62, .60, .56), True, None); q = np.maximum(linie(np.abs(p[:, 0]) - .080, .010, .004), linie(((p[:, 2] - .56) % .09) - .045, .008, .003)); m['c'] = L.mix(m['c'], A(.76, .58, .24), q * .85); m['k'] = np.where(q > .4, 0, m['k']); return m
 def helmkrone(f):   # hoher, gestufter Bronzehelm der Khmer-Offiziere
     pr = [(.100, -.012), (.103, .020), (.090, .050), (.093, .058), (.072, .088), (.075, .096), (.050, .124), (.052, .131), (.024, .160), (.010, .190), (.001, .200)]; T._k(f, 'krone', T.dreher(T.lin(pr, 40), 40, (0, T.KY, 1.712)), T.dreher(pr[::2], 12, (0, T.KY, 1.712)), lambda p, n: L.bronze(p, 3, .12, 1.0), 1.1)
-@kit('S2_so_schwert', 'schwert')
+@kit('S2_so_schwert', 'schwert', rasse='as')
 def _(f): sampot(f); T.haarschopf(f, DUNK, .0, voll=.016, strubbel=.5); dutt(f); T.ring_rand(f, lambda t: 1.712 + 0 * t, .020, .008, lambda p, n: L.bronze(p, 4, .1), 'stirnband'); T.armreif(f, 'Right', metall=True); T.scheide(f, seite=1, lang=.60, breit=.044, farbe=(.30, .17, .10)); T.schild(f, .56, .98, 'eckig', zyl=.05, buckel='bronze', rand='bronze', mal=m_naga, vor=.05, oben=.04); T.klinge(f, f.Gr[0], f.d['A_schwert'], FB, .62, .052, 'dao', krumm=.07, knauf='bronze', parier=.03)
-@kit('S2_so_speer', 'speer', 'speer')
+@kit('S2_so_speer', 'speer', 'speer', rasse='as')
 def _(f): sampot(f); T.haarschopf(f, DUNK, .0, voll=.014, strubbel=.5); dutt(f); T.armreif(f, 'Right', metall=True); T.schild(f, .56, .98, 'eckig', zyl=.05, buckel='bronze', rand='bronze', mal=m_naga, vor=.05, oben=.04); T.speer(f, 2.4, spitze=.30, breit=.044)
-@kit('S2_so_bogen', 'bogen', 'bogen', 'schild')
+@kit('S2_so_bogen', 'bogen', 'bogen', 'schild', rasse='as')
 def _(f): sampot(f, .66); T.haarschopf(f, DUNK, .02, voll=.014, strubbel=.8); T.ring_rand(f, lambda t: 1.712 + 0 * t, .022, .008, lambda p, n: L.stoff(p, (.62, .58, .50), True), 'stirnband'); T.koecher(f, farbe=(.42, .26, .14)); T.armreif(f, 'Left', metall=True); T.bogen(f, 1.55, 'einfach')
-@kit('S2_so_reiter', 'r_lanze', 'speer')
+@kit('S2_so_reiter', 'r_lanze', 'speer', rasse='as')
 def _(f): sampot(f, .60); T.hose(f, (.46, .36, .24)); T.haarschopf(f, DUNK, .0, voll=.012, strubbel=.5); helmkrone(f); T.armreif(f, 'Right', metall=True); T.schild(f, .54, .54, 'rund', woelb=.05, buckel='bronze', rand='bronze', mal=m_stern(10, G), vor=.045); T.speer(f, 2.7, spitze=.26)
 def dutt(f): pr = [(.012, 0), (.030, .012), (.034, .034), (.022, .056), (.001, .062)]; o = (0, T.KY + .030, 1.768); T._k(f, 'dutt', T.dreher(pr, 16, o), T.dreher(pr[::2], 6, o), lambda p, n: L.haar(p, (0, 0, 1), DUNK, 3), 1.)
 # ---------- Korea ----------

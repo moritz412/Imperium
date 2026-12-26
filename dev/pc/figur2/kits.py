@@ -120,14 +120,14 @@ def _(f): tunika(f, .58, tief=620); haut(f, .58, ton='oliv', bart=.25, haar=DUNK
 @kit('A7_toxotes', 'bogen', 'bogen', 'schild')
 def _(f): tunika(f, .60, .30, toenen=True, borte=(.80, .74, .60)); haut(f, .60, ton='oliv', bart=.4, haar=DUNK, arm=.20); T.guertel(f, breit=.035); T.haarschopf(f, DUNK, .02, voll=.018, strubbel=2.2); T.ring_rand(f, lambda t: 1.712 + 0 * t, .022, .007, lambda p, n: L.stoff(p, (.70, .64, .50), False), 'stirnband'); T.schuhe(f, 'stiefel', .20, (.34, .22, .13)); T.armreif(f, 'Left'); T.koecher(f); T.bogen(f, 1.18, 'komposit')
 # ===== Afrika =====
-@kit('A8_nubisch', 'bogen', 'bogen', 'schild')
+@kit('A8_nubisch', 'bogen', 'bogen', 'schild', rasse='af')
 def _(f): schurz(f, .62, (.80, .76, .66)); T.guertel(f, breit=.05, farbe=(.42, .16, .10), schnalle=None); T.haarschopf(f, DUNK, .0, voll=.020, strubbel=.6); T.ring_rand(f, lambda t: 1.71 + 0 * t, .022, .006, lambda p, n: L.leder(p, (.62, .30, .12), 3), 'stirnband'); feder1(f); T.schuhe(f, 'caligae', .10, (.36, .24, .14)); T.armreif(f, 'Left', metall=True); T.koecher(f, farbe=(.45, .28, .15)); T.bogen(f, 1.4, 'einfach')
 def feder1(f): T.feder(f, (.055, T.KY - .02, 1.735), .22, .016, .12, lambda p, n: T.federmal(p, (.82, .78, .70)), name='feder0')
 def schurz(f, saum, farbe, ton='dunkel', haar=DUNK):
     """Oberkoerper frei, Wickelrock"""
     h, l = f.gewand(saum=saum, armlang=.5, tief=900, hals=1.055, guertel=1.03); f.SK = None; f.teil('rock', h, l, lambda p, n: L.stoff(p, farbe, True, saum), gew=f.rockgew, dichte=.75); f.ton = ton
     f.haut([('kopf', lambda P, W_: (P[:, 2] > 1.47) & (np.abs(P[:, 0]) < .125) & (P[:, 2] < 1.735), 1250, 1.6), ('rumpf', lambda P, W_: (P[:, 2] > 1.0) & (P[:, 2] < 1.50) & (np.abs(P[:, 0]) < .26), 900, .85), ('armR', lambda P, W_: (P[:, 0] < -.235) & (P[:, 2] > .8), 850, .95), ('armL', lambda P, W_: (P[:, 0] > .235) & (P[:, 2] > .8), 800, .9), ('bein', lambda P, W_: (P[:, 2] < saum + .045) & (P[:, 2] > .09) & (np.abs(P[:, 0]) < .4), 480, .8)], ton=ton, bart=.2, haarf=haar)
-@kit('A8_aksum', 'speer', 'speer')
+@kit('A8_aksum', 'speer', 'speer', rasse='af')
 def _(f): tunika(f, .52, .40, farbe=(.84, .81, .73), toenen=False, borte=(.62, .16, .10)); haut(f, .52, ton='dunkel', bart=.45, haar=DUNK, arm=.21); T.guertel(f, breit=.06, farbe=(.50, .14, .09), schnalle=None); T.haarschopf(f, DUNK, .0, voll=.016, strubbel=.6); T.umhang(f, toenen=1, lang=.70); T.schuhe(f, 'caligae', .10); T.schild(f, .72, .72, 'rund', woelb=.07, buckel='bronze', grund=(.40, .25, .14), toenen=0, mal=m_stern(4, G), vor=.045); T.speer(f, 2.2, spitze=.32, breit=.05)
 # ===== Fruehmittelalter =====
 @kit('M1_heerbann', 'speer', 'speer')
@@ -259,14 +259,14 @@ def _(f): kaftan(f, .50, tief=560); T.hose(f, (.34, .28, .21)); haut(f, .5, bart
 @kit('M3_st_speer', 'speer', 'speer', rasse='as')
 def _(f): kaftan(f, .50, borte=(.70, .56, .28)); T.hose(f, (.34, .28, .21)); haut(f, .5, bart=.35, **STP); T.guertel(f, breit=.045, platten=8); fellmuetze(f); T.schuhe(f, 'stiefel', .30, (.27, .18, .12)); T.schild(f, .64, .64, 'rund', woelb=.04, buckel='rund', mal=m_wirbel(7, G), vor=.045); T.speer(f, 2.5)
 AFR = dict(ton='dunkel', haar=DUNK)
-@kit('M4_af_speer', 'speer', 'speer')
+@kit('M4_af_speer', 'speer', 'speer', rasse='af')
 def _(f): tunika(f, .42, .80, toenen=True, borte=(.82, .74, .54)); haut(f, .42, bart=.2, arm=.26, **AFR); T.guertel(f, breit=.05, farbe=(.62, .40, .14), schnalle=None); T.haarschopf(f, DUNK, strubbel=.5, voll=.014); T.ring_rand(f, lambda t: 1.712 + 0 * t, .020, .010, lambda p, n: L.stoff(p, (.80, .70, .46), False), 'stirnband'); T.schuhe(f, 'caligae', .10, (.42, .27, .15)); T.schild(f, .62, 1.05, 'sechseck', zyl=.02, buckel=None, grund=(.52, .34, .19), toenen=0, mal=m_afrika, vor=.045, oben=.03); T.speer(f, 2.2, spitze=.34, breit=.055)
 def m_afrika(X, Y, x, y): yield (.84, .76, .58), linie(X, .05); yield (.84, .76, .58), linie(np.abs(((np.abs(X) + Y * 1.4) * 2) % 1 - .5) - .25, .10) * (np.abs(X) > .3) * (np.abs(Y) < .7); yield S, linie(np.abs(Y) - .78, .03)
-@kit('M4_af_schwert', 'lang')
+@kit('M4_af_schwert', 'lang', rasse='af')
 def _(f): tunika(f, .48, .80, tief=600, toenen=True); haut(f, .48, bart=.3, arm=.26, **AFR); T.kettenhemd(f, .74, .50, tief=760); T.guertel(f, ab=.028, breit=.06, farbe=(.62, .40, .14), schnalle='bronze'); turban(f, (.82, .78, .68)); T.schuhe(f, 'caligae', .11, (.42, .27, .15)); T.scheide(f, seite=1, lang=.68, breit=.05, farbe=(.50, .20, .12), gurt=False); T.schild(f, .74, .74, 'rund', woelb=.05, buckel='bronze', grund=(.70, .56, .36), toenen=0, mal=m_stern(6, (.42, .20, .10)), vor=.045); T.klinge(f, f.Gr[0], f.d['A_schwert'], FB, .72, .050, 'spatha', knauf='bronze', parier=.05)
-@kit('M4_af_bogen', 'bogen', 'bogen', 'schild')
+@kit('M4_af_bogen', 'bogen', 'bogen', 'schild', rasse='af')
 def _(f): schurz(f, .56, (.66, .62, .54)); T.guertel(f, breit=.05, farbe=(.62, .40, .14), schnalle=None); T.haarschopf(f, DUNK, strubbel=.5, voll=.014); T.schuhe(f, 'caligae', .10, (.42, .27, .15)); T.koecher(f, farbe=(.55, .34, .17)); T.armreif(f, 'Left', metall=True); T.bogen(f, 1.45, 'einfach')
-@kit('M4_af_reiter', 'r_lanze', 'speer')
+@kit('M4_af_reiter', 'r_lanze', 'speer', rasse='af')
 def _(f): gambeson(f, .50, True, (.62, .57, .47)); T.hose(f, (.70, .64, .52)); haut(f, .5, bart=.3, bein=False, arm=.45, **AFR); T.guertel(f, ab=.024, breit=.06, farbe=(.62, .40, .14)); turban(f, (.82, .78, .68), spitz='bronze'); T.schuhe(f, 'stiefel', .22, (.42, .24, .13)); T.schild(f, .66, .66, 'rund', woelb=.05, buckel='bronze', grund=(.70, .56, .36), toenen=0, mal=m_stern(6, (.42, .20, .10)), vor=.045); T.speer(f, 2.8, spitze=.30, breit=.05)
 IND = dict(ton='braun', haar=DUNK)
 @kit('S1_in_speer', 'speer', 'speer')
@@ -523,4 +523,4 @@ def _traeger(q):
     return fn
 for n_, q_ in TRAEGER.items(): K[n_] = ('fahne', K[q_][1], 'leer', K[q_][3], _traeger(q_))
 def baue(name, ordner):
-    import looks; art, r, l, ra, fn = K[name]; f = figur.Figur(ordner, r, l, ra, art=art); fn(f); looks.dazu(f, name); f.art = art; return f
+    import looks; art, r, l, ra, fn = K[name]; f = figur.Figur(ordner, r, l, ra, art=art, kit=name); fn(f); looks.dazu(f, name); f.art = art; return f
