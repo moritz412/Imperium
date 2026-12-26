@@ -6,7 +6,7 @@ werden dazu gesucht (Knick, Seitneigung, Ein-/Auswärtsdrehung, Ellbogen frei vo
 griff.json hält je Kampfart die Lage der Waffe in der neuen Faust; figur.py setzt die Waffenteile danach. Clips mit Kennzeichen 'g' sind fertig (neue Clips einfach anhängen und erneut laufen lassen)."""
 import sys, json, glob, os, numpy as np
 from scipy.spatial.transform import Rotation as Ro
-from angriffe import Fig, rahmen, BL, ZL
+from angriffe import Fig, rahmen, BL, ZL, eul
 from figur import WAFFE
 HIER = os.path.dirname(os.path.abspath(__file__)); N_ = lambda v: v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-9); D2 = np.pi / 180
 MUS = N_(np.cross([-.12, -.49, .86], [-.86, .48, .16])); MUS = MUS if MUS @ WAFFE > 0 else -MUS; UP = N_(np.array([-.12, -.49, .86])); FB = np.array([.13, .46, -.88])
@@ -108,6 +108,10 @@ def lauf(p, d, art, D):
         if art == 'fahne' and not c['n'].startswith('sterben'):   # Feldzeichen aufrecht vor der Brust, neigt sich etwas mit dem Schritt
             br_ = L.X[:, F.ix['Spine1']]; q1 = L.G[:, F.ix['Spine1']]; vo_ = -q1[:, :, 1]; vo_[:, 2] = 0; vo_ = N_(vo_); re_ = np.cross(vo_, [0, 0, 1.]); kipp = np.clip((q1 @ np.array([0, 0, 1.])), -.5, .5); kipp = kipp * .35; kipp[:, 2] = 1; z_ = N_(kipp + vo_ * .05); pw = br_ + vo_ * .30 + re_ * .10 + np.array([0, 0, -.20])
             pw = glatt(pw, L.loop, 3); wa = Go @ ax; q_ = np.cross(wa, z_); wi = np.arctan2(np.linalg.norm(q_, axis=-1), dot(wa, z_)); Go = aa(N_(q_), wi).as_matrix() @ Go
+        if art == 'muskete' and c['n'] == 'bogen':   # Kolben höher an die Schulter, Wange an den Schaft
+            t_ = np.arange(n) / (n - 1); w_ = np.clip((t_ - .14) / .16, 0, 1) * np.clip((.98 - t_) / .14, 0, 1); w_ = w_ * w_ * (3 - 2 * w_); pw = pw + w_[:, None] * np.array([.015, 0, .075])
+            for f_ in range(n):
+                for b_, k_ in (('Neck', .5), ('Head', .5)): F.dreh(L.G[f_], b_, eul(-7 * k_ * w_[f_], 17 * k_ * w_[f_], 15 * k_ * w_[f_]))
         if c['n'] == 'lanze_gesenkt' and not bog:   # Lanze waagerecht auf Brusthöhe des Gegners, federt nur leicht nach
             z_ = N_(np.stack([np.full(n, .05), np.full(n, -1.), -.05 + .035 * np.sin(2 * np.pi * np.arange(n) / n)], 1)); wa = Go @ ax; q_ = np.cross(wa, z_); Go = aa(N_(q_), np.arctan2(np.linalg.norm(q_, axis=-1), dot(wa, z_))).as_matrix() @ Go; c['loop'] = True; L.loop = True
         if c['n'] in ('speerwurf', 'wurf_reiter') and not bog and art not in KLINGE + GEWEHR:   # Ausholen mit waagerechtem Speer, Spitze zum Feind

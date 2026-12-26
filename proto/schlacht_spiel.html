@@ -2494,7 +2494,7 @@ function staubSchritt(dt){
 for(let i=0;i<PN;i++)pPos[i*3+1]=-999;
 
 /* ---- Feldzeichen (22.12.): Antike und Steppe Tuch am Querholz, ab dem Frühmittelalter wehendes Banner; Zeichen je Kulturgruppe, Grundfarbe der Seite ---- */
-const FAHNEGEO=new THREE.PlaneGeometry(1.5,1.0,10,3),TUCHGEO=new THREE.PlaneGeometry(.82,1.02,4,8),STANGEGEO=new THREE.CylinderGeometry(.035,.045,5.2,6),QUERGEO=new THREE.CylinderGeometry(.025,.025,1.0,6),SPITZGEO=new THREE.ConeGeometry(.075,.36,6),KNAUFGEO=new THREE.SphereGeometry(.085,8,6);
+const FAHNEGEO=new THREE.PlaneGeometry(1.5,1.0,10,3),TUCHGEO=new THREE.PlaneGeometry(.82,1.02,4,8),STANGEGEO=new THREE.CylinderGeometry(.024,.031,5.2,7),QUERGEO=new THREE.CylinderGeometry(.025,.025,1.0,6),SPITZGEO=new THREE.ConeGeometry(.075,.36,6),KNAUFGEO=new THREE.SphereGeometry(.085,8,6);
 const FAHNTEX={};
 const FAHNZEICHEN={latein:'kranz',griechisch:'stern',punisch:'mond',semitisch:'mond',berber:'raute',arabisch:'mond',aegyptisch:'sonne',persisch:'sonne',kaukasisch:'stern',steppe:'sonne',keltisch:'ringe',britisch:'ringe',iberisch:'raute',thrakisch:'stern',germanisch:'raute',nordisch:'ringe',slawisch:'sonne',indisch:'rad',suedostasiatisch:'rad',afrikanisch:'zacken',habescha:'zacken',chinesisch:'scheibe',japanisch:'scheibe',koreanisch:'scheibe'};
 function fahnenBild(z,hoch,gold,farbe){

@@ -542,3 +542,5 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - Reiterclips belebt (leben.py), lanze_gesenkt als Schleife mit waagerechter Lanze; Ersatzwaren für Schmuck und Porzellan
 ## v402
 - Blutüberzug je Mann gedämpft (vorher waren lange Kämpfende ganz rot)
+## v403
+- Anschlag der Muskete neu (griff.py): Kolben an Schulter, Wange am Schaft

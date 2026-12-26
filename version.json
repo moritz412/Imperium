@@ -1,5 +1,5 @@
 {
-"version": "v247-5880f6a7ec",
+"version": "v248-f5fe4611ee",
 "files": {
 "img/boden_luft.webp": "52fb55c803c4020b",
 "img/berge.webp": "94c0f4e6ad362704",
@@ -158,7 +158,7 @@
 "proto/figuren/b2_geschuetz.json": "41ff5aa532005de4",
 "proto/figuren/b2_kamel.json": "c4681a03f5d9c2b1",
 "proto/figuren/b2_lang.json": "f1cfa78d07c2a2a1",
-"proto/figuren/b2_muskete.json": "c3d2f0e8e8d478e1",
+"proto/figuren/b2_muskete.json": "16b93e89dad77701",
 "proto/figuren/b2_pferd.json": "a5ba1d3bcd489505",
 "proto/figuren/b2_pike.json": "520455df8f73844a",
 "proto/figuren/b2_r_bogen.json": "3bac2efb3e8bb69c",
@@ -907,6 +907,6 @@
 "proto/ton/s_wurf_1.mp3": "de7bf5abdf6cea59",
 "proto/ton/s_wurf_2.mp3": "88f739c7bad00df0",
 "proto/ton/s_wurf_3.mp3": "b315c140796b30c1",
-"index.html": "dbd5bf157df08b23"
+"index.html": "4ca7c8600c0f09d5"
 }
 }
