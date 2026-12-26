@@ -553,3 +553,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v407
 - Forschung, Gesichter und Kulissen je Kultur
+
+## v408
+- 26 neue Truppen und 21 neue Figuren (volk2.py); Wagen ind/kyr, Kamele per Liste; Truppen aus v405 kämpften in der Schlacht mit Grundwerten, behoben (tools/einheiten_sync.js nach jeder Änderung an VARIANTS laufen lassen)

@@ -384,7 +384,7 @@ const ECHT_FERN={
   stein:{typ:'stein',reich:70,nachl:[2.5,4],vorrat:25,schaden:.8,ungeschuetzt:1.6,clip:'schleuder',wurfT:.65,v:40,weich:24,rueck:34},
 };
 const SARISSA={A7_phalangit:1,M2_pike:1};   // Pakete mit langer Pike (eigene Haltung und Stich)
-const FERN_PAKET={A1_veles:'speer',A4_balearisch:'stein',A7_toxotes:'pfeil',A6_plaenkler:'speer',A8_nubisch:'pfeil',M1_bogen:'pfeil',M3_toxotes:'pfeil',M2_langbogen:'pfeil',M2_armbrust:'pfeil',O1_cn_armbrust:'pfeil',O1_jp_bogen:'pfeil',O1_jp_reiter:'pfeil',M3_ar_bogen:'pfeil',M3_st_bogen:'pfeil',M4_af_bogen:'pfeil',S1_in_bogen:'pfeil',N1_musketier:'kugel',N1_ar_musket:'kugel',N1_as_musket:'kugel',N2_linie:'kugel',N2_grenadier:'kugel',N1_janitschar:'kugel',N2_jaeger:'kugel',U1_az_wurf:'speer',U1_in_schleuder:'stein',U1_pl_bogen:'pfeil',U1_pl_muskete:'kugel',S2_so_bogen:'pfeil',O1_kr_bogen:'pfeil',O1_qing_reiter:'pfeil',N1_strelitze:'kugel',N2_nizam:'kugel'};   // Pakete mit Fern-Clip; andere Fernkämpfer bekommen A1_veles
+const FERN_PAKET={A1_veles:'speer',A4_balearisch:'stein',A7_toxotes:'pfeil',A6_plaenkler:'speer',A8_nubisch:'pfeil',M1_bogen:'pfeil',M3_toxotes:'pfeil',M2_langbogen:'pfeil',M2_armbrust:'pfeil',O1_cn_armbrust:'pfeil',O1_jp_bogen:'pfeil',O1_jp_reiter:'pfeil',M3_ar_bogen:'pfeil',M3_st_bogen:'pfeil',M4_af_bogen:'pfeil',S1_in_bogen:'pfeil',N1_musketier:'kugel',N1_ar_musket:'kugel',N1_as_musket:'kugel',N2_linie:'kugel',A9_skythe:'pfeil',N2_sepoy:'kugel',N2_guerilla:'kugel',N2_grenadier:'kugel',N1_janitschar:'kugel',N2_jaeger:'kugel',U1_az_wurf:'speer',U1_in_schleuder:'stein',U1_pl_bogen:'pfeil',U1_pl_muskete:'kugel',S2_so_bogen:'pfeil',O1_kr_bogen:'pfeil',O1_qing_reiter:'pfeil',N1_strelitze:'kugel',N2_nizam:'kugel'};   // Pakete mit Fern-Clip; andere Fernkämpfer bekommen A1_veles
 const ECHT_PAKET={A6_speer:{schild:.4},A6_nackt:{schild:.35,bloss:true},A6_reiter:{schild:.35},A7_hetairos:{schild:0},M1_berserker:{schild:.35,bloss:true},M2_templer:{schild:.5},N1_landsknecht:{schild:0},N1_rodela:{schild:.4},N1_janitschar:{schild:0},N2_husar:{schild:0},N2_kuerass:{schild:0},N2_jaeger:{schild:0},O1_ashigaru:{schild:0},
   // Ausrüstung der Figuren: schild = Chance, ein Geschoss von vorn abzuwehren · bloss = ungeschützt (Steine ×1,6)
   A1_hastatus:{schild:.68},A1_veles:{schild:.4},A2_libysch:{schild:.45},A3_iberisch:{schild:.45},
@@ -401,13 +401,15 @@ const ECHT_PAKET={A6_speer:{schild:.4},A6_nackt:{schild:.35,bloss:true},A6_reite
   U1_az_schwert:{schild:.5},U1_az_speer:{schild:.5},U1_az_wurf:{schild:.3,bloss:true},U1_in_keule:{schild:.45},U1_in_speer:{schild:.45},U1_in_schleuder:{schild:0},U1_pl_bogen:{schild:0,bloss:true},U1_pl_keule:{schild:.4,bloss:true},U1_pl_speer:{schild:.4,bloss:true},U1_pl_reiter:{schild:.2,bloss:true},U1_pl_muskete:{schild:0,bloss:true},   // Völker Amerikas (22.12.)
   // Völker außerhalb Roms (26.12.)
   R1_comitat:{schild:.6},R1_speer:{schild:.6},S2_so_schwert:{schild:.55,bloss:true},S2_so_speer:{schild:.55,bloss:true},S2_so_bogen:{schild:0,bloss:true},S2_so_reiter:{schild:.3,bloss:true},O1_kr_speer:{schild:.4},O1_kr_schwert:{schild:.4},O1_kr_bogen:{schild:0},
+  // Sondertruppen mit eigener Figur (26.12.)
+  A7_machimoi:{schild:.5},A2_beduine:{schild:.3},M4_tuareg:{schild:.5},A9_skythe:{schild:0},M3_mamluk:{schild:.4},N1_sipahi:{schild:.4},N1_kizil:{schild:.35},N2_bey:{schild:0},N1_kosak:{schild:0},S1_mansab:{schild:.4},N2_sepoy:{schild:0},O1_kr_hwarang:{schild:.4},O1_jp_sohei:{schild:0},S2_viet:{schild:.5},S2_kris:{schild:.4,bloss:true},U1_az_jaguar:{schild:.5},U1_az_adler:{schild:.5},N2_hochland:{schild:0},N1_karolin:{schild:0},N2_kontin:{schild:0},N2_guerilla:{schild:0},
   O1_qing_speer:{schild:.45},O1_qing_schwert:{schild:.45},O1_qing_reiter:{schild:0},N1_strelitze:{schild:0},N1_fluegelhusar:{schild:0},N2_nizam:{schild:0},
 };
 /* Fähigkeiten (31.10., R1): je Paket höchstens zwei; ein Knopf „Fähigkeit“ schaltet sie. Schildkröte/Schildwall/Keil sind An/Aus-Haltungen, die Wurfsalve gibt es einmal je Schlacht.
    Schildkröte: Fernschaden ×0,25 (von allen Seiten, Schilde auch oben), Tempo ×0,4, Angriff ×0,8, enger Verband · Keil (nur berittene Schwerreiter): Ansturm ×1,25, Abwehr ×0,85
    Schildwall: Abwehr ×1,2 von vorn, Reiteransturm von vorn ×0,5 (31.10. abgeschwächt), kein Laufen · Wurfsalve: eine Pilum-Salve je Mann auf die nächste Einheit in 32 m (wie Plänkler-Speere) */
-const PULVER_PAK={N1_musketier:1,N1_ar_musket:1,N1_as_musket:1,N2_linie:1,N2_grenadier:1,N1_janitschar:1,N2_jaeger:1,U1_pl_muskete:1,N1_strelitze:1,N2_nizam:1};   // tragen Musketen: Fußvolk ohne Fernrolle feuert einmal eine Salve, dann Bajonett
-const FAEH={R1_comitat:['salve'],R1_speer:['schildwall'],S2_so_speer:['schildwall'],O1_kr_speer:['schildwall'],O1_qing_speer:['schildwall'],N1_fluegelhusar:['keil'],N1_strelitze:['salve'],N2_nizam:['salve'],N2_linie:['salve'],N2_grenadier:['salve'],M2_hellebarde_:[],A1_hastatus:['schildkroete','salve'],A1_legion:['schildkroete','salve'],A1_eques:['keil'],A7_hetairos:['keil'],A6_reiter:['keil'],M2_templer:['keil'],N2_kuerass:['keil'],A6_adlig:['keil'],A7_hoplit:['schildwall'],A7_phalangit:['schildwall'],A2_libysch:['schildwall'],
+const PULVER_PAK={N1_musketier:1,N1_ar_musket:1,N1_as_musket:1,N2_linie:1,N2_grenadier:1,N1_janitschar:1,N2_jaeger:1,U1_pl_muskete:1,N1_strelitze:1,N2_nizam:1,N2_sepoy:1,N2_guerilla:1,N2_hochland:1,N1_karolin:1,N2_kontin:1};   // tragen Musketen: Fußvolk ohne Fernrolle feuert einmal eine Salve, dann Bajonett
+const FAEH={A7_machimoi:['schildwall'],S2_viet:['schildwall'],M3_mamluk:['keil'],N1_sipahi:['keil'],N1_kizil:['keil'],N2_bey:['keil'],S1_mansab:['keil'],N2_hochland:['salve'],N1_karolin:['salve'],N2_kontin:['salve'],R1_comitat:['salve'],R1_speer:['schildwall'],S2_so_speer:['schildwall'],O1_kr_speer:['schildwall'],O1_qing_speer:['schildwall'],N1_fluegelhusar:['keil'],N1_strelitze:['salve'],N2_nizam:['salve'],N2_linie:['salve'],N2_grenadier:['salve'],M2_hellebarde_:[],A1_hastatus:['schildkroete','salve'],A1_legion:['schildkroete','salve'],A1_eques:['keil'],A7_hetairos:['keil'],A6_reiter:['keil'],M2_templer:['keil'],N2_kuerass:['keil'],A6_adlig:['keil'],A7_hoplit:['schildwall'],A7_phalangit:['schildwall'],A2_libysch:['schildwall'],
   M1_heerbann:['schildwall'],M3_skutatos:['schildwall'],M1_panzerreiter:['keil'],M3_kataphrakt:['keil'],M2_sergeant:['schildwall'],M2_ritter:['keil'],
   A1_triarius:['schildwall'],O1_cn_speer:['schildwall'],O1_cn_reiter:['keil'],M3_ar_speer:['schildwall'],M4_af_speer:['schildwall'],S1_in_speer:['schildwall'],M2_pike:['schildwall'],M3_ar_reiter:['keil'],M3_st_lanze:['keil']};
 const FAEH_KURZ={schildkroete:'Testudo',schildwall:'Wall'};
@@ -455,7 +457,10 @@ function paketAmerika(P,pid,rolle,e){   // 22.12.: Völker Amerikas – Mesoamer
   if(rolle==='spear')return nord?'U1_pl_speer':and?'U1_in_speer':'U1_az_speer';
   return nord?'U1_pl_keule':and?'U1_in_keule':'U1_az_schwert';
 }
-const PAK_EIGEN={galater:'A6_nackt',berserker:'M1_berserker',templer:'M2_templer',landsk:'N1_landsknecht',conquist:'N1_rodela',janits:'N1_janitschar',husar:'N2_husar',chasseur:'N2_husar',jaeger:'N2_jaeger',voltig:'N2_jaeger',minute:'N2_jaeger',streitw:'A6_reiter',germreit:'A6_reiter',auxreit:'A6_reiter'};
+const PAK_EIGEN={galater:'A6_nackt',berserker:'M1_berserker',templer:'M2_templer',landsk:'N1_landsknecht',conquist:'N1_rodela',janits:'N1_janitschar',husar:'N2_husar',chasseur:'N2_husar',jaeger:'N2_jaeger',voltig:'N2_jaeger',minute:'N2_jaeger',streitw:'A6_reiter',germreit:'A6_reiter',auxreit:'A6_reiter',
+  machimoi:'A7_machimoi',kamel:'A2_beduine',nabat:'A2_beduine',dromed:'A2_beduine',beduin:'A2_beduine',himkav:'A2_beduine',mehari:'M4_tuareg',parther:'A9_skythe',mamluk:'M3_mamluk',halqa:'M3_mamluk',sipahi:'N1_sipahi',kizil:'N1_kizil',murad:'N2_bey',kosak:'N1_kosak',mansab:'S1_mansab',sepoy:'N2_sepoy',hwarang:'O1_kr_hwarang',sohei:'O1_jp_sohei',thanhduc:'S2_viet',kris:'S2_kris',jaguar:'U1_az_jaguar',adlerkr:'U1_az_adler',hochland:'N2_hochland',karolin:'N1_karolin',kontin:'N2_kontin',guerilla:'N2_guerilla',
+  sarmat:'M3_st_lanze',hunne:'M3_st_bogen',kumane:'M3_st_bogen',armkat:'M3_kataphrakt',palmyr:'M3_kataphrakt',monaspa:'M3_st_lanze',thessal:'A7_hetairos',thureo:'A7_hellenistisch',mauryab:'S1_in_bogen',velaik:'S1_in_schwert',yayoi:'O1_jp_speer',hjort:'A6_speer',hakka:'N1_reiter',reichsr:'N1_reiter',ironside:'N1_reiter',druschina:'M1_panzerreiter',murabit:'M3_ar_speer'};
+const REIT_KAMEL=/^(kamel|nabat|dromed|beduin|mehari)$/,REIT_WAGEN={streitw:'kelt',galwagen:'kelt',kyrwagen:'kyr',ratha:'ind',cnwagen:'cn'};
 function weltPaket(pid,rolle,ue,kultur,st,pak){   // 26.12.: Völker, die bisher fremde Figuren trugen; st = Volk aus der Kampagne
   if(rolle==='art')return null;const T=(a,b,c,d)=>({sword:a,spear:b,missile:c,cav:d})[rolle]||null,basis=pid.slice(0,6)==='basis_',feuer=PULVER_PAK[pak]&&rolle==='missile';
   if(pid==='legion'&&ue===1)return'R1_comitat';if(!basis)return null;
@@ -476,7 +481,7 @@ function weltPaket(pid,rolle,ue,kultur,st,pak){   // 26.12.: Völker, die bisher
   return null;
 }
 function eigenePaket(pid,rolle,ue,kultur,pak){   // 24.12.: eigene Figuren für Einheiten, die vorher das Modell einer anderen trugen
-  if(PAK_EIGEN[pid])return PAK_EIGEN[pid];if(pid==='kuerass')return ue>=4?'N2_kuerass':'N1_reiter';
+  if(PAK_EIGEN[pid])return PAK_EIGEN[pid];if(pid==='harch'&&ue===0&&/steppe|persisch|kaukas|thrak/.test(kultur||''))return'A9_skythe';if(pid==='kuerass')return ue>=4?'N2_kuerass':'N1_reiter';
   const kel=/kelt|german|britisch|nordisch|slaw/.test(kultur||''),basis=pid.slice(0,6)==='basis_';if(!basis)return null;
   if(ue===0){if(rolle==='spear'&&(kel||/kelten/.test(pid)))return'A6_speer';if(rolle==='cav'){if(/griech/.test(kultur)||/hellen/.test(pid))return'A7_hetairos';if(kel||/kelten|thrak/.test(pid)||kultur==='thrakisch')return'A6_reiter';}if(rolle==='sword'&&kel)return'A6_keltisch';if(rolle==='missile'&&kel)return'A6_plaenkler';}
   const T=(a,b,c,d)=>({sword:a,spear:b,missile:c,cav:d})[rolle]||null;   // Antike außerhalb Roms und Lücken späterer Epochen
@@ -517,9 +522,9 @@ function schlachtEinheit(e){
   if(schl){pak='U1_in_schleuder';genau=true;}
   const ele=rolle==='cav'&&P.reittier==='E_elefant';   // Kriegselefant: Treiber (Reiterpaket) auf dem Reittier E_elefant
   // Reittier (24.12.): Kamel und Streitwagen mit eigenem Modell
-  const vk=e.volk||'',wagen=rolle!=='cav'||ele?null:pid==='streitw'||pid==='wagen'?(/persisch/.test(e.kultur||'')?'sichel':'kelt'):ue===0&&!V&&/^(qin|chu|qi)$/.test(vk)?'cn':null,
-    kamel=rolle==='cav'&&!ele&&!wagen&&ue<4&&(pid==='kamel'||!V&&/^(araber|garamanten|almoraviden|tuareg)$/.test(vk));
-  if(wagen){pak=wagen==='cn'?'O1_cn_speer':wagen==='sichel'?'A2_libysch':B.range?'A6_plaenkler':'A6_speer';genau=true;}
+  const vk=e.volk||'',wagen=rolle!=='cav'||ele?null:REIT_WAGEN[pid]?REIT_WAGEN[pid]:pid==='wagen'?(/kelt|brit/.test(e.kultur||'')?'kelt':'sichel'):ue===0&&!V&&/^(qin|chu|qi)$/.test(vk)?'cn':null,
+    kamel=rolle==='cav'&&!ele&&!wagen&&(REIT_KAMEL.test(pid)||ue<4&&!V&&/^(araber|garamanten|almoraviden|tuareg)$/.test(vk));
+  if(wagen){pak=wagen==='cn'?'O1_cn_speer':wagen==='ind'?(B.range?'S1_in_bogen':'S1_in_speer'):wagen==='kyr'?'A7_hellenistisch':wagen==='sichel'?'A2_libysch':B.range?'A6_plaenkler':'A6_speer';genau=true;}
   const PK=ele?{schild:0}:art?{schild:.2}:(ECHT_PAKET[pak]||{schild:.4});
   let fern=null;
   const reit=rolle==='cav';
@@ -528,7 +533,7 @@ function schlachtEinheit(e){
     fern=Object.assign({},W,{reich:W.reich*(B.range||1),schaden:W.schaden*(B.ratk||1),vorrat:Math.max(1,Math.round(W.vorrat*(B.ammo||1)))});
   }else if(art){
     {const W=schl?Object.assign({},ECHT_FERN.stein,{reich:90,schaden:1.6,streu:.7}):/kanone|haubitze|bombarde/.test(geraet)?ECHT_FERN.kanone:geraet==='balliste'?ECHT_FERN.bolzen:ECHT_FERN.brocken;fern=Object.assign({},W,{reich:W.reich*(B.range||1)});}
-  }else if(wagen){if(B.range){const W=ECHT_FERN.speer;fern=Object.assign({},W,{reich:W.reich*B.range*1.6,schaden:W.schaden*(B.ratk||1),vorrat:Math.max(1,Math.round(W.vorrat*(B.ammo||1))),weich:22,rueck:45});}
+  }else if(wagen){if(B.range){const pf=wagen==='ind',W=pf?ECHT_FERN.pfeil:ECHT_FERN.speer;fern=Object.assign({},W,{reich:W.reich*B.range*(pf?1:1.6),schaden:W.schaden*(B.ratk||1),vorrat:Math.max(1,Math.round(W.vorrat*(B.ammo||1))),weich:22,rueck:45});}
   }else if(reit&&B.range&&pak==='A2_numidisch'){   // Reiter-Plänkler (Numider): Wurfspeere vom Pferd, weichen früher und weiter aus als Fußplänkler
     const W=ECHT_FERN.speer;
     fern=Object.assign({},W,{clip:'wurf_reiter',reich:W.reich*B.range,schaden:W.schaden*(B.ratk||1),vorrat:Math.max(1,Math.round(W.vorrat*(B.ammo||1))),weich:22,rueck:45});
@@ -827,7 +832,8 @@ vTon=aTon.x>=0.0?uPal[int(aTon.x+0.5)]*aTon.z:vec3(.5);vTon2=aTon.y>=0.0?uPal[in
     .replace('#include <common>','#include <common>\nuniform sampler2D tA;uniform sampler2D tN;uniform sampler2D tR;varying vec2 vU2;varying vec3 vTon;varying vec3 vTon2;varying float vGr;varying float vZei;varying vec2 vSm;varying vec3 vRu;float gHaut=0.0,gFalt=0.0,gStoff=0.0;float nz1(vec3 p){vec3 i=floor(p),f=p-i;f=f*f*(3.0-2.0*f);vec4 h=vec4(dot(i,vec3(1.0,57.0,113.0)))+vec4(0.0,1.0,57.0,58.0);vec4 a=fract(sin(h)*43758.5),b=fract(sin(h+113.0)*43758.5);vec4 m=mix(a,b,f.z);vec2 n=mix(m.xz,m.yw,f.x);return mix(n.x,n.y,f.y);}')
     .replace('#include <map_fragment>',`vec3 tn=texture2D(tN,vU2).rgb;vec3 tr=texture2D(tR,vU2).rgb;vec3 bc=pow(texture2D(tA,vU2).rgb,vec3(2.2));
 float mk=tn.b;vec3 tf=mk>.75?vTon2:vTon;float gl=dot(bc,vec3(.3,.59,.11));tf=mix(vec3(dot(tf,vec3(.3,.59,.11))),tf,.86);
-bc=mix(bc,tf*pow(mix(vec3(gl),bc,.25)*2.35,vec3(1.35)),smoothstep(.2,.4,mk));bc*=.88+.24*vGr;
+float hlt=smoothstep(.2,.4,mk)*smoothstep(.22,.62,dot(tf,vec3(.3,.59,.11)));   // helle Volksfarben: Flecken im Stoff weicher (kein Dalmatiner)
+bc=mix(bc,tf*mix(1.0,.86,hlt)*pow(mix(vec3(gl),bc,.25)*2.35,vec3(mix(1.35,.42,hlt))),smoothstep(.2,.4,mk));bc*=.88+.24*vGr;
 {float nf=1.0-smoothstep(14.0,34.0,length(vViewPosition)),lu=dot(bc,vec3(.3,.59,.11)),rg=bc.r/max(bc.g,.004),gb=bc.g/max(bc.b,.004),un=1.0-smoothstep(.1,.25,mk);   // 26.12.: jeder Mann eigene Haut, eigenes Haar, eigener Faltenwurf – gegen den Puppenlook
 gHaut=un*smoothstep(1.35,1.6,rg)*smoothstep(1.12,1.2,gb)*(1.0-smoothstep(1.85,2.5,gb))*smoothstep(.02,.10,lu)*(1.0-step(.5,tr.b));
 float hb=un*smoothstep(1.9,2.5,gb)*(1.0-smoothstep(1.7,1.95,rg))*smoothstep(.07,.14,lu)*(1.0-step(.5,tr.b)),g2=fract(vGr*5.37+.21),g3=fract(vGr*11.9+.6);
@@ -835,7 +841,7 @@ bc=mix(bc,bc*mix(vec3(.98,.94,.90),vec3(.60,.50,.42),g2*g2*.55+.45*g2),un*smooth
 bc=mix(bc,mix(vec3(.30),vec3(lu),.62)*mix(vec3(.80,.60,.36),mix(vec3(.42,.27,.15),vec3(.62,.55,.46),g3),g2),hb);
 gStoff=smoothstep(.70,.86,tr.g)*(1.0-gHaut)*(1.0-hb)*(1.0-step(.3,tr.b))*nf;
 if(nf>.01){vec3 rp=vRu+vec3(vGr*9.0,0.0,vGr*5.0);
-if(gStoff>.01){float a=nz1(rp*vec3(17.0,3.6,17.0)),b=nz1(rp*vec3(39.0,8.0,39.0)+a*1.6);gFalt=(a*.65+b*.35)*gStoff;bc*=1.0+(gFalt/gStoff-.5)*.62*gStoff;bc*=1.0-.22*gStoff*smoothstep(.52,.75,nz1(rp*6.0));}
+if(gStoff>.01){float a=nz1(rp*vec3(17.0,3.6,17.0)),b=nz1(rp*vec3(39.0,8.0,39.0)+a*1.6);gFalt=(a*.65+b*.35)*gStoff;bc*=1.0+(gFalt/gStoff-.5)*.62*gStoff;bc*=1.0-.22*(1.0-.7*hlt)*gStoff*smoothstep(.52,.75,nz1(rp*6.0));}
 if(gHaut>.01){float a=nz1(rp*vec3(24.0,17.0,24.0)),b=nz1(rp*95.0);bc*=mix(vec3(1.0),mix(vec3(.74,.64,.54),vec3(1.08,1.02,.98),smoothstep(.28,.62,a)),gHaut*nf*.6);bc*=1.0+(b-.5)*.2*gHaut*nf;tr.g=mix(tr.g,.40+.26*a,gHaut*nf*.8);}}}
 {float fl=texture2D(tN,vU2*3.1+vGr*1.7).r*.6+texture2D(tR,vU2*5.3+vGr).r*.4,sl=smoothstep(.95,.08,vSm.x+(fl-.5)*.7)*(.22+.4*vSm.y+.3*vZei);   // Schlamm an Beinen und Schildrand, mit der Schlacht mehr
 bc=mix(bc,vec3(.105,.076,.048)*(.7+.6*fl),sl);
@@ -858,7 +864,7 @@ float nv=clamp(dot(normal,V),0.,1.);vec3 F0=material.specularColor;vec3 F=F0+(ma
   d.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>'+SKIN).replace('#include <begin_vertex>',SKMAT+'\nvec3 transformed=(skM*vec4(position,1.0)).xyz;');};
   d.customProgramCacheKey=()=>'f2d';m.userData.depth=d;return m;}
 return{leer,bewegung,geometrie,texturen,material};})();
-const WAG_LENKER={kelt:'G2_mann',sichel:'G5_mann',cn:'G6_mann'};   // Lenker des Streitwagens
+const WAG_LENKER={kelt:'G2_mann',sichel:'G5_mann',cn:'G6_mann',ind:'G5_mann',kyr:'G0_mann'};   // Lenker des Streitwagens
 const BEW={};   // Kampfart -> {clips, tex, gr}
 let PFK=-1,EFK=-1;     // Kit-Index des Pferdes (Paket P_pferd) / des Elefanten (Paket E_elefant)
 const KIT=[],KITIX={};   // KITIX: Paket-Id -> Index in KIT   // je Kit: {pk, mat, im:[nah,mittel], clip:{name:{row,len,loop}}, n:[0,0]}
@@ -6201,7 +6207,20 @@ const WAGEN=(function(){
       q.roh(bogen([[-b,bo+.52,.46],[-.3,bo+.66,.52],[.3,bo+.66,.52],[b,bo+.52,.46]],.022,16,7),0,0,0,0,0,0,LACK);
       q.zyl(.028,.024,2.05,0,bo+1.02,.10,LACK,0,0,0,8);const sh=dreh([[.001,.30],[.10,.285],[.45,.20],[.86,.03],[.90,-.02],[.88,-.03],[.84,0],[.44,.165],[.001,.26]],16);q.roh(sh,0,bo+1.98,.10,0,0,0,0x7a2a1c);for(let k=0;k<16;k++){const a=k/16*TAU;q.balk(.012,.012,.84,Math.sin(a)*.44,bo+2.10,.10+Math.cos(a)*.44,DUNKEL,.36,a);}q.roh(new THREE.SphereGeometry(.045,8,6),0,bo+2.30,.10,0,0,0,BRONZE);
       for(let k=0;k<16;k++){const a=(k+.5)/16*TAU;q.balk(.30,.09,.012,Math.sin(a)*.875,bo+1.92,.10+Math.cos(a)*.875,k%2?0xb98a3c:0x7a2a1c,0,a);}
-      return{R,bo,b:b+.24,ganz:q.geo(),rad:rad(R,20,.055,LACK),lenk:[-.32,.20],kmpf:[.32,-.02]};}
+      return{R,bo,b:b+.24,ganz:q.geo(),rad:rad(R,20,.055,LACK),lenk:[-.32,.20],kmpf:[.32,-.02]};},
+    ind(){const q=GERAET.bau(),R=.62,bo=q.bo=.76,b=.64,OCK=0xa8762c,WEI=0xcdbf9c;grund(q,R,bo,b,1.10,1.42);   // Ratha: hohe Bordwand vorn mit Bronzebuckeln, niedrige Seiten, Köcher und Standarte
+      const P=[[-b,-.46],[-b,.26],[-.40,.50],[.40,.50],[b,.26],[b,-.46]],h=k=>[.44,.70,.84,.70,.44][k];korb(q,P,h,OCK,.04);
+      for(let k=0;k<5;k++){const[a,c]=[P[k],P[k+1]],l=Math.hypot(c[0]-a[0],c[1]-a[1]),w=Math.atan2(c[0]-a[0],c[1]-a[1]),mx=(a[0]+c[0])/2,mz=(a[1]+c[1])/2;for(const y of[.05,h(k)*.55])q.balk(.055,.05,l+.03,mx*1.01,bo+y,mz*1.01,k%2?WEI:LACK,0,w);q.balk(.07,.055,l+.06,mx,bo+h(k),mz,DUNKEL,0,w);q.balk(.06,h(k)+.02,.06,a[0],bo+h(k)/2,a[1],DUNKEL);}
+      for(const x of[-.24,0,.24])q.roh(dreh([[.001,.045],[.045,.035],[.075,.01],[.085,0]],16),x,bo+.64,.525,PI/2,0,0,BRONZE);
+      for(const s of[-1,1]){q.zyl(.07,.055,.62,s*(b+.09),bo+.42,.16,HAUT,-.16,0,-s*.10,12);for(let k=0;k<7;k++)q.zyl(.006,.006,.30,s*(b+.12)+(k%3-1)*.032,bo+.84,.09+((k/3)|0)*.032,WEI,-.16,0,-s*.10,4);}
+      q.zyl(.026,.020,2.5,0,bo+1.18,-.44,HOLZ,0,0,0,8);q.roh(new THREE.SphereGeometry(.055,10,8),0,bo+2.46,-.44,0,0,0,BRONZE);const f=new THREE.Shape();f.moveTo(0,0);f.quadraticCurveTo(-.32,.05,-.80,-.20);f.quadraticCurveTo(-.36,-.24,0,-.46);q.roh(new THREE.ExtrudeGeometry(f,{depth:.010,bevelEnabled:false}),0,bo+2.36,-.46,0,-PI/2,0,TUCH);
+      return{R,bo,b:b+.22,ganz:q.geo(),rad:rad(R,12,.065,LACK),lenk:[-.28,.20],kmpf:[.26,-.10]};},
+    kyr(){const q=GERAET.bau(),R=.46,bo=q.bo=.58,b=.60;grund(q,R,bo,b,.92,1.38);   // Viergespann aus Kyrene: griechischer Kasten mit rundem Bronzegeländer, zwei Leinenpferde außen
+      const P=[];for(let k=0;k<=26;k++){const w=-PI*.5+PI*k/26;P.push([Math.sin(w)*b,-.02+Math.cos(w)*.50]);}P.unshift([-b,-.40]);P.push([b,-.40]);const n=P.length,h=k=>k<1||k>n-3?.40:.50+.24*Math.sin(PI*(k-1)/(n-4));korb(q,P,h,0xb8a98a,.03);
+      q.roh(bogen(P.map((p,k)=>[p[0]*1.01,bo+(k<1||k>n-2?.46:.56+.26*Math.sin(PI*(k-1)/(n-3))),p[1]*1.01]),.024,40,8),0,0,0,0,0,0,BRONZE);q.roh(bogen(P.map(p=>[p[0]*1.02,bo+.05,p[1]*1.02]),.020,40,6),0,0,0,0,0,0,LACK);q.roh(bogen(P.map(p=>[p[0]*1.025,bo+.26,p[1]*1.025]),.012,40,6),0,0,0,0,0,0,0x2f4a5c);
+      q.roh(dreh([[.001,.05],[.05,.045],[.10,.018],[.15,.01],[.16,-.01]],22),0,bo+.50,.50,PI/2,0,0,BRONZE);
+      for(const s of[-1,1])for(const a of[-.27,.27])q.roh(bogen([[s*1.34+a,1.04,2.92],[s*1.30+a,.96,2.1],[s*.55,bo-.02,.42]],.010,14,5),0,0,0,0,0,0,HAUT);
+      return{R,bo,b:b+.20,ganz:q.geo(),rad:rad(R,8,.06,HOLZ),lenk:[-.25,.18],kmpf:[.26,-.08],pf:[-1.34,-.46,.46,1.34]};}
   };
   const T={},hol=k=>{if(T[k])return T[k];const d=def[k]();d.G=mk(d.ganz,CAP);d.W=mk(d.rad,CAP*2);return T[k]=d;};
   const dAn=new Float32Array(N*12),sWR=new Float32Array(N).fill(99),M=new THREE.Matrix4(),b=new THREE.Matrix4(),a=new THREE.Matrix4(),v=new THREE.Vector3(),q=new THREE.Quaternion(),e=new THREE.Euler(0,0,0,'YXZ'),e2=new THREE.Euler(),EI=new THREE.Vector3(1,1,1),SP=new THREE.Vector3(-1,1,1);
@@ -6215,7 +6234,7 @@ const WAGEN=(function(){
     b.compose(v.set(nx+c*sd*.5*t,ya+rt*.6+t*.10,nz-s*sd*.5*t),q.setFromEuler(e.set(-p,yw,-kipp)),EI);D.G.setMatrixAt(D.G.count++,b);
     for(const k of[-1,1]){a.compose(v.set(k*D.b,D.R,0),q.setFromEuler(e2.set(k<0?-sWA[w+2]:sWA[w+2],k<0?PI:0,0)),EI);D.W.setMatrixAt(D.W.count++,M.multiplyMatrices(b,a));}
     const sr2=Math.sin(sR[i]),pf=Math.max(-.35,Math.min(.35,Math.atan2(H(x+sr*1.1,z+cr*1.1)-H(x-sr*1.1,z-cr*1.1),2.2)));
-    for(const k of[-1,1]){const hx=x+cr*k*.46,hz=z-sr2*k*.46,st=pAn[o+2],sa=pAn[o+6];if(k>0){pAn[o+2]=st-.09;pAn[o+6]=sa-.09;}instSchreiben(PF,l,sR[i],gr*.95,hx,H(hx,hz),hz,pAn,o,tot?0:pf);if(sch)instSchreiben(PF,-1,sR[i],gr*.95,hx,H(hx,hz),hz,pAn,o,tot?0:pf);pAn[o+2]=st;pAn[o+6]=sa;}
+    for(const k of D.pf||[-.46,.46]){const hx=x+cr*k,hz=z-sr2*k,st=pAn[o+2],sa=pAn[o+6],vz=k>1?.17:k>0?.09:k<-1?.05:0;if(vz){pAn[o+2]=st-vz;pAn[o+6]=sa-vz;}instSchreiben(PF,l,sR[i],gr*.95,hx,H(hx,hz),hz,pAn,o,tot?0:pf);if(sch)instSchreiben(PF,-1,sR[i],gr*.95,hx,H(hx,hz),hz,pAn,o,tot?0:pf);pAn[o+2]=st;pAn[o+6]=sa;}
     // Lenker: Hände vorn an den Zügeln; fällt mit dem Wagen
     const ck=tot?LK.clip.sterben_seite||LK.clip.sterben_vorn:LK.clip.schieben||LK.clip.stehen;dAn[o]=ck.row;dAn[o+1]=ck.len;dAn[o+2]=tot?sAn[o+2]:0;dAn[o+3]=tot?1:0;for(let k=0;k<4;k++)dAn[o+4+k]=dAn[o+k];dAn[o+8]=dAn[o+9]=0;dAn[o+10]=-9;
     const steh=(KT,An,lx,lz,rot,aus)=>{const f=tot?aus*t:0,X=nx+c*(lx+f)+s*lz,Z=nz-s*(lx+f)+c*lz,g=tot?(1-t)*(1-t):1,Y=(ya+D.bo+Math.sin(p)*lz+rt)*g+H(X,Z)*(1-g);instSchreiben(KT,l,rot,gr,X,Y,Z,An,o,tot?0:p*.5);if(sch&&KT.sch)instSchreiben(KT,-1,rot,gr,X,Y,Z,An,o,tot?0:p*.5);};

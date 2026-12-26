@@ -515,6 +515,7 @@ def _(f):
     tunika(f, .60, 1.70, toenen=True); T.hose(f, (.24, .23, .26), None, wickel=True, weit=.012); haut(f, .5, ton='ost', bart=.15, haar=DUNK, bein=False, arm=.43); brustplatte(f); f.teile[-1]['mal'] = lambda p, n: _lack(p, *T.panzerkoord(f, p)); T.guertel(f, ab=.034, breit=.04, farbe=(.75, .70, .60), schnalle=None)
     pr = [(.215, -.030), (.15, .005), (.08, .040), (.02, .062), (.001, .064)]; T._k(f, 'hut', T.dreher(T.lin(pr, 18), 48, (0, T.KY, 1.775)), T.dreher(pr, 14, (0, T.KY, 1.775)), lambda p, n: L.ueber(L.leder(p, (.085, .065, .055), 4), L.stoff(p, (.80, .66, .28), False), ss(.030, .026, np.abs(np.hypot(p[:, 0], p[:, 1] - T.KY + .11) - .03)) * 1.), 1.); T.schuhe(f, 'bund', .10, (.45, .36, .22)); T.scheide(f, seite=1, lang=.60, breit=.036, farbe=(.10, .08, .08), gurt=False, neig=.35); T.speer(f, 3.4, spitze=.22, breit=.028)
 import welt   # Völker außerhalb Roms (26.12.)
+import volk2   # Sondertruppen mit eigener Figur (26.12.)
 # ===== Fahnenträger (26.12.): Kleidung der jeweiligen Truppe, beide Hände am Feldzeichen; Stange und Tuch zeichnet der Schlachtkern (griff.py 'fahne') =====
 TRAEGER = {'F_rom': 'A1_hastatus', 'F_kelt': 'A6_keltisch', 'F_hell': 'A7_hellenistisch', 'F_frueh': 'M1_heerbann', 'F_hoch': 'M2_sergeant', 'F_orient': 'M3_ar_speer', 'F_ost': 'O1_cn_speer', 'F_afr': 'M4_af_speer', 'F_ind': 'S1_in_speer', 'F_nz': 'N1_musketier', 'F_nap': 'N2_linie', 'F_spaet': 'R1_speer', 'F_so': 'S2_so_speer', 'F_kr': 'O1_kr_speer', 'F_qing': 'O1_qing_speer'}
 def _traeger(q):

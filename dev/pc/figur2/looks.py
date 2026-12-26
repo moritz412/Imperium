@@ -244,6 +244,8 @@ def neue(f, n):
 FAM = {**{k: neue for k in ('M1_berserker', 'M2_templer', 'N1_landsknecht', 'N1_rodela', 'N1_janitschar', 'N2_husar', 'N2_kuerass', 'N2_jaeger', 'O1_ashigaru')}, 'G': mannschaft, 'A1_veles': veles, 'A2_libysch': punisch, 'A3_iberisch': punisch, 'A2_numidisch': numid, 'A4_balearisch': leicht_med, 'A7_toxotes': leicht_med, 'A1_': rom, 'A7_': hellas, 'A6_': kelten, 'A8_': nubien, 'M1_bogen': frueh, 'M1_': frueh, 'M2_': hochma, 'O1_cn': china, 'O1_jp': japan,
        'M3_ar': orient, 'M3_st_': steppe, 'M3_': byzanz, 'M4_': afrika, 'S1_': indien, 'N1_': pulver, 'N2_': napoleon, 'U1_': amerika}
 def dazu(f, name):
+    import volk2
+    if name in volk2.NEU: volk2.look(f, name); return
     if name.startswith(('R1_', 'S2_', 'O1_kr_', 'O1_qing_')) or name in ('N1_strelitze', 'N1_fluegelhusar', 'N2_nizam'): import welt; welt.look(f, name); return
     for k in sorted(FAM, key=len, reverse=True):
         if name.startswith(k): FAM[k](f, name); return
