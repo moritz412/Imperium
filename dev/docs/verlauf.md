@@ -584,3 +584,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - v418: Zweikämpfe (sDu, duellTick), Frontdruck in fünf Abschnitten mit Biegung und Durchbruch (frontDruck). Gemessen mit schlacht_rechnen (10 Läufe): Hastati-Spiegel 7:3, Libyer 5:5, Kampf bis zur ersten Flucht 34 statt 47 s. iPad nicht getestet.
 ## v419
 - Freie Schlacht im Hauptmenü (FREI/FRW), Werft in der Stadtleiste, Angriff aus dem Land des neuen Feindes, Feldschlacht ohne unnötiges Lager.
+
+## v420
+- v420: Belagerungsring (mkSiegeCamp, stadtRim), campPt außerhalb der Mauern, Symbole statt Emoji am Heer, Leitern langsamer und umstoßbar, Türme aller Steinmauern schießen, Rammbock macht Platz. Gemessen (18 Läufe, gleich starke Heere): Stadt hält 18-mal, vorher 16-mal. iPad nicht getestet.
