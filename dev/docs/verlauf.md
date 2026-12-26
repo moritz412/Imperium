@@ -615,3 +615,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - Wege in der Stadt und außen um Bastionen über ein Raster mit Kostenfeldern (`raster`, `o.gasse`, `o.aussen`) statt Regeln. Punktprobe innen: vorher 158 von 3.200 Wegen steckengeblieben, jetzt 4.
 - Fußvolk des Spielers darf auf die Mauer.
 - Tore der Sternfestung halten 1,9-fach, weil Angreifer jetzt zuverlässig um die Bastionen kommen.
+
+## v432
+- v432: organische Stadtgrundrisse (gel.mauer.form/plan), Wegraster in der Stadt, Fußvolk auf der Mauer; Gesamtkonzept Bau in docs/konzept_gesamt_bau.md (wartet auf Freigabe)
