@@ -593,3 +593,5 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - v422: Karten-Bäume aus den Schlachtbäumen gerendert (pc/karte_bb/baeume_schlacht.js, atlas.py GROSS=1), Haine mit 28 bis 46 maßstäblichen Bäumen. iPad nicht getestet.
 ## v423
 - Festung ringsum (bis Spätmittelalter und fremde Baustile; Sternfestung noch alt), vier Grade, freie Aufstellung ringsum, Gerät wählen (Leitern, Rammbock, Turm, Batterie) mit Bauzeit
+## v424
+- Licht in der Schlacht: atmosphärische Streuung, Bloom, Lichtstrahlen, eingerechnete Verschattung, Fensterlicht nachts; Nachbild fällt bei unter 24 B/s zuerst weg; Dunst wurde vorher mit jeder weiteren Schlacht schwächer (behoben)
