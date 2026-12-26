@@ -7510,7 +7510,7 @@ if(!OPT.onEnde)window.SCHLACHT_TON={ereignis:TON.ereignis};
 /* ====================================================================================================
    8  ABLAUF, HAUPTSCHLEIFE, TEST-SCHNITTSTELLE
    ==================================================================================================== */
-function festText(){const f=WA.fest,L=[f.graben&&{graben:'Graben',wasser:'Wassergraben',pfahl:'Pfahlreihen'}[f.graben],f.turm&&{schuetzen:'Schützentürme',geschuetz:'Geschütztürme',feuer:'Feuertöpfe'}[f.turm],f.tor&&{doppel:'Doppeltor',torburg:'Torburg',ausfall:'Ausfallpforte'}[f.tor],f.innen==='zitadelle'&&'Zitadelle'].filter(Boolean);return L.length?'Vor dir: '+L.join(', ')+'. ':'';}
+function festText(){const f=WA.fest,L=[f.graben&&{graben:'Graben',wasser:'Wassergraben',pfahl:'Pfahlreihen'}[f.graben],f.turm&&{schuetzen:'Schützentürme',geschuetz:'Geschütztürme',feuer:'Feuertöpfe'}[f.turm],f.tor&&{doppel:'Doppeltor',torburg:'Torburg',ausfall:'Ausfallpforte'}[f.tor],f.innen==='zitadelle'&&'Zitadelle'].filter(Boolean);return(L.length?'Vor dir: '+L.join(', ')+'. ':'')+(RI&&phase==='aufstellung'?(RI.tor.size>1?RI.tor.size+' Tore führen hinein. ':'')+'Du darfst rings um die Stadt Stellung nehmen. ':'');}
 function start(){
   if(phase!=='aufstellung')return false;
   phase='schlacht';pausiert=false;stillT=0;tickAcc=0;kiAcc=.5;TON.start();if(NACHT)for(const u of U)if(u.side!==NACHT.von)u.morale=Math.max(30,u.morale-10);
@@ -17015,6 +17015,7 @@ const RUL_TRAITS={
 // v424 (24.12.): Licht: Dunst mit Streuung zur Sonne, Leuchten für Feuer, Lichtstrahlen, Verschattung an Häusern, erleuchtete Fenster bei Nacht; bei schwacher Bildrate schaltet es sich ab
 // v425 (24.12.): Feldlager mit Graben, Wall, Palisade und vier Toren ringsum; Rammbock und Belagerungsturm neu gebaut; Karte mit Lichtinseln, kräftigeren Wolkenschatten und warmem Dunst zur Sonne
 // v426 (24.12.): Sternfestungen mit Bastionen ringsum; Mauern, Dächer und Fachwerk mit Relief; Schnee auf Dächern, Pfützen bei Regen, Brände beleuchten die Häuser; echte Bäume in den Gärten
+// v427 (24.12.): Statthalter mit Gesicht wählen; Regionen aufgeräumt: erst Statthalter und eigene Städte, dann fremde Orte und fehlende Waren
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},

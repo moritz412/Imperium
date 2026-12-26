@@ -599,3 +599,5 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - Feldlager ringsum befestigt (Türme, Zelte mit Bahnen und Seilen, züngelnde Feuer); Rammbock/Turm neu; Kartenlicht
 ## v426
 - Sternfestung im Ring (Bastionen, Batterien, Laufgräben), Relief- und Wettermaterial der Stadt, Feuerschein, Stadtbäume
+## v427
+- Region und Statthalterwahl aufgeräumt
