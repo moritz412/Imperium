@@ -28,3 +28,9 @@ Danach `python3 klettern.py ../../proto/figuren` (Leitern) und `python3 elefant_
 
 **Ganz zuletzt, einmal:** `python3 glatt.py ../../proto/figuren` (25.12.2026): macht aus den Gangarten nahtlose Schrittzyklen (vorher sprang ein Bein bei jedem Durchlauf), glättet alle Clips, belebt die Kampfhaltung und misst das Schritttempo. Kennzeichen `glatt` in der Datei verhindert einen zweiten Lauf.
 Reife Köpfe: `NUR=eu_reif,af_reif,as_reif python3 koerper.py <ordner>`; `figur.py` nimmt sie automatisch, wenn die Dateien da sind.
+
+## 26.12.2026: Waffen in der Faust, Leben in den Bewegungen
+Reihenfolge nach neuen Rohclips (`b2_*.json`): `sturm.py` → `griff.py --ableiten <ordner> x` (legt stange, zweihand, pike an) → `leben.py` → `griff.py <ordner> <koerper_eu.npz>`.
+Fertige Clips tragen das Kennzeichen `g`, fertige Dateien `leben`; die Rohfassung vor diesem Schritt steht in git (Stand v398).
+`griff.json` hält je Kampfart die Lage der Waffe in der Faust. Ändert sie sich, müssen die Kits dieser Kampfart neu gebacken werden (`bau.py`, etwa 40 s je Kit).
+`koerper.py` erzeugt die Fäuste mit geradem Handgelenk (`H_faust`, `H_faustl`).

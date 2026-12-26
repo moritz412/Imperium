@@ -74,7 +74,7 @@ for name, v in VAR.items():
     bn = [x.name for x in a.data.bones]; J = np.array([(a.matrix_world @ x.head_local)[:] for x in a.data.bones])
     out = dict(P=P, F=F, W=W, names=np.array(names), bones=np.array(bn), J=J)
     schwert = (WAFFE * np.cos(np.radians(32)) + Vector((-.25, -.35, .9)).normalized() * np.sin(np.radians(32))).normalized()
-    for hn, s, z, an in (('schwert', 'R', schwert, .8), ('speer', 'R', WAFFE, .7), ('bogen', 'R', BOGEN, .85), ('schild', 'L', SH, .8), ('leer', 'L', None, 0)):
+    for hn, s, z, an in (('faust', 'R', 'eigen', 0), ('faustl', 'L', 'eigen', 0), ('schwert', 'R', schwert, .8), ('speer', 'R', WAFFE, .7), ('bogen', 'R', BOGEN, .85), ('schild', 'L', SH, .8), ('leer', 'L', None, 0)):
         b2, a2 = mensch('default', race, **v)
         if z is None:
             for f in '2345':
@@ -82,7 +82,9 @@ for name, v in VAR.items():
                 pal = K.cross(F_); D = kopf(a2, 'finger1-3.L') - kopf(a2, 'finger2-1.L'); pal = pal if pal.dot(D) > 0 else -pal
                 for k in (1, 2, 3): dreh(a2, f'finger{f}-{k}.L', F_.cross(pal).normalized(), np.radians(18))
             c = K = pal = np.zeros(3)
-        else: c, K, pal = hand(a2, s, z, an)
+        else:
+            if z == 'eigen': z = (kopf(a2, 'finger2-1.'+s) - kopf(a2, 'finger5-1.'+s)).normalized()   # 26.12.: Faust ohne geknicktes Handgelenk (griff.py richtet Waffe und Arm danach)
+            c, K, pal = hand(a2, s, z, an)
         Q = ev(b2); out['H_'+hn] = Q; out['G_'+hn] = np.array([c, K, pal]); print(name, hn, 'Griff', np.round(c, 3), 'Achse', np.round(K, 2), 'verschoben', int((np.abs(Q-P).max(1) > 1e-4).sum()))
         bpy.data.objects.remove(b2); bpy.data.objects.remove(a2)
     out['A_schwert'] = np.array(schwert); np.savez_compressed(os.path.join(OUT, 'koerper_%s.npz' % name), **out)
