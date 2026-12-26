@@ -14,3 +14,17 @@ Grundsatz: gleiche Dichte an Einzelheiten wie bei den Figuren; nah fein, fern ve
 | 8 Trailer | neu aufnehmen: ein Sprecher („Dann marschieren sie“), letztes Wort nicht gezogen, neuer Anfang statt Städtewischer | erst mit neuen Bildern sinnvoll | |
 
 Messen: Bildrate auf dem echten iPad kann nur Moritz prüfen. Nach Schritt 1 und 2 kurz nachfragen.
+
+## Licht und Nachbild (Moritz, 26.12., 21:19; Karte und Schlacht)
+Wunsch: Beleuchtung, Spiegelung, sichtbare Lichtstrahlen, Leuchten (Bloom), PBR-Texturen, Farbstimmung. Eigene Shader, keine neue Bibliothek.
+Heute vorhanden: ACES-Tonwertkurve, Schatten, Nebel, Detailtexturen; Schlacht und Karte haben KEIN Nachbild (kein Bloom, kein Grading, keine Strahlen, keine echte Spiegelung).
+1. Nachbild-Stufe, gemeinsam für beide: Farbstimmung je Klima/Tageszeit/Wetter + dezentes Bloom nur für Feuer, Glut, Metallglanz, Sonne auf Wasser.
+2. Lichtstrahlen: Schlacht bei tiefer Sonne, Staub und Rauch (Bildraum, Viertelauflösung); Karte nur Wolkenlücken und Dunst.
+3. PBR-Texturen (Normal, Rauheit, Verschattung) für Mauern, Boden, Rüstung; zusammen mit den neuen Häusern.
+4. Spiegelung zuletzt: nur Seeschlacht, Fluss, Wassergraben, halbe Auflösung ohne Soldaten; Karte nur Himmel im Wasser.
+Achtung: Nachbild braucht Kantenglättung im Zwischenbild (WebGL2 Multisample), sonst flimmert es. Abschaltbar, mit automatischem Rückfall. Vorher/Nachher-Bild an Moritz.
+Nachtrag 21:31 (Moritz: bewerten und dann umsetzen):
+5. Atmosphärische Streuung: ja, früh – Dunst je Blickrichtung (zur Sonne warm, weg davon blau), Himmel passend, Höhennebel; Rechnung im vorhandenen Nebel, kostet fast nichts. Karte: Dunst zum Horizont.
+6. GPU-Partikel: Brände laufen schon ganz im Shader; Staub, Funken, Rauch, Regen darauf umstellen, wo noch der Prozessor rechnet.
+7. Bewegungsunschärfe: im Spiel nein (Kamera per Finger -> Bild verschmiert, Einheiten schlecht erkennbar, teuer); nur Trailer/Zwischenszenen, dort beim Aufnehmen gemittelt.
+Nachtrag 21:32 (Moritz fragte, was fehlt): Umgebungsverschattung (an Häusern eingerechnet), Kontaktschatten, ziehende Wolkenschatten, bleibende Bodenspuren, Nässe/Schnee, Licht von Feuer auf Umgebung, Kantenglättung, automatische Qualitätsstufe. Für heute Nacht zugesagt: Verschattung, Kontaktschatten, Wolkenschatten, Qualitätsstufe.

@@ -436,3 +436,7 @@ Fokus Europa → durch die Epochen → Nebenschauplätze. Bilder selbst generier
 
 - **Feedback Moritz 26.12. abends (offen):** Bäume in Schlacht und Karte abgefallen; Städte und Belagerungsgerät wie Playmobil; Feuer flach, soll räumlich sein; Mauer nur auf einer Seite, soll von mehreren Seiten angreifbar sein, unterschiedliche Befestigungsgrade; Feldlager ohne Rundumwall; Belagerungsgerät in der Kampagne gezielt wählen statt automatisch; Trailer: ein Sprecher („Dann marschieren sie“), „Schreibe deine Geschichte“ zieht das letzte Wort, Städtewischer am Anfang ersetzen; Statthalter-Bilder, Region, unscharfes Stadtbild. **Reihenfolge: `docs/konzept_grafik2.md`.** Moritz: „Entscheide frei selbst, wie du abarbeiten möchtest.“
 - Moritz bestätigt: neue Truppenbewegung (v418) „sehr gelungen“, Leistung „so gut“, dass grafisch mehr geht.
+
+- 26.12. 21:19 Moritz: Licht/Bloom/Strahlen/PBR/Spiegelung/Farbstimmung für Karte und Schlacht – Plan in docs/konzept_grafik2.md, Reihenfolge nach „Festung ringsum“.
+- 26.12. 21:25 Festung ringsum: Rechenkern (RI in schlacht_spiel.html, Arbeitskopie wt/schlacht) geschrieben, Syntax ok, NICHT getestet; Modellbau der Stadt im Ring fehlt noch.
+- 26.12. 21:32 Moritz: „Ok bitte mit allem dann in die Umsetzung“ → komplette Licht-/Effektliste in docs/konzept_grafik2.md ist freigegeben (Motion Blur nur Trailer).
