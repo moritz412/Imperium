@@ -1,5 +1,5 @@
 {
-"version": "v246-0d33d4308c",
+"version": "v247-0c37224225",
 "files": {
 "img/boden_luft.webp": "52fb55c803c4020b",
 "img/berge.webp": "94c0f4e6ad362704",
@@ -161,9 +161,9 @@
 "proto/figuren/b2_muskete.json": "c3d2f0e8e8d478e1",
 "proto/figuren/b2_pferd.json": "a5ba1d3bcd489505",
 "proto/figuren/b2_pike.json": "520455df8f73844a",
-"proto/figuren/b2_r_bogen.json": "0d14c67341eb14db",
-"proto/figuren/b2_r_lanze.json": "af92956f6393e77a",
-"proto/figuren/b2_r_wurf.json": "3d374328a7dd19ab",
+"proto/figuren/b2_r_bogen.json": "3bac2efb3e8bb69c",
+"proto/figuren/b2_r_lanze.json": "afd95d2aee8d3ec6",
+"proto/figuren/b2_r_wurf.json": "4993bbb80052d4c9",
 "proto/figuren/b2_sarissa.json": "431bf6950caf8e32",
 "proto/figuren/b2_schleuder.json": "f3e9d40ac0450b64",
 "proto/figuren/b2_schwert.json": "4f9b39a6a60e3e70",
@@ -907,6 +907,6 @@
 "proto/ton/s_wurf_1.mp3": "de7bf5abdf6cea59",
 "proto/ton/s_wurf_2.mp3": "88f739c7bad00df0",
 "proto/ton/s_wurf_3.mp3": "b315c140796b30c1",
-"index.html": "022bded2808180d8"
+"index.html": "cad387d8abd6aaa6"
 }
 }

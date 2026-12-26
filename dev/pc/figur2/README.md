@@ -34,3 +34,5 @@ Reihenfolge nach neuen Rohclips (`b2_*.json`): `sturm.py` → `griff.py --ableit
 Fertige Clips tragen das Kennzeichen `g`, fertige Dateien `leben`; die Rohfassung vor diesem Schritt steht in git (Stand v398).
 `griff.json` hält je Kampfart die Lage der Waffe in der Faust. Ändert sie sich, müssen die Kits dieser Kampfart neu gebacken werden (`bau.py`, etwa 40 s je Kit).
 `koerper.py` erzeugt die Fäuste mit geradem Handgelenk (`H_faust`, `H_faustl`).
+
+Reiter: `lanze_gesenkt` ist seit v401 eine Schleife (loop in der Datei gesetzt).

@@ -9,6 +9,17 @@ def messe(F, c):
     r, n = c['row'], c['len']; X = np.array([F.welt(*F.mats(r + f)) for f in range(n)]); return X
 for p in sorted(glob.glob(sys.argv[1] + '/b2_*.json')):
     art = os.path.basename(p)[3:-5]
+    if art.startswith('r_'):   # Reiter: Oberkörper federt im Takt des Pferdes, statt starr auf dem Rücken zu sitzen
+        F = Fig(json.load(open(p)))
+        if F.d.get('leben'): print(art, 'schon belebt'); continue
+        for n, (st, vor) in {'reiten': (1., 3), 'lanze_gesenkt': (1.25, 11), 'reiten_umsehen': (.8, 2)}.items():
+            if n not in F.cl: continue
+            c = F.cl[n]; L = c['len']; z = max(1, round(L / 21))
+            for f in range(L):
+                r = c['row'] + f; G, h = F.mats(r); w = 2 * np.pi * z * f / L; a, b = np.sin(w), np.sin(w - .7); g = np.sin(w / z) * 2.5
+                F.dreh(G, 'LowerBack', eul(g, vor * .5 + 5.5 * a * st, 1.2 * b)); F.dreh(G, 'Spine', eul(0, vor * .3 - 3.0 * b * st)); F.dreh(G, 'Spine1', eul(-g * .5, vor * .2 - 2.2 * b * st)); F.dreh(G, 'Neck', eul(0, -vor * .6 - 1.5 * a * st)); F.dreh(G, 'Head', eul(-g * .5, -vor * .3 + 2.2 * b * st))
+                F.dreh(G, 'LeftArm', eul(0, -3.5 * b * st)); F.dreh(G, 'RightArm', eul(0, -2.2 * b * st)); F.q[r] = Ro.from_matrix(G).as_quat()
+        F.d['leben'] = 1; F.sichere(p); print(art, 'belebt'); continue
     if art not in RECHTS: continue
     F = Fig(json.load(open(p)))
     if F.d.get('leben'): print(art, 'schon belebt'); continue

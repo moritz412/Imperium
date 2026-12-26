@@ -538,3 +538,5 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - Griff neu (griff.py, koerper.py): Faust mit geradem Handgelenk, Waffe längs der Knöchel, Ellbogen und Unterarmdrehung anatomisch gesucht, neue Zweihandfassungen stange/zweihand/pike; leben.py: Schulterdrehung, Armschwung, Gewichtsverlagerung; alle 94 Kits und Kartenfiguren neu gebacken
 ## v400
 - Fahnenträger (F_*-Kits, Kampfart fahne, traegerFahne im Kern) statt im Boden steckender Stange; Gesichts- und Rumpfvarianten je Mann im Figuren-Shader
+## v401
+- Reiterclips belebt (leben.py), lanze_gesenkt als Schleife mit waagerechter Lanze; Ersatzwaren für Schmuck und Porzellan
