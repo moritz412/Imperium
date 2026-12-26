@@ -573,3 +573,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v414
 - Sturm zieht über die Karte (Highlight 6)
+
+## v415
+- Rückmeldung Moritz 26.12. abends: recruit(REKR), gwListe/gwTafel, HALTEN, RW (Reichweite), F.voll, fernKI kommt/weit, HALT nach Beschuss
