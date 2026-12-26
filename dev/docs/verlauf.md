@@ -550,3 +550,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - v405: Anatomie (Hals, Schultern, Nasen, Gewehrhaltung), Tiere und Gangarten neu, Brände in der Belagerung (Bresche und Mauertreffer zünden Häuser an), Epoche 4 ohne Lücken bei Ereignissen und Sondertruppen
 ## v406
 - Städte Äthiopiens neu, Burgen je Kulturraum, Oasenstädte, Sperrgebiete mit weichem Rand
+
+## v407
+- Forschung, Gesichter und Kulissen je Kultur
