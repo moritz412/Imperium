@@ -21,6 +21,8 @@ class Figur:
         s.d, s.W0 = d, W; g = lambda x: W[:, s.names.index(x)]
         BW = np.stack([g(b) for b in s.bones], 1); BW /= np.maximum(BW.sum(1, keepdims=True), 1e-6)
         F = d['F']; k = g('body') > .5; hb = [s.names.index(b) for b in s.bones]
+        ZK = ['Waffe'] if art in ('muskete', 'armbrust') else ['Sehne', 'Pfeil'] if art in ('bogen', 'r_bogen') else []   # Zusatzknochen aus haltung.py (26.12.)
+        if ZK: s.bones += ZK; BW = np.c_[BW, np.zeros((len(BW), len(ZK)))]; hb += [-1] * len(ZK)
         s.bP, s.bF, s.bW, s.sk = N.aufraeumen(P, F[k[F].all(1)], BW, g('scalp'))
         s.hP, s.hF = N.unterteile(s.bP, s.bF, 1); t = cKDTree(s.bP); dd, ii = t.query(s.hP, k=4); w = 1 / np.maximum(dd, 1e-5); w /= w.sum(1, keepdims=True); s.hW = (s.bW[ii] * w[..., None]).sum(1)
         s.S = N.Strahl(s.hP, s.hF); s.tree = cKDTree(s.hP)
@@ -30,6 +32,10 @@ class Figur:
         for a in ('helper-l-eye', 'helper-r-eye'): k = g(a) > .1; e.append(N.aufraeumen(P, F[k[F].all(1)]))
         s.augen = N.fuege(*e); eye = e[0][0]; l = P[g('lips') > .1]; kopf = s.bP[s.bP[:, 2] > 1.58]; nas = s.bP[(np.abs(s.bP[:, 0]) < .01) & (s.bP[:, 2] > 1.585) & (s.bP[:, 2] < 1.64)]
         s.G = dict(auge=np.r_[eye[:, 0].mean(), eye[:, 1].min(), eye[:, 2].mean()], mund=np.r_[0, l[:, 1].min(), l[:, 2].mean()], nase=nas[nas[:, 1].argmin()], top=s.bP[:, 2].max()); s.teile = []
+        def miene(P):   # Blick entschlossen: Brauenwulst innen tiefer, Oberlid gesenkt, Mundwinkel gerade (26.12.)
+            e, m = s.G['auge'], s.G['mund']; x, y, z = np.abs(P[:, 0]), P[:, 1], P[:, 2]; v = ss(e[1] + .045, e[1] + .020, y); k = lambda cx, cz, rx, rz: np.exp(-((x - cx) / rx) ** 2 - ((z - cz) / rz) ** 2) * v
+            P[:, 2] += -.0042 * k(.016, e[2] + .019, .016, .009) - .0022 * k(.034, e[2] + .017, .016, .007) - .0026 * k(e[0], e[2] + .0065, .016, .0045) + .0030 * k(.027, m[2] - .001, .010, .008); P[:, 1] -= .0016 * k(.020, e[2] + .015, .018, .007); return P
+        miene(s.bP); miene(s.hP)
     # Radius um senkrechte Achse (theta 0 = vorn, + = links)
     SK = None; marke = 255   # marke: Bitmaske der Looks, in denen neue Teile sichtbar sind (255 = immer)
     def richtig(s, m):
@@ -57,6 +63,12 @@ class Figur:
     def teil(s, name, hoch, tief, mal, gew=None, dichte=1., gruppe='koerper', weit=.025):
         if s.griff and gruppe == 'waffe' and getattr(gew, 'knochen', '') == s.griff['hand'] + 'Hand':   # Waffe aus der alten Lage in die Faust setzen; gemalt wird in alten Koordinaten
             C, g, a = (np.array(s.griff[k]) for k in ('C', 'g', 'galt')); um = lambda m: (g + (m[0] - a) @ C, m[1]); hoch, tief = um(hoch), um(tief); m0 = mal; mal = lambda p, n: m0(a + (p - g) @ C.T, n @ C.T)
+        if s.griff and gruppe == 'waffe':   # Zusatzknochen: Muskete löst sich von der Hand, Sehne und Pfeil folgen der Zughand (haltung.py)
+            if s.art in ('muskete', 'armbrust') and getattr(gew, 'knochen', '') == 'RightHand': gew = s.starr('Waffe')
+            elif s.art in ('bogen', 'r_bogen') and name in ('pfeil', 'feder'): gew = s.starr('Pfeil')
+            elif s.art in ('bogen', 'r_bogen') and name == 'sehne':
+                q_ = tief[0]; m_ = q_.mean(0); e_ = q_[np.linalg.norm(q_ - m_, axis=1).argmax()] - m_; l_ = np.linalg.norm(e_); e_ = e_ / l_; iS, iL = s.bones.index('Sehne'), s.bones.index('LeftHand')
+                def gew(P): w = np.clip(1 - np.abs((P - m_) @ e_) / l_, 0, 1); w = np.where(w > .97, 1, w); W = np.zeros((len(P), len(s.bones))); W[:, iS] = w; W[:, iL] = 1 - w; return W
         hoch, tief = s.richtig(hoch), s.richtig(tief); s.teile.append(dict(weit=weit, n=name, h=hoch, l=(tief[0], N.tri(tief[1])), mal=mal, gew=gew or s.gew, d=dichte, g=gruppe, var=s.marke))
 
     # ---------- Haut ----------
@@ -107,14 +119,27 @@ class Figur:
         q1 = np.stack([V[:, 1], V[:, 0], r[:, 0] + o, r[:, 1] + o], 1); q2 = np.stack([r[:, 1] + o, r[:, 0] + o, r[:, 0] + o + k, r[:, 1] + o + k], 1); return np.r_[P, a1, a2], np.r_[F, N.tri(q1), N.tri(q2)]
     def rockgew(s, P):
         """Gewichte: oben wie Koerper, Rock zwischen Huefte und Oberschenkeln"""
-        W = s.gew(P, 12); t = ss(s.guert + .02, s.saum - .02, P[:, 2]) ; W2 = np.zeros_like(W); l = ss(-.07, .07, P[:, 0]); b = .86 * t ** .85; h = s.bones.index; W2[:, h('Hips')] = 1 - b; W2[:, h('LeftUpLeg')] = b * l; W2[:, h('RightUpLeg')] = b * (1 - l); m = ss(s.guert + .05, s.guert - .03, P[:, 2]) * (np.abs(P[:, 0]) < .34); return mix(W, W2, m)
+        W = s.gew(P, 12); t = ss(s.guert + .02, s.saum - .02, P[:, 2]) ; W2 = np.zeros_like(W); l = ss(-.055, .055, P[:, 0]); b = .90 * t ** .85; h = s.bones.index; W2[:, h('Hips')] = 1 - b; W2[:, h('LeftUpLeg')] = b * l; W2[:, h('RightUpLeg')] = b * (1 - l); m = ss(s.guert + .05, s.guert - .03, P[:, 2]) * (np.abs(P[:, 0]) < .34); return mix(W, W2, m)
     def verdecke(s):
         """Dreiecke entfernen, die unter einer spaeteren Huelle (Panzer, Rock, Helm, Schuh) liegen; ein Ring am Saum bleibt"""
         n0 = sum(len(t['l'][1]) for t in s.teile); H = ('kette', 'schuppen', 'panzer', 'rock', 'gambeson', 'do', 'haube', 'helm', 'schuh', 'tunika', 'haar', 'topf', 'hose', 'kusazuri', 'schiene')
         for i, t in enumerate(s.teile):
             if t['n'] == 'hose':   # Hose unter dem Rock abschneiden, sonst stoesst sie an der Huefte durch
                 rock = [u['l'][0][:, 2].min() for u in s.teile if u['g'] == 'koerper' and u['n'] in ('tunika', 'rock', 'gambeson')]
-                if rock: P, F = t['l']; F = N.tri(F); F = F[P[F][:, :, 2].min(1) < min(rock) + .14]; q, F = np.unique(F, return_inverse=True); t['l'] = (P[q], F.reshape(-1, 3))
+                if rock: P, F = t['l']; F = N.tri(F); F = F[P[F][:, :, 2].min(1) < min(rock) + .065]; q, F = np.unique(F, return_inverse=True); t['l'] = (P[q], F.reshape(-1, 3))
+                if rock:   # oberer Rand schmal, damit er beim Ausschreiten unter dem Stoff bleibt
+                    for k_ in ('h', 'l'):
+                        P, F = t[k_]; P = P.copy(); z0 = min(rock)
+                        for sg in (-1, 1):
+                            m = (P[:, 0] * sg > 0); r_ = m & (np.abs(P[:, 2] - z0) < .05); mi = P[r_][:, :2].mean(0) if r_.any() else None
+                            if mi is not None: e = 1 - .34 * N.ss(z0 + .005, z0 + .065, P[m][:, 2])[:, None]; P[m, :2] = mi + (P[m, :2] - mi) * e
+                        t[k_] = (P, F)
+            if t['n'].startswith('tunika') and t['g'] == 'koerper':   # Untergewand unter Kettenhemd oder Panzerrock: nur der Streifen am Saum bleibt, sonst stoesst es beim Ausfallschritt durch
+                ob = [u['l'][0][:, 2].min() for u in s.teile[i + 1:] if u['g'] == 'koerper' and (u['var'] & t['var']) == t['var'] and any(u['n'].startswith(x) for x in ('kette', 'schuppen', 'gambeson'))]
+                if ob:
+                    z0 = max(ob); P, F = t['l']; F = N.tri(F); zP = P[F][:, :, 2]; F = F[~((zP.min(1) > z0 + .05) & (zP.max(1) < 1.22) & (np.abs(P[F][:, :, 0]).max(1) < .25))]; q, F = np.unique(F, return_inverse=True); t['l'] = (P[q], F.reshape(-1, 3))
+                    for k_ in ('h', 'l'):
+                        P, F = t[k_]; P = P.copy(); m = (P[:, 2] > z0) & (P[:, 2] < 1.2) & (np.abs(P[:, 0]) < .25); mi = P[m][:, :2].mean(0); e = 1 - .16 * N.ss(z0, z0 + .06, P[m][:, 2])[:, None]; P[m, :2] = mi + (P[m, :2] - mi) * e; t[k_] = (P, F)
             if t['g'] != 'koerper' or not any(t['n'].startswith(x) for x in ('haut', 'tunika', 'hose', 'kette', 'schuppen', 'haar', 'haube', 'gambeson')): continue
             O = [u['l'] for j, u in enumerate(s.teile) if j != i and (u['var'] & t['var']) == t['var'] and u['g'] == 'koerper' and any(u['n'].startswith(x) for x in H) and (j > i or (t['n'].startswith('haut'))) and not (t['n'].startswith('hose') and u['n'].startswith('haut'))]
             if not O: continue

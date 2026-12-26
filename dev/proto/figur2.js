@@ -20,11 +20,12 @@ float blN=clamp((uTime-aLoop.z)/0.2,0.0,1.0);
 if(blN<1.0){mat4 skO=skinClip(aAnimAlt,aLoop.y);skM=skO+(skM-skO)*blN;}
 if(aVG<254.5&&mod(floor(aVG/exp2(floor(aLoop.x*0.5))+0.001),2.0)<0.5)skM=mat4(0.0);`;
 function bewegung(d,b64){   // b2_*.json -> Animations-Textur (4 Spalten je Knochen, three-Achsen) wie bisher
-  const nb=d.bones.length,Q=new Int16Array(b64(d.q)),H=new Float32Array(b64(d.hip)),F=new Float32Array(d.h*nb*16),R=new Float32Array(nb*9),X=new Float32Array(nb*3),J=d.j;
+  const nb=d.bones.length,Q=new Int16Array(b64(d.q)),H=new Float32Array(b64(d.hip)),FR=d.frei?new Float32Array(b64(d.frei)):null,nf=FR?d.bones.filter(b=>b.p===-2).length:0,F=new Float32Array(d.h*nb*16),R=new Float32Array(nb*9),X=new Float32Array(nb*3),J=d.j;
   for(let f=0;f<d.h;f++)for(let i=0;i<nb;i++){
     const o=(f*nb+i)*4,x=Q[o]/32767,y=Q[o+1]/32767,z=Q[o+2]/32767,w=Q[o+3]/32767,r=i*9,p=d.bones[i].p,j=J[i];
     R[r]=1-2*(y*y+z*z);R[r+1]=2*(x*y-z*w);R[r+2]=2*(x*z+y*w);R[r+3]=2*(x*y+z*w);R[r+4]=1-2*(x*x+z*z);R[r+5]=2*(y*z-x*w);R[r+6]=2*(x*z-y*w);R[r+7]=2*(y*z+x*w);R[r+8]=1-2*(x*x+y*y);
-    if(p<0)for(let k=0;k<3;k++)X[i*3+k]=H[f*3+k];
+    if(p===-2)for(let k=0;k<3;k++)X[i*3+k]=FR[(f*nf+i-nb+nf)*3+k];   // Zusatzknochen (Muskete, Sehne, Pfeil): eigene Lage je Bild
+    else if(p<0)for(let k=0;k<3;k++)X[i*3+k]=H[f*3+k];
     else{const a=j[0]-J[p][0],b=j[1]-J[p][1],c=j[2]-J[p][2],s=p*9;for(let k=0;k<3;k++)X[i*3+k]=X[p*3+k]+R[s+k*3]*a+R[s+k*3+1]*b+R[s+k*3+2]*c;}
     const t=[0,1,2].map(k=>X[i*3+k]-R[r+k*3]*j[0]-R[r+k*3+1]*j[1]-R[r+k*3+2]*j[2]),e=(f*nb+i)*16;
     // Blender (x,y,z) -> three (x,z,-y): M'=C M C^T
