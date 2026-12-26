@@ -8450,6 +8450,13 @@ const VARIANTS={
   // Asien, Afrika, Osteuropa (26.12.): Ostasien und Südostasien hatten bis dahin keine einzige eigene Truppe
   cnarmbr:{role:'missile',ep:0,e1:1,g:['chinesisch'],n:'Armbrustschützen der Streitenden Reiche',m:{str:1.2,cost:1.2,upk:1.1},b:{range:1.15,ratk:1.2,ammo:0.8,spd:0.95},d:'Bronzene Abzüge, in Massen gegossen: Diese Armbrüste durchschlagen jeden Panzer ihrer Zeit.',up:[]},
   tigerr:{role:'cav',ep:1,e1:1,g:['chinesisch'],n:'Tiger- und Leopardenreiter',m:{str:1.35,cost:1.4,upk:1.3},b:{chg:1.3,def:1.25},d:'Mann und Pferd in Lamellenpanzer. Die Stoßreiterei der nördlichen Dynastien.',up:[]},
+  bipa:{role:'spear',ep:0,e1:1,g:['koreanisch'],n:'Garde mit Bronzelanzen',m:{str:1.15,cost:1.15,upk:1.1},b:{def:1.1,mor:5},d:'Lanzen mit breiter, geschwungener Bronzeklinge, das Zeichen der Krieger von Liaodong.',up:[]},
+  zwawa:{role:'missile',ep:3,e1:4,g:['punisch','berber'],n:'Zwawa-Schützen',m:{str:1.1,cost:1.05,upk:1.0},b:{ratk:1.1,spd:1.1,mor:4},d:'Kabylen aus den Bergen, im Dienst der Herren von Tunis und Algier.',up:[]},
+  guerilla:{role:'missile',ep:4,e1:4,g:['iberisch'],n:'Guerilleros',m:{str:1.05,cost:0.8,upk:0.75},b:{spd:1.2,skirm:1,mor:8},d:'Bauern und Schmuggler, die Nachschub abfangen und in den Bergen verschwinden.',up:[]},
+  karolin:{role:'spear',ep:4,e1:4,g:['nordisch'],n:'Karoliner',m:{str:1.3,cost:1.25,upk:1.15},b:{atk:1.2,mor:14},d:'Schwedisches Fußvolk, das erst auf kurze Entfernung feuert und dann mit Degen und Pike stürmt.',up:[]},
+  chewsur:{role:'sword',ep:3,e1:4,g:['kaukasisch'],n:'Chewsurische Krieger',m:{str:1.2,cost:1.1,upk:1.0},b:{def:1.2,mor:10},d:'Bergkrieger aus dem Kaukasus, die noch Kettenhemd und Rundschild trugen, als andere längst Musketen hatten.',up:[]},
+  hajduk:{role:'missile',ep:3,e1:4,g:['thrakisch'],n:'Haiducken',m:{str:1.05,cost:0.85,upk:0.8},b:{spd:1.15,skirm:1,mor:6},d:'Halb Räuber, halb Freiheitskämpfer: Sie kennen jeden Pass des Balkans.',up:[]},
+  murad:{role:'cav',ep:4,e1:4,g:['aegyptisch','arabisch'],n:'Reiter der Beys',m:{str:1.3,cost:1.25,upk:1.15},b:{chg:1.25,atk:1.15,mor:8},d:'Mamluken der letzten Generation, mit Damaszener Klinge und mehreren Pistolen im Gürtel.',up:[]},
   modao:{role:'sword',ep:2,e1:2,g:['chinesisch'],n:'Modao-Krieger',m:{str:1.3,cost:1.35,upk:1.2},b:{atk:1.2,pike:1.7,spd:0.95},d:'Lange, zweischneidige Klingen, vor denen selbst Panzerreiter scheuen.',up:[]},
   shenji:{role:'missile',ep:3,e1:3,g:['chinesisch'],pp:['ming'],n:'Shenjiying-Schützen',m:{str:1.2,cost:1.25,upk:1.15},b:{ratk:1.2,mor:6},d:'Die „Göttliche Maschine“, eine eigene Truppe für Feuerwaffen in der Hauptstadt der Ming.',up:[]},
   mandente:{role:'spear',ep:3,e1:3,g:['chinesisch'],pp:['ming'],n:'Mandarinenten-Trupp',m:{str:1.2,cost:1.1,upk:1.05},b:{def:1.3,mor:6},d:'Schilde, Speere und Bambusäste in kleinen Trupps: General Qi Jiguang schlug damit die Seeräuber der Küste.',up:[]},
@@ -20160,6 +20167,18 @@ const HIST=[
   {id:'w_schwertjagd',ep:3,after:22,hist:true,wk:['japanisch'],img:'ev_aufruhr',title:()=>'Die Jagd nach Schwertern',text:()=>'Bauern sollen Bauern sein und Krieger Krieger. Alle Klingen im Land sollen eingesammelt und zu Nägeln für einen großen Buddha geschmolzen werden.',opts:[
     {label:'Die Schwerter einsammeln',desc:()=>'Ordnung +2,5 für 15 Runden, Garnisonen −15 % für 10 Runden',fx:f=>{addMod(f,'order',2.5,15,'Schwertjagd');addMod(f,'gar',-0.15,10,'Unbewaffnete Dörfer');}},
     {label:'Dem Volk die Waffen lassen',desc:()=>'Garnisonen +20 % für 12 Runden, Ordnung −1 für 8 Runden',fx:f=>{addMod(f,'gar',0.2,12,'Bewaffnete Dörfer');addMod(f,'order',-1,8,'Bauernbünde');}}]},
+  {id:'w_hwaseong',ep:4,after:9,hist:true,wk:['koreanisch'],img:'ev_gelehrte',title:()=>'Eine Festung in drei Jahren',text:()=>'Ein junger Gelehrter zeichnet Kräne mit Flaschenzügen. Zehn Männer heben damit Steine, an denen sonst hundert zerren. Der König will jeden Arbeiter bezahlen und jeden Nagel aufschreiben lassen.',opts:[
+    {label:'Die Festung bauen',cost:()=>Math.round(190*G()),desc:()=>'Garnisonen +25 % für 15 Runden',fx:f=>addMod(f,'gar',0.25,15,'Neue Festung')},
+    {label:'Die Kräne den Dörfern geben',desc:()=>'Steuern +8 % für 14 Runden',fx:f=>addMod(f,'tax',0.08,14,'Dämme und Mühlen')},
+    {label:'Schulen für die neue Lehre',cost:()=>Math.round(150*G()),desc:()=>'Forschung +20 % für 14 Runden',fx:f=>addMod(f,'rp',0.2,14,'Praktische Lehre')}]},
+  {id:'w_fuersten',ep:4,after:10,hist:true,wk:['habescha'],img:'ev_thronwarnung',eb:'Krise der Epoche',title:()=>'Die Zeit der Fürsten',text:()=>'Der Kaiser in Gondar trägt noch die Krone, aber die Heere gehören den Herren von Tigray, Gojjam und Yejju. Jeder von ihnen möchte bestimmen, wer als Nächster auf dem Thron sitzt.',opts:[
+    {label:'Den mächtigsten Herrn zum Reichsverweser machen',desc:()=>'Angriff +10 % für 12 Runden, Ordnung −1,5 für 12 Runden',fx:f=>{addMod(f,'atk',0.1,12,'Heer des Reichsverwesers');addMod(f,'order',-1.5,12,'Neid der Fürsten');}},
+    {label:'Die Kirche schlichten lassen',cost:()=>Math.round(160*G()),desc:()=>'Ordnung +2 für 14 Runden',fx:f=>addMod(f,'order',2,14,'Friede der Klöster')},
+    {label:'Die Ländereien neu verteilen',desc:()=>'Steuern −8 % für 10 Runden, Ordnung +2,5 für 10 Runden',fx:f=>{addMod(f,'tax',-0.08,10,'Verschenktes Land');addMod(f,'order',2.5,10,'Zufriedene Fürsten');}}]},
+  {id:'w_georgijewsk',ep:4,after:12,hist:true,wk:['kaukasisch'],img:'ev_tribut',eb:'Krise der Epoche',title:()=>'Zwischen drei Reichen',text:()=>'Im Süden sammelt der Schah ein Heer, im Westen wartet der Sultan. Aus dem Norden kommt ein Brief: Schutz für alle Zeit, wenn der König seinen Hof einem fremden Zaren unterstellt.',opts:[
+    {label:'Den Schutz annehmen',desc:()=>'Garnisonen +25 % für 12 Runden, Steuern −6 % für 12 Runden',fx:f=>{addMod(f,'gar',0.25,12,'Fremde Bataillone');addMod(f,'tax',-0.06,12,'Preis des Schutzes');}},
+    {label:'Die Bergvölker zu den Waffen rufen',cost:()=>Math.round(150*G()),desc:()=>'Angriff +10 % für 14 Runden',fx:f=>addMod(f,'atk',0.1,14,'Aufgebot der Berge')},
+    {label:'Allen Geschenke schicken',cost:()=>Math.round(200*G()),desc:()=>'Handel +12 % und Ordnung +1 für 12 Runden',fx:f=>{addMod(f,'trade',0.12,12,'Offene Straßen');addMod(f,'order',1,12,'Ruhe an den Pässen');}}]},
   {id:'w_rangaku',ep:4,after:10,hist:true,wk:['japanisch'],img:'ev_gelehrte',title:()=>'Die Holländer auf der Insel',text:()=>'Nur auf einer künstlichen Insel dürfen Europäer leben. Dort kaufen Ärzte ein Buch mit Zeichnungen des menschlichen Körpers und merken: Es stimmt.',opts:[
     {label:'Fremdes Wissen übersetzen',cost:()=>Math.round(170*G()),desc:()=>'Forschung +22 % für 15 Runden',fx:f=>addMod(f,'rp',0.22,15,'Hollandkunde')},
     {label:'Das Land geschlossen halten',desc:()=>'Ordnung +2 für 15 Runden',fx:f=>addMod(f,'order',2,15,'Geschlossenes Land')}]},
@@ -27996,6 +28015,8 @@ function openHelp(){showModal(`<h2>Steuerung und Regeln</h2><ul class="log">
 function openLicenses(){showModal(`<h2>Lizenzen und Danksagung</h2><ul class="log">
   <li><span>Musik</span>Musik erzeugt mit MusicGen (Meta), CC-BY-NC 4.0. Nur nicht-kommerzielle Nutzung.</li>
     <li><span>Pferd</span>Pferdemodell nach „1801005 - Ping Pong“ von Arty Lobster (sketchfab.com), CC BY 4.0, verändert.</li>
+    <li><span>Elefant</span>Elefantenmodell nach „Elephant CYCLE“ von exegetpro (sketchfab.com), CC BY 4.0, verändert.</li>
+    <li><span>Kamel</span>Kamelmodell nach „Arabian Camel (Medium)“ von KhalifaHawill (sketchfab.com), CC BY 4.0, verändert.</li>
     <li><span>Geräusche</span>Schlachtgeräusche: Aufnahmen von freesound.org (über FSD50K), bearbeitet und gemischt. CC0 und CC-BY; Namensnennung: aaronsiler, Aiwha, AlbertTrepat, CGEffex, ERH, GabrielaUPF, iplanella, juskiddink, LG, LiamG_SFX, limbo63, MAJ061785, MaxDemianAGL, n_audioman, RICHERlandTV, Slave2theLight, SoundEffectsPodcast_com, soundmary, TheBuilder15, theuncertainman, tobyk, Tomlija, vitovsky1, Yap_Audio_Production, zimbot. Einzelnachweise: dev/docs/lizenzen_geraeusche.md im Repo.</li>
   <li><span>Klänge</span>Instrumentenklänge: FluidR3 GM Soundfont von Frank Wen, aufbereitet von midi-js-soundfonts, CC BY 3.0.</li>
   <li><span>Stimmen</span>Erzähler und Berater erzeugt mit XTTS (Coqui), nicht-kommerzielle Lizenz.</li>
