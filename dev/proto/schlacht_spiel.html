@@ -3271,7 +3271,7 @@ if(!LICHT_ALT){
   // Schattenfilter „Mittel“: 4 Abrufe mit weichem Übergang statt 17 (PCF in r128); „Hoch“ bleibt PCFSoft (16 Abrufe)
   {const i=SCH0.indexOf('#if defined( SHADOWMAP_TYPE_PCF )'),j=SCH0.indexOf('#elif defined( SHADOWMAP_TYPE_PCF_SOFT )');if(i>0&&j>i)THREE.ShaderChunk.shadowmap_pars_fragment=SCH0.slice(0,i)+'#if defined( SHADOWMAP_TYPE_PCF )\nvec2 texelSize=vec2(1.0)/shadowMapSize;vec2 uv=shadowCoord.xy;vec2 f=fract(uv*shadowMapSize+0.5);uv-=f*texelSize;\nshadow=mix(mix(texture2DCompare(shadowMap,uv,shadowCoord.z),texture2DCompare(shadowMap,uv+vec2(texelSize.x,0.0),shadowCoord.z),f.x),mix(texture2DCompare(shadowMap,uv+vec2(0.0,texelSize.y),shadowCoord.z),texture2DCompare(shadowMap,uv+texelSize,shadowCoord.z),f.x),f.y);\n'+SCH0.slice(j);}
   // Three.js unterscheidet übersetzte Programme nicht nach dem Inhalt der Bausteine: eine Kennung je Lage verhindert, dass ein Programm der vorigen Schlacht (andere Sonne, andere Stimmung) wiederverwendet wird
-  {const s=JSON.stringify([L,SD.toArray(),HOR.toArray(),WET,HINT,!!(GEL&&GEL.mauer),SONNE_AN]);let h=7;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%8999;renderer.gammaFactor=2+h/1e4;}   // gammaFactor wirkt nur bei Gamma-Ausgabe (hier sRGB), zählt aber zum Programmschlüssel
+  {const s=JSON.stringify([L,SD.toArray(),HOR.toArray(),WET,HINT,!!(GEL&&GEL.mauer),SONNE_AN,HX]);let h=7;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%8999;renderer.gammaFactor=2+h/1e4;}   // gammaFactor wirkt nur bei Gamma-Ausgabe (hier sRGB), zählt aber zum Programmschlüssel
 }
 // Dunst höchstens so dicht wie an den Bergen dahinter, sonst liegt ein weißer Streifen zwischen Feld und Bergen (25.12.)
 // Streuung (26.12.): Dunst Richtung Sonne warm und hell, abgewandt kühl und blau; dieselbe Kurve wie der Sonnenhof im Himmel. Die Bausteine werden je Schlacht vom Original aus gebaut und beim Abbau zurückgesetzt
@@ -3281,11 +3281,11 @@ THREE.ShaderChunk.fog_pars_fragment=FOG0[1]+'\n#ifdef USE_FOG\nvarying vec3 vFog
 THREE.ShaderChunk.fog_pars_vertex=FOG0[3]+'\n#ifdef USE_FOG\nvarying vec3 vFogV;\n#endif';THREE.ShaderChunk.fog_vertex=FOG0[2]+'\n#ifdef USE_FOG\nvFogV=mvPosition.xyz;\n#endif';}
 THREE.ShaderChunk.fog_fragment=FOG0[0].replace('fogColor, fogFactor','streuung(fogColor,fogDepth), fogFactor').replace('gl_FragColor.rgb = mix(','fogFactor*='+({regen:'.9',nebel:'1.0',schnee:'.85'}[WET]||(HINT?'.70':'(.52+.30*pow(max(dot(normalize((vec4(vFogV,0.)*viewMatrix).xyz),vec3('+[SD.x,SD.y,SD.z].map(v=>v.toFixed(4))+')),0.),3.))'))+';gl_FragColor.rgb = mix(');
 scene.fog=new THREE.Fog(HOR,FOG_N,FOG_F);renderer.setClearColor(HOR);
-/* ---- Sonnenkarte, Teil 1 (27.12., Maßnahme D aus review_2712/grafik.md): alle beleuchteten Materialien lesen eine Karte über das ganze Feld (720 × 600 m, 768 × 640 Punkte, 2 MB).
+/* ---- Sonnenkarte, Teil 1 (27.12., Maßnahme D aus review_2712/grafik.md): alle beleuchteten Materialien lesen eine Karte über das ganze Feld (720 × 600 m, bei großen Städten mehr; 768 × 640 Punkte, 2 MB).
    R Sonne am Boden (Gelände, Bäume, Häuser, Mauern) · G Himmelssicht · B Sonne nur vom Gelände verdeckt · A Bodenhöhe. Nah gilt die Echtzeit-Schattenkarte, am Rand geht sie weich in R über;
    genommen wird das Dunklere, nicht das Produkt (keine doppelte Verdunkelung). Hohe Dinge (Wände, Dächer) lesen B, sonst würden sie sich selbst verschatten.
    SONK_BODEN: immer Boden · SONK_V: je Ecke gelesen (Höhe über dem Fuß) · SONK_BAUM: nur Geländeschatten. Teil 2 (Backen): „SONNE“ ---- */
-const SKX=360,SKZ=300,SKRT=SONNE_AN?new THREE.WebGLRenderTarget(768,640,{minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat,depthBuffer:false,stencilBuffer:false,generateMipmaps:false}):null,USK={value:SKRT?SKRT.texture:null},USKP={value:new THREE.Vector4(0,1,0,0)};
+const SKX=HX+36,SKZ=HZ+30,SKRT=SONNE_AN?new THREE.WebGLRenderTarget(768,640,{minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat,depthBuffer:false,stencilBuffer:false,generateMipmaps:false}):null,USK={value:SKRT?SKRT.texture:null},USKP={value:new THREE.Vector4(0,1,0,0)};
 const LFB0=THREE.ShaderChunk._lfb0||(THREE.ShaderChunk._lfb0=[THREE.ShaderChunk.lights_fragment_begin,THREE.ShaderChunk.shadowmask_pars_fragment,THREE.ShaderChunk.aomap_fragment]);
 if(SONNE_AN){
   const f=x=>x.toFixed(6),st=HINT?.75:NACHT?.85:DECK>=1?.6:DECK>.3?.8:1,C=THREE.ShaderChunk;USKP.value.clone=()=>USKP.value;SKRT.texture.clone=()=>SKRT.texture;
@@ -7266,7 +7266,7 @@ const LR=new THREE.Vector3().crossVectors(new THREE.Vector3(0,1,0),SD).normalize
 /* ---- Sonnenkarte, Teil 2: Backen. Dreimal wird die vorhandene Schattenkarte der Sonne geliehen (kein zusätzlicher Speicher) und auf das ganze Feld gestellt:
    1 nur Gelände, 2 alles Feste, 3 alles Feste senkrecht von oben. Danach malt das Gelände selbst, von oben gesehen, die Karte: weiche Ränder nach dem Abstand zum Werfer.
    Senken und Hangfüße kommen aus der Höhenfunktion (4-m-Raster). Läuft beim ersten Bild und nach einem Wechsel der Grafikstufe. ---- */
-const SONNE=(()=>{let AO=null,AOT=null,hu=0,ho=1;const NX=181,NZ=151;
+const SONNE=(()=>{let AO=null,AOT=null,hu=0,ho=1;const NX=SKX/2+1,NZ=SKZ/2+1;
   const himmelsSicht=()=>{const h=new Float32Array(NX*NZ);AO=new Uint8Array(NX*NZ);hu=1e9;ho=-1e9;   // Horizont in 8 Richtungen bis 56 m
     for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++){const y=h[j*NX+i]=HA(-SKX+i*4,-SKZ+j*4);if(y<hu)hu=y;if(y>ho)ho=y;}hu-=1;ho+=1;
     const R=[[1,0],[0,1],[-1,0],[0,-1],[.7,.7],[-.7,.7],[-.7,-.7],[.7,-.7]];
@@ -7293,6 +7293,8 @@ s=mix(1.,smoothstep(.14,1.,s),f);gl_FragColor=art==0?vec4(0.,0.,s,clamp((vP.y-hr
     if(!alt.en&&!sh.map)sh.mapSize.set(1536,1536);
     const zwang=[gelNetz,gelAussen];for(const k in VEG)zwang.push(VEG[k].m);for(const sp of LODV)if(sp.sch)zwang.push(sp.sch);for(const k in UMW)if(k!=='balliste')zwang.push(UMW[k].m);if(GARB)zwang.push(GARB);const war=zwang.map(o=>o.castShadow);for(const o of zwang)o.castShadow=true;
     scene.updateMatrixWorld();const boden=[gelAussen,gelNetz],fest=[];scene.traverseVisible(o=>{if(!o.isMesh||o===gelNetz||o===gelAussen||o.userData.sonne===0)return;if(o.userData.sonne==='boden')boden.push(o);else if(o.castShadow&&o.count!==0)fest.push(o);});
+    const stamm=[];for(const sp of LODV)if(sp.sch&&!sp.busch){const h=VEGGEO[sp.t].attributes.aArt.array[2]*.6,b=.42,P=[];for(const[x,z]of[[b,0],[0,b]])P.push(-x,0,-z,x,0,z,-x,h,-z,x,0,z,x,h,z,-x,h,-z);   // Stämme eigens (gekreuzte Streifen): im groben Raster gingen sie verloren, der Kronenschatten lag dann abgetrennt neben dem Baum
+      const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));const im=new THREE.InstancedMesh(g,leerB,0);im.instanceMatrix=new THREE.InstancedBufferAttribute(sp.M,16);im.count=sp.act;im.frustumCulled=false;im.castShadow=true;im.updateMatrixWorld();stamm.push(im);fest.push(im);}
     const B=new THREE.Scene(),G=new THREE.Scene(),m=mat(),u=m.uniforms,cam=new THREE.OrthographicCamera(-1e5,1e5,1e5,-1e5,1,2e4);cam.position.set(0,1e4,0);cam.lookAt(0,0,0);cam.updateMatrixWorld();
     B.autoUpdate=G.autoUpdate=false;B.overrideMaterial=leerB;G.overrideMaterial=m;G.children=boden;u.ao.value=AOT;u.hr.value.set(hu,ho-hu);
     sm.enabled=true;sm.autoUpdate=true;sun.castShadow=true;renderer.autoClear=false;
@@ -7303,7 +7305,7 @@ s=mix(1.,smoothstep(.14,1.,s),f);gl_FragColor=art==0?vec4(0.,0.,s,clamp((vP.y-hr
       licht(SD,E[0][0],E[0][1],E[1][1],E[1][0],E[2][1]+300,E[2][0]-10);}
     lauf(0,boden);lauf(1,boden.concat(fest));licht(new THREE.Vector3(0,1,0),-SKX,SKX,SKZ,-SKZ,ho+90,hu-10);lauf(2,fest);
     if(warte){const b=new Uint8Array(4);renderer.readRenderTargetPixels(SKRT,9,9,1,1,b);}
-    zwang.forEach((o,i)=>{o.castShadow=war[i];});B.children=[];G.children=[];m.dispose();AOT.dispose();AOT=null;
+    zwang.forEach((o,i)=>{o.castShadow=war[i];});B.children=[];G.children=[];m.dispose();for(const q of stamm){q.geometry.dispose();q.dispose();}AOT.dispose();AOT=null;
     sm.enabled=alt.en;sm.autoUpdate=alt.au;sun.castShadow=alt.cs;sc.near=alt.n;sc.far=alt.f;shExt=0;sc.updateProjectionMatrix();renderer.autoClear=alt.ac;renderer.setClearColor(alt.cc,alt.ca);renderer.setRenderTarget(alt.rt);
     if(!alt.en&&sh.map){sh.map.dispose();sh.map=null;}
     LAGE.sonnenkarte={rechnen:Math.round(t1-t0),gesamt:Math.round(performance.now()-t0),werfer:fest.length,hoehe:[Math.round(hu),Math.round(ho)]};}
