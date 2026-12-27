@@ -32,7 +32,7 @@ wenige Reiter, **Menüknöpfe immer in einer Spalte**, kein Programm-Look). Zahl
 
 ## Sparsam arbeiten (Token-Budget)
 1. Ein Thema nach dem anderen. Kleine Änderungen direkt selbst machen.
-2. Unteragenten nur für große, abgegrenzte Pakete – höchstens einer gleichzeitig, mit `model: sonnet` für die Umsetzung;
+2. Unteragenten nur für große, abgegrenzte Pakete – mehrere gleichzeitig erlaubt (Moritz 27.12.: Claude Max, „viel mehr parallelisieren“), je eigener Worktree `wt/ag-…`, mit `model: sonnet` für die Umsetzung;
    Planung und Prüfung übernimmt der Hauptchat.
 3. Neuer Chat je Paket; Stand in `dev/BACKLOG.md` und `dev/docs/verlauf.md` festhalten statt in langen Chats.
 4. Tests gezielt: `smoke.js` + die betroffenen Tests. Vollen Satz nur vor großen Veröffentlichungen.
