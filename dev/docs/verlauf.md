@@ -654,3 +654,5 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - iPhone-Absturz: Karte gibt Grafikspeicher in Schlachten frei, Telefone laden sparsamer; Spielprotokoll mit Absturzerkennung.
 ## v444
 - Kamera hing auf dem iPhone an einem Gegner fest: Filmszenen enden bei Pause und nach Höchstzeit, vergessene Finger gestrichen, Mittendrin nur bei eigenen Einheiten; Protokoll notiert Filmszenen.
+## v445
+- Häuser aus Bauteilen (HAUS, proto/haus.js, tools/sync_haus.py) in der umkämpften Stadt des Mittelalters, Musterhäuser als Instanzen, Kirchen neu; Vergleich alt über ?haus=alt.
