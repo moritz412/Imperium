@@ -1,0 +1,1 @@
+[{"n": "t", "c": "node -r ./cloud.js front_t.js 8772; node -r ./cloud.js kessel_t.js"}, {"n": "f", "c": "node -r ./cloud.js balance_mess.js feld 201-206"}]
