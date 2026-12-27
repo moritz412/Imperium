@@ -1,0 +1,1 @@
+[{"n": "sturm", "c": "node -r ./cloud.js sturm_t.js"}, {"n": "orte", "c": "node -r ./cloud.js orte_t.js"}, {"n": "front", "c": "node -r ./cloud.js front_t.js"}, {"n": "ui2", "c": "node -r ./cloud.js schlacht_ui2_t.js; cp /tmp/*ui*.png /tmp/bild_ui.png 2>/dev/null; ls /tmp/*.png"}]
