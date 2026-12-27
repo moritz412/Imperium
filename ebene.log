@@ -1,0 +1,7 @@
+neu geladen 17 s {"k":{"rechnen":24,"gesamt":107,"werfer":16,"hoehe":[-2,26]},"sd":[-0.86,0.34,0.37],"wetter":"klar","tex":63,"nochmal":{"rechnen":0,"gesamt":612,"werfer":16,"hoehe":[-2,26]}}
+neu totale Aufrufe/Dreiecke je Ziel {"2048x2048":[125,575725],"1194x834":[176,954085],"298x208":[5,5]}
+neu mittel Aufrufe/Dreiecke je Ziel {"2048x2048":[125,552045],"1194x834":[160,1034801],"298x208":[6,6]}
+neu flach Aufrufe/Dreiecke je Ziel {"2048x2048":[125,505595],"1194x834":[135,1156007],"298x208":[6,6]}
+neu PASS Abbau {"vor":64,"nach":0,"rein":true}
+neu PASS keine Fehler
+ENDE 0 nach 97 s
