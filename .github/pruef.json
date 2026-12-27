@@ -1,0 +1,1 @@
+[{"n": "teil1", "c": "node -r ./cloud.js reihe_t.js 0 8"}, {"n": "teil2", "c": "ENDE=ansi node -r ./cloud.js reihe_t.js 8 16"}]
