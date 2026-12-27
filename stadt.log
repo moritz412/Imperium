@@ -1,0 +1,19 @@
+schlacht_spiel M laden 16225 {"L":442,"tore":3,"strassen":5,"haeuser":115,"mass":[157,128],"hektar":1.39,"dicht":0.323,"drauf":0,"ragt":6,"beis":[],"ueber":0,"wege":189,"fehl":[],"umweg":1.67,"we":[762,791,24],"vorort":24,"aufWeg":0,"orte":["markt 0/66","kirche 8/34","torhaus 59/59"]}
+PASS M: kein Haus auf Straße, Gasse, Markt oder Mauer  []
+PASS M: Häuser stehen nicht ineinander (über 1,15 m, Brandwände dürfen sich überdecken)  0
+PASS M: alle Wege von Mauer, Toren und Plätzen zu Markt und Schlüsselorten  [189,0,[],"umweg 1.67"]
+PASS M: Torwege frei von der Vorstadt  0
+schlacht_spiel M ipad {"aufrufe":375,"dreiecke":1434848,"MB":{"geometrie":55.9,"bilder":280.2,"puffer":32.9,"summe":369,"spitze":369}}
+schlacht_spiel M oben {"aufrufe":300,"dreiecke":1500384,"MB":{"geometrie":55.9,"bilder":280.2,"puffer":32.9,"summe":369,"spitze":369}}
+schlacht_spiel M tor {"aufrufe":376,"dreiecke":1838143,"MB":{"geometrie":58.5,"bilder":280.2,"puffer":32.9,"summe":371.6,"spitze":371.6}}
+schlacht_spiel A laden 11720 {"L":425,"tore":3,"strassen":5,"haeuser":105,"mass":[149,127],"hektar":1.28,"dicht":0.325,"drauf":0,"ragt":9,"beis":[],"ueber":0,"wege":189,"fehl":[],"umweg":1.93,"we":[679,703,24],"vorort":24,"aufWeg":0,"orte":["markt 0/65","kirche 31/56","zeughaus 15/94"]}
+PASS A: kein Haus auf Straße, Gasse, Markt oder Mauer  []
+PASS A: Häuser stehen nicht ineinander (über 1,15 m, Brandwände dürfen sich überdecken)  0
+PASS A: alle Wege von Mauer, Toren und Plätzen zu Markt und Schlüsselorten  [189,0,[],"umweg 1.93"]
+PASS A: Torwege frei von der Vorstadt  0
+schlacht_spiel A ipad {"aufrufe":358,"dreiecke":1133748,"MB":{"geometrie":24,"bilder":258.2,"puffer":32.9,"summe":315.1,"spitze":315.1}}
+schlacht_spiel A oben {"aufrufe":341,"dreiecke":1163574,"MB":{"geometrie":24,"bilder":258.2,"puffer":32.9,"summe":315.1,"spitze":315.1}}
+schlacht_spiel A tor {"aufrufe":325,"dreiecke":1539227,"MB":{"geometrie":26.6,"bilder":258.2,"puffer":32.9,"summe":317.7,"spitze":317.7}}
+PASS keine Seitenfehler  []
+9/9
+ENDE 0 nach 130 s

@@ -1,0 +1,9 @@
+PASS Menü Burg 1/0  {"n":[7,4],"w":true,"k":6}
+PASS Schlacht mit Burg geladen  {"esch":true,"keys":["B","ctx","ti","tags","a","playerAttacker","done","err","api","args"],"ph":"aufstellung","n":[8,5],"bu":true}
+PASS Schlacht kommt zu Ende  {"ph":"ende","t":276,"g":[160,60],"e":"niederlage"}
+PASS Menü Burg 2/1  {"n":[5,9],"w":true,"k":6}
+PASS Schlacht mit Burg geladen  {"esch":true,"keys":["B","ctx","ti","tags","a","playerAttacker","done","err","api","args"],"ph":"aufstellung","n":[6,10],"bu":true}
+PASS Schlacht kommt zu Ende  {"ph":"ende","t":585,"g":[128,179],"e":"niederlage"}
+PASS keine Fehler  []
+7/7
+ENDE 0 nach 322 s
