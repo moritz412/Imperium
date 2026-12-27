@@ -338,6 +338,7 @@ const $=id=>WURZ.querySelector('#'+id);
 const AS=OPT.assets||'';
 const ZL=[];   // alle Zuhörer außerhalb von #esch, damit sie beim Abbau wieder verschwinden
 function lis(el,t,f,o){el.addEventListener(t,f,o);ZL.push(()=>el.removeEventListener(t,f,o));}
+const HANDY=/iPhone|iPod/.test(navigator.userAgent)||/Android.*Mobile/.test(navigator.userAgent);   // Telefone haben sehr wenig Speicher je Seite (27.12.: Absturz beim Schlachtstart)
 const TEXS=[];   // alle Texturen der Schlacht (werden beim Abbau freigegeben)
 const THREE=(()=>{const T=window.THREE,o=Object.assign({},T);for(const n of['DataTexture','CanvasTexture','Texture']){const C=T[n];o[n]=function(...a){const x=new C(...a);TEXS.push(x);return x;};o[n].prototype=C.prototype;}return o;})();
 const b64=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer;};
@@ -812,7 +813,8 @@ function geometrie(s,b64){
 const leer=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false});   // reine Schattenwerfer: im Hauptbild ohne Fläche
 leer.onBeforeCompile=sh=>{sh.vertexShader='void main(){gl_Position=vec4(2.0,2.0,2.0,1.0);}';sh.fragmentShader='void main(){gl_FragColor=vec4(0.0);}';};leer.customProgramCacheKey=()=>'f2leer';
 function texturen(pfad,mass){
-  const lade=k=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{let q=i;if(mass&&mass<1&&k!=='r'){q=document.createElement('canvas');q.width=i.width*mass;q.height=i.height*mass;q.getContext('2d').drawImage(i,0,0,q.width,q.height);}const t=new THREE.Texture(q);t.flipY=false;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=4;t.needsUpdate=true;ok(t);};i.onerror=()=>no(new Error(pfad+k));i.src=pfad+'_'+k+'.webp';});
+  const lade=k=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{let q=i;if(mass&&mass<1&&k!=='r'){q=document.createElement('canvas');q.width=i.width*mass;q.height=i.height*mass;q.getContext('2d').drawImage(i,0,0,q.width,q.height);}const t=new THREE.Texture(q);t.flipY=false;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=4;t.needsUpdate=true;if(HANDY)t.onUpdate=()=>{const b=t.image;t.onUpdate=null;if(b&&b.getContext){b.width=b.height=0;}else if(b)b.removeAttribute('src');t.image={width:1,height:1};};   // liegt jetzt auf der Grafikkarte, das Original wird frei
+ok(t);};i.onerror=()=>no(new Error(pfad+k));i.src=pfad+'_'+k+'.webp';});
   return Promise.all(['a','n','r'].map(lade)).then(([a,n,r])=>({a,n,r}));}
 function material(o){   // o: {tex,anim,gr,zeit,pal,palN}
   const U={uTime:o.zeit,uAnimTex:o.anim,uTexSize:o.gr,uPal:o.pal,tA:{value:o.tex.a},tN:{value:o.tex.n},tR:{value:o.tex.r}};
@@ -1793,7 +1795,7 @@ const NEARGEO={laub:[],pinie:[],zypresse:[],olive:[],busch:[]},VEGGEO={},FERN={}
     }
   }
   /* ---- Fernstufe (v421): jede Art wird aus 6 Richtungen und 3 Höhenwinkeln gerendert; in der Ferne steht eine einzige Karte, die die passende Ansicht zeigt. Vorher drei gekreuzte Bildkarten, von oben verzerrt. ---- */
-  const arten=['laub','pinie','zypresse','olive','busch'],alt=renderer.getRenderTarget(),altC=renderer.getClearColor(new THREE.Color()),altA=renderer.getClearAlpha(),FK=(()=>{try{return localStorage.getItem('schlachtGrafik')==='niedrig'}catch(e){}})()?128:192;
+  const arten=['laub','pinie','zypresse','olive','busch'],alt=renderer.getRenderTarget(),altC=renderer.getClearColor(new THREE.Color()),altA=renderer.getClearAlpha(),FK=(()=>{try{return HANDY||localStorage.getItem('schlachtGrafik')==='niedrig'}catch(e){}})()?128:192;
   const rt=new THREE.WebGLRenderTarget(FK*16,FK*8,{generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter}),sc=new THREE.Scene(),cam=new THREE.OrthographicCamera(-1,1,1,-1,.1,120);
   rt.texture.encoding=THREE.sRGBEncoding;rt.texture.anisotropy=Math.min(2,ANISO);
   const bm=new THREE.ShaderMaterial({side:THREE.DoubleSide,blending:THREE.NoBlending,uniforms:{m:{value:atlas}},vertexShader:'attribute vec3 color;varying vec3 vC;varying vec2 vU;void main(){vC=color;vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
@@ -5849,7 +5851,8 @@ function setGrafik(nm){
   renderer.setPixelRatio(Math.min(S.pr,window.devicePixelRatio||1));
   renderer.shadowMap.type=nm==='hoch'?THREE.PCFSoftShadowMap:THREE.PCFShadowMap;
   renderer.shadowMap.enabled=sh;sun.castShadow=sh;
-  if(sh&&sun.shadow.mapSize.x!==S.schatten){sun.shadow.mapSize.set(S.schatten,S.schatten);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null;}}
+  const sk=HANDY?1536:S.schatten;
+  if(sh&&sun.shadow.mapSize.x!==sk){sun.shadow.mapSize.set(sk,sk);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null;}}
   shExt=0;nSetzen();
   gelNetz.castShadow=sh;gelNetz.receiveShadow=sh;gelAussen.receiveShadow=sh;
   for(const k in VEG){const v=VEG[k],fr=v.f==='baum'?S.baum:v.f==='busch'?S.busch:Math.max(.5,S.busch);
@@ -6667,7 +6670,7 @@ async function beginne(g,grafik){
   umweltBauen(g);balken(.9);$('ladez').textContent='Aufstellung …';await luft();if(abbauT)return false;
   einheitenAnlegen();marker();uiBauen();
   {let gr=grafik;
-   if(!STUFEN[gr])gr='hoch';
+   if(!STUFEN[gr])gr=HANDY?'mittel':'hoch';
    setGrafik(gr);}
   phase='aufstellung';TON.bereit();balken(.96);
   uiAktualisieren();

@@ -2135,6 +2135,7 @@ const $=id=>WURZ.querySelector('#'+id);
 const AS=OPT.assets||'';
 const ZL=[];   // alle Zuhörer außerhalb von #esch, damit sie beim Abbau wieder verschwinden
 function lis(el,t,f,o){el.addEventListener(t,f,o);ZL.push(()=>el.removeEventListener(t,f,o));}
+const HANDY=/iPhone|iPod/.test(navigator.userAgent)||/Android.*Mobile/.test(navigator.userAgent);   // Telefone haben sehr wenig Speicher je Seite (27.12.: Absturz beim Schlachtstart)
 const TEXS=[];   // alle Texturen der Schlacht (werden beim Abbau freigegeben)
 const THREE=(()=>{const T=window.THREE,o=Object.assign({},T);for(const n of['DataTexture','CanvasTexture','Texture']){const C=T[n];o[n]=function(...a){const x=new C(...a);TEXS.push(x);return x;};o[n].prototype=C.prototype;}return o;})();
 const b64=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer;};
@@ -2609,7 +2610,8 @@ function geometrie(s,b64){
 const leer=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false});   // reine Schattenwerfer: im Hauptbild ohne Fläche
 leer.onBeforeCompile=sh=>{sh.vertexShader='void main(){gl_Position=vec4(2.0,2.0,2.0,1.0);}';sh.fragmentShader='void main(){gl_FragColor=vec4(0.0);}';};leer.customProgramCacheKey=()=>'f2leer';
 function texturen(pfad,mass){
-  const lade=k=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{let q=i;if(mass&&mass<1&&k!=='r'){q=document.createElement('canvas');q.width=i.width*mass;q.height=i.height*mass;q.getContext('2d').drawImage(i,0,0,q.width,q.height);}const t=new THREE.Texture(q);t.flipY=false;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=4;t.needsUpdate=true;ok(t);};i.onerror=()=>no(new Error(pfad+k));i.src=pfad+'_'+k+'.webp';});
+  const lade=k=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{let q=i;if(mass&&mass<1&&k!=='r'){q=document.createElement('canvas');q.width=i.width*mass;q.height=i.height*mass;q.getContext('2d').drawImage(i,0,0,q.width,q.height);}const t=new THREE.Texture(q);t.flipY=false;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=4;t.needsUpdate=true;if(HANDY)t.onUpdate=()=>{const b=t.image;t.onUpdate=null;if(b&&b.getContext){b.width=b.height=0;}else if(b)b.removeAttribute('src');t.image={width:1,height:1};};   // liegt jetzt auf der Grafikkarte, das Original wird frei
+ok(t);};i.onerror=()=>no(new Error(pfad+k));i.src=pfad+'_'+k+'.webp';});
   return Promise.all(['a','n','r'].map(lade)).then(([a,n,r])=>({a,n,r}));}
 function material(o){   // o: {tex,anim,gr,zeit,pal,palN}
   const U={uTime:o.zeit,uAnimTex:o.anim,uTexSize:o.gr,uPal:o.pal,tA:{value:o.tex.a},tN:{value:o.tex.n},tR:{value:o.tex.r}};
@@ -3590,7 +3592,7 @@ const NEARGEO={laub:[],pinie:[],zypresse:[],olive:[],busch:[]},VEGGEO={},FERN={}
     }
   }
   /* ---- Fernstufe (v421): jede Art wird aus 6 Richtungen und 3 Höhenwinkeln gerendert; in der Ferne steht eine einzige Karte, die die passende Ansicht zeigt. Vorher drei gekreuzte Bildkarten, von oben verzerrt. ---- */
-  const arten=['laub','pinie','zypresse','olive','busch'],alt=renderer.getRenderTarget(),altC=renderer.getClearColor(new THREE.Color()),altA=renderer.getClearAlpha(),FK=(()=>{try{return localStorage.getItem('schlachtGrafik')==='niedrig'}catch(e){}})()?128:192;
+  const arten=['laub','pinie','zypresse','olive','busch'],alt=renderer.getRenderTarget(),altC=renderer.getClearColor(new THREE.Color()),altA=renderer.getClearAlpha(),FK=(()=>{try{return HANDY||localStorage.getItem('schlachtGrafik')==='niedrig'}catch(e){}})()?128:192;
   const rt=new THREE.WebGLRenderTarget(FK*16,FK*8,{generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter}),sc=new THREE.Scene(),cam=new THREE.OrthographicCamera(-1,1,1,-1,.1,120);
   rt.texture.encoding=THREE.sRGBEncoding;rt.texture.anisotropy=Math.min(2,ANISO);
   const bm=new THREE.ShaderMaterial({side:THREE.DoubleSide,blending:THREE.NoBlending,uniforms:{m:{value:atlas}},vertexShader:'attribute vec3 color;varying vec3 vC;varying vec2 vU;void main(){vC=color;vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
@@ -7646,7 +7648,8 @@ function setGrafik(nm){
   renderer.setPixelRatio(Math.min(S.pr,window.devicePixelRatio||1));
   renderer.shadowMap.type=nm==='hoch'?THREE.PCFSoftShadowMap:THREE.PCFShadowMap;
   renderer.shadowMap.enabled=sh;sun.castShadow=sh;
-  if(sh&&sun.shadow.mapSize.x!==S.schatten){sun.shadow.mapSize.set(S.schatten,S.schatten);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null;}}
+  const sk=HANDY?1536:S.schatten;
+  if(sh&&sun.shadow.mapSize.x!==sk){sun.shadow.mapSize.set(sk,sk);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null;}}
   shExt=0;nSetzen();
   gelNetz.castShadow=sh;gelNetz.receiveShadow=sh;gelAussen.receiveShadow=sh;
   for(const k in VEG){const v=VEG[k],fr=v.f==='baum'?S.baum:v.f==='busch'?S.busch:Math.max(.5,S.busch);
@@ -8464,7 +8467,7 @@ async function beginne(g,grafik){
   umweltBauen(g);balken(.9);$('ladez').textContent='Aufstellung …';await luft();if(abbauT)return false;
   einheitenAnlegen();marker();uiBauen();
   {let gr=grafik;
-   if(!STUFEN[gr])gr='hoch';
+   if(!STUFEN[gr])gr=HANDY?'mittel':'hoch';
    setGrafik(gr);}
   phase='aufstellung';TON.bereit();balken(.96);
   uiAktualisieren();
@@ -11357,6 +11360,7 @@ function openResearch(tab,sheet){
   {const b=$('#tecMap');if(b)b.onclick=()=>{AUDIO.sfx('click');TECVIEW=F.res.id;closeModal();if(MAPMODE==='tec')syncTiles();else setMapMode('tec');};}
 }
 // ---------- Grafikstufen und Leistungsanzeige ----------
+const HANDYG=/iPhone|iPod/.test(navigator.userAgent)||/Android.*Mobile/.test(navigator.userAgent);
 const GFX={q:'hoch',fps:false};try{Object.assign(GFX,JSON.parse(localStorage.getItem('imperium.gfx')||'{}'));if(GFX.q==='mittel'&&!GFX.v){GFX.q='hoch';}GFX.v=2;}catch(e){}
 const GFX_CAP={leicht:1.25,mittel:1.75,hoch:2};
 function gfxSave(){try{localStorage.setItem('imperium.gfx',JSON.stringify(GFX));}catch(e){}}
@@ -11366,12 +11370,34 @@ const FPSMON=(()=>{let el=null,n=0,cost=0,t0=0,last=0;
   function show(on){if(on&&!el){el=document.createElement('div');el.id='fpsmon';el.style.cssText='position:fixed;left:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);z-index:60;background:rgba(0,0,0,.65);color:#e8dcc0;font:12px/1.3 ui-monospace,monospace;padding:4px 8px;border-radius:6px;pointer-events:none';document.body.appendChild(el);}if(el)el.hidden=!on;}
   function tick(t,c){if(!el||el.hidden)return;n++;cost+=c;if(!t0)t0=t;if(t-t0>=1000){const fps=n*1000/(t-t0),ms=cost/n;let tri=0;try{tri=renderer.info.render.triangles;}catch(e){}el.textContent=`${fps.toFixed(0)} Bilder/s · ${ms.toFixed(1)} ms · ${(tri/1000).toFixed(0)}k Dreiecke · ${GFX.q}`;n=0;cost=0;t0=t;}}
   return{show,tick};})();
+/* ---- Spielprotokoll (27.12.): kleiner Flugschreiber. Alle 15 s eine Zeile (Ort, Bilder je Sekunde, längster Ruckler, Speicherzahlen), dazu Fehler und Abstürze.
+   Bleibt auf dem Gerät (höchstens rund 40 KB), wird nirgendwohin gesendet; der Spieler kopiert es selbst. ---- */
+const LOGB=(()=>{const KJ='imperium.log.jetzt',KA='imperium.log',MAX=90,t0=Date.now();let n=0,lz=0,mx=0,tk=0,tS=performance.now(),wo='',sturz=null,N={},alt=[];
+  const lies=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'')||d;}catch(e){return d;}};
+  const J={v:'Datei '+(()=>{const d=new Date(document.lastModified);return isNaN(d)?'?':d.toLocaleString('de-DE');})(),t:t0,g:[(/(iPhone|iPad|Android|Macintosh|Windows)/.exec(navigator.userAgent)||['?'])[0]+(navigator.maxTouchPoints>1?' Touch':''),(/(CriOS|FxiOS|EdgiOS|Version|Chrome|Firefox)\/[\d.]+/.exec(navigator.userAgent)||[''])[0],screen.width+'×'+screen.height+'@'+(window.devicePixelRatio||1)],zu:0,e:[]};
+  const V=lies(KJ,null);alt=lies(KA,[]);if(!Array.isArray(alt))alt=[];
+  if(V&&V.e){if(!V.zu&&V.e.length){V.ab=1;const l=V.e[V.e.length-1];sturz={ort:l[1],txt:l[2]||''};}alt.push(V);while(alt.length>8||JSON.stringify(alt).length>38000)alt.shift();try{localStorage.setItem(KA,JSON.stringify(alt));}catch(e){}}
+  const sich=()=>{try{localStorage.setItem(KJ,JSON.stringify(J));}catch(e){}},zeile=(a,b)=>{J.e.push([Math.round((Date.now()-t0)/1000),a,String(b||'').slice(0,190)]);if(J.e.length>MAX)J.e.splice(6,1);sich();};
+  const ortJ=()=>{try{if(typeof ESCH!=='undefined'&&ESCH)return'Schlacht '+((ESCH.api&&ESCH.api.phase)||'lädt');if(typeof BATTLE!=='undefined'&&BATTLE)return'Schlacht alt';if(typeof S==='undefined'||!S)return'Menü';return'Karte Runde '+S.turn+' Epoche '+(ep()+1);}catch(e){return'Start';}};
+  const probe=t=>{const s=(t-tS)/1000;if(s<15)return;let z='';try{const m=renderer.info.memory,r=renderer.info.render;z=' · '+m.textures+' Bilder, '+m.geometries+' Netze, '+Math.round(r.triangles/1000)+'k Dreiecke, Schärfe '+renderer.getPixelRatio();}catch(e){}
+    zeile(ortJ(),(n/s).toFixed(0)+' B/s, längster Ruckler '+Math.round(mx)+' ms, '+tk+' über 50 ms'+z+' · '+GFX.q);n=0;mx=0;tk=0;tS=t;};
+  const takt=t=>{if(lz){const d=t-lz;n++;if(d>mx)mx=d;if(d>50)tk++;probe(t);}lz=t;requestAnimationFrame(takt);};requestAnimationFrame(takt);
+  const fehler=(a,m)=>{m=String(m||'').slice(0,170);if(N[m]||Object.keys(N).length>24)return;N[m]=1;zeile(a,m);};
+  addEventListener('error',e=>{if(e.message)fehler('FEHLER',e.message+' @'+(e.lineno||0)+':'+(e.colno||0));});addEventListener('unhandledrejection',e=>fehler('FEHLER',(e.reason&&(e.reason.stack||e.reason.message))||e.reason));
+  const w0=console.warn;console.warn=function(...a){try{fehler('Hinweis',a.map(x=>x&&x.message||x).join(' '));}catch(e){}return w0.apply(console,a);};
+  addEventListener('pagehide',()=>{J.zu=1;sich();});document.addEventListener('visibilitychange',()=>{J.zu=document.hidden?1:0;lz=0;tS=performance.now();n=0;mx=0;tk=0;sich();});
+  zeile('Start','');
+  const text=()=>{const L=['Imperium Spielprotokoll'];for(const s of alt.concat([J])){L.push('','== '+new Date(s.t).toLocaleString('de-DE')+' · '+s.v+' · '+(s.g||[]).join(' · ')+(s.ab?' · ENDE UNERWARTET (Absturz?)':''));for(const e of s.e||[])L.push(e[0]+' s | '+e[1]+' | '+e[2]);}return L.join('\n');};
+  return{ort:(a,b)=>zeile(a,b),text,get sturz(){return sturz;}};})();
+/* Nach einem Absturz in der Schlacht eine Stufe sparsamer weiter, einmal und mit Ansage */
+setTimeout(()=>{try{const s=LOGB.sturz;if(!s||!/^Schlacht/.test(s.ort))return;if(GFX.q!=='leicht'){GFX.q=GFX.q==='hoch'?'mittel':'leicht';GFX.v=2;gfxSave();gfxApply();toast('Die letzte Schlacht brach ab. Die Grafik läuft jetzt eine Stufe sparsamer.');}}catch(e){}},4000);
 function openGfx(){const D={leicht:['Leicht','Einfache Kartenfiguren, kein Kartenleben, keine Figurenschatten, geringere Auflösung. Für ältere Geräte.'],mittel:['Mittel','Detaillierte Figuren mit Schatten, weniger Kartenleben (Herden, Karren, Boote, Lagerfeuer).'],hoch:['Hoch','Alles an, volle Auflösung. Das Gerät wird schneller warm.']};
   showModal(`<h2>Grafik</h2><p class="plintro">Ruckelt das Spiel oder wird das iPad warm, wähle eine Stufe niedriger.</p><div class="gqc">${['leicht','mittel','hoch'].map(q=>`<button type="button" class="gqk q-${q}${GFX.q===q?' on':''}" data-gq="${q}"><span class="gqi" style="background-image:url('${pkUrl('ui_gfx_'+q)||`img/ep_${ep()}.webp`}')"></span><b>${D[q][0]}</b><small>${D[q][1]}</small>${GFX.q===q?'<span class="gqs">✓</span>':''}</button>`).join('')}</div>
   <div class="plqs"><div class="plq"><img class="uico" src="img/ui_karte.webp" alt=""><div class="plt"><b>Filmszenen</b><small>Kurze Kamerafahrten in großen Augenblicken der Schlacht. Antippen beendet sie.</small></div><div class="plc"><label class="sw"><span>An</span><input type="checkbox" id="gFilm"${GFX.film!==false?' checked':''}></label></div></div><div class="plq"><img class="uico" src="img/ui_runde.webp" alt=""><div class="plt"><b>Leistungsanzeige</b><small>Zeigt die Bilder pro Sekunde am Kartenrand.</small></div><div class="plc"><label class="sw"><span>An</span><input type="checkbox" id="gFps"${GFX.fps?' checked':''}></label></div></div>
-  <div class="plq"><img class="uico" src="img/ui_hof.webp" alt=""><div class="plt"><b>Echtzeitschlacht mit Einzelsoldaten</b><small>Einzelne Soldaten, Reiterei, Fernkampf. Alle Epochen, auch der Sturm auf Mauern. Braucht mehr Leistung, auf dem iPad noch nicht getestet.</small></div><div class="plc"><label class="sw"><span>An</span><input type="checkbox" id="gEsch"${ESCFG.an?' checked':''}></label></div></div>
+  <div class="plq"><img class="uico" src="img/ui_hof.webp" alt=""><div class="plt"><b>Spielprotokoll</b><small>Notiert Bildrate, Fehler und Abstürze auf diesem Gerät. Kopieren und in den Chat einfügen.</small></div><div class="plc"><button type="button" class="btn" id="gLog" style="width:auto;margin-left:auto">Kopieren</button></div></div><div class="plq"><img class="uico" src="img/ui_hof.webp" alt=""><div class="plt"><b>Echtzeitschlacht mit Einzelsoldaten</b><small>Einzelne Soldaten, Reiterei, Fernkampf. Alle Epochen, auch der Sturm auf Mauern. Braucht mehr Leistung, auf dem iPad noch nicht getestet.</small></div><div class="plc"><label class="sw"><span>An</span><input type="checkbox" id="gEsch"${ESCFG.an?' checked':''}></label></div></div>
   <div class="plq"><img class="uico" src="img/ui_hilfe.webp" alt=""><div class="plt"><b>Schwierigkeit der Schlachten</b><small>Gilt nur für den Gegner in der neuen Echtzeitschlacht.</small></div><div class="plc"><div class="seg" id="gBd">${BDIFF_N.map((n,i)=>`<button data-gbd="${i}" class="${i===(S?bdiffNow():startBDiff)?'on':''}">${n}</button>`).join('')}</div></div></div></div>`,[]);
   document.querySelectorAll('[data-gq]').forEach(b=>b.onclick=()=>{GFX.q=b.dataset.gq;BRIDGEG=null;RIV_KN=-1;try{applyKnown();}catch(e){}gfxSave();gfxApply();openGfx();});
+  $('#gLog').onclick=()=>{const x=LOGB.text(),b=$('#gLog'),ok=()=>{b.textContent='Kopiert ✓';};const alt=()=>{const a=document.createElement('textarea');a.value=x;a.readOnly=true;a.style.cssText='width:100%;height:30vh;font:12px monospace';b.closest('.plqs').appendChild(a);a.focus();a.select();};try{navigator.clipboard.writeText(x).then(ok,alt);}catch(e){alt();}};
   $('#gFilm').onchange=e=>{GFX.film=e.target.checked;gfxSave();};
   $('#gFps').onchange=e=>{GFX.fps=e.target.checked;gfxSave();FPSMON.show(GFX.fps);};
   $('#gEsch').onchange=e=>{ESCFG.an=e.target.checked;try{localStorage.setItem('imperium.esch',JSON.stringify(ESCFG));}catch(x){}};
@@ -17136,6 +17162,7 @@ const RUL_TRAITS={
 // v440 (24.12.): Geschlagene Reste des Gegners fliehen, statt die Schlacht endlos hinzuziehen
 // v441 (24.12.): Karte: Wälder neu gerendert (kleinere, dichtere Kronen, runde Flecken mit lockerem Rand, ruhigeres Grün), weiche Baumkanten, großflächige Farbunterschiede im Wald
 // v442 (24.12.): Schlachtfeld: Die Sonne streicht über den Boden – Furchen, Grasbüschel und Erde haben helle und dunkle Seiten, Feldränder klarer
+// v443 (24.12.): Telefone: Schlachten brauchen deutlich weniger Speicher; Spielprotokoll zum Kopieren unter Grafik
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
@@ -23088,6 +23115,7 @@ const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
 let PRATIO=Math.min(window.devicePixelRatio||1,2,GFX_CAP[GFX.q]||2);setTimeout(()=>{try{FPSMON.show(GFX.fps);}catch(e){}},0);try{const v=localStorage.getItem('imperium.pr');if(v)PRATIO=Math.min(PRATIO,+v);}catch(e){}renderer.setPixelRatio(PRATIO);
 /* Nachbild der Karte (v433): sanftes Leuchten für Feuer, Fackeln und Sonne auf hellen Flächen, dazu Farbstimmung (Lichter warm, Schatten kühl, etwas mehr Tiefe).
    Kein zweites großes Zwischenbild: Das fertige Bild wird kopiert und mit einem Durchgang verfeinert. Wird es eng, fällt es als Erstes weg. */
+let KNBWEG=()=>{};
 const KNB=(()=>{let tot=false,W=0,H=0,T=null,B=null,C=null,Q=null;const gl2=renderer.capabilities.isWebGL2;
   const bau=()=>{const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute([-1,-1,0,3,-1,0,-1,3,0],3));geo.setAttribute('uv',new THREE.Float32BufferAttribute([0,0,2,0,0,2],2));
     const mk=(u,f)=>new THREE.ShaderMaterial({uniforms:u,vertexShader:'varying vec2 vU;void main(){vU=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:'varying vec2 vU;'+f,depthTest:false,depthWrite:false,toneMapped:false}),q=new THREE.Mesh(geo,null),sc=new THREE.Scene();q.frustumCulled=false;sc.add(q);
@@ -23096,7 +23124,7 @@ const KNB=(()=>{let tot=false,W=0,H=0,T=null,B=null,C=null,Q=null;const gl2=rend
       weich:mk({t:{value:null},d:{value:new THREE.Vector2()}},`uniform sampler2D t;uniform vec2 d;void main(){vec4 c=texture2D(t,vU)*.227;c+=(texture2D(t,vU+d*1.385)+texture2D(t,vU-d*1.385))*.316;c+=(texture2D(t,vU+d*3.231)+texture2D(t,vU-d*3.231))*.0703;gl_FragColor=c;}`),
       ende:mk({t:{value:null},b:{value:null}},`uniform sampler2D t,b;void main(){vec3 c=texture2D(t,vU).rgb,l=texture2D(b,vU).rgb;c=1.-(1.-c)*(1.-min(l*.9,vec3(1.)));float y=dot(c,vec3(.3,.59,.11));
         c*=1.07;c=mix(c,c*c*(3.-2.*c),.14);c+=mix(vec3(-.010,.002,.016),vec3(.022,.010,-.016),smoothstep(.12,.62,y));c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,1.07);gl_FragColor=vec4(c,1.);}`)};};
-  const weg=()=>{for(const x of[T,B,C])if(x)x.dispose();T=B=C=null;W=0;},v2=new THREE.Vector2(),null2=new THREE.Vector2(0,0);
+  KNBWEG=()=>{for(const x of[T,B,C])if(x)x.dispose();T=B=C=null;W=0;};const weg=KNBWEG,v2=new THREE.Vector2(),null2=new THREE.Vector2(0,0);
   let pruef=0;const px=new Uint8Array(4),probe=gl=>{let s=0;for(const[a,b]of[[.5,.5],[.3,.4],[.7,.4],[.3,.65],[.6,.7]]){gl.readPixels(W*a|0,H*b|0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);s+=px[0]+px[1]+px[2];}return s;};   // einmal je Bildgröße nachsehen, ob das verfeinerte Bild stimmt; sonst bleibt es aus
   const an=()=>gl2&&!tot&&GFX.q!=='leicht';
   return{an,aus(){tot=true;weg();needRender=Math.max(needRender||0,2);},nach(){if(!an())return;try{if(!Q)Q=bau();renderer.getDrawingBufferSize(v2);if(v2.x!==W||v2.y!==H){weg();W=v2.x;H=v2.y;T=new THREE.DataTexture(null,W,H,THREE.RGBFormat);T.minFilter=T.magFilter=THREE.LinearFilter;T.needsUpdate=true;
@@ -29731,6 +29759,11 @@ function reLage(x,a,ti,spielerGreiftAn){const o=posOf(x)||CAP[x.p],A=posOf(a)||C
 function reRand(x,a,ti,sp,seite){const w=reLage(x,a,ti,sp);return w==='rechts'?'links':w==='links'?'rechts':seite===0?(w==='vorn'?'ruecken':'hinten'):(w==='vorn'?'hinten':'ruecken');}
 const LAGE_T={rechts:'von rechts',links:'von links',vorn:['in den Rücken des Feindes','hinter dem Feind'],hinten:['hinter deinen Reihen','in deinen Rücken']};
 function lageText(x,a,ti,eigen){const w=reLage(x,a,ti,a.f===S.player),t=LAGE_T[w];return typeof t==='string'?t:t[eigen?0:1];}
+const gelName=ti=>{try{return PROV_DEF[ti].city||PROV_DEF[ti].name;}catch(e){return'';}};
+/* Während der Schlacht braucht niemand die Kampagnenkarte auf der Grafikkarte: Bilder und Netze freigeben, Three.js lädt sie danach von selbst wieder hoch (27.12., Absturz auf dem iPhone) */
+function karteRuht(){try{KNBWEG();const T=new Set(),G=new Set();scene.traverse(o=>{if(o.geometry)G.add(o.geometry);for(const m of o.material?(Array.isArray(o.material)?o.material:[o.material]):[]){for(const k in m)if(m[k]&&m[k].isTexture)T.add(m[k]);
+    for(const U of[m.uniforms,(renderer.properties.get(m)||{}).uniforms])if(U)for(const k in U){const v=U[k]&&U[k].value;if(v&&v.isTexture)T.add(v);}}});
+  for(const x of T)if(!x.isVideoTexture&&x.image)x.dispose();for(const g of G)g.dispose();}catch(e){console.warn('Karte ruht',e);}}
 function eschStart(args){
   try{AUDIO.siegLaden();}catch(e){}
   const{a,ti,playerAttacker,done}=args;
@@ -29768,7 +29801,8 @@ function eschStart(args){
   const root=$('#esch'),tpl=$('#eschTpl');
   root.textContent='';root.appendChild(tpl.content.cloneNode(true));root.hidden=false;
   const LS=ladeSchirm(ti,HI,root);   // ein Bild von der Karte bis aufs Feld (Spieltest 23.12.)
-  const au=AUDIO.cfg,gq=GFX.q==='leicht'?'niedrig':GFX.q==='mittel'?'mittel':null;
+  const au=AUDIO.cfg,gq=GFX.q==='leicht'?'niedrig':GFX.q==='mittel'||HANDYG?'mittel':null;
+  karteRuht();LOGB.ort('Schlacht lädt',(gelName(ti)||'')+' · '+einheiten.length+' Einheiten · Grafik '+(gq||'hoch'));
   let gel;try{   // Gelände aus der Provinz: Typ wie in der alten Schlacht, Klima aus Trockenheit, Breite, Jahreszeit
     const pd=PROV_DEF[ti],ar=aridAt(pd.lon,pd.lat),se=season(),ft=feat(ti),h=((ti*131+(S.turn||0)*17)>>>0)%100;
     const ty=pter(ti),dry=isAfr(pd.lon,pd.lat)||pd.lat<38.6||ar>0.55;
