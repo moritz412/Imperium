@@ -633,3 +633,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - Grafikverlust (`webglcontextlost`) wird abgefangen: sichern, Stufe senken, „Weiterspielen“ lädt den Stand (aus einer Schlacht: den Stand davor). Geprüft mit künstlich ausgelöstem Verlust auf der Karte; echtes iPad nicht getestet.
 - Seeschlacht: 20 statt 26 Riemen je Reihe, schmalere Blätter, leichte Ungleichheit; Titel stimmt schon beim Laden.
 - Spielstände werden gepackt abgelegt (`packe`/`entpacke`/`sichere`): 1,2–1,4 Mio. Zeichen werden 35–68 Tausend, 5–8 ms auf dem Cloud-Rechner. Grund: Safari begrenzt den Speicher je Seite, der zweite Stand konnte dort still scheitern (Vermutung, auf dem iPad nicht nachgemessen). Alte Stände bleiben lesbar.
+
+## v437
+- v437: Feldsteine (2.880 Dreiecke je Stück) und Felsen (3.160) ausgedünnt, Bild je Aufruf vorher 1,86 Mio. (Mittel) – gemessen am Cloud-Rechner, Bildrate auf iPad nicht getestet; Kreuzscharten nur noch in Europa
