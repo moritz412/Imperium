@@ -17,7 +17,7 @@ const Q='g=niedrig&gel=plain&klima=gemaessigt&mauer=2,2,stein,0,sturm&ring=4&saa
  // 3) einnehmen: Verteidiger am Boden weit weg, ein Angreifer in den Kreis
  const r3=await p.evaluate(()=>{const S=SCHLACHT,U=S.units;S.kiSeiten(false,false);S.start();U.forEach((u,i)=>{if(u.side===1&&!u.wehr)S.versetzen(i,-230+i*6,-190);});
   const A=U.map((u,i)=>i).filter(i=>U[i].side===0&&!U[i].fern&&!U[i].gen&&!U[i].def.reit&&!U[i].art),k=S.orte.orte.find(o=>o.typ==='kirche'),m0=U[A[0]].morale;S.versetzen(A[0],k.x,k.z);S.rechne(6,1/20);const halb=S.orte.orte.find(o=>o.typ==='kirche');S.rechne(5.5,1/20);
-  return{A,halb:[halb.bes,halb.uhr],nach:S.orte.orte.find(o=>o.typ==='kirche'),fehlt:S.orte.fehlt,hin:document.getElementById('hinweis').textContent};});
+  return{A,halb:[halb.bes,halb.uhr],nach:S.orte.orte.find(o=>o.typ==='kirche'),fehlt:S.orte.fehlt,hin:SCHLACHT.hinweise().join(' | ')};});
  ok('Kirche: nach 6 s läuft die Uhr, nach 10 s allein gehört sie dem Angreifer',r3.halb[0]===1&&r3.halb[1]>4&&r3.nach.bes===0,r3);ok('Hinweis beim Wechsel',/genommen/.test(r3.hin),r3.hin);ok('Es fehlt danach noch ein Ort',r3.fehlt===1);
  // 4) Markt ohne Mehrheit: Uhr bleibt bei der Hälfte
  const r4=await p.evaluate(A=>{const S=SCHLACHT,pk=S.punkt;S.versetzen(A[1],pk.x,pk.z);S.rechne(pk.zeit*.5+12,1/20);return{uhr:S.punkt.uhr,zeit:pk.zeit,a:S.punkt.a,d:S.punkt.d,phase:S.phase,fehlt:S.orte.fehlt};},r3.A);
