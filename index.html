@@ -6438,7 +6438,9 @@ function baueInstanzen(){
       else if(WA&&WA.o.length&&sSt[i]<S_STIRBT){const d=wandD(pz,px),s_=RI?_wgs:0;if(d>-3.7&&d<-WA.b-.45){const o=wandBei(px,.6,false,pz);if(o&&o.art==='leiter'&&!o.turm){if(RI){RI.pos(s_,-3.7);px=_wgx;pz=_wgz;}else pz=wandZ(-3.7);}}}   // Wartende stehen vor dem Leiterfuß, nicht darunter
       instSchreiben(K,l,ro,sGen[i]?gr*1.1:gr,px,py,pz,sAn,i*12,p,br);if(K.sch&&schat&&(schat>1||la===0))instSchreiben(K,-1,ro,sGen[i]?gr*1.1:gr,px,py,pz,sAn,i*12,p,br);}
     if(sGen[i]){const ic=K.im[_li].instanceColor.array,q=(K.n[_li]-1)*3,tc=GEN_TON[sSide[i]];ic[q]=tc[0];ic[q+1]=tc[1];ic[q+2]=tc[2];K.tint=true;}
-    if(bm===1||(bm===2&&la===1)){   // weicher Kontaktschatten, leicht vom Licht weg versetzt
+    if(!(bm===1||(bm===2&&la===1))){   // auch mit echtem Schatten: kleiner dunkler Kern unter den Füßen, sonst schweben die Figuren (27.12.)
+      const q=nb++*16,bs=rt?(U[sUnit[i]].ele?4.2:2):1.05;BM[q]=bs;BM[q+1]=BM[q+2]=BM[q+3]=BM[q+4]=0;BM[q+5]=1;BM[q+6]=BM[q+7]=BM[q+8]=BM[q+9]=0;BM[q+10]=bs;BM[q+11]=0;BM[q+12]=sX[i]+sOX[i]+.05;BM[q+13]=gy+.06;BM[q+14]=sZ[i]+sOZ[i]-.04;BM[q+15]=1;
+    }else{   // weicher Kontaktschatten, leicht vom Licht weg versetzt
       const q=nb++*16,bs=rt?(U[sUnit[i]].ele?5.2:2.7):1.9;BM[q]=bs;BM[q+1]=0;BM[q+2]=0;BM[q+3]=0;BM[q+4]=0;BM[q+5]=1;BM[q+6]=0;BM[q+7]=0;BM[q+8]=0;BM[q+9]=0;BM[q+10]=bs;BM[q+11]=0;
       BM[q+12]=sX[i]+sOX[i]+.35;BM[q+13]=gy+.07;BM[q+14]=sZ[i]+sOZ[i]-.28;BM[q+15]=1;
     }
@@ -7276,6 +7278,7 @@ const TON=(()=>{
     master.gain.setTargetAtTime(tonAn?1:0,n,.05);busM.gain.setTargetAtTime(kurve(volM),n,.05);busS.gain.setTargetAtTime(kurve(volG),n,.05);
   }
   let geteilt=null;
+  let ctxLos=null;
   function ctxMachen(){
     if(ctx)return;
     const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
@@ -7284,7 +7287,7 @@ const TON=(()=>{
     const comp=ctx.createDynamicsCompressor();master=ctx.createGain();busM=ctx.createGain();busS=ctx.createGain();
     busM.connect(master);busS.connect(master);master.connect(comp);comp.connect(ctx.destination);
     master.gain.value=tonAn?1:0;busM.gain.value=kurve(volM);busS.gain.value=kurve(volG);
-    const c0=ctx;ctx.addEventListener('statechange',()=>{if(ctx===c0)aktiv=ctx.state==='running';});
+    const c0=ctx,hor=()=>{if(ctx===c0)aktiv=ctx.state==='running';};ctx.addEventListener('statechange',hor);ctxLos=()=>c0.removeEventListener('statechange',hor);   // der Tonkontext gehört oft der Kampagne: ohne Abmelden hielt er die ganze Schlacht im Speicher (~100 MB, 27.12.)
   }
   // iPhone: Web Audio ist bei eingeschaltetem Stummschalter still (iPad hat keinen). Abhilfe (30.10.): Audio-Profil „Wiedergabe“ melden
   // (Safari 16.4+) und beim ersten Tippen ein stilles, endloses <audio> starten – dann behandelt iOS den Ton wie Videoton.
@@ -7551,7 +7554,8 @@ const TON=(()=>{
     try{if(cur)cur.src.stop();}catch(e){}
     for(const k in AMB)try{AMB[k].src.stop();}catch(e){}
     for(const k in HUF)try{HUF[k].src.stop();}catch(e){}
-    if(ctx){try{master.disconnect();}catch(e){}if(!geteilt&&ctx.state!=='closed')try{ctx.close();}catch(e){}}
+    if(ctxLos){try{ctxLos();}catch(e){}ctxLos=null;}
+    if(ctx){try{master.disconnect();busM.disconnect();busS.disconnect();}catch(e){}if(!geteilt&&ctx.state!=='closed')try{ctx.close();}catch(e){}}
     if(stillAudio){try{stillAudio.pause();URL.revokeObjectURL(stillAudio.src);}catch(e){}stillAudio=null;}
     for(const k in MB)delete MB[k];for(const k in SB)delete SB[k];
     ctx=null;aktiv=false;cur=null;
@@ -7649,7 +7653,7 @@ function setGrafik(nm){
   for(const K of KIT){K.im.forEach((m,l)=>{m.castShadow=!K.v2&&sh&&S.figS>=(l?2:1);m.receiveShadow=sh;});if(K.sch)K.sch.castShadow=sh&&S.figS>=1;}
   pMax=Math.min(PN,Math.round(S.staub*4.5));pHead=0;
   for(const m of GMATS)m.needsUpdate=true;
-  blobMesh.visible=S.blob>0;
+  blobMesh.visible=true;
   btnText('bGrafik','Grafik',S.n);
   try{localStorage.setItem('schlachtGrafik',nm);}catch(e){}
   groesse();
@@ -17106,6 +17110,7 @@ const RUL_TRAITS={
 // v431 (24.12.): Bild der Hauptstadt im Reich doppelt so scharf
 // v432 (24.12.): Städte mit gewachsenen, unregelmäßigen Umrissen und krummen Straßen, geplante Städte eckig; Truppen finden zuverlässig durch Gassen und um Bastionen; Fußvolk kann auf die Mauer
 // v433 (24.12.): Karte: Städte klarer und farbiger, sanftes Leuchten und Farbstimmung über dem ganzen Bild
+// v434 (24.12.): Speicher: Nach Schlachten wird alles freigegeben (vorher blieben rund 100 MB je Schlacht liegen); Figuren stehen fester am Boden
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},

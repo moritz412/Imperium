@@ -624,3 +624,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 ## v434 (Speicherleck)
 - Nach jeder Echtzeitschlacht blieben rund 100 MB liegen: Ein Zuhörer am gemeinsamen Tonkontext hielt die ganze Schlacht fest. Gemessen (Rechner in der Cloud, Freie Schlacht): vorher 302 → 901 MB nach sechs Schlachten; jetzt 393, 418, 394, 418 MB nach der 1. bis 4. Schlacht. Werkzeug: /tmp/leck.js-Muster (Speicher nach `gc()` je Schlacht).
 - Kleiner Kontaktschatten unter jeder Figur auch auf Mittel und Hoch.
+
+## v434
+- v434: Speicherleck nach Echtzeitschlachten behoben (Tonkontext-Zuhörer), Kontaktschatten; tests/leck_t.js misst den Speicher
