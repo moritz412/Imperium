@@ -17089,6 +17089,7 @@ const RUL_TRAITS={
 // v430 (24.12.): Aufgewühlter Boden, wo Truppen marschieren und kämpfen; Palmen und Akazien in den Gärten der Städte
 // v431 (24.12.): Bild der Hauptstadt im Reich doppelt so scharf
 // v432 (24.12.): Städte mit gewachsenen, unregelmäßigen Umrissen und krummen Straßen, geplante Städte eckig; Truppen finden zuverlässig durch Gassen und um Bastionen; Fußvolk kann auf die Mauer
+// v433 (24.12.): Karte: Städte klarer und farbiger, sanftes Leuchten und Farbstimmung über dem ganzen Bild
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
@@ -23039,7 +23040,26 @@ const STIMMUNG='vec3 stimmung(vec3 g){float l=dot(g,vec3(.299,.587,.114));float 
 if(!THREE.ShaderChunk._stimmung){THREE.ShaderChunk._stimmung=1;THREE.ShaderChunk.common=THREE.ShaderChunk.common+'\n'+STIMMUNG;THREE.ShaderChunk.encodings_fragment=THREE.ShaderChunk.encodings_fragment+'\ngl_FragColor.rgb=stimmung(gl_FragColor.rgb);';}
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
 let PRATIO=Math.min(window.devicePixelRatio||1,2,GFX_CAP[GFX.q]||2);setTimeout(()=>{try{FPSMON.show(GFX.fps);}catch(e){}},0);try{const v=localStorage.getItem('imperium.pr');if(v)PRATIO=Math.min(PRATIO,+v);}catch(e){}renderer.setPixelRatio(PRATIO);
-const PRM={n:0,s:0};function prWatch(dt){if(PRATIO<=1.25)return;PRM.n++;PRM.s+=dt;if(PRM.n>=90){const avg=PRM.s/PRM.n;PRM.n=0;PRM.s=0;if(avg>0.034){PRATIO=Math.max(1.25,PRATIO-0.25);renderer.setPixelRatio(PRATIO);resize();try{localStorage.setItem('imperium.pr',String(PRATIO));}catch(e){}}}}
+/* Nachbild der Karte (v433): sanftes Leuchten für Feuer, Fackeln und Sonne auf hellen Flächen, dazu Farbstimmung (Lichter warm, Schatten kühl, etwas mehr Tiefe).
+   Kein zweites großes Zwischenbild: Das fertige Bild wird kopiert und mit einem Durchgang verfeinert. Wird es eng, fällt es als Erstes weg. */
+const KNB=(()=>{let tot=false,W=0,H=0,T=null,B=null,C=null,Q=null;const gl2=renderer.capabilities.isWebGL2;
+  const bau=()=>{const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute([-1,-1,0,3,-1,0,-1,3,0],3));geo.setAttribute('uv',new THREE.Float32BufferAttribute([0,0,2,0,0,2],2));
+    const mk=(u,f)=>new THREE.ShaderMaterial({uniforms:u,vertexShader:'varying vec2 vU;void main(){vU=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:'varying vec2 vU;'+f,depthTest:false,depthWrite:false,toneMapped:false}),q=new THREE.Mesh(geo,null),sc=new THREE.Scene();q.frustumCulled=false;sc.add(q);
+    return{q,sc,cam:new THREE.OrthographicCamera(-1,1,1,-1,0,1),hell:mk({t:{value:null},p:{value:new THREE.Vector2()}},`uniform sampler2D t;uniform vec2 p;void main(){vec3 c=vec3(0.);for(int i=0;i<4;i++)c+=texture2D(t,vU+vec2(i<2?-1.:1.,(i==0||i==2)?-1.:1.)*p).rgb;c*=.25;
+      float l=dot(c,vec3(.3,.59,.11)),glut=smoothstep(.30,.62,c.r-c.b)*smoothstep(.70,.96,c.r),hell=smoothstep(.62,.95,l);gl_FragColor=vec4(c*(glut*.9+hell*.42),1.);}`),
+      weich:mk({t:{value:null},d:{value:new THREE.Vector2()}},`uniform sampler2D t;uniform vec2 d;void main(){vec4 c=texture2D(t,vU)*.227;c+=(texture2D(t,vU+d*1.385)+texture2D(t,vU-d*1.385))*.316;c+=(texture2D(t,vU+d*3.231)+texture2D(t,vU-d*3.231))*.0703;gl_FragColor=c;}`),
+      ende:mk({t:{value:null},b:{value:null}},`uniform sampler2D t,b;void main(){vec3 c=texture2D(t,vU).rgb,l=texture2D(b,vU).rgb;c=1.-(1.-c)*(1.-min(l*.9,vec3(1.)));float y=dot(c,vec3(.3,.59,.11));
+        c*=1.07;c=mix(c,c*c*(3.-2.*c),.14);c+=mix(vec3(-.010,.002,.016),vec3(.022,.010,-.016),smoothstep(.12,.62,y));c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,1.07);gl_FragColor=vec4(c,1.);}`)};};
+  const weg=()=>{for(const x of[T,B,C])if(x)x.dispose();T=B=C=null;W=0;},v2=new THREE.Vector2(),null2=new THREE.Vector2(0,0);
+  let pruef=0;const px=new Uint8Array(4),probe=gl=>{let s=0;for(const[a,b]of[[.5,.5],[.3,.4],[.7,.4],[.3,.65],[.6,.7]]){gl.readPixels(W*a|0,H*b|0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);s+=px[0]+px[1]+px[2];}return s;};   // einmal je Bildgröße nachsehen, ob das verfeinerte Bild stimmt; sonst bleibt es aus
+  const an=()=>gl2&&!tot&&GFX.q!=='leicht';
+  return{an,aus(){tot=true;weg();needRender=Math.max(needRender||0,2);},nach(){if(!an())return;try{if(!Q)Q=bau();renderer.getDrawingBufferSize(v2);if(v2.x!==W||v2.y!==H){weg();W=v2.x;H=v2.y;T=new THREE.DataTexture(null,W,H,THREE.RGBFormat);T.minFilter=T.magFilter=THREE.LinearFilter;T.needsUpdate=true;
+        const o={minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat,depthBuffer:false,stencilBuffer:false},w=Math.max(8,W>>2),h=Math.max(8,H>>2);B=new THREE.WebGLRenderTarget(w,h,o);C=new THREE.WebGLRenderTarget(w,h,o);pruef=1;}
+      const gl=renderer.getContext(),vor=pruef?probe(gl):0;if(pruef)while(gl.getError());renderer.copyFramebufferToTexture(null2,T);if(pruef&&gl.getError())throw new Error('Kopie');const sa=renderer.shadowMap.autoUpdate;renderer.shadowMap.autoUpdate=false;const p=(m,z)=>{Q.q.material=m;renderer.setRenderTarget(z);renderer.render(Q.sc,Q.cam);};
+      Q.hell.uniforms.t.value=T;Q.hell.uniforms.p.value.set(1/W,1/H);p(Q.hell,B);for(const n of[1,2.4]){Q.weich.uniforms.t.value=B.texture;Q.weich.uniforms.d.value.set(n/B.width,0);p(Q.weich,C);Q.weich.uniforms.t.value=C.texture;Q.weich.uniforms.d.value.set(0,n/B.height);p(Q.weich,B);}
+      Q.ende.uniforms.t.value=T;Q.ende.uniforms.b.value=B.texture;p(Q.ende,null);renderer.shadowMap.autoUpdate=sa;
+      if(pruef){pruef=0;const n=probe(gl);if(vor>40&&n<vor*.4)throw new Error('Bild '+vor+' > '+n);}}catch(e){tot=true;weg();try{renderer.setRenderTarget(null);renderer.render(scene,camera);}catch(x){}console.warn('Nachbild Karte',e);}}};})();
+const PRM={n:0,s:0};function prWatch(dt){if(PRATIO<=1.25&&!KNB.an())return;PRM.n++;PRM.s+=dt;if(PRM.n>=90){const avg=PRM.s/PRM.n;PRM.n=0;PRM.s=0;if(avg>0.034){if(KNB.an()){KNB.aus();return;}PRATIO=Math.max(1.25,PRATIO-0.25);renderer.setPixelRatio(PRATIO);resize();try{localStorage.setItem('imperium.pr',String(PRATIO));}catch(e){}}}}
 const scene=new THREE.Scene();
 scene.background=new THREE.Color('#16262e');
 scene.fog=new THREE.Fog('#16262e',24,52);
@@ -24976,9 +24996,11 @@ function weltStadt(q,n,v,fc){if(n<3)fc='';const key=q+n+'_'+v+(fc?'_'+fc:'');if(
     if(Q&&fc)festRing({P,L,R,m,fc,ring:(w,d)=>{const c=Math.cos(w),s2=Math.sin(w);if(Q[2]){const f=1+.05*Math.sin(3*w+v);return[c*(Q[0]*f+d*m),s2*(Q[1]*f+d*m)];}const a=Q[0]+d*m,b2=Q[1]+d*m,t=1/Math.max(Math.abs(c)/a,Math.abs(s2)/b2);return[c*t,s2*t];},tor:[0,1.5708,3.1416,4.7124],wh:Q[3],col:Q[4],dach:Q[5],holz:q==='nordam'||q==='steppe'?1:0,bau:/^(meso|anden|steppe)$/.test(q)});}
   stadtUmland({P,L,R,m,n,am:(w,d)=>{const k=RD*1.1+d,e=q==='ostasien_cn'?1.16:1;return[Math.cos(w)*k*e,Math.sin(w)*k];},tor:[0,1.5708,3.1416,4.7124],stil:q,wand:F&&F.w,dach:F&&F.d,stroh:!/^(ostasien|indien)/.test(q),wk:/^(ostasien|indien)/.test(q)?0:q==='steppe'?'s':/^(suedost|nordam)/.test(q)?'h':'p',dh:.6});
   const g=mergeParts(L),po=g.attributes.position,co=g.attributes.color;teileFertig(g,L,m,t=>t.geo===bu&&q!=='indien'?'l':t.geo===st4?'m':q==='ostasien_cn'||q==='ostasien_jp'||q==='indien'?0:q==='steppe'?'s':q==='nordam'||q==='suedost'?'h':'p');
-  for(let i=0;i<po.count;i++){const k=.6+.4*clamp(po.getY(i)/(8*m*HY),0,1);co.setXYZ(i,co.getX(i)*k,co.getY(i)*k,co.getZ(i)*k);}g.computeBoundingSphere();[cy,ko,k4,st4,kup,bu,giebel,walm].forEach(x=>x.dispose());return WELTG[key]=g;}
+  for(let i=0;i<po.count;i++){const k=.6+.4*clamp(po.getY(i)/(8*m*HY),0,1);stadtFarbe(co,i,k);}g.computeBoundingSphere();[cy,ko,k4,st4,kup,bu,giebel,walm].forEach(x=>x.dispose());return WELTG[key]=g;}
 // Städte in echten Verhältnissen (22.12., Moritz: „Gebäude viel zu groß, richtig fette Mauern“): viele kleine Häuser an Straßen statt weniger Klötze.
 // Maßstab je Größe n: Hauslänge hl entspricht 14 m; Mauer 9 m hoch und 3 m dick, Türme 7 m breit, Tempel 40 m, Kirche 45 m. Höhen 1,3-fach für die Kartenansicht.
+// Städte lesbar aus der Kartenhöhe (v433): Dächer wärmer und satter, Wände heller; Dunkles bleibt dunkel, sehr Helles (Marmor) unverändert
+function stadtFarbe(co,i,k){let r=co.getX(i),g=co.getY(i),b=co.getZ(i);const l=.3*r+.59*g+.11*b,rot=clamp((r-g*1.3)/(r+.02)*3,0,1),h=l<.05?1:1+(rot*.5+(1-rot)*.42)*clamp((l-.05)*8,0,1)*clamp((.72-l)*2.4,0,1),s=1+rot*.34;r=l+(r-l)*s;g=l+(g-l)*s;b=l+(b-l)*s;co.setXYZ(i,Math.min(1,Math.max(0,r*h*k)),Math.min(1,Math.max(0,g*h*k)),Math.min(1,Math.max(0,b*h*k)));}
 const STADT_ART=new Set(['eu_ant','eu_ma','eu_nz','orient','nord',...WELT_ART]),STADTG={};
 // Gewachsener Stadtumriss (23.12., Wunsch Moritz): je Variante eine unregelmäßige Form und eigene Torrichtungen; stadtLage dreht die Stadt so, dass die Tore zu den Landstraßen zeigen.
 const STADT_TOR=[[0,1.57,3.14,4.71],[.45,2.4,4.35],[.0,1.5,3.1,4.6],[.45,1.57,2.7,4.71],[0,1.3,3.5,4.9],[.62,1.9,3.14,4.45,5.6],[.1,1.35,2.85,5.2],[.2,1.45,3.5,4.65]];
@@ -25126,7 +25148,7 @@ function stadtBau(q,n,v,ro,rs,fc){if(q==='nord')return nordDorf(n,v,fc);if(WELT_
     for(let k=0;k<N;k++){const w0=k/N*6.2832,w1=(k+1)/N*6.2832;if(amTor((w0+w1)/2,.052))continue;if(FC('P')){for(let j=0;j<4;j++){const w=w0+(j+R()*.6)/4*(w1-w0),o=ring(w,7+(j%2)*4+R());P(ko,o[0],1.6*m,o[1],.55*m,3.6*m,.55*m,'#8a6d48',R());L[L.length-1].k='h';}continue;}
       band(w0,w1,4.5,6.5,.0036,'#8d7c5a','l');band(w0,w1,6.5,FC('W')?15:13.5,.0026,FC('W')?'#7fa9b8':'#4a3d2a',FC('W')?0:'l');band(w0,w1,FC('W')?15:13.5,FC('W')?18:16.5,.0042,'#8d7c5a','l');}}
   const g=mergeParts(L),po=g.attributes.position,co=g.attributes.color,am=new Float32Array(po.count);{let o=0;g.userData.teile=L.map(t=>{const n0=t.geo.index&&!g.index?t.geo.index.count:t.geo.attributes.position.count,e=t.m.elements,x=[o,n0,e[12],e[14],t.w||t.k==='m'&&(e[12]*e[12]+e[14]*e[14]>RD*RD*.6)];{const k9=t.k==='o'?(t.geo===giebel?'s':'h'):t.k!=null?t.k:t.geo===bu||t.geo===ko&&t.col.g>t.col.r?'l':t.geo===kup||t.geo===cy&&t.col.r>.35?'m':0;am.fill(k9==='m'?-m:k9==='a'?-m-10:m+(AM_ART[k9]||0),o,o+n0);}o+=n0;return x;});if(o!==po.count)g.userData.teile=null;}g.setAttribute('aM',new THREE.BufferAttribute(am,1));
-  for(let i=0;i<po.count;i++){const k=.64+.36*clamp(po.getY(i)/(9*m*HY),0,1);co.setXYZ(i,co.getX(i)*k,co.getY(i)*k,co.getZ(i)*k);}
+  for(let i=0;i<po.count;i++){const k=.64+.36*clamp(po.getY(i)/(9*m*HY),0,1);stadtFarbe(co,i,k);}
   g.userData.fest={tor:pt(TW[0]),w:TW[0],turm:pt(TW[0]+.105+.2),wall:pt(TW[0]-.105-.26),innen:FC('Z')?ZO:[pt(TW[0])[0]*.45,pt(TW[0])[1]*.45],graben:pt(TW[0]+.42).map(x=>x*1.12),m,HY};
   g.userData.boden={S:BD.S,P:BD.P,W:BD.W,T:n>0?BD.T:[],hl,RD,rx,rz,raster,q,n,form:raster?'r':'o',v,mauer:n===3};
   g.computeBoundingSphere();[cy,ko,kup,giebel,walm,wand,block,bu].forEach(x=>x.dispose());return STADTG[key]=g;}
@@ -26596,7 +26618,7 @@ function frame(t){
   TU.uSea.value=season();try{seasonLight();TAG.frame(t);}catch(e){}try{BAUKRAN.frame(t);}catch(e){if(!window.__bkErr){window.__bkErr=1;console.warn('Baustellen',e);}}try{fleetAnim(t);}catch(e){}updateShips(t);try{if(!AMB.g.parent)scene.add(AMB.g);AMB.frame(t);}catch(e){}try{DORF.frame();}catch(e){if(!window.__dfErr){window.__dfErr=1;console.warn('Dörfer',e);}}try{KWET.frame(t);}catch(e){if(!window.__kwErr){window.__kwErr=1;console.warn('Kartenwetter',e);}}try{if(!LIFE.g.parent)scene.add(LIFE.g);LIFE.frame(t);}catch(e){if(!window.__lifeErr){window.__lifeErr=1;console.warn('Kartenleben',e);}}try{MAPWX.frame(t);}catch(e){}
   {const fd=CAM.d;TMAT.uniforms.time.value=t/1000;TMAT.uniforms.fogNear.value=scene.fog.near=fd*1.3;TMAT.uniforms.fogFar.value=scene.fog.far=fd*3.3;}
   try{KF.zeichnen(t);}catch(e){}
-  {const c0=performance.now();renderer.render(scene,camera);try{FPSMON.tick(performance.now(),performance.now()-c0);}catch(e){}}
+  {const c0=performance.now();renderer.render(scene,camera);KNB.nach();try{FPSMON.tick(performance.now(),performance.now()-c0);}catch(e){}}
   try{placeRealmLabels();}catch(e){}
   const showNames=CAM.d<15;
   PLAB.forEach((el,i)=>{if(!isAct(i)||!isKnown(i)||(!showNames&&!PROV_DEF[i].cap)){el.style.visibility='hidden';return;}const c=CAP[i];placeEl(el,c.x,c.hd+(PROV_DEF[i].cap?0.75:0.6),c.z);});
