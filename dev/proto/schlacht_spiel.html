@@ -4226,7 +4226,7 @@ function trefferWirkung(i,j){
   const ang=Math.abs(wrap(Math.atan2(sX[i]-sX[j],sZ[i]-sZ[j])-sR[j]));
   const fm=Math.max(UD.lochT>0&&((sSlot[j]%UD.br)*BFN/UD.br|0)===UD.lochS?1.5:1,ang<1.15?1:ang<2.4?1.5:2);   // im Durchbruch trifft es wie aus der Flanke
   const dmg=sDmg[i]*(fm>1.6?1.35:fm>1?1.15:1)*(FLU&&imFurt(sX[j],sZ[j])?1.25:1)*(WA&&!BU&&sSide[j]!==WA.seite&&Math.abs(wandD(sZ[j],sX[j])-3)<9&&WA.o.length?.62:1);   // Sturm: an der Mauer kämpfen beide auf engem Raum, der Angreifer mit Schild voran;   // Furt: Abwehr ×0,8
-  sHP[j]-=dmg;zaehler.treffer++;sZei[j]=Math.min(1,sZei[j]+.3);sZei[i]=Math.min(1,sZei[i]+.12);sFat[j]=Math.min(1,sFat[j]+.01*WFATK);
+  sHP[j]-=dmg;zaehler.treffer++;stoss(j,sX[j]-sX[i],sZ[j]-sZ[i],dmg<.9?.1:.16);sZei[j]=Math.min(1,sZei[j]+.3);sZei[i]=Math.min(1,sZei[i]+.12);sFat[j]=Math.min(1,sFat[j]+.01*WFATK);
   if(sHP[j]>0)ereignis(sDmg[i]<.9?'schildstoss':U[sUnit[i]].def.speer?'speer':'treffer',sX[j],sZ[j]);
   if(Math.random()<.18)staub(sX[j],sZ[j],1,.9,.3);
   {const ex=sX[j]-sX[i],ez=sZ[j]-sZ[i],el=Math.hypot(ex,ez)+1e-6;spritzer(sX[j],sZ[j],ex/el,ez/el,3+(Math.random()*4|0));if(Math.random()<.55)blutFleck(sX[j]+ex/el*.4,sZ[j]+ez/el*.4,.55);}
@@ -4475,7 +4475,7 @@ function geschossAufprall(q){
   const ex=sX[j]-gSX[q],ez=sZ[j]-gSZ[q],el=Math.hypot(ex,ez)+1e-6,nx=ex/el,nz=ez/el;
   if(F.durch&&Math.random()<.5)durchTreffer(j,nx,nz,u0,F);   // Bolzen schlägt durch: noch ein Mann dahinter
   const dmg=F.schaden*(F.voll&&Math.random()<F.voll?2.4:1)*WFERN*((F.ungeschuetzt&&Kd.bloss)?F.ungeschuetzt:1)*(Kd.ele?1.5:1)*(Ud.fa==='schildkroete'?.25:1);   // Schildkröte: Schilde auch oben
-  sHP[j]-=dmg;G.treffer++;zaehler.fernTreffer++;sFat[j]=Math.min(1,sFat[j]+.01*WFATK);ereignis('treffer_fern',sX[j],sZ[j]);
+  sHP[j]-=dmg;G.treffer++;zaehler.fernTreffer++;stoss(j,nx,nz,F.typ==='kanone'||F.typ==='brocken'?.22:.11);sFat[j]=Math.min(1,sFat[j]+.01*WFATK);ereignis('treffer_fern',sX[j],sZ[j]);
   if(F.typ==='brocken'){krater(tx,tz,.9+Math.random()*.4);erde(tx,H(tx,tz),tz,5,.6);}
   if(F.typ==='kanone'){krater(tx,tz,1.7+Math.random()*.7);erde(tx,H(tx,tz),tz,7,.85);}
   spritzer(sX[j],sZ[j],nx,nz,3+(Math.random()*3|0));if(Math.random()<.5)blutFleck(sX[j]+nx*.4,sZ[j]+nz*.4,.5);
@@ -5555,6 +5555,10 @@ function schritt(dt){
 let sSat=new Float32Array(0);
 const lookVon=(i,K)=>{if(K.mann)return sSlot[i]%3;const h=hash2(i,131);return h<.34?0:h<.58?1%K.looks:h<.80?2%K.looks:3%K.looks;};
 let _li=0;
+const sStoss=new Float32Array(N*3).fill(-9);   // Treffer nach Schlagrichtung: Richtung x, z und Zeitpunkt (nur Bild, keine Regel)
+function stoss(j,dx,dz,k){const d=Math.hypot(dx,dz)+1e-6;sStoss[j*3]=dx/d*k;sStoss[j*3+1]=dz/d*k;sStoss[j*3+2]=spielzeit;}
+function stossNeigen(M,o,i){const t=(spielzeit-sStoss[i*3+2])/.45;if(!(t>=0&&t<1))return;const e=t<.25?Math.sin(t*2*PI):(1-(t-.25)/.75)**2,x=sStoss[i*3]*e,z=sStoss[i*3+1]*e;   // Oberkörper gibt vom Schlag weg nach, Füße bleiben
+  M[o+4]+=x*M[o+5];M[o+6]+=z*M[o+5];}
 const sFall=new Float32Array(N);   // wer an der Leiter stirbt, fällt aus dieser Höhe
 function liegeHang(M,o,x,z,t,oben){   // Gefallene liegen am Hang bzw. auf der Rampe an (Scherung nach dem Gefälle); an Kanten bleiben sie waagrecht
   const h=(a,b)=>H(a,b)+(oben?wandHoehe(a,b):GRT?grabenY(a,b):0),e=.7;let gx=(h(x+e,z)-h(x-e,z))/(2*e),gz=(h(x,z+e)-h(x,z-e))/(2*e);if(gx*gx+gz*gz>.64)return;gx*=t;gz*=t;
@@ -5564,6 +5568,7 @@ function instSchreiben(K,l,rot,gr,px,py,pz,An,w,p,br){   // eine Instanz (Matrix
   const M=m.instanceMatrix.array,o=k*16,b=br||1,c=Math.cos(rot)*gr*b,s=Math.sin(rot)*gr*b,cp=p?Math.cos(p):1,sp=p?Math.sin(p):0;
   M[o]=c;M[o+1]=0;M[o+2]=-s;M[o+3]=0;M[o+4]=-sp*s;M[o+5]=cp*gr;M[o+6]=-sp*c;M[o+7]=0;M[o+8]=cp*s;M[o+9]=sp*gr;M[o+10]=cp*c;M[o+11]=0;
   M[o+12]=px;M[o+13]=py;M[o+14]=pz;M[o+15]=1;
+  if(An===sAn&&!sRt[w/12]&&sSt[w/12]<S_STIRBT)stossNeigen(M,o,w/12);
   {const i=w/12;if((An===sAn||An===pAn)&&sSt[i]>=S_STIRBT)liegeHang(M,o,px,pz,Math.min(1,Math.max(0,(spielzeit-sAn[w+2])*1.6)),!!WA&&sWY[i]>.3);}
   const g=m.geometry.attributes,A=g.aAnim.array,B=g.aAnimAlt.array,L=g.aLoop.array,a=k*4,q=k*3;
   A[a]=An[w];A[a+1]=An[w+1];A[a+2]=An[w+2];A[a+3]=An[w+3];
@@ -5603,7 +5608,7 @@ function baueInstanzen(){
         const mh=ue.mh+ho,mf=ue.mf+vo,cp=Math.cos(p),sp=Math.sin(p),f=gr*(-ue.mh*(SB?Math.sin(p-sSat[q+2]*.8):sp)+mf*cp);px=sX[i]+sn*f;pz=sZ[i]+cs*f;py=gy+gr*(mh*(SB?Math.cos(p-sSat[q+2]*.8):cp)+(SB?0:mf*sp));
         if(!ue.ele){const a=-Math.max(0,Math.min(1,(v_-2.5)/6))*(sCh[i]===1?.24:.17)+.07*h2*ru,pn=p+a,hb=.94*gr;px+=sn*hb*(Math.sin(pn)-Math.sin(p));pz+=cs*hb*(Math.sin(pn)-Math.sin(p));py-=hb*(Math.cos(pn)-Math.cos(p));p=pn;}}   // im schnellen Lauf vorgelehnt, Drehpunkt ist die Hüfte
       instSchreiben(K,l,rr,sGen[i]?gr*1.1:gr,px,py,pz,sAn,i*12,sSt[i]>=S_STIRBT?0:p);if(K.sch&&schat&&(schat>1||la===0))instSchreiben(K,-1,rr,sGen[i]?gr*1.1:gr,px,py,pz,sAn,i*12,sSt[i]>=S_STIRBT?0:p);
-    }else{let px=sX[i]+sOX[i],pz=sZ[i]+sOZ[i],p=sSt[i]<S_STIRBT?sNg[i]:0,py=gy,ro=sR[i];if(WA&&sSt[i]>=S_STIRBT&&sFall[i]){const t=Math.min(1,(spielzeit-sAn[i*12+2])*1.7);py+=sFall[i]*(1-t*t);}if(WA&&WA.o.length&&sSt[i]<S_STIRBT&&!U[sUnit[i]].wehr&&leiterT(sX[i],sZ[i])>=0){px=_lx+((i*7)%5-2)*.03;pz=_lz;py=H(px,pz)+_ly;ro=RI?qf(wandAbschnitt(px,pz))+PI:WA.s>0?0:PI;p=0;}
+    }else{let px=sX[i]+sOX[i],pz=sZ[i]+sOZ[i],p=sSt[i]<S_STIRBT?sNg[i]:0,py=gy,ro=sR[i];{const ue=U[sUnit[i]];if(sSt[i]===S_FORM&&!ue.fa&&!ue.art&&ue.feindD>40){const ru=Math.max(0,1-(Math.abs(sVX[i])+Math.abs(sVZ[i]))*2.5)*Math.min(1,(ue.feindD-40)/25);ro+=(hash2(i,37)-.5)*.75*ru*ru;}} /* in Ruhe schaut nicht jeder stur geradeaus */if(WA&&sSt[i]>=S_STIRBT&&sFall[i]){const t=Math.min(1,(spielzeit-sAn[i*12+2])*1.7);py+=sFall[i]*(1-t*t);}if(WA&&WA.o.length&&sSt[i]<S_STIRBT&&!U[sUnit[i]].wehr&&leiterT(sX[i],sZ[i])>=0){px=_lx+((i*7)%5-2)*.03;pz=_lz;py=H(px,pz)+_ly;ro=RI?qf(wandAbschnitt(px,pz))+PI:WA.s>0?0:PI;p=0;}
       else if(BU){if(WA.o.length&&sSt[i]<S_STIRBT&&!U[sUnit[i]].wehr){const e=BU.bei(px,pz,.3);if(e&&BU.bd>-e.q.hb-2.2&&BU.bd<=-e.q.hb-.9){const d=-e.q.hb-2.2-BU.bd;px+=e.q.nx*d;pz+=e.q.nz*d;}}}
       else if(WA&&WA.o.length&&sSt[i]<S_STIRBT){const d=wandD(pz,px),s_=RI?_wgs:0;if(d>-3.7&&d<-WA.b-.45){const o=wandBei(px,.6,false,pz);if(o&&o.art==='leiter'&&!o.turm){if(RI){RI.pos(s_,-3.7);px=_wgx;pz=_wgz;}else pz=wandZ(-3.7);}}}   // Wartende stehen vor dem Leiterfuß, nicht darunter
       instSchreiben(K,l,ro,sGen[i]?gr*1.1:gr,px,py,pz,sAn,i*12,p,br);if(K.sch&&schat&&(schat>1||la===0))instSchreiben(K,-1,ro,sGen[i]?gr*1.1:gr,px,py,pz,sAn,i*12,p,br);}
