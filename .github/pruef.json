@@ -1,0 +1,1 @@
+[{"n": "kz", "c": "node -r ./cloud.js kz_t.js"}, {"n": "m1", "c": "node -r ./cloud.js kz_mess.js 1,2 50 aus,an 300; cat /tmp/ag_gegner_mess.jsonl"}, {"n": "m2", "c": "node -r ./cloud.js kz_mess.js 3,4 50 aus,an 300; cat /tmp/ag_gegner_mess.jsonl"}, {"n": "m3", "c": "node -r ./cloud.js kz_mess.js 5,6 50 aus,an 300; cat /tmp/ag_gegner_mess.jsonl"}]
