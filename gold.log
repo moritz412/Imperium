@@ -1,0 +1,7 @@
+PASS Stadtseite hat goldene Wörter, keine in Knöpfen, nichts läuft über  {"n":["Umland","Ordnung"],"inBtn":0,"ueb":[0,0]}
+PASS Antippen erklärt, Seite bleibt offen  {"da":true,"t":"Umland\n\nDas Land rund um deine Städte. Du bestimmst, ob es Korn, Handel, Handwerk oder Schutz bringt.","r":[610,35,976,159],"auf":true}
+PASS Tipp daneben schließt  ""
+FAIL Andere Seiten ohne Fehler  {"reich":[],"dipl":[],"hof":[],"wirt":[],"hilfe":[],"forsch":[]}
+PASS keine Fehler  []
+4/5
+ENDE 1 nach 67 s
