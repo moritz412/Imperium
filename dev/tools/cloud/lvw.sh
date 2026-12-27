@@ -1,0 +1,1 @@
+rm -f /tmp/lv_$2.jpg; (setsid nohup bash /tmp/lv.sh "$1" $2 "$3" $4 $5 > /tmp/lv_$2.log 2>&1 &); for i in $(seq 1 ${6:-11});do [ -f /tmp/lv_$2.jpg ] && break; sleep 10;done; grep -v "GPU stall\|proxy\|HTTP\|Allow\|README\|If a" /tmp/lv_$2.log

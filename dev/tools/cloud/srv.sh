@@ -1,0 +1,1 @@
+for x in "8772 /home/claude/imperium" "8792 /home/claude/wt/schlacht" "8796 /home/claude/wt/kampagne"; do set -- $x; curl -s -o /dev/null localhost:$1/ || (cd $2 && setsid python3 -m http.server $1 >/dev/null 2>&1 &); done; sleep 1.5; for p in 8772 8792 8796; do curl -s -o /dev/null -w "%{http_code} " localhost:$p/; done

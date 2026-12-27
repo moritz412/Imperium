@@ -468,3 +468,11 @@ Fokus Europa → durch die Epochen → Nebenschauplätze. Bilder selbst generier
 - **Am iPad prüfen:** Bildrate und Wärme in der Stadtschlacht, Bild der Karte (Leuchten), Schwierigkeit der KI ab Völkerwanderung, Sternfestung (Tore jetzt fester).
 - **Offen:** Trailer (Sprecher braucht den PC), Bilder für Bauern und Bürger (PC), Sturm auf Sternfestung dauert KI gegen KI oft über 700 s.
 - **Nachtschicht 27.12. abgeschlossen (08:40):** letzter Stand v440 (Reste des Gegners fliehen). Nichts Halbfertiges offen.
+
+## Weiter am 28.12. (Wecker 02:00)
+- **Freigegeben (Moritz, 27.12., 9:11):** Gesamtkonzept Bauen mit allen drei Vorschlägen: zwei Richtungen je Viertel, Mangel langsam mit Vorwarnung, zuerst die Anzeige bei gleichen Regeln.
+- **Rückweg:** Zweig `sicherung/v440-vor-umbau` (2cbba45).
+- [ ] **Bäume auf der Karte** (Moritz: „Bäume noch nicht angegangen“): Die Haine aus v422 wirken als ausgeschnittene, gelbgrüne Klumpen. `pc/karte_bb/baeume_schlacht.js` ist auf kleinere, dichtere Kronen, runde Flecken mit lockerem Rand und ruhigere Farben umgestellt. Danach `GROSS=1 python3 atlas.py <ordner>`, im Shader `vegBBMat` weiche Kanten (alphaToCoverage) und großflächige Farbunterschiede. Vorher/Nachher-Bild.
+- [ ] **Konzept Schritt 1:** neue Stadtseite in `stzHtml` (Stände mit Stimmung und Wunsch, ein Satz zum größten Problem mit Wegen, Vorschau braucht/bringt/belastet), Regeln unverändert.
+- [ ] Grafik, Rest: Tiefe für Rüstung und Boden, Höfe und Dachgauben prüfen, Staub auf der Grafikkarte, Städte der Karte feiner, Trailer (PC).
+- Hilfsskripte der Cloud-Sitzung liegen in `tools/cloud/` (Pfade erwarten sie in `/tmp`).
