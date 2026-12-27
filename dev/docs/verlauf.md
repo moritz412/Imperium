@@ -659,3 +659,5 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v447
 - iPad verlor in Schlachten den Grafikspeicher (Stadt, und beim Eintreffen der Geschütze): Cloud-Messung mit iPad-Kennung Renderpuffer 179 auf 115 MB, Zeichenflächen 151 auf 70 MB, Figurenbilder frei, Geschütze treffen ohne Speichersprung ein. Echtes iPad nicht getestet.
+## v448
+- Antike Stadt in der neuen Bauweise, 39 Musterhäuser je nach Kultur der Verteidiger. Nah +66 Zeichenaufrufe, +70.000 Dreiecke (Cloud). Echtes iPad nicht getestet.

@@ -7,7 +7,7 @@ const lin=h=>{const c=new THREE.Color(h).convertSRGBToLinear();return[c.r,c.g,c.
 const ht=(x,y,s)=>{let h=Math.imul(x,374761393)+Math.imul(y,668265263)+Math.imul(s,69069)|0;h=Math.imul(h^h>>>13,1274126177);return((h^h>>>16)>>>0)/4294967296;};
 const vn=(x,y,p,q,s)=>{const X=Math.floor(x),Y=Math.floor(y);let f=x-X,g=y-Y;f=f*f*(3-2*f);g=g*g*(3-2*g);const m=(a,b)=>(a%b+b)%b,a=ht(m(X,p),m(Y,q),s),b=ht(m(X+1,p),m(Y,q),s),c=ht(m(X,p),m(Y+1,q),s),d=ht(m(X+1,p),m(Y+1,q),s);return a+(b-a)*f+(c-a)*g+(a-b-c+d)*f*g;};
 const fb=(u,v,p,q,s,o=4)=>{let r=0,a=.5,k=0;for(let i=0;i<o;i++){r+=a*vn(u*p,v*q,p,q,s+i);k+=a;a*=.5;p*=2;q*=2;}return r/k;};
-const NS=512,SCH=['putz','holz','stein','ziegel','pflaster','erde','stoff','glas','fassade','stroh','fachwand'],LAG={};SCH.forEach((k,i)=>LAG[k]=i);let ARR=null;
+let NS=512;const SCH=['putz','holz','stein','ziegel','pflaster','erde','stoff','glas','fassade','stroh','fachwand'],LAG={};SCH.forEach((k,i)=>LAG[k]=i);let ARR=null;
 function bild(_,fn,st,rau){return{fn,st,rau};}
 /* Jede Schicht: Bild A = Farbe + Rauheit, Bild B = Relief; alles in zwei Texturstapeln, ein Material für die ganze Stadt */
 function stapel(Q){const n=SCH.length,A=new Uint8Array(NS*NS*4*n),N=new Uint8Array(NS*NS*4*n);SCH.forEach((k,l)=>{const q=Q[k],H=new Float32Array(NS*NS),o=l*NS*NS*4;if(!q){for(let i=0;i<NS*NS;i++){A.set([30,31,28,70],o+i*4);N.set([128,128,255,255],o+i*4);}return;}
@@ -36,7 +36,7 @@ const BLN=12,BLM={};function blende(m,x){const q=Math.round(x*BLN);if(q>=BLN){m.
 function blendeAus(m,x){const q=Math.round(x*BLN);if(q<=0){m.visible=true;m.material=SM;}else if(q>=BLN)m.visible=false;else{m.visible=true;m.material=BLM[-q]||(BLM[-q]=stadtMat(-(1-q/BLN)));}}
 const zelle=(u,v,nx,ny,s,vz)=>{const y=v*ny,Y=Math.floor(y),o=vz?((Y%2)*.5+(ht(Y,3,s)-.5)*.3):0,x=u*nx+o,X=Math.floor(x);return[x-X,y-Y,((X%nx)+nx)%nx,Y];};
 function voro(u,v,n,s,ny=n){const x=u*n,y=v*ny,X=Math.floor(x),Y=Math.floor(y);let a=9,b=9,id=0;for(let j=-1;j<2;j++)for(let i=-1;i<2;i++){const p=(X+i+n)%n,q=(Y+j+ny)%ny,dx=X+i+.5+(ht(p,q,s)-.5)*.75-x,dy=Y+j+.5+(ht(p,q,s+1)-.5)*.75-y,d=Math.hypot(dx,dy);if(d<a){b=a;a=d;id=p*131+q;}else if(d<b)b=d;}return[a,b-a,ht(id,7,s)];}
-let M,SM;function material(){if(SM)return;M={
+const EIGEN={};let M,SM;function material(){if(SM)return;M={
   putz:bild(1024,(u,v)=>{const f=fb(u,v,5,5,1,5),g=fb(u,v,60,60,9,3),r=fb(u,v,3,3,20,5),riss=Math.abs(fb(u,v,4,4,33,5)-.5)<.0022?1:0,ab=Math.max(0,r-.64)*7,k=Math.min(1,ab);let q=.80+(f-.5)*.26+(g-.5)*.12-riss*.07;const l=[q,q*.985,q*.95],m=[.60+g*.16,.52+g*.14,.42+g*.1];return[...l.map((c,i)=>c+(m[i]-c)*k),f*.6+g*.35-k*.35-riss*.3];},2.4,.95),
   holz:bild(1024,(u,v)=>{const m=fb(u,v,3,60,2,3),f=fb(u,v,14,260,5,2),l=fb(u,v,2,7,8,3),rs=fb(u,v,2,70,12,2),ri=rs<.24?(.24-rs)*3.2:0,q=.62+(m-.5)*.30+(f-.5)*.26+(l-.5)*.26-Math.min(.26,ri);return[q,q*.965,q*.915,m*.5+f*.4-ri*.8];},2.6,.9),
   stein:bild(1024,(u,v)=>{const w=fb(u,v,9,9,2,3)-.5,[a,b,t]=voro(u+w*.02,v+w*.016,7,5,11),n=fb(u,v,34,34,7,4),g=fb(u,v,4,4,31,4),k=Math.min(1,Math.max(0,(b-.05-(n-.5)*.10)/.13)),q=.40+t*.17+(n-.5)*.34+(g-.5)*.16,m=[.47+n*.16,.42+n*.14,.34+n*.12],wa=(t*7%1-.5)*.07;const s=[q*(1.03+wa),q*.96,q*(.84-wa)];return[...s.map((c,i)=>m[i]+(c-m[i])*k),k*(.8-a*.35)+n*.4];},3.2,.94),
@@ -48,6 +48,7 @@ let M,SM;function material(){if(SM)return;M={
   M.fassade=bild(512,(u,v)=>{const g=u*4,G=Math.floor(g),x=g-G,n=fb(u,v,24,24,5,3),b=Math.min(x,1-x)<.085||v<.09||v>.92||(v>.36&&v<.42),f=(G===1||G===2)&&x>.17&&x<.83&&v>.45&&v<.86,d=G%3===0&&Math.abs(x-(G?1-v:v))<.07;if(f)return[.10,.10,.09,.2,.4];if(b||d)return[.30+n*.12,.25+n*.10,.19+n*.08,.7,.9];const q=.72+n*.2;return[q,q*.98,q*.94,.4,.95];},1.6,.95);
   M.fachwand=bild(512,(u,v)=>{const g=u*4,G=Math.floor(g),x=g-G,n=fb(u,v,24,24,5,3),b=Math.min(x,1-x)<.085||v<.09||v>.92||(G%2&&v>.36&&v<.42),d=G%3===0&&Math.abs(x-(G?1-v:v))<.07;if(b||d)return[.30+n*.12,.25+n*.10,.19+n*.08,.7,.9];const q=.72+n*.2;return[q,q*.98,q*.94,.4,.95];},1.6,.95);
   M.stroh=bild(512,(u,v)=>{const h=fb(u,v,90,5,2,3),f=fb(u,v,200,12,6,2),l=fb(u,v,3,3,9,4),s=(v*3)%1,q=.42+(h-.5)*.34+(f-.5)*.30+(l-.5)*.24-(s<.1?.08:0);return[q*1.05,q*.93,q*.66,h*.6+f*.6];},2.6,.97);
+  Object.assign(M,EIGEN);   // Zusatzmodule (haus_antike.js) ersetzen Schichten, die ihre Epoche nicht braucht
   ARR=stapel(M);SM=stadtMat();
   M.pf=new THREE.MeshBasicMaterial({color:0x4d5a62,transparent:true,opacity:.42,depthWrite:false});}
 const MASS={fassade:4.32,fachwand:4.32,stroh:2.2,putz:2.6,holz:1.1,stein:2.1,ziegel:1,pflaster:3.2,erde:3,stoff:1.2,glas:1};
@@ -246,16 +247,17 @@ function viertel(S){material();B={};sd=77;RAUCH.length=0;const HL=[],P=['#d8ccb2
 /* Stufe je Haus: Wechsel mit Spielraum, dann 0,45 s überblenden; steht die Kamera, ist das Bild immer ganz */
 const stufe=(q,d,dt)=>{if(q.a<0||q.a==null){q.a=q.n=d<32?0:d<84?1:2;q.u=1;return;}if(q.u>=1){const n=q.a===0?(d>88?2:d>34?1:0):q.a===1?(d<30?0:d>88?2:1):(d<30?0:d<80?1:2);if(n!==q.a){q.n=n;q.u=0;}}if(q.u<1){q.u+=dt/.45;if(q.u>=1){q.a=q.n;q.u=1;}}};
 /* ===== Stadt der Schlacht: Musterhäuser als Instanzen. L = [{x,y,z,ry,b,t,h,c:[r,g,b],brand}], Mitte des Grundrisses, Front nach +z ===== */
-function stadt(L,Z){material();const W1=[1,1,1],D=[1,.92,.86],mu=[],o0=i=>({putz:W1,holz:HD[i%4],laden:LADEN[(i*3+1)%4],dach:D,muster:i%3,tuer:i%2?'r':'l',vor:.30,offen:i%4===0,steil:1.32+.05*(i%4)}),ware=[i=>korb(0,0,lin(i%2?'#9c3b2a':'#7f8a3c'),0,.62),i=>kugel('putz',0,.08,0,.11,lin('#b57e45'),.6),i=>rohr('holz',.06,.05,.2,9,lin('#a5673f'),0,.035)];
+function stadt(L,Z,eigen){material();const W1=[1,1,1],D=[1,.92,.86],mu=[],o0=i=>({putz:W1,holz:HD[i%4],laden:LADEN[(i*3+1)%4],dach:D,muster:i%3,tuer:i%2?'r':'l',vor:.30,offen:i%4===0,steil:1.32+.05*(i%4)}),ware=[i=>korb(0,0,lin(i%2?'#9c3b2a':'#7f8a3c'),0,.62),i=>kugel('putz',0,.08,0,.11,lin('#b57e45'),.6),i=>rohr('holz',.06,.05,.2,9,lin('#a5673f'),0,.035)];
   /* w, Obergeschosse, Tiefe, Sonderformen */
+  if(eigen)eigen.bau(mu);else{
   [[4.3,0,4.3,{stroh:1,dach:[1,.94,.8],steil:1.2,eg:2.3}],[5.2,0,4.8,{eg:2.35,steil:1.25}],[6.0,0,5.6,{stroh:1,dach:[1,.94,.8],steil:1.2,eg:2.4}],
    [5.0,1,6.4,{luke:1}],[5.4,1,6.6,{traufe:1,gaube:[.5]}],[6.0,1,6.6,{steinEG:1,knagge:1}],[6.6,1,6.6,{luke:1,laden_eg:1}],[7.2,1,6.8,{traufe:1,gaube:[.3,.7],steinEG:1}],[7.8,1,6.8,{laden_eg:1}],
    [5.0,2,6.4,{steinEG:1}],[5.5,2,6.6,{luke:1,knagge:1}],[6.0,2,6.6,{laden_eg:1,steinEG:1}],[6.6,2,6.6,{luke:1}],[7.0,2,6.8,{stein:1,stufen:1,steinEG:1,vor:0,laden_eg:1}],[7.4,2,6.8,{traufe:1,gaube:[.25,.5,.75]}],[8.0,2,6.8,{laden_eg:1,steinEG:1,knagge:1}]].forEach(([w,g,d,x],i)=>{const o={...o0(i),...x,ware:ware[i%3]};if(x.stein)o.putz=[.80,.76,.68];const G=[];for(let q=0;q<3;q++){DET=q;sd=500+i*7919;B={};W=0;RAUCH.length=0;wo(-w/2,0,d/2,0,()=>haus(w,d,g,o));if(q===0&&g){sd=90+i;if(i%2)fass(-w/2+.5,d/2+.6,.9);if(i%3===0)kiste(w/2-.6,d/2+.55,.55,.45,.2);if(i%3===1)sack(w/2-.5,d/2+.55,.65);if(i%4===2)scheite(-w/2+.3,d/2+.35,1.4,.9,0);}const m=netz();G.push(m.geometry);}DET=0;mu.push({w,g,d,G,H:(o.eg||2.75)+g*2.6});});
   const kir=[];for(let q=0;q<3;q++){DET=q;sd=31;B={};kirche();kir.push(netz().geometry);}DET=0;RAUCH.length=0;
-  mu.push({w:1,g:9,d:1,G:kir,k:1});
-  const N=L.length,wahlM=L.map((h,i)=>{if(h.kirche)return mu.length-1;const g=h.h>7.2?2:h.h>4.9?1:0;let best=0,bw=9e9;mu.forEach((m,k)=>{if(m.g!==g)return;const e=Math.abs(m.w-h.b)+ht(i,k,5)*.9;if(e<bw){bw=e;best=k;}});return best;}),
+  mu.push({w:1,g:9,d:1,G:kir,k:1});}
+  const N=L.length,wahlM=L.map(eigen?(h,i)=>eigen.wahl(h,i,mu):(h,i)=>{if(h.kirche)return mu.length-1;const g=h.h>7.2?2:h.h>4.9?1:0;let best=0,bw=9e9;mu.forEach((m,k)=>{if(m.g!==g)return;const e=Math.abs(m.w-h.b)+ht(i,k,5)*.9;if(e<bw){bw=e;best=k;}});return best;}),
     MA=[stadtMat(0,1,Z),stadtMat(0,2,Z)],grp=mu.map((m,k)=>{const n=wahlM.filter(q=>q===k).length;if(!n)return null;return[0,1].map(b=>m.G.map(g0=>{const g=new THREE.BufferGeometry();for(const a in g0.attributes)g.setAttribute(a,g0.attributes[a]);const iT=new THREE.InstancedBufferAttribute(new Float32Array(n*4),4);iT.setUsage(THREE.DynamicDrawUsage);g.setAttribute('iT',iT);const im=new THREE.InstancedMesh(g,MA[b],n);im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);im.frustumCulled=false;im.count=0;im.visible=false;im.castShadow=im.receiveShadow=true;return im;}));}),
-    M4=L.map((h,i)=>{const m=mu[wahlM[i]],s=m.k?[h.s||1,h.s||1,h.s||1]:[h.b/m.w,.96+ht(i,2,7)*.09,h.t/m.d];return new THREE.Matrix4().compose(new THREE.Vector3(h.x,h.y,h.z),new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),h.ry),new THREE.Vector3(...s));}),meshes=[];
+    M4=L.map((h,i)=>{const m=mu[wahlM[i]],s=m.k?[h.s||1,h.s||1,h.s||1]:[h.b/m.w,(.96+ht(i,2,7)*.09)*(h.yk||1),h.t/m.d];return new THREE.Matrix4().compose(new THREE.Vector3(h.x,h.y,h.z),new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),h.ry),new THREE.Vector3(...s));}),meshes=[];
   for(const G of grp)if(G)for(const b of G)meshes.push(...b);
   let lx=1e9,ly=0,lz=0,lk=0,akt=false,t0=0;const Q=L.map(()=>({a:-1,n:0,u:1})),S={meshes,mat:MA,det:1,n:N,dreiecke:0,
     tick(C){const p=C.position,k=45/C.fov*this.det,jt=performance.now(),dt=Math.min(.1,(jt-t0)/1000);t0=jt;if(!akt&&Math.hypot(p.x-lx,p.y-ly,p.z-lz)<.35&&Math.abs(k-lk)<.01)return;lx=p.x;ly=p.y;lz=p.z;lk=k;akt=false;for(const m of meshes)m.count=0;
@@ -264,5 +266,8 @@ function stadt(L,Z){material();const W1=[1,1,1],D=[1,.92,.86],mu=[],o0=i=>({putz
       let D2=0;for(const m of meshes){m.visible=m.count>0;if(m.count){m.instanceMatrix.needsUpdate=true;m.geometry.attributes.iT.needsUpdate=true;D2+=m.count*m.geometry.attributes.position.count/3;}}this.dreiecke=D2;},
     weg(){for(const m of meshes)m.geometry.dispose();for(const m of MA)m.dispose();}};
   return S;}
-return{strasse,haus,viertel,stadt,get stapel(){return ARR;}};})();
+/* Werkzeug für Zusatzmodule: dieselben Sammler, Bilder und dasselbe Material */
+const kit={q4,kasten,rohr,balken,wo,rein,mal,lin,UV,UVP,MASS,EIGEN,LAG,z,zw,wahl,ht,vn,fb,voro,material,netz,
+  get DET(){return DET;},set DET(v){DET=v;},set sd(v){sd=v;},set W(v){W=v;},set NS(v){NS=v;},leer(){B={};}};
+return{strasse,haus,viertel,stadt,kit,get stapel(){return ARR;}};})();
 if(typeof module!=='undefined')module.exports=HAUS;
