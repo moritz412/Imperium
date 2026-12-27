@@ -670,4 +670,7 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - Viertel für Rom auf der Stadtseite, Kartenstädte feiner. viertel_t: 31 Prüfungen bestanden, die letzte (Konsolenfehler am Ende) wegen Zeitlimit nicht getestet. Echtes iPad nicht getestet.
 
 ## v453
-- Stundenglas (uhrPunkt, UHR_P: höchstens zwei Punkte je Runde), Animation aus ag-anim (Fußgleiten Gehen 20,0 auf 0,1 cm je Schritt), Startmenü-Blitzer behoben. Tode, Pike, Kamel und Elefant im Spiel noch nicht angesehen. Echtes iPad nicht getestet.
+- Stundenglas (uhrPunkt, UHR_P: höchstens zwei Punkte je Runde), Animation aus ag-anim (Fußgleiten Gehen 20,0 auf 0,1 cm je Schritt), Startmenü-Blitzer behoben. Tode, Pike, Kamel und Elefant im Spiel noch nicht angesehen. Echtes iPad nicht getestet.## v453
+- Stundenglas, Fußfestigkeit, Startmenü. Smoke 4/4, Welt 7/7, Front 7/7, Leiste 13/13 (GitHub-Rechner). Echtes iPad nicht getestet.
+## v454
+- Gegner mit Charakter, Geheimaufträge, Geschütze von Anfang an. Smoke 4/4, Welt 7/7, Wesen 21/21, Geheim 16/16, Tor 5/5, Leiste 13/13, Tisch 12/12, Viertel 32/32 (GitHub-Rechner). Schalter WESEN_AN. Echtes iPad nicht getestet.
