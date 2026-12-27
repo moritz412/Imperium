@@ -8,7 +8,7 @@ let DET=0;
 const M4=()=>new THREE.Matrix4(),kl=v=>Math.max(0,Math.min(1,v));
 /* ---------- Bilder ---------- */
 function bilder(bau){
-  K.NS=256;   // halbe Auflösung: ein Viertel Grafikspeicher (das iPad hat am 27.12. den Speicher verloren)
+  K.antik=1;K.NS=256;   // halbe Auflösung: ein Viertel Grafikspeicher (das iPad hat am 27.12. den Speicher verloren)
   /* Tegula und Imbrex: 2 m im Geviert, 4 Bahnen zu 0,5 m, 4 Lagen; v läuft von der Traufe zum First */
   K.EIGEN.ziegel={st:3.4,rau:.86,fn:(u,v)=>{const x=u*4,X=Math.floor(x+.5),dx=Math.abs(x-X),im=dx<.16?Math.sqrt(1-(dx/.16)**2):0,y=v*4+(im?.12:0),Y=Math.floor(y),ry=y-Y,xx=Math.floor(x),
     t=im?ht(((X%4)+4)%4,((Y%4)+4)%4,71):ht(xx%4,((Y%4)+4)%4,3),t2=ht(xx%4,((Y%4)+4)%4,9),n=fb(u,v,40,40,4,3),fl=fb(u,v,3,3,11,4),mo=kl((fl-.60)*3.2)*(.35+n);

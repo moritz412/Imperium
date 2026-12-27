@@ -677,3 +677,24 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 ## v455
 - Belagerung nach iPad-Test, Burg in der Freien Schlacht, Schlachtoberfläche. Smoke 4/4, Welt 7/7, Front 7/7, Orte 20/20, Sturm 7/7, Burg 19/19, Freie Burg 7/7, Leiste 13/13, Oberfläche 20/20, Tor 5/5 (GitHub-Rechner).
 - Sturm Computer gegen Computer, 72 Schlachten je Stand, Verteidiger um 30 bis 50 % geschwächt: Angreifer gewinnt 55 statt 64, mittlere Dauer rund 6 statt 4 Minuten. Echtes iPad nicht getestet.
+## v456
+- Stadt dicht bebaut (Teil 1), Lagebericht. Smoke 4/4, Welt 7/7, Front 7/7, Orte 20/20, Sturm 7/7, Burg 19/19, Freie Burg 7/7, Leiste 13/13, Bote 7/7, Wesen 21/21 (GitHub-Rechner). Echtes iPad nicht getestet.
+## v457
+- Goldene Wörter. Smoke 4/4, Leiste 13/13, Gold 5/5 (GitHub-Rechner). Echtes iPad nicht getestet.
+
+## v458 (28.12.) Kriegsziele
+Bei der Kriegserklärung wählt der Spieler eins von drei Zielen (Ort nehmen, Tribut erzwingen, Macht brechen). Ist es erreicht, bietet der Gegner Frieden an. Die KI setzt sich ebenfalls Ziele (`kzSetzen`, `kzOk`, `kzRunde`, Schalter `KZ_AN`).
+Messung KI gegen KI, 6 Saaten, 50 Runden, ohne → mit: Kriege je 10 Runden 10,6 → 11,0; Frieden 13,4 → 15,1; Reiche am Ende 37,8 → 37,8; Angriffe auf Rom 8,3 → 5,7. Kleine Stichprobe.
+Tests: kz_t 6/6, smoke, welt_t 7/7, wesen_t 21/21, leiste_t 13/13, tisch_t 12/12, geheim_t 16/16. Echtes iPad nicht getestet.
+
+## v459 (28.12.) Viertel über die Epochen, große Schlachtstädte
+- Viertel veralten (8 Runden Frist, dann bis 60 %), Erneuern, je Epoche ein Wahrzeichen je Provinzhauptstadt, wandernder Bedarf, Handwerk deckt 70 % der Ansprüche der eigenen Stadt. Regeln und Messung: `regeln_viertel.md`.
+- Freie Schlacht „Ort“: Klein, Stadt (~210×165 m), Großstadt (~295×220 m) mit Umland. Grafikspeicher Großstadt 411 bis 424 MB (Software-Grafik), klein 369 bis 382 MB. Standard bleibt Klein.
+- Offen: In der Großstadt gewinnt die angreifende KI nur 5 von 16; Umland fehlt noch für Neuzeit, China, Orient, Holzstädte.
+- Tests: smoke 4/4, welt 7/7, epochen 30/30, viertel 32/32, frei_gross 10/10, frei_burg 7/7, orte 20/20, sturm 7/7, stadt 9/9, front 7/7, leiste 12/13 (Erwartung danach von fünf auf sechs Kacheln angepasst). Echtes iPad nicht getestet.
+- `dev/tools/sprecher_liste.js` sammelt Schlüssel und Text aller Sprecherzeilen: 561 von 715 Clips zugeordnet, 150 Ratszeilen liegen nur auf dem PC.
+
+## v460 (28.12.) Schlacht-Balance, Narben der Schlacht
+- Balance (KI gegen KI, 24 Schlachten je Epoche, vorher → jetzt): Dauer 130–189 → 212–269 s (Ziel 360–600 verfehlt); Verlierer Tote ohne Verfolgung 22–28 → 30–44 %; Sieger 18–24 → 19–34 % (Ziel 10–20 verfehlt); Speer gegen Speer wankt nach 39 → 83 s; Blide 2,2 → 3,6–3,9 Tote je Volltreffer; Umstellte vernichtet 0 → 100 %; Fliehende von Reitern getötet 31 → 79 %. Sturm behält die alten Nahkampfwerte. Bestandsaufnahme aller Gefechte: `simulation_stand.md`.
+- Narben (`NB_AN`, nbMerken, nbRunde): Mauerschaden P.ms (Bresche 0,8, Tor 0,5; heilt 0,1 je Runde, nicht bei Belagerung; schwächt die Verteidigung bis 24 %), 20 % der Gefallenen des Siegers kehren nach drei Runden zurück, geschlagene Einheiten mit über 50 % Ausfall drei Runden −8 Mut. Nur selbst geschlagene Schlachten, nicht berechnete.
+- Tests: smoke 4/4, welt 7/7, nb 11/11, eschlacht_integ ohne Fehler, kessel 5/5, front 7/7, orte 20/20, sturm 7/7, burg 19/19, leiste 13/13, epochen 30/30. Echtes iPad nicht getestet.

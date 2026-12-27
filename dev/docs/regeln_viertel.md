@@ -1,6 +1,6 @@
 # Regeln: Vier Viertel und Provinzhauptstadt (Schritt 2, Probe für Rom)
 
-Stand 27.12.2026 · Code: `dev/imperium.html`, Block „Viertel 2“ (v446) · Schalter `VQ_SCHALTER`, steht auf **AUS**
+Stand 27.12.2026 · Code: `dev/imperium.html`, Block „Viertel 2“ (v446) · Schalter `VQ_SCHALTER`, steht auf **AN** · Ergänzung „Über fünf Epochen“ siehe unten
 
 Grundlage: `konzept_gesamt_bau.md` und `konzept_stadt_belagerung.md` („Wo wird überhaupt belagert“, „Die Hauptstadt ist das Herz der Wirtschaft“).
 Alle Zahlen sind Startwerte. Was gemessen ist, steht unter „Messung“. Das echte iPad ist nicht getestet.
@@ -63,6 +63,8 @@ In trockenen Gegenden steht statt der Straßenstation die Karawanserei. Der Mark
 Die Namen der Viertel wechseln mit der Epoche (Forum, Marktplatz, Handelsplatz …).
 
 ### Braucht, bringt, belastet
+
+Die Spalte „braucht“ gilt so für die Antike. Danach wandert der Bedarf, siehe „Über fünf Epochen“.
 
 „Bringt“ ist der eigene Vorteil des Viertels, zusätzlich zu den Gebäuden darunter. Er zählt je Stufe und wird mit der Kraft malgenommen. „Belastet“ zählt je Stufe und immer.
 
@@ -158,7 +160,7 @@ Gebäudepreise mal 0,85 wie bei v341, mindestens 40 Gold. Dauer: längstes Gebä
 | **Rom erobert eine fremde Hauptstadt** | Für das fremde Volk ändert sich nichts (Regel gilt nur für Rom). Rom bekommt Anteile nur von Nebenorten, die es selbst hält |
 | **Eroberter Ort** | Viertel werden aus den Grundgebäuden gelesen: je vorhandenes Grundgebäude Stufe I ohne Richtung, bis die Ortsgröße erschöpft ist |
 | **Verlorener Ort** | Wahl und Beiname sind weg, das Umland der Region verliert die Hälfte seines Ausbaus (wie v341) |
-| **Epochenwechsel** | Viertel gelten als veraltet. „Erneuern“ bringt die Gebäude auf den Stand der Zeit, Stufe und Richtung bleiben |
+| **Epochenwechsel** | Viertel gelten als veraltet und verlieren nach 8 Runden an Kraft, siehe „Über fünf Epochen“. „Erneuern“ bringt die Gebäude auf den Stand der Zeit, Stufe und Richtung bleiben |
 | **Umwidmen** | Andere Richtung bei gleicher Stufe. Kostet die neuen Gebäude, dauert mindestens 3 Runden, in denen das Viertel nichts bringt. Gebäude der alten Richtung, die sonst niemand braucht, weichen am Ende. Der Beiname ist weg, bis die neue Richtung steht |
 | **Ort schrumpft** | Vorhandene Stufen bleiben, neue gibt es erst wieder, wenn Platz ist |
 | **Hauptstadt wird Nebenort** | Stufe III zählt als II, die große Mauer bleibt stehen |
@@ -166,6 +168,99 @@ Gebäudepreise mal 0,85 wie bei v341, mindestens 40 Gold. Dauer: längstes Gebä
 | **Ort ohne Rohstoff** | Handwerk läuft, aber nach 3 Runden mit halber Kraft, bis die Region liefert, das Lager gefüllt ist oder das Umland Handwerksland wird |
 | **Kein Weideland, keine Pferde** | Reiter und Schützen wirkt halb. Völker ohne Pferde können die Reiterei ohnehin nicht ausheben |
 | **Alter Spielstand** | Alte Wahl (Herz, Höhe …) wird bei Schalter AN nicht gelesen, die Gebäude bleiben und werden als Stufe I erkannt |
+
+## Über fünf Epochen (27.12.2026)
+
+Gilt wie die Viertel nur für den Spieler Rom im freien Spiel bei Schalter AN. KI, Szenarien und Mehrspieler sind unverändert.
+
+### Veralten
+
+| Runden nach dem Epochenwechsel | Kraft |
+| --- | --- |
+| 1 bis 8 | 100 % |
+| 9 bis 11 / 12 bis 14 / 15 bis 17 | 90 / 80 / 70 % |
+| ab 18 | 60 %, weniger wird es nicht |
+| zusammen mit Mangel | nie unter 50 % |
+| nach dem Erneuern | sofort 100 % |
+
+Die Frist beginnt in alten Spielständen beim ersten Rundenwechsel neu (`P.vo[q].a`). Sie ist länger als die vorgeschlagenen 6 Runden, weil allein die Bauzeit für vier Viertel einer Stadt 5 bis 7 Runden braucht.
+
+### Wahrzeichen (`WZ`, `P.wz`, `P.wb`)
+
+- Eines je Provinzhauptstadt und Epoche, jede Art nur einmal im Reich. Voraussetzung: eines der genannten Viertel hat Stufe II.
+- Eigene Bauleute: Der Bau läuft neben dem Viertelbau. Abbruch wie bei den Vierteln.
+- Preis 360 / 520 / 700 / 900 / 1.100 Gold je Epoche plus Stein und Holz, 5 / 6 / 7 / 7 / 6 Runden.
+- Frühere Wahrzeichen wirken zu 60, 50, dann 40 %, ihre Last sinkt mit.
+- Fällt die Stadt, ist das Wahrzeichen verloren. Eine frühere Provinzhauptstadt behält ihres, die Provinz hat damit gewählt.
+
+| Epoche | Wahrzeichen | braucht II | bringt | belastet |
+| --- | --- | --- | --- | --- |
+| Antike | Amphitheater | Geist | Ordnung +1,5, Nebenorte +0,5 | 2 Gold |
+| | Aquädukt | Markt oder Handwerk | Wachstum +1,5 je Runde | 1,5 Gold |
+| | Zeughaus | Heer | Ausheben 8 % billiger, Garnison +15 % | 1,5 Gold |
+| Völkerwanderung | Klosterschule | Geist | Forschung +3, Ordnung +0,5 | 2 Gold |
+| | Pfalz | Heer | Ordnung der Nebenorte +1, Garnison +10 % | 2,5 Gold |
+| | Münze | Markt oder Handwerk | Anteil der Nebenorte +10 Punkte, Steuern +3 % | Ordnung −0,4 |
+| Mittelalter | Dom | Geist | Ordnung +2,5, Nebenorte +0,5 | 3 Gold |
+| | Universität | Geist oder Markt | Forschung +5 | Ordnung −0,6 |
+| | Zunfthalle | Handwerk oder Markt | Mangel schadet 3 Runden später, Steuern +3 % | Ordnung −0,4 |
+| Frühe Neuzeit | Börse | Markt | Anteil der Nebenorte +15 Punkte, +3 Gold | Ordnung −0,6 |
+| | Werft (Küste) | Handwerk oder Markt | Steuern +5 %, Garnison +10 % | Ordnung −0,4 |
+| | Akademie (Binnenland) | Geist | Forschung +4, Erneuern 25 % billiger | 3 Gold |
+| | Arsenal | Heer oder Handwerk | Ausheben 12 % billiger, Garnison +20 % | 3 Gold |
+| Napoleon | Fabrik | Handwerk | Werkzeug +2 je Runde, Steuern +5 % | Ordnung −0,8 |
+| | Kriegsschule | Heer | neue Truppen mit 150 Erfahrung, Ausheben 5 % billiger | 3 Gold |
+| | Museum | Geist oder Markt | ältere Wahrzeichen der Stadt wirken voll, Ordnung +1 | 3 Gold |
+
+Abgrenzung: Großbauten (`WONDERS`) gibt es einmal auf der Welt, sie wirken im ganzen Reich. Festungswerke dienen der Belagerung. Einzelgebäude werden in Hauptorten nicht mehr gebaut. „Kriegsschule“ statt Kaserne, weil das Heerviertel dort schon eine Kaserne baut.
+
+### Bedarf ab Stufe II
+
+| Viertel | Antike | Völkerwanderung | Mittelalter | Frühe Neuzeit | Napoleon |
+| --- | --- | --- | --- | --- | --- |
+| Fernhandel (dazu Handelspartner) | Straße | Salz | Salz | Kolonialwaren | Kolonialwaren |
+| Volksmarkt (dazu Nahrung) | Straße | Wein, Bier oder Met | ebenso | ebenso | Kolonialwaren |
+| Güter (dazu Werkzeug) | Rohstoffe | Rohstoffe | Rohstoffe | Wolle | Kohle |
+| Waffen | Rohstoffe, Werkzeug | ebenso | Rohstoffe, Metall | Metall, Schießpulver | Kohle, Eisen oder Metall |
+| Fußvolk | Nahrung, Waffen | ebenso | ebenso | Nahrung, Schießpulver | Tuch, Schießpulver |
+| Reiter und Schützen | Nahrung, Pferde | ebenso | ebenso | ebenso | Tuch, Pferde |
+| Glaube (III dazu Luxuswaren) | Schreibstoff | Honig und Wachs | Glas oder Weihrauch | ebenso | ebenso |
+| Wissen (III dazu Luxuswaren) | Schreibstoff | ebenso | ebenso | Papier | Papier |
+
+Zwei Wege wie bisher: Handel oder passendes Umland. Handelsland deckt Salz und Kolonialwaren, Kornland Nahrung und Getränke, Bergland Rohstoffe, Metall, Werkzeug, Wolle, Kohle, Eisen und Tuch, Grenzland Waffen und Schießpulver, Tempelland Schreibstoff, Honig, Glas und Papier. Neu: Handelspartner liefern, was einem Viertel fehlt, von selbst mit (`vqWaren`). Vorher kauften sie nur, was schon verbraucht wurde.
+
+### Wachstum
+
+Ursache des Stillstands: Marktflecken brauchen Tuch und Geschirr. Roma hat von Beginn an Heer I und Geist I, mit dem dritten Viertel ist der Ort voll. Handwerk II (Weberei und Töpferei) war deshalb vor der Stadt nur möglich, wenn der Spieler nichts anderes baute.
+
+| Regel | Wert |
+| --- | --- |
+| Handwerk versorgt seine Stadt | je Stufe die Ansprüche einer Ortsgröße (I Marktflecken, II Stadt, III Großstadt) zu 70 %, mal Kraft; ohne Fern- und Kolonialwaren |
+| Satt, aber ohne Waren | wächst mit 20 % des Tempos statt zu schrumpfen |
+| Tempo der Hauptorte bei guter Versorgung | Marktflecken und Stadt halb, Großstadt anderthalbfach |
+
+Die Kosten des Aufstiegs (`LVL_UP`) sind unverändert. Fehlende Waren werden wie bisher als Zukauf in Gold bezahlt.
+
+### Messung „Über fünf Epochen“
+
+Skript `viertel_mess.js` mit `PLAN=zug HANDEL=2 FOLGE=handwerk,geist,markt,heer`, vorher = v452, Prüfrechner ohne Grafikkarte, nicht auf dem iPad. Steuern je Runde, Mittel der Saaten, in denen Rom noch lebt.
+
+| Runde | Frieden, 8 Saaten: vorher → neu | mit KI, 14 Saaten: vorher → neu | mit KI, 8 Saaten lang: vorher → neu |
+| --- | --- | --- | --- |
+| 11 | 53 → 64 | 83 → 82 | 70 → 80 |
+| 31 | 69 → 83 | 133 → 125 | 158 → 170 |
+| 51 | 75 → 138 | 198 → 214 | 277 → 281 |
+| 71 | 82 → 162 | 309 → 438 | 493 → 470 |
+| 111 | 90 → 235 | | 926 → 798 |
+| 171 | 122 → 315 | | 1.070 → 1.563 |
+
+- **Frieden:** Roma blieb vorher in allen Saaten 175 Runden Marktflecken. Jetzt Stadt in Runde 35 (alle 8), Großstadt in Runde 86 bis 156 (7 von 8), Metropole einmal in Runde 173. Ohne Handwerk Stadt in Runde 57 bis 68, Großstadt ab Runde 126 (gemessen vor der letzten Änderung am Tempo der Großstadt).
+- **Mit KI, lang:** Stadt in Runde 27 bis 65, Großstadt meist 71 bis 109 (einmal 171), Metropole in 4 von 8 Läufen in Runde 111 bis 176. Vorher ähnlich weit, der Stillstand traf vor allem ruhige Partien.
+- **Mit KI streut alles stark.** Ein früherer Lauf der 14 Saaten mit fast gleichen Regeln ergab in Runde 71 nur 338 statt 438. Rom ging in 2 von 14 Läufen unter, vorher in 1 von 14; lang in 3 von 8, vorher in 2 von 8. Daraus lässt sich nichts Sicheres ableiten.
+- **Nie erneuern** (Frieden): Forschung in Runde 171 36 statt 45. Bei den Steuern kein klarer Unterschied, zu wenige überlebende Läufe.
+- **Erneuern der Provinzhauptstädte** kostet je Stadt 130 bis 380 Gold (Völkerwanderung), später 170 bis 840 Gold. Aus Kasse und laufendem Überschuss war das rechnerisch in 42 von 58 Fällen in 8 Runden zu schaffen, mit KI in 23 von 27. Es reicht nicht, wenn ein Reich mit leerer Kasse und Verlust in die Epoche geht.
+- **Mangel** mit KI: Werkzeug, Papier und Kolonialwaren fehlen zeitweise bei je 5 bis 20 % der Viertel. Ohne KI-Züge fehlt Werkzeug fast immer, weil dann niemand welches herstellt.
+- **Aufstieg** mit leerem Lager: Stadt 210 Gold (Antike), Großstadt 1.073 (Mittelalter), Metropole 2.724 (Frühe Neuzeit).
 
 ## Was aus den alten Teilen wird (bei Schalter AN)
 
