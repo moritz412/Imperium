@@ -52,4 +52,14 @@
 - Besondere Orte: Flut, abziehendes Lager, Vorhof als Falle: Ideen aus der Recherche zu Südostasien, der Steppe und China.
 
 ## Zuletzt erledigt
+- **v448 (erledigt):** Antike Stadt in der neuen Bauweise, 39 Musterhäuser je nach Kultur der Verteidiger. Nah +66 Zeichenaufrufe, +70.000 Dreiecke (Cloud). Echtes iPad nicht getestet.
+- **v447 (erledigt):** iPad verlor in Schlachten den Grafikspeicher (Stadt, und beim Eintreffen der Geschütze): Cloud-Messung mit iPad-Kennung Renderpuffer 179 auf 115 MB, Zeichenflächen 151 auf 70 MB, Figurenbilder frei, Geschütze treffen ohne Speichersprung ein. Echtes iPad nicht getestet.
+- **v446 (erledigt):** Stadtseite zeigt Stände und größtes Problem (Baukonzept Schritt 1, Teil 1). Vorschau vor dem Bau folgt mit den Viertel-Regeln.
 - **v445 (erledigt):** Häuser aus Bauteilen (HAUS, proto/haus.js, tools/sync_haus.py) in der umkämpften Stadt des Mittelalters, Musterhäuser als Instanzen, Kirchen neu; Vergleich alt über ?haus=alt.
+
+## Stand 27.12. 12:55 (falls das Limit greift)
+- Agenten in eigenen Worktrees `/home/claude/wt/ag-*` (Zweige ag-mauer, ag-antike, ag-burg, ag-karte, ag-effekte, ag-licht, ag-viertel, ag-kampf). Regeln dafür: `dev/tools/cloud/` und `/home/claude/ag/AUFTRAG.md`. Nichts davon ist zusammengeführt.
+- Prüfberichte: `docs/review_2712/` (Medien, Grafik fertig; Kampagne, Animation, Oberfläche offen, landen in `/home/claude/ag/review/`). Daraus Defizitliste bauen.
+- Entscheidungen Moritz: `docs/entscheidungen_2712.md`.
+- In `imperium.html` unveröffentlicht: Stadtseite mit Ständen und größtem Problem (`staende`, `stadtProblem`, `.sts`, `.stpr`). Syntax geprüft, im Bild noch nicht.
+- iPad Pro Probeviertel: im Schnitt 72, an schweren Stellen 48 Bilder je Sekunde. Dächer zu einheitlich, Kirche zu grob, Schattenseiten zu dunkel.

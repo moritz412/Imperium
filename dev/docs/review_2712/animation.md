@@ -22,7 +22,7 @@ Nichts am Spiel geändert. Echtes iPad nicht getestet. Keine Bildraten gemessen.
 3. **Überblendung mischt Matrizen linear.** [Code] Bei großen Unterschieden zwischen zwei Haltungen schrumpfen und scheren Glieder in der Mitte der Blende (bei 90° Unterschied auf rund 70 % Länge). Betroffen: Stand → Tod, Lanze gesenkt (41 cm Abstand zur Reithaltung), Parade (23 cm), Stand → Schlag (16 cm) [Daten]. Blende ist fest 0,2 s und linear, auch für Treffer und Tod. [Bild: nicht geprüft]
 4. **Es gibt nur einen Gang und einen Lauf für alle Menschen.** [Daten] `gehen_b` ist `gehen` um 26 % der Phase verschoben, `laufen_b` ebenso; `sturm`, `vorgehen`, `fliehen`, `hinken` nutzen dieselben Beine. In `vorgehen` und `sturm` sind die Arme praktisch eingefroren (Handweg 2–6 cm, Schulterdrehung 8–12° statt 23–44° beim freien Gehen/Laufen, keine Gegenbewegung zur Hüfte mehr). Das ist der Kern von „wirkt steif“: unten läuft ein Mensch, oben steht eine Statue. [Strich] bestätigt: Oberkörper in allen 8 Bildern deckungsgleich.
 5. **Angriffe ohne Schritt, Pikenstoß fast ohne Bewegung.** [Daten] Alle Hiebe: Füße bewegen sich 1–5 cm, die Hüfte fährt 26–50 cm vor und zurück – ein Vorbeugen auf der Stelle, immer symmetrisch hin und zurück in 0,8 s. `sarissa_stoss`: Hand höchstens 1,2 m/s, Hüfte 0 cm (ein Speerstoß erreicht hier 9 m/s). Im Schwert-Paket ist `stoss_speer` ein reiner Armclip (Hüfte 0 cm, 3,1 m/s). Wirkung: Phalanx und Pikenblock wirken im Kampf unbeteiligt.
-6. **Schuss ohne Auslösen und Rückstoß.** [Daten/Strich] Bogen: um den Abschuss (72 % des Clips) bewegt sich die Zughand 0–1,2 m/s, kein Vorschnellen des Bogenarms, Schulter 0,1 cm. Muskete: Schulterhub 1,3 cm, Kopf 5 cm, im Strichbild über 0,8 s deckungsgleich – kein Rückstoß, kein Wegdrehen. Wirkung: Salven sehen aus wie Standbilder mit Rauch.
+6. **Schuss ohne Auslösen und Rückstoß.** [Daten/Strich] Bogen: um den Abschuss (72 % des Clips) bewegt sich die Zughand 0–1,2 m/s, kein Vorschnellen des Bogenarms, Schulter 0,1 cm. Muskete: Schulterhub 1,3 cm, Kopf 5 cm. [Bild] `R_schuss.png`: Der Bogenschütze hält den Vollauszug über 0,6 s unbewegt, nach dem Abschuss bleibt die Zughand am Ohr und der Bogenarm starr. Bei der Muskete kippt nur die Waffe für ein einziges Bild (rund 0,12 s) um etwa 10° hoch, der Körper bleibt deckungsgleich. Wirkung: Salven sehen aus wie Standbilder mit Rauch.
 7. **Reiter und Pferd laufen nicht im selben Takt.** [Code/Daten] `reiten` ist eine eigene 0,67-s-Schleife (Hüfte 3 cm, Hände 0,4 m/s) mit eigener Rate `.8+sp*.12`; das Pferd hat 0,5 s (Galopp), 0,7 s (Trab), 1,1 s (Schritt). Die Sattelbahn (`sattelBahn`) hebt und neigt den Sitz mit dem Pferderücken, aber der Reiter federt nicht, lehnt sich im Ansturm nicht vor, die Beine hängen in jeder Gangart gleich. Im Strichbild sind 7 Bilder „reiten“ deckungsgleich. Die Ansichtsseite `figuren_ansicht.html` setzt den Reiter starr auf 0,62 m und zeigt damit nicht, was die Schlacht zeigt.
 8. **Tod und Treffer wirken umgeklappt.** [Strich] `sterben_hinten`: bis 0,42 s leichtes Zurücklehnen, bei 0,58 s stark, bei 0,74 s liegt der Mann flach; kein Einknicken, kein Abstützen, die Füße bleiben fast am Ort. `treffer` (0,47 s): Kopf 23 cm, Hüfte 12 cm, danach exakt zurück in die Ausgangshaltung. Kein gerichteter Treffer (links/rechts/Kopf/Bein). Gut dagegen: Todesrichtung nach Schlagrichtung, weggeschleudert bei Reiterwucht [Code].
 9. **Elefant steif, Kamel ist ein umgerechnetes Pferd.** [Strich/Daten] Elefant: Beine schwingen als fast gerade Stangen, Rüssel und Kopf im Gehen unbewegt, Hub des Fußes 9–15 cm. Kamel nutzt Pferdeknochen und Pferdetakt; ein Kamel geht im **Pass** (beide Beine einer Seite zusammen), hier geht es wie ein Pferd im seitlichen Viertakt und trabt diagonal.
@@ -30,10 +30,33 @@ Nichts am Spiel geändert. Echtes iPad nicht getestet. Keine Bildraten gemessen.
 
 Was gut ist (nicht anfassen): Fußfolge des Pferds stimmt in allen drei Gangarten (Schritt seitlicher Viertakt, Trab diagonal, Galopp mit Schwebephase und Hand links/rechts) [Daten]; Menschengang mit richtiger Gegenbewegung Hüfte/Schulter (Korrelation −0,95) und sauberer Naht; Kampfablauf mit Paaren und Reaktionen; Kosten je Figur niedrig.
 
+## 1a. Was die gerenderten Bilder zusätzlich zeigen [Bild]
+
+Bilder in `/tmp/rv_animation_b/`: `R_gang.png`, `R_hieb.png`, `R_tod.png`, `R_schuss.png`, `R_pike.png`, `R_pferd1.png`, `R_pferd2.png`, `R_ele.png` (Einzelfiguren, Nahstufe, Seitenansicht, 6–8 Bilder im Abstand 80–120 ms) und `s_marsch_0…5.png` (echte Schlacht, Kelten im Anmarsch von vorn, je 100 ms).
+
+- **Schild schwebt vor dem Körper** (`R_gang.png`, gehen): Der Schildarm ist fast gestreckt nach vorn, das Scutum hängt rund eine Unterarmlänge vor dem Mann und bewegt sich über den ganzen Schritt nicht. Getragen wird ein Schild am Körper, Oberkante unter dem Kinn, mit leichtem Pendeln.
+- **Schwert kippt im Gehen im Handgelenk** (`R_gang.png`): in der ersten Schritthälfte zeigt die Klinge schräg nach hinten unten, in der zweiten waagrecht nach vorn. Das wirkt wie ein loses Handgelenk.
+- **Sturm: Oberkörper in allen 8 Bildern gleich** (`R_gang.png`): Schwert quer vor der Brust, Ellbogen nach hinten gestreckt, Schild starr; nur die Beine laufen. Bestätigt Punkt 4.
+- **Anmarsch in der Schlacht** (`s_marsch_0.png` → `s_marsch_3.png`): Beim Wechsel gehen → vorgehen heben alle sichtbaren Männer innerhalb von 0,2–0,3 s gleichzeitig den Schild; bei den vorderen verdeckt er danach das ganze Gesicht. Die Klingen stehen in `vorgehen` waagrecht und im Bild seitlich vom Mann ab statt nach vorn (eine Ansicht, Winkel nicht nachgemessen). Im Gehen hängen die Schwerter schräg vor den Beinen bis knapp über den Boden. Schritte der Männer sind gegeneinander versetzt (gut), Schildhöhe und Schildwinkel dagegen bei allen gleich.
+- **Hieb und Speerstoß** (`R_hieb.png`): lesbar als Ausfall aus dem Stand, Füße bleiben stehen, Schild bleibt an derselben Stelle. Der „Hieb“ `schlag_a` ist im Bild ein waagrechter Stich. Akzeptabel, aber ohne Schritt und ohne Schildarbeit.
+- **Pike im Vorgehen** (`R_pike.png`): Schaft auf Hüfthöhe, Spitze zeigt leicht zum Boden, beide Hände dicht beieinander vor dem Bauch; Oberkörper in allen Bildern gleich. Eine gefällte Pike liegt waagrecht bis leicht steigend, die Hände eine Armlänge auseinander.
+- **Tod nach hinten** (`R_tod.png`): Der Schild klappt mit dem Arm hoch über den Kopf und zeigt seine Rückseite (wirkt riesig). In der Endlage steht der Schwertarm mit der Klinge schräg in die Luft und der Schild hochkant hinter dem Kopf; drei Bilder (0,75–0,99 s) sind gleich. Ein Toter liegt nicht so.
+- **Treffer** (`R_tod.png` oben): zwei Bilder lang schwenkt der Schild nach außen, sonst kaum etwas; aus Spielhöhe vermutlich nicht zu sehen. [vermutet]
+- **Pferd** (`R_pferd1.png`, `R_pferd2.png`): Gelenke beugen in die richtige Richtung, Trab und Schritt sehen stimmig aus. Im Galopp und Ansturm sind in der Sammelphase alle vier Beine zu einem Knäuel unter dem Bauch gefaltet, die Hufe überkreuzen sich – zu stark. Hals und Kopf nicken im Galopp kaum.
+- **Reiter** (gleiche Bilder; hier starr aufgesetzt wie in der Ansichtsseite, also ohne die Sattelbahn der Schlacht): in allen Bildern dieselbe Haltung, aufrecht, Speer senkrecht, Beine gerade nach unten mit gestreckten Füßen. Im Ansturm liegt die Lanze waagrecht richtig, der Mann bleibt aber aufrecht sitzen.
+- **Elefant** (`R_ele.png`): Körper und Proportion gut, Rüssel pendelt leicht; Beine beugen kaum, Schritt sehr kurz.
+
 ## 2. Defizitliste
 
 | Titel | Bereich | Schwere | Aufwand | PC? | Vorschlag |
 |---|---|---|---|---|---|
+| Schild schwebt mit gestrecktem Arm vor dem Mann | Clips (`haltung.py`) | hoch | S | nein | Ellbogen 90°, Schild am Körper, 2–3 cm Pendeln im Schritt |
+| Schwert kippt im Gehen im Handgelenk | Clips | mittel | S | nein | Handgelenk in gehen festlegen, Klinge schräg nach vorn unten |
+| Klinge in `vorgehen` seitlich, Schild verdeckt das Gesicht | Clips | mittel | S | nein | Klinge nach vorn, Schildoberkante auf Augenhöhe |
+| Ganze Front hebt den Schild im selben Augenblick | Schlachtkern | mittel | S | nein | Wechsel je Mann um 0–0,6 s verzögern (`sDelay`) |
+| Endlage im Tod: Arm und Schild stehen hoch | Clips (`boden.py`) | mittel | S | nein | Endlage nachsetzen: Arm auf dem Boden, Schild flach |
+| Pike zeigt zum Boden, Hände zu eng | Clips | mittel | S | nein | waagrecht, Hände 60–80 cm auseinander |
+| Galopp: Beine unter dem Bauch verknäuelt | Gangart-Generator | mittel | S | nein | Beugung in der Sammelphase begrenzen (Vorderfußwurzel −98° → etwa −70°) |
 | `speed` der Gangclips stimmt nicht mit dem Stützfuß | Daten | hoch | S | nein | `speed` aus dem Stützfuß messen und eintragen (Lauf 2,15, Pferd Schritt 1,2, Trab 2,5, Elefant 2,6); sofortiger Gewinn ohne neue Clips |
 | Huf/Fuß nicht am Boden gehalten | Gangart-Generator | hoch | M | nein | Stützphase per IK auf einen Punkt legen, der mit −Tempo nach hinten wandert; Schwungbein als Bogen |
 | Schrittphase geht beim Clipwechsel verloren | Schlachtkern `setClip`, `setClipP` | hoch | S | nein | Gangfamilien (gehen, vorgehen, hinken · laufen, sturm, fliehen · Pferdegänge): Phase anteilig übernehmen |
@@ -113,17 +136,19 @@ Was gut ist (nicht anfassen): Fußfolge des Pferds stimmt in allen drei Gangarte
 | 2–3 | Prüfstand Stufe 1 mit `regeln.js` und Node-Test | Fehler werden messbar, Moritz kann am iPad in Zeitlupe prüfen |
 | 4 | Gangart-Generator mit Fußsperre: Pferd Schritt/Trab neu, Kamel im Pass, Elefant mit 60 % Stütze | Tiere stehen auf dem Boden |
 | 5 | Reiter an Pferdephase koppeln, 3 Reitclips | Reiter sitzt im Pferd statt darauf |
-| 6 | Oberkörper-Schicht für sturm/vorgehen; Pikenstoß, Bogen-Auslösen, Musketen-Rückstoß | Fußvolk wirkt nicht mehr steif |
+| 6 | Schild an den Körper, Handgelenk und Klinge, Endlage im Tod; Oberkörper-Schicht für sturm/vorgehen; Pikenstoß, Bogen-Auslösen, Rückstoß | Fußvolk wirkt nicht mehr steif |
 | 7 | Regeln über alle 20 Pakete, Bilder, iPad-Probe durch Moritz | Abnahme |
 
 Nicht in dieser Woche: Poseneditor (Stufe 2), neue CMU-Gänge, Tode, Quaternion-Blende.
 
 ## 7. Nicht geprüft
 
-- **Gerenderte Bildfolgen:** siehe Nachtrag unten.
+- **Browserläufe:** drei verbraucht. Lauf 1 (Reihenbild) scheiterte an einem Fehler in meinem Skript, ohne Bild. Lauf 2 (Schlacht) lieferte 6 Marschbilder, dann lief die Zeit ab (rund 37 s je Bild bei voller Warteschlange): **Reiter im Galopp in der Schlacht, Nahkampf in der Schlacht und Schützen in der Schlacht habe ich nicht im Bild gesehen.** Lauf 3 (Reihenbild, berichtigt) lieferte 14 Bildfolgen einzelner Figuren.
+- Reitersitz mit Sattelbahn, wie ihn die Schlacht zeigt; Kamel im Bild; Trefferreaktion und Sterben im Gedränge; Einfrieren beim Zustandswechsel und Schrumpfen in der Blende im Bild (nur aus dem Code abgeleitet).
 - Echtes iPad, Bildraten, Kosten des Shaders auf dem Gerät.
-- Waffenwinkel und Griff am gerenderten Netz (Waffe ist Teil des Netzes, nicht des Skeletts; im Strichbild nicht sichtbar). `griff.py`/`haltung.py` nur überflogen.
-- Schildhaltung, Blickrichtung zum Gegner im Gefecht, Synchronität ganzer Einheiten im Bild.
+- Waffenwinkel und Griff nachgemessen (nur im Bild beurteilt). `griff.py`/`haltung.py` nur überflogen.
 - Lizenztext von CMU online; andere freie Datensätze.
 - Kartenfiguren im Bild.
 - Die Messung des Stützfußes nutzt das Fußgelenk und eine Höhenschwelle; Werte auf etwa ±10 % genau.
+
+Hilfsdateien: `/tmp/rv_animation_mess.py` (Messung), `/tmp/rv_animation_strich.py` (Strichbilder), `/tmp/rv_animation_reihe.js`, `/tmp/rv_animation_schlacht.js`, Bilder in `/tmp/rv_animation_b/`.

@@ -1,0 +1,28 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no"><title>Antikes Viertel</title><style>body{margin:0;background:#889}canvas{display:block;touch-action:none}</style>
+<body><script src="../limes/lib/three.min.js"></script><script src="haus.js"></script><script src="haus_antike.js"></script>
+<script>
+/* ?bau=rom|ost|kelt · &muster=1 (alle Musterhäuser nebeneinander) · &nacht=1 · &schnee=1 · &regen=1 · &brand=1 */
+const Q=new URLSearchParams(location.search),BAU=Q.get('bau')||'rom',NA=Q.has('nacht'),SCHNEE=Q.has('schnee'),NASS=Q.has('regen');
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(innerWidth,innerHeight);R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;document.body.appendChild(R.domElement);
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(46,innerWidth/innerHeight,.3,700),HIM=NA?0x141a26:SCHNEE||NASS?0x9aa2a8:0xbcc6cc;S.background=new THREE.Color(HIM);S.fog=new THREE.Fog(HIM,90,420);
+S.add(new THREE.HemisphereLight(NA?0x46587c:0xc9d4e2,NA?0x1a1714:0x94795a,NA?.55:1.15));
+const so=new THREE.DirectionalLight(NA?0x8ea4d0:0xffe0b4,NA?.35:SCHNEE||NASS?.9:2.05);so.position.set(-60,80,55);S.add(so,so.target);so.castShadow=true;so.shadow.mapSize.set(4096,4096);Object.assign(so.shadow.camera,{left:-70,right:70,top:70,bottom:-70,near:5,far:240});so.shadow.bias=-.0004;so.shadow.normalBias=.03;
+{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle='#8a8170';g.fillRect(0,0,256,256);let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<520;i++){const v=105+r()*50|0;g.fillStyle=`rgb(${v},${v-8},${v-22})`;g.beginPath();g.ellipse(r()*256,r()*256,5+r()*11,4+r()*8,r()*3,0,7);g.fill();}
+const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(60,60);t.encoding=THREE.sRGBEncoding;const m=new THREE.Mesh(new THREE.PlaneGeometry(400,400),new THREE.MeshStandardMaterial({map:t,color:SCHNEE?0xdfe4ee:NASS?0x8a8a8a:0xffffff,roughness:NASS?.5:.95}));m.rotation.x=-Math.PI/2;m.receiveShadow=true;S.add(m);}
+const L=[],BR=Array.from({length:12},()=>new THREE.Vector4(0,-999,0,1e6)),Z={zeit:{value:40},brand:BR,nacht:NA?1:0,schnee:SCHNEE,nass:NASS,boden:0};
+const KAT=HAUSAN.KAT[BAU];
+if(Q.has('muster')){KAT.forEach(([n,w,d,g],i)=>L.push({x:(i%6)*12-30,y:0,z:-(i/6|0)*14,ry:0,b:w,t:d,h:[0,4,7,10][g],c:HAUSAN.putz(BAU,i),mod:i}));
+  ['tempel','tempel2','halle'].forEach((a,i)=>L.push({kirche:1,art:a,x:i*24-24,y:0,z:-52,ry:0,bw:30,bd:30,b:1,t:1,h:10,c:[1,1,1]}));}
+else{let sd=5;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;for(const s of[-1,1]){let zz=16;while(zz>-44){const h=[4,4,7,7,7,10][r()*6|0],b=4.6+r()*3.8,t=6+r()*1.2;L.push({x:s*(3.2+t/2+r()*.3),y:0,z:zz-b/2,ry:-s*Math.PI/2+(r()-.5)*.04,b,t,h,c:HAUSAN.putz(BAU,r()*8|0)});zz-=b+(r()<.12?1.8:.1);}
+    for(let row=1;row<3;row++){let q=18;while(q>-50){const b=4+r()*4,t=4+r()*3;L.push({x:s*(8+row*9+r()*1.5),y:0,z:q-b/2,ry:(r()*4|0)*Math.PI/2+(r()-.5)*.2,b,t,h:r()<.7?4:7,c:HAUSAN.putz(BAU,r()*8|0)});q-=b+2+r()*2;}}}
+  L.push({kirche:1,art:'tempel',x:0,y:0,z:-58,ry:0,bw:20,bd:26,b:1,t:1,h:12,c:[1,1,1]});L.push({kirche:1,art:'halle',x:-20,y:0,z:-58,ry:.35,bw:22,bd:9,b:1,t:1,h:6,c:[1,1,1]});L.push({kirche:1,art:'tempel2',x:19,y:0,z:-56,ry:-.35,bw:10,bd:15,b:1,t:1,h:8,c:[1,1,1]});}
+if(Q.has('brand'))L.slice(2,5).forEach((q,i)=>{BR[i].set(q.x,3,q.z,0);q.c=[.12,.11,.10];});
+const t0=performance.now(),info=HAUSAN.stadt(L,Z,BAU),bauzeit=Math.round(performance.now()-t0);for(const m of info.meshes)S.add(m);
+window.bild=(p,z,f,det)=>{window._lb=[p,z,f,det];C.fov=f||46;C.position.set(...p);C.lookAt(...z);C.updateProjectionMatrix();info.det=det||1;info.tick(C);info.tick(C);R.render(S,C);return{dreiecke:R.info.render.triangles,aufrufe:R.info.render.calls,haeuser:info.dreiecke,bauzeit};};
+window.tris=()=>{const o={};for(const m of info.meshes)if(m.count){o.n=(o.n||0)+1;}return o;};
+let az=0,el=.2,ab=30,zi=[0,3,-10],P=new Map(),d0=0,m0=0,an=0;const mal_=()=>{an=0;const c=Math.cos(el);bild([zi[0]+Math.sin(az)*c*ab,Math.max(1,zi[1]+Math.sin(el)*ab),zi[2]+Math.cos(az)*c*ab],zi,50);},neu=()=>{if(!an)an=requestAnimationFrame(mal_);},nach=()=>{for(let i=1;i<9;i++)setTimeout(neu,i*90);},E=R.domElement;
+R.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
+E.onpointerdown=e=>{P.set(e.pointerId,[e.clientX,e.clientY]);d0=0;try{E.setPointerCapture(e.pointerId);}catch(x){}};E.onpointerup=E.onpointercancel=e=>{P.delete(e.pointerId);d0=0;};
+E.onpointermove=e=>{const a=P.get(e.pointerId);if(!a)return;const x=e.clientX,y=e.clientY;if(P.size===1){az-=(x-a[0])*.005;el=Math.max(0,Math.min(1.4,el+(y-a[1])*.004));}P.set(e.pointerId,[x,y]);if(P.size===2){const[q,s]=[...P.values()],d=Math.hypot(q[0]-s[0],q[1]-s[1]),m=(q[1]+s[1])/2;if(d0){ab=Math.max(5,Math.min(150,ab*d0/d));zi[2]=Math.max(-55,Math.min(15,zi[2]-(m-m0)*.05));}d0=d;m0=m;}neu();nach();};
+E.onwheel=e=>{ab=Math.max(5,Math.min(150,ab*(1+e.deltaY*.001)));neu();nach();};mal_();window.fertig=true;
+</script>
