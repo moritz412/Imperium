@@ -125,6 +125,10 @@ Vier volle Viertel wären zwölf Stufen. Keine Stadt kann also alles, und du mus
 - **Forschung** verbessert Boden, Handwerk oder Versorgung und öffnet Stufe 3.
 - **Diplomatie** öffnet Märkte. Ein Krieg mit dem Lieferanten kostet dich seine Waren.
 
+### Die Provinzhauptstadt (Moritz, 27.12.)
+
+Sie ist wirtschaftlich wichtiger als die Nebenorte und trägt die große Festung. Regeln: `konzept_stadt_belagerung.md`, Abschnitt „Die Hauptstadt ist das Herz der Wirtschaft“. Umsetzung mit Schritt 2.
+
 ### Was das Heer kostet
 
 - **Aufstellen:** Fußvolk braucht Waffen, Reiterei Pferde, Schützen Holz, Geschütze Metall.

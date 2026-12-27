@@ -77,6 +77,17 @@ Jede Provinz dreht sich um ihre Hauptstadt. Nur dort gibt es die große, mehrstu
 
 **Das ändert heutige Regeln:** Bisher kann jeder Ort bis zur höchsten Mauerstufe ausbauen, und große Orte gelten auch ohne gebaute Mauer als ummauert. Künftig steht in einem Nebenort nur dann eine Mauer, wenn dort eine gebaut wurde.
 
+## Die Hauptstadt ist das Herz der Wirtschaft
+
+Eine große Festung lohnt sich nur, wenn dahinter etwas Wertvolles liegt. Deshalb laufen Waren und Steuern der Provinz in der Hauptstadt zusammen.
+
+- **Nebenorte liefern:** Getreide, Erz, Holz, Fisch. Jeder behält seine eigene Stärke.
+- **Die Hauptstadt veredelt und verkauft.** Höchste Viertelstufe und größte Ortsstufen nur dort. Ihr Markt und ihre Verwaltung heben den Ertrag aller Nebenorte.
+- **Belagerung trifft die ganze Provinz.** Startwert zum Testen: Nebenorte ein Viertel weniger.
+- **Fällt die Hauptstadt,** bleiben die Nebenorte beim alten Herrn, verlieren aber ihren Markt. Der Eroberer bekommt den vollen Nutzen erst mit Nebenorten.
+
+Das Geld wird verlagert und nicht vermehrt: Eine ganze Provinz bringt etwa so viel wie heute.
+
 ## Stadt, Burg und Zitadelle spielen sich verschieden
 
 |  | Stadt | Burg | Zitadelle |
