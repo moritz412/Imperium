@@ -52,6 +52,7 @@
 - Besondere Orte: Flut, abziehendes Lager, Vorhof als Falle: Ideen aus der Recherche zu Südostasien, der Steppe und China.
 
 ## Zuletzt erledigt
+- **v459 (erledigt):** Viertel über die Epochen mit Wahrzeichen, große Schlachtstädte
 - **v458 (erledigt):** Kriegsziele für Spieler und KI
 - **v457 (erledigt):** Goldene Wörter (GWORT, goldWorte). Echtes iPad nicht getestet.
 - **v456 (erledigt):** Stadt Teil 1 aus ag-stadt2 (plan, GRT, VORST), Lagebericht (boteZeigen). Größere Stadt folgt als Teil 2. Echtes iPad nicht getestet.
