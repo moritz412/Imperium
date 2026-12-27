@@ -3581,7 +3581,7 @@ function wurfStart(i,u){
   sAX[i]=tx;sAZ[i]=tz;sTgt[i]=-1;
   const dur=setClip(i,C[F.clip],sJit[i],true);
   sAct[i]=A_WURF;sAT[i]=0;sDur[i]=dur;sHitT[i]=dur*F.wurfT;sPh[i]=0;
-  sPer[i]=F.nachl[0]+Math.random()*(F.nachl[1]-F.nachl[0]);artSchuss(u,i,sHitT[i]);
+  sPer[i]=(F.nachl[0]+Math.random()*(F.nachl[1]-F.nachl[0]))*(u.art&&u.art.geraet==='blide'?1.35:1);artSchuss(u,i,sHitT[i]);
 }
 function artSchuss(u,i,in_){   // Gerät und Helfer wissen vorher, wann der Schuss fällt
   if(!u.art||!u.gun)return;const g=(sSlot[i]/u.art.crew)|0,q=u.gun[g];if(!q)return;q.tS=spielzeit+in_;q.dauer=Math.max(5,sPer[i]*.92);
@@ -3636,6 +3636,28 @@ function festungTick(dt,ab){   // Türme schießen, solange jemand die Stadt ver
     if(fe.turm==='feuer'&&d>-11&&d<-1&&Math.random()<.34){treff(v,2,1.3,1.4);for(let k=0;k<5;k++)staub(v.cx+(Math.random()-.5)*7,RI?v.cz+(Math.random()-.5)*4:wandZ(-3-Math.random()*2.5),1,.9,.55);if(WA.towU===v&&Math.random()<.16){WA.towU=null;WA.tow=false;v.wA=null;hinweis(v.side===0?'Der Belagerungsturm brennt!':'Der feindliche Belagerungsturm brennt!');}}
     if(fe.tor==='torburg'&&Math.abs(s_)<8&&d>-10&&d<9&&Math.random()<.5)treff(v,2,1.0,.8);}
 }
+/* Steinbrocken und Vollkugeln (27.12., Moritz: „Das müsste doch richtig Löcher in die Formation reißen“): Einschlagkreis r, danach eine Schneise von l Metern in Flugrichtung,
+   b Meter breit nach jeder Seite. Jeder Körper nimmt Wucht heraus. Wer überlebt, taumelt nach außen. Männer auf der Mauer trifft weiter der Einzeltreffer. */
+const WUCHT={blide:[1.55,5.5,.75],onager:[1.0,3.5,.6],kanone:[.6,9,.5]};
+function wuchtTreffer(q,F,u0){
+  const tx=gTX[q],tz=gTZ[q],side=gS[q],bl=F.typ==='brocken'&&u0.art&&u0.art.geraet==='blide',[R,L,B]=WUCHT[F.typ==='kanone'?'kanone':bl?'blide':'onager'],vx=gV[q*3],vz=gV[q*3+2],vl=Math.hypot(vx,vz)+1e-6,nx=vx/vl,nz=vz/vl,M=[],w=Math.max(R,L)+1;
+  const x0=Math.max(0,((tx-w-GX0)/ZELLE)|0),x1=Math.min(GW-1,((tx+w-GX0)/ZELLE)|0),z0=Math.max(0,((tz-w-GZ0)/ZELLE)|0),z1=Math.min(GH-1,((tz+w-GZ0)/ZELLE)|0);
+  for(let gz=z0;gz<=z1;gz++)for(let gx=x0;gx<=x1;gx++)for(let j=cHead[gz*GW+gx];j>=0;j=sNext[j]){
+    if(sSide[j]===side||sSt[j]>S_FLIEH||U[sUnit[j]].wehr)continue;
+    const dx=sX[j]-tx,dz=sZ[j]-tz,d=Math.hypot(dx,dz),al=dx*nx+dz*nz,qu=dx*nz-dz*nx,rj=sRad[j]>1?1:0;
+    const k=d<R+rj?1.15-.45*d/R:al>0&&al<L&&Math.abs(qu)<B+rj?.95-.45*al/L:0;if(k<=0||WA&&wandTrennt(tx,tz,sX[j],sZ[j]))continue;M.push([d,j,k,qu]);}
+  if(!M.length)return 0;M.sort((a,b)=>a[0]-b[0]);let e=1,n=0;const Ud0=U[sUnit[M[0][1]]];
+  for(const[,j,k,qu]of M){if(e<.3)break;const Ud=U[sUnit[j]];sHP[j]-=F.schaden*WFERN*k*e*(Ud.def.ele?1.5:1)*(Math.random()<.2?.4:1);e*=Ud.def.ele?.4:Ud.def.reit?.76:.88;n++;G.treffer++;zaehler.fernTreffer++;
+    if(n<5){ereignis('treffer_fern',sX[j],sZ[j]);spritzer(sX[j],sZ[j],nx,nz,3);}if(n<4)blutFleck(sX[j]+nx*.4,sZ[j]+nz*.4,.6);
+    if(sHP[j]<=0){sterbeDir(j,-nx,-nz,u0,1);continue;}
+    if(sSt[j]===S_FLIEH)continue;
+    if(sRad[j]>1){sHurt[j]+=1;Ud.morale-=.3;if(pT[j]<=0&&Math.random()<.4)pferdZuck(j,Math.random()<.5?P_TREFF2:P_TREFF,.8);continue;}
+    const dur=setClip(j,C.treffer,sJit[j],true);if(sRt[j]&&pT[j]<=0)pferdZuck(j,Math.random()<.45?P_TREFF2:P_TREFF,.6);if(sAct[j]===A_SCHLAG)sCool[j]=.3;
+    sAct[j]=A_TREFFER;sActT[j]=dur;sFace[j]=-1;sKX[j]=sKZ[j]=0;const s_=qu<0?-1:1;sVX[j]+=nx*.9+nz*s_*1.5;sVZ[j]+=nz*.9-nx*s_*1.5;}
+  if(F.moral)Ud0.morale-=F.moral*Math.min(2.5,1+.3*(n-1));
+  if(F.typ==='kanone'){krater(tx,tz,1.7+Math.random()*.7);erde(tx,H(tx,tz),tz,9,.9);}else{krater(tx,tz,bl?1.9+Math.random()*.5:1.1+Math.random()*.4);erde(tx,H(tx,tz),tz,bl?14:7,bl?1:.7);staub(tx,tz,bl?6:3,bl?1.6:1,.45);if(bl)staub(tx+nx*3,tz+nz*3,3,1.1,.35);ereignis('aufprall',tx,tz);}
+  G.wucht=(G.wucht||0)+1;G.wuchtMann=(G.wuchtMann||0)+n;return n;
+}
 function geschossAufprall(q){
   const tx=gTX[q],tz=gTZ[q],side=gS[q],k=q>=GN?1:0,u0=U[gUq[q]],F=gFT[q]||u0.def.fern||salveF(u0);
   gA[q]=0;G.fliegend--;gFT[q]=null;
@@ -3647,6 +3669,7 @@ function geschossAufprall(q){
       const dx=sX[j]-tx,dz=sZ[j]-tz,d2=dx*dx+dz*dz,q=d2/(sRad[j]>1?3.2:TREFF_R*TREFF_R);if(q<bq){bq=q;best=j;}   // Elefanten: größere Trefferfläche
     }
   if(best>=0&&WA&&WA.BT.length&&side===WA.seite&&Math.random()<.5&&WA.BT.some(b=>Math.abs(tx-b.x)<11&&Math.abs(tz-wandZ(b.d))<9)){staub(tx,tz,5,1.4,.5);erde(tx,H(tx,tz)+.8,tz,8,.8);best=-1;}   // Schanzkörbe fangen die Hälfte ab (v372)
+  if((F.typ==='brocken'||F.typ==='kanone')&&!(best>=0&&U[sUnit[best]].wehr)&&wuchtTreffer(q,F,u0))return;
   if(best<0){   // Fehlschuss: Speere bleiben kurz im Boden stecken, Steine verschwinden
     G.verfehlt++;ereignis('verfehlt',tx,tz);
     if(F.typ==='kanone'){const dz=tz-gSZ[q];if(STADTWAND&&GEL.mauer.seite!==side&&Math.random()<.3&&mauerTreffer(gSX[q]+(tx-gSX[q])*Math.min(3,Math.abs((FELD_Z+30)-Math.abs(gSZ[q]))/Math.max(20,Math.abs(dz)))))return;   // zu weit: Kugel fliegt über das Feld in die Mauer
