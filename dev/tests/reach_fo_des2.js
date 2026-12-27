@@ -25,7 +25,7 @@ const PATHS=[
  ['Hof · Parteien',['#navHof','[data-htab="hof"]','.subtabs [data-htab="pol"]'],/Stand|Stände|Partei|Adel/],
  ['Hof · Familie',['#navHof','[data-htab="fam"]'],/Erbe|Haus|Familie/],
  ['Hof · Feldherren',['#navHof','[data-htab="gen"]'],/Feldherr/],
- ['Hof · Agenten',['#navHof','[data-htab="ag"]'],/Agent/],
+ ['Hof · Geheimes',['#navHof','[data-htab="ag"]'],/Verborgenen/],
  ['Hof · Glaube',['#navHof','[data-htab="kir"]'],/Glaube|Toleranz/],
  ['Hof · Rat',['#navHof','[data-htab="rat"]'],/Rat|Berater|Vorschl/],
  ['Forschung · eine Seite (3 Bereiche + Zähler)',['#resBtn'],/Militär[\s\S]*Wirtschaft[\s\S]*Kultur[\s\S]*(offen|alles erforscht)/],
@@ -71,10 +71,10 @@ async function run(tag,vp,mob){const b=await chromium.launch({executablePath:pro
  await p.click('#stMoreBack');await p.waitForTimeout(200);
  ok(tag+' Startmenü: Einstellungen, Geschichten, Erfolge oben; Hilfe, Mehrspieler, Import, Offline unter Mehr',st.set&&st.chron&&st.ach&&ord[0]==='loadBtn'&&st2.help&&st2.mp&&st2.imp&&st2.off,JSON.stringify({st,st2,ord}));
  await p.screenshot({path:OUT+tag+'_start.jpg',quality:70,timeout:120000}).catch(()=>{});
- await p.evaluate(()=>{newGame('rom');loadGame(S);closeModal();});await p.waitForFunction(()=>!document.querySelector('#loading[data-gate]'),null,{timeout:400000}).catch(()=>{});await p.waitForTimeout(4000);await p.evaluate(()=>{try{closeModal();}catch(e){}});
+ await p.evaluate(()=>{newGame('rom');loadGame(S);closeModal();});await p.waitForFunction(()=>!document.querySelector('#loading[data-gate]'),null,{timeout:400000}).catch(()=>{});await p.waitForTimeout(4000);await p.evaluate(()=>{try{SZ.weg();closeModal();}catch(e){}});
  const blk=await p.evaluate(()=>{const r=document.getElementById('navReich').getBoundingClientRect();const el=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return el?(el.id||String(el.className)||el.tagName):'-';});console.log('    navReich oben liegt:',blk);
  for(const [name,path,re] of PATHS){
-  await p.evaluate(()=>{try{closeModal();}catch(e){}});
+  await p.evaluate(()=>{try{SZ.weg();closeModal();}catch(e){}});
   let fail='';
   for(const sel of path){
    const h=await p.$(sel.split(',').map(s=>s.trim()).join(','));
@@ -84,7 +84,7 @@ async function run(tag,vp,mob){const b=await chromium.launch({executablePath:pro
    try{await h.scrollIntoViewIfNeeded({timeout:3000}).catch(()=>{});await h.click({timeout:8000});}catch(e){fail='Klick '+sel+': '+e.message.slice(0,80);break;}
    await p.waitForTimeout(350);
   }
-  let txt=fail?'':await p.evaluate(()=>{const m=document.getElementById('modal');return m&&!m.hidden?document.getElementById('dialog').innerText:'';});
+  let txt=fail?'':await p.evaluate(()=>{const m=document.getElementById('modal');return m&&!m.hidden?document.getElementById('dialog').innerText:SZ.auf?SZ.el.innerText:'';});
   const RX=new RegExp(re.source,'i');ok(tag+' '+name,!fail&&RX.test(txt),fail||(RX.test(txt)?'':'Text: '+txt.slice(0,300).replace(/\n/g,' ')));
  }
  // Schließen: kein Fußknopf "Schließen"; ✕ vorhanden; Zurück in Unterfenster
@@ -110,7 +110,7 @@ async function run(tag,vp,mob){const b=await chromium.launch({executablePath:pro
  const sh=await p.evaluate(()=>{const c=document.querySelector('[data-tech="latifundien"]');const x=c&&c.closest('.fcross');if(!x)return null;x.scrollIntoView({block:'center'});const r=x.getBoundingClientRect();return{vis:r.top<innerHeight&&r.bottom>0,seal:!!x.querySelector('.fseal'),txt:x.innerText.slice(0,260)};});
  ok(tag+' Forschung: Scheideweg mit oder-Siegel, Infos direkt sichtbar',sh&&sh.vis&&sh.seal&&/Scheideweg[\s\S]*Nur eine/.test(sh.txt)&&/\d+ P|Benötigt/.test(sh.txt),JSON.stringify(sh));
  await p.screenshot({path:OUT+tag+'_forschung_blatt.jpg',quality:75,timeout:120000}).catch(()=>{});
- await p.evaluate(()=>{try{closeModal();}catch(e){}});
+ await p.evaluate(()=>{try{SZ.weg();closeModal();}catch(e){}});
  // Menü kurz: Einträge
  await p.evaluate(()=>{try{closeModal();}catch(e){}});await p.click('#menuBtn');await p.waitForTimeout(300);
  const mn=await p.evaluate(()=>document.querySelectorAll('#dialog .mmenu .stbig').length);ok(tag+' Spielmenü ≤ 8 Einträge, eine Optik',mn>0&&mn<=8&&await p.evaluate(()=>!document.querySelector('#dialog .mlist,#dialog .btn.block')),'Einträge '+mn);

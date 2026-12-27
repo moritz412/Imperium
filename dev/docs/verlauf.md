@@ -661,3 +661,19 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - iPad verlor in Schlachten den Grafikspeicher (Stadt, und beim Eintreffen der Geschütze): Cloud-Messung mit iPad-Kennung Renderpuffer 179 auf 115 MB, Zeichenflächen 151 auf 70 MB, Figurenbilder frei, Geschütze treffen ohne Speichersprung ein. Echtes iPad nicht getestet.
 ## v448
 - Antike Stadt in der neuen Bauweise, 39 Musterhäuser je nach Kultur der Verteidiger. Nah +66 Zeichenaufrufe, +70.000 Dreiecke (Cloud). Echtes iPad nicht getestet.
+## v449
+- Licht je Lage (review_2712, Maßnahmen A bis C) ohne zusätzlichen Durchlauf. Schlüsselorte: Vorteil nur für den Eroberer, gemessen 35 von 48 Siegen mit Orten gegen 36 von 48 ohne; in der Kampagne noch aus. Karte merkt sich gesenkte Auflösung nicht mehr dauerhaft. Echtes iPad nicht getestet.
+## v450
+- Neue Mauer, Tore und Türme im Mittelalter (rund 84.000 Dreiecke und 5 Zeichenaufrufe mehr im Torblick, Cloud). Echtes iPad nicht getestet.
+## v451
+- Effekte neu, 2,5 statt 43 KB Hochladen je Bild (Cloud-Messung), Regeln unverändert. Echtes iPad nicht getestet.## v452
+- Viertel für Rom auf der Stadtseite, Kartenstädte feiner. viertel_t: 31 Prüfungen bestanden, die letzte (Konsolenfehler am Ende) wegen Zeitlimit nicht getestet. Echtes iPad nicht getestet.
+
+## v453
+- Stundenglas (uhrPunkt, UHR_P: höchstens zwei Punkte je Runde), Animation aus ag-anim (Fußgleiten Gehen 20,0 auf 0,1 cm je Schritt), Startmenü-Blitzer behoben. Tode, Pike, Kamel und Elefant im Spiel noch nicht angesehen. Echtes iPad nicht getestet.## v453
+- Stundenglas, Fußfestigkeit, Startmenü. Smoke 4/4, Welt 7/7, Front 7/7, Leiste 13/13 (GitHub-Rechner). Echtes iPad nicht getestet.
+## v454
+- Gegner mit Charakter, Geheimaufträge, Geschütze von Anfang an. Smoke 4/4, Welt 7/7, Wesen 21/21, Geheim 16/16, Tor 5/5, Leiste 13/13, Tisch 12/12, Viertel 32/32 (GitHub-Rechner). Schalter WESEN_AN. Echtes iPad nicht getestet.
+## v455
+- Belagerung nach iPad-Test, Burg in der Freien Schlacht, Schlachtoberfläche. Smoke 4/4, Welt 7/7, Front 7/7, Orte 20/20, Sturm 7/7, Burg 19/19, Freie Burg 7/7, Leiste 13/13, Oberfläche 20/20, Tor 5/5 (GitHub-Rechner).
+- Sturm Computer gegen Computer, 72 Schlachten je Stand, Verteidiger um 30 bis 50 % geschwächt: Angreifer gewinnt 55 statt 64, mittlere Dauer rund 6 statt 4 Minuten. Echtes iPad nicht getestet.

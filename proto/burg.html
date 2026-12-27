@@ -1,0 +1,42 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no"><title>Höhenburg</title><style>body{margin:0;background:#889;overflow:hidden}canvas{display:block;touch-action:none}
+#w{position:fixed;inset:0;display:grid;place-items:center;background:#2b2a27;color:#eee3cc;font:18px/1.5 Georgia,serif;text-align:center;padding:24px}
+#kn{position:fixed;right:12px;bottom:12px;display:flex;flex-direction:column;gap:6px}#kn button{min-height:44px;min-width:170px;background:#5a2a20;color:#f3e6c8;border:1px solid #a88445;border-radius:4px;font:16px Georgia,serif;padding:8px 14px}
+#f{position:fixed;left:12px;bottom:12px;max-width:52vw;background:rgba(24,20,15,.72);color:#eee3cc;font:15px/1.4 Georgia,serif;padding:8px 12px;border-radius:4px;pointer-events:none}
+@media(max-height:520px){#kn{gap:3px}#kn button{min-height:36px;font-size:14px}}</style>
+<body><div id="w">Die Burg wird gebaut …<br>Das dauert ein paar Sekunden.</div><div id="kn"><button data-a="gesamt">Angriffsseite</button><button data-a="vogel">Vogelblick</button><button data-a="vorburg">Vorburg</button><button data-a="kernhof">Kernhof</button><button id="st">Kleine Burg</button><button id="fi">Menschen aus</button><button id="m">Rundflug messen</button></div><div id="f">Ein Finger dreht, zwei Finger zoomen und schieben</div>
+<script src="../limes/lib/three.min.js"></script><script src="haus.js"></script><script src="burg.js"></script>
+<script>
+setTimeout(()=>{try{
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(Math.min(devicePixelRatio||1,1.5));R.setSize(innerWidth,innerHeight);R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.02;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;document.body.appendChild(R.domElement);
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(46,innerWidth/innerHeight,.3,3000);S.fog=new THREE.Fog(0xbdc6c9,140,900);
+{const g=new THREE.SphereGeometry(2400,32,16),m=new THREE.ShaderMaterial({side:2,depthWrite:false,fog:false,vertexShader:'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec3 p;float h(vec2 a){return fract(sin(dot(a,vec2(41.3,289.1)))*4375.5);}float n(vec2 a){vec2 i=floor(a),f=fract(a);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+void main(){float y=max(p.y,0.);vec3 c=mix(vec3(.74,.77,.78),vec3(.31,.45,.63),pow(y,.55));vec2 q=p.xz/(y+.18)*1.6;float w=n(q)*.5+n(q*2.1+3.)*.27+n(q*4.3)*.15+n(q*9.)*.08;c=mix(c,vec3(.90,.88,.84),smoothstep(.45,.78,w)*smoothstep(.02,.25,y)*.85);gl_FragColor=vec4(c,1.);}`});const h=new THREE.Mesh(g,m);h.frustumCulled=false;S.add(h);}
+/* ferne Höhenzüge */
+for(const[r,hm,f]of[[760,70,0x56664f],[1250,190,0x72838a]]){const N=120,p=[],I=[];for(let i=0;i<=N;i++){const a=i/N*6.2832,y=hm*(.55+.3*Math.sin(a*3+r)+.18*Math.sin(a*7+1)+.08*Math.sin(a*17));p.push(Math.sin(a)*r,-20,Math.cos(a)*r,Math.sin(a)*r*1.12,y,Math.cos(a)*r*1.12);if(i<N)I.push(i*2,i*2+1,i*2+2,i*2+2,i*2+1,i*2+3);}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setIndex(I);const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:new THREE.Color(f),side:2,fog:true}));m.frustumCulled=false;S.add(m);}
+S.fog.far=1500;
+S.add(new THREE.HemisphereLight(0xc6d4e8,0x968062,1.22));
+const so=new THREE.DirectionalLight(0xffdfb0,2.15);so.position.set(75,130,85);so.target.position.set(0,30,0);S.add(so,so.target);so.castShadow=true;so.shadow.mapSize.set(4096,4096);Object.assign(so.shadow.camera,{left:-105,right:105,top:80,bottom:-80,near:20,far:360});so.shadow.bias=-.00035;so.shadow.normalBias=.06;so.shadow.radius=2;R.shadowMap.autoUpdate=false;
+const q=new URLSearchParams(location.search),saat=+q.get('saat')||1;let stufe=+q.get('stufe')===1?1:2,fig=true,P,B;
+const $=i=>document.getElementById(i);
+const bauen=()=>{if(B)B.weg();P=BURG.plan({saat,stufe});B=BURG.bauen(S,P,{figuren:fig});R.shadowMap.needsUpdate=true;$('st').textContent=stufe===2?'Kleine Burg':'Volle Burg';for(const a of['vorburg'])document.querySelector('[data-a='+a+']').style.display=stufe===2?'':'none';window.info={ms:B.ms,zeiten:B.zeiten,dreiecke:B.dreiecke};};
+const bild=(p,z,f)=>{C.fov=f||46;C.position.set(...p);C.lookAt(...z);C.updateProjectionMatrix();R.render(S,C);return{dreiecke:R.info.render.triangles,aufrufe:R.info.render.calls};};
+const E=R.domElement,A={gesamt:{az:1.13,el:.3,ab:150,zi:[8,37,0],f:42},vogel:{az:.5,el:.82,ab:165,zi:[-2,34,0],f:44},vorburg:{p:[29,41.75,7.5],z:[2,43.6,-7],f:66},kernhof:{p:[-37,47.75,2.5],z:[-20,55.5,5.5],f:74}};
+let az=1.13,el=.3,ab=150,zi=[8,37,0],fov=42,P_=new Map(),d0=0,m0=0,x0=0,an=0,fest=null;
+const ort=()=>{const c=Math.cos(el),p=[zi[0]+Math.sin(az)*c*ab,zi[1]+Math.sin(el)*ab,zi[2]+Math.cos(az)*c*ab];p[1]=Math.max(p[1],P.hoehe(p[0],p[2])+1.7);return p;};
+const mal_=()=>{an=0;window.zahlen=fest?bild(fest.p,fest.z,fest.f):bild(ort(),zi,fov);},neu=()=>{if(!an)an=requestAnimationFrame(mal_);};
+const ansicht=n=>{const a=A[n]||A.gesamt;if(a.p){fest=a;az=Math.atan2(a.p[0]-a.z[0],a.p[2]-a.z[2]);const dx=a.p[0]-a.z[0],dy=a.p[1]-a.z[1],dz=a.p[2]-a.z[2];ab=Math.hypot(dx,dy,dz);el=Math.asin(dy/ab);zi=[...a.z];fov=a.f;}else{fest=null;({az,el,ab,f:fov}=a);zi=[...a.zi];}
+  if(stufe===1&&!a.p){zi[0]-=22;zi[1]+=4;ab*=.8;}mal_();return window.zahlen;};
+const frei=()=>{if(!fest)return;fest=null;};
+E.onpointerdown=e=>{if(e.isPrimary)P_.clear();P_.set(e.pointerId,[e.clientX,e.clientY]);d0=0;try{E.setPointerCapture(e.pointerId);}catch(x){}};E.onpointerup=E.onpointercancel=e=>{P_.delete(e.pointerId);d0=0;};
+E.onpointermove=e=>{const a=P_.get(e.pointerId);if(!a)return;frei();const x=e.clientX,y=e.clientY;if(P_.size===1){az-=(x-a[0])*.005;el=Math.max(-.45,Math.min(1.4,el+(y-a[1])*.004));}P_.set(e.pointerId,[x,y]);if(P_.size===2){const[q,s]=[...P_.values()],d=Math.hypot(q[0]-s[0],q[1]-s[1]),m=(q[1]+s[1])/2,n=(q[0]+s[0])/2;if(d0){ab=Math.max(5,Math.min(320,ab*d0/d));const f=ab*.0016,dx=(n-x0)*f,dz=(m-m0)*f;zi[0]=Math.max(-90,Math.min(130,zi[0]-dx*Math.cos(az)-dz*Math.sin(az)));zi[2]=Math.max(-80,Math.min(90,zi[2]+dx*Math.sin(az)-dz*Math.cos(az)));zi[1]+=(Math.max(3,P.hoehe(zi[0],zi[2])+2)-zi[1])*.08;}d0=d;m0=m;x0=n;}neu();};
+E.onwheel=e=>{frei();ab=Math.max(5,Math.min(320,ab*(1+e.deltaY*.001)));neu();};addEventListener('resize',()=>{R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;neu();});
+for(const b of document.querySelectorAll('[data-a]'))b.onclick=()=>ansicht(b.dataset.a);
+$('st').onclick=()=>{stufe=3-stufe;bauen();ansicht('gesamt');};
+$('fi').onclick=()=>{fig=!fig;B.figuren.visible=fig;$('fi').textContent=fig?'Menschen aus':'Menschen an';R.shadowMap.needsUpdate=true;neu();};
+/* Messung: 14 Sekunden Rundflug um die Burg */
+$('m').onclick=e=>{const k=e.target,fz=$('f');k.disabled=true;k.textContent='läuft …';const Z=[];let t0=0,dr=0,au=0;const lauf=t=>{if(!t0)t0=t;Z.push(t);const s=(t-t0)/14000;if(s<1){const w=1.2+s*6.2832,r=150-60*Math.sin(s*Math.PI),p=[Math.sin(w)*r,62+22*Math.sin(s*9),Math.cos(w)*r*.8];const i=bild(p,[stufe===2?0:-22,40,0],46);dr=Math.max(dr,i.dreiecke);au=Math.max(au,i.aufrufe);requestAnimationFrame(lauf);}
+  else{const D=Z.slice(1).map((v,i)=>v-Z[i]).sort((a,b)=>a-b),m=D.reduce((a,b)=>a+b,0)/D.length,l=D[Math.min(D.length-1,Math.floor(D.length*.95))];fz.textContent='Im Schnitt '+Math.round(1000/m)+' Bilder je Sekunde, an schweren Stellen '+Math.round(1000/l)+' (bis '+Math.round(dr/1000)+' Tausend Dreiecke, '+au+' Zeichenaufrufe)';k.disabled=false;k.textContent='Noch einmal messen';mal_();}};requestAnimationFrame(lauf);};
+bauen();ansicht('gesamt');$('w').remove();
+Object.assign(window,{C,R,S,bild,ansicht,fertig:true,plan:()=>P,figuren:v=>{B.figuren.visible=v;R.shadowMap.needsUpdate=true;},stufeSetzen:s=>{stufe=s;bauen();return ansicht('gesamt');}});
+}catch(x){const w=document.getElementById('w');if(w)w.textContent='Die 3D-Ansicht ließ sich nicht starten: '+x.message;window.fehler=x.message+' '+x.stack;console.warn(x);}},60);
+</script>
