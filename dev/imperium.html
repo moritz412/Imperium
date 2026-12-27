@@ -22389,7 +22389,7 @@ function declareWar(a,b,chain){
   const d=dip(a,b);if(d.st==='war')return;if(b===S.player&&!S.mp&&a!=='horde')try{if(grollOf(a)>=GROLL_ON)(S.grollW=S.grollW||{})[a]=S.turn;}catch(e){}
   const wasAlly=d.st==='ally';
   const brokeNap=d.nap>S.turn,hadCb=chain||cbOf(a,b).length>0;
-  d.st='war';d.trade=false;d.trib=null;d.warT=0;d.truce=0;d.acc=0;d.ws={};relAdd(a,b,wasAlly?-60:-30,wasAlly||brokeNap?'Vertragsbruch':hadCb?'Kriegserklärung':'Kriegserklärung ohne Grund');if(wasAlly||brokeNap)trustAdd(a,-20,wasAlly?'Bündnisbruch':'Paktbruch');
+  d.st='war';d.trade=false;d.trib=null;d.warT=0;d.truce=0;d.acc=0;d.ws={};relAdd(a,b,wasAlly?-60:-30,wasAlly||brokeNap?'Vertragsbruch':hadCb?'Kriegserklärung':'Kriegserklärung ohne Grund');if(wasAlly||brokeNap){trustAdd(a,-20,wasAlly?'Bündnisbruch':'Paktbruch');wgAdd(b,a,'bruch');}
   S.cbAgg=S.cbAgg||{};S.cbAgg[b+'<'+a]={t:S.turn,v:wasAlly||brokeNap};for(const c of rivals(b))if(c!==a&&isAlly(c,b))S.cbAgg[c+'<'+a]={t:S.turn,v:false};
   if(!hadCb&&a!=='horde')noCbPenalty(a,b);
   // v284: Nur wer davon betroffen ist, nimmt es übel. Früher sank mit jedem Krieg die Beziehung zu allen Reichen der Welt, auch bei Bündnispflicht
@@ -22397,10 +22397,10 @@ function declareWar(a,b,chain){
   const pl=a===S.player||b===S.player;
   addLog(`${FACTIONS[a].name} erklärt ${FACTIONS[b].name} den Krieg${wasAlly?' und bricht das Bündnis':''}.`,pl,b===S.player?'bad':'info');if(a===S.player||b===S.player)try{chronAdd('war',a===S.player?`Kriegserklärung an ${FACTIONS[b].name}`:`${FACTIONS[a].name} erklärt dem Reich den Krieg`);}catch(e){}
   if(!chain)for(const v of vassalsOf(a))if(v!==b&&!atWar(v,b))declareWar(v,b,true);
-  if(!chain&&isHumanP(a))for(const c of rivals(a))if(c!==b&&!isHumanP(c)&&isAlly(c,a)&&!atWar(c,b)&&!isAlly(c,b)){if(relation(c,a)>=20&&metBy(a,c)){declareWar(c,b,true);if(a===S.player)addLog(`${FACTIONS[c].name} folgt deinem Ruf zu den Waffen gegen ${FACTIONS[b].name}.`,true,'good');}else if(a===S.player)addLog(`${FACTIONS[c].name} hält sich aus deinem Krieg gegen ${FACTIONS[b].name} heraus (Beziehung unter +20).`,true,'info');}
+  if(!chain&&isHumanP(a))for(const c of rivals(a))if(c!==b&&!isHumanP(c)&&isAlly(c,a)&&!atWar(c,b)&&!isAlly(c,b)){if(relation(c,a)>=wesRuf(c)&&metBy(a,c)){declareWar(c,b,true);wgAdd(a,c,'hilfe');if(a===S.player)addLog(`${FACTIONS[c].name} folgt deinem Ruf zu den Waffen gegen ${FACTIONS[b].name}.`,true,'good');}else if(a===S.player)addLog(`${FACTIONS[c].name} hält sich aus deinem Krieg gegen ${FACTIONS[b].name} heraus (Beziehung unter ${fmtNum(Math.round(wesRuf(c)))}).`,true,'info');}
   const metX=(h,x)=>!isHumanP(h)||metBy(h,x);
   if(!chain)for(const c of rivals(b))if(c!==a&&isAlly(c,b)&&!isAlly(c,a)&&!atWar(c,a)&&metX(a,c)&&metX(c,a)){
-    declareWar(c,a,true);relAdd(b,c,4,'Hilfe im Krieg');trustAdd(c,2,'Bündnispflicht erfüllt');
+    declareWar(c,a,true);relAdd(b,c,4,'Hilfe im Krieg');wgAdd(b,c,'hilfe');trustAdd(c,2,'Bündnispflicht erfüllt');
     if(c===S.player)addLog(`Bündnispflicht: Du stehst ${FACTIONS[b].name} gegen ${FACTIONS[a].name} bei.`,true,'info');
   }
   if(d.gb)endGB(a,b,'Krieg zwischen den Partnern');
@@ -22480,7 +22480,7 @@ function garRound(){const me=S.player;S.gar=(S.gar||[]).filter(g=>{const ok=g.un
     addLog(`${NF(g)} garantiert die Unabhängigkeit von ${NF(s)}.`,s===me||(knows(s)&&knows(g)&&sharesBorder(me,s)),'info');}}
 function garDef(a,b){if(!S.gar||a==='horde')return;for(const g of S.gar.slice()){if(g.of!==b||g.by===a||g.until<=S.turn||!alive(g.by)||atWar(g.by,a)||isAlly(g.by,a))continue;
     if(g.by===S.player&&!S.mp){(S.dipQ=S.dipQ||[]).push({k:'gar',a,b});continue;}if(isHumanP(g.by))continue;
-    declareWar(g.by,a,true);dstat().garW++;relAdd(g.by,b,6,'Garantie erfüllt');trustAdd(g.by,4,'');addLog(`${NF(g.by)} steht zu seiner Garantie und erklärt ${NF(a)} den Krieg.`,a===S.player||b===S.player||g.by===S.player,a===S.player?'bad':'info');}}
+    declareWar(g.by,a,true);dstat().garW++;relAdd(g.by,b,6,'Garantie erfüllt');wgAdd(b,g.by,'hilfe');trustAdd(g.by,4,'');addLog(`${NF(g.by)} steht zu seiner Garantie und erklärt ${NF(a)} den Krieg.`,a===S.player||b===S.player||g.by===S.player,a===S.player?'bad':'info');}}
 // Friedenskongresse: nach langen Kriegen mit mehreren Beteiligten. Auf dem Kongress sind alle eher zum Frieden bereit (+1,5 in der Bewertung).
 function congressAI(){if(S.turn%5!==0)return;const seen=new Set();for(const k in S.dip){const d=S.dip[k];if(d.st!=='war'||d.warT<18)continue;const[a,b]=k.split('|');if(seen.has(a)||seen.has(b)||isHumanP(a)||isHumanP(b)||a==='horde'||b==='horde'||!alive(a)||!alive(b))continue;
     if(Math.random()>0.3)continue;if(aiEval(a,b,'peace',{cong:1}).ok&&aiEval(b,a,'peace',{cong:1}).ok){makePeace(a,b);d.nap=S.turn+15;seen.add(a);seen.add(b);dstat().cong++;
@@ -22558,7 +22558,7 @@ function gbRound(){if(!S||!S.dip)return;for(const k in S.dip){const d=S.dip[k];i
   if(!S.fac[a]||!S.fac[b]||!alive(a)||!alive(b)){d.gb=0;continue;}if(d.st==='war')endGB(a,b,'Krieg zwischen den Partnern');else if(d.st==='ally')endGB(a,b,'aus dem Glaubensbund wurde ein Bündnis');else if(facRel(a)!==facRel(b))endGB(a,b,'die Partner haben nicht mehr denselben Glauben');}}
 // Hilfe aus dem Bund: Partner c entscheidet über Goldhilfe für den Angegriffenen v (Feind e)
 function gbHelpEval(c,v){const amt=gbHelpAmt(),r=relation(c,v);if(S.fac[c].gold<amt*1.5)return{ok:false,why:`${FACTIONS[c].name} hat selbst zu wenig Gold.`};if(r<5)return{ok:false,why:`Die Beziehung reicht nicht (${fmtNum(r)}, nötig 5).`};return{ok:true,amt};}
-function gbHelpGive(c,v,e,amt){amt=Math.min(amt,Math.max(0,Math.floor(S.fac[c].gold)));if(amt<=0)return false;S.fac[c].gold-=amt;S.fac[v].gold+=amt;relAdd(v,c,5,'Hilfe des Glaubensbunds');
+function gbHelpGive(c,v,e,amt){amt=Math.min(amt,Math.max(0,Math.floor(S.fac[c].gold)));if(amt<=0)return false;S.fac[c].gold-=amt;S.fac[v].gold+=amt;relAdd(v,c,5,'Hilfe des Glaubensbunds');wgAdd(v,c,'hilfe');
   addLog(`${FACTIONS[c].name} schickt ${FACTIONS[v].name} ${amt} Gold Hilfe im Krieg gegen ${FACTIONS[e].name} (Glaubensbund).`,c===S.player||v===S.player,c===S.player?'info':'good');return true;}
 function gbHelpRefuse(c,v,e){relAdd(v,c,-8,'Hilfe im Glaubensbund verweigert');if(c===S.player||v===S.player)addLog(`${FACTIONS[c].name} verweigert ${FACTIONS[v].name} die Hilfe des Glaubensbunds gegen ${FACTIONS[e].name}.`,true,v===S.player?'bad':'info');}
 // v ruft Partner c gegen e um Hilfe. Rückgabe {ok,t}
@@ -23153,7 +23153,7 @@ const BUND_MAX=()=>2+Math.floor(ep()/2),bundZahl=f=>rivals(f).filter(x=>{const d
 // Frieden zwischen KI-Reichen hat einen Preis (v284): Der Verlierer beugt sich, tritt Land ab oder zahlt; ohne klaren Sieger bleibt es beim Handschlag
 function kiFrieden(f,e){const ws=warScore(f,e),W=ws>=0?f:e,L=ws>=0?e:f,s=Math.abs(ws),d=dip(f,e),kennt=knows(W)||knows(L);
   if(s>=20){const ratio=warPower(W)/Math.max(1,warPower(L)),n=provsOf(L).length;
-    if(s>=35&&ratio>=1.8&&n<=6&&n<provsOf(W).length&&!lordOf(L)&&!lordOf(W)&&!vassalsOf(L).length&&Math.random()<.65){makePeace(W,L);makeVassal(W,L);if(kennt)addLog(`${FACTIONS[L].name} verliert den Krieg und schwört ${FACTIONS[W].name} die Treue.`,false,'info');return;}
+    if(s>=35&&ratio>=1.8&&n<=6&&n<provsOf(W).length&&!lordOf(L)&&!lordOf(W)&&!vassalsOf(L).length&&Math.random()<(wesHat(L,'stolz')?.3:.65)){makePeace(W,L);makeVassal(W,L);if(kennt)addLog(`${FACTIONS[L].name} verliert den Krieg und schwört ${FACTIONS[W].name} die Treue.`,false,'info');return;}
     const pi=s>=30&&n>=3?cedeCands(W,L).sort((a,b)=>(S.prov[b].flipFrom===W)-(S.prov[a].flipFrom===W))[0]:null;
     if(pi!=null&&aiEval(W,L,'peace',{give:pi}).ok){makePeace(W,L);transferProv(L,W,pi);refreshOwnership();if(kennt)addLog(`${FACTIONS[L].name} tritt ${PROV_DEF[pi].name} an ${FACTIONS[W].name} ab.`,false,'info');return;}
     const amt=Math.round(15*EPOCH_COST[ep()]);if(aiEval(W,L,'peace',{pay:15}).ok){makePeace(W,L,{trib:{from:L,to:W,amt}});return;}}
@@ -23177,7 +23177,7 @@ function aiEval(ai,p,type,o={}){
   const d=dip(ai,p),rel=relation(ai,p),ratio=warPower(p)/Math.max(1,warPower(ai));
   if(type==='peace'){
     if(d.warT<2)return{ok:false,why:'Der Krieg hat gerade erst begonnen.'};
-    let sc=rel/20+Math.min(4,d.warT/3)+(ratio-1)*3+(o.gold||0)/80+(o.pay||0)/8-(o.get||0)/6-(o.cede!=null?1.6+0.5*lvlOf(o.cede):0)+(o.give!=null?2.2+0.6*lvlOf(o.give):0)+Math.min(3.5,1.2*((d.won&&d.won[ai])||0))+(o.cong?1.5:0)+Math.max(0,wwOf(ai)-30)/20-warScore(ai,p)/30;
+    let sc=rel/20+Math.min(4,d.warT/3)+(ratio-1)*3+(o.gold||0)/80+(o.pay||0)/8-(o.get||0)/6-(o.cede!=null?1.6+0.5*lvlOf(o.cede):0)+(o.give!=null?2.2+0.6*lvlOf(o.give):0)+Math.min(3.5,1.2*((d.won&&d.won[ai])||0))+(o.cong?1.5:0)+Math.max(0,wwOf(ai)-30)/20-warScore(ai,p)/30+wesFrieden(ai,p,o);
     return sc>1?{ok:true,m:sc-1}:{ok:false,m:sc-1,why:warScore(ai,p)>=20?`${FACTIONS[ai].name} liegt im Krieg vorn (Kriegsstand ${warScore(ai,p)}) und verlangt mehr.`:ratio<0.9?`${FACTIONS[ai].name} glaubt, den Krieg zu gewinnen.`:`${FACTIONS[ai].name} will mehr für den Frieden.`};
   }
   if(type==='ally'){
@@ -23187,18 +23187,18 @@ function aiEval(ai,p,type,o={}){
     const ce=rivals(ai).filter(x=>x!==p&&atWar(ai,x)&&atWar(p,x)).length;
     const dom=dominant();
     const tr=trustOf(p);if(tr<20)return{ok:false,why:`Dein Wort gilt nichts mehr (Ruf ${Math.round(tr)}).`};
-    const sc=rel/15+ce*1.5+(dom&&dom!==p&&dom!==ai?(sharesBorder(ai,dom)||atWar(ai,dom)?2.5:1):0)-(dom===p?2:0)+(tr-50)/40;
+    const sc=rel/15+ce*1.5+(dom&&dom!==p&&dom!==ai?(sharesBorder(ai,dom)||atWar(ai,dom)?2.5:1):0)-(dom===p?2:0)+(tr-50)/40+wesBund(ai,p);
     return sc>2.5?{ok:true,m:sc-2.5}:{ok:false,m:sc-2.5,why:`Die Beziehung reicht nicht. Ein gemeinsamer Feind oder Geschenke helfen.`};
   }
   if(type==='gb'){const c=gbCan(ai,p);if(!c.ok)return{ok:false,why:c.why};const tr=trustOf(p);if(tr<15)return{ok:false,why:`Dein Wort gilt nichts mehr (Ruf ${Math.round(tr)}).`};
     {const nf=nemF();if(nf&&(ai===nf||p===nf)&&(ai===S.player||p===S.player))return{ok:false,why:'Der Erzfeind lässt sich nicht binden.'};}
-    const sc=rel/15+(tr-50)/40+(rivals(ai).some(x=>atWar(ai,x)&&x!=='horde')?0.5:0)-(dominant()===p?1.5:0);
+    const sc=rel/15+(tr-50)/40+(rivals(ai).some(x=>atWar(ai,x)&&x!=='horde')?0.5:0)-(dominant()===p?1.5:0)+(wesHat(ai,'fromm')?.7:0)+clamp(.5*wgWert(ai,p),-1,1);
     return sc>1.5?{ok:true,m:sc-1.5}:{ok:false,m:sc-1.5,why:`Die Beziehung reicht noch nicht (${fmtNum(rel)}). Gleicher Glaube allein genügt nicht, Geschenke oder ein Gesandter helfen.`};}
   if(type==='trade'){if(trustOf(p)<15)return{ok:false,why:`Händler meiden dich: Dein Ruf ist zu schlecht (${Math.round(trustOf(p))}).`};return tradeEval(ai,p);}
   if(type==='buy')return buyEval(ai,p,o.pi);
   if(type==='nap'){if(d.st==='war')return{ok:false,why:'Ihr seid im Krieg.'};const nf=nemF();if(nf&&(ai===nf||p===nf)&&(ai===S.player||p===S.player))return{ok:false,why:'Der Erzfeind lässt sich nicht binden.'};
-    const need=trustOf(p)<35?10:0;if(trustOf(p)<15)return{ok:false,why:`Dein Wort gilt nichts mehr (Ruf ${Math.round(trustOf(p))}).`};
-    return rel>=need?{ok:true,m:(rel-need)/15}:{ok:false,m:(rel-need)/15,why:`Die Beziehung muss mindestens ${need} sein (jetzt ${fmtNum(rel)})${need?', weil dein Ruf schlecht ist':''}.`};}
+    const need=(trustOf(p)<35?10:0)+(wesHat(ai,'miss')?8:0)-(wesHat(ai,'vors')||wesHat(ai,'treu')?5:0)-Math.round(clamp(8*wgWert(ai,p),-12,8));if(trustOf(p)<15)return{ok:false,why:`Dein Wort gilt nichts mehr (Ruf ${Math.round(trustOf(p))}).`};
+    return rel>=need?{ok:true,m:(rel-need)/15}:{ok:false,m:(rel-need)/15,why:`Die Beziehung muss mindestens ${need} sein (jetzt ${fmtNum(rel)})${trustOf(p)<35?', weil dein Ruf schlecht ist':''}.`};}
   if(type==='acc'){if(d.st==='war')return{ok:false,why:'Ihr seid im Krieg.'};const tr=trustOf(p);if(tr<35)return{ok:false,why:`${FACTIONS[ai].name} traut dir nicht (Ruf ${Math.round(tr)}, nötig 35).`};
     return rel>=10?{ok:true,m:(rel-10)/15}:{ok:false,m:(rel-10)/15,why:`Die Beziehung muss mindestens 10 sein (jetzt ${fmtNum(rel)}).`};}
   if(type==='vassal'){
@@ -23221,13 +23221,13 @@ function aiDemand(f){if(S.mp||f==='horde'||isHumanP(f))return;const p=S.player,t
     if(foes.length&&Math.random()<0.35)o={k:'join',e:foes[0]};
     else if(Math.random()<0.15){const tr=rivals(p).filter(e=>e!==f&&e!=='horde'&&dip(p,e).trade&&!isAlly(p,e)&&(atWar(f,e)||relation(f,e)<-40));if(tr.length)o={k:'emb',e:tr[0]};}
   }else if(d.st==='peace'&&d.truce<=0&&!(d.nap>t)&&sharesBorder(f,p)&&relation(f,p)<10){
-    const ratio=warPower(f)/Math.max(1,warPower(p));if(ratio<2.2||Math.random()>0.1)return;
+    const ratio=warPower(f)/Math.max(1,warPower(p));if(ratio<2.2||Math.random()>(wesHat(f,'gier')?0.18:0.1))return;
     const cap=capitalOf(p),bp=ratio>=3?provsOf(p).filter(pi=>pi!==cap&&[...ADJ[pi]].some(n=>S.prov[n].owner===f)).sort((x,y)=>lvlOf(x)-lvlOf(y))[0]:null;
     const G=S.fac[p].gold;if(bp!=null&&Math.random()<0.4)o={k:'prov',pi:bp};else if(G>=80)o={k:'gold',amt:Math.max(40,Math.min(Math.round(G*0.25),60+t))};
   }
   if(!o)return;S.demT._all=t;S.demT[f]=t;S.props.push(Object.assign({from:f,to:p,type:'dem'},o));}
 // Kriegsstimmung (gleiche Formel wie die KI-Entscheidung) und Vorwarnung vor KI-Kriegserklärungen gegen Spieler
-function warMood(f,e,myP){if(myP==null)myP=warPower(f);const cb=cbOf(f,e).length>0,cw=S.scen?0.35:0.6;let sc=(cb?cw:-cw)+grollWar(f,e,cb)+myP/Math.max(1,warPower(e))-relation(f,e)/60+(dominant()===e?1:0)+(isHumanP(e)?dif().war:0)+(rivals(e).some(x=>x!==f&&atWar(e,x))?0.3:0)+(rivals(f).some(x=>isAlly(f,x)&&atWar(x,e))?0.8:0);return sc-garDeter(f,e);}
+function warMood(f,e,myP){if(myP==null)myP=warPower(f);const cb=cbOf(f,e).length>0,cw=S.scen?0.35:0.6;let sc=(cb?cw:-cw)+grollWar(f,e,cb)+myP/Math.max(1,warPower(e))-relation(f,e)/60+(dominant()===e?1:0)+(isHumanP(e)?dif().war:0)+(rivals(e).some(x=>x!==f&&atWar(e,x))?0.3:0)+(rivals(f).some(x=>isAlly(f,x)&&atWar(x,e))?0.8:0);return sc-garDeter(f,e)+wesKrieg(f,e,cb);}
 function warWarnDelay(){const d=S&&S.diff!=null?S.diff:1;return d>=2?1:d===0?3:2;}
 function warPendOf(f,e){return(S.wpend||[]).find(w=>w.f===f&&w.e===e)||null;}
 function warThreat(f,e){(S.wpend=S.wpend||[]).push({f,e,due:S.turn+warWarnDelay(),t:S.turn});
@@ -23247,8 +23247,8 @@ function aiDiplomacy(f){if(f==='horde')return;try{warPendRound(f);}catch(er){con
   for(const e of wars){
     const d=dip(f,e);if(d.warT<4)continue;
     const losing=myP<warPower(e)*0.8;
-    const sated=((d.won&&d.won[f])||0)>=2&&d.warT>=4;
-    const tired=wwOf(f)>=60&&Math.random()<0.35;if(!(losing||tired||(sated&&Math.random()<0.4)||(d.warT>15&&Math.random()<0.2)))continue;
+    const sated=((d.won&&d.won[f])||0)>=2&&d.warT>=4,wF=clamp(1+wesSum(f,'fr'),.4,1.7);
+    const tired=wwOf(f)>=60&&Math.random()<0.35*wF;if(!(losing||tired||(sated&&Math.random()<0.4*wF)||(d.warT>15&&Math.random()<0.2*wF)))continue;
     if(isHumanP(e)&&!metBy(e,f)){d.st='peace';d.warT=0;d.truce=6;continue;}
     if(isHumanP(e)){if(S.turn-d.prop>=5&&!(e===S.player&&rmKeinFriede(f))){d.prop=S.turn;const wsc=warScore(f,e),g=(losing||wsc<=-30)?Math.min(150+Math.max(0,-wsc),Math.floor(S.fac[f].gold*(wsc<=-50?0.45:0.3))):0;S.props.push({from:f,to:e,type:'peace',gold:g});}}
     else if(!isHumanP(f)&&!S.mp&&!S.scen)kiFrieden(f,e);else if(aiEval(e,f,'peace').ok)makePeace(f,e);
@@ -23259,21 +23259,21 @@ function aiDiplomacy(f){if(f==='horde')return;try{warPendRound(f);}catch(er){con
       if(isHumanP(e)&&S.turn<8)continue;
       if(d.nap>S.turn)continue;
       if(relation(f,e)>=15)continue;
-      const sc=warMood(f,e,myP);if(sc>1.8&&Math.random()<0.12){if(e===S.player&&!S.mp&&sc-grollWar(f,e,cbOf(f,e).length>0)<=1.8){if(S.turn-(S.grollWarT??-99)<6||pk1Busy(f)||pk1Cap())continue;S.grollWarT=S.turn;}if(isHumanP(e)&&!S.mp&&warWarnDelay()>0){if(!warPendOf(f,e))warThreat(f,e);}else declareWar(f,e);break;}
+      const sc=warMood(f,e,myP);if(sc>1.8&&Math.random()<0.12*wesMul(f,'ch')){if(e===S.player&&!S.mp&&sc-grollWar(f,e,cbOf(f,e).length>0)<=1.8){if(S.turn-(S.grollWarT??-99)<6||pk1Busy(f)||pk1Cap())continue;S.grollWarT=S.turn;}if(isHumanP(e)&&!S.mp&&warWarnDelay()>0){if(!warPendOf(f,e))warThreat(f,e);}else declareWar(f,e);break;}
     }
   }
   let gbTry=false;
   for(const g of rivals(f)){
     if(!inContact(f,g))continue;
     const d=dip(f,g);
-    if(d.st==='peace'&&relation(f,g)>=15){
+    if(d.st==='peace'&&relation(f,g)>=15+wesSum(f,'bz')){
       const ok=aiEval(f,g,'ally').ok;
       if(ok){if(isHumanP(g)){if(metBy(g,f)&&S.turn-d.prop>=6&&propAllowed('ally',f,g)){d.prop=S.turn;S.props.push({from:f,to:g,type:'ally'});}}else if((S.scen||bundZahl(f)<BUND_MAX()&&bundZahl(g)<BUND_MAX())&&aiEval(g,f,'ally').ok)makeAlliance(f,g);}
     }
     // Glaubensbund: vorsichtig, nur gleicher Glaube, höchstens 2 Bünde je Reich
     if(!gbTry&&d.st==='peace'&&!d.gb&&relation(f,g)>=22&&facRel(f)&&facRel(f)===facRel(g)&&sharesBorder(f,g)&&Math.random()<(isHumanP(g)?0.06:0.03)&&gbPartners(f).length<(isHumanP(g)?2:1)&&aiEval(f,g,'gb').ok){gbTry=true;
       if(isHumanP(g)){if(metBy(g,f)&&S.turn-d.prop>=6&&propAllowed('gb',f,g)){d.prop=S.turn;S.props.push({from:f,to:g,type:'gb'});}}else if(gbPartners(g).length<1&&aiEval(g,f,'gb').ok)makeGB(f,g);}
-    if(d.st!=='war'&&!d.trade&&relation(f,g)>=12&&tradeEval(f,g).ok){
+    if(d.st!=='war'&&!d.trade&&relation(f,g)>=12-(wesHat(f,'hand')?8:0)&&tradeEval(f,g).ok){
       if(isHumanP(g)){if(metBy(g,f)&&S.turn-d.prop>=6&&Math.random()<0.3&&propAllowed('trade',f,g)&&tradeEval(g,f).ok){d.prop=S.turn;S.props.push({from:f,to:g,type:'trade'});}}
       else if(tradeEval(g,f).ok)setTrade(f,g,true);
     }
@@ -23357,7 +23357,7 @@ function demAnswer(p,yes){const me=S.player,f=p.from,N=NF(f),E=p.e?NF(p.e):'';if
   if(p.k==='gold'){S.fac[me].gold-=p.amt;S.fac[f].gold+=p.amt;relAdd(f,me,8,'Forderung erfüllt');d.nap=Math.max(d.nap||0,S.turn+15);addLog(`Du zahlst ${N} ${p.amt} Gold. 15 Runden Nichtangriffspakt.`,true,'info');}
   else if(p.k==='prov'){transferProv(me,f,p.pi);relAdd(f,me,8,'Forderung erfüllt');d.nap=Math.max(d.nap||0,S.turn+15);addLog(`Du trittst ${PROV_DEF[p.pi].name} an ${N} ab. 15 Runden Nichtangriffspakt.`,true,'bad');}
   else if(p.k==='emb'){setEmbargo(me,p.e,true);relAdd(f,me,8,'Embargo mitgetragen');trustAdd(me,2,'Bündnistreue');}
-  else if(p.k==='join'){declareWar(me,p.e);relAdd(f,me,10,'Hilfe im Krieg');trustAdd(me,3,'Bündnistreue');addLog(`Du folgst dem Ruf von ${N} in den Krieg gegen ${E}.`,true,'info');}
+  else if(p.k==='join'){declareWar(me,p.e);relAdd(f,me,10,'Hilfe im Krieg');wgAdd(f,me,'hilfe');trustAdd(me,3,'Bündnistreue');addLog(`Du folgst dem Ruf von ${N} in den Krieg gegen ${E}.`,true,'info');}
   return true;}
 function dipBadge(f){const d=dip(S.player,f),st=d.st;if(d.vas)return`<span class="dtag ally">${d.vas===f?'Vasall':'Lehnsherr'}</span>`;return`<span class="dtag ${st}">${stName(st)}</span>`;}
 function openDiplomacy(f,msg){
@@ -23467,7 +23467,7 @@ function dipAction(f,act){
   else if(act==='envoy'){const c=envoyCost();S.fac[p].gold-=c;d.emb=6;d.envT=S.turn;relAdd(p,f,3,'Gesandter');AUDIO.sfx('recruit');msg={ok:true,t:`Dein Gesandter ist am Hof von ${N}. Sechs Runden lang steigt die Beziehung.`};}
   else if(act==='nap')msg=attempt('nap',{},()=>{d.nap=S.turn+20;relAdd(p,f,5,'Nichtangriffspakt');addLog(`Nichtangriffspakt mit ${N} für 20 Runden.`,true,'good');})||{ok:true,t:`${N} schließt einen Nichtangriffspakt.`};
   else if(act.startsWith('goods:')){const g=act.slice(6),st=S.fac[p].store||{};if((st[g]||0)>=5){st[g]-=5;const so=S.fac[f].store||(S.fac[f].store={});so[g]=(so[g]||0)+5;const gain=Math.min(20,Math.round(GOODS[g].p*2.2));relAdd(p,f,gain,'Geschenk');d.giftT=S.turn;AUDIO.sfx('recruit');msg={ok:true,t:`${N} freut sich über 5 ${GOODS[g].n}: Beziehung +${gain}.`};}}
-  else if(act.startsWith('join:')){const e=act.slice(5);if(!atWar(p,e)){declareWar(p,e);relAdd(p,f,25,'Hilfe im Krieg');trustAdd(p,2,'Bündnistreue');AUDIO.sfx('horn');msg={ok:true,t:`Du trittst dem Krieg gegen ${FACTIONS[e].name} bei. ${N} ist dir dankbar (+25).`};}}
+  else if(act.startsWith('join:')){const e=act.slice(5);if(!atWar(p,e)){declareWar(p,e);relAdd(p,f,25,'Hilfe im Krieg');wgAdd(f,p,'hilfe');trustAdd(p,2,'Bündnistreue');AUDIO.sfx('horn');msg={ok:true,t:`Du trittst dem Krieg gegen ${FACTIONS[e].name} bei. ${N} ist dir dankbar (+25).`};}}
   else if(act==='marry'){closeModal();openHof('fam');return;}
   else if(act.startsWith('give:')){const pi=+act.slice(5);msg=attempt('peace',{give:pi},()=>{makePeace(p,f);transferProv(p,f,pi);refreshOwnership();})||{ok:true,t:`${N} nimmt ${PROV_DEF[pi].name} und schließt Frieden.`};}
   else if(act.startsWith('cede:')){const pi=+act.slice(5);msg=attempt('peace',{cede:pi},()=>{makePeace(p,f);transferProv(f,p,pi);refreshOwnership();})||{ok:true,t:`${N} schließt Frieden und tritt ${PROV_DEF[pi].name} ab.`};}
@@ -24124,7 +24124,7 @@ function aiFaction(f){
       if(isHumanP(o)&&shielded())continue;if(f==='rom'&&o===S.player&&hnNoLand(n))continue;if(hnNoIt(f,o,n))continue;
       if(o==='frei'&&(S.fac[f].gains||[]).filter(t=>S.turn-t<10).length>=frL.st)continue;if(stopP&&isHumanP(o))continue;
       const ratio=att/Math.max(1,provDefense(n,f,true))/(riverX(a.p,n)?1.2:1);
-      if(ratio<(o==='frei'?1.6:isHumanP(o)?dif().need:1.3)*(siegeAt(n)&&siegeAt(n).aid===a.id?0.8:1)*(shaken(a)?1.3:1))continue;
+      if(ratio<(o==='frei'?1.6:Math.max(1.1,(isHumanP(o)?dif().need:1.3)+wesSum(f,'need')))*(siegeAt(n)&&siegeAt(n).aid===a.id?0.8:1)*(shaken(a)?1.3:1))continue;
       const v=ratio+PROV_DEF[n].tax/25+(o!=='frei'?0.3:0)+Math.random()*0.3+(S.crusade&&S.crusade.mem[f]&&S.crusade.ti===n?1:0)+([...ADJ[n]].some(q=>{const w=S.prov[q].owner;return w!==f&&w!=='frei'&&isAlly(f,w)&&atWar(w,o);})?0.3:0);
       if(v>bv){bv=v;best=n;}
     }
@@ -24180,7 +24180,7 @@ function firstHints(me){if(hintsOff()||S.scen)return;for(const H of FIRST_HINTS)
 function advisorHints(){if(!S||S.mp)return;const me=S.player;S.hints=S.hints||{};try{if(S.turn>=3)firstHints(me);}catch(e){}
   if(!S.hints.exp&&S.turn>=4&&S.turn<=8){const own=provsOf(me),fr=new Set();for(const pi of own)for(const n of ADJ[pi])if(isAct(n)&&S.prov[n].owner==='frei'&&!isSeaLink(pi,n))fr.add(n);if(fr.size&&own.length<=(S.startN||own.length)){S.hints.exp=1;const nm=[...fr].slice(0,2).map(i=>PROV_DEF[i].name).join(' und ');addLog(`Ratgeber: ${nm} ${fr.size>1?'sind':'ist'} frei und schwach verteidigt. Eine frühe Eroberung bringt Steuern und Rekruten, bevor die Nachbarn erstarken.`,true,'info');}}
   const g=dif().grace;if(!S.hints.grace&&S.turn===g-3&&rivals(me).some(x=>atWar(me,x)&&x!=='horde')){S.hints.grace=1;addLog(`Ratgeber: In 3 Runden endet die Schonfrist. Reiche im Krieg mit dir dürfen dann angreifen. Besetze Grenzprovinzen und baue Mauern, oder biete Frieden an.`,true,'bad');}}
-function newRound(){try{advisorHints();}catch(e){}try{if(season()===0||!S.harv)harvRoll();fairRound();}catch(e){console.warn('Ernte/Markt',e);}try{const o=S.ownR;S.ownR=S.prov.map(P=>P.owner);if(o&&o.length===S.prov.length)S.prov.forEach((P,i)=>{if(o[i]!==P.owner){P.flip=S.turn;P.flipFrom=o[i];if(o[i]!=='frei'&&o[i]!=='horde'&&P.owner!=='frei'&&P.owner!=='horde'&&S.fac[o[i]]&&S.fac[P.owner]&&atWar(o[i],P.owner))relAdd(o[i],P.owner,-3,'Provinz erobert');}});}catch(e){}faithReset();S.doneB={};RCACHE.clear();for(const k in S.dip){const d=S.dip[k];if(d.trade)d.used=0;}try{contractRound();}catch(e){console.warn('Aufträge',e);}
+function newRound(){try{advisorHints();}catch(e){}try{if(season()===0||!S.harv)harvRoll();fairRound();}catch(e){console.warn('Ernte/Markt',e);}try{const o=S.ownR;S.ownR=S.prov.map(P=>P.owner);if(o&&o.length===S.prov.length)S.prov.forEach((P,i)=>{if(o[i]!==P.owner){const zur=P.flipFrom===P.owner&&P.flip!=null&&S.turn-P.flip<30;P.flip=S.turn;P.flipFrom=o[i];if(o[i]!=='frei'&&o[i]!=='horde'&&P.owner!=='frei'&&P.owner!=='horde'&&S.fac[o[i]]&&S.fac[P.owner]&&atWar(o[i],P.owner)){relAdd(o[i],P.owner,-3,'Provinz erobert');if(!zur)wgAdd(o[i],P.owner,'raub',i);}}});}catch(e){}faithReset();S.doneB={};RCACHE.clear();for(const k in S.dip){const d=S.dip[k];if(d.trade)d.used=0;}try{contractRound();}catch(e){console.warn('Aufträge',e);}
   try{tradeTerms();robRound();for(const f of PLAYABLE)if(alive(f))postRound(f);}catch(e){console.warn('Verträge',e);}try{crusadeRound();claimRound();}catch(e){console.warn('Kreuzzug',e);}glRunde();try{hwRound();}catch(e){console.warn('Heiliger Krieg',e);}try{compRound();}catch(e){console.warn('Kompanien',e);}diplomacyRound();try{wwRound();}catch(e){console.warn('Kriegsmüdigkeit',e);}try{tradeTrim();}catch(e){console.warn(e);}
   marketPrices();try{monoRound();}catch(e){console.warn('Monopole',e);}
   S.mods=S.mods.filter(m=>--m.t>0);
@@ -28139,8 +28139,8 @@ function nemesisRound(){if(!S||S.over)return;ensureNem();const me=S.player,f=nem
   if(!atWar(me,f)){if(N.camp){const a=getArmy(N.camp.aid);if(a)a.camp=null;N.camp=null;}
     const d=dip(me,f);N.ten=(N.ten||0)+(sharesBorder(me,f)?2:1);
     const ratio=warPower(f)/Math.max(1,warPower(me));
-    if(N.ten>=12&&d.truce<=0&&S.turn>=dif().grace+2&&nemWarOk(f,ratio)&&!isAlly(me,f)&&!pk1Busy(f)){declareWar(f,me);N.ten=0;N.cd=2;N.news.push({k:'war',q:pk1F()?riseQuote(f):null});}
-    return;}
+    if(N.ten>=12&&d.truce<=0&&S.turn>=dif().grace+2&&nemWarOk(f,ratio)&&!isAlly(me,f)&&!pk1Busy(f)){if(wesAn()&&!S.mp&&N.vor==null){N.vor=S.turn;addLog(`⚠ ${FACTIONS[f].name} zieht Heere an der Grenze zusammen. Nächste Runde bricht der Erzfeind den Frieden.`,true,'bad');return;}delete N.vor;declareWar(f,me);N.ten=0;N.cd=2;N.news.push({k:'war',q:pk1F()?riseQuote(f):null});}else if(N.vor!=null){delete N.vor;addLog(`${FACTIONS[f].name} zögert: Die Heere ziehen sich wieder von der Grenze zurück.`,true,'good');}
+    return;}delete N.vor;
   N.cd=(N.cd==null?3:N.cd)-1;
   if(N.camp){const a=getArmy(N.camp.aid);
     if(!a||!a.units.length){N.news.push({k:'fail',g:N.camp.g,t:N.camp.t});addMod(me,'order',1,5,'Feldzug abgewehrt');N.camp=null;N.cd=Math.max(N.cd,5);}
@@ -28230,6 +28230,109 @@ function placeRealmLabels(){try{placeHolyMarks();placeHanMarks();}catch(e){}if(!
 function nemCardHtml(){const f=nemF();if(!f)return'';const d=dip(S.player,f),C=S.nem.camp;
   return`<div class="nemcard"><span class="crest" style="${cst(f)}"></span><div><span class="eyebrow">Erzfeind</span><b>${esc(FACTIONS[f].name)}</b><small>${esc(mainTitle(f))} · ${d.st==='war'?`<span style="color:var(--danger)">Krieg</span>${C?` · Feldzug von ${esc(C.g)} gegen ${esc(PROV_DEF[C.t].name)}`:''}`:`Frieden · Kriegsgefahr ${Math.round(Math.min(12,S.nem.ten||0)/12*100)} %`}</small></div><button class="btn" data-nemopen>Ansehen</button></div>`;}
 
+/* ===================== GEGNER MIT CHARAKTER (v449): Wesenszüge, Gedächtnis, Stimmung =====================
+   Kein eigenes KI-System: Wesenszüge und Erinnerungen sind kleine Zuschläge in den vorhandenen Formeln (warMood, aiEval, tradeEval, grollRound, aiFaction).
+   Je Reich S.wes[f]={p:Volk,z:[a,b],r:Herrscher}, S.wg[f]=[{x,k,t,v,o}] (wer hat uns was getan, v verblasst). Nur für KI-Reiche, in Geschichten aus. */
+const WESEN_AN=true;let WESEN_MESS=null;// WESEN_MESS: nur für Messläufe (true/false übersteuert den Schalter)
+const wesAn=()=>!!S&&!S.scen&&(WESEN_MESS==null?WESEN_AN:WESEN_MESS);
+// kr Kriegsneigung (Schwelle 1,8) · ch Entschlusskraft (×) · need nötige Übermacht im Feld · fr Friedensbereitschaft (Schwelle 1) · bu Bündnis (Schwelle 2,5) · bz ab welcher Beziehung sie ein Bündnis suchen · ha Handel (Schwelle 2) · gr Groll (×) · ruf ab welcher Beziehung sie einem Hilferuf folgen
+const WESEN={
+  rach:{n:'rachsüchtig',gr:1.25,fr:-.3},
+  vors:{n:'vorsichtig',kr:-.35,ch:.7,need:.15,fr:.3},
+  hand:{n:'händlerisch',kr:-.15,ch:.85,fr:.2,ha:1.5},
+  treu:{n:'vertragstreu',kr:-.1,bu:.6,bz:-5,ruf:5},
+  erob:{n:'eroberungslustig',kr:.4,ch:1.5,need:-.1,fr:-.4},
+  fromm:{n:'fromm'},
+  stolz:{n:'stolz',gr:1.15,fr:-.5,bu:-.3},
+  opp:{n:'opportunistisch',bu:-.2,ruf:35},
+  fried:{n:'friedliebend',kr:-.5,ch:.5,fr:.6,bu:.2},
+  bund:{n:'bündnisfreudig',bu:1.1,bz:-8,ruf:10},
+  miss:{n:'misstrauisch',bu:-1,bz:10,ha:-.8},
+  gier:{n:'habgierig',ch:1.15}};
+const WES_FEIND={erob:['fried','vors'],fried:['erob','rach'],vors:['erob'],bund:['miss'],miss:['bund'],treu:['opp'],opp:['treu'],rach:['fried']};
+// Große Reiche nach ihrem geschichtlichen Ruf; ein Eintrag mit nur einem Zug bekommt den zweiten aus der Saat, alle übrigen beide
+const WES_VOLK={rom:'stolz erob',karthago:'hand rach',makedonien:'stolz erob',gallier:'stolz gier',arverner:'stolz bund',samniten:'rach stolz',syrakus:'opp hand',massilia:'hand treu',epirus:'erob opp',athen:'stolz bund',sparta:'stolz vors',odrysen:'opp gier',keltiberer:'stolz rach',etrusker:'fromm vors',tarent:'hand bund',ptolemaeer:'hand vors',seleukiden:'stolz miss',pergamon:'bund hand',bithynien:'opp vors',pontus:'opp miss',illyrer:'gier opp',dakier:'gier stolz',numider:'opp bund',lusitaner:'rach treu',belger:'stolz rach',boier:'gier erob',
+  germanen:'gier stolz',briten:'stolz miss',westrom:'stolz vors',ostrom:'fromm miss',westgoten:'opp erob',ostgoten:'opp bund',vandalen:'gier erob',franken:'erob opp',langobarden:'gier miss',hunnen:'gier erob',burgunder:'bund treu',sassaniden:'stolz fromm',
+  byzanz:'fromm miss',rhomaeer:'fromm opp',bulgaren:'rach stolz',cordoba:'hand stolz',almohaden:'fromm erob',almoraviden:'fromm erob',frankreich:'stolz opp',hrr:'fromm stolz',kirchenstaat:'fromm bund',angelsachsen:'fromm treu',asturien:'fromm rach',kiewer_rus:'hand opp',wikinger:'gier erob',skandinavier:'gier hand',italien_staaten:'hand opp',venedig:'hand opp',serbien:'stolz rach',granada:'vors hand',marokko:'stolz hand',abbasiden:'fromm hand',fatimiden:'fromm hand',seldschuken:'erob fromm',mongolen:'erob rach',chasaren:'hand opp',ungarn:'gier stolz',mamluken:'stolz fromm',
+  frankreich_nz:'stolz erob',habsburg:'fromm bund',brandenburg:'opp erob',england:'hand miss',kastilien:'fromm erob',portugal:'hand fromm',moskau_gf:'miss erob',schweden:'erob fromm',osmanen:'erob stolz',polen:'stolz treu',niederlande:'hand fried',safawiden:'fromm stolz',daenemark:'stolz hand',
+  frankreich_kaiser:'erob stolz',oesterreich:'bund vors',preussen:'stolz opp',grossbritannien:'hand miss',spanien:'fromm stolz',russland:'erob miss',usa:'hand opp',
+  araber:'fromm erob',aksum:'fromm hand',ghana:'hand vors',mali:'hand fromm',songhai:'erob hand',swahili:'hand fried',aethiopien:'fromm stolz',
+  qin:'erob rach',chu:'stolz miss',qi:'hand fried',zhao:'miss rach',han_r:'stolz bund',tang:'stolz bund',song:'hand fried',ming:'stolz vors',qing:'stolz erob',xiongnu:'gier opp',rouran:'gier rach',nwei:'erob fromm',jin_s:'vors stolz',liao:'gier stolz',xixia:'opp fromm',jurchen:'erob gier',nyuan:'rach gier',gojoseon:'stolz miss',goguryeo:'stolz erob',baekje:'bund hand',silla:'opp bund',goryeo:'fromm vors',joseon:'treu vors',yamato:'stolz bund',heian:'fried fromm',shogunat:'stolz miss',tokugawa:'miss vors',
+  funan:'hand fried',srivijaya:'hand bund',khmer:'fromm erob',daiviet:'stolz rach',pagan:'fromm fried',ayutthaya:'opp hand',taungoo:'erob stolz',malakka_s:'hand fromm',
+  azteken:'erob fromm',inka:'erob treu',maya:'fromm rach',tarasken:'miss stolz',mapuche:'stolz rach',irokesen_v:'bund treu',komantschen:'gier opp',muisca:'hand fried',mogulreich:'erob stolz',vijayanagara:'fromm stolz',marathen:'rach gier'};
+const WES_KULTUR={steppe:['gier','erob','opp','rach']};
+const WES_HERR={kriegerisch:'erob',kaufmann:'hand',gerecht:'treu',weise:'vors',volksnah:'fried',prunk:'stolz',grausam:'rach',traege:'vors'};
+function wesHash(t){let h=2166136261;for(const c of t)h=Math.imul(h^c.charCodeAt(0),16777619);h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^h>>>16)>>>0)/4294967296;}
+function wesPass(a,b){return a!==b&&!(WES_FEIND[a]||[]).includes(b)&&!(WES_FEIND[b]||[]).includes(a);}
+function wesZug(f){if(!S||!S.fac[f]||f==='horde'||f==='frei')return[];const p=facPid(f),M=S.wes||(S.wes={});let W=M[f];if(W&&W.p===p)return W.z;
+  if(S.wesS==null)S.wesS=Math.floor(Math.random()*1e9);const K=Object.keys(WESEN),r=n=>wesHash(S.wesS+'|'+f+'|'+p+'|'+n),z=(WES_VOLK[p]||'').split(' ').filter(k=>WESEN[k]);
+  if(!z.length){const L=WES_KULTUR[facCul(f)]||K;z.push(L[Math.floor(r(1)*L.length)]);}if(z.length<2){const L=K.filter(k=>wesPass(z[0],k));z.push(L[Math.floor(r(2)*L.length)]);}
+  const D=S.fac[f].dyn;M[f]={p,z,r:D&&D.ruler?D.ruler.id:null};return z;}
+const wesWirkt=f=>wesAn()&&!isHumanP(f)&&f!=='horde'&&f!=='frei'&&!!S.fac[f];
+const wesHat=(f,k)=>wesWirkt(f)&&wesZug(f).includes(k);
+function wesSum(f,k){if(!wesWirkt(f))return 0;let s=0;for(const z of wesZug(f))s+=WESEN[z][k]||0;return s;}
+function wesMul(f,k){if(!wesWirkt(f))return 1;let s=1;for(const z of wesZug(f))s*=WESEN[z][k]||1;return s;}
+// Kriegsneigung von f gegen e: fester Teil, Lage und Erinnerung, zusammen höchstens ±0,9, gegen den Spieler höchstens +0,4 (Schwelle der KI: 1,8)
+function wesKrieg(f,e,cb){if(!wesWirkt(f))return 0;let v=wesSum(f,'kr');const d=dip(f,e);
+  if(wesHat(f,'rach')&&cb)v+=.35;if(wesHat(f,'hand')&&d.trade)v-=.4;if(wesHat(f,'treu')&&d.trade)v-=.3;
+  if(wesHat(f,'fromm')){const a=facRel(f),b=facRel(e);if(a&&b)v+=a===b?-.35:.3;}
+  if(wesHat(f,'opp'))v+=rivals(e).some(x=>x!==f&&atWar(e,x))||wwOf(e)>=40?.45:-.25;
+  if(wesHat(f,'gier'))v+=S.fac[e].gold>S.fac[f].gold*1.5&&S.fac[e].gold>200?.35:0;
+  if(wesHat(f,'miss')&&facPower(e)>facPower(f))v+=.25;if(wesHat(f,'stolz')&&provsOf(e).length>provsOf(f).length)v+=.25;
+  return clamp(v-clamp(.4*wgWert(f,e),-.6,.6),-.9,isHumanP(e)?.4:.9);}
+function wesFrieden(f,e,o={}){if(!wesWirkt(f))return 0;return clamp(wesSum(f,'fr')+(wesHat(f,'gier')?((o.gold||0)/160+(o.pay||0)/16):0)+clamp(.3*wgWert(f,e),-.5,.5),-1.1,1.5);}
+function wesBund(f,e){if(!wesWirkt(f))return 0;let v=wesSum(f,'bu')+clamp(.8*wgWert(f,e),-1.5,1.2);if(wesHat(f,'fromm')){const a=facRel(f),b=facRel(e);if(a&&b)v+=a===b?.6:-.5;}return v;}
+// Beziehung, ab der ein Verbündeter dem Ruf in den Krieg folgt (sonst 20)
+function wesRuf(f){if(!wesWirkt(f))return 20;const L=wesZug(f).map(z=>WESEN[z].ruf).filter(x=>x!=null);return L.length?L.reduce((a,b)=>a+b,0)/L.length:20;}
+// ---- Gedächtnis: vier Dinge, die ein Reich nicht so schnell vergisst ----
+const WG={bruch:[-1,'bad'],raub:[-.8,'bad'],hilfe:[1,'good'],gnade:[.8,'good']};
+function wgAdd(f,x,k,o){if(!wesAn()||f===x||isHumanP(f)||!S.fac[f]||!S.fac[x]||[f,x].some(y=>y==='horde'||y==='frei'))return;const M=S.wg||(S.wg={}),L=M[f]||(M[f]=[]);let e=L.find(q=>q.x===x&&q.k===k);
+  if(e){e.v=Math.min(1.5,e.v*.5+1);e.t=S.turn;if(o!=null)e.o=o;}else L.push({x,k,t:S.turn,v:1,o:o==null?null:o});if(L.length>8){L.sort((a,b)=>b.v-a.v);L.length=8;}}
+function wgVon(f,x){return wesAn()&&S.wg&&S.wg[f]?S.wg[f].filter(e=>e.x===x).sort((a,b)=>b.v-a.v):[];}
+function wgWert(f,x){let s=0;for(const e of wgVon(f,x))s+=WG[e.k][0]*e.v;return s;}
+function wgSatz(e){const alt=e.v<.5,st=e.o!=null&&PROV_DEF[e.o]?PROV_DEF[e.o].city||PROV_DEF[e.o].name:'';return{bruch:alt?'Dein Wortbruch verblasst langsam.':'Du hast dein Wort gebrochen. Das ist nicht vergessen.',raub:alt?`Der Verlust von ${st} schmerzt kaum noch.`:`Du hast ihnen ${st} genommen.`,hilfe:alt?'Deine Hilfe im Krieg ist lange her.':'Du hast ihnen im Krieg beigestanden.',gnade:alt?'Dein milder Frieden gerät in Vergessenheit.':'Du hast sie nach dem Sieg geschont.'}[e.k];}
+// Großzügiger Frieden: Der klare Sieger verlangt nichts. Geprüft eine Runde später, weil Land, Tribut und Unterwerfung erst nach dem Friedensschluss übergeben werden
+{const _mp=makePeace;makePeace=function(a,b,t){let ws=0;try{ws=warScore(a,b);}catch(e){}const r=_mp.apply(this,arguments);try{if(wesAn()&&Math.abs(ws)>=20&&!atWar(a,b)){const W=ws>0?a:b,L=ws>0?b:a;if(!(t&&(t.gold&&t.gold.to===W||t.trib&&t.trib.to===W)))dip(a,b).gn={W,L,t:S.turn,p:provsOf(L)};}}catch(e){console.warn('Gnade',e);}return r;};}
+function wesRunde(){if(!wesAn())return;const me=S.player;
+  for(const k in S.dip){const d=S.dip[k],G=d.gn;if(!G)continue;delete d.gn;if(d.st!=='war'&&!d.vas&&!(d.trib&&d.trib.to===G.W)&&alive(G.L)&&!G.p.some(i=>S.prov[i].owner===G.W))wgAdd(G.L,G.W,'gnade');}
+  for(const f in S.wg||{}){if(!alive(f)){delete S.wg[f];continue;}const ra=wesHat(f,'rach');S.wg[f]=S.wg[f].filter(e=>{e.v*=ra&&WG[e.k][0]<0?.985:.97;return e.v>=.15&&alive(e.x)&&!(e.k==='raub'&&S.prov[e.o]&&S.prov[e.o].owner===f);});if(!S.wg[f].length)delete S.wg[f];}
+  // Neuer Herrscher, neuer Ton: der zweite Wesenszug kann sich ändern, der erste gehört zum Volk
+  for(const f of PLAYABLE){if(!wesWirkt(f)||!alive(f))continue;const z=wesZug(f),W=S.wes[f],D=S.fac[f].dyn,R=D&&D.ruler;if(!R)continue;if(W.r==null){W.r=R.id;continue;}if(W.r===R.id)continue;W.r=R.id;if(Math.random()>.45)continue;
+    let n=(R.tr||[]).map(t=>WES_HERR[t]).find(k=>k&&k!==z[1]&&wesPass(z[0],k));if(!n){const L=Object.keys(WESEN).filter(k=>k!==z[1]&&wesPass(z[0],k));n=L[Math.floor(Math.random()*L.length)];}
+    const alt=z[1];W.z=[z[0],n];if(!S.mp&&knows(f)&&nearRealm(f,me))addLog(`${R.n} herrscht nun über ${FACTIONS[f].name}. Der Hof gilt als ${WESEN[n].n}, nicht mehr als ${WESEN[alt].n}.`,true,'info');}
+  if(!S.mp)try{wesWarnen();}catch(e){console.warn('Vorwarnung',e);}}
+{const _n=newRound;newRound=function(){const r=_n.apply(this,arguments);try{wesRunde();}catch(e){console.warn('Wesen',e);}return r;};}
+// ---- Stimmung: liest dieselben Werte, mit denen die KI entscheidet ----
+// Darf f in diesem Zug überhaupt Krieg gegen e beginnen? (Bedingungen aus aiDiplomacy)
+function wesDarf(f,e){const d=dip(f,e);if(d.st!=='peace'||d.truce>0||d.nap>S.turn||S.turn<4||wwOf(f)>=50||!sharesBorder(f,e)||relation(f,e)>=15)return false;if(isHumanP(e)&&(S.turn<8||scenShield()))return false;return rivals(f).filter(x=>atWar(f,x)).length<2;}
+// Kriegswert; gegen den Spieler zählt auch die Bremse für Kriege aus Groll
+function wesLust(f,e){if(!wesDarf(f,e))return 0;const sc=warMood(f,e);if(e===S.player&&!S.mp&&sc>1.8&&sc-grollWar(f,e,cbOf(f,e).length>0)<=1.8&&(pk1Busy(f)||pk1Cap()))return 1.5;return sc;}
+// Nächstes Angriffsziel: gleiche Rechnung wie aiFaction, ohne den Zufallsanteil und mit 13 % Vorgriff, weil die KI vor dem Marsch noch aushebt. nur = nur Orte des Reichs e; frei = auch ohne ausreichende Übermacht
+function wesZiel(f,e,frei){if(!frei&&(isHumanP(e)&&shielded()||pk1Stop(f)))return null;let best=null,bv=-1;
+  for(const a of S.armies){if(a.f!==f||!a.units.length||a.boat||a.hold>=S.turn||a.camp!=null||a.st==='belagern'&&siegeAt(a.sieg))continue;const att=armyPower(a),ht=frei?0:threat(a.p,f);if(ht>0&&ht>(provDefense(a.p)-att)*1.1)continue;let b=null,w=-1;
+    for(const n of ADJ[a.p]){const o=S.prov[n].owner;if(o===f||!isAct(n)||(frei?o!==e:!atWar(f,o)||raidPact(f,o)))continue;if(isSeaLink(a.p,n)&&seaBlocked(f,a.p,n))continue;const r=att/Math.max(1,provDefense(n,f,true))/(riverX(a.p,n)?1.2:1);if(!frei&&r<Math.max(1.1,(o==='frei'?1.6:isHumanP(o)?dif().need:1.3)+(o==='frei'?0:wesSum(f,'need')))*(siegeAt(n)&&siegeAt(n).aid===a.id?.8:1)*(shaken(a)?1.3:1)*.87)continue;const v=r+PROV_DEF[n].tax/25+(o!=='frei'?.3:0);if(v>w){w=v;b=n;}}
+    if(b!=null&&S.prov[b].owner===e&&w>bv){bv=w;best={ti:b,a};}}
+  if(!best&&frei){for(const pi of provsOf(e))if([...ADJ[pi]].some(n=>S.prov[n].owner===f)){const v=PROV_DEF[pi].tax/25-provDefense(pi)/60;if(!best||v>bv){bv=v;best={ti:pi,a:null};}}}
+  return best;}
+const WES_F={bad:'#e58a62',mid:'#e9c277',good:'#a5cf80'};
+function wesStimmung(f){const me=S.player,d=dip(me,f),ort=i=>PROV_DEF[i].city||PROV_DEF[i].name,N=x=>knows(x)?FACTIONS[x].name:'ein fernes Reich',w=S.mp?null:warPendOf(f,me),nem=f===nemF(),X=(k,t,c)=>({k,t,c:WES_F[c]});
+  if(w)return X('droht',`Droht dir mit Krieg${w.due>S.turn?`, noch ${w.due-S.turn} ${w.due-S.turn===1?'Runde':'Runden'}`:''}`,'bad');
+  if(atWar(f,me)){if(!nem&&aiEval(f,me,'peace').ok)return X('muede','Ist des Krieges müde','mid');const C=nem&&S.nem.camp;if(C)return X('zieht',`Zieht gegen ${ort(C.t)}`,'bad');const z=wesZiel(f,me);return z?X('zieht',`Will als Nächstes ${ort(z.ti)}`,'bad'):shielded()?X('krieg','Sammelt noch seine Kräfte','bad'):X('krieg','Wartet auf eine Schwäche an deiner Grenze','bad');}
+  if(nem&&S.nem.vor!=null)return X('droht','Bricht nächste Runde den Frieden','bad');
+  const kr=rivals(f).filter(x=>atWar(f,x)&&x!=='horde'),l=wesLust(f,me);if(l>1.8||nem&&(S.nem.ten||0)>=8)return X('ruestet','Rüstet gegen dich','bad');
+  if(wwOf(f)>=50)return X('ruhe','Kriegsmüde','mid');if(l>1.2){const z=wesZiel(f,me,true);if(z)return X('auge',`Hat ein Auge auf ${ort(z.ti)}`,'mid');}
+  if(d.st==='ally')return kr.length?X('kampf',`Steht zu dir, kämpft gegen ${N(kr[0])}`,'good'):X('bund','Steht zu dir','good');if(kr.length)return X('kampf',`Kämpft gegen ${N(kr[0])}`,'mid');
+  if(inContact(f,me)){if(relation(f,me)>=15+wesSum(f,'bz')&&aiEval(f,me,'ally').ok)return X('freund','Sucht ein Bündnis mit dir','good');if(!d.trade&&relation(f,me)>=12-(wesHat(f,'hand')?8:0)&&tradeEval(f,me).ok)return X('handel','Will mit dir handeln','good');}
+  let o=null,ov=1.8;for(const x of rivals(f))if(x!==me&&x!=='horde'&&sharesBorder(f,x)){const v=wesLust(f,x);if(v>ov){ov=v;o=x;}}if(o)return X('gegen',`Rüstet gegen ${N(o)}`,'mid');
+  if(!S.scen&&bundZahl(f)<BUND_MAX()&&(wesHat(f,'bund')||rivals(f).some(x=>x!==me&&sharesBorder(x,f)&&facPower(x)>facPower(f)*1.6&&!isAlly(x,f))))return X('sucht','Sucht Freunde','mid');
+  return grollOf(f)>=GROLL_ON?X('groll','Grollt dir','bad'):X('ruhig','Hält Ruhe','mid');}
+// Eine Runde Vorwarnung: Heere, die nach heutigem Stand im nächsten Zug angreifen. Höchstens zwei Meldungen je Runde, je Ort alle sechs Runden
+function wesWarnen(){const me=S.player,V=S.wesV||(S.wesV={});for(const k in V)if(S.turn-V[k]>=6)delete V[k];let n=0;
+  for(const f of rivals(me)){if(n>=2)break;if(f==='horde'||!atWar(f,me)||isHumanP(f))continue;const z=wesZiel(f,me);if(!z||V[z.ti]!=null||siegeAt(z.ti))continue;V[z.ti]=S.turn;n++;addLog(`⚠ ${FACTIONS[f].name} sammelt sich vor ${PROV_DEF[z.ti].city||PROV_DEF[z.ti].name}. Ein Angriff steht bevor.`,true,'bad');}}
+// Anzeige: zwei Worte, eine Zeile Stimmung, höchstens ein Satz Erinnerung
+function wesHtml(f){try{if(!wesAn()||isHumanP(f)||!knows(f))return'';const z=wesZug(f).map(k=>WESEN[k].n),s=wesStimmung(f),e=wgVon(f,S.player)[0],t=z.join(' und ');return`<p class="wesz"><b>${esc(t.charAt(0).toUpperCase()+t.slice(1))}</b><span style="color:${s.c}">${esc(s.t)}</span>${e?`<small>${esc(wgSatz(e))}</small>`:''}</p>`;}catch(e){console.warn('Stimmung',e);return'';}}
+{const st=document.createElement('style');st.textContent=`.wesz b{font:600 1.06em Alegreya,serif;color:#f3e6c8}.wesz span{font-weight:700}.wesz small{display:block;font-size:.93em;line-height:1.25;color:#cbbd9f}.wesz b::after{content:'·';margin:0 .4em;color:#8a7a58}.vhe .wesz{font:500 17.5px/1.3 'Alegreya Sans',sans-serif;margin:2px 0 8px!important}.vhe .wesz b,.vhe .wesz span{display:block}.vhe .wesz b::after{content:none}`;document.head.appendChild(st);}
+
 /* ===================== GEGNER, DIE ZURÜCKSCHLAGEN (Groll, Aufsteiger, Verlustgrenze) ===================== */
 // Stärke der neuen Gegenkräfte gegen den Spieler: Normal/Schwer voll, Leicht halb; in Geschichten und im Mehrspieler aus
 function pk1F(){if(!S||S.scen||S.mp)return 0;return S.diff===0?0.5:1;}
@@ -28288,7 +28391,7 @@ function grollDemand(f,P){const F=FACTIONS[f].name,me=S.player,top=P.filter(x=>x
 function grollRound(){const k=pk1F(),me=S.player;if(!k||!alive(me)){return;}S.groll=S.groll||{};
   for(const f of PLAYABLE){if(f===me||f==='horde'||!S.fac[f]||!alive(f)||isHumanP(f)){if(S.groll[f])delete S.groll[f];continue;}
     const near=sharesBorder(f,me)||nearRealm(f,me);let G=S.groll[f];if(!near&&!G)continue;
-    const P=near?grollParts(f,me):[],tgt=clamp(P.reduce((s,x)=>s+x[1],0)*k,0,100);if(!G)G=S.groll[f]={v:0};
+    const P=near?grollParts(f,me):[],tgt=clamp(P.reduce((s,x)=>s+x[1],0)*k*wesMul(f,'gr'),0,100);if(!G)G=S.groll[f]={v:0};
     G.v=Math.round(clamp(G.v+clamp(tgt-G.v,-3,4),0,100));if(!near&&G.v<=0){delete S.groll[f];continue;}
     if(near){G.w=P.filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);G.dem=grollDemand(f,P);}
     if(G.v>=GROLL_ON&&!atWar(f,me)&&knows(f)&&(G.ann==null||S.turn-G.ann>=15)){G.ann=S.turn;addLog(`⚠ ${G.dem} Groll ${G.v} (${(G.w||[]).join(', ')}). Ohne Zugeständnis droht Krieg.`,true,'bad');}}}
@@ -28389,7 +28492,7 @@ function pk2Realm(par,ps,o){const sl=pk2Slot();if(!sl||!ps.length)return null;co
   S.armies=S.armies.filter(a=>a.f!==sl);
   for(const k in S.dip){const[a,b]=k.split('|');if(a===sl||b===sl)delete S.dip[k];}
   for(const x in S.fac){const M=S.fac[x].met;if(M)delete M[sl];}
-  if(S.groll)delete S.groll[sl];if(S.grollW)delete S.grollW[sl];
+  if(S.groll)delete S.groll[sl];if(S.grollW)delete S.grollW[sl];if(S.wg)delete S.wg[sl];if(S.wes)delete S.wes[sl];
   const usedC=new Set(Object.keys(R.R).filter(alive).map(x=>R.R[x].c)),col=PK2_COL.find(c=>!usedC.has(c))||rnd1x(PK2_COL);
   let cul=null,rel=null;try{cul=facCul(par);rel=facRel(par);}catch(e){}
   const pid=P0.people||SLOT_PEOPLE[par];
@@ -29074,7 +29177,7 @@ function tradeEval(ai,p){const parts=[],rel=relation(ai,p),nf=nemF();
   parts.push(sharesBorder(ai,p)?['Gemeinsame Grenze',1]:nearRealm(ai,p)?['Nachbarschaft',0.5]:['Weite Wege',-1]);
   {const m=marketSum(p);if(m>=3)parts.push([p===S.player?'Deine Märkte':'Märkte',Math.round(Math.min(1.5,m/6)*10)/10]);}
   if(dominant()===p)parts.push(['Fürchtet die Übermacht',-1.5]);else if(mistrust(p))parts.push(['Misstrauen gegen die Übermacht',-1]);
-  if(!tradeCount(ai))parts.push(['Sucht Handelspartner',0.5]);
+  if(!tradeCount(ai))parts.push(['Sucht Handelspartner',0.5]);{const w=wesSum(ai,'ha');if(w)parts.push([w>0?'Händlerisches Volk':'Misstrauischer Hof',w]);}
   const sc=Math.round(parts.reduce((s,x)=>s+x[1],0)*10)/10;
   return sc>=2?{ok:true,parts,sc,m:sc-2}:{ok:false,parts,sc,m:sc-2,why:`${FACTIONS[ai].name} hat zu wenig Interesse.`};}
 function tradeInfoHtml(f){const p=S.player,te=tradeEval(f,p),d=dip(p,f);
@@ -29889,12 +29992,12 @@ function tiGegen(f,T){const p=S.player,wu=tiWunsch(f),L=[],add=(fn,txt,r)=>{cons
   return L.sort((a,b)=>a.r-b.r)[0]||null;}
 function tiGeisel(von,an){const d=dip(von,an),h=hosCand(von);if(!h||d.hos)return;dynRemove(S.fac[von].dyn,h);d.hos={from:von,to:an,id:h.id,n:h.n,t:S.turn,until:S.turn+20,p:h};addLog(`${h.n} lebt nun 20 Runden als Geisel am Hof von ${FACTIONS[an].name}.`,true,von===S.player?'info':'good');}
 function tiSchluss(f,T){const p=S.player,d=dip(p,f),G=T.g,W=T.w,N=FACTIONS[f].name,w=tiWert(f,T),krieg=d.st==='war',nurG=!T.v.length&&!Object.keys(W).length,k=EPOCH_COST[ep()],zahl=(a,b,g)=>{g=Math.min(g,Math.floor(S.fac[a].gold));S.fac[a].gold-=g;S.fac[b].gold+=g;};
-  if(krieg)makePeace(p,f);if(G.hos)tiGeisel(p,f);if(W.hos)tiGeisel(f,p);if(G.gold)zahl(p,f,G.gold);if(W.gold)zahl(f,p,W.gold);
+  if(krieg){makePeace(p,f);if(Object.keys(W).length)delete d.gn;}if(G.hos)tiGeisel(p,f);if(W.hos)tiGeisel(f,p);if(G.gold)zahl(p,f,G.gold);if(W.gold)zahl(f,p,W.gold);
   if(G.trib)d.trib={from:p,to:f,amt:tiTrib(),t:10};if(W.trib)d.trib={from:f,to:p,amt:tiTrib(),t:10};if(G.prov!=null)transferProv(p,f,G.prov);if(W.prov!=null)transferProv(f,p,W.prov);
   if(G.ware){const a=S.fac[p].store,b=S.fac[f].store||(S.fac[f].store={});a[G.ware]-=5;b[G.ware]=(b[G.ware]||0)+5;}
   if(T.v.includes('trade'))setTrade(p,f,true);if(T.v.includes('nap')){d.nap=S.turn+20;relAdd(p,f,5,'Nichtangriffspakt');addLog(`Nichtangriffspakt mit ${N} für 20 Runden.`,true,'good');}if(T.v.includes('acc')){d.acc=S.turn+30;relAdd(p,f,3,'Durchmarschrecht');addLog(`Durchmarschrecht mit ${N} für 30 Runden.`,true,'good');}
   if(T.v.includes('gb'))makeGB(p,f);if(T.v.includes('ally'))makeAlliance(p,f);if(W.vas)makeVassal(p,f);
-  if(G.krieg&&!atWar(p,G.krieg)){declareWar(p,G.krieg);relAdd(p,f,25,'Hilfe im Krieg');trustAdd(p,2,'Bündnistreue');}if(W.krieg&&!atWar(f,W.krieg)){declareWar(f,W.krieg,true);relAdd(p,f,-4,'Hilfe eingefordert');}
+  if(G.krieg&&!atWar(p,G.krieg)){declareWar(p,G.krieg);relAdd(p,f,25,'Hilfe im Krieg');wgAdd(f,p,'hilfe');trustAdd(p,2,'Bündnistreue');}if(W.krieg&&!atWar(f,W.krieg)){declareWar(f,W.krieg,true);relAdd(p,f,-4,'Hilfe eingefordert');}
   if(nurG)relAdd(p,f,Math.min(25,(G.gold||0)/(6*k)+(G.trib?10:0)+(G.prov!=null?20:0)+(G.ware?GOODS[G.ware].p*2.2:0)),'Geschenk');else if(!T.v.length&&!w.geb&&d.vas!==f)relAdd(p,f,-15,'Tribut erzwungen');else if(w.v>1.5&&w.geb>0)relAdd(p,f,Math.min(10,w.v*2),'Großzügiger Handel');
   AUDIO.sfx(T.v.includes('ally')||krieg?'win':'tech');refreshOwnership();refresh();
   return nurG?'Ein Geschenk. Das vergesse ich nicht.':W.vas?'Ich beuge das Knie. Vergiss nicht, wer es beugen musste.':krieg?'Dann ist es vorbei. Ruft die Männer zurück.':T.v.includes('ally')?'Meine Hand darauf. Dein Feind ist jetzt meiner.':!T.v.length&&!w.geb?'Nimm es. Und bete, dass wir nie die Plätze tauschen.':'Abgemacht. Setzt die Siegel darunter.';}
@@ -34625,7 +34728,7 @@ function dszHtml(){const me=S.player,cap=x=>{const c=capitalOf(x);return c!=null
   return`<div class="szbg" style="background-image:url('${pkUrl('dip_buendnis_'+eraOf(ep())+'1')||evImg('thron','d')}');background-position:50% 30%"></div><div class="szv" style="background:linear-gradient(#0d0a07c8,#0d0a07a0 40%,#0d0a07ee 76%)"></div>
    <div class="fszk"><div><h1>Mit wem willst du sprechen?</h1><p class="szm" style="margin-top:7px;font-size:18px">${A.length?`${A.filter(x=>atWar(me,x.f)).length?`Du führst Krieg gegen ${A.filter(x=>atWar(me,x.f)).slice(0,2).map(x=>esc(FACTIONS[x.f].name)).join(' und ')}.`:'Es herrscht Frieden.'}`:'Noch kennst du keinen anderen Herrscher.'}</p></div><nav class="fsze">${S0>1?`<button data-ds="-1"${DSZ.s?'':' disabled'}>‹</button><button data-ds="1"${DSZ.s<S0-1?'':' disabled'}>›</button>`:''}<button data-dx="vertr">Verträge</button><button data-dx="wkarte">Zur Karte</button><button data-dx="kund"${zk?'':' disabled'}>Kundschafter · ${ze}</button></nav></div>
    <div class="hsr dsr">${V.map(x=>{const q=dszWort(x.f);return`<button class="hsp${x.f===f?' an':''}" data-df="${x.f}"><i style="border-color:${esc(FACTIONS[x.f].color)}">${herrscherBild(x.f)}</i><span class="crest" style="${cst(x.f)}"></span><b>${esc(FACTIONS[x.f].name)}</b><small style="color:${q[1]}">${q[0]}</small></button>`;}).join('')}</div>
-   ${f?`<section class="szg stu dsu"><div class="stg"><i class="dsw"><span class="crest" style="${cst(f)}"></span></i><div><h2>${esc(FACTIONS[f].name)}</h2><p>${D&&D.ruler?`${esc(D.ruler.n)} herrscht über `:''}${provsOf(f).length} ${provsOf(f).length===1?'Ort':'Orte'}. <span style="color:${w[1]}">${w[0]}</span>${d.trade?', ihr treibt Handel':''}.</p>${g&&g.length?`<p class="szm">Kämpft gegen ${g.map(x=>esc(FACTIONS[x].name)).join(', ')}.</p>`:atWar(me,f)?'':'<p class="szm">Führt gerade keinen Krieg, von dem du weißt.</p>'}</div><div class="stgk"><button class="szc" ${kt?`data-dgo="${f}"`:'disabled'}>${atWar(me,f)?'Unterhändler senden':'Verhandeln'}</button>${kt?'':'<p style="color:#e9b08a">Zu weit entfernt für Gesandte.</p>'}<button class="stl" data-dmap="${f}">Auf der Karte zeigen</button></div></div></section>`:''}`;}
+   ${f?`<section class="szg stu dsu"><div class="stg"><i class="dsw"><span class="crest" style="${cst(f)}"></span></i><div><h2>${esc(FACTIONS[f].name)}</h2><p>${D&&D.ruler?`${esc(D.ruler.n)} herrscht über `:''}${provsOf(f).length} ${provsOf(f).length===1?'Ort':'Orte'}. <span style="color:${w[1]}">${w[0]}</span>${d.trade?', ihr treibt Handel':''}.</p>${g&&g.length?`<p class="szm">Kämpft gegen ${g.map(x=>esc(FACTIONS[x].name)).join(', ')}.</p>`:atWar(me,f)?'':'<p class="szm">Führt gerade keinen Krieg, von dem du weißt.</p>'}${wesHtml(f)}</div><div class="stgk"><button class="szc" ${kt?`data-dgo="${f}"`:'disabled'}>${atWar(me,f)?'Unterhändler senden':'Verhandeln'}</button>${kt?'':'<p style="color:#e9b08a">Zu weit entfernt für Gesandte.</p>'}<button class="stl" data-dmap="${f}">Auf der Karte zeigen</button></div></div></section>`:''}`;}
 {const st=document.createElement('style');st.textContent=`
 .hsr{position:absolute;left:var(--l);right:var(--r);top:112px;bottom:calc(max(24px,env(safe-area-inset-bottom)) + 236px);display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;align-content:center;justify-items:center}.dsr{grid-template-columns:repeat(7,minmax(0,1fr))}@media (max-width:1100px){.dsr{grid-template-columns:repeat(6,minmax(0,1fr))}}
 #szene .hsp{position:relative;width:100%;max-width:170px;text-align:center;padding:8px 4px;border-radius:12px;border:2px solid #0000}#szene .hsp.an{border-color:#ffdf9a;background:#0d0a0766;box-shadow:0 0 24px #ffcf6a44}.hsp>i{display:grid;place-items:center;width:clamp(88px,15vh,132px);height:clamp(88px,15vh,132px);margin:0 auto 8px;border-radius:50%;border:4px solid #a07a3e;background:#241c12;overflow:hidden;box-shadow:0 10px 24px #000b}.hsp>i img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}.hsp>i img.stuhl{object-fit:contain;padding:18%;opacity:.75}.hsp>i .crest{width:52%;height:62%}.hsp>b{display:block;font:700 17.5px/1.1 Alegreya,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hsp>small{font-size:15px;color:#cbbd9f}#szene .hsp.zu{opacity:.5}
@@ -34693,7 +34796,7 @@ function dkMaechte(){const me=S.player,nb=new Set();for(const i of provsOf(me))f
 let DK_L=[];
 function dkHtml(){const me=S.player,F=S.fac[me];DK_L=dkMaechte();const kr=DK_L.filter(x=>atWar(me,x.f)),ze=scoutCost(),zk=F.gold>=ze&&(F.scoutT||-99)+4<=S.turn&&scoutTargets(me).length,f=DSZ.f&&DK_L.some(x=>x.f===DSZ.f)?DSZ.f:null;
   let u;if(f){const w=dszWort(f),D=dynOf(f),kt=inContact(me,f),d=dip(me,f),g=rivals(f).filter(x=>x!==me&&atWar(f,x)&&knows(x)).slice(0,3),bu=rivals(f).filter(x=>x!==me&&dip(f,x).st==='ally'&&knows(x)).slice(0,3),n=provsOf(f).length;
-    u=`<section class="szg dku"><i class="dkp">${herrscherBild(f)}</i><div><h2>${esc(FACTIONS[f].name)}</h2><p style="color:${w[1]};font-weight:700">${w[0]}${d.trade?', ihr treibt Handel':''}</p><p>${D&&D.ruler?`${esc(D.ruler.n)} herrscht über `:'Herrscht über '}${n} ${n===1?'Ort':'Orte'}.${g.length?` Kämpft gegen ${g.map(x=>esc(FACTIONS[x].name)).join(', ')}.`:''}${bu.length?` Verbündet mit ${bu.map(x=>esc(FACTIONS[x].name)).join(', ')}.`:''}</p></div><div class="dkk"><button class="szc" ${kt?`data-dgo="${f}"`:'disabled'}>${kt?atWar(me,f)?'Unterhändler senden':'Verhandeln':'Zu weit entfernt'}</button></div></section>`;}
+    u=`<section class="szg dku"><i class="dkp">${herrscherBild(f)}</i><div><h2>${esc(FACTIONS[f].name)}</h2><p style="color:${w[1]};font-weight:700">${w[0]}${d.trade?', ihr treibt Handel':''}</p><p>${D&&D.ruler?`${esc(D.ruler.n)} herrscht über `:'Herrscht über '}${n} ${n===1?'Ort':'Orte'}.${g.length?` Kämpft gegen ${g.map(x=>esc(FACTIONS[x].name)).join(', ')}.`:''}${bu.length?` Verbündet mit ${bu.map(x=>esc(FACTIONS[x].name)).join(', ')}.`:''}</p>${wesHtml(f)}</div><div class="dkk"><button class="szc" ${kt?`data-dgo="${f}"`:'disabled'}>${kt?atWar(me,f)?'Unterhändler senden':'Verhandeln':'Zu weit entfernt'}</button></div></section>`;}
   else u=`<p class="dkh">${DK_L.length?'Tippe ein Reich auf der Karte an.':'Noch kennst du kein anderes Reich.'}</p>`;
   return`<div class="dko"></div><div class="rszk"><h1>Diplomatie</h1><p class="szm" style="margin-top:6px;font-size:18px">${kr.length?`Du führst Krieg gegen ${kr.slice(0,3).map(x=>esc(FACTIONS[x.f].name)).join(', ')}.`:'Es herrscht Frieden.'}</p></div>
    <nav class="rszr"><button data-dw="wand">Alle Herrscher</button><button data-dw="vertr">Verträge</button><button data-dw="kund"${zk?'':' disabled'}>Kundschafter · ${ze}</button></nav>
@@ -34797,7 +34900,7 @@ function vszZeigen(f,msg){const D=$('#dialog'),p=S.player,d=dip(p,f),rel=relatio
   if(d.trade)st.push(`Handel, noch ${Math.max(0,(d.tEnd||S.turn)-S.turn)} Runden`);if(d.nap>S.turn)st.push(`Pakt, noch ${d.nap-S.turn} Runden`);if(d.acc>S.turn)st.push('Durchmarsch frei');if(isGB(p,f))st.push('Glaubensbund');if(d.trib)st.push(`${d.trib.from===p?'Du zahlst':'Du erhältst'} ${d.trib.amt} Gold Tribut`);if(d.truce>0)st.push(`Waffenruhe, noch ${d.truce} Runden`);
   const spr=msg?msg.t:TI&&TI.geg?TI.geg:kt?dipSpruch(f,rel,fp/Math.max(1,mp),d,parts):'Kein Bote hat dieses Land je erreicht.',kr=d.st==='war'?warScore(p,f):0,macht=fp>mp*1.5?'deutlich stärker als du':fp>mp*1.1?'etwas stärker als du':fp>mp*.9?'so stark wie du':fp>mp*.6?'etwas schwächer als du':'deutlich schwächer als du';
   const html=`<div class="szbg" style="background-image:url('${weltBg(heroImg('ev_thron',f,true)||evImg('thron','d'))}');background-position:50% 30%"></div><div class="szv" style="background:linear-gradient(90deg,#0d0a07d0,#0d0a07a8 30%,#0d0a07e0 60%,#0d0a07ea)"></div>
-   <div class="vhe"><div class="vbi" style="--f:${esc(FACTIONS[f].color)}">${herrscherBild(f)}${R&&R.sex==='m'?`<span class="crest" style="${cst(f)}"></span>`:''}</div><h1>${R?esc(R.n):esc(mainTitle(f))}</h1><p class="vla"><b>${esc(FACTIONS[f].name)}</b> · <span style="color:${w[1]}">${nem?'Erzfeind':w[0]}</span></p>
+   <div class="vhe"><div class="vbi" style="--f:${esc(FACTIONS[f].color)}">${herrscherBild(f)}${R&&R.sex==='m'?`<span class="crest" style="${cst(f)}"></span>`:''}</div><h1>${R?esc(R.n):esc(mainTitle(f))}</h1><p class="vla"><b>${esc(FACTIONS[f].name)}</b> · <span style="color:${w[1]}">${nem?'Erzfeind':w[0]}</span></p>${wesHtml(f)}
     <p class="szm">${provsOf(f).length} ${provsOf(f).length===1?'Ort':'Orte'}, ${macht}${st.length?`<br>${st.map(esc).join(' · ')}`:''}</p>${d.st==='war'?`<p class="vkr">Im Krieg bist du ${esc(warScoreTxt(kr))}.</p>`:''}
     <div class="vbz"><div><i style="left:${Math.round((clamp(rel,-100,100)+100)/2)}%"></i></div><p>${S3.map(([l,v])=>`<span class="${v<0?'n':'p'}">${esc(l)}</span>`).join('')||'<span>Ihr kennt euch kaum.</span>'}</p></div></div>
    <div class="vmi"><q class="${msg?(msg.ok===false?'nein':msg.ok?'ja':''):''}">${esc(spr)}</q><div class="vtisch"></div>${tisch?'':`<div class="vleer"><p>${nem?'Mit dem Erzfeind gibt es keinen Vertrag, solange einer von euch steht.':'Zu weit entfernt. Gesandte brauchen eine gemeinsame Grenze, denselben Kontinent oder ab der Frühen Neuzeit zwei Häfen.'}</p></div>`}</div>
