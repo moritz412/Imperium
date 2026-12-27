@@ -46,3 +46,8 @@ Reiter: `lanze_gesenkt` ist seit v401 eine Schleife (loop in der Datei gesetzt).
 - `welt.py`: Truppen außerhalb Roms (Spätrom, Südostasien, Korea, Qing, Strelitzen, Flügelhusaren, Nizam). Zuordnung im Schlachtkern: `weltPaket`.
 - Gesichter: `figur.miene` (Ausdruck), `figur.gesichtsform` (eigene Kopfform je Kit und Look), Hautbemalung `malen.haut`.
 - Pferd: `tiere.py <ordner mit k_P_pferd.json> <aus> pferd` (Grundnetz `pferd_grund.npz`, Lizenz in `dev/docs/lizenzen_modelle.md`); `b2_pferd.json` danach nicht übernehmen.
+
+## 27.12.2026: Füße fest, Schild am Mann (nach haltung.py, jetzt die letzten Schritte)
+- `fussfest.py <ordner>`: Stützfuß bleibt per IK am Boden, `speed` je Gang passt dazu; Huf rollt ab, Kamel im Pass, Elefant mit neuem Gang. Einmal je Datei (Kennzeichen `fest`).
+- `tragen.py <ordner> <koerper_eu.npz>`: Schild nah am Körper, Klinge fest in der Hand, Pike waagrecht mit weitem Griff und Stoß, Gefallene lassen Arme und Schild sinken (Kennzeichen `trag`; Gewehr, Armbrust, Bogen unverändert).
+- Prüfung: `node dev/tests/fussgleiten.js` (cm Rutschen je Schritt, vorher und nachher). Ausgangsstand ohne beide Schritte: `git show a19ee36:dev/proto/figuren/b2_<art>.json`.
