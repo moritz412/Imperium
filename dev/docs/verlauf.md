@@ -665,3 +665,5 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - Licht je Lage (review_2712, Maßnahmen A bis C) ohne zusätzlichen Durchlauf. Schlüsselorte: Vorteil nur für den Eroberer, gemessen 35 von 48 Siegen mit Orten gegen 36 von 48 ohne; in der Kampagne noch aus. Karte merkt sich gesenkte Auflösung nicht mehr dauerhaft. Echtes iPad nicht getestet.
 ## v450
 - Neue Mauer, Tore und Türme im Mittelalter (rund 84.000 Dreiecke und 5 Zeichenaufrufe mehr im Torblick, Cloud). Echtes iPad nicht getestet.
+## v451
+- Effekte neu, 2,5 statt 43 KB Hochladen je Bild (Cloud-Messung), Regeln unverändert. Echtes iPad nicht getestet.
