@@ -3967,8 +3967,8 @@ function slotFrei(u,id){   // Hintermann der Spalte rückt nach
 /* Kampfwerte der Feldschlacht (28.12., gemessen mit dev/tests/balance_mess.js). Im Sturm auf Stadt und Burg (WA) gelten unverändert die alten Werte, dort ist die Belagerung eigens abgestimmt.
    Schadensfaktor im Handgemenge: L_WUNDE Front gegen Front (meist Fleischwunden), L_SEITE in Flanke oder Durchbruch, L_REITER mit Reitern · JAGD_TREFF Reiterhieb auf Fliehende
    ANST_… Ansturm: Schaden gegen geschlossene Front und gegen Reiter, Mutverlust je Aufprall · MV_… Mutverlust: je Gefallenem (bei 40 Mann, Reiter bei 20), Nachbarflucht, je Sekunde bei Ermüdung, Unterlegenheit, in Flanke und Rücken */
-const[L_WUNDE,L_SEITE,L_REITER]=WA?[1,1,1]:[.33,.6,.55],JAGD_TREFF=WA?1:.25,[ANST_LINIE,ANST_REITER,ANST_MUT]=WA?[1.25,1.25,.45]:[.55,.7,.15];
-const MV_NACHBAR=6,[MV_TOT,MV_REIT]=WA?[2.1,0]:[2.6,2],[MV_MUEDE,MV_UEBER,MV_FLANKE,MV_RUECKEN]=WA?[.13,.35,1.8,3.2]:[.09,.25,.6,1.5];
+const[L_WUNDE,L_SEITE,L_REITER]=WA?[1,1,1]:[.25,.45,.45],JAGD_TREFF=WA?1:.25,[ANST_LINIE,ANST_REITER,ANST_MUT]=WA?[1.25,1.25,.45]:[.55,.7,.15];
+const MV_NACHBAR=4,[MV_TOT,MV_REIT]=WA?[2.1,0]:[3.2,2.4],[MV_MUEDE,MV_UEBER,MV_FLANKE,MV_RUECKEN]=WA?[.13,.35,1.8,3.2]:[.09,.25,.6,1.5];
 const LSCHILD=WA?.84:.88,LTAKT=1.85,LEINE=[1.7,1.15,.6,.45],sFrei=new Float32Array(60*64);
 function gliedVon(i){const u=U[sUnit[i]];return(sSlot[i]/u.br)|0;}
 function abloesen(u){   // Atempause: müde Männer des ersten Glieds tauschen mit dem Hintermann
@@ -4078,24 +4078,27 @@ function hashBauen(){
    treffen die Steine von der Mauer härter, damit der Sturm nicht leichter wird. Feldschlacht unverändert. */
 const frisch=u=>WA?Math.min(1,.3+2.8*(1-u.strength/Math.max(1,u.np))):1;
 let aufT_=0;
-/* ---- Eingekesselt (28.12., Moritz: „Truppen ganz vernichten, nicht nur fliehen“): Wessen Mut bricht, der flieht nur, wenn ein Weg frei ist. Stehen in drei von vier Richtungen Gegner dicht
-   oder liegt hinter ihm tiefes Wasser, kämpft er weiter bis zum letzten Mann, mit sinkendem Kampfwert (KESSEL_MIN). Öffnet sich ein Weg, flieht er doch. Gilt für beide Seiten.
+/* ---- Eingekesselt (28.12., Moritz: „Truppen ganz vernichten, nicht nur fliehen“): Wessen Mut bricht, der flieht nur, wenn ein Weg frei ist. Stehen ringsum Gegner dicht (mindestens drei, Lücke unter 130°)
+   oder liegt hinter ihm tiefes Wasser, kämpft er weiter bis zum letzten Mann, mit sinkendem Kampfwert (KESSEL_MIN); im Gedränge schützt die Reihe nicht mehr, Treffer wirken voll. Öffnet sich ein Weg, flieht er doch. Gilt für beide Seiten.
    Im Sturm auf Städte aus: dort sind Mauern und Gassen überall nah (KESSEL_STURM). ---- */
 const KESSEL_R=26,KESSEL_MIN=.6,KESSEL_STURM=false;
+const _kw=[];
 function kesselZu(u){
   if(WA&&!KESSEL_STURM||u.ele||u.wagen||u.art||!u.engaged||u.sn<=0)return false;
-  let q=0,ax=0,az=0;
+  let ax=0,az=0;_kw.length=0;   // je Gegner der Winkelbereich, den er verstellt; frei bleibt die größte Lücke dazwischen
   for(const v of U){if(v.side===u.side||gone(v)||v.state==='flieht'||v.art||v.sn<6)continue;const dx=v.mx-u.mx,dz=v.mz-u.mz,d=Math.hypot(dx,dz);if(d>KESSEL_R)continue;
-    q|=1<<((Math.round(wrap(Math.atan2(dx,dz)-u.f)/(PI/2))+4)&3);const g=1/Math.max(4,d);ax-=dx*g;az-=dz*g;}
-  if(!q)return false;
-  if(FLU){const l=Math.hypot(ax,az)||1;for(const d of[7,12])if(flussPush(u.mx+ax/l*d,u.mz+az/l*d,0))return true;}   // Fluss im Rücken, keine Furt
-  return(q&1)+(q>>1&1)+(q>>2&1)+(q>>3&1)>=3;
+    const w=Math.atan2(dx,dz),h=Math.atan2(8,Math.max(5,d)),g=1/Math.max(4,d);_kw.push([w-h,w+h]);ax-=dx*g;az-=dz*g;}
+  const n=_kw.length;if(!n)return false;
+  if(FLU){const l=Math.hypot(ax,az)||1;for(const d of[6,12,18,23])if(flussPush(u.mx+ax/l*d,u.mz+az/l*d,0))return true;}   // Fluss im Rücken, keine Furt
+  if(n<(u.kessel?2:3))return false;
+  _kw.sort((p,q)=>p[0]-q[0]);let e=_kw[0][1],l=0;for(let k=1;k<n;k++){l=Math.max(l,_kw[k][0]-e);e=Math.max(e,_kw[k][1]);}l=Math.max(l,_kw[0][0]+TAU-e);
+  return l<(u.kessel?3.2:2.3);   // zu bis 130° Lücke, wieder offen ab 185°
 }
 function kesselAn(u){u.kessel=true;u.kesZ=schlachtZ;u.kesT=0;zaehler.kessel=(zaehler.kessel||0)+1;ereignis('kriegsgeschrei',u.mx,u.mz);hinweis(u.side===0?u.name+' ist eingekesselt und kämpft bis zum Ende!':'Eingekesselt: '+u.name+' kann nicht mehr fliehen.');}
 function kesselTick(u,dt){
   if(u.morale>=FLIEH_MORAL+10){u.kessel=false;return;}   // wieder gefasst (Feldherr)
   if(kesselZu(u)){u.kesT=0;return;}
-  if((u.kesT+=dt)>1.5){u.kessel=false;if(u.morale<FLIEH_MORAL&&u.strength>0)floh(u);}
+  if((u.kesT+=dt)>4){u.kessel=false;if(u.morale<FLIEH_MORAL&&u.strength>0)floh(u);}
 }
 const kesselK=u=>u.kessel?Math.max(KESSEL_MIN,.95-.006*(schlachtZ-u.kesZ)):1;
 function floh(u){
@@ -4194,7 +4197,7 @@ function reaktion(i){
   const r=Math.random();
   let out=r<pP?1:r<pP+pD?2:3;
   if(out===3&&fliehend&&sRt[i]&&Math.random()>JAGD_TREFF)out=2;   // 28.12.: im vollen Lauf trifft nicht jeder Hieb
-  if(out===3&&UD.linie&&(ang<1.15||!WA&&ang<2&&UD.flank<=1&&UD.lochT<=0)&&!fliehend&&!steif&&UD.pauseT<=0&&Math.random()<LSCHILD*(du?.93:1)*(D.schild>0?1:.8)*(1-.35*sFat[j])/(UA.charge>0?Math.max(1,A.ans*.8):1))out=1;   // geschlossene Reihe: von vorn trifft fast alles nur Schild und Deckung (22.12.)
+  if(out===3&&UD.linie&&!UD.kessel&&(ang<1.15||!WA&&ang<2&&UD.flank<=1&&UD.lochT<=0)&&!fliehend&&!steif&&UD.pauseT<=0&&Math.random()<LSCHILD*(du?.93:1)*(D.schild>0?1:.8)*(1-.35*sFat[j])/(UA.charge>0?Math.max(1,A.ans*.8):1))out=1;   // geschlossene Reihe: von vorn trifft fast alles nur Schild und Deckung (22.12.)
   sOut[i]=out;
   if(out===3)return;
   if(busy)sCool[j]=.3;
@@ -4224,7 +4227,7 @@ function trefferWirkung(i,j){
   const UA=U[sUnit[i]],UD=U[sUnit[j]];
   const ang=Math.abs(wrap(Math.atan2(sX[i]-sX[j],sZ[i]-sZ[j])-sR[j]));
   const fm=Math.max(UD.lochT>0&&((sSlot[j]%UD.br)*BFN/UD.br|0)===UD.lochS?1.5:1,ang<1.15?1:ang<2.4?1.5:2);   // im Durchbruch trifft es wie aus der Flanke
-  const dmg=sDmg[i]*(UD.state==='flieht'||UA.ele||UD.ele?1:UA.linie&&UD.linie?(UD.flank<=1&&UD.lochT<=0?L_WUNDE:L_SEITE):L_REITER)*(fm>1.6?1.35:fm>1?1.15:1)*(FLU&&imFurt(sX[j],sZ[j])?1.25:1)*(WA&&!BU&&sSide[j]!==WA.seite&&Math.abs(wandD(sZ[j],sX[j])-3)<9&&WA.o.length?.62:1);   // Sturm: an der Mauer kämpfen beide auf engem Raum, der Angreifer mit Schild voran;   // Furt: Abwehr ×0,8
+  const dmg=sDmg[i]*(UD.state==='flieht'||UD.kessel||UA.ele||UD.ele?1:UA.linie&&UD.linie?(UD.flank<=1&&UD.lochT<=0?L_WUNDE:L_SEITE):L_REITER)*(fm>1.6?1.35:fm>1?1.15:1)*(FLU&&imFurt(sX[j],sZ[j])?1.25:1)*(WA&&!BU&&sSide[j]!==WA.seite&&Math.abs(wandD(sZ[j],sX[j])-3)<9&&WA.o.length?.62:1);   // Sturm: an der Mauer kämpfen beide auf engem Raum, der Angreifer mit Schild voran;   // Furt: Abwehr ×0,8
   sHP[j]-=dmg;zaehler.treffer++;sZei[j]=Math.min(1,sZei[j]+.3);sZei[i]=Math.min(1,sZei[i]+.12);sFat[j]=Math.min(1,sFat[j]+.01*WFATK);
   if(sHP[j]>0)ereignis(sDmg[i]<.9?'schildstoss':U[sUnit[i]].def.speer?'speer':'treffer',sX[j],sZ[j]);
   if(Math.random()<.18)staub(sX[j],sZ[j],1,.9,.3);
@@ -4929,6 +4932,7 @@ function fernKI(u){   // true = Fernkampf-Verhalten führt die Einheit (Aufruf a
   }
   if(!eigen){   // Feind-KI: nach dem Ausweichen zurück auf den Platz vor der Linie
     if(u.zurueck&&!u.hasDest&&(!_nv||_nd>F.weich*2.2)){u.destX=u.startX;u.destZ=u.startZ;u.hasDest=true;u.run=false;u.atkT=-1;u.zurueck=false;}
+    else if(!WA&&!u.art&&stillT>15&&!u.hasDest&&u.fZ<0){const T=naechster(u,false);if(T){const d=Math.hypot(T.cx-u.cx,T.cz-u.cz)||1,R=Math.min(F.reich,WSICHT-8)*.8;if(d>R){u.destX=T.cx+(u.cx-T.cx)/d*R;u.destZ=T.cz+(u.cz-T.cz)/d*R;u.hasDest=true;u.atkT=-1;u.run=false;}}}   // 28.12.: stehen sich nur noch Schützen außer Reichweite gegenüber, rücken sie vor (sonst stand die Schlacht bis zur Zeitgrenze)
     return true;
   }
   if(!u.hasDest&&(u.fBef>=0||u.stance==='angreifen')){   // Spieler: in Schussweite an das Ziel heranführen
@@ -5542,6 +5546,9 @@ function schritt(dt){
     if(kiAcc>=.5){kiAcc=0;for(const u of U){if(LAU&&(LAU.an||u.side===1&&schlachtZ<LAU.bis))continue;if(u.side===1&&KI_IV>.5){u.kiW+=.5;if(u.kiW<KI_IV-1e-6)continue;u.kiW=0;}ki(u);}}
     if(schlachtZ>90&&(aufT_+=dt)>4){aufT_=0;for(const s of[0,1]){if(!KIS[s]||REG||WA&&s!==angr()||U.some(u=>u.side===s&&u.state==='wartet'))continue;let m=0,n=0,g=0;for(const u of U){if(u.side===s){n+=u.np;if(!gone(u)&&u.state!=='flieht')m+=u.strength;}else if(!gone(u)&&u.state!=='flieht')g+=u.strength;}
       if(m>0&&(m<n*(WA?.16:.09)&&g>m*5||BU&&!BU.st.fin&&m<n*.22&&g>m*.6))for(const u of U)if(u.side===s&&aktiv(u)&&!u.kessel)floh(u);}}   // 27.12.: klägliche Reste des Computers geben auf, statt minutenlang ziellos vor der Mauer zu laufen
+    if(!WA&&!LAU&&stillT>45&&schlachtZ>120&&!U.some(u=>u.state==='wartet')){   // 28.12.: Eine Seite hat nur noch Geschütze, und seit 45 s kämpft oder schießt niemand: Sie zieht ab (beide: die schwächere). Gemessen: 6 von 300 Schlachten standen sonst bis zur Zeitgrenze
+      const L=[0,1].map(sd=>U.filter(u=>u.side===sd&&aktiv(u))),m=L.map(q=>q.reduce((n,u)=>n+u.strength,0)),nur=L.map(q=>q.length>0&&q.every(u=>u.art)),sd=nur[0]&&nur[1]?(m[0]<m[1]?0:1):nur[0]?0:nur[1]?1:-1;
+      if(sd>=0)for(const u of L[sd])floh(u);}
     if(WA){if(WA.kz!==zaehler.kills){WA.kz=zaehler.kills;WA.kT=0;}else WA.kT=(WA.kT||0)+dt;}
     if(WA&&(stillT>150||WA.kT>170)&&schlachtZ>170&&KIS[angr()]&&phase==='schlacht'){ende(angr()===1?'sieg':'niederlage');return;}   // 25.12.: führt der Computer den Sturm und kommt er zweieinhalb Minuten lang nirgends hinein, bricht er ab
     if(OPT.limit&&schlachtZ>=OPT.limit){   // Zeitgrenze: wer deutlich mehr Soldaten auf dem Feld hat, gewinnt; sonst der Verteidiger (OPT.zeitSieg)
@@ -6443,7 +6450,7 @@ function zustand(u){   // -> [Zeichen, Text]
   if(u.state==='geflohen')return['zs-flucht','geflohen'];
   if(u.state==='aufgerieben')return['zs-kampf','aufgerieben'];
   if(u.state==='flieht')return['zs-flucht','flieht!'];
-  if(u.kessel)return['zs-kampf','eingekesselt'];
+  if(u.kessel)return['zs-kampf','im Kessel'];   // eingekesselt; kurz für die schmale Karte
   if(u.loesen)return['zs-flucht',u.hasDest?'löst sich':'sammelt sich'];
   if(u.salveT>0)return['zs-schuss','Wurfsalve'];
   if(u.vers)return['zs-steht','getarnt'];   // kurz für die schmale Karte (versteckt im Wald)
