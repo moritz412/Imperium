@@ -51,3 +51,9 @@ Reiter: `lanze_gesenkt` ist seit v401 eine Schleife (loop in der Datei gesetzt).
 - `fussfest.py <ordner>`: Stützfuß bleibt per IK am Boden, `speed` je Gang passt dazu; Huf rollt ab, Kamel im Pass, Elefant mit neuem Gang. Einmal je Datei (Kennzeichen `fest`).
 - `tragen.py <ordner> <koerper_eu.npz>`: Schild nah am Körper, Klinge fest in der Hand, Pike waagrecht mit weitem Griff und Stoß, Gefallene lassen Arme und Schild sinken (Kennzeichen `trag`; Gewehr, Armbrust, Bogen unverändert).
 - Prüfung: `node dev/tests/fussgleiten.js` (cm Rutschen je Schritt, vorher und nachher). Ausgangsstand ohne beide Schritte: `git show a19ee36:dev/proto/figuren/b2_<art>.json`.
+
+## 28.12.2026: Tod, Pikengriff, Schild im Vorgehen (nach tragen.py, jetzt die letzten Schritte)
+- `fallen.py <ordner> [art…]`: neun Todesbewegungen aus Schlüsselhaltungen mit IK, Endlage flach am Boden, Waffe und Schild liegen (Kennzeichen `fall`; beliebig oft wiederholbar, Cliplängen unverändert). Braucht die Kits der Kampfart.
+- `pike2.py <ordner> [koerper_eu.npz]`: nur Pike: hintere Hand an der Hüfte, Stoß aus Hüfte und hinterem Bein. Einmal je Datei (Kennzeichen `pike2`); die Sarissa bleibt, weil der Schild an der vorderen Hand hängt.
+- `schild2.py <ordner>`: Vorgehen und Sturm: Schild tiefer (Gesicht frei), Klinge nach vorn. Einmal je Datei (Kennzeichen `schild2`).
+- Ausgangsstand ohne diese Schritte: `git show 5452f12:dev/proto/figuren/b2_<art>.json`.

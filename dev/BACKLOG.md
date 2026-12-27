@@ -52,6 +52,7 @@
 - Besondere Orte: Flut, abziehendes Lager, Vorhof als Falle: Ideen aus der Recherche zu Südostasien, der Steppe und China.
 
 ## Zuletzt erledigt
+- **v462 (erledigt):** Krise mit Ansage, Ereignisketten, Fernschatten, Todes- und Pikenhaltungen
 - **v461 (erledigt):** Berühmte Schlachten und Belagerungsreihe im Hauptmenü
 - **v460 (erledigt):** Schlacht-Balance, Kessel, Verfolgung, bleibende Schäden in der Kampagne
 - **v459 (erledigt):** Viertel über die Epochen mit Wahrzeichen, große Schlachtstädte
