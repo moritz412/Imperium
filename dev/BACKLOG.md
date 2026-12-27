@@ -12,10 +12,9 @@
 - Schwierigkeit beim Sturm auf eine volle Festung beurteilen: In Computerläufen hält die Stadt fast immer. Ist das zu schwer?
 
 ## Gerade in Arbeit
-- **Häuser aus Bauteilen in der Schlacht**: Mittelalterliche Stadt im Sturm: echte Balken, Ziegel, Kirchen, Licht in den Fenstern bei Nacht.
+- **Neue Stadtseite in der Kampagne**: Schritt 1 des Baukonzepts: Stände mit Stimmung und Wunsch, größtes Problem in einem Satz, Vorschau vor dem Bau. Regeln bleiben gleich. Freigegeben am 27.12.
 
 ## Als Nächstes
-- **Neue Stadtseite in der Kampagne**: Schritt 1 des Baukonzepts: Stände mit Stimmung und Wunsch, größtes Problem in einem Satz, Vorschau vor dem Bau. Regeln bleiben gleich. Freigegeben am 27.12.
 - **Mauern, Tore und Türme in der neuen Bauweise**: Passend zu den neuen Häusern, mit echten Maßen.
 - Boden der Stadt lebendiger: Pflaster, Rinnen, Schmutz, Marktstände und Karren aus dem Probeviertel in die umkämpfte Stadt übernehmen.
 - Neue Häuser auch für Antike und Neuzeit: Hofhaus, Mietshaus und Tempel, später Bürgerhaus und verputzte Reihen.
