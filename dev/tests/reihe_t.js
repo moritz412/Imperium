@@ -18,15 +18,15 @@ if(!MESS&&!VON){
   ok('Menü: Knopf in einer Spalte und sichtbar',m.B.some(x=>x.id==='ruhmBtn')&&m.B.some(x=>x.id==='freiBtn')&&new Set(m.B.map(x=>x.x)).size===1&&m.B.every(x=>x.u<=m.h),m);await p.screenshot({path:'/tmp/bild_reihe_menue.png'});
   await klick('#ruhmBtn');await p.waitForTimeout(9000);await p.screenshot({path:'/tmp/bild_reihe_feld.png'});
   for(const tab of['feld','bel']){await klick(`#ruhm [data-r="tab:${tab}"]`);await p.waitForTimeout(tab==='bel'?9000:300);
-    const k=await p.evaluate(()=>{const K=[...document.querySelectorAll('#ruhm .rkarte')].map(e=>e.getBoundingClientRect());return{n:K.length,g:new Set(K.map(r=>Math.round(r.width)+'x'+Math.round(r.height))).size,quer:document.querySelector('#ruhm').scrollWidth<=innerWidth,bilder:[...document.querySelectorAll('#ruhm .rpic')].filter(e=>e.style.backgroundImage).length,naechst:(document.querySelector('#ruhm .naechst')||{dataset:{}}).dataset.r||null};});
+    const k=await p.evaluate(()=>{const K=[...document.querySelectorAll('#ruhm .ru-rkarte')].map(e=>e.getBoundingClientRect());return{n:K.length,g:new Set(K.map(r=>Math.round(r.width)+'x'+Math.round(r.height))).size,quer:document.querySelector('#ruhm').scrollWidth<=innerWidth,bilder:[...document.querySelectorAll('#ruhm .ru-rpic')].filter(e=>e.style.backgroundImage).length,naechst:(document.querySelector('#ruhm .naechst')||{dataset:{}}).dataset.r||null};});
     ok('Auswahl '+tab,k.n===8&&k.g===1&&k.quer&&k.bilder===8&&(tab==='bel'?k.naechst==='karte:handan':!k.naechst),k);}
   await p.screenshot({path:'/tmp/bild_reihe_belag.png'});
   await klick('#ruhm [data-r="karte:wien"]');await p.waitForTimeout(1500);await p.screenshot({path:'/tmp/bild_reihe_blatt.png'});
-  ok('Blatt mit Knopf',await p.evaluate(()=>{const e=document.querySelector('#ruhm .rlos');if(!e)return false;const r=e.getBoundingClientRect();return r.bottom<=innerHeight;}));
+  ok('Blatt mit Knopf',await p.evaluate(()=>{const e=document.querySelector('#ruhm .ru-rlos');if(!e)return false;const r=e.getBoundingClientRect();return r.bottom<=innerHeight;}));
   await klick('#ruhm [data-r="zu"]');
 }else await klick('#ruhmBtn');
 const starten=async z=>{await p.evaluate(()=>{if(document.querySelector('#ruhm').hidden){ruhmAuf();}});
-  await klick(`#ruhm [data-r="tab:${z.bel?'bel':'feld'}"]`);await klick(`#ruhm [data-r="karte:${z.id}"]`);await klick('#ruhm .rlos');
+  await klick(`#ruhm [data-r="tab:${z.bel?'bel':'feld'}"]`);await klick(`#ruhm [data-r="karte:${z.id}"]`);await klick('#ruhm .ru-rlos');
   await p.waitForFunction(()=>typeof ESCH!=='undefined'&&ESCH&&ESCH.api&&ESCH.api.phase==='aufstellung'&&!document.querySelector('#flug'),null,{timeout:300000,polling:1000});};
 const rechnen=async()=>{await p.evaluate(()=>{const K=ESCH.api;K.kiSeiten(true,true);K.start();});let s;for(let i=0;i<70;i++){s=await p.evaluate(()=>{const K=ESCH.api;K.rechne(20,1/20);return{ph:K.phase,t:Math.round(K.schlachtZeit)};});if(s.ph==='ende')break;}return s;};
 for(const z of L.slice(VON,BIS)){const t0=Date.now();try{
@@ -43,13 +43,13 @@ for(const z of L.slice(VON,BIS)){const t0=Date.now();try{
   if(ENDE.includes(z.id)){const e=await rechnen();ok(z.id+': Schlacht läuft bis zum Ende',e.ph==='ende',e);
     await p.waitForFunction(()=>!!document.querySelector('#bNoch'),null,{timeout:200000,polling:1000});
     const soll2=await p.evaluate(()=>ruhmStufe(ESCH.args.frei.szen,ESCH.api.ergebnisDaten(false)));await klick('#bNoch');await p.waitForTimeout(3000);
-    const m=await p.evaluate(id=>({gespeichert:ruhmLesen()[id]|0,blatt:!!document.querySelector('#ruhm .rerg'),siegel:!!document.querySelector('#ruhm .rerg .rsieg'),karte:!!document.querySelector(`#ruhm [data-r="karte:${id}"] .rsieg`)}),z.id);
+    const m=await p.evaluate(id=>({gespeichert:ruhmLesen()[id]|0,blatt:!!document.querySelector('#ruhm .ru-rerg'),siegel:!!document.querySelector('#ruhm .ru-rerg .ru-rsieg'),karte:!!document.querySelector(`#ruhm [data-r="karte:${id}"] .ru-rsieg`)}),z.id);
     ok(z.id+': Ergebnis und Medaille gespeichert und angezeigt',m.blatt&&m.gespeichert===soll2.stufe&&m.siegel===soll2.stufe>0&&m.karte===soll2.stufe>0,{...m,...soll2});await p.screenshot({path:`/tmp/bild_reihe_${z.id}_ende.png`});
     // Sieg nachgestellt (unabhängig vom Ausgang oben): Medaille erscheint auf der Karte und bleibt nach Neuladen
     if(!soll2.stufe){await p.evaluate(id=>{ruhmMerken(id,ruhmStufe(RUHM.find(x=>x.id===id),{sieg:true,einheiten:[{seite:0,np:100,rest:90,geflohen:0}]}).stufe);ruhmBau();},z.id);
-      ok(z.id+': nachgestellter Sieg zeigt Medaille',await p.evaluate(id=>ruhmLesen()[id]===3&&!!document.querySelector(`#ruhm [data-r="karte:${id}"] .rsieg.s3`),z.id));}
+      ok(z.id+': nachgestellter Sieg zeigt Medaille',await p.evaluate(id=>ruhmLesen()[id]===3&&!!document.querySelector(`#ruhm [data-r="karte:${id}"] .ru-rsieg.s3`),z.id));}
     await klick('#ruhm [data-r="zu"]');await p.screenshot({path:`/tmp/bild_reihe_${z.id}_karten.png`});}
-  else{await klick('#bRueck');await klick('#bRueck');await p.waitForTimeout(2500);ok(z.id+': Rückzug führt zum Blatt zurück',await p.evaluate(()=>!ESCH&&!document.querySelector('#ruhm').hidden&&!!document.querySelector('#ruhm .rerg')));await klick('#ruhm [data-r="zu"]');}
+  else{await klick('#bRueck');await klick('#bRueck');await p.waitForTimeout(2500);ok(z.id+': Rückzug führt zum Blatt zurück',await p.evaluate(()=>!ESCH&&!document.querySelector('#ruhm').hidden&&!!document.querySelector('#ruhm .ru-rerg')));await klick('#ruhm [data-r="zu"]');}
 }catch(e){ok(z.id+': ABBRUCH',false,(e.message||'').slice(0,300));await p.evaluate(()=>{try{if(ESCH){eschAbbau();ESCH=null;}document.querySelector('#start').hidden=false;ruhmAuf();}catch(e){}});}}
 if(!MESS&&VON===0){
   await klick('#ruhm [data-r="raus"]');await p.waitForTimeout(2000);
