@@ -203,8 +203,8 @@ function gelaende(P,G){
     if(i<nx-1&&k<nz-1)I.push(n,n+nx,n+1,n+1,n+nx,n+nx+1);}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('aM',new THREE.BufferAttribute(a,3));g.setIndex(I);g.computeVertexNormals();
   /* Schlacht: nur Fels, Graben und Höfe tragen das Burgmaterial, der Rest den Boden des Schlachtfelds. So gibt es keinen eckigen Rand. */
-  let mt=gelaendeMat();if(P.matFeld){const A=[],F=[],N=g.attributes.normal.array;for(let i=0;i<I.length;i+=3){const x=(p[I[i]*3]+p[I[i+1]*3]+p[I[i+2]*3])/3,z=(p[I[i]*3+2]+p[I[i+1]*3+2]+p[I[i+2]*3+2])/3,ny=(N[I[i]*3+1]+N[I[i+1]*3+1]+N[I[i+2]*3+1])/3,d=Math.min(...hof.map(H=>abstand(x,z,H.umriss))),rn=fb(x*.16,z*.16,77)*9,ra=Math.min(x-X[0],X[nx-1]-x,z-Z[0],Z[nz-1]-z);
-      (ra>1.5&&(d<5+rn||ny<.8&&ra>5+rn*.5||P.rampen.some(q=>q.damm&&strecke(x,z,q.von,q.nach)[0]<q.breite/2+rn*.35)&&x<P.graben.x+5+rn*.35||x<P.graben.x+4&&x>P.graben.x-9&&Math.abs(z)<30)?A:F).push(I[i],I[i+1],I[i+2]);}
+  let mt=gelaendeMat();if(P.matFeld){const A=[],F=[];for(let i=0;i<I.length;i+=3){const x=(p[I[i]*3]+p[I[i+1]*3]+p[I[i+2]*3])/3,z=(p[I[i]*3+2]+p[I[i+1]*3+2]+p[I[i+2]*3+2])/3,rn=fb(x*.16,z*.16,77)*9;
+      (Math.min(x-X[0],z-Z[0],Z[nz-1]-z)>3+rn&&x<P.graben.x+5.5+rn*.45?A:F).push(I[i],I[i+1],I[i+2]);}
     g.setIndex(A.concat(F));g.addGroup(0,A.length,0);g.addGroup(A.length,F.length,1);mt=[mt,P.matFeld];}
   const m=new THREE.Mesh(g,mt);m.receiveShadow=m.castShadow=true;G.add(m);return m;}
 
@@ -246,7 +246,8 @@ function wald(P,G){const R=zufall(P.saat+90),L=[[],[],[],[]],bt=P.wege[0].punkte
     if(st>.95||d<8&&x<P.graben.x+8){art=3;H=R(1.5,3.6);}
     L[art].push([x,h,z,H,R(0,6.3),R(.8,1.25),R()]);n++;}
   /* Büsche am Fels und am Weg */
-  v=0;let b=0;while(b<N2&&v++<5000){const x=R(-75,P.graben.x+45),z=R(-48,52);if(!frei(x,z)||KA&&(x>P.graben.x-6||x<KA[0]+3||P.rampen.some(q=>strecke(x,z,q.von,q.nach)[0]<q.breite/2+2)))continue;const h=P.hoehe(x,z);if(h<4)continue;L[3].push([x,h-.15,z,R(.6,2),R(0,6.3),R(.9,1.6),R()]);b++;}
+  const vorn=(x,z)=>P.sturm.some(q=>Math.hypot(x-q.x-q.n[0]*4,z-q.z-q.n[1]*4)<7.5)||P.tore.some(t=>Math.hypot(x-t.x-t.n[0]*5,z-t.z-t.n[1]*5)<6);
+  v=0;let b=0;while(b<N2&&v++<5000){const x=R(-75,P.graben.x+45),z=R(-48,52);if(!frei(x,z)||KA&&(vorn(x,z)||x>P.graben.x-6||x<KA[0]+3||P.rampen.some(q=>strecke(x,z,q.von,q.nach)[0]<q.breite/2+2)))continue;const h=P.hoehe(x,z);if(h<4)continue;L[3].push([x,h-.15,z,R(.6,2),R(0,6.3),R(.9,1.6),R()]);b++;}
   const t=laubbild(),mat=new THREE.MeshStandardMaterial({map:t,alphaTest:.45,side:THREE.DoubleSide,roughness:1,metalness:0,vertexColors:true});
   mat.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_begin>','vec3 normal=normalize(vNormal);vec3 geometryNormal=normal;');};mat.customProgramCacheKey=()=>'burglaub';
   const tief=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:t,alphaTest:.45,side:THREE.DoubleSide});
