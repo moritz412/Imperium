@@ -6766,7 +6766,7 @@ const STADTWAND=(function(){
   const HPUTZ=['#d8ccb2','#c9a56a','#c08f74','#b8b09c','#d3bb86','#a3a583','#cdbf9f','#ddd3bd'].map(h=>{const c=new THREE.Color(h).convertSRGBToLinear();return[c.r,c.g,c.b];});
   const HNEU=!stil&&!holz&&renderer.capabilities.isWebGL2&&!!RI&&(new URLSearchParams(location.search).get('haus')!=='alt'),ANTIK=HNEU&&W.ep<=1,NEUH=HNEU&&(ANTIK||W.ep===2&&!ori)?[]:null;
   // Antike: Tempel und Hallen als eigene Musterbauten auf denselben Plätzen (rb×rt wie bei lm, k = dessen Maßfaktor)
-  const bauAnt=(art,o,rb,rt)=>NEUH.push({kirche:1,art,x:o[0],y:o[2],z:o[1],ry:o[4],bw:rb*1.72*o[3],bd:rt*1.72*o[3],b:1,t:1,h:12,c:[1,1,1]});
+  const bauAnt=(art,o,rb,rt)=>NEUH.push({kirche:1,art,x:o[0],y:o[2],z:o[1],ry:o[4],bw:rb*1.72*o[3],bd:rt*1.72*o[3],b:1,t:1,h:12,c:[.84,.78,.66]});
   const kirNeu=(z0,s)=>{const q=w([0,0,z0]);NEUH.push({kirche:1,x:q[0],y:q[1],z:q[2],ry:Math.atan2(ORT.s,ORT.c),s,b:1,t:1,h:20,c:[1,1,1]});};
   let lmV=0;const lm=(x,t,rb,rt)=>{if(RI)return lmR(rb,rt);if(lmV&&sv){const ax=Math.abs(x);x=x*(.86+vz()*.42)+(ax<20?(vz()-.5)*30:0);t+=(vz()-.3)*20;if(WA&&t<40)t=40;if(!holz&&ax>30&&ax<70&&LM.length&&Math.abs(Math.abs(LM[0][0])-Math.abs(x))<30)x*=1.1;}if(WA)t+=66;const z=t;LM.push([x,z,rb,rt]);return[x,lz(x)+dz*t,boden(x)+hang(t)];},setz=(o,d)=>{ort(o[0],o[2],o[1],RI?o[4]:vorn+(d||0));if(RI)ORT.k=o[3];},sg=zf()<.5?-1:1;
   zitadelle();lmV=1;
