@@ -638,3 +638,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - v437: Feldsteine (2.880 Dreiecke je Stück) und Felsen (3.160) ausgedünnt, Bild je Aufruf vorher 1,86 Mio. (Mittel) – gemessen am Cloud-Rechner, Bildrate auf iPad nicht getestet; Kreuzscharten nur noch in Europa
 ## v438
 - KI-Forschung: Wer am Ende einer Epoche alles hatte, wählte Wiederholungsforschung und kam nie zurück (im 120-Runden-Lauf z. B. Seleukiden 23, Karthago 45 Forschungen dauerhaft). Jetzt Rückkehr, sobald Neues verfügbar ist. Folge: Gegner sind ab Epoche 1 im Schnitt stärker; Schwierigkeit beobachten.
+
+## v439
+- v439: Ortsschild (ortsch) weicht den Gegnerkarten aus
