@@ -1,0 +1,18 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no"><title>Probeviertel</title><style>body{margin:0;background:#889}canvas{display:block;touch-action:none}</style>
+<body><script src="../limes/lib/three.min.js"></script><script src="haus.js"></script>
+<script>
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(innerWidth,innerHeight);R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;document.body.appendChild(R.domElement);
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(46,innerWidth/innerHeight,.1,600);S.fog=new THREE.Fog(0xc3c6c2,45,300);
+{const g=new THREE.SphereGeometry(400,32,16),m=new THREE.ShaderMaterial({side:2,depthWrite:false,fog:false,vertexShader:'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec3 p;float h(vec2 a){return fract(sin(dot(a,vec2(41.3,289.1)))*4375.5);}float n(vec2 a){vec2 i=floor(a),f=fract(a);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+void main(){float y=max(p.y,0.);vec3 c=mix(vec3(.80,.78,.72),vec3(.33,.46,.62),pow(y,.55));vec2 q=p.xz/(y+.18)*1.6;float w=n(q)*.5+n(q*2.1+3.)*.27+n(q*4.3)*.15+n(q*9.)*.08;c=mix(c,vec3(.90,.87,.82),smoothstep(.45,.78,w)*smoothstep(.02,.25,y)*.85);gl_FragColor=vec4(c,1.);}`});S.add(new THREE.Mesh(g,m));}
+S.add(new THREE.HemisphereLight(0xc9d4e2,0x94795a,1.18));
+const so=new THREE.DirectionalLight(0xffe0b4,2.05);so.position.set(-68,88,60);so.target.position.set(0,0,0);S.add(so,so.target);so.castShadow=true;so.shadow.mapSize.set(4096,4096);Object.assign(so.shadow.camera,{left:-66,right:66,top:60,bottom:-60,near:5,far:240});so.shadow.bias=-.0004;so.shadow.normalBias=.03;so.shadow.radius=2.2;
+const info=HAUS.viertel(S);info.schatten(true);R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;   // Häuser stehen still: Schatten nur einmal rechnen
+window.bild=(p,z,f)=>{window._lb=[p,z,f];C.fov=f||46;C.position.set(...p);C.lookAt(...z);C.updateProjectionMatrix();info.tick(C);R.render(S,C);if(info.akt&&!window._nl){window._nl=1;requestAnimationFrame(()=>{window._nl=0;bild(...window._lb);});}return R.info.render.triangles+' Dreiecke, '+R.info.render.calls+' Aufrufe';};C.position.set(0,60,60);R.render(S,C);bild([1,1.7,30],[0,4,0]);window.fertig=true;
+/* Ansehen: ein Finger dreht, zwei Finger zoomen und schieben entlang der Straße; gezeichnet wird nur bei Bewegung */
+let az=.05,el=.06,ab=16,zi=[0,2.6,-6],P=new Map(),d0=0,m0=0,an=0;const mal_=()=>{an=0;const c=Math.cos(el);bild([zi[0]+Math.sin(az)*c*ab,Math.max(.6,zi[1]+Math.sin(el)*ab),zi[2]+Math.cos(az)*c*ab],zi,50);},neu=()=>{if(!an)an=requestAnimationFrame(mal_);},E=R.domElement;
+R.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
+E.onpointerdown=e=>{P.set(e.pointerId,[e.clientX,e.clientY]);d0=0;try{E.setPointerCapture(e.pointerId);}catch(x){}};E.onpointerup=E.onpointercancel=e=>{P.delete(e.pointerId);d0=0;};
+E.onpointermove=e=>{const a=P.get(e.pointerId);if(!a)return;const x=e.clientX,y=e.clientY;if(P.size===1){az-=(x-a[0])*.005;el=Math.max(-.12,Math.min(1.3,el+(y-a[1])*.004));}P.set(e.pointerId,[x,y]);if(P.size===2){const[q,s]=[...P.values()],d=Math.hypot(q[0]-s[0],q[1]-s[1]),m=(q[1]+s[1])/2;if(d0){ab=Math.max(3,Math.min(60,ab*d0/d));zi[2]=Math.max(-34,Math.min(8,zi[2]-(m-m0)*.03));}d0=d;m0=m;}neu();};
+E.onwheel=e=>{ab=Math.max(3,Math.min(60,ab*(1+e.deltaY*.001)));neu();};addEventListener('resize',()=>{R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;neu();});neu();
+</script>

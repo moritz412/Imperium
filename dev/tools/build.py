@@ -134,7 +134,9 @@ open(os.path.join(A.out, 'manifest.webmanifest'), 'w').write(json.dumps(manifest
 head = f'''<!doctype html>
 <html lang="de"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" id="vp" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>/* iPad hochkant (744 bis 960 breit): Seite 1024 breit setzen und verkleinern, damit die volle Oberfläche passt */
+(function(){{var m=document.getElementById('vp'),l='';function f(){{var a=Math.min(screen.width,screen.height),h=matchMedia('(orientation:portrait)').matches,c=h&&a>=740&&a<960?'width=1024,viewport-fit=cover':'width=device-width,initial-scale=1,viewport-fit=cover';if(c!==l){{l=c;m.setAttribute('content',c);}}}}f();addEventListener('orientationchange',function(){{setTimeout(f,60);}});matchMedia('(orientation:portrait)').addEventListener('change',f);}})();</script>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="{THEME}">
 <meta name="apple-mobile-web-app-capable" content="yes">

@@ -1,0 +1,416 @@
+[
+ {
+  "s": "wartet",
+  "b": "Städte und Burgen",
+  "t": "Probeviertel noch einmal ansehen",
+  "n": "Das Punktmuster beim Überblenden ist weg. Bitte Seite neu laden und auf iPad und iPhone einmal messen: https://claude.ai/artifact/9VL8wL8jtrRh9xABTP6da1",
+  "w": true,
+  "von": "Claude",
+  "d": "2026-12-27"
+ },
+ {
+  "s": "wartet",
+  "b": "Technik",
+  "t": "Spielprotokoll nach einer Schlacht schicken",
+  "n": "Einstellungen, Grafik, Spielprotokoll, Kopieren. Zeigt Bildrate, Ruckler und Abstürze auf deinen Geräten.",
+  "w": false,
+  "von": "Claude",
+  "d": "2026-12-27"
+ },
+ {
+  "s": "wartet",
+  "b": "Schlacht",
+  "t": "Seeschlacht ausprobieren",
+  "n": "Steuerung und Tempo in der Freien Schlacht prüfen, bevor sie fest in die Kampagne kommt.",
+  "w": false,
+  "von": "Claude",
+  "d": "2026-12-25"
+ },
+ {
+  "s": "wartet",
+  "b": "Schlacht",
+  "t": "Schwierigkeit beim Sturm auf eine volle Festung beurteilen",
+  "n": "In Computerläufen hält die Stadt fast immer. Ist das zu schwer?",
+  "w": false,
+  "von": "Claude",
+  "d": "2026-12-25"
+ },
+ {
+  "s": "fertig",
+  "b": "Städte und Burgen",
+  "t": "Häuser aus Bauteilen in der Schlacht",
+  "n": "v445. Mittelalterliche Stadt im Sturm: echte Balken, Ziegel, Kirchen, Licht in den Fenstern bei Nacht.",
+  "w": true,
+  "von": "Claude",
+  "d": "2026-12-27"
+ },
+ {
+  "s": "jetzt",
+  "b": "Wirtschaft",
+  "t": "Neue Stadtseite in der Kampagne",
+  "n": "Schritt 1 des Baukonzepts: Stände mit Stimmung und Wunsch, größtes Problem in einem Satz, Vorschau vor dem Bau. Regeln bleiben gleich. Freigegeben am 27.12.",
+  "w": true,
+  "von": "Moritz",
+  "d": "2026-12-27"
+ },
+ {
+  "s": "naechstes",
+  "b": "Städte und Burgen",
+  "t": "Mauern, Tore und Türme in der neuen Bauweise",
+  "n": "Passend zu den neuen Häusern, mit echten Maßen.",
+  "w": true,
+  "von": "Moritz",
+  "d": "2026-12-27"
+ },
+ {
+  "s": "naechstes",
+  "b": "Schlacht",
+  "t": "Boden der Stadt lebendiger",
+  "n": "Pflaster, Rinnen, Schmutz, Marktstände und Karren aus dem Probeviertel in die umkämpfte Stadt übernehmen.",
+  "w": false,
+  "von": "Claude",
+  "d": "2026-12-27"
+ },
+ {
+  "s": "naechstes",
+  "b": "Städte und Burgen",
+  "t": "Neue Häuser auch für Antike und Neuzeit",
+  "n": "Hofhaus, Mietshaus und Tempel, später Bürgerhaus und verputzte Reihen.",
+  "w": false,
+  "von": "Moritz",
+  "d": "2026-12-27"
+ },
+ {
+  "s": "naechstes",
+  "b": "Schlacht",
+  "t": "Schlüsselorte in der Stadt",
+  "n": "Je Ausbaustufe ein bis vier Orte: Torhaus, Turm, Zeughaus, Kirche, Brücke. Jeder bringt seinem Besitzer einen Vorteil.",
+  "w": true,
+  "von": "Moritz",
+  "d": "2026-12-27"
+ },
+ {
+  "s": "naechstes",
+  "b": "Städte und Burgen",
+  "t": "Burgen mit Ringen, Höfen und Bergfried",
+  "n": "Zuerst die deutsche Höhenburg. Bauplan ist fertig. Bergfried als kurzes Finale: Abzug, Feuer oder Sturm.",
+  "w": true,
+  "von": "Moritz",
+  "d": "2026-12-27"
+ },
+ {
+  "s": "naechstes",
+  "b": "Städte und Burgen",
+  "t": "Zitadelle in derselben Schlacht",
+  "n": "Beginnt, wenn die Stadt fällt.",
+  "w": false,
+  "von": "Moritz",
+  "d": "2026-12-27"
+ },
+ {
+  "s": "naechstes",
+  "b": "Kampagne",
+  "t": "Große Festungen nur in Provinzhauptstädten",
+  "n": "Kleine Städte bleiben einfach befestigbar. Landburg ist ein Nebenort, den man gezielt ausbaut.",
+  "w": false,
+  "von": "Moritz",
+  "d": "2026-12-27"
+ },
+ {
+  "s": "naechstes",
+  "b": "Wirtschaft",
+  "t": "Vier Viertel mit zwei Richtungen",
+  "n": "Schritt 2 des Baukonzepts, Rom als Probe. Dazu werden Provinzhauptstädte wirtschaftlich wichtiger. Geld verlagern, nicht vermehren.",
+  "w": false,
+  "von": "Moritz",
+  "d": "2026-12-27"
+ },
+ {
+  "s": "naechstes",
+  "b": "Kampagne",
+  "t": "Schäden bleiben nach der Schlacht sichtbar",
+  "n": "Heilen von selbst, höchstens etwa zwei Runden Einkommen der Stadt.",
+  "w": false,
+  "von": "Moritz",
+  "d": "2026-12-27"
+ },
+ {
+  "s": "spaeter",
+  "b": "Wirtschaft",
+  "t": "Zufriedenheit nach Ständen",
+  "n": "Schritt 3 des Baukonzepts: Mangel wirkt langsam und mit Vorwarnung.",
+  "w": false,
+  "von": "Moritz",
+  "d": "2026-12-27"
+ },
+ {
+  "s": "spaeter",
+  "b": "Wirtschaft",
+  "t": "Baukonzept für alle Völker und die KI",
+  "n": "Schritte 4 und 5, danach Ruf und Erbe der Städte.",
+  "w": false,
+  "von": "Claude",
+  "d": "2026-12-27"
+ },
+ {
+  "s": "spaeter",
+  "b": "Städte und Burgen",
+  "t": "Frankreich und England, dann Italien und Iberien, dann Osten und Norden",
+  "n": "Eigene Bauweisen und eigene Kniffe im Kampf. Baupläne sind fertig.",
+  "w": false,
+  "von": "Moritz",
+  "d": "2026-12-27"
+ },
+ {
+  "s": "spaeter",
+  "b": "Städte und Burgen",
+  "t": "Japan mit eigenem Belagerungsspiel",
+  "n": "Steinsockel erklettern, Knicktore, Hauptturm.",
+  "w": false,
+  "von": "Moritz",
+  "d": "2026-12-27"
+ },
+ {
+  "s": "spaeter",
+  "b": "Städte und Burgen",
+  "t": "China, Korea, Arabien, Persien, Indien, Afrika, Südostasien, Amerika",
+  "n": "Baupläne liegen vor, viele Maße geschätzt. Vor dem Bauen je Gegend nachprüfen.",
+  "w": false,
+  "von": "Moritz",
+  "d": "2026-12-27"
+ },
+ {
+  "s": "spaeter",
+  "b": "Karte",
+  "t": "Städte auf der Karte feiner",
+  "n": "Näher am neuen Schlachtbild, auch in den späteren Epochen.",
+  "w": false,
+  "von": "Claude",
+  "d": "2026-12-27"
+ },
+ {
+  "s": "spaeter",
+  "b": "Schlacht",
+  "t": "Staub, Funken und Rauch auf die Grafikkarte",
+  "n": "Entlastet den Prozessor in großen Schlachten.",
+  "w": false,
+  "von": "Claude",
+  "d": "2026-12-27"
+ },
+ {
+  "s": "spaeter",
+  "b": "Schlacht",
+  "t": "Rüstungen mit mehr Tiefe",
+  "n": "Rest der Lichtliste vom 26.12.",
+  "w": false,
+  "von": "Moritz",
+  "d": "2026-12-26"
+ },
+ {
+  "s": "spaeter",
+  "b": "Ton und Bilder",
+  "t": "Trailer neu aufnehmen",
+  "n": "Ein Sprecher, neuer Anfang, letztes Wort nicht gezogen. Braucht den PC.",
+  "w": false,
+  "von": "Moritz",
+  "d": "2026-12-26"
+ },
+ {
+  "s": "spaeter",
+  "b": "Ton und Bilder",
+  "t": "Gemalte Gesichter für Bauern und Bürger",
+  "n": "Braucht den PC.",
+  "w": false,
+  "von": "Claude",
+  "d": "2026-12-27"
+ },
+ {
+  "s": "spaeter",
+  "b": "Ton und Bilder",
+  "t": "Familien- und Hofszenen in antiker Kleidung malen",
+  "n": "Bis dahin zeigt das Spiel Ersatzbilder. Braucht den PC.",
+  "w": false,
+  "von": "Claude",
+  "d": "2026-12-25"
+ },
+ {
+  "s": "spaeter",
+  "b": "Schlacht",
+  "t": "Sturm auf Sternfestungen dauert zu lange",
+  "n": "Computer gegen Computer oft über 700 Sekunden.",
+  "w": false,
+  "von": "Claude",
+  "d": "2026-12-27"
+ },
+ {
+  "s": "idee",
+  "b": "Schlacht",
+  "t": "Schlachten im Hauptmenü ausbauen",
+  "n": "Freie Schlacht gibt es schon. Dazu könnten kommen: berühmte Schlachten, eine Belagerungsreihe, Aufgaben mit Medaillen, gespeicherte eigene Aufstellungen.",
+  "w": true,
+  "von": "Moritz",
+  "d": "2026-12-27"
+ },
+ {
+  "s": "idee",
+  "b": "Oberfläche",
+  "t": "Geführter Einstieg",
+  "n": "Kurzer erster Weg durch das Spiel. Noch nicht freigegeben.",
+  "w": false,
+  "von": "Claude",
+  "d": "2026-12-26"
+ },
+ {
+  "s": "spaeter",
+  "b": "Kampagne",
+  "t": "Geheimauftrag statt Agentenfiguren",
+  "n": "Agentenfiguren abschaffen ist entschieden. Ein Auftrag läuft einige Runden, am Ende steht eine Wahl mit Risiko.",
+  "w": false,
+  "von": "Claude",
+  "d": "2026-12-22"
+ },
+ {
+  "s": "idee",
+  "b": "Kampagne",
+  "t": "Verhandlungstisch für die Diplomatie",
+  "n": "Beide Seiten legen etwas hin, eine Waage zeigt die Stimmung.",
+  "w": false,
+  "von": "Claude",
+  "d": "2026-12-22"
+ },
+ {
+  "s": "idee",
+  "b": "Kampagne",
+  "t": "Seegebiete statt Einzelfahrten",
+  "n": "Wer ein Meer beherrscht, kassiert Handel und sperrt Überfahrten.",
+  "w": false,
+  "von": "Claude",
+  "d": "2026-12-22"
+ },
+ {
+  "s": "idee",
+  "b": "Kampagne",
+  "t": "Flüsse als Straßen und Grenzen",
+  "n": "Schiffbare Flüsse beschleunigen Handel und Nachschub.",
+  "w": false,
+  "von": "Claude",
+  "d": "2026-12-22"
+ },
+ {
+  "s": "spaeter",
+  "b": "Kampagne",
+  "t": "Rom-Kampagne vom Stadtstaat zum Herrn des Mittelmeers",
+  "n": "Entwurf liegt vor, Umfang noch nicht entschieden.",
+  "w": false,
+  "von": "Claude",
+  "d": "2026-12-22"
+ },
+ {
+  "s": "idee",
+  "b": "Kampagne",
+  "t": "Spätspiel: Ambitionen, Epochenwertung, Reichsteilung",
+  "n": "Drittes Paket des Spätspiels.",
+  "w": false,
+  "von": "Claude",
+  "d": "2026-10-28"
+ },
+ {
+  "s": "idee",
+  "b": "Kampagne",
+  "t": "Forschung mit Querverbindungen und Geistesblitzen",
+  "n": "Noch nicht freigegeben.",
+  "w": false,
+  "von": "Claude",
+  "d": "2026-10-28"
+ },
+ {
+  "s": "idee",
+  "b": "Schlacht",
+  "t": "Besondere Orte: Flut, abziehendes Lager, Vorhof als Falle",
+  "n": "Ideen aus der Recherche zu Südostasien, der Steppe und China.",
+  "w": false,
+  "von": "Claude",
+  "d": "2026-12-27"
+ },
+ {
+  "s": "fertig",
+  "b": "Technik",
+  "t": "Spielprotokoll mit Absturzerkennung",
+  "n": "v443",
+  "w": false,
+  "von": "Moritz",
+  "d": "2026-12-27"
+ },
+ {
+  "s": "fertig",
+  "b": "Technik",
+  "t": "iPhone-Absturz beim Schlachtstart",
+  "n": "v443. Rund 230 MB weniger Speicher, in der Cloud gemessen.",
+  "w": false,
+  "von": "Moritz",
+  "d": "2026-12-27"
+ },
+ {
+  "s": "fertig",
+  "b": "Schlacht",
+  "t": "Kamera hängt an einem Gegner fest",
+  "n": "v444. Drei mögliche Ursachen abgesichert.",
+  "w": false,
+  "von": "Moritz",
+  "d": "2026-12-27"
+ },
+ {
+  "s": "fertig",
+  "b": "Schlacht",
+  "t": "Boden der Schlacht mit Licht und Schatten",
+  "n": "v442",
+  "w": false,
+  "von": "Claude",
+  "d": "2026-12-27"
+ },
+ {
+  "s": "fertig",
+  "b": "Karte",
+  "t": "Bäume auf der Karte neu",
+  "n": "v441",
+  "w": false,
+  "von": "Moritz",
+  "d": "2026-12-27"
+ },
+ {
+  "s": "fertig",
+  "b": "Städte und Burgen",
+  "t": "Probestraße und Probeviertel",
+  "n": "iPad: im Schnitt 96 Bilder je Sekunde in der Straße. iPhone: 60 im Viertel.",
+  "w": false,
+  "von": "Moritz",
+  "d": "2026-12-27"
+ },
+ {
+  "s": "fertig",
+  "b": "Städte und Burgen",
+  "t": "Konzept Städte, Burgen und Belagerung",
+  "n": "https://claude.ai/artifact/Jp9SNp9F7fSuC9HjwbGAUS",
+  "w": false,
+  "von": "Moritz",
+  "d": "2026-12-27"
+ },
+ {
+  "s": "fertig",
+  "b": "Städte und Burgen",
+  "t": "Baupläne für zehn Burgen Europas und 17 Orte der Welt",
+  "n": "Unter dev/docs/bauplaene",
+  "w": false,
+  "von": "Moritz",
+  "d": "2026-12-27"
+ },
+ {
+  "s": "fertig",
+  "b": "Wirtschaft",
+  "t": "Gesamtkonzept Bauen und Versorgen",
+  "n": "https://claude.ai/artifact/FhrA25z3oHrpqr2Fwgcjpf",
+  "w": false,
+  "von": "Moritz",
+  "d": "2026-12-27"
+ }
+]

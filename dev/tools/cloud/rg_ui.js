@@ -1,0 +1,6 @@
+const {chromium}=require('/home/claude/imperium/dev/tests/node_modules/playwright');const fs=require('fs');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:780},hasTouch:true});p.setDefaultTimeout(200000);p.on('pageerror',e=>console.log('ERR',e.message));
+await p.addInitScript(()=>{try{localStorage.setItem('imperium.gfx',JSON.stringify({q:'leicht'}))}catch(e){}});await p.route(/fonts\.g/,r=>r.abort());await p.route(/8772\/imperium\.html$/,r=>r.fulfill({body:fs.readFileSync('/home/claude/imperium/dev/imperium.html','utf8'),contentType:'text/html; charset=utf-8'}));
+await p.goto('http://localhost:8772/imperium.html').catch(()=>{});await p.waitForFunction(()=>document.getElementById('loading').hidden,null,{polling:1000});
+await p.evaluate(async()=>{window.showEvent=()=>{};newGame('rom');loadGame(S);await new Promise(r=>setTimeout(r,2500));closeModal();document.querySelectorAll('#tut').forEach(x=>x.hidden=true);});await p.waitForFunction(()=>document.getElementById('loading').hidden,null,{polling:1000});
+for(const[i,js]of JSON.parse(process.argv[2]).entries()){console.log(i,await p.evaluate(js).catch(e=>'X '+e.message.slice(0,200)));await p.waitForTimeout(3500);await p.screenshot({path:`/tmp/ui${i}.png`,timeout:120000});}
+await b.close();})().catch(e=>{console.log('ABB',e.message.slice(0,300));process.exit(1)});

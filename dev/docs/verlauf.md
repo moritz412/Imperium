@@ -467,3 +467,192 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v375
 - iPhone quer: Die Seite ohne Kamera-Insel rueckt an den Rand (randSetzen/randSync), wechselt beim Drehen mit.
+
+## v376
+- Schlachtfiguren neu gebacken (reife Koepfe, matte Farben, Schmutz), Bewegungen geglaettet (glatt.py: das rechte Bein sprang bisher bei jedem Doppelschritt), Front aufziehen (halten und Linie), Reiteraufprall, Marschstaub, Laub zwischen Kamera und Truppen loest sich auf. Test front_t.
+
+## v377
+- Knopf Blick: Feldherrenblick von oben, dann mitten bei der gewaehlten Einheit, dann zurueck; Paare ringen kurz Schild an Schild; Halten wird an der Beruehrungszeit gemessen. Test blick_t. Enthaelt v376.
+
+## v378
+- Sturm: Schutzwaende, steckende Pfeile, zerbrochene Leitern, liegende Schilde und Feuerstellen vor der Mauer (nur Bild). Wald: Laub zwischen Kamera und Truppen verschwindet ganz, mehr Himmelslicht im Waldschatten.
+
+## v379
+- Inselstaedte (Dahlak, Orkney, Jamaika, Puerto Rico, Sansibar, Molukken, Ezo) stehen auf einem eigenen Eiland mit Strand und Brandung.
+
+## v380
+- Stadtbilder (Tafel, Reich) waren fast schwarz: Bildpuffer hatte keinen Stempelpuffer. Behoben, Heere und Fahnen im Bild ausgeblendet.
+
+## v381
+- Ferne Figuren mit mehr Himmelslicht, Dunst gedeckelt (sonst weisser Horizont), Kronen verschwinden als Ganzes (vFrei je Instanz).
+
+## v382
+- Bergkette je Schlacht aus der Saat (Gebirge hoeher, schroffer, Schnee), mehr Rueckstrahlung auf Figuren, Ringe nah ausgeblendet.
+
+## v383
+- Dachfarben im Orient aufgefuellt; neuer Ladetest tests/laden_t.js ueber 99 Verbindungen aus Klima, Epoche, Mauer, Baustil.
+
+## v384
+- Ferne Bodenmuster gehen in ruhige Flaechen ueber; Forschung: NaN bei wiederholbaren Lehren behoben; Klicktest tests/klick_t.js ueber alle Epochen.
+
+## v385
+- Flurstuecke je Saat versetzt, zertretene Erde vor der Mauer.
+
+## v386
+- Weltteilleiste richtet sich nach der Goldanzeige; weisse Flaechen der Stadtbausaetze (Stufe Leicht) begrenzt.
+
+## v387
+- gegenschlag(): geborgte Wartezeit, keine zusaetzlichen Schlaege; ki(): letzte Einheit wartet nicht mehr auf Nachbarn (Schlacht endete sonst nie).
+
+## v388
+- Hochkant: Viewport 1024 (build.py), l2 ab 740 px; Umland-Symbol; Sturm-Stillstand 150 s -> Abbruch durch Angreifer-KI.
+
+## v389
+- Goldwert im Spaetspiel: ruest() fuer Truppen und Sold, EPOCH_COST der Gebaeude leicht erhoeht. Vergleich 30 Runden Welt 2 und 4 alt/neu: rund 9 bzw. 27 % weniger Truppen, keine zusaetzlichen Pleiten.
+
+## v390
+- sZei je Mann, FUND (liegende Waffen), Stadtgrundriss je Saat (Gassen, Plaetze, Lage der grossen Bauten, Farbton).
+
+## v391
+- Wirtschaft durchgemessen: Computer baute kaum Betriebe (13 von 326 Plaetzen), Einfuhr ganz fehlender Waren war defekt, Schatzkammer verschwieg Mangel. Alles drei behoben (aiBetrieb, F.fehlt, wszHtml).
+
+## v392
+- Bastionsgeschuetze nach Schaden (ab 50 Prozent eins, ab 80 beide aus); Abbruch bei 170 s ohne Gefallene; aiBetrieb baut Haefen fuer abgeschnittene Provinzen.
+
+## v393
+- Unerkundetes Land als alte Landkarte (Tuschezeichen im Shader).
+
+## v394
+- Seeschlacht aus der Kampagne als Wahl (Probe), Ergebnis wird uebernommen, geenterte Schiffe wechseln die Flagge.
+
+## v395
+- erde/erdWurf: Farbe verdeckte die Funktion beim Bruchstufenwechsel.
+## v396
+- Sturmangriff mit der Waffe voran (sturm.py: sturm, sturm_b, vorgehen für 7 Kampfarten), Sturmlauf auf den letzten 34 m bei Angriffsbefehl, Lanzen ab 70 m gesenkt; Figuren-Shader mit Haut-, Haar- und Faltenstreuung je Mann. Balance KI gegen KI 20 Schlachten: 9 zu 11, im Mittel 134 s
+## v397
+- Wirtschaft: Ausfuhr und Einfuhr im Haushalt, größere Mengen, Schonfrist nach Aufstieg, Metall ersetzt Werkzeug, Metropolen erreichbar
+
+## v398
+- Alle Schlachtgeräusche außer Elefanten und Landschaften durch Mischungen echter Aufnahmen ersetzt (FSD50K, CC0/CC-BY, Nachweis in lizenzen_geraeusche.md und im Spiel). Klang nicht am Gerät abgehört
+## v399
+- Griff neu (griff.py, koerper.py): Faust mit geradem Handgelenk, Waffe längs der Knöchel, Ellbogen und Unterarmdrehung anatomisch gesucht, neue Zweihandfassungen stange/zweihand/pike; leben.py: Schulterdrehung, Armschwung, Gewichtsverlagerung; alle 94 Kits und Kartenfiguren neu gebacken
+## v400
+- Fahnenträger (F_*-Kits, Kampfart fahne, traegerFahne im Kern) statt im Boden steckender Stange; Gesichts- und Rumpfvarianten je Mann im Figuren-Shader
+## v401
+- Reiterclips belebt (leben.py), lanze_gesenkt als Schleife mit waagerechter Lanze; Ersatzwaren für Schmuck und Porzellan
+## v402
+- Blutüberzug je Mann gedämpft (vorher waren lange Kämpfende ganz rot)
+## v403
+- Anschlag der Muskete neu (griff.py): Kolben an Schulter, Wange am Schaft
+## v404
+- Figuren: haltung.py (Zusatzknochen Waffe/Sehne/Pfeil), welt.py, Pferd aus Skulptur (CC BY), Mienen, weltPaket im Kern; Kampagne: Truppen, Großbauten und Ereignisse für Asien, Afrika, Amerika, Orient (Test welt_t). iPad nicht getestet.
+## v405
+- v405: Anatomie (Hals, Schultern, Nasen, Gewehrhaltung), Tiere und Gangarten neu, Brände in der Belagerung (Bresche und Mauertreffer zünden Häuser an), Epoche 4 ohne Lücken bei Ereignissen und Sondertruppen
+## v406
+- Städte Äthiopiens neu, Burgen je Kulturraum, Oasenstädte, Sperrgebiete mit weichem Rand
+
+## v407
+- Forschung, Gesichter und Kulissen je Kultur
+
+## v408
+- 26 neue Truppen und 21 neue Figuren (volk2.py); Wagen ind/kyr, Kamele per Liste; Truppen aus v405 kämpften in der Schlacht mit Grundwerten, behoben (tools/einheiten_sync.js nach jeder Änderung an VARIANTS laufen lassen)
+## v409
+- Bogen img/u_sheet2.webp (pc/truppbilder/), PIC.figBild, KF.figur; Kamelreiter und Wagen auch als Kartenfiguren
+## v410
+- Offline-Liste um neue Kartenfiguren ergänzt (OFF_VER v252)
+## v411
+- Regimenter mit Namen und Ehrenbändern, Denkmäler auf Schlachtfeldern (Highlights 4 und 5)
+
+## v412
+- Highlight 3: GEL.nacht im Schlachtkern (Licht, Himmel, FACK), nachtOk/nachtKI in der Kampagne, höchstens alle 8 Runden
+## v412
+- Nachtschlacht (Highlight 3)
+
+## v413
+- Epochensprung und Fall einer Stadt als Szenen auf der Karte (Highlights 1 und 2)
+
+## v414
+- Sturm zieht über die Karte (Highlight 6)
+
+## v415
+- Rückmeldung Moritz 26.12. abends: recruit(REKR), gwListe/gwTafel, HALTEN, RW (Reichweite), F.voll, fernKI kommt/weit, HALT nach Beschuss
+## v416
+- v416: Zielmarken je Truppe (ZM) mit Weglinie, Knopf Drehen (festF), RW-Abbaufehler aus v415 behoben, antike Ersatzbilder (ANTIK). iPad nicht getestet.
+## v417
+- v417: Feldangriff auf ein Heer (feldAngriff, FELDK), Hinweis Umland geplündert (brandGrund), Marken-Fehler hält die Schlacht nicht mehr an, Stadtboden ohne Sturm mit Pflaster, kein Wald vor der Mauer, Verstärkung umgeht die Stadt. iPad nicht getestet.
+## v418
+- v418: Zweikämpfe (sDu, duellTick), Frontdruck in fünf Abschnitten mit Biegung und Durchbruch (frontDruck). Gemessen mit schlacht_rechnen (10 Läufe): Hastati-Spiegel 7:3, Libyer 5:5, Kampf bis zur ersten Flucht 34 statt 47 s. iPad nicht getestet.
+## v419
+- Freie Schlacht im Hauptmenü (FREI/FRW), Werft in der Stadtleiste, Angriff aus dem Land des neuen Feindes, Feldschlacht ohne unnötiges Lager.
+
+## v420
+- v420: Belagerungsring (mkSiegeCamp, stadtRim), campPt außerhalb der Mauern, Symbole statt Emoji am Heer, Leitern langsamer und umstoßbar, Türme aller Steinmauern schießen, Rammbock macht Platz. Gemessen (18 Läufe, gleich starke Heere): Stadt hält 18-mal, vorher 16-mal. iPad nicht getestet.
+## v421
+- v421: Laubbäume und Pinien mit gegabelten Ästen und Zweigballen, Fernbäume als Ansichten aus 18 Richtungen (matFern, FERNV), Felsen mit Bruchflächen. Enthält v420. iPad nicht getestet.
+## v422
+- v422: Karten-Bäume aus den Schlachtbäumen gerendert (pc/karte_bb/baeume_schlacht.js, atlas.py GROSS=1), Haine mit 28 bis 46 maßstäblichen Bäumen. iPad nicht getestet.
+## v423
+- Festung ringsum (bis Spätmittelalter und fremde Baustile; Sternfestung noch alt), vier Grade, freie Aufstellung ringsum, Gerät wählen (Leitern, Rammbock, Turm, Batterie) mit Bauzeit
+## v424
+- Licht in der Schlacht: atmosphärische Streuung, Bloom, Lichtstrahlen, eingerechnete Verschattung, Fensterlicht nachts; Nachbild fällt bei unter 24 B/s zuerst weg; Dunst wurde vorher mit jeder weiteren Schlacht schwächer (behoben)
+## v425
+- Feldlager ringsum befestigt (Türme, Zelte mit Bahnen und Seilen, züngelnde Feuer); Rammbock/Turm neu; Kartenlicht
+## v426
+- Sternfestung im Ring (Bastionen, Batterien, Laufgräben), Relief- und Wettermaterial der Stadt, Feuerschein, Stadtbäume
+## v427
+- Region und Statthalterwahl aufgeräumt
+## v428
+- Planare Spiegelung für Fluss, Meer und Wassergraben: 512×320, jedes zweite Bild, ohne Soldaten und Gelände, nur Stufe Hoch, fällt mit dem Nachbild weg
+## v429
+- Gassenleben und Fassaden, Computer greift in zwei Keilen an; gemessen (Computer gegen Computer, Angreifer 1,5-fach): Grad 2 vier von fünf gewonnen, Grad 3 eine von fünf, Grad 4 und Sternfestung keine
+## v430
+- Trittspuren bleiben liegen (2000 Flecken, am Hang ausgerichtet); Stadtbäume je Weltgegend
+## v431
+- Stadtbild im Reich schärfer
+
+## v432 (27.12.2026, nachts)
+- Belagerte Städte sind keine Kreise mehr: gewachsene Städte haben ungleiche Umrisse, krumme Straßen und einen unregelmäßigen Markt; geplante (Rom, China) sind eckig mit Achsenstraßen. Jede Provinz behält ihren Grundriss (`gel.mauer.form`, `plan`).
+- Wege in der Stadt und außen um Bastionen über ein Raster mit Kostenfeldern (`raster`, `o.gasse`, `o.aussen`) statt Regeln. Punktprobe innen: vorher 158 von 3.200 Wegen steckengeblieben, jetzt 4.
+- Fußvolk des Spielers darf auf die Mauer.
+- Tore der Sternfestung halten 1,9-fach, weil Angreifer jetzt zuverlässig um die Bastionen kommen.
+
+## v432
+- v432: organische Stadtgrundrisse (gel.mauer.form/plan), Wegraster in der Stadt, Fußvolk auf der Mauer; Gesamtkonzept Bau in docs/konzept_gesamt_bau.md (wartet auf Freigabe)
+## v433
+- Karte: `stadtFarbe` hebt Dächer und Wände, `KNB` legt Leuchten und Farbstimmung über das fertige Bild (Kopie statt zweitem großen Zwischenbild), prüft sich einmal je Bildgröße selbst und fällt als Erstes weg. iPad nicht getestet.
+
+## v434 (Speicherleck)
+- Nach jeder Echtzeitschlacht blieben rund 100 MB liegen: Ein Zuhörer am gemeinsamen Tonkontext hielt die ganze Schlacht fest. Gemessen (Rechner in der Cloud, Freie Schlacht): vorher 302 → 901 MB nach sechs Schlachten; jetzt 393, 418, 394, 418 MB nach der 1. bis 4. Schlacht. Werkzeug: /tmp/leck.js-Muster (Speicher nach `gc()` je Schlacht).
+- Kleiner Kontaktschatten unter jeder Figur auch auf Mittel und Hoch.
+
+## v434
+- v434: Speicherleck nach Echtzeitschlachten behoben (Tonkontext-Zuhörer), Kontaktschatten; tests/leck_t.js misst den Speicher
+## v435
+- v435: Banner an Toren in Reichsfarbe, Dachziegel weicher, Putz mit Flecken und Abplatzungen; Rundenprobe Speicher über 64 Runden stabil (298 → 323 MB)
+## v436
+- Grafikverlust (`webglcontextlost`) wird abgefangen: sichern, Stufe senken, „Weiterspielen“ lädt den Stand (aus einer Schlacht: den Stand davor). Geprüft mit künstlich ausgelöstem Verlust auf der Karte; echtes iPad nicht getestet.
+- Seeschlacht: 20 statt 26 Riemen je Reihe, schmalere Blätter, leichte Ungleichheit; Titel stimmt schon beim Laden.
+- Spielstände werden gepackt abgelegt (`packe`/`entpacke`/`sichere`): 1,2–1,4 Mio. Zeichen werden 35–68 Tausend, 5–8 ms auf dem Cloud-Rechner. Grund: Safari begrenzt den Speicher je Seite, der zweite Stand konnte dort still scheitern (Vermutung, auf dem iPad nicht nachgemessen). Alte Stände bleiben lesbar.
+
+## v437
+- v437: Feldsteine (2.880 Dreiecke je Stück) und Felsen (3.160) ausgedünnt, Bild je Aufruf vorher 1,86 Mio. (Mittel) – gemessen am Cloud-Rechner, Bildrate auf iPad nicht getestet; Kreuzscharten nur noch in Europa
+## v438
+- KI-Forschung: Wer am Ende einer Epoche alles hatte, wählte Wiederholungsforschung und kam nie zurück (im 120-Runden-Lauf z. B. Seleukiden 23, Karthago 45 Forschungen dauerhaft). Jetzt Rückkehr, sobald Neues verfügbar ist. Folge: Gegner sind ab Epoche 1 im Schnitt stärker; Schwierigkeit beobachten.
+
+## v439
+- v439: Ortsschild (ortsch) weicht den Gegnerkarten aus
+## v440
+- Klägliche Reste eines Computerheers (Sturm unter 16 %, Feld unter 9 % der Startstärke bei fünffacher Übermacht, ohne Verstärkung) fliehen. Vorher liefen im Sturm auf die Sternfestung 5 Mann über 700 s vor der Mauer herum; jetzt endeten 4 von 4 Läufen vor 400 s. Einheiten des Spielers sind nicht betroffen.
+
+## v440
+- v440: Aufgabe-Regel für Computerreste (aufT_)
+- v441 (27.12.): Wälder der Kampagnenkarte neu gerendert, weiche Kanten, Farbflächen. Konzept Städte/Burgen/Belagerung geschrieben.
+
+## v442
+- Boden mit Tiefe (Sonnenrelief im Geländeshader), Feldränder schärfer. iPad-Bildrate nicht getestet.
+## v443
+- iPhone-Absturz: Karte gibt Grafikspeicher in Schlachten frei, Telefone laden sparsamer; Spielprotokoll mit Absturzerkennung.
+## v444
+- Kamera hing auf dem iPhone an einem Gegner fest: Filmszenen enden bei Pause und nach Höchstzeit, vergessene Finger gestrichen, Mittendrin nur bei eigenen Einheiten; Protokoll notiert Filmszenen.
+## v445
+- Häuser aus Bauteilen (HAUS, proto/haus.js, tools/sync_haus.py) in der umkämpften Stadt des Mittelalters, Musterhäuser als Instanzen, Kirchen neu; Vergleich alt über ?haus=alt.

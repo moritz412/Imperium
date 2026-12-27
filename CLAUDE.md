@@ -16,6 +16,8 @@ Moritz schreibt Deutsch, will knappe, direkte Antworten.
 - `dev/pc/figur2/` – Schlachtfiguren v2, per Skript in der Cloud gebaut (kein PC/GPU nötig), siehe README dort.
 - `dev/docs/` – Konzepte (`konzept_*.md`), Audits, Leitlinie `design_leitlinie.md`, Verlauf `verlauf.md`.
 - `dev/BACKLOG.md` – offene Themen und Entscheidungen. **Zuerst lesen.**
+  Dazu die Liste von Moritz (Artefakt mit Datenbank, Link steht im Backlog): in claude.ai-Sitzungen am Anfang auf neue Ideen und Notizen prüfen,
+  am Ende Status angleichen. Ideen erst nach Freigabe umsetzen. Seite: `dev/tools/backlog/`.
 
 ## Feste Regeln (von Moritz, wörtlich)
 - „Behaupte nicht, einen Test ausgeführt zu haben, wenn dies nicht geschehen ist.“

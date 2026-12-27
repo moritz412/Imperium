@@ -8,14 +8,17 @@ ren = sys.argv[1]
 alt = sys.argv[2] if len(sys.argv) > 2 else os.path.join(WURZEL, 'img', 'veg_bb.json')
 ziel = sys.argv[3] if len(sys.argv) > 3 else os.path.join(WURZEL, 'img', 'veg_bb.json')
 BEHALTEN = ['akazie', 'bambus', 'baobab', 'dschungelbaum', 'kiefer_ostasien', 'kirschbaum', 'kokospalme', 'saguaro', 'steppengras', 'schilf']
-AW, AH, RAND = 2048, 1024, 3
+GROSS = os.environ.get('GROSS') == '1'   # v422: Bäume aus der Schlacht (baeume_schlacht.js), größerer Atlas
+if GROSS:
+    BEHALTEN = ['fels', 'baobab', 'kiefer_ostasien', 'kirschbaum', 'saguaro', 'steppengras', 'schilf']
+AW, AH, RAND = (3072, 1696, 3) if GROSS else (2048, 1024, 3)
 
 j = json.load(open(alt))
 alt_im = Image.open(io.BytesIO(base64.b64decode(j['img'].split(',', 1)[1]))).convert('RGBA')
 meta = json.load(open(os.path.join(ren, 'meta.json')))
 teile = []   # (name, bild, zusatzwerte)
 for n, m in meta.items():
-    kante = 248 if n.startswith('hain') else 160 if n.startswith('fels') else 132
+    kante = (380 if n.startswith('hain') else 190) if GROSS else 248 if n.startswith('hain') else 160 if n.startswith('fels') else 132
     teile.append((n, Image.open(os.path.join(ren, n + '.png')).convert('RGBA').resize((kante, kante), Image.LANCZOS),
                   [1.0, round(m['anker'], 4), round(m['groesse'], 4)]))
 for n, t in j['t'].items():

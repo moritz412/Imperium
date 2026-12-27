@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Imperium Backlog und Ideen</title>
+<meta name="claude:search" content="Aufgabenliste und Ideenspeicher für das Strategiespiel Imperium der Epochen: neue Ideen notieren, sehen, woran gearbeitet wird, was als Nächstes kommt, welche Entscheidungen offen sind und was erledigt ist. Dunkle Seite im Stil des Spiels mit Bronzetönen.">
+<style>
+:root{color-scheme:dark;--bg:#15110d;--fl:#211a13;--fl2:#2c231a;--ink:#f1e6d0;--dim:#b9a98c;--gold:#d9ae5f;--rot:#b4513a;--gr:#7fa06a;--li:#43362741}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Alegreya,Georgia,serif;line-height:1.1;margin:0}button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;cursor:pointer;border:1px solid #6b5230;background:var(--fl2);border-radius:6px;padding:8px 14px}
+button.p{background:#8a5a22;border-color:var(--gold);color:#fff3d8;font-weight:700}
+textarea,input,select{width:100%;background:#120e0a;border:1px solid #5b4730;border-radius:6px;padding:10px 12px;font-size:16px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+main{max-width:860px;margin:0 auto;padding:0 16px 72px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700&family=Alegreya+Sans:wght@400;500;700&display=swap">
+</head><body>
+<style>
+header{background:linear-gradient(180deg,#3a2614,#15110d);padding:28px 16px 20px}header>div{max-width:860px;margin:0 auto}
+h1{font-size:clamp(30px,7vw,44px);color:#ffe3ab}#zahl{color:var(--dim);margin:6px 0 16px}
+#neu{display:grid;grid-template-columns:1fr auto;gap:10px;background:var(--fl);border:1px solid #5b4730;border-radius:10px;padding:14px}#neu textarea{grid-column:1/-1;min-height:74px;resize:vertical}
+#meld{grid-column:1/-1;color:var(--gold);margin:0;min-height:0}
+</style>
+<header><div><h1>Backlog und Ideen</h1><p id="zahl">Liste wird geladen …</p>
+<div id="neu"><textarea id="nt" aria-label="Neue Idee" placeholder="Idee, Fehler oder Wunsch notieren"></textarea><select id="nb" aria-label="Bereich"></select><button class="p" id="nk">Speichern</button><p id="meld" role="status"></p></div></div></header>
+<main>
+<style>
+#fil{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scrollbar-width:none}#fil button{flex:none;padding:6px 14px;border-radius:22px;background:none;border-color:#43362a;color:var(--dim)}#fil button.an{background:var(--gold);color:#1d1408;border-color:var(--gold);font-weight:700}
+section{margin-top:22px}section>button{width:100%;display:flex;align-items:baseline;gap:10px;background:none;border:0;border-bottom:2px solid #5b4730;border-radius:0;padding:8px 0;text-align:left}section h2{font-size:24px;flex:1}section.warte h2{color:#f0a184}section>button span{color:var(--dim)}
+article{border-bottom:1px solid #3a2e22;padding:12px 0}article>button{width:100%;background:none;border:0;padding:0;text-align:left;display:grid;grid-template-columns:1fr auto;gap:2px 10px;min-height:44px;align-content:center}
+article b{font-weight:700;font-size:17px}article small{grid-column:1;color:var(--dim);font-size:14px}article .w{color:var(--gold);font-weight:700;font-size:14px;align-self:start;padding-top:2px}
+.d{padding:10px 0 4px;display:grid;gap:10px}.d p{margin:0;white-space:pre-wrap;color:#dccdb0;overflow-wrap:anywhere}.z{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}label{font-size:14px;color:var(--dim);display:grid;gap:4px}.leer{color:var(--dim);padding:10px 0}
+.fertig b{font-weight:500;color:var(--dim)}
+</style>
+<div id="fil" role="group" aria-label="Bereich filtern"></div><div id="liste"></div>
+</main>
+<script>
+{const $=i=>document.getElementById(i),ST=[['wartet','Wartet auf dich'],['jetzt','Gerade in Arbeit'],['naechstes','Als Nächstes'],['idee','Ideen'],['spaeter','Später'],['fertig','Erledigt']],
+ BE=['Schlacht','Städte und Burgen','Wirtschaft','Kampagne','Karte','Oberfläche','Ton und Bilder','Technik','Sonstiges'];
+let db=null,L=[],fi='',auf={},zu={spaeter:1,fertig:1},geladen=false;
+const el=(t,a={},...k)=>{const e=document.createElement(t);for(const x in a)x==='on'?Object.assign(e,a.on):x==='class'?e.className=a[x]:e.setAttribute(x,a[x]);e.append(...k.filter(x=>x!=null));return e;},heute=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');},tag=s=>s&&/^\d{4}-\d\d-\d\d$/.test(s)?+s.slice(8)+'.'+ +s.slice(5,7)+'.':'';
+const sag=t=>{$('meld').textContent=t;clearTimeout(sag.t);sag.t=setTimeout(()=>$('meld').textContent='',5000);};
+const aendern=async(id,d)=>{try{await db.doc('items/'+id).update({...d,u:heute()});}catch(e){sag('Nicht gespeichert. Bitte noch einmal versuchen.');}};
+for(const b of BE)$('nb').append(el('option',{value:b},b));$('nb').value='Sonstiges';try{$('nt').value=localStorage.getItem('idee')||'';}catch(e){}
+$('nt').oninput=()=>{try{localStorage.setItem('idee',$('nt').value);}catch(e){}};
+$('nk').onclick=async()=>{const t=$('nt').value.trim();if(!t){$('nt').focus();return;}if(!db){sag('Speichern geht gerade nicht. Bitte die Seite neu laden.');return;}const z=t.split('\n'),kurz=z[0].length>110?z[0].slice(0,107)+' …':z[0];$('nk').disabled=true;
+  try{await db.doc('items/i'+Date.now().toString(36)).set({t:kurz,n:kurz===t?'':t,s:'idee',b:$('nb').value,w:false,o:Date.now(),von:'Moritz',d:heute(),u:heute(),m:''});$('nt').value='';try{localStorage.removeItem('idee');}catch(e){}sag('Notiert unter Ideen.');zu.idee=0;}catch(e){sag('Nicht gespeichert. Bitte noch einmal versuchen.');}$('nk').disabled=false;};
+const filter=()=>{const F=$('fil');F.textContent='';for(const b of['',...BE]){const n=L.filter(x=>x.s!=='fertig'&&(!b||x.b===b)).length;if(b&&!n)continue;const k=el('button',{type:'button',class:fi===b?'an':'','aria-pressed':fi===b},(b||'Alles')+' '+n);k.onclick=()=>{fi=b;zeichne();};F.append(k);}};
+const karte=x=>{const a=el('article',{class:x.s==='fertig'?'fertig':''}),k=el('button',{type:'button','aria-expanded':!!auf[x.id]},el('b',{},x.t||''),x.w?el('span',{class:'w'},'wichtig'):null,el('small',{},[x.b,x.von,tag(x.d),x.m?'mit deiner Notiz':''].filter(Boolean).join(' · ')));k.onclick=()=>{auf[x.id]=!auf[x.id];zeichne();};a.append(k);
+  if(auf[x.id]){const s=el('select',{'aria-label':'Status'});for(const[q,n]of ST)s.append(el('option',{value:q},n));s.value=x.s;s.onchange=()=>aendern(x.id,{s:s.value});const be=el('select',{'aria-label':'Bereich'});for(const b of BE)be.append(el('option',{value:b},b));be.value=x.b;be.onchange=()=>aendern(x.id,{b:be.value});
+    const m=el('textarea',{id:'m_'+x.id,rows:2,placeholder:'Antwort, Entscheidung oder Ergänzung'});m.value=x.m||'';m.onchange=()=>aendern(x.id,{m:m.value.trim()});
+    const w=el('button',{type:'button'},x.w?'Nicht mehr wichtig':'Als wichtig markieren');w.onclick=()=>aendern(x.id,{w:!x.w});const l=el('button',{type:'button'},'Löschen');l.onclick=async()=>{if(l.dataset.j){try{await db.doc('items/'+x.id).delete();}catch(e){sag('Nicht gelöscht.');}}else{l.dataset.j=1;l.textContent='Wirklich löschen?';setTimeout(()=>{delete l.dataset.j;l.textContent='Löschen';},4000);}};
+    a.append(el('div',{class:'d'},x.n?el('p',{},x.n):null,el('label',{},'Deine Notiz',m),el('div',{class:'z'},el('label',{},'Status',s),el('label',{},'Bereich',be)),el('div',{class:'z'},w,l)));}
+  return a;};
+const zeichne=()=>{const f=document.activeElement,fid=f&&f.id&&f.id.startsWith('m_')?f.id:null;if(fid){zeichne.spaeter=1;f.addEventListener('blur',()=>setTimeout(zeichne,50),{once:true});return;}filter();const Z=$('liste');Z.textContent='';for(const[s,n]of ST){const E=L.filter(x=>x.s===s&&(!fi||x.b===fi)).sort((a,b)=>s==='fertig'?String(b.u).localeCompare(String(a.u))||b.o-a.o:(b.w?1:0)-(a.w?1:0)||(a.o||0)-(b.o||0));const S=el('section',{class:s==='wartet'&&E.length?'warte':''}),k=el('button',{type:'button','aria-expanded':!zu[s]},el('h2',{},n),el('span',{},E.length+(zu[s]?' anzeigen':'')));k.onclick=()=>{zu[s]=!zu[s];zeichne();};S.append(k);if(!zu[s]){if(!E.length)S.append(el('div',{class:'leer'},s==='wartet'?'Nichts offen.':'Nichts eingetragen.'));for(const x of E.slice(0,s==='fertig'?40:200))S.append(karte(x));}Z.append(S);}
+  $('zahl').textContent=L.filter(x=>x.s!=='fertig').length+' offene Punkte, '+L.filter(x=>x.s==='fertig').length+' erledigt';};
+const fehl=setTimeout(()=>{if(!geladen)$('zahl').textContent='Die Liste lädt nicht. Bitte die Seite neu öffnen.';},12000);
+(async()=>{db=window.claude&&claude.use?await claude.use('db'):null;if(!db){clearTimeout(fehl);$('zahl').textContent='Die Liste ist hier nicht erreichbar. Bitte angemeldet auf claude.ai öffnen.';return;}db.collection('items').onSnapshot(s=>{geladen=true;clearTimeout(fehl);L=s.docs.map(d=>({id:d.id,...d.data()}));zeichne();},()=>{$('zahl').textContent='Die Liste konnte nicht geladen werden.';});})();}
+</script></body></html>
