@@ -1,0 +1,14 @@
+// node -r ./cloud.js kessel_t.js [port] – Einkesselung: umstellte Einheit flieht nicht, freie flieht, Fluss im Rücken sperrt den Weg, beide Seiten gleich; Bild der Karte nach /tmp/bild_kessel.png
+const {chromium}=require('playwright');const PORT=process.argv[2]||process.env.PORT||8772,R=[],ok=(n,c,i='')=>{R.push(!!c);console.log((c?'PASS ':'FAIL ')+n+(i!==''?'  '+JSON.stringify(i):''));};
+(async()=>{const b=await chromium.launch(),errs=[];const neu=async q=>{const p=await b.newPage({viewport:{width:1100,height:760}});p.setDefaultTimeout(240000);p.on('pageerror',e=>errs.push(e.message));await p.route(/fonts\.g/,r=>r.abort());await p.goto(`http://localhost:${PORT}/dev/proto/schlacht_spiel.html?g=niedrig&gel=plain&klima=gemaessigt${q}`);await p.waitForFunction(()=>window.SCHLACHT&&SCHLACHT.phase==='aufstellung');return p;};
+ const E=(s,x,z)=>({s,volk:'rom',kultur:'latein',rolle:'sword',epoche:0,x,z});
+ const lauf=(p,id,e)=>p.evaluate(async([id,e])=>{const S=SCHLACHT;if(S.phase!=='aufstellung')S.neu();await S.gefecht({id,n:'T',seiten:['A','B'],text:'',umgebung:'keine',einheiten:e});S.kiSeiten(true,true);S.units.forEach(u=>S.haltung(u.i,'halten'));S.start();const u=S.units[0];let kes=0,ges=0,txt='',fl=0,tot0=0;
+   for(let t=0;t<120&&S.phase==='schlacht';t+=.5){S.rechne(.5,1/20);if(u.engaged&&++ges>10&&!u._m){u._m=1;u.morale=10;tot0=u.gef;}if(u.kessel){kes+=.5;if(kes===6){txt=S.verst(0).zustand;window._halt=1;return{kes,txt,state:u.state,moral:Math.round(u.morale)};}}if(u.state==='flieht'){fl=t;break;}}return{kes,txt,state:u.state,fl};},[id,e]);
+ let p=await neu('');
+ const um=s=>[E(s,0,0),E(1-s,0,16),E(1-s,0,-16),E(1-s,17,0),E(1-s,-17,0),E(s,180,s?140:-140)];
+ const a=await lauf(p,'k0',um(0));ok('Umstellt, Mut gebrochen: kämpft weiter (Seite 0)',a.kes>=6&&a.state!=='flieht'&&a.txt==='im Kessel',a);
+ await p.evaluate(()=>{SCHLACHT.pause(true);SCHLACHT.waehle(0);const u=SCHLACHT.units[0];SCHLACHT.kamera(.6,.6,60,u.mx,u.mz);});await p.waitForTimeout(2500);await p.screenshot({path:'/tmp/bild_kessel.png'});await p.close();
+ p=await neu('');const c=await lauf(p,'k1',um(1));ok('Umstellt (Seite 1) genauso',c.kes>=6&&c.state!=='flieht'&&c.txt==='im Kessel',c);
+ await p.close();p=await neu('');const d=await lauf(p,'k2',[E(0,0,0),E(1,0,16),E(0,180,-140)]);ok('Ein Gegner, Weg frei: flieht',d.state==='flieht'&&!d.kes,d);await p.close();
+ p=await neu('&fluss=1&saat=2');const f=await p.evaluate(()=>SCHLACHT.fluss.zAt(0));const w=await lauf(p,'k3',[E(0,0,f+12),E(1,0,f+28),E(0,180,-140)]);ok('Fluss im Rücken: kein Fluchtweg',w.kes>=6&&w.txt==='im Kessel',{f,w});await p.close();
+ ok('keine Fehler',!errs.length,errs.slice(0,3));console.log(R.filter(Boolean).length+'/'+R.length);await b.close();process.exit(R.every(Boolean)?0:1);})().catch(e=>{console.log('ABBRUCH',e.stack);process.exit(1);});
