@@ -1,0 +1,13 @@
+LAUF hastings {"sieg":true,"eig":13,"feind":41,"med":3,"t":102,"ph":"ende"}
+LAUF hastings {"sieg":true,"eig":11,"feind":41,"med":3,"t":94,"ph":"ende"}
+LAUF hastings {"sieg":true,"eig":14,"feind":42,"med":3,"t":94,"ph":"ende"}
+LAUF hastings {"sieg":true,"eig":18,"feind":42,"med":3,"t":106,"ph":"ende"}
+MESS hastings feld Siege 4/4 eigene 13/11/14/18 feind 41/41/42/42 s 102/94/94/106
+LAUF panipat {"sieg":false,"eig":0,"feind":54,"med":0,"t":426,"ph":"ende"}
+LAUF panipat {"sieg":true,"eig":34,"feind":40,"med":2,"t":98,"ph":"ende"}
+LAUF panipat {"sieg":true,"eig":25,"feind":40,"med":2,"t":110,"ph":"ende"}
+LAUF panipat {"sieg":true,"eig":24,"feind":33,"med":3,"t":94,"ph":"ende"}
+MESS panipat feld Siege 3/4 eigene 0/34/25/24 feind 54/40/40/33 s 426/98/110/94
+PASS keine Seitenfehler  []
+REIHE 1/1
+ENDE 0 nach 281 s

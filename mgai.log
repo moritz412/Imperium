@@ -1,0 +1,8 @@
+LAUF gaillard {"sieg":true,"eig":22,"feind":84,"med":3,"t":416,"ph":"ende"}
+LAUF gaillard {"sieg":false,"eig":0,"feind":87,"med":0,"t":600,"ph":"ende"}
+LAUF gaillard {"sieg":true,"eig":21,"feind":83,"med":3,"t":422,"ph":"ende"}
+LAUF gaillard {"sieg":false,"eig":0,"feind":70,"med":0,"t":600,"ph":"ende"}
+MESS gaillard burg Siege 2/4 eigene 22/0/21/0 feind 84/87/83/70 s 416/600/422/600
+PASS keine Seitenfehler  []
+REIHE 1/1
+ENDE 0 nach 280 s

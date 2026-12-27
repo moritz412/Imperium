@@ -1,0 +1,9 @@
+LAUF cannae {"sieg":true,"eig":32,"feind":48,"med":2,"t":463,"ph":"ende"}
+LAUF cannae {"sieg":true,"eig":34,"feind":61,"med":2,"t":199,"ph":"ende"}
+LAUF cannae {"sieg":false,"eig":0,"feind":62,"med":0,"t":291,"ph":"ende"}
+LAUF cannae {"sieg":true,"eig":27,"feind":55,"med":2,"t":135,"ph":"ende"}
+LAUF cannae {"sieg":true,"eig":29,"feind":57,"med":2,"t":118,"ph":"ende"}
+MESS cannae feld Siege 4/5 eigene 32/34/0/27/29 feind 48/61/62/55/57 s 463/199/291/135/118
+PASS keine Seitenfehler  []
+REIHE 1/1
+ENDE 0 nach 179 s

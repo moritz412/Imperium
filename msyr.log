@@ -1,0 +1,9 @@
+LAUF syrakus {"sieg":false,"eig":0,"feind":47,"med":0,"t":378,"ph":"ende"}
+LAUF syrakus {"sieg":true,"eig":70,"feind":60,"med":1,"t":400,"ph":"ende"}
+LAUF syrakus {"sieg":true,"eig":74,"feind":66,"med":1,"t":455,"ph":"ende"}
+LAUF syrakus {"sieg":true,"eig":79,"feind":65,"med":1,"t":435,"ph":"ende"}
+LAUF syrakus {"sieg":false,"eig":0,"feind":67,"med":0,"t":527,"ph":"ende"}
+MESS syrakus sturm Siege 3/5 eigene 0/70/74/79/0 feind 47/60/66/65/67 s 378/400/455/435/527
+PASS keine Seitenfehler  []
+REIHE 1/1
+ENDE 0 nach 278 s
