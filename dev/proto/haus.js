@@ -264,5 +264,7 @@ function stadt(L,Z){material();const W1=[1,1,1],D=[1,.92,.86],mu=[],o0=i=>({putz
       let D2=0;for(const m of meshes){m.visible=m.count>0;if(m.count){m.instanceMatrix.needsUpdate=true;m.geometry.attributes.iT.needsUpdate=true;D2+=m.count*m.geometry.attributes.position.count/3;}}this.dreiecke=D2;},
     weg(){for(const m of meshes)m.geometry.dispose();for(const m of MA)m.dispose();}};
   return S;}
-return{strasse,haus,viertel,stadt,get stapel(){return ARR;}};})();
+/* Bauwerkzeug für andere Module (WEHR): dieselben Bilder, dasselbe Material */
+const kit={material,q4,kasten,wo,rein,dach,giebel,netz,mat:Z=>stadtMat(0,0,Z),beginn(){B={};},zahl:()=>B.a?B.a.p.length/3:0,saat(s){sd=s;W=0;DET=0;}};
+return{strasse,haus,viertel,stadt,kit,get stapel(){return ARR;}};})();
 if(typeof module!=='undefined')module.exports=HAUS;
