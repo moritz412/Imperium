@@ -62,7 +62,7 @@ function plan(o={}){
 
   /* ---- Sturmstellen der Schlacht: Mauerstück, an dem Leitern stehen können; innen eine breite Holztreppe, außen (erster Ring) der zugeschüttete Graben ---- */
   if(SL)for(const[rid,kante,f,damm]of stufe===2?[['zwinger',5,.357,1],['vorburg',5,.72,0]]:[['kern',5,.5,1]]){const rg=P.ringe.find(q=>q.id===rid),m=rg.mauern[kante],x=lerp(m.von[0],m.nach[0],f),z=lerp(m.von[1],m.nach[1],f),L=Math.hypot(m.nach[0]-m.von[0],m.nach[1]-m.von[1]);let nx=(m.nach[1]-m.von[1])/L,nz=-(m.nach[0]-m.von[0])/L;if(drin(x+nx*2,z+nz*2,rg.umriss)){nx=-nx;nz=-nz;}
-    const hb=m.dicke/2,q={ring:rid,mauer:m.id,x,z,n:[nx,nz],hb,oben:m.oben,boden:rg.boden,breite:6.8,lauf:(m.oben-rg.boden)*.8};P.sturm.push(q);
+    const hb=m.dicke/2,q={ring:rid,mauer:m.id,x,z,n:[nx,nz],hb,oben:m.oben,boden:rg.boden,breite:6.8,lauf:(m.oben-rg.boden)*(rid==='zwinger'?.55:.8)};P.sturm.push(q);
     if(damm){const k=(GX+8.2-x)/nx;P.rampen.push({von:[x+nx*k,z+nz*k,YA],nach:[x+nx*(hb+.2),z+nz*(hb+.2),rg.boden],breite:8.6,damm:1});}}
 
   /* ---- Serpentinenweg: vom Tal auf den Sattel vor dem Graben ---- */
@@ -236,9 +236,9 @@ function baumGeo(art,s){const R=zufall(s),p=[],n=[],u=[],c=[];const tri=(a,na,ua
   const q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.Float32BufferAttribute(p,3));q.setAttribute('normal',new THREE.Float32BufferAttribute(n,3));q.setAttribute('uv',new THREE.Float32BufferAttribute(u,2));q.setAttribute('color',new THREE.Float32BufferAttribute(c,3));return q;}
 function wald(P,G){const R=zufall(P.saat+90),L=[[],[],[],[]],bt=P.wege[0].punkte;
   const frei=(x,z)=>{if(P.hoefe.some(H=>abstand(x,z,H.umriss)<3))return false;if(bt.some((a,i)=>i&&strecke(x,z,[bt[i-1][0],bt[i-1][2]],[a[0],a[2]])[0]<3.6))return false;if(Math.abs(x-P.graben.x)<9&&Math.abs(z)<32)return false;return true;};
-  const KA=P.kasten,N1=KA?260:2700,N2=KA?120:320;let n=0,v=0;while(n<N1&&v++<60000){const nah=KA||R()<.68,x=nah?R(-130,P.graben.x+130):R(-260,300),z=nah?R(-110,125):R(-220,230);
+  const vorn=(x,z)=>P.sturm.some(q=>Math.hypot(x-q.x-q.n[0]*4,z-q.z-q.n[1]*4)<7.5)||P.tore.some(t=>Math.hypot(x-t.x-t.n[0]*5,z-t.z-t.n[1]*5)<6)||P.rampen.some(q=>q.damm&&strecke(x,z,q.von,q.nach)[0]<q.breite/2+2);const KA=P.kasten,N1=KA?260:2700,N2=KA?120:320;let n=0,v=0;while(n<N1&&v++<60000){const nah=KA||R()<.68,x=nah?R(-130,P.graben.x+130):R(-260,300),z=nah?R(-110,125):R(-220,230);
     const feld=x>P.graben.x+8&&x<P.graben.x+55&&Math.abs(z)<19;const h=P.hoehe(x,z);
-    const dichte=fb(x*.028,z*.028,P.saat+17);if(dichte<(h<6?.56:.40))continue;if(feld||!frei(x,z)||KA&&(x>P.graben.x-8||x<KA[0]+3||z<KA[2]+3||z>KA[3]-3||R()<.75*klemm(1-(Math.min(x-KA[0],z-KA[2],KA[3]-z)-3)/14,0,1)))continue;
+    const dichte=fb(x*.028,z*.028,P.saat+17);if(dichte<(h<6?.56:.40))continue;if(feld||!frei(x,z)||KA&&(vorn(x,z)||x>P.graben.x-8||x<KA[0]+3||z<KA[2]+3||z>KA[3]-3||R()<.75*klemm(1-(Math.min(x-KA[0],z-KA[2],KA[3]-z)-3)/14,0,1)))continue;
     const st=Math.hypot(P.hoehe(x+1,z)-h,P.hoehe(x,z+1)-h);if(st>1.5)continue;
     let H=R(6,12);let art=fb(x*.015,z*.015,P.saat+29)>.56?2:R()<.4?1:0;
     const d=Math.max(Math.abs(x+8)-55,Math.abs(z)-30,0);if(d<34&&x<P.graben.x+10)H=Math.min(H,Math.max(2,34+d*.3-h));
@@ -246,7 +246,6 @@ function wald(P,G){const R=zufall(P.saat+90),L=[[],[],[],[]],bt=P.wege[0].punkte
     if(st>.95||d<8&&x<P.graben.x+8){art=3;H=R(1.5,3.6);}
     L[art].push([x,h,z,H,R(0,6.3),R(.8,1.25),R()]);n++;}
   /* Büsche am Fels und am Weg */
-  const vorn=(x,z)=>P.sturm.some(q=>Math.hypot(x-q.x-q.n[0]*4,z-q.z-q.n[1]*4)<7.5)||P.tore.some(t=>Math.hypot(x-t.x-t.n[0]*5,z-t.z-t.n[1]*5)<6);
   v=0;let b=0;while(b<N2&&v++<5000){const x=R(-75,P.graben.x+45),z=R(-48,52);if(!frei(x,z)||KA&&(vorn(x,z)||x>P.graben.x-6||x<KA[0]+3||P.rampen.some(q=>strecke(x,z,q.von,q.nach)[0]<q.breite/2+2)))continue;const h=P.hoehe(x,z);if(h<4)continue;L[3].push([x,h-.15,z,R(.6,2),R(0,6.3),R(.9,1.6),R()]);b++;}
   const t=laubbild(),mat=new THREE.MeshStandardMaterial({map:t,alphaTest:.45,side:THREE.DoubleSide,roughness:1,metalness:0,vertexColors:true});
   mat.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_begin>','vec3 normal=normalize(vNormal);vec3 geometryNormal=normal;');};mat.customProgramCacheKey=()=>'burglaub';

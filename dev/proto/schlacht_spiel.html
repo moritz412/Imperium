@@ -711,7 +711,7 @@ const GEFECHTE=[
 if(OPT.standalone&&OPT.gelaende&&OPT.gelaende.burg){const v=OPT.gelaende.burg.stufe===2,e=(s,volk,rolle,variante,x,z,d)=>Object.assign({s,volk,kultur:'germanisch',rolle,variante,epoche:2,x,z},d),A=OPT.gelaende.burg.seite===0?1:0,z=A?1:-1,D=1-A;   // Testseite ?burg=1|2: Belagerer gegen eine kleine Besatzung
   GEFECHTE.unshift({id:'burg',n:'Sturm auf die Burg',seiten:A?['Burgherr','Belagerer']:['Belagerer','Burgherr'],text:'Hof für Hof hinauf, zuletzt der Bergfried.',einheiten:[...[['spear','speermil'],['sword','husk'],['sword','hellebarde'],['spear','sergeant'],['sword','husk'],...(v?[['sword','hellebarde'],['spear','speermil']]:[])].map((q,k)=>e(A,'franken',q[0],q[1],(k%4-1.5)*24,z*(62+(k>>2)*18))),
     e(A,'franken','missile','armbr',-26,z*44),e(A,'franken','missile','armbr',26,z*44),e(A,'franken','cav','ritter',0,z*104,{tag:'gen',name:'Gefolge des Grafen',feldherr:'Graf',mann:60,minFig:8,mult:{atk:1.8,def:1.8}}),
-    ...[['spear','sergeant'],['sword','husk'],...(v?[['spear','speermil'],['sword','hellebarde']]:[])].map(q=>e(D,'franken',q[0],q[1],0,-z*60)),e(D,'franken','missile','armbr',0,-z*50),e(D,'franken','missile','armbr',0,-z*50),e(D,'franken','sword','husk',0,-z*70,{tag:'gen',name:'Burgmannen',feldherr:'Burggraf',mann:60,minFig:14,mult:{atk:1.5,def:1.5}})]});}
+    ...[['spear','sergeant'],['sword','husk'],...(v?[['spear','speermil'],['sword','hellebarde']]:[])].map(q=>e(D,'franken',q[0],q[1],0,-z*60)),e(D,'franken','missile','armbr',0,-z*50),...(v?[]:[e(D,'franken','missile','armbr',0,-z*50)]),e(D,'franken','sword','husk',0,-z*70,{tag:'gen',name:'Burgmannen',feldherr:'Burggraf',mann:60,minFig:14,mult:{atk:1.5,def:1.5}})]});}
 let GEFECHT=GEFECHTE[0],ROSTER=[],SEITE=['Rom','Karthago'];
 function multAnwenden(r,m){   // Aufschläge aus dem Hauptspiel (Feldherr, Techniken, Garnison); nach oben weiter durch die Kappe begrenzt
   const G=ECHT_ROLLE[r.rolle],w=r.werte;
@@ -1043,7 +1043,7 @@ function plan(o={}){
 
   /* ---- Sturmstellen der Schlacht: Mauerstück, an dem Leitern stehen können; innen eine breite Holztreppe, außen (erster Ring) der zugeschüttete Graben ---- */
   if(SL)for(const[rid,kante,f,damm]of stufe===2?[['zwinger',5,.357,1],['vorburg',5,.72,0]]:[['kern',5,.5,1]]){const rg=P.ringe.find(q=>q.id===rid),m=rg.mauern[kante],x=lerp(m.von[0],m.nach[0],f),z=lerp(m.von[1],m.nach[1],f),L=Math.hypot(m.nach[0]-m.von[0],m.nach[1]-m.von[1]);let nx=(m.nach[1]-m.von[1])/L,nz=-(m.nach[0]-m.von[0])/L;if(drin(x+nx*2,z+nz*2,rg.umriss)){nx=-nx;nz=-nz;}
-    const hb=m.dicke/2,q={ring:rid,mauer:m.id,x,z,n:[nx,nz],hb,oben:m.oben,boden:rg.boden,breite:6.8,lauf:(m.oben-rg.boden)*.8};P.sturm.push(q);
+    const hb=m.dicke/2,q={ring:rid,mauer:m.id,x,z,n:[nx,nz],hb,oben:m.oben,boden:rg.boden,breite:6.8,lauf:(m.oben-rg.boden)*(rid==='zwinger'?.55:.8)};P.sturm.push(q);
     if(damm){const k=(GX+8.2-x)/nx;P.rampen.push({von:[x+nx*k,z+nz*k,YA],nach:[x+nx*(hb+.2),z+nz*(hb+.2),rg.boden],breite:8.6,damm:1});}}
 
   /* ---- Serpentinenweg: vom Tal auf den Sattel vor dem Graben ---- */
@@ -1217,9 +1217,9 @@ function baumGeo(art,s){const R=zufall(s),p=[],n=[],u=[],c=[];const tri=(a,na,ua
   const q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.Float32BufferAttribute(p,3));q.setAttribute('normal',new THREE.Float32BufferAttribute(n,3));q.setAttribute('uv',new THREE.Float32BufferAttribute(u,2));q.setAttribute('color',new THREE.Float32BufferAttribute(c,3));return q;}
 function wald(P,G){const R=zufall(P.saat+90),L=[[],[],[],[]],bt=P.wege[0].punkte;
   const frei=(x,z)=>{if(P.hoefe.some(H=>abstand(x,z,H.umriss)<3))return false;if(bt.some((a,i)=>i&&strecke(x,z,[bt[i-1][0],bt[i-1][2]],[a[0],a[2]])[0]<3.6))return false;if(Math.abs(x-P.graben.x)<9&&Math.abs(z)<32)return false;return true;};
-  const KA=P.kasten,N1=KA?260:2700,N2=KA?120:320;let n=0,v=0;while(n<N1&&v++<60000){const nah=KA||R()<.68,x=nah?R(-130,P.graben.x+130):R(-260,300),z=nah?R(-110,125):R(-220,230);
+  const vorn=(x,z)=>P.sturm.some(q=>Math.hypot(x-q.x-q.n[0]*4,z-q.z-q.n[1]*4)<7.5)||P.tore.some(t=>Math.hypot(x-t.x-t.n[0]*5,z-t.z-t.n[1]*5)<6)||P.rampen.some(q=>q.damm&&strecke(x,z,q.von,q.nach)[0]<q.breite/2+2);const KA=P.kasten,N1=KA?260:2700,N2=KA?120:320;let n=0,v=0;while(n<N1&&v++<60000){const nah=KA||R()<.68,x=nah?R(-130,P.graben.x+130):R(-260,300),z=nah?R(-110,125):R(-220,230);
     const feld=x>P.graben.x+8&&x<P.graben.x+55&&Math.abs(z)<19;const h=P.hoehe(x,z);
-    const dichte=fb(x*.028,z*.028,P.saat+17);if(dichte<(h<6?.56:.40))continue;if(feld||!frei(x,z)||KA&&(x>P.graben.x-8||x<KA[0]+3||z<KA[2]+3||z>KA[3]-3||R()<.75*klemm(1-(Math.min(x-KA[0],z-KA[2],KA[3]-z)-3)/14,0,1)))continue;
+    const dichte=fb(x*.028,z*.028,P.saat+17);if(dichte<(h<6?.56:.40))continue;if(feld||!frei(x,z)||KA&&(vorn(x,z)||x>P.graben.x-8||x<KA[0]+3||z<KA[2]+3||z>KA[3]-3||R()<.75*klemm(1-(Math.min(x-KA[0],z-KA[2],KA[3]-z)-3)/14,0,1)))continue;
     const st=Math.hypot(P.hoehe(x+1,z)-h,P.hoehe(x,z+1)-h);if(st>1.5)continue;
     let H=R(6,12);let art=fb(x*.015,z*.015,P.saat+29)>.56?2:R()<.4?1:0;
     const d=Math.max(Math.abs(x+8)-55,Math.abs(z)-30,0);if(d<34&&x<P.graben.x+10)H=Math.min(H,Math.max(2,34+d*.3-h));
@@ -1227,7 +1227,6 @@ function wald(P,G){const R=zufall(P.saat+90),L=[[],[],[],[]],bt=P.wege[0].punkte
     if(st>.95||d<8&&x<P.graben.x+8){art=3;H=R(1.5,3.6);}
     L[art].push([x,h,z,H,R(0,6.3),R(.8,1.25),R()]);n++;}
   /* Büsche am Fels und am Weg */
-  const vorn=(x,z)=>P.sturm.some(q=>Math.hypot(x-q.x-q.n[0]*4,z-q.z-q.n[1]*4)<7.5)||P.tore.some(t=>Math.hypot(x-t.x-t.n[0]*5,z-t.z-t.n[1]*5)<6);
   v=0;let b=0;while(b<N2&&v++<5000){const x=R(-75,P.graben.x+45),z=R(-48,52);if(!frei(x,z)||KA&&(vorn(x,z)||x>P.graben.x-6||x<KA[0]+3||P.rampen.some(q=>strecke(x,z,q.von,q.nach)[0]<q.breite/2+2)))continue;const h=P.hoehe(x,z);if(h<4)continue;L[3].push([x,h-.15,z,R(.6,2),R(0,6.3),R(.9,1.6),R()]);b++;}
   const t=laubbild(),mat=new THREE.MeshStandardMaterial({map:t,alphaTest:.45,side:THREE.DoubleSide,roughness:1,metalness:0,vertexColors:true});
   mat.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_begin>','vec3 normal=normalize(vNormal);vec3 geometryNormal=normal;');};mat.customProgramCacheKey=()=>'burglaub';
@@ -1684,7 +1683,7 @@ const WA=GEL&&GEL.mauer&&GEL.mauer.sturm?(function(){const M=GEL.mauer,holz=M.ar
 /* Festung ringsum (v423, 26.12.): GEL.mauer.ring. Die Mauer ist eine geschlossene, gewachsene Form um die Stadt. Alles rechnet mit zwei Größen: s = Stelle entlang der Mauer (0 = Haupttor, dem Feld zugewandt,
    wächst nach +x) und d = Abstand zur Mauerlinie (> 0 in der Stadt). Bei gerader Mauer ist s = x. Innen gibt es Mauergasse, Straßen von den Toren zum Markt und Häuserblöcke dazwischen. */
 let _wgs=0,_wgd=0,_wgt=0,_wgr=0,_wgx=0,_wgz=0;
-const RI=BU?(WA.L=BU.L,WA.TU=[],WA.BA=[],WA.BT=[],BU.L.forEach(q=>{const m=BU.n===1?150:q.ring?70:90;q.max=q.hp=m;}),{bu:1,cx:BU.toW(-22,0)[0],cz:BU.toW(-22,0)[1],G:1,PR:9,L:1e6,n:0,seg:17,tor:new Set([0]),stra:[],bast:[],wrapS:q=>q,torN:()=>99,damm:()=>true,at:(x,z)=>{_wgd=BU.d(x,z);_wgs=x;},pos:(q,d)=>{const g=BU.L[0];_wgx=g.x+g.nx*d;_wgz=g.z+g.nz*d;return[_wgx,_wgz];},gasse:()=>false,um:()=>false,haus:()=>0,raus:()=>false,inBast:()=>false,sVon:()=>0,turmAn:()=>false}):WA&&GEL.mauer.ring?(function(){const G=Math.max(1,Math.min(4,GEL.mauer.grad||WA_GRAD())),s0=WA.s,TAU2=Math.PI*2,N=1440,FS=GEL.mauer.form==null?GSAAT:GEL.mauer.form|0,rz=k=>{const v=Math.sin(FS*12.9898+k*78.233+3.7)*43758.5453;return v-Math.floor(v);},
+const RI=BU?(WA.L=BU.L,WA.TU=[],WA.BA=[],WA.BT=[],BU.L.forEach(q=>{const m=BU.n===1?150:q.ring?50:80;q.max=q.hp=m;}),{bu:1,cx:BU.toW(-22,0)[0],cz:BU.toW(-22,0)[1],G:1,PR:9,L:1e6,n:0,seg:17,tor:new Set([0]),stra:[],bast:[],wrapS:q=>q,torN:()=>99,damm:()=>true,at:(x,z)=>{_wgd=BU.d(x,z);_wgs=x;},pos:(q,d)=>{const g=BU.L[0];_wgx=g.x+g.nx*d;_wgz=g.z+g.nz*d;return[_wgx,_wgz];},gasse:()=>false,um:()=>false,haus:()=>0,raus:()=>false,inBast:()=>false,sVon:()=>0,turmAn:()=>false}):WA&&GEL.mauer.ring?(function(){const G=Math.max(1,Math.min(4,GEL.mauer.grad||WA_GRAD())),s0=WA.s,TAU2=Math.PI*2,N=1440,FS=GEL.mauer.form==null?GSAAT:GEL.mauer.form|0,rz=k=>{const v=Math.sin(FS*12.9898+k*78.233+3.7)*43758.5453;return v-Math.floor(v);},
     plan=GEL.mauer.plan!=null?!!GEL.mauer.plan:GEL.mauer.stil==='ostasien_cn'||GEL.mauer.ep===0&&!WA.holz&&!GEL.mauer.stil&&FS%3!==1,   // geplante Stadt (Rom, China): eckig, gerade Hauptstraßen; sonst gewachsen
     ax=[50,60,69,73][G-1]*(.88+.24*rz(1)),az=[42,50,56,58][G-1]*(.92+.13*rz(2)),cx=0,cz=s0*(8+az),R=new Float32Array(N+1),S=new Float32Array(N+1),C=new Float32Array(N+1),dreh=(rz(3)-.5)*(plan?.34:.9),nn=plan?5.5:2.1+rz(4)*.9;
   // Umriss (27.12.): keine Kreise. Gewachsen: ungleiche Wellen, eine abgeflachte Seite (Fluss, Hang), Ausbuchtung einer Vorstadt. Geplant: Rechteck mit gerundeten, leicht verzogenen Ecken.
@@ -4312,7 +4311,8 @@ function geschossAufprall(q){
     return;
   }
   const j=best,Ud=U[sUnit[j]],Kd=Ud.def;
-  if(WA&&Ud.wehr&&F.typ!=='kanone'&&Math.random()<(BU||WA.fest.wall==='wehrgang'?.76:.5)){G.abgewehrt++;ereignis('abgewehrt',sX[j],sZ[j]);return;}   // Zinnen decken
+  if(BU&&Ud.wA&&!Ud.wA.k&&!Ud.hasDest&&WA.ram&&F.typ!=='kanone'&&Math.random()<.45){G.abgewehrt++;ereignis('abgewehrt',sX[j],sZ[j]);return;}   // Schutzdach des Rammbocks vor dem Burgtor
+  if(WA&&Ud.wehr&&F.typ!=='kanone'&&Math.random()<(BU?.66:WA.fest.wall==='wehrgang'?.76:.5)){G.abgewehrt++;ereignis('abgewehrt',sX[j],sZ[j]);return;}   // Zinnen decken
   const von=Math.abs(wrap(Math.atan2(gSX[q]-sX[j],gSZ[q]-sZ[j])-sR[j]));
   if(Kd.schild>0&&von<SCHILD_WINKEL&&sSt[j]!==S_FLIEH&&sAct[j]!==A_TREFFER&&Math.random()<Kd.schild*(F.schildW||1)*(1-.3*Math.min(2,sSpk[j]))){   // Schild fängt es ab
     G.abgewehrt++;if(F.typ==='speer'&&sSpk[j]<9)sSpk[j]++;ereignis('abgewehrt',sX[j],sZ[j]);
@@ -5380,7 +5380,7 @@ function schritt(dt){
     kiAcc+=dt;
     if(kiAcc>=.5){kiAcc=0;for(const u of U){if(LAU&&(LAU.an||u.side===1&&schlachtZ<LAU.bis))continue;if(u.side===1&&KI_IV>.5){u.kiW+=.5;if(u.kiW<KI_IV-1e-6)continue;u.kiW=0;}ki(u);}}
     if(schlachtZ>90&&(aufT_+=dt)>4){aufT_=0;for(const s of[0,1]){if(!KIS[s]||REG||WA&&s!==angr()||U.some(u=>u.side===s&&u.state==='wartet'))continue;let m=0,n=0,g=0;for(const u of U){if(u.side===s){n+=u.np;if(!gone(u)&&u.state!=='flieht')m+=u.strength;}else if(!gone(u)&&u.state!=='flieht')g+=u.strength;}
-      if(m>0&&m<n*(WA?.16:.09)&&g>m*5)for(const u of U)if(u.side===s&&aktiv(u))floh(u);}}   // 27.12.: klägliche Reste des Computers geben auf, statt minutenlang ziellos vor der Mauer zu laufen
+      if(m>0&&(m<n*(WA?.16:.09)&&g>m*5||BU&&!BU.st.fin&&m<n*.22&&g>m*.6))for(const u of U)if(u.side===s&&aktiv(u))floh(u);}}   // 27.12.: klägliche Reste des Computers geben auf, statt minutenlang ziellos vor der Mauer zu laufen
     if(WA){if(WA.kz!==zaehler.kills){WA.kz=zaehler.kills;WA.kT=0;}else WA.kT=(WA.kT||0)+dt;}
     if(WA&&(stillT>150||WA.kT>170)&&schlachtZ>170&&KIS[angr()]&&phase==='schlacht'){ende(angr()===1?'sieg':'niederlage');return;}   // 25.12.: führt der Computer den Sturm und kommt er zweieinhalb Minuten lang nirgends hinein, bricht er ab
     if(OPT.limit&&schlachtZ>=OPT.limit){   // Zeitgrenze: wer deutlich mehr Soldaten auf dem Feld hat, gewinnt; sonst der Verteidiger (OPT.zeitSieg)
@@ -6073,7 +6073,8 @@ if(BU){(()=>{
     if(F.ph==='wahl'||F.ph==='wahl2'){if(KIS[att]&&(F.warte-=dt)<=0){let a=0,b=0;for(const u of U)if(u.side===att){a+=u.np;b+=u.strength;}if(F.ph==='wahl'&&b<a*.5)BU.wahl('abzug');else BU.wahl(BU.B.pluendert?'feuer':'sturm');}return;}
     if(F.ph!=='feuer'&&F.ph!=='sturm')return;
     F.t+=dt;PK.uhr=F.t/F.dauer*T_HOF;
-    if((F.rauch=(F.rauch||0)-dt)<=0){F.rauch=F.ph==='feuer'?.12:.9;const a=Math.random()*TAU,y=H(TW.x,TW.q.z);if(F.ph==='feuer'){const h=(Math.random()<.4?10:TW.h)*(.3+.7*Math.min(1,F.t/8));pulver(TW.x+Math.cos(a)*5.2,y+h,TW.q.z+Math.sin(a)*5.2,Math.cos(a)*.3,Math.sin(a)*.3,false);}else ereignis('schild',TW.x,TW.q.z);}
+    if((F.rauch=(F.rauch||0)-dt)<=0){F.rauch=F.ph==='feuer'?.12:.9;const a=Math.random()*TAU,y=H(TW.x,TW.q.z);if(F.ph==='feuer'){const oben=Math.random()<.6,h=oben?TW.h*Math.min(1,.3+F.t/9):9+Math.random()*3,c=Math.cos(a),e=Math.sin(a);for(const fl of[0,1]){if(fl&&Math.random()<.35)continue;const i=pHead;pHead=(pHead+1)%pMax;pPos[i*3]=TW.x+c*(oben?3.2:5.3);pPos[i*3+1]=y+h+fl*.4;pPos[i*3+2]=TW.q.z+e*(oben?3.2:5.3);pVel[i*3]=c*.4+WIND.x*.6;pVel[i*3+1]=fl?1.6:2.4+Math.random()*1.4;pVel[i*3+2]=e*.4+WIND.y*.6;pAge[i]=0;pLife[i]=fl?.35+Math.random()*.4:5+Math.random()*3;pSz0[i]=fl?1.5+Math.random():3.2+Math.random()*2;pAl0[i]=fl?.9:.5;pHell[i]=fl?2:1;}}   // Flammen an Tür und Luken, Rauch über dem Turm
+      else ereignis('schild',TW.x,TW.q.z);}
     if(F.ph==='sturm'){const soll=Math.floor(S.turm*Math.min(1,F.t/F.dauer));if(F.tote<soll){F.tote++;const L=U.filter(u=>u.side===att&&aktiv(u)&&nah(u)).sort((a,b)=>Math.hypot(a.mx-TW.x,a.mz-TW.q.z)-Math.hypot(b.mx-TW.x,b.mz-TW.q.z)),u=L[0];if(u&&u.strength>1){for(let q=0;q<30;q++){const id=u.occ[(Math.random()*u.np)|0];if(id>=0&&sSt[id]<=S_KAMPF){sterbeDir(id,0,1,S.imTurm[0]||u,1);break;}}}}}
     if(F.t>=F.dauer)schluss(F.ph);}
   function schluss(was){const m=S.turm,tot=was==='feuer'?Math.ceil(m/2):0,frei=was==='abzug'?m:0,gef=m-tot-frei;S.erg={wahl:was,turm:m,gefallen:tot,gefangen:gef,entkommen:frei,schaden:was==='feuer',abgelehnt:S.abgelehnt};
@@ -6082,6 +6083,7 @@ if(BU){(()=>{
   Object.defineProperty(BU,'stand',{get:()=>({hof:S.hof,von:n,name:NAME[Math.min(S.hof,n-1)],uhr:+S.uhr.toFixed(1),a:S.a,d:S.d,offen:BU.offen.slice(),leiter:BU.leiter.slice(),finale:S.fin?S.fin.ph:null,turm:S.turm,ergebnis:S.erg})});
   BU.schild=ich=>{const k=Math.min(S.hof,n-1),F=S.fin;if(F)return['Bergfried',F.ph==='feuer'||F.ph==='sturm'?'noch '+Math.ceil(F.dauer-F.t)+' s':'Die letzten '+S.turm+' Mann'];
     const q=stelle(k),auf=BU.offen[k]||BU.leiter[k];return[NAME[k]+(ich?' einnehmen':' halten'),S.uhr>0?'noch '+Math.ceil(T_HOF-S.uhr)+' s'+(S.a&&S.d?', umkämpft':''):ich?(auf?T_HOF+' s ohne Feind im Hof stehen':q&&WA.lad?'Tor aufbrechen oder Leitern anlegen':'Erst das Tor aufbrechen'):'Kein Feind darf '+T_HOF+' s allein im Hof stehen'];};
+  BU.leiste=()=>{const F=S.fin;return F?'Bergfried'+(F.dauer?': '+Math.floor(F.t)+'/'+F.dauer+' s':''):NAME[Math.min(S.hof,n-1)]+': '+Math.floor(S.uhr)+'/'+T_HOF+' s';};
   BU.endText=sieg=>{const e=S.erg,z=[];if(!e)return sieg?(att===0?'Die Burg ist dein.':'Die Burg hat standgehalten.'):(att===0?'Dein Heer ist an der Burg gescheitert.':'Die Burg ist gefallen.');z.push(sieg?'Die Burg ist dein.':'Die Burg ist gefallen.');z.push(e.wahl==='leer'?'Der Bergfried stand leer.':e.wahl==='abzug'?e.turm+' Mann zogen frei ab.':e.wahl==='feuer'?'Der Bergfried brannte aus, '+e.gefangen+' Mann gefangen.':'Der Bergfried wurde gestürmt, '+e.gefangen+' Mann gefangen.');return z.join(' ');};
   /* ---- Tafel ---- */
   let tf=null;const txtG=()=>{const g=gruende();return[['Mut',g[0]],['Vorräte',g[1]],['Entsatz',g[2]]];};
@@ -6115,6 +6117,7 @@ if(BU){(()=>{
       let R=L.slice().sort((a,b)=>rang(a)-rang(b)),i=R.indexOf(u);
       if(auf){if(i<MAX){u.hofA=k;if(u.wA)u.wA=null;let e=null,ed=1e9;for(const v of U){if(v.side===att||!boden_(v)||zoneU(v)!==k+1)continue;const d=Math.hypot(v.mx-u.cx,v.mz-u.cz)+(M.some(q=>q!==u&&q.atkT===v.i)?9:0);if(d<ed){ed=d;e=v;}}
           if(e){if(u.atkT!==e.i)auftrag(u,e.i,z===k+1||ed<30);}else{const p=i?Wmit[k]:Wpost[k][0];ziel(u,p[0],p[1],false,4);}return true;}
+        {let e=null,ed=48;for(const v of U){if(v.side===att||!boden_(v)||zoneU(v)>k)continue;const d=Math.hypot(v.mx-u.cx,v.mz-u.cz);if(d<ed){ed=d;e=v;}}if(e){if(u.wA)u.wA=null;if(u.atkT!==e.i)auftrag(u,e.i,true);return true;}}   // wer herausfällt, bekommt es mit allen zu tun
         if(!T.offen&&(u.wA===T||!M.some(v=>v.wA===T)&&i===MAX)){if(u.wA!==T)sturmBefehl(u.i,T);return true;}
         const p=warte(k,i-MAX);if(u.wA)u.wA=null;ziel(u,p[0],p[1],false,4);return true;}
       const amT=M.find(v=>v.wA===T),amQ=Q&&M.find(v=>v.wA===Q);
@@ -6136,11 +6139,11 @@ if(BU){(()=>{
     for(const u of U){if(u.side!==att)continue;if(gone(u)||u.state==='flieht'){u.wA=null;continue;}if(u.wZ&&(u.wZ.offen||u.mun<=0))u.wZ=null;const q=u.wA;if(!q)continue;
       if(q.offen||q.leiter||q.ring!==S.hof){u.wA=null;if(!u.engaged&&(u.side===1||KIS[0]||!u.hasDest)&&q.ring===S.hof&&!BU.voll(u,...Wmit[S.hof])){const p=Wmit[S.hof];befehl(u.i,p[0],p[1],false);}continue;}
       BU.lok(q,u.cx,u.cz);if(u.engaged||Math.abs(BU.bl)>5||BU.bd<-10||BU.bd>0)continue;const m=u.strength/Math.max(1,u.np);u.wT+=dt;
-      const w0=ob.find(v=>Math.hypot(v.cx-q.x,v.cz-q.z)<(v.wehr?40:20));
+      const w0=ob.find(v=>Math.hypot(v.cx-q.x,v.cz-q.z)<20);
       if(w0){u.stT=(u.stT||0)-dt;if(u.stT<=0){u.stT=1.5+Math.random()*1.2;for(let t=0;t<6;t++){const id=u.occ[(Math.random()*u.np)|0];if(id<0||sSt[id]>S_KAMPF)continue;if(u.fa==='schildkroete'&&Math.random()<.7)break;sHP[id]-=.9;spritzer(sX[id],sZ[id],0,-WA.s,3);ereignis('treffer_fern',sX[id],sZ[id]);u.morale-=.35;if(sHP[id]<=0)sterbeDir(id,0,WA.s,w0,1);break;}}}
       if(!q.k){wandSchaden(q,(u.ele?5.5:WA.ram?3.1:1.15)*m*(1+(u.anfT>0?.2:0))*dt);if(Math.random()<dt*(WA.ram||u.ele?.8:2)){ereignis(WA.ram||u.ele?'ramme':'schild',qx(q,-3),qz(q,-3));staub(qx(q,-3.4),qz(q,-3.4),2,.8,.35);}}
       else{if(w0&&!w0.wehr&&u.wT>7&&Math.random()<dt*.045){u.wT=2;u.morale-=2.5;for(let t=0;t<3;t++){const id=u.occ[(Math.random()*Math.min(u.np,u.br*2))|0];if(id>=0&&sSt[id]<=S_KAMPF){sHP[id]-=1.6;if(sHP[id]<=0)sterbeDir(id,0,WA.s,w0,1);}}staub(qx(q,-4),qz(q,-4),8,1.8,.5);ereignis('leiter',qx(q,-3),qz(q,-3));hinweis(u.side===0?'Sie stoßen die Leitern um!':'Eure Männer stoßen die Leitern um!');}
-        else if(u.wT>24){wandLeiter(q);hinweis(u.side===0?'Die Leitern stehen!':'Der Feind legt Leitern an!');}}
+        else if(u.wT>(q.ring?15:24)){wandLeiter(q);hinweis(u.side===0?'Die Leitern stehen!':'Der Feind legt Leitern an!');}}
       if(Math.random()<dt*7){const id=u.occ[(Math.random()*Math.min(u.np,u.br))|0];if(id>=0&&sSt[id]===S_FORM&&sAct[id]===A_NIX&&!q.k&&!u.ele){const t=setClip(id,C.schlag_a,sJit[id],true);sAct[id]=A_REAKT;sActT[id]=t;sFace[id]=-1;sKX[id]=sKZ[id]=0;}}}};
   /* ---- Antippen: Sehstrahl gegen Torhäuser, Sturmstellen und (Verteidiger) Mauerstücke ---- */
   BU.an=()=>{const c=camera.position,X=att===0?WA.L.filter(q=>!q.wehr&&q.ring>=S.hof):WA.L.filter(q=>q.wehr);for(let t=6;t<420;t+=.9){const x=c.x+_v.x*t,y=c.y+_v.y*t,z=c.z+_v.z*t;for(const q of X){BU.lok(q,x,z);if(Math.abs(BU.bl)<(q.wehr?q.lg/2+.5:q.lat+.3)&&Math.abs(BU.bd)<q.hb+.9&&y<q.oben+2.4&&y>q.yI-3)return q;}if(y<H(x,z)-.3)break;}return null;};
@@ -6349,7 +6352,7 @@ function uiAktualisieren(){
    for(const u of U){if(gone(u))continue;const m=u.strength;if(u.side===0)m0+=m;else m1+=m;
      if(u.state==='flieht')continue;const w=m*(.4+.6*Math.max(0,u.morale)/u.def.mor);if(u.side===0)p0+=w;else p1+=w;}
    txt($('kR'),String(m0));txt($('kK'),String(m1));wid($('kBar'),p0+p1>0?p0/(p0+p1)*100:50);
-   if(PK){$('kPkt').style.display='block';txt($('kPktT'),(BU?BU.stand.name+': ':WA?'Marktplatz: ':'Siedlung: ')+Math.floor(PK.uhr)+'/'+PK.zeit+' s');wid($('kPktB'),PK.uhr/PK.zeit*100);}
+   if(PK){$('kPkt').style.display='block';if(BU)txt($('kPktT'),BU.leiste());else txt($('kPktT'),(WA?'Marktplatz: ':'Siedlung: ')+Math.floor(PK.uhr)+'/'+PK.zeit+' s');wid($('kPktB'),PK.uhr/PK.zeit*100);}
    if(BU)BU.knopf();
    txt($('kZeit'),fmtZeit(schlachtZ));txt($('kTempo'),pausiert?'Pause':[WET!=='klar'?WET[0].toUpperCase()+WET.slice(1):'',tempoV!==1?fmt(tempoV)+'× Tempo':''].filter(Boolean).join(' · '));}
   // Einheitenfenster
