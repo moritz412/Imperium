@@ -1,0 +1,19 @@
+LAUF handan {"sieg":true,"eig":23,"feind":56,"med":3,"t":309,"ph":"ende"}
+LAUF handan {"sieg":true,"eig":27,"feind":61,"med":3,"t":361,"ph":"ende"}
+LAUF handan {"sieg":true,"eig":25,"feind":64,"med":3,"t":434,"ph":"ende"}
+MESS handan halten Siege 3/3 eigene 23/27/25 feind 56/61/64 s 309/361/434
+LAUF syrakus {"sieg":false,"eig":0,"feind":19,"med":0,"t":297,"ph":"ende"}
+LAUF syrakus {"sieg":false,"eig":0,"feind":18,"med":0,"t":337,"ph":"ende"}
+LAUF syrakus {"sieg":false,"eig":0,"feind":19,"med":0,"t":313,"ph":"ende"}
+MESS syrakus sturm Siege 0/3 eigene 0/0/0 feind 19/18/19 s 297/337/313
+LAUF ansi {"sieg":true,"eig":62,"feind":86,"med":1,"t":430,"ph":"ende"}
+LAUF ansi {"sieg":true,"eig":25,"feind":75,"med":3,"t":382,"ph":"ende"}
+LAUF ansi {"sieg":true,"eig":31,"feind":83,"med":2,"t":402,"ph":"ende"}
+MESS ansi halten Siege 3/3 eigene 62/25/31 feind 86/75/83 s 430/382/402
+LAUF gaillard {"sieg":false,"eig":0,"feind":65,"med":0,"t":600,"ph":"ende"}
+LAUF gaillard {"sieg":false,"eig":0,"feind":62,"med":0,"t":545,"ph":"ende"}
+LAUF gaillard {"sieg":false,"eig":0,"feind":46,"med":0,"t":461,"ph":"ende"}
+MESS gaillard burg Siege 0/3 eigene 0/0/0 feind 65/62/46 s 600/545/461
+PASS keine Seitenfehler  []
+REIHE 1/1
+ENDE 0 nach 719 s

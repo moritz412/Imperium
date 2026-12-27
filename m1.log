@@ -1,0 +1,19 @@
+LAUF gaugamela {"sieg":true,"eig":30,"feind":50,"med":2,"t":98,"ph":"ende"}
+LAUF gaugamela {"sieg":true,"eig":48,"feind":58,"med":1,"t":186,"ph":"ende"}
+LAUF gaugamela {"sieg":true,"eig":32,"feind":52,"med":2,"t":155,"ph":"ende"}
+MESS gaugamela feld Siege 3/3 eigene 30/48/32 feind 50/58/52 s 98/186/155
+LAUF cannae {"sieg":false,"eig":0,"feind":39,"med":0,"t":337,"ph":"ende"}
+LAUF cannae {"sieg":false,"eig":0,"feind":40,"med":0,"t":191,"ph":"ende"}
+LAUF cannae {"sieg":false,"eig":0,"feind":37,"med":0,"t":264,"ph":"ende"}
+MESS cannae feld Siege 0/3 eigene 0/0/0 feind 39/40/37 s 337/191/264
+LAUF talas {"sieg":true,"eig":59,"feind":47,"med":1,"t":317,"ph":"ende"}
+LAUF talas {"sieg":true,"eig":46,"feind":46,"med":1,"t":244,"ph":"ende"}
+LAUF talas {"sieg":true,"eig":41,"feind":34,"med":2,"t":131,"ph":"ende"}
+MESS talas feld Siege 3/3 eigene 59/46/41 feind 47/46/34 s 317/244/131
+LAUF hastings {"sieg":true,"eig":11,"feind":46,"med":3,"t":98,"ph":"ende"}
+LAUF hastings {"sieg":true,"eig":13,"feind":44,"med":3,"t":94,"ph":"ende"}
+LAUF hastings {"sieg":true,"eig":18,"feind":56,"med":3,"t":106,"ph":"ende"}
+MESS hastings feld Siege 3/3 eigene 11/13/18 feind 46/44/56 s 98/94/106
+PASS keine Seitenfehler  []
+REIHE 1/1
+ENDE 0 nach 354 s

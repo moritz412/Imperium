@@ -1,0 +1,19 @@
+LAUF azcapotzalco {"sieg":false,"eig":0,"feind":30,"med":0,"t":629,"ph":"ende"}
+LAUF azcapotzalco {"sieg":true,"eig":65,"feind":35,"med":1,"t":773,"ph":"ende"}
+LAUF azcapotzalco {"sieg":false,"eig":0,"feind":51,"med":0,"t":467,"ph":"ende"}
+MESS azcapotzalco sturm Siege 1/3 eigene 0/65/0 feind 30/35/51 s 629/773/467
+LAUF konstantinopel {"sieg":true,"eig":64,"feind":67,"med":1,"t":394,"ph":"ende"}
+LAUF konstantinopel {"sieg":true,"eig":68,"feind":80,"med":1,"t":475,"ph":"ende"}
+LAUF konstantinopel {"sieg":true,"eig":54,"feind":71,"med":2,"t":406,"ph":"ende"}
+MESS konstantinopel halten Siege 3/3 eigene 64/68/54 feind 67/80/71 s 394/475/406
+LAUF wien {"sieg":true,"eig":35,"feind":84,"med":2,"t":374,"ph":"ende"}
+LAUF wien {"sieg":true,"eig":28,"feind":75,"med":3,"t":394,"ph":"ende"}
+LAUF wien {"sieg":true,"eig":24,"feind":74,"med":3,"t":378,"ph":"ende"}
+MESS wien halten Siege 3/3 eigene 35/28/24 feind 84/75/74 s 374/394/378
+LAUF saragossa {"sieg":true,"eig":35,"feind":88,"med":2,"t":365,"ph":"ende"}
+LAUF saragossa {"sieg":true,"eig":46,"feind":89,"med":2,"t":406,"ph":"ende"}
+LAUF saragossa {"sieg":true,"eig":33,"feind":84,"med":2,"t":365,"ph":"ende"}
+MESS saragossa halten Siege 3/3 eigene 35/46/33 feind 88/89/84 s 365/406/365
+PASS keine Seitenfehler  []
+REIHE 1/1
+ENDE 0 nach 823 s

@@ -1,0 +1,19 @@
+LAUF panipat {"sieg":false,"eig":0,"feind":33,"med":0,"t":179,"ph":"ende"}
+LAUF panipat {"sieg":false,"eig":0,"feind":46,"med":0,"t":159,"ph":"ende"}
+LAUF panipat {"sieg":false,"eig":0,"feind":26,"med":0,"t":126,"ph":"ende"}
+MESS panipat feld Siege 0/3 eigene 0/0/0 feind 33/46/26 s 179/159/126
+LAUF nagashino {"sieg":true,"eig":33,"feind":58,"med":2,"t":142,"ph":"ende"}
+LAUF nagashino {"sieg":false,"eig":0,"feind":33,"med":0,"t":94,"ph":"ende"}
+LAUF nagashino {"sieg":true,"eig":39,"feind":70,"med":2,"t":151,"ph":"ende"}
+MESS nagashino feld Siege 2/3 eigene 33/0/39 feind 58/33/70 s 142/94/151
+LAUF tondibi {"sieg":true,"eig":21,"feind":67,"med":3,"t":94,"ph":"ende"}
+LAUF tondibi {"sieg":true,"eig":23,"feind":52,"med":3,"t":151,"ph":"ende"}
+LAUF tondibi {"sieg":true,"eig":21,"feind":65,"med":3,"t":175,"ph":"ende"}
+MESS tondibi feld Siege 3/3 eigene 21/23/21 feind 67/52/65 s 94/151/175
+LAUF waterloo {"sieg":true,"eig":46,"feind":64,"med":1,"t":495,"ph":"ende"}
+LAUF waterloo {"sieg":true,"eig":26,"feind":42,"med":2,"t":216,"ph":"ende"}
+LAUF waterloo {"sieg":true,"eig":39,"feind":66,"med":2,"t":403,"ph":"ende"}
+MESS waterloo feld Siege 3/3 eigene 46/26/39 feind 64/42/66 s 495/216/403
+PASS keine Seitenfehler  []
+REIHE 1/1
+ENDE 0 nach 271 s
