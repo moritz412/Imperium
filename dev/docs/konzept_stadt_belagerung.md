@@ -82,11 +82,13 @@ Jede Provinz dreht sich um ihre Hauptstadt. Nur dort gibt es die große, mehrstu
 Eine große Festung lohnt sich nur, wenn dahinter etwas Wertvolles liegt. Deshalb laufen Waren und Steuern der Provinz in der Hauptstadt zusammen.
 
 - **Nebenorte liefern:** Getreide, Erz, Holz, Fisch. Jeder behält seine eigene Stärke.
-- **Die Hauptstadt veredelt und verkauft.** Höchste Viertelstufe und größte Ortsstufen nur dort. Ihr Markt und ihre Verwaltung heben den Ertrag aller Nebenorte.
-- **Belagerung trifft die ganze Provinz.** Startwert zum Testen: Nebenorte ein Viertel weniger.
-- **Fällt die Hauptstadt,** bleiben die Nebenorte beim alten Herrn, verlieren aber ihren Markt. Der Eroberer bekommt den vollen Nutzen erst mit Nebenorten.
+- **Die Hauptstadt veredelt und verkauft.** Die höchste Stufe der Viertel und die größten Ortsstufen gibt es nur dort. Ihr Markt und ihre Verwaltung heben den Ertrag aller Nebenorte.
+- **Belagerung trifft die ganze Provinz.** Solange die Hauptstadt eingeschlossen ist, sinkt auch der Ertrag der Nebenorte. Startwert zum Testen: ein Viertel weniger.
+- **Fällt die Hauptstadt,** bleiben die Nebenorte beim alten Herrn, verlieren aber ihren Markt. Der Eroberer bekommt den vollen Nutzen erst, wenn er auch Nebenorte hält.
 
-Das Geld wird verlagert und nicht vermehrt: Eine ganze Provinz bringt etwa so viel wie heute.
+**So bleibt es ausgewogen:** Das Geld wird verlagert und nicht vermehrt. Eine ganze Provinz bringt insgesamt etwa so viel wie heute, nur liegt ein größerer Teil in der Hauptstadt.
+
+**Was das im Krieg bedeutet:** Der Angreifer wählt zwischen schnellen Überfällen auf Nebenorte, die die Provinz aushungern, und dem teuren Sturm auf die Hauptstadt, der sie entscheidet.
 
 ## Stadt, Burg und Zitadelle spielen sich verschieden
 
@@ -111,16 +113,91 @@ Ja, als kurzes Finale und nicht als eigene Schlacht. Kämpfe im Treppenhaus wär
 
 Historisch war der deutsche Bergfried meist ein Wehrturm, der Donjon in Frankreich und England oft zugleich Wohnsitz. Das unterscheidet auch das Aussehen.
 
-## Europa zuerst
+## Europa zuerst, mit klaren Unterschieden
 
-| Typ | Zeit | Besonderheit |
+Drei Dinge bestimmen, wie ein Ort aussieht und sich spielt:
+
+1. **Rang:** Provinzhauptstadt, Nebenort oder Landburg
+2. **Zeit:** fünf Epochen, das Mittelalter dazu in früh, hoch und spät
+3. **Gegend:** eigene Bauweise und je ein eigener Kniff im Kampf
+
+Der Rang legt die Größe fest, Zeit und Gegend den Stil. Eine Hauptstadt im Norden kann also groß und trotzdem aus Holz sein.
+
+### Antike (ab 300 v. Chr.)
+
+| Gegend | Bauweise | Im Kampf anders |
 | --- | --- | --- |
-| Fürstensitz auf dem Hügel | Antike | Holz-Erde-Wall, ein gewundener Weg hinauf |
-| Römisches Kastell | Antike | vier Tore, strenges Raster |
-| Turmhügelburg | Mittelalter | Holzturm auf Erdhügel, Vorburg mit Ställen |
-| Höhenburg | Hochmittelalter | bis zu drei Höfe übereinander, ein Zugang, Bergfried |
-| Wasserburg | Hochmittelalter | Graben, Zugbrücke, Zwinger |
-| Sternfestung | ab Neuzeit | Bastionen, Laufgräben, Kreuzfeuer |
+| Rom und Italien | Quadermauer, gerade Straßen, Forum | breite Achsen, Reserven kommen schnell |
+| Griechische Welt | Steinmauer mit Türmen, Akropolis über der Stadt | nach dem Markt folgt der Hügel |
+| Gallien | Mauer aus Balken, Stein und Erde | Ramme und Feuer wirken schlecht |
+| Kelten östlich des Rheins | senkrechte Pfosten in der Steinfront, langes Zangentor | Beschuss von drei Seiten in der Torgasse |
+| Iberien | kleine Bergorte mit Steinmauer | steiler Weg, viele kurze Kämpfe |
+| Germanien | meist offene Höfe, selten Wälle | Überfall und Verfolgung statt Belagerung |
+| Daker | Bergfestung aus Stein und Holz | gestaffelte Terrassen |
+
+### Völkerwanderung (ab 400)
+
+| Gegend | Bauweise | Im Kampf anders |
+| --- | --- | --- |
+| Weströmische Städte | geschrumpft, hastig gebaute Mauer aus alten Steinen, Ruinen davor | Deckung in den Ruinen, zu lange Mauer für wenige Verteidiger |
+| Ostrom | starke Doppelmauer mit Graben | zwei Mauern nacheinander |
+| Britannien und Germanien | alte Höhenfestungen neu besetzt, Holzhallen | die Halle ist der Kern |
+| Slawen und Osten | offene Dörfer, später Holz-Erde-Wälle | Wasser und Sumpf schützen mehr als Mauern |
+
+### Mittelalter (ab 900)
+
+**Abstufung nach Zeit:**
+
+- **Früh:** Holz und Erde, Turmhügel mit Vorburg
+- **Hoch:** Stein, Ringmauer, Hauptturm, Zwinger
+- **Spät:** mehrere Ringe, runde Türme, erste Geschütze
+
+| Gegend | Bauweise | Im Kampf anders |
+| --- | --- | --- |
+| Deutsches Reich | Höhenburg mit Bergfried, Fachwerkstadt | Hof für Hof bergauf, Brandgefahr in der Stadt |
+| Frankreich | bewohnter Hauptturm, später runde Flankentürme | starker Kern, Türme decken sich gegenseitig |
+| England und Wales | Turmhügel, eckiger Hauptturm, später zwei Ringe ineinander | der innere Ring schießt über den äußeren |
+| Schottland und Irland | einzelne Turmhäuser, spät im Mittelalter | viele kleine Ziele, schnelle Raubzüge |
+| Italien | reiche Städte mit hohen Familientürmen | jeder Turm ist ein eigener Schützenplatz |
+| Iberien | Burgbezirk über der Stadt, Mauern oft aus Stampflehm, vorgestellte Türme | vorgestellter Turm muss zuerst fallen |
+| Ostseeraum | Backsteinburg des Ordens: vier Flügel um einen Hof, große Vorburg | geschlossener Block, kaum Fläche für Leitern |
+| Skandinavien | Ringwälle, Holzstädte, wenige Steinburgen | Angriff vom Wasser |
+| Rus | [befestigter Kern](https://en.wikipedia.org/wiki/Detinets), davor die offene Handwerkerstadt. [Holzwände mit Erde gefüllt](https://www.old.archeo.ru/doi/av/av-30/21-Koval.pdf) | erst Vorstadt, dann Kern. Feuer ist die größte Gefahr |
+| Polen und Ungarn | Holz-Erde-Burgen, später mehr Steinburgen | weites Umland, Reiter stören die Belagerer |
+| Byzanz und Balkan | alte Doppelmauern, Bergklöster und Passburgen | zwei Mauern, dazwischen kein Platz zum Sammeln |
+
+### Frühe Neuzeit (ab 1500)
+
+| Gegend | Bauweise | Im Kampf anders |
+| --- | --- | --- |
+| Italien | Bastionen aus Mauerwerk mit trockenem Graben | Kreuzfeuer, tote Winkel suchen |
+| Niederlande | niedrige Erdwälle, breite Wassergräben, geflutetes Land | nur wenige Dämme führen hin |
+| Frankreich | gestaffelte Außenwerke | Werk für Werk, Laufgräben entscheiden |
+| Deutsches Reich | runde Geschütztürme, Schloss als Festung | Mischung aus alter Mauer und neuem Wall |
+| Ungarn und osmanische Grenze | Holz-Erde-Posten und wenige große Festungen | Grenzkrieg mit kleinen Überfällen |
+| England | Küstenforts, Städte im Inland oft mit alten Mauern | Landung verhindern |
+| Russland | steinerner Kern, dahinter und davor Holzstadt | Stadt brennt, Kern hält |
+
+### Napoleon (ab 1790)
+
+Viele Stadtmauern sind veraltet oder abgetragen. Entscheidend sind wenige große Festungen und die offene Feldschlacht.
+
+| Gegend | Bauweise | Im Kampf anders |
+| --- | --- | --- |
+| Frankreich, Rhein, Norditalien | große Festungsgürtel | Einschließen oder Beschuss, Sturm nur im Notfall |
+| Spanien | dichte Altstädte und Klöster aus Stein | Häuserkampf wie in Saragossa, Bewohner kämpfen mit |
+| Portugal | befestigte Höhenlinien vor der Hauptstadt | Linie umgehen oder verhungern |
+| Russland | große Städte mit viel Holz | Verteidiger kann räumen und niederbrennen |
+| Großbritannien | Küstentürme, Flotte | Seeherrschaft zählt vor der Mauer |
+| Offene Residenzstädte | Zollmauer, breite Straßen, Kasernen | Kampf um Brücken und Plätze |
+
+### Wie das machbar bleibt
+
+Ich baue je Zeit wenige Baukästen und mische sie: Stein, Backstein, Holz und Erde, Putz und Stampflehm. Dazu kommen Dachformen und je Gegend ein bis zwei besondere Bauten, etwa der Bergfried oder der italienische Familienturm. Jeder Kniff im Kampf nutzt dieselben Regeln: Höfe, Schlüsselorte, Feuer, Wasser und Aufgänge.
+
+**Reihenfolge in Europa:** Deutsches Reich im Hochmittelalter als Muster, danach Frankreich und England, Italien und Iberien, dann Osten und Norden. Anschließend Antike, Völkerwanderung, Frühe Neuzeit und Napoleon.
+
+**Zur Genauigkeit:** Die Tabellen zeigen das Typische, Ausnahmen gab es überall. Die keltische Bauweise ist am [Heidengraben](https://books.ub.uni-heidelberg.de/propylaeum/catalog/view/636/1036/87771) gut belegt. Für jede Gegend prüfe ich vor dem Bau ein bis zwei echte Vorbilder.
 
 ## Danach die anderen Weltgegenden
 
