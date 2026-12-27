@@ -1,0 +1,47 @@
+OK   klar: Wetter erkannt
+klar {"reich":110,"verlust":62.2,"geschosse":515,"treffer":57,"v":1.32,"fat":0.266}
+OK   klar: keine Seitenfehler
+OK   regen: Wetter erkannt
+regen: Hinweis „Ziehe deine Einheiten. Dann: Beginnen. Regen: Bögen und Schleudern schwächer, kürzere Reichweite.“, Anzeige „Pause“
+OK   regen: Hinweis zeigt Wetter
+regen {"reich":93.5,"verlust":48.1,"geschosse":511,"treffer":58,"v":1.32,"fat":0.267}
+OK   regen: keine Seitenfehler
+OK   nebel: Wetter erkannt
+nebel: Hinweis „Ziehe deine Einheiten. Dann: Beginnen. Nebel: Fernkampf nur auf kurze Entfernung, Feinde schwer zu sehen.“, Anzeige „Pause“
+OK   nebel: Hinweis zeigt Wetter
+nebel {"reich":110,"verlust":28.4,"geschosse":147,"treffer":27,"v":1.29,"fat":0.275}
+OK   nebel: keine Seitenfehler
+OK   schnee: Wetter erkannt
+schnee: Hinweis „Ziehe deine Einheiten. Dann: Beginnen. Schnee: Heere marschieren langsamer.“, Anzeige „Pause“
+OK   schnee: Hinweis zeigt Wetter
+schnee {"reich":110,"verlust":65.4,"geschosse":485,"treffer":59,"v":1.12,"fat":0.267}
+OK   schnee: keine Seitenfehler
+OK   hitze: Wetter erkannt
+hitze {"reich":110,"verlust":46,"geschosse":510,"treffer":43,"v":1.32,"fat":0.419}
+OK   hitze: keine Seitenfehler
+OK   Regen: Verlust durch Beschuss deutlich geringer  62.2 -> 48.1
+OK   Regen: Reichweite ×0,85  110 -> 93.5
+FAIL Nebel: kein Beschuss auf 80 m  klar 515, Nebel 147 Geschosse
+OK   Schnee: Tempo ×0,85  1.32 -> 1.12 m/s
+OK   Hitze: Reiter ermüden stärker beim Rennen  0.266 -> 0.419
+
+17 OK, 1 FAIL
+OK   Feind im Wald (WF>=0,5) ist versteckt  {"vers":true,"aufT":0,"wald":1,"zustand":"getarnt","ring":false,"bannerAus":true,"fkVerst":true}
+OK   versteckter Feind: Ring aus, Banner aus, Feindliste ausgegraut
+OK   Feindliste zeigt „?“  „?“
+OK   Annäherung (30 m): entdeckt, aufgedeckt >= 10 s  {"vers":false,"aufT":9.05,"wald":1,"zustand":"bereit","ring":true,"bannerAus":false,"fkVerst":false}
+OK   5 s nach Rückzug des Gegners noch sichtbar (Mindestdauer)  {"vers":false,"aufT":3.8,"wald":1,"zustand":"bereit","ring":true,"bannerAus":false,"fkVerst":false}
+OK   später wieder versteckt  {"vers":true,"aufT":0,"wald":1,"zustand":"getarnt","ring":false,"bannerAus":true,"fkVerst":true}
+OK   eigene Einheit im Wald ist versteckt, Zustand „getarnt“  {"vers":true,"aufT":0,"wald":1,"zustand":"getarnt","ring":true,"bannerAus":false,"fkVerst":false}
+OK   Karte zeigt „getarnt“  „getarnt“
+OK   Fernkämpfer (Reichweite 110 m, Ziel 80 m) wählt die versteckte Einheit nicht  {"fz":-1,"ges":0}
+OK   Fernkämpfer auf 30 m: aufgedeckt  {"vers":false,"aufT":9.05,"wald":1,"zustand":"bereit","ring":true,"bannerAus":false,"fkVerst":false}
+OK   vor dem Angriff versteckt  {"vers":true,"aufT":0,"wald":1,"zustand":"getarnt","ring":true,"bannerAus":false,"fkVerst":false}
+OK   Moralschock beim Ziel (>= 6, Soll 8 minus kurze Erholung)  75.0 -> 67.3, Zähler 0->1
+OK   Hinweis „Hinterhalt!“  „Hinterhalt! Hastati I schlägt aus dem Wald zu.“
+OK   nach dem Angriff aufgedeckt  {"vers":false,"aufT":10,"wald":1,"zustand":"stürmt","ring":true,"bannerAus":false,"fkVerst":false}
+OK   Schock nur einmal
+OK   keine Seitenfehler
+
+16 OK, 0 FAIL
+ENDE 0 nach 854 s
