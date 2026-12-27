@@ -1,0 +1,653 @@
+{
+ "clipOhneText": [
+  {
+   "id": "rat_kanzler_waren_mangel_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_kanzler_waren_mangel_02",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_kanzler_kasse_knapp_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_kanzler_kasse_knapp_02",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_kanzler_route_voll_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_kanzler_route_voll_02",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_kanzler_kasse_voll_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_kanzler_kasse_voll_02",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_marschall_grenze_gefahr_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_marschall_grenze_gefahr_02",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_marschall_ruestung_pulver_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_marschall_ruestung_muehle_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_marschall_ruestung_waffen_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_marschall_garnison_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_marschall_garnison_02",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_diplomat_handel_partner_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_diplomat_handel_partner_02",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_diplomat_frieden_rat_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_diplomat_frieden_rat_02",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_diplomat_buendnis_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_diplomat_buendnis_02",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_gelehrter_forschung_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_gelehrter_forschung_02",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_gelehrter_glaube_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_gelehrter_glaube_02",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_gelehrter_schreibstoff_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_statthalter_region_ohne_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_statthalter_region_ohne_02",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_statthalter_statthalter_untreu_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_statthalter_statthalter_untreu_02",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_statthalter_aufstieg_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_statthalter_aufstieg_02",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_statthalter_unruhe_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_statthalter_unruhe_02",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_statthalter_bauplatz_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_statthalter_bauplatz_02",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_statthalter_doc_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_kanzler_handel_partner_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_kanzler_frieden_rat_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_kanzler_buendnis_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_kanzler_gruss_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_kanzler_gruss_02",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_marschall_gruss_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_marschall_gruss_02",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_gelehrter_gruss_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_gelehrter_gruss_02",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_diplomat_gruss_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_diplomat_gruss_02",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_statthalter_gruss_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_statthalter_gruss_02",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_kanzler_ja_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_kanzler_nein_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_marschall_ja_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_marschall_nein_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_gelehrter_ja_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_gelehrter_nein_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_diplomat_ja_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_diplomat_nein_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_statthalter_ja_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_statthalter_nein_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_kanzler_warn_bankrott_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_kanzler_warn_hunger_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_statthalter_warn_aufruhr_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_statthalter_warn_seuche_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_marschall_warn_krieg_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_marschall_warn_belagerung_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_marschall_warn_pulver_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_diplomat_warn_bund_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_kanzler_warn_thron_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_gelehrter_warn_glaube_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_marschall_sieg_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_marschall_sieg_02",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_marschall_niederlage_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_marschall_niederlage_02",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_marschall_erobert_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_marschall_verloren_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_diplomat_frieden_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_diplomat_pakt_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_gelehrter_entdeckung_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_gelehrter_epoche_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_kanzler_wunder_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_statthalter_stadtaufstieg_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_gov_bericht_gut_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_gov_bericht_sorge_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_gov_bericht_kasse_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_gov_bericht_mangel_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_gov_warnung_abfall_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_gov_dank_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_gelehrter_bekehr_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_gelehrter_bekehr_02",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_gelehrter_heiligst_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_gelehrter_heiligst_02",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_gelehrter_toleranz_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_gelehrter_toleranz_02",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_gelehrter_warn_bann_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_gelehrter_warn_bann_02",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_marschall_warn_heilig_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_marschall_warn_heilig_02",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_kanzler_warn_muede_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_kanzler_warn_muede_02",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_diplomat_frieden_muede_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_diplomat_frieden_muede_02",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_marschall_musterung_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_marschall_musterung_02",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_marschall_verfassung_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_marschall_verfassung_02",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_diplomat_warn_praet_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_diplomat_warn_praet_02",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_diplomat_praet_gast_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_diplomat_praet_gast_02",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_kanzler_personalunion_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_kanzler_personalunion_02",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_kanzler_regentschaft_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_kanzler_regentschaft_02",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_diplomat_geisel_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_diplomat_geisel_02",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_diplomat_verlobung_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_diplomat_verlobung_02",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_kanzler_warn_union_bruch_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_kanzler_warn_union_bruch_02",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_statthalter_doc_rom_strasse_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_statthalter_doc_rom_aquaedukt_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_statthalter_doc_hellas_port_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_statthalter_doc_hellas_theater_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_statthalter_doc_punier_port_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_statthalter_doc_punier_kontor_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_statthalter_doc_see_kontor_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_statthalter_doc_see_port_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_statthalter_doc_nord_kloster_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_statthalter_doc_nord_walls_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_statthalter_doc_steppe_stud_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_statthalter_doc_steppe_strasse_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_statthalter_doc_steppe_karawanserei_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_statthalter_doc_orient_karawanserei_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_statthalter_doc_orient_weisheit_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_statthalter_doc_nil_farm_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_statthalter_doc_nil_port_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_statthalter_doc_habescha_port_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_statthalter_doc_habescha_kontor_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_statthalter_doc_habescha_stelen_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_statthalter_doc_china_kornspeicher_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_statthalter_doc_china_library_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_statthalter_doc_japan_walls_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_statthalter_doc_japan_temple_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_statthalter_doc_indien_garten_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_statthalter_doc_indien_salpeterei_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_statthalter_doc_meso_farm_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_statthalter_doc_meso_temple_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_statthalter_doc_anden_strasse_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "rat_statthalter_doc_anden_kornspeicher_01",
+   "paket": "x_rat"
+  },
+  {
+   "id": "wikinger_k5",
+   "paket": "x_wikinger"
+  },
+  {
+   "id": "wikinger_k7",
+   "paket": "x_wikinger"
+  },
+  {
+   "id": "wikinger_k9",
+   "paket": "x_wikinger"
+  },
+  {
+   "id": "wikinger_wedmore",
+   "paket": "x_wikinger_kino2"
+  }
+ ],
+ "textOhneClip": [
+  "republik_intro",
+  "republik_k2",
+  "republik_k3",
+  "republik_k4",
+  "republik_k5",
+  "republik_k6",
+  "republik_k7",
+  "republik_k8",
+  "republik_k9",
+  "republik_k10",
+  "republik_k11",
+  "republik_k12",
+  "republik_k13",
+  "republik_ende",
+  "chronik_republik",
+  "chronik_nobunaga",
+  "chronik_temujin",
+  "chronik_dreibund",
+  "chronik_atahualpa",
+  "chronik_yisunsin",
+  "chronik_kublai",
+  "chronik_zhenghe",
+  "chronik_naresuan",
+  "chronik_haudenosaunee",
+  "hannibal_kino1",
+  "hannibal_kino2a",
+  "hannibal_kino2b",
+  "hannibal_kino3",
+  "hannibal_kino4",
+  "hannibal_kino5a",
+  "hannibal_kino5b"
+ ]
+}
