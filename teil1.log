@@ -1,0 +1,28 @@
+PASS 16 Szenarien, 8 und 8  ""
+PASS Belagerungsreihe zeitlich  [-258,-212,645,1204,1428,1453,1683,1808]
+PASS Menü: Knopf in einer Spalte und sichtbar  {"B":[{"id":"loadBtn","x":56,"u":312},{"id":"stStory","x":56,"u":384},{"id":"stFree","x":56,"u":456},{"id":"freiBtn","x":56,"u":528},{"id":"ruhmBtn","x":56,"u":600},{"id":"stSetBtn","x":56,"u":672},{"id":"stMoreBtn","x":56,"u":744}],"h":834}
+PASS Auswahl feld  {"n":8,"g":1,"quer":true,"bilder":8,"naechst":null}
+PASS Auswahl bel  {"n":8,"g":1,"quer":true,"bilder":8,"naechst":"karte:handan"}
+PASS Blatt mit Knopf  ""
+PASS gaugamela: geladen, Heere vollständig  {"n":[10,10],"wartet":0,"namen":["Pikenphalanx I","Pikenphalanx II","Pikenphalanx III","Hopliten","Hypaspisten","Hetairoi I","Hetairoi II","Hetairoi III"],"titel":"gaugamela","mauer":false,"burg":false,"soll":[10,10],"sek":44}
+PASS gaugamela: Schlacht läuft bis zum Ende  {"ph":"ende","t":143}
+PASS gaugamela: Ergebnis und Medaille gespeichert und angezeigt  {"gespeichert":2,"blatt":true,"siegel":true,"karte":true,"stufe":2,"anteil":0.30029154518950435}
+PASS cannae: geladen, Heere vollständig  {"n":[10,10],"wartet":0,"namen":["Libysche Speerträger I","Libysche Speerträger II","Langschwertkrieger I","Langschwertkrieger II","Iberische Scutarii","Numidische Reiter I","Numidische Reiter II","Numidische Reiter III"],"titel":"cannae","mauer":false,"burg":false,"soll":[10,10],"sek":34}
+PASS cannae: Rückzug führt zum Blatt zurück  ""
+PASS talas: geladen, Heere vollständig  {"n":[12,10],"wartet":2,"namen":["Chorasanische Garde I","Chorasanische Garde II","Wüstenreiter","Speerkämpfer I","Speerkämpfer II","Schwertkämpfer I","Schwertkämpfer II","Bogenschützen I"],"titel":"talas","mauer":false,"burg":false,"soll":[12,10],"sek":28}
+PASS talas: Rückzug führt zum Blatt zurück  ""
+PASS hastings: geladen, Heere vollständig  {"n":[10,9],"wartet":0,"namen":["Feudalritter I","Feudalritter II","Feudalritter III","Speersergeanten I","Speersergeanten II","Schwertknechte","Fußschützen I","Fußschützen II"],"titel":"hastings","mauer":false,"burg":false,"soll":[10,9],"sek":27}
+PASS hastings: Rückzug führt zum Blatt zurück  ""
+PASS panipat: geladen, Heere vollständig  {"n":[10,10],"wartet":0,"namen":["Kanonen I","Kanonen II","Tufangchi I","Tufangchi II","Tufangchi III","Berittene Bogenschützen I","Berittene Bogenschützen II","Berittene Bogenschützen III"],"titel":"panipat","mauer":false,"burg":false,"soll":[10,10],"sek":25}
+PASS panipat: Rückzug führt zum Blatt zurück  ""
+PASS nagashino: geladen, Heere vollständig  {"n":[10,10],"wartet":0,"namen":["Ashigaru-Teppō I","Ashigaru-Teppō II","Ashigaru-Teppō III","Ashigaru-Teppō IV","Ashigaru-Yari I","Ashigaru-Yari II","Ashigaru-Yari III","Samurai"],"titel":"nagashino","mauer":false,"burg":false,"soll":[10,10],"sek":25}
+PASS nagashino: Rückzug führt zum Blatt zurück  ""
+PASS tondibi: geladen, Heere vollständig  {"n":[10,8],"wartet":0,"namen":["Songhai-Reiter I","Songhai-Reiter II","Songhai-Reiter III","Speerkrieger I","Speerkrieger II","Speerkrieger III","Bogenschützen I","Bogenschützen II"],"titel":"tondibi","mauer":false,"burg":false,"soll":[10,8],"sek":25}
+PASS tondibi: Rückzug führt zum Blatt zurück  ""
+PASS waterloo: geladen, Heere vollständig  {"n":[13,10],"wartet":3,"namen":["Feldartillerie I","Feldartillerie II","Füsiliere I","Füsiliere II","Füsiliere III","Füsiliere IV","Jäger","Grenadiere"],"titel":"waterloo","mauer":false,"burg":false,"soll":[13,10],"sek":24}
+PASS waterloo: Rückzug führt zum Blatt zurück  ""
+PASS Zurück im Hauptmenü, Völkernamen zurückgesetzt  ""
+PASS Freie Schlacht weiter erreichbar  ""
+PASS keine Seitenfehler  []
+REIHE 26/26
+ENDE 0 nach 518 s

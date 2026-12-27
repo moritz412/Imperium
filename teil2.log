@@ -1,0 +1,21 @@
+PASS handan: geladen, Heere vollständig  {"n":[12,9],"wartet":3,"namen":["Hopliten I","Hopliten II","Hopliten III","Söldner I","Söldner II","Kretische Bogenschützen I","Kretische Bogenschützen II","Kretische Bogenschützen III"],"titel":"handan","mauer":true,"burg":false,"soll":[12,9],"sek":33}
+PASS handan: Rückzug führt zum Blatt zurück  ""
+PASS syrakus: geladen, Heere vollständig  {"n":[10,7],"wartet":0,"namen":["Manipellegion I","Manipellegion II","Manipellegion III","Manipellegion IV","Manipellegion V","Socii I","Socii II","Speerwerfer I"],"titel":"syrakus","mauer":true,"burg":false,"soll":[10,7],"sek":29}
+PASS syrakus: Rückzug führt zum Blatt zurück  ""
+PASS ansi: geladen, Heere vollständig  {"n":[9,10],"wartet":0,"namen":["Speerträger I","Speerträger II","Speerträger III","Bogenschützen I","Bogenschützen II","Bogenschützen III","Schwertkämpfer I","Schwertkämpfer II"],"titel":"ansi","mauer":true,"burg":false,"soll":[9,10],"sek":33}
+PASS ansi: Schlacht läuft bis zum Ende  {"ph":"ende","t":454}
+PASS ansi: Ergebnis und Medaille gespeichert und angezeigt  {"gespeichert":0,"blatt":true,"siegel":false,"karte":false,"stufe":0,"anteil":0}
+PASS ansi: nachgestellter Sieg zeigt Medaille  ""
+PASS gaillard: geladen, Heere vollständig  {"n":[10,6],"wartet":0,"namen":["Lanzenknechte I","Lanzenknechte II","Lanzenknechte III","Schwertknechte I","Schwertknechte II","Schwertknechte III","Schwertknechte IV","Fußschützen I"],"titel":"gaillard","mauer":true,"burg":true,"soll":[10,6],"sek":31}
+PASS gaillard: Rückzug führt zum Blatt zurück  ""
+PASS azcapotzalco: geladen, Heere vollständig  {"n":[9,7],"wartet":0,"namen":["Jaguarkrieger I","Jaguarkrieger II","Speerkrieger I","Speerkrieger II","Speerkrieger III","Bogenschützen I","Bogenschützen II","Macuahuitl-Krieger"],"titel":"azcapotzalco","mauer":true,"burg":false,"soll":[9,7],"sek":32}
+PASS azcapotzalco: Rückzug führt zum Blatt zurück  ""
+PASS konstantinopel: geladen, Heere vollständig  {"n":[9,11],"wartet":0,"namen":["Skutatoi I","Skutatoi II","Skutatoi III","Thematen-Fußvolk I","Thematen-Fußvolk II","Toxotai I","Toxotai II","Toxotai III"],"titel":"konstantinopel","mauer":true,"burg":false,"soll":[9,11],"sek":35}
+PASS konstantinopel: Rückzug führt zum Blatt zurück  ""
+PASS wien: geladen, Heere vollständig  {"n":[11,10],"wartet":3,"namen":["Kanonen","Spießknechte I","Spießknechte II","Musketiere I","Musketiere II","Musketiere III","Degenfechter I","Leibwache des Starhemberg"],"titel":"wien","mauer":true,"burg":false,"soll":[11,10],"sek":28}
+PASS wien: Rückzug führt zum Blatt zurück  ""
+PASS saragossa: geladen, Heere vollständig  {"n":[9,10],"wartet":0,"namen":["Feldartillerie","Füsiliere I","Füsiliere II","Füsiliere III","Voltigeure I","Voltigeure II","Voltigeure III","Sturminfanterie"],"titel":"saragossa","mauer":true,"burg":false,"soll":[9,10],"sek":32}
+PASS saragossa: Rückzug führt zum Blatt zurück  ""
+PASS keine Seitenfehler  []
+REIHE 19/19
+ENDE 0 nach 469 s
