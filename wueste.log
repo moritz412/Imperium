@@ -1,0 +1,25 @@
+alt geladen 18 s {"sd":[-0.86,0.34,0.37],"wetter":"klar","tex":62}
+alt totale Aufrufe/Dreiecke je Ziel {"2048x2048":[122,640671],"1194x834":[185,1216542],"298x208":[5,5]}
+alt mittel Aufrufe/Dreiecke je Ziel {"2048x2048":[122,640671],"1194x834":[166,1313500],"298x208":[6,6]}
+alt flach Aufrufe/Dreiecke je Ziel {"2048x2048":[122,640671],"1194x834":[139,1404657],"298x208":[6,6]}
+alt PASS Abbau {"vor":63,"nach":0,"rein":true}
+alt PASS keine Fehler
+neu geladen 15 s {"k":{"rechnen":37,"gesamt":133,"werfer":16,"hoehe":[-15,28]},"sd":[-0.86,0.34,0.37],"wetter":"klar","tex":63,"nochmal":{"rechnen":0,"gesamt":577,"werfer":16,"hoehe":[-15,28]}}
+neu totale Aufrufe/Dreiecke je Ziel {"2048x2048":[122,513103],"1194x834":[174,795101],"298x208":[5,5]}
+neu mittel Aufrufe/Dreiecke je Ziel {"2048x2048":[120,479123],"1194x834":[154,890814],"298x208":[6,6]}
+neu flach Aufrufe/Dreiecke je Ziel {"2048x2048":[118,450903],"1194x834":[129,984417],"298x208":[6,6]}
+neu PASS Abbau {"vor":64,"nach":0,"rein":true}
+neu PASS keine Fehler
+alt geladen 18 s {"sd":[-0.49,0.79,0.37],"wetter":"klar","tex":62}
+alt totale Aufrufe/Dreiecke je Ziel {"2048x2048":[125,720825],"1194x834":[188,1375324],"298x208":[5,5]}
+alt mittel Aufrufe/Dreiecke je Ziel {"2048x2048":[129,730113],"1194x834":[172,1483069],"298x208":[5,5]}
+alt flach Aufrufe/Dreiecke je Ziel {"2048x2048":[116,736101],"1194x834":[147,1582434],"298x208":[5,5]}
+alt PASS Abbau {"vor":62,"nach":0,"rein":true}
+alt PASS keine Fehler
+neu geladen 17 s {"k":{"rechnen":24,"gesamt":82,"werfer":19,"hoehe":[-5,15]},"sd":[-0.49,0.79,0.37],"wetter":"klar","tex":63,"nochmal":{"rechnen":0,"gesamt":685,"werfer":19,"hoehe":[-5,15]}}
+neu totale Aufrufe/Dreiecke je Ziel {"2048x2048":[124,479335],"1194x834":[177,953883],"298x208":[5,5]}
+neu mittel Aufrufe/Dreiecke je Ziel {"2048x2048":[121,458865],"1194x834":[161,1061628],"298x208":[5,5]}
+neu flach Aufrufe/Dreiecke je Ziel {"2048x2048":[108,447695],"1194x834":[136,1160993],"298x208":[5,5]}
+neu PASS Abbau {"vor":63,"nach":0,"rein":true}
+neu PASS keine Fehler
+ENDE 0 nach 410 s
