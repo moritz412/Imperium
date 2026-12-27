@@ -1,0 +1,12 @@
+PASS Kolonne zieht die Straße entlang  [[-4,-2],[19,-1],[34,-1],[49,-1],[64,-1],[78,-1],[94,-1],[109,-1]]
+FAIL Eigene Leute versteckt und still  [[-10,-50,true],[14,-50,true],[38,-50,true],[-34,-50,true],[2,-60,false],[62,-50,false]]
+FAIL Falle füllt sich  {"an":true,"teil":0,"txt":"Warte, bis die Kolonne vor dir ist"}
+PASS Moral der Überfallenen bricht ein
+PASS Regie läuft
+FAIL Alle fünf Einstellungen, danach Ende  [0,1]
+PASS Kampf ist im Gang, Überfallene verlieren mehr  {"ich":0.9765258215962441,"er":0.9010238907849829,"kampf":9}
+PASS Schlacht endet  ["niederlage",216,[96,69]]
+PASS Neustart setzt die Falle zurück
+PASS keine Fehler  []
+7/10
+ENDE 0 nach 48 s

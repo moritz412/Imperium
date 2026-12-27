@@ -1,0 +1,26 @@
+stand {"i":8,"k":0} von 8
+{"saat":1,"grad":4,"voll":0,"orte":"","kv":"gleich","lade":14749,"rech":8916,"e":"niederlage","t":345,"gef":[103,63],"np":[213,293],"auf":"tlt","uhr":0,"ver":0,"wz":[]}
+{"saat":1,"grad":4,"voll":0,"orte":"","kv":"angr+","lade":14749,"rech":4621,"e":"niederlage","t":714,"gef":[112,78],"np":[213,293],"auf":"tlltl","uhr":0,"ver":0,"wz":[]}
+{"saat":1,"grad":4,"voll":0,"orte":"","kv":"vert+","lade":14749,"rech":2690,"e":"niederlage","t":268,"gef":[81,59],"np":[213,293],"auf":"ltll","uhr":0,"ver":0,"wz":[]}
+{"saat":1,"grad":4,"voll":0,"orte":"k1 t1 t1","kv":"gleich","lade":11754,"rech":5947,"e":"niederlage","t":236,"gef":[100,57],"np":[213,293],"auf":"tl","uhr":0,"ver":3,"wz":[[5,0,"k1 t1 t1"]]}
+{"saat":1,"grad":4,"voll":0,"orte":"k1 t1 t1","kv":"angr+","lade":11754,"rech":3370,"e":"niederlage","t":303,"gef":[89,77],"np":[213,293],"auf":"tll","uhr":0,"ver":3,"wz":[[6,0,"k1 t1 t1"]]}
+{"saat":1,"grad":4,"voll":0,"orte":"k1 t1 t1","kv":"vert+","lade":11754,"rech":2644,"e":"niederlage","t":254,"gef":[85,63],"np":[213,293],"auf":"ltll","uhr":0,"ver":3,"wz":[[6,0,"k1 t1 t1"]]}
+{"saat":1,"grad":2,"voll":0,"orte":"","kv":"gleich","lade":11499,"rech":6373,"e":"sieg","t":266,"gef":[78,131],"np":[213,293],"auf":"tlll","uhr":45,"ver":0,"wz":[]}
+{"saat":1,"grad":2,"voll":0,"orte":"","kv":"angr+","lade":11499,"rech":2383,"e":"sieg","t":200,"gef":[53,70],"np":[213,293],"auf":"tll","uhr":0,"ver":0,"wz":[]}
+{"saat":1,"grad":2,"voll":0,"orte":"","kv":"vert+","lade":11499,"rech":2649,"e":"niederlage","t":201,"gef":[82,47],"np":[213,293],"auf":"ltl","uhr":0,"ver":0,"wz":[]}
+{"saat":1,"grad":2,"voll":0,"orte":"k1","kv":"gleich","lade":11491,"rech":5250,"e":"niederlage","t":139,"gef":[63,18],"np":[213,293],"auf":"tl","uhr":0,"ver":3,"wz":[[5,0,"k1"]]}
+{"saat":1,"grad":2,"voll":0,"orte":"k1","kv":"angr+","lade":11491,"rech":4523,"e":"niederlage","t":519,"gef":[128,100],"np":[213,293],"auf":"ltll","uhr":0,"ver":3,"wz":[[6,0,"k1"]]}
+{"saat":1,"grad":2,"voll":0,"orte":"k1","kv":"vert+","lade":11491,"rech":2434,"e":"niederlage","t":171,"gef":[69,40],"np":[213,293],"auf":"lltl","uhr":0,"ver":3,"wz":[[6,0,"k1"]]}
+{"saat":2,"grad":4,"voll":0,"orte":"","kv":"gleich","lade":11870,"rech":7032,"e":"niederlage","t":426,"gef":[112,103],"np":[213,293],"auf":"tllll","uhr":0,"ver":0,"wz":[]}
+{"saat":2,"grad":4,"voll":0,"orte":"","kv":"angr+","lade":11870,"rech":3522,"e":"niederlage","t":395,"gef":[127,77],"np":[213,293],"auf":"tlll","uhr":0,"ver":0,"wz":[]}
+{"saat":2,"grad":4,"voll":0,"orte":"","kv":"vert+","lade":11870,"rech":2270,"e":"niederlage","t":174,"gef":[61,71],"np":[213,293],"auf":"ltl","uhr":0,"ver":0,"wz":[]}
+{"saat":2,"grad":4,"voll":0,"orte":"k1 z1","kv":"gleich","lade":11658,"rech":7009,"e":"niederlage","t":313,"gef":[115,86],"np":[213,293],"auf":"tlllll","uhr":0,"ver":3,"wz":[[5,0,"k1 z1"]]}
+{"saat":2,"grad":4,"voll":0,"orte":"k1 z1","kv":"angr+","lade":11658,"rech":3502,"e":"sieg","t":320,"gef":[73,84],"np":[213,293],"auf":"ltllllt","uhr":0,"ver":3,"wz":[[6,0,"k1 z1"]]}
+{"saat":2,"grad":4,"voll":0,"orte":"k1 z1","kv":"vert+","lade":11658,"rech":2854,"e":"niederlage","t":228,"gef":[76,32],"np":[213,293],"auf":"tll","uhr":0,"ver":3,"wz":[[6,0,"k1 z1"]]}
+{"saat":2,"grad":2,"voll":0,"orte":"","kv":"gleich","lade":11579,"rech":6427,"e":"niederlage","t":216,"gef":[86,48],"np":[213,293],"auf":"tl","uhr":0,"ver":0,"wz":[]}
+{"saat":2,"grad":2,"voll":0,"orte":"","kv":"angr+","lade":11579,"rech":5184,"e":"niederlage","t":811,"gef":[150,116],"np":[213,293],"auf":"ltllllt","uhr":0,"rest":[[0,"N",7,18,5,-10,"flieht",0,"",-1,""],[1,"N",18,-2,16,7,"steht",0,"",-1,""],[1,"N",20,-2,16,7,"steht",0,"",-1,""]],"ver":0,"wz":[]}
+{"saat":2,"grad":2,"voll":0,"orte":"","kv":"vert+","lade":11579,"rech":2477,"e":"niederlage","t":171,"gef":[75,25],"np":[213,293],"auf":"ltl","uhr":0,"ver":0,"wz":[]}
+{"saat":2,"grad":2,"voll":0,"orte":"k0","kv":"gleich","lade":11453,"rech":7746,"e":"niederlage","t":487,"gef":[109,131],"np":[213,293],"auf":"tlll","uhr":0,"ver":3,"wz":[[5,0,"k1"],[424,1,"k0!"]]}
+{"saat":2,"grad":2,"voll":0,"orte":"k1","kv":"angr+","lade":11453,"rech":3956,"e":"niederlage","t":484,"gef":[120,93],"np":[213,293],"auf":"tllll","uhr":0,"ver":3,"wz":[[6,0,"k1"]]}
+{"saat":2,"grad":2,"voll":0,"orte":"k1","kv":"vert+","lade":11453,"rech":3831,"e":"niederlage","t":308,"gef":[84,64],"np":[213,293],"auf":"ltlll","uhr":0,"ver":3,"wz":[[6,0,"k1"]]}
+ENDE 0 nach 213 s
