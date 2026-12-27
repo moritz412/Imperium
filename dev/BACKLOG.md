@@ -52,6 +52,7 @@
 - Besondere Orte: Flut, abziehendes Lager, Vorhof als Falle: Ideen aus der Recherche zu Südostasien, der Steppe und China.
 
 ## Zuletzt erledigt
+- **v456 (erledigt):** Stadt Teil 1 aus ag-stadt2 (plan, GRT, VORST), Lagebericht (boteZeigen). Größere Stadt folgt als Teil 2. Echtes iPad nicht getestet.
 - **v455 (erledigt):** Belagerung (vorStellen, setzSofort, sturmBefehl), wuchtTreffer, Oberfläche ag-ui, Burg ag-burgkampf in der Freien Schlacht. Balance wird noch gemessen. Echtes iPad nicht getestet.
 - **v454 (erledigt):** Gegner mit Charakter (WESEN_AN), Geheimaufträge (gehWahl, GEH), Geschütze zuerst in der Aufstellung. Echtes iPad nicht getestet.
 - **v453 (erledigt):** Stundenglas (uhrPunkt, UHR_P: höchstens zwei Punkte je Runde), Animation aus ag-anim (Fußgleiten Gehen 20,0 auf 0,1 cm je Schritt), Startmenü-Blitzer behoben. Tode, Pike, Kamel und Elefant im Spiel noch nicht angesehen. Echtes iPad nicht getestet.
