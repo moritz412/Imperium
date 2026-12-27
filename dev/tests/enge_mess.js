@@ -1,0 +1,12 @@
+// node -r ./cloud.js enge_mess.js [saaten=2] – wie dicht stehen Kämpfende? Verteilung der Nachbarn bis 1,1 m (3,8 m²) je kämpfendem Mann, getrennt nach Gefecht, Seite und Ort (offenes Feld, Kessel, Sturm auf Stadt und Burg)
+const {chromium}=require('playwright');const PORT=process.env.PORT||8772,S=+(process.argv[2]||2);
+const E=(s,x,z,r,o)=>Object.assign({s,volk:'rom',kultur:'latein',rolle:r||'sword',epoche:0,x,z},o||{});
+const F=[['feld','&gel=plain',s=>[-30,0,30].flatMap(x=>[E(0,x,-40),E(1,x,40)]),[1,1],160],['kessel','&gel=plain',s=>[E(1,0,0),E(1,-190,140),E(0,0,-24),E(0,0,24),E(0,-26,0),E(0,26,0)],[1,1],100],['Phalanx','&gel=plain',s=>[E(0,0,-30,'spear',{volk:'makedonien',kultur:'griechisch',variante:'phalanx'}),E(1,0,30,'sword')],[1,1],120],
+ ['Stadt','&gel=plain&mauer=2,2,stein,0,sturm&ring=4&orte=1',null,[1,1],600],['Stadt klein','&gel=plain&mauer=1,0,holz,0,sturm',null,[1,1],400],['Burg','&gel=rough&burg=1',null,[1,1],600]];
+(async()=>{const b=await chromium.launch();for(const[n,q,mk,ki,max]of F)for(let s=1;s<=S;s++){const p=await b.newPage({viewport:{width:320,height:200}});p.setDefaultTimeout(400000);p.on('pageerror',e=>console.log('FEHLER',e.message));await p.route(/fonts\.g/,r=>r.abort());
+ try{await p.goto(`http://localhost:${PORT}/dev/proto/schlacht_spiel.html?g=niedrig&klima=gemaessigt&saat=${s}${q}`);await p.waitForFunction(()=>window.SCHLACHT&&SCHLACHT.phase==='aufstellung');
+ const r=await p.evaluate(async([e,max])=>{window.requestAnimationFrame=()=>0;const K=SCHLACHT;if(e)await K.gefecht({id:'d',n:'D',seiten:['A','B'],text:'',umgebung:'keine',einheiten:e});K.kiSeiten(true,true);if(e)K.units.forEach(u=>K.haltung(u.i,'angreifen'));K.start();const N=K.units.length*60,H=[Array(16).fill(0),Array(16).fill(0)];
+  while(K.phase==='schlacht'&&K.schlachtZeit<max){K.rechne(3,1/20);const L=[];for(const u of K.units)for(const id of u.occ)if(id>=0){const m=K.soldat(id);if(m.st<=2)L.push([m.x,m.z,u.side,m.st,m.foe]);}
+   for(const a of L){if(a[4]<0)continue;let c=0;for(const o of L)if(o!==a){const dx=o[0]-a[0],dz=o[1]-a[1];if(dx*dx+dz*dz<1.21)c++;}H[a[2]][Math.min(15,c)]++;}}
+  return{H,t:Math.round(K.schlachtZeit),e:K.ergebnis,g:K.gefallen};},[mk&&mk(s),max]);
+ for(const sd of[0,1]){const h=r.H[sd],t=h.reduce((a,x)=>a+x,0)||1;console.log(n,'Saat',s,'Seite',sd,'n',t,'Nachbarn 0..15 %:',h.map(x=>(100*x/t).toFixed(1)).join(' '));}console.log('  ',r.t+' s',r.e,r.g);}catch(e){console.log('FEHLER',n,String(e.message).slice(0,200));}await p.close();}await b.close();console.log('FERTIG');})();
