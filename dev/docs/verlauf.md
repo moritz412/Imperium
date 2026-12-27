@@ -693,3 +693,8 @@ Tests: kz_t 6/6, smoke, welt_t 7/7, wesen_t 21/21, leiste_t 13/13, tisch_t 12/12
 - Offen: In der Großstadt gewinnt die angreifende KI nur 5 von 16; Umland fehlt noch für Neuzeit, China, Orient, Holzstädte.
 - Tests: smoke 4/4, welt 7/7, epochen 30/30, viertel 32/32, frei_gross 10/10, frei_burg 7/7, orte 20/20, sturm 7/7, stadt 9/9, front 7/7, leiste 12/13 (Erwartung danach von fünf auf sechs Kacheln angepasst). Echtes iPad nicht getestet.
 - `dev/tools/sprecher_liste.js` sammelt Schlüssel und Text aller Sprecherzeilen: 561 von 715 Clips zugeordnet, 150 Ratszeilen liegen nur auf dem PC.
+
+## v460 (28.12.) Schlacht-Balance, Narben der Schlacht
+- Balance (KI gegen KI, 24 Schlachten je Epoche, vorher → jetzt): Dauer 130–189 → 212–269 s (Ziel 360–600 verfehlt); Verlierer Tote ohne Verfolgung 22–28 → 30–44 %; Sieger 18–24 → 19–34 % (Ziel 10–20 verfehlt); Speer gegen Speer wankt nach 39 → 83 s; Blide 2,2 → 3,6–3,9 Tote je Volltreffer; Umstellte vernichtet 0 → 100 %; Fliehende von Reitern getötet 31 → 79 %. Sturm behält die alten Nahkampfwerte. Bestandsaufnahme aller Gefechte: `simulation_stand.md`.
+- Narben (`NB_AN`, nbMerken, nbRunde): Mauerschaden P.ms (Bresche 0,8, Tor 0,5; heilt 0,1 je Runde, nicht bei Belagerung; schwächt die Verteidigung bis 24 %), 20 % der Gefallenen des Siegers kehren nach drei Runden zurück, geschlagene Einheiten mit über 50 % Ausfall drei Runden −8 Mut. Nur selbst geschlagene Schlachten, nicht berechnete.
+- Tests: smoke 4/4, welt 7/7, nb 11/11, eschlacht_integ ohne Fehler, kessel 5/5, front 7/7, orte 20/20, sturm 7/7, burg 19/19, leiste 13/13, epochen 30/30. Echtes iPad nicht getestet.
