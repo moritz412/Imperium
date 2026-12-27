@@ -1,0 +1,14 @@
+stand {"i":6,"k":0} von 6
+{"saat":6,"grad":4,"voll":0,"orte":"","kv":"angr+","lade":16319,"rech":10599,"e":"sieg","t":374,"gef":[96,95],"np":[213,293],"auf":"tlllll","uhr":0,"ver":0,"wz":[]}
+{"saat":6,"grad":4,"voll":0,"orte":"","kv":"angr++","lade":16319,"rech":4209,"e":"sieg","t":328,"gef":[88,99],"np":[213,293],"auf":"tllll","uhr":0,"ver":0,"wz":[]}
+{"saat":6,"grad":4,"voll":0,"orte":"k1 t1 z1","kv":"angr+","lade":13311,"rech":8648,"e":"sieg","t":335,"gef":[86,106],"np":[213,293],"auf":"tlll","uhr":0,"ver":3,"wz":[[6,0,"k1 t1 z1"]]}
+{"saat":6,"grad":4,"voll":0,"orte":"k1 t1 z1","kv":"angr++","lade":13311,"rech":5106,"e":"sieg","t":385,"gef":[93,83],"np":[213,293],"auf":"ltlllll","uhr":0,"ver":3,"wz":[[6,0,"k1 t1 z1"]]}
+{"saat":6,"grad":3,"voll":0,"orte":"","kv":"angr+","lade":13646,"rech":8063,"e":"sieg","t":350,"gef":[101,100],"np":[213,293],"auf":"ltllll","uhr":0,"ver":0,"wz":[]}
+{"saat":6,"grad":3,"voll":0,"orte":"","kv":"angr++","lade":13646,"rech":3986,"e":"sieg","t":273,"gef":[71,83],"np":[213,293],"auf":"tlll","uhr":0,"ver":0,"wz":[]}
+{"saat":6,"grad":3,"voll":0,"orte":"k1 t1","kv":"angr+","lade":13519,"rech":9013,"e":"niederlage","t":276,"gef":[100,87],"np":[213,293],"auf":"ltlll","uhr":0,"ver":3,"wz":[[6,0,"k1 t1"]]}
+{"saat":6,"grad":3,"voll":0,"orte":"k1 t0","kv":"angr++","lade":13519,"rech":5338,"e":"sieg","t":430,"gef":[100,95],"np":[213,293],"auf":"tlllllt","uhr":3,"ver":3,"wz":[[6,0,"k1 t1"],[394,1,"k1 t0!"]]}
+{"saat":6,"grad":2,"voll":0,"orte":"","kv":"angr+","lade":12783,"rech":9870,"e":"sieg","t":405,"gef":[92,100],"np":[213,293],"auf":"tlll","uhr":0,"ver":0,"wz":[]}
+{"saat":6,"grad":2,"voll":0,"orte":"","kv":"angr++","lade":12783,"rech":3222,"e":"sieg","t":217,"gef":[70,73],"np":[213,293],"auf":"tllll","uhr":0,"ver":0,"wz":[]}
+{"saat":6,"grad":2,"voll":0,"orte":"k1","kv":"angr+","lade":13329,"rech":8055,"e":"sieg","t":279,"gef":[72,79],"np":[213,293],"auf":"tlll","uhr":0,"ver":3,"wz":[[6,0,"k1"]]}
+{"saat":6,"grad":2,"voll":0,"orte":"k0","kv":"angr++","lade":13329,"rech":4814,"e":"niederlage","t":429,"gef":[110,77],"np":[213,293],"auf":"ltlllll","uhr":7,"ver":3,"wz":[[6,0,"k1"],[379,1,"k0!"]]}
+ENDE 0 nach 175 s
