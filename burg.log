@@ -1,0 +1,16 @@
+PASS Ohne Schalter keine Burg
+PASS Kleine Burg: ein Hof, Tor zu, Belagerer draußen, Besatzung drinnen, Schützen auf der Mauer  {"b":{"hof":0,"von":1,"name":"Kernburg","uhr":0,"a":0,"d":0,"offen":[false],"leiter":[false],"finale":null,"turm":0,"ergebnis":null},"w":2,"z":[[0,0,false],[0,0,false],[0,0,false],[0,0,false],[0,0,false],[0,0,false],[0,0,false],[0,0,false],[1,1,false],[1,1,false],[1,1,true],[1,1,true],[1,1,false]]}
+PASS Geschlossenes Tor hält, offenes Tor lässt durch  {"zu":[0,[1.6,-7.8]],"auf":[1,[-19.4,-4.1]],"dicht":[0,6805]}
+PASS Niemand steckt in Mauer oder Fels  [0,6805]
+PASS Leitern werden angelegt, Männer klettern und kommen im Hof an  {"an":true,"st":true,"t":96,"kl":9,"z":1,"dicht":[0,286]}
+ABBRUCH page.evaluate: ReferenceError: pHead is not defined
+    at finTick (http://localhost:8772/dev/proto/schlacht_spiel.html?g=niedrig&gel=plain&klima=gemaessigt&saat=1&burg=1:6212:301)
+    at BU.tick (http://localhost:8772/dev/proto/schlacht_spiel.html?g=niedrig&gel=plain&klima=gemaessigt&saat=1&burg=1:6175:15)
+    at punktTick (http://localhost:8772/dev/proto/schlacht_spiel.html?g=niedrig&gel=plain&klima=gemaessigt&saat=1&burg=1:5704:13)
+    at schritt (http://localhost:8772/dev/proto/schlacht_spiel.html?g=niedrig&gel=plain&klima=gemaessigt&saat=1&burg=1:5494:17)
+    at Object.rechne (http://localhost:8772/dev/proto/schlacht_spiel.html?g=niedrig&gel=plain&klima=gemaessigt&saat=1&burg=1:8949:191)
+    at eval (eval at evaluate (:290:30), <anonymous>:1:458)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /home/runner/work/Imperium/I
+ENDE 0 nach 39 s
