@@ -11368,7 +11368,7 @@ const LOGB=(()=>{const KJ='imperium.log.jetzt',KA='imperium.log',MAX=90,t0=Date.
   const takt=t=>{if(lz){const d=t-lz;n++;if(d>mx)mx=d;if(d>50)tk++;probe(t);}lz=t;requestAnimationFrame(takt);};requestAnimationFrame(takt);
   const fehler=(a,m)=>{m=String(m||'').slice(0,170);if(N[m]||Object.keys(N).length>24)return;N[m]=1;zeile(a,m);};
   addEventListener('error',e=>{if(e.message)fehler('FEHLER',e.message+' @'+(e.lineno||0)+':'+(e.colno||0));});addEventListener('unhandledrejection',e=>fehler('FEHLER',(e.reason&&(e.reason.stack||e.reason.message))||e.reason));
-  const w0=console.warn;console.warn=function(...a){try{fehler('Hinweis',a.map(x=>x&&x.message||x).join(' '));}catch(e){}return w0.apply(console,a);};
+  const w0=console.warn;console.warn=function(...a){try{fehler('Hinweis',a.map(x=>x&&x.message||x).join(' '));}catch(e){}return w0.apply(console,a);};const f0=console.error;console.error=function(...a){try{fehler('FEHLER',a.map(x=>x&&(x.stack||x.message)||x).join(' '));}catch(e){}return f0.apply(console,a);};
   addEventListener('pagehide',()=>{J.zu=1;sich();});document.addEventListener('visibilitychange',()=>{J.zu=document.hidden?1:0;lz=0;tS=performance.now();n=0;mx=0;tk=0;sich();});
   zeile('Start','');
   const text=()=>{const L=['Imperium Spielprotokoll'];for(const s of alt.concat([J])){L.push('','== '+new Date(s.t).toLocaleString('de-DE')+' · '+s.v+' · '+(s.g||[]).join(' · ')+(s.ab?' · ENDE UNERWARTET (Absturz?)':''));for(const e of s.e||[])L.push(e[0]+' s | '+e[1]+' | '+e[2]);}return L.join('\n');};
@@ -29809,7 +29809,7 @@ function eschStart(args){
     }
   }catch(e){gel=undefined;}
   const api=schlachtKern({root,renderer,canvas,extern:true,regie:GFX.film!==false&&!REDUCED,musik:eschMusik(),assets:'proto/',img:'img/',bdiff:bdiffNow(),limit:gel&&gel.mauer&&gel.mauer.sturm?780:600,punkt:(HI||LG||hatMauer(ti)||!P.owner)?undefined:{seite:playerAttacker?1:0},gelaende:gel,zeitSieg:playerAttacker?'niederlage':'sieg',
-    farben:[c0!=null?c0:0xb02a22,c1!=null?c1:0x7a3fa0],fps:!!GFX.fps,ton:{ac:(()=>{try{return AUDIO.ac();}catch(e){return null;}})(),anfang:()=>{if(ESCH&&ESCH.B===B)AUDIO.hush(true);},an:!!(au.sfx||au.music),m:Math.round((au.mv==null?0.6:au.mv)*100),g:Math.round((au.sv==null?0.8:au.sv)*100)},
+    farben:[c0!=null?c0:0xb02a22,c1!=null?c1:0x7a3fa0],fps:!!GFX.fps,log:(a,b)=>LOGB.ort(a,b),ton:{ac:(()=>{try{return AUDIO.ac();}catch(e){return null;}})(),anfang:()=>{if(ESCH&&ESCH.B===B)AUDIO.hush(true);},an:!!(au.sfx||au.music),m:Math.round((au.mv==null?0.6:au.mv)*100),g:Math.round((au.sv==null?0.8:au.sv)*100)},
     onEnde:r=>setTimeout(()=>eschEnde(r),0)});
   ESCH.api=api;
   api.beginne(g,gq).then(ok=>{
