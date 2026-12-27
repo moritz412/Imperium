@@ -4045,7 +4045,7 @@ function vorVerstecktem(u){   // nur versteckte Gegner im Feld: ohne Auftrag in 
   if(b){u.destX=b.cx;u.destZ=b.cz;u.hasDest=true;u.atkT=-1;u.run=false;}
 }
 /* ---- Fähigkeiten (31.10., R1): Schildkröte, Keil, Schildwall (An/Aus) und Wurfsalve (einmal) ---- */
-function faehigListe(u){const L=FAEH[u.def.pakId]||[];return u.def.ele||u.def.art?[]:L.filter(n=>n==='keil'?u.def.reit:!u.def.reit&&!(n==='salve'&&u.fern));}
+function faehigListe(u){let L=FAEH[u.def.pakId]||[];if(u.def.reit&&!u.fern&&!u.wagen&&!u.def.wagen&&!L.includes('keil'))L=L.concat('keil');return u.def.ele||u.def.art?[]:L.filter(n=>n==='keil'?u.def.reit:!u.def.reit&&!(n==='salve'&&u.fern));}
 function salveZiel(u){let b=-1,bd=PULVER_PAK[u.def.pakId]?54:30;for(const v of U){if(v.side===u.side||gone(v)||v.sn<=0||v.vers)continue;const d=Math.hypot(v.mx-u.mx,v.mz-u.mz);if(d<bd){bd=d;b=v.i;}}return b;}
 function salveBereit(u){return phase==='schlacht'&&!u.salveVerbr&&u.salveT<=0&&!u.engaged&&!u.fern&&!gone(u)&&u.state!=='flieht'&&u.fa!=='schildkroete'&&salveZiel(u)>=0;}
 function faehigWahl(u){const L=faehigListe(u);if(!L.length)return null;if(L.includes('salve')&&salveBereit(u))return'salve';return L.find(n=>n!=='salve')||'salve';}
@@ -4422,7 +4422,7 @@ function bewegen(dt){
         const an=phase==='schlacht'&&u.linie&&!WA&&!u.engaged&&u.atkT>=0&&!u.faNoRun&&!u.def.sar&&(!u.fern||!(u.mun>0))&&u.feindD<34;   // 26.12.: die letzten Schritte im Sturmlauf – jede Truppe mit Angriffsbefehl, beide Seiten gleich
         let sp=((u.run||an)&&!u.faNoRun)?u.def.run*(1-.3*u.muede):u.def.walk*(1-.12*u.muede);if(Math.abs(df)>1)sp*=.35;if(u.scheu)sp*=.82;sp*=u.faV;
         if(u.zoeg>0){u.zoeg-=dt;sp*=.45;if(u.run)u.runT=.7;}   // der Wille zum Ansturm bleibt
-        {grad(u.cx,u.cz);const sl=(_gx*dx+_gz*dz)/d;sp*=sl>0?1-Math.min(.4,sl*2.2):1+Math.min(.12,-sl);sp*=1-.3*WF(u.cx,u.cz);if(FLU)sp*=furtK(u.cx,u.cz);if(WA)sp*=wandTempo(u.cx,u.cz);}   // bergauf langsamer, Wald bremst, Furt halbiert
+        {grad(u.cx,u.cz);const sl=(_gx*dx+_gz*dz)/d;sp*=sl>0?1-Math.min(.4,sl*2.2):1+Math.min(.12,-sl);sp*=1-.3*WF(u.cx,u.cz);if(FLU)sp*=furtK(u.cx,u.cz);if(WA){sp*=wandTempo(u.cx,u.cz);if(u.wA&&u.side!==WA.seite&&!u.ele)sp=Math.min(sp,WA.towU===u?.55:!u.wA.k?(WA.ram&&!WA.nz?.8:9):1.15);}}   // Rammbock 0,8 m/s, Turm 0,55, Leiterträger 1,15 (27.12.) · bergauf langsamer, Wald bremst, Furt halbiert
         if(u.sn>0&&!u.loesen){const lag=Math.hypot(u.cx-u.mx,u.cz-u.mz);sp*=Math.max(.25,Math.min(1,1-(lag-3)/6));}   // wartet auf die Soldaten
         const st=Math.min(sp*dt,d);u.cx+=dx/d*st;u.cz+=dz/d*st;u.curSpeed=st/dt;moving=true;
         if((u.run||an)&&u.curSpeed>(an?1.2:2))u.runT=.7;
@@ -5227,7 +5227,15 @@ lis(cv,'wheel',e=>{dist*=1+Math.sign(e.deltaY)*.1;camSetzen();e.preventDefault()
 ['gesturestart','gesturechange'].forEach(t=>lis(document,t,e=>e.preventDefault()));
 lis(document,'touchmove',e=>{if(!(e.target.closest&&e.target.closest('#tonkarte,#fenster,#ende')))e.preventDefault();},{passive:false});
 
-function platziere(u,x,z){   // Aufstellung
+function setzSofort(u){   // 27.12. (Moritz): In der Aufstellung steht die Truppe sofort am neuen Platz, niemand läuft
+  if(u.wehr||u.state==='wartet')return;let x=0,z=0,n=0;for(let s=0;s<PRO;s++){const id=u.occ[s];if(id<0||id==null)continue;slotPos(u,s,id);sX[id]=_tx;sZ[id]=_tz;sR[id]=u.f;sVX[id]=sVZ[id]=0;sWY[id]=0;x+=_tx;z+=_tz;n++;}
+  if(n){u.mx=x/n;u.mz=z/n;}u.stX=u.cx;u.stZ=u.cz;u.startX=u.cx;u.startZ=u.cz;u.hoehe=H(u.cx,u.cz);}
+function vorStellen(u,q,k){   // vor der Schlacht: Einheit mit Rammbock, Leitern oder Geschütz gleich vor ihren Abschnitt setzen; mit „Beginnen“ geht sie los
+  if(q.offen||q.bas||q.k&&(u.def.reit||u.ele)&&!u.art||q.k&&!u.art&&!u.fern&&!WA.lad)return false;
+  const F=u.def.fern,d=-(u.art?Math.max(45,Math.min(95,F?F.reich*.42:60)):u.fern?Math.max(26,Math.min(34,F.reich*.45)):26),l=k?(k%2?1:-1)*((k+1)>>1)*15:0;
+  platziere(u,qx(q,d,l),qz(q,d,l));u.f=Math.atan2(q.x-u.cx,qz(q,0)-u.cz);u.vorQ=q;setzSofort(u);return true;}
+function platziere(u,x,z){platziere_(u,x,z);u.vorQ=null;setzSofort(u);}
+function platziere_(u,x,z){   // Aufstellung
   u.cx=Math.max(-FELD_X+8,Math.min(FELD_X-8,x));u.cz=Math.max(-FELD_Z+8,Math.min(-20,z));
   if(RI&&WA.seite===1){let X=Math.max(-FELD_X+8,Math.min(FELD_X-8,x)),Z=Math.max(-FELD_Z+8,Math.min(FELD_Z-8,z));if(wandD(Z,X)>-26){RI.pos(_wgs,-26);X=_wgx;Z=Math.max(-FELD_Z+8,Math.min(FELD_Z-8,_wgz));}u.cx=X;u.cz=Z;u.f=Math.atan2(RI.cx-X,RI.cz-Z);}   // Belagerer dürfen ringsum Stellung nehmen
   if(WA&&WA.seite===0){u.wehr=null;if(RI){if(wandD(z,x)<6.5){RI.pos(_wgs,6.5);x=_wgx;z=_wgz;}if(RI.raus(x,z,.5)){x=_hx;z=_hz;}u.cx=x;u.cz=z;}else{u.cx=Math.max(-39,Math.min(39,x));u.cz=wandZ(Math.max(7,Math.min(WA.t-6,wandD(z))));}}
@@ -5235,7 +5243,7 @@ function platziere(u,x,z){   // Aufstellung
   if(FLU){flussPush(u.cx,u.cz,5);u.cz=_hz;}
 }
 let RICHT=false;   // „Drehen“ (26.12.2026): der nächste Tipp setzt die Blickrichtung; sie bleibt, bis ein neuer Befehl kommt
-function richten(x,z){const L=selListe();RICHT=false;if(!L.length)return;for(const u of L){if(u.wehr||gone(u)||u.state==='flieht')continue;const o=u.hasDest&&u.atkT<0?[u.destX,u.destZ]:[u.cx,u.cz],f=Math.atan2(x-o[0],z-o[1]);u.festF=f;if(phase==='aufstellung')u.f=f;else u.zielF=f;}hinweis(L.length>1?L.length+' Einheiten drehen sich':L[0].name+' dreht sich');uiAktualisieren();}
+function richten(x,z){const L=selListe();RICHT=false;if(!L.length)return;for(const u of L){if(u.wehr||gone(u)||u.state==='flieht')continue;const o=u.hasDest&&u.atkT<0?[u.destX,u.destZ]:[u.cx,u.cz],f=Math.atan2(x-o[0],z-o[1]);u.festF=f;if(phase==='aufstellung'){u.f=f;setzSofort(u);}else u.zielF=f;}hinweis(L.length>1?L.length+' Einheiten drehen sich':L[0].name+' dreht sich');uiAktualisieren();}
 function tippen(px,py){
   if(!bodenAn(px,py,_g))return;
   if(RICHT){richten(_g.x,_g.z);return;}
@@ -5244,6 +5252,9 @@ function tippen(px,py){
   if(WA&&sel>=0&&angr()===1&&!gone(U[sel])&&wehrGeht(U[sel])){const q=wandAn(px,py),L=selListe();if(q&&!einheitBei(qx(q,WA.b+4),qz(q,WA.b+4),6,0)&&(phase==='schlacht'||phase==='aufstellung')){let n=0;for(const u of(L.length?L:[U[sel]])){if(!wehrGeht(u))continue;const z=wehrFrei(q,u)?q:WA.L.filter(o=>wehrFrei(o,u)).sort((a,b)=>Math.abs(dS(qs(a),qs(q)))-Math.abs(dS(qs(b),qs(q))))[0];if(!z)continue;if(phase==='aufstellung'){wehrAuf(u,z,true);n++;}else if(wehrBefehl(u.i,z))n++;}if(n){hinweis('Schützen auf die Mauer!');return;}}}
   if(WA&&phase==='schlacht'&&sel>=0&&angr()===0&&!gone(U[sel])){const q=wandAn(px,py);if(q&&!q.offen){const w=einheitBei(qx(q,-5),qz(q,-5),9,0);if(!(w&&!selM.has(w.i)&&w.wA!==q)){let n=0;const L=selListe();L.forEach((u,k)=>{let z=q;if(k&&!u.art)z=RI?WA.L[((WA.L.indexOf(q)+(k%2?1:-1)*((k+1)>>1))%WA.L.length+WA.L.length)%WA.L.length]:WA.L[Math.max(0,Math.min(6,q.k+3+(k%2?1:-1)*((k+1)>>1)))];if(z.bas)z=q;if(sturmBefehl(u.i,z))n++;});
     if(n)hinweis(U[sel].art?(q.k?'Beschuss auf die Mauer':'Beschuss auf das Tor'):q.k?'Leitern an die Mauer!':WA.nz?'Tor aufbrechen!':WA.ram?'Rammbock ans Tor!':'Tor aufbrechen!');return;}}}
+  if(WA&&phase==='aufstellung'&&sel>=0&&angr()===0){const q=wandAn(px,py);if(q&&!q.bas){let n=0;const L=selListe();L.forEach((u,k)=>{let z=q;if(k&&q.k&&!u.art)z=RI?WA.L[((WA.L.indexOf(q)+(k%2?1:-1)*((k+1)>>1))%WA.L.length+WA.L.length)%WA.L.length]:WA.L[Math.max(0,Math.min(6,q.k+3+(k%2?1:-1)*((k+1)>>1)))];if(z.bas||!z.k)z=q;if(vorStellen(u,z,z===q?k:0))n++;});
+    if(n){const u=U[sel];hinweis(u.art?'Die Geschütze stehen bereit.':u.fern?'Die Schützen stehen in Schussweite.':!q.k?(WA.ram&&!WA.nz?'Der Rammbock steht vor dem Tor.':'Der Trupp steht vor dem Tor.'):'Die Leitern liegen bereit.');uiAktualisieren();}
+    else hinweis(U[sel].def.reit?'Reiter brauchen ein offenes Tor oder eine Bresche.':'Dafür fehlen Sturmleitern. Wähle das Tor.');return;}}
   const u=einheitBei(_g.x,_g.z,7);
   if(phase==='aufstellung'){
     if(u&&u.side===0)select(u.i);
@@ -5275,7 +5286,7 @@ function frontPlan(P){   // Bildschirmbahn -> Plätze je Einheit oder null
   return{G,f:Math.atan2(nx,nz),ux,uz,nx,nz};}
 function frontBild(F){const pt=(x,z)=>{_v.set(x,H(x,z)+.3,z).project(camera);return((_v.x+1)/2*innerWidth).toFixed(0)+' '+((1-_v.y)/2*innerHeight).toFixed(0);};let d='';
   for(const g of F.G){const n=Math.max(4,g.u.strength||g.u.np),br=g.u.art||g.u.ele||g.u.wagen?0:Math.max(4,Math.min(Math.ceil(n/2),Math.round(g.w/g.u.abx))),b=br?((br-1)*g.u.abx+1)/2:g.u.rx,t=br?Math.max(1.2,(Math.ceil(n/br)-1)*g.u.abz/2+.8):g.u.rz,e=(i,j)=>pt(g.x+F.ux*b*i+F.nx*t*j,g.z+F.uz*b*i+F.nz*t*j);d+='M'+e(-1,-1)+'L'+e(1,-1)+'L'+e(1,1)+'L'+e(.16,1)+'L'+e(0,1+2.2/t)+'L'+e(-.16,1)+'L'+e(-1,1)+'Z';}return d;}
-function frontBefehl(F,laufen){for(const g of F.G){const u=g.u;setBreite(u,g.w);if(phase==='aufstellung'){platziere(u,g.x,g.z);u.f=F.f;}else{befehl(u.i,g.x,g.z,laufen);u.zielF=u.festF=F.f;}}ereignis('horn',F.G[0].u.cx,F.G[0].u.cz);}
+function frontBefehl(F,laufen){for(const g of F.G){const u=g.u;setBreite(u,g.w);if(phase==='aufstellung'){platziere(u,g.x,g.z);u.f=F.f;setzSofort(u);}else{befehl(u.i,g.x,g.z,laufen);u.zielF=u.festF=F.f;}}ereignis('horn',F.G[0].u.cx,F.G[0].u.cz);}
 function gruppenBefehl(x,z,laufen){   // mehrere gewählte Einheiten: nebeneinander an das Ziel
   const L=selListe();if(!L.length)return;
   if(L.length===1){befehl(L[0].i,x,z,laufen);return;}
@@ -5298,11 +5309,15 @@ function sturmBefehl(i,q){   // Einheit gegen Abschnitt q: Geschütze beschieße
   const u=U[i];if(!u||gone(u)||u.state==='flieht'||u.side!==angr()||q.offen||q.bas)return false;
   if(u.art){u.wZ=q;u.fBef=-1;u.atkT=-1;u.hasDest=false;
     const F=u.def.fern,d=Math.hypot(q.x-u.cx,qz(q,-2)-u.cz);if(F&&d>F.reich*.92){const k=F.reich*.8/d;u.destX=q.x+(u.cx-q.x)*k;u.destZ=qz(q,-2)+(u.cz-qz(q,-2))*k;u.hasDest=true;u.run=false;}return true;}
+  if(u.fern&&u.mun>0&&q.k&&!q.leiter){   // 27.12.: Schützen beschießen die Mauer, sie holen keine Leitern. Steht dort niemand, gehen sie in Schussweite und warten
+    let T=null,td=1e9;for(const v of U){if(v.side===u.side||gone(v)||v.state==='flieht'||v.sn<=0||!v.wehr)continue;const d=Math.hypot(v.cx-q.x,v.cz-qz(q,0));if(d<td){td=d;T=v;}}
+    if(T&&td<34){angriff(i,T.i);return true;}
+    const d=-Math.max(12,Math.min(34,u.def.fern.reich*.45));befehl(i,qx(q,d),qz(q,d),false);u.zielF=u.festF=Math.atan2(q.x-qx(q,d),qz(q,0)-qz(q,d));return true;}
   if(q.k&&(u.def.reit||u.ele)){if(u.side===0&&!KIS[0])hinweis('Reiter kommen nicht über Leitern. Sie brauchen das Tor oder eine Bresche.');return false;}
   if(q.k&&!WA.lad){if(u.side===0&&!KIS[0])hinweis('Keine Sturmleitern: Belagere die Stadt eine Runde oder ramme das Tor.');return false;}
   if(q.k&&q.leiter){befehl(i,qx(q,WA.b+(RI?5:9)),qz(q,WA.b+(RI?5:9)),true);return true;}
   if(WA.towU===u&&u.wA!==q)WA.towU=null;if(q.k&&WA.tow&&!WA.towU&&!WA.towQ)WA.towU=u;   // der erste Trupp gegen die Mauer schiebt den Belagerungsturm
-  u.wA=q;u.wT=0;u.atkT=-1;u.fBef=-1;u.loesen=false;u.destX=qx(q,-WA.b-(u.ele?4:3.6));u.destZ=qz(q,-WA.b-(u.ele?4:3.6));u.hasDest=true;u.run=!u.faNoRun&&WA.towU!==u;if(WA.towU===u){u.destX=qx(q,-WA.b-8.5);u.destZ=qz(q,-WA.b-8.5);}return true;}
+  u.wA=q;u.wT=0;u.atkT=-1;u.fBef=-1;u.loesen=false;u.destX=qx(q,-WA.b-(u.ele?4:3.6));u.destZ=qz(q,-WA.b-(u.ele?4:3.6));u.hasDest=true;u.run=!u.faNoRun&&WA.towU!==u&&!(q.k||WA.ram&&!u.ele);if(WA.towU===u){u.destX=qx(q,-WA.b-8.5);u.destZ=qz(q,-WA.b-8.5);}return true;}
 function wandSchaden(q,n){if(q.offen)return;q.hp-=n;if(q.hp<=0){wandOffen(q);mauerLochWeg(q.x);erde(qx(q,-2),H(q.x,qz(q,0))+2,qz(q,-2),26,1.5);staub(qx(q,-3),qz(q,-3),16,3.4,.75);staub(qx(q,2),qz(q,2),12,3,.6);ereignis(q.k?'mauer_sturz':'tor_bruch',q.x,qz(q,0));
   for(const v of U)if(!gone(v)&&v.state!=='flieht')v.morale=Math.min(v.def.mor,v.morale+(v.side===angr()?6:-5));
   hinweis(q.k?'Die Mauer ist gebrochen!':'Das Tor ist offen!');
@@ -5319,11 +5334,11 @@ function sturmTick(dt){
     if(q.offen||q.leiter){u.wA=null;if(!u.engaged&&(u.side===1||KIS[0]||!u.hasDest))befehl(u.i,qx(q,WA.b+(RI?6:10)),qz(q,WA.b+(RI?6:10)),!q.leiter);continue;}
     const tw=WA.towU===u;if(u.engaged||Math.abs(dS(wandS(u.cx,u.cz),qs(q)))>5||d<(tw?-13:-9))continue;
     const n=u.strength/Math.max(1,u.np);u.wT+=dt;
-    if(!q.k){wandSchaden(q,(u.ele?5.5:WA.nz?2.6:WA.ram?3.1:1.15)*(WA.fest.graben==='wasser'?.75:1)*n*(1+(u.anfT>0?.2:0))*dt);if(Math.random()<dt*(WA.ram||u.ele?.8:2)){ereignis(WA.ram||u.ele?'ramme':'schild',qx(q,-2),qz(q,-2));staub(qx(q,-2.4),qz(q,-2.4),2,.8,.35);}}
+    if(!q.k){wandSchaden(q,(u.ele?6.5:WA.nz?3.4:WA.ram?4.4:1.7)*(WA.fest.graben==='wasser'?.75:1)*n*(1+(u.anfT>0?.2:0))*dt);if(Math.random()<dt*(WA.ram||u.ele?.8:2)){ereignis(WA.ram||u.ele?'ramme':'schild',qx(q,-2),qz(q,-2));staub(qx(q,-2.4),qz(q,-2.4),2,.8,.35);}}
     else if(tw){if(u.wT>3){wandLeiter(q,true);hinweis(u.side===0?'Der Belagerungsturm steht an der Mauer!':'Der Feind hat einen Belagerungsturm an der Mauer!');}}
     else{const ob=ab.some(v=>Math.hypot(v.cx-q.x,v.cz-qz(q,0))<(RI?14:14)&&wandD(v.cz,v.cx)<9);   // v420: Aufrichten dauert, und wer oben steht, stößt die Leitern wieder um
-      if(ob&&u.wT>7&&Math.random()<dt*.045){u.wT=2;u.morale-=2.5;for(let k=0;k<3;k++){const id=u.occ[(Math.random()*Math.min(u.np,u.br*2))|0];if(id>=0&&sSt[id]<=S_KAMPF){sHP[id]-=1.6;if(sHP[id]<=0)sterbeDir(id,0,WA.s,ab[0],1);}}staub(qx(q,-4),qz(q,-4),8,1.8,.5);ereignis('leiter',qx(q,-3),qz(q,-3));hinweis(u.side===0?'Sie stoßen die Leitern um!':'Eure Männer stoßen die Leitern um!');}
-      else if(u.wT>(WA.fest.wall==='hoch'?24:17)){wandLeiter(q);hinweis(u.side===0?'Die Leitern stehen!':'Der Feind legt Leitern an!');}}
+      if(ob&&u.wT>12&&Math.random()<dt*.028){u.wT=6;u.morale-=2.5;for(let k=0;k<3;k++){const id=u.occ[(Math.random()*Math.min(u.np,u.br*2))|0];if(id>=0&&sSt[id]<=S_KAMPF){sHP[id]-=1.6;if(sHP[id]<=0)sterbeDir(id,0,WA.s,ab[0],1);}}staub(qx(q,-4),qz(q,-4),8,1.8,.5);ereignis('leiter',qx(q,-3),qz(q,-3));hinweis(u.side===0?'Sie stoßen die Leitern um!':'Eure Männer stoßen die Leitern um!');}
+      else if(u.wT>(WA.fest.wall==='hoch'?48:36)){wandLeiter(q);hinweis(u.side===0?'Die Leitern stehen!':'Der Feind legt Leitern an!');}}
     if(Math.random()<dt*7){const id=u.occ[(Math.random()*Math.min(u.np,u.br))|0];if(id>=0&&sSt[id]===S_FORM&&sAct[id]===A_NIX&&!q.k&&!u.ele){const t=setClip(id,C.schlag_a,sJit[id],true);sAct[id]=A_REAKT;sActT[id]=t;sFace[id]=-1;sKX[id]=sKZ[id]=0;}}}
 }
 function sturmKI(u){   // Führung im Sturm; true = Einheit ist versorgt, false = gewöhnliches Verhalten
@@ -5610,7 +5625,7 @@ function uiAktualisieren(){
   TON.karte();btnText('bTon','Ton',tonAn?'an':'aus');
   // Hinweiszeile (blendet nach 6 s aus)
   let z;
-  if(phase==='aufstellung')z='Ziehe deine Einheiten. Dann: Beginnen.'+(NACHT?' '+NACHT_TEXT():WET!=='klar'?' '+WET_TEXT[WET]:'');
+  if(phase==='aufstellung')z=(WA&&angr()===0?'Stelle deine Truppen rings um die Stadt. Wähle eine Einheit und tippe auf Tor oder Mauer: Dann stehen Rammbock und Leitern bereit.':'Ziehe deine Einheiten. Dann: Beginnen.')+(NACHT?' '+NACHT_TEXT():WET!=='klar'?' '+WET_TEXT[WET]:'');
   else if(phase==='schlacht'&&(NACHT||WET!=='klar')&&!pausiert&&schlachtZ<7)z=NACHT?NACHT_TEXT():WET_TEXT[WET];
   else if(phase==='ende')z=ergebnis==='sieg'?'Das Feld gehört '+SEITE[0]+'.':SEITE[0]+' ist geschlagen.';
   else if(pausiert)z='Pause';
@@ -6068,6 +6083,7 @@ function festText(){const f=WA.fest,L=[f.graben&&{graben:'Graben',wasser:'Wasser
 function start(){
   if(phase!=='aufstellung')return false;
   phase='schlacht';pausiert=false;stillT=0;tickAcc=0;kiAcc=.5;TON.start();if(NACHT)for(const u of U)if(u.side!==NACHT.von)u.morale=Math.max(30,u.morale-10);
+  if(WA)for(const u of U)if(u.vorQ){const q=u.vorQ;u.vorQ=null;sturmBefehl(u.i,q);}
   for(const u of U)if(u.side===0&&u.stance==='angreifen')u.aiT=0;
   if(HUNS)hunsStart();else if(HINT){lauerStart();uiAktualisieren();return true;}
   if(WA)hinweis(angr()===0?festText()+(WA.BT.length&&U.some(u=>u.side===0&&u.art)?'Deine Batterie schießt die Bresche: tippe sie an, dann die Mauer. ':'Tippe auf Tor oder Mauer. ')+'Dann den Marktplatz '+PK.zeit+' s halten.':(RI?'Tippe eine Einheit an, dann die Mauer: Sie steigt hinauf. ':'')+'Kein Feind darf den Marktplatz halten.');
@@ -7543,13 +7559,14 @@ float ab=sin(p.x*.31+sin(p.y*.23)*2.)*sin(p.y*.27+sin(p.x*.19)*2.)*.5+.5;vec3 hc
     WA.bild=t=>{const vor=phase==='aufstellung';for(const q of WA.L)stufeSetzen(q);
       {const v=WA.towU,q=WA.towQ;if(q){turm.visible=!q.offen;turm.position.set(qx(q,-6.2),RI?H(q.x,q.z):boden(0),qz(q,-6.2));if(RI)turm.rotation.y=qf(q)+PI;}else if(v&&!gone(v)){turm.visible=true;const dd=Math.min(-6.2,wandD(v.cz,v.cx)+5.2);if(RI){const p=RI.pos(_wgs,dd);turm.position.set(p[0],H(p[0],p[1]),p[1]);turm.rotation.y=qf(wandAbschnitt(p[0],p[1]))+PI;}else turm.position.set(v.cx,H(v.cx,v.cz),wandZ(dd));}
         else if(vor){turm.visible=WA.tow;{const p=pkt(-24,PARK);turm.position.set(p[0],H(p[0],p[1]),p[1]);if(RI)turm.rotation.y=dreh;}}turm.userData.br.visible=!!q;}
-      {let n=0,weg=false;if(WA.lad)for(const v of U){const q=v.wA;if(!q||!q.k)continue;weg=true;if(n>=trag.length||q.leiter||q.offen||v===WA.towU||gone(v)||v.state==='flieht')continue;
-          const g=trag[n++],da=!v.hasDest&&!v.engaged&&wandD(v.cz,v.cx)>-9;g.visible=!da||v.wT<3.2;g.position.set(v.cx,H(v.cx,v.cz),v.cz);g.rotation.y=v.f;}   // am Fuß der Mauer werden sie aufgerichtet
+      {let n=0,weg=false;if(WA.lad)for(const v of U){const q=v.wA||vor&&!v.art&&!v.fern&&v.vorQ;if(!q||!q.k||v.art)continue;weg=true;if(n>=trag.length||q.leiter||q.offen||v===WA.towU||gone(v)||v.state==='flieht')continue;
+          const g=trag[n++],da=!v.hasDest&&!v.engaged&&wandD(v.cz,v.cx)>-9;g.visible=!da||v.wT<9;g.position.set(v.cx,H(v.cx,v.cz),v.cz);g.rotation.y=v.f;}   // am Fuß der Mauer werden sie aufgerichtet
         for(;n<trag.length;n++)trag[n].visible=false;
         const da=WA.lad&&!weg&&!WA.L.some(q=>q.leiter);liegt.forEach((g,k)=>{const x=17+k*11;g.visible=da;if(da){const p=pkt(x,PARK);g.position.set(p[0],H(p[0],p[1]),p[1]);g.rotation.y=dreh;}});}
       if(!WA.ram||WA.nz){ram.visible=false;return;}
-      const u=U.find(v=>v.wA&&!v.wA.k&&!gone(v)&&v.state!=='flieht'&&!v.ele);
-      if(u){const da=!u.hasDest&&!u.engaged,d_=Math.min(-4.3,wandD(u.cz,u.cx)+3.4)+(da?Math.max(0,Math.sin(t*2.6))*1.1:0),p=RI?RI.pos(da?u.wA.s:_wgs,d_):[da?u.wA.x:u.cx,wandZ(d_)],x=p[0],z=p[1];ram.visible=true;ram.position.set(x,H(x,z),z);ram.rotation.y=RI?qf(da?u.wA:wandAbschnitt(x,z))+PI:dreh;WA.ramQ=u.wA;}
+      const zi=v=>v.wA||vor&&v.vorQ,u=U.find(v=>zi(v)&&!zi(v).k&&!gone(v)&&v.state!=='flieht'&&!v.ele&&!v.art);
+      if(u&&!u.wA){const p=RI?RI.pos(_wgs,wandD(u.cz,u.cx)+3.4):[u.cx,wandZ(wandD(u.cz,u.cx)+3.4)];ram.visible=true;ram.position.set(p[0],H(p[0],p[1]),p[1]);ram.rotation.y=RI?qf(wandAbschnitt(p[0],p[1]))+PI:dreh;WA.ramQ=u.vorQ;}
+      else if(u){const da=!u.hasDest&&!u.engaged,d_=Math.min(-4.3,wandD(u.cz,u.cx)+3.4)+(da?Math.max(0,Math.sin(t*2.6))*1.1:0),p=RI?RI.pos(da?u.wA.s:_wgs,d_):[da?u.wA.x:u.cx,wandZ(d_)],x=p[0],z=p[1];ram.visible=true;ram.position.set(x,H(x,z),z);ram.rotation.y=RI?qf(da?u.wA:wandAbschnitt(x,z))+PI:dreh;WA.ramQ=u.wA;}
       else if(!vor&&ram.visible&&(RI?WA.ramQ&&WA.ramQ.offen:WA.L[3].offen)){const k=.02,X=RI?qx(WA.ramQ,-9,9.5):9.5,Z=RI?qz(WA.ramQ,-9,9.5):wandZ(-9);ram.position.x+=(X-ram.position.x)*k;ram.position.z+=(Z-ram.position.z)*k;ram.position.y=H(ram.position.x,ram.position.z);ram.rotation.y+=((RI?qf(WA.ramQ)+PI:dreh)+.9-ram.rotation.y)*k;}   // Tor offen: die Männer schieben den Rammbock zur Seite
       else if(vor){ram.visible=true;{const p=pkt(0,PARK);ram.position.set(p[0],H(p[0],p[1]),p[1]);}ram.rotation.y=dreh;}
     };
@@ -7918,9 +7935,9 @@ return{
   kamera(a,e,d,x,z){az=a;el=e;dist=d;ziel.x=x;ziel.z=z;camSetzen();},
   tempo(n){tempoV=Math.max(.1,Math.min(30,+n||1));uiAktualisieren();},
   pause(p){pausiert=p===undefined?!pausiert:!!p;uiAktualisieren();},
-  stellen(i,x,z){if(phase==='aufstellung'&&U[i])platziere(U[i],x,z);},
+  vorStellen(i,q){return phase==='aufstellung'&&U[i]?vorStellen(U[i],q,0):false;},stellen(i,x,z){if(phase==='aufstellung'&&U[i])platziere(U[i],x,z);},
   versetzen(i,x,z){const u=U[i];if(!u)return;const dx=x-u.cx,dz=z-u.cz;u.cx=x;u.cz=z;u.mx+=dx;u.mz+=dz;for(let s=0;s<PRO;s++){const id=u.occ[s];if(id>=0){sX[id]+=dx;sZ[id]+=dz;}}},   // nur für Tests: Einheit samt Soldaten umsetzen
-  _wand(L){for(const[k,a]of L){const w=WA.L[k+3];w.hp=w.max*a;if(a<=0)wandSchaden(w,1);}},leiterZahl(){let n=0,b=null;if(WA&&WA.o.length)for(let i=0;i<NA;i++)if(sSt[i]<S_STIRBT&&!U[sUnit[i]].wehr&&!sRt[i]){const t=leiterT(sX[i],sZ[i]);if(t>=0){n++;if(t>.2&&t<.8)b=[_lx,_lz];}}return[n,b];},get sturm(){return WA?{bt:WA.BT.length,o:WA.o.map(o=>({x:o.x,art:o.art})),L:WA.L.map(q=>({k:q.k,hp:Math.round(q.hp),max:q.max,offen:q.offen,leiter:q.leiter})),pk:PK&&{uhr:PK.uhr,a:PK.a,d:PK.d}}:null;},sturmBefehl(i,k){return!!WA&&sturmBefehl(i,WA.L[k+3]);},wandAn(x,y){const q=WA&&wandAn(x,y);return q?q.k:null;},
+  _wand(L){for(const[k,a]of L){const w=WA.L[k+3];w.hp=w.max*a;if(a<=0)wandSchaden(w,1);}},leiterZahl(){let n=0,b=null;if(WA&&WA.o.length)for(let i=0;i<NA;i++)if(sSt[i]<S_STIRBT&&!U[sUnit[i]].wehr&&!sRt[i]){const t=leiterT(sX[i],sZ[i]);if(t>=0){n++;if(t>.2&&t<.8)b=[_lx,_lz];}}return[n,b];},get sturm(){return WA?{q:WA.L,bt:WA.BT.length,o:WA.o.map(o=>({x:o.x,art:o.art})),L:WA.L.map(q=>({k:q.k,hp:Math.round(q.hp),max:q.max,offen:q.offen,leiter:q.leiter})),pk:PK&&{uhr:PK.uhr,a:PK.a,d:PK.d}}:null;},sturmBefehl(i,k){return!!WA&&sturmBefehl(i,WA.L[k+3]);},wandAn(x,y){const q=WA&&wandAn(x,y);return q?q.k:null;},
   hoehe(x,z){return H(x,z);},get wetter(){return WET;},get gelaende(){return{typ:GTYP,klima:GKL,saat:GSAAT,gesetzt:!!GEL,form:LFORM,name:LFORM?LNAME[LFORM]:'',wald:LWALD,acker:LACKER,vorteil:LP?(LP.vs<0?0:1):-1,fluss:FLU?{z:FLU.z,fords:FLU.fords.slice()}:null};},
   fluss:{aktiv:!!FLU,zAt(x){return FLU?flussZ(x):null;},tief(x,z){return!!FLU&&Math.abs(z-flussZ(x))<FLWB-.6&&!FLU.fords.some(f=>Math.abs(x-f)<FLFW);},furt:imFurt},
   bildPos(x,z){const v=new THREE.Vector3(x,H(x,z),z).project(camera);return[(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight];},
