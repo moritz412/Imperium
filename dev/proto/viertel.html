@@ -8,7 +8,7 @@ void main(){float y=max(p.y,0.);vec3 c=mix(vec3(.80,.78,.72),vec3(.33,.46,.62),p
 S.add(new THREE.HemisphereLight(0xc9d4e2,0x94795a,1.18));
 const so=new THREE.DirectionalLight(0xffe0b4,2.05);so.position.set(-68,88,60);so.target.position.set(0,0,0);S.add(so,so.target);so.castShadow=true;so.shadow.mapSize.set(4096,4096);Object.assign(so.shadow.camera,{left:-66,right:66,top:60,bottom:-60,near:5,far:240});so.shadow.bias=-.0004;so.shadow.normalBias=.03;so.shadow.radius=2.2;
 const info=HAUS.viertel(S);info.schatten(true);R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;   // Häuser stehen still: Schatten nur einmal rechnen
-window.bild=(p,z,f)=>{C.fov=f||46;C.position.set(...p);C.lookAt(...z);C.updateProjectionMatrix();info.tick(C);R.render(S,C);return R.info.render.triangles+' Dreiecke, '+R.info.render.calls+' Aufrufe';};C.position.set(0,60,60);R.render(S,C);bild([1,1.7,30],[0,4,0]);window.fertig=true;
+window.bild=(p,z,f)=>{window._lb=[p,z,f];C.fov=f||46;C.position.set(...p);C.lookAt(...z);C.updateProjectionMatrix();info.tick(C);R.render(S,C);if(info.akt&&!window._nl){window._nl=1;requestAnimationFrame(()=>{window._nl=0;bild(...window._lb);});}return R.info.render.triangles+' Dreiecke, '+R.info.render.calls+' Aufrufe';};C.position.set(0,60,60);R.render(S,C);bild([1,1.7,30],[0,4,0]);window.fertig=true;
 /* Ansehen: ein Finger dreht, zwei Finger zoomen und schieben entlang der Straße; gezeichnet wird nur bei Bewegung */
 let az=.05,el=.06,ab=16,zi=[0,2.6,-6],P=new Map(),d0=0,m0=0,an=0;const mal_=()=>{an=0;const c=Math.cos(el);bild([zi[0]+Math.sin(az)*c*ab,Math.max(.6,zi[1]+Math.sin(el)*ab),zi[2]+Math.cos(az)*c*ab],zi,50);},neu=()=>{if(!an)an=requestAnimationFrame(mal_);},E=R.domElement;
 R.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
