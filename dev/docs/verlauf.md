@@ -620,3 +620,7 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - v432: organische Stadtgrundrisse (gel.mauer.form/plan), Wegraster in der Stadt, Fußvolk auf der Mauer; Gesamtkonzept Bau in docs/konzept_gesamt_bau.md (wartet auf Freigabe)
 ## v433
 - Karte: `stadtFarbe` hebt Dächer und Wände, `KNB` legt Leuchten und Farbstimmung über das fertige Bild (Kopie statt zweitem großen Zwischenbild), prüft sich einmal je Bildgröße selbst und fällt als Erstes weg. iPad nicht getestet.
+
+## v434 (Speicherleck)
+- Nach jeder Echtzeitschlacht blieben rund 100 MB liegen: Ein Zuhörer am gemeinsamen Tonkontext hielt die ganze Schlacht fest. Gemessen (Rechner in der Cloud, Freie Schlacht): vorher 302 → 901 MB nach sechs Schlachten; jetzt 393, 418, 394, 418 MB nach der 1. bis 4. Schlacht. Werkzeug: /tmp/leck.js-Muster (Speicher nach `gc()` je Schlacht).
+- Kleiner Kontaktschatten unter jeder Figur auch auf Mittel und Hoch.
