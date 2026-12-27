@@ -1,0 +1,7 @@
+PASS Sturm schon nach einer Runde  {"vor":false,"nach":true}
+PASS Kampagne meldet das offene Tor an die Schlacht  {"sturm":true,"offen":1,"ring":true}
+PASS Gerade Mauer: nur das Haupttor steht offen  [["tor",0]]
+PASS Festung ringsum: nur das Haupttor steht offen  [["tor",0]]
+PASS keine Fehler  []
+5/5
+ENDE 0 nach 77 s
