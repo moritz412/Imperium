@@ -11624,6 +11624,7 @@ function openResearch(tab,sheet){
 }
 // ---------- Grafikstufen und Leistungsanzeige ----------
 const HANDYG=/iPhone|iPod/.test(navigator.userAgent)||/Android.*Mobile/.test(navigator.userAgent);
+const KNAPPG=HANDYG||(navigator.maxTouchPoints>1&&/Macintosh|iPad/.test(navigator.userAgent));   // iPad (27.12.): verlor in der dritten Schlacht den Grafikspeicher
 const GFX={q:'hoch',fps:false};try{Object.assign(GFX,JSON.parse(localStorage.getItem('imperium.gfx')||'{}'));if(GFX.q==='mittel'&&!GFX.v){GFX.q='hoch';}GFX.v=2;}catch(e){}
 const GFX_CAP={leicht:1.25,mittel:1.75,hoch:2};
 function gfxSave(){try{localStorage.setItem('imperium.gfx',JSON.stringify(GFX));}catch(e){}}
@@ -25046,6 +25047,7 @@ const KFR=new THREE.Frustum(),KFM=new THREE.Matrix4(),KSPH=new THREE.Sphere();
 let kitE=-1;
 function purgeEpochGeo(e){if(typeof SBODEN!=='undefined')for(const t of SBODEN.values())t.tex.dispose();   // Stadtböden: Grafikspeicher frei, lädt bei Bedarf neu
   for(const k in KIT)if(+k!==e)for(const g of Object.values(KIT[k]))g.dispose();
+  if(KNAPPG)for(const k in KIT)if(+k!==e){delete KIT[k];KIT_LOADING[k]=false;}   // Tablet und Telefon: auch den Arbeitsspeicher freigeben, der Baukasten lädt bei Bedarf neu
   if(typeof ARMY!=='undefined'){for(const k in ARMY)if(+k!==e)for(const g of Object.values(ARMY[k]))g.dispose();for(const k in AGEO)if((k[0]==='X'?+k[1]:+k[0])!==e){AGEO[k].b.dispose();AGEO[k].f.dispose();delete AGEO[k];}for(const k in HMAP)if(+k.split('|')[2]!==e){HMAP[k].b.dispose();HMAP[k].f.dispose();delete HMAP[k];}for(const k in ARMYH)if(+k!==e){for(const g of Object.values(ARMYH[k]))g.dispose();delete ARMYH[k];}}}
 // Herdrauch: kleine Rauchfahnen über Häusern, nur bei naher Sicht. Ein Draw-Call, die Bewegung rechnet der Shader.
 const SMOKE=(()=>{const N=360,geo=new THREE.InstancedBufferGeometry();const base=new THREE.PlaneGeometry(1,1);geo.index=base.index;geo.setAttribute('position',base.attributes.position);geo.setAttribute('uv',base.attributes.uv);
@@ -25507,7 +25509,7 @@ const SB_PAL={eu_ant:['#8a7452','#9c8a68','#a99f8a','#b3a992'],eu_ma:['#6f6048',
 let SB_STEIN=null;function sbStein(){if(SB_STEIN)return SB_STEIN;const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');let sd=41;const R=()=>(sd=(sd*16807)%2147483647)/2147483647;
   x.fillStyle='#5c5a55';x.fillRect(0,0,128,128);for(let j=0;j<16;j++){const ox=(j%2)*4;for(let i=-1;i<16;i++){const v=112+R()*70|0;x.fillStyle=`rgb(${v+6},${v+2},${v-6})`;x.fillRect(i*8+ox+R(),j*8+R(),6.2+R(),6.2+R());}}return SB_STEIN=c;}
 function stadtBoden(g){const B=g.userData.boden,key=g.uuid;let t=SBODEN.get(key);if(t)return t;
-  const n=B?B.n:2,N=(n===3?1024:n===2?512:256)>>(GFX.q==='mittel'?1:0),q=B?B.q:g.userData.q||'nord',C=SB_PAL[q]||SB_PAL.eu_ant,cv=document.createElement('canvas');cv.width=cv.height=N;const x=cv.getContext('2d');
+  const n=B?B.n:2,N=(n===3?1024:n===2?512:256)>>(GFX.q==='mittel'||KNAPPG?1:0),q=B?B.q:g.userData.q||'nord',C=SB_PAL[q]||SB_PAL.eu_ant,cv=document.createElement('canvas');cv.width=cv.height=N;const x=cv.getContext('2d');
   let sd=n*977+(B?B.v:1)*131+q.length*7+5;const R=()=>(sd=(sd*16807)%2147483647)/2147483647,pick=a=>a[Math.floor(R()*a.length)],k=N/(2*SB_R),X=u=>(u+SB_R)*k,RD=B?B.RD:.45,hl=B?B.hl:[.088,.054,.041][n-1],m=hl/14;
   const fleck=(cx,cy,r,col,al)=>{x.globalAlpha=al;x.fillStyle=col;x.beginPath();x.ellipse(cx,cy,r,r*(.5+R()*.5),R()*3,0,6.283);x.fill();};
   // Land außen, gestampfte Erde innen
@@ -34383,7 +34385,8 @@ const FR_GER={lad:'Leitern',ram:'Rammbock',tow:'Belagerungsturm'};
 const FRW={ger:{lad:true,ram:true,tow:false},e:0,art:'feld',land:'heimat',wet:'klar',nacht:false,fest:1,v:[null,null],h:[[],[]],s:[4,4],wahl:null,txt:''};
 function freiEl(){let e=$('#frei');if(!e){e=document.createElement('div');e.id='frei';e.hidden=true;document.body.appendChild(e);e.addEventListener('click',freiKlick);}return e;}
 async function freiWelt(e){if(FRW.laedt)return;FRW.laedt=1;try{await freiWelt2(e);}finally{FRW.laedt=0;}}
-async function freiWelt2(e){FRW.e=e;const el=freiEl();el.hidden=false;el.innerHTML='<div class="fin"><h1>Die Zeit wird vorbereitet …</h1></div>';
+async function freiWelt2(e){FRW.e=e;try{for(const t of SBODEN.values()){t.tex.dispose();t.mat.dispose();}SBODEN.clear();}catch(x){}   /* Stadtböden der vorigen Welt freigeben */
+const el=freiEl();el.hidden=false;el.innerHTML='<div class="fin"><h1>Die Zeit wird vorbereitet …</h1></div>';
   try{try{if(KIT_ON)loadKit(e);}catch(x){}if(!e)newGame('rom');else{if(!WORLDS_IDX)await loadWorlds();const f=WORLDS_IDX[e].facs[0].f;if(!prepWorld(e,f,await wjGet(e)))throw new Error('Welt');}}catch(x){console.warn('Freie Schlacht',x);toast('Dieses Zeitalter ließ sich nicht laden.');freiZu();return;}
   try{pkPreload();}catch(x){}try{refreshAdj();for(const f of PLAYABLE)applyPeople(f);applyEpochLook();}catch(x){console.warn('Freie Schlacht Aussehen',x);}
   const V=freiVoelker(),G=V.filter(f=>CINE_EU.includes(facCul(f))).sort((a,b)=>provsOf(b).length-provsOf(a).length);FRW.v=e?[G[0]||V[0],G[1]||V[1]]:['rom','karthago'];S.player=FRW.v[0];FRW.h=FRW.v.map(freiHeer);FRW.txt='';freiBau();for(const q of[900,2500,5000])setTimeout(()=>{if(FREI&&!el.hidden&&!ESCH)freiBau();},q);}
