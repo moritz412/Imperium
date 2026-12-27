@@ -19554,6 +19554,7 @@ const RUL_TRAITS={
 // v455 (27.12.): Belagerung nach dem iPad-Test: Truppen, Rammbock und Leitern stehen vor der Schlacht sofort am Platz, rund um die Stadt. Schützen beschießen die Mauer. Rammbock und Leitern langsamer, das Tor gibt eher nach. Alle Nahkampfreiter können den Keil. Steinbrocken und Kanonenkugeln reißen Löcher in die Formation. Schlachtoberfläche aufgeräumt. Neu in der Freien Schlacht: Burg im Hochmittelalter.
 // v456 (27.12.): Die umkämpfte Stadt ist dicht bebaut: geschlossene Straßenzeilen, Gassen, neue Kirche, Graben mit Böschung, Gärten und Hütten vor den Toren. Lagebericht: Nach der Runde legt der Bote bis zu vier Bildmarken auf die Karte, statt ein Berichtsfenster zu öffnen; antippen fliegt zum Ort.
 // v457 (27.12.): Goldene Wörter: Fachbegriffe wie Ordnung, Umland oder Kriegsmüdigkeit sind golden unterstrichen, antippen erklärt sie in ein bis zwei Sätzen.
+// v458 (27.12.): Kriegsziele: Bei jeder Kriegserklärung wählst du eins von drei Zielen (Ort, Tribut, Macht brechen). Ist es erreicht, bietet der Gegner Frieden an. Auch die KI führt Krieg für ein Ziel und hört eher auf, wenn sie es hat.
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
@@ -23531,12 +23532,26 @@ function noCbPenalty(a,b){const F=S.fac[a];F.badWar=S.turn+NOCB_TURNS;for(const 
   if(a===S.player)addLog(`Krieg ohne Grund gegen ${FACTIONS[b].name}: Alle Reiche trauen dir weniger (−12), und dein Volk murrt (Ordnung −1 für ${NOCB_TURNS} Runden).`,true,'bad');}
 // v213 Wikinger: In den ersten Runden erklärt keine KI dem Spieler neu den Krieg (Szenario-Regel shield)
 function scenShield(){try{const Z=S&&S.scen;if(!Z||Z.over)return false;const r=SCEN[Z.id].rules;return!!(r&&r.shield&&S.turn<Z.t0+r.shield);}catch(e){return false;}}
+/* Kriegsziele (28.12.): Jede Seite führt den Krieg um etwas. d.zg = {Reich: {k,pi,t,ok}}; k: ort (ein bestimmter Ort), tribut (überlegen sein und zahlen lassen), macht (das Reich brechen), abwehr (sich behaupten).
+   Ist das Ziel erreicht, ist dieses Reich zum Frieden bereit, und ein besiegter Computergegner bietet dem Spieler Frieden an. Sonst rechnet aiEval wie bisher. */
+let KZ_AN=true,KZW=null;
+function kzOrte(a,b){return provsOf(b).filter(i=>[...ADJ[i]].some(n=>S.prov[n].owner===a)).sort((x,y)=>(PROV_DEF[y].tax||0)*(1+lvlOf(y)*.1)-(PROV_DEF[x].tax||0)*(1+lvlOf(x)*.1));}
+function kzSetzen(a,b,chain){const d=dip(a,b);if(!KZ_AN||S.scen||a==='horde'||b==='horde'){d.zg=null;return;}const w=KZW&&KZW.a===a&&KZW.b===b?KZW:null;KZW=null;const O=kzOrte(a,b),cb=cbOf(a,b).length>0;
+  const z=w?{k:w.k,pi:w.pi}:chain?{k:'abwehr'}:O.length?{k:'ort',pi:O[0]}:{k:'tribut'};z.t=S.turn;d.zg={[a]:z,[b]:{k:'abwehr',t:S.turn}};}
+function kzOk(f,e){const d=S.dip[dkey(f,e)],z=d&&d.zg&&d.zg[f];if(!z||d.st!=='war')return false;if(z.ok)return true;const st=warScore(f,e),won=(d.won&&d.won[f])||0;
+  const ok=z.k==='ort'?S.prov[z.pi]&&S.prov[z.pi].owner===f:z.k==='tribut'?d.warT>=3&&st>=30:z.k==='macht'?won>=2&&st>=25||st>=60:d.warT>=8&&st>=15;if(ok)z.ok=S.turn;return!!ok;}
+function kzName(z){return!z?'':z.k==='ort'?`${PROV_DEF[z.pi].name} nehmen`:z.k==='tribut'?'Tribut erzwingen':z.k==='macht'?'Ihre Macht brechen':'Den Angriff abwehren';}
+function kzHtml(p,f){const d=dip(p,f),A=d.zg&&d.zg[p],B=d.zg&&d.zg[f];if(d.st!=='war'||!A)return'';return`<p class="vkz"><b>Dein Ziel:</b> ${esc(kzName(A))}${kzOk(p,f)?', <i>erreicht</i>':''}<br><b>Ihr Ziel:</b> ${esc(kzName(B))}${kzOk(f,p)?', <i>erreicht</i>':''}</p>`;}
+function kzWahl(p,f){const O=kzOrte(p,f).slice(0,2),L=O.map(i=>({k:'ort',pi:i,n:`${PROV_DEF[i].name} nehmen`,d:'Fällt der Ort an dich, bieten sie Frieden an.'}));L.push({k:'tribut',n:'Tribut erzwingen',d:'Siege im Feld genügen. Danach bieten sie Gold und Frieden.'},{k:'macht',n:'Ihre Macht brechen',d:'Zwei Orte und klare Überlegenheit. Danach zahlen sie viel.'});return L.slice(0,3);}
+function kzRunde(){if(!KZ_AN||S.mp||S.scen)return;const p=S.player;for(const f of rivals(p)){if(!atWar(p,f)||f==='horde')continue;const d=dip(p,f),z=d.zg&&d.zg[p];if(!z)continue;const war=z.ok;if(!kzOk(p,f)||war)continue;
+    addLog(`Kriegsziel erreicht: ${kzName(z)}. ${NF(f)} ist bereit, über Frieden zu reden.`,true,'good');if(isHumanP(f)||typeof rmKeinFriede==='function'&&rmKeinFriede(f)||S.props.some(q=>q.from===f&&q.to===p&&q.type==='peace'))continue;
+    d.prop=S.turn;const g=S.fac[f].gold||0,k=EPOCH_COST[ep()];S.props.push({from:f,to:p,type:'peace',gold:Math.round(Math.min(g*(z.k==='macht'?.5:z.k==='tribut'?.4:.12),(z.k==='macht'?420:z.k==='tribut'?300:90)*k)),kz:1});}}
 function declareWar(a,b,chain){
   if(b===S.player&&a!==S.player&&scenShield())return;
   const d=dip(a,b);if(d.st==='war')return;if(b===S.player&&!S.mp&&a!=='horde')try{if(grollOf(a)>=GROLL_ON)(S.grollW=S.grollW||{})[a]=S.turn;}catch(e){}
   const wasAlly=d.st==='ally';
   const brokeNap=d.nap>S.turn,hadCb=chain||cbOf(a,b).length>0;
-  d.st='war';d.trade=false;d.trib=null;d.warT=0;d.truce=0;d.acc=0;d.ws={};relAdd(a,b,wasAlly?-60:-30,wasAlly||brokeNap?'Vertragsbruch':hadCb?'Kriegserklärung':'Kriegserklärung ohne Grund');if(wasAlly||brokeNap){trustAdd(a,-20,wasAlly?'Bündnisbruch':'Paktbruch');wgAdd(b,a,'bruch');}
+  d.st='war';d.trade=false;d.trib=null;d.warT=0;d.truce=0;d.acc=0;d.ws={};try{kzSetzen(a,b,chain);}catch(e){console.warn('Kriegsziel',e);}relAdd(a,b,wasAlly?-60:-30,wasAlly||brokeNap?'Vertragsbruch':hadCb?'Kriegserklärung':'Kriegserklärung ohne Grund');if(wasAlly||brokeNap){trustAdd(a,-20,wasAlly?'Bündnisbruch':'Paktbruch');wgAdd(b,a,'bruch');}
   S.cbAgg=S.cbAgg||{};S.cbAgg[b+'<'+a]={t:S.turn,v:wasAlly||brokeNap};for(const c of rivals(b))if(c!==a&&isAlly(c,b))S.cbAgg[c+'<'+a]={t:S.turn,v:false};
   if(!hadCb&&a!=='horde')noCbPenalty(a,b);
   // v284: Nur wer davon betroffen ist, nimmt es übel. Früher sank mit jedem Krieg die Beziehung zu allen Reichen der Welt, auch bei Bündnispflicht
@@ -23554,7 +23569,7 @@ function declareWar(a,b,chain){
   if(!chain){try{coalDef(a,b);garDef(a,b);}catch(e){console.warn('Koalition',e);}gbOnWar(a,b);}
 }
 function makePeace(a,b,t){if(a==='horde'||b==='horde')return;
-  const d=dip(a,b);d.st='peace';d.warT=0;d.truce=10;relAdd(a,b,10,'Friedensschluss');d.won=null;d.ws=null;sepMark(a,b);
+  const d=dip(a,b);d.st='peace';d.warT=0;d.truce=10;relAdd(a,b,10,'Friedensschluss');d.won=null;d.ws=null;d.zg=null;sepMark(a,b);
   if(t&&t.gold){S.fac[t.gold.from].gold-=t.gold.amt;S.fac[t.gold.to].gold+=t.gold.amt;}
   if(t&&t.trib)d.trib={from:t.trib.from,to:t.trib.to,amt:t.trib.amt,t:10};
   addLog(`Frieden zwischen ${FACTIONS[a].name} und ${FACTIONS[b].name}.`,a===S.player||b===S.player,'good');if(a===S.player||b===S.player)try{chronAdd('peace',`Frieden mit ${FACTIONS[a===S.player?b:a].name}`);}catch(e){}
@@ -24324,7 +24339,7 @@ function aiEval(ai,p,type,o={}){
   const d=dip(ai,p),rel=relation(ai,p),ratio=warPower(p)/Math.max(1,warPower(ai));
   if(type==='peace'){
     if(d.warT<2)return{ok:false,why:'Der Krieg hat gerade erst begonnen.'};
-    let sc=rel/20+Math.min(4,d.warT/3)+(ratio-1)*3+(o.gold||0)/80+(o.pay||0)/8-(o.get||0)/6-(o.cede!=null?1.6+0.5*lvlOf(o.cede):0)+(o.give!=null?2.2+0.6*lvlOf(o.give):0)+Math.min(3.5,1.2*((d.won&&d.won[ai])||0))+(o.cong?1.5:0)+Math.max(0,wwOf(ai)-30)/20-warScore(ai,p)/30+wesFrieden(ai,p,o);
+    let sc=rel/20+Math.min(4,d.warT/3)+(ratio-1)*3+(o.gold||0)/80+(o.pay||0)/8-(o.get||0)/6-(o.cede!=null?1.6+0.5*lvlOf(o.cede):0)+(o.give!=null?2.2+0.6*lvlOf(o.give):0)+Math.min(3.5,1.2*((d.won&&d.won[ai])||0))+(o.cong?1.5:0)+Math.max(0,wwOf(ai)-30)/20-warScore(ai,p)/30+wesFrieden(ai,p,o)+(KZ_AN&&d.zg?(kzOk(ai,p)?1.4:0)+(kzOk(p,ai)?1.4:0):0);
     return sc>1?{ok:true,m:sc-1}:{ok:false,m:sc-1,why:warScore(ai,p)>=20?`${FACTIONS[ai].name} liegt im Krieg vorn (Kriegsstand ${warScore(ai,p)}) und verlangt mehr.`:ratio<0.9?`${FACTIONS[ai].name} glaubt, den Krieg zu gewinnen.`:`${FACTIONS[ai].name} will mehr für den Frieden.`};
   }
   if(type==='ally'){
@@ -24394,7 +24409,7 @@ function aiDiplomacy(f){if(f==='horde')return;try{warPendRound(f);}catch(er){con
   for(const e of wars){
     const d=dip(f,e);if(d.warT<4)continue;
     const losing=myP<warPower(e)*0.8;
-    const sated=((d.won&&d.won[f])||0)>=2&&d.warT>=4,wF=clamp(1+wesSum(f,'fr'),.4,1.7);
+    const sated=(((d.won&&d.won[f])||0)>=2||KZ_AN&&kzOk(f,e))&&d.warT>=4,wF=clamp(1+wesSum(f,'fr'),.4,1.7);
     const tired=wwOf(f)>=60&&Math.random()<0.35*wF;if(!(losing||tired||(sated&&Math.random()<0.4*wF)||(d.warT>15&&Math.random()<0.2*wF)))continue;
     if(isHumanP(e)&&!metBy(e,f)){d.st='peace';d.warT=0;d.truce=6;continue;}
     if(isHumanP(e)){if(S.turn-d.prop>=5&&!(e===S.player&&rmKeinFriede(f))){d.prop=S.turn;const wsc=warScore(f,e),g=(losing||wsc<=-30)?Math.min(150+Math.max(0,-wsc),Math.floor(S.fac[f].gold*(wsc<=-50?0.45:0.3))):0;S.props.push({from:f,to:e,type:'peace',gold:g});}}
@@ -30953,7 +30968,7 @@ function orderMove(a,pi){
   }
   {const lk=wikRaidLock(a,pi);if(lk){wikLockModal(a,pi,()=>orderMove(a,pi));return;}}
   const own0=S.prov[pi].owner;
-  if(!atWar(a.f,own0)){const d=dip(a.f,own0);showModal(`<h2>${d.st==='ally'?'Bündnis':'Frieden'} mit ${esc(FACTIONS[own0].name)}</h2><p>Ein Angriff bedeutet Krieg${d.st==='ally'?' und Bündnisbruch':''}. Andere Reiche werden dir danach weniger trauen.</p>${(()=>{const cb=cbOf(a.f,own0);return cb.length?`<p class="note"><b class="okc">Kriegsgrund:</b> ${cb.map(c=>esc(c.n)).join(', ')}</p>`:`<p class="note"><b class="badc">Kein Kriegsgrund:</b> zusätzlich Beziehung −12 zu allen, Ruf −8 und ${NOCB_TURNS} Runden Ordnung −1 im ganzen Reich.</p>`;})()}${d.truce>0?`<p class="note">Waffenstillstand noch ${d.truce} Runden. Solange kannst du keinen Krieg erklären.</p>`:''}`,[{label:'Nicht angreifen',fn:()=>{toast(`${a.name} hält Stellung an der Grenze`);refresh();}},{label:'Diplomatie',fn:()=>openDiplomacy(own0)},...(d.truce>0?[]:[{label:'Krieg erklären',cls:'danger',fn:()=>{declareWar(a.f,own0);AUDIO.sfx('horn');refreshOwnership();refresh();orderMove(a,pi);}}])]);return;}
+  if(!atWar(a.f,own0)){const d=dip(a.f,own0);showModal(`<h2>${d.st==='ally'?'Bündnis':'Frieden'} mit ${esc(FACTIONS[own0].name)}</h2><p>Ein Angriff bedeutet Krieg${d.st==='ally'?' und Bündnisbruch':''}. Andere Reiche werden dir danach weniger trauen.</p>${(()=>{const cb=cbOf(a.f,own0);return cb.length?`<p class="note"><b class="okc">Kriegsgrund:</b> ${cb.map(c=>esc(c.n)).join(', ')}</p>`:`<p class="note"><b class="badc">Kein Kriegsgrund:</b> zusätzlich Beziehung −12 zu allen, Ruf −8 und ${NOCB_TURNS} Runden Ordnung −1 im ganzen Reich.</p>`;})()}${d.truce>0?`<p class="note">Waffenstillstand noch ${d.truce} Runden. Solange kannst du keinen Krieg erklären.</p>`:''}`,[{label:'Nicht angreifen',fn:()=>{toast(`${a.name} hält Stellung an der Grenze`);refresh();}},{label:'Diplomatie',fn:()=>openDiplomacy(own0)},...(d.truce>0?[]:[{label:'Krieg erklären',cls:'danger',fn:()=>{KZW={a:a.f,b:own0,k:'ort',pi};declareWar(a.f,own0);KZW=null;AUDIO.sfx('horn');refreshOwnership();refresh();orderMove(a,pi);}}])]);return;}
   const P=S.prov[pi],cx=startAttackCtx(a,pi),att=cx.res.att,def=cx.res.def,[ot,oc]=oddsText(att/Math.max(1,def));
   const defA=armiesAt(pi);const pct=Math.round(clamp(att/(att+def),0.03,0.97)*100);
   const msN=siegeNeed(a.f,pi,a),sgN=S.sieges&&S.sieges[pi]&&S.sieges[pi].f===a.f?S.sieges[pi].t:0;
@@ -30986,7 +31001,7 @@ function endTurn(){try{if(KIT_ON&&S&&ep()<4&&S.epochTurn!=null&&S.turn>=S.epochT
   for(const f of PLAYABLE)if(f!==S.player){aiDiplomacy(f);aiFaction(f);}
   try{nemesisRound();}catch(e){console.warn('Erzfeind',e);}
   processPending(()=>{
-    newRound();advanceGoals();refreshOwnership();refresh();save(KEY_AUTO);cloudSave('auto');busy=false;
+    newRound();try{kzRunde();}catch(e){console.warn('Kriegsziel',e);}advanceGoals();refreshOwnership();refresh();save(KEY_AUTO);cloudSave('auto');busy=false;
     if(Object.keys(S.fac[S.player].tech).length>techs0)setTimeout(()=>AUDIO.sfx('tech'),700);
     if(S.over){showDefeat();return;}
     const gl=ownDiff(S.player),epT=!!S.epochNews;if(epT)EP_MINE=S.log.slice(before).filter(e=>e.p);
@@ -36025,7 +36040,7 @@ function vszZeigen(f,msg){const D=$('#dialog'),p=S.player,d=dip(p,f),rel=relatio
   const spr=msg?msg.t:TI&&TI.geg?TI.geg:kt?dipSpruch(f,rel,fp/Math.max(1,mp),d,parts):'Kein Bote hat dieses Land je erreicht.',kr=d.st==='war'?warScore(p,f):0,macht=fp>mp*1.5?'deutlich stärker als du':fp>mp*1.1?'etwas stärker als du':fp>mp*.9?'so stark wie du':fp>mp*.6?'etwas schwächer als du':'deutlich schwächer als du';
   const html=`<div class="szbg" style="background-image:url('${weltBg(heroImg('ev_thron',f,true)||evImg('thron','d'))}');background-position:50% 30%"></div><div class="szv" style="background:linear-gradient(90deg,#0d0a07d0,#0d0a07a8 30%,#0d0a07e0 60%,#0d0a07ea)"></div>
    <div class="vhe"><div class="vbi" style="--f:${esc(FACTIONS[f].color)}">${herrscherBild(f)}${R&&R.sex==='m'?`<span class="crest" style="${cst(f)}"></span>`:''}</div><h1>${R?esc(R.n):esc(mainTitle(f))}</h1><p class="vla"><b>${esc(FACTIONS[f].name)}</b> · <span style="color:${w[1]}">${nem?'Erzfeind':w[0]}</span></p>${wesHtml(f)}
-    <p class="szm">${provsOf(f).length} ${provsOf(f).length===1?'Ort':'Orte'}, ${macht}${st.length?`<br>${st.map(esc).join(' · ')}`:''}</p>${d.st==='war'?`<p class="vkr">Im Krieg bist du ${esc(warScoreTxt(kr))}.</p>`:''}
+    <p class="szm">${provsOf(f).length} ${provsOf(f).length===1?'Ort':'Orte'}, ${macht}${st.length?`<br>${st.map(esc).join(' · ')}`:''}</p>${d.st==='war'?`<p class="vkr">Im Krieg bist du ${esc(warScoreTxt(kr))}.</p>${kzHtml(p,f)}`:''}
     <div class="vbz"><div><i style="left:${Math.round((clamp(rel,-100,100)+100)/2)}%"></i></div><p>${S3.map(([l,v])=>`<span class="${v<0?'n':'p'}">${esc(l)}</span>`).join('')||'<span>Ihr kennt euch kaum.</span>'}</p></div></div>
    <div class="vmi"><q class="${msg?(msg.ok===false?'nein':msg.ok?'ja':''):''}">${esc(spr)}</q><div class="vtisch"></div>${tisch?'':`<div class="vleer"><p>${nem?'Mit dem Erzfeind gibt es keinen Vertrag, solange einer von euch steht.':'Zu weit entfernt. Gesandte brauchen eine gemeinsame Grenze, denselben Kontinent oder ab der Frühen Neuzeit zwei Häfen.'}</p></div>`}</div>
    <nav class="vre">${X.map((x,i)=>`<button data-vx="${i}" class="${x.zu?'zu':''}${/^(war|embargo|un)/.test(x.a)?' hart':''}" title="${esc([x.t,x.s,x.e].filter(Boolean).join(' · '))}"><i class="vic">${SIEG(x.i)}</i><b>${esc(x.n)}</b></button>`).join('')}<button data-vk="karte"><i class="vic">${SIEG('karte')}</i><b>Auf der Karte</b></button><button data-vk="mehr"><i class="vic">${SIEG('hos')}</i><b>Haus und Ruf</b></button></nav>`;
@@ -36035,8 +36050,8 @@ function vszZeigen(f,msg){const D=$('#dialog'),p=S.player,d=dip(p,f),rel=relatio
       new MutationObserver(()=>{if(b.querySelector('.tib'))mal();}).observe(b,{childList:true});mal();}finally{VSZ.bau=0;}}
   const frage=x=>{const heiss=/^(war|embargo|unally|ungar)$/.test(x.a);const N=FACTIONS[f].name,los=()=>{SZ.weg();dipAction(f,x.a);};
     const txt=[x.s,x.e].filter(Boolean).join('. ')+(x.a==='war'?(cb.length?` Kriegsgrund: ${cb.map(c=>c.n).join(', ')}.`:' Du hast keinen Kriegsgrund: Alle Reiche nehmen dir das übel, dein Ruf und die Ordnung im Land leiden.')+(d.nap>S.turn?' Du brichst damit den Nichtangriffspakt.':''):'');
-    const o=document.createElement('div');o.className='vfr';o.innerHTML=`<div class="szg"><i class="vic">${SIEG(x.i)}</i><h2>${esc(x.t.length<46?x.t:x.n)}</h2><p>${esc(txt||(x.zu?'Das geht gerade nicht.':x.t))}</p><div>${x.zu?'':`<button class="szc${heiss?' rot':''}" data-ja>${heiss?x.n:'So machen'}</button>`}<button class="stl" data-nein>${x.zu?'Verstanden':'Lieber nicht'}</button></div></div>`;SZ.el.appendChild(o);
-    o.onclick=e=>{e.stopPropagation();if(e.target.closest('[data-ja]')){o.remove();los();}else if(e.target===o||e.target.closest('[data-nein]')){AUDIO.sfx('click');o.remove();}};};
+    const KL=x.a==='war'&&!x.zu&&KZ_AN&&!S.scen&&!S.mp?kzWahl(p,f):null;let kz=0;const o=document.createElement('div');o.className='vfr';o.innerHTML=`<div class="szg${KL?' breit':''}"><i class="vic">${SIEG(x.i)}</i><h2>${esc(x.t.length<46?x.t:x.n)}</h2><p>${esc(txt||(x.zu?'Das geht gerade nicht.':x.t))}</p>${KL?`<h3>Worum geht es dir?</h3><div class="kzw">${KL.map((k,i)=>`<button data-kz="${i}" class="${i?'':'an'}"><b>${esc(k.n)}</b><small>${esc(k.d)}</small></button>`).join('')}</div>`:''}<div>${x.zu?'':`<button class="szc${heiss?' rot':''}" data-ja>${heiss?x.n:'So machen'}</button>`}<button class="stl" data-nein>${x.zu?'Verstanden':'Lieber nicht'}</button></div></div>`;SZ.el.appendChild(o);
+    o.onclick=e=>{e.stopPropagation();const kb=e.target.closest('[data-kz]');if(kb){kz=+kb.dataset.kz;o.querySelectorAll('[data-kz]').forEach(q=>q.classList.toggle('an',q===kb));AUDIO.sfx('click');return;}if(e.target.closest('[data-ja]')){if(KL)KZW={a:p,b:f,k:KL[kz].k,pi:KL[kz].pi};o.remove();los();KZW=null;}else if(e.target===o||e.target.closest('[data-nein]')){AUDIO.sfx('click');o.remove();}};};
   SZ.el.querySelectorAll('[data-vx]').forEach(b=>b.onclick=e=>{e.stopPropagation();AUDIO.sfx('click');frage(X[+b.dataset.vx]);});
   SZ.el.querySelectorAll('[data-vk]').forEach(b=>b.onclick=e=>{e.stopPropagation();AUDIO.sfx('click');if(b.dataset.vk==='karte'){SZ.weg();szDip(f);return;}VSZ.alt=1;SZ.weg();try{openDiplomacy(f);}finally{VSZ.alt=0;}});}
 {const _o=openDiplomacy;openDiplomacy=function(f,msg){const neu=!VSZ.alt&&vszAn()&&!(typeof isHuman==='function'&&isHuman(f)&&S.mp);const r=_o.apply(this,arguments);if(neu)try{vszZeigen(f,msg);}catch(e){console.warn('Verhandlungstisch',e);$('#modal').hidden=false;}return r;};}
@@ -36053,7 +36068,7 @@ function vszZeigen(f,msg){const D=$('#dialog'),p=S.player,d=dip(p,f),rel=relatio
 .vwahl{background:linear-gradient(#241b12,#17110b)!important;position:absolute;inset:0 0 72px;z-index:4;padding:16px 18px;display:flex;flex-direction:column}.vwahl header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}#szene .vzu{width:44px;height:44px;display:grid;place-items:center;font:20px/1 sans-serif;color:#e9c277}.vwahl>div{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px 10px;align-content:start;scrollbar-width:none}#szene .vwahl>div button{display:grid;grid-template-columns:58px 1fr;gap:12px;align-items:center;padding:8px;border-radius:10px;min-height:74px}#szene .vwahl>div button:active{background:#e9c27722}.vwahl b{display:block;font:700 17.5px/1.1 Alegreya,serif}.vwahl small{display:block;font-size:14.5px;line-height:1.2;color:#cbbd9f;margin-top:3px}
 .vre{position:absolute;right:var(--r);top:78px;bottom:max(18px,env(safe-area-inset-bottom));width:124px;display:flex;flex-direction:column;gap:4px;justify-content:center;overflow:hidden}#szene .vre button{text-align:center;padding:3px 0;min-height:0}.vre .vic{width:54px!important;height:54px!important;margin:0 auto 4px}.vre b{display:block;font:700 15.5px/1.1 Alegreya,serif;text-shadow:0 1px 4px #000}#szene .vre .zu{opacity:.42}#szene .vre .hart b{color:#f0b59c}
 .vwu{font-size:17px;color:#e9c277;margin-top:-6px!important}.vleer{flex:1;display:grid;place-items:center;text-align:center}.vleer p{max-width:460px;font-size:20px;color:#e9d9b6}
-.vfr{position:absolute;inset:0;z-index:9;background:#0a0806b0;display:grid;place-items:center}.vfr>div{width:min(470px,80vw);padding:26px 28px 20px;text-align:center}.vfr .vic{margin:0 auto 12px}.vfr p{font-size:18px;color:#e2d5b8;margin:10px 0 18px!important}.vfr>div>div{display:grid;gap:4px;justify-items:center}#szene .szc.rot{background:linear-gradient(#b4553a,#7d3322);color:#fdeee0;box-shadow:inset 0 1px 0 #ffb99a88,0 6px 18px #0007}
+.vfr{position:absolute;inset:0;z-index:9;background:#0a0806b0;display:grid;place-items:center}.vfr>div{width:min(470px,80vw);padding:26px 28px 20px;text-align:center}.vfr .vic{margin:0 auto 12px}.vfr p{font-size:18px;color:#e2d5b8;margin:10px 0 18px!important}.vfr>div>div{display:grid;gap:4px;justify-items:center}.vfr>div.breit{width:min(760px,88vw)}.vfr>div>.kzw{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 20px;align-items:stretch}#szene .kzw button{width:100%;min-height:104px;padding:14px 12px;border-radius:10px;border:1px solid #8a6a3866;background:#ffffff0a;text-align:center}#szene .kzw button.an{border-color:#ffdf9a;box-shadow:0 0 0 2px #ffdf9a;background:#e9c2771c}.kzw b{display:block;font:700 19px/1.1 Alegreya,serif;color:#f3ead6}.kzw small{display:block;margin-top:6px;font-size:15.5px;line-height:1.22;color:#cbbd9f}.vkz{margin-top:8px!important;font-size:16.5px;line-height:1.35;color:#d9c9a6}.vkz b{color:#e9c277;font-weight:700}.vkz i{color:#a5cf80;font-style:normal}#szene .szc.rot{background:linear-gradient(#b4553a,#7d3322);color:#fdeee0;box-shadow:inset 0 1px 0 #ffb99a88,0 6px 18px #0007}
 @media (max-height:740px){.vre .vic{width:46px!important;height:46px!important}.vre b{font-size:14.5px}.vsi{min-height:98px}.vmi>q{min-height:60px}}`;document.head.appendChild(st);}
 /* ===================== Startbildschirm (v304): Bild über die ganze Fläche, links Titel und eine Spalte aus Symbolen mit Namen, keine Kästen ===================== */
 {const st=document.createElement('style');st.textContent=`@media (min-width:740px) and (min-height:600px){

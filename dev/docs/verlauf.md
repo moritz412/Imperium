@@ -681,3 +681,8 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 - Stadt dicht bebaut (Teil 1), Lagebericht. Smoke 4/4, Welt 7/7, Front 7/7, Orte 20/20, Sturm 7/7, Burg 19/19, Freie Burg 7/7, Leiste 13/13, Bote 7/7, Wesen 21/21 (GitHub-Rechner). Echtes iPad nicht getestet.
 ## v457
 - Goldene Wörter. Smoke 4/4, Leiste 13/13, Gold 5/5 (GitHub-Rechner). Echtes iPad nicht getestet.
+
+## v458 (28.12.) Kriegsziele
+Bei der Kriegserklärung wählt der Spieler eins von drei Zielen (Ort nehmen, Tribut erzwingen, Macht brechen). Ist es erreicht, bietet der Gegner Frieden an. Die KI setzt sich ebenfalls Ziele (`kzSetzen`, `kzOk`, `kzRunde`, Schalter `KZ_AN`).
+Messung KI gegen KI, 6 Saaten, 50 Runden, ohne → mit: Kriege je 10 Runden 10,6 → 11,0; Frieden 13,4 → 15,1; Reiche am Ende 37,8 → 37,8; Angriffe auf Rom 8,3 → 5,7. Kleine Stichprobe.
+Tests: kz_t 6/6, smoke, welt_t 7/7, wesen_t 21/21, leiste_t 13/13, tisch_t 12/12, geheim_t 16/16. Echtes iPad nicht getestet.
