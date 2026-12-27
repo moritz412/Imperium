@@ -1,0 +1,3 @@
+TEIL 1 fertig in Commit 6c800df (ag-stadt2, nacht-schlacht bis c7bf568 eingearbeitet, Konflikt an der Figurenhöhe gelöst). Dateien: dev/proto/schlacht_spiel.html, stadt.js, haus.js, haus_antike.js, dev/tools/sync_stadt.py, dev/tests/stadt_t.js, orte_t.js.
+Tests auf GitHub: chkf ok, front_t 7/7, orte_t 20/20, festung_t 14/14, stadt_t alle grün (11 Städte: keine Häuser auf Wegen, alle Wege zu Markt und Orten frei), 32 KI-Schlachten alle zu Ende. Echtes iPad nicht getestet.
+Zahlen Blick auf den Markt (vorher/nachher): Mittelalter 1,71/1,84 Mio. Dreiecke, 328/338 Aufrufe, Grafikspeicher 364/372 MB; Antike 1,44/1,54 Mio., 322/320 Aufrufe, 313/318 MB (1000x640, Stufe mittel, Software-Grafik).
