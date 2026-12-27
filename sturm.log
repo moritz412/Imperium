@@ -1,0 +1,10 @@
+[{"i":0,"n":"Krieger I","fern":false,"reit":false,"art":false,"f":[]},{"i":1,"n":"Miliz","fern":false,"reit":false,"art":false,"f":[]},{"i":2,"n":"Krieger II","fern":false,"reit":false,"art":false,"f":[]},{"i":3,"n":"Schwertkämpfer","fern":false,"reit":false,"art":false,"f":[]},{"i":4,"n":"Plänkler","fern":true,"reit":false,"art":false,"f":[]},{"i":5,"n":"Adlige Reiter","fern":false,"reit":true,"art":false,"f":["keil"]}]
+PASS Nahkampfreiter haben den Keil  [["Adlige Reiter",["keil"]]]
+PASS Aufstellung: Truppe steht sofort am neuen Platz  {"a":[-10.000979483127594,-49.991733169555665],"s":[60,-60],"m":[59.99551438317527,-59.99298710022996],"d":0.008324753538869818}
+PASS Aufstellung hinter der Stadt möglich  [9.798704223218865e-15,142,0.007921889512009405,141.98767622687163]
+PASS Rammbock, Leitern und Schützen vorher zugeteilt  {"tor":true,"leiter":true,"fern":true,"art":null,"p":[["Krieger I",null,null,true],["Miliz",null,null,true],["Plänkler",null,null,true]]}
+ABBRUCH page.evaluate: TypeError: Cannot read properties of undefined (reading 'zeig')
+    at heb (http://localhost:8772/dev/proto/schlacht_spiel.html?g=mittel&gel=plain&klima=gemaessigt&mauer=2,2,stein,0,sturm&ring=3&orte=1&saat=5:7481:87)
+    at WA.neu (http://localhost:8772/dev/proto/schlacht_spiel.html?g=mittel&gel=plain&klima=gemaessigt&mauer=2,2,stein,0,sturm&ring=3&orte=1&saat=5:7555:121)
+    at wandOffen (http://localhost:8772/dev/proto/schlacht_spiel.html?g=mittel&gel=plain&klima=gemaessigt&mau
+ENDE 1 nach 25 s
