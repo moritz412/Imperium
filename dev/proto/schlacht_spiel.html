@@ -8095,6 +8095,7 @@ return{
   get units(){return U;},get gefallen(){return gefallen.slice();},get ergebnis(){return ergebnis;},get fps(){return fpsLog;},
   get orte(){return ORTE?ORTE.stand:null;},
   get punkt(){return PK?{x:PK.x,z:PK.z,r:PK.r,seite:PK.seite,zeit:PK.zeit,uhr:PK.uhr,a:PK.a,d:PK.d,fertig:PK.fertig,ring:!!PK.ring}:null;},
+  get _vorst(){return VORST;},_rg:(x,z)=>{RI.at(x,z);return[_wgs,_wgd,_wgr,_wgt];},_gas:(a,b,c,d)=>RI.gasse(a,b,c,d)?[_fx,_fz]:null,
   get tris(){return KIT.map(k=>k.tris);},_wz:(a,b,c,d,p)=>{let x=c,z=d;if(WA&&wandZiel(a,b,c,d,true)){x=_fx;z=_fz;}const l=Math.hypot(x-a,z-b)||1e-6,k=Math.min(1,1/l);let n=a+(x-a)*k,m=b+(z-b)*k;if(wandPush(n,m,.5,true)){n=_hx;m=_hz;}return[n,m];},get _ri(){return RI;},get _tritt(){return TRITT;},_wehrB(i,q){return wehrBefehl(i,q);},get nachbild(){return NACHB;},get spiegel(){return SPIEGEL;},get sonne(){return SD;},get licht(){return LAGE;},get _gl(){return renderer;},_wd(x,z){return wandD(z,x).toFixed(1);},_stB(i,q){return sturmBefehl(i,q);},_innen(u){return wandInnen(u.cz,u.cx);},get _wa(){return WA;},get _veg(){return{N:NEARGEO,S:VEGGEO.stein,A:atlas,T:THREE};},get zaehler(){return zaehler;},
   get zeichnen(){return{aufrufe:renderer.info.render.calls,dreiecke:renderer.info.render.triangles,geometrien:renderer.info.memory.geometries,texturen:renderer.info.memory.textures};},
   stirb(id){sterbeDir(id,0,1,U.find(v=>v.side!==sSide[id]),false);},   /* nur für Bilder und Tests */
