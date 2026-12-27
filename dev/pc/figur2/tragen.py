@@ -16,7 +16,7 @@ def schild(s, off, nor, hoch=(0, .05, 1), hub=(.012, .010, .014)):
     B = B * .6 + np.eye(3) * .4; p = br + lok(B, off) + np.stack([hub[0] * t, -hub[1] * t, hub[2] * h2], 1)
     N = N_(np.stack([nor[0] + .05 * t, np.full(n, nor[1]), nor[2] + .03 * h2], 1)); L = N_(np.stack([hoch[0] + .035 * t, hoch[1] + .02 * h2, np.full(n, hoch[2])], 1)); R = np.stack([rahmen(a, b) for a, b in zip(N, L)]) @ R0S.T; s.handrot('Left', p, R, (.45, .55, .15))
 def klinge(s):   # Gang: Arm pendelt wenig, Klinge steht fest zur Hand, schräg nach vorn unten
-    n = s.n; t = takt(s); s.frei('Right', .15 * t, .20); H = s.H['Right']; p = s.X[:, s.ix['RightHand']] + s.G[:, s.ix['RightHand']] @ H.off; an = np.array(s.D[s.art]['an']); a = N_(np.stack([np.full(n, -.05), np.full(n, -.80), -.60 + .16 * t], 1))
+    n = s.n; t = takt(s) if s.gang else np.zeros(s.n); s.frei('Right', .15 * t, .20); H = s.H['Right']; p = s.X[:, s.ix['RightHand']] + s.G[:, s.ix['RightHand']] @ H.off; an = np.array(s.D[s.art]['an']); a = N_(np.stack([np.full(n, -.05), np.full(n, -.80), -.60 + .16 * t], 1))
     G = s.G[:, s.ix['RightHand']]; w = G @ an; q = np.cross(w, a); s.L.setze('Right', s.X[:, s.ix['RightForeArm']], s.X[:, s.ix['RightHand']], aa(N_(q), np.arctan2(np.linalg.norm(q, axis=1), dot(w, a))).as_matrix() @ G, 48)
 def pike(s, art, stoss=None):
     n = s.n; w = np.arange(n) / n * 2 * np.pi; st = np.zeros(n) if stoss is None else stoss; zwei = art == 'pike'
@@ -71,7 +71,7 @@ def alle(F, K, D, art):
                 elif art == 'sarissa' and n in ('gehen_sarissa', 'sarissa_bereit', 'sarissa_stoss') + VOR: schild(s, (.17, -.33, -.10), (.25, -.96, 0), (0, .05, 1)); t = 1
                 elif n in RUHE: schild(s, (.20, -.285, -.26), (.45, -.89, -.04), (.02, .04, 1)); t = 1
                 elif n == 'stehen_bereit': schild(s, (.15, -.33, -.17), (.22, -.97, 0), (0, .04, 1)); t = 1
-            if art in KLINGEN and n in MARSCH: klinge(s); t = 1
+            if art in KLINGEN and n in MARSCH + ('stehen', 'stehen_b', 'umsehen'): klinge(s); t = 1
         if t: s.L.fertig(); r.append(n)
     kn = {}
     for S, n, ges, rad, psi, mi in s.L.st: kn[(S, n)] = int(ges)
