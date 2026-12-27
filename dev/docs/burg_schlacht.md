@@ -36,3 +36,55 @@ Der Maßstab bleibt 1:1.
 
 Nur der **nächste** Hof ist angreifbar (Tor, Leitern, Uhr). 15 s allein im Hof, höchstens zwei Einheiten je Seite. Danach zählt der nächste Ring.
 Nach der Kernburg, oder wenn alle Verteidiger geflohen sind, folgt das Finale am Bergfried.
+
+## Umsetzung (27.12.2026)
+
+Alles in `dev/proto/schlacht_spiel.html`, überall mit `BU` zu finden: Teil 1 (Lage, Sperrflächen, Wege) vor `const WA`, Teil 2 (Höfe, Führung, Finale) vor `befehl`, Teil 3 (Aussehen) vor `STADTWAND`.
+Das Burgmodell ist eine Kopie von `burg.js`. **Nach jeder Änderung an `burg.js`:** `python3 dev/proto/burg_einsetzen.py`.
+
+- **Zutritt:** Höchstens zwei Einheiten je Seite im umkämpften Hof. Beim Spieler wartet die dritte vor dem Hof, ein Satz sagt warum. Gegen Verteidiger, die herausgefallen sind, kämpfen alle.
+- **Tore:** Verteidiger gehen durch die Tore hinter sich, nicht durch das umkämpfte.
+- **Finale:** beginnt nach dem letzten Hof, oder wenn die Besatzung geflohen oder auf einen kleinen Rest geschmolzen ist. Sind weniger als drei Mann übrig, steht der Turm leer und die Burg fällt sofort.
+- **Zeitende:** Die Burg hält.
+- **Abweichungen von `regeln_belagerung.md`:** kein Aufschlag von 25 % auf die Reichweite (es gilt der vorhandene Höhenbonus). Zinnen decken zu 66 statt 50 %. Das Dach des Rammbocks hält 45 % der Geschosse ab. Verstärkung der Belagerer kommt immer von hinten, die der Burg im letzten Hof an.
+  Der Computer als Belagerer bricht ab, wenn weniger als 22 % seiner Männer übrig sind.
+
+## Felder für die Freie Schlacht und die Kampagne
+
+```js
+gelaende.burg = {            // Kurzform: 1 oder 2
+  stufe: 1,                  // 1 = kleine Burg (ein Hof), 2 = volle Burg (Zwinger, Vorburg, Kernburg)
+  seite: 1,                  // wer verteidigt: 1 = Gegner, 0 = Spieler
+  saat: 7,                   // Form der Burg (fehlt: aus gelaende.saat)
+  schaden: 0,                // Vorschaden 0 bis 1, ab 0,75 ist das äußere Tor schon offen
+  vorrat: 3,                 // Runden, die die Burg noch aushält (ab 2 ein Grund zum Ausharren)
+  entsatz: false,            // eigenes Heer kann in der nächsten Runde kommen
+  pluendert: false           // Computer als Belagerer legt Feuer statt zu stürmen
+}
+```
+
+`gelaende.mauer` braucht es nicht, `mauer.geraet` (`ram`, `lad`) wird beachtet. `fluss`, `orte` und `fest` wirken nicht. Epoche ist immer Hochmittelalter.
+Aufstellung: Die Plätze der Besatzung setzt die Schlacht selbst, die Belagerer werden auf die Hochfläche geschoben.
+**Größe:** Belagerer 5 bis 7 Einheiten zu Fuß und 2 Schützen. Besatzung klein 2 Nahkampf, 2 Schützen, Feldherr. Voll 4 Nahkampf, 1 Schützen, Feldherr. Reiter und Geschütze der Besatzung haben kaum Platz.
+
+Ergebnis: `ergebnisDaten().burg = {hof, von, ergebnis: {wahl: 'abzug'|'feuer'|'sturm'|'leer', turm, gefallen, gefangen, entkommen, schaden, abgelehnt}}`, je Einheit zusätzlich `gefangen`.
+Bei `schaden: true` zählt die Burg eine Stufe niedriger, bis sie repariert ist (Kampagne, nicht eingebaut).
+
+Testseite: `schlacht_spiel.html?gel=plain&klima=gemaessigt&burg=1|2`, dazu `&vert=1` (Spieler verteidigt), `&bsaat=`, `&schaden=`.
+
+## Messung (27.12.2026)
+
+Computer gegen Computer, reiner Rechenlauf des Schlachtkerns in Node (Anzeige durch Attrappen ersetzt, 20 Schritte je Sekunde, gesäter Zufall, eine Burgform `saat=1`). Wenige Schlachten, also nur ein grober Anhalt.
+
+| Fall | Männer (Belagerer / Burg) | Siege der Belagerer | Dauer (Median, Spanne) |
+| --- | --- | --- | --- |
+| Kleine Burg | 286 / 166 | 10 von 10 (im Lauf davor 6 von 8) | 5:35 (3:54 bis 8:07) |
+| Volle Burg | 366 / 213 | 5 von 10 (im Lauf davor 3 von 8) | 7:31 (5:18 bis 9:51) |
+| Volle Burg, Besatzung um ein Viertel geschwächt | 366 / 213 | 6 von 6 | 6:06 (5:11 bis 6:53) |
+| Kleine Burg, Spielerseite verteidigt | 286 / 166 | 2 von 4 | 3:22 (2:32 bis 4:22) |
+
+In keinem Lauf stand ein Mann in Mauer oder Fels (sekündlich geprüft, Männer auf dem Wehrgang ausgenommen).
+Burgformen: volle Burg `saat` 1 bis 48 und kleine 1 bis 48 auf durchgehende Wege geprüft.
+
+Grafik (Stufe Mittel, Software-Rendering, dieselbe Szene mit und ohne Burggruppe, Schatten mitgezählt): kleine Burg +30 Zeichenaufrufe und +239.000 Dreiecke, volle Burg +38 und +368.000.
+Bilder je Sekunde und das echte iPad sind nicht getestet.
