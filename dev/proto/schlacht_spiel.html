@@ -2442,9 +2442,9 @@ if(!LICHT_ALT){
       if(JZ===2)set({sc:[1,.65,.34],sat:.96,hi:[1.09,1,.84],bel:1.18});else if(JZ===3)set({sc:[1,.72,.52],si:2.3,sat:.80,k:.27,hi:[1.04,1,.94]});
     }
     if(GKL==='wueste')set({bel:L.bel*.94,k:L.k+.04,sat:L.sat-.04,hi:mix3(L.hi,[1.06,1,.90],.5)});
-    else if(GKL==='schnee')set({sh:[.85,.95,1.15],hi:mix3(L.hi,[1,1,1],.7),sat:Math.min(L.sat,.80),k:Math.min(L.k,.30)});
+    else if(GKL==='schnee')set({sh:[.92,.975,1.075],hi:mix3(L.hi,[1.01,1,.985],.7),sat:Math.min(L.sat,.80),k:Math.min(L.k,.30)});
     else if(GKL==='wald'||GKL==='gemaessigt')set({sat:L.sat-.02});
-    if(WET==='regen')set({sc:mix3(L.sc,[.78,.84,.92],.75),si:L.si*.30,he:.82,bel:1.0,sat:.66,k:.44,sp:.035,sh:[.90,.97,1.07],hi:[.97,1,1.035]});
+    if(WET==='regen')set({sc:mix3(L.sc,[.78,.84,.92],.75),si:L.si*.30,he:.92,bel:1.2,sat:.74,k:.38,sp:.018,sh:[.90,.97,1.07],hi:[.97,1,1.035]});
     else if(WET==='nebel')set({sc:mix3(L.sc,[.9,.9,.9],.7),si:L.si*.36,he:1.0,bel:1.04,sat:.70,k:.16,sp:-.025,sh:[.96,.99,1.04],hi:[1,1,1]});
     else if(WET==='schnee')set({sc:mix3(L.sc,[.86,.9,.96],.7),si:L.si*.55,he:.92,bel:1.08,sat:.74,k:.26,sh:[.87,.96,1.13],hi:[.99,1,1.02]});
     else if(WET==='hitze')set({sc:mix3(L.sc,[1,.90,.70],.5),si:L.si*1.04,bel:L.bel*.97,sat:L.sat-.05,k:L.k+.03,hi:[1.05,1,.90]});
