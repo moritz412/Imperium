@@ -52,6 +52,7 @@
 - Besondere Orte: Flut, abziehendes Lager, Vorhof als Falle: Ideen aus der Recherche zu Südostasien, der Steppe und China.
 
 ## Zuletzt erledigt
+- **v452 (erledigt):** Viertel für Rom eingeschaltet (VQ_SCHALTER), Stadtseite stzVq, Kartenstädte aus ag-karte. viertel_t 31 Prüfungen bestanden, die letzte (Konsolenfehler) wegen Zeitlimit nicht getestet. Echtes iPad nicht getestet.
 - **v451 (erledigt):** Effekte neu, 2,5 statt 43 KB Hochladen je Bild (Cloud-Messung), Regeln unverändert. Echtes iPad nicht getestet.
 - **v450 (erledigt):** Neue Mauer, Tore und Türme im Mittelalter (rund 84.000 Dreiecke und 5 Zeichenaufrufe mehr im Torblick, Cloud). Echtes iPad nicht getestet.
 - **v449 (erledigt):** Licht je Lage (review_2712, Maßnahmen A bis C) ohne zusätzlichen Durchlauf. Schlüsselorte: Vorteil nur für den Eroberer, gemessen 35 von 48 Siegen mit Orten gegen 36 von 48 ohne; in der Kampagne noch aus. Karte merkt sich gesenkte Auflösung nicht mehr dauerhaft. Echtes iPad nicht getestet.

@@ -666,4 +666,5 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 ## v450
 - Neue Mauer, Tore und Türme im Mittelalter (rund 84.000 Dreiecke und 5 Zeichenaufrufe mehr im Torblick, Cloud). Echtes iPad nicht getestet.
 ## v451
-- Effekte neu, 2,5 statt 43 KB Hochladen je Bild (Cloud-Messung), Regeln unverändert. Echtes iPad nicht getestet.
+- Effekte neu, 2,5 statt 43 KB Hochladen je Bild (Cloud-Messung), Regeln unverändert. Echtes iPad nicht getestet.## v452
+- Viertel für Rom auf der Stadtseite, Kartenstädte feiner. viertel_t: 31 Prüfungen bestanden, die letzte (Konsolenfehler am Ende) wegen Zeitlimit nicht getestet. Echtes iPad nicht getestet.
