@@ -668,3 +668,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 ## v451
 - Effekte neu, 2,5 statt 43 KB Hochladen je Bild (Cloud-Messung), Regeln unverändert. Echtes iPad nicht getestet.## v452
 - Viertel für Rom auf der Stadtseite, Kartenstädte feiner. viertel_t: 31 Prüfungen bestanden, die letzte (Konsolenfehler am Ende) wegen Zeitlimit nicht getestet. Echtes iPad nicht getestet.
+
+## v453
+- Stundenglas (uhrPunkt, UHR_P: höchstens zwei Punkte je Runde), Animation aus ag-anim (Fußgleiten Gehen 20,0 auf 0,1 cm je Schritt), Startmenü-Blitzer behoben. Tode, Pike, Kamel und Elefant im Spiel noch nicht angesehen. Echtes iPad nicht getestet.
