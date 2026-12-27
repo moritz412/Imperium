@@ -52,6 +52,7 @@
 - Besondere Orte: Flut, abziehendes Lager, Vorhof als Falle: Ideen aus der Recherche zu Südostasien, der Steppe und China.
 
 ## Zuletzt erledigt
+- **v447 (erledigt):** iPad verlor in Schlachten den Grafikspeicher (Stadt, und beim Eintreffen der Geschütze): Cloud-Messung mit iPad-Kennung Renderpuffer 179 auf 115 MB, Zeichenflächen 151 auf 70 MB, Figurenbilder frei, Geschütze treffen ohne Speichersprung ein. Echtes iPad nicht getestet.
 - **v446 (erledigt):** Stadtseite zeigt Stände und größtes Problem (Baukonzept Schritt 1, Teil 1). Vorschau vor dem Bau folgt mit den Viertel-Regeln.
 - **v445 (erledigt):** Häuser aus Bauteilen (HAUS, proto/haus.js, tools/sync_haus.py) in der umkämpften Stadt des Mittelalters, Musterhäuser als Instanzen, Kirchen neu; Vergleich alt über ?haus=alt.
 

@@ -2136,6 +2136,7 @@ const AS=OPT.assets||'';
 const ZL=[];   // alle Zuhörer außerhalb von #esch, damit sie beim Abbau wieder verschwinden
 function lis(el,t,f,o){el.addEventListener(t,f,o);ZL.push(()=>el.removeEventListener(t,f,o));}
 const HANDY=/iPhone|iPod/.test(navigator.userAgent)||/Android.*Mobile/.test(navigator.userAgent);   // Telefone haben sehr wenig Speicher je Seite (27.12.: Absturz beim Schlachtstart)
+const KNAPP=HANDY||(navigator.maxTouchPoints>1&&/Macintosh|iPad/.test(navigator.userAgent));   // auch das iPad verliert bei voller Pixeldichte den Grafikspeicher (27.12., mittelalterliche Stadt): Bilder nach dem Hochladen freigeben, Kantenglättung des Nachbilds zweifach statt vierfach
 const TEXS=[];   // alle Texturen der Schlacht (werden beim Abbau freigegeben)
 const THREE=(()=>{const T=window.THREE,o=Object.assign({},T);for(const n of['DataTexture','CanvasTexture','Texture']){const C=T[n];o[n]=function(...a){const x=new C(...a);TEXS.push(x);return x;};o[n].prototype=C.prototype;}return o;})();
 const b64=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer;};
@@ -2610,7 +2611,7 @@ function geometrie(s,b64){
 const leer=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false});   // reine Schattenwerfer: im Hauptbild ohne Fläche
 leer.onBeforeCompile=sh=>{sh.vertexShader='void main(){gl_Position=vec4(2.0,2.0,2.0,1.0);}';sh.fragmentShader='void main(){gl_FragColor=vec4(0.0);}';};leer.customProgramCacheKey=()=>'f2leer';
 function texturen(pfad,mass){
-  const lade=k=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{let q=i;if(mass&&mass<1&&k!=='r'){q=document.createElement('canvas');q.width=i.width*mass;q.height=i.height*mass;q.getContext('2d').drawImage(i,0,0,q.width,q.height);}const t=new THREE.Texture(q);t.flipY=false;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=4;t.needsUpdate=true;if(HANDY)t.onUpdate=()=>{const b=t.image;t.onUpdate=null;if(b&&b.getContext){b.width=b.height=0;}else if(b)b.removeAttribute('src');t.image={width:1,height:1};};   // liegt jetzt auf der Grafikkarte, das Original wird frei
+  const lade=k=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{let q=i;if(mass&&mass<1&&k!=='r'){q=document.createElement('canvas');q.width=i.width*mass;q.height=i.height*mass;q.getContext('2d').drawImage(i,0,0,q.width,q.height);}const t=new THREE.Texture(q);t.flipY=false;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=4;t.needsUpdate=true;if(KNAPP)t.onUpdate=()=>{const b=t.image;t.onUpdate=null;if(b&&b.getContext){b.width=b.height=0;}else if(b)b.removeAttribute('src');t.image={width:1,height:1};};   // liegt jetzt auf der Grafikkarte, das Original wird frei
 ok(t);};i.onerror=()=>no(new Error(pfad+k));i.src=pfad+'_'+k+'.webp';});
   return Promise.all(['a','n','r'].map(lade)).then(([a,n,r])=>({a,n,r}));}
 function material(o){   // o: {tex,anim,gr,zeit,pal,palN}
@@ -6506,7 +6507,9 @@ function baueGeschosse(){   // Speere liegen in Flugrichtung (Bahn-Tangente), St
   }
 }
 /* Geschütze (R6): je Geschütz eine Balliste (Teil aus umgebung.json) am Platz der Mannschaft; aufgegeben (bleibt stehen), wenn die ganze Bedienung tot ist oder flieht */
+let artVor=false;
 function baueGeschuetze(){
+  if(!artVor&&U.length){artVor=true;ARTG.vor(U.map(u=>u.def.art&&u.def.art.geraet));}
   ARTG.neu();
   for(const u of U){
     const A=u.def.art;if(!A||!A.geraet||u.state==='wartet')continue;if(!u.gun)u.gun=[];
@@ -7619,7 +7622,7 @@ const NACHB=(()=>{let an=false,tot=false,fest=false,W=0,H_=0,A=null,B=null,C=nul
    mEnd=mk({t:{value:null},b:{value:null},s:{value:null},k:{value:0},f:{value:new THREE.Color()},m:{value:new THREE.Vector2()},g:{value:1}},`uniform sampler2D t,b,s;uniform float k,g;uniform vec3 f;uniform vec2 m;void main(){vec3 c=texture2D(t,vU).rgb;vec3 l=texture2D(b,vU).rgb*g;c=1.-(1.-c)*(1.-min(l,vec3(1.)));
     if(k>0.){float a=texture2D(s,vU).r,h=max(0.,1.-length((vU-m)*vec2(1.,.8))*.72);c=1.-(1.-c)*(1.-min(f*(a*a*k*h*h),vec3(.8)));}
     float v=length(vU-.5);c*=1.-.16*smoothstep(.42,.80,v);gl_FragColor=vec4(c,1.);}`);
-  const rt=(w,h,ms)=>{const o={minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat,depthBuffer:!!ms,stencilBuffer:false,encoding:ms?THREE.sRGBEncoding:THREE.LinearEncoding},R=ms&&gl2&&THREE.WebGLMultisampleRenderTarget?new THREE.WebGLMultisampleRenderTarget(w,h,o):new THREE.WebGLRenderTarget(w,h,o);if(R.samples)R.samples=4;return R;};
+  const rt=(w,h,ms)=>{const o={minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat,depthBuffer:!!ms,stencilBuffer:false,encoding:ms?THREE.sRGBEncoding:THREE.LinearEncoding},R=ms&&gl2&&THREE.WebGLMultisampleRenderTarget?new THREE.WebGLMultisampleRenderTarget(w,h,o):new THREE.WebGLRenderTarget(w,h,o);if(R.samples)R.samples=KNAPP?2:4;return R;};
   const weg=()=>{for(const x of[A,B,C,D])if(x)x.dispose();A=B=C=D=null;W=0;},pass=(m,z)=>{q.material=m;renderer.setRenderTarget(z);renderer.render(sc,cam);},v=new THREE.Vector3();
   const zeichne=()=>{if(!an||tot||!gl2){UNB.value=0;renderer.render(scene,camera);return;}
     const g=renderer.getDrawingBufferSize(new THREE.Vector2());if(g.x!==W||g.y!==H_){weg();W=g.x;H_=g.y;A=rt(W,H_,true);const w=Math.max(8,W>>2),h=Math.max(8,H_>>2);B=rt(w,h);C=rt(w,h);D=rt(w,h);}
@@ -8600,7 +8603,9 @@ const ARTG=(function(){
       else seil(G_.seil,0,ty,tz,0,ty-1.7*Math.cos(nach*2),tz+1.7*Math.sin(nach*2));
       if(t>D*.18&&t<D*.72)seil(G_.seil,0,ty,tz,0,.70,-2.85);}
   }
-  return{T,PL,zeichne,neu(){for(const k in T)for(const n in T[k])if(T[k][n].isInstancedMesh)T[k][n].count=0;},fertig(){for(const k in T)for(const n in T[k]){const o=T[k][n];if(o.isInstancedMesh){o.visible=o.count>0;o.instanceMatrix.needsUpdate=true;}}},mund:g=>(T[g]||(T[g]=def[g]())).mund};
+  let warm=0;const LEER=new THREE.Matrix4().makeScale(0,0,0);
+  /* vor(): Geschütze, die später als Verstärkung kommen, schon beim Laden bauen und einmal unsichtbar zeichnen (27.12.: iPad verlor genau beim Eintreffen den Grafikspeicher) */
+  return{T,PL,zeichne,vor(L){for(const g of L)if(g&&!T[g]){T[g]=def[g]();warm=3;}},neu(){for(const k in T)for(const n in T[k])if(T[k][n].isInstancedMesh)T[k][n].count=0;},fertig(){for(const k in T)for(const n in T[k]){const o=T[k][n];if(o.isInstancedMesh){if(warm>0&&!o.count){o.setMatrixAt(0,LEER);o.count=1;}o.visible=o.count>0;o.instanceMatrix.needsUpdate=true;}}if(warm>0)warm--;},mund:g=>(T[g]||(T[g]=def[g]())).mund};
 })();
 /* ==== Streitwagen (24.12.): zwei Pferde, Wagen läuft an der Deichsel nach, Lenker und Kämpfer stehen auf dem Korb. Britannisch-keltisch, persischer Sichelwagen, chinesischer Wagen mit Schirm ==== */
 const WAGEN=(function(){
@@ -11640,6 +11645,7 @@ function openResearch(tab,sheet){
 }
 // ---------- Grafikstufen und Leistungsanzeige ----------
 const HANDYG=/iPhone|iPod/.test(navigator.userAgent)||/Android.*Mobile/.test(navigator.userAgent);
+const KNAPPG=HANDYG||(navigator.maxTouchPoints>1&&/Macintosh|iPad/.test(navigator.userAgent));   // iPad (27.12.): verlor in der dritten Schlacht den Grafikspeicher
 const GFX={q:'hoch',fps:false};try{Object.assign(GFX,JSON.parse(localStorage.getItem('imperium.gfx')||'{}'));if(GFX.q==='mittel'&&!GFX.v){GFX.q='hoch';}GFX.v=2;}catch(e){}
 const GFX_CAP={leicht:1.25,mittel:1.75,hoch:2};
 function gfxSave(){try{localStorage.setItem('imperium.gfx',JSON.stringify(GFX));}catch(e){}}
@@ -17444,6 +17450,8 @@ const RUL_TRAITS={
 // v443 (24.12.): Telefone: Schlachten brauchen deutlich weniger Speicher; Spielprotokoll zum Kopieren unter Grafik
 // v444 (24.12.): Schlacht: Kamera kann nicht mehr hängen bleiben (Filmszenen enden sicher, vergessene Finger werden gestrichen)
 // v445 (24.12.): Mittelalterliche Städte im Sturm: Häuser aus echten Bauteilen in drei Stufen, neue Kirchen, Licht in den Fenstern bei Nacht
+// v446 (27.12.): Stadtseite: Bauern, Bürger und Adel mit Stimmung und Wunsch, dazu ein Satz zum größten Problem der Stadt samt Abhilfe (staende, stadtProblem). Regeln unverändert.
+// v447 (27.12.): iPad-Speicher: Kantenglättung des Schlachtbilds zweifach statt vierfach, Figurenbilder nach dem Hochladen frei (KNAPP); Karte: Stadtböden halb so groß, Böden und Baukästen früherer Zeitalter werden freigegeben (KNAPPG); Geschütze der Verstärkung schon beim Laden gebaut.
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
@@ -25061,6 +25069,7 @@ const KFR=new THREE.Frustum(),KFM=new THREE.Matrix4(),KSPH=new THREE.Sphere();
 let kitE=-1;
 function purgeEpochGeo(e){if(typeof SBODEN!=='undefined')for(const t of SBODEN.values())t.tex.dispose();   // Stadtböden: Grafikspeicher frei, lädt bei Bedarf neu
   for(const k in KIT)if(+k!==e)for(const g of Object.values(KIT[k]))g.dispose();
+  if(KNAPPG)for(const k in KIT)if(+k!==e){delete KIT[k];KIT_LOADING[k]=false;}   // Tablet und Telefon: auch den Arbeitsspeicher freigeben, der Baukasten lädt bei Bedarf neu
   if(typeof ARMY!=='undefined'){for(const k in ARMY)if(+k!==e)for(const g of Object.values(ARMY[k]))g.dispose();for(const k in AGEO)if((k[0]==='X'?+k[1]:+k[0])!==e){AGEO[k].b.dispose();AGEO[k].f.dispose();delete AGEO[k];}for(const k in HMAP)if(+k.split('|')[2]!==e){HMAP[k].b.dispose();HMAP[k].f.dispose();delete HMAP[k];}for(const k in ARMYH)if(+k!==e){for(const g of Object.values(ARMYH[k]))g.dispose();delete ARMYH[k];}}}
 // Herdrauch: kleine Rauchfahnen über Häusern, nur bei naher Sicht. Ein Draw-Call, die Bewegung rechnet der Shader.
 const SMOKE=(()=>{const N=360,geo=new THREE.InstancedBufferGeometry();const base=new THREE.PlaneGeometry(1,1);geo.index=base.index;geo.setAttribute('position',base.attributes.position);geo.setAttribute('uv',base.attributes.uv);
@@ -25522,7 +25531,7 @@ const SB_PAL={eu_ant:['#8a7452','#9c8a68','#a99f8a','#b3a992'],eu_ma:['#6f6048',
 let SB_STEIN=null;function sbStein(){if(SB_STEIN)return SB_STEIN;const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');let sd=41;const R=()=>(sd=(sd*16807)%2147483647)/2147483647;
   x.fillStyle='#5c5a55';x.fillRect(0,0,128,128);for(let j=0;j<16;j++){const ox=(j%2)*4;for(let i=-1;i<16;i++){const v=112+R()*70|0;x.fillStyle=`rgb(${v+6},${v+2},${v-6})`;x.fillRect(i*8+ox+R(),j*8+R(),6.2+R(),6.2+R());}}return SB_STEIN=c;}
 function stadtBoden(g){const B=g.userData.boden,key=g.uuid;let t=SBODEN.get(key);if(t)return t;
-  const n=B?B.n:2,N=(n===3?1024:n===2?512:256)>>(GFX.q==='mittel'?1:0),q=B?B.q:g.userData.q||'nord',C=SB_PAL[q]||SB_PAL.eu_ant,cv=document.createElement('canvas');cv.width=cv.height=N;const x=cv.getContext('2d');
+  const n=B?B.n:2,N=(n===3?1024:n===2?512:256)>>(GFX.q==='mittel'||KNAPPG?1:0),q=B?B.q:g.userData.q||'nord',C=SB_PAL[q]||SB_PAL.eu_ant,cv=document.createElement('canvas');cv.width=cv.height=N;const x=cv.getContext('2d');
   let sd=n*977+(B?B.v:1)*131+q.length*7+5;const R=()=>(sd=(sd*16807)%2147483647)/2147483647,pick=a=>a[Math.floor(R()*a.length)],k=N/(2*SB_R),X=u=>(u+SB_R)*k,RD=B?B.RD:.45,hl=B?B.hl:[.088,.054,.041][n-1],m=hl/14;
   const fleck=(cx,cy,r,col,al)=>{x.globalAlpha=al;x.fillStyle=col;x.beginPath();x.ellipse(cx,cy,r,r*(.5+R()*.5),R()*3,0,6.283);x.fill();};
   // Land außen, gestampfte Erde innen
@@ -33468,6 +33477,30 @@ function stzListe(pi){const P=S.prov[pi],bau=[P.build,P.build2].filter(Boolean),
 function stzKarten(pi,art){const f=S.player,P=S.prov[pi],K=[];let miss=()=>0;try{const Bl=regionBalance(PROV_DEF[pi].reg);miss=q=>(Bl.dem[q]||0)-(Bl.prod[q]||0);}catch(e){}const fr=frontierOf(f),RK=rolleVon(pi)?rolleKeys(pi,rolleVon(pi)):[];
   for(const k of(art==='g'?BKEYS:EKEYS)){const B=BUILDINGS[k];if(P.b[k]>0||B.free||B.ep>ep()||!(B.kind==='b'?B.need(feat(pi)):bVis(f,k)&&bVisP(pi,k)))continue;const c=canBuild(f,pi,k),nurG=/Gold/.test(c.why||'');let v=0;try{v=buildScore(f,pi,k,fr);}catch(e){}const w=B.g&&miss(B.g)>0||RK.includes(k);if(w)v+=9;K.push({o:c.ok?0:nurG?1:2,v,w,k,c,nurG,co:buildCost(f,k,0)});}
   return K.sort((a,b)=>a.o-b.o||b.v-a.v);}
+/* Stände und größtes Problem (27.12., Baukonzept Schritt 1): nur Anzeige, gerechnet wird wie bisher (P.sup, orderParts) */
+const STD_SVG=(()=>{const g=(id,p)=>`<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="sd${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dfa6"/><stop offset=".5" stop-color="#c99a4b"/><stop offset="1" stop-color="#7d5723"/></linearGradient></defs><g fill="url(#sd${id})" stroke="#3a2812" stroke-width=".8" stroke-linejoin="round">${p}</g></svg>`;
+  return{bauer:g('a','<path d="M23 44V20h2v24z"/><path d="M24 4c3 3 3 7 0 10-3-3-3-7 0-10z"/><path d="M24 15c5-5 9-4 11-2-2 5-6 7-11 6zM24 15c-5-5-9-4-11-2 2 5 6 7 11 6zM24 24c5-5 9-4 11-2-2 5-6 7-11 6zM24 24c-5-5-9-4-11-2 2 5 6 7 11 6zM24 33c5-5 9-4 11-2-2 5-6 7-11 6zM24 33c-5-5-9-4-11-2 2 5 6 7 11 6z"/>'),
+    buerger:g('b','<path d="M8 43V22l8-9 8 9v21zM26 43V15l7-9 7 9v28z"/><path d="M13 43V33h6v10zM30 22h6v6h-6zM30 32h6v11h-6zM13 24h6v5h-6z" fill="#2a1d0e"/>'),
+    adel:g('c','<path d="M7 36l-2-20 10 9 9-15 9 15 10-9-2 20z"/><path d="M7 38h34v5H7z"/><circle cx="24" cy="8" r="2.6"/><circle cx="5" cy="14" r="2.3"/><circle cx="43" cy="14" r="2.3"/>')};})();
+function staende(pi){const P=S.prov[pi],f=P.owner,h=shInit(P),su=P.sup||{c:1,n:1,by:{}},by=su.by||{},l=lvlOf(pi),N=lvlNeeds(l),kn=x=>String(x.n).split(' (')[0].split(',')[0],L=[];
+  const food=by.food==null?1:by.food,hoch=(S.fac[f].taxRate||'normal')==='high';let ww=0;try{ww=wwLv(f);}catch(e){}let hv=2;try{hv=harvOf(pi);}catch(e){}
+  let m=food>=.9?2:food>=.6?1:0;if(hoch||ww||hv===0||P.unrest>0)m=Math.max(0,m-1);
+  L.push({k:'bauer',n:'Bauern',m,w:food<.9?'Es fehlt Nahrung':hv===0?'Missernte':P.unrest>0?'Wollen Ruhe im Land':ww?'Wollen Frieden':hoch?'Wollen mildere Steuern':'Satt und ruhig'});
+  const wun=(lo,hi)=>{let b=null;for(const x of N)if(x.lvl>=lo&&x.lvl<=hi&&by[x.id]!=null&&by[x.id]<.9&&(!b||by[x.id]<by[b.id]))b=x;return b;};
+  if(h.c>.1||l>=2){const q=wun(2,3),v=su.c==null?1:su.c;L.push({k:'buerger',n:'Bürger',m:v>=.9?2:v<.5?0:1,w:q?`${kn(q)} fehlt`:N.some(x=>x.lvl<=3)?'Gut versorgt':'Wenige, ohne Ansprüche',q});}
+  if(h.n>.05||l>=4){const q=wun(4,5),v=l>=4?(su.n==null?1:su.n):1;L.push({k:'adel',n:'Adel',m:v>=.9?2:v<.5?0:1,w:q?`${kn(q)} fehlt`:l>=4?'Standesgemäß versorgt':'Noch ohne Ansprüche',q});}
+  return L;}
+function stadtProblem(pi){const P=S.prov[pi],f=P.owner,by=P.sup&&P.sup.by||{},o=provOrder(pi),St=staende(pi);let neg=[];try{neg=orderParts(pi).filter(q=>q[1]<=-.5&&q[0]!=='Grundwert'&&!/^Gewöhnung/.test(q[0])).sort((a,b)=>a[1]-b[1]);}catch(e){}
+  const rat=l=>{const g=ordGroupOf(pi,l);return/Hunger/.test(l)?'Gutshof oder Mühle bauen, Kornland erschließen oder Getreide kaufen':/Entfernung|Hof/.test(l)?'Einen Statthalter einsetzen oder Tempel und Theater bauen':/Steuersatz/.test(l)?'Steuern senken':/Unruhe|Überdehnung/.test(l)?'Truppen in die Stadt legen, es legt sich mit der Zeit':/unzufrieden|Ansprüche/.test(l)?'Fehlende Waren herstellen oder einhandeln':g==='Krieg und Sicherheit'?'Truppen in die Stadt legen oder Frieden schließen':g==='Glaube und Kultur'?'Tempel bauen oder den Glauben angleichen':g==='Wohlstand und Versorgung'?`Waren beschaffen oder ${FEST_N[ep()]} geben`:'Statthalter einsetzen, Ordnungsbauten errichten';};
+  try{if(siegeAt(pi))return{t:'Die Stadt wird belagert.',l:'Schick ein Heer zum Entsatz',c:0};}catch(e){}
+  if(o<0&&neg.length)return{t:`Die Stadt murrt. Größter Grund: ${neg[0][0]}.`,l:rat(neg[0][0]),c:0};
+  if(by.food!=null&&by.food<.8)return{t:'Es fehlt Nahrung.',l:'Gutshof oder Mühle bauen, Kornland erschließen oder Getreide kaufen',c:0};
+  const q=St.map(x=>x.q).filter(Boolean).sort((a,b)=>by[a.id]-by[b.id])[0];if(q&&by[q.id]<.5)return{t:`${q.lvl>=4?'Dem Adel':'Den Bürgern'} fehlt ${String(q.n).split(' (')[0]}.`,l:`${q.b} bauen oder einhandeln`,c:1};
+  if(o<2&&neg.length)return{t:`Die Stadt ist unruhig. Größter Grund: ${neg[0][0]}.`,l:rat(neg[0][0]),c:1};
+  if(q)return{t:`${q.lvl>=4?'Dem Adel':'Den Bürgern'} fehlt etwas ${String(q.n).split(' (')[0]}.`,l:`${q.b} bauen oder einhandeln`,c:1};
+  if(!P.up&&lvlOf(pi)<5&&(P.gr||0)>=100)return{t:`${PROV_DEF[pi].city} kann ${LVLN[lvlOf(pi)+1]} werden.`,l:'',c:2};
+  if(!P.build&&!P.rb&&stzListe(pi).some(x=>x.frei))return{t:'Die Bauleute haben nichts zu tun.',l:'Ein Platz ist frei',c:1};
+  return{t:'Der Stadt geht es gut.',l:'',c:2};}
 function stzHtml(){const pi=STZ.pi,P=S.prov[pi],d=PROV_DEF[pi],f=S.player,L=stzListe(pi),o=provOrder(pi),id=x=>x.frei?x.frei+x.i:x.k;if(!L.some(x=>id(x)===STZ.k)){const fr=L.find(x=>x.frei);STZ.k=L.length?id(fr||L[0]):null;STZ.s=0;}const sel=L.find(x=>id(x)===STZ.k),w=(t,c)=>`<span style="--f:${c}">${esc(t)}</span>`,G='#8fbf6a',M='#e0a944',R='#e58a62';
   const fehlt=P.sup&&P.sup.by?Object.keys(P.sup.by).filter(k=>P.sup.by[k]<.5).map(k=>k==='food'?'Nahrung':(lvlNeeds(lvlOf(pi)).find(N=>N.id===k)||{n:''}).n).filter(Boolean):[],gr=Math.round(P.gr||0),up=lvlOf(pi)<5&&canLvlUp(f,pi),r=rolleVon(pi);
   let u='';if(sel&&sel.frei){const K=stzKarten(pi,sel.frei),S0=Math.max(1,Math.ceil(K.length/4));STZ.s=clamp(STZ.s,0,S0-1);
@@ -33477,10 +33510,12 @@ function stzHtml(){const pi=STZ.pi,P=S.prov[pi],d=PROV_DEF[pi],f=S.player,L=stzL
        <div class="stgk">${sel.b?`<button class="szc" disabled>noch ${fszR(sel.b.t)}</button>${sel.b===P.build?'<button class="stl" data-stx="ab">Bau abbrechen</button>':''}`:c?`<button class="szc" ${c.ok?`data-stu="${k}"`:'disabled'}>${alt?'Erneuern':'Ausbauen'} · ${co} Gold · ${fszR(alt?1:B.turns[sel.l])}</button>${c.ok?'':`<p style="color:#e9b08a">${esc(c.why||'')}</p>`}${t?`<button class="stl" data-stt="${t.id}">Zur Forschung</button>`:''}`:''}${sel.l&&!sel.b?`<button class="stl" data-stx="weg">Abreißen</button>`:''}</div></div>`;}
   return`<div class="szbg" style="background-image:url('${stzBild(pi)}');background-position:50% 40%"></div><div class="szv" style="background:linear-gradient(#0d0a0790,#0d0a0700 24%,#0d0a0700 40%,#0d0a07e8 70%,#0d0a07 100%)"></div>
    <div class="fszk" style="align-items:flex-start"><div><h1 style="font-size:clamp(38px,6vh,52px)">${esc(d.city)}</h1><p class="szm" style="margin-top:6px;font-size:18.5px;text-shadow:0 1px 6px #000">${isCapProv(pi)?'Hauptstadt · ':''}${LVLN[lvlOf(pi)]} · ${zahl(Math.round(d.tax*420*P.pop))} Einwohner</p></div>
-    <div class="stw">${o<0?w('Die Stadt murrt',R):o<2?w('Unruhig',M):w('Ruhig',G)}${fehlt.length?w(`${fehlt.slice(0,2).join(' und ')} ${fehlt.length>1?'fehlen':'fehlt'}`,M):w('Gut versorgt',G)}${P.up?w(`Wird ${LVLN[P.up.l]}`,G):lvlOf(pi)<5?gr>=100?`<button class="stauf" data-stx="auf"${up.ok?'':' disabled'}>${LVLN[lvlOf(pi)+1]} werden${up.c?` · ${up.c.total} Gold`:''}</button>`:w(`Wächst: ${gr} von 100`,G):''}</div></div>
+    <div class="stw">${P.up?w(`Wird ${LVLN[P.up.l]}`,G):lvlOf(pi)<5?gr>=100?`<button class="stauf" data-stx="auf"${up.ok?'':' disabled'}>${LVLN[lvlOf(pi)+1]} werden${up.c?` · ${up.c.total} Gold`:''}</button>`:w(`Wächst: ${gr} von 100`,G):''}</div></div>${(()=>{try{const F=[R,M,G],St=staende(pi),pr=stadtProblem(pi);return`<div class="sts">${St.map(x=>`<div><i>${STD_SVG[x.k]}</i><span><b>${x.n}</b><small style="--f:${F[x.m]}">${esc(x.w)}</small></span></div>`).join('')}</div><p class="stpr" style="--f:${F[pr.c]}"><b>${esc(pr.t)}</b>${pr.l?` <span>${esc(pr.l)}.</span>`:''}</p>`;}catch(e){console.warn('Stände',e);return'';}})()}
    <div class="str" style="--n:${Math.max(6,L.length>7?Math.ceil(L.length/2):L.length)}">${L.map(x=>`<button class="stb${x.frei?' frei':''}${id(x)===STZ.k?' an':''}" data-stk="${id(x)}">${x.frei?'<i class="stp">+</i>':`<img src="${X3.bau(x.k)||''}" alt="">`}<b>${x.frei?x.frei==='g'?'Bauplatz':'Betrieb':esc(bName(x.k))}</b><small>${x.frei?'frei':x.b?`<em>noch ${fszR(x.b.t)}</em>`:[1,2,3].map(q=>`<i class="${q<=x.l?'an':''}"></i>`).join('')}</small></button>`).join('')}</div>
    <div class="stq"><button data-stx="rolle">Aufgabe: <b>${r?esc(rolleName(r)):'noch keine'}</b></button><button data-stx="heb">Ausheben</button></div><section class="szg stu">${u}</section>`;}
 {const st=document.createElement('style');st.textContent=`
+.sts{position:absolute;left:var(--l);top:clamp(96px,13.5vh,118px);display:flex;gap:30px;text-shadow:0 1px 6px #000,0 0 14px #000}.sts>div{display:grid;grid-template-columns:46px auto;gap:10px;align-items:center}.sts i{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 50% 32%,#3a3022,#15110b 72%);border:1.5px solid #e8c98a80;box-shadow:0 3px 10px #000a}.sts svg{width:28px;height:28px}.sts b{display:block;font:700 19px/1.05 Alegreya,serif}.sts small{display:block;font-size:16px;line-height:1.2;color:#e0d3b4;margin-top:2px}.sts small:before,.stpr:before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--f);margin-right:7px}
+.stpr{position:absolute;left:var(--l);right:var(--r);top:calc(clamp(96px,13.5vh,118px) + 58px);margin:0!important;font-size:18px;line-height:1.25;text-shadow:0 1px 6px #000,0 0 14px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stpr b{font:700 19.5px/1.2 Alegreya,serif}.stpr span{color:#d9ccae}
 .stw{margin-left:auto;display:flex;gap:22px;align-items:center;min-height:48px;font:700 18px/1.1 Alegreya,serif;text-shadow:0 1px 8px #000}.stw span:before{content:'';display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--f);margin-right:9px}#szene .stauf{height:44px;padding:0 16px;border-radius:8px;background:linear-gradient(#c79a4c,#9a6f2c);color:#1c1408;text-shadow:none;display:flex;align-items:center}#szene .stauf[disabled]{background:#1a1510d0;color:#cbbd9f}
 .str{position:absolute;left:var(--l);right:var(--r);bottom:calc(max(24px,env(safe-area-inset-bottom)) + 262px);display:grid;grid-template-columns:repeat(var(--n),minmax(0,150px));gap:8px 6px;justify-content:start}
 #szene .stb{position:relative;text-align:center;padding:6px 4px 9px;border-radius:12px;border:2px solid #0000;min-width:0}#szene .stb.an{border-color:#ffdf9a;box-shadow:0 0 24px #ffcf6a55;background:#0d0a0755}.stb img,.stp{display:block;width:100%;height:clamp(66px,11vh,96px);object-fit:contain;filter:drop-shadow(0 10px 8px #000a)}.stb .stp{border:2px dashed #e9c277a0;border-radius:12px;background:#0d0a0766;color:#e9c277;font:300 40px/1 sans-serif;display:grid;place-items:center;width:min(104px,82%);margin:0 auto;height:clamp(58px,10vh,86px);margin-bottom:clamp(8px,1vh,10px)}.stb b{display:block;font:700 16px/1.1 Alegreya,serif;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 5px #000,0 0 10px #000}.stb small{display:flex;justify-content:center;gap:4px;height:14px;align-items:center;font-size:14px;color:#cbbd9f}.stb small i{width:19px;height:4px;border-radius:2px;background:#ffffff40}.stb small i.an{background:#e9c277}.stb small em{font-style:normal;color:#b5d694}
@@ -34372,7 +34407,8 @@ const FR_GER={lad:'Leitern',ram:'Rammbock',tow:'Belagerungsturm'};
 const FRW={ger:{lad:true,ram:true,tow:false},e:0,art:'feld',land:'heimat',wet:'klar',nacht:false,fest:1,v:[null,null],h:[[],[]],s:[4,4],wahl:null,txt:''};
 function freiEl(){let e=$('#frei');if(!e){e=document.createElement('div');e.id='frei';e.hidden=true;document.body.appendChild(e);e.addEventListener('click',freiKlick);}return e;}
 async function freiWelt(e){if(FRW.laedt)return;FRW.laedt=1;try{await freiWelt2(e);}finally{FRW.laedt=0;}}
-async function freiWelt2(e){FRW.e=e;const el=freiEl();el.hidden=false;el.innerHTML='<div class="fin"><h1>Die Zeit wird vorbereitet …</h1></div>';
+async function freiWelt2(e){FRW.e=e;try{for(const t of SBODEN.values()){t.tex.dispose();t.mat.dispose();}SBODEN.clear();}catch(x){}   /* Stadtböden der vorigen Welt freigeben */
+const el=freiEl();el.hidden=false;el.innerHTML='<div class="fin"><h1>Die Zeit wird vorbereitet …</h1></div>';
   try{try{if(KIT_ON)loadKit(e);}catch(x){}if(!e)newGame('rom');else{if(!WORLDS_IDX)await loadWorlds();const f=WORLDS_IDX[e].facs[0].f;if(!prepWorld(e,f,await wjGet(e)))throw new Error('Welt');}}catch(x){console.warn('Freie Schlacht',x);toast('Dieses Zeitalter ließ sich nicht laden.');freiZu();return;}
   try{pkPreload();}catch(x){}try{refreshAdj();for(const f of PLAYABLE)applyPeople(f);applyEpochLook();}catch(x){console.warn('Freie Schlacht Aussehen',x);}
   const V=freiVoelker(),G=V.filter(f=>CINE_EU.includes(facCul(f))).sort((a,b)=>provsOf(b).length-provsOf(a).length);FRW.v=e?[G[0]||V[0],G[1]||V[1]]:['rom','karthago'];S.player=FRW.v[0];FRW.h=FRW.v.map(freiHeer);FRW.txt='';freiBau();for(const q of[900,2500,5000])setTimeout(()=>{if(FREI&&!el.hidden&&!ESCH)freiBau();},q);}

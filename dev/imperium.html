@@ -2120,6 +2120,7 @@ const AS=OPT.assets||'';
 const ZL=[];   // alle Zuhörer außerhalb von #esch, damit sie beim Abbau wieder verschwinden
 function lis(el,t,f,o){el.addEventListener(t,f,o);ZL.push(()=>el.removeEventListener(t,f,o));}
 const HANDY=/iPhone|iPod/.test(navigator.userAgent)||/Android.*Mobile/.test(navigator.userAgent);   // Telefone haben sehr wenig Speicher je Seite (27.12.: Absturz beim Schlachtstart)
+const KNAPP=HANDY||(navigator.maxTouchPoints>1&&/Macintosh|iPad/.test(navigator.userAgent));   // auch das iPad verliert bei voller Pixeldichte den Grafikspeicher (27.12., mittelalterliche Stadt): Bilder nach dem Hochladen freigeben, Kantenglättung des Nachbilds zweifach statt vierfach
 const TEXS=[];   // alle Texturen der Schlacht (werden beim Abbau freigegeben)
 const THREE=(()=>{const T=window.THREE,o=Object.assign({},T);for(const n of['DataTexture','CanvasTexture','Texture']){const C=T[n];o[n]=function(...a){const x=new C(...a);TEXS.push(x);return x;};o[n].prototype=C.prototype;}return o;})();
 const b64=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer;};
@@ -2594,7 +2595,7 @@ function geometrie(s,b64){
 const leer=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false});   // reine Schattenwerfer: im Hauptbild ohne Fläche
 leer.onBeforeCompile=sh=>{sh.vertexShader='void main(){gl_Position=vec4(2.0,2.0,2.0,1.0);}';sh.fragmentShader='void main(){gl_FragColor=vec4(0.0);}';};leer.customProgramCacheKey=()=>'f2leer';
 function texturen(pfad,mass){
-  const lade=k=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{let q=i;if(mass&&mass<1&&k!=='r'){q=document.createElement('canvas');q.width=i.width*mass;q.height=i.height*mass;q.getContext('2d').drawImage(i,0,0,q.width,q.height);}const t=new THREE.Texture(q);t.flipY=false;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=4;t.needsUpdate=true;if(HANDY)t.onUpdate=()=>{const b=t.image;t.onUpdate=null;if(b&&b.getContext){b.width=b.height=0;}else if(b)b.removeAttribute('src');t.image={width:1,height:1};};   // liegt jetzt auf der Grafikkarte, das Original wird frei
+  const lade=k=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{let q=i;if(mass&&mass<1&&k!=='r'){q=document.createElement('canvas');q.width=i.width*mass;q.height=i.height*mass;q.getContext('2d').drawImage(i,0,0,q.width,q.height);}const t=new THREE.Texture(q);t.flipY=false;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=4;t.needsUpdate=true;if(KNAPP)t.onUpdate=()=>{const b=t.image;t.onUpdate=null;if(b&&b.getContext){b.width=b.height=0;}else if(b)b.removeAttribute('src');t.image={width:1,height:1};};   // liegt jetzt auf der Grafikkarte, das Original wird frei
 ok(t);};i.onerror=()=>no(new Error(pfad+k));i.src=pfad+'_'+k+'.webp';});
   return Promise.all(['a','n','r'].map(lade)).then(([a,n,r])=>({a,n,r}));}
 function material(o){   // o: {tex,anim,gr,zeit,pal,palN}
@@ -6490,7 +6491,9 @@ function baueGeschosse(){   // Speere liegen in Flugrichtung (Bahn-Tangente), St
   }
 }
 /* Geschütze (R6): je Geschütz eine Balliste (Teil aus umgebung.json) am Platz der Mannschaft; aufgegeben (bleibt stehen), wenn die ganze Bedienung tot ist oder flieht */
+let artVor=false;
 function baueGeschuetze(){
+  if(!artVor&&U.length){artVor=true;ARTG.vor(U.map(u=>u.def.art&&u.def.art.geraet));}
   ARTG.neu();
   for(const u of U){
     const A=u.def.art;if(!A||!A.geraet||u.state==='wartet')continue;if(!u.gun)u.gun=[];
@@ -7603,7 +7606,7 @@ const NACHB=(()=>{let an=false,tot=false,fest=false,W=0,H_=0,A=null,B=null,C=nul
    mEnd=mk({t:{value:null},b:{value:null},s:{value:null},k:{value:0},f:{value:new THREE.Color()},m:{value:new THREE.Vector2()},g:{value:1}},`uniform sampler2D t,b,s;uniform float k,g;uniform vec3 f;uniform vec2 m;void main(){vec3 c=texture2D(t,vU).rgb;vec3 l=texture2D(b,vU).rgb*g;c=1.-(1.-c)*(1.-min(l,vec3(1.)));
     if(k>0.){float a=texture2D(s,vU).r,h=max(0.,1.-length((vU-m)*vec2(1.,.8))*.72);c=1.-(1.-c)*(1.-min(f*(a*a*k*h*h),vec3(.8)));}
     float v=length(vU-.5);c*=1.-.16*smoothstep(.42,.80,v);gl_FragColor=vec4(c,1.);}`);
-  const rt=(w,h,ms)=>{const o={minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat,depthBuffer:!!ms,stencilBuffer:false,encoding:ms?THREE.sRGBEncoding:THREE.LinearEncoding},R=ms&&gl2&&THREE.WebGLMultisampleRenderTarget?new THREE.WebGLMultisampleRenderTarget(w,h,o):new THREE.WebGLRenderTarget(w,h,o);if(R.samples)R.samples=4;return R;};
+  const rt=(w,h,ms)=>{const o={minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat,depthBuffer:!!ms,stencilBuffer:false,encoding:ms?THREE.sRGBEncoding:THREE.LinearEncoding},R=ms&&gl2&&THREE.WebGLMultisampleRenderTarget?new THREE.WebGLMultisampleRenderTarget(w,h,o):new THREE.WebGLRenderTarget(w,h,o);if(R.samples)R.samples=KNAPP?2:4;return R;};
   const weg=()=>{for(const x of[A,B,C,D])if(x)x.dispose();A=B=C=D=null;W=0;},pass=(m,z)=>{q.material=m;renderer.setRenderTarget(z);renderer.render(sc,cam);},v=new THREE.Vector3();
   const zeichne=()=>{if(!an||tot||!gl2){UNB.value=0;renderer.render(scene,camera);return;}
     const g=renderer.getDrawingBufferSize(new THREE.Vector2());if(g.x!==W||g.y!==H_){weg();W=g.x;H_=g.y;A=rt(W,H_,true);const w=Math.max(8,W>>2),h=Math.max(8,H_>>2);B=rt(w,h);C=rt(w,h);D=rt(w,h);}
@@ -8584,7 +8587,9 @@ const ARTG=(function(){
       else seil(G_.seil,0,ty,tz,0,ty-1.7*Math.cos(nach*2),tz+1.7*Math.sin(nach*2));
       if(t>D*.18&&t<D*.72)seil(G_.seil,0,ty,tz,0,.70,-2.85);}
   }
-  return{T,PL,zeichne,neu(){for(const k in T)for(const n in T[k])if(T[k][n].isInstancedMesh)T[k][n].count=0;},fertig(){for(const k in T)for(const n in T[k]){const o=T[k][n];if(o.isInstancedMesh){o.visible=o.count>0;o.instanceMatrix.needsUpdate=true;}}},mund:g=>(T[g]||(T[g]=def[g]())).mund};
+  let warm=0;const LEER=new THREE.Matrix4().makeScale(0,0,0);
+  /* vor(): Geschütze, die später als Verstärkung kommen, schon beim Laden bauen und einmal unsichtbar zeichnen (27.12.: iPad verlor genau beim Eintreffen den Grafikspeicher) */
+  return{T,PL,zeichne,vor(L){for(const g of L)if(g&&!T[g]){T[g]=def[g]();warm=3;}},neu(){for(const k in T)for(const n in T[k])if(T[k][n].isInstancedMesh)T[k][n].count=0;},fertig(){for(const k in T)for(const n in T[k]){const o=T[k][n];if(o.isInstancedMesh){if(warm>0&&!o.count){o.setMatrixAt(0,LEER);o.count=1;}o.visible=o.count>0;o.instanceMatrix.needsUpdate=true;}}if(warm>0)warm--;},mund:g=>(T[g]||(T[g]=def[g]())).mund};
 })();
 /* ==== Streitwagen (24.12.): zwei Pferde, Wagen läuft an der Deichsel nach, Lenker und Kämpfer stehen auf dem Korb. Britannisch-keltisch, persischer Sichelwagen, chinesischer Wagen mit Schirm ==== */
 const WAGEN=(function(){
@@ -17430,6 +17435,7 @@ const RUL_TRAITS={
 // v444 (24.12.): Schlacht: Kamera kann nicht mehr hängen bleiben (Filmszenen enden sicher, vergessene Finger werden gestrichen)
 // v445 (24.12.): Mittelalterliche Städte im Sturm: Häuser aus echten Bauteilen in drei Stufen, neue Kirchen, Licht in den Fenstern bei Nacht
 // v446 (27.12.): Stadtseite: Bauern, Bürger und Adel mit Stimmung und Wunsch, dazu ein Satz zum größten Problem der Stadt samt Abhilfe (staende, stadtProblem). Regeln unverändert.
+// v447 (27.12.): iPad-Speicher: Kantenglättung des Schlachtbilds zweifach statt vierfach, Figurenbilder nach dem Hochladen frei (KNAPP); Karte: Stadtböden halb so groß, Böden und Baukästen früherer Zeitalter werden freigegeben (KNAPPG); Geschütze der Verstärkung schon beim Laden gebaut.
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
