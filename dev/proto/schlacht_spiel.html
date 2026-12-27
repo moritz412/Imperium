@@ -6209,7 +6209,7 @@ if(BU){(()=>{
     if(F.ph==='wahl'||F.ph==='wahl2'){if(KIS[att]&&(F.warte-=dt)<=0){let a=0,b=0;for(const u of U)if(u.side===att){a+=u.np;b+=u.strength;}if(F.ph==='wahl'&&b<a*.5)BU.wahl('abzug');else BU.wahl(BU.B.pluendert?'feuer':'sturm');}return;}
     if(F.ph!=='feuer'&&F.ph!=='sturm')return;
     F.t+=dt;PK.uhr=F.t/F.dauer*T_HOF;
-    if((F.rauch=(F.rauch||0)-dt)<=0){F.rauch=F.ph==='feuer'?.12:.9;const a=Math.random()*TAU,y=H(TW.x,TW.q.z);if(F.ph==='feuer'){const oben=Math.random()<.6,h=oben?TW.h*Math.min(1,.3+F.t/9):9+Math.random()*3,c=Math.cos(a),e=Math.sin(a);for(const fl of[0,1]){if(fl&&Math.random()<.35)continue;const i=pHead;pHead=(pHead+1)%pMax;pPos[i*3]=TW.x+c*(oben?3.2:5.3);pPos[i*3+1]=y+h+fl*.4;pPos[i*3+2]=TW.q.z+e*(oben?3.2:5.3);pVel[i*3]=c*.4+WIND.x*.6;pVel[i*3+1]=fl?1.6:2.4+Math.random()*1.4;pVel[i*3+2]=e*.4+WIND.y*.6;pAge[i]=0;pLife[i]=fl?.35+Math.random()*.4:5+Math.random()*3;pSz0[i]=fl?1.5+Math.random():3.2+Math.random()*2;pAl0[i]=fl?.9:.5;pHell[i]=fl?2:1;}}   // Flammen an Tür und Luken, Rauch über dem Turm
+    if((F.rauch=(F.rauch||0)-dt)<=0){F.rauch=F.ph==='feuer'?.12:.9;const a=Math.random()*TAU,y=H(TW.x,TW.q.z);if(F.ph==='feuer'){const oben=Math.random()<.6,h=oben?TW.h*Math.min(1,.3+F.t/9):9+Math.random()*3,c=Math.cos(a),e=Math.sin(a);for(const fl of[0,1]){if(fl&&Math.random()<.35)continue;const px=TW.x+c*(oben?3.2:5.3),pz=TW.q.z+e*(oben?3.2:5.3),py=y+h+fl*.4;if(fl){tl(KLEIN,px,py,pz,c*.4,1.6,e*.4,.35+Math.random()*.4,1.8+Math.random()*1.2,.95,2,y-9);tl(KLEIN,px,py,pz,c*(.6+Math.random()),2+Math.random()*2.5,e*(.6+Math.random()),.8+Math.random(),.09,1,5,y-9);}else tl(WOLKEN,px,py,pz,c*.4,2.4+Math.random()*1.4,e*.4,5+Math.random()*3,3.6+Math.random()*2.4,.6,1,y-20);}}   // Flammen an Tür und Luken, Rauch über dem Turm
       else ereignis('schild',TW.x,TW.q.z);}
     if(F.ph==='sturm'){const soll=Math.floor(S.turm*Math.min(1,F.t/F.dauer));if(F.tote<soll){F.tote++;const L=U.filter(u=>u.side===att&&aktiv(u)&&nah(u)).sort((a,b)=>Math.hypot(a.mx-TW.x,a.mz-TW.q.z)-Math.hypot(b.mx-TW.x,b.mz-TW.q.z)),u=L[0];if(u&&u.strength>1){for(let q=0;q<30;q++){const id=u.occ[(Math.random()*u.np)|0];if(id>=0&&sSt[id]<=S_KAMPF){sterbeDir(id,0,1,S.imTurm[0]||u,1);break;}}}}}
     if(F.t>=F.dauer)schluss(F.ph);}
@@ -6559,7 +6559,7 @@ function uiAktualisieren(){
   TON.karte();btnText('bTon','Ton',tonAn?'an':'aus');
   // Hinweiszeile (blendet nach 6 s aus)
   let z;
-  if(phase==='aufstellung')z=(WA&&angr()===0?'Stelle deine Truppen rings um die Stadt. Wähle eine Einheit und tippe auf Tor oder Mauer: Dann stehen Rammbock und Leitern bereit.':'Ziehe deine Einheiten. Dann: Beginnen.')+(NACHT?' '+NACHT_TEXT():WET!=='klar'?' '+WET_TEXT[WET]:'');
+  if(phase==='aufstellung')z=(BU&&angr()===0?'Stelle deine Truppen vor die Burg. Wähle eine Einheit und tippe auf das Tor oder die Mauer: Dann stehen Rammbock und Leitern bereit.':WA&&angr()===0?'Stelle deine Truppen rings um die Stadt. Wähle eine Einheit und tippe auf Tor oder Mauer: Dann stehen Rammbock und Leitern bereit.':'Ziehe deine Einheiten. Dann: Beginnen.')+(NACHT?' '+NACHT_TEXT():WET!=='klar'?' '+WET_TEXT[WET]:'');
   else if(phase==='schlacht'&&(NACHT||WET!=='klar')&&!pausiert&&schlachtZ<7)z=NACHT?NACHT_TEXT():WET_TEXT[WET];
   else if(phase==='ende')z=ergebnis==='sieg'?'Das Feld gehört '+SEITE[0]+'.':SEITE[0]+' ist geschlagen.';
   else if(pausiert)z='Pause';
