@@ -1,0 +1,1 @@
+[{"n": "burg", "c": "BILD=/tmp node -r ./cloud.js burg_t.js; cd /tmp; for f in burg*.png; do cp $f bild_$f; done"}, {"n": "front", "c": "node -r ./cloud.js front_t.js"}, {"n": "sturm", "c": "node -r ./cloud.js sturm_t.js"}, {"n": "orte", "c": "node -r ./cloud.js orte_t.js"}, {"n": "ui2", "c": "node -r ./cloud.js schlacht_ui2_t.js"}]
