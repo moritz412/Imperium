@@ -1,0 +1,15 @@
+PASS Neuer Rahmen an, alter weg  {"top":false,"rail":false,"sheet":false,"lst":true}
+PASS Heer: Symbole mit Namen, gleich groß, nichts ragt hinaus  {"t":["Marschieren","Eilmarsch","Ausheben","Lagern","Hinterhalt"],"w":[86],"u":0,"frei":true,"rei":2}
+PASS Marschieren, Lagern, Feldherr, weitere Befehle  {"m":"move","m2":"army","st":"fest","pr":"Gaius Domitius","alt":true,"zurueck":true}
+PASS Rom: Leiste öffnet die Stadtseite, fünf gleich breite Kacheln, ein Tipp baut  {"auf":true,"n":5,"h":[190],"bau":true,"b":true}
+PASS Ausheben  {"n":8,"plus":1}
+PASS Fremde Stadt: Diplomatie, Geheimes  {"t":["Angreifen","Diplomatie","Geheimes","Heer"],"d":true}
+PASS Alle Orte öffnen, Chronik im Menü  [["forsch",true,false],["reich",true,false],["dipl",true,false],["hof",true,false],["gold",true,false],["menue",true,false],true]
+PASS Menü, Hilfe, dunkle Fenster  {"m":true,"h":8,"t":false,"bleibt":true,"l3":"not all"}
+PASS Schatzkammer als Schauplatz  {"auf":true,"a":0,"st":"high","n":3,"w":true,"alt":true}
+PASS Hof und Diplomatie als Schauplätze  {"hof":true,"a":0,"ern":1,"alt":true,"dip":true,"d":0,"n":14,"verh":true}
+PASS Runde beenden  {"t":20,"n":21,"w":["Forschung wählen","Etwas bauen","Runde beenden"]}
+PASS Handy: alter Rahmen  {"top":true,"rail":true,"sheet":true,"lst":false}
+PASS keine Fehler  []
+13/13
+ENDE 0 nach 41 s

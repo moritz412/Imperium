@@ -1,0 +1,18 @@
+PASS Altes Agentenwerk ist weg  []
+PASS Vorschläge an den Grenzen  [["tor","Samnium",100,3],["vorrat","Samnium",80,2],["abwerben","Samnium",140,3],["wissen","Etrurien",120,3]]
+PASS Alle Aufträge: beide Wege, gelungen und gescheitert  {}
+PASS Angezeigte Aussicht stimmt mit dem Würfel überein  [0.55,0.534]
+PASS Offenes Tor wirkt bei der Belagerung, nur für dich und nur acht Runden  {"st":true,"n0":2,"n1":1,"fremd":true,"m":[0.88,0.66],"sturm":true,"txt":"Eine bestochene Wache öffnet dir das Tor. Noch kein Belagerungsgerät.","ab":true}
+PASS Anschläge selten, mit Pause, nie in geführten Kampagnen  {"n":52,"jeRunden":38,"mind":22,"arten":3,"sc":0,"own":5}
+PASS Anschlag wartet auf Antwort, Wachen helfen  {"0":0.59625,"1":0.22375}
+PASS Alter Stand mit Agenten lädt  {"a":true,"s":true,"i":11}
+PASS ipad: Ablauf mit Antippen, nichts ragt hinaus  {"liste":[],"n":5,"lauf":[],"st":"lauf","lage":["lage",true,2],"lageA":[],"nach":[true,"wahl",2],"wahlA":[],"ber":[true,"Es ist gelungen"],"berA":[],"ende":true,"gpA":[],"gp":[true,1,"abwehr"],"dreiA":[],"drei":2,"ortA":[]}
+PASS iphone: Ablauf mit Antippen, nichts ragt hinaus  {"liste":[],"n":5,"lauf":[],"st":"lauf","lage":["lage",true,2],"lageA":[],"nach":[true,"wahl",2],"wahlA":[],"ber":[true,"Es ist gelungen"],"berA":[],"ende":true,"gpA":[],"gp":[true,1,"abwehr"],"dreiA":[],"drei":2,"ortA":[]}
+PASS Alle Eingänge führen zum Auftrag  {"tel":true,"leiste":true,"hof":true,"fam":true,"rat":true,"frei":true}
+PASS Vier echte Runden mit laufendem Auftrag  {"t":4,"auf":3,"st":["lauf","lauf","-","-"]}
+PASS Kampagne hannibal: Runden laufen, kein Anschlag, keine Bündnisse und Feldherren im Angebot  {"hof":true,"n":4,"k":["tor","vorrat","aufstand","wissen"],"st":true,"t":3,"gp":false,"id":"hannibal"}
+PASS Kampagne wikinger: Runden laufen, kein Anschlag, keine Bündnisse und Feldherren im Angebot  {"hof":true,"n":4,"k":["tor","vorrat","wissen","aufstand"],"st":true,"t":3,"gp":false,"id":"wikinger"}
+PASS Kampagne republik: Runden laufen, kein Anschlag, keine Bündnisse und Feldherren im Angebot  {"hof":true,"n":4,"k":["tor","vorrat","aufstand","wissen"],"st":true,"t":3,"gp":false,"id":"republik"}
+PASS keine Fehler  []
+16/16
+ENDE 0 nach 73 s

@@ -1,0 +1,8 @@
+PASS Kriegserklärung fragt nach dem Ziel  {"f":"etrusker","b":true,"n":["Etrurien nehmen\nFällt der Ort an dich, bieten sie Frieden an.","Tribut erzwingen\nSiege im Feld genügen. Danach bieten sie Gold und Frieden.","Ihre Macht brechen\nZwei Orte und klare Überlegenheit. Danach zahlen sie viel."]}
+PASS Ziel gespeichert, Gegner wehrt ab  {"st":"war","zg":{"rom":{"k":"ort","pi":2,"t":12},"etrusker":{"k":"abwehr","t":12}}}
+PASS Ort gefallen: Ziel erreicht, ein Friedensangebot  {"m2":0.7203488943488952,"m3":4.73499035369775,"pr":[{"from":"etrusker","to":"rom","type":"peace","gold":22,"kz":1}],"n":1,"log":["Seleukidenreich erhebt sich zum Königreich Persien.","Rom erklärt Etrusker den Krieg.","Kriegsziel erreicht: Etrurien nehmen. Etrusker ist bereit, über Frieden zu reden."]}
+PASS KI hat ein Ziel, alter Krieg ohne Ziel stürzt nicht  {"z":{"a":"Lakonien nehmen","b":"Den Angriff abwehren"},"frei":null,"a":{"ok":true,"m":3.0892784734645193}}
+PASS Auswahl für alle Paare ohne Fehler  []
+PASS keine Fehler  []
+6/6
+ENDE 0 nach 101 s
