@@ -1,0 +1,13 @@
+alt geladen 24 s {"sd":[0.8,0.38,0.47],"wetter":"klar","tex":62}
+alt totale Aufrufe/Dreiecke je Ziel {"2048x2048":[123,644645],"1194x834":[186,1299544],"298x208":[5,5]}
+alt mittel Aufrufe/Dreiecke je Ziel {"2048x2048":[129,893309],"1194x834":[172,1668589],"298x208":[5,5]}
+alt flach Aufrufe/Dreiecke je Ziel {"2048x2048":[129,951411],"1194x834":[146,1823097],"298x208":[5,5]}
+alt PASS Abbau {"vor":62,"nach":0,"rein":true}
+alt PASS keine Fehler
+neu geladen 21 s {"k":{"rechnen":23,"gesamt":76,"werfer":16,"hoehe":[-1,13]},"sd":[0.8,0.38,0.47],"wetter":"klar","tex":63,"nochmal":{"rechnen":0,"gesamt":742,"werfer":16,"hoehe":[-1,13]}}
+neu totale Aufrufe/Dreiecke je Ziel {"2048x2048":[124,535565],"1194x834":[175,878103],"298x208":[5,5]}
+neu mittel Aufrufe/Dreiecke je Ziel {"2048x2048":[125,518645],"1194x834":[161,1247148],"298x208":[5,5]}
+neu flach Aufrufe/Dreiecke je Ziel {"2048x2048":[124,487145],"1194x834":[134,1400455],"298x208":[5,5]}
+neu PASS Abbau {"vor":63,"nach":0,"rein":true}
+neu PASS keine Fehler
+ENDE 0 nach 331 s
