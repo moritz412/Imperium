@@ -8,3 +8,5 @@ Achtung: Antike zeigt noch die ALTEN Häuser (neue nur Mittelalter).
 - Feuer: flache Flammenbilder, Rauch als eine Säule. Belagerungsturm: Schachbrettmuster.
 - Oberfläche: Reihe der Feindkarten liegt über der Stadt; „Marktplatz einnehmen“ steht dauerhaft mitten im Bild; Wappen überlappen Karten (rotes Wappen über „Equites“, „Anfeuern“ über Truppe); Geisterkarte „Hopliten II“ schwebt in der Stadt.
 - Schleuderer und Bogenschützen nach 1:29 geflohen: prüfen, ob Türme sie zu schnell brechen.
+
+# iPhone, 27.12. 19:15, Höhenburg (Probe): im Schnitt 60, an schweren Stellen 59 Bilder je Sekunde, bis 581 Tausend Dreiecke, 18 Zeichenaufrufe. Fels weich, Felder im Tal wie Tarnmuster, Knöpfe verdecken am Telefon viel.
