@@ -3089,10 +3089,10 @@ const GMATS=[];   // alle Materialien, die beim Wechsel der Grafikstufe neu übe
 /* ---- Gelände-Netz (6 m) + Außenfläche ---- */
 const matGel=new THREE.MeshLambertMaterial({color:0xffffff});   // Licht je Eckpunkt, Schatten je Bildpunkt; das Relief steckt in der Farbe (billiger als Phong + Normalen, wichtig fürs iPad)
 matGel.onBeforeCompile=sh=>{
-  Object.assign(sh.uniforms,GU,ULU,{uTE:{value:TE},uTR:{value:TR},uTP:{value:TP}});
+  Object.assign(sh.uniforms,GU,ULU,{uSo:{value:SD},uTE:{value:TE},uTR:{value:TR},uTP:{value:TP}});
   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;')
     .replace('#include <begin_vertex>','#include <begin_vertex>\nvWP=(modelMatrix*vec4(transformed,1.0)).xyz;');
-  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;uniform sampler2D uTE;uniform sampler2D uTR;uniform sampler2D uTP;uniform float uWT;\n'+GDECL+WSDECL)
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;uniform sampler2D uTE;uniform sampler2D uTR;uniform sampler2D uTP;uniform float uWT;uniform vec3 uSo;\n'+GDECL+WSDECL)
     .replace('#include <map_fragment>',`
 vec2 w=vWP.xz;
 float dd=length(vWP-uKam);
@@ -3129,7 +3129,8 @@ ${LACKER>0?`if(au>.01){vec2 q=vec2(dot(w,uFR),dot(w,vec2(-uFR.y,uFR.x)))+(mB.rg-
   vec3 fc=hh<.4?vec3(${FELDC[0].map(v=>(v/255).toFixed(3))}):hh<.7?vec3(${FELDC[1].map(v=>(v/255).toFixed(3))}):vec3(${FELDC[2].map(v=>(v/255).toFixed(3))});
   float fa=step(fract(hh*7.31),${(LACKER*.9).toFixed(3)})*(1.-smoothstep(.44,.495,max(fr.x,fr.y)))*au*(1.-smoothstep(7.,16.,vWP.y))*(1.-smoothstep(500.,1500.,length(w)));
   fe=mix(fe,vec4(fc,1.),au);fe.a=mix(fe.a,fa,au);}
-float fq=dot(w,uFR)+(mA.g-.5)*.26,fu=sin(fq*8.4),fb=sin(fq*.73+(mB.g-.5)*3.);   // enge Saatreihen, darüber nur schwach die breiten Bahnen der Schnitter
+fe.a=smoothstep(.34,.66,fe.a+(tG.r-.45)*.55+(tH.g-.45)*.5);
+float fq=dot(w,uFR)+(mA.g-.5)*.55+(tH.r-.5)*.22,fu=sin(fq*8.4),fb=sin(fq*.73+(mB.g-.5)*3.);   // enge Saatreihen, darüber nur schwach die breiten Bahnen der Schnitter
 {float zl=1.-smoothstep(60.,190.,dd),br=smoothstep(.35,.62,tH.r*.55+tG.r*.45),lu=smoothstep(.50,.70,mD.r*.5+tH.g*.3+mA.b*.2);   // 25.12.: Reihen sichtbar, dazwischen Erde, ausgetretene und verkrautete Stellen statt glatter Fläche
 vec3 fz=fe.rgb*(1.0+hG*1.15*lk)*(1.0+(mB.r-.5)*.5);fz=mix(fz,fz*vec3(.62,.60,.58),smoothstep(-.1,.75,fu)*(.26+.40*br)*mix(.38,1.,step(fe.g,fe.r))*(1.-smoothstep(22.,80.,dd)));fz*=1.+fb*.055*(.4+br)*zl+(tH.r-.5)*.34*lk+(mD.g-.5)*.22;fz=mix(fz,uC3*(1.05+hE*.8*lk),lu*.42);
 c=mix(c,fz,fe.a*(.93-.45*smoothstep(.56,.74,mA.r*.5+mD.g*.5)));}`:''}
@@ -3163,14 +3164,19 @@ ${WET==='schnee'&&GKL!=='schnee'?`{float sn=smoothstep(.30,.62,mA.g*.5+mB.r*.35+
   float n1=mix(mix(FH(i1),FH(i1+vec2(1,0)),f1.x),mix(FH(i1+vec2(0,1)),FH(i1+vec2(1,1)),f1.x),f1.y),n2=mix(mix(FH(i2),FH(i2+vec2(1,0)),f2.x),mix(FH(i2+vec2(0,1)),FH(i2+vec2(1,1)),f2.x),f2.y),nn=n1*.62+n2*.38;
   vec3 fa=mix(mix(uC1,uC0,n2)*.95,${GKL==='wueste'?'uC1*vec3(.80,.74,.66)':'uC0*vec3(.42,.50,.40)'},smoothstep(.44,.60,nn));fa=mix(fa,uC4*.9,smoothstep(.80,.92,n2)*.5);c=mix(c,fa*(.86+.3*n2),fw);nx*=1.-fw;}}
 // 25.12.: flach gesehen werden Farbflecken und Wolkenschatten in der Ferne zu Streifen: dort in ruhige, großflächige Töne übergehen
+// 27.12.: Die Sonne streicht über den Boden – Furchen, Büschel und Schollen bekommen eine helle und eine dunkle Seite
+vec2 rn=nx*1.55*(1.0-fk)+(tH.ba-.5)*1.15*(1.0-smoothstep(120.,320.,dd))*(1.-sp.b*.5);
+float sonne=1.0;
+${LACKER>0?'rn+=uFR*cos(fq*8.4)*fe.a*(.10+.16*smoothstep(.60,.42,mD.r*.5+tH.g*.3+mA.b*.2))*(1.-.85*smoothstep(24.,80.,dd))*(1.-smoothstep(80.,170.,dd));':''}
+{vec3 bn=normalize(vec3(rn.x,1.,rn.y));float so=dot(bn,uSo)/max(uSo.y,.22);sonne=clamp(1.+(so-1.)*${WET==='regen'?'.35':GKL==='schnee'?'.55':'.85'},.46,1.62);sonne*=1.-.30*smoothstep(.10,-.22,hG+(tH.r-.5)*.8)*(1.-fk);}
 float fern=smoothstep(170.,520.,dd)*(1.0-smoothstep(.10,.32,(uKam.y-vWP.y)/max(dd,1.)));
 vec3 ruh=mix(mix(uC0,uC1,${GKL==='wald'?'.12':GKL==='gemaessigt'?'.22':'.42'}),uC2,${Math.min(.75,(HINT?.7:LWALD*.6)).toFixed(2)});
 c=mix(c,ruh*(.94+.12*texture2D(uCloud,w*.0006+.4).r),fern*.86);
-c*=mix(makroAus(mA,mB)*wsch(w,uWT),vec3(.92),fern*.9)*(1.0+dot(nx,vec2(-.55,.41))*(1.0-fk));
+c*=mix(makroAus(mA,mB)*wsch(w,uWT),vec3(.92),fern*.9)*mix(sonne,1.,fern);
 diffuseColor.rgb=c;`)
     .replace('#include <fog_fragment>',DUNST('vWP.y'));
 };
-matGel.customProgramCacheKey=()=>'gelaende14|'+HINT+WET+'|'+(GEL?1:0)+LWALD+'|'+LACKER+GKL+(GEL?GEL.jahr:'');GMATS.push(matGel);
+matGel.customProgramCacheKey=()=>'gelaende15|'+HINT+WET+'|'+(GEL?1:0)+LWALD+'|'+LACKER+GKL+(GEL?GEL.jahr:'');GMATS.push(matGel);
 const gelNetz=(function(){
   const g=new THREE.PlaneGeometry(2*HX,2*HZ,FLU?HX/1.5:GEL?HX/2:HX/3,FLU?HZ/1.5:GEL?HZ/2:HZ/3);g.rotateX(-PI/2);   // mit Fluss 3-m-Netz (Bett 12 m breit)
   const p=g.attributes.position,n=g.attributes.normal;
@@ -17113,6 +17119,7 @@ const RUL_TRAITS={
 // v439 (24.12.): Hinweis zum Marktplatz liegt nicht mehr über den Karten des Gegners
 // v440 (24.12.): Geschlagene Reste des Gegners fliehen, statt die Schlacht endlos hinzuziehen
 // v441 (24.12.): Karte: Wälder neu gerendert (kleinere, dichtere Kronen, runde Flecken mit lockerem Rand, ruhigeres Grün), weiche Baumkanten, großflächige Farbunterschiede im Wald
+// v442 (24.12.): Schlachtfeld: Die Sonne streicht über den Boden – Furchen, Grasbüschel und Erde haben helle und dunkle Seiten, Feldränder klarer
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},

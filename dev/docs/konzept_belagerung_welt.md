@@ -110,7 +110,7 @@ Spielideen:
 2. **Wagenburg** als einzige schnelle Befestigung, ein Befehl.
 3. **Steppenheere als Belagerer:** Ohne eigene Handwerker nur Blockade. Mit eroberten Fachleuten (Forschung oder Provinz) auch Schleudern.
 
-**Vorbild.** Karakorum im Orchon-Tal (im Spiel als Ort vorhanden; ohne geprüften Quellenlink). Die Stadtanlage ist nur teilweise ergraben (unsicher im Aussehen).
+**Vorbild.** Karakorum im Orchon-Tal (im Spiel als Ort vorhanden). Die ummauerte Fläche misst 1,33 km² und war zu etwa 60 % bebaut, Wilhelm von Rubruk nennt vier Tore, auch außerhalb wurde dicht gesiedelt ([Vermessung, Antiquity](https://cambridge.org/core/services/aop-cambridge-core/content/view/S0003598X21001538)). Also kein leerer Zeltplatz mit Mauer. Höhe und Dicke der Wälle sind dort nicht genannt.
 
 **Offen.** Wie stark die Wälle bei Kampf gebraucht wurden, ist unklar; manche dienten eher der Ordnung und Kontrolle.
 
@@ -218,7 +218,7 @@ Die Gebiete sind sehr verschieden und brauchen eigene Bausätze. Im Spiel: Abess
 | Abessinien, Antike bis Napoleon | wenig Stadtmauern; Tafelberge als natürliche Festungen; ab 17. Jh. Gondar mit Palastmauer | Palastbezirk, wandernde Hoflager | Bergplateau |
 | Nubien, ab Völkerwanderung | Lehm- und Steinmauern am Nil (Dongola) | ummauerter Kern | Uferfort |
 | Westlicher und mittlerer Sudan, ab Mittelalter | Erdwälle und Lehmmauern, teils sehr lang (Kano) | weite Mauer mit Feldern innen | Dorf mit Wall oder Dornverhau |
-| Swahili-Küste, ab Mittelalter | Mauern begrenzt; portugiesische und omanische Forts ab 16. Jh. | Steinstadt am Hafen | Lehmhaus-Dorf, meist offen |
+| Swahili-Küste, ab Mittelalter | Mauern begrenzt; portugiesische Forts ab 16. Jh., omanische erst ab dem späten 17. Jh. | Steinstadt am Hafen | Lehmhaus-Dorf, meist offen |
 | Simbabwe, ab Mittelalter | hohe Trockenmauern (ohne Mörtel) um Elitebezirke | große Einfriedung und Hügelbezirk | kleinere Steinringe |
 | Große Seen, ab Mittelalter | Erdwälle und Gräben, Zäune (unsicher je Ort) | große Hofanlage des Herrschers | Gehöfte |
 | Madagaskar, ab Mittelalter | Hügel mit Gräben und Steintoren | Palasthügel | befestigtes Hügeldorf |
@@ -234,7 +234,7 @@ Spielideen:
 2. **Tafelberg:** ein einziger Pfad. Verteidiger lässt Steine rollen, Angreifer sucht mit kleiner Gruppe einen zweiten Aufstieg.
 3. **Feuergefahr:** Strohdächer machen Feuer mächtig, aber die Beute verbrennt mit.
 
-**Vorbild.** [Kilwa Kisiwani](https://whc.unesco.org/en/list/144). Zweites Vorbild: Groß-Simbabwe (in diesem Lauf ohne geprüften Link).
+**Vorbild.** [Kilwa Kisiwani](https://whc.unesco.org/en/list/144). Zweites Vorbild: Groß-Simbabwe, Außenmauer der Großen Einfriedung bis 11 m hoch, am Fuß bis 6 m dick, rund 252 m lang ([Met Museum](https://www.metmuseum.org/essays/great-zimbabwe)). Für den Sudan-Gürtel: [Mauern von Kano](https://en.wikipedia.org/wiki/Ancient_Kano_City_Walls), rund 9 bis 15 m hoch, am Fuß etwa 12 m dick, 15 Tore.
 
 **Offen.** Zweck der Mauern von Groß-Simbabwe wird eher mit Rang und Abgrenzung als mit Krieg erklärt. Diese Gegend ist hier am schwächsten recherchiert.
 
@@ -293,7 +293,7 @@ Im Spiel ab der Frühen Neuzeit.
 | Maya | teils Mauern, etwa Mayapán | ummauerte Stadt | offen, Barrikaden |
 | Inka | Steinmauern mit Fugen ohne Mörtel, Terrassen | Cusco mit Sacsayhuaman darüber | pukara (Höhenfestung) |
 | Mapuche | Höhenlagen, Gräben, Palisaden | keine zentrale Hauptstadt | pukara |
-| Kolonialzeit und Napoleon | Hafenfestungen mit Bastionen (Cartagena, Havanna gehört zur Karibik) | Schachbrettstadt ohne Mauer oder mit Bastionen | Fort |
+| Kolonialzeit und Napoleon | Hafenfestungen mit Bastionen (etwa Cartagena) | Schachbrettstadt ohne Mauer oder mit Bastionen | Fort |
 
 **Häuser und Stadtbild.** Tenochtitlan: Lehmziegel- und Steinhäuser mit Flachdach, Höfe, Kanäle, Stufenpyramiden. Maya: Häuser mit Strohdach auf niedrigen Sockeln, weiße Kalkbauten im Zentrum. Anden: Steinsockel, trapezförmige Türen, steile Grasdächer. Kolonialstädte: verputzte, farbige Häuser mit roten Ziegeln und Innenhof.
 
@@ -353,4 +353,4 @@ Geteilt wird die Form, nicht das Aussehen. Jede Gegend bekommt eigene Oberfläch
 
 ## Stand der Recherche
 
-Begrenzt auf 30 Webabrufe. Mehrere Seiten ließen sich nicht öffnen oder gaben wenig her. Häuserbeschreibungen, viele Tabelleneinträge und die Verläufe einzelner Belagerungen beruhen auf Allgemeinwissen. Manche Vorbild-Links stammen aus Suchtreffern und wurden nicht gelesen (Namhansanseong, Yoshinogari, Gorgan-Wall, Aleppo, Kairo, Angkor, Mayapán, Sacsayhuaman, Iroquois-Kriege, Himeji). Vor dem Modellieren einer Gegend lohnt eine kurze Bildrecherche. Nichts davon ist im Spiel umgesetzt oder auf dem iPad getestet.
+Begrenzt auf 30 Webabrufe. Mehrere Seiten ließen sich nicht öffnen oder gaben wenig her. Häuserbeschreibungen, viele Tabelleneinträge und die Verläufe einzelner Belagerungen beruhen auf Allgemeinwissen. Manche Vorbild-Links stammen aus Suchtreffern und wurden nicht gelesen (Namhansanseong, Yoshinogari, Gorgan-Wall, Aleppo, Kairo, Angkor, Mayapán, Sacsayhuaman, Iroquois-Kriege, Himeji). Vor dem Modellieren einer Gegend lohnt eine kurze Bildrecherche. Nachtrag 27.12.: Für die Baupläne (`bauplaene/welt.md`) wurden weitere Quellen geöffnet und oben einzelne Stellen berichtigt. Nichts davon ist im Spiel umgesetzt oder auf dem iPad getestet.

@@ -647,3 +647,6 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 ## v440
 - v440: Aufgabe-Regel für Computerreste (aufT_)
 - v441 (27.12.): Wälder der Kampagnenkarte neu gerendert, weiche Kanten, Farbflächen. Konzept Städte/Burgen/Belagerung geschrieben.
+
+## v442
+- Boden mit Tiefe (Sonnenrelief im Geländeshader), Feldränder schärfer. iPad-Bildrate nicht getestet.
