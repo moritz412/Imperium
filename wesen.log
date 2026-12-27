@@ -1,0 +1,23 @@
+PASS Tabelle: Völker und Züge gibt es, Paare passen zusammen  {"volk":[],"zug":[],"paar":[],"n":{"stolz":49,"erob":33,"hand":35,"rach":17,"gier":19,"bund":17,"opp":24,"treu":8,"vors":13,"fromm":35,"miss":16,"fried":8}}
+PASS Zwölf Wesenszüge, jeder kommt vor
+PASS Jedes Reich hat zwei verträgliche Züge, gleiche Saat gleiches Ergebnis  {"gleich":true,"zwei":true,"rom":["stolz","erob"],"fest":33,"n":34,"frei":113,"falsch":0}
+PASS Ohne Vorgabe entscheidet die Saat, Widersprüche kommen nicht vor  113
+PASS Züge verschieben die Werte in die richtige Richtung  {"erob":{"kr":1.5341001353179973,"bu":-1.5666666666666667,"ha":2.4,"fr":-0.7693764988009593},"fried":{"kr":-0.1658998646820028,"bu":-1.1666666666666665,"ha":2.4,"fr":1.230623501199041},"bund":{"kr":0.7341001353179972,"bu":0.6333333333333337,"ha":2.4,"fr":0.03062350119904078},"miss":{"kr":0.7341001353179972,"bu":-3.5666666666666664,"ha":0.8,"fr":0.03062350119904078},"hand":{"kr":0.43410013531799724,"bu":-1.5666666666666667,"ha":5.4,"fr":0.4306235011990407},"stolz":{"kr":0.7341001353179972,"bu":-2.1666666666666665,"ha":2.4,"fr":-0.9693764988009592}}
+PASS Schalter aus: keine Wirkung
+PASS Zuschlag zur Kriegslust bleibt unter 0,9, gegen den Spieler unter 0,4; der Spieler selbst hat keinen  [0.85,0.4,[0,0,1]]
+PASS Wortbruch, Hilfe und milder Frieden werden gemerkt  {"bruch":["bruch"],"satz":"Du hast dein Wort gebrochen. Das ist nicht vergessen.","gnade":["gnade"],"tribut":0,"land":0,"hilfe":["hilfe"],"v":[1,0.74,0.47,0.16,0],"s":["Du hast ihnen im Krieg beigestanden.","Deine Hilfe im Krieg ist lange her."],"aus":0}
+PASS Tribut oder Land genommen: kein milder Frieden
+PASS Erinnerung verblasst langsam und verschwindet  [[1,0.74,0.47,0.16,0],["Du hast ihnen im Krieg beigestanden.","Deine Hilfe im Krieg ist lange her."]]
+PASS Schalter aus: kein Gedächtnis
+PASS Geraubte Stadt: gemerkt, macht kriegslustiger, zurückgegeben ist vergessen  {"a":[["raub",6]],"pi":6,"satz":"Du hast ihnen Bovianum genommen.","lust":0.06520000000000004,"ohne":-0.25,"zurueck":0}
+PASS Neuer Herrscher: der zweite Zug wechselt manchmal, der erste bleibt, der Nachbar erfährt es  {"n":16,"erst":true,"paar":true,"log":16}
+PASS „Rüstet gegen dich“ genau dann, wenn die KI Krieg beginnen würde  {"rue":25,"rueKrieg":25,"sonst":235,"sonstKrieg":0}
+PASS Erzfeind: eine Runde Vorwarnung, dann Krieg  [false,"Bricht nächste Runde den Frieden",1,true]
+PASS Vorwarnung nennt den Ort, den das Heer dann angreift, und wiederholt sich nicht  {"s":{"k":"zieht","t":"Will als Nächstes Reate","c":"#e58a62"},"ziel":1,"meld":1,"noch":1,"A":["samniten",1]}
+PASS Alte Spielstände ohne die Felder laufen weiter  {"a":true,"s":"Wartet auf eine Schwäche an deiner Grenze","z":["rach","stolz"]}
+PASS In Geschichten aus  [false,0,""]
+PASS Wesen und Stimmung auf Karte, Liste und Tisch  ["Rachsüchtig und stolzRüstet gegen dichDu hast ihnen Bovianum genommen.","Rachsüchtig und stolzRüstet gegen dichDu hast ihnen Bovianum genommen.","Rachsüchtig und stolzRüstet gegen dichDu hast ihnen Bovianum genommen."]
+PASS Anzeige passt ins Bild  [{"l":"Rachsüchtig und stolzRüstet gegen dichDu hast ihnen Bovianum genommen.","lu":true},{"t":"Rachsüchtig und stolzRüstet gegen dichDu hast ihnen Bovianum genommen.","passt":true}]
+PASS keine Fehler  []
+21/21
+ENDE 0 nach 60 s
