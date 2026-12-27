@@ -10433,6 +10433,7 @@ function aiEconomy(f){
   const F=S.fac[f];aiUnits(f);aiColonize(f);aiHof(f);try{aiEmbargo(f);aiPriv(f);}catch(e){console.warn('KI-Handel',e);}
   if(F.gold>350&&Math.random()<0.25){const regs=[...new Set(provsOf(f).map(pi=>PROV_DEF[pi].reg))].filter(r=>!govOf(f,r)&&REG[r].provs.filter(pi=>S.prov[pi].owner===f).length>=2);if(regs.length){const r=regs[0],L=govCands(f,r);if(appointGov(f,r,0)){const G=govOf(f,r);G.dir=frontierOf(f).some(pi=>PROV_DEF[pi].reg===r)?'mil':'grow';}}}
   if(!S.wbuild[f]&&Math.random()<0.15){const W=WONDERS.find(W=>W.ep<=ep()&&W.ep>=ep()-1&&wonderDarf(f,W)&&!S.wonders[W.id]&&!Object.values(S.wbuild).some(b=>b&&b.id===W.id)),c=capitalOf(f);if(W&&c!=null&&F.gold>wonderCost(W)*1.8)startWonder(f,c,W.id);}
+  if(F.res&&TECH_BY[F.res.id]&&TECH_BY[F.res.id].rep&&TECHS.some(t=>techAvail(f,t)))F.res=null;   // v438: aus der Wiederholungsforschung zurück, sobald es Neues gibt (sonst blieben KI-Reiche nach dem Epochenwechsel stehen)
   if(!F.res){const av=TECHS.filter(t=>techAvail(f,t));if(av.length){let pick=av[Math.floor(Math.random()*av.length)];try{const w=av.map(t=>{const m=techMult(f,t);return Math.pow(1/m,1.5)*(t.wende?(S.turn>=S.epochTurn+EPOCH_MIN-8?14:6):1);}),sw=w.reduce((a,b)=>a+b,0);let r=Math.random()*sw;for(let i=0;i<av.length;i++){r-=w[i];if(r<=0){pick=av[i];break;}}}catch(e){}
     try{if(pick.wahl){const o=TECH_BY[pick.ex];if(o&&techAvail(f,o)&&wahlScore(f,o)>wahlScore(f,pick))pick=o;}}catch(e){}setResearch(f,pick.id);}else setResearch(f,REP[Math.floor(Math.random()*3)].id);}
   if(F.gold<200)return;
@@ -17121,6 +17122,7 @@ const RUL_TRAITS={
 // v435 (24.12.): Stadttore tragen Banner aus Stoff in den Farben des Reichs; Dächer und Putz natürlicher
 // v436 (24.12.): Wenn das Gerät die Grafik anhält, wird gesichert und mit einem Tipp weitergespielt statt einzufrieren; Spielstände brauchen nur noch etwa ein Zwanzigstel des Platzes; Seeschlacht mit einzeln sichtbaren Riemen
 // v437 (24.12.): Schlachten rechnen rund ein Drittel bis die Hälfte weniger Geometrie: weniger Last für iPad und Akku; Feldsteine und Grenzsteine natürlicher
+// v438 (24.12.): Computerreiche forschen nach dem Epochenwechsel wieder weiter (viele blieben bisher dauerhaft stehen)
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
