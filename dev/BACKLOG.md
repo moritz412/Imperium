@@ -255,6 +255,7 @@ Messlatte (Moritz, 13:13): **besser als Rome 2**, nicht nur so gut.
 - **NACHTAUFTRAG Moritz 23.12. 21:47/21:48:** Roadmap Schritte 3–6 der Reihe nach abarbeiten (Seeschlachten nicht, erst besprechen). Wenn fertig: alles grafisch verbessern, vor allem Schlachtfeld, Bäume, spätere Epochen und ihre Städte. Er hat noch nie eine Belagerung gesehen (Rammböcke usw.) → **vorgezogen: Weg zur Belagerungsschlacht prüfen.** Morgens ehrliche Übersicht: was ist online, was offen.
 - **Grafikfehler aus der Bilderserie (24.12., offen):** Kletterer neben den Leitern beim Mauersturm; toter Elefant wirkt wie Rohre, Schatten versetzt; Hafen von Karthago liegt im Binnenland, Neuzeithäfen zu groß; Rom und Karthago haben schon 300 v. Chr. ein Kolosseum/Amphitheater; harte Kanten der Bodenflecken am Waldrand.
 - **Entscheidung Moritz 25.12. 11:06:** Bauen: gefangene Feldherren, Heere mit Ruhm, Großbauten fürs Spätspiel (Goldsenke), Neuzeit-Sturm mit Bastionen/Bresche, Überfall auf das eigene Heer beim Marsch. **Nicht bauen: Schlachtorte auf der Karte.**
+- **v441 (erledigt):** Bäume der Karte neu: Atlas, weiche Kanten, Farbflächen.
 - **v440 (erledigt):** v440: Aufgabe-Regel für Computerreste (aufT_)
 - **v439 (erledigt):** v439: Ortsschild (ortsch) weicht den Gegnerkarten aus
 - **v438 (erledigt):** v438: KI hing nach dem Epochenwechsel in der Wiederholungsforschung fest; Lauf über 120 Runden: vorher bis zu 8 Reiche ohne neue Forschung, danach keines
@@ -472,7 +473,8 @@ Fokus Europa → durch die Epochen → Nebenschauplätze. Bilder selbst generier
 ## Weiter am 28.12. (Wecker 02:00)
 - **Freigegeben (Moritz, 27.12., 9:11):** Gesamtkonzept Bauen mit allen drei Vorschlägen: zwei Richtungen je Viertel, Mangel langsam mit Vorwarnung, zuerst die Anzeige bei gleichen Regeln.
 - **Rückweg:** Zweig `sicherung/v440-vor-umbau` (2cbba45).
-- [ ] **Bäume auf der Karte** (Moritz: „Bäume noch nicht angegangen“): Die Haine aus v422 wirken als ausgeschnittene, gelbgrüne Klumpen. `pc/karte_bb/baeume_schlacht.js` ist auf kleinere, dichtere Kronen, runde Flecken mit lockerem Rand und ruhigere Farben umgestellt. Danach `GROSS=1 python3 atlas.py <ordner>`, im Shader `vegBBMat` weiche Kanten (alphaToCoverage) und großflächige Farbunterschiede. Vorher/Nachher-Bild.
+- [x] Bäume auf der Karte neu (v441).
+- [ ] **Neues Konzept Städte, Burgen, Belagerung:** `docs/konzept_stadt_belagerung.md` (auch https://claude.ai/artifact/Jp9SNp9F7fSuC9HjwbGAUS). Wartet auf drei Entscheidungen von Moritz (Schlüsselorte, bleibende Schäden, Reihenfolge). Schritt 1, die Probestraße aus echten Bauteilen als Bild, geht schon ohne Antwort: Er will ausdrücklich mehr Details, kleinere Ziegel, richtig hohes Fachwerk und Spuren von Leben.
 - [ ] **Konzept Schritt 1:** neue Stadtseite in `stzHtml` (Stände mit Stimmung und Wunsch, ein Satz zum größten Problem mit Wegen, Vorschau braucht/bringt/belastet), Regeln unverändert.
 - [ ] Grafik, Rest: Tiefe für Rüstung und Boden, Höfe und Dachgauben prüfen, Staub auf der Grafikkarte, Städte der Karte feiner, Trailer (PC).
 - Hilfsskripte der Cloud-Sitzung liegen in `tools/cloud/` (Pfade erwarten sie in `/tmp`).
