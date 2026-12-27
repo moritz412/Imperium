@@ -4710,7 +4710,9 @@ function baueGeschosse(){   // Speere liegen in Flugrichtung (Bahn-Tangente), St
   }
 }
 /* Geschütze (R6): je Geschütz eine Balliste (Teil aus umgebung.json) am Platz der Mannschaft; aufgegeben (bleibt stehen), wenn die ganze Bedienung tot ist oder flieht */
+let artVor=false;
 function baueGeschuetze(){
+  if(!artVor&&U.length){artVor=true;ARTG.vor(U.map(u=>u.def.art&&u.def.art.geraet));}
   ARTG.neu();
   for(const u of U){
     const A=u.def.art;if(!A||!A.geraet||u.state==='wartet')continue;if(!u.gun)u.gun=[];
@@ -6804,7 +6806,9 @@ const ARTG=(function(){
       else seil(G_.seil,0,ty,tz,0,ty-1.7*Math.cos(nach*2),tz+1.7*Math.sin(nach*2));
       if(t>D*.18&&t<D*.72)seil(G_.seil,0,ty,tz,0,.70,-2.85);}
   }
-  return{T,PL,zeichne,neu(){for(const k in T)for(const n in T[k])if(T[k][n].isInstancedMesh)T[k][n].count=0;},fertig(){for(const k in T)for(const n in T[k]){const o=T[k][n];if(o.isInstancedMesh){o.visible=o.count>0;o.instanceMatrix.needsUpdate=true;}}},mund:g=>(T[g]||(T[g]=def[g]())).mund};
+  let warm=0;const LEER=new THREE.Matrix4().makeScale(0,0,0);
+  /* vor(): Geschütze, die später als Verstärkung kommen, schon beim Laden bauen und einmal unsichtbar zeichnen (27.12.: iPad verlor genau beim Eintreffen den Grafikspeicher) */
+  return{T,PL,zeichne,vor(L){for(const g of L)if(g&&!T[g]){T[g]=def[g]();warm=3;}},neu(){for(const k in T)for(const n in T[k])if(T[k][n].isInstancedMesh)T[k][n].count=0;},fertig(){for(const k in T)for(const n in T[k]){const o=T[k][n];if(o.isInstancedMesh){if(warm>0&&!o.count){o.setMatrixAt(0,LEER);o.count=1;}o.visible=o.count>0;o.instanceMatrix.needsUpdate=true;}}if(warm>0)warm--;},mund:g=>(T[g]||(T[g]=def[g]())).mund};
 })();
 /* ==== Streitwagen (24.12.): zwei Pferde, Wagen läuft an der Deichsel nach, Lenker und Kämpfer stehen auf dem Korb. Britannisch-keltisch, persischer Sichelwagen, chinesischer Wagen mit Schirm ==== */
 const WAGEN=(function(){
