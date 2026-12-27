@@ -37626,7 +37626,7 @@ const KETTEN={
   '2c':{t:()=>'Wagen mit deinem Siegel',i:['ev_haendler'],s:c=>`An der Grenze hat ${NF(c.y)} sechs Wagen angehalten. Unter dem Korn lagen Klingen, auf den Säcken war dein Siegel. Die Fuhrleute haben nichts gesagt. Noch nicht.`,o:[
     ['Dich offen dazu bekennen',0,[['ruf',5],['rel',8],['relY',-14]]],['Das Siegel für gefälscht erklären',0,[['ruf',-6],['relY',-2],['order',.5,6]]],['Wagen und Fuhrleute freikaufen',90,[['relY',3],['rel',5]]]]}}},
  geisel:{n:'Das Kind mit dem Siegelring',ep:[0,2],start(f){const x=rnd1(keNb(f));return x?{x,n:keMann(x,9)}:null;},x:1,g:{
-  1:{fr:1,t:()=>'Das Kind mit dem Siegelring',i:['ev_thron','ev_heirat'],s:c=>`${NF(c.x)} will Ruhe an der Grenze und schickt ein Pfand: ${c.n}, neun Jahre alt, ein Sohn des Hauses. Er steht allein im Hof und hält sein Pferd selbst.`,o:[
+  1:{fr:1,t:()=>'Das Kind mit dem Siegelring',i:['ev_thron','ev_heirat'],s:c=>`An der Grenze zu ${NF(c.x)} soll Ruhe sein. Als Pfand kommt ${c.n}, neun Jahre alt, ein Sohn des Hauses. Er steht allein im Hof und hält sein Pferd selbst.`,o:[
     ['Ihn mit deinen Kindern erziehen',60,[['nap',12],['kul',15]],'2a',12],['Ihn unter Wache halten',0,[['nap',12],['order',1,8],['rel',-4]],'2b',12],['Ihn nach Hause schicken',0,[['rel',14],['order',-.5,6]],'2c',11]]},
   '2a':{t:c=>`${c.n} ist erwachsen`,i:['ev_talent','ev_feldherr'],s:c=>`${c.n} kennt deine Lieder, deine Festungen und die Schwächen deiner Feldherren. In ${NF(c.x)} ist der Thron umstritten, und eine Partei ruft nach ihm.`,o:[
     ['Ihn mit Geschenken ziehen lassen',90,[['rel',18],['dank']]],['Ihm ein Kommando geben',0,[['heer',4],['rel',-8]]],['Ihn nicht gehen lassen',0,[['order',1,10],['rel',-16],['gar',.08,10]]]]},
