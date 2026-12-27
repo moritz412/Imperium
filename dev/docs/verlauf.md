@@ -698,3 +698,8 @@ Tests: kz_t 6/6, smoke, welt_t 7/7, wesen_t 21/21, leiste_t 13/13, tisch_t 12/12
 - Balance (KI gegen KI, 24 Schlachten je Epoche, vorher → jetzt): Dauer 130–189 → 212–269 s (Ziel 360–600 verfehlt); Verlierer Tote ohne Verfolgung 22–28 → 30–44 %; Sieger 18–24 → 19–34 % (Ziel 10–20 verfehlt); Speer gegen Speer wankt nach 39 → 83 s; Blide 2,2 → 3,6–3,9 Tote je Volltreffer; Umstellte vernichtet 0 → 100 %; Fliehende von Reitern getötet 31 → 79 %. Sturm behält die alten Nahkampfwerte. Bestandsaufnahme aller Gefechte: `simulation_stand.md`.
 - Narben (`NB_AN`, nbMerken, nbRunde): Mauerschaden P.ms (Bresche 0,8, Tor 0,5; heilt 0,1 je Runde, nicht bei Belagerung; schwächt die Verteidigung bis 24 %), 20 % der Gefallenen des Siegers kehren nach drei Runden zurück, geschlagene Einheiten mit über 50 % Ausfall drei Runden −8 Mut. Nur selbst geschlagene Schlachten, nicht berechnete.
 - Tests: smoke 4/4, welt 7/7, nb 11/11, eschlacht_integ ohne Fehler, kessel 5/5, front 7/7, orte 20/20, sturm 7/7, burg 19/19, leiste 13/13, epochen 30/30. Echtes iPad nicht getestet.
+
+## v461 (28.12.) Berühmte Schlachten, Belagerungsreihe
+- 16 Datensätze (`RUHM`), Medaillen lokal, keine eigenen Kampfregeln. Messung KI gegen KI mit der Balance v460 siehe unten; Bilder-Wunschliste `bilder_reihe.md`.
+- Tests: reihe_t beide Hälften, smoke 4/4, frei_burg 7/7. Echtes iPad nicht getestet, Schwierigkeit für Menschen nicht getestet.
+- Siege der Spielerseite: gaugamela 5/5,cannae 5/5,talas 4/5,hastings 5/5,panipat 5/5,nagashino 5/5,tondibi 5/5,waterloo 4/5,handan 3/4,syrakus 2/4,ansi 4/4,gaillard 3/4,azcapotzalco 4/4,konstantinopel 2/4,wien 4/4,saragossa 4/4

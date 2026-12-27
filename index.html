@@ -2007,6 +2007,7 @@ html:not(.stda) #start{background:#0d0a07!important}html:not(.stda) #start>*{vis
         <button class="stbig" data-stgo="stStory"><b>Geschichte spielen</b><small id="stStoryN">Geschichten mit Kapiteln, Zielen und Rang</small></button>
         <button class="stbig" data-stgo="stFree"><b>Endlos spielen</b><small>Wähle ein Volk und führe es durch fünf Epochen</small></button>
         <button class="stbig" id="freiBtn"><b>Freie Schlacht</b><small>Stell zwei Heere zusammen und kämpfe sofort</small></button>
+        <button class="stbig" id="ruhmBtn"><b>Berühmte Schlachten</b><small>Feldschlachten und die Belagerungsreihe</small></button>
         <button class="stbig" id="stSetBtn"><b>Einstellungen</b><small>Ton, Grafik, Oberfläche</small></button>
         <button class="stbig" id="stMoreBtn" data-stgo="stMore"><b>Mehr …</b><small>Geschichten, Erfolge, Mehrspieler, Hilfe</small></button>
       </div>
@@ -19690,6 +19691,7 @@ const RUL_TRAITS={
 // v458 (27.12.): Kriegsziele: Bei jeder Kriegserklärung wählst du eins von drei Zielen (Ort, Tribut, Macht brechen). Ist es erreicht, bietet der Gegner Frieden an. Auch die KI führt Krieg für ein Ziel und hört eher auf, wenn sie es hat.
 // v459 (28.12.): Viertel über die Epochen: Alte Viertel veralten langsam und lassen sich erneuern, je Epoche wählst du ein Wahrzeichen je Provinzhauptstadt, der Bedarf wandert mit (Salz, Papier, Kohle), Handwerk versorgt die eigene Stadt. Freie Schlacht: große Städte zum Stürmen und Verteidigen, mit Vorstadt, Feldern und Plätzen.
 // v460 (28.12.): Feldschlacht neu abgestimmt: Nahkampf dauert doppelt so lang, Geschütze reißen Lücken, Umstellte kämpfen bis zum Ende, Reiter machen Fliehende nieder. Narben der Schlacht: Breschen bleiben Runden offen, Verwundete kehren zurück, geschlagene Einheiten sind erschüttert.
+// v461 (28.12.): Berühmte Schlachten im Hauptmenü: acht Feldschlachten und eine Belagerungsreihe mit acht Belagerungen, von Gaugamela und Handan bis Waterloo und Saragossa, mit Medaillen.
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
@@ -32410,6 +32412,7 @@ function eschStart(args){
   };
   const einheiten=bau(mine,0,playerAttacker?a:ctx.defArmies[0]).concat(bau(foe,1,playerAttacker?ctx.defArmies[0]:a));
   if(HI)(HI.uns?hinterStellenUns:hinterStellen)(einheiten);
+  if(args.frei&&args.frei.extra)args.frei.extra(einheiten);   // Berühmte Schlachten: Entsatz und Batterie aus dem Datensatz
   const pf=S.player,ef=HI?(HI.uns?HI.x.f:HI.e.f):LG?(playerAttacker?LG.foes[0].f:a.f):playerAttacker?P.owner:a.f;
   const hex=f=>{try{return parseInt(String(FACTIONS[f].color).replace('#',''),16);}catch(e){return null;}};
   let c0=hex(pf),c1=hex(ef);
@@ -36292,7 +36295,7 @@ function vszZeigen(f,msg){const D=$('#dialog'),p=S.player,d=dip(p,f),rel=relatio
 #start #stMain .stbig.primary{min-height:92px;grid-template-columns:64px 1fr}#start #stMain .stbig.primary:before{border-color:#ffdf9a;box-shadow:0 0 0 4px #ffdf9a33,0 0 28px #ffcf6a77,inset 0 0 0 3px #0008}#start #stMain .stbig.primary>b{font-size:31px!important;color:#ffe3a3!important}#start .stbig.primary .uico{display:none}
 #start #stMore .stbig:not(:has(b)){font:700 25px/1.05 Alegreya,serif;letter-spacing:0;text-shadow:0 2px 8px #000;align-content:center}#start #stMore .stbig[data-sub]:after{content:attr(data-sub)!important;grid-column:2;font:500 16px/1.2 'Alegreya Sans',sans-serif!important;color:#d0c3a6!important}#start #stMore .stbar h2{display:none}
 #start .stbar .btn{all:unset;cursor:pointer;font:700 19px/44px Alegreya,serif;color:#e9c277;padding:0 14px 0 0}
-${Object.entries({'#contBtn':'weiter','#loadBtn':'truhe','#stMain [data-stgo=stStory]':'buch','#stMain [data-stgo=stFree]':'karte','#freiBtn':'krieg','#stSetBtn':'rad','#stMoreBtn':'balken','#chronBtn':'buch','#achBtn':'kranz','#mpBtn':'leute','#impBtn':'pfeil','#offBtn':'truhe','#stHelpBtn':'frage'}).map(([a,b])=>`#start ${a}{--i:${SIEG.url(b)}}`).join('')}
+${Object.entries({'#contBtn':'weiter','#loadBtn':'truhe','#stMain [data-stgo=stStory]':'buch','#stMain [data-stgo=stFree]':'karte','#freiBtn':'krieg','#ruhmBtn':'kranz','#stSetBtn':'rad','#stMoreBtn':'balken','#chronBtn':'buch','#achBtn':'kranz','#mpBtn':'leute','#impBtn':'pfeil','#offBtn':'truhe','#stHelpBtn':'frage'}).map(([a,b])=>`#start ${a}{--i:${SIEG.url(b)}}`).join('')}
 #start .startmus{all:unset;cursor:pointer;position:fixed!important;right:max(28px,env(safe-area-inset-right))!important;top:calc(20px + env(safe-area-inset-top))!important;font:700 17px/44px Alegreya,serif;color:#e9c277;text-shadow:0 1px 6px #000;z-index:3}}`;document.head.appendChild(st);
  document.documentElement.classList.add('stda');const s=$('#start'),akt=()=>{const z=$('#stSub');s.classList.toggle('sub',!!z&&!z.hidden);};new MutationObserver(akt).observe($('#stSub'),{attributes:true,attributeFilter:['hidden']});akt();
  // Geschichten: Kacheln als Bilder, Text erst auf der eigenen Seite der Geschichte
@@ -37128,6 +37131,184 @@ function freiSee(){const W=FRW,e=ep(),ost=f=>/chines|japan|korea|suedost/.test(f
   const hoer=ev=>{if(ev.source!==h.querySelector('iframe').contentWindow||!ev.data)return;if(ev.data.typ==='seeschlacht'){erg=ev.data;return;}if(ev.data.typ!=='seeschlacht-zurueck')return;removeEventListener('message',hoer);h.remove();window.SEE_AUFTRAG=null;W.txt=erg?(erg.sieg?'Sieg zur See':'Niederlage zur See'):'';freiBau();};addEventListener('message',hoer);}
 function freiZu(){const el=freiEl();el.hidden=true;el.innerHTML='';FREI=null;S=null;try{resetPeople();}catch(e){}try{showStart();}catch(e){location.reload();}}
 $('#freiBtn').addEventListener('click',()=>{AUDIO.sfx('click');FREI=1;S=null;freiWelt(FRW.e);});
+
+/* ===================== Berühmte Schlachten und Belagerungsreihe (28.12., Moritz 27.12.) =====================
+   Jede Schlacht ist nur ein Datensatz: Er richtet eine Wegwerf-Welt ein (FREI, nichts wird gespeichert) und startet die Strecke der Freien Schlacht
+   mit festen Werten. Keine eigenen Kampfregeln, KI und Balance bleiben. Gespeichert werden nur die Medaillen.
+   heer: 'rolle[:variante][*anzahl]' je Einheit, m = Mannstärke mal Faktor. verst: Entsatz (t Sekunden, rand aus Sicht von Seite 0: 'rechts' = links im Bild).
+   gold/silber: höchster Anteil eigener Gefallener für die Medaille; jeder Sieg gibt mindestens Bronze. */
+const RUHM=[
+ {id:'gaugamela',n:'Gaugamela',art:'feld',ep:0,jahr:-331,saison:2,ti:'adiabene',ort:'Gaugamela',bild:'battle_win_pers_a1',grad:2,
+  du:{f:'makedonien',p:'makedonien',c:'griechisch',fh:'Alexander',heer:'spear:phalanx*3 spear:hoplit sword cav*3 missile:speerw',m:1.1},
+  er:{f:'seleukiden',p:'perser',c:'persisch',name:'Persien',fh:'Dareios',heer:'cav:wagen*2 cav:harch cav sword*2 spear:hoplit missile*2',m:1},
+  gel:{typ:'plain',form:'ebene',klima:'steppe',wald:.02,acker:0},wet:'hitze',
+  text:'Alexander trifft auf das weit größere Heer des Großkönigs Dareios III. Ein Stoß seiner Reiterei gegen die Mitte entschied die Schlacht, Dareios floh.',lage:'Offene Ebene ohne Deckung. Persien hat Sichelwagen und viel Reiterei.',ziel:'Zerschlage das persische Heer.',gold:.25,silber:.45},
+ {id:'cannae',n:'Cannae',art:'feld',ep:0,jahr:-216,saison:1,ti:'daunien',ort:'Cannae',bild:'hist_cannae_x1',grad:2,
+  du:{f:'karthago',p:'karthago',c:'punisch',fh:'Hannibal',heer:'spear:libyer*2 sword:langschw*2 sword:scutar cav:numid*2 cav missile:balear',m:1.2},
+  er:{f:'rom',p:'rom',c:'latein',fh:'Paullus',heer:'sword:manipel*3 spear:socii*3 cav missile:speerw',m:.95},
+  gel:{typ:'plain',form:'ebene',klima:'mittelmeer',wald:.03,acker:.15},wet:'hitze',
+  text:'Hannibal stand einem weit größeren römischen Heer gegenüber. Er ließ die Mitte zurückweichen und schloss die Flügel zur Umfassung.',lage:'Flaches Land. Rom ist zahlreicher, du hast die bessere Reiterei.',ziel:'Umfasse und schlage Rom.',gold:.25,silber:.45},
+ {id:'talas',n:'Am Talas',art:'feld',ep:1,jahr:751,saison:1,ti:'kasachen',ort:'Talas',bild:'battle_win_china_m1',grad:1,
+  du:{f:'araber',p:'abbasiden',c:'arabisch',name:'Abbasiden',fh:'Ziyad ibn Salih',heer:'cav:khurasani*2 cav spear*2 sword*2 missile*2',m:1},
+  er:{f:'slawen',p:'tang',c:'chinesisch',name:'Tang-China',fh:'Gao Xianzhi',heer:'spear*3 sword*2 missile*3 cav',m:1.05},
+  verst:{s:0,t:110,rand:'ruecken',n:'Die Karluken',c:'steppe',p:'uiguren',heer:'cav:harch*2'},
+  gel:{typ:'plain',form:'huegel',klima:'steppe',wald:.06,acker:0},wet:'klar',
+  text:'Abbasiden und Tang stritten um die Vorherrschaft in Mittelasien. Die Karluken wechselten während der Schlacht die Seite und entschieden sie gegen China.',lage:'Steppe am Fluss Talas. Die Karluken greifen später im Rücken des Feindes ein.',ziel:'Halte stand und schlage das Tang-Heer.',gold:.25,silber:.45},
+ {id:'hastings',n:'Hastings',art:'feld',ep:2,jahr:1066,saison:2,ti:'belgae_b',ort:'Hastings',bild:'vk_k3_schildwall_x1',grad:2,
+  du:{f:'makedonien',p:'nordleute',c:'keltisch',name:'Normandie',fh:'Wilhelm',heer:'cav:feudal*3 spear:sergeant*2 sword missile*3',m:1.05},
+  er:{f:'briten',p:'angelsachsen',c:'britisch',name:'Angelsachsen',fh:'Harald',heer:'spear:fyrd*4 sword:husk*3 missile',m:1.15},
+  gel:{typ:'rough',form:'huegel',klima:'gemaessigt',wald:.18,acker:.1},wet:'klar',
+  text:'Herzog Wilhelm griff König Haralds Schildwall auf einem Höhenzug an. Erst als die Reihen aufbrachen, fiel die Entscheidung; Harald starb in der Schlacht.',lage:'Der Gegner steht oben. Schützen und Reiter müssen den Wall lockern.',ziel:'Brich den Schildwall.',gold:.3,silber:.5},
+ {id:'panipat',n:'Panipat',art:'feld',ep:3,jahr:1526,saison:0,ti:'delhi',ort:'Panipat',bild:'in_akbar_4',grad:1,def:1,
+  du:{f:'osmanen',p:'mogul',c:'persisch',name:'Babur',fh:'Babur',gun:1,heer:'art*2 missile*3 cav:harch*2 spear*2',m:1.2},
+  er:{f:'rom',p:'lodi',c:'indisch',name:'Sultanat Delhi',fh:'Ibrahim Lodi',heer:'cav:elef2 cav:sowar*2 sword*2 spear*2 missile',m:.95},
+  gel:{typ:'plain',form:'ebene',klima:'steppe',wald:.05,acker:.1},wet:'hitze',
+  text:'Babur, ein Nachfahre Timurs, schlug den zahlenmäßig weit überlegenen Sultan von Delhi mit Geschützen und Reitern. Der Sieg legte den Grund für das Mogulreich.',lage:'Weite Ebene. Der Sultan bringt Elefanten, du hast Kanonen.',ziel:'Halte die Linie und vertreibe den Gegner.',gold:.25,silber:.45},
+ {id:'nagashino',n:'Nagashino',art:'feld',ep:3,jahr:1575,saison:1,ti:'owari',ort:'Nagashino',bild:'in_nobunaga_3',grad:1,def:1,
+  du:{f:'syrakus',p:'oda',c:'japanisch',name:'Oda',fh:'Nobunaga',gun:1,heer:'missile*4 spear*3 sword cav',m:1},
+  er:{f:'samniten',p:'takeda',c:'japanisch',name:'Takeda',fh:'Katsuyori',heer:'cav*4 sword*2 spear*2 missile',m:1},
+  gel:{typ:'rough',form:'huegel',klima:'gemaessigt',wald:.3,acker:.2,fluss:{z:-4,fords:[-70,-10,55]}},wet:'klar',
+  text:'Takeda Katsuyori belagerte die Burg Nagashino. Oda Nobunaga und Tokugawa Ieyasu kamen zum Entsatz und empfingen seine Angriffe mit Arkebusen hinter Palisaden.',lage:'Ein Bach mit Furten trennt die Heere. Deine Schützen sind die Stärke.',ziel:'Halte dem Ansturm stand.',gold:.25,silber:.45},
+ {id:'tondibi',n:'Tondibi',art:'feld',ep:3,jahr:1591,saison:0,ti:'gao',ort:'Tondibi',bild:'battle_win_afrika_m1',grad:2,
+  du:{f:'karthago',p:'songhai',c:'afrikanisch',name:'Songhai',fh:'Askia Ishaq',heer:'cav*3 spear*3 missile*2 sword',m:1.15},
+  er:{f:'rom',p:'marokko',c:'berber',name:'Marokko',fh:'Dschudar Pascha',gun:1,heer:'missile*3 art cav*2 spear',m:.95},
+  gel:{typ:'plain',form:'ebene',klima:'wueste',wald:0,acker:0},wet:'hitze',
+  text:'Ein kleines marokkanisches Heer mit Feuerwaffen zog durch die Sahara gegen das Reich Songhai. Bei Tondibi schlug es die Übermacht; hier kannst du die Geschichte wenden.',lage:'Offenes Land am Niger. Du hast mehr Männer, der Gegner Gewehre und Geschütze.',ziel:'Überrenne die Schützenreihe.',gold:.3,silber:.5},
+ {id:'waterloo',n:'Waterloo',art:'feld',ep:4,jahr:1815,saison:1,ti:'nervier',ort:'Waterloo',bild:'sc_hundert_x1',grad:2,def:1,
+  du:{f:'briten',p:'grossbritannien',c:'britisch',fh:'Wellington',heer:'spear*4 missile:jaeger sword:grenad cav art*2',m:1},
+  er:{f:'makedonien',p:'frankreich_kaiser',c:'franzoesisch',name:'Frankreich',fh:'Napoleon',heer:'spear:garde spear*3 sword cav:kuerass*2 art*2',m:1},
+  verst:{s:0,t:150,rand:'rechts',n:'Blüchers Preußen',c:'deutsch',p:'preussen',heer:'spear*2 cav'},
+  gel:{typ:'rough',form:'huegel',klima:'gemaessigt',wald:.15,acker:.45},wet:'regen',
+  text:'Wellington hielt einen Höhenrücken gegen Napoleons Angriffe. Am Nachmittag griffen Blüchers Preußen in der französischen Flanke ein.',lage:'Du hältst die Höhe. Die Preußen kommen von links.',ziel:'Halte aus, bis der Feind weicht.',gold:.25,silber:.45},
+
+ /* ---- Belagerungsreihe, in zeitlicher Folge ---- */
+ {id:'handan',n:'Handan',art:'halten',ep:0,jahr:-258,saison:2,ti:'henan',ort:'Handan',bild:'vg_tang_2_x1',grad:1,
+  du:{f:'illyrer',p:'zhao',c:'chinesisch',name:'Zhao',fh:'Zhao Sheng',heer:'spear*3 sword*2 missile*3',m:1},
+  er:{f:'boier',p:'qin',c:'chinesisch',name:'Qin',fh:'Wang Ling',heer:'spear*3 sword*3 missile*2',m:1},
+  verst:{s:0,t:200,rand:'hinten',n:'Entsatz aus Wei und Chu',p:'chu',heer:'spear sword missile'},
+  fest:1,mauer:{grad:2,stufe:2,schaden:.15},ger:{lad:true,ram:true},gel:{typ:'plain',klima:'gemaessigt',wald:.12},wet:'klar',
+  text:'Qin belagerte die Hauptstadt von Zhao fast drei Jahre lang. Heere aus Wei und Chu brachten schließlich die Rettung.',lage:'Stadt in der Ebene. Entsatz kommt, wenn du lange genug hältst.',ziel:'Halte die Stadt.',gold:.3,silber:.55},
+ {id:'syrakus',n:'Syrakus',art:'sturm',ep:0,jahr:-212,saison:0,ti:'syrakus',ort:'Syrakus',bild:'in_hannibal_4',grad:2,
+  du:{f:'rom',p:'rom',c:'latein',fh:'Marcellus',heer:'sword:manipel*5 spear:socii*2 missile:speerw*2',m:1.25},
+  er:{f:'syrakus',p:'syrakus',c:'griechisch',fh:'Epikydes',heer:'spear:hoplit*2 missile*2 sword',m:.85},
+  fest:2,mauer:{grad:3,stufe:2,fest:{turm:'geschuetz'},schaden:.4},ger:{lad:true,ram:true,tow:true},gel:{typ:'rough',klima:'mittelmeer',wald:.1},wet:'klar',
+  text:'Rom belagerte Syrakus, dessen Verteidiger Geschütze und Maschinen des Archimedes einsetzten. Erst 212 v. Chr. drang Marcellus in die Stadt ein.',lage:'Starke Mauer, Türme mit Geschützen.',ziel:'Nimm den Markt.',gold:.3,silber:.55},
+ {id:'ansi',n:'Ansi',art:'halten',ep:1,jahr:645,saison:2,ti:'liaodong',ort:'Ansi',bild:'vg_goguryeo_1_x1',grad:2,
+  du:{f:'syrakus',p:'goguryeo',c:'koreanisch',name:'Goguryeo',fh:'Festungsherrn',heer:'spear*3 missile*3 sword*2',m:1},
+  er:{f:'samniten',p:'tang',c:'chinesisch',name:'Tang-China',fh:'Taizong',heer:'spear*3 sword*3 missile*2 cav',m:1},
+  fest:2,mauer:{grad:2,stufe:3,fest:{graben:'graben',turm:'schuetzen'},schaden:.2},ger:{lad:true,ram:true,tow:true},gel:{typ:'rough',form:'huegel',klima:'wald',wald:.45},wet:'klar',
+  text:'Kaiser Taizong kam mit dem Heer der Tang vor die Bergfestung Ansi. Die Verteidiger hielten auch einem aufgeschütteten Erdwall stand, und vor dem Winter zogen die Tang ab.',lage:'Hohe Mauer im Bergland. Der Gegner bringt viel Gerät.',ziel:'Halte die Festung, bis die Zeit um ist.',gold:.3,silber:.55},
+ {id:'gaillard',n:'Château Gaillard',art:'burg',ep:2,jahr:1204,saison:0,ti:'kaleter',ort:'Château Gaillard',bild:'siege_m1',grad:3,burg:2,
+  du:{f:'makedonien',p:'frankreich',c:'franzoesisch',name:'Frankreich',fh:'Philipp',heer:'spear*3 sword*4 missile*2',m:1.25},
+  er:{f:'briten',p:'england',c:'britisch',name:'England',fh:'Roger de Lacy',heer:'spear sword*2 missile',m:.9},
+  gel:{klima:'gemaessigt',wald:.25},wet:'klar',
+  text:'Richard Löwenherz hatte die Burg über der Seine bauen lassen. Philipp II. belagerte sie monatelang und nahm sie 1204 Werk für Werk.',lage:'Höhenburg mit Höfen hintereinander. Jeder Hof muss einzeln fallen.',ziel:'Erobere die Burg.',gold:.3,silber:.55},
+ {id:'azcapotzalco',n:'Azcapotzalco',art:'sturm',ep:2,jahr:1428,saison:1,ti:'tenochtitlan',ort:'Azcapotzalco',bild:'in_dreibund_1',grad:1,
+  du:{f:'rom',p:'azteken',c:'indigen',name:'Mexica',fh:'Itzcóatl',heer:'sword:jaguar*3 spear*3 missile*2 sword',m:1.2},
+  er:{f:'karthago',p:'azteken',c:'indigen',name:'Tepaneken',farbe:'#a0522d',fh:'Maxtla',heer:'spear*2 missile*2 sword',m:.9},
+  fest:1,mauer:{grad:2,stufe:2,schaden:.2},ger:{lad:true,ram:true},gel:{typ:'plain',klima:'gemaessigt',wald:.12},wet:'klar',
+  text:'Tenochtitlan und Texcoco erhoben sich gegen die Tepaneken, die das Hochtal von Mexiko beherrschten. Mit dem Fall ihrer Stadt begann der Aufstieg des Dreibunds.',lage:'Mauern aus Stein im Hochtal. Nur Leitern und Rammbalken.',ziel:'Nimm den Platz der Stadt.',gold:.3,silber:.55},
+ {id:'konstantinopel',n:'Konstantinopel',art:'halten',ep:2,jahr:1453,saison:0,ti:'byzantion',ort:'Konstantinopel',bild:'in_suleiman_3',grad:3,
+  du:{f:'makedonien',p:'rhomaeer',c:'griechisch',name:'Byzanz',fh:'Konstantin',heer:'spear*3 sword*2 missile*3',m:1},
+  er:{f:'osmanen',p:'osmanen',c:'steppe',name:'Osmanen',fh:'Mehmed',gun:1,heer:'missile:janits*2 sword*3 spear*3 missile',m:1},
+  fest:2,mauer:{grad:3,stufe:3,art:'stein',fest:{graben:'graben',turm:'schuetzen',tor:'doppel',wall:'dick'},schaden:.3},ger:{lad:true,ram:true},batterie:1,gel:{typ:'plain',klima:'mittelmeer',wald:.08},wet:'klar',
+  text:'Sultan Mehmed II. belagerte die Stadt mit großen Geschützen. Sie fiel im Mai 1453, Kaiser Konstantin XI. starb bei der Verteidigung.',lage:'Starke Mauern, wenige Verteidiger. Der Gegner hat schwere Kanonen.',ziel:'Halte die Stadt.',gold:.35,silber:.6},
+ {id:'wien',n:'Wien',art:'halten',ep:3,jahr:1683,saison:2,ti:'pannonien',ort:'Wien',bild:'battle_win_n2',grad:2,
+  du:{f:'makedonien',p:'habsburg',c:'deutsch',name:'Österreich',fh:'Starhemberg',gun:1,heer:'spear*2 missile*3 sword art',m:1},
+  er:{f:'osmanen',p:'osmanen',c:'steppe',name:'Osmanen',fh:'Kara Mustafa',gun:1,heer:'missile:janits*2 sword*3 spear*2 art',m:1},
+  verst:{s:0,t:240,rand:'hinten',n:'Sobieskis Entsatzheer',c:'polnisch',p:'polen',heer:'cav:husar*2 sword'},
+  fest:2,mauer:{grad:3,stufe:3,schaden:.35},ger:{lad:true,ram:true},batterie:1,gel:{typ:'plain',klima:'gemaessigt',wald:.15},wet:'regen',
+  text:'Zwei Monate lang hielt Wien der Belagerung durch das Heer Kara Mustafas stand. Dann kam das Entsatzheer unter König Jan III. Sobieski.',lage:'Bastionen, aber schon angeschlagen. Entsatz ist unterwegs.',ziel:'Halte die Stadt, bis Hilfe kommt.',gold:.3,silber:.55},
+ {id:'saragossa',n:'Saragossa',art:'halten',ep:4,jahr:1808,saison:1,ti:'ilergeten',ort:'Saragossa',bild:'siege_n1',grad:2,
+  du:{f:'karthago',p:'spanien',c:'iberisch',name:'Spanien',fh:'Palafox',heer:'spear*3 missile:voltig*3 sword art',m:1},
+  er:{f:'makedonien',p:'frankreich_kaiser',c:'franzoesisch',name:'Frankreich',fh:'Lefebvre',heer:'spear*3 sword:grenad*2 missile art*2',m:1},
+  fest:1,mauer:{grad:3,stufe:2,schaden:.3},ger:{lad:true,ram:true},batterie:1,gel:{typ:'plain',klima:'mittelmeer',wald:.08},wet:'hitze',
+  text:'Bürger, Bauern und Soldaten verteidigten Saragossa gegen Napoleons Truppen, die im August 1808 abzogen. Erst eine zweite Belagerung zwang die Stadt 1809 zur Übergabe.',lage:'Schwache alte Mauern, viele entschlossene Verteidiger.',ziel:'Halte die Stadt.',gold:.3,silber:.55}];
+
+const RUHM_KEY='imperium.ruhm',RUHM_MED=['','Bronze','Silber','Gold'],RUHM_GRAD=['','Leicht','Mittel','Schwer'];
+const ruhmLesen=()=>{try{const m=JSON.parse(localStorage.getItem(RUHM_KEY)||'{}');return m&&typeof m==='object'?m:{};}catch(e){return{};}};
+function ruhmMerken(id,stufe){const m=ruhmLesen();if(stufe>(m[id]|0)){m[id]=stufe;try{localStorage.setItem(RUHM_KEY,JSON.stringify(m));}catch(e){}}}
+const RUHM_UI={tab:'feld',blatt:null,erg:null,laedt:0};
+const ruhmBelag=s=>s.art!=='feld';
+/* Heer aus der Kurzschrift */
+const ruhmHeer=(f,s,m)=>s.split(' ').flatMap(t=>{const[rv,n]=t.split('*'),[r,v]=rv.split(':');return Array.from({length:+n||1},()=>{const u=newUnit(f,r,v);u.men=Math.round(u.men*(m||1));return u;});});
+function ruhmVolk(S_,d){const F=S.fac[d.f];Object.assign(F,{people:d.p,culO:d.c,alive:true,born:true,gun:!!d.gun});delete F.cul;applyPeople(d.f);if(d.name)FACTIONS[d.f].name=d.name;if(d.farbe)FACTIONS[d.f].color=d.farbe;}
+/* Werte der Schlacht nach dem Aufbau der Freien Schlacht überschreiben */
+{const _g=freiGel;freiGel=function(g,F,ti,att){_g(g,F,ti,att);const z=F.szen;if(!z)return;g.saat=1000+RUHM.indexOf(z)*97;if(z.gel)Object.assign(g,z.gel);if(z.art==='feld'&&!(z.gel&&z.gel.fluss))g.fluss=undefined;
+  if(z.art==='feld')g.dorf=undefined;g.kueste=false;
+  if(g.mauer&&z.mauer){Object.assign(g.mauer,z.mauer);if(g.mauer.sturm){g.mauer.ring=ringGeht(g.mauer);if(z.batterie)g.mauer.geraet.bat=true;}}
+  if(g.burg)g.burg.saat=7;};}
+/* Entsatz und Belagerungsbatterie: zusätzliche Einheiten, gleiche Bauart wie in der Kampagne */
+function ruhmExtra(einheiten,z,a,feind){
+  const V=z.verst;if(V){const d0=V.s?z.er:z.du,f=d0.f,ga=V.s?feind:a;ruhmHeer(f,V.heer,d0.m).forEach((u,k)=>{const d=eschDesc({ref:u,f,ga},V.s);Object.assign(d,{tag:'entsatz'+k,x:0,z:V.s?120:-120,verst:{t:V.t,rand:V.rand,grp:V.s+'_9',heer:V.n}});if(V.c)d.kultur=V.c;if(V.p)d.stamm=V.p;einheiten.push(d);});}
+  if(z.batterie){const sd=z.art==='halten'?1:0,f=(sd?z.er:z.du).f;einheiten.push({s:sd,volk:f,...eschVolk(f),kultur:facCul(f),rolle:'art',variante:'kanone',epoche:ep(),mann:40,name:'Belagerungsbatterie',tag:'batterie',minFig:8,x:sd?88:-88,z:sd?48:-48,mult:{atk:1,def:1,mor:10}});}}
+const ruhmStufe=(z,r)=>{if(!r||!r.sieg||r.rueckzug)return{stufe:0,anteil:0};let n=0,g=0;for(const e of r.einheiten)if(e.seite===0){n+=e.np;g+=Math.max(0,e.np-e.rest-e.geflohen);}const a=n?g/n:0;return{stufe:a<=z.gold?3:a<=z.silber?2:1,anteil:a};};
+
+function ruhmEl(){let e=$('#ruhm');if(!e){e=document.createElement('div');e.id='ruhm';e.hidden=true;document.body.appendChild(e);e.addEventListener('click',ruhmKlick);}return e;}
+function ruhmBild(k){if(PKU[k])return PKU[k];const p=PKOF[k]||RUHM_PK[k];if(p){const w=pkLoad(p);Promise.resolve(w).then(()=>{if(PKU[k])document.querySelectorAll(`#ruhm [data-bild="${k}"]`).forEach(x=>x.style.backgroundImage=`url('${PKU[k]}')`);}).catch(()=>{});}return'';}
+const RUHM_PK={in_akbar_4:'in_n1',in_suleiman_3:'in_n1',in_nobunaga_3:'in_as',in_hannibal_4:'in_a',in_dreibund_1:'in_am',battle_win_n2:'pb_kampf',siege_m1:'pb_kampf',siege_n1:'pb_kampf',hist_cannae_x1:'pb_ev_x',sc_hundert_x1:'pb_sc'};
+const ruhmBg=k=>{const u=ruhmBild(k);return`data-bild="${k}"${u?` style="background-image:url('${u}')"`:''}`;};
+const ruhmSiegel=s=>s?`<span class="ru-rsieg s${s}"><i></i>${RUHM_MED[s]}</span>`:'';
+const ruhmDu=z=>z.du.name||PEOPLE[z.du.p].name,ruhmEr=z=>z.er.name||PEOPLE[z.er.p].name;
+function ruhmBau(){const el=ruhmEl(),U=RUHM_UI,M=ruhmLesen(),Y=el.scrollTop,bel=U.tab==='bel',L=RUHM.filter(z=>ruhmBelag(z)===bel),naechst=bel?L.find(z=>!M[z.id]):null,zahl=b=>{const l=RUHM.filter(z=>ruhmBelag(z)===b);return`${l.filter(z=>M[z.id]).length}/${l.length}`;};
+  let bl='';const z=U.blatt&&RUHM.find(x=>x.id===U.blatt);
+  if(z){const E=U.erg;bl=`<div class="ru-rblatt"><i class="ru-rbg" ${ruhmBg(z.bild)}></i><div class="ru-rtext">${E?`<p class="ru-rerg ${E.stufe?'sieg':''}">${E.stufe?`Sieg ${ruhmSiegel(E.stufe)}`:E.rueckzug?'Rückzug':'Niederlage'}${E.stufe?`<small>${Math.round(E.anteil*100)} % eigene Gefallene</small>`:''}</p>`:''}
+     <em>${fmtYear(z.jahr)}</em><h1>${esc(z.n)}</h1><h2>Du: ${esc(ruhmDu(z))} · Gegner: ${esc(ruhmEr(z))}</h2><p>${esc(z.text)}</p>
+     <dl><dt>Lage</dt><dd>${esc(z.lage)}</dd><dt>Ziel</dt><dd>${esc(z.ziel)}</dd><dt>Schwierigkeit</dt><dd><span class="ru-rpkt">${[1,2,3].map(i=>`<i class="${i<=z.grad?'an':''}"></i>`).join('')}</span>${RUHM_GRAD[z.grad]}</dd><dt>Gold</dt><dd>Sieg mit höchstens ${Math.round(z.gold*100)} % Gefallenen</dd></dl>
+     <div class="ru-rknopf"><button class="ru-rlos" data-r="los:${z.id}">${E?'Noch einmal':'In die Schlacht'}</button><button data-r="zu">Zurück</button></div></div></div>`;}
+  el.innerHTML=`<div class="ru-rin"><div class="ru-rkopf"><h1>Berühmte Schlachten</h1><button data-r="raus">Zum Hauptmenü</button></div>
+   <div class="ru-rtabs"><button data-r="tab:feld" class="${bel?'':'an'}">Feldschlachten <small>${zahl(false)}</small></button><button data-r="tab:bel" class="${bel?'an':''}">Belagerungsreihe <small>${zahl(true)}</small></button></div>
+   <div class="ru-rgrid">${L.map((z,i)=>`<button class="ru-rkarte${z===naechst?' naechst':''}${M[z.id]?' fertig':''}" data-r="karte:${z.id}"><i class="ru-rpic" ${ruhmBg(z.bild)}>${z===naechst?'<u>Als Nächstes</u>':''}${ruhmSiegel(M[z.id]|0)}</i><span><b>${bel?`<s>${i+1}</s>`:''}${esc(z.n)}</b><small>${fmtYear(z.jahr)}</small><em>Du: ${esc(ruhmDu(z))}</em></span></button>`).join('')}</div></div>${bl}`;el.scrollTop=Y;}
+function ruhmKlick(ev){const b=ev.target.closest('[data-r]');if(!b||b.disabled||RUHM_UI.laedt)return;const[a,x]=b.dataset.r.split(':'),U=RUHM_UI;AUDIO.sfx('click');
+  if(a==='raus'){ruhmZu();return;}if(a==='los'){ruhmLos(x);return;}
+  if(a==='tab')U.tab=x;else if(a==='karte'){U.blatt=x;U.erg=null;}else if(a==='zu'){U.blatt=null;U.erg=null;}ruhmBau();}
+function ruhmAuf(){FREI=1;S=null;Object.assign(RUHM_UI,{blatt:null,erg:null,laedt:0});ruhmEl().hidden=false;ruhmBau();}
+function ruhmZu(){const e=ruhmEl();e.hidden=true;e.innerHTML='';freiZu();}
+/* Wegwerf-Welt der Epoche (wie bei der Freien Schlacht), dann die beiden Völker und das Heer nach dem Datensatz */
+async function ruhmWelt(e){try{for(const t of SBODEN.values()){t.tex.dispose();t.mat.dispose();}SBODEN.clear();}catch(x){}
+  try{if(KIT_ON)loadKit(e);}catch(x){}if(!e)newGame('rom');else{if(!WORLDS_IDX)await loadWorlds();const f=WORLDS_IDX[e].facs[0].f;if(!prepWorld(e,f,await wjGet(e)))throw new Error('Welt');}
+  try{pkPreload();}catch(x){}try{refreshAdj();for(const f of PLAYABLE)applyPeople(f);applyEpochLook();}catch(x){console.warn('Berühmte Schlacht Aussehen',x);}}
+async function ruhmLos(id){const z=RUHM.find(x=>x.id===id),el=ruhmEl(),U=RUHM_UI;if(!z||U.laedt)return;U.laedt=1;U.blatt=id;U.erg=null;const k=el.querySelector('.ru-rlos');if(k){k.disabled=true;k.textContent='Die Heere sammeln sich …';}
+  let stadtAlt=null,pi=-1;const zurueck=()=>{if(stadtAlt!=null&&PROV_DEF[pi])PROV_DEF[pi].city=stadtAlt;stadtAlt=null;};
+  try{await ruhmWelt(z.ep);
+    pi=PROV_DEF.findIndex(d=>d.id===z.ti);if(pi<0||!S.prov[pi])throw new Error('Ort '+z.ti);
+    S.year=z.jahr;S.turn=40+z.saison;S.bdiff=startBDiff;const du=z.du,er=z.er;ruhmVolk(S,du);ruhmVolk(S,er);S.player=du.f;
+    const att=z.art==='sturm'||z.art==='burg'||z.art==='feld'&&!z.def;S.prov[pi].owner=att?er.f:du.f;
+    stadtAlt=PROV_DEF[pi].city;PROV_DEF[pi].city=z.ort;
+    const hz=[du,er].map((d,i)=>({id:900001+i,f:d.f,p:pi,name:FACTIONS[d.f].name,mp:0,units:ruhmHeer(d.f,d.heer,d.m)}));
+    hz.forEach((a,i)=>{const d=i?er:du;if(d.fh){a.gen=newGeneral(a.f);Object.assign(a.gen,{n:d.fh,tr:[]});}});
+    const fest=z.fest==null?1:z.fest,ger={lad:false,ram:false,tow:false,...z.ger};
+    el.hidden=true;$('#start').hidden=true;
+    eschStart({a:att?hz[0]:hz[1],ti:pi,playerAttacker:att,lager:{foes:[att?hz[1]:hz[0]],bel:false,sally:false},done:()=>{},
+      frei:{szen:z,art:z.art,e:z.ep,land:'heimat',wet:z.wet,nacht:false,fest,ort:0,ger,burg:z.burg||1,bh:0,
+        extra:L=>ruhmExtra(L,z,hz[0],hz[1]),
+        ende(r){zurueck();$('#start').hidden=false;el.hidden=false;U.laedt=0;if(r){const q=ruhmStufe(z,r);U.erg={...q,rueckzug:!!r.rueckzug};if(q.stufe)ruhmMerken(z.id,q.stufe);}else U.erg=null;ruhmBau();}}});
+    const fb=document.querySelector('#flug .fbild');if(fb&&PKU[z.bild])fb.style.backgroundImage=`linear-gradient(#0006 0,#0000 24%,#0000 45%,#000c 100%),url('${PKU[z.bild]}')`;
+    U.laedt=0;
+  }catch(x){console.warn('Berühmte Schlacht',x);zurueck();U.laedt=0;el.hidden=false;$('#start').hidden=false;toast('Diese Schlacht ließ sich nicht beginnen.');ruhmBau();}}
+{const st=document.createElement('style');st.textContent=`#ruhm{position:fixed;inset:0;z-index:1200;color:#f3ead6;font:500 17px/1.3 'Alegreya Sans',sans-serif;background:radial-gradient(circle at 50% -10%,#33281a,#0d0a07 65%);overflow:auto;-webkit-overflow-scrolling:touch}#ruhm[hidden]{display:none}
+#ruhm button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}#ruhm button:focus-visible{outline:2px solid #ffdf9a;outline-offset:2px}
+#ruhm h1{font:700 38px/1.1 Alegreya,serif;margin:0}#ruhm .ru-rin{max-width:1240px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}
+#ruhm .ru-rkopf{display:flex;justify-content:space-between;align-items:center;gap:20px}#ruhm .ru-rkopf button{font:700 19px/46px Alegreya,serif;color:#e9c277}
+#ruhm .ru-rtabs{display:flex;gap:10px;margin:12px 0 16px}#ruhm .ru-rtabs button{font:700 21px/48px Alegreya,serif;padding:0 22px;border-radius:10px;border:1px solid #6b5230;color:#e9dcc0}#ruhm .ru-rtabs button.an{background:linear-gradient(#c79a4c,#9a6f2c);color:#1c1408;border-color:#f3d58e}#ruhm .ru-rtabs small{font:500 16px 'Alegreya Sans',sans-serif;opacity:.8;margin-left:6px}
+#ruhm .ru-rgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:16px}
+#ruhm .ru-rkarte{display:flex;flex-direction:column;height:clamp(250px,37vh,330px);border-radius:12px;border:1px solid #6b5230;background:linear-gradient(#2e261d,#201a13);overflow:hidden;box-shadow:0 4px 14px #0008}
+#ruhm .ru-rkarte.naechst{border-color:#ffdf9a;box-shadow:0 0 0 2px #ffdf9a,0 0 26px #ffcf6a66}
+#ruhm .ru-rpic{position:relative;flex:1;min-height:0;background:#241b13 center 30%/cover no-repeat;font-style:normal}#ruhm .ru-rpic u{position:absolute;left:0;top:10px;text-decoration:none;font:700 15px/28px Alegreya,serif;padding:0 12px 0 10px;border-radius:0 8px 8px 0;background:linear-gradient(#ecc46c,#a5702a);color:#22170a}
+#ruhm .ru-rkarte>span{display:block;padding:8px 12px 10px}#ruhm .ru-rkarte b{display:block;font:700 21px/1.15 Alegreya,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ruhm .ru-rkarte b s{text-decoration:none;color:#e9c277;margin-right:8px}#ruhm .ru-rkarte small{display:block;color:#cbbd9f;font-size:15px}#ruhm .ru-rkarte em{display:block;font-style:normal;color:#e9c277;font-size:16px}
+#ruhm .ru-rsieg{display:inline-flex;align-items:center;gap:6px;font:700 15px/28px Alegreya,serif;padding:0 10px 0 4px;border-radius:15px;background:#140f0ae6;border:1px solid var(--mc);color:var(--mc)}#ruhm .ru-rsieg i{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8,var(--mc) 45%,#0006);box-shadow:inset 0 0 0 2px #0004}
+#ruhm .ru-rsieg.s1{--mc:#c98a54}#ruhm .ru-rsieg.s2{--mc:#cfd6dc}#ruhm .ru-rsieg.s3{--mc:#f3cf6a}#ruhm .ru-rpic .ru-rsieg{position:absolute;right:8px;top:8px}
+#ruhm .ru-rblatt{position:fixed;inset:0;z-index:2;background:#0a0806;overflow:auto}#ruhm .ru-rbg{position:fixed;inset:0;background:center 30%/cover no-repeat}#ruhm .ru-rbg:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0a0806f7 0,#0a0806e8 40%,#0a080633 75%,#0a080600)}
+#ruhm .ru-rtext{position:relative;width:min(560px,100%);min-height:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 34px max(24px,env(safe-area-inset-bottom)) max(40px,env(safe-area-inset-left))}
+#ruhm .ru-rtext em{font-style:normal;color:#e9c277;font:700 19px Alegreya,serif}#ruhm .ru-rtext h1{font-size:48px;margin:2px 0}#ruhm .ru-rtext h2{font:700 21px/1.2 Alegreya,serif;color:#e9dcc0;margin:0 0 10px}#ruhm .ru-rtext p{margin:0 0 14px;font-size:19px;line-height:1.4}
+#ruhm dl{display:grid;grid-template-columns:auto 1fr;gap:7px 16px;margin:0 0 20px;border-top:1px solid #8a6a38;padding-top:12px}#ruhm dt{color:#cbbd9f}#ruhm dd{margin:0}
+#ruhm .ru-rpkt{display:inline-flex;gap:4px;margin-right:8px}#ruhm .ru-rpkt i{width:11px;height:11px;transform:rotate(45deg);border:1px solid #e9c277}#ruhm .ru-rpkt i.an{background:#e9c277}
+#ruhm .ru-rknopf{display:flex;align-items:center;gap:22px}#ruhm .ru-rlos{font:700 23px/58px Alegreya,serif;padding:0 40px;border-radius:10px;color:#1c1408;background:linear-gradient(#e0b562,#9a6f2c)}#ruhm .ru-rlos[disabled]{opacity:.6}#ruhm .ru-rknopf button[data-r=zu]{font:700 19px/46px Alegreya,serif;color:#e9c277;padding:0 8px}
+#ruhm .ru-rtext p.ru-rerg{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font:700 30px/1.2 Alegreya,serif;color:#d8a092}#ruhm .ru-rtext p.ru-rerg.sieg{color:#ffe3a3}#ruhm .ru-rerg small{font:500 16px 'Alegreya Sans',sans-serif;color:#cbbd9f}
+@media(max-width:900px){#ruhm .ru-rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}#ruhm h1{font-size:28px}}@media(max-height:500px){#ruhm .ru-rkarte{height:200px}#ruhm .ru-rtext{justify-content:flex-start}#ruhm .ru-rtext h1{font-size:30px}#ruhm .ru-rtext p{font-size:16px}}
+@media(max-height:900px){#start #stMain .stmenu .stbig{min-height:66px}#start #stMain .stmenu .stbig.primary{min-height:80px}}`;document.head.appendChild(st);}
+$('#ruhmBtn').addEventListener('click',()=>{AUDIO.sfx('click');ruhmAuf();});
+
 
 /* v419: Wer beim Kriegsausbruch schon im Land des Gegners steht, lagert dort und kann die Stadt oder ein Heer angreifen. */
 const imFeindland=()=>{try{if(!S||S.mp)return;for(const a of S.armies)if(a.f===S.player&&!a.boat&&a.st!=='belagern'&&a.inl!==a.p&&feindland(a.f,a.p)&&atWar(a.f,S.prov[a.p].owner))a.inl=a.p;}catch(e){}};
