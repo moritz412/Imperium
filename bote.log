@@ -1,0 +1,9 @@
+PASS Vier Marken, Rest in einer Zeile  {"da":true,"n":4,"t":"Latium: Ein Aufstand droht, die Ordnung ist sehr niedrig\nDen Heeren fehlt Getreide\nDie Gelehrten haben die Straßenbaukunst erforscht\nRoma: Der Markt ist fertig\nSonst geschah: 2 Meldungen\n✕","r":[26,104,344,456],"bild":["url(\"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAA","url(\"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAA","url(\"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAA","url(\"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAA"]}
+PASS Jede Marke hat ein Bild  ["url(\"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAA","url(\"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAA","url(\"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAA","url(\"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAA"]
+PASS Bilder geladen  ["url(\"blob:http://localhost:877","url(\"blob:http://localhost:877","url(\"blob:http://localhost:877","url(\"blob:http://localhost:877"]
+PASS Antippen springt zum Ort  {"sel":0,"c":0,"g":true}
+PASS „Alles“ öffnet die Liste  {"m":true,"b":false,"t":"✕\nBericht\n\nRunde 6 · 300 v. Chr.\n\nundefined n. Chr.\nLatium: "}
+FAIL Acht Runden, kein Berichtsfenster  ["✕ ERZFEIND Karthago  Suffet von Karthago","Überblick Regionen Ziele Bedrohungen Erz","R7 -","R8 -","R9 Bote 1","Ereignis  Söldner  220 v. Chr. · Latium ","R10 Bote 1","Historisches Ereignis  Olympische Spiele","R11 Bote 0","✕ Kimbern und Teutonen  Kunde aus der Fe","Ereignis  Eine Heirat in die Fremde  180","R12 Bote 2","✕ Angriff durch Samniten  Touta II marsc","R12 -"]
+PASS keine Fehler  []
+6/7
+ENDE 1 nach 92 s
