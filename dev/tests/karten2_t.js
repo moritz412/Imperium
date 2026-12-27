@@ -60,17 +60,13 @@ const f1=await p.evaluate(async()=>{const o1=PAL_W*4,n=PROV_DEF.length*4;setMapM
   const mids=S2.map(([t,M])=>{let m=0;for(let j=0;j<n;j++)if(A[j]!==E[j]&&M[j]!==A[j]&&M[j]!==E[j])m++;return[t,m];}).filter(x=>x[1]>0);
   syncTiles();const F2=PAL.slice(o1,o1+n);let same=0;for(let j=0;j<n;j++)if(F2[j]===E[j])same++;return{ch,mid:mids.length,mids:mids.slice(0,4),frames:fr,startIsOld:dAB===0,endFresh:same===n};});
 ok('Überblendung: Start alt, Zwischenwerte, Ende neu',f1.ch>0&&f1.mid>0&&f1.startIsOld&&f1.endFresh,f1);
-// 6) Region, Rat, Agent
+// 6) Region, Rat
 const r1=await p.evaluate(async()=>{const w=ms=>new Promise(z=>setTimeout(z,ms));setMapMode('pol',true);const reg=PROV_DEF[provsOf(S.player)[0]].reg;openRegion(reg);await w(300);
   const b=[...document.querySelectorAll('#modal button')].find(b=>/Auf der Karte/.test(b.textContent));if(!b)return{err:'kein Knopf'};b.click();await w(400);const r={REGHL,bar:!!$('#regBar')&&!$('#regBar').hidden,modal:!$('#modal').hidden};try{regionOff();}catch(e){}return r;});
 ok('Region „Auf der Karte“ hebt die Region hervor',r1.REGHL!=null&&r1.bar&&!r1.modal,r1);
 const r2=await p.evaluate(async()=>{const w=ms=>new Promise(z=>setTimeout(z,ms));const f=S.player;S.rat=S.rat||{L:[]};S.rat.L.unshift({k:'testkarte',o:'statthalter',urg:3,txt:'Test',why:[],act:{k:'fest',pi:provsOf(f)[0]},vo:'unruhe'});openRat();await w(300);
   const b=document.querySelector('[data-ratmap]');if(!b)return{err:'kein Knopf'};b.click();await w(400);S.rat.L=S.rat.L.filter(x=>x.k!=='testkarte');return{mode:MAPMODE,sel:UI.sel,want:provsOf(f)[0],modal:!$('#modal').hidden};});
 ok('Rat 🗺 → passende Ansicht (Ordnung) und Provinz',r2.mode==='ord'&&r2.sel===r2.want&&!r2.modal,r2);
-const r3=await p.evaluate(async()=>{const w=ms=>new Promise(z=>setTimeout(z,ms));const f=S.player,F=S.fac[f];F.gold=Math.max(F.gold,2000);let ag=agentsOf(f).find(a=>a.t==='haendler'||Object.keys(AG_ACTS).some(k=>AG_ACTS[k].t===a.t&&k==='handel'));
-  if(!ag){const t=Object.keys(AGENT_T).find(t=>AG_ACTS.handel&&AG_ACTS.handel.t===t);try{hireAgent(f,t);}catch(e){return{err:'hire '+e.message};}ag=agentsOf(f).find(a=>a.t===t);}
-  if(!ag)return{err:'kein Agent'};AG_SEL={id:ag.id,act:'handel'};openHof('ag');await w(400);const b=document.querySelector('[data-agmap]');if(!b)return{err:'kein Knopf'};b.click();await w(400);return{mode:MAPMODE,modal:!$('#modal').hidden};});
-ok('Händlerwahl → Handelskarte',r3.mode==='han'&&!r3.modal,r3);
 // 7) altes Speichern/Laden
 const s1=await p.evaluate(async()=>{save(KEY_AUTO);const s=JSON.parse(entpacke(localStorage.getItem(KEY_AUTO)));loadGame(s);setMapMode('dip',true);await new Promise(z=>setTimeout(z,300));return{t:S.turn,ok:true};});
 ok('Speichern/Laden in Diplomatie-Ansicht',s1.ok,s1);

@@ -52,4 +52,4 @@ const Q='g=niedrig&gel=plain&klima=gemaessigt&mauer=2,2,stein,0,sturm&ring=4&saa
  ok('Torturm: schießt am Anfang nicht für den Verteidiger (60 s, kein Schuss)',r8.tb0===1&&r8.p0==='schlacht'&&r8.turmV0===0,r8.turmV0);ok('Torturm: vom Angreifer erobert schießt er auf den Verteidiger (rund 15 Schüsse in 60 s)',r8.tb1===0&&r8.turmA1>=10&&r8.turmA1<=17,r8.turmA1);
  console.log('NICHT GEPRÜFT  Zeughaus (Munition), Verstärkung am Torhaus, Zeitende: kein eigener Nachweis');
  ok('Keine Seitenfehler',errs.length===0,errs.slice(0,3));
- await b.close();const f=R.filter(x=>!x).length;console.log(f?`ERGEBNIS: ${f} FAIL von ${R.length}`:`ERGEBNIS: alle ${R.length} PASS`);process.exit(f?1:0);})();
+ await b.close();const f=R.filter(x=>!x).length;console.log(f?`ERGEBNIS: ${f} FAIL von ${R.length}`:`ERGEBNIS: alle ${R.length} PASS`);console.log((R.length-f)+'/'+R.length);process.exit(f?1:0);})();

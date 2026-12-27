@@ -25,7 +25,7 @@ const PATHS=[
  ['Hof · Parteien',['#navHof','[data-htab="hof"]','.subtabs [data-htab="pol"]'],/Stand|Stände|Partei|Adel/],
  ['Hof · Familie',['#navHof','[data-htab="fam"]'],/Erbe|Haus|Familie/],
  ['Hof · Feldherren',['#navHof','[data-htab="gen"]'],/Feldherr/],
- ['Hof · Agenten',['#navHof','[data-htab="ag"]'],/Agent/],
+ ['Hof · Geheimes',['#navHof','[data-htab="ag"]'],/Verborgenen/],
  ['Hof · Glaube',['#navHof','[data-htab="kir"]'],/Glaube|Toleranz/],
  ['Hof · Rat',['#navHof','[data-htab="rat"]'],/Rat|Berater|Vorschl/],
  ['Forschung · Militär',['#resBtn','[data-rtab="mil"]'],/Forschung|Militär|Krieg/],
@@ -62,10 +62,10 @@ async function run(tag,vp,mob){const b=await chromium.launch({executablePath:pro
  const st=await p.evaluate(()=>{const v=s=>{const e=document.querySelector(s);if(!e)return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0;};return{set:v('#stSetBtn'),help:v('#stHelpBtn'),chron:!!document.querySelector('#chronBtn'),mp:[...document.querySelectorAll('#start button')].some(b=>/Mehrspieler/.test(b.textContent)),ach:[...document.querySelectorAll('#start button')].some(b=>/Erfolge/.test(b.textContent))};});
  ok(tag+' Startmenü: Einstellungen, Hilfe, Geschichten, Mehrspieler, Erfolge',st.set&&st.help&&st.chron&&st.mp&&st.ach,JSON.stringify(st));
  await p.screenshot({path:OUT+tag+'_start.jpg',quality:70,timeout:120000}).catch(()=>{});
- await p.evaluate(()=>{newGame('rom');loadGame(S);closeModal();});await p.waitForFunction(()=>!document.querySelector('#loading[data-gate]'),null,{timeout:400000}).catch(()=>{});await p.waitForTimeout(4000);await p.evaluate(()=>{try{closeModal();}catch(e){}});
+ await p.evaluate(()=>{newGame('rom');loadGame(S);closeModal();});await p.waitForFunction(()=>!document.querySelector('#loading[data-gate]'),null,{timeout:400000}).catch(()=>{});await p.waitForTimeout(4000);await p.evaluate(()=>{try{SZ.weg();closeModal();}catch(e){}});
  const blk=await p.evaluate(()=>{const r=document.getElementById('navReich').getBoundingClientRect();const el=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return el?(el.id||String(el.className)||el.tagName):'-';});console.log('    navReich oben liegt:',blk);
  for(const [name,path,re] of PATHS){
-  await p.evaluate(()=>{try{closeModal();}catch(e){}});
+  await p.evaluate(()=>{try{SZ.weg();closeModal();}catch(e){}});
   let fail='';
   for(const sel of path){
    const h=await p.$(sel.split(',').map(s=>s.trim()).join(','));
@@ -75,7 +75,7 @@ async function run(tag,vp,mob){const b=await chromium.launch({executablePath:pro
    try{await h.scrollIntoViewIfNeeded({timeout:3000}).catch(()=>{});await h.click({timeout:8000});}catch(e){fail='Klick '+sel+': '+e.message.slice(0,80);break;}
    await p.waitForTimeout(350);
   }
-  let txt=fail?'':await p.evaluate(()=>{const m=document.getElementById('modal');return m&&!m.hidden?document.getElementById('dialog').innerText:'';});
+  let txt=fail?'':await p.evaluate(()=>{const m=document.getElementById('modal');return m&&!m.hidden?document.getElementById('dialog').innerText:SZ.auf?SZ.el.innerText:'';});
   const RX=new RegExp(re.source,'i');ok(tag+' '+name,!fail&&RX.test(txt),fail||(RX.test(txt)?'':'Text: '+txt.slice(0,300).replace(/\n/g,' ')));
  }
  // Schließen: kein Fußknopf "Schließen"; ✕ vorhanden; Zurück in Unterfenster
