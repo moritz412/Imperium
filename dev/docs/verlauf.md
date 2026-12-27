@@ -641,3 +641,5 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v439
 - v439: Ortsschild (ortsch) weicht den Gegnerkarten aus
+## v440
+- Klägliche Reste eines Computerheers (Sturm unter 16 %, Feld unter 9 % der Startstärke bei fünffacher Übermacht, ohne Verstärkung) fliehen. Vorher liefen im Sturm auf die Sternfestung 5 Mann über 700 s vor der Mauer herum; jetzt endeten 4 von 4 Läufen vor 400 s. Einheiten des Spielers sind nicht betroffen.
