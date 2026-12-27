@@ -36475,38 +36475,38 @@ const basis=(f,fn)=>Object.fromEntries(own(f).map(i=>[i,fn(i)])),zuwachs=(f,B,fn
 // neu(f,c) baut das Ziel aus der Lage (null: passt nicht). val zählt den Stand, tick läuft je Runde. c: n Orte, q Anteil der verbleibenden Epoche, R Runden
 const DEF={
  land:{cat:'krieg',n:'Neues Land',img:'ev_conq',i:'vas',b:['atk',.03],t:['Mehrer der Grenzen','Landnehmer','Mehrer des Reiches','Herr neuer Lande','Neuordner der Karte'],
-  neu:(f,c)=>{const k=grenz((3+c.n*.22)*c.q,2,18);return{z:k,u:'Orte dazu',txt:`Halte am Ende ${k} Orte mehr als heute (${c.n+k}).`,x:c.n};},val:(f,a)=>Math.max(0,own(f).length-a.x)},
+  neu:(f,c)=>{const k=grenz((4+c.n*.35)*c.q,3,28);return{z:k,u:'Orte dazu',txt:`Halte am Ende ${k} Orte mehr als heute (${c.n+k}).`,x:c.n};},val:(f,a)=>Math.max(0,own(f).length-a.x)},
  region:{cat:'krieg',n:'Eine Region vereinen',img:'ev_triumph',i:'karte',b:['order',.3],t:['Hegemon','Heerkönig','Herzog','Landesherr','Protektor'],
   neu:(f,c)=>{const L=REGION_LIST.map(R=>{const P=R.provs.filter(isAct),h=P.filter(i=>S.prov[i].owner===f).length;return{R,P,h,m:P.length-h};}).filter(x=>x.P.length>=3&&x.h>=1&&x.m>=2&&x.m<=Math.max(3,Math.round(2+c.n*.15))).sort((a,b)=>a.m-b.m||b.h-a.h);
    const x=L[0];return x?{z:x.P.length,s:x.h,u:'Orten der Region',txt:`Halte alle ${x.P.length} Orte der Region ${x.R.name}.`,x:x.R.id,zu:` von ${x.R.name}`}:null;},val:(f,a)=>REG[a.x].provs.filter(i=>isAct(i)&&S.prov[i].owner===f).length},
  burg:{cat:'krieg',n:'Feste Städte bezwingen',img:'siege',i:'krieg',b:['atk',.03],t:['Städtebezwinger','Burgenbrecher','Bezwinger der Burgen','Meister der Bastionen','Festungsbezwinger'],
   neu:(f,c)=>{const k=grenz((2+c.n/15)*c.q,2,5);return{z:k,u:'Städten',txt:`Nimm ${k} Städte durch Belagerung.`,x:stv(f,'siege')};},val:(f,a)=>stv(f,'siege')-a.x},
  sieg:{cat:'krieg',n:'Ruhm im Feld',img:'battle_win',i:'krieg',b:['atk',.03],t:['Sieger im Feld','Heerkönig','Schlachtenlenker','Feldherrnfürst','Marschall der Siege'],
-  neu:(f,c)=>{const k=grenz((5+c.n*.15)*c.q,3,14);return{z:k,u:'Siegen',txt:`Gewinne ${k} Schlachten, im Angriff oder in der Abwehr.`,x:siege(f)};},val:(f,a)=>siege(f)-a.x},
+  neu:(f,c)=>{const k=grenz((10+c.n*.35)*c.q,6,30);return{z:k,u:'Siegen',txt:`Gewinne ${k} Schlachten, im Angriff oder in der Abwehr.`,x:siege(f)};},val:(f,a)=>siege(f)-a.x},
  mauern:{cat:'wehr',n:'Ein Ring aus Mauern',img:'ev_grenzmark',i:'prov',b:['gar',.05],t:['Erbauer der Mauern','Wächter der Grenzen','Burgenherr','Herr der Schanzen','Hüter der Festungen'],
   neu:(f,c)=>{const s=mauern(f),z=Math.min(c.n,s+grenz((2+c.n*.2)*c.q,2,8));return z-s>=1&&z>=2?{z,s,u:'ummauerten Orten',txt:`Gib ${z} Orten Mauern der Stufe II.`}:null;},val:f=>mauern(f)},
  treu:{cat:'wehr',n:'Keinen Fußbreit',img:'ev_feldherr',i:'prov',b:['gar',.05],t:['Schirmherr des Landes','Wächter der Marken','Schild des Reiches','Wahrer des Gleichgewichts','Bollwerk der Heimat'],
   neu:(f,c)=>{if(c.n<3)return null;const k=grenz(22*c.q,12,22);return{z:k,u:'Runden ohne Verlust',txt:`Verliere ${k} Runden lang keinen Ort. Geht einer verloren, beginnt die Zählung neu.`,x:own(f)};},
   tick:(f,a)=>{if(a.x.some(i=>S.prov[i].owner!==f))a.c=0;else a.c=(a.c||0)+1;a.x=own(f);},val:(f,a)=>a.c||0},
  ruhe:{cat:'frieden',n:'Ein Land ohne Murren',img:'ev_ernte',i:'brief',b:['order',.3],t:['Friedensstifter','Stifter des Landfriedens','Gesetzgeber','Vater des Landes','Reformer'],
-  neu:(f,c)=>{if(c.n<3)return null;const T=clamp(Math.round((ordnung(f).avg+.5)*2)/2,2.5,6),k=grenz(18*c.q,10,18);return{z:k,u:'ruhigen Runden',txt:`${k} Runden, in denen die Ordnung im Schnitt mindestens ${fmtNum(T).replace('+','')} ist und kein Ort unter null fällt.`,x:T};},
+  neu:(f,c)=>{if(c.n<3)return null;const T=clamp(Math.round((ordnung(f).avg+1)*2)/2,3,6.5),k=grenz(22*c.q,12,22);return{z:k,u:'ruhigen Runden',txt:`${k} Runden, in denen die Ordnung im Schnitt mindestens ${fmtNum(T).replace('+','')} ist und kein Ort unter null fällt.`,x:T};},
   tick:(f,a)=>{const o=ordnung(f);if(o.avg>=a.x&&o.min>=0)a.c=(a.c||0)+1;},val:(f,a)=>a.c||0},
  handel:{cat:'handel',n:'Netz der Händler',img:'ev_haendler',i:'trade',b:['trade',.05],t:['Gastfreund der Kaufleute','Herr der Karawanen','Schutzherr der Messen','Patron der Kompanien','Meister des Welthandels'],
   neu:(f,c)=>{const N=grenz(tradeCount(f)+2,2,Math.max(2,tradeSlots(f)+1)),k=grenz(14*c.q,8,14);return{z:k,u:'Runden',txt:`Halte ${k} Runden lang ${N} Handelsabkommen zugleich.`,x:N};},tick:(f,a)=>{if(tradeCount(f)>=a.x)a.c=(a.c||0)+1;},val:(f,a)=>a.c||0},
  gold:{cat:'handel',n:'Volle Schatzkammer',img:'ev_schatz',i:'trade',b:['tax',.03],t:['Herr der Schätze','Münzherr','Schatzmeister des Reiches','Fürst des Goldes','Sanierer der Finanzen'],
-  neu:(f,c)=>{let net=0;try{net=Math.max(15,income(f).net);}catch(e){}const g=Math.max(0,S.fac[f].gold),z=Math.ceil(Math.max(900*ec(),g+net*22*c.q)/100)*100;return{z,s:Math.round(g),u:'Gold',txt:`Fülle die Schatzkammer auf ${z.toLocaleString('de-DE')} Gold.`};},val:f=>Math.round(S.fac[f].gold)},
+  neu:(f,c)=>{let net=0;try{net=Math.max(15,income(f).net);}catch(e){}const g=Math.max(0,S.fac[f].gold),z=Math.ceil(Math.max(900*ec(),g+net*18*c.q)/100)*100;return{z,s:Math.round(g),u:'Gold',txt:`Fülle die Schatzkammer auf ${z.toLocaleString('de-DE')} Gold.`};},val:f=>Math.round(S.fac[f].gold)},
  flotte:{cat:'see',n:'Flotte auf allen Wellen',img:'naval_win',i:'karte',b:['trade',.05],t:['Herr der Meerengen','Seekönig','Herr der Galeeren','Admiral der Meere','Herr der Ozeane'],
   neu:(f,c)=>{if(!kueste(f).length)return null;const s=schiffe(f),k=grenz((4+c.n/8)*c.q,3,10);return{z:s+k,s,u:'Schiffen',txt:`Unterhalte eine Flotte von ${s+k} Schiffen.`};},val:f=>schiffe(f)},
  hafen:{cat:'see',n:'Häfen an jeder Küste',img:'dip_handel',i:'trade',b:['tax',.03],t:['Gründer der Häfen','Herr der Küsten','Schutzherr der Seestädte','Herr der Häfen','Meister der Werften'],
   neu:(f,c)=>{const K=kueste(f).length,s=hafen(f),z=Math.min(K,s+grenz((2+K*.25)*c.q,2,7));return z-s>=2?{z,s,u:'Häfen',txt:`Besitze ${z} Häfen.`}:null;},val:f=>hafen(f)},
  staedte:{cat:'bau',n:'Städte wachsen lassen',img:'fest',i:'prov',b:['grow',.05],t:['Städtegründer','Neugründer der Städte','Städtefürst','Zierde der Residenzen','Baumeister der Metropolen'],
-  neu:(f,c)=>{const k=grenz((2+c.n*.3)*c.q,2,10);return{z:k,u:'Aufstiegen',txt:`Lass deine Orte zusammen ${k} Stufen wachsen (Dorf, Stadt, Großstadt).`,x:basis(f,lvlOf)};},val:(f,a)=>zuwachs(f,a.x,lvlOf)},
+  neu:(f,c)=>{const k=grenz((4+c.n*.45)*c.q,3,16);return{z:k,u:'Aufstiegen',txt:`Lass deine Orte zusammen ${k} Stufen wachsen (Dorf, Stadt, Großstadt).`,x:basis(f,lvlOf)};},val:(f,a)=>zuwachs(f,a.x,lvlOf)},
  bau:{cat:'bau',n:'Ein Zeitalter des Bauens',img:'ev_reform',i:'prov',b:['grow',.05],t:['Baumeister','Erneuerer der Straßen','Dombauherr','Bauherr des Reiches','Ingenieur auf dem Thron'],
   neu:(f,c)=>{const k=grenz((12+c.n*2)*c.q,8,45);return{z:k,u:'Ausbauten',txt:`Stelle ${k} Ausbaustufen in deinen heutigen Orten fertig.`,x:basis(f,i=>stufen(S.prov[i]))};},val:(f,a)=>zuwachs(f,a.x,i=>stufen(S.prov[i]))},
  wunder:{cat:'bau',n:'Werke für die Ewigkeit',img:'ev_triumph',i:'gb',b:['order',.3],t:['Erbauer der Wunder','Stifter der Denkmäler','Erbauer der Kathedralen','Herr der Prachtbauten','Schöpfer der Monumente'],
   neu:(f,c)=>{const moeglich=vqAn()&&own(f).some(i=>vtAn(i))||WONDERS.some(W=>W.ep===ep()&&wonderDarf(f,W)&&!S.wonders[W.id]);if(!moeglich||c.q<.6)return null;const k=c.n>=4?2:1;return{z:k,u:k>1?'Werken':'Werk',txt:`Vollende ${k===1?'ein Wahrzeichen oder einen Großbau':`${k} Wahrzeichen oder Großbauten`} dieser Zeit.`,x:werke(f)};},val:(f,a)=>werke(f).filter(k=>!a.x.includes(k)).length},
  schrift:{cat:'geist',n:'Vorsprung des Wissens',img:'ev_gelehrte',i:'buch',b:['rp',.04],t:['Freund der Weisheit','Hüter der Schriften','Stifter der Schulen','Mäzen der Gelehrten','Förderer der Wissenschaft'],
-  neu:(f,c)=>{const L=TECHS.filter(t=>t.ep===ep()&&!t.xc),s=epochTechCount(f,ep()),r=Math.max(1,researchRate(f)),av=L.length?L.reduce((a,t)=>a+t.cost,0)/L.length:60,z=Math.min(L.length-4,s+grenz(c.R*r*1.1/av,5,14));return z-s>=3?{z,s,u:'Künsten dieser Zeit',txt:`Erforsche ${z} Künste dieses Zeitalters.`}:null;},val:f=>epochTechCount(f,ep())},
+  neu:(f,c)=>{const L=TECHS.filter(t=>t.ep===ep()&&!t.xc),s=epochTechCount(f,ep()),r=Math.max(1,researchRate(f)),av=L.length?L.reduce((a,t)=>a+t.cost,0)/L.length:60,z=Math.min(L.length-3,Math.max(EPOCH_TECHS+3,s+grenz(c.R*r*1.5/av,7,18)));return z-s>=3?{z,s,u:'Künsten dieser Zeit',txt:`Erforsche ${z} Künste dieses Zeitalters.`}:null;},val:f=>epochTechCount(f,ep())},
  kunst:{cat:'geist',n:'Hof der Künste',img:'ev_denker',i:'buch',b:['rp',.04],t:['Gönner der Sänger','Schirmherr der Chronisten','Gönner der Künste','Fürst der Musen','Förderer der Akademien'],
   neu:(f,c)=>{const k=Math.ceil((culturePerTurn(f)*c.R*1.5+80*c.q)/10)*10;return{z:k,u:'Kulturpunkten',txt:`Sammle ${k.toLocaleString('de-DE')} Kulturpunkte (Tempel, Schulen, Wunder).`,x:Math.floor(S.culture[f]||0)};},val:(f,a)=>Math.floor(S.culture[f]||0)-a.x},
  glaube:{cat:'geist',n:'Heiligtümer im Land',img:'re_konzil',i:'gb',b:['order',.3],t:['Hüter der Heiligtümer','Schirmherr des Glaubens','Beschützer des Glaubens','Verteidiger des Glaubens','Versöhner der Bekenntnisse'],
@@ -36516,7 +36516,7 @@ const DEF={
  haus:{cat:'haus',n:'Das Haus sichern',img:'ev_thron',i:'hos',b:['order',.3],t:['Stammvater','Ahnherr des Hauses','Begründer der Dynastie','Patriarch des Hauses','Wahrer der Erbfolge'],
   neu:f=>{const s=haus(f);return s<=1?{z:3,s,u:'Stützen des Hauses',txt:'Ein erwachsener Erbe, mit ihm verheiratet, und mindestens zwei Kinder des Herrschers.'}:null;},val:f=>haus(f)},
  bund:{cat:'bund',n:'Treue Verbündete',img:'dip_buendnis',i:'nap',b:['gar',.05],t:['Eidgenosse','Herr des Bundes','Lehnsherr der Fürsten','Schiedsrichter der Höfe','Haupt der Koalition'],
-  neu:(f,c)=>{if(!rivals(f).some(x=>x!=='horde'&&knows(x)))return null;const N=grenz(freunde(f)+1,1,3),k=grenz(14*c.q,8,14);return{z:k,u:'Runden',txt:`Halte ${k} Runden lang ${N===1?'ein Bündnis':`${N} Bündnisse zugleich`}.`,x:N};},tick:(f,a)=>{if(freunde(f)>=a.x)a.c=(a.c||0)+1;},val:(f,a)=>a.c||0}};
+  neu:(f,c)=>{if(!rivals(f).some(x=>x!=='horde'&&knows(x)))return null;const N=grenz(freunde(f)+1,1,3),k=grenz(20*c.q,12,20);return{z:k,u:'Runden',txt:`Halte ${k} Runden lang ${N===1?'ein Bündnis':`${N} Bündnisse zugleich`}.`,x:N};},tick:(f,a)=>{if(freunde(f)>=a.x)a.c=(a.c||0)+1;},val:(f,a)=>a.c||0}};
 const BON={atk:v=>`Angriff +${Math.round(v*100)} %`,order:v=>`Ordnung +${fmtNum(v).replace('+','')}`,gar:v=>`Garnisonen +${Math.round(v*100)} %`,trade:v=>`Handel +${Math.round(v*100)} %`,tax:v=>`Steuern +${Math.round(v*100)} %`,grow:v=>`Wachstum +${Math.round(v*100)} %`,rp:v=>`Forschung +${Math.round(v*100)} %`};
 const bonus=k=>BON[DEF[k].b[0]](DEF[k].b[1]);
 function lage(f){const da=S.turn-(S.epochTurn||0),R=Math.max(12,EPOCH_MIN+3-da);return{n:own(f).length,R,q:clamp(R/(EPOCH_MIN+3),.45,1)};}
@@ -36533,7 +36533,7 @@ function angebot(f){const A=st(),c=lage(f),V=(VOLK[facCul(f)]||'').split(' '),kr
   const out=[];while(out.length<3&&P.length){let r=Math.random()*P.reduce((s,x)=>s+x.w,0),i=0;while(i<P.length-1&&(r-=P[i].w)>0)i++;const x=P[i];out.push(x.k);for(let j=P.length-1;j>=0;j--)if(P[j].cat===x.cat)P.splice(j,1);}
   return out;}
 // Angebot öffnen, wählen, ablehnen
-function anbieten(){if(!an())return false;const A=st(),e=ep(),f=S.player;if(A.g[e]||A.offen&&A.offen.e===e||A.act&&A.act.e===e)return false;if(S.turn-(S.epochTurn||0)>EPOCH_MIN-10)return false;
+function anbieten(){if(!an())return false;const A=st(),e=ep(),f=S.player;if(A.g[e]||A.offen&&A.offen.e===e||A.act&&A.act.e===e)return false;const da=S.turn-(S.epochTurn||0);if(da<(e?0:3)||da>EPOCH_MIN-10)return false;
   const L=angebot(f);if(!L.length)return false;A.offen={e,L,t:S.turn};return true;}
 function offen(){if(!an())return null;const A=st(),O=A.offen;if(!O||O.e!==ep()||A.g[O.e])return null;let L=O.L.map(k=>bauen(k,S.player)).filter(Boolean);if(L.length<O.L.length){O.L=angebot(S.player);L=O.L.map(k=>bauen(k,S.player)).filter(Boolean);}return L.length?L:null;}
 function waehlen(k){const L=offen();if(!L)return false;const a=L.find(x=>x.k===k);if(!a)return false;const A=st();A.act=a;A.g[ep()]=1;A.offen=null;addLog(`Ambition gewählt: ${DEF[k].n}. ${a.txt}`,true,'info');return true;}
@@ -36570,7 +36570,7 @@ function amSammeln(){const f=S.player,e=ep(),A=AMBI.st(),L=provsOf(f),M=PLAYABLE
   const a=A.act&&A.act.e===e?A.act:null;return{e,neu:e+1,rang:M.indexOf(f)+1,von:M.length,top:M.slice(0,4).map(x=>[x,FACTIONS[x].name,provsOf(x).length]),p:L.length,
     werke:wz+C.filter(x=>x.k==='wonder').length,staedte:L.filter(i=>lvlOf(i)>=3).length,kunst:epochTechCount(f,e),ehen:C.filter(x=>/^Hochzeit/.test(x.txt||'')).length,throne:C.filter(x=>x.k==='ruler').length,
     herr:(()=>{try{return dynOf(f).ruler.n;}catch(x){return'';}})(),amb:a?{k:a.k,n:AMBI.DEF[a.k].n,titel:a.titel,done:!!a.done,v:AMBI.stand(a),z:a.z,u:a.u}:null};}
-function amWertHtml(W){const x=W.kap,K=x&&KAP[x.k],a=W.amb,me=S.player,zahl=(n,l,s)=>`<li><b>${n}</b><span>${l}${s?`<small>${s}</small>`:''}</span></li>`;
+function amWertHtml(W){const x=W.kap,K=x&&KAP[x.k],a=W.amb,me=S.player,zahl=(n,l,s)=>!n?'':`<li><b>${n}</b><span>${l}${s?`<small>${s}</small>`:''}</span></li>`;
   const rang=W.top.map((t,i)=>[i+1,...t]);if(W.rang>4)rang[3]=[W.rang,me,FACTIONS[me].name,W.p];
   return`<div class="szbg" style="background-image:url('img/ep_${W.e}.webp')"></div><div class="szv"></div><section class="aml"><p class="ey">Das Zeitalter ${esc(EPOCHS[W.e].gen)} endet</p><h1>${K?`Die Zeit der ${esc(kapPl(x.k))}`:esc(EPOCHS[W.e].name)}</h1><p class="sa">${K?esc(K.s):'Was blieb, erzählen die Enkel.'}</p>
    ${a?`<div class="ama${a.done?' ja':''}"><i>${SIEG(AMBI.DEF[a.k]?AMBI.DEF[a.k].i:'gb')}</i><span><b>${a.done?esc(a.titel):esc(a.n)}</b><small>${a.done?`Ambition „${esc(a.n)}“ erfüllt · ${AMBI.bonus(a.k)}, dauerhaft`:`Nicht vollendet: ${a.v.toLocaleString('de-DE')} von ${a.z.toLocaleString('de-DE')} ${esc(a.u)}`}</small></span></div>`:''}
@@ -36582,11 +36582,11 @@ SZ.el.addEventListener('click',e=>{if(!SZ.el.classList.contains('amb'))return;co
   if(b.dataset.amw){if(AMBI.waehlen(b.dataset.amw)){toast(`Ambition: ${AMBI.DEF[b.dataset.amw].n}. Den Stand findest du unter Reich, Ziele.`);try{refresh();}catch(er){}}}else if(b.hasAttribute('data-amx'))AMBI.ablehnen();SZ.weg();});
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#dialog [data-amauf]')){AUDIO.sfx('click');closeModal();zeigWahl();}});
 // Einhängen: Runde, Wende, Lagebericht, Hinweise, Ziele, Buchende
-{const _n=newRound;newRound=function(){const r=_n.apply(this,arguments);try{if(AMBI.an()){AMBI.pruefen(true);if(S.turn-(S.epochTurn||0)>=(ep()?0:3))AMBI.anbieten();}}catch(e){console.warn('Ambitionen',e);}return r;};}
+{const _n=newRound;newRound=function(){const r=_n.apply(this,arguments);try{if(AMBI.an()){AMBI.pruefen(true);AMBI.anbieten();}}catch(e){console.warn('Ambitionen',e);}return r;};}
 {const _d=doEpoch;doEpoch=function(){let W=null;try{if(AMBI.an()){AMBI.pruefen(true);W=amSammeln();}}catch(e){console.warn('Wertung',e);}const r=_d.apply(this,arguments);
   try{if(W){const A=AMBI.st(),B=(S.books||[])[S.books.length-1]||{};Object.assign(W,{siege:B.wins||0,bel:B.sieges||0,abw:B.defw||0,p0:B.prov?B.prov[0]:W.p,kap:S.kapNeu?{k:S.kapNeu.k}:null});A.wert=W;A.act=null;A.offen=null;}}catch(e){console.warn('Wertung',e);}return r;};}
 {const _e=epochChoices;epochChoices=function(done){let W=null;try{if(AMBI.an()){const A=AMBI.st();if(A.wert&&A.wert.neu===ep())W=A.wert;A.wert=null;}}catch(e){console.warn('Wertung',e);}
-  const wahl=()=>{try{if(AMBI.an()&&AMBI.offen()){zeigWahl(done);return;}}catch(e){console.warn('Ambitionen',e);}done();};
+  const wahl=()=>{try{if(AMBI.an()){AMBI.anbieten();}if(AMBI.an()&&AMBI.offen()){zeigWahl(done);return;}}catch(e){console.warn('Ambitionen',e);}done();};
   if(!W||!SZ.ok()){return _e.call(this,wahl);}
   S.kapNeu=null;try{closeModal();zeigWertung(W,()=>_e(wahl));}catch(e){console.warn('Wertungsblatt',e);_e(wahl);}};}
 {const _a=afterAction;afterAction=function(){const r=_a.apply(this,arguments);try{if(AMBI.an()&&!S.over&&$('#modal').hidden&&!SZ.auf&&!BATTLE){const L=AMBI.offen();if(L&&!S.ambi.offen.gezeigt)zeigWahl();}}catch(e){console.warn('Ambitionen',e);}return r;};}
