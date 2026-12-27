@@ -4,7 +4,21 @@ Stand: `dev/imperium.html` vom 27.12., 12:10 Uhr (v445, die Stände-Zeile der ne
 Kennzeichen: **[C]** im Code gelesen · **[B]** im Bild gesehen (Bilder des Oberflächen-Agenten von heute, `/tmp/rv_oberflaeche_*.jpg`, und vom 25.12., v363, `/tmp/pruef/img/`) · **[L]** eigener Lauf · **[A]** älterer Lauf oder Bericht, nicht neu gemessen · **[V]** vermutet.
 Echtes iPad nicht getestet. Keine Bildraten gemessen.
 
-LAUFDATEN_PLATZHALTER
+## 0. Einordnung nach den Entscheidungen von Moritz (27.12.)
+Ihm fehlen vor allem **Gegner mit Charakter, Geschichten und Ereignisse, ein spannendes Spätspiel**; Rundenlänge ist egal, wenn es spannend ist; **kein geführter Einstieg, nur abschaltbare Hinweise**; Geheimaufträge kommen diese Woche.
+Daraus folgt für diesen Bericht: Schwächen 4 (KI), 2 (Ziele), 8 (Geschichten) und 10 (Kriege) sind die wichtigsten. Schwäche 3 ist kein Längenproblem, sondern eines der Spannung. Bei Schwäche 7 gilt nur noch: Hinweise richtig, knapp und abschaltbar. Reihenfolge der Features in Abschnitt 4 ist danach sortiert.
+
+## Eigener Lauf (ein Lauf, Rechner in der Cloud, Bild abgeschaltet)
+`/tmp/rv_kampagne_lauf.js rom 0 ki 40`, Protokoll `/tmp/rv_kampagne_l3.log`. Rom, neues freies Spiel, 40 Runden mit echtem `endTurn`; für Rom zieht `aiFaction`, Fenster werden automatisch beantwortet (erster Knopf). Ein Bot ist kein Mensch, Zahlen sind Richtwerte. Zwei frühere Versuche scheiterten am Laden (Adresse `/dev/imperium.html` lud in 240 s nicht; über die Wurzel wie in den Tests 30 s).
+- **Keine Seitenfehler, kein Hänger**, 40 Runden in 59 s.
+- Je Runde im Schnitt **6,1 eigene Meldungen, 4,2 Hinweise, 1,6 Fenster, 0,9 Fenster mit echter Wahl**. **17 von 40 Runden ohne ein einziges Wahlfenster**, Runde 36 bis 39 vier am Stück. Spitze: Epochenwende Runde 40 mit **10 Fenstern und 5 Entscheidungen in einer Runde**, die Runde davor 24 Meldungen.
+- Dauerhinweise: „Heer ohne Befehl“ 23 von 40 Runden, „Städte können ausgebaut werden“ 18, „Gelehrte sitzen untätig“ 16, „Uns fehlt Tuch“ 9, „Regionen ohne Statthalter“ 8.
+- Rom wächst von 2 auf 7 Provinzen, Netto +26 bis +69, Gold nie über 450. **Kein Ort kommt in 40 Runden über den Marktflecken hinaus** (Stufen am Ende 2222222); „Roma braucht Kleidung (Tuch)“ ab Runde 6. Roma fällt nicht mehr zum Dorf (Befund aus v288 behoben), wächst aber auch nicht.
+- Ereignisse sind abwechslungsreich (rund 25 verschiedene in 40 Runden), am häufigsten „Eine Gesandtschaft“ (9-mal). Dreimal dasselbe Fenster „Der Glaube in …“ mit denselben drei Antworten.
+- Ordnung im Schnitt 4,1 bis 5,9, nie eine Provinz unter 0. Angekündigte Krise in der Antike vorhanden („Kimbern und Teutonen: noch etwa n Runden“, „Thronstreit droht“).
+- Größte KI-Reiche nach 40 Runden 15 bis 18 Provinzen, 30 bis 38 Reiche leben.
+- Start: 320 Gold, +23 je Runde, Ziel 18 Provinzen („gilt im Napoleonischen Zeitalter“), 6 Hinweise in Runde 1.
+- Der rote Faden war in meinem Lauf nicht aktiv (`S.fd` leer, weil der Lauf über `newGame` statt über das Startmenü beginnt). Sein Verhalten ist deshalb nur am Code geprüft.
 
 ## 1. Die zehn größten Schwächen
 
@@ -21,11 +35,11 @@ LAUFDATEN_PLATZHALTER
 - **Wirkung:** Kein Spannungsbogen je Epoche, kein „noch drei Runden, dann schaffe ich es“. Civilization (Zeitalterpunkte), Old World (Ambitionen) und Total War (Kapitelziele) geben genau hier Halt.
 
 ### 3. Eine Runde hat ein bis zwei echte Entscheidungen, der Rest ist Lesen und Bestätigen
-- **Beleg [A]:** `ist_systeme.md` (v288): Rom, 15 Runden, 1 bis 2 lohnende Wahlen je Runde, Runden ganz ohne Handgriff. `pruefbericht_2512.md` (v363): spät 15 bis 18 eigene Meldungen je Runde, Spitze 38. **[B]:** Runde 1 zeigt am Rundenknopf schon „7“.
+- **Beleg [L]:** 0,9 Wahlfenster je Runde, 17 von 40 Runden ohne, dann 5 Entscheidungen auf einmal an der Wende (siehe Lauf). **[A]** `ist_systeme.md` (v288): 1 bis 2 lohnende Wahlen je Runde. `pruefbericht_2512.md` (v363): spät 15 bis 18 eigene Meldungen je Runde, Spitze 38. **[L]:** Runde 1 zeigt 6 Hinweise.
 - **[C]:** Seit v307 ruhen Hinweise nach zwei Runden (`hinweisFrisch`). Das senkt die Menge, ändert aber nichts daran, dass Hinweise Pflege sind („Heer ohne Befehl“, „Amt frei“) und keine Wahl mit Preis.
-- Scheinentscheidungen: Hofämter (drei Bewerber, die sich fast nur in Prozent und Preis unterscheiden, Bild `ipad_hof.png`), Forschung der Art „+10 %“, Ausbaustufe II nach I, Hofhaltung (drei Stufen, einmal gesetzt).
+- Scheinentscheidungen: Hofämter (Quästor: Steuern +5 % für 40 Gold, +15 % für 80, +10 % für 80 [L]), Forschung der Art „+10 %“, Ausbaustufe II nach I, Hofhaltung (drei Stufen, einmal gesetzt).
 - Echte Entscheidungen: wohin das Heer zieht, wen man angreift, Eroberungsfenster (besetzen, Bund, plündern), Ereignisse, Epochenwende, Verhandlung.
-- **Wirkung:** In Friedenszeiten Leerlauf, im großen Reich Meldungsflut. Die Mitte fehlt: wenige, große, sichtbare Entscheidungen je Runde.
+- **Wirkung:** In Friedenszeiten Leerlauf, im großen Reich Meldungsflut, an der Wende alles auf einmal. Lange Runden wären kein Problem; es fehlt die spannende Wahl in den ruhigen.
 
 ### 4. Die KI spielt ein anderes, einfacheres Spiel
 - **Beleg [C]:** `aiFaction` hebt aus, verschiebt Heere von Provinz zu Provinz und ruft `resolveAttack`. Sie kennt keine Viertel, kein Umland, keine Truppengebäude; Schwierigkeit wirkt über Einnahmen ×0,75 bis ×1,3, Heeresgrenze und Angriffsschwelle (`DIFF`). Kein Charakter je Reich (0 Treffer), nur der Erzfeind hat ein eigenes Verhalten.
@@ -45,15 +59,14 @@ LAUFDATEN_PLATZHALTER
 - Bauen, Ordnung, Hof, Diplomatie, Forschung und Sieg bleiben gleich. Die Regeln sind „freiwilliger Zusatz“ (Kommentar im Code) und gelten nur im freien Spiel.
 - Epoche 4 dauert 31 Runden (1790 bis 1821 bei einem Jahr je Runde) und ist zugleich das Finale; für ein eigenes Spielgefühl bleibt kaum Zeit.
 - Gut ist die Wende selbst: Kapitel, eine Entscheidung (`EP_TRANS`), ein Vermächtnis und eine dauerhafte Reform (`epochChoices`). Das sind aber vier Fenster hintereinander, und danach spielt man weiter wie zuvor.
-- Beim Wechsel kann das Volk samt Herrscherhaus und Namen wechseln (`successorOptions`, `peopleSwitch`). Wie das am Schirm wirkt, habe ich nicht gesehen; die Gefahr ist, dass „mein Reich“ genau an der Wende fremd wird [V].
+- Der Volkswechsel ist eine Wahl mit „Rom bleiben“ als erster Antwort [L]; das ist gut gelöst.
 - **Wirkung:** Epochen wirken wie neue Kulissen und Truppen. Der Unterschied zwischen Stammeskrieger und Linieninfanterie liegt in der Schlacht, nicht in der Kampagne.
 
-### 7. Einstieg erklärt die alte Oberfläche und lässt das Wichtige aus
+### 7. Hinweise und Einführung erklären die alte Oberfläche und lassen das Wichtige aus
 - **Beleg [C]:** Die Einführung (`TUT`, 7 Schritte) spricht vom „Blatt am Rand“, vom „Pfeil oben im Blatt“, von der Leiste mit „Wirtschaft … Chronik“ und vom Rat mit „Annehmen“. Nur die Leuchtziele wurden umgehängt (`TUT_NEU`), die Texte nicht.
 - Die Hilfe (`HILFE`, 8 Seiten) ist neu und knapp, sagt aber nichts zu Vierteln, Umland, Festung, Ordnung, Glaube, Belagerung, Nachschub, See, Epochenwende und Sieg.
-- Der Faden (9 Schritte) ist der beste Teil des Einstiegs, führt aber über Aufgabe und Kaserne (siehe 1) und endet nach der Heimatregion. Danach kommt bis zur Epochenwende nichts mehr.
-- „Geführter Einstieg“ steht im Backlog unter „nicht freigegeben“.
-- **Wirkung:** Ein Neuling muss Viertel, Ortsstufe, Warenmangel und Siegbedingung erraten. Maßstab Old World und Total War: Die erste Kampagne ist das Lernspiel.
+- Der Faden (9 Schritte, abschaltbar mit ✕) passt zu Moritz' Vorgabe „nur abschaltbare Hinweise“. Er führt aber über Aufgabe und Kaserne (siehe 1): Schritt 2 öffnet „Was soll Roma werden?“ mit neun Aufgaben und dem Satz „Bauen kannst du weiterhin alles“ [L], während die Leiste darunter Viertel zeigt.
+- **Wirkung:** Viertel, Ortsstufe, Warenmangel und Siegbedingung muss man erraten. Nötig ist kein geführter Einstieg, sondern dass die vorhandenen Hinweise die heutigen Regeln nennen.
 
 ### 8. Geführte Kampagnen: breit, aber keine ist rund
 - **Beleg [A][C][B]:** 34 Geschichten in `SCEN`, im Startmenü „29 Geschichten und 5 Bonus-Geschichten“. `kampagnen_t.js` erfüllt Aufgaben künstlich und lässt 30 Runden ohne Spieler laufen; durchgespielt wie ein Mensch wurde keine.
@@ -80,7 +93,7 @@ LAUFDATEN_PLATZHALTER
 |---|---|---|---|---|---|
 | Viertel, Aufgabe, Einzelbau, Betrieb nebeneinander | Bauen | hoch | L | nein | Hauptorte nur noch Viertel und Festung; „Betreten“ zeigt dieselben fünf Plätze groß. Aufgabe und Bauplatz dort entfernen |
 | Faden und Hilfe nennen Aufgabe und Kaserne | Einstieg | hoch | S | nein | Schritt 2 „Bau dein erstes Viertel“, Schritt 5 „Heerlager auf Stufe II“; Hilfe-Seite „Städte“ neu |
-| Einführung beschreibt alte Oberfläche | Einstieg | hoch | S | nein | 7 Texte neu, oder Einführung streichen und den Faden um zwei Bedien-Schritte verlängern |
+| Einführung beschreibt alte Oberfläche | Einstieg | mittel | S | nein | 7 Texte neu oder streichen; der abschaltbare Faden genügt |
 | Kein Ziel vor Epoche 4 | Sieg | hoch | M | Bilder | Je Epoche drei Ambitionen zur Wahl, Wertung an der Wende |
 | Kapitel ist nur Etikett | Sieg | mittel | S | nein | Kapitel vorher als Ziel zeigen („Jetzt: Erbauer, dicht dahinter …“ steht schon in `victoryHtml`), an der Wende belohnen |
 | Herrschaft nur über Provinzzahl | Sieg | mittel | M | nein | Sieg über gehaltene Regionen oder Hauptstädte statt bloßer Menge |
@@ -108,7 +121,9 @@ LAUFDATEN_PLATZHALTER
 | Keine sichtbare Absicht der Nachbarn | Diplomatie | mittel | S | nein | `konzept_ki.md` A: Stimmung je Reich aus dem vorhandenen Kriegswert |
 | See ohne Gebiete | See | mittel | L | nein | Idee „Seegebiete“ freigeben, erst Mittelmeer |
 | Epochen nur mit Zusatzregel | Epochen | hoch | L | Bilder | Je Epoche eine Regel, die eine alte ersetzt (siehe Ideen) |
-| Volkswechsel an der Wende | Epochen | mittel | M | nein | Als Wahl mit Vorschau anbieten, Dynastie auf Wunsch behalten (nicht geprüft, ob es das schon gibt) |
+| Epochenwende: 10 Fenster in einer Runde [L] | Epochen | mittel | M | nein | Auf drei Runden verteilen: Vorzeichen, Wende, Folgen |
+| Ereignis „Der Glaube in …“ wiederholt sich je Provinz | Ereignisse | niedrig | S | nein | Einmal je Region fragen, Antwort merken |
+| Kein Ort wächst in 40 Runden über den Marktflecken (Bot) [L] | Wirtschaft | mittel | M | nein | Mit einem Spieler nachprüfen; Tuch und Geschirr am Start erreichbar machen |
 | Epoche 4 nur 31 Runden | Epochen | niedrig | S | nein | Buchende später oder zwei Jahre je Runde ab 1805 |
 | Forschung: viele Prozentwerte | Forschung | mittel | M | nein | Je Epoche 4 bis 5 Schlüsseltechniken groß, Rest als Beifang (Entscheidung vom 22.12.) |
 | Hannibal: Leerlauf, Gold, Süditalien | Kampagnen | hoch | M | nein | Befunde 6, 8, 9, 11 aus dem Prüfbericht abarbeiten, dann 60 Runden wie ein Spieler |
@@ -123,9 +138,9 @@ LAUFDATEN_PLATZHALTER
 ## 3. Die fünf Ideen mit dem größten Gewinn
 1. **Ambitionen je Epoche** (Konzept liegt vor: `konzept_spaetspiel.md`, Säule 4; im Backlog unter „nicht freigegeben“). An jeder Wende wählt der Spieler eine von drei Ambitionen, die zu seinem Reich passen („Herr des Tyrrhenischen Meers“, „Zehn Städte mit Mauern“, „Erbe verheiraten“). Erfüllt bringt sie einen bleibenden Titel und Punkte fürs Buchende. Löst Schwäche 2, 3 und 6 mit einem System. Aufwand M, Bilder vom PC.
 2. **Eine Stadt, eine Sprache.** Die neue Stadtseite zu Ende führen: Hauptorte haben vier Viertel und die Festung, sonst nichts. Faden, Hilfe und Hinweise sprechen nur noch davon. Aufwand L, kein PC.
-3. **Rom Akt I als Einstieg.** Die Republik-Kampagne bekommt einen geführten ersten Akt, der Karte, Heer, Viertel, Bundesgenossen und die erste Schlacht je einmal verlangt. Ersetzt Einführung und Faden für Neulinge. Aufwand M, Sprecher vom PC.
+3. **Krise mit Ansage je Epoche.** Was es schon gibt (Kimbern mit Rundenzähler, Thronstreit, Zeitenwende, Koalition) zu einem Kapitel in drei Stufen bündeln, mit eigener Karte und einer Wahl je Stufe. Trifft Moritz' Wunsch nach Geschichten und spannendem Spätspiel. Aufwand M, Bilder vom PC.
 4. **Kriege mit Ziel.** Beim Erklären ein Ziel wählen (Stadt, Region, Tribut, Demütigung). Ist es erreicht, bietet der Gegner Frieden an, und der Spieler entscheidet. Aufwand M.
-5. **Nachbarn mit Gesicht.** Zwei Wesenszüge je Reich und eine sichtbare Stimmung („rüstet“, „sucht Freunde“). Kein neues System, nur Zuschläge in vorhandenen Formeln und eine Zeile im Diplomatiebild. Aufwand M, gemessen einführen.
+5. **Nachbarn mit Gesicht** (laut Moritz das, was am meisten fehlt; gehört an die erste Stelle der Umsetzung). Zwei Wesenszüge je Reich und eine sichtbare Stimmung („rüstet“, „sucht Freunde“). Kein neues System, nur Zuschläge in vorhandenen Formeln und eine Zeile im Diplomatiebild. Aufwand M, gemessen einführen.
 
 ## 4. Zehn Features, die das Spiel deutlich besser machen würden
 Alle so gebaut, dass der Spieler selten, aber groß entscheidet und nichts ohne ihn geschieht.
@@ -141,13 +156,15 @@ Alle so gebaut, dass der Spieler selten, aber groß entscheidet und nichts ohne 
 | 7 | **Seegebiete** | Macht Flotten, Häfen und Seehandel zu einer Entscheidung auf der Karte | Empire: Total War (Handelsgebiete), Anno 1800 (Routen) | L |
 | 8 | **Feldzug als Auftrag**: Ein Heer bekommt ein Ziel über mehrere Runden (belagere, sichere Grenze, verfolge), zeigt den Weg und fragt bei jeder Schlacht | Nimmt das Schieben vieler Heere ab, ohne die Schlacht abzugeben | Civilization (Wegbefehl), Hearts of Iron (Frontbefehl, stark vereinfacht) | M |
 | 9 | **Krise mit Ansage** je Epoche: ein angekündigtes Kapitel in drei Stufen (Völkersturm, Thronstreit, Glaubenskrieg, Koalition) mit eigener Karte und Wahl in jeder Stufe | Bündelt Paket 1 und 2 zu einem Höhepunkt, den man kommen sieht | Total War: Attila, Stellaris (Endkrise) | M, Bilder PC |
-| 10 | **Geführter Einstieg über Rom Akt I** | Lernspiel und erste Geschichte in einem; ersetzt Einführung und Teile der Hilfe | Total War: Rome II (Prolog), Old World (Lernspiele) | M, Sprecher PC |
+| 10 | **Ereignisketten mit Gedächtnis**: Ereignisse, die auf frühere Antworten zurückkommen (der geförderte Denker, der übergangene Feldherr, die abgewiesene Gesandtschaft) | Aus Einzelfenstern werden Geschichten; nutzt die 120 vorhandenen Ereignisse | Crusader Kings III, Old World | M, Sprecher PC |
 
-Reihenfolge nach Nutzen je Aufwand: 2, 1, 5, 10, 3, 4, 9, 6, 8, 7.
+Reihenfolge nach Moritz' Entscheidungen vom 27.12.: 4 (Charakter), 9 (Krise), 10 (Ereignisketten), 1 (Ambitionen), 3 (Kriegsziele), 6 (Personen), dann 2, 5, 8, 7. Ein geführter Einstieg entfällt; dafür Faden und Hilfe berichtigen (klein).
 
 ## 5. Systeme im Überblick: lebendig, doppelt, tot
 | System | Urteil | Beleg |
 |---|---|---|
+| Verhandlungstisch (6 Vertragsarten, Geduld, Wunsch des Gegenübers) | modern, nicht im Lauf beobachtet | [C] `tischHtml` |
+| Epochenwende (Kapitel, Entscheidung, Reform, Volk behalten oder wechseln) | stark, aber zu viel auf einmal | [L] |
 | Heer, Marsch, Belagerung, Echtzeitschlacht | trägt das Spiel | [C] `endTurn`, [A] Berichte |
 | Forschung | funktioniert, viele Prozentwerte | [C] `TECHS` |
 | Eroberungsfenster, Ereignisse | gute Entscheidungen | [C] `conqWahl`, 122 Ereignisse |
@@ -169,6 +186,6 @@ Reihenfolge nach Nutzen je Aufwand: 2, 1, 5, 10, 3, 4, 9, 6, 8, 7.
 - Kein Spiel von Hand, kein Touch, kein echtes iPad, kein Ton.
 - Geführte Kampagnen nicht gestartet; Urteil aus Code und älteren Prüfberichten (Hannibal v237 bis v243, Wikinger v212/213, Kampagnenprüfung v349 bis v360).
 - Diplomatie (Verhandlungstisch), Familie, Glaube, Völkermosaik, Paket 1 und 2 nur am Kopf der Codeblöcke und in den Konzepten gelesen, nicht im Lauf beobachtet.
-- Ob der Warenmangel der Hauptstadt (Roma fällt zum Dorf, v288) seit v397 behoben ist: siehe Laufdaten oben, sonst offen.
+- Der rote Faden im Lauf (war dort nicht aktiv). Späte Epochen im eigenen Lauf: nur Antike bis zur ersten Wende; Zahlen ab 1510 stammen aus fremden Läufen.
 - Balance der Schlacht und der Belagerung (andere Agenten).
 - Zahlen aus `pl0.log`, `pl3.log` und den Berichten sind je ein Lauf und stammen nicht von mir.
