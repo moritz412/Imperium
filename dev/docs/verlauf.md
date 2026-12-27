@@ -627,3 +627,5 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 
 ## v434
 - v434: Speicherleck nach Echtzeitschlachten behoben (Tonkontext-Zuhörer), Kontaktschatten; tests/leck_t.js misst den Speicher
+## v435
+- v435: Banner an Toren in Reichsfarbe, Dachziegel weicher, Putz mit Flecken und Abplatzungen; Rundenprobe Speicher über 64 Runden stabil (298 → 323 MB)

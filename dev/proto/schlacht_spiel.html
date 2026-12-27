@@ -5999,7 +5999,8 @@ const STADTWAND=(function(){
     holz=W.art==='holz',nz=W.ep>=3&&!stil,ori=!osa&&!ame&&!holz&&(ind||afr||W.art==='orient'||GKL==='wueste'),ant=!stil&&W.ep===0,eck=ant||ori||osa||ame,kalt=GKL==='wald'||GKL==='schnee';
   // --- Atlas: Zeile 0/1 Fassaden (0–3 Wohnhaus, 4–7 vornehm/Giebel), Zeile 2 Dächer, Zeile 3 Mauerwerk, Mauer mit Scharten, Tor, Holz
   const D=256,SK=(()=>{try{return localStorage.getItem('schlachtGrafik')==='niedrig'?1:2;}catch(e){return 2;}})(),cv=document.createElement('canvas');cv.width=cv.height=D*4*SK;const g=cv.getContext('2d');g.scale(SK,SK);const ro=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h);},rgbA=(v,a)=>`rgba(${v},${v},${v},${a})`;
-  const grund=(cx,cy,c)=>{ro(cx,cy,D,D,c);for(let k=0;k<420;k++){const q=zf()<.5;ro(cx+zf()*D,cy+zf()*D,3+zf()*22,2+zf()*16,q?'rgba(40,30,20,'+zf()*.055+')':'rgba(255,250,235,'+zf()*.06+')');}
+  const grund=(cx,cy,c)=>{ro(cx,cy,D,D,c);g.save();g.beginPath();g.rect(cx,cy,D,D);g.clip();for(let k=0;k<620;k++){const q=zf()<.5,gr=k<90?16+zf()*34:2+zf()*11;const x=cx+zf()*D,y=cy+zf()*D,fa=q?'58,42,26,':'255,248,230,',al=(k<90?.10:.075)*zf();if(k<90){const u=g.createRadialGradient(x,y,0,x,y,gr);u.addColorStop(0,`rgba(${fa}${al})`);u.addColorStop(1,`rgba(${fa}0)`);g.fillStyle=u;g.fillRect(x-gr,y-gr,gr*2,gr*2);}else{g.fillStyle=`rgba(${fa}${al})`;g.beginPath();g.ellipse(x,y,gr*.55,gr*(.2+zf()*.3),zf()*3,0,TAU);g.fill();}}
+    for(let k=0;k<5;k++){const x=cx+zf()*D,y=cy+D*(.5+zf()*.45),q=5+zf()*13;g.fillStyle='rgba(120,92,66,.34)';g.beginPath();for(let a=0;a<9;a++){const w=a/9*TAU,l=q*(.55+zf()*.7);g[a?'lineTo':'moveTo'](x+Math.cos(w)*l*1.3,y+Math.sin(w)*l*.8);}g.fill();}g.restore();   // weiche Flecken und abgeplatzter Putz statt Rechtecke (27.12.)
     const u=g.createLinearGradient(0,cy+D*.72,0,cy+D);u.addColorStop(0,'rgba(50,38,24,0)');u.addColorStop(1,'rgba(50,38,24,.42)');g.fillStyle=u;g.fillRect(cx,cy,D,D);};
   // Quadermauerwerk (24.12. neu): ungleich hohe Lagen, ungleich breite Blöcke, bestoßene Kanten, Körnung, Flecken und schmale Fugen – Bildpunkt für Bildpunkt gerechnet
   const steine=(cx,cy,rh,bl,hell,fug)=>{const n=D*SK,im=g.createImageData(n,n),d=im.data,fr=parseInt(fug.slice(1),16),fc=[fr>>16,fr>>8&255,fr&255].map(v=>v*.86),HS2=[];let su=0;while(su<D-rh*.6){const q=rh*(.78+zf()*.5);HS2.push(q);su+=q;}const fs=D/su,sd0=zf()*90;
@@ -6044,8 +6045,8 @@ const STADTWAND=(function(){
     // Dachziegel (24.12. neu): kleine Reihen mit Schlagschatten der oberen Lage, gewölbte Hohlziegel, Farbe je Ziegel, Moos und Ruß
     {const n=D*SK,im=g.createImageData(n,n),d=im.data,NR=[17,20,22][k],NB=[19,18,14][k],ton=[];for(let q=0;q<NR*NB*2;q++)ton.push(zf());
       for(let y=0;y<n;y++)for(let x=0;x<n;x++){const fy=y/n*NR,R=fy|0,ry=fy-R,vs=k&&R%2?.5:0,fx=(x/n*NB+vs)%NB,Q=fx|0,rx=fx-Q,t=ton[R*NB+Q],o=(y*n+x)*4,fl=vn(x/n*7+k*9,y/n*7+3),kn=vn(x/SK*.45,y/SK*.45);
-        let q=182+(t-.5)*(t>.93||t<.06?78:44)+(fl-.5)*34+(kn-.5)*20+(Math.random()-.5)*10;const wo=k===0?Math.sin(rx*PI):1;q*=k===0?.56+.52*wo:rx<.07||rx>.95?.72:1;
-        const kante=k===0?.16+.10*wo:.15+.05*Math.sin(rx*PI)+(t-.5)*.07;q*=ry<kante?.52+.40*ry/kante:ry>.88?1.08:1;const mo=Math.max(0,fl-.62)*1.5*(.5+kn);
+        let q=182+(t-.5)*(t>.93||t<.06?78:44)+(fl-.5)*34+(kn-.5)*20+(Math.random()-.5)*10;const wo=k===0?Math.sin(rx*PI):1;q*=k===0?.72+.33*wo:rx<.07||rx>.95?.82:1;
+        const kante=k===0?.16+.10*wo:.15+.05*Math.sin(rx*PI)+(t-.5)*.07;q*=ry<kante?.66+.28*ry/kante:ry>.88?1.06:1;const mo=Math.max(0,fl-.62)*1.5*(.5+kn);
         d[o]=q*(1-mo*.35);d[o+1]=(q-4)*(1-mo*.12);d[o+2]=(q-9)*(1-mo*.5);d[o+3]=255;}
       g.putImageData(im,cx*SK,cy*SK);}
     for(let i=0;i<26;i++)ro(cx+zf()*D,cy+zf()*D,8+zf()*30,6+zf()*20,zf()<.5?'rgba(60,66,40,.13)':'rgba(40,30,24,.13)');}
@@ -6129,7 +6130,12 @@ const STADTWAND=(function(){
         else{rundum(u*6.2,.8,14,[[4,-2],[3.7,h+4.2],[4.2,h+4.8],[4.2,h+6]],13,stein,3);rundum(u*6.2,.8,14,[[4.7,h+5.8],[0,h+12.5]],10,wahl([schiefer,dach[0]]),2);}}
       const bo=h-.6;if(holz)quader(0,4.9,0,6.8,h+1.4,3.4,15,15,15,holzf,5);else quader(0,4.9,0,6.4,h+1.4,3.4,12,12,12,stein,6);{const a0=P.length;vier([-3,-1,.9],[3,-1,.9],[3,5,.9],[-3,5,.9],14,lin(210,190,160));vier([3,-1,.4],[-3,-1,.4],[-3,5,.4],[3,5,.4],14,lin(190,170,140));TEILE.tor=[a0,P.length];if(RI)TEILE['tor'+q_.id]=TEILE.tor;}for(const u of[-1,1])quader(u*3,-2,1.4,.8,5.2,1.6,12,12,12,stein);quader(0,4.6,1.4,6.8,5.5,1.7,12,12,12,stein);
       if(nz){quader(0,h+.05,1,13.2,h+1.25,6.2,12,12,12,band,0);quader(0,h+1.25,1,12.4,h+1.6,5.8,12,12,12,band,0);satteldach(0,h+1.6,1,12.6,6,2.3,12,band,12,band,.15);quader(0,h+1.9,4.05,2.1,h+3.2,.25,12,12,12,lin(150,122,70),0);for(const u of[-1,1]){rundum(u*6.4,3.4,7,[[.5,h+1.6],[.62,h+2.2],[.2,h+2.6],[.5,h+3.1],[0,h+3.6]],12,band,1);quader(u*3.5,-2,8.4,.5,3.2,.5,15,15,15,holzf);quader(u*3.5,2.9,5.6,.22,3.2,6,15,15,15,holzf);}quader(0,-.35,7,5.6,.12,6.4,15,15,15,holzf,3);}else if(osa&&!jap)halle(0,h+1.45,.3,19,6.4,2,3.2,4,lin(196,150,124),dach[0]);else if(jap)halle(0,h+1.4,0,7,4.6,1,2.6,4,putz[0],dach[0]);else if(ame)quader(0,h+1.4,.6,6.4,h+2.2,3.8,12,12,12,stein);else if(!holz)zinnen(-3.2,3.2,h+1.4,1.3,stein);
-      if(!nz||!WA)for(const u of[-1,1]){const bx=u*(holz?5.8:6.2),bz=holz?2.8:nz?2.95:4.2+(eck?0:.65),f=lin(142,44,36);vier([bx-.85,h-3.6,bz],[bx+.85,h-3.6,bz],[bx+.85,h+1,bz+.06],[bx-.85,h+1,bz+.06],11,f,[.1,.1,.4,.9]);}
+      if(!nz||!WA)for(const u of[-1,1]){const bx=u*(holz?5.8:6.2),bz=holz?2.8:nz?2.95:4.2+(eck?0:.65),c0=((OPT.farben||[0xb02a22,0x7a3fa0])[W.seite?1:0])|0,q0=[c0>>16&255,c0>>8&255,c0&255],gr=(q0[0]+q0[1]+q0[2])/3,f=lin(...q0.map(v=>(v*.74+gr*.26)*.82)),go=lin(172,140,78);
+        // Banner aus Stoff (27.12.): Falten, Saum, zwei Zipfel, Raute; Farbe des Reichs, das die Stadt hält
+        const n=8,wz=k=>bz+.10+.09*Math.sin(k*2.1+u),X=k=>bx-.85+k*1.7/n,un=k=>h-3.7+.75*Math.abs(Math.abs(k/n-.5)*4-1);
+        for(let k=0;k<n;k++){const sch=.82+.3*(.5+.5*Math.cos(k*2.1+u+1)),bahn=(o0,o1,u0,u1,c,d)=>vier([X(k),u0,wz(k)+d],[X(k+1),u1,wz(k+1)+d],[X(k+1),o1,bz+.06+d],[X(k),o0,bz+.06+d],16,c.map(v=>v*sch));bahn(h+1,h+1,un(k),un(k+1),f,0);bahn(un(k)+.42,un(k+1)+.42,un(k)+.2,un(k+1)+.2,go,.02);bahn(h+.72,h+.72,h+.5,h+.5,go,.03);
+          const r0=.95*(1-Math.abs(k/n-.5)*4),r1=.95*(1-Math.abs((k+1)/n-.5)*4);if(r0>0||r1>0)bahn(h-1.1+Math.max(0,r0),h-1.1+Math.max(0,r1),h-1.1-Math.max(0,r0),h-1.1-Math.max(0,r1),go,.05);}
+        quader(bx,h+.98,bz+.08,2,h+1.1,.1,15,15,15,holzf);}
       continue;}
     if(BR.has(i)){const f=BR.get(i),n=8,ru=stein.map(v=>v*.72);for(let k=0;k<n;k++){const e=Math.abs(k-(n-1)/2)/((n-1)/2),hh=h*(f+(1-f)*Math.pow(e,1.7))*(.88+zf()*.2);quader(-L/2+(k+.5)*L/n,-2,0,L/n+.02,hh,holz?1:2.8,holz?15:12,holz?15:12,holz?15:12,holz?holzf:ru,holz?0:0);}
       ort(mx,y,mz,ry);truemmer(L*.8,2.2);continue;}
