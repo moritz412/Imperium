@@ -272,5 +272,7 @@ function stadt(L,Z,eigen){material();const W1=[1,1,1],D=[1,.92,.86],mu=[],o0=i=>
 const kit={q4,kasten,rohr,balken,wo,rein,mal,lin,UV,UVP,MASS,EIGEN,LAG,z,zw,wahl,ht,vn,fb,voro,material,netz,
   get DET(){return DET;},set DET(v){DET=v;},set sd(v){sd=v;},set W(v){W=v;},set NS(v){NS=v;},leer(){B={};},
   /* für WEHR (Mauern) */ dach,giebel,mat:Z=>stadtMat(0,0,Z),beginn(){B={};},zahl:()=>B.a?B.a.p.length/3:0,saat(s){sd=s;W=0;DET=0;}};
-return{strasse,haus,viertel,stadt,kit,get stapel(){return ARR;}};})();
+/* Werkzeugkasten für andere Module (burg.js): die Bauteile samt Sammler */
+const werk={start(s,det){material();B={};sd=s||1;DET=det||0;W=0;T.length=1;T[0].identity();RAUCH.length=0;},netz,wo,rein,q4,kasten,balken,rohr,kugel,dach,fass,kiste,sack,scheite,karren,rad,huhn,korb,UV,UVP,MASS,lin,mal,z,zw,vn,fb,ht,get mat(){material();return SM;}};
+return{strasse,haus,viertel,stadt,kit,werk,get stapel(){return ARR;}};})();
 if(typeof module!=='undefined')module.exports=HAUS;
