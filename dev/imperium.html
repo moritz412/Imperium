@@ -30402,7 +30402,7 @@ function eschStart(args){
     if(gel.mauer&&P.gar>0&&stormOk(a.f,ti,a)){const e=siegeEq(a.f,ti);gel.mauer.sturm=true;gel.mauer.ring=ringGeht(gel.mauer);gel.mauer.grad=festGrad(ti,gel.mauer);gel.mauer.geraet={lad:e.lad,ram:e.ram||e.tow,tow:e.tow,bat:e.bat&&!gel.mauer.stil};
       if(gel.mauer.geraet.bat&&gel.mauer.art!=='holz'){const f=a.f,sd=playerAttacker?0:1;einheiten.push({s:sd,volk:f,...eschVolk(f),kultur:facCul(f)||'latein',rolle:'art',variante:'kanone',epoche:ep(),mann:40,name:'Belagerungsbatterie',tag:'batterie',minFig:8,x:sd?88:-88,z:sd?48:-48,mult:{atk:1,def:1,mor:10}});}}   // v372: die schweren Geschütze der Belagerung, gehören nicht zum Heer   // Belagerung und Verwüstung sieht man der Stadt an
     if(args.nacht)gel.nacht={von:playerAttacker?0:1};
-    gel.wetter=wetterVon(ti);if(args.frei)freiGel(gel,args.frei,ti,playerAttacker);   // dasselbe Wetter, das die Karte zeigt
+    gel.wetter=wetterVon(ti);if(args.frei)freiGel(gel,args.frei,ti,playerAttacker);if(args.frei&&gel.mauer&&gel.mauer.sturm)gel.mauer.orte=1;   // dasselbe Wetter, das die Karte zeigt
     if(ty!=='mountain'&&!HI&&!args.frei){   // Fluss wie in der alten Schlacht: Provinz am Fluss (RIVER_PTS nahe der Hauptstadt / Angriff über einen Fluss), sonst 10 % Zufall
       const cap=CAP[ti],nearR=(cap&&RIVER_PTS.some(q=>Math.hypot(q[0]-cap.x,q[1]-cap.z)<0.9))||!!(ctx&&ctx.res&&ctx.res.river);
       if(nearR||((ti*977+(S.turn||0)*31)>>>0)%100<10){const fr=k=>((Math.sin((ti*131+(S.turn||0))*12.9898+k*78.233)*43758.5453)%1+1)%1;gel.fluss={z:(fr(1)-.5)*12,fords:[-(40+fr(2)*70),40+fr(3)*70]};}
