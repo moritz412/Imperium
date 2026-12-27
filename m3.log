@@ -1,0 +1,23 @@
+LAUF handan {"sieg":true,"eig":22,"feind":77,"med":3,"t":430,"ph":"ende"}
+LAUF handan {"sieg":true,"eig":13,"feind":64,"med":3,"t":374,"ph":"ende"}
+LAUF handan {"sieg":true,"eig":27,"feind":67,"med":3,"t":430,"ph":"ende"}
+LAUF handan {"sieg":false,"eig":0,"feind":78,"med":0,"t":469,"ph":"ende"}
+MESS handan halten Siege 3/4 eigene 22/13/27/0 feind 77/64/67/78 s 430/374/430/469
+LAUF syrakus {"sieg":true,"eig":45,"feind":68,"med":2,"t":217,"ph":"ende"}
+LAUF syrakus {"sieg":true,"eig":55,"feind":71,"med":1,"t":288,"ph":"ende"}
+LAUF syrakus {"sieg":false,"eig":0,"feind":61,"med":0,"t":459,"ph":"ende"}
+LAUF syrakus {"sieg":false,"eig":0,"feind":47,"med":0,"t":341,"ph":"ende"}
+MESS syrakus sturm Siege 2/4 eigene 45/55/0/0 feind 68/71/61/47 s 217/288/459/341
+LAUF ansi {"sieg":true,"eig":44,"feind":94,"med":2,"t":446,"ph":"ende"}
+LAUF ansi {"sieg":true,"eig":6,"feind":71,"med":3,"t":361,"ph":"ende"}
+LAUF ansi {"sieg":true,"eig":6,"feind":74,"med":3,"t":370,"ph":"ende"}
+LAUF ansi {"sieg":true,"eig":39,"feind":71,"med":2,"t":402,"ph":"ende"}
+MESS ansi halten Siege 4/4 eigene 44/6/6/39 feind 94/71/74/71 s 446/361/370/402
+LAUF gaillard {"sieg":false,"eig":0,"feind":53,"med":0,"t":388,"ph":"ende"}
+LAUF gaillard {"sieg":true,"eig":26,"feind":84,"med":3,"t":594,"ph":"ende"}
+LAUF gaillard {"sieg":true,"eig":27,"feind":88,"med":3,"t":574,"ph":"ende"}
+LAUF gaillard {"sieg":true,"eig":21,"feind":78,"med":3,"t":471,"ph":"ende"}
+MESS gaillard burg Siege 3/4 eigene 0/26/27/21 feind 53/84/88/78 s 388/594/574/471
+PASS keine Seitenfehler  []
+REIHE 1/1
+ENDE 0 nach 834 s
