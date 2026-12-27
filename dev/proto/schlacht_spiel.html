@@ -4825,7 +4825,7 @@ const ORTE=(function(){
   if(!RI||!PK)return null;let an=!!GEL.mauer.orte,wahl=GEL.mauer.orteWahl||null;
   try{const q=new URLSearchParams(location.search);if(q.get('orte')!=null)an=q.get('orte')==='1';if(q.get('ortw'))wahl=q.get('ortw').split(',');}catch(e){}
   if(!an)return null;
-  const R=9,T_NEHMEN=10,KIR_R=30,KIR_MOR=.4,ZEUG_R=14,ZEUG_T=1.5,TURM_R=42,TURM_T=4,MORAL=3,VER=2;   // Zahlen: siehe regeln_belagerung.md
+  const R=9,T_NEHMEN=10,KIR_R=30,KIR_MOR=.4,ZEUG_R=14,ZEUG_T=1.5,TURM_R=42,TURM_T=4,MORAL=3,VER=3;   // Zahlen: siehe regeln_belagerung.md
   const att=1-PK.seite,vert=PK.seite,FS=GEL.mauer.form==null?GSAAT:GEL.mauer.form|0,ant=GEL.mauer.ep===0||!!GEL.mauer.stil;
   const ART={kirche:ant?['Tempel','Der Tempel','den Tempel']:['Kirche','Die Kirche','die Kirche'],zeughaus:['Zeughaus','Das Zeughaus','das Zeughaus'],torhaus:['Torhaus','Das Torhaus','das Torhaus'],turm:['Torturm','Der Torturm','den Torturm']};
   const NUTZ={kirche:'Truppen in der Nähe halten länger stand',zeughaus:'Schützen füllen hier Munition auf',torhaus:'das Tor steht offen, Verstärkung kommt hier herein',turm:'seine Schützen beherrschen die Straße'};
@@ -4840,7 +4840,7 @@ const ORTE=(function(){
       const frei=(x,z)=>!L.some(o=>Math.hypot(o.x-x,o.z-z)<26)&&Math.hypot(x-PK.x,z-PK.z)>PK.r+R+5;
       const nah=(x,z)=>{let b=null,bd=1e9;for(const p of SP){if(!frei(p[0],p[1]))continue;const d=Math.hypot(p[0]-x,p[1]-z);if(d<bd){bd=d;b=p;}}return b;};
       const amTor=s=>{const w=RI.win(s);let a=RI.stra[0],ad=9,b=null;for(const g of RI.stra){const d=Math.abs(Math.atan2(Math.sin(g-w),Math.cos(g-w)));if(d<ad){ad=d;a=g;}}for(const p of SP)if(p[2]===a&&frei(p[0],p[1])&&(!b||p[4]<b[4]))b=p;return b;};
-      const setz=(typ,p)=>{if(!p)return null;const o={typ,name:ART[typ][0],x:p[0],z:p[1],r:R,bes:vert,uhr:0,a:0,d:0,t:0,wZ:-99,ring:null,el:null,tor:null,T:{x:p[0],d:.01,q:{x:p[0],z:p[1],nx:0,nz:0,tx:0,tz:0}}};L.push(o);return o;};
+      const setz=(typ,p)=>{if(!p)return null;const o={typ,name:ART[typ][0],x:p[0],z:p[1],r:R,bes:vert,akt:false,uhr:0,a:0,d:0,t:0,wZ:-99,ring:null,el:null,tor:null,T:{x:p[0],d:.01,q:{x:p[0],z:p[1],nx:0,nz:0,tx:0,tz:0}}};L.push(o);return o;};
       const G=RI.G,W=wahl||(G<2?[]:G<3?['kirche']:G<4?['kirche',FS%2?'zeughaus':'turm']:['kirche','torhaus',FS%2?'turm':'zeughaus']);
       for(const typ of W){if(!ART[typ])continue;
         if(typ==='torhaus'){const s=[...RI.tor].map(i=>RI.wrapS(i*RI.seg)).filter(s=>Math.abs(s)>1).sort((a,b)=>Math.abs(b)-Math.abs(a))[0];if(s!=null){const o=setz(typ,amTor(s));if(o)o.tor=WA.L.find(q=>!q.k&&Math.abs(dS(q.s,s))<1)||null;}}
@@ -4850,14 +4850,15 @@ const ORTE=(function(){
     for(const o of L)if(!o.ring){o.ring=ringBauen(FARBE[o.bes],.5);ringSetzen(o.ring,o.x,o.z,0,o.r,o.r,.35);farbe(o);scene.add(o.ring);}
   }
   function weg(){for(const o of L)if(o.ring){scene.remove(o.ring);o.ring.geometry.dispose();o.ring.material.dispose();o.ring=null;}}
-  function neuS(){for(const o of L){o.bes=vert;o.uhr=0;o.t=0;o.wZ=-99;farbe(o);}sagT=-99;gesagt=false;}
+  function neuS(){for(const o of L){o.bes=vert;o.akt=false;o.uhr=0;o.t=0;o.wZ=-99;farbe(o);}sagT=-99;gesagt=false;}
   function wechsel(o,s){
-    o.bes=s;o.uhr=0;o.wZ=schlachtZ;farbe(o);zaehler.orte=(zaehler.orte||0)+1;ereignis('horn',o.x,o.z);
+    o.bes=s;o.akt=true;o.uhr=0;o.wZ=schlachtZ;farbe(o);zaehler.orte=(zaehler.orte||0)+1;ereignis('horn',o.x,o.z);
     for(const u of U){if(!aktiv(u))continue;if(u.side===s)u.morale=Math.min(u.def.mor,u.morale+MORAL);else u.morale-=MORAL;}
     if(o.typ==='torhaus'&&s===att&&o.tor&&!o.tor.offen){const q=o.tor;q.offen=true;q.hp=0;q.leiter=false;for(let i=WA.o.length-1;i>=0;i--)if(WA.o[i].q===q)WA.o.splice(i,1);WA.o.push({q,x:q.x,s:qs(q),hw:2.9,art:'tor'});if(WA.neu)WA.neu(q);}   // Tor von innen geöffnet: wie wandOffen, aber ohne Brand und ohne filmischen Moment (nicht mehr Momente als heute)
     const n=fehlt();hinweis(s===0?o.name+' genommen: '+NUTZ[o.typ]+'.'+(att===0?n?' Noch '+n+(n>1?' Orte':' Ort')+' und der Markt.':' Jetzt den Markt!':''):ART[o.typ][1]+' ist verloren!');
   }
-  function nutzen(o,dt,fremd){   // Vorteil für den Besitzer
+  function nutzen(o,dt,fremd){   // Vorteil nur für die Seite, die den Ort in dieser Schlacht erobert oder zurückerobert hat (Moritz 27.12.): am Anfang wirkt nichts
+    if(!o.akt)return;
     if(o.typ==='kirche'){for(const u of U)if(u.side===o.bes&&aktiv(u)&&u.morale<u.def.mor&&Math.hypot(u.mx-o.x,u.mz-o.z)<KIR_R)u.morale=Math.min(u.def.mor,u.morale+KIR_MOR*dt);}
     else if(o.typ==='zeughaus'){o.t+=dt;if(o.t<ZEUG_T)return;o.t=0;
       for(const u of U){if(u.side!==o.bes||!u.fern||!aktiv(u)||u.engaged||u.wehr||u.salveT>0||Math.hypot(u.mx-o.x,u.mz-o.z)>ZEUG_R)continue;const v=u.fern.vorrat|0;for(let s=0;s<PRO;s++){const id=u.occ[s];if(id>=0&&sSt[id]<=S_KAMPF&&sAmmo[id]<v)sAmmo[id]++;}}}
@@ -4877,8 +4878,8 @@ const ORTE=(function(){
   }
   function ki(u){   // vorsichtig: true = Einheit ist damit beschäftigt; alles andere bleibt bei sturmKI und der gewöhnlichen Führung
     if(!L.length||!KIS[u.side]||phase!=='schlacht'||!aktiv(u)||u.gen||u.art||u.ele||u.wehr||u.def.reit||stillT>60||schlachtZ>260&&u.side===vert)return false;
-    if(u.fern){   // Schützen ohne Munition holen sie im eigenen Zeughaus
-      const z=L.find(o=>o.typ==='zeughaus'&&o.bes===u.side);if(!z||u.engaged||!wandInnen(u.cz,u.cx)){u.zeug=false;return false;}const voll=u.fern.vorrat*u.strength;
+    if(u.fern){   // Schützen ohne Munition holen sie im eroberten Zeughaus
+      const z=L.find(o=>o.typ==='zeughaus'&&o.akt&&o.bes===u.side);if(!z||u.engaged||!wandInnen(u.cz,u.cx)){u.zeug=false;return false;}const voll=u.fern.vorrat*u.strength;
       if(u.zeug){if(u.mun>=voll*.8){u.zeug=false;return false;}}else if(u.mun>voll*.1)return false;else u.zeug=true;
       if(Math.hypot(u.cx-z.x,u.cz-z.z)>z.r*.6){if(!(u.hasDest&&Math.hypot(u.destX-z.x,u.destZ-z.z)<4))befehl(u.i,z.x,z.z,false);}else if(u.hasDest)halt(u);
       return true;}
@@ -4914,7 +4915,7 @@ const ORTE=(function(){
     marktText:ich=>{const n=fehlt();return n?(ich?'Erst noch '+(n>1?n+' Orte':'einen Ort')+' nehmen':'Dem Feind '+(n>1?'fehlen noch '+n+' Orte':'fehlt noch ein Ort')):'';},
     ankunft:sd=>{const o=sd===att&&L.find(o=>o.typ==='torhaus'&&o.bes===sd);return o?[o.x+(Math.random()-.5)*5,o.z+(Math.random()-.5)*5]:null;},   // Torhaus: Verstärkung des Angreifers kommt hier herein
     zeitende:()=>(fehlt()<=0&&PK.a>0&&PK.d===0)===(att===0)?'sieg':'niederlage',   // Zeitgrenze: die Stadt hält, außer der Angreifer steht allein auf dem Markt und hat die Mehrheit
-    get stand(){return{ver:VER,n:L.length+1,bauten:ORTE_LM.length,braucht:((L.length+1)>>1)+1,fehlt:fehlt(),orte:L.map(o=>({typ:o.typ,name:o.name,x:+o.x.toFixed(1),z:+o.z.toFixed(1),r:o.r,bes:o.bes,uhr:+o.uhr.toFixed(1),a:o.a,d:o.d,tor:o.tor?o.tor.id:null}))};},
+    get stand(){return{ver:VER,n:L.length+1,bauten:ORTE_LM.length,braucht:((L.length+1)>>1)+1,fehlt:fehlt(),orte:L.map(o=>({typ:o.typ,name:o.name,x:+o.x.toFixed(1),z:+o.z.toFixed(1),r:o.r,bes:o.bes,akt:o.akt,uhr:+o.uhr.toFixed(1),a:o.a,d:o.d,tor:o.tor?o.tor.id:null}))};},
     /* ---- Später (Regelgerüst in regeln_belagerung.md, noch nicht umgesetzt) ----
        stadtFaellt(): wird gerufen, wenn die Marktuhr voll ist. Heute false = die Schlacht endet. Hier beginnt künftig der zweite Abschnitt (zitadelle) in derselben Schlacht.
        burg(plan): Bauplan einer Burg (Ringe, Tore, Höfe, Orte, Laufwege) -> Höfe als Orte mit fester Reihenfolge; tick() gibt dann nur den jeweils nächsten Hof frei.

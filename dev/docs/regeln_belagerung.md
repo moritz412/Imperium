@@ -40,17 +40,21 @@ Die Zahl folgt dem Ausbaugrad der Festung (`WA_GRAD()` bzw. `GEL.mauer.grad`). D
 - Es zählen nur kampffähige Einheiten am Boden (keine Fliehenden, keine Schützen auf der Mauer).
 - Ein genommener Ort **bleibt** beim Besitzer, auch wenn niemand dort stehen bleibt. Keine Besatzung nötig, also kein Micromanagement.
 - Der Verteidiger kann jeden Ort auf dieselbe Weise zurückholen.
+- **Vorteil erst durch Eroberung (entschieden 27.12.):** Kirche/Tempel, Zeughaus und Torturm bringen am Anfang niemandem etwas. Erst wenn eine Seite den Ort
+  in dieser Schlacht erobert oder zurückerobert hat, wirkt der Vorteil aus A3, und nur für sie. Der Verteidiger hat also nichts von Orten, um die nie gekämpft wurde.
 - Beim Wechsel: Moral +3 für alle Truppen des neuen Besitzers, −3 für die anderen. Ein Hornsignal, ein Satz als Hinweis.
 
 ### A3. Was ein Ort bringt
 
-| Ort | Vorteil für den Besitzer | Zahlen |
+Gilt nur für die Seite, die den Ort in dieser Schlacht erobert oder zurückerobert hat (A2). Ausnahme ist das Torhaus: Es nützt nur dem Angreifer.
+
+| Ort | Vorteil nach der Eroberung | Zahlen |
 | --- | --- | --- |
 | Kirche / Tempel | eigene Truppen in der Nähe halten länger stand | Umkreis 30 m: Moral +0,4 je Sekunde, auch im Kampf, bis zum Höchstwert |
 | Zeughaus | Schützen füllen Munition auf | Umkreis 14 m, nicht im Nahkampf: alle 1,5 s ein Schuss je Mann |
 | Torturm | Schützen beherrschen die Straße davor | alle 4 s ein Pfeil auf den nächsten Feind innerhalb 42 m in der Stadt. Steht ein Feind im Kreis (am Aufgang), schweigt der Turm |
 | Torhaus | eigene Verstärkung kommt hier herein | Nimmt es der Angreifer: das Nebentor steht offen (zweiter Weg, auch für Reiter), seine Verstärkung erscheint hier statt am Feldrand. Hält es der Verteidiger: das Tor bleibt zu |
-| Brücke (nicht eingebaut) | einziger schneller Weg über den Fluss | Vorschlag: wer sie hält, quert ohne Abzug. Der andere muss durch die Furt (langsam, ungeordnet, wie heute bei `FLU`) |
+| Brücke (zurückgestellt) | einziger schneller Weg über den Fluss | Vorschlag: wer sie hält, quert ohne Abzug. Der andere muss durch die Furt (langsam, ungeordnet, wie heute bei `FLU`) |
 | Markt | entscheidet die Schlacht | siehe A4 |
 
 Das geöffnete Tor am Torhaus bleibt offen, auch wenn der Verteidiger das Torhaus zurückholt. Es gibt dafür keinen filmischen Moment.
@@ -89,7 +93,7 @@ Die bisherige Führung (`sturmKI`, `punktKI`) bleibt. Davor entscheidet `ORTE.ki
 - Hat er die Mehrheit, gilt wieder die alte Regel: ein bis zwei Einheiten auf den Markt.
 
 **Beide**
-- Schützen in der Stadt mit weniger als 10 % Munition gehen zum **eigenen** Zeughaus und bleiben, bis sie 80 % haben. Schützen auf der Mauer bleiben oben.
+- Schützen in der Stadt mit weniger als 10 % Munition gehen zum **eroberten** eigenen Zeughaus und bleiben, bis sie 80 % haben. Schützen auf der Mauer bleiben oben.
 - Reiter, Geschütze, Elefanten und Feldherren kümmern sich nicht um Orte.
 - Sicherungen: Bei langem Stillstand (60 s ohne Kampf) und für den Verteidiger nach 260 s gilt nur noch die alte Führung.
 
@@ -99,10 +103,10 @@ Die bisherige Führung (`sturmKI`, `punktKI`) bleibt. Davor entscheidet `ORTE.ki
 | --- | --- |
 | Angreifer ignoriert die Orte und rennt zum Markt | Marktuhr läuft bis zur Hälfte, bleibt stehen, Hinweis höchstens alle 40 s. Er verliert nichts, gewinnt aber so nicht |
 | Verteidiger zu schwach für alle Orte | Bis drei Nahkampf-Einheiten: nur Marktwache. Unbewachte Orte fallen dem Angreifer nach 10 s zu. Der Spieler als Verteidiger entscheidet selbst |
-| Zeitende | Die Stadt hält. Ausnahme: Der Angreifer steht in diesem Moment allein auf dem Markt und hat die Mehrheit, dann siegt er. (Bisher ohne Orte: das stärkere Heer) |
+| Zeitende (entschieden) | Die Stadt hält. Ausnahme: Der Angreifer steht in diesem Moment allein auf dem Markt und hat die Mehrheit, dann siegt er. (Bisher ohne Orte: das stärkere Heer) |
 | Pause | Alle Uhren stehen, weil sie im Schlachttakt laufen |
 | Rückzug, Szenenabbruch | Niederlage wie heute. Der Stand der Orte geht im Ergebnis mit (`orte: [{typ, bes}]`), die Kampagne kann ihn nutzen |
-| Neustart (`neu`) | Alle Orte zurück an den Verteidiger, das am Torhaus geöffnete Tor ist wieder zu |
+| Neustart (`neu`) | Alle Orte zurück an den Verteidiger, ohne Vorteil, das am Torhaus geöffnete Tor ist wieder zu |
 | Schlacht ohne Ring (gerade Mauer, Siedlung, Lager) | Keine Orte. Alles wie heute, nur der Markt bzw. der Kreis |
 | Grad 1 | Nur der Markt, Verhalten genau wie heute |
 | Automatische Auswertung in der Kampagne | Orte zählen dort nicht einzeln. Vorschlag: nichts ändern, der Ausbaugrad steckt schon in der Mauerstärke. Sonst würde die Festung doppelt belohnt |
@@ -144,11 +148,11 @@ Maße aus `bauplaene/burgen_europa.md`, Höhenburg: Vorburg 35 × 38 m, Mittelho
 
 ### B2. Regeln
 
-1. **Nur der nächste Hof ist angreifbar.** Ein Hof gilt als genommen, wenn der Angreifer **15 s allein** darin steht. Vorschlag für die Zahl, weil ein Hof größer ist als ein Ortskreis.
+1. **Nur der nächste Hof ist angreifbar.** Ein Hof gilt als genommen, wenn der Angreifer **15 s allein** darin steht. Entschieden als Startwert: ein Hof ist größer als ein Ortskreis.
 2. **Genommene Höfe bleiben genommen,** solange der Angreifer das Tor dorthin hält. Holt der Verteidiger den Hof zurück (15 s allein), ist der nächste wieder gesperrt.
 3. **Jedes Tor liegt unter Beschuss vom nächsthöheren Hof.** Schützen des Verteidigers auf der höheren Mauer schießen 25 % weiter in den unteren Hof. Im Zwinger gilt das von beiden Seiten.
 4. **Enge:** Durch ein Tor passen höchstens zwei Reihen. Leitern gehen nur an der Vorburg und am Mittelhof, der Kern steht auf Fels.
-5. **Kleine Besatzung hält lange:** Im Hof kämpfen höchstens so viele Einheiten, wie hineinpassen (Vorschlag: zwei je Seite je Hof). Wer wartet, steht draußen im Beschuss.
+5. **Kleine Besatzung hält lange:** Im Hof kämpfen höchstens **zwei Einheiten je Seite und Hof** (entschieden als Startwert, am Modell der Höhenburg zu messen). Wer wartet, steht draußen im Beschuss.
 6. **Rückzug des Verteidigers:** Er darf eine Einheit durch das nächste Tor zurücknehmen, solange es zu ist. Ein Knopf am Hof („Zurück in den Mittelhof“), keine Einzelsteuerung.
 7. **Ende:** Fällt der Kernhof, folgt der Bergfried (C). Hat die Burg keinen, endet die Schlacht dort.
 8. **Zisterne** (nur Kampagne): bestimmt, wie viele Runden die Burg das Aushungern übersteht.
@@ -165,7 +169,7 @@ und `tick()` lässt nur den Ort mit der kleinsten offenen Stufe einnehmen. Die W
 
 ---
 
-## C. Bergfried: kurzes Finale (Regelgerüst, nicht umgesetzt)
+## C. Bergfried: kurzes Finale (entschieden, nicht umgesetzt)
 
 - **Solange der Kernhof umkämpft ist:** Der Turm schießt in den Hof (wie der Torturm: ein Pfeil alle 4 s, 42 m) und stärkt den Verteidiger im Hof (Moral +0,4 je Sekunde, wie die Kirche).
 - **Fällt der Kernhof:** Die Schlacht hält an. Die letzte Einheit des Verteidigers steht im Turm. Es wird nicht im Turm gekämpft.
@@ -177,7 +181,18 @@ und `tick()` lässt nur den Ort mit der kleinsten offenen Stufe einnehmen. Die W
 | Feuer legen | 20 s | Sieg, keine eigenen Verluste, Besatzung tot oder gefangen (halb und halb) | Bergfried beschädigt: Burg zählt eine Stufe niedriger, bis sie repariert ist |
 | Stürmen | 30 s | Sieg. Eigene Verluste: etwa so viele Männer, wie im Turm stehen. Besatzung gefangen | Gefangene (Lösegeld oder Feldherr), Burg unbeschädigt |
 
-- Der Verteidiger kann den Abzug **ablehnen**, wenn Entsatz unterwegs ist (Verstärkung angekündigt). Dann bleiben Feuer und Sturm.
+- **Der Verteidiger darf den Abzug ablehnen** (entschieden). Dann bleiben dem Angreifer Feuer und Sturm. Das Angebot gibt es nur einmal.
+  - **Spieler als Verteidiger:** entscheidet selbst, zwei Bildknöpfe („Abziehen“, „Ausharren“). Darunter stehen seine drei Gründe als Zeichen: Mut, Vorräte, Entsatz.
+  - **Computer als Verteidiger:** ein Punkt je zutreffender Zeile, bei **zwei oder drei Punkten lehnt er ab**, sonst zieht er ab. Kein Zufall, damit der Spieler es vorhersehen kann.
+
+    | Grund | Punkt, wenn |
+    | --- | --- |
+    | Moral | Die Turmbesatzung hat mindestens die Hälfte ihrer vollen Moral |
+    | Vorräte | Die Burg reicht noch für mindestens zwei Runden Belagerung (Kampagne). In der Freien Schlacht: Punkt, außer der Vorschaden der Mauer ist 0,5 oder höher |
+    | Entsatz | In der Schlacht ist noch Verstärkung angekündigt, oder ein eigenes Heer kann die Provinz in der nächsten Runde erreichen |
+
+  - **Folge der Ablehnung:** Wer ausharrt, verliert bei Feuer oder Sturm die ganze Besatzung (tot oder gefangen, wie in der Tabelle). Kommt in der Schlacht angekündigte Verstärkung an,
+    bevor Feuer (20 s) oder Sturm (30 s) fertig ist, geht der Kampf um den Kernhof weiter. Die Zahlen sind Startwerte und nicht gemessen.
 - Spielt der Computer den Angreifer: Abzug, wenn er über die Hälfte seiner Männer verloren hat, sonst Sturm. Feuer nur bei Völkern, die plündern.
 - **Kapelle im Turm oder im Hof:** wird nie angezündet. „Feuer legen“ trifft nur den Turm selbst.
 - Ein filmischer Moment ist hier nicht vorgesehen (nicht mehr Momente als heute). Die Wahl ersetzt den heutigen Schlussmoment nicht.
@@ -186,7 +201,10 @@ und `tick()` lässt nur den Ort mit der kleinsten offenen Stufe einnehmen. Die W
 
 ---
 
-## D. Zitadelle: zweiter Abschnitt derselben Schlacht (Regelgerüst, nicht umgesetzt)
+## D. Zitadelle: zweiter Abschnitt derselben Schlacht (entschieden, nicht umgesetzt)
+
+**Entschieden am 27.12.:** Die Zitadelle wird in derselben Schlacht gespielt. Fällt die Stadt, wählt der Angreifer auf einem Schild: **„Stürmen“** (Punkte 1 bis 4, Ende nach 5)
+oder **„Stadt halten, Zitadelle aushungern“** (die Schlacht endet mit der Stadt in seiner Hand, Folge auf der Karte siehe 5).
 
 Heute: `fest.innen==='zitadelle'` verlängert nur die Marktuhr von 45 auf 80 s.
 
@@ -195,8 +213,8 @@ Künftig:
 1. **Beginn:** wenn die Stadt fällt, also die Marktuhr voll ist und die Mehrheit steht. Die Schlacht endet nicht, ein Satz: „Die Stadt ist gefallen. Die Zitadelle hält noch.“ Die Marktuhr beträgt dann wieder 45 s.
 2. **Wer drin ist:** der Rest der Stadtwache. Alle Einheiten des Verteidigers, die noch stehen und näher als 60 m an der Zitadelle sind, ziehen sich hinein. Wer weiter weg ist, ist abgeschnitten und ergibt sich. Kein Befehl nötig.
 3. **Ziel:** Tor oder Bresche der Zitadelle. Sie ist klein: ein Tor, kein Leiterangriff bei Stufe 4, Geschütze der Stadtmauer wirken nicht mehr.
-4. **Vorteil aus der Stadt:** Jeder Schlüsselort, den der Angreifer hält, hilft. Zeughaus: Munition. Torturm: Pfeile, falls in Reichweite. Kirche: Moral. Torhaus: Verstärkung.
-5. **Ende:** 30 s allein im Hof der Zitadelle. Oder der Angreifer bricht ab und **hält die Stadt**: Die Zitadelle bleibt dann auf der Karte belagert (ohne Markt, ohne Nachschub, fällt nach wenigen Runden). Das ist kein Verlust, sondern eine Wahl.
+4. **Vorteil aus der Stadt:** Jeder Schlüsselort, den der Angreifer hält, hilft. Es gilt A2: nur eroberte Orte wirken. Zeughaus: Munition. Torturm: Pfeile, falls in Reichweite. Kirche: Moral. Torhaus: Verstärkung.
+5. **Ende:** 30 s allein im Hof der Zitadelle. Oder der Angreifer wählt am Anfang oder später **„Stadt halten“**: Die Zitadelle bleibt dann auf der Karte belagert (ohne Markt, ohne Nachschub, fällt nach wenigen Runden). Das ist kein Verlust, sondern eine Wahl.
 6. **Burg als Zitadelle** (Akropolis, iberischer Burgbezirk): Abschnitt 2 läuft nach den Burgregeln (B), aber nur mit einem Hof.
 
 **Einstieg im Code:** `ORTE.stadtFaellt()` gibt heute `false` zurück (die Schlacht endet). Künftig startet es Abschnitt 2 und gibt `true` zurück. `ORTE.zitadelle` ist heute `null`.
@@ -276,45 +294,54 @@ Die Zahlen im Beispiel sind Platzhalter aus den Richtmaßen der Höhenburg, kein
 
 ## G. Messung
 
+### G1. Heutige Regel: Vorteile nur für den Eroberer (Fassung 3)
+
 Gemessen am 27.12.2026 mit `dev/tests/orte_mess.js`: Computer gegen Computer, Rechenlauf ohne Bild (`SCHLACHT.rechne`, 20 Schritte je Sekunde),
-Software-Rendering in der Cloud. Grundfall: `gel=plain&klima=gemaessigt&mauer=2,2,stein,0,sturm&ring=<Grad>&saat=<1 bis 4>`, Heere der Testseite
-(Angreifer 213 Mann, Verteidiger 293). Kräfteverhältnis: „Vorteil Angreifer“ = dem Verteidiger fehlen zu Beginn 30 % bzw. 50 % der Männer.
-„Voll ausgebaut“ = Grad 4 mit `fest=graben,schuetzen,torburg,hoch,zitadelle`. Insgesamt 200 Schlachten, keine Seitenfehler.
-Je Zeile nur 4 bis 7 Schlachten: das zeigt eine Richtung, keine sichere Quote. iPad nicht getestet.
+Software-Rendering in der Cloud. Grundfall: `gel=plain&klima=gemaessigt&mauer=2,2,stein,0,sturm&ring=<Grad>&saat=<1 bis 8>`, Heere der Testseite
+(Angreifer 213 Mann, Verteidiger 293). „Vorteil 30 % / 50 %“ = dem Verteidiger fehlen zu Beginn so viele seiner Männer.
+Mit und ohne Orte liefen dieselben Saaten, Kräfteverhältnisse und derselbe gesäte Zufall. 96 Schlachten bei Grad 2 bis 4, dazu 16 mit voll ausgebauter Festung
+(Grad 4 mit `fest=graben,schuetzen,torburg,hoch,zitadelle`, Saat 1 bis 4). Keine Seitenfehler. iPad nicht getestet.
 
-**Siege des Angreifers** (Fassung 2 der Zahlen, wie oben beschrieben):
+**Siege des Angreifers:**
 
-| Stadt | Kräfte | ohne Orte | mit Orten | Dauer ohne / mit (Median, s) | Gefallene Angreifer ohne / mit |
+| Stadt | Kräfte | ohne Orte | mit Orten | Dauer ohne / mit (Median, s) | Gefallene Angreifer ohne / mit (Median) |
 | --- | --- | --- | --- | --- | --- |
-| Grad 2 | gleich | 0 von 6 | 0 von 4 | 260 / 208 | 102 / 122 |
-| Grad 2 | Vorteil 30 % | 4 von 6 | 4 von 4 | 227 / 321 | 74 / 88 |
-| Grad 2 | Vorteil 50 % | 5 von 6 | 2 von 4 | 313 / 329 | 71 / 90 |
-| Grad 3 | gleich | 0 von 7 | 2 von 4 | 289 / 368 | 102 / 118 |
-| Grad 3 | Vorteil 30 % | 5 von 7 | 2 von 4 | 246 / 396 | 88 / 106 |
-| Grad 3 | Vorteil 50 % | 6 von 7 | 1 von 4 | 282 / 443 | 85 / 105 |
-| Grad 4 | gleich | 1 von 7 | 0 von 4 | 370 / 349 | 113 / 119 |
-| Grad 4 | Vorteil 30 % | 6 von 7 | 0 von 4 | 349 / 284 | 99 / 124 |
-| Grad 4 | Vorteil 50 % | 5 von 7 | 4 von 4 | 242 / 244 | 84 / 74 |
-| Voll ausgebaut | gleich | 0 von 7 | 0 von 4 | 147 / 155 | 113 / 110 |
-| Voll ausgebaut | Vorteil 30 % | 0 von 7 | 0 von 4 | 195 / 212 | 130 / 124 |
-| Voll ausgebaut | Vorteil 50 % | 0 von 7 | 0 von 4 | 232 / 216 | 133 / 135 |
+| Grad 2 | Vorteil 30 % | 4 von 8 | 4 von 8 | 378 / 308 | 120 / 101 |
+| Grad 2 | Vorteil 50 % | 7 von 8 | 7 von 8 | 220 / 271 | 70 / 72 |
+| Grad 3 | Vorteil 30 % | 3 von 8 | 4 von 8 | 312 / 274 | 106 / 112 |
+| Grad 3 | Vorteil 50 % | 8 von 8 | 8 von 8 | 198 / 290 | 68 / 78 |
+| Grad 4 | Vorteil 30 % | 7 von 8 | 6 von 8 | 269 / 275 | 88 / 100 |
+| Grad 4 | Vorteil 50 % | 7 von 8 | 6 von 8 | 248 / 296 | 82 / 86 |
+| **Grad 2 bis 4 zusammen** | | **36 von 48 (75 %)** | **35 von 48 (73 %)** | 243 / 286 | 82 / 87 |
+| Voll ausgebaut | Vorteil 30 % | 0 von 4 | 0 von 4 | 212 / 195 | 142 / 131 |
+| Voll ausgebaut | Vorteil 50 % | 0 von 4 | 0 von 4 | 204 / 224 | 137 / 134 |
+
+Je Seite waren 2 Schlachten nach 900 s noch nicht entschieden, sie zählen hier als nicht gewonnen.
 
 **Was das heißt**
 
-- **Voll ausgebaute Festung:** unverändert, der Sturm scheitert mit und ohne Orte (0 von 22 ohne, 0 von 12 mit). Die Orte weichen sie nicht auf.
-  In diesen Läufen kommt der Angreifer meist gar nicht bis zu einem Ort.
-- **Grad 2 bis 4 mit Vorteil für den Angreifer:** ohne Orte 31 von 40 Siegen, mit Orten 13 von 24. Die Orte machen die Stadt für den
-  Computer-Angreifer **spürbar schwerer**. Gründe: Er braucht zusätzlich Orte, zwei Einheiten gehen dafür aus dem Kampf, und der Verteidiger hat
-  anfangs alle Vorteile. Ob das für den Spieler als Angreifer genauso gilt, ist **nicht getestet** (ein Mensch teilt besser ein als diese Führung).
-- **Dauer:** im Mittel gleich (355 s ohne, 354 s mit). Läufe über 700 s: 5 von 40 ohne, 3 von 24 mit. Die langen Stürme auf Sternfestungen
-  (Epoche 3) wurden hier **nicht gemessen**.
-- **Erste Fassung der Zahlen** (Kirche +0,8 Moral je Sekunde in 35 m, Torturm zwei Pfeile alle 3,5 s, je fehlendem Ort zwei Einheiten): bei Grad 3
-  mit Vorteil 0 von 5 Siegen. Daraufhin wurden Kirche und Torturm halbiert und der Angreifer geht nur noch einen Ort nach dem anderen an.
-- **Nicht eigens nachgewiesen:** die Wirkung von Kirche, Zeughaus und Torturm je für sich, Verstärkung am Torhaus, Zeitende. `orte_t.js` prüft
-  Anlegen, Einnehmen, Zurückholen, Marktdeckel, Toröffnung, Sieg und Neustart.
+- **Ziel erreicht:** Die Siegquote mit Orten ist ungefähr wie ohne. An den Zahlen des `ORTE`-Blocks wurde deshalb nichts weiter geändert.
+- **Was die Stichprobe hergibt:** In 15 der 48 Paare ging die Schlacht verschieden aus (8-mal gewann der Angreifer nur ohne Orte, 7-mal nur mit).
+  Der Unterschied beträgt −2 Prozentpunkte, die Unsicherheit rund ±16. Ein so großer Nachteil wie in Fassung 2 (−23 Punkte) ist damit unwahrscheinlich,
+  ein kleiner von etwa 10 Punkten nicht ausgeschlossen. Einzelne Zeilen (8 Schlachten) sagen für sich wenig.
+- **Voll ausgebaute Festung:** bleibt so schwer wie heute, 0 von 8 ohne und 0 von 8 mit Orten.
+- **Dauer:** Median rund 40 s länger (243 zu 286 s), im Mittel 325 zu 340 s. Über 700 s: 6 von 48 ohne, 2 von 48 mit Orten.
+- **Orte werden genutzt:** In 34 von 48 Schlachten nahm der Angreifer mindestens einen Ort, in 4 holte der Verteidiger einen zurück.
+  Die meisten Siege fallen weiter durch das Zerschlagen des Heeres, nicht über den Markt (Markt: 5 mit, 7 ohne Orte).
+- **Nicht gemessen:** gleich starke Heere und Verteidiger im Vorteil in Fassung 3, andere Epochen und Baustile, Sternfestungen, Mensch gegen Computer.
+- `orte_t.js` weist die Wirkung von Kirche und Torturm vor und nach der Eroberung eigens nach. Zeughaus (Munition), Verstärkung am Torhaus und Zeitende
+  haben keinen eigenen Nachweis.
 
-**Folgerung:** Schalter bleibt AUS. Vor dem Einschalten entweder die Vorteile des Verteidigers weiter senken oder dem Verteidiger am Anfang
-nur einen Teil der Vorteile geben (siehe I).
+**Folgerung:** Aus Sicht der Balance spricht nichts mehr gegen das Einschalten. Der Schalter bleibt bis zur Freigabe AUS. Empfehlung: vorher eine Schlacht
+als Angreifer und eine als Verteidiger auf dem iPad mit `?orte=1` spielen, denn Bedienung und Lesbarkeit sind dort nicht getestet.
+
+### G2. Frühere Fassungen (überholt)
+
+- **Fassung 2** (Vorteile von Beginn an beim Verteidiger): bei Grad 2 bis 4 mit Vorteil für den Angreifer 31 von 40 Siegen ohne und 13 von 24 mit Orten.
+  Das war der Anlass für Entscheidung 1 in Abschnitt I. Die Läufe hatten ungleiche Saaten und keinen gesäten Zufall, sind also nicht direkt mit G1 vergleichbar.
+  Bei gleichen Kräften gewann der Angreifer 1 von 20 ohne und 2 von 12 mit Orten.
+- **Fassung 1** (Kirche +0,8 Moral je Sekunde in 35 m, Torturm zwei Pfeile alle 3,5 s, je fehlendem Ort zwei Einheiten): bei Grad 3 mit Vorteil 0 von 5 Siegen.
+  Daraufhin wurden Kirche und Torturm halbiert, und der Angreifer geht nur noch einen Ort nach dem anderen an.
 
 ---
 
@@ -379,16 +406,21 @@ einen wählbaren Vorschaden an („zwei Runden Beschuss“), damit der Spieler d
 
 ---
 
-## I. Offene Entscheidungen für Moritz
+## I. Entscheidungen von Moritz (27.12.2026)
 
-1. **Orte machen mittlere Städte für den Angreifer schwerer (Messung G). Gewollt?** Empfehlung: nein, nicht in diesem Maß. Vorteile von Kirche und
-   Torturm sollen erst wirken, wenn ein Ort **umkämpft war und gehalten wurde**, oder nur für den, der ihn erobert hat. Dann belohnen Orte den Angriff, statt die Stadt zu härten.
-2. **Torhaus öffnet dem Angreifer das Nebentor** (ohne filmischen Moment). Empfehlung: behalten, das ist der spürbarste Vorteil.
-3. **Marktuhr ohne Mehrheit:** läuft bis zur Hälfte und steht (jetzt) oder läuft gar nicht. Empfehlung: Hälfte, man sieht Fortschritt.
-4. **Zeitende:** Stadt hält, außer der Angreifer steht allein auf dem Markt und hat die Mehrheit. Empfehlung: so lassen.
-5. **Verstärkung des Verteidigers** kommt weiter am Markt an, auch wenn das Torhaus verloren ist. Empfehlung: so lassen, sonst wird es kompliziert.
-6. **Brücke:** erst bauen, wenn es Sturmschlachten mit Fluss gibt. Empfehlung: zurückstellen.
-7. **Zitadelle** in derselben Schlacht, mit der Wahl „Stadt halten, Zitadelle aushungern“ (D). Empfehlung: ja.
-8. **Bergfried:** drei Wahlen mit den Folgen aus C. Empfehlung: ja. Offen ist nur, ob der Verteidiger den Abzug ablehnen darf.
-9. **Burg:** 15 s je Hof und höchstens zwei Einheiten je Seite im Hof (B). Empfehlung: so beginnen und am Modell der Höhenburg messen.
-10. **Automatische Auswertung in der Kampagne:** Orte dort nicht eigens zählen. Empfehlung: so lassen.
+**Entschieden**
+
+1. **Vorteile nur für den Eroberer.** Kirche/Tempel, Torturm und Zeughaus wirken nicht von Beginn an für den Verteidiger, sondern nur für die Seite, die den Ort
+   im Kampf erobert oder zurückerobert hat. Mittlere Städte sollen durch die Orte nicht härter werden. **Umgesetzt**, Messung in G.
+2. **Torhaus öffnet dem Angreifer das Nebentor** (ohne filmischen Moment): bleibt.
+3. **Marktuhr ohne Mehrheit** läuft bis zur Hälfte und steht dann: bleibt.
+4. **Zeitende:** Die Stadt hält, außer der Angreifer steht allein auf dem Markt und hat die Mehrheit: bleibt.
+5. **Zitadelle** in derselben Schlacht, mit der Wahl „Stürmen“ oder „Stadt halten, Zitadelle aushungern“ (D): ja. Noch nicht gebaut.
+6. **Bergfried:** Abzug, Feuer oder Sturm. Der Verteidiger darf den Abzug ablehnen, Regel in C. Noch nicht gebaut.
+7. **Burg:** 15 s je Hof, höchstens zwei Einheiten je Seite im Hof als Startwert (B). Noch nicht gebaut.
+8. **Brücke:** zurückgestellt, bis es Sturmschlachten mit Fluss gibt.
+
+**Noch nicht ausdrücklich entschieden** (gilt bis dahin wie empfohlen)
+
+- Verstärkung des Verteidigers kommt weiter am Markt an, auch wenn das Torhaus verloren ist.
+- Automatische Auswertung in der Kampagne: Orte zählen dort nicht eigens.
