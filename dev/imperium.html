@@ -23377,7 +23377,7 @@ const canvas=$('#gl');
 const STIMMUNG='vec3 stimmung(vec3 g){float l=dot(g,vec3(.299,.587,.114));float gr=max(0.,g.g-max(g.r,g.b)),ge=max(0.,min(g.r,g.g)-g.b);g=mix(vec3(l),g,clamp(.88-gr*1.5-ge*.42-max(0.,g.r-max(g.g,g.b))*.62,.3,1.));l=dot(g,vec3(.299,.587,.114));g*=mix(vec3(.93,.98,1.07),vec3(1.035,1.,.945),smoothstep(.12,.72,l));g=mix(g,g*g*(3.-2.*g),.34);return clamp(g*.985,0.,1.);}\n';
 if(!THREE.ShaderChunk._stimmung){THREE.ShaderChunk._stimmung=1;THREE.ShaderChunk.common=THREE.ShaderChunk.common+'\n'+STIMMUNG;THREE.ShaderChunk.encodings_fragment=THREE.ShaderChunk.encodings_fragment+'\ngl_FragColor.rgb=stimmung(gl_FragColor.rgb);';}
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
-let PRATIO=Math.min(window.devicePixelRatio||1,2,GFX_CAP[GFX.q]||2);setTimeout(()=>{try{FPSMON.show(GFX.fps);}catch(e){}},0);try{const v=localStorage.getItem('imperium.pr');if(v)PRATIO=Math.min(PRATIO,+v);}catch(e){}renderer.setPixelRatio(PRATIO);
+let PRATIO=Math.min(window.devicePixelRatio||1,2,GFX_CAP[GFX.q]||2);setTimeout(()=>{try{FPSMON.show(GFX.fps);}catch(e){}},0);try{localStorage.removeItem('imperium.pr');}catch(e){}renderer.setPixelRatio(PRATIO);   // 27.12.: die gesenkte Auflösung gilt nur für diese Sitzung – ein Ruckler beim Laden machte die Karte sonst dauerhaft unscharf
 /* Nachbild der Karte (v433): sanftes Leuchten für Feuer, Fackeln und Sonne auf hellen Flächen, dazu Farbstimmung (Lichter warm, Schatten kühl, etwas mehr Tiefe).
    Kein zweites großes Zwischenbild: Das fertige Bild wird kopiert und mit einem Durchgang verfeinert. Wird es eng, fällt es als Erstes weg. */
 let KNBWEG=()=>{};
@@ -23398,7 +23398,7 @@ const KNB=(()=>{let tot=false,W=0,H=0,T=null,B=null,C=null,Q=null;const gl2=rend
       Q.hell.uniforms.t.value=T;Q.hell.uniforms.p.value.set(1/W,1/H);p(Q.hell,B);for(const n of[1,2.4]){Q.weich.uniforms.t.value=B.texture;Q.weich.uniforms.d.value.set(n/B.width,0);p(Q.weich,C);Q.weich.uniforms.t.value=C.texture;Q.weich.uniforms.d.value.set(0,n/B.height);p(Q.weich,B);}
       Q.ende.uniforms.t.value=T;Q.ende.uniforms.b.value=B.texture;p(Q.ende,null);renderer.shadowMap.autoUpdate=sa;
       if(pruef){pruef=0;const n=probe(gl);if(vor>40&&n<vor*.4)throw new Error('Bild '+vor+' > '+n);}}catch(e){tot=true;weg();try{renderer.setRenderTarget(null);renderer.render(scene,camera);}catch(x){}console.warn('Nachbild Karte',e);}}};})();
-const PRM={n:0,s:0};function prWatch(dt){if(PRATIO<=1.25&&!KNB.an())return;PRM.n++;PRM.s+=dt;if(PRM.n>=90){const avg=PRM.s/PRM.n;PRM.n=0;PRM.s=0;if(avg>0.034){if(KNB.an()){KNB.aus();return;}PRATIO=Math.max(1.25,PRATIO-0.25);renderer.setPixelRatio(PRATIO);resize();try{localStorage.setItem('imperium.pr',String(PRATIO));}catch(e){}}}}
+const PRM={n:0,s:0};function prWatch(dt){if(PRATIO<=1.25&&!KNB.an())return;PRM.n++;PRM.s+=dt;if(PRM.n>=90){const avg=PRM.s/PRM.n;PRM.n=0;PRM.s=0;if(avg>0.034){if(KNB.an()){KNB.aus();return;}PRATIO=Math.max(1.25,PRATIO-0.25);renderer.setPixelRatio(PRATIO);resize();}}}
 const scene=new THREE.Scene();
 scene.background=new THREE.Color('#16262e');
 scene.fog=new THREE.Fog('#16262e',24,52);
