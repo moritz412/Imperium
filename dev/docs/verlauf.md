@@ -677,3 +677,5 @@ Moritz 23:06: Geschichten-Ziele unrealistisch (Cäsar: am Ende 3 Regionen in 10 
 ## v455
 - Belagerung nach iPad-Test, Burg in der Freien Schlacht, Schlachtoberfläche. Smoke 4/4, Welt 7/7, Front 7/7, Orte 20/20, Sturm 7/7, Burg 19/19, Freie Burg 7/7, Leiste 13/13, Oberfläche 20/20, Tor 5/5 (GitHub-Rechner).
 - Sturm Computer gegen Computer, 72 Schlachten je Stand, Verteidiger um 30 bis 50 % geschwächt: Angreifer gewinnt 55 statt 64, mittlere Dauer rund 6 statt 4 Minuten. Echtes iPad nicht getestet.
+## v456
+- Stadt dicht bebaut (Teil 1), Lagebericht. Smoke 4/4, Welt 7/7, Front 7/7, Orte 20/20, Sturm 7/7, Burg 19/19, Freie Burg 7/7, Leiste 13/13, Bote 7/7, Wesen 21/21 (GitHub-Rechner). Echtes iPad nicht getestet.
