@@ -7131,7 +7131,7 @@ const _bnp=new THREE.Vector3();
 function bannerSchritt(){
   const W=innerWidth,Hh=innerHeight;
   {const e=$('ortsch');let an=false;if(PK&&!PK.fertig&&(phase==='aufstellung'||phase==='schlacht')&&!REG){_bnp.set(PK.x,H(PK.x,PK.z)+6,PK.z);const D=camera.position.distanceTo(_bnp);_bnp.project(camera);const x=(_bnp.x+1)*.5*W,y=(1-_bnp.y)*.5*Hh;
-    if(_bnp.z<1&&x>40&&x<W-40&&y>Hh*.24&&y<Hh*.8&&D>30){an=true;const ich=PK.seite===1;e.style.display='block';e.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) translate(-50%,-100%)';e.style.setProperty('--oc',ich?'#d9b36a':'#c4503f');
+    if(_bnp.z<1&&x>40&&x<W-40&&y>Hh*.24&&y<Hh*.8&&D>30){an=true;const ich=PK.seite===1;e.style.display='block';const fz_=$('feinde').childElementCount;if((bannerSchritt.n=(bannerSchritt.n|0)+1)%10===1||bannerSchritt.n<30||fz_!==bannerSchritt.z){bannerSchritt.z=fz_;const r=$('feinde').getBoundingClientRect();bannerSchritt.u=(r.height?r.bottom:0)+e.offsetHeight+8;}const y_=Math.max(y,bannerSchritt.u||0);e.style.transform='translate('+x.toFixed(1)+'px,'+y_.toFixed(1)+'px) translate(-50%,-100%)';e.style.setProperty('--oc',ich?'#d9b36a':'#c4503f');
       txt(e.children[0],ich?(WA?'Marktplatz einnehmen':'Siedlung einnehmen'):(WA?'Marktplatz halten':'Siedlung halten'));txt(e.children[1],PK.uhr>0?'noch '+Math.ceil(PK.zeit-PK.uhr)+' s'+(PK.d&&PK.a?', umkämpft':''):ich?PK.zeit+' s ohne Feind im Kreis stehen: Sieg':'Kein Feind darf '+PK.zeit+' s allein im Kreis stehen');wid(e.children[2].firstChild,PK.uhr/PK.zeit*100);}}
    if(!an&&e.style.display!=='none')e.style.display='none';}
   for(let i=0;i<NU;i++){
