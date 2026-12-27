@@ -53,3 +53,10 @@
 
 ## Zuletzt erledigt
 - **v445 (erledigt):** Häuser aus Bauteilen (HAUS, proto/haus.js, tools/sync_haus.py) in der umkämpften Stadt des Mittelalters, Musterhäuser als Instanzen, Kirchen neu; Vergleich alt über ?haus=alt.
+
+## Stand 27.12. 12:55 (falls das Limit greift)
+- Agenten in eigenen Worktrees `/home/claude/wt/ag-*` (Zweige ag-mauer, ag-antike, ag-burg, ag-karte, ag-effekte, ag-licht, ag-viertel, ag-kampf). Regeln dafür: `dev/tools/cloud/` und `/home/claude/ag/AUFTRAG.md`. Nichts davon ist zusammengeführt.
+- Prüfberichte: `docs/review_2712/` (Medien, Grafik fertig; Kampagne, Animation, Oberfläche offen, landen in `/home/claude/ag/review/`). Daraus Defizitliste bauen.
+- Entscheidungen Moritz: `docs/entscheidungen_2712.md`.
+- In `imperium.html` unveröffentlicht: Stadtseite mit Ständen und größtem Problem (`staende`, `stadtProblem`, `.sts`, `.stpr`). Syntax geprüft, im Bild noch nicht.
+- iPad Pro Probeviertel: im Schnitt 72, an schweren Stellen 48 Bilder je Sekunde. Dächer zu einheitlich, Kirche zu grob, Schattenseiten zu dunkel.
