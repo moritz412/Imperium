@@ -2613,6 +2613,9 @@ const NEARGEO={laub:[],pinie:[],zypresse:[],olive:[],busch:[]},VEGGEO={},FERN={}
 const VEG={};     // Steine: {m,n,f}
 /* Schatten der Bäume und Büsche (27.12.): je Art ein Netz aus zur Sonne gedrehten Karten (2 Dreiecke je Baum) statt der vollen Nahstufe; im Hauptbild ohne Fläche */
 const leerB=SONNE_AN?new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false,side:THREE.DoubleSide}):null;if(leerB){leerB.onBeforeCompile=F2.leer.onBeforeCompile;leerB.customProgramCacheKey=()=>'f2leer';}
+/* Stämme eigens als gekreuzte Streifen (Breite 2b): in den Bildkarten gehen sie beim Verkleinern verloren, der Kronenschatten läge dann abgetrennt neben dem Baum */
+const stammKarten=(geo,M,n,b)=>{const h=geo.attributes.aArt.array[2]*.6,P=[];for(const[x,z]of[[b,0],[0,b]])P.push(-x,0,-z,x,0,z,-x,h,-z,x,0,z,x,h,z,-x,h,-z);const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));
+  const im=new THREE.InstancedMesh(g,leerB,0);im.instanceMatrix=new THREE.InstancedBufferAttribute(M,16);im.count=n;im.frustumCulled=false;im.castShadow=true;return im;};
 const schattenKarten=(geo,M,n)=>{const im=new THREE.InstancedMesh(geo,leerB,0);im.instanceMatrix=new THREE.InstancedBufferAttribute(M,16);im.count=n;im.customDepthMaterial=matFernTiefe;im.castShadow=true;im.frustumCulled=false;scene.add(im);return nurSchatten(im);};
 const LODV=[];    // Bäume/Büsche mit Fern-/Nahstufe
 (function(){
@@ -2689,7 +2692,7 @@ const LODV=[];    // Bäume/Büsche mit Fern-/Nahstufe
     const mk=(geo,cap,fern)=>{const im=new THREE.InstancedMesh(geo,fern?matFern:matLaub,Math.max(1,cap));im.customDepthMaterial=fern?matFernTiefe:matLaubTiefe;im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
       im.setColorAt(0,cl.setRGB(1,1,1));im.instanceColor.setUsage(THREE.DynamicDrawUsage);im.count=0;im.frustumCulled=false;scene.add(im);return im;};
     const cap=Math.min(n,t==='busch'?260:200);
-    LODV.push({t,n,M,C,X,Y,Z,V,st:new Uint8Array(n),far:mk(VEGGEO[t],n,1),near:NEARGEO[t].map(g=>mk(g,cap)),sch:SONNE_AN&&n?schattenKarten(VEGGEO[t],M,n):null,act:n,busch:t==='busch',cap,cv:[0,0,0]});
+    LODV.push({t,n,M,C,X,Y,Z,V,st:new Uint8Array(n),far:mk(VEGGEO[t],n,1),near:NEARGEO[t].map(g=>mk(g,cap)),sch:SONNE_AN&&n?schattenKarten(VEGGEO[t],M,n):null,st2:SONNE_AN&&n&&t!=='busch'?(m=>{m.userData.sonne=0;scene.add(m);return nurSchatten(m);})(stammKarten(VEGGEO[t],M,n,.2)):null,act:n,busch:t==='busch',cap,cv:[0,0,0]});
   }
 })();
 /* Fern-/Nahstufe: Zuordnung je Baum alle ~0,5 s (Hysterese 22 %); nur bei Änderung werden die Instanzpuffer neu beschrieben; keine Zuweisungen */
@@ -2706,7 +2709,7 @@ function lodUpdate(force){
       if(nr!==st[i]){st[i]=nr;ch=true;}
     }
     if(!ch)continue;
-    cv[0]=cv[1]=cv[2]=0;let kf=0;if(force&&sp.sch)sp.sch.instanceMatrix.needsUpdate=true;
+    cv[0]=cv[1]=cv[2]=0;let kf=0;if(force)for(const m of[sp.sch,sp.st2])if(m)m.instanceMatrix.needsUpdate=true;
     const fm=sp.far.instanceMatrix.array,fc=sp.far.instanceColor.array,M=sp.M,C=sp.C;
     for(let i=0;i<sp.act;i++){
       let dm,dc,k;
@@ -7271,7 +7274,7 @@ function setGrafik(nm){
     v.m.count=Math.round(v.n*fr);v.m.castShadow=sh&&v.f!=='busch'&&!SONNE_AN;v.m.receiveShadow=sh;}
   lodR=S.nahR;
   for(const sp of LODV){sp.act=Math.round(sp.n*(sp.busch?S.busch:S.baum));const cs=sh&&!sp.busch;
-    sp.far.castShadow=cs&&!SONNE_AN;sp.far.receiveShadow=false;for(const m of sp.near){m.castShadow=cs&&!SONNE_AN;m.receiveShadow=false;}if(sp.sch){sp.sch.count=sp.act;sp.sch.castShadow=sh;}}
+    sp.far.castShadow=cs&&!SONNE_AN;sp.far.receiveShadow=false;for(const m of sp.near){m.castShadow=cs&&!SONNE_AN;m.receiveShadow=false;}for(const m of[sp.sch,sp.st2])if(m){m.count=sp.act;m.castShadow=sh;}}
   lodUpdate(true);
   GRAS[0].m.geometry.instanceCount=Math.min(GRAS[0].max,S.grasN);GRAS[1].m.geometry.instanceCount=Math.min(GRAS[1].max,S.grasF);
   for(const g of GRAS)g.m.receiveShadow=sh;
@@ -7338,8 +7341,7 @@ s=mix(1.,smoothstep(.14,1.,s),f);gl_FragColor=art==0?vec4(0.,0.,s,clamp((vP.y-hr
     if(!alt.en&&!sh.map)sh.mapSize.set(1536,1536);
     const zwang=[gelNetz,gelAussen];for(const k in VEG)zwang.push(VEG[k].m);for(const sp of LODV)if(sp.sch)zwang.push(sp.sch);for(const k in UMW)if(k!=='balliste')zwang.push(UMW[k].m);if(GARB)zwang.push(GARB);const war=zwang.map(o=>o.castShadow);for(const o of zwang)o.castShadow=true;
     scene.updateMatrixWorld();const boden=[gelAussen,gelNetz],fest=[];scene.traverseVisible(o=>{if(!o.isMesh||o===gelNetz||o===gelAussen||o.userData.sonne===0)return;if(o.userData.sonne==='boden')boden.push(o);else if(o.castShadow&&o.count!==0)fest.push(o);});
-    const stamm=[];for(const sp of LODV)if(sp.sch&&!sp.busch){const h=VEGGEO[sp.t].attributes.aArt.array[2]*.6,b=.42,P=[];for(const[x,z]of[[b,0],[0,b]])P.push(-x,0,-z,x,0,z,-x,h,-z,x,0,z,x,h,z,-x,h,-z);   // Stämme eigens (gekreuzte Streifen): im groben Raster gingen sie verloren, der Kronenschatten lag dann abgetrennt neben dem Baum
-      const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));const im=new THREE.InstancedMesh(g,leerB,0);im.instanceMatrix=new THREE.InstancedBufferAttribute(sp.M,16);im.count=sp.act;im.frustumCulled=false;im.castShadow=true;im.updateMatrixWorld();stamm.push(im);fest.push(im);}
+    const stamm=[];for(const sp of LODV)if(sp.sch&&!sp.busch){const im=stammKarten(VEGGEO[sp.t],sp.M,sp.act,.42);im.updateMatrixWorld();stamm.push(im);fest.push(im);}
     const B=new THREE.Scene(),G=new THREE.Scene(),m=mat(),u=m.uniforms,cam=new THREE.OrthographicCamera(-1e5,1e5,1e5,-1e5,1,2e4);cam.position.set(0,1e4,0);cam.lookAt(0,0,0);cam.updateMatrixWorld();
     B.autoUpdate=G.autoUpdate=false;B.overrideMaterial=leerB;G.overrideMaterial=m;G.children=boden;u.ao.value=AOT;u.hr.value.set(hu,ho-hu);
     sm.enabled=true;sm.autoUpdate=true;sun.castShadow=true;renderer.autoClear=false;
