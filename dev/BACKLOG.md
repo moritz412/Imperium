@@ -467,3 +467,4 @@ Fokus Europa → durch die Epochen → Nebenschauplätze. Bilder selbst generier
 - **Wartet auf Moritz:** Gesamtkonzept Bauen (`docs/konzept_gesamt_bau.md`, Bild `docs/bilder/entwurf_stadtseite.png`), drei Entscheidungen am Ende: Richtungen je Viertel, Härte bei Mangel, Anfang mit Anzeige oder Probe Rom.
 - **Am iPad prüfen:** Bildrate und Wärme in der Stadtschlacht, Bild der Karte (Leuchten), Schwierigkeit der KI ab Völkerwanderung, Sternfestung (Tore jetzt fester).
 - **Offen:** Trailer (Sprecher braucht den PC), Bilder für Bauern und Bürger (PC), Sturm auf Sternfestung dauert KI gegen KI oft über 700 s.
+- **Nachtschicht 27.12. abgeschlossen (08:40):** letzter Stand v440 (Reste des Gegners fliehen). Nichts Halbfertiges offen.
