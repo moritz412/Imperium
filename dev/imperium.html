@@ -17102,6 +17102,7 @@ const RUL_TRAITS={
 // v433 (24.12.): Karte: Städte klarer und farbiger, sanftes Leuchten und Farbstimmung über dem ganzen Bild
 // v434 (24.12.): Speicher: Nach Schlachten wird alles freigegeben (vorher blieben rund 100 MB je Schlacht liegen); Figuren stehen fester am Boden
 // v435 (24.12.): Stadttore tragen Banner aus Stoff in den Farben des Reichs; Dächer und Putz natürlicher
+// v436 (24.12.): Wenn das Gerät die Grafik anhält, wird gesichert und mit einem Tipp weitergespielt statt einzufrieren; Spielstände brauchen nur noch etwa ein Zwanzigstel des Platzes; Seeschlacht mit einzeln sichtbaren Riemen
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
@@ -28760,9 +28761,20 @@ function partieInfoHtml(){try{if(S.scen)return'';const ch=Object.keys(ADDONS).fi
   return`<h3>Kapitel und Kontinente dieser Partie</h3><p class="note">${[...co,...ch].join(' · ')}. Festgelegt beim Start, änderbar nur für eine neue Partie.</p>`;}catch(e){return'';}}
 /* ===================== SPEICHERN ===================== */
 const KEY_AUTO='imperium.auto.v1',KEY_MAN='imperium.manual.v1',KEY_BATTLE='imperium.battle.v1';
-function save(k){if(S&&S.mp&&S.mp.gid&&k===KEY_AUTO)return true;try{localStorage.setItem(k,JSON.stringify(S));return true;}catch(e){return false;}}
+/* Gepackte Spielstände (v437): Ein Stand hat 1,2–1,6 Mio. Zeichen. Safari gibt einer Seite nur rund 5 MB (je Zeichen 2 Byte), schon der zweite Stand passte dort womöglich nicht mehr.
+   Kleiner, schneller Packer nach dem LZ4-Prinzip, 15 Bit je Zeichen. Ungepackte alte Stände werden weiter gelesen. */
+const PACKZ='\u0001P1';
+function packe(str){const b=new TextEncoder().encode(str),n=b.length,H=new Int32Array(65536).fill(-1),o=new Uint8Array(n+(n>>7)+64);let w=0,i=0,lit=0;
+  const lang=v=>{while(v>=255){o[w++]=255;v-=255;}o[w++]=v;},folge=(l0,l1,d,m)=>{const l=l1-l0,mm=m-4;o[w++]=(Math.min(l,15)<<4)|(d?Math.min(mm,15):0);if(l>=15)lang(l-15);o.set(b.subarray(l0,l1),w);w+=l;if(d){o[w++]=d&255;o[w++]=d>>8;if(mm>=15)lang(mm-15);}};
+  while(i<n-4){const h=Math.imul(b[i]|b[i+1]<<8|b[i+2]<<16|b[i+3]<<24,2654435761)>>>16,k=H[h];H[h]=i;if(k>=0&&i-k<65536&&b[k]===b[i]&&b[k+1]===b[i+1]&&b[k+2]===b[i+2]&&b[k+3]===b[i+3]){let m=4;while(i+m<n&&b[k+m]===b[i+m])m++;folge(lit,i,i-k,m);const e=i+m;for(let q=i+2;q<Math.min(e,n-4);q+=3)H[Math.imul(b[q]|b[q+1]<<8|b[q+2]<<16|b[q+3]<<24,2654435761)>>>16]=q;i=e;lit=i;}else i++;}
+  folge(lit,n,0,4);let s=PACKZ+n+'|'+w+'|',a=0,z=0;const T=new Uint16Array(8192);let c=0;const raus=v=>{T[c++]=v+256;if(c===8192){s+=String.fromCharCode.apply(null,T);c=0;}};for(let q=0;q<w;q++){a|=o[q]<<z;z+=8;if(z>=15){raus(a&32767);a>>>=15;z-=15;}}if(z)raus(a&32767);return s+String.fromCharCode.apply(null,T.subarray(0,c));}
+function entpacke(s){if(!s.startsWith(PACKZ))return s;const p1=s.indexOf('|'),p2=s.indexOf('|',p1+1),n=+s.slice(PACKZ.length,p1),w=+s.slice(p1+1,p2),o=new Uint8Array(w),b=new Uint8Array(n);let a=0,z=0,k=0;for(let q=p2+1;q<s.length;q++){a|=(s.charCodeAt(q)-256)<<z;z+=15;while(z>=8&&k<w){o[k++]=a&255;a>>>=8;z-=8;}}
+  let i=0,j=0;while(i<w){const t=o[i++];let l=t>>4,v;if(l===15)do{v=o[i++];l+=v;}while(v===255);b.set(o.subarray(i,i+l),j);i+=l;j+=l;if(i>=w)break;const d=o[i]|o[i+1]<<8;i+=2;let m=t&15;if(m===15)do{v=o[i++];m+=v;}while(v===255);m+=4;for(let q=0;q<m;q++,j++)b[j]=b[j-d];}
+  if(j!==n)throw new Error('Spielstand beschädigt');return new TextDecoder().decode(b);}
+function sichere(k,s){let t;try{t=packe(s);if(entpacke(t)!==s)t=s;}catch(e){t=s;}try{localStorage.setItem(k,t);return true;}catch(e){try{if(k!==KEY_BATTLE)localStorage.removeItem(KEY_BATTLE);localStorage.setItem(k,t);return true;}catch(x){return false;}}}
+function save(k){if(S&&S.mp&&S.mp.gid&&k===KEY_AUTO)return true;try{return sichere(k,JSON.stringify(S));}catch(e){return false;}}
 function readSave(k){try{const t=localStorage.getItem(k);return t?parseSave(t):null;}catch(e){return null;}}
-function parseSave(t){try{const s=typeof t==='string'?JSON.parse(t):t;if(!s||s.v!==2||!Array.isArray(s.prov)||s.prov.length>PROV_DEF.length||!Array.isArray(s.armies)||!FACTIONS[s.player])return null;return migrate(s);}catch(e){return null;}}
+function parseSave(t){try{const s=typeof t==='string'?JSON.parse(entpacke(t)):t;if(!s||s.v!==2||!Array.isArray(s.prov)||s.prov.length>PROV_DEF.length||!Array.isArray(s.armies)||!FACTIONS[s.player])return null;return migrate(s);}catch(e){return null;}}
 const NEW_SLOTS=['araber','aksum','ghana','seldsch','azteken','inka','mogul','vijaya','usa','marathen','swahili','zimbabwe','buganda','maya','tarasken','muisca','mapuche','haudeno','komantschen'];
 function catchUpSpawns(){
   for(let e=1;e<=ep();e++)for(const sp of EPOCHS[e].spawns||[]){
@@ -29688,7 +29700,7 @@ function lageText(x,a,ti,eigen){const w=reLage(x,a,ti,a.f===S.player),t=LAGE_T[w
 function eschStart(args){
   try{AUDIO.siegLaden();}catch(e){}
   const{a,ti,playerAttacker,done}=args;
-  try{if(!S.mp&&!args.frei){save(KEY_BATTLE);toast('Vor der Schlacht gespeichert');}}catch(e){}
+  try{if(!S.mp&&!args.frei){if(save(KEY_BATTLE))toast('Vor der Schlacht gespeichert');}}catch(e){}
   const HI=args.hinter||null,LG=args.lager||null,ctx=HI?{a,defArmies:[HI.e],attRe:[],defRe:[],res:{}}:LG?{a,ti,defArmies:LG.foes,attRe:[],defRe:[],res:{}}:startAttackCtx(a,ti),P=S.prov[ti];
   const atk=a.units.map(u=>({ref:u,f:a.f,ga:a})),def=[];
   for(const d of ctx.defArmies)for(const u of d.units)def.push({ref:u,f:d.f,ga:d});
@@ -29836,7 +29848,7 @@ function mkFelder(vis){const je={};for(const f of(S.feld||[])){if(!vis(f.pi))con
 const FELDM={gras:new THREE.MeshLambertMaterial({color:'#5c6240'}),stein:new THREE.MeshLambertMaterial({color:'#8b887e'})};
 function startBattle(args){const{a,ti,playerAttacker,done}=args;
   if(!args.alt&&eschGeeignet(a,ti)){eschStart(args);return;}   // neue Echtzeitschlacht (Schalter, Antike bis Hochmittelalter, ohne Mauern); sonst die alte
-  try{if(!S.mp){save(KEY_BATTLE);toast('Vor der Schlacht gespeichert');}}catch(e){}
+  try{if(!S.mp){if(save(KEY_BATTLE))toast('Vor der Schlacht gespeichert');}}catch(e){}
   const ctx=startAttackCtx(a,ti),P=S.prov[ti];
   const atk=a.units.map(u=>({ref:u,f:a.f,role:u.r,ga:a}));
   const def=[];for(const d of ctx.defArmies)for(const u of d.units)def.push({ref:u,f:d.f,role:u.r,ga:d});
@@ -31609,6 +31621,16 @@ function renderFacGrid0(){
   $('#facGrid').innerHTML=startSlots().map((f,i)=>{const F=FACTIONS[f],ps=PROV_DEF.filter(p=>p.owner===f),dl=FAC_DIFF[f]||2;return`<button class="faccard" data-f="${f}" style="--fc:${F.color};--i:${i}"><span class="crest" style="${cst(f)}"></span><span class="fc"><span class="fch"><b>${esc(F.name)}</b><span class="pips d${dl}" title="Schwierigkeit">${['','Leicht','Mittel','Schwer'][dl]}<i></i><i></i><i></i></span></span><small>${ps.map(p=>esc(p.name)).join(' · ')}</small><p>${esc(F.desc)}</p><span class="perk">${esc(F.perk||'')}</span></span></button>`;}).join('');
   document.querySelectorAll('.faccard:not([data-wf])').forEach(b=>b.onclick=()=>openFacDetail(0,b.dataset.f));
 }
+/* Grafik angehalten (v436): Nimmt das Gerät dem Spiel den Grafikspeicher weg (vor allem iPad mit vielen offenen Programmen), blieb bisher ein eingefrorenes Bild stehen.
+   Jetzt wird gesichert, die Grafikstufe eine Stufe gesenkt und nach einem Tipp genau dort weitergespielt; aus einer Schlacht heraus beim Stand davor. */
+const GWEG='imperium.weiter';
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();if(document.getElementById('grafikWeg'))return;let k=null,inS=false;
+  try{inS=!!ESCH;if(FREI||!S||S.mp)k=null;else if(inS)k=readSave(KEY_BATTLE)?KEY_BATTLE:KEY_AUTO;else{if(!busy)save(KEY_AUTO);k=KEY_AUTO;}if(k)sessionStorage.setItem(GWEG,k);}catch(x){}
+  let runter=false;try{if(GFX.q==='hoch'||GFX.q==='mittel'){GFX.q=GFX.q==='hoch'?'mittel':'leicht';GFX.v=2;gfxSave();runter=true;}}catch(x){}
+  const d=document.createElement('div');d.id='grafikWeg';d.style.cssText='position:fixed;inset:0;z-index:100000;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center;background:#14100cf2;color:#f2e6cc;font:500 19px/1.4 "Alegreya Sans",sans-serif';
+  d.innerHTML=`<h2 style="margin:0;font:700 34px/1.1 Alegreya,serif;color:#ffe6ae">Die Grafik wurde angehalten</h2><p style="margin:0;max-width:460px">Das Gerät brauchte den Speicher.${k?inS?' Du kannst direkt vor der Schlacht weiterspielen.':' Dein Spiel ist gesichert.':''}${runter?' Die Grafik läuft jetzt eine Stufe sparsamer.':''}</p><button style="margin-top:8px;padding:15px 38px;border:0;border-radius:10px;font:700 22px/1 Alegreya,serif;color:#241708;background:linear-gradient(#f3d694,#b98a3f)">Weiterspielen</button>`;
+  d.querySelector('button').onclick=()=>location.reload();document.body.appendChild(d);});
+function grafikWeiter(){try{const k=sessionStorage.getItem(GWEG);if(!k)return null;sessionStorage.removeItem(GWEG);const s=readSave(k);return s&&!s.over?s:null;}catch(e){return null;}}
 function showStart(){try{applyUiTheme(true);}catch(e){}
   closeModal();S=null;UI.sel=null;UI.army=null;UI.mode='idle';
   resetPeople();refreshAdj();applyEpochLook();renderDiff();renderBDiff();$('#tut').hidden=true;
@@ -31619,7 +31641,7 @@ function showStart(){try{applyUiTheme(true);}catch(e){}
   renderFacGrid0();
   const auto=readSave(KEY_AUTO),man=readSave(KEY_MAN);const cont=[auto,man].filter(Boolean).sort((a,b)=>b.turn-a.turn)[0];
   const cb=$('#contBtn');if(cont&&!cont.over){cb.hidden=false;cb.innerHTML=`<b>Fortsetzen</b><small>${esc(saveInfo(cont))}</small>`;cb.onclick=()=>loadGame(cont);}else cb.hidden=true;
-  cloudMeta('auto').then(m=>{if(!m||m.over||(cont&&!cont.over&&cont.turn>=m.turn&&cont.player===m.player)||$('#start').hidden)return;try{cloudLoad('auto').then(s=>{try{if(s&&!s.over&&(!cont||(s.player===cont.player&&s.turn>(cont.turn||0))))localStorage.setItem(KEY_AUTO,JSON.stringify(s));}catch(e){}});}catch(e){}cb.hidden=false;cb.innerHTML=`<b>Fortsetzen (Cloud)</b><small>${esc(cloudInfo(m))}</small>`;cb.onclick=async()=>{cb.disabled=true;const s=await cloudLoad('auto');cb.disabled=false;if(s)loadGame(s);else toast('Cloud-Spielstand nicht lesbar.');};});
+  cloudMeta('auto').then(m=>{if(!m||m.over||(cont&&!cont.over&&cont.turn>=m.turn&&cont.player===m.player)||$('#start').hidden)return;try{cloudLoad('auto').then(s=>{try{if(s&&!s.over&&(!cont||(s.player===cont.player&&s.turn>(cont.turn||0))))sichere(KEY_AUTO,JSON.stringify(s));}catch(e){}});}catch(e){}cb.hidden=false;cb.innerHTML=`<b>Fortsetzen (Cloud)</b><small>${esc(cloudInfo(m))}</small>`;cb.onclick=async()=>{cb.disabled=true;const s=await cloudLoad('auto');cb.disabled=false;if(s)loadGame(s);else toast('Cloud-Spielstand nicht lesbar.');};});
   $('#impBtn').onclick=openImport;$('#mpBtn').onclick=openMP;$('#loadBtn').onclick=()=>openLoad(true);$('#chronBtn').onclick=()=>openChronik();{const ab=$('#achBtn');if(ab){ab.onclick=()=>openAch();try{renderAchBtn();}catch(e){}}}if(!window.__achSync){window.__achSync=1;achSync();winsSync();}mpUncover();MPWAIT=null;mpWatch();
   {const go=v=>{const main=v==='stMain';try{if(v==='stFree')renderLegacy();if(v==='stStory')renderScenarios();}catch(e){console.warn(e);}$('#stMain').hidden=!main;$('#stMore').hidden=v!=='stMore';$('#stSub').hidden=main||v==='stMore';$('#stStory').hidden=v!=='stStory';$('#stFree').hidden=v!=='stFree';$('#stTitle').textContent=v==='stStory'?'Geschichte spielen':'Endlos spielen';
       document.querySelectorAll('.start-inner .eyebrow,.start-inner h1,.start-inner .orn,.start-inner .lede').forEach(e=>e.hidden=!main);try{$('#start').scrollTop=0;}catch(e){}};
@@ -31635,7 +31657,7 @@ $('#loading').hidden=true;
 requestAnimationFrame(frame);
 function boot(data){
   const s=data&&data.save?parseSave(data.save):null;
-  if(s)loadGame(s);else showStart();
+  if(s)loadGame(s);else{showStart();const gw=grafikWeiter();if(gw){const los=()=>setTimeout(()=>{try{loadGame(gw);}catch(e){console.warn('Weiter',e);}},60);if(document.readyState==='complete')los();else addEventListener('load',los,{once:true});}}
 }
 try{window.claude?.hot?.snapshot?.(()=>({save:S?JSON.parse(JSON.stringify(S)):null}));}catch(e){}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});

@@ -46,7 +46,7 @@ const halt=await p.evaluate(a=>{const A=getArmy(a);if(!A)return'kein Heer';if(!A
   const r={goal:A.goal,fz:!!A.fz,log:S.log.slice(-1)[0].t};S.armies.splice(S.armies.indexOf(E),1);return r;},setup.aid);
 ok('Hält bei starkem Feindheer und meldet sich',halt.goal==null&&halt.fz&&/hält an/.test(halt.log),JSON.stringify(halt).slice(0,220));
 // Speichern/Laden
-const sl=await p.evaluate(a=>{const A=getArmy(a);const t=A.fz&&A.fz.t;save(KEY_AUTO);const s=JSON.parse(localStorage.getItem(KEY_AUTO));loadGame(s);closeModal();const B=getArmy(a);return{t,after:B&&B.fz&&B.fz.t};},setup.aid);
+const sl=await p.evaluate(a=>{const A=getArmy(a);const t=A.fz&&A.fz.t;save(KEY_AUTO);const s=JSON.parse(entpacke(localStorage.getItem(KEY_AUTO)));loadGame(s);closeModal();const B=getArmy(a);return{t,after:B&&B.fz&&B.fz.t};},setup.aid);
 ok('Feldzug übersteht Speichern/Laden',sl.t!=null&&sl.t===sl.after,JSON.stringify(sl));
 // Abbrechen per Knopf
 await p.evaluate(a=>{UI.army=a;UI.sel=null;UI.mode='army';refresh();},setup.aid);

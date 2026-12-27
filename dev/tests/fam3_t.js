@@ -27,7 +27,7 @@ ok('Gesperrt bei Regentschaft/Thronstreit',/Regentschaft/.test(c2.w1)&&/Thronstr
 const d=await p.evaluate(()=>{const f=S.player,D=dynOf(f);D.law='sen';const h=dynHeir(f);const R=D.ruler;return{law:lawOf(f),heir:h?h.n:null,heirAge:h?h.age:null,isKid:h?(D.kids||[]).some(k=>k.id===h.id):null,kids:(D.kids||[]).length,kin:(D.kin||[]).filter(k=>k.sex==='m').length};});
 const d2=await p.evaluate(()=>{const f=S.player,D=dynOf(f);D.law='prim';const h=dynHeir(f);return{heir:h?h.n:null,isKid:h?(D.kids||[]).some(k=>k.id===h.id):null};});
 ok('Erbe richtet sich nach Gesetz (sen vs prim)',d.law==='sen'&&(d.heir!==d2.heir||!d.kin),JSON.stringify({d,d2}));
-const e1=await p.evaluate(async()=>{const f=S.player,D=dynOf(f);D.law='sal';D.lawSet=1;dynJump(20);const afterJump=D.law;save(KEY_AUTO);const s=JSON.parse(localStorage.getItem(KEY_AUTO));loadGame(s);const D2=dynOf(S.player);return{afterJump,loaded:D2.law,lawT:D2.lawT,set:D2.lawSet};});
+const e1=await p.evaluate(async()=>{const f=S.player,D=dynOf(f);D.law='sal';D.lawSet=1;dynJump(20);const afterJump=D.law;save(KEY_AUTO);const s=JSON.parse(entpacke(localStorage.getItem(KEY_AUTO)));loadGame(s);const D2=dynOf(S.player);return{afterJump,loaded:D2.law,lawT:D2.lawT,set:D2.lawSet};});
 ok('Zeitsprung behält Wahl, Speichern/Laden',e1.afterJump==='sal'&&e1.loaded==='sal'&&e1.set===1,JSON.stringify(e1));
 const o=await p.evaluate(async()=>{const f=S.player,D=dynOf(f);delete D.lawT;delete D.lawSet;const w=lawWhy(f);try{for(let i=0;i<2;i++){endTurn();await new Promise(z=>setTimeout(z,2500));closeModal();}}catch(e){return'ERR '+e.message;}return'ok '+JSON.stringify(w)+' T'+S.turn;});
 ok('Alter Spielstand ohne Felder, 2 Runden',/^ok ""/.test(o),o);

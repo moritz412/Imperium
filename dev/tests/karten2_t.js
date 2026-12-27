@@ -72,7 +72,7 @@ const r3=await p.evaluate(async()=>{const w=ms=>new Promise(z=>setTimeout(z,ms))
   if(!ag)return{err:'kein Agent'};AG_SEL={id:ag.id,act:'handel'};openHof('ag');await w(400);const b=document.querySelector('[data-agmap]');if(!b)return{err:'kein Knopf'};b.click();await w(400);return{mode:MAPMODE,modal:!$('#modal').hidden};});
 ok('Händlerwahl → Handelskarte',r3.mode==='han'&&!r3.modal,r3);
 // 7) altes Speichern/Laden
-const s1=await p.evaluate(async()=>{save(KEY_AUTO);const s=JSON.parse(localStorage.getItem(KEY_AUTO));loadGame(s);setMapMode('dip',true);await new Promise(z=>setTimeout(z,300));return{t:S.turn,ok:true};});
+const s1=await p.evaluate(async()=>{save(KEY_AUTO);const s=JSON.parse(entpacke(localStorage.getItem(KEY_AUTO)));loadGame(s);setMapMode('dip',true);await new Promise(z=>setTimeout(z,300));return{t:S.turn,ok:true};});
 ok('Speichern/Laden in Diplomatie-Ansicht',s1.ok,s1);
 await p.screenshot({path:OUT+'dip_eigen.jpg',quality:70,timeout:90000}).catch(e=>console.log('shot',e.message.slice(0,60)));
 ok('Keine Seiten-/Konsolenfehler',!errs.length,errs.slice(0,5).join(' | '));

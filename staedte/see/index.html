@@ -14,5 +14,5 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}button{font:i
 @media(max-height:560px){#bef{width:142px;gap:5px}#bef button{height:42px;font-size:16px;grid-template-columns:36px 1fr}#bef svg{width:28px;height:28px}#tafel{width:240px;padding:9px 12px}#tafel h2{font-size:19px}}
 </style></head><body>
 <div class="fl a" id="fa"></div><div class="fl b" id="fb"></div><svg id="wind" viewBox="0 0 62 62"></svg><div id="ruf"></div><div id="tafel" hidden></div><div id="bef" hidden></div>
-<div id="start"><h1>Vor Mylae</h1><p id="ladez">Die Flotten laufen aus …</p><button class="los" id="los" hidden>In die Schlacht</button><button id="wahl" class="wahl" hidden></button></div><div id="ende" hidden></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script src="figur2.js"></script><script src="seeschlacht.js?v=7"></script></body></html>
+<div id="start"><h1></h1><script>try{const a=parent!==window&&parent.SEE_AUFTRAG;document.querySelector("#start h1").textContent=a&&a.ort||"Vor Mylae";}catch(e){}</script><p id="ladez">Die Flotten laufen aus …</p><button class="los" id="los" hidden>In die Schlacht</button><button id="wahl" class="wahl" hidden></button></div><div id="ende" hidden></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script src="figur2.js"></script><script src="seeschlacht.js?v=8"></script></body></html>
