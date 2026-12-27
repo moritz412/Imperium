@@ -264,5 +264,7 @@ function stadt(L,Z){material();const W1=[1,1,1],D=[1,.92,.86],mu=[],o0=i=>({putz
       let D2=0;for(const m of meshes){m.visible=m.count>0;if(m.count){m.instanceMatrix.needsUpdate=true;m.geometry.attributes.iT.needsUpdate=true;D2+=m.count*m.geometry.attributes.position.count/3;}}this.dreiecke=D2;},
     weg(){for(const m of meshes)m.geometry.dispose();for(const m of MA)m.dispose();}};
   return S;}
-return{strasse,haus,viertel,stadt,get stapel(){return ARR;}};})();
+/* Werkzeugkasten für andere Module (burg.js): die Bauteile samt Sammler */
+const werk={start(s,det){material();B={};sd=s||1;DET=det||0;W=0;T.length=1;T[0].identity();RAUCH.length=0;},netz,wo,rein,q4,kasten,balken,rohr,kugel,dach,fass,kiste,sack,scheite,karren,rad,huhn,korb,UV,UVP,MASS,lin,mal,z,zw,vn,fb,ht,get mat(){material();return SM;}};
+return{strasse,haus,viertel,stadt,werk,get stapel(){return ARR;}};})();
 if(typeof module!=='undefined')module.exports=HAUS;
