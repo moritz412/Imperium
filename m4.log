@@ -1,0 +1,14 @@
+stand {"i":6,"k":0} von 6
+{"saat":4,"grad":4,"voll":0,"orte":"","kv":"angr+","lade":10884,"rech":5995,"e":"niederlage","t":232,"gef":[113,66],"np":[213,293],"auf":"ltllltl","uhr":0,"ver":0,"wz":[]}
+{"saat":4,"grad":4,"voll":0,"orte":"","kv":"angr++","lade":10884,"rech":1949,"e":"sieg","t":238,"gef":[100,73],"np":[213,293],"auf":"lltllltl","uhr":45,"ver":0,"wz":[]}
+{"saat":4,"grad":4,"voll":0,"orte":"k1 t0 z0","kv":"angr+","lade":8140,"rech":4807,"e":"sieg","t":331,"gef":[96,81],"np":[213,293],"auf":"ltlltl","uhr":0,"ver":3,"wz":[[6,0,"k1 t1 z1"],[162,1,"k1 t0! z1"],[263,2,"k1 t0! z0!"]]}
+{"saat":4,"grad":4,"voll":0,"orte":"k1 t1 z1","kv":"angr++","lade":8140,"rech":1986,"e":"niederlage","t":279,"gef":[102,75],"np":[213,293],"auf":"ltllltl","uhr":0,"ver":3,"wz":[[6,0,"k1 t1 z1"],[248,1,"k1 t1 z0!"],[273,0,"k1 t1 z1!"]]}
+{"saat":4,"grad":3,"voll":0,"orte":"","kv":"angr+","lade":7994,"rech":4778,"e":"sieg","t":295,"gef":[105,91],"np":[213,293],"auf":"ltllltl","uhr":0,"ver":0,"wz":[]}
+{"saat":4,"grad":3,"voll":0,"orte":"","kv":"angr++","lade":7994,"rech":1759,"e":"sieg","t":207,"gef":[63,79],"np":[213,293],"auf":"ltllt","uhr":13,"ver":0,"wz":[]}
+{"saat":4,"grad":3,"voll":0,"orte":"k1 t0","kv":"angr+","lade":8832,"rech":4580,"e":"niederlage","t":310,"gef":[86,92],"np":[213,293],"auf":"ltlltl","uhr":0,"ver":3,"wz":[[6,0,"k1 t1"],[218,1,"k1 t0!"]]}
+{"saat":4,"grad":3,"voll":0,"orte":"k1 t1","kv":"angr++","lade":8832,"rech":2035,"e":"niederlage","t":312,"gef":[91,74],"np":[213,293],"auf":"lltlltl","uhr":0,"ver":3,"wz":[[6,0,"k1 t1"],[208,1,"k1 t0!"],[283,0,"k1 t1!"]]}
+{"saat":4,"grad":2,"voll":0,"orte":"","kv":"angr+","lade":7705,"rech":4715,"e":"sieg","t":321,"gef":[97,98],"np":[213,293],"auf":"ltlltl","uhr":0,"ver":0,"wz":[]}
+{"saat":4,"grad":2,"voll":0,"orte":"","kv":"angr++","lade":7705,"rech":2038,"e":"sieg","t":258,"gef":[63,97],"np":[213,293],"auf":"lltlllt","uhr":44,"ver":0,"wz":[]}
+{"saat":4,"grad":2,"voll":0,"orte":"k0","kv":"angr+","lade":7922,"rech":4495,"e":"sieg","t":273,"gef":[82,95],"np":[213,293],"auf":"ltltll","uhr":33,"ver":3,"wz":[[6,0,"k1"],[192,1,"k0!"]]}
+{"saat":4,"grad":2,"voll":0,"orte":"k1","kv":"angr++","lade":7922,"rech":1819,"e":"sieg","t":202,"gef":[53,95],"np":[213,293],"auf":"lltlltll","uhr":0,"ver":3,"wz":[[6,0,"k1"]]}
+ENDE 0 nach 99 s
