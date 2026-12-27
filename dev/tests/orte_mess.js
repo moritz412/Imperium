@@ -1,0 +1,18 @@
+// node -r ./cloud.js orte_mess.js (PORT aus der Umgebung) – Messlauf Schlüsselorte, Computer gegen Computer: arbeitet eine Liste von Fällen ab, solange das Zeitbudget reicht; Fortschritt in /tmp/ag_kampf_stand.json, Ergebnisse in /tmp/ag_kampf_res.jsonl
+const {chromium}=require('playwright'),fs=require('fs');const PORT=process.env.PORT,T0=Date.now(),BUDGET=+(process.env.BUDGET||215)*1000,TAG=process.argv[2]||'a',SAATEN=(process.argv[3]||'1,2,3').split(',').map(Number),KVW=(process.argv[4]||'gleich,angr+,vert+').split(','),RES='/tmp/ag_kampf_res_'+TAG+'.jsonl',ST='/tmp/ag_kampf_stand_'+TAG+'.json';   // Aufruf: orte_mess.js <tag> <saaten> <kräfteverhältnisse>
+const VOLL='graben,schuetzen,torburg,hoch,zitadelle';const FAELLE=[];for(const saat of SAATEN)for(const[grad,fest]of[[4,VOLL],[4,''],[3,''],[2,'']])for(const orte of[0,1])FAELLE.push({saat,grad,fest,orte});
+const KV=[['gleich',0,0],['angr+',1,.3],['angr++',1,.5],['angr+++',1,.65],['vert+',0,.3]].filter(k=>KVW.includes(k[0]));   // Kräfteverhältnis: [Name, Seite die geschwächt wird (1=Verteidiger), Anteil]
+(async()=>{let st={i:0,k:0};try{st=JSON.parse(fs.readFileSync(ST));}catch(e){}
+ const b=await chromium.launch();
+ while(st.i<FAELLE.length&&Date.now()-T0<BUDGET){const f=FAELLE[st.i];const p=await b.newPage({viewport:{width:320,height:200}});p.setDefaultTimeout(250000);await p.route(/fonts\.g/,r=>r.abort());p.on('pageerror',e=>fs.appendFileSync(RES,JSON.stringify({ERR:e.message,f})+'\n'));
+  const tl=Date.now();await p.goto(`http://localhost:${PORT}/dev/proto/schlacht_spiel.html?g=niedrig&gel=plain&klima=gemaessigt&mauer=2,2,stein,0,sturm&ring=${f.grad}&saat=${f.saat}&orte=${f.orte}${f.fest?'&fest='+f.fest:''}`);await p.waitForFunction(()=>window.SCHLACHT&&SCHLACHT.phase==='aufstellung');await p.evaluate(()=>{window.requestAnimationFrame=()=>0;});const lade=Date.now()-tl;
+  while(st.k<KV.length&&Date.now()-T0<BUDGET){const kv=KV[st.k];
+   await p.evaluate(([sd,an])=>{const S=SCHLACHT;if(S.phase!=='aufstellung')S.neu();S.kiSeiten(true,true);S.start();window._g0=[0,0];if(an>0){for(const u of S.units){if(u.side!==sd)continue;const n=Math.round(u.np*an);let c=0;for(let s=0;s<60&&c<n;s++){const id=u.occ[s];if(id>=0){S.stirb(id);c++;}}}S.rechne(.5,1/20);for(const u of S.units){u.morale=u.def.mor;u.m0=u.def.mor;}window._g0=S.gefallen.slice();}window._np=[0,1].map(s=>S.units.filter(u=>u.side===s).reduce((a,u)=>a+u.np,0));window._wz=[];},[kv[1],kv[2]]);
+   let fertig=false;const tb=Date.now();
+   while(!fertig&&Date.now()-T0<BUDGET+50000){fertig=await p.evaluate(()=>{const S=SCHLACHT,t0=performance.now();while(S.phase==='schlacht'&&S.schlachtZeit<900&&performance.now()-t0<8000){S.rechne(5,1/20);const o=S.orte;if(o){const n=o.orte.filter(q=>q.bes===0).length;if(n!==window._on){window._on=n;window._wz.push([Math.round(S.schlachtZeit),n]);}}}return S.phase!=='schlacht'||S.schlachtZeit>=900;});}
+   const r=await p.evaluate(()=>{const S=SCHLACHT,g=S.gefallen,o=S.orte,pk=S.punkt;return{e:S.phase==='schlacht'?'offen':S.ergebnis,t:Math.round(S.schlachtZeit),gef:[g[0]-window._g0[0],g[1]-window._g0[1]],np:window._np,auf:S.sturm.o.map(x=>x.art[0]).join(''),uhr:Math.round(pk.uhr),ver:o?o.ver||1:0,orte:o?o.orte.map(q=>q.typ[0]+q.bes).join(' '):'',wz:window._wz};});
+   if(!fertig){r.e='abbruch(Budget)';}
+   fs.appendFileSync(RES,JSON.stringify(Object.assign({saat:f.saat,grad:f.grad,voll:f.fest?1:0,orte:f.orte,kv:kv[0],lade,rech:Date.now()-tb},r))+'\n');
+   if(!fertig)break;st.k++;fs.writeFileSync(ST,JSON.stringify(st));}
+  await p.close();if(st.k>=KV.length){st.i++;st.k=0;fs.writeFileSync(ST,JSON.stringify(st));}}
+ console.log('stand',JSON.stringify(st),'von',FAELLE.length);await b.close();})();
