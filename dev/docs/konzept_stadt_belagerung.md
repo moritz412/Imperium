@@ -63,17 +63,72 @@ Gelände gehört dazu. Städte liegen am Hang, am Fluss oder auf einem Hügel, m
 
 **Die Kampagne wird sichtbar.** Ortsgröße, Befestigung und die vier Viertel aus dem Baukonzept bestimmen, was hier steht. Eine Stadt mit starkem Handwerk hat Schmieden, eine Handelsstadt einen großen Markt.
 
-## Burgen sind eigene Orte
+## Wo wird überhaupt belagert
+
+Jede Provinz dreht sich um ihre Hauptstadt. Nur dort gibt es die große, mehrstufige Belagerung.
+
+| Ort | Befestigung | Kampf |
+| --- | --- | --- |
+| Provinzhauptstadt | alle drei Mauerstufen, mehrere Ringe, Türme, Zitadelle | großer Sturm in mehreren Abschnitten |
+| Nebenort | nach Wahl offen, Palisade oder einfache Stadtmauer | kurzer Sturm: Tor oder Mauer, dann der Markt |
+| Landburg | klein, aber stark, an Pass, Fluss oder Grenze | enger Kampf mit wenigen Truppen |
+
+**Kleine Städte bleiben befestigbar.** Viele kleine Städte hatten im Mittelalter eine Mauer, ein Verbot wäre also falsch. Der Unterschied liegt in der Obergrenze: Nebenorte enden bei der einfachen Mauer. Ringe, Zitadelle und große Türme gibt es nur in der Hauptstadt.
+
+**Das ändert heutige Regeln:** Bisher kann jeder Ort bis zur höchsten Mauerstufe ausbauen, und große Orte gelten auch ohne gebaute Mauer als ummauert. Künftig steht in einem Nebenort nur dann eine Mauer, wenn dort eine gebaut wurde.
+
+## Stadt, Burg und Zitadelle spielen sich verschieden
+
+|  | Stadt | Burg | Zitadelle |
+| --- | --- | --- | --- |
+| Wozu | Reichtum und Menschen | einen Ort beherrschen | Stadt schützen und kontrollieren |
+| Raum | weit, viele Straßen | eng, steil, wenige Wege | eigener Ring in oder an der Stadt |
+| Truppen | große Heere | kleine Besatzung hält lange | Rest der Stadtwache |
+| Verlauf | mehrere Wege, Schlüsselorte in freier Reihenfolge | Hof für Hof, feste Reihenfolge | beginnt erst, wenn die Stadt fällt |
+| Entscheidung | Markt und Mehrheit der Schlüsselorte | innerster Hof | Tor oder Bresche der Zitadelle |
+| Schwäche | lange Mauer, schwer überall zu besetzen | Hunger, wenig Platz | klein, von der Stadt aus angreifbar |
+
+**Burgringe wachsen mit dem Ausbau:** erst ein Hof, dann Vorburg und Hauptburg, zuletzt eine zweite Ringmauer mit Zwinger. Im Zwinger steht der Angreifer unter Beschuss von oben.
+
+## Lohnt sich der Bergfried?
+
+Ja, als kurzes Finale und nicht als eigene Schlacht. Kämpfe im Treppenhaus wären unübersichtlich und teuer für das iPad.
+
+- **Solange der Hof umkämpft ist,** schießt der Turm in den Hof und stärkt den Mut der Verteidiger.
+- **Fällt der Hof,** zieht sich eine letzte Truppe in den Turm zurück.
+- **Der Angreifer wählt:** freien Abzug anbieten (schnell, aber die Truppe entkommt), Feuer legen (der Turm ist beschädigt) oder stürmen (Verluste, dafür Gefangene).
+
+Historisch war der deutsche Bergfried meist ein Wehrturm, der Donjon in Frankreich und England oft zugleich Wohnsitz. Das unterscheidet auch das Aussehen.
+
+## Europa zuerst
 
 | Typ | Zeit | Besonderheit |
 | --- | --- | --- |
 | Fürstensitz auf dem Hügel | Antike | Holz-Erde-Wall, ein gewundener Weg hinauf |
 | Römisches Kastell | Antike | vier Tore, strenges Raster |
-| Turmhügelburg | Frühmittelalter | Holzturm auf Erdhügel, Vorburg mit Ställen |
-| Höhenburg | Hochmittelalter | drei Höfe übereinander, ein Zugang |
+| Turmhügelburg | Mittelalter | Holzturm auf Erdhügel, Vorburg mit Ställen |
+| Höhenburg | Hochmittelalter | bis zu drei Höfe übereinander, ein Zugang, Bergfried |
 | Wasserburg | Hochmittelalter | Graben, Zugbrücke, Zwinger |
 | Sternfestung | ab Neuzeit | Bastionen, Laufgräben, Kreuzfeuer |
-| Ostasiatische Burg | ab Mittelalter | gestaffelte Höfe mit abknickenden Toren |
+
+## Danach die anderen Weltgegenden
+
+Wer weiterzieht, erobert fremde Bauweisen und muss anders angreifen. Eroberte Burgen behalten ihren Stil.
+
+| Gegend | Idee für die Belagerung | Stand |
+| --- | --- | --- |
+| Japan | Stufen aus schrägen Steinsockeln. Fußvolk kann fast überall klettern, wird aber erschöpft und beschossen. Verwinkelte Tore, Ziel ist der Hauptturm. | Richtung steht, Details prüfen |
+| China | große, starke Stadtmauern, Tore mit Vorhof als Falle | noch recherchieren |
+| Arabien und Levante | Stadt mit Zitadelle auf dem Hügel, enge Altstadt, Wasser als Schwachpunkt | noch recherchieren |
+| Indien | Bergfestungen mit langer Rampe und mehreren Toren, Schutz gegen Elefanten | noch recherchieren |
+| Amerika | meist offene Orte, Palisaden, einzelne Höhenfestungen. Belagerung selten. | noch recherchieren |
+
+## Was andere Spiele gut machen
+
+- **Shogun 2:** Der Angreifer gewinnt, wenn er den [Hauptturm erreicht und eine Zeit lang hält](https://shogun2-encyclopedia.com/how_to_play/057_enc_manual_battle_conflict_sieges.html). Die Entwickler beschrieben die Burgen als [Folge von Höfen auf mehreren Stufen](https://www.pcgamer.com/exclusive-shogun-ii-the-return-of-total-war/2) mit vielen möglichen Wegen.
+- **Medieval 3:** Gezeigt wurden [kleinere Burgkämpfe](https://www.gamewatcher.com/total-war-medieval-3-reveals-castle-sieges-campaign-updates-and-faction-vote-results) mit engen Räumen, mehreren Verteidigungsschichten, Höhe und Engstellen. Das Spiel ist noch früh in der Entwicklung, das kann sich ändern.
+
+Beides stützt unsere Trennung von Stadt und Burg. Wir übernehmen Ideen, keine Oberfläche und keine Grafik.
 
 ## Spuren von Leben
 
@@ -93,7 +148,7 @@ Die Bewohner sind geflohen oder verstecken sich. Man sieht, was sie zurückgelas
 Heute entscheidet meist, ob das Tor fällt. Künftig hat ein Sturm drei Abschnitte mit eigenen Fragen.
 
 1. **Hineinkommen.** Wo greifst du an? Tor, Bresche, Leitern oder heimliche Pforte. Jeder Weg führt in ein anderes Viertel.
-2. **Straßen gewinnen.** Zwischen Mauer und Markt liegen zwei bis vier Schlüsselorte.
+2. **Straßen gewinnen.** Zwischen Mauer und Markt liegen Schlüsselorte. Ihre Zahl wächst mit der Ausbaustufe: Stufe 1 nur der Markt, Stufe 2 zwei, Stufe 3 drei, Stufe 4 vier. Der Markt zählt mit.
 3. **Den Kern nehmen.** Markt, Burg oder Innenhof. Der Verteidiger kann sich dorthin zurückziehen und noch einmal halten.
 
 **Schlüsselorte geben dem Besitzer etwas:**
@@ -115,7 +170,7 @@ Heute entscheidet meist, ob das Tor fällt. Künftig hat ein Sturm drei Abschnit
 
 **Verteidiger entscheiden vorher.** Beim Aufstellen legst du mit wenigen Punkten fest: Barrikade, siedendes Öl am Tor, Ausfallpforte oder Reserve im Kern.
 
-**Zerstörung hat einen Preis.** Feuer öffnet Wege und bricht den Mut, aber du eroberst eine verbrannte Stadt. Die Schäden erscheinen in der Kampagne und kosten Geld und Runden.
+**Zerstörung hat einen maßvollen Preis.** Feuer öffnet Wege und bricht den Mut, aber du eroberst eine beschädigte Stadt. Die Schäden erscheinen in der Kampagne und heilen über einige Runden von selbst. Wer zahlt, ist schneller fertig. Vorschlag für die Obergrenze: höchstens etwa zwei Runden Einkommen dieser Stadt.
 
 Es bleibt bei wenigen Einheiten und klaren Befehlen. Niemand muss einzelne Häuser verwalten.
 
@@ -134,11 +189,18 @@ Jeder Schritt geht erst als Bild an dich und wird danach eingebaut.
 2. **Haustypen** für Hochmittelalter und Antike, Baublöcke mit Höfen, neue Dächer überall.
 3. **Mauern, Tore und Türme** in derselben Bauweise.
 4. **Schlüsselorte und Kampf in Gassen**, zuerst in einer mittelalterlichen Stadt.
-5. **Burgen:** zuerst die Höhenburg mit drei Höfen.
-6. **Übrige Zeiten und Weltgegenden**, dann Schäden, die in der Kampagne bleiben.
+5. **Burgen und Zitadelle:** zuerst die Höhenburg mit Ringen und Bergfried. Zugleich gilt die neue Regel für Nebenorte.
+6. **Übrige Zeiten in Europa**, dann bleibende Schäden in der Kampagne. Danach Japan, und weitere Gegenden jeweils nach eigener Recherche.
 
-## Deine Entscheidungen
+## Entschieden am 27.12.
 
-1. **Schlüsselorte:** zwei bis vier je Stadt (mein Vorschlag) oder weiter nur der Marktplatz?
-2. **Zerstörung:** Bleiben Schäden nach der Schlacht in der Kampagne sichtbar und teuer (mein Vorschlag), oder nur im Bild der Schlacht?
-3. **Reihenfolge:** zuerst Aussehen, dann Spielregeln (mein Vorschlag), oder beides gleichzeitig an einer einzigen Stadt?
+- Schlüsselorte je nach Ausbaustufe
+- Schäden bleiben in der Kampagne, aber nicht zu teuer
+- erst Aussehen, dann Spielregeln
+- Stadt, Burg und Zitadelle funktionieren verschieden, dazu mehrere Burgringe
+- große Festungen nur in Provinzhauptstädten, kleine Städte bleiben einfach befestigbar
+- Europa zuerst, dann die anderen Weltgegenden
+
+## Noch offen
+
+**Zitadelle:** Wird sie in derselben Schlacht genommen (mein Vorschlag, kürzer und klarer)? Oder hält sie nach dem Fall der Stadt noch einige Runden auf der Karte durch?
