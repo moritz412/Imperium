@@ -11,3 +11,5 @@
 **Ton und Film:** Sprecher neu: ein Erzähler (tief, ruhig, älter) plus Berater je Kulturraum. Trailer aus echten Spielszenen und Gemälden. Animation: erst Review, dann entscheiden.
 
 **Review:** Gesamtprüfung durch Fable (Kampagne, Grafik, Medien, Animation, Oberfläche), daraus eine Defizitliste für die Woche. Berichte: `/home/claude/ag/review/*.md` → `docs/review_2712/`. Moritz will begründete Empfehlungen und Featurevorschläge, auch Widerspruch.
+
+**Belagerung (18:06, folgt den Empfehlungen):** Vorteile der Schlüsselorte nur für den, der den Ort erobert hat. Torhaus öffnet das Nebentor. Marktuhr ohne Mehrheit bis zur Hälfte. Zitadelle: stürmen oder aushungern. Bergfried: Abzug, Feuer oder Sturm, der Verteidiger darf den Abzug ablehnen. Brücke zurückgestellt. Animation: Prüfstand an Tag 6 des Wochenplans.

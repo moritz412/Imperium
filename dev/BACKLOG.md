@@ -52,6 +52,7 @@
 - Besondere Orte: Flut, abziehendes Lager, Vorhof als Falle: Ideen aus der Recherche zu Südostasien, der Steppe und China.
 
 ## Zuletzt erledigt
+- **v446 (erledigt):** Stadtseite zeigt Stände und größtes Problem (Baukonzept Schritt 1, Teil 1). Vorschau vor dem Bau folgt mit den Viertel-Regeln.
 - **v445 (erledigt):** Häuser aus Bauteilen (HAUS, proto/haus.js, tools/sync_haus.py) in der umkämpften Stadt des Mittelalters, Musterhäuser als Instanzen, Kirchen neu; Vergleich alt über ?haus=alt.
 
 ## Stand 27.12. 12:55 (falls das Limit greift)
