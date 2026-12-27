@@ -3180,6 +3180,7 @@ function hashBauen(){
    Deshalb wachsen beide Wirkungen (für beide Seiten) mit den eigenen Verlusten von 30 % auf 100 % (voll ab etwa einem Viertel Verlust); dafür
    treffen die Steine von der Mauer härter, damit der Sturm nicht leichter wird. Feldschlacht unverändert. */
 const frisch=u=>WA?Math.min(1,.3+2.8*(1-u.strength/Math.max(1,u.np))):1;
+let aufT_=0;
 function floh(u){
   if(u.state==='flieht'||gone(u))return;
   ereignis('horn',u.mx,u.mz);ereignis('flucht',u.mx,u.mz);u.state='flieht';u.atkT=-1;u.hasDest=false;u.stance='halten';u.engaged=false;u.kT=0;
@@ -4579,6 +4580,8 @@ function schritt(dt){
     verstTick();punktTick(dt);
     kiAcc+=dt;
     if(kiAcc>=.5){kiAcc=0;for(const u of U){if(LAU&&(LAU.an||u.side===1&&schlachtZ<LAU.bis))continue;if(u.side===1&&KI_IV>.5){u.kiW+=.5;if(u.kiW<KI_IV-1e-6)continue;u.kiW=0;}ki(u);}}
+    if(schlachtZ>90&&(aufT_+=dt)>4){aufT_=0;for(const s of[0,1]){if(!KIS[s]||REG||WA&&s!==angr()||U.some(u=>u.side===s&&u.state==='wartet'))continue;let m=0,n=0,g=0;for(const u of U){if(u.side===s){n+=u.np;if(!gone(u)&&u.state!=='flieht')m+=u.strength;}else if(!gone(u)&&u.state!=='flieht')g+=u.strength;}
+      if(m>0&&m<n*(WA?.16:.09)&&g>m*5)for(const u of U)if(u.side===s&&aktiv(u))floh(u);}}   // 27.12.: klägliche Reste des Computers geben auf, statt minutenlang ziellos vor der Mauer zu laufen
     if(WA){if(WA.kz!==zaehler.kills){WA.kz=zaehler.kills;WA.kT=0;}else WA.kT=(WA.kT||0)+dt;}
     if(WA&&(stillT>150||WA.kT>170)&&schlachtZ>170&&KIS[angr()]&&phase==='schlacht'){ende(angr()===1?'sieg':'niederlage');return;}   // 25.12.: führt der Computer den Sturm und kommt er zweieinhalb Minuten lang nirgends hinein, bricht er ab
     if(OPT.limit&&schlachtZ>=OPT.limit){   // Zeitgrenze: wer deutlich mehr Soldaten auf dem Feld hat, gewinnt; sonst der Verteidiger (OPT.zeitSieg)
