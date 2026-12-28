@@ -32,7 +32,7 @@
    {
     "t": 1.3,
     "art": "leib",
-    "abstand_cm": 0.7
+    "abstand_cm": 1.8
    }
   ]
  },
@@ -129,12 +129,12 @@
    {
     "t": 0.7,
     "art": "schild",
-    "abstand_cm": 0.7
+    "abstand_cm": 0.8
    },
    {
     "t": 2.02,
     "art": "leib",
-    "abstand_cm": 5.5
+    "abstand_cm": 1.6
    }
   ]
  },
@@ -162,7 +162,7 @@
    {
     "t": 0.98,
     "art": "leib",
-    "abstand_cm": 3.5
+    "abstand_cm": 3.0
    }
   ]
  },
@@ -194,7 +194,7 @@
    {
     "t": 0.62,
     "art": "schild",
-    "abstand_cm": 1.9
+    "abstand_cm": 3.4
    },
    {
     "t": 1.14,

@@ -88,3 +88,27 @@ Burgformen: volle Burg `saat` 1 bis 48 und kleine 1 bis 48 auf durchgehende Wege
 
 Grafik (Stufe Mittel, Software-Rendering, dieselbe Szene mit und ohne Burggruppe, Schatten mitgezählt): kleine Burg +30 Zeichenaufrufe und +239.000 Dreiecke, volle Burg +38 und +368.000.
 Bilder je Sekunde und das echte iPad sind nicht getestet.
+
+## Bauweisen (28.12.2026)
+
+`gelaende.burg.art`: `'hoehe'` (Standard), `'ring'`, `'castello'`. Testseite: `&art=ring|castello`. Gleiche Regeln (Höfe nacheinander, Finale am Turm), gleiche Schnittstellen.
+Kampagne: `burgArt(ti)` wählt nach Verteidiger und Lage (Italien und Iberien Alcázar, Britische Inseln Ringburg, sonst Höhenburg). Freie Schlacht: Auswahl „Bauweise“.
+Volle Burg hat bei beiden neuen Bauweisen **zwei** Höfe (Höhenburg drei), kleine Burg einen.
+
+| Bauweise | Form und Maße | Eigener Kniff |
+| --- | --- | --- |
+| Ringburg (nach Beaumaris) | Wassergraben; außen 5,6 m hoch, 2,2 m dick; innen 10,6 m hoch, 4,7 m dick; großes Torhaus als letzter Turm | Kreuzfeuer: Die Türme beiderseits des inneren Torhauses schießen in den Zwischenraum, Schützen dürfen beide Ringe besetzen |
+| Alcázar | Fels mit Halsgraben, Stampflehm mit Ziegelecken; Mauern 7,6 und 8,4 m; Knicktor; Torre del Homenaje | Albarrana-Turm vor der Mauer schießt auf den Vorplatz und Außenhof; er verstummt, wenn der Angreifer 8 s an seinem Zugang steht |
+
+Messung Computer gegen Computer im Browser (`burg_mess.js`, volle Burg, Saaten 1 bis 12):
+
+| Bauweise | Siege der Belagerer | Dauer (Median, Spanne) | Hängt / in der Mauer |
+| --- | --- | --- | --- |
+| Ringburg | 5 von 12 (42 %) | 516 s (378 bis 600) | 0 / 0 % |
+| Alcázar | 4 von 12 (33 %) | 600 s (416 bis 750) | 0 / 0 % |
+
+Der Alcázar liegt an den Grenzen der Vorgabe (Siege 30 bis 60 %, Median 300 bis 600 s). Kleine Burg: nur je eine Schlacht (`burgarten_t.js`), nicht ausgemessen.
+Grafik volle Burg (Dreiecke / Speicher der Burgnetze): Höhenburg 187.750 / 11,4 MB, Ringburg 196.892 / 12,5 MB, Alcázar 190.408 / 11,6 MB.
+Bilder je Sekunde und das echte iPad sind nicht getestet.
+
+Offen: Donjon, Ordensburg (Backstein-Muster liegt im Stadtmaterial bereit), Japan.
