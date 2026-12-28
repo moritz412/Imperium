@@ -713,3 +713,9 @@ Tests: kz_t 6/6, smoke, welt_t 7/7, wesen_t 21/21, leiste_t 13/13, tisch_t 12/12
 ## v463 (28.12.) Ambitionen und Epochenwertung
 - 20 Ambitionen (`AMBI_AN`), je Epoche eine aus drei, Titel mit kleinem Bonus, Wertungsblatt an der Wende. Nicht im Mehrspieler, nicht in Geschichten. Messung und Schwierigkeit nur grob (KI-geführt): 29 % der passenden Ziele von selbst erreicht.
 - Tests: ambi 24/24, kapitel 9/9, kampagnen 213/213, epochen 30/30, kz 6/6, bote 7/7, leiste 13/13, welt 7/7, smoke 4/4. Echtes iPad nicht getestet.
+
+## v464 (28.12.) Weniger Fenster
+- Gemessen mit echtem Rundenende (`tests/fenster_mess.js`, KI führt das Heer, erste Antwort): Rom 2,5 / 2,1, Karthago 3,3, Welt 2 3,1, Welt 4 2,4 Fenster je Runde. Danach Rom 1,7 / 1,4, Karthago 2,0, Welt 2 und 4 je 2,1. Die Epochenwende bleibt mit etwa zehn Fenstern der dichteste Punkt.
+- Unruhe, Aufstand, Belagerung, Wachstum als Karten (`FT_ART`), Glaubensfrage gebündelt, Zufallsereignis nur ohne andere Ereignisse, Ambitionswahl zwei Runden nach der Wende. Bilder im Lagebericht laden länger nach.
+- Dauerlauf vorher (v463): sieben ganze Partien bis 1795–1872 und ein Epochenlauf ohne Warnung, NaN oder verwaiste Heere.
+- Tests: smoke 4/4, welt 7/7, bote 7/7, kapitel 9/9, kampagnen 213/213, leiste 13/13, ambi 23/24 (die eine Erwartung danach an die neue Regel angepasst, nicht erneut gelaufen). Echtes iPad nicht getestet.
