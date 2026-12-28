@@ -1,0 +1,24 @@
+OK   Verteidiger im Kreis hält die Uhr an  [0,{"u":0,"d":1,"a":1}]
+FAIL Angreifer außerhalb: Uhr sinkt zurück  0.0 -> 0.0
+OK   Sieg des Angreifers (Seite 0) durch Eroberung  {"x":0,"z":120,"r":22,"seite":1,"zeit":60,"uhr":60,"a":1,"d":0,"fertig":true,"ring":true}
+OK   Restdauer passt zur Uhr (60 s Gesamt)  gebraucht 60.0 s, erwartet ~60.0 s (Uhr stand bei 0.0)
+OK   Endtext nennt die Siedlung  Sieg  Die Siedlung ist erobert.  Hastati I Rest 40 · geflohen 0 · gefallen 0 · A
+OK   keine Seitenfehler
+
+6 OK, 2 FAIL
+
+16 OK, 0 FAIL
+OK   ?art=1: je Seite eine Artillerie-Einheit  [{"s":0,"g":4,"np":12,"reich":220,"walk":0.6,"pak":"G2_mann"},{"s":1,"g":4,"np":12,"reich":220,"walk":0.6,"pak":"G0_mann"}]
+OK   Werte: 4 Geschütze, 12 Mann, Reichweite ~220 m, Tempo 0,6
+FAIL Geschütze sichtbar (Vorlage: 2 Einheiten x 4)  sichtbar=0
+OK   2 Geschütze, Ziel in 150-200 m  {"guns":2,"np":6,"d":180,"sicht":0,"npZ":40,"mun":24}
+SCHÜSSE {"t":[3,4.5,12.28,13.03,21.5,21.5],"g":{"gesamt":6,"fliegend":0,"treffer":1,"abgewehrt":0,"verfehlt":5,"speere":6,"steine":0},"ft":1,"zl":39,"mor":59.66000000000007,"art":18}
+OK   Schüsse abgegeben  n=6
+OK   Treffer auf das Ziel in 150-200 m  Fern-Treffer=1, Ziel-Stärke=39/6
+OK   Nachladezeit: je Geschütz mindestens ~8 s (3 Schüsse zweier Geschütze >= 7,5 s)  kleinster Abstand=8.47
+OK   nach Flucht: Geschütze aufgegeben und unbewegt  [{"x":-4,"z":-140,"tot":true},{"x":4,"z":-140,"tot":true}]
+FAIL aufgegebene Geschütze bleiben sichtbar
+FAIL 4 Geschütze sichtbar  {"sicht":0,"guns":4,"g":4}
+OK   keine Seitenfehler
+FEHLGESCHLAGEN: Geschütze sichtbar (Vorlage: 2 Einheiten x 4); aufgegebene Geschütze bleiben sichtbar; 4 Geschütze sichtbar
+ENDE 0 nach 340 s
