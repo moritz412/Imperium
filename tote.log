@@ -1,0 +1,13 @@
+Bild tote_plain {"aufrufe":67,"dreiecke":792430,"geometrien":105,"texturen":37}
+Bild tote_nah_plain {"aufrufe":59,"dreiecke":967867,"geometrien":105,"texturen":37}
+Bild tote_flach_plain {"aufrufe":61,"dreiecke":932177,"geometrien":105,"texturen":37}
+Bild tote_oben_plain {"aufrufe":63,"dreiecke":701484,"geometrien":106,"texturen":37}
+Soldaten 60
+Bild tote_mountain {"aufrufe":66,"dreiecke":798955,"geometrien":105,"texturen":37}
+Bild tote_nah_mountain {"aufrufe":60,"dreiecke":967511,"geometrien":106,"texturen":37}
+Bild tote_flach_mountain {"aufrufe":61,"dreiecke":931757,"geometrien":106,"texturen":37}
+Bild tote_oben_mountain {"aufrufe":63,"dreiecke":701076,"geometrien":108,"texturen":37}
+Soldaten 60
+Rechenzeit ms/Schritt 1.100
+Fehler ["Failed to load resource: net::ERR_FAILED","Failed to load resource: net::ERR_FAILED"]
+ENDE 0 nach 248 s
