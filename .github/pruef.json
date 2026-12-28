@@ -1,0 +1,1 @@
+[{"n": "naf", "c": "node -r ./cloud.js besondere_t.js bild naffat && node -r ./cloud.js besondere_t.js wurf"}]
