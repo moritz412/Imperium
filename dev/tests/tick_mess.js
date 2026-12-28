@@ -1,0 +1,13 @@
+// node -r ./cloud.js tick_mess.js [andere.html] – Rechenzeit je Tick (20 Hz) in einer 9-gegen-9-Feldschlacht, dazu die Zeit fürs Gefüge-Bild; abwechselnd mit einer zweiten Fassung auf demselben Rechner. Kein Bildraten-Wert.
+const{chromium}=require('playwright'),fs=require('fs');const PORT=process.env.PORT||8772,ANDERE=process.argv[2];
+const E=(s,rolle,x,z,o)=>Object.assign({s,volk:'rom',kultur:'latein',rolle,epoche:0,x,z},o||{}),H=[];
+for(const s of[0,1]){const v=s?1:-1,K=s?{volk:'arverner',kultur:'keltisch',variante:'langschw'}:{};for(const x of[-30,0,30])H.push(E(s,'sword',x,60*v,K));for(const x of[-45,45])H.push(E(s,'spear',x,74*v));H.push(E(s,'missile',-12,40*v),E(s,'missile',16,40*v),E(s,'cav',72,66*v),E(s,'cav',0,88*v));}
+(async()=>{const b=await chromium.launch();const E_={};for(let r=0;r<3;r++)for(const f of ANDERE?['andere','zweig']:['zweig']){const p=await b.newPage({viewport:{width:640,height:400}});p.setDefaultTimeout(600000);p.on('pageerror',e=>console.log('FEHLER',e.message));await p.route(/fonts\.g/,r=>r.abort());
+ if(f==='andere')await p.route(/schlacht_spiel\.html/,q=>q.fulfill({body:fs.readFileSync(ANDERE,'utf8'),contentType:'text/html; charset=utf-8'}));
+ await p.goto(`http://localhost:${PORT}/dev/proto/schlacht_spiel.html?g=niedrig&gel=plain&klima=gemaessigt&saat=0`);await p.waitForFunction(()=>window.SCHLACHT&&SCHLACHT.phase==='aufstellung');
+ const m=await p.evaluate(async H=>{window.requestAnimationFrame=()=>0;let z=99;Math.random=()=>{z=z+0x6D2B79F5>>>0;let t=Math.imul(z^z>>>15,1|z);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+   const S=SCHLACHT;await S.gefecht({id:'tick',n:'T',seiten:['A','B'],text:'',umgebung:'keine',einheiten:H});S.kiSeiten(true,true);S.start();S.pause(true);S.regieAus();S.units.forEach(u=>S.haltung(u.i,'angreifen'));S.kamera(1,.6,60,0,0);
+   const R=[],G=[];for(let t=0;t<150&&S.phase==='schlacht';t+=.5){const a=performance.now();S.rechne(.5,1/20);R.push((performance.now()-a)/10);if(S._gf){S.rechne(.05,1/20);const c=performance.now();S._gf();G.push(performance.now()-c);}}
+   const mw=a=>a.reduce((x,y)=>x+y,0)/Math.max(1,a.length),q=a=>a.slice().sort((x,y)=>x-y)[(a.length*.95)|0]||0;return{tick:mw(R),tick95:q(R),gf:G.length?mw(G):null,gf95:G.length?q(G):null,n:R.length};},H);
+ (E_[f]=E_[f]||[]).push(m);console.log('TICK',f,r,JSON.stringify(m,(k,v)=>typeof v==='number'?+v.toFixed(3):v));await p.close();}
+ for(const f in E_)console.log('MITTEL',f,'tick',(E_[f].reduce((a,m)=>a+m.tick,0)/E_[f].length).toFixed(3),'ms');await b.close();})().catch(e=>{console.log('ABBRUCH',(e.stack||e.message).slice(0,900));process.exit(1);});

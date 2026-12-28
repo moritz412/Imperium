@@ -35,10 +35,22 @@ function gefuegeBild(){   // je gezeichnetem Bild einmal, vor den Instanzen
   if(!neu)for(const u of U){if(!gfAktiv(u))continue;
     for(let c=0;c<u.br;c++){let vor=-1;for(let r=0;r<u.tief;r++){const i=u.occ[r*u.br+c];if(i<0||sSt[i]!==S_KAMPF||sRt[i])continue;
       if(sPl[i])gfMann(u,i,Math.min(9,sPl[i]-1),c,-1,dt);else gfMann(u,i,sUm[i]?0:r,c,vor,dt);gBild[i]=gfBild;if(!sUm[i]&&!sPl[i])vor=i;}}}
+  if(!neu)gfPlatz(dt);
   for(let i=0;i<NA;i++){if(sSt[i]===S_WEG||sRt[i]||gBild[i]===gfBild)continue;
     if(neu||sSt[i]>=S_STIRBT){if(neu&&sSt[i]<S_STIRBT){gOX[i]=sOX[i];gOZ[i]=sOZ[i];}gRo[i]=neu?sR[i]:sR[i]+wrap(gRo[i]-sR[i])*Math.max(0,1-dt*3);}
     else{const k=Math.max(0,1-dt*3.5);gOX[i]=sOX[i]+(gOX[i]-sOX[i])*k;gOZ[i]=sOZ[i]+(gOZ[i]-sOZ[i])*k;gRo[i]=sR[i]+wrap(gRo[i]-sR[i])*k*k;}
     gGe[i]=0;gVF[i]=gVS[i]=0;gfFolge(i);}
+}
+/* Niemand steht im andern: gezeichnete Männer, die näher als GF_NAH sind, weichen ein Stück auseinander (nur Bild) */
+const GF_NAH=.56,GF_FACH=4096,gfKopf=new Int32Array(GFAN?GF_FACH:0),gfNext=new Int32Array(gfN);
+const gfFach=(a,b)=>(a*73856093^b*19349663)&(GF_FACH-1);
+function gfPlatz(dt){
+  gfKopf.fill(-1);const k=Math.min(.5,dt*9);
+  for(let i=0;i<NA;i++){if(gBild[i]!==gfBild)continue;const x=sX[i]+gOX[i],z=sZ[i]+gOZ[i],a=Math.floor(x/GF_NAH),b=Math.floor(z/GF_NAH);
+    let px=0,pz=0;
+    for(let m=a-1;m<=a+1;m++)for(let n=b-1;n<=b+1;n++)for(let j=gfKopf[gfFach(m,n)];j>=0;j=gfNext[j]){
+      const dx=x-sX[j]-gOX[j],dz=z-sZ[j]-gOZ[j],d2=dx*dx+dz*dz;if(d2>=GF_NAH*GF_NAH||d2<1e-6)continue;const d=Math.sqrt(d2),w=(GF_NAH-d)*k/d;px+=dx*w;pz+=dz*w;gOX[j]-=dx*w;gOZ[j]-=dz*w;}
+    gOX[i]+=px;gOZ[i]+=pz;const h=gfFach(a,b);gfNext[i]=gfKopf[h];gfKopf[h]=i;}
 }
 function gfMann(u,i,r,c,vor,dt){
   const K=KIT[sKit[i]],D=u.def,act=sAct[i],f=sFoe[i],o=i*12,nx=Math.sin(u.f),nz=Math.cos(u.f),schlaegt=act===A_SCHLAG,pl=sPl[i],um=sUm[i]!==0||pl>0;
