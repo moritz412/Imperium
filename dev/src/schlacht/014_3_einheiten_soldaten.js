@@ -125,7 +125,7 @@ function einheitenAnlegen(){
     const u={i,side,name:r.anzeige,def:K,ein:r,np,art:K.art||null,tief:K.art?1:Math.ceil(np/(K.ele||K.wagen?5:BREIT)),br:K.art?np:K.ele||K.wagen?5:BREIT,ele:!!K.ele,wagen:K.wagen||null,mk:K.ele?EFK:K.kamel?KITIX.K_kamel:PFK,mh:K.ele?1.98:K.kamel?1.30:.62,mf:K.ele?1.05:K.kamel?-.06:-.05,scheu:0,trumT:0,panikN:0,panikCool:0,panikGes:0,ai:K.reit?'reit':K.ans>=1.6?'sturm':K.speer?'linie':r.rolle==='sword'?'spaet':'linie',
       reit:!!K.reit,abx:K.ele?4.2:K.wagen?4.4:K.reit?1.6:ABST,abz:K.ele?6.4:K.wagen?8.2:K.reit?3.0:ABST,rx:K.art?(K.art.guns-1)*ART_ABST/2+4:K.ele||K.wagen?(Math.min(np,5)-1)*2.1+4.2:K.reit?(Math.min(np,BREIT)-1)*.8+2.6:7.4,rz:K.art?5:K.ele||K.wagen?(Math.ceil(np/5)-1)*3.2+5.2:K.reit?(Math.ceil(np/BREIT)-1)*1.5+3.2:4.4,nahT:0,loesen:false,sammelT:0,reitW:null,chF:-1,
       strength:np,morale:K.mor,state:'steht',
-      gat:gattung(K,r),zoeg:0,zogen:false,zT:Math.random()*.3,knall:0,knallZ:-9,wank:0,
+      gat:gattung(K,r),ant:(r.epoche|0)<FORM_EPOCHEN,fo:formGrund(K,r,gattung(K,r)),faT:0,faZ:null,eben:1,zoeg:0,zogen:false,zT:Math.random()*.3,knall:0,knallZ:-9,wank:0,
       cx:r.x,cz:r.z,f:side===0?0:PI,destX:0,destZ:0,hasDest:false,run:false,atkT:-1,stance:side===0?'halten':'angreifen',
       occ:new Int16Array(PRO).fill(-1),charge:0,runT:0,engaged:false,kT:0,sperre:0,kontakt:false,nahF:false,foeU:-1,curSpeed:0,aiT:Math.random()*.5,
       wpK:-1,wpS:0,stX:0,stZ:0,feindD:999,sarT:0,fx:0,fz:(side===0?-1:1),fAng:0,fled:0,flank:1,pr:0,loose:0,startX:r.x,startZ:r.z,
@@ -190,7 +190,7 @@ function slotPos(u,s,id){   // Weltposition des Platzes s -> _tx,_tz ; lockert s
   const br=u.br,col=s%br,row=(s/br)|0,L=u.loose;
   const fk=u.fk;
   const tz=u.fa==='schildkroete',lx=tz?(col-(br-1)/2)*u.abx*fk+sJX[id]*.12:(col-(br-1)/2)*u.abx*fk*(1+.10*L)+((row&1)?.3:-.3)+sJX[id];   // Schildkröte: Mann an Mann, ohne Versatz
-  const lz=tz?((u.tief-1)/2-row)*u.abz*.8+sJZ[id]*.12:((u.tief-1)/2-row)*u.abz*fk*(1+.35*L)-row*.25*L+sJZ[id]+(u.bf&&!tz?biegung(u,col):0);
+  const lz=tz?((u.tief-1)/2-row)*u.abz*.8+sJZ[id]*.12:((u.tief-1)/2-row)*u.abz*fk*(1+.35*L)-row*.25*L+sJZ[id]+(u.bf&&!tz?biegung(u,col):0)-(u.fa==='keil'&&u.ant&&!u.reit?(Math.abs(col-(br-1)/2)-br/4)*u.abx*.6:0);   // Keil zu Fuß: die Flügel hängen zurück, die Mitte spitzt vor
   const c=Math.cos(u.f),sn=Math.sin(u.f);
   _tx=u.cx+lx*c+lz*sn;_tz=u.cz-lx*sn+lz*c;
 }
@@ -402,6 +402,7 @@ function linienTick(u,dt){   // je Kampfschritt: Fühlung, Ringen und Atempause
 /* Der Augenblick des Zusammenpralls, je Gattung anders (nur Darstellung und Klang; Roemer und Piken halten das erste Glied kurz fest) */
 function aufprallLinie(u,F){
   const sx=Math.sin(u.f),sz=Math.cos(u.f),vor=(u.tief-1)/2*u.abz+.8;
+  formBruch(u,F);
   if(u.stoss||!F.knall||schlachtZ-F.knallZ>2){ereignis('aufprall_linie',u.cx+sx*vor,u.cz+sz*vor,Math.random()*.15);
     for(let k=0;k<5;k++){const q=(Math.random()-.5)*u.br*u.abz;staub(u.cx+sx*vor+sz*q,u.cz+sz*vor-sx*q,2,1.2,.4);}}
   const regt=(id,ci,d,tp)=>{if(id<0||sAct[id]!==A_NIX||sSt[id]>S_KAMPF||sRt[id])return;setClip(id,ci,tp||1,true);sGest[id]=d;sDreh[id]=0;};
@@ -414,12 +415,13 @@ function aufprallLinie(u,F){
     if(id>=0&&sSt[id]<=S_KAMPF&&Math.random()<(u.gat==='wild'?.2:.4)){regt(id,C.stolpern,.6,.8+Math.random()*.4);sOX[id]-=Math.sin(F.f)*.55;sOZ[id]-=Math.cos(F.f)*.55;}}
   if(u.gat==='pike')for(let k=0;k<3;k++)ereignis('speer',u.cx+sx*(vor+2),u.cz+sz*(vor+2),k*.12);
 }
-function linienAnker(u,dt){   // Anker im Nahkampf (ersetzt das Nachziehen auf den Schwerpunkt)
+function linienAnker(u,dt){
+  const dr=formW(u).dreh||1;   // Phalanx dreht langsam   // Anker im Nahkampf (ersetzt das Nachziehen auf den Schwerpunkt)
   const F=u.nahE>=0?U[u.nahE]:null;let v=0;
   if(F&&F.sn>0){
     const dx=F.mx-u.cx,dz=F.mz-u.cz,h=Math.atan2(dx,dz),df=wrap(h-u.f),ad=Math.abs(df);
     if(ad<1.1||u.lnN===0)u.wendT+=dt;else u.wendT=0;
-    if(ad<1.1)u.f+=Math.max(-.35*dt,Math.min(.35*dt,df));else if(u.wendT>1.5&&u.lnN===0)u.f+=Math.max(-.8*dt,Math.min(.8*dt,df));   // vorn frei: Front zum Gegner drehen
+    if(ad<1.1)u.f+=Math.max(-.35*dr*dt,Math.min(.35*dr*dt,df));else if(u.wendT>1.5&&u.lnN===0)u.f+=Math.max(-.8*dr*dt,Math.min(.8*dr*dt,df));   // vorn frei: Front zum Gegner drehen
     if(F.state==='flieht')v=u.stance==='halten'&&u.side===0?0:2.2;   // Verfolgung, außer der Spieler lässt halten
     else if(u.pauseT>0){const D=(F.cx-u.cx)*Math.sin(u.f)+(F.cz-u.cz)*Math.cos(u.f),so=(u.tief-1)/2*u.abz+(F.tief-1)/2*F.abz+3.4;v=D<so?-.75:0;}
     else{
