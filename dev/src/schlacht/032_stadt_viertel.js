@@ -182,23 +182,10 @@ function fest(RI,s,d){const R=RI.PR*.82,n=10,oben=[];const F=['#9c2f22','#d9b24a
   /* Wimpelschnüre von Mast zu Mast, leicht durchhängend */
   for(let i=0;i<n;i++){const A=oben[i],B=oben[(i+1)%n],N=14;for(let k=0;k<N;k++){const p=t=>[A[0]+(B[0]-A[0])*t,5.3-Math.sin(PI*t)*.7,A[1]+(B[1]-A[1])*t],a=p((k+.1)/N),b=p((k+.8)/N),m=p((k+.45)/N),c=lin(F[(i+k)%4]),uv=[[0,0],[1,0],[.5,1],[.5,1]],u=[m[0],m[1]-.5,m[2]];
       K.q4('stoff',a,b,u,u,uv,c);K.q4('stoff',b,a,u,u,uv,c);}}}
-let rauch=null;
+let rauch=null;   // das räumliche Feuer mit Rauch der Stadtbrände, klein (030a)
 function feuer(x,z,boxen){const k=lin('#241a12');K.wo(x,0,z,rz()*3,()=>{K.kasten('holz',-1.3,.55,-.12,1.3,.75,.12,k);K.kasten('holz',-.12,.3,-1.2,.12,.5,1.2,mal(k,1.4));for(let i=0;i<9;i++)K.wo(rw(-.7,.7),0,rw(-.6,.6),rz()*6,()=>K.kasten('holz',-.7,i*.05,-.09,.7,.16+i*.07,.09,mal(k,rw(.7,1.6))));
   });
   boxen.push({x,z,c:1,s:0,hb:1.1,ht:1.0,h:2});}
-/* Flammen: leuchtende Zungen, die flackern (unbeleuchtet) */
-function flammen(x,y,z,G){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');g.translate(32,44);g.scale(1,1.9);const r=g.createRadialGradient(0,0,1,0,-3,22);r.addColorStop(0,'rgba(255,214,96,1)');r.addColorStop(.35,'rgba(244,122,24,.95)');r.addColorStop(.75,'rgba(178,44,8,.7)');r.addColorStop(1,'rgba(120,20,0,0)');g.fillStyle=r;g.beginPath();g.moveTo(-17,0);g.quadraticCurveTo(-15,10,0,10);g.quadraticCurveTo(15,10,17,0);g.quadraticCurveTo(9,-9,0,-23);g.quadraticCurveTo(-9,-9,-17,0);g.fill();
-  const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;TEXS.push(t);
-  for(let i=0;i<9;i++){const m=new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false,fog:false,toneMapped:false});GMATS.push(m);const s=new THREE.Sprite(m);s.center.set(.5,.12);s.frustumCulled=false;
-    const u=i?Math.sin(i*2.4)*.75:0,v=i?Math.cos(i*3.7)*.6:0,h=i?1.1+(i*5%9)*.16:2.7;
-    const setz=()=>{const a=performance.now()/1000*7+i*1.9,f=.82+.18*Math.sin(a)*Math.sin(a*.63+i);s.position.set(x+u,y+.15,z+v);s.scale.set(h*.62*(1.1-f*.15),h*f*1.25,1);};setz();s.onBeforeRender=setz;G.add(s);}}
-/* Rauchsäule: weiche Scheiben, die langsam steigen */
-function rauchSaeule(x,y,z,scene){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),r=g.createRadialGradient(32,32,3,32,32,31);r.addColorStop(0,'rgba(34,29,26,.92)');r.addColorStop(.6,'rgba(46,40,36,.45)');r.addColorStop(1,'rgba(60,54,50,0)');g.fillStyle=r;g.fillRect(0,0,64,64);
-  const t=new THREE.CanvasTexture(c);TEXS.push(t);const G=new THREE.Group();
-  for(let i=0;i<14;i++){const m=new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false});GMATS.push(m);const s=new THREE.Sprite(m);s.userData.i=i;s.frustumCulled=false;
-    const setz=()=>{const p=((performance.now()/1000)*.07+i/14)%1;s.position.set(x+p*p*5+Math.sin(i*2.3+p*5)*.4,y+2.2+p*14,z+p*p*2);s.scale.setScalar(1+p*4.4);m.opacity=Math.min(1,p*8)*(1-p)*.75;};setz();s.onBeforeRender=setz;G.add(s);}
-  scene.add(G);return G;}
-
 /* Tücher an der Leine (Güter), Zelt der Fernhändler, Wimpelschnur (Volksmarkt), Heu und Anbindebalken (Reiter) */
 function leine(x,z,ry,farben,l,boxen){K.wo(x,0,z,ry,()=>{const h=lin('#5c4028'),n=farben.length;for(const s of[-l/2,l/2])K.kasten('holz',s-.07,0,-.07,s+.07,2.7,.07,h,'u');K.kasten('holz',-l/2,2.55,-.04,l/2,2.63,.04,h);
     farben.forEach((f,i)=>{const u0=-l/2+.25+i*(l-.5)/n,u1=u0+(l-.5)/n-.18,c=lin(f),uv=[[0,0],[1,0],[1,1],[0,1]];K.q4('stoff',[u0,.75,.45],[u1,.75,.45],[u1,2.56,0],[u0,2.56,0],uv,c);K.q4('stoff',[u1,.75,.45],[u0,.75,.45],[u0,2.56,0],[u1,2.56,0],uv,mal(c,.8));});});
@@ -282,6 +269,30 @@ function belegen(q,P,plan,O){const{bauten,boxen,info}=O,a=plan.viertel[q]||{s:0}
     else for(let i=0;i<9;i++){const[x,z]=welt(P,-w*.45+i*w*.112,rw(-.6,.6));O.baeume.push([x,z,'zypresse',rw(.4,.55)]);boxen.push({x,z,c:1,s:0,hb:.4,ht:.4,h:6});}}
 }
 
+/* Offene Stadt (keine Festung): am Rand Feldsteinmäuerchen, Gemüsebeete, Obstbäume und Zypressen; vor jedem Stadtausgang ein Zollposten, draußen die Gräberstraße */
+function stadtrand(RI,H){const L=RI.L,tore=[...RI.tor].map(i=>i*RI.seg),ab=s=>Math.min(...tore.map(t=>{const d=Math.abs(((s-t)%L+L*1.5)%L-L/2);return d;}));
+  const holz=lin('#5c4028'),stamm=lin('#6b5238'),g1=[.30,.36,.17],g2=[.36,.40,.19],erde=[.34,.24,.15];
+  const auf=(x,z,ry,f)=>K.wo(x,H(x,z),z,ry,f),richt=(s,d)=>{const a=RI.pos(s,d).slice(),b=RI.pos(s+1,d).slice();return[a[0],a[1],Math.atan2(-(b[1]-a[1]),b[0]-a[0])];};
+  const zypresse=(h)=>{K.rohr('holz',.14,.1,1.0,6,stamm,1);const c=mal([.15,.21,.12],rw(.85,1.15)),r=rw(.46,.6);let y0=.7;for(const[a,b,t]of[[.45,1,.2],[1,.88,.3],[.88,.55,.27],[.55,.04,.23]]){K.wo(0,y0,0,rz()*3,()=>K.rohr('stoff',r*a,r*b,h*t,8,mal(c,rw(.9,1.1)),1));y0+=h*t;}};
+  const obstbaum=()=>{K.rohr('holz',.16,.11,1.5,6,stamm,1);for(let i=0;i<5;i++)K.wo(rw(-.7,.7),rw(1.3,2.2),rw(-.7,.7),rz()*3,()=>K.rohr('stoff',rw(.55,.9),rw(.2,.45),rw(.7,1.1),7,mal(rz()<.5?g1:g2,rw(.8,1.15)),0));};
+  for(let s=0,i=0;s<L;s+=6.2,i++){if(ab(s)<11)continue;
+    {const[x,z,ry]=richt(s,-1.2);auf(x,z,ry,()=>{for(let k=0;k<7;k++)K.kasten('stein',-3+k*.86,0,-.24,-3+k*.86+.8,rw(.45,.75),.24,mal(H_.STEIN,rw(.7,.95)),'u');});}
+    if(i%3!==2){const[x,z,ry]=richt(s,-5.2);auf(x,z,ry,()=>{for(let r=0;r<4;r++){K.kasten('stoff',-2.6,0,-2+r*1.1,2.6,.05,-1.35+r*1.1,mal(erde,rw(.85,1.15)),'u');for(let k=0;k<9;k++)if(rz()<.8)K.kasten('stoff',-2.4+k*.58,.05,-1.85+r*1.1,-2.4+k*.58+.3,rw(.16,.34),-1.55+r*1.1,mal(r%2?g1:g2,rw(.85,1.25)),'u');}});}
+    else{for(const u of[-1.6,1.7]){const[x,z]=RI.pos(s+u,-5-rw(0,1.5));auf(x,z,rz()*6,obstbaum);}}
+    if(i%4===1){const[x,z]=RI.pos(s+2,-9.5);auf(x,z,0,()=>zypresse(rw(4.2,5.6)));}}
+  const grab=(art)=>{const st=mal(H_.STEIN,rw(.95,1.15));
+    if(art===0){K.kasten('stein',-.55,0,-.25,.55,.22,.25,st,'u');K.kasten('stein',-.4,.22,-.12,.4,1.45,.12,mal(st,1.1),'u');K.kasten('stein',-.46,1.45,-.15,.46,1.6,.15,st);}
+    else if(art===1){K.kasten('stein',-.8,0,-.6,.8,.35,.6,st,'u');K.kasten('putz',-.55,.35,-.4,.55,1.35,.4,[.84,.78,.66],'u');K.kasten('stein',-.66,1.35,-.5,.66,1.55,.5,st);for(const u of[-1,1])K.kasten('stein',u*.62-.1,1.55,-.42,u*.62+.1,1.75,.42,st);}
+    else{K.kasten('stein',-1.3,0,-1.1,1.3,.8,1.1,st,'u');K.kasten('putz',-1.05,.8,-.9,1.05,2.7,.25,[.82,.75,.62],'u');for(const u of[-.82,.82])K.wo(u,.8,.75,0,()=>K.rohr('stein',.16,.14,1.9,8,mal(st,1.12),0));K.kasten('stein',-1.2,2.7,-1.05,1.2,2.95,1.0,st);
+      for(let k=0;k<5;k++)K.kasten('ziegel',-1.2+k*.22,2.95+k*.14,-1.05,1.2-k*.22,3.09+k*.14,1.0,[.9,.74,.62],'u');}};
+  for(const t of tore){const[x,z,ry]=richt(t,-1);
+    auf(x,z,ry,()=>{for(const u of[-1,1]){K.kasten('stein',u*4.2-.4,0,-.4,u*4.2+.4,2.5,.4,H_.STEIN,'u');K.kasten('stein',u*4.2-.52,2.5,-.52,u*4.2+.52,2.75,.52,mal(H_.STEIN,1.1));}
+      K.kasten('holz',-3.8,.9,-.06,-1.4,1.02,.06,holz);K.kasten('holz',-1.5,0,-.09,-1.35,1.1,.09,holz,'u');
+      /* Zollhäuschen */K.kasten('putz',5.0,0,-1.6,8.2,2.5,1.4,[.80,.71,.56],'u');K.kasten('stein',4.95,0,-1.65,8.25,.45,1.45,mal(H_.STEIN,.8),'u');K.kasten('holz',5.6,0,1.4,6.6,1.95,1.46,mal(holz,.8),'u');
+      for(let k=0;k<6;k++)K.kasten('ziegel',4.7,2.5+k*.17,-1.95+k*.3,8.5,2.67+k*.17,1.75-k*.3,[.95,.76,.62],'u');K.kasten('holz',2.2,.72,.5,3.9,.82,1.4,mal(holz,1.2));for(const u of[2.35,3.65])K.kasten('holz',u,0,.6,u+.1,.72,1.3,holz,'u');});
+    for(let k=0;k<6;k++)for(const e of[-1,1]){if(rz()<.22)continue;const d=-(9+k*7+rw(0,3)),[a,b]=RI.pos(t+e*rw(5,7),d),[c,f,r]=richt(t,d);auf(a,b,r+(e>0?PI/2:-PI/2),()=>grab((k*2+(e>0?1:0))%3));
+      if(rz()<.6){const[p,q]=RI.pos(t+e*rw(9,11),d-3);auf(p,q,0,()=>zypresse(rw(4.5,6.5)));}}}}
+
 /* Nach dem Bebauungsplan, vor dem Errichten der Häuser: Häuser dem Viertel zuordnen, Hauptbauten anhängen, Streugut in ein Netz */
 let netz=null;
 function einrichten(E){const{NEUH,PLANA,RI,plan,y,scene,boxen:BX,GROSSE}=E,s=E.WA.s;baukasten();
@@ -308,9 +319,10 @@ function einrichten(E){const{NEUH,PLANA,RI,plan,y,scene,boxen:BX,GROSSE}=E,s=E.W
   if(plan.stimmung==='fest')K.wo(0,y,0,0,()=>fest(RI,s));
   if(plan.stimmung==='unruhe'){   /* offener Fleck auf dem Forum, auf der Seite des Haupttors */
     const a=RI.stra[0],frei=(x,z)=>O.boxen.every(b=>{const dx=x-b.x,dz=z-b.z;return Math.abs(dx*b.c-dz*b.s)>b.hb+2.2||Math.abs(dx*b.s+dz*b.c)>b.ht+2.2;});let Q=null;
-    for(const[r,u]of[[.55,3],[.55,-3],[.4,5],[.4,-5],[.7,4],[.7,-4],[.3,2]]){const P=RI.st(a,RI.PR*r),q=[P[0]+u,P[1]];if(frei(q[0],q[1])){Q=q;break;}}if(!Q){const P=RI.st(a,RI.PR*.5);Q=[P[0]+3,P[1]];}brand={x:Q[0],z:Q[1]};K.wo(0,y,0,0,()=>feuer(Q[0],Q[1],O.boxen));rauch=rauchSaeule(Q[0],y,Q[1],scene);flammen(Q[0],y,Q[1],rauch);}
+    for(const[r,u]of[[.55,3],[.55,-3],[.4,5],[.4,-5],[.7,4],[.7,-4],[.3,2]]){const P=RI.st(a,RI.PR*r),q=[P[0]+u,P[1]];if(frei(q[0],q[1])){Q=q;break;}}if(!Q){const P=RI.st(a,RI.PR*.5);Q=[P[0]+3,P[1]];}brand={x:Q[0],z:Q[1]};K.wo(0,y,0,0,()=>feuer(Q[0],Q[1],O.boxen));rauch=STADTWAND&&STADTWAND.userData.kleinerHerd(Q[0],y+.25,Q[1],.28);}
   if(plan.stimmung==='hunger'){const I=O.info.find(i=>i.name==='Speicher')||O.info.find(i=>i.q==='markt')||O.info.find(i=>i.q==='forum');
     if(I){const vx=Math.sin(I.ry),vz=Math.cos(I.ry),d=I.ht+1.1;schlange={x:I.x+vx*d,z:I.z+vz*d,dx:vx,dz:vz};}}
+  if(E.offen)K.wo(0,0,0,0,()=>stadtrand(RI,E.H));
   const M=K.netz();M.castShadow=true;M.receiveShadow=true;M.frustumCulled=false;K.W=0;M.layers.enable(2);if(netz){scene.remove(netz);netz.geometry.dispose();}netz=M;scene.add(M);
   for(const b of O.bauten)NEUH.push({kirche:1,viertelbau:1,art:b.art,x:b.x,y,z:b.z,ry:b.ry,s:1,bw:b.bw,bd:b.bd,b:1,t:1,h:b.h,r:.8,c:[.84,.78,.66]});
   /* Hofmauern, Zäune, Schuppen und Bäume der Straßenzüge zählen als Hindernis für Kamera und Leute */

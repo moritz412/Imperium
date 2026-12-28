@@ -53,9 +53,11 @@ const MIME = { '.json': 'application/json', '.mp3': 'audio/mpeg', '.webp': 'imag
     await p.waitForFunction(() => !document.getElementById('flug'), null, { polling: 500 });
     await p.evaluate(() => new Promise(r => { let k = 0; const f = () => ++k < 10 ? requestAnimationFrame(f) : r(); requestAnimationFrame(f); }));
     if (n < 3) await bild(`${n}_ankunft`);
-    const da = await p.evaluate(() => { const A = ESCH.api.besuch, z = A.zustand; return { frei: z.frei, leute: A.leute.length, bauten: A.stand.info.map(i => i.name), mem: ESCH.api.zeichnen, sichtbar: [...document.querySelectorAll('#esch button')].filter(e => e.getClientRects().length).map(e => e.textContent.trim()) }; });
+    const da = await p.evaluate(() => { const A = ESCH.api.besuch, z = A.zustand; return { antik: A.stand.antikeBilder, offen: A.stand.offen, mauern: S.prov[__pi].b.walls | 0, frei: z.frei, leute: A.leute.length, bauten: A.stand.info.map(i => i.name), mem: ESCH.api.zeichnen, sichtbar: [...document.querySelectorAll('#esch button')].filter(e => e.getClientRects().length).map(e => e.textContent.trim()) }; });
     console.log('BESUCH', n, JSON.stringify(da));
     ok(`Besuch ${n}: Straße steht, Leute da, nur Zurück als Knopf`, da.frei && da.leute > 40 && da.sichtbar.join() === 'Zurück', [da.leute, da.sichtbar]);
+    ok(`Besuch ${n}: antike Stadt, keine Hausbilder einer anderen Epoche (auch nicht in der Ferne)`, da.antik === true, da.antik);
+    ok(`Besuch ${n}: Mauer nur mit Festung im Spielstand`, da.offen === !(da.mauern > 0), [da.offen, da.mauern]);
     // Hauptbau antippen: vor einen Bau stellen, der dann wirklich im Bild ist, und dort echt tippen
     let K = { an: false }, Q = '';
     for (const q of ['heer', 'markt', 'handwerk', 'geist']) {
