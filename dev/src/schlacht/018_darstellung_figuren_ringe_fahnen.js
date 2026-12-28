@@ -25,7 +25,7 @@ function instSchreiben(K,l,rot,gr,px,py,pz,An,w,p,br){   // eine Instanz (Matrix
   L[q]=An[w+8]+2*lk;L[q+1]=An[w+9]+SPREIZT;L[q+2]=An[w+10];L[q+3]=An===sAn&&!sRt[w/12]&&sSt[w/12]<S_STIRBT?stossPaket(w/12,rot):0;
   const T=g.aTon.array,tw=(w/12)*4;T[a]=sTon[tw];if(An===sAn){const z=sZei[w/12]*.44;T[a]+=T[a]<0?-z:z;}T[a+2]=sTon[tw+2];   // Nachkommateil = wie gezeichnet der Mann ist (Blut, Schmutz)
     // Kleidung bzw. Satteldecke in Volksfarbe
-  if(An===sAn||An===WAGEN.dAn){T[a+1]=sTon[tw+1];T[a+3]=sTon[tw+3];}else{const h=hash2(tw,71);T[a+1]=K.kamel?KAMF+Math.floor(h*KAMELE.length):FELL0+Math.floor(h*FELLE.length);T[a+3]=.8+.45*hash2(tw,83);}   // Reittier: Fellfarbe je Tier
+  if(An===sAn||An===WAGEN.dAn){T[a+1]=sTon[tw+1];T[a+3]=sTon[tw+3];}else{const h=hash2(tw,71),ds=U[sUnit[w/12]].def.fell==='schimmel';T[a+1]=K.kamel?KAMF+Math.floor(h*KAMELE.length):ds?FELL0+5:FELL0+Math.floor(h*FELLE.length);T[a+3]=ds?1.02+.22*hash2(tw,83):.8+.45*hash2(tw,83);}   // Reittier: Fellfarbe je Tier
 }
 const GEN_TON=[[1,1,1],[1,1,1]];   // Tönung des Feldherrn je Seite (aus den Wappenfarben)
 function genTonSetzen(){for(let k=0;k<2;k++){const c=FARBE[k];GEN_TON[k]=[1.5,1.2-.25*((c&255)/255),.5+.35*((c&255)/255)];}}   // goldener Stich, Blauanteil der Wappenfarbe schimmert durch
@@ -40,7 +40,7 @@ function baueInstanzen(){
     {const ue=U[sUnit[i]];if(ue.vers&&ue.side===1)continue;}   // versteckter Feind: nicht zeichnen
     const K=KIT[sKit[i]];
     const dx=sX[i]-cx,dz=sZ[i]-cz,d2=dx*dx+dz*dz+cy*cy,la=d2<NAH*NAH?0:1,l=K.v2?(d2<L0&&K.nah<STUFE.fmax?0:d2<L1?1:2):la;
-    const gr=GROSS(i),br=.93+((i*6101)%97)/97*.15;   // feste Koerpergroesse und Breite je Figur (weniger „Klonheer“, keine Zusatzdaten)
+    const gr=GROSS(i)*U[sUnit[i]].def.gross,br=.93+((i*6101)%97)/97*.15;   // feste Koerpergroesse und Breite je Figur (weniger „Klonheer“, keine Zusatzdaten)
     const gy=H(sX[i],sZ[i])+(WA?Math.max(sWY[i],sSt[i]<S_STIRBT?wandHoehe(sX[i],sZ[i]):0)+(GRT?grabenY(sX[i],sZ[i]):0):0),rt=sRt[i];
     if(rt&&U[sUnit[i]].wagen){WAGEN.zeichne(i,U[sUnit[i]],l,gr,gy,schat&&(schat>1||la===0));}
     else if(rt&&KIT[sMk[i]]){   // Reiter: Pferd am Platz, Reiter darüber (+0,62 m, 0,05 m nach hinten); Elefant: Treiber 2,45 m hoch, 1,05 m vor dem Nullpunkt; gestürzt liegt der Reiter daneben am Boden

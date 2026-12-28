@@ -137,10 +137,10 @@ function reaktion(i){
   const nei=dh/Math.max(.8,Math.hypot(sX[i]-sX[j],sZ[i]-sZ[j])),hang=Math.max(-.18,Math.min(.22,nei*.75));   // Neigung zählt (22.12.): bergab bis +22 %, bergauf bis −18 %
   const ansF=UA.charge>0?1+(A.ans-1)*.7*WANST*(1+(nei>0?Math.min(.35,nei*1.2):0)):1;   // Ansturm bergab wuchtiger
   const ang=Math.abs(wrap(Math.atan2(sX[i]-sX[j],sZ[i]-sZ[j])-sR[j]));
-  const pikeF=(D.pike&&UA.charge>0&&ang<1.15)?1.5:1;      // Pike: Abwehr gegen Ansturm von vorn ×1,5
+  const brF=A.brecher&&D.pike?1.6:1,brD=D.brecher&&A.pike?1.5:1,pikeF=(D.pike&&!A.brecher&&UA.charge>0&&ang<1.15)?1.5:1;   // Zweihänder brechen Pikenreihen auf      // Pike: Abwehr gegen Ansturm von vorn ×1,5
   const reitM=(A.reit&&!(UA.charge>0))?.8:1;   // Reiter im Nahkampf ohne Schwung: schwächer
   const eI=enge(i),eJ=enge(j),UD=U[sUnit[j]];UA.gedr+=(eI-UA.gedr)*.04;UD.gedr+=(eJ-UD.gedr)*.04;
-  const atkE=A.atk*(1-ENG_ATK*eI)*(UA.anfT>0?1.2:1)*(1-.4*sFat[i])*ansF*(1+hang)*reitM*(UA.fa==='schildkroete'?.8:1)*(UA.fa==='keil'&&UA.charge>0?1.25:1)*kesselK(UA),defE=D.def*pikeF*(D.reit?1.1:1)*(1-.4*sFat[j])*(UD.fa==='schildwall'&&ang<1.15?1.2:UD.fa==='keil'?.85:1)*kesselK(UD),du=sDu[i]===j,ratio=du?Math.pow(atkE/defE,1.4):atkE/defE;
+  const atkE=A.atk*brF*(1-ENG_ATK*eI)*(UA.anfT>0?1.2:1)*(1-.4*sFat[i])*ansF*(1+hang)*reitM*(UA.fa==='schildkroete'?.8:1)*(UA.fa==='keil'&&UA.charge>0?1.25:1)*kesselK(UA),defE=D.def*brD*pikeF*(D.reit?1.1:1)*(1-.4*sFat[j])*(UD.fa==='schildwall'&&ang<1.15?1.2:UD.fa==='keil'?.85:1)*kesselK(UD),du=sDu[i]===j,ratio=du?Math.pow(atkE/defE,1.4):atkE/defE;
   if(sRad[j]>1){sOut[i]=Math.random()<Math.min(.5,.28/ratio)?0:3;return;}   // Elefant: keine Parade, Hiebe prallen teils ab
   const fliehend=sSt[j]===S_FLIEH,steif=sAct[j]===A_TREFFER,busy=sAct[j]===A_SCHLAG;
   const pP=(ang<1.15&&!fliehend&&!steif)?Math.max(.08,Math.min(.65,.42/ratio))*(busy?.5:1):0;     // Parade nur von vorn

@@ -49,7 +49,7 @@ function startCampaign(f){const me=S.player,N=S.nem;let best=null,bs=-1e9,stage=
   if(best==null){N.cd=4;return;}
   let a=armiesAt(stage).find(x=>x.f===f&&x.units.length<armyMax(f));if(!a)a=createArmy(f,stage,[],0);
   const want=provDefense(best,f)*1.25+armiesAt(best).filter(x=>x.f===me).reduce((s,x)=>s+armyPower(x)*0.3,0),roles=['spear','sword','missile','cav'].filter(r=>rolesNow().includes(r)),vs=variantsNow(f);let add=0;
-  while(a.units.length<armyMax(f)&&add<8&&(armyPower(a)<want||a.units.length<4+Math.min(3,ep()))){const v=vs.length&&Math.random()<0.4?vs[Math.floor(Math.random()*vs.length)]:null;a.units.push(newUnit(f,v?VARIANTS[v].role:roles[add%roles.length],v||undefined));add++;}
+  while(a.units.length<armyMax(f)&&add<8&&(armyPower(a)<want||a.units.length<4+Math.min(3,ep()))){let v=vs.length&&Math.random()<0.4?vs[Math.floor(Math.random()*vs.length)]:null;if(seltenVoll(f,v))v=null;a.units.push(newUnit(f,v?VARIANTS[v].role:roles[add%roles.length],v||undefined));add++;}
   const G=genOf(a),names=NEM_GEN[pidOf(f)];if(names){G.n=names[(N.gi||0)%names.length];N.gi=(N.gi||0)+1;}G.lvl=Math.max(G.lvl,2+Math.min(3,Math.floor(S.turn/25)));G.xp=GEN_LV[G.lvl-1];
   a.mp=0;a.camp=best;S.fac[f].gold=Math.max(0,S.fac[f].gold-add*Math.round(15*EPOCH_COST[ep()]));
   N.camp={aid:a.id,t:best,s:stage,g:G.n,age:0,n:a.units.length};N.cd=7+Math.floor(Math.random()*3);

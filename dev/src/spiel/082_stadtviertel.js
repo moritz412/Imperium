@@ -103,7 +103,7 @@ const truLv=(f,pi,r)=>truAn(f)?S.prov[pi].b[TRU_L[r]]||0:S.prov[pi].b.barracks||
 const varLv=v=>{const V=VARIANTS[v];return V?V.bar===2&&V.tech?3:V.bar===2||V.tech?2:1:1;};
 // Hauptorte des Spielers haben einen Bauplatz mehr, sonst wäre die Hauptstadt mit dem zweiten Truppengebäude sofort voll
 {const _s=slotsOf;slotsOf=function(pi){const n=_s(pi);return S&&truAn(S.prov[pi].owner)&&istHauptort(pi)?n+1:n;};}
-function truFehlt(f,pi,r,v){if(noHorse(f,r)&&(r==='cav'||r==='art'))return r==='cav'?'In diesem Land gibt es keine Pferde':'Geschütze sind hier unbekannt';const L=aufgLv(v,r),h=truLv(f,pi,r);if(h>=L)return'';const k=TRU_L[r],t=truTech(f,k,L);return`Braucht ${bName(k)}${L>1?' '+roman(L):''}${t?` und die Forschung ${tName(f,t)}`:''}`;}
+function truFehlt(f,pi,r,v){if(seltenVoll(f,v))return seltenVoll(f,v);if(noHorse(f,r)&&(r==='cav'||r==='art'))return r==='cav'?'In diesem Land gibt es keine Pferde':'Geschütze sind hier unbekannt';const L=aufgLv(v,r),h=truLv(f,pi,r);if(h>=L)return'';const k=TRU_L[r],t=truTech(f,k,L);return`Braucht ${bName(k)}${L>1?' '+roman(L):''}${t?` und die Forschung ${tName(f,t)}`:''}`;}
 {const _c=canRecruit;canRecruit=function(f,pi,r,v){return truAn(f)?!truFehlt(f,pi,r,v):_c(f,pi,r,v);};}
 {const _m=recMax;recMax=function(pi){if(!truAn(S.prov[pi].owner))return _m(pi);const L=TRU_K.map(k=>S.prov[pi].b[k]||0);return(pSway(pi)==='mark'?1:0)+2+[0,1,2,3][Math.max(...L)]+Math.max(0,L.filter(x=>x>0).length-1);};}
 {const _c=recruitCost;recruitCost=function(f,pi,r,v){const c=_c(f,pi,r,v);if(!truAn(f))return c;return Math.round(c/[1,1,.9,.8][S.prov[pi].b.barracks||0]*[1,1,.9,.8][truLv(f,pi,r)]);};}

@@ -1,0 +1,72 @@
+[
+ {
+  "f": "u_sp_praetor",
+  "p": "Roman Praetorian guardsmen of the early empire, tall horsehair crests, dark cloaks, oval shields, muscled cuirasses, historically accurate, full figure group of three soldiers, strategy game unit card illustration, painterly oil style of a 19th-century academic history painting, muted earthy palette, dramatic natural light, adult realistic proportions, no skulls, no text, no lettering, no logos, no modern objects. Square format.",
+  "r": "1:1",
+  "g": "Truppen_besonders",
+  "seed": 62800
+ },
+ {
+  "f": "u_sp_silbersch",
+  "p": "Macedonian Silver Shields veterans with long pikes, small silvered round shields, older bearded men in bronze helmets, historically accurate, full figure group of three soldiers, strategy game unit card illustration, painterly oil style of a 19th-century academic history painting, muted earthy palette, dramatic natural light, adult realistic proportions, no skulls, no text, no lettering, no logos, no modern objects. Square format.",
+  "r": "1:1",
+  "g": "Truppen_besonders",
+  "seed": 62801
+ },
+ {
+  "f": "u_sp_heilschar",
+  "p": "Carthaginian Sacred Band citizens, large white round shields, white plumes, bronze armour, thrusting spears, historically accurate, full figure group of three soldiers, strategy game unit card illustration, painterly oil style of a 19th-century academic history painting, muted earthy palette, dramatic natural light, adult realistic proportions, no skulls, no text, no lettering, no logos, no modern objects. Square format.",
+  "r": "1:1",
+  "g": "Truppen_besonders",
+  "seed": 62802
+ },
+ {
+  "f": "u_sp_gaesat",
+  "p": "Celtic Gaesatae mercenaries, limed spiky hair, trousers and cloaks, bare torsos, heavy javelins, hexagonal shields, historically accurate, full figure group of three soldiers, strategy game unit card illustration, painterly oil style of a 19th-century academic history painting, muted earthy palette, dramatic natural light, adult realistic proportions, no skulls, no text, no lettering, no logos, no modern objects. Square format.",
+  "r": "1:1",
+  "g": "Truppen_besonders",
+  "seed": 62803
+ },
+ {
+  "f": "u_sp_plattenr",
+  "p": "late medieval knights in full plate armour on horses wearing steel barding and cloth caparison, lances, historically accurate, full figure group of three soldiers, strategy game unit card illustration, painterly oil style of a 19th-century academic history painting, muted earthy palette, dramatic natural light, adult realistic proportions, no skulls, no text, no lettering, no logos, no modern objects. Square format.",
+  "r": "1:1",
+  "g": "Truppen_besonders",
+  "seed": 62804
+ },
+ {
+  "f": "u_sp_gewalth",
+  "p": "Swiss pikemen of around 1500, levelled long pikes, feathered caps, white cross on the doublet, historically accurate, full figure group of three soldiers, strategy game unit card illustration, painterly oil style of a 19th-century academic history painting, muted earthy palette, dramatic natural light, adult realistic proportions, no skulls, no text, no lettering, no logos, no modern objects. Square format.",
+  "r": "1:1",
+  "g": "Truppen_besonders",
+  "seed": 62805
+ },
+ {
+  "f": "u_sp_almogavar",
+  "p": "Aragonese Almogavar frontier infantry, leather caps, sheepskin, short broad blades, javelins on the back, historically accurate, full figure group of three soldiers, strategy game unit card illustration, painterly oil style of a 19th-century academic history painting, muted earthy palette, dramatic natural light, adult realistic proportions, no skulls, no text, no lettering, no logos, no modern objects. Square format.",
+  "r": "1:1",
+  "g": "Truppen_besonders",
+  "seed": 62806
+ },
+ {
+  "f": "u_sp_doppels",
+  "p": "Landsknecht Doppelsoeldner with two-handed swords, slashed striped clothing, breastplates, feathered berets, historically accurate, full figure group of three soldiers, strategy game unit card illustration, painterly oil style of a 19th-century academic history painting, muted earthy palette, dramatic natural light, adult realistic proportions, no skulls, no text, no lettering, no logos, no modern objects. Square format.",
+  "r": "1:1",
+  "g": "Truppen_besonders",
+  "seed": 62807
+ },
+ {
+  "f": "u_sp_langkerl",
+  "p": "Prussian Potsdam giant grenadiers, very tall men, tall mitre caps, dark blue coats, muskets, historically accurate, full figure group of three soldiers, strategy game unit card illustration, painterly oil style of a 19th-century academic history painting, muted earthy palette, dramatic natural light, adult realistic proportions, no skulls, no text, no lettering, no logos, no modern objects. Square format.",
+  "r": "1:1",
+  "g": "Truppen_besonders",
+  "seed": 62808
+ },
+ {
+  "f": "u_sp_graureiter",
+  "p": "Royal Scots Greys heavy dragoons, red coats, tall bearskin caps, grey horses, raised sabres, historically accurate, full figure group of three soldiers, strategy game unit card illustration, painterly oil style of a 19th-century academic history painting, muted earthy palette, dramatic natural light, adult realistic proportions, no skulls, no text, no lettering, no logos, no modern objects. Square format.",
+  "r": "1:1",
+  "g": "Truppen_besonders",
+  "seed": 62809
+ }
+]
