@@ -262,6 +262,10 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 #esch #feinde{--fw:40px;--fh:26px;gap:2px 4px}#esch .fk .bild{border-radius:20px 20px 3px 3px}#esch .fk .n,#esch .fk .z span{display:none}#esch #feinde.auf .fk .n{display:block}#esch #feinde.auf{--fh:34px}#esch #feinde.zu{height:22px;width:calc(var(--fn,10)*40px + 12px)}#esch #feinde.zu .kl{height:22px;font-size:12px}#esch .fk .kl svg{width:14px;height:14px}#esch #feinde.zu::before{top:-8px;bottom:-14px}#esch #hgesten{gap:3px;width:66px}#esch #hgesten div{width:58px;font-size:12px}#esch #hgesten div svg{width:46px;height:46px;padding:5px}#esch #hgesten button{margin-top:-9px}#esch #ortsch svg{width:24px;height:24px;padding:4px}#esch #ortsch b{font-size:14px}#esch #ortsch span{font-size:12px}#esch .fk .z b{font:700 9.5px/12px var(--f1);height:12px;min-width:14px}
 #esch #karten{left:calc(var(--sl) + 66px);right:calc(var(--sr) + 72px);gap:4px}#esch .karte{--kh:50px;height:72px}#esch .karte .info,#esch .karte .zst,#esch .karte .mud{display:none}#esch .karte .ring{transform:scale(.65);transform-origin:100% 0}#esch .karte .n{font-size:10px;top:calc(100% + 1px)}#esch .karte .stz{left:4px;right:3px;bottom:3px}#esch .karte .stz b{font-size:10.5px}
 #esch #fenster{left:calc(var(--sl) + 68px);bottom:var(--sb);width:300px;max-height:calc(100vh - 16px);padding:8px 10px;gap:8px}#esch #fenster .bild{width:56px;height:76px}#esch #fenster h3{font-size:15px}#esch #fenster .zl,#esch #fenster p{font-size:12px}
+/* Handy (v463): Schrift ab 12 px; die Info-Tafel steht oben rechts, die eigenen Karten bleiben frei */
+#esch .plak{font-size:12px}#esch #kraft .kz{font-size:12px}#esch .fk .z b{font:700 12px/14px var(--f1);height:14px}#esch .karte{--kh:46px;height:86px}#esch .karte .n{font-size:12px}#esch .karte .stz b{font-size:12px}
+#esch #fenster{left:auto;right:calc(var(--sr) + 72px);top:calc(var(--st) + 40px);bottom:auto;width:340px;max-height:calc(100vh - 224px);overflow-y:auto;touch-action:pan-y;align-content:flex-start}
+#esch #fenster .bild{width:40px;height:56px}#esch #fenster .w{display:grid;grid-template-columns:1fr 1fr;column-gap:10px;align-content:start}#esch #fenster .w h3,#esch #fenster .w .sub{grid-column:1/-1}#esch #fenster>p.sub,#esch #fenster>.vl{display:none}
 }
 /*ESCH-CSS-END*/
 </style>
@@ -6746,8 +6750,8 @@ function namePassen(e,max,min){
   const zu=()=>e.scrollWidth>e.clientWidth+.5||e.offsetHeight>parseFloat(getComputedStyle(e).fontSize)*2.45;
   let g=max;e.style.fontSize=g+'px';
   while(g>min&&zu()){g-=.5;e.style.fontSize=g+'px';}
-  if(zu()){e.textContent=e.textContent.replace(FUGE,'\u00AD$1');g=max-1;e.style.fontSize=g+'px';while(g>min&&zu()){g-=.5;e.style.fontSize=g+'px';}}
-  while(g>8.5&&e.scrollWidth>e.clientWidth+.5){g-=.5;e.style.fontSize=g+'px';}
+  if(zu()){e.textContent=e.textContent.replace(FUGE,'\u00AD$1');g=Math.max(min,max-1);e.style.fontSize=g+'px';while(g>min&&zu()){g-=.5;e.style.fontSize=g+'px';}}
+  while(g>(innerHeight<=500?12:8.5)&&e.scrollWidth>e.clientWidth+.5){g-=.5;e.style.fontSize=g+'px';}
   if(e.scrollWidth>e.clientWidth+.5)e.textContent=e.textContent.replace(/\p{L}{9,}/gu,w=>{const m=Math.ceil(w.length/2);return w.slice(0,m).replace(/\u00AD/g,'')+'\u00AD'+w.slice(m);});   // Notfall: in der Mitte trennen, nie ein Rest von ein, zwei Buchstaben
   return true;
 }
@@ -6770,7 +6774,7 @@ function uiAktualisieren(){
   // Karten (eigene)
   for(const k of karten){
     const u=U[k.i],g=gone(u),zs=zustand(u),m=Math.max(0,Math.min(100,u.morale));
-    if(!k.passt)k.passt=namePassen(k.d.querySelector('.n'),innerHeight<=500?10:13.5,innerHeight<=500?8.5:11);
+    if(!k.passt)k.passt=namePassen(k.d.querySelector('.n'),innerHeight<=500?12:13.5,innerHeight<=500?12:11);
     klasse(k.d,'sel',selM.has(u.i));klasse(k.d,'multi',selM.size>1&&selM.has(u.i));klasse(k.d,'weg',g);
     wid(k.bar,u.strength/u.np*100);txt(k.sn,String(u.strength));
     hrefSet(k.zi,zs[0]);
@@ -6780,7 +6784,7 @@ function uiAktualisieren(){
   }
   // Feindliste
   for(const f of feinde){
-    if(!f.passt)f.passt=namePassen(f.d.querySelector('.n'),innerHeight<=500?10.5:12,innerHeight<=500?8.5:10);
+    if(!f.passt)f.passt=namePassen(f.d.querySelector('.n'),12,innerHeight<=500?12:10);
     const u=U[f.i],wt=u.state==='wartet',g=gone(u)&&!wt;
     const vf=(!!u.vers||wt)&&!g;klasse(f.d,'weg',g);klasse(f.d,'verst',vf);klasse(f.d,'fl',u.state==='flieht'&&!vf);klasse(f.d,'kampf',u.engaged&&!g);
     {const w=vf?0:u.strength/u.np*100,s=g?'–':vf?'?':String(u.strength);wid(f.bar,w);wid(f.kb,w);txt(f.sn,s);txt(f.kn,s);}
