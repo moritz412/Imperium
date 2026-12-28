@@ -270,7 +270,7 @@ function uiAktualisieren(){
   else if(phase==='ende')z=ergebnis==='sieg'?'Das Feld gehört '+SEITE[0]+'.':SEITE[0]+' ist geschlagen.';
   else if(pausiert)z='Pause';
   else{z=hz?hz.name+(selM.size>1?' und '+(selM.size-1)+' weitere':'')+' gewählt':gewaehltJe?'':'Wähle eine Einheit (Karte unten oder auf dem Feld).';if(hz)gewaehltJe=true;   // die Bedienung nur die ersten zwei Male erklären
-    if(hz&&erklaert<2&&z!==lastZ.split(' – ')[0]){z+=' – '+(hz.fern?'Feind antippen: beschießen · Gelände: marschieren':'Gelände: marschieren, doppelt: laufen · Feind: angreifen');erklaert++;}
+    if(hz&&erklaert<2&&z!==lastZ.split(' – ')[0]){z+=' – '+(hz.fern?'Feind antippen: beschießen · Gelände zweimal antippen: marschieren':'Gelände zweimal antippen: marschieren · Feind antippen: angreifen');erklaert++;}
     else if(hz&&lastZ.startsWith(z+' – '))z=lastZ;}
   if(z!==lastZ){lastZ=z;hinweis(z,!(phase==='schlacht'&&(NACHT&&z===NACHT_TEXT()||z===WET_TEXT[WET])));}
   ordnungPflegen();hilfeZeigen();

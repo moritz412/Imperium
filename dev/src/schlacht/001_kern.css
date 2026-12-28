@@ -24,7 +24,7 @@
 #esch #fps{position:fixed;left:50%;bottom:2px;transform:translateX(-50%);padding:0 6px;font:11px monospace;color:var(--mut);pointer-events:none;z-index:3;text-shadow:0 1px 3px #000}
 
 /* oben Mitte: Kräftevergleich, Feindreihe, Hinweiszeile (Feinde oben, eigene Einheiten unten) */
-#esch #oben{position:fixed;left:50%;top:var(--st);transform:translateX(-50%);width:min(720px,calc(100vw - 2*var(--sl) - 200px));display:flex;flex-direction:column;align-items:center;gap:5px;pointer-events:none;z-index:2;text-shadow:0 1px 4px #000,0 0 8px #000}
+#esch #oben{position:fixed;left:50%;top:calc(var(--st) + clamp(0px,(env(safe-area-inset-top,0px) - 12px)*9,22px));transform:translateX(-50%);width:min(720px,calc(100vw - 2*var(--sl) - 200px));display:flex;flex-direction:column;align-items:center;gap:5px;pointer-events:none;z-index:2;text-shadow:0 1px 4px #000,0 0 8px #000}
 #esch #kraft{width:min(540px,100%)}
 #esch #kraft .kk{display:flex;align-items:center;gap:8px}
 #esch #kraft .wap{width:28px;height:33px;flex:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.7));--c:var(--sc0,#b02a22)}
@@ -276,3 +276,6 @@
 #esch #ordn .weg::before{content:"×";position:absolute;right:5px;top:2px}
 #esch #ordn>.x{position:absolute;right:-12px;top:-30px;width:44px;height:44px;border:0;background:none;color:var(--gold);font-size:26px;line-height:1;text-shadow:0 1px 4px #000,0 0 8px #000}
 @media (max-height:500px){#esch #ordn{bottom:calc(var(--sb) + 92px);max-width:calc(100vw - var(--sl) - var(--sr) - 150px)}#esch #ordn .oz{gap:4px;padding:4px}#esch #ordn .ok{width:72px}#esch #ordn .ok canvas{height:46px}#esch #ordn .ok span{min-height:26px;font-size:12px}#esch #ordn .ok.leer em{height:46px}}
+#esch #mplaetze{position:fixed;inset:0;z-index:3;pointer-events:none}#esch #mplaetze[hidden],#esch .mplatz[hidden]{display:none}
+#esch .mplatz{all:unset;box-sizing:border-box;position:absolute;left:0;top:0;width:52px;height:52px;padding:10px;border-radius:50%;pointer-events:auto;cursor:pointer;color:#f0cd85;background:radial-gradient(circle at 50% 35%,#3a2c1cee,#17110bee);border:2px solid #c79a4c;box-shadow:0 3px 10px #000a,inset 0 0 0 2px #0006;-webkit-tap-highlight-color:transparent}
+#esch .mplatz:active{color:#1c1408;background:#e2b964}#esch .mplatz svg{display:block;width:100%;height:100%}

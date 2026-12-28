@@ -48,7 +48,7 @@ const KREIS=(()=>{const NS='http://www.w3.org/2000/svg',svg=document.createEleme
   return{zeigen,waehlen,nahe,kruemmung,punkt,weg(){svg.style.display='none';}};
 })();
 const HALTEN=420;   // ms ruhig halten, dann zeichnet der Finger (Kreis oder Front); wer vorher zieht, schiebt immer das Feld
-const zeiger=new Map();let gest=null,letzterTipp={t:0,x:0,y:0,boden:false};
+const zeiger=new Map();let gest=null;
 const cv=$('eingabe');
 lis(cv,'contextmenu',e=>e.preventDefault());
 lis(cv,'pointerdown',e=>{
@@ -130,9 +130,8 @@ function zeichenBei(px,py){for(let i=0;i<U.length;i++){const b=BN[i];if(!b||!b.v
 function tippen(px,py){
   if(!bodenAn(px,py,_g))return;
   if(RICHT){richten(_g.x,_g.z);return;}
-  const jetzt=performance.now(),dop=jetzt-letzterTipp.t<300&&Math.hypot(px-letzterTipp.x,py-letzterTipp.y)<30&&letzterTipp.boden;
-  letzterTipp={t:jetzt,x:px,y:py,boden:false};
-  if(WA&&sel>=0&&angr()===1&&!gone(U[sel])&&wehrGeht(U[sel])){const q=wandAn(px,py),L=selListe();if(q&&!einheitBei(qx(q,WA.b+4),qz(q,WA.b+4),6,0)&&(phase==='schlacht'||phase==='aufstellung')){let n=0;for(const u of(L.length?L:[U[sel]])){if(!wehrGeht(u))continue;const z=wehrFrei(q,u)?q:WA.L.filter(o=>wehrFrei(o,u)).sort((a,b)=>Math.abs(dS(qs(a),qs(q)))-Math.abs(dS(qs(b),qs(q))))[0];if(!z)continue;if(phase==='aufstellung'){wehrAuf(u,z,true);n++;}else if(wehrBefehl(u.i,z))n++;}if(n){hinweis('Schützen auf die Mauer!');return;}}}
+    const mw=mannAuf(px,py);if(mw&&mw.side===0&&(phase==='aufstellung'||phase==='schlacht')){VORM.weg();select(mw.i);return;}   // Tipp auf Männer oben auf der Mauer wählt sie, schickt sie nie hinunter
+  if(WA&&sel>=0&&angr()===1&&!gone(U[sel])&&wehrGeht(U[sel])){const q=wandAn(px,py);if(q&&q.k&&!einheitBei(_g.x,_g.z,5,0)&&(phase==='schlacht'||phase==='aufstellung')&&mauerAuf(q,selListe()))return;}
   if(WA&&phase==='schlacht'&&sel>=0&&angr()===0&&!gone(U[sel])){const q=wandAn(px,py);if(q&&!q.offen){const w=einheitBei(qx(q,-5),qz(q,-5),9,0);if(!(w&&!selM.has(w.i)&&w.wA!==q)){let n=0;const L=selListe();L.forEach((u,k)=>{let z=q;if(BU){if(k%2&&!u.art)z=WA.L.find(o=>o!==q&&!o.wehr&&o.ring===q.ring&&!o.offen&&!o.leiter)||q;}else if(k&&!u.art)z=RI?WA.L[((WA.L.indexOf(q)+(k%2?1:-1)*((k+1)>>1))%WA.L.length+WA.L.length)%WA.L.length]:WA.L[Math.max(0,Math.min(6,q.k+3+(k%2?1:-1)*((k+1)>>1)))];if(z.bas)z=q;if(sturmBefehl(u.i,z))n++;});
     if(n)hinweis(U[sel].art?(q.k?'Beschuss auf die Mauer':'Beschuss auf das Tor'):q.k?'Leitern an die Mauer!':WA.nz?'Tor aufbrechen!':WA.ram?'Rammbock ans Tor!':'Tor aufbrechen!');return;}}}
   if(WA&&phase==='aufstellung'&&sel>=0&&angr()===0){const q=wandAn(px,py);if(q&&!q.bas){let n=0;const L=selListe();L.forEach((u,k)=>{let z=q;if(k&&q.k&&!u.art)z=RI?WA.L[((WA.L.indexOf(q)+(k%2?1:-1)*((k+1)>>1))%WA.L.length+WA.L.length)%WA.L.length]:WA.L[Math.max(0,Math.min(6,q.k+3+(k%2?1:-1)*((k+1)>>1)))];if(z.bas||!z.k)z=q;if(vorStellen(u,z,z===q?k:0))n++;});
@@ -148,10 +147,10 @@ function tippen(px,py){
   if(phase!=='schlacht')return;
   if(u&&u.side===0){select(u.i);return;}
   if(sel<0||U[sel].state==='flieht'||gone(U[sel]))return;
-  hilfeGetan(2);
-  if(u&&u.side===1){gruppenAngriff(u.i);return;}
-  letzterTipp.boden=true;
-  gruppenBefehl(_g.x,_g.z,dop||laufAn);
+  if(u&&u.side===1){if(selListe().some(v=>v.wehr&&!(v.fern&&v.mun>0))&&!VORM.gleich(px,py,_g)){VORM.setz(px,py,_g);return;}hilfeGetan(2);VORM.weg();gruppenAngriff(u.i);return;}
+  /* Marsch erst beim zweiten Tipp an derselben Stelle (28.12., Moritz): Ein verrutschter Finger holt niemanden mehr von der Mauer oder aus der Reihe */
+  if(!VORM.gleich(px,py,_g)){VORM.setz(px,py,_g);return;}
+  hilfeGetan(2);const zi=VORM.ort();VORM.weg();gruppenBefehl(zi[0],zi[1],laufAn);
 }
 function select(i,add){   // add (langer Druck auf eine zweite Karte): zur Auswahl hinzufügen / entfernen
   if(i>=0&&U[i]&&U[i].state==='wartet')return;
