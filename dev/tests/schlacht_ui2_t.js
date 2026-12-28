@@ -19,6 +19,7 @@ const {chromium}=require('playwright');const PORT=process.argv[2]||process.env.P
  // Tipp dorthin, wo vorher die Feindkarten lagen, und durch die Hinweiszeile: Marschziel liegt genau unter dem Finger
  for(const [n,x,y] of [['frühere Karte',alt[1][0],alt[1][1]],['Hinweiszeile',597,118],['ausgeblendete Hilfe',50,420]]){
   const s=await p.evaluate(()=>{const u=SCHLACHT.units.find(u=>u.side===0&&!u.ank&&!u.reit);SCHLACHT.waehle(u.i);SCHLACHT.kamera(Math.PI,1.1,110,-150,-120);return u.i;});await p.waitForTimeout(700);await tipp(x,y);await p.waitForTimeout(300);
+  /* Marsch seit v475 erst beim zweiten Tipp an derselben Stelle */await p.evaluate(([x,y])=>SCHLACHT._tippen(x,y),[x,y]);
   const d=await p.evaluate(i=>{const u=SCHLACHT.units[i];return{hat:u.hasDest,q:SCHLACHT.bildPos(u.destX,u.destZ),z:[u.destX,u.destZ]};},s);ok('Tipp trifft das Feld: '+n,d.hat&&Math.hypot(d.q[0]-x,d.q[1]-y)<14,{tipp:[x,y],...d});}
  const r=await p.evaluate(()=>{const r=document.getElementById('feinde').getBoundingClientRect();return[r.left+20,r.top+r.height/2];});await p.mouse.click(...r);await p.waitForTimeout(600);
  ok('Antippen klappt auf, Namen da',await p.evaluate(()=>document.getElementById('feinde').classList.contains('auf')&&[...document.querySelectorAll('#feinde .n')].every(n=>n.offsetWidth>0)));
