@@ -1,0 +1,41 @@
+0:A1_hastatus:schildkroete+salve | 1:A1_hastatus:schildkroete+salve | 2:A1_hastatus:schildkroete+salve | 3:A1_hastatus:schildkroete+salve | 4:A1_triarius:schildwall | 5:A1_triarius:schildwall | 6:A1_veles: | 7:A1_eques:keil | 8:A1_eques:keil | 9:A7_phalangit:schildwall | 10:A7_phalangit:schildwall | 11:A7_hoplit:schildwall | 12:A7_hoplit:schildwall | 13:A7_hellenistisch: | 14:A7_toxotes: | 15:A7_hetairos:keil | 16:A6_reiter:keil | 17:A1_eques:keil | 18:A7_hetairos:keil
+OK   Hastati: Schildkröte + Wurfsalve  schildkroete+salve
+OK   Equites: Keil  keil
+OK   Hopliten/Phalanx: Schildwall  schildwall/schildwall
+OK   Velites/Bogenschützen: keine  [][]
+OK   Schildkröte einschalten
+BESCHUSS ohne Schildkröte {"verlust":27.9,"tote":0,"treffer":37,"abgewehrt":81,"geschosse":289} | mit {"verlust":11.1,"tote":0,"treffer":61,"abgewehrt":89,"geschosse":291}
+OK   Schildkröte mindert Beschussverlust (Leben) deutlich  ohne 27.9, mit 11.1 Lebenspunkte in 60 s
+TEMPO ohne {"v":1.06,"z":1,"fk":1} mit {"v":0.42,"z":0,"fk":0.62}
+OK   Schildkröte: Tempo etwa ×0,4 und enger Verband  0.42 gegen 1.06 m/s
+OK   keil einschalten
+OK   keil einschalten
+OK   keil einschalten
+OK   keil einschalten
+OK   keil einschalten
+OK   keil einschalten
+KEIL ohne {"stoesse":113,"abgewehrt":0,"zielVerlust":101.9} | mit {"stoesse":118,"abgewehrt":0,"zielVerlust":137.8}
+OK   Keil: Ansturm wuchtiger (Verlust des Ziels je Stoß höher)  je Stoß 0.90 -> 1.17
+OK   schildwall einschalten
+OK   schildwall einschalten
+OK   schildwall einschalten
+OK   schildwall einschalten
+OK   schildwall einschalten
+OK   schildwall einschalten
+SCHILDWALL ohne {"stoesse":82,"abgewehrt":58,"zielVerlust":9.7} | mit {"stoesse":75,"abgewehrt":73,"zielVerlust":1.1}
+OK   Phalanx/Schildwall: Reiteransturm von vorn bringt fast nichts (Verlust je Stoß unter 0,3)  je Stoß 0.12 -> 0.01; abgewehrt 58 -> 73
+OK   Schildwall: kann nicht laufen (Tempo höchstens Gehtempo)  (Befehl „laufen“ bleibt ohne Wirkung) höchstes Tempo 0.89, Gehen 1.04 m/s
+SALVE {"wahlVorher":"salve","speere1":40,"speere2":40,"mann":40}
+OK   Wurfsalve: Standardwahl bei Feind in Wurfweite
+OK   Wurfsalve: feuert (bis auf Gefallene/Unruhige) einmal je Mann  40 Speere bei 40 Mann
+OK   Wurfsalve: zweite Salve nicht möglich, keine weiteren Würfe  nach 26 s 0 weitere
+UI {"ui0":{"b":"Keil Keil · aus","op":"1"},"ui1":{"b":"Keil Keil · an","fa":"keil","zst":"bereit|bereit|bereit|bereit|bereit|bereit|231|Keil|bereit|bereit"},"fw":{"d":"7,7 (Keil)","fh":"Keil: eine Spitze, die den Gegner aufbrechen soll."}}
+OK   Knopf „Fähigkeit“ zeigt Keil, schaltet ein  Keil Keil · aus -> Keil Keil · an
+OK   Zustand „Keil“ auf der Einheitenkarte  bereit|bereit|bereit|bereit|bereit|bereit|231|Keil|bereit|bereit
+OK   Einheitenfenster: Abwehr ×0,85 und Erklärung  7,7 (Keil) / Keil: eine Spitze, die den Gegner aufbre
+OK   Kein Fähigkeits-Knopf ohne Fähigkeit (Velites)  Fähigkeitkeine
+OK   KI: Schildwall erst bei anstürmenden Reitern  vorher null, bei Ansturm true
+Bild: shot/faehigkeit_schildkroete.png
+FEHLER (Seite) keine
+ERGEBNIS 30 ok, 0 fehlgeschlagen
+ENDE 0 nach 185 s
