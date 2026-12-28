@@ -1,0 +1,22 @@
+REICH rom WELT 0 Runden 150 Fenster je Runde 1.79 höchstens 13 Runden ohne 25 Wörter im Mittel 15
+VERLAUF 1 3 1 2 2 0 0 0 0 3 4 2 2 0 2 1 1 2 3 0 0 1 1 2 3 2 3 1 1 2 0 3 1 2 1 0 1 2 2 3 1 1 0 12 0 1 0 1 2 2 0 1 1 2 3 2 1 3 1 3 3 3 2 0 0 2 4 1 2 1 4 1 0 3 2 1 0 1 1 2 0 8 3 2 3 1 2 2 0 1 5 2 1 6 1 1 6 1 2 2 0 1 2 1 2 3 2 1 2 1 1 1 3 2 0 0 1 0 1 2 1 3 1 3 1 1 1 1 1 2 13 0 5 1 2 2 2 3 2 2 2 4 2 1 2 0 2 1 1 1
+ARTEN Ereignis 36 | Eine Gesandtschaft 29 | Eroberung 26 | Mission oder Zwang 16 | Erzfeind 15 | Folge deiner Entscheidung 13 | Historisches Ereignis 9 | Herrscherhaus 9 | Meldung · Verlust 7 | Völkerwanderung · Wanderzug 6 | Angriff durch Langobarden 5 | Folge deiner Tat 4 | Heer 4 | Krise der Epoche, Nachspiel 4 | Krise der Epoche 4 | Friedenskongress 4 | # Gold, # Runden. Du entscheidest am En 3 | Wie soll es enden? 3 | Überfall in der Nacht 3 | Belagerungen #, Abwehren # 3 | Epochenwechsel · Entscheidung 3 | Epochenwechsel · Reform 3 | Zwischen den Religionen 3 | Ist vorbereitet. 3 | Reate und Roma: je # Mann mehr Garnison, 2
+RUNDE 2 Stadtbrand > Olbia ist gefallen > Alalia ist gefallen
+RUNDE 10 Olympische Spiele > Der Keltensturm > Der Keltensturm
+RUNDE 11 Kimbern und Teutonen > Ein Heer bekommt einen Namen > Der Glaube in Edetaner > Saguntum ist gefallen
+RUNDE 18 Heiratsangebot aus Boier > Der Keltensturm > Eine Gesandtschaft
+RUNDE 24 Der Söldnerkrieg > Einladung in die Koalition gegen Karthago > Ein Anschlag droht
+RUNDE 26 Händler aus der Ferne > Wie soll es enden? > Zu spät
+RUNDE 31 Lucius besteigt den Thron > Der Mann im Vorzimmer > Bitte aus Tarent
+RUNDE 37 Das zitierte Wort > Der Glaube in Nordalbingien > Hammaburg ist gefallen
+SPITZE 118 [["Die Zeit der Eroberer","Belagerungen 0, Abwehren 2",1],["Das neue Geld","Epochenwechsel · Entscheidung",1],["Eine Reform für Rom","Epochenwechsel · Reform",1],["Was soll diese Zeit bringen?","Angriff +3 %, dauerhaft",1],["Königreich Frankreich","Erzfeind",1],["Rom ist gefallen","Meldung · Verlust",1],["Das zitierte Wort","Folge deiner Entscheidung",1],["Die Zeit der Burgen: Rom","Geschichte · Neues Kapitel🔊 Vorlesen au",1],["Die Vandalen bitten um Land","Völkerwanderung · Wanderzug",1],["Einladung in die Koalition gegen Serbien","Koalition",1],["Eine Gesandtschaft","",1],["Eine Gesandtschaft","",1],["Eine Gesandtschaft","",1]]
+PERSONENFENSTER 0
+STAND {"r":25,"prov":6,"gold":50,"ordnung":7.52,"personen":0,"pe":0}
+STAND {"r":47,"prov":6,"gold":30,"ordnung":7.62,"personen":0,"pe":0}
+STAND {"r":72,"prov":12,"gold":208,"ordnung":3.73,"personen":0,"pe":0}
+STAND {"r":93,"prov":9,"gold":240,"ordnung":5.06,"personen":0,"pe":0}
+STAND {"r":114,"prov":11,"gold":570,"ordnung":7.67,"personen":0,"pe":0}
+STAND {"r":137,"prov":13,"gold":215,"ordnung":4.09,"personen":0,"pe":0}
+ENDE {"r":137,"prov":13,"gold":215,"ordnung":4.09,"personen":0,"pe":0} MITTEL Ordnung 5.30 Gold 220 Provinzen 9.2
+FEHLER []
+ENDE 0 nach 301 s

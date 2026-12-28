@@ -1,0 +1,22 @@
+REICH rom WELT 0 Runden 150 Fenster je Runde 1.73 höchstens 10 Runden ohne 33 Wörter im Mittel 28
+VERLAUF 1 3 1 0 0 3 1 0 1 3 3 1 0 2 3 3 1 3 2 0 3 0 3 1 0 2 0 1 0 2 1 1 0 1 0 2 1 0 10 2 0 3 1 2 3 2 4 1 2 2 2 1 3 2 0 4 0 0 4 0 0 1 0 0 1 1 1 1 0 0 0 1 2 1 2 1 0 1 10 1 3 0 5 1 4 1 0 2 1 0 1 1 5 4 3 1 5 2 3 2 1 3 0 1 1 1 2 1 1 3 1 2 1 2 0 10 2 1 5 5 2 1 3 1 2 0 2 3 1 4 1 2 6 1 2 1 0 1 1 2 1 1 1 1 2 3 0 3 0 3
+ARTEN Eine Gesandtschaft 40 | Ereignis 32 | Eroberung 20 | Historisches Ereignis 15 | Erzfeind 14 | Herrscherhaus 12 | Meldung · Verlust 7 | Zwischen den Religionen 7 | Mission oder Zwang 7 | Heer 6 | Völkerwanderung · Wanderzug 5 | Krise der Epoche, Nachspiel 4 | Krise der Epoche 4 | Folge deiner Entscheidung 4 | Ist vorbereitet. 4 | Weltgeschehen · Hungersnot 4 | # Gold, # Runden. Du entscheidest am En 3 | Belagerungen #, Abwehren # 3 | Epochenwechsel · Entscheidung 3 | Epochenwechsel · Reform 3 | Nach der Schlacht 3 | Folge deiner Tat 2 | Saguntum, Roma und Reate: je # Mann mehr 2 | Kimbern und Teutonen 2 | Krise der Epoche, Ausbruch 2
+RUNDE 2 Reiche Ernte > Olbia ist gefallen > Caralis ist gefallen
+RUNDE 6 Ein Mann in Ketten > Eine Gesandtschaft > Asculum ist gefallen
+RUNDE 10 Olympische Spiele > Der Keltensturm > Der Keltensturm
+RUNDE 11 Kimbern und Teutonen > Ein Heer bekommt einen Namen > Capua ist gefallen
+RUNDE 15 Caralis ist gefallen > Reiche Ernte > Eine Gesandtschaft
+RUNDE 16 Karthago > Ein fähiger Feldherr > Über seinem Stand
+RUNDE 18 Eine Brautwerbung > Der Keltensturm > Eine Gesandtschaft
+RUNDE 21 Appius besteigt den Thron > Aufruhr > Der Keltensturm: überstanden
+SPITZE 39 [["Völkerwanderung","Es drohen wandernde Völker, Föderaten un",90],["Christentum erfasst dein Reich","Epochenwechsel · Glaube",81],["Die Zeit der Gesetzgeber","Belagerungen 0, Abwehren 0",64],["Die Grenzen brennen","Epochenwechsel · Entscheidung",87],["Eine Reform für Rom","Epochenwechsel · Reform",49],["Der Sturm der Hunnen","",44],["Vom Stadtstaat zur Herrin Italiens","Geschichte · Deine Geschichte beginnt🔊 ",139],["Die Völker am Grenzfluss","Reate, Roma und Asculum: je 6 Mann mehr ",150],["Die Völker am Grenzfluss","Ist vorbereitet.",122],["Die Völker am Grenzfluss","Ist vorbereitet.",72]]
+PERSONENFENSTER 7
+STAND {"r":26,"prov":6,"gold":80,"ordnung":2.08,"personen":3,"pe":2}
+STAND {"r":51,"prov":9,"gold":129,"ordnung":4.6,"personen":3,"pe":5}
+STAND {"r":76,"prov":9,"gold":20,"ordnung":12.23,"personen":5,"pe":7}
+STAND {"r":101,"prov":10,"gold":338,"ordnung":12.12,"personen":5,"pe":10}
+STAND {"r":125,"prov":16,"gold":515,"ordnung":5.39,"personen":5,"pe":12}
+STAND {"r":150,"prov":15,"gold":945,"ordnung":8.51,"personen":5,"pe":15}
+ENDE {"r":150,"prov":15,"gold":945,"ordnung":8.51,"personen":5,"pe":15} MITTEL Ordnung 7.44 Gold 462 Provinzen 9.6
+FEHLER []
+ENDE 0 nach 366 s

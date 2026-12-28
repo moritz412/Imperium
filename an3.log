@@ -1,0 +1,22 @@
+REICH rom WELT 0 Runden 150 Fenster je Runde 1.79 höchstens 16 Runden ohne 24 Wörter im Mittel 29
+VERLAUF 1 3 1 1 1 0 2 0 0 3 4 3 1 2 5 0 1 5 1 3 2 1 1 0 4 3 0 1 2 1 1 1 0 1 1 4 6 6 0 1 16 2 3 0 1 1 4 1 2 1 0 2 2 1 1 3 1 1 2 2 0 1 3 1 1 2 1 0 1 0 1 2 1 2 3 1 3 2 1 0 8 4 1 1 1 3 2 4 2 0 1 1 6 0 3 1 1 2 6 1 1 1 1 3 1 1 2 0 0 2 2 1 1 1 0 3 1 1 4 0 8 2 0 2 6 1 1 1 1 1 2 2 1 2 2 1 1 1 3 1 0 3 1 0 1 0 1 1 3 1
+ARTEN Eine Gesandtschaft 41 | Ereignis 33 | Eroberung 21 | Erzfeind 16 | Herrscherhaus 13 | Historisches Ereignis 11 | Mission oder Zwang 11 | Meldung · Verlust 10 | Zwischen den Religionen 6 | Völkerwanderung · Wanderzug 5 | Rom 5 | Krise der Epoche 4 | Krise der Epoche, Nachspiel 3 | Belagerungen #, Abwehren # 3 | Epochenwechsel · Entscheidung 3 | Epochenwechsel · Reform 3 | Friedenskongress 3 | Folge deiner Entscheidung 3 | Folge deiner Tat 2 | Asculum, Reate und Roma: je # Mann mehr  2 | Kimbern und Teutonen 2 | Heer 2 | Überfall in der Nacht 2 | Krise der Epoche, Ausbruch 2 | Der Sturm der Hunnen 2
+RUNDE 2 Stadtbrand > Olbia ist gefallen > Alalia ist gefallen
+RUNDE 10 Olympische Spiele > Der Keltensturm > Der Keltensturm
+RUNDE 11 Kimbern und Teutonen > Ein Heer bekommt einen Namen > Der Glaube in Edetaner > Saguntum ist gefallen
+RUNDE 12 Appius besteigt den Thron > Der Glaube in Carpetaner > Toletum ist gefallen
+RUNDE 15 Karthago > Caralis ist gefallen > Der Glaube in Contestaner > Über seinem Stand > Mastia ist gefallen
+RUNDE 17 Kimbern und Teutonen > Saguntum ist gefallen > Der Glaube in Oretaner > Eine Gesandtschaft > Castulo ist gefallen
+RUNDE 19 Mastia ist gefallen > Der Glaube in Mittelmauretanien > Iol ist gefallen
+RUNDE 24 Servius besteigt den Thron > Der Söldnerkrieg > Der Glaube in Westnumidien > Siga ist gefallen
+SPITZE 39 [["Völkerwanderung","Es drohen wandernde Völker, Föderaten un",96],["Christentum erfasst dein Reich","Epochenwechsel · Glaube",81],["Die Zeit der Eroberer","Belagerungen 0, Abwehren 2",57],["Die Grenzen brennen","Epochenwechsel · Entscheidung",94],["Eine Reform für Rom","Epochenwechsel · Reform",49],["Der Sturm der Hunnen","",44],["Mauren","Erzfeind",38],["Asculum ist gefallen","Meldung · Verlust",40],["Vom Stadtstaat zur Herrin Italiens","Geschichte · Deine Geschichte beginnt🔊 ",139],["Tyrrhenische Inseln sagt sich los","Zeitenwende",117],["Ein Anschlag droht","55 Gold, 2 Runden. Du entscheidest am En",51],["Die Völker am Grenzfluss","Luceria, Cannae und Volubilis: je 6 Mann",158],["Die Völker am Grenzfluss","Luceria, Cannae und Volubilis: je 6 Mann",129],["Eine Gesandtschaft","",60],["Eine Gesandtschaft","",54],["Eine Gesandtschaft","",60]]
+PERSONENFENSTER 6
+STAND {"r":25,"prov":7,"gold":51,"ordnung":0.43,"personen":3,"pe":2}
+STAND {"r":49,"prov":3,"gold":0,"ordnung":8.5,"personen":3,"pe":5}
+STAND {"r":73,"prov":4,"gold":43,"ordnung":6.2,"personen":6,"pe":7}
+STAND {"r":98,"prov":4,"gold":86,"ordnung":5.55,"personen":3,"pe":10}
+STAND {"r":121,"prov":4,"gold":193,"ordnung":0.5,"personen":4,"pe":12}
+STAND {"r":143,"prov":4,"gold":182,"ordnung":4.45,"personen":5,"pe":14}
+ENDE {"r":143,"prov":4,"gold":182,"ordnung":4.45,"personen":5,"pe":14} MITTEL Ordnung 5.46 Gold 102 Provinzen 4.4
+FEHLER []
+ENDE 0 nach 311 s
