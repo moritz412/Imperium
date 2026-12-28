@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Film-Einstellung</title></head><body style="margin:0;background:#000">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="orte.js"></script>
+<script src="szenen.js"></script>
+<script src="kern.js"></script>
+<script>
+(async()=>{
+  const q=new URLSearchParams(location.search),name=q.get('sz'),S=window.SZENEN[name];if(!S)throw new Error('unbekannte Einstellung '+name);
+  await FILMKERN(['optik.js','props.js','regie.js']);
+  if(!window.schlachtKern)throw new Error('Kern nicht geladen');
+  schlachtKern(window.ORT.opt(S));
+  await window.FILM.laden(S,+q.get('w')||1920,+q.get('h')||804);
+  window.FERTIG=true;
+})().catch(e=>{console.error(e);window.FEHLER=String(e.stack||e);});
+</script></body></html>
