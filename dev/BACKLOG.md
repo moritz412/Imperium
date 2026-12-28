@@ -38,8 +38,16 @@
 - Gemalte Gesichter für Bauern und Bürger: Braucht den PC.
 - Familien- und Hofszenen in antiker Kleidung malen: Bis dahin zeigt das Spiel Ersatzbilder. Braucht den PC.
 - Sturm auf Sternfestungen dauert zu lange: Computer gegen Computer oft über 700 Sekunden.
-- Geheimauftrag statt Agentenfiguren: Agentenfiguren abschaffen ist entschieden. Ein Auftrag läuft einige Runden, am Ende steht eine Wahl mit Risiko.
 - Rom-Kampagne vom Stadtstaat zum Herrn des Mittelmeers: Entwurf liegt vor, Umfang noch nicht entschieden.
+
+## Aus dem Chat wiedergefunden (28.12., Moritz: in den Backlog)
+- Handel zwischen Kontinenten: regulär nur bestimmte Fernhandelswaren übers Meer, der Rest über Handel und Sonderbedarf (Lager je Kontinent).
+- Amerika vor 1492 mit eigener Geschichte.
+- Mehr Geschichten für Afrika.
+- Haltung „Sammeln“ für Heere auf der Karte.
+- Diplomatie: in der Übersicht der Reiche sofort sehen, mit wem du handelst.
+- Ego-Perspektive am Geschütz oder als Bogenschütze (für später).
+- Hannibal: Zwischenbilder und vertonte Szenen, Umbau-Bilder der Wikinger (`vk_u_*`). Braucht den PC.
 
 ## Ideen (nicht freigegeben)
 - **Schlachten im Hauptmenü ausbauen**: Freie Schlacht gibt es schon. Dazu könnten kommen: berühmte Schlachten, eine Belagerungsreihe, Aufgaben mit Medaillen, gespeicherte eigene Aufstellungen.
@@ -52,6 +60,7 @@
 - Besondere Orte: Flut, abziehendes Lager, Vorhof als Falle: Ideen aus der Recherche zu Südostasien, der Steppe und China.
 
 ## Zuletzt erledigt
+- **v470 (erledigt):** Kornfelder, Häuser je Kultur, Höhenburg in der Kampagne
 - **v469 (erledigt):** Brücken als Engstelle, Leibwachen schwächer
 - **v468 (erledigt):** Abschaltbare Hinweise, Einzelheiten auf dem Handy, Leinenpanzer
 - **v467 (erledigt):** Schlachtstädte und Umland je Kultur, Ruhehaltungen, Sarissa, Reiter
