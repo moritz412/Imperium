@@ -1,0 +1,1 @@
+[{"n": "n-phal", "c": "node -r ./cloud.js form_mess.js phalanx"}, {"n": "n-bogen", "c": "timeout 900 node -r ./cloud.js form_mess.js bogen"}, {"n": "n-reit", "c": "node -r ./cloud.js form_mess.js reiter && node -r ./cloud.js form_mess.js keil"}, {"n": "form", "c": "node -r ./cloud.js form_t.js"}, {"n": "faeh", "c": "node -r ./cloud.js schlacht_faehigkeit_t.js"}]
