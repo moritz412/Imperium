@@ -1,0 +1,1 @@
+[{"n": "kern", "c": "node -r ./cloud.js personen_t.js auswahl,antwort,szenen"}, {"n": "takt", "c": "node -r ./cloud.js personen_t.js takt"}, {"n": "bild", "c": "node -r ./cloud.js personen_t.js bild"}, {"n": "krise", "c": "node -r ./cloud.js krise_t.js kette,rest"}, {"n": "pk2", "c": "node -r ./cloud.js pk2_t.js"}]
