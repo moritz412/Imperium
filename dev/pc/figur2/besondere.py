@@ -252,7 +252,7 @@ def grenadiermuetze(f):
 
 @kit('N1_langerkerl', 'muskete', 'schwert', 'leer')
 def _(f):
-    rock(f, .66, (.66, .09, .07), kreuz=False, weit=.016); uniform(f, (.085, .125, .34))   # dunkelblau mit roten Aufschlaegen
+    rock(f, .66, (.66, .09, .07), kreuz=False, weit=.016); uniform(f, (.05, .135, .29))   # dunkelblau mit roten Aufschlaegen
     def weste(p, n, alt=f.teile[-1]['mal']):   # rote Weste unter dem offenen Rock
         m = alt(p, n); z = p[:, 2]; q = ss(.008, .0, np.abs(p[:, 0]) - (.018 + .040 * ss(1.40, 1.08, z))) * (p[:, 1] < -.03) * (z > 1.03) * (z < 1.40)
         m['c'] = L.mix(m['c'], A(.66, .09, .07) * (.8 + .3 * vn(p, 50))[:, None], q); return m
@@ -271,7 +271,7 @@ def bandelier_weiss(f):   # Patronentasche an der Hüfte
 
 @kit('N2_graureiter', 'r_lanze', 'speer', 'leer')
 def _(f):
-    rock(f, .76, (.09, .11, .32), kreuz=True, weit=.016); uniform(f, (.68, .075, .055))   # Scharlach mit dunkelblauen Aufschlaegen (Royal Scots Greys)
+    rock(f, .76, (.09, .11, .32), kreuz=True, weit=.016); uniform(f, (.78, .095, .040))   # Scharlach mit dunkelblauen Aufschlaegen (Royal Scots Greys)
     T.hose(f, (.82, .80, .72), weit=.010)
     haut(f, .5, bart=.3, haar=BRAUN, bein=False, arm=.45); schnurrbart(f, BRAUN); T.guertel(f, ab=.024, breit=.055, farbe=(.80, .76, .64))
     T.haarschopf(f, BRAUN, .0, voll=.012); X.baermuetze(f)
