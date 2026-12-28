@@ -27,10 +27,17 @@ Große Bauten (byz, sued, orient) sind verkleinerte Typen ohne Vorbild und ohne 
 | (bisher) | Mitteleuropa und Mittelmeer bis Mittelalter | Hütten, Handwerk, Felder, Ruinen; Antike Gräber und Landgüter |
 | neuzeit | Stein ohne Stil, Epoche 3, 4 | Glacis frei; weiter draußen Bauernhäuser, Scheunen, Wirtshaus, Landhäuser mit Garten, Windmühlen, Felder, Obstwiesen |
 | orient | Orient oder Wüste, alle Epochen | Lehm- und Steinhäuser, Gehöfte, Dattel- und Obstgärten mit Mauern, Friedhof ohne Zeichen, Ziegelöfen, Brunnen, bewässerte Felder |
-| china, japan | `ostasien_cn` (auch Korea), `ostasien_jp` | Höfe mit Mauer bzw. Zaun, Speicher auf Stützen, Reisfelder, Bambus, kleine Schreine |
+| japan | `ostasien_jp` | Höfe mit Zaun, Speicher auf Stützen, Reisfelder, Bambus, kleine Schreine |
+| korea | `ostasien_cn` mit Kultur koreanisch oder Lage 124,3–131° O, 33–41,5° N | Hanok: Steinsockel, helle Wände, dunkles Holz, geschwungenes graues Ziegeldach, Ondol-Kamin, niedrige Feldsteinmauer |
+| chinanord | `ostasien_cn`, Breite ab 33,5° | Lehmziegel, gerade Satteldächer, hohe Lehmmauern, Hirse- und Weizenfelder |
+| chinasued | `ostasien_cn`, Breite unter 33,5° | weiße Wände, schwarze Ziegel, Stufengiebel, viele Reisfelder und Bambus |
+| china | `ostasien_cn` ohne Breite | wie bisher |
 | suedost | `suedost` | Pfahlhäuser, Palmen, Reisfelder, Speicher |
 | indien | `indien` | Lehmhäuser, Gehöfte, Reis, Hirse, Obstgärten, Brunnen, Ziegelofen |
-| holz | Holzstadt (Kelten, Germanen, Nordleute, Slawen) | Langhäuser, Grubenhäuser, Speicher, Pferche, Flechtzäune, Felder |
+| holzkelt | Holzstadt, Kultur keltisch/britisch | Rundhäuser mit Kegeldach im Flechtzaun |
+| holzgerm | Holzstadt, Kultur germanisch/nordisch | Langhäuser mit Strohdach, Grubenhäuser |
+| holzslaw | Holzstadt, Kultur slawisch | Blockhäuser aus liegenden Stämmen, Speicher |
+| holz | andere Holzstadt oder ohne `GEL.kultur` | wie bisher |
 | nordam | Holzstadt mit karger Flora | Rindenhäuser, Trockengestelle, Mais |
 | meso | `meso` | Adobehäuser, Milpa (Mais), Gärten, Speicher |
 | anden | `anden` | Steinhäuser mit Stroh, Terrassen, Speicher, Pferche |
@@ -43,6 +50,10 @@ Es nutzt Bildatlas und Netz der Stadt und keine neuen Bilder. Die Orient-Häuser
 ## Offen
 
 - Chinampas (Seefelder) fehlen; Mesoamerika zeigt nur Milpa.
-- Nordchina und Südchina werden nicht unterschieden (der Kern kennt keine Breite).
-- Holzstädte: Kelten, Germanen, Slawen sehen im Umland gleich aus.
+- Stadt und Umland brauchen `GEL.kultur`, `GEL.breite`, `GEL.laenge` aus dem Hauptspiel.
 - Häuser der Stadt selbst sind in der Neuzeit und in den Stil-Städten noch der alte Bildatlas.
+
+## Gehöfte in der Feldschlacht
+
+`hofBauen` nimmt `GEL.kultur`, sonst die Mehrheit der Gegner: Korea Hanok, Nordchina Lehmhaus, Südchina weißes Haus mit
+Stufengiebel; bei den Nordhäusern Rundhaus (Kelten), Langhaus (Germanen), Blockhaus (Slawen). Grundflächen und Hindernisse unverändert.

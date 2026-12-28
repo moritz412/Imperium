@@ -1,0 +1,1 @@
+[{"n": "o", "c": "node -r ./cloud.js fe_land_bild.js korea cnn cns"}, {"n": "h", "c": "node -r ./cloud.js fe_land_bild.js kelt germ slaw f_korea f_cns f_germ f_kelt"}, {"n": "vo", "c": "VOR=1 node -r ./cloud.js fe_land_bild.js korea cnn cns kelt germ slaw f_korea f_cns f_germ f_kelt"}]
