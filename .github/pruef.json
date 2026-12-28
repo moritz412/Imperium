@@ -1,0 +1,1 @@
+[{"n": "bild", "c": "node -r ./cloud.js personen_t.js bild"}, {"n": "kern", "c": "node -r ./cloud.js personen_t.js auswahl,antwort,szenen,takt"}, {"n": "pk2alt", "c": "node -r ./cloud.js pk2_t.js pe_basis.html 8772"}, {"n": "pk2balt", "c": "node -r ./cloud.js pk2b_t.js pe_basis.html 8772"}]
