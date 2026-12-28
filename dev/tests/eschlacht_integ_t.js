@@ -60,7 +60,7 @@ const MIME = { '.json': 'application/json', '.mp3': 'audio/mpeg', '.webp': 'imag
     ki[bd] = await p.evaluate(() => {
       const U = ESCH.api.units, s1 = U.filter(u => u.side === 1);
       const sum = f => s1.reduce((s, u) => s + f(u), 0) / s1.length;
-      return { name: ESCH.api.bdiffName, iv: ESCH.api.kiIntervall, eigene: U.filter(u => u.side === 0).map(u => u.name + ' ' + u.np), gegner: s1.map(u => u.name + ' ' + u.np), atk: +sum(u => u.def.atk).toFixed(2), def: +sum(u => u.def.def).toFixed(2), mor: +sum(u => u.def.mor).toFixed(1), reserve: s1.filter(u => u.reserve).length, eigeneGleich: U.filter(u => u.side === 0).every(u => u.def === u.ein.werte), gegnerAngepasst: s1.every(u => u.def !== u.ein.werte), eigenAtk: +(U.filter(u => u.side === 0).reduce((s, u) => s + u.def.atk, 0) / U.filter(u => u.side === 0).length).toFixed(2) };
+      return { name: ESCH.api.bdiffName, iv: ESCH.api.kiIntervall, eigene: U.filter(u => u.side === 0).map(u => u.name + ' ' + u.np), gegner: s1.map(u => u.name + ' ' + u.np), atk: +sum(u => u.def.atk).toFixed(2), def: +sum(u => u.def.def).toFixed(2), mor: +sum(u => u.def.mor).toFixed(1), reserve: s1.filter(u => u.reserve).length, eigeneGleich: U.filter(u => u.side === 0).every(u => ['atk', 'def', 'mor'].every(k => u.def[k] === u.ein.werte[k])), gegnerAngepasst: s1.every(u => u.def.atk !== u.ein.werte.atk), eigenAtk: +(U.filter(u => u.side === 0).reduce((s, u) => s + u.def.atk, 0) / U.filter(u => u.side === 0).length).toFixed(2) };
     });
     console.log('KI bdiff ' + bd, JSON.stringify(ki[bd]));
     if (bd === 0) {

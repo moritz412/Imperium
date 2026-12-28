@@ -42,20 +42,22 @@
 
 ## Große Projekte (Moritz, 28.12.)
 1. **Deine Stadt wird echt** (freigegeben): Karte, Stadtseite und Schlachtstadt werden ein Ort. Von der Karte in die Straßen fliegen, eigene Bauten und Wahrzeichen stehen wirklich dort, Leben auf der Straße, Belagerung in genau dieser Stadt, Schäden bleiben. Zuerst Probe: Rom in der Antike. Start nach der Struktur-Umstellung.
-2. **Bewegung und Menschen** (freigegeben, Probe läuft in `ag-bewegung`): abgestimmte Zweikämpfe mit vielen Ausgängen, Formation als Gefüge mit Rollen je Reihe, keine Klone (Gesichter, Statur, Kleidung, Waffen, vor allem bei gemischten Truppen).
-3. **Schlachtführung** (läuft in `ag-fuehrung`): ruhigeres Tempo, Stufe ½, feste Gruppen, Schlachtordnung vor Beginn.
+2. **Bewegung und Menschen** (freigegeben, Probe online, Rückmeldung 28.12.: Kelten schlechter als heute, Römer besser; Kelten neu mit festen Gegnerpaaren, wartet auf Ansicht). Einbau ins Spiel erst danach.
+3. **Schlachtführung**: online mit v474.
 4. **Besondere Einheiten Europas** (nach den Rüstungen): Prätorianer, Silberschilde, Heilige Schar Karthagos, Gaesaten; Plattenreiter auf Panzerpferd, Schweizer Gewalthaufen, Almogávares; Doppelsöldner, Lange Kerls, Graue Reiter.
 5. **Kampagne wie ein Film** (PC ab 29.12.): Erzähler, Gemälde, Musik, vertonte Szenen, Trailer.
-- Struktur: Umstellung auf `dev/src/` (Zweig `struktur`, fertig geprobt) nach den laufenden Paketen.
+- Struktur: erledigt am 28.12., Quelltext in `dev/src/`, Regeln in `dev/docs/struktur.md`.
+- **Seeschlacht überarbeiten** (Moritz 28.12.: keine Schiffsauswahl, sieht nicht gut aus, steuert sich komisch, kein Spaß; niedrigere Priorität als der Rest). Zwischenstand im Zweig `see-umbau`.
 
 ## Aus dem Chat wiedergefunden (28.12., Moritz: in den Backlog)
-- Handel zwischen Kontinenten: regulär nur bestimmte Fernhandelswaren übers Meer, der Rest über Handel und Sonderbedarf (Lager je Kontinent).
-- Amerika vor 1492 mit eigener Geschichte.
-- Mehr Geschichten für Afrika.
-- Haltung „Sammeln“ für Heere auf der Karte.
-- Diplomatie: in der Übersicht der Reiche sofort sehen, mit wem du handelst.
+Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschichten für Afrika, Haltung „Sammeln“, Handelszeichen in der Diplomatie.
 - Ego-Perspektive am Geschütz oder als Bogenschütze (für später).
 - Hannibal: Zwischenbilder und vertonte Szenen, Umbau-Bilder der Wikinger (`vk_u_*`). Braucht den PC.
+- Truppenrufe in der Schlacht (326 geplant, keine erzeugt), natürlichere Stimmen. Braucht den PC.
+- Menschen außerhalb der Stadt: Bauern auf den Feldern, Verkehr vor den Toren. Gehört zu „Deine Stadt wird echt“.
+- Nachsehen, ob noch vorhanden: Zitadellenmauern in Gebäuden, Kolosseum halb versunken, doppelte Brücken, Pixelbäume auf der Karte, rotes Kamel, Reiter durch eigene Truppen, Burggraben ohne Weiteres überquerbar, Endlosspiel mit zu fortschrittlichen Truppen, Aufzählungspunkte bei „Besetzen“, leere Volkskarte im Startmenü, Kartenausschnitt der Diplomatie, alte Stimmen bei Cäsar und Hannibal, grauer Rand unten am iPad.
+- Test-Zweige auf GitHub löschen (244 + 244): von hier gesperrt, muss Moritz tun.
+- Chat noch ungelesen: Beiträge 110–540, 729–755, große Teile 791–1090 (`ideen_6.md`).
 
 ## Ideen (nicht freigegeben)
 - **Schlachten im Hauptmenü ausbauen**: Freie Schlacht gibt es schon. Dazu könnten kommen: berühmte Schlachten, eine Belagerungsreihe, Aufgaben mit Medaillen, gespeicherte eigene Aufstellungen.
