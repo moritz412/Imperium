@@ -1,0 +1,1 @@
+[{"n": "a", "c": "node -r ./cloud.js haenger_t.js 1 8 90"}, {"n": "b", "c": "node -r ./cloud.js haenger_t.js 9 16 90"}, {"n": "c", "c": "WELT=1 node -r ./cloud.js haenger_t.js 17 21 60"}, {"n": "d", "c": "WELT=3 node -r ./cloud.js haenger_t.js 22 25 60"}, {"n": "e", "c": "WELT=4 node -r ./cloud.js haenger_t.js 26 29 60"}]
