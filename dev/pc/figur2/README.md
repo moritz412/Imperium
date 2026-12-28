@@ -57,3 +57,9 @@ Reiter: `lanze_gesenkt` ist seit v401 eine Schleife (loop in der Datei gesetzt).
 - `pike2.py <ordner> [koerper_eu.npz]`: nur Pike: hintere Hand an der Hüfte, Stoß aus Hüfte und hinterem Bein. Einmal je Datei (Kennzeichen `pike2`); die Sarissa bleibt, weil der Schild an der vorderen Hand hängt.
 - `schild2.py <ordner>`: Vorgehen und Sturm: Schild tiefer (Gesicht frei), Klinge nach vorn. Einmal je Datei (Kennzeichen `schild2`).
 - Ausgangsstand ohne diese Schritte: `git show 5452f12:dev/proto/figuren/b2_<art>.json`.
+
+## 28.12.2026: Ruhehaltungen, Sarissa, Reiterei (ganz zuletzt, in dieser Reihenfolge)
+- Reihenfolge: … → fallen.py → `python3 reiter2.py ../../proto/figuren` → `python3 sarissa2.py ../../proto/figuren` → `python3 ruhe.py ../../proto/figuren`. Nach jedem neuen Lauf von fallen.py wieder sarissa2.py aufrufen (richtet nur den Schild der Gefallenen).
+- `reiter2.py`: Pferdebeine in der Schwebe begrenzt, gesenkte Lanze bleibt im Ansturm ruhig (Kennzeichen `r2`).
+- `sarissa2.py`: A7_phalangit-Schild am linken Unterarm, weiter Griff, Clips `sarissa_schraeg`, `sarissa_hoch`, `gehen_sarissa_hoch` (Kennzeichen `sar2`). Wird das Kit neu gebacken, sarissa2.py erneut aufrufen (bindet den Schild wieder an den Arm).
+- `ruhe.py`: Ruhehaltungen `ruhe_bein`, `ruhe_ab`, `ruhe_stuetz`, `ruhe_blick` (Reiter ohne `ruhe_ab`); beliebig oft wiederholbar.
