@@ -719,3 +719,9 @@ Tests: kz_t 6/6, smoke, welt_t 7/7, wesen_t 21/21, leiste_t 13/13, tisch_t 12/12
 - Unruhe, Aufstand, Belagerung, Wachstum als Karten (`FT_ART`), Glaubensfrage gebündelt, Zufallsereignis nur ohne andere Ereignisse, Ambitionswahl zwei Runden nach der Wende. Bilder im Lagebericht laden länger nach.
 - Dauerlauf vorher (v463): sieben ganze Partien bis 1795–1872 und ein Epochenlauf ohne Warnung, NaN oder verwaiste Heere.
 - Tests: smoke 4/4, welt 7/7, bote 7/7, kapitel 9/9, kampagnen 213/213, leiste 13/13, ambi 23/24 (die eine Erwartung danach an die neue Regel angepasst, nicht erneut gelaufen). Echtes iPad nicht getestet.
+
+## v465 (28.12.) Epochenwende als Bild, Simulation II
+- Epochenwende (`ewZeigen`): Bild, ein Satz, höchstens vier Punkte, Wahl des Volkes; der lange Bericht hinter einem Knopf.
+- Schlacht: freie Sicht, Enge, Wald als Deckung, weicher Boden bei Regen, abprallende Kugeln, Feuer mit Wind (nicht im Sturm, nicht bei Regen/Schnee), Reserve der KI, mehr Aufstellungsabstand. Feldschlacht 9 gegen 9 vorher → jetzt: Dauer 215 → 343 s, Tote Verlierer 54 → 42 %, Sieger 30 → 26 %. Tabellen: `simulation_stand.md`. Rechenzeit je Schritt +2,6 %, mit großem Feuer +5 bis +8 % (Cloud).
+- Berühmte Schlachten nachgestimmt (Cannae leichter; Hastings, Panipat, Tondibi, Gaugamela schwerer), danach nicht erneut gemessen.
+- Tests: smoke 4/4, welt 7/7, wende 27/27, kapitel 9/9, ambi 24/24, eschlacht_integ ohne Fehler, sicht 18/18, front 7/7, orte 20/20, sturm 7/7, burg 19/19, nb 11/11. Echtes iPad nicht getestet.
