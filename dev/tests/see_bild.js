@@ -1,0 +1,6 @@
+// node -r ./cloud.js see_bild.js [ep …] – Seeschlacht im Rahmen des Hauptspiels (Grafikstufe leicht, mit Statusleiste): Bilder nah, Totale, von oben nach zwei Minuten. /tmp/bild_see_*.png
+const {chromium}=require('playwright');const PORT=process.env.PORT||8772;(async()=>{const b=await chromium.launch(),err=[];for(const ep of process.argv.slice(2).length?process.argv.slice(2):['1']){const p=await b.newPage({viewport:{width:1194,height:834},deviceScaleFactor:2});p.setDefaultTimeout(300000);p.on('pageerror',e=>err.push(e.message));await p.route(/fonts\.g/,r=>r.abort());
+ await p.goto(`http://localhost:${PORT}/dev/staedte/see/index.html?oben=24&g=niedrig&test&n=4${ep==='1'?'':'&ep='+ep}`);await p.waitForFunction(()=>window.SEE&&SEE.bereit,null,{polling:500});await p.click('#los');
+ const bild=async(n,t,X,Z,AZ,EL,D)=>{await p.evaluate(([t,X,Z,AZ,EL,D])=>{SEE.KIS[0]=true;for(let i=0;i<t*4;i++){SEE.rechne(.25);if(i%2===0)SEE.bild(.016);}if(D)Object.assign(SEE.KA,{X,Z,AZ,EL,D,x:X,z:Z,az:AZ,el:EL,d:D});for(let i=0;i<3;i++)SEE.bild(.016);},[t,X,Z,AZ,EL,D]);await p.screenshot({path:`/tmp/bild_see_${ep}_${n}.png`});};
+ await bild('nah',1,0,-160,.5,.16,70);await bild('mitte',25,0,-40,.4,.55,150);await bild('oben',95,0,0,0,1.2,300);await p.close();}
+console.log('Seitenfehler',err.length,err.slice(0,3));await b.close();})();
