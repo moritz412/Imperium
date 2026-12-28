@@ -1,0 +1,24 @@
+FEHLER Invalid or unexpected token
+FEHLER Invalid or unexpected token
+FEHLER closeModal is not defined
+FEHLER CONQ is not defined
+FEHLER renderTop is not defined
+FEHLER wonderSum is not defined
+FEHLER Invalid or unexpected token
+FEHLER Invalid or unexpected token
+FEHLER closeModal is not defined
+FEHLER CONQ is not defined
+FEHLER renderTop is not defined
+FEHLER wonderSum is not defined
+FEHLER L2MQ is not defined
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.waitForFunction: Timeout 600000ms exceeded.
+    at /home/runner/work/Imperium/Imperium/dev/tests/stadtbesuch_vor.js:6:68 {
+  name: 'TimeoutError'
+}
+
+Node.js v22.23.5
+ENDE 1 nach 609 s
