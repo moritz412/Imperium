@@ -1,0 +1,26 @@
+PASS Epoche 0: drei verschiedene Angebote für alle 34 Völker, Zielwerte sinnvoll  {"arten":20,"leer":[],"nan":[]}
+PASS Epoche 1: drei verschiedene Angebote für alle 44 Völker, Zielwerte sinnvoll  {"arten":20,"leer":[],"nan":[]}
+PASS Epoche 2: drei verschiedene Angebote für alle 62 Völker, Zielwerte sinnvoll  {"arten":20,"leer":[],"nan":[]}
+PASS Epoche 3: drei verschiedene Angebote für alle 80 Völker, Zielwerte sinnvoll  {"arten":20,"leer":[],"nan":[]}
+PASS Epoche 4: drei verschiedene Angebote für alle 74 Völker, Zielwerte sinnvoll  {"arten":20,"leer":[],"nan":[]}
+PASS Nach wenigen Runden erscheint die Wahl, kein Bote darüber  {"fr":false,"turn":4,"auf":true,"n":3,"bote":false}
+PASS Wahl 1194x834 ohne Abschneiden  {"aus":[],"eng":[]}
+PASS Wahl 1180x820 ohne Abschneiden  {"aus":[],"eng":[]}
+PASS Wählen schließt die Wahl, Lagebericht folgt  {"k":"mauern","act":"mauern","auf":false,"off":false,"bote":true}
+PASS Mit ✕ verschoben: kein erneutes Aufdrängen, Hinweis bleibt  {"auf":1,"off":true,"todo":true}
+PASS Halber Weg und Erfüllung je einmal gemeldet, Titel und kleiner Bonus  {"h":["Ambition „Volle Schatzkammer“: Die Hälfte ist geschafft (712 von 900)."],"h2":1,"L":["Ambition „Volle Schatzkammer“: Die Hälfte ist geschafft (712 von 900).","Ambition erfüllt: Man nennt Quintus Fabius nun „Herr der Schätze“. Steuern +3 %, dauerhaft."],"done":true,"ti":["Herr der Schätze"],"d":0.03,"mods":1,"top":2,"mt":true}
+PASS Meldung steht unter den vier Marken des Lageberichts  2
+PASS Ziele werden durch passende Taten erfüllt, Verlust setzt „Keinen Fußbreit“ zurück  {"land":"ja","region":"passt nicht","sieg":"ja","burg":"ja","mauern":"ja","bau":"ja","staedte":"ja","treu":"ja","verlust":[3,0],"kunst":"ja","titel":9}
+PASS Ablehnen ohne Strafe, kein neues Angebot in derselben Epoche  {"da":true,"auf":true,"weg":true,"off":false,"nochmal":false,"act":false,"m":0,"g":0,"todo":false}
+PASS „Ziele“ zeigt Stand und Titel  {"sicht":true,"kl":"vtext blatt idx blv","h":"Reich","amb":true,"titel":true,"u":false}
+PASS Reichsblick nennt die Ambition in einer Zeile  {"z":true}
+PASS Wertungsblatt ersetzt das Kapitelfenster  {"auf":true,"ep":1,"t":"Das Zeitalter der Antike endetDie Zeit der ErbauerWas du bauen ließest, stand noch, als niemand mehr wusste, wer du warst.\n   Ein Ring aus MauernNicht vollendet: 0 von 2 ummauerten Orten\n   15Siege im FeldBelagerungen 2, Abwehren 06große Städte2 → 6 Orte1Hochzeitunter Quintus Fabius\n   Die neue Zeit beginnt\n   Unter den Mächten der Welt23. von 341.Seleukidenreich14 Orte2.Ptolemäerreich10 Orte3.Kar","u":false,"kap":1,"modal":false}
+PASS Wertung 1194x834 ohne Abschneiden  {"aus":[],"eng":[]}
+PASS Wertung 1180x820 ohne Abschneiden  {"aus":[],"eng":[]}
+PASS Danach Entscheidung und Reform, dann die neue Ambition; die Kette läuft zu Ende  {"f":["Die Grenzen brennen","Eine Reform für Rom"],"wahl":true,"vor":0,"nach":1,"e":1}
+PASS Das Buchende zeigt die gesammelten Titel  {"t":true,"u":false}
+PASS Alter Spielstand: läuft weiter und bekommt ein Angebot  {"leer":true,"z":true,"r":1,"off":true}
+PASS Mehrspieler und Schalter AMBI_AN=false: nichts davon, kein Absturz  {"mp":[false,false,true,false],"aus":[false,false]}
+PASS keine Fehler  []
+24/24
+ENDE 0 nach 467 s
