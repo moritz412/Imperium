@@ -61,6 +61,7 @@ const ECHT_FERN={
   kugel:{typ:'kugel',reich:85,nachl:[11,15],vorrat:16,schaden:2.7,moral:.9,clip:'bogen',wurfT:.735,v:190,weich:0,rueck:0,streu:1.15,schildW:.12},   // Muskete (22.12.): langsam zu laden, durchschlägt Schilde, erschüttert
   kanone:{typ:'kanone',reich:260,nachl:[11,14],vorrat:12,schaden:6,moral:2.4,clip:'zuenden',wurfT:.735,v:150,weich:0,rueck:0,streu:.45,schildW:.01,durch:true},   // Feldgeschütz: Vollkugel, reißt mehrere Männer mit
   stein:{typ:'stein',reich:70,nachl:[2.5,4],vorrat:25,schaden:.8,ungeschuetzt:1.6,clip:'schleuder',wurfT:.65,v:40,weich:24,rueck:34,voll:.10},
+  naphtha:{typ:'stein',reich:50,nachl:[7,10],vorrat:5,schaden:1.7,moral:2.2,clip:'bogen',wurfT:.72,v:22,weich:20,rueck:30,schildW:.45,voll:.33},   // Töpfe mit brennendem Naphtha (28.12.): kurz, langsam, wenige Würfe, erschüttert. Vorher schossen sie wie Bogenschützen mit 40 % mehr Schaden
 };
 const SARISSA={A7_phalangit:1,M2_pike:1,A7_silberschild:1,M2_gewalthaufe:1};   // Pakete mit langer Pike (eigene Haltung und Stich)
 const FERN_PAKET={A1_veles:'speer',A4_balearisch:'stein',A7_toxotes:'pfeil',A6_plaenkler:'speer',A8_nubisch:'pfeil',M1_bogen:'pfeil',M3_toxotes:'pfeil',M2_langbogen:'pfeil',M2_armbrust:'pfeil',O1_cn_armbrust:'pfeil',O1_jp_bogen:'pfeil',O1_jp_reiter:'pfeil',M3_ar_bogen:'pfeil',M3_st_bogen:'pfeil',M4_af_bogen:'pfeil',S1_in_bogen:'pfeil',N1_musketier:'kugel',N1_ar_musket:'kugel',N1_as_musket:'kugel',N2_linie:'kugel',A9_skythe:'pfeil',N2_sepoy:'kugel',N2_guerilla:'kugel',N2_grenadier:'kugel',N1_janitschar:'kugel',N2_jaeger:'kugel',U1_az_wurf:'speer',U1_in_schleuder:'stein',U1_pl_bogen:'pfeil',U1_pl_muskete:'kugel',S2_so_bogen:'pfeil',O1_kr_bogen:'pfeil',O1_qing_reiter:'pfeil',N1_strelitze:'kugel',N2_nizam:'kugel'};   // Pakete mit Fern-Clip; andere Fernkämpfer bekommen A1_veles
@@ -212,7 +213,7 @@ function schlachtEinheit(e){
   let fern=null;
   const reit=rolle==='cav';
   if(rolle==='missile'){
-    const W=ECHT_FERN[FERN_PAKET[pak]];
+    const W=pid==='naffat'?ECHT_FERN.naphtha:ECHT_FERN[FERN_PAKET[pak]];
     fern=Object.assign({},W,{reich:W.reich*(B.range||1),schaden:W.schaden*(B.ratk||1),vorrat:Math.max(1,Math.round(W.vorrat*(B.ammo||1)))});
   }else if(art){
     {const W=schl?Object.assign({},ECHT_FERN.stein,{reich:90,schaden:1.6,streu:.7}):/kanone|haubitze|bombarde/.test(geraet)?ECHT_FERN.kanone:geraet==='balliste'?ECHT_FERN.bolzen:ECHT_FERN.brocken;fern=Object.assign({},W,{reich:W.reich*(B.range||1)});}

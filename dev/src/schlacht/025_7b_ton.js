@@ -66,10 +66,28 @@ const TON=(()=>{
   }
   let geteilt=null;
   let ctxLos=null;
+  /* ---- Tonwache (28.12., Moritz: Ton fällt mitten in der Schlacht aus): iOS hält den Tonkontext bei Anruf, Kopfhörerwechsel oder Sperre an, mal gemeldet („interrupted“), mal bleibt nur die Uhr stehen.
+     Einmal je Sekunde: angehalten → fortsetzen; Uhr steht → anhalten und fortsetzen; hilft das nicht, baut die nächste Berührung einen eigenen neuen Kontext. Die Puffer gelten für jeden Kontext weiter ---- */
+  let eigen=false,tot=false,waT=0,waC=-1,waS=0,letzterStart=0,neuN=0;
+  function wache(t){
+    if(!ctx||abgebaut||t-waT<1000)return;const frisch=t-waT>4000;waT=t;if(document.hidden)return;
+    if(nAkt>0&&t-letzterStart>15000)nAkt=0;   // verlorene Endmeldungen sperrten sonst nach und nach alle Stimmen
+    if(ctx.state==='closed'){tot=true;aktiv=false;return;}
+    if(ctx.state!=='running'){aktiv=false;waC=-1;if(gespielt&&++waS>=4)tot=true;try{const p=ctx.resume();if(p&&p.catch)p.catch(()=>{});}catch(e){}return;}
+    const c=ctx.currentTime;if(frisch||c!==waC){waC=c;waS=0;tot=false;aktiv=true;return;}
+    waS++;if(waS===2){const x=ctx;try{x.suspend().then(()=>x.resume()).catch(()=>{});}catch(e){}}else if(waS>=4){tot=true;aktiv=false;}
+  }
+  function neuerKontext(){   // nur aus einer Berührung heraus
+    const alt=ctx,g=geteilt;try{if(cur)cur.src.stop();}catch(e){}for(const L of[AMB,HUF])for(const k in L){try{L[k].src.stop();}catch(e){}delete L[k];}
+    if(ctxLos){try{ctxLos();}catch(e){}ctxLos=null;}try{master.disconnect();busM.disconnect();busS.disconnect();}catch(e){}
+    if(!g&&alt&&alt.state!=='closed')try{alt.close().catch(()=>{});}catch(e){}
+    if(stillAudio){try{stillAudio.pause();URL.revokeObjectURL(stillAudio.src);}catch(e){}stillAudio=null;}
+    ctx=null;cur=null;nAkt=0;for(const k in EV)EV[k].l=-9;eigen=true;tot=false;waC=-1;waS=0;neuN++;
+  }
   function ctxMachen(){
     if(ctx)return;
     const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
-    geteilt=null;try{const q=OPT.ton&&OPT.ton.ac;if(q&&q.state==='running')geteilt=q;}catch(e){}   // laufender Tonkontext der Kampagne: kein erneutes Antippen nötig
+    geteilt=null;try{const q=!eigen&&OPT.ton&&OPT.ton.ac;if(q&&q.state==='running')geteilt=q;}catch(e){}   // laufender Tonkontext der Kampagne: kein erneutes Antippen nötig
     try{ctx=geteilt||new AC();}catch(e){ctx=null;return;}
     const comp=ctx.createDynamicsCompressor();master=ctx.createGain();busM=ctx.createGain();busS=ctx.createGain();
     busM.connect(master);busS.connect(master);master.connect(comp);comp.connect(ctx.destination);
@@ -91,6 +109,7 @@ const TON=(()=>{
     }catch(e){stillAudio=null;}
   }
   function gestik(){   // erste Berührung (iOS): Kontext anlegen / fortsetzen
+    if(tot)neuerKontext();
     iosWiedergabe();
     ctxMachen();if(!ctx)return;
     if(ctx.state!=='running'){try{const p=ctx.resume();if(p&&p.then)p.then(()=>{aktiv=ctx.state==='running';lade();},()=>{});}catch(e){}}
@@ -152,8 +171,8 @@ const TON=(()=>{
     const d3=Math.hypot(d,dist);let fl=null;   // Entfernung zur Kamera: Luft schluckt die Höhen, der Schall braucht Zeit
     if(d3>60||e.tp){fl=ctx.createBiquadFilter();fl.type='lowpass';fl.frequency.value=Math.min(e.tp||2e4,Math.max(700,17000*Math.exp(-d3/170)));src.connect(fl);fl.connect(g);}else src.connect(g);
     if(ctx.createStereoPanner){p=ctx.createStereoPanner();p.pan.value=pan;g.connect(p);p.connect(busS);}else g.connect(busS);
-    nAkt++;gespielt++;
-    src.onended=()=>{nAkt--;try{src.disconnect();g.disconnect();if(fl)fl.disconnect();if(p)p.disconnect();}catch(er){}};
+    nAkt++;gespielt++;letzterStart=performance.now();
+    src.onended=()=>{nAkt=Math.max(0,nAkt-1);try{src.disconnect();g.disconnect();if(fl)fl.disconnect();if(p)p.disconnect();}catch(er){}};
     src.start(typ==='donner'||typ==='sieg_jubel'?0:now+Math.min(.9,d3/343)+(verz||0));
   }
 
@@ -297,7 +316,7 @@ const TON=(()=>{
   let donT=0,gloT=0,nachM=false;
   /* ---- Takt 5 Hz (aus der Hauptschleife) ---- */
   function schritt(t){
-    if(!aktiv||t-tT<200)return;tT=t;
+    wache(t);if(!aktiv||t-tT<200)return;tT=t;
     zaehlen();
     const w=zielZustand(t);
     if(w!==zust){zust=w;neuWaehlen(true);}
@@ -351,9 +370,10 @@ const TON=(()=>{
   return{
     ereignis:spiele,schritt,start,bereit,lautstaerke,abbau,dicht,
     karte(){if(karteOffen())karteInfo();},
+    _pruef(){return{tot,neuN,waS,nAkt,setz(o){if('ctx'in o)ctx=o.ctx;if('nAkt'in o)nAkt=o.nAkt;if('tot'in o)tot=o.tot;}};},   // nur Tests
     info(){return{zustand:zust,stueck:cur?cur.id:null,geladen:{musik:nM,geraeusche:nS},aktiv:!!(aktiv&&tonAn),kontext:ctx?ctx.state:'keiner',gespielt,
       teppiche:Object.keys(AMB),hufe:Object.keys(HUF).length,zaehl:{nah:nahK,fern:fernK,marsch:marschK,sturm:sturmK,kampf:kampfGes},musikPuffer:Object.keys(MB)};}
   };
 })();
-if(!OPT.onEnde)window.SCHLACHT_TON={ereignis:TON.ereignis};
+if(!OPT.onEnde)window.SCHLACHT_TON={ereignis:TON.ereignis,info:TON.info,_pruef:TON._pruef};
 

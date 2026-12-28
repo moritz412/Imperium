@@ -93,7 +93,7 @@ function burgbau(P,G,opt){
       viereck(m,[[v[0],v[1],-.17],[u[0],u[1],-.17],[u[0],u[1],-t],[v[0],v[1],-t]],[[0,0],[.1,0],[.1,.25],[0,.25]],[N[k][0],N[k][1],0],mal(col,.3));}
     kasten('glas',mx-i,y+f,-t-.02,mx+i,y+h-f,-t,[.35,.33,.3],'hlrou');}
   const SCHARTE=(cx,y,h=1.0)=>({x:cx-.17,y,b:.34,h,art:'schlitz',rund:0});
-  function oeffnung(o,m,col){if(o.art==='schlitz')return scharte(o,m,col);const{x,y,b,h}=o,t=o.tief||.45,r=b/2,bogen=o.rund!==0,ym=y+h-r,N=8;
+  function oeffnung(o,m,col){if(o.art==='gang')return;/* Durchfahrt: nur das Loch, Bogen und Gewölbe baut torgang (bis v475 wurde sie weggefiltert, jedes Burgtor sah zugemauert aus) */if(o.art==='schlitz')return scharte(o,m,col);const{x,y,b,h}=o,t=o.tief||.45,r=b/2,bogen=o.rund!==0,ym=y+h-r,N=8;
     /* Laibung */
     const lq=(p,n)=>viereck(m,p,[[0,0],[.2,0],[.2,.5],[0,.5]],n,mal(col,.62));
     lq([[x,y,0],[x,y,-t],[x,y+h,-t],[x,y+h,0]],[1,0,0]);lq([[x+b,y,0],[x+b,y,-t],[x+b,y+h,-t],[x+b,y+h,0]],[-1,0,0]);lq([[x,y+h,0],[x+b,y+h,0],[x+b,y+h,-t],[x,y+h,-t]],[0,-1,0]);lq([[x,y,0],[x+b,y,0],[x+b,y,-t],[x,y,-t]],[0,1,0]);
@@ -178,7 +178,7 @@ function burgbau(P,G,opt){
     wo(g.x,g.boden,g.z,g.ry,()=>{const u=lo-g.boden-.8,x0=b/2-r,aussen=i=>i===0||i===2;
       seiten(b,t,(i,sw)=>{q4('stein',[-.3,u,.3],[aussen(i)?x0:sw+.3,u,.3],[aussen(i)?x0:sw,0,0],[0,0,0],W.UV('stein',sw,-u),mal(STEIN,.8));
         if(aussen(i)){q4('stein',[sw-x0,u,.3],[sw+.3,u,.3],[sw,0,0],[sw-x0,0,0],W.UV('stein',x0,-u),mal(STEIN,.8));
-          wand(sw,H,[{x:x0,y:0,b:w,h,art:'gang',tief:.001},SCHARTE((x0*.45)+.11,H*.62,1.1),SCHARTE((sw-x0*.45-.2)+.11,H*.62,1.1),{x:sw/2-.4,y:H-2.5,b:.8,h:1.1,art:'fen'}].filter(o=>o.art!=='gang'),'stein',STEIN);}
+          wand(sw,H,[{x:x0,y:0,b:w,h,art:'gang',tief:.001},SCHARTE((x0*.45)+.11,H*.62,1.1),SCHARTE((sw-x0*.45-.2)+.11,H*.62,1.1),{x:sw/2-.4,y:H-2.5,b:.8,h:1.1,art:'fen'}],'stein',STEIN);}
         else wand(sw,H,[SCHARTE((sw/2-.1)+.11,H*.55,1.1),{x:sw/2-.35,y:H-2.4,b:.7,h:1,art:'fen'}],'stein',STEIN);});
       quader(b,t,0,H-.3);kasten('stein',-b/2-.16,H-.22,-t/2-.16,b/2+.16,H+.05,t/2+.16,QUADER);if(g.dach==='zinnen')zinnenkranz(b+.1,t+.1,H+.05);else walm(0,H+.05,0,b,t,Math.min(b,t)*.62,g.id==='tor3'?SCHIEFER:g.id==='tor2'?ALTZIEGEL:ZIEGEL);
       /* Fundament unter der Durchfahrt und Boden */
