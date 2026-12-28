@@ -1,0 +1,13 @@
+PASS übliche Ordnung: Phalanx, Hopliten, freier Kampf, Römer ohne  ["sar","hoplit","frei","frei","","",""]
+PASS Kelten: Schildwall, Germanen mit Schwert: Keil  ["schildwall","keil"]
+PASS Wechsel dauert einige Sekunden  {"r":true,"a":null,"m":null,"t":2.000000000000007,"e":"schildwall","lauf":true,"abbruch":"schildwall"}
+PASS zweites Tippen während des Wechsels bricht ihn ab  "schildwall"
+PASS Hinweis beim ersten Flankentreffer auf die Phalanx  "Pikenphalanx wird in der Flanke getroffen – dort ist die Phalanx schwach."
+PASS im Nahkampf kein Wechsel, ein laufender Wechsel endet mit dem Kontakt  {"eng":true,"fa":null,"r":false,"faT":0}
+PASS spätere Epoche: Wechsel sofort wie bisher  {"L":["keil"],"r":true,"fa":"keil","fo":""}
+PASS Pfeile treffen die Phalanx deutlich härter als Schildwall und Schildkröte  [66.8,50.2,15.4]
+PASS i-Fenster: Stark gegen / Schwach gegen  {"t":"Sarissen-Phalanx\nStark gegen Fußvolk und Reiter von vorn\nSchwach gegen Flanke und Rücken, Geschosse, Hang und Wald","h":434,"u":656,"hoehe":834}
+PASS i-Fenster passt auf den Schirm  {"t":"Sarissen-Phalanx\nStark gegen Fußvolk und Reiter von vorn\nSchwach gegen Flanke und Rücken, Geschosse, Hang und Wald","h":434,"u":656,"hoehe":834}
+PASS keine Fehler  []
+ERGEBNIS 11 ok, 0 fehlgeschlagen
+ENDE 0 nach 56 s
