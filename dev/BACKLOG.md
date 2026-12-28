@@ -42,6 +42,7 @@
 
 ## Große Projekte (Moritz, 28.12.)
 1. **Deine Stadt wird echt** (freigegeben): Karte, Stadtseite und Schlachtstadt werden ein Ort. Von der Karte in die Straßen fliegen, eigene Bauten und Wahrzeichen stehen wirklich dort, Leben auf der Straße, Belagerung in genau dieser Stadt, Schäden bleiben. Zuerst Probe: Rom in der Antike. Start nach der Struktur-Umstellung.
+   - Idee Moritz 28.12.: im Baumenü ist hinten der passende Stadtteil zu sehen und wächst sichtbar mit (fertige Standbilder, keine Ladezeit). Probe mit Rom.
 2. **Bewegung und Menschen** (freigegeben, Probe online, Rückmeldung 28.12.: Kelten schlechter als heute, Römer besser; Kelten neu mit festen Gegnerpaaren, wartet auf Ansicht). Einbau ins Spiel erst danach.
    - Moritz 28.12., 12:17: keine sichtbare Lücke zwischen erstem und zweitem Glied, niemand schaut zu; freie Kämpfer umfassen die Flanken; Formationen auch bei anderen Völkern, sofern historisch belegt.
    - **Danach für alle Völker und Epochen** (Moritz: „akribisch genau durchgeprüft und umgesetzt“): Erfahrungswerte aus der Antike-Probe sammeln (`dev/docs/formationen.md`), dann je Kontinent, Land, Volk und Epoche Formation, Rollen, Bewegung und Bewaffnung mit Quellen prüfen und umsetzen. Reihenfolge: Antike übrige Völker, Mittelalter Europa, Neuzeit und Napoleon, dann Asien, Afrika, Amerika.
