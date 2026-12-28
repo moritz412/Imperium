@@ -1,0 +1,167 @@
+[
+ {
+  "id": "caesar_intro",
+  "alt": "Rom, im Frühjahr 58 vor Christus. Gaius Julius Cäsar ist zweiundvierzig Jahre alt und schuldet halb Rom Geld. Als Prokonsul erhält er drei Provinzen und vier Legionen. Seine Gläubiger warten auf Beute, seine Feinde im Senat auf einen Fehler. Cäsar weiß: Er braucht Siege, viele und große. Und er braucht sie schnell, bevor man ihn nach Rom zurückruft. Bote um Bote erreicht Genava am Genfer See: Das ganze Volk der Helvetier ist aufgebrochen, mit Frauen, Kindern, Wagen und Vieh. Sie wollen nach Westen, mitten durch die römische Provinz. Cäsar lässt die Brücke über die Rhone einreißen und hebt in Eile neue Legionen aus. Wer diesen Zug aufhält, ist in Rom ein gemachter Mann.",
+  "neu": "Cäsar erhält drei Provinzen und vier Legionen. Er schuldet halb Rom Geld. Darum braucht er schnelle Siege. Jetzt bricht das ganze Volk der Helvetier auf. Sein Weg führt durch die römische Provinz. Wer diesen Zug aufhält, ist in Rom ein gemachter Mann."
+ },
+ {
+  "id": "hannibal_intro",
+  "alt": "Neu-Karthago in Hispanien. Als Hannibal neun Jahre alt war, führte ihn sein Vater Hamilkar an den Altar und ließ ihn schwören, niemals ein Freund Roms zu sein. Nun befehligt er selbst das Heer: libysche Fußsoldaten, numidische Reiter, Schleuderer von den Balearen und siebenunddreißig Kriegselefanten. Rom glaubt, der Krieg werde in Hispanien geführt. Hannibal plant etwas anderes. Sagunt liegt auf einem Felsen über dem Meer, mitten im karthagischen Hispanien, und hat sich mit Rom verbündet. Acht Monate lang trotzt die Stadt dem Belagerungsring. Römische Gesandte warnen Karthago. Hannibal weiß, dass der Fall von Sagunt den großen Krieg auslöst. Genau das will er.",
+  "neu": "Mit neun Jahren schwört Hannibal, niemals ein Freund Roms zu sein. Nun führt er selbst das Heer. Rom erwartet den Krieg in Hispanien. Hannibal plant etwas anderes. Die Stadt Sagunt ist mit Rom verbündet. Ihr Fall löst den großen Krieg aus."
+ },
+ {
+  "id": "karl_intro",
+  "alt": "Im Herbst 768 stirbt König Pippin, und das Frankenreich wird zwischen seinen Söhnen geteilt. Karl ist Mitte zwanzig, groß gewachsen, mit lauter Stimme und rastlos. Das Schreiben lernt er nie richtig, doch er umgibt sich mit den klügsten Köpfen seiner Zeit. Eine feste Hauptstadt hat er nicht: Wo der König reitet, da ist der Hof. Und er reitet viel. Kaum ist Pippin begraben, erhebt sich Aquitanien. Herzog Hunald will das Joch der Franken abschütteln. Karl bittet seinen Bruder Karlmann um Hilfe. Doch der verweigert sie und kehrt mit seinem Heer um. Karl zieht allein über die Loire. Zwischen den Brüdern wächst ein Schweigen, das nicht mehr verschwinden wird.",
+  "neu": "Nach König Pippins Tod teilen seine Söhne das Frankenreich. Karl ist jung, rastlos und laut. Sofort erhebt sich Aquitanien. Karl bittet seinen Bruder um Hilfe. Karlmann verweigert sie und kehrt um. So zieht Karl allein über die Loire."
+ },
+ {
+  "id": "wikinger_intro",
+  "alt": "Die Höfe am Fjord sind klein, und die Söhne sind viele. Wer mehr will als ein Stück steinigen Acker, fährt im Sommer über das Meer. Die Langschiffe sind schnell, flach genug für Flüsse, und kein Küstenvolk sieht sie kommen. Doch Beute ist erst etwas wert, wenn sie zu Hause ist. Und Ruhm ist erst etwas wert, wenn die Skalden davon singen. Dies ist die Saga eines Geschlechts aus Vestfold. Im Juni 793 tauchen Segel vor der Insel Lindisfarne an der Küste Northumbrias auf. Dort steht ein Kloster ohne Mauern, voller Kelche, Schreine und Silber. Die Mönche halten die Fremden für Händler, bis die ersten Äxte fallen. In England wird man später schreiben, Drachen seien am Himmel erschienen.",
+  "neu": "Die Höfe am Fjord sind klein. Die Söhne sind viele. Wer mehr will, fährt über das Meer. Die Langschiffe sind schnell und flach. Vor Lindisfarne tauchen Segel auf. Dort steht ein Kloster voller Silber. Es hat keine Mauern."
+ },
+ {
+  "id": "kleopatra_intro",
+  "alt": "Alexandria, 51 vor Christus. König Ptolemaios ist tot, und sein Testament bestimmt zwei Erben: die achtzehnjährige Kleopatra und ihren zehnjährigen Bruder. Kleopatra spricht viele Sprachen und als erste ihres makedonischen Hauses auch Ägyptisch. Den Bruder lenken der Eunuch Pothinos und der Feldherr Achillas. Er hat das Heer. Sie hat Alexandria, den Hafen voller Schiffe und ihren Verstand. Pothinos hat Kleopatra aus Alexandria vertrieben. In Syrien sammelt sie Söldner und kehrt zurück. Bei Pelusion, der Festung am Ostrand des Deltas, steht Achillas mit dem Heer ihres Bruders. Dort landet bald auch der geschlagene Pompeius und wird noch am Strand ermordet. Wer Pelusion hält, hält das Tor nach Ägypten.",
+  "neu": "König Ptolemaios ist tot. Zwei Kinder erben, Kleopatra und ihr kleiner Bruder. Sein Berater Pothinos vertreibt sie aus Alexandria. In Syrien sammelt sie Söldner und kehrt zurück. Bei Pelusion wartet das Heer ihres Bruders. Wer Pelusion hält, hält das Tor nach Ägypten."
+ },
+ {
+  "id": "kaleb_intro",
+  "alt": "Im Hochland von Äthiopien stehen steinerne Stelen, höher als jedes Haus. Hier herrscht König Kaleb, der Negus von Aksum. Seine Münzen sind aus Gold, seine Schiffe fahren von Adulis bis nach Ceylon. Der persische Prophet Mani zählte Aksum zu den vier großen Reichen der Welt, neben Rom, Persien und China. Jenseits des Roten Meeres aber braut sich ein Sturm zusammen. Adulis ist das Tor Aksums zum Meer. Elfenbein, Gold und Weihrauch gehen hier an Bord, Wein, Öl und Glas aus dem Mittelmeer kommen an. Ohne eine Flotte kann kein Heer das Rote Meer überqueren. Kaleb lässt Werften anlegen und Kapitäne aus aller Welt anwerben.",
+  "neu": "König Kaleb herrscht über Aksum. Seine Münzen sind aus Gold. Seine Schiffe fahren bis Ceylon. Jenseits des Roten Meeres braut sich ein Sturm zusammen. Ohne Flotte kommt kein Heer hinüber. Darum lässt Kaleb Werften anlegen."
+ },
+ {
+  "id": "augustus_intro",
+  "alt": "Rom gehört zwei Männern. Im Westen herrscht Octavian, kaum dreißig Jahre alt, kränklich, aber kühl im Kopf. Im Osten herrscht Marcus Antonius, Cäsars alter Kampfgefährte, an der Seite der Königin von Ägypten. Der Senat hat Kleopatra den Krieg erklärt. Bei Actium, an der Küste Griechenlands, liegt die Flotte des Antonius vor Anker. Octavian ist kein Feldherr, und er weiß es. Sein Freund Marcus Agrippa ist einer. In den Häfen Süditaliens baut Agrippa leichte, wendige Schiffe, die den schweren Galeeren Ägyptens davonfahren können.",
+  "neu": "Rom gehört zwei Männern. Octavian herrscht im Westen. Antonius herrscht im Osten, an der Seite Kleopatras. Bei Actium liegt seine Flotte vor Anker. Octavian ist kein Feldherr. Sein Freund Agrippa ist einer. Er baut leichte, wendige Schiffe."
+ },
+ {
+  "id": "cuauhtemoc_intro",
+  "alt": "Tenochtitlan schwimmt auf dem See von Texcoco, verbunden mit dem Ufer durch drei Dämme. Zweihunderttausend Menschen leben hier, auf den Märkten wird mit Kakaobohnen bezahlt. An der Küste aber sind Fremde gelandet. Ihr Anführer heißt Hernán Cortés, und die Tlaxcalteken, die alten Feinde der Mexica, marschieren mit ihm. Der junge Cuauhtémoc, Neffe Moctezumas, sieht die Gefahr früher als die anderen. Die Fremden sind wenige, kaum fünfhundert Mann. Doch ihre Klingen schneiden durch Baumwollpanzer, und ihre Pferde jagen den Kriegern Angst ein. Man muss sie im Feld stellen, bevor ihre Verbündeten zahlreicher werden.",
+  "neu": "Tenochtitlan liegt mitten im See. An der Küste landen Fremde unter Hernán Cortés. Alte Feinde der Mexica marschieren mit ihnen. Der junge Cuauhtémoc sieht die Gefahr früh. Die Fremden sind wenige. Man muss sie stellen, bevor ihre Verbündeten zahlreicher werden."
+ },
+ {
+  "id": "hundert_intro",
+  "alt": "Am 1. März 1815 landet Napoleon mit tausend Mann bei Antibes. Das Regiment, das ihn aufhalten soll, steht ihm auf einer Straße bei Grenoble gegenüber. Er tritt vor und öffnet seinen Mantel: Wer seinen Kaiser töten will, der schieße. Die Soldaten werfen die Gewehre weg und jubeln. Zwanzig Tage später ist er in Paris. Doch ganz Europa rüstet gegen ihn. Napoleon kann nicht warten, bis Österreicher und Russen heran sind. Er muss die Briten und die Preußen in Belgien schlagen, jeden für sich, bevor sie sich vereinen.",
+  "neu": "Napoleon landet mit tausend Mann in Frankreich. Ein Regiment soll ihn aufhalten und jubelt ihm zu. Zwanzig Tage später ist er in Paris. Doch ganz Europa rüstet gegen ihn. Er muss Briten und Preußen schlagen, bevor sie sich vereinen."
+ },
+ {
+  "id": "harun_intro",
+  "alt": "Bagdad, 786. Die Runde Stadt am Tigris ist kaum dreißig Jahre alt und schon die größte der Welt. Auf ihren Märkten handelt man Seide aus China, Papier aus Samarkand und Pfeffer aus Indien. Der neue Kalif Harun ar-Raschid ist etwa zwanzig. Er betet viel, feiert gern und führt seine Heere selbst über die Berge. Neben ihm steht die mächtige Familie der Barmakiden. In Bagdad gibt es Papier, billiger als Pergament und leichter als Papyrus. Plötzlich können Bücher abgeschrieben werden wie nie zuvor. Harun sammelt Schriften der Griechen, Perser und Inder. Gelehrte sollen sie übersetzen, Ärzte, Astronomen und Mathematiker.",
+  "neu": "Bagdad ist jung und schon die größte Stadt der Welt. Der neue Kalif Harun ar-Raschid ist etwa zwanzig. Neben ihm steht die mächtige Familie der Barmakiden. In Bagdad gibt es billiges Papier. Harun sammelt die Schriften der Griechen, Perser und Inder."
+ },
+ {
+  "id": "saladin_intro",
+  "alt": "Kairo, 1169. Yusuf ibn Ayyub, den man Salah ad-Din nennt, ist über dreißig, ein Kurde aus Tikrit. Er wurde Wesir des Fatimiden-Kalifen, nachdem sein Onkel plötzlich starb. Er dient einem jungen Kalifen, dessen Glauben er nicht teilt, und einem Herrn in Damaskus, Nur ad-Din, der ihm misstraut. Man sagt, er sei großzügig, auch gegen Feinde. Zuerst muss er überleben. Der junge Kalif al-Adid liegt im Sterben. Seit zweihundert Jahren betet man in Ägypten für die Kalifen der Fatimiden. Bagdad und Damaskus verlangen, dass endlich wieder der Name des Kalifen von Bagdad im Freitagsgebet genannt wird. Saladin muss entscheiden, wie viel Altes er umstürzen will.",
+  "neu": "In Kairo wird Saladin Wesir des Fatimiden-Kalifen. Er teilt dessen Glauben nicht. Sein Herr in Damaskus misstraut ihm. Der junge Kalif liegt im Sterben. Bagdad und Damaskus verlangen das Gebet für den Kalifen von Bagdad. Saladin muss entscheiden, wie viel Altes er umstürzt."
+ },
+ {
+  "id": "mongolen_intro",
+  "alt": "Karakorum, 1235. Auf einer großen Versammlung beschließt der Großkhan Ögedei, seine Heere nach Westen zu schicken. Den Befehl führt Batu, ein Enkel Dschingis Khans, doch die Schlachten plant Subutai. Er ist über sechzig und hat mehr Schlachten gewonnen als jeder andere lebende Feldherr. Jeder Reiter führt mehrere Pferde mit und wechselt sie unterwegs. So legt das Heer Strecken zurück, die in Europa niemand für möglich hält. Bolgar an der Wolga ist eine reiche Handelsstadt, mit Moscheen, Märkten und Pelzhändlern aus dem Norden. Ihre Kaufleute wissen, was im Osten geschieht, und haben die Wälle verstärkt. Es wird die erste Stadt sein, die fällt.",
+  "neu": "Der Großkhan schickt seine Heere nach Westen. Batu führt den Befehl. Subutai plant die Schlachten. Jeder Reiter führt mehrere Pferde mit. So kommt das Heer unfassbar schnell voran. Die reiche Stadt Bolgar verstärkt ihre Wälle. Sie fällt als erste."
+ },
+ {
+  "id": "mansa_intro",
+  "alt": "Niani am oberen Niger, 1312. Der neue Mansa von Mali heißt Musa. Sein Vorgänger ist mit einer großen Flotte in den westlichen Ozean gefahren und nicht zurückgekehrt. Nun herrscht Musa über eines der größten Reiche der Welt. Sein Gold kommt aus den Minen von Bambuk und Bure, das Salz in Platten aus der Wüste. Musa will, dass die Welt von Mali hört. Am Hof des Mansa liegen die Goldklumpen offen da, der größte so schwer wie ein Stein. Das Gold aus der Erde gehört dem König, den Staub dürfen die Leute behalten. Jede Karawane, die durch das Reich zieht, zahlt Zoll. Ein Mansa zeigt seine Macht durch das, was er besitzt und was er verschenkt.",
+  "neu": "Musa ist der neue Mansa von Mali. Sein Vorgänger kehrt vom westlichen Ozean nicht zurück. Nun herrscht Musa über eines der größten Reiche der Welt. Sein Gold kommt aus Bambuk und Bure. Er will, dass die Welt von Mali hört."
+ },
+ {
+  "id": "venedig_intro",
+  "alt": "Venedig ist eine Stadt ohne Land, gebaut auf Pfählen in einer Lagune. Was sie braucht, holt sie über das Meer: Holz aus Istrien, Salz aus Chioggia, Seide und Pfeffer aus dem Osten. Ihr Doge Enrico Dandolo ist über achtzig und kann kaum noch sehen. Doch er ist der schärfste Kopf am Mittelmeer. Ein neuer Kreuzzug wird geplant, und Venedig soll die Flotte stellen. Im Jahr 1201 schließen die Kreuzfahrer einen Vertrag: Venedig baut Schiffe für über dreißigtausend Mann, gegen fünfundachtzigtausend Mark Silber. Doch es kommen viel weniger Ritter als erwartet, und es fehlen vierunddreißigtausend Mark. Dandolo hat einen Vorschlag, wie sie ihre Schuld abarbeiten können.",
+  "neu": "Venedig ist eine Stadt ohne Land. Was sie braucht, holt sie über das Meer. Der Doge Dandolo ist alt und fast blind. Venedig baut Schiffe für die Kreuzfahrer. Doch es kommen zu wenige Ritter. Das Geld fehlt. Dandolo hat einen Vorschlag."
+ },
+ {
+  "id": "suleiman_intro",
+  "alt": "Istanbul, im Herbst 1520. Sultan Selim, den man den Gestrengen nannte, ist tot. Sein einziger Sohn Süleyman ist fünfundzwanzig, schlank, ernst, mit einer Vorliebe für Juwelen und Gedichte, die er unter dem Namen Muhibbi schreibt. Er erbt ein Reich von Algier bis Bagdad, ein Heer aus Janitscharen und Sipahis und eine Flotte, die das Mittelmeer beherrschen will. In Europa hofft man, der junge Sultan werde friedlicher sein als sein Vater. Belgrad liegt auf einem Felsen, wo die Save in die Donau mündet. Seit siebzig Jahren ist die Festung der Riegel, der den Osmanen den Weg nach Ungarn versperrt. Zweimal sind Sultane hier gescheitert. Süleyman will es ein drittes Mal versuchen.",
+  "neu": "Sultan Selim ist tot. Sein Sohn Süleyman ist fünfundzwanzig. Er erbt ein Reich von Algier bis Bagdad. Europa hofft auf einen friedlicheren Sultan. Doch die Festung Belgrad versperrt den Weg nach Ungarn. Süleyman will sie bezwingen."
+ },
+ {
+  "id": "napoleon_intro",
+  "alt": "Nizza, März 1796. Die Soldaten der Italienarmee haben seit Monaten keinen Sold gesehen, viele gehen barfuß. Ihr neuer Befehlshaber ist sechsundzwanzig, klein, mager, mit korsischem Akzent. Er heißt Napoleon Bonaparte. Er schläft wenig, diktiert mehrere Briefe zugleich und kennt die Namen seiner Offiziere. Seinen Männern verspricht er die reichsten Ebenen der Welt. In der Poebene stehen die Österreicher und ihre Verbündeten. Napoleon trennt sie voneinander und schlägt sie einzeln: bei Lodi über eine Brücke im Kugelhagel, bei Arcole drei Tage lang in den Sümpfen, bei Rivoli im Schnee. In Paris liest man seine Berichte wie Romane.",
+  "neu": "Die Soldaten der Italienarmee haben keinen Sold, viele gehen barfuß. Ihr neuer Befehlshaber ist sechsundzwanzig. Er heißt Napoleon Bonaparte. Er verspricht ihnen die reichsten Ebenen der Welt. In der Poebene stehen die Österreicher und ihre Verbündeten."
+ },
+ {
+  "id": "kastilien_intro",
+  "alt": "Kastilien, 1482. Königin Isabella und ihr Gemahl Ferdinand von Aragón haben die Kronen vereint, aber nicht das Land. Im Süden hält das Emirat von Granada noch immer stand, hinter den Mauern der Alhambra. Am Hof bittet ein Seefahrer aus Genua um Gehör. Er behauptet, Indien liege nur wenige Wochen westlich der Kanaren. Die Gelehrten lachen über seine Rechnung. Sie haben recht. Und doch wird er etwas finden. Zehn Jahre dauert der Krieg um Granada, Tal um Tal, Festung um Festung. Am 2. Januar 1492 übergibt Sultan Boabdil die Schlüssel der Alhambra. Man erzählt, er habe sich auf dem Weg ins Exil noch einmal umgedreht und geweint.",
+  "neu": "Isabella und Ferdinand vereinen die Kronen, aber nicht das Land. Im Süden hält Granada noch immer stand. Am Hof bittet ein Seefahrer aus Genua um Gehör. Er behauptet, Indien liege nahe im Westen. Die Gelehrten lachen. Doch er wird etwas finden."
+ },
+ {
+  "id": "portugal_intro",
+  "alt": "Lissabon, 1487. Am Ufer des Tejo stehen die Werften, und in den Schenken erzählen Seeleute von Küsten, die noch auf keiner Karte stehen. Venedig und Kairo verdienen am Pfeffer, der über Land und durch das Rote Meer kommt. König João der Zweite will das ändern. Wenn es einen Seeweg um Afrika herum gibt, gehört Portugal der Handel der Welt. Jenseits der Meerenge liegen Ceuta und Tanger, die Portugal mit dem Schwert genommen hat. In Nordafrika sammeln junge Adlige Ruhm, und die Kaufleute erfahren, auf welchen Wegen das Gold aus dem Süden kommt.",
+  "neu": "In Lissabon erzählen Seeleute von unbekannten Küsten. Venedig und Kairo verdienen am Pfeffer. König João will das ändern. Er sucht den Seeweg um Afrika. Mit ihm gehört Portugal der Handel der Welt."
+ },
+ {
+  "id": "ostindien_intro",
+  "alt": "London, Leadenhall Street. Hier sitzen die Direktoren der Ostindien-Kompanie, einer Aktiengesellschaft mit eigenen Schiffen und eigenen Soldaten. Ihre Aktionäre wollen Tee, Baumwolle und Dividende, keine Kriege. Doch in Indien zerfällt das Reich der Großmoguln, und die Fürsten kämpfen um sein Erbe. Ein ehemaliger Schreiber namens Robert Clive hat entdeckt, dass er ein Talent für den Krieg hat. Der junge Nawab Siraj ud-Daula hat Kalkutta genommen. Clive hat die Stadt zurückerobert, doch der Nawab hat ein großes Heer mit Kanonen und Elefanten. Clive hat nur wenige tausend Mann. Aber er hat Verbindungen zu Mir Jafar, dem Befehlshaber der Reiterei des Nawab. Bei Plassey regnet es.",
+  "neu": "Die Ostindien-Kompanie hat eigene Schiffe und eigene Soldaten. In Indien streiten die Fürsten um das Erbe der Moguln. Gegen den jungen Nawab steht Robert Clive, ein früherer Schreiber. Clive hat wenige Männer. Aber er hat Verbindungen zum Befehlshaber der feindlichen Reiterei."
+ },
+ {
+  "id": "akbar_intro",
+  "alt": "Pandschab, Januar 1556. Kaiser Humayun ist auf der steinernen Treppe seiner Bibliothek gestürzt und gestorben. Sein Sohn Akbar ist dreizehn Jahre alt. Er kann nicht lesen und wird es nie lernen, aber er lässt sich jeden Abend vorlesen und vergisst nichts. Sein Vormund Bairam Khan führt das Heer. Und in Delhi hat sich ein anderer zum Herrscher Indiens gekrönt. Hemu, ein Feldherr von einfacher Herkunft, hat Delhi erobert und sich zum König Vikramaditya ausgerufen. Bei Panipat stehen sich die Heere gegenüber, Hemus Elefanten gegen Akbars Reiter. Hemu scheint zu siegen, bis ihn ein Pfeil ins Auge trifft.",
+  "neu": "Kaiser Humayun stürzt auf einer Treppe und stirbt. Sein Sohn Akbar ist dreizehn. Sein Vormund Bairam Khan führt das Heer. In Delhi krönt sich Hemu zum Herrscher. Bei Panipat stehen Hemus Elefanten gegen Akbars Reiter."
+ },
+ {
+  "id": "pachacutec_intro",
+  "alt": "Cusco, die Stadt im Hochtal, ist der Nabel der Welt. Doch im Jahr 1438 rücken die Chanka mit einem großen Heer heran. Der alte Inka Viracocha ist mit seinem Thronfolger in eine Bergfestung geflohen. Nur sein jüngerer Sohn Cusi Yupanqui bleibt in der Stadt, mit wenigen Getreuen. Später erzählt man, in der Stunde der Not hätten sich selbst die Steine in Krieger verwandelt. Die Chanka stürmen gegen die Mauern Cuscos. Cusi Yupanqui ruft alle zu den Waffen, die einen Speer halten können. Im Getümmel scheinen neue Kämpfer aus dem Nichts zu erscheinen. Die Inka nennen sie Pururaucas, Steine, die zu Kriegern wurden. Die Stadt muss durchhalten.",
+  "neu": "Die Chanka rücken gegen Cusco heran. Der alte Inka flieht in eine Bergfestung. Nur sein jüngerer Sohn bleibt in der Stadt. Er ruft alle zu den Waffen. Später erzählt man, selbst die Steine seien Krieger geworden. Die Stadt muss durchhalten."
+ },
+ {
+  "id": "usa_intro",
+  "alt": "Neuengland, April 1775. Seit Jahren streiten die Kolonisten mit London über Steuern, über Tee und darüber, ob man einem König gehorchen muss, der ein Meer entfernt sitzt und in dessen Parlament niemand für sie spricht. Nun marschieren britische Soldaten in roten Röcken aus Boston, um Waffenlager zu beschlagnahmen. In der Nacht reiten Boten von Dorf zu Dorf. Im Morgengrauen des 19. April stehen sich auf dem Dorfanger von Lexington Milizionäre und britische Soldaten gegenüber. Niemand weiß später, wer den ersten Schuss abgefeuert hat. Auf dem Rückweg nach Boston werden die Rotröcke aus jedem Gebüsch beschossen.",
+  "neu": "Die Kolonisten streiten mit London über Steuern und Tee. Britische Soldaten marschieren aus Boston. Sie wollen Waffenlager beschlagnahmen. Nachts reiten Boten von Dorf zu Dorf. In Lexington fällt der erste Schuss. Niemand weiß, wer ihn abfeuert."
+ },
+ {
+  "id": "nuernberg_intro",
+  "alt": "Nürnberg liegt auf einem Sandsteinfelsen an der Pegnitz. Oben thront die Kaiserburg, darunter drängen sich Fachwerkhäuser, Kirchen und Werkstätten. Der Boden ringsum ist karg, nur Sand und Kiefernwald. Reich wird die Stadt nicht durch Getreide, sondern durch Fleiß und Handel. Ein Sprichwort sagt: Nürnberger Tand geht durch alle Land. Vor wenigen Jahren haben sich die Handwerker erhoben und den alten Rat aus der Stadt gejagt. Kaiser Karl IV. hat die Patrizier zurückgeholt. Nun sitzen wieder die alten Familien im Rat, die Stromer, Holzschuher und Tucher. Doch die Handwerker murren. Sollen sie eine Stimme bekommen?",
+  "neu": "Nürnberg liegt auf kargem Sandboden. Reich wird die Stadt durch Fleiß und Handel. Die Handwerker haben den alten Rat vertrieben. Der Kaiser holt die Patrizier zurück. Nun murren die Handwerker wieder. Sollen sie eine Stimme bekommen?"
+ },
+ {
+  "id": "berlin_intro",
+  "alt": "Berlin und Cölln sind zwei kleine Städte an der Spree. Der Krieg hat die Hälfte der Menschen in der Mark getötet oder vertrieben, in den Gassen wohnen nur noch wenige tausend. Der junge Kurfürst hat in Holland studiert. Dort hat er gesehen, wie man Kanäle baut, Handel treibt und Steuern eintreibt. Das alles will er nach Brandenburg bringen. Schwedische Truppen stehen in der Mark und verlangen Quartier und Geld. Die Kaiserlichen tun es ihnen gleich. Brandenburg hat kaum eigene Soldaten, und die wenigen gehorchen eher dem Kaiser als dem Kurfürsten. Friedrich Wilhelm muss wählen: verhandeln oder rüsten.",
+  "neu": "Der Krieg hat die halbe Mark entvölkert. Der junge Kurfürst bringt Ideen aus Holland mit. Schwedische und kaiserliche Truppen verlangen Geld und Quartier. Brandenburg hat kaum eigene Soldaten. Friedrich Wilhelm muss wählen. Verhandeln oder rüsten?"
+ },
+ {
+  "id": "nobunaga_intro",
+  "alt": "Owari, im fünften Monat des Jahres 1560. Seit fast hundert Jahren zerfällt Japan in Fürstentümer, die einander belauern. Der Shōgun in Kyōto ist ein Schatten, der Kaiser ein Name auf Urkunden. Oda Nobunaga ist sechsundzwanzig Jahre alt. Man nennt ihn den Narren von Owari, weil er sich kleidet wie ein Stallknecht und mit Bauernsöhnen ringt. Nun zieht Imagawa Yoshimoto, Herr dreier Provinzen, mit einem Heer von über zwanzigtausend Mann nach Westen. Sein Weg nach Kyōto führt mitten durch Owari. Nobunaga hat kaum dreitausend Krieger, und seine Berater raten zur Unterwerfung. In der Nacht lässt er sich die Rüstung bringen und reitet hinaus. Am Himmel ziehen Gewitterwolken auf. Imagawas Heer rastet in einer engen Schlucht bei Okehazama und feiert die ersten Siege. Ein schwerer Regen fällt, die Wachen suchen Schutz unter den Bäumen. Nobunaga führt seine Männer über einen Waldweg in den Rücken des Lagers. Ein einziger Angriff kann alles entscheiden.",
+  "neu": "Japan ist in Fürstentümer zerfallen. Imagawa Yoshimoto zieht mit über zwanzigtausend Mann durch Owari. Oda Nobunaga hat kaum dreitausend. Seine Berater raten zur Unterwerfung. In der Nacht reitet er hinaus. Gewitterwolken ziehen auf. Ein einziger Angriff kann alles entscheiden."
+ },
+ {
+  "id": "temujin_intro",
+  "alt": "Die Steppe zwischen Onon und Kerulen, im Jahr 1202. Hier gibt es keine Städte, nur Weiden, Filzzelte und Herden, die mit den Jahreszeiten ziehen. Die Völker der Steppe, Mongolen, Tataren, Kereit, Merkiten und Naiman, rauben einander Pferde und Weidegründe. Temüjin ist der Sohn eines vergifteten Häuptlings. Als Kind wurde er mit seiner Mutter verstoßen, als junger Mann gefangen und mit einem hölzernen Kragen um den Hals durch die Lager geführt. Er ist entkommen. Nun hat er Gefährten, die ihm bis in den Tod folgen würden, und einen mächtigen Verbündeten: Toghrul, den Khan der Kereit. Temüjin verteilt die Beute nach Verdienst, nicht nach Herkunft. Das gefällt den einfachen Kriegern und erschreckt die alten Familien. Die Tataren haben einst Temüjins Vater vergiftet. Sie weiden ihre Herden im Osten, am Hulun-See, und dienen den Kaisern der Jin. Vor der Schlacht verbietet Temüjin seinen Kriegern zu plündern, bevor der Feind geschlagen ist. Die Beute soll danach gerecht verteilt werden.",
+  "neu": "Die Völker der Steppe rauben einander Pferde und Weiden. Temüjins Vater wird von den Tataren vergiftet. Als Kind lebt Temüjin verstoßen. Nun hat er treue Gefährten und einen mächtigen Verbündeten. Vor der Schlacht gegen die Tataren verbietet er das Plündern."
+ },
+ {
+  "id": "dreibund_intro",
+  "alt": "Tenochtitlan, im Jahr 1440. Vor zwölf Jahren zahlten die Mexica noch Tribut an die Tepaneken. Dann schlossen sie mit Texcoco und Tlacopan einen Bund, und die alten Herren fielen. Nun wird Moctezuma Ilhuicamina, der Bogenschütze des Himmels, zum Tlatoani gewählt. An seiner Seite steht sein Halbbruder Tlacaelel, der Cihuacoatl. Er will kein König sein, aber er bestimmt, wie das Reich denkt. Er lässt alte Bilderhandschriften verbrennen und neue schreiben, in denen die Mexica das auserwählte Volk der Sonne sind. Rings um die Stadt im See leben Völker, die Kakao, Baumwolle, Federn und Gold besitzen. Frost und Dürre vernichten die Ernten. Im Jahr Eins Kaninchen hungert das ganze Hochtal, Familien verkaufen sich an die Völker der Küste, um Mais zu bekommen. Tlacaelel lässt Speicher anlegen und neue Chinampas aufschütten, schwimmende Gärten aus Schlamm und Schilf im See.",
+  "neu": "Eben noch zahlen die Mexica Tribut. Dann stürzt ein Dreibund die alten Herren. Nun herrscht Moctezuma, beraten von Tlacaelel. Frost und Dürre vernichten die Ernten. Das Hochtal hungert. Tlacaelel lässt Speicher und schwimmende Gärten anlegen."
+ },
+ {
+  "id": "atahualpa_intro",
+  "alt": "Quito, im Jahr 1529. Der Sapa Inka Huayna Cápac ist tot, gestorben an einem Fieber, das niemand kannte und das ganze Dörfer leerte. Auch sein ältester Erbe ist tot. In Cusco, dem Nabel der Welt, hat sich sein Sohn Huáscar die rote Quaste aufgesetzt. Hier im Norden aber steht das Heer, das jahrelang mit Huayna Cápac gekämpft hat, und es folgt einem anderen Sohn: Atahualpa. Zwei Brüder, ein Reich, das von Quito bis Chile reicht, und eine Straße, auf der Läufer jede Nachricht in Tagen weitertragen. Noch weiß niemand, dass weit im Norden fremde Schiffe die Küste entlangsegeln. Huáscar verlangt, dass sein Bruder nach Cusco kommt und sich unterwirft. Atahualpa schickt Geschenke, aber er kommt nicht. Da zieht Huáscars Heer nach Norden. In Tomebamba, der Stadt ihres Vaters, wird Atahualpa beinahe gefangen genommen. Er entkommt und sammelt die Krieger des Nordens.",
+  "neu": "Der Inka Huayna Cápac stirbt an unbekanntem Fieber. In Cusco greift sein Sohn Huáscar nach der Macht. Das Heer im Norden folgt Atahualpa. Huáscar verlangt Unterwerfung. Atahualpa schickt Geschenke, aber er kommt nicht. Da zieht Huáscars Heer nach Norden."
+ },
+ {
+  "id": "yisunsin_intro",
+  "alt": "Jeolla, an der Südwestküste Koreas, im Frühjahr 1592. Seit zweihundert Jahren herrscht Frieden im Königreich Joseon. Gelehrte streiten am Hof über Rangfolgen und Zeremonien, die Festungen verfallen. Nur der Befehlshaber der Flotte von Jeolla, Yi Sun-sin, lässt Kanonen gießen, Seeleute drillen und ein seltsames Schiff bauen: gedeckt wie der Rücken einer Schildkröte, mit Eisenspitzen auf dem Dach und einem Drachenkopf, aus dem Rauch quillt. Am dreizehnten Tag des vierten Monats erscheinen vor Busan über siebenhundert japanische Schiffe. Busan fällt am ersten Tag. Zwanzig Tage später zieht Konishi Yukinaga in Hanseong ein, der König flieht nach Norden. Das Land steht offen. Nur der Südwesten, die Kornkammer Jeolla, ist noch unberührt. Von dort soll der Widerstand ausgehen.",
+  "neu": "Korea lebt lange im Frieden. Die Festungen verfallen. Nur Admiral Yi Sun-sin rüstet seine Flotte. Er baut ein Schildkrötenschiff. Dann erscheinen japanische Schiffe vor Busan. Die Hauptstadt fällt und der König flieht. Allein der Südwesten ist noch frei."
+ },
+ {
+  "id": "kublai_intro",
+  "alt": "Kaiping, Frühjahr 1260. Möngke, der Großkhan der Mongolen, ist vor den Mauern einer chinesischen Festung gestorben. Seine Brüder streiten um das Erbe. In Karakorum, der alten Hauptstadt in der Steppe, lässt sich Ariq Böke zum Großkhan ausrufen. Hier, am Rand der chinesischen Ebene, tut es Kublai. Er hat chinesische Berater, liest die Klassiker in Übersetzung und weiß: Man kann ein Reich vom Pferd aus erobern, aber nicht vom Pferd aus regieren. Im Süden wartet das Reich der Song, das reichste Land der Welt, mit Städten von einer Million Menschen. Zwei Großkhane kann es nicht geben. Ariq Böke hat die alten Familien der Steppe hinter sich, Kublai das Getreide und die Werkstätten Nordchinas. Wer Karakorum hält, hält das Herz des Reiches.",
+  "neu": "Der Großkhan Möngke ist tot. Zwei Brüder beanspruchen sein Erbe. Ariq Böke hat die alten Familien der Steppe hinter sich. Kublai hat Nordchinas Getreide und Werkstätten. Im Süden wartet das reiche Song-Reich. Zwei Großkhane kann es nicht geben."
+ },
+ {
+  "id": "zhenghe_intro",
+  "alt": "Nanjing, im Jahr 1405. Kaiser Yongle hat den Thron seinem Neffen entrissen, und die Welt soll erfahren, dass der Himmelssohn wieder mächtig ist. In den Werften am Jangtse entstehen Schiffe mit neun Masten, so groß, dass ein Dorf darauf Platz hätte. Ihr Befehlshaber ist Zheng He, ein Muslim aus Yunnan, der als Junge gefangen und als Diener an den Hof gebracht wurde. Er soll keine Länder erobern. Er soll Seide und Porzellan verschenken, Tribut empfangen und Gesandte aus fernen Häfen nach China holen. Die Flotte wartet auf den Monsun. Am Ufer des Jangtse, vor den Toren von Nanjing, arbeiten Tausende Zimmerleute an den Schatzschiffen. Holz kommt aus den Wäldern des Südens, Segeltuch aus den Webereien von Jiangnan. Bevor die Flotte auslaufen kann, braucht der Hafen größere Docks.",
+  "neu": "Kaiser Yongle entreißt seinem Neffen den Thron. Nun soll die Welt seine Macht sehen. Am Jangtse entstehen riesige Schiffe. Zheng He führt die Flotte. Er soll nichts erobern, sondern Gesandte holen. Doch zuerst braucht der Hafen größere Docks."
+ },
+ {
+  "id": "naresuan_intro",
+  "alt": "Ayutthaya, im Jahr 1584. Seit fünfzehn Jahren ist das Königreich Siam ein Vasall der Könige von Pegu in Birma. Der junge Prinz Naresuan wuchs als Geisel an ihrem Hof auf. Er hat dort gelernt, wie ihre Heere kämpfen. Nun ist er zurück, und die Birmanen verlangen, dass er mit seinen Truppen zu ihnen stößt. Stattdessen gießt Naresuan in Kraeng Wasser aus einer goldenen Schale auf die Erde: Siam erklärt sich frei. Die Unabhängigkeit ist ausgerufen. Aus Pegu werden Heere kommen, um Ayutthaya zurückzuholen. Die Stadt liegt auf einer Insel zwischen Flüssen, und in der Regenzeit steht das Land ringsum unter Wasser. Ayutthaya muss sechs Runden standhalten.",
+  "neu": "Siam ist ein Vasall von Birma. Prinz Naresuan wächst dort als Geisel auf. Nun gießt er Wasser aus goldener Schale auf die Erde. Siam ist frei. Die Heere aus Pegu kommen bald. Ayutthaya muss standhalten."
+ },
+ {
+  "id": "haudenosaunee_intro",
+  "alt": "Südlich der großen Seen, zwischen dem Fluss der Mohawk und dem Land am Eriesee, leben fünf Nationen: Mohawk, Oneida, Onondaga, Cayuga und Seneca. Sie sprechen verwandte Sprachen und wohnen in Langhäusern aus Ulmenrinde, umgeben von Feldern mit Mais, Bohnen und Kürbis. Doch sie sind tief zerstritten. Auf jeden Toten folgt eine Rache, auf jede Rache ein neuer Toter. Die Überlieferung erzählt von einem Fremden, der in einem Kanu aus weißem Stein über den See kam. Man nennt ihn den Friedensstifter. Er findet einen Gefährten: Hiawatha, einen Mann der Onondaga, dessen Töchter in diesen Fehden gestorben sind. Gemeinsam wollen sie die fünf Nationen unter ein Gesetz bringen, das Große Gesetz des Friedens. Nicht ein König soll herrschen, sondern ein Rat. Und die Clanmütter, die ältesten Frauen jeder Familie, wählen die Männer, die in diesem Rat sitzen. Der Friedensstifter und Hiawatha gehen zuerst zu den Mohawk. Sie halten an, bevor sie das Dorf betreten, und warten am Waldrand, bis man sie einlädt. Die Mohawk nehmen die Botschaft an. Nun soll die nächste Nation folgen: die Oneida, deren Dörfer östlich des Oneida-Sees liegen.",
+  "neu": "Fünf Nationen südlich der großen Seen sind tief zerstritten. Auf jede Rache folgt eine neue. Der Friedensstifter und Hiawatha wollen sie vereinen. Ein Rat soll herrschen, gewählt von den Clanmüttern. Die Mohawk nehmen an. Nun folgen die Oneida."
+ }
+]
