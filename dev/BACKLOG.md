@@ -68,6 +68,7 @@
 - Besondere Orte: Flut, abziehendes Lager, Vorhof als Falle: Ideen aus der Recherche zu Südostasien, der Steppe und China.
 
 ## Zuletzt erledigt
+- **v473 (erledigt):** Rüstungen mit Tiefe, Gefallene, Animationsprüfstand
 - **v472 (erledigt):** Schnellerer Start, Probe Bewegung online
 - **v471 (erledigt):** Personen: wichtige Leute mit Wunsch, Makel und Gedächtnis
 - **v470 (erledigt):** Neuzeit-Häuser, Kornfelder, Kulturen, Höhenburg, Stände
