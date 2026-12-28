@@ -76,6 +76,7 @@ async function arbeiter(){const p=await br.newPage({viewport:{width:320,height:2
       const rot=(x,z)=>f.hang?[ox+x*Math.cos(dir)+z*Math.sin(dir),oz-x*Math.sin(dir)+z*Math.cos(dir)]:[x,z];
       const mk=(sd,o,x,z)=>{const[px,pz]=rot(x,z);return Object.assign({s:sd,epoche:0,x:px,z:pz},o);};
       const e=[mk(0,f.a,0,0),mk(1,f.b,f.x,f.schuss?200:f.z)];if(f.zwei)e.push(mk(1,f.b,f.x2!=null?f.x2:f.x+25,f.z2!=null?f.z2:f.z));
+      if(f.gleich&&f.dreh&&!process.env.FREI)e.push(mk(1,{volk:'rom',kultur:'latein',rolle:'sword',mann:60},-0+Math.sin(f.dreh)*55,Math.cos(f.dreh)*55));   // ein Gegner steht vor der Front und bindet sie; FREI=1: allein (sie darf sich zuwenden)
       e.push(mk(0,{volk:'rom',kultur:'latein',rolle:'sword',mann:60},-190,-150),mk(1,{volk:'rom',kultur:'latein',rolle:'sword',mann:60},190,150));
       await S.gefecht({id:f.k+s,n:'M',seiten:['A','B'],text:'',umgebung:'keine',einheiten:e});S.kiSeiten(false,!!f.peltast);const U=S.units,A=U[0],B=U[1];U.forEach(u=>S.haltung(u.i,'halten'));
       const ziel=Math.atan2(B.cx-A.cx,B.cz-A.cz);A.f=f.x===0&&f.z<0?ziel+Math.PI:f.x&&!f.z?0:Math.abs(f.x)>20?dir:f.hang?dir:0;B.f=Math.atan2(A.cx-B.cx,A.cz-B.cz);if(f.gleich)A.f=ziel+f.dreh;
