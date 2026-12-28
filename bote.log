@@ -1,0 +1,9 @@
+PASS Vier Marken, Rest in einer Zeile  {"da":true,"n":4,"t":"Latium: Ein Aufstand droht, die Ordnung ist sehr niedrigDen Heeren fehlt GetreideDie Gelehrten haben die Straßenbaukunst erforschtRoma: Der Markt ist fertigSonst geschah: 2 Meldungen✕","r":[0,0,0,0],"bild":["url(\"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAA","url(\"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAA","url(\"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAA","url(\"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAA"]}
+PASS Jede Marke hat ein Bild  ["url(\"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAA","url(\"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAA","url(\"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAA","url(\"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAA"]
+FAIL Bilder geladen  ["url(\"data:image/gif;base64,R0l","url(\"data:image/gif;base64,R0l","url(\"data:image/gif;base64,R0l","url(\"data:image/gif;base64,R0l"]
+PASS Antippen springt zum Ort  {"sel":0,"c":0,"g":true}
+PASS „Alles“ öffnet die Liste  {"m":true,"b":false,"t":"✕\nBericht\n\nRunde 6 · 300 v. Chr.\n\nundefined n. Chr.\nLatium: "}
+PASS Acht Runden, kein Berichtsfenster  ["R7 -","✕ ERZFEIND Karthago  Suffet von Karthago","Überblick Regionen Ziele Bedrohungen Erz","R8 -","Ereignis  Das Kind mit dem Siegelring  2","R9 Bote 3","R10 Bote 1","Historisches Ereignis  Olympische Spiele","✕ Der Keltensturm Vorzeichen Ausbruch Na","✕ Der Keltensturm Vorzeichen Ausbruch Na","✕ Der Keltensturm Vorzeichen Ausbruch Na","R11 Bote 2","✕ Kimbern und Teutonen  Kunde aus der Fe","✕ Eine Gesandtschaft  Syrakus · Beziehun","R12 -","R13 -","R14 -"]
+PASS keine Fehler  []
+6/7
+ENDE 1 nach 90 s
