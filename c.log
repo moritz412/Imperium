@@ -1,0 +1,19 @@
+Konsole Error: Kern geändert, Stelle fehlt: #ifdef USE_INSTANCING_COLOR
+vColor=instanceColor;
+
+    at r (http://localhost:8772/dev/proto/probe_motor.js:9:43)
+    at ruhig (http://localhost:8772/dev/proto/probe_motor.js:15:3)
+    at Object.start (http://localhost:8772/dev/proto/probe_motor.js:28:30)
+    at a
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.waitForFunction: Timeout 180000ms exceeded.
+    at auf (/home/runner/work/Imperium/Imperium/dev/tests/probe_bewegung_t.js:10:113)
+    at async /home/runner/work/Imperium/Imperium/dev/tests/probe_bewegung_t.js:24:5 {
+  name: 'TimeoutError'
+}
+
+Node.js v22.23.5
+ENDE 1 nach 187 s
