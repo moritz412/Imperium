@@ -25,7 +25,7 @@ const E=(s,rolle,epoche,x,z,o)=>Object.assign({s,volk:'rom',kultur:'latein',roll
  const fr=await p.evaluate(async e=>{await stelle(e,[1,1]);const S=SCHLACHT;S.start();S.rechne(12,1/20);let m=0,n=0;for(let t=0;t<25;t++){S.rechne(1,1/20);for(const u of S.units)for(const id of u.occ)if(id>=0){n++;m+=S._enge(id);}}return m/n;},[E(0,'sword',0,0,-14),E(1,'sword',0,0,14)]);
  ok('Enge: im Kessel deutlich dichter als in der offenen Linie',r.mittel>fr*2&&fr<.15,{kessel:r,linie:fr});await p.close();
  // Regen
- p=await neu('&gel=plain&acker=0&wald=0&wetter=regen');const re=await p.evaluate(async e=>{await stelle(e,[0,0]);const w=SCHLACHT.units[1].def.walk;SCHLACHT.start();return Object.assign(serie(1,'',90),{w});},kan);ok('Regen: keine Abpraller, Schritt langsamer',re.abprall===0&&Math.abs(re.w/1.35-.9)<.08,re);await p.close();
+ p=await neu('&gel=plain&acker=0&wald=0&wetter=regen&tempo=zuegig');const re=await p.evaluate(async e=>{await stelle(e,[0,0]);const w=SCHLACHT.units[1].def.walk;SCHLACHT.start();return Object.assign(serie(1,'',90),{w});},kan);ok('Regen: keine Abpraller, Schritt langsamer',re.abprall===0&&Math.abs(re.w/1.35-.9)<.08,re);await p.close();
  // Wald
  p=await neu('&gel=rough&form=ebene&wald=1&acker=0&saat=3');
  const W=await p.evaluate(()=>{const S=SCHLACHT;let b=null,f=null;for(let x=-180;x<=180;x+=4)for(let z=-85;z<=130;z+=4){let m=0,o=1;for(let a=-8;a<=8;a+=4)for(let c=-6;c<=6;c+=4){const w=S.wald(x+a,z+c);m+=w;o=Math.min(o,w);}if(!b||o>b[2])b=[x,z,o];if(m===0&&!f&&Math.abs(x)<100)f=[x,z];}return{b,f};});
