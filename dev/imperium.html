@@ -26596,7 +26596,9 @@ const RIVERS_DEF=[[[11.95,43.88],[12.2,44.0],[12.42,44.15]],[[26.5,-17.8],[28.8,
 // ---------- Gelände im Kampagnen-Stil: Höhen, gemalte Textur, Provinzgrenzen im Shader ----------
 // Jeder Schauplatz (Alte Welt, Indien, Amerika) ist eine eigene Kachelfläche mit eigenen Rastern und Texturen.
 const sstep=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
-function vnoise(x,y){const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,h=(a,b)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-Math.floor(s);},u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf),a=h(xi,yi),b=h(xi+1,yi),c=h(xi,yi+1),d=h(xi+1,yi+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v;}
+const VNA=new Float64Array(16384).fill(NaN),VNB=new Float64Array(16384),VNW=new Float64Array(16384);   // Gitterwerte merken: Nachbarpunkte teilen sich dieselben Ecken
+function vnEcke(a,b){const i=(Math.imul(a|0,73856093)^Math.imul(b|0,19349663))&16383;if(VNA[i]===a&&VNB[i]===b)return VNW[i];const s=Math.sin(a*127.1+b*311.7)*43758.5453;VNA[i]=a;VNB[i]=b;return VNW[i]=s-Math.floor(s);}
+function vnoise(x,y){const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,h=vnEcke,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf),a=h(xi,yi),b=h(xi+1,yi),c=h(xi,yi+1),d=h(xi+1,yi+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v;}
 function fbm(x,y,o){let s=0,a=0.5,f=1;for(let i=0;i<o;i++){s+=a*vnoise(x*f,y*f);f*=2.03;a*=0.5;}return s/(1-Math.pow(0.5,o));}
 function blurGrid(a,w,h,n){let src=Float32Array.from(a);const tmp=new Float32Array(w*h);
   for(let p=0;p<n;p++){
@@ -27770,7 +27772,8 @@ function vegBBMesh(all){// all: [x,z,h,nadel,scale], Art in p.art
   return n;}
 // Waldboden und Schlagschatten in die Bodenkarte malen (einmalig): dunkler Unterwuchs unter Hainen, Schatten nach Osten (Sonne von Westen)
 function vegGround(all){for(const Wd of WORLDS){if(!Wd.texc)continue;const g=Wd.texc.getContext('2d'),kx=Wd.texc.width/Wd.MW,kz=Wd.texc.height/Wd.MH;let n=0;
-  const fleck=(x,z,rx,rz,col)=>{g.setTransform(rx*kx,0,0,rz*kz,(x-Wd.X0)*kx,(z-Wd.Z0)*kz);const gr=g.createRadialGradient(0,0,0,0,0,1);gr.addColorStop(0,col);gr.addColorStop(0.55,col);gr.addColorStop(1,col.replace(/[\d.]+\)$/,'0)'));g.fillStyle=gr;g.fillRect(-1,-1,2,2);};
+  const VL={},fleck=(x,z,rx,rz,col)=>{g.setTransform(rx*kx,0,0,rz*kz,(x-Wd.X0)*kx,(z-Wd.Z0)*kz);let gr=VL[col];if(!gr){gr=VL[col]=g.createRadialGradient(0,0,0,0,0,1);gr.addColorStop(0,col);gr.addColorStop(0.55,col);gr.addColorStop(1,col.replace(/[\d.]+\)$/,'0)'));}   // ein Verlauf je Farbe: einzeln angelegt kostete das ein Fünftel des Starts
+    g.fillStyle=gr;g.fillRect(-1,-1,2,2);};
   g.save();
   for(const p of all){const x=p[0],z=p[1];if(x<Wd.X0||x>=Wd.X0+Wd.MW||z<Wd.Z0||z>=Wd.Z0+Wd.MH)continue;const a=p.art;n++;
     if(a.startsWith('hain')){fleck(x,z,0.15,0.12,'rgba(58,72,40,0.26)');fleck(x+0.04,z-0.02,0.12,0.09,'rgba(34,42,28,0.12)');}
