@@ -1,0 +1,64 @@
+EP 0 ["rom",{"jahr":-300,"ep":0,"gun":false,"tech":0,"t":{"Hastati":2,"Triarii":2},"unit":"{\"r\":\"sword\",\"men\":120,\"xp\":0,\"wpn\":0,\"arm\":0,\"tier\":0,\"ep\":0}"}]
+EP 0 ["karthago",{"jahr":-300,"ep":0,"gun":false,"tech":0,"t":{"Libysche Speerträger":2,"Iberische Krieger":1,"Numidische Reiter":1,"Balearische Schleuderer":1},"unit":"{\"r\":\"spear\",\"men\":120,\"xp\":0,\"wpn\":0,\"arm\":0,\"tier\":0,\"ep\":0}"}]
+EP 0 ["arverner",{"jahr":-300,"ep":0,"gun":false,"tech":0,"t":{"Schwertkämpfer":2,"Speerkrieger":2},"unit":"{\"r\":\"sword\",\"men\":120,\"xp\":0,\"wpn\":0,\"arm\":0,\"tier\":0,\"ep\":0}"}]
+EP 0 ["aksum",{"jahr":-300,"ep":0,"gun":false,"tech":0,"t":{"Miliz":1,"Schützen":1},"unit":"{\"r\":\"spear\",\"men\":120,\"xp\":0,\"wpn\":0,\"arm\":0,\"tier\":0,\"ep\":0}"}]
+EP 0 ["qin",{"jahr":-300,"ep":0,"gun":false,"tech":0,"t":{"Ji-Hellebardiere":1,"Armbrustschützen":2,"Qin-Schwertkämpfer":1,"Streitwagen":1},"unit":"{\"r\":\"spear\",\"men\":120,\"xp\":0,\"wpn\":0,\"arm\":0,\"tier\":0,\"ep\":0}"}]
+EP 1 ["rom",{"jahr":418,"ep":1,"gun":false,"tech":24,"t":{"Speerträger":12,"Kettenhemdkrieger":6,"Bogenschützen":6,"Panzerreiter":1},"unit":"{\"r\":\"spear\",\"men\":120,\"xp\":0,\"wpn\":0,\"arm\":0,\"tier\":0,\"ep\":1}"}]
+EP 1 ["bithynien",{"jahr":418,"ep":1,"gun":false,"tech":23,"t":{"Skutatoi":12,"Thematen-Fußvolk":6,"Toxotai":6,"Kataphrakten":1},"unit":"{\"r\":\"spear\",\"men\":120,\"xp\":0,\"wpn\":0,\"arm\":0,\"tier\":0,\"ep\":1}"}]
+EP 1 ["seleukiden",{"jahr":418,"ep":1,"gun":false,"tech":23,"t":{"Paighan-Fußvolk":10,"Dailamiten":5,"Kamandaran":5,"Asawaran":1},"unit":"{\"r\":\"spear\",\"men\":120,\"xp\":0,\"wpn\":0,\"arm\":0,\"tier\":0,\"ep\":1}"}]
+EP 1 ["jin_s",{"jahr":418,"ep":1,"gun":false,"tech":23,"t":{"Beifu-Soldaten":6,"Dao-Kämpfer":3,"Armbrustschützen":3,"Panzerreiter":1},"unit":"{\"r\":\"spear\",\"men\":120,\"xp\":0,\"wpn\":0,\"arm\":0,\"tier\":0,\"ep\":1}"}]
+EP 1 ["briten",{"jahr":418,"ep":1,"gun":false,"tech":23,"t":{"Speerträger":4,"Kettenhemdkrieger":2,"Bogenschützen":2,"Panzerreiter":1},"unit":"{\"r\":\"spear\",\"men\":120,\"xp\":0,\"wpn\":0,\"arm\":0,\"tier\":0,\"ep\":1}"}]
+EP 1 ["makedonien",{"jahr":418,"ep":1,"gun":false,"tech":23,"t":{"Lanzenkrieger":4,"Säbelkrieger":2,"Bogenschützen":2,"Steppenreiter":1},"unit":"{\"r\":\"spear\",\"men\":120,\"xp\":0,\"wpn\":0,\"arm\":0,\"tier\":0,\"ep\":1}"}]
+EP 1 ["aksum",{"jahr":418,"ep":1,"gun":false,"tech":24,"t":{"Speerkrieger":4,"Schwertkrieger":2,"Bogenschützen":2,"Reiterkrieger":1},"unit":"{\"r\":\"spear\",\"men\":120,\"xp\":0,\"wpn\":0,\"arm\":0,\"tier\":0,\"ep\":1}"}]
+EP 1 ["odrysen",{"jahr":418,"ep":1,"gun":false,"tech":23,"t":{"Speerträger":2,"Kettenhemdkrieger":1,"Bogenschützen":1,"Panzerreiter":1},"unit":"{\"r\":\"spear\",\"men\":120,\"xp\":0,\"wpn\":0,\"arm\":0,\"tier\":0,\"ep\":1}"}]
+EP 2 ["bithynien",{"jahr":922,"ep":2,"gun":false,"tech":44,"t":{"Skutatoi":12,"Thematen-Fußvolk":6,"Toxotai":6,"Kataphrakten":1},"unit":"{\"r\":\"spear\",\"men\":120,\"xp\":0,\"wpn\":0,\"arm\":0,\"tier\":0,\"ep\":2}"}]
+EP 2 ["buganda",{"jahr":922,"ep":2,"gun":false,"tech":45,"t":{"Stadtmiliz":12,"Schwertkämpfer":6,"Bogenschützen":6,"Faris-Reiter":1},"unit":"{\"r\":\"spear\",\"men\":120,\"xp\":0,\"wpn\":0,\"arm\":0,\"tier\":0,\"ep\":2}"}]
+EP 2 ["belger",{"jahr":922,"ep":2,"gun":false,"tech":43,"t":{"Lanzenknechte":8,"Schwertknechte":4,"Fußschützen":4,"Lehnsreiter":1},"unit":"{\"r\":\"spear\",\"men\":120,\"xp\":0,\"wpn\":0,\"arm\":0,\"tier\":0,\"ep\":2}"}]
+EP 2 ["sparta",{"jahr":922,"ep":2,"gun":false,"tech":43,"t":{"Lanzenknechte":6,"Schwertknechte":3,"Fußschützen":3,"Lehnsreiter":1},"unit":"{\"r\":\"spear\",\"men\":120,\"xp\":0,\"wpn\":0,\"arm\":0,\"tier\":0,\"ep\":2}"}]
+EP 2 ["germanen",{"jahr":922,"ep":2,"gun":false,"tech":43,"t":{"Lanzenknechte":6,"Schwertknechte":3,"Fußschützen":3,"Lehnsreiter":1},"unit":"{\"r\":\"spear\",\"men\":120,\"xp\":0,\"wpn\":0,\"arm\":0,\"tier\":0,\"ep\":2}"}]
+EP 2 ["dakier",{"jahr":922,"ep":2,"gun":false,"tech":43,"t":{"Lanzenknechte":4,"Schwertknechte":2,"Fußschützen":2,"Lehnsreiter":1},"unit":"{\"r\":\"spear\",\"men\":120,\"xp\":0,\"wpn\":0,\"arm\":0,\"tier\":0,\"ep\":2}"}]
+EP 2 ["ptolemaeer",{"jahr":922,"ep":2,"gun":false,"tech":45,"t":{"Stadtmiliz":4,"Schwertkämpfer":2,"Bogenschützen":2,"Faris-Reiter":1},"unit":"{\"r\":\"spear\",\"men\":120,\"xp\":0,\"wpn\":0,\"arm\":0,\"tier\":0,\"ep\":2}"}]
+EP 2 ["slawen",{"jahr":922,"ep":2,"gun":false,"tech":43,"t":{"Lanzenknechte":4,"Schwertknechte":2,"Fußschützen":2,"Lehnsreiter":1},"unit":"{\"r\":\"spear\",\"men\":120,\"xp\":0,\"wpn\":0,\"arm\":0,\"tier\":0,\"ep\":2}"}]
+EP 3 ["osmanen",{"jahr":1510,"ep":3,"gun":false,"tech":71,"t":{"Lanzenkrieger":12,"Bogenschützen":6,"Yaya-Fußkämpfer":6,"Timarioten":6,"Kanonen":1},"unit":"{\"r\":\"spear\",\"men\":120,\"xp\":0,\"wpn\":0,\"arm\":0,\"tier\":0,\"ep\":3}"}]
+EP 3 ["belger",{"jahr":1510,"ep":3,"gun":false,"tech":65,"t":{"Spießknechte":12,"Musketiere":6,"Degenfechter":6,"Pistolenreiter":6,"Kanonen":1},"unit":"{\"r\":\"spear\",\"men\":120,\"xp\":0,\"wpn\":0,\"arm\":0,\"tier\":0,\"ep\":3}"}]
+EP 3 ["seleukiden",{"jahr":1510,"ep":3,"gun":false,"tech":68,"t":{"Lanzenträger":10,"Tufangchi":5,"Ghulam-Fußvolk":5,"Qizilbasch-Reiter":5,"Kanonen":1},"unit":"{\"r\":\"spear\",\"men\":120,\"xp\":0,\"wpn\":0,\"arm\":0,\"tier\":0,\"ep\":3}"}]
+EP 3 ["ptolemaeer",{"jahr":1510,"ep":3,"gun":false,"tech":68,"t":{"Lanzenträger":8,"Musketenschützen":4,"Säbelfechter":4,"Reiterei":4,"Kanonen":1},"unit":"{\"r\":\"spear\",\"men\":120,\"xp\":0,\"wpn\":0,\"arm\":0,\"tier\":0,\"ep\":3}"}]
+EP 3 ["keltiberer",{"jahr":1510,"ep":3,"gun":false,"tech":66,"t":{"Spießknechte":6,"Musketiere":3,"Degenfechter":3,"Pistolenreiter":3,"Kanonen":1},"unit":"{\"r\":\"spear\",\"men\":120,\"xp\":0,\"wpn\":0,\"arm\":0,\"tier\":0,\"ep\":3}"}]
+EP 3 ["ming",{"jahr":1510,"ep":3,"gun":false,"tech":69,"t":{"Langspeer-Infanterie":6,"Ming-Musketiere":3,"Dao-Kämpfer":3,"Reiterei":3,"Fo-lang-ji-Kanonen":1},"unit":"{\"r\":\"spear\",\"men\":120,\"xp\":0,\"wpn\":0,\"arm\":0,\"tier\":0,\"ep\":3}"}]
+EP 3 ["iberer",{"jahr":1510,"ep":3,"gun":false,"tech":66,"t":{"Tercio-Pikeniere":6,"Musketiere":3,"Degenfechter":3,"Pistolenreiter":3,"Kanonen":1},"unit":"{\"r\":\"spear\",\"men\":120,\"xp\":0,\"wpn\":0,\"arm\":0,\"tier\":0,\"ep\":3}"}]
+EP 3 ["pontus",{"jahr":1510,"ep":3,"gun":false,"tech":65,"t":{"Spießknechte":4,"Strelizen":2,"Degenfechter":2,"Pistolenreiter":2,"Kanonen":1},"unit":"{\"r\":\"spear\",\"men\":120,\"xp\":0,\"wpn\":0,\"arm\":0,\"tier\":0,\"ep\":3}"}]
+EP 4 ["osmanen",{"jahr":1792,"ep":4,"gun":false,"tech":89,"t":{"Lanzenkrieger":12,"Schützen":12,"Timarioten":6,"Kanonen":1},"unit":"{\"r\":\"spear\",\"men\":120,\"xp\":0,\"wpn\":0,\"arm\":0,\"tier\":0,\"ep\":4}"}]
+EP 4 ["slawen",{"jahr":1792,"ep":4,"gun":false,"tech":85,"t":{"Füsiliere":12,"Linieninfanterie":12,"Kosaken":6,"Feldartillerie":1},"unit":"{\"r\":\"spear\",\"men\":120,\"xp\":0,\"wpn\":0,\"arm\":0,\"tier\":0,\"ep\":4}"}]
+EP 4 ["belger",{"jahr":1792,"ep":4,"gun":false,"tech":85,"t":{"Füsiliere":10,"Linieninfanterie":10,"Linienkavallerie":5,"Feldartillerie":1},"unit":"{\"r\":\"spear\",\"men\":120,\"xp\":0,\"wpn\":0,\"arm\":0,\"tier\":0,\"ep\":4}"}]
+EP 4 ["zhao",{"jahr":1792,"ep":4,"gun":false,"tech":89,"t":{"Grünes Banner":10,"Musketenschützen":10,"Bannerreiter":5,"Kanonen":1},"unit":"{\"r\":\"spear\",\"men\":120,\"xp\":0,\"wpn\":0,\"arm\":0,\"tier\":0,\"ep\":4}"}]
+EP 4 ["briten",{"jahr":1792,"ep":4,"gun":false,"tech":85,"t":{"Füsiliere":10,"Rotröcke":10,"Linienkavallerie":5,"Feldartillerie":1},"unit":"{\"r\":\"spear\",\"men\":120,\"xp\":0,\"wpn\":0,\"arm\":0,\"tier\":0,\"ep\":4}"}]
+EP 4 ["iberer",{"jahr":1792,"ep":4,"gun":false,"tech":86,"t":{"Füsiliere":8,"Linieninfanterie":8,"Linienkavallerie":4,"Feldartillerie":1},"unit":"{\"r\":\"spear\",\"men\":120,\"xp\":0,\"wpn\":0,\"arm\":0,\"tier\":0,\"ep\":4}"}]
+EP 4 ["azteken",{"jahr":1792,"ep":4,"gun":false,"tech":86,"t":{"Füsiliere":6,"Linieninfanterie":6,"Linienkavallerie":3,"Feldartillerie":1},"unit":"{\"r\":\"spear\",\"men\":120,\"xp\":0,\"wpn\":0,\"arm\":0,\"tier\":0,\"ep\":4}"}]
+EP 4 ["massilia",{"jahr":1792,"ep":4,"gun":false,"tech":85,"t":{"Füsiliere":6,"Linieninfanterie":6,"Linienkavallerie":3,"Feldartillerie":1},"unit":"{\"r\":\"spear\",\"men\":120,\"xp\":0,\"wpn\":0,\"arm\":0,\"tier\":0,\"ep\":4}"}]
+VO caesar_intro  ANDERS
+VO caesar_k1 Akt I · Die Helvetier gleich
+VO caesar_k2 Akt I · Ariovist gleich
+VO caesar_k3 Akt I · Die Belger gleich
+VO - Akt I · Die Aduatuker ohne Aufnahme
+VO caesar_k4 Akt I · Die Veneter gleich
+VO caesar_k5 Akt II · Die Rheinbrücke gleich
+VO caesar_k6 Akt II · Britannien gleich
+VO - Akt III · Die Winterlager ohne Aufnahme
+VO caesar_k7 Akt III · Vercingetorix gleich
+VO caesar_k8 Akt III · Alesia gleich
+VO caesar_k9 Akt IV · Der Rubikon gleich
+VO caesar_k10 Akt IV · Bürgerkrieg gleich
+VO caesar_ende  gleich
+VO hannibal_intro  ANDERS
+VO hannibal_k1 Akt I · Sagunt gleich
+VO hannibal_k2 Akt I · Über Ebro und Pyrenäen gleich
+VO hannibal_k3 Akt I · Die Rhone gleich
+VO hannibal_k4 Akt II · Der Pass gleich
+VO hannibal_k5 Akt II · Freunde in der Poebene gleich
+VO hannibal_k6 Akt II · Trebia und Trasimenischer See gleich
+VO hannibal_k7 Akt III · Cannae gleich
+VO hannibal_k8 Akt III · Capua gleich
+VO hannibal_k9 Akt IV · Nachschub gleich
+VO hannibal_k10 Akt IV · Rom oder Zama gleich
+VO hannibal_ende  gleich
+ENDE 0 nach 82 s
