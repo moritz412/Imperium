@@ -8536,7 +8536,7 @@ function umlandTyp(o){const{ep,art,stil,klima,flora}=o;
 /* je Kulturraum: am Weg [Art, Gewicht], in der Fläche [Art, Anzahl große Stadt] */
 const LAND={
   neuzeit:{weg:[['haus',5],['garten',2],['scheune',2],['wirtshaus',1]],flaeche:[['landhaus',3],['muehle',3],['feld',10],['obst',4],['heu',5],['scheune',3]]},
-  orient:{weg:[['lehmhaus',5],['palmgarten',2],['gehoeft',2],['obstgarten',1]],flaeche:[['palmgarten',4],['obstgarten',3],['friedhof',2],['ofen',2],['gehoeft',3],['brunnen',2],['feld',4]]},
+  orient:{weg:[['lehmhaus',5],['palmgarten',2],['gehoeft',2],['obstgarten',1]],flaeche:[['palmgarten',4],['obstgarten',3],['friedhof',2],['ofen',2],['gehoeft',3],['brunnen',1],['feld',3]]},
   china:{weg:[['hof',5],['garten',2],['speicher',1],['bambus',1]],flaeche:[['reis',12],['feld',3],['hof',3],['speicher',3],['bambus',5],['schrein',1]]},
   japan:{weg:[['hof',5],['garten',2],['speicher',1],['bambus',1]],flaeche:[['reis',12],['hof',3],['speicher',3],['bambus',5],['schrein',2],['feld',2]]},
   suedost:{weg:[['pfahlhaus',5],['garten',1],['speicher',1],['palmen',2]],flaeche:[['reis',10],['pfahlhaus',4],['speicher',2],['palmen',6],['obst',2]]},
@@ -8607,9 +8607,11 @@ function malen(L,B){const{ort,lage,quader,vier,satteldach,walmdach,schweif,rundu
     for(const v of[-.74,.74])for(let i=0;i<8;i++){const a=i/8*6.283,b=(i+1)/8*6.283;vier(P(Math.cos(a)*.4,v,.58+Math.sin(a)*.4),P(Math.cos(b)*.4,v,.58+Math.sin(b)*.4),P(Math.cos(b)*.58,v,.58+Math.sin(b)*.58),P(Math.cos(a)*.58,v,.58+Math.sin(a)*.58),15,mal(holzf,.7));}
     vier(P(1.1,.1,.6),P(2.7,.1,.05),P(2.7,-.1,.05),P(1.1,-.1,.6),15,holzf);};
   const heuh=(x,zz,r)=>{const y=g(x,zz);rundum(x,zz,9,[[r*.85,y-.2],[r,y+r*.55],[r*.72,y+r*1.15],[0,y+r*1.75]],11,mal(stroh,zw(.85,1.05)));quader(x,y,zz,.1,y+r*2.2,.1,15,15,15,holzf);};
-  /* Saat: dichte, schwankende Halmreihen mit ungleichen Enden, folgen dem Gelände. Im Schnee nur Stoppeln. */
-  const saat=(b,t,c,h,reihen,luecke=.06)=>{const n=reihen||Math.round(t/1.1);for(let i=0;i<n;i++){const Q=-t/2+(i+.5)*t/n,a0=-b/2+zw(0,2.4),a1=b/2-zw(0,3);let q0=Q+zw(-.2,.2),h0=h*zw(.6,1.15),u=a0;while(u<a1-.6){const e=Math.min(a1,u+zw(3,4.6)),q1=Q+zw(-.25,.25),h1=h*zw(.6,1.15);
-        if(z()>=luecke){const m=mal(c,zw(.66,.84)),ya=g(u,q0),yb=g(e,q1),hh=kahl?.12:1;vier([u,ya+.02,q0+.62],[e,yb+.02,q1+.62],[e,yb+h1*hh,q1+.06],[u,ya+h0*hh,q0+.06],11,m,[z()*.4,0,z()*.4+.55,.35],1.25);vier([u,ya+h0*hh,q0+.06],[e,yb+h1*hh,q1+.06],[e,yb+.02,q1-.5],[u,ya+.02,q0-.5],11,mal(m,.86),[z()*.4,.3,z()*.4+.55,.65],1.2);}q0=q1;h0=h1;u=e;}}};
+  /* Saat: geschlossener Bestand mit leicht welliger Oberfläche und ungleichem Rand, folgt dem Gelände. Im Schnee nur Stoppeln. */
+  const saat=(b,t,c,h)=>{const nx=Math.max(2,Math.round(b/4.5)),nq=Math.max(3,Math.round(t/2.4)),hh=(kahl?.12:1)*h*.4,P=[];
+    for(let i=0;i<=nq;i++){const R=[];for(let k=0;k<=nx;k++){const rand=i===0||i===nq||k===0||k===nx,u=-b/2+k*b/nx+zw(-.8,.8)*(rand?1.6:.6),q=-t/2+i*t/nq+zw(-.35,.35)*(rand?2.4:1);
+        R.push([u,g(u,q)+(rand?.03:hh*zw(.7,1.2)),q]);}P.push(R);}
+    for(let i=0;i<nq;i++){const m=mal(c,zw(.72,.82));for(let k=0;k<nx;k++){const u=z()*.3,v=.27+z()*.05;vier(P[i+1][k],P[i+1][k+1],P[i][k+1],P[i][k],11,mal(m,zw(.9,1.08)),[u,v,u+.7,v+.15],1.1);   /* Ausschnitt zwischen den Reetbaendern: Halme ohne Streifen */}}};
   const mais=(b,t)=>{if(kahl)return;for(let Q=-t/2+.8;Q<t/2;Q+=1.6)for(let u=-b/2+.8+zw(0,1);u<b/2-zw(0,1.5);u+=1.5){if(z()<.12)continue;const x=u+zw(-.3,.3),Z=Q+zw(-.3,.3),y=g(x,Z),h=zw(1.1,1.8),c=mal(wahl(GR),zw(1.1,1.4));for(const a of[zw(0,1),zw(1.8,2.8)]){const dx=Math.cos(a)*.42,dz=Math.sin(a)*.42;vier([x-dx*.3,y,Z-dz*.3],[x+dx*.3,y,Z+dz*.3],[x+dx,y+h*.8,Z+dz],[x-dx,y+h*.8,Z-dz],11,c,[.1,0,.5,.5],1.25);}quader(x,y+h*.72,Z,.07,y+h*1.12,.07,15,15,15,stroh);}};
   const gemuese=(b,t)=>{const n=Math.max(2,Math.floor(t/1.7));for(let i=0;i<n;i++){const Q=-t/2+(i+.5)*t/n;flach(-b/2,Q-.34,b/2,Q+.34,.1,mal(acker,.92),3,1);if(!kahl){const c=wahl(GR);for(let u=-b/2+.4;u<b/2-.2;u+=zw(.9,1.35))if(z()<.85){const y=g(u,Q),r=zw(.24,.4),h=zw(.3,.5),k=mal(c,zw(.95,1.35));vier([u-r,y,Q],[u+r,y,Q],[u+r*.6,y+h,Q],[u-r*.6,y+h,Q],11,k);vier([u,y,Q-r],[u,y,Q+r],[u,y+h,Q+r*.6],[u,y+h,Q-r*.6],11,mal(k,.85));}}}};
   const ART={
@@ -8633,7 +8635,7 @@ function malen(L,B){const{ort,lage,quader,vier,satteldach,walmdach,schweif,rundu
     palmen:()=>{for(let i=0;i<4;i++)palme(zw(-3,3),zw(-3,3),zw(4.5,8));},
     bambus:()=>bambus(0,0,3),
     obstgarten:v=>{hecke(12,10.5,'mauer',2,mal(v.k<.5?stein:lehm,.95),2.2);flach(-5.7,-5,5.7,5,.04,lin(146,138,86),4,4);for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)if(z()<.36)baum(z()<.7?'olive':'laub',i*3.6+zw(-.5,.5),j*3.2+zw(-.5,.5),zw(.34,.48));quader(4.2,g(4.2,-3.6),-3.6,2.6,g(4.2,-3.6)+2.4,2.2,3,12,12,lehm);},
-    friedhof:v=>{if(v.k<.6)hecke(16,13,'mauer',.85,mal(stein,.9),3);for(let i=-3;i<=3;i++)for(let j=-2;j<=2;j++){if(z()<.42)continue;const x=i*2+zw(-.4,.4),Q=j*2.3+zw(-.3,.3),y=g(x,Q),c=mal(stein,zw(.9,1.15));quader(x,y-.1,Q,.62,y+.24,1.5,12,12,12,mal(lehm,zw(.85,1.05)));quader(x,y-.1,Q-.86,.34,y+zw(.6,1.05),.14,16,16,16,c);if(z()<.3)quader(x,y-.1,Q+.82,.3,y+.5,.12,16,16,16,c);}
+    friedhof:v=>{if(v.k<.6)hecke(16,13,'mauer',.85,mal(stein,.9),3);for(let i=-3;i<=3;i++)for(let j=-2;j<=2;j++){if(z()<.5)continue;const x=i*2+zw(-.4,.4),Q=j*2.3+zw(-.3,.3),y=g(x,Q),c=mal(stein,zw(.9,1.15));quader(x,y-.1,Q,.62,y+.24,1.5,12,12,12,mal(lehm,zw(.85,1.05)));quader(x,y-.1,Q-.86,.34,y+zw(.6,1.05),.14,16,16,16,c);if(z()<.3)quader(x,y-.1,Q+.82,.3,y+.5,.12,16,16,16,c);}
       baum('olive',7,-5,.4);},
     ofen:()=>{const y=g(0,0);rundum(0,0,12,[[2.6,y-.4],[2.4,y+1.8],[1.9,y+3],[1,y+3.6],[.5,y+3.7],[.45,y+4.1]],12,lin(166,108,80),3);rundum(0,0,8,[[.45,y+4.1],[0,y+4.05]],16,dunkel);vier([-.6,y,2.64],[.6,y,2.64],[.45,y+1.2,2.56],[-.45,y+1.2,2.56],16,dunkel);
       for(let k=0;k<5;k++){const x=3.6+(k%2)*1.5,Q=-2.4+(k>>1)*2.1,Y=g(x,Q);quader(x,Y-.1,Q,1.2,Y+zw(.45,1.15),1.6,12,12,12,lin(188,124,90));}for(let k=0;k<8;k++){const x=-3.4-(k%2)*.8,Q=-2+(k>>1)*1.1,Y=g(x,Q);quader(x,Y,Q,.62,Y+.14,.9,16,16,16,lehm);}krug(2.8,2.6,1.2);},
