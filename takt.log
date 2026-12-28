@@ -1,0 +1,6 @@
+PASS Takt, Antwort erfüllen: höchstens eine Entscheidung je 10 Runden, Personen und Ketten zusammen  {"runden":120,"pe":6,"ke":6,"min":10,"max":6,"verschieden":12,"folge":"23:trunk_ant:2:e:0:treu 43:trunk1:1:e:0:treu 63:amt_mit:8:e:0:treu 83:ruhe_gov:5:e:0:treu 103:rach2:15:e:0:treu 123:bau1:16:e:0:treu","rival":0,"buch":["alter","alter","alter","alter","alter"],"err":[]}
+PASS Takt, Antwort vertrösten: höchstens eine Entscheidung je 10 Runden, Personen und Ketten zusammen  {"runden":120,"pe":6,"ke":6,"min":10,"max":6,"verschieden":12,"folge":"23:amt_rom:5:v:1: 43:geiz1:5:v:2:rival 63:riv1:5:v:2:rival 83:grau1:10:v:1: 103:ruhe1:16:v:1: 123:heir_bue:12:v:1:","rival":1,"buch":["alter","alter","alter"],"err":[]}
+PASS Takt, Antwort ablehnen: höchstens eine Entscheidung je 10 Runden, Personen und Ketten zusammen  {"runden":120,"pe":6,"ke":6,"min":10,"max":6,"verschieden":12,"folge":"23:amt_rom:4:a:0: 43:bau_ant:3:a:0: 63:schuld1:10:a:0: 83:zorn_gen:8:a:0: 103:amt_mit:13:a:0: 123:amt_neu:11:a:0:","rival":0,"buch":["alter","alter","alter","alter","alter","alter"],"err":[]}
+PASS keine Fehler  []
+4/4
+ENDE 0 nach 278 s
