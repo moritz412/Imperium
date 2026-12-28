@@ -809,3 +809,10 @@ Tests: kz_t 6/6, smoke, welt_t 7/7, wesen_t 21/21, leiste_t 13/13, tisch_t 12/12
 - Alcázar mit Mauerwerk statt heller Flächen, Felsen ruhiger; Wappen bei Belagerungen kleiner und zusammengefasst; Startkamera beim Sturm zeigt Heer, Tor und Stadt; Gehöft bei Gaugamela mit Türen; doppelte Brücken weg; Wassergraben natürlicher; Kopfleiste zählt die Männer im Turm.
 - Alte Stimmen Cäsar/Hannibal: angefangener Tausch zurückgesetzt, weil die Herkunft der Dateien nicht belegt war. Offen: Diplomatie-Ausschnitt, Höhenburg in Cloud-Bildern sehr dunkel, Steinkeile unter Ecktürmen des Alcázar.
 - Tests: gefuege, umstellt (6 von 6 Läufen, davor einmal 50 statt 45 s), front, sicht, smoke 4/4, sturm 7/7, sturmziel, burg 19/19, burgarten 16/16, burgtor, zitadelle, orte 20/20, mauerplatz, fuehrung 42/42, ui2 20/20, leiste, integ 24/24, kampagnen 231/231, burg_kampagne 7/7, tonwache. Echtes iPad nicht getestet.
+
+## v478 (28.12.) Besondere Einheiten, Naphthawerfer, zerdrückte Figuren
+- Zehn seltene Einheiten mit eigenen Figuren, höchstens zwei je Volk: Prätorianer, Silberschilde, Heilige Schar, Gaesaten, Plattenreiter, Gewalthaufen, Almogavaren, Doppelsöldner, Lange Kerls, Graue Reiter. Quellen aus Allgemeinwissen, nicht einzeln nachrecherchiert. Truppenkarten sind Platzhalter (`dev/pc/besondere_karten_items.json`).
+  Duelle bei gleichen Kosten: 4 bis 8 Siege von 15; Ausnahmen Silberschilde gegen Speerträger 15, Doppelsöldner gegen Pikeniere 13.
+- Naphthawerfer: eigene Figur, brennende Töpfe als Geschoss, Feuer beim Aufschlag. Der Topf bleibt beim Wurf in der Hand.
+- Fehler aus v477 behoben: Nach einem Heerwechsel und beim Fahnenwechsel blendete das Gefüge aus einer Zeile des alten Pakets ein, der Mann lag für einen Augenblick zerdrückt da (`gfNeu`). Neuer Test `figurheil_t.js` (statisch, wechsel, lauf): alle 160 Pakete in Ordnung, Heerwechsel 0 statt 190 und 214 kaputte Maße.
+- Burgen: Fels unter den Ecktürmen des Alcázar, Höhenburg heller. Kein Test auf dem echten iPad.
