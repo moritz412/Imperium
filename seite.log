@@ -1,0 +1,10 @@
+Bild einzeln A1_legion · gehen (34 Bilder, Schleife) | Fußgleiten: 0,1 cm/Schritt | Naht der Schleife: 0,0 cm | Übergang → laufen: |   Sprung 27,1 cm (max 37,7 cm, RightHand) |   Glieder gestaucht bis 11,1 %
+Bild uebergang A1_legion · laufen (22 Bilder, Schleife) | Fußgleiten: 0,0 cm/Schritt | Naht der Schleife: 0,0 cm | Übergang → laufen: |   Sprung 1,1 cm (max 9,8 cm, RightFoot) |   Glieder gestaucht bis 1,1 %
+Bild reiter P_pferd · galopp (15 Bilder, Schleife) | Fußgleiten: 0,0 cm/Schritt | Naht der Schleife: 0,0 cm | Übergang → galopp: |   Sprung 10,2 cm (max 40,4 cm, pf_hr_huf) |   Glieder gestaucht bis 6,4 %
+Bild kamel K_kamel · trab (21 Bilder, Schleife) | Fußgleiten: 0,1 cm/Schritt | Naht der Schleife: 0,0 cm | Übergang → galopp: |   Sprung 127,1 cm (max 188,6 cm, pf_hr_huf) |   Glieder gestaucht bis 39,8 %
+Bild hundert A7_hoplit · gehen (34 Bilder, Schleife) | Fußgleiten: 0,1 cm/Schritt | Naht der Schleife: 0,0 cm | Übergang → laufen: |   Sprung 20,6 cm (max 35,8 cm, LeftFoot) |   Glieder gestaucht bis 11,1 %
+Bild schieben G0_mann · schieben (34 Bilder, Schleife) | Fußgleiten: 0,1 cm/Schritt | Naht der Schleife: 0,0 cm | Übergang → laufen: |   Sprung 39,9 cm (max 56,9 cm, RightHand) |   Glieder gestaucht bis 25,3 %
+Bild tabelle A1_legion · jubeln (60 Bilder) | Fußgleiten: – (kein Gang) | Übergang → stehen: |   Sprung 44,0 cm (max 44,2 cm, Head) |   Glieder gestaucht bis 6,6 %
+[["sprung","kamel","trab > galopp",127],["sprung","kamel","galopp > trab",123],["schrumpf","sarissa","vorgehen > gehen",60],["schrumpf","sarissa","gehen > vorgehen",60],["schrumpf","stange","gehen > laufen",57],["schrumpf","stange","laufen > gehen",56],["schrumpf","wurf","stehen > jubeln",55],["schrumpf","sarissa","laufen > sturm",53],["schrumpf","sarissa","sturm > laufen",52],["schrumpf","armbrust","schlag_a > kampf_bereit",52]]
+Fehler []
+ENDE 0 nach 58 s
