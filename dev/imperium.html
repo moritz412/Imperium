@@ -32477,6 +32477,7 @@ function eschAufstellen(L,seite){   // Fußtruppen in Reihen (bis 6 nebeneinande
   cav.forEach((d,k)=>{const sg=k%2?1:-1,col=Math.floor(k/2);d.x=cl(sg*(infW/2+28+col*24));d.z=z0+dz*8;});
   gen.forEach((d,k)=>{d.x=cl((k-(gen.length-1)/2)*24);d.z=z0+dz*(rows*20+8);});
   art.forEach((d,k)=>{const sg=k%2?1:-1;d.x=cl(sg*(40+Math.floor(k/2)*34));d.z=z0+dz*(rows*20+14);});   // Geschütze (31.10., R6): hinter der Linie, seitlich der Leibwache
+  art.forEach((d,k)=>{const x0=d.x,fr=x=>base.every(b=>Math.abs(b.x-x)>=12)&&art.every((o,j)=>j>=k||Math.abs(o.x-x)>=26);for(let w=0;w<=90;w+=2){const x=fr(x0+w)?x0+w:fr(x0-w)?x0-w:null;if(x!=null){d.x=cl(x);break;}}});   // 28.12.: in einer Lücke der Reihen, damit die eigenen Leute nicht im Schuss stehen
 }
 // Aufstellung im Hinterhalt: eigene Leute im Waldsaum, der Feind als Marschkolonne auf der Straße (Reiter vorn, Schützen und Geschütze hinten)
 function hinterStellen(L){const m=L.filter(d=>d.s===0&&!d.verst),f=L.filter(d=>d.s===1&&!d.verst),nah=m.filter(d=>d.tag!=='gen'&&(d.rolle==='sword'||d.rolle==='spear')),cav=m.filter(d=>d.tag!=='gen'&&d.rolle==='cav'),hint=m.filter(d=>!nah.includes(d)&&!cav.includes(d));
@@ -32567,7 +32568,8 @@ function eschStart(args){
       if(nearR||((ti*977+(S.turn||0)*31)>>>0)%100<10){const fr=k=>((Math.sin((ti*131+(S.turn||0))*12.9898+k*78.233)*43758.5453)%1+1)%1;gel.fluss={z:(fr(1)-.5)*12,fords:[-(40+fr(2)*70),40+fr(3)*70]};}
     }
   }catch(e){gel=undefined;}
-  const api=schlachtKern({root,renderer,canvas,extern:true,regie:GFX.film!==false&&!REDUCED,musik:eschMusik(),assets:'proto/',img:'img/',bdiff:bdiffNow(),limit:gel&&gel.mauer&&gel.mauer.sturm?(gel.mauer.gross|0)*150+780:600,punkt:(HI||LG||hatMauer(ti)||!P.owner)?undefined:{seite:playerAttacker?1:0},gelaende:gel,zeitSieg:playerAttacker?'niederlage':'sieg',
+  if(!HI&&!LG&&!(gel&&(gel.burg||gel.mauer&&gel.mauer.sturm)))for(const d of einheiten)if(!d.verst)d.z+=d.s?20:-20;   // 28.12.: Feldschlacht mit mehr Abstand (Schlachtdauer, Raum für Reserven)
+  const api=schlachtKern({root,renderer,canvas,extern:true,regie:GFX.film!==false&&!REDUCED,musik:eschMusik(),assets:'proto/',img:'img/',bdiff:bdiffNow(),limit:gel&&gel.mauer&&gel.mauer.sturm?(gel.mauer.gross|0)*150+780:900,punkt:(HI||LG||hatMauer(ti)||!P.owner)?undefined:{seite:playerAttacker?1:0},gelaende:gel,zeitSieg:playerAttacker?'niederlage':'sieg',
     farben:[c0!=null?c0:0xb02a22,c1!=null?c1:0x7a3fa0],fps:!!GFX.fps,log:(a,b)=>LOGB.ort(a,b),ton:{ac:(()=>{try{return AUDIO.ac();}catch(e){return null;}})(),anfang:()=>{if(ESCH&&ESCH.B===B)AUDIO.hush(true);},an:!!(au.sfx||au.music),m:Math.round((au.mv==null?0.6:au.mv)*100),g:Math.round((au.sv==null?0.8:au.sv)*100)},
     onEnde:r=>setTimeout(()=>eschEnde(r),0)});
   ESCH.api=api;

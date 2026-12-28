@@ -16,3 +16,5 @@ if(Object.keys(D).length){console.log('Siegquote der erstgenannten Truppe je Epo
 if(process.env.VOLL||!Object.keys(D).length)console.table(T);
 {const N=R.filter(q=>q.nk&&q.nk[0]>0),s=i=>N.reduce((a,q)=>a+q.nk[i],0);if(N.length)console.log('Nahkampf: Hiebe',s(0),'pariert',pz(s(1)/s(0)),'ausgewichen',pz(s(2)/s(0)),'getroffen (mit Fernkampf je nach Fall)',pz(s(3)/s(0)),'Anstürme',s(4),'abgewehrt',pz(s(5)/s(4)));}
 if(process.env.DG){const D={};for(const q of R)if(q.dg&&q.dg.constructor===Object){const o=D[q.k.replace(/^e\d /,'')]=D[q.k.replace(/^e\d /,'')]||{n:0};o.n++;for(const k in q.dg)o[k]=(o[k]||0)+q.dg[k];}for(const k in D){const o=D[k];console.log(k,'je Lauf:',Object.keys(o).filter(x=>x!=='n').sort().map(x=>x+' '+(o[x]/o.n).toFixed(1)).join(' · '));}}
+
+{const G2={};for(const q of R)if(q.art)for(const k in q.art){const o=(G2[q.k.replace(/^e\d /,'')]=G2[q.k.replace(/^e\d /,'')]||{}),x=o[k]=o[k]||[0,0,0];q.art[k].forEach((v,i)=>x[i]+=v);}if(process.env.ART)for(const k in G2)console.log(k,'Anteil Gefallene / getötet je eigenem Mann:',Object.entries(G2[k]).map(([a,x])=>a+' '+pz(x[1]/x[0])+' / '+(x[2]/x[0]).toFixed(2)).join(' · '));}
