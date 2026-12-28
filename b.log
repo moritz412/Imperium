@@ -1,0 +1,17 @@
+neu e2 laden 16254 {"hz":32,"kram":[48802,37],"nzb":8746,"haeuser":124,"boxsum":55060.43}
+ZAHL neu e2 strasse {"d":1645399,"a":311,"buf":54.9,"tex":283.2}
+ZAHL neu e2 halb {"d":1445269,"a":354,"buf":55.8,"tex":283.2}
+ZAHL neu e2 total {"d":1236198,"a":376,"buf":55.8,"tex":283.2}
+ZAHL neu e2 markt {"d":1539689,"a":318,"buf":57.2,"tex":283.2}
+neu e0 laden 9585 {"hz":311,"kram":[45268,31],"nzb":6766,"haeuser":115,"boxsum":49645.41}
+ZAHL neu e0 strasse {"d":1546708,"a":290,"buf":30.7,"tex":261.2}
+ZAHL neu e0 halb {"d":1362383,"a":343,"buf":31.9,"tex":261.2}
+ZAHL neu e0 total {"d":1076420,"a":358,"buf":31.9,"tex":261.2}
+ZAHL neu e0 markt {"d":1449121,"a":302,"buf":33.1,"tex":261.2}
+neu n3 laden 12064 {"nz":{"dreiecke":67272,"ohneKram":52120,"mb":3.34,"ms":333},"nzb":8428,"haeuser":76,"boxsum":35876.95}
+ZAHL neu n3 strasse {"d":1549818,"a":205,"buf":30.1,"tex":259.2}
+ZAHL neu n3 halb {"d":1187157,"a":245,"buf":30.1,"tex":259.2}
+ZAHL neu n3 total {"d":1092096,"a":287,"buf":30.1,"tex":259.2}
+ZAHL neu n3 markt {"d":1305279,"a":205,"buf":31.1,"tex":259.2}
+Seitenfehler 0
+ENDE 0 nach 392 s
