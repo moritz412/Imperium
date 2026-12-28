@@ -1,0 +1,6 @@
+ZAHL or laden 12722 {"aufrufe":320,"dreiecke":1173504,"geo":58.5,"tex":281.5,"rb":32.9,"gesamt":372.8,"wehr":639,"hart":0,"umland":{}}
+ABBRUCH page.evaluate: ReferenceError: scene is not defined
+    at eval (eval at evaluate (:290:30), <anonymous>:1:17)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+ENDE 1 nach 28 s
