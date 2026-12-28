@@ -1,0 +1,7 @@
+FEHLER ZK is not defined
+FEHLER ZK is not defined
+FEHLER ZK is not defined
+ABBRUCH page.waitForFunction: Timeout 400000ms exceeded.
+    at arbeiter (/home/runner/work/Imperium/Imperium/dev/tests/balance_mess.js:27:251)
+    at async /home/runner/work/Imperium/Imperium/dev/tests/balance_mess.js:53:44
+ENDE 1 nach 421 s
