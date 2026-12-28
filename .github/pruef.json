@@ -1,0 +1,1 @@
+[{"n": "d1", "c": "ALT=1 node -r ./cloud.js zi_mess.js 2 3 1,2,3; echo NEU; node -r ./cloud.js zi_mess.js 2 3 1,2,3"}, {"n": "d2", "c": "ALT=1 node -r ./cloud.js zi_mess.js 2 3 1,2,3; echo NEU; node -r ./cloud.js zi_mess.js 2 3 1,2,3"}]
