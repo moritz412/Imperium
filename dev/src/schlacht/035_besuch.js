@@ -20,7 +20,7 @@ const offen=(x,z,w)=>Math.min(weit(x,z,w,30),weit(x,z,w-.3,30),weit(x,z,w+.3,30)
 function offeneRichtung(x,z,w,min){if(offen(x,z,w)>=min)return w;let best=w,bw=0;for(let k=1;k<=24;k++)for(const s of[1,-1]){const v=w+s*k*PI/24,o=offen(x,z,v);if(o>=min)return v;if(o>bw){bw=o;best=v;}}return best;}
 /* guter Standort nahe (x,z): mit Abstand zu allen Wänden */
 const blick=(x,z)=>{for(let k=0;k<16;k++)if(offen(x,z,k*PI/8)>=5)return true;return false;};
-function standort(x,z){for(const r of[1.3,.9,.5]){if(luft(x,z,r)&&blick(x,z))return[x,z];for(let q=.5;q<7;q+=.5)for(let k=0;k<16;k++){const a=k*PI/8,X=x+Math.sin(a)*q,Z=z+Math.cos(a)*q;if(luft(X,Z,r)&&blick(X,Z))return[X,Z];}}return naechstes(x,z);}
+function standort(x,z){for(const r of[1.3,.9,.5]){if(luft(x,z,r)&&blick(x,z))return[x,z];for(let q=.5;q<16;q+=.5)for(let k=0;k<16;k++){const a=k*PI/8,X=x+Math.sin(a)*q,Z=z+Math.cos(a)*q;if(luft(X,Z,r)&&blick(X,Z))return[X,Z];}}return naechstes(x,z);}
 /* ---------- Raster ---------- */
 function raster(){const RI=ST.RI,rm=(RI.rmax||110)+4;NB=Math.ceil(rm*2/ZE);X0=RI.cx-rm;Z0=RI.cz-rm;FREI=new Uint8Array(NB*NB);HOCH=new Float32Array(NB*NB);
   for(let j=0;j<NB;j++)for(let i=0;i<NB;i++){const x=X0+(i+.5)*ZE,z=Z0+(j+.5)*ZE;RI.at(x,z);if(_wgd>3.2)FREI[j*NB+i]=1;}
@@ -49,7 +49,7 @@ function suche(ax,az,bx,bz){const A=naechstes(ax,az),B=naechstes(bx,bz);if(!A||!
   if(!da)return[];const P=[];for(let k=t;k>=0;k=V[k])P.push([X0+(k%NB+.5)*ZE,Z0+((k/NB|0)+.5)*ZE]);P.reverse();
   const R=[];let k=0;while(k<P.length-1){let m=P.length-1;while(m>k+1&&!sicht(P[k][0],P[k][1],P[m][0],P[m][1]))m=Math.max(k+1,m-Math.max(1,(m-k)>>2));R.push(P[m]);k=m;}
   /* am Ende genau auf den gewünschten Fleck, nicht nur in die Mitte seines Felds */
-  if(R.length){const v=R.length>1?R[R.length-2]:A;if(sicht(v[0],v[1],B[0],B[1]))R[R.length-1]=B;}return R;}
+  if(R.length){const v=R.length>1?R[R.length-2]:A;if(luft(B[0],B[1],.45)&&sicht(v[0],v[1],B[0],B[1]))R[R.length-1]=B;}return R;}
 /* ---------- Kamera ---------- */
 function kamera(){
   if(!an)return;
