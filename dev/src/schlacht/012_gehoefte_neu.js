@@ -87,14 +87,16 @@ const HOFB={   // Bauten je Landschaft; Grundfläche bleibt in den bekannten Kre
   zaun(l){const B=hofTeil(),n=6;for(let i=0;i<=n;i++)B.kasten(-l/2+i*l/n,-.3,(B.rn()-.5)*.05,.09,1.45+B.rn()*.22,.09,3,'#6a5238',B.rn());for(let i=0;i<n;i++){const a=-l/2+i*l/n,b=a+l/n,h0=.98+B.rn()*.1,h1=.98+B.rn()*.1;for(const s of[1,-1])B.vier(s>0?[a,.02,.035]:[b,.02,-.035],s>0?[b,.02,.035]:[a,.02,-.035],s>0?[b,h1,.035]:[a,h0,-.035],s>0?[a,h0,.035]:[b,h1,-.035],6,'#8d734d',i*.67);}return B.geo();}
 };
 let HOFK='';
+/* Vorderasien und Ägypten: Lehmhäuser mit Flachdach, auch in der Steppe (28.12.: bei Gaugamela standen strohgedeckte Rundhäuser) */
+const morgenland=g=>{const k=GEL&&GEL.kultur||'',b=GEL&&GEL.breite,l=GEL&&GEL.laenge;if(/pers|parth|orient|arab|mesopot|aegypt/.test(k)||b!=null&&l>34&&l<66&&b<39)return true;const f=(g.einheiten||[]).filter(e=>e.s===1);return k===''&&f.length>0&&f.filter(e=>/pers|parth|orient|arab|aegypt/.test(e.kultur||'')).length>f.length/2;};
 function hofBauen(g,kel,wue){   // Netze der Umgebungsteile gegen die gebauten tauschen, passend zu Epoche und Land
-  const L=(g.einheiten||[]).map(e=>e.epoche|0),e=L.length?Math.max(...L):0,art=wue?'wueste':e>=3?'neu':e===2&&GKL!=='mittelmeer'?'nord':e===2&&GEL?'nord':'sued';
+  const L=(g.einheiten||[]).map(e=>e.epoche|0),e=L.length?Math.max(...L):0,art=wue||morgenland(g)?'wueste':e>=3?'neu':e===2&&GKL!=='mittelmeer'?'nord':e===2&&GEL?'nord':'sued';
   // Volk des Landes: GEL.kultur, sonst Mehrheit der Gegner; danach Gehöft (Korea, China) bzw. Nordhaus (Kelten Rundhaus, Germanen Langhaus, Slawen Blockhaus)
   const Z={};for(const q of g.einheiten||[])if(q.s===1&&q.kultur)Z[q.kultur]=(Z[q.kultur]||0)+1;
   const kul=GEL&&GEL.kultur||Object.keys(Z).sort((a,b)=>Z[b]-Z[a])[0]||'',reg=STADTBAU.region({kultur:kul,breite:GEL&&GEL.breite,laenge:GEL&&GEL.laenge}),ost=reg==='korea'?'hanok':reg==='chinanord'?'lehm':reg==='chinasued'?'weiss':'',
-    nhaus=/german|nord/.test(kul)?'langhaus':/slaw/.test(kul)?'block':'rund',k=art+(kel?1:0)+ost+nhaus;if(k===HOFK)return;HOFK=k;const mat=hofMat();
+    nhaus=/german|nord/.test(kul)?'langhaus':/slaw/.test(kul)?'block':'rund',k=art+(kel?1:0)+ost+nhaus+(art==='wueste'?'w':'');if(k===HOFK)return;HOFK=k;const mat=hofMat();
   const setz=(n,geo,r)=>{let w=UMW[n];if(!w){const im=new THREE.InstancedMesh(geo,mat,14);im.frustumCulled=false;im.count=0;im.castShadow=im.receiveShadow=true;scene.add(im);w=UMW[n]={m:im,n:0,r,cx:0,cz:0};}else{w.m.geometry.dispose();w.m.geometry=geo;w.m.material=mat;w.cx=w.cz=0;}};
-  setz('haus_mittelmeer',ost?HOFB[ost]():HOFB[art](),4.2);setz('schuppen',HOFB.schuppen(art==='neu'||ost?'nord':art),2.6);setz('rundhaus_kelt',ost?HOFB[ost]():HOFB[nhaus](),4.3);setz('heuhaufen',HOFB.heu(),1.2);setz('steinmauer',ost?HOFB.ostmauer(6.1,ost):HOFB.mauer(6.1),3);setz('flechtzaun',HOFB.zaun(4.0),2);
+  setz('haus_mittelmeer',ost?HOFB[ost]():HOFB[art](),4.2);setz('schuppen',HOFB.schuppen(art==='neu'||ost?'nord':art),2.6);setz('rundhaus_kelt',ost?HOFB[ost]():art==='wueste'?HOFB.wueste():HOFB[nhaus](),4.3);setz('heuhaufen',HOFB.heu(),1.2);setz('steinmauer',ost?HOFB.ostmauer(6.1,ost):HOFB.mauer(6.1),3);setz('flechtzaun',HOFB.zaun(4.0),2);
 }
 /* Korngarben (25.12.): zu Hocken gestellt auf abgeernteten Feldern am Rand des Schlachtfelds, reine Zierde */
 let GARB=null;
@@ -117,7 +119,7 @@ function umweltBauen(g){   // je Gefecht neu: Bodenkarte und Bäume zurücksetze
     let sd=7;const sk=String(g.id||'')+'|'+String(g.n||'')+'|'+(g.seiten||[]).join(',')+'|'+((g.einheiten||[]).length)+'|'+(g.saat||0);
     for(let i=0;i<sk.length;i++)sd=(Math.imul(sd,31)+sk.charCodeAt(i))|0;
     const rn=mulberry(sd>>>0);
-    const wue=GKL==='wueste',feind=(g.einheiten||[]).filter(e=>e.s===1),kel=!wue&&(g.umgebung==='kelt'||(GEL&&GEL.dorf==='kelt')||(g.umgebung!=='mittelmeer'&&feind.length&&feind.filter(e=>e.kultur==='keltisch').length>feind.length/2)||(g.umgebung!=='mittelmeer'&&(GKL==='schnee'||GKL==='steppe'||GKL==='wald')&&Math.max(0,...(g.einheiten||[]).map(e=>e.epoche|0))<2));   // Norden und Steppe der Antike: Rundhäuser statt Villen
+    const wue=GKL==='wueste',feind=(g.einheiten||[]).filter(e=>e.s===1),kel=!wue&&!morgenland(g)&&(g.umgebung==='kelt'||(GEL&&GEL.dorf==='kelt')||(g.umgebung!=='mittelmeer'&&feind.length&&feind.filter(e=>e.kultur==='keltisch').length>feind.length/2)||(g.umgebung!=='mittelmeer'&&(GKL==='schnee'||GKL==='steppe'||GKL==='wald')&&Math.max(0,...(g.einheiten||[]).map(e=>e.epoche|0))<2));   // Norden und Steppe der Antike: Rundhäuser statt Villen
     try{hofBauen(g,kel,wue);}catch(e){console.warn('Gehöft',e);}
     // Gehöft / Rundhäuser an einer Flanke: flachste Stelle aus 48 Versuchen
     const sg=rn()<.5?-1:1;let bx=sg*140,bz=40,bs=1e9;

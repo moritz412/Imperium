@@ -42,6 +42,7 @@
 
 ## Große Projekte (Moritz, 28.12.)
 1. **Deine Stadt wird echt** (freigegeben): Karte, Stadtseite und Schlachtstadt werden ein Ort. Von der Karte in die Straßen fliegen, eigene Bauten und Wahrzeichen stehen wirklich dort, Leben auf der Straße, Belagerung in genau dieser Stadt, Schäden bleiben. Zuerst Probe: Rom in der Antike. Start nach der Struktur-Umstellung.
+   - Idee Moritz 28.12.: im Baumenü ist hinten der passende Stadtteil zu sehen und wächst sichtbar mit (fertige Standbilder, keine Ladezeit). Probe mit Rom.
 2. **Bewegung und Menschen** (freigegeben, Probe online, Rückmeldung 28.12.: Kelten schlechter als heute, Römer besser; Kelten neu mit festen Gegnerpaaren, wartet auf Ansicht). Einbau ins Spiel erst danach.
    - Moritz 28.12., 12:17: keine sichtbare Lücke zwischen erstem und zweitem Glied, niemand schaut zu; freie Kämpfer umfassen die Flanken; Formationen auch bei anderen Völkern, sofern historisch belegt.
    - **Danach für alle Völker und Epochen** (Moritz: „akribisch genau durchgeprüft und umgesetzt“): Erfahrungswerte aus der Antike-Probe sammeln (`dev/docs/formationen.md`), dann je Kontinent, Land, Volk und Epoche Formation, Rollen, Bewegung und Bewaffnung mit Quellen prüfen und umsetzen. Reihenfolge: Antike übrige Völker, Mittelalter Europa, Neuzeit und Napoleon, dann Asien, Afrika, Amerika.
@@ -50,6 +51,14 @@
 5. **Kampagne wie ein Film** (PC ab 29.12.): Erzähler, Gemälde, Musik, vertonte Szenen, Trailer.
 - Struktur: erledigt am 28.12., Quelltext in `dev/src/`, Regeln in `dev/docs/struktur.md`.
 - **Seeschlacht überarbeiten** (Moritz 28.12.: keine Schiffsauswahl, sieht nicht gut aus, steuert sich komisch, kein Spaß; niedrigere Priorität als der Rest). Zwischenstand im Zweig `see-umbau`.
+
+## Eingereiht nach den laufenden Themen (Moritz testet, 28.12. nachmittags)
+1. Umstellte Truppen fallen zügig, Lehmhäuser bei Gaugamela, Bodenspur, Ringe, Kopfleiste unter der Statusleiste (Zweig `gaugamela`, fast fertig).
+2. Mauer verteidigen: Antippen holt niemanden herunter, Zeichen über freien Plätzen, Aufgänge, Marsch erst beim zweiten Tipp (Zweig `mauer2`, fast fertig).
+3. Chinesische Städte der Antike: Häuser mit Türen, Fenstern, Höfen; Dächer ohne Karomuster; Stampflehmmauern statt heller Quader; Wappen, Zielpfeil und Torhaus verdecken den Kampf am Tor.
+4. Truppenkarten Chinas: Tigerschilde passen eher zu Ming/Qing, für die Antike neu malen (PC).
+5. Feuerpfeile als Befehl für Schützen: gegen Dächer, Rammböcke, Belagerungstürme (gefragt am 28.12., Vorschlag, noch nicht freigegeben).
+6. Formationen mit Wirkung (`dev/docs/formationen_werte.md`), nach dem Einbau der Bewegung.
 
 ## Aus dem Chat wiedergefunden (28.12., Moritz: in den Backlog)
 Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschichten für Afrika, Haltung „Sammeln“, Handelszeichen in der Diplomatie.

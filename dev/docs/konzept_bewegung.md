@@ -55,3 +55,41 @@ Empfohlene Reihenfolge: 1, 2, 5, 3, 4.
 - Filzkappen wirken wie hoher Haarschopf; Aufgebot-Stoffe etwas streifig.
 - Gefüge: die Männer gleiten beim Aufschließen stellenweise (Schritttempo nicht an den Clip gekoppelt).
 - Speer: nur ein Überhandstoß.
+
+## Zweite Runde (28.12.): Masse, Einkreisung, Formationen
+Alle drei Szenenarten laufen in **einer** kleinen Simulation (`PS.masse` in `probe_szenen.js`): Plätze je Formation, feste Rotten (Vorder- und
+Hintermann), freie Männer an den Flanken. Es ist weiter eine eigene Simulation der Probe, **nicht** die Kampfregeln. Belege und Erfahrungswerte:
+`dev/docs/formationen.md`. Bildraten nicht gemessen, echtes iPad nicht getestet.
+
+### Einbau in den Schlachtkern, je Szene
+**Gefüge.** Der Kern kennt Glieder (`gliedVon`, `sSlot`), aber keine festen Rotten. Nötig: je Mann ein Verweis auf den Vordermann; das zweite
+Glied zieht seinen Zielpunkt aus dessen wirklicher Lage (0,86 m dahinter) und bekommt beim Fall des Vordermanns sofort dessen Gegner.
+Haltungen des zweiten Glieds nur in Leerlauf-Zweigen (`017_bewegung.js`), dafür die Clips `g_*` und `schild_hoch` in die Bausätze.
+Umfassen braucht Zielplätze an der Flanke der gegnerischen Einheit (Breite und Ausrichtung sind je Einheit bekannt) und einen Umweg vor oder
+neben dem Block. Das **ändert das Verhalten** (wer wen erreicht) und damit die Balance: vorher mit Kampfläufen vergleichen.
+Fußarbeit: Cliptempo an den wirklichen Weg koppeln (`setClip` mit Tempo = Weg je Sekunde / Schrittempo × Größe), quer mit `g_seit`.
+
+**Eingekreist.** Der Kern hat schon `kessel` (`kesselAn`) und die Enge (`enge(i)`, `u.gedr`). Neu wäre nur das Bild: beim Kessel Plätze auf
+einem gerundeten Viereck (Umfang = Lebende × 0,78 m / 0,74), Blick nach außen, Innenreserve; die Angreifer verteilen sich nach Winkel.
+`enge` wirkt unverändert weiter. Die Plätze sollten die Einheit nicht gegen den Befehl des Spielers festhalten.
+
+**Formationen.** `u.fa` kennt `schildwall`, `schildkroete`, `keil`. Schildwall: vorn Deckung (heute `testudo_vorn`), Glied 2 stößt über die
+Schulter (Reichweite je Waffe prüfen), Abstand 0,64 m. Phalanx (`def.sar`): Gegner an der Front bleiben an den Spitzen (etwa 3,5 m), Flanke
+ist verwundbar. Keil: nur Plätze und Schiebegewicht (Keilmänner geben weniger nach). Aufbrechen des keltischen Walls wäre ein neuer Zustand
+(Formation fällt auf `locker`, ausgelöst von Verlusten oder Moral) – eine Regeländerung, die Moritz freigeben müsste. Völker je Formation nach
+der Tabelle in `formationen.md`.
+
+### Gemessen in der zweiten Runde (Cloud, Chromium mit Software-Grafik, je 30–55 s)
+| Szene | Kelten* kämpft/drängt/läuft/wartet % | Glied 1–2 Median / 90 % (m) | Lücke gefüllt Median / 90 % (s) | Standfuß (m/s) |
+|---|---|---|---|---|
+| Gefüge | 53/29/18/0 | 0,87 / 1,08 | 0,3 / 1,0 | 0,24 |
+| Kelten-Schildwall | 48/31/21/1 | 0,86 / 1,02 | 0,4 / 0,5 | 0,21 |
+| Hopliten-Wall | 56/30/14/0 | 0,86 / 1,00 | 0,3 / 0,9 | 0,23 |
+| Phalanx | 50/31/18/0 | 0,86 / 2,0 | 0,4 / 0,5 | 0,22 |
+| Germanen-Keil* | 34/28/28/10 | 0,86 / 1,02 | 0,4 / 0,7 | 0,17 |
+| Schildkröte | 42/39/17/3 | 0,86 / 0,91 | – | 0,17 |
+| Eingekreist | 34/25/35/5 | 0,87 / 0,98 | 0,3 / 0,6 | 0,21 |
+
+*„Kelten“ = angreifende Seite (im Keil die Römer; im Schildwall anfangs die Römer). Schläge ohne Gegner in Reichweite: 0 in allen Szenen
+(Hiebe auf Sarissenschäfte werden getrennt gezählt). Standfuß = Tempo des aufgesetzten Fußes, während der Mann geht; die alte Zählweise
+(auch Schwebephase) ergibt 0,38–0,60, vorher 0,7 im Gefüge.
