@@ -52,6 +52,7 @@
 - Besondere Orte: Flut, abziehendes Lager, Vorhof als Falle: Ideen aus der Recherche zu Südostasien, der Steppe und China.
 
 ## Zuletzt erledigt
+- **v466 (erledigt):** Kampagne auf dem iPhone quer, Herrscherhäuser je Kultur
 - **v465 (erledigt):** Epochenwende als Bild, Simulation: Sicht, Deckung, Enge, Boden, Feuer
 - **v464 (erledigt):** Weniger Fenster je Runde
 - **v463 (erledigt):** Ambitionen je Epoche und Wertungsblatt an der Wende

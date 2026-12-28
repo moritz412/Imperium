@@ -725,3 +725,8 @@ Tests: kz_t 6/6, smoke, welt_t 7/7, wesen_t 21/21, leiste_t 13/13, tisch_t 12/12
 - Schlacht: freie Sicht, Enge, Wald als Deckung, weicher Boden bei Regen, abprallende Kugeln, Feuer mit Wind (nicht im Sturm, nicht bei Regen/Schnee), Reserve der KI, mehr Aufstellungsabstand. Feldschlacht 9 gegen 9 vorher → jetzt: Dauer 215 → 343 s, Tote Verlierer 54 → 42 %, Sieger 30 → 26 %. Tabellen: `simulation_stand.md`. Rechenzeit je Schritt +2,6 %, mit großem Feuer +5 bis +8 % (Cloud).
 - Berühmte Schlachten nachgestimmt (Cannae leichter; Hastings, Panipat, Tondibi, Gaugamela schwerer), danach nicht erneut gemessen.
 - Tests: smoke 4/4, welt 7/7, wende 27/27, kapitel 9/9, ambi 24/24, eschlacht_integ ohne Fehler, sicht 18/18, front 7/7, orte 20/20, sturm 7/7, burg 19/19, nb 11/11. Echtes iPad nicht getestet.
+
+## v466 (28.12.) iPhone quer wie das iPad, Herrscherhäuser, falsche Bilder ruhen
+- `body.kp` unter 960×620 quer: neue Leiste und Schauplätze auch auf dem Handy. iPad-Vergleich 36 von 39 Seiten gleich, der Rest unterschied sich durch Zufall. Offen: Infotafel der Einheiten ist auf dem Handy nicht erreichbar (Knopf unter 500 px Höhe ausgeblendet).
+- `HOUSE_EUR`: Herrscherhäuser je Kultur und Epoche. `BILD_AUS`: zehn Bilder mit grob falscher Zeit ruhen, bis der PC Ersatz liefert (**nach dem Einbau der PC-Bilder austragen**). Rom beginnt mit einem Bild der Republik.
+- Tests: iphone_t 844 und 740 je 44/44, smoke 4/4, welt 7/7, wende 27/27, leiste 13/13, bote 7/7, viertel 32/32, tisch 12/12, kampagnen 213/213, front 7/7, schlacht_ui2 20/20. Echtes iPhone und iPad nicht getestet.
