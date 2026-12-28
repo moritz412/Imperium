@@ -36482,7 +36482,7 @@ const DEF={
  burg:{cat:'krieg',n:'Feste Städte bezwingen',img:'siege',i:'krieg',b:['atk',.03],t:['Städtebezwinger','Burgenbrecher','Bezwinger der Burgen','Meister der Bastionen','Festungsbezwinger'],
   neu:(f,c)=>{const k=grenz((2+c.n/15)*c.q,2,5);return{z:k,u:'Städten',txt:`Nimm ${k} Städte durch Belagerung.`,x:stv(f,'siege')};},val:(f,a)=>stv(f,'siege')-a.x},
  sieg:{cat:'krieg',n:'Ruhm im Feld',img:'battle_win',i:'krieg',b:['atk',.03],t:['Sieger im Feld','Heerkönig','Schlachtenlenker','Feldherrnfürst','Marschall der Siege'],
-  neu:(f,c)=>{const k=grenz((10+c.n*.35)*c.q,6,30);return{z:k,u:'Siegen',txt:`Gewinne ${k} Schlachten, im Angriff oder in der Abwehr.`,x:siege(f)};},val:(f,a)=>siege(f)-a.x},
+  neu:(f,c)=>{const k=grenz((13+c.n*.4)*c.q,7,34);return{z:k,u:'Siegen',txt:`Gewinne ${k} Schlachten, im Angriff oder in der Abwehr.`,x:siege(f)};},val:(f,a)=>siege(f)-a.x},
  mauern:{cat:'wehr',n:'Ein Ring aus Mauern',img:'ev_grenzmark',i:'prov',b:['gar',.05],t:['Erbauer der Mauern','Wächter der Grenzen','Burgenherr','Herr der Schanzen','Hüter der Festungen'],
   neu:(f,c)=>{const s=mauern(f),z=Math.min(c.n,s+grenz((2+c.n*.2)*c.q,2,8));return z-s>=1&&z>=2?{z,s,u:'ummauerten Orten',txt:`Gib ${z} Orten Mauern der Stufe II.`}:null;},val:f=>mauern(f)},
  treu:{cat:'wehr',n:'Keinen Fußbreit',img:'ev_feldherr',i:'prov',b:['gar',.05],t:['Schirmherr des Landes','Wächter der Marken','Schild des Reiches','Wahrer des Gleichgewichts','Bollwerk der Heimat'],
@@ -36506,7 +36506,7 @@ const DEF={
  wunder:{cat:'bau',n:'Werke für die Ewigkeit',img:'ev_triumph',i:'gb',b:['order',.3],t:['Erbauer der Wunder','Stifter der Denkmäler','Erbauer der Kathedralen','Herr der Prachtbauten','Schöpfer der Monumente'],
   neu:(f,c)=>{const moeglich=vqAn()&&own(f).some(i=>vtAn(i))||WONDERS.some(W=>W.ep===ep()&&wonderDarf(f,W)&&!S.wonders[W.id]);if(!moeglich||c.q<.6)return null;const k=c.n>=4?2:1;return{z:k,u:k>1?'Werken':'Werk',txt:`Vollende ${k===1?'ein Wahrzeichen oder einen Großbau':`${k} Wahrzeichen oder Großbauten`} dieser Zeit.`,x:werke(f)};},val:(f,a)=>werke(f).filter(k=>!a.x.includes(k)).length},
  schrift:{cat:'geist',n:'Vorsprung des Wissens',img:'ev_gelehrte',i:'buch',b:['rp',.04],t:['Freund der Weisheit','Hüter der Schriften','Stifter der Schulen','Mäzen der Gelehrten','Förderer der Wissenschaft'],
-  neu:(f,c)=>{const L=TECHS.filter(t=>t.ep===ep()&&!t.xc),s=epochTechCount(f,ep()),r=Math.max(1,researchRate(f)),av=L.length?L.reduce((a,t)=>a+t.cost,0)/L.length:60,z=Math.min(L.length-3,Math.max(EPOCH_TECHS+3,s+grenz(c.R*r*1.5/av,7,18)));return z-s>=3?{z,s,u:'Künsten dieser Zeit',txt:`Erforsche ${z} Künste dieses Zeitalters.`}:null;},val:f=>epochTechCount(f,ep())},
+  neu:(f,c)=>{const L=TECHS.filter(t=>t.ep===ep()&&!t.xc),s=epochTechCount(f,ep()),r=Math.max(1,researchRate(f)),av=L.length?L.reduce((a,t)=>a+t.cost,0)/L.length:60,z=Math.min(L.length-3,Math.max(EPOCH_TECHS+5,s+grenz(c.R*r*1.7/av,8,20)));return z-s>=3?{z,s,u:'Künsten dieser Zeit',txt:`Erforsche ${z} Künste dieses Zeitalters.`}:null;},val:f=>epochTechCount(f,ep())},
  kunst:{cat:'geist',n:'Hof der Künste',img:'ev_denker',i:'buch',b:['rp',.04],t:['Gönner der Sänger','Schirmherr der Chronisten','Gönner der Künste','Fürst der Musen','Förderer der Akademien'],
   neu:(f,c)=>{const k=Math.ceil((culturePerTurn(f)*c.R*1.5+80*c.q)/10)*10;return{z:k,u:'Kulturpunkten',txt:`Sammle ${k.toLocaleString('de-DE')} Kulturpunkte (Tempel, Schulen, Wunder).`,x:Math.floor(S.culture[f]||0)};},val:(f,a)=>Math.floor(S.culture[f]||0)-a.x},
  glaube:{cat:'geist',n:'Heiligtümer im Land',img:'re_konzil',i:'gb',b:['order',.3],t:['Hüter der Heiligtümer','Schirmherr des Glaubens','Beschützer des Glaubens','Verteidiger des Glaubens','Versöhner der Bekenntnisse'],
@@ -36586,7 +36586,7 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#di
 {const _d=doEpoch;doEpoch=function(){let W=null;try{if(AMBI.an()){AMBI.pruefen(true);W=amSammeln();}}catch(e){console.warn('Wertung',e);}const r=_d.apply(this,arguments);
   try{if(W){const A=AMBI.st(),B=(S.books||[])[S.books.length-1]||{};Object.assign(W,{siege:B.wins||0,bel:B.sieges||0,abw:B.defw||0,p0:B.prov?B.prov[0]:W.p,kap:S.kapNeu?{k:S.kapNeu.k}:null});A.wert=W;A.act=null;A.offen=null;}}catch(e){console.warn('Wertung',e);}return r;};}
 {const _e=epochChoices;epochChoices=function(done){let W=null;try{if(AMBI.an()){const A=AMBI.st();if(A.wert&&A.wert.neu===ep())W=A.wert;A.wert=null;}}catch(e){console.warn('Wertung',e);}
-  const wahl=()=>{try{if(AMBI.an()){AMBI.anbieten();}if(AMBI.an()&&AMBI.offen()){zeigWahl(done);return;}}catch(e){console.warn('Ambitionen',e);}done();};
+  const wahl=()=>{try{if(AMBI.an()){AMBI.anbieten();}if(AMBI.an()&&AMBI.offen()&&!S.ambi.offen.gezeigt){zeigWahl(done);return;}}catch(e){console.warn('Ambitionen',e);}done();};
   if(!W||!SZ.ok()){return _e.call(this,wahl);}
   S.kapNeu=null;try{closeModal();zeigWertung(W,()=>_e(wahl));}catch(e){console.warn('Wertungsblatt',e);_e(wahl);}};}
 {const _a=afterAction;afterAction=function(){const r=_a.apply(this,arguments);try{if(AMBI.an()&&!S.over&&$('#modal').hidden&&!SZ.auf&&!BATTLE){const L=AMBI.offen();if(L&&!S.ambi.offen.gezeigt)zeigWahl();}}catch(e){console.warn('Ambitionen',e);}return r;};}
