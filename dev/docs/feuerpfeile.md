@@ -21,7 +21,7 @@ Werte: Tabelle `FEUERPFEIL` in `dev/src/schlacht/016b_feuerpfeile.js`.
 - Schusswaffen, Schleuderer, Wurfspeere, Geschütze.
 
 ## Geschätzt (Spielwerte, keine Quelle)
-- Alle Faktoren: Reichweite ×0,7, Ladezeit ×1,35, Schaden ×0,4.
+- Alle Faktoren: Reichweite ×0,7, Ladezeit ×1,35, Streuung ×1,65, Schaden je Treffer ×0,95; Salve mit hohem Bogen (Spielregel, damit man sie sieht).
 - Wirkung auf Mut, stärkeres Scheuen von Pferden und Elefanten (Feuerscheu ist allgemein plausibel; kein Beleg für Pfeile), Sättigung, Brandzeiten des Geräts.
 - Regen und Schnee sperren den Knopf (Spielregel; laut Ammianus facht Wasser brennende Geschosse sogar an).
 
