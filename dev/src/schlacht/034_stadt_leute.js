@@ -57,7 +57,7 @@ function start(st,freiFn){ST=st;frei=freiFn;rs=90+st.plan.saat*13;uhr=0;L=[];git
   for(const A of ST.arbeit||[]){const p=freiOrt(A[0],A[1]);if(p)person(2,p[0],p[1],Math.atan2(A[2]-p[0],A[3]-p[1]),'arbeiten',{fest:1});}
   /* Unterwegs */
   const gang=[[0,'gehen'],[5,'gehen'],[3,'tragen_schulter'],[1,'gehen_b'],[6,'gehen'],[4,'tragen_korb'],[2,'gehen'],[5,'gehen_b']];
-  for(let i=0;L.length<anzahl&&i<400;i++){const[k,c]=gang[i%gang.length],m=ziele[(i*7)%ziele.length],p=freiOrt(m[0]+zw(-4,4),m[1]+zw(-4,4));if(!p||L.some(o=>Math.hypot(o.x-p[0],o.z-p[1])<2.2))continue;
+  for(let i=0;L.length<anzahl&&i<2000;i++){const[k,c]=gang[i%gang.length],m=ziele[(i*7)%ziele.length],j=4+i/40,p=freiOrt(m[0]+zw(-j,j),m[1]+zw(-j,j));if(!p||L.some(o=>Math.hypot(o.x-p[0],o.z-p[1])<(i<400?2.2:1.1)))continue;
     person(k,p[0],p[1],z()*TAU,'stehen',{art:'geht',gang:c,v:zw(.95,1.3)*(k===1?.75:1),pause:z()<.8?0:zw(1,6),spur:zw(.25,.7)});}
   for(let i=0;i<L.length;i++)if(L[i].art==='geht'&&!L[i].pause){const a=L[i];a.weg=suche(a.x,a.z,...zufallsZiel(a.x,a.z,40));if(a.weg){a.clip=a.alt=a.gang;a.w=a.v/(GEHV*a.gr);a.dreh=Math.atan2(a.weg[0][0]-a.x,a.weg[0][1]-a.z);}}}
 /* nicht auf der Kante eines belegten Felds */
