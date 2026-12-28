@@ -1,0 +1,1 @@
+[{"n": "han", "c": "node -r ./cloud.js han_bild.js han"}, {"n": "hanv", "c": "node -r ./cloud.js han_bild.js han vorher_tmp"}, {"n": "cnm", "c": "node -r ./cloud.js han_bild.js cnm"}, {"n": "cnmv", "c": "node -r ./cloud.js han_bild.js cnm vorher_tmp"}, {"n": "jp", "c": "node -r ./cloud.js han_bild.js jp"}, {"n": "jpv", "c": "node -r ./cloud.js han_bild.js jp vorher_tmp"}]
