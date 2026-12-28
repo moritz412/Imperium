@@ -1,0 +1,9 @@
+LAUF tondibi {"sieg":true,"eig":17,"feind":61,"med":3,"t":237,"ph":"ende"}
+LAUF tondibi {"sieg":true,"eig":26,"feind":63,"med":3,"t":241,"ph":"ende"}
+LAUF tondibi {"sieg":true,"eig":27,"feind":82,"med":3,"t":345,"ph":"ende"}
+LAUF tondibi {"sieg":true,"eig":17,"feind":51,"med":3,"t":188,"ph":"ende"}
+LAUF tondibi {"sieg":true,"eig":16,"feind":66,"med":3,"t":223,"ph":"ende"}
+MESS tondibi feld Siege 5/5 eigene 17/26/27/17/16 feind 61/63/82/51/66 s 237/241/345/188/223
+PASS keine Seitenfehler  []
+REIHE 1/1
+ENDE 0 nach 181 s
