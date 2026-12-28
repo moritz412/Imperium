@@ -6015,7 +6015,7 @@ const ORTE=(function(){
   if(!an)return null;
   const R=9,T_NEHMEN=10,KIR_R=30,KIR_MOR=.4,ZEUG_R=14,ZEUG_T=1.5,TURM_R=42,TURM_T=4,MORAL=3,VER=3;   // Zahlen: siehe regeln_belagerung.md
   const att=1-PK.seite,vert=PK.seite,FS=GEL.mauer.form==null?GSAAT:GEL.mauer.form|0,ant=GEL.mauer.ep===0||!!GEL.mauer.stil;
-  const ART={kirche:ant?['Tempel','Der Tempel','den Tempel']:GEL.mauer&&GEL.mauer.art==='orient'?['Moschee','Die Moschee','die Moschee']:GEL.mauer&&GEL.mauer.stil?['Tempel','Der Tempel','den Tempel']:['Kirche','Die Kirche','die Kirche'],zeughaus:['Zeughaus','Das Zeughaus','das Zeughaus'],torhaus:['Torhaus','Das Torhaus','das Torhaus'],turm:['Torturm','Der Torturm','den Torturm']};
+  const ART={kirche:ant?['Tempel','Der Tempel','den Tempel']:GEL.mauer.art==='orient'&&GEL.mauer.ep>=2?['Moschee','Die Moschee','die Moschee']:GEL.mauer&&GEL.mauer.stil?['Tempel','Der Tempel','den Tempel']:['Kirche','Die Kirche','die Kirche'],zeughaus:['Zeughaus','Das Zeughaus','das Zeughaus'],torhaus:['Torhaus','Das Torhaus','das Torhaus'],turm:['Torturm','Der Torturm','den Torturm']};
   const NUTZ={kirche:'Truppen in der Nähe halten länger stand',zeughaus:'Schützen füllen hier Munition auf',torhaus:'das Tor steht offen, Verstärkung kommt hier herein',turm:'seine Schützen beherrschen die Straße'};
   const BILD={kirche:ant?'M12 2l10 6H2zM4 10h3v9H4zM10.5 10h3v9h-3zM17 10h3v9h-3zM2 20h20v2H2z':'M10 2h4v5h5v4h-5v11h-4V11H5V7h5z',zeughaus:'M6 3l2.5 4H7v14H5V7H3.5zM12 3l2.5 4H13v14h-2V7H9.5zM18 3l2.5 4H19v14h-2V7h-1.5z',
     torhaus:'M3 22V8l3-2V3h3v2h6V3h3v3l3 2v14h-6v-7a3 3 0 0 0-6 0v7z',turm:'M7 22V10H5V3h3v3h2.5V3h3v3H16V3h3v7h-2v12z'};
