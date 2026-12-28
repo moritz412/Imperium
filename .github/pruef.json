@@ -1,0 +1,1 @@
+[{"n": "t2", "c": "node -r ./cloud.js frei_gross_t.js && node -r ./cloud.js schlacht_auswahl_t.js"}]
