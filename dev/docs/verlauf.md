@@ -768,3 +768,9 @@ Tests: kz_t 6/6, smoke, welt_t 7/7, wesen_t 21/21, leiste_t 13/13, tisch_t 12/12
 - Start: ein Verlauf je Farbe in `vegGround` statt eines je Baum, Gitterwerte in `vnoise` gemerkt. Kartenbilder und Höhenraster nach Prüfsumme gleich. Karte bereit in der Cloud 30,6 → 26 bis 27 s (Rechner ohne Grafikkarte, streut stark). Werkzeug `start_profil.js`.
 - `proto/probe_bewegung.html`: Zweikampf, Gefüge, gemischte Trupps, Heute gegen Neu. Noch nicht im Spiel.
 - Tests: smoke 4/4, welt 7/7, Probe ohne Seitenfehler. Echtes iPad nicht getestet.
+
+## v473 (28.12.) Rüstungen mit Tiefe, Gefallene, Animationsprüfstand
+- Relief und Glanz für Kettenhemd, Schuppen, Lamellen, Platten, Nieten, Leder in der nahen Stufe, ohne neue Texturen. Gefallene verschiedener gedreht, dunkle Lachen am Boden, Schalter `OPT.blut` (Standard an, im Spiel noch ohne Einstellung).
+- Prüfstand `proto/animpruef.html`, Tabelle der schlechtesten Fälle `animpruef.js`. Behoben: Jubeln zu Stehen, Schieben am Geschütz (Fußgleiten 22,3 → 0 cm je Schritt). Offen: Kamel Trab/Galopp springt, Glieder stauchen bei Sarissa, Wurf, Armbrust.
+- Bildzeit nah im Software-Rendering etwa gleich, ein früherer Lauf bis +12 %.
+- Tests: smoke 4/4, front 7/7, schlacht_ui2 20/20, eschlacht_integ 24/24, sturm 7/7, bruecke 7/7. Echtes iPad nicht getestet.
