@@ -1,0 +1,57 @@
+SEE 1 0 {"t":161,"sieg":"A","s":[{"n":8,"da":6,"gen":0,"weg":1,"fl":1,"men":49},{"n":8,"da":0,"gen":7,"weg":0,"fl":1,"men":20}],"erst":{"feuer":32,"entern":36,"verlust":83},"brand":4}
+SEE 1 1 {"t":136,"sieg":"A","s":[{"n":8,"da":6,"gen":1,"weg":0,"fl":1,"men":53},{"n":8,"da":0,"gen":5,"weg":0,"fl":3,"men":27}],"erst":{"feuer":32,"entern":38,"verlust":80},"brand":7}
+SEE 1 2 {"t":303,"sieg":"A","s":[{"n":8,"da":3,"gen":1,"weg":3,"fl":1,"men":24},{"n":8,"da":0,"gen":3,"weg":2,"fl":3,"men":10}],"erst":{"feuer":40,"entern":35,"verlust":89},"brand":5}
+SEE 1 3 {"t":183,"sieg":"A","s":[{"n":8,"da":6,"gen":0,"weg":1,"fl":1,"men":39},{"n":8,"da":0,"gen":6,"weg":1,"fl":1,"men":9}],"erst":{"feuer":31,"entern":38,"verlust":105},"brand":4}
+SEE 1 4 {"t":164,"sieg":"A","s":[{"n":8,"da":7,"gen":0,"weg":1,"fl":0,"men":47},{"n":8,"da":0,"gen":6,"weg":0,"fl":2,"men":22}],"erst":{"feuer":39,"entern":38,"verlust":77},"brand":3}
+SEE 1 5 {"t":297,"sieg":"A","s":[{"n":8,"da":3,"gen":3,"weg":2,"fl":0,"men":18},{"n":8,"da":0,"gen":2,"weg":2,"fl":4,"men":4}],"erst":{"feuer":32,"entern":38,"verlust":74},"brand":7}
+SEE 1 6 {"t":140,"sieg":"A","s":[{"n":8,"da":6,"gen":1,"weg":0,"fl":1,"men":48},{"n":8,"da":0,"gen":4,"weg":0,"fl":4,"men":23}],"erst":{"feuer":42,"entern":35,"verlust":82},"brand":4}
+SEE 1 7 {"t":175,"sieg":"A","s":[{"n":8,"da":6,"gen":0,"weg":1,"fl":1,"men":45},{"n":8,"da":0,"gen":6,"weg":0,"fl":2,"men":25}],"erst":{"feuer":34,"entern":35,"verlust":98},"brand":3}
+SEE 1 8 {"t":164,"sieg":"A","s":[{"n":8,"da":6,"gen":0,"weg":2,"fl":0,"men":37},{"n":8,"da":0,"gen":5,"weg":0,"fl":3,"men":22}],"erst":{"feuer":33,"entern":37,"verlust":84},"brand":2}
+SEE 1 9 {"t":208,"sieg":"A","s":[{"n":8,"da":4,"gen":1,"weg":1,"fl":2,"men":35},{"n":8,"da":0,"gen":5,"weg":1,"fl":2,"men":12}],"erst":{"feuer":70,"entern":38,"verlust":96},"brand":3}
+MITTEL ep=1 Dauer 193.1 s (136-303) Sieg A 10/10 offen 0 | A versenkt 1.2 genommen 0.7 von 8 | B versenkt 0.6 genommen 4.9 von 8 | brennende 4.2 | erster Verlust 86.8 s, Entern ab 36.8 s
+SEE 2 0 {"t":199,"sieg":"A","s":[{"n":8,"da":5,"gen":0,"weg":1,"fl":2,"men":35},{"n":8,"da":0,"gen":1,"weg":6,"fl":1,"men":1}],"erst":{"feuer":32,"entern":33,"verlust":63},"brand":12}
+SEE 2 1 {"t":186,"sieg":"A","s":[{"n":8,"da":4,"gen":1,"weg":2,"fl":1,"men":26},{"n":8,"da":0,"gen":3,"weg":4,"fl":1,"men":13}],"erst":{"feuer":33,"entern":33,"verlust":79},"brand":12}
+SEE 2 2 {"t":152,"sieg":"A","s":[{"n":8,"da":8,"gen":0,"weg":0,"fl":0,"men":43},{"n":8,"da":0,"gen":3,"weg":3,"fl":2,"men":17}],"erst":{"feuer":33,"entern":33,"verlust":68},"brand":12}
+SEE 2 3 {"t":250,"sieg":"A","s":[{"n":8,"da":2,"gen":1,"weg":5,"fl":0,"men":18},{"n":8,"da":0,"gen":1,"weg":7,"fl":0,"men":1}],"erst":{"feuer":29,"entern":33,"verlust":71},"brand":14}
+SEE 2 4 {"t":208,"sieg":"A","s":[{"n":8,"da":3,"gen":1,"weg":3,"fl":1,"men":30},{"n":8,"da":0,"gen":0,"weg":6,"fl":2,"men":14}],"erst":{"feuer":33,"entern":33,"verlust":80},"brand":12}
+SEE 2 5 {"t":173,"sieg":"A","s":[{"n":8,"da":3,"gen":1,"weg":3,"fl":1,"men":26},{"n":8,"da":0,"gen":0,"weg":6,"fl":2,"men":13}],"erst":{"feuer":33,"entern":33,"verlust":63},"brand":13}
+SEE 2 6 {"t":195,"sieg":"A","s":[{"n":8,"da":3,"gen":1,"weg":3,"fl":1,"men":21},{"n":8,"da":0,"gen":1,"weg":5,"fl":2,"men":10}],"erst":{"feuer":33,"entern":33,"verlust":64},"brand":15}
+SEE 2 7 {"t":155,"sieg":"A","s":[{"n":8,"da":6,"gen":1,"weg":0,"fl":1,"men":48},{"n":8,"da":0,"gen":3,"weg":2,"fl":3,"men":11}],"erst":{"feuer":33,"entern":33,"verlust":60},"brand":12}
+SEE 2 8 {"t":156,"sieg":"A","s":[{"n":8,"da":6,"gen":2,"weg":0,"fl":0,"men":32},{"n":8,"da":0,"gen":4,"weg":2,"fl":2,"men":11}],"erst":{"feuer":32,"entern":33,"verlust":79},"brand":13}
+SEE 2 9 {"t":195,"sieg":"A","s":[{"n":8,"da":4,"gen":1,"weg":2,"fl":1,"men":23},{"n":8,"da":0,"gen":0,"weg":6,"fl":2,"men":3}],"erst":{"feuer":33,"entern":33,"verlust":73},"brand":14}
+MITTEL ep=2 Dauer 186.9 s (152-250) Sieg A 10/10 offen 0 | A versenkt 1.9 genommen 0.9 von 8 | B versenkt 4.7 genommen 1.6 von 8 | brennende 12.9 | erster Verlust 70 s, Entern ab 33 s
+SEE 3 0 {"t":312,"sieg":"A","s":[{"n":8,"da":2,"gen":2,"weg":1,"fl":3,"men":21},{"n":8,"da":0,"gen":3,"weg":2,"fl":3,"men":8}],"erst":{"feuer":null,"entern":37,"verlust":73},"brand":0}
+SEE 3 1 {"t":416,"sieg":"B","s":[{"n":8,"da":0,"gen":3,"weg":3,"fl":2,"men":3},{"n":8,"da":2,"gen":0,"weg":2,"fl":4,"men":13}],"erst":{"feuer":null,"entern":37,"verlust":85},"brand":0}
+SEE 3 2 {"t":335,"sieg":"B","s":[{"n":8,"da":0,"gen":3,"weg":0,"fl":5,"men":13},{"n":8,"da":3,"gen":4,"weg":1,"fl":0,"men":28}],"erst":{"feuer":null,"entern":37,"verlust":73},"brand":0}
+SEE 3 3 {"t":322,"sieg":"A","s":[{"n":8,"da":4,"gen":1,"weg":0,"fl":3,"men":24},{"n":8,"da":0,"gen":3,"weg":3,"fl":2,"men":9}],"erst":{"feuer":null,"entern":36,"verlust":74},"brand":0}
+SEE 3 4 {"t":287,"sieg":"A","s":[{"n":8,"da":3,"gen":0,"weg":3,"fl":2,"men":14},{"n":8,"da":0,"gen":5,"weg":1,"fl":2,"men":13}],"erst":{"feuer":null,"entern":39,"verlust":101},"brand":0}
+SEE 3 5 {"t":202,"sieg":"A","s":[{"n":8,"da":3,"gen":3,"weg":0,"fl":2,"men":27},{"n":8,"da":0,"gen":3,"weg":1,"fl":4,"men":12}],"erst":{"feuer":null,"entern":35,"verlust":84},"brand":0}
+SEE 3 6 {"t":261,"sieg":"A","s":[{"n":8,"da":4,"gen":2,"weg":0,"fl":2,"men":32},{"n":8,"da":0,"gen":5,"weg":2,"fl":1,"men":5}],"erst":{"feuer":null,"entern":37,"verlust":59},"brand":0}
+SEE 3 7 {"t":621,"sieg":"B","s":[{"n":8,"da":0,"gen":3,"weg":3,"fl":2,"men":5},{"n":8,"da":0,"gen":0,"weg":6,"fl":2,"men":1}],"erst":{"feuer":null,"entern":37,"verlust":83},"brand":0}
+SEE 3 8 {"t":466,"sieg":"A","s":[{"n":8,"da":2,"gen":3,"weg":1,"fl":2,"men":14},{"n":8,"da":0,"gen":2,"weg":5,"fl":1,"men":3}],"erst":{"feuer":null,"entern":36,"verlust":79},"brand":0}
+SEE 3 9 {"t":413,"sieg":"B","s":[{"n":8,"da":0,"gen":2,"weg":3,"fl":3,"men":7},{"n":8,"da":1,"gen":2,"weg":3,"fl":2,"men":13}],"erst":{"feuer":null,"entern":42,"verlust":81},"brand":0}
+MITTEL ep=3 Dauer 363.5 s (202-621) Sieg A 6/10 offen 0 | A versenkt 1.4 genommen 2.2 von 8 | B versenkt 2.6 genommen 2.7 von 8 | brennende 0 | erster Verlust 79.2 s, Entern ab 37.3 s
+SEE 5 0 {"t":1160,"sieg":"A","s":[{"n":8,"da":1,"gen":4,"weg":1,"fl":2,"men":14},{"n":8,"da":0,"gen":1,"weg":6,"fl":1,"men":3}],"erst":{"feuer":null,"entern":35,"verlust":90},"brand":0}
+SEE 5 1 {"t":636,"sieg":"B","s":[{"n":8,"da":0,"gen":2,"weg":1,"fl":5,"men":6},{"n":8,"da":1,"gen":2,"weg":4,"fl":1,"men":14}],"erst":{"feuer":null,"entern":34,"verlust":84},"brand":0}
+SEE 5 2 {"t":219,"sieg":"A","s":[{"n":8,"da":4,"gen":3,"weg":0,"fl":1,"men":36},{"n":8,"da":0,"gen":2,"weg":3,"fl":3,"men":12}],"erst":{"feuer":null,"entern":34,"verlust":95},"brand":0}
+SEE 5 3 {"t":1500,"sieg":"offen","s":[{"n":8,"da":1,"gen":3,"weg":3,"fl":1,"men":13},{"n":8,"da":1,"gen":0,"weg":7,"fl":0,"men":6}],"erst":{"feuer":null,"entern":35,"verlust":69},"brand":0}
+SEE 5 4 {"t":162,"sieg":"B","s":[{"n":8,"da":0,"gen":5,"weg":0,"fl":3,"men":22},{"n":8,"da":7,"gen":1,"weg":0,"fl":0,"men":40}],"erst":{"feuer":null,"entern":37,"verlust":93},"brand":0}
+SEE 5 5 {"t":422,"sieg":"B","s":[{"n":8,"da":0,"gen":4,"weg":1,"fl":3,"men":5},{"n":8,"da":3,"gen":2,"weg":2,"fl":1,"men":18}],"erst":{"feuer":null,"entern":34,"verlust":76},"brand":0}
+SEE 5 6 {"t":256,"sieg":"A","s":[{"n":8,"da":5,"gen":1,"weg":1,"fl":1,"men":37},{"n":8,"da":0,"gen":3,"weg":5,"fl":0,"men":3}],"erst":{"feuer":null,"entern":34,"verlust":74},"brand":0}
+SEE 5 7 {"t":480,"sieg":"A","s":[{"n":8,"da":1,"gen":5,"weg":1,"fl":1,"men":13},{"n":8,"da":0,"gen":3,"weg":5,"fl":0,"men":4}],"erst":{"feuer":null,"entern":35,"verlust":94},"brand":0}
+SEE 5 8 {"t":164,"sieg":"B","s":[{"n":8,"da":0,"gen":6,"weg":0,"fl":2,"men":25},{"n":8,"da":8,"gen":0,"weg":0,"fl":0,"men":47}],"erst":{"feuer":null,"entern":34,"verlust":95},"brand":0}
+SEE 5 9 {"t":291,"sieg":"A","s":[{"n":8,"da":3,"gen":2,"weg":1,"fl":2,"men":29},{"n":8,"da":0,"gen":1,"weg":5,"fl":2,"men":8}],"erst":{"feuer":null,"entern":34,"verlust":76},"brand":0}
+MITTEL ep=5 Dauer 529 s (162-1500) Sieg A 5/10 offen 1 | A versenkt 0.9 genommen 3.5 von 8 | B versenkt 3.7 genommen 1.5 von 8 | brennende 0 | erster Verlust 84.6 s, Entern ab 34.6 s
+SEE 4 0 {"t":564,"sieg":"A","s":[{"n":8,"da":1,"gen":1,"weg":5,"fl":1,"men":9},{"n":8,"da":0,"gen":0,"weg":7,"fl":1,"men":2}],"erst":{"feuer":43,"entern":58,"verlust":73},"brand":11}
+SEE 4 1 {"t":350,"sieg":"A","s":[{"n":8,"da":3,"gen":0,"weg":2,"fl":3,"men":18},{"n":8,"da":0,"gen":1,"weg":5,"fl":2,"men":4}],"erst":{"feuer":82,"entern":72,"verlust":97},"brand":7}
+SEE 4 2 {"t":635,"sieg":"B","s":[{"n":8,"da":0,"gen":0,"weg":7,"fl":1,"men":0},{"n":8,"da":1,"gen":1,"weg":6,"fl":0,"men":6}],"erst":{"feuer":58,"entern":76,"verlust":75},"brand":11}
+SEE 4 3 {"t":264,"sieg":"A","s":[{"n":8,"da":6,"gen":1,"weg":0,"fl":1,"men":35},{"n":8,"da":0,"gen":2,"weg":1,"fl":5,"men":13}],"erst":{"feuer":63,"entern":64,"verlust":87},"brand":2}
+SEE 4 4 {"t":609,"sieg":"B","s":[{"n":8,"da":0,"gen":0,"weg":7,"fl":1,"men":0},{"n":8,"da":1,"gen":0,"weg":7,"fl":0,"men":3}],"erst":{"feuer":45,"entern":253,"verlust":73},"brand":14}
+SEE 4 5 {"t":755,"sieg":"A","s":[{"n":8,"da":1,"gen":2,"weg":5,"fl":0,"men":5},{"n":8,"da":0,"gen":1,"weg":7,"fl":0,"men":1}],"erst":{"feuer":45,"entern":85,"verlust":70},"brand":8}
+SEE 4 6 {"t":1483,"sieg":"B","s":[{"n":8,"da":0,"gen":0,"weg":7,"fl":1,"men":2},{"n":8,"da":1,"gen":0,"weg":7,"fl":0,"men":2}],"erst":{"feuer":76,"entern":226,"verlust":87},"brand":11}
+SEE 4 7 {"t":572,"sieg":"A","s":[{"n":8,"da":3,"gen":1,"weg":3,"fl":1,"men":12},{"n":8,"da":0,"gen":1,"weg":4,"fl":3,"men":6}],"erst":{"feuer":45,"entern":59,"verlust":93},"brand":8}
+SEE 4 8 {"t":610,"sieg":"B","s":[{"n":8,"da":0,"gen":0,"weg":7,"fl":1,"men":2},{"n":8,"da":1,"gen":0,"weg":7,"fl":0,"men":5}],"erst":{"feuer":53,"entern":58,"verlust":78},"brand":13}
+SEE 4 9 {"t":852,"sieg":"B","s":[{"n":8,"da":0,"gen":1,"weg":6,"fl":1,"men":2},{"n":8,"da":1,"gen":1,"weg":6,"fl":0,"men":6}],"erst":{"feuer":41,"entern":72,"verlust":88},"brand":6}
+MITTEL ep=4 Dauer 669.4 s (264-1483) Sieg A 5/10 offen 0 | A versenkt 4.9 genommen 0.6 von 8 | B versenkt 5.7 genommen 0.7 von 8 | brennende 9.1 | erster Verlust 82.1 s, Entern ab 102.3 s
+FERTIG
+ENDE 0 nach 436 s
