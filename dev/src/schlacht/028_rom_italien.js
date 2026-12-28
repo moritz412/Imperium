@@ -172,7 +172,7 @@ function fernSchatten(S,n){const P=[],v=(x,y,zz)=>[x,y,zz],tri=(a,b,c)=>P.push(.
   S.tick=function(C){tick.call(this,C);let k=0,s='';for(const m of fern){const c=m.visible?m.count:0;s+=c+',';}const p=C.position;s+=(p.x|0)+','+(p.z|0);if(s===sig)return;sig=s;
     for(const m of fern)if(m.visible)for(let i=0;i<m.count;i++){M.fromArray(m.instanceMatrix.array,i*16).multiply(box.get(m));M.toArray(im.instanceMatrix.array,16*k++);}im.count=k;im.visible=k>0;im.instanceMatrix.needsUpdate=true;};
   S.weg=()=>{weg();g.dispose();mat.dispose();};S.meshes.push(im);return S;}
-return{stadt,putz,bauweise,KAT,BAUTEN};})();
+return{stadt,putz,bauweise,KAT,BAUTEN,schatten:fernSchatten};})();
 /*<HAUSAN*/
 /*WEHR>*/
 /* Stadtmauer aus Bauteilen in echten Maßen (Meter), Mittelalter. Nutzt HAUS (Bilder, Material, Bauwerkzeug).

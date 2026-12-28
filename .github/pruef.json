@@ -1,0 +1,1 @@
+[{"n": "han", "c": "node -r ./cloud.js han_bild.js han"}, {"n": "hang", "c": "node -r ./cloud.js han_bild.js hang"}, {"n": "hangv", "c": "node -r ./cloud.js han_bild.js hang vorher_tmp"}, {"n": "szv", "c": "node -r ./cloud.js _szv_t.js"}, {"n": "sz", "c": "node -r ./cloud.js sturmziel_t.js"}]
