@@ -816,7 +816,7 @@ const UPAL={value:[]};   // Farbpalette der Völker (aus KFARB, beim Start gefü
 /* ---- Figuren v2 (Dez. 2026): eigene Figuren aus dev/pc/figur2 (3 Stufen, Farb-/Normal-/Materialtextur, gemeinsame Bewegungen je Kampfart) ---- */
 const F2=(()=>{
 const SKIN=`
-attribute vec4 aBone;attribute vec4 aWeight;attribute vec4 aAnim;attribute vec4 aAnimAlt;attribute vec3 aLoop;attribute float aVG;
+attribute vec4 aBone;attribute vec4 aWeight;attribute vec4 aAnim;attribute vec4 aAnimAlt;attribute vec4 aLoop;attribute float aVG;
 uniform float uTime;uniform highp sampler2D uAnimTex;uniform vec2 uTexSize;
 vec4 bTex(float bone,float row,float k){return texture2D(uAnimTex,vec2((bone*4.0+k+0.5)/uTexSize.x,(row+0.5)/uTexSize.y));}
 mat4 bMat(float bone,float r0,float r1,float fr){
@@ -835,7 +835,8 @@ float blN=clamp((uTime-aLoop.z)/0.2,0.0,1.0);
 if(blN<1.0){mat4 skO=skinClip(aAnimAlt,mod(aLoop.y,2.0));skM=skO+(skM-skO)*blN;}
 if(aVG<254.5&&mod(floor(aVG/exp2(floor(aLoop.x*0.5))+0.001),2.0)<0.5)skM=mat4(0.0);`;
 /* 28.12.: Elefantenführer (aLoop.y+2) spreizen die Beine um den breiten Hals, sonst verschwinden sie im Tier. Knochen 2–5 und 27–30 = Beine */
-const SPREIZ=`if(aLoop.y>1.5){float bw=0.0;for(int i=0;i<4;i++){float b=aBone[i];if((b>1.5&&b<5.5)||(b>26.5&&b<30.5))bw+=aWeight[i];}transformed.x+=sign(position.x)*bw*.27*clamp((.99-transformed.y)/.34,0.0,1.0);}`;
+const SPREIZ=`if(aLoop.y>1.5){float bw=0.0;for(int i=0;i<4;i++){float b=aBone[i];if((b>1.5&&b<5.5)||(b>26.5&&b<30.5))bw+=aWeight[i];}transformed.x+=sign(position.x)*bw*.27*clamp((.99-transformed.y)/.34,0.0,1.0);}
+if(aLoop.w>0.5){float sx=mod(aLoop.w,256.0)/200.0-0.635,sz=floor(aLoop.w/256.0)/200.0-0.635,hh=max(transformed.y-0.45,0.0);transformed.x+=sx*hh;transformed.z+=sz*hh;transformed.y-=length(vec2(sx,sz))*0.15*clamp(transformed.y,0.0,1.0);}`;   // Treffer (aLoop.w): Oberkörper gibt nach, die Unterschenkel bleiben stehen
 function bewegung(d,b64){   // b2_*.json -> Animations-Textur (4 Spalten je Knochen, three-Achsen) wie bisher
   const nb=d.bones.length,Q=new Int16Array(b64(d.q)),H=new Float32Array(b64(d.hip)),FR=d.frei?new Float32Array(b64(d.frei)):null,nf=FR?d.bones.filter(b=>b.p===-2).length:0,F=new Float32Array(d.h*nb*16),R=new Float32Array(nb*9),X=new Float32Array(nb*3),J=d.j;
   for(let f=0;f<d.h;f++)for(let i=0;i<nb;i++){
@@ -892,6 +893,7 @@ ${o.mensch?'gKopf=smoothstep(1.49,1.55,vRu.y)*(1.0-smoothstep(.15,.22,abs(vRu.x)
 float dkl=gKopf*un*smoothstep(1.12,1.4,rg)*(1.0-step(.5,tr.b))*smoothstep(.006,.014,lu)*(1.0-smoothstep(.022,.07,lu));bc*=1.0+1.15*dkl;g2*=1.0-.75*max(dkl,gKopf*.35);
 bc=mix(bc,bc*mix(vec3(.98,.94,.90),vec3(.60,.50,.42),g2*g2*.55+.45*g2),un*smoothstep(1.12,1.4,rg)*(1.0-hb)*(1.0-step(.5,tr.b)));
 bc=mix(bc,mix(vec3(.30),vec3(lu),.62)*mix(vec3(.80,.60,.36),mix(vec3(.42,.27,.15),vec3(.62,.55,.46),g3),g2),hb);
+${o.mensch?'{float st=gHaut*gKopf*smoothstep(1.525,1.545,vRu.y)*(1.0-smoothstep(1.585,1.60,vRu.y))*smoothstep(.06,.10,vRu.z)*step(.45,fract(vGr*3.17));bc*=mix(vec3(1.0),vec3(.66,.64,.66),st*(.45+.55*nz1(vRu*260.0)));bc*=mix(vec3(1.0),mix(vec3(1.05,1.01,.94),vec3(.76,.72,.63),fract(vGr*7.31)),gKopf*step(.5,tr.b));}':''}   // 28.12.: Bartschatten bei jedem zweiten Mann, Helme verschieden angelaufen
 gStoff=smoothstep(.70,.86,tr.g)*(1.0-gHaut)*(1.0-hb)*(1.0-step(.3,tr.b))*nf;
 if(nf>.01){vec3 rp=vRu+vec3(vGr*9.0,0.0,vGr*5.0);
 if(gStoff>.01){float a=nz1(rp*vec3(17.0,3.6,17.0)),b=nz1(rp*vec3(39.0,8.0,39.0)+a*1.6);gFalt=(a*.65+b*.35)*gStoff;bc*=1.0+(gFalt/gStoff-.5)*.62*gStoff;bc*=1.0-.22*(1.0-.7*hlt)*gStoff*smoothstep(.52,.75,nz1(rp*6.0));}
@@ -932,7 +934,7 @@ function kitBauen(i,pk,id){
     const cap=teil?(stufe?Math.ceil(N*.5):Math.min(N,96)):N;
     g.setAttribute('aAnim',new THREE.InstancedBufferAttribute(new Float32Array(cap*4),4));
     g.setAttribute('aAnimAlt',new THREE.InstancedBufferAttribute(new Float32Array(cap*4),4));
-    g.setAttribute('aLoop',new THREE.InstancedBufferAttribute(new Float32Array(cap*3),3));
+    g.setAttribute('aLoop',new THREE.InstancedBufferAttribute(new Float32Array(cap*4),4));
     g.setAttribute('aTon',new THREE.InstancedBufferAttribute(new Float32Array(cap*4).fill(-1),4));   // Farben je Volk (Palettenindex, Helligkeit)
     const m=new THREE.InstancedMesh(g,stufe==='schatten'?F2.leer:mat,cap);m.frustumCulled=false;m.count=0;m.customDepthMaterial=mat.userData.depth;m.userData.cap=cap;
     m.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(cap*3).fill(1),3);   // Tönung je Instanz (Feldherr); sonst 1 = unverändert
@@ -4352,7 +4354,7 @@ function sterbeDir(j,dx,dz,ua,fm){   // (dx,dz) zeigt vom Gefallenen zum Angreif
   if(WA&&WA.o.length&&!sRt[j]){const wh=wandHoehe(sX[j],sZ[j]);if(wh>.05){if(BU||wandD(sZ[j],sX[j])>-WA.b-.3||wh<1.6)sWY[j]=Math.max(sWY[j],wh);else sFall[j]=wh;}}   // auf Wehrgang, Rampe und Bresche liegen bleiben, von der Leiter herunterfallen
   sSt[j]=S_STIRBT;sAct[j]=0;sFoe[j]=-1;sZei[j]=Math.max(.75,sZei[j]);fundLegen(j,u);
   let ct,z=Math.random();const wucht=!sRt[j]&&ua&&(ua.reit||ua.ele||ua.charge>0||ua.art);
-  if(wucht&&von_vorn&&z<.75){ct=C.sterben_wurf;const l=Math.hypot(dx,dz)+1e-6,v=ua.reit||ua.ele||ua.art?5.6:2.6;sR[j]=Math.atan2(dx,dz);sVX[j]=-dx/l*v;sVZ[j]=-dz/l*v;}   // weggeschleudert
+  if(wucht&&von_vorn&&z<.75){ct=z<.36?C.sterben_wurf:z<.54?C.sterben_dreh:C.sterben_hinten;const l=Math.hypot(dx,dz)+1e-6,v=ua.reit||ua.ele||ua.art?5.6:2.6;sR[j]=Math.atan2(dx,dz);sVX[j]=-dx/l*v;sVZ[j]=-dz/l*v;}   // weggeschleudert (28.12.: nicht mehr immer dieselbe Wurf-Lage)
   else{if(!sRt[j])sVX[j]=sVZ[j]=0;ct=wucht?(z<.6?C.sterben_dreh:C.sterben_vorn):z<.18?C.sterben_dreh:z<.34?C.sterben_langsam:z<.44?C.sterben_knie:von_vorn?(z<.88?C.sterben_hinten:C.sterben_vorn):C.sterben_vorn;}
   sActT[j]=setClip(j,ct,.9+Math.random()*.25,true);
   if(sRt[j]){   // Pferd stürzt und bleibt liegen, der Reiter wird neben ihm zur Leiche
@@ -5511,7 +5513,7 @@ function eigenleben(i,u,st,sp,dt){
   if(st===S_FORM&&sp<.2&&!u.fa&&!zog&&u.feindD>45&&!u.art){   // Ruhe vor dem Kampf: umsehen, Helm richten, Schultern lockern, Waffe prüfen
     const rz=Math.random();
     if(rz<.3&&!(u.beschuss>0)&&!u.engaged){ruhe(i,C.ruhe_bein+((Math.random()*4)|0));return;}
-    if(rz<.55){const L=[C.umsehen,C.helm,C.schultern,u.fern?C.strecken:C.waffe_heben],c=L[(Math.random()*4)|0],K=KIT[sKit[i]];if(K.cl[c]!==K.cl[C.stehen_bereit])sGest[i]=setClip(i,c,.8+Math.random()*.4,true);}
+    if(rz<.55&&!u.def.speer&&!u.def.sar){const L=[C.umsehen,C.helm,C.schultern,u.fern?C.strecken:C.waffe_heben],c=L[(Math.random()*4)|0],K=KIT[sKit[i]];if(K.cl[c]!==K.cl[C.stehen_bereit])sGest[i]=setClip(i,c,.8+Math.random()*.4,true);}
     return;}
   if(st===S_FLIEH||sp>(zog?1.8:.7)||u.fa||u.fern||!u.linie||sFoe[i]>=0&&(sSlot[i]<u.br||u.def.sar))return;
   const nah=st===S_KAMPF||u.feindD<45,rw=(sSlot[i]/u.br)|0,r=Math.random();let ci,d,tp=.8+Math.random()*.45;
@@ -5794,8 +5796,8 @@ const lookVon=(i,K)=>{if(K.mann)return sSlot[i]%3;const h=hash2(i,131);return h<
 let _li=0,SPREIZT=0;   // 2 = Elefantenführer (Beine gespreizt)
 const sStoss=new Float32Array(N*3).fill(-9);   // Treffer nach Schlagrichtung: Richtung x, z und Zeitpunkt (nur Bild, keine Regel)
 function stoss(j,dx,dz,k){const d=Math.hypot(dx,dz)+1e-6;sStoss[j*3]=dx/d*k;sStoss[j*3+1]=dz/d*k;sStoss[j*3+2]=spielzeit;}
-function stossNeigen(M,o,i){const t=(spielzeit-sStoss[i*3+2])/.45;if(!(t>=0&&t<1))return;const e=t<.25?Math.sin(t*2*PI):(1-(t-.25)/.75)**2,x=sStoss[i*3]*e,z=sStoss[i*3+1]*e;   // Oberkörper gibt vom Schlag weg nach, Füße bleiben
-  M[o+4]+=x*M[o+5];M[o+6]+=z*M[o+5];}
+function stossPaket(i,rot){const t=(spielzeit-sStoss[i*3+2])/.45;if(!(t>=0&&t<1))return 0;const e=(t<.25?Math.sin(t*2*PI):(1-(t-.25)/.75)**2)*1.25,x=sStoss[i*3]*e,z=sStoss[i*3+1]*e,c=Math.cos(rot),s=Math.sin(rot),   // vom Schlag weg, in die Achsen der Figur gedreht
+  q=v=>Math.max(1,Math.min(255,Math.round((v+.635)*200)));return q(x*c-z*s)+256*q(x*s+z*c);}
 const sFall=new Float32Array(N);   // wer an der Leiter stirbt, fällt aus dieser Höhe
 function liegeHang(M,o,x,z,t,oben){   // Gefallene liegen am Hang bzw. auf der Rampe an (Scherung nach dem Gefälle); an Kanten bleiben sie waagrecht
   const h=(a,b)=>H(a,b)+(oben?wandHoehe(a,b):GRT?grabenY(a,b):0),e=.7;let gx=(h(x+e,z)-h(x-e,z))/(2*e),gz=(h(x,z+e)-h(x,z-e))/(2*e);if(gx*gx+gz*gz>.64)return;gx*=t;gz*=t;
@@ -5805,12 +5807,11 @@ function instSchreiben(K,l,rot,gr,px,py,pz,An,w,p,br){   // eine Instanz (Matrix
   const M=m.instanceMatrix.array,o=k*16,b=br||1,c=Math.cos(rot)*gr*b,s=Math.sin(rot)*gr*b,cp=p?Math.cos(p):1,sp=p?Math.sin(p):0;
   M[o]=c;M[o+1]=0;M[o+2]=-s;M[o+3]=0;M[o+4]=-sp*s;M[o+5]=cp*gr;M[o+6]=-sp*c;M[o+7]=0;M[o+8]=cp*s;M[o+9]=sp*gr;M[o+10]=cp*c;M[o+11]=0;
   M[o+12]=px;M[o+13]=py;M[o+14]=pz;M[o+15]=1;
-  if(An===sAn&&!sRt[w/12]&&sSt[w/12]<S_STIRBT)stossNeigen(M,o,w/12);
   {const i=w/12;if((An===sAn||An===pAn)&&sSt[i]>=S_STIRBT)liegeHang(M,o,px,pz,Math.min(1,Math.max(0,(spielzeit-sAn[w+2])*1.6)),!!WA&&sWY[i]>.3);}
-  const g=m.geometry.attributes,A=g.aAnim.array,B=g.aAnimAlt.array,L=g.aLoop.array,a=k*4,q=k*3;
+  const g=m.geometry.attributes,A=g.aAnim.array,B=g.aAnimAlt.array,L=g.aLoop.array,a=k*4,q=k*4;
   A[a]=An[w];A[a+1]=An[w+1];A[a+2]=An[w+2];A[a+3]=An[w+3];
   B[a]=An[w+4];B[a+1]=An[w+5];B[a+2]=An[w+6];B[a+3]=An[w+7];
-  L[q]=An[w+8]+2*lk;L[q+1]=An[w+9]+SPREIZT;L[q+2]=An[w+10];
+  L[q]=An[w+8]+2*lk;L[q+1]=An[w+9]+SPREIZT;L[q+2]=An[w+10];L[q+3]=An===sAn&&!sRt[w/12]&&sSt[w/12]<S_STIRBT?stossPaket(w/12,rot):0;
   const T=g.aTon.array,tw=(w/12)*4;T[a]=sTon[tw];if(An===sAn){const z=sZei[w/12]*.44;T[a]+=T[a]<0?-z:z;}T[a+2]=sTon[tw+2];   // Nachkommateil = wie gezeichnet der Mann ist (Blut, Schmutz)
     // Kleidung bzw. Satteldecke in Volksfarbe
   if(An===sAn||An===WAGEN.dAn){T[a+1]=sTon[tw+1];T[a+3]=sTon[tw+3];}else{const h=hash2(tw,71);T[a+1]=K.kamel?KAMF+Math.floor(h*KAMELE.length):FELL0+Math.floor(h*FELLE.length);T[a+3]=.8+.45*hash2(tw,83);}   // Reittier: Fellfarbe je Tier
@@ -5845,7 +5846,11 @@ function baueInstanzen(){
         const mh=ue.mh+ho,mf=ue.mf+vo,cp=Math.cos(p),sp=Math.sin(p),f=gr*(-ue.mh*(SB?Math.sin(p-sSat[q+2]*.8):sp)+mf*cp);px=sX[i]+sn*f;pz=sZ[i]+cs*f;py=gy+gr*(mh*(SB?Math.cos(p-sSat[q+2]*.8):cp)+(SB?0:mf*sp));
         if(!ue.ele){const a=-Math.max(0,Math.min(1,(v_-2.5)/6))*(sCh[i]===1?.24:.17)+.07*h2*ru,pn=p+a,hb=.94*gr;px+=sn*hb*(Math.sin(pn)-Math.sin(p));pz+=cs*hb*(Math.sin(pn)-Math.sin(p));py-=hb*(Math.cos(pn)-Math.cos(p));p=pn;}}   // im schnellen Lauf vorgelehnt, Drehpunkt ist die Hüfte
       SPREIZT=ue.ele&&sSt[i]<S_STIRBT?2:0;instSchreiben(K,l,rr,sGen[i]?gr*1.1:gr,px,py,pz,sAn,i*12,sSt[i]>=S_STIRBT?0:p);if(K.sch&&schat&&(schat>1||la===0))instSchreiben(K,-1,rr,sGen[i]?gr*1.1:gr,px,py,pz,sAn,i*12,sSt[i]>=S_STIRBT?0:p);SPREIZT=0;
-    }else{let px=sX[i]+sOX[i],pz=sZ[i]+sOZ[i],p=sSt[i]<S_STIRBT?sNg[i]:0,py=gy,ro=sR[i];{const ue=U[sUnit[i]];if(sSt[i]===S_FORM&&!ue.fa&&!ue.art&&ue.feindD>40){const ru=Math.max(0,1-(Math.abs(sVX[i])+Math.abs(sVZ[i]))*2.5)*Math.min(1,(ue.feindD-40)/25);ro+=(hash2(i,37)-.5)*.75*ru*ru;}} /* in Ruhe schaut nicht jeder stur geradeaus */if(WA&&sSt[i]>=S_STIRBT&&sFall[i]){const t=Math.min(1,(spielzeit-sAn[i*12+2])*1.7);py+=sFall[i]*(1-t*t);}if(WA&&WA.o.length&&sSt[i]<S_STIRBT&&!U[sUnit[i]].wehr&&leiterT(sX[i],sZ[i])>=0){px=_lx+((i*7)%5-2)*.03;pz=_lz;py=H(px,pz)+_ly;ro=RI?qf(wandAbschnitt(px,pz))+PI:WA.s>0?0:PI;p=0;}
+    }else{let px=sX[i]+sOX[i],pz=sZ[i]+sOZ[i],p=sSt[i]<S_STIRBT?sNg[i]:0,py=gy,ro=sR[i];{const ue=U[sUnit[i]];if(sSt[i]===S_FORM&&!ue.fa&&!ue.art&&ue.feindD>40){const ru=Math.max(0,1-(Math.abs(sVX[i])+Math.abs(sVZ[i]))*2.5)*Math.min(1,(ue.feindD-40)/25);ro+=(hash2(i,37)-.5)*.75*ru*ru;}} /* in Ruhe schaut nicht jeder stur geradeaus */if(WA&&sSt[i]>=S_STIRBT&&(sFall[i]||sWY[i]>WA.h*.8)){const t=Math.min(1,(spielzeit-sAn[i*12+2])*1.7);if(sFall[i])py+=sFall[i]*(1-t*t);if(!BU){   // 28.12., nur Bild: wer von der Leiter fällt, landet vor der Mauer (nicht in ihr); wer auf dem Wehrgang stirbt, liegt längs darauf statt über die Kante
+        const d=wandD(pz,px),s_=RI?_wgs:px,zd=sFall[i]?(d>-WA.b-1.2&&d<WA.b?-WA.b-1.2-((i*7)%5)*.22:d):Math.abs(d)<WA.b+.6?Math.max(-WA.b+.55,Math.min(WA.b-.55,d)):d,k=Math.min(1,t*1.6);
+        if(!sFall[i]&&Math.abs(d)<WA.b+.6){const a=(RI?qf(wandAbschnitt(px,pz)):0)+PI/2+(i&1)*PI,dw=Math.atan2(Math.sin(a-ro),Math.cos(a-ro));ro+=dw*k;}
+        if(zd!==d){const m=d+(zd-d)*k;if(RI){RI.pos(s_,m);px=_wgx;pz=_wgz;}else pz=wandZ(m);}}
+      else if(sFall[i]&&WA.o.length){const e=BU.bei(px,pz,.6);if(e&&BU.bd>-e.q.hb-1.6&&BU.bd<0){const m=(-e.q.hb-1.6-BU.bd)*Math.min(1,t*1.6);px+=e.q.nx*m;pz+=e.q.nz*m;}}}if(WA&&WA.o.length&&sSt[i]<S_STIRBT&&!U[sUnit[i]].wehr&&leiterT(sX[i],sZ[i])>=0){px=_lx+((i*7)%5-2)*.03;pz=_lz;py=H(px,pz)+_ly;ro=RI?qf(wandAbschnitt(px,pz))+PI:WA.s>0?0:PI;p=0;}
       else if(BU){if(WA.o.length&&sSt[i]<S_STIRBT&&!U[sUnit[i]].wehr){const e=BU.bei(px,pz,.3);if(e&&BU.bd>-e.q.hb-2.2&&BU.bd<=-e.q.hb-.9){const d=-e.q.hb-2.2-BU.bd;px+=e.q.nx*d;pz+=e.q.nz*d;}}}
       else if(WA&&WA.o.length&&sSt[i]<S_STIRBT){const d=wandD(pz,px),s_=RI?_wgs:0;if(d>-3.7&&d<-WA.b-.45){const o=wandBei(px,.6,false,pz);if(o&&o.art==='leiter'&&!o.turm){if(RI){RI.pos(s_,-3.7);px=_wgx;pz=_wgz;}else pz=wandZ(-3.7);}}}   // Wartende stehen vor dem Leiterfuß, nicht darunter
       instSchreiben(K,l,ro,sGen[i]?gr*1.1:gr,px,py,pz,sAn,i*12,p,br);if(K.sch&&schat&&(schat>1||la===0))instSchreiben(K,-1,ro,sGen[i]?gr*1.1:gr,px,py,pz,sAn,i*12,p,br);}
