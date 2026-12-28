@@ -1,4 +1,4 @@
-// Probe „Bewegung“: Bilder und Messwerte. Aufruf: node -r ./cloud.js probe_bewegung_t.js [A|B|K|F1|F2|F3|F4|C]
+// Probe „Bewegung“: Bilder und Messwerte. Aufruf: node -r ./cloud.js probe_bewegung_t.js [A|B|K|F1..F5|C]
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
 const W = path.resolve(__dirname, '../..'), PORT = +(process.env.PORT || 8772), teil = process.argv[2] || 'A';
 const typ = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.webp': 'image/webp' };
@@ -18,11 +18,12 @@ const srv = http.createServer((q, a) => fs.readFile(path.join(W, decodeURICompon
     // Gefüge, Eingekreist, Formationen: Übersicht zu mehreren Zeiten, zwei Bildfolgen (0,3 s), Zähler über die ganze Szene
     const F = teil[0] === 'F' ? +teil[1] : 0, q = `szene=${teil[0]}${F ? '&f=' + F : ''}&modus=neu&t=0&ohne=1`, name = teil;
     // [Zeiten der Übersicht], [Beginn Folge nah, Abstand, Blickwinkel], [Beginn Folge Übersicht]
-    const P = { B: [[1.6, 3.2, 9, 24], [15, 7.5, -1.45, .7], 9], K: [[3, 6.6, 16, 42], [14, 8, -.5, .75], 1.0], F1: [[4, 9, 20, 36], [15, 6.5, -1.3, .55], 1.2], F2: [[3, 8, 20, 36], [15, 9, -1.55, .5], 6], F3: [[3, 6, 9, 14], [6, 10, -.6, .8], 3], F4: [[4, 10, 20, 34], [14, 7, -.8, .5], 12] }[name];
+    const P = { B: [[1.6, 3.2, 9, 24], [15, 7.5, -1.45, .7], 9], K: [[2, 6.6, 16, 42], [14, 8, -.5, .75], 1.0], F1: [[3, 9, 19, 30], [8, 8, -1.45, .5], 16.4], F2: [[4, 9, 20, 36], [15, 6.5, -1.3, .55], 1.2], F3: [[3, 8, 20, 36], [15, 9, -1.55, .5], 6], F4: [[3, 6, 9, 14], [6, 10, -.6, .8], 3], F5: [[4, 10, 20, 34], [14, 7, -.8, .5], 12] }[name];
     await p.setViewportSize({ width: 1100, height: 640 }); await auf(q);
     for (const [i, t] of P[0].entries()) { await foto(`${name}_u${i}`, t); }
     await auf(q); for (let i = 0; i < 7; i++) await foto(`${name}_nah${i}`, P[1][0] + i * .3, { dist: P[1][1], yaw: P[1][2], hoch: P[1][3] });
     await auf(q); for (let i = 0; i < 6; i++) await foto(`${name}_folge${i}`, P[2] + i * .3);
+    if (name === 'F1') { await auf(q); await foto('F1_wall_vorn', 1.6, { dist: 9, yaw: 3.5, hoch: .28 }); await foto('F1_wall_seite', 3.8, { dist: 11, yaw: -1.55, hoch: .25 }); }
     if (name === 'B') { await auf(q); await foto('B_flanke0', 14, { dist: 11, yaw: -.15, hoch: .95 }); for (let i = 1; i < 4; i++) await foto(`B_flanke${i}`, 14 + i * .3, { dist: 11, yaw: -.15, hoch: .95 }); await foto('B_oben', 24, { dist: 17, yaw: 0, hoch: 1.45 }); }
     await auf(q); await p.evaluate(() => { const d = 55; for (let t = .5; t < d; t += .5) window.probe.schritt(t); });
     const z = (await p.evaluate(() => window.probe.zaehl()))[0];
