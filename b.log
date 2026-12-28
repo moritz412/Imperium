@@ -1,0 +1,41 @@
+PASS 1180×820 start: 28 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1180×820 start_mehr: 18 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1180×820 start_volk: 307 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1180×820 start_gesch: 178 Teile, abweichend 0/0, Bildpunkte 0.00 %
+FAIL 1180×820 frei: 278 Teile, abweichend 17/17, Bildpunkte 12.48 % [["frei|SPAN||167|501|129|40|15px|Socii","frei|SPAN||307|501|129|40|15px|Hastati","frei|SPAN||447|501|129|40|15px|Manipellegion"],["frei|SPAN||167|501|129|40|15px|Hopliten","frei|SPAN||307|501|129|40|15px|Berufslegion","frei|SPAN||447|501|129|40|15px|Evocati"]]
+PASS 1180×820 ruhm: 87 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1180×820 ruhm_blatt: 110 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1180×820 karte: 28 Teile, abweichend 0/0, Bildpunkte 2.79 %
+PASS 1180×820 heer: 60 Teile, abweichend 0/0, Bildpunkte 2.50 %
+PASS 1180×820 profil: 79 Teile, abweichend 0/0, Bildpunkte 1.14 %
+PASS 1180×820 ort: 75 Teile, abweichend 0/0, Bildpunkte 1.78 %
+PASS 1180×820 ort_fremd: 51 Teile, abweichend 0/0, Bildpunkte 2.40 %
+PASS 1180×820 ausheben: 131 Teile, abweichend 0/0, Bildpunkte 0.87 %
+PASS 1180×820 bote: 44 Teile, abweichend 0/0, Bildpunkte 1.38 %
+PASS 1180×820 stadt: 91 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1180×820 stadt_fest: 86 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1180×820 stadt_einzel: 109 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1180×820 forschung: 134 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1180×820 reich: 34 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1180×820 reich_ziele: 53 Teile, abweichend 0/0, Bildpunkte 0.00 %
+FAIL 1180×820 dip_karte: 18 Teile, abweichend 0/8, Bildpunkte 1.74 % [[],["szene|SPAN|crest|889|360|32|39|17px|","szene|SPAN|t|928|362|67|35|17px|","szene|B||928|362|67|17|16.5px|Samniten"]]
+FAIL 1180×820 dip_gewaehlt: 37 Teile, abweichend 8/8, Bildpunkte 1.81 % [["szene|SPAN|crest|652|273|32|39|17px|","szene|SPAN|t|691|275|67|35|17px|","szene|B||691|275|67|17|16.5px|Samniten"],["szene|SPAN|crest|674|292|32|39|17px|","szene|SPAN|t|713|294|67|35|17px|","szene|B||713|294|67|17|16.5px|Samniten"]]
+PASS 1180×820 dip_wand: 113 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1180×820 tisch: 59 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1180×820 tisch_wahl: 81 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1180×820 kriegsziel: 106 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1180×820 amb_wahl: 43 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1180×820 amb_wertung: 54 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1180×820 krise: 26 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1180×820 hof: 96 Teile, abweichend 0/0, Bildpunkte 2.17 %
+PASS 1180×820 hof_fam: 60 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1180×820 hof_gen: 41 Teile, abweichend 0/0, Bildpunkte 1.38 %
+PASS 1180×820 hof_pol: 65 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1180×820 hof_gov: 32 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1180×820 hof_kir: 45 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1180×820 hof_ag: 46 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1180×820 schatz: 76 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1180×820 menue: 14 Teile, abweichend 0/0, Bildpunkte 1.17 %
+PASS 1180×820 hilfe: 21 Teile, abweichend 0/0, Bildpunkte 0.19 %
+3 Seiten weichen ab
+ENDE 1 nach 1662 s

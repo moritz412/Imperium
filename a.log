@@ -1,0 +1,41 @@
+PASS 1194×834 start: 28 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 start_mehr: 18 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 start_volk: 307 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 start_gesch: 178 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 frei: 278 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 ruhm: 87 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 ruhm_blatt: 110 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 karte: 28 Teile, abweichend 0/0, Bildpunkte 2.00 %
+PASS 1194×834 heer: 60 Teile, abweichend 0/0, Bildpunkte 1.65 %
+PASS 1194×834 profil: 79 Teile, abweichend 0/0, Bildpunkte 0.78 %
+PASS 1194×834 ort: 75 Teile, abweichend 0/0, Bildpunkte 1.09 %
+PASS 1194×834 ort_fremd: 51 Teile, abweichend 0/0, Bildpunkte 1.79 %
+PASS 1194×834 ausheben: 131 Teile, abweichend 0/0, Bildpunkte 0.28 %
+PASS 1194×834 bote: 44 Teile, abweichend 0/0, Bildpunkte 0.67 %
+PASS 1194×834 stadt: 91 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 stadt_fest: 86 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 stadt_einzel: 109 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 forschung: 134 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 reich: 34 Teile, abweichend 0/0, Bildpunkte 0.05 %
+PASS 1194×834 reich_ziele: 53 Teile, abweichend 0/0, Bildpunkte 0.00 %
+FAIL 1194×834 dip_karte: 26 Teile, abweichend 8/8, Bildpunkte 1.38 % [["szene|SPAN|crest|938|368|32|39|17px|","szene|SPAN|t|977|370|67|35|17px|","szene|B||977|370|67|17|16.5px|Samniten"],["szene|SPAN|crest|961|369|32|39|17px|","szene|SPAN|t|1000|371|67|35|17px|","szene|B||1000|371|67|17|16.5px|Samniten"]]
+FAIL 1194×834 dip_gewaehlt: 29 Teile, abweichend 0/8, Bildpunkte 1.93 % [[],["szene|SPAN|crest|712|304|32|39|17px|","szene|SPAN|t|751|306|67|35|17px|","szene|B||751|306|67|17|16.5px|Samniten"]]
+PASS 1194×834 dip_wand: 113 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 tisch: 59 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 tisch_wahl: 81 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 kriegsziel: 106 Teile, abweichend 0/0, Bildpunkte 0.00 %
+FAIL 1194×834 amb_wahl: 42 Teile, abweichend 14/15, Bildpunkte 37.55 % [["szene|I|bi|35|129|364|371|17px|","szene|DIV||35|500|364|248|17px|","szene|H2||53|500|328|28|25px|Neues Land"],["szene|I|bi|35|129|364|370|17px|","szene|DIV||35|499|364|248|17px|","szene|H2||53|499|328|28|25px|Das Haus sichern"]]
+PASS 1194×834 amb_wertung: 54 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 krise: 26 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 hof: 96 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 hof_fam: 60 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 hof_gen: 41 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 hof_pol: 65 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 hof_gov: 32 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 hof_kir: 45 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 hof_ag: 46 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 schatz: 76 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 menue: 14 Teile, abweichend 0/0, Bildpunkte 0.10 %
+PASS 1194×834 hilfe: 21 Teile, abweichend 0/0, Bildpunkte 0.00 %
+3 Seiten weichen ab
+ENDE 1 nach 1924 s
