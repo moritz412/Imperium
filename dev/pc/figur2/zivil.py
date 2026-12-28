@@ -115,7 +115,7 @@ def bauen(namen):
     def klasse(f, k=KP.KL_STOFF): f.teile[-1]['klasse'] = k
 
     def tunika(f, saum, arm, farbe, toenen=False, borte=None, falten=1.35, **k):
-        h, l = f.gewand(saum=saum, armlang=arm, tief=1150, falten=falten, voxel=.009, **k); basis = tuch(farbe, toenen, saum)
+        h, l = f.gewand(saum=saum, armlang=arm, tief=1000, falten=falten, voxel=.009, **k); basis = tuch(farbe, toenen, saum)
         def mal(p, n):
             m = basis(p, n)
             if borte is not None: q = np.maximum(ss(.026, .022, p[:, 2] - saum), np.exp(-((p[:, 2] - saum - .042) / .004) ** 2)); m['c'] = L.mix(m['c'], A(*borte) * (.85 + .3 * L.vn(p, 60))[:, None], q * .85); m['k'] = np.where(q > .5, 0, m['k'])
@@ -214,12 +214,12 @@ def bauen(namen):
                  [.14, .17, .19, .15, .24, .26, .20, .20, .20, .15, .22, .26, .24], t, 'toga', ab=.026, falten=.014, zahl=3, s=2., fein=(84, 16), grob=(26, 5))
         tuchbahn(f, [(-.20, -.02, 1.02), (-.17, -.18, .82), (-.01, -.21, .62), (.14, -.18, .70), (.20, -.06, .95), (.17, -.11, 1.22), (.15, -.08, 1.42)], [.16, .24, .30, .28, .20, .15, .11], t, 'sinus', ab=.040, falten=.016, zahl=3, s=5., fein=(50, 16), grob=(16, 5))
     def Z_arbeiter(f):
-        tunika(f, .66, .10, BRAUNW, True, falten=1.1); glieder(f, 'sonne', .66, .185); guert(f, (.26, .17, .09), .065)
+        tunika(f, .66, .10, BRAUNW, False, falten=1.1); glieder(f, 'sonne', .66, .185); guert(f, (.26, .17, .09), .065)
         tuchbahn(f, [(0, -.20, 1.02), (0, -.22, .80), (.01, -.20, .60)], [.26, .30, .32], (.27, .17, .09), 'schurz', ab=.020, falten=.006, zahl=1, leder=True, fein=(22, 12), grob=(8, 4))
     def Z_traeger(f): tunika(f, .60, .16, GRAUW, True); glieder(f, 'braun', .60); guert(f); amphore(f)
     def Z_haendler(f):
         tunika(f, .40, .50, (.70, .60, .43), False, borte=(.40, .11, .10)); glieder(f, 'oliv', .40); guert(f, (.28, .15, .08), .045)
-        tuchbahn(f, [(.19, -.12, 1.06), (.17, -.12, 1.28), (.15, -.03, 1.47), (.0, .17, 1.44), (-.15, -.03, 1.47), (-.17, -.12, 1.28), (-.19, -.12, 1.06)], [.12, .13, .15, .26, .15, .13, .12], ROST, 'mantel', ab=.026, falten=.010, zahl=2, s=3.); korb(f)
+        tuchbahn(f, [(.19, -.12, 1.06), (.17, -.12, 1.28), (.15, -.03, 1.47), (.0, .17, 1.49), (-.15, -.03, 1.47), (-.17, -.12, 1.28), (-.19, -.12, 1.06)], [.12, .13, .15, .26, .15, .13, .12], ROST, 'mantel', ab=.026, falten=.010, zahl=2, s=3.); korb(f)
     def frau(f, ton, kleid, toenen, borte):
         f.rockmax = .66
         tunika(f, .06, .60, kleid, toenen, borte=borte, falten=1.5, guertel=1.14, rockw=(.235, .205)); glieder(f, ton, .06, .21); guert(f, (.42, .28, .14), .026, 1.14)
@@ -241,7 +241,7 @@ def bauen(namen):
         BAU[n](f)
         marken = {2: [5, 10], 3: [9, 2, 4]}[len(KOEPFE[n])]
         for i, ((name, st), m) in enumerate(zip(KOEPFE[n], marken)): KP.setze(f, o_, name, KP.stil(**st), m, saat=sum(map(ord, name)) + i)
-        f.art = 'zivil'; B.backe(f, 1024, 32); B.stufen(f, (None, 1500, 400, 4800)); aus = f.stufen; aus[0]['billig'] = aus.pop(3); B.schreibe(f, n, AUS, 'zivil'); print(n, round(time.time() - t), 's', flush=True)
+        f.art = 'zivil'; B.backe(f, 1024, 32); B.stufen(f, (None, 1100, 330, 4500)); aus = f.stufen; aus[0]['billig'] = aus.pop(3); B.schreibe(f, n, AUS, 'zivil'); print(n, round(time.time() - t), 's', flush=True)
 
 if 'bew' in W: bewegungen(); W = [w for w in W if w != 'bew']
 if W: bauen(W)

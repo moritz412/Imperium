@@ -70,3 +70,9 @@ Reiter: `lanze_gesenkt` ist seit v401 eine Schleife (loop in der Datei gesetzt).
 - Danach `unterkleid.py` (Panzerkits) und `sarissa2.py` (A7_silberschild, Schild am Arm).
 - Pferd im Harnisch: `python3 tiere.py <ordner mit b2/k_pferd> <ausgabe> harnisch` → `f2_P_harnisch` (Profilfeld `pferd`).
 - Profilfelder in `einheiten_kampagne.json`: `pferd` (Reittierpaket), `fell:'schimmel'`, `gross` (Körpergröße), `schlacht` (Faktor auf die Stärke nur in der Echtzeitschlacht, gemessen mit `balance_mess.js besondere`).
+
+## 28.12.2026: Einwohner mit feinen Köpfen (`koepfe.py`, `kopf.py`, `zivil.py`)
+- `python3 koepfe.py <koerper>` erzeugt 14 eigene Kopf-Grundnetze (`koerper_k_*.npz`), danach `python3 zivil.py <koerper> <ausgabe> bew alle` (etwa 2 min). `<ausgabe>` braucht `b2_schwert.json`.
+- Je Kit 2–3 Köpfe als Looks; der Schlachtkern wählt sie aus der Zufallszahl der Person. `b2_zivil.json` hat 5 Haltungsblöcke (Mann, Alter, Frau, Amphore, Korb), Zuordnung in `F2.texturen`.
+- Materialkanal der Einwohner = Stoffklasse (Haut .5, Stoff 1, Haar .25). `stufen[0].billig` ist die Nahfigur der Grafikstufe „niedrig“.
+- Für Soldaten nutzbar: `kopf.setze(f, ordner, name, stil, marke)`.
