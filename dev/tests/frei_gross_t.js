@@ -2,6 +2,8 @@
 const {chromium}=require('playwright'),fs=require('fs');const PORT=process.env.PORT||8772,R=[];const ok=(n,c,i='')=>{R.push(!!c);console.log((c?'PASS ':'FAIL ')+n+'  '+JSON.stringify(i));};
 (async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1194,height:834}});p.setDefaultTimeout(300000);const err=[];p.on('pageerror',e=>err.push(e.message));p.on('console',m=>/Freie Schlacht|Schlacht/.test(m.text())&&m.type()!=='log'&&console.log('K',m.text().slice(0,300)));
 await p.addInitScript(()=>{try{localStorage.setItem('imperium.gfx',JSON.stringify({q:'leicht'}));}catch(e){}});await p.route(/fonts\.g/,r=>r.abort());await p.route(/\/imperium\.html$/,r=>r.fulfill({body:fs.readFileSync(__dirname+'/../imperium.html'),contentType:'text/html; charset=utf-8'}));
+/* Schlachtdaten und Figuren aus dev/proto (die Fassung in der Wurzel ist der letzte Stand der Web-App) */
+await p.route(/localhost:\d+\/proto\//,r=>{const f=require('path').join(__dirname,'..',decodeURIComponent(new URL(r.request().url()).pathname));return fs.existsSync(f)?r.fulfill({path:f}):r.continue();});
 await p.goto(`http://localhost:${PORT}/imperium.html`);await p.waitForFunction(()=>document.getElementById('loading').hidden,null,{polling:1000});
 for(const[e,art,ort]of[[2,'sturm',2],[0,'halten',2],[2,'sturm',1]]){await p.evaluate(async e=>{FREI=1;S=null;await freiWelt(e);},e);await p.waitForTimeout(3000);
  await p.evaluate(([a,o])=>{document.querySelector(`[data-fr="art:${a}"]`).click();document.querySelector(`[data-fr="ort:${o}"]`).click();document.querySelector('[data-fr="fest:1"]').click();},[art,ort]);await p.waitForTimeout(800);

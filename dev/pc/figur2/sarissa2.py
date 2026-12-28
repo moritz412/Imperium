@@ -11,9 +11,9 @@ import griff as g
 import pike2
 N_ = lambda v: np.asarray(v, 'f8') / (np.linalg.norm(v) + 1e-12)
 HIER = os.path.dirname(os.path.abspath(__file__))
-def schild_an_den_arm(ordner, F):
+def schild_an_den_arm(ordner, F, kit='A7_phalangit'):
     """Schildteile (starr an der linken Hand, groß) an den Unterarm hängen: Mitte auf 60 % des Unterarms, flach daran anliegend. Liefert die Schildnormale der Ruhelage"""
-    p = ordner + '/f2_A7_phalangit.json'; pk = json.load(open(p)); J = F.J; ha, fa = F.ix['LeftHand'], F.ix['LeftForeArm']; du = N_(J[ha] - J[fa]); R = C = Cn = nn = None
+    p = ordner + f'/f2_{kit}.json'; pk = json.load(open(p)); J = F.J; ha, fa = F.ix['LeftHand'], F.ix['LeftForeArm']; du = N_(J[ha] - J[fa]); R = C = Cn = nn = None
     if pk.get('schildarm'): return np.array(pk['schildarm'])
     for s in pk['stufen']:
         n = s['n']; arr = lambda k, t: np.frombuffer(base64.b64decode(s[k]), t).copy()
@@ -72,7 +72,7 @@ if __name__ == '__main__':
     for art in ('sarissa', 'pike'):
         p = f'{ordner}/b2_{art}.json'; F = Fig(json.load(open(p))); ix = F.ix
         if F.d.get('sar2'):
-            if art == 'sarissa': schild_richten(F, schild_an_den_arm(ordner, F)); F.sichere(p)   # nach fallen.py: Schild der Gefallenen wieder flach
+            if art == 'sarissa': schild_an_den_arm(ordner, F, 'A7_silberschild'); schild_richten(F, schild_an_den_arm(ordner, F)); F.sichere(p)   # nach fallen.py: Schild der Gefallenen wieder flach
             print(art, 'schon fertig'); continue
         if any(c['n'].startswith('ruhe_') for c in F.d['clips']):   # Ruheclips abschneiden, ruhe.py legt sie danach neu an
             ab = min(c['row'] for c in F.d['clips'] if c['n'].startswith('ruhe_')); F.d['clips'] = [c for c in F.d['clips'] if not c['n'].startswith('ruhe_')]; F.d['h'] = ab; F.q = F.q[:ab]; F.hip = F.hip[:ab]; F.cl = {c['n']: c for c in F.d['clips']}
@@ -86,5 +86,5 @@ if __name__ == '__main__':
                 pike2.griff(F, an, c, H)
             print('Griffweite %.2f..%.2f m, neben dem Schaft max %.3f m' % (min(f[1] for f in pike2.FEHL), max(f[1] for f in pike2.FEHL), max(f[0] for f in pike2.FEHL)))
         neue(F, H, an)
-        if art == 'sarissa': schild_richten(F, schild_an_den_arm(ordner, F))
+        if art == 'sarissa': schild_an_den_arm(ordner, F, 'A7_silberschild'); schild_richten(F, schild_an_den_arm(ordner, F))
         F.sichere(p); print(art, 'fertig', F.d['h'])

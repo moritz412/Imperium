@@ -1,7 +1,7 @@
 /* ================= BAUWERKE (mit den HAUS-Bauteilen) ================= */
 function burgbau(P,G,opt){
   const W=HAUS.werk,{q4,kasten,balken,rohr,wo,rein,kugel,lin,mal}=W,R=zufall(P.saat+7),hz=P.hoehe;
-  const F_=(P.art&&FARBEN[P.art])||{},STEIN=F_.stein||[.77,.74,.66],HELL=F_.hell||[.95,.91,.80],QUADER=F_.quader||[1.02,.97,.85],PUTZ=lin(F_.putz||'#d9cfb8'),DN=F_.dach||1,HOLZ=lin('#7d6247'),ALT=lin('#6a5a48'),SCHIEFER=F_.schiefer||[.48,.72,1.02],ZIEGEL=[.90,.80,.74],ALTZIEGEL=[.66,.66,.64],BRAUN=[.76,.64,.56],STROH=[.95,.90,.78];
+  const F_=(P.art&&FARBEN[P.art])||{},STEIN=F_.stein||[1.02,.97,.85],HELL=F_.hell||[1.12,1.06,.92],QUADER=F_.quader||[1.2,1.13,.98],PUTZ=lin(F_.putz||'#d9cfb8'),DN=F_.dach||1,HOLZ=lin('#7d6247'),ALT=lin('#6a5a48'),SCHIEFER=F_.schiefer||[.48,.72,1.02],ZIEGEL=[.90,.80,.74],ALTZIEGEL=[.66,.66,.64],BRAUN=[.76,.64,.56],STROH=[.95,.90,.78];
   const meshes=[];
   /* Flickwerk auf Ziegel (Schicht 3) und Stroh (9): Felder aus alten, bemoosten und neu gedeckten Stücken */
   const wetter=g=>{const p=g.attributes.position,u=g.attributes.aU,c=g.attributes.color,A=c.array;for(let i=0;i<p.count;i+=6){const L=u.getZ(i);if(L!==3&&L!==9)continue;const x=(p.getX(i)+p.getX(i+2))/2,y=(p.getY(i)+p.getY(i+2))/2,z=(p.getZ(i)+p.getZ(i+2))/2,
@@ -348,5 +348,5 @@ function bauen(szene,P,opt={}){const G=new THREE.Group();szene.add(G);const t0=p
   let D=0;G.traverse(m=>{if(m.isMesh){const g=m.geometry,n=(g.index?g.index.count:g.attributes.position.count)/3;D+=n*(m.isInstancedMesh?m.count:1);}});
   return{gruppe:G,figuren:b.figuren,dreiecke:D,zeiten:Z,ms:Math.round(performance.now()-t0),weg(){szene.remove(G);G.traverse(m=>{if(m.isMesh)m.geometry.dispose();});}};}
 
-return{plan,pruefen,bauen,hoehe:(x,z)=>(LETZT||plan()).hoehe(x,z)};})();
+return{plan,pruefen,bauen,texturen,hoehe:(x,z)=>(LETZT||plan()).hoehe(x,z)};})();
 /*<BURG*/

@@ -61,11 +61,12 @@ const ECHT_FERN={
   kugel:{typ:'kugel',reich:85,nachl:[11,15],vorrat:16,schaden:2.7,moral:.9,clip:'bogen',wurfT:.735,v:190,weich:0,rueck:0,streu:1.15,schildW:.12},   // Muskete (22.12.): langsam zu laden, durchschlägt Schilde, erschüttert
   kanone:{typ:'kanone',reich:260,nachl:[11,14],vorrat:12,schaden:6,moral:2.4,clip:'zuenden',wurfT:.735,v:150,weich:0,rueck:0,streu:.45,schildW:.01,durch:true},   // Feldgeschütz: Vollkugel, reißt mehrere Männer mit
   stein:{typ:'stein',reich:70,nachl:[2.5,4],vorrat:25,schaden:.8,ungeschuetzt:1.6,clip:'schleuder',wurfT:.65,v:40,weich:24,rueck:34,voll:.10},
-  naphtha:{typ:'stein',reich:50,nachl:[7,10],vorrat:5,schaden:1.7,moral:2.2,clip:'bogen',wurfT:.72,v:22,weich:20,rueck:30,schildW:.45,voll:.33},   // Töpfe mit brennendem Naphtha (28.12.): kurz, langsam, wenige Würfe, erschüttert. Vorher schossen sie wie Bogenschützen mit 40 % mehr Schaden
+  naphtha:{typ:'stein',naft:1,reich:50,nachl:[7,10],vorrat:5,schaden:1.7,moral:2.2,clip:'speerwurf',wurfT:.55,v:22,weich:20,rueck:30,schildW:.45,voll:.33},   // Töpfe mit brennendem Naphtha (28.12.): kurz, langsam, wenige Würfe, erschüttert. Vorher schossen sie wie Bogenschützen mit 40 % mehr Schaden
 };
-const SARISSA={A7_phalangit:1,M2_pike:1};   // Pakete mit langer Pike (eigene Haltung und Stich)
-const FERN_PAKET={A1_veles:'speer',A4_balearisch:'stein',A7_toxotes:'pfeil',A6_plaenkler:'speer',A8_nubisch:'pfeil',M1_bogen:'pfeil',M3_toxotes:'pfeil',M2_langbogen:'pfeil',M2_armbrust:'pfeil',O1_cn_armbrust:'pfeil',O1_jp_bogen:'pfeil',O1_jp_reiter:'pfeil',M3_ar_bogen:'pfeil',M3_st_bogen:'pfeil',M4_af_bogen:'pfeil',S1_in_bogen:'pfeil',N1_musketier:'kugel',N1_ar_musket:'kugel',N1_as_musket:'kugel',N2_linie:'kugel',A9_skythe:'pfeil',N2_sepoy:'kugel',N2_guerilla:'kugel',N2_grenadier:'kugel',N1_janitschar:'kugel',N2_jaeger:'kugel',U1_az_wurf:'speer',U1_in_schleuder:'stein',U1_pl_bogen:'pfeil',U1_pl_muskete:'kugel',S2_so_bogen:'pfeil',O1_kr_bogen:'pfeil',O1_qing_reiter:'pfeil',N1_strelitze:'kugel',N2_nizam:'kugel'};   // Pakete mit Fern-Clip; andere Fernkämpfer bekommen A1_veles
-const ECHT_PAKET={A6_speer:{schild:.4},A6_nackt:{schild:.35,bloss:true},A6_reiter:{schild:.35},A7_hetairos:{schild:0},M1_berserker:{schild:.35,bloss:true},M2_templer:{schild:.5},N1_landsknecht:{schild:0},N1_rodela:{schild:.4},N1_janitschar:{schild:0},N2_husar:{schild:0},N2_kuerass:{schild:0},N2_jaeger:{schild:0},O1_ashigaru:{schild:0},
+const SARISSA={A7_phalangit:1,M2_pike:1,A7_silberschild:1,M2_gewalthaufe:1};   // Pakete mit langer Pike (eigene Haltung und Stich)
+const FERN_PAKET={M3_naphtha:'speer',A1_veles:'speer',A4_balearisch:'stein',A7_toxotes:'pfeil',A6_plaenkler:'speer',A8_nubisch:'pfeil',M1_bogen:'pfeil',M3_toxotes:'pfeil',M2_langbogen:'pfeil',M2_armbrust:'pfeil',O1_cn_armbrust:'pfeil',O1_jp_bogen:'pfeil',O1_jp_reiter:'pfeil',M3_ar_bogen:'pfeil',M3_st_bogen:'pfeil',M4_af_bogen:'pfeil',S1_in_bogen:'pfeil',N1_musketier:'kugel',N1_ar_musket:'kugel',N1_as_musket:'kugel',N2_linie:'kugel',A9_skythe:'pfeil',N2_sepoy:'kugel',N2_guerilla:'kugel',N2_grenadier:'kugel',N1_janitschar:'kugel',N2_jaeger:'kugel',U1_az_wurf:'speer',U1_in_schleuder:'stein',U1_pl_bogen:'pfeil',U1_pl_muskete:'kugel',S2_so_bogen:'pfeil',O1_kr_bogen:'pfeil',O1_qing_reiter:'pfeil',N1_strelitze:'kugel',N2_nizam:'kugel'};   // Pakete mit Fern-Clip; andere Fernkämpfer bekommen A1_veles
+const ECHT_PAKET={M3_naphtha:{schild:0},A1_praetorianer:{schild:.62},A7_silberschild:{schild:.35},A2_heiligeschar:{schild:.6},A6_gaesat:{schild:.4,bloss:true},M2_plattenreiter:{schild:.5},M2_gewalthaufe:{schild:0},M2_almogavar:{schild:0},N1_doppelsoeldner:{schild:0},N1_langerkerl:{schild:0},N2_graureiter:{schild:0},   // seltene Einheiten (28.12.)
+  A6_speer:{schild:.4},A6_nackt:{schild:.35,bloss:true},A6_reiter:{schild:.35},A7_hetairos:{schild:0},M1_berserker:{schild:.35,bloss:true},M2_templer:{schild:.5},N1_landsknecht:{schild:0},N1_rodela:{schild:.4},N1_janitschar:{schild:0},N2_husar:{schild:0},N2_kuerass:{schild:0},N2_jaeger:{schild:0},O1_ashigaru:{schild:0},
   // Ausrüstung der Figuren: schild = Chance, ein Geschoss von vorn abzuwehren · bloss = ungeschützt (Steine ×1,6)
   A1_hastatus:{schild:.68},A1_veles:{schild:.4},A2_libysch:{schild:.45},A3_iberisch:{schild:.45},
   A4_balearisch:{schild:0,bloss:true},A6_keltisch:{schild:.35,bloss:true},A7_hellenistisch:{schild:.5},
@@ -186,7 +187,8 @@ function schlachtEinheit(e){
   let str=(mod.str||R0.str)*(M.str||1);
   str=Math.round(str*EP_STR(ue,rolle)*10)/10;
   if(tier)str=Math.round(str*1.2*10)/10;
-  const q=str/(R0.str*D.EPOCH_STR[ep]*(rolle==='missile'?D.FERN_EPOCHE[ep]:1)),   // 22.12.: gemessen an der Epoche der Kampagne – veraltete Ausrüstung kämpft schwächer
+  const q=str*(P.schlacht||1)/(R0.str*D.EPOCH_STR[ep]*(rolle==='missile'?D.FERN_EPOCHE[ep]:1)),   // P.schlacht: Feinabstimmung seltener Einheiten nur für die Schlacht (28.12., gemessen)
+      // 22.12.: gemessen an der Epoche der Kampagne – veraltete Ausrüstung kämpft schwächer
     sq=Math.sqrt(q/Math.max(.5,(B.atk||1)*(B.def||1)));   // 31.10.: die Kampagnenstärke der Sondereinheit enthält ihre Boni b.atk/b.def bereits; sie nicht noch einmal aufschlagen (Libyer Abwehr ×1,23, Hopliten, Phalanx waren sonst überstark)
   const G=ECHT_ROLLE[rolle],atkM=(1+RG.b)*(1+.08*wpn),defM=(1+RG.b)*(1+.08*arm),spd=B.spd||1;
   // Figurenpaket (Fernkämpfer brauchen ein Paket mit Wurf-Clips)
@@ -196,6 +198,7 @@ function schlachtEinheit(e){
   {const q=weltPaket(pid,rolle,ue,e.kultur||'',String(e.stamm||e.volk||''),pak)||eigenePaket(pid,rolle,ue,e.kultur,pak);if(q){pak=q;genau=true;}}
   if(V&&/^(speermil|bogen|leichtr|armbr|aufg_sp|aufg_sw|aufg_rt)$/.test(pid)&&!/latein|griech|german|kelt|brit|nord|iber|slaw|thrak/.test(e.kultur||'')){   // 26.12.: Truppen, die jedes Volk hat, tragen die Tracht ihres Volkes
     try{const q=schlachtEinheit(Object.assign({},e,{variante:undefined,rolle})).werte;if(!q.wagen&&!q.ele&&(rolle!=='missile'||FERN_PAKET[q.pakId]==='pfeil')){pak=q.pakId;genau=true;}}catch(x){}}
+  if(pid==='naffat'){pak='M3_naphtha';genau=true;}   // Naphthawerfer: eigene Figur mit Tontopf, gleich aus welcher Kultur
   if(rolle==='missile'&&!FERN_PAKET[pak]){pak=ue>0?'M1_bogen':'A1_veles';genau=false;}   // 22.12.: ab dem Frühmittelalter Bogen statt Velites
   const art=rolle==='art',artN=art?Math.max(2,Math.min(5,Math.round((e.mann!=null?e.mann|0:R0.men*(M.men||1))/10))):0;   // R6: je 10 Mann ein Geschütz (2 bis 5), je Geschütz 3 Mann Bedienung (Figurenpaket Velites)
   const schl=art&&e.kultur==='indigen'&&!e.gewehr,KA=e.kultur,ost=/chines|japan|korea|suedost|khmer/.test(KA),mor=/arab|semit|aegypt|berber|pers|steppe|indisch|afrik|habesch|punisch/.test(KA);
@@ -229,13 +232,14 @@ function schlachtEinheit(e){
   const werte={atk:kap(G.atk*sq*(B.atk||1)*atkM,G.atk),def:kap(G.def*sq*(B.def||1)*defM,G.def),mor:Math.min(ele?72:90,G.mor+2*(B.mor||0)+RG.m),hp:ele?G.hp*3:wagen?G.hp*2.3:G.hp,
     walk:G.walk*spd,run:ele?Math.min(G.run*spd,5.5):G.run*spd,ans:G.ans*(B.chg||1),pike:B.pike||0,skirm:B.skirm?1:(rolle==='missile'?1:0),
     schild:PK.schild,bloss:!!PK.bloss,speer:rolle==='spear',sar:rolle==='spear'&&!ele&&SARISSA[pak]===1,sym:ele?'elefant':reit?G.sym:fern?(fern.typ==='stein'?'schleuder':fern.typ==='pfeil'||fern.typ==='kugel'?'bogen':'wurfspeer'):G.sym,fern,art:art?{guns:artN,crew:3,kan:/kanone|haubitze|bombarde/.test(geraet||''),geraet}:null,pakId:pak,
-    reit,ele,wagen,kamel,lanze:reit&&!ele&&!wagen&&pak!=='A2_numidisch'&&pak!=='N2_husar'&&pak!=='N2_kuerass'&&!FERN_PAKET[pak],rg:ele?3.0:reit?2.1:rolle==='spear'?(B.pike?1.9:1.7):1.6,reach:ele?2.4:reit?1.7:rolle==='spear'?(B.pike?1.35:1.2):1.1};   // Speerlänge: nur wenig weiter als das Schwert (war 2,0/1,45; schon 0,1 m mehr Schlagweite entschied Paargefechte)   // reit = Reiter (Pferd + Reiter je Figur) · lanze = Ansturm mit gesenkter Lanze · rg Schlagweite · reach Standabstand
+    reit,ele,wagen,kamel,brecher:!!B.brecher,pferd:P.pferd||null,fell:P.fell||null,gross:P.gross||1,lanze:reit&&!ele&&!wagen&&pak!=='A2_numidisch'&&pak!=='N2_husar'&&pak!=='N2_kuerass'&&pak!=='N2_graureiter'&&!FERN_PAKET[pak],rg:ele?3.0:reit?2.1:rolle==='spear'?(B.pike?1.9:1.7):1.6,reach:ele?2.4:reit?1.7:rolle==='spear'?(B.pike?1.35:1.2):1.1};   // Speerlänge: nur wenig weiter als das Schwert (war 2,0/1,45; schon 0,1 m mehr Schlagweite entschied Paargefechte)   // reit = Reiter (Pferd + Reiter je Figur) · lanze = Ansturm mit gesenkter Lanze · rg Schlagweite · reach Standabstand
   const f=[];
   if(art){f.push(ue>=3?'Geschütze: größte Reichweite, lange Nachladezeit, die Vollkugel reißt ganze Reihen':'Geschütze: größte Reichweite, lange Nachladezeit, durchschlagender Bolzen');f.push('Sehr langsam; die Bedienung wehrt sich im Nahkampf kaum');}
   else if(fern)f.push(fern.typ==='stein'?'Schleuderer: große Reichweite':fern.typ==='pfeil'?'Bogenschützen: größte Reichweite':fern.typ==='kugel'?'Musketen: schwere Treffer, langsam zu laden, Schilde helfen kaum':'Wurfspeere: kurze Reichweite');
   else if(PULVER_PAK[pak]&&!reit)f.push('Eine Salve aus nächster Nähe, dann das Bajonett');
   if(B.skirm)f.push('Plänkeln: weicht dem Nahkampf aus');else if(rolle==='missile')f.push('Plänkeln (Fernkämpfer weichen aus)');
   if(B.pike)f.push('Pike: Abwehr ×1,5 gegen Ansturm von vorn');
+  if(B.brecher)f.push('Zweihänder: gegen Piken Angriff ×1,6 und Abwehr ×1,5');
   if(ele){f.push('Kriegselefanten: trampeln Gegner nieder, Fußvolk fürchtet sie, Pferde scheuen');f.push('Sehr zäh, aber gegen Wurfspeere und Pfeile verwundbar; einzelne Tiere können in Panik geraten');}
   else if(wagen){f.push('Streitwagen: Wucht im Ansturm, wenden weit, im Stand verwundbar');if(fern)f.push('Speere vom Wagen: weicht früh aus');}
   else if(kamel)f.push('Kamelreiter: ausdauernd, Pferde scheuen vor ihnen');

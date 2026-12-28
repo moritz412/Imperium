@@ -1,0 +1,148 @@
+/* ====================================================================================================
+   Gefüge (28.12., nach der Bewegungsprobe): das Bild der kämpfenden Fußtruppe
+   Eine zweite Schicht nur fürs Zeichnen: eigener Ort (gOX, gOZ gegen sX, sZ), eigene Drehung (gRo) und eigene Clipdaten (gAn) je Mann.
+   Kampfregeln, Trefferzeiten und der Zufall der Schlacht (Math.random) bleiben unberührt; hier würfelt gfR().
+   Ausnahmen mit Wirkung im Feld: umfassen() weiter unten und der Ring um Umstellte (017c_umstellt.js).
+   Schalter: OPT.gefuege oder ?gefuege=alt zeigt den alten Stand.
+   ==================================================================================================== */
+const GFAN=(()=>{const q=OPT.gefuege!=null?OPT.gefuege:new URLSearchParams(location.search).get('gefuege');return q!=='alt'&&q!==false;})();
+const GF_WEIT=140,GF_GLIED=[0,.86,.78,.78,.78,.78];   // bis zu dieser Kameraentfernung (m) · Abstand zum Vordermann je Glied (m, Erfahrungswerte aus formationen.md)
+const gAn=GFAN?new Float32Array(N*12):sAn,gOX=GFAN?new Float32Array(N):sOX,gOZ=GFAN?new Float32Array(N):sOZ,gRo=GFAN?new Float32Array(N):sR;
+const gfN=GFAN?N:0,gMo=new Uint8Array(gfN),gGe=new Uint8Array(gfN),gAch=new Uint8Array(gfN),gBild=new Uint16Array(gfN),gSt=new Float32Array(gfN),gBl=new Float32Array(gfN).fill(-9),gFr=new Float32Array(gfN),
+  gVF=new Float32Array(gfN),gVS=new Float32Array(gfN),gAcB=new Float32Array(gfN),gC=new Array(gfN).fill(null);
+const gfX=i=>GFAN?gOX[i]:0,gfY=i=>GFAN?gOZ[i]:0;   // für Blut und Lachen: dort, wo der Mann gezeichnet ist
+let gfZ=-1,gfBild=0,gfSaat=99;
+const gfR=()=>{gfSaat=gfSaat+0x6D2B79F5>>>0;let t=Math.imul(gfSaat^gfSaat>>>15,1|gfSaat);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+function gfSetze(i,c,sp,ph){   // eigener Clip mit Überblendung; ph = Anteil, bei dem er beginnt. Gibt die Dauer zurück
+  const A=gAn,o=i*12,d=c.len/30/Math.abs(sp);for(let k=0;k<4;k++)A[o+4+k]=A[o+k];A[o+9]=A[o+8];
+  A[o]=c.row;A[o+1]=c.len;A[o+3]=sp;A[o+8]=c.loop?1:0;A[o+2]=spielzeit-(ph?ph*c.len/30/sp:0);A[o+10]=spielzeit;gC[i]=c;gMo[i]=1;return d;}
+function gfGehe(i,c,sp){   // Gangclip: Tempo nachführen, ohne dass die Beine springen
+  const A=gAn,o=i*12;if(gMo[i]!==1||gC[i]!==c){gfSetze(i,c,sp,0);return;}
+  const a=A[o+3];if(Math.abs(sp-a)<Math.abs(a)*.04+.015&&sp>0===a>0)return;
+  let b=((spielzeit-A[o+2])*a*30)%c.len;if(b<0)b+=c.len;A[o+3]=sp;A[o+2]=spielzeit-(sp<0?b-c.len:b)/(sp*30);}
+function gfFolge(i){   // zeigt, was die Kampfregeln vorgeben
+  const A=gAn,o=i*12,neu=sAn[o+2]!==gSt[i];gSt[i]=sAn[o+2];
+  if(gMo[i]===1){gMo[i]=0;gC[i]=null;gBl[i]=spielzeit;for(let k=0;k<4;k++)A[o+4+k]=A[o+k];A[o+9]=A[o+8];A[o+10]=spielzeit;}
+  else if(neu||spielzeit-gBl[i]>.2){for(let k=0;k<12;k++)A[o+k]=sAn[o+k];return;}
+  A[o]=sAn[o];A[o+1]=sAn[o+1];A[o+2]=sAn[o+2];A[o+3]=sAn[o+3];A[o+8]=sAn[o+8];}
+const gfClip=(K,...L)=>{for(const n of L)if(K.clip[n])return K.clip[n];return K.clip.kampf_bereit||K.cl[C.kampf_bereit];};
+const gfAktiv=u=>u.linie&&!u.fern&&u.engaged&&!u.wehr&&!gone(u)&&u.state!=='flieht'&&Math.hypot(u.mx-camera.position.x,u.mz-camera.position.z,camera.position.y-u.hoehe)<GF_WEIT;
+/* Wie weit stehen die Vordersten auseinander (Mitte zu Mitte)? Vor gesenkten Sarissen hält der Gegner an den Spitzen */
+const gfAbstand=(u,v)=>{const s=u.def.sar||v.def.sar;return s?2.9:u.def.speer||v.def.speer?1.4:1.34;};
+function gefuegeBild(){   // je gezeichnetem Bild einmal, vor den Instanzen
+  if(!GFAN)return;const d0=spielzeit-gfZ;gfZ=spielzeit;if(d0===0)return;gfBild=gfBild%60000+1;
+  const neu=d0<0||d0>.6,dt=Math.min(.12,d0);
+  if(!neu)for(const u of U){if(!gfAktiv(u))continue;
+    for(let c=0;c<u.br;c++){let vor=-1;for(let r=0;r<u.tief;r++){const i=u.occ[r*u.br+c];if(i<0||sSt[i]!==S_KAMPF||sRt[i])continue;
+      if(sPl[i])gfMann(u,i,Math.min(9,sPl[i]-1),c,-1,dt);else gfMann(u,i,sUm[i]?0:r,c,vor,dt);gBild[i]=gfBild;if(!sUm[i]&&!sPl[i])vor=i;}}}
+  if(!neu)gfPlatz(dt);
+  for(let i=0;i<NA;i++){if(sSt[i]===S_WEG||sRt[i]||gBild[i]===gfBild)continue;
+    if(neu||sSt[i]>=S_STIRBT){if(neu&&sSt[i]<S_STIRBT){gOX[i]=sOX[i];gOZ[i]=sOZ[i];}gRo[i]=neu?sR[i]:sR[i]+wrap(gRo[i]-sR[i])*Math.max(0,1-dt*3);}
+    else{const k=Math.max(0,1-dt*3.5);gOX[i]=sOX[i]+(gOX[i]-sOX[i])*k;gOZ[i]=sOZ[i]+(gOZ[i]-sOZ[i])*k;gRo[i]=sR[i]+wrap(gRo[i]-sR[i])*k*k;}
+    gGe[i]=0;gVF[i]=gVS[i]=0;gfFolge(i);}
+}
+/* Niemand steht im andern: gezeichnete Männer, die näher als GF_NAH sind, weichen ein Stück auseinander (nur Bild) */
+const GF_NAH=.56,GF_FACH=4096,gfKopf=new Int32Array(GFAN?GF_FACH:0),gfNext=new Int32Array(gfN);
+const gfFach=(a,b)=>(a*73856093^b*19349663)&(GF_FACH-1);
+function gfPlatz(dt){
+  gfKopf.fill(-1);const k=Math.min(.5,dt*9);
+  for(let i=0;i<NA;i++){if(gBild[i]!==gfBild)continue;const x=sX[i]+gOX[i],z=sZ[i]+gOZ[i],a=Math.floor(x/GF_NAH),b=Math.floor(z/GF_NAH);
+    let px=0,pz=0;
+    for(let m=a-1;m<=a+1;m++)for(let n=b-1;n<=b+1;n++)for(let j=gfKopf[gfFach(m,n)];j>=0;j=gfNext[j]){
+      const dx=x-sX[j]-gOX[j],dz=z-sZ[j]-gOZ[j],d2=dx*dx+dz*dz;if(d2>=GF_NAH*GF_NAH||d2<1e-6)continue;const d=Math.sqrt(d2),w=(GF_NAH-d)*k/d;px+=dx*w;pz+=dz*w;gOX[j]-=dx*w;gOZ[j]-=dz*w;}
+    gOX[i]+=px;gOZ[i]+=pz;const h=gfFach(a,b);gfNext[i]=gfKopf[h];gfKopf[h]=i;}
+}
+function gfMann(u,i,r,c,vor,dt){
+  const K=KIT[sKit[i]],D=u.def,act=sAct[i],f=sFoe[i],o=i*12,nx=Math.sin(u.f),nz=Math.cos(u.f),schlaegt=act===A_SCHLAG,pl=sPl[i],um=sUm[i]!==0||pl>0;
+  let px=sX[i]+gOX[i],pz=sZ[i]+gOZ[i],tx=sX[i],tz=sZ[i],so=sR[i];
+  /* --- Platz im Bild --- */
+  if(act===A_TREFFER||act===A_REAKT){tx=px+sVX[i]*dt;tz=pz+sVZ[i]*dt;}
+  else if(WA||wankt(u,i)){tx+=sOX[i];tz+=sOZ[i];}
+  else if(r===0){
+    if(!um){tx+=sOX[i]*.6;tz+=sOZ[i]*.6;}
+    if(f>=0&&!sRt[f]&&sRad[f]<=1&&sSt[f]===S_KAMPF){
+      const fx=sX[f]+gOX[f]-tx,fz=sZ[f]+gOZ[f]-tz,d=Math.hypot(fx,fz)+1e-6,V=U[sUnit[f]];
+      if(d<4.2&&u.pauseT<=0){const w=gfAbstand(u,V),halb=sFoe[f]===i&&V.linie&&!V.fern?(V.def.sar&&!D.sar?.8:D.sar&&!V.def.sar?.2:.5):1,m=Math.max(-1.3,Math.min(.9,(d-w)*halb));tx+=fx/d*m;tz+=fz/d*m;}
+      so=Math.atan2(sX[f]+gOX[f]-px,sZ[f]+gOZ[f]-pz);
+    }else if(!um){   // eben erst nach vorn gerückt: bleibt vorn, bis der Mann der Kampfregeln aufgeschlossen hat
+      const v=gOX[i]*nx+gOZ[i]*nz;if(v>0){slotPos(u,sSlot[i],i);const s=(_tx-sX[i])*nx+(_tz-sZ[i])*nz,w=Math.max(0,Math.min(v,s));tx+=nx*w;tz+=nz*w;}}
+  }else{
+    if(vor>=0){   // dicht hinter den Vordermann, jeder mit eigenem Atem; eine Welle läuft von hinten nach vorn
+      const g=(D.sar?.95:GF_GLIED[Math.min(5,r)])+.05*Math.sin(spielzeit*(r>1?1.7:2.4)-r*1.3+i*1.7)+(u.pauseT>0?.12:0),q=((i*37)%17/16-.5)*.16+(u.gat==='hoplit'&&r%2?.28:0);
+      let ex=sX[vor]+gOX[vor]-nx*g+nz*q-sX[i],ez=sZ[vor]+gOZ[vor]-nz*g-nx*q-sZ[i];const l=Math.hypot(ex,ez),L=r===1?1.5:2;if(l>L){ex*=L/l;ez*=L/l;}tx+=ex;tz+=ez;}
+    const a=wrap(so-u.f);if(!pl&&(f<0||(sX[f]-px)*(sX[f]-px)+(sZ[f]-pz)*(sZ[f]-pz)>7.3))so=u.f+Math.max(-.35,Math.min(.35,a));
+    if(pl&&f<0)so=ringBlick(u,i)+.3*Math.sin(spielzeit*.4+i*2.1);
+  }
+  /* --- Weg dorthin: entweder vor/zurück oder zur Seite, Tempo nach Entfernung --- */
+  let dx=tx-px,dz=tz-pz,d=Math.hypot(dx,dz),v=0;
+  if(gGe[i]?d<.06:d>(r===1?.13:.2))gGe[i]^=1;
+  if(gGe[i]&&!(schlaegt&&d<.9)||act===A_TREFFER||act===A_REAKT){
+    const s=Math.hypot(sVX[i],sVZ[i]);v=Math.max(.55,Math.min(1.3,d*2.6));if(d>.3)v=1.65;if(d>1.3)v=Math.min(3.2,d*1.7);if(d>2.4)v=d*3;v=Math.max(v,s*1.05);
+    if(d>1e-4){const sn=Math.sin(gRo[i]),cs=Math.cos(gRo[i]);let a=dx*sn+dz*cs,q=dx*cs-dz*sn;
+      if(act===A_NIX&&d<1.3&&s<1.2){if(spielzeit>gAcB[i]||Math.abs(gAch[i]?q:a)<.05){const n=Math.abs(q)>Math.abs(a)?1:0;if(n!==gAch[i])gAcB[i]=spielzeit+.45;gAch[i]=n;}if(gAch[i]){a=0;v=Math.min(v,1.1);}else{q=0;if(a<0)v=Math.min(v,1.3);}}
+      const l=Math.hypot(a,q);if(l>1e-4){const w=Math.min(v*dt,l)/l;dx=(a*sn+q*cs)*w;dz=(a*cs-q*sn)*w;}else dx=dz=0;px+=dx;pz+=dz;}else dx=dz=0;
+  }else dx=dz=0;
+  gOX[i]=px-sX[i];gOZ[i]=pz-sZ[i];
+  {const w=wrap(so-gRo[i]),m=dt*(gGe[i]?4.2:3.2);gRo[i]+=w>m?m:w<-m?-m:w;}
+  /* --- Bewegung --- */
+  {const sn=Math.sin(gRo[i]),cs=Math.cos(gRo[i]),k=Math.min(1,dt*18);gVF[i]+=((dx*sn+dz*cs)/dt-gVF[i])*k;gVS[i]+=((dx*cs-dz*sn)/dt-gVS[i])*k;}
+  if(act!==A_NIX||sJub[i]||u.traeger===i&&!K.clip.draengen){
+    if(schlaegt){if(sAn[o+2]!==gSt[i]){gSt[i]=sAn[o+2];const h=gfHieb(u,i,r,K);if(h){gFr[i]=spielzeit+gfSetze(i,h,h.len/30/sDur[i],0);return;}gfFolge(i);return;}if(gMo[i]===1&&spielzeit<gFr[i])return;}
+    gfFolge(i);gFr[i]=0;return;}
+  const vv=Math.hypot(gVF[i],gVS[i]),gr=GROSS(i),geht=gMo[i]===1&&gC[i]!==null&&gC[i].speed>0;
+  if(vv>(geht?.1:.22)){
+    let c,w=gVF[i];
+    if(vv>1.95&&w>vv*.7)c=u.stoss&&i%2?gfClip(K,'sturm','laufen'):gfClip(K,'laufen');
+    else if(D.sar)c=gfClip(K,r>1?'gehen_sarissa_hoch':'gehen_sarissa','gehen');
+    else if(Math.abs(gVS[i])>Math.abs(w)*(geht&&gC[i].n==='g_seit'?.8:1.25)&&K.clip.g_seit){c=K.clip.g_seit;w=gVS[i];}
+    else c=gfClip(K,'g_vor','vorgehen','gehen');
+    gSt[i]=sAn[o+2];gfGehe(i,c,(w<0?-1:1)*Math.max(.2,Math.min(1.9,(c.n==='g_seit'?Math.abs(w):vv)/((c.speed||1.12)*gr))));gFr[i]=0;return;}
+  if(sGest[i]>0&&(sCur[i]===C.bruell||sCur[i]===C.schild_stoss||sCur[i]===C.jubeln||sCur[i]===C.stolpern||sCur[i]===C.ueberkopf)){gfFolge(i);gFr[i]=0;return;}
+  if(D.sar||wankt(u,i)){gfFolge(i);gFr[i]=0;return;}
+  gSt[i]=sAn[o+2];if(spielzeit<gFr[i]&&gMo[i]===1&&!geht)return;
+  gfHaltung(u,i,r,K);
+}
+/* Schlag im Bild: Treffpunkt wie bei den Regeln in der Mitte, Dauer wird angeglichen */
+function gfHieb(u,i,r,K){
+  if(!K.clip.g_stich||!(u.def.schild>0)||sDmg[i]<.9)return null;const z=gfR();
+  if(u.def.speer)return r?(z<.35?K.clip.g_schulter:null):z<.2?K.clip.g_stich:null;
+  if(r)return z<.8?K.clip.g_schulter:null;
+  return u.gat==='rom'?(z<.62?K.clip.g_stich:null):u.gat==='wild'?(z<.45?K.clip.g_hieb:z<.6?K.clip.g_stich:null):z<.35?K.clip.g_stich:z<.65?K.clip.g_hieb:null;
+}
+/* Haltung zwischen den Schlägen: jeder wechselt für sich, hinten wird gestemmt, gedeckt, über die Schulter gelauert */
+function gfHaltung(u,i,r,K){
+  const z=gfR(),sp=.7+gfR()*.6,S=u.def.schild>0,X=K.clip;let c,t=sp,halt=.6+gfR()*1.3,ph=gfR()*.5;
+  if(u.pauseT>0)c=z<.4&&S?gfClip(K,"g_deckung"):z<.75?gfClip(K,'kampf_bereit'):gfClip(K,'stehen_bereit');
+  else if(sPl[i]>3||sPl[i]===2&&u.qU===u.i&&z<.3)c=z<.55?gfClip(K,'kampf_bereit'):z<.9?gfClip(K,'stehen_bereit'):gfClip(K,'jubeln');   // Überzählige und Reserve
+  else if(!S||!X.g_deckung)c=z<(r?.6:.25)?gfClip(K,'draengen'):gfClip(K,'kampf_bereit');
+  else if(!r){if((u.gat==='hoplit'||u.fa==='schildwall')&&z<.7&&X.testudo_vorn){c=X.testudo_vorn;t=.02;}else c=z<.86?X.g_deckung:gfClip(K,'draengen');}
+  else if(r===1){
+    if(z<.26)c=X.g_schieben;else if(z<.42)c=gfClip(K,'draengen');else if(z<.58)c=gfClip(K,'schild_hoch');else if(z<.72)c=X.g_deckung;else if(z<.80)c=gfClip(K,'nachsetzen');else{c=X.g_schulter;t=.07;halt=.5+gfR()*.8;ph=.2+gfR()*.12;}}
+  else c=z<.5?X.g_schieben:z<.72?gfClip(K,'draengen'):z<.92?X.g_deckung:gfClip(K,'schild_hoch');
+  if(c.n==='schild_hoch'){t=.05;ph=.3+gfR()*.2;}
+  const d=gfSetze(i,c,t,ph);if(!c.loop&&t>.1)halt=Math.min(halt,d*(1-ph)-.12);gFr[i]=spielzeit+halt;
+}
+/* Sturz im Bild: die weicheren Stürze der Probe statt immer derselben Todesclips. Dauer und Zufallsfolge der Regeln bleiben */
+const GF_STURZ=['g_fall_knie','g_fall_seite','g_fall_hinten','g_fall_schild'];
+function gfSturz(j,vorn){
+  if(!GFAN||sRt[j])return;const K=KIT[sKit[j]],h=hash2(j,977);if(!K.clip.g_fall_knie||h>(vorn?.7:.35))return;
+  const c=K.clip[GF_STURZ[vorn?(hash2(j,311)*4)|0:0]],o=j*12;sAn[o]=c.row;sAn[o+1]=c.len;sAn[o+8]=0;}
+/* ---- Umfassen: freie Männer der hinteren Glieder lockerer Völker gehen um die Ecke des Gegners, statt hinten zu warten ---- */
+const sUm=new Int8Array(N),UM_MAX=3,UM_TAKT=2.2;   // Umfassende schlagen seltener zu, sonst fielen Schlachten von Stammeskriegern um 15–35 % kürzer aus (gemessen 28.12.)
+function umfassen(u,dt){
+  if(!GFAN||WA||u.gat!=='wild'||(u.umT=(u.umT||0)-dt)>0)return;u.umT=.5;
+  const F=u.nahE>=0?U[u.nahE]:null,an=F&&F.linie&&!F.fern&&u.engaged&&F.engaged&&F.state!=='flieht'&&!u.kessel&&!u.fa&&!FLU&&u.pauseT<=0&&u.lnN>=3&&u.ringT>2*ZK&&Math.abs(wrap(F.f-u.f))>2.2;
+  for(const sg of[-1,1]){let n=0;const frei=an&&umFrei(u,F,sg);
+    for(let k=0;k<u.br;k++){const c=sg<0?k:u.br-1-k;for(let r=0;r<u.tief;r++){const i=u.occ[r*u.br+c];if(i<0||sUm[i]*sg<=0&&!(sUm[i]===0&&frei&&r>1&&k<u.br/2))continue;
+      if(!frei||r<2||n>=Math.min(UM_MAX,F.tief)||sSt[i]!==S_KAMPF||i===u.genId||i===u.traeger){if(sUm[i]*sg>0)sUm[i]=0;continue;}sUm[i]=sg*++n;}}}
+}
+function umFrei(u,F,sg){   // steht neben der Flanke schon jemand?
+  umPlatz(u,F,sg);const x=_tx,z=_tz;for(const v of U){if(v===u||v===F||gone(v)||v.state==='flieht')continue;const dx=x-v.mx,dz=z-v.mz,c=Math.cos(v.f),s=Math.sin(v.f);if(Math.abs(dx*c-dz*s)<v.rx+2.5&&Math.abs(dx*s+dz*c)<v.rz+3)return false;}
+  return Math.abs(x)<FELD_X-4&&Math.abs(z)<FELD_Z-4;}
+function umPlatz(u,F,m){   // Platz m (±1 vorderste Ecke, ±2 dahinter …) an der Seite von F -> _tx,_tz
+  const sg=m<0?-1:1,sn=Math.sin(u.f),cs=Math.cos(u.f),q=sg*((F.br-1)/2*F.abx*F.fk+1.25),t=-(F.tief-1)/2*F.abz*F.fk+(Math.abs(m)-1)*1.15+.2;_tx=F.cx+q*cs+t*sn;_tz=F.cz-q*sn+t*cs;}
+function umWeg(u,i){   // erst seitlich heraus, dann an der Ecke vorbei -> _tx,_tz
+  const F=U[u.nahE],sg=sUm[i]<0?-1:1,sn=Math.sin(u.f),cs=Math.cos(u.f),x=sX[i]-F.cx,z=sZ[i]-F.cz,q=(x*cs-z*sn)*sg,t=x*sn+z*cs,b=(F.br-1)/2*F.abx*F.fk,v=-(F.tief-1)/2*F.abz*F.fk;
+  if(q<b+1&&t>v-3.4){const Q=sg*(b+2.2),T=Math.min(t,v-1.4);_tx=F.cx+Q*cs+T*sn;_tz=F.cz-Q*sn+T*cs;}
+  else if(q<b+1){const Q=sg*(b+2.2),T=v-1.8;_tx=F.cx+Q*cs+T*sn;_tz=F.cz-Q*sn+T*cs;}
+  else umPlatz(u,F,sUm[i]);}

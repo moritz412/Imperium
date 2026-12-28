@@ -13,7 +13,7 @@ const BU=GEL&&GEL.burg&&!GEL.hinterhalt?(()=>{
   /* ---- feines Höhenraster (1 m) im Burgkasten, mit Brücke ---- */
   const HW=KA[1]-KA[0]+1|0,HH=KA[3]-KA[2]+1,HF=new Float32Array(HW*HH),br=P.bruecke,bl=Math.hypot(br.nach[0]-br.von[0],br.nach[2]-br.von[2]),bux=(br.nach[0]-br.von[0])/bl,buz=(br.nach[2]-br.von[2])/bl;
   const aufBr=(x,z,w)=>{const a=(x-br.von[0])*bux+(z-br.von[2])*buz,l=(x-br.von[0])*-buz+(z-br.von[2])*bux;return a>-1.2&&a<bl+.6&&Math.abs(l)<w?a/bl:null;};
-  for(let j=0;j<HH;j++)for(let i=0;i<HW;i++){const x=KA[0]+i,z=KA[2]+j,t=aufBr(x,z,3);let h=P.hoehe(x,z);if(t!=null)h=Math.max(h,br.von[1]+(br.nach[1]-br.von[1])*Math.max(0,Math.min(1,t)));HF[j*HW+i]=h+Y0;}
+  for(let j=0;j<HH;j++)for(let i=0;i<HW;i++){const x=KA[0]+i,z=KA[2]+j,t=aufBr(x,z,Math.max(3,br.breite/2+1.2));let h=P.hoehe(x,z);if(t!=null)h=Math.max(h,br.von[1]+(br.nach[1]-br.von[1])*Math.max(0,Math.min(1,t)));HF[j*HW+i]=h+Y0;}
   const o={P,stufe,art,s,GX,Zo,KA,Y0,toB,toW,boden,h:0,B};
   o.imKasten=(x,z)=>{const fx=Zo-s*z-KA[0],fz=s*x-KA[2];if(!(fx>=0&&fz>=0&&fx<HW-1&&fz<HH-1))return false;const i=fx|0,j=fz|0,tx=fx-i,tz=fz-j,q=j*HW+i,a=HF[q],b=HF[q+1],c=HF[q+HW],d=HF[q+HW+1];o.h=a+(b-a)*tx+(c-a)*tz+(a-b-c+d)*tx*tz;return true;};
   const loch=5;o.imLoch=(x,z)=>{const bx=Zo-s*z,bz=s*x;return bx>KA[0]+loch&&bx<KA[1]-1&&bz>KA[2]+loch&&bz<KA[3]-loch;};

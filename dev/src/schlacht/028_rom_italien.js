@@ -175,7 +175,7 @@ function fernSchatten(S,n){const P=[],v=(x,y,zz)=>[x,y,zz],tri=(a,b,c)=>P.push(.
   S.weg=()=>{weg();g.dispose();mat.dispose();};S.meshes.push(im);return S;}
 /* Bauteile und Muster für die Viertelbauten der Besuchsstadt (032_stadt_viertel.js) */
 const helfer={det:()=>DET,bilder,ein,ringsum,wandF,fernRing,reihe,quad,boden,flaeche,grat,sattel,sattelG,walm,pult,flach,saeule,dolium,vordach,balkon,podium,stoa,sattelDach,giebelfeld,gebaelk,STEIN,MARMOR,SOCKEL,HOLZ,FARBE,DACH,HELL};
-return{stadt,putz,bauweise,KAT,BAUTEN,helfer};})();
+return{stadt,putz,bauweise,KAT,BAUTEN,schatten:fernSchatten,helfer};})();
 /*<HAUSAN*/
 /*WEHR>*/
 /* Stadtmauer aus Bauteilen in echten Maßen (Meter), Mittelalter. Nutzt HAUS (Bilder, Material, Bauwerkzeug).

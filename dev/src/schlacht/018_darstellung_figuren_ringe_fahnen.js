@@ -14,22 +14,23 @@ function liegeHang(M,o,x,z,t,oben){   // Gefallene liegen am Hang bzw. auf der R
   const h=(a,b)=>H(a,b)+(oben?wandHoehe(a,b):GRT?grabenY(a,b):0),e=.7;let gx=(h(x+e,z)-h(x-e,z))/(2*e),gz=(h(x,z+e)-h(x,z-e))/(2*e);if(gx*gx+gz*gz>.64)return;gx*=t;gz*=t;
   M[o+1]+=gx*M[o]+gz*M[o+2];M[o+5]+=gx*M[o+4]+gz*M[o+6];M[o+9]+=gx*M[o+8]+gz*M[o+10];}
 function instSchreiben(K,l,rot,gr,px,py,pz,An,w,p,br){   // eine Instanz (Matrix + Clipdaten) in Kit K, Stufe l; p = Neigung nach vorn (Pferd am Hang)
-  const lk=(An===sAn||An===WAGEN.dAn)&&K.looks>1?lookVon(w/12,K):0,li=l<0?-1:K.ix[l]+lk,m=l<0?K.sch:K.im[li];let k;if(l<0)k=K.ns++;else{if(K.n[li]>=m.userData.cap)return;k=K.n[li]++;if(!l)K.nah++;_li=li;}
+  const lk=(An===sAn||An===gAn||An===WAGEN.dAn)&&K.looks>1?lookVon(w/12,K):0,li=l<0?-1:K.ix[l]+lk,m=l<0?K.sch:K.im[li];let k;if(l<0)k=K.ns++;else{if(K.n[li]>=m.userData.cap)return;k=K.n[li]++;if(!l)K.nah++;_li=li;}
   const M=m.instanceMatrix.array,o=k*16,b=br||1,c=Math.cos(rot)*gr*b,s=Math.sin(rot)*gr*b,cp=p?Math.cos(p):1,sp=p?Math.sin(p):0;
   M[o]=c;M[o+1]=0;M[o+2]=-s;M[o+3]=0;M[o+4]=-sp*s;M[o+5]=cp*gr;M[o+6]=-sp*c;M[o+7]=0;M[o+8]=cp*s;M[o+9]=sp*gr;M[o+10]=cp*c;M[o+11]=0;
   M[o+12]=px;M[o+13]=py;M[o+14]=pz;M[o+15]=1;
-  {const i=w/12;if((An===sAn||An===pAn)&&sSt[i]>=S_STIRBT)liegeHang(M,o,px,pz,Math.min(1,Math.max(0,(spielzeit-sAn[w+2])*1.6)),!!WA&&sWY[i]>.3);}
+  {const i=w/12;if((An===sAn||An===gAn||An===pAn)&&sSt[i]>=S_STIRBT)liegeHang(M,o,px,pz,Math.min(1,Math.max(0,(spielzeit-sAn[w+2])*1.6)),!!WA&&sWY[i]>.3);}
   const g=m.geometry.attributes,A=g.aAnim.array,B=g.aAnimAlt.array,L=g.aLoop.array,a=k*4,q=k*4;
   A[a]=An[w];A[a+1]=An[w+1];A[a+2]=An[w+2];A[a+3]=An[w+3];
   B[a]=An[w+4];B[a+1]=An[w+5];B[a+2]=An[w+6];B[a+3]=An[w+7];
-  L[q]=An[w+8]+2*lk;L[q+1]=An[w+9]+SPREIZT;L[q+2]=An[w+10];L[q+3]=An===sAn&&!sRt[w/12]&&sSt[w/12]<S_STIRBT?stossPaket(w/12,rot):0;
-  const T=g.aTon.array,tw=(w/12)*4;T[a]=sTon[tw];if(An===sAn){const z=sZei[w/12]*.44;T[a]+=T[a]<0?-z:z;}T[a+2]=sTon[tw+2];   // Nachkommateil = wie gezeichnet der Mann ist (Blut, Schmutz)
+  L[q]=An[w+8]+2*lk;L[q+1]=An[w+9]+SPREIZT;L[q+2]=An[w+10];L[q+3]=(An===sAn||An===gAn)&&!sRt[w/12]&&sSt[w/12]<S_STIRBT?stossPaket(w/12,rot):0;
+  const T=g.aTon.array,tw=(w/12)*4;T[a]=sTon[tw];if(An===sAn||An===gAn){const z=sZei[w/12]*.44;T[a]+=T[a]<0?-z:z;}T[a+2]=sTon[tw+2];   // Nachkommateil = wie gezeichnet der Mann ist (Blut, Schmutz)
     // Kleidung bzw. Satteldecke in Volksfarbe
-  if(An===sAn||An===WAGEN.dAn){T[a+1]=sTon[tw+1];T[a+3]=sTon[tw+3];}else{const h=hash2(tw,71);T[a+1]=K.kamel?KAMF+Math.floor(h*KAMELE.length):FELL0+Math.floor(h*FELLE.length);T[a+3]=.8+.45*hash2(tw,83);}   // Reittier: Fellfarbe je Tier
+  if(An===sAn||An===gAn||An===WAGEN.dAn){T[a+1]=sTon[tw+1];T[a+3]=sTon[tw+3];}else{const h=hash2(tw,71),ds=U[sUnit[w/12]].def.fell==='schimmel';T[a+1]=K.kamel?KAMF+Math.floor(h*KAMELE.length):ds?FELL0+5:FELL0+Math.floor(h*FELLE.length);T[a+3]=ds?1.02+.22*hash2(tw,83):.8+.45*hash2(tw,83);}   // Reittier: Fellfarbe je Tier
 }
 const GEN_TON=[[1,1,1],[1,1,1]];   // Tönung des Feldherrn je Seite (aus den Wappenfarben)
 function genTonSetzen(){for(let k=0;k<2;k++){const c=FARBE[k];GEN_TON[k]=[1.5,1.2-.25*((c&255)/255),.5+.35*((c&255)/255)];}}   // goldener Stich, Blauanteil der Wappenfarbe schimmert durch
 function baueInstanzen(){
+  gefuegeBild();
   if(sSat.length<NA*3)sSat=new Float32Array(NA*3).fill(99);
   const cx=camera.position.x,cz=camera.position.z,cy=camera.position.y;WAGEN.neu();
   for(const k of KIT){k.n.fill(0);k.ns=0;k.nah=0;if(k.tint){for(const m of k.im)m.instanceColor.array.fill(1);k.tint=false;k.tintD=true;}}
@@ -40,7 +41,7 @@ function baueInstanzen(){
     {const ue=U[sUnit[i]];if(ue.vers&&ue.side===1)continue;}   // versteckter Feind: nicht zeichnen
     const K=KIT[sKit[i]];
     const dx=sX[i]-cx,dz=sZ[i]-cz,d2=dx*dx+dz*dz+cy*cy,la=d2<NAH*NAH?0:1,l=K.v2?(d2<L0&&K.nah<STUFE.fmax?0:d2<L1?1:2):la;
-    const gr=GROSS(i),br=.93+((i*6101)%97)/97*.15;   // feste Koerpergroesse und Breite je Figur (weniger „Klonheer“, keine Zusatzdaten)
+    const gr=GROSS(i)*U[sUnit[i]].def.gross,br=.93+((i*6101)%97)/97*.15;   // feste Koerpergroesse und Breite je Figur (weniger „Klonheer“, keine Zusatzdaten)
     const gy=H(sX[i],sZ[i])+(WA?Math.max(sWY[i],sSt[i]<S_STIRBT?wandHoehe(sX[i],sZ[i]):0)+(GRT?grabenY(sX[i],sZ[i]):0):0),rt=sRt[i];
     if(rt&&U[sUnit[i]].wagen){WAGEN.zeichne(i,U[sUnit[i]],l,gr,gy,schat&&(schat>1||la===0));}
     else if(rt&&KIT[sMk[i]]){   // Reiter: Pferd am Platz, Reiter darüber (+0,62 m, 0,05 m nach hinten); Elefant: Treiber 2,45 m hoch, 1,05 m vor dem Nullpunkt; gestürzt liegt der Reiter daneben am Boden
@@ -57,7 +58,7 @@ function baueInstanzen(){
         const mh=ue.mh+ho,mf=ue.mf+vo,cp=Math.cos(p),sp=Math.sin(p),f=gr*(-ue.mh*(SB?Math.sin(p-sSat[q+2]*.8):sp)+mf*cp);px=sX[i]+sn*f;pz=sZ[i]+cs*f;py=gy+gr*(mh*(SB?Math.cos(p-sSat[q+2]*.8):cp)+(SB?0:mf*sp));
         if(!ue.ele){const a=-Math.max(0,Math.min(1,(v_-2.5)/6))*(sCh[i]===1?.24:.17)+.07*h2*ru,pn=p+a,hb=.94*gr;px+=sn*hb*(Math.sin(pn)-Math.sin(p));pz+=cs*hb*(Math.sin(pn)-Math.sin(p));py-=hb*(Math.cos(pn)-Math.cos(p));p=pn;}}   // im schnellen Lauf vorgelehnt, Drehpunkt ist die Hüfte
       SPREIZT=ue.ele&&sSt[i]<S_STIRBT?2:0;instSchreiben(K,l,rr,sGen[i]?gr*1.1:gr,px,py,pz,sAn,i*12,sSt[i]>=S_STIRBT?0:p);if(K.sch&&schat&&(schat>1||la===0))instSchreiben(K,-1,rr,sGen[i]?gr*1.1:gr,px,py,pz,sAn,i*12,sSt[i]>=S_STIRBT?0:p);SPREIZT=0;
-    }else{let px=sX[i]+sOX[i],pz=sZ[i]+sOZ[i],p=sSt[i]<S_STIRBT?sNg[i]:0,py=gy,ro=sR[i];{const ue=U[sUnit[i]];if(sSt[i]===S_FORM&&!ue.fa&&!ue.art&&ue.feindD>40){const ru=Math.max(0,1-(Math.abs(sVX[i])+Math.abs(sVZ[i]))*2.5)*Math.min(1,(ue.feindD-40)/25);ro+=(hash2(i,37)-.5)*.75*ru*ru;}} /* in Ruhe schaut nicht jeder stur geradeaus */if(sSt[i]>=S_STIRBT)ro+=(hash2(i,53)-.5)*.85*Math.max(0,Math.min(1,(spielzeit-sAn[i*12+2])*1.4));   // 28.12.: Gefallene liegen nicht alle in dieselbe Richtung
+    }else{let px=sX[i]+gOX[i],pz=sZ[i]+gOZ[i],p=sSt[i]<S_STIRBT?sNg[i]*(GFAN&&gMo[i]?.4:1):0,py=gy,ro=gRo[i];{const ue=U[sUnit[i]];if(sSt[i]===S_FORM&&!ue.fa&&!ue.art&&ue.feindD>40){const ru=Math.max(0,1-(Math.abs(sVX[i])+Math.abs(sVZ[i]))*2.5)*Math.min(1,(ue.feindD-40)/25);ro+=(hash2(i,37)-.5)*.75*ru*ru;}} /* in Ruhe schaut nicht jeder stur geradeaus */if(sSt[i]>=S_STIRBT)ro+=(hash2(i,53)-.5)*.85*Math.max(0,Math.min(1,(spielzeit-sAn[i*12+2])*1.4));   // 28.12.: Gefallene liegen nicht alle in dieselbe Richtung
       if(WA&&sSt[i]>=S_STIRBT&&(sFall[i]||sWY[i]>WA.h*.8)){const t=Math.min(1,(spielzeit-sAn[i*12+2])*1.7);if(sFall[i])py+=sFall[i]*(1-t*t);if(!BU){   // 28.12., nur Bild: wer von der Leiter fällt, landet vor der Mauer (nicht in ihr); wer auf dem Wehrgang stirbt, liegt längs darauf statt über die Kante
         const d=wandD(pz,px),s_=RI?_wgs:px,zd=sFall[i]?(d>-WA.b-1.2&&d<WA.b?-WA.b-1.2-((i*7)%5)*.22:d):Math.abs(d)<WA.b+.6?Math.max(-WA.b+.55,Math.min(WA.b-.55,d)):d,k=Math.min(1,t*1.6);
         if(!sFall[i]&&Math.abs(d)<WA.b+.6){const a=(RI?qf(wandAbschnitt(px,pz)):0)+PI/2+(i&1)*PI,dw=Math.atan2(Math.sin(a-ro),Math.cos(a-ro));ro+=dw*k;}
@@ -65,13 +66,13 @@ function baueInstanzen(){
       else if(sFall[i]&&WA.o.length){const e=BU.bei(px,pz,.6);if(e&&BU.bd>-e.q.hb-1.6&&BU.bd<0){const m=(-e.q.hb-1.6-BU.bd)*Math.min(1,t*1.6);px+=e.q.nx*m;pz+=e.q.nz*m;}}}if(WA&&WA.o.length&&sSt[i]<S_STIRBT&&!U[sUnit[i]].wehr&&leiterT(sX[i],sZ[i])>=0){px=_lx+((i*7)%5-2)*.03;pz=_lz;py=H(px,pz)+_ly;ro=RI?qf(wandAbschnitt(px,pz))+PI:WA.s>0?0:PI;p=0;}
       else if(BU){if(WA.o.length&&sSt[i]<S_STIRBT&&!U[sUnit[i]].wehr){const e=BU.bei(px,pz,.3);if(e&&BU.bd>-e.q.hb-2.2&&BU.bd<=-e.q.hb-.9){const d=-e.q.hb-2.2-BU.bd;px+=e.q.nx*d;pz+=e.q.nz*d;}}}
       else if(WA&&WA.o.length&&sSt[i]<S_STIRBT){const d=wandD(pz,px),s_=RI?_wgs:0;if(d>-3.7&&d<-WA.b-.45){const o=wandBei(px,.6,false,pz);if(o&&o.art==='leiter'&&!o.turm){if(RI){RI.pos(s_,-3.7);px=_wgx;pz=_wgz;}else pz=wandZ(-3.7);}}}   // Wartende stehen vor dem Leiterfuß, nicht darunter
-      instSchreiben(K,l,ro,sGen[i]?gr*1.1:gr,px,py,pz,sAn,i*12,p,br);if(K.sch&&schat&&(schat>1||la===0))instSchreiben(K,-1,ro,sGen[i]?gr*1.1:gr,px,py,pz,sAn,i*12,p,br);}
+      instSchreiben(K,l,ro,sGen[i]?gr*1.1:gr,px,py,pz,gAn,i*12,p,br);if(K.sch&&schat&&(schat>1||la===0))instSchreiben(K,-1,ro,sGen[i]?gr*1.1:gr,px,py,pz,gAn,i*12,p,br);}
     if(sGen[i]){const ic=K.im[_li].instanceColor.array,q=(K.n[_li]-1)*3,tc=GEN_TON[sSide[i]];ic[q]=tc[0];ic[q+1]=tc[1];ic[q+2]=tc[2];K.tint=true;}
     if(!(bm===1||(bm===2&&la===1))){   // auch mit echtem Schatten: kleiner dunkler Kern unter den Füßen, sonst schweben die Figuren (27.12.)
-      const q=nb++*16,bs=rt?(U[sUnit[i]].ele?4.2:2):1.05;BM[q]=bs;BM[q+1]=BM[q+2]=BM[q+3]=BM[q+4]=0;BM[q+5]=1;BM[q+6]=BM[q+7]=BM[q+8]=BM[q+9]=0;BM[q+10]=bs;BM[q+11]=0;BM[q+12]=sX[i]+sOX[i]+BLV[2];BM[q+13]=gy+.06;BM[q+14]=sZ[i]+sOZ[i]+BLV[3];BM[q+15]=1;
+      const q=nb++*16,bs=rt?(U[sUnit[i]].ele?4.2:2):1.05;BM[q]=bs;BM[q+1]=BM[q+2]=BM[q+3]=BM[q+4]=0;BM[q+5]=1;BM[q+6]=BM[q+7]=BM[q+8]=BM[q+9]=0;BM[q+10]=bs;BM[q+11]=0;BM[q+12]=sX[i]+gOX[i]+BLV[2];BM[q+13]=gy+.06;BM[q+14]=sZ[i]+gOZ[i]+BLV[3];BM[q+15]=1;
     }else{   // weicher Kontaktschatten, leicht vom Licht weg versetzt
       const q=nb++*16,bs=rt?(U[sUnit[i]].ele?5.2:2.7):1.9;BM[q]=bs;BM[q+1]=0;BM[q+2]=0;BM[q+3]=0;BM[q+4]=0;BM[q+5]=1;BM[q+6]=0;BM[q+7]=0;BM[q+8]=0;BM[q+9]=0;BM[q+10]=bs;BM[q+11]=0;
-      BM[q+12]=sX[i]+sOX[i]+BLV[0];BM[q+13]=gy+.07;BM[q+14]=sZ[i]+sOZ[i]+BLV[1];BM[q+15]=1;
+      BM[q+12]=sX[i]+gOX[i]+BLV[0];BM[q+13]=gy+.07;BM[q+14]=sZ[i]+gOZ[i]+BLV[1];BM[q+15]=1;
     }
   }
   WAGEN.fertig();blobMesh.count=nb;blobMesh.instanceMatrix.needsUpdate=true;
@@ -89,14 +90,16 @@ function fuse(parts){   // mehrere Teile mit Einzelfarbe zu einer Geometrie
     for(let i=0;i<c;i++){Co[(o+i)*3]=col.r;Co[(o+i)*3+1]=col.g;Co[(o+i)*3+2]=col.b;}o+=c;});
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('normal',new THREE.BufferAttribute(Nr,3));g.setAttribute('color',new THREE.BufferAttribute(Co,3));return g;
 }
+const G_STEIN=lin(44,40,36),G_TOPF=lin(190,96,44);
 const gMesh=(function(){
   const schaft=new THREE.CylinderGeometry(.03,.03,1.45,5,1);schaft.rotateX(PI/2);   // Stab entlang +Z (Flugrichtung)
   const spitze=new THREE.ConeGeometry(.07,.28,5,1);spitze.rotateX(PI/2);spitze.translate(0,0,.86);
   const sg=fuse([{g:schaft,col:lin(122,88,52)},{g:spitze,col:lin(170,170,176)}]);
   const st=new THREE.SphereGeometry(.13,6,5);
   const mk=(g,vc,col)=>{const m=new THREE.InstancedMesh(g,new THREE.MeshLambertMaterial(vc?{vertexColors:true}:{color:col}),GN);
+    if(!vc){for(let i=0;i<GN;i++)m.setColorAt(i,G_STEIN);}   // Farbe je Instanz: Stein oder Tontopf
     m.frustumCulled=false;m.count=0;m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);scene.add(m);return m;};
-  return[mk(sg,true),mk(st,false,lin(44,40,36))];
+  return[mk(sg,true),mk(st,false,0xffffff)];
 })();
 function baueGeschosse(){   // Speere liegen in Flugrichtung (Bahn-Tangente), Steine nur als Punkt
   for(let k=0;k<2;k++){
@@ -107,7 +110,7 @@ function baueGeschosse(){   // Speere liegen in Flugrichtung (Bahn-Tangente), St
       if(a===1){const t=gT[q];px=gO[o3]+gV[o3]*t;py=gO[o3+1]+gV[o3+1]*t-.5*GRAV*t*t;pz=gO[o3+2]+gV[o3+2]*t;vx=gV[o3];vy=gV[o3+1]-GRAV*t;vz=gV[o3+2];}
       if(a===1){const qx=px-camera.position.x,qy=py-camera.position.y,qz=pz-camera.position.z;if(qx*qx+qy*qy+qz*qz<16)continue;}   // direkt vor der Linse wirkt ein Speer riesig
       else{px=gO[o3];py=gO[o3+1];pz=gO[o3+2];vx=gV[o3];vy=gV[o3+1];vz=gV[o3+2];}
-      if(k===1){const e=gSk[q]||1;M[o]=e;M[o+1]=0;M[o+2]=0;M[o+3]=0;M[o+4]=0;M[o+5]=e;M[o+6]=0;M[o+7]=0;M[o+8]=0;M[o+9]=0;M[o+10]=e;M[o+11]=0;}
+      if(k===1){m.setColorAt(n,gNa[q]?G_TOPF:G_STEIN);m.instanceColor.needsUpdate=true;const e=gSk[q]||1;M[o]=e;M[o+1]=0;M[o+2]=0;M[o+3]=0;M[o+4]=0;M[o+5]=gNa[q]?e*1.3:e;M[o+6]=0;M[o+7]=0;M[o+8]=0;M[o+9]=0;M[o+10]=e;M[o+11]=0;}
       else{
         const l=Math.sqrt(vx*vx+vy*vy+vz*vz)||1,fx=vx/l,fy=vy/l,fz=vz/l;let rl=Math.sqrt(fx*fx+fz*fz),rx,rz;
         if(rl<1e-4){rx=1;rz=0;}else{rx=fz/rl;rz=-fx/rl;}
@@ -116,6 +119,7 @@ function baueGeschosse(){   // Speere liegen in Flugrichtung (Bahn-Tangente), St
         M[o+8]=fx;M[o+9]=fy;M[o+10]=fz;M[o+11]=0;
         const sk=gSk[q];if(sk!==1)for(let e=0;e<11;e++)M[o+e]*=sk;
       }
+      if(k===1&&a===1&&gNa[q]&&gGl[q]!==gT[q]){gGl[q]=gT[q];tl(KLEIN,px,py+.14,pz,0,.4,0,.3,.85,1,2,py-3);}   // brennende Lunte am fliegenden Topf; bei Pause keine neue Flamme
       M[o+12]=px;M[o+13]=py;M[o+14]=pz;M[o+15]=1;n++;
     }
     m.count=n;m.instanceMatrix.needsUpdate=true;

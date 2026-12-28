@@ -55,10 +55,13 @@
 ## Eingereiht nach den laufenden Themen (Moritz testet, 28.12. nachmittags)
 1. Erledigt mit v475: Umstellte Truppen fallen zügig, Lehmhäuser bei Gaugamela, Bodenspur, Ringe, Kopfleiste. Offen: Lehmhäuser brauchen Türen auf der Feldseite.
 2. Erledigt mit v475: Mauer verteidigen, Zielzeichen für Belagerer, Rammbock antippen, Startabstand, Tonwache, Leichte im Nahkampf, Naphtha, Artilleriebilder. Offen: Naphthawerfer tragen noch die Bogenschützen-Figur; Startkamera beim Sturm zeigt das eigene Heer nicht.
-3. Chinesische Städte der Antike: Häuser mit Türen, Fenstern, Höfen; Dächer ohne Karomuster; Stampflehmmauern statt heller Quader; Wappen, Zielpfeil und Torhaus verdecken den Kampf am Tor.
+3. Erledigt mit v477: Chinesische Städte der Antike.
 4. Truppenkarten Chinas: Tigerschilde passen eher zu Ming/Qing, für die Antike neu malen (PC).
 5. Feuerpfeile als Befehl für Schützen: gegen Dächer, Rammböcke, Belagerungstürme (gefragt am 28.12., Vorschlag, noch nicht freigegeben).
 6. Formationen mit Wirkung (`dev/docs/formationen_werte.md`), nach dem Einbau der Bewegung.
+
+7. Aus Moritz' Alcázar-Schlacht (28.12.): erledigt mit v477. Offen: Steinkeile unter Ecktürmen, helle Flecken am Grabenrand, Höhenburg sehr dunkel (Cloud), Pferde im Kessel ineinander, Diplomatie-Ausschnitt Seleukiden.
+8. Eigene Skills für das Projekt (Vorschlag nach Recherche, wartet auf Moritz): Prüfung, Bewegung, Grafik iPad.
 
 ## Aus dem Chat wiedergefunden (28.12., Moritz: in den Backlog)
 Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschichten für Afrika, Haltung „Sammeln“, Handelszeichen in der Diplomatie.
@@ -81,6 +84,7 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
 - Besondere Orte: Flut, abziehendes Lager, Vorhof als Falle: Ideen aus der Recherche zu Südostasien, der Steppe und China.
 
 ## Zuletzt erledigt
+- **v477 (erledigt):** Bewegung eingebaut, China antik, Alcázar-Befunde
 - **v476 (erledigt):** Burgtore und Bliden (Befund Alcázar)
 - **v475 (erledigt):** Befunde Probespiel 28.12.
 - **v474 (erledigt):** Zitadelle, Burgarten, Schlachtführung, Kampagnen-Wünsche online (v474)

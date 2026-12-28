@@ -110,10 +110,12 @@ def grundnetz(KN):
     w = (ss(-.50, -.62, y) * ss(.80, .88, z) * ss(1.42, 1.32, z))[:, None]
     for _ in range(14): R_ = R_ + w * .5 * (Ad @ R_ - R_)
     return R_, F
-def pferd():
+def pferd(harnisch=False):
     X = .15; KN = {'pf_becken': ((0, .55, 1.15), (0, .2, 1.18)), 'pf_ruecken': ((0, .2, 1.18), (0, -.35, 1.22)), 'pf_brust': ((0, -.35, 1.22), (0, -.7, 1.25)), 'pf_hals1': ((0, -.7, 1.3), (0, -.93, 1.55)), 'pf_hals2': ((0, -.93, 1.55), (0, -1.08, 1.76)), 'pf_kopf': ((0, -1.08, 1.76), (0, -1.42, 1.47)), 'pf_schweif': ((0, .82, 1.22), (0, 1.02, .82))}
     for s, x in (('l', X), ('r', -X)): KN.update({f'pf_v{s}_ober': ((x, -.6, 1.), (x, -.63, .58)), f'pf_v{s}_unter': ((x, -.63, .58), (x, -.61, .11)), f'pf_v{s}_huf': ((x, -.61, .11), (x, -.67, 0)), f'pf_h{s}_ober': ((x, .6, 1.02), (x, .74, .58)), f'pf_h{s}_unter': ((x, .74, .58), (x, .63, .11)), f'pf_h{s}_huf': ((x, .63, .11), (x, .67, 0))})
-    p = lade_alt('P_pferd'); bones = [b['n'] for b in p['bones']]; bewegung(p, 'pferd', np.array([KN[b][0] for b in bones], 'f8')); T = Tier(bones, KN)
+    if harnisch: bones = [b['n'] for b in json.load(open(f'{AUS_B}/b2_pferd.json'))['bones']]   # Bewegungen bleiben die des Pferdes
+    else: p = lade_alt('P_pferd'); bones = [b['n'] for b in p['bones']]; bewegung(p, 'pferd', np.array([KN[b][0] for b in bones], 'f8'))
+    T = Tier(bones, KN)
     P, F = grundnetz(KN); beine = lambda n: '_v' in n or '_h' in n
     strahl = N.Strahl(P, F)
     def seite(y, z):   # Oberflaeche links (x > 0) bei (y, z); 0 wenn daneben
@@ -204,7 +206,41 @@ def pferd():
         zz = np.stack([x, y, z], 1); T.teil('zuegel%d' % s, schlauch(zz, .0065, 6), schlauch(zz[::11], .008, 3), lambda p, n: L.leder(p, (.23, .13, .08), 5), zgew, .4)
     ende = bez(faust, faust + [.004, .012, -.02], faust + [.012, .018, -.07], faust + [.010, .016, -.12], n=10)
     T.teil('zuegelende', schlauch(ende, .007, 6), schlauch(ende[::3], .008, 3), lambda p, n: L.leder(p, (.23, .13, .08), 5), zgew, .4)
+    if harnisch: rossharnisch(T, P, F, bones, gg)
     return T
+def rossharnisch(T, P, F, bones, gg):
+    """Rossharnisch des 15. Jh.: Rossstirn, Kanz (Halsreifen), Fürbug, Gelieger und darunter eine Schabracke in Volksfarbe bis zu den Sprunggelenken"""
+    import figur as FG
+    nn = N.normalen(P, F); x, y, z = P[:, 0], P[:, 1], P[:, 2]
+    def platte(name, off, feld, ziel, fugen, gew, d=1., farbe=None):
+        Q = P + nn * off; a_, b_ = N.groesstes(*N.schneide(Q, F, feld)); a_ = N.glatt(a_, b_, 3)
+        def mal(p, n):
+            m = L.eisen(p, 5, .10, .92)
+            for w in fugen(p): k = np.exp(-(w / .0075) ** 2); m['h'] += .005 * k; m['c'] = m['c'] * (1 - .30 * k)[:, None]
+            return m
+        T.teil(name, FG.Figur.kante(None, (a_, b_), .008, .02), FG.Figur.kante(None, N.dezimiere(a_, b_, ziel), .008, .02), mal, gew, d)
+    # Schabracke: hängt vom Rumpf frei herab, nach unten weiter (die Beine schwingen darunter)
+    yy = np.linspace(-.80, .80, 41); zz = np.linspace(1.30, .66, 17); S = N.Strahl(P, F)
+    def breite(y_):
+        t, _, _ = S.treffer(np.stack([np.ones(len(y_)), y_, np.full(len(y_), 1.20)], 1), np.tile([-1., 0, 0], (len(y_), 1))); return np.where(np.isfinite(t), 1 - t, .10)
+    def tuch(nu, nv, s):
+        ys = np.linspace(-.80, .72, nu); v = np.linspace(0, 1, nv); w = np.maximum(breite(ys), .16); X = np.zeros((nu, nv, 3))
+        for j, q in enumerate(v):
+            falte = .022 * np.sin(ys * 23) * q; X[:, j, 0] = s * (w + .028 + .085 * q ** 1.3 + falte); X[:, j, 1] = ys * (1 + .06 * q); X[:, j, 2] = 1.27 - q * (.66 + .02 * np.sin(ys * 11))
+        a_, b_ = blech(X if s > 0 else X[::-1], .008); return (a_, b_) if (N.normalen(*gitter(X if s > 0 else X[::-1]))[:, 0].mean() * s) > 0 else blech(X[::-1] if s > 0 else X, .008)
+    def tm(p, n):
+        m = L.stoff(p, (.64, .61, .56), True, .70, 1.6, 4); e = p[:, 2] - .63; k = ((e > .035) & (e < .085)) | ((e > .105) & (e < .125)); m['c'] = mix(m['c'], A(.82, .66, .30), k * .9); m['k'] = np.where(k, 0, m['k'])
+        r = np.hypot(((p[:, 1] + 10.1) % .36) - .18, p[:, 2] - .92); q = (r < .055) & (r > .030); m['c'] = mix(m['c'], A(.84, .80, .70), q * .85); m['k'] = np.where(q, 0, m['k']); return m
+    def tgew(Q):   # nur Rumpfknochen, sonst reißt das Tuch beim Galopp
+        W = np.zeros((len(Q), len(bones))); a = ss(-.45, -.15, Q[:, 1]); b = ss(.15, .45, Q[:, 1]); W[:, bones.index('pf_brust')] = 1 - a; W[:, bones.index('pf_ruecken')] = a * (1 - b); W[:, bones.index('pf_becken')] = b; return W
+    for s in (1, -1): T.teil('schabracke%d' % s, tuch(41, 17, s), tuch(9, 4, s), tm, tgew, .55)
+    # Gelieger (Kruppe), Fürbug (Brust), Kanz (Hals), Rossstirn (Kopf)
+    platte('gelieger', .045, np.minimum(np.minimum(y - .28, z - 1.16), .84 - y), 520, lambda p: (p[:, 1] - .44, p[:, 1] - .58, p[:, 1] - .72), tgew, .9)
+    platte('fuerbug', .050, np.minimum(np.minimum(-.50 - y, z - .98), np.minimum(1.42 - z, y + 1.02)), 520, lambda p: (p[:, 2] - 1.14, p[:, 2] - 1.28), lambda Q: tgew(Q), .9)
+    platte('kanz', .034, np.minimum(np.minimum(-.62 - y, y + 1.14), z - (1.42 + .60 * (-y - .62))), 560, lambda p: tuple((p[:, 1] * .80 + p[:, 2] * .60) - q for q in np.arange(.30, 1.0, .085)), gg, 1.)
+    platte('rossstirn', .024, np.minimum(np.minimum(-1.07 - y, y + 1.44), np.minimum(z - (1.78 + .95 * (y + 1.10)), .15 - np.abs(x))), 420, lambda p: (p[:, 0] - .045, p[:, 0] + .045), T.starr('pf_kopf'), 1.1)
+    st = bez((0, -1.24, 1.80), (0, -1.32, 1.87), (0, -1.40, 1.92), n=8); T.teil('stachel', schlauch(st, np.linspace(.022, .002, 8), 8), schlauch(st[::7], np.array([.022, .002]), 4), lambda p, n: L.eisen(p, 3, .05, 1.1), T.starr('pf_kopf'), .6)
+    T.teil('federn', *(lambda q: (schlauch(q, np.interp(np.linspace(0, 1, 14), [0, .5, 1], [.02, .055, .008]), 8), schlauch(q[::4], np.array([.02, .05, .04, .02]), 4)))(bez((0, -1.16, 1.90), (0, -1.12, 2.12), (0, -.92, 2.10), n=14)), lambda p, n: L.stoff(p, (.66, .63, .57), True), T.starr('pf_kopf'), .6)
 def elefantnetz():
     """Grundnetz (elefant_grund.npz, Lizenz siehe dev/docs/lizenzen_modelle.md): Rumpf mit Kopf und Ruessel, Ohren, Augen, auf unser Skelett gebracht"""
     from scipy.interpolate import PchipInterpolator as PC
@@ -295,5 +331,7 @@ def elefant():
     def sm(p, n): m = L.bronze(p, 5, .3); x, z = np.abs(p[:, 0]), p[:, 2]; m['h'] += .008 * np.exp(-((x / (.20 * (1 - .62 * (2.66 - z) / .52)) - .86) / .05) ** 2) + .008 * np.exp(-((np.hypot(x, z - 2.50) - .075) / .012) ** 2) + .010 * np.exp(-(np.hypot(x, z - 2.50) / .03) ** 2); return m
     T.teil('stirn', stirn(24, 24), stirn(6, 6), sm, T.starr('el_kopf'), .55)
     return T
+AUS_B = os.environ.get('PFERD_B', os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../proto/figuren'))
+if 'harnisch' in WAS: t = pferd(True); B.backe(t, 1024, 32); B.stufen(t, (None, 2300, 700)); B.schreibe(t, 'P_harnisch', AUS, 'pferd')
 if 'pferd' in WAS: t = pferd(); B.backe(t, 1024, 32); B.stufen(t, (None, 1650, 470)); B.schreibe(t, 'P_pferd', AUS, 'pferd')
 if 'elefant' in WAS: t = elefant(); B.backe(t, 1024, 32); B.stufen(t, (None, 1900, 600)); B.schreibe(t, 'E_elefant', AUS, 'elefant')

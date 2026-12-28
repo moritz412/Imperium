@@ -305,7 +305,7 @@ function fdMapSvg(f){const own=new Set(provsOf(f));if(!own.size)return'';let lo0
   return`<svg class="fdmap" viewBox="0 0 ${W} ${H}" role="img" aria-label="Startgebiet">${s}</svg>`;}
 function fdSpecials(f,e){let cul=null;try{cul=facCul(f);}catch(x){}const pid=facPid(f),out=[];
   for(const k of Object.keys(VARIANTS)){const V=VARIANTS[k];if(e<V.ep||e>V.e1)continue;if(!(V.pp||V.g||V.fac))continue;
-    if((V.role==='cav'||V.role==='art')&&noHorse(f,V.role))continue;if(V.pp&&!V.pp.includes(pid))continue;if(V.nog&&V.nog.includes(cul))continue;if(V.g&&!V.g.includes(cul)&&!(V.fac&&V.fac.includes(f)))continue;out.push(k);}
+    if((V.role==='cav'||V.role==='art')&&noHorse(f,V.role))continue;if(V.pp&&!V.pp.includes(pid)||V.ohne&&V.ohne.includes(pid))continue;if(V.nog&&V.nog.includes(cul))continue;if(V.g&&!V.g.includes(cul)&&!(V.fac&&V.fac.includes(f)))continue;out.push(k);}
   out.sort((a,b)=>(VARIANTS[b].pp?2:0)-(VARIANTS[a].pp?2:0));return out.slice(0,6);}
 function fdMech(f,e,cul,pid){const M=[],add=(t,d)=>M.push([t,d]);
   const FA=FACTIONS[f],P=PEOPLE[pid]||{};const perk=(e===0&&FA.perk)||P.perk;if(perk)add('Volksbonus',perk);

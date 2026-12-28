@@ -64,3 +64,9 @@ Reiter: `lanze_gesenkt` ist seit v401 eine Schleife (loop in der Datei gesetzt).
 - `sarissa2.py`: A7_phalangit-Schild am linken Unterarm, weiter Griff, Clips `sarissa_schraeg`, `sarissa_hoch`, `gehen_sarissa_hoch` (Kennzeichen `sar2`). Wird das Kit neu gebacken, sarissa2.py erneut aufrufen (bindet den Schild wieder an den Arm).
 - `ruhe.py`: Ruhehaltungen `ruhe_bein`, `ruhe_ab`, `ruhe_stuetz`, `ruhe_blick` (Reiter ohne `ruhe_ab`); beliebig oft wiederholbar.
 - Nach `bau.py` (oder wenn ein Kit mit Panzer neu gebacken wird): `python3 unterkleid.py ../../proto/figuren` – schiebt die Tunika unter Linothorax/Kürass, damit nichts durchsticht (beliebig oft wiederholbar).
+
+## 28.12.2026: Seltene europäische Einheiten (`besondere.py`, Rossharnisch)
+- `python3 bau.py <koerper> <ausgabe> A1_praetorianer …` (Kits in `besondere.py`; die Bewegungen kommen aus den vorhandenen b2-Dateien).
+- Danach `unterkleid.py` (Panzerkits) und `sarissa2.py` (A7_silberschild, Schild am Arm).
+- Pferd im Harnisch: `python3 tiere.py <ordner mit b2/k_pferd> <ausgabe> harnisch` → `f2_P_harnisch` (Profilfeld `pferd`).
+- Profilfelder in `einheiten_kampagne.json`: `pferd` (Reittierpaket), `fell:'schimmel'`, `gross` (Körpergröße), `schlacht` (Faktor auf die Stärke nur in der Echtzeitschlacht, gemessen mit `balance_mess.js besondere`).

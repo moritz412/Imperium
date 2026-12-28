@@ -3,6 +3,16 @@
    ==================================================================================================== */
 let az=PI,el=GEL&&GEL.mauer&&GEL.mauer.seite===1?.2:.4,dist=95;const ziel=new THREE.Vector3(0,0,-38);
 if(WA&&WA.seite===1){el=.43;dist=GROSSE?138:112;ziel.z=-12-GRV;}else if(GROSSE){dist=125;ziel.z=GRV-34;}   // Sturm als Angreifer (23.12.): Mauer, Tor und Gerät gleich im Blick
+/* Startblick beim Stadtsturm: Abstand und Ziel so, dass das eigene Fußvolk über den Truppenkarten liegt und Tor samt Mauer unter der Kopfleiste bleiben. */
+function sturmBlick(){
+  if(!WA||BU||WA.seite!==1||ZIT&&ZIT.an)return;
+  const q=WA.L.filter(q=>!q.k).sort((a,b)=>Math.abs(a.x)-Math.abs(b.x))[0],E=U.filter(u=>!u.side&&!u.art&&u.state!=='wartet');if(!q||!E.length)return;
+  const v=new THREE.Vector3(),bild=(x,z,y)=>v.set(x,H(x,z)+y,z).project(camera),oben=1-380/innerHeight,unten=-(1-400/innerHeight),
+    hinten=()=>E.every(u=>bild(u.cx,u.cz,0).y>=unten);
+  az=PI;el=.52;ziel.x=0;
+  for(let d=GROSSE?138:112;d<=252;d+=7){dist=d;let a=-140,b=60;for(let i=0;i<14;i++){ziel.z=(a+b)/2;camSetzen();if(hinten())a=ziel.z;else b=ziel.z;}
+    ziel.z=a;camSetzen();if(bild(q.x,q.z,13).y<=oben&&E.every(u=>Math.abs(bild(u.cx,u.cz,0).x)<.9))break;}
+}
 function camSetzen(){
   if(typeof BESUCH!=='undefined'&&BESUCH&&BESUCH.an){BESUCH.kamera();return;}
   ziel.x=Math.max(-FELD_X,Math.min(FELD_X,ziel.x));ziel.z=Math.max(-FELD_Z,Math.min(FELD_Z,ziel.z));
@@ -140,6 +150,8 @@ function ramAn(px,py){const m=WA.ramM;if(!m||!m.visible||!WA.ram||WA.nz)return f
 function tippen(px,py){
   if(!bodenAn(px,py,_g))return;
   if(RICHT){richten(_g.x,_g.z);return;}
+    const wp=(WA||BU)&&(phase==='aufstellung'||phase==='schlacht')&&wappenBei(px,py);   // Tipp auf ein Wappen im Gedränge
+    if(wp){if(wp.side===0){select(wp.i);return;}if(phase==='schlacht'&&sel>=0&&!gone(U[sel])&&U[sel].state!=='flieht'){hilfeGetan(2);VORM.weg();gruppenAngriff(wp.i);return;}}
     const mw=mannAuf(px,py);if(mw&&mw.side===0&&(phase==='aufstellung'||phase==='schlacht')){VORM.weg();select(mw.i);return;}   // Tipp auf Männer oben auf der Mauer wählt sie, schickt sie nie hinunter
   if(WA&&sel>=0&&angr()===1&&!gone(U[sel])&&wehrGeht(U[sel])){const q=wandAn(px,py);if(q&&q.k&&!einheitBei(_g.x,_g.z,5,0)&&(phase==='schlacht'||phase==='aufstellung')&&mauerAuf(q,selListe()))return;}
   if(WA&&angr()===0&&(phase==='schlacht'||phase==='aufstellung')){const r=ramAn(px,py);if(r){const w=ramTrupp();if(w){VORM.weg();select(w.i);hinweis(w.name+' führt den Rammbock.');}else hinweis('Der Rammbock geht mit dem Trupp, den du auf das Tor schickst.');return;}}   // Tipp auf den Rammbock meint den Rammbock, nicht die Mauer dahinter (Moritz 28.12.)

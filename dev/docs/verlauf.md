@@ -801,3 +801,11 @@ Tests: kz_t 6/6, smoke, welt_t 7/7, wesen_t 21/21, leiste_t 13/13, tisch_t 12/12
 - Alle Burgtore waren im Bild zugemauert: die Durchfahrt wurde beim Bauen der Torwand herausgefiltert (`torhaus`, `wand`). Jetzt mit Öffnung, Gewölbe und Fallgatter; Test `burgtor_t.js` für alle drei Bauweisen und beide Stufen.
 - Bliden und Onager werfen über die Mauer nur geschätzt (`BLIND`): im nachgestellten Alcázar 19 statt 58 Tote im Hof in zwei Minuten. Steine am Tor wirft nur noch, wer auf der Mauer steht, nicht wer dahinter wartet.
 - Zielmarken laufen an der Burg nicht mehr den Felsen hinunter und sind vor dem Tor so schmal wie die Brücke.
+
+## v477 (28.12.) Neue Bewegung in der Schlacht, China der Antike, Burg- und Kamerakorrekturen
+- **Gefüge** aus der Probe eingebaut (`017b_gefuege.js`, `017c_umstellt.js`): zweites Glied dicht am ersten (Median 0,9 m), niemand steht im andern, Kelten und Germanen umfassen, Umstellte bilden einen Ring. Auf Burgbrücke, am Tor und in Gassen wartet die hintere Truppe in Kolonne (nur im Sturm, auch KI): fremde Truppe näher als 0,6 m 18,4 → 1,6 % am Alcázar.
+  Balance gegen v476: Duelle im Rahmen, Kelten gegen Phalanx 573 → 478 s. Rechenzeit je Tick in der Cloud unverändert. Offen: Pferde stehen im Kessel ineinander, Umfassen fällt kaum auf, einzelne Schilde liegen flach.
+- **China der Antike** (`030b_han.js`, Notiz `bauplaene/china_antike.md`): Stampflehmmauer, Holztürme, Hofhäuser, Terrassenpalast, gestampfte Straßen. Zeichenaufrufe +6 bis +19 %, Hof +53 %.
+- Alcázar mit Mauerwerk statt heller Flächen, Felsen ruhiger; Wappen bei Belagerungen kleiner und zusammengefasst; Startkamera beim Sturm zeigt Heer, Tor und Stadt; Gehöft bei Gaugamela mit Türen; doppelte Brücken weg; Wassergraben natürlicher; Kopfleiste zählt die Männer im Turm.
+- Alte Stimmen Cäsar/Hannibal: angefangener Tausch zurückgesetzt, weil die Herkunft der Dateien nicht belegt war. Offen: Diplomatie-Ausschnitt, Höhenburg in Cloud-Bildern sehr dunkel, Steinkeile unter Ecktürmen des Alcázar.
+- Tests: gefuege, umstellt (6 von 6 Läufen, davor einmal 50 statt 45 s), front, sicht, smoke 4/4, sturm 7/7, sturmziel, burg 19/19, burgarten 16/16, burgtor, zitadelle, orte 20/20, mauerplatz, fuehrung 42/42, ui2 20/20, leiste, integ 24/24, kampagnen 231/231, burg_kampagne 7/7, tonwache. Echtes iPad nicht getestet.
