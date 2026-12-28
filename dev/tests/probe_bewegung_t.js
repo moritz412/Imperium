@@ -25,6 +25,7 @@ const srv = http.createServer((q, a) => fs.readFile(path.join(W, decodeURICompon
     console.log('Werte', JSON.stringify(await p.evaluate(() => window.probe.werte())));
     await auf('szene=C&modus=neu&t=1&ohne=1'); await foto('C_neu', 1, { dist: 26 });
     for (const [n, x] of [['legion', -7.4], ['kelt', 0], ['aufgebot', 7.4]]) { await auf(`szene=C&modus=neu&t=1&ohne=1&cx=${x}`); await foto(`C_${n}`, 1, { dist: 9.5 }); await auf(`szene=C&modus=alt&t=1&ohne=1&cx=${x}`); await foto(`C_${n}_alt`, 1, { dist: 9.5 }); await auf(`szene=C&modus=beide&t=1&ohne=1&cx=${x}&ch=1.55`); await foto(`C_${n}_gesichter`, 1, { dist: 4.2 }); }
+    for (const [n, x] of [['legion', -7.4], ['kelt', 0], ['aufgebot', 7.4]]) { await auf(`szene=C&modus=neu&t=1&ohne=1&cx=${x}&ch=1.6`); await foto(`C_${n}_gross`, 1, { dist: 2.3 }); await foto(`C_${n}_schraeg`, 1, { dist: 2.3, yaw: .7 }); }
     await p.setViewportSize({ width: 1180, height: 820 }); await auf('szene=A&p=2&modus=beide'); await p.waitForTimeout(2500); await p.screenshot({ path: '/tmp/bild_oberflaeche.png' });
   }
   console.log('Seitenfehler', fehler); await b.close(); srv.close();
