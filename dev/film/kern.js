@@ -1,0 +1,22 @@
+/* Filmausgabe: lädt den gebauten Schlachtkern (dev/proto/schlacht_spiel.html) und ändert ihn NUR IM SPEICHER für den Dreh.
+   Keine Kern-Datei wird angefasst. Jeder Eingriff steht hier; ändert sich die Stelle im Kern, bricht das Laden mit Meldung ab.
+   Neue Grafik (Häuser, Licht, Menschen) kommt damit ohne Umbau in den Film. */
+window.FILMKERN=async function(dateien){
+  const holen=async u=>{const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error('fehlt: '+u);return r.text();};
+  const [html,...teile]=await Promise.all([holen('../proto/schlacht_spiel.html'),...dateien.map(holen)]);
+  const zw=(a,b)=>{const i=html.indexOf(a),j=html.indexOf(b,i+a.length);if(i<0||j<0)throw new Error('Kern nicht gefunden: '+a);return html.slice(i+a.length,j);};
+  let kern=zw('</scr'+'ipt>\n<script>','//ESCH-KERN-END');
+  const ersetze=(a,b)=>{if(!kern.includes(a))throw new Error('Film-Eingriff greift nicht mehr: '+a);kern=kern.replace(a,()=>b);};
+  ersetze('const MAXU=28;','const MAXU=OPT.filmMaxu||28;');                       // mehr Einheiten: große Heere
+  ersetze('Math.min(N,96)','N');                                                 // nahe Figurenstufe ohne Deckel
+  ersetze('let FOG_N=55,FOG_F=1350,DECK=0;','if(OPT.filmSonne)SD.set(...OPT.filmSonne).normalize();let FOG_N=55,FOG_F=1350,DECK=0;');   // Sonnenstand je Einstellung (vor Dunst, Sonnenkarte, Himmelslicht)
+  ersetze('let PROBE=null,STIM=STIMMUNG;','if(OPT.filmHimmel){const F=OPT.filmHimmel,z=(c,v)=>v&&c.copy(disp(...v));z(HOR,F.hor);z(ZEN,F.zen);z(SUNC,F.schein);if(F.dunst){FOG_N=F.dunst[0];FOG_F=F.dunst[1];}if(F.decke!=null)DECK=F.decke;}let PROBE=null,STIM=STIMMUNG;');
+  ersetze('// Dunst höchstens so dicht wie an den Bergen dahinter','if(OPT.filmHimmel&&OPT.filmHimmel.sonne){sun.color.set(OPT.filmHimmel.sonne[0]);sun.intensity=OPT.filmHimmel.sonne[1];}\n// Dunst höchstens so dicht wie an den Bergen dahinter');
+  ersetze('h+=(.6-h)*w;}   // Stadtgrund eben','h+=(.6-h)*w;if(OPT.filmHuegel)h+=OPT.filmHuegel(x,z);}   // Stadtgrund eben (Film: Stadt steigt den Hügel hinauf)');
+  ersetze('&&!(GEL.mauer&&GEL.mauer.sturm)?(function(F)','&&(OPT.filmFluss||!(GEL.mauer&&GEL.mauer.sturm))?(function(F)');   // Fluss vor der Stadt
+  const marke='/* Test-Schnittstelle (Testseite';
+  ersetze(marke,teile.join('\n')+'\n'+marke);
+  const stil=document.createElement('style');stil.textContent=zw('<style>','</style>');document.head.appendChild(stil);
+  document.body.insertAdjacentHTML('afterbegin',zw('<body>','<script src="https://cdnjs'));
+  const s=document.createElement('script');s.textContent=kern;document.body.appendChild(s);
+};
