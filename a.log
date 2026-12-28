@@ -1,0 +1,6 @@
+kanonen geladen mit Vorlauf in 30.2 s {"vorlauf":7.03,"einheiten":22,"figuren":1069,"fern":[[0,"kanone",false,4,false,"steht",143],[1,"kanone",false,5,false,"steht",144],[2,"kanone",false,6,false,"steht",143],[3,"kanone",false,7,false,"steht",142]],"front":[[-90,27],[-60,-5],[-30,-17],[0,-19],[30,-14],[60,-2],[90,15]],"sonne":[-0.94,0.17,-0.3],"spitzen":[[[0,-25,-83,"steht"],[1,-8,-83,"steht"],[2,8,-84,"steht"],[3,24,-84,"steht"],[14,-80,-94,"marsch"],[15,-66,-93,"marsch"]],[[4,-23,-53,"steht"],[5,-11,-54,"steht"],[6,1,-54,"steht"],[7,14,-54,"steht"],[8,27,-53,"steht"],[9,-22,-46,"steht"]]]}
+kanonen Kamera 0 960 px 6 Proben 31.5 s
+kanonen Kamera 1 960 px 6 Proben 33.4 s
+kanonen Kamera 2 960 px 6 Proben 34.5 s
+kanonen {"vorlauf":7.03,"einheiten":22,"figuren":1069,"aufrufe":163,"dreiecke":8957753,"fern":[[0,"kanone",false,4,false,"steht",143],[1,"kanone",false,5,false,"steht",143],[2,"kanone",false,6,false,"steht",143],[3,"kanone",false,7,false,"steht",142]],"front":[[-90,27],[-60,-5],[-30,-17],[0,-19],[30,-14],[60,-2],[90,15]],"sonne":[-0.94,0.17,-0.3],"spitzen":[[[0,-25,-83,"steht"],[1,-8,-83,"steht"],[2,8,-84,"steht"],[3,24,-84,"steht"],[14,-80,-94,"marsch"],[15,-66,-92,"marsch"]],[[4,-23,-53,"steht"],[5,-11,-54,"steht"],[6,1,-54,"steht"],[7,14,-54,"steht"],[8,27,-53,"steht"],[9,-22,-46,"steht"]]]}
+ENDE 0 nach 131 s
