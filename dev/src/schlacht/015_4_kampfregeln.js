@@ -297,6 +297,7 @@ const gS=new Uint8Array(GN*2),gUq=new Uint8Array(GN*2),gUz=new Uint8Array(GN*2);
 const gHead=[0,0],gSk=new Float32Array(GN*2).fill(1);   // gSk: Größe je Geschoss (Pfeil = verkleinerter Speer)
 /* ---- Freie Sicht (28.12.): Musketen, Kanonen und Ballisten schießen flach. Hügel, Häuser, Mauern und die eigene Reihe versperren ihnen den Schuss; Bögen, Schleudern, Wurfspeere, Onager und Bliden schießen im Bogen darüber.
    Ein Strahl je Einheit und Ziel, höchstens alle 0,5 s, Mitte zu Mitte. Rückgabe: '' = frei, sonst der Grund. ---- */
+const BLIND=4.5;
 const FLACH={kugel:1,kanone:1,bolzen:1},SICHT_AN=OPT.sicht!==false,SICHT_TXT={huegel:'Hügel im Weg',haus:'Haus im Weg',mauer:'Mauer im Weg',reihe:'eigene Reihe davor',rauch:'Rauch im Weg'},HS=[];   // HS: Häuser und große Felsen als Kreise x, z, Radius, Höhe
 function sichtStrahl(u,ax,az,v){
   const bx=v.mx,bz=v.mz,dx=bx-ax,dz=bz-az,l=Math.hypot(dx,dz);if(l<6)return'';
@@ -377,7 +378,8 @@ function abwurf(i){   // Geschoss startet: ballistische Bahn, Streuung wächst m
   if(gA[q]===1)G.fliegend--;
   const aq=u.art&&u.art.geraet&&u.gun&&u.gun[(sSlot[i]/u.art.crew)|0],am=aq&&ARTG.mund(u.art.geraet),fx=Math.sin(aq?u.f:sR[i]),fz=Math.cos(aq?u.f:sR[i]),ox=aq?aq.x+fx*am[0]:sX[i]+fx*.35,oz=aq?aq.z+fz*am[0]:sZ[i]+fz*.35,oy=aq?H(aq.x,aq.z)+am[1]:H(sX[i],sZ[i])+(WA?sWY[i]:0)+1.65+(sRt[i]?.75:0);
   const d=Math.hypot(sAX[i]-ox,sAZ[i]-oz),blei=F.typ==='kugel'||F.typ==='kanone',T=Math.max(blei?.08:.35,d/F.v);if(blei){pulver(ox,oy,oz,fx,fz,F.typ==='kanone');if(FEU&&F.typ==='kugel')FEU.zuend(ox+fx*3,oz+fz*3,.0006);}   // glimmende Pfropfen
-  const sg=(STREU0+STREU1*d)*(F.streu||1),a=Math.random()*TAU,r=sg*Math.sqrt(Math.random());
+  const blind=WA&&u.art&&F.typ==='brocken'&&!u.wZ&&u.fZ>=0&&!U[u.fZ].wehr&&(BU?BU.trennt(u.mx,u.mz,U[u.fZ].mx,U[u.fZ].mz):wandD(u.mz,u.mx)*wandD(U[u.fZ].mz,U[u.fZ].mx)<0),   // Wurf über die Mauer auf Männer, die niemand sieht: geschätzt, nicht gezielt (28.12.)
+    sg=(STREU0+STREU1*d)*(F.streu||1)*(blind?BLIND:1),a=Math.random()*TAU,r=sg*Math.sqrt(Math.random());
   const tx=sAX[i]+Math.cos(a)*r,tz=sAZ[i]+Math.sin(a)*r,ty=H(tx,tz)+.9+(WA&&u.fZ>=0&&U[u.fZ].wehr?BU?U[u.fZ].wehr.oben-H(tx,tz):WA.h:0);
   const o3=q*3;gO[o3]=ox;gO[o3+1]=oy;gO[o3+2]=oz;
   gV[o3]=(tx-ox)/T;gV[o3+1]=(ty-oy)/T+.5*GRAV*T;gV[o3+2]=(tz-oz)/T;

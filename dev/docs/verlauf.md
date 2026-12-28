@@ -796,3 +796,8 @@ Tests: kz_t 6/6, smoke, welt_t 7/7, wesen_t 21/21, leiste_t 13/13, tisch_t 12/12
 - Bild: Mittelmeer und Steppe dunkler und kontrastreicher, Pixeldichte steigt bei flüssigem Lauf bis zur Gerätegrenze (`zfl`, `PRMAX`).
 - Naphtha als eigene Waffe (50 × 0,7 m, 5 Würfe). Bombarden, Katapulte, Bliden mit passendem Bild in Menü und Schlacht.
 - Tests: smoke 4/4, sturmziel, mauerplatz, tonwache, umstellt, fuehrung 42/42, ui2 20/20, sturm 7/7, integ 24/24, burg 19/19, zitadelle. Schaden durch das geschlossene Tor in zwei Probestürmen nicht nachweisbar (`sturm_mess.js`). Echtes iPad nicht getestet.
+
+## v476 (28.12.) Burgtore, Bliden, Steine vom Tor
+- Alle Burgtore waren im Bild zugemauert: die Durchfahrt wurde beim Bauen der Torwand herausgefiltert (`torhaus`, `wand`). Jetzt mit Öffnung, Gewölbe und Fallgatter; Test `burgtor_t.js` für alle drei Bauweisen und beide Stufen.
+- Bliden und Onager werfen über die Mauer nur geschätzt (`BLIND`): im nachgestellten Alcázar 19 statt 58 Tote im Hof in zwei Minuten. Steine am Tor wirft nur noch, wer auf der Mauer steht, nicht wer dahinter wartet.
+- Zielmarken laufen an der Burg nicht mehr den Felsen hinunter und sind vor dem Tor so schmal wie die Brücke.

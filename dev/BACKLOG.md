@@ -81,6 +81,7 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
 - Besondere Orte: Flut, abziehendes Lager, Vorhof als Falle: Ideen aus der Recherche zu Südostasien, der Steppe und China.
 
 ## Zuletzt erledigt
+- **v476 (erledigt):** Burgtore und Bliden (Befund Alcázar)
 - **v475 (erledigt):** Befunde Probespiel 28.12.
 - **v474 (erledigt):** Zitadelle, Burgarten, Schlachtführung, Kampagnen-Wünsche online (v474)
 - **v473 (erledigt):** Rüstungen mit Tiefe, Gefallene, Animationsprüfstand

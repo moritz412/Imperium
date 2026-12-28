@@ -3386,7 +3386,7 @@ function burgbau(P,G,opt){
       viereck(m,[[v[0],v[1],-.17],[u[0],u[1],-.17],[u[0],u[1],-t],[v[0],v[1],-t]],[[0,0],[.1,0],[.1,.25],[0,.25]],[N[k][0],N[k][1],0],mal(col,.3));}
     kasten('glas',mx-i,y+f,-t-.02,mx+i,y+h-f,-t,[.35,.33,.3],'hlrou');}
   const SCHARTE=(cx,y,h=1.0)=>({x:cx-.17,y,b:.34,h,art:'schlitz',rund:0});
-  function oeffnung(o,m,col){if(o.art==='schlitz')return scharte(o,m,col);const{x,y,b,h}=o,t=o.tief||.45,r=b/2,bogen=o.rund!==0,ym=y+h-r,N=8;
+  function oeffnung(o,m,col){if(o.art==='gang')return;/* Durchfahrt: nur das Loch, Bogen und Gewölbe baut torgang (bis v475 wurde sie weggefiltert, jedes Burgtor sah zugemauert aus) */if(o.art==='schlitz')return scharte(o,m,col);const{x,y,b,h}=o,t=o.tief||.45,r=b/2,bogen=o.rund!==0,ym=y+h-r,N=8;
     /* Laibung */
     const lq=(p,n)=>viereck(m,p,[[0,0],[.2,0],[.2,.5],[0,.5]],n,mal(col,.62));
     lq([[x,y,0],[x,y,-t],[x,y+h,-t],[x,y+h,0]],[1,0,0]);lq([[x+b,y,0],[x+b,y,-t],[x+b,y+h,-t],[x+b,y+h,0]],[-1,0,0]);lq([[x,y+h,0],[x+b,y+h,0],[x+b,y+h,-t],[x,y+h,-t]],[0,-1,0]);lq([[x,y,0],[x+b,y,0],[x+b,y,-t],[x,y,-t]],[0,1,0]);
@@ -3471,7 +3471,7 @@ function burgbau(P,G,opt){
     wo(g.x,g.boden,g.z,g.ry,()=>{const u=lo-g.boden-.8,x0=b/2-r,aussen=i=>i===0||i===2;
       seiten(b,t,(i,sw)=>{q4('stein',[-.3,u,.3],[aussen(i)?x0:sw+.3,u,.3],[aussen(i)?x0:sw,0,0],[0,0,0],W.UV('stein',sw,-u),mal(STEIN,.8));
         if(aussen(i)){q4('stein',[sw-x0,u,.3],[sw+.3,u,.3],[sw,0,0],[sw-x0,0,0],W.UV('stein',x0,-u),mal(STEIN,.8));
-          wand(sw,H,[{x:x0,y:0,b:w,h,art:'gang',tief:.001},SCHARTE((x0*.45)+.11,H*.62,1.1),SCHARTE((sw-x0*.45-.2)+.11,H*.62,1.1),{x:sw/2-.4,y:H-2.5,b:.8,h:1.1,art:'fen'}].filter(o=>o.art!=='gang'),'stein',STEIN);}
+          wand(sw,H,[{x:x0,y:0,b:w,h,art:'gang',tief:.001},SCHARTE((x0*.45)+.11,H*.62,1.1),SCHARTE((sw-x0*.45-.2)+.11,H*.62,1.1),{x:sw/2-.4,y:H-2.5,b:.8,h:1.1,art:'fen'}],'stein',STEIN);}
         else wand(sw,H,[SCHARTE((sw/2-.1)+.11,H*.55,1.1),{x:sw/2-.35,y:H-2.4,b:.7,h:1,art:'fen'}],'stein',STEIN);});
       quader(b,t,0,H-.3);kasten('stein',-b/2-.16,H-.22,-t/2-.16,b/2+.16,H+.05,t/2+.16,QUADER);if(g.dach==='zinnen')zinnenkranz(b+.1,t+.1,H+.05);else walm(0,H+.05,0,b,t,Math.min(b,t)*.62,g.id==='tor3'?SCHIEFER:g.id==='tor2'?ALTZIEGEL:ZIEGEL);
       /* Fundament unter der Durchfahrt und Boden */
@@ -6624,6 +6624,7 @@ const gS=new Uint8Array(GN*2),gUq=new Uint8Array(GN*2),gUz=new Uint8Array(GN*2);
 const gHead=[0,0],gSk=new Float32Array(GN*2).fill(1);   // gSk: Größe je Geschoss (Pfeil = verkleinerter Speer)
 /* ---- Freie Sicht (28.12.): Musketen, Kanonen und Ballisten schießen flach. Hügel, Häuser, Mauern und die eigene Reihe versperren ihnen den Schuss; Bögen, Schleudern, Wurfspeere, Onager und Bliden schießen im Bogen darüber.
    Ein Strahl je Einheit und Ziel, höchstens alle 0,5 s, Mitte zu Mitte. Rückgabe: '' = frei, sonst der Grund. ---- */
+const BLIND=4.5;
 const FLACH={kugel:1,kanone:1,bolzen:1},SICHT_AN=OPT.sicht!==false,SICHT_TXT={huegel:'Hügel im Weg',haus:'Haus im Weg',mauer:'Mauer im Weg',reihe:'eigene Reihe davor',rauch:'Rauch im Weg'},HS=[];   // HS: Häuser und große Felsen als Kreise x, z, Radius, Höhe
 function sichtStrahl(u,ax,az,v){
   const bx=v.mx,bz=v.mz,dx=bx-ax,dz=bz-az,l=Math.hypot(dx,dz);if(l<6)return'';
@@ -6704,7 +6705,8 @@ function abwurf(i){   // Geschoss startet: ballistische Bahn, Streuung wächst m
   if(gA[q]===1)G.fliegend--;
   const aq=u.art&&u.art.geraet&&u.gun&&u.gun[(sSlot[i]/u.art.crew)|0],am=aq&&ARTG.mund(u.art.geraet),fx=Math.sin(aq?u.f:sR[i]),fz=Math.cos(aq?u.f:sR[i]),ox=aq?aq.x+fx*am[0]:sX[i]+fx*.35,oz=aq?aq.z+fz*am[0]:sZ[i]+fz*.35,oy=aq?H(aq.x,aq.z)+am[1]:H(sX[i],sZ[i])+(WA?sWY[i]:0)+1.65+(sRt[i]?.75:0);
   const d=Math.hypot(sAX[i]-ox,sAZ[i]-oz),blei=F.typ==='kugel'||F.typ==='kanone',T=Math.max(blei?.08:.35,d/F.v);if(blei){pulver(ox,oy,oz,fx,fz,F.typ==='kanone');if(FEU&&F.typ==='kugel')FEU.zuend(ox+fx*3,oz+fz*3,.0006);}   // glimmende Pfropfen
-  const sg=(STREU0+STREU1*d)*(F.streu||1),a=Math.random()*TAU,r=sg*Math.sqrt(Math.random());
+  const blind=WA&&u.art&&F.typ==='brocken'&&!u.wZ&&u.fZ>=0&&!U[u.fZ].wehr&&(BU?BU.trennt(u.mx,u.mz,U[u.fZ].mx,U[u.fZ].mz):wandD(u.mz,u.mx)*wandD(U[u.fZ].mz,U[u.fZ].mx)<0),   // Wurf über die Mauer auf Männer, die niemand sieht: geschätzt, nicht gezielt (28.12.)
+    sg=(STREU0+STREU1*d)*(F.streu||1)*(blind?BLIND:1),a=Math.random()*TAU,r=sg*Math.sqrt(Math.random());
   const tx=sAX[i]+Math.cos(a)*r,tz=sAZ[i]+Math.sin(a)*r,ty=H(tx,tz)+.9+(WA&&u.fZ>=0&&U[u.fZ].wehr?BU?U[u.fZ].wehr.oben-H(tx,tz):WA.h:0);
   const o3=q*3;gO[o3]=ox;gO[o3+1]=oy;gO[o3+2]=oz;
   gV[o3]=(tx-ox)/T;gV[o3+1]=(ty-oy)/T+.5*GRAV*T;gV[o3+2]=(tz-oz)/T;
@@ -8157,8 +8159,8 @@ function ringBauen(farbe,op,geo){   // Ring, dessen Punkte dem Gelände folgen (
   m.frustumCulled=false;m.renderOrder=1;return m;
 }
 function ringSetzen(m,cx,cz,rot,sx,sz,dy){
-  const p=m.geometry.attributes.position,a=p.array,b=m.geometry.userData.base,c=Math.cos(rot),s=Math.sin(rot);
-  for(let i=0;i<a.length;i+=3){const lx=b[i]*sx,lz=b[i+2]*sz,x=cx+lx*c+lz*s,z=cz-lx*s+lz*c;a[i]=x;a[i+1]=H(x,z)+dy;a[i+2]=z;}
+  const p=m.geometry.attributes.position,a=p.array,b=m.geometry.userData.base,c=Math.cos(rot),s=Math.sin(rot),fl=!!BU&&Math.max(sx,sz)<16,hc=fl?H(cx,cz):0;   // an der Burg laufen Marken auf Brücke und Damm nicht den Felsen hinunter
+  for(let i=0;i<a.length;i+=3){const lx=b[i]*sx,lz=b[i+2]*sz,x=cx+lx*c+lz*s,z=cz-lx*s+lz*c;let h=H(x,z);if(fl&&Math.abs(h-hc)>1.4)h=hc;a[i]=x;a[i+1]=h+dy;a[i+2]=z;}
   p.needsUpdate=true;
 }
 /* Zielmarken (26.12.2026): jede marschierende eigene Truppe zeigt am Ziel ihren Platz mit Blickrichtung und eine Spur dorthin; gewählte hell, die anderen blass, Angriffe rot zum Gegner. */
@@ -8167,7 +8169,7 @@ const ZM=(()=>{let L=null;const N=16,netz=(P)=>{const g=new THREE.BufferGeometry
   const bau=()=>{L=[];for(let k=0;k<N;k++){const o={};o.k=ringBauen(0xffd98a,.9,netz([[-1,-1,1,-1,.022,10],[-1,1,1,1,.022,10],[-1,-1,-1,1,.022,5],[1,-1,1,1,.022,5]]));o.p=ringBauen(0xffd98a,.9,pf);o.s=ringBauen(0xffd98a,.6,spur);for(const q in o){o[q].visible=false;scene.add(o[q]);}L.push(o);}};
   return{frame(t){if(!L)bau();const W=REG||phase!=='schlacht'?[]:U.filter(u=>u.side===0&&(u.hasDest||pausiert&&(u.fBef>=0||u.zielF!=null&&Math.abs(wrap(u.zielF-u.f))>.05))&&!gone(u)&&u.state!=='flieht'&&u.state!=='wartet'&&!u.rueck&&!u.wehr).slice(0,N);
     L.forEach((o,k)=>{const u=W[k];if(!u){for(const q of['k','p','s'])o[q].visible=false;return;}const an=selM.has(u.i)||sel===u.i,T=u.atkT>=0?U[u.atkT]:pausiert&&u.fBef>=0?U[u.fBef]:null,x=T?T.cx:u.hasDest?u.destX:u.cx,z=T?T.cz:u.hasDest?u.destZ:u.cz,l=Math.hypot(x-u.cx,z-u.cz),c=T?0xff6a3c:0xffd98a,op=(an?.88:.30)*(pausiert?1:Math.min(1,l/6));o.k.visible=o.p.visible=!T;o.s.visible=l>5;for(const q of['k','p','s']){o[q].material.color.setHex(c);o[q].material.opacity=q==='s'?op*.62:op;}
-      const w=Math.atan2(x-u.cx,z-u.cz),f=u.zielF!=null?u.zielF:w;if(!T&&(o.x!==x||o.z!==z||o.f!==f||o.u!==u)){o.x=x;o.z=z;o.f=f;o.u=u;ringSetzen(o.k,x,z,f,u.rx,u.rz,.40);ringSetzen(o.p,x,z,f,Math.min(u.rx,u.rz*1.4),u.rz,.42);}
+      const w=Math.atan2(x-u.cx,z-u.cz),f=u.zielF!=null?u.zielF:w;if(!T&&(o.x!==x||o.z!==z||o.f!==f||o.u!==u)){o.x=x;o.z=z;o.f=f;o.u=u;const rx=BU&&u.wA&&!u.wA.k?Math.min(u.rx,2.9):u.rx;ringSetzen(o.k,x,z,f,rx,u.rz,.40);ringSetzen(o.p,x,z,f,Math.min(rx,u.rz*1.4),u.rz,.42);}
       if(o.s.visible)ringSetzen(o.s,u.cx,u.cz,w,.26,Math.max(1,l-(T?T.rz+1:u.rz)),.36);});},
     weg(){if(L)for(const o of L)for(const q of['k','p','s']){scene.remove(o[q]);o[q].geometry.dispose();o[q].material.dispose();}L=null;}};})();
 /* Wurf- und Schussweite der gewählten Fernkämpfer (26.12.2026): heller Rand = so weit reicht es, dichtere Fläche innen = gute Trefferlage; beim Marsch zusätzlich der Rand am Ziel. Feinde in Reichweite leuchten, das Ziel pulsiert. */
@@ -8704,7 +8706,7 @@ function sturmTick(dt){
   for(const u of U){if(u.side!==angr())continue;if(gone(u)||u.state==='flieht'){u.wA=null;if(WA.towU===u)WA.towU=null;continue;}
     if(u.wZ&&(u.wZ.offen||u.mun<=0))u.wZ=null;
     const d=wandD(u.cz,u.cx);
-    if(d<0&&d>-11&&!u.engaged&&(u.wA||wandBei(u.cx,2,false,u.cz))){const v=ab.find(v=>RI?Math.hypot(v.cx-u.cx,v.cz-u.cz)<22:Math.abs(v.cx-u.cx)<20);if(v){u.stT=(u.stT||0)-dt;if(u.stT<=0&&WA.towU!==u){u.stT=(1.2+Math.random()*1.0)*(WA.fest.wall==='wehrgang'?.6:1);   // Steine und Speere von der Mauer
+    if(d<0&&d>-11&&!u.engaged&&(u.wA||wandBei(u.cx,2,false,u.cz))){const v=ab.find(v=>v.wehr&&(RI?Math.hypot(v.cx-u.cx,v.cz-u.cz)<24:Math.abs(v.cx-u.cx)<20));if(v){u.stT=(u.stT||0)-dt;if(u.stT<=0&&WA.towU!==u){u.stT=(1.2+Math.random()*1.0)*(WA.fest.wall==='wehrgang'?.6:1);   // Steine und Speere von der Mauer
       const q0r=u.wA&&!u.wA.k&&WA.ram&&!WA.nz;for(let t=0;t<6;t++){const id=u.occ[(Math.random()*u.np)|0];if(id<0||sSt[id]>S_KAMPF)continue;if(u.fa==='schildkroete'&&Math.random()<.7||q0r&&Math.random()<.5)break;sHP[id]-=.9;spritzer(sX[id],sZ[id],0,-WA.s,3);ereignis('treffer_fern',sX[id],sZ[id]);u.morale-=.35;if(sHP[id]<=0)sterbeDir(id,0,WA.s,v,1);break;}}}}
     const q=u.wA;if(!q)continue;
     if(q.offen||q.leiter){u.wA=null;if(!u.engaged&&(u.side===1||KIS[0]||!u.hasDest))befehl(u.i,qx(q,WA.b+(RI?6:10)),qz(q,WA.b+(RI?6:10)),!q.leiter);continue;}
@@ -8968,7 +8970,7 @@ if(BU){(()=>{
     for(const u of U){if(u.side!==att)continue;if(gone(u)||u.state==='flieht'){u.wA=null;continue;}if(u.wZ&&(u.wZ.offen||u.mun<=0))u.wZ=null;const q=u.wA;if(!q)continue;
       if(q.offen||q.leiter||q.ring!==S.hof){u.wA=null;if(!u.engaged&&(u.side===1||KIS[0]||!u.hasDest)&&q.ring===S.hof&&!BU.voll(u,...Wmit[S.hof])){const p=Wmit[S.hof];befehl(u.i,p[0],p[1],false);}continue;}
       BU.lok(q,u.cx,u.cz);if(u.engaged||Math.abs(BU.bl)>5||BU.bd<-10||BU.bd>0)continue;const m=u.strength/Math.max(1,u.np);u.wT+=dt;
-      const w0=ob.find(v=>Math.hypot(v.cx-q.x,v.cz-q.z)<20);
+      const w0=ob.find(v=>v.wehr&&Math.hypot(v.cx-q.x,v.cz-q.z)<24);   // Steine wirft nur, wer oben steht, nicht wer hinter dem Tor wartet (Moritz 28.12.)
       if(w0){u.stT=(u.stT||0)-dt;if(u.stT<=0){u.stT=1.5+Math.random()*1.2;for(let t=0;t<6;t++){const id=u.occ[(Math.random()*u.np)|0];if(id<0||sSt[id]>S_KAMPF)continue;if(u.fa==='schildkroete'&&Math.random()<.7)break;sHP[id]-=.9;spritzer(sX[id],sZ[id],0,-WA.s,3);ereignis('treffer_fern',sX[id],sZ[id]);u.morale-=.35;if(sHP[id]<=0)sterbeDir(id,0,WA.s,w0,1);break;}}}
       if(!q.k){wandSchaden(q,(u.ele?5.5:WA.ram?3.1:1.15)*m*(1+(u.anfT>0?.2:0))*dt);if(Math.random()<dt*(WA.ram||u.ele?.8:2)){ereignis(WA.ram||u.ele?'ramme':'schild',qx(q,-3),qz(q,-3));staub(qx(q,-3.4),qz(q,-3.4),2,.8,.35);}}
       else{if(w0&&!w0.wehr&&u.wT>7*ZK&&Math.random()<dt*.045/ZK){u.wT=2;u.morale-=2.5;for(let t=0;t<3;t++){const id=u.occ[(Math.random()*Math.min(u.np,u.br*2))|0];if(id>=0&&sSt[id]<=S_KAMPF){sHP[id]-=1.6;if(sHP[id]<=0)sterbeDir(id,0,WA.s,w0,1);}}staub(qx(q,-4),qz(q,-4),8,1.8,.5);ereignis('leiter',qx(q,-3),qz(q,-3));hinweis(u.side===0?'Sie stoßen die Leitern um!':'Eure Männer stoßen die Leitern um!');}
@@ -21623,6 +21625,7 @@ const RUL_TRAITS={
 // v473 (28.12.): Rüstungen mit Relief und Glanz aus der Nähe, glaubwürdigere Gefallene, Geschützbedienung ohne Fußgleiten.
 // v474 (28.12.): Zitadelle in großen Städten; Ringburg und Alcázar; ruhigeres Schlachttempo, Gruppen, Schlachtordnungen; Haltung Sammeln; Handel zwischen Kontinenten; drei neue Geschichten; Handelszeichen in der Diplomatie
 // v475 (28.12.): Schlacht: Zielzeichen beim Sturm, Mauer verteidigen, Einzelwahl und Gruppe, Doppeltipp auf Karte, klare Knöpfe, Tonwache, Leichte im Nahkampf, Naphtha, Artilleriebilder, Helligkeit und Schärfe
+// v476 (28.12.): Burgtore sichtbar offen (waren zugemauert), Bliden werfen blind über Mauern, Steine nur von der Mauer, Zielmarken an der Burg
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
