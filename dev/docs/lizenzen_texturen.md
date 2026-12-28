@@ -13,7 +13,7 @@ Heruntergeladen in 1K, danach verkleinert, umgefärbt, große Helligkeitsflecken
 | travertin | ambientCG | Travertine009 | https://ambientcg.com/view?id=Travertine009 | Marmor/Travertin: Säulen, Gebälk, Rahmen |
 | ziegelmauer | Poly Haven | Brick Wall 006 | https://polyhaven.com/a/brick_wall_006 | Ziegelmauerwerk |
 | dachton | Poly Haven | Clay Roof Tiles 03 | https://polyhaven.com/a/clay_roof_tiles_03 | Ton und Körnung der Dachziegel (Form bleibt gerechnet) |
-| basalt | ambientCG | Bricks075A | https://ambientcg.com/view?id=Bricks075A | dunkel gefärbt: Basaltpflaster der Straßen |
+| basalt | ambientCG | Bricks075A | https://ambientcg.com/view?id=Bricks075A | Pflasterschicht an Gebäuden (die Straßen behalten ihr gerechnetes Pflaster) |
 | erde | Poly Haven | Dirt Floor | https://polyhaven.com/a/dirt_floor | gestampfter Boden |
 | holz | Poly Haven | Old Planks 02 | https://polyhaven.com/a/old_planks_02 | altes Holz |
 | himmel_frueh | Poly Haven (HDRI) | Qwantani Morning (Pure Sky) | https://polyhaven.com/a/qwantani_morning_puresky | Umgebungslicht früh |

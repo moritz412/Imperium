@@ -51,15 +51,7 @@ function spaeter(bau){if(nach||!IMG||!renderer.capabilities.isWebGL2)return;nach
     /* Rückstrahlung der sonnigen Wände: schwaches warmes Licht von der Gegenseite, ohne Schatten */
     const g=new THREE.DirectionalLight(0xffc089,sun.intensity*.17);g.position.set(-SD.x,.18,-SD.z).normalize();scene.add(g);
     if(DECK<.5)himmelBild(TAGZ);}
-  const p=bau==='rom'&&pflaster();if(!p)return;let n=0;
-  scene.traverse(o=>{if(!o.isMesh||!o.userData.pflaster)return;const m=o.material;if(m.map)m.map.dispose();if(m.normalMap)m.normalMap.dispose();m.map=p[0];m.normalMap=p[1];m.needsUpdate=true;n++;});
-  if(n)TEXS.push(...p);}
-/* Straßenpflaster: Basalt in großen Vielecken für römische Städte */
-function pflaster(){
-  const mach=(img,hell)=>{const c=document.createElement('canvas');c.width=c.height=1024;const x=c.getContext('2d');if(hell!==1)x.filter='brightness('+hell+')';x.drawImage(img,0,0,1024,1024);const T=new THREE.CanvasTexture(c);T.wrapS=T.wrapT=THREE.RepeatWrapping;T.anisotropy=8;return T;};
-  const n=document.createElement('canvas');n.width=n.height=512;const x=n.getContext('2d');x.drawImage(IMG.basalt[1],0,0,512,512);const d=x.getImageData(0,0,512,512),D=d.data;
-  for(let i=0;i<D.length;i+=4){const a=D[i]/127.5-1,b=D[i+1]/127.5-1;D[i+2]=127.5+127.5*Math.sqrt(Math.max(0,1-a*a-b*b));}x.putImageData(d,0,0);
-  const N=new THREE.CanvasTexture(n);N.wrapS=N.wrapT=THREE.RepeatWrapping;N.anisotropy=4;return[mach(IMG.basalt[0],1.35),N];}
+  /* Pflaster: die vorhandenen Polygonplatten bleiben (schärfer und echter als ein Foto davon); Abnutzung, Bordstein und Rand kommen aus STRASSE */}
 /* Umgebungslicht und Spiegelung aus einem Himmel von Poly Haven (früh, Mittag, spät; Sonnenscheibe gekappt).
    Ersetzt einen Teil des gleichförmigen Himmelslichts: Schatten werden heller, nach oben blauer, vom Boden her warm. */
 function licht(tz){if(!HIM)return false;
@@ -70,7 +62,7 @@ function licht(tz){if(!HIM)return false;
   const pm=new THREE.PMREMGenerator(renderer);rt=pm.fromEquirectangular(T);pm.dispose();T.dispose();return true;}
 /* Straße: ungleiche Fugen, zweiter Maßstab, blank getretene Mitte, Bordstein, Rinne und festgetretener Gehweg am Rand (rr = Abstand zur Straßenmitte in Metern) */
 const STRASSE=`{float d=abs(rr),laengs=vPq.x*.707+vPq.z*.707,gr=pn_(vPq.xz*11.);
-vec3 zwei=texture2D(map,vUv*.23+.41).rgb;diffuseColor.rgb*=mix(1.,dot(zwei,vec3(.6))*1.9,.4);
+vec3 zwei=texture2D(map,vUv*.23+.41).rgb;vec3 mm=texture2D(map,vUv,12.).rgb;diffuseColor.rgb*=1.18*mix(1.,clamp(zwei.g/max(mm.g,.02),.5,1.5),.3);
 float mitte=(1.-smoothstep(.5,1.7,d))*sw;diffuseColor.rgb*=1.+.22*mitte*(.6+.7*pn_(vPq.xz*1.7));
 float rand=smoothstep(2.28,2.34,d)*sw,bord=rand*(1.-smoothstep(2.6,2.66,d));
 float fuge=smoothstep(.02,.05,abs(fract(laengs/.95+.3*pn_(vPq.xz*.5))-.5)*.95);
