@@ -1,0 +1,1 @@
+[{"n": "alt", "c": "HTML=$PWD/_alt.html node -r ./cloud.js spur_bild.js alt"}, {"n": "neu", "c": "node -r ./cloud.js spur_bild.js neu"}, {"n": "smoke", "c": "node -r ./cloud.js smoke.js"}]
