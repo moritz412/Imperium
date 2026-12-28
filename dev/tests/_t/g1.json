@@ -1,0 +1,1 @@
+[["||!wandInnen(u.cz,u.cx))return false;", "||!wandInnen(u.cz,u.cx)||(q=>q<34||q>80)(Math.hypot(u.cx-PK.x,u.cz-PK.z)))return false;"]]
