@@ -1,0 +1,10 @@
+Schlachtkern abgeglichen, geänderte Abschnitte: 1
+ABBRUCH page.evaluate: TypeError: Cannot read properties of undefined (reading 'length')
+    at zurKante (eval at evaluate (:290:30), <anonymous>:2:98)
+    at eval (eval at evaluate (:290:30), <anonymous>:3:64)
+    at Array.map (<anonymous>)
+    at eval (eval at evaluate (:290:30), <anonymous>:3:57)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /home/runner/work/Imperium/Imperium/dev/tests/burgarten_t.js:8:19
+ENDE 1 nach 25 s

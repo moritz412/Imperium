@@ -1,0 +1,18 @@
+Schlachtkern abgeglichen, geänderte Abschnitte: 1
+PASS Menü Burg 1/0  {"n":[7,4],"w":true,"k":6}
+PASS Schlacht mit Burg geladen  {"esch":true,"keys":["B","ctx","ti","tags","a","playerAttacker","done","err","api","args"],"ph":"aufstellung","n":[8,5],"bu":true}
+PASS Schlacht kommt zu Ende  {"ph":"ende","t":317,"g":[154,63],"e":"niederlage"}
+PASS Menü Burg 2/1  {"n":[5,9],"w":true,"k":6}
+PASS Schlacht mit Burg geladen  {"esch":true,"keys":["B","ctx","ti","tags","a","playerAttacker","done","err","api","args"],"ph":"aufstellung","n":[6,10],"bu":true}
+PASS Schlacht kommt zu Ende  {"ph":"ende","t":499,"g":[127,164],"e":"sieg"}
+PASS keine Fehler  []
+7/7
+PASS Welt der Epoche 2 läuft  2
+PASS Ausgebaute Burg: Kampf um Höfe und Bergfried  [{"ti":110,"n":"Dobrudscha","sturm":true,"kind":"burg"},{"burg":true,"n":[["Skutatoi I","Skutatoi II","Thematen-Fußvolk I","Toxotai I","Kataphrakten","Thematen-Fußvolk II","Toxotai II","Thematen-Fußvolk III","Leibwache des Basileios Laskaris"],["Garnison I","Garnison II","Lanzenknechte I","Lanzenknechte II","Schwertknechte","Fußschützen"]]}]
+PASS Schlacht endet und wird übernommen  {"ph":"ende","sieg":false,"t":463,"b":null,"ms":0.5,"eig":false,"men":[84,69,81,52,60,105,73,90]}
+PASS Stadt: wie bisher Stadtmauer  [{"ti":110,"n":"Dobrudscha","sturm":true,"kind":"stadt"},{"burg":false,"n":[["Skutatoi I","Skutatoi II","Thematen-Fußvolk I","Toxotai I","Kataphrakten","Thematen-Fußvolk II","Toxotai II","Thematen-Fußvolk III","Leibwache des Basileios Laskaris"],["Garnison I","Garnison II","Lanzenknechte I","Lanzenknechte II","Schwertknechte","Fußschützen"]]}]
+PASS Schlacht endet und wird übernommen  {"ph":"ende","sieg":true,"t":304,"ms":0.8,"eig":true,"men":[117,99,90,48,54,100,105]}
+PASS Zwei Runden ohne Fehler  0
+PASS keine Fehler  []
+7/7
+ENDE 0 nach 459 s
