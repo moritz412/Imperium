@@ -1,0 +1,76 @@
+BESUCH 1: 44.308 s, 31 Anfragen, 5.22 MB
+  einheiten_kampagne.json umgebung.json b2_zivil.json f2_Z_mann.json f2_Z_mann_a.webp f2_Z_mann_n.webp f2_Z_mann_r.webp f2_Z_alt.json f2_Z_alt_a.webp f2_Z_alt_n.webp f2_Z_alt_r.webp f2_Z_arbeiter.json f2_Z_arbeiter_a.webp f2_Z_arbeiter_n.webp f2_Z_arbeiter_r.webp f2_Z_traeger.json f2_Z_traeger_a.webp f2_Z_traeger_n.webp f2_Z_traeger_r.webp f2_Z_haendler.json f2_Z_haendler_a.webp f2_Z_haendler_n.webp f2_Z_haendler_r.webp f2_Z_frau.json f2_Z_frau_a.webp f2_Z_frau_n.webp f2_Z_frau_r.webp f2_Z_matrone.json f2_Z_matrone_a.webp f2_Z_matrone_n.webp f2_Z_matrone_r.webp
+   18.49 s getShaderInfoLog 
+   10.42 s getImageData 
+   5.09 s (idle) 
+   2.20 s getProgramInfoLog 
+   1.42 s (program) 
+   1.35 s getProgramParameter 
+   1.21 s texImage2D 
+   0.31 s schlachtKern imperium.html:2217:21
+   0.25 s createObjectURL 
+   0.23 s (garbage collector) 
+   0.18 s (anonym) imperium.html:13585:23
+   0.15 s wegD imperium.html:4486:13
+   0.13 s (anonym) imperium.html:11027:109
+   0.12 s (anonym) imperium.html:12742:25
+   0.12 s tasten imperium.html:13570:15
+   0.11 s at imperium.html:4271:11
+   0.11 s Blob 
+   0.11 s hash2 imperium.html:3275:14
+   0.11 s ht imperium.html:11021:9
+   0.10 s init imperium.html:17369:15
+   0.10 s vn imperium.html:3276:11
+   0.09 s stadtBesuch imperium.html:42093:20
+   0.09 s wald imperium.html:4475:13
+   0.09 s q4 imperium.html:11091:11
+   0.08 s voro imperium.html:11068:13
+   0.08 s atlasMips imperium.html:4790:18
+   0.07 s (anonym) imperium.html:4517:23
+   0.07 s PFBAU imperium.html:13170:14
+  WOHER 18.48 s getShaderInfoLog:0 < Jr:2174 < acquireProgram:2174 < Pt:2174 < It:2174 < renderBufferDirect:2174
+  WOHER 5.12 s getImageData:0 < bodenTex:4544 < schlachtKern:2218 < stadtBesuch:42094 < b.onclick:42140 < (root):0
+  WOHER 3.18 s getImageData:0 < anon:5701 < schlachtKern:2218 < stadtBesuch:42094 < b.onclick:42140 < (root):0
+  WOHER 2.10 s getProgramInfoLog:0 < Jr:2174 < acquireProgram:2174 < Pt:2174 < It:2174 < renderBufferDirect:2174
+  WOHER 1.21 s texImage2D:0 < texImage2D:2174 < Z:2174 < V:2174 < safeSetTexture2D:2174 < ir:2174
+  WOHER 1.17 s getImageData:0 < atlasKachel:4811 < schlachtKern:2218 < stadtBesuch:42094 < b.onclick:42140 < (root):0
+  WOHER 0.95 s getImageData:0 < anon:12819 < anon:12743 < schlachtKern:2218 < stadtBesuch:42094 < b.onclick:42140
+  WOHER 0.09 s getProgramInfoLog:0 < Jr:2174 < acquireProgram:2174 < Pt:2174 < anon:2174 < traverse:2174
+  WOHER 0.01 s getShaderInfoLog:0 < Jr:2174 < acquireProgram:2174 < Pt:2174 < anon:2174 < traverse:2174
+BESUCH 2: 41.291 s, 0 Anfragen, 0.00 MB
+  
+   14.49 s getImageData 
+   11.34 s getShaderInfoLog 
+   5.30 s getProgramInfoLog 
+   2.98 s (idle) 
+   1.14 s texImage2D 
+   0.70 s (program) 
+   0.66 s (garbage collector) 
+   0.34 s getProgramParameter 
+   0.28 s at imperium.html:4271:11
+   0.24 s (anonym) imperium.html:13585:23
+   0.23 s schlachtKern imperium.html:2217:21
+   0.19 s tasten imperium.html:13570:15
+   0.19 s bufferData 
+   0.18 s stadtBesuch imperium.html:42093:20
+   0.17 s (anonym) imperium.html:11027:109
+   0.16 s wegD imperium.html:4486:13
+   0.16 s q4 imperium.html:11091:11
+   0.14 s ht imperium.html:11021:9
+   0.13 s vn imperium.html:3276:11
+   0.11 s (anonym) imperium.html:4517:23
+   0.10 s voro imperium.html:11068:13
+   0.10 s wald imperium.html:4475:13
+   0.09 s m imperium.html:11022:113
+   0.08 s hash2 imperium.html:3275:14
+   0.08 s PFBAU imperium.html:13170:14
+   0.07 s H imperium.html:4446:10
+   0.07 s schief imperium.html:11088:13
+   0.07 s (anonym) imperium.html:6184:23
+  WOHER 12.76 s getImageData:0 < atlasKachel:4811 < schlachtKern:2218 < stadtBesuch:42094 < b.onclick:42140 < (root):0
+  WOHER 11.34 s getShaderInfoLog:0 < Jr:2174 < acquireProgram:2174 < Pt:2174 < It:2174 < renderBufferDirect:2174
+  WOHER 5.30 s getProgramInfoLog:0 < Jr:2174 < acquireProgram:2174 < Pt:2174 < It:2174 < renderBufferDirect:2174
+  WOHER 1.32 s getImageData:0 < anon:5701 < schlachtKern:2218 < stadtBesuch:42094 < b.onclick:42140 < (root):0
+  WOHER 1.14 s texImage2D:0 < texImage2D:2174 < Z:2174 < V:2174 < safeSetTexture2D:2174 < ir:2174
+  WOHER 0.40 s getImageData:0 < anon:12819 < anon:12743 < schlachtKern:2218 < stadtBesuch:42094 < b.onclick:42140
+ENDE 0 nach 168 s
