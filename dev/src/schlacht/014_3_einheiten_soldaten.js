@@ -166,7 +166,9 @@ function traegerKit(pk){const P=/^([A-Z]\d)_(..)/.exec(pk||'');if(!P)return null
   if(a==='M3')return b==='ar'?'F_orient':b==='st'?'F_ost':'F_frueh';if(a==='M2')return'F_hoch';if(a==='O1')return'F_ost';if(a==='S1')return'F_ind';
   if(a==='N1')return b==='ar'||b==='ja'?'F_orient':b==='as'?'F_ost':'F_nz';if(a==='N2')return'F_nap';return null;}
 const traegerFuer=r=>r.werte.reit||r.werte.ele||r.werte.art||r.werte.wagen?null:traegerKit(r.paket);
-function traegerSetzen(u,id){const k=KITIX[traegerFuer(ROSTER[u.i])];if(k==null)return false;sKit[id]=k;u.traeger=id;u.trWe=0;return true;}
+function traegerSetzen(u,id){const k=KITIX[traegerFuer(ROSTER[u.i])];if(k==null)return false;sKit[id]=k;u.traeger=id;u.trWe=0;
+  if(sCur[id]>=0)initClip(id,sCur[id],true);   // anderes Paket, andere Bewegungstextur: nie aus einer Zeile des alten Pakets einblenden
+  return true;}
 const _fg=new THREE.Vector3(),_fa=new THREE.Vector3(),_fq=new THREE.Quaternion(),_fy=new THREE.Quaternion(),OBEN=new THREE.Vector3(0,1,0);
 function traegerFahne(u,t){   // Feldzeichen an die Hände des Trägers; true = erledigt
   let id=u.traeger;if(id==null||id<0)return false;const B=KIT[sKit[id]]&&KIT[sKit[id]].pk.bew.hand;if(!B)return false;
@@ -194,10 +196,10 @@ function slotPos(u,s,id){   // Weltposition des Platzes s -> _tx,_tz ; lockert s
   const c=Math.cos(u.f),sn=Math.sin(u.f);
   _tx=u.cx+lx*c+lz*sn;_tz=u.cz-lx*sn+lz*c;
 }
-function initClip(id,ci){
+function initClip(id,ci,halten){
   const o=id*12,c=KIT[sKit[id]].cl[ci];
   sAn[o]=sAn[o+4]=c.row;sAn[o+1]=sAn[o+5]=c.len;sAn[o+2]=sAn[o+6]=spielzeit-Math.random()*c.len/30;sAn[o+3]=sAn[o+7]=sJit[id];
-  sAn[o+8]=sAn[o+9]=c.loop?1:0;sAn[o+10]=-10;sCur[id]=ci;gfNeu(id);
+  sAn[o+8]=sAn[o+9]=c.loop?1:0;sAn[o+10]=-10;sCur[id]=ci;gfNeu(id,halten);
 }
 /* Clip wechseln (Überblendung im Shader). sp = absolute Abspielgeschwindigkeit. Gibt Dauer in Sekunden zurück. */
 const CLIP_HALT=.3;   // ohne Zwang bleibt ein Clip mindestens so lange (vorher sprangen Gehen und Stehen mitten in der Überblendung um)

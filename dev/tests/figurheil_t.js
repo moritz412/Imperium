@@ -14,7 +14,10 @@ function PRUEFER(){
       for(const m of K.im){if(!m.visible||!m.count)continue;const g=m.geometry,P=g.attributes.position.array,BI=g.attributes.aBone.array,BW=g.attributes.aWeight.array,VG=g.attributes.aVG.array,I=g.index.array;
         const U=m.material.userData.U,D=U.uAnimTex.value.image.data,W=U.uAnimTex.value.image.width,T=U.uTime.value;
         const A=g.attributes.aAnim.array,B=g.attributes.aAnimAlt.array,L=g.attributes.aLoop.array,MI=m.instanceMatrix.array;
-        const benutzt=[...new Set(I)],Q=new Float32Array(P.length);let ruhe=0;for(const v of benutzt)ruhe=Math.max(ruhe,P[v*3+1]);
+        const benutzt=[...new Set(I)],Q=new Float32Array(P.length),mensch=W>=124,haupt=v=>{let j=0;for(let q=1;q<4;q++)if(BW[v*4+q]>BW[v*4+j])j=q;return BI[v*4+j];};
+        const fuss=mensch?benutzt.filter(v=>{const b_=haupt(v);return b_>=2&&b_<=5||b_>=27&&b_<=30;}):[];   // Beine wie im Shader (SPREIZ)
+        const leib=benutzt.filter(v=>!mensch||haupt(v)<31);   // ohne Zusatzknochen (Muskete, Sehne, Pfeil: ungenutzt liegen sie unter dem Boden)
+        let ruhe=0;for(const v of leib)ruhe=Math.max(ruhe,P[v*3+1]);
         for(let k=0;k<m.count;k++){
           const an=[A[k*4],A[k*4+1],A[k*4+2],A[k*4+3]],al=[B[k*4],B[k*4+1],B[k*4+2],B[k*4+3]],lo=[L[k*4],L[k*4+1],L[k*4+2],L[k*4+3]];
           const lage=(c,lp)=>{const len=c[1];let t=Math.max(T-c[2],0)*c[3]*30,fa,fb;if(lp>.5){t=((t%len)+len)%len;fa=Math.floor(t);fb=(fa+1)%len;}else{t=c[3]<0?Math.max(len-1+t,0):Math.min(t,len-1);fa=Math.floor(t);fb=Math.min(fa+1,len-1);}return{a:c[0]+fa,b:c[0]+fb,f:t-fa,t};};
@@ -26,20 +29,21 @@ function PRUEFER(){
             if(!(VG[v]<254.5&&Math.floor(VG[v]/Math.pow(2,lk)+.001)%2<.5))for(let j=0;j<4;j++){const w=BW[v*4+j]/255;if(w<=0)continue;const M=knochen(BI[v*4+j]);X+=w*(M[0]*x+M[4]*y+M[8]*z+M[12]);Y+=w*(M[1]*x+M[5]*y+M[9]*z+M[13]);Z+=w*(M[2]*x+M[6]*y+M[10]*z+M[14]);}
             if(lo[3]>.5){const sx=(lo[3]%256)/200-.635,sz=Math.floor(lo[3]/256)/200-.635,hh=Math.max(Y-.45,0);X+=sx*hh;Z+=sz*hh;Y-=Math.hypot(sx,sz)*.15*Math.max(0,Math.min(1,Y));}
             Q[v*3]=X;Q[v*3+1]=Y;Q[v*3+2]=Z;}
-          let unten=9,oben=-9,endlich=true;for(const v of benutzt){const y=Q[v*3+1];if(!isFinite(y+Q[v*3]+Q[v*3+2]))endlich=false;if(y<unten)unten=y;if(y>oben)oben=y;}
+          let unten=9,oben=-9,endlich=true,fussU=9;for(const v of benutzt)if(!isFinite(Q[v*3]+Q[v*3+1]+Q[v*3+2]))endlich=false;
+          for(const v of leib){const y=Q[v*3+1];if(y<unten)unten=y;if(y>oben)oben=y;}for(const v of fuss)if(Q[v*3+1]<fussU)fussU=Q[v*3+1];
           const enge=M=>Math.min(...[0,4,8].map(c=>Math.hypot(M[c],M[c+1],M[c+2])));
           let eng=9;for(const M of cache.values())eng=Math.min(eng,enge(M));const rumpf=enge(knochen(0));
           const cn=namen[an[0]],ca=namen[al[0]];
           let wer=-1,best=4;const px=MI[k*16+12],pz=MI[k*16+14];for(let i=0;i<NA;i++){if(KIT[sKit[i]]!==K)continue;const d=(sX[i]-px)**2+(sZ[i]-pz)**2;if(d<best){best=d;wer=i;}}
           out.push({kit:K.pk.id,netz:K.im.indexOf(m),k,mann:wer,st:wer<0?null:sSt[wer],clip:cn?cn.n:'?',zeile:an[0],bild:+neu.t.toFixed(1),vorher:ca?ca.n:'?',vZeile:al[0],vBild:+alt.t.toFixed(1),misch:+blN.toFixed(2),neig:lo[3],
-            fremd:!cn||cn.len!==an[1]||!ca||ca.len!==al[1],unten:+unten.toFixed(2),oben:+oben.toFixed(2),ruhe:+ruhe.toFixed(2),rumpf:+rumpf.toFixed(2),eng:+eng.toFixed(2),endlich,T:+T.toFixed(2)});
+            fremd:!cn||cn.len!==an[1]||!ca||ca.len!==al[1],unten:+unten.toFixed(2),oben:+oben.toFixed(2),ruhe:+ruhe.toFixed(2),fuss:+fussU.toFixed(2),rumpf:+rumpf.toFixed(2),eng:+eng.toFixed(2),endlich,T:+T.toFixed(2)});
         }
       }
     }
     return out;
   };
-  /* kaputt = fremde oder ungültige Zeile, Rumpf zusammengefallen, tief im Boden oder riesig */
-  window.__kaputt=x=>x.fremd||!x.endlich||x.rumpf<.5&&!/^sterben|^g_|sturz|fall/.test(x.clip+x.vorher)||x.unten<-.8||x.oben>x.ruhe*1.8+1;
+  /* kaputt = fremde oder ungültige Zeile, Rumpf zusammengefallen, Fuß eines Lebenden tief im Boden oder riesig */
+  window.__kaputt=x=>x.fremd||!x.endlich||x.rumpf<.5&&!/^sterben|^g_|sturz|fall/.test(x.clip+x.vorher)||x.fuss<-.5&&x.st<3&&!/^sterben|^g_|sturz|fall|kniet/.test(x.clip+x.vorher)||x.oben>x.ruhe+4.5;   // oben: lange Piken ragen weit über den Mann
 }
 
 async function seite(extra=''){
