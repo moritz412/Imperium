@@ -299,7 +299,7 @@ function stadtMat(bl,I,Z){const m=new THREE.MeshStandardMaterial({vertexColors:t
 #ifdef FOTO
 /* Quader und Verbandmauerwerk rechnen ihre Fugen selbst: darunter ruhiger Travertin */
 if(quad>.5)fa=textureGrad(tFarb,vec3(vU3.xy*.7,13.),dU*.7,dV*.7);
-else if(u3.z<.5){float yb=vWp.y-uBoden,w1=smoothstep(.50,.68,nz(vWp*vec3(.23,.34,.23)+vec3(3.,7.,1.))),w2=smoothstep(.66,.72,nz(vWp*vec3(.62,.8,.62)+11.)+.10*nz(vWp*3.7)-.14*smoothstep(.5,2.6,yb))*step(abs(vWn.y),.4);
+else if(u3.z<.5){float yb=vWp.y-uBoden,w1=smoothstep(.50,.68,nz(vWp*vec3(.23,.34,.23)+vec3(3.,7.,1.))),w2=smoothstep(.70,.73,nz(vWp*vec3(.55,.9,.55)+11.)+.26*(nz(vWp*2.9)-.5)+.14*(nz(vWp*9.)-.5))*(1.-smoothstep(.7,1.8,yb+.6*nz(vWp*1.9)))*step(abs(vWn.y),.4);
 fa=mix(fa,texture(tFarb,vec3(vU3.xy*.73+.31,11.)),w1);fa=mix(fa,texture(tFarb,vec3(vU3.xy*1.19+.63,12.)),w2);}
 /* Spritzschmutz und Moos am Fuß der Wände */
 if(u3.z<2.5&&abs(vWn.y)<.4){float yb=vWp.y-uBoden,sp=1.-smoothstep(.05,.55+.35*nz(vWp*1.7),yb),mo=sp*smoothstep(.56,.74,nz(vWp*vec3(.8,2.,.8)+5.)+.12*nz(vWp*9.));fa.rgb*=mix(vec3(1.),vec3(.78,.71,.62),sp*(.6+.4*nz(vWp*7.)));fa.rgb=mix(fa.rgb,vec3(.33,.37,.22)*(.8+.5*nz(vWp*13.)),mo*.7);}

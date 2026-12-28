@@ -20,7 +20,7 @@ function schicht(name,NS,NR){const[fi,ni]=IMG[name],a=new Uint8Array(pixel(fi,NS
 const tast=(D,S)=>(u,v)=>{const x=((u%1+1)%1*S)|0,y=((v%1+1)%1*S)|0,o=(y*S+x)*4;return[D[o]/255,D[o+1]/255,D[o+2]/255];};
 let an=false;
 /* vor HAUS.kit.material(): Bilder in den Stapel einsetzen und echte Maße (Meter je Bild) setzen */
-function anwenden(bau){const K=HAUS.kit;if(K.fertig&&!an)return;/* Stapel schon gerechnet: bei den alten Bildern bleiben */K.fein=false;if(!IMG||!renderer.capabilities.isWebGL2)return;an=true;K.fein=!!BESUCH;
+function anwenden(bau){const K=HAUS.kit;spaeter(bau);if(K.fertig&&!an)return;/* Stapel schon gerechnet: bei den alten Bildern bleiben */K.fein=false;if(!IMG||!renderer.capabilities.isWebGL2)return;an=true;K.fein=!!BESUCH;
   const NS=512,NR=256,E=K.EIGEN;K.NS=NS;K.NR=NR;K.schichten=14;K.foto=true;
   /* erst bei Bedarf rechnen; bilder() darf die Schlüssel später neu belegen */
   const lege=(k,n)=>{let c=null;Object.defineProperty(E,k,{configurable:true,enumerable:true,get:()=>c||(c=schicht(n,NS,NR)),set:v=>Object.defineProperty(E,k,{configurable:true,enumerable:true,writable:true,value:v})});};
@@ -34,18 +34,25 @@ function anwenden(bau){const K=HAUS.kit;if(K.fertig&&!an)return;/* Stapel schon 
   const fa=E.fassade,pu=tast(pixel(IMG.putz[0],512),512);
   if(fa&&fa.fn&&!fa.istFoto)E.fassade={st:fa.st,rau:fa.rau,istFoto:1,fn:(u,v)=>{const c=fa.fn(u,v),p=pu(u*1.96,v*1.96),k=(p[0]+p[1]+p[2])/2.36;return[c[0]*k,c[1]*k,c[2]*k,c[3],c[4]];}};
   Object.assign(K.MASS,{putz:2.2,stein:3,holz:1.6,pflaster:4,erde:3});if(bau!=='kelt')K.MASS.fachwand=2.2;}
-/* Straßenpflaster (eigenes Material): Basalt in großen Vielecken für römische Städte; null = altes Bild behalten */
-function pflaster(kultur){if(!IMG||HAUSAN.bauweise(kultur,false)!=='rom')return null;
+/* Licht und Straßenpflaster entstehen schon beim Aufbau des Feldes, die Bilder sind erst danach da: beim Häuserbau nachsetzen */
+let nach=false;
+function spaeter(bau){if(nach||!IMG||!renderer.capabilities.isWebGL2)return;nach=true;
+  if(!NACHT&&licht(TAGZ)){scene.environment=rt.texture;/* gleichförmiges Himmelslicht zurücknehmen */if(PROBE)PROBE.intensity*=.62;sun.color.lerp(new THREE.Color(1,1,1),.2);TEXS.push(rt);}
+  const p=bau==='rom'&&pflaster();if(!p)return;let n=0;
+  scene.traverse(o=>{if(!o.isMesh||!o.userData.pflaster)return;const m=o.material;if(m.map)m.map.dispose();if(m.normalMap)m.normalMap.dispose();m.map=p[0];m.normalMap=p[1];m.needsUpdate=true;n++;});
+  if(n)TEXS.push(...p);}
+/* Straßenpflaster: Basalt in großen Vielecken für römische Städte */
+function pflaster(){
   const mach=(img,hell)=>{const c=document.createElement('canvas');c.width=c.height=1024;const x=c.getContext('2d');if(hell!==1)x.filter='brightness('+hell+')';x.drawImage(img,0,0,1024,1024);const T=new THREE.CanvasTexture(c);T.wrapS=T.wrapT=THREE.RepeatWrapping;T.anisotropy=8;return T;};
   const n=document.createElement('canvas');n.width=n.height=512;const x=n.getContext('2d');x.drawImage(IMG.basalt[1],0,0,512,512);const d=x.getImageData(0,0,512,512),D=d.data;
   for(let i=0;i<D.length;i+=4){const a=D[i]/127.5-1,b=D[i+1]/127.5-1;D[i+2]=127.5+127.5*Math.sqrt(Math.max(0,1-a*a-b*b));}x.putImageData(d,0,0);
   const N=new THREE.CanvasTexture(n);N.wrapS=N.wrapT=THREE.RepeatWrapping;N.anisotropy=4;return[mach(IMG.basalt[0],1.55),N];}
 /* Umgebungslicht und Spiegelung aus einem Himmel von Poly Haven (früh, Mittag, spät; Sonnenscheibe gekappt).
    Ersetzt einen Teil des gleichförmigen Himmelslichts: Schatten werden heller, nach oben blauer, vom Boden her warm. */
-function licht(tz){if(rt){rt.dispose();rt=null;}if(!HIM||!renderer.capabilities.isWebGL2)return false;
+function licht(tz){if(!HIM)return false;
   const im=HIM[tz]||HIM[1],c=document.createElement('canvas');c.width=256;c.height=128;const x=c.getContext('2d',{willReadFrequently:true});x.translate(0,128);x.scale(1,-1);x.drawImage(im,0,0);
   const q=x.getImageData(0,0,256,128).data,d=new Uint8Array(q.length);
   for(let i=0;i<q.length;i+=4){const v=[0,1,2].map(k=>(q[i+k]/255)**2*3.2),m=Math.max(v[0],v[1],v[2],1e-4),e=Math.floor(Math.log2(m))+1,f=255/2**e;d[i]=v[0]*f;d[i+1]=v[1]*f;d[i+2]=v[2]*f;d[i+3]=e+128;}
   const T=new THREE.DataTexture(d,256,128,THREE.RGBAFormat,THREE.UnsignedByteType);T.encoding=THREE.RGBEEncoding;T.minFilter=T.magFilter=THREE.NearestFilter;T.generateMipmaps=false;T.needsUpdate=true;
-  const pm=new THREE.PMREMGenerator(renderer);rt=pm.fromEquirectangular(T);pm.dispose();T.dispose();scene.environment=rt.texture;return true;}
-return{laden,anwenden,pflaster,licht,get an(){return an;}};})();
+  const pm=new THREE.PMREMGenerator(renderer);rt=pm.fromEquirectangular(T);pm.dispose();T.dispose();return true;}
+return{laden,anwenden,get an(){return an;}};})();

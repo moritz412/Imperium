@@ -13,15 +13,16 @@ function traufe(a,b,d,o){const K=HAUS.kit,{q4,mal}=K,ex=[b[0]-a[0],b[1]-a[1],b[2
   for(let q=.5;q<L-.2;q+=.5)q4('ziegel',P(q-.085,-.015,-.075),P(q+.085,-.015,-.075),P(q+.045,-.015,.085),P(q-.045,-.015,.085),uv(.08,.08),mal(o.dach,1.12));}
 /* vorspringender Steinsockel zwischen den Türen, dazu Unkraut in der Fuge zum Pflaster */
 function sockel(L,oeff,so,o){const K=HAUS.kit,{kasten,q4,mal,lin,ht}=K,H=HAUSAN.helfer;let X=0;
-  const stueck=(a,b)=>{if(b-a<.25)return;kasten('stein',a,0,-.02,b,.34,.075,mal(H.STEIN,.82),'hu');kasten('stein',a,.34,-.02,b,.39,.095,H.STEIN,'h');
+  const stueck=(a,b)=>{if(b-a<.25)return;/* unter 25 cm: die Straße vermisst die Wände darüber */kasten('stein',a,0,-.02,b,.2,.065,mal(H.STEIN,.82),'hu');kasten('stein',a,.2,-.02,b,.245,.08,H.STEIN,'h');
     for(let x=a+.15;x<b-.1;x+=.55){const r=ht(Math.round(x*31),Math.round(L*17),5);if(r<.62)continue;const h=.07+(r-.62)*.45,c=lin(r>.85?'#6f7a3a':'#8a8450');
       for(let k=0;k<5;k++){const u=ht(k,Math.round(x*97),9)-.5,v=ht(k,Math.round(x*89),11),bx=x+u*.2,bz=.085+v*.09;q4('putz',[bx-.012,0,bz],[bx+.012,0,bz],[bx+u*.12+.003,h*(.6+v*.6),bz+.03],[bx+u*.12-.003,h*(.6+v*.6),bz+.03],uv(.02,.05),mal(c,.75+v*.5));}}};
   for(const[x,y,b,h,t]of oeff){if(y>.3)continue;stueck(X,x-.16);X=x+b+.16;}stueck(X,L);}
 /* Gewände: Travertinrahmen um Türen und Läden, schmale Holzzarge ums Fenster */
 function rahmen(x,y,b,h,t,o){const K=HAUS.kit,{kasten,mal}=K,H=HAUSAN.helfer;
-  if(t==='f'){for(const s of[x-.065,x+b])kasten('holz',s,y,-.05,s+.065,y+h,.035,o.holz,'h');kasten('stein',x-.13,y+h+.13,-.02,x+b+.13,y+h+.19,.1,H.STEIN,'h');kasten('stein',x-.13,y-.13,-.02,x+b+.13,y-.06,.12,H.STEIN,'h');return;}
-  for(const s of[x-.15,x+b])kasten('marmor',s,y,-.04,s+.15,y+h,.055,mal(H.MARMOR,.92),'h');
-  kasten('marmor',x-.2,y+h+.13,-.02,x+b+.2,y+h+.27,.09,H.MARMOR,'h');}
+  if(t==='f'){for(const s of[x-.065,x+b])kasten('holz',s,y,-.05,s+.065,y+h,.035,o.holz,'h');kasten('stein',x-.13,y+h+.13,-.02,x+b+.13,y+h+.19,.075,mal(H.STEIN,.85),'h');kasten('stein',x-.13,y-.13,-.02,x+b+.13,y-.06,.08,mal(H.STEIN,.85),'h');return;}
+  const m=t==='t'?'stein':'holz',c=t==='t'?mal(H.STEIN,.9):mal(o.holz,.95),j=t==='t'?.14:.09;
+  for(const s of[x-j,x+b])kasten(m,s,y,-.04,s+j,y+h,.045,c,'h');
+  kasten(m,x-j-.05,y+h+.13,-.02,x+b+j+.05,y+h+.25,.07,c,'h');}
 /* Traufgesims: zwei Stufen und Zahnschnitt entlang einer Wand */
 function gesims(L,H,putz){const K=HAUS.kit,{kasten,mal}=K;kasten('putz',-.02,H-.34,-.02,L+.02,H-.27,.05,mal(putz,.95),'h');
   for(let x=.08;x<L-.1;x+=.24)kasten('putz',x,H-.27,-.02,x+.11,H-.18,.085,mal(putz,.9),'ho');kasten('putz',-.05,H-.18,-.02,L+.05,H-.1,.13,mal(putz,1.02),'h');}

@@ -387,8 +387,6 @@ if(!LICHT_ALT){
   const STADT=GEL&&GEL.mauer?((GEL.mauer.ep|0)>=2?2:1):0;   // 2: dunkle Stadt (Fachwerk, Schiefer, enge Gassen) braucht mehr Aufhellung und weniger Härte, 1: helle Putzstadt eher weniger Belichtung
   if(STADT===2)set({he:L.he*1.15,bel:L.bel*1.07,k:L.k-.03});else if(STADT===1)set({bel:L.bel*.96,k:L.k+.02});
   sun.color.setRGB(L.sc[0],L.sc[1],L.sc[2]);sun.intensity=L.si;renderer.toneMappingExposure=L.bel;
-  scene.environment=null;   // antike Stadt: Umgebungslicht aus dem Himmelsbild, weniger gleichförmiges Himmelslicht, Sonne weniger gelb
-  if(!NACHT&&GEL&&GEL.mauer&&(GEL.mauer.ep|0)<=1&&FOTO.licht(TAGZ)){set({he:L.he*.45});sun.color.lerp(new THREE.Color(1,1,1),.2);set({hi:mix3(L.hi,[1,1,1],.45),k:L.k*.75});}
   // mittlere Bodenfarbe der Lage (Arbeitsfarbe) und Anteil des Bodens, der in der Sonne liegt
   const g0=lin(...GCOL[0]),g1=lin(...GCOL[1]);let alb=[g0.r*.55+g1.r*.45,g0.g*.55+g1.g*.45,g0.b*.55+g1.b*.45];
   if(WET==='schnee'&&GKL!=='schnee')alb=mix3(alb,[.52,.58,.68],.6);if(WET==='regen')alb=alb.map(v=>v*.75);if(GEL&&GEL.mauer)alb=mix3(alb,[.30,.27,.23],.5);
