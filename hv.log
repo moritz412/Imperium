@@ -1,0 +1,6 @@
+WERTE mann {"aufrufe":123,"dreiecke":1280689,"texturen":65,"geometrien":138}
+WERTE halb {"aufrufe":135,"dreiecke":1178790,"texturen":65,"geometrien":139}
+WERTE total {"aufrufe":132,"dreiecke":1020375,"texturen":65,"geometrien":139}
+WERTE kampf {"aufrufe":121,"dreiecke":1143504,"texturen":61,"geometrien":141}
+FEHLER ["Failed to load resource: net::ERR_FAILED"]
+ENDE 0 nach 112 s
