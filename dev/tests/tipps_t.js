@@ -66,7 +66,7 @@ await p.evaluate(()=>{localStorage.removeItem('imperium.tipps');TIPP.M=null;wind
   const a=S.armies.find(x=>x.f===S.player&&x.units.length);for(const k of['sword','spear','missile','cav'])if(!a.units.some(u=>u.r===k))a.units.push(newUnit(S.player,k));
   let ti=null;for(const n of ADJ[a.p]){if(isSeaLink(a.p,n)||S.prov[n].owner===S.player)continue;ti=n;break;}const P=S.prov[ti];P.b.walls=0;if(P.gar<4)P.gar=8;startBattle({a,ti,playerAttacker:true,done:()=>{}});});
 await p.waitForFunction(()=>ESCH&&ESCH.api&&ESCH.api.phase==='aufstellung'&&!!document.querySelector('#tipp.s'),null,{polling:1000});
-await halt();await p.waitForTimeout(1500);l=await lage();gut('Schlacht: Aufstell-Hinweis, verdeckt nichts',l);ok('Schlacht: Aufstellen',l.k==='s_auf',l);await bild('4_schlacht');
+await halt();await p.waitForTimeout(1500);l=await lage();gut('Schlacht: Aufstell-Hinweis, verdeckt nichts',l);ok('Schlacht: Aufstellen',l.k==='s_auf',l);ok('Schlacht: erst wenn der Ladeschirm weg ist',await p.evaluate(()=>!document.getElementById('flug')));await bild('4_schlacht');
 r=await p.evaluate(()=>{tippZu();TIPP.frei=9;tippTakt();return TIPP.k;});ok('Schlacht: keine zwei in 45 s',r===null,r);
 r=await p.evaluate(()=>{const A=ESCH.api;A.start();const U=A.units.filter(u=>u.side===0&&u.np),u=U[0];u.flank=2;TIPP.sZeit=-1e9;TIPP.frei=9;tippTakt();const k=TIPP.k,t=document.querySelector('#tipp p');return{k,t:t&&t.textContent,phase:A.phase};});
 ok('Schlacht: Flanke',r.k==='s_flanke',r);await halt();await p.waitForTimeout(900);l=await lage();gut('Schlacht läuft: verdeckt nichts',l);await bild('5_flanke');

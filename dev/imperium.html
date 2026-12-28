@@ -38291,7 +38291,7 @@ const TIPPS_S=[
   {k:'s_rueck',ok:A=>{if(A.phase!=='schlacht')return null;const q=s=>{let a=0,b=0;for(const u of sEig(A,s)){b+=u.np;if(sDa(u))a+=u.strength;}return b?a/b:1;};return q(0)<.5&&q(1)-q(0)>.15&&{t:'Die Lage kippt: Rückzug rettet, was vom Heer noch steht.',z:tKnopf('#esch #bRueck'),ico:'heer'};}},
 ];
 const TIPP_SICHT={k:'s_sicht',neu:1};
-function tippSchlachtFrei(){return!!(ESCH&&ESCH.api&&!ESCH.api.regie&&!ESCH.api.ergebnis&&!document.querySelector('#esch .regie,#esch.vorbei,#esch.laedt'))&&['aufstellung','schlacht'].includes(ESCH.api.phase);}
+function tippSchlachtFrei(){return!!(ESCH&&ESCH.api&&!ESCH.api.regie&&!ESCH.api.ergebnis&&!document.querySelector('#flug,#esch .regie,#esch.vorbei'))&&['aufstellung','schlacht'].includes(ESCH.api.phase);}
 function tippSicht(u){if(!tippDarf(TIPP_SICHT.k,1)||!tippSchlachtFrei()||performance.now()-TIPP.sZeit<TIPP_PAUSE)return false;
   tippZeigen(TIPP_SICHT.k,{t:'Keine freie Sicht: Schützen vor die Reihe oder auf Höhen stellen.',z:sPunkt(u),ico:'heer'},true);return true;}
 function tippZu(){const e=TIPP.el;TIPP.k=null;TIPP.ziel=null;TIPP.el=null;if(e)e.remove();tippGl(null);const r=$('#tippRing');if(r)r.remove();}
@@ -38315,7 +38315,7 @@ function tippPlatz(){const d=TIPP.el;if(!d)return;const W=innerWidth,H_=innerHei
   const fest=E.filter(e=>!labelsEl.contains(e)).map(e=>e.getBoundingClientRect()),alle=E.map(e=>e.getBoundingClientRect());
   for(const R of[alle,fest])for(let y=H_-h-12;y>8;y-=10)for(const x of X)if(!R.some(r=>r.left<x+w+4&&r.right>x-4&&r.top<y+h+4&&r.bottom>y-4)){d.style.left=x+'px';d.style.top=y+'px';return;}
   d.style.left=(X[0]||8)+'px';d.style.top=Math.round(H_*.22)+'px';}   // Marken auf der Karte zählen nur, wenn daneben noch Platz ist
-function tippKarteFrei(){return!!(S&&!S.mp&&!S.over&&!busy&&!BATTLE&&!ESCH&&$('#loading').hidden&&$('#modal').hidden&&!SZ.auf&&!CITYV&&$('#start').hidden&&!$('#top').hidden&&!document.querySelector('.cine'));}
+function tippKarteFrei(){return!!(S&&!S.mp&&!S.over&&!busy&&!BATTLE&&!ESCH&&$('#loading').hidden&&$('#modal').hidden&&!SZ.auf&&!CITYV&&$('#start').hidden&&!$('#top').hidden&&!document.querySelector('.cine,#flug'));}
 function tippTakt(){const jetzt=performance.now(),schl=!!ESCH;
   if(S&&S.turn>TIPP_ERF&&!schl){const M=tippMerk();if(!M.erf){M.erf=1;tippSpeichern();}}
   if(TIPP.el){const passt=TIPP.el.classList.contains('s')?tippSchlachtFrei():tippKarteFrei();
