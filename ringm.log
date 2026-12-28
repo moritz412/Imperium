@@ -1,0 +1,11 @@
+neu ring [[["Hastati I","rom",null,"A1_hastatus"],["Hastati II","rom",null,"A1_hastatus"],["Hastati I","rom",null,"A1_hastatus"],["Hastati II","rom",null,"A1_hastatus"],["Hastati III","rom",null,"A1_hastatus"],["Hastati IV","rom",null,"A1_hastatus"]]]
+    umstellt nach 60 s: 38 kampf false Ring false -1/-1 -1/-1 -1/-1 -1/-1 -1/-1 -1/-1
+MESS neu ring: Glied1-2 1.08 / 3.26 Glied2-3 0.84 / 1.41 | Gegner vorn 9.00 / 9.00 | unter 0,45 m 7.9% | Gehclip gegen Weg 0.46 / 1.05 m/s | Stehclip bewegt sich 0.80 / 1.34 m/s | Versatz 1.33 / 2.02 | Umfassende max 0 | 0.083 ms je Bild | tot 13,1
+   0a g_deckung 41 g_seit 17 treffer2 13 stolpern 5 treffer3 5 schild_stoss2 4 g_vor 4 draengen 3 abwehr_schild2 3 parade 3 g_stich 3
+   0b g_seit 29 g_vor 29 g_schulter 14 treffer2 6 abwehr_schild 5 schlag_a3 5 g_deckung 4 treffer3 4 treffer 3 nachsetzen 2 schild_hoch 1
+   0c g_vor 26 g_seit 23 g_schulter 13 draengen 11 abwehr_schild2 6 g_schieben 6 abwehr_schild 4 parade 4 schild_stoss2 3 schild_hoch 3 jubeln 1
+   1a g_deckung 47 g_vor 22 g_seit 15 draengen 8 g_stich 2 laufen 2 schild_stoss2 1 ueberkopf2 1 schlag_c2 1 schild_stoss 0 tiefstich 0
+   1b g_seit 30 g_vor 25 g_schulter 8 draengen 8 g_schieben 7 vorgehen 6 schild_hoch 6 g_deckung 3 laufen 2 kampf_bereit 2 nachsetzen 2
+   1c g_seit 33 g_vor 28 g_schieben 16 draengen 8 g_deckung 6 schild_hoch 3 laufen 2 g_schulter 1 schild_stoss 0 nachsetzen 0 bruell2 0
+PASS keine Seitenfehler
+ENDE 0 nach 27 s
