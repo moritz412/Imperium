@@ -74,7 +74,7 @@ function tick(dt,cam,ruht){if(!netze||!ST)return;uhr+=dt;ZEIT.value=uhr;let plan
     if(ld>1.5){const x=a.x+lx/ld*1.4-lz/ld*a.spur,zz=a.z+lz/ld*1.4+lx/ld*a.spur;if(sicht(a.x,a.z,x,zz)){tx=x;tz=zz;}}
     let w=Math.atan2(tx-a.x,tz-a.z),tempo=1,vx=Math.sin(w),vz=Math.cos(w);
     /* dem Betrachter Platz lassen; um andere herumgehen */
-    if(nah&&Math.hypot(cx-a.x,cz-a.z)<1.5&&(cx-a.x)*vx+(cz-a.z)*vz>0){if((a.stau=(a.stau||0)+dt)<2.5){setze(a,'stehen',1);continue;}a.weg=null;a.pause=.2;a.stau=0;continue;}a.stau=0;
+    if(nah&&Math.hypot(cx-a.x,cz-a.z)<1.5&&(cx-a.x)*vx+(cz-a.z)*vz>0){if((a.stau=(a.stau||0)+dt)<2.5){setze(a,'stehen',1);continue;}a.stau=0;const q=freiOrt(a.x+(a.x-cx)*5,a.z+(a.z-cz)*5);a.weg=q&&suche(a.x,a.z,q[0],q[1]);a.pause=.2;continue;}a.stau=0;   // vom Betrachter weg
     for(const o of L){if(a.durch)break;if(o===a)continue;const ex=o.x-a.x,ez=o.z-a.z,r=ex*ex+ez*ez;if(r<.8&&ex*vx+ez*vz>.12){const w2=w+(ex*vz-ez*vx>0?-1:1)*.9;if(frei(a.x+Math.sin(w2)*.6,a.z+Math.cos(w2)*.6)){w=w2;vx=Math.sin(w);vz=Math.cos(w);}tempo=.7;break;}}
     const e=Math.atan2(Math.sin(w-a.dreh),Math.cos(w-a.dreh));a.dreh+=Math.max(-dt*5,Math.min(dt*5,e));
     setze(a,a.gang,a.v/(GEHV*a.gr));
