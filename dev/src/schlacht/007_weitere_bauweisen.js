@@ -117,13 +117,13 @@ function pruefen(P){const aus=[];const pruef=(name,x,z,b,t,ry,boden)=>{let lo=1e
 
 /* ================= AUSSEHEN ================= */
 /* Steinfarben je Bauweise; schicht = Muster der Wandflächen im Stadtmaterial (2.375 Stampflehm, 2.4375 Backstein), band = dunkle Steinlagen */
-const FARBEN={castello:{stein:[.98,.93,.83],hell:[1.03,.96,.85],quader:[1.0,.66,.48],putz:'#e6dcc6',schicht:2.375,dach:.42,schiefer:[1.0,.66,.50]},ring:{stein:[.95,.95,.91],hell:[1.05,1.03,.95],quader:[1.05,1.02,.94],band:[.66,.64,.60],schicht:2.25}};
+const FARBEN={castello:{stein:[.76,.69,.57],hell:[.88,.81,.68],quader:[.86,.55,.40],band:[.62,.52,.41],putz:'#cbbd9e',schicht:2.25,dach:.42,schiefer:[1.0,.66,.50]},ring:{stein:[.95,.95,.91],hell:[1.05,1.03,.95],quader:[1.05,1.02,.94],band:[.66,.64,.60],schicht:2.25}};
 let TEX=null;
 function texturen(){if(TEX)return TEX;const mach=(fn,N=256)=>{const D=new Uint8Array(N*N*4);for(let y=0;y<N;y++)for(let x=0;x<N;x++){const c=fn(x/N,y/N);for(let k=0;k<4;k++)D[(y*N+x)*4+k]=klemm(c[k]*255,0,255);}const T=new THREE.DataTexture(D,N,N,THREE.RGBAFormat);T.wrapS=T.wrapT=THREE.RepeatWrapping;T.minFilter=THREE.LinearMipmapLinearFilter;T.magFilter=THREE.LinearFilter;T.generateMipmaps=true;T.anisotropy=8;T.needsUpdate=true;return T;};
   const H=THREE.MathUtils,pv=(u,v,p,q,s)=>{const X=Math.floor(u*p),Y=Math.floor(v*q);let f=u*p-X,g=v*q-Y;f=f*f*(3-2*f);g=g*g*(3-2*g);const m=(a,b)=>ht(((a%p)+p)%p,((b%q)+q)%q,s);return lerp(lerp(m(X,Y),m(X+1,Y),f),lerp(m(X,Y+1),m(X+1,Y+1),f),g);},pf=(u,v,p,q,s,o=4)=>{let r=0,a=.5,k=0;for(let i=0;i<o;i++){r+=a*pv(u,v,p<<i,q<<i,s+i);k+=a;a*=.5;}return r/k;};
   TEX={
     fels:mach((u,v)=>{const w=pf(u,v,4,4,5),n=pf(u,v,16,16,9),bank=pf(u,v+w*.22,2,11,13,3),k=pf(u+w*.12,v*1,9,3,21,3),riss=Math.max(0,1-Math.abs(k-.5)*22),fuge=Math.max(0,1-Math.abs(((v+w*.16)*6)%1-.5)*9)*pf(u,v,5,5,31,2),
-      h=bank*.55+n*.3+w*.35-riss*.25-fuge*.2,q=.36+(bank-.5)*.34+(n-.5)*.34+(w-.5)*.2-riss*.13-fuge*.1,fl=pf(u,v,6,6,41),mo=Math.max(0,fl-.58)*2.2;const koern=(pv(u,v,128,128,43)-.5)*.05;return[lerp(q*1.05,.27,mo)+koern,lerp(q*.98,.30,mo)+koern,lerp(q*.86,.16,mo)+koern,h+koern];},512),
+      h=bank*.55+n*.3+w*.35-riss*.09-fuge*.2,q=.36+(bank-.5)*.3+(n-.5)*.3+(w-.5)*.18-riss*.035-fuge*.08,fl=pf(u,v,6,6,41),mo=Math.max(0,fl-.58)*2.2;const koern=(pv(u,v,128,128,43)-.5)*.05;return[lerp(q*1.05,.27,mo)+koern,lerp(q*.98,.30,mo)+koern,lerp(q*.86,.16,mo)+koern,h+koern];},512),
     gras:mach((u,v)=>{const a=pf(u,v,5,5,51),b=pf(u,v,40,40,55,3),h=pf(u,v,64,64,57,2),h2=pf(u,v,96,96,59,2),d=Math.max(0,a-.55)*2.2,q=.72+(b-.5)*.7+(Math.max(h,h2)-.6)*.8;return[lerp(.27,.45,d)*q,lerp(.34,.39,d)*q,lerp(.14,.19,d)*q,b*.5+h*.5];}),
     erde:mach((u,v)=>{const a=pf(u,v,6,6,61),b=pf(u,v,48,48,63,3),s=pf(u,v,22,22,67,2),st=Math.max(0,s-.64)*5,q=.43+(a-.5)*.2+(b-.5)*.22;return[q*1.02+st*.08,q*.89+st*.09,q*.70+st*.09,a*.25+b*.25+st*.5];})};
   {const q=TEX.fels.image.data,N=512,D=new Uint8Array(N*N*4),H=(x,y)=>q[(((y+N)%N)*N+(x+N)%N)*4+3]/255;for(let y=0;y<N;y++)for(let x=0;x<N;x++){const dx=(H(x+2,y)-H(x-2,y))*5,dy=(H(x,y+2)-H(x,y-2))*5,l=Math.hypot(dx,dy,1),o=(y*N+x)*4;D[o]=127.5-dx/l*127;D[o+1]=127.5-dy/l*127;D[o+2]=127.5+127/l;D[o+3]=255;}
@@ -142,7 +142,7 @@ function gelaendeMat(){const T=texturen();HAUS.werk.mat;const m=new THREE.MeshSt
       .replace('#include <map_fragment>',`{vec3 n=normalize(vWn),w=pow(abs(n),vec3(4.));w/=w.x+w.y+w.z;
         vec4 f=texture2D(tF,vWp.zy/9.)*w.x+texture2D(tF,vWp.xz/9.)*w.y+texture2D(tF,vWp.xy/9.)*w.z;
         vec4 f2=texture2D(tF,vWp.zy/37.+.3)*w.x+texture2D(tF,vWp.xz/37.+.3)*w.y+texture2D(tF,vWp.xy/37.+.3)*w.z;
-        f.rgb*=.55+1.1*f2.a;
+        f.rgb*=.76+.6*f2.a;
         float nah=1.-smoothstep(25.,70.,length(vViewPosition));if(nah>.01){vec4 f3=texture2D(tE,vWp.zy/2.3)*w.x+texture2D(tE,vWp.xz/2.3)*w.y+texture2D(tE,vWp.xy/2.3)*w.z;f.rgb*=mix(1.,.35+1.55*f3.g,nah*.75);f.a=mix(f.a,f.a*.75+f3.a*.25,nah);}
         vec4 g=texture2D(tG,vWp.xz/4.5),g2=texture2D(tG,vWp.xz/23.+.4);g.rgb*=.6+1.6*g2.g;
         vec4 e=texture2D(tE,vWp.xz/4.6);e.rgb=mix(e.rgb,texture2D(tE,vWp.xz/1.3+.5).rgb,.35);
@@ -158,7 +158,7 @@ function gelaendeMat(){const T=texturen();HAUS.werk.mat;const m=new THREE.MeshSt
         diffuseColor.rgb=pow(c.rgb,vec3(2.2))*1.12;
         {vec2 a=texture2D(tN,vWp.zy/9.).xy*2.-1.,b=texture2D(tN,vWp.xz/9.).xy*2.-1.,d=texture2D(tN,vWp.xy/9.).xy*2.-1.;
          vec2 a2=texture2D(tN,vWp.zy/2.7+.6).xy*2.-1.,b2=texture2D(tN,vWp.xz/2.7+.6).xy*2.-1.,d2=texture2D(tN,vWp.xy/2.7+.6).xy*2.-1.;
-         a+=a2*.45;b+=b2*.45;d+=d2*.45;gNorm=normalize(n+(vec3(0.,a.y,a.x)*w.x+vec3(b.x,0.,b.y)*w.y+vec3(d.x,d.y,0.)*w.z)*mix(.15,.9,fw));}}`)
+         a+=a2*.45;b+=b2*.45;d+=d2*.45;gNorm=normalize(n+(vec3(0.,a.y,a.x)*w.x+vec3(b.x,0.,b.y)*w.y+vec3(d.x,d.y,0.)*w.z)*mix(.15,.62,fw));}}`)
       .replace('#include <normal_fragment_maps>',`normal=normalize(normalMatrix*gNorm);`);};
   m.customProgramCacheKey=()=>'burggel6';return m;}
 
