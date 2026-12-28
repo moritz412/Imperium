@@ -78,3 +78,18 @@ Schulter (Reichweite je Waffe prüfen), Abstand 0,64 m. Phalanx (`def.sar`): Geg
 ist verwundbar. Keil: nur Plätze und Schiebegewicht (Keilmänner geben weniger nach). Aufbrechen des keltischen Walls wäre ein neuer Zustand
 (Formation fällt auf `locker`, ausgelöst von Verlusten oder Moral) – eine Regeländerung, die Moritz freigeben müsste. Völker je Formation nach
 der Tabelle in `formationen.md`.
+
+### Gemessen in der zweiten Runde (Cloud, Chromium mit Software-Grafik, je 30–55 s)
+| Szene | Kelten* kämpft/drängt/läuft/wartet % | Glied 1–2 Median / 90 % (m) | Lücke gefüllt Median / 90 % (s) | Standfuß (m/s) |
+|---|---|---|---|---|
+| Gefüge | 53/29/18/0 | 0,87 / 1,08 | 0,3 / 1,0 | 0,24 |
+| Kelten-Schildwall | 48/31/21/1 | 0,86 / 1,02 | 0,4 / 0,5 | 0,21 |
+| Hopliten-Wall | 56/30/14/0 | 0,86 / 1,00 | 0,3 / 0,9 | 0,23 |
+| Phalanx | 50/31/18/0 | 0,86 / 2,0 | 0,4 / 0,5 | 0,22 |
+| Germanen-Keil* | 34/28/28/10 | 0,86 / 1,02 | 0,4 / 0,7 | 0,17 |
+| Schildkröte | 42/39/17/3 | 0,86 / 0,91 | – | 0,17 |
+| Eingekreist | 34/25/35/5 | 0,87 / 0,98 | 0,3 / 0,6 | 0,21 |
+
+*„Kelten“ = angreifende Seite (im Keil die Römer; im Schildwall anfangs die Römer). Schläge ohne Gegner in Reichweite: 0 in allen Szenen
+(Hiebe auf Sarissenschäfte werden getrennt gezählt). Standfuß = Tempo des aufgesetzten Fußes, während der Mann geht; die alte Zählweise
+(auch Schwebephase) ergibt 0,38–0,60, vorher 0,7 im Gefüge.
