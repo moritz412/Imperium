@@ -565,7 +565,8 @@ float ab=sin(p.x*.31+sin(p.y*.23)*2.)*sin(p.y*.27+sin(p.x*.19)*2.)*.5+.5;vec3 hc
           const g=trag[n++],da=!v.hasDest&&!v.engaged&&wandD(v.cz,v.cx)>-9;g.visible=!da||v.wT<9;g.position.set(v.cx,H(v.cx,v.cz),v.cz);g.rotation.y=v.f;}   // am Fuß der Mauer werden sie aufgerichtet
         for(;n<trag.length;n++)trag[n].visible=false;
         const da=WA.lad&&!weg&&!WA.L.some(q=>q.leiter);liegt.forEach((g,k)=>{const x=17+k*11;g.visible=da;if(da){const p=pkt(x,PARK);g.position.set(p[0],H(p[0],p[1]),p[1]);g.rotation.y=dreh;}});}
-      WA.ramM=ram;if(!WA.ram||WA.nz){ram.visible=false;return;}
+      WA.ramM=ram;if(!WA.ram&&ram.visible&&spielzeit<WA.ramAsche)return;   // das Wrack brennt noch
+      if(!WA.ram||WA.nz){ram.visible=false;return;}
       const zi=v=>v.wA||vor&&v.vorQ,u=U.find(v=>zi(v)&&!zi(v).k&&!gone(v)&&v.state!=='flieht'&&!v.ele&&!v.art);
       if(u&&!u.wA){const p=RI?RI.pos(_wgs,wandD(u.cz,u.cx)+3.4):[u.cx,wandZ(wandD(u.cz,u.cx)+3.4)];ram.visible=true;ram.position.set(p[0],H(p[0],p[1]),p[1]);ram.rotation.y=RI?qf(wandAbschnitt(p[0],p[1]))+PI:dreh;WA.ramQ=u.vorQ;}
       else if(u){const da=!u.hasDest&&!u.engaged,d_=Math.min(-4.3,wandD(u.cz,u.cx)+3.4)+(da?Math.max(0,Math.sin(t*2.6))*1.1:0),p=RI?RI.pos(da?u.wA.s:_wgs,d_):[da?u.wA.x:u.cx,wandZ(d_)],x=p[0],z=p[1];ram.visible=true;ram.position.set(x,H(x,z),z);ram.rotation.y=RI?qf(da?u.wA:wandAbschnitt(x,z))+PI:dreh;WA.ramQ=u.wA;}
@@ -621,7 +622,7 @@ if(ty<2.5){a=pow(max(0.,1.-r),2.2)*vD.w;gl_FragColor=vec4(vec3(1.,.40,.10)*a*.85
 a=smoothstep(1.,.2,r)*vD.w;gl_FragColor=vec4(vec3(1.,.55,.18)*a,a*.3)*(1.-vN);}`}));
       fm.frustumCulled=false;fm.renderOrder=3;scene.add(fm);m.userData.feuer=fm;
       // Haus k anzünden (ohne k: das nächste zu x); Startzeit in Sekunden der Wetteruhr
-      m.userData.zuend=(x,vor,z)=>{let k=-1,d=1e9;for(let i=0;i<K.length;i++)if(K[i][5]>1e5){const e=RI&&z!=null?Math.hypot(K[i][0]-x,K[i][2]-z):Math.abs(K[i][0]-(x||0));if(e<d){d=e;k=i;}}if(k<0)return false;K[k][5]=UWT.value+(vor||0);brfSetzen(K);FEUER.push(K[k].slice(0,5));const G=K.length;let o=0;for(const n of[NR,1,NF,NG]){for(let j=0;j<n;j++)aZ.array[o+k*n+j]=K[k][5];o+=G*n;}aZ.needsUpdate=true;return true;};
+      m.userData.zuend=(x,vor,z,max)=>{let k=-1,d=max||1e9;for(let i=0;i<K.length;i++)if(K[i][5]>1e5){const e=RI&&z!=null?Math.hypot(K[i][0]-x,K[i][2]-z):Math.abs(K[i][0]-(x||0));if(e<d){d=e;k=i;}}if(k<0)return false;K[k][5]=UWT.value+(vor||0);brfSetzen(K);FEUER.push(K[k].slice(0,5));const G=K.length;let o=0;for(const n of[NR,1,NF,NG]){for(let j=0;j<n;j++)aZ.array[o+k*n+j]=K[k][5];o+=G*n;}aZ.needsUpdate=true;return true;};
       m.userData.feuerStaerke=uS;m.userData.herde=K;}}
   return m;
 })();

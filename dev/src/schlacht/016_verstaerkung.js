@@ -85,7 +85,7 @@ function vorVerstecktem(u){   // nur versteckte Gegner im Feld: ohne Auftrag in 
   if(b){u.destX=b.cx;u.destZ=b.cz;u.hasDest=true;u.atkT=-1;u.run=false;}
 }
 /* ---- Fähigkeiten (31.10., R1): Schildkröte, Keil, Schildwall (An/Aus) und Wurfsalve (einmal) ---- */
-function faehigListe(u){let L=FAEH[u.def.pakId]||[];
+function faehigListe(u){if(fpKann(u))return['feuerpfeil'];let L=FAEH[u.def.pakId]||[];
   if(u.ant&&!u.def.reit&&!u.fern&&u.gat==='wild'&&u.def.schild>0){const n=u.ein.kultur==='germanisch'&&!u.def.speer?'keil':'schildwall';L=L.filter(x=>x==='salve').concat(n);}   // Kelten: Schildwall (Caesar, BG I 24) · Germanen: Speere Schildwall, Schwerter Keil (Tacitus, Germ. 6)
   if(u.def.reit&&!u.fern&&!u.wagen&&!u.def.wagen&&!L.includes('keil'))L=L.concat('keil');return u.def.ele||u.def.art?[]:L.filter(n=>n==='keil'?u.def.reit||u.ant&&u.gat==='wild':!u.def.reit&&!(n==='salve'&&u.fern));}
 function salveZiel(u){let b=-1,bd=PULVER_PAK[u.def.pakId]?54:30;for(const v of U){if(v.side===u.side||gone(v)||v.sn<=0||v.vers)continue;const d=Math.hypot(v.mx-u.mx,v.mz-u.mz);if(d<bd){bd=d;b=v.i;}}return b;}
@@ -94,6 +94,7 @@ function faehigWahl(u){const L=faehigListe(u);if(!L.length)return null;if(L.incl
 function faehigFk(u){u.fk=u.fa==='schildkroete'?.62:u.fa==='schildwall'?FORM_K.eng:u.eng?FORM_K.eng:FORM_K.locker;}
 function faehigAnwenden(u,n){
   if(!u||gone(u)||u.state==='flieht'||phase!=='schlacht'||!faehigListe(u).includes(n))return false;
+  if(n==='feuerpfeil')return fpSchalten(u,!u.fp);
   if(n==='salve'){
     if(!salveBereit(u))return false;
     u.fZ=salveZiel(u);u.salveT=7;u.salveVerbr=true;halt(u);
@@ -313,6 +314,7 @@ function hoeheHalten(u){
 const KIS=[false,true];   // welche Seite die Computer-Führung hat (Seite 0 = Spieler; nur Tests schalten sie, kiSeiten)
 const NZ_BAJO=300*ZK;   // ab dann gehen Musketiere ohne freie Sicht im Sturm mit dem Bajonett durch einen offenen Weg (sturmKI)
 function ki(u){
+  if(WA&&u.fern&&KIS[u.side])fpKI(u);
   if(NACHT&&u.side!==NACHT.von&&KIS[u.side]&&schlachtZ<18*ZK&&!u.engaged&&!(u.gen))return;   // überrascht: die Reihen stehen erst nach einer Weile
   if(ZIT&&ZIT.ki(u))return;
   if(ORTE&&!(ZIT&&ZIT.an)&&ORTE.ki(u))return;

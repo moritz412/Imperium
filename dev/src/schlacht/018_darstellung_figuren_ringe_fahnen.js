@@ -121,9 +121,11 @@ function baueGeschosse(){   // Speere liegen in Flugrichtung (Bahn-Tangente), St
       }
       if(k===1&&a===1&&gNa[q]&&gGl[q]!==gT[q]){gGl[q]=gT[q];tl(KLEIN,px,py+.14,pz,0,.4,0,.3,.85,1,2,py-3);}   // brennende Lunte am fliegenden Topf; bei Pause keine neue Flamme
       M[o+12]=px;M[o+13]=py;M[o+14]=pz;M[o+15]=1;n++;
+      if(k===0&&a===1&&gFp[q]){const l=Math.sqrt(vx*vx+vy*vy+vz*vz)||1,fx=vx/l,fy=vy/l,fz=vz/l;fpFlamme(px+fx*.42,py+fy*.42,pz+fz*.42,fx,fy,fz,.2,3.6,(q*.618)%1);}
     }
     m.count=n;m.instanceMatrix.needsUpdate=true;
   }
+  fpBild();
 }
 /* Geschütze (R6): je Geschütz eine Balliste (Teil aus umgebung.json) am Platz der Mannschaft; aufgegeben (bleibt stehen), wenn die ganze Bedienung tot ist oder flieht */
 let artVor=false;
