@@ -1,0 +1,61 @@
+BESUCH 1: 37.694 s, 31 Anfragen, 5.22 MB
+  einheiten_kampagne.json umgebung.json b2_zivil.json f2_Z_mann.json f2_Z_mann_a.webp f2_Z_mann_n.webp f2_Z_mann_r.webp f2_Z_alt.json f2_Z_alt_a.webp f2_Z_alt_n.webp f2_Z_alt_r.webp f2_Z_arbeiter.json f2_Z_arbeiter_a.webp f2_Z_arbeiter_n.webp f2_Z_arbeiter_r.webp f2_Z_traeger.json f2_Z_traeger_a.webp f2_Z_traeger_n.webp f2_Z_traeger_r.webp f2_Z_haendler.json f2_Z_haendler_a.webp f2_Z_haendler_n.webp f2_Z_haendler_r.webp f2_Z_frau.json f2_Z_frau_a.webp f2_Z_frau_n.webp f2_Z_frau_r.webp f2_Z_matrone.json f2_Z_matrone_a.webp f2_Z_matrone_n.webp f2_Z_matrone_r.webp
+   14.65 s getImageData 
+   6.63 s getProgramInfoLog 
+   6.21 s getShaderInfoLog 
+   4.12 s (idle) 
+   0.99 s texImage2D 
+   0.78 s (program) 
+   0.29 s getProgramParameter 
+   0.29 s schlachtKern imperium.html:2212:21
+   0.17 s (garbage collector) 
+   0.17 s (anonym) imperium.html:11021:109
+   0.16 s wegD imperium.html:4481:13
+   0.16 s vn imperium.html:3271:11
+   0.15 s ht imperium.html:11015:9
+   0.14 s stadtBesuch imperium.html:42087:20
+   0.13 s at imperium.html:4266:11
+   0.11 s (anonym) imperium.html:4512:23
+   0.11 s voro imperium.html:11062:13
+   0.10 s (anonym) imperium.html:13579:23
+   0.10 s hash2 imperium.html:3270:14
+   0.09 s wald imperium.html:4470:13
+   0.09 s tasten imperium.html:13564:15
+   0.09 s (anonym) imperium.html:12736:25
+   0.09 s q4 imperium.html:11085:11
+   0.09 s init imperium.html:17363:15
+   0.07 s m imperium.html:11016:113
+   0.07 s placeChips imperium.html:32206:19
+   0.07 s H imperium.html:4441:10
+   0.06 s PFBAU imperium.html:13164:14
+BESUCH 2: 30.049 s, 10 Anfragen, 2.75 MB
+  einheiten_kampagne.json umgebung.json b2_zivil.json f2_Z_mann.json f2_Z_alt.json f2_Z_arbeiter.json f2_Z_traeger.json f2_Z_haendler.json f2_Z_frau.json f2_Z_matrone.json
+   11.79 s getImageData 
+   6.08 s getShaderInfoLog 
+   3.43 s (idle) 
+   2.99 s getProgramInfoLog 
+   0.85 s (garbage collector) 
+   0.69 s texImage2D 
+   0.52 s (program) 
+   0.31 s getProgramParameter 
+   0.15 s (anonym) imperium.html:11021:109
+   0.15 s schlachtKern imperium.html:2212:21
+   0.15 s at imperium.html:4266:11
+   0.14 s stadtBesuch imperium.html:42087:20
+   0.14 s wegD imperium.html:4481:13
+   0.14 s bufferData 
+   0.13 s ht imperium.html:11015:9
+   0.12 s wald imperium.html:4470:13
+   0.11 s tasten imperium.html:13564:15
+   0.10 s (anonym) imperium.html:4512:23
+   0.10 s (anonym) imperium.html:13579:23
+   0.10 s hash2 imperium.html:3270:14
+   0.09 s vn imperium.html:3271:11
+   0.08 s voro imperium.html:11062:13
+   0.08 s vnp imperium.html:3273:12
+   0.08 s q4 imperium.html:11085:11
+   0.07 s H imperium.html:4441:10
+   0.06 s PFBAU imperium.html:13164:14
+   0.06 s sst imperium.html:3269:10
+   0.05 s m imperium.html:11016:113
+ENDE 0 nach 152 s
