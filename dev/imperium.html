@@ -2007,6 +2007,7 @@ html:not(.stda) #start{background:#0d0a07!important}html:not(.stda) #start>*{vis
       <div class="stbar"><button class="btn" id="stBack">‹ Zurück</button><h2 id="stTitle"></h2></div>
       <div class="diffrow"><span>Schwierigkeit</span><div class="seg" id="diffSeg"></div></div>
       <div class="diffrow"><span>Schlachten</span><div class="seg" id="bdiffSeg"></div></div>
+      <div class="diffrow"><span>Schlachttempo</span><div class="seg" id="stempoSeg"></div></div>
       <div id="stStory" hidden><div class="scengrid" id="scenGrid"></div></div>
       <div id="stFree" hidden>
         <h3 class="fh">Wähle dein Volk</h3>
@@ -14925,12 +14926,13 @@ function openGfx(){const D={leicht:['Leicht','Einfache Kartenfiguren, kein Karte
   showModal(`<h2>Grafik</h2><p class="plintro">Ruckelt das Spiel oder wird das iPad warm, wähle eine Stufe niedriger.</p><div class="gqc">${['leicht','mittel','hoch'].map(q=>`<button type="button" class="gqk q-${q}${GFX.q===q?' on':''}" data-gq="${q}"><span class="gqi" style="background-image:url('${pkUrl('ui_gfx_'+q)||`img/ep_${ep()}.webp`}')"></span><b>${D[q][0]}</b><small>${D[q][1]}</small>${GFX.q===q?'<span class="gqs">✓</span>':''}</button>`).join('')}</div>
   <div class="plqs"><div class="plq"><img class="uico" src="img/ui_karte.webp" alt=""><div class="plt"><b>Filmszenen</b><small>Kurze Kamerafahrten in großen Augenblicken der Schlacht. Antippen beendet sie.</small></div><div class="plc"><label class="sw"><span>An</span><input type="checkbox" id="gFilm"${GFX.film!==false?' checked':''}></label></div></div><div class="plq"><img class="uico" src="img/ui_runde.webp" alt=""><div class="plt"><b>Leistungsanzeige</b><small>Zeigt die Bilder pro Sekunde am Kartenrand.</small></div><div class="plc"><label class="sw"><span>An</span><input type="checkbox" id="gFps"${GFX.fps?' checked':''}></label></div></div>
   <div class="plq"><img class="uico" src="img/ui_hof.webp" alt=""><div class="plt"><b>Spielprotokoll</b><small>Notiert Bildrate, Fehler und Abstürze auf diesem Gerät. Kopieren und in den Chat einfügen.</small></div><div class="plc"><button type="button" class="btn" id="gLog" style="width:auto;margin-left:auto">Kopieren</button></div></div><div class="plq"><img class="uico" src="img/ui_hof.webp" alt=""><div class="plt"><b>Echtzeitschlacht mit Einzelsoldaten</b><small>Einzelne Soldaten, Reiterei, Fernkampf. Alle Epochen, auch der Sturm auf Mauern. Braucht mehr Leistung, auf dem iPad noch nicht getestet.</small></div><div class="plc"><label class="sw"><span>An</span><input type="checkbox" id="gEsch"${ESCFG.an?' checked':''}></label></div></div>
-  <div class="plq"><img class="uico" src="img/ui_hilfe.webp" alt=""><div class="plt"><b>Schwierigkeit der Schlachten</b><small>Gilt nur für den Gegner in der neuen Echtzeitschlacht.</small></div><div class="plc"><div class="seg" id="gBd">${BDIFF_N.map((n,i)=>`<button data-gbd="${i}" class="${i===(S?bdiffNow():startBDiff)?'on':''}">${n}</button>`).join('')}</div></div></div></div>`,[]);
+  <div class="plq"><img class="uico" src="img/ui_hilfe.webp" alt=""><div class="plt"><b>Schwierigkeit der Schlachten</b><small>Gilt nur für den Gegner in der neuen Echtzeitschlacht.</small></div><div class="plc"><div class="seg" id="gBd">${BDIFF_N.map((n,i)=>`<button data-gbd="${i}" class="${i===(S?bdiffNow():startBDiff)?'on':''}">${n}</button>`).join('')}</div></div></div><div class="plq"><img class="uico" src="img/ui_hilfe.webp" alt=""><div class="plt"><b>Schlachttempo</b><small>Ruhig: längere Schlachten mit Zeit zum Führen. Zügig: rascher entschieden. Gilt ab der nächsten Schlacht.</small></div><div class="plc"><div class="seg" id="gSt">${STEMPO_N.map((n,i)=>`<button data-gst="${i}" class="${i===stempo?'on':''}">${n}</button>`).join('')}</div></div></div></div>`,[]);
   document.querySelectorAll('[data-gq]').forEach(b=>b.onclick=()=>{GFX.q=b.dataset.gq;BRIDGEG=null;RIV_KN=-1;try{applyKnown();}catch(e){}gfxSave();gfxApply();openGfx();});
   $('#gLog').onclick=()=>{const x=LOGB.text(),b=$('#gLog'),ok=()=>{b.textContent='Kopiert ✓';};const alt=()=>{const a=document.createElement('textarea');a.value=x;a.readOnly=true;a.style.cssText='width:100%;height:30vh;font:12px monospace';b.closest('.plqs').appendChild(a);a.focus();a.select();};try{navigator.clipboard.writeText(x).then(ok,alt);}catch(e){alt();}};
   $('#gFilm').onchange=e=>{GFX.film=e.target.checked;gfxSave();};
   $('#gFps').onchange=e=>{GFX.fps=e.target.checked;gfxSave();FPSMON.show(GFX.fps);};
   $('#gEsch').onchange=e=>{ESCFG.an=e.target.checked;try{localStorage.setItem('imperium.esch',JSON.stringify(ESCFG));}catch(x){}};
+  document.querySelectorAll('[data-gst]').forEach(b=>b.onclick=()=>{stempoSetzen(+b.dataset.gst);document.querySelectorAll('[data-gst]').forEach(c=>c.classList.toggle('on',c===b));});
   document.querySelectorAll('[data-gbd]').forEach(b=>b.onclick=()=>{const v=+b.dataset.gbd;if(S)S.bdiff=v;else startBDiff=v;try{localStorage.setItem('imperium.bdiff',v);}catch(x){}document.querySelectorAll('[data-gbd]').forEach(c=>c.classList.toggle('on',c===b));});}
 function openAudio(){
   const c=AUDIO.cfg;
@@ -24604,6 +24606,7 @@ function showEvent(E,ctx,next){
   });
 }
 
+function renderSTempo(){const e=$('#stempoSeg');if(!e)return;e.innerHTML=STEMPO_N.map((n,i)=>`<button data-stempo="${i}" class="${i===stempo?'on':''}">${n}</button>`).join('');e.querySelectorAll('[data-stempo]').forEach(b=>b.onclick=()=>{stempoSetzen(+b.dataset.stempo);renderSTempo();});}
 function renderBDiff(){const e=$('#bdiffSeg');if(!e)return;e.innerHTML=BDIFF_N.map((n,i)=>`<button data-bdiff="${i}" class="${i===startBDiff?'on':''}">${n}</button>`).join('');e.querySelectorAll('[data-bdiff]').forEach(b=>b.onclick=()=>{startBDiff=+b.dataset.bdiff;try{localStorage.setItem('imperium.bdiff',startBDiff);}catch(x){}renderBDiff();});}   // Schwierigkeit der neuen Echtzeitschlacht (nur Gegner in der Schlacht)
 function renderDiff(){$('#diffSeg').innerHTML=DIFF.map((d,i)=>`<button data-diff="${i}" class="${i===startDiff?'on':''}">${d.name}</button>`).join('');document.querySelectorAll('[data-diff]').forEach(b=>b.onclick=()=>{startDiff=+b.dataset.diff;try{localStorage.setItem('imperium.diff',startDiff);}catch(e){}renderDiff();});}
 
@@ -33283,6 +33286,8 @@ const ESCFG={an:true};   // seit v251 Standard; abschaltbar unter Einstellungen 
 try{Object.assign(ESCFG,JSON.parse(localStorage.getItem('imperium.esch')||'{}'));}catch(e){}
 const BDIFF_N=['Leicht','Normal','Schwer','Sehr schwer'];
 let startBDiff=1;try{const d=localStorage.getItem('imperium.bdiff');if(d!=null)startBDiff=Math.max(0,Math.min(3,+d||0));}catch(e){}
+const STEMPO_N=['Ruhig','Zügig'];let stempo=0;try{stempo=localStorage.getItem('imperium.stempo')==='1'?1:0;}catch(e){}   // Schlachttempo gilt für das Gerät, nicht für den Spielstand
+const stempoSetzen=v=>{stempo=v===1?1:0;try{localStorage.setItem('imperium.stempo',stempo);}catch(e){}};
 const bdiffNow=()=>S&&S.bdiff!=null?Math.max(0,Math.min(3,S.bdiff|0)):1;   // alte Spielstände ohne bdiff: Normal
 function eschGewollt(){try{if(/[?&]eschlacht=1(&|$)/.test(location.search))return true;}catch(e){}return!!ESCFG.an;}
 /* Höhenburg in der Kampagne (28.12.): Wer im Hochmittelalter Europas eine zur Burg ausgebaute Siedlung stürmt, kämpft um Höfe und Bergfried statt um eine Stadt.
@@ -33431,7 +33436,7 @@ function eschStart(args){
     }
   }catch(e){gel=undefined;}
   if(!HI&&!LG&&!(gel&&(gel.burg||gel.mauer&&gel.mauer.sturm)))for(const d of einheiten)if(!d.verst)d.z+=d.s?20:-20;   // 28.12.: Feldschlacht mit mehr Abstand (Schlachtdauer, Raum für Reserven)
-  const api=schlachtKern({root,renderer,canvas,extern:true,hilfen:!hintsOff(),tipp:(k,u)=>k==='sicht'&&tippSicht(u),regie:GFX.film!==false&&!REDUCED,musik:eschMusik(),assets:'proto/',img:'img/',bdiff:bdiffNow(),limit:gel&&gel.mauer&&gel.mauer.sturm?(gel.mauer.gross|0)*150+780:900,punkt:(HI||LG||hatMauer(ti)||!P.owner)?undefined:{seite:playerAttacker?1:0},gelaende:gel,zeitSieg:playerAttacker?'niederlage':'sieg',
+  const api=schlachtKern({root,renderer,canvas,extern:true,hilfen:!hintsOff(),tipp:(k,u)=>k==='sicht'&&tippSicht(u),regie:GFX.film!==false&&!REDUCED,musik:eschMusik(),assets:'proto/',img:'img/',bdiff:bdiffNow(),tempo:stempo?'zuegig':'ruhig',limit:gel&&gel.mauer&&gel.mauer.sturm?(gel.mauer.gross|0)*150+780:900,punkt:(HI||LG||hatMauer(ti)||!P.owner)?undefined:{seite:playerAttacker?1:0},gelaende:gel,zeitSieg:playerAttacker?'niederlage':'sieg',
     farben:[c0!=null?c0:0xb02a22,c1!=null?c1:0x7a3fa0],fps:!!GFX.fps,log:(a,b)=>LOGB.ort(a,b),ton:{ac:(()=>{try{return AUDIO.ac();}catch(e){return null;}})(),anfang:()=>{if(ESCH&&ESCH.B===B)AUDIO.hush(true);},an:!!(au.sfx||au.music),m:Math.round((au.mv==null?0.6:au.mv)*100),g:Math.round((au.sv==null?0.8:au.sv)*100)},
     onEnde:r=>setTimeout(()=>eschEnde(r),0)});
   ESCH.api=api;
@@ -35311,7 +35316,7 @@ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();if(document.ge
 function grafikWeiter(){try{const k=sessionStorage.getItem(GWEG);if(!k)return null;sessionStorage.removeItem(GWEG);const s=readSave(k);return s&&!s.over?s:null;}catch(e){return null;}}
 function showStart(){try{applyUiTheme(true);}catch(e){}
   closeModal();S=null;UI.sel=null;UI.army=null;UI.mode='idle';
-  resetPeople();refreshAdj();applyEpochLook();renderDiff();renderBDiff();window.tippZu&&tippZu();
+  resetPeople();refreshAdj();applyEpochLook();renderDiff();renderBDiff();renderSTempo();window.tippZu&&tippZu();
   syncTokens();$('#top').hidden=true;$('#sheet').hidden=true;$('#hint').hidden=true;
   renderChapters();try{renderScenarios();}catch(e){console.warn('Geschichten',e);}
 
