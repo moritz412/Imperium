@@ -1,0 +1,32 @@
+PASS ostasien: Verteidiger, Aufgänge gebaut [4,10,0,23]
+PASS ostasien: Truppe steht auf der Mauer 
+PASS ostasien: Antippen lässt die Truppe oben [611.5098430122517,455.80845286256977]
+PASS ostasien: Angriffsbefehl und leerer Köcher holen niemanden herunter [true,true]
+PASS ostasien: Zeichen über freien Abschnitten, groß genug [[1021,398,52]]
+PASS ostasien: Zeichen antippen: Truppe wechselt den Abschnitt [10,9]
+PASS mittelalter: Verteidiger, Aufgänge gebaut [4,9,0,21]
+PASS mittelalter: Truppe steht auf der Mauer 
+PASS mittelalter: Antippen lässt die Truppe oben [639.5451777395629,306.1193267484156]
+PASS mittelalter: Angriffsbefehl und leerer Köcher holen niemanden herunter [true,true]
+PASS mittelalter: Zeichen über freien Abschnitten, groß genug [[1031,377,51.99993896484375]]
+PASS mittelalter: Zeichen antippen: Truppe wechselt den Abschnitt [9,8]
+PASS gerade: Verteidiger, Aufgänge gebaut [4,5,0,6]
+PASS gerade: Truppe steht auf der Mauer 
+PASS gerade: Antippen lässt die Truppe oben [458.55571813475234,185.1710726236647]
+PASS gerade: Angriffsbefehl und leerer Köcher holen niemanden herunter [true,true]
+PASS gerade: Zeichen über freien Abschnitten, groß genug [[1047,390,52]]
+PASS Feld: erster Tipp zeigt nur das Ziel, zweiter schickt los [false,"Noch einmal tippen: Marsch dorthin.",true,false]
+PASS Zweiter Tipp woanders verschiebt nur die Vormerkung [-10,-10,-10]
+PASS Nach 4,5 s ist die Vormerkung erloschen [-10,-10]
+PASS Doppeltipp auf die Karte bringt die Kamera zur Truppe [-1,-2]
+PASS Feind antippen greift sofort an [6,6]
+PASS keine Seitenfehler []
+ALLES OK
+PASS Ton läuft nach der ersten Berührung {"musik":7,"geraeusche":158}
+PASS Angehalten: läuft ohne Berührung weiter "running"
+PASS Verstopfte Stimmen werden frei 0
+PASS Stehende Uhr wird erkannt {"tot":true,"neuN":0,"waS":4,"nAkt":0}
+PASS Nächste Berührung: neuer Ton, Geräusche noch geladen ["running",2,{"musik":7,"geraeusche":158}]
+PASS Geräusche spielen im neuen Ton [0,6]
+FEHLER 0
+ENDE 0 nach 262 s

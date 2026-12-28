@@ -1,0 +1,168 @@
+PASS Ohne Schalter keine Burg
+PASS Kleine Burg: ein Hof, Tor zu, Belagerer draußen, Besatzung drinnen, Schützen auf der Mauer  {"b":{"hof":0,"von":1,"name":"Kernburg","uhr":0,"a":0,"d":0,"offen":[false],"leiter":[false],"finale":null,"turm":0,"ergebnis":null},"w":2,"z":[[0,0,false],[0,0,false],[0,0,false],[0,0,false],[0,0,false],[0,0,false],[0,0,false],[0,0,false],[1,1,false],[1,1,false],[1,1,true],[1,1,true],[1,1,false]]}
+PASS Geschlossenes Tor hält, offenes Tor lässt durch  {"zu":[0,[1.5,-7.7]],"auf":[1,[-19.4,-4.1]],"dicht":[0,6699]}
+PASS Niemand steckt in Mauer oder Fels  [0,6699]
+PASS Leitern werden angelegt, Männer klettern und kommen im Hof an  {"an":true,"st":true,"t":33,"kl":8,"z":1,"dicht":[0,286]}
+PASS Umkämpfter Hof: die Uhr steht  [0,1,1]
+PASS Nach 15 s allein im Hof beginnt das Finale  {"mitF":[0,1,1],"vor":[13,null],"fin":["wahl",48],"g":true,"nach":"wahl2","noch":false,"f":true,"mitte":"schlacht","ph":"ende","sieg":true,"burg":{"wahl":"feuer","turm":48,"gefallen":24,"gefangen":24,"entkommen":0,"schaden":true,"abgelehnt":true},"sum":[]}
+PASS Abzug wird abgelehnt (Mut und Vorräte), nur einmal möglich, dann Feuer 20 s bis zum Sieg  {"wahl":"feuer","turm":48,"gefallen":24,"gefangen":24,"entkommen":0,"schaden":true,"abgelehnt":true}
+PASS Köpfe gehen auf (Rest, geflohen, gefallen, gefangen)  []
+PASS Volle Burg: drei Höfe, Besatzung gestaffelt  {"von":3,"zonen":[1,1,2,2],"innen":false,"aussen":true,"dritte":0,"hof":1,"name":"Vorburg","zurueck":0}
+PASS Nur der nächste Ring ist angreifbar
+PASS Die dritte Einheit wartet vor dem Hof
+PASS Zwinger genommen, danach zählt die Vorburg
+PASS Verteidiger holt den Hof zurück
+PASS Als Verteidiger: Burg gespiegelt, alle am richtigen Platz  16
+PASS Rückzug durch das geschlossene Tor in den nächsten Hof  [true,[2,1,2,2]]
+PASS Letzte Verteidiger fallen: Finale statt sofortigem Ende  ["wahl",20]
+PASS Volle Burg, Computer gegen Computer: Schlacht geht zu Ende, niemand in Mauer oder Fels  {"ph":"ende","e":"niederlage","t":908,"hof":2,"erg":{"wahl":"sturm","turm":20,"gefallen":0,"gefangen":20,"entkommen":0,"schaden":false,"abgelehnt":true},"bad":0,"n":140286}
+NICHT GEPRÜFT  Entsatz während des Finales, Antippen von Tor und Mauer mit dem Finger, Bilder je Sekunde, echtes iPad
+PASS Keine Seitenfehler  []
+ERGEBNIS: alle 19 PASS
+PASS hoehe 1: geladen, Tore und Sturmstellen sitzen auf der Mauer  {"art":"hoehe","von":1,"tore":[0],"sturm":[0],"mauer":2}
+PASS hoehe 1: Computer gegen Computer endet, niemand steckt in Mauer oder Fels  {"ph":"ende","t":476,"sieg":false,"hof":0,"offen":[true],"leiter":[false],"inMauer":0}
+PASS hoehe 2: geladen, Tore und Sturmstellen sitzen auf der Mauer  {"art":"hoehe","von":3,"tore":[0,0,0],"sturm":[0,0],"mauer":1}
+PASS hoehe 2: Computer gegen Computer endet, niemand steckt in Mauer oder Fels  {"ph":"ende","t":836,"sieg":false,"hof":2,"offen":[true,true,true],"leiter":[false,false,false],"inMauer":0}
+PASS ring 1: geladen, Tore und Sturmstellen sitzen auf der Mauer  {"art":"ring","von":1,"tore":[0],"sturm":[0],"mauer":2}
+PASS ring 1: Computer gegen Computer endet, niemand steckt in Mauer oder Fels  {"ph":"ende","t":569,"sieg":false,"hof":0,"offen":[false],"leiter":[true],"inMauer":0}
+PASS ring 2: geladen, Tore und Sturmstellen sitzen auf der Mauer  {"art":"ring","von":2,"tore":[0,0],"sturm":[0,0],"mauer":1}
+PASS ring 2: Computer gegen Computer endet, niemand steckt in Mauer oder Fels  {"ph":"ende","t":555,"sieg":true,"hof":1,"offen":[true,true],"leiter":[true,true],"inMauer":0}
+PASS castello 1: geladen, Tore und Sturmstellen sitzen auf der Mauer  {"art":"castello","von":1,"tore":[0],"sturm":[0],"mauer":2}
+PASS castello 1: Computer gegen Computer endet, niemand steckt in Mauer oder Fels  {"ph":"ende","t":609,"sieg":false,"hof":0,"offen":[false],"leiter":[true],"inMauer":0}
+PASS castello 2: geladen, Tore und Sturmstellen sitzen auf der Mauer  {"art":"castello","von":2,"tore":[0,0],"sturm":[0,0],"mauer":1}
+PASS castello 2: Computer gegen Computer endet, niemand steckt in Mauer oder Fels  {"ph":"ende","t":698,"sieg":false,"hof":1,"offen":[false,true],"leiter":[true,false],"inMauer":0}
+PASS Nach Verteidiger und Lage kommen alle drei Bauweisen vor  {"castello":9,"hoehe":506,"ring":4}
+PASS Menü: Bauweise wählbar  {"k":["bauw:hoehe","bauw:ring","bauw:castello"],"w":true}
+PASS Freie Schlacht startet mit der gewählten Ringburg  {"ph":"aufstellung","art":"ring"}
+PASS keine Fehler  []
+16/16
+alt linie [[["Hastati","rom",null,"A1_hastatus"],["Hastati","rom",null,"A1_hastatus"]]]
+MESS alt linie: Glied1-2 1.48 / 2.42 Glied2-3 2.34 / 2.74 | Gegner vorn 0.93 / 2.33 | unter 0,45 m 3.2% | Gehclip gegen Weg 0.18 / 0.67 m/s | Stehclip bewegt sich 0.17 / 0.37 m/s | Versatz 0.15 / 0.29 | Umfassende max 0 | 0.000 ms je Bild | tot 0,0
+   0a kampf_bereit 25 draengen 12 nachsetzen 8 stehen_bereit 8 vorgehen 7 parade 6 abwehr_schild 3 abwehr_schild2 3 schlag_a3 3 schild_hoch 3 treffer2 2
+   0b kampf_bereit 32 draengen 27 vorgehen 15 schild_hoch 4 nachsetzen 4 bruell 2 stolpern2 2 bruell2 2 schild_stoss2 2 schlag_c3 2 schlag_c2 2
+   0c kampf_bereit 42 draengen 27 stehen_bereit 10 schild_hoch 4 bruell2 4 jubeln 3 bruell 3 jubeln2 2 jubeln3 2 schild_stoss 1 schild_stoss2 1
+   1a kampf_bereit 28 nachsetzen 12 draengen 11 vorgehen 9 stehen_bereit 5 parade 4 abwehr_schild2 4 schild_hoch 3 abwehr_schild 3 tiefstich 2 treffer3 2
+   1b kampf_bereit 27 draengen 21 vorgehen 11 nachsetzen 8 stehen_bereit 8 bruell 5 tiefstich 3 schild_hoch 2 schild_stoss2 2 schlag_c 2 schlag_b3 2
+   1c kampf_bereit 41 draengen 27 stehen_bereit 8 bruell2 4 vorgehen 4 schild_hoch 3 jubeln2 3 bruell 2 jubeln3 2 jubeln 2 schild_stoss2 1
+alt kelten [[["Hastati","rom",null,"A1_hastatus"],["Langschwertkrieger","wild",null,"A6_keltisch"]]]
+MESS alt kelten: Glied1-2 1.57 / 2.69 Glied2-3 2.32 / 2.69 | Gegner vorn 0.86 / 1.16 | unter 0,45 m 3.1% | Gehclip gegen Weg 0.30 / 0.74 m/s | Stehclip bewegt sich 0.18 / 0.35 m/s | Versatz 0.18 / 0.29 | Umfassende max 0 | 0.000 ms je Bild | tot 0,0
+   0a kampf_bereit 21 draengen 14 vorgehen 10 nachsetzen 10 abwehr_schild2 6 parade 5 schlag_a3 4 schlag_c2 4 treffer3 3 ueberkopf 3 schild_stoss 2
+   0b draengen 34 kampf_bereit 30 nachsetzen 5 vorgehen 5 bruell2 3 bruell 2 tiefstich 2 schlag_c 2 abwehr_schild 2 ueberkopf2 1 stolpern2 1
+   0c kampf_bereit 41 draengen 34 stehen_bereit 4 schild_hoch 4 jubeln2 3 bruell 3 bruell2 3 jubeln3 2 schild_stoss2 1 jubeln 1 schild_stoss 1
+   1a kampf_bereit 18 draengen 14 nachsetzen 12 vorgehen 8 schild_hoch 7 abwehr_schild2 5 parade 4 schlag_c 3 tiefstich 3 schlag_c3 3 treffer3 3
+   1b kampf_bereit 29 draengen 26 schild_hoch 6 nachsetzen 5 vorgehen 3 bruell2 3 schlag_c2 3 schild_stoss2 3 parade 2 schlag_b2 2 tiefstich 2
+   1c kampf_bereit 37 draengen 32 bruell2 5 schild_hoch 5 stehen_bereit 4 bruell 4 jubeln 3 jubeln3 3 jubeln2 2 schild_stoss 2 schild_stoss2 1
+alt phalanx [[["Pikenphalanx","pike",null,"A7_phalangit"],["Hastati","rom",null,"A1_hastatus"]]]
+MESS alt phalanx: Glied1-2 1.41 / 2.67 Glied2-3 1.56 / 2.50 | Gegner vorn 1.67 / 2.16 | unter 0,45 m 1.4% | Gehclip gegen Weg 0.29 / 0.88 m/s | Stehclip bewegt sich 0.18 / 0.38 m/s | Versatz 0.17 / 0.29 | Umfassende max 0 | 0.001 ms je Bild | tot 0,0
+   0a sarissa_bereit 71 sarissa_stoss 17 vorgehen 7 abwehr_schild 4 ausweichen 1 kampf_bereit 0
+   0b sarissa_bereit 66 sarissa_stoss 17 kampf_bereit 8 vorgehen 7 abwehr_schild 1 stoss_speer3 1 stoss_speer 1 stoss_speer2 0
+   0c sarissa_hoch 47 sarissa_schraeg 39 kampf_bereit 6 sarissa_stoss 5 vorgehen 4
+   1a kampf_bereit 36 draengen 17 vorgehen 8 parade 6 abwehr_schild 5 abwehr_schild2 5 nachsetzen 3 schild_hoch 3 ausweichen2 2 ausweichen 2 treffer2 1
+   1b kampf_bereit 34 draengen 27 nachsetzen 10 schild_hoch 6 vorgehen 5 abwehr_schild2 3 bruell 3 abwehr_schild 2 stolpern2 2 bruell2 2 stolpern 2
+   1c kampf_bereit 40 draengen 32 stehen_bereit 5 schild_hoch 4 bruell 4 bruell2 4 jubeln3 3 vorgehen 2 jubeln2 2 nachsetzen 1 jubeln 1
+alt hopliten [[["Hopliten","hoplit",null,"A7_hoplit"],["Hopliten","hoplit",null,"A7_hoplit"]]]
+MESS alt hopliten: Glied1-2 1.11 / 2.19 Glied2-3 2.10 / 2.63 | Gegner vorn 1.13 / 1.56 | unter 0,45 m 7.6% | Gehclip gegen Weg 0.42 / 1.38 m/s | Stehclip bewegt sich 0.22 / 0.33 m/s | Versatz 0.28 / 0.49 | Umfassende max 0 | 0.000 ms je Bild | tot 0,0
+   0a kampf_bereit 25 draengen 17 abwehr_schild2 11 ueberkopf 6 abwehr_schild 6 vorgehen 5 stoss_speer3 5 schild_hoch 4 stoss_speer 4 nachsetzen 3 stoss_speer2 3
+   0b draengen 55 kampf_bereit 13 stoss_speer3 5 ueberkopf 5 bruell 3 nachsetzen 3 stoss_speer 3 stoss_speer2 2 bruell2 2 stolpern 2 vorgehen 2
+   0c draengen 51 kampf_bereit 32 bruell2 4 bruell 3 jubeln3 3 jubeln 2 jubeln2 2 stolpern2 1 schild_stoss 1 stolpern 1 schild_stoss2 0
+   1a kampf_bereit 31 draengen 16 abwehr_schild2 10 ueberkopf 6 abwehr_schild 5 nachsetzen 5 stoss_speer3 5 vorgehen 5 stoss_speer 3 ausweichen 3 schild_hoch 3
+   1b draengen 47 kampf_bereit 13 ueberkopf 7 stoss_speer3 6 stoss_speer 4 bruell 3 nachsetzen 3 stoss_speer2 3 bruell2 2 abwehr_schild 2 stolpern2 2
+   1c draengen 50 kampf_bereit 32 bruell2 4 bruell 3 jubeln3 3 jubeln 3 jubeln2 2 schild_stoss 2 stolpern 1 schild_stoss2 1 stolpern2 0
+alt schildwall [[["Speerträger","wild","schildwall","M1_heerbann"],["Langschwertkrieger","wild",null,"A6_keltisch"]]]
+MESS alt schildwall: Glied1-2 1.42 / 2.51 Glied2-3 2.33 / 2.75 | Gegner vorn 0.98 / 1.52 | unter 0,45 m 0.5% | Gehclip gegen Weg 0.13 / 0.80 m/s | Stehclip bewegt sich 0.08 / 0.32 m/s | Versatz 0.00 / 0.26 | Umfassende max 0 | 0.001 ms je Bild | tot 0,0
+   0a kampf_bereit 24 draengen 14 abwehr_schild2 10 ueberkopf 7 abwehr_schild 6 gehen 6 stoss_speer2 5 stoss_speer3 5 nachsetzen 5 stoss_speer 4 schild_hoch 4
+   0b kampf_bereit 35 draengen 28 gehen 8 schild_hoch 7 ueberkopf 6 stoss_speer 5 stoss_speer2 4 stoss_speer3 3 stehen_bereit 2 nachsetzen 2 schild_stoss 1
+   0c kampf_bereit 50 draengen 35 stehen_bereit 10 schild_hoch 5
+   1a kampf_bereit 25 draengen 16 vorgehen 14 nachsetzen 7 stehen_bereit 4 abwehr_schild 4 parade 4 abwehr_schild2 3 tiefstich 2 ausweichen2 2 schlag_c 2
+   1b kampf_bereit 28 draengen 25 vorgehen 8 nachsetzen 5 schild_hoch 5 abwehr_schild2 3 parade 2 abwehr_schild 2 bruell2 2 schlag_c3 2 stolpern 2
+   1c kampf_bereit 40 draengen 30 stehen_bereit 6 bruell2 4 vorgehen 4 schild_hoch 4 jubeln 2 bruell 2 jubeln2 2 jubeln3 2 schild_stoss2 2
+alt kessel [[["Hastati I","rom",null,"A1_hastatus"],["Hastati II","rom",null,"A1_hastatus"],["Hastati I","rom",null,"A1_hastatus"],["Hastati II","rom",null,"A1_hastatus"],["Hastati III","rom",null,"A1_hastatus"],["Hastati IV","rom",null,"A1_hastatus"]]]
+    umstellt nach 9 s: 40 flieht false Ring false -1/-1 -1/-1 -1/-1 -1/-1 -1/-1 -1/-1
+MESS alt kessel: Glied1-2 1.44 / 2.95 Glied2-3 1.45 / 2.78 | Gegner vorn 9.00 / 9.00 | unter 0,45 m 8.4% | Gehclip gegen Weg 0.64 / 2.06 m/s | Stehclip bewegt sich 1.17 / 1.61 m/s | Versatz 0.18 / 0.29 | Umfassende max 0 | 0.001 ms je Bild | tot 7,0
+   1a nachsetzen 34 vorgehen 28 sturm_b 13 sturm 12 kampf_bereit 5 schlag_c3 1 draengen 1 schlag_a3 1 umsehen 0 schlag_c 0 schild_stoss2 0
+   1b nachsetzen 41 vorgehen 26 sturm 13 sturm_b 9 kampf_bereit 3 draengen 2 schlag_a3 1 tiefstich 1 schild_stoss2 1 ueberkopf 0 bruell2 0
+   1c nachsetzen 41 vorgehen 31 sturm 12 sturm_b 9 kampf_bereit 2 draengen 2 waffe_heben 0 tiefstich 0 stehen 0 schlag_c3 0 helm 0
+alt gauga [[["Velites","",null,"A1_veles"],["Hastati","rom",null,"A1_hastatus"],["Pikenphalanx I","pike",null,"A7_phalangit"],["Pikenphalanx II","pike",null,"A7_phalangit"],["Hastati","rom",null,"A1_hastatus"],["Equites I","",null,"A1_eques"],["Equites II","",null,"A1_eques"],["Equites III","",null,"A1_eques"]]]
+    umstellt nach 5 s: 19 kampf true Ring false -1/-1 -1/-1 -1/-1 -1/-1 -1/-1 -1/-1 -1/-1 -1/-1
+MESS alt gauga: Glied1-2 1.98 / 5.61 Glied2-3 1.38 / 2.43 | Gegner vorn 3.49 / 6.25 | unter 0,45 m 5.7% | Gehclip gegen Weg 0.21 / 0.60 m/s | Stehclip bewegt sich 0.48 / 1.01 m/s | Versatz 0.08 / 0.28 | Umfassende max 0 | 0.001 ms je Bild | tot 30,4
+   0a vorgehen 36 nachsetzen 26 kampf_bereit 14 treffer2 4 schlag_c 3 stolpern 2 treffer3 2 sturm 2 schild_stoss 1 stolpern2 1 schlag_a 1
+   0b stolpern2 38 vorgehen 23 kampf_bereit 15 treffer3 8 sturm_b 4 nachsetzen 4 schlag_a 4 treffer2 4
+   0c sturm 33 schlag_a_b 33 kampf_bereit 33
+   1a reiten 50 vorgehen 29 nachsetzen 10 reiten_umsehen 3 ruhe_bein 2 kampf_bereit 1 sarissa_bereit 1 lanze_gesenkt 1 ruhe_blick 1 schlag_reiter 0 schild_stoss2 0
+   1b reiten 52 vorgehen 28 nachsetzen 12 reiten_umsehen 2 kampf_bereit 2 lanze_gesenkt 1 sarissa_bereit 1 ruhe_stuetz 1 ruhe_bein 1 bruell2 0 schlag_reiter2 0
+   1c vorgehen 63 nachsetzen 26 kampf_bereit 5 sarissa_schraeg 3 sturm 1 sturm_b 1 sarissa_hoch 1 schild_hoch 0 stehen_bereit 0 draengen 0 bruell 0
+alt ring [[["Hastati I","rom",null,"A1_hastatus"],["Hastati II","rom",null,"A1_hastatus"],["Hastati I","rom",null,"A1_hastatus"],["Hastati II","rom",null,"A1_hastatus"],["Hastati III","rom",null,"A1_hastatus"],["Hastati IV","rom",null,"A1_hastatus"]]]
+    umstellt nach 60 s: 32 kampf false Ring false -1/-1 -1/-1 -1/-1 -1/-1 -1/-1 -1/-1
+MESS alt ring: Glied1-2 1.90 / 3.76 Glied2-3 1.51 / 3.10 | Gegner vorn 1.58 / 6.55 | unter 0,45 m 19.2% | Gehclip gegen Weg 0.78 / 2.05 m/s | Stehclip bewegt sich 0.30 / 0.85 m/s | Versatz 0.18 / 0.30 | Umfassende max 0 | 0.001 ms je Bild | tot 40,0
+   0a vorgehen 23 nachsetzen 19 kampf_bereit 19 draengen 7 treffer2 4 treffer3 3 schlag_a3 2 abwehr_schild2 2 parade 2 schild_hoch 2 abwehr_schild 2
+   0b nachsetzen 21 vorgehen 20 draengen 16 kampf_bereit 11 schlag_a3 4 abwehr_schild2 4 treffer2 3 treffer3 3 schild_stoss 2 schlag_a 2 schlag_b 1
+   0c vorgehen 28 nachsetzen 22 kampf_bereit 10 draengen 7 tiefstich 5 treffer2 4 stehen_bereit 4 parade 3 abwehr_schild 3 schlag_c2 2 ueberkopf2 2
+   1a vorgehen 34 nachsetzen 34 kampf_bereit 13 sturm 5 sturm_b 2 schild_hoch 2 draengen 2 bruell2 1 abwehr_schild2 1 tiefstich 1 schlag_c3 1
+   1b vorgehen 35 nachsetzen 33 kampf_bereit 9 draengen 7 sturm 4 sturm_b 3 schild_hoch 2 bruell2 1 bruell 1 stolpern2 0 schlag_c 0
+   1c vorgehen 31 nachsetzen 30 kampf_bereit 11 draengen 8 sturm 5 sturm_b 3 schild_hoch 2 stehen_bereit 2 bruell2 1 jubeln3 1 bruell 1
+neu linie [[["Hastati","rom",null,"A1_hastatus"],["Hastati","rom",null,"A1_hastatus"]]]
+MESS neu linie: Glied1-2 0.91 / 1.39 Glied2-3 0.84 / 1.46 | Gegner vorn 1.12 / 2.93 | unter 0,45 m 0.0% | Gehclip gegen Weg 0.06 / 0.51 m/s | Stehclip bewegt sich 0.00 / 0.36 m/s | Versatz 0.99 / 1.95 | Umfassende max 0 | 0.072 ms je Bild | tot 0,0
+   0a g_deckung 24 g_seit 11 draengen 10 g_stich 10 g_vor 9 abwehr_schild2 5 abwehr_schild 5 parade 4 kampf_bereit 4 stehen_bereit 3 schild_stoss2 2
+   0b g_vor 20 g_seit 18 g_schieben 13 g_schulter 12 draengen 7 g_deckung 6 schild_hoch 5 vorgehen 4 kampf_bereit 4 stolpern2 2 bruell 1
+   0c g_schieben 29 g_vor 14 draengen 12 g_seit 12 g_deckung 12 schild_hoch 5 bruell2 3 kampf_bereit 2 bruell 2 jubeln2 2 jubeln 2
+   1a g_deckung 30 draengen 10 g_stich 10 g_vor 10 g_seit 9 kampf_bereit 5 parade 4 abwehr_schild2 4 abwehr_schild 3 stehen_bereit 3 schild_stoss2 1
+   1b g_vor 18 g_seit 17 g_schulter 17 g_schieben 7 draengen 6 g_deckung 6 vorgehen 6 stehen_bereit 4 schild_hoch 3 nachsetzen 2 parade 2
+   1c g_schieben 21 g_vor 20 g_seit 18 g_deckung 11 draengen 10 schild_hoch 4 stehen_bereit 3 bruell 3 kampf_bereit 2 bruell2 2 jubeln 2
+neu kelten [[["Hastati","rom",null,"A1_hastatus"],["Langschwertkrieger","wild",null,"A6_keltisch"]]]
+MESS neu kelten: Glied1-2 0.94 / 1.66 Glied2-3 0.89 / 1.52 | Gegner vorn 0.80 / 1.32 | unter 0,45 m 0.0% | Gehclip gegen Weg 0.08 / 0.52 m/s | Stehclip bewegt sich 0.02 / 0.51 m/s | Versatz 1.13 / 1.98 | Umfassende max 6 | 0.094 ms je Bild | tot 0,0
+   0a g_deckung 18 g_stich 12 draengen 12 g_vor 12 g_seit 12 parade 6 abwehr_schild2 6 abwehr_schild 3 ausweichen 2 ausweichen2 2 schlag_c3 2
+   0b g_vor 20 g_seit 20 g_schulter 13 draengen 11 g_schieben 8 vorgehen 4 schild_hoch 4 g_deckung 3 parade 2 schild_stoss2 2 kampf_bereit 2
+   0c g_schieben 28 g_seit 16 g_vor 15 draengen 12 g_deckung 12 schild_hoch 5 bruell 3 bruell2 2 jubeln3 2 g_schulter 1 jubeln2 1
+   1a g_deckung 23 g_vor 14 g_seit 11 draengen 11 g_hieb 9 abwehr_schild2 4 treffer3 4 parade 3 abwehr_schild 2 g_stich 2 schild_stoss 2
+   1b g_vor 23 g_seit 19 g_schulter 16 draengen 7 g_schieben 7 schild_hoch 5 g_deckung 3 vorgehen 3 schild_stoss2 2 nachsetzen 2 kampf_bereit 2
+   1c g_vor 22 g_seit 18 g_schieben 17 g_deckung 17 draengen 10 schild_hoch 3 bruell2 3 bruell 2 g_schulter 1 jubeln2 1 jubeln 1
+neu phalanx [[["Pikenphalanx","pike",null,"A7_phalangit"],["Hastati","rom",null,"A1_hastatus"]]]
+MESS neu phalanx: Glied1-2 0.92 / 1.04 Glied2-3 0.86 / 1.00 | Gegner vorn 2.66 / 2.88 | unter 0,45 m 0.0% | Gehclip gegen Weg 0.07 / 0.53 m/s | Stehclip bewegt sich 0.01 / 0.30 m/s | Versatz 0.90 / 1.83 | Umfassende max 0 | 0.056 ms je Bild | tot 0,0
+   0a sarissa_bereit 68 sarissa_stoss 17 gehen_sarissa 6 vorgehen 4 abwehr_schild 3 ausweichen 1
+   0b sarissa_bereit 51 gehen_sarissa 22 sarissa_stoss 16 kampf_bereit 6 gehen 2 stoss_speer2 2 vorgehen 2 stoss_speer 1
+   0c sarissa_hoch 35 sarissa_schraeg 32 gehen_sarissa_hoch 25 kampf_bereit 6 sarissa_stoss 1 vorgehen 1
+   1a g_deckung 48 g_vor 9 draengen 9 abwehr_schild2 7 parade 6 g_seit 4 g_stich 4 abwehr_schild 3 ausweichen2 2 treffer3 2 treffer2 1
+   1b g_vor 23 draengen 14 g_schieben 11 g_seit 9 g_schulter 9 schild_hoch 8 g_deckung 7 vorgehen 4 nachsetzen 3 bruell 2 kampf_bereit 2
+   1c g_schieben 32 g_vor 17 g_deckung 14 draengen 13 g_seit 10 schild_hoch 4 jubeln 2 bruell 2 bruell2 2 schild_stoss 1 jubeln3 1
+neu hopliten [[["Hopliten","hoplit",null,"A7_hoplit"],["Hopliten","hoplit",null,"A7_hoplit"]]]
+MESS neu hopliten: Glied1-2 0.92 / 1.20 Glied2-3 0.80 / 1.04 | Gegner vorn 1.30 / 2.28 | unter 0,45 m 0.0% | Gehclip gegen Weg 0.06 / 0.55 m/s | Stehclip bewegt sich 0.00 / 0.30 m/s | Versatz 0.86 / 1.90 | Umfassende max 0 | 0.083 ms je Bild | tot 0,0
+   0a draengen 18 g_deckung 14 g_vor 11 g_seit 10 abwehr_schild2 8 abwehr_schild 7 testudo_vorn 5 stoss_speer2 4 stoss_speer 3 g_stich 3 kampf_bereit 3
+   0b g_vor 19 g_seit 17 g_schulter 10 draengen 10 g_schieben 8 schild_hoch 5 g_deckung 5 kampf_bereit 3 vorgehen 3 stoss_speer2 2 stoss_speer3 2
+   0c g_schieben 26 g_vor 20 g_seit 14 g_deckung 13 draengen 9 schild_hoch 4 bruell 3 kampf_bereit 2 jubeln 2 bruell2 1 jubeln3 1
+   1a g_deckung 18 draengen 15 g_vor 10 abwehr_schild2 7 abwehr_schild 7 g_seit 6 ueberkopf 6 testudo_vorn 6 kampf_bereit 3 stoss_speer2 3 stehen_bereit 3
+   1b g_vor 17 g_seit 11 draengen 10 g_schulter 9 g_schieben 9 g_deckung 8 schild_hoch 4 vorgehen 3 stoss_speer2 3 stoss_speer3 3 kampf_bereit 3
+   1c g_schieben 24 g_vor 20 g_seit 16 g_deckung 14 draengen 9 schild_hoch 4 bruell2 3 kampf_bereit 2 bruell 1 jubeln3 1 stolpern2 1
+neu schildwall [[["Speerträger","wild","schildwall","M1_heerbann"],["Langschwertkrieger","wild",null,"A6_keltisch"]]]
+MESS neu schildwall: Glied1-2 0.88 / 1.35 Glied2-3 0.83 / 1.71 | Gegner vorn 1.07 / 1.42 | unter 0,45 m 0.0% | Gehclip gegen Weg 0.12 / 0.53 m/s | Stehclip bewegt sich 0.00 / 0.37 m/s | Versatz 0.98 / 1.97 | Umfassende max 6 | 0.136 ms je Bild | tot 0,0
+   0a draengen 17 g_vor 14 g_deckung 14 g_seit 8 abwehr_schild 8 abwehr_schild2 7 stoss_speer3 4 stoss_speer 4 testudo_vorn 3 stoss_speer2 3 g_stich 3
+   0b g_vor 19 g_seit 16 g_schulter 14 draengen 10 g_schieben 10 g_deckung 6 schild_hoch 5 ueberkopf 4 stoss_speer2 3 kampf_bereit 3 abwehr_schild2 2
+   0c g_schieben 34 g_vor 15 g_seit 14 draengen 14 g_deckung 13 schild_hoch 7 stoss_speer3 1 g_schulter 1 stoss_speer2 0 stehen_bereit 0 ueberkopf 0
+   1a g_deckung 26 g_vor 16 g_seit 12 draengen 8 g_hieb 8 parade 5 abwehr_schild2 4 g_stich 2 treffer3 2 abwehr_schild 2 schlag_a3 2
+   1b g_vor 21 g_seit 18 g_schulter 16 g_schieben 7 schild_hoch 6 vorgehen 5 draengen 5 g_deckung 4 abwehr_schild2 3 parade 2 nachsetzen 2
+   1c g_deckung 21 g_vor 18 g_seit 17 g_schieben 17 draengen 12 schild_hoch 3 bruell 2 bruell2 2 jubeln2 2 schild_stoss2 1 jubeln3 1
+neu kessel [[["Hastati I","rom",null,"A1_hastatus"],["Hastati II","rom",null,"A1_hastatus"],["Hastati I","rom",null,"A1_hastatus"],["Hastati II","rom",null,"A1_hastatus"],["Hastati III","rom",null,"A1_hastatus"],["Hastati IV","rom",null,"A1_hastatus"]]]
+    umstellt nach 9 s: 40 flieht false Ring false -1/-1 -1/-1 -1/-1 -1/-1 -1/-1 -1/-1
+MESS neu kessel: Glied1-2 0.94 / 3.26 Glied2-3 0.83 / 1.28 | Gegner vorn 9.00 / 9.00 | unter 0,45 m 6.5% | Gehclip gegen Weg 0.69 / 1.47 m/s | Stehclip bewegt sich 1.40 / 1.85 m/s | Versatz 1.17 / 2.00 | Umfassende max 0 | 0.130 ms je Bild | tot 0,0
+   1a g_deckung 58 g_vor 15 g_seit 11 draengen 10 laufen 4 g_stich 1 schild_stoss2 0 tiefstich 0 bruell2 0 ueberkopf 0 schlag_c2 0
+   1b g_vor 24 g_seit 22 draengen 10 g_schieben 10 g_schulter 8 schild_hoch 7 g_deckung 6 vorgehen 5 nachsetzen 3 laufen 2 kampf_bereit 2
+   1c g_vor 26 g_seit 24 g_schieben 23 draengen 10 g_deckung 9 schild_hoch 4 laufen 3 g_schulter 0 schlag_c3 0 ueberkopf2 0 schild_stoss2 0
+neu gauga [[["Velites","",null,"A1_veles"],["Hastati","rom",null,"A1_hastatus"],["Pikenphalanx I","pike",null,"A7_phalangit"],["Pikenphalanx II","pike",null,"A7_phalangit"],["Hastati","rom",null,"A1_hastatus"],["Equites I","",null,"A1_eques"],["Equites II","",null,"A1_eques"],["Equites III","",null,"A1_eques"]]]
+    umstellt nach 5 s: 19 kampf true Ring true 0/-1 -1/-1 0/-1 0/-1 0/-1 -1/0 -1/0 -1/0
+MESS neu gauga: Glied1-2 1.98 / 4.84 Glied2-3 1.80 / 3.07 | Gegner vorn 3.65 / 6.50 | unter 0,45 m 7.7% | Gehclip gegen Weg 0.24 / 0.56 m/s | Stehclip bewegt sich 0.36 / 0.84 m/s | Versatz 0.00 / 0.21 | Umfassende max 0 | 0.125 ms je Bild | tot 31,3
+   0a vorgehen 30 nachsetzen 30 kampf_bereit 17 schlag_c 3 treffer3 3 stolpern2 3 stolpern 2 treffer 2 abwehr_schild 2 parade 1 schild_stoss2 1
+   0b kampf_bereit 30 nachsetzen 22 treffer3 14 schlag_b 8 abwehr_schild2 5 stolpern 5 treffer 5 parade 5 schlag_a_b 3 vorgehen 3
+   0c stolpern2 100
+   1a null 34 vorgehen 28 abwehr_schild 17 g_deckung 6 g_schieben 3 draengen 3 sarissa_bereit 2 g_schulter 2 kampf_bereit 1 schild_hoch 1 gehen_sarissa 0
+   1b null 32 vorgehen 27 abwehr_schild 17 g_schieben 6 sarissa_bereit 4 kampf_bereit 4 draengen 3 lanze_gesenkt 2 g_deckung 1 schild_hoch 1 stehen_bereit 1
+   1c vorgehen 44 kampf_bereit 21 stehen_bereit 12 sarissa_schraeg 10 sarissa_hoch 7 jubeln 3 bruell2 0 bruell 0 sturm 0 jubeln3 0 jubeln2 0
+neu ring [[["Hastati I","rom",null,"A1_hastatus"],["Hastati II","rom",null,"A1_hastatus"],["Hastati I","rom",null,"A1_hastatus"],["Hastati II","rom",null,"A1_hastatus"],["Hastati III","rom",null,"A1_hastatus"],["Hastati IV","rom",null,"A1_hastatus"]]]
+    umstellt nach 60 s: 33 kampf false Ring false -1/-1 -1/-1 -1/-1 -1/-1 -1/-1 -1/-1
+MESS neu ring: Glied1-2 2.62 / 4.36 Glied2-3 1.79 / 3.67 | Gegner vorn 1.57 / 3.51 | unter 0,45 m 0.1% | Gehclip gegen Weg 0.37 / 1.05 m/s | Stehclip bewegt sich 0.19 / 1.02 m/s | Versatz 0.05 / 0.45 | Umfassende max 0 | 0.155 ms je Bild | tot 40,0
+   0a g_deckung 35 g_vor 12 g_stich 10 g_seit 9 draengen 5 treffer3 5 abwehr_schild2 3 treffer2 3 parade 2 kampf_bereit 2 treffer 2
+   0b g_vor 24 g_seit 15 draengen 14 g_deckung 10 g_stich 7 schild_hoch 5 schild_stoss 3 g_schulter 3 abwehr_schild 2 bruell2 2 stolpern2 2
+   0c g_vor 28 g_seit 25 g_deckung 10 draengen 7 g_stich 4 ausweichen 4 treffer2 3 g_schieben 3 schild_stoss2 3 ueberkopf 3 abwehr_schild2 3
+   1a g_deckung 33 g_schieben 17 draengen 14 schild_hoch 8 g_schulter 8 g_vor 7 g_seit 3 g_stich 2 nachsetzen 1 bruell2 1 kampf_bereit 1
+   1b kampf_bereit 21 g_schieben 18 stehen_bereit 13 draengen 10 g_deckung 7 g_seit 5 g_vor 5 jubeln 4 schild_hoch 3 vorgehen 2 bruell 2
+   1c kampf_bereit 41 stehen_bereit 27 jubeln 8 g_seit 5 g_vor 5 nachsetzen 2 bruell 2 vorgehen 2 bruell2 1 draengen 1 g_schieben 1
+PASS keine Seitenfehler
+ENDE 0 nach 514 s

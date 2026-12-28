@@ -1,0 +1,32 @@
+PASS Spiel rom 2 Runden + Fenster  ok T3
+PASS Spiel qin 2 Runden + Fenster  ok T3
+PASS Startwelt Epoche 2 + 1 Runde  ok 939
+PASS Keine Seiten-/Konsolenfehler
+SMOKE 4/4 in 71 s
+[{"i":0,"n":"Krieger I","fern":false,"reit":false,"art":false,"f":[]},{"i":1,"n":"Miliz","fern":false,"reit":false,"art":false,"f":[]},{"i":2,"n":"Krieger II","fern":false,"reit":false,"art":false,"f":[]},{"i":3,"n":"Schwertkämpfer","fern":false,"reit":false,"art":false,"f":[]},{"i":4,"n":"Plänkler","fern":true,"reit":false,"art":false,"f":[]},{"i":5,"n":"Adlige Reiter","fern":false,"reit":true,"art":false,"f":["keil"]}]
+PASS Nahkampfreiter haben den Keil  [["Adlige Reiter",["keil"]]]
+PASS Aufstellung: Truppe steht sofort am neuen Platz  {"a":[-9.986629259586334,-63.3523928642273],"s":[60,-60],"m":[59.996518130380956,-59.96162698835402],"d":0.03853065583177313}
+PASS Aufstellung hinter der Stadt möglich  [1.010531650165659e-14,142,0.025171327858707793,142.03174853205644]
+PASS Rammbock, Leitern und Schützen vorher zugeteilt  {"tor":true,"leiter":true,"fern":true,"art":null,"p":[["Krieger I",-119,60,true],["Miliz",-106,112,true],["Plänkler",-114,118,true]]}
+PASS Rammbock höchstens 0,8 m/s, Leiterträger höchstens 1,15 m/s  [[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42]]
+PASS Schützen holen keine Leitern  {"wA":false,"mun":181,"schiess":true,"atk":-1}
+ZEITEN Tor/Leiter ab Beginn (s) {"v":[[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42]],"tor":55,"leiter":40,"schuetze":{"wA":false,"mun":181,"schiess":true,"atk":-1},"torhp":[0,144],"st":["steht",30,"steht",40]}
+PASS keine Fehler  []
+7/7
+PASS Fußvolk beginnt außer Reichweite der Türme (62 m) [["Krieger I",72],["Miliz",73],["Krieger II",73],["Schwertkämpfer",74],["Plänkler",82],["Adlige Reiter",79]]
+PASS Fußvolk: Rammbock am Tor, Leitern an der Mauer [{"k":0,"a":"ram","an":false},{"k":-1,"a":"leiter","an":false},{"k":1,"a":"leiter","an":false},{"k":2,"a":"leiter","an":false},{"k":-2,"a":"leiter","an":false},{"k":3,"a":"leiter","an":false},{"k":-3,"a":"leiter","an":false},{"k":-4,"a":"leiter","an":false}]
+PASS Zeichen am Tor: Rammbock steht bereit 
+PASS Tipp auf den Rammbock wählt seinen Trupp [[597.2388482326521,462.46240450281454],[0]]
+PASS Knöpfe zeigen beide Zustände [["GehenLaufen","Gehen"],["HaltenAngreifen","Halten"],["LockerEng","Eng"]]
+PASS Angreifen leuchtet nach dem Umschalten ["Angreifen","angreifen"]
+PASS Geschütz: Fadenkreuz über Mauer und Tor [{"k":0,"a":"schuss","an":false},{"k":-1,"a":"schuss","an":false},{"k":1,"a":"schuss","an":false},{"k":2,"a":"schuss","an":false},{"k":-2,"a":"schuss","an":false},{"k":3,"a":"schuss","an":false},{"k":-3,"a":"schuss","an":false},{"k":-4,"a":"schuss","an":false}]
+PASS Befohlenes Ziel leuchtet [{"k":0,"a":"schuss","an":true},{"k":-1,"a":"schuss","an":false},{"k":1,"a":"schuss","an":false},{"k":2,"a":"schuss","an":false},{"k":-2,"a":"schuss","an":false},{"k":3,"a":"schuss","an":false},{"k":-3,"a":"schuss","an":false},{"k":-4,"a":"schuss","an":false}]
+ALLES OK
+PASS hoehe Stufe 1: Toröffnung frei [[0,8,9]]
+PASS ring Stufe 1: Toröffnung frei [[0,8,9]]
+PASS castello Stufe 1: Toröffnung frei [[0,8,9]]
+PASS hoehe Stufe 2: Toröffnung frei [[0,8,9],[1,8,9],[2,7,9]]
+PASS ring Stufe 2: Toröffnung frei [[0,8,9],[1,8,9]]
+PASS castello Stufe 2: Toröffnung frei [[0,8,9],[1,8,9]]
+FEHLER 0
+ENDE 0 nach 244 s
