@@ -5,10 +5,11 @@
 var FOTO=(()=>{
 const NAMEN=['putz','putz_alt','putz_bruch','tuff','travertin','ziegelmauer','dachton','basalt','erde','holz'];
 const aus=(()=>{let g=OPT.grafik;try{g=g||new URLSearchParams(location.search).get('g');if(new URLSearchParams(location.search).get('foto')==='0')return true;}catch(e){}return HANDY||g==='niedrig';})();
-let P=null,IMG=null;
+let P=null,IMG=null,HIM=null,rt=null;
+const HIMMEL=['himmel_frueh','himmel_mittag','himmel_spaet'];
 const bild=f=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error(f));i.src=AS+'tex/'+f+'.webp';});
 function laden(){if(aus)return Promise.resolve();
-  return P||(P=Promise.all(NAMEN.flatMap(n=>[bild(n),bild(n+'_n')])).then(L=>{IMG={};NAMEN.forEach((n,i)=>IMG[n]=[L[2*i],L[2*i+1]]);}).catch(e=>{console.warn('Fotooberflächen nicht geladen',e);}));}
+  return P||(P=Promise.all(NAMEN.flatMap(n=>[bild(n),bild(n+'_n')]).concat(HIMMEL.map(bild))).then(L=>{IMG={};NAMEN.forEach((n,i)=>IMG[n]=[L[2*i],L[2*i+1]]);HIM=L.slice(NAMEN.length*2);}).catch(e=>{console.warn('Fotooberflächen nicht geladen',e);}));}
 /* Pixel in Kantenlänge s, erste Zeile = unten (v wächst nach oben) */
 const pixel=(img,s,hell=1)=>{const c=document.createElement('canvas');c.width=c.height=s;const x=c.getContext('2d',{willReadFrequently:true});if(hell!==1)x.filter='brightness('+hell+')';x.translate(0,s);x.scale(1,-1);x.drawImage(img,0,0,s,s);return x.getImageData(0,0,s,s).data;};
 /* Schicht für den Stapel: Farbe + Rauheit (NS), Relief (NR) */
@@ -19,7 +20,7 @@ function schicht(name,NS,NR){const[fi,ni]=IMG[name],a=new Uint8Array(pixel(fi,NS
 const tast=(D,S)=>(u,v)=>{const x=((u%1+1)%1*S)|0,y=((v%1+1)%1*S)|0,o=(y*S+x)*4;return[D[o]/255,D[o+1]/255,D[o+2]/255];};
 let an=false;
 /* vor HAUS.kit.material(): Bilder in den Stapel einsetzen und echte Maße (Meter je Bild) setzen */
-function anwenden(bau){const K=HAUS.kit;if(!IMG||!renderer.capabilities.isWebGL2)return;an=true;
+function anwenden(bau){const K=HAUS.kit;K.fein=false;if(!IMG||!renderer.capabilities.isWebGL2)return;an=true;K.fein=!!BESUCH;
   const NS=512,NR=256,E=K.EIGEN;K.NS=NS;K.NR=NR;K.schichten=14;K.foto=true;
   const lege=(k,n)=>{let c=null;Object.defineProperty(E,k,{configurable:true,enumerable:true,get:()=>c||(c=schicht(n,NS,NR))});};
   lege('putz','putz');lege('putzalt','putz_alt');lege('putzbruch','putz_bruch');lege('marmor','travertin');lege('stein','tuff');lege('holz','holz');lege('pflaster','basalt');lege('erde','erde');
@@ -38,4 +39,12 @@ function pflaster(kultur){if(!IMG||HAUSAN.bauweise(kultur,false)!=='rom')return 
   const n=document.createElement('canvas');n.width=n.height=512;const x=n.getContext('2d');x.drawImage(IMG.basalt[1],0,0,512,512);const d=x.getImageData(0,0,512,512),D=d.data;
   for(let i=0;i<D.length;i+=4){const a=D[i]/127.5-1,b=D[i+1]/127.5-1;D[i+2]=127.5+127.5*Math.sqrt(Math.max(0,1-a*a-b*b));}x.putImageData(d,0,0);
   const N=new THREE.CanvasTexture(n);N.wrapS=N.wrapT=THREE.RepeatWrapping;N.anisotropy=4;return[mach(IMG.basalt[0],1.55),N];}
-return{laden,anwenden,pflaster,get an(){return an;}};})();
+/* Umgebungslicht und Spiegelung aus einem Himmel von Poly Haven (früh, Mittag, spät; Sonnenscheibe gekappt).
+   Ersetzt einen Teil des gleichförmigen Himmelslichts: Schatten werden heller, nach oben blauer, vom Boden her warm. */
+function licht(tz){if(rt){rt.dispose();rt=null;}if(!HIM||!renderer.capabilities.isWebGL2)return false;
+  const im=HIM[tz]||HIM[1],c=document.createElement('canvas');c.width=256;c.height=128;const x=c.getContext('2d',{willReadFrequently:true});x.translate(0,128);x.scale(1,-1);x.drawImage(im,0,0);
+  const q=x.getImageData(0,0,256,128).data,d=new Uint8Array(q.length);
+  for(let i=0;i<q.length;i+=4){const v=[0,1,2].map(k=>(q[i+k]/255)**2*3.2),m=Math.max(v[0],v[1],v[2],1e-4),e=Math.floor(Math.log2(m))+1,f=255/2**e;d[i]=v[0]*f;d[i+1]=v[1]*f;d[i+2]=v[2]*f;d[i+3]=e+128;}
+  const T=new THREE.DataTexture(d,256,128,THREE.RGBAFormat,THREE.UnsignedByteType);T.encoding=THREE.RGBEEncoding;T.minFilter=T.magFilter=THREE.NearestFilter;T.generateMipmaps=false;T.needsUpdate=true;
+  const pm=new THREE.PMREMGenerator(renderer);rt=pm.fromEquirectangular(T);pm.dispose();T.dispose();scene.environment=rt.texture;return true;}
+return{laden,anwenden,pflaster,licht,get an(){return an;}};})();

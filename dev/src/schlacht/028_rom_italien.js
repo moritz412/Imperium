@@ -30,6 +30,7 @@ function insula(w,d,o,p){const eg=3.3,og=2.75,n=p.og,H=eg+n*og,so={h:1.15,c:o.so
       for(let e=0;e<n;e++){const y=eg+e*og,m=i===0?nl:Math.max(1,Math.round(L/2.6)),gross=e===0&&i===0;oe=reihe(L,y+(e===n-1?1.0:.95),m,gross?.8:e===n-1?.52:.68,gross?1.25:e===n-1?.7:1.05);
         if(i%2&&e%2)oe=oe.slice(0,1);o.gitter=e===n-1;wandF(L,y,y+og,oe,o,null);o.gitter=0;
         if(i!==1&&i!==3&&DET<2){if(DET)quad('putz',0,y-.06,L,y+.07,mal(o.putz,.7),.03);else kasten('putz',0,y-.05,-.02,L,y+.07,.05,mal(o.putz,.8),'h');}}
+      if(!DET&&K.fein)FEIN.gesims(L,H,o.putz);
       if(i===0&&p.balkon)for(const e of p.balkon)balkon(e[1]*L,e[2]*L,eg+e[0]*og+.06,o,e[3]);
       if(i===0&&!DET&&n>2){const y=eg+og*.9;kasten('holz',L*.2,y+1.9,.02,L*.2+.03,y+1.95,.6,o.holz);kasten('stoff',L*.2-.25,y+1.2,.5,L*.2+.3,y+1.9,.52,lin(wahl(['#b7a88a','#8d6a52','#77807a'])));}});
   if(p.dach==='walm')walm(w,d,H,Math.min(w,d)*.17,o,.4);else if(p.dach==='pult')pult(w,d,H,d*.16,o,.45);else if(p.dach==='giebel')sattelG(w,d,H,w*.19,o,.4,.3);else sattel(w,d,H,d*.19,o,.6);
@@ -91,12 +92,13 @@ function pfosten(w,d,o,p){const h=p.h||1.9,hh=Math.min(w,d)*(p.steil||.58),ow=Ob
   if(p.walm)walm(w,d,h+.05,hh,od,.45);else if(p.giebel)sattelG(w,d,h+.05,hh,Object.assign(od,{wand:'fachwand',putz:ow.putz}),.45,.3);else sattel(w,d,h+.05,hh,Object.assign(od,{wand:'fachwand',putz:ow.putz}),.5,.3);
   if(!DET){for(let i=0;i<5;i++)kasten('holz',w/2-1.5,.02+i*.1,d/2+.12+(i%2)*.05,w/2-.15,.11+i*.1,d/2+.34+(i%2)*.05,mal(o.holz,zw(.9,1.5)));dolium(-w/2+.45,d/2+.28,.7);}}
 /* ========== Tempel und Hallen ========== */
-function giebelfeld(w,y,hh,zz,col,o){const s=K.MASS.stein;q4('stein',[-w/2,y,zz],[w/2,y,zz],[0,y+hh,zz],[0,y+hh,zz],[[0,0],[w/s,0],[w/2/s,hh/s],[w/2/s,hh/s]],col);
+function giebelfeld(w,y,hh,zz,col,o){const s=K.MASS.putz;col=[.90,.82,.66];q4('putz',[-w/2,y,zz],[w/2,y,zz],[0,y+hh,zz],[0,y+hh,zz],[[0,0],[w/s,0],[w/2/s,hh/s],[w/2/s,hh/s]],col);
   if(o.farbig&&DET<2)q4('putz',[-w*.36,y+.14,zz+.02],[w*.36,y+.14,zz+.02],[0,y+hh*.74,zz+.02],[0,y+hh*.74,zz+.02],[[0,0],[1,0],[.5,.5],[.5,.5]],[.24,.33,.42]);
-  if(DET<2)for(const s of[-1,1])q4('stein',[s*w/2,y,zz+.12],[0,y+hh,zz+.12],[0,y+hh+.24,zz+.12],[s*(w/2+.3),y+.06,zz+.12],[[0,0],[1,0],[1,.2],[0,.2]],mal(col,1.1));}
+  if(DET<2)for(const s of[-1,1])q4('putz',[s*w/2,y,zz+.12],[0,y+hh,zz+.12],[0,y+hh+.24,zz+.12],[s*(w/2+.3),y+.06,zz+.12],[[0,0],[1,0],[1,.2],[0,.2]],MARMOR);}
 function gebaelk(x0,z0,x1,z1,y,o){kasten('putz',x0,y,z0,x1,y+.45,z1,MARMOR,DET?'u':'');kasten('stein',x0+.04,y+.45,z0+.04,x1-.04,y+.95,z1-.04,STEIN,'uo');
   if(o.farbig&&DET<2){wo((x0+x1)/2,0,(z0+z1)/2,0,()=>ringsum(x1-x0-.08,z1-z0-.08,L=>{for(let q=.25;q<L-.35;q+=.95){quad('putz',q,y+.48,q+.32,y+.92,[.17,.26,.36],.012);quad('putz',q+.32,y+.48,q+.95>L?L:q+.95,y+.92,[.46,.19,.12],.008);}}));}
-  kasten('stein',x0-.22,y+.95,z0-.22,x1+.22,y+1.12,z1+.22,MARMOR,DET===2?'u':'');return y+1.12;}
+  kasten('stein',x0-.22,y+.95,z0-.22,x1+.22,y+1.12,z1+.22,MARMOR,DET===2?'u':'');
+  if(!DET&&HAUS.kit.fein)FEIN.gebaelk(x0,z0,x1,z1,y);return y+1.12;}
 /* Podiumstempel (römisch): hohes Podium, Freitreppe nur vorn, tiefe Vorhalle */
 function podium(o,p){const w=p.w,d=p.d,ph=p.ph||2.2,sh=p.sh||6.2,r=p.r||.45,zv=d/2-3.4;/* Vorderkante Podium */
   kasten('stein',-w/2,0,-d/2,w/2,ph,zv,STEIN,'u');kasten('stein',-w/2-.2,0,-d/2-.2,w/2+.2,.35,zv+.2,mal(STEIN,.85),'u');kasten('stein',-w/2-.18,ph-.22,-d/2-.18,w/2+.18,ph+.02,zv+.18,MARMOR,DET===2?'u':'');
@@ -145,7 +147,7 @@ const BAUTEN={rom:{tempel:['podiumtempel',11,18,podium,{w:11,d:18,n:4}],tempel2:
   ost:{tempel:['ringhallentempel',13,20,ringhalle,{w:13,d:20}],tempel2:['antentempel',8,13,podium,{w:8,d:13,n:4,sh:4.4,ph:.9,r:.36}],halle:['stoa',21,6.4,stoa,{w:21,d:6.4}]},
   kelt:{tempel:['große halle',11,17,pfosten,{h:3.3,giebel:1,steil:.6}],tempel2:['versammlungshaus',9,9,pfosten,{h:2.8,walm:1,steil:.62}],halle:['langhaus',17,7,pfosten,{h:2.4,walm:1,lehm:1,steil:.55}]}};
 /* Putzfarben je Bauweise (acht, wie HPUTZ im Spiel): warm, verblasst, kein reines Weiß */
-const PUTZ={rom:['#cdbb95','#c2a06a','#b8927a','#b3a78e','#c9ac78','#bcae8c','#c4a883','#d0c3a3'],ost:['#cec2a6','#bfa67c','#b4936c','#c6bba0','#c9b085','#a98f70','#d2c8b0','#bba98a'],kelt:['#b7a27c','#a89270','#bca986','#9d8a6c','#b09a74','#a5906e','#bba47e','#ad9a78']}
+const PUTZ={rom:['#d8d2c4','#c49a5c','#a9654e','#b9b6ac','#d2ae78','#948a76','#c58e74','#dedacd'],ost:['#cec2a6','#bfa67c','#b4936c','#c6bba0','#c9b085','#a98f70','#d2c8b0','#bba98a'],kelt:['#b7a27c','#a89270','#bca986','#9d8a6c','#b09a74','#a5906e','#bba47e','#ad9a78']}
   ,putz=(bau,i)=>{const c=new THREE.Color(PUTZ[bau][((i%8)+8)%8]).convertSRGBToLinear();return[c.r*1.12,c.g*1.12,c.b*1.12];};
 /* Kultur der Verteidiger → Bauweise */
 function bauweise(kultur,orient){const k=kultur||'';if(/kelt|german|brit|nord|slaw|thrak/.test(k))return'kelt';if(orient||/griech|punisch|aegypt|semit|pers|arab|berber|kaukas|iberisch|steppe|habesch/.test(k))return'ost';return'rom';}

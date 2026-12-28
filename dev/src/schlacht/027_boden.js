@@ -144,7 +144,7 @@ function stadt(L,Z,eigen){material();const W1=[1,1,1],D=[1,.92,.86],mu=[],o0=i=>
   return S;}
 /* Werkzeug für Zusatzmodule: dieselben Sammler, Bilder und dasselbe Material */
 const kit={wandRahmen,q4,kasten,rohr,balken,wo,rein,mal,lin,UV,UVP,MASS,EIGEN,LAG,z,zw,wahl,ht,vn,fb,voro,material,netz,
-  get DET(){return DET;},set DET(v){DET=v;},set sd(v){sd=v;},set W(v){W=v;},set NS(v){NS=v;},set NR(v){NR=v;},set foto(v){FOTOAN=!!v;},get foto(){return FOTOAN;},set schichten(v){NL=v;},set antik(v){ANTD=!!v;DV=v?[.25,.5]:[3/14,1/3];},leer(){B={};},
+  get DET(){return DET;},set DET(v){DET=v;},set sd(v){sd=v;},get fein(){return !!FEINAN;},set fein(v){FEINAN=!!v;},get W(){return W;},set W(v){W=v;},set NS(v){NS=v;},set NR(v){NR=v;},set foto(v){FOTOAN=!!v;},get foto(){return FOTOAN;},set schichten(v){NL=v;},set antik(v){ANTD=!!v;DV=v?[.25,.5]:[3/14,1/3];},leer(){B={};},
   /* für WEHR (Mauern) */ dach,giebel,brunnen,stand,mat:Z=>stadtMat(0,0,Z),beginn(){B={};},zahl:()=>B.a?B.a.p.length/3:0,saat(s){sd=s;W=0;DET=0;}};
 /* Werkzeugkasten für andere Module (burg.js): die Bauteile samt Sammler */
 const werk={start(s,det){material();B={};sd=s||1;DET=det||0;W=0;T.length=1;T[0].identity();RAUCH.length=0;},netz,wo,rein,q4,kasten,balken,rohr,kugel,dach,fass,kiste,sack,scheite,karren,rad,huhn,korb,UV,UVP,MASS,lin,mal,z,zw,vn,fb,ht,get mat(){material();return SM;}};
@@ -198,7 +198,7 @@ function oeffnung([x,y,b,h,t],o){const h0=o.holz;
     else{quad('glas',x,y,x+b,y+h,HELL,.014);quad('holz',x+b/2-.02,y,x+b/2+.02,y+h,o.holz,.02);if(r>.58&&!o.gitter)for(const X of[x-b/2-.03,x+b+.03])quad('holz',X,y,X+b/2,y+h,la,.03);}
     quad('holz',x-.12,y+h,x+b+.12,y+h+.14,o.holz,.06);quad('stein',x-.11,y-.1,x+b+.11,y,STEIN,.07);return;}
   if(DET){kasten(t==='l'?'holz':'glas',x,y,-.04,x+b,y+h,.012,t==='t'?[2.2,1.8,1.4]:t==='l'?[.14,.10,.07]:HELL,'hlrou');if(t==='t')kasten('holz',x,y,.0,x+b,y+h,.03,mal(h0,.8),'hlrou');kasten('holz',x-.1,y+h,-.02,x+b+.1,y+h+.13,.07,h0,'h');return;}
-  const tief=t==='l'?-.55:t==='t'?-.22:-.18,wm=o.wand;
+  const tief=t==='l'?-.55:t==='t'?(K.fein?-.34:-.22):(K.fein?-.3:-.18),wm=o.wand;if(K.fein)FEIN.rahmen(x,y,b,h,t,o);
   if(t==='l')kasten('holz',x,y,tief-.03,x+b,y+h,tief,[.13,.095,.065],'hlrou');else kasten('glas',x,y,tief-.03,x+b,y+h,tief,HELL,'hlrou');
   q4(wm,[x,y,0],[x,y,tief],[x,y+h,tief],[x,y+h,0],K.UV(wm,.3,h),mal(o.putz,.55));q4(wm,[x+b,y,tief],[x+b,y,0],[x+b,y+h,0],[x+b,y+h,tief],K.UV(wm,.3,h),mal(o.putz,.55));
   q4('holz',[x,y+h,0],[x,y+h,tief],[x+b,y+h,tief],[x+b,y+h,0],K.UV('holz',b,.2),mal(h0,.5));q4('stein',[x,y,0],[x+b,y,0],[x+b,y,tief],[x,y,tief],K.UV('stein',b,.2),STEIN);
@@ -218,6 +218,7 @@ function wandF(L,y0,y1,oeff,o,so){const wm=o.wand;if(DET===2){return;}
   const teil=(a,b,c,d)=>{if(c-a<.01||d-b<.01)return;if(so&&b<so.h){const s=Math.min(so.h,d);quad(wm,a,b,c,s,mal(so.c,1),0,[.72,.72,1,1]);if(d>s)quad(wm,a,s,c,d,o.putz,0,[1,1,d>y1-.3?.66:1,d>y1-.3?.66:1]);}else quad(wm,a,b,c,d,o.putz,0,[b<y0+.3?.8:1,b<y0+.3?.8:1,d>y1-.3?.66:1,d>y1-.3?.66:1]);};
   let X=0;for(const q of oeff){const[x,y,b,h]=q;teil(X,y0,x,y1);teil(x,y0,x+b,y);teil(x,y+h,x+b,y1);X=x+b;}teil(X,y0,L,y1);
   for(const q of oeff)oeffnung(q,o);
+  if(!DET&&K.fein&&so&&y0<.1)FEIN.sockel(L,oeff,so,o);
   /* Schmutzfahnen unter den Fensterbänken (dieselbe Putzfläche, oben dunkler, nach unten auslaufend) */
   if(!DET&&K.foto)for(const[x,y,b,h,t]of oeff)if(t==='f'&&y-y0>.9){const s=K.MASS[wm],a=y-.08,u=y-.95,P=[[x+.14,u],[x+b-.14,u],[x+b+.05,a],[x-.05,a]];q4(wm,...P.map(p=>[p[0],p[1],.004]),P.map(p=>[p[0]/s,p[1]/s]),o.putz,[.99,.99,.86,.86]);}
   });}
@@ -231,6 +232,7 @@ const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],add=(a,b,k=1)=>[a[0]+b[0]*k,a[1
 /* Ziegelfläche: a–b Traufe (von außen links nach rechts), c über b, d über a */
 function flaeche(a,b,c,d,o,col){const m=o.dm||'ziegel',s=m==='stroh'?2.2:2,e=sub(b,a),L=len(e),ex=e.map(v=>v/L),uv=p=>{const r=sub(p,a),u=r[0]*ex[0]+r[1]*ex[1]+r[2]*ex[2];return[u/s,len(add(r,ex,-u))/s];},c0=col||o.dach;
   q4(m,a,b,c,d,[a,b,c,d].map(uv),c0);
+  if(!DET&&K.fein&&m==='ziegel')FEIN.traufe(a,b,d,o);
   if(DET<2){/* Stirn der Traufe */const t=m==='stroh'?.22:.07,A=[a[0],a[1]-t,a[2]],Bq=[b[0],b[1]-t,b[2]];q4(m,A,Bq,b,a,[[0,0],[L/s,0],[L/s,t/s],[0,t/s]],mal(c0,.5));}
   if(!DET&&m==='ziegel'){/* Deckziegel als echte Grate */const u0=uv(d)[0]*s,u1=uv(c)[0]*s,H=uv(d)[1]*s;for(let q=.5;q<L-.2;q+=.5){const t1=q<u0?q/u0:q>u1?(L-q)/(L-u1):1;if(t1<.12)continue;const p=add(a,ex,q),top=add(mix(a,d,1),ex,0),dirV=sub(mix(d,c,L?Math.max(0,Math.min(1,(q-u0)/(u1-u0||1))):0),add(a,ex,Math.max(u0,Math.min(u1,q))));
       const P=add(p,dirV,t1),h=.065,w=.085,p0=add(p,ex,-w),p1=add(p,ex,w),m0=[p[0],p[1]+h,p[2]],P0=add(P,ex,-w),P1=add(P,ex,w),M=[P[0],P[1]+h,P[2]],c1=mal(c0,.93+.14*ht(q*2|0,7,3));
@@ -256,7 +258,7 @@ function flach(x0,z0,x1,z1,y,o,br=.45){boden('erde',x0,z0,x1,z1,y,[1.15,1.02,.86
     kasten('putz',x0,y,z1-t,x1,y+br,z1,c,'u');kasten('putz',x0,y,z0,x1,y+br,z0+t,c,'u');kasten('putz',x0,y,z0+t,x0+t,y+br,z1-t,c,'uvh');kasten('putz',x1-t,y,z0+t,x1,y+br,z1-t,c,'uvh');
     if(!DET){for(let q=x0+.5;q<x1-.3;q+=.85)kasten('holz',q-.07,y-.32,z1-.02,q+.07,y-.18,z1+.16,o.holz,'h');kasten('putz',x0-.03,y+br,z0-.03,x1+.03,y+br+.06,z0+t+.02,mal(c,.8),'u');kasten('putz',x0-.03,y+br,z1-t-.02,x1+.03,y+br+.06,z1+.03,mal(c,.8),'u');}}}
 /* Säule: Basis, Schaft mit Verjüngung, Kapitell */
-function saeule(x,y,zz,h,r,o,col=MARMOR){if(DET===2){for(const ry of[0,1.57])wo(x,y,zz,ry,()=>quad('putz',-r,0,r,h,col));return;}
+function saeule(x,y,zz,h,r,o,col=MARMOR){if(!DET&&K.fein&&r>=.24&&col===MARMOR){FEIN.saeule(x,y,zz,h,r,o);return;}if(DET===2){for(const ry of[0,1.57])wo(x,y,zz,ry,()=>quad('putz',-r,0,r,h,col));return;}
   wo(x,y,zz,0,()=>{rohr('putz',r,r*.82,h-r*.9,DET?6:11,col,1);if(!DET){rohr('putz',r*1.3,r*1.15,r*.4,11,mal(col,.92),0);wo(0,h-r*1.4,0,0,()=>rohr('putz',r*.82,r*1.25,r*.55,11,col,1));}
     kasten('putz',-r*1.35,h-r*.85,-r*1.35,r*1.35,h-r*.3,r*1.35,col,DET?'u':'');if(o.farbig&&!DET)kasten('putz',-r*1.36,h-r*.3,-r*1.36,r*1.36,h-r*.16,r*1.36,[.55,.2,.13],'u');else kasten('putz',-r*1.36,h-r*.3,-r*1.36,r*1.36,h,r*1.36,col,'u');});}
 /* Krug, Amphore */
