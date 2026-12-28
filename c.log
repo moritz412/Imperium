@@ -1,0 +1,11 @@
+feuerpfeile geladen mit Vorlauf in 34.6 s {"vorlauf":11.27,"einheiten":13,"figuren":700,"fern":[[0,"pfeil",true,-1,true,"steht",999],[1,"pfeil",true,-1,true,"steht",999],[2,"pfeil",true,-1,true,"steht",999],[3,"pfeil",true,-1,true,"steht",999]],"front":[[-90,27],[-60,-5],[-30,-17],[0,-19],[30,-14],[60,-2],[90,15]],"sonne":[0.31,0.06,0.95],"spitzen":[[[0,-37,-61,"steht"],[1,-12,-62,"steht"],[2,13,-62,"steht"],[3,39,-63,"steht"],[4,-37,-35,"marsch"],[5,-13,-38,"marsch"]],[[9,-22,135,"steht"],[10,-5,138,"steht"],[11,12,140,"steht"],[12,29,141,"steht"]]]}
+feuerpfeile Kamera 0 960 px 6 Proben 33.0 s
+feuerpfeile Kamera 1 960 px 6 Proben 30.8 s
+feuerpfeile Kamera 2 960 px 6 Proben 29.3 s
+feuerpfeile {"vorlauf":11.27,"einheiten":13,"figuren":700,"aufrufe":173,"dreiecke":5214511,"fern":[[0,"pfeil",true,-1,true,"steht",999],[1,"pfeil",true,-1,true,"steht",999],[2,"pfeil",true,-1,true,"steht",999],[3,"pfeil",true,-1,true,"steht",999]],"front":[[-90,27],[-60,-5],[-30,-17],[0,-19],[30,-14],[60,-2],[90,15]],"sonne":[0.31,0.06,0.95],"spitzen":[[[0,-37,-61,"steht"],[1,-12,-62,"steht"],[2,13,-62,"steht"],[3,39,-63,"steht"],[4,-37,-35,"marsch"],[5,-13,-38,"marsch"]],[[9,-22,135,"steht"],[10,-5,138,"steht"],[11,12,140,"steht"],[12,29,141,"steht"]]]}
+tor geladen mit Vorlauf in 31.1 s {"vorlauf":1.03,"einheiten":13,"figuren":628,"fern":[],"front":[[-90,27],[-60,-5],[-30,-17],[0,-19],[30,-14],[60,-2],[90,15]],"sonne":[-0.02,0.19,-0.98],"spitzen":[[[0,0,-18,"steht"],[1,0,-19,"steht"],[2,-19,-55,"steht"],[3,-5,-56,"steht"],[4,6,-55,"steht"],[5,18,-55,"steht"]],[[10,1,3,"lauf"],[11,-12,10,"lauf"],[12,10,6,"lauf"]]]}
+tor Kamera 0 960 px 6 Proben 33.1 s
+tor Kamera 1 960 px 6 Proben 30.9 s
+tor Kamera 2 960 px 6 Proben 28.7 s
+tor {"vorlauf":1.03,"einheiten":13,"figuren":628,"aufrufe":158,"dreiecke":5493196,"fern":[],"front":[[-90,27],[-60,-5],[-30,-17],[0,-19],[30,-14],[60,-2],[90,15]],"sonne":[-0.02,0.19,-0.98],"spitzen":[[[0,0,-16,"lauf"],[1,0,-18,"steht"],[2,-19,-55,"steht"],[3,-5,-56,"steht"],[4,6,-55,"steht"],[5,18,-55,"steht"]],[[10,1,2,"lauf"],[11,-11,10,"lauf"],[12,9,4,"lauf"]]]}
+ENDE 0 nach 260 s
