@@ -22,7 +22,7 @@ function ruhig(q){
   return q;
 }
 async function start(){
-  const t=await fetch('schlacht_spiel.html').then(r=>r.text());
+  const t=await fetch('schlacht_spiel.html').then(r=>r.ok?r:fetch('../../proto/schlacht_spiel.html')).then(r=>r.text());   // im Netz liegt die gebaute Testseite nur unter proto/
   const s0=t.indexOf('const STIMMUNG='),s1=t.indexOf('const COM0=',s0),a=t.indexOf('const F2=(()=>{'),e=t.indexOf('return{leer,bewegung,geometrie,texturen,material};})();',a);
   if(s0<0||a<0||e<0)throw new Error('F2 im Schlachtkern nicht gefunden');
   (0,eval)(t.slice(s0,s1));

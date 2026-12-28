@@ -1,0 +1,67 @@
+</script>
+  <button id="startMus" class="startmus" type="button">♪ Musik einschalten</button>
+  <div class="start-inner">
+    <p class="eyebrow">Epoche I · Antike · 300 v. Chr.</p>
+    <h1>Imperium der Epochen</h1>
+    <div class="orn" aria-hidden="true"><i></i></div>
+    <p class="lede">Europa um 300 v. Chr.: Hunderte Stämme, Stadtstaaten und Königreiche. Du beginnst klein, mit ein oder zwei Provinzen. Erkunde das Land, vereine Regionen, unterwirf deine Nachbarn und führe dein Volk durch fünf Epochen bis zu Napoleon.</p>
+    <div class="stview" id="stMain">
+      <div class="stmenu">
+        <button class="stbig primary" id="contBtn" hidden></button>
+        <button class="stbig" id="loadBtn"><b>Spielstand laden</b><small>Deine gespeicherten Spiele und die Cloud</small></button>
+        <button class="stbig" data-stgo="stStory"><b>Geschichte spielen</b><small id="stStoryN">Geschichten mit Kapiteln, Zielen und Rang</small></button>
+        <button class="stbig" data-stgo="stFree"><b>Endlos spielen</b><small>Wähle ein Volk und führe es durch fünf Epochen</small></button>
+        <button class="stbig" id="freiBtn"><b>Freie Schlacht</b><small>Stell zwei Heere zusammen und kämpfe sofort</small></button>
+        <button class="stbig" id="ruhmBtn"><b>Berühmte Schlachten</b><small>Feldschlachten und die Belagerungsreihe</small></button>
+        <button class="stbig" id="stSetBtn"><b>Einstellungen</b><small>Ton, Grafik, Oberfläche</small></button>
+        <button class="stbig" id="stMoreBtn" data-stgo="stMore"><b>Mehr …</b><small>Geschichten, Erfolge, Mehrspieler, Hilfe</small></button>
+      </div>
+    </div>
+    <div class="stview" id="stMore" hidden>
+      <div class="stbar"><button class="btn" id="stMoreBack">‹ Zurück</button><h2>Mehr</h2></div>
+      <div class="stmenu">
+        <button class="stbig" id="chronBtn"><b>Geschichten</b><small>Bilder gewonnener Kapitel</small></button>
+        <button class="stbig" id="achBtn"><b>Erfolge</b><small>Gesammelte Erfolge</small></button>
+        <button class="stbig" id="mpBtn" data-sub="Am selben Gerät oder online">Mehrspieler</button>
+        <button class="stbig" id="impBtn" data-sub="Aus einer Datei oder einem Text">Spielstand importieren</button>
+        <button class="stbig" id="offBtn" data-sub="Spiel und Bilder auf dem Gerät ablegen">Für unterwegs speichern</button>
+        <button class="stbig" id="stHelpBtn" data-sub="Steuerung und Regeln">Hilfe</button>
+      </div>
+    </div>
+    <div class="stview" id="stSub" hidden>
+      <div class="stbar"><button class="btn" id="stBack">‹ Zurück</button><h2 id="stTitle"></h2></div>
+      <div class="diffrow"><span>Schwierigkeit</span><div class="seg" id="diffSeg"></div></div>
+      <div class="diffrow"><span>Schlachten</span><div class="seg" id="bdiffSeg"></div></div>
+      <div class="diffrow"><span>Schlachttempo</span><div class="seg" id="stempoSeg"></div></div>
+      <div id="stStory" hidden><div class="scengrid" id="scenGrid"></div></div>
+      <div id="stFree" hidden>
+        <h3 class="fh">Wähle dein Volk</h3>
+        <div class="setbox"><div class="diffrow epochrow"><span>Startepoche</span><div class="seg" id="epSeg"></div></div><p class="note" id="epNote" hidden></p><div class="diffrow controw"><span>Kontinente</span><div class="seg" id="contSeg"></div></div><p class="note" id="contNote">Die Alte Welt ist immer dabei. Weniger Kontinente heißt weniger Reiche und schnellere Runden.</p></div><p class="note" style="margin:-6px 0 12px">Tippe auf ein Volk für Herrscher, Startgebiet, Truppen und Besonderheiten.</p>
+        <div class="facgrid" id="facGrid"></div>
+        <details class="stmore"><summary>Erweiterungen und Vermächtnisse</summary>
+          <h3 class="fh">Erweiterungen</h3><div class="chapgrid" id="chapGrid"></div>
+          <h3 class="fh">Vermächtnisse</h3><div id="legGrid"></div>
+        </details>
+      </div>
+    </div>
+    <div id="testSaves" hidden></div>
+  </div>
+</div>
+
+<div id="blabels"></div>
+<div id="bui" hidden>
+  <div id="btop">
+    <div class="bside" id="bside0"><span class="crest"></span><div class="meta"><b></b><span class="pbar"><i></i></span></div></div>
+    <div class="bmid"><button class="iconbtn" id="bPause" aria-label="Pause"></button><span class="btime" id="bTime">8:00</span><button class="iconbtn" id="bSpeed" aria-label="Tempo">1×</button><button class="iconbtn" id="bMenu" aria-label="Schlachtmenü"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+    <div class="bside r" id="bside1"><span class="crest"></span><div class="meta"><b></b><span class="pbar"><i></i></span></div></div>
+  </div>
+  <div id="bmsg"></div>
+  <div id="bbar">
+    <div class="bctl"><button class="btn" data-b="multi">＋ Mehrfach</button><button class="btn" data-b="all">Alle</button><button class="btn" data-b="same">Gleiche</button><button class="btn" data-b="skirm">Plänkeln</button><button class="btn" data-b="line">Linie</button><button class="btn" data-b="wedge">Keil</button><button class="btn" data-b="circle">Kreis</button><button class="btn" data-b="halt">Halt</button><button class="btn gab" data-b="rally">⚑ Sammeln</button><button class="btn gab" data-b="inspire">✦ Anfeuern</button></div>
+    <p id="bhelp"></p>
+    <div id="bcards"></div>
+  </div>
+</div>
+
+<!-- Neue Echtzeitschlacht (ESCH): Symbole, Oberfläche (Vorlage) und Kern stammen aus dev/proto/schlacht_spiel.html -->
+<!--ESCH-DEFS-BEGIN-->

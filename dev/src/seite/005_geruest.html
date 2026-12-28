@@ -1,0 +1,44 @@
+</script>
+<canvas id="gl"></canvas>
+<div id="vig"></div>
+<div id="labels"></div>
+
+<header id="top" hidden>
+  <button class="fac" id="facBtn" aria-label="Reichsübersicht"><span class="crest" id="facCrest"></span><span class="fnw"><span id="facName"></span><small id="facRank"></small></span></button>
+  <div class="stat" id="goldStat" role="button" tabindex="0" style="cursor:pointer"><span class="k">Gold</span><span class="v"><span id="gold">0</span><span class="inc" id="inc"></span></span></div>
+  <div class="stat"><span class="k" id="epochName">Jahr</span><span class="v" id="year"></span></div>
+  <div class="spacer"></div>
+  <nav class="topnav" aria-label="Reichsverwaltung">
+    <button class="navbtn" id="navReich" aria-label="Reich"><img class="uico" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7#pb=ui_reich" alt="" draggable="false"><span>Reich</span></button>
+    <button class="navbtn" id="navDip" aria-label="Diplomatie"><svg class="uico dipico" viewBox="0 0 36 36" aria-hidden="true"><defs><linearGradient id="dipg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6b26c"/><stop offset="1" stop-color="#8a6226"/></linearGradient></defs><path d="M9 5h16a3 3 0 0 1 3 3v17a5 5 0 0 1-5 5H11a3 3 0 0 1-3-3V8" fill="#3a2c1c" stroke="url(#dipg)" stroke-width="1.8"/><path d="M8 8a3 3 0 0 1 6 0v2H8z" fill="url(#dipg)"/><path d="M13 13h11M13 17h11M13 21h7" stroke="url(#dipg)" stroke-width="1.6" stroke-linecap="round"/><circle cx="25" cy="26" r="4.2" fill="#6a4b26" stroke="#b98c4c" stroke-width="1.2"/><path d="M23.5 29.5l-1.2 4 2.7-1.6 2.7 1.6-1.2-4" fill="#6a4b26"/></svg><span>Diplomatie</span></button>
+    <button class="navbtn" id="navEco" aria-label="Wirtschaft"><img class="uico" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7#pb=ui_wirtschaft" alt="" draggable="false"><span>Wirtschaft</span></button>
+    <button class="navbtn" id="navHof" aria-label="Hof"><img class="uico" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7#pb=ui_hof" alt="" draggable="false"><span>Hof</span></button>
+    <button class="navbtn" id="navLog" aria-label="Chronik"><img class="uico" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7#pb=ui_chronik" alt="" draggable="false"><span>Chronik</span></button>
+  </nav>
+  <button class="thrbtn" id="thrBtn" hidden aria-label="Bedrohungen"><img class="uico" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7#pb=ui_bedrohung" alt="" draggable="false"><b>0</b></button>
+  <button class="nembtn" id="nemBtn" hidden aria-label="Erzfeind"><span class="crest"></span></button>
+  <button class="resbtn" id="resBtn" aria-label="Forschung"><img class="uico" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7#pb=ui_forschung" alt="" draggable="false"><span id="resPct"></span></button>
+  <button class="iconbtn" id="menuBtn" aria-label="Menü"><img class="uico" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7#pb=ui_menu" alt="" draggable="false"></button>
+</header>
+<div id="todo" hidden aria-label="Lagebrett"></div>
+<button id="endMed" hidden aria-label="Runde beenden"><img class="uico" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7#pb=ui_runde" alt="" draggable="false"><span class="emr" id="endMedR">Runde 1</span><span class="eml">Runde beenden</span></button>
+
+<div id="thSel" hidden></div>
+<svg id="gest" style="display:none"><polyline id="gestLine" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 7"/><g id="gestDots"></g></svg>
+<div id="holdCard" hidden></div>
+<button class="iconbtn" id="northBtn" hidden aria-label="Karte nach Norden ausrichten"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l4 9h-8z" fill="#e0573c" stroke="#e0573c"/><path d="M12 21l-4-9h8z"/></svg></button>
+<button class="iconbtn" id="modeBtn" aria-label="Kartenansicht"><img class="uico" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7#pb=ui_karte" alt="" draggable="false"></button>
+<div id="modePop" hidden></div><div id="legend" hidden></div>
+<div id="hint" hidden><span id="hintText"></span><button class="btn" id="hintCancel">✕ Abwählen</button></div>
+<div id="toast" class="out"></div>
+<button id="resumeBtn" class="btn primary" hidden>↩ Zurück zum Bericht</button>
+
+<section id="sheet" hidden>
+  <div class="sh-head">
+    <button class="grip" id="shToggle" aria-label="Panel ein- oder ausklappen"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg><span id="shTitle">Befehle</span></button>
+    <button class="btn primary" id="endBtn">Runde beenden</button>
+  </div>
+  <div id="shBody"></div>
+</section>
+
+<style>

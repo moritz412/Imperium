@@ -1,0 +1,5 @@
+html,body{margin:0;height:100%;background:#1c1a16;color:#efe6d2;font:15px/1.35 Georgia,serif;overflow:hidden;touch-action:none;overscroll-behavior:none}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+#esch{position:fixed;inset:0;pointer-events:none;--sheetimg:url(../../img/u_sheet.webp)}
+/* Ab hier: gemeinsamer Teil mit imperium.html (Abschnitt ESCH-CSS). Nur hier ändern und mit dem Abgleich (dev/docs/schlacht_integration.md) übertragen */
+/*ESCH-CSS-BEGIN*/

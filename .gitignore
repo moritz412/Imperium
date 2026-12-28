@@ -7,3 +7,5 @@ dev/tests/package-lock.json
 dev/tests/shot/
 dev/tests/node_modules
 __pycache__/
+dev/imperium.html
+dev/proto/schlacht_spiel.html

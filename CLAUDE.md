@@ -1,11 +1,12 @@
 # Imperium der Epochen 2 – Arbeitsanleitung für Claude
 
-Strategiespiel für das iPad (Total-War-ähnlich, 5 Epochen von 300 v. Chr. bis Napoleon). Eine einzige HTML-Datei mit Three.js r128.
+Strategiespiel für das iPad (Total-War-ähnlich, 5 Epochen von 300 v. Chr. bis Napoleon). Ausgeliefert als eine HTML-Datei mit Three.js r128, Quelltext in Teilen unter `dev/src/`.
 Entwickelt von Moritz zusammen mit Claude. Nicht kommerziell (MusicGen CC-BY-NC, XTTS nicht kommerziell).
 Moritz schreibt Deutsch, will knappe, direkte Antworten.
 
 ## Wo was liegt
-- `dev/imperium.html` – **die Quelldatei** (alles: Code, CSS, HTML). Wird gezielt bearbeitet, nie neu geschrieben.
+- `dev/src/` – **der Quelltext** in Teilen je Thema (Regeln und Werkzeuge: `dev/docs/struktur.md`, zuerst lesen). Wird gezielt bearbeitet, nie neu geschrieben.
+- `dev/imperium.html` und `dev/proto/schlacht_spiel.html` – daraus gebaut (`python dev/tools/bauen.py`), nicht im Repo, nie von Hand ändern. Nach dem Klonen einmal bauen.
 - Repo-Wurzel (`index.html`, `img/`, `audio/`, `models/`, `snd/`, `saves/` …) – die **gebaute Web-App** für GitHub Pages
   (https://moritz412.github.io/Imperium/). Nicht von Hand ändern, sondern mit `python dev/tools/deploy.py` neu bauen.
   `saves/` sind Start-Welten des Spiels, keine Spielstände. **Echte Spielstände nie ins Repo** (Repo ist öffentlich).
@@ -40,8 +41,8 @@ wenige Reiter, **Menüknöpfe immer in einer Spalte**, kein Programm-Look). Zahl
 6. Nachtläufe nur mit vorher abgesprochenem Umfang.
 
 ## Arbeitsablauf
-1. Änderung in `dev/imperium.html` (gezielt mit Edit/str_replace).
-2. `bash dev/tools/chkf.sh dev/imperium.html` → muss „checked“ melden.
+1. Stelle suchen mit `node dev/tools/wo.js name`, Änderung im Teil unter `dev/src/` (gezielt mit Edit/str_replace).
+2. `python dev/tools/bauen.py`, dann `bash dev/tools/chkf.sh dev/imperium.html` → muss „checked“ melden, dazu `node dev/tools/struktur/pruefen.js`.
 3. Testserver aus der Repo-Wurzel: `python -m http.server 8772` (eigenes Terminal), dann in `dev/tests`: `node smoke.js`
    und betroffene Tests. Auf dem PC mit echter Grafik: Umgebungsvariable `PW_GPU=1` (sonst Software-Rendering),
    optional `PW_CHROMIUM=<pfad zu chrome.exe>`. Tests warten auf das Ende des Ladeschirms (`#loading[data-gate]`).
