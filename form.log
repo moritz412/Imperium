@@ -1,0 +1,21 @@
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.waitForFunction: Timeout 400000ms exceeded.
+    at /home/runner/work/Imperium/Imperium/dev/tests/form_t.js:5:115 {
+  name: 'TimeoutError'
+}
+
+Node.js v22.23.5
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.waitForFunction: Timeout 180000ms exceeded.
+    at /home/runner/work/Imperium/Imperium/dev/tests/schlacht_faehigkeit_t.js:14:11 {
+  name: 'TimeoutError'
+}
+
+Node.js v22.23.5
+ENDE 1 nach 586 s

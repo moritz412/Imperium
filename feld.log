@@ -1,0 +1,12 @@
+FEHLER Unexpected token 'else'
+FEHLER Unexpected token 'else'
+FEHLER Unexpected token 'else'
+FEHLER Unexpected token 'else'
+FEHLER schlachtKern is not defined
+FEHLER schlachtKern is not defined
+FEHLER schlachtKern is not defined
+FEHLER schlachtKern is not defined
+ABBRUCH page.waitForFunction: Timeout 400000ms exceeded.
+    at arbeiter (/home/runner/work/Imperium/Imperium/dev/tests/balance_mess.js:31:280)
+    at async /home/runner/work/Imperium/Imperium/dev/tests/balance_mess.js:57:44
+ENDE 1 nach 412 s
