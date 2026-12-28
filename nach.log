@@ -1,0 +1,16 @@
+KONSOLE Failed to load resource: net::ERR_FAILED
+geladen s 14.562
+Bild hoch_start {"aufrufe":191,"dreiecke":1998217,"geometrien":144,"texturen":54,"MB":211,"n":56}
+Bild hoch_curia {"aufrufe":195,"dreiecke":1972931,"geometrien":160,"texturen":54,"MB":211,"n":56}
+Bild hoch_tempel {"aufrufe":182,"dreiecke":1935913,"geometrien":164,"texturen":54,"MB":211,"n":56}
+Bild hoch_markt {"aufrufe":190,"dreiecke":2079297,"geometrien":170,"texturen":54,"MB":211,"n":56}
+Bild hoch_amphi {"aufrufe":184,"dreiecke":1952995,"geometrien":171,"texturen":55,"MB":211.2,"n":57}
+Bild hoch_forum {"aufrufe":192,"dreiecke":1898844,"geometrien":171,"texturen":55,"MB":211.2,"n":57}
+Bild hoch_gasse {"aufrufe":201,"dreiecke":2045449,"geometrien":172,"texturen":55,"MB":211.2,"n":57}
+Bild hoch_gasse2 {"aufrufe":201,"dreiecke":1952324,"geometrien":174,"texturen":55,"MB":211.2,"n":57}
+Bild hoch_nah {"aufrufe":203,"dreiecke":2126697,"geometrien":174,"texturen":55,"MB":211.2,"n":57}
+Bild hoch_strasse {"aufrufe":198,"dreiecke":2083303,"geometrien":174,"texturen":55,"MB":211.2,"n":57}
+Bild hoch_luft35 {"aufrufe":181,"dreiecke":1933093,"geometrien":174,"texturen":55,"MB":211.2,"n":57}
+Bild hoch_luft62 {"aufrufe":170,"dreiecke":1874939,"geometrien":174,"texturen":55,"MB":211.2,"n":57}
+Fehler 0
+ENDE 0 nach 807 s
