@@ -52,7 +52,7 @@ Nicht eigens gemessen. Der Test `hinterhalt_t.js` hatte drei Fehler, zwei davon 
 | --- | --- | --- |
 | Furt | wirkt | Tempo ×0,5, wer darin steht, bekommt 25 % mehr Schaden (C) |
 | Tiefes Wasser | wirkt | gesperrt; neu: Fluss im Rücken nimmt den Fluchtweg (Test `kessel_t.js`) |
-| Brücke im Feld | fehlt | es gibt nur Furten. Brücke mit Enge auf 4 bis 6 m wäre der beste Ort für die Regel „Enge“ (M) |
+| Brücke im Feld | wirkt (v469) | 5 m breit, Stein oder Holz, ohne Tempoverlust, die Regel „Enge“ greift von selbst (Dichte im Kampf 0,81 bis 0,84, Test `bruecke_t.js`) |
 | Ertrinken, Strömung | fehlt | nicht empfohlen, wenig sichtbar |
 
 Nicht eigens gemessen.
@@ -136,4 +136,4 @@ Im Mittel +2,6 %. Offenes Feld +1 bis +3 %, Wald bei Regen −6 bis +5 %, Sturm 
 2. Windrichtung je Schlacht, Pfeile gegen den Wind kürzer (S).
 3. Boden in drei Stufen, Brücke im Feld (M).
 4. Fliehende, die durch eigene Reihen laufen, stören diese kurz (M).
-5. Die Leibwachen töten mit zwei von achtzehn Einheiten 28 % aller Gefallenen (Werte ×1,8). Wer die Verluste des Siegers weiter senken will, setzt dort an.
+5. Erledigt (v469): Leibwachen treffen im Feld mit 65 % Wirkung (`L_GEN`). 50 Gefechte je Wert: Anteil an allen Gefallenen 28 → 22 %, Tote Verlierer 45 → 37 %, Sieger 29 → 25 %, Dauer 372 → 342 s. Weniger Angriffswert (×0,78 und ×0,65) änderte nichts Messbares.
