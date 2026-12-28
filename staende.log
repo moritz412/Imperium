@@ -1,0 +1,113 @@
+{"an":true,"ki":0,"scen":false,"vorher":"","verlauf":[{"i":1,"z":1,"posten":"","satz":"Dem Adel fehlt etwas. Unzufrieden in 2 Runden: herstellen oder einhandeln","karten":1,"karte":"Dem Adel in Roma fehlt etwas"},{"i":2,"z":2,"posten":"","satz":"Dem Adel fehlt etwas. Unzufrieden nächste Runde: herstellen oder einhandeln","karten":0,"karte":null},{"i":3,"z":3,"posten":"Plebejer unzufrieden -1, Patrizier unzufrieden -2","satz":"Der Adel ist unzufrieden: Etwas fehlt. In 3 Runden grollt er offen","karten":1,"karte":"Der Adel in Roma ist unzufrieden"},{"i":4,"z":4,"posten":"Plebejer unzufrieden -1, Patrizier unzufrieden -2","satz":"Der Adel ist unzufrieden: Etwas fehlt. In 2 Runden grollt er offen","karten":0,"karte":null},{"i":5,"z":5,"posten":"Plebejer unzufrieden -1, Patrizier unzufrieden -2","satz":"Der Adel ist unzufrieden: Etwas fehlt. Nächste Runde grollt er offen","karten":0,"karte":null},{"i":6,"z":6,"posten":"Plebejer unzufrieden -1, Patrizier unzufrieden -2","satz":"Der Adel grollt: Etwas fehlt. Ausheben hier 10 % teurer","karten":1,"karte":"Der Adel grollt in Roma"}],"ein6":32.2,"ein0":35.8,"aus":[94,85],"pop":[1,0.995,8],"gut":[0,0,0,"Plebejer versorgt 1, Patrizier versorgt 1"],"alt":"Plebejer unzufrieden -1, Patrizier unzufrieden -2","echt":true}
+PASS Stände nur im freien Spiel, KI-Viertel stehen auf aus
+PASS Zwei Runden Vorwarnung ohne Folge
+PASS Vorwarnung steht als Satz auf der Stadtseite  Dem Adel fehlt etwas. Unzufrieden in 2 Runden: herstellen oder einhandeln | Dem Adel fehlt etwas. Unzufrieden nächste Runde: herstellen oder einhandeln
+PASS Ab der dritten Runde derselbe Ordnungsposten wie früher  Plebejer unzufrieden -1, Patrizier unzufrieden -2
+PASS Ab der sechsten Runde: Streik und Groll  35.8 -> 32.2 Gold, Ausheben 85 -> 94
+PASS Bauern wandern ab  1 0.995 8
+PASS Wieder versorgt: sofort vorbei  Plebejer versorgt 1, Patrizier versorgt 1
+PASS Schalter aus: alte Posten sofort  Plebejer unzufrieden -1, Patrizier unzufrieden -2
+PASS Höchstens eine Karte, nur bei Neuem  Dem Adel in Roma fehlt etwas | - | Der Adel in Roma ist unzufrieden | - | - | Der Adel grollt in Roma
+PASS Echte Runden laufen
+PASS Epoche 0: 34 Völker mit Vierteln, Namen und Bau  []
+NAMEN 0 rom rom Forum/Werkstätten/Legionslager/Heiligtum | Amphitheater, Aquädukt, Zeughaus
+NAMEN 0 punien karthago Marktplatz/Werkstätten/Heerlager/Heiligtum | Tanit-Tempel, Zisternen, Zeughaus
+NAMEN 0 kelten massilia Marktplatz/Werkstätten/Heerlager/Heiliger Hain | Heiliger Hain, Aquädukt, Waffenhalle
+NAMEN 0 nord epirus Marktplatz/Werkstätten/Heerlager/Heiliger Hain | Thingplatz, Aquädukt, Waffenhalle
+NAMEN 0 hellas makedonien Agora/Werkstätten/Heerlager/Heiligtum | Theater, Wassertunnel, Skeuothek
+NAMEN 0 iberien keltiberer Marktplatz/Werkstätten/Heerlager/Heiliger Hain | Höhenheiligtum, Aquädukt, Zeughaus
+NAMEN 0 nil ptolemaeer Markt/Werkstätten/Heerlager/Tempelbezirk | Pylonentempel, Großer Kanal, Zeughaus
+NAMEN 0 orient seleukiden Markt/Werkstätten/Heerlager/Heiligtum | Hochheiligtum, Zisternen, Zeughaus
+NAMEN 0 habescha aksum Marktplatz/Werkstätten/Heerlager/Heiligtum | Stelenfeld, Wasserbecken, Zeughaus
+NAMEN 0 ostasien qin Marktviertel/Werkstätten/Heerlager/Tempelbezirk | Ahnenhalle, Dammwerk, Waffenkammer
+NAMEN 0 steppe xiongnu Viehmarkt/Werkstätten/Heerlager/Owoo-Heiligtum | Fürstenkurgan, Brunnenkette, Waffenlager
+NAMEN 0 suedost aulac Markt/Werkstätten/Heerlager/Heiligtum | Tempelberg, Baray, Zeughaus
+OHNEBILD 0 []
+PASS Epoche 1: 44 Völker mit Vierteln, Namen und Bau  []
+NAMEN 1 rom rom Marktplatz/Werkstätten/Heerlager/Kirche | Klosterschule, Pfalz, Münze
+NAMEN 1 nord samniten Marktplatz/Werkstätten/Heerlager/Heiligtum | Skaldenhalle, Königshalle, Münze
+NAMEN 1 berber syrakus Suq/Werkstätten/Heerlager/Heiligtum | Halle der Ältesten, Kasbah, Münze
+NAMEN 1 steppe arverner Lagermarkt/Werkstätten/Ordu/Owoo-Heiligtum | Schamanenstätte, Zelt des Khans, Münze
+NAMEN 1 kaukasus athen Marktplatz/Werkstätten/Heerlager/Kirche | Klosterschule, Pfalz, Münze
+NAMEN 1 afrika ptolemaeer Marktplatz/Werkstätten/Heerlager/Heiligtum | Halle der Ältesten, Königshof, Münze
+NAMEN 1 persien seleukiden Basar/Werkstätten/Heerlager/Feuerheiligtum | Priesterschule, Königspalast, Münze
+NAMEN 1 orient pergamon Suq/Werkstätten/Heerlager/Heiligtum | Schreiberschule, Emirpalast, Münze
+NAMEN 1 hellas bithynien Agora/Werkstätten/Heerlager/Kirche | Klosterschule, Kaiserpalast, Münze
+NAMEN 1 kelten numider Marktplatz/Werkstätten/Heerlager/Kirche | Klosterschule, Pfalz, Münze
+NAMEN 1 habescha aksum Marktplatz/Werkstätten/Heerlager/Kirche | Klosterschule, Königshof, Münze
+NAMEN 1 ostasien qin Marktviertel/Werkstätten/Heerlager/Klosterbezirk | Klosterhochschule, Präfektenpalast, Münze
+NAMEN 1 suedost chu Hafenmarkt/Werkstätten/Heerlager/Tempelbezirk | Tempelschule, Königspalast, Münze
+NAMEN 1 japan yamato Markt/Werkstätten/Heerlager/Schreinbezirk | Schreinschule, Provinzresidenz, Münze
+OHNEBILD 1 []
+PASS Epoche 2: 62 Völker mit Vierteln, Namen und Bau  []
+NAMEN 2 rom rom Marktplatz/Handwerkergasse/Waffenhof/Kirche | Dom, Universität, Zunfthalle
+NAMEN 2 nord syrakus Marktplatz/Handwerkergasse/Waffenhof/Heiligtum | Großtempel, Universität, Zunfthalle
+NAMEN 2 iberien karthago Marktplatz/Handwerkergasse/Waffenhof/Kirche | Dom, Universität, Zunfthalle
+NAMEN 2 steppe makedonien Basar/Handwerkergasse/Ordu/Owoo-Heiligtum | Großes Owoo, Universität, Karawanserei
+NAMEN 2 kelten keltiberer Marktplatz/Handwerkergasse/Waffenhof/Kirche | Dom, Universität, Zunfthalle
+NAMEN 2 punien ptolemaeer Marktplatz/Handwerkergasse/Waffenhof/Moschee | Freitagsmoschee, Madrasa, Zunfthalle
+NAMEN 2 hellas bithynien Marktplatz/Handwerkergasse/Waffenhof/Kirche | Kathedrale, Hohe Schule, Zunfthalle
+NAMEN 2 berber araber Suq/Handwerkergasse/Waffenhof/Moschee | Freitagsmoschee, Madrasa, Funduq
+NAMEN 2 habescha aksum Marktplatz/Handwerkergasse/Waffenhof/Kirche | Felsenkirche, Kirchenschule, Handwerkerhof
+NAMEN 2 afrika ghana Marktplatz/Handwerkergasse/Waffenhof/Moschee | Freitagsmoschee, Madrasa, Handwerkerhof
+NAMEN 2 orient zimbabwe Suq/Handwerkergasse/Waffenhof/Moschee | Freitagsmoschee, Madrasa, Karawanserei
+NAMEN 2 ostasien qin Marktviertel/Handwerkergasse/Waffenhof/Klosterbezirk | Großpagode, Klosteruniversität, Gildenhaus
+NAMEN 2 kaukasus xiongnu Marktplatz/Handwerkergasse/Waffenhof/Kirche | Kathedrale, Hohe Schule, Zunfthalle
+NAMEN 2 suedost yamato Hafenmarkt/Handwerkergasse/Waffenhof/Tempelbezirk | Großer Tempel, Tempelschule, Gildenhaus
+NAMEN 2 persien xixia Basar/Handwerkergasse/Waffenhof/Moschee | Freitagsmoschee, Madrasa, Karawanserei
+NAMEN 2 japan heian Marktviertel/Handwerkergasse/Waffenhof/Klosterbezirk | Großpagode, Klosteruniversität, Gildenhaus
+OHNEBILD 2 ["nord:handwerk=salpeterei","iberien:handwerk=salpeterei","kelten:handwerk=salpeterei","afrika:handwerk=salpeterei","kaukasus:handwerk=salpeterei","ostasien:handwerk=salpeterei"]
+PASS Epoche 3: 80 Völker mit Vierteln, Namen und Bau  []
+NAMEN 3 rom rom Handelsplatz/Manufakturen/Exerzierplatz/Kirche | Börse, Werft, Arsenal
+NAMEN 3 afrika syrakus Handelsplatz/Manufakturen/Exerzierplatz/Moschee | Handelshof, Palastschule, Arsenal
+NAMEN 3 kelten karthago Handelsplatz/Manufakturen/Exerzierplatz/Kirche | Börse, Werft, Arsenal
+NAMEN 3 nord massilia Handelsplatz/Manufakturen/Exerzierplatz/Kirche | Börse, Akademie, Arsenal
+NAMEN 3 habescha athen Handelsplatz/Manufakturen/Exerzierplatz/Kirche | Handelshof, Akademie, Arsenal
+NAMEN 3 iberien keltiberer Handelsplatz/Manufakturen/Exerzierplatz/Kirche | Börse, Werft, Arsenal
+NAMEN 3 steppe tarent Basar/Manufakturen/Heerlager/Kirche | Handelshof, Akademie, Arsenal
+NAMEN 3 nil ptolemaeer Basar/Manufakturen/Exerzierplatz/Moschee | Großer Basar, Palastschule, Arsenal
+NAMEN 3 persien seleukiden Basar/Manufakturen/Exerzierplatz/Moschee | Großer Basar, Palastschule, Arsenal
+NAMEN 3 kaukasus pergamon Handelsplatz/Manufakturen/Exerzierplatz/Kirche | Börse, Akademie, Arsenal
+NAMEN 3 orient aksum Basar/Manufakturen/Exerzierplatz/Moschee | Großer Basar, Werft, Arsenal
+NAMEN 3 meso azteken Tianguis/Manufakturen/Kriegerhaus/Tempelbezirk | Handelshof, Werft, Arsenal
+NAMEN 3 anden inka Tauschplatz/Manufakturen/Kriegerhaus/Tempelbezirk | Handelshof, Werft, Arsenal
+NAMEN 3 indien mogul Basar/Manufakturen/Exerzierplatz/Moschee | Großer Basar, Palastschule, Arsenal
+NAMEN 3 nordam haudeno Tauschplatz/Manufakturen/Kriegerhaus/Heiligtum | Handelshof, Werft, Arsenal
+NAMEN 3 suedost qi Basar/Manufakturen/Exerzierplatz/Klosterbezirk | Handelshof, Werft, Arsenal
+NAMEN 3 japan baekje Kaufmannsviertel/Manufakturen/Exerzierplatz/Klosterbezirk | Reisbörse, Werft, Waffenspeicher
+NAMEN 3 punien xixia Handelsplatz/Manufakturen/Exerzierplatz/Moschee | Börse, Werft, Arsenal
+NAMEN 3 berber mongol_o Suq/Manufakturen/Exerzierplatz/Moschee | Großer Suq, Palastschule, Arsenal
+NAMEN 3 ostasien ming Marktviertel/Manufakturen/Exerzierplatz/Tempelbezirk | Bankhaus, Werft, Pulverhof
+OHNEBILD 3 []
+PASS Epoche 4: 74 Völker mit Vierteln, Namen und Bau  []
+NAMEN 4 rom rom Geschäftsviertel/Fabrikviertel/Kasernen/Kirche | Fabrik, Kriegsschule, Museum
+NAMEN 4 nord samniten Geschäftsviertel/Fabrikviertel/Kasernen/Kirche | Fabrik, Kriegsschule, Museum
+NAMEN 4 afrika makedonien Geschäftsviertel/Fabrikviertel/Kasernen/Moschee | Fabrik, Kriegsschule, Museum
+NAMEN 4 habescha athen Geschäftsviertel/Fabrikviertel/Kasernen/Kirche | Fabrik, Kriegsschule, Museum
+NAMEN 4 berber keltiberer Suq/Fabrikviertel/Kasernen/Moschee | Fabrik, Kriegsschule, Museum
+NAMEN 4 nil ptolemaeer Basar/Fabrikviertel/Kasernen/Moschee | Fabrik, Kriegsschule, Museum
+NAMEN 4 orient seleukiden Basar/Fabrikviertel/Kasernen/Moschee | Fabrik, Kriegsschule, Museum
+NAMEN 4 kaukasus pergamon Geschäftsviertel/Fabrikviertel/Kasernen/Kirche | Fabrik, Kriegsschule, Museum
+NAMEN 4 persien bithynien Basar/Fabrikviertel/Kasernen/Moschee | Fabrik, Kriegsschule, Museum
+NAMEN 4 punien numider Geschäftsviertel/Fabrikviertel/Kasernen/Moschee | Fabrik, Kriegsschule, Museum
+NAMEN 4 iberien lusitaner Geschäftsviertel/Fabrikviertel/Kasernen/Kirche | Fabrik, Kriegsschule, Museum
+NAMEN 4 kelten belger Geschäftsviertel/Fabrikviertel/Kasernen/Kirche | Fabrik, Kriegsschule, Museum
+NAMEN 4 steppe osmanen Basar/Fabrikviertel/Kasernen/Moschee | Fabrik, Kriegsschule, Museum
+NAMEN 4 indien mogul Basar/Fabrikviertel/Kasernen/Moschee | Fabrik, Kriegsschule, Museum
+NAMEN 4 anden mapuche Tauschplatz/Fabrikviertel/Kasernen/Heiligtum | Fabrik, Kriegsschule, Museum
+NAMEN 4 nordam haudeno Tauschplatz/Fabrikviertel/Kasernen/Heiligtum | Fabrik, Kriegsschule, Museum
+NAMEN 4 suedost qin Basar/Fabrikviertel/Kasernen/Klosterbezirk | Fabrik, Kriegsschule, Museum
+NAMEN 4 ostasien zhao Marktviertel/Fabrikviertel/Kasernen/Tempelbezirk | Fabrik, Militärschule, Museum
+NAMEN 4 japan silla Kaufmannsviertel/Fabrikviertel/Kasernen/Schreinbezirk | Fabrik, Militärschule, Museum
+OHNEBILD 4 []
+PASS rom 1180x820: Satz ganz sichtbar  Roma: Den Bürgern fehlt Kleidung. Unzufrieden in 2 Runden: herstellen oder einhandeln. 1120/1120/24/24
+PASS rom 844x390: Satz ganz sichtbar  Roma: Den Bürgern fehlt Kleidung. Unzufrieden in 2 Runden: herstellen oder einhandeln. 784/784/24/24
+PASS athen 1180x820: Satz ganz sichtbar  Athen: Den Bürgern fehlt Kleidung. Unzufrieden nächste Runde: herstellen oder einhandeln. 1120/1120/24/24
+PASS athen 844x390: Satz ganz sichtbar  Athen: Den Bürgern fehlt Kleidung. Unzufrieden nächste Runde: herstellen oder einhandeln. 784/784/24/24
+PASS gallier 1180x820: Satz ganz sichtbar  Gergovia: Die Bürger sind unzufrieden: Kleidung fehlt. In 2 Runden streiken sie. 1120/1120/24/24
+PASS gallier 844x390: Satz ganz sichtbar  Gergovia: Die Bürger sind unzufrieden: Kleidung fehlt. In 2 Runden streiken sie. 784/784/24/24
+PASS islam 1180x820: Satz ganz sichtbar  Konstantinopel: Die Bürger streiken: Kleidung fehlt. Steuern hier −10 %. 1120/1120/24/24
+PASS islam 844x390: Satz ganz sichtbar  Konstantinopel: Die Bürger streiken: Kleidung fehlt. Steuern hier −10 %. 822/822/17/17
+PASS Keine Fehler  
+24/24
+ENDE 0 nach 103 s
