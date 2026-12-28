@@ -32964,7 +32964,7 @@ function eschStart(args){
     gel.wetter=wetterVon(ti);if(args.frei)freiGel(gel,args.frei,ti,playerAttacker);if(args.frei&&gel.mauer&&gel.mauer.sturm)gel.mauer.orte=1;   // dasselbe Wetter, das die Karte zeigt
     if(ty!=='mountain'&&!HI&&!args.frei){   // Fluss wie in der alten Schlacht: Provinz am Fluss (RIVER_PTS nahe der Hauptstadt / Angriff über einen Fluss), sonst 10 % Zufall
       const cap=CAP[ti],nearR=(cap&&RIVER_PTS.some(q=>Math.hypot(q[0]-cap.x,q[1]-cap.z)<0.9))||!!(ctx&&ctx.res&&ctx.res.river);
-      if(nearR||((ti*977+(S.turn||0)*31)>>>0)%100<10){const fr=k=>((Math.sin((ti*131+(S.turn||0))*12.9898+k*78.233)*43758.5453)%1+1)%1;gel.fluss={z:(fr(1)-.5)*12,fords:[-(40+fr(2)*70),40+fr(3)*70]};}
+      if(nearR||((ti*977+(S.turn||0)*31)>>>0)%100<10){const fr=k=>((Math.sin((ti*131+(S.turn||0))*12.9898+k*78.233)*43758.5453)%1+1)%1;const li=-(40+fr(2)*70),re=40+fr(3)*70,br=roadLv(ti)>0||fr(4)<[.25,.3,.45,.6,.75][ep()]||0;gel.fluss=br?Object.assign({z:(fr(1)-.5)*12},fr(5)<.5?{fords:[li*1.1],bruecken:[re*.45]}:{fords:[re*1.1],bruecken:[li*.45]},{stil:flussBr(cul0,ti)}):{z:(fr(1)-.5)*12,fords:[li,re]};}
     }
   }catch(e){gel=undefined;}
   if(!HI&&!LG&&!(gel&&(gel.burg||gel.mauer&&gel.mauer.sturm)))for(const d of einheiten)if(!d.verst)d.z+=d.s?20:-20;   // 28.12.: Feldschlacht mit mehr Abstand (Schlachtdauer, Raum für Reserven)
@@ -37788,8 +37788,10 @@ let FREI=null;
 {const _s=save;save=function(){return FREI?true:_s.apply(this,arguments);};const _c=cloudSave;cloudSave=function(){return FREI?Promise.resolve(false):_c.apply(this,arguments);};}
 const FR_ART={feld:['Feldschlacht','ev_feldherr'],tor:['Vor der Stadt','conq'],sturm:['Stadt stürmen','siege'],halten:['Stadt verteidigen','grenzmark'],burg:['Burg','siege'],see:['Seeschlacht','naval_win']},
  FR_LAND={heimat:'Heimat',ebene:'Ebene',huegel:'Hügel',berg:'Gebirge',wald:'Wald',wueste:'Wüste',fluss:'Fluss'},FR_WET={klar:'Klar',regen:'Regen',nebel:'Nebel',schnee:'Schnee',hitze:'Hitze'},FR_FEST=['Einfach','Befestigt','Stark','Gewaltig'],FR_ORT=['Klein','Stadt','Großstadt'],FR_MAX=12;
+/* Brücke im Feld (28.12.): Stein, wo man Bögen baute, sonst Holz */
+function flussBr(cul,ti){const e=ep();return e>=3||/latein|byzant|griech|hellen/.test(cul)&&(e===0||e===2||roadLv(ti)>0)||/arab|pers|osman|chines|indisch/.test(cul)&&e>=1||e===2&&(S.prov[ti].b.market||0)>1?'stein':'holz';}
 function freiGel(g,F,ti,att){delete g.lager;delete g.hinterhalt;g.kueste=false;g.fluss=undefined;g.wetter=F.wet;g.saat=(Math.random()*9e4)|0;
-  const L={ebene:{typ:'plain',form:'ebene',wald:.12},huegel:{typ:'rough',form:'huegel',wald:.25},berg:{typ:'mountain',form:'pass',wald:.35,acker:0},wald:{typ:'rough',form:'huegel',klima:'wald',wald:.75,acker:0},wueste:{typ:'plain',klima:'wueste',wald:0,acker:0,flora:undefined},fluss:{typ:'plain',form:'ebene',fluss:{z:(Math.random()-.5)*12,fords:[-(40+Math.random()*60),40+Math.random()*60]}}}[F.land];if(L)Object.assign(g,L);
+  const L={ebene:{typ:'plain',form:'ebene',wald:.12},huegel:{typ:'rough',form:'huegel',wald:.25},berg:{typ:'mountain',form:'pass',wald:.35,acker:0},wald:{typ:'rough',form:'huegel',klima:'wald',wald:.75,acker:0},wueste:{typ:'plain',klima:'wueste',wald:0,acker:0,flora:undefined},fluss:{typ:'plain',form:'ebene',fluss:{z:(Math.random()-.5)*12,fords:[-(50+Math.random()*50)],bruecken:[10+Math.random()*25],stil:flussBr((()=>{try{return facCul(S.prov[ti].owner)||'';}catch(e){return'';}})(),ti)}}}[F.land];if(L)Object.assign(g,L);
   if(F.wet==='schnee'&&g.klima!=='wueste')g.klima='schnee';if(F.nacht)g.nacht={von:att?0:1};
   if(F.art==='feld'){g.mauer=undefined;return;}
   if(F.art==='burg'){g.mauer=undefined;g.fluss=undefined;g.typ='plain';g.form=undefined;if(g.klima==='wueste')g.klima='mittelmeer';g.burg={stufe:F.burg===2?2:1,seite:att?1:0,saat:1+((Math.random()*40)|0),schaden:0,vorrat:3};return;}   // Höhenburg (28.12.), nur Hochmittelalter
@@ -38601,6 +38603,7 @@ const sDa=u=>u.strength>0&&u.state!=='flieht'&&u.state!=='geflohen'&&u.state!=='
 const sPunkt=u=>({x:u.cx,z:u.cz});
 const TIPPS_S=[
   {k:'s_auf',ok:A=>A.phase==='aufstellung'&&{t:'Stell Fußvolk nach vorn, Schützen dahinter, Reiter schützen die Flügel.',z:tKnopf('#esch #bBegin'),ico:'heer'}},
+  {k:'s_bruecke',neu:1,ok:A=>{const F=A.phase==='aufstellung'&&A.gelaende&&A.gelaende.fluss,x=F&&F.bruecken&&F.bruecken[0];return x!=null&&F&&{t:'Die Brücke ist schnell, aber eng. Die Furt ist breit und verlustreich.',z:{x,z:A.fluss.zAt(x)},ico:'heer'};}},
   {k:'s_leiter',ok:A=>A.sturm&&ESCH.playerAttacker&&{t:'Mauer antippen: Leitern klettern, nur der Rammbock bricht das Tor.',ico:'bau'}},
   {k:'s_feuer',neu:1,ok:A=>{const F=A.feuer;return F&&F.L.length&&{t:'Feuer! Halte Abstand: Der Wind treibt es, Rauch blendet Schützen.',z:{x:F.L[0].x,z:F.L[0].z},ico:'unruhe'};}},
   {k:'s_kessel',neu:1,ok:A=>{const u=A.units.find(u=>u.kessel&&sDa(u));return u&&{t:u.side?'Feind umzingelt: Er flieht nicht mehr und kämpft bis zuletzt.':'Dein Trupp ist eingekesselt: Brich den Ring von außen auf.',z:sPunkt(u),ico:'heer'};}},

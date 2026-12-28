@@ -1,0 +1,1 @@
+[{"n": "a", "c": "WEIT=20 node -r ./cloud.js balance_mess.js feld 1-10 tausch_gen_1.json"}, {"n": "b", "c": "WEIT=20 node -r ./cloud.js balance_mess.js feld 1-10"}, {"n": "c", "c": "WEIT=20 node -r ./cloud.js balance_mess.js feld 1-10 tausch_gen_.45.json"}]
