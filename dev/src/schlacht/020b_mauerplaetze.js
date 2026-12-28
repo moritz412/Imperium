@@ -34,7 +34,7 @@ const MP=(()=>{let box=null;const K=new Map(),_p=new THREE.Vector3();
       const m=k.netz();m.castShadow=m.receiveShadow=true;scene.add(m);T.m=m;}catch(e){console.warn('Aufgänge',e);}}
   function bruch(){if(T&&T.m)for(const r of T.R)if(r.q.offen!==r.weg){r.weg=!!r.q.offen;const p=T.m.geometry.attributes.position;if(!r.y)r.y=Array.from({length:r.b-r.a},(_,i)=>p.getY(r.a+i));for(let i=r.a;i<r.b;i++)p.setY(i,r.weg?-90:r.y[i-r.a]);p.needsUpdate=true;}}
   let tk=0;
-  return{frame(){if(!WA||REG)return;if(!T)treppen();if((tk++&31)===0)bruch();
+  return{frame(){if(!WA||REG)return;ZZ.frame();if(!T)treppen();if((tk++&31)===0)bruch();
       const an=(phase==='aufstellung'||phase==='schlacht')&&angr()===1,L=an?selListe().filter(u=>wehrGeht(u)&&!gone(u)&&u.state!=='flieht'&&u.state!=='wartet'):[];
       if(!L.length){if(box&&!box.hidden)box.hidden=true;return;}
       if(!box){box=document.createElement('div');box.id='mplaetze';WURZ.appendChild(box);}box.hidden=false;
@@ -43,3 +43,22 @@ const MP=(()=>{let box=null;const K=new Map(),_p=new THREE.Vector3();
       G.sort((a,b)=>a[0]-b[0]);const Z=[];for(const g of G)if(Z.length<9&&!Z.some(o=>Math.hypot(o[2]-g[2],o[3]-g[3])<62))Z.push(g);
       const da=new Set();for(const[,q,sx,sy]of Z){const b=knopf(q);b.style.transform='translate('+(sx-26).toFixed(1)+'px,'+(sy-26).toFixed(1)+'px)';b.hidden=false;da.add(q);}for(const[q,b]of K)if(!da.has(q))b.hidden=true;},
     zahl(){return[...K.values()].filter(b=>!b.hidden&&!box.hidden).length;},treppen(){return T?T.R.length:0;}};})();
+/* ---- Zielzeichen des Angreifers (28.12., Moritz: „klareres Anklicken“, „Geschoss zielt auf Mauerabschnitt“, „kann ich alles angreifen mit Artillerie?“): über Tor und Mauerabschnitten steht, was die gewählte Truppe dort tun kann.
+   Rammbock am Tor, Leitern an der Mauer, Fadenkreuz für Geschütze; das befohlene Ziel leuchtet, der Bogen zeigt den Zustand des Abschnitts ---- */
+const ZZ=(()=>{let box=null;const K=new Map(),_p=new THREE.Vector3();
+  const B={ram:'<path d="M5 22h27v7H5z"/><path d="M33 19.500c6 0 10 2.500 10 6s-4 6-10 6z"/><path d="M12 11l1.500 9M25 11l1.500 9M8 11h23" fill="none" stroke="currentColor" stroke-width="2.600"/><circle cx="12" cy="36" r="4"/><circle cx="28" cy="36" r="4"/>',
+    axt:'<path d="M12 40L31 13" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M26 8c8-2 14 2 15 11-6-1-9 1-11 4L20 15c4-1 5-3 6-7z"/>',
+    leiter:'<path d="M16 42L20 6M30 42L30 6M18.500 14H30M17.700 22H30M16.900 30H30M16.200 37H30" fill="none" stroke="currentColor" stroke-width="3.200" stroke-linecap="round"/>',
+    schuss:'<circle cx="24" cy="24" r="12" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 5v11M24 32v11M5 24h11M32 24h11" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="24" r="2.600"/>'};
+  const NAME={ram:'Rammbock ans Tor',axt:'Tor aufbrechen',leiter:'Leitern an diese Mauer',schuss:'Diesen Abschnitt beschießen'};
+  function art(u,q){if(!u||u.state==='flieht'||u.state==='wartet'||gone(u)||q.offen||q.bas)return'';if(u.art)return u.mun>0||phase==='aufstellung'?'schuss':'';if(BU&&!BU.darf(u,q))return'';if(!q.k)return u.fern&&u.mun>0?'':WA.ram&&!WA.nz&&!u.ele&&!u.def.reit?'ram':u.def.reit&&!u.ele?'':'axt';return u.def.reit||u.ele||u.fern||!WA.lad||q.leiter||q.wehr?'':'leiter';}
+  const knopf=q=>{let b=K.get(q);if(b)return b;b=document.createElement('button');b.className='mplatz ziel';b.type='button';b.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true" fill="currentColor"></svg>';b.addEventListener('pointerdown',e=>e.stopPropagation());
+    b.addEventListener('pointerup',e=>{e.stopPropagation();if(sel<0)return;VORM.weg();if(phase==='aufstellung')vorAuf(q);else sturmAuf(q);uiAktualisieren();});box.appendChild(b);K.set(q,b);return b;};
+  return{frame(){const u=(phase==='aufstellung'||phase==='schlacht')&&angr()===0&&sel>=0?U[sel]:null;if(!u||u.side!==0||gone(u)){if(box&&!box.hidden)box.hidden=true;return;}
+      if(!box){box=document.createElement('div');box.id='zziele';WURZ.appendChild(box);}box.hidden=false;
+      const w=innerWidth,h=innerHeight,G=[],zi=u.wZ||u.wA||phase==='aufstellung'&&u.vorQ||null;for(const q of WA.L){const a=art(u,q);if(!a)continue;const x=qx(q,0),z=qz(q,0);if(RI&&(camera.position.x-x)*(qx(q,-6)-x)+(camera.position.z-z)*(qz(q,-6)-z)<0)continue;   // nur die Seite, die man sieht
+        _p.set(x,(BU?q.oben:H(x,z)+WA.h)+(q.k?2.6:4.6),z);const d=_p.distanceTo(camera.position);_p.project(camera);if(_p.z>1)continue;const sx=(_p.x+1)/2*w,sy=(1-_p.y)/2*h;if(sx<112||sx>w-112||sy<118||sy>h-(h<500?120:205))continue;G.push([d-(q===zi?900:0)-(q.k?0:400),q,sx,sy,a]);}
+      G.sort((a,b)=>a[0]-b[0]);const Z=[];for(const g of G)if(Z.length<8&&!Z.some(o=>Math.hypot(o[2]-g[2],o[3]-g[3])<66))Z.push(g);
+      const da=new Set();for(const[,q,sx,sy,a]of Z){const b=knopf(q);if(b._a!==a){b._a=a;b.firstChild.innerHTML=B[a];b.setAttribute('aria-label',NAME[a]);}const an=q===zi;if(b._an!==an){b._an=an;b.classList.toggle('an',an);}
+        const p=Math.max(0,Math.min(100,Math.round(q.hp/q.max*100)));if(b._p!==p){b._p=p;b.style.setProperty('--hp',p);b.classList.toggle('wund',p<99);}b.style.transform='translate('+(sx-26).toFixed(1)+'px,'+(sy-26).toFixed(1)+'px)';b.hidden=false;da.add(q);}for(const[q,b]of K)if(!da.has(q))b.hidden=true;},
+    liste(){return box&&!box.hidden?[...K].filter(([,b])=>!b.hidden).map(([q,b])=>({k:q.k,a:b._a,an:!!b._an,el:b})):[];}};})();

@@ -149,7 +149,7 @@ function reaktion(i){
   const r=Math.random();
   let out=r<pP?1:r<pP+pD?2:3;
   if(out===3&&fliehend&&sRt[i]&&Math.random()>JAGD_TREFF)out=2;   // 28.12.: im vollen Lauf trifft nicht jeder Hieb
-  if(out===3&&UD.linie&&!UD.kessel&&(ang<1.15||!WA&&ang<2&&UD.flank<=1&&UD.lochT<=0)&&!fliehend&&!steif&&UD.pauseT<=0&&Math.random()<LSCHILD*(du?.93:1)*(D.schild>0?1:.8)*(1-.35*sFat[j])/(UA.charge>0?Math.max(1,A.ans*.8):1))out=1;   // geschlossene Reihe: von vorn trifft fast alles nur Schild und Deckung (22.12.)
+  if(out===3&&UD.linie&&!UD.kessel&&(ang<1.15||!WA&&ang<2&&UD.flank<=1&&UD.lochT<=0)&&!fliehend&&!steif&&UD.pauseT<=0&&Math.random()<LSCHILD*(UD.leicht&&!UA.leicht?LEICHT_SCHILD:1)*(du?.93:1)*(D.schild>0?1:.8)*(1-.35*sFat[j])/(UA.charge>0?Math.max(1,A.ans*.8):1))out=1;   // geschlossene Reihe: von vorn trifft fast alles nur Schild und Deckung (22.12.)
   sOut[i]=out;
   if(out===3)return;
   if(busy)sCool[j]=.3;
@@ -179,7 +179,7 @@ function trefferWirkung(i,j){
   const UA=U[sUnit[i]],UD=U[sUnit[j]];
   const ang=Math.abs(wrap(Math.atan2(sX[i]-sX[j],sZ[i]-sZ[j])-sR[j]));
   const fm=Math.max(UD.lochT>0&&((sSlot[j]%UD.br)*BFN/UD.br|0)===UD.lochS?1.5:1,ang<1.15?1:ang<2.4?1.5:2);   // im Durchbruch trifft es wie aus der Flanke
-  const dmg=sDmg[i]*(UA.gen?L_GEN:1)*(UD.state==='flieht'&&UA.linie?L_JAGD:UD.state==='flieht'||UD.kessel||UA.ele||UD.ele?1:UA.linie&&UD.linie?(UD.flank<=1&&UD.lochT<=0?L_WUNDE:L_SEITE):UA.reit&&UD.reit?L_RR:UD.reit?L_GEGEN:L_REITER)*(fm>1.6?1.35:fm>1?1.15:1)*(FLU&&imFurt(sX[j],sZ[j])?1.25:1)*(WA&&!BU&&sSide[j]!==WA.seite&&Math.abs(wandD(sZ[j],sX[j])-3)<9&&WA.o.length?.62:1);   // Sturm: an der Mauer kämpfen beide auf engem Raum, der Angreifer mit Schild voran;   // Furt: Abwehr ×0,8
+  const dmg=sDmg[i]*(UA.gen?L_GEN:1)*(UD.state==='flieht'&&UA.linie?L_JAGD:UD.state==='flieht'||UD.kessel||UA.ele||UD.ele?1:UA.linie&&UD.linie?(UD.flank<=1&&UD.lochT<=0?L_WUNDE:L_SEITE)*(UD.leicht&&!UA.leicht?LEICHT_WUNDE:1):UA.reit&&UD.reit?L_RR:UD.reit?L_GEGEN:L_REITER)*(fm>1.6?1.35:fm>1?1.15:1)*(FLU&&imFurt(sX[j],sZ[j])?1.25:1)*(WA&&!BU&&sSide[j]!==WA.seite&&Math.abs(wandD(sZ[j],sX[j])-3)<9&&WA.o.length?.62:1);   // Sturm: an der Mauer kämpfen beide auf engem Raum, der Angreifer mit Schild voran;   // Furt: Abwehr ×0,8
   sHP[j]-=dmg;zaehler.treffer++;stoss(j,sX[j]-sX[i],sZ[j]-sZ[i],sDmg[i]<.9?.1:.16);sZei[j]=Math.min(1,sZei[j]+.3);sZei[i]=Math.min(1,sZei[i]+.12);sFat[j]=Math.min(1,sFat[j]+.01*WFATK);
   if(sHP[j]>0)ereignis(sDmg[i]<.9?'schildstoss':U[sUnit[i]].def.speer?'speer':'treffer',sX[j],sZ[j]);
   if(Math.random()<.18)staub(sX[j],sZ[j],1,.9,.3);
@@ -297,6 +297,7 @@ const gS=new Uint8Array(GN*2),gUq=new Uint8Array(GN*2),gUz=new Uint8Array(GN*2);
 const gHead=[0,0],gSk=new Float32Array(GN*2).fill(1);   // gSk: Größe je Geschoss (Pfeil = verkleinerter Speer)
 /* ---- Freie Sicht (28.12.): Musketen, Kanonen und Ballisten schießen flach. Hügel, Häuser, Mauern und die eigene Reihe versperren ihnen den Schuss; Bögen, Schleudern, Wurfspeere, Onager und Bliden schießen im Bogen darüber.
    Ein Strahl je Einheit und Ziel, höchstens alle 0,5 s, Mitte zu Mitte. Rückgabe: '' = frei, sonst der Grund. ---- */
+const BLIND=4.5;
 const FLACH={kugel:1,kanone:1,bolzen:1},SICHT_AN=OPT.sicht!==false,SICHT_TXT={huegel:'Hügel im Weg',haus:'Haus im Weg',mauer:'Mauer im Weg',reihe:'eigene Reihe davor',rauch:'Rauch im Weg'},HS=[];   // HS: Häuser und große Felsen als Kreise x, z, Radius, Höhe
 function sichtStrahl(u,ax,az,v){
   const bx=v.mx,bz=v.mz,dx=bx-ax,dz=bz-az,l=Math.hypot(dx,dz);if(l<6)return'';
@@ -377,7 +378,8 @@ function abwurf(i){   // Geschoss startet: ballistische Bahn, Streuung wächst m
   if(gA[q]===1)G.fliegend--;
   const aq=u.art&&u.art.geraet&&u.gun&&u.gun[(sSlot[i]/u.art.crew)|0],am=aq&&ARTG.mund(u.art.geraet),fx=Math.sin(aq?u.f:sR[i]),fz=Math.cos(aq?u.f:sR[i]),ox=aq?aq.x+fx*am[0]:sX[i]+fx*.35,oz=aq?aq.z+fz*am[0]:sZ[i]+fz*.35,oy=aq?H(aq.x,aq.z)+am[1]:H(sX[i],sZ[i])+(WA?sWY[i]:0)+1.65+(sRt[i]?.75:0);
   const d=Math.hypot(sAX[i]-ox,sAZ[i]-oz),blei=F.typ==='kugel'||F.typ==='kanone',T=Math.max(blei?.08:.35,d/F.v);if(blei){pulver(ox,oy,oz,fx,fz,F.typ==='kanone');if(FEU&&F.typ==='kugel')FEU.zuend(ox+fx*3,oz+fz*3,.0006);}   // glimmende Pfropfen
-  const sg=(STREU0+STREU1*d)*(F.streu||1),a=Math.random()*TAU,r=sg*Math.sqrt(Math.random());
+  const blind=WA&&u.art&&F.typ==='brocken'&&!u.wZ&&u.fZ>=0&&!U[u.fZ].wehr&&(BU?BU.trennt(u.mx,u.mz,U[u.fZ].mx,U[u.fZ].mz):wandD(u.mz,u.mx)*wandD(U[u.fZ].mz,U[u.fZ].mx)<0),   // Wurf über die Mauer auf Männer, die niemand sieht: geschätzt, nicht gezielt (28.12.)
+    sg=(STREU0+STREU1*d)*(F.streu||1)*(blind?BLIND:1),a=Math.random()*TAU,r=sg*Math.sqrt(Math.random());
   const tx=sAX[i]+Math.cos(a)*r,tz=sAZ[i]+Math.sin(a)*r,ty=H(tx,tz)+.9+(WA&&u.fZ>=0&&U[u.fZ].wehr?BU?U[u.fZ].wehr.oben-H(tx,tz):WA.h:0);
   const o3=q*3;gO[o3]=ox;gO[o3+1]=oy;gO[o3+2]=oz;
   gV[o3]=(tx-ox)/T;gV[o3+1]=(ty-oy)/T+.5*GRAV*T;gV[o3+2]=(tz-oz)/T;
@@ -482,7 +484,7 @@ function geschossAufprall(q){
     return;
   }
   const j=best,Ud=U[sUnit[j]],Kd=Ud.def;
-  if(BU&&Ud.wA&&!Ud.wA.k&&!Ud.hasDest&&WA.ram&&F.typ!=='kanone'&&Math.random()<.45){G.abgewehrt++;ereignis('abgewehrt',sX[j],sZ[j]);return;}   // Schutzdach des Rammbocks vor dem Burgtor
+  if(WA&&Ud.wA&&!Ud.wA.k&&!Ud.hasDest&&WA.ram&&!WA.nz&&F.typ!=='kanone'&&Math.random()<.45){G.abgewehrt++;ereignis('abgewehrt',sX[j],sZ[j]);return;}   // Schutzdach des Rammbocks vor dem Tor
   if(WA&&Ud.wehr&&F.typ!=='kanone'&&Math.random()<(BU?.66:WA.fest.wall==='wehrgang'?.76:.5)){G.abgewehrt++;ereignis('abgewehrt',sX[j],sZ[j]);return;}   // Zinnen decken
   const von=Math.abs(wrap(Math.atan2(gSX[q]-sX[j],gSZ[q]-sZ[j])-sR[j]));
   if(Kd.schild>0&&von<SCHILD_WINKEL&&sSt[j]!==S_FLIEH&&sAct[j]!==A_TREFFER&&Math.random()<Kd.schild*(F.schildW||1)*(1-.3*Math.min(2,sSpk[j]))){   // Schild fängt es ab
