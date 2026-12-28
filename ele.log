@@ -1,0 +1,11 @@
+MESS elefant normal beschuss {"m10":63.7,"t10":0,"f10":0,"m30":45.6,"t30":0.2,"f30":0,"m60":21.5,"t60":4.1,"f60":0.9,"m90":19.4,"t90":6.9,"f90":1,"m120":19.4,"t120":10,"f120":1}
+MESS elefant feuer beschuss {"m10":58.4,"t10":0,"f10":0,"m30":35.3,"t30":0.5,"f30":0,"m60":24,"t60":1,"f60":1,"m90":24,"t90":9.9,"f90":1,"m120":24,"t120":10,"f120":1}
+MESS elefant ohne angriff {"moralVorher":72,"toteVorher":0,"geflohenVorher":0,"flucht":0,"nach":0,"kontakt":13,"toteNahkampf":2.4,"eigeneTote":8.8}
+MESS elefant normal angriff {"moralVorher":22.9,"toteVorher":4.2,"geflohenVorher":0.8,"flucht":1,"nach":1.9,"kontakt":0,"toteNahkampf":0.2,"eigeneTote":0}
+MESS elefant feuer angriff {"moralVorher":24.2,"toteVorher":0.6,"geflohenVorher":1,"flucht":1,"nach":1,"kontakt":0,"toteNahkampf":0,"eigeneTote":0}
+MESS elefant Tote Anteil feuer/normal nach 60/90/120 s 0.24 1.43 1.00
+PASS elefant: Feuerpfeile zermürben nach 30 s mehr  [45.6,35.3]
+PASS elefant: keine Flucht in 30 s allein durch Feuerpfeile  [0]
+PASS keine Seitenfehler  []
+3/3
+ENDE 0 nach 90 s

@@ -1,0 +1,12 @@
+MESS phalanx normal beschuss {"m10":62.7,"t10":0,"f10":0,"m30":51.1,"t30":1,"f30":0,"m60":18.4,"t60":5.4,"f60":0.8,"m90":6.3,"t90":7.6,"f90":1,"m120":5.7,"t120":33.6,"f120":1}
+MESS phalanx feuer beschuss {"m10":61.2,"t10":0,"f10":0,"m30":56.4,"t30":0.1,"f30":0,"m60":42.5,"t60":1.8,"f60":0,"m90":31.2,"t90":4.4,"f90":0.3,"m120":21.8,"t120":6.5,"f120":0.7}
+MESS phalanx ohne angriff {"moralVorher":65,"toteVorher":0,"geflohenVorher":0,"flucht":0,"nach":0,"kontakt":14,"toteNahkampf":0,"eigeneTote":0}
+MESS phalanx normal angriff {"moralVorher":19.6,"toteVorher":5.1,"geflohenVorher":0.7,"flucht":1,"nach":2.3,"kontakt":0,"toteNahkampf":0.7,"eigeneTote":0}
+MESS phalanx feuer angriff {"moralVorher":42.3,"toteVorher":1.8,"geflohenVorher":0,"flucht":1,"nach":29.6,"kontakt":12.8,"toteNahkampf":2.9,"eigeneTote":0}
+MESS phalanx Tote Anteil feuer/normal nach 60/90/120 s 0.33 0.58 0.19
+PASS phalanx: Feuerpfeile töten weniger, aber nicht null  {"t60":[5.4,1.8],"t90":[7.6,4.4],"t120":[33.6,6.5]}
+PASS phalanx: Feuerpfeile zermürben nach 60 s mehr  [18.4,42.5]
+PASS phalanx: keine Flucht in 30 s allein durch Feuerpfeile  [0]
+PASS keine Seitenfehler  []
+4/4
+ENDE 0 nach 73 s
