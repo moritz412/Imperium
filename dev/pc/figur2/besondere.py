@@ -71,7 +71,15 @@ def _(f):
     T.speer(f, 5.4, .30, spitze=.22, breit=.030, r=.0165, art='pike')
 
 def m_heilig(X_, Y, x, y):
-    r = np.hypot(X_, Y); yield (.30, .07, .22), linie(r - .80, .075); yield (.30, .07, .22), linie(r - .30, .045); yield X.G, ss(.02, -.02, r - .15)
+    """weisser Schild (Plutarch) mit purpurnem Randband und Palme, wie auf punischen Muenzen"""
+    P = (.30, .07, .22); r = np.hypot(X_, Y); yield P, linie(r - .86, .045); a = np.abs(X_)
+    yield P, linie(a, .048 + .030 * np.clip(-Y, 0, 1), .012) * (Y > -.58) * (Y < .22); yield P, linie(Y + .58, .028) * (a < .22)
+    for hoehe, weit, ab in ((.60, .02, 0.), (.40, .34, 1.), (.16, .52, 1.), (-.06, .50, 1.)):
+        t = np.clip(a / (weit + 1e-6), 0, 1)
+        bahn = .20 + (hoehe - .20) * np.sin(t * np.pi * .62) / np.sin(np.pi * .62)
+        if ab: yield P, linie(Y - bahn, .085 * (1 - .75 * t), .012) * (a < weit)
+        else: yield P, ss(.012, -.012, np.hypot(X_ / .5, (Y - .40) / 1.6) - .14)
+    for s in (1, -1): yield X.G, ss(.015, -.015, np.hypot(X_ - s * .12, Y - .08) - .065)
 
 def federbusch(f, z, farbe=(.90, .88, .80), hoch=.34, n=3):
     for i, (x, neig) in enumerate(((0, .15), (-.045, .30), (.045, .30))[:n]):
@@ -91,7 +99,7 @@ def _(f):
 def m_gaes(X_, Y, x, y):
     """Knotenwirbel, Volksfarbe auf Holzweiß"""
     r = np.hypot(X_, Y * .55); a = np.arctan2(Y * .55, X_) + r * 5.
-    yield (.20, .11, .07), linie(np.abs(((a * 2 / (2 * np.pi)) % 1) - .5) - .25, .09, .03) * (r < .46) * (r > .10)
+    yield (.86, .80, .64), linie(np.abs(((a * 2 / (2 * np.pi)) % 1) - .5) - .25, .09, .03) * (r < .46) * (r > .10)
 
 @kit('A6_gaesat', 'speer', 'speer')
 def _(f):
@@ -108,7 +116,7 @@ def _(f):
         m = alt(p, n); a = ((p[:, 0] / .085) % 1 < .34); b = ((p[:, 2] / .095) % 1 < .30); m['c'] = m['c'] * (1 - .28 * a - .26 * b)[:, None]; return m
     f.teile[-1]['mal'] = karo
     T.schuhe(f, 'bund', .10)
-    T.schild(f, .56, 1.30, 'sechseck', zyl=.02, spina=True, mal=m_gaes, grund=(.82, .76, .60), toenen=0, vor=.05, oben=.02)
+    T.schild(f, .48, 1.20, 'sechseck', zyl=.05, spina=True, rand='bronze', mal=m_gaes, grund=(.50, .34, .19), toenen=0, vor=.05, oben=.02)   # schmaler und in Holzton: der nackte Oberkoerper bleibt sichtbar
     T.speer(f, 2.5, spitze=.52, breit=.050)
 
 # ================= Mittelalter =================
@@ -166,8 +174,7 @@ def wurfspeere(f):   # zwei Wurfspeere (Azcona) griffbereit auf dem Rücken
 
 @kit('M2_almogavar', 'schwert')
 def _(f):
-    tunika(f, .74, .55, farbe=(.50, .42, .30), toenen=False, tief=700); haut(f, .74, ton='oliv', bart=1., haar=DUNK, arm=.20)
-    X.kurzrock(f, .80, (.34, .27, .18), False)   # kurzer Rock aus ungebleichtem Wollstoff, ohne Volksfarbe
+    tunika(f, .56, .55, farbe=(.19, .135, .085), toenen=False, tief=700); haut(f, .56, ton='oliv', bart=1., haar=DUNK, arm=.20)   # knielanger Kittel aus grober dunkler Wolle, ohne Volksfarbe
     T.fell(f, (.24, .16, .095)); f.teile = [t for t in f.teile if not t['n'].startswith('ohr')]
     T.guertel(f, breit=.085, farbe=(.20, .12, .07), schnalle='eisen')
     T.haarschopf(f, DUNK, .09, voll=.022, strubbel=2.0)
@@ -181,7 +188,7 @@ def _(f):
 @kit('N1_doppelsoeldner', 'zweihand', 'schwert', 'leer')
 def _(f):
     X.geschlitzt(f, .70, (.84, .80, .70), None); T.hose(f, (.60, .14, .10), (.80, .66, .26), weit=.026)
-    haut(f, .5, bart=1., haar=ROTB, bein=False, arm=.44); brustplatte(f); T.guertel(f, ab=.034, breit=.05)
+    haut(f, .5, bart=1., haar=ROTB, bein=False, arm=.44); brustplatte(f); metall(f, ('panzer', 'brust'), (.36, .37, .40), .34); T.guertel(f, ab=.034, breit=.05)
     T.haarschopf(f, ROTB, .04); X.barett(f, (.16, .11, .09), (.62, .10, .08))
     T.feder(f, (-.08, T.KY + .02, 1.765), .34, .060, 1.4, lambda p, m: T.federmal(p, (.86, .82, .72)), name='hutfeder3')
     T.schuhe(f, 'bund', .09, (.16, .12, .10)); T.scheide(f, seite=1, lang=.36, breit=.05, gurt=False)
