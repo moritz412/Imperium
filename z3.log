@@ -1,0 +1,16 @@
+Aufbau ms 9332 ohne
+ohne {"aufrufe":1,"dreiecke":1,"geometrien":119,"texturen":67}
+OK   ohne Festungsteil keine Zitadelle
+FAIL Seitenfehler mt is not defined
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.waitForFunction: Timeout 400000ms exceeded.
+    at seite (/home/runner/work/Imperium/Imperium/dev/tests/zitadelle_t.js:8:11)
+    at async /home/runner/work/Imperium/Imperium/dev/tests/zitadelle_t.js:13:4 {
+  name: 'TimeoutError'
+}
+
+Node.js v22.23.5
+ENDE 1 nach 435 s
