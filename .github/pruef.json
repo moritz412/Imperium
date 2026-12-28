@@ -1,0 +1,1 @@
+[{"n": "epoche", "c": "cd ../.. && git fetch -q --depth=2 origin $GITHUB_SHA && git checkout -q -f FETCH_HEAD^ && cd dev/tests && node -r ./cloud.js eschlacht_epoche_t.js 8772"}, {"n": "blut", "c": "cd ../.. && git fetch -q --depth=2 origin $GITHUB_SHA && git checkout -q -f FETCH_HEAD^ && cd dev/tests && node -r ./cloud.js schlacht_blut_t.js"}]
