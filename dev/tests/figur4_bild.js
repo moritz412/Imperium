@@ -27,7 +27,9 @@ const {chromium}=require('playwright'),fs=require('fs'),path=require('path');con
  if(SZ==='arten'){await lade('');await p.evaluate(()=>SCHLACHT.gefecht&&SCHLACHT.gefecht('probe'));await p.waitForFunction(()=>SCHLACHT.phase==='aufstellung'&&SCHLACHT.aktuellesGefecht==='probe');await p.waitForTimeout(5000);
   await p.evaluate(()=>{SCHLACHT.kiSeiten(false,false);SCHLACHT.start();SCHLACHT.rechne(6,1/20);});let U=await einheit();console.log(JSON.stringify(U.map(u=>[u.n,u.p,u.ele,u.reit])));
   const ph=U[0],el=U.find(u=>u.ele),re=U.find(u=>u.s===0&&u.reit&&!u.ele);
-  await bild('phalanx_ruhe',ph.f+1.2,.2,14,ph.x,ph.z);if(el)await bild('elefant',el.f+.7,.18,11,el.x,el.z);if(re)await bild('reiter_ruhe',re.f+.8,.18,12,re.x,re.z);
+  await bild('phalanx_ruhe',ph.f+1.2,.2,14,ph.x,ph.z);
+  const eck=await p.evaluate(i=>{const u=SCHLACHT.units[i],fx=Math.sin(u.f),fz=Math.cos(u.f);let b=null,m=-1e9;for(const id of u.occ){if(id<0)continue;const s=SCHLACHT.soldat(id),w=(s.x-u.cx)*(fx-fz*.8)+(s.z-u.cz)*(fz+fx*.8);if(w>m){m=w;b=[s.x,s.z];}}return b;},ph.i);
+  await bild('panzer_vorn',ph.f+.45,.14,3.6,eck[0],eck[1]);await bild('panzer_seite',ph.f+1.35,.14,3.6,eck[0],eck[1]);await bild('panzer_hinten',ph.f+2.7,.25,4.5,eck[0],eck[1]);if(el)await bild('elefant',el.f+.7,.18,11,el.x,el.z);if(re)await bild('reiter_ruhe',re.f+.8,.18,12,re.x,re.z);
   await p.evaluate(([a,c])=>{const S=SCHLACHT,z=S.units.find(u=>u.side===1);S.angriff?0:0;},[0,0]);
   await p.evaluate(()=>{const S=SCHLACHT;S.kiSeiten(true,true);});
   const nah=i=>p.evaluate(i=>{const u=SCHLACHT.units[i];let d=1e9;for(const v of SCHLACHT.units)if(v.side!==u.side&&v.strength>0)d=Math.min(d,Math.hypot(u.cx-v.cx,u.cz-v.cz));return{x:u.cx,z:u.cz,f:u.f,d,k:u.engaged};},i);

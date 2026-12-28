@@ -63,3 +63,4 @@ Reiter: `lanze_gesenkt` ist seit v401 eine Schleife (loop in der Datei gesetzt).
 - `reiter2.py`: Pferdebeine in der Schwebe begrenzt, gesenkte Lanze bleibt im Ansturm ruhig (Kennzeichen `r2`).
 - `sarissa2.py`: A7_phalangit-Schild am linken Unterarm, weiter Griff, Clips `sarissa_schraeg`, `sarissa_hoch`, `gehen_sarissa_hoch` (Kennzeichen `sar2`). Wird das Kit neu gebacken, sarissa2.py erneut aufrufen (bindet den Schild wieder an den Arm).
 - `ruhe.py`: Ruhehaltungen `ruhe_bein`, `ruhe_ab`, `ruhe_stuetz`, `ruhe_blick` (Reiter ohne `ruhe_ab`); beliebig oft wiederholbar.
+- Nach `bau.py` (oder wenn ein Kit mit Panzer neu gebacken wird): `python3 unterkleid.py ../../proto/figuren` – schiebt die Tunika unter Linothorax/Kürass, damit nichts durchsticht (beliebig oft wiederholbar).
