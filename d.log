@@ -1,0 +1,23 @@
+schlacht_spiel GM3 laden 17160 {"L":595,"tore":3,"strassen":5,"haeuser":258,"mass":[198,164],"hektar":2.73,"dicht":0.338,"drauf":0,"ragt":21,"beis":[],"ueber":0,"wege":723,"fehl":[],"umweg":1.82,"we":[1443,1510,58],"vorort":54,"aufWeg":0,"orte":["markt 0/57","kirche 43/62","zeughaus 97/53"]}
+PASS GM3: kein Haus auf Straße, Gasse, Markt oder Mauer  []
+PASS GM3: Häuser stehen nicht ineinander (über 1,15 m, Brandwände dürfen sich überdecken)  0
+PASS GM3: alle Wege von Mauer, Toren und Plätzen zu Markt und Schlüsselorten  [723,0,[],"umweg 1.82"]
+PASS GM3: Torwege frei von der Vorstadt  0
+schlacht_spiel GA laden 11382 {"L":901,"tore":4,"strassen":4,"haeuser":592,"mass":[292,219],"hektar":5.88,"dicht":0.409,"drauf":0,"ragt":31,"beis":[],"ueber":0,"wege":3608,"fehl":[],"umweg":1.64,"we":[2906,3197,51],"vorort":68,"aufWeg":0,"orte":["markt 0/50","kirche -1/94","torhaus -3/146","zeughaus 38/49"]}
+PASS GA: kein Haus auf Straße, Gasse, Markt oder Mauer  []
+PASS GA: Häuser stehen nicht ineinander (über 1,15 m, Brandwände dürfen sich überdecken)  0
+PASS GA: alle Wege von Mauer, Toren und Plätzen zu Markt und Schlüsselorten  [3608,0,[],"umweg 1.64"]
+PASS GA: Torwege frei von der Vorstadt  0
+schlacht_spiel P laden 12066 {"L":476,"tore":3,"strassen":4,"haeuser":157,"mass":[153,122],"hektar":1.65,"dicht":0.328,"drauf":0,"ragt":6,"beis":[],"ueber":0,"wege":256,"fehl":[],"umweg":1.88,"we":[755,800,16],"vorort":24,"aufWeg":0,"orte":["markt 0/68","kirche 0/103","torhaus 65/67","zeughaus -31/70"]}
+PASS P: kein Haus auf Straße, Gasse, Markt oder Mauer  []
+PASS P: Häuser stehen nicht ineinander (über 1,15 m, Brandwände dürfen sich überdecken)  0
+PASS P: alle Wege von Mauer, Toren und Plätzen zu Markt und Schlüsselorten  [256,0,[],"umweg 1.88"]
+PASS P: Torwege frei von der Vorstadt  0
+schlacht_spiel W laden 14405 {"L":408,"tore":3,"strassen":5,"haeuser":116,"mass":[132,122],"hektar":1.29,"dicht":0.32,"drauf":0,"ragt":6,"beis":[],"ueber":0,"wege":189,"fehl":[],"umweg":2.25,"we":[696,731,21],"vorort":24,"aufWeg":0,"orte":["markt 0/62","kirche 7/98","zeughaus 66/58"]}
+PASS W: kein Haus auf Straße, Gasse, Markt oder Mauer  []
+PASS W: Häuser stehen nicht ineinander (über 1,15 m, Brandwände dürfen sich überdecken)  0
+PASS W: alle Wege von Mauer, Toren und Plätzen zu Markt und Schlüsselorten  [189,0,[],"umweg 2.25"]
+PASS W: Torwege frei von der Vorstadt  0
+PASS keine Seitenfehler  []
+17/17
+ENDE 0 nach 79 s
