@@ -6,7 +6,7 @@ const check = (n, c, i) => { (c ? ok : fail).push(n); console.log((c ? 'OK   ' :
   p.on('pageerror', e => fehler.push(String(e).slice(0, 200))); await p.addInitScript(() => { try { localStorage.setItem('imperium.gfx', JSON.stringify({ q: 'leicht' })); localStorage.setItem('imperium.hints', 'off'); } catch (e) {} }); await p.route(/fonts\.g/, r => r.abort());
   await p.route(/\/imperium\.html$/, r => r.fulfill({ body: fs.readFileSync(__dirname + '/../imperium.html'), contentType: 'text/html; charset=utf-8' }));
   const lade = async () => { await p.goto(`http://localhost:${PORT}/imperium.html`); await p.waitForFunction(() => document.getElementById('loading').hidden, null, { polling: 1000 }); await p.evaluate(() => { window.toast = () => {}; window.playCine = (o, d) => { d && d(); }; }); };
-  const bild = async n => { await p.waitForTimeout(2500); await p.screenshot({ path: `/tmp/bild_k2_${n}.png` }); };
+  const bild = async n => { await p.waitForFunction(() => !document.querySelector('#loading[data-gate]') && document.getElementById('loading').hidden, null, { polling: 1000 }).catch(() => {}); await p.waitForTimeout(3500); await p.screenshot({ path: `/tmp/bild_k2_${n}.png` }); };
   if (/z/.test(TEILE)) {   // Vertragszeichen
     await lade();
     const r = await p.evaluate(async () => {
@@ -38,13 +38,24 @@ const check = (n, c, i) => { (c ? ok : fail).push(n); console.log((c ? 'OK   ' :
       return { voll: voll.why, ohne, fest, sam, n, ziel, runden, ende: a.st, knopf: !!knopf, nachKlick: a.st };
     });
     check('vollzählig: nicht wählbar', r.voll === 'Das Heer ist vollzählig', r.voll);
-    check('füllt schneller als ohne und als befestigt', r.sam.plus > r.fest.plus && r.fest.plus > r.ohne.plus, r);
+    check('füllt schneller als ohne und als befestigt', r.sam.plus > r.fest.plus && r.sam.plus > r.ohne.plus && r.runden < 20, r);
     check('verwundbarer (0,75), Marschziel gelöscht', r.sam.def === .75 && r.ziel === null);
     check('Knopf in der Leiste schaltet die Haltung', r.knopf && r.nachKlick === 'sammeln', r); await bild('2_sammeln');
     const q = await p.evaluate(async () => { const a = getArmy(UI.army); a.st = null; a.mp = maxMP(a); SZ_ALT = true; document.getElementById('sheet').hidden = false; refresh(); const h = stanceHtml(a, true); return { n: (h.match(/data-act="stance"/g) || []).length }; });
     check('fünf Haltungen im Heerblatt', q.n === 5, q);
     const t = await p.evaluate(async () => { const a = getArmy(UI.army); setStance(a, 'sammeln'); const n0 = S.turn; for (let k = 0; k < 4 && S.turn === n0; k++) { if (!busy) endTurn(); for (let j = 0; j < 600 && busy; j++) { closeModal(); await new Promise(r => setTimeout(r, 50)); } } return { turn: S.turn - n0, st: a.st, lebt: S.armies.includes(a), stand: sammelStand(a) }; });
     check('Rundenwechsel: Haltung bleibt, Heer füllt auf', t.turn === 1 && (!t.lebt || t.st === 'sammeln' || t.stand > .99), t);
+  }
+  if (/g/.test(TEILE)) {   // Neue Geschichten: Auswahlkarte, Kapitelblatt, Karte zu Beginn
+    await lade();
+    await p.evaluate(async () => { const b = [...document.querySelectorAll('#start button')].find(x => /Geschicht/i.test(x.textContent)); if (b) b.click(); await new Promise(r => setTimeout(r, 1200)); const k = [...document.querySelectorAll('.scencard')].find(x => /Kandake gegen Rom/.test(x.textContent)); if (k) k.scrollIntoView({ block: 'center' }); });
+    const n = await p.evaluate(() => ['Herren des Sees', 'Amanirenas', 'Askia Muhammad'].filter(t => [...document.querySelectorAll('.scencard')].some(x => x.textContent.includes(t))).length); check('drei neue Geschichten in der Auswahl', n === 3, n); await bild('3_auswahl');
+    for (const id of ['tzitzi', 'amanirenas', 'askia']) {
+      await lade();
+      const r = await p.evaluate(async id => { startScenario(id); loadGame(S); storyRound(); await new Promise(r => setTimeout(r, 2500)); const R = dynOf(S.player).ruler; return { r: R.n, sex: R.sex, provs: provsOf(S.player).map(i => PROV_DEF[i].id), netto: Math.round(income(S.player).net) }; }, id);
+      check(id + ': Start', r.provs.length > 0 && (id !== 'amanirenas' || r.sex === 'f'), r); await bild('3_' + id + '_a');
+      await p.evaluate(async () => { closeModal(); document.querySelectorAll('#szene .szx,[data-szx]').forEach(x => x.click()); await new Promise(r => setTimeout(r, 1200)); }); await bild('3_' + id + '_b');
+    }
   }
   check('keine Seitenfehler', !fehler.length, fehler.slice(0, 3)); console.log(`${ok.length}/${ok.length + fail.length} bestanden`); await b.close(); process.exit(fail.length ? 1 : 0);
 })();
