@@ -13493,7 +13493,7 @@ const noHunger=pi=>ep()>=1&&(S.prov[pi].b.kornspeicher||0)>0;
 const AUTO_TXT=['Noch nichts. In der Antike kommen alle Waren aus eigenen Betrieben und aus dem Handel.',
  'Provinzen mit Kornspeicher hungern nicht. Neue Provinzen starten mit einem Gutshof.',
  'Kleidung und Geschirr kommen über Markt II oder ein Lagerhaus. Kornspeicher schützen vor Hunger, neue Provinzen starten mit einem Gutshof.',
- 'Dazu Getränke und Werkzeug über ein Lagerhaus oder Markt III. Neue Provinzen starten mit Gutshof, Markt und Straßenstation. Statthalter bauen zwei Bauten je Runde.',
+ 'Dazu Getränke und Werkzeug über ein Lagerhaus oder Markt III. Neue Provinzen starten mit Gutshof, Markt und Straßenstation.',
  'Kleidung, Geschirr, Getränke und Werkzeug über Markt I oder Lagerhaus, Möbel und Glas über Markt II oder Lagerhaus. Von Hand bleiben Schmuck, Bücher, Kolonial- und Fernwaren.'];
 // Startausstattung: Neu gewonnene Provinzen beginnen in späteren Epochen nicht leer
 function epochKit(pi){const P=S.prov[pi],e=ep();if(e<1||!P||P.owner==='frei')return;const put=(k,lv)=>{if((P.b[k]||0)>=lv)return;if(!(P.b[k]>0)&&!BUILDINGS[k].free&&slotsUsed(pi)>=slotsOf(pi))return;P.b[k]=lv;};
@@ -18952,9 +18952,9 @@ function takeReform(f,e,id){const R=(REFORMS[e]||[]).find(r=>r.id===id);if(!R)re
 // Was der Kapiteltext je Epoche sagt
 const EP_INTRO={
  1:['Völker sind in Bewegung: Grenzen zu halten ist jetzt wichtiger als Prunk.','Kornspeicher puffern schlechte Ernten, Grenzbefestigungen bremsen Plünderer.','Antike Bauten wirken schwächer, bis du sie umbaust.'],
- 2:['Burgen, Lehen und die Kirche prägen die Zeit.','Jede größere Siedlung wählt Burg oder Stadt, Statthalter nehmen dir Bauarbeit ab.','Alte Bauten wirken schwächer, bis du sie umbaust.'],
- 3:['Geld entscheidet Kriege: Kredite, Handelskompanien und Börse kommen dazu.','Statthalter bauen jetzt zwei Bauten je Runde.','Feuerwaffen machen alte Truppen schwach. Modernisiere sie in der Schonfrist.'],
- 4:['Massenheere und Nationen bestimmen die Zeit.','Fabriken und Chausseen tragen die Wirtschaft, Statthalter bauen weiter selbst.','Truppen ohne neue Ausrüstung verlieren gegen Linieninfanterie und Geschütze.']};
+ 2:['Burgen, Lehen und die Kirche prägen die Zeit.','Jede größere Siedlung wählt: Burg oder Stadt.','Alte Bauten wirken schwächer, bis du sie umbaust.'],
+ 3:['Geld entscheidet Kriege: Kredite, Handelskompanien und Börse kommen dazu.','Häfen und Handelspartner bringen Kolonialwaren und Gold.','Feuerwaffen machen alte Truppen schwach. Modernisiere sie in der Schonfrist.'],
+ 4:['Massenheere und Nationen bestimmen die Zeit.','Fabriken und Chausseen tragen die Wirtschaft.','Truppen ohne neue Ausrüstung verlieren gegen Linieninfanterie und Geschütze.']};
 // Vorbote und Ausrufen
 function epochState(){if(!S||ep()>=EPOCHS.length-1||scenNoEpoch())return null;const I=epochInfo(),al=PLAYABLE.filter(alive),nh=al.filter(f=>hasWende(f,I.e)).length,need=Math.ceil(al.length/2);
   const cap=yearCapHit(),last=Math.min(I.max,cap&&S.epCapT!=null?S.epCapT+3:I.max);return{I,nh,need,cap,last,cond:(S.turn>=I.min&&(I.wende||nh>=need))||cap,near:S.turn>=I.min-5||S.year>=EPOCHS[I.e+1].year-EPOCHS[I.e].ypt*6,next:EPOCHS[I.e+1]};}
@@ -34771,7 +34771,7 @@ const AREA_HELP={
     trans:'Wie gut Waren durchs Reich kommen. Straßen und Häfen senken den Transportverlust.',
     komp:'Handelskompanien für Übersee: Gewinne, Risiken und Ausbau.'},
   hof:{hof:'Ämter bringen dauerhafte Boni. Ernennen kostet einmalig Gold, danach ein Gehalt. Neue Kandidaten bewerben sich alle acht Runden.',
-    gov:'Statthalter verwalten ganze Regionen, bauen selbst und berichten alle paar Runden. Achte auf ihre Treue.',
+    gov:'Statthalter verwalten ganze Regionen und berichten alle paar Runden. Achte auf ihre Treue.',
     pol:'Die Stände deines Reichs mit ihrer Stimmung. Geschenke und Zugeständnisse halten sie zufrieden.',
     fam:'Dein Herrscherhaus: Erbe, Erziehung, Heirat, Adoption und das Hausgesetz. Der Stammbaum zeigt Verwandte, auch in anderen Häusern.',
     gen:'Alle Feldherren mit Stufe und Eigenschaften. Antippen springt zum Heer.',

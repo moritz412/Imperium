@@ -1,0 +1,1 @@
+[{"n": "rom", "c": "node -r ./cloud.js fenster_bild.js rom 50 1"}]
