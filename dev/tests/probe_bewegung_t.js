@@ -12,7 +12,8 @@ const srv = http.createServer((q, a) => fs.readFile(path.join(W, decodeURICompon
   if (teil === 'A') {
     const zeiten = { 1: [.5, .8, 1.3, 2.4], 2: [.72, 1.12, 1.3, 2.4], 3: [.64, .9, 1.28, 2.4], 4: [.7, 1.3, 2.02, 3.3], 5: [.9, .98, 1.3, 2.4], 6: [.62, .76, 1.14, 1.3] };
     for (let n = 1; n <= 6; n++) { await auf(`szene=A&p=${n}&modus=beide&t=0&ohne=1`); for (const [i, t] of zeiten[n].entries()) await foto(`A_p${n}_${i}`, t); }
-    for (const n of [1, 4]) { await auf(`szene=A&p=${n}&modus=neu&t=0&ohne=1`); await p.setViewportSize({ width: 560, height: 460 }); for (let i = 0; i < 16; i++) await foto(`Folge_p${n}_${String(i).padStart(2, '0')}`, .2 + i * .1, { dist: 7.5 }); await p.setViewportSize({ width: 1400, height: 640 }); }
+    await auf('szene=A&p=5&modus=beide&t=0&ohne=1'); for (const [i, t] of [.66, .98, 1.3].entries()) await foto(`A_spiel_${i}`, t, { dist: 13, hoch: .62, yaw: .9 });
+    for (const n of [1, 2, 3, 4, 5]) { await auf(`szene=A&p=${n}&modus=neu&t=0&ohne=1`); await p.setViewportSize({ width: 560, height: 460 }); for (let i = 0; i < 16; i++) await foto(`Folge_p${n}_${String(i).padStart(2, '0')}`, [.2, .9, .8, .4, .3][n - 1] + i * .12, { dist: 7.5 }); await p.setViewportSize({ width: 1400, height: 640 }); }
   } else if (teil === 'B') {
     await auf('szene=B&modus=beide&t=0&ohne=1'); for (const t of [3, 6, 11]) await foto(`B_${t}`, t);
     await auf('szene=B&modus=neu&t=0&ohne=1'); for (const t of [4, 9.5]) await foto(`B_neu_${t}`.replace('.', '_'), t, { dist: 9.5, yaw: -1.35 });
@@ -25,6 +26,7 @@ const srv = http.createServer((q, a) => fs.readFile(path.join(W, decodeURICompon
     console.log('Werte', JSON.stringify(await p.evaluate(() => window.probe.werte())));
     await auf('szene=C&modus=neu&t=1&ohne=1'); await foto('C_neu', 1, { dist: 26 });
     for (const [n, x] of [['legion', -7.4], ['kelt', 0], ['aufgebot', 7.4]]) { await auf(`szene=C&modus=neu&t=1&ohne=1&cx=${x}`); await foto(`C_${n}`, 1, { dist: 9.5 }); await auf(`szene=C&modus=alt&t=1&ohne=1&cx=${x}`); await foto(`C_${n}_alt`, 1, { dist: 9.5 }); await auf(`szene=C&modus=beide&t=1&ohne=1&cx=${x}&ch=1.55`); await foto(`C_${n}_gesichter`, 1, { dist: 4.2 }); }
+    for (const [n, x] of [['legion', -7.4], ['kelt', 0], ['aufgebot', 7.4]]) { await auf(`szene=C&modus=neu&t=1&ohne=1&cx=${x}&ch=1.6`); await foto(`C_${n}_gross`, 1, { dist: 2.3 }); await foto(`C_${n}_schraeg`, 1, { dist: 2.3, yaw: .7 }); }
     await p.setViewportSize({ width: 1180, height: 820 }); await auf('szene=A&p=2&modus=beide'); await p.waitForTimeout(2500); await p.screenshot({ path: '/tmp/bild_oberflaeche.png' });
   }
   console.log('Seitenfehler', fehler); await b.close(); srv.close();

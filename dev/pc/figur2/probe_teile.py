@@ -48,15 +48,9 @@ def messer(f, lang, breit, form, **k): T.klinge(f, f.Gr[0], f.d['A_schwert'], X.
 def baue_kelt(f, b):
     def bas():
         f.ton = 'hell'; f.haut([('armR', lambda P, W_: (P[:, 0] < -.235) & (P[:, 2] > .8), 750, 1.), ('armL', lambda P, W_: (P[:, 0] > .235) & (P[:, 2] > .8), 700, .9)], ton='hell', bart=.3, haarf=X.BRAUN, alter=.4)
-        P, F = f.augen; v = F[(P[F][:, :, 1] < f.G['auge'][1] + .013).all(1)]; P, F = N.aufraeumen(P, v); f.teil('auge', (P, F), N.dezimiere(P, F, 40), lambda p, n: L.auge(p, f.G), gew=f.starr('Head'), dichte=1.6)
+        pass
         T.hose(f, (.40, .32, .20), (.24, .28, .19)); T.schuhe(f, 'bund', .11, (.33, .22, .13))
     b.basis(bas)
-    for i, (ton, bart, alter) in enumerate((('hell', .25, .15), ('hell', .7, .5), ('hell', .55, 1.), ('oliv', .9, .8))): b.modul('kopf', 'k%d' % i, lambda: kopf(f, i + 1, ton, bart, alter))
-    b.modul('haar', 'lang', lambda: T.haarschopf(f, NEUTRAL, .09, voll=.024, strubbel=1.8))
-    b.modul('haar', 'kurz', lambda: T.haarschopf(f, NEUTRAL, .0, voll=.014, strubbel=1.2))
-    b.modul('haar', 'kalk', lambda: T.haarschopf(f, NEUTRAL, .03, voll=.034, strubbel=3.2))
-    b.modul('bart', 'schnauz', lambda: X.schnurrbart(f, NEUTRAL))
-    b.modul('bart', 'voll', lambda: (vollbart(f, .008, .018), X.schnurrbart(f, NEUTRAL)))
     b.modul('helm', 'eisen', lambda: T.helm_haube(f, 'eisen', spitz=.88, top=1.80, knauf=.04, nackenschutz=.05, stirnband=True))
     b.modul('helm', 'bronze', lambda: T.helm_haube(f, 'bronze', spitz=.72, top=1.83, knauf=.02, nackenschutz=.03))
     b.modul('helm', 'filz', lambda: X.filz(f))
@@ -75,13 +69,9 @@ def baue_kelt(f, b):
 def baue_aufgebot(f, b):
     def bas():
         f.ton = 'hell'; f.haut([('armR', lambda P, W_: (P[:, 0] < -.44) & (P[:, 2] > .8), 500, 1.), ('armL', lambda P, W_: (P[:, 0] > .44) & (P[:, 2] > .8), 450, .9)], ton='hell', bart=.3, haarf=X.BRAUN, alter=.4)
-        P, F = f.augen; v = F[(P[F][:, :, 1] < f.G['auge'][1] + .013).all(1)]; P, F = N.aufraeumen(P, v); f.teil('auge', (P, F), N.dezimiere(P, F, 40), lambda p, n: L.auge(p, f.G), gew=f.starr('Head'), dichte=1.6)
+        pass
         T.hose(f, (.40, .34, .24), None, wickel=True); T.schuhe(f, 'bund', .11)
     b.basis(bas)
-    for i, (ton, bart, alter) in enumerate((('hell', .22, .1), ('hell', .6, .5), ('hell', .9, 1.), ('oliv', .5, .7))): b.modul('kopf', 'k%d' % i, lambda: kopf(f, i + 11, ton, bart, alter))
-    b.modul('haar', 'lang', lambda: T.haarschopf(f, NEUTRAL, .05, voll=.018, strubbel=1.5))
-    b.modul('haar', 'kurz', lambda: T.haarschopf(f, NEUTRAL, .0, voll=.013, strubbel=1.0))
-    b.modul('bart', 'voll', lambda: (vollbart(f, .008, .022), X.schnurrbart(f, NEUTRAL)))
     b.modul('helm', 'eisenhut', lambda: X.eisenhut(f))
     b.modul('helm', 'nasal', lambda: T.helm_haube(f, 'eisen', spitz=.66, top=1.86, knauf=0, wangen=False, nasal=True, nackenschutz=0, off=.026))
     b.modul('helm', 'filz', lambda: X.filz(f))
@@ -103,11 +93,9 @@ def baue_aufgebot(f, b):
 def baue_legion(f, b):
     def bas():
         f.ton = 'hell'; f.haut([('armR', lambda P, W_: (P[:, 0] < -.24) & (P[:, 2] > .8), 750, 1.), ('armL', lambda P, W_: (P[:, 0] > .24) & (P[:, 2] > .8), 700, .9), ('bein', lambda P, W_: (P[:, 2] < .585) & (P[:, 2] > .09) & (np.abs(P[:, 0]) < .4), 450, .8)], ton='hell', bart=.3, haarf=X.BRAUN, alter=.4)
-        P, F = f.augen; v = F[(P[F][:, :, 1] < f.G['auge'][1] + .013).all(1)]; P, F = N.aufraeumen(P, v); f.teil('auge', (P, F), N.dezimiere(P, F, 40), lambda p, n: L.auge(p, f.G), gew=f.starr('Head'), dichte=1.6)
+        pass
         X.tunika(f, .54, tief=600); T.kettenhemd(f, .72, .52, tief=700); T.guertel(f, ab=.026, platten=14, cingulum=True); T.schuhe(f); T.scheide(f, gurt=False)
     b.basis(bas)
-    for i, (ton, bart, alter) in enumerate((('hell', .22, .1), ('oliv', .3, .5), ('hell', .6, 1.), ('oliv', .75, .7), ('dunkel', .5, .5))): b.modul('kopf', 'k%d' % i, lambda: kopf(f, i + 21, ton if ton in L.HAUT else 'oliv', bart, alter))
-    b.modul('haar', 'kurz', lambda: T.haarschopf(f, NEUTRAL, .0, voll=.011, strubbel=.8))
     b.modul('helm', 'haube', lambda: T.helm_haube(f, 'bronze', spitz=.86, top=1.795, knauf=.03, nackenschutz=.055, braue=True))
     b.modul('helm', 'feder', lambda: T.helm_montefortino(f, schmuck='schweif', farbe=(.42, .09, .06)))
     b.modul('helm', 'eisen', lambda: T.helm_haube(f, 'eisen', spitz=.95, top=1.79, knauf=.035, nackenschutz=.05, stirnband=True))
