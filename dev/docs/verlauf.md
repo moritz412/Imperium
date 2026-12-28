@@ -763,3 +763,8 @@ Tests: kz_t 6/6, smoke, welt_t 7/7, wesen_t 21/21, leiste_t 13/13, tisch_t 12/12
 - Dauerlauf 9 Saaten paarweise (150 Schritte): Fenster je Runde 1,81 → 1,72, Ordnung 7,4 → 7,7, Provinzen 11,2 → 9,4 (Streuung groß, Wirkung weder belegt noch ausgeschlossen).
 - Tests: personen 2 × 32/32, smoke 4/4, welt 7/7, bote 7/7, wende 27/27, staende 24/24. Echtes iPad nicht getestet.
 - Gemessen (`start_mess.js`): Schlachtkern auslagern verkürzt den Start **nicht** (52,3 gegen 52,4 s bei vierfach gedrosseltem Cloud-Rechner ohne Grafikkarte). Struktur Schritt 2 entfällt. Auffällig: fast die ganze Zeit ist Rechenzeit der Skripte beim Start, dort lohnt Suchen.
+
+## v472 (28.12.) Schnellerer Start, Probe Bewegung
+- Start: ein Verlauf je Farbe in `vegGround` statt eines je Baum, Gitterwerte in `vnoise` gemerkt. Kartenbilder und Höhenraster nach Prüfsumme gleich. Karte bereit in der Cloud 30,6 → 26 bis 27 s (Rechner ohne Grafikkarte, streut stark). Werkzeug `start_profil.js`.
+- `proto/probe_bewegung.html`: Zweikampf, Gefüge, gemischte Trupps, Heute gegen Neu. Noch nicht im Spiel.
+- Tests: smoke 4/4, welt 7/7, Probe ohne Seitenfehler. Echtes iPad nicht getestet.
