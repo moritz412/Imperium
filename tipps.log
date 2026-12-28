@@ -1,0 +1,30 @@
+PASS ipad Erster Hinweis erscheint von selbst, ≤14 Wörter, verdeckt nichts  {"da":true,"t":"Wähle eine Forschung: Sie bringt neue Truppen, Bauten und Waren.","w":10,"r":[385,746,424,84],"in":true,"weg":[],"k":"res","gl":1,"ring":false}
+PASS ipad Bild 1: Hinweis sichtbar und obenauf  {"vor":{"o":"1","oben":true,"t":"P"},"nach":true}
+PASS ipad zeigt auf eine Stelle  {"da":true,"t":"Wähle eine Forschung: Sie bringt neue Truppen, Bauten und Waren.","w":10,"r":[385,746,424,84],"in":true,"weg":[],"k":"res","gl":1,"ring":false}
+PASS ipad Bild im Hinweis lädt  [true]
+PASS ipad Gleiche Runde: kein zweiter Hinweis  {"k":"res","neu":null,"n":1}
+PASS ipad Nächste Runden: andere Hinweise, nie doppelt  ["res","viertel","angriff"]
+PASS ipad Alle Auslöser laufen ohne Fehler  []
+PASS ipad Auslöser schlagen an: res, viertel, angriff, belagern, ziel, krise, ware, veralt, wahrz, dip, hort  {"res":"Wähle eine Forschung: Sie bringt neue Truppen, Bauten und Waren.","viertel":"Roma hat Platz: Ein Viertel gibt der Stadt ihre Stärke.","angriff":"Heer antippen, dann Nachbarort: Freie Orte bringen früh Steuern und Rekruten.","belagern":"Belagerung: Warte auf Leitern und Rammbock, sofortiges Stürmen kostet Männer.","dip":"Reiche vergessen nichts: Krieg ohne Grund schadet deinem Ruf lange.","ziel":"Kriegsziel erreicht: Biete Frieden an, bevor der Krieg dich auszehrt.","krise":"Eine Krise naht: Rüste jetzt, sonst trifft sie dich unvorbereitet.","ware":"Deinen Siedlungen fehlt Ware: Ohne sie wachsen sie kaum.","veralt":"Viertel in Roma veraltet: Erneuere es, sonst verliert es Wirkung.","wahrz":"Wahrzeichen möglich: Es prägt Roma für immer.","hort":"Übervolle Schatzkammer kostet Verwahrung: Gib Gold für Bauten oder Truppen aus."}
+PASS ipad Jeder Kampagnen-Hinweis genau einmal, gemerkt  {"n":28,"u":28,"soll":28,"gemerkt":28}
+PASS ipad Über Runde 30: nur noch neue Systeme  {"erf":1,"res":false,"ambi":true,"sicht":true,"auf":false}
+PASS ipad Mit offener Provinz kein Knopf verdeckt  {"da":true,"t":"Wähle eine Forschung: Sie bringt neue Truppen, Bauten und Waren.","w":10,"r":[385,586,424,84],"in":true,"weg":[],"k":"res","gl":0,"ring":false}
+PASS ipad Bild 2_provinz: Hinweis sichtbar und obenauf  {"vor":{"o":"1","oben":true,"t":"P"},"nach":true}
+PASS ipad Antippen räumt ihn weg  
+PASS ipad Verschwindet nach Ablauf der Zeit  [true,false]
+PASS ipad „Keine Hinweise mehr“ schaltet ab  {"off":true,"da":false}
+PASS ipad Schalter „Hinweise“ steht auf aus  {"da":true,"an":false,"t":"Hinweise\nKurz erklärt, wenn etwas zum ersten Mal wichtig wird.\nAn"}
+PASS ipad Schalter wieder an  false
+PASS ipad Schlacht: Aufstell-Hinweis, verdeckt nichts  {"da":true,"t":"Stell Fußvolk nach vorn, Schützen dahinter, Reiter schützen die Flügel.","w":10,"r":[385,586,424,84],"in":true,"weg":[],"k":"s_auf","gl":1,"ring":false}
+PASS ipad Schlacht: Aufstellen  {"da":true,"t":"Stell Fußvolk nach vorn, Schützen dahinter, Reiter schützen die Flügel.","w":10,"r":[385,586,424,84],"in":true,"weg":[],"k":"s_auf","gl":1,"ring":false}
+PASS ipad Schlacht: erst wenn der Ladeschirm weg ist  
+PASS ipad Bild 4_schlacht: Hinweis sichtbar und obenauf  {"vor":{"o":"1","oben":true,"t":"P"},"nach":true}
+PASS ipad Schlacht: keine zwei in 45 s  null
+PASS ipad Schlacht: Flanke  {"k":"s_flanke","t":"Angriff in die Flanke: Dreh den Trupp oder schick Hilfe.","phase":"schlacht"}
+PASS ipad Schlacht läuft: verdeckt nichts  {"da":true,"t":"Angriff in die Flanke: Dreh den Trupp oder schick Hilfe.","w":10,"r":[385,586,424,84],"in":true,"weg":[],"k":"s_flanke","gl":0,"ring":true}
+PASS ipad Bild 5_flanke: Hinweis sichtbar und obenauf  {"vor":{"o":"1","oben":true,"t":"P"},"nach":true}
+PASS ipad Schlacht: alle Auslöser (Aufstellen, Leitern, Feuer, Kessel, Flanke, Deckung, Rückzug, Sicht)  {"s_auf":"Stell Fußvolk nach vorn, Schützen dahinter, Reiter schützen die Flügel.","s_leiter":"Mauer antippen: Leitern klettern, nur der Rammbock bricht das Tor.","s_feuer":"Feuer! Halte Abstand: Der Wind treibt es, Rauch blendet Schützen.","s_kessel":"Dein Trupp ist eingekesselt: Brich den Ring von außen auf.","s_flanke":"Reiter frei: Fall dem Gegner in die Flanke, das bricht Mut.","s_deck":"Beschuss! Im Wald treffen Pfeile und Kugeln viel seltener.","s_rueck":"Die Lage kippt: Rückzug rettet, was vom Heer noch steht.","s_sicht":"Keine freie Sicht: Schützen vor die Reihe oder auf Höhen stellen."}
+PASS ipad Schlacht: Schalter aus, kein Hinweis  null
+PASS ipad keine Fehler  []
+28/28
+ENDE 0 nach 181 s

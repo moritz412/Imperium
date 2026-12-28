@@ -1,0 +1,27 @@
+LAUF hastings {"sieg":true,"eig":11,"feind":18,"med":3,"t":187,"ph":"ende"}
+LAUF hastings {"sieg":true,"eig":18,"feind":23,"med":3,"t":224,"ph":"ende"}
+LAUF hastings {"sieg":true,"eig":11,"feind":16,"med":3,"t":167,"ph":"ende"}
+LAUF hastings {"sieg":true,"eig":33,"feind":32,"med":2,"t":256,"ph":"ende"}
+LAUF hastings {"sieg":true,"eig":61,"feind":37,"med":1,"t":447,"ph":"ende"}
+MESS hastings feld Siege 5/5 eigene 11/18/11/33/61 feind 18/23/16/32/37 s 187/224/167/256/447
+LAUF panipat {"sieg":true,"eig":10,"feind":55,"med":3,"t":144,"ph":"ende"}
+LAUF panipat {"sieg":true,"eig":20,"feind":51,"med":3,"t":111,"ph":"ende"}
+LAUF panipat {"sieg":true,"eig":18,"feind":67,"med":3,"t":159,"ph":"ende"}
+LAUF panipat {"sieg":true,"eig":15,"feind":73,"med":3,"t":203,"ph":"ende"}
+LAUF panipat {"sieg":true,"eig":10,"feind":38,"med":3,"t":102,"ph":"ende"}
+MESS panipat feld Siege 5/5 eigene 10/20/18/15/10 feind 55/51/67/73/38 s 144/111/159/203/102
+LAUF nagashino {"sieg":false,"eig":0,"feind":30,"med":0,"t":371,"ph":"ende"}
+LAUF nagashino {"sieg":true,"eig":30,"feind":46,"med":2,"t":272,"ph":"ende"}
+LAUF nagashino {"sieg":true,"eig":47,"feind":59,"med":1,"t":307,"ph":"ende"}
+LAUF nagashino {"sieg":false,"eig":0,"feind":49,"med":0,"t":328,"ph":"ende"}
+LAUF nagashino {"sieg":false,"eig":0,"feind":16,"med":0,"t":192,"ph":"ende"}
+MESS nagashino feld Siege 2/5 eigene 0/30/47/0/0 feind 30/46/59/49/16 s 371/272/307/328/192
+LAUF tondibi {"sieg":true,"eig":23,"feind":75,"med":3,"t":258,"ph":"ende"}
+LAUF tondibi {"sieg":true,"eig":16,"feind":73,"med":3,"t":194,"ph":"ende"}
+LAUF tondibi {"sieg":true,"eig":30,"feind":66,"med":3,"t":288,"ph":"ende"}
+LAUF tondibi {"sieg":true,"eig":21,"feind":76,"med":3,"t":214,"ph":"ende"}
+LAUF tondibi {"sieg":true,"eig":19,"feind":68,"med":3,"t":244,"ph":"ende"}
+MESS tondibi feld Siege 5/5 eigene 23/16/30/21/19 feind 75/73/66/76/68 s 258/194/288/214/244
+PASS keine Seitenfehler  []
+REIHE 1/1
+ENDE 0 nach 827 s
