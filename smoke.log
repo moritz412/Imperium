@@ -1,0 +1,16 @@
+PASS Spiel rom 2 Runden + Fenster  ok T3
+PASS Spiel qin 2 Runden + Fenster  ok T3
+PASS Startwelt Epoche 2 + 1 Runde  ok 939
+PASS Keine Seiten-/Konsolenfehler
+SMOKE 4/4 in 93 s
+[{"i":0,"n":"Krieger I","fern":false,"reit":false,"art":false,"f":[]},{"i":1,"n":"Miliz","fern":false,"reit":false,"art":false,"f":[]},{"i":2,"n":"Krieger II","fern":false,"reit":false,"art":false,"f":[]},{"i":3,"n":"Schwertkämpfer","fern":false,"reit":false,"art":false,"f":[]},{"i":4,"n":"Plänkler","fern":true,"reit":false,"art":false,"f":[]},{"i":5,"n":"Adlige Reiter","fern":false,"reit":true,"art":false,"f":["keil"]}]
+PASS Nahkampfreiter haben den Keil  [["Adlige Reiter",["keil"]]]
+PASS Aufstellung: Truppe steht sofort am neuen Platz  {"a":[-10.008048665523528,-63.398165225982666],"s":[60,-60],"m":[59.99688166189495,-60.01216197880397],"d":0.012555387726610457}
+PASS Aufstellung hinter der Stadt möglich  [1.010531650165659e-14,142,0.05442977619533047,141.9932877162472]
+PASS Rammbock, Leitern und Schützen vorher zugeteilt  {"tor":true,"leiter":true,"fern":true,"art":null,"p":[["Krieger I",-119,60,true],["Miliz",-106,112,true],["Plänkler",-114,118,true]]}
+PASS Rammbock höchstens 0,8 m/s, Leiterträger höchstens 1,15 m/s  [[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42]]
+PASS Schützen holen keine Leitern  {"wA":false,"mun":181,"schiess":true,"atk":-1}
+ZEITEN Tor/Leiter ab Beginn (s) {"v":[[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42]],"tor":55,"leiter":40,"schuetze":{"wA":false,"mun":181,"schiess":true,"atk":-1},"torhp":[0,144],"st":["flieht",11,"steht",40]}
+PASS keine Fehler  []
+7/7
+ENDE 0 nach 167 s
