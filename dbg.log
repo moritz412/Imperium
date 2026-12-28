@@ -1,0 +1,17 @@
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.evaluate: ReferenceError: q is not defined
+    at blutFleck (http://localhost:8772/dev/proto/schlacht_spiel.html?g=mittel&saat=5&gel=plain:3630:97)
+    at sterbeDir (http://localhost:8772/dev/proto/schlacht_spiel.html?g=mittel&saat=5&gel=plain:4420:150)
+    at Object.stirb (http://localhost:8772/dev/proto/schlacht_spiel.html?g=mittel&saat=5&gel=plain:9896:13)
+    at eval (eval at evaluate (:290:30), <anonymous>:1:189)
+    at Int16Array.forEach (<anonymous>)
+    at eval (eval at evaluate (:290:30), <anonymous>:1:145)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /home/runner/work/Imperium/Imperium/dev/tests/ru_dbg.js:5:19
+
+Node.js v22.23.5
+ENDE 1 nach 16 s
