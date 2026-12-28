@@ -21,7 +21,7 @@ await p.evaluate(()=>{
    if(pick&&E.id!=='scen_end'&&E.id!=='st_end'){const o=E.opts.find(o=>!o.cost||o.cost()<=S.fac[S.player].gold)||E.opts[E.opts.length-1];try{if(o.cost)S.fac[S.player].gold-=o.cost();o.fx&&o.fx(S.player,q.ctx);}catch(e){console.warn('FX '+E.id+' '+e.message);}}}return out;};
 });
 const all=await p.evaluate(()=>Object.keys(SCEN)),ids=process.env.IDS?process.env.IDS.split(','):all;
-ok('34 Kampagnen vorhanden',all.length===34,all.length);
+ok('35 Kampagnen vorhanden',all.length===35,all.length);
 for(const id of ids){const e0=errs.length;
  try{
   const st=await p.evaluate(id=>{const D=SCEN[id],bad=[];startScenario(id);storyRound();window.SNAP=JSON.stringify(S);

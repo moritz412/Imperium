@@ -19021,6 +19021,58 @@ kampZiel('naresuan','Akt III · Die säumigen Feldherren','Akt III · Zwei Front
  'Birma kann nach jeder Regenzeit wiederkommen, und im Osten wartet Kambodscha. Bevor Naresuan gegen Lovek zieht, müssen Norden und Hauptstadt gedeckt sein.',
  {cond:'heere',orte:[['sukhothai'],['ayutthaya']],txt:'Je ein Heer in Sukhothai und in Ayutthaya.'},{gold:300});
 
+/* ===================== Geschichten Amerika und Afrika: Tzitzipandácuare, Amanirenas, Askia Muhammad (Schalter GESCH_AAM) ===================== */
+const GESCH_AAM=true;
+if(GESCH_AAM){
+Object.assign(SC_LEG,{
+  tzitzi:{h:'Tzitzipandácuare',cul:['indigen'],tr:['taktiker','standhaft'],r:{n:'Kupferäxte vom See',d:'Angriff aller Heere +3 %',k:'atk',v:0.03}}});
+const aamSpawn=(f,id,u,gen)=>{const i=PI[id];if(i!=null)scenArmy(f,i,u,gen);try{refreshOwnership();}catch(e){}};
+const aamWahl=(t,txt,frage,flag,a,b,img)=>({t,img,txt,vo:txt,g:{cond:'choice',flag:'k_'+flag,txt:frage},rew:{gold:0},choice:[a,b]});
+Object.assign(SCEN,{
+ tzitzi:{n:'Herren des Sees',sub:'Tzitzipandácuare und die Purépecha',ruler:'Tzitzipandácuare',ep:3,year:1454,ypt:0.4,slot:'tarasken',people:'tarasken',cul:'indigen',turns:64,img:'am_tribut',startGold:450,
+  desc:'1454. Am See von Pátzcuaro teilen sich drei Städte die Herrschaft, die einst Tariácuri begründet hat. Tzitzipandácuare will sie unter einem Herrn vereinen. Jenseits der Berge im Osten wächst der Dreibund.',
+  win:'Die Purépecha blieben, was kein anderes Volk in der Nachbarschaft der Mexica war: unbesiegt von ihnen. Ihre Grenzfesten hielten, ihre Schmiede gossen Kupfer und Bronze. Erst eine Generation nach dem Fall Tenochtitlans verloren sie ihre Selbstständigkeit an die Spanier. Ihre Sprache wird in Michoacán bis heute gesprochen.',
+  lose:'Die Städte am See gehen wieder eigene Wege. Wer allein steht, zahlt bald Tribut an das Hochtal.',
+  feats:['Die drei Städte am See','Kupfer und Bronze','Der Sieg bei Taximaroa'],
+  own:{tarasken:['michoacan'],azteken:['tenochtitlan'],samniten:['oaxaca'],tarent:['veracruz']},free:['zacatecas'],
+  peopleOf:{tarasken:'tarasken',azteken:'azteken',samniten:'mixteken',tarent:'totonaken'},
+  armies:[{f:'tarasken',p:'michoacan',hero:'Tzitzipandácuare',u:[['missile','tarbog'],['missile','tarbog'],['spear'],['spear'],['sword','jaguar'],['sword']]},
+   {f:'tarasken',p:'michoacan',gen:'Zuangua',u:[['missile','tarbog'],['spear'],['sword']]},
+   {f:'azteken',p:'tenochtitlan',gen:'Moctezuma Ilhuicamina',u:[['sword','jaguar'],['spear'],['spear'],['missile']]},
+   {f:'samniten',p:'oaxaca',u:[['spear'],['missile']]},{f:'tarent',p:'veracruz',u:[['spear'],['missile']]}],
+  allies:[],wars:[],cap:'michoacan',
+  reveal:['neuspanien'],
+  names:{michoacan:['Michoacán','Tzintzuntzan'],zacatecas:['Chichimekenland','Zacatecas'],tenochtitlan:['Anáhuac','Tenochtitlan']},
+  chapter:{t:'Herren des Sees: Tzitzipandácuare und die Purépecha',img:'am_tribut',txt:'Am See von Pátzcuaro, um 1454. Die Alten erzählen von Tariácuri, der aus Jägern und Fischern ein Herrscherhaus machte und die Macht auf drei Städte verteilte: Pátzcuaro, Ihuatzio und Tzintzuntzan. Jetzt regiert in Tzintzuntzan sein Nachfahr Tzitzipandácuare. Er ist der Irecha, und er will, dass es nur einen Irecha gibt.',steps:[
+   {t:'Akt I · Das Feuer des Curicaueri',txt:'Curicaueri, der Gott des Feuers, hat den Vorfahren das Land versprochen. Solange sein Holz brennt, gehört es ihnen. Errichte in Tzintzuntzan die großen Plattformen, die Yácatas: Baue den Tempel auf Stufe II.',g:{cond:'bau',k:['temple'],lv:2,p:'michoacan',txt:'Tempel II in Tzintzuntzan.'},rew:{gold:200,order:1}},
+   aamWahl('Akt I · Drei Städte, ein Herr','Die Herren von Pátzcuaro und Ihuatzio sind Verwandte. Sie erinnern daran, dass Tariácuri die Macht geteilt hat. Tzitzipandácuare kann Tribut und Heeresfolge in Tzintzuntzan bündeln oder den Vettern ihre Würde lassen.','Über die drei Städte entscheiden.','tz_sitz',
+     {l:'Alles nach Tzintzuntzan',d:'Steuern +12 % für 40 Runden, Ordnung −1 für 10 Runden',act:'tz_sitz'},{l:'Den Vettern ihre Würde lassen',d:'Ordnung +2 für 30 Runden',act:'tz_rat'}),
+   {t:'Akt II · Der Norden',txt:'Nördlich des Sees beginnt das Land der Jäger, die die Nahua Chichimeken nennen. Auch die Vorfahren der Herren vom See rühmen sich dieser Herkunft. Wer die Wege dort hält, sichert Obsidian, Häute und Krieger. Nimm Zacatecas.',g:{hold:['zacatecas']},rew:{gold:300}},
+   {t:'Akt II · Kupfer und Bronze',txt:'Die Schmiede vom See gießen Kupfer und Bronze zu Äxten, Nadeln, Zangen und Schellen, wie es kaum ein anderes Volk in Mittelamerika versteht. Gib dem Handwerk einen Ort: Baue in Tzintzuntzan einen Markt oder ein Lagerhaus auf Stufe II.',g:{cond:'bau',k:['market','lagerhaus'],lv:2,p:'michoacan',txt:'Markt oder Lagerhaus II in Tzintzuntzan.'},rew:{gold:250,tax:0.05}},
+   {t:'Akt III · Die Grenze im Osten',txt:'Kaufleute berichten, dass in Tenochtitlan ein neuer Herrscher die Krieger mustert. Entlang der östlichen Grenze lässt der Irecha Posten und Wälle anlegen. Baue Mauern in Tzintzuntzan.',g:{build:['walls',1,'michoacan']},rew:{gold:200}},
+   {t:'Akt III · Taximaroa',img:'am_blumenkrieg',txt:'1479 zieht Axayácatl mit dem Heer des Dreibunds nach Westen. Bei Taximaroa treffen sie auf die Krieger vom See: auf Bogenschützen, Schleuderer und Männer mit Äxten aus Kupfer. Gewinne 2 Schlachten.',g:{wins:2},rew:{gold:400}},
+   {t:'Akt IV · Die Schatzkammer des Irecha',txt:'Auf den Inseln im See liegen Gold, Silber, Federn und feine Stoffe, der Schatz des Herrschers und seiner Götter. Ein volles Haus ernährt die Grenzfesten. Sammle 1000 Gold.',g:{gold:1000},rew:{gold:0}}],
+   end:{t:'Der Irecha',txt:'Die Krieger des Dreibunds sind geschlagen, nur ein Teil von ihnen kehrt über die Berge zurück. Sie werden die Grenze noch oft versuchen und nicht durchbrechen. Was soll von dieser Herrschaft bleiben?',opts:[
+     {l:'Die Grenzfesten',d:'Garnisonen +20 % für 40 Runden',fx:{gar:0.2}},{l:'Die Werkstätten',d:'Steuern +15 % für 40 Runden',fx:{tax:0.15}},{l:'Das eine Haus am See',d:'Ordnung +2 für 40 Runden',fx:{order:2}}]}},
+  hooks:{5:f=>{SCX.war('azteken',f);aamSpawn('azteken','tenochtitlan',[['sword','jaguar'],['sword','jaguar'],['spear'],['spear'],['missile']],'Axayácatl');addLog('Axayácatl zieht mit dem Heer des Dreibunds nach Westen.',true,'bad');}},
+  gold:f=>SCX.own('zacatecas',f)},
+});
+
+kampW('tz_sitz','tz_sitz',0,(f,m)=>{m('tax',0.12,40,'Alles nach Tzintzuntzan');m('order',-1,10,'Gekränkte Vettern');});
+kampW('tz_rat','tz_sitz',0,(f,m)=>m('order',2,30,'Drei Städte im Einvernehmen'));
+kampEin('tzitzi','Akt II · Der Norden','Akt II · Die Fischer und die Jäger','am_salz',
+ 'Fischer vom See, Bauern und die Nachfahren der Jäger sprechen nicht alle gleich und opfern nicht alle gleich. Der Petámuti, der oberste Priester, erzählt jedes Jahr die Geschichte der Herren vor allem Volk.','Über die Völker am See entscheiden.',
+ [{l:'Eine Geschichte für alle',d:'Ordnung +1 für 40 Runden',act:'tz_eins'},{l:'Die Krieger zuerst ehren',d:'Angriff +8 % für 25 Runden',act:'tz_krieger'}]);
+kampW('tz_eins','tz_eins',0,(f,m)=>m('order',1,40,'Die Rede des Petámuti'));
+kampW('tz_krieger','tz_eins',0,(f,m)=>m('atk',0.08,25,'Geehrte Krieger'));
+kampEin('tzitzi','Akt III · Die Grenze im Osten','Akt III · Flüchtlinge','av_tikal',
+ 'Familien aus dem Osten, die dem Dreibund entkommen sind, bitten um Land an der Grenze. Als Gegenleistung wollen sie dort wachen.','Über die Flüchtlinge entscheiden.',
+ [{l:'Ansiedeln',d:'Ein neues Grenzheer, Ordnung −1 für 10 Runden',act:'tz_auf'},{l:'Weiterschicken',d:'+300 Gold aus den Speichern, die sonst gebraucht würden',act:'tz_ab'}]);
+kampW('tz_auf','tz_auf',0,(f,m)=>{kHeer(f,'michoacan',[['spear'],['spear'],['missile','tarbog']],'Grenzwache');m('order',-1,10,'Neue Nachbarn');});
+kampW('tz_ab','tz_auf',0,f=>{S.fac[f].gold+=300;});
+
+}
+
 // ---- Entscheidungen für Republik, Hannibal und Wikinger: Frage neben der Kette (deren Schrittnummern bleiben)
 function kampNeben(id,bei,t,img,txt,choice){const D=SCEN[id];if(!D.chapter.steps.some(x=>x.t===bei)){console.warn('Schritt fehlt',id,bei);return;}(D.neben=D.neben||{})[bei]={t,img,txt,choice};}
 function kampNebenEv(k){const N=S.scen&&SCEN[S.scen.id].neben,q=N&&N[k];if(!q||S.scen.flags['k_'+q.choice[0].act])return null;
@@ -29848,6 +29900,7 @@ const EMP_PID=new Set(['westrom','ostrom','byzanz','rhomaeer','hrr','habsburg','
 const TITLE_FEM={Fürst:'Fürstin',Herzog:'Herzogin',König:'Königin',Kaiser:'Kaiserin',Großkönig:'Großkönigin',Großfürst:'Großfürstin',Zar:'Zarin',Basileus:'Basilissa',Imperator:'Imperatrix',Sultan:'Sultanin',Khan:'Khatun',Khagan:'Khatun',Großkhan:'Khatun',Qore:'Kandake',Pharao:'Pharaonin',Signore:'Signora',Hochkönig:'Hochkönigin',Emir:'Emira',Despot:'Despotin',Woiwode:'Woiwodin',Großherzog:'Großherzogin',Markgraf:'Markgräfin',Kurfürst:'Kurfürstin',Graf:'Gräfin',Negus:'Nigist','Negus Nagast':'Negiste Negestat',Raja:'Rani',Maharaja:'Maharani',Wang:'Yeowang',Daimyō:'Onna-Daimyō',Vua:'Nữ vương','Hoàng đế':'Nữ hoàng đế'};
 function titleSet(f){const e=ep(),cu=facCul(f),pid=facPid(f),F=S&&S.fac[f],rel=(()=>{try{return facRel(f);}catch(x){return null;}})(),isl=rel==='islam',emp=EMP_PID.has(pid)||!!(F&&F.emp);
   const T=(n,r)=>({n,r});const EUR=['Fürstentum','Herzogtum','Königreich','Großreich'];
+  if(S&&S.scen&&f===S.player){const q={tzitzi:['Irecha','Reich der Purépecha']}[S.scen.id];if(q)return T([q[0],q[0],q[0],q[0]],[q[1],q[1],q[1],q[1]]);}
   // Neue Welt
   if(cu==='indigen'){{const _a=amkTitle(f,pid);if(_a)return T(_a[0],_a[1]);}if(['azteken'].includes(pid))return T(['Tecuhtli','Tlatoani','Tlatoani','Huey Tlatoani'],['Altepetl','Stadtstaat','Königreich','Dreibund']);
     if(pid==='maya')return T(['Batab','Ajaw','Ajaw',"K'uhul Ajaw"],['Batabil','Stadtstaat','Königreich','Großreich']);
@@ -34755,6 +34808,7 @@ const CHRON_TXT={
   kleopatra:'Kleopatra VII. war die letzte Herrscherin der Ptolemäer, einer makedonischen Dynastie, die seit Alexander dem Großen über Ägypten regierte. Sie sprach als Erste ihres Hauses Ägyptisch und verbündete sich nacheinander mit Cäsar und Marcus Antonius.',
   caesar:'Zwischen 58 und 50 v. Chr. unterwarf Gaius Iulius Cäsar ganz Gallien. Bei Alesia schloss er Vercingetorix mit einem doppelten Belagerungsring ein. 49 v. Chr. überschritt er mit seiner Legion den Rubikon und begann den Bürgerkrieg.',
   augustus:'Nach dem Sieg bei Actium 31 v. Chr. wurde Octavian der erste römische Kaiser. Er nannte sich Augustus und behielt die Formen der Republik bei, regierte aber allein. Unter ihm begann eine lange Zeit des inneren Friedens.',
+  tzitzi:'Das Reich der Purépecha in Michoacán war der mächtige westliche Nachbar der Mexica. Um 1479 schlug es das Heer Axayácatls zurück. Die Geschichte folgt dem Herrscher Tzitzipandácuare, gestützt auf die im 16. Jahrhundert aufgezeichnete Relación de Michoacán. Jahreszahlen aus dieser Zeit sind Näherungen.',
   kaleb:'Um 525 setzte König Kaleb von Aksum über das Rote Meer und eroberte Himjar im heutigen Jemen. Aksum prägte eigene Goldmünzen und handelte bis nach Indien. Die äthiopische Kirche verehrt Kaleb als Heiligen.',
   karl:'Karl der Große vereinte im 8. Jahrhundert große Teile Westeuropas im Frankenreich. Am Weihnachtstag des Jahres 800 krönte ihn Papst Leo III. in Rom zum Kaiser. Seine Pfalz in Aachen wurde ein Zentrum von Bildung und Kunst.',
   wikinger:'793 überfielen Nordmänner das Kloster Lindisfarne, für viele der Beginn der Wikingerzeit. Wikinger handelten, plünderten und siedelten von Konstantinopel bis Grönland. Um das Jahr 1000 erreichte Leif Eriksson die Küste Nordamerikas.',
