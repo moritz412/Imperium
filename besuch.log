@@ -1,0 +1,16 @@
+Bild kopf0_Z_mann
+Bild kopf1_Z_matrone
+Bild kopf2_Z_frau
+Bild kopf3_Z_alt
+Bild kopf4_Z_matrone
+Bild kopf5_Z_arbeiter
+Bild kopf6_Z_arbeiter
+Bild kopf7_Z_frau
+Bild kopf8_Z_alt
+Bild kopf9_Z_haendler
+(kein Bild: page.screenshot: Target page, context or browser has been closed)
+Bild drei0
+ABBRUCH page.evaluate: Target page, context or browser has been closed
+    at stell (/home/runner/work/Imperium/Imperium/dev/tests/mensch_bild.js:10:20)
+    at /home/runner/work/Imperium/Imperium/dev/tests/mensch_bild.js:14:93
+ENDE 124 nach 2400 s
