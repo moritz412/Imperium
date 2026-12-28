@@ -1,0 +1,33 @@
+PASS ostasien: Verteidiger, Aufgänge gebaut [4,10,0,23]
+PASS ostasien: Truppe steht auf der Mauer 
+PASS ostasien: Antippen lässt die Truppe oben [602.0357956732753,457.651854951839]
+PASS ostasien: Angriffsbefehl und leerer Köcher holen niemanden herunter [true,true]
+PASS ostasien: Zeichen über freien Abschnitten, groß genug [[1022,395,51.99993896484375]]
+PASS ostasien: Zeichen antippen: Truppe wechselt den Abschnitt [10,9]
+PASS mittelalter: Verteidiger, Aufgänge gebaut [4,9,0,21]
+PASS mittelalter: Truppe steht auf der Mauer 
+PASS mittelalter: Antippen lässt die Truppe oben [602.7328675525697,459.0270462167363]
+PASS mittelalter: Angriffsbefehl und leerer Köcher holen niemanden herunter [true,true]
+PASS mittelalter: Zeichen über freien Abschnitten, groß genug [[1031,378,52]]
+PASS mittelalter: Zeichen antippen: Truppe wechselt den Abschnitt [9,8]
+PASS gerade: Verteidiger, Aufgänge gebaut [4,5,0,6]
+PASS gerade: Truppe steht auf der Mauer 
+PASS gerade: Antippen lässt die Truppe oben [439.09814776445614,190.29134004528342]
+PASS gerade: Angriffsbefehl und leerer Köcher holen niemanden herunter [true,true]
+PASS gerade: Zeichen über freien Abschnitten, groß genug [[1047,390,52]]
+PASS Feld: erster Tipp zeigt nur das Ziel, zweiter schickt los [false,"Noch einmal tippen: Marsch dorthin.",true,false]
+PASS Zweiter Tipp woanders verschiebt nur die Vormerkung [-10,-10,-10]
+PASS Nach 4,5 s ist die Vormerkung erloschen [-10,-10]
+PASS Doppeltipp auf die Karte bringt die Kamera zur Truppe [-1,-2]
+PASS Feind antippen greift sofort an [6,6]
+PASS keine Seitenfehler []
+ALLES OK
+PASS Welt der Epoche 2 läuft  2
+PASS Ausgebaute Burg: Kampf um Höfe und Bergfried  [{"ti":110,"n":"Dobrudscha","sturm":true,"kind":"burg"},{"burg":true,"n":[["Skutatoi I","Skutatoi II","Thematen-Fußvolk I","Toxotai I","Kataphrakten","Thematen-Fußvolk II","Toxotai II","Thematen-Fußvolk III","Leibwache des Basileios Laskaris"],["Garnison I","Garnison II","Lanzenknechte I","Lanzenknechte II","Schwertknechte","Fußschützen"]]}]
+PASS Schlacht endet und wird übernommen  {"ph":"ende","sieg":false,"t":581,"b":null,"ms":0.5,"eig":false,"men":[81,63,87,52,60,87,70,87]}
+PASS Stadt: wie bisher Stadtmauer  [{"ti":110,"n":"Dobrudscha","sturm":true,"kind":"stadt"},{"burg":false,"n":[["Skutatoi I","Skutatoi II","Thematen-Fußvolk I","Toxotai I","Kataphrakten","Thematen-Fußvolk II","Toxotai II","Thematen-Fußvolk III","Leibwache des Basileios Laskaris"],["Garnison I","Garnison II","Lanzenknechte I","Lanzenknechte II","Schwertknechte","Die Standhaften von Constanța"]]}]
+PASS Schlacht endet und wird übernommen  {"ph":"ende","sieg":true,"t":256,"ms":0.8,"eig":true,"men":[120,120,120,55,99,97,105]}
+PASS Zwei Runden ohne Fehler  0
+PASS keine Fehler  []
+7/7
+ENDE 0 nach 484 s
