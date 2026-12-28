@@ -1,0 +1,1 @@
+[{"n": "arten", "c": "cd .. && node tools/sync_schlacht.js && cd tests && node -r ./cloud.js burgarten_t.js"}]
