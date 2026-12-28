@@ -1,0 +1,34 @@
+FEHLER {"e":0,"v":"basis","s":2} page.evaluate: TypeError: Assignment to constant variable.
+    at eval (eval at evaluate (:290:30), <anonymous>:4:77)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+FEHLER {"e":0,"v":"samm","s":1} page.evaluate: TypeError: Assignment to constant variable.
+    at eval (eval at evaluate (:290:30), <anonymous>:4:77)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+FEHLER {"e":0,"v":"basis","s":1} page.evaluate: TypeError: Assignment to constant variable.
+    at eval (eval at evaluate (:290:30), <anonymous>:4:77)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+FEHLER {"e":0,"v":"basis","s":3} page.evaluate: TypeError: Assignment to constant variable.
+    at eval (eval at evaluate (:290:30), <anonymous>:4:77)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+FEHLER {"e":0,"v":"samm","s":2} page.evaluate: TypeError: Assignment to constant variable.
+    at eval (eval at evaluate (:290:30), <anonymous>:4:77)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+FEHLER {"e":0,"v":"samm","s":3} page.evaluate: TypeError: Assignment to constant variable.
+    at eval (eval at evaluate (:290:30), <anonymous>:4:77)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+FEHLER {"e":0,"v":"basis","s":4} page.evaluate: TypeError: Assignment to constant variable.
+    at eval (eval at evaluate (:290:30), <anonymous>:4:77)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+FEHLER {"e":0,"v":"samm","s":4} page.evaluate: TypeError: Assignment to constant variable.
+    at eval (eval at evaluate (:290:30), <anonymous>:4:77)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+FERTIG offen 0 nach 207 s
+ENDE 0 nach 212 s

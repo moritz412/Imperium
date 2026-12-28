@@ -1,0 +1,50 @@
+FEHLER {"e":4,"v":"samm","s":1} page.evaluate: TypeError: Assignment to constant variable.
+    at eval (eval at evaluate (:290:30), <anonymous>:4:77)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+FEHLER {"e":4,"v":"kont","s":1} page.evaluate: TypeError: Assignment to constant variable.
+    at eval (eval at evaluate (:290:30), <anonymous>:4:77)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+FEHLER {"e":4,"v":"basis","s":1} page.evaluate: TypeError: Assignment to constant variable.
+    at eval (eval at evaluate (:290:30), <anonymous>:4:77)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+FEHLER {"e":4,"v":"kont","s":2} page.evaluate: TypeError: Assignment to constant variable.
+    at eval (eval at evaluate (:290:30), <anonymous>:4:77)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+FEHLER {"e":4,"v":"basis","s":2} page.evaluate: TypeError: Assignment to constant variable.
+    at eval (eval at evaluate (:290:30), <anonymous>:4:77)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+FEHLER {"e":4,"v":"samm","s":2} page.evaluate: TypeError: Assignment to constant variable.
+    at eval (eval at evaluate (:290:30), <anonymous>:4:77)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+FEHLER {"e":4,"v":"kont","s":3} page.evaluate: TypeError: Assignment to constant variable.
+    at eval (eval at evaluate (:290:30), <anonymous>:4:77)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+FEHLER {"e":4,"v":"basis","s":3} page.evaluate: TypeError: Assignment to constant variable.
+    at eval (eval at evaluate (:290:30), <anonymous>:4:77)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+FEHLER {"e":4,"v":"samm","s":3} page.evaluate: TypeError: Assignment to constant variable.
+    at eval (eval at evaluate (:290:30), <anonymous>:4:77)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+FEHLER {"e":4,"v":"kont","s":4} page.evaluate: TypeError: Assignment to constant variable.
+    at eval (eval at evaluate (:290:30), <anonymous>:4:77)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+FEHLER {"e":4,"v":"basis","s":4} page.evaluate: TypeError: Assignment to constant variable.
+    at eval (eval at evaluate (:290:30), <anonymous>:4:77)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+FEHLER {"e":4,"v":"samm","s":4} page.evaluate: TypeError: Assignment to constant variable.
+    at eval (eval at evaluate (:290:30), <anonymous>:4:77)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+FERTIG offen 0 nach 390 s
+ENDE 0 nach 392 s
