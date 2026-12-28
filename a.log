@@ -1,0 +1,10 @@
+schlacht_spiel M laden 18793 {"L":442,"tore":3,"strassen":5,"haeuser":115,"mass":[157,128],"hektar":1.39,"dicht":0.323,"drauf":0,"ragt":6,"beis":[],"ueber":0,"wege":189,"fehl":[],"umweg":1.67,"we":[762,791,24],"vorort":24,"aufWeg":0,"orte":["markt 0/66","kirche 8/34","torhaus 59/59"]}
+PASS M: kein Haus auf Straße, Gasse, Markt oder Mauer  []
+PASS M: Häuser stehen nicht ineinander (über 1,15 m, Brandwände dürfen sich überdecken)  0
+PASS M: alle Wege von Mauer, Toren und Plätzen zu Markt und Schlüsselorten  [189,0,[],"umweg 1.67"]
+PASS M: Torwege frei von der Vorstadt  0
+schlacht_spiel M ipad {"aufrufe":372,"dreiecke":1306712,"MB":{"geometrie":54.7,"bilder":282.6,"puffer":32.9,"summe":370.1,"spitze":370.1}}
+schlacht_spiel M oben {"aufrufe":294,"dreiecke":1298235,"MB":{"geometrie":54.7,"bilder":282.6,"puffer":32.9,"summe":370.1,"spitze":370.1}}
+PASS keine Seitenfehler  []
+5/5
+ENDE 0 nach 62 s
