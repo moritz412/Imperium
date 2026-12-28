@@ -1,0 +1,21 @@
+Konsole ReferenceError: pLife is not defined
+    at <anonymous>:12338:28
+    at mitSaat (<anonymous>:12234:51)
+    at Object.laden (<anonymous>:12330:5)
+    at async http://localhost:8772/dev/film/szene.html?sz=feuerpfeile&w=960&h=402:13:3
+ABBRUCH feuerpfeile ReferenceError: pLife is not defined
+    at <anonymous>:12338:28
+    at mitSaat (<anonymous>:12234:51)
+    at Object.laden (<anonymous>:12330:5)
+    at async http://localhost:8772/dev/film/szene.html?sz=feuerpfeile&w=960&h=402:13:3
+Konsole ReferenceError: pLife is not defined
+    at <anonymous>:12338:28
+    at mitSaat (<anonymous>:12234:51)
+    at Object.laden (<anonymous>:12330:5)
+    at async http://localhost:8772/dev/film/szene.html?sz=tor&w=960&h=402:13:3
+ABBRUCH tor ReferenceError: pLife is not defined
+    at <anonymous>:12338:28
+    at mitSaat (<anonymous>:12234:51)
+    at Object.laden (<anonymous>:12330:5)
+    at async http://localhost:8772/dev/film/szene.html?sz=tor&w=960&h=402:13:3
+ENDE 0 nach 69 s
