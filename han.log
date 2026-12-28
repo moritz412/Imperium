@@ -1,0 +1,4 @@
+ERR HANCN is not defined
+ABBRUCH page.waitForFunction: Timeout 400000ms exceeded.
+    at /home/runner/work/Imperium/Imperium/dev/tests/han_bild.js:8:152
+ENDE 1 nach 413 s
