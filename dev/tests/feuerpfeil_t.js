@@ -73,7 +73,7 @@ if(MODUS==='mess'){
   // Holztor mit zwei Einheiten
   r=await p.evaluate(()=>{const S=SCHLACHT;H.neu(6);S.kiSeiten(false,false);S.units.forEach(v=>S.haltung(v.i,'halten'));S.start();H.weg(2);H.weg(3);const q=S._wa.L.find(q=>!q.k),h0=q.hp;
     for(const i of[1,5]){S.faehigkeit(i,'feuerpfeil');const a=H.aussen(q,45);S.versetzen(i,a[0]+(i-3)*5,a[1]);S._stB(i,q);S.versetzen(i,S.units[i].destX,S.units[i].destZ);}
-    let t1=0,h=[];for(let k=1;k<=330&&!q.offen;k++){S.rechne(1,1/20);if(!t1&&q.hp<h0)t1=k;if(k%60===0)h.push(Math.round(q.hp));}return{h0:Math.round(h0),h:h,offen:q.offen,t:Math.round(S.schlachtZeit),ab:t1,mun:[S.units[1].mun,S.units[5].mun]};});
+    let t1=0,h=[];for(let k=1;k<=330&&!q.offen;k++){S.rechne(1,1/20);if(!t1&&q.hp<h0)t1=k;if(k%30===0)h.push([Math.round(q.hp)].concat([1,5].map(i=>{const v=S.units[i];return[v.state,v.strength,v.mun,v.wZ?1:0,v.fp?1:0,v.engaged?1:0,v.fZ].join('/');})));}return{h0:Math.round(h0),h:h,offen:q.offen,t:Math.round(S.schlachtZeit),ab:t1,mun:[S.units[1].mun,S.units[5].mun]};});
   ok('Holztor: zwei Einheiten brennen es in 3 bis 4 min ab',r.offen&&r.t>=170&&r.t<=250,r);
   await p.close();
   // Burg
