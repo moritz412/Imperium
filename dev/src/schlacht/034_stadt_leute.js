@@ -66,18 +66,17 @@ function tick(dt,cam,ruht){if(!netze||!ST)return;uhr+=dt;ZEIT.value=uhr;let plan
   for(const a of L){if(a.art!=='geht')continue;
     if(!a.weg){a.pause-=dt;setze(a,'stehen',1);if(a.pause<=0&&planen>0){planen--;const p=zufallsZiel(a.x,a.z,40);a.weg=p&&suche(a.x,a.z,p[0],p[1]);if(!a.weg)a.pause=1;}continue;}
     const P=a.weg[0];let tx=P[0],tz=P[1];const lx=tx-a.x,lz=tz-a.z,ld=Math.hypot(lx,lz)||1e-6;
-    /* rechts halten, wo Platz ist */
-    if(ld>1.5){const ox=-lz/ld*a.spur,oz=lx/ld*a.spur;if(F[zelle(a.x+ox+lx/ld,a.z+oz+lz/ld)]){tx=a.x+lx/ld*1.4+ox;tz=a.z+lz/ld*1.4+oz;}}
-    const dx=tx-a.x,dz=tz-a.z,d=Math.hypot(dx,dz)||1e-6,w=Math.atan2(dx,dz),e=Math.atan2(Math.sin(w-a.dreh),Math.cos(w-a.dreh));a.dreh+=Math.max(-dt*3.5,Math.min(dt*3.5,e));
+    /* Die Stelle folgt genau dem geprüften Weg, die Figur dreht sich weich hinterher. Rechts halten, wo Platz ist */
+    if(ld>1.5){const x=a.x+lx/ld*1.4-lz/ld*a.spur,zz=a.z+lz/ld*1.4+lx/ld*a.spur;if(sicht(a.x,a.z,x,zz)){tx=x;tz=zz;}}
+    let w=Math.atan2(tx-a.x,tz-a.z),tempo=1,vx=Math.sin(w),vz=Math.cos(w);
     /* dem Betrachter Platz lassen; um andere herumgehen */
-    let vx=Math.sin(a.dreh),vz=Math.cos(a.dreh),tempo=1;
-    if(nah&&Math.hypot(cx-a.x,cz-a.z)<1.5&&(cx-a.x)*vx+(cz-a.z)*vz>0){if((a.stau=(a.stau||0)+dt)<2.5){setze(a,'stehen',1);continue;}a.weg=null;a.pause=.2;a.stau=0;a.dreh+=zw(1.5,4);continue;}a.stau=0;
-    for(const o of L){if(o===a)continue;const ex=o.x-a.x,ez=o.z-a.z,r=ex*ex+ez*ez;if(r<.8&&ex*vx+ez*vz>.12){const w2=a.dreh+(ex*vz-ez*vx>0?-1:1)*.9;if(frei(a.x+Math.sin(w2)*.6,a.z+Math.cos(w2)*.6)){vx=Math.sin(w2);vz=Math.cos(w2);}tempo=.7;break;}}
+    if(nah&&Math.hypot(cx-a.x,cz-a.z)<1.5&&(cx-a.x)*vx+(cz-a.z)*vz>0){if((a.stau=(a.stau||0)+dt)<2.5){setze(a,'stehen',1);continue;}a.weg=null;a.pause=.2;a.stau=0;continue;}a.stau=0;
+    for(const o of L){if(o===a)continue;const ex=o.x-a.x,ez=o.z-a.z,r=ex*ex+ez*ez;if(r<.8&&ex*vx+ez*vz>.12){const w2=w+(ex*vz-ez*vx>0?-1:1)*.9;if(frei(a.x+Math.sin(w2)*.6,a.z+Math.cos(w2)*.6)){w=w2;vx=Math.sin(w);vz=Math.cos(w);}tempo=.7;break;}}
+    const e=Math.atan2(Math.sin(w-a.dreh),Math.cos(w-a.dreh));a.dreh+=Math.max(-dt*5,Math.min(dt*5,e));
     setze(a,a.gang,a.v/(GEHV*a.gr));
-    const st=a.v*dt*tempo*(Math.abs(e)>1?.35:1);let nx=a.x+vx*st,nz=a.z+vz*st;
-    /* nie in eine Wand: sonst gerade auf den nächsten Wegpunkt, sonst zurück ins Gitter */
-    if(!frei(nx,nz)){const l2=Math.hypot(P[0]-a.x,P[1]-a.z)||1e-6;nx=a.x+(P[0]-a.x)/l2*st;nz=a.z+(P[1]-a.z)/l2*st;
-      if(!frei(nx,nz)){const k=nahFrei(a.x,a.z),c=k>=0?mitte(k):null;if(c){const l3=Math.hypot(c[0]-a.x,c[1]-a.z)||1e-6,q=Math.min(st,l3)/l3;a.x+=(c[0]-a.x)*q;a.z+=(c[1]-a.z)*q;if(l3<.2){a.weg=null;a.pause=.3;}}continue;}a.dreh=Math.atan2(nx-a.x,nz-a.z);}
+    const st=a.v*dt*tempo*(Math.abs(e)>1.6?.35:1);let nx=a.x+vx*st,nz=a.z+vz*st;
+    /* nie in eine Wand: sonst gerade auf den Wegpunkt, sonst neu suchen */
+    if(!frei(nx,nz)){nx=a.x+lx/ld*st;nz=a.z+lz/ld*st;if(!frei(nx,nz)){const k=nahFrei(a.x,a.z);if(k>=0){const c=mitte(k);a.x=c[0];a.z=c[1];}a.weg=null;a.pause=.2;continue;}}
     a.x=nx;a.z=nz;
     if(Math.hypot(P[0]-a.x,P[1]-a.z)<Math.max(.45,st*1.5)){a.weg.shift();if(!a.weg.length){a.weg=null;a.pause=z()<.55?zw(.1,.5):zw(2,7);}}}
   /* nie ineinander: wer unterwegs ist, weicht zur Seite (Standfiguren bleiben stehen) */

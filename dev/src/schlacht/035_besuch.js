@@ -82,7 +82,7 @@ function zeige(I){if(!ui)return;if(!I){karte.classList.remove('an');return;}kart
 function tippe(px,py){const r=trifft(px,py);zeige(r.I);const hin=(x,z)=>{const n=standort(x,z);return n?suche(S.x,S.z,n[0],n[1]):[];};
   if(r.I&&S.h<.2){return;}
   const z=r.boden||r.weit;if(r.I){weg=hin(r.I.x+Math.sin(r.I.ry)*(r.I.ht+7),r.I.z+Math.cos(r.I.ry)*(r.I.ht+7));return;}
-  weg=hin(z[0],z[1]);if(S.h>.3&&weg.length){const e=weg[weg.length-1];S.x=e[0];S.z=e[1];weg=[];S.hz=0;}
+  weg=hin(z[0],z[1]);S.ging=weg.length>0;if(S.h>.3&&weg.length){const e=weg[weg.length-1];S.x=e[0];S.z=e[1];weg=[];S.hz=0;}
   else if(weg.length&&ui){const m=ui.querySelector('.bziel');m.dataset.x=weg[weg.length-1][0];m.dataset.z=weg[weg.length-1][1];m.classList.remove('an');void m.offsetWidth;m.classList.add('an');m.style.left=px+'px';m.style.top=py+'px';}}
 const Z=new Map();let pinch=0,tip=null;
 function eingabe(el_){
@@ -137,7 +137,7 @@ const api={get zustand(){return{x:S.x,z:S.z,yaw:S.yaw,h:S.h,frei:frei(camera.pos
   setze(o){Object.assign(S,o);if(o.h!=null)S.hz=o.h;weg=[];S.dreh=null;S.ging=false;kamera();},
   /* wie ein Spaziergänger hingestellt: freier Fleck, Blick ins Offene */
   stelle(x,z,yaw){const n=standort(x,z);S.x=n[0];S.z=n[1];S.yaw=offeneRichtung(n[0],n[1],yaw,8);S.h=S.hz=0;S.pitch=.04;weg=[];S.dreh=null;S.ging=false;kamera();},
-  geheZu(x,z){const n=standort(x,z);weg=n?suche(S.x,S.z,n[0],n[1]):[];return weg.length;},
+  geheZu(x,z){const n=standort(x,z);weg=n?suche(S.x,S.z,n[0],n[1]):[];S.ging=weg.length>0;return weg.length;},
   zuBau(q,abstand,seit){const I=ST.info.find(v=>v.q===q)||ST.info[0];if(!I)return null;const v=[Math.sin(I.ry),Math.cos(I.ry)],r=[Math.cos(I.ry),-Math.sin(I.ry)],vx=I.x+v[0]*(I.ht+.9),vz=I.z+v[1]*(I.ht+.9);
     let N=null,best=-1;for(const d of[0,3,-2,6,9,-4])for(const q2 of[0,2,-2,4,-4,7,-7]){const x=I.x+v[0]*(I.ht+(abstand||9)+d)+r[0]*((seit||0)+q2),z=I.z+v[1]*(I.ht+(abstand||9)+d)+r[1]*((seit||0)+q2);if(!luft(x,z,1.1)||!sicht(x,z,vx,vz))continue;
       const w=20-Math.abs(d)-Math.abs(q2)*.6;if(w>best){best=w;N=[x,z];}}

@@ -25,6 +25,11 @@ function freiraum(A){const P=A.gross.filter(b=>b&&b.m&&b.m.plot);
   const durch=q=>{for(let k=0;k<=8;k++)if(vorn(q[0]+(q[2]-q[0])*k/8,q[1]+(q[3]-q[1])*k/8,1.05))return true;return false;};
   const sieb=(L,weg)=>{for(let i=L.length;i--;)if(weg(L[i]))L.splice(i,1);};
   for(const q of A.zaun)if(q[4]==='zaun')q[4]='mauer';   // Flechtzäune wirken in den Gassen wie in die Hauswand gesteckt
+  /* freistehende Mauerstücke wirken wie Pappwände: es bleibt nur, was (über andere Stücke) an einem Haus hängt */
+  {const Z=A.zaun,am=(x,z)=>A.haeuser.some(b=>{const dx=x-b.x,dz=z-b.z;return Math.abs(dx*b.c-dz*b.s)<b.hb+1.2&&Math.abs(dx*b.s+dz*b.c)<b.ht+1.2;}),
+    nah=(p,q)=>[0,2].some(i=>[0,2].some(j=>Math.hypot(p[i]-q[j],p[i+1]-q[j+1])<1.2)),fest=new Set(Z.filter(q=>am(q[0],q[1])||am(q[2],q[3])));
+    for(const q of fest)for(const o of Z)if(!fest.has(o)&&nah(q,o))fest.add(o);
+    sieb(Z,q=>!fest.has(q));}
   sieb(A.zaun,durch);sieb(A.zaun,q=>Math.hypot(q[2]-q[0],q[3]-q[1])<1.8);   // einzelne Mauerstummel stehen wie Pappe herum
   sieb(A.hof,h=>vorn(h.x,h.z,1.05));sieb(A.haeuser,h=>vorn(h.x,h.z,.72));}
 const viertelVon=(RI,s,x,z)=>{const a=Math.atan2(x-RI.cx,-s*(z-RI.cz))-(RI.plan?RI.dreh:0);let best='markt',bd=9;for(const q of V){const d=Math.abs(Math.atan2(Math.sin(a-SEK[q]),Math.cos(a-SEK[q])));if(d<bd){bd=d;best=q;}}return best;};
