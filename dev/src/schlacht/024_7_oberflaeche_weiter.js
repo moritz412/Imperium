@@ -116,7 +116,7 @@ function vorgemerkt(u){   // Pause: was beim Weiterlaufen geschieht (28.12.)
 }
 function moralFarbe(m){return m>55?'#7bbf5a':m>35?'#d9a63a':'#c4503f';}
 function formZeilen(u){   // Stärke und Schwäche der jetzigen Ordnung (004b)
-  const p=$('fenster').querySelector('p.fw'),T=u.ant?formW(u):FORM_LEER,k=T.stark?formName(u):'';if(!p||p.dataset.k===k)return;p.dataset.k=k;
+  const p=$('fenster').querySelector('p.fw'),T=formW(u),k=T.stark?formName(u):'';if(!p||p.dataset.k===k)return;p.dataset.k=k;
   p.innerHTML=k?'<b>'+T.n+'</b><br>Stark gegen '+T.stark+'<br>Schwach gegen '+T.schwach:'';p.hidden=!k;
 }
 function fensterBauen(u){
@@ -133,7 +133,7 @@ function fensterBauen(u){
   e.querySelector('p.sub').textContent='';
   e.querySelector('p.bs').textContent=E.beschreibung||'';
   formZeilen(u);
-  e.querySelector('p.fh').textContent=faehigListe(u).map(n=>FAEH_TEXT[n]).join(' ');
+  e.querySelector('p.fh').textContent=faehigListe(u).map(n=>n==='schildwall'&&(u.def.sar||!u.ant&&u.def.speer)?'Speerwall: Spitzen nach vorn gesenkt; die Einheit läuft nicht.':FAEH_TEXT[n]).join(' ');
   e.querySelector('.vl').textContent=E.paketGenau?'':'Für diese Einheit gibt es noch keine eigenen Figuren.';
   fw={m:e.querySelector('[data-k=m]'),a:e.querySelector('[data-k=a]'),d:e.querySelector('[data-k=d]'),o:e.querySelector('[data-k=o]'),f:e.querySelector('[data-k=f]'),t:e.querySelector('[data-k=t]'),r:e.querySelector('[data-k=r]')};
   e.querySelector('.x').onclick=()=>{infoId=-1;};
