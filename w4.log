@@ -1,0 +1,10 @@
+{"t":131,"j":1802,"e":4,"n":71,"top":["osmanen 61P 3468G +3082 7H 99T","slawen 36P 931G +1126 7H 95T","belger 29P 1413G +1832 4H 95T","zhao 28P 1579G +2573 5H 99T"],"einh":956,"ksum":34841,"med":[4,383,326,1,93],"ich":{"f":"osmanen","p":61,"g":3468,"i":3082,"h":7,"t":99},"pleite":1,"unruhe":"25/511","krieg":132}
+{"t":141,"j":1812,"e":4,"n":71,"top":["osmanen 61P 2884G +2776 13H 109T","belger 29P 1238G +1837 5H 105T","zhao 29P 2420G +2535 6H 109T","briten 26P 1066G +1782 6H 105T"],"einh":1262,"ksum":36261,"med":[5,409,401,2,99],"ich":{"f":"osmanen","p":61,"g":2884,"i":2776,"h":13,"t":109},"pleite":0,"unruhe":"21/518","krieg":119}
+{"t":151,"j":1822,"e":4,"n":68,"top":["osmanen 61P 1018G +3679 13H 115T","belger 30P 1047G +2145 6H 111T","slawen 28P 489G +1039 6H 111T","zhao 28P 2111G +3254 5H 115T"],"einh":1376,"ksum":36206,"med":[5,437,457,2,105],"ich":{"f":"osmanen","p":61,"g":1018,"i":3679,"h":13,"t":115},"pleite":0,"unruhe":"15/519","krieg":87}
+{"t":161,"j":1832,"e":4,"n":66,"top":["osmanen 61P 1398G +3835 13H 115T","belger 29P 1165G +1857 7H 111T","slawen 28P 278G +924 6H 111T","briten 27P 690G +2526 7H 111T"],"einh":1498,"ksum":44457,"med":[6,477,569,2,111],"ich":{"f":"osmanen","p":61,"g":1398,"i":3835,"h":13,"t":115},"pleite":0,"unruhe":"2/519","krieg":83}
+{"t":171,"j":1842,"e":4,"n":64,"top":["osmanen 65P 2579G +3777 15H 115T","belger 29P 1547G +2112 8H 111T","zhao 29P 1305G +2942 6H 115T","briten 28P 1874G +2478 8H 111T"],"einh":1555,"ksum":61992,"med":[5,734,697,3,112],"ich":{"f":"osmanen","p":65,"g":2579,"i":3777,"h":15,"t":115},"pleite":0,"unruhe":"2/518","krieg":68}
+{"t":181,"j":1852,"e":4,"n":60,"top":["osmanen 64P 1403G +3620 15H 115T","belger 32P 692G +1909 8H 111T","zhao 32P 3609G +3428 9H 115T","slawen 27P 893G +1099 7H 111T"],"einh":1681,"ksum":77374,"med":[6,893,672,3,112],"ich":{"f":"osmanen","p":64,"g":1403,"i":3620,"h":15,"t":115},"pleite":0,"unruhe":"2/519","krieg":49}
+Sekunden je Runde 2.10
+--- Auffälligkeiten
+--- Meldungen
+ENDE 0 nach 164 s
