@@ -260,11 +260,11 @@ def brandtopf(f):
     ax = norm(np.array([-.53, -.72, -.46])) @ C; r = .082; o = g + ax * (r + .050); oa, axa = alt(o), ax @ C.T
     tontopf(f, 'topf_hand', oa, axa, r, f.starr('RightHand'), 'waffe', .052)
     hoch = norm(np.array([0, 0, 1.]) - ax * ax[2]); hals = o - ax * (r + .050)
-    pts = np.stack([hals, hals - ax * .030 + hoch * .014, hals - ax * .045 + hoch * .045, hals - ax * .040 + hoch * .078])
+    pts = np.stack([hals + ax * .040, hals + ax * .030 + hoch * .040, hals + ax * .012 + hoch * .068, hals + ax * .008 + hoch * .100])   # ueber dem Faustruecken, nicht in den Arm
     f.teil('lunte', schlauch(alt(T.lin(pts, 16)), .0085, 8), schlauch(alt(pts), .009, 4), lambda p, n: L.stoff(p, (.30, .23, .14), False, None, 2.), gew=f.starr('RightHand'), dichte=.7, gruppe='waffe')
-    ende = pts[-1]; fl = [(.001, -.012), (.017, .0), (.019, .014), (.011, .036), (.005, .052), (.001, .066)]
+    ende = pts[-1]; fl = [(.001, -.014), (.022, .0), (.026, .018), (.016, .048), (.007, .070), (.001, .090)]
     def glut(p, n):
-        z = np.clip((((p - a) @ C + g - ende)[:, 2] + .012) / .078, 0, 1); c = L.mix(np.broadcast_to(A(1., .86, .38), (len(p), 3)), A(.90, .27, .03), ss(.15, .75, z)); return L.M(len(p), c * (.9 + .2 * vn(p, 90))[:, None], 0., .5)
+        z = np.clip((((p - a) @ C + g - ende)[:, 2] + .014) / .104, 0, 1); c = L.mix(np.broadcast_to(A(1., .86, .38), (len(p), 3)), A(.90, .27, .03), ss(.15, .75, z)); return L.M(len(p), c * (.9 + .2 * vn(p, 90))[:, None], 0., .5)
     f.teil('flamme', T.dreher(T.lin(fl, 14), 14, alt(ende), np.array([0, 0, 1.]) @ C.T), T.dreher(fl, 7, alt(ende), np.array([0, 0, 1.]) @ C.T), glut, gew=f.starr('RightHand'), dichte=.8, gruppe='waffe')
 
 def kapuze(f):
@@ -287,7 +287,7 @@ def kapuze(f):
 @kit('M3_naphtha', 'schleuder', 'speer', 'leer')
 def _(f):
     X.kaftan(f, .38, tief=760); T.hose(f, (.16, .13, .10))
-    f.teile[0]['mal'] = lambda p, n, alt=f.teile[0]['mal']: dict(alt(p, n), c=alt(p, n)['c'] * .58)   # Rock darunter in gedeckter Volksfarbe (Aermel, Saum)
+    f.teile[0]['mal'] = lambda p, n, alt=f.teile[0]['mal']: dict(alt(p, n), c=alt(p, n)['c'] * .45)   # Rock darunter in gedeckter Volksfarbe (Aermel, Saum)
     haut(f, .5, ton='oliv', bart=.9, haar=DUNK, bein=False, arm=.44)
     # schwerer Lederrock darueber (mit Talk und Essig getraenkt, gegen die eigene Flamme)
     h, l = f.gewand(saum=.60, armlang=.50, weit=.032, falten=.9, tief=1100, rockw=(.250, .215))
