@@ -130,6 +130,7 @@ function gfSturz(j,vorn){
 /* ---- Umfassen: freie Männer der hinteren Glieder lockerer Völker gehen um die Ecke des Gegners, statt hinten zu warten ---- */
 const sUm=new Int8Array(N),UM_MAX=3,UM_TAKT=2.2;   // Umfassende schlagen seltener zu, sonst fielen Schlachten von Stammeskriegern um 15–35 % kürzer aus (gemessen 28.12.)
 function umfassen(u,dt){
+  if(formW(u).starr)return;   // die Sarissen-Phalanx schickt niemanden um die Flanke
   if(!GFAN||WA||u.gat!=='wild'||(u.umT=(u.umT||0)-dt)>0)return;u.umT=.5;
   const F=u.nahE>=0?U[u.nahE]:null,an=F&&F.linie&&!F.fern&&u.engaged&&F.engaged&&F.state!=='flieht'&&!u.kessel&&!u.fa&&!FLU&&u.pauseT<=0&&u.lnN>=3&&u.ringT>2*ZK&&Math.abs(wrap(F.f-u.f))>2.2;
   for(const sg of[-1,1]){let n=0;const frei=an&&umFrei(u,F,sg);
