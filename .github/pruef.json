@@ -1,0 +1,1 @@
+[{"n": "h", "c": "node -r ./cloud.js hinfo_t.js"}]
