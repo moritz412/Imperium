@@ -11,11 +11,12 @@ if(SZ==='niedrig'){
   const L=await p.evaluate(()=>STADTBESUCH.leute),S=L.filter(a=>a.art==='steht'&&a.clip!=='arbeiten');
   const blick=(a,d,dreh)=>{let n=null,m=1e9;for(const o of L){const r=Math.hypot(o.x-a.x,o.z-a.z);if(o!==a&&r<m&&o.art==='steht'){m=r;n=o;}}const w=Math.atan2(n.x-a.x,n.z-a.z)+dreh;return{x:a.x+Math.sin(w)*d,z:a.z+Math.cos(w)*d,yaw:w+Math.PI,h:0};};
   const stell=v=>p.evaluate(v=>STADTBESUCH.setze(v),v);
-  /* Gesichter von vorn: Gehende, Blickrichtung aus zwei Stellungen; die Kamera steht ihnen im Weg */
-  const je={};let k=0;for(let v=0;v<40&&k<8;v++){
-    const q=await p.evaluate(([je,v])=>{const A=STADTBESUCH,a=A.lauf(1,.05),b=A.lauf(4,.05);for(let i=v*3;i<b.length;i++){const o=b[i],dx=o.x-a[i].x,dz=o.z-a[i].z,d=Math.hypot(dx,dz);if(o.art!=='geht'||d<.12||(je[o.kit]||0)>(o.kit==='Z_frau'?1:0))continue;
-        A.setze({x:o.x+dx/d*1.15+dz/d*.25,z:o.z+dz/d*1.15-dx/d*.25,yaw:Math.atan2(-dx,-dz)+.2,h:0});const c=A.bildschirm(o.x,1.58,o.z),r=Array.isArray(c)?c:[c.x,c.y];if(r[0]>200&&r[0]<990&&r[1]>110&&r[1]<600)return{kit:o.kit,r};}return null;},[je,v]);
-    if(!q)continue;je[q.kit]=(je[q.kit]||0)+1;await bild('kopf'+(k++)+'_'+q.kit,{x:q.r[0]-150,y:q.r[1]-100,width:300,height:340});}
+  /* Gesichter von vorn: Stehende im Gespraech (fest aufgestellt, vorher wie nachher gleich), Kamera in der Mitte ihrer Gruppe */
+  const je={};let k=0;for(const a of S){if(k>=8||(je[a.kit]||0)>(a.kit==='Z_frau'?1:0))continue;const G=S.filter(o=>Math.hypot(o.x-a.x,o.z-a.z)<1.75);if(G.length<2)continue;
+    const cx=G.reduce((s,o)=>s+o.x,0)/G.length,cz=G.reduce((s,o)=>s+o.z,0)/G.length,dx=cx-a.x,dz=cz-a.z,d=Math.hypot(dx,dz);if(d<.3)continue;
+    const D=Math.max(.8,d);await stell({x:a.x+dx/d*D,z:a.z+dz/d*D,yaw:Math.atan2(-dx,-dz),h:0});await warte(2);
+    const c=await p.evaluate(([x,z])=>STADTBESUCH.bildschirm(x,1.58,z),[a.x,a.z]),r=Array.isArray(c)?c:[c.x,c.y];if(!(r[0]>170&&r[0]<1020&&r[1]>110&&r[1]<600))continue;
+    je[a.kit]=(je[a.kit]||0)+1;await bild('kopf'+(k++)+'_'+a.kit,{x:r[0]-150,y:r[1]-110,width:300,height:340});}
   const g=S.filter(a=>a.kit!=='Z_arbeiter');let i=0;for(const a of [g[0],g[9]]){await stell(blick(a,3.1,.9));await bild('drei'+(i++));}
   await p.evaluate(()=>{const s=STADTBESUCH.stand;STADTBESUCH.stelle(s.cx+3,s.cz+s.PR*.7,Math.PI);});await bild('forum');
   await p.evaluate(()=>{const s=STADTBESUCH.stand,a=s.stra[1],q=s.PR+30;STADTBESUCH.stelle(s.cx+Math.sin(a)*q,s.cz-Math.cos(a)*q,-a);});await bild('strasse');
