@@ -1,0 +1,36 @@
+Pakete A1_legion A7_hoplit A1_hastatus A1_legion
+Bild e0_0_vorn {"aufrufe":59,"dreiecke":904364,"geometrien":105,"texturen":37}
+Bild e0_0_seite {"aufrufe":59,"dreiecke":840939,"geometrien":105,"texturen":37}
+Bild e0_0_hinten {"aufrufe":58,"dreiecke":961536,"geometrien":105,"texturen":37}
+Bild e0_1_vorn {"aufrufe":60,"dreiecke":965299,"geometrien":116,"texturen":37}
+Bild e0_1_seite {"aufrufe":61,"dreiecke":873612,"geometrien":116,"texturen":37}
+Bild e0_1_hinten {"aufrufe":60,"dreiecke":892001,"geometrien":116,"texturen":37}
+Bild e0_2_vorn {"aufrufe":59,"dreiecke":878685,"geometrien":121,"texturen":37}
+Bild e0_2_seite {"aufrufe":61,"dreiecke":812182,"geometrien":121,"texturen":37}
+Bild e0_2_hinten {"aufrufe":54,"dreiecke":909708,"geometrien":121,"texturen":37}
+Bild e0_fern {"aufrufe":60,"dreiecke":701654,"geometrien":121,"texturen":37}
+Pakete M2_ritter M3_kataphrakt O1_jp_tachi M2_ritter
+Bild e2_0_vorn {"aufrufe":60,"dreiecke":887118,"geometrien":106,"texturen":40}
+Bild e2_0_seite {"aufrufe":60,"dreiecke":840838,"geometrien":106,"texturen":40}
+Bild e2_0_hinten {"aufrufe":59,"dreiecke":910854,"geometrien":106,"texturen":40}
+Bild e2_1_vorn {"aufrufe":60,"dreiecke":949336,"geometrien":117,"texturen":40}
+Bild e2_1_seite {"aufrufe":61,"dreiecke":879546,"geometrien":117,"texturen":40}
+Bild e2_1_hinten {"aufrufe":58,"dreiecke":1008365,"geometrien":117,"texturen":40}
+Bild e2_2_vorn {"aufrufe":60,"dreiecke":856915,"geometrien":122,"texturen":40}
+Bild e2_2_seite {"aufrufe":61,"dreiecke":802625,"geometrien":122,"texturen":40}
+Bild e2_2_hinten {"aufrufe":56,"dreiecke":900265,"geometrien":122,"texturen":40}
+Bild e2_fern {"aufrufe":57,"dreiecke":709291,"geometrien":122,"texturen":40}
+Pakete M2_pike N1_rodela N1_landsknecht M2_pike
+Bild e3_0_vorn {"aufrufe":60,"dreiecke":862507,"geometrien":105,"texturen":38}
+Bild e3_0_seite {"aufrufe":60,"dreiecke":819315,"geometrien":105,"texturen":38}
+Bild e3_0_hinten {"aufrufe":60,"dreiecke":824939,"geometrien":105,"texturen":38}
+Bild e3_1_vorn {"aufrufe":60,"dreiecke":926862,"geometrien":116,"texturen":38}
+Bild e3_1_seite {"aufrufe":61,"dreiecke":856552,"geometrien":116,"texturen":38}
+Bild e3_1_hinten {"aufrufe":60,"dreiecke":939273,"geometrien":116,"texturen":38}
+Bild e3_2_vorn {"aufrufe":60,"dreiecke":845961,"geometrien":121,"texturen":38}
+Bild e3_2_seite {"aufrufe":61,"dreiecke":791664,"geometrien":121,"texturen":38}
+Bild e3_2_hinten {"aufrufe":59,"dreiecke":801107,"geometrien":121,"texturen":38}
+Bild e3_fern {"aufrufe":57,"dreiecke":701726,"geometrien":121,"texturen":38}
+Rechenzeit ms/Schritt 0.974
+Fehler ["Failed to load resource: net::ERR_FAILED","Failed to load resource: net::ERR_FAILED","Failed to load resource: net::ERR_FAILED"]
+ENDE 0 nach 652 s
