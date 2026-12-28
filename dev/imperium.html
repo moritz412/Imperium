@@ -670,7 +670,7 @@ h3.fh{font-size:12px;margin:22px 0 12px}
 .office{border:1px solid var(--line);border-radius:12px;background:var(--panel-2);padding:10px;margin:0 0 10px}.oh{display:flex;gap:10px;align-items:center}.oh>div{flex:1;min-width:0;display:flex;flex-direction:column}.oh b{font-size:16px}.oh small{font-size:12.5px;color:var(--muted)}.oico{font-size:26px;width:40px;text-align:center}
 .cands{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px;margin-top:8px}.cand{display:flex;flex-direction:column;gap:2px;padding:8px;border-radius:9px;background:rgba(0,0,0,.18)}.cand small{font-size:12px}.cand .btn{margin-top:6px;min-height:38px;font-size:13.5px}
 .genrow{cursor:pointer;margin-bottom:8px}.genrow .gencard{margin-bottom:2px}
-.stances{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 2px}.stb{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2);font-size:12px;text-align:center}.stb b{font-size:18px;line-height:1}.stb.on{background:var(--bronze);color:var(--on-bronze);border-color:var(--bronze-hi)}.stb[disabled]{opacity:.38;cursor:default}
+.stances{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 0 2px}.stb{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2);font-size:12px;text-align:center}.stb b{font-size:18px;line-height:1}.stb.on{background:var(--bronze);color:var(--on-bronze);border-color:var(--bronze-hi)}.stb[disabled]{opacity:.38;cursor:default}
 .siegebox{padding:9px 12px;border-radius:10px;border:1px solid rgba(224,140,80,.55);background:rgba(224,140,80,.1);margin:0 0 10px;font-size:14px}.siegebox small{display:block;color:var(--muted);font-size:12.5px;margin-top:3px}
 .achip .stc{font-style:normal;font-size:12px;margin-left:2px;color:#f0cf6a}
 .eptodo{margin:4px 0 8px;padding-left:22px}.eptodo li{margin:4px 0;list-style:'☐  '}.epintro{margin:10px 0 4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2)}.epintro p{margin:4px 0}details.epfold>summary{cursor:pointer;margin:12px 0 4px;color:var(--bronze-hi,#d9b46a)}.mission.story{border-color:var(--bronze,#a8814a)}.mission{all:unset;cursor:pointer;display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2)}.mission .nm{display:flex;flex-direction:column;gap:2px;min-width:0}.mission b{font-size:15px}.mission small{font-size:12.5px;color:var(--muted);line-height:1.35}.mission .rw{color:var(--good)}.mission .oico{font-size:22px;width:30px}.mission.crisis{border-color:var(--danger);background:rgba(208,69,47,.1)}
@@ -14288,7 +14288,7 @@ function importGoods(f){const F=S.fac[f],E=F.eco;if(!E)return;const st=F.store||
       sx[g]-=amt;st[g]=(st[g]||0)+amt;X.exp=(X.exp||0)+cost;X.expG=X.expG||{};X.expG[g]=(X.expG[g]||0)+amt;paid+=cost;d.used=(d.used||0)+amt;left-=amt;const I=F.imp[g]||(F.imp[g]={amt:0,from:[]});I.amt+=amt;if(!I.from.includes(x))I.from.push(x);}}
   F.impPaid=paid;}
 function goodSrcHtml(g){const f=S.player,F=S.fac[f],G=GOODS[g],own=provsOf(f),PP={};for(const pi of own)PP[pi]=provProd(pi);
-  const fm=v=>(Math.round(v*10)/10).toLocaleString('de-DE');let h=`<h2>${G.i} ${G.n}: woher?</h2><p class="sub">Lager ${fm((F.store||{})[g]||0)} · Preis ${fm(priceOf(g))}</p>`;
+  const fm=v=>(Math.round(v*10)/10).toLocaleString('de-DE');let h=`<h2>${G.i} ${G.n}: woher?</h2><p class="sub">Lager ${fm((F.store||{})[g]||0)} · Preis ${fm(priceOf(g))}</p>`;{const kn=kontNamen(f,g);if(kn)h+=`<p class="note">In Übersee lagern: ${kn}. ${KONT.fern.has(g)?'':'Übers Meer kommt davon nur, was der Heimat fehlt.'}</p>`;}
   const prod=own.filter(pi=>(PP[pi][g]||0)>0.05).sort((a,b)=>PP[b][g]-PP[a][g]);
   h+=`<h3>Eigene Erzeugung</h3>`+(prod.length?`<div class="pchips">${prod.slice(0,10).map(provChip).join('')}</div>`:'<p class="note">Keine deiner Provinzen erzeugt diese Ware.</p>');
   const deps=Object.keys(DEPOSITS).filter(k=>DEPOSITS[k].g===g),C=ECO_CHAINS.find(c=>c.out===g),opts=[];
@@ -14328,15 +14328,36 @@ const AUTO_TXT=['Noch nichts. In der Antike kommen alle Waren aus eigenen Betrie
 // Startausstattung: Neu gewonnene Provinzen beginnen in späteren Epochen nicht leer
 function epochKit(pi){const P=S.prov[pi],e=ep();if(e<1||!P||P.owner==='frei')return;const put=(k,lv)=>{if((P.b[k]||0)>=lv)return;if(!(P.b[k]>0)&&!BUILDINGS[k].free&&slotsUsed(pi)>=slotsOf(pi))return;P.b[k]=lv;};
   put('farm',1);if(e>=3){put('market',1);put(roadKey(pi),1);}if(e>=4)put('farm',2);}
+/* ===== Lager je Kontinent (28.12., Wunsch Moritz; konzept: regulär nur Fernhandelswaren übers Meer). Schalter KONT_AN.
+   Heimat = der Erdteil der Hauptstadt samt allem, was über Land daran hängt. Überseeische Besitzungen (nur über See erreichbar) liefern Fernwaren wie bisher ins Reichslager;
+   alles andere bleibt im Lager ihres Erdteils. Fehlt der Heimat etwas, geht eine Sonderfracht hinüber (10 % Verlust). Was das Überseelager nicht fasst, wird dort verkauft.
+   Nichts zu tun für den Spieler; Handel mit Partnern bleibt unverändert. ===== */
+let KONT_AN=true;
+const KONT={fracht:0.1,polster:8,bau:{holz:24,stein:24,ziegel:16,eisen:8,waffen:8,pferde:6,metall:8,geschuetz:4,pulver:4},fern:new Set(['weihrauch','bernstein','purpur','seide','gewuerz','zucker','pelz','kaffee','tabak','porzellan','edel','salpeter'])};
+function kontUebersee(f,NETW){if(!KONT_AN||f==='horde')return null;const cap=capitalOf(f);if(cap==null)return null;const own=provsOf(f),mine=new Set(own),heim=PCENTER[cap].th,seen=new Set(own.filter(pi=>PCENTER[pi].th===heim)),Q=[...seen];
+  while(Q.length){const c=Q.pop();for(const n of ADJ[c])if(mine.has(n)&&!seen.has(n)&&!(isSeaLink(c,n)&&PCENTER[c].th!==PCENTER[n].th)){seen.add(n);Q.push(n);}}
+  const U={};let any=false;for(const pi of own)if(!seen.has(pi)&&!NETW.iso.has(pi)){U[pi]=PCENTER[pi].th;any=true;}return any?U:null;}
+// Sonderfracht: die Heimat auf den Bedarf der letzten Runde (doppelt, plus Polster) auffüllen
+function kontNachschub(F,st,use,need){const L=F.kl;if(!L)return;const E=F.eco||{},vor=E.use||null,fehlt=F.fehlt||{};
+  for(const g of GKEYS){let da=0;for(const th in L)da+=L[th][g]||0;if(da<=0)continue;
+    let ziel=vor?2*((vor[g]||0)+(fehlt[g]||0))+(KONT.bau[g]||KONT.polster):Infinity;if(GOODS[g].food)ziel=Math.max(ziel,2*need/GOODS[g].food+10);
+    const will=Math.min(da,Math.max(0,ziel-(st[g]||0))/(1-KONT.fracht));if(will<=0)continue;for(const th in L)L[th][g]=(L[th][g]||0)*(1-will/da);st[g]=(st[g]||0)+will*(1-KONT.fracht);F.kf=(F.kf||0)+will;}}
+// Überlauf der Überseelager: Verkauf vor Ort zum gewohnten Satz
+function kontUeberlauf(f,F){const L=F.kl;if(!L)return 0;const own=provsOf(f),r=saleRate(f);let sale=0;
+  for(const th in L){const P=own.filter(pi=>PCENTER[pi].th===+th),cap=30+8*P.length+20*P.reduce((s,pi)=>s+(S.prov[pi].b.lagerhaus||0),0);
+    for(const g in L[th]){const v=L[th][g];if(v>cap){sale+=(v-cap)*priceOf(g)*r;L[th][g]=cap;}L[th][g]=Math.round(L[th][g]*10)/10;}}return sale;}
+function kontNamen(f,g){const L=S.fac[f]&&S.fac[f].kl;if(!KONT_AN||!L)return'';return Object.keys(L).filter(th=>(L[th][g]||0)>=0.5).map(th=>`${THEATERS[th].name} ${Math.round(L[th][g])}`).join(', ');}
 function ecoRound(f){
   const F=S.fac[f],st=F.store||(F.store={}),own=provsOf(f),prod={},use={};
   const add=(g,v)=>{if(v<=0)return;st[g]=(st[g]||0)+v;prod[g]=(prod[g]||0)+v;};
   const take=(g,v)=>{const h=Math.max(0,Math.min(st[g]||0,v));st[g]=(st[g]||0)-h;if(h>0)use[g]=(use[g]||0)+h;return h;};
-  const NETW=supplyNet(f),isoFr={};
+  const NETW=supplyNet(f),isoFr={};const UE=kontUebersee(f,NETW);
+  if(UE){const alt=F.kl||{};F.kl={};for(const pi in UE){const th=UE[pi];F.kl[th]=F.kl[th]||alt[th]||{};}}else delete F.kl;F.kf=0;
   for(const pi of own){const o=provProd(pi);
     if(NETW.iso.has(pi)){const need=2.6*S.prov[pi].pop;let have=0;for(const g of['getreide','fisch'])have+=(o[g]||0)*GOODS[g].food;isoFr[pi]=Math.min(1.2,have/Math.max(0.1,need));continue;}
-    const k=transLoss(f,NETW.dist[pi]);for(const g in o)add(g,o[g]*k);}
+    const k=transLoss(f,NETW.dist[pi]),ue=UE?UE[pi]:null;for(const g in o){const v=o[g]*k;if(ue!=null&&!KONT.fern.has(g)){if(v>0){F.kl[ue][g]=(F.kl[ue][g]||0)+v;prod[g]=(prod[g]||0)+v;}}else add(g,v);}}
   const needEst=own.filter(pi=>!NETW.iso.has(pi)).reduce((s,pi)=>s+2.6*S.prov[pi].pop,0);
+  if(UE)kontNachschub(F,st,use,needEst+0.3*S.armies.filter(a=>a.f===f).reduce((s,a)=>s+a.units.length,0));
   const CEN=guildCenters(f);F.cen=CEN;const GQ=F.ghq&&CEN[F.ghq.r]&&CEN[F.ghq.r][F.ghq.k]?F.ghq:null;
   for(const pi of own){if(NETW.iso.has(pi))continue;const b0=S.prov[pi].b,zf=1+0.2*(b0.zunfthaus||0),cz=CEN[PROV_DEF[pi].reg]||{},b=(zf>1||Object.keys(cz).length||(GQ&&b0[GQ.k]>0))?Object.fromEntries(Object.entries(b0).map(([k,v])=>[k,EKEYS.includes(k)?v*zf*(cz[k]?1.25:1)*(cz[k]&&hasPriv(f,PROV_DEF[pi].reg,k)?1.25:1)*(GQ&&GQ.k===k?(GQ.r===PROV_DEF[pi].reg?1.2:1.1):1):v])):b0;
     if(b0.druckerei){const k=Math.min(b0.druckerei,st.papier||0);take('papier',k);add('schreib',1*b0.druckerei+2*k);}
@@ -14397,7 +14418,7 @@ function ecoRound(f){
     if(lvlOf(pi)>=2&&!NETW.iso.has(pi)){civS+=P.sup.s;civN++;cS+=P.sup.c;}if(lvlOf(pi)>=4&&!NETW.iso.has(pi)){nS+=P.sup.n;nN++;}}
   tierR[0]=fr;tierR[1]=civN?cS/civN:1;tierR[2]=nN?nS/nN:1;
   const civR=civN?civS/civN:1,luxR=needR.schmuck!=null?needR.schmuck:null;
-  const cap=storeCap(f);let sale=0;
+  const cap=storeCap(f);let sale=kontUeberlauf(f,F);
   const HOLD=F.hold||{};for(const g of GKEYS){const v=st[g]||0,hold=HOLD[g]&&g!=='edel',sell=g==='edel'?v:hold?0:Math.max(0,v-cap);if(sell>0){st[g]=v-sell;sale+=sell*priceOf(g)*(g==='edel'?1:saleRate(f));}if(hold&&v>cap*2)st[g]=cap*2;st[g]=Math.round((st[g]||0)*10)/10;}
   F.eco={prod,use,foodProd:Math.round(foodProd*10)/10,foodNeed:Math.round(need*10)/10,foodArmy:Math.round(0.3*units*10)/10,foodStock:Math.round(((st.getreide||0)+(st.fisch||0)*GOODS.fisch.food+(st.brot||0)*GOODS.brot.food)*10)/10,foodR:need>0?Math.min(1.2,got/need):1,civR,civN,sale:Math.round(sale*EPOCH_INC[ep()]),buy,cap,isoFr,iso:[...NETW.iso],schrR,libs,luxR,tierPop,tierR,needR};
 }
@@ -14816,7 +14837,7 @@ function stanceHtml(a,mine){const at=attritionOf(a);let h='';
   if(a.f===S.player&&a.st!=='belagern'){const BT=bridgeTargets(a);if(BT.length)h+=`<div class="row wrap" style="margin:0 0 8px">${BT.slice(0,3).map(j=>`<button class="btn small" data-act="bridge" data-id="${a.id}" data-p="${j}"${canBridge(a)?'':' disabled'}>Brücke nach ${esc(PROV_DEF[j].name)} (${bridgeCost()} Gold)</button>`).join('')}</div>`;}
   if(at.r>0)h+=`<p class="note" style="color:var(--danger);margin:0 0 8px">Abnutzung: −${Math.round(at.r*100)} % Männer pro Runde (${at.why.join(', ')}).</p>`;
   if(!mine)return h;
-  h+=`<div class="stances">${['gewalt','fest','hinter','pluendern'].map(s=>{const c=canStance(a,s),on=a.st===s;return`<button class="stb${on?' on':''}" data-act="stance" data-s="${s}" title="${STANCES[s].d}"${c.ok||on?'':' disabled'}><b>${STANCES[s].ico}</b><span>${STANCES[s].n}</span></button>`;}).join('')}</div>`;
+  h+=`<div class="stances">${['gewalt','fest',...(SAMMEL_AN?['sammeln']:[]),'hinter','pluendern'].map(s=>{const c=canStance(a,s),on=a.st===s;return`<button class="stb${on?' on':''}" data-act="stance" data-s="${s}" title="${STANCES[s].d}"${c.ok||on?'':' disabled'}><b>${STANCES[s].ico}</b><span>${STANCES[s].n}</span></button>`;}).join('')}</div>`;
   const cur=a.st&&STANCES[a.st];h+=`<p class="note" style="margin:4px 0 10px">${cur?cur.d:'Haltung wählen: Gewaltmarsch, Befestigen, Hinterhalt oder Plündern.'}</p>`;
   try{h+=raubHtml(a);}catch(e){console.warn('Raubzug-Anzeige',e);}
   try{h+=lagerHtml(a);}catch(e){console.warn('Lager-Anzeige',e);}
@@ -16208,7 +16229,7 @@ function startScenario(id){const D=SCEN[id];if(!D)return;newGame(D.slot);S.addon
   S.known=PROV_DEF.map(()=>false);for(const r of D.reveal||[]){if(REG[r])REG[r].provs.forEach(i=>S.known[i]=true);else if(PI[r]!=null)S.known[PI[r]]=true;}discover();
   for(const x of PLAYABLE)if(S.fac[x]){S.fac[x].dyn=null;S.fac[x].cand=null;S.fac[x].hof={};}
   try{if(D.house)dynOf(D.slot).house=D.house;}catch(e){}
-  try{const R=dynOf(D.slot).ruler;const hero=D.armies.find(x=>x.hero);if(R&&hero){R.n=D.ruler||hero.hero;R.age=42;}}catch(e){}
+  try{const R=dynOf(D.slot).ruler;const hero=D.armies.find(x=>x.hero);if(R&&hero){R.n=D.ruler||hero.hero;R.age=42;if(D.sex)R.sex=D.sex;}}catch(e){}
   if(PI[D.cap]!=null)S.fac[D.slot].capP=PI[D.cap];for(const f in (D.caps||{})){const i=PI[D.caps[f]];if(i!=null&&S.fac[f]&&S.prov[i].owner===f)S.fac[f].capP=i;}// v202: eigene Hauptstädte je Reich
   // v212: Häfen und Startflotten aus dem Szenario (Wikinger starten mit Langschiffen)
   for(const id2 of D.ports||[]){const i=PI[id2];if(i!=null)S.prov[i].b.port=Math.max(S.prov[i].b.port||0,1);}
@@ -19468,6 +19489,144 @@ kampZiel('naresuan','Akt III · Die säumigen Feldherren','Akt III · Zwei Front
  'Birma kann nach jeder Regenzeit wiederkommen, und im Osten wartet Kambodscha. Bevor Naresuan gegen Lovek zieht, müssen Norden und Hauptstadt gedeckt sein.',
  {cond:'heere',orte:[['sukhothai'],['ayutthaya']],txt:'Je ein Heer in Sukhothai und in Ayutthaya.'},{gold:300});
 
+/* ===================== Geschichten Amerika und Afrika: Tzitzipandácuare, Amanirenas, Askia Muhammad (Schalter GESCH_AAM) ===================== */
+const GESCH_AAM=true;
+if(GESCH_AAM){
+Object.assign(PEOPLE,{kusch:{name:'Kusch',color:'#8a3a22',prefix:'Heer',desc:'Das Königreich am mittleren Nil mit der Hauptstadt Meroe.',next:[]},
+  sonni:{name:'Sonni Baru',color:'#6a4a2a',prefix:'Heer',desc:'Die Anhänger des Hauses Sonni.',next:[]},
+  mossi_r:{name:'Mossi-Reiche',color:'#7a2a2a',prefix:'Heer',desc:'Reiterreiche südlich des Niger-Bogens.',next:[]},
+  hausa_s:{name:'Hausa-Städte',color:'#2a6a5a',prefix:'Heer',desc:'Ummauerte Handelsstädte zwischen Niger und Tschadsee.',next:[]}});
+Object.assign(SC_LEG,{
+  tzitzi:{h:'Tzitzipandácuare',cul:['indigen'],tr:['taktiker','standhaft'],r:{n:'Kupferäxte vom See',d:'Angriff aller Heere +3 %',k:'atk',v:0.03}},
+  amanirenas:{h:'Amanirenas',cul:['afrikanisch','aegyptisch'],tr:['standhaft','tapfer'],r:{n:'Der Kopf unter der Schwelle',d:'Ordnung +0,5',k:'order',v:0.5}},
+  askia:{h:'Askia Muhammad',cul:['afrikanisch','berber','arabisch'],tr:['richter','ausbilder'],r:{n:'Die geeichten Maße',d:'Steuern +5 %',k:'tax',v:0.05}}});
+const aamSpawn=(f,id,u,gen)=>{const i=PI[id];if(i!=null)scenArmy(f,i,u,gen);try{refreshOwnership();}catch(e){}};
+const aamWahl=(t,txt,frage,flag,a,b,img)=>({t,img,txt,vo:txt,g:{cond:'choice',flag:'k_'+flag,txt:frage},rew:{gold:0},choice:[a,b]});
+Object.assign(SCEN,{
+ tzitzi:{n:'Herren des Sees',sub:'Tzitzipandácuare und die Purépecha',ruler:'Tzitzipandácuare',ep:3,year:1454,ypt:0.4,slot:'tarasken',people:'tarasken',cul:'indigen',turns:64,img:'am_tribut',startGold:450,
+  desc:'1454. Am See von Pátzcuaro teilen sich drei Städte die Herrschaft, die einst Tariácuri begründet hat. Tzitzipandácuare will sie unter einem Herrn vereinen. Jenseits der Berge im Osten wächst der Dreibund.',
+  win:'Die Purépecha blieben, was kein anderes Volk in der Nachbarschaft der Mexica war: unbesiegt von ihnen. Ihre Grenzfesten hielten, ihre Schmiede gossen Kupfer und Bronze. Erst eine Generation nach dem Fall Tenochtitlans verloren sie ihre Selbstständigkeit an die Spanier. Ihre Sprache wird in Michoacán bis heute gesprochen.',
+  lose:'Die Städte am See gehen wieder eigene Wege. Wer allein steht, zahlt bald Tribut an das Hochtal.',
+  feats:['Die drei Städte am See','Kupfer und Bronze','Der Sieg bei Taximaroa'],
+  own:{tarasken:['michoacan'],azteken:['tenochtitlan'],samniten:['oaxaca'],tarent:['veracruz']},free:['zacatecas'],
+  peopleOf:{tarasken:'tarasken',azteken:'azteken',samniten:'mixteken',tarent:'totonaken'},
+  armies:[{f:'tarasken',p:'michoacan',hero:'Tzitzipandácuare',u:[['missile','tarbog'],['missile','tarbog'],['spear'],['spear'],['sword','jaguar'],['sword']]},
+   {f:'tarasken',p:'michoacan',gen:'Zuangua',u:[['missile','tarbog'],['spear'],['sword']]},
+   {f:'azteken',p:'tenochtitlan',gen:'Moctezuma Ilhuicamina',u:[['sword','jaguar'],['spear'],['spear'],['missile']]},
+   {f:'samniten',p:'oaxaca',u:[['spear'],['missile']]},{f:'tarent',p:'veracruz',u:[['spear'],['missile']]}],
+  allies:[],wars:[],cap:'michoacan',
+  reveal:['neuspanien'],
+  names:{michoacan:['Michoacán','Tzintzuntzan'],zacatecas:['Chichimekenland','Zacatecas'],tenochtitlan:['Anáhuac','Tenochtitlan']},
+  chapter:{t:'Herren des Sees: Tzitzipandácuare und die Purépecha',img:'am_tribut',txt:'Am See von Pátzcuaro, um 1454. Die Alten erzählen von Tariácuri, der aus Jägern und Fischern ein Herrscherhaus machte und die Macht auf drei Städte verteilte: Pátzcuaro, Ihuatzio und Tzintzuntzan. Jetzt regiert in Tzintzuntzan sein Nachfahr Tzitzipandácuare. Er ist der Irecha, und er will, dass es nur einen Irecha gibt.',steps:[
+   {t:'Akt I · Das Feuer des Curicaueri',txt:'Curicaueri, der Gott des Feuers, hat den Vorfahren das Land versprochen. Solange sein Holz brennt, gehört es ihnen. Errichte in Tzintzuntzan die großen Plattformen, die Yácatas: Baue den Tempel auf Stufe II.',g:{cond:'bau',k:['temple'],lv:2,p:'michoacan',txt:'Tempel II in Tzintzuntzan.'},rew:{gold:200,order:1}},
+   aamWahl('Akt I · Drei Städte, ein Herr','Die Herren von Pátzcuaro und Ihuatzio sind Verwandte. Sie erinnern daran, dass Tariácuri die Macht geteilt hat. Tzitzipandácuare kann Tribut und Heeresfolge in Tzintzuntzan bündeln oder den Vettern ihre Würde lassen.','Über die drei Städte entscheiden.','tz_sitz',
+     {l:'Alles nach Tzintzuntzan',d:'Steuern +12 % für 40 Runden, Ordnung −1 für 10 Runden',act:'tz_sitz'},{l:'Den Vettern ihre Würde lassen',d:'Ordnung +2 für 30 Runden',act:'tz_rat'}),
+   {t:'Akt II · Der Norden',txt:'Nördlich des Sees beginnt das Land der Jäger, die die Nahua Chichimeken nennen. Auch die Vorfahren der Herren vom See rühmen sich dieser Herkunft. Wer die Wege dort hält, sichert Obsidian, Häute und Krieger. Nimm Zacatecas.',g:{hold:['zacatecas']},rew:{gold:300}},
+   {t:'Akt II · Kupfer und Bronze',txt:'Die Schmiede vom See gießen Kupfer und Bronze zu Äxten, Nadeln, Zangen und Schellen, wie es kaum ein anderes Volk in Mittelamerika versteht. Gib dem Handwerk einen Ort: Baue in Tzintzuntzan einen Markt oder ein Lagerhaus auf Stufe II.',g:{cond:'bau',k:['market','lagerhaus'],lv:2,p:'michoacan',txt:'Markt oder Lagerhaus II in Tzintzuntzan.'},rew:{gold:250,tax:0.05}},
+   {t:'Akt III · Die Grenze im Osten',txt:'Kaufleute berichten, dass in Tenochtitlan ein neuer Herrscher die Krieger mustert. Entlang der östlichen Grenze lässt der Irecha Posten und Wälle anlegen. Baue Mauern in Tzintzuntzan.',g:{build:['walls',1,'michoacan']},rew:{gold:200}},
+   {t:'Akt III · Taximaroa',img:'am_blumenkrieg',txt:'1479 zieht Axayácatl mit dem Heer des Dreibunds nach Westen. Bei Taximaroa treffen sie auf die Krieger vom See: auf Bogenschützen, Schleuderer und Männer mit Äxten aus Kupfer. Gewinne 2 Schlachten.',g:{wins:2},rew:{gold:400}},
+   {t:'Akt IV · Die Schatzkammer des Irecha',txt:'Auf den Inseln im See liegen Gold, Silber, Federn und feine Stoffe, der Schatz des Herrschers und seiner Götter. Ein volles Haus ernährt die Grenzfesten. Sammle 1000 Gold.',g:{gold:1000},rew:{gold:0}}],
+   end:{t:'Der Irecha',txt:'Die Krieger des Dreibunds sind geschlagen, nur ein Teil von ihnen kehrt über die Berge zurück. Sie werden die Grenze noch oft versuchen und nicht durchbrechen. Was soll von dieser Herrschaft bleiben?',opts:[
+     {l:'Die Grenzfesten',d:'Garnisonen +20 % für 40 Runden',fx:{gar:0.2}},{l:'Die Werkstätten',d:'Steuern +15 % für 40 Runden',fx:{tax:0.15}},{l:'Das eine Haus am See',d:'Ordnung +2 für 40 Runden',fx:{order:2}}]}},
+  hooks:{5:f=>{SCX.war('azteken',f);aamSpawn('azteken','tenochtitlan',[['sword','jaguar'],['sword','jaguar'],['spear'],['spear'],['missile']],'Axayácatl');addLog('Axayácatl zieht mit dem Heer des Dreibunds nach Westen.',true,'bad');}},
+  gold:f=>SCX.own('zacatecas',f)},
+ amanirenas:{n:'Amanirenas',sub:'Die Kandake gegen Rom',ruler:'Amanirenas',sex:'f',ep:0,year:-25,ypt:0.1,slot:'numider',people:'kusch',cul:'afrikanisch',turns:60,img:'ev_goldkarawane_af',startGold:600,
+  desc:'25 v. Chr. Seit fünf Jahren ist Ägypten römisch. Der neue Präfekt behandelt die Länder südlich von Syene als Schutzgebiet und verlangt Abgaben. In Meroe herrscht die Kandake Amanirenas.',
+  win:'Strabo, der den römischen Präfekten kannte, beschreibt die Kandake als eine Frau von männlichem Mut, die ein Auge verloren hatte. Ihre Gesandten trafen Augustus auf Samos. Er gewährte ihnen, was sie verlangten, und erließ den Tribut. Kusch blieb unabhängig und baute noch jahrhundertelang Tempel und Pyramiden.',
+  lose:'Die Legionen stehen in Napata und bleiben. Meroe zahlt Tribut, und über die Grenze am Nil bestimmt der Präfekt in Alexandria.',
+  feats:['Eine Herrscherin führt','Nubische Bogenschützen','Frieden mit Augustus'],
+  own:{numider:['meroe','dongola','faras'],rom:['assuan','thebais','memphis','alexandria','numidien']},free:['alwa','beja'],
+  peopleOf:{numider:'kusch'},
+  armies:[{f:'numider',p:'faras',hero:'Amanirenas',u:[['missile','nubbow'],['missile','nubbow'],['missile','nubbow'],['spear'],['spear'],['spear'],['sword'],['cav']]},
+   {f:'numider',p:'dongola',gen:'Prinz Akinidad',u:[['missile','nubbow'],['spear'],['sword']]},
+   {f:'rom',p:'assuan',u:[['sword'],['spear']]},{f:'rom',p:'memphis',u:[['sword'],['sword'],['spear'],['cav']]}],
+  allies:[],wars:[['numider','rom']],cap:'meroe',capGrace:6,
+  reveal:['nubien','aegypten'],
+  names:{meroe:['Meroe','Meroe'],dongola:['Napata','Napata'],faras:['Unternubien','Primis'],assuan:['Syene','Syene']},
+  chapter:{t:'Amanirenas: Die Kandake gegen Rom',img:'ev_goldkarawane_af',txt:'Meroe, im Jahr 25 v. Chr. Zwischen den Pyramiden der Vorfahren und den Öfen, in denen Eisen geschmolzen wird, herrscht Amanirenas. Im Norden hat sich die Welt verändert: Kleopatra ist tot, Ägypten gehört Augustus. Sein Präfekt ließ in Philae eine Inschrift setzen, die Kusch zu einem Reich unter römischem Schutz erklärt. Nun ist ein Teil der Besatzung nach Arabien abgezogen.',steps:[
+   {t:'Akt I · Syene',txt:'Syene, die Insel Elephantine und der Tempel von Philae sind schwach besetzt. Wer jetzt zuschlägt, zeigt Rom, dass Kusch keinen Schutzherrn braucht. Nimm Syene.',g:{hold:['assuan']},rew:{gold:300}},
+   aamWahl('Akt I · Der Kopf des Augustus','Auf den Plätzen von Syene stehen Bildnisse des neuen Herrn Ägyptens. Die Krieger stürzen sie und bringen einen Kopf aus Bronze nach Süden, mit Augen aus Stein und Glas.','Über den Bronzekopf entscheiden.','am_kopf',
+     {l:'Unter die Tempelschwelle legen',d:'Jeder, der eintritt, tritt auf den Kaiser. Ordnung +2 für 30 Runden',act:'am_kopf'},{l:'Als Pfand verwahren',d:'Händler zahlen 500 Gold Vorschuss auf den späteren Rückkauf',act:'am_pfand'}),
+   {t:'Akt II · Petronius',txt:'Der Präfekt Publius Petronius sammelt, was er hat: weniger Männer als Kusch, aber in Reih und Glied geschult. Er marschiert nilaufwärts. Stelle dich ihm und gewinne eine Schlacht.',g:{wins:1},rew:{gold:300}},
+   {t:'Akt II · Napata brennt nicht wieder',txt:'Napata am heiligen Berg ist die alte Stadt der Könige. Strabo berichtet, Petronius habe sie zerstört. Lass es nicht so weit kommen: Halte Napata 6 Runden.',g:{cond:'holdfor',ids:['dongola'],n:6,k:'am_napata',txt:'Napata 6 Runden halten.'},rew:{gold:300}},
+   {t:'Akt III · Primis',txt:'Auf dem Felsen von Primis über dem Nil entscheidet sich, wo die Grenze läuft. Wer die Festung hält, sieht jedes Schiff. Halte Unternubien 5 Runden.',g:{cond:'holdfor',ids:['faras'],n:5,k:'am_primis',txt:'Unternubien (Primis) 5 Runden halten.'},rew:{gold:300}},
+   aamWahl('Akt III · Die Gesandten','Petronius lässt ausrichten, wer Klage führe, solle sie dem Kaiser selbst vortragen. Augustus weilt auf der Insel Samos, weit jenseits des Meeres. Man kann Gesandte schicken oder weiterkämpfen.','Über die Gesandtschaft entscheiden.','am_samos',
+     {l:'Gesandte nach Samos',d:'Friede mit Rom, Steuern +10 % für 40 Runden',act:'am_samos'},{l:'Weiter Krieg führen',d:'Angriff +8 % für 30 Runden',act:'am_krieg'}),
+   {t:'Akt IV · Das Reich der Kandaken',txt:'Krieg und Verhandlung sind nur die halbe Herrschaft. Die Götter wollen Häuser. Baue den Tempel in Meroe auf Stufe II.',g:{build:['temple',2,'meroe']},rew:{gold:0}}],
+   end:{t:'Kandake',txt:'Kein Tribut verlässt Meroe. Die Grenze liegt dort, wo die Heere von Kusch sie gehalten haben. Was soll von Amanirenas bleiben?',opts:[
+     {l:'Die Bogenschützen',d:'Angriff +10 % für 40 Runden',fx:{atk:0.1}},{l:'Die Tempel',d:'Ordnung +2 für 40 Runden',fx:{order:2}},{l:'Die Wege nach Norden',d:'Steuern +15 % für 40 Runden',fx:{tax:0.15}}]}},
+  hooks:{2:f=>{aamSpawn('rom','assuan',[['sword','legion'],['sword','legion'],['spear'],['cav']],'Publius Petronius');addLog('Petronius zieht nilaufwärts.',true,'bad');}},
+  gold:f=>SCX.own('thebais',f)},
+ askia:{n:'Askia Muhammad',sub:'Die Ordnung von Gao',ruler:'Askia Muhammad',ep:3,year:1493,ypt:0.5,slot:'numider',people:'songhai',cul:'afrikanisch',turns:70,img:'ev_goldkarawane_af',startGold:500,
+  desc:'1493. Sonni Ali hat am Niger ein großes Reich erobert und ist auf dem Heimweg gestorben. Sein Sohn Sonni Baru folgt ihm. Der Heerführer Muhammad Turre erkennt ihn nicht an.',
+  win:'Askia Muhammad gab Songhai Ämter, Statthalter, ein stehendes Heer und geeichte Maße. Timbuktu wurde eine der großen Städte der Gelehrsamkeit. 1528, alt und erblindet, setzte ihn sein eigener Sohn ab. Sein Grab in Gao steht noch heute. Das Reich hielt bis zum Einfall aus Marokko 1591.',
+  lose:'Sonni Barus Anhänger behaupten sich. Das Reich am Niger zerfällt wieder in die Herrschaften, aus denen Sonni Ali es zusammengezwungen hatte.',
+  feats:['Thronstreit am Niger','Pilgerfahrt und Gelehrte','Salz- und Goldwege'],
+  own:{numider:['timbuktu'],seleukiden:['gao'],rom:['mali_k'],ptolemaeer:['mossi'],araber:['air'],aksum:['hausa']},free:['numidien'],
+  peopleOf:{numider:'songhai',seleukiden:'sonni',rom:'mali',ptolemaeer:'mossi_r',araber:'tuareg',aksum:'hausa_s'},
+  armies:[{f:'numider',p:'timbuktu',hero:'Askia Muhammad',u:[['cav','mandinka'],['cav','mandinka'],['spear'],['spear'],['spear'],['missile','malibog'],['missile','malibog'],['sword']]},
+   {f:'numider',p:'timbuktu',gen:'Umar Komdiagha',u:[['cav','mandinka'],['spear'],['missile','malibog']]},
+   {f:'seleukiden',p:'gao',gen:'Sonni Baru',u:[['cav','mandinka'],['spear'],['spear'],['missile','malibog'],['sword']]},
+   {f:'rom',p:'mali_k',u:[['cav','mandinka'],['spear'],['missile','malibog']]},
+   {f:'ptolemaeer',p:'mossi',u:[['cav'],['spear'],['missile']]},{f:'araber',p:'air',u:[['cav'],['spear']]},{f:'aksum',p:'hausa',u:[['spear'],['missile']]}],
+  allies:[],wars:[['numider','seleukiden']],cap:'timbuktu',
+  reveal:['sahel_w','sahel_o','sahara'],
+  names:{gao:['Gao','Gao'],timbuktu:['Timbuktu','Timbuktu']},
+  chapter:{t:'Askia Muhammad: Die Ordnung von Gao',img:'ev_goldkarawane_af',txt:'Am Niger, im Frühjahr 1493. Sonni Ali hat Timbuktu und Djenné genommen und die Flüsse mit Kriegsbooten beherrscht. Er war gefürchtet, auch von den Gelehrten. Nun ist er tot. In Gao trägt sein Sohn Sonni Baru die Würde. Muhammad Turre, einer der erfahrensten Heerführer des Vaters, verlangt, dass der neue Herr sich offen zum Islam bekennt. Baru lehnt ab.',steps:[
+   {t:'Akt I · Anfao',txt:'Bei Anfao, nahe Gao, stehen sich die Heere des alten Reiches gegenüber. Wer hier siegt, bekommt Flotte, Reiterei und Schatz. Nimm Gao.',g:{hold:['gao']},rew:{gold:400}},
+   aamWahl('Akt I · Die Gelehrten von Timbuktu','Unter Sonni Ali sind Gelehrte aus Timbuktu geflohen. Der Askia ruft sie zurück. Sie erwarten Gehör bei Hof und Ruhe vor den Steuereinnehmern.','Über die Gelehrten entscheiden.','as_gel',
+     {l:'Steuerfreiheit und Richterämter',d:'Ordnung +2 für 30 Runden, Forschung +10 % für 30 Runden',act:'as_gel'},{l:'Rat ja, Vorrechte nein',d:'Steuern +10 % für 30 Runden',act:'as_rat'}),
+   {t:'Akt II · Die Pilgerfahrt',txt:'1496 bricht der Askia nach Mekka auf, mit Reitern, Fußvolk und viel Gold. In Kairo wird er als Kalif, als Stellvertreter im Land Takrur, anerkannt. Kein Gegner daheim kann ihm nun die Rechtmäßigkeit absprechen. Halte 900 Gold bereit.',g:{gold:900},rew:{order:2,gold:0}},
+   {t:'Akt III · Der Salzweg',txt:'Im Norden führen die Karawanen über Agadez und die Gebirge des Aïr. Salz geht nach Süden, Gold nach Norden. Wer die Wege hält, verdient an beidem. Nimm das Aïr.',g:{hold:['air']},rew:{gold:400,tax:0.05}},
+   {t:'Akt III · Die Städte der Hausa',txt:'Östlich des Niger liegen die ummauerten Städte der Hausa, mit Färbern, Gerbern und großen Märkten. Nimm das Hausaland.',g:{hold:['hausa']},rew:{gold:400}},
+   {t:'Akt IV · Statthalter und Maße',txt:'Ein so großes Land regiert man nicht vom Sattel aus. Der Askia setzt Statthalter für die Provinzen ein, Aufseher für die Märkte und lässt die Maße eichen. Baue in Gao einen Markt auf Stufe II.',g:{build:['market',2,'gao']},rew:{gold:0}}],
+   end:{t:'Askia',txt:'Von den Salzgruben der Wüste bis zu den Städten der Hausa gilt das Wort aus Gao. Was soll bleiben?',opts:[
+     {l:'Die Ämter',d:'Ordnung +2 für 40 Runden',fx:{order:2}},{l:'Die Märkte',d:'Steuern +15 % für 40 Runden',fx:{tax:0.15}},{l:'Das stehende Heer',d:'Angriff +10 % für 40 Runden',fx:{atk:0.1}}]}},
+  hooks:{},
+  gold:f=>SCX.own('mossi',f)&&SCX.own('mali_k',f)}});
+
+kampW('tz_sitz','tz_sitz',0,(f,m)=>{m('tax',0.12,40,'Alles nach Tzintzuntzan');m('order',-1,10,'Gekränkte Vettern');});
+kampW('tz_rat','tz_sitz',0,(f,m)=>m('order',2,30,'Drei Städte im Einvernehmen'));
+kampEin('tzitzi','Akt II · Der Norden','Akt II · Die Fischer und die Jäger','am_salz',
+ 'Fischer vom See, Bauern und die Nachfahren der Jäger sprechen nicht alle gleich und opfern nicht alle gleich. Der Petámuti, der oberste Priester, erzählt jedes Jahr die Geschichte der Herren vor allem Volk.','Über die Völker am See entscheiden.',
+ [{l:'Eine Geschichte für alle',d:'Ordnung +1 für 40 Runden',act:'tz_eins'},{l:'Die Krieger zuerst ehren',d:'Angriff +8 % für 25 Runden',act:'tz_krieger'}]);
+kampW('tz_eins','tz_eins',0,(f,m)=>m('order',1,40,'Die Rede des Petámuti'));
+kampW('tz_krieger','tz_eins',0,(f,m)=>m('atk',0.08,25,'Geehrte Krieger'));
+kampEin('tzitzi','Akt III · Die Grenze im Osten','Akt III · Flüchtlinge','av_tikal',
+ 'Familien aus dem Osten, die dem Dreibund entkommen sind, bitten um Land an der Grenze. Als Gegenleistung wollen sie dort wachen.','Über die Flüchtlinge entscheiden.',
+ [{l:'Ansiedeln',d:'Ein neues Grenzheer, Ordnung −1 für 10 Runden',act:'tz_auf'},{l:'Weiterschicken',d:'+300 Gold aus den Speichern, die sonst gebraucht würden',act:'tz_ab'}]);
+kampW('tz_auf','tz_auf',0,(f,m)=>{kHeer(f,'michoacan',[['spear'],['spear'],['missile','tarbog']],'Grenzwache');m('order',-1,10,'Neue Nachbarn');});
+kampW('tz_ab','tz_auf',0,f=>{S.fac[f].gold+=300;});
+
+kampW('am_kopf','am_kopf',0,(f,m)=>m('order',2,30,'Der Kaiser unter der Schwelle'));
+kampW('am_pfand','am_kopf',0,f=>{S.fac[f].gold+=500;});
+kampW('am_samos','am_samos',0,(f,m)=>{m('tax',0.1,40,'Friede mit Rom');try{const d=dip(f,'rom');d.st='peace';d.rel=20;}catch(e){}});
+kampW('am_krieg','am_samos',0,(f,m)=>m('atk',0.08,30,'Kein Friede ohne Sieg'));
+kampEin('amanirenas','Akt II · Petronius','Akt II · Das Eisen von Meroe','ev_haendler',
+ 'Die Öfen von Meroe brauchen Holzkohle, und die Wälder am Fluss werden licht. Die Schmiede können jetzt Pfeilspitzen für den Krieg gießen und schmieden oder Geräte für die Felder.','Über die Öfen entscheiden.',
+ [{l:'Pfeilspitzen für das Heer',d:'Angriff +10 % für 25 Runden',act:'am_pfeil'},{l:'Hacken für die Felder',d:'Steuern +8 % für 30 Runden',act:'am_hacke'}]);
+kampW('am_pfeil','am_pfeil',0,(f,m)=>m('atk',0.1,25,'Eisen für die Bogenschützen'));
+kampW('am_hacke','am_pfeil',0,(f,m)=>m('tax',0.08,30,'Gutes Gerät'));
+kampEin('amanirenas','Akt III · Primis','Akt III · Die Wüstenvölker','ev_thron',
+ 'Die Völker zwischen Nil und Rotem Meer kennen jeden Brunnen. Gegen Geschenke reiten sie mit Kusch, ohne Geschenke vielleicht mit dem Präfekten.','Über die Wüstenvölker entscheiden.',
+ [{l:'Geschenke schicken',d:'300 Gold. Ein Trupp aus der Wüste stößt dazu',act:'am_gabe'},{l:'Brunnen selbst besetzen',d:'Ordnung +1 für 20 Runden',act:'am_brunnen'}]);
+kampW('am_gabe','am_gabe',300,f=>kHeer(f,'meroe',[['cav'],['cav'],['missile','nubbow']],'Reiter der Wüste'));
+kampW('am_brunnen','am_gabe',0,(f,m)=>m('order',1,20,'Gesicherte Brunnen'));
+
+kampW('as_gel','as_gel',0,(f,m)=>{m('order',2,30,'Die Richter von Timbuktu');m('rp',0.1,30,'Gelehrte kehren zurück');});
+kampW('as_rat','as_gel',0,(f,m)=>m('tax',0.1,30,'Alle zahlen'));
+kampEin('askia','Akt II · Die Pilgerfahrt','Akt II · Das stehende Heer','battle_win',
+ 'Sonni Ali rief zu jedem Feldzug die Männer von den Feldern. Der Askia kann ein Heer halten, das immer dient, und die Bauern bei der Saat lassen.','Über das Heer entscheiden.',
+ [{l:'Ein stehendes Heer',d:'Angriff +10 % für 40 Runden, Steuern −5 % für 40 Runden',act:'as_heer'},{l:'Aufgebot wie bisher',d:'Ein zusätzliches Heer in Timbuktu, Ordnung −1 für 10 Runden',act:'as_auf'}]);
+kampW('as_heer','as_heer',0,(f,m)=>{m('atk',0.1,40,'Stehendes Heer');m('tax',-0.05,40,'Sold');});
+kampW('as_auf','as_heer',0,(f,m)=>{kHeer(f,'timbuktu',[['spear'],['spear'],['missile','malibog']],'Aufgebot vom Fluss');m('order',-1,10,'Leere Felder');});
+kampEin('askia','Akt III · Die Städte der Hausa','Akt III · Die Brüder','ev_unrest',
+ 'Umar Komdiagha, der Bruder des Askia, hat die Heere mit geführt. In Gao raten manche, ihm das Land im Westen zu geben. Andere warnen: Ein starker Bruder ist ein zweiter Herr.','Über den Bruder entscheiden.',
+ [{l:'Ihm den Westen geben',d:'Ordnung +1 für 30 Runden',act:'as_west'},{l:'Ihn am Hof halten',d:'Steuern +6 % für 30 Runden',act:'as_hof'}]);
+kampW('as_west','as_west',0,(f,m)=>m('order',1,30,'Der Bruder als Statthalter'));
+kampW('as_hof','as_west',0,(f,m)=>m('tax',0.06,30,'Alles bleibt beim Askia'));
+}
+
 // ---- Entscheidungen für Republik, Hannibal und Wikinger: Frage neben der Kette (deren Schrittnummern bleiben)
 function kampNeben(id,bei,t,img,txt,choice){const D=SCEN[id];if(!D.chapter.steps.some(x=>x.t===bei)){console.warn('Schritt fehlt',id,bei);return;}(D.neben=D.neben||{})[bei]={t,img,txt,choice};}
 function kampNebenEv(k){const N=S.scen&&SCEN[S.scen.id].neben,q=N&&N[k];if(!q||S.scen.flags['k_'+q.choice[0].act])return null;
@@ -21048,6 +21207,7 @@ aksum|0-2|Zoskales,Gadarat,Endubis,Aphilas,Wazeba,Ousanas,Ezana,Kaleb,Armah,Ella
 aethiopien|3-4|Fasil,Mikael,Wossen Seged,Gelawdewos,Dagalhan,Degelhan,Isaak,Fasilides,Iyasu,Eskender,Gugsa,Wolde Selassie,Gebre,Wube|Eleni,Seble,Mentewab,Walatta,Sabla,Taytu|von Gondar,von Schoa,von Tigray,von Godscham,von Begemder,von Lasta,Sehul,von Amhara
 medri_bahri|3-4|Roel,Isaak,Yeshaq,Habte Mikael,Gebre Kristos,Solomon,Bokru,Wolde Kiros,Tesfazion,Habtesion,Kinfu,Zerai|Eleni,Masqal,Walatta,Letekidan|von Debarwa,von Hamasien,von Tsazega,von Hazega,von Serae,von Akele Guzay`;
 const VN={};for(const z of VN_T.split('\n')){const[a,e,m,w,b]=z.split('|'),E=e.split('-').map(Number),q={e:E,m:m.split(','),f:w.split(','),s:b.split(',')};for(const k of a.split(','))(VN[k]=VN[k]||[]).push(q);}
+VN.kusch=[{e:[0,0],m:['Akinidad','Teriteqas','Arikankharor','Shorkaror','Tanyidamani','Arkamani'],f:['Amanishakheto','Amanitore','Nawidemak','Shanakdakhete'],s:['von Meroe','von Napata']}];
 function vnPool(f,e){const L=VN[facPid(f)];if(!L)return null;e=e==null?ep():e;return L.find(x=>e>=x.e[0]&&e<=x.e[1])||null;}
 // Ostasien, Suedostasien: Heerfuehrer und Beamte mit eigenem Familiennamen (nicht dem des Herrscherhauses) statt beruehmter Personen aus anderen Jahrhunderten
 const ASS={cn0:'Meng,Wang,Bai,Li,Tian,Zhao,Wei,Gongsun,Sima,Zhang,Guo,Pang,Yue,Ying',cn1:'Wang,Xie,Huan,Yin,Cui,Lu,Yuan,Liu,Shen,Tan,Zhu,Xiahou',cn2:'Zhao,Li,Yang,Wang,Han,Zhang,Liu,Cao,Pan,Di,Shi,Chen,Guo,Meng',cn3:'Wang,Yang,Li,Yu,Xu,Zhang,Liu,Chen,Hu,Qi,Shen,Ma,Tang,Lin',cn4:'Zhang,Yue,Yang,Sun,Lin,Chen,Fuca,Niohuru,Guwalgiya,Li,Zeng,Luo,Wang,Liu',
@@ -21350,7 +21510,18 @@ const STANCES={
   pluendern:{n:'Plündern',ico:'✦',d:'Überfällt die reichste feindliche Nachbarprovinz: Gold für dich, dort halbe Steuern und Unruhe.'},
   belagern:{n:'Belagerung',ico:'⛺',d:'Schließt eine feindliche Stadt ein. Die Garnison hungert aus, Mauern werden schwächer, nach spätestens acht Runden ergibt sie sich.'},
 };
-function stanceDef(a){return!a?1:a.st==='fest'?1.25:a.st==='hinter'?1.3:a.st==='gewalt'?0.85:1;}
+function stanceDef(a){return!a?1:a.st==='sammeln'?1-SAMMEL.schwach:a.st==='fest'?1.25:a.st==='hinter'?1.3:a.st==='gewalt'?0.85:1;}
+/* ===== Haltung „Sammeln“ (28.12., Wunsch Moritz): Das Heer bleibt im eigenen Land stehen, füllt deutlich schneller auf und zieht Mannschaften aus den eigenen Nachbarprovinzen heran, ist dafür verwundbarer.
+   Schalter SAMMEL_AN (Spieler), SAMMEL_KI (Computerreiche). „Befestigt/Lagern“ (fest) bleibt: Abwehr statt Zulauf. Vollzählige Heere beenden die Haltung von selbst. ===== */
+let SAMMEL_KI=false;
+const SAMMEL_AN=true,SAMMEL={grund:0.08,je:0.03,max:4,schwach:0.25,kiAb:0.65};
+STANCES.sammeln={n:'Sammeln',ico:'⊕',d:'Füllt deutlich schneller auf: je Runde +8 %, dazu +3 % je eigener Nachbarprovinz (höchstens vier). Verteidigung −25 %.'};
+function sammelNachbarn(a){return[...ADJ[a.p]].filter(n=>!isSeaLink(a.p,n)&&S.prov[n].owner===a.f&&!siegeAt(n)&&!armiesAt(n).some(x=>x.f!==a.f&&atWar(a.f,x.f))).length;}
+function sammelPlus(a){return a.st==='sammeln'?SAMMEL.grund+SAMMEL.je*Math.min(SAMMEL.max,sammelNachbarn(a)):0;}
+function sammelStand(a){let m=0,x=0;for(const u of a.units){const mx=uStat(a.f,u).men;m+=Math.min(mx,u.men);x+=mx;}return x?m/x:1;}
+function sammelEnde(a){if(a.st!=='sammeln'||sammelStand(a)<0.999)return;a.st=null;if(a.f===S.player)addLog(`${a.name} ist wieder vollzählig.`,true,'good');}
+function aiSammeln(f,a){if(!SAMMEL_KI||!SAMMEL_AN||a.boat||a.mp<maxMP(a)||S.prov[a.p].owner!==f||sammelStand(a)>=SAMMEL.kiAb)return false;
+  if([...ADJ[a.p]].some(n=>{const o=S.prov[n].owner;return o!==f&&o!=='frei'&&atWar(f,o)||armiesAt(n).some(x=>x.f!==f&&atWar(f,x.f));}))return false;setStance(a,'sammeln');return a.st==='sammeln';}
 /* ===== v199: Raubzug, Verwüstung, Danegeld ===== */
 // v206 (Lückenbilder): Pakete pk_lk (55 Völker-Gesandte: _m1/_n1 für 25 Kulturen, _x1 für habescha/indigen/japanisch/koreanisch/suedostasiatisch) und pk_lb (Gebäude b_*, Artillerie u_art_e0–e2, ui_waren, ui_maerkte); heroImg bevorzugt die Epochen-Fassung vor _x1; BPK/upkKey/Wirtschaft-Banner
 // v207 (Kosmetik/Erklärtexte): Reichsvolk-Kachel (.rktile) lässt rechts Platz für den Schließen-Knopf; HELP_ACT/HELP_ATTRS um Handel (Märkte, Routen, Verträge, Kompanien, Anleihe), Forschung (data-tech), Agenten (data-hire/agact/agtgt …) und Geschichte/Szenario (story*, mission, scenbribe) erweitert; Schließen-, Zurück- und ?-Knopf erklärt. Keine Datenpakete geändert, OFF_VER unverändert.
@@ -21442,12 +21613,13 @@ function canStance(a,s){const full=a.mp>=maxMP(a);
   if(s==='gewalt')return a.st==='gewalt'?{ok:false,why:'Schon im Gewaltmarsch'}:a.mp<=0?{ok:false,why:'Keine Bewegung mehr'}:{ok:true};
   if(a.st===s)return{ok:true};
   if(!full)return{ok:false,why:'Das Heer ist in dieser Runde schon gezogen'};
+  if(s==='sammeln'&&(a.boat||sammelStand(a)>=0.999))return{ok:false,why:a.boat?'An Bord eines Schiffes':'Das Heer ist vollzählig'};
   if(s==='hinter'&&pter(a.p)==='plain')return{ok:false,why:'Braucht Wald, Hügel oder Gebirge'};
   if(s==='pluendern'&&raidTarget(a)==null)return{ok:false,why:'Keine feindliche Nachbarprovinz im Krieg'};
   if(S.prov[a.p].owner!==a.f&&s!=='gewalt')return{ok:false,why:'Nur im eigenen Land'};
   return{ok:true};}
 function setStance(a,s){if(a.st===s&&s!=='gewalt'){a.st=null;return;}if(!canStance(a,s).ok)return;if(a.st==='belagern')liftSiege(a);
-  if(s==='gewalt'){a.mp=Math.round(a.mp+maxMP(a)*0.5);a.st='gewalt';}else{a.mp=0;a.st=s;}}
+  if(s==='gewalt'){a.mp=Math.round(a.mp+maxMP(a)*0.5);a.st='gewalt';}else{a.mp=0;a.st=s;if(s==='sammeln'){a.goal=null;a.goalPt=null;}}}
 function clearStance(a){if(!a)return;if(a.st==='belagern')liftSiege(a);if(a.st!=='gewalt')a.st=null;}
 // Belagerung
 function siegeAt(ti){const s=S.sieges&&S.sieges[ti];if(!s)return null;const a=getArmy(s.aid);if(!a||a.st!=='belagern'||a.sieg!==ti||S.prov[ti].owner===a.f||!atWar(a.f,S.prov[ti].owner)||!(a.p===ti||ADJ[a.p].has(ti))){delete S.sieges[ti];if(a&&a.sieg===ti){a.st=null;a.sieg=null;if(a.p===ti&&S.prov[ti].owner!==a.f)siegeRetreat(a,ti);}return null;}return s;}
@@ -22265,6 +22437,7 @@ function culMaj(f,share){const own=provsOf(f);if(!own.length)return share?null:n
 // Heimatkultur eines Volks aus den Regionen, in denen es als Nachfolger vorgesehen ist (REG[g].p)
 let PID_CUL=null;function pidCul(pid){if(!pid)return null;if(!PID_CUL){PID_CUL={};const T={};for(const g in REG){const R=REG[g];if(!R||!R.p||!R.provs||!R.provs.length)continue;let c=null;{const m={};for(const pi of R.provs){const k=cultOfProv(pi);m[k]=(m[k]||0)+1;}let v=0;for(const k in m)if(m[k]>v){v=m[k];c=k;}}if(!c)continue;for(const L of R.p)for(const id of (L||[])){(T[id]=T[id]||{})[c]=(T[id][c]||0)+1;}}
   for(const id in T){let b=null,v=0;for(const c in T[id])if(T[id][c]>v){v=T[id][c];b=c;}PID_CUL[id]=b;}}return PID_CUL[pid]||null;}
+Object.assign(PEOPLE_CUL,{kusch:'afrikanisch',sonni:'afrikanisch',mossi_r:'afrikanisch',hausa_s:'afrikanisch'});// Geschichten Kusch und Songhai
 function facCul(f){const F=S&&S.fac&&S.fac[f];if(!F)return null;if(F.culO)return F.culO;{const pc=PEOPLE_CUL[F.people]||pidCul(F.people);if(pc)return pc;}if(F.cul)return F.cul;const m=culMaj(f);if(m)F.cul=m;return m;}
 // Staatsglaube eigenes Feld F.rel (Start: Glaube der Hauptstadt); wechselt nur bewusst (Glauben annehmen, Reformation, KI bei klarer Mehrheit)
 function facRel(f){const F=S&&S.fac&&S.fac[f];if(!F)return null;if(F.rel)return F.rel;const own=provsOf(f);if(!own.length)return null;const c=capC(f),cnt={};for(const pi of own){const r=S.prov[pi].rel;if(r)cnt[r]=(cnt[r]||0)+(pi===c?2:1);}let r=null,v=0;for(const k in cnt)if(cnt[k]>v){v=cnt[k];r=k;}if(r)F.rel=r;return r;}
@@ -26494,6 +26667,7 @@ function aiFaction(f){
   try{aiRelief(f);}catch(e){console.warn('Entsatz',e);}
   let trek=0,trD=null;
   for(const a of S.armies.filter(a=>a.f===f)){
+    if(a.st==='sammeln')a.st=null;
     if(!S.armies.includes(a)||a.mp<=0)continue;
     if(a.camp!=null&&campStep(a))continue;
     if(a.hold>=S.turn){if(!a.st&&a.mp>=maxMP(a))setStance(a,'fest');continue;}
@@ -26517,6 +26691,7 @@ function aiFaction(f){
     if(a.st==='belagern'&&siegeAt(a.sieg))continue;
     if(!homeNeed&&Math.random()<0.3){let sg=null,sv=0;for(const n of ADJ[a.p]){const o=S.prov[n].owner;if(o===f||!atWar(f,o)||raidPact(f,o)||(isHumanP(o)&&shielded()))continue;if(stopP&&isHumanP(o))continue;if(f==='rom'&&o===S.player&&hnNoLand(n))continue;if(hnNoIt(f,o,n))continue;if(o==='frei'&&((S.fac[f].gains||[]).filter(t=>S.turn-t<10).length>=frL.sg||S.armies.some(x=>x.f===f&&x.st==='belagern'&&S.prov[x.sieg]&&S.prov[x.sieg].owner==='frei')))continue;if(!canSiege(a,n).ok)continue;const r=att/Math.max(1,provDefense(n,f,true));if(r<0.75)continue;const v=r+PROV_DEF[n].tax/20;if(v>sv){sv=v;sg=n;}}if(sg!=null){startSiege(a,sg);continue;}}
     if(!homeNeed&&a.mp>=maxMP(a)&&Math.random()<0.25&&raidTarget(a)!=null&&!S.armies.some(x=>x.f===f&&x.st==='pluendern')){setStance(a,'pluendern');continue;}
+    if(!homeNeed&&aiSammeln(f,a))continue;
     if(homeNeed){if(a.mp>=maxMP(a)&&!a.st)setStance(a,pter(a.p)!=='plain'&&Math.random()<0.5?'hinter':'fest');continue;}
     let rf=null,rv=0;
     for(const n of ADJ[a.p])if(S.prov[n].owner===f&&!armiesAt(n).some(x=>x.f===f)){const t=threat(n,f)-provDefense(n);if(t>rv){rv=t;rf=n;}}
@@ -26537,7 +26712,7 @@ function aiFaction(f){
 }
 // Winterquartier: Heere, die im Winter im eigenen Land stehen und nicht belagern, kosten weniger Sold und füllen schneller auf
 function winterQ(a){return!!(S&&season()===3&&a&&!a.boat&&S.prov[a.p]&&S.prov[a.p].owner===a.f&&a.st!=='belagern');}
-function replenish(f){for(const a of S.armies){if(a.f!==f||a.hnPass)continue;const P=S.prov[a.p];if(!P||P.owner!==f)continue;const rate=0.07+0.04*(truAn(f)?truMax(a.p):P.b.barracks||0)+(a.mp>=maxMP(a)?0.04:0)+genFx(a,'rep')+(a.st==='fest'?0.03:0)+(winterQ(a)?0.03:0);for(const u of a.units){const mx=uStat(f,u).men;if(u.men<mx)u.men=Math.min(mx,Math.round(u.men+mx*rate));}}}
+function replenish(f){for(const a of S.armies){if(a.f!==f||a.hnPass)continue;const P=S.prov[a.p];if(!P||P.owner!==f)continue;const rate=0.07+0.04*(truAn(f)?truMax(a.p):P.b.barracks||0)+(a.mp>=maxMP(a)?0.04:0)+genFx(a,'rep')+(a.st==='fest'?0.03:0)+sammelPlus(a)+(winterQ(a)?0.03:0);for(const u of a.units){const mx=uStat(f,u).men;if(u.men<mx)u.men=Math.min(mx,Math.round(u.men+mx*rate));}sammelEnde(a);}}
 function hintsOff(){try{return localStorage.getItem('imperium.hints')==='off';}catch(e){return false;}}
 function devOn(){try{return localStorage.getItem('imperium.dev')==='1';}catch(e){return false;}}
 function newRound(){try{if(season()===0||!S.harv)harvRoll();fairRound();}catch(e){console.warn('Ernte/Markt',e);}try{const o=S.ownR;S.ownR=S.prov.map(P=>P.owner);if(o&&o.length===S.prov.length)S.prov.forEach((P,i)=>{if(o[i]!==P.owner){const zur=P.flipFrom===P.owner&&P.flip!=null&&S.turn-P.flip<30;P.flip=S.turn;P.flipFrom=o[i];if(o[i]!=='frei'&&o[i]!=='horde'&&P.owner!=='frei'&&P.owner!=='horde'&&S.fac[o[i]]&&S.fac[P.owner]&&atWar(o[i],P.owner)){relAdd(o[i],P.owner,-3,'Provinz erobert');if(!zur)wgAdd(o[i],P.owner,'raub',i);}}});}catch(e){}faithReset();S.doneB={};RCACHE.clear();for(const k in S.dip){const d=S.dip[k];if(d.trade)d.used=0;}try{contractRound();}catch(e){console.warn('Aufträge',e);}
@@ -30288,6 +30463,7 @@ const EMP_PID=new Set(['westrom','ostrom','byzanz','rhomaeer','hrr','habsburg','
 const TITLE_FEM={Fürst:'Fürstin',Herzog:'Herzogin',König:'Königin',Kaiser:'Kaiserin',Großkönig:'Großkönigin',Großfürst:'Großfürstin',Zar:'Zarin',Basileus:'Basilissa',Imperator:'Imperatrix',Sultan:'Sultanin',Khan:'Khatun',Khagan:'Khatun',Großkhan:'Khatun',Qore:'Kandake',Pharao:'Pharaonin',Signore:'Signora',Hochkönig:'Hochkönigin',Emir:'Emira',Despot:'Despotin',Woiwode:'Woiwodin',Großherzog:'Großherzogin',Markgraf:'Markgräfin',Kurfürst:'Kurfürstin',Graf:'Gräfin',Negus:'Nigist','Negus Nagast':'Negiste Negestat',Raja:'Rani',Maharaja:'Maharani',Wang:'Yeowang',Daimyō:'Onna-Daimyō',Vua:'Nữ vương','Hoàng đế':'Nữ hoàng đế'};
 function titleSet(f){const e=ep(),cu=facCul(f),pid=facPid(f),F=S&&S.fac[f],rel=(()=>{try{return facRel(f);}catch(x){return null;}})(),isl=rel==='islam',emp=EMP_PID.has(pid)||!!(F&&F.emp);
   const T=(n,r)=>({n,r});const EUR=['Fürstentum','Herzogtum','Königreich','Großreich'];
+  if(S&&S.scen&&f===S.player){const q={tzitzi:['Irecha','Reich der Purépecha'],amanirenas:['Kandake','Königreich Kusch'],askia:['Askia','Reich Songhai']}[S.scen.id];if(q)return T([q[0],q[0],q[0],q[0]],[q[1],q[1],q[1],q[1]]);}
   // Neue Welt
   if(cu==='indigen'){{const _a=amkTitle(f,pid);if(_a)return T(_a[0],_a[1]);}if(['azteken'].includes(pid))return T(['Tecuhtli','Tlatoani','Tlatoani','Huey Tlatoani'],['Altepetl','Stadtstaat','Königreich','Dreibund']);
     if(pid==='maya')return T(['Batab','Ajaw','Ajaw',"K'uhul Ajaw"],['Batabil','Stadtstaat','Königreich','Großreich']);
@@ -31939,6 +32115,7 @@ const HELP_ACT={
   'act:raub':'Raubzug: Das Heer zieht ins Feindesland, plündert jede Provinz, in die es kommt, und zieht weiter. Es bringt Gold, etwas Gefolge und Ruhm, aber kein Land: Die Provinz bleibt 5 bis 10 Runden verwüstet. Besonders stark für Seeräuber und Reiternomaden. Antippen beendet den Raubzug.',
   'act:stance:gewalt':()=>STANCES.gewalt.d+' Lohnt, wenn das Heer rasch ans Ziel muss.',
   'act:stance:fest':()=>STANCES.fest.d+' Lohnt, wenn ein Angriff droht.',
+  'act:stance:sammeln':()=>STANCES.sammeln.d+' Lohnt nach verlustreichen Kämpfen, fern vom Feind.',
   'act:stance:hinter':()=>STANCES.hinter.d,
   'act:stance:pluendern':()=>STANCES.pluendern.d,
   'act:plan':el=>{const p=PLANS[el.dataset.p];return p?p.d+' Gilt nur, wenn die Schlacht berechnet wird, nicht in der selbst geschlagenen.':'';},
@@ -32460,7 +32637,7 @@ let REICH_TAB='ueb',DIP_TAB='reiche';
 function dipKarten(rows){const me=S.player,nb=new Set();for(const pi of provsOf(me))for(const j of ADJ[pi])if(isAct(j)&&S.prov[j].owner!==me)nb.add(S.prov[j].owner);
   const G=[['Im Krieg',[]],['Deine Nachbarn',[]],['Verträge',[]],['Weitere Reiche',[]]],fern=[],tot=[];
   for(const r of rows){if(r.f===me)continue;if(!r.alive){tot.push(r);continue;}if(!r.ct){fern.push(r);continue;}const d=dip(me,r.f);G[atWar(me,r.f)?0:nb.has(r.f)?1:(d.trade||d.st&&d.st!=='peace'&&d.st!=='war')?2:3][1].push(r);}
-  const mp=provsOf(me).length,k=r=>{const d=dip(me,r.f),t=mainTitle(r.f);return`<button type="button" class="dk${atWar(me,r.f)?' krieg':''}" data-dipf="${r.f}" style="--c:${FACTIONS[r.f].color}"><span class="crest" style="${cst(r.f)}"></span><b>${esc(FACTIONS[r.f].name)}</b><small>${r.ps} ${r.ps===1?'Provinz':'Provinzen'}${facRank(r.f)>0&&t?' · '+esc(t):''}</small><span class="dkt">${r.f===nemF()?'<em class="nemtag">Erzfeind</em>':''}${dipBadge(r.f)}${d.trade?'<span class="dtag">Handel</span>':''}${attTag(r.f)}</span></button>`;};
+  const mp=provsOf(me).length,k=r=>{const d=dip(me,r.f),t=mainTitle(r.f);return`<button type="button" class="dk${atWar(me,r.f)?' krieg':''}" data-dipf="${r.f}" style="--c:${FACTIONS[r.f].color}"><span class="crest" style="${cst(r.f)}"></span><b>${esc(FACTIONS[r.f].name)}</b><small>${r.ps} ${r.ps===1?'Provinz':'Provinzen'}${facRank(r.f)>0&&t?' · '+esc(t):''}</small><span class="dkt">${r.f===nemF()?'<em class="nemtag">Erzfeind</em>':''}${dipBadge(r.f)}${VSYM_AN?vsym(r.f):d.trade?'<span class="dtag">Handel</span>':''}${attTag(r.f)}</span></button>`;};
   return G.filter(g=>g[1].length).map(g=>`<h3>${g[0]}</h3><div class="dkg">${g[1].map(k).join('')}</div>`).join('')+(fern.length?`<details class="mehr"><summary>${fern.length} ferne Reiche ohne Kontakt</summary><p class="note">${fern.map(r=>`${esc(FACTIONS[r.f].name)} (${r.ps})`).join(' · ')}</p></details>`:'')+(tot.length?`<p class="note">Vernichtet: ${tot.map(r=>esc(FACTIONS[r.f].name)).join(', ')}.</p>`:'');}
 function openDipHub(tab){if(tab)DIP_TAB=tab;if(!AREAS.dip.t.some(x=>x[0]===DIP_TAB))DIP_TAB='reiche';
   const unk=PLAYABLE.filter(f=>S.fac[f].alive&&!knows(f)).length;
@@ -35194,6 +35371,9 @@ const CHRON_TXT={
   kleopatra:'Kleopatra VII. war die letzte Herrscherin der Ptolemäer, einer makedonischen Dynastie, die seit Alexander dem Großen über Ägypten regierte. Sie sprach als Erste ihres Hauses Ägyptisch und verbündete sich nacheinander mit Cäsar und Marcus Antonius.',
   caesar:'Zwischen 58 und 50 v. Chr. unterwarf Gaius Iulius Cäsar ganz Gallien. Bei Alesia schloss er Vercingetorix mit einem doppelten Belagerungsring ein. 49 v. Chr. überschritt er mit seiner Legion den Rubikon und begann den Bürgerkrieg.',
   augustus:'Nach dem Sieg bei Actium 31 v. Chr. wurde Octavian der erste römische Kaiser. Er nannte sich Augustus und behielt die Formen der Republik bei, regierte aber allein. Unter ihm begann eine lange Zeit des inneren Friedens.',
+  tzitzi:'Das Reich der Purépecha in Michoacán war der mächtige westliche Nachbar der Mexica. Um 1479 schlug es das Heer Axayácatls zurück. Die Geschichte folgt dem Herrscher Tzitzipandácuare, gestützt auf die im 16. Jahrhundert aufgezeichnete Relación de Michoacán. Jahreszahlen aus dieser Zeit sind Näherungen.',
+  amanirenas:'Amanirenas, Kandake von Kusch, führte von etwa 25 v. Chr. an Krieg gegen das römische Ägypten und erreichte einen Frieden ohne Tribut. Die wichtigsten Nachrichten stammen von Strabo, also aus römischer Sicht; die meroitischen Inschriften sind noch kaum zu verstehen.',
+  askia:'Askia Muhammad kam 1493 durch einen Sieg über Sonni Alis Sohn an die Macht und regierte Songhai bis 1528. Er ordnete die Verwaltung, pilgerte nach Mekka und förderte die Gelehrten von Timbuktu.',
   kaleb:'Um 525 setzte König Kaleb von Aksum über das Rote Meer und eroberte Himjar im heutigen Jemen. Aksum prägte eigene Goldmünzen und handelte bis nach Indien. Die äthiopische Kirche verehrt Kaleb als Heiligen.',
   karl:'Karl der Große vereinte im 8. Jahrhundert große Teile Westeuropas im Frankenreich. Am Weihnachtstag des Jahres 800 krönte ihn Papst Leo III. in Rom zum Kaiser. Seine Pfalz in Aachen wurde ein Zentrum von Bildung und Kunst.',
   wikinger:'793 überfielen Nordmänner das Kloster Lindisfarne, für viele der Beginn der Wikingerzeit. Wikinger handelten, plünderten und siedelten von Konstantinopel bis Grönland. Um das Jahr 1000 erreichte Leif Eriksson die Küste Nordamerikas.',
@@ -36021,8 +36201,8 @@ function sheetOrdnen(){const B=$('#shBody'),m=UI.mode;if(!L2MQ.matches||!B||!S)r
     B.prepend(h,stats,...(ro?[ro]:[]),...(akt?[akt]:[]),...oben);try{const fh=feldHtml(pi);if(fh){const x=document.createElement('div');x.innerHTML=fh;land.push(x.firstChild);}}catch(e){}const a=mehr('land','Land und Leute',land),b=mehr('verw','Verwaltung',verw);if(a)B.appendChild(a);if(b)B.appendChild(b);fotoSetzen(h,pi);}
   else if((m==='army'||m==='move')&&UI.army!=null){const a=getArmy(UI.army);if(a&&a.f===S.player&&!S.mp)heerOrdnen(a,B,K);else{const N=K.filter(k=>k.matches('p.note')&&!/danger/.test(k.getAttribute('style')||''));const t=K.find(k=>k.matches('.ptitle'));if(t){const h=t.querySelector('h2');if(h)h.remove();}const d=mehr('heer','Regeln und Nachschub',N);if(d)B.appendChild(d);}}}
 /* Heerfenster (22.12.): Feldherr als Bild, Truppen als Reihe von Bildern, Befehle als Kacheln mit Wirkung; Seltenes unter „Weitere Befehle“ */
-const HEERU={id:null,i:-1},HICO={gewalt:'M5 5l7 7-7 7M12 5l7 7-7 7',fest:'M4 20V9l2.5-3L9 9v11M9 20V9l2.500-3L14 9v11M14 20V9l2.500-3L19 9v11M2 14h20',hinter:'M12 3l5 7h-3l4 6H6l4-6H7zM12 16v5',pluendern:'M12 3c3 4 5 6 5 10a5 5 0 0 1-10 0c0-2 1-3 2-5 1 2 2 2 2 2s1-3 1-7zM12 18v3',raub:'M4 20L18 6M14 4l6 0 0 6M4 14l6 6M7 11l6 6',split:'M12 21V12M12 12L5 5M12 12l7-7M5 10V5h5M19 10V5h-5'};
-const HWIRK={gewalt:'+50 % Weg, einige bleiben zurück',fest:'Abwehr +25 %, füllt auf',hinter:'Abwehr +30 %, überfällt Feinde',pluendern:'Gold vom Nachbarn',raub:'Zieht plündernd durchs Feindesland',split:'Neues Heer aufstellen'};
+const HEERU={id:null,i:-1},HICO={sammeln:'M6 21V3h11l-3 4 3 4H6M2 17h6M5 14l3 3-3 3M22 17h-6M19 14l-3 3 3 3',gewalt:'M5 5l7 7-7 7M12 5l7 7-7 7',fest:'M4 20V9l2.5-3L9 9v11M9 20V9l2.500-3L14 9v11M14 20V9l2.500-3L19 9v11M2 14h20',hinter:'M12 3l5 7h-3l4 6H6l4-6H7zM12 16v5',pluendern:'M12 3c3 4 5 6 5 10a5 5 0 0 1-10 0c0-2 1-3 2-5 1 2 2 2 2 2s1-3 1-7zM12 18v3',raub:'M4 20L18 6M14 4l6 0 0 6M4 14l6 6M7 11l6 6',split:'M12 21V12M12 12L5 5M12 12l7-7M5 10V5h5M19 10V5h-5'};
+const HWIRK={sammeln:'Füllt rasch auf, Abwehr −25 %',gewalt:'+50 % Weg, einige bleiben zurück',fest:'Abwehr +25 %, füllt auf',hinter:'Abwehr +30 %, überfällt Feinde',pluendern:'Gold vom Nachbarn',raub:'Zieht plündernd durchs Feindesland',split:'Neues Heer aufstellen'};
 function heerOrdnen(a,B,K){const q=x=>K.filter(k=>k.matches(x)),weg=x=>x&&x.remove(),G=genOf(a),mx=maxMP(a),men=armyMen(a),move=UI.mode==='move';
   const kopf=document.createElement('div');kopf.className='hkopf';const im=q('.gencard')[0];kopf.innerHTML=`${genPortrait(a,'hport')}<div class="hkt"><b>${esc(G.n)}</b><em>${G.tr.map(t=>GEN_TRAITS[t]?`${GEN_TRAITS[t].n}`:'').filter(Boolean).join(', ')||'Noch ohne Ruf'}</em><small>${G.tr.map(t=>GEN_TRAITS[t]?GEN_TRAITS[t].d||'':'').filter(Boolean).slice(0,2).join(' · ')}</small><span class="hst">${Array.from({length:6},(_,k)=>`<i class="${k<G.lvl?'an':''}"></i>`).join('')}</span></div>`;
   const z=document.createElement('div');z.className='hzahl';z.innerHTML=`<span><b>${zahl(men)}</b>Mann</span><span><b>${Math.round(armyPower(a))}</b>Stärke</span><button data-act="prov"><b>${esc(PROV_DEF[a.p].name)}</b>Standort</button>`;
@@ -36033,7 +36213,7 @@ function heerOrdnen(a,B,K){const q=x=>K.filter(k=>k.matches(x)),weg=x=>x&&x.remo
   if(U){const D=[...U.querySelectorAll('details.ucard')];D.forEach((d,i)=>{const u=a.units[i];if(!u)return;const st=uStat(a.f,u),pic=d.querySelector('img.uimg'),auf=!!d.querySelector('.uc-up,.upa,[class*="up"]:not(.uc-up)')&&d.querySelectorAll('.uc-b .btn:not(.off)').length>0,rk=rankOf(u),t=document.createElement('button');t.className='hu'+(HEERU.i===i?' an':'');t.dataset.hu=i;if(u.reg)t.classList.add('regi');t.setAttribute('aria-label',`${st.rn||st.name}, ${u.men} Mann`);t.innerHTML=`<span class="hub" ${pic?`style="background-image:url('${pic.src}')"`:''}></span>${auf?'<i class="hua">▲</i>':''}${rk?`<i class="hur">${'★'.repeat(Math.min(4,rk))}</i>`:''}<span class="hum"><i style="width:${Math.round(100*clamp(u.men/Math.max(1,st.men||u.men),0,1))}%"></i></span><small>${u.men}</small>`;gr.appendChild(t);d.hidden=HEERU.i!==i;d.open=HEERU.i===i;});}
   // Befehle
   const be=document.createElement('div');be.className='hbe';const kach=(act,k,on,c)=>{const ds=act==='stance'?`data-act="stance" data-s="${k}"`:`data-act="${act}"`;return`<button class="hb${on?' an':''}" ${ds}${c.ok||on?'':' disabled'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${HICO[k]}"/></svg><b>${k==='raub'?'Raubzug':k==='split'?'Teilen':STANCES[k].n}</b><small>${on?'aktiv':c.ok?HWIRK[k]:esc(c.why||'')}</small></button>`;};
-  if(a.st!=='belagern'&&!a.boat){be.innerHTML=['gewalt','fest','hinter','pluendern'].map(k=>kach('stance',k,a.st===k,canStance(a,k))).join('')+kach('raub','raub',!!a.rz,canRaub(a))+kach('split','split',false,a.units.length>1?{ok:true}:{ok:false,why:'Nur eine Einheit'});}
+  if(a.st!=='belagern'&&!a.boat){be.innerHTML=['gewalt','fest',...(SAMMEL_AN?['sammeln']:[]),'hinter','pluendern'].map(k=>kach('stance',k,a.st===k,canStance(a,k))).join('')+kach('raub','raub',!!a.rz,canRaub(a))+kach('split','split',false,a.units.length>1?{ok:true}:{ok:false,why:'Nur eine Einheit'});}
   weg(q('.stances')[0]);const seg=q('.seg').find(k=>k.querySelector('[data-act="plan"]'));q('.list').forEach(k=>{if(k.querySelector('[data-act="raub"]'))k.remove();});
   const nach=S.armies.filter(x=>x.f===a.f&&x.p===a.p&&x.id!==a.id&&!x.boat&&!a.boat);
   for(const k of K){if(!k.isConnected||k===cmd||k===U||k===seg)continue;const tx=k.textContent;
@@ -36936,9 +37116,9 @@ function lHeer(a){const mine=a.f===S.player,W=KP()?innerWidth-200:innerWidth-166
     if(bel)sy('belagern',stormOk(a.f,a.sieg)?'Stürmen':'Belagert','sturm',{an:true,zu:a.mp>0&&stormOk(a.f,a.sieg)?'':`Sturm frühestens ab Runde ${siegeNeed(a.f,a.sieg,a)} der Belagerung.`});
     else{if(lagert(a))sy('bedrohung','Angreifen','angriff',{zu:a.mp>0?'':'Angriff ab der nächsten Runde.'});else sy('gewalt','Eilmarsch','st:gewalt',c('gewalt'));
       if(!feind){const P=S.prov[a.p];sy('ausheben','Ausheben','tab:recruit',{an:LTAB==='recruit',zu:a.units.length>=armyMax(a.f)?`Mehr als ${armyMax(a.f)} Einheiten führt ein Feldherr nicht.`:P.rec>0?'':`In ${PROV_DEF[a.p].city||PROV_DEF[a.p].name} sind für diese Runde alle Rekruten vergeben.`});}
-      sy('lager','Lagern','st:fest',c('fest'));sy('lauer','Hinterhalt','st:hinter',c('hinter'));if(a.st==='pluendern'||canStance(a,'pluendern').ok&&(feind||raidTarget(a)!=null))sy('unruhe','Plündern','st:pluendern',c('pluendern'));}
+      sy('lager','Lagern','st:fest',c('fest'));if(SAMMEL_AN&&(a.st==='sammeln'||!feind&&sammelStand(a)<0.95))sy('sammeln','Sammeln','st:sammeln',c('sammeln'));sy('lauer','Hinterhalt','st:hinter',c('hinter'));if(a.st==='pluendern'||canStance(a,'pluendern').ok&&(feind||raidTarget(a)!=null))sy('unruhe','Plündern','st:pluendern',c('pluendern'));}
     const x=S.armies.find(q=>q!==a&&q.f===a.f&&q.p===a.p&&!q.boat&&q.units.length+a.units.length<=armyMax(a.f));if(x&&n<6)sy('mehrspieler','Vereinen','ver:'+x.id);const A=aufgReif(a);if(A.length)sy('ausheben','Ausbilden','drill',{zu:A.some(u=>canUpgrade(a.f,a,u).ok)?'':'Zu wenig Gold zum Ausbilden.'});}
-  const zust=a.st==='belagern'&&a.sieg!=null?[`belagert ${PROV_DEF[a.sieg].city}`,'']:UI.mode==='move'?['Tippe auf der Karte auf das Ziel','']:a.goal!=null?[`auf dem Weg nach ${PROV_DEF[a.goal].name}`,'']:a.st&&STANCES[a.st]?[{gewalt:'im Eilmarsch',fest:'hat sich verschanzt',hinter:'liegt auf der Lauer',pluendern:'plündert'}[a.st]||STANCES[a.st].n,'']:mine?a.mp>0?['bereit','gut']:['ruht bis zur nächsten Runde','']:[armyPower(a)>0?`${zahl(armyMen(a))} Mann`:'',''];
+  const zust=a.st==='belagern'&&a.sieg!=null?[`belagert ${PROV_DEF[a.sieg].city}`,'']:UI.mode==='move'?['Tippe auf der Karte auf das Ziel','']:a.goal!=null?[`auf dem Weg nach ${PROV_DEF[a.goal].name}`,'']:a.st&&STANCES[a.st]?[{gewalt:'im Eilmarsch',fest:'hat sich verschanzt',hinter:'liegt auf der Lauer',pluendern:'plündert',sammeln:'sammelt Verstärkung'}[a.st]||STANCES[a.st].n,'']:mine?a.mp>0?['bereit','gut']:['ruht bis zur nächsten Runde','']:[armyPower(a)>0?`${zahl(armyMen(a))} Mann`:'',''];
   const br=innerWidth<=1100?76:86,frei=Math.max(0,Math.floor(KP()?(W-(innerWidth>880?n*64:0))/52:(W-Math.max(n*(br+2),260))/81));
   return`<button class="lbild" data-lt="profil" aria-label="${esc(genOf(a).n)}">${genPortrait(a,'')}</button><div class="lmitte"><div class="lname"><h2>${esc(a.name)}</h2>${zust[0]?`<span class="${zust[1]}">${esc(zust[0])}</span>`:''}</div>${n?`<div class="lsym">${s}</div>`:`<p style="margin:0 0 40px 8px;color:#cbbd9f;font-size:17px">${esc(FACTIONS[a.f].name)}, geführt von ${esc(genOf(a).n)}</p>`}</div><div class="lreihe">${isKnown(a.p)?lEinheiten(a,Math.min(6,frei)):''}</div>`;}
 function lOrt(pi){const P=S.prov[pi],d=PROV_DEF[pi],mine=P.owner===S.player,W=KP()?innerWidth-200:innerWidth-166-150-26;let s='',n=0;const sy=(...x)=>{s+=lSym(...x);n++;};let z=['',''],r='';
@@ -37211,13 +37391,21 @@ function dszHtml(){const me=S.player,cap=x=>{const c=capitalOf(x);return c!=null
   const je=KP()?99:innerWidth<=1100?12:14,S0=Math.max(1,Math.ceil(A.length/je));DSZ.s=clamp(DSZ.s,0,S0-1);const V=A.slice(DSZ.s*je,DSZ.s*je+je);if(!A.some(x=>x.f===DSZ.f))DSZ.f=V[0]&&V[0].f;const f=DSZ.f,w=f&&dszWort(f),D=f&&dynOf(f),kt=f&&inContact(me,f),d=f&&dip(me,f),g=f&&rivals(f).filter(x=>x!==me&&atWar(f,x)&&knows(x)).slice(0,3),ze=scoutCost(),zk=S.fac[me].gold>=ze&&(S.fac[me].scoutT||-99)+4<=S.turn&&scoutTargets(me).length;
   return`<div class="szbg" style="background-image:url('${pkUrl('dip_buendnis_'+eraOf(ep())+'1')||evImg('thron','d')}');background-position:50% 30%"></div><div class="szv" style="background:linear-gradient(#0d0a07c8,#0d0a07a0 40%,#0d0a07ee 76%)"></div>
    <div class="fszk"><div><h1>Mit wem willst du sprechen?</h1><p class="szm" style="margin-top:7px;font-size:18px">${A.length?`${A.filter(x=>atWar(me,x.f)).length?`Du führst Krieg gegen ${A.filter(x=>atWar(me,x.f)).slice(0,2).map(x=>esc(FACTIONS[x.f].name)).join(' und ')}.`:'Es herrscht Frieden.'}`:'Noch kennst du keinen anderen Herrscher.'}</p></div><nav class="fsze">${S0>1?`<button data-ds="-1"${DSZ.s?'':' disabled'}>‹</button><button data-ds="1"${DSZ.s<S0-1?'':' disabled'}>›</button>`:''}<button data-dx="vertr">Verträge</button><button data-dx="wkarte">Zur Karte</button><button data-dx="kund"${zk?'':' disabled'}>Kundschafter · ${ze}</button></nav></div>
-   <div class="hsr dsr">${V.map(x=>{const q=dszWort(x.f);return`<button class="hsp${x.f===f?' an':''}" data-df="${x.f}"><i style="border-color:${esc(FACTIONS[x.f].color)}">${herrscherBild(x.f)}</i><span class="crest" style="${cst(x.f)}"></span><b>${esc(FACTIONS[x.f].name)}</b><small style="color:${q[1]}">${q[0]}</small></button>`;}).join('')}</div>
+   <div class="hsr dsr">${V.map(x=>{const q=dszWort(x.f);return`<button class="hsp${x.f===f?' an':''}" data-df="${x.f}"><i style="border-color:${esc(FACTIONS[x.f].color)}">${herrscherBild(x.f)}</i><span class="crest" style="${cst(x.f)}"></span><b>${esc(FACTIONS[x.f].name)}</b><small style="color:${q[1]}">${q[0]}</small>${vsym(x.f)}</button>`;}).join('')}</div>
    ${f?`<section class="szg stu dsu"><div class="stg"><i class="dsw"><span class="crest" style="${cst(f)}"></span></i><div><h2>${esc(FACTIONS[f].name)}</h2><p>${D&&D.ruler?`${esc(D.ruler.n)} herrscht über `:''}${provsOf(f).length} ${provsOf(f).length===1?'Ort':'Orte'}. <span style="color:${w[1]}">${w[0]}</span>${d.trade?', ihr treibt Handel':''}.</p>${g&&g.length?`<p class="szm">Kämpft gegen ${g.map(x=>esc(FACTIONS[x].name)).join(', ')}.</p>`:atWar(me,f)?'':'<p class="szm">Führt gerade keinen Krieg, von dem du weißt.</p>'}${wesHtml(f)}</div><div class="stgk"><button class="szc" ${kt?`data-dgo="${f}"`:'disabled'}>${atWar(me,f)?'Unterhändler senden':'Verhandeln'}</button>${kt?'':'<p style="color:#e9b08a">Zu weit entfernt für Gesandte.</p>'}<button class="stl" data-dmap="${f}">Auf der Karte zeigen</button></div></div></section>`:''}`;}
 {const st=document.createElement('style');st.textContent=`
 .hsr{position:absolute;left:var(--l);right:var(--r);top:112px;bottom:calc(max(24px,env(safe-area-inset-bottom)) + 236px);display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;align-content:center;justify-items:center}.dsr{grid-template-columns:repeat(7,minmax(0,1fr))}@media (max-width:1100px){.dsr{grid-template-columns:repeat(6,minmax(0,1fr))}}
 #szene .hsp{position:relative;width:100%;max-width:170px;text-align:center;padding:8px 4px;border-radius:12px;border:2px solid #0000}#szene .hsp.an{border-color:#ffdf9a;background:#0d0a0766;box-shadow:0 0 24px #ffcf6a44}.hsp>i{display:grid;place-items:center;width:clamp(88px,15vh,132px);height:clamp(88px,15vh,132px);margin:0 auto 8px;border-radius:50%;border:4px solid #a07a3e;background:#241c12;overflow:hidden;box-shadow:0 10px 24px #000b}.hsp>i img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}.hsp>i img.stuhl{object-fit:contain;padding:18%;opacity:.75}.hsp>i .crest{width:52%;height:62%}.hsp>b{display:block;font:700 17.5px/1.1 Alegreya,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hsp>small{font-size:15px;color:#cbbd9f}#szene .hsp.zu{opacity:.5}
 .dsr .hsp>i{width:clamp(74px,12vh,104px);height:clamp(74px,12vh,104px);margin-bottom:6px}.dsr .hsp>.crest{position:absolute;left:calc(50% + 18px);top:clamp(52px,8.5vh,76px);width:32px;height:38px}.dsr .hsp>b{font-size:16px}
 .stu header .stl{font-size:16.5px!important}.hsk{grid-template-columns:92px 1fr!important}.hsb{display:block;width:88px;height:108px!important;border-radius:40px 40px 6px 6px;overflow:hidden;border:1.5px solid #8a6a38}.hsb img{width:100%;height:100%;object-fit:cover;object-position:50% 10%}.hst2{display:inline-flex;gap:3px;margin-left:8px;vertical-align:middle}.hst2 i{width:9px;height:9px;border-radius:50%;background:#ffffff2c}.hst2 i.an{background:#e9c277}.dsw{display:grid;place-items:center}.dsw .crest{width:104px;height:126px}#szene .fsze button[disabled]{opacity:.35}`;document.head.appendChild(st);}
+/* ===== Vertragszeichen (28.12., Wunsch Moritz): In jeder Übersicht der Reiche zeigen kleine Bronzezeichen, mit wem man handelt und mit wem ein Vertrag besteht. Schalter VSYM_AN. ===== */
+const VSYM_AN=true,VSYM_K=['trade','vas','ally','nap','gb','acc','trib'],VSYM_N={trade:'Handelsabkommen',vas:'Lehnstreue',ally:'Bündnis',nap:'Friedenspakt',gb:'Glaubensbund',acc:'Durchmarschrecht',trib:'Tribut'};
+function vsymListe(f){const me=S.player;if(f===me||!S.fac[f]||!S.fac[f].alive||atWar(me,f))return[];const d=dip(me,f),L=[];
+  if(d.trade)L.push('trade');if(d.vas)L.push('vas');else if(d.st==='ally')L.push('ally');if(d.nap>S.turn&&!d.vas&&d.st!=='ally')L.push('nap');else if(!d.vas&&d.st!=='ally'&&(garOf(me,f)||garOf(f,me)))L.push('nap');
+  if(isGB(me,f))L.push('gb');if(d.acc>S.turn)L.push('acc');if(d.trib)L.push('trib');return L;}
+function vsym(f){if(!VSYM_AN)return'';try{vsymStil();const L=vsymListe(f);return L.length?`<span class="vsy">${L.map(k=>`<i class="vsy-${k}" role="img" aria-label="${VSYM_N[k]}" title="${VSYM_N[k]}"></i>`).join('')}</span>`:'';}catch(e){console.warn('Vertragszeichen',e);return'';}}
+let VSYM_CSS=false;function vsymStil(){if(VSYM_CSS)return;VSYM_CSS=true;const st=document.createElement('style');st.textContent=`.vsy{display:inline-flex;gap:3px;vertical-align:middle}.vsy i{display:block;width:24px;height:24px;border-radius:50%;background:#17110a center/18px no-repeat;border:1px solid #a07a3e;box-shadow:0 2px 5px #000a}.hsp>.vsy{display:flex;justify-content:center;min-height:24px;margin-top:3px}#szene .dkn.kl .vsy{position:absolute;left:30px;top:-8px}#szene .dkn.kl .vsy i{width:19px;height:19px;background-size:14px}#szene .dkn.kl .vsy i~i{display:none}.dkt .vsy{margin-right:2px}`
+  +VSYM_K.map(k=>`.vsy i.vsy-${k}{background-image:${SIEG.url(k)}}`).join('');document.head.appendChild(st);}// erst beim ersten Zeigen: SIEG entsteht weiter unten im Skript
 function szHof(){closeModal();SZ.zeigen('hsz',hszHtml(),()=>refresh());}function szDipWand(){closeModal();SZ.zeigen('dsz',dszHtml(),()=>refresh());}
 let SZ_ALT=false;/* nach einer Aktion zeichnet sich ein altes Fenster ohne Reiter neu: dann dort bleiben */const altOffen=t=>{const h=document.querySelector('#dialog h2');return!$('#modal').hidden&&!!h&&h.textContent.trim()===t;};const altAuf=fn=>{SZ.weg();SZ_ALT=true;try{fn();}finally{SZ_ALT=false;}};
 SZ.el.addEventListener('click',e=>{const h=SZ.el.classList.contains('hsz'),dd=SZ.el.classList.contains('dsz');if(!h&&!dd)return;const b=e.target.closest('button');if(!b||b.disabled||b.dataset.szx!=null)return;const D=b.dataset,f=S.player;AUDIO.sfx('click');
@@ -37284,7 +37472,7 @@ function dkHtml(){const me=S.player,F=S.fac[me];DK_L=dkMaechte();const kr=DK_L.f
   else u=`<p class="dkh">${DK_L.length?'Tippe ein Reich auf der Karte an.':'Noch kennst du kein anderes Reich.'}</p>`;
   return`<div class="dko"></div><div class="rszk"><h1>Diplomatie</h1><p class="szm" style="margin-top:6px;font-size:18px">${kr.length?`Du führst Krieg gegen ${kr.slice(0,3).map(x=>esc(FACTIONS[x.f].name)).join(', ')}.`:'Es herrscht Frieden.'}</p></div>
    <nav class="rszr"><button data-dw="wand">Alle Herrscher</button><button data-dw="vertr">Verträge</button><button data-dw="kund"${zk?'':' disabled'}>Kundschafter · ${ze}</button></nav>
-   ${DK_L.map((x,i)=>{const w=dszWort(x.f);return`<button class="dkn${x.f===f?' an':''}" data-dk="${x.f}" data-di="${i}" style="--f:${w[1]};visibility:hidden"><span class="crest" style="${cst(x.f)}"></span><span class="t"><b>${esc(FACTIONS[x.f].name)}</b><small>${w[0]}</small></span></button>`;}).join('')}
+   ${DK_L.map((x,i)=>{const w=dszWort(x.f);return`<button class="dkn${x.f===f?' an':''}" data-dk="${x.f}" data-di="${i}" style="--f:${w[1]};visibility:hidden"><span class="crest" style="${cst(x.f)}"></span><span class="t"><b>${esc(FACTIONS[x.f].name)}</b><small>${w[0]}</small></span>${vsym(x.f)}</button>`;}).join('')}
    <div class="dkl">${[['#e58a62','Krieg, feindselig'],['#e9c277','abwartend'],['#a5cf80','freundlich, verbündet']].map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).join('')}</div>${u}`;}
 function dkLage(){if(!dkAuf())return;const G=[];camera.updateMatrixWorld();const oben=KP()?56:96,unten=innerHeight-(DSZ.f?KP()?104:190:KP()?36:70);
   for(const el of SZ.el.querySelectorAll('.dkn')){const x=DK_L[+el.dataset.di];if(!x||PCENTER[x.c].th!==CAM.th){el.style.visibility='hidden';continue;}const c=CAP[x.c],v=new THREE.Vector3(c.x,groundAt(c.x,c.z)+.15,c.z).project(camera),sx=(v.x+1)/2*innerWidth,sy=(1-v.y)/2*innerHeight;
@@ -38671,7 +38859,8 @@ function stadtRim(pi){const C=CAP[pi],q=CITY[pi];if(!C||!q)return null;const L=[
   for(let n=0;n<72;n++)if(!A[n])A[n]=A[(n+71)%72]||A[(n+1)%72];if(RIM_C.size>200)RIM_C.clear();RIM_C.set(k,A);return A;}
 function rimR(pi,w,rk){const A=stadtRim(pi);if(!A)return rk;const x=((w+12.56637)/6.28318*72)%72,a=Math.floor(x),k=x-a;return A[a]*(1-k)+A[(a+1)%72]*k;}
 {const _c=campPt;campPt=function(ti,from){const p=_c(ti,from);try{const C=CAP[ti],w0=p?Math.atan2(p.z-C.z,p.x-C.x):0;if(stadtRim(ti))for(const da of[0,.35,-.35,.7,-.7,1.1,-1.1,1.6,-1.6,2.3,-2.3])for(const d of[.20,.14]){const w=w0+da,q=rimR(ti,w,.3)+d,x=C.x+Math.cos(w)*q,z=C.z+Math.sin(w)*q;if(pidAt(x,z)===ti&&isLandTex(x,z))return{x,z};}}catch(e){}return p;};}
-var STB={belagern:'belagern',fest:'lager',hinter:'lauer',gewalt:'gewalt'};
+var STB={belagern:'belagern',fest:'lager',hinter:'lauer',gewalt:'gewalt',sammeln:'sammeln'};
+LSYM.sammeln='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d592"/><stop offset=".55" stop-color="#b98a44"/><stop offset="1" stop-color="#6f4b1f"/></linearGradient></defs><g fill="url(#g)" stroke="#2a1a0a" stroke-width="2.500" stroke-linejoin="round"><path d="M45.500 6h5v84h-5z"/><path d="M30 14h36v30l-6-4-6 6-6-6-6 6-6-6-6 4z"/><circle cx="48" cy="8" r="5.500"/><path d="M4 66h18v-10l18 16-18 16V78H4zM92 66H74v-10L56 72l18 16V78h18z"/></g></svg>');
 {const _k=mkSiegeCamp;mkSiegeCamp=function(ti,cityR){_k(ti,cityR);const s=siegeAt(ti),a=s&&getArmy(s.aid);if(!a)return;const C=CAP[ti],p=posOf(a)||campPt(ti,a.sFrom);if(!p)return;const w0=Math.atan2(p.z-C.z,p.x-C.x),e=ep(),sieht=(x,z)=>isLandTex(x,z)&&pidAt(x,z)===ti,run=s.t||0;
    const pt=(w,q)=>{const s=rimR(ti,w,cityR)+q-cityR;return[C.x+Math.cos(w)*s,C.z+Math.sin(w)*s];},blick=w=>Math.atan2(-Math.cos(w),-Math.sin(w));
    for(const da of[-1.15,1.15,-2.2,2.2]){const w=w0+da;for(const[dw,dr,k]of[[-.16,.23,0],[.16,.24,1],[0,.31,2]]){const[x,z]=pt(w+dw,cityR+dr);if(!sieht(x,z))continue;if(!mkM(campTent(a.f),.062,x,z,blick(w)+k*.7)){const q=mk(MKG.tent,k?MKM.tent2:MKM.tent,x,groundAt(x,z)+.025,z,.037,.05,.037);q.rotation.y=blick(w)+Math.PI/4;}}

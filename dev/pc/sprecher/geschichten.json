@@ -1,0 +1,210 @@
+[
+ {
+  "id": "tzitzi_intro",
+  "rolle": "erzaehler",
+  "paket": "x_tzitzi",
+  "woerter": 50,
+  "text": "Am See von Pátzcuaro, um 1454. Die Alten erzählen von Tariácuri, der aus Jägern und Fischern ein Herrscherhaus machte und die Macht auf drei Städte verteilte: Pátzcuaro, Ihuatzio und Tzintzuntzan. Jetzt regiert in Tzintzuntzan sein Nachfahr Tzitzipandácuare. Er ist der Irecha, und er will, dass es nur einen Irecha gibt.",
+  "quelle": "SCEN.tzitzi"
+ },
+ {
+  "id": "tzitzi_k1",
+  "rolle": "erzaehler",
+  "paket": "x_tzitzi",
+  "woerter": 32,
+  "text": "Curicaueri, der Gott des Feuers, hat den Vorfahren das Land versprochen. Solange sein Holz brennt, gehört es ihnen. Errichte in Tzintzuntzan die großen Plattformen, die Yácatas: Baue den Tempel auf Stufe II.",
+  "quelle": "SCEN.tzitzi"
+ },
+ {
+  "id": "tzitzi_k2",
+  "rolle": "erzaehler",
+  "paket": "x_tzitzi",
+  "woerter": 31,
+  "text": "Die Herren von Pátzcuaro und Ihuatzio sind Verwandte. Sie erinnern daran, dass Tariácuri die Macht geteilt hat. Tzitzipandácuare kann Tribut und Heeresfolge in Tzintzuntzan bündeln oder den Vettern ihre Würde lassen.",
+  "quelle": "SCEN.tzitzi"
+ },
+ {
+  "id": "tzitzi_k3",
+  "rolle": "erzaehler",
+  "paket": "x_tzitzi",
+  "woerter": 36,
+  "text": "Nördlich des Sees beginnt das Land der Jäger, die die Nahua Chichimeken nennen. Auch die Vorfahren der Herren vom See rühmen sich dieser Herkunft. Wer die Wege dort hält, sichert Obsidian, Häute und Krieger. Nimm Zacatecas.",
+  "quelle": "SCEN.tzitzi"
+ },
+ {
+  "id": "tzitzi_k4",
+  "rolle": "erzaehler",
+  "paket": "x_tzitzi",
+  "woerter": 39,
+  "text": "Die Schmiede vom See gießen Kupfer und Bronze zu Äxten, Nadeln, Zangen und Schellen, wie es kaum ein anderes Volk in Mittelamerika versteht. Gib dem Handwerk einen Ort: Baue in Tzintzuntzan einen Markt oder ein Lagerhaus auf Stufe II.",
+  "quelle": "SCEN.tzitzi"
+ },
+ {
+  "id": "tzitzi_k5",
+  "rolle": "erzaehler",
+  "paket": "x_tzitzi",
+  "woerter": 26,
+  "text": "Kaufleute berichten, dass in Tenochtitlan ein neuer Herrscher die Krieger mustert. Entlang der östlichen Grenze lässt der Irecha Posten und Wälle anlegen. Baue Mauern in Tzintzuntzan.",
+  "quelle": "SCEN.tzitzi"
+ },
+ {
+  "id": "tzitzi_k6",
+  "rolle": "erzaehler",
+  "paket": "x_tzitzi",
+  "woerter": 31,
+  "text": "1479 zieht Axayácatl mit dem Heer des Dreibunds nach Westen. Bei Taximaroa treffen sie auf die Krieger vom See: auf Bogenschützen, Schleuderer und Männer mit Äxten aus Kupfer. Gewinne 2 Schlachten.",
+  "quelle": "SCEN.tzitzi"
+ },
+ {
+  "id": "tzitzi_k7",
+  "rolle": "erzaehler",
+  "paket": "x_tzitzi",
+  "woerter": 28,
+  "text": "Auf den Inseln im See liegen Gold, Silber, Federn und feine Stoffe, der Schatz des Herrschers und seiner Götter. Ein volles Haus ernährt die Grenzfesten. Sammle 1000 Gold.",
+  "quelle": "SCEN.tzitzi"
+ },
+ {
+  "id": "tzitzi_ende",
+  "rolle": "erzaehler",
+  "paket": "x_tzitzi",
+  "woerter": 32,
+  "text": "Die Krieger des Dreibunds sind geschlagen, nur ein Teil von ihnen kehrt über die Berge zurück. Sie werden die Grenze noch oft versuchen und nicht durchbrechen. Was soll von dieser Herrschaft bleiben?",
+  "quelle": "SCEN.tzitzi"
+ },
+ {
+  "id": "amanirenas_intro",
+  "rolle": "erzaehler",
+  "paket": "x_amanirenas",
+  "woerter": 60,
+  "text": "Meroe, im Jahr 25 v. Chr. Zwischen den Pyramiden der Vorfahren und den Öfen, in denen Eisen geschmolzen wird, herrscht Amanirenas. Im Norden hat sich die Welt verändert: Kleopatra ist tot, Ägypten gehört Augustus. Sein Präfekt ließ in Philae eine Inschrift setzen, die Kusch zu einem Reich unter römischem Schutz erklärt. Nun ist ein Teil der Besatzung nach Arabien abgezogen.",
+  "quelle": "SCEN.amanirenas"
+ },
+ {
+  "id": "amanirenas_k1",
+  "rolle": "erzaehler",
+  "paket": "x_amanirenas",
+  "woerter": 24,
+  "text": "Syene, die Insel Elephantine und der Tempel von Philae sind schwach besetzt. Wer jetzt zuschlägt, zeigt Rom, dass Kusch keinen Schutzherrn braucht. Nimm Syene.",
+  "quelle": "SCEN.amanirenas"
+ },
+ {
+  "id": "amanirenas_k2",
+  "rolle": "erzaehler",
+  "paket": "x_amanirenas",
+  "woerter": 29,
+  "text": "Auf den Plätzen von Syene stehen Bildnisse des neuen Herrn Ägyptens. Die Krieger stürzen sie und bringen einen Kopf aus Bronze nach Süden, mit Augen aus Stein und Glas.",
+  "quelle": "SCEN.amanirenas"
+ },
+ {
+  "id": "amanirenas_k3",
+  "rolle": "erzaehler",
+  "paket": "x_amanirenas",
+  "woerter": 28,
+  "text": "Der Präfekt Publius Petronius sammelt, was er hat: weniger Männer als Kusch, aber in Reih und Glied geschult. Er marschiert nilaufwärts. Stelle dich ihm und gewinne eine Schlacht.",
+  "quelle": "SCEN.amanirenas"
+ },
+ {
+  "id": "amanirenas_k4",
+  "rolle": "erzaehler",
+  "paket": "x_amanirenas",
+  "woerter": 26,
+  "text": "Napata am heiligen Berg ist die alte Stadt der Könige. Strabo berichtet, Petronius habe sie zerstört. Lass es nicht so weit kommen: Halte Napata 6 Runden.",
+  "quelle": "SCEN.amanirenas"
+ },
+ {
+  "id": "amanirenas_k5",
+  "rolle": "erzaehler",
+  "paket": "x_amanirenas",
+  "woerter": 25,
+  "text": "Auf dem Felsen von Primis über dem Nil entscheidet sich, wo die Grenze läuft. Wer die Festung hält, sieht jedes Schiff. Halte Unternubien 5 Runden.",
+  "quelle": "SCEN.amanirenas"
+ },
+ {
+  "id": "amanirenas_k6",
+  "rolle": "erzaehler",
+  "paket": "x_amanirenas",
+  "woerter": 28,
+  "text": "Petronius lässt ausrichten, wer Klage führe, solle sie dem Kaiser selbst vortragen. Augustus weilt auf der Insel Samos, weit jenseits des Meeres. Man kann Gesandte schicken oder weiterkämpfen.",
+  "quelle": "SCEN.amanirenas"
+ },
+ {
+  "id": "amanirenas_k7",
+  "rolle": "erzaehler",
+  "paket": "x_amanirenas",
+  "woerter": 20,
+  "text": "Krieg und Verhandlung sind nur die halbe Herrschaft. Die Götter wollen Häuser. Baue den Tempel in Meroe auf Stufe II.",
+  "quelle": "SCEN.amanirenas"
+ },
+ {
+  "id": "amanirenas_ende",
+  "rolle": "erzaehler",
+  "paket": "x_amanirenas",
+  "woerter": 21,
+  "text": "Kein Tribut verlässt Meroe. Die Grenze liegt dort, wo die Heere von Kusch sie gehalten haben. Was soll von Amanirenas bleiben?",
+  "quelle": "SCEN.amanirenas"
+ },
+ {
+  "id": "askia_intro",
+  "rolle": "erzaehler",
+  "paket": "x_askia",
+  "woerter": 59,
+  "text": "Am Niger, im Frühjahr 1493. Sonni Ali hat Timbuktu und Djenné genommen und die Flüsse mit Kriegsbooten beherrscht. Er war gefürchtet, auch von den Gelehrten. Nun ist er tot. In Gao trägt sein Sohn Sonni Baru die Würde. Muhammad Turre, einer der erfahrensten Heerführer des Vaters, verlangt, dass der neue Herr sich offen zum Islam bekennt. Baru lehnt ab.",
+  "quelle": "SCEN.askia"
+ },
+ {
+  "id": "askia_k1",
+  "rolle": "erzaehler",
+  "paket": "x_askia",
+  "woerter": 22,
+  "text": "Bei Anfao, nahe Gao, stehen sich die Heere des alten Reiches gegenüber. Wer hier siegt, bekommt Flotte, Reiterei und Schatz. Nimm Gao.",
+  "quelle": "SCEN.askia"
+ },
+ {
+  "id": "askia_k2",
+  "rolle": "erzaehler",
+  "paket": "x_askia",
+  "woerter": 23,
+  "text": "Unter Sonni Ali sind Gelehrte aus Timbuktu geflohen. Der Askia ruft sie zurück. Sie erwarten Gehör bei Hof und Ruhe vor den Steuereinnehmern.",
+  "quelle": "SCEN.askia"
+ },
+ {
+  "id": "askia_k3",
+  "rolle": "erzaehler",
+  "paket": "x_askia",
+  "woerter": 38,
+  "text": "1496 bricht der Askia nach Mekka auf, mit Reitern, Fußvolk und viel Gold. In Kairo wird er als Kalif, als Stellvertreter im Land Takrur, anerkannt. Kein Gegner daheim kann ihm nun die Rechtmäßigkeit absprechen. Halte 900 Gold bereit.",
+  "quelle": "SCEN.askia"
+ },
+ {
+  "id": "askia_k4",
+  "rolle": "erzaehler",
+  "paket": "x_askia",
+  "woerter": 29,
+  "text": "Im Norden führen die Karawanen über Agadez und die Gebirge des Aïr. Salz geht nach Süden, Gold nach Norden. Wer die Wege hält, verdient an beidem. Nimm das Aïr.",
+  "quelle": "SCEN.askia"
+ },
+ {
+  "id": "askia_k5",
+  "rolle": "erzaehler",
+  "paket": "x_askia",
+  "woerter": 18,
+  "text": "Östlich des Niger liegen die ummauerten Städte der Hausa, mit Färbern, Gerbern und großen Märkten. Nimm das Hausaland.",
+  "quelle": "SCEN.askia"
+ },
+ {
+  "id": "askia_k6",
+  "rolle": "erzaehler",
+  "paket": "x_askia",
+  "woerter": 35,
+  "text": "Ein so großes Land regiert man nicht vom Sattel aus. Der Askia setzt Statthalter für die Provinzen ein, Aufseher für die Märkte und lässt die Maße eichen. Baue in Gao einen Markt auf Stufe II.",
+  "quelle": "SCEN.askia"
+ },
+ {
+  "id": "askia_ende",
+  "rolle": "erzaehler",
+  "paket": "x_askia",
+  "woerter": 19,
+  "text": "Von den Salzgruben der Wüste bis zu den Städten der Hausa gilt das Wort aus Gao. Was soll bleiben?",
+  "quelle": "SCEN.askia"
+ }
+]
