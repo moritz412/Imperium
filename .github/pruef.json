@@ -1,0 +1,1 @@
+[{"n": "test", "c": "node -r ./cloud.js feuerpfeil_t.js test"}]
