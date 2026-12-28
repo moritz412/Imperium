@@ -29,7 +29,7 @@ const BAD=/undefined|NaN|\[object|null|–|—/;
    await neu();{const x=keNb('rom')[0];demAnswer({from:x,to:'rom',type:'dem',k:'gold',amt:10},false);S.turn+=7;keRunde();o.nein=(S.chainQ[0]||{}).id;}
    await neu();{const pi=provsOf('rom').find(i=>i!==capitalOf('rom'));S.krMann={n:'Testmann',pi,t:S.turn};keRunde();o.mann=S.chainQ[0]&&S.chainQ[0].id+' '+S.chainQ[0].c.n;}
    // über viele Runden: Ketten beginnen von selbst und kommen zurück
-   await neu();T.ev=[];T.err=[];for(let i=0;i<60;i++)runde(true);const L=T.ev.filter(x=>/^ke_/.test(x.id));o.von=L.length;o.zurueck=L.filter(x=>!/_1$/.test(x.id)).length;o.verschieden=new Set(L.map(x=>x.id)).size;o.dopp=L.some((x,i)=>L.some((y,j)=>j>i&&y.run===x.run&&/_1$/.test(x.id)&&/_1$/.test(y.id)));o.err=[...new Set(T.err)].slice(0,3);
+   await neu();T.ev=[];T.err=[];PE_AN=false;/* ohne den gemeinsamen Takt mit den Personen (personen_t.js) */for(let i=0;i<60;i++)runde(true);PE_AN=true;const L=T.ev.filter(x=>/^ke_/.test(x.id));o.von=L.length;o.zurueck=L.filter(x=>!/_1$/.test(x.id)).length;o.verschieden=new Set(L.map(x=>x.id)).size;o.dopp=L.some((x,i)=>L.some((y,j)=>j>i&&y.run===x.run&&/_1$/.test(x.id)&&/_1$/.test(y.id)));o.err=[...new Set(T.err)].slice(0,3);
    const j=JSON.parse(JSON.stringify(S));o.json=!!j;return o;});
   ok('Taten: Wortbruch, geplünderte Stadt, abgewiesene Bitte, besiegter Aufrührer beginnen ihre Kette',t.bruch==='ke_eid_1'&&t.raub==='ke_stadt_1'&&t.pi&&t.nein==='ke_bitte_1'&&/ke_rebell_1 Testmann/.test(t.mann),t);ok('Beteiligter verschwunden: Glied entfällt',t.weg===false);ok('60 Runden: Ketten beginnen und kommen zurück, nie zwei Anfänge zugleich',t.von>=6&&t.zurueck>=3&&!t.dopp&&!t.err.length,t);
  }
