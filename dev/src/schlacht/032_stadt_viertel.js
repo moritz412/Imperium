@@ -11,7 +11,7 @@ const PLATZ={markt:[[18,16],[26,20],[32,24]],geist:[[16,20],[21,26],[27,32]],hee
 /* Häuser je Viertel (Nummern aus HAUSAN.KAT.rom), je Stadtgröße */
 const HAEUSER={markt:[[1,4,0,5],[1,4,8,9,10],[1,8,9,13,14,11]],handwerk:[[3,4,5],[3,4,5,10,12],[3,4,7,10,12,11]],
   heer:[[0,2,6],[2,6,10,12],[2,7,10,12]],geist:[[0,6,2],[0,6,2,10],[6,2,0,9,10]]};
-let staende=[],arbeit=[];
+let staende=[],arbeit=[],LEER=false;
 let ST=null;   // Stand der gebauten Stadt: {plots:{viertel:{x,z,ry,w,d}}, kollision:[], bauten:[], lampen:[]}
 
 function bauplaetze(o){const g=Math.max(0,Math.min(2,o.plan.groesse-1)),d=o.RI.plan?o.RI.dreh:0,L=[];
@@ -133,6 +133,7 @@ function stand(x,z,ry,art,boxen){const b=2.6,t=1.5,c=lin(rwahl(TUCH)),h=lin('#6b
     K.kasten('holz',-b/2,.82,-.35,b/2,.9,t/2-.05,mal(h,1.25));K.kasten('holz',-b/2+.05,0,t/2-.16,b/2-.05,.82,t/2-.12,mal(h,.8),'u');
     const s=K.MASS.fachwand,uv=[[0,0],[1,0],[1,1],[0,1]];for(let i=0;i<6;i++){const x0=-b/2-.22+i*(b+.44)/6,x1=x0+(b+.44)/6,f=i&1?mal(c,.86):c;
       K.q4('stoff',[x0,2.02,t/2+.35],[x1,2.02,t/2+.35],[x1,2.55,-t/2-.1],[x0,2.55,-t/2-.1],uv,f);K.q4('stoff',[x0,1.82,t/2+.38],[x1,1.82,t/2+.38],[x1,2.02,t/2+.35],[x0,2.02,t/2+.35],uv,mal(f,.9));}
+    if(LEER){if((x+z|0)&1)korb(-b/2+.5,.9,.2,.2,'#8b6a3e');return;}   // Hunger: leere Theke
     if(art===0)for(let i=0;i<4;i++)korb(-b/2+.4+i*.6,.9,.2,.24,rwahl(['#b0502f','#c49a3a','#6f7a34','#7a3050']));
     else if(art===1)for(let i=0;i<5;i++){K.wo(-b/2+.35+i*.47,.9,.1,0,()=>{K.rohr('putz',.13,.16,.12,9,lin('#b9854a'),0);K.wo(0,.12,0,0,()=>K.rohr('putz',.16,.07,.08,9,lin('#c89658'),1));});}
     else if(art===2){for(let i=0;i<4;i++){const f=lin(rwahl(TUCH));K.kasten('stoff',-b/2+.2+i*.6,.9,-.25,-b/2+.68+i*.6,1.02+rz()*.14,.5,f,'u');}K.kasten('stoff',-.5,1.1,t/2+.02,.1,1.95,t/2+.04,lin(rwahl(TUCH)));}
@@ -158,6 +159,55 @@ function mauerstueck(x0,z0,x1,z1,h,boxen){const dx=x1-x0,dz=z1-z0,L=Math.hypot(d
   K.wo(x,0,z,ry,()=>{K.kasten('putz',-L/2,0,-.18,L/2,h,.18,[.76,.66,.50],'u');K.kasten('stein',-L/2-.02,h,-.24,L/2+.02,h+.14,.24,H_.STEIN);K.kasten('stein',-L/2,0,-.22,L/2,.5,.22,mal(H_.STEIN,.7),'u');});
   boxen.push({x,z,c:Math.cos(ry),s:Math.sin(ry),hb:L/2,ht:.25,h:h+.2});}
 
+/* ---------- Zustände (höchstens vier): Hunger (leere Stände, Schlange), Fest (Banner), Unruhe (Feuer, Gruppen), Bau (Gerüst) ---------- */
+function geruest(x,z,ry,hb,ht,h,boxen){const hc=lin('#8a6a42'),hd=lin('#6b4f30'),H=Math.max(3.2,Math.min(8.6,h*.8)),r=.75;
+  const pfosten=(u,v)=>{K.kasten('holz',u-.09,0,v-.09,u+.09,H+.9,v+.09,mal(hc,rw(.8,1.15)),'u');const c=Math.cos(ry),s=Math.sin(ry);boxen.push({x:x+u*c+v*s,z:z-u*s+v*c,c,s,hb:.2,ht:.2,h:H});};
+  const quer=(u0,y0,v,u1,y1)=>{const a=[u0,y0,v],b=[u1,y1,v],c=[u1,y1+.12,v],d=[u0,y0+.12,v],uv=[[0,0],[1,0],[1,.1],[0,.1]];K.q4('holz',a,b,c,d,uv,hd);K.q4('holz',b,a,d,c,uv,hd);};
+  K.wo(x,0,z,ry,()=>{const U=hb+r,V=ht+r,n=Math.max(2,Math.round(2*U/2.4)),m=Math.max(1,Math.round(2*ht/2.6));
+    for(let i=0;i<=n;i++)pfosten(-U+2*U*i/n,V);for(const s of[-1,1])for(let i=0;i<m;i++)pfosten(s*U,-ht+2*ht*i/m);
+    for(let y=2.3;y<=H;y+=2.3){K.kasten('holz',-U-.15,y,ht+.1,U+.15,y+.09,V+.15,mal(hc,1.1));for(const s of[-1,1])K.kasten('holz',s>0?hb+.1:-U-.15,y,-ht,s>0?U+.15:-hb-.1,y+.09,ht+.1,mal(hc,1.05));
+      quer(-U,y+.95,V+.08,U,y+.95);}
+    for(let i=0;i<n;i+=2)quer(-U+2*U*i/n,.2,V+.1,-U+2*U*(i+1)/n,Math.min(H,2.3));
+    for(let i=0;i<8;i++)K.kasten('holz',-U*.4+i*.02,.3+i*.28,V+.35,-U*.4+.62+i*.02,.36+i*.28,V+.55-i*.02,hd);
+    for(let i=0;i<7;i++){const u=U*.35+(i%4)*.62,y=(i/4|0)*.34;K.kasten('stein',u,y,V+.5,u+.56,y+.32,V+1.0,mal(H_.STEIN,rw(.8,1.05)),'u');}});}
+function bauwerk(plan,plots,O){for(const q of V){if(!(plan.viertel[q]&&plan.viertel[q].bau))continue;const P=plots[q];if(!P)continue;
+    const I=O.info.find(i=>i.q===q),B=I&&I.h>3?O.bauten.find(b=>Math.abs(b.x-I.x)<.1&&Math.abs(b.z-I.z)<.1):null;
+    if(B)geruest(B.x,B.z,B.ry,B.bw/2,B.bd/2,B.h,O.boxen);
+    else{const[x,z]=welt(P,0,-P.d*.22),hb=3.4,ht=2.6;K.wo(x,0,z,P.ry,()=>{for(const[a,b,c,d,h]of[[-hb,-ht,hb,-ht+.45,2.2],[-hb,-ht,-hb+.45,ht,1.5],[hb-.45,-ht,hb,ht,1.1],[-hb,ht-.45,-1,ht,.7],[1,ht-.45,hb,ht,.7]])K.kasten('stein',a,0,b,c,h,d,mal(H_.STEIN,.92),'u');});
+      O.boxen.push({x,z,c:Math.cos(P.ry),s:Math.sin(P.ry),hb,ht,h:2.4});geruest(x,z,P.ry,hb,ht,3.6,O.boxen);}
+    const[a,b]=welt(P,-P.w*.12,P.d*.18),[c,d]=welt(P,P.w*.14,P.d*.22);arbeit.push([a,b,a,b-2],[c,d,c,d-2]);}}
+function fest(RI,s,d){const R=RI.PR*.82,n=10,oben=[];const F=['#9c2f22','#d9b24a','#e8dcc0','#7a2430'];
+  for(let i=0;i<n;i++){const a=(i+.5)/n*TAU,x=RI.cx+Math.sin(a)*R,z=RI.cz+Math.cos(a)*R;oben.push([x,z]);K.wo(x,0,z,a+PI,()=>{K.kasten('holz',-.07,0,-.07,.07,5.6,.07,lin('#5c4028'),'u');K.kasten('holz',-.55,5.25,-.05,.55,5.35,.05,lin('#5c4028'));
+      const c=lin(F[i%2?0:3]);K.kasten('stoff',-.46,2.9,-.015,.46,5.25,.015,c);K.kasten('stoff',-.46,3.15,-.02,.46,3.3,.02,lin(F[1]));K.kasten('glas',-.12,5.6,-.12,.12,5.85,.12,[2.4,1.9,.9]);});}
+  /* Wimpelschnüre von Mast zu Mast, leicht durchhängend */
+  for(let i=0;i<n;i++){const A=oben[i],B=oben[(i+1)%n],N=14;for(let k=0;k<N;k++){const p=t=>[A[0]+(B[0]-A[0])*t,5.3-Math.sin(PI*t)*.7,A[1]+(B[1]-A[1])*t],a=p((k+.1)/N),b=p((k+.8)/N),m=p((k+.45)/N),c=lin(F[(i+k)%4]),uv=[[0,0],[1,0],[.5,1],[.5,1]],u=[m[0],m[1]-.5,m[2]];
+      K.q4('stoff',a,b,u,u,uv,c);K.q4('stoff',b,a,u,u,uv,c);}}}
+let rauch=null;
+function feuer(x,z,boxen){const k=lin('#241a12');K.wo(x,0,z,rz()*3,()=>{for(let i=0;i<9;i++)K.wo(rw(-.7,.7),0,rw(-.6,.6),rz()*6,()=>K.kasten('holz',-.7,i*.05,-.09,.7,.16+i*.07,.09,mal(k,rw(.7,1.6))));
+    for(let i=0;i<10;i++)K.wo(rw(-.6,.6),.1+rz()*.2,rw(-.5,.5),rz()*6,()=>K.kasten('glas',-.12,0,-.07,.12,.09,.07,[3.2,1.0,.22]));
+    for(let i=0;i<7;i++)K.wo(rw(-.45,.45),.2,rw(-.35,.35),0,()=>K.rohr('glas',rw(.1,.2),0,rw(.5,1.25),6,i%3?[3.0,1.15,.2]:[3.4,2.1,.5],0));});
+  boxen.push({x,z,c:1,s:0,hb:1.1,ht:1.0,h:2});}
+/* Rauchsäule: weiche Scheiben, die langsam steigen */
+function rauchSaeule(x,y,z,scene){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),r=g.createRadialGradient(32,32,3,32,32,31);r.addColorStop(0,'rgba(70,62,56,.85)');r.addColorStop(.6,'rgba(80,72,66,.35)');r.addColorStop(1,'rgba(90,82,76,0)');g.fillStyle=r;g.fillRect(0,0,64,64);
+  const t=new THREE.CanvasTexture(c);TEXS.push(t);const G=new THREE.Group();
+  for(let i=0;i<14;i++){const m=new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false});GMATS.push(m);const s=new THREE.Sprite(m);s.userData.i=i;s.frustumCulled=false;
+    const setz=()=>{const p=((performance.now()/1000)*.07+i/14)%1;s.position.set(x+p*p*5+Math.sin(i*2.3+p*5)*.4,y+.8+p*14,z+p*p*2);s.scale.setScalar(1+p*4.4);m.opacity=Math.min(1,p*8)*(1-p)*.75;};setz();s.onBeforeRender=setz;G.add(s);}
+  scene.add(G);return G;}
+
+/* Tücher an der Leine (Güter), Zelt der Fernhändler, Wimpelschnur (Volksmarkt), Heu und Anbindebalken (Reiter) */
+function leine(x,z,ry,farben,l,boxen){K.wo(x,0,z,ry,()=>{const h=lin('#5c4028'),n=farben.length;for(const s of[-l/2,l/2])K.kasten('holz',s-.07,0,-.07,s+.07,2.7,.07,h,'u');K.kasten('holz',-l/2,2.55,-.04,l/2,2.63,.04,h);
+    farben.forEach((f,i)=>{const u0=-l/2+.25+i*(l-.5)/n,u1=u0+(l-.5)/n-.18,c=lin(f),uv=[[0,0],[1,0],[1,1],[0,1]];K.q4('stoff',[u0,.75,.45],[u1,.75,.45],[u1,2.56,0],[u0,2.56,0],uv,c);K.q4('stoff',[u1,.75,.45],[u0,.75,.45],[u0,2.56,0],[u1,2.56,0],uv,mal(c,.8));});});
+  boxen.push({x,z,c:Math.cos(ry),s:Math.sin(ry),hb:l/2+.1,ht:.6,h:2.6});}
+function zelt(x,z,ry,farbe,boxen){K.wo(x,0,z,ry,()=>{const b=5.4,t=3.4,c=lin(farbe),h=lin('#5c4028'),uv=[[0,0],[2,0],[2,1],[0,1]];for(const u of[-b/2,0,b/2])for(const v of[-t/2,t/2])K.kasten('holz',u-.06,0,v-.06,u+.06,2.1,v+.06,h,'u');
+    for(const s of[-1,1]){const a=[-b/2-.2,2.1,s*(t/2+.25)],d=[b/2+.2,2.1,s*(t/2+.25)],e=[b/2+.2,3.0,0],f=[-b/2-.2,3.0,0];K.q4('stoff',a,d,e,f,uv,c);K.q4('stoff',d,a,f,e,uv,mal(c,.8));}});
+  boxen.push({x,z,c:Math.cos(ry),s:Math.sin(ry),hb:3,ht:2,h:3});}
+function wimpel(a,b,boxen){const F=['#b8321f','#e0ae3c','#efe4c8','#2f6a52'];for(const p of[a,b]){K.wo(p[0],0,p[1],0,()=>K.kasten('holz',-.08,0,-.08,.08,4.4,.08,lin('#5c4028'),'u'));boxen.push({x:p[0],z:p[1],c:1,s:0,hb:.2,ht:.2,h:4});}
+  const L=Math.hypot(b[0]-a[0],b[1]-a[1]),N=Math.max(6,Math.round(L/.8)),p=t=>[a[0]+(b[0]-a[0])*t,4.3-Math.sin(PI*t)*.8,a[1]+(b[1]-a[1])*t],uv=[[0,0],[1,0],[.5,1],[.5,1]];
+  for(let k=0;k<N;k++){const u=p((k+.05)/N),v=p((k+.9)/N),m=p((k+.48)/N),w=[m[0],m[1]-.75,m[2]],c=lin(F[k%4]);K.q4('stoff',u,v,w,w,uv,c);K.q4('stoff',v,u,w,w,uv,c);}}
+function heu(x,z,boxen){const c=lin('#c7a64e');K.wo(x,0,z,rz()*6,()=>{K.rohr('holz',.95,.85,.7,10,c,0);K.wo(0,.7,0,0,()=>K.rohr('holz',.85,.12,1.0,10,mal(c,1.1),1));});boxen.push({x,z,c:1,s:0,hb:1,ht:1,h:1.8});}
+function balken(x,z,ry,boxen){K.wo(x,0,z,ry,()=>{const h=lin('#6b4d30');for(const u of[-1.8,0,1.8])K.kasten('holz',u-.08,0,-.08,u+.08,1.15,.08,h,'u');K.kasten('holz',-1.95,1.05,-.07,1.95,1.18,.07,mal(h,1.2));
+    K.kasten('stein',-1.5,0,.45,1.5,.55,1.05,mal(H_.STEIN,.85),'u');K.kasten('glas',-1.38,.45,.56,1.38,.56,.94,[.7,1.0,1.1],'ulr');});boxen.push({x,z,c:Math.cos(ry),s:Math.sin(ry),hb:2,ht:1.1,h:1.3});}
+
 /* ---------- Belegung eines Bauplatzes ---------- */
 /* P = Bauplatz {x,z,ry,w,d}; lokale Achsen: u nach rechts (vom Markt aus gesehen: nach links), v zur Vorderseite */
 function welt(P,u,v){const c=Math.cos(P.ry),s=Math.sin(P.ry);return[P.x+u*c+v*s,P.z-u*s+v*c];}
@@ -181,6 +231,8 @@ function belegen(q,P,plan,O){const{bauten,boxen,info}=O,a=plan.viertel[q]||{s:0}
     if(st>=2)ding((x,z,ry)=>brunnen(x,z,ry,boxen),um0+um*.36,frei+1.4);
     if(weit==='fern'){kruege(um0-um*.45,frei,8+st*3);for(let i=0;i<st*3;i++)ding((x,z,ry)=>{kiste(x,0,z,1.3,ry);},um0+um*.22+(i%3)*.8,frei-.3+(i/3|0)*.55);}
     else if(st>=2){ding(tisch,um0-um*.36,frei+1);ding(bank,um0-um*.36,frei+2);ding(tisch,um0-um*.12,frei+.6,.4);ding(bank,um0-um*.12,frei+1.6,.4);}
+    if(st>=2&&weit==='volk'){for(let i=0;i<st-1;i++){const v=frei+.4+i*3.2;wimpel(welt(P,um0-um*.48,v),welt(P,um0+um*.48,v),boxen);}ding(tisch,um0+um*.14,frei+1.2,-.3);ding(bank,um0+um*.14,frei+2.2,-.3);}
+    if(st>=2&&weit==='fern'){ding((x,z,ry)=>zelt(x,z,ry,'#2f4f7a',boxen),um0-um*.3,frei+1.6,.1);if(st>=3)ding((x,z,ry)=>zelt(x,z,ry,'#8a2f22',boxen),um0+um*.08,frei+1.4,-.08);}
   }else if(q==='geist'){
     if(st===0){ding((x,z,ry)=>altar(x,z,ry,boxen),0,d*.1);titel({x:P.x,z:P.z,ry:P.ry,hb:w/2,ht:d/2},'Heiliger Bezirk','Ein Altar unter freiem Himmel. Ein Tempel fehlt noch.',3);return;}
     const k=[0,.56,.74,.86][st],tw=Math.min(14,w*k*(st===3?.8:1)),td=Math.min(st===3?d*.72:d*.66,tw*1.7),v0=-d/2+td/2+.3;
@@ -192,6 +244,8 @@ function belegen(q,P,plan,O){const{bauten,boxen,info}=O,a=plan.viertel[q]||{s:0}
     if(st>=2)for(const s of[-1,1]){const[x,z]=welt(P,s*(w/2-1.4),d/2-1.4);statue(x,z,P.ry,boxen);}
     if(st===3&&weit!=='wissen'){const l=d*.8,hw=Math.min(4.4,(w-tw)/2-.6);if(hw>2.6)for(const s of[-1,1])bau(muster0('v_porticus','Halle',l,hw,HAUSAN.helfer.stoa,{w:l,d:hw}),s*(w/2-hw/2),-d/2+l/2+.2,l,hw,6,-s*PI/2);
       for(const s of[-1,1])ding((x,z,ry)=>bank(x,z,ry),s*w*.24,d/2-1);}
+    if(st===3&&weit==='wissen'){const l=d*.62,hw=4.2;for(const s of[-1,1])bau(muster0('v_porticus','Halle',l,hw,HAUSAN.helfer.stoa,{w:l,d:hw}),s*(w/2-hw/2),d/2-l/2-1.6,l,hw,5,-s*PI/2);
+      for(const s of[-1,1]){const[x,z]=welt(P,s*w*.13,d*.2);statue(x,z,P.ry,boxen);}}
   }else if(q==='heer'){
     const hof=()=>{for(const s of[-1,1]){const[x,z]=welt(P,s*w*.5,d*.5),[x2,z2]=welt(P,s*w*.17,d*.5);mauerstueck(x,z,x2,z2,2.3,boxen);const[x3,z3]=welt(P,s*w*.5,-d*.1);mauerstueck(x,z,x3,z3,2.3,boxen);}};
     if(st===0){for(let i=0;i<3;i++){const[x,z]=welt(P,-3+i*3,0);pfahl(x,z,boxen);}titel({x:P.x,z:P.z,ry:P.ry,hb:w/2,ht:d/2},'Übungsplatz','Die Männer der Stadt üben hier, eine Kaserne gibt es noch nicht.',2);return;}
@@ -202,13 +256,15 @@ function belegen(q,P,plan,O){const{bauten,boxen,info}=O,a=plan.viertel[q]||{s:0}
     {const[x,z]=welt(P,0,-d/2+bd+2);signum(x,z);if(st>=2)for(const s of[-1,1]){const[a,b]=welt(P,s*1.6,-d/2+bd+2);signum(a,b);}}
     for(let i=0;i<st+1;i++){const[x,z]=welt(P,-w*.14+i*w*.1,d*.14+(i&1)*1.6);pfahl(x,z,boxen);if(i<2){const[a,b]=welt(P,-w*.14+i*w*.1,d*.14+(i&1)*1.6+1.1);arbeit.push([a,b,x,z]);}}
     ding((x,z,ry)=>gestell(x,z,ry,boxen),w*.16,-d/2+bd+4.6,.0);
-    if(weit==='reiter'){for(let i=0;i<st*2;i++){const[x,z]=welt(P,-w*.05+(i%3)*1.6,d*.3+(i/3|0));holzstapel(x,z,P.ry+rw(-.2,.2));}}
+    if(weit==='reiter'){for(let i=0;i<st+1;i++){const[x,z]=welt(P,w*.04+(i%3)*2.3,d*.24+(i/3|0)*2.3);heu(x,z,boxen);}for(let i=0;i<Math.max(1,st-1);i++)ding((x,z,ry)=>balken(x,z,ry,boxen),-w*.2+i*.6,d*.3+i*2.2);}
     for(const s of[-1,1]){const[x,z]=welt(P,s*w*.17,d*.5);K.wo(x,0,z,P.ry,()=>{K.kasten('stein',-.34,0,-.34,.34,2.7,.34,mal(H_.STEIN,.85),'u');K.kasten('stein',-.44,2.7,-.44,.44,2.95,.44,H_.STEIN);});boxen.push({x,z,c:1,s:0,hb:.4,ht:.4,h:3});}
   }else if(q==='handwerk'){
     if(st===0){ding(tisch,-2,0);ding(holzstapel,2.5,-1,.3);titel({x:P.x,z:P.z,ry:P.ry,hb:w/2,ht:d/2},'Werkplatz','Ein paar Bänke unter freiem Himmel: mehr Handwerk gibt es noch nicht.',2);return;}
     const waffen=weit==='waffen',n=st===1?1:2,bw=n===1?Math.min(10,w*.6):w*.46,bd=Math.min(8.4,d*.48);
     for(let i=0;i<n;i++)haupt(muster('v_werkhof',bw,bd),n===1?0:(i?1:-1)*(w/2-bw/2-.2),-d/2+bd/2+.2,bw,bd,5,waffen?(i?'Waffenlager':'Schmiede'):(i?'Weberei':'Töpferei'),waffen?(i?'Speere, Klingen und Helme, gezählt und geölt.':'Der Hammer schweigt erst nach Sonnenuntergang.'):(i?'Wolle wird zu Tuch: für Mäntel, Segel und den Markt.':'Krüge und Amphoren: ohne sie reist kein Öl.'));
     for(let i=0;i<(st>=2?2:1);i++){const[x,z]=welt(P,(i?1:-1)*w*.24,d*.12);K.wo(x,0,z,P.ry,()=>ofen({}));boxen.push({x,z,c:1,s:0,hb:1.35,ht:1.35,h:3});const[a,b]=welt(P,(i?1:-1)*w*.24,d*.12+2.0);arbeit.push([a,b,x,z]);}
+    if(st>=3){const bb=Math.min(8,w*.3),bt=5.4;bau(muster('v_werkhof',bb,bt),-w/2+bt/2+.2,d*.14,bb,bt,4,PI/2);}
+    if(!waffen&&st>=2){const T=['#9b2f22','#d39b36','#3d5f86','#e3d8bd','#5f7a3a','#7b3a5e'];for(let i=0;i<st;i++)ding((x,z,ry)=>leine(x,z,ry,T.slice(i).concat(T.slice(0,i)),6.4,boxen),w*.08,d*.26+i*2.4);}
     ding(tisch,0,d*.3);if(st>=2){ding(tisch,-w*.3,d*.38,.1);ding(holzstapel,w*.36,d*.36,-.2);}if(st>=3)ding(holzstapel,w*.4,-d*.02,PI/2);
     if(waffen){ding((x,z,ry)=>gestell(x,z,ry,boxen),w*.05,d*.45,PI);for(let i=0;i<st;i++){const[x,z]=welt(P,-w*.08+i*1.1,d*.14);K.wo(x,0,z,P.ry,()=>{K.rohr('holz',.25,.28,.55,9,lin('#6b4d30'),1);K.kasten('glas',-.3,.55,-.1,.3,.75,.1,[.5,.5,.55]);K.kasten('glas',.3,.66,-.05,.48,.73,.05,[.5,.5,.55]);});boxen.push({x,z,c:1,s:0,hb:.35,ht:.35,h:1});}}
     else{kruege(-w*.46,d*.2,6+st*4);if(st>=2)kruege(w*.2,d*.42,8);}
@@ -227,9 +283,10 @@ function einrichten(E){const{NEUH,PLANA,RI,plan,y,scene,boxen:BX,GROSSE}=E,s=E.W
   for(let i=NEUH.length;i--;)if(NEUH[i].viertelbau)NEUH.splice(i,1);
   const g=Math.max(0,Math.min(2,plan.groesse-1));
   for(const h of NEUH){if(h.kirche||h.pi==null&&h.pi!==0)continue;const q=viertelVon(RI,s,h.x,h.z);let L=HAEUSER[q][g];if(h.h<4){const e=L.filter(k=>k<7);L=e.length?e:[0,5];}h.liste=L;h.yk0=g===0?1.0:1.1;}
-  const O={bauten:[],boxen:[],info:[],baeume:[]};staende=[];arbeit=[];H_.bilder(E.bau);K.material();K.leer();K.sd=4242+plan.saat;K.W=1;K.DET=0;
+  const O={bauten:[],boxen:[],info:[],baeume:[]};staende=[];arbeit=[];LEER=plan.stimmung==='hunger';H_.bilder(E.bau);K.material();K.leer();K.sd=4242+plan.saat;K.W=1;K.DET=0;
   const plots={};for(const b of PLANA.gross){if(!b||!b.m||!b.m.plot)continue;plots[b.m.q]={x:b.x,z:b.z,ry:b.ry,w:b.hb*2,d:b.ht*2};}
   for(const q in plots)K.wo(0,y,0,0,()=>belegen(q,plots[q],plan,O));
+  K.wo(0,y,0,0,()=>bauwerk(plan,plots,O));
   /* Markt in der Mitte: Forum mit Standbild und Brunnen; kleine Städte haben nur den Brunnen */
   rs=7000+plan.saat;K.wo(0,y,0,0,()=>{const d=RI.plan?-s*RI.dreh:0,P={x:RI.cx,z:RI.cz,ry:d},F=(u,v)=>welt(P,u,v),R=RI.PR;
     {const[x,z]=F(-R*.45,-R*.3*s);brunnen(x,z,d,O.boxen);}if(g>0){const[x,z]=F(R*.45,R*.2*s);statue(x,z,d+(s>0?0:PI),O.boxen);}
@@ -241,11 +298,17 @@ function einrichten(E){const{NEUH,PLANA,RI,plan,y,scene,boxen:BX,GROSSE}=E,s=E.W
     O.bauten.push({art,x,z,ry,bw:tw,bd:td,h:sh+5});O.boxen.push({x,z,c:Math.cos(ry),s:Math.sin(ry),hb:tw/2+.3,ht:td/2+.3,h:sh+5});
     O.info.push({q:'forum',x,z,ry,hb:tw/2+.5,ht:td/2+.5,h:sh+5,name:'Tempel am Forum',satz:'Vor seinen Stufen spricht man Recht, handelt und streitet.'});
     tempel={x,z,ry,gx,gz,tw,td,sh,ph:2};}
+  /* Zustände am Forum */
+  let brand=null,schlange=null;if(rauch){scene.remove(rauch);rauch=null;}
+  if(plan.stimmung==='fest')K.wo(0,y,0,0,()=>fest(RI,s));
+  if(plan.stimmung==='unruhe'){const a=RI.stra[0],P=RI.st(a,RI.PR*.45),Q=[P[0]+4,P[1]+1];brand={x:Q[0],z:Q[1]};K.wo(0,y,0,0,()=>feuer(Q[0],Q[1],O.boxen));rauch=rauchSaeule(Q[0],y,Q[1],scene);}
+  if(plan.stimmung==='hunger'){const I=O.info.find(i=>i.name==='Speicher')||O.info.find(i=>i.q==='markt')||O.info.find(i=>i.q==='forum');
+    if(I){const vx=Math.sin(I.ry),vz=Math.cos(I.ry),d=I.ht+1.1;schlange={x:I.x+vx*d,z:I.z+vz*d,dx:vx,dz:vz};}}
   const M=K.netz();M.castShadow=true;M.receiveShadow=true;M.frustumCulled=false;K.W=0;M.layers.enable(2);if(netz){scene.remove(netz);netz.geometry.dispose();}netz=M;scene.add(M);
   for(const b of O.bauten)NEUH.push({kirche:1,viertelbau:1,art:b.art,x:b.x,y,z:b.z,ry:b.ry,s:1,bw:b.bw,bd:b.bd,b:1,t:1,h:b.h,r:.8,c:[.84,.78,.66]});
   /* Hofmauern, Zäune, Schuppen und Bäume der Straßenzüge zählen als Hindernis für Kamera und Leute */
   for(const q of PLANA.zaun){const dx=q[2]-q[0],dz=q[3]-q[1],L=Math.hypot(dx,dz),r=Math.atan2(-dz,dx);if(L>.3)O.boxen.push({x:(q[0]+q[2])/2,z:(q[1]+q[3])/2,c:Math.cos(r),s:Math.sin(r),hb:L/2,ht:.25,h:2.3});}
   for(const h of PLANA.hof){const r=h.art==='schuppen'?h.r*.7:h.art==='holz'?h.r*.8:h.art==='baum'?.5:h.art==='garten'?0:h.r*.6;if(r)O.boxen.push({x:h.x,z:h.z,c:Math.cos(h.ry||0),s:Math.sin(h.ry||0),hb:r,ht:r,h:h.art==='busch'||h.art==='mist'?1:3});}
-  ST={tempel,staende,arbeit,plots,info:O.info,boxen:O.boxen.concat(BX),baeume:O.baeume,RI,WA:E.WA,NEUH,y,g,plan,viertelVon:(x,z)=>viertelVon(RI,s,x,z)};}
+  ST={tempel,brand,schlange,staende,arbeit,plots,info:O.info,boxen:O.boxen.concat(BX),baeume:O.baeume,RI,WA:E.WA,NEUH,y,g,plan,viertelVon:(x,z)=>viertelVon(RI,s,x,z)};}
 return{bauplaetze,freiraum,einrichten,get stand(){return ST;},V,kram:{amphore,kiste,korb,fass,bank}};})();
 

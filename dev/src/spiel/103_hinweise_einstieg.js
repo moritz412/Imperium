@@ -64,7 +64,7 @@ const TIPPS_S=[
   {k:'s_rueck',ok:A=>{if(A.phase!=='schlacht')return null;const q=s=>{let a=0,b=0;for(const u of sEig(A,s)){b+=u.np;if(sDa(u))a+=u.strength;}return b?a/b:1;};return q(0)<.5&&q(1)-q(0)>.15&&{t:'Die Lage kippt: Rückzug rettet, was vom Heer noch steht.',z:tKnopf('#esch #bRueck'),ico:'heer'};}},
 ];
 const TIPP_SICHT={k:'s_sicht',neu:1};
-function tippSchlachtFrei(){return!!(ESCH&&ESCH.api&&!ESCH.api.regie&&!ESCH.api.ergebnis&&!document.querySelector('#flug,#esch .regie,#esch.vorbei'))&&['aufstellung','schlacht'].includes(ESCH.api.phase);}
+function tippSchlachtFrei(){return!!(ESCH&&!ESCH.besuch&&ESCH.api&&!ESCH.api.regie&&!ESCH.api.ergebnis&&!document.querySelector('#flug,#esch .regie,#esch.vorbei'))&&['aufstellung','schlacht'].includes(ESCH.api.phase);}
 function tippFlanke(u){if(!tippDarf('s_flanke',1)||!tippSchlachtFrei()||performance.now()-TIPP.sZeit<TIPP_PAUSE)return false;
   tippZeigen('s_flanke',{t:u.side?'Flanke! Die feindliche Phalanx ist dort schwach.':'Deine Phalanx wird in der Flanke getroffen. Dort ist sie schwach.',z:sPunkt(u),ico:'heer'},true);return true;}
 function tippSicht(u){if(!tippDarf(TIPP_SICHT.k,1)||!tippSchlachtFrei()||performance.now()-TIPP.sZeit<TIPP_PAUSE)return false;
