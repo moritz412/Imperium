@@ -16,7 +16,7 @@ function freiGel(g,F,ti,att){delete g.lager;delete g.hinterhalt;g.kueste=false;g
   if(st_){g.mauer.sturm=true;g.mauer.ring=ringGeht(g.mauer);g.mauer.gross=F.ort|0;   /* große Stadt (27.12.), vorerst nur hier */g.mauer.geraet={lad:!!F.ger.lad,ram:!!F.ger.ram,tow:!!F.ger.tow&&e<=2&&fe.graben!=='wasser',bat:false};}}
 const freiVoelker=()=>PLAYABLE.filter(f=>S.fac[f]&&S.fac[f].alive&&FACTIONS[f]&&provsOf(f).length&&f!=='horde').sort((a,b)=>FACTIONS[a].name.localeCompare(FACTIONS[b].name,'de'));
 function freiTruppen(f){const e=ep(),c=facCul(f),O=[];for(const q of['spear','sword','missile','cav','art'])if(!((q==='cav'||q==='art')&&noHorse(f,q)))O.push({r:q});
-  for(const k in VARIANTS){const V=VARIANTS[k];if(V.auf||e<V.ep||e>V.e1||(V.role==='cav'||V.role==='art')&&noHorse(f,V.role)||V.pp&&!V.pp.includes(facPid(f))||V.nog&&V.nog.includes(c)||!V.g&&e<=3&&c==='indigen'||V.g&&!V.g.includes(c)&&!(V.fac&&V.fac.includes(f)))continue;O.push({r:V.role,v:k});}
+  for(const k in VARIANTS){const V=VARIANTS[k];if(V.auf||e<V.ep||e>V.e1||(V.role==='cav'||V.role==='art')&&noHorse(f,V.role)||V.pp&&!V.pp.includes(facPid(f))||V.ohne&&V.ohne.includes(facPid(f))||V.nog&&V.nog.includes(c)||!V.g&&e<=3&&c==='indigen'||V.g&&!V.g.includes(c)&&!(V.fac&&V.fac.includes(f)))continue;O.push({r:V.role,v:k});}
   const o={sword:0,spear:1,missile:2,cav:3,art:4};return O.sort((a,b)=>o[a.r]-o[b.r]);}
 const freiName=(f,u)=>{try{return unitStat(f,u.r,u.v).name;}catch(e){return u.v||u.r;}};
 const freiVoll=(i,v)=>{const m=v&&VARIANTS[v].max;return!!m&&FRW.h[i].filter(u=>u.v===v).length>=m;};   // seltene Einheiten auch hier höchstens zweimal

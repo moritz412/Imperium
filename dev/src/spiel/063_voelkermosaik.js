@@ -30,7 +30,7 @@ function vmImgUrl(c){try{const u=heroImg('vm_'+c,c,false);if(u)return u;}catch(e
   const k=(N.includes(VM_PIC[c])&&VARIANTS[VM_PIC[c]].g.length<=1?VM_PIC[c]:null)||N[0]||(SP_IMGS.includes(VM_PIC[c])?VM_PIC[c]:null)||L[0];
   return k?`img/u_sp_${k}.webp`:`img/ep_${e}.webp`;}
 // Truppen eines zufriedenen Volkes: kulturgebundene Typen, die dein eigenes Volk nicht hat (nur in Provinzen dieses Volkes)
-function vmVarsOf(c){const me=S.player,e=ep();return Object.keys(VARIANTS).filter(k=>{const V=VARIANTS[k];if(!V.g||!V.g.includes(c)||V.pp||e<V.ep||e>V.e1)return false;if(V.tech&&!hasTech(me,V.tech))return false;if((V.role==='cav'||V.role==='art')&&noHorse(me,V.role))return false;return!VM_TA0(me,k);}).slice(0,3);}
+function vmVarsOf(c){const me=S.player,e=ep();return Object.keys(VARIANTS).filter(k=>{const V=VARIANTS[k];if(!V.g||!V.g.includes(c)||V.pp||V.ohne&&V.ohne.includes(facPid(me))||e<V.ep||e>V.e1)return false;if(V.tech&&!hasTech(me,V.tech))return false;if((V.role==='cav'||V.role==='art')&&noHorse(me,V.role))return false;return!VM_TA0(me,k);}).slice(0,3);}
 function vmVarCul(k){if(!S||!S.vm)return null;const V=VARIANTS[k];if(!V||!V.g)return null;for(const c in S.vm){const X=vmOf(c);if(X&&X.z>=VM_GOOD&&V.g.includes(c)&&vmVarsOf(c).includes(k))return c;}return null;}
 const VM_TA0=typeAvail;
 typeAvail=function(f,k){if(VM_TA0(f,k))return true;try{if(f===S.player&&vmOn()&&vmVarCul(k))return true;}catch(e){}return false;};
