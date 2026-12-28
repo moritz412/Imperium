@@ -783,3 +783,7 @@ Tests: kz_t 6/6, smoke, welt_t 7/7, wesen_t 21/21, leiste_t 13/13, tisch_t 12/12
 - Bewegungsprobe Phase 2: Köpfe, Stürze; nach Rückmeldung von Moritz Kelten mit festen Gegnerpaaren neu (Schläge ohne Gegner in Reichweite: 2 von 190 in 40 s). Noch nicht im Spiel.
 - Tests: smoke 4/4, kampagnen 231/231, kamp2 11/11, zitadelle, zi_kampagne, fuehrung 42/42, burgarten 16/16, burg_kampagne 7/7, festung 14/14, sturm 7/7, orte 20/20, ui2 20/20, bruecke 7/7, burg 19/19, personen 32/32, leiste 13/13, sicht 18/18 (Vergleichsstelle im Test korrigiert). Echtes iPad nicht getestet.
 - Höhenburg KI gegen KI im neuen Tempo: Median 719 s (8 Schlachten, 5 Siege der Belagerer).
+
+## Struktur (28.12., ohne neue Version)
+- Quelltext in `dev/src/` zerlegt (163 Teile Spiel, 43 Teile Schlacht), gebaute Seiten Byte für Byte gleich mit v474. Werkzeuge und Regeln: `dev/docs/struktur.md`, Wächter `dev/tools/struktur/pruefen.js` und Agent `strukturwaechter`.
+- `eschlacht_integ_t.js` vergleicht jetzt die Werte selbst (Angriff, Abwehr, Moral) statt des Objekts, weil das ruhige Tempo die Laufwerte kopiert.

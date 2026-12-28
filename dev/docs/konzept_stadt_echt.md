@@ -15,6 +15,11 @@ Karte, Stadtseite und Schlachtstadt zeigen **denselben Ort**. Was du baust, steh
 - Zustand statt Zahl: Hunger (leere Stände, Schlange am Speicher), Fest (Banner, Musik), Unruhe (Gruppen, Feuer am Markt), Belagerung (Tore zu, Vorräte, Wachen), Bau (Gerüst am Viertel).
 - Menschen auch vor der Mauer auf Feldern und Wegen (Wunsch aus dem Chat).
 
+## Stadtteil hinter dem Baumenü (Idee Moritz, 28.12.)
+- Im Baumenü steht hinten das passende Viertel. Beim Bauen blendet es von vorher zu nachher über, dazwischen kurz ein Gerüst. Beim Ansehen eines Baus zeigt es die Vorschau.
+- Kein Laden, kein 3D im Menü: fertige Standbilder aus demselben Stadtkern, je Viertel ein fester Blickpunkt, linke Bildhälfte ruhig für den Text. Das heutige Menübild steht sofort, das Viertelbild blendet ein, sobald es da ist.
+- Probe Rom Antike: vier Viertel, zwei Richtungen, alle Stufen. Größe messen (Ziel unter 6 MB). Vor weiteren Kulturen entscheiden: Bilder mitliefern oder im Leerlauf auf dem Gerät rechnen und merken.
+
 ## Belagerung
 - Sturm auf diese Stadt nutzt denselben Stadtplan. Zerstörte Hauptbauten kommen als Schaden in die Kampagne zurück: der Bau verliert eine Stufe oder ist einige Runden außer Betrieb, nie mehr als zwei Runden Einkommen (Regel vom 27.12.).
 
