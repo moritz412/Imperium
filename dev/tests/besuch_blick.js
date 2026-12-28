@@ -1,0 +1,5 @@
+// node -r ./cloud.js besuch_blick.js <viertel> [richtung] – Standbilder für das Baumenü (ohne Oberfläche), Stufe 0 bis 3, gleicher Blick. /tmp/bild_blick_*.png
+const {chromium}=require('playwright');const PORT=process.env.PORT||8772,q=process.argv[2]||'markt',ri=process.argv[3]||'a';
+(async()=>{const b=await chromium.launch();for(const s of[0,1,2,3]){const p=await b.newPage({viewport:{width:1194,height:834}});p.setDefaultTimeout(600000);p.on('pageerror',e=>console.log('FEHLER',e.message));await p.route(/fonts\.g/,r=>r.abort());
+  await p.goto(`http://localhost:${PORT}/dev/proto/schlacht_spiel.html?besuch=rom&blick=${q}&stufe=${s}&richtung=${ri}&ohne=1&g=hoch`);await p.waitForFunction(()=>window.STADTBESUCH&&document.getElementById('lade').style.display==='none');
+  await p.evaluate(()=>new Promise(r=>{let n=0;const f=()=>++n<12?requestAnimationFrame(f):r();requestAnimationFrame(f);}));await p.screenshot({path:`/tmp/bild_blick_${q}_${ri}${s}.png`,timeout:180000});console.log('Bild',q,s);await p.close();}await b.close();})();

@@ -14,6 +14,7 @@ function sturmBlick(){
     ziel.z=a;camSetzen();if(bild(q.x,q.z,13).y<=oben&&E.every(u=>Math.abs(bild(u.cx,u.cz,0).x)<.9))break;}
 }
 function camSetzen(){
+  if(typeof BESUCH!=='undefined'&&BESUCH&&BESUCH.an){BESUCH.kamera();return;}
   ziel.x=Math.max(-FELD_X,Math.min(FELD_X,ziel.x));ziel.z=Math.max(-FELD_Z,Math.min(FELD_Z,ziel.z));
   el=Math.max(.06,Math.min(1.38,el));dist=Math.max(5,Math.min(GROSSE?380:300,dist));   // nah heran für Zweikämpfe (30.10.)
   ziel.y=H(ziel.x,ziel.z);

@@ -7,7 +7,7 @@
    ==================================================================================================== */
 const ORTE_LM=[];   // große Bauten der Ringstadt in Baureihenfolge: [x,z,boden,k,ry] (0 = Hauptkirche oder Tempel)
 const ORTE=(function(){
-  if(!RI||!PK||BU)return null;let an=!!GEL.mauer.orte,wahl=GEL.mauer.orteWahl||null;
+  if(!RI||!PK||BU||OPT.besuch)return null;let an=!!GEL.mauer.orte,wahl=GEL.mauer.orteWahl||null;
   try{const q=new URLSearchParams(location.search);if(q.get('orte')!=null)an=q.get('orte')==='1';if(q.get('ortw'))wahl=q.get('ortw').split(',');}catch(e){}
   if(!an)return null;
   const R=9,T_NEHMEN=10,KIR_R=30,KIR_MOR=.4,ZEUG_R=14,ZEUG_T=1.5,TURM_R=42,TURM_T=4,MORAL=3,VER=3;   // Zahlen: siehe regeln_belagerung.md

@@ -61,6 +61,7 @@ def hand(a, s, ziel, anteil, kipp=0, roll=0.):
 VAR.update({'eu_reif': dict(muscle=.90, weight=.36, age=.70, race=dict(african=0, asian=0, caucasian=1)),
             'af_reif': dict(muscle=.86, weight=.36, age=.66, race=dict(african=1, asian=0, caucasian=0)),
             'as_reif': dict(muscle=.86, weight=.38, age=.68, race=dict(african=0, asian=1, caucasian=0))})
+VAR['eu_frau'] = dict(gender=0., muscle=.35, weight=.48, age=.5, height=.42, race=dict(african=0, asian=0, caucasian=1))   # 28.12.: Einwohnerinnen der Besuchsstadt
 NUR = os.environ.get('NUR'); VAR = {k: v for k, v in VAR.items() if not NUR or k in NUR.split(',')}
 
 for name, v in VAR.items():

@@ -158,6 +158,7 @@ function stadt(L,Z,bau){bilder(bau);const art={};
       let j=40;for(const a in BAUTEN[bau]){const[name,w,d,fn,p]=BAUTEN[bau][a];if(!L.some(h=>h.art===a))continue;art[a]=mu.length;mu.push({name,w,d,g:9,k:1,G:ein(bau,j++,(o,p)=>{o.sockel=SOCKEL[1];fn===pfosten?fn(w,d,o,p):fn(o,p);},p,w,d)});}},
     wahl(h,i,mu){if(h.kirche){const k=art[h.art]!=null?art[h.art]:Object.values(art)[0],m=mu[k];h.s=Math.max(.45,Math.min(1.3,Math.min(h.bw/m.w,h.bd/m.d)));return k;}
       if(h.mod!=null)return h.mod;   // Ansichtsseite: bestimmtes Muster
+      if(h.liste){let best=h.liste[0],bw=1e9;for(const k of h.liste){const m=mu[k],e=Math.abs(Math.log(m.w/h.b))+Math.abs(Math.log(m.d/h.t))*.6+ht(i,k,5)*.55;if(e<bw){bw=e;best=k;}}h.yk=h.yk0||1.1;return best;}   // Besuchsstadt: Häuser passend zum Viertel
       /* Zeilenhäuser höher als der Platzwert, damit die Stadt gegen die Mauer besteht; nur das Bild, Grundflächen bleiben */
       const r=ht(i,9,3),g=h.h>8.5?3:h.h>5.5?(r<(bau==='rom'?.55:.3)?3:2):h.h>4?(r<(bau==='rom'?.65:.45)?2:1):(r<.15?2:1),gm=bau==='kelt'?Math.min(2,g):g;h.yk=bau==='kelt'?1.05:1.12;let best=0,bw=1e9;mu.forEach((m,k)=>{if(m.g!==gm)return;const e=Math.abs(Math.log(m.w/h.b))+Math.abs(Math.log(m.d/h.t))*.6+ht(i,k,5)*.55;if(e<bw){bw=e;best=k;}});return best;}}),L.length);}
 /* Die Fernstufe wirft selbst keinen Schatten; ein Netz aus Kästen mit Satteldach (im Haus verborgen) tut es für alle zusammen */
@@ -172,7 +173,9 @@ function fernSchatten(S,n){const P=[],v=(x,y,zz)=>[x,y,zz],tri=(a,b,c)=>P.push(.
   S.tick=function(C){tick.call(this,C);let k=0,s='';for(const m of fern){const c=m.visible?m.count:0;s+=c+',';}const p=C.position;s+=(p.x|0)+','+(p.z|0);if(s===sig)return;sig=s;
     for(const m of fern)if(m.visible)for(let i=0;i<m.count;i++){M.fromArray(m.instanceMatrix.array,i*16).multiply(box.get(m));M.toArray(im.instanceMatrix.array,16*k++);}im.count=k;im.visible=k>0;im.instanceMatrix.needsUpdate=true;};
   S.weg=()=>{weg();g.dispose();mat.dispose();};S.meshes.push(im);return S;}
-return{stadt,putz,bauweise,KAT,BAUTEN,schatten:fernSchatten};})();
+/* Bauteile und Muster für die Viertelbauten der Besuchsstadt (032_stadt_viertel.js) */
+const helfer={det:()=>DET,bilder,ein,ringsum,wandF,fernRing,reihe,quad,boden,flaeche,grat,sattel,sattelG,walm,pult,flach,saeule,dolium,vordach,balkon,podium,stoa,sattelDach,giebelfeld,gebaelk,STEIN,MARMOR,SOCKEL,HOLZ,FARBE,DACH,HELL};
+return{stadt,putz,bauweise,KAT,BAUTEN,schatten:fernSchatten,helfer};})();
 /*<HAUSAN*/
 /*WEHR>*/
 /* Stadtmauer aus Bauteilen in echten Maßen (Meter), Mittelalter. Nutzt HAUS (Bilder, Material, Bauwerkzeug).
@@ -463,6 +466,11 @@ function plan(o){const{RI,rnd:z}=o,wahl=a=>a[Math.floor(z()*a.length)],zw=(a,b)=
   const marktP=a=>{const p=markt(a),q=markt(a+.02),l=Math.hypot(q[0]-p[0],q[1]-p[1]);let nx=-(q[1]-p[1])/l,nz=(q[0]-p[0])/l;if(nx*(p[0]-RI.cx)+nz*(p[1]-RI.cz)<0){nx=-nx;nz=-nz;}return[p[0],p[1],nx,nz];};
   /* ---- große Bauten ---- */
   for(const g of o.gross){let best=null,bw=1e9;
+    if(g.sek!=null){   /* Besuchsstadt: fester Bauplatz im Viertel, unabhängig von der Ausbaustufe. Vorderseite zum Markt, notfalls etwas kleiner */
+      for(const f of[1,.9,.8,.72,.64,.56]){for(const[x,zz,h]of FR){const a=Math.atan2(x-RI.cx,-o.s*(zz-RI.cz)),da=Math.atan2(Math.sin(a-g.sek),Math.cos(a-g.sek));if(Math.abs(da)>.62||h<Math.min(g.w,g.d)*f*.3)continue;
+          const q=Math.hypot(x-RI.cx,zz-RI.cz),w=q*(g.fern?-.4:1)+Math.abs(da)*14;if(w>=bw)continue;const dreh=o.plan?-o.s*(RI.dreh||0):0,ry=Math.round((Math.atan2(RI.cx-x,RI.cz-zz)-dreh)/(PI/2))*PI/2+dreh,b=kasten(x,zz,ry,g.w*f,g.d*f);if(passt(b,.2)){bw=w;best=b;}}
+        if(best)break;}
+      GR.push(best?nimm(best,{art:g.art,m:g,k:best.hb*2/g.w}):null);continue;}
     if(g.ort==='markt'){for(let k=0;k<90;k++){const a=(k+z()*.6)/90*TAU,[x,zz,nx,nz]=marktP(a),b=kasten(x+nx*(g.d/2+.25),zz+nz*(g.d/2+.25),Math.atan2(-nx,-nz),g.w,g.d);const w=z()+(g.fern&&GR.length&&GR[GR.length-1]?-Math.min(1.4,Math.hypot(b.x-GR[GR.length-1].x,b.z-GR[GR.length-1].z)/30):0);if(w<bw&&passt(b,.08)){bw=w;best=b;}}}
     else for(const[x,zz,h]of FR){if(h<Math.min(g.w,g.d)*.42)continue;const r0=kante(x,zz);for(let k=0;k<4;k++){const b=kasten(x,zz,r0+k*PI/2,g.w,g.d);let nah=1e9;for(const[u,v]of[[-1,-1],[1,-1],[1,1],[-1,1],[0,1],[0,-1],[1,0],[-1,0]]){const p=punkt(b,u,v),dx=p[0]-RI.cx,dy=p[1]-RI.cz;nah=Math.min(nah,Math.hypot(dx,dy)-RI.mr(Math.atan2(dx,-o.s*dy)));}
           if(g.ort==='kirche'&&nah<9)continue;let w=(g.ort==='rand'?-nah*.05:nah*.03)+z()*.5+k%2*.1;if(g.ort==='kirche'){for(const q of GR)if(q&&/kirche|kapelle|tempel/.test(q.art))w-=Math.min(3,Math.hypot(q.x-x,q.z-zz)/18);for(const q of PLZ)w-=Math.max(0,1.6-Math.max(0,Math.hypot(q.x-x,q.z-zz)-Math.min(q.hb,q.ht)-Math.min(g.w,g.d)/2)*.16);}

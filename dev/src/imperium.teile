@@ -20,7 +20,9 @@ schlacht/003_kern_dom.dom.html
 seite/010_geruest.html
 seite/011_geruest.html
 spiel/003_programm.js
+schlacht/004_0_stadtplan.js
 schlacht/004_kern.js
+schlacht/032_stadt_viertel.js
 schlacht/005_1_figurenmotor.js
 schlacht/006_2_gelaende_bewuchs_himmel.js
 schlacht/007_weitere_bauweisen.js
@@ -53,6 +55,9 @@ schlacht/029_kleinkram.js
 schlacht/030_kleinkram.js
 schlacht/030a_burg_stadt_aussehen.js
 schlacht/030b_han.js
+schlacht/033_stadt_strasse.js
+schlacht/034_stadt_leute.js
+schlacht/035_besuch.js
 schlacht/031_geschuetze.js
 spiel/004_programm.js
 seite/012_geruest.html

@@ -42,7 +42,7 @@ const NACHB=(()=>{let an=false,tot=false,fest=false,W=0,H_=0,A=null,B=null,C=nul
     mHell.uniforms.t.value=A.texture;mHell.uniforms.p.value.set(1/W,1/H_);pass(mHell,B);
     let k=0;if(!NACHT&&DECK<.5){v.copy(camera.position).addScaledVector(SD,1000).project(camera);const vor=camera.getWorldDirection(new THREE.Vector3()).dot(SD);if(vor>.05&&Math.abs(v.x)<2.4&&v.y<3){mStrahl.uniforms.t.value=B.texture;mStrahl.uniforms.s.value.set(v.x*.5+.5,v.y*.5+.5);mEnd.uniforms.m.value.copy(mStrahl.uniforms.s.value);pass(mStrahl,D);k=Math.min(1,(vor-.05)*2.2)*(HINT?1.1:TAGZ===1?.75:1.0);}}
     for(const n of NACHT?[1,2.4,5]:[1,2.4]){mWeich.uniforms.t.value=B.texture;mWeich.uniforms.d.value.set(n/B.width,0);pass(mWeich,C);mWeich.uniforms.t.value=C.texture;mWeich.uniforms.d.value.set(0,n/B.height);pass(mWeich,B);}
-    const E=mEnd.uniforms;E.t.value=A.texture;E.b.value=B.texture;E.s.value=D.texture;E.k.value=k;E.f.value.setRGB(1,.80,.52);E.g.value=NACHT?2.6:1.15;renderer.setRenderTarget(null);pass(mEnd,null);renderer.shadowMap.autoUpdate=sa;};
+    const E=mEnd.uniforms;E.t.value=A.texture;E.b.value=B.texture;E.s.value=D.texture;E.k.value=OPT.besuch?k*.3:k;E.f.value.setRGB(1,.80,.52);E.g.value=NACHT?2.6:OPT.besuch?.65:1.15;renderer.setRenderTarget(null);pass(mEnd,null);renderer.shadowMap.autoUpdate=sa;};
   return{zeichne,setze(x){an=x&&!tot;if(!an)weg();},aus(){if(fest)return;tot=true;an=false;weg();},zwang(x){fest=true;tot=false;an=x!==false;},get an(){return an&&!tot;},weg(){weg();geo.dispose();for(const m of[mHell,mWeich,mStrahl,mEnd])m.dispose();}};})();
 const SPIEGEL=(()=>{let R=null,n=0;const c2=new THREE.PerspectiveCamera(),B=new THREE.Matrix4().set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1),d=new THREE.Vector3(),z=new THREE.Vector3();
   const mit=()=>{for(const o of[himmel,STADTWAND,...LODV.map(q=>q.far),sun,hemi,PROBE,...scene.children.filter(o=>o.userData.berge||o.isPointLight)])if(o)o.layers.enable(2);c2.layers.set(2);};
@@ -204,9 +204,10 @@ function schleife(t){
   }
   for(const K of KIT)K.mat.userData.U.uTime.value=spielzeit;
   UWT.value=t/1000;
+  if(BESUCH&&BESUCH.an)BESUCH.schritt(Math.min(dt,.1),t);else{
   if(kz.on){const k=1-Math.exp(-dt*7);ziel.x+=(kz.x-ziel.x)*k;ziel.z+=(kz.z-ziel.z)*k;if(kz.d){dist+=(kz.d-dist)*k;if(Math.abs(dist-kz.d)<1)kz.d=0;}if(Math.hypot(kz.x-ziel.x,kz.z-ziel.z)<.4&&!kz.d)kz.on=false;}
   if(!REG)blickSchritt(dt);
-  if(REG)try{regieSchritt(dt);}catch(e){console.warn('Filmszene',e);regieAus();camSetzen();}else camSetzen();   // Kamera folgt dem Gelände (auch wenn Ziel sich nicht bewegt hat: billig)
+  if(REG)try{regieSchritt(dt);}catch(e){console.warn('Filmszene',e);regieAus();camSetzen();}else camSetzen();}   // Kamera folgt dem Gelände (auch wenn Ziel sich nicht bewegt hat: billig)
   himmel.position.copy(camera.position);
   {let k=0;const wo=u=>{if(k<10&&!gone(u)&&u.state!=='wartet'&&!(u.side===1&&u.vers)&&WF(u.cx,u.cz)>.08)USICHT.value[k++].set(u.cx,H(u.cx,u.cz)+1.2,u.cz,9+u.rx*.5);};for(const i of selM)wo(U[i]);for(const u of U)if(u.side===0&&!selM.has(u.i))wo(u);for(const u of U)if(u.side===1)wo(u);for(;k<10;k++)USICHT.value[k].w=0;}
   GRAS[0].uni.uCen.value.set(ziel.x,ziel.z);GRAS[1].uni.uCen.value.set(ziel.x,ziel.z);
