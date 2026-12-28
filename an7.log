@@ -1,0 +1,22 @@
+REICH rom WELT 0 Runden 150 Fenster je Runde 2.04 höchstens 14 Runden ohne 16 Wörter im Mittel 21
+VERLAUF 1 2 2 2 1 0 0 1 0 1 3 1 4 1 3 1 5 1 5 4 0 1 3 1 2 1 1 1 1 1 3 1 1 3 1 1 2 1 1 4 0 1 4 0 2 1 2 0 12 1 1 3 1 4 4 2 1 1 4 2 1 2 3 1 2 1 1 2 0 2 1 0 3 0 5 1 3 1 1 1 1 1 6 1 1 3 0 6 2 1 3 1 2 3 6 2 1 2 1 1 1 9 1 3 1 1 9 0 1 2 0 1 0 3 1 0 2 1 2 1 1 6 2 2 0 1 14 1 1 5 1 1 2 2 1 2 3 1 1 8 1 3 2 1 4 1 2 3 1 5
+ARTEN Eine Gesandtschaft 45 | Eroberung 42 | Ereignis 25 | Erzfeind 19 | Mission oder Zwang 16 | Historisches Ereignis 14 | Meldung · Verlust 10 | Herrscherhaus 10 | Zwischen den Religionen 7 | Heer 6 | Völkerwanderung · Wanderzug 6 | Angriff durch Keltiberer 5 | Ist vorbereitet. 5 | Weltgeschehen · Hungersnot 5 | Angriff durch Samniten 4 | Krise der Epoche 4 | Prokonsul · Manius Valerius 3 | Krise der Epoche, Nachspiel 3 | Belagerungen #, Abwehren # 3 | Epochenwechsel · Entscheidung 3 | Epochenwechsel · Reform 3 | Folge deiner Tat 2 | Reate und Roma: je # Mann mehr Garnison, 2 | Kimbern und Teutonen 2 | Bitte aus Lusitaner 2
+RUNDE 10 Olympische Spiele > Der Keltensturm > Der Keltensturm
+RUNDE 11 Kimbern und Teutonen > Ein Heer bekommt einen Namen > Der Glaube in Edetaner > Saguntum ist gefallen
+RUNDE 12 Karthago > Der Glaube in Carpetaner > Toletum ist gefallen
+RUNDE 13 Karthago > Caralis ist gefallen > Der Glaube in Vettonen > Eine Gesandtschaft > Salmantica ist gefallen
+RUNDE 14 Karthago > Olbia ist gefallen > Heiratsangebot aus Belger > Eine Gesandtschaft > Bitte aus Lusitaner
+RUNDE 15 Livia besteigt den Thron > Der Glaube in Bracarer > Die Abrechnung > Bracara ist gefallen
+RUNDE 17 Kimbern und Teutonen > Alte Schriften > Eine Gesandtschaft
+RUNDE 21 Eine Gesandtschaft > Eine Gesandtschaft > Eine Gesandtschaft
+SPITZE 117 [["Die Zeit der Eroberer","Belagerungen 0, Abwehren 0",1],["Das neue Geld","Epochenwechsel · Entscheidung",1],["Eine Reform für Rom","Epochenwechsel · Reform",1],["Was soll diese Zeit bringen?","Handel +5 %, dauerhaft",1],["Badr an-Nasiri ist dein Gefangener","Nach der Schlacht",1],["Die Zeit der Burgen: Rom","Geschichte · Neues Kapitel🔊 Vorlesen au",1],["Wie soll es enden?","",1],["Es ist gelungen","",1],["Verlassene Höfe","Statthalter · Servius Domitius",1],["Eine Gesandtschaft","",1],["Eine Gesandtschaft","",1],["Eine Gesandtschaft","",1],["Eine Gesandtschaft","",1],["Eine Gesandtschaft","",1]]
+PERSONENFENSTER 8
+STAND {"r":19,"prov":3,"gold":2,"ordnung":2.8,"personen":5,"pe":2}
+STAND {"r":41,"prov":8,"gold":21,"ordnung":-1.75,"personen":3,"pe":4}
+STAND {"r":66,"prov":11,"gold":433,"ordnung":7.84,"personen":5,"pe":7}
+STAND {"r":91,"prov":19,"gold":1414,"ordnung":8.28,"personen":5,"pe":9}
+STAND {"r":116,"prov":23,"gold":4805,"ordnung":3.99,"personen":3,"pe":11}
+STAND {"r":140,"prov":34,"gold":4333,"ordnung":9.14,"personen":5,"pe":14}
+ENDE {"r":140,"prov":34,"gold":4333,"ordnung":9.14,"personen":5,"pe":14} MITTEL Ordnung 6.54 Gold 1007 Provinzen 14.3
+FEHLER []
+ENDE 0 nach 325 s

@@ -1,0 +1,22 @@
+REICH rom WELT 0 Runden 150 Fenster je Runde 1.68 höchstens 11 Runden ohne 25 Wörter im Mittel 17
+VERLAUF 1 2 1 2 1 0 0 0 0 1 3 1 6 1 1 1 1 1 4 2 2 2 2 0 1 2 1 0 1 1 1 0 1 0 2 0 0 1 0 3 0 0 0 11 1 2 2 2 6 2 1 1 1 1 3 1 0 1 1 3 2 1 2 2 4 2 2 1 0 1 1 1 1 2 1 1 5 5 3 2 2 0 6 3 1 1 0 3 1 6 1 2 3 1 2 1 6 1 4 1 1 1 2 2 1 1 1 2 1 2 1 1 2 4 1 3 2 1 0 1 1 0 1 0 0 6 2 1 0 1 5 1 1 1 1 2 1 2 1 2 10 1 1 1 0 3 2 0 2 1
+ARTEN Eine Gesandtschaft 36 | Eroberung 26 | Ereignis 26 | Erzfeind 15 | Historisches Ereignis 12 | Meldung · Verlust 9 | Herrscherhaus 8 | Zwischen den Religionen 7 | Ist vorbereitet. 6 | Völkerwanderung · Wanderzug 6 | Angriff durch Samniten 5 | Krise der Epoche 4 | Heer 3 | Friedenskongress 3 | Krise der Epoche, Nachspiel 3 | Belagerungen #, Abwehren # 3 | Epochenwechsel · Entscheidung 3 | Epochenwechsel · Reform 3 | Mission oder Zwang 3 | Folge deiner Entscheidung 3 | Glaube 3 | # Gold, # Runden. Du entscheidest am En 3 | Angriff durch Aragón 3 | Saguntum, Roma und Reate: je # Mann mehr 2 | Kimbern und Teutonen 2
+RUNDE 10 Olympische Spiele > Der Keltensturm > Der Keltensturm
+RUNDE 11 Kimbern und Teutonen > Saguntum ist gefallen > Ein Heer bekommt einen Namen > Heiratsangebot aus Belger > Eine Gesandtschaft > Capua ist gefallen
+RUNDE 14 Karthago > Caralis ist gefallen > Friedenskongress auf Einladung von Seleukidenr > Beneventum ist gefallen
+RUNDE 35 Appius besteigt den Thron > Ein Heer braucht Schlaf > Eine Gesandtschaft
+RUNDE 39 Völkerwanderung > Christentum erfasst dein Reich > Die Zeit der Gesetzgeber > Die Grenzen brennen > Eine Reform für Rom > Der Sturm der Hunnen > Vom Stadtstaat zur Herrin Italiens > Die Völker am Grenzfluss > Die Völker am Grenzfluss > Die Völker am Grenzfluss > Bitte aus Bithynien
+RUNDE 44 Die Hunnen kommen > Der Glaube in Korsika > Zwei Gebete in Alalia > Eine Gesandtschaft > Eine Gesandtschaft > Eine Gesandtschaft
+RUNDE 50 Ein Konzil wird einberufen > Die Völker am Grenzfluss: „Wächter der Grenze“ > Eine Gesandtschaft
+RUNDE 55 Vandalen > Alte Schriften > Ungemischter Wein
+SPITZE 39 [["Völkerwanderung","Es drohen wandernde Völker, Föderaten un",90],["Christentum erfasst dein Reich","Epochenwechsel · Glaube",81],["Die Zeit der Gesetzgeber","Belagerungen 0, Abwehren 0",60],["Die Grenzen brennen","Epochenwechsel · Entscheidung",79],["Eine Reform für Rom","Epochenwechsel · Reform",49],["Der Sturm der Hunnen","",44],["Vom Stadtstaat zur Herrin Italiens","Geschichte · Deine Geschichte beginnt🔊 ",139],["Die Völker am Grenzfluss","Reate, Roma und Capua: je 6 Mann mehr Ga",150],["Die Völker am Grenzfluss","Ist vorbereitet.",122],["Die Völker am Grenzfluss","Ist vorbereitet.",72],["Bitte aus Bithynien","",92]]
+PERSONENFENSTER 6
+STAND {"r":21,"prov":4,"gold":50,"ordnung":7.05,"personen":5,"pe":2}
+STAND {"r":46,"prov":7,"gold":210,"ordnung":5.47,"personen":3,"pe":5}
+STAND {"r":71,"prov":11,"gold":367,"ordnung":9.3,"personen":6,"pe":7}
+STAND {"r":92,"prov":11,"gold":810,"ordnung":12.41,"personen":5,"pe":9}
+STAND {"r":115,"prov":9,"gold":1645,"ordnung":13.76,"personen":5,"pe":11}
+STAND {"r":140,"prov":19,"gold":4016,"ordnung":8.57,"personen":5,"pe":13}
+ENDE {"r":140,"prov":19,"gold":4016,"ordnung":8.57,"personen":5,"pe":13} MITTEL Ordnung 8.58 Gold 749 Provinzen 8.8
+FEHLER []
+ENDE 0 nach 262 s

@@ -1,0 +1,22 @@
+REICH rom WELT 0 Runden 150 Fenster je Runde 1.75 höchstens 13 Runden ohne 21 Wörter im Mittel 13
+VERLAUF 1 3 1 3 1 0 0 1 0 1 5 1 6 1 2 0 4 2 3 2 1 1 1 1 1 1 2 0 1 0 2 1 0 1 1 1 1 1 4 2 6 1 2 1 0 13 2 1 1 0 1 2 1 1 1 1 1 1 4 1 1 1 2 2 2 1 1 3 4 1 1 1 0 0 0 1 3 0 2 2 3 1 1 1 0 11 1 1 1 2 1 4 1 0 2 1 2 0 2 1 3 1 1 2 3 1 0 1 1 1 1 1 1 0 2 1 7 2 1 0 1 7 1 4 3 2 6 2 3 3 1 5 1 1 5 2 0 2 1 2 1 3 1 3 1 0 1 2 1 3
+ARTEN Ereignis 37 | Eine Gesandtschaft 35 | Erzfeind 16 | Eroberung 16 | Historisches Ereignis 12 | Folge deiner Entscheidung 11 | Herrscherhaus 9 | Ist vorbereitet. 6 | Zwischen den Religionen 6 | Völkerwanderung · Wanderzug 6 | Angriff durch Königreich Frankreich 6 | Mission oder Zwang 5 | Heer 4 | Krise der Epoche 4 | gefallen von # 3 | Krise der Epoche, Nachspiel 3 | Angriff durch Etrusker 3 | Meldung · Verlust 3 | # Gold, # Runden. Du entscheidest am En 3 | Belagerungen #, Abwehren # 3 | Epochenwechsel · Entscheidung 3 | Epochenwechsel · Reform 3 | Wie soll es enden? 3 | Angriff +# %, dauerhaft 2 | Mann, dazu ein Ausfall der Garnison 2
+RUNDE 2 Händler aus der Ferne > Olbia ist gefallen > Alalia ist gefallen
+RUNDE 4 Ein Entsatzheer greift deine Belagerer an > Niederlage bei Asculum > Caralis ist gefallen
+RUNDE 10 Olympische Spiele > Der Mann im Vorzimmer > Der Keltensturm > Der Keltensturm > Eine Gesandtschaft
+RUNDE 11 Kimbern und Teutonen > Servius besteigt den Thron > Ein Heer bekommt einen Namen > Der Glaube in Edetaner > Eine Gesandtschaft > Saguntum ist gefallen
+RUNDE 15 Karthago > Eine Liste mit Namen > Eine Gesandtschaft > Saguntum ist gefallen
+RUNDE 17 Kimbern und Teutonen > Das Kind mit dem Siegelring > Eine Gesandtschaft
+RUNDE 34 Karthago > Die Samnitenkriege > Der Glaube in Etrurien > Spoletium ist gefallen
+RUNDE 36 Karthago > Aufstieg: Konsul von Mittelitalien > Larth Apatrui ist dein Gefangener > Ein Anschlag droht > Eine Gesandtschaft > Ariminum ist gefallen
+SPITZE 39 [["Völkerwanderung","Es drohen wandernde Völker, Föderaten un",1],["Christentum erfasst dein Reich","Epochenwechsel · Glaube",1],["Die Zeit der Gesetzgeber","Belagerungen 0, Abwehren 0",1],["Die Grenzen brennen","Epochenwechsel · Entscheidung",1],["Eine Reform für Rom","Epochenwechsel · Reform",1],["Der Sturm der Hunnen","",1],["Vom Stadtstaat zur Herrin Italiens","Geschichte · Deine Geschichte beginnt🔊 ",1],["Wie soll es enden?","",1],["Es ist gelungen","",1],["Die Völker am Grenzfluss","Ariminum, Spoletium und Florentia: je 6 ",1],["Die Völker am Grenzfluss","Ist vorbereitet.",1],["Die Völker am Grenzfluss","Ist vorbereitet.",1],["Eine Gesandtschaft","",1]]
+PERSONENFENSTER 0
+STAND {"r":24,"prov":6,"gold":132,"ordnung":8.17,"personen":0,"pe":0}
+STAND {"r":44,"prov":9,"gold":181,"ordnung":4.48,"personen":0,"pe":0}
+STAND {"r":69,"prov":10,"gold":293,"ordnung":12.89,"personen":0,"pe":0}
+STAND {"r":94,"prov":12,"gold":955,"ordnung":11.52,"personen":0,"pe":0}
+STAND {"r":119,"prov":16,"gold":4497,"ordnung":10.34,"personen":0,"pe":0}
+STAND {"r":136,"prov":16,"gold":1840,"ordnung":10,"personen":0,"pe":0}
+ENDE {"r":136,"prov":16,"gold":1840,"ordnung":10,"personen":0,"pe":0} MITTEL Ordnung 8.77 Gold 817 Provinzen 10.7
+FEHLER []
+ENDE 0 nach 349 s
