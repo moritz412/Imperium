@@ -24,7 +24,7 @@ await p.evaluate(()=>{window.showEvent=(E,c,n)=>n&&n();window.picMsg=()=>{};newG
 await p.waitForFunction(()=>{if(!$('#modal').hidden)closeModal();if(SZ.auf)SZ.weg();return!!document.querySelector('#tipp');},null,{polling:1000,timeout:120000});
 await halt();await p.waitForTimeout(600);let l=await lage();gut('Erster Hinweis erscheint von selbst, ≤14 Wörter, verdeckt nichts',l);await bild('1');
 ok('zeigt auf eine Stelle',l.gl>0||l.ring,l);
-r=await p.evaluate(()=>[...document.querySelectorAll('#tipp img')].map(i=>i.complete&&i.naturalWidth>1));ok('Bild im Hinweis lädt',r.length===1&&r[0],r);
+{const i=await p.evaluate(()=>[...document.querySelectorAll('#tipp img')].map(i=>i.complete&&i.naturalWidth>1));ok('Bild im Hinweis lädt',i.length===1&&i[0],i);}
 // 2. je Runde einer
 let r=await p.evaluate(async()=>{const w=ms=>new Promise(z=>setTimeout(z,ms));const k=TIPP.k;tippZu();TIPP.ruh=0;for(let i=0;i<8;i++){tippTakt();await w(100);}return{k,neu:TIPP.k,n:Object.keys(tippMerk().g).length};});
 ok('Gleiche Runde: kein zweiter Hinweis',r.neu===null&&r.n===1,r);
