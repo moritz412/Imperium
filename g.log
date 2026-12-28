@@ -1,0 +1,17 @@
+{"ohne":"0/","pl":3,"start":true,"zwei":false,"gold":4860,"c1":"G","gar":[42,53],"voll":true,"c2":"GSM","ab":true,"tausch":"GSZ","weniger":"GS","ki":"","kiv":"ARZ","erobert":"ARZ","scen":""}
+PASS Ohne Mauern keine Festung
+PASS Mauer II trägt drei Orte, immer nur ein Bau
+PASS Bau nach drei Runden fertig  G
+PASS Zeughaus hebt die Garnison  42 -> 53
+PASS Vierter Ort wird abgelehnt  GSM
+PASS Abbrechen und Umbauen  GSZ
+PASS Schwächere Mauer trägt weniger  GS
+PASS Gegner befestigen selbst  ARZ
+PASS Eroberte Stadt behält ihre Festung  ARZ
+PASS Geschichten unverändert
+PASS Knopf Festung im Provinzfenster  Festung3 von 5 Orten
+PASS Festungsbild mit fünf Orten, drei Bauarten  {"f":3,"o":5,"b":true}
+PASS Wassergraben: kein Belagerungsturm  [{"lad":true,"ram":true,"tow":false,"bat":false},"WSD"]
+PASS Keine Seitenfehler  
+14/14
+ENDE 0 nach 69 s
