@@ -1,0 +1,19 @@
+Schlachtkern abgeglichen, geänderte Abschnitte: 1
+PASS hoehe 1: geladen, Tore und Sturmstellen sitzen auf der Mauer  {"art":"hoehe","von":1,"tore":[0],"sturm":[0],"mauer":2}
+PASS hoehe 1: Computer gegen Computer endet, niemand steckt in Mauer oder Fels  {"ph":"ende","t":576,"sieg":false,"hof":0,"offen":[true],"leiter":[false],"inMauer":0}
+PASS hoehe 2: geladen, Tore und Sturmstellen sitzen auf der Mauer  {"art":"hoehe","von":3,"tore":[0,0,0],"sturm":[0,0],"mauer":1}
+PASS hoehe 2: Computer gegen Computer endet, niemand steckt in Mauer oder Fels  {"ph":"ende","t":864,"sieg":false,"hof":2,"offen":[true,true,true],"leiter":[false,false,false],"inMauer":0}
+PASS ring 1: geladen, Tore und Sturmstellen sitzen auf der Mauer  {"art":"ring","von":1,"tore":[0],"sturm":[0],"mauer":2}
+PASS ring 1: Computer gegen Computer endet, niemand steckt in Mauer oder Fels  {"ph":"ende","t":657,"sieg":false,"hof":0,"offen":[false],"leiter":[true],"inMauer":0}
+PASS ring 2: geladen, Tore und Sturmstellen sitzen auf der Mauer  {"art":"ring","von":2,"tore":[0,0],"sturm":[0,0],"mauer":1}
+PASS ring 2: Computer gegen Computer endet, niemand steckt in Mauer oder Fels  {"ph":"ende","t":818,"sieg":true,"hof":1,"offen":[true,true],"leiter":[true,true],"inMauer":0}
+PASS castello 1: geladen, Tore und Sturmstellen sitzen auf der Mauer  {"art":"castello","von":1,"tore":[0],"sturm":[0],"mauer":2}
+PASS castello 1: Computer gegen Computer endet, niemand steckt in Mauer oder Fels  {"ph":"ende","t":434,"sieg":false,"hof":0,"offen":[true],"leiter":[true],"inMauer":0}
+PASS castello 2: geladen, Tore und Sturmstellen sitzen auf der Mauer  {"art":"castello","von":2,"tore":[0,0],"sturm":[0,0],"mauer":1}
+PASS castello 2: Computer gegen Computer endet, niemand steckt in Mauer oder Fels  {"ph":"ende","t":693,"sieg":false,"hof":0,"offen":[false,true],"leiter":[true,false],"inMauer":0}
+PASS Nach Verteidiger und Lage kommen alle drei Bauweisen vor  {"castello":9,"hoehe":506,"ring":4}
+PASS Menü: Bauweise wählbar  {"k":["bauw:hoehe","bauw:ring","bauw:castello"],"w":true}
+PASS Freie Schlacht startet mit der gewählten Ringburg  {"ph":"aufstellung","art":"ring"}
+PASS keine Fehler  []
+16/16
+ENDE 0 nach 267 s
