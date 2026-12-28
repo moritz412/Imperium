@@ -1,0 +1,1 @@
+[{"n": "a", "c": "node -r ./cloud.js nz_bild.js alt e3,e4"}, {"n": "b", "c": "node -r ./cloud.js nz_bild.js alt e2,e0,n3 strasse,halb,total,markt"}]
