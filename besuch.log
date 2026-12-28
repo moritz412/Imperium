@@ -1,0 +1,24 @@
+Kopf Z_mann [597,604,0] 1.7199999999999998
+Bild kopf0_Z_mann
+Kopf Z_alt [597,604,0] 1.7199999999999998
+Bild kopf1_Z_alt
+Kopf Z_matrone [597,604,0] 1.7199999999999998
+Bild kopf2_Z_matrone
+Kopf Z_arbeiter [597,604,0] 1.7199999999999998
+Bild kopf3_Z_arbeiter
+Kopf Z_frau [597,604,0] 1.7199999999999998
+Bild kopf4_Z_frau
+Kopf Z_frau [597,604,0] 1.7199999999999998
+Bild kopf5_Z_frau
+Kopf Z_haendler [597,604,0] 1.7199999999999998
+Bild kopf6_Z_haendler
+Kopf Z_traeger [597,604,0] 1.7199999999999998
+Bild kopf7_Z_traeger
+Bild drei0
+Bild drei1
+Bild forum
+Bild strasse
+Kits {"Z_mann":13,"Z_matrone":13,"Z_frau":17,"Z_alt":8,"Z_arbeiter":23,"Z_haendler":15,"Z_traeger":19}
+ZAHL {"aufrufe":207,"dreiecke":1985560,"netzMB":58.4,"bildMB":147.3}
+Fehler 0
+ENDE 0 nach 661 s
