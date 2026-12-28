@@ -1,0 +1,5 @@
+PASS naffat: Figur, Wurfclip, Tontopf als Geschoss  {"p":"M3_naphtha","fern":{"typ":"stein","naft":1,"reich":35,"nachl":[7,10],"vorrat":5,"schaden":2.38,"moral":2.2,"clip":"speerwurf","wurfT":0.55,"v":22,"weich":20,"rueck":30,"schildW":0.45,"voll":0.33}}
+PASS Töpfe im Flug aufgenommen  [{"fliegt":3,"t":6.149999999999986},{"fliegt":2,"t":7.333199999999984},{"fliegt":1,"t":12.333200000000042},{"fliegt":2,"t":21.69990000000017}]
+PASS keine Seitenfehler  []
+3/3
+ENDE 0 nach 78 s
