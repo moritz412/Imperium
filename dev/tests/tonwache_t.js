@@ -1,0 +1,13 @@
+// node -r ./cloud.js tonwache_t.js – Ton fällt aus und kommt wieder (Meldung Moritz 28.12.): angehaltener, eingefrorener und verstopfter Ton. Prüft den Ablauf, nicht den Klang auf dem iPad
+const {chromium}=require('playwright');const PORT=process.env.PORT||8772;let schlecht=0;const ok=(n,c,i)=>{if(!c)schlecht++;console.log((c?'PASS ':'FAIL ')+n,JSON.stringify(i));};
+(async()=>{const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']}),p=await b.newPage({viewport:{width:500,height:360}});p.setDefaultTimeout(240000);p.on('pageerror',e=>{schlecht++;console.log('FEHLER',e.message);});await p.route(/fonts\.g/,r=>r.abort());
+await p.addInitScript(()=>{const A=window.AudioContext;window.__k=[];window.AudioContext=class extends A{constructor(...a){super(...a);window.__k.push(this);}};});
+await p.goto(`http://localhost:${PORT}/dev/proto/schlacht_spiel.html?g=niedrig&gel=plain`);await p.waitForFunction(()=>window.SCHLACHT&&SCHLACHT.phase==='aufstellung');
+const tipp=()=>p.evaluate(()=>window.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))),info=()=>p.evaluate(()=>({...SCHLACHT_TON.info(),p:SCHLACHT_TON._pruef(),n:__k.length}));
+await tipp();await p.waitForFunction(()=>SCHLACHT_TON.info().aktiv&&SCHLACHT_TON.info().geladen.geraeusche>5);let q=await info();ok('Ton läuft nach der ersten Berührung',q.kontext==='running'&&q.n===1,q.geladen);
+await p.evaluate(()=>__k[0].suspend());await p.waitForTimeout(300);await p.waitForFunction(()=>SCHLACHT_TON.info().aktiv,null,{timeout:60000}).catch(()=>{});q=await info();ok('Angehalten: läuft ohne Berührung weiter',q.kontext==='running'&&q.aktiv,q.kontext);
+await p.evaluate(()=>SCHLACHT_TON._pruef().setz({nAkt:99}));await p.waitForFunction(()=>SCHLACHT_TON._pruef().nAkt<20,null,{timeout:90000}).catch(()=>{});q=await info();ok('Verstopfte Stimmen werden frei',q.p.nAkt<20,q.p.nAkt);
+await p.evaluate(()=>Object.defineProperty(__k[0],'currentTime',{get:()=>42}));await p.waitForFunction(()=>SCHLACHT_TON._pruef().tot,null,{timeout:90000}).catch(()=>{});q=await info();ok('Stehende Uhr wird erkannt',q.p.tot,q.p);
+await tipp();await p.waitForFunction(()=>SCHLACHT_TON.info().aktiv&&__k.length===2,null,{timeout:60000}).catch(()=>{});await p.waitForTimeout(4000);q=await info();const g0=q.gespielt;ok('Nächste Berührung: neuer Ton, Geräusche noch geladen',q.aktiv&&q.n===2&&q.geladen.geraeusche>5,[q.kontext,q.n,q.geladen]);
+await p.evaluate(()=>{SCHLACHT.kamera(0,1,40,0,0);for(const t of['horn','klirren','schild','treffer','tod','schildstoss','speer'])SCHLACHT_TON.ereignis(t,0,0);});q=await info();ok('Geräusche spielen im neuen Ton',q.gespielt>g0,[g0,q.gespielt]);
+await b.close();console.log('FEHLER '+schlecht);process.exit(schlecht?1:0);})();

@@ -373,6 +373,7 @@ const RUL_TRAITS={
 // v472 (28.12.): Start der Karte schneller: Bodenflecken und Rauschwerte werden nicht mehr doppelt berechnet, Kartenbild unverändert.
 // v473 (28.12.): Rüstungen mit Relief und Glanz aus der Nähe, glaubwürdigere Gefallene, Geschützbedienung ohne Fußgleiten.
 // v474 (28.12.): Zitadelle in großen Städten; Ringburg und Alcázar; ruhigeres Schlachttempo, Gruppen, Schlachtordnungen; Haltung Sammeln; Handel zwischen Kontinenten; drei neue Geschichten; Handelszeichen in der Diplomatie
+// v475 (28.12.): Schlacht: Zielzeichen beim Sturm, Mauer verteidigen, Einzelwahl und Gruppe, Doppeltipp auf Karte, klare Knöpfe, Tonwache, Leichte im Nahkampf, Naphtha, Artilleriebilder, Helligkeit und Schärfe
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},

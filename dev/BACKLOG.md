@@ -53,8 +53,8 @@
 - **Seeschlacht überarbeiten** (Moritz 28.12.: keine Schiffsauswahl, sieht nicht gut aus, steuert sich komisch, kein Spaß; niedrigere Priorität als der Rest). Zwischenstand im Zweig `see-umbau`.
 
 ## Eingereiht nach den laufenden Themen (Moritz testet, 28.12. nachmittags)
-1. Umstellte Truppen fallen zügig, Lehmhäuser bei Gaugamela, Bodenspur, Ringe, Kopfleiste unter der Statusleiste (Zweig `gaugamela`, fast fertig).
-2. Mauer verteidigen: Antippen holt niemanden herunter, Zeichen über freien Plätzen, Aufgänge, Marsch erst beim zweiten Tipp (Zweig `mauer2`, fast fertig).
+1. Erledigt mit v475: Umstellte Truppen fallen zügig, Lehmhäuser bei Gaugamela, Bodenspur, Ringe, Kopfleiste. Offen: Lehmhäuser brauchen Türen auf der Feldseite.
+2. Erledigt mit v475: Mauer verteidigen, Zielzeichen für Belagerer, Rammbock antippen, Startabstand, Tonwache, Leichte im Nahkampf, Naphtha, Artilleriebilder. Offen: Naphthawerfer tragen noch die Bogenschützen-Figur; Startkamera beim Sturm zeigt das eigene Heer nicht.
 3. Chinesische Städte der Antike: Häuser mit Türen, Fenstern, Höfen; Dächer ohne Karomuster; Stampflehmmauern statt heller Quader; Wappen, Zielpfeil und Torhaus verdecken den Kampf am Tor.
 4. Truppenkarten Chinas: Tigerschilde passen eher zu Ming/Qing, für die Antike neu malen (PC).
 5. Feuerpfeile als Befehl für Schützen: gegen Dächer, Rammböcke, Belagerungstürme (gefragt am 28.12., Vorschlag, noch nicht freigegeben).
@@ -81,6 +81,7 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
 - Besondere Orte: Flut, abziehendes Lager, Vorhof als Falle: Ideen aus der Recherche zu Südostasien, der Steppe und China.
 
 ## Zuletzt erledigt
+- **v475 (erledigt):** Befunde Probespiel 28.12.
 - **v474 (erledigt):** Zitadelle, Burgarten, Schlachtführung, Kampagnen-Wünsche online (v474)
 - **v473 (erledigt):** Rüstungen mit Tiefe, Gefallene, Animationsprüfstand
 - **v472 (erledigt):** Schnellerer Start, Probe Bewegung online

@@ -40,6 +40,8 @@ function blickSchritt(dt){const m=BLICK.m;if(!m)return;BLICK.t+=dt;const k=1-Mat
   else{const a=BLICK.alt;if(!a||BLICK.t>1.4){blickAus();return;}Z=[a.az,a.el,a.dist,a.x,a.z];}
   az+=wrap(Z[0]-az)*k;el+=(Z[1]-el)*k;dist+=(Z[2]-dist)*k;ziel.x+=(Z[3]-ziel.x)*k;ziel.z+=(Z[4]-ziel.z)*k;}
 function kameraZu(u){if(BLICK.m===2)return;kz.on=true;kz.x=u.cx;kz.z=u.cz;}
+const KTIPP={i:-1,t:0};
+function kameraHin(u){if(!u||gone(u))return;if(BLICK.m)blickAus();kameraZu(u);kz.d=dist>75?62:0;}   // Doppeltipp auf eine Karte: hin zur Truppe und nah genug, um sie zu sehen (Moritz 28.12.)
 function langDruck(el,kurz,lang){
   let tm=0,l=false,t0=0;   // Zeitstempel zusätzlich zum Timer: bei langsamen Bildern kommt pointerup sonst vor dem Timer
   el.addEventListener('pointerdown',e=>{e.stopPropagation();l=false;t0=performance.now();clearTimeout(tm);tm=setTimeout(()=>{if(!l){l=true;lang();}},450);});
@@ -63,7 +65,7 @@ function uiBauen(){
       d.querySelector('.n').textContent=u.name;
       karten.push({i,d,ring:d.querySelector('.ring'),num:d.querySelector('.ring i'),zi:d.querySelector('.zst use'),zt:d.querySelector('.zst span'),
         bar:d.querySelector('.zbar i'),gz:d.querySelector('.gz'),gu:d.querySelector('.gz use'),sn:d.querySelector('.stz b'),mu:d.querySelector('.mud i'),mk:d.querySelector('.mk')});
-      langDruck(d,()=>{if(innerHeight<=500&&sel===i&&infoId!==i){infoId=i;return;}if(infoId>=0&&innerHeight<=500)infoId=-1;select(i);},()=>select(i,true));   // Handy: das kleine i fehlt dort, zweites Antippen der gewählten Karte zeigt die Einzelheiten
+      langDruck(d,()=>{const jt=performance.now(),dp=KTIPP.i===i&&jt-KTIPP.t<380;KTIPP.i=i;KTIPP.t=jt;if(dp){KTIPP.t=0;infoId=-1;select(i);kameraHin(U[i]);return;}if(innerHeight<=500&&sel===i&&infoId!==i){infoId=i;return;}if(infoId>=0&&innerHeight<=500)infoId=-1;select(i);},()=>select(i,true));   // Handy: das kleine i fehlt dort, zweites Antippen der gewählten Karte zeigt die Einzelheiten
       langDruck(d.querySelector('.gz'),()=>gruppeWaehlen(U[i].grp,i),()=>select(i,true));   // Zeichen: immer die ganze Gruppe
       {const ib=d.querySelector('.info');const auf=ev=>{ev.stopPropagation();ev.preventDefault();infoId=infoId===i?-1:i;};
        ib.addEventListener('pointerdown',ev=>ev.stopPropagation());ib.addEventListener('pointerup',auf);ib.addEventListener('click',ev=>{ev.stopPropagation();ev.preventDefault();});}
@@ -157,6 +159,7 @@ SYMB.ordnung='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3
 SYMB.richtung='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0cf8c"/><stop offset=".55" stop-color="#b98a44"/><stop offset="1" stop-color="#6f4b1f"/></linearGradient></defs><g fill="none" stroke="#2a1a0a" stroke-width="17" stroke-linecap="round"><path d="M26 78a34 34 0 1 1 60 0"/></g><g fill="none" stroke="url(#g)" stroke-width="11" stroke-linecap="round"><path d="M26 78a34 34 0 1 1 60 0"/></g><path d="M70 76l18 24 14-27z" fill="url(#g)" stroke="#2a1a0a" stroke-width="4" stroke-linejoin="round"/><path d="M56 44l13 26H43z" fill="url(#g)" stroke="#2a1a0a" stroke-width="4" stroke-linejoin="round"/></svg>');
 const tempoTxt=v=>v===.5?'½':fmt(v);
 function btnText(id,b,s){const e=$(id);txt(e.querySelector('b'),b);txt(e.querySelector('small'),s);}
+function btnZwei(id,A,B,k,s){const e=$(id),b=e.querySelector('b');if(b._z!==A+B){b._z=A+B;b._k=-1;b.className='zwei';b.innerHTML='<em></em><em></em>';b.children[0].textContent=A;b.children[1].textContent=B;}if(b._k!==k){b._k=k;b.children[0].classList.toggle('an',!k);b.children[1].classList.toggle('an',!!k);}txt(e.querySelector('small'),s);}   // Umschalter: beide Zustände stehen da, der geltende leuchtet (Moritz 28.12.: „läuft er oder rennt er?“)
 function btnBild(id,k){const e=$(id).querySelector('img');if(e&&e._k!==k){e._k=k;e.src=SYMB[k]||'';}}
 function btnMarke(id,t){const e=$(id).querySelector('i');if(e._m!==t){e._m=t;e.setAttribute('data-m',t);}}   // kleine Bronze-Marke am Symbol (Sekunden, Tempo)
 /* Namen ganz zeigen: erst kleiner setzen, nur notfalls an der Wortfuge trennen – nie abschneiden */
@@ -240,10 +243,10 @@ function uiAktualisieren(){
   if(phase!=='aufstellung')gefechteZu();
   $('bPause').hidden=$('bTempo').hidden=phase!=='schlacht';$('bBlick').hidden=phase!=='schlacht'&&phase!=='aufstellung';btnBild('bBlick','blick');btnText('bBlick',BLICK.m===1?'Von oben':BLICK.m===2?'Mittendrin':'Blick','');klasse($('bBlick'),'an',BLICK.m>0);
   {const n=U.filter(u=>u.side===0&&!gone(u)&&u.state!=='wartet'&&u.state!=='flieht').length,al=n>0&&selM.size>=n;btnText('bAlle','Alle',al?'Auswahl aufheben':'ganzes Heer wählen');klasse($('bAlle'),'an',al);$('bAlle').hidden=phase==='ende';
-   $('bLauf').hidden=phase!=='schlacht'||!hz;$('bHalt').hidden=$('bForm').hidden=$('bRicht').hidden=!hz;btnText('bRicht','Drehen',RICHT?'tippe die Richtung an':'Blickrichtung');btnBild('bRicht','richtung');klasse($('bRicht'),'an',RICHT);btnText('bLauf','Laufen',laufAn?'an: Laufschritt':'aus: im Schritt');btnBild('bLauf',laufAn?'laufen':'schritt');klasse($('bLauf'),'an',laufAn);}
+   $('bLauf').hidden=phase!=='schlacht'||!hz;$('bHalt').hidden=$('bForm').hidden=$('bRicht').hidden=!hz;btnText('bRicht','Drehen',RICHT?'tippe die Richtung an':'Blickrichtung');btnBild('bRicht','richtung');klasse($('bRicht'),'an',RICHT);btnZwei('bLauf','Gehen','Laufen',laufAn?1:0,laufAn?'im Laufschritt':'im Schritt');btnBild('bLauf',laufAn?'laufen':'schritt');klasse($('bLauf'),'an',laufAn);}
   {const gk=phase==='aufstellung'||phase==='schlacht'?gruppeKnopf():null;$('bGruppe').hidden=!gk;
    if(gk){btnText('bGruppe',gk==='loesen'?'Trennen':'Gruppe',gk==='loesen'?'Gruppe auflösen':'fest verbinden');btnBild('bGruppe','gruppe');klasse($('bGruppe'),'an',gk==='loesen');}}
-  $('bPlaenk').hidden=!(hz&&hz.fern);
+  $('bPlaenk').hidden=!(hz&&hz.fern&&!hz.art);
   $('bLoesen').hidden=!(hz&&hz.def.reit&&!hz.def.ele&&phase==='schlacht');
   {const gu=phase==='schlacht'?genU(0):null;$('bSammeln').hidden=$('bAnfeuern').hidden=!gu;
    if(gu){const cs=Math.ceil(FK[0].s-schlachtZ),ca=Math.ceil(FK[0].a-schlachtZ);
@@ -254,12 +257,12 @@ function uiAktualisieren(){
    btnText('bFaeh',wn?FAEH_NAME[wn]:'Fähigkeit',!hz?'Einheit wählen':!wn?'keine':FAEH_NAME[wn]+' · '+(wn==='salve'?'bereit':hz.fa===wn?'an':'aus'));btnBild('bFaeh',FAEH_BILD[wn]||'schildwall');klasse($('bFaeh'),'an',!!(hz&&hz.fa));}
   if(hz){
     const ang=hz.stance==='angreifen';
-    btnText('bHalt',ang?'Angreifen':'Halten',hz.fern?(ang?'rückt in Schussweite':'schießt vom Platz'):(ang?'stürmt auf Feinde':'steht fest'));
+    btnZwei('bHalt','Halten','Angreifen',ang?1:0,hz.fern?(ang?'rückt in Schussweite':'schießt vom Platz'):(ang?'stürmt auf Feinde':'steht fest'));
     btnBild('bHalt',ang?'angreifen':'halten');
-    btnText('bForm',hz.eng?'Eng':'Locker','Formation '+(hz.eng?'eng':'locker'));btnBild('bForm',hz.eng?'eng':'locker');
+    btnZwei('bForm','Locker','Eng',hz.eng?1:0,'Formation '+(hz.eng?'eng':'locker'));btnBild('bForm',hz.eng?'eng':'locker');
     btnText('bLoesen','Lösen',hz.loesen?(hz.hasDest?'reitet zurück':'sammelt sich'):'bricht ab, sammelt sich');
     btnText('bPlaenk','Plänkeln',hz.plaenk?'an: weicht aus':'aus: bleibt stehen');klasse($('bPlaenk'),'an',!!hz.plaenk);
-  }else{btnText('bHalt','Halten','Einheit wählen');btnText('bForm','Formation','Einheit wählen');}
+  }
   btnText('bPause',pausiert?'Weiter':'Pause',pausiert?'geht weiter':'anhalten');btnBild('bPause',pausiert?'weiter':'pause');klasse($('bPause'),'an',pausiert);
   btnText('bTempo','Tempo',tempoTxt(tempoV)+'×');btnBild('bTempo','tempo');btnMarke('bTempo',tempoV!==1?tempoTxt(tempoV)+'×':'');
   TON.karte();btnText('bTon','Ton',tonAn?'an':'aus');

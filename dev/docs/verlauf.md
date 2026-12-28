@@ -787,3 +787,12 @@ Tests: kz_t 6/6, smoke, welt_t 7/7, wesen_t 21/21, leiste_t 13/13, tisch_t 12/12
 ## Struktur (28.12., ohne neue Version)
 - Quelltext in `dev/src/` zerlegt (163 Teile Spiel, 43 Teile Schlacht), gebaute Seiten Byte für Byte gleich mit v474. Werkzeuge und Regeln: `dev/docs/struktur.md`, Wächter `dev/tools/struktur/pruefen.js` und Agent `strukturwaechter`.
 - `eschlacht_integ_t.js` vergleicht jetzt die Werte selbst (Angriff, Abwehr, Moral) statt des Objekts, weil das ruhige Tempo die Laufwerte kopiert.
+
+## v475 (28.12.) Befunde aus Moritz' Probespielen am Nachmittag
+- Umstellte und wenige Übrige fallen in 25 bis 40 s (`sWart`, `REST_MANN`). Leichte Truppen haben im Nahkampf keine Schildreihe mehr (`u.leicht`, `LEICHT_SCHILD`, `LEICHT_WUNDE`): eine Schwerteinheit vertreibt sie 15 bis 28 s nach dem Aufprall, vorher 60 bis 137 s (`nah_mess.js`, nur Feldschlacht).
+- Tonwache (`wache` in `025_7b_ton.js`): angehaltener Ton läuft weiter, eingefrorener wird bei der nächsten Berührung neu aufgebaut, verstopfte Stimmen werden frei. Ursache auf dem iPad nicht nachgestellt, nur im Prüfstand simuliert.
+- Mauer: Antippen holt niemanden herunter, Zeichen über freien Plätzen, Treppen, Marsch erst beim zweiten Tipp. Belagerer: Zielzeichen über Tor und Abschnitten (`ZZ`), Rammbock antippbar (`ramAn`), Start möglichst außer Schussweite, Schutzdach auch am Stadttor.
+- Bedienung: Tipp auf Karte oder Truppe wählt die einzelne Einheit, Zeichen I bis IV die Gruppe; Doppeltipp auf die Karte bringt die Kamera hin; Knöpfe zeigen beide Zustände (`btnZwei`).
+- Bild: Mittelmeer und Steppe dunkler und kontrastreicher, Pixeldichte steigt bei flüssigem Lauf bis zur Gerätegrenze (`zfl`, `PRMAX`).
+- Naphtha als eigene Waffe (50 × 0,7 m, 5 Würfe). Bombarden, Katapulte, Bliden mit passendem Bild in Menü und Schlacht.
+- Tests: smoke 4/4, sturmziel, mauerplatz, tonwache, umstellt, fuehrung 42/42, ui2 20/20, sturm 7/7, integ 24/24, burg 19/19, zitadelle. Schaden durch das geschlossene Tor in zwei Probestürmen nicht nachweisbar (`sturm_mess.js`). Echtes iPad nicht getestet.
