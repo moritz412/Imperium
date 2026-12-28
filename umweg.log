@@ -1,0 +1,6 @@
+PASS Reiter reitet um die Speerreihe zum Ziel dahinter  {"min":13.1,"spur":[[-1,-69],[-6,-61],[-12,-50],[-20,-39],[-27,-27],[-34,-16],[-40,-3],[-39,10],[-32,21],[-24,31],[-16,41],[-8,50]],"ziel":22.75,"foe":-1,"f":[0.7,6.24,5.84,5.51,0.7]}
+PASS auch um die eigene stehende Reihe  {"min":8.5,"spur":[[1,-68],[4,-59],[8,-47],[12,-35],[17,-22],[18,-8]],"ziel":10.75,"foe":-1,"f":[-0.1,2.13,2.4,3.15,3.14]}
+PASS stehender Feind dreht sich zum Gegner  {"f":3.1134310866019006,"soll":-2.855532647584531}
+PASS keine Fehler  []
+4/4
+ENDE 0 nach 18 s

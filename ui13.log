@@ -1,0 +1,23 @@
+Bild start
+Bild frei
+Bild volk0
+fdmap0 [ [ 'IMG', 381, 233 ] ]
+Bild volk1
+fdmap1 [ [ 'IMG', 381, 233 ] ]
+Bild volk3
+fdmap3 [ [ 'IMG', 381, 233 ] ]
+Bild karte
+unten {
+  h: 1024,
+  canvas: [ 0, 1024 ],
+  body: [ 0, 1024 ],
+  bg: 'rgb(14, 11, 8)'
+}
+Bild diplo
+Bild diplo_fern
+FEHLT besetzen page.evaluate: TypeError: ADJ[i].some is not a function
+    at eval (eval at evaluate (:290:30), <anonymous>:1:88)
+    at Array.findIndex (<anonymous>)
+    at eval (eval at evaluate (:290:30), <anonym
+fehler []
+ENDE 0 nach 330 s

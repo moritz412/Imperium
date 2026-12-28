@@ -1,0 +1,10 @@
+kamel [
+  [ 'Equites I', true ],
+  [ 'Equites II', false ],
+  [ 'Triarii', false ],
+  [ 'Hastati', false ]
+]
+DURCH reiter_durch_stehende_eigene {"anteil_prozent":0,"spitze_prozent":0,"ende_z":60}
+DURCH fussvolk_durch_stehende_eigene {"anteil_prozent":0,"spitze_prozent":0,"ende_z":36}
+fehler []
+ENDE 0 nach 134 s
