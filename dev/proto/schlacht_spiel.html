@@ -28,7 +28,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 #esch svg.ic{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #esch svg.sy{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 #esch #eingabe{position:fixed;inset:0;touch-action:none}
-#esch #eingabe,#esch #spalte>*,#esch #zeit>*,#esch .karte,#esch #fenster,#esch #gefechte,#esch #ende,#esch #tonkarte,#esch #lade{pointer-events:auto}
+#esch #ordn.an,#esch #eingabe,#esch #spalte>*,#esch #zeit>*,#esch .karte,#esch #fenster,#esch #gefechte,#esch #ende,#esch #tonkarte,#esch #lade{pointer-events:auto}
 /* sanfte Verläufe oben und unten statt Kästen: Schrift bleibt auf jedem Gelände lesbar */
 #esch::before,#esch::after{content:"";position:fixed;left:0;right:0;pointer-events:none}
 #esch::before{top:0;height:calc(var(--st) + 150px);background:linear-gradient(#0b0906d0,#0b090670 55%,#0b090600)}
@@ -267,6 +267,28 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 #esch #fenster{left:auto;right:calc(var(--sr) + 72px);top:calc(var(--st) + 40px);bottom:auto;width:340px;max-height:calc(100vh - 224px);overflow-y:auto;touch-action:pan-y;align-content:flex-start}
 #esch #fenster .bild{width:40px;height:56px}#esch #fenster .w{display:grid;grid-template-columns:1fr 1fr;column-gap:10px;align-content:start}#esch #fenster .w h3,#esch #fenster .w .sub{grid-column:1/-1}#esch #fenster>p.sub,#esch #fenster>.vl{display:none}
 }
+/* Gruppen (28.12.): Bronzezeichen an Karte und Wappen */
+#esch .karte .gz{position:absolute;left:-7px;top:calc(var(--kh,108px)*.34);width:26px;height:26px;z-index:4;display:none;filter:drop-shadow(0 2px 3px #000c)}
+#esch .karte .gz.an{display:block}#esch .karte .gz svg{display:block;width:100%;height:100%;pointer-events:none}
+#esch .karte .gz::after{content:"";position:absolute;left:-9px;top:-9px;right:-9px;bottom:-9px}
+#esch .karte.sel.multi .mk{left:auto;right:4px}
+#esch .bnr .gz{position:absolute;left:-13px;bottom:-4px;width:27px;height:27px;display:none;text-decoration:none;filter:drop-shadow(0 1px 3px #000e)}
+#esch .bnr .gz.an{display:block}#esch .bnr .gz svg{display:block;width:100%;height:100%}
+@media (max-height:500px){#esch .karte .gz{width:19px;height:19px;left:-3px;top:14px}#esch .bnr .gz{width:21px;height:21px}}
+/* Schlachtordnung (28.12.): gezeichnete Aufstellungen als Holztäfelchen über den Karten */
+#esch #ordn{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--sb) + 172px);max-width:calc(100vw - 2*var(--sl) - 200px);display:none;align-items:stretch;z-index:3}
+#esch #ordn.an{display:flex}#esch.vorbei #ordn{display:none}
+#esch #ordn .oz{display:flex;gap:6px;overflow-x:auto;overscroll-behavior:contain;touch-action:pan-x;padding:6px;scrollbar-width:none;background:linear-gradient(#2e261df2,#1b150ef2);border:1px solid #8a6a38;border-radius:10px;box-shadow:0 10px 30px #000c,inset 0 1px 0 #ffffff14}
+#esch #ordn .ok{position:relative;flex:none;width:88px;padding:0;border:1px solid #8a6a3880;border-radius:7px;background:#14100a;display:flex;flex-direction:column;align-items:center;overflow:hidden}
+#esch #ordn .ok canvas{display:block;width:100%;height:62px}
+#esch #ordn .ok span{font:700 12px/1.1 var(--f1);min-height:28px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 2px 1px;color:var(--ink)}
+#esch #ordn .ok.on{border-color:#ffdf9a;box-shadow:0 0 0 1px #ffdf9a,inset 0 0 14px #ffcf6a55}#esch #ordn .ok:active{transform:scale(.96)}
+#esch #ordn .ok.leer{border-style:dashed}#esch #ordn .ok.leer em{height:62px;display:grid;place-items:center;font:400 34px/1 var(--f1);font-style:normal;color:var(--gold)}
+#esch #ordn .tr{width:1px;flex:none;background:#8a6a3870;margin:2px 1px}
+#esch #ordn .weg{position:absolute;right:0;top:0;width:36px;height:36px;border:0;background:none;padding:0;color:#e9c9a0;font-size:19px;line-height:1;text-align:right;text-shadow:0 1px 3px #000}
+#esch #ordn .weg::before{content:"×";position:absolute;right:5px;top:2px}
+#esch #ordn>.x{position:absolute;right:-12px;top:-30px;width:44px;height:44px;border:0;background:none;color:var(--gold);font-size:26px;line-height:1;text-shadow:0 1px 4px #000,0 0 8px #000}
+@media (max-height:500px){#esch #ordn{bottom:calc(var(--sb) + 92px);max-width:calc(100vw - var(--sl) - var(--sr) - 150px)}#esch #ordn .oz{gap:4px;padding:4px}#esch #ordn .ok{width:72px}#esch #ordn .ok canvas{height:46px}#esch #ordn .ok span{min-height:26px;font-size:12px}#esch #ordn .ok.leer em{height:46px}}
 /*ESCH-CSS-END*/
 </style>
 </head>
@@ -300,6 +322,12 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
   <symbol id="sy-wurfspeer" viewBox="0 0 64 64"><circle cx="24" cy="40" r="14"/><circle cx="24" cy="40" r="4"/><path d="M12 58L56 8M56 8l-9 1M56 8l-2 9"/></symbol>
   <symbol id="sy-speer" viewBox="0 0 64 64"><path d="M32 3v58M32 3l-6 11h12z"/><circle cx="32" cy="42" r="14"/><circle cx="32" cy="42" r="3.5"/></symbol>
   <symbol id="sy-schleuder" viewBox="0 0 64 64"><path d="M14 54C6 38 14 18 34 14"/><path d="M14 54c8-2 16-8 20-18"/><circle cx="46" cy="16" r="7"/><path d="M34 14l6 0M52 8l6-3M54 22l6 2"/></symbol><symbol id="sy-bogen" viewBox="0 0 24 24"><path d="M7 3c7 3 7 15 0 18" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 3v18" stroke="currentColor" stroke-width="1"/><path d="M4 12h15M16 9l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+<!-- Gruppenzeichen (28.12.): vier Bronzeformen mit Zahl -->
+  <linearGradient id="gzG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dc9c"/><stop offset=".5" stop-color="#c8994f"/><stop offset="1" stop-color="#7d5524"/></linearGradient>
+  <symbol id="gz0" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="url(#gzG)" stroke="#1d1206" stroke-width="2"/><path d="M16 10v12M12.500 10h7M12.500 22h7" fill="none" stroke="#241606" stroke-width="2.600"/></symbol>
+  <symbol id="gz1" viewBox="0 0 32 32"><path d="M16 1l15 15-15 15L1 16z" fill="url(#gzG)" stroke="#1d1206" stroke-width="2"/><path d="M13 11v10M19 11v10M10 11h12M10 21h12" fill="none" stroke="#241606" stroke-width="2.400"/></symbol>
+  <symbol id="gz2" viewBox="0 0 32 32"><path d="M3 3h26v27l-6.500-5-6.500 5-6.500-5L3 30z" fill="url(#gzG)" stroke="#1d1206" stroke-width="2"/><path d="M11 10v10M16 10v10M21 10v10M8.500 10h15M8.500 20h15" fill="none" stroke="#241606" stroke-width="2.200"/></symbol>
+  <symbol id="gz3" viewBox="0 0 32 32"><path d="M9 2h14l8 14-8 14H9L1 16z" fill="url(#gzG)" stroke="#1d1206" stroke-width="2"/><path d="M10 11v10M14 11l4.500 10L23 11M8 11h4M8 21h4" fill="none" stroke="#241606" stroke-width="2.200"/></symbol>
 </defs></svg>
 <!--ESCH-DEFS-END-->
 <canvas id="cv"></canvas>
@@ -324,6 +352,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
   <button class="plak" id="bBegin"><i><img alt=""></i><span><b>Beginnen</b><small></small></span></button>
   <button class="plak" id="bGefecht"><i><img alt=""></i><span><b>Gefecht</b><small></small></span></button>
   <button class="plak" id="bAlle"><i><img alt=""></i><span><b>Alle</b><small></small></span></button>
+  <button class="plak" id="bGruppe" hidden><i><img alt=""></i><span><b>Gruppe</b><small></small></span></button>
   <button class="plak" id="bLauf"><i><img alt=""></i><span><b>Laufen</b><small></small></span></button>
   <button class="plak" id="bHalt"><i><img alt=""></i><span><b>Halten</b><small></small></span></button>
   <button class="plak" id="bForm"><i><img alt=""></i><span><b>Eng</b><small></small></span></button>
@@ -336,6 +365,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 </div>
 <div id="zeit">
   <button class="plak" id="bRueck" hidden><i><img alt=""></i><span><b>Rückzug</b><small></small></span></button>
+  <button class="plak" id="bOrdnung" hidden><i><img alt=""></i><span><b>Ordnung</b><small></small></span></button>
   <button class="plak" id="bPause"><i><img alt=""></i><span><b>Pause</b><small></small></span></button>
   <button class="plak" id="bTempo"><i><img alt=""></i><span><b>Tempo</b><small></small></span></button>
   <button class="plak" id="bBlick"><i><img alt=""></i><span><b>Blick</b><small></small></span></button>
@@ -345,6 +375,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 <div id="fenster"></div>
 <div id="gefechte"></div>
 <div id="karten"></div>
+<div id="ordn"><div class="oz"></div><button class="x" aria-label="Schließen">×</button></div>
 <div id="hgesten"><div><svg viewBox="0 0 64 64" fill="none"><defs><linearGradient id="hgB" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f0cf8c"/><stop offset=".55" stop-color="#c79a50"/><stop offset="1" stop-color="#8a6230"/></linearGradient></defs><path d="M10 6h24v15c0 8-6 12-12 15-6-3-12-7-12-15z" stroke="url(#hgB)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(10 17) scale(.72)" d="M24 34V13a5 5 0 0 1 10 0v15l11 3c5 1 7 4 6 9l-3 14H27L14 39c-2-4 3-8 6-5z" fill="url(#hgB)" stroke="#2a1a0a" stroke-width="2"/></svg>Wählen</div>
   <div><svg viewBox="0 0 64 64" fill="none"><path d="M5 50C9 34 16 25 27 20" stroke-dasharray="1 7" stroke="url(#hgB)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="42" cy="17" rx="17" ry="10" stroke="url(#hgB)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(21 9) scale(.72)" d="M24 34V13a5 5 0 0 1 10 0v15l11 3c5 1 7 4 6 9l-3 14H27L14 39c-2-4 3-8 6-5z" fill="url(#hgB)" stroke="#2a1a0a" stroke-width="2"/></svg>Ziel</div>
   <div><svg viewBox="0 0 64 64" fill="none"><circle cx="20" cy="40" r="7" fill="url(#hgB)"/><circle cx="44" cy="24" r="7" fill="url(#hgB)"/><path d="M12 25C16 14 25 8 36 8M36 8l-7-5M36 8l-6 7M52 39c-4 11-13 17-24 17M28 56l7 5M28 56l6-7" stroke="url(#hgB)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Drehen</div>
@@ -362,7 +393,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 //ESCH-KERN-BEGIN
 /* Schlachtkern: eine Fassung für die Testseite (dev/proto/schlacht_spiel.html) und das Hauptspiel (imperium.html, Abschnitt ESCH-KERN).
    Aufruf schlachtKern(OPT): OPT.root Wurzelelement (#esch) · OPT.renderer/OPT.canvas gemeinsamer Renderer (sonst eigener) · OPT.extern Hauptschleife von außen (api.schleife)
-   · OPT.assets/img Pfade · OPT.onEnde(ergebnis) Hauptspiel-Modus · OPT.bdiff Schwierigkeit 0..3 (fehlt: alte Testwerte) · OPT.limit/zeitSieg Zeitgrenze · OPT.punkt Eroberungspunkt {seite:Verteidiger,x,z,r,zeit} · OPT.farben Wappenfarben · OPT.ton Lautstärke aus dem Spiel */
+   · OPT.assets/img Pfade · OPT.onEnde(ergebnis) Hauptspiel-Modus · OPT.bdiff Schwierigkeit 0..3 (fehlt: alte Testwerte) · OPT.limit/zeitSieg Zeitgrenze (bei ruhigem Tempo länger) · OPT.tempo 'ruhig'|'zuegig' · OPT.punkt Eroberungspunkt {seite:Verteidiger,x,z,r,zeit} · OPT.farben Wappenfarben · OPT.ton Lautstärke aus dem Spiel */
 function schlachtKern(OPT){
 'use strict';
 OPT=OPT||{};
@@ -1741,6 +1772,9 @@ const BU=GEL&&GEL.burg&&!GEL.hinterhalt?(()=>{
 var VORST=[];   // Gärten und Hütten vor den Toren (Bild), gefüllt von STADTWAND
 const WA=GEL&&GEL.mauer&&GEL.mauer.sturm?(function(){const M=GEL.mauer,holz=M.art==='holz',nz=M.ep>=3&&!M.stil,fe=Object.assign({},M.fest||{});if(nz&&!fe.graben)fe.graben='graben';const w={fest:fe,BA:nz?[{x:-73,z:9,d:-18},{x:73,z:15,d:-18}]:[],BT:nz&&(!M.geraet||M.geraet.bat)?[{x:-88,d:-86},{x:88,d:-86}]:[],TU:fe.turm||!holz?(fe.turm?[-59.5,-42.5,-25.5,25.5,42.5,59.5]:[-42.5,-25.5,25.5,42.5]).map((x,i)=>({x,z:2+i*.7})):[],s:M.seite===0?-1:1,z0:38-GRV,b:2.1,xs:46,t:94,seg:17,seite:M.seite?1:0,holz,nz,h:(nz?5.4:holz?4.8:7)+M.stufe*.9+(fe.wall==='hoch'?1.8:0),ram:M.geraet?!!M.geraet.ram:true,lad:M.geraet?!!M.geraet.lad:true,tow:!BU&&!nz&&fe.graben!=='wasser'&&(M.geraet?!!M.geraet.tow:M.stufe>=2),towU:null,towQ:null,L:[],o:[],neu:null};
   const max=((holz?70:100)+M.stufe*(holz?20:40))*(fe.wall==='dick'?1.5:1),sch=Math.max(0,Math.min(1,+M.schaden||0));for(let k=-3;k<=3;k++)w.L.push({k,x:k*17,max:k?max:max*(fe.tor?1.3:.8)*(fe.tor==='doppel'?1.3:1),hp:(k?max:max*(fe.tor?1.3:.8)*(fe.tor==='doppel'?1.3:1))*(1-sch*.6),offen:false,leiter:false,stein:0});return w;})():null;
+/* Schlachttempo (28.12., Moritz: nicht zu schnell, Zeit zum Handeln). OPT.tempo 'ruhig' (Standard) oder 'zuegig' (Werte wie bisher). T_WEG = Marsch und Lauf, ZK = Kampf zeitlich gedehnt (Schlagfolge, Nachladen,
+   Mutverlust und Erholung je Sekunde, Ermüdung, Atempausen, Wartezeiten der Computer-Führung), T_LIMIT = Zeitgrenze, MKT = Mutverlust je Gefallenem im Feld, je Epoche (die Linien brechen etwas früher, es sterben weniger). Die Werte je Hieb bleiben, darum bleiben auch die Verhältnisse der Truppen. */
+const RUHIG=OPT.tempo!=='zuegig',T_WEG=RUHIG?(WA?.9:.8):1,ZK=RUHIG?(WA?1.1:1.7):1,T_LIMIT=RUHIG?(WA?1.2:1.4):1,MKT=RUHIG&&!WA?[1.65,1.15,1.4,1.5,1.15]:null;
 /* Festung ringsum (v423, 26.12.): GEL.mauer.ring. Die Mauer ist eine geschlossene, gewachsene Form um die Stadt. Alles rechnet mit zwei Größen: s = Stelle entlang der Mauer (0 = Haupttor, dem Feld zugewandt,
    wächst nach +x) und d = Abstand zur Mauerlinie (> 0 in der Stadt). Bei gerader Mauer ist s = x. Innen gibt es Mauergasse, Straßen von den Toren zum Markt und Häuserblöcke dazwischen. */
 /* Großstadt: zusätzliche Gassen (o.gas: {P:[[x,z]…],b:halbe Breite}) und Plätze (o.plz: {x,z,ry,c,s,hb,ht}). Weil Straßen, Gassen und Plätze dann beliebig liegen, kommt der Abstand zur
@@ -3920,7 +3954,7 @@ function tonSetzen(id,u){
   const h1=u.ein.epoche>=3?.01:hash2(id,17),h2=hash2(id,29),hu=hash2(u.i,31),hs=hash2(u.i,43);
   const uf=uniformVon(u),o=id*4;sTon[o]=uf?uf.i:tonWahl(F.si,h1);sTon[o+1]=tonWahl(F.hi,F.bunt?h2:hu);sTon[o+2]=tonHell(h2);sTon[o+3]=tonHell(F.bunt?h1:hs);
 }
-const AURA_R=40,SAMMEL_R=60,ANF_R=60,SAMMEL_CD=45,ANF_CD=60,ANF_DAUER=20,GEN_HP=3,GEN_SCHOCK=18;   // Meter · Sekunden · Lebensfaktor · Moralschock bei Tod der eigenen Seite
+const AURA_R=40,SAMMEL_R=60,ANF_R=60,SAMMEL_CD=Math.round(45*ZK),ANF_CD=Math.round(60*ZK),ANF_DAUER=Math.round(20*ZK),GEN_HP=3,GEN_SCHOCK=18;   // Meter · Sekunden · Lebensfaktor · Moralschock bei Tod der eigenen Seite
 const FK=[{s:0,a:0},{s:0,a:0}];   // Abklingzeit-Ende (schlachtZ) je Seite: Sammeln, Anfeuern
 let spielzeit=0;
 const U=[];   // Einheiten
@@ -3944,7 +3978,7 @@ function einheitenAnlegen(){
   else if(WA){wandReset();for(const r of ROSTER)if(r.s===WA.seite&&!r.wandOk){r.wandOk=1;r.x=Math.max(-37,Math.min(37,r.x*.55));const t=Math.abs(r.z);r.z=wandZ(r.werte.art?74:r.werte.reit?56+(Math.abs(r.x)<14?14:0):r.werte.fern?9:Math.max(16,Math.min(70,16+(t-60)*.75)));if(r.werte.reit)r.x=r.x<0?-34:34;}
     if(WA.BT.length){let k=0;for(const r of ROSTER)if(r.s!==WA.seite&&r.werte.art&&!r.verst&&!r.wandOk&&k<2){r.wandOk=1;const b=WA.BT[k++];r.x=b.x;r.z=wandZ(b.d);}}}
   ROSTER.forEach((r,i)=>{
-    const K=wetterWerte((BD&&r.s===1)?Object.assign({},r.werte,{atk:r.werte.atk*BD.am,def:r.werte.def*BD.am,mor:Math.max(20,Math.min(98,r.werte.mor+BD.mor))}):r.werte),np=r.figuren,side=r.s;
+    const K0=wetterWerte((BD&&r.s===1)?Object.assign({},r.werte,{atk:r.werte.atk*BD.am,def:r.werte.def*BD.am,mor:Math.max(20,Math.min(98,r.werte.mor+BD.mor))}):r.werte),K=T_WEG===1?K0:Object.assign({},K0,{walk:K0.walk*T_WEG,run:K0.run*T_WEG}),np=r.figuren,side=r.s;
     const u={i,side,name:r.anzeige,def:K,ein:r,np,art:K.art||null,tief:K.art?1:Math.ceil(np/(K.ele||K.wagen?5:BREIT)),br:K.art?np:K.ele||K.wagen?5:BREIT,ele:!!K.ele,wagen:K.wagen||null,mk:K.ele?EFK:K.kamel?KITIX.K_kamel:PFK,mh:K.ele?1.98:K.kamel?1.30:.62,mf:K.ele?1.05:K.kamel?-.06:-.05,scheu:0,trumT:0,panikN:0,panikCool:0,panikGes:0,ai:K.reit?'reit':K.ans>=1.6?'sturm':K.speer?'linie':r.rolle==='sword'?'spaet':'linie',
       reit:!!K.reit,abx:K.ele?4.2:K.wagen?4.4:K.reit?1.6:ABST,abz:K.ele?6.4:K.wagen?8.2:K.reit?3.0:ABST,rx:K.art?(K.art.guns-1)*ART_ABST/2+4:K.ele||K.wagen?(Math.min(np,5)-1)*2.1+4.2:K.reit?(Math.min(np,BREIT)-1)*.8+2.6:7.4,rz:K.art?5:K.ele||K.wagen?(Math.ceil(np/5)-1)*3.2+5.2:K.reit?(Math.ceil(np/BREIT)-1)*1.5+3.2:4.4,nahT:0,loesen:false,sammelT:0,reitW:null,chF:-1,
       strength:np,morale:K.mor,state:'steht',
@@ -3953,10 +3987,10 @@ function einheitenAnlegen(){
       occ:new Int16Array(PRO).fill(-1),charge:0,runT:0,engaged:false,kT:0,sperre:0,kontakt:false,nahF:false,foeU:-1,curSpeed:0,aiT:Math.random()*.5,
       wpK:-1,wpS:0,stX:0,stZ:0,feindD:999,sarT:0,fx:0,fz:(side===0?-1:1),fAng:0,fled:0,flank:1,pr:0,loose:0,startX:r.x,startZ:r.z,
       mx:r.x,mz:r.z,sn:np,ax:0,az:0,an:0,nF:0,fatS:0,nL:np,cnt:new Int16Array(NU),
-      lebend:np,kaempfend:0,muede:0,hoehe:0,kessel:false,kesZ:0,kesT:0,zaeh:WA?1:Math.max(.5,(r.tag==='gen'?.65:1)*(1-.07*(r.rang||0))*(1-Math.max(0,r.werte.mor-72)*.012)),dAcc:0,linie:!K.reit&&!K.ele&&!K.art,lnN:0,nahE:-1,lueck:2,ringT:0,ringZ:16+Math.random()*10,pauseT:0,stoss:false,wendT:0,
-      gen:r.tag==='gen',gname:r.fname||'Feldherr',auraW:Math.max(1,Math.min(1.6,r.aura||1)),genId:-1,genAlive:false,genHP0:1,genWund:false,aura:0,m0:K.mor,anfT:0,festT:0,druck:0,kiW:0,reserve:false,fern:K.fern||null,fBef:-1,fZ:-1,plaenk:true,rueck:false,zurueck:false,gedr:0,feuB:0,feuW:0,sperrG:'',sperrT:0,sperrS:false,siT:null,siG:null,stelT:0,beschuss:0,schiessT:0,mun:K.fern?K.fern.vorrat*np:0,munS:0,eng:true,fk:1,gef:0,weichT:0,fa:null,faV:1,faNoRun:false,salveT:0,salveVerbr:false,vers:false,aufT:0};
+      lebend:np,kaempfend:0,muede:0,hoehe:0,kessel:false,kesZ:0,kesT:0,zaeh:WA?1:Math.max(.5,(r.tag==='gen'?.65:1)*(1-.07*(r.rang||0))*(1-Math.max(0,r.werte.mor-72)*.012)),dAcc:0,linie:!K.reit&&!K.ele&&!K.art,lnN:0,nahE:-1,lueck:2,ringT:0,ringZ:(16+Math.random()*10)*ZK,pauseT:0,stoss:false,wendT:0,
+      mkt:MKT?MKT[Math.max(0,Math.min(4,r.epoche|0))]:1,gen:r.tag==='gen',gname:r.fname||'Feldherr',auraW:Math.max(1,Math.min(1.6,r.aura||1)),genId:-1,genAlive:false,genHP0:1,genWund:false,aura:0,m0:K.mor,anfT:0,festT:0,druck:0,kiW:0,reserve:false,fern:K.fern||null,fBef:-1,fZ:-1,plaenk:true,rueck:false,zurueck:false,gedr:0,feuB:0,feuW:0,sperrG:'',sperrT:0,sperrS:false,siT:null,siG:null,stelT:0,beschuss:0,schiessT:0,mun:K.fern?K.fern.vorrat*np:0,munS:0,eng:true,fk:1,gef:0,weichT:0,fa:null,faV:1,faNoRun:false,salveT:0,salveVerbr:false,vers:false,aufT:0};
     if(r.f0!=null)u.f=r.f0;
-    if(r.verst){u.state='wartet';u.ank={t:Math.max(0,+r.verst.t||60),rand:['links','rechts','ruecken'].includes(r.verst.rand)?r.verst.rand:'hinten',grp:r.verst.grp,heer:r.verst.heer||''};if(u.ank.rand==='ruecken'&&GEL&&GEL.mauer&&GEL.mauer.seite!==u.side)u.ank.rand='rechts';}   // hinter dem Feind steht seine Stadt: von dort kann keine Hilfe kommen, sie umgeht die Stadt und kommt über die Flanke
+    if(r.verst){u.state='wartet';u.ank={t:Math.max(0,+r.verst.t||60)*ZK,rand:['links','rechts','ruecken'].includes(r.verst.rand)?r.verst.rand:'hinten',grp:r.verst.grp,heer:r.verst.heer||''};if(u.ank.rand==='ruecken'&&GEL&&GEL.mauer&&GEL.mauer.seite!==u.side)u.ank.rand='rechts';}   // hinter dem Feind steht seine Stadt: von dort kann keine Hilfe kommen, sie umgeht die Stadt und kommt über die Flanke
     U.push(u);
     for(let s=0;s<np;s++){
       const id=i*PRO+s;
@@ -4085,7 +4119,7 @@ function elefStampf(i,f){   // Nahkampf: Vorhand hoch, niederstampfen (Wirkung b
   const dur=setClipP(i,Math.random()<.4?P_AUS:P_STEIG,.95+Math.random()*.1,true);pT[i]=dur+.05;
   setClip(i,C.reiten,1,true);
   sAct[i]=A_SCHLAG;sAT[i]=0;sDur[i]=dur;sHitT[i]=dur*.62;sReaT[i]=Math.max(0,dur*.62-.15);sPh[i]=0;sDmg[i]=1.6;sTgt[i]=f;sOut[i]=0;
-  sPer[i]=(2.3+Math.random()*1.0)*(1+.4*sFat[i]);sFat[i]=Math.min(1,sFat[i]+.02*WFATK);zaehler.schlaege++;zaehler.stampfen++;
+  sPer[i]=(2.3+Math.random()*1.0)*(1+.4*sFat[i])*ZK;sFat[i]=Math.min(1,sFat[i]+.02*WFATK);zaehler.schlaege++;zaehler.stampfen++;
 }
 /* Kegel vor dem Tier i (len m lang, am Ende 2·b breit): wirft um oder tötet. eigen = auch die eigene Seite (Panik) */
 function elefTrampel(i,len,b,dmg,eigen){
@@ -4185,9 +4219,9 @@ function duellTick(u,dt){let n=0;
   for(let c=0;c<u.br*2;c++){const i=u.occ[c];if(i<0||sDu[i]<0)continue;const j=sDu[i],dx=sX[j]-sX[i],dz=sZ[j]-sZ[i];sDuT[i]-=dt;
     if(sSt[i]!==S_KAMPF||sSt[j]!==S_KAMPF||sDu[j]!==i||sDuT[i]<=0||u.pauseT>0||dx*dx+dz*dz>14||U[sUnit[j]].state==='flieht')duellEnde(i);else{n++;sFoe[i]=j;}}
   const mx=duAnteil(u)*u.br;if(u.pauseT>0||n>=mx)return;
-  for(let c=0;c<u.br&&n<mx;c++){const i=u.occ[c];if(i<0||sDu[i]>=0||sSt[i]!==S_KAMPF||Math.random()>dt*.45)continue;const j=sFoe[i];if(j<0||sDu[j]>=0||sFoe[j]!==i||sSt[j]!==S_KAMPF||sRt[j]||sRad[j]>1)continue;
+  for(let c=0;c<u.br&&n<mx;c++){const i=u.occ[c];if(i<0||sDu[i]>=0||sSt[i]!==S_KAMPF||Math.random()>dt*.45/ZK)continue;const j=sFoe[i];if(j<0||sDu[j]>=0||sFoe[j]!==i||sSt[j]!==S_KAMPF||sRt[j]||sRad[j]>1)continue;
     const V=U[sUnit[j]],dx=sX[j]-sX[i],dz=sZ[j]-sZ[i];if(!V.linie||!duAnteil(V)||dx*dx+dz*dz>7.3||Math.random()>duAnteil(V)*2)continue;
-    sDu[i]=j;sDu[j]=i;sDuT[i]=sDuT[j]=8+Math.random()*9;n++;zaehler.duelle=(zaehler.duelle||0)+1;
+    sDu[i]=j;sDu[j]=i;sDuT[i]=sDuT[j]=(8+Math.random()*9)*ZK;n++;zaehler.duelle=(zaehler.duelle||0)+1;
     for(const[W,z]of[[u,j],[V,i]])for(let q=0;q<W.br*2;q++){const k=W.occ[q];if(k>=0&&k!==i&&k!==j&&sFoe[k]===z&&sAct[k]!==A_SCHLAG){sFoe[k]=-1;}}}
 }
 function frontKraft(u,s){let p=0;const br=u.br,a=Math.floor(s*br/BFN),b=Math.max(a+1,Math.floor((s+1)*br/BFN));for(let c=a;c<b&&c<br;c++)for(let g=0;g<u.tief;g++){const i=u.occ[g*br+c];if(i>=0)p+=(g?g<2?.6:.35:1)*(1-.45*sFat[i]);}
@@ -4200,8 +4234,8 @@ function frontDruck(u,dt){if(!u.bf){u.bf=new Float32Array(BFN);u.bn=new Float32A
     const lx=((s+.5)/BFN-.5)*w,ex=u.cx+lx*cs-F.cx,ez=u.cz-lx*sn-F.cz,q=Math.floor(((ex*cF-ez*sF)/wF+.5)*BFN);let v=0;
     if(q>=0&&q<BFN){const a=frontKraft(u,s),b=frontKraft(F,q),d=(a-b)/Math.max(.1,a+b);v=Math.max(-.5,Math.min(.5,d*2.2));
       if(B[s]>1.15&&d>0&&F.bf[q]<-.5)u.bt[s]+=dt;else u.bt[s]=Math.max(0,u.bt[s]-dt);
-      if(u.bt[s]>2.2&&schlachtZ-F.brZ>30&&F.lochT<=0){u.bt[s]=0;F.brZ=schlachtZ;F.lochT=7;F.lochS=q;F.morale-=5*frisch(F);u.morale=Math.min(u.def.mor,u.morale+3);zaehler.durchbruch=(zaehler.durchbruch||0)+1;ereignis('kriegsgeschrei',u.mx,u.mz);if(!REG&&typeof hinweis==='function')hinweis(u.side===0?u.name+' bricht durch die Reihen!':'Der Feind bricht bei '+F.name+' durch!');}}
-    B[s]+=v*dt;m+=B[s];}
+      if(u.bt[s]>2.2*ZK&&schlachtZ-F.brZ>30*ZK&&F.lochT<=0){u.bt[s]=0;F.brZ=schlachtZ;F.lochT=7*ZK;F.lochS=q;F.morale-=5*frisch(F);u.morale=Math.min(u.def.mor,u.morale+3);zaehler.durchbruch=(zaehler.durchbruch||0)+1;ereignis('kriegsgeschrei',u.mx,u.mz);if(!REG&&typeof hinweis==='function')hinweis(u.side===0?u.name+' bricht durch die Reihen!':'Der Feind bricht bei '+F.name+' durch!');}}
+    B[s]+=v*dt/ZK;m+=B[s];}
   m/=BFN;for(let s=0;s<BFN;s++){const l=s?B[s-1]:B[s+1],k=s<BFN-1?B[s+1]:B[s-1];B[s]=Math.max(-2.6,Math.min(2.6,B[s]-m+((l+k)/2-B[s])*Math.min(1,dt*.12)));}
 }
 const biegung=(u,col)=>{const x=(col+.5)/u.br*BFN-.5,a=Math.max(0,Math.min(BFN-1,Math.floor(x))),b=Math.min(BFN-1,a+1),k=Math.max(0,Math.min(1,x-a)),h=k*k*(3-2*k);return u.bf[a]*(1-h)+u.bf[b]*h;};
@@ -4211,13 +4245,13 @@ function linienTick(u,dt){   // je Kampfschritt: Fühlung, Ringen und Atempause
     if(f>=0&&sSt[f]<=S_KAMPF){const dx=sX[f]-sX[i],dz=sZ[f]-sZ[i];if(dx*Math.sin(u.f)+dz*Math.cos(u.f)>0){n++;g+=Math.sqrt(dx*dx+dz*dz)-K.reach-(K.sar?.5:0);}}}
   if(u.foeU>=0&&!gone(U[u.foeU]))u.nahE=u.foeU;else{const e=naechster(u,true);u.nahE=e&&Math.hypot(e.mx-u.mx,e.mz-u.mz)<30?e.i:-1;}   // Fühlung fehlt: auf den nächsten zu
   u.lnN=n;u.lueck=n?g/n:2;
-  if(!u.knall&&n>=3&&schlachtZ-u.knallZ>8&&u.nahE>=0){u.knall=1;u.knallZ=schlachtZ;aufprallLinie(u,U[u.nahE]);}
+  if(!u.knall&&n>=3&&schlachtZ-u.knallZ>8*ZK&&u.nahE>=0){u.knall=1;u.knallZ=schlachtZ;aufprallLinie(u,U[u.nahE]);}
   if(n>=2&&u.lueck<.7)u.stoss=false;
   const F=u.nahE>=0?U[u.nahE]:null;
   if(u.pauseT>0){u.pauseT-=dt;if(!F||!F.linie||F.pauseT<=0||u.flank>1)u.pauseT=0;if(u.pauseT<=0){u.ringT=0;}return;}
   if(n>=2)u.ringT+=dt;
-  if(F&&F.linie&&F.nahE===u.i&&u.ringT>u.ringZ&&F.ringT>8&&u.flank<=1&&F.flank<=1&&F.pauseT<=0&&F.state!=='flieht'&&!(u.fa==='schildwall'&&F.fa==='schildwall')){
-    u.pauseT=F.pauseT=5+Math.random()*2;u.ringZ=16+Math.random()*10;F.ringZ=16+Math.random()*10;abloesen(u);abloesen(F);zaehler.pausen=(zaehler.pausen||0)+1;}
+  if(F&&F.linie&&F.nahE===u.i&&u.ringT>u.ringZ&&F.ringT>8*ZK&&u.flank<=1&&F.flank<=1&&F.pauseT<=0&&F.state!=='flieht'&&!(u.fa==='schildwall'&&F.fa==='schildwall')){
+    u.pauseT=F.pauseT=(5+Math.random()*2)*ZK;u.ringZ=(16+Math.random()*10)*ZK;F.ringZ=(16+Math.random()*10)*ZK;abloesen(u);abloesen(F);zaehler.pausen=(zaehler.pausen||0)+1;}
 }
 /* Der Augenblick des Zusammenpralls, je Gattung anders (nur Darstellung und Klang; Roemer und Piken halten das erste Glied kurz fest) */
 function aufprallLinie(u,F){
@@ -4298,9 +4332,9 @@ function kesselAn(u){u.kessel=true;u.kesZ=schlachtZ;u.kesT=0;zaehler.kessel=(zae
 function kesselTick(u,dt){
   if(u.morale>=FLIEH_MORAL+10){u.kessel=false;return;}   // wieder gefasst (Feldherr)
   if(kesselZu(u)){u.kesT=0;return;}
-  if((u.kesT+=dt)>4){u.kessel=false;if(u.morale<FLIEH_MORAL&&u.strength>0)floh(u);}
+  if((u.kesT+=dt)>4*ZK){u.kessel=false;if(u.morale<FLIEH_MORAL&&u.strength>0)floh(u);}
 }
-const kesselK=u=>u.kessel?Math.max(KESSEL_MIN,.95-.006*(schlachtZ-u.kesZ)):1;
+const kesselK=u=>u.kessel?Math.max(KESSEL_MIN,.95-.006*(schlachtZ-u.kesZ)/ZK):1;
 function floh(u){
   if(u.state==='flieht'||gone(u))return;
   ereignis('horn',u.mx,u.mz);ereignis('flucht',u.mx,u.mz);u.state='flieht';u.atkT=-1;u.hasDest=false;u.stance='halten';u.engaged=false;u.kT=0;
@@ -4326,12 +4360,12 @@ function soldatWeg(i){   // Flüchtling verlässt das Feld
 function beginEngage(u){
   let foe=null,bd=1e9;
   for(const v of U){if(v.side===u.side||gone(v))continue;const d=Math.hypot(v.mx-u.mx,v.mz-u.mz);if(d<bd){bd=d;foe=v;}}
-  if(u.runT>0&&foe){ereignis('kriegsgeschrei',u.mx,u.mz);u.charge=u.reit?1.5*(u.ele?1:1-WF(u.mx,u.mz)):2;if(!u.reit)foe.morale-=3+(u.def.ans>1.6?4:0);if(u.ele){foe.morale-=7;zaehler.furcht++;}}   // Ansturm (Reiterei: Wirkung erst beim Aufprall, aufprall())
-  u.stoss=u.runT>0;u.knall=0;u.zoeg=0;u.nahE=foe?foe.i:-1;u.ringT=0;u.pauseT=0;u.wendT=0;
+  if(u.runT>0&&foe){ereignis('kriegsgeschrei',u.mx,u.mz);u.charge=(u.reit?1.5*(u.ele?1:1-WF(u.mx,u.mz)):2)/T_WEG;if(!u.reit)foe.morale-=3+(u.def.ans>1.6?4:0);if(u.ele){foe.morale-=7;zaehler.furcht++;}}   // Ansturm (Reiterei: Wirkung erst beim Aufprall, aufprall())
+  u.gm=null;u.stoss=u.runT>0;u.knall=0;u.zoeg=0;u.nahE=foe?foe.i:-1;u.ringT=0;u.pauseT=0;u.wendT=0;
   let arm=0;
   for(let s=0;s<PRO;s++){const id=u.occ[s];if(id<0||sSt[id]!==S_FORM)continue;
     sSt[id]=S_KAMPF;sDelay[id]=Math.random()*.3;sRet[id]=Math.random()*.2;sPX[id]=NOGOAL;
-    if(u.reit){const v=Math.hypot(sVX[id],sVZ[id]);sScheu[id]=0;sCh[id]=v>(u.ele?3.8:6)?1:0;sImp[id]=v;sRush[id]=0;sChT[id]=3.5;sCT[id]=-1;if(sCh[id]){sDelay[id]=0;arm++;}}}
+    if(u.reit){const v=Math.hypot(sVX[id],sVZ[id]);sScheu[id]=0;sCh[id]=v>(u.ele?3.8:6)*T_WEG?1:0;sImp[id]=v;sRush[id]=0;sChT[id]=3.5;sCT[id]=-1;if(sCh[id]){sDelay[id]=0;arm++;}}}
   if(u.reit){u.chF=(u.atkT>=0&&!gone(U[u.atkT]))?u.atkT:(foe?foe.i:-1);}
   if(arm>3&&!u.ele&&Math.random()<.5)ereignis('wiehern',u.mx,u.mz);
 }
@@ -4374,7 +4408,7 @@ function startSwing(i,f){
   else if(r<.22){ci=Math.random()<.4?C.schlag_a_b:C.schlag_a;dm=1;}else if(r<.35){ci=C.tiefstich;dm=1;}else if(r<.48){ci=Math.random()<.4?C.schlag_b_b:C.schlag_b;dm=1.5;}else if(r<.6){ci=C.ueberkopf;dm=1.5;}else if(r<.85){ci=C.schlag_c;dm=1.1;}else{ci=C.schild_stoss;dm=.5;}
   const dur=setClip(i,ci,sJit[i]*(1-.15*sFat[i]),true);
   sAct[i]=A_SCHLAG;sAT[i]=0;sDur[i]=dur;sHitT[i]=dur*.5;sReaT[i]=Math.max(0,dur*.5-.15);sPh[i]=0;sDmg[i]=dm;sTgt[i]=f;sOut[i]=0;
-  sPer[i]=(1.1+Math.random()*.7)*(1+.4*sFat[i])*(U[sUnit[i]].linie?LTAKT*(sDu[i]===f?.8:1):1);
+  sPer[i]=(1.1+Math.random()*.7)*ZK*(1+.4*sFat[i])*(U[sUnit[i]].linie?LTAKT*(sDu[i]===f?.8:1):1);
   sFat[i]=Math.min(1,sFat[i]+(sDu[i]===f?.028:.02)*WFATK);zaehler.schlaege++;
 }
 /* Ergebnis des Schlags festlegen (kurz vor dem Treffer) und Verteidiger reagieren lassen */
@@ -4476,7 +4510,7 @@ function sterbeDir(j,dx,dz,ua,fm){   // (dx,dz) zeigt vom Gefallenen zum Angreif
   slotFrei(u,j);u.strength--;u.gef++;gefallen[u.side]++;zaehler.kills++;if(ua&&ua!==u)ua.kills=(ua.kills||0)+1;   // Abschüsse je Einheit (31.10., R7: Erfahrung in der Kampagne)
   staub(sX[j],sZ[j],2,1.3,.4);
   {const ex=-dx,ez=-dz,el=Math.hypot(ex,ez)+1e-6,f=von_vorn?1:-1;blutFleck(sX[j]+ex/el*.7*f,sZ[j]+ez/el*.7*f,1.4);}   // Lache unter dem Körper (fällt vom Schlag weg)
-  u.morale-=(u.linie?MV_TOT*40/Math.max(20,u.np):!WA&&u.reit&&!u.ele&&!u.wagen?MV_REIT*20/Math.max(10,u.np):.6)*fm;   // je Gefallenem; Linienkampf (22.12.): weniger, aber schwerer wiegende Verluste
+  u.morale-=(u.linie?MV_TOT*40/Math.max(20,u.np):!WA&&u.reit&&!u.ele&&!u.wagen?MV_REIT*20/Math.max(10,u.np):.6)*fm*u.mkt;   // je Gefallenem; Linienkampf (22.12.): weniger, aber schwerer wiegende Verluste
   ua.morale=Math.min(ua.def.mor,ua.morale+.25);
   if(u.strength<=0){u.strength=0;u.state=u.fled>0?'geflohen':'aufgerieben';}
   if(j===u.genId&&u.genAlive)genFaellt(u,ua);
@@ -4492,13 +4526,13 @@ function rueckweichen(i,f){
    wehren ab (Pike am besten): dann nimmt der Reiter Schaden und das Pferd steigt. Sonst: Schaden, Rückstoß oder Sturz, Moralschock. ---- */
 function aufprall(i,f){
   if(!REG&&!sCh[f]&&U[sUnit[i]].side===0)augenblick('flanke',i,f);
-  const ua=U[sUnit[i]],ud=U[sUnit[f]],A=ua.def,D=ud.def,v=Math.hypot(sVX[i],sVZ[i]);
+  const ua=U[sUnit[i]],ud=U[sUnit[f]],A=ua.def,D=ud.def,v=Math.hypot(sVX[i],sVZ[i])/T_WEG;
   sCh[i]=2;
   if(v<(ua.ele?4.2:5.2)||sSt[f]>S_FLIEH)return;   // zu langsam: gewöhnlicher Nahkampf
   const dx=sX[f]-sX[i],dz=sZ[f]-sZ[i],d=Math.hypot(dx,dz)+1e-6,nx=dx/d,nz=dz/d;
   const ang=Math.abs(wrap(Math.atan2(sX[i]-sX[f],sZ[i]-sZ[f])-sR[f])),vorn=ang<1.15,hinten=ang>2.4;
   const stehend=sSt[f]!==S_FLIEH&&(ud.fa==='schildwall'||sVX[f]*sVX[f]+sVZ[f]*sVZ[f]<4)&&sAct[f]!==A_TREFFER;   // Schildwall: auch beim Nachrücken in die Reihe fest
-  sRush[i]=ud.fern?1.25:.9;sImp[i]=v;zaehler.ansturm++;   // durch Plaenkler bricht der Reiter hindurch
+  sRush[i]=ud.fern?1.25:.9;sImp[i]=v*T_WEG;zaehler.ansturm++;   // durch Plaenkler bricht der Reiter hindurch
   ereignis('aufprall',sX[i],sZ[i]);
   const gf=!WA&&ud.linie&&!ua.ele&&ud.flank<=1&&flankF(ud,ua)<=1,rr=!WA&&ud.reit&&!ud.ele&&ua.reit&&!ua.ele;   // geschlossene Front: einzelne, die sich gerade zur Seite drehen, stehen trotzdem in der Reihe (28.12.)
   const wd=ua.ele?0:WF(sX[f],sZ[f]);if(wd>.6){zaehler.waldAnsturm=(zaehler.waldAnsturm||0)+1;return;}   // zwischen Bäumen gibt es keinen geschlossenen Ansturm (28.12.)
@@ -4609,7 +4643,7 @@ function wurfStart(i,u){
   const F=u.def.fern||salveF(u),T=U[u.fZ];
   if(sVX[i]*sVX[i]+sVZ[i]*sVZ[i]>.25){sCool[i]=.3;return;}   // nur im Stehen
   if(u.wZ){const l_=(Math.random()-.5)*5,tx=qx(u.wZ,-1.2,l_),tz=qz(u.wZ,-1.2,l_);if(Math.hypot(tx-sX[i],tz-sZ[i])>F.reich){sCool[i]=.6;return;}
-    sAX[i]=tx;sAZ[i]=tz;sTgt[i]=-1;const dur=setClip(i,C[F.clip],sJit[i],true);sAct[i]=A_WURF;sAT[i]=0;sDur[i]=dur;sHitT[i]=dur*F.wurfT;sPh[i]=0;sPer[i]=F.nachl[0]+Math.random()*(F.nachl[1]-F.nachl[0]);artSchuss(u,i,dur*F.wurfT);return;}
+    sAX[i]=tx;sAZ[i]=tz;sTgt[i]=-1;const dur=setClip(i,C[F.clip],sJit[i],true);sAct[i]=A_WURF;sAT[i]=0;sDur[i]=dur;sHitT[i]=dur*F.wurfT;sPh[i]=0;sPer[i]=(F.nachl[0]+Math.random()*(F.nachl[1]-F.nachl[0]))*ZK;artSchuss(u,i,dur*F.wurfT);return;}
   let j=-1;for(let k=0;k<6;k++){const id=T.occ[(Math.random()*T.np)|0];if(id>=0&&sSt[id]<=S_FLIEH){j=id;break;}}   // Zielpunkt: eine zufällige Figur der Zieleinheit
   let tx,tz;if(j>=0){tx=sX[j];tz=sZ[j];}else{tx=T.mx;tz=T.mz;}
   const dx=tx-sX[i],dz=tz-sZ[i],d=Math.hypot(dx,dz);
@@ -4618,7 +4652,7 @@ function wurfStart(i,u){
   sAX[i]=tx;sAZ[i]=tz;sTgt[i]=-1;
   const dur=setClip(i,C[F.clip],sJit[i],true);
   sAct[i]=A_WURF;sAT[i]=0;sDur[i]=dur;sHitT[i]=dur*F.wurfT;sPh[i]=0;
-  sPer[i]=(F.nachl[0]+Math.random()*(F.nachl[1]-F.nachl[0]))*(u.art&&u.art.geraet==='blide'?1.35:1);artSchuss(u,i,sHitT[i]);
+  sPer[i]=(F.nachl[0]+Math.random()*(F.nachl[1]-F.nachl[0]))*ZK*(u.art&&u.art.geraet==='blide'?1.35:1);artSchuss(u,i,sHitT[i]);
 }
 function artSchuss(u,i,in_){   // Gerät und Helfer wissen vorher, wann der Schuss fällt
   if(!u.art||!u.gun)return;const g=(sSlot[i]/u.art.crew)|0,q=u.gun[g];if(!q)return;q.tS=spielzeit+in_;q.dauer=Math.max(5,sPer[i]*.92);
@@ -4848,10 +4882,10 @@ function kampfTick(dt){
     const k=Math.min(1,e.strength/4);
     for(const v of U){if(v.side===e.side||gone(v)||v.ele||v.sn<=0)continue;
       const d=Math.hypot(v.mx-e.mx,v.mz-e.mz);
-      if(v.def.reit){if(d<32){v.scheu=1;v.morale-=.6*k*dt;}}
-      else if(d<28)v.morale-=.55*k*(1-d/40)*dt;}
+      if(v.def.reit){if(d<32){v.scheu=1;v.morale-=.6*k*dt/ZK;}}
+      else if(d<28)v.morale-=.55*k*(1-d/40)*dt/ZK;}
   }
-  for(const e of U){if(!e.def.kamel||gone(e)||e.state==='flieht')continue;for(const v of U)if(v.side!==e.side&&!gone(v)&&v.def.reit&&!v.ele&&!v.def.kamel&&Math.hypot(v.mx-e.mx,v.mz-e.mz)<24){v.scheu=1;v.morale-=.25*dt;}}   // Pferde scheuen vor Kamelen
+  for(const e of U){if(!e.def.kamel||gone(e)||e.state==='flieht')continue;for(const v of U)if(v.side!==e.side&&!gone(v)&&v.def.reit&&!v.ele&&!v.def.kamel&&Math.hypot(v.mx-e.mx,v.mz-e.mz)<24){v.scheu=1;v.morale-=.25*dt/ZK;}}   // Pferde scheuen vor Kamelen
   for(const u of U){if(gone(u)||u.state==='flieht')continue;
     for(const v of U){if(v.side===u.side||gone(v))continue;if(Math.hypot(u.mx-v.mx,u.mz-v.mz)<55){u.nahF=true;break;}}}
   // --- Kontakt (Raster) : Feind näher als 6 m
@@ -4872,7 +4906,7 @@ function kampfTick(dt){
     if(gone(u))continue;
     if(u.sperre>0)u.sperre=Math.max(0,u.sperre-dt);
     if(u.state==='flieht')continue;
-    if(u.loesen&&!u.hasDest&&!u.engaged){u.sammelT-=dt;u.morale=Math.min(u.def.mor,u.morale+2*dt);if(u.sammelT<=0)u.loesen=false;}   // Reiterei sammelt sich nach dem Lösen
+    if(u.loesen&&!u.hasDest&&!u.engaged){u.sammelT-=dt;u.morale=Math.min(u.def.mor,u.morale+2*dt/ZK);if(u.sammelT<=0)u.loesen=false;}   // Reiterei sammelt sich nach dem Lösen
     if(u.kontakt)u.kT=KONT_HALT;else u.kT-=dt;
     if((u.loesen||u.abzug)&&u.hasDest)u.kT=0;else if(u.abzug)u.abzug=false;   // Abzug endet am Ziel
     const eng=u.kT>0;
@@ -4896,7 +4930,7 @@ function kampfTick(dt){
     const st=sSt[i];if(st>S_FLIEH)continue;
     const u=U[sUnit[i]];
     u.nL++;u.fatS+=sFat[i];
-    if(st!==S_KAMPF){const fa=sFat[i];sFat[i]=u.run&&u.curSpeed>u.def.walk*1.2?Math.min(1,fa+(u.def.reit?.002:.003)*WFATK*dt):u.curSpeed>.2?Math.max(0,fa-.002*dt):Math.max(0,fa-.006*dt);}   // Ausdauer (31.10.): Rennen kostet, Gehen/Stehen erholt
+    if(st!==S_KAMPF){const fa=sFat[i];sFat[i]=u.run&&u.curSpeed>u.def.walk*1.2?Math.min(1,fa+(u.def.reit?.002:.003)*WFATK*dt*T_WEG):u.curSpeed>.2?Math.max(0,fa-.002*dt/ZK):Math.max(0,fa-.006*dt/ZK);}   // Ausdauer (31.10.): Rennen kostet, Gehen/Stehen erholt
     if(sCool[i]>0)sCool[i]-=dt;
     sRet[i]-=dt;sBackT[i]-=dt;
     const act=sAct[i];
@@ -4954,13 +4988,13 @@ function kampfTick(dt){
       u.pr=Sf>Su?Math.min(1,(Sf-Su)/Math.max(Sf,1)):0;
       const dH=u.hoehe-F.hoehe;u.pr*=dH>2?.85:dH<-2?1.12:1;   // Hügelkuppe: wer oben steht, wankt weniger (Sicht/Moral)
       if(u.pr>1)u.pr=1;
-      if(u.pr>.3)u.morale-=MV_UEBER*u.pr*dt;                 // Übermacht im Zweikampf
-      if(u.flank>1)u.morale-=(u.linie?(u.flank>1.6?MV_RUECKEN:MV_FLANKE):1.5)*frisch(u)*dt;      // Flanke / Rücken (im Sturm für frische Einheiten gedämpft)
-      if(u.linie&&u.lnN)u.morale-=MV_MUEDE*(.5+u.muede)*dt;   // Zermürbung
-    }else if(!u.engaged){u.morale=Math.min(u.def.mor,u.morale+(u.beschuss>0&&!WA?.3:1.2)*dt);}   // unter Beschuss fasst sich kaum jemand
+      if(u.pr>.3)u.morale-=MV_UEBER*u.pr*dt/ZK;                 // Übermacht im Zweikampf
+      if(u.flank>1)u.morale-=(u.linie?(u.flank>1.6?MV_RUECKEN:MV_FLANKE):1.5)*frisch(u)*dt/ZK;      // Flanke / Rücken (im Sturm für frische Einheiten gedämpft)
+      if(u.linie&&u.lnN)u.morale-=MV_MUEDE*(.5+u.muede)*dt/ZK;   // Zermürbung
+    }else if(!u.engaged){u.morale=Math.min(u.def.mor,u.morale+(u.beschuss>0&&!WA?.3:1.2)*dt/ZK);}   // unter Beschuss fasst sich kaum jemand
     if(u.druck)u.morale-=u.druck*dt;   // nur für Tests: gleichmäßiger Moralverlust je Sekunde
     if(u.aura>0||u.zaeh<1){const d=u.morale-u.m0;if(d<0)u.morale=u.m0+d*(1-.35*u.aura)*u.zaeh;   // Aura: Moralverlust ×0,65 (bei Stärke 1), Erholung schneller
-      if(!u.engaged)u.morale=Math.min(u.def.mor,u.morale+.9*u.aura*dt);}
+      if(!u.engaged)u.morale=Math.min(u.def.mor,u.morale+.9*u.aura*dt/ZK);}
     if(u.festT>0){u.festT-=dt;if(u.morale<FLIEH_MORAL+2)u.morale=FLIEH_MORAL+2;}   // frisch gesammelt: kurz standfest
     if(u.anfT>0){u.anfT-=dt;if(u.anfT<0)u.anfT=0;}   // Anfeuern: Angriff ×1,2 (in reaktion), solange anfT läuft
     if(u.morale<0)u.morale=0;
@@ -4977,7 +5011,7 @@ function kampfTick(dt){
   for(let i=0;i<NA;i++)if(sSt[i]===S_FLIEH)sFA[i]=U[sUnit[i]].fAng+sFOff[i];
   // --- Ende?
   if(phase==='schlacht'){
-    stillT=U.some(u=>!gone(u)&&(u.engaged||u.schiessT>0))||LAU&&LAU.an?0:stillT+dt;   // lange kein Kontakt: Suchende finden auch Versteckte, Reiter reiten geradeaus (sonst zog sich etwa jede zwanzigste Schlacht bis zur Zeitgrenze)
+    stillT=U.some(u=>!gone(u)&&(u.engaged||u.schiessT>0))||LAU&&LAU.an?0:stillT+dt/ZK;   // lange kein Kontakt: Suchende finden auch Versteckte, Reiter reiten geradeaus (sonst zog sich etwa jede zwanzigste Schlacht bis zur Zeitgrenze)
     const r=U.some(u=>u.side===0&&(aktiv(u)||u.state==='wartet')),k=U.some(u=>u.side===1&&(aktiv(u)||u.state==='wartet'));   // R5: solange Verstärkung im Anmarsch ist, endet die Schlacht nicht
     if(BU&&(WA.seite===1?!k&&r:!r&&k)){if(!BU.st.fin)BU.finale();}   // die letzten Verteidiger retten sich in den Bergfried
     else if((!k||!r)&&nachsetzen(k?1:0,dt)){}
@@ -5206,9 +5240,9 @@ function kiFaehig(u){   // vorsichtig: Schildwall gegen anstürmende Reiter von 
 }
 function auftrag(u,t,laufen){
   if(u.atkT===t&&u.run===(laufen&&!u.faNoRun))return;
-  u.atkT=t;u.run=laufen&&!u.faNoRun;u.hasDest=true;u.destX=U[t].cx;u.destZ=U[t].cz;
+  u.gm=null;u.atkT=t;u.run=laufen&&!u.faNoRun;u.hasDest=true;u.destX=U[t].cx;u.destZ=U[t].cz;
 }
-function halt(u){u.atkT=-1;u.hasDest=false;}
+function halt(u){u.gm=null;u.atkT=-1;u.hasDest=false;}
 function autoZiel(u){   // Haltung „Angreifen“
   if(u.loesen)return;
   const T=naechster(u,false);let tgt=null,run=true;
@@ -5231,7 +5265,7 @@ function fernKI(u){   // true = Fernkampf-Verhalten führt die Einheit (Aufruf a
   const eigen=u.side===0&&!KIS[0];
   if(!eigen&&F.typ==='kugel'){   // Musketen (22.12.): in Schussweite vorrücken, feuern; Bajonettangriff, wenn der Gegner wankt, der Vorrat schwindet oder die Zeit drängt
     const T=naechster(u,false);if(!T)return true;const d=Math.hypot(T.cx-u.cx,T.cz-u.cz)||1,wankt=T.morale<38||T.strength<T.np*.55;
-    if(d<62&&(wankt||u.mun<u.strength*5||schlachtZ>210+u.i*9)||schlachtZ>330){u.bajo=true;auftrag(u,T.i,true);return false;}
+    if(d<62&&(wankt||u.mun<u.strength*5||schlachtZ>(210+u.i*9)*ZK)||schlachtZ>330*ZK){u.bajo=true;auftrag(u,T.i,true);return false;}
     if(d>F.reich*.74){if(!u.hasDest){u.destX=T.cx+(u.cx-T.cx)/d*F.reich*.62;u.destZ=T.cz+(u.cz-T.cz)/d*F.reich*.62;u.hasDest=true;u.atkT=-1;u.run=false;}}
     else if(u.sperrG){if((WA||!stellungSuchen(u))&&!u.hasDest&&u.sperrT>(WA?4:8)&&d>(WA?16:34)){u.destX=T.cx;u.destZ=T.cz;u.vorS=true;u.hasDest=true;u.atkT=-1;u.run=false;}else if(u.vorS&&u.hasDest&&d<(WA?16:34))u.hasDest=u.vorS=false;}   // 28.12.: verdeckt – andere Stellung suchen oder näher heran, bis das Ziel frei liegt
     else if(u.hasDest&&d<F.reich*.66)u.hasDest=false;
@@ -5295,7 +5329,7 @@ function genFaellt(u,ua){   // starker Moralschock für die ganze Seite, kleiner
   if(sel===u.i)uiAuswahl();
 }
 function sammelEinheit(v){   // fliehende Einheit kehrt um
-  v.state='steht';v.hasDest=false;v.atkT=-1;v.engaged=false;v.festT=8;v.morale=Math.min(v.def.mor,Math.max(FLIEH_MORAL+10,v.morale+30));
+  v.state='steht';v.hasDest=false;v.atkT=-1;v.engaged=false;v.festT=8*ZK;v.morale=Math.min(v.def.mor,Math.max(FLIEH_MORAL+10,v.morale+30));
   for(let s=0;s<PRO;s++){const id=v.occ[s];if(id>=0&&sSt[id]===S_FLIEH&&!sPanK[id]){sSt[id]=S_FORM;sDelay[id]=0;sFoe[id]=-1;}}
   zaehler.gesammelt++;
 }
@@ -5322,11 +5356,11 @@ function anfeuern(side){   // Moral und Angriff (+20 %, 20 s) im Umkreis
 }
 function genKI(u){   // Feind-Feldherr: bleibt als Reserve hinter der Linie, greift spät oder nur Schwache und Fliehende an
   if(gone(u)||u.state==='flieht'||u.loesen)return;
-  if(u.engaged){u.nahT+=KI_IV;if(u.def.reit&&!u.def.ele&&u.nahT>=4&&u.strength<u.np*.6){u.nahT=0;loesen(u);}return;}
+  if(u.engaged){u.nahT+=KI_IV;if(u.def.reit&&!u.def.ele&&u.nahT>=4*ZK&&u.strength<u.np*.6){u.nahT=0;loesen(u);}return;}
   u.nahT=0;let best=null,bs=1e9;
-  const spaet=schlachtZ>150;
+  const spaet=schlachtZ>150*ZK;
   let rest=0;for(const v of U)if(v.side===u.side&&v!==u&&aktiv(v))rest++;
-  const frei=rest===0||schlachtZ>300;   // letzte Einheit oder sehr spät: kein Verstecken mehr (sonst endete die Schlacht nie)
+  const frei=rest===0||schlachtZ>300*ZK;   // letzte Einheit oder sehr spät: kein Verstecken mehr (sonst endete die Schlacht nie)
   for(const v of U){if(v.side===u.side||gone(v)||v.sn<=0)continue;
     const d=Math.hypot(v.cx-u.cx,v.cz-u.cz),schwach=v.state==='flieht'||v.strength<v.np*.5||v.morale<30;
     if(!frei&&!schwach&&!(spaet&&d<60&&!v.def.speer&&!v.ele))continue;
@@ -5350,7 +5384,7 @@ function reitKI(u){
   if(u.engaged){
     u.nahT+=KI_IV;
     const F=u.foeU>=0?U[u.foeU]:null;
-    if((!BD||BD.loesen)&&u.nahT>=5&&(u.pr>.2||u.strength<u.np*.65||(F&&F.def.speer&&u.nahT>=7))){u.nahT=0;loesen(u);}
+    if((!BD||BD.loesen)&&u.nahT>=5*ZK&&(u.pr>.2||u.strength<u.np*.65||(F&&F.def.speer&&u.nahT>=7*ZK))){u.nahT=0;loesen(u);}
     return;
   }
   u.nahT=0;
@@ -5379,26 +5413,28 @@ const HALT=[false,false];   // Höhenstellung aufgegeben, je Seite
 function hoeheHalten(u){
   if(!LP||LFORM!=='hoehenzug'||(LP.vs<0?0:1)!==u.side||HALT[u.side]||u.ai==='sturm')return false;
   if(schlachtZ<2)return true;
-  if(schlachtZ>150)HALT[u.side]=true;
+  if(schlachtZ>150*ZK)HALT[u.side]=true;
   else for(const w of U){if(w.side!==u.side||gone(w)||w.def.reit)continue;if(w.beschuss>0)w.bsZ=(w.bsZ||0)+.5;if(w.linie&&(w.engaged||w.strength<w.np*.85||(w.bsZ||0)>9)){HALT[u.side]=true;break;}
     for(const v of U)if(v.side!==w.side&&!gone(v)&&!v.def.reit&&!v.fern&&v.sn>0&&Math.hypot(v.cx-w.cx,v.cz-w.cz)<34){HALT[u.side]=true;break;}}
   return!HALT[u.side];
 }
 const KIS=[false,true];   // welche Seite die Computer-Führung hat (Seite 0 = Spieler; nur Tests schalten sie, kiSeiten)
-const NZ_BAJO=300;   // ab dann gehen Musketiere ohne freie Sicht im Sturm mit dem Bajonett durch einen offenen Weg (sturmKI)
+const NZ_BAJO=300*ZK;   // ab dann gehen Musketiere ohne freie Sicht im Sturm mit dem Bajonett durch einen offenen Weg (sturmKI)
 function ki(u){
-  if(NACHT&&u.side!==NACHT.von&&KIS[u.side]&&schlachtZ<18&&!u.engaged&&!(u.gen))return;   // überrascht: die Reihen stehen erst nach einer Weile
+  if(NACHT&&u.side!==NACHT.von&&KIS[u.side]&&schlachtZ<18*ZK&&!u.engaged&&!(u.gen))return;   // überrascht: die Reihen stehen erst nach einer Weile
   if(ORTE&&ORTE.ki(u))return;
   if(WA&&KIS[u.side]&&!gone(u)&&u.state!=='flieht'){if(u.gen&&u.genAlive)genFaehigKI(u);if(sturmKI(u)){if(u.fern&&u.side===WA.seite)fernKI(u);return;}}
   if(u.gen&&KIS[u.side]&&u.genAlive){genFaehigKI(u);genKI(u);return;}
   if(gone(u)||u.state==='flieht')return;
+  if(RUHIG&&!WA&&u.fern&&!u.art&&KIS[u.side]&&!u.engaged&&schlachtZ>300*ZK&&!(u.schiessT>0)&&!U.some(v=>v.side===u.side&&!gone(v)&&v.state!=='flieht'&&!v.fern&&!v.def.reit)){   // nur noch Schützen und Reiter: die Schützen gehen heran, sonst standen sich beide nur gegenüber
+    const T=naechster(u,false)||naechster(u,true);if(T&&Math.hypot(T.cx-u.cx,T.cz-u.cz)>u.fern.reich*.6){auftrag(u,T.i,false);return;}}
   if(u.fern&&fernKI(u))return;
   if(!KIS[u.side]){if(u.stance==='angreifen'&&!u.engaged&&u.atkT<0)autoZiel(u);return;}
   kiFaehig(u);
   if(u.def.reit){reitKI(u);return;}
   if(u.engaged)return;
   if(u.reserve){   // eine Einheit bleibt zurück, bis die Linie wankt oder es lange dauert
-    if(schlachtZ>(WA||HINT||PK?40:130)||U.some(v=>v.side===u.side&&!v.reserve&&!gone(v)&&!v.def.reit&&(v.state==='flieht'||v.strength<v.np*.6)))u.reserve=false;
+    if(schlachtZ>(WA||HINT||PK?40:130)*ZK||U.some(v=>v.side===u.side&&!v.reserve&&!gone(v)&&!v.def.reit&&(v.state==='flieht'||v.strength<v.np*.6)))u.reserve=false;
     else{halt(u);return;}
   }
   if(PK&&punktKI(u))return;
@@ -5544,12 +5580,13 @@ function bewegen(dt){
         if(u.ele&&u.run&&u.trumT<=0&&u.atkT>=0&&d>38&&d<95&&phase==='schlacht'){u.trumT=45;if(Math.random()<.7)trompetenEinheit(u);}   // gelegentlich vor dem Ansturm
         const an=phase==='schlacht'&&u.linie&&!WA&&!u.engaged&&u.atkT>=0&&!u.faNoRun&&!u.def.sar&&(!u.fern||!(u.mun>0))&&u.feindD<34;   // 26.12.: die letzten Schritte im Sturmlauf – jede Truppe mit Angriffsbefehl, beide Seiten gleich
         let sp=((u.run||an)&&!u.faNoRun)?u.def.run*(1-.3*u.muede):u.def.walk*(1-.12*u.muede);if(Math.abs(df)>1)sp*=.35;if(u.scheu)sp*=.82;sp*=u.faV;
+        if(u.gm){sp=Math.min(sp,u.gm.v);const rest=Math.hypot(u.destX-u.cx,u.destZ-u.cz);let weit=rest;for(const v of u.gm.L)if(v!==u&&v.gm===u.gm&&v.hasDest&&!v.engaged&&v.state!=='flieht'&&!gone(v))weit=Math.max(weit,Math.hypot(v.destX-v.cx,v.destZ-v.cz));if(weit-rest>3)sp*=Math.max(.3,1-(weit-rest-3)/10);}   // Verband: Schritt der Langsamsten, wer vorn ist, wartet
         if(u.zoeg>0){u.zoeg-=dt;sp*=.45;if(u.run)u.runT=.7;}   // der Wille zum Ansturm bleibt
         {grad(u.cx,u.cz);const sl=(_gx*dx+_gz*dz)/d;sp*=sl>0?1-Math.min(.4,sl*2.2):1+Math.min(.12,-sl);sp*=1-.3*WF(u.cx,u.cz);if(FLU)sp*=furtK(u.cx,u.cz);if(WA){sp*=wandTempo(u.cx,u.cz);if(u.wA&&u.side!==WA.seite&&!u.ele)sp=Math.min(sp,WA.towU===u?.42:!u.wA.k?(WA.ram&&!WA.nz?.8:9):1.15);}}   // Rammbock 0,8 m/s, Turm 0,42, Leiterträger 1,15 (27.12.) · bergauf langsamer, Wald bremst, Furt halbiert
         if(u.sn>0&&!u.loesen){const lag=Math.hypot(u.cx-u.mx,u.cz-u.mz);sp*=Math.max(.25,Math.min(1,1-(lag-3)/6));}   // wartet auf die Soldaten
         if(u.feuW>0){u.feuW-=dt;if(FEU.an(u.cx+dx/d*5,u.cz+dz/d*5)&&!FEU.an(u.cx,u.cz))sp=0;}
         const st=Math.min(sp*dt,d);u.cx+=dx/d*st;u.cz+=dz/d*st;u.curSpeed=st/dt;moving=true;
-        if((u.run||an)&&u.curSpeed>(an?1.2:2))u.runT=.7;
+        if((u.run||an)&&u.curSpeed>(an?1.2:2)*T_WEG)u.runT=.7;
       }
     }
     if(!moving){u.curSpeed=0;u.rueck=false;u.stX=u.cx;u.stZ=u.cz;if(u.zielF!=null){const df=wrap(u.zielF-u.f);u.f+=Math.max(-1.5*dt,Math.min(1.5*dt,df));u.blF=null;u.blT=3;if(Math.abs(df)<.03)u.zielF=null;}
@@ -5824,8 +5861,8 @@ function figuren(dt){
     if(!reit&&!u.art)versatz(i,u,st,dt);
     // Ermüdung
     let ft=sFat[i];
-    if(slope>.04&&sp>.3)ft+=Math.min(.02,slope*.05)*dt*WFATK;   // Anstieg kostet Kraft
-    if(sp>2.7)ft+=.012*WFATK*dt;else if(sp>.3)ft+=.002*WFATK*dt;else if(st===S_KAMPF)ft+=u.linie&&(u.pauseT>0||sSlot[i]>=u.br*2)?-.010*dt:.0025*WFATK*dt;else if(st===S_FORM)ft-=.012*dt;
+    if(slope>.04&&sp>.3)ft+=Math.min(.02,slope*.05)*dt*WFATK*T_WEG;   // Anstieg kostet Kraft
+    if(sp>2.7*T_WEG)ft+=.012*WFATK*dt*T_WEG;else if(sp>.3)ft+=.002*WFATK*dt*T_WEG;else if(st===S_KAMPF)ft+=(u.linie&&(u.pauseT>0||sSlot[i]>=u.br*2)?-.010*dt:.0025*WFATK*dt)/ZK;else if(st===S_FORM)ft-=.012*dt/ZK;
     sFat[i]=ft<0?0:ft>1?1:ft;
     // Abstand halten (Raster-Hash, nur Nachbarzellen)
     {
@@ -5883,14 +5920,14 @@ function schritt(dt){
     verstTick();punktTick(dt);
     kiAcc+=dt;
     if(kiAcc>=.5){kiAcc=0;if(LAU&&LAU.an)lauerTick();for(const u of U){if(LAU&&(LAU.an||u.side===1&&schlachtZ<LAU.bis))continue;if(u.side===1&&KI_IV>.5){u.kiW+=.5;if(u.kiW<KI_IV-1e-6)continue;u.kiW=0;}ki(u);}}
-    if(schlachtZ>90&&(aufT_+=dt)>4){aufT_=0;for(const s of[0,1]){if(!KIS[s]||REG||WA&&s!==angr()||U.some(u=>u.side===s&&u.state==='wartet'))continue;let m=0,n=0,g=0;for(const u of U){if(u.side===s){n+=u.np;if(!gone(u)&&u.state!=='flieht')m+=u.strength;}else if(!gone(u)&&u.state!=='flieht')g+=u.strength;}
+    if(schlachtZ>90*ZK&&(aufT_+=dt)>4){aufT_=0;for(const s of[0,1]){if(!KIS[s]||REG||WA&&s!==angr()||U.some(u=>u.side===s&&u.state==='wartet'))continue;let m=0,n=0,g=0;for(const u of U){if(u.side===s){n+=u.np;if(!gone(u)&&u.state!=='flieht')m+=u.strength;}else if(!gone(u)&&u.state!=='flieht')g+=u.strength;}
       if(m>0&&(m<n*(WA?.16:.09)&&g>m*5||!WA&&m<n*.04&&m<g||BU&&!BU.st.fin&&m<n*.22&&g>m*.6))for(const u of U)if(u.side===s&&aktiv(u)&&!u.kessel)floh(u);}}   // 27.12.: klägliche Reste des Computers geben auf, statt minutenlang ziellos vor der Mauer zu laufen
-    if(!WA&&!LAU&&stillT>45&&schlachtZ>120&&!U.some(u=>u.state==='wartet')){   // 28.12.: Eine Seite hat nur noch Geschütze, und seit 45 s kämpft oder schießt niemand: Sie zieht ab (beide: die schwächere). Gemessen: 6 von 300 Schlachten standen sonst bis zur Zeitgrenze
+    if(!WA&&!LAU&&stillT>45&&schlachtZ>120*ZK&&!U.some(u=>u.state==='wartet')){   // 28.12.: Eine Seite hat nur noch Geschütze, und seit 45 s kämpft oder schießt niemand: Sie zieht ab (beide: die schwächere). Gemessen: 6 von 300 Schlachten standen sonst bis zur Zeitgrenze
       const L=[0,1].map(sd=>U.filter(u=>u.side===sd&&aktiv(u))),m=L.map(q=>q.reduce((n,u)=>n+u.strength,0)),nur=L.map(q=>q.length>0&&q.every(u=>u.art)),sd=nur[0]&&nur[1]?(m[0]<m[1]?0:1):nur[0]?0:nur[1]?1:-1;
       if(sd>=0)for(const u of L[sd])floh(u);}
-    if(WA){if(WA.kz!==zaehler.kills){WA.kz=zaehler.kills;WA.kT=0;}else WA.kT=(WA.kT||0)+dt;}
-    if(WA&&(stillT>150||WA.kT>170)&&schlachtZ>170&&KIS[angr()]&&phase==='schlacht'){ende(angr()===1?'sieg':'niederlage');return;}   // 25.12.: führt der Computer den Sturm und kommt er zweieinhalb Minuten lang nirgends hinein, bricht er ab
-    if(OPT.limit&&schlachtZ>=OPT.limit){   // Zeitgrenze: wer deutlich mehr Soldaten auf dem Feld hat, gewinnt; sonst der Verteidiger (OPT.zeitSieg)
+    if(WA){if(WA.kz!==zaehler.kills){WA.kz=zaehler.kills;WA.kT=0;}else WA.kT=(WA.kT||0)+dt/ZK;}
+    if(WA&&(stillT>150||WA.kT>170)&&schlachtZ>170*ZK&&KIS[angr()]&&phase==='schlacht'){ende(angr()===1?'sieg':'niederlage');return;}   // 25.12.: führt der Computer den Sturm und kommt er zweieinhalb Minuten lang nirgends hinein, bricht er ab
+    if(OPT.limit&&schlachtZ>=OPT.limit*T_LIMIT){   // Zeitgrenze: wer deutlich mehr Soldaten auf dem Feld hat, gewinnt; sonst der Verteidiger (OPT.zeitSieg)
       if(BU){ende(WA.seite===0?'sieg':'niederlage');return;}   // die Burg hält
       if(ORTE){ende(ORTE.zeitende());return;}
       let m0=0,m1=0;for(const u of U){if(gone(u))continue;if(u.side===0)m0+=u.strength;else m1+=u.strength;}
@@ -6082,8 +6119,8 @@ function ringSetzen(m,cx,cz,rot,sx,sz,dy){
 const ZM=(()=>{let L=null;const N=16,netz=(P)=>{const g=new THREE.BufferGeometry(),v=[],ix=[];for(const[x0,z0,x1,z1,b,n]of P){const l=Math.hypot(x1-x0,z1-z0)||1,ox=-(z1-z0)/l*b,oz=(x1-x0)/l*b;for(let k=0;k<n;k++){const a=k/n,c=(k+1)/n,o=v.length/3;for(const[q,s]of[[a,-1],[a,1],[c,1],[c,-1]])v.push(x0+(x1-x0)*q+ox*s,0,z0+(z1-z0)*q+oz*s);ix.push(o,o+1,o+2,o,o+2,o+3);}}g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setIndex(ix);return g;};
   const spur=netz(Array.from({length:22},(_,k)=>[0,k/22,0,(k+.55)/22,1,1])),pf=netz([[-.34,1.16,0,1.75,.05,3],[.34,1.16,0,1.75,.05,3]]);
   const bau=()=>{L=[];for(let k=0;k<N;k++){const o={};o.k=ringBauen(0xffd98a,.9,netz([[-1,-1,1,-1,.022,10],[-1,1,1,1,.022,10],[-1,-1,-1,1,.022,5],[1,-1,1,1,.022,5]]));o.p=ringBauen(0xffd98a,.9,pf);o.s=ringBauen(0xffd98a,.6,spur);for(const q in o){o[q].visible=false;scene.add(o[q]);}L.push(o);}};
-  return{frame(t){if(!L)bau();const W=REG||phase!=='schlacht'?[]:U.filter(u=>u.side===0&&u.hasDest&&!gone(u)&&u.state!=='flieht'&&u.state!=='wartet'&&!u.rueck&&!u.wehr).slice(0,N);
-    L.forEach((o,k)=>{const u=W[k];if(!u){for(const q of['k','p','s'])o[q].visible=false;return;}const an=selM.has(u.i)||sel===u.i,T=u.atkT>=0?U[u.atkT]:null,x=T?T.cx:u.destX,z=T?T.cz:u.destZ,l=Math.hypot(x-u.cx,z-u.cz),c=T?0xff6a3c:0xffd98a,op=(an?.88:.30)*Math.min(1,l/6);o.k.visible=o.p.visible=!T;o.s.visible=l>5;for(const q of['k','p','s']){o[q].material.color.setHex(c);o[q].material.opacity=q==='s'?op*.62:op;}
+  return{frame(t){if(!L)bau();const W=REG||phase!=='schlacht'?[]:U.filter(u=>u.side===0&&(u.hasDest||pausiert&&(u.fBef>=0||u.zielF!=null&&Math.abs(wrap(u.zielF-u.f))>.05))&&!gone(u)&&u.state!=='flieht'&&u.state!=='wartet'&&!u.rueck&&!u.wehr).slice(0,N);
+    L.forEach((o,k)=>{const u=W[k];if(!u){for(const q of['k','p','s'])o[q].visible=false;return;}const an=selM.has(u.i)||sel===u.i,T=u.atkT>=0?U[u.atkT]:pausiert&&u.fBef>=0?U[u.fBef]:null,x=T?T.cx:u.hasDest?u.destX:u.cx,z=T?T.cz:u.hasDest?u.destZ:u.cz,l=Math.hypot(x-u.cx,z-u.cz),c=T?0xff6a3c:0xffd98a,op=(an?.88:.30)*(pausiert?1:Math.min(1,l/6));o.k.visible=o.p.visible=!T;o.s.visible=l>5;for(const q of['k','p','s']){o[q].material.color.setHex(c);o[q].material.opacity=q==='s'?op*.62:op;}
       const w=Math.atan2(x-u.cx,z-u.cz),f=u.zielF!=null?u.zielF:w;if(!T&&(o.x!==x||o.z!==z||o.f!==f||o.u!==u)){o.x=x;o.z=z;o.f=f;o.u=u;ringSetzen(o.k,x,z,f,u.rx,u.rz,.40);ringSetzen(o.p,x,z,f,Math.min(u.rx,u.rz*1.4),u.rz,.42);}
       if(o.s.visible)ringSetzen(o.s,u.cx,u.cz,w,.26,Math.max(1,l-(T?T.rz+1:u.rz)),.36);});},
     weg(){if(L)for(const o of L)for(const q of['k','p','s']){scene.remove(o[q]);o[q].geometry.dispose();o[q].material.dispose();}L=null;}};})();
@@ -6341,7 +6378,7 @@ lis(cv,'pointerdown',e=>{
     gest={mode:'tipp',x0:e.clientX,y0:e.clientY,t0:e.timeStamp||performance.now(),bewegt:false,u:null,P:[[e.clientX,e.clientY]],cam:[ziel.x,ziel.z]};{const g=gest;setTimeout(()=>{if(gest===g&&g.mode==='tipp'&&!g.bewegt&&zeiger.size===1&&phase!=='aufstellung'){g.mode='kreis';KREIS.punkt(g.x0,g.y0);}},HALTEN);}
     if(e.pointerType==='mouse'&&e.button===2)gest.mode='dreh';
     else if(phase==='aufstellung'&&bodenAn(e.clientX,e.clientY,_g)){
-      const u=einheitBei(_g.x,_g.z,7,0);if(u){gest.mode='ziehen';gest.u=u;select(u.i);}
+      const u=einheitBei(_g.x,_g.z,7,0);if(u){gest.mode='ziehen';gest.u=u;gest.war=selM.size>1&&selM.has(u.i);if(gest.war)sel=u.i;else select(u.i);gest.V=versatz_(selListe(),u);}
     }
   }else if(zeiger.size===2){KREIS.weg();
     const [a,b]=[...zeiger.values()];
@@ -6363,7 +6400,7 @@ lis(cv,'pointermove',e=>{
   if(gest.P&&gest.mode!=='ziehen'&&gest.mode!=='dreh'){gest.P.push([e.clientX,e.clientY]);
     if(gest.mode==='kreis'){KREIS.zeigen(gest.P);return;}}
   if(gest.mode==='ziehen'){
-    if(bodenAn(e.clientX,e.clientY,_g)){platziere(gest.u,_g.x,_g.z);hilfeGetan(2);}
+    if(bodenAn(e.clientX,e.clientY,_g)){verbandStellen(gest.V,_g.x,_g.z);ordnungZu();hilfeGetan(2);}
   }else if(gest.mode==='dreh'){
     az-=(e.clientX-px)*.006;el+=(e.clientY-py)*.004;hilfeGetan(4);camSetzen();
   }else{   // Gelände schieben: Bodenpunkt bleibt unter dem Finger
@@ -6374,6 +6411,7 @@ lis(cv,'pointermove',e=>{
 function zeigerEnde(e){
   const p=zeiger.get(e.pointerId);zeiger.delete(e.pointerId);if(!p||!gest)return;
   if(e.type==='pointerup'&&gest.mode==='tipp'&&!gest.bewegt&&zeiger.size===0&&performance.now()-gest.t0<600)tippen(e.clientX,e.clientY);
+  if(e.type==='pointerup'&&gest.mode==='ziehen'&&!gest.bewegt&&gest.war&&zeiger.size===0){select(gest.u.i);}
   if(gest.mode==='kreis'&&zeiger.size===0){KREIS.weg();if(e.type==='pointerup'&&gest.P.length<4)tippen(e.clientX,e.clientY);else if(e.type==='pointerup'){const F=frontPlan(gest.P);if(F){frontBefehl(F,laufAn);hinweis(F.G.length===1?F.G[0].u.name+' stellt sich auf':'Front wird aufgestellt');gest=null;return;}const n=KREIS.waehlen(gest.P);hinweis(n?n+(n===1?' Einheit gewählt':' Einheiten gewählt'):'Keine Truppen im Kreis');}}
   if(zeiger.size===0)gest=null;else if(zeiger.size===1&&gest.mode==='zwei'){gest={mode:'schieben',bewegt:true,x0:0,y0:0,t0:0};}
 }
@@ -6381,7 +6419,7 @@ lis(cv,'pointerup',zeigerEnde);lis(cv,'pointercancel',zeigerEnde);
 for(const[z,n]of[[document,'visibilitychange'],[window,'blur']])lis(z,n,()=>{if(zeiger.size){zeiger.clear();gest=null;KREIS.weg();}});
 lis(cv,'wheel',e=>{dist*=1+Math.sign(e.deltaY)*.1;camSetzen();e.preventDefault();},{passive:false});
 ['gesturestart','gesturechange'].forEach(t=>lis(document,t,e=>e.preventDefault()));
-lis(document,'touchmove',e=>{if(!(e.target.closest&&e.target.closest('#tonkarte,#fenster,#ende')))e.preventDefault();},{passive:false});
+lis(document,'touchmove',e=>{if(!(e.target.closest&&e.target.closest('#tonkarte,#fenster,#ende,#ordn')))e.preventDefault();},{passive:false});
 
 function setzSofort(u){   // 27.12. (Moritz): In der Aufstellung steht die Truppe sofort am neuen Platz, niemand läuft
   if(u.wehr||u.state==='wartet')return;let x=0,z=0,n=0;for(let s=0;s<PRO;s++){const id=u.occ[s];if(id<0||id==null)continue;slotPos(u,s,id);sX[id]=_tx;sZ[id]=_tz;sR[id]=u.f;sVX[id]=sVZ[id]=0;sWY[id]=0;x+=_tx;z+=_tz;n++;}
@@ -6391,6 +6429,11 @@ function vorStellen(u,q,k){   // vor der Schlacht: Einheit mit Rammbock, Leitern
   if(q.offen||q.bas||q.k&&(u.def.reit||u.ele)&&!u.art||q.k&&!u.art&&!u.fern&&!WA.lad)return false;
   const F=u.def.fern,d=-(u.art?Math.max(45,Math.min(95,F?F.reich*.42:60)):u.fern?Math.max(36,Math.min(44,F.reich*.45)):26),l=k?(k%2?1:-1)*((k+1)>>1)*15:0;
   platziere(u,qx(q,d,l),qz(q,d,l));u.f=Math.atan2(q.x-u.cx,qz(q,0)-u.cz);u.vorQ=q;setzSofort(u);return true;}
+const versatz_=(L,u)=>(L.includes(u)?L:[u]).map(v=>({u:v,x:v.cx-u.cx,z:v.cz-u.cz}));
+function verbandStellen(V,x,z){   // gewählte Einheiten gemeinsam setzen, die Abstände bleiben auch am Rand
+  let x0=0,x1=0,z0=0,z1=0;for(const q of V){x0=Math.min(x0,q.x);x1=Math.max(x1,q.x);z0=Math.min(z0,q.z);z1=Math.max(z1,q.z);}
+  if(V.length>1){x=Math.max(-FELD_X+8-x0,Math.min(FELD_X-8-x1,x));z=Math.max(-FELD_Z+8-z0,Math.min(-20-z1,z));}
+  for(const q of V)platziere(q.u,x+q.x,z+q.z);}
 function platziere(u,x,z){platziere_(u,x,z);u.vorQ=null;setzSofort(u);}
 function platziere_(u,x,z){   // Aufstellung
   u.cx=Math.max(-FELD_X+8,Math.min(FELD_X-8,x));u.cz=Math.max(-FELD_Z+8,Math.min(-20,z));
@@ -6402,6 +6445,7 @@ function platziere_(u,x,z){   // Aufstellung
 }
 let RICHT=false;   // „Drehen“ (26.12.2026): der nächste Tipp setzt die Blickrichtung; sie bleibt, bis ein neuer Befehl kommt
 function richten(x,z){const L=selListe();RICHT=false;if(!L.length)return;for(const u of L){if(u.wehr||gone(u)||u.state==='flieht')continue;const o=u.hasDest&&u.atkT<0?[u.destX,u.destZ]:[u.cx,u.cz],f=Math.atan2(x-o[0],z-o[1]);u.festF=f;if(phase==='aufstellung'){u.f=f;setzSofort(u);}else u.zielF=f;}hinweis(L.length>1?L.length+' Einheiten drehen sich':L[0].name+' dreht sich');uiAktualisieren();}
+function zeichenBei(px,py){for(let i=0;i<U.length;i++){const b=BN[i];if(!b||!b.vis||U[i].grp==null||!b.gz.classList.contains('an'))continue;const r=b.gz.getBoundingClientRect();if(Math.hypot(px-(r.left+r.width/2),py-(r.top+r.height/2))<18)return U[i];}return null;}
 function tippen(px,py){
   if(!bodenAn(px,py,_g))return;
   if(RICHT){richten(_g.x,_g.z);return;}
@@ -6413,24 +6457,25 @@ function tippen(px,py){
   if(WA&&phase==='aufstellung'&&sel>=0&&angr()===0){const q=wandAn(px,py);if(q&&!q.bas){let n=0;const L=selListe();L.forEach((u,k)=>{let z=q;if(k&&q.k&&!u.art)z=RI?WA.L[((WA.L.indexOf(q)+(k%2?1:-1)*((k+1)>>1))%WA.L.length+WA.L.length)%WA.L.length]:WA.L[Math.max(0,Math.min(6,q.k+3+(k%2?1:-1)*((k+1)>>1)))];if(z.bas||!z.k)z=q;if(vorStellen(u,z,z===q?k:0))n++;});
     if(n){const u=U[sel];hinweis(u.art?'Die Geschütze stehen bereit.':u.fern?'Die Schützen stehen in Schussweite.':!q.k?(WA.ram&&!WA.nz?'Der Rammbock steht vor dem Tor.':'Der Trupp steht vor dem Tor.'):'Die Leitern liegen bereit.');uiAktualisieren();}
     else hinweis(U[sel].def.reit?'Reiter brauchen ein offenes Tor oder eine Bresche.':'Dafür fehlen Sturmleitern. Wähle das Tor.');return;}}
+  const zg=(phase==='aufstellung'||phase==='schlacht')&&zeichenBei(px,py);if(zg){gruppeWaehlen(zg.grp);return;}   // Tipp auf das Gruppenzeichen an der Standarte: ganze Gruppe
   const u=einheitBei(_g.x,_g.z,7);
   if(phase==='aufstellung'){
     if(u&&u.side===0)select(u.i);
-    else if(sel>=0&&!u){platziere(U[sel],_g.x,_g.z);hilfeGetan(2);}
+    else if(sel>=0&&!u){verbandStellen(versatz_(selListe(),U[sel]),_g.x,_g.z);hilfeGetan(2);}
     return;
   }
   if(phase!=='schlacht')return;
   if(u&&u.side===0){select(u.i);return;}
   if(sel<0||U[sel].state==='flieht'||gone(U[sel]))return;
   hilfeGetan(2);
-  if(u&&u.side===1){for(const a of selListe())angriff(a.i,u.i);return;}
+  if(u&&u.side===1){gruppenAngriff(u.i);return;}
   letzterTipp.boden=true;
   gruppenBefehl(_g.x,_g.z,dop||laufAn);
 }
 function select(i,add){   // add (langer Druck auf eine zweite Karte): zur Auswahl hinzufügen / entfernen
   if(i>=0&&U[i]&&U[i].state==='wartet')return;
   if(add&&i>=0&&sel>=0){if(selM.has(i)){selM.delete(i);if(sel===i)sel=selM.size?[...selM][0]:-1;}else{selM.add(i);sel=i;}}
-  else{selM.clear();if(i>=0)selM.add(i);sel=i;}
+  else{const M=i>=0?gruppeFuerTipp(i):null;selM.clear();if(M)for(const u of M)selM.add(u.i);else if(i>=0)selM.add(i);sel=i;}   // 28.12.: erster Tipp die ganze Gruppe, zweiter die einzelne Einheit
   if(i>=0)hilfeGetan(1);
   uiAuswahl();
 }
@@ -6450,10 +6495,47 @@ function frontBefehl(F,laufen){for(const g of F.G){const u=g.u;setBreite(u,g.w);
 function gruppenBefehl(x,z,laufen){   // mehrere gewählte Einheiten: nebeneinander an das Ziel
   const L=selListe();if(!L.length)return;
   if(L.length===1){befehl(L[0].i,x,z,laufen);return;}
+  if(imVerband(L)){marschOrdnung(L,x,z,laufen);return;}
   let cx=0,cz=0;for(const u of L){cx+=u.cx;cz+=u.cz;}cx/=L.length;cz/=L.length;
   let dx=x-cx,dz=z-cz;const l=Math.hypot(dx,dz)||1;dx/=l;dz/=l;const px=-dz,pz=dx;
   L.sort((p,q)=>((p.cx-cx)*px+(p.cz-cz)*pz)-((q.cx-cx)*px+(q.cz-cz)*pz));
   L.forEach((u,k)=>{const o=(k-(L.length-1)/2)*16;befehl(u.i,x+px*o,z+pz*o,laufen);});
+}
+
+/* ---- Gruppen (28.12., Moritz: „Ich kann keine Truppen gruppieren“): höchstens vier feste Gruppen (u.grp 0–3) der Spielerseite. Ein Tipp wählt die Gruppe, ein zweiter die einzelne Einheit.
+   Marsch in Ordnung: Die Abstände bleiben, alle gehen im Schritt der Langsamsten (Geschütze folgen für sich, Fliehende zählen nicht). Nichts davon handelt ohne Befehl. ---- */
+const GR_N=4;
+const grFrei=u=>u.side===0&&!gone(u)&&u.state!=='flieht';
+const mitglieder=g=>U.filter(u=>u.grp===g&&grFrei(u));
+function gruppeFuerTipp(i){const u=U[i];if(!u||u.side!==0||u.grp==null||!grFrei(u))return null;const M=mitglieder(u.grp);if(M.length<2)return null;return selM.size===M.length&&M.every(v=>selM.has(v.i))?null:M;}
+function gruppeWaehlen(g,i){const M=g==null?[]:mitglieder(g);if(M.length<2){select(i);return;}selM.clear();for(const u of M)selM.add(u.i);sel=M.some(u=>u.i===i)?i:M[0].i;hilfeGetan(1);uiAuswahl();}
+function gruppeKnopf(){   // 'bilden' | 'loesen' | null
+  const L=selListe().filter(grFrei);if(L.length<2)return null;const g=L[0].grp;
+  if(g!=null&&L.every(u=>u.grp===g)&&mitglieder(g).length===L.length)return'loesen';
+  for(let k=0;k<GR_N;k++)if(mitglieder(k).filter(u=>!selM.has(u.i)).length<2)return'bilden';
+  return null;}
+function gruppenRest(){for(let k=0;k<GR_N;k++){const M=mitglieder(k);if(M.length===1)M[0].grp=null;}}
+function gruppeBilden(){
+  const L=selListe().filter(grFrei);if(L.length<2)return false;
+  let g=-1;for(let k=0;k<GR_N&&g<0;k++)if(mitglieder(k).filter(u=>!selM.has(u.i)).length<2)g=k;if(g<0)return false;
+  for(const u of U)if(u.side===0&&u.grp===g)u.grp=null;for(const u of L){u.grp=g;u.gm=null;}gruppenRest();hinweis(L.length+' Einheiten bilden die Gruppe '+['I','II','III','IV'][g]);return true;}
+function gruppeLoesen(){const L=selListe();for(const u of L){u.grp=null;u.gm=null;}gruppenRest();hinweis('Gruppe aufgelöst');}
+const imVerband=L=>L.some(u=>u.grp!=null&&L.some(v=>v!==u&&v.grp===u.grp));
+function marschOrdnung(L,x,z,laufen){
+  const fuss=L.filter(u=>!u.art),M=fuss.length?fuss:L;
+  let mx=0,mz=0,fs=0,fc=0;for(const u of M){mx+=u.cx;mz+=u.cz;fs+=Math.sin(u.f);fc+=Math.cos(u.f);}mx/=M.length;mz/=M.length;
+  const f0=Math.atan2(fs,fc),h=Math.atan2(x-mx,z-mz),d=wrap(h-f0),rot=Math.hypot(x-mx,z-mz)>25&&Math.abs(d)<1.75?d:0,c=Math.cos(rot),s=Math.sin(rot);   // die Front schwenkt in die Marschrichtung; zurück oder ein kurzes Stück: ohne Schwenk
+  const tempo=Math.min(...M.map(u=>(laufen&&!u.faNoRun?u.def.run:u.def.walk)*u.faV)),gm={L:M,v:tempo};
+  for(const u of L){const ox=u.cx-mx,oz=u.cz-mz;if(!befehl(u.i,x+ox*c+oz*s,z-ox*s+oz*c,laufen))continue;u.zielF=wrap(f0+rot);if(M.includes(u))u.gm=gm;}
+}
+function gruppenAngriff(t){   // Verband greift an: jede Einheit nimmt den Gegner, der ihr gegenübersteht (im Umkreis von 40 m um den angetippten); Schützen und Geschütze halten auf den angetippten
+  const L=selListe(),T=U[t];if(!imVerband(L)||!T){for(const a of L)angriff(a.i,t);return;}
+  const nah=L.filter(u=>!(u.fern&&u.mun>0)&&!u.art);for(const u of L)if(!nah.includes(u))angriff(u.i,t);
+  if(!nah.length)return;
+  let cx=0,cz=0;for(const u of nah){cx+=u.cx;cz+=u.cz;}cx/=nah.length;cz/=nah.length;const l=Math.hypot(T.cx-cx,T.cz-cz)||1,px=-(T.cz-cz)/l,pz=(T.cx-cx)/l,quer=v=>v.cx*px+v.cz*pz;
+  let Z=U.filter(v=>v.side!==0&&!gone(v)&&v.state!=='flieht'&&!v.vers&&Math.hypot(v.cx-T.cx,v.cz-T.cz)<40);if(!Z.includes(T))Z=[T];
+  Z.sort((a,b)=>Math.hypot(a.cx-T.cx,a.cz-T.cz)-Math.hypot(b.cx-T.cx,b.cz-T.cz));Z=Z.slice(0,nah.length).sort((a,b)=>quer(a)-quer(b));
+  nah.sort((a,b)=>quer(a)-quer(b)).forEach((u,k)=>angriff(u.i,Z[Math.floor(k*Z.length/nah.length)].i));
 }
 
 /* ---- Sturm (22.12.): Befehle gegen Tor und Mauer, Schaden, Steine von der Mauer, Führung beider Seiten ---- */
@@ -6487,7 +6569,7 @@ function wandSchaden(q,n){if(q.offen)return;q.hp-=n;if(q.hp<=0){wandOffen(q);mau
 function sturmTick(dt){
   if(BU){BU.sturmTick(dt);return;}
   const ab=U.filter(v=>v.side===WA.seite&&!gone(v)&&v.state!=='flieht'&&!v.def.reit&&v.sn>0&&(v.wehr||wandInnen(v.cz,v.cx))&&wandD(v.cz,v.cx)<18);
-  festungTick(dt,ab.length?ab:U.filter(v=>v.side===WA.seite&&!gone(v)&&v.state!=='flieht'&&wandInnen(v.cz,v.cx)));
+  festungTick(dt/ZK,ab.length?ab:U.filter(v=>v.side===WA.seite&&!gone(v)&&v.state!=='flieht'&&wandInnen(v.cz,v.cx)));
   for(const u of U){if(u.side!==angr())continue;if(gone(u)||u.state==='flieht'){u.wA=null;if(WA.towU===u)WA.towU=null;continue;}
     if(u.wZ&&(u.wZ.offen||u.mun<=0))u.wZ=null;
     const d=wandD(u.cz,u.cx);
@@ -6500,7 +6582,7 @@ function sturmTick(dt){
     if(!q.k){wandSchaden(q,(u.ele?6.5:WA.nz?3.4:WA.ram?4.4:1.7)*(WA.fest.graben==='wasser'?.75:1)*n*(1+(u.anfT>0?.2:0))*dt);if(Math.random()<dt*(WA.ram||u.ele?.8:2)){ereignis(WA.ram||u.ele?'ramme':'schild',qx(q,-2),qz(q,-2));staub(qx(q,-2.4),qz(q,-2.4),2,.8,.35);}}
     else if(tw){if(u.wT>8){wandLeiter(q,true);hinweis(u.side===0?'Der Belagerungsturm steht an der Mauer!':'Der Feind hat einen Belagerungsturm an der Mauer!');}}
     else{const ob=ab.some(v=>Math.hypot(v.cx-q.x,v.cz-qz(q,0))<(RI?14:14)&&wandD(v.cz,v.cx)<9);   // v420: Aufrichten dauert, und wer oben steht, stößt die Leitern wieder um
-      if(ob&&u.wT>12&&Math.random()<dt*.028){u.wT=6;u.morale-=2.5;for(let k=0;k<3;k++){const id=u.occ[(Math.random()*Math.min(u.np,u.br*2))|0];if(id>=0&&sSt[id]<=S_KAMPF){sHP[id]-=1.6;if(sHP[id]<=0)sterbeDir(id,0,WA.s,ab[0],1);}}staub(qx(q,-4),qz(q,-4),8,1.8,.5);ereignis('leiter',qx(q,-3),qz(q,-3));hinweis(u.side===0?'Sie stoßen die Leitern um!':'Eure Männer stoßen die Leitern um!');}
+      if(ob&&u.wT>12*ZK&&Math.random()<dt*.028/ZK){u.wT=6;u.morale-=2.5;for(let k=0;k<3;k++){const id=u.occ[(Math.random()*Math.min(u.np,u.br*2))|0];if(id>=0&&sSt[id]<=S_KAMPF){sHP[id]-=1.6;if(sHP[id]<=0)sterbeDir(id,0,WA.s,ab[0],1);}}staub(qx(q,-4),qz(q,-4),8,1.8,.5);ereignis('leiter',qx(q,-3),qz(q,-3));hinweis(u.side===0?'Sie stoßen die Leitern um!':'Eure Männer stoßen die Leitern um!');}
       else if(u.wT>(WA.fest.wall==='hoch'?48:36)){wandLeiter(q);hinweis(u.side===0?'Die Leitern stehen!':'Der Feind legt Leitern an!');}}
     if(Math.random()<dt*7){const id=u.occ[(Math.random()*Math.min(u.np,u.br))|0];if(id>=0&&sSt[id]===S_FORM&&sAct[id]===A_NIX&&!q.k&&!u.ele){const t=setClip(id,C.schlag_a,sJit[id],true);sAct[id]=A_REAKT;sActT[id]=t;sFace[id]=-1;sKX[id]=sKZ[id]=0;}}}
 }
@@ -6514,8 +6596,8 @@ function sturmKI(u){   // Führung im Sturm; true = Einheit ist versorgt, false 
     if(u.art){if(!u.wZ&&u.mun>0&&(!frei||u.sperrT>15))sturmBefehl(u.i,WA.L.filter(q=>!q.bas).reduce((b,q)=>q.hp/q.max+Math.hypot(q.x-u.cx,qz(q,0)-u.cz)*.004<b.hp/b.max+Math.hypot(b.x-u.cx,qz(b,0)-u.cz)*.004?q:b,torL()));return!!u.wZ||frei;}
     if(u.fern&&u.mun>0&&!u.bajo&&auf&&u.fern.typ==='kugel'&&(u.sperrT>12&&schlachtZ>NZ_BAJO||stillT>25)){u.bajo=true;u.hasDest=false;}   // 28.12.: Mauern und Häuser sperren die Sicht, ein Weg ist offen – die Musketiere gehen mit dem Bajonett hinein
     if(u.fern&&u.mun>0&&!u.bajo){if(wandD(u.cz,u.cx)<-(u.fern.reich*.5+4)&&!u.hasDest){const d_=-Math.max(9,Math.min(34,u.fern.reich*.45));if(RI){RI.pos(_wgs,d_);u.destX=_wgx;u.destZ=_wgz;}else{u.destX=Math.max(-44,Math.min(44,u.cx));u.destZ=wandZ(d_);}u.hasDest=true;u.atkT=-1;u.run=false;}return true;}
-    if(u.def.reit){if(frei)return false;if(schlachtZ>170&&!U.some(v=>v.wA===torL()&&!gone(v)))return sturmBefehl(u.i,torL());if(u.wA)return true;if(!u.hasDest&&wandD(u.cz,u.cx)>-40){u.destX=u.startX;u.destZ=u.startZ;u.hasDest=true;}else if(!u.hasDest)halt(u);return true;}
-    if(u.gen&&schlachtZ<120&&!frei){halt(u);return true;}
+    if(u.def.reit){if(frei)return false;if(schlachtZ>170*ZK&&!U.some(v=>v.wA===torL()&&!gone(v)))return sturmBefehl(u.i,torL());if(u.wA)return true;if(!u.hasDest&&wandD(u.cz,u.cx)>-40){u.destX=u.startX;u.destZ=u.startZ;u.hasDest=true;}else if(!u.hasDest)halt(u);return true;}
+    if(u.gen&&schlachtZ<120*ZK&&!frei){halt(u);return true;}
     if(u.wA){if(!u.hasDest&&(Math.abs(dS(wandS(u.cx,u.cz),qs(u.wA)))>4||wandD(u.cz,u.cx)<-8.5))sturmBefehl(u.i,u.wA);return true;}
     if(u.engaged)return false;
     if(schlachtZ<6&&U.some(v=>v.side===u.side&&v.art&&v.mun>0)&&!auf){halt(u);return true;}
@@ -6529,7 +6611,7 @@ function sturmKI(u){   // Führung im Sturm; true = Einheit ist versorgt, false 
   // Verteidiger: hinter bedrohten Abschnitten und Öffnungen stehen, Eingedrungene angreifen
   if(u.fern&&u.mun>0)return false;if(!innen)return false;
   let e=null,ed=1e9;for(const v of U){if(v.side===u.side||gone(v)||v.sn<=0||v.vers)continue;const dd=wandD(v.mz,v.mx);if(dd<-1.5)continue;const q=Math.hypot(v.mx-u.cx,v.mz-u.cz);if(q<ed){ed=q;e=v;}}
-  if(e&&(ed<(u.def.reit?70:42)||schlachtZ>260)){auftrag(u,e.i,ed<26||u.def.reit);return true;}
+  if(e&&(ed<(u.def.reit?70:42)||schlachtZ>260*ZK)){auftrag(u,e.i,ed<26||u.def.reit);return true;}
   if(u.engaged)return true;if(u.def.reit||u.gen){if(u.atkT>=0)halt(u);return true;}
   const L=U.filter(v=>v.side===u.side&&!v.fern&&!v.gen&&!v.def.reit&&!v.art&&aktiv(v)),k=Math.max(0,L.indexOf(u));
   if(PK&&!PK.fertig&&L.length>=3&&k===L.length-1){if(Math.hypot(u.cx-PK.x,u.cz-PK.z)>PK.r*.7&&!u.hasDest)befehl(u.i,PK.x,PK.z-WA.s*(RI?0:6),false);return true;}
@@ -6684,7 +6766,7 @@ if(BU){(()=>{
       const w0=ob.find(v=>Math.hypot(v.cx-q.x,v.cz-q.z)<20);
       if(w0){u.stT=(u.stT||0)-dt;if(u.stT<=0){u.stT=1.5+Math.random()*1.2;for(let t=0;t<6;t++){const id=u.occ[(Math.random()*u.np)|0];if(id<0||sSt[id]>S_KAMPF)continue;if(u.fa==='schildkroete'&&Math.random()<.7)break;sHP[id]-=.9;spritzer(sX[id],sZ[id],0,-WA.s,3);ereignis('treffer_fern',sX[id],sZ[id]);u.morale-=.35;if(sHP[id]<=0)sterbeDir(id,0,WA.s,w0,1);break;}}}
       if(!q.k){wandSchaden(q,(u.ele?5.5:WA.ram?3.1:1.15)*m*(1+(u.anfT>0?.2:0))*dt);if(Math.random()<dt*(WA.ram||u.ele?.8:2)){ereignis(WA.ram||u.ele?'ramme':'schild',qx(q,-3),qz(q,-3));staub(qx(q,-3.4),qz(q,-3.4),2,.8,.35);}}
-      else{if(w0&&!w0.wehr&&u.wT>7&&Math.random()<dt*.045){u.wT=2;u.morale-=2.5;for(let t=0;t<3;t++){const id=u.occ[(Math.random()*Math.min(u.np,u.br*2))|0];if(id>=0&&sSt[id]<=S_KAMPF){sHP[id]-=1.6;if(sHP[id]<=0)sterbeDir(id,0,WA.s,w0,1);}}staub(qx(q,-4),qz(q,-4),8,1.8,.5);ereignis('leiter',qx(q,-3),qz(q,-3));hinweis(u.side===0?'Sie stoßen die Leitern um!':'Eure Männer stoßen die Leitern um!');}
+      else{if(w0&&!w0.wehr&&u.wT>7*ZK&&Math.random()<dt*.045/ZK){u.wT=2;u.morale-=2.5;for(let t=0;t<3;t++){const id=u.occ[(Math.random()*Math.min(u.np,u.br*2))|0];if(id>=0&&sSt[id]<=S_KAMPF){sHP[id]-=1.6;if(sHP[id]<=0)sterbeDir(id,0,WA.s,w0,1);}}staub(qx(q,-4),qz(q,-4),8,1.8,.5);ereignis('leiter',qx(q,-3),qz(q,-3));hinweis(u.side===0?'Sie stoßen die Leitern um!':'Eure Männer stoßen die Leitern um!');}
         else if(u.wT>(q.ring?15:24)){wandLeiter(q);hinweis(u.side===0?'Die Leitern stehen!':'Der Feind legt Leitern an!');}}
       if(Math.random()<dt*7){const id=u.occ[(Math.random()*Math.min(u.np,u.br))|0];if(id>=0&&sSt[id]===S_FORM&&sAct[id]===A_NIX&&!q.k&&!u.ele){const t=setClip(id,C.schlag_a,sJit[id],true);sAct[id]=A_REAKT;sActT[id]=t;sFace[id]=-1;sKX[id]=sKZ[id]=0;}}}};
   /* ---- Antippen: Sehstrahl gegen Torhäuser, Sturmstellen und (Verteidiger) Mauerstücke ---- */
@@ -6698,7 +6780,7 @@ function befehl(i,x,z,laufen){
   if(LAU&&LAU.an&&laufen&&U[i]&&U[i].side===0)zuschlagen();
   const u=U[i];if(!u||gone(u)||u.state==='flieht')return false;
   if(WA){u.wA=u.wZ=u.wehrZ=null;wehrAb(u);if(WA.towU===u)WA.towU=null;wandPush(x,z,3.5,BU?BU.v(u):true);x=_hx;z=_hz;if(BU&&BU.voll(u,x,z)&&!KIS[u.side]){if(u.side===0)hinweis('Im Hof ist nur Platz für zwei Einheiten.');if(u.side!==WA.seite){const p=BU.wartePlatz(u);x=p[0];z=p[1];}}}
-  u.zielF=null;u.festF=null;u.atkT=-1;u.fBef=-1;u.rueck=false;u.zurueck=false;u.loesen=false;u.destX=Math.max(-FELD_X,Math.min(FELD_X,x));u.destZ=Math.max(-FELD_Z,Math.min(FELD_Z,z));
+  u.gm=null;u.zielF=null;u.festF=null;u.atkT=-1;u.fBef=-1;u.rueck=false;u.zurueck=false;u.loesen=false;u.destX=Math.max(-FELD_X,Math.min(FELD_X,x));u.destZ=Math.max(-FELD_Z,Math.min(FELD_Z,z));
   if(HN){hindPush(u.destX,u.destZ,3.5);u.destX=_hx;u.destZ=_hz;}   // Ziele in Felsen und Häusern auf den Rand verschieben
   if(FLU){flussPush(u.destX,u.destZ,3.5);u.destZ=_hz;}              // Ziele im Tiefwasser ans Ufer
   u.hasDest=true;u.run=!!laufen&&!u.faNoRun;
@@ -6773,17 +6855,18 @@ function uiBauen(){
   U.forEach(u=>{
     const K=u.def,i=u.i;
     const b=document.createElement('div');b.className='bnr s'+u.side;
-    b.innerHTML='<svg class="bs" viewBox="0 0 44 52"><path d="M3 3h38v25c0 12-10 18-19 22C13 46 3 40 3 28z"/><g class="sym"><use href="#sy-'+K.sym+'" x="9" y="7" width="26" height="26"/></g></svg><div class="bb"><i></i></div><em></em>';
-    bn.appendChild(b);BN[i]={el:b,bar:b.querySelector('.bb i'),vis:false,tf:'',op:-1,em:b.querySelector('em'),zx:0,zy:0,ox:0,oy:0};
+    b.innerHTML='<svg class="bs" viewBox="0 0 44 52"><path d="M3 3h38v25c0 12-10 18-19 22C13 46 3 40 3 28z"/><g class="sym"><use href="#sy-'+K.sym+'" x="9" y="7" width="26" height="26"/></g></svg><div class="bb"><i></i></div><em></em><u class="gz"><svg viewBox="0 0 32 32"><use href="#gz0"/></svg></u>';
+    bn.appendChild(b);BN[i]={el:b,bar:b.querySelector('.bb i'),vis:false,tf:'',op:-1,em:b.querySelector('em'),gz:b.querySelector('.gz'),gu:b.querySelector('.gz use'),zx:0,zy:0,ox:0,oy:0};
     if(u.side===0){
       const d=document.createElement('div');d.className='karte';
-      d.innerHTML=bildHTML(K,0)+'<button class="info" aria-label="Einzelheiten"><span>i</span></button><div class="ring"><i></i></div><div class="mk">✓</div><div class="zst"><svg><use href="#zs-steht"/></svg><span></span></div>'
+      d.innerHTML=bildHTML(K,0)+'<button class="info" aria-label="Einzelheiten"><span>i</span></button><div class="ring"><i></i></div><div class="mk">✓</div><div class="gz"><svg viewBox="0 0 32 32"><use href="#gz0"/></svg></div><div class="zst"><svg><use href="#zs-steht"/></svg><span></span></div>'
         +'<div class="band"><div class="n"></div><div class="stz"><div class="zbar"><i></i></div><b></b></div><div class="mud"><i></i></div></div>';
       kb.appendChild(d);
       d.querySelector('.n').textContent=u.name;
       karten.push({i,d,ring:d.querySelector('.ring'),num:d.querySelector('.ring i'),zi:d.querySelector('.zst use'),zt:d.querySelector('.zst span'),
-        bar:d.querySelector('.zbar i'),sn:d.querySelector('.stz b'),mu:d.querySelector('.mud i'),mk:d.querySelector('.mk')});
+        bar:d.querySelector('.zbar i'),gz:d.querySelector('.gz'),gu:d.querySelector('.gz use'),sn:d.querySelector('.stz b'),mu:d.querySelector('.mud i'),mk:d.querySelector('.mk')});
       langDruck(d,()=>{if(innerHeight<=500&&sel===i&&infoId!==i){infoId=i;return;}if(infoId>=0&&innerHeight<=500)infoId=-1;select(i);},()=>select(i,true));   // Handy: das kleine i fehlt dort, zweites Antippen der gewählten Karte zeigt die Einzelheiten
+      langDruck(d.querySelector('.gz'),()=>gruppeWaehlen(U[i].grp,i),()=>select(i,true));   // Zeichen: immer die ganze Gruppe
       {const ib=d.querySelector('.info');const auf=ev=>{ev.stopPropagation();ev.preventDefault();infoId=infoId===i?-1:i;};
        ib.addEventListener('pointerdown',ev=>ev.stopPropagation());ib.addEventListener('pointerup',auf);ib.addEventListener('click',ev=>{ev.stopPropagation();ev.preventDefault();});}
     }else{
@@ -6792,13 +6875,15 @@ function uiBauen(){
       d.title=u.name;
       fb.appendChild(d);d.querySelector('.n').textContent=u.name.replace(/^Leibwache de[sr] .*$/,'Leibwache');   // voller Name im Titel
       feinde.push({i,d,kn:d.querySelector('.kl span'),kb:d.querySelector('.kl u'),bar:d.querySelector('.b i'),zt:d.querySelector('.z span'),sn:d.querySelector('.z b')});
-      langDruck(d,()=>{const v=U[i];if(v.vers)return;kameraZu(v);if(phase==='schlacht')for(const a of selListe())angriff(a.i,i);},()=>{if(!U[i].vers)kameraZu(U[i]);});
+      langDruck(d,()=>{const v=U[i];if(v.vers)return;kameraZu(v);if(phase==='schlacht')gruppenAngriff(i);},()=>{if(!U[i].vers)kameraZu(U[i]);});
     }
   });
   if(feinde.length){const z=document.createElement('button');z.className='fkz';z.setAttribute('aria-label','Feindreihe einklappen');z.innerHTML='<svg viewBox="0 0 32 32"><path d="M6 21l10-10 10 10"/></svg>';
     z.addEventListener('pointerdown',e=>e.stopPropagation());z.addEventListener('pointerup',e=>{e.stopPropagation();feindeKlappen(false);});fb.appendChild(z);}
 }
+function gzSetzen(o,u){const g=u.side===0&&u.grp!=null&&grFrei(u)&&mitglieder(u.grp).length>1?u.grp:-1;klasse(o.gz,'an',g>=0);if(g>=0)hrefSet(o.gu,'gz'+g);}
 function zustand(u){   // -> [Zeichen, Text]
+  if(pausiert&&phase==='schlacht'&&u.side===0&&!gone(u)&&u.state!=='flieht'){const v=vorgemerkt(u);if(v)return v;}
   if(u.state==='wartet')return['zs-steht',phase==='schlacht'&&schlachtZ>=u.ank.t?'rückt nach':'in '+Math.max(1,Math.ceil(u.ank.t-schlachtZ))+' s'];
   if(u.state==='geflohen')return['zs-flucht','geflohen'];
   if(u.state==='aufgerieben')return['zs-kampf','aufgerieben'];
@@ -6818,6 +6903,13 @@ function zustand(u){   // -> [Zeichen, Text]
   if(u.fern&&u.mun>0&&u.sperrG&&u.sperrT>1&&phase==='schlacht')return['zs-steht','keine Sicht'];   // kurz für die schmale Karte, Grund im Einheitenfenster und im Hinweis
   if(u.fern)return u.mun>0?['zs-schuss','bereit · '+u.mun]:['zs-steht','Vorrat leer'];
   return['zs-steht','bereit'];
+}
+function vorgemerkt(u){   // Pause: was beim Weiterlaufen geschieht (28.12.)
+  if(u.salveT>0)return['zs-schuss','Salve'];
+  if(u.atkT>=0||u.fBef>=0)return['zs-kampf','Angriff'];
+  if(u.hasDest)return['zs-marsch',u.run?'im Lauf':'Marsch'];
+  if(u.zielF!=null&&Math.abs(wrap(u.zielF-u.f))>.05)return['zs-steht','dreht'];
+  return null;
 }
 function moralFarbe(m){return m>55?'#7bbf5a':m>35?'#d9a63a':'#c4503f';}
 function fensterBauen(u){
@@ -6862,7 +6954,10 @@ function hilfeZeigen(){const e=$('hgesten'),an=phase==='aufstellung'&&OPT.hilfen
 /* Feindreihe: in der Schlacht eingeklappt */
 let FE_AUF=false;
 function feindeKlappen(auf){if(FE_AUF===auf)return;FE_AUF=auf;FLA.t=-1e9;uiAktualisieren();}
+SYMB.gruppe='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0cf8c"/><stop offset=".55" stop-color="#b98a44"/><stop offset="1" stop-color="#6f4b1f"/></linearGradient></defs><g fill="url(#g)" stroke="#2a1a0a" stroke-width="4" stroke-linejoin="round"><path d="M8 24h28v24c0 10-7 15-14 18-7-3-14-8-14-18z"/><path d="M76 24h28v24c0 10-7 15-14 18-7-3-14-8-14-18z"/><path d="M39 34h34v30c0 13-8 19-17 23-9-4-17-10-17-23z"/></g><path d="M14 98h84" stroke="#2a1a0a" stroke-width="14" stroke-linecap="round"/><path d="M14 98h84" stroke="url(#g)" stroke-width="8" stroke-linecap="round"/></svg>');
+SYMB.ordnung='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0cf8c"/><stop offset=".55" stop-color="#b98a44"/><stop offset="1" stop-color="#6f4b1f"/></linearGradient></defs><g fill="url(#g)" stroke="#2a1a0a" stroke-width="4" stroke-linejoin="round"><path d="M45 12h22L56 28z"/><path d="M8 40h28v16H8zM42 40h28v16H42zM76 40h28v16H76zM25 66h28v16H25zM59 66h28v16H59z"/><path d="M44 101l12-13 12 13z"/></g></svg>');
 SYMB.richtung='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0cf8c"/><stop offset=".55" stop-color="#b98a44"/><stop offset="1" stop-color="#6f4b1f"/></linearGradient></defs><g fill="none" stroke="#2a1a0a" stroke-width="17" stroke-linecap="round"><path d="M26 78a34 34 0 1 1 60 0"/></g><g fill="none" stroke="url(#g)" stroke-width="11" stroke-linecap="round"><path d="M26 78a34 34 0 1 1 60 0"/></g><path d="M70 76l18 24 14-27z" fill="url(#g)" stroke="#2a1a0a" stroke-width="4" stroke-linejoin="round"/><path d="M56 44l13 26H43z" fill="url(#g)" stroke="#2a1a0a" stroke-width="4" stroke-linejoin="round"/></svg>');
+const tempoTxt=v=>v===.5?'½':fmt(v);
 function btnText(id,b,s){const e=$(id);txt(e.querySelector('b'),b);txt(e.querySelector('small'),s);}
 function btnBild(id,k){const e=$(id).querySelector('img');if(e&&e._k!==k){e._k=k;e.src=SYMB[k]||'';}}
 function btnMarke(id,t){const e=$(id).querySelector('i');if(e._m!==t){e._m=t;e.setAttribute('data-m',t);}}   // kleine Bronze-Marke am Symbol (Sekunden, Tempo)
@@ -6900,6 +6995,7 @@ function uiAktualisieren(){
     const u=U[k.i],g=gone(u),zs=zustand(u),m=Math.max(0,Math.min(100,u.morale));
     if(!k.passt)k.passt=namePassen(k.d.querySelector('.n'),innerHeight<=500?12:13.5,innerHeight<=500?12:11);
     klasse(k.d,'sel',selM.has(u.i));klasse(k.d,'multi',selM.size>1&&selM.has(u.i));klasse(k.d,'weg',g);
+    gzSetzen(k,u);
     wid(k.bar,u.strength/u.np*100);txt(k.sn,String(u.strength));
     hrefSet(k.zi,zs[0]);
     {const t=zs[1],still=t==='bereit',mun=/^bereit · (\d+)$/.exec(t);txt(k.zt,mun?mun[1]:t);klasse(k.zt,'wort',!mun);klasse(k.d.querySelector('.zst'),'still',still);klasse(k.d.querySelector('.zst'),'not',u.state==='flieht'||u.kessel);}   // „bereit“ ist der Normalfall und braucht kein Wort
@@ -6916,7 +7012,7 @@ function uiAktualisieren(){
     txt(f.zt,u.state==='flieht'?'flieht':g?(u.state==='geflohen'?'geflohen':'gefallen'):u.kessel?'im Kessel':u.engaged?'kämpft':u.fern&&u.schiessT>0?'schießt':'');klasse(f.zt,'still',!(g||u.kessel||u.state==='flieht'));   // Kampf zeigt der helle Rahmen
   }
   // Banner: Stärke, Wahl
-  for(let i=0;i<NU;i++){const u=U[i],b=BN[i];if(!b)continue;wid(b.bar,u.strength/u.np*100);klasse(b.el,'sel',selM.has(i));klasse(b.el,'fl',u.state==='flieht');}
+  for(let i=0;i<NU;i++){const u=U[i],b=BN[i];if(!b)continue;wid(b.bar,u.strength/u.np*100);klasse(b.el,'sel',selM.has(i));klasse(b.el,'fl',u.state==='flieht');gzSetzen(b,u);}
   // Kräftevergleich
   {let p0=0,p1=0,m0=0,m1=0;
    for(const u of U){if(gone(u))continue;const m=u.strength;if(u.side===0)m0+=m;else m1+=m;
@@ -6924,7 +7020,7 @@ function uiAktualisieren(){
    txt($('kR'),String(m0));txt($('kK'),String(m1));wid($('kBar'),p0+p1>0?p0/(p0+p1)*100:50);
    if(PK){$('kPkt').style.display='block';if(BU)txt($('kPktT'),BU.leiste());else txt($('kPktT'),(WA?'Marktplatz: ':'Siedlung: ')+Math.floor(PK.uhr)+'/'+PK.zeit+' s');wid($('kPktB'),PK.uhr/PK.zeit*100);}
    if(BU)BU.knopf();
-   txt($('kZeit'),fmtZeit(schlachtZ));txt($('kTempo'),pausiert?'Pause':[WET!=='klar'?WET[0].toUpperCase()+WET.slice(1):'',tempoV!==1?fmt(tempoV)+'× Tempo':''].filter(Boolean).join(' · '));}
+   txt($('kZeit'),fmtZeit(schlachtZ));txt($('kTempo'),pausiert?'Pause':[WET!=='klar'?WET[0].toUpperCase()+WET.slice(1):'',tempoV!==1?tempoTxt(tempoV)+'× Tempo':''].filter(Boolean).join(' · '));}
   // Einheitenfenster
   const h=infoId>=0?U[infoId]:null,fe=$('fenster');
   if(h&&phase!=='ende'){
@@ -6947,6 +7043,8 @@ function uiAktualisieren(){
   $('bPause').hidden=$('bTempo').hidden=phase!=='schlacht';$('bBlick').hidden=phase!=='schlacht'&&phase!=='aufstellung';btnBild('bBlick','blick');btnText('bBlick',BLICK.m===1?'Von oben':BLICK.m===2?'Mittendrin':'Blick','');klasse($('bBlick'),'an',BLICK.m>0);
   {const n=U.filter(u=>u.side===0&&!gone(u)&&u.state!=='wartet'&&u.state!=='flieht').length,al=n>0&&selM.size>=n;btnText('bAlle','Alle',al?'Auswahl aufheben':'ganzes Heer wählen');klasse($('bAlle'),'an',al);$('bAlle').hidden=phase==='ende';
    $('bLauf').hidden=phase!=='schlacht'||!hz;$('bHalt').hidden=$('bForm').hidden=$('bRicht').hidden=!hz;btnText('bRicht','Drehen',RICHT?'tippe die Richtung an':'Blickrichtung');btnBild('bRicht','richtung');klasse($('bRicht'),'an',RICHT);btnText('bLauf','Laufen',laufAn?'an: Laufschritt':'aus: im Schritt');btnBild('bLauf',laufAn?'laufen':'schritt');klasse($('bLauf'),'an',laufAn);}
+  {const gk=phase==='aufstellung'||phase==='schlacht'?gruppeKnopf():null;$('bGruppe').hidden=!gk;
+   if(gk){btnText('bGruppe',gk==='loesen'?'Trennen':'Gruppe',gk==='loesen'?'Gruppe auflösen':'fest verbinden');btnBild('bGruppe','gruppe');klasse($('bGruppe'),'an',gk==='loesen');}}
   $('bPlaenk').hidden=!(hz&&hz.fern);
   $('bLoesen').hidden=!(hz&&hz.def.reit&&!hz.def.ele&&phase==='schlacht');
   {const gu=phase==='schlacht'?genU(0):null;$('bSammeln').hidden=$('bAnfeuern').hidden=!gu;
@@ -6965,7 +7063,7 @@ function uiAktualisieren(){
     btnText('bPlaenk','Plänkeln',hz.plaenk?'an: weicht aus':'aus: bleibt stehen');klasse($('bPlaenk'),'an',!!hz.plaenk);
   }else{btnText('bHalt','Halten','Einheit wählen');btnText('bForm','Formation','Einheit wählen');}
   btnText('bPause',pausiert?'Weiter':'Pause',pausiert?'geht weiter':'anhalten');btnBild('bPause',pausiert?'weiter':'pause');klasse($('bPause'),'an',pausiert);
-  btnText('bTempo','Tempo',fmt(tempoV)+'×');btnBild('bTempo','tempo');btnMarke('bTempo',tempoV!==1?fmt(tempoV)+'×':'');
+  btnText('bTempo','Tempo',tempoTxt(tempoV)+'×');btnBild('bTempo','tempo');btnMarke('bTempo',tempoV!==1?tempoTxt(tempoV)+'×':'');
   TON.karte();btnText('bTon','Ton',tonAn?'an':'aus');
   // Hinweiszeile (blendet nach 6 s aus)
   let z;
@@ -6977,7 +7075,7 @@ function uiAktualisieren(){
     if(hz&&erklaert<2&&z!==lastZ.split(' – ')[0]){z+=' – '+(hz.fern?'Feind antippen: beschießen · Gelände: marschieren':'Gelände: marschieren, doppelt: laufen · Feind: angreifen');erklaert++;}
     else if(hz&&lastZ.startsWith(z+' – '))z=lastZ;}
   if(z!==lastZ){lastZ=z;hinweis(z,!(phase==='schlacht'&&(NACHT&&z===NACHT_TEXT()||z===WET_TEXT[WET])));}
-  hilfeZeigen();
+  ordnungPflegen();hilfeZeigen();
 }
 function uiAuswahl(){uiAktualisieren();}
 let flankT=-1e9;
@@ -7097,6 +7195,10 @@ $('bLauf').onclick=()=>{laufAn=!laufAn;for(const u of selListe())if(u.hasDest&&u
 $('bHalt').onclick=()=>{
   const L=selListe();if(!L.length)return;const s=L[0].stance==='angreifen'?'halten':'angreifen';
   for(const u of L){u.stance=s;if(s==='angreifen'&&!u.fern&&!u.engaged&&u.atkT<0&&phase==='schlacht')autoZiel(u);}uiAktualisieren();};
+$('bGruppe').onclick=()=>{const k=gruppeKnopf();if(k==='loesen')gruppeLoesen();else if(k)gruppeBilden();uiAktualisieren();};
+$('bOrdnung').onclick=()=>{ordnAn=!ordnAn;ordnStand='';uiAktualisieren();};
+{const x=$('ordn').querySelector('.x');x.addEventListener('pointerdown',e=>e.stopPropagation());x.onclick=()=>{ordnungZu();};}
+$('ordn').addEventListener('pointerdown',e=>e.stopPropagation());
 $('bSammeln').onclick=()=>{sammeln(0);uiAktualisieren();};
 $('bAnfeuern').onclick=()=>{anfeuern(0);uiAktualisieren();};
 $('bLoesen').onclick=()=>{for(const u of selListe())if(u.def.reit&&phase==='schlacht')loesen(u);uiAktualisieren();};
@@ -7106,9 +7208,9 @@ $('bForm').onclick=()=>{const L=selListe();if(!L.length)return;const e=!L[0].eng
 $('bFaeh').onclick=()=>{for(const u of selListe()){const n=faehigWahl(u);if(n)faehigAnwenden(u,n);}uiAktualisieren();};
 $('bPause').onclick=()=>{pausiert=!pausiert;uiAktualisieren();};
 $('bBlick').onclick=()=>blickWechsel();
-$('bTempo').onclick=()=>{const T=[1,2,4];tempoV=T[(T.indexOf(tempoV)+1)%T.length]||1;uiAktualisieren();};
+$('bTempo').onclick=()=>{const T=[.5,1,2,4];tempoV=T[(T.indexOf(tempoV)+1)%T.length]||1;hinweis('Tempo '+tempoTxt(tempoV)+'×'+(tempoV<1?' – halb so schnell':tempoV===1?' – gewöhnlich':' – schneller')+'  (½ · 1 · 2 · 4)');uiAktualisieren();};
 $('bGrafik').onclick=()=>setGrafik(GRAFIK_ORDNUNG[(GRAFIK_ORDNUNG.indexOf(grafikName)+1)%3]);
-for(const id of['bBegin','bAlle','bLauf','bHalt','bPlaenk','bLoesen','bForm','bRicht','bFaeh','bSammeln','bAnfeuern','bPause','bTempo','bBlick','bGrafik','bTon','bRueck'])$(id).addEventListener('pointerdown',e=>e.stopPropagation());
+for(const id of['bOrdnung','bBegin','bAlle','bGruppe','bLauf','bHalt','bPlaenk','bLoesen','bForm','bRicht','bFaeh','bSammeln','bAnfeuern','bPause','bTempo','bBlick','bGrafik','bTon','bRueck'])$(id).addEventListener('pointerdown',e=>e.stopPropagation());
 
 
 /* ====================================================================================================
@@ -10204,6 +10306,119 @@ function gefechteAuf(){
   e.querySelectorAll('.gf').forEach(k=>{k.onclick=()=>{gefechteZu();if(GEFECHTE.find(g=>g.id===k.dataset.g)!==GEFECHT)gefechtWaehlen(k.dataset.g);};k.addEventListener('pointerdown',ev=>ev.stopPropagation());});
 }
 function gefechteZu(){$('gefechte').classList.remove('an');}
+/* ---- Schlachtordnung vor Beginn (28.12., Moritz: „keine Formationsvorauswahl“). Jede Ordnung verteilt die eigenen Einheiten nach Rollen; die Zeichnung auf dem Täfelchen entsteht aus denselben Plätzen.
+   Plätze {u,x,z}: x quer (nach Westen +, wie im Feld), z zum Feind (+). Nur vor Beginn und nur auf Antippen; danach frei verschiebbar. Sturm, Burg und Hinterhalt haben ihre eigene Aufstellung. ---- */
+const ORDN_NAME={linie:'Linie mit Reserve',treffen:'Drei Treffen',fluegel:'Starker Flügel',wall:'Schildwall',mond:'Halbmond',haufen:'Gewalthaufen',schuetzen:'Schützen voran',batterie:'Große Batterie'};
+const oRolle=u=>u.gen?'gen':u.art?'art':u.ele||u.wagen?'ele':u.def.reit?'reit':u.fern?'fern':u.def.speer?'speer':'schwert';
+const oBreit=u=>u.art||u.ele||u.wagen?u.rx*2:(u.br-1)*u.abx+2,oTief=u=>u.art?8:Math.max(4,(u.tief-1)*u.abz+2);
+const ordnungMoeglich=()=>phase==='aufstellung'&&!WA&&!BU&&!HINT&&!LAU;
+const eigene=()=>U.filter(u=>u.side===0&&u.state!=='wartet'&&!gone(u));
+function volkArt(){const k=(ROSTER.find(r=>r.s===0)||{}).kultur||'';return /latein/.test(k)?'rom':/griech|hellen|makedon/.test(k)?'hellas':/german|nord|kelt|brit|slaw|iber|thrak/.test(k)?'nord':/punisch|berber|arab|persi|steppe|semit|aegypt|osman|türk/.test(k)?'ost':'sonst';}
+function epocheHeer(){const n=[0,0,0,0,0];for(const r of ROSTER)if(r.s===0)n[Math.max(0,Math.min(4,r.epoche|0))]++;return n.indexOf(Math.max(...n));}
+function ordnungen(L){   // fünf bis sieben passende, die des Volkes zuerst
+  const ep=epocheHeer(),v=volkArt(),n=k=>L.filter(u=>k.includes(oRolle(u))).length,F=n(['speer','schwert','ele']),S=n(['fern']),R=n(['reit']),A=n(['art']);
+  const ok={linie:L.length>=3,treffen:ep!==3&&F>=4,fluegel:F>=3&&ep!==2,wall:ep<=2&&F>=3&&!(ep===0&&v==='rom'),mond:F>=3&&R>=1,haufen:(ep>=1&&ep<=3||ep===0&&(v==='nord'||v==='hellas'))&&F>=3,schuetzen:S>=1&&F>=2,batterie:ep>=3&&A>=1};
+  const R0=ep>=3?['linie','batterie','schuetzen','haufen','treffen','mond','fluegel','wall']:{rom:['treffen','linie','fluegel','mond','schuetzen','haufen','wall'],hellas:['fluegel','wall','linie','haufen','mond','schuetzen','treffen'],nord:['wall','haufen','linie','schuetzen','fluegel','mond','treffen'],ost:['mond','linie','schuetzen','fluegel','treffen','wall','haufen'],sonst:['linie','wall','treffen','haufen','mond','schuetzen','fluegel']}[v];
+  return R0.filter(k=>ok[k]).slice(0,7);
+}
+function ordnungPlan(art,L){
+  const O=[],g=k=>L.filter(u=>k.includes(oRolle(u))),F=g(['schwert','speer','ele']),S=g(['fern']),R=g(['reit']),G=g(['gen']),A=g(['art']),Sp=F.filter(u=>oRolle(u)==='speer'),Sw=F.filter(u=>oRolle(u)!=='speer');
+  const breite=(M,gap)=>M.reduce((a,u)=>a+oBreit(u),0)+gap*Math.max(0,M.length-1);
+  const reihe=(M,z,gap,mitte,dz)=>{let x=(mitte||0)-breite(M,gap)/2;M.forEach((u,i)=>{const w=oBreit(u);O.push({u,x:x+w/2,z:z+(dz?dz(i,M.length):0)});x+=w+gap;});return breite(M,gap)/2;};
+  const flanken=(M,halb,z,dz)=>{const r=[halb,halb];M.forEach((u,i)=>{const s=i%2,w=oBreit(u);O.push({u,x:(s?-1:1)*(r[s]+7+w/2),z:z+(dz||0)*((i/2)|0)});r[s]+=w+3;});};
+  const aussen=(a,b)=>{const h=Math.ceil(b.length/2);return b.slice(0,h).concat(a,b.slice(h));};   // a in die Mitte, b auf die Flügel
+  const fest=S.filter(u=>FLACH[u.fern.typ]),bogen=S.filter(u=>!FLACH[u.fern.typ]);   // Flachschuss braucht freies Feld, Bogenschuss darf hinten stehen
+  if(art==='linie'){const nr=F.length>=7?2:F.length>=4?1:0,res=Sw.concat(Sp).slice(0,nr),vorn=F.filter(u=>!res.includes(u));
+    const h=reihe(aussen(aussen(vorn.filter(u=>oRolle(u)!=='speer'),vorn.filter(u=>oRolle(u)==='speer')),fest.concat(A)),0,4);
+    reihe(bogen,-13,6);reihe(res,-28,12);reihe(G,-42,6);flanken(R.slice(),h,-3);}
+  else if(art==='treffen'){const M=Sw.concat(Sp),k=Math.ceil(M.length/3),a=M.slice(0,k),b=M.slice(k,2*k),c=M.slice(2*k),luecke=a.length?oBreit(a[0])*.85:12;
+    const h=reihe(a,0,luecke);reihe(b,-16,luecke);reihe(c,-32,luecke);reihe(S,15,10);reihe(A,-44,12);reihe(G,-48,6,A.length?30:0);flanken(R,Math.max(h,breite(b,luecke)/2),-6);}
+  else if(art==='fluegel'){const M=Sp.concat(Sw),nd=Math.min(3,Math.floor(M.length/3)),stark=M.slice(0,nd*2),rest=M.slice(nd*2);   // +x ist die linke Seite des Blicks, rechts also -x
+    let x=0;stark.slice(0,nd).forEach((u,i)=>{const w=oBreit(u),t=stark[nd+i];x-=w/2;O.push({u,x,z:4},{u:t,x,z:4-oTief(u)-4});x-=w/2+2;});
+    let y=0;rest.forEach((u,i)=>{const w=oBreit(u);y+=w/2+(i?5:2);O.push({u,x:y,z:-4-6*i});y+=w/2;});
+    const h0=-x,h1=y;reihe(bogen,-6-6*rest.length-6,6,h1/2);reihe(fest.concat(A),8,6,h1/2+4);reihe(G,-30,6,-h0/2);
+    const rr=Math.max(0,R.length-1);let q=h0+7;R.slice(0,rr||R.length).forEach(u=>{const w=oBreit(u);O.push({u,x:-q-w/2,z:6});q+=w+3;});if(rr)O.push({u:R[rr],x:h1+10+oBreit(R[rr])/2,z:-4-6*rest.length});}
+  else if(art==='wall'){const M=aussen(Sp,Sw),zwei=M.length>8,a=zwei?M.slice(0,Math.ceil(M.length/2)):M,b=zwei?M.slice(a.length):[];
+    const h=reihe(a.concat(fest,A),0,.8);reihe(b,-11,.8);reihe(bogen,zwei?-22:-12,3);reihe(G,zwei?-34:-24,6);flanken(R,h,-16);}
+  else if(art==='mond'){const M=aussen(Sw,Sp),n=M.length;const h=reihe(M,0,3,0,(i,n)=>-9+22*Math.pow(n>1?Math.abs(i/(n-1)*2-1):0,1.6));
+    reihe(bogen.concat(fest),9,7);reihe(A,-24,14);reihe(G,-22,6);flanken(R,h,20,3);}
+  else if(art==='haufen'){const M=Sp.concat(Sw),n=Math.max(1,Math.min(4,Math.ceil(M.length/2))),spalt=n*14<30?16:Math.max(...M.map(oBreit))+9;
+    M.forEach((u,i)=>{const c=i%n,t=(i/n)|0;O.push({u,x:(c-(n-1)/2)*spalt,z:-t*(oTief(u)+1.5)-(c===0||c===n-1?0:-3)});});
+    const h=(n-1)/2*spalt+spalt/2;flanken(S,h-4,3);const h2=h+(S.length?breite(S.slice(0,Math.ceil(S.length/2)),3)+4:0);flanken(R,h2,-5);reihe(A,13,spalt-6);reihe(G,-30,6);}
+  else if(art==='schuetzen'){const h=reihe(aussen(S,A),0,5);reihe(aussen(Sw,Sp),-18,9);reihe(G,-34,6);flanken(R,Math.max(h,breite(F,9)/2),-12);}
+  else if(art==='batterie'){const li=Math.ceil(F.length/2),vorn=F.slice(0,li).concat(A,F.slice(li));const h=reihe(vorn,0,4);reihe(fest,13,14);reihe(bogen,-13,6);reihe(G,-28,6);flanken(R,h,-18);}
+  for(const u of L)if(!O.some(o=>o.u===u))O.push({u,x:0,z:-52});
+  return O;
+}
+const ORDN_KEY='schlachtOrdnung';
+function eigeneLesen(){try{const a=JSON.parse(localStorage.getItem(ORDN_KEY));if(Array.isArray(a))return[0,1,2].map(i=>Array.isArray(a[i])&&a[i].length?a[i]:null);}catch(e){}return[null,null,null];}
+function eigeneSchreiben(a){try{localStorage.setItem(ORDN_KEY,JSON.stringify(a));return true;}catch(e){return false;}}
+function ordnungAnker(){const R=ROSTER.filter(r=>r.s===0&&!r.verst);let zv=Math.max(...R.filter(r=>!r.werte.reit).map(r=>r.z),-1e9);return{x:R.reduce((a,r)=>a+r.x,0)/(R.length||1),z:zv<-1e8?-50:zv};}   // Bezugspunkt: die Aufstellung, mit der das Gefecht beginnt
+function ordnungSpeichern(k){const L=eigene();if(!L.length||!ordnungMoeglich())return false;const m=ordnungAnker(),a=eigeneLesen();
+  a[k]=L.map(u=>({r:oRolle(u),x:Math.round((u.cx-m.x)*10)/10,z:Math.round((u.cz-m.z)*10)/10,br:u.br}));const ok=eigeneSchreiben(a);hinweis(ok?'Eigene Ordnung gespeichert':'Dieses Gerät erlaubt kein Speichern');ordnungBauen();return ok;}
+function ordnungEigen(sp,L){   // gespeicherte Plätze nach Rollen auf die heutigen Einheiten verteilen
+  const O=[],ERSATZ={speer:'schwert',schwert:'speer',ele:'reit',reit:'schwert',fern:'schwert',art:'fern',gen:'schwert'},rest={};
+  for(const rolle of['speer','schwert','fern','reit','gen','art','ele']){const M=L.filter(u=>oRolle(u)===rolle).sort((a,b)=>a.cx-b.cx);if(!M.length)continue;
+    let q=sp.filter(p=>p.r===rolle),ers=false;if(!q.length){q=sp.filter(p=>p.r===ERSATZ[rolle]);ers=true;}if(!q.length)q=sp;q=q.slice().sort((a,b)=>a.x-b.x);
+    const n=M.length,m=q.length;M.forEach((u,i)=>{const j=n<=m?(n===1?(m-1)>>1:Math.round(i*(m-1)/(n-1))):i%m,lage=n<=m?0:(i/m)|0;O.push({u,x:q[j].x,z:q[j].z-14*lage-(ers?14:0),br:ers?0:q[j].br});});}
+  return O;
+}
+function ordnungStellen(O,eig){   // Plätze ins Gelände: vor die eigene Seite, dann Überschneidungen auseinanderschieben (Fluss, Felsen und Häuser schiebt platziere heraus)
+  const{x:mx,z:zv}=ordnungAnker();
+  let zmax=-1e9,zmin=1e9,xa=0;for(const o of O){zmax=Math.max(zmax,o.z);zmin=Math.min(zmin,o.z);xa=Math.max(xa,Math.abs(o.x));}
+  let az=Math.min(zv,-24-zmax);az=Math.max(az,-FELD_Z+9-zmin);const ax=Math.max(-FELD_X+9+xa,Math.min(FELD_X-9-xa,mx));
+  for(const o of O){const u=o.u;if(o.br&&o.br!==u.br)setBreite(u,o.br*u.abx);u.f=0;u.festF=u.zielF=null;platziere(u,ax+o.x,az+o.z);}
+  for(let it=0;it<10;it++){let n=0;for(let i=0;i<O.length;i++)for(let k=i+1;k<O.length;k++){const a=O[i].u,b=O[k].u,dx=b.cx-a.cx,dz=b.cz-a.cz,px=(oBreit(a)+oBreit(b))/2+.5-Math.abs(dx),pz=(oTief(a)+oTief(b))/2+.5-Math.abs(dz);if(px<=.4||pz<=.4)continue;n++;
+        if(px<pz*2){const s=(dx>=0?1:-1)*(px/2+.2);platziere(a,a.cx-s,a.cz);platziere(b,b.cx+s,b.cz);}else{const hinten=dz<0||dz===0?b:a;platziere(hinten,hinten.cx,hinten.cz-pz-.3);}}
+    if(!n)break;}
+}
+let ordnAn=null,ordnWahl='';
+function ordnungWaehlen(k){const L=eigene();if(!ordnungMoeglich()||!L.length)return false;
+  if(typeof k==='number'){const sp=eigeneLesen()[k];if(!sp)return false;ordnungStellen(ordnungEigen(sp,L));}else{if(!ordnungen(L).includes(k))return false;ordnungStellen(ordnungPlan(k,L));}
+  ordnWahl=String(k);ereignis('horn',L[0].cx,L[0].cz);ordnungMarke();if(innerHeight<=500)ordnungZu();uiAktualisieren();return true;}
+function ordnungMarke(){for(const b of $('ordn').querySelectorAll('[data-o]'))b.classList.toggle('on',b.dataset.o===ordnWahl);}
+function ordnungBild(c,P){   // P: [{r,x,z,w,t}] – von oben, der Feind oben (roter Keil)
+  const d=2,W=c.width=88*d,H_=c.height=62*d,g=c.getContext('2d');
+  const gr=g.createRadialGradient(W/2,H_*.45,4,W/2,H_/2,W*.7);gr.addColorStop(0,'#5b5136');gr.addColorStop(1,'#2b2517');g.fillStyle=gr;g.fillRect(0,0,W,H_);
+  let q=7;for(let i=0;i<260;i++){q=q*48271%2147483647;const x=q%W;q=q*48271%2147483647;g.fillStyle=i%2?'#ffffff0c':'#0000001c';g.fillRect(x,q%H_,2,2);}   // Körnung
+  g.fillStyle='#b8462f';g.beginPath();g.moveTo(W/2-13,2);g.lineTo(W/2+13,2);g.lineTo(W/2,11);g.fill();
+  let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const p of P){x0=Math.min(x0,p.x-p.w/2);x1=Math.max(x1,p.x+p.w/2);z0=Math.min(z0,p.z-p.t/2);z1=Math.max(z1,p.z+p.t/2);}
+  const m=Math.min((W-10)/Math.max(30,x1-x0),(H_-24)/Math.max(20,z1-z0)),mx=(x0+x1)/2,mz=(z0+z1)/2;
+  for(const p of P){const x=W/2-(p.x-mx)*m,y=(H_+10)/2-(p.z-mz)*m,w=Math.max(7,p.w*m-1.5),h=Math.max(8,Math.min(15,p.t*m));
+    g.lineWidth=1.6;g.strokeStyle='#160f06';
+    const f=g.createLinearGradient(0,y-h/2,0,y+h/2);f.addColorStop(0,'#f0d79a');f.addColorStop(1,'#a87a38');g.fillStyle=f;
+    if(p.r==='reit'){g.beginPath();g.moveTo(x-w/2,y+h/2+1);g.lineTo(x,y-h/2-3);g.lineTo(x+w/2,y+h/2+1);g.closePath();g.fill();g.stroke();}
+    else if(p.r==='fern'){const n=Math.max(3,Math.round(w/7));for(let i=0;i<n;i++){g.beginPath();g.arc(x-w/2+(i+.5)*w/n,y+(i%2?1.5:-1.5),2.9,0,TAU);g.fill();g.stroke();}}
+    else if(p.r==='art'){g.fillRect(x-2.5,y-10,5,12);g.strokeRect(x-2.5,y-10,5,12);for(const s of[-1,1]){g.beginPath();g.arc(x+s*5,y+1,4,0,TAU);g.fill();g.stroke();}}
+    else if(p.r==='gen'){g.beginPath();for(let i=0;i<10;i++){const a=i*PI/5-PI/2,rr=i%2?4:9;g.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr);}g.closePath();g.fillStyle='#ffe9ad';g.fill();g.stroke();}
+    else{g.fillRect(x-w/2,y-h/2,w,h);g.strokeRect(x-w/2,y-h/2,w,h);
+      if(p.r==='speer'){g.strokeStyle='#f3deaa';g.lineWidth=1.4;for(let i=x-w/2+2.5;i<x+w/2-1;i+=4.5){g.beginPath();g.moveTo(i,y-h/2);g.lineTo(i,y-h/2-6);g.stroke();}}
+      else{g.strokeStyle='#5d3f15';g.lineWidth=1.2;g.beginPath();g.moveTo(x-w/2+1,y);g.lineTo(x+w/2-1,y);g.stroke();}}
+  }
+}
+function ordnungBauen(){
+  const e=$('ordn').querySelector('.oz');e.textContent='';const L=eigene();if(!L.length)return;
+  const bild=O=>O.map(o=>({r:oRolle(o.u),x:o.x,z:o.z,w:oBreit(o.u),t:oTief(o.u)}));
+  const karte=(klasse_,name,attr)=>{const b=document.createElement('button');b.className='ok'+klasse_;if(attr!=null)b.dataset.o=attr;b.setAttribute('aria-label',name);e.appendChild(b);return b;};
+  const tipp=(b,fn)=>{let p=null;b.addEventListener('pointerdown',ev=>{ev.stopPropagation();p=[ev.clientX,ev.clientY];});b.addEventListener('pointerup',ev=>{ev.stopPropagation();if(p&&Math.hypot(ev.clientX-p[0],ev.clientY-p[1])<12)fn();p=null;});b.addEventListener('pointercancel',()=>{p=null;});};   // Wischen rollt die Leiste
+  const bez=(b,P,t)=>{const c=document.createElement('canvas');ordnungBild(c,P);b.appendChild(c);const sp=document.createElement('span');sp.textContent=t;b.appendChild(sp);};
+  for(const k of ordnungen(L)){const n=k==='fluegel'&&volkArt()==='hellas'?'Phalanx, rechts stark':ORDN_NAME[k],b=karte('',n,k);bez(b,bild(ordnungPlan(k,L)),n);tipp(b,()=>ordnungWaehlen(k));}
+  const tr=document.createElement('i');tr.className='tr';e.appendChild(tr);
+  const A=eigeneLesen();let leer=false;
+  for(let k=0;k<3;k++){if(A[k]){const b=karte('', 'Eigene Ordnung '+(k+1),k);bez(b,A[k].map(p=>({r:p.r,x:p.x,z:p.z,w:p.r==='art'?12:p.r==='reit'?14:13,t:6})),'Eigene '+(k+1));tipp(b,()=>ordnungWaehlen(k));
+      const x=document.createElement('span');x.className='weg';x.setAttribute('role','button');x.setAttribute('aria-label','Eigene Ordnung '+(k+1)+' löschen');b.appendChild(x);tipp(x,()=>{const a=eigeneLesen();a[k]=null;eigeneSchreiben(a);ordnungBauen();});}
+    else if(!leer){leer=true;const b=karte(' leer','Aufstellung als eigene Ordnung speichern');b.innerHTML='<em>+</em><span>Eigene speichern</span>';tipp(b,()=>ordnungSpeichern(k));}}
+  ordnungMarke();
+}
+let ordnStand='';
+function ordnungPflegen(){   // aus uiAktualisieren
+  const geht=ordnungMoeglich()&&eigene().length>1;$('bOrdnung').hidden=!geht;
+  if(geht&&ordnAn===null)ordnAn=innerHeight>500;
+  const an=geht&&ordnAn;klasse($('ordn'),'an',an);klasse($('bOrdnung'),'an',an);
+  if(geht){btnText('bOrdnung','Ordnung','Schlachtordnung wählen');btnBild('bOrdnung','ordnung');}
+  if(an){const s=GEFECHT.id+':'+U.length+':'+eigene().map(u=>u.i).join();if(s!==ordnStand||!$('ordn').querySelector('.ok')){ordnStand=s;ordnungBauen();}}
+}
+function ordnungZu(){if(ordnAn){ordnAn=false;klasse($('ordn'),'an',false);klasse($('bOrdnung'),'an',false);}}
 $('bGefecht').onclick=()=>{if($('gefechte').classList.contains('an'))gefechteZu();else gefechteAuf();};
 $('bGefecht').addEventListener('pointerdown',e=>e.stopPropagation());
 lis(document,'pointerdown',e=>{if($('gefechte').classList.contains('an')&&!$('gefechte').contains(e.target)&&!$('bGefecht').contains(e.target))gefechteZu();},true);
@@ -10315,7 +10530,7 @@ return{
   bildPos(x,z){const v=new THREE.Vector3(x,H(x,z),z).project(camera);return[(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight];},
   verst(i){const u=U[i];return u?{vers:!!u.vers,aufT:+u.aufT.toFixed(2),wald:+WF(u.cx,u.cz).toFixed(2),zustand:zustand(u)[1],ring:u.ring?u.ring.visible:null,bannerAus:u.side===1&&!!u.vers,fkVerst:!!(feinde.find(f=>f.i===i)&&feinde.find(f=>f.i===i).d.classList.contains('verst'))}:null;},
   get hinterhalt(){return zaehler.hinterhalt;},
-  haltung(i,s){if(U[i])U[i].stance=s;},partikel(sek){for(let t=0;t<sek;t+=.05){staubEmission(.05);staubSchritt(.05);}},rechne(sek,dt){dt=dt||1/30;for(let t=0;t<sek&&phase==='schlacht';t+=dt)schritt(dt);return phase;},   // nur Tests: Rechenlauf ohne Bild
+  haltung(i,s){if(U[i])U[i].stance=s;},ordnung_(k){return ordnungWaehlen(k);},ordnungen(){return ordnungen(eigene());},ordnungSpeichern(k){return ordnungSpeichern(k);},ordnungMass(){return eigene().map(u=>({i:u.i,r:oRolle(u),x:u.cx,z:u.cz,w:oBreit(u),t:oTief(u),nass:!!FLU&&Math.abs(u.cz-flussZ(u.cx))<FLWB&&!imFurt(u.cx,u.cz)}));},gruppe(L){selM.clear();for(const i of L)selM.add(i);sel=L.length?L[0]:-1;const k=gruppeBilden();uiAktualisieren();return k;},marsch(x,z,l){gruppenBefehl(x,z,!!l);},greif(t){gruppenAngriff(t);},partikel(sek){for(let t=0;t<sek;t+=.05){staubEmission(.05);staubSchritt(.05);}},rechne(sek,dt){dt=dt||1/30;for(let t=0;t<sek&&phase==='schlacht';t+=dt)schritt(dt);return phase;},   // nur Tests: Rechenlauf ohne Bild
   ordnung(){   // nur Tests: je kämpfender Fußeinheit Anteil der Männer mit Feind im Rücken (Knäuel) und mittlerer Abstand zum Platz
     let n=0,m=0,ab=0;for(let i=0;i<NA;i++){if(sSt[i]!==S_KAMPF||sRt[i])continue;const u=U[sUnit[i]];if(u.art||!u.engaged)continue;n++;slotPos(u,sSlot[i],i);ab+=Math.hypot(_tx-sX[i],_tz-sZ[i]);
       const fx=Math.sin(u.f),fz=Math.cos(u.f);let hit=0;for(let j=0;j<NA&&!hit;j++){if(sSide[j]===sSide[i]||sSt[j]!==S_KAMPF)continue;const dx=sX[j]-sX[i],dz=sZ[j]-sZ[i],l=Math.hypot(dx,dz);if(l<3.5&&(dx*fx+dz*fz)/(l+1e-6)<-.35)hit=1;}m+=hit;}
@@ -10331,7 +10546,7 @@ return{
 //ESCH-KERN-END
 </script>
 <script>
-window.SCHLACHT=schlachtKern({standalone:true,limit:1200,punkt:(function(){const q=new URLSearchParams(location.search).get('punkt');return q==null?undefined:{seite:+q?1:0};})(),gelaende:(function(){const q=new URLSearchParams(location.search),g=q.get('gel'),k=q.get('klima'),fl=q.get('fluss')==='1',lg=q.get('lager');return g||k||lg||q.get('burg')||q.get('nacht')!=null||q.get('saat')||fl||q.get('szene')?{lager:lg==null?undefined:{seite:+lg.split(',')[0]?1:0,ring:lg.split(',')[1]==='ring'},hinterhalt:q.get('szene')==='hinterhalt'?1:0,wetter:q.get('wetter')||undefined,nacht:q.get('nacht')==null?undefined:{von:+q.get('nacht')},typ:g||'plain',klima:k||'mittelmeer',form:q.get('form')||undefined,flora:q.get('flora')||undefined,kultur:q.get('kultur')||undefined,breite:q.get('breite')==null?undefined:+q.get('breite'),laenge:q.get('laenge')==null?undefined:+q.get('laenge'),wald:q.get('wald')==null?undefined:+q.get('wald'),acker:q.get('acker')==null?undefined:+q.get('acker'),jahr:q.get('jahr')==null?undefined:+q.get('jahr'),mauer:q.get('mauer')?{plan:q.get('plan')==null?undefined:q.get('plan')==='1',form:q.get('form2')==null?undefined:+q.get('form2'),ring:q.get('ring')?1:0,grad:+q.get('ring')||0,gross:+q.get('gross')||0,seite:q.get('vert')==='1'?0:1,stufe:+q.get('mauer').split(',')[0],schaden:+q.get('mauer').split(',')[3]||0,sturm:q.get('mauer').split(',')[4]==='sturm',toroffen:q.get('toroffen')?1:0,ep:+q.get('mauer').split(',')[1]||0,art:q.get('mauer').split(',')[2]||'stein',stil:q.get('stil')||undefined,fest:q.get('fest')?(f=>({graben:f[0]||undefined,turm:f[1]||undefined,tor:f[2]||undefined,wall:f[3]||undefined,innen:f[4]||undefined}))(q.get('fest').split(',')):undefined}:undefined,dorf:q.get('dorf')||undefined,burg:+q.get('burg')?{seite:q.get('vert')==='1'?0:1,schaden:+q.get('schaden')||0,stufe:+q.get('burg')===2?2:1,saat:q.get('bsaat')==null?undefined:+q.get('bsaat')}:undefined,vorteil:q.get('vorteil')==null?undefined:+q.get('vorteil'),saat:+q.get('saat')||0,kueste:q.get('kueste')==='1',fluss:fl?{z:((+q.get('saat')||0)%9)-4,fords:q.get('bruecke')?q.get('fords')==='0'?[]:[-60]:[-70,55],bruecken:q.get('bruecke')?[15]:undefined,stil:q.get('bruecke')==='holz'?'holz':undefined}:undefined}:undefined;})(),wetter:new URLSearchParams(location.search).get('wetter')||undefined,bdiff:(function(){const q=new URLSearchParams(location.search).get('bdiff');return q==null?undefined:+q;})()});
+window.SCHLACHT=schlachtKern({standalone:true,limit:1200,tempo:new URLSearchParams(location.search).get('tempo')||undefined,punkt:(function(){const q=new URLSearchParams(location.search).get('punkt');return q==null?undefined:{seite:+q?1:0};})(),gelaende:(function(){const q=new URLSearchParams(location.search),g=q.get('gel'),k=q.get('klima'),fl=q.get('fluss')==='1',lg=q.get('lager');return g||k||lg||q.get('burg')||q.get('nacht')!=null||q.get('saat')||fl||q.get('szene')?{lager:lg==null?undefined:{seite:+lg.split(',')[0]?1:0,ring:lg.split(',')[1]==='ring'},hinterhalt:q.get('szene')==='hinterhalt'?1:0,wetter:q.get('wetter')||undefined,nacht:q.get('nacht')==null?undefined:{von:+q.get('nacht')},typ:g||'plain',klima:k||'mittelmeer',form:q.get('form')||undefined,flora:q.get('flora')||undefined,kultur:q.get('kultur')||undefined,breite:q.get('breite')==null?undefined:+q.get('breite'),laenge:q.get('laenge')==null?undefined:+q.get('laenge'),wald:q.get('wald')==null?undefined:+q.get('wald'),acker:q.get('acker')==null?undefined:+q.get('acker'),jahr:q.get('jahr')==null?undefined:+q.get('jahr'),mauer:q.get('mauer')?{plan:q.get('plan')==null?undefined:q.get('plan')==='1',form:q.get('form2')==null?undefined:+q.get('form2'),ring:q.get('ring')?1:0,grad:+q.get('ring')||0,gross:+q.get('gross')||0,seite:q.get('vert')==='1'?0:1,stufe:+q.get('mauer').split(',')[0],schaden:+q.get('mauer').split(',')[3]||0,sturm:q.get('mauer').split(',')[4]==='sturm',toroffen:q.get('toroffen')?1:0,ep:+q.get('mauer').split(',')[1]||0,art:q.get('mauer').split(',')[2]||'stein',stil:q.get('stil')||undefined,fest:q.get('fest')?(f=>({graben:f[0]||undefined,turm:f[1]||undefined,tor:f[2]||undefined,wall:f[3]||undefined,innen:f[4]||undefined}))(q.get('fest').split(',')):undefined}:undefined,dorf:q.get('dorf')||undefined,burg:+q.get('burg')?{seite:q.get('vert')==='1'?0:1,schaden:+q.get('schaden')||0,stufe:+q.get('burg')===2?2:1,saat:q.get('bsaat')==null?undefined:+q.get('bsaat')}:undefined,vorteil:q.get('vorteil')==null?undefined:+q.get('vorteil'),saat:+q.get('saat')||0,kueste:q.get('kueste')==='1',fluss:fl?{z:((+q.get('saat')||0)%9)-4,fords:q.get('bruecke')?q.get('fords')==='0'?[]:[-60]:[-70,55],bruecken:q.get('bruecke')?[15]:undefined,stil:q.get('bruecke')==='holz'?'holz':undefined}:undefined}:undefined;})(),wetter:new URLSearchParams(location.search).get('wetter')||undefined,bdiff:(function(){const q=new URLSearchParams(location.search).get('bdiff');return q==null?undefined:+q;})()});
 </script>
 </body>
 </html>
