@@ -144,7 +144,7 @@ function naechsterNahk(u){   // nächste feindliche Einheit, die im Nahkampf gef
 }
 function fernKI(u){   // true = Fernkampf-Verhalten führt die Einheit (Aufruf alle 0,5 s)
   const F=u.fern;if(!F||u.bajo&&!u.art)return false;
-  if(WA&&u.wehr){if(u.mun>0)return true;wehrAb(u);return false;}if(WA&&u.wehrZ)return true;
+  if(WA&&u.wehr){if(u.mun>0||!KIS[u.side])return true;wehrAb(u);return false;}if(WA&&u.wehrZ)return true;
   if(u.mun<=0)return!!u.art;   // Geschütze ohne Bolzen bleiben stehen
   if(gone(u)||u.state==='flieht'||u.engaged)return true;
   if(u.weichT>0)u.weichT-=(u.side===1?KI_IV:.5);
