@@ -1,0 +1,27 @@
+PASS Epoche 1 freigegeben  {"g":true,"g3":false,"eps":["sword:1","spear:1","missile:1","cav:1","art:1","sword:0"]}
+[{"s":0,"n":"Katapulte","p":"G0_mann","a":3.15,"fig":12},{"s":0,"n":"Kettenhemdkrieger","p":"R1_comitat","a":11.55,"fig":40},{"s":0,"n":"Speerträger","p":"R1_speer","a":8.4,"fig":40},{"s":0,"n":"Bogenschützen","p":"M3_toxotes","a":6.3,"fig":33},{"s":0,"n":"Panzerreiter","p":"M3_kataphrakt","a":12.6,"fig":20},{"s":0,"n":"Hastati","p":"A1_hastatus","a":10.54,"fig":40},{"s":0,"n":"Leibwache des Publius Cornelius","p":"M3_kataphrakt","a":19.2,"fig":20},{"s":0,"n":"Triarii","p":"A1_triarius","a":7.89,"fig":40},{"s":1,"n":"Miliz","p":"A1_triarius","a":7.3,"fig":40},{"s":1,"n":"Schützen","p":"A1_veles","a":5.48,"fig":33},{"s":1,"n":"Garnison I","p":"R1_speer","a":6.8,"fig":31},{"s":1,"n":"Garnison II","p":"R1_speer","a":6.8,"fig":31},{"s":1,"n":"Leibwache des Appius Sempronius","p":"M3_kataphrakt","a":19.2,"fig":20}]
+FAIL Epoche 1: eigene Seite mit Figuren der Zeit  G0_mann R1_comitat R1_speer M3_toxotes M3_kataphrakt A1_hastatus M3_kataphrakt A1_triarius
+FAIL Epoche 1: alte Hastati schwächer als Schwertkämpfer der Zeit  10.54 < 3.15
+PASS Epoche 1: 30 s Schlacht ohne Fehler
+PASS Epoche 1: Abbau
+PASS Epoche 2 freigegeben  {"g":true,"g3":false,"eps":["sword:2","spear:2","missile:2","cav:2","art:2","sword:0"]}
+[{"s":0,"n":"Bliden","p":"G2_mann","a":3,"fig":12},{"s":0,"n":"Schwertknechte","p":"M2_knecht","a":11.02,"fig":40},{"s":0,"n":"Lanzenknechte","p":"M2_sergeant","a":8.02,"fig":40},{"s":0,"n":"Fußschützen","p":"M2_langbogen","a":6.01,"fig":33},{"s":0,"n":"Lehnsreiter","p":"M2_ritter","a":12.02,"fig":20},{"s":0,"n":"Hastati","p":"A1_hastatus","a":9.14,"fig":40},{"s":0,"n":"Leibwache des Giovanni Orsini","p":"M2_ritter","a":19.2,"fig":20},{"s":0,"n":"Triarii","p":"A1_triarius","a":6.64,"fig":40},{"s":1,"n":"Miliz","p":"A1_triarius","a":6.64,"fig":40},{"s":1,"n":"Schützen","p":"A1_veles","a":4.98,"fig":33},{"s":1,"n":"Garnison I","p":"M2_sergeant","a":6.82,"fig":31},{"s":1,"n":"Garnison II","p":"M2_sergeant","a":6.82,"fig":31},{"s":1,"n":"Leibwache des Andrea Visconti","p":"M2_ritter","a":19.2,"fig":20}]
+FAIL Epoche 2: eigene Seite mit Figuren der Zeit  G2_mann M2_knecht M2_sergeant M2_langbogen M2_ritter A1_hastatus M2_ritter A1_triarius
+FAIL Epoche 2: alte Hastati schwächer als Schwertkämpfer der Zeit  9.14 < 3
+PASS Epoche 2: 30 s Schlacht ohne Fehler
+PASS Epoche 2: Abbau
+PASS Epoche 3 freigegeben  {"g":true,"g3":false,"eps":["sword:3","spear:3","missile:3","cav:3","art:3","sword:0"]}
+[{"s":0,"n":"Kanonen","p":"G3_mann","a":3,"fig":12},{"s":0,"n":"Degenfechter","p":"N1_landsknecht","a":11.02,"fig":40},{"s":0,"n":"Spießknechte","p":"M2_pike","a":8.02,"fig":40},{"s":0,"n":"Musketiere","p":"N1_musketier","a":5.99,"fig":33},{"s":0,"n":"Pistolenreiter","p":"N1_reiter","a":12.02,"fig":20},{"s":0,"n":"Hastati","p":"A1_hastatus","a":8.32,"fig":40},{"s":0,"n":"Leibwache des Alessandro Visconti","p":"N1_reiter","a":19.2,"fig":20},{"s":0,"n":"Triarii","p":"A1_triarius","a":6.35,"fig":40},{"s":1,"n":"Miliz","p":"A1_triarius","a":6.05,"fig":40},{"s":1,"n":"Schützen","p":"A1_veles","a":4.06,"fig":33},{"s":1,"n":"Garnison I","p":"M2_pike","a":6.81,"fig":31},{"s":1,"n":"Garnison II","p":"M2_pike","a":6.81,"fig":31},{"s":1,"n":"Leibwache des Enrico Morosini","p":"N1_reiter","a":19.2,"fig":20}]
+FAIL Epoche 3: eigene Seite mit Figuren der Zeit  G3_mann N1_landsknecht M2_pike N1_musketier N1_reiter A1_hastatus N1_reiter A1_triarius
+FAIL Epoche 3: alte Hastati schwächer als Schwertkämpfer der Zeit  8.32 < 3
+PASS Epoche 3: 30 s Schlacht ohne Fehler
+PASS Epoche 3: Abbau
+PASS Epoche 4 freigegeben  {"g":true,"g3":false,"eps":["sword:4","spear:4","missile:4","cav:4","art:4","sword:0"]}
+[{"s":0,"n":"Feldartillerie","p":"G4_mann","a":3,"fig":12},{"s":0,"n":"Sturminfanterie","p":"N2_grenadier","a":11,"fig":40},{"s":0,"n":"Füsiliere","p":"N2_linie","a":8,"fig":40},{"s":0,"n":"Linieninfanterie","p":"N2_linie","a":6.01,"fig":33},{"s":0,"n":"Linienkavallerie","p":"N2_reiter","a":12,"fig":20},{"s":0,"n":"Hastati","p":"A1_hastatus","a":7.59,"fig":40},{"s":0,"n":"Leibwache des Ludovico Sforza","p":"N2_reiter","a":19.2,"fig":20},{"s":0,"n":"Triarii","p":"A1_triarius","a":5.52,"fig":40},{"s":1,"n":"Miliz","p":"A1_triarius","a":6.07,"fig":40},{"s":1,"n":"Schützen","p":"A1_veles","a":3.85,"fig":33},{"s":1,"n":"Garnison I","p":"N2_linie","a":6.8,"fig":31},{"s":1,"n":"Garnison II","p":"N2_linie","a":6.8,"fig":31},{"s":1,"n":"Leibwache des Cosimo Medici","p":"N2_reiter","a":19.2,"fig":20}]
+FAIL Epoche 4: eigene Seite mit Figuren der Zeit  G4_mann N2_grenadier N2_linie N2_linie N2_reiter A1_hastatus N2_reiter A1_triarius
+FAIL Epoche 4: alte Hastati schwächer als Schwertkämpfer der Zeit  7.59 < 3
+PASS Epoche 4: 30 s Schlacht ohne Fehler
+PASS Epoche 4: Abbau
+PASS keine Seitenfehler
+13/21 624 s
+ENDE 1 nach 628 s
