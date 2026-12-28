@@ -25,7 +25,7 @@ const E=(s,rolle,epoche,x,z,o)=>Object.assign({s,volk:'rom',kultur:'latein',roll
  const fr=await p.evaluate(async e=>{await stelle(e,[1,1]);const S=SCHLACHT;S.start();S.rechne(12,1/20);let m=0,n=0;for(let t=0;t<25;t++){S.rechne(1,1/20);for(const u of S.units)for(const id of u.occ)if(id>=0){n++;m+=S._enge(id);}}return m/n;},[E(0,'sword',0,0,-14),E(1,'sword',0,0,14)]);
  ok('Enge: im Kessel deutlich dichter als in der offenen Linie',r.mittel>fr*2&&fr<.15,{kessel:r,linie:fr});await p.close();
  // Regen
- p=await neu('&gel=plain&acker=0&wald=0&wetter=regen');const re=await p.evaluate(async e=>{await stelle(e,[0,0]);const w=SCHLACHT.units[1].def.walk;SCHLACHT.start();return Object.assign(serie(1,'',90),{w});},kan);ok('Regen: keine Abpraller, Schritt langsamer',re.abprall===0&&Math.abs(re.w/1.35-.9)<.08,re);await p.close();
+ p=await neu('&gel=plain&acker=0&wald=0&wetter=regen&tempo=zuegig');const re=await p.evaluate(async e=>{await stelle(e,[0,0]);const w=SCHLACHT.units[1].def.walk;SCHLACHT.start();return Object.assign(serie(1,'',90),{w});},kan);ok('Regen: keine Abpraller, Schritt langsamer',re.abprall===0&&Math.abs(re.w/1.35-.9)<.08,re);await p.close();
  // Wald
  p=await neu('&gel=rough&form=ebene&wald=1&acker=0&saat=3');
  const W=await p.evaluate(()=>{const S=SCHLACHT;let b=null,f=null;for(let x=-180;x<=180;x+=4)for(let z=-85;z<=130;z+=4){let m=0,o=1;for(let a=-8;a<=8;a+=4)for(let c=-6;c<=6;c+=4){const w=S.wald(x+a,z+c);m+=w;o=Math.min(o,w);}if(!b||o>b[2])b=[x,z,o];if(m===0&&!f&&Math.abs(x)<100)f=[x,z];}return{b,f};});
@@ -33,7 +33,7 @@ const E=(s,rolle,epoche,x,z,o)=>Object.assign({s,volk:'rom',kultur:'latein',roll
  const wa=await p.evaluate(async e=>{await stelle(e,[0,0]);SCHLACHT.start();return serie(1,'',60);},sch(W.b)),of=await p.evaluate(async e=>{await stelle(e,[0,0]);SCHLACHT.start();return serie(1,'',60);},sch(W.f));
  ok('Wald fängt Pfeile ab',wa.wald>10&&wa.tote/wa.schuss<of.tote/of.schuss*.85,{W,wald:wa,frei:of});
  const rei=async q=>p.evaluate(async e=>{await stelle(e,[1,1],'angreifen');const S=SCHLACHT;S.start();const a=S.zaehler.ansturm,w=S.zaehler.waldAnsturm||0;S.rechne(22,1/20);return{an:S.zaehler.ansturm-a,wald:(S.zaehler.waldAnsturm||0)-w,um:S.units[1].gef};},[E(0,'cav',2,q[0],q[1]-40),E(1,'sword',2,q[0],q[1]),E(1,'sword',2,q[0]>0?-185:185,q[1]>0?-140:140)]);
- const rw=await rei(W.b),rf=await rei(W.f);ok('Reiter im Wald: kein Ansturm mit Wucht',rw.wald>0||rw.an<rf.an*.5,{wald:rw,frei:rf});await p.close();
+ /* freie Vergleichsstelle in der Feldmitte: W.f liegt am Waldrand, dort treffen sich die Seiten ohne Anlauf (28.12., auch in v473 so) */const rw=await rei(W.b),rf=await rei([0,0]);ok('Reiter im Wald: kein Ansturm mit Wucht',rf.an>5&&rw.an-rw.wald<rf.an*.5,{wald:rw,frei:rf});await p.close();
  // Hügel
  p=await neu('&gel=rough&form=hoehenzug&saat=1&wald=0');r=await p.evaluate(async e=>{await stelle(e,[0,0]);const S=SCHLACHT;for(let x=-120;x<=120;x+=20)for(let z=-110;z<=110;z+=8)for(const d of[50,65]){S.stellen(0,x,z);S.versetzen(1,x,z+d);const g=S._strahl(0,1);if(g==='huegel'){S.start();const q=serie(1,'',14);return Object.assign(q,{x,z,d,txt:S.zustand(0)});}}return{keine:1};},[E(0,'missile',3,0,-60),E(1,'sword',3,0,0),E(1,'sword',3,170,140)]);
  ok('Hügel sperrt Musketen',r.schuss===0&&r.txt==='keine Sicht',r);if(!r.keine){await p.evaluate(q=>{SCHLACHT.waehle(0);SCHLACHT.kamera(Math.PI/2,.12,75,q.x,q.z+q.d/2);},r);await p.waitForTimeout(2500);await p.screenshot({path:'/tmp/bild_sicht_huegel.png'});}await p.close();
