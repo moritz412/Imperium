@@ -1,0 +1,21 @@
+ZI {"ep":2,"grad":3,"saat":1,"lade":20,"rech":10,"e":"sieg","t":384,"gef":[169,149],"np":[253,253],"rest":[68,67],"uhr":45,"abbruch":null,"auf":[96,"l"],"offen":"ltllt","ort":{"aussen":55,"mauer":110,"innen":20},"K":{"wurf_mauer|aussen":23,"wurf_feld|aussen":8,"wurf_feld|mauer":3,"wurf_mauer|mauer":11,"nah/sonst|mauer":68,"nah/sonst|aussen":23,"pfeil_feld|aussen":5,"nah/sonst|innen":22,"pfeil_feld|mauer":6},"bast":0,"tor":[0,0,100],"wand":2}
+LAGE 1 [2,253,253,0,"",["N40-62g>0","N40-63g>1","N40-68g>-1","N40-74g>-2","F33-45s656","R20-78s","R20-91s","R20-92s"]]
+LAGE 1 [62,227,225,0,"",["N40-26g>0","N40-40g>1","N30-6s>-1","N40-8g>-2","F17-44s76","R20-78s","R20-92s","R20-92s"]]
+LAGE 1 [122,205,219,0,"l",["N39-6s>0","N40-15g>1","N11-20g>2","N40-11g>-6","F15-7g>-10","R20-78s","R20-91s","R20-92s"]]
+LAGE 1 [180,167,150,0,"ltl",["N35-7g>-4","N40-10k>1","N11-5s>2","N39-7g>-6","F3-15g>-50","R11-33k","R8-3g","R20-92s"]]
+LAGE 1 [240,136,114,1,"ltllt",["N29-3k>-4","N39-11s>1","N93k","N316k","R8-32g","R20-20k"]]
+LAGE 1 [300,91,87,4,"ltllt",["N205k","N39-11s>1","N86k","R55g","R194k"]]
+LAGE 1 [360,81,71,4,"ltllt",["N2050s","N38-11s>1","N46k","R530k","R145k"]]
+ZI {"ep":2,"grad":3,"saat":2,"lade":16,"rech":12,"e":"niederlage","t":438,"gef":[190,105],"np":[253,253],"rest":[0,109],"uhr":0,"abbruch":null,"auf":[96,"l"],"offen":"lttl","ort":{"aussen":147,"mauer":85,"innen":0},"K":{"wurf_mauer|aussen":23,"wurf_feld|aussen":5,"wurf_mauer|mauer":14,"wurf_feld|mauer":7,"nah/sonst|mauer":56,"pfeil_feld|aussen":26,"pfeil_feld|mauer":11,"nah/sonst|aussen":45,"nah/sonst|innen":3},"bast":0,"tor":[0,0,100],"wand":2}
+ZI {"ep":2,"grad":3,"saat":3,"lade":16,"rech":11,"e":"niederlage","t":532,"gef":[208,132],"np":[253,253],"rest":[0,108],"uhr":0,"abbruch":null,"auf":[94,"l"],"offen":"ltllll","ort":{"aussen":121,"mauer":78,"innen":33},"K":{"wurf_mauer|aussen":38,"wurf_feld|aussen":11,"nah/sonst|aussen":54,"wurf_mauer|mauer":12,"wurf_feld|mauer":6,"pfeil_feld|aussen":7,"nah/sonst|mauer":51,"pfeil_feld|mauer":10,"nah/sonst|innen":19},"bast":0,"tor":[51,0,100],"wand":2}
+NEU
+ZI {"ep":2,"grad":3,"saat":1,"lade":19,"rech":9,"e":"sieg","t":360,"gef":[139,145],"np":[253,253],"rest":[84,37],"uhr":45,"abbruch":null,"auf":[96,"l"],"offen":"ltllt","ort":{"aussen":83,"mauer":76,"innen":10},"K":{"wurf_mauer|aussen":21,"wurf_feld|aussen":7,"wurf_mauer|mauer":8,"wurf_feld|mauer":5,"nah/sonst|aussen":23,"pfeil_feld|mauer":8,"nah/sonst|mauer":44,"nah/sonst|innen":19,"pfeil_feld|aussen":4},"bast":0,"tor":[0,0,100],"wand":2}
+LAGE 1 [2,253,253,0,"",["N40-62g>0","N40-63g>1","N40-68g>-1","N40-74g>-2","F33-45s656","R20-78s","R20-91s","R20-92s"]]
+LAGE 1 [62,227,227,0,"",["N40-26g>0","N40-40g>1","N30-6s>-1","N40-7g>-2","F17-44s84","R20-78s","R20-92s","R20-92s"]]
+LAGE 1 [122,190,218,0,"l",["N39-6s>0","N40-15g>1","N36-12g>-6","F15-9g>-10","R20-78s","R20-91s","R20-92s"]]
+LAGE 1 [180,158,145,0,"ltl",["N38-6s>2","N40-11k>1","N32-6g>-6","F3-10g>-40","R16-4k","R9-13g","R20-92s"]]
+LAGE 1 [240,125,63,4,"ltllt",["N376k","N334k>1","N273k","R5-51g","R3-18k","R207k"]]
+LAGE 1 [300,89,38,3,"ltllt",["N368k","N3311k>1","R50k","R3-1k","R124k"]]
+ZI {"ep":2,"grad":3,"saat":2,"lade":16,"rech":10,"e":"niederlage","t":333,"gef":[175,85],"np":[253,253],"rest":[0,117],"uhr":0,"abbruch":null,"auf":[96,"l"],"offen":"ltllt","ort":{"aussen":117,"mauer":97,"innen":16},"K":{"wurf_mauer|aussen":23,"wurf_feld|aussen":7,"wurf_mauer|mauer":8,"nah/sonst|mauer":32,"wurf_feld|mauer":3,"pfeil_feld|mauer":8,"nah/sonst|aussen":69,"pfeil_feld|aussen":4,"nah/sonst|innen":21},"bast":0,"tor":[0,0,100],"wand":2}
+ZI {"ep":2,"grad":3,"saat":3,"lade":16,"rech":9,"e":"niederlage","t":317,"gef":[188,131],"np":[253,253],"rest":[0,122],"uhr":0,"abbruch":null,"auf":[94,"l"],"offen":"ltllllt","ort":{"aussen":87,"mauer":76,"innen":51},"K":{"wurf_mauer|aussen":24,"wurf_feld|aussen":7,"wurf_mauer|mauer":10,"nah/sonst|aussen":47,"nah/sonst|mauer":42,"pfeil_feld|mauer":11,"wurf_feld|mauer":4,"pfeil_feld|aussen":7,"nah/sonst|innen":36},"bast":0,"tor":[0,0,100],"wand":2}
+ENDE 0 nach 169 s

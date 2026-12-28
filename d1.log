@@ -1,0 +1,22 @@
+ZI {"ep":2,"grad":3,"saat":1,"lade":15,"rech":10,"e":"sieg","t":424,"gef":[201,168],"np":[253,253],"rest":[40,0],"uhr":0,"abbruch":null,"auf":[96,"l"],"offen":"ltlltl","ort":{"aussen":91,"mauer":109,"innen":13},"K":{"wurf_mauer|aussen":26,"wurf_feld|aussen":14,"wurf_mauer|mauer":9,"pfeil_feld|mauer":14,"wurf_feld|mauer":1,"pfeil_feld|aussen":8,"nah/sonst|aussen":45,"nah/sonst|mauer":61,"nah/sonst|innen":23},"bast":0,"tor":[0,0,100],"wand":2}
+LAGE 1 [2,253,253,0,"",["N40-62g>0","N40-63g>1","N40-68g>-1","N40-74g>-2","F33-45s654","R20-78s","R20-91s","R20-92s"]]
+LAGE 1 [62,216,221,0,"",["N40-26g>0","N40-40g>1","N23-6s>-1","N40-8g>-2","F13-43s63","R20-78s","R20-92s","R20-92s"]]
+LAGE 1 [122,198,216,0,"l",["N39-6s>0","N40-15g>1","N9-5s>-1","N37-11g>-6","F13-9g>20","R20-78s","R20-92s","R20-92s"]]
+LAGE 1 [180,156,148,0,"ltll",["N39-7g>-4","N40-9k>1","N2-8g>-5","N31-7g>-6","F11-4k0","R4-29k","R9-11k","R20-92s"]]
+LAGE 1 [240,102,100,0,"ltllt",["N32-2k>-4","N21-16k","N281k","F1-17k0","R20-14k"]]
+LAGE 1 [300,71,78,3,"ltllt",["N31-8g>-4","N203g","F16g0","R197g"]]
+LAGE 1 [360,63,71,3,"ltllt",["N25-4s>-4","N206k","F17k0","R179k"]]
+LAGE 1 [420,40,51,3,"ltlltl",["N2227g","N65k","R125k"]]
+ZI {"ep":2,"grad":3,"saat":2,"lade":13,"rech":8,"e":"sieg","t":356,"gef":[161,137],"np":[253,253],"rest":[67,0],"uhr":0,"abbruch":null,"auf":[96,"l"],"offen":"ltltll","ort":{"aussen":81,"mauer":85,"innen":20},"K":{"wurf_mauer|aussen":21,"wurf_feld|aussen":11,"wurf_mauer|mauer":11,"nah/sonst|aussen":23,"nah/sonst|mauer":45,"pfeil_feld|aussen":5,"pfeil_feld|mauer":14,"wurf_feld|mauer":2,"nah/sonst|innen":29},"bast":0,"tor":[0,0,100],"wand":2}
+ZI {"ep":2,"grad":3,"saat":3,"lade":13,"rech":7,"e":"niederlage","t":293,"gef":[184,110],"np":[253,253],"rest":[0,110],"uhr":0,"abbruch":null,"auf":[94,"l"],"offen":"ltllllt","ort":{"aussen":138,"mauer":59,"innen":20},"K":{"wurf_mauer|aussen":27,"wurf_feld|aussen":9,"wurf_mauer|mauer":9,"nah/sonst|mauer":29,"wurf_feld|mauer":4,"pfeil_feld|mauer":11,"pfeil_feld|aussen":17,"nah/sonst|aussen":61,"nah/sonst|innen":17},"bast":0,"tor":[0,0,100],"wand":2}
+NEU
+ZI {"ep":2,"grad":3,"saat":1,"lade":14,"rech":8,"e":"sieg","t":344,"gef":[154,132],"np":[253,253],"rest":[57,84],"uhr":45,"abbruch":null,"auf":[96,"l"],"offen":"ltllltl","ort":{"aussen":113,"mauer":75,"innen":8},"K":{"wurf_mauer|aussen":19,"wurf_feld|aussen":14,"wurf_mauer|mauer":9,"wurf_feld|mauer":3,"nah/sonst|aussen":30,"nah/sonst|mauer":52,"pfeil_feld|aussen":6,"pfeil_feld|mauer":9,"nah/sonst|innen":12},"bast":0,"tor":[0,0,100],"wand":2}
+LAGE 1 [2,253,253,0,"",["N40-62g>0","N40-63g>1","N40-68g>-1","N40-75g>-2","F33-45s657","R20-78s","R20-91s","R20-92s"]]
+LAGE 1 [62,224,226,0,"",["N40-26g>0","N40-40g>1","N28-6s>-1","N40-7g>-2","F16-43s77","R20-78s","R20-92s","R20-92s"]]
+LAGE 1 [122,204,221,0,"l",["N37-6s>0","N40-15g>1","N13-26g>2","N39-11g>-6","F15-8g>-10","R20-78s","R20-91s","R20-92s"]]
+LAGE 1 [180,162,150,0,"ltl",["N36-7g>-4","N40-10k>1","N11-6s>2","N36-7g>-6","F4-10g>-50","R6-47k","R9-11k","R20-14k"]]
+LAGE 1 [240,129,102,1,"ltlllt",["N31-2k","N40-2k","N7-6s>2","N345k","R5-28k","R5-32g","R7-27k"]]
+LAGE 1 [300,61,87,1,"ltllltl",["N3947g","N62s","R5-3g","R5-2g","R6-4g"]]
+ZI {"ep":2,"grad":3,"saat":2,"lade":13,"rech":8,"e":"niederlage","t":337,"gef":[194,123],"np":[253,253],"rest":[0,111],"uhr":0,"abbruch":null,"auf":[96,"l"],"offen":"ltlt","ort":{"aussen":142,"mauer":77,"innen":9},"K":{"wurf_mauer|aussen":22,"wurf_feld|aussen":4,"wurf_mauer|mauer":12,"nah/sonst|mauer":55,"pfeil_feld|mauer":10,"nah/sonst|aussen":69,"wurf_feld|mauer":1,"pfeil_feld|aussen":11,"nah/sonst|innen":10},"bast":0,"tor":[0,0,100],"wand":2}
+ZI {"ep":2,"grad":3,"saat":3,"lade":13,"rech":8,"e":"niederlage","t":564,"gef":[182,150],"np":[253,253],"rest":[0,62],"uhr":0,"abbruch":null,"auf":[94,"l"],"offen":"ltllllt","ort":{"aussen":114,"mauer":93,"innen":36},"K":{"wurf_mauer|aussen":27,"wurf_feld|aussen":5,"nah/sonst|aussen":47,"wurf_mauer|mauer":14,"nah/sonst|mauer":47,"wurf_feld|mauer":2,"pfeil_feld|aussen":8,"pfeil_feld|mauer":5,"nah/sonst|innen":27},"bast":0,"tor":[0,0,100],"wand":2}
+ENDE 0 nach 140 s
