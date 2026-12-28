@@ -134,7 +134,7 @@ function einheitenAnlegen(){
       mkt:MKT?MKT[Math.max(0,Math.min(4,r.epoche|0))]:1,gen:r.tag==='gen',gname:r.fname||'Feldherr',auraW:Math.max(1,Math.min(1.6,r.aura||1)),genId:-1,genAlive:false,genHP0:1,genWund:false,aura:0,m0:K.mor,anfT:0,festT:0,druck:0,kiW:0,reserve:false,fern:K.fern||null,fBef:-1,fZ:-1,plaenk:true,rueck:false,zurueck:false,gedr:0,feuB:0,feuW:0,sperrG:'',sperrT:0,sperrS:false,siT:null,siG:null,stelT:0,beschuss:0,schiessT:0,mun:K.fern?K.fern.vorrat*np:0,munS:0,eng:true,fk:1,gef:0,weichT:0,fa:null,faV:1,faNoRun:false,salveT:0,salveVerbr:false,vers:false,aufT:0};
     if(r.f0!=null)u.f=r.f0;
     if(r.verst){u.state='wartet';u.ank={t:Math.max(0,+r.verst.t||60)*ZK,rand:['links','rechts','ruecken'].includes(r.verst.rand)?r.verst.rand:'hinten',grp:r.verst.grp,heer:r.verst.heer||''};if(u.ank.rand==='ruecken'&&GEL&&GEL.mauer&&GEL.mauer.seite!==u.side)u.ank.rand='rechts';}   // hinter dem Feind steht seine Stadt: von dort kann keine Hilfe kommen, sie umgeht die Stadt und kommt über die Flanke
-    U.push(u);
+    U.push(u);formStand(u);   // das Tempo der Grundordnung gilt von Anfang an
     for(let s=0;s<np;s++){
       const id=i*PRO+s;
       sKit[id]=KITIX[r.paket];sUnit[id]=i;sTon.fill(-1,id*4,id*4+4);if(!K.ele)tonSetzen(id,u);sSide[id]=side;sSt[id]=r.verst?S_WEG:S_FORM;sAct[id]=0;sSlot[id]=s;u.occ[s]=id;sMov[id]=0;sFoe[id]=-1;sAtt[id]=-1;sTgt[id]=-1;sFace[id]=-1;
@@ -418,7 +418,7 @@ function aufprallLinie(u,F){
   if(u.gat==='pike')for(let k=0;k<3;k++)ereignis('speer',u.cx+sx*(vor+2),u.cz+sz*(vor+2),k*.12);
 }
 function linienAnker(u,dt){
-  const dr=formW(u).dreh||1,fest=formW(u).starr&&u.engaged;   // Phalanx dreht langsam, im Nahkampf gar nicht zur Seite (Polybios XVIII 30)   // Anker im Nahkampf (ersetzt das Nachziehen auf den Schwerpunkt)
+  const dr=formW(u).dreh||1,fest=(formW(u).starr||u.umf)&&u.engaged;   // Phalanx dreht langsam, im Nahkampf gar nicht zur Seite (Polybios XVIII 30)   // Anker im Nahkampf (ersetzt das Nachziehen auf den Schwerpunkt)
   const F=u.nahE>=0?U[u.nahE]:null;let v=0;
   if(F&&F.sn>0){
     const dx=F.mx-u.cx,dz=F.mz-u.cz,h=Math.atan2(dx,dz),df=wrap(h-u.f),ad=Math.abs(df);

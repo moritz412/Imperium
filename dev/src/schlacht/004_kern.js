@@ -176,6 +176,13 @@ function eigenePaket(pid,rolle,ue,kultur,pak){   // 24.12.: eigene Figuren für 
   if(ue===3&&rolle==='sword'){if(/iberisch/.test(kultur))return'N1_rodela';if(/german|latein|nordisch/.test(kultur)&&/west/.test(pid))return'N1_landsknecht';}
   return null;
 }
+/* Abgleich (28.12.): Völker bei gleichen Kosten. Nur Schlachtwerte (Angriff, Abwehr, Schaden; Moral halb so stark), höchstens ±15 %; Kampagne und Preise unverändert.
+   Schlüssel: Sondertruppe (variante), sonst Figurenpaket. Messung: dev/docs/formationen_werte.md */
+const ABGLEICH={voltig:.85,jaeger:1.15,A7_hoplit:.9,A6_keltisch:1.08,A6_speer:1.05,lang:.92,
+  M3_skutatos:.93,M3_thematen:.93,M3_toxotes:.93,M3_kataphrakt:.93,M3_st_speer:1.12,M3_st_bogen:1.1,M3_st_lanze:1.1,O1_cn_speer:1.1,O1_cn_dao:1.1,O1_cn_armbrust:1.1,
+  M3_ar_speer:1.04,M3_ar_schwert:1.04,M3_ar_bogen:1.04,M3_ar_reiter:1.03,janits:1.08,
+  U1_az_schwert:.85,U1_az_speer:.85,U1_az_wurf:.85,jaguar:.85,O1_jp_tachi:1.09,samurai:1.09,teppo:1.09,O1_ashigaru:1.09,O1_jp_reiter:1.08,N1_fluegelhusar:1.15};
+const ABGLEICH_LEBEN={voltig:.85,U1_az_schwert:.92,U1_az_speer:.92,U1_az_wurf:.92,jaguar:.92};
 function schlachtEinheit(e){
   const D=KAMP;if(!D)throw new Error('Kampagnendaten nicht geladen');
   const ep=e.epoche|0,ue=e.ausruestungEpoche==null?ep:Math.min(ep,e.ausruestungEpoche|0);
@@ -233,6 +240,7 @@ function schlachtEinheit(e){
     walk:G.walk*spd,run:ele?Math.min(G.run*spd,5.5):G.run*spd,ans:G.ans*(B.chg||1),pike:B.pike||0,skirm:B.skirm?1:(rolle==='missile'?1:0),
     schild:PK.schild,bloss:!!PK.bloss,speer:rolle==='spear',sar:rolle==='spear'&&!ele&&SARISSA[pak]===1,sym:ele?'elefant':reit?G.sym:fern?(fern.typ==='stein'?'schleuder':fern.typ==='pfeil'||fern.typ==='kugel'?'bogen':'wurfspeer'):G.sym,fern,art:art?{guns:artN,crew:3,kan:/kanone|haubitze|bombarde/.test(geraet||''),geraet}:null,pakId:pak,
     reit,ele,wagen,kamel,brecher:!!B.brecher,pferd:P.pferd||null,fell:P.fell||null,gross:P.gross||1,lanze:reit&&!ele&&!wagen&&pak!=='A2_numidisch'&&pak!=='N2_husar'&&pak!=='N2_kuerass'&&pak!=='N2_graureiter'&&!FERN_PAKET[pak],rg:ele?3.0:reit?2.1:rolle==='spear'?(B.pike?1.9:1.7):1.6,reach:ele?2.4:reit?1.7:rolle==='spear'?(B.pike?1.35:1.2):1.1};   // Speerlänge: nur wenig weiter als das Schwert (war 2,0/1,45; schon 0,1 m mehr Schlagweite entschied Paargefechte)   // reit = Reiter (Pferd + Reiter je Figur) · lanze = Ansturm mit gesenkter Lanze · rg Schlagweite · reach Standabstand
+  {const k=ABGLEICH[e.variante]||ABGLEICH[pak]||1;if(k!==1){werte.atk*=k;werte.def*=k;werte.mor*=e.variante==='voltig'?k:1+(k-1)*.5;if(fern&&werte.fern)werte.fern.schaden*=k;werte.hp*=ABGLEICH_LEBEN[e.variante]||ABGLEICH_LEBEN[pak]||1;}}
   const f=[];
   if(art){f.push(ue>=3?'Geschütze: größte Reichweite, lange Nachladezeit, die Vollkugel reißt ganze Reihen':'Geschütze: größte Reichweite, lange Nachladezeit, durchschlagender Bolzen');f.push('Sehr langsam; die Bedienung wehrt sich im Nahkampf kaum');}
   else if(fern)f.push(fern.typ==='stein'?'Schleuderer: große Reichweite':fern.typ==='pfeil'?'Bogenschützen: größte Reichweite':fern.typ==='kugel'?'Musketen: schwere Treffer, langsam zu laden, Schilde helfen kaum':'Wurfspeere: kurze Reichweite');

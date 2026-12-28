@@ -1,0 +1,1 @@
+[{"n": "v4", "c": "SAATEN=32 node -r ./cloud.js form_mess.js volk4"}, {"n": "st", "c": "SAATEN=24 node -r ./cloud.js form_mess.js stoss"}, {"n": "pe", "c": "SAATEN=16 node -r ./cloud.js form_mess.js peltast"}]
