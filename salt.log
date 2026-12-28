@@ -1,0 +1,16 @@
+KONSOLE Failed to load resource: net::ERR_FAILED
+KONSOLE ReferenceError: FOTO is not defined
+    at umgebungLaden (http://localhost:8772/dev/proto/schlacht_spiel.html?g=hoch&gel=plain&klima=gemaessigt&mauer=2,2,stein,0,sturm&ring=4&orte=1&saat=5&foto=0:3407:3)
+    at beginne (http://localhost:8772/dev/proto/schlacht_spiel.html?g=hoch&gel=plain&klima=gemaessigt&mauer=2,2,stein,0,sturm&ring=4&orte=1&saat=5&foto=0:12399:21)
+    at async laden (http://local
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.waitForFunction: Timeout 900000ms exceeded.
+    at /home/runner/work/Imperium/Imperium/dev/tests/tex_bild.js:29:11 {
+  name: 'TimeoutError'
+}
+
+Node.js v22.23.5
+ENDE 1 nach 919 s
