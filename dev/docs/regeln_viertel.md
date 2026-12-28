@@ -348,3 +348,39 @@ Die Saat legt nur den Zufall des Spiels fest. Ein zweiter Lauf mit derselben Saa
 | **Es wird nur halb so viel gebaut** (Messung A): Marktflecken tragen 3 Stufen, das Gold bleibt liegen | Erst im Spiel ansehen. Wenn es sich leer anfühlt: Reichshauptstadt +2 Stufen oder Stufen teurer machen. Nicht die Staffel 1/3/5/7/9 aufweichen, sie erzwingt das Verteilen |
 | Roms Orte wachsen in 60 Runden ohne Krieg nicht über den Marktflecken hinaus (beide Systeme) | gehört nicht zu diesem Schritt, begrenzt aber die Viertel. Getrennt prüfen |
 | Wachstum durch den Volksmarkt (Konzept) | noch nicht eingebaut, zurzeit Ordnung und Steuern. Kommt mit den Ständen in Schritt 3 |
+
+## Schritt 3: Zufriedenheit nach Ständen (v469, Schalter `ZS_SCHALTER`, AN)
+
+Gilt für eigene Orte im freien Spiel, für jedes geführte Volk. KI, Geschichten und Mehrspieler: wie bisher.
+
+| Runden mit Mangel | Folge |
+| --- | --- |
+| 1 und 2 | nur Warnung: Satz auf der Stadtseite |
+| ab 3 | derselbe Ordnungsposten wie früher: Hunger −2, Bürger unzufrieden −1, Adel unzufrieden −2 |
+| ab 6 | Bauern wandern ab (Bevölkerung −0,5 % und Wachstum −3 je Runde), Bürger streiken (Steuern der Stadt −10 %), Adel grollt (Ausheben dort 10 % teurer) |
+| wieder versorgt | sofort vorbei |
+
+Schwellen wie bisher (Nahrung unter 80 %, Stände unter 50 %). Im Lagebericht höchstens eine Karte je Runde, nur bei Neuem (Runde 1, 3, 6).
+Kein Posten kommt dazu; die früheren sofort wirkenden Posten sind durch die verzögerten ersetzt.
+
+## Schritt 4: Alle Völker (v469, `VQ_ALLE`, AN)
+
+Viertel und Wahrzeichen gelten für jedes geführte Volk. Regeln für alle gleich, nur die Namen folgen Kulturkreis und Glaube (`VK_Q`, `VK_W`).
+Pferdelose Völker: „Schützen“ statt „Reiter und Schützen“, ohne Stallungen und Pferdebedarf. Islamische Reiche: Volksmarkt braucht „Honig oder Kaffee“.
+Eigene Wahrzeichenbilder: Auftrag `dev/pc/nacht_viertel/items.json`; Einbau als `x_wz_<Art>_<Kreis>` in ein geladenes Bildpaket (z. B. `pk_fb`).
+
+### Computerreiche (`VQ_KI`, steht auf AUS)
+
+Vereinfachte Fassung: Staffel der Ortsgröße für Markt, Handwerk, Kaserne, Tempel; dafür Ertrag und Last der Viertel. Ohne Mangel, Anteil, Wahrzeichen.
+Messung `viertel_mess.js … ki0,ki1`, 8 Saaten, 120 Runden, ohne Spieler (Cloud ohne Grafikkarte):
+
+| | ohne | mit |
+| --- | --- | --- |
+| Provinzen am Ende | 464 ± 6 | 465 ± 10 |
+| Heere am Ende | 185 ± 6 | 182 ± 11 |
+| Gold aller Reiche am Ende | 9.974 ± 1.275 | 11.942 ± 1.763 |
+| Gold im Mittel aller Runden | 7.328 ± 433 | 7.580 ± 112 |
+| Kriege am Ende | 43 ± 9 | 46 ± 21 |
+| Kriege insgesamt | 316 ± 18 | 323 ± 21 |
+
+Provinzen, Heere und Kriege bleiben in der Streuung, das Gold am Ende liegt 20 % höher. Deshalb bleibt der Schalter aus.
