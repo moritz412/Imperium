@@ -1,0 +1,30 @@
+PASS rom Wende 1: Bild, höchstens vier Punkte, nichts ragt heraus  {"auf":true,"h":"Völkerwanderung","n":4,"k":["Rom","Weströmisches Reich"],"w":1,"aus":[],"u":false}
+PASS passt bei 1180x820  []
+PASS Ganzer Bericht und zurück  [true,true,true]
+PASS rom Wende 1: Wahl führt weiter  [1,false,"Weströmisches Reich","Weströmisches Reich"]
+PASS rom Wende 2: Bild, höchstens vier Punkte, nichts ragt heraus  {"auf":true,"h":"Mittelalter","n":4,"k":["Weströmisches Reich","Kirchenstaat"],"w":1,"aus":[],"u":false}
+PASS rom Wende 2: Wahl führt weiter  [1,false,"Kirchenstaat","Kirchenstaat"]
+PASS rom Wende 3: Bild, höchstens vier Punkte, nichts ragt heraus  {"auf":true,"h":"Frühe Neuzeit","n":4,"k":["Kirchenstaat","Italienische Staaten"],"w":1,"aus":[],"u":false}
+PASS rom Wende 3: Wahl führt weiter  [1,false,"Italienische Staaten","Italienische Staaten"]
+PASS rom Wende 4: Bild, höchstens vier Punkte, nichts ragt heraus  {"auf":true,"h":"Napoleonisches Zeitalter","n":4,"k":["Italienische Staaten","Königreich Italien"],"w":1,"aus":[],"u":false}
+PASS rom Wende 4: Wahl führt weiter  [1,false,"Königreich Italien","Königreich Italien"]
+PASS karthago Wende 1: Bild, höchstens vier Punkte, nichts ragt heraus  {"auf":true,"h":"Völkerwanderung","n":4,"k":["Karthago","Vandalen","Mauren"],"w":1,"aus":[],"u":false}
+PASS karthago Wende 1: Wahl führt weiter  [1,false,"Mauren","Mauren"]
+PASS karthago Wende 2: Bild, höchstens vier Punkte, nichts ragt heraus  {"auf":true,"h":"Mittelalter","n":4,"k":["Mauren","Fatimiden","Almohaden"],"w":1,"aus":[],"u":false}
+PASS karthago Wende 2: Wahl führt weiter  [1,false,"Almohaden","Almohaden"]
+PASS karthago Wende 3: Bild, höchstens vier Punkte, nichts ragt heraus  {"auf":true,"h":"Frühe Neuzeit","n":4,"k":["Almohaden","Tunis"],"w":1,"aus":[],"u":false}
+PASS karthago Wende 3: Wahl führt weiter  [1,false,"Tunis","Tunis"]
+PASS karthago Wende 4: Bild, höchstens vier Punkte, nichts ragt heraus  {"auf":true,"h":"Napoleonisches Zeitalter","n":4,"k":[],"w":0,"aus":[],"u":false}
+PASS karthago Wende 4: Wahl führt weiter  [1,false,null,"Tunis"]
+PASS germanen Wende 1: Bild, höchstens vier Punkte, nichts ragt heraus  {"auf":true,"h":"Völkerwanderung","n":2,"k":[],"w":0,"aus":[],"u":false}
+PASS germanen Wende 1: Wahl führt weiter  [1,false,null,"Germanen"]
+PASS germanen Wende 2: Bild, höchstens vier Punkte, nichts ragt heraus  {"auf":true,"h":"Mittelalter","n":4,"k":["Germanen","Heiliges Römisches Reich"],"w":1,"aus":[],"u":false}
+PASS germanen Wende 2: Wahl führt weiter  [1,false,"Heiliges Römisches Reich","Heiliges Römisches Reich"]
+PASS germanen Wende 3: Bild, höchstens vier Punkte, nichts ragt heraus  {"auf":true,"h":"Frühe Neuzeit","n":4,"k":["Heiliges Römisches Reich","Habsburgermonarchie"],"w":1,"aus":[],"u":false}
+PASS germanen Wende 3: Wahl führt weiter  [1,false,"Habsburgermonarchie","Habsburgermonarchie"]
+PASS germanen Wende 4: Bild, höchstens vier Punkte, nichts ragt heraus  {"auf":true,"h":"Napoleonisches Zeitalter","n":4,"k":["Habsburgermonarchie","Rheinbund","Königreich Preußen"],"w":1,"aus":[],"u":false}
+PASS germanen Wende 4: Wahl führt weiter  [1,false,"Königreich Preußen","Königreich Preußen"]
+übersprungen chola
+PASS keine Fehler  []
+27/27
+ENDE 0 nach 134 s
