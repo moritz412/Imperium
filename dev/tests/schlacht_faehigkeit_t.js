@@ -38,7 +38,7 @@ const check = (n, c, info) => { (c ? ok : fail).push(n); console.log((c ? 'OK   
   check('Hastati: Schildkröte + Wurfsalve', L[0] === 'schildkroete+salve', L[0]);
   check('Equites: Keil', L[7] === 'keil', L[7]);
   check('Hopliten/Phalanx: Schildwall', L[11] === 'schildwall' && L[9] === 'schildwall', L[11] + '/' + L[9]);
-  check('Velites/Bogenschützen: keine', L[6] === '' && L[14] === '', '[' + L[6] + '][' + L[14] + ']');
+  check('Velites: keine; Bogenschützen: höchstens Feuerpfeile (28.12.)', L[6] === '' && (L[14] === '' || L[14] === 'feuerpfeil'), '[' + L[6] + '][' + L[14] + ']');
 
   // ---------- 1 Schildkröte: Beschuss ohne / mit, je 60 s Spielzeit ----------
   const beschuss = async (schild) => {

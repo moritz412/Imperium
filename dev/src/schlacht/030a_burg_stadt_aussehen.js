@@ -621,7 +621,7 @@ if(ty<2.5){a=pow(max(0.,1.-r),2.2)*vD.w;gl_FragColor=vec4(vec3(1.,.40,.10)*a*.85
 a=smoothstep(1.,.2,r)*vD.w;gl_FragColor=vec4(vec3(1.,.55,.18)*a,a*.3)*(1.-vN);}`}));
       fm.frustumCulled=false;fm.renderOrder=3;scene.add(fm);m.userData.feuer=fm;
       // Haus k anzünden (ohne k: das nächste zu x); Startzeit in Sekunden der Wetteruhr
-      m.userData.zuend=(x,vor,z)=>{let k=-1,d=1e9;for(let i=0;i<K.length;i++)if(K[i][5]>1e5){const e=RI&&z!=null?Math.hypot(K[i][0]-x,K[i][2]-z):Math.abs(K[i][0]-(x||0));if(e<d){d=e;k=i;}}if(k<0)return false;K[k][5]=UWT.value+(vor||0);brfSetzen(K);FEUER.push(K[k].slice(0,5));const G=K.length;let o=0;for(const n of[NR,1,NF,NG]){for(let j=0;j<n;j++)aZ.array[o+k*n+j]=K[k][5];o+=G*n;}aZ.needsUpdate=true;return true;};
+      m.userData.zuend=(x,vor,z,max)=>{let k=-1,d=max||1e9;for(let i=0;i<K.length;i++)if(K[i][5]>1e5){const e=RI&&z!=null?Math.hypot(K[i][0]-x,K[i][2]-z):Math.abs(K[i][0]-(x||0));if(e<d){d=e;k=i;}}if(k<0)return false;K[k][5]=UWT.value+(vor||0);brfSetzen(K);FEUER.push(K[k].slice(0,5));const G=K.length;let o=0;for(const n of[NR,1,NF,NG]){for(let j=0;j<n;j++)aZ.array[o+k*n+j]=K[k][5];o+=G*n;}aZ.needsUpdate=true;return true;};
       m.userData.feuerStaerke=uS;m.userData.herde=K;}}
   return m;
 })();
