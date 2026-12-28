@@ -1,7 +1,7 @@
-// node -r ./cloud.js see_mess.js [laeufe=6] – Seeschlacht Computer gegen Computer ohne Bild, je Epoche: Dauer, Sieger, versenkt / genommen / geflohen / verbrannt, Männer. Misst nur, prüft nichts.
-const {chromium}=require('playwright');const PORT=process.env.PORT||8772,N=+(process.argv[2]||6);
-(async()=>{const b=await chromium.launch();for(const ep of['','2','3','5','4']){const A=[];
- for(let k=0;k<N;k++){const p=await b.newPage({viewport:{width:320,height:200}});p.setDefaultTimeout(400000);p.on('pageerror',e=>console.log('FEHLER',e.message));await p.route(/fonts\.g/,r=>r.abort());
+// node -r ./cloud.js see_mess.js [laeufe=6] [tausch.json] – Seeschlacht Computer gegen Computer ohne Bild, je Epoche: Dauer, Sieger, versenkt / genommen / geflohen / verbrannt, Männer. Misst nur, prüft nichts.
+const {chromium}=require('playwright');const PORT=process.env.PORT||8772,N=+(process.argv[2]||6),fs=require('fs'),TA=process.argv[3]?JSON.parse(fs.readFileSync(process.argv[3])):[],EPS=(process.env.EP||'1,2,3,5,4').split(',').map(e=>e==='1'?'':e);   // Tauschdatei wie bei balance_mess.js, EP=1,2 begrenzt
+(async()=>{const b=await chromium.launch();for(const ep of EPS){const A=[];
+ for(let k=0;k<N;k++){const p=await b.newPage({viewport:{width:320,height:200}});p.setDefaultTimeout(400000);p.on('pageerror',e=>console.log('FEHLER',e.message));await p.route(/fonts\.g/,r=>r.abort());await p.route(/seeschlacht\.js/,async r=>{let s=fs.readFileSync(__dirname+'/../proto/seeschlacht.js','utf8');for(const[a,z]of TA){if(s.split(a).length!==2)console.log('FEHLER Tausch',a.slice(0,60));s=s.split(a).join(z);}r.fulfill({body:s,contentType:'text/javascript; charset=utf-8'});});
   await p.addInitScript(k=>{let z=k*7919+11;Math.random=()=>{z=z+0x6D2B79F5>>>0;let t=Math.imul(z^z>>>15,1|z);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};},k);
   try{await p.goto(`http://localhost:${PORT}/dev/proto/seeschlacht.html?g=niedrig&test${ep?'&ep='+ep:''}`);await p.waitForFunction(()=>window.SEE&&SEE.bereit,null,{polling:300});
   const r=await p.evaluate(async()=>{const E=SEE,U=E.U;E.KIS[0]=E.KIS[1]=true;E.start();const m0=[0,1].map(s=>U.filter(u=>u.s===s||(!!u.s)===!!s).reduce((a,u)=>a+u.men,0)),erst={feuer:null,entern:null,verlust:null},bk=new Set();let feuerZ=0;
