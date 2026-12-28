@@ -1,0 +1,1 @@
+[{"n": "a", "c": "node -r ./cloud.js film_t.js still karte0,karte2 960 2"}, {"n": "b", "c": "node -r ./cloud.js film_t.js still karte3,karte4 960 2"}]
