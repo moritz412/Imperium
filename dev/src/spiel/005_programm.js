@@ -374,7 +374,7 @@ const VARIANTS={
 };
 // Gelieferte Einheitenbilder für Typen (img/u_sp_<key>.webp); fehlt eines, gilt das Bild der Grundklasse
 const SP_IMGS=['schleud','hoplit','phalanx','legion','langschw','falx','leichtr','harch','wagen','torsion','foeder','varanger','speerwall','husk','berserker','kata','nubbow','bombarde','hellebarde','pikenier','lang','mamluk','ghazi','armbr','ritter','ulan','haubitze','speermil','jaeger','voltig','husar','garde','feldkan','grenad','tercio','dragoner','kuerass','bogen','sergeant','feudal','landsk','janits','speerw','kosak','evocati','manipel','paladin','sachs','socii','heerbann','scara','numid','scutar','libyer','balear','germreit','streitw','himkav','khurasani','baske','bondi','fyrd','machimoi','soldurii','aksumsp','habbog','auxreit','langobr','galater','halqa','templer','mongbog','chinkat','mandinka','malibog','balestr','condott','sipahi','azab','topcu','conquist','chasseur','kontin','rajput','inkakeule','minute','mansab','tlaxcal','arkebus','sepoy','atlatl','adlerkr','mongpanz','naffat','comreit','waldkr','mapureit','mapulanz','guecha','orejon','tarbog','holkan','elef2','samurai','chinarmbr'];
-/* Bis die gemalten Karten da sind (Auftrag dev/pc/28_items.json), zeigt die Karte ein verwandtes Bild */
+/* Bis die gemalten Karten da sind (Auftrag dev/pc/besondere_karten_items.json), zeigt die Karte ein verwandtes Bild */
 const SP_WIE={praetor:'evocati',silbersch:'phalanx',heilschar:'libyer',gaesat:'galater',plattenr:'ritter',gewalth:'pikenier',almogavar:'baske',doppels:'landsk',langkerl:'grenad',graureiter:'dragoner'};
 const VKEY={};for(const k in VARIANTS)VKEY[VARIANTS[k].n]=k;
 // Grundeinheiten können in diese Typen umgeschult werden
