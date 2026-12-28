@@ -40,7 +40,8 @@ let ziele=[],FO=null;
 /* FO: Blickpunkt der Kamera am Boden, dort spielt das Leben */
 const freiOrt=(x,zz)=>{const k=nahFrei(x,zz);return k<0?null:mitte(k);};
 const zufallsZiel=(x,zz,weit)=>{for(let i=0;i<30;i++){const q=FO&&z()<.75?[FO.x+zw(-24,24),FO.z+zw(-24,24)]:z()<.7?wahl(ziele):[x+zw(-weit,weit),zz+zw(-weit,weit)];const d=Math.hypot(q[0]-x,q[1]-zz);if(d<8||d>weit*1.6)continue;const p=freiOrt(q[0]+zw(-2,2),q[1]+zw(-2,2));if(p)return p;}return freiOrt(x+zw(-12,12),zz+zw(-12,12));};
-const person=(kit,x,zz,dreh,clip,extra)=>{if(L.some(o=>Math.hypot(o.x-x,o.z-zz)<.55))return null;const gr=kit>=5?zw(.91,.96):zw(.95,1.04),a=Object.assign({kit,x,z:zz,dreh,gr,clip,alt:clip,seit:-zw(0,9),wechsel:-9,w:zw(.9,1.1),ton:[Math.floor(z()*FARBEN.length),Math.floor(z()*FARBEN.length),zw(.85,1.15),zw(.85,1.1)],weg:null,pause:0,art:'steht'},extra||{});L.push(a);return a;};
+const person=(kit,x,zz,dreh,clip,extra)=>{if(L.some(o=>Math.hypot(o.x-x,o.z-zz)<.55))return null;
+  if(!(extra&&extra.art==='geht'))for(let i=0;i<KITS.length&&L.some(o=>o.art==='steht'&&o.kit===kit&&Math.hypot(o.x-x,o.z-zz)<1.15);i++)kit=(kit+1)%KITS.length;const gr=kit>=5?zw(.91,.96):zw(.95,1.04),a=Object.assign({kit,x,z:zz,dreh,gr,clip,alt:clip,seit:-zw(0,9),wechsel:-9,w:zw(.9,1.1),ton:[Math.floor(z()*FARBEN.length),Math.floor(z()*FARBEN.length),zw(.85,1.15),zw(.85,1.1)],weg:null,pause:0,art:'steht'},extra||{});L.push(a);return a;};
 const setze=(a,clip,w)=>{if(a.clip===clip){return;}a.alt=a.clip;a.wOld=a.w;a.seitAlt=a.seit;a.clip=clip;a.seit=uhr-zw(0,1);a.wechsel=uhr;if(w!=null)a.w=w;};
 function start(st,freiFn){FO=null;ST=st;frei=freiFn;rs=90+st.plan.saat*13;uhr=0;L=[];gitter();const R=ST.RI,g=ST.g,anzahl=[60,86,108][g];
   ziele=[];for(let i=0;i<10;i++){const a=i/10*TAU;ziele.push([R.cx+Math.sin(a)*R.PR*.7,R.cz+Math.cos(a)*R.PR*.7]);}
@@ -85,13 +86,18 @@ function tick(dt,cam,ruht){if(!netze||!ST)return;uhr+=dt;ZEIT.value=uhr;let plan
   for(const a of L){if(a.art!=='geht')continue;
     if(!a.weg){a.pause-=dt;setze(a,'stehen',1);if(a.pause<=0&&planen>0){planen--;const p=zufallsZiel(a.x,a.z,40);a.weg=p&&suche(a.x,a.z,p[0],p[1]);if(!a.weg)a.pause=1;}continue;}
     /* kommt jemand nicht voran: neuer Weg, und kurz ohne Ausweichen durch das Gedränge */
-    a.ct=(a.ct||0)+dt;a.durch=Math.max(0,(a.durch||0)-dt);if(a.ct>4){if(a.cp&&Math.hypot(a.x-a.cp[0],a.z-a.cp[1])<.8){a.durch=3;a.weg=null;a.pause=.1;}a.cp=[a.x,a.z];a.ct=0;if(!a.weg)continue;}
+    a.ct=(a.ct||0)+dt;a.durch=Math.max(0,(a.durch||0)-dt);if(a.ct>4){if(a.cp&&Math.hypot(a.x-a.cp[0],a.z-a.cp[1])<.8){a.durch=3;a.weg=null;a.pause=.1;
+        /* zweimal in Folge festgefahren: ein paar Schritte weiter neu ansetzen */
+        if((a.fest=(a.fest||0)+1)>1){a.fest=0;for(let i=0;i<20;i++){const k=zelle(a.x+zw(-5,5),a.z+zw(-5,5)),c=mitte(k);if(F[k]&&Math.hypot(c[0]-cx,c[1]-cz)>3&&!L.some(o=>o!==a&&Math.hypot(o.x-c[0],o.z-c[1])<1.2)){a.x=c[0];a.z=c[1];break;}}}}else a.fest=0;a.cp=[a.x,a.z];a.ct=0;if(!a.weg)continue;}
     const P=a.weg[0];let tx=P[0],tz=P[1];const lx=tx-a.x,lz=tz-a.z,ld=Math.hypot(lx,lz)||1e-6;
     /* Die Stelle folgt genau dem geprüften Weg, die Figur dreht sich weich hinterher. Rechts halten, wo Platz ist */
     if(ld>1.5){const x=a.x+lx/ld*1.4-lz/ld*a.spur,zz=a.z+lz/ld*1.4+lx/ld*a.spur;if(sicht(a.x,a.z,x,zz)){tx=x;tz=zz;}}
     let w=Math.atan2(tx-a.x,tz-a.z),tempo=1,vx=Math.sin(w),vz=Math.cos(w);
     /* dem Betrachter Platz lassen; um andere herumgehen */
-    if(nah&&Math.hypot(cx-a.x,cz-a.z)<1.5&&(cx-a.x)*vx+(cz-a.z)*vz>0){if((a.stau=(a.stau||0)+dt)<2.5){setze(a,'stehen',1);continue;}a.stau=0;const q=freiOrt(a.x+(a.x-cx)*5,a.z+(a.z-cz)*5);a.weg=q&&suche(a.x,a.z,q[0],q[1]);a.pause=.2;continue;}a.stau=0;   // vom Betrachter weg
+    let aus=false;
+    if(nah&&Math.hypot(cx-a.x,cz-a.z)<1.5&&(cx-a.x)*vx+(cz-a.z)*vz>0){const s0=(cx-a.x)*vz-(cz-a.z)*vx>0?-1:1;
+      for(const q of[s0*1.2,-s0*1.2,s0*2,-s0*2]){const w2=w+q;if(ganz(a.x+Math.sin(w2)*.6,a.z+Math.cos(w2)*.6)){w=w2;vx=Math.sin(w);vz=Math.cos(w);aus=true;break;}}
+      if(!aus){setze(a,'stehen',1);continue;}}
     for(const o of L){if(a.durch)break;if(o===a)continue;const ex=o.x-a.x,ez=o.z-a.z,r=ex*ex+ez*ez;if(r<.8&&ex*vx+ez*vz>.12){const w2=w+(ex*vz-ez*vx>0?-1:1)*.9;if(frei(a.x+Math.sin(w2)*.6,a.z+Math.cos(w2)*.6)){w=w2;vx=Math.sin(w);vz=Math.cos(w);}tempo=.7;break;}}
     const e=Math.atan2(Math.sin(w-a.dreh),Math.cos(w-a.dreh));a.dreh+=Math.max(-dt*5,Math.min(dt*5,e));
     setze(a,a.gang,a.v/(GEHV*a.gr));

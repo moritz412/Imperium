@@ -51,10 +51,11 @@ const bl=[];for(const s of[0,3]){const p=await seite(`besuch=rom&blick=markt&stu
 ok('Stufe 0 und 3: gleiche Häuser, gleiche Bauplätze, gleicher Blickpunkt',bl[0].h===bl[1].h&&bl[0].p===bl[1].p&&bl[0].k===bl[1].k,bl.map(x=>[x.k,x.n]));ok('Standbild ohne Oberfläche',bl[0].ui===0&&bl[1].ui===0);
 /* ohne Schalter unverändert: Schlachtstadt zum Vergleich */
 {const p=await seite('mauer=2,0,stein,0,sturm&ring=4&gross=2&saat=11&plan=1&g=hoch');ok('Ohne ?besuch: Schlacht wie bisher, kein Besuch',await p.evaluate(()=>!window.STADTBESUCH&&!document.getElementById('bes')&&SCHLACHT.units.length>0));
+  Z['Schlachtstadt (mit Heeren)']=await zahlen(p);
   /* kein türkiser Überlauf rund um die Sonne (alle Himmelsrichtungen, flacher Blick) */
   let tuerkis=0;for(let k=0;k<8;k++){await p.evaluate(a=>{SCHLACHT.kamera(a,.06,140,0,0);},k*Math.PI/4);await p.waitForTimeout(1500);const png=(await p.screenshot({timeout:120000,path:'/tmp/bild_himmel'+k+'.png'}));
     if(png)tuerkis+=await p.evaluate(async u=>{const i=new Image();i.src=u;await i.decode();const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const g=c.getContext('2d');g.drawImage(i,0,0);const d=g.getImageData(0,0,i.width,i.height*.6|0).data;let n=0;for(let q=0;q<d.length;q+=4)if(d[q+1]>246&&d[q+2]>232&&d[q]<d[q+1]-18)n++;return n;},'data:image/png;base64,'+png.toString('base64'));}
-  ok('Schlacht: kein türkiser Fleck im Himmel',tuerkis<60,tuerkis);Z['Schlachtstadt (mit Heeren)']=await zahlen(p);await p.close();}
+  ok('Schlacht: kein türkiser Fleck im Himmel',tuerkis<60,tuerkis);await p.close();}
 console.log('ZAHLEN '+JSON.stringify(Z,null,1));
 {const S=Z['Schlachtstadt (mit Heeren)'],B=Object.entries(Z).filter(([k])=>k!=='Schlachtstadt (mit Heeren)'),zu=B.filter(([k,v])=>v.aufrufe>=S.aufrufe||v.dreiecke>=S.dreiecke);ok('Besuch unter der Schlachtstadt mit Heeren (Aufrufe und Dreiecke)',!zu.length,zu);}
 ok('keine Seitenfehler',!err.length,err.slice(0,3));console.log(`${R.filter(x=>x).length}/${R.length}`);await b.close();process.exit(R.every(x=>x)?0:1);})();
