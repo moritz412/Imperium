@@ -1,0 +1,17 @@
+KONSOLE Failed to load resource: net::ERR_FAILED
+KONSOLE TypeError: Cannot read properties of undefined (reading '3')
+    at Object.putz (http://localhost:8772/dev/proto/schlacht_spiel.html?besuch=rom&stand=gross&g=hoch&bau=markt,handwerk,heer,geist:9629:52)
+    at HANTIK (http://localhost:8772/dev/proto/schlacht_spiel.html?besuch=rom&stand=gross&g=hoch&b
+LADEN Fehler: Cannot read properties of undefined (reading '3')
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.evaluate: ReferenceError: STADTBESUCH is not defined
+    at eval (eval at evaluate (:290:30), <anonymous>:1:17)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /home/runner/work/Imperium/Imperium/dev/tests/stadtzustand_bild.js:8:9
+
+Node.js v22.23.5
+ENDE 1 nach 21 s
