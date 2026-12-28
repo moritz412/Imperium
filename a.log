@@ -1,0 +1,11 @@
+waechter geladen mit Vorlauf in 47.6 s {"vorlauf":2,"einheiten":48,"figuren":2781,"front":[[-90,27],[-60,-5],[-30,-17],[0,-19],[30,-14],[60,-2],[90,15]],"sonne":[0.19,0.1,-0.98],"spitzen":[[[1,-76,-89,"marsch"],[2,-58,-90,"marsch"],[3,-37,-90,"marsch"],[4,-19,-89,"marsch"],[5,0,-89,"marsch"],[6,19,-90,"marsch"]],[[0,3,-19,"steht"]]]}
+waechter Kamera 0 960 px 6 Proben 78.3 s
+waechter Kamera 1 960 px 6 Proben 79.9 s
+waechter Kamera 2 960 px 6 Proben 82.9 s
+waechter {"vorlauf":2,"einheiten":48,"figuren":2781,"aufrufe":292,"dreiecke":14009469,"front":[[-90,27],[-60,-5],[-30,-17],[0,-19],[30,-14],[60,-2],[90,15]],"sonne":[0.19,0.1,-0.98],"spitzen":[[[1,-76,-89,"marsch"],[2,-58,-89,"marsch"],[3,-37,-90,"marsch"],[4,-19,-89,"marsch"],[5,0,-89,"marsch"],[6,19,-90,"marsch"]],[[0,3,-19,"steht"]]]}
+heer geladen mit Vorlauf in 39.0 s {"vorlauf":2.5,"einheiten":57,"figuren":3380,"front":[[-90,27],[-60,-5],[-30,-17],[0,-19],[30,-14],[60,-2],[90,15]],"sonne":[0.14,0.12,-0.98],"spitzen":[[[28,-68,-127,"marsch"],[29,-55,-130,"marsch"],[30,-31,-130,"marsch"],[31,-14,-131,"marsch"],[32,0,-127,"marsch"],[33,14,-130,"marsch"]],[[0,-38,-61,"steht"],[1,-25,-62,"steht"],[2,-13,-62,"steht"],[3,1,-63,"steht"],[4,13,-62,"steht"],[5,25,-62,"steht"]]]}
+heer Kamera 0 960 px 6 Proben 132.1 s
+heer Kamera 1 960 px 6 Proben 158.4 s
+heer Kamera 2 960 px 6 Proben 110.2 s
+heer {"vorlauf":2.5,"einheiten":57,"figuren":3380,"aufrufe":469,"dreiecke":19130040,"front":[[-90,27],[-60,-5],[-30,-17],[0,-19],[30,-14],[60,-2],[90,15]],"sonne":[0.14,0.12,-0.98],"spitzen":[[[28,-68,-127,"marsch"],[29,-55,-130,"marsch"],[30,-31,-130,"marsch"],[31,-13,-131,"marsch"],[32,0,-127,"marsch"],[33,14,-130,"marsch"]],[[0,-38,-61,"steht"],[1,-25,-62,"steht"],[2,-13,-62,"steht"],[3,1,-63,"steht"],[4,13,-62,"steht"],[5,25,-62,"steht"]]]}
+ENDE 0 nach 735 s
