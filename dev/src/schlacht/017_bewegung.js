@@ -280,7 +280,7 @@ function figuren(dt){
       if(u.ele){sTT[i]-=dt;if(sTT[i]<=0){sTT[i]=.3;elefTrampel(i,3.4,1.2,.6,false);}}
     }
     else if(st===S_KAMPF&&u.linie){   // Linienkampf: an der Leine um den eigenen Platz
-      const f=sFoe[i],gl=Math.min(3,(sSlot[i]/u.br)|0),wk=wankt(u,i);slotPos(u,sSlot[i],i);
+      const f=sFoe[i],gl=Math.min(3,(sSlot[i]/u.br)|0),wk=wankt(u,i),um=sUm[i]!==0&&sSlot[i]>=u.br*2&&u.nahE>=0;if(um)umWeg(u,i);else slotPos(u,sSlot[i],i);
       if(wk){_tx-=Math.sin(u.f)*2.4;_tz-=Math.cos(u.f)*2.4;}
       if(BU&&!u.wehr)BU.platz(u,BU.v(u));
       if(FLU&&furtZiel(sX[i],sZ[i],_tx,_tz)||WA&&!u.wehr&&wandZiel(sX[i],sZ[i],_tx,_tz,BU?BU.v(u):reit===1||sSide[i]===WA.seite)){_tx=_fx;_tz=_fz;}
@@ -289,13 +289,13 @@ function figuren(dt){
         const dx=sX[f]-sX[i],dz=sZ[f]-sZ[i],d=Math.sqrt(dx*dx+dz*dz)+1e-6;face=Math.atan2(dx,dz);
         if(u.pauseT<=0){
           const re=K.reach+(sRad[f]>1?1.3:0)+(K.sar?.5+gl*1.1:K.speer?gl*.5:0);gx=sX[f]-dx/d*re;gz=sZ[f]-dz/d*re;
-          let L=LEINE[gl]+(u.gat==='wild'&&u.charge>0?sWild[i]*.25:0);if(sDu[i]===f){L+=1.1;const q=((i+f)&1?1:-1)*.42;gx-=dz/d*q;gz+=dx/d*q;}   // Zweikampf: tritt vor die Reihe und umkreist den Gegner
+          let L=(um?1.3:LEINE[gl])+(u.gat==='wild'&&u.charge>0?sWild[i]*.25:0);if(sDu[i]===f){L+=1.1;const q=((i+f)&1?1:-1)*.42;gx-=dz/d*q;gz+=dx/d*q;}   // Zweikampf: tritt vor die Reihe und umkreist den Gegner
           if(sFrei[i]>3||(U[sUnit[f]].state==='flieht'&&u.lnN<2))L=5.5;else if(Math.abs(wrap(face-u.f))>1.2)L=Math.max(L,1.6);
           const ex=gx-_tx,ez=gz-_tz,l=Math.hypot(ex,ez);if(l>L){gx=_tx+ex/l*L;gz=_tz+ez/l*L;}
         }
       }
       if(sDelay[i]<=0){const dx=gx-sX[i],dz=gz-sZ[i],d=Math.sqrt(dx*dx+dz*dz)+1e-6;
-        if(d>.18){const ds=Math.min(((u.stoss&&u.charge>0)||d>5?K.run:K.walk*1.25)*sJit[i]*(1-.25*sFat[i]),d*2.2+.1);dvx=dx/d*ds;dvz=dz/d*ds;}}
+        if(d>.18){const ds=Math.min(((u.stoss&&u.charge>0)||d>(um?1.5:5)?K.run:K.walk*1.25)*sJit[i]*(1-.25*sFat[i]),d*2.2+.1);dvx=dx/d*ds;dvz=dz/d*ds;}}
     }
     else if(st===S_KAMPF){
       const f=sFoe[i];
