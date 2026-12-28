@@ -1,0 +1,13 @@
+ZI {"ep":3,"grad":3,"saat":1,"lade":17,"rech":20,"e":"niederlage","t":449,"gef":[232,147],"np":[304,304],"rest":[47,99],"uhr":0,"abbruch":[0,0],"auf":[78,"b"],"offen":"bt","ort":{"aussen":208,"mauer":24,"innen":0},"K":{"bastion|aussen":72,"wurf_mauer|aussen":76,"wurf_mauer|mauer":16,"nah/sonst|mauer":18,"nah/sonst|innen":2,"nah/sonst|aussen":43,"wurf_feld|aussen":5},"bast":7,"tor":[79,0,68],"wand":6}
+LAGE 1 [2,304,304,0,"",["F33-68g528","F33-60g528","F33-55g528","F33-60g528","N40-86s","N40-75s","N40-80s","R20-100s","R20-82s","A12-99s*-3144"]]
+LAGE 1 [62,286,304,0,"",["F30-34s480","F33-34s528","F33-34s528","F21-34s336","N40-25g>0","N38-43g>-6","N39-37g>6","R20-100s","R20-82s","A12-99s*-3127"]]
+LAGE 1 [122,255,271,0,"b",["F29-34s464","F33-34s528","F33-34s528","F18-33s288","N39-6s>0","N35-28g>-6","N21-29g>6","R150g","R201k","A12-100s109"]]
+LAGE 1 [180,191,181,0,"bt",["F25-34s325","F28-34s392","F33-34s462","F16-34s240","N39-19g>7","N28-16g>-6","N2-5s>6","R3-40k","R5-11k","A12-100s96"]]
+LAGE 1 [240,134,163,0,"bt",["F24-34s264","F28-34s280","F33-34s363","F9-33s126","N23-24g>7","N3-11s>-6","R2-14g","A12-100s96"]]
+LAGE 1 [300,115,119,0,"bt",["F20-33s141","F28-34s158","F33-34s330","F8-33s112","N13-9g>7","R1-36s","A12-100s96"]]
+LAGE 1 [360,112,106,0,"bt",["F19-33s57","F28-34g88","F33-36g>-6330","F7-26g98","N12-6g>7","R1-7g","A12-100s96"]]
+LAGE 1 [420,55,100,0,"bt",["F26-32g>-675","F5-28g70","N12-5s>7","A12-99s96"]]
+ZI {"ep":3,"grad":3,"saat":2,"lade":13,"rech":14,"e":"sieg","t":317,"gef":[146,153],"np":[304,304],"rest":[150,31],"uhr":45,"abbruch":null,"auf":[78,"b"],"offen":"bt","ort":{"aussen":142,"mauer":9,"innen":3},"K":{"wurf_mauer|aussen":53,"bastion|aussen":65,"wurf_feld|aussen":9,"nah/sonst|mauer":14,"bastion|mauer":1,"nah/sonst|innen":1,"wurf_feld|innen":1,"wurf_mauer|innen":2},"bast":7,"tor":[46,0,97],"wand":5}
+ZI {"ep":3,"grad":3,"saat":3,"lade":13,"rech":17,"e":"sieg","t":416,"gef":[172,195],"np":[304,304],"rest":[107,0],"uhr":0,"abbruch":null,"auf":[80,"b"],"offen":"btt","ort":{"aussen":162,"mauer":35,"innen":0},"K":{"wurf_mauer|aussen":11,"bastion|aussen":76,"wurf_feld|aussen":15,"nah/sonst|mauer":27,"nah/sonst|aussen":3,"wurf_feld|mauer":17,"wurf_feld|innen":2,"geschuetz|aussen":19,"bastion|mauer":2},"bast":7,"tor":[0,53,0],"wand":4}
+ZI {"ep":3,"grad":3,"saat":4,"lade":13,"rech":19,"e":"niederlage","t":557,"gef":[226,121],"np":[304,304],"rest":[24,92],"uhr":0,"abbruch":[0,2],"auf":[80,"b"],"offen":"btl","ort":{"aussen":217,"mauer":33,"innen":2},"K":{"bastion|aussen":94,"wurf_feld|aussen":10,"wurf_mauer|aussen":50,"nah/sonst|mauer":39,"nah/sonst|innen":6,"wurf_mauer|mauer":9,"nah/sonst|aussen":17,"bastion|mauer":1},"bast":7,"tor":[92,0,100],"wand":4}
+ENDE 0 nach 134 s
