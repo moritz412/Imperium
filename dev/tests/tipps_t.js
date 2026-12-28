@@ -12,7 +12,8 @@ await p.route(/\/imperium\.html/,r=>r.fulfill({body:fs.readFileSync(path.join(__
 await p.route(/\/proto\//,r=>{const f=path.join(__dirname,'../proto',decodeURIComponent(new URL(r.request().url()).pathname.replace(/^.*\/proto\//,'')));if(!fs.existsSync(f))return r.fulfill({status:404,body:''});r.fulfill({body:fs.readFileSync(f),contentType:MIME[path.extname(f)]||'application/octet-stream'});});
 await p.goto(`http://localhost:${PORT}/imperium.html?eschlacht=1`,{timeout:300000});await p.waitForFunction(()=>document.getElementById('loading').hidden,null,{polling:1000});
 const halt=()=>p.evaluate(()=>{if(TIPP.el)TIPP.bis=1e12;});   // Software-Grafik ist langsam: Hinweis für Bild und Tipp festhalten
-const bild=async n=>{await halt();await p.screenshot({path:`/tmp/bild_tipp_${G}_${n}.png`});};
+const bild=async n=>{await halt();const vor=await p.evaluate(()=>{const d=document.querySelector('#tipp');if(!d)return null;d.style.animation='none';const q=d.getBoundingClientRect(),t=document.elementFromPoint(q.left+q.width/2,q.top+q.height/2);return{o:getComputedStyle(d).opacity,oben:d.contains(t),t:t&&(t.id||t.tagName)};});
+  await p.waitForTimeout(1500);await p.screenshot({path:`/tmp/bild_tipp_${G}_${n}.png`});const nach=await p.evaluate(()=>!!document.querySelector('#tipp'));if(!/schalter/.test(n))ok('Bild '+n+': Hinweis sichtbar und obenauf',vor&&vor.oben&&vor.o==='1'&&nach,{vor,nach});};
 // Ein Hinweis soll verdeckt keinen Knopf; liegt ganz im Bild
 const lage=()=>p.evaluate(()=>{const d=document.querySelector('#tipp');if(!d)return{da:false};const q=d.getBoundingClientRect(),weg=[];
   for(const e of document.querySelectorAll('button')){if(d.contains(e)||!e.offsetWidth||getComputedStyle(e).visibility==='hidden')continue;const r=e.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,t=document.elementFromPoint(x,y);if(t&&d.contains(t))weg.push(e.id||e.textContent.slice(0,20));
