@@ -119,7 +119,7 @@ function baueGeschosse(){   // Speere liegen in Flugrichtung (Bahn-Tangente), St
         M[o+8]=fx;M[o+9]=fy;M[o+10]=fz;M[o+11]=0;
         const sk=gSk[q];if(sk!==1)for(let e=0;e<11;e++)M[o+e]*=sk;
       }
-      if(k===1&&a===1&&gNa[q]&&gGl[q]!==gT[q]){gGl[q]=gT[q];tl(KLEIN,px,py+.12,pz,0,.4,0,.12,.8,1,2,py-3);}   // brennende Lunte am fliegenden Topf; bei Pause keine neue Flamme
+      if(k===1&&a===1&&gNa[q]&&gGl[q]!==gT[q]){gGl[q]=gT[q];tl(KLEIN,px,py+.14,pz,0,.4,0,.3,.85,1,2,py-3);}   // brennende Lunte am fliegenden Topf; bei Pause keine neue Flamme
       M[o+12]=px;M[o+13]=py;M[o+14]=pz;M[o+15]=1;n++;
     }
     m.count=n;m.instanceMatrix.needsUpdate=true;
