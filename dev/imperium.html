@@ -670,7 +670,7 @@ h3.fh{font-size:12px;margin:22px 0 12px}
 .office{border:1px solid var(--line);border-radius:12px;background:var(--panel-2);padding:10px;margin:0 0 10px}.oh{display:flex;gap:10px;align-items:center}.oh>div{flex:1;min-width:0;display:flex;flex-direction:column}.oh b{font-size:16px}.oh small{font-size:12.5px;color:var(--muted)}.oico{font-size:26px;width:40px;text-align:center}
 .cands{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px;margin-top:8px}.cand{display:flex;flex-direction:column;gap:2px;padding:8px;border-radius:9px;background:rgba(0,0,0,.18)}.cand small{font-size:12px}.cand .btn{margin-top:6px;min-height:38px;font-size:13.5px}
 .genrow{cursor:pointer;margin-bottom:8px}.genrow .gencard{margin-bottom:2px}
-.stances{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 2px}.stb{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2);font-size:12px;text-align:center}.stb b{font-size:18px;line-height:1}.stb.on{background:var(--bronze);color:var(--on-bronze);border-color:var(--bronze-hi)}.stb[disabled]{opacity:.38;cursor:default}
+.stances{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 0 2px}.stb{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2);font-size:12px;text-align:center}.stb b{font-size:18px;line-height:1}.stb.on{background:var(--bronze);color:var(--on-bronze);border-color:var(--bronze-hi)}.stb[disabled]{opacity:.38;cursor:default}
 .siegebox{padding:9px 12px;border-radius:10px;border:1px solid rgba(224,140,80,.55);background:rgba(224,140,80,.1);margin:0 0 10px;font-size:14px}.siegebox small{display:block;color:var(--muted);font-size:12.5px;margin-top:3px}
 .achip .stc{font-style:normal;font-size:12px;margin-left:2px;color:#f0cf6a}
 .eptodo{margin:4px 0 8px;padding-left:22px}.eptodo li{margin:4px 0;list-style:'☐  '}.epintro{margin:10px 0 4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2)}.epintro p{margin:4px 0}details.epfold>summary{cursor:pointer;margin:12px 0 4px;color:var(--bronze-hi,#d9b46a)}.mission.story{border-color:var(--bronze,#a8814a)}.mission{all:unset;cursor:pointer;display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2)}.mission .nm{display:flex;flex-direction:column;gap:2px;min-width:0}.mission b{font-size:15px}.mission small{font-size:12.5px;color:var(--muted);line-height:1.35}.mission .rw{color:var(--good)}.mission .oico{font-size:22px;width:30px}.mission.crisis{border-color:var(--danger);background:rgba(208,69,47,.1)}
@@ -14348,7 +14348,7 @@ function stanceHtml(a,mine){const at=attritionOf(a);let h='';
   if(a.f===S.player&&a.st!=='belagern'){const BT=bridgeTargets(a);if(BT.length)h+=`<div class="row wrap" style="margin:0 0 8px">${BT.slice(0,3).map(j=>`<button class="btn small" data-act="bridge" data-id="${a.id}" data-p="${j}"${canBridge(a)?'':' disabled'}>Brücke nach ${esc(PROV_DEF[j].name)} (${bridgeCost()} Gold)</button>`).join('')}</div>`;}
   if(at.r>0)h+=`<p class="note" style="color:var(--danger);margin:0 0 8px">Abnutzung: −${Math.round(at.r*100)} % Männer pro Runde (${at.why.join(', ')}).</p>`;
   if(!mine)return h;
-  h+=`<div class="stances">${['gewalt','fest','hinter','pluendern'].map(s=>{const c=canStance(a,s),on=a.st===s;return`<button class="stb${on?' on':''}" data-act="stance" data-s="${s}" title="${STANCES[s].d}"${c.ok||on?'':' disabled'}><b>${STANCES[s].ico}</b><span>${STANCES[s].n}</span></button>`;}).join('')}</div>`;
+  h+=`<div class="stances">${['gewalt','fest',...(SAMMEL_AN?['sammeln']:[]),'hinter','pluendern'].map(s=>{const c=canStance(a,s),on=a.st===s;return`<button class="stb${on?' on':''}" data-act="stance" data-s="${s}" title="${STANCES[s].d}"${c.ok||on?'':' disabled'}><b>${STANCES[s].ico}</b><span>${STANCES[s].n}</span></button>`;}).join('')}</div>`;
   const cur=a.st&&STANCES[a.st];h+=`<p class="note" style="margin:4px 0 10px">${cur?cur.d:'Haltung wählen: Gewaltmarsch, Befestigen, Hinterhalt oder Plündern.'}</p>`;
   try{h+=raubHtml(a);}catch(e){console.warn('Raubzug-Anzeige',e);}
   try{h+=lagerHtml(a);}catch(e){console.warn('Lager-Anzeige',e);}
@@ -20878,7 +20878,17 @@ const STANCES={
   pluendern:{n:'Plündern',ico:'✦',d:'Überfällt die reichste feindliche Nachbarprovinz: Gold für dich, dort halbe Steuern und Unruhe.'},
   belagern:{n:'Belagerung',ico:'⛺',d:'Schließt eine feindliche Stadt ein. Die Garnison hungert aus, Mauern werden schwächer, nach spätestens acht Runden ergibt sie sich.'},
 };
-function stanceDef(a){return!a?1:a.st==='fest'?1.25:a.st==='hinter'?1.3:a.st==='gewalt'?0.85:1;}
+function stanceDef(a){return!a?1:a.st==='sammeln'?1-SAMMEL.schwach:a.st==='fest'?1.25:a.st==='hinter'?1.3:a.st==='gewalt'?0.85:1;}
+/* ===== Haltung „Sammeln“ (28.12., Wunsch Moritz): Das Heer bleibt im eigenen Land stehen, füllt deutlich schneller auf und zieht Mannschaften aus den eigenen Nachbarprovinzen heran, ist dafür verwundbarer.
+   Schalter SAMMEL_AN (Spieler), SAMMEL_KI (Computerreiche). „Befestigt/Lagern“ (fest) bleibt: Abwehr statt Zulauf. Vollzählige Heere beenden die Haltung von selbst. ===== */
+const SAMMEL_AN=true,SAMMEL_KI=false,SAMMEL={grund:0.08,je:0.03,max:4,schwach:0.25,kiAb:0.65};
+STANCES.sammeln={n:'Sammeln',ico:'⊕',d:'Füllt deutlich schneller auf: je Runde +8 %, dazu +3 % je eigener Nachbarprovinz (höchstens vier). Verteidigung −25 %.'};
+function sammelNachbarn(a){return[...ADJ[a.p]].filter(n=>!isSeaLink(a.p,n)&&S.prov[n].owner===a.f&&!siegeAt(n)&&!armiesAt(n).some(x=>x.f!==a.f&&atWar(a.f,x.f))).length;}
+function sammelPlus(a){return a.st==='sammeln'?SAMMEL.grund+SAMMEL.je*Math.min(SAMMEL.max,sammelNachbarn(a)):0;}
+function sammelStand(a){let m=0,x=0;for(const u of a.units){const mx=uStat(a.f,u).men;m+=Math.min(mx,u.men);x+=mx;}return x?m/x:1;}
+function sammelEnde(a){if(a.st!=='sammeln'||sammelStand(a)<0.999)return;a.st=null;if(a.f===S.player)addLog(`${a.name} ist wieder vollzählig.`,true,'good');}
+function aiSammeln(f,a){if(!SAMMEL_KI||!SAMMEL_AN||a.boat||a.mp<maxMP(a)||S.prov[a.p].owner!==f||sammelStand(a)>=SAMMEL.kiAb)return false;
+  if([...ADJ[a.p]].some(n=>{const o=S.prov[n].owner;return o!==f&&o!=='frei'&&atWar(f,o)||armiesAt(n).some(x=>x.f!==f&&atWar(f,x.f));}))return false;setStance(a,'sammeln');return a.st==='sammeln';}
 /* ===== v199: Raubzug, Verwüstung, Danegeld ===== */
 // v206 (Lückenbilder): Pakete pk_lk (55 Völker-Gesandte: _m1/_n1 für 25 Kulturen, _x1 für habescha/indigen/japanisch/koreanisch/suedostasiatisch) und pk_lb (Gebäude b_*, Artillerie u_art_e0–e2, ui_waren, ui_maerkte); heroImg bevorzugt die Epochen-Fassung vor _x1; BPK/upkKey/Wirtschaft-Banner
 // v207 (Kosmetik/Erklärtexte): Reichsvolk-Kachel (.rktile) lässt rechts Platz für den Schließen-Knopf; HELP_ACT/HELP_ATTRS um Handel (Märkte, Routen, Verträge, Kompanien, Anleihe), Forschung (data-tech), Agenten (data-hire/agact/agtgt …) und Geschichte/Szenario (story*, mission, scenbribe) erweitert; Schließen-, Zurück- und ?-Knopf erklärt. Keine Datenpakete geändert, OFF_VER unverändert.
@@ -20970,12 +20980,13 @@ function canStance(a,s){const full=a.mp>=maxMP(a);
   if(s==='gewalt')return a.st==='gewalt'?{ok:false,why:'Schon im Gewaltmarsch'}:a.mp<=0?{ok:false,why:'Keine Bewegung mehr'}:{ok:true};
   if(a.st===s)return{ok:true};
   if(!full)return{ok:false,why:'Das Heer ist in dieser Runde schon gezogen'};
+  if(s==='sammeln'&&(a.boat||sammelStand(a)>=0.999))return{ok:false,why:a.boat?'An Bord eines Schiffes':'Das Heer ist vollzählig'};
   if(s==='hinter'&&pter(a.p)==='plain')return{ok:false,why:'Braucht Wald, Hügel oder Gebirge'};
   if(s==='pluendern'&&raidTarget(a)==null)return{ok:false,why:'Keine feindliche Nachbarprovinz im Krieg'};
   if(S.prov[a.p].owner!==a.f&&s!=='gewalt')return{ok:false,why:'Nur im eigenen Land'};
   return{ok:true};}
 function setStance(a,s){if(a.st===s&&s!=='gewalt'){a.st=null;return;}if(!canStance(a,s).ok)return;if(a.st==='belagern')liftSiege(a);
-  if(s==='gewalt'){a.mp=Math.round(a.mp+maxMP(a)*0.5);a.st='gewalt';}else{a.mp=0;a.st=s;}}
+  if(s==='gewalt'){a.mp=Math.round(a.mp+maxMP(a)*0.5);a.st='gewalt';}else{a.mp=0;a.st=s;if(s==='sammeln'){a.goal=null;a.goalPt=null;}}}
 function clearStance(a){if(!a)return;if(a.st==='belagern')liftSiege(a);if(a.st!=='gewalt')a.st=null;}
 // Belagerung
 function siegeAt(ti){const s=S.sieges&&S.sieges[ti];if(!s)return null;const a=getArmy(s.aid);if(!a||a.st!=='belagern'||a.sieg!==ti||S.prov[ti].owner===a.f||!atWar(a.f,S.prov[ti].owner)||!(a.p===ti||ADJ[a.p].has(ti))){delete S.sieges[ti];if(a&&a.sieg===ti){a.st=null;a.sieg=null;if(a.p===ti&&S.prov[ti].owner!==a.f)siegeRetreat(a,ti);}return null;}return s;}
@@ -26022,6 +26033,7 @@ function aiFaction(f){
   try{aiRelief(f);}catch(e){console.warn('Entsatz',e);}
   let trek=0,trD=null;
   for(const a of S.armies.filter(a=>a.f===f)){
+    if(a.st==='sammeln')a.st=null;
     if(!S.armies.includes(a)||a.mp<=0)continue;
     if(a.camp!=null&&campStep(a))continue;
     if(a.hold>=S.turn){if(!a.st&&a.mp>=maxMP(a))setStance(a,'fest');continue;}
@@ -26045,6 +26057,7 @@ function aiFaction(f){
     if(a.st==='belagern'&&siegeAt(a.sieg))continue;
     if(!homeNeed&&Math.random()<0.3){let sg=null,sv=0;for(const n of ADJ[a.p]){const o=S.prov[n].owner;if(o===f||!atWar(f,o)||raidPact(f,o)||(isHumanP(o)&&shielded()))continue;if(stopP&&isHumanP(o))continue;if(f==='rom'&&o===S.player&&hnNoLand(n))continue;if(hnNoIt(f,o,n))continue;if(o==='frei'&&((S.fac[f].gains||[]).filter(t=>S.turn-t<10).length>=frL.sg||S.armies.some(x=>x.f===f&&x.st==='belagern'&&S.prov[x.sieg]&&S.prov[x.sieg].owner==='frei')))continue;if(!canSiege(a,n).ok)continue;const r=att/Math.max(1,provDefense(n,f,true));if(r<0.75)continue;const v=r+PROV_DEF[n].tax/20;if(v>sv){sv=v;sg=n;}}if(sg!=null){startSiege(a,sg);continue;}}
     if(!homeNeed&&a.mp>=maxMP(a)&&Math.random()<0.25&&raidTarget(a)!=null&&!S.armies.some(x=>x.f===f&&x.st==='pluendern')){setStance(a,'pluendern');continue;}
+    if(!homeNeed&&aiSammeln(f,a))continue;
     if(homeNeed){if(a.mp>=maxMP(a)&&!a.st)setStance(a,pter(a.p)!=='plain'&&Math.random()<0.5?'hinter':'fest');continue;}
     let rf=null,rv=0;
     for(const n of ADJ[a.p])if(S.prov[n].owner===f&&!armiesAt(n).some(x=>x.f===f)){const t=threat(n,f)-provDefense(n);if(t>rv){rv=t;rf=n;}}
@@ -26065,7 +26078,7 @@ function aiFaction(f){
 }
 // Winterquartier: Heere, die im Winter im eigenen Land stehen und nicht belagern, kosten weniger Sold und füllen schneller auf
 function winterQ(a){return!!(S&&season()===3&&a&&!a.boat&&S.prov[a.p]&&S.prov[a.p].owner===a.f&&a.st!=='belagern');}
-function replenish(f){for(const a of S.armies){if(a.f!==f||a.hnPass)continue;const P=S.prov[a.p];if(!P||P.owner!==f)continue;const rate=0.07+0.04*(truAn(f)?truMax(a.p):P.b.barracks||0)+(a.mp>=maxMP(a)?0.04:0)+genFx(a,'rep')+(a.st==='fest'?0.03:0)+(winterQ(a)?0.03:0);for(const u of a.units){const mx=uStat(f,u).men;if(u.men<mx)u.men=Math.min(mx,Math.round(u.men+mx*rate));}}}
+function replenish(f){for(const a of S.armies){if(a.f!==f||a.hnPass)continue;const P=S.prov[a.p];if(!P||P.owner!==f)continue;const rate=0.07+0.04*(truAn(f)?truMax(a.p):P.b.barracks||0)+(a.mp>=maxMP(a)?0.04:0)+genFx(a,'rep')+(a.st==='fest'?0.03:0)+sammelPlus(a)+(winterQ(a)?0.03:0);for(const u of a.units){const mx=uStat(f,u).men;if(u.men<mx)u.men=Math.min(mx,Math.round(u.men+mx*rate));}sammelEnde(a);}}
 function hintsOff(){try{return localStorage.getItem('imperium.hints')==='off';}catch(e){return false;}}
 function devOn(){try{return localStorage.getItem('imperium.dev')==='1';}catch(e){return false;}}
 function newRound(){try{if(season()===0||!S.harv)harvRoll();fairRound();}catch(e){console.warn('Ernte/Markt',e);}try{const o=S.ownR;S.ownR=S.prov.map(P=>P.owner);if(o&&o.length===S.prov.length)S.prov.forEach((P,i)=>{if(o[i]!==P.owner){const zur=P.flipFrom===P.owner&&P.flip!=null&&S.turn-P.flip<30;P.flip=S.turn;P.flipFrom=o[i];if(o[i]!=='frei'&&o[i]!=='horde'&&P.owner!=='frei'&&P.owner!=='horde'&&S.fac[o[i]]&&S.fac[P.owner]&&atWar(o[i],P.owner)){relAdd(o[i],P.owner,-3,'Provinz erobert');if(!zur)wgAdd(o[i],P.owner,'raub',i);}}});}catch(e){}faithReset();S.doneB={};RCACHE.clear();for(const k in S.dip){const d=S.dip[k];if(d.trade)d.used=0;}try{contractRound();}catch(e){console.warn('Aufträge',e);}
@@ -31464,6 +31477,7 @@ const HELP_ACT={
   'act:raub':'Raubzug: Das Heer zieht ins Feindesland, plündert jede Provinz, in die es kommt, und zieht weiter. Es bringt Gold, etwas Gefolge und Ruhm, aber kein Land: Die Provinz bleibt 5 bis 10 Runden verwüstet. Besonders stark für Seeräuber und Reiternomaden. Antippen beendet den Raubzug.',
   'act:stance:gewalt':()=>STANCES.gewalt.d+' Lohnt, wenn das Heer rasch ans Ziel muss.',
   'act:stance:fest':()=>STANCES.fest.d+' Lohnt, wenn ein Angriff droht.',
+  'act:stance:sammeln':()=>STANCES.sammeln.d+' Lohnt nach verlustreichen Kämpfen, fern vom Feind.',
   'act:stance:hinter':()=>STANCES.hinter.d,
   'act:stance:pluendern':()=>STANCES.pluendern.d,
   'act:plan':el=>{const p=PLANS[el.dataset.p];return p?p.d+' Gilt nur, wenn die Schlacht berechnet wird, nicht in der selbst geschlagenen.':'';},
@@ -35546,8 +35560,8 @@ function sheetOrdnen(){const B=$('#shBody'),m=UI.mode;if(!L2MQ.matches||!B||!S)r
     B.prepend(h,stats,...(ro?[ro]:[]),...(akt?[akt]:[]),...oben);try{const fh=feldHtml(pi);if(fh){const x=document.createElement('div');x.innerHTML=fh;land.push(x.firstChild);}}catch(e){}const a=mehr('land','Land und Leute',land),b=mehr('verw','Verwaltung',verw);if(a)B.appendChild(a);if(b)B.appendChild(b);fotoSetzen(h,pi);}
   else if((m==='army'||m==='move')&&UI.army!=null){const a=getArmy(UI.army);if(a&&a.f===S.player&&!S.mp)heerOrdnen(a,B,K);else{const N=K.filter(k=>k.matches('p.note')&&!/danger/.test(k.getAttribute('style')||''));const t=K.find(k=>k.matches('.ptitle'));if(t){const h=t.querySelector('h2');if(h)h.remove();}const d=mehr('heer','Regeln und Nachschub',N);if(d)B.appendChild(d);}}}
 /* Heerfenster (22.12.): Feldherr als Bild, Truppen als Reihe von Bildern, Befehle als Kacheln mit Wirkung; Seltenes unter „Weitere Befehle“ */
-const HEERU={id:null,i:-1},HICO={gewalt:'M5 5l7 7-7 7M12 5l7 7-7 7',fest:'M4 20V9l2.5-3L9 9v11M9 20V9l2.500-3L14 9v11M14 20V9l2.500-3L19 9v11M2 14h20',hinter:'M12 3l5 7h-3l4 6H6l4-6H7zM12 16v5',pluendern:'M12 3c3 4 5 6 5 10a5 5 0 0 1-10 0c0-2 1-3 2-5 1 2 2 2 2 2s1-3 1-7zM12 18v3',raub:'M4 20L18 6M14 4l6 0 0 6M4 14l6 6M7 11l6 6',split:'M12 21V12M12 12L5 5M12 12l7-7M5 10V5h5M19 10V5h-5'};
-const HWIRK={gewalt:'+50 % Weg, einige bleiben zurück',fest:'Abwehr +25 %, füllt auf',hinter:'Abwehr +30 %, überfällt Feinde',pluendern:'Gold vom Nachbarn',raub:'Zieht plündernd durchs Feindesland',split:'Neues Heer aufstellen'};
+const HEERU={id:null,i:-1},HICO={sammeln:'M6 21V3h11l-3 4 3 4H6M2 17h6M5 14l3 3-3 3M22 17h-6M19 14l-3 3 3 3',gewalt:'M5 5l7 7-7 7M12 5l7 7-7 7',fest:'M4 20V9l2.5-3L9 9v11M9 20V9l2.500-3L14 9v11M14 20V9l2.500-3L19 9v11M2 14h20',hinter:'M12 3l5 7h-3l4 6H6l4-6H7zM12 16v5',pluendern:'M12 3c3 4 5 6 5 10a5 5 0 0 1-10 0c0-2 1-3 2-5 1 2 2 2 2 2s1-3 1-7zM12 18v3',raub:'M4 20L18 6M14 4l6 0 0 6M4 14l6 6M7 11l6 6',split:'M12 21V12M12 12L5 5M12 12l7-7M5 10V5h5M19 10V5h-5'};
+const HWIRK={sammeln:'Füllt rasch auf, Abwehr −25 %',gewalt:'+50 % Weg, einige bleiben zurück',fest:'Abwehr +25 %, füllt auf',hinter:'Abwehr +30 %, überfällt Feinde',pluendern:'Gold vom Nachbarn',raub:'Zieht plündernd durchs Feindesland',split:'Neues Heer aufstellen'};
 function heerOrdnen(a,B,K){const q=x=>K.filter(k=>k.matches(x)),weg=x=>x&&x.remove(),G=genOf(a),mx=maxMP(a),men=armyMen(a),move=UI.mode==='move';
   const kopf=document.createElement('div');kopf.className='hkopf';const im=q('.gencard')[0];kopf.innerHTML=`${genPortrait(a,'hport')}<div class="hkt"><b>${esc(G.n)}</b><em>${G.tr.map(t=>GEN_TRAITS[t]?`${GEN_TRAITS[t].n}`:'').filter(Boolean).join(', ')||'Noch ohne Ruf'}</em><small>${G.tr.map(t=>GEN_TRAITS[t]?GEN_TRAITS[t].d||'':'').filter(Boolean).slice(0,2).join(' · ')}</small><span class="hst">${Array.from({length:6},(_,k)=>`<i class="${k<G.lvl?'an':''}"></i>`).join('')}</span></div>`;
   const z=document.createElement('div');z.className='hzahl';z.innerHTML=`<span><b>${zahl(men)}</b>Mann</span><span><b>${Math.round(armyPower(a))}</b>Stärke</span><button data-act="prov"><b>${esc(PROV_DEF[a.p].name)}</b>Standort</button>`;
@@ -35558,7 +35572,7 @@ function heerOrdnen(a,B,K){const q=x=>K.filter(k=>k.matches(x)),weg=x=>x&&x.remo
   if(U){const D=[...U.querySelectorAll('details.ucard')];D.forEach((d,i)=>{const u=a.units[i];if(!u)return;const st=uStat(a.f,u),pic=d.querySelector('img.uimg'),auf=!!d.querySelector('.uc-up,.upa,[class*="up"]:not(.uc-up)')&&d.querySelectorAll('.uc-b .btn:not(.off)').length>0,rk=rankOf(u),t=document.createElement('button');t.className='hu'+(HEERU.i===i?' an':'');t.dataset.hu=i;if(u.reg)t.classList.add('regi');t.setAttribute('aria-label',`${st.rn||st.name}, ${u.men} Mann`);t.innerHTML=`<span class="hub" ${pic?`style="background-image:url('${pic.src}')"`:''}></span>${auf?'<i class="hua">▲</i>':''}${rk?`<i class="hur">${'★'.repeat(Math.min(4,rk))}</i>`:''}<span class="hum"><i style="width:${Math.round(100*clamp(u.men/Math.max(1,st.men||u.men),0,1))}%"></i></span><small>${u.men}</small>`;gr.appendChild(t);d.hidden=HEERU.i!==i;d.open=HEERU.i===i;});}
   // Befehle
   const be=document.createElement('div');be.className='hbe';const kach=(act,k,on,c)=>{const ds=act==='stance'?`data-act="stance" data-s="${k}"`:`data-act="${act}"`;return`<button class="hb${on?' an':''}" ${ds}${c.ok||on?'':' disabled'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${HICO[k]}"/></svg><b>${k==='raub'?'Raubzug':k==='split'?'Teilen':STANCES[k].n}</b><small>${on?'aktiv':c.ok?HWIRK[k]:esc(c.why||'')}</small></button>`;};
-  if(a.st!=='belagern'&&!a.boat){be.innerHTML=['gewalt','fest','hinter','pluendern'].map(k=>kach('stance',k,a.st===k,canStance(a,k))).join('')+kach('raub','raub',!!a.rz,canRaub(a))+kach('split','split',false,a.units.length>1?{ok:true}:{ok:false,why:'Nur eine Einheit'});}
+  if(a.st!=='belagern'&&!a.boat){be.innerHTML=['gewalt','fest',...(SAMMEL_AN?['sammeln']:[]),'hinter','pluendern'].map(k=>kach('stance',k,a.st===k,canStance(a,k))).join('')+kach('raub','raub',!!a.rz,canRaub(a))+kach('split','split',false,a.units.length>1?{ok:true}:{ok:false,why:'Nur eine Einheit'});}
   weg(q('.stances')[0]);const seg=q('.seg').find(k=>k.querySelector('[data-act="plan"]'));q('.list').forEach(k=>{if(k.querySelector('[data-act="raub"]'))k.remove();});
   const nach=S.armies.filter(x=>x.f===a.f&&x.p===a.p&&x.id!==a.id&&!x.boat&&!a.boat);
   for(const k of K){if(!k.isConnected||k===cmd||k===U||k===seg)continue;const tx=k.textContent;
@@ -36461,9 +36475,9 @@ function lHeer(a){const mine=a.f===S.player,W=KP()?innerWidth-200:innerWidth-166
     if(bel)sy('belagern',stormOk(a.f,a.sieg)?'Stürmen':'Belagert','sturm',{an:true,zu:a.mp>0&&stormOk(a.f,a.sieg)?'':`Sturm frühestens ab Runde ${siegeNeed(a.f,a.sieg,a)} der Belagerung.`});
     else{if(lagert(a))sy('bedrohung','Angreifen','angriff',{zu:a.mp>0?'':'Angriff ab der nächsten Runde.'});else sy('gewalt','Eilmarsch','st:gewalt',c('gewalt'));
       if(!feind){const P=S.prov[a.p];sy('ausheben','Ausheben','tab:recruit',{an:LTAB==='recruit',zu:a.units.length>=armyMax(a.f)?`Mehr als ${armyMax(a.f)} Einheiten führt ein Feldherr nicht.`:P.rec>0?'':`In ${PROV_DEF[a.p].city||PROV_DEF[a.p].name} sind für diese Runde alle Rekruten vergeben.`});}
-      sy('lager','Lagern','st:fest',c('fest'));sy('lauer','Hinterhalt','st:hinter',c('hinter'));if(a.st==='pluendern'||canStance(a,'pluendern').ok&&(feind||raidTarget(a)!=null))sy('unruhe','Plündern','st:pluendern',c('pluendern'));}
+      sy('lager','Lagern','st:fest',c('fest'));if(SAMMEL_AN&&(a.st==='sammeln'||!feind&&sammelStand(a)<0.95))sy('sammeln','Sammeln','st:sammeln',c('sammeln'));sy('lauer','Hinterhalt','st:hinter',c('hinter'));if(a.st==='pluendern'||canStance(a,'pluendern').ok&&(feind||raidTarget(a)!=null))sy('unruhe','Plündern','st:pluendern',c('pluendern'));}
     const x=S.armies.find(q=>q!==a&&q.f===a.f&&q.p===a.p&&!q.boat&&q.units.length+a.units.length<=armyMax(a.f));if(x&&n<6)sy('mehrspieler','Vereinen','ver:'+x.id);const A=aufgReif(a);if(A.length)sy('ausheben','Ausbilden','drill',{zu:A.some(u=>canUpgrade(a.f,a,u).ok)?'':'Zu wenig Gold zum Ausbilden.'});}
-  const zust=a.st==='belagern'&&a.sieg!=null?[`belagert ${PROV_DEF[a.sieg].city}`,'']:UI.mode==='move'?['Tippe auf der Karte auf das Ziel','']:a.goal!=null?[`auf dem Weg nach ${PROV_DEF[a.goal].name}`,'']:a.st&&STANCES[a.st]?[{gewalt:'im Eilmarsch',fest:'hat sich verschanzt',hinter:'liegt auf der Lauer',pluendern:'plündert'}[a.st]||STANCES[a.st].n,'']:mine?a.mp>0?['bereit','gut']:['ruht bis zur nächsten Runde','']:[armyPower(a)>0?`${zahl(armyMen(a))} Mann`:'',''];
+  const zust=a.st==='belagern'&&a.sieg!=null?[`belagert ${PROV_DEF[a.sieg].city}`,'']:UI.mode==='move'?['Tippe auf der Karte auf das Ziel','']:a.goal!=null?[`auf dem Weg nach ${PROV_DEF[a.goal].name}`,'']:a.st&&STANCES[a.st]?[{gewalt:'im Eilmarsch',fest:'hat sich verschanzt',hinter:'liegt auf der Lauer',pluendern:'plündert',sammeln:'sammelt Verstärkung'}[a.st]||STANCES[a.st].n,'']:mine?a.mp>0?['bereit','gut']:['ruht bis zur nächsten Runde','']:[armyPower(a)>0?`${zahl(armyMen(a))} Mann`:'',''];
   const br=innerWidth<=1100?76:86,frei=Math.max(0,Math.floor(KP()?(W-(innerWidth>880?n*64:0))/52:(W-Math.max(n*(br+2),260))/81));
   return`<button class="lbild" data-lt="profil" aria-label="${esc(genOf(a).n)}">${genPortrait(a,'')}</button><div class="lmitte"><div class="lname"><h2>${esc(a.name)}</h2>${zust[0]?`<span class="${zust[1]}">${esc(zust[0])}</span>`:''}</div>${n?`<div class="lsym">${s}</div>`:`<p style="margin:0 0 40px 8px;color:#cbbd9f;font-size:17px">${esc(FACTIONS[a.f].name)}, geführt von ${esc(genOf(a).n)}</p>`}</div><div class="lreihe">${isKnown(a.p)?lEinheiten(a,Math.min(6,frei)):''}</div>`;}
 function lOrt(pi){const P=S.prov[pi],d=PROV_DEF[pi],mine=P.owner===S.player,W=KP()?innerWidth-200:innerWidth-166-150-26;let s='',n=0;const sy=(...x)=>{s+=lSym(...x);n++;};let z=['',''],r='';
@@ -38204,7 +38218,8 @@ function stadtRim(pi){const C=CAP[pi],q=CITY[pi];if(!C||!q)return null;const L=[
   for(let n=0;n<72;n++)if(!A[n])A[n]=A[(n+71)%72]||A[(n+1)%72];if(RIM_C.size>200)RIM_C.clear();RIM_C.set(k,A);return A;}
 function rimR(pi,w,rk){const A=stadtRim(pi);if(!A)return rk;const x=((w+12.56637)/6.28318*72)%72,a=Math.floor(x),k=x-a;return A[a]*(1-k)+A[(a+1)%72]*k;}
 {const _c=campPt;campPt=function(ti,from){const p=_c(ti,from);try{const C=CAP[ti],w0=p?Math.atan2(p.z-C.z,p.x-C.x):0;if(stadtRim(ti))for(const da of[0,.35,-.35,.7,-.7,1.1,-1.1,1.6,-1.6,2.3,-2.3])for(const d of[.20,.14]){const w=w0+da,q=rimR(ti,w,.3)+d,x=C.x+Math.cos(w)*q,z=C.z+Math.sin(w)*q;if(pidAt(x,z)===ti&&isLandTex(x,z))return{x,z};}}catch(e){}return p;};}
-var STB={belagern:'belagern',fest:'lager',hinter:'lauer',gewalt:'gewalt'};
+var STB={belagern:'belagern',fest:'lager',hinter:'lauer',gewalt:'gewalt',sammeln:'sammeln'};
+LSYM.sammeln='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d592"/><stop offset=".55" stop-color="#b98a44"/><stop offset="1" stop-color="#6f4b1f"/></linearGradient></defs><g fill="url(#g)" stroke="#2a1a0a" stroke-width="2.500" stroke-linejoin="round"><path d="M45.500 6h5v84h-5z"/><path d="M30 14h36v30l-6-4-6 6-6-6-6 6-6-6-6 4z"/><circle cx="48" cy="8" r="5.500"/><path d="M4 66h18v-10l18 16-18 16V78H4zM92 66H74v-10L56 72l18 16V78h18z"/></g></svg>');
 {const _k=mkSiegeCamp;mkSiegeCamp=function(ti,cityR){_k(ti,cityR);const s=siegeAt(ti),a=s&&getArmy(s.aid);if(!a)return;const C=CAP[ti],p=posOf(a)||campPt(ti,a.sFrom);if(!p)return;const w0=Math.atan2(p.z-C.z,p.x-C.x),e=ep(),sieht=(x,z)=>isLandTex(x,z)&&pidAt(x,z)===ti,run=s.t||0;
    const pt=(w,q)=>{const s=rimR(ti,w,cityR)+q-cityR;return[C.x+Math.cos(w)*s,C.z+Math.sin(w)*s];},blick=w=>Math.atan2(-Math.cos(w),-Math.sin(w));
    for(const da of[-1.15,1.15,-2.2,2.2]){const w=w0+da;for(const[dw,dr,k]of[[-.16,.23,0],[.16,.24,1],[0,.31,2]]){const[x,z]=pt(w+dw,cityR+dr);if(!sieht(x,z))continue;if(!mkM(campTent(a.f),.062,x,z,blick(w)+k*.7)){const q=mk(MKG.tent,k?MKM.tent2:MKM.tent,x,groundAt(x,z)+.025,z,.037,.05,.037);q.rotation.y=blick(w)+Math.PI/4;}}
