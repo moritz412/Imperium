@@ -218,6 +218,7 @@ function uiAktualisieren(){
   {let p0=0,p1=0,m0=0,m1=0;
    for(const u of U){if(gone(u))continue;const m=u.strength;if(u.side===0)m0+=m;else m1+=m;
      if(u.state==='flieht')continue;const w=m*(.4+.6*Math.max(0,u.morale)/u.def.mor);if(u.side===0)p0+=w;else p1+=w;}
+   if(BU&&BU.stand.finale&&BU.imTurm){if(WA.seite===0){m0+=BU.imTurm();p0+=BU.imTurm();}else{m1+=BU.imTurm();p1+=BU.imTurm();}}   // Die letzte Besatzung im Turm zählt mit (Moritz' Bild 28.12.: „0“, obwohl 21 Mann den Turm hielten)
    txt($('kR'),String(m0));txt($('kK'),String(m1));wid($('kBar'),p0+p1>0?p0/(p0+p1)*100:50);
    if(PK){$('kPkt').style.display='block';if(BU)txt($('kPktT'),BU.leiste());else if(ZIT&&ZIT.an)txt($('kPktT'),ZIT.leiste());else txt($('kPktT'),(WA?'Marktplatz: ':'Siedlung: ')+Math.floor(PK.uhr)+'/'+PK.zeit+' s');wid($('kPktB'),PK.uhr/PK.zeit*100);}
    if(BU)BU.knopf();if(ZIT)ZIT.knopf();
