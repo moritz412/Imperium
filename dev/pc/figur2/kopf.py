@@ -252,7 +252,7 @@ def bart(f, st, rg):
     _teil(f, 'barthaar', _nach_aussen(*_band(W, B, .0016)), _nach_aussen(*_band(W[::2], B[::2] * 2, .0016)), mal, .7)
 
 # ---------- Kopf in eine Figur setzen ----------
-def setze(f, ordner, name, st, marke, saat=1, tief=1500):
+def setze(f, ordner, name, st, marke, saat=1, tief=1200):
     """Kopf 'name' mit Stil st als Teile fuer den Look 'marke' an die Figur f haengen"""
     k = figur.Figur(ordner, None, None, 'eu', art=f.art, kit=name, kopfn=name)
     rg = np.random.default_rng(saat)
@@ -262,10 +262,17 @@ def setze(f, ordner, name, st, marke, saat=1, tief=1500):
     nah = lambda c, r: np.exp(-((np.abs(P[:, 0]) - abs(c[0])) / r) ** 2 - ((P[:, 1] - c[1]) / (r * 1.6)) ** 2 - ((P[:, 2] - c[2]) / r) ** 2)
     wicht = np.clip(nah((e[0], e[1], e[2]), .016) + nah((0, ns[1] + .008, ns[2]), .016) + nah((0, mu[1], mu[2]), .018) + .5 * nah((.08, .0, e[2] - .02), .028), 0, 1)
     gew = np.clip(1 - .9 * wicht - .35 * ((P[:, 1] < -.04) & (P[:, 2] > 1.53)), .05, 1)
-    lo = N.dezimiere(P, F, tief, gew)
+    # Mundinnenraum vor dem Vereinfachen entfernen (sonst zieht es die Mundwinkel auf), dahinter ein dunkles Blatt in Lippenfarbe
+    Ft = N.tri(F); c = P[Ft].mean(1); innen = (np.abs(c[:, 0]) < .024) & (np.abs(c[:, 2] - mu[2]) < .009) & (c[:, 1] > mu[1] + .014) & (c[:, 1] < mu[1] + .07)
+    lo = N.dezimiere(P, Ft[~innen], tief, gew)
+    def blatt(nx, nz):
+        X = np.array([[[x, mu[1] + .015 + .016 * (x / .022) ** 2, mu[2] + z] for z in np.linspace(-.006, .006, nz)] for x in np.linspace(-.022, .022, nx)])
+        Q, G = N.gitter(X); G = N.tri(G); return (Q, G) if N.normalen(Q, G)[:, 1].mean() < 0 else (Q, G[:, ::-1])
+    lippe = A(*TON[st['ton']]) * A(.66, .42, .38)
+    k.teil('mundgrund', blatt(8, 4), blatt(5, 3), lambda p, n: L.M(len(p), np.broadcast_to(lippe, (len(p), 3)).copy(), 0, .6), gew=k.starr('Head'), dichte=1.0); k.teile[-1]['klasse'] = KL_HAUT
     k.teil('haut_kopf', (k.hP, k.hF), lo, haut_mal(k, st), dichte=1.9); k.teile[-1]['klasse'] = KL_HAUT
     EP, EF = k.augen; v = EF[(EP[EF][:, :, 1] < k.G['auge'][1] + .013).all(1)]; EP, EF = N.aufraeumen(EP, v)
-    k.teil('auge', (EP, EF), N.dezimiere(EP, EF, 76), auge_mal(k, st), gew=k.starr('Head'), dichte=2.2); k.teile[-1]['klasse'] = 0.
+    k.teil('auge', (EP, EF), N.dezimiere(EP, EF, 60), auge_mal(k, st), gew=k.starr('Head'), dichte=2.2); k.teile[-1]['klasse'] = 0.
     frisur(k, st, rg); bart(k, st, rg)
     for t in k.teile:
         t['var'] = marke

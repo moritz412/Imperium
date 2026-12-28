@@ -115,7 +115,7 @@ def bauen(namen):
     def klasse(f, k=KP.KL_STOFF): f.teile[-1]['klasse'] = k
 
     def tunika(f, saum, arm, farbe, toenen=False, borte=None, falten=1.35, **k):
-        h, l = f.gewand(saum=saum, armlang=arm, tief=1000, falten=falten, voxel=.009, **k); basis = tuch(farbe, toenen, saum)
+        h, l = f.gewand(saum=saum, armlang=arm, tief=880, falten=falten, voxel=.009, **k); basis = tuch(farbe, toenen, saum)
         def mal(p, n):
             m = basis(p, n)
             if borte is not None: q = np.maximum(ss(.026, .022, p[:, 2] - saum), np.exp(-((p[:, 2] - saum - .042) / .004) ** 2)); m['c'] = L.mix(m['c'], A(*borte) * (.85 + .3 * L.vn(p, 60))[:, None], q * .85); m['k'] = np.where(q > .5, 0, m['k'])
@@ -191,7 +191,7 @@ def bauen(namen):
 
     def glieder(f, ton, saum, arm=.20):
         k = KP.stil(ton=ton); f.ton = 'oliv'
-        for n_, pred, z, d in (('armR', lambda P, W_: (P[:, 0] < -arm) & (P[:, 2] > .8), 900, .9), ('armL', lambda P, W_: (P[:, 0] > arm) & (P[:, 2] > .8), 850, .85), ('bein', lambda P, W_: (P[:, 2] < saum + .045) & (P[:, 2] > .09) & (np.abs(P[:, 0]) < .4), 520, .75)):
+        for n_, pred, z, d in (('armR', lambda P, W_: (P[:, 0] < -arm) & (P[:, 2] > .8), 780, .9), ('armL', lambda P, W_: (P[:, 0] > arm) & (P[:, 2] > .8), 740, .85), ('bein', lambda P, W_: (P[:, 2] < saum + .045) & (P[:, 2] > .09) & (np.abs(P[:, 0]) < .4), 440, .75)):
             q = pred(f.bP, f.bW); Fk = f.bF[q[f.bF].all(1)]; P, F, sc = N.aufraeumen(f.bP, Fk, f.sk); lo = N.dezimiere(P, F, z)
             f.teil('haut_' + n_, (f.hP, f.hF), lo, KP.koerperhaut_mal(f, k), dichte=d); klasse(f, KP.KL_HAUT)
         T.schuhe(f, 'caligae', .085, (.30, .19, .11))
@@ -241,7 +241,7 @@ def bauen(namen):
         BAU[n](f)
         marken = {2: [5, 10], 3: [9, 2, 4]}[len(KOEPFE[n])]
         for i, ((name, st), m) in enumerate(zip(KOEPFE[n], marken)): KP.setze(f, o_, name, KP.stil(**st), m, saat=sum(map(ord, name)) + i)
-        f.art = 'zivil'; B.backe(f, 1024, 32); B.stufen(f, (None, 950, 300, 4500)); aus = f.stufen; aus[0]['billig'] = aus.pop(3); B.schreibe(f, n, AUS, 'zivil'); print(n, round(time.time() - t), 's', flush=True)
+        f.art = 'zivil'; f.saum_texel = 1.2; B.backe(f, 1024, 32); B.stufen(f, (None, 950, 300, 4500)); aus = f.stufen; aus[0]['billig'] = aus.pop(3); B.schreibe(f, n, AUS, 'zivil'); print(n, round(time.time() - t), 's', flush=True)
 
 if 'bew' in W: bewegungen(); W = [w for w in W if w != 'bew']
 if W: bauen(W)
