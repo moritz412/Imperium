@@ -28,7 +28,14 @@ for(const stand of['klein','gross']){
     const c=A.lauf(1,.05).map(o=>({...o})),d=A.lauf(10,.05);let gleit=0;d.forEach((o,i)=>{const s=Math.hypot(o.x-c[i].x,o.z-c[i].z);if(s>.15&&!/gehen|tragen/.test(o.clip))gleit++;});
     let klone=0,eng=0;for(let i=0;i<d.length;i++)for(let j=i+1;j<d.length;j++){const r=Math.hypot(d[i].x-d[j].x,d[i].z-d[j].z);if(r<.3)eng++;if(r<1.1&&d[i].kit===d[j].kit&&d[i].art==='steht'&&d[j].art==='steht')klone++;}
     const clips={};d.forEach(o=>clips[o.clip]=(clips[o.clip]||0)+1);return{n:d.length,weg,gleit,klone,eng,clips};});
-  ok(stand+': 40 bis 60 Einwohner',e.n>=40&&e.n<=60,e.n);ok(stand+': viele sind unterwegs, niemand gleitet im Stand',e.weg>=e.n*.3&&e.gleit===0,e);ok(stand+': keine gleichen Nachbarn im Stand, kaum Überlappung',e.klone===0&&e.eng<=1,e);
+  ok(stand+': 40 bis 80 Einwohner',e.n>=40&&e.n<=80,e.n);
+  /* 60 s Spielzeit, jede Sekunde gezählt: in Wänden, hängengeblieben (15 s keine 0,5 m), ineinander */
+  const m=await p.evaluate(()=>{const A=STADTBESUCH;let wand=0,haengt=0,ineinander=0,proben=0,alt=A.leute;const wege=alt.map(()=>0);let vor=alt;
+    for(let s=1;s<=60;s++){const L=A.lauf(20,.05);L.forEach((o,i)=>{proben++;if(!A.roh(o.x,o.z))wand++;wege[i]+=Math.hypot(o.x-vor[i].x,o.z-vor[i].z);});
+      for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++)if(Math.hypot(L[i].x-L[j].x,L[i].z-L[j].z)<.4)ineinander++;vor=L;
+      if(s%15===0){L.forEach((o,i)=>{if(o.art==='geht'&&Math.hypot(o.x-alt[i].x,o.z-alt[i].z)<.5&&wege[i]<.5)haengt++;wege[i]=0;});alt=L;}}
+    return{proben,wand,haengt,ineinander,geher:alt.filter(o=>o.art==='geht').length};});
+  ok(stand+': 60 s Spielzeit – niemand in Wänden',m.wand===0,m);ok(stand+': 60 s – höchstens 2 Fälle von 15 s Stillstand',m.haengt<=2,m.haengt);ok(stand+': 60 s – Überlappungen (unter 0,4 m) selten',m.ineinander<=30,m.ineinander);ok(stand+': viele sind unterwegs, niemand gleitet im Stand',e.weg>=e.n*.3&&e.gleit===0,e);ok(stand+': keine gleichen Nachbarn im Stand, kaum Überlappung',e.klone===0&&e.eng<=1,e);
   /* Antippen eines Hauptbaus zeigt Name und Satz */
   const t=await p.evaluate(()=>{const A=STADTBESUCH;A.zuBau('curia',14);const I=A.stand.info.find(i=>i.q==='curia'),P=A.bildschirm(I.x,3,I.z);A.tippe(P[0],P[1]);const k=document.querySelector('#bes .bk');return{an:k.classList.contains('an'),n:k.querySelector('b').textContent,s:k.querySelector('p').textContent};});
   ok(stand+': Antippen zeigt Name und Satz',t.an&&t.n&&t.s.length>20,t);

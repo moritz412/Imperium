@@ -5,7 +5,7 @@
 const STADTLEUTE=(()=>{
 const KITS=['Z_mann','Z_alt','Z_arbeiter','Z_traeger','Z_haendler','Z_frau','Z_matrone'];
 const FARBEN=['#d8cbae','#c3a878','#8e3f2c','#6f7550','#8a6a48','#64788a','#a5653a','#e2d9c4','#7a5a6a','#9c8a68','#b0894a','#59636a'];
-const PAL={value:[]},ZEIT={value:0},CAP=64,GEHV=1.12;
+const PAL={value:[]},ZEIT={value:0},CAP=80,GEHV=1.12;
 let clips=null,netze=null,fleck=null,L=[],ST=null,frei=null,uhr=0,rs=5;
 const z=()=>{rs=(rs*16807)%2147483647;return rs/2147483647;},zw=(a,b)=>a+(b-a)*z(),wahl=a=>a[Math.floor(z()*a.length)%a.length];
 async function laden(){
@@ -21,7 +21,7 @@ async function laden(){
   const pg=new THREE.PlaneGeometry(1.1,1.1);pg.rotateX(-PI/2);fleck=new THREE.InstancedMesh(pg,new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}),CAP);fleck.frustumCulled=false;fleck.count=0;scene.add(fleck);}
 /* ---------- Wege: Metergitter, getippte Felder, ohne neue Speicheranforderung je Suche ---------- */
 let N=0,X0=0,Z0=0,F=null,G=null,V=null,M=null,marke=0,HK=null,HW=null,hn=0;
-function gitter(){const R=ST.RI,rm=R.rmax+2;N=Math.ceil(rm*2);X0=R.cx-rm;Z0=R.cz-rm;F=new Uint8Array(N*N);G=new Float32Array(N*N);V=new Int32Array(N*N);M=new Int32Array(N*N);HK=new Int32Array(N*N*2);HW=new Float32Array(N*N*2);
+function gitter(){const R=ST.RI,rm=R.rmax+2;N=Math.ceil(rm*2);X0=R.cx-rm;Z0=R.cz-rm;F=new Uint8Array(N*N);G=new Float64Array(N*N);V=new Int32Array(N*N);M=new Int32Array(N*N);HK=new Int32Array(N*N*2);HW=new Float32Array(N*N*2);
   for(let j=1;j<N-1;j++)for(let i=1;i<N-1;i++){const x=X0+i+.5,zz=Z0+j+.5;if(frei(x,zz)&&frei(x-.3,zz)&&frei(x+.3,zz)&&frei(x,zz-.3)&&frei(x,zz+.3))F[j*N+i]=1;}}
 const zelle=(x,zz)=>Math.max(1,Math.min(N-2,(zz-Z0)|0))*N+Math.max(1,Math.min(N-2,(x-X0)|0)),mitte=k=>[X0+(k%N)+.5,Z0+(k/N|0)+.5];
 function nahFrei(x,zz){let k=zelle(x,zz);if(F[k])return k;for(let r=1;r<14;r++)for(let a=-r;a<=r;a++)for(const e of[k+a-r*N,k+a+r*N,k-r+a*N,k+r+a*N])if(e>0&&e<N*N&&F[e])return e;return-1;}
@@ -29,7 +29,7 @@ function push(k,w){let i=hn++;while(i){const p=(i-1)>>1;if(HW[p]<=w)break;HK[i]=
 function pop(){const r=HK[0],k=HK[--hn],w=HW[hn];let i=0;for(;;){let a=2*i+1;if(a>=hn)break;if(a+1<hn&&HW[a+1]<HW[a])a++;if(HW[a]>=w)break;HK[i]=HK[a];HW[i]=HW[a];i=a;}HK[i]=k;HW[i]=w;return r;}
 const sicht=(ax,az,bx,bz)=>{const n=Math.ceil(Math.hypot(bx-ax,bz-az)*2);for(let q=1;q<=n;q++)if(!F[zelle(ax+(bx-ax)*q/n,az+(bz-az)*q/n)])return false;return true;};
 function suche(ax,az,bx,bz){const s=nahFrei(ax,az),t=nahFrei(bx,bz);if(s<0||t<0||s===t)return null;marke++;const ti=t%N,tj=t/N|0;hn=0;G[s]=0;M[s]=marke;V[s]=-1;push(s,0);let da=false,zahl=0;
-  while(hn&&zahl++<14000){const a=pop();if(a===t){da=true;break;}for(let d=0;d<8;d++){const e=a+[1,-1,N,-N,N+1,N-1,-N+1,-N-1][d];if(!F[e])continue;const eng=(!F[e+1])+(!F[e-1])+(!F[e+N])+(!F[e-N]),w=G[a]+(d<4?1:1.414)+eng*.7;
+  while(hn&&zahl++<14000){const a=pop();if(a===t){da=true;break;}if(M[a]===-marke)continue;const ga=G[a];M[a]=-marke;for(let d=0;d<8;d++){const e=a+[1,-1,N,-N,N+1,N-1,-N+1,-N-1][d];if(!F[e]||M[e]===-marke)continue;const eng=(!F[e+1])+(!F[e-1])+(!F[e+N])+(!F[e-N]),w=ga+(d<4?1:1.414)+eng*.7;
       if(M[e]!==marke||w<G[e]){M[e]=marke;G[e]=w;V[e]=a;push(e,w+Math.hypot(e%N-ti,(e/N|0)-tj)*1.05);}}}
   if(!da)return null;const P=[];for(let k=t;k>=0;k=V[k])P.push(mitte(k));P.reverse();const R=[];let k=0;while(k<P.length-1){let m=Math.min(P.length-1,k+24);while(m>k+1&&!sicht(P[k][0],P[k][1],P[m][0],P[m][1]))m--;R.push(P[m]);k=m;}return R;}
 /* ---------- Aufstellen ---------- */
@@ -38,7 +38,7 @@ const freiOrt=(x,zz)=>{const k=nahFrei(x,zz);return k<0?null:mitte(k);};
 const zufallsZiel=(x,zz,weit)=>{for(let i=0;i<30;i++){const q=z()<.7?wahl(ziele):[x+zw(-weit,weit),zz+zw(-weit,weit)];const d=Math.hypot(q[0]-x,q[1]-zz);if(d<8||d>weit*1.6)continue;const p=freiOrt(q[0]+zw(-2,2),q[1]+zw(-2,2));if(p)return p;}return freiOrt(x+zw(-12,12),zz+zw(-12,12));};
 const person=(kit,x,zz,dreh,clip,extra)=>{const gr=kit>=5?zw(.91,.96):zw(.95,1.04),a=Object.assign({kit,x,z:zz,dreh,gr,clip,alt:clip,seit:-zw(0,9),wechsel:-9,w:zw(.9,1.1),ton:[Math.floor(z()*FARBEN.length),Math.floor(z()*FARBEN.length),zw(.85,1.15),zw(.85,1.1)],weg:null,pause:0,art:'steht'},extra||{});L.push(a);return a;};
 const setze=(a,clip,w)=>{if(a.clip===clip){return;}a.alt=a.clip;a.wOld=a.w;a.seitAlt=a.seit;a.clip=clip;a.seit=uhr-zw(0,1);a.wechsel=uhr;if(w!=null)a.w=w;};
-function start(st,freiFn){ST=st;frei=freiFn;rs=90+st.plan.saat*13;uhr=0;L=[];gitter();const R=ST.RI,g=ST.g,anzahl=[42,50,58][g];
+function start(st,freiFn){ST=st;frei=freiFn;rs=90+st.plan.saat*13;uhr=0;L=[];gitter();const R=ST.RI,g=ST.g,anzahl=[44,58,72][g];
   ziele=[];for(let i=0;i<10;i++){const a=i/10*TAU;ziele.push([R.cx+Math.sin(a)*R.PR*.7,R.cz+Math.cos(a)*R.PR*.7]);}
   for(const a of R.stra)for(let q=R.PR+6;q<R.rmax-14;q+=9){const P=R.st(a,q);ziele.push([P[0],P[1]]);}
   for(const I of ST.info)ziele.push([I.x+Math.sin(I.ry)*(I.ht+3),I.z+Math.cos(I.ry)*(I.ht+3)]);
@@ -74,6 +74,9 @@ function tick(dt,cam,ruht){if(!netze||!ST)return;uhr+=dt;ZEIT.value=uhr;let plan
     const st=a.v*dt*(Math.abs(e)>1?.35:1);a.x+=vx*st;a.z+=vz*st;
     if(Math.hypot(P[0]-a.x,P[1]-a.z)<Math.max(.45,st*1.5)){a.weg.shift();if(!a.weg.length){a.weg=null;a.pause=z()<.55?zw(.1,.5):zw(2,7);}}
     else if(!F[zelle(a.x,a.z)]){const k=nahFrei(a.x,a.z);if(k>=0){const c=mitte(k);a.x+=(c[0]-a.x)*.2;a.z+=(c[1]-a.z)*.2;}}}
+  /* nie ineinander: wer unterwegs ist, weicht zur Seite (Standfiguren bleiben stehen) */
+  for(const a of L){if(a.art!=='geht')continue;for(const o of L){if(o===a)continue;let ex=a.x-o.x,ez=a.z-o.z,r=ex*ex+ez*ez;if(r>=.36)continue;r=Math.sqrt(r);if(r<.01){ex=Math.sin(a.dreh+1.6);ez=Math.cos(a.dreh+1.6);r=1;}
+      const q=Math.min(.6-r,dt*1.6)/r,x=a.x+ex*q,zz=a.z+ez*q;if(F[zelle(x,zz)]){a.x=x;a.z=zz;}}}
   /* Zeichnen: Stufe nach Entfernung */
   pm.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);frust.setFromProjectionMatrix(pm);
   const zahl=netze.map(()=>[0,0,0]);let f=0;

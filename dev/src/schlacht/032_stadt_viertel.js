@@ -25,7 +25,8 @@ function freiraum(A){const P=A.gross.filter(b=>b&&b.m&&b.m.plot);
   const durch=q=>{for(let k=0;k<=8;k++)if(vorn(q[0]+(q[2]-q[0])*k/8,q[1]+(q[3]-q[1])*k/8,1.05))return true;return false;};
   const sieb=(L,weg)=>{for(let i=L.length;i--;)if(weg(L[i]))L.splice(i,1);};
   for(const q of A.zaun)if(q[4]==='zaun')q[4]='mauer';   // Flechtzäune wirken in den Gassen wie in die Hauswand gesteckt
-  sieb(A.zaun,durch);sieb(A.hof,h=>vorn(h.x,h.z,1.05));sieb(A.haeuser,h=>vorn(h.x,h.z,.72));}
+  sieb(A.zaun,durch);sieb(A.zaun,q=>Math.hypot(q[2]-q[0],q[3]-q[1])<1.8);   // einzelne Mauerstummel stehen wie Pappe herum
+  sieb(A.hof,h=>vorn(h.x,h.z,1.05));sieb(A.haeuser,h=>vorn(h.x,h.z,.72));}
 const viertelVon=(RI,s,x,z)=>{const a=Math.atan2(x-RI.cx,-s*(z-RI.cz))-(RI.plan?RI.dreh:0);let best='markt',bd=9;for(const q of V){const d=Math.abs(Math.atan2(Math.sin(a-SEK[q]),Math.cos(a-SEK[q])));if(d<bd){bd=d;best=q;}}return best;};
 
 /* ---------- Muster: Bauten in echten Maßen, Front nach +z ---------- */

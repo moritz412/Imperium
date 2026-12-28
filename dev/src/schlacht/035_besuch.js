@@ -41,10 +41,10 @@ function naechstes(x,z){if(frei(x,z))return[x,z];for(let r=1;r<60;r++){let bd=1e
 const sicht=(ax,az,bx,bz)=>{const l=Math.hypot(bx-ax,bz-az),n=Math.ceil(l/(ZE*.5));for(let k=0;k<=n;k++){const q=k/(n||1);if(!frei(ax+(bx-ax)*q,az+(bz-az)*q))return false;}return true;};
 /* A* auf dem Raster, danach gerade ziehen */
 function suche(ax,az,bx,bz){const A=naechstes(ax,az),B=naechstes(bx,bz);if(!A||!B)return[];if(sicht(A[0],A[1],B[0],B[1]))return[B];
-  const s=zj(A[1])*NB+zi(A[0]),t=zj(B[1])*NB+zi(B[0]),G=new Float32Array(NB*NB).fill(1e9),V=new Int32Array(NB*NB).fill(-1),Hf=[];G[s]=0;const ti=t%NB,tj=t/NB|0;
+  const s=zj(A[1])*NB+zi(A[0]),t=zj(B[1])*NB+zi(B[0]),G=new Float64Array(NB*NB).fill(1e9),V=new Int32Array(NB*NB).fill(-1),C=new Uint8Array(NB*NB),Hf=[];G[s]=0;const ti=t%NB,tj=t/NB|0;
   const push=(k,f)=>{Hf.push([f,k]);let i=Hf.length-1;while(i){const p=(i-1)>>1;if(Hf[p][0]<=Hf[i][0])break;[Hf[p],Hf[i]]=[Hf[i],Hf[p]];i=p;}},pop=()=>{const r=Hf[0],e=Hf.pop();if(Hf.length){Hf[0]=e;let i=0;for(;;){let a=2*i+1,b=a+1,m=i;if(a<Hf.length&&Hf[a][0]<Hf[m][0])m=a;if(b<Hf.length&&Hf[b][0]<Hf[m][0])m=b;if(m===i)break;[Hf[i],Hf[m]]=[Hf[m],Hf[i]];i=m;}}return r[1];};
   push(s,0);let da=false;const eng=k=>{const i=k%NB,j=k/NB|0;let n=0;for(const[u,v]of[[2,0],[-2,0],[0,2],[0,-2]])if(!(FREI[(j+v)*NB+i+u]))n++;return n;};
-  while(Hf.length){const a=pop();if(a===t){da=true;break;}const i=a%NB,j=a/NB|0;for(let v=-1;v<2;v++)for(let u=-1;u<2;u++){if(!u&&!v)continue;const e=(j+v)*NB+i+u;if(!FREI[e])continue;const w=G[a]+(u&&v?1.414:1)+eng(e)*.35;if(w<G[e]){G[e]=w;V[e]=a;push(e,w+Math.hypot(i+u-ti,j+v-tj));}}}
+  while(Hf.length){const a=pop();if(a===t){da=true;break;}if(C[a])continue;C[a]=1;const i=a%NB,j=a/NB|0;for(let v=-1;v<2;v++)for(let u=-1;u<2;u++){if(!u&&!v)continue;const e=(j+v)*NB+i+u;if(!FREI[e])continue;const w=G[a]+(u&&v?1.414:1)+eng(e)*.35;if(w<G[e]){G[e]=w;V[e]=a;push(e,w+Math.hypot(i+u-ti,j+v-tj));}}}
   if(!da)return[];const P=[];for(let k=t;k>=0;k=V[k])P.push([X0+(k%NB+.5)*ZE,Z0+((k/NB|0)+.5)*ZE]);P.reverse();
   const R=[];let k=0;while(k<P.length-1){let m=P.length-1;while(m>k+1&&!sicht(P[k][0],P[k][1],P[m][0],P[m][1]))m=Math.max(k+1,m-Math.max(1,(m-k)>>2));R.push(P[m]);k=m;}return R;}
 /* ---------- Kamera ---------- */
@@ -147,7 +147,7 @@ const api={get zustand(){return{x:S.x,z:S.z,yaw:S.yaw,h:S.h,frei:frei(camera.pos
   lage(){const x=camera.position.x,z=camera.position.z,y=camera.position.y-ST.y,i=zi(x),j=zj(z);let inBau=false;for(const b of ST.boxen){const dx=x-b.x,dz=z-b.z;if(y<(b.h||6)&&Math.abs(dx*b.c-dz*b.s)<b.hb+.15&&Math.abs(dx*b.s+dz*b.c)<b.ht+.15){inBau=true;break;}}
     let nah=9;for(let k=0;k<8;k++)nah=Math.min(nah,weit(x,z,k*PI/4,9));
     return{x,z,y,inBau,nah,sicht:offen(x,z,S.yaw),frei:frei(x,z),dach:i>=0&&j>=0&&i<NB&&j<NB?HOCH[j*NB+i]:0};},
-  get schmuck(){return ST.schmuck;},frei,tippe,get leute(){return STADTLEUTE.stand;},
+  get schmuck(){return ST.schmuck;},frei,roh,tippe,get leute(){return STADTLEUTE.stand;},
   /* nur für Tests: n Schritte ohne Zeichnen */ lauf(n,dt){for(let i=0;i<n;i++)STADTLEUTE.tick(dt||.05,camera);return STADTLEUTE.stand;},bildschirm(x,y,z){const v=new THREE.Vector3(x,ST.y+y,z).project(camera);return[(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight,v.z];}};
 return{gefecht,roster,start,schritt,kamera,api,get an(){return an;}};
 })();

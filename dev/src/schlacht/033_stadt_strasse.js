@@ -26,9 +26,9 @@ function seiten(H){const P=H.g.attributes.position.array,I=H.g.index&&H.g.index.
   tasten(H.g,m,0,NY*FA,(x,y,z)=>{const j=Math.min(NY-1,y/FA|0);for(const s of S){const u=s.k===0?x:s.k===1?-z:s.k===2?-x:z,t=s.k===0?z:s.k===1?x:s.k===2?-z:-x,i=(u+s.L/2)/FA|0;if(t>0&&i>=0&&i<s.nu&&t>s.t[j*s.nu+i])s.t[j*s.nu+i]=t;}});
   return S;}
 /* längste glatte, leere Stücke einer Seite bis zur Höhe hoch: [u0,u1,tiefe] */
-function glatt_(s,hoch){const R=[],nj=Math.ceil(hoch/FA);let a=-1,d=0;for(let i=0;i<=s.nu;i++){let ok=i<s.nu,min=99,max=-99;if(ok)for(let j=1;j<nj;j++){const v=s.t[j*s.nu+i];if(v<-50){ok=false;break;}if(v<min)min=v;if(v>max)max=v;}
+function glatt_(s,hoch){const R=[],nj=Math.ceil(hoch/FA);let a=-1,d=0,vorn=0;for(let i=0;i<=s.nu;i++){let ok=i<s.nu,min=99,max=-99;if(ok)for(let j=1;j<nj;j++){const v=s.t[j*s.nu+i];if(v<-50){ok=false;break;}if(v<min)min=v;if(v>max)max=v;}
     if(ok&&max-min>.09)ok=false;if(ok&&a>=0&&Math.abs(max-d)>.09)ok=false;
-    if(ok){if(a<0){a=i;d=max;}}else{if(a>=0&&(i-a)*FA>=1.5)R.push([a*FA-s.L/2+.05,i*FA-s.L/2-.05,d]);a=-1;if(i<s.nu&&min<99&&max-min<=.09){a=i;d=max;}}}
+    if(ok){if(a<0){a=i;d=vorn=max;}else if(max>vorn)vorn=max;}else{if(a>=0&&(i-a)*FA>=1.5)R.push([a*FA-s.L/2+.05,i*FA-s.L/2-.05,vorn+.012]);a=-1;if(i<s.nu&&min<99&&max-min<=.09){a=i;d=vorn=max;}}}
   return R;}
 /* ---------- Bauteile in Wandkoordinaten (x längs, y hoch, z = Abstand vor die Wand) ---------- */
 let K=null;
@@ -68,9 +68,9 @@ function kram(x){const T=STADTVIERTEL.kram,q=rz()*6|0;
 function ringkoerper(s,prof,n,falt,c){for(let k=0;k<prof.length-1;k++){const[y0,a0,b0]=prof[k],[y1,a1,b1]=prof[k+1];for(let i=0;i<n;i++){const P=(j,y,a,b)=>{const w=j/n*6.283,f=1+falt*(Math.sin(w*9+y*2.3)*.6+Math.sin(w*5-y*4)*.4)*Math.max(0,1.5-y);return[Math.sin(w)*a*f,y,Math.cos(w)*b*f];};
       K.q4(s,P(i,y0,a0,b0),P(i+1,y0,a0,b0),P(i+1,y1,a1,b1),P(i,y1,a1,b1),[[i/n,y0],[(i+1)/n,y0],[(i+1)/n,y1],[i/n,y1]],mal(c,.94+.1*Math.sin(i/n*6.283*9+y0*2)*(y0<1.3?1:0)));}}}
 function figur(x,z,ry,sockelH,gr){const st=lin('#cfc4ad'),m=lin('#e9e2d2'),rot=lin('#8c3526');K.wo(x,0,z,ry,()=>{kk('stein',-.85,0,-.85,.85,.28,.85,mal(st,.8),'u');kk('stein',-.6,.28,-.6,.6,sockelH,.6,st,'u');kk('stein',-.74,sockelH,-.74,.74,sockelH+.2,.74,m);platte('putz',-.45,sockelH*.45,.45,sockelH*.8,.61,lin('#9a8a70'));
-  K.wo(0,sockelH+.2,0,0,()=>{const g=gr||1,p=q=>q.map(v=>[v[0]*g,v[1]*g,v[2]*g]);ringkoerper('stein',p([[0,.34,.28],[.25,.29,.23],[.75,.25,.19],[1.0,.23,.17],[1.3,.29,.18],[1.46,.31,.16],[1.55,.14,.11],[1.6,.07,.07]]),24,.11,m);
-    ringkoerper('stein',p([[1.58,.065,.065],[1.66,.11,.12],[1.78,.125,.13],[1.88,.08,.09],[1.92,.01,.01]]),12,0,m);
-    const arm=(A,B,r)=>{const L=8;for(let i=0;i<L;i++){const a=i/L*6.283,b=(i+1)/L*6.283,P=(Q,w,rr)=>[(Q[0]+Math.cos(w)*rr)*g,(Q[1]+Math.sin(w)*rr)*g,Q[2]*g];K.q4('stein',P(A,a,r),P(A,b,r),P(B,b,r*.75),P(B,a,r*.75),[[0,0],[.1,0],[.1,.3],[0,.3]],m);}};
+  K.wo(0,sockelH+.2,0,0,()=>{const g=gr||1,p=q=>q.map(v=>[v[0]*g,v[1]*g,v[2]*g]);ringkoerper('putz',p([[0,.34,.28],[.25,.29,.23],[.75,.25,.19],[1.0,.23,.17],[1.3,.29,.18],[1.46,.31,.16],[1.55,.14,.11],[1.6,.07,.07]]),24,.11,m);
+    ringkoerper('putz',p([[1.58,.065,.065],[1.66,.11,.12],[1.78,.125,.13],[1.88,.08,.09],[1.92,.01,.01]]),12,0,m);
+    const arm=(A,B,r)=>{const L=8;for(let i=0;i<L;i++){const a=i/L*6.283,b=(i+1)/L*6.283,P=(Q,w,rr)=>[(Q[0]+Math.cos(w)*rr)*g,(Q[1]+Math.sin(w)*rr)*g,Q[2]*g];K.q4('putz',P(A,a,r),P(A,b,r),P(B,b,r*.75),P(B,a,r*.75),[[0,0],[.1,0],[.1,.3],[0,.3]],m);}};
     arm([.26,1.42,0],[.40,1.12,.14],.085);arm([.40,1.12,.14],[.55,1.30,.52],.065);arm([-.27,1.42,0],[-.34,1.02,.05],.085);arm([-.34,1.02,.05],[-.24,.86,.2],.06);
     for(let i=0;i<10;i++){const t=i/10,u=(i+1)/10,P=(t,o)=>[(-.29+.52*t)*g,(1.46-.7*t+o)*g,(.175+.06*Math.sin(t*3.14))*g];K.q4('stoff',P(t,0),P(u,0),P(u,.11),P(t,.11),[[0,0],[1,0],[1,1],[0,1]],rot);}});});}
 /* ---------- Forum ---------- */
