@@ -1,0 +1,10 @@
+PASS Menü Ort 2 (sturm, Epoche 2)  {"w":true,"an":["","","an"]}
+K Echtzeitschlacht nicht gestartet, alte Schlacht Error: proto/figuren/f2_M3_naphthan
+    at i.onerror (http://localhost:8772/imperium.html:2721:26)
+FAIL Schlacht um die große Stadt geladen  {}
+ABBRUCH page.evaluate: TypeError: Cannot read properties of null (reading 'api')
+    at eval (eval at evaluate (:290:30), <anonymous>:1:19)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /home/runner/work/Imperium/Imperium/dev/tests/frei_gross_t.js:11:18
+ENDE 1 nach 326 s

@@ -1,0 +1,9 @@
+PASS praetor: Figur in der Schlacht  [{"x":-6,"z":0,"f":0,"s":0,"p":"A1_praetorianer","n":"Prätorianer","mor":72,"atk":13.3,"def":12.1},{"x":6,"z":0,"f":0,"s":0,"p":"A1_hastatus","n":"Hastati","mor":62,"atk":11,"def":10}]
+PASS silbersch: Figur in der Schlacht  [{"x":-6,"z":0,"f":0,"s":0,"p":"A7_silberschild","n":"Silberschilde","mor":65,"atk":10.2,"def":11.9},{"x":6,"z":0,"f":0,"s":0,"p":"A7_hoplit","n":"Hopliten","mor":65,"atk":8,"def":9.4}]
+PASS heilschar: Figur in der Schlacht  [{"x":-6,"z":0,"f":0,"s":0,"p":"A2_heiligeschar","n":"Heilige Schar","mor":77,"atk":8.6,"def":10.1},{"x":6,"z":0,"f":0,"s":0,"p":"A2_libysch","n":"Triarii","mor":65,"atk":8,"def":9.4}]
+PASS gaesat: Figur in der Schlacht  [{"x":-6,"z":0,"f":0,"s":0,"p":"A6_gaesat","n":"Gaesaten","mor":65,"atk":10.1,"def":11.9},{"x":6,"z":0,"f":0,"s":0,"p":"A6_speer","n":"Speerkrieger","mor":65,"atk":8,"def":9.4}]
+PASS plattenr: Figur in der Schlacht  [{"x":-7,"z":0,"f":0,"s":0,"p":"M2_plattenreiter","n":"Plattenreiter","mor":70,"atk":15.2,"def":14.4},{"x":7,"z":0,"f":0,"s":0,"p":"M2_ritter","n":"Lehnsreiter","mor":70,"atk":12,"def":9}]
+PASS gewalth: Figur in der Schlacht  [{"x":-6,"z":0,"f":0,"s":0,"p":"M2_gewalthaufe","n":"Gewalthaufen","mor":65,"atk":9.3,"def":11},{"x":6,"z":0,"f":0,"s":0,"p":"M2_pike","n":"Spießknechte","mor":65,"atk":8,"def":9.4}]
+PASS keine Seitenfehler  []
+7/7
+ENDE 0 nach 466 s
