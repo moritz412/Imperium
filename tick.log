@@ -1,0 +1,9 @@
+TICK andere 0 {"tick":1.682,"tick95":5.5,"gf":null,"gf95":null,"n":300}
+TICK zweig 0 {"tick":1.244,"tick95":3.77,"gf":0.133,"gf95":0.6,"n":300}
+TICK andere 1 {"tick":1.314,"tick95":3.96,"gf":null,"gf95":null,"n":300}
+TICK zweig 1 {"tick":1.27,"tick95":4.03,"gf":0.158,"gf95":0.6,"n":300}
+TICK andere 2 {"tick":1.304,"tick95":4.23,"gf":null,"gf95":null,"n":300}
+TICK zweig 2 {"tick":1.253,"tick95":3.99,"gf":0.132,"gf95":0.5,"n":300}
+MITTEL andere tick 1.433 ms
+MITTEL zweig tick 1.256 ms
+ENDE 0 nach 89 s
