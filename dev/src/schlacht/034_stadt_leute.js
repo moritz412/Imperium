@@ -22,12 +22,15 @@ async function laden(){
 /* ---------- Wege: Metergitter, getippte Felder, ohne neue Speicheranforderung je Suche ---------- */
 let N=0,X0=0,Z0=0,F=null,G=null,V=null,M=null,marke=0,HK=null,HW=null,hn=0;
 function gitter(){const R=ST.RI,rm=R.rmax+2;N=Math.ceil(rm*2);X0=R.cx-rm;Z0=R.cz-rm;F=new Uint8Array(N*N);G=new Float64Array(N*N);V=new Int32Array(N*N);M=new Int32Array(N*N);HK=new Int32Array(N*N*2);HW=new Float32Array(N*N*2);
-  for(let j=1;j<N-1;j++)for(let i=1;i<N-1;i++){const x=X0+i+.5,zz=Z0+j+.5;if(frei(x,zz)&&frei(x-.3,zz)&&frei(x+.3,zz)&&frei(x,zz-.3)&&frei(x,zz+.3))F[j*N+i]=1;}}
+  for(let j=1;j<N-1;j++)for(let i=1;i<N-1;i++){const x=X0+i+.5,zz=Z0+j+.5;let ok=true;for(let u=-1;ok&&u<2;u++)for(let v=-1;v<2;v++)if(!frei(x+u*.45,zz+v*.45)){ok=false;break;}if(ok)F[j*N+i]=1;}
+  /* nur das größte zusammenhängende Stück: in einer Tasche fände niemand je wieder einen Weg */
+  const C=new Uint8Array(N*N);let best=[];for(let k=0;k<N*N;k++){if(!F[k]||C[k])continue;const Q=[k];C[k]=1;for(let h=0;h<Q.length;h++){for(const d of[1,-1,N,-N]){const e=Q[h]+d;if(F[e]&&!C[e]){C[e]=1;Q.push(e);}}}if(Q.length>best.length)best=Q;}
+  F.fill(0);for(const k of best)F[k]=1;}
 const zelle=(x,zz)=>Math.max(1,Math.min(N-2,(zz-Z0)|0))*N+Math.max(1,Math.min(N-2,(x-X0)|0)),mitte=k=>[X0+(k%N)+.5,Z0+(k/N|0)+.5];
 function nahFrei(x,zz){let k=zelle(x,zz);if(F[k])return k;for(let r=1;r<14;r++)for(let a=-r;a<=r;a++)for(const e of[k+a-r*N,k+a+r*N,k-r+a*N,k+r+a*N])if(e>0&&e<N*N&&F[e])return e;return-1;}
 function push(k,w){let i=hn++;while(i){const p=(i-1)>>1;if(HW[p]<=w)break;HK[i]=HK[p];HW[i]=HW[p];i=p;}HK[i]=k;HW[i]=w;}
 function pop(){const r=HK[0],k=HK[--hn],w=HW[hn];let i=0;for(;;){let a=2*i+1;if(a>=hn)break;if(a+1<hn&&HW[a+1]<HW[a])a++;if(HW[a]>=w)break;HK[i]=HK[a];HW[i]=HW[a];i=a;}HK[i]=k;HW[i]=w;return r;}
-const sicht=(ax,az,bx,bz)=>{const n=Math.ceil(Math.hypot(bx-ax,bz-az)*2);for(let q=1;q<=n;q++)if(!F[zelle(ax+(bx-ax)*q/n,az+(bz-az)*q/n)])return false;return true;};
+const sicht=(ax,az,bx,bz)=>{const n=Math.ceil(Math.hypot(bx-ax,bz-az)*6);for(let q=1;q<=n;q++)if(!F[zelle(ax+(bx-ax)*q/n,az+(bz-az)*q/n)])return false;return true;};
 function suche(ax,az,bx,bz){const s=nahFrei(ax,az),t=nahFrei(bx,bz);if(s<0||t<0||s===t)return null;marke++;const ti=t%N,tj=t/N|0;hn=0;G[s]=0;M[s]=marke;V[s]=-1;push(s,0);let da=false,zahl=0;
   while(hn&&zahl++<14000){const a=pop();if(a===t){da=true;break;}if(M[a]===-marke)continue;const ga=G[a];M[a]=-marke;for(let d=0;d<8;d++){const e=a+[1,-1,N,-N,N+1,N-1,-N+1,-N-1][d];if(!F[e]||M[e]===-marke)continue;const eng=(!F[e+1])+(!F[e-1])+(!F[e+N])+(!F[e-N]),w=ga+(d<4?1:1.414)+eng*.7;
       if(M[e]!==marke||w<G[e]){M[e]=marke;G[e]=w;V[e]=a;push(e,w+Math.hypot(e%N-ti,(e/N|0)-tj)*1.05);}}}
@@ -36,7 +39,7 @@ function suche(ax,az,bx,bz){const s=nahFrei(ax,az),t=nahFrei(bx,bz);if(s<0||t<0|
 let ziele=[];
 const freiOrt=(x,zz)=>{const k=nahFrei(x,zz);return k<0?null:mitte(k);};
 const zufallsZiel=(x,zz,weit)=>{for(let i=0;i<30;i++){const q=z()<.7?wahl(ziele):[x+zw(-weit,weit),zz+zw(-weit,weit)];const d=Math.hypot(q[0]-x,q[1]-zz);if(d<8||d>weit*1.6)continue;const p=freiOrt(q[0]+zw(-2,2),q[1]+zw(-2,2));if(p)return p;}return freiOrt(x+zw(-12,12),zz+zw(-12,12));};
-const person=(kit,x,zz,dreh,clip,extra)=>{const gr=kit>=5?zw(.91,.96):zw(.95,1.04),a=Object.assign({kit,x,z:zz,dreh,gr,clip,alt:clip,seit:-zw(0,9),wechsel:-9,w:zw(.9,1.1),ton:[Math.floor(z()*FARBEN.length),Math.floor(z()*FARBEN.length),zw(.85,1.15),zw(.85,1.1)],weg:null,pause:0,art:'steht'},extra||{});L.push(a);return a;};
+const person=(kit,x,zz,dreh,clip,extra)=>{if(L.some(o=>Math.hypot(o.x-x,o.z-zz)<.55))return null;const gr=kit>=5?zw(.91,.96):zw(.95,1.04),a=Object.assign({kit,x,z:zz,dreh,gr,clip,alt:clip,seit:-zw(0,9),wechsel:-9,w:zw(.9,1.1),ton:[Math.floor(z()*FARBEN.length),Math.floor(z()*FARBEN.length),zw(.85,1.15),zw(.85,1.1)],weg:null,pause:0,art:'steht'},extra||{});L.push(a);return a;};
 const setze=(a,clip,w)=>{if(a.clip===clip){return;}a.alt=a.clip;a.wOld=a.w;a.seitAlt=a.seit;a.clip=clip;a.seit=uhr-zw(0,1);a.wechsel=uhr;if(w!=null)a.w=w;};
 function start(st,freiFn){ST=st;frei=freiFn;rs=90+st.plan.saat*13;uhr=0;L=[];gitter();const R=ST.RI,g=ST.g,anzahl=[44,58,72][g];
   ziele=[];for(let i=0;i<10;i++){const a=i/10*TAU;ziele.push([R.cx+Math.sin(a)*R.PR*.7,R.cz+Math.cos(a)*R.PR*.7]);}
@@ -66,17 +69,20 @@ function tick(dt,cam,ruht){if(!netze||!ST)return;uhr+=dt;ZEIT.value=uhr;let plan
     /* rechts halten, wo Platz ist */
     if(ld>1.5){const ox=-lz/ld*a.spur,oz=lx/ld*a.spur;if(F[zelle(a.x+ox+lx/ld,a.z+oz+lz/ld)]){tx=a.x+lx/ld*1.4+ox;tz=a.z+lz/ld*1.4+oz;}}
     const dx=tx-a.x,dz=tz-a.z,d=Math.hypot(dx,dz)||1e-6,w=Math.atan2(dx,dz),e=Math.atan2(Math.sin(w-a.dreh),Math.cos(w-a.dreh));a.dreh+=Math.max(-dt*3.5,Math.min(dt*3.5,e));
-    /* warten, wenn jemand im Weg steht (auch der Betrachter) */
-    const vx=Math.sin(a.dreh),vz=Math.cos(a.dreh);let stau=nah&&Math.hypot(cx-a.x,cz-a.z)<1.5&&(cx-a.x)*vx+(cz-a.z)*vz>0;
-    if(!stau)for(const o of L){if(o===a)continue;const ex=o.x-a.x,ez=o.z-a.z,r=ex*ex+ez*ez;if(r<.49&&ex*vx+ez*vz>.12){stau=true;break;}}
-    if(stau&&(a.stau=(a.stau||0)+dt)<2.5){setze(a,'stehen',1);continue;}if(stau&&a.stau>2.5){a.weg=null;a.pause=.2;a.stau=0;a.dreh+=zw(1.5,4);continue;}a.stau=0;
+    /* dem Betrachter Platz lassen; um andere herumgehen */
+    let vx=Math.sin(a.dreh),vz=Math.cos(a.dreh),tempo=1;
+    if(nah&&Math.hypot(cx-a.x,cz-a.z)<1.5&&(cx-a.x)*vx+(cz-a.z)*vz>0){if((a.stau=(a.stau||0)+dt)<2.5){setze(a,'stehen',1);continue;}a.weg=null;a.pause=.2;a.stau=0;a.dreh+=zw(1.5,4);continue;}a.stau=0;
+    for(const o of L){if(o===a)continue;const ex=o.x-a.x,ez=o.z-a.z,r=ex*ex+ez*ez;if(r<.8&&ex*vx+ez*vz>.12){const w2=a.dreh+(ex*vz-ez*vx>0?-1:1)*.9;if(frei(a.x+Math.sin(w2)*.6,a.z+Math.cos(w2)*.6)){vx=Math.sin(w2);vz=Math.cos(w2);}tempo=.7;break;}}
     setze(a,a.gang,a.v/(GEHV*a.gr));
-    const st=a.v*dt*(Math.abs(e)>1?.35:1);a.x+=vx*st;a.z+=vz*st;
-    if(Math.hypot(P[0]-a.x,P[1]-a.z)<Math.max(.45,st*1.5)){a.weg.shift();if(!a.weg.length){a.weg=null;a.pause=z()<.55?zw(.1,.5):zw(2,7);}}
-    else if(!F[zelle(a.x,a.z)]){const k=nahFrei(a.x,a.z);if(k>=0){const c=mitte(k);a.x+=(c[0]-a.x)*.2;a.z+=(c[1]-a.z)*.2;}}}
+    const st=a.v*dt*tempo*(Math.abs(e)>1?.35:1);let nx=a.x+vx*st,nz=a.z+vz*st;
+    /* nie in eine Wand: sonst gerade auf den nächsten Wegpunkt, sonst zurück ins Gitter */
+    if(!frei(nx,nz)){const l2=Math.hypot(P[0]-a.x,P[1]-a.z)||1e-6;nx=a.x+(P[0]-a.x)/l2*st;nz=a.z+(P[1]-a.z)/l2*st;
+      if(!frei(nx,nz)){const k=nahFrei(a.x,a.z),c=k>=0?mitte(k):null;if(c){const l3=Math.hypot(c[0]-a.x,c[1]-a.z)||1e-6,q=Math.min(st,l3)/l3;a.x+=(c[0]-a.x)*q;a.z+=(c[1]-a.z)*q;if(l3<.2){a.weg=null;a.pause=.3;}}continue;}a.dreh=Math.atan2(nx-a.x,nz-a.z);}
+    a.x=nx;a.z=nz;
+    if(Math.hypot(P[0]-a.x,P[1]-a.z)<Math.max(.45,st*1.5)){a.weg.shift();if(!a.weg.length){a.weg=null;a.pause=z()<.55?zw(.1,.5):zw(2,7);}}}
   /* nie ineinander: wer unterwegs ist, weicht zur Seite (Standfiguren bleiben stehen) */
   for(const a of L){if(a.art!=='geht')continue;for(const o of L){if(o===a)continue;let ex=a.x-o.x,ez=a.z-o.z,r=ex*ex+ez*ez;if(r>=.36)continue;r=Math.sqrt(r);if(r<.01){ex=Math.sin(a.dreh+1.6);ez=Math.cos(a.dreh+1.6);r=1;}
-      const q=Math.min(.6-r,dt*1.6)/r,x=a.x+ex*q,zz=a.z+ez*q;if(F[zelle(x,zz)]){a.x=x;a.z=zz;}}}
+      const q=Math.min(.6-r,dt*1.6)/r,x=a.x+ex*q,zz=a.z+ez*q;if(frei(x,zz)){a.x=x;a.z=zz;}}}
   /* Zeichnen: Stufe nach Entfernung */
   pm.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);frust.setFromProjectionMatrix(pm);
   const zahl=netze.map(()=>[0,0,0]);let f=0;

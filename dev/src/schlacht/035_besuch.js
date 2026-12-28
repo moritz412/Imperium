@@ -19,7 +19,8 @@ const luft=(x,z,r)=>{if(!frei(x,z))return false;for(let k=0;k<8;k++){const a=k*P
 const offen=(x,z,w)=>Math.min(weit(x,z,w,30),weit(x,z,w-.3,30),weit(x,z,w+.3,30));
 function offeneRichtung(x,z,w,min){if(offen(x,z,w)>=min)return w;let best=w,bw=0;for(let k=1;k<=24;k++)for(const s of[1,-1]){const v=w+s*k*PI/24,o=offen(x,z,v);if(o>=min)return v;if(o>bw){bw=o;best=v;}}return best;}
 /* guter Standort nahe (x,z): mit Abstand zu allen Wänden */
-function standort(x,z){for(const r of[1.3,.9,.5]){if(luft(x,z,r))return[x,z];for(let q=.5;q<7;q+=.5)for(let k=0;k<16;k++){const a=k*PI/8,X=x+Math.sin(a)*q,Z=z+Math.cos(a)*q;if(luft(X,Z,r))return[X,Z];}}return naechstes(x,z);}
+const blick=(x,z)=>{for(let k=0;k<16;k++)if(offen(x,z,k*PI/8)>=5)return true;return false;};
+function standort(x,z){for(const r of[1.3,.9,.5]){if(luft(x,z,r)&&blick(x,z))return[x,z];for(let q=.5;q<7;q+=.5)for(let k=0;k<16;k++){const a=k*PI/8,X=x+Math.sin(a)*q,Z=z+Math.cos(a)*q;if(luft(X,Z,r)&&blick(X,Z))return[X,Z];}}return naechstes(x,z);}
 /* ---------- Raster ---------- */
 function raster(){const RI=ST.RI,rm=(RI.rmax||110)+4;NB=Math.ceil(rm*2/ZE);X0=RI.cx-rm;Z0=RI.cz-rm;FREI=new Uint8Array(NB*NB);HOCH=new Float32Array(NB*NB);
   for(let j=0;j<NB;j++)for(let i=0;i<NB;i++){const x=X0+(i+.5)*ZE,z=Z0+(j+.5)*ZE;RI.at(x,z);if(_wgd>3.2)FREI[j*NB+i]=1;}
@@ -141,12 +142,12 @@ const api={get zustand(){return{x:S.x,z:S.z,yaw:S.yaw,h:S.h,frei:frei(camera.pos
     let N=null,best=-1;for(const d of[0,3,-2,6,9,-4])for(const q2 of[0,2,-2,4,-4,7,-7]){const x=I.x+v[0]*(I.ht+(abstand||9)+d)+r[0]*((seit||0)+q2),z=I.z+v[1]*(I.ht+(abstand||9)+d)+r[1]*((seit||0)+q2);if(!luft(x,z,1.1)||!sicht(x,z,vx,vz))continue;
       const w=20-Math.abs(d)-Math.abs(q2)*.6;if(w>best){best=w;N=[x,z];}}
     if(!N)N=standort(vx+v[0]*6,vz+v[1]*6);
-    S.x=N[0];S.z=N[1];S.yaw=offeneRichtung(N[0],N[1],Math.atan2(I.x-N[0],I.z-N[1]),6);S.dreh=null;S.ging=false;S.h=S.hz=0;S.pitch=.1;weg=[];kamera();return I.name;},
+    S.x=N[0];S.z=N[1];{const w=Math.atan2(I.x-N[0],I.z-N[1]);S.yaw=offen(N[0],N[1],w)>=2.5?w:offeneRichtung(N[0],N[1],w,6);}S.dreh=null;S.ging=false;S.h=S.hz=0;S.pitch=.1;weg=[];kamera();return I.name;},
   /* nur für Tests: Gehen ohne Zeichnen; Stelle der Kamera gegen Häuser und Dächer prüfen */
   schritte(n,dt){for(let i=0;i<n;i++)schritt(dt||.05,0);},
   lage(){const x=camera.position.x,z=camera.position.z,y=camera.position.y-ST.y,i=zi(x),j=zj(z);let inBau=false;for(const b of ST.boxen){const dx=x-b.x,dz=z-b.z;if(y<(b.h||6)&&Math.abs(dx*b.c-dz*b.s)<b.hb+.15&&Math.abs(dx*b.s+dz*b.c)<b.ht+.15){inBau=true;break;}}
     let nah=9;for(let k=0;k<8;k++)nah=Math.min(nah,weit(x,z,k*PI/4,9));
-    return{x,z,y,inBau,nah,sicht:offen(x,z,S.yaw),frei:frei(x,z),dach:i>=0&&j>=0&&i<NB&&j<NB?HOCH[j*NB+i]:0};},
+    return{x,z,y,inBau,nah,roh:roh(x,z),sicht:offen(x,z,S.yaw),frei:frei(x,z),dach:i>=0&&j>=0&&i<NB&&j<NB?HOCH[j*NB+i]:0};},
   get schmuck(){return ST.schmuck;},frei,roh,tippe,get leute(){return STADTLEUTE.stand;},
   /* nur für Tests: n Schritte ohne Zeichnen */ lauf(n,dt){for(let i=0;i<n;i++)STADTLEUTE.tick(dt||.05,camera);return STADTLEUTE.stand;},bildschirm(x,y,z){const v=new THREE.Vector3(x,ST.y+y,z).project(camera);return[(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight,v.z];}};
 return{gefecht,roster,start,schritt,kamera,api,get an(){return an;}};
