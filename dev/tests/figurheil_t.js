@@ -48,14 +48,14 @@ if(require.main===module)(async()=>{
   await p.addInitScript('('+PRUEFER+')()');
   await p.goto(`http://localhost:${PORT}/dev/proto/schlacht_spiel.html?g=hoch&klima=gemaessigt&gel=plain&saat=5`);await p.waitForFunction(()=>window.SCHLACHT&&SCHLACHT.phase==='aufstellung');await p.waitForTimeout(2000);
   if(TEIL==='such'){
-    const u=await p.evaluate(async()=>{const S=SCHLACHT,o={volk:'probe',kultur:'germanisch',rolle:'spear',epoche:4,mann:48};await S.gefecht({id:'blangkerl',n:'Bild',seiten:['A','B'],text:'',umgebung:'keine',einheiten:[Object.assign({s:0,variante:'langkerl',x:-6,z:0},o),Object.assign({s:0,x:6,z:0},o),Object.assign({s:1,x:0,z:90},o,{rolle:'sword'})]});return{x:S.units[0].cx,z:S.units[0].cz,f:S.units[0].f};});
-    await p.waitForTimeout(3500);await p.evaluate(([a,e,d,x,z])=>SCHLACHT.kamera(a,e,d,x,z),[u.f+.55,.12,8,u.x+Math.sin(u.f)*2,u.z+Math.cos(u.f)*2]);await p.waitForTimeout(2200);
-    for(let n=0;n<4;n++){
-      const L=await p.evaluate(()=>__heil());await p.screenshot({path:`/tmp/bild_heil_${n}.png`,timeout:300000});
-      const schlimm=L.filter(x=>x.dehn>0||x.unten<-.25||x.eng<.75);
-      console.log(`== Probe ${n}: ${L.length} gezeichnet, ${schlimm.length} auffällig, Spielzeit ${L[0]&&L[0].T}`);
-      for(const x of L)console.log((schlimm.includes(x)?'!! ':'   ')+JSON.stringify(x));
-      await p.waitForTimeout(3000);}
+    /* Reihenfolge wie im Bildlauf: erst eine Schlacht mit anderem Paket samt Kampf, dann die Lange Kerls auf derselben Seite */
+    const zeige=async(n)=>{const L=await p.evaluate(()=>__heil());const schlimm=L.filter(x=>x.dehn>0||x.unten<-.25||x.eng<.2||x.clip[0]==='?'||x.vorher[0]==='?'||x.kopf<1.2&&x.st<3);
+      console.log(`== ${n}: ${L.length} gezeichnet, ${schlimm.length} auffällig, Spielzeit ${L[0]&&L[0].T}`);for(const x of schlimm.slice(0,12))console.log('!! '+JSON.stringify(x));
+      await p.screenshot({path:`/tmp/bild_heil_${n}.png`,timeout:300000});};
+    for(const[k,ep,kultur,rolle]of[['almogavar',3,'iberisch','sword'],['langkerl',4,'germanisch','spear']]){
+      const u=await p.evaluate(async([k,ep,kultur,rolle])=>{const S=SCHLACHT;if(S.phase==='schlacht')S.neu();const o={volk:'probe',kultur,rolle,epoche:ep,mann:48};await S.gefecht({id:'b'+k,n:'Bild',seiten:['A','B'],text:'',umgebung:'keine',einheiten:[Object.assign({s:0,variante:k,x:-6,z:0},o),Object.assign({s:0,x:6,z:0},o),Object.assign({s:1,x:0,z:90},o,{rolle:'sword'})]});return{x:S.units[0].cx,z:S.units[0].cz,f:S.units[0].f};},[k,ep,kultur,rolle]);
+      await zeige(k+'_0');await p.waitForTimeout(3500);await p.evaluate(([a,e,d,x,z])=>SCHLACHT.kamera(a,e,d,x,z),[u.f+.55,.12,8,u.x+Math.sin(u.f)*2,u.z+Math.cos(u.f)*2]);await p.waitForTimeout(2200);await zeige(k+'_1');await zeige(k+'_2');
+      if(k==='almogavar'){await p.evaluate(()=>{const S=SCHLACHT;S.kiSeiten(true,true);S.start();for(let t=0;t<120&&S.phase==='schlacht'&&!S.units[0].engaged;t++)S.rechne(1,1/20);S.rechne(4,1/20);});await zeige(k+'_kampf');}}
     ok('keine Seitenfehler',!err.length,err);
   }
   await b.close();console.log(`${R.filter(x=>x).length}/${R.length}`);process.exit(R.every(x=>x)?0:1);
