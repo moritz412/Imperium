@@ -19,7 +19,9 @@ if(TEIL==='wurf'){
  /* Schlachtdaten und Figuren aus dev/proto (die Fassung in der Wurzel ist der letzte Stand der Web-App) */
  await p.route(/localhost:\d+\/proto\//,r=>{const f=path.join(__dirname,'..',decodeURIComponent(new URL(r.request().url()).pathname));return fs.existsSync(f)?r.fulfill({path:f}):r.continue();});
  await p.goto(`http://localhost:${PORT}/imperium.html`);await p.waitForFunction(()=>document.getElementById('loading').hidden,null,{polling:1000});
+ const JE={};
  for(const ep of[0,2,3,4]){const G=L.filter(e=>e[2]===ep);if(!G.length)continue;await p.evaluate(async e=>{FREI=1;S=null;await freiWelt(e);},ep);await p.waitForTimeout(2500);
+  for(const[pid,ks]of await p.evaluate(K=>freiVoelker().map(f=>[facPid(f),freiTruppen(f).map(x=>x.v).filter(v=>K.includes(v))]),E.filter(e=>e[0]!=='naffat').map(e=>e[0])))for(const k of ks)(JE[pid]=JE[pid]||new Set()).add(k);
   for(const[k,,,pid,rolle]of G){const r=await p.evaluate(([k,pid,rolle])=>{const V=VARIANTS[k],alle=freiVoelker(),hat=alle.filter(f=>freiTruppen(f).some(x=>x.v===k)),f=pid?hat.find(f=>facPid(f)===pid):hat[0];
      if(!f)return{hat:hat.map(facPid),voelker:alle.map(facPid)};const F=S.fac[f],alt=S.player;S.player=f;F.gold=99999;const pi=capitalOf(f),P=S.prov[pi];P.b.barracks=3;for(const t of TRU_K)P.b[t]=3;
      let ohneTech=null;if(V.tech){delete F.tech[V.tech];TRC.t=-1;ohneTech=typeAvail(f,k);F.tech[V.tech]=1;TRC.t=-1;}
@@ -36,6 +38,7 @@ if(TEIL==='wurf'){
   ok(`Freie Schlacht Epoche ${ep}: eigene Figuren`,G.every(([,pak])=>s.some(x=>x[0]===pak)),s);await p.screenshot({path:`/tmp/bild_bes_frei${ep}.png`,timeout:200000});
   const z=await p.evaluate(()=>{const K=ESCH.api;K.kiSeiten(true,true);K.start();for(let i=0;i<60&&K.phase==='schlacht';i++)K.rechne(20,1/20);return{ph:K.phase,t:Math.round(K.schlachtZeit),g:K.gefallen};});ok(`Schlacht Epoche ${ep} läuft durch`,z.ph==='ende',z);
   await p.evaluate(()=>{try{eschAbbau();}catch(e){}document.querySelector('#start').hidden=false;freiEl().hidden=false;freiBau();});await p.waitForTimeout(1500);}
+ok('höchstens zwei seltene Einheiten je Volk',Object.keys(JE).length>10&&Object.values(JE).every(s=>s.size<=2),Object.entries(JE).filter(([,s])=>s.size>1).map(([f,s])=>[f,...s]));
 }else{
  await p.goto(`http://localhost:${PORT}/dev/proto/schlacht_spiel.html?g=hoch&klima=gemaessigt&gel=plain&saat=5`);await p.waitForFunction(()=>window.SCHLACHT&&SCHLACHT.phase==='aufstellung');await p.waitForTimeout(2000);
  for(const[k,pak,ep,,rolle,kultur]of L){const ue=ep;
