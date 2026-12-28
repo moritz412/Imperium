@@ -1,6 +1,6 @@
 """Sarissa (28.12.): beide Hände 65 cm auseinander am Schaft, der Schild (Pelta) sitzt am linken Unterarm statt an der Faust und zeigt nach vorn links.
 Dazu für Sarissa und Pike: hintere Glieder mit schräg bzw. steil gehaltener Stange (`sarissa_schraeg`, `sarissa_hoch`, `gehen_sarissa_hoch`).
-Nach fallen.py und vor ruhe.py:  python3 sarissa2.py ../../proto/figuren [koerper_eu.npz]   (einmal je Datei, Kennzeichen `sar2`)
+Nach fallen.py (auch nach jedem erneuten fallen.py, dann nur der Schild) und vor ruhe.py:  python3 sarissa2.py ../../proto/figuren [koerper_eu.npz]   (einmal je Datei, Kennzeichen `sar2`)
 Ändert auch f2_A7_phalangit.json (Gewichte des Schilds); nach einem neuen Backen des Kits erneut laufen lassen."""
 import sys, json, base64, os, numpy as np
 from scipy.spatial.transform import Rotation as Ro
@@ -71,7 +71,9 @@ if __name__ == '__main__':
     G0, _ = pk.mats(pk.cl['sarissa_bereit']['row']); an_p = np.array(D['pike']['an']); Lrel = rahmen(G0[pr] @ an_p, [0, 0, 1.]).T @ G0[pl]   # Griff der linken Faust wie bei der Pike
     for art in ('sarissa', 'pike'):
         p = f'{ordner}/b2_{art}.json'; F = Fig(json.load(open(p))); ix = F.ix
-        if F.d.get('sar2'): print(art, 'schon fertig'); continue
+        if F.d.get('sar2'):
+            if art == 'sarissa': schild_richten(F, schild_an_den_arm(ordner, F)); F.sichere(p)   # nach fallen.py: Schild der Gefallenen wieder flach
+            print(art, 'schon fertig'); continue
         if any(c['n'].startswith('ruhe_') for c in F.d['clips']):   # Ruheclips abschneiden, ruhe.py legt sie danach neu an
             ab = min(c['row'] for c in F.d['clips'] if c['n'].startswith('ruhe_')); F.d['clips'] = [c for c in F.d['clips'] if not c['n'].startswith('ruhe_')]; F.d['h'] = ab; F.q = F.q[:ab]; F.hip = F.hip[:ab]; F.cl = {c['n']: c for c in F.d['clips']}
         F.d['sar2'] = 1; an = np.array(D[art]['an']); H = g.Lauf(F, K, art).H
