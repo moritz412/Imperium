@@ -150,7 +150,7 @@ diffuseColor.rgb=bc;gGlut=step(tr.g,.07)*step(tr.b,.2);`)   // selbstleuchtend: 
     .replace('#include <roughnessmap_fragment>','float roughnessFactor=clamp(tr.g,.12,1.0);')
     .replace('#include <metalnessmap_fragment>','float metalnessFactor=tr.b;')
     .replace('#include <normal_fragment_maps>',`{vec3 q0=dFdx(vViewPosition),q1=dFdy(vViewPosition);vec2 s0=dFdx(vU2),s1=dFdy(vU2);float sd=sign(s1.t*s0.s-s0.t*s1.s);
-vec3 T=-(q0*s1.t-q1*s0.t)*sd,B=-(-q0*s1.s+q1*s0.s)*sd;vec2 mn=(tn.xy*2.0-1.0)*(1.0+.9*gRel);float mz=sqrt(max(1.0-dot(mn,mn),.04));float lt=dot(T,T),lb=dot(B,B);
+vec3 T=-(q0*s1.t-q1*s0.t)*sd,B=-(-q0*s1.s+q1*s0.s)*sd;vec2 mn=(tn.xy*2.0-1.0)*(1.0+.9*gRel)${o.zivil?'*(1.0-.85*gKopf)':''};float mz=sqrt(max(1.0-dot(mn,mn),.04));float lt=dot(T,T),lb=dot(B,B);
 if(lt>1e-20&&lb>1e-20)normal=normalize(T*inversesqrt(lt)*mn.x+B*inversesqrt(lb)*mn.y+normal*mz);
 if(gRel>0.0){vec3 r1=cross(q1,normal),r2=cross(normal,q0);float dt=dot(q0,r1);if(abs(dt)>1e-12)normal=normalize(abs(dt)*normal-sign(dt)*(gRx*r1+gRy*r2));}
 if(gStoff>.01){float hx=dFdx(gFalt)*.030,hy=dFdy(gFalt)*.030;vec3 r1=cross(q1,normal),r2=cross(normal,q0);float dt=dot(q0,r1);if(abs(dt)>1e-12)normal=normalize(abs(dt)*normal-sign(dt)*(hx*r1+hy*r2));}}`)
