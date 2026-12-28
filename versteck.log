@@ -1,0 +1,32 @@
+OK   Feind im Wald (WF>=0,5) ist versteckt  {"vers":true,"aufT":0,"wald":1,"zustand":"getarnt","ring":false,"bannerAus":true,"fkVerst":true}
+OK   versteckter Feind: Ring aus, Banner aus, Feindliste ausgegraut
+OK   Feindliste zeigt „?“  „?“
+OK   Annäherung (30 m): entdeckt, aufgedeckt >= 10 s  {"vers":false,"aufT":9.05,"wald":1,"zustand":"bereit","ring":true,"bannerAus":false,"fkVerst":false}
+OK   5 s nach Rückzug des Gegners noch sichtbar (Mindestdauer)  {"vers":false,"aufT":3.8,"wald":1,"zustand":"bereit","ring":true,"bannerAus":false,"fkVerst":false}
+OK   später wieder versteckt  {"vers":true,"aufT":0,"wald":1,"zustand":"getarnt","ring":false,"bannerAus":true,"fkVerst":true}
+OK   eigene Einheit im Wald ist versteckt, Zustand „getarnt“  {"vers":true,"aufT":0,"wald":1,"zustand":"getarnt","ring":true,"bannerAus":false,"fkVerst":false}
+OK   Karte zeigt „getarnt“  „getarnt“
+OK   Fernkämpfer (Reichweite 110 m, Ziel 80 m) wählt die versteckte Einheit nicht  {"fz":-1,"ges":0}
+OK   Fernkämpfer auf 30 m: aufgedeckt  {"vers":false,"aufT":9.05,"wald":1,"zustand":"bereit","ring":true,"bannerAus":false,"fkVerst":false}
+OK   vor dem Angriff versteckt  {"vers":true,"aufT":0,"wald":1,"zustand":"getarnt","ring":true,"bannerAus":false,"fkVerst":false}
+OK   Moralschock beim Ziel (>= 6, Soll 8 minus kurze Erholung)  75.0 -> 67.3, Zähler 0->1
+OK   Hinweis „Hinterhalt!“  „Hinterhalt! Hastati I schlägt aus dem Wald zu.“
+OK   nach dem Angriff aufgedeckt  {"vers":false,"aufT":10,"wald":1,"zustand":"stürmt","ring":true,"bannerAus":false,"fkVerst":false}
+OK   Schock nur einmal
+OK   keine Seitenfehler
+
+16 OK, 0 FAIL
+OK   ?art=1: je Seite eine Artillerie-Einheit  [{"s":0,"g":4,"np":12,"reich":220,"walk":0.6,"pak":"G2_mann"},{"s":1,"g":4,"np":12,"reich":220,"walk":0.6,"pak":"G0_mann"}]
+OK   Werte: 4 Geschütze, 12 Mann, Reichweite ~220 m, Tempo 0,6
+FAIL Geschütze sichtbar (Vorlage: 2 Einheiten x 4)  sichtbar=0
+OK   2 Geschütze, Ziel in 150-200 m  {"guns":2,"np":6,"d":180,"sicht":0,"npZ":40,"mun":24}
+SCHÜSSE {"t":[3.25,11.95,12.45,20.47,20.72],"g":{"gesamt":5,"fliegend":0,"treffer":6,"abgewehrt":0,"verfehlt":2,"speere":5,"steine":0},"ft":6,"zl":34,"mor":53.91500000000063,"art":19}
+OK   Schüsse abgegeben  n=5
+OK   Treffer auf das Ziel in 150-200 m  Fern-Treffer=6, Ziel-Stärke=34/6
+OK   Nachladezeit: je Geschütz mindestens ~8 s (3 Schüsse zweier Geschütze >= 7,5 s)  kleinster Abstand=8.27
+OK   nach Flucht: Geschütze aufgegeben und unbewegt  [{"x":-4,"z":-140,"tot":true},{"x":4,"z":-140,"tot":true}]
+FAIL aufgegebene Geschütze bleiben sichtbar
+FAIL 4 Geschütze sichtbar  {"sicht":0,"guns":4,"g":4}
+OK   keine Seitenfehler
+FEHLGESCHLAGEN: Geschütze sichtbar (Vorlage: 2 Einheiten x 4); aufgegebene Geschütze bleiben sichtbar; 4 Geschütze sichtbar
+ENDE 0 nach 454 s
