@@ -1,0 +1,16 @@
+WERTE neu kelt {"aufrufe":302,"dreiecke":1526271,"texturen":69,"geometrien":142}
+kelt Umland {"karren":1,"ruine":6,"garten":3,"feld":6,"kelthaus":11,"pferch":6,"speicher":7,"heu":3}
+WERTE neu germ {"aufrufe":302,"dreiecke":1517687,"texturen":69,"geometrien":142}
+germ Umland {"karren":1,"ruine":6,"garten":4,"feld":6,"langhaus":10,"grubenhaus":3,"pferch":5,"heu":3,"speicher":1}
+WERTE neu slaw {"aufrufe":304,"dreiecke":1522407,"texturen":69,"geometrien":142}
+slaw Umland {"karren":1,"ruine":6,"garten":4,"feld":6,"blockhaus":13,"pferch":3,"grubenhaus":6,"heu":3,"speicher":2}
+WERTE neu f_korea {"aufrufe":123,"dreiecke":1399411,"texturen":65,"geometrien":133}
+f_korea Gehöft [[-128.7,52.6]]
+WERTE neu f_cns {"aufrufe":123,"dreiecke":1396415,"texturen":65,"geometrien":133}
+f_cns Gehöft [[-128.7,52.6]]
+WERTE neu f_germ {"aufrufe":123,"dreiecke":1402331,"texturen":65,"geometrien":133}
+f_germ Gehöft [[-125.1,59.3],[-135.9,44]]
+WERTE neu f_kelt {"aufrufe":123,"dreiecke":1421735,"texturen":65,"geometrien":133}
+f_kelt Gehöft [[-125.1,59.3],[-135.9,44]]
+FEHLER []
+ENDE 0 nach 227 s
