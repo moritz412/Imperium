@@ -67,8 +67,10 @@ await laden([E(0,PH,0,0),E(0,HO,30,0),E(1,RO,0,120)]);
 const tp=await p.evaluate(()=>SCHLACHT.units.slice(0,2).map(u=>u.faV));check('Tempo der Grundordnung gilt von Anfang an (Sarissen 0,95, Hopliten 0,88)',tp[0]===.95&&tp[1]===.88,tp);
 const pk=await fenster();const fh=await p.evaluate(()=>document.querySelector('#fenster p.fh').textContent);check('Pikeniere: „Speerwall“ statt „Schild an Schild“',/Speerwall/.test(fh)&&!/Schild an Schild/.test(fh),fh);
 // Flanke: wer in der Seite gefasst wird, kann sich nicht herumdrehen und bleibt überrumpelt
-for(const ep of[0,3]){await laden([E(0,Object.assign({},RO,{epoche:ep}),0,0),E(1,Object.assign({},RO,{epoche:ep}),0,30)]);
+for(const ep of[0,3]){await laden([E(0,Object.assign({},RO,{epoche:ep}),0,0),E(1,Object.assign({},RO,{epoche:ep}),0,30),E(1,Object.assign({},RO,{epoche:ep}),55,0)]);
   const q=await p.evaluate(()=>{const S=SCHLACHT,U=S.units;U[0].f=Math.PI/2;S.start();S.angriff(1,0);let k=0;while(!U[0].engaged&&k++<60)S.rechne(.5,1/20);S.rechne(8,1/20);return{eng:U[0].engaged,flank:U[0].flank,umf:U[0].umf,dreh:+Math.abs(U[0].f-Math.PI/2).toFixed(2),m:[Math.round(U[0].morale),Math.round(U[1].morale)]};});
   check('Epoche '+ep+': Flankenangriff bleibt Flankenangriff',q.umf>1&&q.flank>1&&q.dreh<.3&&q.m[0]<q.m[1],q);}
+{await laden([E(0,RO,0,0),E(1,RO,0,42)]);const q=await p.evaluate(()=>{const S=SCHLACHT,U=S.units;U[0].f=Math.PI/2;S.start();S.angriff(1,0);let k=0;while(!U[0].engaged&&k++<80)S.rechne(.5,1/20);S.rechne(3,1/20);return{eng:U[0].engaged,umf:U[0].umf||0,f:+U[0].f.toFixed(2)};});
+  check('Ein einzelner Angreifer aus 42 m: die Truppe wendet sich ihm von selbst zu',q.eng&&q.umf<=1&&Math.abs(q.f)<.8,q);}
 check('keine Fehler',!fehler.length,fehler.slice(0,3));
 console.log(`ERGEBNIS ${ok} ok, ${schlecht} fehlgeschlagen`);await b.close();process.exit(schlecht?1:0);})();

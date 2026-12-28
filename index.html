@@ -2397,6 +2397,13 @@ function eigenePaket(pid,rolle,ue,kultur,pak){   // 24.12.: eigene Figuren für 
   if(ue===3&&rolle==='sword'){if(/iberisch/.test(kultur))return'N1_rodela';if(/german|latein|nordisch/.test(kultur)&&/west/.test(pid))return'N1_landsknecht';}
   return null;
 }
+/* Abgleich (28.12.): Völker bei gleichen Kosten. Nur Schlachtwerte (Angriff, Abwehr, Schaden; Moral halb so stark), höchstens ±15 %; Kampagne und Preise unverändert.
+   Schlüssel: Sondertruppe (variante), sonst Figurenpaket. Messung: dev/docs/formationen_werte.md */
+const ABGLEICH={voltig:.85,jaeger:1.07,A7_hoplit:.9,A6_keltisch:1.08,A6_speer:1.05,lang:.92,
+  M3_skutatos:.93,M3_thematen:.93,M3_toxotes:.93,M3_kataphrakt:.93,M3_st_speer:1.12,M3_st_bogen:1.1,M3_st_lanze:1.1,O1_cn_speer:1.1,O1_cn_dao:1.1,O1_cn_armbrust:1.1,
+  M3_ar_speer:1.06,M3_ar_schwert:1.06,M3_ar_bogen:1.06,M3_ar_reiter:1.04,janits:1.13,
+  U1_az_schwert:.85,U1_az_speer:.85,U1_az_wurf:.85,jaguar:.85,O1_jp_tachi:1.08,samurai:1.08,teppo:1.08,O1_ashigaru:1.08,O1_jp_reiter:1.08,N1_fluegelhusar:1.15};
+const ABGLEICH_LEBEN={voltig:.85,U1_az_schwert:.92,U1_az_speer:.92,U1_az_wurf:.92,jaguar:.92};
 function schlachtEinheit(e){
   const D=KAMP;if(!D)throw new Error('Kampagnendaten nicht geladen');
   const ep=e.epoche|0,ue=e.ausruestungEpoche==null?ep:Math.min(ep,e.ausruestungEpoche|0);
@@ -2454,6 +2461,7 @@ function schlachtEinheit(e){
     walk:G.walk*spd,run:ele?Math.min(G.run*spd,5.5):G.run*spd,ans:G.ans*(B.chg||1),pike:B.pike||0,skirm:B.skirm?1:(rolle==='missile'?1:0),
     schild:PK.schild,bloss:!!PK.bloss,speer:rolle==='spear',sar:rolle==='spear'&&!ele&&SARISSA[pak]===1,sym:ele?'elefant':reit?G.sym:fern?(fern.typ==='stein'?'schleuder':fern.typ==='pfeil'||fern.typ==='kugel'?'bogen':'wurfspeer'):G.sym,fern,art:art?{guns:artN,crew:3,kan:/kanone|haubitze|bombarde/.test(geraet||''),geraet}:null,pakId:pak,
     reit,ele,wagen,kamel,brecher:!!B.brecher,pferd:P.pferd||null,fell:P.fell||null,gross:P.gross||1,lanze:reit&&!ele&&!wagen&&pak!=='A2_numidisch'&&pak!=='N2_husar'&&pak!=='N2_kuerass'&&pak!=='N2_graureiter'&&!FERN_PAKET[pak],rg:ele?3.0:reit?2.1:rolle==='spear'?(B.pike?1.9:1.7):1.6,reach:ele?2.4:reit?1.7:rolle==='spear'?(B.pike?1.35:1.2):1.1};   // Speerlänge: nur wenig weiter als das Schwert (war 2,0/1,45; schon 0,1 m mehr Schlagweite entschied Paargefechte)   // reit = Reiter (Pferd + Reiter je Figur) · lanze = Ansturm mit gesenkter Lanze · rg Schlagweite · reach Standabstand
+  {const k=ABGLEICH[e.variante]||ABGLEICH[pak]||1;if(k!==1){werte.atk*=k;werte.def*=k;werte.mor*=e.variante==='voltig'?k:1+(k-1)*.5;if(fern&&werte.fern)werte.fern.schaden*=k;werte.hp*=ABGLEICH_LEBEN[e.variante]||ABGLEICH_LEBEN[pak]||1;}}
   const f=[];
   if(art){f.push(ue>=3?'Geschütze: größte Reichweite, lange Nachladezeit, die Vollkugel reißt ganze Reihen':'Geschütze: größte Reichweite, lange Nachladezeit, durchschlagender Bolzen');f.push('Sehr langsam; die Bedienung wehrt sich im Nahkampf kaum');}
   else if(fern)f.push(fern.typ==='stein'?'Schleuderer: große Reichweite':fern.typ==='pfeil'?'Bogenschützen: größte Reichweite':fern.typ==='kugel'?'Musketen: schwere Treffer, langsam zu laden, Schilde helfen kaum':'Wurfspeere: kurze Reichweite');
@@ -2911,8 +2919,8 @@ return{bauplaetze,freiraum,einrichten,get stand(){return ST;},V,kram:{amphore,ki
 
 /* ====================================================================================================
    Formationen mit Wirkung (28.12., Moritz: „Die ganzen Formationen sollen natürlich auch Effekte und Werte haben“). Konzept und Quellen: dev/docs/formationen_werte.md
-   ALLE Werte stehen in dieser Tabelle. Gilt für die Antike (Epoche < FORM_EPOCHEN); spätere Epochen behalten über die *_alt-Einträge ihr bisheriges Verhalten.
-   Eine neue Epoche dazuholen: FORM_EPOCHEN anheben bzw. in formGrund eine Ordnung zuweisen.
+   ALLE Werte stehen in dieser Tabelle. FORM_EPOCHEN trennt nur noch das Verhalten: davor (Antike, Völkerwanderung) dauert ein Wechsel und geht nicht im Nahkampf, danach schaltet der Knopf sofort wie bisher.
+   Übliche Ordnung ab dem Mittelalter: formSpaet. *_alt sind die bisherigen Knopf-Wirkungen für Truppen ohne eigenen Eintrag.
    vorn / flanke (Seite und Rücken) einer Truppe IN dieser Ordnung: def Abwehr · atk Angriff gegen einen Gegner dort · dmg erlittener Schaden je Treffer · ross Wucht eines Reiteransturms von dort ·
    halt Chance, den Ansturm mit den Speeren zu brechen · reiter Angriff feindlicher Reiter im Nahkampf von vorn · moral Moralverlust bei Flankenangriff · hinten zusätzlich im Rücken · rueck weiterer Abwehrfaktor bei Hieben in den Rücken · schock Moralverlust durch einen Reiteransturm von dort
    ritt Ansturmfaktor eines Reiterkeils gegen dünne (bis 3 Glieder), mittlere, tiefe (ab 5) Linie
@@ -2942,15 +2950,39 @@ const FORM={
   kroete:{n:'Schildkröte',vorn:{def:.75,atk:.8,ross:1.4},flanke:{def:.75,atk:.8,ross:1.4},fern:.25,tempo:.4,steht:true,ziel:1.6,stark:'Pfeile und Wurfspeere',schwach:'Nahkampf, Reiter, Geschütze'},
   // Ring (orbis), wenn eingekreist (017c): keine Flanke, dichtes Ziel
   ring:{n:'Ring',fern:1.25,ziel:.7,stark:'Umfassen (keine Flanke)',schwach:'Beschuss, langer Kampf'},
-  // --- bisheriges Verhalten für spätere Epochen ---
+  // ---------- Mittelalter, Frühe Neuzeit, Napoleon ----------
+  // tiefer Pikenhaufen: kann nach allen Seiten Front machen (ohne zone), aber dicht gedrängt ein Ziel (Bicocca 1522)
+  gewalt:{n:'Pikenhaufen',vorn:{def:1.15,atk:1.1,dmg:.9,ross:.4,halt:.9,reiter:.7},flanke:{def:.9,atk:.9},fern:1.2,stark:'Reiter und Fußvolk von vorn',schwach:'Pfeile und Kugeln'},
+  speer:{n:'Speerlinie',vorn:{def:1.05,ross:.75,halt:.8},flanke:{def:.9,moral:1.1},zone:true,fern:1.1,stark:'Reiter von vorn',schwach:'Flanke, Beschuss'},
+  // „Schildwall“ der Speere ab dem Mittelalter: Schiltron (Falkirk 1298: hielt die Reiter, fiel den Bogen zum Opfer)
+  speerwall:{n:'Speerwall',vorn:{def:1.2,dmg:.9,ross:.35,halt:.95,reiter:.8},flanke:{def:.8,ross:1.1,moral:1.1},zone:true,dreh:.4,fern:1.25,tempo:.8,steht:true,stark:'Reiter von vorn',schwach:'Pfeile und Kugeln, Umfassen'},
+  haie:{n:'Ritter en haie',ansturm:1.12,vorn:{def:.92},flanke:{def:.9},stark:'Fußvolk ohne Speere im Ansturm',schwach:'Speere von vorn, langer Nahkampf'},
+  rkeil:{n:'Reiterkeil',vorn:{def:.85,ross:1/.85},flanke:{def:.85,ross:1/.85},ritt:[1.45,1.25,1.05],stark:'dünne Linien',schwach:'tiefe Linien, Speere'},
+  schwarm:{n:'Offener Schwarm',vorn:{def:.85,ross:1.2},flanke:{def:.85,ross:1.2},fern:.75,stark:'Pfeile und Kugeln',schwach:'Nahkampf, Reiteransturm'},
+  // Feuerlinie: dünnes Ziel, aber empfindliche Flanken
+  linie:{n:'Feuerlinie',vorn:{def:1},flanke:{def:.85,atk:.85,dmg:1.05,ross:1.25,moral:1.15},fern:.85,stark:'Beschuss (dünnes Ziel)',schwach:'Flanke, Rücken, Reiter von der Seite'},
+  kolonne:{n:'Angriffskolonne',ansturm:1.15,vorn:{def:1.05},flanke:{def:.9},fern:1.3,stark:'Sturm mit dem Bajonett',schwach:'Feuer'},
+  plaenkler:{n:'Plänklerkette',vorn:{def:.8,ross:1.6},flanke:{def:.8,ross:1.6},fern:.5,stark:'Beschuss',schwach:'Reiter, Nahkampf'},
+  attacke:{n:'Attacke mit blankem Säbel',ansturm:1.12,vorn:{def:.95},flanke:{def:.9},stark:'Schützen und offene Reihen',schwach:'Speere von vorn, langer Nahkampf'},
+  // --- bisherige Knopf-Wirkung ab dem Mittelalter (Truppen ohne eigenen Eintrag) ---
   wand_alt:{vorn:{def:1.2,ross:.5},tempo:1,steht:true},
   keil_alt:{vorn:{def:.85,ross:1/.85},flanke:{def:.85,ross:1/.85}},
   kroete_alt:{vorn:{atk:.8},flanke:{atk:.8},fern:.25,tempo:.4,steht:true},
 };
 const FORM_LEER={};
 /* übliche Ordnung einer Einheit (ohne Knopf) */
-const formGrund=(K,r,gat)=>(r.epoche|0)>=FORM_EPOCHEN||K.reit||K.ele||K.art?'':K.sar?'sar':gat==='hoplit'?'hoplit':gat==='wild'&&!K.fern?'frei':'';
-const formName=u=>u.fa==='schildkroete'?(u.ant?'kroete':'kroete_alt'):u.fa==='keil'?(u.ant&&!u.reit?'keil':'keil_alt'):u.fa==='schildwall'?(!u.ant?'wand_alt':u.fo==='sar'?'sar':u.fo==='hoplit'?'hoplit_wall':'wand'):u.qU===u.i?'ring':u.fo;
+const FORM_HAIE=/^(M1_panzerreiter|M2_ritter|M2_templer|M2_plattenreiter|M3_kataphrakt)$/,FORM_SAEBEL=/^(N1_reiter|N1_fluegelhusar|N2_reiter|N2_kuerass|N2_husar|N2_graureiter)$/;
+function formSpaet(K,r){
+  const p=r.paket||K.pakId,ep=r.epoche|0;if(K.ele||K.art||K.wagen)return'';
+  if(K.reit)return K.fern?'schwarm':FORM_HAIE.test(p)?'haie':ep>2&&FORM_SAEBEL.test(p)?'attacke':'';
+  if(K.sar)return'gewalt';
+  if(p==='N2_jaeger'||p==='N2_guerilla')return'plaenkler';
+  if(p==='N2_grenadier')return'kolonne';
+  if(PULVER_PAK[p])return'linie';
+  return K.speer&&ep<4&&!/^U1_/.test(p)?'speer':'';   // Amerika: Einzelkampf, keine Ordnung (gemessen: ein Bonus machte es zu stark)
+}
+const formGrund=(K,r,gat)=>(r.epoche|0)>=FORM_EPOCHEN?formSpaet(K,r):K.reit||K.ele||K.art?'':K.sar?'sar':gat==='hoplit'?'hoplit':gat==='wild'&&!K.fern?'frei':'';
+const formName=u=>u.fa==='schildkroete'?(u.ant?'kroete':'kroete_alt'):u.fa==='keil'?(u.ant&&!u.reit?'keil':u.reit&&u.ein.epoche===2?'rkeil':'keil_alt'):u.fa==='schildwall'?(!u.ant?(u.def.speer?'speerwall':'wand_alt'):u.fo==='sar'?'sar':u.fo==='hoplit'?'hoplit_wall':'wand'):u.qU===u.i?'ring':u.fo;
 const formW=u=>FORM[formName(u)]||FORM_LEER;
 /* Keil zu Fuß beim Zusammenprall: eine dünne Linie oder ein Schildwall bricht in der Mitte auf, an tiefen Reihen und Speeren bleibt er stecken */
 function formBruch(u,F){
@@ -2977,6 +3009,32 @@ function formTick(u,dt){
     if(u.engaged&&u.faZ||u.state==='flieht'||gone(u)){u.faT=0;formStand(u);if(!u.side&&!gone(u)&&u.state!=='flieht')hinweis(u.name+': Im Nahkampf lässt sich die Ordnung nicht wechseln.');}   // ein begonnenes Auflösen läuft zu Ende, sonst säße die Truppe in der Ordnung fest
     else if((u.faT-=dt)<=0){u.faT=0;u.fa=u.faZ;formStand(u);faehigFk(u);}
   }
+}
+/* Überrumpelt (28.12., Moritz: „Flanke und Rücken müssen klar spürbar sein“). Ursache vorher: jede Linie drehte sich vor und nach dem Kontakt in wenigen Sekunden zum Angreifer, die Flanke erlosch.
+   wende: so nah (m) dreht eine stehende Truppe nicht mehr von selbst, wenn vor ihr (vorn, m) schon ein Gegner steht · frei: dasselbe ohne Gegner vorn (Befehl „Drehen“ geht immer) · seite/ruecken: Kampfwert, solange sie so gefasst bleibt · mutS/mutR: Moralschock beim Erkennen ·
+   loese: Sekunden ohne Nahkampf, bis sie sich neu geordnet hat. Ausgenommen: lockere Truppen, Elefanten, Geschütze, Stürme auf Städte. */
+const FORM_UMF={wende:45,frei:16,vorn:70,seite:.8,ruecken:.75,mutS:7,mutR:9,loese:6};
+const formLose=u=>u.leicht||u.fo==='plaenkler'||u.fo==='schwarm'||u.ele||!!u.art;
+const formHaelt=(u,df)=>!WA&&!formLose(u)&&Math.abs(df)>.6&&u.blD<(formGebunden(u)?FORM_UMF.wende:FORM_UMF.frei);
+/* Steht vor der Front ein Gegner? Nur dann hält die Truppe sie; sonst wendet sie sich dem einzigen Angreifer zu, solange Zeit bleibt (kein ständiges Nachdrehen von Hand) */
+function formGebunden(u){for(const v of U)if(v.side!==u.side&&!gone(v)&&v.state!=='flieht'&&v.state!=='wartet'&&!v.vers){const x=v.cx-u.cx,z=v.cz-u.cz;if(x*x+z*z<FORM_UMF.vorn*FORM_UMF.vorn&&Math.abs(wrap(Math.atan2(x,z)-u.f))<1.05)return true;}return false;}
+function formFlanke(u,dt){   // nach dem Bestimmen von u.flank
+  if(WA||u.state==='flieht'||formLose(u)){u.umf=0;u.umfK=1;return;}
+  if(!u.engaged){if(u.umf&&(u.umfT+=dt)>FORM_UMF.loese){u.umf=0;u.umfK=1;}return;}
+  u.umfT=0;
+  if(u.flank>1&&u.flank>(u.umf||1)){const r=u.flank>1.6;u.morale-=((r?FORM_UMF.mutR:FORM_UMF.mutS)-(u.umf?FORM_UMF.mutS:0))*(u.reit?r?1.8:2.8:1);u.umf=u.flank;u.umfK=r?FORM_UMF.ruecken:FORM_UMF.seite;}
+}
+/* Geschoss von der Seite oder von hinten erschüttert stärker */
+function formBeschuss(u,F,x,z){const w=Math.abs(wrap(Math.atan2(x-u.mx,z-u.mz)-u.f));return(F.moral||0)*(w>2.35?2:w>1.05?1.5:1)+(w>1.05&&!WA&&!formLose(u)?(w>2.35?.5:.3):0);}
+/* Reiterstoß im ganzen Gefecht: der Keil reißt eine dünne Linie auf und bleibt in einer tiefen stecken; Ritter en haie überreiten Reiter und Lockere. Höchstens alle 20 s je Truppe. */
+const FORM_STOSS={duenn:14,tief:10,haie:14,pause:20};
+function formStoss(a,d){
+  if(WA||!a.reit||a.ele||d.state==='flieht'||a.stossT>schlachtZ)return;
+  if(a.fa==='keil'){
+    if(d.reit)return;
+    if(d.tief<=3){d.morale-=FORM_STOSS.duenn;d.lochT=Math.max(d.lochT||0,7*ZK);d.lochS=2;}else if(d.tief>=5)a.morale-=FORM_STOSS.tief;else return;
+  }else if(a.fo==='haie'&&(d.reit&&d.fo!=='haie'||formLose(d)||d.fern))d.morale-=FORM_STOSS.haie;else return;
+  a.stossT=schlachtZ+FORM_STOSS.pause*ZK;
 }
 /* erster Flankentreffer auf eine Phalanx: ein kurzer Hinweis (im Hauptspiel abschaltbar wie alle Hinweise) */
 let formGesagt=false;
@@ -6399,7 +6457,7 @@ function einheitenAnlegen(){
       mkt:MKT?MKT[Math.max(0,Math.min(4,r.epoche|0))]:1,gen:r.tag==='gen',gname:r.fname||'Feldherr',auraW:Math.max(1,Math.min(1.6,r.aura||1)),genId:-1,genAlive:false,genHP0:1,genWund:false,aura:0,m0:K.mor,anfT:0,festT:0,druck:0,kiW:0,reserve:false,fern:K.fern||null,fBef:-1,fZ:-1,plaenk:true,rueck:false,zurueck:false,gedr:0,feuB:0,feuW:0,sperrG:'',sperrT:0,sperrS:false,siT:null,siG:null,stelT:0,beschuss:0,schiessT:0,mun:K.fern?K.fern.vorrat*np:0,munS:0,eng:true,fk:1,gef:0,weichT:0,fa:null,faV:1,faNoRun:false,salveT:0,salveVerbr:false,vers:false,aufT:0};
     if(r.f0!=null)u.f=r.f0;
     if(r.verst){u.state='wartet';u.ank={t:Math.max(0,+r.verst.t||60)*ZK,rand:['links','rechts','ruecken'].includes(r.verst.rand)?r.verst.rand:'hinten',grp:r.verst.grp,heer:r.verst.heer||''};if(u.ank.rand==='ruecken'&&GEL&&GEL.mauer&&GEL.mauer.seite!==u.side)u.ank.rand='rechts';}   // hinter dem Feind steht seine Stadt: von dort kann keine Hilfe kommen, sie umgeht die Stadt und kommt über die Flanke
-    U.push(u);
+    U.push(u);formStand(u);   // das Tempo der Grundordnung gilt von Anfang an
     for(let s=0;s<np;s++){
       const id=i*PRO+s;
       sKit[id]=KITIX[r.paket];sUnit[id]=i;sTon.fill(-1,id*4,id*4+4);if(!K.ele)tonSetzen(id,u);sSide[id]=side;sSt[id]=r.verst?S_WEG:S_FORM;sAct[id]=0;sSlot[id]=s;u.occ[s]=id;sMov[id]=0;sFoe[id]=-1;sAtt[id]=-1;sTgt[id]=-1;sFace[id]=-1;
@@ -6683,7 +6741,7 @@ function aufprallLinie(u,F){
   if(u.gat==='pike')for(let k=0;k<3;k++)ereignis('speer',u.cx+sx*(vor+2),u.cz+sz*(vor+2),k*.12);
 }
 function linienAnker(u,dt){
-  const dr=formW(u).dreh||1,fest=formW(u).starr&&u.engaged;   // Phalanx dreht langsam, im Nahkampf gar nicht zur Seite (Polybios XVIII 30)   // Anker im Nahkampf (ersetzt das Nachziehen auf den Schwerpunkt)
+  const dr=formW(u).dreh||1,fest=(formW(u).starr||u.umf)&&u.engaged;   // Phalanx dreht langsam, im Nahkampf gar nicht zur Seite (Polybios XVIII 30)   // Anker im Nahkampf (ersetzt das Nachziehen auf den Schwerpunkt)
   const F=u.nahE>=0?U[u.nahE]:null;let v=0;
   if(F&&F.sn>0){
     const dx=F.mx-u.cx,dz=F.mz-u.cz,h=Math.atan2(dx,dz),df=wrap(h-u.f),ad=Math.abs(df);
@@ -6751,7 +6809,7 @@ function kesselTick(u,dt){
   if(kesselZu(u)){u.kesT=0;return;}
   if((u.kesT+=dt)>4*ZK){u.kessel=false;if(u.morale<FLIEH_MORAL&&u.strength>0)floh(u);}
 }
-const kesselK=u=>u.kessel?Math.max(KESSEL_MIN,.95-.006*(schlachtZ-u.kesZ)/ZK):1;
+const kesselK=u=>(u.kessel?Math.max(KESSEL_MIN,.95-.006*(schlachtZ-u.kesZ)/ZK):1)*(u.umfK||1);
 function floh(u){
   if(u.state==='flieht'||gone(u))return;
   ereignis('horn',u.mx,u.mz);ereignis('flucht',u.mx,u.mz);u.state='flieht';u.atkT=-1;u.hasDest=false;u.stance='halten';u.engaged=false;u.kT=0;
@@ -6962,7 +7020,7 @@ function aufprall(i,f){
   ereignis('aufprall',sX[i],sZ[i]);
   const gf=!WA&&ud.linie&&!ua.ele&&ud.flank<=1&&flankF(ud,ua)<=1&&zR<=0,rr=!WA&&ud.reit&&!ud.ele&&ua.reit&&!ua.ele;   // geschlossene Front: einzelne, die sich gerade zur Seite drehen, stehen trotzdem in der Reihe (28.12.)
   const wd=ua.ele?0:WF(sX[f],sZ[f]);if(wd>.6){zaehler.waldAnsturm=(zaehler.waldAnsturm||0)+1;return;}   // zwischen Bäumen gibt es keinen geschlossenen Ansturm (28.12.)
-  const w=(v/8)*WANST*(1-wd)*A.ans*(vorn?1:gf?1.2:hinten?2:1.6)*formK(ud,FD,vorn?0:1,'ross')*(ua.fa!=='keil'?1:ua.ant?FORM.keil.ritt[ud.tief<=3?0:ud.tief>=5?2:1]:1.25);   // Keil: wuchtiger, aber verwundbar · Schildwall: Ansturm von vorn abgeschwächt
+  const w=(v/8)*WANST*(1-wd)*A.ans*(vorn?1:gf?1.2:hinten?2:1.6)*formK(ud,FD,vorn?0:1,'ross')*(ua.fa!=='keil'?1:(ua.ant?FORM.keil:formW(ua)).ritt?(ua.ant?FORM.keil:formW(ua)).ritt[ud.tief<=3?0:ud.tief>=5?2:1]:1.25);   // Keil: wuchtiger, aber verwundbar · Schildwall: Ansturm von vorn abgeschwächt
   if(D.speer&&vorn&&stehend){
     const pw=Math.min(.95,(FD.vorn&&FD.vorn.halt?1-(1-FD.vorn.halt*ud.eben)*(1+sFat[f]):(D.pike?.78:D.pakId==='A7_hoplit'?.66:.52)*(1-.25*sFat[f]))+(ud.fa==='schildwall'?.1:0));
     if(Math.random()<pw){   // Speere halten: das Pferd scheut, der Reiter stürzt oder wird getroffen
@@ -6980,7 +7038,7 @@ function aufprall(i,f){
   sHP[f]-=dmg;zaehler.treffer++;sFat[f]=Math.min(1,sFat[f]+.03*WFATK);
   spritzer(sX[f],sZ[f],nx,nz,3+(Math.random()*3|0));if(Math.random()<.5)blutFleck(sX[f]+nx*.5,sZ[f]+nz*.5,.6);
   ud.morale-=(gf||rr?ANST_MUT:.45)*w*(ua.ele?2.2:1)*(zR>0&&FD.flanke.schock||1);
-  sCool[i]=.35;
+  sCool[i]=.35;formStoss(ua,ud);
   if(ua.ele){zaehler.elefAnsturm++;sTT[i]=.3;elefTrampel(i,5.5,2.2,.8*w,false);/* abgeschwächt 30.10., vorher 1,1·w */}
   if(sHP[f]<=0){sterbeDir(f,-nx,-nz,ua,vorn?1:hinten?2:1.5);}
   else if(sSt[f]!==S_FLIEH){
@@ -7213,7 +7271,7 @@ function geschossAufprall(q){
   const ex=sX[j]-gSX[q],ez=sZ[j]-gSZ[q],el=Math.hypot(ex,ez)+1e-6,nx=ex/el,nz=ez/el;
   if(F.durch&&Math.random()<.5)durchTreffer(j,nx,nz,u0,F);   // Bolzen schlägt durch: noch ein Mann dahinter
   const dmg=(u0.art?1:FERN_FELD)*F.schaden*(F.voll&&Math.random()<F.voll?2.4:1)*WFERN*((F.ungeschuetzt&&Kd.bloss)?F.ungeschuetzt:1)*(Kd.ele?1.5:1)*(F.typ==='kanone'||F.typ==='brocken'?1:FD.fern||1);   // Schildkröte: Schilde auch oben; Ring: dichtes Ziel
-  sHP[j]-=dmg;G.treffer++;zaehler.fernTreffer++;stoss(j,nx,nz,F.typ==='kanone'||F.typ==='brocken'?.22:.11);sFat[j]=Math.min(1,sFat[j]+.01*WFATK);ereignis('treffer_fern',sX[j],sZ[j]);
+  sHP[j]-=dmg;G.treffer++;Ud.morale-=formBeschuss(Ud,F,gSX[q],gSZ[q])-(F.moral||0);zaehler.fernTreffer++;stoss(j,nx,nz,F.typ==='kanone'||F.typ==='brocken'?.22:.11);sFat[j]=Math.min(1,sFat[j]+.01*WFATK);ereignis('treffer_fern',sX[j],sZ[j]);
   if(F.typ==='brocken'){krater(tx,tz,.9+Math.random()*.4);erde(tx,H(tx,tz),tz,5,.6);}
   if(F.typ==='kanone'){krater(tx,tz,1.7+Math.random()*.7);erde(tx,H(tx,tz),tz,7,.85);}
   spritzer(sX[j],sZ[j],nx,nz,3+(Math.random()*3|0));if(Math.random()<.5)blutFleck(sX[j]+nx*.4,sZ[j]+nz*.4,.5);
@@ -7421,8 +7479,8 @@ function kampfTick(dt){
     let best=0;u.foeU=-1;for(let k=0;k<NU;k++)if(u.cnt[k]>best){best=u.cnt[k];u.foeU=k;}
     if(u.foeU<0){for(let k=0;k<NU;k++)if(U[k].cnt[u.i]>best){best=U[k].cnt[u.i];u.foeU=k;}}
     u.pr=0;u.flank=1;
-    for(let k=0;k<NU;k++)if(U[k].cnt[u.i]>(WA?2:4)&&!gone(U[k])&&!(formW(U[k]).starr&&(U[k].flank>1||flankF(U[k],u)>1))){const f=flankF(u,U[k]);if(f>u.flank)u.flank=f;}
-    if(u.qU===u.i)u.flank=1;   // Ring: keine Flanke
+    for(let k=0;k<NU;k++)if(U[k].cnt[u.i]>(WA?2:u.reit&&U[k].reit?1:4)&&!gone(U[k])&&!(formW(U[k]).starr&&(U[k].flank>1||flankF(U[k],u)>1))){const f=flankF(u,U[k]);if(f>u.flank)u.flank=f;}
+    if(u.qU===u.i)u.flank=1;formFlanke(u,dt);   // Ring: keine Flanke
     if(u.state==='flieht')continue;
     if(u.engaged&&u.foeU>=0){
       const F=U[u.foeU];
@@ -8176,7 +8234,7 @@ function bewegen(dt){
     if(u.engaged){   // Anker folgt den Kämpfenden
       if(u.sn>0){const k=Math.min(1,dt*1.5);u.cx+=(u.mx-u.cx)*k;u.cz+=(u.mz-u.cz)*k;}
       const F=u.foeU>=0?U[u.foeU]:null;
-      if(F&&!formW(u).starr)u.f+=Math.max(-2*dt,Math.min(2*dt,wrap(Math.atan2(F.cx-u.cx,F.cz-u.cz)-u.f)));
+      if(F&&!formW(u).starr&&!u.umf)u.f+=Math.max(-2*dt,Math.min(2*dt,wrap(Math.atan2(F.cx-u.cx,F.cz-u.cz)-u.f)));
       u.curSpeed=0;u.loose=Math.max(0,u.loose-dt*.9);u.state='kampf';continue;
     }
     let moving=false;
@@ -8211,8 +8269,8 @@ function bewegen(dt){
       }
     }
     if(!moving){u.stau=null;u.curSpeed=0;u.rueck=false;u.stX=u.cx;u.stZ=u.cz;if(u.zielF!=null){const df=wrap(u.zielF-u.f);u.f+=Math.max(-1.5*dt,Math.min(1.5*dt,df));u.blF=null;u.blT=3;if(Math.abs(df)<.03)u.zielF=null;}
-      if(phase==='schlacht'&&!u.ele&&!(LAU&&LAU.an)){if((u.blT=(u.blT||0)-dt)<=0){u.blT=.4+Math.random()*.2;const e=naechster(u,false),R=KIS[u.side]?150:60;u.blF=e&&Math.hypot(e.cx-u.cx,e.cz-u.cz)<R?Math.atan2(e.cx-u.cx,e.cz-u.cz):null;}   // steht: dreht die Front zum nächsten Feind, der Spieler nur bei naher Gefahr
-        if(u.blF!=null&&!u.wehr&&u.festF==null){const df=wrap(u.blF-u.f);if(Math.abs(df)>.3){const dr=.3*(formW(u).dreh||1)*dt;u.f+=Math.max(-dr,Math.min(dr,df));}}}}
+      if(phase==='schlacht'&&!u.ele&&!(LAU&&LAU.an)){if((u.blT=(u.blT||0)-dt)<=0){u.blT=.4+Math.random()*.2;const e=naechster(u,false),R=KIS[u.side]?150:60;u.blD=e?Math.hypot(e.cx-u.cx,e.cz-u.cz):999;u.blF=e&&u.blD<R?Math.atan2(e.cx-u.cx,e.cz-u.cz):null;}   // steht: dreht die Front zum nächsten Feind, der Spieler nur bei naher Gefahr
+        if(u.blF!=null&&!u.wehr&&u.festF==null){const df=wrap(u.blF-u.f);if(Math.abs(df)>.3&&!formHaelt(u,df)){const dr=.3*(formW(u).dreh||1)*dt;u.f+=Math.max(-dr,Math.min(dr,df));}}}}
     u.hoehe=H(u.cx,u.cz);
     {const wd=WF(u.cx,u.cz),lz=Math.max(moving?1:0,.85*wd);u.loose+=(lz-u.loose)*Math.min(1,dt*(lz>u.loose?.6:.9));}   // Wald lockert die Formation
     u.cx=Math.max(-FELD_X,Math.min(FELD_X,u.cx));u.cz=Math.max(-FELD_Z,Math.min(FELD_Z,u.cz));
@@ -9959,7 +10017,7 @@ function vorgemerkt(u){   // Pause: was beim Weiterlaufen geschieht (28.12.)
 }
 function moralFarbe(m){return m>55?'#7bbf5a':m>35?'#d9a63a':'#c4503f';}
 function formZeilen(u){   // Stärke und Schwäche der jetzigen Ordnung (004b)
-  const p=$('fenster').querySelector('p.fw'),T=u.ant?formW(u):FORM_LEER,k=T.stark?formName(u):'';if(!p||p.dataset.k===k)return;p.dataset.k=k;
+  const p=$('fenster').querySelector('p.fw'),T=formW(u),k=T.stark?formName(u):'';if(!p||p.dataset.k===k)return;p.dataset.k=k;
   p.innerHTML=k?'<b>'+T.n+'</b><br>Stark gegen '+T.stark+'<br>Schwach gegen '+T.schwach:'';p.hidden=!k;
 }
 function fensterBauen(u){
@@ -9976,7 +10034,7 @@ function fensterBauen(u){
   e.querySelector('p.sub').textContent='';
   e.querySelector('p.bs').textContent=E.beschreibung||'';
   formZeilen(u);
-  e.querySelector('p.fh').textContent=faehigListe(u).map(n=>FAEH_TEXT[n]).join(' ');
+  e.querySelector('p.fh').textContent=faehigListe(u).map(n=>n==='schildwall'&&(u.def.sar||!u.ant&&u.def.speer)?'Speerwall: Spitzen nach vorn gesenkt; die Einheit läuft nicht.':FAEH_TEXT[n]).join(' ');
   e.querySelector('.vl').textContent=E.paketGenau?'':'Für diese Einheit gibt es noch keine eigenen Figuren.';
   fw={m:e.querySelector('[data-k=m]'),a:e.querySelector('[data-k=a]'),d:e.querySelector('[data-k=d]'),o:e.querySelector('[data-k=o]'),f:e.querySelector('[data-k=f]'),t:e.querySelector('[data-k=t]'),r:e.querySelector('[data-k=r]')};
   e.querySelector('.x').onclick=()=>{infoId=-1;};
@@ -23160,6 +23218,7 @@ const RUL_TRAITS={
 // v480 (28.12.): Formationen der Antike wirken (Phalanx vorn stark, Seite und Ruecken schwach, Schildwall, Keil, Schildkroete); Angriffsrichtung bei verkeilten Truppen behoben
 // v481 (28.12.): Trittspuren von Reitern und Truppen deutlich schwaecher; kariertes Muster in Gesichtern (Rom) behoben
 // v482 (28.12.): Feuerpfeile: Schalter fuer Bogen- und Armbrustschuetzen, Salve mit Rauchspur, zermuerben, weniger genau, setzen Geraet in Brand
+// v483 (28.12.): Formationen in allen Epochen; Angriffe in Flanke und Ruecken entscheiden; Voelker bei gleichen Kosten ausgeglichener
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
