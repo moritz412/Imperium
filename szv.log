@@ -1,0 +1,10 @@
+PASS Fußvolk beginnt außer Reichweite der Türme (62 m) [["Krieger I",72],["Miliz",73],["Krieger II",73],["Schwertkämpfer",74],["Plänkler",82],["Adlige Reiter",79]]
+FAIL Fußvolk: Rammbock am Tor, Leitern an der Mauer []
+PASS Zeichen am Tor: Rammbock steht bereit 
+PASS Tipp auf den Rammbock wählt seinen Trupp [[305.5115052271419,153.35468510713434],[0]]
+PASS Knöpfe zeigen beide Zustände [["GehenLaufen","Gehen"],["HaltenAngreifen","Halten"],["LockerEng","Eng"]]
+PASS Angreifen leuchtet nach dem Umschalten ["Angreifen","angreifen"]
+PASS Geschütz: Fadenkreuz über Mauer und Tor [{"k":0,"a":"schuss","an":false},{"k":-1,"a":"schuss","an":false},{"k":1,"a":"schuss","an":false},{"k":2,"a":"schuss","an":false},{"k":-2,"a":"schuss","an":false},{"k":3,"a":"schuss","an":false},{"k":-3,"a":"schuss","an":false},{"k":-4,"a":"schuss","an":false}]
+PASS Befohlenes Ziel leuchtet [{"k":0,"a":"schuss","an":true},{"k":-1,"a":"schuss","an":false},{"k":1,"a":"schuss","an":false},{"k":2,"a":"schuss","an":false},{"k":-2,"a":"schuss","an":false},{"k":3,"a":"schuss","an":false},{"k":-3,"a":"schuss","an":false},{"k":-4,"a":"schuss","an":false}]
+FEHLER 1
+ENDE 1 nach 44 s
