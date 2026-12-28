@@ -700,7 +700,7 @@ ${NACHT?"{vec3 z=floor(vNw/vec3(2.6,2.7,2.6)+.37);float h=fract(sin(dot(z,vec3(1
   let KRN=null;function KRAMB(){   // Höfe, Marktstände, Gärten und Vorstadt: zwei feste Netze, ein Material
     if(KRN){for(const m of KRN.netze){scene.remove(m);m.geometry.dispose();}KRN.mat.dispose();}const _t0=performance.now();
     const wege=[...RI.tor].map(i=>{const L=[];for(let d=17;d<(GROSSE?104:76);d+=2.6){const p=RI.pos(i*RI.seg+Math.sin(d*.07+i)*d*.10,-d);if(Math.abs(p[1])<HZ-8)L.push(p.slice());}return L;});
-    KRN=STADTBAU.kram({A:PLANA,RI,s:WA.s,yb:H(0,wandZ(40))+.03,H,vor:VORST.filter(v=>!v.atlas),wege,saat:GSAAT*31+W.ep,antik:ANTIK,denkmal:ANTIK&&FE.innen!=='zitadelle',Z:{zeit:UWT,brand:BRF,nacht:NACHT,schnee,nass:nassW,himmel:LICHT_ALT?null:UHIM,boden:boden(0)}});
+    KRN=STADTBAU.kram({A:PLANA,RI,s:WA.s,yb:H(0,wandZ(40))+.03,H,vor:VORST.filter(v=>!v.atlas),wege,saat:GSAAT*31+W.ep,antik:ANTIK,denkmal:ANTIK&&FE.innen!=='zitadelle'&&!OPT.stadtplan,Z:{zeit:UWT,brand:BRF,nacht:NACHT,schnee,nass:nassW,himmel:LICHT_ALT?null:UHIM,boden:boden(0)}});
     for(const m of KRN.netze)scene.add(m);GMATS.push(KRN.mat);window._kram=[KRN.dreiecke,Math.round(performance.now()-_t0)];}
   /* Mittelalter: Fachwerk, Byzanz, Süden oder Orient je nach Kultur der Verteidiger (bekannt erst mit der Aufstellung) */
   if(NEUH&&NEUH.length&&!ANTIK){let bauIst;HANTIK=roster=>{const n={},s=GEL.mauer.seite?1:0;for(const r of roster||[])if(r.s===s&&r.kultur)n[r.kultur]=(n[r.kultur]||0)+(r.tag==='gen'?3:1);

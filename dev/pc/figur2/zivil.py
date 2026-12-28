@@ -82,6 +82,14 @@ def bauen(namen):
     from netz import ss
     import netz as N
     kit, haut, tunika, BRAUN, BLOND, DUNK, GRAU, ROTB = K.kit, K.haut, K.tunika, K.BRAUN, K.BLOND, K.DUNK, K.GRAU, K.ROTB
+    def sauber(p, farbe=(.62, .60, .56), toenen=True, saum=None, grob=1., s=0.):
+        """Stoff der Einwohner: gleichmäßig gewebt mit senkrechten Falten, ohne Flecken (sonst wirkt es wie Tarnmuster)."""
+        n = len(p); q = L.fbm(p * [1, 1, .07], 26, 2, s + 15); f = L.fbm(p * [1, 1, .22], 260, 2, s + 3); w = L.fbm(p * [.25, .25, 1], 300, 2, s + 5)
+        falte = L.ss(.34, .66, q); v = .84 + .24 * falte + .09 * (f - .5) + .08 * (w - .5) + .04 * L.fbm(p, 5, 2, s)
+        c = np.clip(A(*farbe) * v[:, None], 0, 1); h = (f + w - 1) * .0006 * grob + (falte - .5) * .006
+        if saum is not None: d = np.clip(1 - (p[:, 2] - saum) / .10, 0, 1) ** 2; c = L.mix(c, c * A(.80, .74, .66), d * .6)
+        return L.M(n, c, h, .93, 0, 1. if toenen else 0.)
+    L.stoff = sauber
     ton_ = lambda p, n: L.leder(p, (.55, .27, .15), 5); bast = lambda p, n: L.leder(p, (.50, .36, .17), 9)
     def guert(f, farbe=(.24, .14, .085), b=.035): T.guertel(f, schnalle=None, breit=b, farbe=farbe)
     def amphore(f):

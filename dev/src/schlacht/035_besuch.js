@@ -6,11 +6,20 @@
 var BESUCH=!OPT.besuch?null:(function(){
 const Q=new URLSearchParams(OPT.standalone?location.search:''),OHNE=Q.get('ohne')==='1',BLICKQ=Q.get('blick');
 const ZE=.5,AUGE=1.72;
-let an=false,ST=null,NB=0,X0=0,Z0=0,FREI=null,HOCH=null,weg=[],ui=null,karte=null,fest=null;
+let an=false,ST=null,NB=0,X0=0,Z0=0,ROH=null,FREI=null,HOCH=null,weg=[],ui=null,karte=null,fest=null;
 const S={x:0,z:0,yaw:0,pitch:.04,h:0,hz:0,ziehZeit:-9,uhr:0,gegangen:0};
 const glatt=(a,b,v)=>{const k=Math.max(0,Math.min(1,(v-a)/(b-a)));return k*k*(3-2*k);};
 const zi=x=>Math.floor((x-X0)/ZE),zj=z=>Math.floor((z-Z0)/ZE);
 const frei=(x,z)=>{const i=zi(x),j=zj(z);return i>=0&&j>=0&&i<NB&&j<NB&&FREI[j*NB+i]===1;};
+const roh=(x,z)=>{const i=zi(x),j=zj(z);return i>=0&&j>=0&&i<NB&&j<NB&&ROH[j*NB+i]===1;};
+/* Abstand zur nächsten Wand (acht Richtungen), Sichtweite in Blickrichtung */
+const weit=(x,z,w,max)=>{const dx=Math.sin(w),dz=Math.cos(w);for(let d=.25;d<max;d+=.25)if(!roh(x+dx*d,z+dz*d))return d;return max;};
+const luft=(x,z,r)=>{if(!frei(x,z))return false;for(let k=0;k<8;k++){const a=k*PI/4;if(!frei(x+Math.sin(a)*r,z+Math.cos(a)*r))return false;}return true;};
+/* Blickweite: die kürzeste von drei Sichtlinien */
+const offen=(x,z,w)=>Math.min(weit(x,z,w,30),weit(x,z,w-.3,30),weit(x,z,w+.3,30));
+function offeneRichtung(x,z,w,min){if(offen(x,z,w)>=min)return w;let best=w,bw=0;for(let k=1;k<=24;k++)for(const s of[1,-1]){const v=w+s*k*PI/24,o=offen(x,z,v);if(o>=min)return v;if(o>bw){bw=o;best=v;}}return best;}
+/* guter Standort nahe (x,z): mit Abstand zu allen Wänden */
+function standort(x,z){for(const r of[1.3,.9,.5]){if(luft(x,z,r))return[x,z];for(let q=.5;q<7;q+=.5)for(let k=0;k<16;k++){const a=k*PI/8,X=x+Math.sin(a)*q,Z=z+Math.cos(a)*q;if(luft(X,Z,r))return[X,Z];}}return naechstes(x,z);}
 /* ---------- Raster ---------- */
 function raster(){const RI=ST.RI,rm=(RI.rmax||110)+4;NB=Math.ceil(rm*2/ZE);X0=RI.cx-rm;Z0=RI.cz-rm;FREI=new Uint8Array(NB*NB);HOCH=new Float32Array(NB*NB);
   for(let j=0;j<NB;j++)for(let i=0;i<NB;i++){const x=X0+(i+.5)*ZE,z=Z0+(j+.5)*ZE;RI.at(x,z);if(_wgd>3.2)FREI[j*NB+i]=1;}
@@ -19,9 +28,15 @@ function raster(){const RI=ST.RI,rm=(RI.rmax||110)+4;NB=Math.ceil(rm*2/ZE);X0=RI
   for(const b of ST.boxen)sperr(b.x,b.z,b.c,b.s,b.hb,b.ht,b.h,.6);
   for(const h of ST.NEUH)if(!h.kirche&&!h.viertelbau)sperr(h.x,h.z,Math.cos(h.ry),Math.sin(h.ry),h.b/2,h.t/2,h.h*1.2+3,.6);
   sperr(RI.cx,RI.cz,1,0,2.2,2.2,6,.5);
+  /* dazu die echte Geometrie: Vordächer, Lauben, Karren, Stände. Für die Leute so (ROH), für die Kamera einen halben Meter breiter */
+  const feld=(x,z)=>{const i=zi(x),j=zj(z);if(i>=0&&j>=0&&i<NB&&j<NB){FREI[j*NB+i]=0;if(!HOCH[j*NB+i])HOCH[j*NB+i]=2.4;}};
+  STADTSTRASSE.belegt(ST,(x,y,z)=>feld(x,z));
+  if(!ST.schmuck){const vor=FREI.slice();ST.schmuck=STADTSTRASSE.bauen(ST,(x,z)=>{const i=zi(x),j=zj(z);return i>=0&&j>=0&&i<NB&&j<NB&&vor[j*NB+i]===1;},(x,z,hb,ht,ry)=>sperr(x,z,Math.cos(ry),Math.sin(ry),hb,ht,2,.1));}
+  ROH=FREI.slice();for(let j=1;j<NB-1;j++)for(let i=1;i<NB-1;i++){const k=j*NB+i;if(!ROH[k])continue;if(!(ROH[k-1]&&ROH[k+1]&&ROH[k-NB]&&ROH[k+NB]))FREI[k]=0;}
   /* nur das zusammenhängende Stück, in dem der Markt liegt */
   const M=new Uint8Array(NB*NB);let best=null;for(let k=0;k<NB*NB;k++){if(!FREI[k]||M[k])continue;const L=[k];M[k]=1;for(let h=0;h<L.length;h++){const a=L[h],i=a%NB,j=a/NB|0;for(const[u,v]of[[i+1,j],[i-1,j],[i,j+1],[i,j-1]]){const e=v*NB+u;if(u>=0&&v>=0&&u<NB&&v<NB&&FREI[e]&&!M[e]){M[e]=1;L.push(e);}}}if(!best||L.length>best.length)best=L;}
-  FREI.fill(0);for(const k of best||[])FREI[k]=1;}
+  FREI.fill(0);for(const k of best||[])FREI[k]=1;
+  for(let k=0;k<NB*NB;k++)if(FREI[k])ROH[k]=1;}
 function naechstes(x,z){if(frei(x,z))return[x,z];for(let r=1;r<60;r++){let bd=1e9,b=null;for(let a=-r;a<=r;a++)for(const[u,v]of[[a,-r],[a,r],[-r,a],[r,a]]){const X=x+u*ZE,Z=z+v*ZE;if(frei(X,Z)){const d=u*u+v*v;if(d<bd){bd=d;b=[X,Z];}}}if(b)return b;}return null;}
 const sicht=(ax,az,bx,bz)=>{const l=Math.hypot(bx-ax,bz-az),n=Math.ceil(l/(ZE*.5));for(let k=0;k<=n;k++){const q=k/(n||1);if(!frei(ax+(bx-ax)*q,az+(bz-az)*q))return false;}return true;};
 /* A* auf dem Raster, danach gerade ziehen */
@@ -47,6 +62,9 @@ function schritt(dt,t){S.uhr+=dt;S.h+=(S.hz-S.h)*Math.min(1,dt*7);if(S.h<.002&&S
     if(d<=st||d<.15){S.x=P[0];S.z=P[1];weg.shift();}else{S.x+=dx/d*st;S.z+=dz/d*st;}geht=v;
     if(S.h<.2&&S.uhr-S.ziehZeit>.8&&d>1.2){const w=Math.atan2(dx,dz),e=Math.atan2(Math.sin(w-S.yaw),Math.cos(w-S.yaw));S.yaw+=e*Math.min(1,dt*2.2);S.pitch+=(.04-S.pitch)*Math.min(1,dt);}}
   S.gegangen+=geht*dt;
+  /* am Ziel nie mit der Nase zur Wand stehen bleiben */
+  if(S.ging&&!weg.length&&S.h<.2){S.dreh=offeneRichtung(S.x,S.z,S.yaw,7);S.dzeit=S.uhr;}S.ging=weg.length>0;
+  if(S.dreh!=null&&!weg.length){if(S.ziehZeit>S.dzeit)S.dreh=null;else{const e=Math.atan2(Math.sin(S.dreh-S.yaw),Math.cos(S.dreh-S.yaw));S.yaw+=e*Math.min(1,dt*3);if(Math.abs(e)<.02)S.dreh=null;}}
   ziel.x=S.x;ziel.z=S.z;ziel.y=ST.y;const vor=Math.max(0,1-S.h*4)*14;ziel.x+=Math.sin(S.yaw)*vor;ziel.z+=Math.cos(S.yaw)*vor;
   dist=40+S.h*200;el=.35+S.h*.7;az=S.yaw+PI;
   kamera();
@@ -60,10 +78,10 @@ function trifft(px,py){const d=strahl(px,py),o=camera.position;let best=null,bt=
     if(b>=a&&a<bt){bt=a;best=I;}}
   const tb=d.y<-.01?(ST.y-o.y)/d.y:1e9;return{I:best&&bt<tb+1?best:null,boden:tb<900?[o.x+d.x*tb,o.z+d.z*tb]:null,weit:[o.x+d.x*30,o.z+d.z*30]};}
 function zeige(I){if(!ui)return;if(!I){karte.classList.remove('an');return;}karte.querySelector('b').textContent=I.name;karte.querySelector('p').textContent=I.satz;karte.classList.add('an');}
-function tippe(px,py){const r=trifft(px,py);zeige(r.I);
+function tippe(px,py){const r=trifft(px,py);zeige(r.I);const hin=(x,z)=>{const n=standort(x,z);return n?suche(S.x,S.z,n[0],n[1]):[];};
   if(r.I&&S.h<.2){return;}
-  const z=r.boden||r.weit;if(r.I){weg=suche(S.x,S.z,r.I.x+Math.sin(r.I.ry)*(r.I.ht+4),r.I.z+Math.cos(r.I.ry)*(r.I.ht+4));return;}
-  weg=suche(S.x,S.z,z[0],z[1]);if(S.h>.3&&weg.length){const e=weg[weg.length-1];S.x=e[0];S.z=e[1];weg=[];S.hz=0;}
+  const z=r.boden||r.weit;if(r.I){weg=hin(r.I.x+Math.sin(r.I.ry)*(r.I.ht+7),r.I.z+Math.cos(r.I.ry)*(r.I.ht+7));return;}
+  weg=hin(z[0],z[1]);if(S.h>.3&&weg.length){const e=weg[weg.length-1];S.x=e[0];S.z=e[1];weg=[];S.hz=0;}
   else if(weg.length&&ui){const m=ui.querySelector('.bziel');m.dataset.x=weg[weg.length-1][0];m.dataset.z=weg[weg.length-1][1];m.classList.remove('an');void m.offsetWidth;m.classList.add('an');m.style.left=px+'px';m.style.top=py+'px';}}
 const Z=new Map();let pinch=0,tip=null;
 function eingabe(el_){
@@ -73,7 +91,7 @@ function eingabe(el_){
     if(tip){tip.weit+=Math.abs(dx)+Math.abs(dy);if(tip.weit<9)return;}S.ziehZeit=S.uhr;
     if(S.h<.35){S.yaw+=dx*.0052;S.pitch=Math.max(-.55,Math.min(.7,S.pitch+dy*.004));}
     else{const k=(AUGE+185*Math.pow(S.h,2.1))/innerHeight*1.5,fx=Math.sin(S.yaw),fz=Math.cos(S.yaw),x=S.x+(dx*-fz+dy*fx)*k*-1,z=S.z+(dx*fx+dy*fz)*k;const R=ST.RI;if(Math.hypot(x-R.cx,z-R.cz)<R.rmax){S.x=x;S.z=z;}weg=[];}});
-  const los=e=>{if(!Z.delete(e.pointerId))return;if(tip&&tip.weit<9&&performance.now()-tip.t<500&&e.type==='pointerup')tippe(e.clientX,e.clientY);tip=null;pinch=0;if(!Z.size&&S.h<.35){const n=naechstes(S.x,S.z);if(n){S.x=n[0];S.z=n[1];}}};
+  const los=e=>{if(!Z.delete(e.pointerId))return;if(tip&&tip.weit<9&&performance.now()-tip.t<500&&e.type==='pointerup')tippe(e.clientX,e.clientY);tip=null;pinch=0;if(!Z.size&&S.h<.35&&!frei(S.x,S.z)){const n=standort(S.x,S.z);if(n){S.x=n[0];S.z=n[1];}}};
   el_.addEventListener('pointerup',los);el_.addEventListener('pointercancel',los);
   el_.addEventListener('wheel',e=>{e.preventDefault();S.hz=Math.max(0,Math.min(1,S.hz+e.deltaY*.0009));},{passive:false});
   lis(window,'keydown',e=>{const k=e.key.toLowerCase(),v={w:[0,3],s:[0,-3],arrowup:[0,3],arrowdown:[0,-3],a:[.25,0],d:[-.25,0],arrowleft:[.12,0],arrowright:[-.12,0]}[k];if(!v)return;e.preventDefault();
@@ -81,6 +99,8 @@ function eingabe(el_){
 /* ---------- Oberfläche: nur Zurück, Stadtname, Karte eines Baus ---------- */
 function oberflaeche(){
   const st=document.createElement('style');st.textContent=`#esch.besuch>*:not(#cv):not(#lade):not(#bes){display:none!important}
+#esch.besuch::before,#esch.besuch::after{display:none}
+#bes .bn{filter:drop-shadow(0 0 10px rgba(0,0,0,.6))}
 #bes{position:absolute;inset:0;z-index:40;touch-action:none;-webkit-user-select:none;user-select:none;font-family:'Alegreya Sans',system-ui,sans-serif;color:#efe4cd}
 #bes .bz{position:absolute;left:calc(14px + env(safe-area-inset-left));top:calc(14px + env(safe-area-inset-top));height:48px;padding:0 20px 0 14px;display:flex;align-items:center;gap:10px;border:1px solid #c9a25c;border-radius:4px;background:linear-gradient(#3a2f22,#241d16);box-shadow:0 3px 10px rgba(0,0,0,.45),inset 0 0 0 2px rgba(0,0,0,.35);color:#f3e7c9;font:17px 'Marcellus',Georgia,serif;cursor:pointer}
 #bes .bn{position:absolute;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);padding:4px 46px 7px;font:30px 'Marcellus',Georgia,serif;letter-spacing:.06em;color:#f6ead0;text-shadow:0 2px 6px rgba(0,0,0,.85),0 0 18px rgba(0,0,0,.55);pointer-events:none;white-space:nowrap}
@@ -102,26 +122,32 @@ function blickpunkt(q){const P=ST.plots[q]||ST.plots.markt;const g=Math.max(P.w,
   return{p:[px,hy,pz],l:[P.x-rx*ab,y+2.5,P.z-rz*ab],fov:48};}
 function start(){
   ST=STADTVIERTEL.stand;if(!ST)return false;raster();
-  const RI=ST.RI,a=RI.stra[0],q=RI.PR+(ST.g?22:16),P=RI.st(a,q),N=naechstes(P[0],P[1]);S.x=N[0];S.z=N[1];S.yaw=Math.atan2(RI.cx-S.x,RI.cz-S.z);
-  an=true;if(BLICKQ)fest=blickpunkt(BLICKQ);if(!OHNE)STADTLEUTE.start(ST,frei);oberflaeche();kamera();return true;}
+  const RI=ST.RI,a=RI.stra[0],q=RI.PR+(ST.g?22:16),P=RI.st(a,q),N=standort(P[0],P[1]);S.x=N[0];S.z=N[1];S.yaw=offeneRichtung(S.x,S.z,Math.atan2(RI.cx-S.x,RI.cz-S.z),9);
+  markerWeg();   // keine Schlachtmarken: Kreise, Fahnen, Orte
+  hemi.intensity*=1.55;hemi.groundColor.lerp(new THREE.Color(0xc9ae84),.5);renderer.toneMappingExposure*=1.07;   // Schatten auf Augenhöhe heller
+  if(HSTADT){HSTADT.sofort=true;HSTADT.det=HANDY?1:1.45;}   // Häuser in der Nähe immer ganz: kein Punktmuster beim Stufenwechsel
+  an=true;if(BLICKQ)fest=blickpunkt(BLICKQ);if(!OHNE)STADTLEUTE.start(ST,roh);oberflaeche();kamera();return true;}
 /* leeres Gefecht: keine Truppen, nur die Kultur der Stadt */
 const gefecht=()=>({id:'besuch',n:OPT.stadtplan.ort,name:OPT.stadtplan.ort,seiten:['—',OPT.stadtplan.ort],einheiten:[]});
 const roster=()=>[{s:1,kultur:'roemisch',tag:''}];
 /* ---- Test- und Bildschnittstelle ---- */
 const api={get zustand(){return{x:S.x,z:S.z,yaw:S.yaw,h:S.h,frei:frei(camera.position.x,camera.position.z),hoehe:camera.position.y-ST.y,weg:weg.length,gegangen:S.gegangen};},
   get stand(){return{info:ST.info.map(I=>({q:I.q,name:I.name,x:+I.x.toFixed(1),z:+I.z.toFixed(1),ry:+I.ry.toFixed(3),hb:I.hb,ht:I.ht,h:I.h})),plots:ST.plots,haeuser:ST.NEUH.filter(h=>!h.viertelbau&&!h.kirche).map(h=>[+h.x.toFixed(2),+h.z.toFixed(2),h.liste?h.liste.join(''):'']),cx:ST.RI.cx,cz:ST.RI.cz,PR:ST.RI.PR,stra:ST.RI.stra.slice(),rmax:ST.RI.rmax};},
-  setze(o){Object.assign(S,o);if(o.h!=null)S.hz=o.h;weg=[];kamera();},
-  geheZu(x,z){weg=suche(S.x,S.z,x,z);return weg.length;},
+  setze(o){Object.assign(S,o);if(o.h!=null)S.hz=o.h;weg=[];S.dreh=null;S.ging=false;kamera();},
+  /* wie ein Spaziergänger hingestellt: freier Fleck, Blick ins Offene */
+  stelle(x,z,yaw){const n=standort(x,z);S.x=n[0];S.z=n[1];S.yaw=offeneRichtung(n[0],n[1],yaw,8);S.h=S.hz=0;S.pitch=.04;weg=[];S.dreh=null;S.ging=false;kamera();},
+  geheZu(x,z){const n=standort(x,z);weg=n?suche(S.x,S.z,n[0],n[1]):[];return weg.length;},
   zuBau(q,abstand,seit){const I=ST.info.find(v=>v.q===q)||ST.info[0];if(!I)return null;const v=[Math.sin(I.ry),Math.cos(I.ry)],r=[Math.cos(I.ry),-Math.sin(I.ry)],vx=I.x+v[0]*(I.ht+.9),vz=I.z+v[1]*(I.ht+.9);
-    let N=null,best=-1;for(const d of[0,3,-2,6,9,-4])for(const q2 of[0,2,-2,4,-4,7,-7]){const x=I.x+v[0]*(I.ht+(abstand||9)+d)+r[0]*((seit||0)+q2),z=I.z+v[1]*(I.ht+(abstand||9)+d)+r[1]*((seit||0)+q2);if(!frei(x,z)||!sicht(x,z,vx,vz))continue;
+    let N=null,best=-1;for(const d of[0,3,-2,6,9,-4])for(const q2 of[0,2,-2,4,-4,7,-7]){const x=I.x+v[0]*(I.ht+(abstand||9)+d)+r[0]*((seit||0)+q2),z=I.z+v[1]*(I.ht+(abstand||9)+d)+r[1]*((seit||0)+q2);if(!luft(x,z,1.1)||!sicht(x,z,vx,vz))continue;
       const w=20-Math.abs(d)-Math.abs(q2)*.6;if(w>best){best=w;N=[x,z];}}
-    if(!N)N=naechstes(vx+v[0]*4,vz+v[1]*4);
-    S.x=N[0];S.z=N[1];S.yaw=Math.atan2(I.x-N[0],I.z-N[1]);S.h=S.hz=0;S.pitch=.1;weg=[];kamera();return I.name;},
+    if(!N)N=standort(vx+v[0]*6,vz+v[1]*6);
+    S.x=N[0];S.z=N[1];S.yaw=offeneRichtung(N[0],N[1],Math.atan2(I.x-N[0],I.z-N[1]),6);S.dreh=null;S.ging=false;S.h=S.hz=0;S.pitch=.1;weg=[];kamera();return I.name;},
   /* nur für Tests: Gehen ohne Zeichnen; Stelle der Kamera gegen Häuser und Dächer prüfen */
   schritte(n,dt){for(let i=0;i<n;i++)schritt(dt||.05,0);},
   lage(){const x=camera.position.x,z=camera.position.z,y=camera.position.y-ST.y,i=zi(x),j=zj(z);let inBau=false;for(const b of ST.boxen){const dx=x-b.x,dz=z-b.z;if(y<(b.h||6)&&Math.abs(dx*b.c-dz*b.s)<b.hb+.15&&Math.abs(dx*b.s+dz*b.c)<b.ht+.15){inBau=true;break;}}
-    return{x,z,y,inBau,frei:frei(x,z),dach:i>=0&&j>=0&&i<NB&&j<NB?HOCH[j*NB+i]:0};},
-  frei,tippe,get leute(){return STADTLEUTE.stand;},
+    let nah=9;for(let k=0;k<8;k++)nah=Math.min(nah,weit(x,z,k*PI/4,9));
+    return{x,z,y,inBau,nah,sicht:offen(x,z,S.yaw),frei:frei(x,z),dach:i>=0&&j>=0&&i<NB&&j<NB?HOCH[j*NB+i]:0};},
+  get schmuck(){return ST.schmuck;},frei,tippe,get leute(){return STADTLEUTE.stand;},
   /* nur für Tests: n Schritte ohne Zeichnen */ lauf(n,dt){for(let i=0;i<n;i++)STADTLEUTE.tick(dt||.05,camera);return STADTLEUTE.stand;},bildschirm(x,y,z){const v=new THREE.Vector3(x,ST.y+y,z).project(camera);return[(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight,v.z];}};
 return{gefecht,roster,start,schritt,kamera,api,get an(){return an;}};
 })();
@@ -130,3 +156,5 @@ if(OPT.standalone)window.__speicher=()=>{const G=new Set(),T=new Set(TEXS);let n
   const A=new Set();for(const g of G){for(const k in g.attributes)A.add(g.attributes[k].array);if(g.index)A.add(g.index.array);}for(const a of A)if(a)netz+=a.byteLength;
   for(const t of T){const i=t.image;if(i&&i.width)bild+=i.width*i.height*(i.depth||1)*(t.type===THREE.FloatType?16:4)*(t.generateMipmaps?1.33:1);}
   return{netzMB:+(netz/1048576).toFixed(1),bildMB:+(bild/1048576).toFixed(1)};};
+/* Zeichenaufrufe und Dreiecke eines ganzen Bilds (alle Durchgänge, nicht nur der letzte) */
+if(OPT.standalone)window.__zaehlen=()=>new Promise(res=>{const I=renderer.info;I.autoReset=false;requestAnimationFrame(()=>{I.reset();requestAnimationFrame(()=>{const r={aufrufe:I.render.calls,dreiecke:I.render.triangles};I.autoReset=true;res(r);});});});

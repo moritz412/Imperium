@@ -24,6 +24,7 @@ function freiraum(A){const P=A.gross.filter(b=>b&&b.m&&b.m.plot);
   const vorn=(x,z,rand)=>P.some(b=>{const dx=x-b.x,dz=z-b.z,c=Math.cos(b.ry),s=Math.sin(b.ry),u=dx*c-dz*s,v=dx*s+dz*c;return Math.abs(u)<b.hb*rand&&v>b.ht-.6&&v<b.ht+15;});
   const durch=q=>{for(let k=0;k<=8;k++)if(vorn(q[0]+(q[2]-q[0])*k/8,q[1]+(q[3]-q[1])*k/8,1.05))return true;return false;};
   const sieb=(L,weg)=>{for(let i=L.length;i--;)if(weg(L[i]))L.splice(i,1);};
+  for(const q of A.zaun)if(q[4]==='zaun')q[4]='mauer';   // Flechtzäune wirken in den Gassen wie in die Hauswand gesteckt
   sieb(A.zaun,durch);sieb(A.hof,h=>vorn(h.x,h.z,1.05));sieb(A.haeuser,h=>vorn(h.x,h.z,.72));}
 const viertelVon=(RI,s,x,z)=>{const a=Math.atan2(x-RI.cx,-s*(z-RI.cz))-(RI.plan?RI.dreh:0);let best='markt',bd=9;for(const q of V){const d=Math.abs(Math.atan2(Math.sin(a-SEK[q]),Math.cos(a-SEK[q])));if(d<bd){bd=d;best=q;}}return best;};
 
@@ -130,10 +131,7 @@ function stand(x,z,ry,art,boxen){const b=2.6,t=1.5,c=lin(rwahl(TUCH)),h=lin('#6b
     else for(let i=0;i<7;i++){K.wo(-b/2+.3+i*.33,.9,rw(-.1,.4),0,()=>{K.rohr('putz',.07,.12,.2,8,lin(rwahl(TON)),0);K.wo(0,.2,0,0,()=>K.rohr('putz',.12,.06,.1,8,lin(rwahl(TON)),1));});}
     kiste(-b/2+.45,0,-.3,1,.2);amphore(b/2-.35,-.35,1.1);korb(b/2+.35,0,t/2,.26,'#8a7a34');});
   boxen.push({x,z,c:Math.cos(ry),s:Math.sin(ry),hb:b/2+.2,ht:t/2+.15,h:2.6});staende.push({x,z,ry});}
-function statue(x,z,ry,boxen){const{MARMOR,STEIN}=H_,br=lin('#5f6a4a');K.wo(x,0,z,ry,()=>{K.kasten('stein',-.8,0,-.8,.8,.3,.8,mal(STEIN,.8),'u');K.kasten('stein',-.55,.3,-.55,.55,1.75,.55,MARMOR,'u');K.kasten('stein',-.66,1.75,-.66,.66,1.95,.66,MARMOR);
-    for(const s of[-1,1])K.wo(s*.14,1.95,0,0,()=>K.rohr('glas',.1,.13,.8,8,br,0));K.wo(0,2.72,0,0,()=>{K.rohr('glas',.27,.3,.35,10,br,0);K.wo(0,.35,0,0,()=>{K.rohr('glas',.3,.2,.45,10,br,1);K.wo(0,.5,0,0,()=>K.rohr('glas',.12,.14,.26,9,br,1));});});
-    K.kasten('glas',.26,3.02,-.05,.38,3.55,.05,br);K.wo(.34,3.5,0,0,()=>K.rohr('glas',.035,.035,.9,6,br,1));K.kasten('glas',-.36,2.2,-.16,-.24,3.2,.14,mal(br,.8));});
-  boxen.push({x,z,c:1,s:0,hb:.85,ht:.85,h:4});}
+function statue(x,z,ry,boxen){STADTSTRASSE.figur(x,z,ry,1.75,1.2);boxen.push({x,z,c:1,s:0,hb:.85,ht:.85,h:4});}
 function brunnen(x,z,ry,boxen){const{STEIN,MARMOR}=H_;K.wo(x,0,z,ry,()=>{for(const[a,b,c,d]of[[-1.3,.75,1.3,.95],[-1.3,-.95,1.3,-.75],[-1.3,-.75,-1.1,.75],[1.1,-.75,1.3,.75]])K.kasten('stein',a,0,b,c,.85,d,STEIN,'u');
     K.kasten('glas',-1.1,.5,-.75,1.1,.68,.75,[.8,1.1,1.15],'ulr');K.kasten('stein',-.3,0,-1.3,.3,1.55,-.95,MARMOR,'u');K.kasten('stein',-.4,1.55,-1.35,.4,1.75,-.9,STEIN);K.kasten('glas',-.05,.66,-.95,.05,1.2,-.85,[1.2,1.6,1.7]);K.kasten('stein',-1.6,0,.95,1.6,.1,1.5,mal(STEIN,.75),'u');});
   boxen.push({x,z,c:Math.cos(ry),s:Math.sin(ry),hb:1.4,ht:1.35,h:1.8});}
@@ -235,5 +233,5 @@ function einrichten(E){const{NEUH,PLANA,RI,plan,y,scene,boxen:BX,GROSSE}=E,s=E.W
   for(const q of PLANA.zaun){const dx=q[2]-q[0],dz=q[3]-q[1],L=Math.hypot(dx,dz),r=Math.atan2(-dz,dx);if(L>.3)O.boxen.push({x:(q[0]+q[2])/2,z:(q[1]+q[3])/2,c:Math.cos(r),s:Math.sin(r),hb:L/2,ht:.25,h:2.3});}
   for(const h of PLANA.hof){const r=h.art==='schuppen'?h.r*.7:h.art==='holz'?h.r*.8:h.art==='baum'?.5:h.art==='garten'?0:h.r*.6;if(r)O.boxen.push({x:h.x,z:h.z,c:Math.cos(h.ry||0),s:Math.sin(h.ry||0),hb:r,ht:r,h:h.art==='busch'||h.art==='mist'?1:3});}
   ST={staende,arbeit,plots,info:O.info,boxen:O.boxen.concat(BX),baeume:O.baeume,RI,WA:E.WA,NEUH,y,g,plan,viertelVon:(x,z)=>viertelVon(RI,s,x,z)};}
-return{bauplaetze,freiraum,einrichten,get stand(){return ST;},V};})();
+return{bauplaetze,freiraum,einrichten,get stand(){return ST;},V,kram:{amphore,kiste,korb,fass,bank}};})();
 

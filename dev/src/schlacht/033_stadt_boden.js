@@ -1,1 +1,0 @@
-/* Boden der Besuchsstadt (folgt) */

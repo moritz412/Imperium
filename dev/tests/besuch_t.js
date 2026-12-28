@@ -4,18 +4,21 @@ const {chromium}=require('playwright');const PORT=process.env.PORT||8772,R=[];co
 (async()=>{const b=await chromium.launch(),err=[];
 const seite=async q=>{const p=await b.newPage({viewport:{width:1194,height:834}});p.setDefaultTimeout(600000);p.on('pageerror',e=>err.push(e.message));await p.route(/fonts\.g/,r=>r.abort());const t=Date.now();await p.goto(`http://localhost:${PORT}/dev/proto/schlacht_spiel.html?${q}`);
   await p.waitForFunction(b=>b?window.STADTBESUCH&&document.getElementById('lade').style.display==='none':window.SCHLACHT&&SCHLACHT.phase==='aufstellung',q.includes('besuch='));p.ladeS=(Date.now()-t)/1000;return p;};
-const zahlen=async p=>{await p.waitForTimeout(4000);return p.evaluate(()=>Object.assign({},SCHLACHT.zeichnen,window.__speicher(),{heapMB:performance.memory?Math.round(performance.memory.usedJSHeapSize/1048576):null}));};
+const zahlen=async p=>{await p.waitForTimeout(4000);return p.evaluate(async()=>Object.assign({},SCHLACHT.zeichnen,await window.__zaehlen(),window.__speicher(),{heapMB:performance.memory?Math.round(performance.memory.usedJSHeapSize/1048576):null}));};
 const Z={};const namen={};
 for(const stand of['klein','gross']){
   const p=await seite(`besuch=rom&stand=${stand}&g=hoch`);Z[stand+' Straße']=await zahlen(p);console.log('geladen '+stand+' s',p.ladeS);
   const st=await p.evaluate(()=>STADTBESUCH.stand);namen[stand]=st.info.map(i=>i.name);ok(stand+': Hauptbauten aller vier Viertel und Curia',['markt','handwerk','heer','geist','curia'].every(q=>st.info.some(i=>i.q===q)),namen[stand]);
   const ui=await p.evaluate(()=>[...document.querySelectorAll('#esch *')].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden'&&e.matches('button,[role=button]')&&+getComputedStyle(e).opacity>0).map(e=>e.textContent.trim()));ok(stand+': nur der Knopf Zurück, keine Schlacht-Knöpfe',ui.length===1&&ui[0]==='Zurück',ui);
   /* Gehen: kreuz und quer, dabei jede Stellung prüfen */
-  const g=await p.evaluate(()=>{const A=STADTBESUCH,s=A.stand;let n=0,schlecht=[],weg=0,q=7;const z=()=>{q=(q*16807)%2147483647;return q/2147483647;};
+  const g=await p.evaluate(()=>{const A=STADTBESUCH,s=A.stand;let n=0,schlecht=[],eng=[],weg=0,q=7;const z=()=>{q=(q*16807)%2147483647;return q/2147483647;};
     const ziele=s.info.map(I=>[I.x+Math.sin(I.ry)*(I.ht+2),I.z+Math.cos(I.ry)*(I.ht+2)]);for(let i=0;i<14;i++){const a=z()*6.28,r=z()*s.rmax*.8;ziele.push([s.cx+Math.sin(a)*r,s.cz+Math.cos(a)*r]);}
-    for(const Zt of ziele){if(A.geheZu(Zt[0],Zt[1]))weg++;for(let i=0;i<600&&A.zustand.weg;i++){A.schritte(1,.08);const l=A.lage();n++;if(l.inBau||!l.frei)schlecht.push([+l.x.toFixed(1),+l.z.toFixed(1),l.inBau,l.frei]);}}
-    return{n,schlecht:schlecht.slice(0,5),zahl:schlecht.length,weg,ziele:ziele.length};});
+    for(const Zt of ziele){if(A.geheZu(Zt[0],Zt[1]))weg++;for(let i=0;i<600&&A.zustand.weg;i++){A.schritte(1,.08);const l=A.lage();n++;if(l.inBau||!l.frei||l.nah<.45)schlecht.push([+l.x.toFixed(1),+l.z.toFixed(1),l.inBau,l.frei,l.nah]);}for(let i=0;i<60;i++)A.schritte(1,.08);const s2=A.lage().sicht;if(s2<4)eng.push(+s2.toFixed(1));}
+    return{n,schlecht:schlecht.slice(0,5),zahl:schlecht.length,eng,weg,ziele:ziele.length};});
   ok(stand+': Kamera beim Gehen nie in einem Haus',g.n>300&&g.zahl===0&&g.weg>g.ziele*.8,g);
+  ok(stand+': am Ziel steht die Kamera nie vor einer Wand (Sicht mindestens 4 m)',g.eng.length===0,g.eng);
+  const sch=await p.evaluate(()=>STADTBESUCH.schmuck);ok(stand+': Türen, Läden, Inschriften, Putzschäden an den Wänden',sch.tuer>20&&sch.laden>5&&sch.schrift>3&&sch.schaden>20,sch);
+  ok(stand+': keine Schlachtmarken',await p.evaluate(()=>SCHLACHT.units.length===0));
   /* Zoom: von der Straße in die Luft an vielen Stellen; nie unter einem Dach, sobald sie seitlich versetzt ist */
   const zo=await p.evaluate(()=>{const A=STADTBESUCH,s=A.stand;let schlecht=[],n=0;for(let k=0;k<30;k++){const a=k*2.4,r=s.PR+(k%10)*s.rmax*.07;A.setze({x:s.cx+Math.sin(a)*r,z:s.cz+Math.cos(a)*r,h:0,yaw:a});A.geheZu(s.cx+Math.sin(a)*r,s.cz+Math.cos(a)*r);for(let i=0;i<400&&A.zustand.weg;i++)A.schritte(1,.1);
       for(let h=0;h<=1.001;h+=.05){A.setze({h,yaw:a});const l=A.lage();n++;if(l.inBau||l.y<l.dach&&h<1)schlecht.push([h.toFixed(2),+l.y.toFixed(1),l.dach]);}A.setze({h:0});}return{n,zahl:schlecht.length,schlecht:schlecht.slice(0,6)};});

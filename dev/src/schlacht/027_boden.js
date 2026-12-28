@@ -137,9 +137,10 @@ function stadt(L,Z,eigen){material();const W1=[1,1,1],D=[1,.92,.86],mu=[],o0=i=>
   let lx=1e9,ly=0,lz=0,lk=0,akt=false,t0=0;const Q=L.map(()=>({a:-1,n:0,u:1})),S={meshes,mat:MA,det:1,n:N,dreiecke:0,
     tick(C){const p=C.position,k=45/C.fov*this.det,jt=performance.now(),dt=Math.min(.1,(jt-t0)/1000);t0=jt;if(!akt&&Math.hypot(p.x-lx,p.y-ly,p.z-lz)<.35&&Math.abs(k-lk)<.01)return;lx=p.x;ly=p.y;lz=p.z;lk=k;akt=false;for(const m of meshes)m.count=0;
       const setz=(im,i,b)=>{const n=im.count++;im.instanceMatrix.array.set(M4[i].elements,n*16);const c=L[i].c||W1,a=im.geometry.attributes.iT.array;a[n*4]=c[0];a[n*4+1]=c[1];a[n*4+2]=c[2];a[n*4+3]=b;im.geometry.attributes.iR.array[n]=L[i].r==null?.5:L[i].r;};
-      for(let i=0;i<N;i++){const h=L[i],G=grp[wahlM[i]],f=h.kirche?(h.art&&h.art!=='kirche'?1.5:2.2)*(h.s||1):1,q=Q[i];stufe(q,Math.hypot(h.x-p.x,(h.y+5-p.y)*.8,h.z-p.z)/f/k,dt);if(q.u>=1)setz(G[0][q.a],i,1);else{akt=true;setz(G[1][q.a],i,-(1-q.u)-1e-4);setz(G[1][q.n],i,q.u+1e-4);}}
+      for(let i=0;i<N;i++){const h=L[i],G=grp[wahlM[i]],f=h.kirche?(h.art&&h.art!=='kirche'?1.5:2.2)*(h.s||1):1,q=Q[i];stufe(q,Math.hypot(h.x-p.x,(h.y+5-p.y)*.8,h.z-p.z)/f/k,this.sofort?1:dt);if(q.u>=1)setz(G[0][q.a],i,1);else{akt=true;setz(G[1][q.a],i,-(1-q.u)-1e-4);setz(G[1][q.n],i,q.u+1e-4);}}
       let D2=0;for(const m of meshes){m.visible=m.count>0;if(m.count){m.instanceMatrix.needsUpdate=true;m.geometry.attributes.iT.needsUpdate=true;m.geometry.attributes.iR.needsUpdate=true;D2+=m.count*m.geometry.attributes.position.count/3;}}this.dreiecke=D2;},
     weg(){for(const m of meshes)m.geometry.dispose();for(const m of MA)m.dispose();}};
+  S.haus=i=>({g:mu[wahlM[i]].G[0],m:M4[i],h:L[i]});   // Besuchsstadt: Wände vermessen
   return S;}
 /* Werkzeug für Zusatzmodule: dieselben Sammler, Bilder und dasselbe Material */
 const kit={q4,kasten,rohr,balken,wo,rein,mal,lin,UV,UVP,MASS,EIGEN,LAG,z,zw,wahl,ht,vn,fb,voro,material,netz,

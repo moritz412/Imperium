@@ -45,6 +45,7 @@ function start(st,freiFn){ST=st;frei=freiFn;rs=90+st.plan.saat*13;uhr=0;L=[];git
   const um=(x,zz,n,r,kits)=>{const p=freiOrt(x,zz);if(!p)return;const d0=z()*TAU;for(let i=0;i<n;i++){const w=d0+i*TAU/n+zw(-.2,.2),q=[p[0]+Math.sin(w)*r,p[1]+Math.cos(w)*r];if(!F[zelle(q[0],q[1])])continue;person(kits[(i+L.length)%kits.length],q[0],q[1],w+PI,i===0?'reden':i===1?(z()<.5?'stehen':'reden_b'):'stehen_b');}};
   /* Gespräche: auf dem Forum, an den Torstraßen */
   um(R.cx+R.PR*.3,R.cz+R.PR*.45,3,.75,[0,1,6]);um(R.cx-R.PR*.5,R.cz+R.PR*.1,2,.7,[5,6]);um(R.cx+R.PR*.1,R.cz-R.PR*.55,3,.8,[1,4,0]);
+  um(R.cx-R.PR*.2,R.cz+R.PR*.3,3,.75,[5,1,4]);um(R.cx+R.PR*.45,R.cz-R.PR*.15,2,.65,[6,0]);   // Forum belebter
   for(const i of[0,1,2]){const P=R.st(R.stra[i%R.stra.length],R.PR+9+i*9);um(P[0]+(i-1)*1.2,P[1],2,.65,i===1?[5,0]:[2,6]);}
   /* Verkäuferinnen und Kunden an den Ständen */
   let n=0;for(const S of ST.staende||[]){if(n>=(g?10:6))break;const vx=Math.sin(S.ry),vz=Math.cos(S.ry);
