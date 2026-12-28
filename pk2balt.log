@@ -1,0 +1,28 @@
+PASS Aufbau  52 Provinzen
+PASS Feldherr: Vorwarnung, Jetzt-wichtig, Karte  {"hon":2,"dist":1.6,"pw":43,"q":1,"td":["Putsch droht: Publius Valerius"],"loy":16.3,"line":true}
+PASS Feldherr: vier Entscheidungen  {"tri":true,"kalt":true,"weg":true,"gew":true}
+PASS Feldherr: Triumph kostet Gold, Treue +30, Gefahr weg  {"dg":150,"cost":150,"dl":30,"pw":null,"open":false}
+PASS Feldherr: vier neue Wege im Fenster und an der Heereskarte  {"hon":1,"dyn":true,"btn":[true,true,true,true],"gift":true,"lg":true,"home":true,"ein":true}
+PASS Geschenk: kostet Gold, Treue +10, 4 Runden Abklingzeit  {"dg":60,"c":60,"dl":10,"gcd":4,"again":0,"dis":true,"why":"· 60 Gold · Wieder in 4 Runden"}
+FAIL Landgut: Provinz zahlt nichts, Treue-Ziel +15, Ehrgeiz sinkt, Anzeige, Laden  {"pi":183,"name":"Sugambrer","inc0":4.5,"inc1":0,"lg":true,"dt":30,"html":true,"da":-0.3,"load":true,"panel":true}
+PASS Heimholen: Marschziel Hauptstadt, Treue erholt sich doppelt  {"goal":true,"moved":true,"dl":11,"exp":11,"home":true}
+PASS Einheirat: Warnung, Kosten, Familie, Thronstreit wahrscheinlicher und größer  {"warn":true,"dg":190,"c":190,"fam":"ein","ein":true,"loy":56,"p0":0.24,"p1":0.35,"n0":4,"n1":5,"line":true,"dang":false}
+PASS Landgut fällt zurück, wenn der Feldherr abgelöst wird  {"pi":183,"inc":1.5}
+PASS Schwerpunkt: Tabelle wirkt je Epoche, Leicht halb, Hinweis und Fenster  {"e0":{"amb":1.5,"put":65,"dang":5,"vm":1,"mig":1,"inv":1,"gov":1,"thr":1,"dul":0,"stand":1,"vmBad":25},"e1":{"amb":1,"put":50,"dang":0,"vm":1.3,"mig":1.35,"inv":1.15,"gov":1,"thr":1,"dul":0,"stand":1,"vmBad":25},"e2":{"amb":1,"put":50,"dang":0,"vm":1,"mig":1,"inv":1,"gov":1.35,"thr":1.4,"dul":0,"stand":1,"vmBad":25},"e3":{"amb":1,"put":50,"dang":0,"vm":1,"mig":1,"inv":1,"gov":1,"thr":1,"dul":0.35,"stand":1.4,"vmBad":25},"e4":{"amb":1.3,"put":60,"dang":3,"vm":1,"mig":1,"inv":1,"gov":1,"thr":1,"dul":0,"stand":1,"vmBad":30},"leicht0":{"amb":1.25,"put":29,"dang":2.5,"vm":1,"mig":1,"inv":1,"gov":1,"thr":1,"dul":0,"stand":1,"vmBad":25},"leicht4":{"amb":1.15,"put":28,"dang":1.5,"vm":1,"mig":1,"inv":1,"gov":1,"thr":1,"dul":0,"stand":1,"vmBad":27.5},"todo":true,"modal":true,"news":true,"todoOld":false,"mp":1}
+PASS Putsch: eigenes Reich mit seinem Heer, Krieg, zählt zur Grenze  {"sl":"pk2_a","name":"Usurpator Publius Valerius","ps":3,"army":true,"war":true,"lc":3,"force":true,"q":["feld","sec"],"cul":true}
+PASS Abfall-Entscheidung: Bestechen/Vasall/Zurückholen, Vasall wirkt  {"has":true,"txt":"Putsch\n\nUsurpator Publius Valerius sagt sich los\n\n300 v. Chr. · Transsilvanien\n\nDer Feldherr Publius Valerius hält 3 Provinzen (Transsilvanien, Theißebene, Ober","vas":true,"war":false}
+PASS Thronstreit: Vorwarnung + Fenster  {"td":["Thronstreit droht: Decimus"],"mt":"✕\n\nHerrscherhaus · Vorwarnung\n\nDecimus wartet auf seine Stunde\n\nQuintus Fabius ist 66 Jahre alt. Decimus (Vetter) gilt v","room":7,"n":4}
+PASS Thronstreit: Gegenkönig als Reich, mehr als 3 Provinzen bei großem Reich, Heer  {"n0":49,"ps":4,"sl":"pk2_b","name":"Gegenkönig Decimus","lc":4,"pret":true,"army":6,"room":3,"max":10,"L":{"e":0,"n":0,"base":52,"c":7}}
+PASS Bestechen: Land zurück, Verlust zurückgebucht  {"c":320,"back":true,"alive":false,"lc":4,"n":4}
+PASS Statthalter: nimmt Region als Reich mit  {"reg":"it_nord","n":7,"sl":"pk2_b","name":"Norditalien","ps":7,"lc":7,"room":0,"gone":true}
+PASS Verlustgrenze 20 %: Thronstreit ohne Landverlust  {"n0":42,"n1":42,"cap":true}
+PASS Zeitenwende: Ankündigung, Hinweis, Fenster  {"U":{"e":0,"t":40,"n0":8},"L":8,"td":1,"txt":"✕\n\nDie Zeitenwende naht\n\n8 Regionen wanken\n\nMit dem neuen Zeitalter ordnet sich die Welt neu. Region"}
+PASS Zeitenwende: Prüfung frühestens 5 Runden nach Ankündigung, höchstens 2 Regionen  {"e":1,"due":45,"done2":true,"sl":["Illyrien und Epirus:3","Mittelgallien:3"],"L":{"e":1,"n":0,"base":42,"c":6}}
+PASS Grenzmark: Heer ohne Sold, keine Steuern, Verwaltungsgrenze +1  [{"pi":1,"inc0":2.3,"ac0":20,"up0":169,"panel":true,"txt":true},{"M":true,"inc":0,"ac":21,"army":4,"levy":1000000000,"upk":169}]
+PASS Föderatenaufstand mit Vorwarnung: Provinz + Heer als Reich  {"w":47,"sl":"pk2_e","owner":"pk2_e","name":"Langobarden","arm":true}
+PASS Wanderzug: „Als Grenzmark ansiedeln“  {"n":1,"opts":["Als Föderaten aufnehmen","Als Grenzmark ansiedeln","Abweisen"]}
+FAIL 3 Runden mit neuen Reichen  ok 0 Runden
+PASS Speichern/Laden: neue Reiche behalten Namen  {"names":[["pk2_a","Wenden"],["pk2_b","Norditalien"],["pk2_c","Illyrien und Epirus"],["pk2_d","Mittelgallien"],["pk2_e","Langobarden"]],"after":["Wenden","Norditalien","Illyrien und Epirus","Mittelgallien","Langobarden"],"ok":true,"q":"object"}
+PASS Keine Seiten-/Konsolenfehler
+PK2 24/26
+ENDE 0 nach 165 s
