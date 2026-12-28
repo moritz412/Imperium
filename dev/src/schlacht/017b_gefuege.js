@@ -2,7 +2,7 @@
    Gefüge (28.12., nach der Bewegungsprobe): das Bild der kämpfenden Fußtruppe
    Eine zweite Schicht nur fürs Zeichnen: eigener Ort (gOX, gOZ gegen sX, sZ), eigene Drehung (gRo) und eigene Clipdaten (gAn) je Mann.
    Kampfregeln, Trefferzeiten und der Zufall der Schlacht (Math.random) bleiben unberührt; hier würfelt gfR().
-   Einzige Ausnahme mit Wirkung im Feld: umfassen() und der Ring im Kessel (ringPlatz) weiter unten.
+   Ausnahmen mit Wirkung im Feld: umfassen() weiter unten und der Ring um Umstellte (017c_umstellt.js).
    Schalter: OPT.gefuege oder ?gefuege=alt zeigt den alten Stand.
    ==================================================================================================== */
 const GFAN=(()=>{const q=OPT.gefuege!=null?OPT.gefuege:new URLSearchParams(location.search).get('gefuege');return q!=='alt'&&q!==false;})();
@@ -34,14 +34,14 @@ function gefuegeBild(){   // je gezeichnetem Bild einmal, vor den Instanzen
   const neu=d0<0||d0>.6,dt=Math.min(.12,d0);
   if(!neu)for(const u of U){if(!gfAktiv(u))continue;
     for(let c=0;c<u.br;c++){let vor=-1;for(let r=0;r<u.tief;r++){const i=u.occ[r*u.br+c];if(i<0||sSt[i]!==S_KAMPF||sRt[i])continue;
-      gfMann(u,i,sUm[i]?0:r,c,vor,dt);gBild[i]=gfBild;if(!sUm[i])vor=i;}}}
+      if(sPl[i])gfMann(u,i,Math.min(9,sPl[i]-1),c,-1,dt);else gfMann(u,i,sUm[i]?0:r,c,vor,dt);gBild[i]=gfBild;if(!sUm[i]&&!sPl[i])vor=i;}}}
   for(let i=0;i<NA;i++){if(sSt[i]===S_WEG||sRt[i]||gBild[i]===gfBild)continue;
     if(neu||sSt[i]>=S_STIRBT){if(neu&&sSt[i]<S_STIRBT){gOX[i]=sOX[i];gOZ[i]=sOZ[i];}gRo[i]=neu?sR[i]:sR[i]+wrap(gRo[i]-sR[i])*Math.max(0,1-dt*3);}
     else{const k=Math.max(0,1-dt*3.5);gOX[i]=sOX[i]+(gOX[i]-sOX[i])*k;gOZ[i]=sOZ[i]+(gOZ[i]-sOZ[i])*k;gRo[i]=sR[i]+wrap(gRo[i]-sR[i])*k*k;}
     gGe[i]=0;gVF[i]=gVS[i]=0;gfFolge(i);}
 }
 function gfMann(u,i,r,c,vor,dt){
-  const K=KIT[sKit[i]],D=u.def,act=sAct[i],f=sFoe[i],o=i*12,nx=Math.sin(u.f),nz=Math.cos(u.f),schlaegt=act===A_SCHLAG,um=sUm[i]!==0;
+  const K=KIT[sKit[i]],D=u.def,act=sAct[i],f=sFoe[i],o=i*12,nx=Math.sin(u.f),nz=Math.cos(u.f),schlaegt=act===A_SCHLAG,pl=sPl[i],um=sUm[i]!==0||pl>0;
   let px=sX[i]+gOX[i],pz=sZ[i]+gOZ[i],tx=sX[i],tz=sZ[i],so=sR[i];
   /* --- Platz im Bild --- */
   if(act===A_TREFFER||act===A_REAKT){tx=px+sVX[i]*dt;tz=pz+sVZ[i]*dt;}
@@ -58,8 +58,8 @@ function gfMann(u,i,r,c,vor,dt){
     if(vor>=0){   // dicht hinter den Vordermann, jeder mit eigenem Atem; eine Welle läuft von hinten nach vorn
       const g=(D.sar?.95:GF_GLIED[Math.min(5,r)])+.05*Math.sin(spielzeit*(r>1?1.7:2.4)-r*1.3+i*1.7)+(u.pauseT>0?.12:0),q=((i*37)%17/16-.5)*.16+(u.gat==='hoplit'&&r%2?.28:0);
       let ex=sX[vor]+gOX[vor]-nx*g+nz*q-sX[i],ez=sZ[vor]+gOZ[vor]-nz*g-nx*q-sZ[i];const l=Math.hypot(ex,ez),L=r===1?1.5:2;if(l>L){ex*=L/l;ez*=L/l;}tx+=ex;tz+=ez;}
-    const a=wrap(so-u.f);if(f<0||(sX[f]-px)*(sX[f]-px)+(sZ[f]-pz)*(sZ[f]-pz)>7.3)so=u.f+Math.max(-.35,Math.min(.35,a))*(u.kessel?0:1);
-    if(u.kessel&&f<0)so=gfAussen(u,i,r,c);
+    const a=wrap(so-u.f);if(!pl&&(f<0||(sX[f]-px)*(sX[f]-px)+(sZ[f]-pz)*(sZ[f]-pz)>7.3))so=u.f+Math.max(-.35,Math.min(.35,a));
+    if(pl&&f<0)so=ringBlick(u,i)+.3*Math.sin(spielzeit*.4+i*2.1);
   }
   /* --- Weg dorthin: entweder vor/zurück oder zur Seite, Tempo nach Entfernung --- */
   let dx=tx-px,dz=tz-pz,d=Math.hypot(dx,dz),v=0;
@@ -101,6 +101,7 @@ function gfHieb(u,i,r,K){
 function gfHaltung(u,i,r,K){
   const z=gfR(),sp=.7+gfR()*.6,S=u.def.schild>0,X=K.clip;let c,t=sp,halt=.6+gfR()*1.3,ph=gfR()*.5;
   if(u.pauseT>0)c=z<.4&&S?gfClip(K,"g_deckung"):z<.75?gfClip(K,'kampf_bereit'):gfClip(K,'stehen_bereit');
+  else if(sPl[i]>3||sPl[i]===2&&u.qU===u.i&&z<.3)c=z<.55?gfClip(K,'kampf_bereit'):z<.9?gfClip(K,'stehen_bereit'):gfClip(K,'jubeln');   // Überzählige und Reserve
   else if(!S||!X.g_deckung)c=z<(r?.6:.25)?gfClip(K,'draengen'):gfClip(K,'kampf_bereit');
   else if(!r){if((u.gat==='hoplit'||u.fa==='schildwall')&&z<.7&&X.testudo_vorn){c=X.testudo_vorn;t=.02;}else c=z<.86?X.g_deckung:gfClip(K,'draengen');}
   else if(r===1){
@@ -109,15 +110,13 @@ function gfHaltung(u,i,r,K){
   if(c.n==='schild_hoch'){t=.05;ph=.3+gfR()*.2;}
   const d=gfSetze(i,c,t,ph);if(!c.loop&&t>.1)halt=Math.min(halt,d*(1-ph)-.12);gFr[i]=spielzeit+halt;
 }
-/* Eingekreist: wer keinen Gegner hat, sieht nach außen */
-function gfAussen(u,i,r,c){const x=sX[i]-u.mx,z=sZ[i]-u.mz;return x*x+z*z<.6?sR[i]:Math.atan2(x,z);}
 /* Sturz im Bild: die weicheren Stürze der Probe statt immer derselben Todesclips. Dauer und Zufallsfolge der Regeln bleiben */
 const GF_STURZ=['g_fall_knie','g_fall_seite','g_fall_hinten','g_fall_schild'];
 function gfSturz(j,vorn){
   if(!GFAN||sRt[j])return;const K=KIT[sKit[j]],h=hash2(j,977);if(!K.clip.g_fall_knie||h>(vorn?.7:.35))return;
   const c=K.clip[GF_STURZ[vorn?(hash2(j,311)*4)|0:0]],o=j*12;sAn[o]=c.row;sAn[o+1]=c.len;sAn[o+8]=0;}
 /* ---- Umfassen: freie Männer der hinteren Glieder lockerer Völker gehen um die Ecke des Gegners, statt hinten zu warten ---- */
-const sUm=new Int8Array(N),UM_MAX=3;
+const sUm=new Int8Array(N),UM_MAX=3,UM_TAKT=2.2;   // Umfassende schlagen seltener zu, sonst fielen Schlachten von Stammeskriegern um 15–35 % kürzer aus (gemessen 28.12.)
 function umfassen(u,dt){
   if(!GFAN||WA||u.gat!=='wild'||(u.umT=(u.umT||0)-dt)>0)return;u.umT=.5;
   const F=u.nahE>=0?U[u.nahE]:null,an=F&&F.linie&&!F.fern&&u.engaged&&F.engaged&&F.state!=='flieht'&&!u.kessel&&!u.fa&&!FLU&&u.pauseT<=0&&u.lnN>=3&&u.ringT>2*ZK&&Math.abs(wrap(F.f-u.f))>2.2;

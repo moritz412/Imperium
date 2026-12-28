@@ -86,7 +86,7 @@ const sWart=new Float32Array(N),REST_MANN=12,WART_FREI=.8;   // Zeit außer Reic
 function suche(i){   // Gegner für Soldat i; setzt sFoe oder das Drängel-Ziel sPX/sPZ
   const side=sSide[i],cx=((sX[i]-GX0)/ZELLE)|0,cz=((sZ[i]-GZ0)/ZELLE)|0;
   let best=-1,bs=1e12,near=-1,nd=1e12;
-  const uL=U[sUnit[i]],ln=uL.linie,gl=ln?Math.min(3,(sSlot[i]/uL.br)|0):0;let R2=1e12;
+  const uL=U[sUnit[i]],ln=uL.linie,gl=ln?Math.min(3,gliedVon(i)):0;let R2=1e12;
   if(ln){let R=[3.6,2.9,2.3,2.1][gl];if(uL.def.sar)R+=1.3;if(uL.stoss)R+=1.6;if(sFrei[i]>3&&gl<2)R=6.5;const F=uL.foeU>=0?U[uL.foeU]:null;if(F&&F.state==='flieht'&&uL.lnN<2)R=7;R2=R*R;}
   const a=sAtt[i];   // bevorzugt der, der mich angreift -> echte Paare
   if(a>=0&&sSt[a]===S_KAMPF&&sFoe[a]===i&&sNAtt[a]<(sRad[a]>1?6:MAXANG)){const dx=sX[a]-sX[i],dz=sZ[a]-sZ[i];if(dx*dx+dz*dz<(R2<64?R2:64))best=a;}
@@ -117,7 +117,7 @@ function startSwing(i,f){
   else if(r<.22){ci=Math.random()<.4?C.schlag_a_b:C.schlag_a;dm=1;}else if(r<.35){ci=C.tiefstich;dm=1;}else if(r<.48){ci=Math.random()<.4?C.schlag_b_b:C.schlag_b;dm=1.5;}else if(r<.6){ci=C.ueberkopf;dm=1.5;}else if(r<.85){ci=C.schlag_c;dm=1.1;}else{ci=C.schild_stoss;dm=.5;}
   const dur=setClip(i,ci,sJit[i]*(1-.15*sFat[i]),true);
   sAct[i]=A_SCHLAG;sAT[i]=0;sDur[i]=dur;sHitT[i]=dur*.5;sReaT[i]=Math.max(0,dur*.5-.15);sPh[i]=0;sDmg[i]=dm;sTgt[i]=f;sOut[i]=0;
-  sPer[i]=(1.1+Math.random()*.7)*ZK*(1+.4*sFat[i])*(U[sUnit[i]].linie?LTAKT*(sDu[i]===f?.8:1):1);
+  sPer[i]=(1.1+Math.random()*.7)*ZK*(1+.4*sFat[i])*(U[sUnit[i]].linie?LTAKT*(sDu[i]===f?.8:1):1)*(sUm[i]?UM_TAKT:1);
   sFat[i]=Math.min(1,sFat[i]+(sDu[i]===f?.028:.02)*WFATK);zaehler.schlaege++;
 }
 /* Ergebnis des Schlags festlegen (kurz vor dem Treffer) und Verteidiger reagieren lassen */
@@ -137,7 +137,7 @@ function reaktion(i){
   const dh=H(sX[i],sZ[i])-H(sX[j],sZ[j]);                       // Höhenunterschied Angreifer − Verteidiger
   const nei=dh/Math.max(.8,Math.hypot(sX[i]-sX[j],sZ[i]-sZ[j])),hang=Math.max(-.18,Math.min(.22,nei*.75));   // Neigung zählt (22.12.): bergab bis +22 %, bergauf bis −18 %
   const ansF=UA.charge>0?1+(A.ans-1)*.7*WANST*(1+(nei>0?Math.min(.35,nei*1.2):0)):1;   // Ansturm bergab wuchtiger
-  const ang=Math.abs(wrap(Math.atan2(sX[i]-sX[j],sZ[i]-sZ[j])-sR[j]));
+  const ang=sUm[i]?0:Math.abs(wrap(Math.atan2(sX[i]-sX[j],sZ[i]-sZ[j])-sR[j]));
   const pikeF=(D.pike&&UA.charge>0&&ang<1.15)?1.5:1;      // Pike: Abwehr gegen Ansturm von vorn ×1,5
   const reitM=(A.reit&&!(UA.charge>0))?.8:1;   // Reiter im Nahkampf ohne Schwung: schwächer
   const eI=enge(i),eJ=enge(j),UD=U[sUnit[j]];UA.gedr+=(eI-UA.gedr)*.04;UD.gedr+=(eJ-UD.gedr)*.04;
@@ -177,7 +177,7 @@ function wirkung(i){
 }
 function trefferWirkung(i,j){
   const UA=U[sUnit[i]],UD=U[sUnit[j]];
-  const ang=Math.abs(wrap(Math.atan2(sX[i]-sX[j],sZ[i]-sZ[j])-sR[j]));
+  const ang=sUm[i]?0:Math.abs(wrap(Math.atan2(sX[i]-sX[j],sZ[i]-sZ[j])-sR[j]));   // Umfassende zählen wie von vorn, bis Formationen Wirkung bekommen (Stufe 2)
   const fm=Math.max(UD.lochT>0&&((sSlot[j]%UD.br)*BFN/UD.br|0)===UD.lochS?1.5:1,ang<1.15?1:ang<2.4?1.5:2);   // im Durchbruch trifft es wie aus der Flanke
   const dmg=sDmg[i]*(UA.gen?L_GEN:1)*(UD.state==='flieht'&&UA.linie?L_JAGD:UD.state==='flieht'||UD.kessel||UA.ele||UD.ele?1:UA.linie&&UD.linie?(UD.flank<=1&&UD.lochT<=0?L_WUNDE:L_SEITE):UA.reit&&UD.reit?L_RR:UD.reit?L_GEGEN:L_REITER)*(fm>1.6?1.35:fm>1?1.15:1)*(FLU&&imFurt(sX[j],sZ[j])?1.25:1)*(WA&&!BU&&sSide[j]!==WA.seite&&Math.abs(wandD(sZ[j],sX[j])-3)<9&&WA.o.length?.62:1);   // Sturm: an der Mauer kämpfen beide auf engem Raum, der Angreifer mit Schild voran;   // Furt: Abwehr ×0,8
   sHP[j]-=dmg;zaehler.treffer++;stoss(j,sX[j]-sX[i],sZ[j]-sZ[i],sDmg[i]<.9?.1:.16);sZei[j]=Math.min(1,sZei[j]+.3);sZei[i]=Math.min(1,sZei[i]+.12);sFat[j]=Math.min(1,sFat[j]+.01*WFATK);
@@ -676,13 +676,14 @@ function kampfTick(dt){
     if(f<0)continue;
     const dx=sX[f]-sX[i],dz=sZ[f]-sZ[i],d2=dx*dx+dz*dz,K=u.def,rg=K.rg+(sRad[f]>1?1.3:0);   // Elefanten sind groß: Schlagweite wächst
     if(u.linie&&u.pauseT>0)continue;
-    const rgL=u.linie&&K.speer?rg+Math.min(3,(sSlot[i]/u.br)|0)*(K.sar?1.15:.55)+(K.sar?.5:0):rg;   // Speere der hinteren Glieder reichen nach vorn, Sarissen aus drei Gliedern
+    const rgL=u.linie&&K.speer?rg+Math.min(3,gliedVon(i))*(K.sar?1.15:.55)+(K.sar?.5:0):rg;   // Speere der hinteren Glieder reichen nach vorn, Sarissen aus drei Gliedern
     if(sCool[i]<=0&&d2<rgL*rgL){startSwing(i,f);continue;}
     if(!u.linie&&u.pr>.12&&sBackT[i]<=0&&d2<4){   // unterlegene Seite weicht Schritt für Schritt zurück
       sBackT[i]=(1.6+Math.random()*2.4)/(.6+u.pr*1.5);rueckweichen(i,f);
     }
   }
   for(const u of U)if(u.linie&&!gone(u)&&u.state!=='flieht'){if(u.engaged){linienTick(u,dt);duellTick(u,dt);}if(u.engaged||u.bf)frontDruck(u,dt);}
+  umstelltTick(dt);
   // --- Einheiten: Druck, Moral
   for(const u of U){
     if(gone(u))continue;
