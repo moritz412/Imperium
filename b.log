@@ -1,0 +1,9 @@
+PASS Welt der Epoche 2 läuft  2
+FAIL Ausgebaute Burg: Kampf um Höfe und Bergfried  [{"ti":110,"n":"Dobrudscha","sturm":true,"kind":"burg"},{"burg":false,"n":[["Skutatoi I","Skutatoi II","Thematen-Fußvolk I","Toxotai I","Kataphrakten","Thematen-Fußvolk II","Toxotai II","Thematen-Fußvolk III","Leibwache des Basileios Laskaris"],["Garnison I","Garnison II","Lanzenknechte I","Lanzenknechte II","Schwertknechte","Fußschützen"]]}]
+FAIL Schlacht endet und wird übernommen  {"ph":"aus","sieg":true,"t":204,"ms":0,"eig":true,"men":[120,114,117,100,21,108,100,120]}
+PASS Stadt: wie bisher Stadtmauer  [{"ti":113,"n":"Bastarnen","sturm":true,"kind":"stadt"},{"burg":false,"n":[["Skutatoi I","Skutatoi II","Thematen-Fußvolk I","Toxotai I","Kataphrakten","Thematen-Fußvolk II","Toxotai II","Thematen-Fußvolk III","Leibwache des Basileios Laskaris"],["Garnison I","Garnison II","Lanzenkrieger I","Lanzenkrieger II","Säbelkrieger","Bogenschützen"]]}]
+FAIL Schlacht endet und wird übernommen  {"ph":"aus","sieg":true,"t":106,"ms":0.8,"eig":true,"men":[120,120,105,48,21,60,100,120]}
+PASS Zwei Runden ohne Fehler  0
+PASS keine Fehler  []
+4/7
+ENDE 1 nach 210 s
