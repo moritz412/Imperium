@@ -13,6 +13,8 @@ schlacht/004_0_stadtplan.js
 schlacht/004_kern.js
 schlacht/032_stadt_viertel.js
 schlacht/004b_formationen.js
+schlacht/027b_foto.js
+schlacht/027c_feinform.js
 schlacht/005_1_figurenmotor.js
 schlacht/006_2_gelaende_bewuchs_himmel.js
 schlacht/007_weitere_bauweisen.js
@@ -38,8 +40,6 @@ schlacht/022_7_oberflaeche.js
 schlacht/023_daten_symb.js
 schlacht/024_7_oberflaeche_weiter.js
 schlacht/025_7b_ton.js
-schlacht/027b_foto.js
-schlacht/027c_feinform.js
 schlacht/026_8_ablauf_hauptschleife_test.js
 schlacht/027_boden.js
 schlacht/028_rom_italien.js
