@@ -60,6 +60,7 @@
 - Besondere Orte: Flut, abziehendes Lager, Vorhof als Falle: Ideen aus der Recherche zu Südostasien, der Steppe und China.
 
 ## Zuletzt erledigt
+- **v471 (erledigt):** Personen: wichtige Leute mit Wunsch, Makel und Gedächtnis
 - **v470 (erledigt):** Neuzeit-Häuser, Kornfelder, Kulturen, Höhenburg, Stände
 - **v469 (erledigt):** Brücken als Engstelle, Leibwachen schwächer
 - **v468 (erledigt):** Abschaltbare Hinweise, Einzelheiten auf dem Handy, Leinenpanzer
