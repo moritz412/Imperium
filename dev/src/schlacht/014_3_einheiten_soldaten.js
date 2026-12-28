@@ -197,7 +197,7 @@ function slotPos(u,s,id){   // Weltposition des Platzes s -> _tx,_tz ; lockert s
 function initClip(id,ci){
   const o=id*12,c=KIT[sKit[id]].cl[ci];
   sAn[o]=sAn[o+4]=c.row;sAn[o+1]=sAn[o+5]=c.len;sAn[o+2]=sAn[o+6]=spielzeit-Math.random()*c.len/30;sAn[o+3]=sAn[o+7]=sJit[id];
-  sAn[o+8]=sAn[o+9]=c.loop?1:0;sAn[o+10]=-10;sCur[id]=ci;
+  sAn[o+8]=sAn[o+9]=c.loop?1:0;sAn[o+10]=-10;sCur[id]=ci;gfNeu(id);
 }
 /* Clip wechseln (Überblendung im Shader). sp = absolute Abspielgeschwindigkeit. Gibt Dauer in Sekunden zurück. */
 const CLIP_HALT=.3;   // ohne Zwang bleibt ein Clip mindestens so lange (vorher sprangen Gehen und Stehen mitten in der Überblendung um)

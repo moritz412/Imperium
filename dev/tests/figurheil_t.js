@@ -83,6 +83,46 @@ async function lauf(von,bis){
   ok('keine Seitenfehler',!err.length,err);await b.close();
 }
 
+/* ---- ohne Browser: alle Pakete in dev/proto/figuren ---- */
+function statisch(){
+  const fs=require('fs'),path=require('path'),W=path.join(__dirname,'..'),F=path.join(W,'proto','figuren');
+  const lies=f=>fs.readFileSync(path.join(W,'src','schlacht',f),'utf8');
+  const sold=lies('014_3_einheiten_soldaten.js'),motor=lies('005_1_figurenmotor.js');
+  const holen=(t,name)=>{const m=t.match(new RegExp('const '+name+'=([\\[{][\\s\\S]*?[\\]}]);'));if(!m)throw new Error(name+' nicht gefunden');return eval('('+m[1]+')');};
+  const CN=holen(sold,'CN'),ALT=holen(sold,'ALT'),ERS=holen(sold,'CN_ERSATZ'),RIT=holen(sold,'RIT'),PFN=holen(sold,'PFN'),EFN=holen(sold,'EFN');
+  const b64=s=>{const b=Buffer.from(s,'base64');return b.buffer.slice(b.byteOffset,b.byteOffset+b.length);};
+  const bewegung=eval('('+motor.slice(motor.indexOf('function bewegung('),motor.indexOf('function geometrie('))+')');
+  const BEW={},bew=a=>BEW[a]||(BEW[a]=(d=>({d,t:bewegung(d,b64)}))(JSON.parse(fs.readFileSync(path.join(F,'b2_'+a+'.json')))));
+  const tot=n=>/^sterben|^g_/.test(n),pflicht=(n,art,rit)=>/^(sterben_(vorn|hinten|knie|wurf|dreh|langsam)|treffer|stolpern|schlag_a|schlag_b$|laufen|gehen|fliehen|sturm|vorgehen)$/.test(n)
+    ||({bogen:/^bogen$/,r_bogen:/^bogen_reiter$/,wurf:/^speerwurf$/,r_wurf:/^wurf_reiter$/,schleuder:/^(schleuder|speerwurf)$/,muskete:/^laden$/,sarissa:/^(sarissa_stoss|gehen_sarissa(_hoch)?)$/}[art]||/$^/).test(n);
+  const paket=fs.readdirSync(F).filter(f=>/^f2_.*\.json$/.test(f)).map(f=>f.slice(3,-5)).sort();
+  const zeilen=[],knochen=[],ersatz=[],masse=[],dreh=new Set();let nClip=0,nBild=0;
+  for(const id of paket){
+    const pk=JSON.parse(fs.readFileSync(path.join(F,'f2_'+id+'.json'))),{d,t}=bew(pk.clips),nb=d.bones.length,clip={};d.clips.forEach(c=>clip[c.n]=c);
+    const rit=!!clip.reiten,tier=clip.galopp?PFN:clip.stampfen&&clip.trompeten?EFN:null;
+    const namen=tier||CN,wahl=n=>tier?clip[n]||clip.stehen:(rit&&RIT[n]&&clip[RIT[n]])||clip[n]||clip[ERS[n]]||clip.stehen||d.clips[0];
+    const nutz=new Set();for(const n of namen){const c=wahl(n);if(!c||!(c.len>0)||c.row<0||c.row+c.len>d.h){zeilen.push(id+':'+n);continue;}nutz.add(c);
+      for(const a of(!tier&&ALT[c.n])||[])if(clip[a])nutz.add(clip[a]);
+      if(!tier&&pflicht(n,pk.clips,rit)&&c.n==='stehen')ersatz.push(id+':'+n);}
+    let max=0;for(const s_ of pk.stufen){const BI=new Uint8Array(b64(s_.si)),BW=new Uint8Array(b64(s_.sw));for(let i=0;i<s_.n*4;i++)if(BW[i])max=Math.max(max,BI[i]);}if(max>=nb)knochen.push(`${id}: Knochen ${max} von ${nb}`);
+    /* Gelenke aus den Knochenmatrizen: Ruhelage j (Blender) -> three, je Clipbild mit der Matrix des Knochens */
+    const J=d.j.map(j=>[j[0],j[2],-j[1]]),kopfR=Math.max(...J.filter((_,i)=>d.bones[i].p!==-2).map(j=>j[1])),gl=d.bones.map((b_,i)=>b_.p>=0?Math.hypot(...[0,1,2].map(k=>J[i][k]-J[b_.p][k])):0),G=J.map(()=>[0,0,0]);
+    for(const c of nutz){nClip++;let unten=9,oben=-9,dehn=0,nan=false;
+      for(let f=0;f<c.len;f+=2){nBild++;const row=c.row+f;
+        for(let i=0;i<nb;i++){if(d.bones[i].p===-2)continue;const e=(row*nb+i)*16,[x,y,z]=J[i];for(let k=0;k<3;k++)G[i][k]=t.f[e+k]*x+t.f[e+4+k]*y+t.f[e+8+k]*z+t.f[e+12+k];if(!isFinite(G[i][1]))nan=true;unten=Math.min(unten,G[i][1]);oben=Math.max(oben,G[i][1]);}
+        for(let i=0;i<nb;i++){const p_=d.bones[i].p;if(p_>=0)dehn=Math.max(dehn,Math.abs(Math.hypot(G[i][0]-G[p_][0],G[i][1]-G[p_][1],G[i][2]-G[p_][2])-gl[i]));}}
+      if(nan||dehn>.03||unten<(tier?-.7:-.6)||oben>kopfR*1.7+.5||!tot(c.n)&&!tier&&oben<kopfR*.45)masse.push(`${id}:${c.n} Gelenke ${unten.toFixed(2)}..${oben.toFixed(2)} (Ruhe ${kopfR.toFixed(2)}), Gliedlänge ±${dehn.toFixed(2)}`);}
+    /* Überblendung zwischen zwei Haltungen Lebender: dreht sich die Hüfte um mehr als 120°, fällt der Mann dabei zusammen */
+    const L=[...nutz].filter(c=>!tot(c.n)),h=c=>t.f.subarray(c.row*nb*16,c.row*nb*16+12);
+    for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const A=h(L[i]),B=h(L[j]);let sp=0;for(let k=0;k<3;k++)for(let l=0;l<3;l++)sp+=A[k*4+l]*B[k*4+l];if((sp-1)/2<-.5)dreh.add(`${pk.clips}: ${L[i].n} ↔ ${L[j].n}`);}
+  }
+  console.log(`${paket.length} Pakete, ${Object.keys(BEW).length} Bewegungssätze, ${nClip} Paket-Clips, ${nBild} Bilder gerechnet`);
+  ok('jede erreichbare Bewegung hat in jedem Paket eine gültige Zeile',!zeilen.length,zeilen.slice(0,20));
+  ok('kein Paket spricht Knochen an, die sein Bewegungssatz nicht hat',!knochen.length,knochen);
+  ok('Sturz, Hieb, Treffer und Gang fallen nirgends still auf „stehen“ zurück',!ersatz.length,{n:ersatz.length,bsp:ersatz.slice(0,24)});
+  ok('Maße je Clipbild (Gelenkhöhe, Boden, Gliedlänge) in allen Paketen möglich',!masse.length,{n:masse.length,bsp:masse.slice(0,16)});
+  ok('keine zwei Haltungen Lebender mit mehr als 120° Hüftdrehung',!dreh.size,[...dreh].slice(0,16));
+}
 (async()=>{
   if(TEIL==='wechsel')await wechsel();else if(TEIL==='lauf')await lauf(+process.argv[3]||0,+process.argv[4]||99);else statisch();
   console.log(`${R.filter(x=>x).length}/${R.length}`);process.exit(R.every(x=>x)?0:1);

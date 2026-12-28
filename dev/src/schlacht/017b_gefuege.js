@@ -13,6 +13,10 @@ const gfN=GFAN?N:0,gMo=new Uint8Array(gfN),gGe=new Uint8Array(gfN),gAch=new Uint
 const gfX=i=>GFAN?gOX[i]:0,gfY=i=>GFAN?gOZ[i]:0;   // für Blut und Lachen: dort, wo der Mann gezeichnet ist
 let gfZ=-1,gfBild=0,gfSaat=99;
 const gfR=()=>{gfSaat=gfSaat+0x6D2B79F5>>>0;let t=Math.imul(gfSaat^gfSaat>>>15,1|gfSaat);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+/* Neuer Mann auf dem Platz (neues Gefecht): nichts aus der letzten Schlacht behalten. Sonst blendete gfFolge aus der alten Zeile ein, die in der
+   Bewegungstextur eines anderen Pakets mitten in einem Sturz liegen kann – der Mann lag für 0,2 s zerdrückt im Gras. */
+function gfNeu(i){
+  if(!GFAN)return;for(let k=0;k<12;k++)gAn[i*12+k]=sAn[i*12+k];gSt[i]=sAn[i*12+2];gMo[i]=0;gC[i]=null;gBl[i]=-9;gFr[i]=0;gBild[i]=0;gGe[i]=gAch[i]=0;gVF[i]=gVS[i]=gAcB[i]=0;gOX[i]=gOZ[i]=0;gRo[i]=sR[i];}
 function gfSetze(i,c,sp,ph){   // eigener Clip mit Überblendung; ph = Anteil, bei dem er beginnt. Gibt die Dauer zurück
   const A=gAn,o=i*12,d=c.len/30/Math.abs(sp);for(let k=0;k<4;k++)A[o+4+k]=A[o+k];A[o+9]=A[o+8];
   A[o]=c.row;A[o+1]=c.len;A[o+3]=sp;A[o+8]=c.loop?1:0;A[o+2]=spielzeit-(ph?ph*c.len/30/sp:0);A[o+10]=spielzeit;gC[i]=c;gMo[i]=1;return d;}
