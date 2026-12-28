@@ -12,7 +12,7 @@ async function page(file){const ctx=await b.newContext({viewport:{width:1024,hei
   await p.goto(`http://localhost:${PORT}/imperium.html`,{timeout:300000});await p.waitForFunction(()=>document.getElementById('loading').hidden,null,{timeout:300000});
   await p.waitForFunction(()=>!document.querySelector('#loading[data-gate]'),null,{timeout:120000}).catch(()=>{});return{p,errs,ctx};}
 // Aufbau: Wikinger-Szenario, ein starkes Heer neben einer Feindprovinz im Krieg
-const CLR=()=>{document.querySelectorAll('.cine').forEach(e=>e.remove());try{closeModal();}catch(e){}try{document.getElementById('tut').hidden=true;}catch(e){}};
+const CLR=()=>{document.querySelectorAll('.cine').forEach(e=>e.remove());try{closeModal();}catch(e){}try{0;}catch(e){}};
 const SETUP=()=>{startScenario('wikinger');loadGame(S);try{closeModal();}catch(e){}window.picMsg=()=>{};const me=S.player;S.fac[me].gold=2000;
   let pair=null;for(const pi of provsOf(me)){for(const n of ADJ[pi]){const o=S.prov[n].owner;if(o!=='frei'&&o!==me&&isAct(n)&&!isSeaLink(pi,n)&&PROV_DEF[n].tax>0){pair=[pi,n,o];break;}}if(pair)break;}
   if(!pair)return{err:'kein Nachbar'};const [pi,ti,o]=pair;if(!atWar(me,o))declareWar(me,o);

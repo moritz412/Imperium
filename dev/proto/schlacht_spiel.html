@@ -4464,7 +4464,9 @@ function sicht(u,v){   // mit Gedächtnis: 0,5 s je Paar, gestreut
 }
 function sperre(u,g){   // Grund merken und dem Spieler einmal je Grund erklären
   u.sperrG=g;if(!g){u.sperrT=0;return;}u.sperrT+=TICK;
-  if(u.side||KIS[0]||REG||u.sperrT<2.5||u.hasDest||SPERR_SAGT[g])return;SPERR_SAGT[g]=1;
+  if(u.side||KIS[0]||REG||u.sperrT<2.5||u.hasDest||SPERR_SAGT[g])return;
+  if(OPT.tipp&&OPT.tipp('sicht',u))return;   // erster Fall: der kurze Hinweis des Hauptspiels statt dieser Zeile
+  SPERR_SAGT[g]=1;
   hinweis(u.name+' ohne freie Sicht: '+SICHT_TXT[g]+'. '+(g==='reihe'?'Stellt sie in eine Lücke, vor die Reihe oder auf eine Anhöhe.':'Such ihnen eine andere Stellung.'));
 }
 let SPERR_SAGT={};

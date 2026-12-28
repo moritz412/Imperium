@@ -17,7 +17,7 @@ const st=await p.evaluate(()=>({set:!!document.getElementById('stSetBtn'),help:!
 ok(tag+': Startmenü Einstellungen/Hilfe/Volk zuerst',st.set&&st.help&&st.order&&/\d+ Geschichten und \d+ Bonus/.test(st.n),JSON.stringify(st));
 await tap('#stSetBtn');await p.waitForTimeout(300);ok(tag+': Start → Einstellungen',await p.evaluate(()=>!document.getElementById('modal').hidden&&!!document.querySelector('#dialog .areatabs[data-area=set]')));
 await p.click('#dialog .dlgx');await p.waitForTimeout(200);
-await p.evaluate(()=>{newGame('rom');loadGame(S);closeModal();try{document.getElementById('tut').hidden=true;}catch(e){}});await p.waitForTimeout(1500);
+await p.evaluate(()=>{newGame('rom');loadGame(S);closeModal();});await p.waitForTimeout(1500);
 const dlg=()=>p.evaluate(()=>{const d=document.getElementById('dialog');return{open:!document.getElementById('modal').hidden,h2:(d.querySelector('h2')||{}).textContent||'',tabs:[...d.querySelectorAll('.areatabs button')].map(b=>b.textContent+(b.classList.contains('on')?'*':'')),sub:[...d.querySelectorAll('.subtabs button')].map(b=>b.textContent+(b.classList.contains('on')?'*':'')),back:!!d.querySelector('.dlgback'),help:!!d.querySelector('.qhelp'),closeBtn:[...d.querySelectorAll('.actions button')].some(b=>/^(Schließen|Fertig)$/.test(b.textContent.trim())),txt:d.innerText.slice(0,4000)};});
 const closeX=async()=>{await tap('#dialog .dlgx');await p.waitForTimeout(150);};
 const shot=async n=>{try{await p.screenshot({path:path.join(OUT,tag+'_'+n+'.jpg'),quality:65,timeout:60000});}catch(e){}};
@@ -64,7 +64,7 @@ await tap('#menuBtn');await tap('#mSet');const ss=[];for(const k of ['ton','gfx'
 ok(tag+': Einstellungen 4 Reiter (Ton, Grafik, Oberfläche, Offline)',ss.every(x=>!/undefined/.test(x)),ss.join(' '));
 await tap('#dialog [data-atab=ui]');ok(tag+': Oberfläche: Kulturstil, Hinweise, Rat',await p.evaluate(()=>!!document.getElementById('uiTheme')&&!!document.getElementById('uiHints')&&document.querySelectorAll('#uiRat [data-ratm]').length>=3));
 await tap('#dialog [data-atab=ton]');ok(tag+': Berater-Stimmen unter Ton',await p.evaluate(()=>document.querySelectorAll('#aRv [data-rv]').length===3));await shot('set');await closeX();
-await tap('#menuBtn');await tap('#mTut');ok(tag+': Einführung startet',await p.evaluate(()=>!document.getElementById('tut').hidden));await p.evaluate(()=>{document.getElementById('tut').hidden=true;});
+ok(tag+': keine geführte Einführung mehr',await p.evaluate(()=>!document.getElementById('tut')&&!document.getElementById('mTut')&&typeof maybeTutorial==='undefined'));
 await tap('#menuBtn');await tap('#mNew');d=await dlg();ok(tag+': Neues Spiel fragt nach',/Neues Spiel\?/.test(d.h2));await closeX();
 // Abkürzungen
 await tap('#goldStat');d=await dlg();ok(tag+': Gold → Wirtschaft',d.h2.startsWith('Wirtschaft'));await closeX();

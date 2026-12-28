@@ -28,7 +28,7 @@ const shot=async(n)=>{try{await p.evaluate(()=>{const c=capitalOf(S.player);if(c
 const st=await p.evaluate(async(mode)=>{const w=ms=>new Promise(z=>setTimeout(z,ms));const t=performance.now();
   if(mode.startsWith('w')){const[we,f]=mode.slice(1).split(':');const W=await loadWorlds();const S0=S;startWorld(+we,f);for(let k=0;k<240&&(S===S0||ep()!==+we);k++)await w(500);if(S===S0)return{err:'Welt nicht gestartet'};}
   else{newGame(mode);loadGame(S);}
-  for(let k=0;k<20;k++){if(!__cm())break;await w(400);}try{$('#tut').hidden=true;}catch(e){}
+  for(let k=0;k<20;k++){if(!__cm())break;await w(400);}try{0;}catch(e){}
   for(let k=0;k<60&&!KIT[ep()];k++)await w(250);return{ms:Math.round(performance.now()-t),chk:__chk()};},MODE);
 R.start=st;console.log('start',JSON.stringify(st).slice(0,300));await shot('e'+(st.chk?st.chk.ep:'x')+'_start');
 const runTurn=async()=>p.evaluate(async()=>{const w=ms=>new Promise(z=>setTimeout(z,ms));const t0=S.turn,tt=performance.now();window.__clicks=[];

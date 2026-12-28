@@ -11,7 +11,7 @@ async function run(b,name,vp){
   await p.goto(`http://localhost:${PORT}/imperium.html`,{timeout:300000});await p.waitForFunction(()=>document.getElementById('loading').hidden,null,{timeout:300000});
   const w=ms=>p.waitForTimeout(ms);
   // Spiel, Heer und Ziele suchen
-  const setup=await p.evaluate(()=>{window.showEvent=(E,c,n)=>{try{E.opts[0].fx(S.player,c);}catch(e){}n&&n();};window.picMsg=()=>{};newGame('rom');loadGame(S);closeModal();try{$('#tut').hidden=true;}catch(e){}
+  const setup=await p.evaluate(()=>{window.showEvent=(E,c,n)=>{try{E.opts[0].fx(S.player,c);}catch(e){}n&&n();};window.picMsg=()=>{};newGame('rom');loadGame(S);closeModal();try{0;}catch(e){}
     const A=S.armies.filter(a=>a.f===S.player&&a.mp>0);let pick=null;
     for(const a of A){const Rm=reachMap(a);let mv=null,mg=null,atk=null,far=null;for(const[n,l]of Rm){if(n===a.p||!isKnown(n))continue;if(l.t===0&&l.own&&pathTo(Rm,n).every(k=>!isNeutralFor(a.f,k))){if(!armiesAt(n).some(x=>x.f===a.f))mv=mv??n;else mg=mg??n;}if(l.t===0&&!l.own&&S.prov[n].owner==='frei')atk=atk??n;}
       if(mv==null&&mg!=null){mv=mg;}if(mv!=null){pick={a:a.id,mv,atk,p0:a.p,mp0:a.mp,merge:mv===mg,n0:S.armies.length};break;}}

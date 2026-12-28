@@ -12,7 +12,7 @@ await p.route(/fonts\.g/,r=>r.abort());await p.route(/\.html$/,r=>r.fulfill({bod
 await p.goto(`http://localhost:${PORT}/imperium.html`,{timeout:300000});await p.waitForFunction(()=>document.getElementById('loading').hidden,null,{timeout:300000});
 await p.waitForFunction(()=>!document.querySelector('#loading[data-gate]'),null,{timeout:120000}).catch(()=>{});
 const w=ms=>p.waitForTimeout(ms);
-await p.evaluate(()=>{newGame('rom');loadGame(S);window.picMsg=()=>{};try{closeModal();}catch(e){}try{document.getElementById('tut').hidden=true;}catch(e){}
+await p.evaluate(()=>{newGame('rom');loadGame(S);window.picMsg=()=>{};try{closeModal();}catch(e){}try{0;}catch(e){}
   const me=S.player;S.fac[me].gold=9000;S.turn=30;
   // zwei Handelspartner, ein Lieferauftrag als Angebot
   const rv=rivals(me).filter(x=>alive(x)&&x!=='horde').slice(0,2);for(const x of rv){const d=dip(me,x);d.trade=true;d.st=d.st==='war'?'peace':d.st;}

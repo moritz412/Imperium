@@ -8,7 +8,7 @@ await p.route(/cdnjs/,r=>r.fulfill({body:fs.readFileSync(__dirname+'/node_module
 await p.goto('http://localhost:'+(process.env.PORT||8772)+'/imperium.html',{timeout:300000});await p.waitForFunction(()=>document.getElementById('loading').hidden,null,{timeout:300000});
 const r=await p.evaluate(async()=>{const w=ms=>new Promise(z=>setTimeout(z,ms));const d=document.createElement('div');d.style.cssText='position:fixed;left:0;top:0;width:50px;height:50px';document.body.appendChild(d);
   d.style.backgroundImage="url('img/sc_hannibal_x1.webp')";void d.offsetWidth;await w(1500);const a=getComputedStyle(d).backgroundImage.slice(0,30);
-  try{closeModal();}catch(e){}startScenario('caesar');try{storyRound();}catch(e){}await w(900);try{$('#tut').hidden=true;runEvents(()=>refresh());}catch(e){}await w(6000);
+  try{closeModal();}catch(e){}startScenario('caesar');try{storyRound();}catch(e){}await w(900);try{0;runEvents(()=>refresh());}catch(e){}await w(6000);
   const c=document.querySelector('.cine .ctit');if(c)c.click();await w(8000);return{direkt:a,cine:!!document.querySelector('.cine')};});
 console.log(JSON.stringify(r));console.log('Anfragen _x1:',JSON.stringify(reqs));
 await b.close();})();

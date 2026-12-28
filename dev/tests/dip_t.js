@@ -7,7 +7,7 @@ p.on('pageerror',e=>{errs.push(e.message);console.log('PAGEERR',e.message);});p.
 await p.route(/cdnjs/,r=>r.fulfill({body:fs.readFileSync(__dirname+'/node_modules/three/build/three.min.js'),contentType:'application/javascript'}));await p.route(/fonts\.g/,r=>r.abort());
 await p.route(/\.html$/,r=>r.fulfill({body:fs.readFileSync(FILE),contentType:'text/html; charset=utf-8'}));
 await p.goto('http://localhost:8793/imperium.html',{waitUntil:'domcontentloaded',timeout:400000});await p.waitForFunction(()=>document.getElementById('loading').hidden,null,{timeout:400000});
-await p.evaluate(()=>{newGame('rom');loadGame(S);});await p.waitForTimeout(2500);await p.evaluate(()=>{closeModal();document.getElementById('tut').hidden=true;});
+await p.evaluate(()=>{newGame('rom');loadGame(S);});await p.waitForTimeout(2500);await p.evaluate(()=>{closeModal();0;});
 const ok=(n,c,i='')=>console.log((c?'PASS ':'FAIL ')+n+(i?'  '+i:''));
 // 1 Bildung gegen ein großes KI-Reich
 let r=await p.evaluate(()=>{const me=S.player;for(const f of PLAYABLE)if(alive(f)&&f!==me)S.fac[f].met=Object.fromEntries(PLAYABLE.map(x=>[x,1]));S.fac[me].met=Object.fromEntries(PLAYABLE.map(x=>[x,1]));
