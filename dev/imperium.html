@@ -20881,7 +20881,8 @@ const STANCES={
 function stanceDef(a){return!a?1:a.st==='sammeln'?1-SAMMEL.schwach:a.st==='fest'?1.25:a.st==='hinter'?1.3:a.st==='gewalt'?0.85:1;}
 /* ===== Haltung „Sammeln“ (28.12., Wunsch Moritz): Das Heer bleibt im eigenen Land stehen, füllt deutlich schneller auf und zieht Mannschaften aus den eigenen Nachbarprovinzen heran, ist dafür verwundbarer.
    Schalter SAMMEL_AN (Spieler), SAMMEL_KI (Computerreiche). „Befestigt/Lagern“ (fest) bleibt: Abwehr statt Zulauf. Vollzählige Heere beenden die Haltung von selbst. ===== */
-const SAMMEL_AN=true,SAMMEL_KI=false,SAMMEL={grund:0.08,je:0.03,max:4,schwach:0.25,kiAb:0.65};
+let SAMMEL_KI=false;
+const SAMMEL_AN=true,SAMMEL={grund:0.08,je:0.03,max:4,schwach:0.25,kiAb:0.65};
 STANCES.sammeln={n:'Sammeln',ico:'⊕',d:'Füllt deutlich schneller auf: je Runde +8 %, dazu +3 % je eigener Nachbarprovinz (höchstens vier). Verteidigung −25 %.'};
 function sammelNachbarn(a){return[...ADJ[a.p]].filter(n=>!isSeaLink(a.p,n)&&S.prov[n].owner===a.f&&!siegeAt(n)&&!armiesAt(n).some(x=>x.f!==a.f&&atWar(a.f,x.f))).length;}
 function sammelPlus(a){return a.st==='sammeln'?SAMMEL.grund+SAMMEL.je*Math.min(SAMMEL.max,sammelNachbarn(a)):0;}
