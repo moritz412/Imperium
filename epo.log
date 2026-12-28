@@ -1,0 +1,39 @@
+PASS Frisch gebaut: volle Kraft
+PASS Veraltet: 8 Runden voll, dann stufenweise bis 60 %  1 1 1 1 1 1 1 1 0.9 0.9 0.9 0.8 0.8 0.8 0.7 0.7 0.7 0.6 0.6 0.6 0.6 0.6 0.6 0.6
+PASS Zwei Meldungen, nicht mehr  ["Eine neue Zeit: Die Viertel in Roma sind veraltet. 8 Runden wirken sie noch voll.","Roma: Veraltet und immer schwächer: Fernhandel, Güter, Wissen. Erneuern bringt die Kraft zurück."]
+PASS Mangel und Alter zusammen nie unter 50 %  0.5
+PASS Erneuern bringt volle Kraft  [true,2,335,5,""]
+INFO Erneuern dreier Viertel: Gold, Runden, Steuern je Runde [785,11,69]
+PASS Alter Spielstand lädt, Frist beginnt neu
+PASS Je Epoche drei zur Wahl  amphitheater/aquaedukt/zeughaus | klosterschule/pfalz/muenze | dom/universitaet/zunfthalle | boerse/werft/arsenal | fabrik/kriegsschule/museum
+PASS Vorschau, Bau, Abbruch  [true,360,5,"Geist II","Ordnung +1,5, Ordnung der Nebenorte +0,5","−2 Gold je Runde"]
+PASS Viertel II ist Voraussetzung  Braucht Markt II oder Handwerk II
+PASS Eines je Provinz und Epoche, wirkt nach dem Bau  ["Diese Provinz hat schon gewählt","Diese Provinz hat schon gewählt",[1.65,3.15]]
+PASS Jede Art nur einmal im Reich  ["Steht schon in Roma",true]
+PASS Nebenort: Ordnung ja, eigenes Wahrzeichen nein  [true,"Nur in der Provinzhauptstadt"]
+PASS Frühere wirken schwächer, neue Epoche neue Wahl  [1,0.6,0.5,0.4,0.4]
+PASS Eigene Wirkungen: Mangelfrist, Anteil, Erneuern, Werkzeug, Erfahrung, Wachstum  [6,0.15,[335,250],2,150,11.5]
+PASS Speichern, Verlust, Szenario und Schalter
+INFO Aufstieg zu Stadt, Großstadt, Metropole je Epoche: Gold mit leerem Lager / mit Baustoffen ["210/120 252/144 405/180 513/228 594/264","645/525 744/600 1073/713 1334/878 1812/1284","1380/1200 1596/1380 2190/1650 2724/2040 3690/2898"]
+PASS Bedarf: höchstens zwei je Stufe, nur vorhandene Waren, Hinweise vollständig  []
+INFO Epoche 0 fern: Straße oder Hafen + Ein Handelspartner und freie Wege; volk: Straße oder Hafen + Genug Nahrung | gueter: Rohstoffe + Werkzeug; waffen: Rohstoffe + Werkzeug | fuss: Genug Nahrung + Waffen; reit: Genug Nahrung + Pferde | glaube: Schreibstoff; wissen: Schreibstoff
+INFO Epoche 1 fern: Salz + Ein Handelspartner und freie Wege; volk: Wein, Bier oder Met + Genug Nahrung | gueter: Rohstoffe + Werkzeug; waffen: Rohstoffe + Werkzeug | fuss: Genug Nahrung + Waffen; reit: Genug Nahrung + Pferde | glaube: Honig und Wachs; wissen: Schreibstoff
+INFO Epoche 2 fern: Salz + Ein Handelspartner und freie Wege; volk: Wein, Bier oder Met + Genug Nahrung | gueter: Rohstoffe + Werkzeug; waffen: Rohstoffe + Metall | fuss: Genug Nahrung + Waffen; reit: Genug Nahrung + Pferde | glaube: Glas oder Weihrauch; wissen: Schreibstoff
+INFO Epoche 3 fern: Kolonialwaren + Ein Handelspartner und freie Wege; volk: Wein, Bier oder Met + Genug Nahrung | gueter: Wolle + Werkzeug; waffen: Metall + Schießpulver | fuss: Genug Nahrung + Schießpulver; reit: Genug Nahrung + Pferde | glaube: Glas oder Weihrauch; wissen: Papier
+INFO Epoche 4 fern: Kolonialwaren + Ein Handelspartner und freie Wege; volk: Kolonialwaren + Genug Nahrung | gueter: Kohle + Werkzeug; waffen: Kohle + Eisen oder Metall | fuss: Tuch für Uniformen + Schießpulver; reit: Tuch für Uniformen + Pferde | glaube: Glas oder Weihrauch; wissen: Papier
+PASS Handelspartner liefern den Viertelbedarf  [3.7,2.5]
+PASS Wachstum: ohne Handwerk langsam, mit Handwerk schneller, Schalter AUS wie bisher  {"ohne":[14,0.33],"mit":[23.8,0.8],"aus":[0,0.33]}
+PASS Wahl passt bei 1194×834: sechs gleiche Kacheln, drei Karten  {"k":6,"br":1,"ho":1,"c":3,"u":[],"r":true,"em":0,"txt":"Was wird das Wahrzeichen von Roma? Steht schon: Amphitheater (60 %) Klosterschule Braucht Geist II Bringt Forschung +3, Ordnung +0,5 Belastet −2,1 Gold je Runde Errichten · 535 Gold · 6 Runden Pfalz Braucht Heer II fehlt Bringt Ordnung der Nebenorte +1, Garnison +10 % Belastet −2,6 Gold je Runde 535 Gold · 6 Runden Münze Braucht Markt II oder Handwerk II Bringt Nebenorte liefern 10 % mehr, Steuern","ka":"Markt Fernhandel noch 6 Runden voll | Handwerk Güter | Heer Fußvolk veraltet, 70 % | Geist Wissen | Festung 0 von 3 Werken | Wahrzeichen Amphitheater neue Wahl"}
+PASS Wahl passt bei 1180×820: sechs gleiche Kacheln, drei Karten  {"k":6,"br":1,"ho":1,"c":3,"u":[],"r":true,"em":0,"txt":"Was wird das Wahrzeichen von Roma? Steht schon: Amphitheater (60 %) Klosterschule Braucht Geist II Bringt Forschung +3, Ordnung +0,5 Belastet −2,1 Gold je Runde Errichten · 535 Gold · 6 Runden Pfalz Braucht Heer II fehlt Bringt Ordnung der Nebenorte +1, Garnison +10 % Belastet −2,6 Gold je Runde 535 Gold · 6 Runden Münze Braucht Markt II oder Handwerk II Bringt Nebenorte liefern 10 % mehr, Steuern","ka":"Markt Fernhandel noch 6 Runden voll | Handwerk Güter | Heer Fußvolk veraltet, 70 % | Geist Wissen | Festung 0 von 3 Werken | Wahrzeichen Amphitheater neue Wahl"}
+PASS Wahl Epoche 0 passt  Was wird das Wahrzeichen von Roma? Amphitheater Braucht Geist II Bringt Ordnung +1,5, Ordnung der Nebenorte +0,5 Belastet −2 Gold je Runde Errichten · 360 Gold · 5 Runden Aquädukt Braucht Markt II oder Handwerk II Bringt Wachstum +1,5 je Runde Belastet −1,5 Gold je Runde Errichten · 360 Gold · 5 Runden Zeughaus Braucht Heer II fehlt Bringt Ausheben 8 % billiger, Garnison +15 % Belastet −1,5 Gold j
+PASS Wahl Epoche 2 passt  Was wird das Wahrzeichen von Roma? Steht schon: Amphitheater (50 %), Pfalz (60 %) Dom Braucht Geist II Bringt Ordnung +2,5, Ordnung der Nebenorte +0,5 Belastet −3,3 Gold je Runde Errichten · 740 Gold · 7 Runden Universität Braucht Geist II oder Markt II Bringt Forschung +5 Belastet Ordnung −0,6 Errichten · 740 Gold · 7 Runden Zunfthalle Braucht Handwerk II oder Markt II Bringt Mangel schadet 3 Run
+PASS Wahl Epoche 3 passt  Was wird das Wahrzeichen von Roma? Steht schon: Amphitheater (40 %), Pfalz (50 %) Börse Braucht Markt II Bringt Nebenorte liefern 15 % mehr, +3,5 Gold je Runde Belastet Ordnung −0,6 Errichten · 980 Gold · 7 Runden Werft Braucht Handwerk II oder Markt II Bringt Steuern +5 %, Garnison +10 % Belastet Ordnung −0,4 Errichten · 980 Gold · 7 Runden Arsenal Braucht Heer II oder Handwerk II Bringt Ausheben
+PASS Wahl Epoche 4 passt  Was wird das Wahrzeichen von Roma? Steht schon: Amphitheater (40 %), Pfalz (40 %) Fabrik Braucht Handwerk II Bringt Werkzeug +2 je Runde, Steuern +5 % Belastet Ordnung −0,8 Errichten · 1230 Gold · 6 Runden Kriegsschule Braucht Heer II fehlt Bringt Neue Truppen mit 150 Erfahrung, Ausheben 5 % billiger Belastet −3,6 Gold je Runde 1230 Gold · 6 Runden Museum Braucht Geist II oder Markt II Bringt Älte
+PASS Antippen errichtet  Wahrzeichen: Klosterschule Im Bau, noch 6 Runden Bringt Forschung +3, Ordnung +0,5 Belastet −2,1 Gold je Runde Steht Amphitheater (60 %) Bau abbrechen
+PASS Fertiges Wahrzeichen und früheres  Wahrzeichen: Klosterschule Die nächste Epoche bringt eine neue Wahl. Wirkt voll Bringt Forschung +3, Ordnung +0,5 Belastet −2,1 Gold je Runde Früher Amphitheater (60 %)
+PASS Veraltet ist auf der Stadtseite sichtbar  Markt Fernhandel noch 6 Runden voll | Handwerk Güter | Heer Fußvolk veraltet, 70 % | Geist Wissen | Festung 0 von 3 Werken | Wahrzeichen Klosterschule 2 stehen
+PASS Handwerk: Karten laufen nicht über  Handwerk: Güter II Ausbau auf III Braucht Rohstoffe, Werkzeug Bringt Steuern des Ortes +10 % · Ordnung +0,5 · Versorgung 70 % Belastet −1,1 Gold je Runde Ausbauen · 295 Gold · 3 Runden Umwidmen zu Waffen Braucht Rohstoffe, Werkzeug Bringt Steuern des Ortes +4 % · Garnison +16 % · Ausheben 12 % billiger Belastet −1,1 Gold je Runde · 3 Runden ohne Wirkung Umwidmen · 345 Gold · 3 Runden
+PASS Stundenglas weist selten hin, nur wenn bezahlbar  {"da":[true,true,"Roma kann ein Wahrzeichen wählen","Viertel in Roma sind veraltet"],"erst":"wahrz","dann":"veralt","ruhe":null,"ruhe5":null,"arm":0,"auf":"wz"}
+PASS Keine Fehler  []
+30/30
+ENDE 0 nach 234 s
