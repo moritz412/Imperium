@@ -1,0 +1,22 @@
+REICH rom WELT 0 Runden 150 Fenster je Runde 2.21 höchstens 31 Runden ohne 18 Wörter im Mittel 34
+VERLAUF 1 2 1 1 0 3 4 1 1 3 4 1 2 0 1 2 1 3 2 0 3 2 1 0 1 1 4 2 1 1 2 0 3 1 2 1 0 0 0 0 2 13 4 4 3 3 1 0 2 2 3 3 1 5 4 0 3 0 1 1 1 1 1 1 1 1 3 3 2 2 1 1 1 0 2 1 3 1 2 1 1 3 1 3 0 1 9 1 1 3 1 3 6 2 3 2 5 2 1 1 2 1 2 1 1 9 3 4 1 1 6 1 2 4 1 1 4 4 0 2 4 0 0 6 31 1 1 6 1 1 1 2 1 3 2 1 1 6 1 6 1 1 2 1 2 3 3 0 1 1
+ARTEN Eine Gesandtschaft 45 | Eroberung 36 | Ereignis 32 | Erzfeind 18 | Meldung · Verlust 17 | #.# Gold · # Runden 14 | Herrscherhaus 13 | Historisches Ereignis 13 | Mission oder Zwang 13 | Hauptstadt 13 | Folge deiner Entscheidung 11 | Zwischen den Religionen 8 | Heer 7 | Ist vorbereitet. 6 | Völkerwanderung · Wanderzug 5 | Krise der Epoche 4 | Weltgeschehen · Hungersnot 3 | Krise der Epoche, Nachspiel 3 | Belagerungen #, Abwehren # 3 | Epochenwechsel · Entscheidung 3 | Epochenwechsel · Reform 3 | Angriff durch Franken 3 | Folge deiner Tat 2 | Saguntum, Roma und Reate: je # Mann mehr 2 | Kimbern und Teutonen 2
+RUNDE 6 Gnaeus besteigt den Thron > Ein fähiger Feldherr > Eine Gesandtschaft
+RUNDE 7 Ein Entsatzheer greift deine Belagerer an > Niederlage bei Asculum > Ein Mann in Ketten > Eine Gesandtschaft
+RUNDE 10 Olympische Spiele > Der Keltensturm > Der Keltensturm
+RUNDE 11 Kimbern und Teutonen > Ein Heer bekommt einen Namen > Zwei Pläne für einen Kanal > Capua ist gefallen
+RUNDE 17 Kimbern und Teutonen > Eine Liste mit Namen > Eine Gesandtschaft
+RUNDE 20 Plünderer > Eine Gesandtschaft > Eine Gesandtschaft
+RUNDE 26 Publius besteigt den Thron > Der Glaube in Ilerkavonen > Wer regiert für Publius? > Dertosa ist gefallen
+RUNDE 31 Der Glaube in Cosetaner > Eine Gesandtschaft > Tarraco ist gefallen
+SPITZE 117 [["Was soll diese Zeit bringen?","Handel +5 %, dauerhaft",1],["Safawiden","Erzfeind",1],["Womit wird man sich an dich erinnern?","Hofbaumeister",1],["Eine Gesandtschaft","",1],["Was soll von dir bleiben?","3.600 Gold · 6 Runden",1],["Wo soll das Werk entstehen?","Hauptstadt",1],["Was soll von dir bleiben?","3.600 Gold · 6 Runden",1],["Wo soll das Werk entstehen?","Hauptstadt",1],["Was soll von dir bleiben?","3.600 Gold · 6 Runden",1],["Wo soll das Werk entstehen?","Hauptstadt",1],["Was soll von dir bleiben?","3.600 Gold · 6 Runden",1],["Wo soll das Werk entstehen?","Hauptstadt",1],["Was soll von dir bleiben?","3.600 Gold · 6 Runden",1],["Wo soll das Werk entstehen?","Hauptstadt",1],["Was soll von dir bleiben?","3.600 Gold · 6 Runden",1],["Wo soll das Werk entstehen?","Hauptstadt",1],["Was soll von dir bleiben?","3.600 Gold · 6 Runden",1],["Wo soll das Werk entstehen?","Hauptstadt",1],["Was soll von dir bleiben?","3.600 Gold · 6 Runden",1],["Wo soll das Werk entstehen?","Hauptstadt",1],["Was soll von dir bleiben?","3.600 Gold · 6 Runden",1],["Wo soll das Werk entstehen?","Hauptstadt",1],["Was soll von dir bleiben?","3.600 Gold · 6 Runden",1],["Wo soll das Werk entstehen?","Hauptstadt",1],["Was soll von dir bleiben?","3.600 Gold · 6 Runden",1],["Wo soll das Werk entstehen?","Hauptstadt",1],["Was soll von dir bleiben?","3.600 Gold · 6 Runden",1],["Wo soll das Werk entstehen?","Hauptstadt",1],["Was soll von dir bleiben?","3.600 Gold · 6 Runden",1],["Wo soll das Werk entstehen?","Hauptstadt",1],["Was soll von dir bleiben?","3.600 Gold · 6 Runden",1]]
+PERSONENFENSTER 0
+STAND {"r":25,"prov":6,"gold":102,"ordnung":8.08,"personen":0,"pe":0}
+STAND {"r":49,"prov":15,"gold":209,"ordnung":6.19,"personen":0,"pe":0}
+STAND {"r":69,"prov":22,"gold":3111,"ordnung":7.66,"personen":0,"pe":0}
+STAND {"r":93,"prov":24,"gold":1278,"ordnung":10.56,"personen":0,"pe":0}
+STAND {"r":118,"prov":23,"gold":8579,"ordnung":7.93,"personen":0,"pe":0}
+STAND {"r":143,"prov":24,"gold":7649,"ordnung":3.2,"personen":0,"pe":0}
+ENDE {"r":143,"prov":24,"gold":7649,"ordnung":3.2,"personen":0,"pe":0} MITTEL Ordnung 6.80 Gold 2191 Provinzen 17.7
+FEHLER []
+ENDE 0 nach 328 s

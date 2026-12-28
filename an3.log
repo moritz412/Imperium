@@ -1,0 +1,22 @@
+REICH rom WELT 0 Runden 150 Fenster je Runde 1.52 höchstens 10 Runden ohne 33 Wörter im Mittel 32
+VERLAUF 1 4 2 0 0 1 2 1 0 3 1 2 2 0 0 1 2 3 0 0 3 1 1 1 4 1 1 1 1 0 0 0 0 1 0 2 2 0 10 1 2 0 1 3 1 0 1 2 2 1 1 1 1 3 1 2 4 1 1 0 0 0 1 1 0 0 2 0 1 1 1 2 1 1 0 1 0 10 1 0 1 2 2 2 1 1 1 6 5 3 2 3 2 4 3 1 1 1 4 1 0 2 1 3 0 1 0 0 1 1 1 0 1 1 2 0 1 8 2 0 6 1 1 1 0 2 1 1 5 1 1 0 2 1 3 1 1 1 1 1 4 4 1 2 3 1 1 2 1 1
+ARTEN Eine Gesandtschaft 34 | Ereignis 32 | Erzfeind 15 | Herrscherhaus 11 | Historisches Ereignis 10 | Eroberung 9 | Zwischen den Religionen 7 | Ist vorbereitet. 6 | Völkerwanderung · Wanderzug 6 | Angriff durch Aragón 5 | Krise der Epoche 4 | Weltgeschehen · Hungersnot 4 | Angriff +# %, dauerhaft 3 | Krise der Epoche, Nachspiel 3 | Heer 3 | Folge deiner Entscheidung 3 | Belagerungen #, Abwehren # 3 | Epochenwechsel · Entscheidung 3 | Epochenwechsel · Reform 3 | Mann, dazu ein Ausfall der Garnison 3 | gefallen von # 3 | Glaube 3 | Spoletium, Reate und Roma: je # Mann meh 2 | Kimbern und Teutonen 2 | Krise der Epoche, Ausbruch 2
+RUNDE 2 Die Samnitenkriege > Olbia ist gefallen > Alalia ist gefallen > Spoletium ist gefallen
+RUNDE 10 Olympische Spiele > Der Keltensturm > Der Keltensturm
+RUNDE 18 Söldner > Der Keltensturm > Eine Gesandtschaft
+RUNDE 21 Karthago > Ein fähiger Feldherr > Der Keltensturm: „Wächter der Grenze“
+RUNDE 25 Ein Heer bekommt einen Namen > Der Herrscher erkrankt > Eine Gesandtschaft > Caralis ist gefallen
+RUNDE 39 Völkerwanderung > Christentum erfasst dein Reich > Die Zeit der Gesetzgeber > Die Grenzen brennen > Eine Reform für Rom > Der Sturm der Hunnen > Vom Stadtstaat zur Herrin Italiens > Die Völker am Grenzfluss > Die Völker am Grenzfluss > Die Völker am Grenzfluss
+RUNDE 44 Die Hunnen kommen > Hungersnot in Tyrrhenische Inseln > Eine Gesandtschaft
+RUNDE 54 Ein Entsatzheer greift deine Belagerer an > Niederlage bei Karthago > Die Vandalen bitten um Land
+SPITZE 39 [["Völkerwanderung","Es drohen wandernde Völker, Föderaten un",99],["Christentum erfasst dein Reich","Epochenwechsel · Glaube",81],["Die Zeit der Gesetzgeber","Belagerungen 0, Abwehren 0",64],["Die Grenzen brennen","Epochenwechsel · Entscheidung",87],["Eine Reform für Rom","Epochenwechsel · Reform",49],["Der Sturm der Hunnen","",44],["Vom Stadtstaat zur Herrin Italiens","Geschichte · Deine Geschichte beginnt🔊 ",141],["Die Völker am Grenzfluss","Reate, Roma und Asculum: je 6 Mann mehr ",150],["Die Völker am Grenzfluss","Ist vorbereitet.",118],["Die Völker am Grenzfluss","Ist vorbereitet.",72]]
+PERSONENFENSTER 7
+STAND {"r":26,"prov":7,"gold":63,"ordnung":9.33,"personen":6,"pe":2}
+STAND {"r":51,"prov":7,"gold":78,"ordnung":12.33,"personen":3,"pe":5}
+STAND {"r":76,"prov":7,"gold":0,"ordnung":10.84,"personen":5,"pe":7}
+STAND {"r":100,"prov":7,"gold":308,"ordnung":5.24,"personen":5,"pe":10}
+STAND {"r":125,"prov":8,"gold":298,"ordnung":14.33,"personen":5,"pe":12}
+STAND {"r":145,"prov":9,"gold":394,"ordnung":6.61,"personen":6,"pe":14}
+ENDE {"r":145,"prov":9,"gold":394,"ordnung":6.61,"personen":6,"pe":14} MITTEL Ordnung 9.55 Gold 214 Provinzen 7.1
+FEHLER []
+ENDE 0 nach 299 s

@@ -1,0 +1,22 @@
+REICH rom WELT 0 Runden 150 Fenster je Runde 1.67 höchstens 13 Runden ohne 25 Wörter im Mittel 14
+VERLAUF 1 2 2 2 1 4 2 1 0 3 4 2 1 2 4 1 2 4 1 1 0 3 0 0 2 1 1 3 0 0 0 0 1 1 2 2 0 0 0 1 13 1 2 1 3 2 0 3 1 2 0 2 1 4 0 4 1 1 3 1 0 1 1 1 1 2 1 1 1 4 1 0 0 1 3 2 0 0 7 2 1 1 1 8 1 1 1 5 1 2 1 1 1 0 1 1 1 1 1 1 0 2 2 3 0 0 3 1 1 4 1 2 1 4 1 1 1 1 1 1 1 1 2 1 1 3 3 3 1 0 7 2 1 0 6 3 1 3 1 2 1 1 1 3 1 4 2 1 2 1
+ARTEN Eine Gesandtschaft 37 | Ereignis 27 | Eroberung 16 | Erzfeind 14 | Herrscherhaus 10 | Historisches Ereignis 10 | Meldung · Verlust 7 | Zwischen den Religionen 7 | Angriff durch Langobarden 7 | Mission oder Zwang 6 | Völkerwanderung · Wanderzug 6 | Heer 4 | Krise der Epoche 4 | Krise der Epoche, Nachspiel 3 | Belagerungen #, Abwehren # 3 | Epochenwechsel · Entscheidung 3 | Epochenwechsel · Reform 3 | Glaube 3 | # Gold, # Runden. Du entscheidest am En 3 | Wie soll es enden? 3 | Es ist gelungen 3 | Angriff durch Fatimiden 3 | Angriff durch Asturien-León 3 | Angriff durch Tunis 3 | Folge deiner Tat 2
+RUNDE 6 Ein Entsatzheer greift deine Belagerer an > Niederlage bei Asculum > Ein Denker > Eine Gesandtschaft
+RUNDE 10 Olympische Spiele > Der Keltensturm > Der Keltensturm
+RUNDE 11 Kimbern und Teutonen > Ein Heer bekommt einen Namen > Der Glaube in Edetaner > Saguntum ist gefallen
+RUNDE 15 Karthago > Reate ist gefallen > Alte Schriften > Die Gläubiger
+RUNDE 17 Kimbern und Teutonen > Ein Denker > Eine Gesandtschaft > Eine Gesandtschaft
+RUNDE 21 Der Glaube in Ilerkavonen > Eine Gesandtschaft > Dertosa ist gefallen
+RUNDE 27 Sextus besteigt den Thron > Der Keltensturm: „Wächter der Grenze“ > Eine Gesandtschaft
+RUNDE 40 Völkerwanderung > Christentum erfasst dein Reich > Die Zeit der Gesetzgeber > Die Grenzen brennen > Eine Reform für Rom > Was soll diese Zeit bringen? > Der Sturm der Hunnen > Ein Heer bekommt einen Namen > Vom Stadtstaat zur Herrin Italiens > Osthispanien sagt sich los > Die Völker am Grenzfluss > Die Völker am Grenzfluss > Eine Gesandtschaft
+SPITZE 40 [["Völkerwanderung","Es drohen wandernde Völker, Föderaten un",1],["Christentum erfasst dein Reich","Epochenwechsel · Glaube",1],["Die Zeit der Gesetzgeber","Belagerungen 0, Abwehren 0",1],["Die Grenzen brennen","Epochenwechsel · Entscheidung",1],["Eine Reform für Rom","Epochenwechsel · Reform",1],["Was soll diese Zeit bringen?","Angriff +3 %, dauerhaft",1],["Der Sturm der Hunnen","",1],["Ein Heer bekommt einen Namen","Heer",1],["Vom Stadtstaat zur Herrin Italiens","Geschichte · Deine Geschichte beginnt🔊 ",1],["Osthispanien sagt sich los","Zeitenwende",1],["Die Völker am Grenzfluss","Mastia und Roma: je 6 Mann mehr Garnison",1],["Die Völker am Grenzfluss","Mastia und Roma: je 6 Mann mehr Garnison",1],["Eine Gesandtschaft","",1]]
+PERSONENFENSTER 6
+STAND {"r":25,"prov":5,"gold":88,"ordnung":3.4,"personen":6,"pe":2}
+STAND {"r":50,"prov":6,"gold":29,"ordnung":9.02,"personen":3,"pe":5}
+STAND {"r":75,"prov":7,"gold":389,"ordnung":8.69,"personen":5,"pe":7}
+STAND {"r":92,"prov":9,"gold":453,"ordnung":14.11,"personen":5,"pe":9}
+STAND {"r":111,"prov":10,"gold":857,"ordnung":11.78,"personen":5,"pe":11}
+STAND {"r":131,"prov":8,"gold":556,"ordnung":3.39,"personen":5,"pe":13}
+ENDE {"r":131,"prov":8,"gold":556,"ordnung":3.39,"personen":5,"pe":13} MITTEL Ordnung 6.90 Gold 260 Provinzen 7.0
+FEHLER []
+ENDE 0 nach 341 s

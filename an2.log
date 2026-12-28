@@ -1,0 +1,22 @@
+REICH rom WELT 0 Runden 150 Fenster je Runde 1.57 höchstens 11 Runden ohne 32 Wörter im Mittel 22
+VERLAUF 1 2 2 1 1 0 0 0 0 1 3 1 3 1 2 3 1 1 0 2 3 0 2 2 1 1 1 1 1 1 2 0 2 0 4 1 0 1 3 3 1 1 0 11 3 1 1 2 3 2 3 3 5 4 0 2 1 2 2 2 0 0 1 2 0 0 0 2 2 8 1 0 1 1 2 1 1 2 2 1 2 1 2 1 2 2 1 0 8 5 1 0 2 2 0 3 1 2 1 1 0 4 0 2 1 2 5 1 3 2 1 1 1 2 0 1 1 2 1 0 1 0 3 0 0 1 0 6 2 1 1 4 1 1 0 1 1 1 4 0 2 1 0 1 2 1 1 2 1 0
+ARTEN Eine Gesandtschaft 33 | Ereignis 33 | Erzfeind 15 | Historisches Ereignis 10 | Eroberung 9 | Herrscherhaus 9 | Zwischen den Religionen 7 | Meldung · Verlust 6 | Völkerwanderung · Wanderzug 6 | Angriff durch Mauren 6 | Krise der Epoche 4 | Mission oder Zwang 4 | Angriff durch Samniten 3 | Heer 3 | Krise der Epoche, Nachspiel 3 | Epochenwechsel · Entscheidung 3 | Epochenwechsel · Reform 3 | Ist vorbereitet. 3 | # Gold, # Runden. Du entscheidest am En 3 | Angriff durch Tunis 3 | Ordnung +#,#, dauerhaft 2 | Reate und Roma: je # Mann mehr Garnison, 2 | Kimbern und Teutonen 2 | Krise der Epoche, Ausbruch 2 | Angriff durch Karthago 2
+RUNDE 10 Olympische Spiele > Der Keltensturm > Der Keltensturm
+RUNDE 11 Kimbern und Teutonen > Ein Heer bekommt einen Namen > Capua ist gefallen
+RUNDE 13 Caralis ist gefallen > Fieberseuche in Nordsardinien > Eine Gesandtschaft
+RUNDE 18 Stadtbrand > Der Keltensturm > Eine Gesandtschaft
+RUNDE 32 Karthago > Saguntum ist gefallen > Der Glaube in Contestaner > Mastia ist gefallen
+RUNDE 34 Mastia ist gefallen > Der Glaube in Oretaner > Castulo ist gefallen
+RUNDE 35 Über seinem Stand > Eine Gesandtschaft > Eine Gesandtschaft
+RUNDE 39 Völkerwanderung > Christentum erfasst dein Reich > Die Zeit der Gesetzgeber > Die Grenzen brennen > Eine Reform für Rom > Der Sturm der Hunnen > Vom Stadtstaat zur Herrin Italiens > Die Völker am Grenzfluss > Die Völker am Grenzfluss > Die Völker am Grenzfluss > Danegeld aus Lusitaner
+SPITZE 39 [["Völkerwanderung","Es drohen wandernde Völker, Föderaten un",87],["Christentum erfasst dein Reich","Epochenwechsel · Glaube",81],["Die Zeit der Gesetzgeber","Belagerungen 0, Abwehren 0",67],["Die Grenzen brennen","Epochenwechsel · Entscheidung",87],["Eine Reform für Rom","Epochenwechsel · Reform",49],["Der Sturm der Hunnen","",44],["Vom Stadtstaat zur Herrin Italiens","Geschichte · Deine Geschichte beginnt🔊 ",139],["Die Völker am Grenzfluss","Reate, Roma und Capua: je 6 Mann mehr Ga",154],["Die Völker am Grenzfluss","Reate, Roma und Capua: je 6 Mann mehr Ga",124],["Die Völker am Grenzfluss","Ist vorbereitet.",72],["Danegeld aus Lusitaner","",74]]
+PERSONENFENSTER 6
+STAND {"r":23,"prov":5,"gold":2,"ordnung":7.34,"personen":5,"pe":2}
+STAND {"r":46,"prov":7,"gold":80,"ordnung":8.1,"personen":3,"pe":5}
+STAND {"r":69,"prov":7,"gold":119,"ordnung":7.74,"personen":3,"pe":7}
+STAND {"r":90,"prov":7,"gold":115,"ordnung":11.36,"personen":5,"pe":9}
+STAND {"r":114,"prov":5,"gold":171,"ordnung":13.5,"personen":5,"pe":11}
+STAND {"r":136,"prov":4,"gold":87,"ordnung":7.98,"personen":5,"pe":13}
+ENDE {"r":136,"prov":4,"gold":87,"ordnung":7.98,"personen":5,"pe":13} MITTEL Ordnung 7.94 Gold 91 Provinzen 5.9
+FEHLER []
+ENDE 0 nach 267 s

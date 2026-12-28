@@ -1,0 +1,22 @@
+REICH rom WELT 0 Runden 150 Fenster je Runde 1.89 höchstens 12 Runden ohne 22 Wörter im Mittel 16
+VERLAUF 1 2 1 2 1 0 0 1 0 3 6 2 1 6 2 2 1 2 1 2 2 3 0 4 2 2 3 4 1 2 1 2 1 3 1 2 1 1 1 2 1 3 1 0 1 0 1 0 12 2 3 1 1 2 3 1 3 2 2 2 0 2 0 1 1 2 0 1 2 1 4 1 3 0 2 2 0 2 2 3 1 0 1 0 0 0 0 9 1 8 2 1 3 1 1 1 9 2 0 0 1 1 2 2 2 1 1 2 1 5 1 2 1 3 1 1 1 5 3 1 1 1 1 1 3 1 2 0 2 2 4 3 4 1 1 0 7 3 2 0 5 1 1 1 1 1 1 5 4 3
+ARTEN Eroberung 32 | Eine Gesandtschaft 26 | Ereignis 22 | Erzfeind 17 | Meldung · Verlust 14 | Mission oder Zwang 13 | Folge deiner Entscheidung 11 | Historisches Ereignis 10 | Angriff durch Königreich Frankreich 10 | Herrscherhaus 9 | Angriff durch Tarent 9 | Weltgeschehen · Hungersnot 8 | Zwischen den Religionen 6 | Völkerwanderung · Wanderzug 5 | Heer 4 | Krise der Epoche 4 | Ist vorbereitet. 4 | # Gold, # Runden. Du entscheidest am En 3 | Überfall in der Nacht 3 | Belagerungen #, Abwehren # 3 | Epochenwechsel · Entscheidung 3 | Epochenwechsel · Reform 3 | Mann, dazu ein Ausfall der Garnison 3 | Folge deiner Tat 2 | Reate, Roma und Asculum: je # Mann mehr  2
+RUNDE 10 Olympische Spiele > Der Keltensturm > Der Keltensturm
+RUNDE 11 Kimbern und Teutonen > Asculum ist gefallen > Ein Heer bekommt einen Namen > Der Glaube in Edetaner > Eine Gesandtschaft > Saguntum ist gefallen
+RUNDE 14 Caralis ist gefallen > Das Kind mit dem Siegelring > Der Glaube in Oretaner > Eine Gesandtschaft > Castulo ist gefallen > Capua ist gefallen
+RUNDE 22 Der Mann im Vorzimmer > Der Glaube in Westnumidien > Siga ist gefallen
+RUNDE 24 Der Söldnerkrieg > Der Glaube in Mittelmauretanien > Der Keltensturm > Iol ist gefallen
+RUNDE 27 Zwei Pläne für einen Kanal > Die Samnitenkriege > Spoletium ist gefallen
+RUNDE 28 Ein Heer bekommt einen Namen > Das zitierte Wort > Hungersnot in Süditalien > Ein Anschlag droht
+RUNDE 31 Ein Heer bekommt einen Namen > Der Glaube in Etrurien und Bojerland > Felsina ist gefallen
+SPITZE 39 [["Völkerwanderung","Es drohen wandernde Völker, Föderaten un",1],["Christentum erfasst dein Reich","Epochenwechsel · Glaube",1],["Die Zeit der Eroberer","Belagerungen 0, Abwehren 0",1],["Die Grenzen brennen","Epochenwechsel · Entscheidung",1],["Eine Reform für Rom","Epochenwechsel · Reform",1],["Der Sturm der Hunnen","",1],["Burgunder","Erzfeind",1],["Oben und unten am Wasser","Folge deiner Entscheidung",1],["Vom Stadtstaat zur Herrin Italiens","Geschichte · Deine Geschichte beginnt🔊 ",1],["Osthispanien sagt sich los","Zeitenwende",1],["Die Völker am Grenzfluss","Dertosa, Tarraco und Malaka: je 6 Mann m",1],["Die Völker am Grenzfluss","Dertosa, Tarraco und Malaka: je 6 Mann m",1]]
+PERSONENFENSTER 0
+STAND {"r":26,"prov":10,"gold":219,"ordnung":4.72,"personen":0,"pe":0}
+STAND {"r":41,"prov":13,"gold":117,"ordnung":2.12,"personen":0,"pe":0}
+STAND {"r":66,"prov":16,"gold":859,"ordnung":11.19,"personen":0,"pe":0}
+STAND {"r":89,"prov":22,"gold":1164,"ordnung":8.49,"personen":0,"pe":0}
+STAND {"r":105,"prov":19,"gold":2759,"ordnung":12.39,"personen":0,"pe":0}
+STAND {"r":128,"prov":17,"gold":1442,"ordnung":5.04,"personen":0,"pe":0}
+ENDE {"r":128,"prov":17,"gold":1442,"ordnung":5.04,"personen":0,"pe":0} MITTEL Ordnung 7.21 Gold 990 Provinzen 15.1
+FEHLER []
+ENDE 0 nach 302 s

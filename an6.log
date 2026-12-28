@@ -1,0 +1,22 @@
+REICH rom WELT 0 Runden 150 Fenster je Runde 1.61 höchstens 12 Runden ohne 28 Wörter im Mittel 58
+VERLAUF 1 2 1 1 1 0 1 1 0 1 3 1 4 1 1 2 1 1 1 3 1 1 1 2 1 2 0 0 2 1 2 0 3 3 2 3 2 0 1 2 0 0 1 2 1 1 0 12 5 1 0 1 1 3 1 4 1 6 1 1 0 2 1 2 1 0 0 2 1 3 0 3 1 1 1 4 1 2 0 0 1 1 1 1 0 1 1 0 0 9 3 3 1 2 1 1 1 2 0 1 2 1 0 2 1 1 1 6 1 3 1 2 1 3 0 1 3 3 0 1 1 4 0 1 1 1 0 1 1 2 1 2 0 7 2 1 1 2 4 0 1 4 0 3 1 3 1 7 1 3
+ARTEN Eine Gesandtschaft 41 | Ereignis 32 | Erzfeind 18 | Eroberung 10 | Historisches Ereignis 8 | Herrscherhaus 7 | Zwischen den Religionen 6 | Mission oder Zwang 5 | Völkerwanderung · Wanderzug 5 | Angriff durch Samniten 4 | Angriff durch Karthago 4 | Krise der Epoche 4 | Meldung · Verlust 4 | Angriff durch Fatimiden 4 | Überfall in der Nacht 3 | Krise der Epoche, Nachspiel 3 | Folge deiner Entscheidung 3 | # Gold, # Runden. Du entscheidest am En 3 | Belagerungen #, Abwehren # 3 | Epochenwechsel · Entscheidung 3 | Epochenwechsel · Reform 3 | Nach der Schlacht 3 | Angriff durch Mauren 3 | Reate und Roma: je # Mann mehr Garnison, 2 | Kimbern und Teutonen 2
+RUNDE 10 Olympische Spiele > Der Keltensturm > Der Keltensturm
+RUNDE 11 Kimbern und Teutonen > Ein Heer bekommt einen Namen > Der Glaube in Edetaner > Saguntum ist gefallen
+RUNDE 15 Heiratsangebot aus Massilia > Wasser für die Unterstadt > Eine Gesandtschaft
+RUNDE 24 Der Söldnerkrieg > Der Glaube in Ilerkavonen > Dertosa ist gefallen
+RUNDE 25 Eine Liste mit Namen > Ein Anschlag droht > Eine Gesandtschaft
+RUNDE 27 Fieberseuche in Sabinerland > Wie soll es enden? > Es ist gelungen
+RUNDE 39 Völkerwanderung > Christentum erfasst dein Reich > Die Zeit der Gesetzgeber > Die Grenzen brennen > Eine Reform für Rom > Der Sturm der Hunnen > Reptila der Ardaringe ist dein Gefangener > Vom Stadtstaat zur Herrin Italiens > Osthispanien sagt sich los > Die Völker am Grenzfluss > Die Völker am Grenzfluss > Eine Gesandtschaft
+RUNDE 40 Was soll diese Zeit bringen? > Der Glaube in Edetaner > Eine Gesandtschaft > Eine Gesandtschaft > Eine Gesandtschaft
+SPITZE 39 [["Völkerwanderung","Es drohen wandernde Völker, Föderaten un",99],["Christentum erfasst dein Reich","Epochenwechsel · Glaube",81],["Die Zeit der Gesetzgeber","Belagerungen 0, Abwehren 0",60],["Die Grenzen brennen","Epochenwechsel · Entscheidung",79],["Eine Reform für Rom","Epochenwechsel · Reform",49],["Der Sturm der Hunnen","",44],["Reptila der Ardaringe ist dein Gefangener","Nach der Schlacht",116],["Vom Stadtstaat zur Herrin Italiens","Geschichte · Deine Geschichte beginnt🔊 ",139],["Osthispanien sagt sich los","Zeitenwende",112],["Die Völker am Grenzfluss","Roma: je 6 Mann mehr Garnison, sofort. P",152],["Die Völker am Grenzfluss","Roma: je 6 Mann mehr Garnison, sofort. P",123],["Eine Gesandtschaft","",47]]
+PERSONENFENSTER 6
+STAND {"r":18,"prov":5,"gold":17,"ordnung":6.08,"personen":5,"pe":2}
+STAND {"r":42,"prov":6,"gold":40,"ordnung":3.03,"personen":3,"pe":4}
+STAND {"r":65,"prov":6,"gold":70,"ordnung":10.48,"personen":3,"pe":6}
+STAND {"r":89,"prov":6,"gold":26,"ordnung":12.75,"personen":3,"pe":9}
+STAND {"r":110,"prov":6,"gold":197,"ordnung":8.43,"personen":5,"pe":11}
+STAND {"r":133,"prov":7,"gold":194,"ordnung":2.17,"personen":5,"pe":13}
+ENDE {"r":133,"prov":7,"gold":194,"ordnung":2.17,"personen":5,"pe":13} MITTEL Ordnung 7.90 Gold 103 Provinzen 5.9
+FEHLER []
+ENDE 0 nach 280 s
