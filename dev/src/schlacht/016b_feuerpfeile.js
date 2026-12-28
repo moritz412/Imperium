@@ -9,7 +9,7 @@ const FEUERPFEIL={
   frisch:.75,nahkampf:.5,                               // nur wer noch 75 % stark ist, nicht kämpft und nicht umfasst ist, hat eine Untergrenze; im Nahkampf wirken sie halb
   boden:{schwert:12,speer:17,fern:8,reiter:4},bodenRang:2,bodenOrd:5,bodenBloss:3,   // Untergrenze = Fluchtschwelle + Truppe + Rang + Ordnung − ungeschützt (Elefanten: keine)
   scheu:2.5,panik:1.2,                                 // Sekunden scheuende Pferde; Reizung je Treffer am Elefanten
-  turm:30,turmSteht:80,ramme:20,leiter:14,haut:.35,                 // Hitze bis das Gerät brennt; nasse Häute an Turm und Rammbock bremsen
+  turm:30,turmSteht:400,ramme:20,leiter:14,haut:.35,                 // Hitze bis das Gerät brennt; nasse Häute an Turm und Rammbock bremsen
   torGlut:750,torBrand:210,dach:.02,feld:.004,         // Holztor: Glut je Pfeil = max/torGlut, abgebrannt höchstens max/torBrand je s · Brandchance Dach (Stadt) und trockenes Feld
   ohne:['U1_','M4_'],                                  // Amerika und Westafrika: kein Beleg
 };
