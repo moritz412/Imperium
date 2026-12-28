@@ -259,7 +259,7 @@ function sturmTick(dt){
   for(const u of U){if(u.side!==angr())continue;if(gone(u)||u.state==='flieht'){u.wA=null;if(WA.towU===u)WA.towU=null;continue;}
     if(u.wZ&&(u.wZ.offen||u.mun<=0))u.wZ=null;
     const d=wandD(u.cz,u.cx);
-    if(d<0&&d>-11&&!u.engaged&&(u.wA||wandBei(u.cx,2,false,u.cz))){const v=ab.find(v=>RI?Math.hypot(v.cx-u.cx,v.cz-u.cz)<22:Math.abs(v.cx-u.cx)<20);if(v){u.stT=(u.stT||0)-dt;if(u.stT<=0&&WA.towU!==u){u.stT=(1.2+Math.random()*1.0)*(WA.fest.wall==='wehrgang'?.6:1);   // Steine und Speere von der Mauer
+    if(d<0&&d>-11&&!u.engaged&&(u.wA||wandBei(u.cx,2,false,u.cz))){const v=ab.find(v=>v.wehr&&(RI?Math.hypot(v.cx-u.cx,v.cz-u.cz)<24:Math.abs(v.cx-u.cx)<20));if(v){u.stT=(u.stT||0)-dt;if(u.stT<=0&&WA.towU!==u){u.stT=(1.2+Math.random()*1.0)*(WA.fest.wall==='wehrgang'?.6:1);   // Steine und Speere von der Mauer
       const q0r=u.wA&&!u.wA.k&&WA.ram&&!WA.nz;for(let t=0;t<6;t++){const id=u.occ[(Math.random()*u.np)|0];if(id<0||sSt[id]>S_KAMPF)continue;if(u.fa==='schildkroete'&&Math.random()<.7||q0r&&Math.random()<.5)break;sHP[id]-=.9;spritzer(sX[id],sZ[id],0,-WA.s,3);ereignis('treffer_fern',sX[id],sZ[id]);u.morale-=.35;if(sHP[id]<=0)sterbeDir(id,0,WA.s,v,1);break;}}}}
     const q=u.wA;if(!q)continue;
     if(q.offen||q.leiter){u.wA=null;if(!u.engaged&&(u.side===1||KIS[0]||!u.hasDest))befehl(u.i,qx(q,WA.b+(RI?6:10)),qz(q,WA.b+(RI?6:10)),!q.leiter);continue;}
