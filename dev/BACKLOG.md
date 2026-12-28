@@ -61,6 +61,7 @@
 
 ## Zuletzt erledigt
 - **v470 (erledigt):** Kornfelder, Häuser je Kultur, Höhenburg in der Kampagne
+- **v470 (erledigt):** Neuzeit-Häuser, Kornfelder, Kulturen, Höhenburg, Stände
 - **v469 (erledigt):** Brücken als Engstelle, Leibwachen schwächer
 - **v468 (erledigt):** Abschaltbare Hinweise, Einzelheiten auf dem Handy, Leinenpanzer
 - **v467 (erledigt):** Schlachtstädte und Umland je Kultur, Ruhehaltungen, Sarissa, Reiter
