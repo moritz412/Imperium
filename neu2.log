@@ -1,0 +1,96 @@
+gelesen 20432
+bereit 26266
+SUMMEN alt 382d8cc6 LF:61f6c330 LFW:dc4c3f78 HG:c35d7847 MG:4784cc53 FG:9ee7e49b 
+ind 92b8e1dd LF:59df55ea LFW:48c8556e HG:40851e91 MG:78e6429f FG:9932c881 
+am c3ff82d7 LF:13351af1 LFW:91083cdd HG:f3510d86 MG:d1d011a5 FG:7754df6a 
+oaf 1791bcda LF:fdc6449f LFW:8e818518 HG:b8c19be3 MG:83c334fe FG:81c22e94 
+oas e5962a7d LF:6d7e0117 LFW:15b7ff0a HG:d08383ad MG:d204f4dc FG:e1d4838f 
+SELBST
+5141 ms Jr:2136
+3347 ms buildWorld:26917
+2790 ms fleck:27775
+1353 ms (ohne Namen):12110
+1004 ms (program):0
+890 ms vnEcke:26600
+739 ms nearCity:27609
+731 ms _g:20145
+691 ms (garbage collector):0
+577 ms (idle):0
+500 ms tn:26611
+459 ms W.sg:26930
+458 ms mix:26978
+399 ms blob:12116
+358 ms hash:12153
+350 ms texImage2D:2136
+301 ms riverBridges:27234
+284 ms scanFill:26923
+252 ms vnoise:26601
+232 ms st:27097
+231 ms fbm:26602
+188 ms inPoly:12152
+185 ms clamp:12148
+179 ms (ohne Namen):27599
+175 ms hainOk:27614
+175 ms frei:27613
+163 ms vegGround:27774
+149 ms nearRiver:27611
+138 ms W.land:26929
+134 ms mount:20173
+
+GESAMT
+26325 ms (root):0
+13404 ms (ohne Namen):12110
+8498 ms buildWorld:26917
+5725 ms frame:30166
+5589 ms render:2136
+5540 ms renderBufferDirect:2136
+5540 ms Ct:2136
+5540 ms Rt:2136
+5519 ms It:2136
+5152 ms Pt:2136
+5145 ms Jr:2136
+5145 ms acquireProgram:2136
+4123 ms im.onload:27750
+4098 ms vegBBBuild:27783
+2953 ms vegGround:27774
+2790 ms fleck:27775
+1133 ms vnoise:26601
+1018 ms fbm:26602
+1004 ms (program):0
+890 ms vnEcke:26600
+834 ms applyEpochLook:15923
+770 ms syncRoads:27262
+767 ms buildRivers:27242
+739 ms nearCity:27609
+731 ms _g:20145
+691 ms (garbage collector):0
+659 ms aridAt:20146
+646 ms riverBridges:27234
+605 ms hainOk:27614
+601 ms edt:26608
+577 ms (idle):0
+539 ms vegBBMesh:27760
+500 ms tn:26611
+497 ms W.sg:26930
+458 ms mix:26978
+414 ms (ohne Namen):12118
+410 ms blob:12116
+365 ms Cr.upload:2136
+364 ms ir:2136
+363 ms Z:2136
+363 ms V:2136
+363 ms safeSetTexture2D:2136
+358 ms hash:12153
+350 ms texImage2D:2136
+335 ms roadPts:27182
+332 ms roadPlan:27178
+307 ms landPathXZ:27159
+293 ms vegChunks:27598
+293 ms (ohne Namen):26926
+284 ms scanFill:26923
+277 ms add:27783
+242 ms st:27097
+230 ms tropAt:20165
+210 ms sampleGrid:26622
+202 ms (ohne Namen):27599
+ENDE 0 nach 48 s

@@ -1,0 +1,96 @@
+gelesen 19134
+bereit 30597
+SUMMEN alt 382d8cc6 LF:61f6c330 LFW:dc4c3f78 HG:c35d7847 MG:4784cc53 FG:9ee7e49b 
+ind 92b8e1dd LF:59df55ea LFW:48c8556e HG:40851e91 MG:78e6429f FG:9932c881 
+am c3ff82d7 LF:13351af1 LFW:91083cdd HG:f3510d86 MG:d1d011a5 FG:7754df6a 
+oaf 1791bcda LF:fdc6449f LFW:8e818518 HG:b8c19be3 MG:83c334fe FG:81c22e94 
+oas e5962a7d LF:6d7e0117 LFW:15b7ff0a HG:d08383ad MG:d204f4dc FG:e1d4838f 
+SELBST
+10203 ms Jr:2136
+4598 ms fleck:27773
+3002 ms buildWorld:26915
+2727 ms h:26599
+1390 ms (ohne Namen):12110
+1137 ms (program):0
+875 ms (garbage collector):0
+616 ms _g:20145
+603 ms nearCity:27607
+416 ms (idle):0
+394 ms tn:26609
+386 ms texImage2D:2136
+384 ms W.sg:26928
+332 ms mix:26976
+255 ms st:27095
+233 ms riverBridges:27232
+233 ms hash:12153
+224 ms frei:27611
+223 ms ft:2136
+218 ms scanFill:26921
+217 ms vnoise:26599
+211 ms blob:12116
+183 ms fbm:26600
+146 ms clamp:12148
+145 ms buildRivers:27240
+142 ms mount:20173
+140 ms probe:26573
+135 ms edt:26606
+131 ms W.land:26927
+124 ms candFor:27024
+
+GESAMT
+33347 ms (root):0
+14302 ms (ohne Namen):12110
+10830 ms frame:30163
+10650 ms render:2136
+10623 ms renderBufferDirect:2136
+10623 ms Ct:2136
+10623 ms Rt:2136
+10606 ms It:2136
+10213 ms Pt:2136
+10208 ms Jr:2136
+10208 ms acquireProgram:2136
+9322 ms buildWorld:26915
+5287 ms im.onload:27748
+5275 ms vegBBBuild:27780
+4668 ms vegGround:27772
+4611 ms fleck:27773
+2944 ms vnoise:26599
+2727 ms h:26599
+1971 ms fbm:26600
+1137 ms (program):0
+875 ms (garbage collector):0
+774 ms applyEpochLook:15923
+687 ms syncRoads:27260
+685 ms buildRivers:27240
+616 ms _g:20145
+603 ms nearCity:27607
+529 ms edt:26606
+526 ms aridAt:20146
+506 ms hainOk:27612
+501 ms riverBridges:27232
+416 ms (idle):0
+411 ms W.sg:26928
+394 ms tn:26609
+392 ms Cr.upload:2136
+390 ms Z:2136
+390 ms V:2136
+390 ms safeSetTexture2D:2136
+390 ms ir:2136
+386 ms texImage2D:2136
+332 ms mix:26976
+326 ms ws:2136
+292 ms vegBBMesh:27758
+268 ms roadPlan:27176
+268 ms roadPts:27180
+262 ms st:27095
+243 ms landPathXZ:27157
+233 ms hash:12153
+224 ms frei:27611
+223 ms ft:2136
+220 ms (ohne Namen):26924
+218 ms scanFill:26921
+217 ms (ohne Namen):12118
+214 ms blob:12116
+204 ms tropAt:20165
+191 ms sampleGrid:26620
+ENDE 0 nach 47 s

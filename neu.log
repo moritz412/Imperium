@@ -1,0 +1,96 @@
+gelesen 18721
+bereit 26983
+SUMMEN alt 382d8cc6 LF:61f6c330 LFW:dc4c3f78 HG:c35d7847 MG:4784cc53 FG:9ee7e49b 
+ind 92b8e1dd LF:59df55ea LFW:48c8556e HG:40851e91 MG:78e6429f FG:9932c881 
+am c3ff82d7 LF:13351af1 LFW:91083cdd HG:f3510d86 MG:d1d011a5 FG:7754df6a 
+oaf 1791bcda LF:fdc6449f LFW:8e818518 HG:b8c19be3 MG:83c334fe FG:81c22e94 
+oas e5962a7d LF:6d7e0117 LFW:15b7ff0a HG:d08383ad MG:d204f4dc FG:e1d4838f 
+SELBST
+5641 ms fleck:27775
+3550 ms buildWorld:26917
+3243 ms Jr:2136
+1390 ms (ohne Namen):12110
+876 ms vnEcke:26600
+792 ms _g:20145
+789 ms (program):0
+772 ms (garbage collector):0
+682 ms nearCity:27609
+536 ms tn:26611
+472 ms (idle):0
+466 ms mix:26978
+423 ms blob:12116
+401 ms W.sg:26930
+320 ms ft:2136
+289 ms hash:12153
+280 ms vnoise:26601
+256 ms scanFill:26923
+246 ms texImage2D:2136
+223 ms st:27097
+216 ms fbm:26602
+201 ms frei:27613
+189 ms edt:26608
+188 ms inPoly:12152
+187 ms probe:26573
+163 ms riverBridges:27234
+159 ms clamp:12148
+153 ms mount:20173
+148 ms hainOk:27614
+138 ms nearRiver:27611
+
+GESAMT
+27002 ms (root):0
+13817 ms (ohne Namen):12110
+8722 ms buildWorld:26917
+6656 ms im.onload:27750
+6615 ms vegBBBuild:27783
+5701 ms vegGround:27774
+5641 ms fleck:27775
+3762 ms frame:30166
+3545 ms render:2136
+3518 ms renderBufferDirect:2136
+3518 ms Ct:2136
+3518 ms Rt:2136
+3499 ms It:2136
+3248 ms Pt:2136
+3244 ms Jr:2136
+3244 ms acquireProgram:2136
+1145 ms vnoise:26601
+990 ms fbm:26602
+876 ms vnEcke:26600
+792 ms _g:20145
+789 ms (program):0
+772 ms (garbage collector):0
+712 ms edt:26608
+695 ms aridAt:20146
+682 ms nearCity:27609
+681 ms applyEpochLook:15923
+583 ms syncRoads:27262
+580 ms buildRivers:27242
+559 ms hainOk:27614
+536 ms tn:26611
+472 ms (idle):0
+466 ms mix:26978
+433 ms W.sg:26930
+433 ms (ohne Namen):12118
+429 ms blob:12116
+420 ms riverBridges:27234
+402 ms vegBBMesh:27760
+329 ms ws:2136
+320 ms ft:2136
+289 ms hash:12153
+277 ms (ohne Namen):26926
+256 ms scanFill:26923
+255 ms tropAt:20165
+253 ms roadPts:27182
+253 ms V:2136
+252 ms safeSetTexture2D:2136
+252 ms ir:2136
+252 ms Cr.upload:2136
+250 ms Z:2136
+249 ms roadPlan:27178
+247 ms add:27783
+246 ms texImage2D:2136
+230 ms st:27097
+221 ms landPathXZ:27159
+201 ms frei:27613
+ENDE 0 nach 39 s
