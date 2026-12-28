@@ -1,0 +1,1 @@
+[{"n": "cdiag", "c": "node -r ./cloud.js burg_mess.js castello 4,12 2 diag"}]
