@@ -1,0 +1,1 @@
+[{"n": "det", "c": "SEITEN=1 node -r ./cloud.js balance_mess.js duell 1-1"}, {"n": "feld", "c": "node -r ./cloud.js balance_mess.js feld 1-24"}, {"n": "feldb", "c": "node -r ./cloud.js balance_mess.js feld 25-48"}]
