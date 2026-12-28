@@ -106,7 +106,7 @@ function forum(ST,dazu){const R=ST.RI,s=ST.WA.s,d=R.plan?-s*R.dreh:0,P=R.PR,g=ST
   const n=[1,2,4][g];for(let i=0;i<n;i++){const u=(i&1?1:-1)*P*.3,v=(i<2?.12:.44)*P*s;const[x,z]=w(u,v);figur(x,z,d+(s>0?0:Math.PI),i<2?2.3:1.6,1.15);dazu(x,z,.9,.9,0);}
   const T=STADTVIERTEL.kram;for(let i=0;i<[3,5,7][g];i++){const a=i*2.4+.7,r=P*(.34+.28*((i*5)%3)/3),x=R.cx+Math.sin(a)*r,z=R.cz+Math.cos(a)*r;if(Math.abs((x-R.cx)*Math.cos(d)-(z-R.cz)*Math.sin(d))<2.2)continue;
     K.wo(x,ST.y,z,rw(0,6.28),()=>{const c=lin(rwahl(TUCH));K.q4('stoff',[-.9,.03,.7],[.9,.03,.7],[.9,.03,-.7],[-.9,.03,-.7],[[0,0],[1,0],[1,1],[0,1]],c);T.korb(-.5,.03,-.25,.27,'#b0502f');T.korb(.1,.03,.2,.3,'#c49a3a');T.amphore(.6,-.35,1.1);T.amphore(.75,.05,.9);T.kiste(-.45,.03,.35,1,.4);});dazu(x,z,1.0,.9,0);}  /* Inschrift am Tempelfries und auf einer Tafel an der Front */
-  if(T0){K.wo(T0.x,ST.y,T0.z,T0.ry,()=>{const zf=T0.td/2-3.5;wort('SPQR',0,T0.ph+T0.sh+.22,.5,zf+.06,lin('#5a1c10'));});}
+  if(T0){K.wo(T0.x,ST.y,T0.z,T0.ry,()=>{const zf=T0.td/2-3.5;const yf=T0.ph+T0.sh;kk('putz',-1.9,yf+.06,zf,1.9,yf+.93,zf+.09,[.95,.9,.78]);wort('SPQR',0,yf+.17,.64,zf+.1,lin('#5a1c10'));});}
   /* Leben am Platz: Karren mit Ladung, Tränke, Krüge, Bänke, Tauben. Lage in Platzmaßen (u quer, v zum Tempel hin) */
   const lege=(u,v,ry,hb,ht,fn)=>{const[x,z]=w(u*P,v*P*vt);if(T0&&Math.abs((x-T0.x)*Math.cos(T0.ry)-(z-T0.z)*Math.sin(T0.ry))<T0.tw/2+hb&&Math.abs((x-T0.x)*Math.sin(T0.ry)+(z-T0.z)*Math.cos(T0.ry))<T0.td/2+ht)return null;K.wo(x,ST.y,z,d+ry,fn);if(hb)dazu(x,z,hb,ht,d+ry);return[x,z];};
   {const q=lege(.36,-.5,.5,.9,1.3,karren);if(q)ST.arbeit.push([q[0]+1.5,q[1]+.3,q[0],q[1]]);}

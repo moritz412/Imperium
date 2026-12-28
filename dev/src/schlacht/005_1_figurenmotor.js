@@ -135,7 +135,7 @@ ${o.mensch?'gKopf=smoothstep(1.49,1.55,vRu.y)*(1.0-smoothstep(.15,.22,abs(vRu.x)
 float dkl=gKopf*un*smoothstep(1.12,1.4,rg)*(1.0-step(.5,tr.b))*smoothstep(.006,.014,lu)*(1.0-smoothstep(.022,.07,lu));bc*=1.0+1.15*dkl;g2*=1.0-.75*max(dkl,gKopf*.35);
 bc=mix(bc,bc*mix(vec3(.98,.94,.90),vec3(.60,.50,.42),g2*g2*.55+.45*g2),un*smoothstep(1.12,1.4,rg)*(1.0-hb)*(1.0-step(.5,tr.b)));
 bc=mix(bc,mix(vec3(.30),vec3(lu),.62)*mix(vec3(.80,.60,.36),mix(vec3(.42,.27,.15),vec3(.62,.55,.46),g3),g2),hb);
-${o.mensch?'{float st=gHaut*gKopf*smoothstep(1.525,1.545,vRu.y)*(1.0-smoothstep(1.585,1.60,vRu.y))*smoothstep(.06,.10,vRu.z)*step(.45,fract(vGr*3.17));bc*=mix(vec3(1.0),vec3(.66,.64,.66),st*(.45+.55*nz1(vRu*260.0)));bc*=mix(vec3(1.0),mix(vec3(1.05,1.01,.94),vec3(.76,.72,.63),fract(vGr*7.31)),gKopf*step(.5,tr.b));bc=max(bc,vec3(.030,.020,.013)*gKopf*(1.0-step(.5,tr.b)));}':''}   // 28.12.: Bartschatten bei jedem zweiten Mann, Helme verschieden angelaufen, Bärte dunkelbraun statt schwarzer Block
+${o.mensch&&!o.glatt?'{float st=gHaut*gKopf*smoothstep(1.525,1.545,vRu.y)*(1.0-smoothstep(1.585,1.60,vRu.y))*smoothstep(.06,.10,vRu.z)*step(.45,fract(vGr*3.17));bc*=mix(vec3(1.0),vec3(.66,.64,.66),st*(.45+.55*nz1(vRu*260.0)));bc*=mix(vec3(1.0),mix(vec3(1.05,1.01,.94),vec3(.76,.72,.63),fract(vGr*7.31)),gKopf*step(.5,tr.b));bc=max(bc,vec3(.030,.020,.013)*gKopf*(1.0-step(.5,tr.b)));}':''}   // 28.12.: Bartschatten bei jedem zweiten Mann, Helme verschieden angelaufen, Bärte dunkelbraun statt schwarzer Block
 gStoff=smoothstep(.70,.86,tr.g)*(1.0-gHaut)*(1.0-hb)*(1.0-step(.3,tr.b))*nf;
 if(nf>.01){vec3 rp=vRu+vec3(vGr*9.0,0.0,vGr*5.0);
 if(gStoff>.01){float a=nz1(rp*vec3(17.0,3.6,17.0)),b=nz1(rp*vec3(39.0,8.0,39.0)+a*1.6);gFalt=(a*.65+b*.35)*gStoff;bc*=1.0+(gFalt/gStoff-.5)*.62*gStoff;bc*=1.0-.22*(1.0-.7*hlt)*gStoff*smoothstep(.52,.75,nz1(rp*6.0));}
@@ -159,7 +159,7 @@ reflectedLight.indirectDiffuse*=mix(vec3(1.0),vec3(1.16,.96,.88),gHaut)*(1.0+.30
 {vec3 V=normalize(vViewPosition);vec3 rw=inverseTransformDirection(reflect(-V,normal),viewMatrix);float h=rw.y;vec3 sky=mix(vec3(.62,.66,.70),vec3(.30,.42,.62),clamp(h*1.3,0.,1.))${NACHT?'*vec3(.10,.12,.19)':''};vec3 env=mix(vec3(.16,.14,.09)${NACHT?'*.15':''},sky,smoothstep(-.18-.4*roughnessFactor,.12+.4*roughnessFactor,h));
 float nv=clamp(dot(normal,V),0.,1.);vec3 F0=material.specularColor;vec3 F=F0+(max(vec3(1.0-roughnessFactor),F0)-F0)*pow(1.0-nv,5.0);reflectedLight.indirectSpecular+=env*F*ao*ao*mix(1.0,.55,roughnessFactor);}\n${SONNE_AN?'{float hs=mix(1.0,gHim,.7)*mix(.72,1.0,gSon);reflectedLight.indirectDiffuse*=hs;reflectedLight.indirectSpecular*=hs;}':''}`);
   };
-  m.customProgramCacheKey=()=>'f2h'+o.palN+(o.mensch?'m':'t')+(R?'r':'');m.userData.U=U;
+  m.customProgramCacheKey=()=>'f2h'+o.palN+(o.mensch?'m':'t')+(o.glatt?'g':'')+(R?'r':'');m.userData.U=U;
   const d=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking});
   d.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>'+SKIN).replace('#include <begin_vertex>',SKMAT+'\nvec3 transformed=(skM*vec4(position,1.0)).xyz;'+SPREIZ);};
   d.customProgramCacheKey=()=>'f2d';m.userData.depth=d;return m;}
