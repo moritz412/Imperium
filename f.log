@@ -1,0 +1,17 @@
+neu e3 laden 13882 {"nz":{"dreiecke":68010,"ohneKram":49568,"mb":3.37,"ms":409},"nzb":11336,"haeuser":76,"boxsum":35876.95}
+ZAHL neu e3 kirche {"d":1351550,"a":199,"buf":28.8,"tex":259.2}
+ZAHL neu e3 gasse {"d":1266314,"a":192,"buf":28.9,"tex":259.2}
+ZAHL neu e3 haus {"d":1507709,"a":222,"buf":31.1,"tex":259.2}
+ZAHL neu e3 markt {"d":1371451,"a":209,"buf":31.2,"tex":259.2}
+neu s3 laden 9431 {"nz":{"dreiecke":67468,"ohneKram":48936,"mb":3.35,"ms":329},"nzb":11360,"haeuser":80,"boxsum":37716.13}
+ZAHL neu s3 kirche {"d":1273665,"a":242,"buf":28.2,"tex":259.4}
+ZAHL neu s3 gasse {"d":1236662,"a":231,"buf":28.7,"tex":259.4}
+ZAHL neu s3 haus {"d":1375957,"a":203,"buf":29.9,"tex":259.4}
+ZAHL neu s3 markt {"d":1425397,"a":211,"buf":30.9,"tex":259.4}
+neu g3 laden 12540 {"nz":{"dreiecke":257796,"ohneKram":196906,"mb":12.78,"ms":523},"nzb":53504,"haeuser":316,"boxsum":101319.97}
+ZAHL neu g3 kirche {"d":1900312,"a":180,"buf":50.1,"tex":259.8}
+ZAHL neu g3 gasse {"d":1833350,"a":150,"buf":50.1,"tex":259.8}
+ZAHL neu g3 haus {"d":1826464,"a":155,"buf":50.1,"tex":259.8}
+ZAHL neu g3 markt {"d":1897890,"a":158,"buf":50.1,"tex":259.8}
+Seitenfehler 0
+ENDE 0 nach 379 s

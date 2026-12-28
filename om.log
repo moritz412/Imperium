@@ -1,0 +1,42 @@
+PASS Ohne Schalter: keine Schlüsselorte, Markt wie bisher  {"o":null,"pk":true,"z":0}
+PASS Vier Orte angelegt, Angreifer braucht Markt und zwei weitere  {"n":5,"fehlt":2,"orte":["kirche -41.7/49.4","zeughaus -24.9/108.6","torhaus 58.5/58.5","turm 4.8/19.6"]}
+PASS Orte liegen auseinander und außerhalb des Marktkreises  28
+PASS Alle Orte gehören anfangs dem Verteidiger
+PASS Am Anfang wirkt kein Vorteil (kein Ort ist erobert)  [false,false,false,false]
+PASS Zeichen je Ort vorhanden  [["block","ortz txt","Kirche"],["block","ortz txt","Zeughaus"],["block","ortz txt","Torhaus"],["block","ortz txt","Torturm"]]
+PASS Kirche: nach 6 s läuft die Uhr, nach 10 s allein gehört sie dem Angreifer  {"A":[0,1,2,3],"halb":[1,6],"nach":{"typ":"kirche","name":"Kirche","x":-41.7,"z":49.4,"r":9,"bes":0,"akt":true,"uhr":0,"a":1,"d":0,"tor":null},"fehlt":1,"hin":"Tippe auf Tor oder Mauer. Dann den Marktplatz 45 s halten. | Schlüsselorte: nimm den Markt und 2 weitere Orte. | Kirche genommen: Truppen in der Nähe halten länger stand. Noch 1 Ort und der Markt."}
+PASS Hinweis beim Wechsel  "Tippe auf Tor oder Mauer. Dann den Marktplatz 45 s halten. | Schlüsselorte: nimm den Markt und 2 weitere Orte. | Kirche genommen: Truppen in der Nähe halten länger stand. Noch 1 Ort und der Markt."
+PASS Es fehlt danach noch ein Ort
+PASS Markt allein genügt nicht: Uhr steht bei der Hälfte  {"uhr":22.5,"zeit":45,"a":1,"d":0,"phase":"schlacht","fehlt":1}
+PASS Torhaus genommen: das Nebentor steht offen  {"v":0,"n":1,"art":["tor"],"bes":0,"fehlt":0,"tor":7}
+PASS Mit Mehrheit und Markt: Sieg  {"phase":"ende","e":"sieg","uhr":45}
+PASS Neustart: alle Orte wieder beim Verteidiger, Tor zu  {"a":[1,1,1,1],"akt0":[false,false,false,false],"akt":true,"tor":0,"m":0,"z":1}
+PASS Verteidiger holt das Zeughaus zurück  {"a":[1,1,1,1],"akt0":[false,false,false,false],"akt":true,"tor":0,"m":0,"z":1}
+PASS Neustart: kein Vorteil aktiv; nach dem Zurückerobern wirkt der Ort für den Verteidiger  [[false,false,false,false],true]
+PASS Kirche: am Anfang kein Vorteil für den Verteidiger, nach dem Zurückerobern rund +2 Moral in 5 s  {"kirV0":6.06,"kirA0":6.06,"b1":0,"kirA1":8.08,"b2":1,"kirV1":8.08,"turmV0":0,"p0":"schlacht","tb0":1,"tb1":0,"turmA1":15,"p1":"schlacht"}
+PASS Kirche: der Angreifer hat den Vorteil erst nach dem Erobern  [6.06,8.08]
+PASS Torturm: schießt am Anfang nicht für den Verteidiger (60 s, kein Schuss)  0
+PASS Torturm: vom Angreifer erobert schießt er auf den Verteidiger (rund 15 Schüsse in 60 s)  15
+NICHT GEPRÜFT  Zeughaus (Munition), Verstärkung am Torhaus, Zeitende: kein eigener Nachweis
+PASS Keine Seitenfehler  []
+ERGEBNIS: alle 20 PASS
+20/20
+[{"i":0,"n":"Krieger I","fern":false,"reit":false,"art":false,"f":[]},{"i":1,"n":"Miliz","fern":false,"reit":false,"art":false,"f":[]},{"i":2,"n":"Krieger II","fern":false,"reit":false,"art":false,"f":[]},{"i":3,"n":"Schwertkämpfer","fern":false,"reit":false,"art":false,"f":[]},{"i":4,"n":"Plänkler","fern":true,"reit":false,"art":false,"f":[]},{"i":5,"n":"Adlige Reiter","fern":false,"reit":true,"art":false,"f":["keil"]}]
+PASS Nahkampfreiter haben den Keil  [["Adlige Reiter",["keil"]]]
+PASS Aufstellung: Truppe steht sofort am neuen Platz  {"a":[-10.005683636665344,-50.030487823486325],"s":[60,-60],"m":[60.00798988305056,-60.02996627602816],"d":0.031013157371632898}
+PASS Aufstellung hinter der Stadt möglich  [1.010531650165659e-14,142,0.012637051157081424,141.96982896009]
+PASS Rammbock, Leitern und Schützen vorher zugeteilt  {"tor":true,"leiter":true,"fern":true,"art":null,"p":[["Krieger I",-119,60,true],["Miliz",-106,112,true],["Plänkler",-114,118,true]]}
+PASS Rammbock höchstens 0,8 m/s, Leiterträger höchstens 1,15 m/s  [[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42]]
+PASS Schützen holen keine Leitern  {"wA":false,"mun":167,"schiess":true,"atk":-1}
+ZEITEN Tor/Leiter ab Beginn (s) {"v":[[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42]],"tor":55,"leiter":40,"schuetze":{"wA":false,"mun":167,"schiess":true,"atk":-1},"torhp":[0,144],"st":["flieht",4,"steht",40]}
+PASS keine Fehler  []
+7/7
+PASS Vorschau beim Ziehen
+PASS Gerade Linie: beide Einheiten marschieren an ihren Platz  [{"br":20,"tief":2,"x":-17.00600475210244,"z":-32.919998816817795,"f":-0.11538953248574363,"ziel":true},{"br":20,"tief":2,"x":18.704840298679372,"z":-28.78095467012395,"f":-0.11538953248574363,"ziel":true}]
+PASS Breite folgt der Linie  {"L":[{"i":0,"br":10,"tief":4},{"i":1,"br":10,"tief":4}],"n":[[20,2],[20,2]]}
+PASS Angekommen und ausgerichtet  [[false,null,-16.78333393438725,-33.46284998015655,-0.11538953248574363,false],[true,-0.11538953248574363,16.58538741385422,-35.22021676256173,-0.43356751282606476,true]]
+PASS Bogen wählt weiterhin aus
+PASS Schleifen ohne Sprung (Grad über dem größten Schritt)  {"schwert":0.2,"speer":0.2,"lang":0.2,"sarissa":0.2}
+PASS keine Fehler  []
+7/7
+ENDE 0 nach 161 s
