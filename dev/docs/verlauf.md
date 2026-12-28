@@ -703,3 +703,9 @@ Tests: kz_t 6/6, smoke, welt_t 7/7, wesen_t 21/21, leiste_t 13/13, tisch_t 12/12
 - 16 Datensätze (`RUHM`), Medaillen lokal, keine eigenen Kampfregeln. Messung KI gegen KI mit der Balance v460 siehe unten; Bilder-Wunschliste `bilder_reihe.md`.
 - Tests: reihe_t beide Hälften, smoke 4/4, frei_burg 7/7. Echtes iPad nicht getestet, Schwierigkeit für Menschen nicht getestet.
 - Siege der Spielerseite: gaugamela 5/5,cannae 5/5,talas 4/5,hastings 5/5,panipat 5/5,nagashino 5/5,tondibi 5/5,waterloo 4/5,handan 3/4,syrakus 2/4,ansi 4/4,gaillard 3/4,azcapotzalco 4/4,konstantinopel 2/4,wien 4/4,saragossa 4/4
+
+## v462 (28.12.) Krise mit Ansage, Ereignisketten, Fernschatten, Haltungen
+- Krise (`KRISE_AN`): je Epoche ein Kapitel mit Vorzeichen, Ausbruch, Nachspiel, drei Vorbereitungen (höchstens zwei). 11 Ereignisketten mit 41 Gliedern. Bildwünsche `bilder_krise.md`. Ein Messlauf blieb einmal stehen, Ursache offen (dieselben Saaten liefen danach durch).
+- Sonnenkarte: Fernschatten für das ganze Feld (2 MB), ferne Bäume werfen jetzt Schatten. Dreiecke in der Totale etwa 28 bis 35 % weniger im Hauptbild, 14 bis 21 % weniger im Schattendurchlauf (Cloud).
+- Figuren: neue Todesbewegungen, Pike, Schildhaltung, Nachgeben bei Treffern (im Bild nicht geprüft). Offen: Sarissa-Handabstand, Ruhehaltungen, Lanze kippt im Ansturm.
+- Tests: smoke 4/4, welt 7/7, krise 48/48, eschlacht_integ ohne Fehler, front 7/7, orte 20/20, sturm 7/7, burg 19/19, frei_gross 10/10, leiste 13/13, bote 7/7; anim_t 7/7 nur im Zweig. Echtes iPad nicht getestet.
