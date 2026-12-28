@@ -1,0 +1,62 @@
+0:A1_hastatus:schildkroete+salve | 1:A1_hastatus:schildkroete+salve | 2:A1_hastatus:schildkroete+salve | 3:A1_hastatus:schildkroete+salve | 4:A1_triarius:schildwall | 5:A1_triarius:schildwall | 6:A1_veles: | 7:A1_eques:keil | 8:A1_eques:keil | 9:A7_phalangit:schildwall | 10:A7_phalangit:schildwall | 11:A7_hoplit:schildwall | 12:A7_hoplit:schildwall | 13:A7_hellenistisch: | 14:A7_toxotes:feuerpfeil | 15:A7_hetairos:keil | 16:A6_reiter:keil | 17:A1_eques:keil | 18:A7_hetairos:keil
+OK   Hastati: Schildkröte + Wurfsalve  schildkroete+salve
+OK   Equites: Keil  keil
+OK   Hopliten/Phalanx: Schildwall  schildwall/schildwall
+OK   Velites: keine; Bogenschützen: höchstens Feuerpfeile (28.12.)  [][feuerpfeil]
+OK   Schildkröte einschalten
+BESCHUSS ohne Schildkröte {"verlust":42.7,"tote":2,"treffer":57,"abgewehrt":66,"geschosse":286} | mit {"verlust":7.5,"tote":0,"treffer":36,"abgewehrt":101,"geschosse":290}
+OK   Schildkröte mindert Beschussverlust (Leben) deutlich  ohne 42.7, mit 7.5 Lebenspunkte in 60 s
+TEMPO ohne {"v":1.06,"z":1,"fk":1} mit {"v":0.42,"z":0,"fk":0.62}
+OK   Schildkröte: Tempo etwa ×0,4 und enger Verband  0.42 gegen 1.06 m/s
+OK   keil einschalten
+OK   keil einschalten
+OK   keil einschalten
+OK   keil einschalten
+OK   keil einschalten
+OK   keil einschalten
+KEIL ohne {"stoesse":119,"abgewehrt":0,"zielVerlust":107.9} | mit {"stoesse":119,"abgewehrt":0,"zielVerlust":152.3}
+OK   Keil: Ansturm wuchtiger (Verlust des Ziels je Stoß höher)  je Stoß 0.91 -> 1.28
+OK   schildwall einschalten
+OK   schildwall einschalten
+OK   schildwall einschalten
+OK   schildwall einschalten
+OK   schildwall einschalten
+OK   schildwall einschalten
+SCHILDWALL ohne {"stoesse":83,"abgewehrt":59,"zielVerlust":9.8} | mit {"stoesse":82,"abgewehrt":78,"zielVerlust":4.1}
+OK   Phalanx/Schildwall: Reiteransturm von vorn bringt fast nichts (Verlust je Stoß unter 0,3)  je Stoß 0.12 -> 0.05; abgewehrt 59 -> 78
+OK   Schildwall: kann nicht laufen (Tempo höchstens Gehtempo)  (Befehl „laufen“ bleibt ohne Wirkung) höchstes Tempo 0.89, Gehen 1.04 m/s
+SALVE {"wahlVorher":"salve","speere1":40,"speere2":40,"mann":40}
+OK   Wurfsalve: Standardwahl bei Feind in Wurfweite
+OK   Wurfsalve: feuert (bis auf Gefallene/Unruhige) einmal je Mann  40 Speere bei 40 Mann
+OK   Wurfsalve: zweite Salve nicht möglich, keine weiteren Würfe  nach 26 s 0 weitere
+UI {"ui0":{"b":"Keil Keil · aus","op":"1"},"ui1":{"b":"Keil Keil · an","fa":"keil","zst":"bereit|bereit|bereit|bereit|bereit|bereit|231|Keil|bereit|bereit"},"fw":{"d":"7,7 (Keil)","fh":"Keil: eine Spitze, die den Gegner aufbrechen soll."}}
+OK   Knopf „Fähigkeit“ zeigt Keil, schaltet ein  Keil Keil · aus -> Keil Keil · an
+OK   Zustand „Keil“ auf der Einheitenkarte  bereit|bereit|bereit|bereit|bereit|bereit|231|Keil|bereit|bereit
+OK   Einheitenfenster: Abwehr ×0,85 und Erklärung  7,7 (Keil) / Keil: eine Spitze, die den Gegner aufbre
+OK   Kein Fähigkeits-Knopf ohne Fähigkeit (Velites)  Fähigkeitkeine
+OK   KI: Schildwall erst bei anstürmenden Reitern  vorher null, bei Ansturm true
+Bild: shot/faehigkeit_schildkroete.png
+FEHLER (Seite) keine
+ERGEBNIS 30 ok, 0 fehlgeschlagen
+PASS praetor: aushebbar, höchstens zwei, Kartenbild  {"f":"rom","hat":["rom"],"ohneTech":false,"frei":true,"kann":true,"eins":true,"zwei":false,"grund":"Höchstens 2 davon unter Waffen","name":"Prätorianer","kosten":145,"gewoehnlich":85,"staerke":[13.1,9.6],"sold":[13,8],"bild":6591,"u":"praetor","fremd":[]}
+PASS silbersch: aushebbar, höchstens zwei, Kartenbild  {"f":"makedonien","hat":["makedonien","ptolemaeer","seleukiden"],"ohneTech":null,"frei":true,"kann":true,"eins":true,"zwei":false,"grund":"Höchstens 2 davon unter Waffen","name":"Silberschilde","kosten":105,"gewoehnlich":60,"staerke":[9.8,8.2],"sold":[9,6],"bild":6323,"u":"silbersch","fremd":[]}
+PASS heilschar: aushebbar, höchstens zwei, Kartenbild  {"f":"karthago","hat":["karthago"],"ohneTech":null,"frei":true,"kann":true,"eins":true,"zwei":false,"grund":"Höchstens 2 davon unter Waffen","name":"Heilige Schar","kosten":96,"gewoehnlich":60,"staerke":[9.8,7],"sold":[9,6],"bild":6903,"u":"heilschar","fremd":[]}
+PASS gaesat: aushebbar, höchstens zwei, Kartenbild  {"f":"arverner","hat":["arverner","belger","massilia"],"ohneTech":null,"frei":true,"kann":true,"eins":true,"zwei":false,"grund":"Höchstens 2 davon unter Waffen","name":"Gaesaten","kosten":93,"gewoehnlich":52,"staerke":[9.8,7],"sold":[8,6],"bild":6207,"u":"gaesat","fremd":[]}
+PASS Freie Schlacht Epoche 0: eigene Figuren  [["A1_praetorianer",null,null,1,false,40,72],["A7_silberschild",null,null,1,false,40,65],["A2_heiligeschar",null,null,1,false,40,77],["A6_gaesat",null,null,1,false,40,65],["A6_reiter",null,null,1,false,20,70]]
+PASS Schlacht Epoche 0 läuft durch  {"ph":"ende","t":463,"g":[19,78]}
+PASS plattenr: aushebbar, höchstens zwei, Kartenbild  {"f":"angelsachsen","hat":["angelsachsen","asturien","balten","burgunder","daenemark","cordoba","boehmen","iren","kiewer_rus","kirchenstaat","frankreich","italien","schottland","langobarden","nordleute","northumbria","ostfranken","polanen","venedig","sveakoenige","wikinger"],"ohneTech":false,"frei":true,"kann":true,"eins":true,"zwei":false,"grund":"Höchstens 2 davon unter Waffen","name":"Plattenreiter","kosten":203,"gewoehnlich":150,"staerke":[23.9,16],"sold":[18,14],"bild":10223,"u":"plattenr","fremd":[]}
+PASS Freie Schlacht Epoche 2: eigene Figuren  [["M2_plattenreiter","P_harnisch",null,1,false,20,70],["M2_ritter",null,null,1,false,20,70]]
+PASS Schlacht Epoche 2 läuft durch  {"ph":"ende","t":280,"g":[10,7]}
+PASS gewalth: aushebbar, höchstens zwei, Kartenbild  {"f":"schweiz","hat":["schweiz"],"ohneTech":null,"frei":true,"kann":true,"eins":true,"zwei":false,"grund":"Höchstens 2 davon unter Waffen","name":"Gewalthaufen","kosten":140,"gewoehnlich":90,"staerke":[17.8,12.3],"sold":[13,9],"bild":9807,"u":"gewalth","fremd":[]}
+PASS almogavar: aushebbar, höchstens zwei, Kartenbild  {"f":"aragon","hat":["aragon","kastilien"],"ohneTech":null,"frei":true,"kann":true,"eins":true,"zwei":false,"grund":"Höchstens 2 davon unter Waffen","name":"Almogavaren","kosten":172,"gewoehnlich":128,"staerke":[22.1,15.8],"sold":[15,12],"bild":7291,"u":"almogavar","fremd":[]}
+PASS doppels: aushebbar, höchstens zwei, Kartenbild  {"f":"brandenburg","hat":["brandenburg","deutschorden","schweiz","reichsfuersten","habsburg","kursachsen"],"ohneTech":null,"frei":true,"kann":true,"eins":true,"zwei":false,"grund":"Höchstens 2 davon unter Waffen","name":"Zweihänder-Doppelsöldner","kosten":191,"gewoehnlich":128,"staerke":[24.4,15.8],"sold":[17,12],"bild":13459,"u":"doppels","fremd":[]}
+PASS Freie Schlacht Epoche 3: eigene Figuren  [["M2_gewalthaufe",null,null,1,false,40,65],["M2_almogavar",null,null,1,false,40,62],["N1_doppelsoeldner",null,null,1,true,40,62],["N1_reiter",null,null,1,false,20,70]]
+PASS Schlacht Epoche 3 läuft durch  {"ph":"ende","t":378,"g":[35,16]}
+PASS langkerl: aushebbar, höchstens zwei, Kartenbild  {"f":"preussen","hat":["preussen"],"ohneTech":null,"frei":true,"kann":true,"eins":true,"zwei":false,"grund":"Höchstens 2 davon unter Waffen","name":"Lange Kerls","kosten":173,"gewoehnlich":105,"staerke":[21.3,14.7],"sold":[16,11],"bild":10067,"u":"langkerl","fremd":[]}
+PASS graureiter: aushebbar, höchstens zwei, Kartenbild  {"f":"grossbritannien","hat":["grossbritannien"],"ohneTech":null,"frei":true,"kann":true,"eins":true,"zwei":false,"grund":"Höchstens 2 davon unter Waffen","name":"Schottische Graue Reiter","kosten":294,"gewoehnlich":210,"staerke":[35.8,23.1],"sold":[25,19],"bild":11019,"u":"graureiter","fremd":[]}
+PASS Freie Schlacht Epoche 4: eigene Figuren  [["N1_langerkerl",null,null,1.07,false,40,75],["N2_graureiter",null,"schimmel",1,false,20,64],["N2_reiter",null,null,1,false,20,64]]
+PASS Schlacht Epoche 4 läuft durch  {"ph":"ende","t":323,"g":[5,20]}
+PASS höchstens zwei seltene Einheiten je Volk  [["asturien","almogavar","plattenr"],["schottland","plattenr","graureiter"],["aragon","almogavar","plattenr"],["brandenburg","doppels","langkerl"],["deutschorden","doppels","plattenr"],["schweiz","doppels","gewalth"],["reichsfuersten","doppels","plattenr"],["habsburg","doppels","plattenr"],["kastilien","almogavar","plattenr"],["england","plattenr","graureiter"],["kursachsen","doppels","plattenr"]]
+PASS keine Seitenfehler  []
+20/20
+ENDE 0 nach 563 s
