@@ -1,0 +1,25 @@
+PASS übliche Ordnung: Phalanx, Hopliten, freier Kampf, Römer ohne  ["sar","hoplit","frei","frei","","",""]
+PASS Kelten: Schildwall, Germanen mit Schwert: Keil  ["schildwall","keil"]
+PASS Wechsel dauert einige Sekunden  {"r":true,"a":null,"m":null,"t":2.000000000000007,"e":"schildwall","lauf":true,"abbruch":"schildwall"}
+PASS zweites Tippen während des Wechsels bricht ihn ab  "schildwall"
+PASS Hinweis beim ersten Flankentreffer auf die Phalanx  "Pikenphalanx wird in der Flanke getroffen – dort ist die Phalanx schwach."
+PASS im Nahkampf kein Wechsel, ein laufender Wechsel endet mit dem Kontakt  {"eng":true,"fa":null,"r":false,"faT":0}
+PASS spätere Epoche: Wechsel sofort wie bisher  {"L":["keil"],"r":true,"fa":"keil","fo":"attacke"}
+PASS Pfeile treffen die Phalanx deutlich härter als Schildwall und Schildkröte  [63.2,46.8,14.7]
+PASS i-Fenster: Stark gegen / Schwach gegen  {"t":"Sarissen-Phalanx\nStark gegen Fußvolk und Reiter von vorn\nSchwach gegen Flanke und Rücken, Geschosse, Hang und Wald","h":434,"u":656,"hoehe":834}
+PASS i-Fenster passt auf den Schirm  {"t":"Sarissen-Phalanx\nStark gegen Fußvolk und Reiter von vorn\nSchwach gegen Flanke und Rücken, Geschosse, Hang und Wald","h":434,"u":656,"hoehe":834}
+PASS Epoche 2: übliche Ordnung  ["speer","gewalt","haie","schwarm","",""]
+PASS Epoche 3: übliche Ordnung  ["gewalt","linie","attacke","","plaenkler",""]
+PASS Epoche 4: übliche Ordnung  ["linie","kolonne","plaenkler","attacke","linie",""]
+PASS Epoche 2: i-Fenster Speerlinie  {"t":"Speerlinie\nStark gegen Reiter von vorn\nSchwach gegen Flanke, Beschuss","u":656,"hoehe":834}
+PASS Epoche 3: i-Fenster Pikenhaufen  {"t":"Pikenhaufen\nStark gegen Reiter und Fußvolk von vorn\nSchwach gegen Pfeile und Kugeln","u":656,"hoehe":834}
+PASS Epoche 4: i-Fenster Feuerlinie  {"t":"Feuerlinie\nStark gegen Beschuss (dünnes Ziel)\nSchwach gegen Flanke, Rücken, Reiter von der Seite","u":656,"hoehe":834}
+PASS Epoche 2: Speerwall sofort, ohne Laufen, langsamer  {"r":true,"fa":"schildwall","lauf":true,"v":0.8}
+PASS Epoche 2: Ritter mit Knopf im Reiterkeil  "Reiterkeil\nStark gegen dünne Linien\nSchwach gegen tiefe Linien, Speere"
+PASS Tempo der Grundordnung gilt von Anfang an (Sarissen 0,95, Hopliten 0,88)  [0.95,0.88]
+PASS Pikeniere: „Speerwall“ statt „Schild an Schild“  "Speerwall: Spitzen nach vorn gesenkt; die Einheit läuft nicht."
+PASS Epoche 0: Flankenangriff bleibt Flankenangriff  {"eng":true,"flank":1.5,"umf":1.5,"dreh":0,"m":[48,62]}
+PASS Epoche 3: Flankenangriff bleibt Flankenangriff  {"eng":true,"flank":1.5,"umf":1.5,"dreh":0,"m":[47,62]}
+PASS keine Fehler  []
+ERGEBNIS 23 ok, 0 fehlgeschlagen
+ENDE 0 nach 101 s

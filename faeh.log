@@ -1,0 +1,84 @@
+0:A1_hastatus:schildkroete+salve | 1:A1_hastatus:schildkroete+salve | 2:A1_hastatus:schildkroete+salve | 3:A1_hastatus:schildkroete+salve | 4:A1_triarius:schildwall | 5:A1_triarius:schildwall | 6:A1_veles: | 7:A1_eques:keil | 8:A1_eques:keil | 9:A7_phalangit:schildwall | 10:A7_phalangit:schildwall | 11:A7_hoplit:schildwall | 12:A7_hoplit:schildwall | 13:A7_hellenistisch: | 14:A7_toxotes: | 15:A7_hetairos:keil | 16:A6_reiter:keil | 17:A1_eques:keil | 18:A7_hetairos:keil
+OK   Hastati: Schildkröte + Wurfsalve  schildkroete+salve
+OK   Equites: Keil  keil
+OK   Hopliten/Phalanx: Schildwall  schildwall/schildwall
+OK   Velites/Bogenschützen: keine  [][]
+OK   Schildkröte einschalten
+BESCHUSS ohne Schildkröte {"verlust":26.7,"tote":1,"treffer":34,"abgewehrt":71,"geschosse":285} | mit {"verlust":7.2,"tote":0,"treffer":37,"abgewehrt":93,"geschosse":286}
+OK   Schildkröte mindert Beschussverlust (Leben) deutlich  ohne 26.7, mit 7.2 Lebenspunkte in 60 s
+TEMPO ohne {"v":1.05,"z":2,"fk":1} mit {"v":0.42,"z":1,"fk":0.62}
+OK   Schildkröte: Tempo etwa ×0,4 und enger Verband  0.42 gegen 1.05 m/s
+OK   keil einschalten
+OK   keil einschalten
+OK   keil einschalten
+OK   keil einschalten
+OK   keil einschalten
+OK   keil einschalten
+KEIL ohne {"stoesse":117,"abgewehrt":0,"zielVerlust":102.3} | mit {"stoesse":117,"abgewehrt":0,"zielVerlust":128.1}
+OK   Keil: Ansturm wuchtiger (Verlust des Ziels je Stoß höher)  je Stoß 0.87 -> 1.09
+OK   schildwall einschalten
+OK   schildwall einschalten
+OK   schildwall einschalten
+OK   schildwall einschalten
+OK   schildwall einschalten
+OK   schildwall einschalten
+SCHILDWALL ohne {"stoesse":82,"abgewehrt":61,"zielVerlust":6.9} | mit {"stoesse":84,"abgewehrt":76,"zielVerlust":1.7}
+OK   Phalanx/Schildwall: Reiteransturm von vorn bringt fast nichts (Verlust je Stoß unter 0,3)  je Stoß 0.08 -> 0.02; abgewehrt 61 -> 76
+OK   Schildwall: kann nicht laufen (Tempo höchstens Gehtempo)  (Befehl „laufen“ bleibt ohne Wirkung) höchstes Tempo 0.89, Gehen 1.04 m/s
+SALVE {"wahlVorher":"salve","speere1":40,"speere2":40,"mann":40}
+OK   Wurfsalve: Standardwahl bei Feind in Wurfweite
+OK   Wurfsalve: feuert (bis auf Gefallene/Unruhige) einmal je Mann  40 Speere bei 40 Mann
+OK   Wurfsalve: zweite Salve nicht möglich, keine weiteren Würfe  nach 26 s 0 weitere
+UI {"ui0":{"b":"Keil Keil · aus","op":"1"},"ui1":{"b":"Keil Keil · an","fa":"keil","zst":"bereit|bereit|bereit|bereit|bereit|bereit|231|Keil|bereit|bereit"},"fw":{"d":"7,7 (Keil)","fh":"Keil: eine Spitze, die den Gegner aufbrechen soll."}}
+OK   Knopf „Fähigkeit“ zeigt Keil, schaltet ein  Keil Keil · aus -> Keil Keil · an
+OK   Zustand „Keil“ auf der Einheitenkarte  bereit|bereit|bereit|bereit|bereit|bereit|231|Keil|bereit|bereit
+OK   Einheitenfenster: Abwehr ×0,85 und Erklärung  7,7 (Keil) / Keil: eine Spitze, die den Gegner aufbre
+OK   Kein Fähigkeits-Knopf ohne Fähigkeit (Velites)  Fähigkeitkeine
+OK   KI: Schildwall erst bei anstürmenden Reitern  vorher null, bei Ansturm true
+Bild: shot/faehigkeit_schildkroete.png
+FEHLER (Seite) keine
+ERGEBNIS 30 ok, 0 fehlgeschlagen
+PASS Temposchalter: 1 → 2 → 4 → ½ → 1  [[2,"2×"],[4,"4×"],[0.5,"½×"],[1,""]]
+PASS Pause: Marschziel vorgemerkt und auf der Karte angezeigt  {"d":true,"z":"Marsch"}
+PASS Pause: Drehen vorgemerkt  -1.326761808668261
+PASS Pause: Angriff vorgemerkt  [6,"Angriff"]
+PASS Pause: Fähigkeit schaltet (Antike: vorgemerkt, Wechsel läuft nach dem Weiter)  "keil"
+PASS Pause: Linie ziehen merkt die Front vor  {"d":true,"f":-0.01191107263800484}
+PASS Pause: nichts bewegt sich
+PASS Gruppenknopf nur bei Auswahl ab zwei
+PASS Zwei gewählt: „Gruppe“  {"da":true,"t":"Gruppe"}
+PASS Verbunden: Knopf heißt „Trennen“, Zeichen an beiden Karten  {"da":true,"t":"Trennen"}
+PASS Andere Karte: nur diese
+PASS Tipp auf die Karte wählt nur diese Einheit  [0]
+PASS Danach wieder die einzelne Einheit
+PASS Tipp auf das Zeichen wählt die Gruppe
+PASS Aufstellung: Ziehen an der gewählten Gruppe versetzt sie mit gleichen Abständen  {"q":{"q":[651.0102938111812,382.7249483392245],"v":[24,0],"s":[-10,-50]},"q2":{"v":[24,0],"s":[-21.350324908644787,-52.62344682828832]}}
+PASS Marsch in Ordnung: Abstände bleiben unterwegs und am Ziel  {"weg":[[[-30,-35,0,"steht",20,0,0,-30,-36],[0,-35,0,"steht",40,0,0.23,0,-36],[30,-35,0,"steht",40,0,0,30,-36]],[[-30,-35,0,"steht",20,0,0,-30,-36],[0,-35,0,"steht",40,0,0.23,0,-36],[30,-35,0,"steht",40,0,0,30,-36]],[[-30,-35,0,"steht",20,0,0,-30,-36],[0,-35,0,"steht",40,0,0.23,0,-36],[30,-35,0,"flieht",33,2.88,-2.99,29,-37]],[[-30,-35,0,"steht",20,0,0,-30,-36],[0,-35,0,"steht",40,0,0.23,0,-36],[30,-35,0,"flieht",31,2.88,-2.4,8,-81]],[[-30,-35,0,"steht",20,0,0,-30,-36],[0,-35,0,"steht",40,0,0.23,0,-36],[30,-35,0,"flieht",30,2.88,-2.51,-17,-124]],[[-30,-35,0,"steht",20,0,0,-30,-36],[0,-35,0,"steht",40,0,0.23,0,-36],[30,-35,0,"flieht",10,2.88,-2.38,-67,-136]]],"v0":[[-30,0],[30,0]],"mitte":[[-30,0.3],[30,-0.4]],"am":[[-30,0],[30,0]],"sp":[1.04,1.04,1.03],"walk":[1.6,1.08,1.04],"da":[false,false,false],"z":-35.54949452416771}
+PASS Alle im Schritt der Langsamsten  [1.04,1.04,1.03]
+PASS Angriff: die Gruppe verteilt sich der Reihe nach auf die Gegner gegenüber  {"z":[6,7,8],"x":[-22,0,22],"ex":[6,7,8],"fl":"flieht","w":2}
+PASS Fliehende zählen nicht zur Gruppe  {"z":[6,7,8],"x":[-22,0,22],"ex":[6,7,8],"fl":"flieht","w":2}
+PASS Höchstens vier Gruppen  {"geladen":true,"n":[true,true,true,true,false],"g":[0,1,2,3],"len":11}
+PASS karthago: 5 bis 7 Ordnungen, nichts überlappt, alles auf der eigenen Seite  {"treffen":[0,0,0],"linie":[0,0,0],"fluegel":[0,0,0],"mond":[0,0,0],"schuetzen":[0,0,0]}
+PASS makedonien: 5 bis 7 Ordnungen, nichts überlappt, alles auf der eigenen Seite  {"treffen":[0,0,0],"linie":[0,0,0],"fluegel":[0,0,0],"mond":[0,0,0],"schuetzen":[0,0,0]}
+PASS kelten: 5 bis 7 Ordnungen, nichts überlappt, alles auf der eigenen Seite  {"treffen":[0,0,0],"linie":[0,0,0],"fluegel":[0,0,0],"mond":[0,0,0],"schuetzen":[0,0,0]}
+PASS kreuzzug: 5 bis 7 Ordnungen, nichts überlappt, alles auf der eigenen Seite  {"treffen":[0,0,0],"linie":[0,0,0],"mond":[0,0,0],"schuetzen":[0,0,0],"haufen":[0,0,0],"wall":[0,0,0]}
+PASS neuzeit: 5 bis 7 Ordnungen, nichts überlappt, alles auf der eigenen Seite  {"linie":[0,0,0],"batterie":[0,0,0],"schuetzen":[0,0,0],"haufen":[0,0,0],"mond":[0,0,0],"fluegel":[0,0,0]}
+PASS napoleon: 5 bis 7 Ordnungen, nichts überlappt, alles auf der eigenen Seite  {"linie":[0,0,0],"batterie":[0,0,0],"schuetzen":[0,0,0],"mond":[0,0,0],"fluegel":[0,0,0]}
+PASS Fluss: Ordnungen weichen Wasser und Hindernissen aus  {"wall":[0,0,0,0],"haufen":[0,0,0,0],"linie":[0,0,0,0],"schuetzen":[0,0,0,0],"fluegel":[0,0,0,0],"mond":[0,0,0,0],"treffen":[0,0,0,0]}
+PASS Hügel und Wald: Ordnungen weichen Wasser und Hindernissen aus  {"wall":[0,0,0,0],"haufen":[0,0,0,0],"linie":[0,0,0,0],"schuetzen":[0,0,0,0],"fluegel":[0,0,0,0],"mond":[0,0,0,0],"treffen":[0,0,0,0]}
+PASS Gebirge: Ordnungen weichen Wasser und Hindernissen aus  {"wall":[0,0,0,0],"haufen":[0,0,0,0],"linie":[0,0,0,0],"schuetzen":[0,0,0,0],"fluegel":[0,0,0,0],"mond":[0,0,0,0],"treffen":[0,0,0,0]}
+PASS Eigene Ordnung: speichern und wieder stellen (nach Rollen)  {"s":true,"l":true,"d":0.006599708206898924,"e":36.15093359790311,"roh":[{"r":"schwert","x":-7.9,"z":-5.2,"br":10},{"r":"speer","x":-23.7,"z":13,"br":10}]}
+PASS Eigene Ordnung passt auf ein anderes Heer  {"n":9,"kreuz":[],"rand":0,"nass":0,"vorn":0}
+PASS Eigene Ordnung löschen
+PASS Ohne Speicher kein Absturz
+PASS Ein Tipp stellt alle auf  {"o":"linie","d":93.6558060132953,"on":true}
+PASS Nach Beginn keine Ordnungsleiste
+PASS Sturm: keine Schlachtordnung angeboten
+PASS Hinterhalt: keine Schlachtordnung angeboten
+PASS ipad: Leiste und Knöpfe überdecken sich nicht, Täfelchen ≥ 44 px  {"u":[],"karten":false,"klein":88,"O":[205.5,530,974.5,636]}
+PASS ipad: volle Knopfspalte passt  {"u":[],"P":[["bAlle",16,92],["bLauf",99,190],["bHalt",197,288],["bForm",295,386],["bRicht",392,469],["bFaeh",475,552],["bPause",16,92],["bTempo",99,175],["bBlick",182,258]]}
+PASS handy: Leiste und Knöpfe überdecken sich nicht, Täfelchen ≥ 44 px  {"u":[],"karten":false,"klein":72,"O":[111.5,206.625,732.5,292]}
+PASS handy: volle Knopfspalte passt  {"u":[],"P":[["bAlle",6,53],["bLauf",55,103],["bHalt",105,153],["bForm",155,203],["bRicht",205,252],["bFaeh",254,301],["bPause",6,53],["bTempo",55,102],["bBlick",104,152]]}
+PASS keine Fehler  []
+42/42
+ENDE 0 nach 415 s
