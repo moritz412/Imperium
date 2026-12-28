@@ -10,7 +10,7 @@ const {chromium}=require('playwright');const PORT=process.argv[2]||process.env.P
  ok('Aufstellung: drei Gesten',await hilfe()===3);
  const reihe=await p.evaluate(()=>new Set([...document.querySelectorAll('#feinde .fk')].map(e=>Math.round(e.getBoundingClientRect().top))).size);ok('Verstärkung in derselben Kartenreihe',reihe===1,reihe);
  await klick('.karte',50,125);await p.waitForTimeout(500);ok('Karte getippt: erste Geste erledigt',await hilfe()===2);
- await tipp(600,600);await p.waitForTimeout(500);ok('Feld getippt: zweite Geste erledigt',await hilfe()===1&&await p.evaluate(()=>localStorage.getItem('schlachtGesten'))==='3');
+ await tipp(1010,570);await p.waitForTimeout(500);ok('Feld getippt: zweite Geste erledigt',await hilfe()===1&&await p.evaluate(()=>localStorage.getItem('schlachtGesten'))==='3');
  await klick('#hgesten button');await p.waitForTimeout(500);ok('× blendet die Hilfe aus',await hilfe()===0&&await p.evaluate(()=>localStorage.getItem('schlachtGesten'))==='7');
  const alt=await p.evaluate(()=>[...document.querySelectorAll('#feinde .fk')].map(e=>{const r=e.getBoundingClientRect();return[r.left+r.width/2,r.bottom-6];}));
  await klick('#bBegin');await p.evaluate(()=>{SCHLACHT.kiSeiten(false,false);SCHLACHT.pause(true);});await p.waitForTimeout(800);
