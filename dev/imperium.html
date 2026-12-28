@@ -32620,7 +32620,7 @@ function eschStart(args){
   const g={id:'kampagne',n:PROV_DEF[ti].city||PROV_DEF[ti].name,seiten:[FACTIONS[pf].name,FACTIONS[ef].name],fahnen:[facPid(pf),facPid(ef)],text:'',einheiten};
   const B=BATTLE={esch:true,ti,ctx,done,attSide:playerAttacker?0:1,ended:false,units:[],sel:new Set(),paused:true,t:0};   // Platzhalter: andere Teile des Spiels warten, solange eine Schlacht läuft
   ESCH={B,ctx,ti,tags,a,playerAttacker,done,err:0,api:null,args};
-  $('#top').hidden=true;$('#sheet').hidden=true;$('#hint').hidden=true;tippZu();labelsEl.style.display='none';
+  $('#top').hidden=true;$('#sheet').hidden=true;$('#hint').hidden=true;window.tippZu&&tippZu();labelsEl.style.display='none';
   const root=$('#esch'),tpl=$('#eschTpl');
   root.textContent='';root.appendChild(tpl.content.cloneNode(true));root.hidden=false;
   const LS=ladeSchirm(ti,HI,root);   // ein Bild von der Karte bis aufs Feld (Spieltest 23.12.)
@@ -32771,7 +32771,7 @@ function startBattle(args){const{a,ti,playerAttacker,done}=args;
   buildFigures();
   B.init=[0,1].map(sidePower);
   CV=BCAM;BCAM.tx=0;BCAM.tz=10;BCAM.d=innerWidth<innerHeight?62:46;
-  $('#top').hidden=true;$('#sheet').hidden=true;$('#hint').hidden=true;tippZu();labelsEl.style.display='none';
+  $('#top').hidden=true;$('#sheet').hidden=true;$('#hint').hidden=true;window.tippZu&&tippZu();labelsEl.style.display='none';
   buildBattleUI();
   AUDIO.setTheme('battle');AUDIO.sfx('horn');
   briefing();
@@ -34526,7 +34526,7 @@ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();if(document.ge
 function grafikWeiter(){try{const k=sessionStorage.getItem(GWEG);if(!k)return null;sessionStorage.removeItem(GWEG);const s=readSave(k);return s&&!s.over?s:null;}catch(e){return null;}}
 function showStart(){try{applyUiTheme(true);}catch(e){}
   closeModal();S=null;UI.sel=null;UI.army=null;UI.mode='idle';
-  resetPeople();refreshAdj();applyEpochLook();renderDiff();renderBDiff();tippZu();
+  resetPeople();refreshAdj();applyEpochLook();renderDiff();renderBDiff();window.tippZu&&tippZu();
   syncTokens();$('#top').hidden=true;$('#sheet').hidden=true;$('#hint').hidden=true;
   renderChapters();try{renderScenarios();}catch(e){console.warn('Geschichten',e);}
 
@@ -38248,12 +38248,12 @@ const tErst=f=>provsOf(S.player).find(f);
 const TIPPS=[
   {k:'krise',neu:1,ok:()=>(S.invW&&S.invW.tgt===S.player||S.stm)&&tTodo('inv')&&{t:'Eine Krise naht: Rüste jetzt, sonst trifft sie dich unvorbereitet.',z:tKnopf(T_UHR),ico:'unruhe'}},
   {k:'ziel',neu:1,ok:()=>rivals(S.player).some(f=>atWar(S.player,f)&&kzOk(S.player,f))&&{t:'Kriegsziel erreicht: Biete Frieden an, bevor der Krieg dich auszehrt.',z:tKnopf(tDip),ico:'export'}},
-  {k:'belagern',ok:()=>{const a=S.armies.find(a=>a.f===S.player&&a.st==='belagern');return a&&{t:'Belagerung: Warte auf Leitern und Rammbock, sofortiges Stürmen kostet Männer.',z:tHeer(a),ico:'krieg'};}},
+  {k:'belagern',ok:()=>{const a=S.armies.find(a=>a.f===S.player&&a.st==='belagern');return a&&{t:'Belagerung: Warte auf Leitern und Rammbock, sofortiges Stürmen kostet Männer.',z:tHeer(a),ico:'heer'};}},
   {k:'schon',ok:()=>{const g=dif().grace;return S.turn>=g-3&&S.turn<g&&rivals(S.player).some(x=>x!=='horde'&&atWar(S.player,x))&&{t:'Die Schonfrist endet bald: Sichere die Grenze, sonst wirst du überrannt.',z:tKnopf(tDip),ico:'unruhe'};}},
   {k:'res',ok:()=>!S.fac[S.player].res&&{t:'Wähle eine Forschung: Sie bringt neue Truppen, Bauten und Waren.',z:tKnopf('#lst [data-lt="forsch"],#resBtn'),ico:'forschung'}},
   {k:'viertel',neu:1,ok:()=>{const pi=tViertel();if(pi!=null)return{t:`${tStadt(pi)} hat Platz: Ein Viertel gibt der Stadt ihre Stärke.`,z:tOrt(pi),ico:'bau'};}},
   {k:'bauplatz',ok:()=>!vqAn()&&tTodo('slots')&&{t:'Freier Bauplatz: Bauten bringen Gold, Ordnung oder bessere Truppen.',z:tKnopf(T_UHR),ico:'bau'}},
-  {k:'angriff',ok:()=>{const x=tAngriff();return x&&{t:x.t,z:tHeer(x.a),ico:'krieg'};}},
+  {k:'angriff',ok:()=>{const x=tAngriff();return x&&{t:x.t,z:tHeer(x.a),ico:'heer'};}},
   {k:'ambi',neu:1,ok:()=>AMBI.an()&&!!AMBI.offen()&&{t:'Wähle eine Ambition: Wer sie erfüllt, trägt ihren Titel für immer.',z:tKnopf(tReich),ico:'reich'}},
   {k:'ware',ok:()=>{const x=todoItems().find(x=>x.k==='need');return x&&{t:'Deinen Siedlungen fehlt Ware: Ohne sie wachsen sie kaum.',z:tKnopf(tGold),ico:'export'};}},
   {k:'veralt',neu:1,ok:()=>{if(!vqAn())return null;const pi=tErst(pi=>vtAn(pi)&&!S.prov[pi].vb&&viertelStand(pi).viertel.some(x=>x.veraltet));return pi!=null?{t:`Viertel in ${tStadt(pi)} veraltet: Erneuere es, sonst verliert es Wirkung.`,z:tOrt(pi),ico:'bau'}:null;}},
@@ -38283,8 +38283,8 @@ const TIPPS_S=[
   {k:'s_auf',ok:A=>A.phase==='aufstellung'&&{t:'Stell Fußvolk nach vorn, Schützen dahinter, Reiter schützen die Flügel.',z:tKnopf('#esch #bBegin'),ico:'heer'}},
   {k:'s_leiter',ok:A=>A.sturm&&ESCH.playerAttacker&&{t:'Mauer antippen: Leitern klettern, nur der Rammbock bricht das Tor.',ico:'bau'}},
   {k:'s_feuer',neu:1,ok:A=>{const F=A.feuer;return F&&F.L.length&&{t:'Feuer! Halte Abstand: Der Wind treibt es, Rauch blendet Schützen.',z:{x:F.L[0].x,z:F.L[0].z},ico:'unruhe'};}},
-  {k:'s_kessel',neu:1,ok:A=>{const u=A.units.find(u=>u.kessel&&sDa(u));return u&&{t:u.side?'Feind umzingelt: Er flieht nicht mehr und kämpft bis zuletzt.':'Dein Trupp ist eingekesselt: Brich den Ring von außen auf.',z:sPunkt(u),ico:'krieg'};}},
-  {k:'s_flanke',ok:A=>{if(A.phase!=='schlacht')return null;const U=sEig(A,0).filter(sDa),in_=U.find(u=>u.flank>1);if(in_)return{t:'Angriff in die Flanke: Dreh den Trupp oder schick Hilfe.',z:sPunkt(in_),ico:'krieg'};
+  {k:'s_kessel',neu:1,ok:A=>{const u=A.units.find(u=>u.kessel&&sDa(u));return u&&{t:u.side?'Feind umzingelt: Er flieht nicht mehr und kämpft bis zuletzt.':'Dein Trupp ist eingekesselt: Brich den Ring von außen auf.',z:sPunkt(u),ico:'heer'};}},
+  {k:'s_flanke',ok:A=>{if(A.phase!=='schlacht')return null;const U=sEig(A,0).filter(sDa),in_=U.find(u=>u.flank>1);if(in_)return{t:'Angriff in die Flanke: Dreh den Trupp oder schick Hilfe.',z:sPunkt(in_),ico:'heer'};
       const c=U.find(u=>u.def.reit&&!u.def.fern&&!u.engaged),g=sEig(A,1).find(u=>sDa(u)&&u.engaged);return c&&g&&{t:'Reiter frei: Fall dem Gegner in die Flanke, das bricht Mut.',z:sPunkt(g),ico:'heer'};}},
   {k:'s_deck',ok:A=>{if(A.phase!=='schlacht'||!A.wald)return null;const M=TIPP.men||(TIPP.men=new Map());let hit=null;for(const u of sEig(A,0)){const v=M.get(u);M.set(u,u.strength);if(!hit&&v!=null&&v-u.strength>=2&&!u.engaged&&sDa(u)&&!u.def.reit&&A.wald(u.cx,u.cz)<.3)hit=u;}
       if(!hit)return null;for(let x=-120;x<=120;x+=20)for(let z=-90;z<=90;z+=18)if(A.wald(x,z)>.5)return{t:'Beschuss! Im Wald treffen Pfeile und Kugeln viel seltener.',z:sPunkt(hit),ico:'heer'};return null;}},
@@ -38310,10 +38310,11 @@ function tippOrtBild(z){try{if(z.x!=null)return ESCH&&ESCH.api?ESCH.api.bildPos(
 function tippZeige(){const z=TIPP.ziel;if(!z)return;if(z.s){const e=[...document.querySelectorAll(z.s)].find(e=>e.offsetWidth&&getComputedStyle(e).visibility!=='hidden');tippGl(e||null);return;}
   const p=tippOrtBild(z);let r=$('#tippRing');if(!p){if(r)r.remove();return;}if(!r){r=document.createElement('div');r.id='tippRing';document.body.appendChild(r);}r.style.left=p[0]+'px';r.style.top=p[1]+'px';}
 // Platz: unten über dem, was dort steht; deckt er dabei einen Knopf zu, weiter nach oben
-function tippPlatz(){const d=TIPP.el;if(!d)return;const W=innerWidth,H_=innerHeight,w=d.offsetWidth,h=d.offsetHeight,x=Math.round((W-w)/2);
-  const R=[...document.querySelectorAll('button,select,input,a[href],#lst .lunten,#lst .ltab,#lst .lfad,#lst .lkopf,#esch #karten,#esch #hinweis,#esch #kraft,#esch #feinde')].filter(e=>!d.contains(e)&&e.offsetWidth&&e.offsetHeight&&getComputedStyle(e).visibility!=='hidden'&&!(e.id==='hinweis'&&!e.classList.contains('an'))).map(e=>e.getBoundingClientRect());
-  const frei=y=>!R.some(r=>r.left<x+w+4&&r.right>x-4&&r.top<y+h+4&&r.bottom>y-4);let y=H_-h-12;while(y>8&&!frei(y))y-=12;if(!frei(y))y=Math.round(H_*.22);
-  d.style.left=x+'px';d.style.top=y+'px';}
+function tippPlatz(){const d=TIPP.el;if(!d)return;const W=innerWidth,H_=innerHeight,w=d.offsetWidth,h=d.offsetHeight,X=[Math.round((W-w)/2),Math.round(W*.34-w/2),Math.round(W*.66-w/2),10,W-w-10].filter(x=>x>=8&&x+w<=W-8);
+  const E=[...document.querySelectorAll('button,select,input,a[href],#lst .lunten,#lst .ltab,#lst .lfad,#lst .lkopf,#esch #karten,#esch #hinweis,#esch #kraft,#esch #feinde')].filter(e=>!d.contains(e)&&e.offsetWidth&&e.offsetHeight&&getComputedStyle(e).visibility!=='hidden'&&!(e.id==='hinweis'&&!e.classList.contains('an')));
+  const fest=E.filter(e=>!labelsEl.contains(e)).map(e=>e.getBoundingClientRect()),alle=E.map(e=>e.getBoundingClientRect());
+  for(const R of[alle,fest])for(let y=H_-h-12;y>8;y-=10)for(const x of X)if(!R.some(r=>r.left<x+w+4&&r.right>x-4&&r.top<y+h+4&&r.bottom>y-4)){d.style.left=x+'px';d.style.top=y+'px';return;}
+  d.style.left=(X[0]||8)+'px';d.style.top=Math.round(H_*.22)+'px';}   // Marken auf der Karte zählen nur, wenn daneben noch Platz ist
 function tippKarteFrei(){return!!(S&&!S.mp&&!S.over&&!busy&&!BATTLE&&!ESCH&&$('#loading').hidden&&$('#modal').hidden&&!SZ.auf&&!CITYV&&$('#start').hidden&&!$('#top').hidden&&!document.querySelector('.cine'));}
 function tippTakt(){const jetzt=performance.now(),schl=!!ESCH;
   if(S&&S.turn>TIPP_ERF&&!schl){const M=tippMerk();if(!M.erf){M.erf=1;tippSpeichern();}}
