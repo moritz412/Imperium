@@ -488,6 +488,7 @@ let HN=0,_hx=0,_hz=0;
 const HC=[];   // Hindernisgruppen (sich berührende Kreise zu einem Umgehungskreis x,z,r zusammengefasst) für die Umgehung der Einheitsanker
 const SPL0=SPL.slice(),UMTREE=[];   // Bodenkarte ohne Gehöft · versteckte Bäume/Büsche/Steine (zum Zurückholen)
 async function umgebungLaden(){
+  await FOTO.laden();
   if(UMD!==null||UMFETCH)return;UMFETCH=true;
   try{const r=await fetch(AS+'figuren/umgebung.json');if(!r.ok)throw new Error('HTTP '+r.status);UMD=await r.json();}
   catch(e){UMD=false;console.warn('Umgebungsteile nicht geladen',e);return;}

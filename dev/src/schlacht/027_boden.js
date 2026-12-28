@@ -143,8 +143,8 @@ function stadt(L,Z,eigen){material();const W1=[1,1,1],D=[1,.92,.86],mu=[],o0=i=>
   S.haus=i=>({g:mu[wahlM[i]].G[0],m:M4[i],h:L[i]});   // Besuchsstadt: Wände vermessen
   return S;}
 /* Werkzeug für Zusatzmodule: dieselben Sammler, Bilder und dasselbe Material */
-const kit={q4,kasten,rohr,balken,wo,rein,mal,lin,UV,UVP,MASS,EIGEN,LAG,z,zw,wahl,ht,vn,fb,voro,material,netz,
-  get DET(){return DET;},set DET(v){DET=v;},set sd(v){sd=v;},set W(v){W=v;},set NS(v){NS=v;},set schichten(v){NL=v;},set antik(v){ANTD=!!v;DV=v?[.25,.5]:[3/14,1/3];},leer(){B={};},
+const kit={wandRahmen,q4,kasten,rohr,balken,wo,rein,mal,lin,UV,UVP,MASS,EIGEN,LAG,z,zw,wahl,ht,vn,fb,voro,material,netz,
+  get DET(){return DET;},set DET(v){DET=v;},set sd(v){sd=v;},set W(v){W=v;},set NS(v){NS=v;},set NR(v){NR=v;},set foto(v){FOTOAN=!!v;},get foto(){return FOTOAN;},set schichten(v){NL=v;},set antik(v){ANTD=!!v;DV=v?[.25,.5]:[3/14,1/3];},leer(){B={};},
   /* für WEHR (Mauern) */ dach,giebel,brunnen,stand,mat:Z=>stadtMat(0,0,Z),beginn(){B={};},zahl:()=>B.a?B.a.p.length/3:0,saat(s){sd=s;W=0;DET=0;}};
 /* Werkzeugkasten für andere Module (burg.js): die Bauteile samt Sammler */
 const werk={start(s,det){material();B={};sd=s||1;DET=det||0;W=0;T.length=1;T[0].identity();RAUCH.length=0;},netz,wo,rein,q4,kasten,balken,rohr,kugel,dach,fass,kiste,sack,scheite,karren,rad,huhn,korb,UV,UVP,MASS,lin,mal,z,zw,vn,fb,ht,get mat(){material();return SM;}};
@@ -181,7 +181,8 @@ function bilder(bau){
       q=.66+(t-.5)*.16+(n-.5)*.22;return[(q*1.02)*k+.56*(1-k),(q*.88)*k+.47*(1-k),(q*.68)*k+.35*(1-k),k*.6+n*.4];}}
     :{st:2.4,rau:.93,fn:(u,v)=>{const y=v*22,Y=Math.floor(y),ry=y-Y,x=u*5.5+(Y%2)*.5,X=Math.floor(x),rx=x-X,t=ht(((X%11)+11)%11,Y,3),n=fb(u,v,36,36,4,3),fl=fb(u,v,4,4,19,4),mo=ry<.24||rx<.05,pu=kl((fl-.56)*7);
       let c=mo?[.62+n*.14,.57+n*.13,.47+n*.1]:[.58+(t-.5)*.2+(n-.5)*.2,.40+(t-.5)*.12+(n-.5)*.14,.29+(n-.5)*.12];const p=[.70+n*.14,.66+n*.13,.57+n*.11];return[...c.map((q,i)=>q+(p[i]-q)*pu),(mo?.1:.6)+n*.3+pu*.2];}};
-  Object.assign(K.MASS,{ziegel:2,fassade:4.32,fachwand:1.6});}
+  Object.assign(K.MASS,{ziegel:2,fassade:4.32,fachwand:1.6});
+  K.EIGEN.marmorton=MARMOR;FOTO.anwenden(bau);}
 /* ---------- Bauteile ---------- */
 const HOLZ=['#6e5640','#7d6045','#5f4c3b','#86684a'].map(lin),FARBE=['#53604a','#6a3f2e','#46545c','#6d5a38'].map(lin);
 const SOCKEL=[[.55,.30,.21],[.80,.55,.28],[.50,.40,.30],[.72,.47,.26],[.62,.56,.46],[.48,.23,.18]];
@@ -213,9 +214,13 @@ function oeffnung([x,y,b,h,t],o){const h0=o.holz;
     for(let i=0;i<3;i++)kasten('holz',x+b-.16*(i+1),y,.0,x+b-.16*i-.01,y+h,.05+i*.012,mal(o.farbe,zw(.75,1.15)),'h');}}
 /* Wandstreifen mit Sockel und Öffnungen; oeff = [x,y,b,h,art], nach x geordnet, ohne Überschneidung in x */
 function wandF(L,y0,y1,oeff,o,so){const wm=o.wand;if(DET===2){return;}
+  K.wandRahmen(L,y0,y1,()=>{
   const teil=(a,b,c,d)=>{if(c-a<.01||d-b<.01)return;if(so&&b<so.h){const s=Math.min(so.h,d);quad(wm,a,b,c,s,mal(so.c,1),0,[.72,.72,1,1]);if(d>s)quad(wm,a,s,c,d,o.putz,0,[1,1,d>y1-.3?.66:1,d>y1-.3?.66:1]);}else quad(wm,a,b,c,d,o.putz,0,[b<y0+.3?.8:1,b<y0+.3?.8:1,d>y1-.3?.66:1,d>y1-.3?.66:1]);};
   let X=0;for(const q of oeff){const[x,y,b,h]=q;teil(X,y0,x,y1);teil(x,y0,x+b,y);teil(x,y+h,x+b,y1);X=x+b;}teil(X,y0,L,y1);
-  for(const q of oeff)oeffnung(q,o);}
+  for(const q of oeff)oeffnung(q,o);
+  /* Schmutzfahnen unter den Fensterbänken (dieselbe Putzfläche, oben dunkler, nach unten auslaufend) */
+  if(!DET&&K.foto)for(const[x,y,b,h,t]of oeff)if(t==='f'&&y-y0>.9){const s=K.MASS[wm],a=y-.08,u=y-.95,P=[[x+.14,u],[x+b-.14,u],[x+b+.05,a],[x-.05,a]];q4(wm,...P.map(p=>[p[0],p[1],.004]),P.map(p=>[p[0]/s,p[1]/s]),o.putz,[.99,.99,.86,.86]);}
+  });}
 /* Fernwand: je Geschoss ein Feld */
 function fernRing(w,d,y0,y1,o,so,x=0,zz=0){const n=Math.max(1,Math.round((y1-y0)/2.9)),h=(y1-y0)/n;ringsum(w,d,(L,i)=>{const u=ht(i,n,5);for(let g=0;g<n;g++){const a=y0+g*h;q4('fassade',[0,a,0],[L,a,0],[L,a+h,0],[0,a+h,0],[[u,0],[u+L/4.32,0],[u+L/4.32,1],[u,1]],o.putz,g===n-1?[1,1,.75,.75]:null);}
     if(so&&y0<.1)quad('putz',0,0,L,so.h*.8,so.c,.02);},x,zz);}
