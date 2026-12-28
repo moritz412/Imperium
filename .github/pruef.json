@@ -1,0 +1,1 @@
+[{"n": "rfeld", "c": "env WEIT=20 node -r ./cloud.js balance_mess.js feld 1-8"}, {"n": "zfeld", "c": "env TEMPO=zuegig WEIT=20 node -r ./cloud.js balance_mess.js feld 1-8"}, {"n": "rduell", "c": "node -r ./cloud.js balance_mess.js duell 1-4"}, {"n": "fuehrung", "c": "node -r ./cloud.js fuehrung_t.js"}]
