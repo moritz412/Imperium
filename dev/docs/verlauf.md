@@ -834,3 +834,10 @@ Tests: kz_t 6/6, smoke, welt_t 7/7, wesen_t 21/21, leiste_t 13/13, tisch_t 12/12
 - Meldung Moritz: Spuren der Pferde viel zu stark. Ursache: Alle Truppen zeichnen Flecken, Reiter mehr und größere, bis zu drei übereinander. Jetzt: wer durchzieht, höchstens ein Fleck je 3 m, kleiner und blasser, Reiter wie Fußvolk; aufgewühlt wird nur, wo gekämpft wird. Vorher/Nachher mit `spur_bild.js` angesehen (Wiese; Schnee, Wüste und Korn nicht einzeln verglichen).
 - Rom: kariertes Muster im Gesicht behoben.
 - Tests: smoke 4/4; besuch 35/35 auf dem Zweig vor der Zusammenführung. Sonst nichts gelaufen, da nur Darstellung. Echtes iPad nicht getestet.
+
+## v482 (28.12.) Feuerpfeile
+- Schalter „Pfeile / Feuerpfeile“ für Bogen- und Armbrustschützen zu Fuß; Werte in `dev/src/schlacht/016b_feuerpfeile.js` (`FEUERPFEIL`), Belege in `dev/docs/feuerpfeile.md`. Moritz: mehr Angst, weniger Moral beim Feind, ungenauer, töten aber auch.
+- Gemessen (Cloud, 12 Saaten, 60 s Beschuss, normal/Feuer): Tote Schwert 1,8/0,9, Phalanx 5,4/1,8; Moral Schwert 49/34, Reiter 68/29, Phalanx 18/43 (gegen die Phalanx sind normale Pfeile besser).
+- Rammbock, Leitern, Belagerungsturm (an der Mauer nach etwa 35 s durch zwei Einheiten), Holztor (etwa 220 s), Dächer und trockenes Feld können brennen. Nicht bei Regen und Schnee. Nicht für Westafrika und Amerika (kein Beleg) und berittene Schützen. Computer nutzt sie nur als Verteidiger gegen Gerät.
+- Tests auf dem Endstand: feuerpfeil (test, sturm), smoke 4/4, sturm 7/7, burg 19/19, ui2 20/20, faehigkeit, form, fuehrung, sicht 18/18, integ 24/24. Echtes iPad nicht getestet.
+- Offen: Am Holztor liefen in einem Testaufbau etwa 10 von 33 Schützen auf der Stelle. Kornfelder sehen aus der Höhe wie Strohmatten aus (Grafik).
