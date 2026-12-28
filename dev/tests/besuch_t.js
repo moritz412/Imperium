@@ -28,7 +28,7 @@ for(const stand of['klein','gross']){
     const c=A.lauf(1,.05).map(o=>({...o})),d=A.lauf(10,.05);let gleit=0;d.forEach((o,i)=>{const s=Math.hypot(o.x-c[i].x,o.z-c[i].z);if(s>.15&&!/gehen|tragen/.test(o.clip)&&!/gehen|tragen/.test(c[i].clip))gleit++;});
     let klone=0,eng=0;for(let i=0;i<d.length;i++)for(let j=i+1;j<d.length;j++){const r=Math.hypot(d[i].x-d[j].x,d[i].z-d[j].z);if(r<.3)eng++;if(r<1.1&&d[i].kit===d[j].kit&&d[i].art==='steht'&&d[j].art==='steht')klone++;}
     const clips={};d.forEach(o=>clips[o.clip]=(clips[o.clip]||0)+1);return{n:d.length,weg,gleit,klone,eng,clips};});
-  ok(stand+': 40 bis 80 Einwohner',e.n>=40&&e.n<=80,e.n);
+  ok(stand+': 55 bis 115 Einwohner',e.n>=55&&e.n<=115,e.n);
   /* 60 s Spielzeit, jede Sekunde gezählt: in Wänden, hängengeblieben (15 s keine 0,5 m), ineinander */
   const m=await p.evaluate(()=>{const A=STADTBESUCH;let wand=0,haengt=0,ineinander=0,proben=0,alt=A.leute;const bsp=[],bsh=[];const wege=alt.map(()=>0);let vor=alt;
     for(let s=1;s<=60;s++){const L=A.lauf(20,.05);L.forEach((o,i)=>{proben++;if(!A.roh(o.x,o.z)){wand++;if(bsp.length<4&&s%9===0)bsp.push(o);}wege[i]+=Math.hypot(o.x-vor[i].x,o.z-vor[i].z);});
@@ -39,6 +39,10 @@ for(const stand of['klein','gross']){
   /* Antippen eines Hauptbaus zeigt Name und Satz */
   const t=await p.evaluate(()=>{const A=STADTBESUCH;A.zuBau('curia',14);const I=A.stand.info.find(i=>i.q==='curia'),P=A.bildschirm(I.x,3,I.z);A.tippe(P[0],P[1]);const k=document.querySelector('#bes .bk');return{P,z:A.zustand,an:k.classList.contains('an'),n:k.querySelector('b').textContent,s:k.querySelector('p').textContent};});
   ok(stand+': Antippen zeigt Name und Satz',t.an&&t.n&&t.s.length>20,t);
+  {const blicke={start:null,forum:s=>[s.cx+3,s.cz+s.PR*.7,Math.PI],strasse:s=>[s.cx+Math.sin(s.stra[0])*(s.PR+14),s.cz-Math.cos(s.stra[0])*(s.PR+14),-s.stra[0]],markt:'markt'};
+    for(const[n,f]of Object.entries(blicke)){if(n==='markt')await p.evaluate(()=>STADTBESUCH.zuBau('markt',10,3));else if(f){const st2=await p.evaluate(()=>STADTBESUCH.stand);await p.evaluate(q=>STADTBESUCH.stelle(...q),f(st2));}
+      await p.evaluate(()=>{STADTBESUCH.lauf(100,.05);STADTBESUCH.schritte(2,.05);});Z[stand+' '+n]=await zahlen(p);
+      const nah=await p.evaluate(()=>{const A=STADTBESUCH;return A.leute.filter(o=>{const P=A.bildschirm(o.x,1,o.z),c=A.zustand;return P[2]<1&&P[0]>0&&P[0]<innerWidth&&P[1]>0&&P[1]<innerHeight&&Math.hypot(o.x-c.x,o.z-c.z)<40;}).length;});Z[stand+' '+n].leuteImBild40m=nah;}}
   await p.evaluate(()=>{const s=STADTBESUCH.stand;STADTBESUCH.setze({x:s.cx,z:s.cz,h:.7});});Z[stand+' Luft']=await zahlen(p);
   await p.close();}
 ok('klein und gross sind verschieden ausgebaut',JSON.stringify(namen.klein)!==JSON.stringify(namen.gross),namen);
@@ -46,6 +50,11 @@ ok('klein und gross sind verschieden ausgebaut',JSON.stringify(namen.klein)!==JS
 const bl=[];for(const s of[0,3]){const p=await seite(`besuch=rom&blick=markt&stufe=${s}&richtung=a&ohne=1&g=niedrig`);bl.push(await p.evaluate(()=>{const st=STADTBESUCH.stand,l=STADTBESUCH.lage();return{h:JSON.stringify(st.haeuser),p:JSON.stringify(st.plots),k:[l.x,l.y,l.z].map(v=>v.toFixed(2)).join(),n:st.info.filter(i=>i.q==='markt').map(i=>i.name),ui:document.querySelector('#bes .bn').getClientRects().length}}));await p.close();}
 ok('Stufe 0 und 3: gleiche Häuser, gleiche Bauplätze, gleicher Blickpunkt',bl[0].h===bl[1].h&&bl[0].p===bl[1].p&&bl[0].k===bl[1].k,bl.map(x=>[x.k,x.n]));ok('Standbild ohne Oberfläche',bl[0].ui===0&&bl[1].ui===0);
 /* ohne Schalter unverändert: Schlachtstadt zum Vergleich */
-{const p=await seite('mauer=2,0,stein,0,sturm&ring=4&gross=2&saat=11&plan=1&g=hoch');ok('Ohne ?besuch: Schlacht wie bisher, kein Besuch',await p.evaluate(()=>!window.STADTBESUCH&&!document.getElementById('bes')&&SCHLACHT.units.length>0));Z['Schlachtstadt (mit Heeren)']=await zahlen(p);await p.close();}
+{const p=await seite('mauer=2,0,stein,0,sturm&ring=4&gross=2&saat=11&plan=1&g=hoch');ok('Ohne ?besuch: Schlacht wie bisher, kein Besuch',await p.evaluate(()=>!window.STADTBESUCH&&!document.getElementById('bes')&&SCHLACHT.units.length>0));
+  /* kein türkiser Überlauf rund um die Sonne (alle Himmelsrichtungen, flacher Blick) */
+  let tuerkis=0;for(let k=0;k<8;k++){await p.evaluate(a=>{SCHLACHT.kamera(a,.06,140,0,0);},k*Math.PI/4);await p.waitForTimeout(1500);const png=(await p.screenshot({timeout:120000,path:'/tmp/bild_himmel'+k+'.png'}));
+    if(png)tuerkis+=await p.evaluate(async u=>{const i=new Image();i.src=u;await i.decode();const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const g=c.getContext('2d');g.drawImage(i,0,0);const d=g.getImageData(0,0,i.width,i.height*.6|0).data;let n=0;for(let q=0;q<d.length;q+=4)if(d[q+1]>246&&d[q+2]>232&&d[q]<d[q+1]-18)n++;return n;},'data:image/png;base64,'+png.toString('base64'));}
+  ok('Schlacht: kein türkiser Fleck im Himmel',tuerkis<60,tuerkis);Z['Schlachtstadt (mit Heeren)']=await zahlen(p);await p.close();}
 console.log('ZAHLEN '+JSON.stringify(Z,null,1));
+{const S=Z['Schlachtstadt (mit Heeren)'],B=Object.entries(Z).filter(([k])=>k!=='Schlachtstadt (mit Heeren)'),zu=B.filter(([k,v])=>v.aufrufe>=S.aufrufe||v.dreiecke>=S.dreiecke);ok('Besuch unter der Schlachtstadt mit Heeren (Aufrufe und Dreiecke)',!zu.length,zu);}
 ok('keine Seitenfehler',!err.length,err.slice(0,3));console.log(`${R.filter(x=>x).length}/${R.length}`);await b.close();process.exit(R.every(x=>x)?0:1);})();

@@ -235,11 +235,17 @@ function einrichten(E){const{NEUH,PLANA,RI,plan,y,scene,boxen:BX,GROSSE}=E,s=E.W
     {const[x,z]=F(-R*.45,-R*.3*s);brunnen(x,z,d,O.boxen);}if(g>0){const[x,z]=F(R*.45,R*.2*s);statue(x,z,d+(s>0?0:PI),O.boxen);}
     const n=[2,4,6][g];for(let i=0;i<n;i++){const u=(i%2?1:-1)*R*.62,v=(-.5+(i>>1)*.42)*R;const[x,z]=F(u,v*s);stand(x,z,d+(i%2?-PI/2:PI/2),i%4,O.boxen);}
     for(const u of[-R*.2,R*.2]){const[x,z]=F(u,R*.62*s);bank(x,z,d);}});
+  /* Blickfang der Ankunft: ein Tempel am hinteren Forumsrand, Front zum Haupttor */
+  let tempel=null;{const P=RI.st(RI.stra[0],RI.PR+20),l=Math.hypot(P[0]-RI.cx,P[1]-RI.cz)||1,gx=(P[0]-RI.cx)/l,gz=(P[1]-RI.cz)/l,tw=[8.5,11.5,13.5][g],td=[9,11,12][g],r=RI.PR-td/2-.5,x=RI.cx-gx*r,z=RI.cz-gz*r,ry=Math.atan2(gx,gz),sh=[5.2,6.6,7.6][g];
+    const art=muster0('v_forumtempel'+g,'Tempel',tw,td,HAUSAN.helfer.podium,{w:tw,d:td,n:g?6:4,sh,ph:2,r:[.36,.44,.5][g]});
+    O.bauten.push({art,x,z,ry,bw:tw,bd:td,h:sh+5});O.boxen.push({x,z,c:Math.cos(ry),s:Math.sin(ry),hb:tw/2+.3,ht:td/2+.3,h:sh+5});
+    O.info.push({q:'forum',x,z,ry,hb:tw/2+.5,ht:td/2+.5,h:sh+5,name:'Tempel am Forum',satz:'Vor seinen Stufen spricht man Recht, handelt und streitet.'});
+    tempel={x,z,ry,gx,gz,tw,td,sh,ph:2};}
   const M=K.netz();M.castShadow=true;M.receiveShadow=true;M.frustumCulled=false;K.W=0;M.layers.enable(2);if(netz){scene.remove(netz);netz.geometry.dispose();}netz=M;scene.add(M);
   for(const b of O.bauten)NEUH.push({kirche:1,viertelbau:1,art:b.art,x:b.x,y,z:b.z,ry:b.ry,s:1,bw:b.bw,bd:b.bd,b:1,t:1,h:b.h,r:.8,c:[.84,.78,.66]});
   /* Hofmauern, Zäune, Schuppen und Bäume der Straßenzüge zählen als Hindernis für Kamera und Leute */
   for(const q of PLANA.zaun){const dx=q[2]-q[0],dz=q[3]-q[1],L=Math.hypot(dx,dz),r=Math.atan2(-dz,dx);if(L>.3)O.boxen.push({x:(q[0]+q[2])/2,z:(q[1]+q[3])/2,c:Math.cos(r),s:Math.sin(r),hb:L/2,ht:.25,h:2.3});}
   for(const h of PLANA.hof){const r=h.art==='schuppen'?h.r*.7:h.art==='holz'?h.r*.8:h.art==='baum'?.5:h.art==='garten'?0:h.r*.6;if(r)O.boxen.push({x:h.x,z:h.z,c:Math.cos(h.ry||0),s:Math.sin(h.ry||0),hb:r,ht:r,h:h.art==='busch'||h.art==='mist'?1:3});}
-  ST={staende,arbeit,plots,info:O.info,boxen:O.boxen.concat(BX),baeume:O.baeume,RI,WA:E.WA,NEUH,y,g,plan,viertelVon:(x,z)=>viertelVon(RI,s,x,z)};}
+  ST={tempel,staende,arbeit,plots,info:O.info,boxen:O.boxen.concat(BX),baeume:O.baeume,RI,WA:E.WA,NEUH,y,g,plan,viertelVon:(x,z)=>viertelVon(RI,s,x,z)};}
 return{bauplaetze,freiraum,einrichten,get stand(){return ST;},V,kram:{amphore,kiste,korb,fass,bank}};})();
 

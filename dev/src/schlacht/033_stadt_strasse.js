@@ -73,6 +73,22 @@ function figur(x,z,ry,sockelH,gr){const st=lin('#cfc4ad'),m=lin('#e9e2d2'),rot=l
     const arm=(A,B,r)=>{const L=8;for(let i=0;i<L;i++){const a=i/L*6.283,b=(i+1)/L*6.283,P=(Q,w,rr)=>[(Q[0]+Math.cos(w)*rr)*g,(Q[1]+Math.sin(w)*rr)*g,Q[2]*g];K.q4('putz',P(A,a,r),P(A,b,r),P(B,b,r*.75),P(B,a,r*.75),[[0,0],[.1,0],[.1,.3],[0,.3]],m);}};
     arm([.26,1.42,0],[.40,1.12,.14],.085);arm([.40,1.12,.14],[.55,1.30,.52],.065);arm([-.27,1.42,0],[-.34,1.02,.05],.085);arm([-.34,1.02,.05],[-.24,.86,.2],.06);
     for(let i=0;i<10;i++){const t=i/10,u=(i+1)/10,P=(t,o)=>[(-.29+.52*t)*g,(1.46-.7*t+o)*g,(.175+.06*Math.sin(t*3.14))*g];K.q4('stoff',P(t,0),P(u,0),P(u,.11),P(t,.11),[[0,0],[1,0],[1,1],[0,1]],rot);}});});}
+/* ---------- Schrift aus Strichen: kurze lateinische Formen ---------- */
+const BUCH={A:'0,0 .5,1 1,0;.2,.4 .8,.4',C:'1,.85 .7,1 .3,1 0,.7 0,.3 .3,0 .7,0 1,.15',E:'1,1 0,1 0,0 1,0;0,.5 .8,.5',I:'.5,0 .5,1',L:'0,1 0,0 .9,0',M:'0,0 .1,1 .5,.3 .9,1 1,0',N:'0,0 0,1 1,0 1,1',O:'.3,0 0,.3 0,.7 .3,1 .7,1 1,.7 1,.3 .7,0 .3,0',
+  P:'0,0 0,1 .7,1 1,.8 .7,.5 0,.5',Q:'.3,0 0,.3 0,.7 .3,1 .7,1 1,.7 1,.3 .7,0 .3,0;.6,.3 1.1,-.12',R:'0,0 0,1 .7,1 1,.8 .7,.5 0,.5;.45,.5 1,0',S:'1,.85 .7,1 .2,1 0,.78 .2,.56 .8,.44 1,.22 .8,0 .3,0 0,.15',T:'0,1 1,1;.5,1 .5,0',V:'0,1 .5,0 1,1'};
+function wort(text,x,y,h,z,c){const b=h*.62,sp=h*.28,d=h*.13;let u=x-(text.length*b+(text.length-1)*sp)/2;
+  for(const k of text){for(const zug of(BUCH[k]||'').split(';')){const P=zug.split(' ').map(q=>q.split(',').map(Number)).filter(q=>q.length===2);
+      for(let i=1;i<P.length;i++){const ax=u+P[i-1][0]*b,ay=y+P[i-1][1]*h,bx=u+P[i][0]*b,by=y+P[i][1]*h,l=Math.hypot(bx-ax,by-ay)||1,nx=-(by-ay)/l*d/2,ny=(bx-ax)/l*d/2,ex=(bx-ax)/l*d*.35,ey=(by-ay)/l*d*.35;
+        K.q4('putz',[ax-ex-nx,ay-ey-ny,z],[bx+ex-nx,by+ey-ny,z],[bx+ex+nx,by+ey+ny,z],[ax-ex+nx,ay-ey+ny,z],[[0,0],[.1,0],[.1,.1],[0,.1]],c);}}u+=b+sp;}}
+function schild(x,y,text){const w=text.length*.2+.25;kk('holz',x-w/2,y,.05,x+w/2,y+.36,.11,lin('#c9a77a'));kk('holz',x-w/2-.04,y+.36,.03,x+w/2+.04,y+.42,.13,lin('#4a3020'));wort(text,x,y+.07,.22,.114,lin('#6a1a10'));}
+/* Rad und Handkarren mit Ladung, Pferdetränke, Tauben */
+function rad(x,y,z,r){const h=lin('#5c4028'),n=12;for(const s of[0,.09])for(let i=0;i<n;i++){const a=i/n*6.283,b=(i+1)/n*6.283,P=(w,q)=>[x+s,y+Math.sin(w)*q,z+Math.cos(w)*q],V=[P(a,r*.8),P(a,r),P(b,r),P(b,r*.8)];K.q4('holz',...(s?V:V.slice().reverse()),[[0,0],[.2,0],[.2,.2],[0,.2]],h);}
+  for(let i=0;i<4;i++){const a=i*.785,c=Math.cos(a),sn=Math.sin(a),P=(t,o)=>[x+.05,y+sn*t+c*o,z+c*t-sn*o];for(const f of[[-r,-.03],[-r,.03]])K.q4('holz',P(-r,-.03),P(r,-.03),P(r,.03),P(-r,.03),[[0,0],[1,0],[1,.1],[0,.1]],mal(h,.9));}}
+function karren(){const h=lin('#7a5a38'),T=STADTVIERTEL.kram;kk('holz',-.55,.62,-.9,.55,.72,.9,h);for(const s of[-1,1]){kk('holz',s*.55-.04,.72,-.9,s*.55+.04,1.05,.9,mal(h,.85));kk('holz',s*.4-.04,.6,.9,s*.4+.04,.68,2.0,mal(h,.7));}
+  rad(-.74,.55,-.1,.55);rad(.65,.55,-.1,.55);kk('holz',-.04,0,.75,.04,.62,.83,mal(h,.6));T.amphore(-.25,-.5,.9);
+  K.wo(0,.72,0,0,()=>{T.korb(.2,0,.35,.3,'#c49a3a');T.korb(-.22,0,.15,.26,'#b0502f');kk('stoff',-.45,0,-.8,.45,.34,-.2,lin('#b59a6a'),'u');});}
+function traenke(){const st=lin('#b9ac92');for(const[a,b,c,d]of[[-1.1,.3,1.1,.46],[-1.1,-.46,1.1,-.3],[-1.1,-.3,-.94,.3],[.94,-.3,1.1,.3]])kk('stein',a,0,b,c,.7,d,st,'u');kk('glas',-.94,.4,-.3,.94,.55,.3,[.75,1.0,1.05],'ulr');}
+function tauben(n){for(let i=0;i<n;i++){const x=rw(-1.6,1.6),z=rw(-1.6,1.6),c=lin(rwahl(['#8a8e96','#6f737c','#b8b4ac','#5a5c66']));K.wo(x,0,z,rw(0,6.28),()=>{K.wo(0,.07,0,0,()=>{K.rohr('putz',.035,.075,.05,7,c,0);K.wo(0,.05,0,0,()=>K.rohr('putz',.075,.03,.06,7,c,1));});K.wo(0,.14,.07,0,()=>K.rohr('putz',.028,.032,.06,6,mal(c,.7),1));kk('holz',-.02,.07,-.16,.02,.1,-.06,mal(c,.6));for(const s of[-.025,.025])kk('holz',s-.006,0,-.006,s+.006,.08,.006,lin('#8a4a3a'),'u');});}}
 /* ---------- Forum ---------- */
 function forum(ST,dazu){const R=ST.RI,s=ST.WA.s,d=R.plan?-s*R.dreh:0,P=R.PR,g=ST.g,st=lin('#cfc2a6'),dunkel=lin('#8d8272');
   K.wo(R.cx,ST.y,R.cz,d,()=>{
@@ -81,13 +97,25 @@ function forum(ST,dazu){const R=ST.RI,s=ST.WA.s,d=R.plan?-s*R.dreh:0,P=R.PR,g=ST
         K.q4('stein',[X0,.035,Z1],[X1,.035,Z1],[X1,.035,Z0],[X0,.035,Z0],[[X0/m,Z1/m],[X1/m,Z1/m],[X1/m,Z0/m],[X0/m,Z0/m]],mal(c,rw(.82,1.02)));}};
     const q=P*.62;band(-q,-q,q,-q+1,st);band(-q,q-1,q,q,st);band(-q,-q+1,-q+1,q-1,st);band(q-1,-q+1,q,q-1,st);band(-1.1,-q+1,1.1,q-1,mal(st,.9));band(-q+1,-.35,-1.1,.35,dunkel);band(1.1,-.35,q-1,.35,dunkel);});
   const w=(u,v)=>{const c=Math.cos(d),sn=Math.sin(d);return[R.cx+u*c+v*sn,R.cz-u*sn+v*c];};
-  /* Rednerbühne */
-  if(g>0){const[x,z]=w(0,-P*.5*s);K.wo(x,ST.y,z,d+(s>0?0:Math.PI),()=>{kk('stein',-4,0,-1.6,4,1.15,1.4,mal(st,.88),'u');kk('stein',-4.15,1.15,-1.75,4.15,1.32,1.55,st);for(let i=0;i<5;i++){const a=-3.8+i*1.55;platte('putz',a,.2,a+1.3,.95,1.41,i&1?lin('#8a3a28'):lin('#d8cdb4'));}
-      for(let i=0;i<4;i++)kk('stein',4,0,-1.0+i*.0,5.6-i*.4,.29*(i+1),.9,mal(st,.8+.05*i),'u');for(let i=0;i<9;i++){kk('stein',-4+i*1-.07,1.32,1.36,-4+i*1+.07,2.1,1.5,st,'u');}kk('stein',-4.1,2.1,1.32,4.1,2.2,1.54,st);});dazu(x,z,5.8,2,d);}
+  /* wo steht der Tempel aus Sicht des Platzes? +1/-1 entlang v */
+  const T0=ST.tempel,vt=T0?Math.sign((T0.x-R.cx)*Math.sin(d)+(T0.z-R.cz)*Math.cos(d))||1:-s;
+  /* Rednerbühne: seitlich, zum Platz gewandt */
+  if(g>0){const[x,z]=w(-P*.64,P*.22*vt);K.wo(x,ST.y,z,d+Math.PI/2,()=>{kk('stein',-4,0,-1.6,4,1.15,1.4,mal(st,.88),'u');kk('stein',-4.15,1.15,-1.75,4.15,1.32,1.55,st);for(let i=0;i<5;i++){const a=-3.8+i*1.55;platte('putz',a,.2,a+1.3,.95,1.41,i&1?lin('#8a3a28'):lin('#d8cdb4'));}
+      for(let i=0;i<4;i++)kk('stein',4,0,-1.0+i*.0,5.6-i*.4,.29*(i+1),.9,mal(st,.8+.05*i),'u');for(let i=0;i<9;i++){kk('stein',-4+i*1-.07,1.32,1.36,-4+i*1+.07,2.1,1.5,st,'u');}kk('stein',-4.1,2.1,1.32,4.1,2.2,1.54,st);wort('SPQR',0,.42,.5,1.43,lin('#e8d9b0'));});dazu(x,z,5.8,2,d+Math.PI/2);}
   /* Ehrensäulen mit Standbildern und Marktbuden mit Ware am Boden */
   const n=[1,2,4][g];for(let i=0;i<n;i++){const u=(i&1?1:-1)*P*.3,v=(i<2?.12:.44)*P*s;const[x,z]=w(u,v);figur(x,z,d+(s>0?0:Math.PI),i<2?2.3:1.6,1.15);dazu(x,z,.9,.9,0);}
   const T=STADTVIERTEL.kram;for(let i=0;i<[3,5,7][g];i++){const a=i*2.4+.7,r=P*(.34+.28*((i*5)%3)/3),x=R.cx+Math.sin(a)*r,z=R.cz+Math.cos(a)*r;if(Math.abs((x-R.cx)*Math.cos(d)-(z-R.cz)*Math.sin(d))<2.2)continue;
-    K.wo(x,ST.y,z,rw(0,6.28),()=>{const c=lin(rwahl(TUCH));K.q4('stoff',[-.9,.03,.7],[.9,.03,.7],[.9,.03,-.7],[-.9,.03,-.7],[[0,0],[1,0],[1,1],[0,1]],c);T.korb(-.5,.03,-.25,.27,'#b0502f');T.korb(.1,.03,.2,.3,'#c49a3a');T.amphore(.6,-.35,1.1);T.amphore(.75,.05,.9);T.kiste(-.45,.03,.35,1,.4);});dazu(x,z,1.0,.9,0);}}
+    K.wo(x,ST.y,z,rw(0,6.28),()=>{const c=lin(rwahl(TUCH));K.q4('stoff',[-.9,.03,.7],[.9,.03,.7],[.9,.03,-.7],[-.9,.03,-.7],[[0,0],[1,0],[1,1],[0,1]],c);T.korb(-.5,.03,-.25,.27,'#b0502f');T.korb(.1,.03,.2,.3,'#c49a3a');T.amphore(.6,-.35,1.1);T.amphore(.75,.05,.9);T.kiste(-.45,.03,.35,1,.4);});dazu(x,z,1.0,.9,0);}  /* Inschrift am Tempelfries und auf einer Tafel an der Front */
+  if(T0){K.wo(T0.x,ST.y,T0.z,T0.ry,()=>{const zf=T0.td/2-3.5;wort('SPQR',0,T0.ph+T0.sh+.22,.5,zf+.06,lin('#5a1c10'));});}
+  /* Leben am Platz: Karren mit Ladung, Tränke, Krüge, Bänke, Tauben. Lage in Platzmaßen (u quer, v zum Tempel hin) */
+  const lege=(u,v,ry,hb,ht,fn)=>{const[x,z]=w(u*P,v*P*vt);if(T0&&Math.abs((x-T0.x)*Math.cos(T0.ry)-(z-T0.z)*Math.sin(T0.ry))<T0.tw/2+hb&&Math.abs((x-T0.x)*Math.sin(T0.ry)+(z-T0.z)*Math.cos(T0.ry))<T0.td/2+ht)return null;K.wo(x,ST.y,z,d+ry,fn);if(hb)dazu(x,z,hb,ht,d+ry);return[x,z];};
+  {const q=lege(.36,-.5,.5,.9,1.3,karren);if(q)ST.arbeit.push([q[0]+1.5,q[1]+.3,q[0],q[1]]);}
+  if(g>0)lege(-.5,-.55,2.3,.9,1.3,karren);
+  lege(-.34,-.34,.2,1.15,.5,traenke);
+  for(const[u,v,r]of[[.56,.34,1.57],[-.56,.6,-1.57],[.22,-.72,0],[-.22,-.72,0]])lege(u,v,r,.95,.3,()=>STADTVIERTEL.kram.bank(0,0,0));
+  for(const[u,v]of[[.5,.55],[-.44,.02],[.2,.5]])lege(u,v,rw(0,6),.7,.5,()=>{const t=STADTVIERTEL.kram;for(let i=0;i<5;i++)t.amphore((i%3)*.42-.4,(i/3|0)*.4-.2,rw(.95,1.35));});
+  for(const[u,v]of[[.14,-.2],[-.2,.34],[.3,.62]])lege(u,v,0,0,0,()=>tauben(7));
+}
 /* ---------- alles aufbauen ---------- */
 /* raw(x,z): Feld frei nach Häusern und Kram; dazu(x,z,hb,ht,ry): neue Sperrfläche */
 function bauen(ST,raw,dazu){rs=4111+ST.plan.saat*7;K=HAUS.kit;K.material();K.leer();K.sd=977;K.W=1;K.DET=0;const R=ST.RI,zahl={tuer:0,laden:0,schrift:0,schaden:0};
@@ -96,13 +124,13 @@ function bauen(ST,raw,dazu){rs=4111+ST.plan.saat*7;K=HAUS.kit;K.material();K.lee
     for(const s of seiten(H)){const ry=h.ry+s.k*Math.PI/2,c=Math.cos(ry),sn=Math.sin(ry),welt=(u,t)=>[h.x+u*c+t*sn,h.z-u*sn+t*c];
       for(const[a,b,d]of glatt_(s,2.6)){const m=(a+b)/2,L=b-a;if(![a+.3,m,b-.3].every(u=>raw(...welt(u,d+.8))))continue;
         const[x,z]=welt(0,d);K.wo(x,h.y,z,ry,()=>{let frei=[[a,b]];const q=rz();
-          if(L>=2.8&&q<.34){const u=rw(a+1.35,b-1.35);laden(u);zahl.laden++;frei=[[a,u-1.35],[u+1.35,b]];dazu(...welt(u,d+.3),1.2,.3,ry);}
+          if(L>=2.8&&q<.34){const u=rw(a+1.35,b-1.35);laden(u);zahl.laden++;schild(u,2.72,rwahl(['PANIS','VINVM','OLEVM','SALVE','PANIS','VINVM']));frei=[[a,u-1.35],[u+1.35,b]];dazu(...welt(u,d+.3),1.2,.3,ry);}
           else if(q<.74){const u=rw(a+.75,b-.75);tuer(u);zahl.tuer++;frei=[[a,u-.75],[u+.75,b]];}
-          const so=rz()<.55;for(const[p,q2]of frei){const l=q2-p;if(l<.6)continue;if(so)sockel(p,q2);const u=(p+q2)/2;
-            if(l>=1.9&&rz()<.22){schrift(u,1.35);zahl.schrift++;}else if(rz()<.6){schaden(rw(p+.3,q2-.3),rz()<.6?rw(.15,.5):rw(1.4,2.2),rw(.22,Math.min(.55,l*.3)));zahl.schaden++;}
-            if(l>=1.4&&rz()<.55){const v=rw(p+.6,q2-.6);kram(v);dazu(...welt(v,d+.28),.6,.3,ry);}}});}
+          const so=rz()<.85;for(const[p,q2]of frei){const l=q2-p;if(l<.6)continue;if(so)sockel(p,q2);const u=(p+q2)/2;
+            if(l>=1.9&&rz()<.3){if(rz()<.5)schrift(u,1.35);else{const t=rwahl(['SPQR','AVE','SALVE','VOTA','LEPOS']);platte('putz',u-t.length*.14-.15,1.42,u+t.length*.14+.15,1.9,.008,[.9,.85,.72]);wort(t,u,1.51,.3,.012,lin('#8a2318'));}zahl.schrift++;}else if(rz()<.6){schaden(rw(p+.3,q2-.3),rz()<.6?rw(.15,.5):rw(1.4,2.2),rw(.22,Math.min(.55,l*.3)));zahl.schaden++;}
+            if(l>=1.4&&rz()<.75){const v=rw(p+.6,q2-.6);kram(v);dazu(...welt(v,d+.28),.6,.3,ry);}}});}
       /* leere Obergeschosse: ein Fenster mit Läden */
-      for(const[a,b,d]of glatt_(s,4.4)){if(b-a>=1.6&&rz()<.6&&raw(...welt((a+b)/2,d+.8))){const[x,z]=welt(0,d);K.wo(x,h.y,z,ry,()=>fenster(rw(a+.75,b-.75),2.95));}}}}
+      for(const[a,b,d]of glatt_(s,4.4)){if(b-a>=1.6&&rz()<.85&&raw(...welt((a+b)/2,d+.8))){const[x,z]=welt(0,d);K.wo(x,h.y,z,ry,()=>fenster(rw(a+.75,b-.75),2.95));}}}}
   const M=K.netz();K.W=0;M.castShadow=true;M.receiveShadow=true;M.frustumCulled=false;M.layers.enable(2);if(netz){scene.remove(netz);netz.geometry.dispose();}netz=M;scene.add(M);
   return zahl;}
 return{bauen,belegt,figur:(x,z,ry,h,g)=>{K=HAUS.kit;figur(x,z,ry,h,g);}};})();

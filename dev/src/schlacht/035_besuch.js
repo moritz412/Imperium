@@ -125,7 +125,9 @@ function blickpunkt(q){const P=ST.plots[q]||ST.plots.markt;const g=Math.max(P.w,
   return{p:[px,hy,pz],l:[P.x-rx*ab,y+2.5,P.z-rz*ab],fov:48};}
 function start(){
   ST=STADTVIERTEL.stand;if(!ST)return false;raster();
-  const RI=ST.RI,a=RI.stra[0],q=RI.PR+(ST.g?22:16),P=RI.st(a,q),N=standort(P[0],P[1]);S.x=N[0];S.z=N[1];S.yaw=offeneRichtung(S.x,S.z,Math.atan2(RI.cx-S.x,RI.cz-S.z),9);
+  const RI=ST.RI,a=RI.stra[0],q=RI.PR+[7,9,10][ST.g],P=RI.st(a,q),N=standort(P[0],P[1]),T=ST.tempel;S.x=N[0];S.z=N[1];
+  /* Ankunft: Blick auf den Tempel am Forum */
+  {const w=T?Math.atan2(T.x-S.x,T.z-S.z):Math.atan2(RI.cx-S.x,RI.cz-S.z);S.yaw=offen(S.x,S.z,w)>=8?w:offeneRichtung(S.x,S.z,w,9);S.pitch=.09;}
   markerWeg();   // keine Schlachtmarken: Kreise, Fahnen, Orte
   hemi.intensity*=1.55;hemi.groundColor.lerp(new THREE.Color(0xc9ae84),.5);renderer.toneMappingExposure*=1.07;   // Schatten auf Augenhöhe heller
   if(HSTADT){HSTADT.sofort=true;HSTADT.det=HANDY?1:1.45;}   // Häuser in der Nähe immer ganz: kein Punktmuster beim Stufenwechsel
