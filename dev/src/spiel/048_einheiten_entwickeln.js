@@ -286,7 +286,7 @@ const PIC=(()=>{
   const upkKey=(f,role,name,e)=>{try{const n=(name||'').replace(/ \(Veteranen\)$/,'');for(const[r,k]of UPK)if(r.test(n))return k;const cu=facCul(f),p=facPid(f);
     if(cu==='germanisch'&&/Landsknecht/.test(n))return'de_u_landsknecht';if(cu==='germanisch'&&/Grenadier/.test(n))return'de_u_grenadier';
     if(cu==='habescha'){if(role==='cav')return'hb_u_lanzenreiter';if(role==='spear')return'hb_u_schildtraeger';}
-    if(['majapahit','sunda','srivijaya','mataram'].includes(p)&&role==='spear')return'oa_sa_u_majapahit';if(role==='art'&&e<=2)return'u_art_e'+e;}catch(err){}return null;};
+    if(['majapahit','sunda','srivijaya','mataram'].includes(p)&&role==='spear')return'oa_sa_u_majapahit';if(role==='art'&&(e===1||e===2)){const v=VKEY[n];if(!v||v==='chinkat')return'u_art_e'+e;}/* Bombarden und Torsionsgeschütze behalten ihr eigenes Bild (Moritz 28.12.) */}catch(err){}return null;};
   const upkImg=(f,role,name,e)=>{const k=upkKey(f,role,name,e);if(!k)return null;if(!UIMGS[k]){if(PKU[k]){const I=new Image();I.onload=uiDone;I.src=PKU[k];UIMGS[k]=I;}else{pkUrl(k);return null;}}const I=UIMGS[k];return I.complete&&I.naturalWidth?I:null;};
   const pkUnits=p=>{for(const k of PKREG[p]||[])if(/(^u_|_u_)/.test(k)&&PKU[k]&&!UIMGS[k]){const I=new Image();I.onload=uiDone;I.src=PKU[k];UIMGS[k]=I;}};
   const uimg=(e,role)=>{const I=UIMGS[`u_e${e}_${role}`];return I&&I.complete&&I.naturalWidth?I:null;};

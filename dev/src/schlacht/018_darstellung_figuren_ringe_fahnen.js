@@ -172,8 +172,8 @@ function ringBauen(farbe,op,geo){   // Ring, dessen Punkte dem Gelände folgen (
   m.frustumCulled=false;m.renderOrder=1;return m;
 }
 function ringSetzen(m,cx,cz,rot,sx,sz,dy){
-  const p=m.geometry.attributes.position,a=p.array,b=m.geometry.userData.base,c=Math.cos(rot),s=Math.sin(rot);
-  for(let i=0;i<a.length;i+=3){const lx=b[i]*sx,lz=b[i+2]*sz,x=cx+lx*c+lz*s,z=cz-lx*s+lz*c;a[i]=x;a[i+1]=H(x,z)+dy;a[i+2]=z;}
+  const p=m.geometry.attributes.position,a=p.array,b=m.geometry.userData.base,c=Math.cos(rot),s=Math.sin(rot),fl=!!BU&&Math.max(sx,sz)<16,hc=fl?H(cx,cz):0;   // an der Burg laufen Marken auf Brücke und Damm nicht den Felsen hinunter
+  for(let i=0;i<a.length;i+=3){const lx=b[i]*sx,lz=b[i+2]*sz,x=cx+lx*c+lz*s,z=cz-lx*s+lz*c;let h=H(x,z);if(fl&&Math.abs(h-hc)>1.4)h=hc;a[i]=x;a[i+1]=h+dy;a[i+2]=z;}
   p.needsUpdate=true;
 }
 /* Zielmarken (26.12.2026): jede marschierende eigene Truppe zeigt am Ziel ihren Platz mit Blickrichtung und eine Spur dorthin; gewählte hell, die anderen blass, Angriffe rot zum Gegner. */
@@ -182,7 +182,7 @@ const ZM=(()=>{let L=null;const N=16,netz=(P)=>{const g=new THREE.BufferGeometry
   const bau=()=>{L=[];for(let k=0;k<N;k++){const o={};o.k=ringBauen(0xffd98a,.9,netz([[-1,-1,1,-1,.022,10],[-1,1,1,1,.022,10],[-1,-1,-1,1,.022,5],[1,-1,1,1,.022,5]]));o.p=ringBauen(0xffd98a,.9,pf);o.s=ringBauen(0xffd98a,.6,spur);for(const q in o){o[q].visible=false;scene.add(o[q]);}L.push(o);}};
   return{frame(t){if(!L)bau();const W=REG||phase!=='schlacht'?[]:U.filter(u=>u.side===0&&(u.hasDest||pausiert&&(u.fBef>=0||u.zielF!=null&&Math.abs(wrap(u.zielF-u.f))>.05))&&!gone(u)&&u.state!=='flieht'&&u.state!=='wartet'&&!u.rueck&&!u.wehr).slice(0,N);
     L.forEach((o,k)=>{const u=W[k];if(!u){for(const q of['k','p','s'])o[q].visible=false;return;}const an=selM.has(u.i)||sel===u.i,T=u.atkT>=0?U[u.atkT]:pausiert&&u.fBef>=0?U[u.fBef]:null,x=T?T.cx:u.hasDest?u.destX:u.cx,z=T?T.cz:u.hasDest?u.destZ:u.cz,l=Math.hypot(x-u.cx,z-u.cz),c=T?0xff6a3c:0xffd98a,op=(an?.88:.30)*(pausiert?1:Math.min(1,l/6));o.k.visible=o.p.visible=!T;o.s.visible=l>5;for(const q of['k','p','s']){o[q].material.color.setHex(c);o[q].material.opacity=q==='s'?op*.62:op;}
-      const w=Math.atan2(x-u.cx,z-u.cz),f=u.zielF!=null?u.zielF:w;if(!T&&(o.x!==x||o.z!==z||o.f!==f||o.u!==u)){o.x=x;o.z=z;o.f=f;o.u=u;ringSetzen(o.k,x,z,f,u.rx,u.rz,.40);ringSetzen(o.p,x,z,f,Math.min(u.rx,u.rz*1.4),u.rz,.42);}
+      const w=Math.atan2(x-u.cx,z-u.cz),f=u.zielF!=null?u.zielF:w;if(!T&&(o.x!==x||o.z!==z||o.f!==f||o.u!==u)){o.x=x;o.z=z;o.f=f;o.u=u;const rx=BU&&u.wA&&!u.wA.k?Math.min(u.rx,2.9):u.rx;ringSetzen(o.k,x,z,f,rx,u.rz,.40);ringSetzen(o.p,x,z,f,Math.min(rx,u.rz*1.4),u.rz,.42);}
       if(o.s.visible)ringSetzen(o.s,u.cx,u.cz,w,.26,Math.max(1,l-(T?T.rz+1:u.rz)),.36);});},
     weg(){if(L)for(const o of L)for(const q of['k','p','s']){scene.remove(o[q]);o[q].geometry.dispose();o[q].material.dispose();}L=null;}};})();
 /* Wurf- und Schussweite der gewählten Fernkämpfer (26.12.2026): heller Rand = so weit reicht es, dichtere Fläche innen = gute Trefferlage; beim Marsch zusätzlich der Rand am Ziel. Feinde in Reichweite leuchten, das Ziel pulsiert. */
