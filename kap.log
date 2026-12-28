@@ -1,0 +1,11 @@
+PASS Fünf Pfade mit endlichen Werten  [["gesetz",1.33],["glaube",1.26],["bau",1.13],["erob",0],["handel",0]]
+PASS Taten verschieben den Pfad (Tempel, Eroberungen)  {"g":true,"e":"erob"}
+PASS Ziele zeigen das laufende Kapitel
+PASS Epochenwechsel schreibt ein Kapitel und zeigt es  {"kap":"erob","ep":1,"t":"Die Zeit der Eroberer","t2":"Die Grenzen brennen"}
+PASS 1821 schließt sich das Buch genau einmal  [true,"Ein Reich mit vielen Gesichtern",28,null,"Ein Reich mit vielen Gesichtern",2,false]
+PASS Hofhaltung kostet Steuern und lässt sich zurücknehmen  [46.3,42.400000000000006,2,0,46.3]
+PASS Reichsfest kostet und hat eine Pause  [150,true,false,4850]
+PASS Hofhaltung steht am Hof, nichts ragt heraus  [true,0]
+PASS keine Fehler  []
+9/9
+ENDE 0 nach 49 s

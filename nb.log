@@ -1,0 +1,13 @@
+PASS Mauerschaden schwächt die Verteidigung und steht im Angriffsfenster  {"ti":2,"sturm":true,"s0":0.5,"s1":0.38,"t":true}
+PASS Sturm in der Kampagne endet und hinterlässt eine Bresche  {"ph":"aus","sturm":true,"sieg":true,"zeit":362,"ms":0.8,"vw":[{"n":5,"t":4},{"n":7,"t":4},{"n":2,"t":4},{"n":10,"t":4},{"n":8,"t":4},{"n":10,"t":4}],"ers":0,"men":[96,87,111,72,120,78,72],"txt":["43 Verwundete kehren in 3 Runden zu ihren Einheiten zurück.","In der Mauer klafft eine Bresche. Ausgebessert in 8 Runden."]}
+PASS Ergebnisfenster nennt die Folgen  ["43 Verwundete kehren in 3 Runden zu ihren Einheiten zurück.","In der Mauer klafft eine Bresche. Ausgebessert in 8 Runden."]
+PASS Verwundete nur beim Sieger, Erschütterung nur beim Verlierer  [true,6,0]
+PASS Mauer heilt in acht Runden, Verwundete kommen nach drei, Mut kehrt zurück  [[0.7,0,4],[0.6,0,4],[0.5,12,0],[0.4,12,0],[0.3,12,0],[0.2,12,0],[0.1,12,0],[0,12,0]]
+PASS Erschüttert: weniger Mut  [-14,-6]
+PASS Während der Belagerung keine Ausbesserung  0.5
+PASS Nie über Sollstärke  ""
+PASS Stadtseite zeigt die Bresche  "Roma\n\nHauptstadt des Reiches · Marktflecken · 10.080 Einwohner\n\nWächst: 25 von 100\nBauern\nSatt und ruhig\nBürger\nGut versorgt\n\nIn der Mauer klafft eine Bresche. Ausgebessert in 8 Runden.\n\n+\nMarkt\nnoch frei\n+\nHandwerk\nnoch"
+PASS Drei echte Runden ohne Fehler  0
+PASS keine Fehler  []
+11/11
+ENDE 0 nach 129 s
