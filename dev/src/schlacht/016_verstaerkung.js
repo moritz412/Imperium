@@ -85,7 +85,9 @@ function vorVerstecktem(u){   // nur versteckte Gegner im Feld: ohne Auftrag in 
   if(b){u.destX=b.cx;u.destZ=b.cz;u.hasDest=true;u.atkT=-1;u.run=false;}
 }
 /* ---- Fähigkeiten (31.10., R1): Schildkröte, Keil, Schildwall (An/Aus) und Wurfsalve (einmal) ---- */
-function faehigListe(u){let L=FAEH[u.def.pakId]||[];if(u.def.reit&&!u.fern&&!u.wagen&&!u.def.wagen&&!L.includes('keil'))L=L.concat('keil');return u.def.ele||u.def.art?[]:L.filter(n=>n==='keil'?u.def.reit:!u.def.reit&&!(n==='salve'&&u.fern));}
+function faehigListe(u){let L=FAEH[u.def.pakId]||[];
+  if(u.ant&&!u.def.reit&&!u.fern&&u.gat==='wild'&&u.def.schild>0){const n=u.ein.kultur==='germanisch'&&!u.def.speer?'keil':'schildwall';L=L.filter(x=>x==='salve').concat(n);}   // Kelten: Schildwall (Caesar, BG I 24) · Germanen: Speere Schildwall, Schwerter Keil (Tacitus, Germ. 6)
+  if(u.def.reit&&!u.fern&&!u.wagen&&!u.def.wagen&&!L.includes('keil'))L=L.concat('keil');return u.def.ele||u.def.art?[]:L.filter(n=>n==='keil'?u.def.reit||u.ant&&u.gat==='wild':!u.def.reit&&!(n==='salve'&&u.fern));}
 function salveZiel(u){let b=-1,bd=PULVER_PAK[u.def.pakId]?54:30;for(const v of U){if(v.side===u.side||gone(v)||v.sn<=0||v.vers)continue;const d=Math.hypot(v.mx-u.mx,v.mz-u.mz);if(d<bd){bd=d;b=v.i;}}return b;}
 function salveBereit(u){return phase==='schlacht'&&!u.salveVerbr&&u.salveT<=0&&!u.engaged&&!u.fern&&!gone(u)&&u.state!=='flieht'&&u.fa!=='schildkroete'&&salveZiel(u)>=0;}
 function faehigWahl(u){const L=faehigListe(u);if(!L.length)return null;if(L.includes('salve')&&salveBereit(u))return'salve';return L.find(n=>n!=='salve')||'salve';}
@@ -98,10 +100,12 @@ function faehigAnwenden(u,n){
     for(let s=0;s<PRO;s++){const id=u.occ[s];if(id>=0&&sSt[id]<=S_FLIEH){sAmmo[id]=1;sCool[id]=Math.random()*1.2;}}
     return true;
   }
-  const an=u.fa!==n;
-  u.fa=an?n:null;u.faV=u.fa==='schildkroete'?.4:1;u.faNoRun=u.fa==='schildkroete'||u.fa==='schildwall';
-  if(u.faNoRun){u.run=false;u.runT=0;}
-  faehigFk(u);return true;
+  if(u.ant){   // Antike: der Wechsel dauert, im Nahkampf geht er nicht
+    if(u.faT>0){u.faT=0;formStand(u);if(u.faZ===(u.fa===n?null:n))return true;}
+    if(u.engaged){if(!u.side)hinweis(u.name+': Im Nahkampf lässt sich die Ordnung nicht wechseln.');return false;}
+    u.faZ=u.fa===n?null:n;u.faT=FORM_WECHSEL[n];u.faV=Math.min(u.faV,.5);u.faNoRun=true;u.run=false;u.runT=0;return true;
+  }
+  u.fa=u.fa===n?null:n;formStand(u);faehigFk(u);return true;
 }
 function salveEnde(u){u.salveT=0;u.fZ=-1;for(let s=0;s<PRO;s++){const id=u.occ[s];if(id>=0)sAmmo[id]=0;}}
 function salveTick(u,dt){
@@ -109,19 +113,21 @@ function salveTick(u,dt){
   if(u.engaged||u.state==='flieht'||gone(u)||rest===0||u.salveT<=0||(u.fZ>=0&&gone(U[u.fZ])))salveEnde(u);
 }
 function kiFaehig(u){   // vorsichtig: Schildwall gegen anstürmende Reiter von vorn, Schildkröte nur unter Beschuss
-  const L=faehigListe(u);if(!L.length||gone(u)||u.state==='flieht')return;
+  const L=faehigListe(u);if(!L.length||gone(u)||u.state==='flieht'||u.faT>0)return;
+  const weit=u.ant?18:0;   // Antike: der Wechsel dauert, also früher anfangen
   if(L.includes('schildwall')){
     let drohend=false,nah=false;
     for(const v of U){if(v.side===u.side||gone(v)||!v.def.reit||v.def.ele||v.state==='flieht')continue;
-      const dx=v.cx-u.cx,dz=v.cz-u.cz,d=Math.hypot(dx,dz);if(d<75)nah=true;
-      if(d<55&&v.hasDest&&v.run&&Math.abs(wrap(Math.atan2(dx,dz)-u.f))<1.3)drohend=true;}
+      const dx=v.cx-u.cx,dz=v.cz-u.cz,d=Math.hypot(dx,dz);if(d<75+weit)nah=true;
+      if(d<55+weit&&v.hasDest&&v.run&&Math.abs(wrap(Math.atan2(dx,dz)-u.f))<1.3)drohend=true;}
     if(u.fa!=='schildwall'&&drohend&&!u.engaged)faehigAnwenden(u,'schildwall');
     else if(u.fa==='schildwall'&&!nah)faehigAnwenden(u,'schildwall');
     return;
   }
   if(L.includes('schildkroete')){
-    if(u.fa!=='schildkroete'&&u.beschuss>0&&!u.engaged&&u.salveT<=0)faehigAnwenden(u,'schildkroete');
-    else if(u.fa==='schildkroete'&&(u.beschuss<=0||u.engaged))faehigAnwenden(u,'schildkroete');
+    const feind=u.ant&&U.some(v=>v.side!==u.side&&!gone(v)&&v.state!=='flieht'&&!v.fern&&Math.hypot(v.cx-u.cx,v.cz-u.cz)<65);   // vor dem Nahkampf wieder lösen
+    if(u.fa!=='schildkroete'&&u.beschuss>0&&!u.engaged&&u.salveT<=0&&!feind)faehigAnwenden(u,'schildkroete');
+    else if(u.fa==='schildkroete'&&(u.beschuss<=0||u.engaged||feind))faehigAnwenden(u,'schildkroete');
   }
 }
 function auftrag(u,t,laufen){
@@ -285,10 +291,10 @@ function reitKI(u){
   if(!best){vorVerstecktem(u);return;}
   const d=Math.hypot(best.cx-u.cx,best.cz-u.cz);
   const ang=Math.abs(wrap(Math.atan2(u.cx-best.cx,u.cz-best.cz)-best.f));   // 0 = wir stehen vor ihm, π = hinter ihm
-  const front=best.def.speer&&ang<1.3&&best.state!=='flieht';
-  if(front&&d>30&&(!BD||BD.flanke)){   // Speere von vorn: erst um die Flanke herum
+  const ph=best.ant&&(best.fo==='sar'||best.fo==='hoplit'),front=best.def.speer&&ang<(ph?1.5:1.3)&&best.state!=='flieht';
+  if(front&&d>(ph?12:30)&&(!BD||BD.flanke)){   // Speere von vorn: erst um die Flanke herum
     const fx=Math.sin(best.f),fz=Math.cos(best.f),rx=fz,rz=-fx,sg=((u.cx-best.cx)*rx+(u.cz-best.cz)*rz)>=0?1:-1;
-    const hb=(Math.min(best.np,BREIT)-1)*ABST*.5+16;
+    const hb=(Math.min(best.np,ph?best.br:BREIT)-1)*ABST*.5+16;
     const wx=Math.max(-FELD_X+6,Math.min(FELD_X-6,best.cx+rx*sg*(hb+14)-fx*14)),wz=Math.max(-FELD_Z+6,Math.min(FELD_Z-6,best.cz+rz*sg*(hb+14)-fz*14));
     u.destX=wx;u.destZ=wz;u.hasDest=true;u.atkT=-1;u.run=Math.hypot(wx-u.cx,wz-u.cz)>45;u.fBef=-1;
     return;
