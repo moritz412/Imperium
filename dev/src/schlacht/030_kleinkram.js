@@ -184,7 +184,7 @@ function wandeln(g,cx,cz){const P=g.attributes.position.array,N=g.attributes.nor
   for(let f=0;f<n;f++){[0,1,2,5].forEach((k,j)=>{const s=f*6+k,t=f*4+j;p[t*3]=Math.round((P[s*3]-cx)*64);p[t*3+1]=Math.round(P[s*3+1]*64);p[t*3+2]=Math.round((P[s*3+2]-cz)*64);for(let a=0;a<3;a++)u[t*3+a]=H(U[s*3+a]);for(let a=0;a<4;a++){nn[t*4+a]=N[s*4+a];c[t*4+a]=C[s*4+a];}});I.set([0,1,2,0,2,3].map(v=>v+f*4),f*6);}
   const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(p,3));G.setAttribute('normal',new THREE.BufferAttribute(nn,4,true));G.setAttribute('aU',new THREE.Float16BufferAttribute(u,3));G.setAttribute('color',new THREE.BufferAttribute(c,4,true));G.setIndex(new THREE.BufferAttribute(I,1));g.dispose();return G;}
 /* L: Häuser [{x,y,z,ry,b,t,h,brand}], G: große Bauten [{art,x,y,z,ry,w,d}] (w,d = Platz im Plan), o={RI,s,yb,box,Z,saat} */
-/* Schatten wirft nicht das feine Netz (es würde doppelt gezeichnet), sondern ein schlichter Körper je Bau, knapp innerhalb der Wände */
+/* Schatten: schlichter Körper je Bau statt des feinen Netzes */
 function schatten(L,G){const P=[],haus=(x,y,z_,ry,w,d,h,hd)=>{const c=Math.cos(ry),s=Math.sin(ry),p=(u,v,t)=>[x+u*c+t*s,y+v,z_-u*s+t*c],tri=(a,b,e)=>P.push(...a,...b,...e),qd=(a,b,e,f)=>{tri(a,b,e);tri(a,e,f);},X=w/2-.3,Z=d/2-.3;
     const A=p(-X,0,Z),B=p(X,0,Z),C=p(X,0,-Z),D=p(-X,0,-Z),E=p(-X,h-.2,Z),F=p(X,h-.2,Z),Gg=p(X,h-.2,-Z),H=p(-X,h-.2,-Z),R=p(-X,h+hd,0),Q=p(X,h+hd,0);qd(A,B,F,E);qd(B,C,Gg,F);qd(C,D,H,Gg);qd(D,A,E,H);qd(E,F,Q,R);qd(Gg,H,R,Q);tri(F,Gg,Q);tri(H,E,R);};
   for(const h of L)haus(h.x,h.y,h.z,h.ry,h.b,h.t,h.hh,h.t*.26);for(const g of G){const k=g.k;if(g.art==='kirche'){haus(g.x,g.y,g.z,g.ry+PI/2,27*k,14*k,11.5*k,4.5*k);}else if(g.art==='palais')haus(g.x,g.y,g.z,g.ry,36*k,14*k,9.4*k,3*k);else haus(g.x,g.y,g.z,g.ry,9*k,11*k,7*k,3*k);}
@@ -201,7 +201,7 @@ function bauen(L,G,o){const t0=performance.now();SPAR=L.length>120?1:0;ZAHL={kar
   const nh=K.zahl()/3;kram(Object.assign({hs:L},o));K.DET=0;
   const m=K.netz(),g=wandeln(m.geometry,o.RI.cx,o.RI.cz),mat=K.mat(o.Z),M=new THREE.Mesh(g,mat);M.position.set(o.RI.cx,0,o.RI.cz);M.scale.setScalar(1/64);M.castShadow=false;M.receiveShadow=true;
   window._nz={dreiecke:g.index.count/3,ohneKram:Math.round(nh),mb:+((g.attributes.position.count*20+g.index.count*4)/1048576).toFixed(2),ms:Math.round(performance.now()-t0)};return{netz:M,mat,schatten:schatten(L,G)};}
-/* ---------- Stadtboden (alle europäischen Epochen): Rinne, Wagenspuren, Schmutz. Nur Farbe auf dem Boden, ein durchscheinendes Netz ---------- */
+/* ---------- Stadtboden (Europa): Rinne, Wagenspuren, Schmutz ---------- */
 function boden(o){const{RI,s,H,box,ant}=o;let sd=(o.saat|0)%2147483000+11;const z=()=>{sd=(sd*16807)%2147483647;return sd/2147483647;},zw=(a,b)=>a+(b-a)*z();
   const P=[],C=[],c=h=>{const k=new THREE.Color(h).convertSRGBToLinear();return[k.r,k.g,k.b];},DR=c('#5c4a34'),NASS=c('#40382a'),ST=c('#8d836c'),ERDE=c('#6e5637'),STROH=c('#9a8350');
   const pt=(x,zz,col,a,d=0)=>{P.push(x,H(x,zz)+.035+d,zz);C.push(col[0],col[1],col[2],a);},tri=(a,b,d)=>{for(const q of[a,b,d])pt(...q);},vier=(a,b,d,e)=>{tri(a,b,d);tri(a,d,e);};
@@ -292,7 +292,7 @@ if(FLU&&FLU.nb){
     const m=W.netz();m.userData.sonne=0;m.castShadow=m.receiveShadow=true;m.position.set(FLU.fords[k],0,flussZ(FLU.fords[k]));scene.add(m);}
   BRAN=true;
 }
-/* Burg in der Schlacht, Teil 3: Aussehen (BURG.bauen in einer gedrehten Gruppe), Tore und Leitern umschalten, Rammbock */
+/* Burg in der Schlacht, Teil 3: Aussehen, Tore, Leitern, Rammbock */
 if(BU)BU.bild=()=>{const Sg={},t0=performance.now(),G0=new THREE.Group();scene.add(G0);BU.gruppe=G0;BU.P.matFeld=matGel;const R=BURG.bauen(G0,BU.P,{schlacht:Sg,figuren:false}),g=R.gruppe;g.rotation.y=BU.s*PI/2;g.position.set(0,BU.Y0,BU.s*BU.Zo);G0.updateMatrixWorld(true);
   G0.traverse(m=>{if(m.isMesh){m.matrixAutoUpdate=false;if(!m.userData.ohneBacken)m.layers.enable(2);for(const q of[].concat(m.material))if(!GMATS.includes(q))GMATS.push(q);}});TEXS.push(...HAUS.stapel);
   const W=HAUS.werk,HO=W.lin('#7d6247'),AL=W.lin('#6a5a48');W.start(77,0);{const M4=(rx,ry,rz,x,y,z)=>new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(rx,ry,rz)).setPosition(x,y,z);   // Rammbock unter einem Schutzdach
@@ -585,6 +585,9 @@ const STADTWAND=(function(){
       if(jap&&W.ep>=2){quader(0,-8,0,27,2,25,12,12,12,stein,7);{const n=4,q=[[13.4,2],[11,9]];for(let k=0;k<4;k++){const a=k*PI/2,c=Math.cos(a),e=Math.sin(a),P2=(x,z,y)=>[x*c+z*e,y,-x*e+z*c];vier(P2(-13.4,13.4,2),P2(13.4,13.4,2),P2(10.6,10.6,9),P2(-10.6,10.6,9),12,stein);}}halle(0,9,0,19,18,4,3.6,4,lin(226,220,206),dach[0]);}
       else{for(let k=0;k<3;k++)quader(0,-8+k*.2,0,50-k*5,1.6+k*1.7,30-k*4,12,12,12,lin(206,200,184),9);vier([-4,-1,24],[4,-1,24],[4,5,11],[-4,5,11],12,lin(214,206,190));halle(0,5,0,34,15,2,5.4,5,rot,sea?dach[0]:W.ep>=2?gelb:dach[1]);for(const u of[-1,1])halle(u*30,2,2,11,10,1,4.4,5,rot,dach[0]);}
       o=lm(-sg*50,58,11,11);setz(o);if(sea){for(const[x,z,q]of[[0,0,1],[-11,6,.55],[11,6,.55],[-11,-8,.55],[11,-8,.55]]){quader(x,-7,z,11*q,7*q,11*q,12,12,12,lin(186,168,140),7);rundum(x,z,12,[[6*q,6*q],[6.3*q,11*q],[5.2*q,12*q],[5.4*q,16*q],[4.2*q,17*q],[4.2*q,21*q],[2.8*q,22*q],[2.4*q,26*q],[.9*q,29*q],[0,34*q]],12,lin(186,168,140),2);}}
+      else if(!jap&&W.ep===0){const erde=lin(190,166,128);quader(0,-7,0,19,1.2,19,12,12,12,lin(206,200,184),6);   // Antike China: Terrassenturm (tai) statt Pagode
+        for(let k=0;k<3;k++){const b=15-k*3.4,y=1.2+k*4;quader(0,y,0,b,y+4,b,12,12,12,erde,7);walmdach(0,y+3,0,b+2,b+2,1.5,8,dach[0]);for(const u of[-1,0,1])for(const e of[-1,1]){quader(u*b*.45,y,e*(b/2+.8),.3,y+3.1,.3,15,15,15,rot);if(u)quader(e*(b/2+.8),y,u*b*.16,.3,y+3.1,.3,15,15,15,rot);}}
+        vier([-2,-.6,14],[2,-.6,14],[2,5.2,7.6],[-2,5.2,7.6],12,lin(214,206,190));halle(0,13.2,0,7,5.6,2,2.8,4,rot,dach[0]);}
       else{const n=jap?5:7;quader(0,-7,0,13,2,13,12,12,12,lin(206,200,184),6);for(let k=0;k<n;k++){const q=1-k*(jap?.09:.075),y=2+k*5;if(jap){quader(0,y,0,8.4*q,y+3.4,8.4*q,5,5,null,rot,6);schweif(0,y+3.4,0,8.4*q,8.4*q,k===n-1?3.4:1.7,8,dach[0],2.3,.5);}else{rundum(0,0,8,[[4.8*q,y],[4.8*q,y+3.7]],5,lin(214,180,146),4);rundum(0,0,8,[[6.6*q,y+3.5],[4.4*q,y+5]],8,dach[k%2],2);}}rundum(0,0,6,[[1.6,1+n*5+(jap?.6:.4)],[.5,3+n*5],[.55,6+n*5],[0,9+n*5]],12,lin(150,122,76));}
       for(const[x,t]of[[-sg*96,84],[sg*104,58],[-sg*8,98]]){o=lm(x,t,14,9);setz(o,(zf()-.5)*.2);quader(0,-7,0,23,1.4,14,12,12,12,lin(200,192,176),8);halle(0,1.4,0,17,9,zf()<.5?2:1,3.8,5,rot,wahl(dach));}}
     else if(meso){const weiss=lin(250,241,218),rot=lin(196,104,78);for(const[x,t,q,n]of[[sg*44,72,1,2],[-sg*62,60,.68,1],[-sg*4,100,.6,1],[sg*116,64,.5,1]]){let o=lm(x,t,24*q+3,22*q);setz(o,(zf()-.5)*.08);const st=6,H1=4.4*q;   // Stufenpyramiden mit Treppe und Tempeln

@@ -194,7 +194,7 @@ async function gefechtWaehlen(name){   // Vorlage wählen, fehlende Figurenpaket
     markerWeg();$('ende').style.display='none';
     blutLeeren();gefallen[0]=gefallen[1]=0;ergebnis=null;if(ZIT)ZIT.reset();pausiert=false;tempoV=1;sel=-1;selM.clear();schlachtZ=0;fensterId=-2;infoId=-1;
     if(HANTIK)HANTIK(ROSTER);einheitenAnlegen();marker();uiBauen();
-    setGrafik(grafikName);
+    setGrafik(grafikName);sturmBlick();
     phase='aufstellung';tickAcc=0;lastZ='';FE_AUF=false;hinweisLeeren();uiAktualisieren();
     return true;
   }catch(e){phase=alt;$('lade').style.display='none';console.error(e);return false;}
@@ -345,6 +345,7 @@ async function beginne(g,grafik){
   {let gr=grafik;
    if(!STUFEN[gr])gr=HANDY?'mittel':'hoch';
    setGrafik(gr);}
+  sturmBlick();
   phase='aufstellung';TON.bereit();balken(.96);
   uiAktualisieren();
   if(OPT.extern){const b0=bildN,t0=performance.now();while(!abbauT&&bildN<b0+3&&performance.now()-t0<20000)await new Promise(r=>setTimeout(r,60));if(abbauT)return false;}   // Schirm bleibt, bis das Feld wirklich gezeichnet ist
