@@ -2,7 +2,9 @@
    4  KAMPFREGELN  (feste Schritte 20 Hz; Verluste nur aus Zweikämpfen)
    ==================================================================================================== */
 function flankF(b,a){   // Angriff von Einheit a auf b: Front 1, Seite 1,5, Rücken 2
-  const d=Math.abs(wrap(Math.atan2(a.cx-b.cx,a.cz-b.cz)-b.f));
+  const x=a.cx-b.cx,z=a.cz-b.cz,W=b.vonW||(b.vonW={});
+  if(x*x+z*z>20||W[a.i]===undefined)W[a.i]=Math.atan2(x,z);   // dicht ineinander verkeilt gilt die Richtung, aus der der Gegner kam; sonst springt „Rücken“ auf „Front“, sobald die Mitten aneinander vorbeirutschen (28.12.)
+  const d=Math.abs(wrap(W[a.i]-b.f));
   return d<1.05?1:d<2.35?1.5:2;
 }
 function hashBauen(){

@@ -523,10 +523,10 @@ const FAEH={A7_machimoi:['schildwall'],S2_viet:['schildwall'],M3_mamluk:['keil']
 const FAEH_KURZ={schildkroete:'Testudo',schildwall:'Wall'};
 const FAEH_NAME={schildkroete:'Schildkröte',keil:'Keil',schildwall:'Schildwall',salve:'Salve'};
 const FAEH_TEXT={
-  schildkroete:'Schildkröte: die Männer schließen die Schilde über sich. Pfeile und Speere richten nur ein Viertel an, dafür geht es langsam (Tempo ×0,4) und der Angriff sinkt (×0,8).',
-  keil:'Keil: die Reiter formieren sich zur Spitze. Der Ansturm wiegt ein Viertel mehr (×1,25), die Abwehr sinkt (×0,85), solange der Keil steht.',
-  schildwall:'Schildwall: die Einheit hält die Stellung. Abwehr von vorn ×1,2, Reiteransturm von vorn nur noch ×0,5 – aber kein Laufen.',
-  salve:'Salve: einmal je Schlacht wirft jeder Mann seinen Speer oder feuert seine Muskete auf die nächste Einheit (Speer 32 m, Muskete 55 m, nicht im Nahkampf).'};
+  schildkroete:'Schildkröte: Schilde über den Köpfen, sehr langsam.',
+  keil:'Keil: eine Spitze, die den Gegner aufbrechen soll.',
+  schildwall:'Schildwall: die Einheit steht Schild an Schild und läuft nicht.',
+  salve:'Salve: einmal je Schlacht Speer oder Muskete auf die nächste Einheit (Speer 32 m, Muskete 55 m, nicht im Nahkampf).'};
 const SALVE_F={typ:'speer',schildW:.9,reich:32,nachl:[.6,1.8],vorrat:1,schaden:1.3,moral:.4,clip:'speerwurf',wurfT:.55,v:24,weich:0,rueck:0};
 const SALVE_K={typ:'kugel',reich:58,nachl:[.4,1.4],vorrat:1,schaden:2.4,moral:.9,clip:'bogen',wurfT:.735,v:190,weich:0,rueck:0,streu:1.1,schildW:.12},salveF=u=>PULVER_PAK[u.def.pakId]?SALVE_K:SALVE_F;
 const ECHT_RANG=[{n:'Rekruten',b:0,m:0},{n:'Erprobt',b:.05,m:5},{n:'Veteranen',b:.1,m:10},{n:'Elite',b:.15,m:15},{n:'Legendär',b:.2,m:25}];   // wie RANKS der Kampagne
@@ -1115,6 +1115,82 @@ function einrichten(E){const{NEUH,PLANA,RI,plan,y,scene,boxen:BX,GROSSE}=E,s=E.W
   ST={tempel,staende,arbeit,plots,info:O.info,boxen:O.boxen.concat(BX),baeume:O.baeume,RI,WA:E.WA,NEUH,y,g,plan,viertelVon:(x,z)=>viertelVon(RI,s,x,z)};}
 return{bauplaetze,freiraum,einrichten,get stand(){return ST;},V,kram:{amphore,kiste,korb,fass,bank}};})();
 
+/* ====================================================================================================
+   Formationen mit Wirkung (28.12., Moritz: „Die ganzen Formationen sollen natürlich auch Effekte und Werte haben“). Konzept und Quellen: dev/docs/formationen_werte.md
+   ALLE Werte stehen in dieser Tabelle. Gilt für die Antike (Epoche < FORM_EPOCHEN); spätere Epochen behalten über die *_alt-Einträge ihr bisheriges Verhalten.
+   Eine neue Epoche dazuholen: FORM_EPOCHEN anheben bzw. in formGrund eine Ordnung zuweisen.
+   vorn / flanke (Seite und Rücken) einer Truppe IN dieser Ordnung: def Abwehr · atk Angriff gegen einen Gegner dort · dmg erlittener Schaden je Treffer · ross Wucht eines Reiteransturms von dort ·
+   halt Chance, den Ansturm mit den Speeren zu brechen · reiter Angriff feindlicher Reiter im Nahkampf von vorn · moral Moralverlust bei Flankenangriff · hinten zusätzlich im Rücken · rueck weiterer Abwehrfaktor bei Hieben in den Rücken · schock Moralverlust durch einen Reiteransturm von dort
+   ritt Ansturmfaktor eines Reiterkeils gegen dünne (bis 3 Glieder), mittlere, tiefe (ab 5) Linie
+   zone: Front und Flanke nach der Lage zum Block (auch Umfassende zählen) · starr: Flanke ohne Schildreihe, nur noch parade-Anteil der Parade, kein eigenes Umfassen · dreh Drehtempo · fern Schaden durch Geschosse ·
+   schild zusätzliche Schildchance gegen Geschosse von vorn · tempo · steht kein Laufen · eben Anteil, um den Hang und Wald die Vorteile nehmen · ziel Gewicht für feindliche Schützen (KI; kleiner = lieber)
+   ==================================================================================================== */
+const FORM_EPOCHEN=2,FORM_WECHSEL={schildwall:4,keil:4,schildkroete:5};   // Sekunden je Wechsel
+const FORM_HANG={ab:.05,steil:8,starr:.3};   // Unebenheit: ab dieser Neigung, wie schnell sie wirkt, Abwehrverlust der starren Phalanx
+const FORM={
+  // Polybios XVIII 28–32: vorn unwiderstehlich, solange geschlossen und auf ebenem Boden; die hinteren Glieder können sich nicht umdrehen; schräge Sarissen fangen einen Teil der Geschosse.
+  sar:{n:'Sarissen-Phalanx',vorn:{def:1.4,atk:1.35,dmg:.75,ross:.25,halt:.95,reiter:.6},flanke:{def:.7,atk:.45,dmg:1.15,ross:1,schock:.4,moral:.7,hinten:1.6},rueck:.72,zone:true,starr:true,parade:.4,dreh:.25,fern:.8,schild:0,tempo:.95,eben:1,ziel:.9,
+    stark:'Fußvolk und Reiter von vorn',schwach:'Flanke und Rücken, Geschosse, Hang und Wald'},
+  // Hopliten: großer Rundschild (Thuk. V 71); Lechaion 390 v. Chr. (Xenophon, Hell. IV 5): Peltasten, die man nicht einholt, reiben eine Abteilung auf.
+  hoplit:{n:'Hopliten-Schildwall',vorn:{def:1.15,atk:1,dmg:.9,ross:.5,halt:.8,reiter:.8},flanke:{def:.6,atk:.6,dmg:1.3,ross:1.25,moral:1.2,hinten:1.3},rueck:.8,zone:true,starr:false,dreh:.4,fern:1,schild:.15,tempo:.88,eben:.5,ziel:1.1,
+    stark:'Fußvolk und Reiter von vorn',schwach:'Umfassen, Plänkler auf Abstand'},
+  // derselbe mit „Schildwall“ geschlossen
+  hoplit_wall:{n:'Geschlossener Schildwall',vorn:{def:1.3,atk:.95,dmg:.9,ross:.4,halt:.85,reiter:.8},flanke:{def:.65,atk:.65,dmg:1.25,ross:1.05,moral:1.2},zone:true,starr:false,dreh:.3,fern:.8,schild:.25,tempo:.85,steht:true,eben:.5,ziel:1.3,
+    stark:'Ansturm und Pfeile von vorn',schwach:'Umfassen, langer Beschuss'},
+  // Schildwall der Kelten und Germanen (Caesar, BG I 24–25 und I 52)
+  wand:{n:'Schildwall',vorn:{def:1.2,atk:.95,dmg:.95,ross:.5,reiter:.9},flanke:{def:.9,atk:.9,dmg:1.05,ross:1.1,moral:1.2},zone:true,dreh:.5,fern:.8,schild:.25,tempo:1,steht:true,ziel:1.3,
+    stark:'Ansturm und Pfeile von vorn',schwach:'Umfassen, langer Beschuss'},
+  // Freier Kampf: wuchtiger Ansturm, die freien Männer drängen an die Flanken (Kelten allgemein, wahrscheinlich)
+  frei:{n:'Freier Kampf',ansturm:1.15,umfass:1.15,gegenFront:.93,ziel:1,stark:'offene Flanken, Ansturm',schwach:'geschlossene Front, langer Kampf'},
+  // Keil zu Fuß (Tacitus, Germania 6) und zu Pferd
+  keil:{n:'Keil',vorn:{def:.85,atk:1,ross:1.18},flanke:{def:.8,atk:.9,dmg:1.1,ross:1.2},zone:true,duenn:1.25,tief:.85,bruch:12,ritt:[1.45,1.25,1.05],ziel:1,stark:'dünne Linien und Schildwall',schwach:'tiefe Linien, Speere, Umfassen'},
+  // Schildkröte (Cassius Dio XLIX 30): gegen Pfeile, nicht für den Nahkampf
+  kroete:{n:'Schildkröte',vorn:{def:.75,atk:.8,ross:1.4},flanke:{def:.75,atk:.8,ross:1.4},fern:.25,tempo:.4,steht:true,ziel:1.6,stark:'Pfeile und Wurfspeere',schwach:'Nahkampf, Reiter, Geschütze'},
+  // Ring (orbis), wenn eingekreist (017c): keine Flanke, dichtes Ziel
+  ring:{n:'Ring',fern:1.25,ziel:.7,stark:'Umfassen (keine Flanke)',schwach:'Beschuss, langer Kampf'},
+  // --- bisheriges Verhalten für spätere Epochen ---
+  wand_alt:{vorn:{def:1.2,ross:.5},tempo:1,steht:true},
+  keil_alt:{vorn:{def:.85,ross:1/.85},flanke:{def:.85,ross:1/.85}},
+  kroete_alt:{vorn:{atk:.8},flanke:{atk:.8},fern:.25,tempo:.4,steht:true},
+};
+const FORM_LEER={};
+/* übliche Ordnung einer Einheit (ohne Knopf) */
+const formGrund=(K,r,gat)=>(r.epoche|0)>=FORM_EPOCHEN||K.reit||K.ele||K.art?'':K.sar?'sar':gat==='hoplit'?'hoplit':gat==='wild'&&!K.fern?'frei':'';
+const formName=u=>u.fa==='schildkroete'?(u.ant?'kroete':'kroete_alt'):u.fa==='keil'?(u.ant&&!u.reit?'keil':'keil_alt'):u.fa==='schildwall'?(!u.ant?'wand_alt':u.fo==='sar'?'sar':u.fo==='hoplit'?'hoplit_wall':'wand'):u.qU===u.i?'ring':u.fo;
+const formW=u=>FORM[formName(u)]||FORM_LEER;
+/* Keil zu Fuß beim Zusammenprall: eine dünne Linie oder ein Schildwall bricht in der Mitte auf, an tiefen Reihen und Speeren bleibt er stecken */
+function formBruch(u,F){
+  const T=formW(u);if(!T.bruch||u.reit||!F.linie)return;
+  if(F.def.speer&&F.fa!=='schildwall'||F.tief>=5){u.morale-=T.bruch/3;return;}
+  if(F.tief>3&&F.fa!=='schildwall')return;
+  F.morale-=T.bruch*frisch(F);F.lochT=Math.max(F.lochT||0,7*ZK);F.lochS=2;zaehler.durchbruch=(zaehler.durchbruch||0)+1;
+}
+/* Lage eines Punktes zum Block der Einheit: 0 vorn · 1 Seite · 2 Rücken */
+function formZone(x,z,u){
+  const dx=x-u.mx,dz=z-u.mz,s=Math.sin(u.f),c=Math.cos(u.f),vor=dx*s+dz*c,quer=Math.abs(dx*c-dz*s),b=u.br*u.abx*u.fk*.5+.6,t=Math.min(u.tief,Math.ceil(u.strength/u.br))*u.abz*u.fk*.5;
+  if(vor<-t-.3&&quer<=b)return 2;
+  if(quer>b&&vor<t-1)return 1;   // erst wer hinter der vordersten Reihe steht; breitere Gegner vorn bleiben „vorn“
+  return vor<0?1:0;
+}
+/* Wert der Seite (vorn/flanke) mit Gelände: Vorteile schrumpfen am Hang und im Wald */
+const formK=(u,T,z,k)=>{const q=z?T.flanke:T.vorn;if(!q)return 1;let v=q[k];if(v==null)return 1;if(!T.eben||z)return v;if(k==='ross'?v<1:v>1!==(k==='dmg'))v=1+(v-1)*u.eben;return T.starr&&k==='def'?v*(1-(1-u.eben)*FORM_HANG.starr):v;};   // die starre Phalanx gerät am Hang in Unordnung
+const formFlankMut=u=>{const q=formW(u).flanke;return q?(q.moral||1)*(u.flank>1.6&&q.hinten||1):1;};
+function formStand(u){const T=formW(u);u.faV=T.tempo||1;u.faNoRun=!!T.steht;if(u.faNoRun){u.run=false;u.runT=0;}}
+function formTick(u,dt){
+  const T=formW(u);
+  if(T.eben){grad(u.cx,u.cz);u.eben=1-T.eben*Math.min(1,Math.max(0,Math.min(1,(Math.hypot(_gx,_gz)-FORM_HANG.ab)*FORM_HANG.steil))+Math.min(1,WF(u.cx,u.cz)*1.2));}else u.eben=1;
+  if(u.faT>0){
+    if(u.engaged&&u.faZ||u.state==='flieht'||gone(u)){u.faT=0;formStand(u);if(!u.side&&!gone(u)&&u.state!=='flieht')hinweis(u.name+': Im Nahkampf lässt sich die Ordnung nicht wechseln.');}   // ein begonnenes Auflösen läuft zu Ende, sonst säße die Truppe in der Ordnung fest
+    else if((u.faT-=dt)<=0){u.faT=0;u.fa=u.faZ;formStand(u);faehigFk(u);}
+  }
+}
+/* erster Flankentreffer auf eine Phalanx: ein kurzer Hinweis (im Hauptspiel abschaltbar wie alle Hinweise) */
+let formGesagt=false;
+function formFlankeSagen(u){
+  if(formGesagt||REG||u.fo!=='sar'&&u.fo!=='hoplit')return;formGesagt=true;
+  if(OPT.tipp&&OPT.tipp('flanke',u))return;
+  if(!OPT.onEnde)hinweis(u.side===0?u.name+' wird in der Flanke getroffen – dort ist die Phalanx schwach.':'Flanke! Die feindliche Phalanx ist dort schwach.');
+}
 /* ====================================================================================================
    1  FIGURENMOTOR  (GPU-Skinning aus Animations-Textur, wie dev/proto/schlacht_figuren.html)
    ==================================================================================================== */
@@ -4520,7 +4596,7 @@ function einheitenAnlegen(){
     const u={i,side,name:r.anzeige,def:K,ein:r,np,art:K.art||null,tief:K.art?1:Math.ceil(np/(K.ele||K.wagen?5:BREIT)),br:K.art?np:K.ele||K.wagen?5:BREIT,ele:!!K.ele,wagen:K.wagen||null,mk:K.ele?EFK:K.kamel?KITIX.K_kamel:K.pferd&&KITIX[K.pferd]!=null?KITIX[K.pferd]:PFK,mh:K.ele?1.98:K.kamel?1.30:.62,mf:K.ele?1.05:K.kamel?-.06:-.05,scheu:0,trumT:0,panikN:0,panikCool:0,panikGes:0,ai:K.reit?'reit':K.ans>=1.6?'sturm':K.speer?'linie':r.rolle==='sword'?'spaet':'linie',
       reit:!!K.reit,abx:K.ele?4.2:K.wagen?4.4:K.reit?1.6:ABST,abz:K.ele?6.4:K.wagen?8.2:K.reit?3.0:ABST,rx:K.art?(K.art.guns-1)*ART_ABST/2+4:K.ele||K.wagen?(Math.min(np,5)-1)*2.1+4.2:K.reit?(Math.min(np,BREIT)-1)*.8+2.6:7.4,rz:K.art?5:K.ele||K.wagen?(Math.ceil(np/5)-1)*3.2+5.2:K.reit?(Math.ceil(np/BREIT)-1)*1.5+3.2:4.4,nahT:0,loesen:false,sammelT:0,reitW:null,chF:-1,
       strength:np,morale:K.mor,state:'steht',
-      gat:gattung(K,r),zoeg:0,zogen:false,zT:Math.random()*.3,knall:0,knallZ:-9,wank:0,
+      gat:gattung(K,r),ant:(r.epoche|0)<FORM_EPOCHEN,fo:formGrund(K,r,gattung(K,r)),faT:0,faZ:null,eben:1,zoeg:0,zogen:false,zT:Math.random()*.3,knall:0,knallZ:-9,wank:0,
       cx:r.x,cz:r.z,f:side===0?0:PI,destX:0,destZ:0,hasDest:false,run:false,atkT:-1,stance:side===0?'halten':'angreifen',
       occ:new Int16Array(PRO).fill(-1),charge:0,runT:0,engaged:false,kT:0,sperre:0,kontakt:false,nahF:false,foeU:-1,curSpeed:0,aiT:Math.random()*.5,
       wpK:-1,wpS:0,stX:0,stZ:0,feindD:999,sarT:0,fx:0,fz:(side===0?-1:1),fAng:0,fled:0,flank:1,pr:0,loose:0,startX:r.x,startZ:r.z,
@@ -4587,7 +4663,7 @@ function slotPos(u,s,id){   // Weltposition des Platzes s -> _tx,_tz ; lockert s
   const br=u.br,col=s%br,row=(s/br)|0,L=u.loose;
   const fk=u.fk;
   const tz=u.fa==='schildkroete',lx=tz?(col-(br-1)/2)*u.abx*fk+sJX[id]*.12:(col-(br-1)/2)*u.abx*fk*(1+.10*L)+((row&1)?.3:-.3)+sJX[id];   // Schildkröte: Mann an Mann, ohne Versatz
-  const lz=tz?((u.tief-1)/2-row)*u.abz*.8+sJZ[id]*.12:((u.tief-1)/2-row)*u.abz*fk*(1+.35*L)-row*.25*L+sJZ[id]+(u.bf&&!tz?biegung(u,col):0);
+  const lz=tz?((u.tief-1)/2-row)*u.abz*.8+sJZ[id]*.12:((u.tief-1)/2-row)*u.abz*fk*(1+.35*L)-row*.25*L+sJZ[id]+(u.bf&&!tz?biegung(u,col):0)-(u.fa==='keil'&&u.ant&&!u.reit?(Math.abs(col-(br-1)/2)-br/4)*u.abx*.6:0);   // Keil zu Fuß: die Flügel hängen zurück, die Mitte spitzt vor
   const c=Math.cos(u.f),sn=Math.sin(u.f);
   _tx=u.cx+lx*c+lz*sn;_tz=u.cz-lx*sn+lz*c;
 }
@@ -4799,6 +4875,7 @@ function linienTick(u,dt){   // je Kampfschritt: Fühlung, Ringen und Atempause
 /* Der Augenblick des Zusammenpralls, je Gattung anders (nur Darstellung und Klang; Roemer und Piken halten das erste Glied kurz fest) */
 function aufprallLinie(u,F){
   const sx=Math.sin(u.f),sz=Math.cos(u.f),vor=(u.tief-1)/2*u.abz+.8;
+  formBruch(u,F);
   if(u.stoss||!F.knall||schlachtZ-F.knallZ>2){ereignis('aufprall_linie',u.cx+sx*vor,u.cz+sz*vor,Math.random()*.15);
     for(let k=0;k<5;k++){const q=(Math.random()-.5)*u.br*u.abz;staub(u.cx+sx*vor+sz*q,u.cz+sz*vor-sx*q,2,1.2,.4);}}
   const regt=(id,ci,d,tp)=>{if(id<0||sAct[id]!==A_NIX||sSt[id]>S_KAMPF||sRt[id])return;setClip(id,ci,tp||1,true);sGest[id]=d;sDreh[id]=0;};
@@ -4811,12 +4888,13 @@ function aufprallLinie(u,F){
     if(id>=0&&sSt[id]<=S_KAMPF&&Math.random()<(u.gat==='wild'?.2:.4)){regt(id,C.stolpern,.6,.8+Math.random()*.4);sOX[id]-=Math.sin(F.f)*.55;sOZ[id]-=Math.cos(F.f)*.55;}}
   if(u.gat==='pike')for(let k=0;k<3;k++)ereignis('speer',u.cx+sx*(vor+2),u.cz+sz*(vor+2),k*.12);
 }
-function linienAnker(u,dt){   // Anker im Nahkampf (ersetzt das Nachziehen auf den Schwerpunkt)
+function linienAnker(u,dt){
+  const dr=formW(u).dreh||1,fest=formW(u).starr&&u.engaged;   // Phalanx dreht langsam, im Nahkampf gar nicht zur Seite (Polybios XVIII 30)   // Anker im Nahkampf (ersetzt das Nachziehen auf den Schwerpunkt)
   const F=u.nahE>=0?U[u.nahE]:null;let v=0;
   if(F&&F.sn>0){
     const dx=F.mx-u.cx,dz=F.mz-u.cz,h=Math.atan2(dx,dz),df=wrap(h-u.f),ad=Math.abs(df);
     if(ad<1.1||u.lnN===0)u.wendT+=dt;else u.wendT=0;
-    if(ad<1.1)u.f+=Math.max(-.35*dt,Math.min(.35*dt,df));else if(u.wendT>1.5&&u.lnN===0)u.f+=Math.max(-.8*dt,Math.min(.8*dt,df));   // vorn frei: Front zum Gegner drehen
+    if(fest&&ad>.7);else if(ad<1.1)u.f+=Math.max(-.35*dr*dt,Math.min(.35*dr*dt,df));else if(u.wendT>1.5&&u.lnN===0)u.f+=Math.max(-.8*dr*dt,Math.min(.8*dr*dt,df));   // vorn frei: Front zum Gegner drehen
     if(F.state==='flieht')v=u.stance==='halten'&&u.side===0?0:2.2;   // Verfolgung, außer der Spieler lässt halten
     else if(u.pauseT>0){const D=(F.cx-u.cx)*Math.sin(u.f)+(F.cz-u.cz)*Math.cos(u.f),so=(u.tief-1)/2*u.abz+(F.tief-1)/2*F.abz+3.4;v=D<so?-.75:0;}
     else{
@@ -4837,7 +4915,9 @@ function linienAnker(u,dt){   // Anker im Nahkampf (ersetzt das Nachziehen auf d
    4  KAMPFREGELN  (feste Schritte 20 Hz; Verluste nur aus Zweikämpfen)
    ==================================================================================================== */
 function flankF(b,a){   // Angriff von Einheit a auf b: Front 1, Seite 1,5, Rücken 2
-  const d=Math.abs(wrap(Math.atan2(a.cx-b.cx,a.cz-b.cz)-b.f));
+  const x=a.cx-b.cx,z=a.cz-b.cz,W=b.vonW||(b.vonW={});
+  if(x*x+z*z>20||W[a.i]===undefined)W[a.i]=Math.atan2(x,z);   // dicht ineinander verkeilt gilt die Richtung, aus der der Gegner kam; sonst springt „Rücken“ auf „Front“, sobald die Mitten aneinander vorbeirutschen (28.12.)
+  const d=Math.abs(wrap(W[a.i]-b.f));
   return d<1.05?1:d<2.35?1.5:2;
 }
 function hashBauen(){
@@ -4971,20 +5051,23 @@ function reaktion(i){
   if(sRt[j]&&(sCh[j]===1||sRush[j]>0)){sOut[i]=Math.random()<.5?0:3;return;}   // anstürmender Reiter: keine Abwehrbewegung, wird nicht aufgehalten (Treffer wirken weiter)
   const dh=H(sX[i],sZ[i])-H(sX[j],sZ[j]);                       // Höhenunterschied Angreifer − Verteidiger
   const nei=dh/Math.max(.8,Math.hypot(sX[i]-sX[j],sZ[i]-sZ[j])),hang=Math.max(-.18,Math.min(.22,nei*.75));   // Neigung zählt (22.12.): bergab bis +22 %, bergauf bis −18 %
-  const ansF=UA.charge>0?1+(A.ans-1)*.7*WANST*(1+(nei>0?Math.min(.35,nei*1.2):0)):1;   // Ansturm bergab wuchtiger
+  const ansF=UA.charge>0?1+(A.ans*(formW(UA).ansturm||1)-1)*.7*WANST*(1+(nei>0?Math.min(.35,nei*1.2):0)):1;   // Ansturm bergab wuchtiger
   const ang=sUm[i]?0:Math.abs(wrap(Math.atan2(sX[i]-sX[j],sZ[i]-sZ[j])-sR[j]));
   const brF=A.brecher&&D.pike?1.6:1,brD=D.brecher&&A.pike?1.5:1,pikeF=(D.pike&&!A.brecher&&UA.charge>0&&ang<1.15)?1.5:1;   // Zweihänder brechen Pikenreihen auf      // Pike: Abwehr gegen Ansturm von vorn ×1,5
   const reitM=(A.reit&&!(UA.charge>0))?.8:1;   // Reiter im Nahkampf ohne Schwung: schwächer
   const eI=enge(i),eJ=enge(j),UD=U[sUnit[j]];UA.gedr+=(eI-UA.gedr)*.04;UD.gedr+=(eJ-UD.gedr)*.04;
-  const atkE=A.atk*brF*(1-ENG_ATK*eI)*(UA.anfT>0?1.2:1)*(1-.4*sFat[i])*ansF*(1+hang)*reitM*(UA.fa==='schildkroete'?.8:1)*(UA.fa==='keil'&&UA.charge>0?1.25:1)*kesselK(UA),defE=D.def*brD*pikeF*(D.reit?1.1:1)*(1-.4*sFat[j])*(UD.fa==='schildwall'&&ang<1.15?1.2:UD.fa==='keil'?.85:1)*kesselK(UD),du=sDu[i]===j,ratio=du?Math.pow(atkE/defE,1.4):atkE/defE;
+  const FA=formW(UA),FD=formW(UD),zD=FD.zone?formZone(sX[i],sZ[i],UD):ang<1.15?0:1,zA=FA.zone?formZone(sX[j],sZ[j],UA):0;
+  const atkF=formK(UA,FA,zA,'atk')*(A.reit&&!D.reit&&!zD?formK(UD,FD,0,'reiter'):1)*(FA.umfass&&UD.flank>1&&zD?FA.umfass:1)*(FA.gegenFront&&FD.zone&&!zD?FA.gegenFront:1)*(FA.duenn?(UD.tief<=3||UD.fa==='schildwall'?FA.duenn:UD.tief>=5||D.speer?FA.tief:1):1);
+  const atkE=A.atk*brF*atkF*(1-ENG_ATK*eI)*(UA.anfT>0?1.2:1)*(1-.4*sFat[i])*ansF*(1+hang)*reitM*(UA.fa==='keil'&&UA.charge>0?1.25:1)*kesselK(UA),defE=D.def*brD*pikeF*(D.reit?1.1:1)*(1-.4*sFat[j])*formK(UD,FD,zD?1:0,'def')*(zD===2&&FD.rueck||1)*kesselK(UD),du=sDu[i]===j,ratio=du?Math.pow(atkE/defE,1.4):atkE/defE;
   if(sRad[j]>1){sOut[i]=Math.random()<Math.min(.5,.28/ratio)?0:3;return;}   // Elefant: keine Parade, Hiebe prallen teils ab
   const fliehend=sSt[j]===S_FLIEH,steif=sAct[j]===A_TREFFER,busy=sAct[j]===A_SCHLAG;
-  const pP=(ang<1.15&&!fliehend&&!steif)?Math.max(.08,Math.min(.65,.42/ratio))*(busy?.5:1):0;     // Parade nur von vorn
+  const offen=FD.starr&&zD>0;   // Sarissen lassen sich nicht zur Seite richten
+  const pP=(ang<1.15&&!fliehend&&!steif)?Math.max(.08,Math.min(.65,.42/ratio))*(busy?.5:1)*(offen?FD.parade:1):0;     // Parade nur von vorn
   const pD=(ang<2.4&&!fliehend&&!steif)?Math.max(.02,Math.min(.3,.16/ratio*(1-sFat[j])))*(busy?.6:1)*(1-eJ):0;   // Ausweichen nicht von hinten
   const r=Math.random();
   let out=r<pP?1:r<pP+pD?2:3;
   if(out===3&&fliehend&&sRt[i]&&Math.random()>JAGD_TREFF)out=2;   // 28.12.: im vollen Lauf trifft nicht jeder Hieb
-  if(out===3&&UD.linie&&!UD.kessel&&(ang<1.15||!WA&&ang<2&&UD.flank<=1&&UD.lochT<=0)&&!fliehend&&!steif&&UD.pauseT<=0&&Math.random()<LSCHILD*(UD.leicht&&!UA.leicht?LEICHT_SCHILD:1)*(du?.93:1)*(D.schild>0?1:.8)*(1-.35*sFat[j])/(UA.charge>0?Math.max(1,A.ans*.8):1))out=1;   // geschlossene Reihe: von vorn trifft fast alles nur Schild und Deckung (22.12.)
+  if(out===3&&UD.linie&&!UD.kessel&&!offen&&(ang<1.15||!WA&&ang<2&&UD.flank<=1&&UD.lochT<=0)&&!fliehend&&!steif&&UD.pauseT<=0&&Math.random()<LSCHILD*(UD.leicht&&!UA.leicht?LEICHT_SCHILD:1)*(du?.93:1)*(D.schild>0?1:.8)*(1-.35*sFat[j])/(UA.charge>0?Math.max(1,A.ans*.8):1))out=1;   // geschlossene Reihe: von vorn trifft fast alles nur Schild und Deckung (22.12.)
   sOut[i]=out;
   if(out===3)return;
   if(busy)sCool[j]=.3;
@@ -5013,8 +5096,9 @@ function wirkung(i){
 function trefferWirkung(i,j){
   const UA=U[sUnit[i]],UD=U[sUnit[j]];
   const ang=sUm[i]?0:Math.abs(wrap(Math.atan2(sX[i]-sX[j],sZ[i]-sZ[j])-sR[j]));   // Umfassende zählen wie von vorn, bis Formationen Wirkung bekommen (Stufe 2)
-  const fm=Math.max(UD.lochT>0&&((sSlot[j]%UD.br)*BFN/UD.br|0)===UD.lochS?1.5:1,ang<1.15?1:ang<2.4?1.5:2);   // im Durchbruch trifft es wie aus der Flanke
-  const dmg=sDmg[i]*(UA.gen?L_GEN:1)*(UD.state==='flieht'&&UA.linie?L_JAGD:UD.state==='flieht'||UD.kessel||UA.ele||UD.ele?1:UA.linie&&UD.linie?(UD.flank<=1&&UD.lochT<=0?L_WUNDE:L_SEITE)*(UD.leicht&&!UA.leicht?LEICHT_WUNDE:1):UA.reit&&UD.reit?L_RR:UD.reit?L_GEGEN:L_REITER)*(fm>1.6?1.35:fm>1?1.15:1)*(FLU&&imFurt(sX[j],sZ[j])?1.25:1)*(WA&&!BU&&sSide[j]!==WA.seite&&Math.abs(wandD(sZ[j],sX[j])-3)<9&&WA.o.length?.62:1);   // Sturm: an der Mauer kämpfen beide auf engem Raum, der Angreifer mit Schild voran;   // Furt: Abwehr ×0,8
+  const FD=formW(UD),zF=FD.zone?formZone(sX[i],sZ[i],UD):0;if(zF)formFlankeSagen(UD);
+  const fm=Math.max(UD.lochT>0&&((sSlot[j]%UD.br)*BFN/UD.br|0)===UD.lochS?1.5:1,ang<1.15?1:ang<2.4?1.5:2,zF?zF===2?2:1.5:1);   // im Durchbruch trifft es wie aus der Flanke
+  const dmg=sDmg[i]*formK(UD,FD,zF?1:0,'dmg')*(UA.gen?L_GEN:1)*(UD.state==='flieht'&&UA.linie?L_JAGD:UD.state==='flieht'||UD.kessel||UA.ele||UD.ele?1:UA.linie&&UD.linie?(UD.flank<=1&&!zF&&UD.lochT<=0?L_WUNDE:L_SEITE)*(UD.leicht&&!UA.leicht?LEICHT_WUNDE:1):UA.reit&&UD.reit?L_RR:UD.reit?L_GEGEN:L_REITER)*(fm>1.6?1.35:fm>1?1.15:1)*(FLU&&imFurt(sX[j],sZ[j])?1.25:1)*(WA&&!BU&&sSide[j]!==WA.seite&&Math.abs(wandD(sZ[j],sX[j])-3)<9&&WA.o.length?.62:1);   // Sturm: an der Mauer kämpfen beide auf engem Raum, der Angreifer mit Schild voran;   // Furt: Abwehr ×0,8
   sHP[j]-=dmg;zaehler.treffer++;stoss(j,sX[j]-sX[i],sZ[j]-sZ[i],sDmg[i]<.9?.1:.16);sZei[j]=Math.min(1,sZei[j]+.3);sZei[i]=Math.min(1,sZei[i]+.12);sFat[j]=Math.min(1,sFat[j]+.01*WFATK);
   if(sHP[j]>0)ereignis(sDmg[i]<.9?'schildstoss':U[sUnit[i]].def.speer?'speer':'treffer',sX[j],sZ[j]);
   if(Math.random()<.18)staub(sX[j],sZ[j],1,.9,.3);
@@ -5077,15 +5161,16 @@ function aufprall(i,f){
   sCh[i]=2;
   if(v<(ua.ele?4.2:5.2)||sSt[f]>S_FLIEH)return;   // zu langsam: gewöhnlicher Nahkampf
   const dx=sX[f]-sX[i],dz=sZ[f]-sZ[i],d=Math.hypot(dx,dz)+1e-6,nx=dx/d,nz=dz/d;
-  const ang=Math.abs(wrap(Math.atan2(sX[i]-sX[f],sZ[i]-sZ[f])-sR[f])),vorn=ang<1.15,hinten=ang>2.4;
-  const stehend=sSt[f]!==S_FLIEH&&(ud.fa==='schildwall'||sVX[f]*sVX[f]+sVZ[f]*sVZ[f]<4)&&sAct[f]!==A_TREFFER;   // Schildwall: auch beim Nachrücken in die Reihe fest
+  const FD=formW(ud),zR=FD.zone?formZone(sX[i],sZ[i],ud):-1;
+  const ang=Math.abs(wrap(Math.atan2(sX[i]-sX[f],sZ[i]-sZ[f])-sR[f])),vorn=zR<0?ang<1.15:zR===0,hinten=zR<0?ang>2.4:zR===2;
+  const stehend=sSt[f]!==S_FLIEH&&(ud.fa==='schildwall'||FD.halt>.9||sVX[f]*sVX[f]+sVZ[f]*sVZ[f]<4)&&sAct[f]!==A_TREFFER;   // Schildwall: auch beim Nachrücken in die Reihe fest
   sRush[i]=ud.fern?1.25:.9;sImp[i]=v*T_WEG;zaehler.ansturm++;   // durch Plaenkler bricht der Reiter hindurch
   ereignis('aufprall',sX[i],sZ[i]);
-  const gf=!WA&&ud.linie&&!ua.ele&&ud.flank<=1&&flankF(ud,ua)<=1,rr=!WA&&ud.reit&&!ud.ele&&ua.reit&&!ua.ele;   // geschlossene Front: einzelne, die sich gerade zur Seite drehen, stehen trotzdem in der Reihe (28.12.)
+  const gf=!WA&&ud.linie&&!ua.ele&&ud.flank<=1&&flankF(ud,ua)<=1&&zR<=0,rr=!WA&&ud.reit&&!ud.ele&&ua.reit&&!ua.ele;   // geschlossene Front: einzelne, die sich gerade zur Seite drehen, stehen trotzdem in der Reihe (28.12.)
   const wd=ua.ele?0:WF(sX[f],sZ[f]);if(wd>.6){zaehler.waldAnsturm=(zaehler.waldAnsturm||0)+1;return;}   // zwischen Bäumen gibt es keinen geschlossenen Ansturm (28.12.)
-  const w=(v/8)*WANST*(1-wd)*A.ans*(vorn?1:gf?1.2:hinten?2:1.6)*(ua.fa==='keil'?1.25:1)*(ud.fa==='schildwall'&&vorn?.5:1)*(ud.fa==='keil'?1/.85:1);   // Keil: wuchtiger, aber verwundbar · Schildwall: Ansturm von vorn abgeschwächt
+  const w=(v/8)*WANST*(1-wd)*A.ans*(vorn?1:gf?1.2:hinten?2:1.6)*formK(ud,FD,vorn?0:1,'ross')*(ua.fa!=='keil'?1:ua.ant?FORM.keil.ritt[ud.tief<=3?0:ud.tief>=5?2:1]:1.25);   // Keil: wuchtiger, aber verwundbar · Schildwall: Ansturm von vorn abgeschwächt
   if(D.speer&&vorn&&stehend){
-    const pw=Math.min(.92,(D.pike?.78:D.pakId==='A7_hoplit'?.66:.52)*(1-.25*sFat[f])+(ud.fa==='schildwall'?.1:0));
+    const pw=Math.min(.95,(FD.vorn&&FD.vorn.halt?1-(1-FD.vorn.halt*ud.eben)*(1+sFat[f]):(D.pike?.78:D.pakId==='A7_hoplit'?.66:.52)*(1-.25*sFat[f]))+(ud.fa==='schildwall'?.1:0));
     if(Math.random()<pw){   // Speere halten: das Pferd scheut, der Reiter stürzt oder wird getroffen
       zaehler.ansturmAbgewehrt++;
       const ci=setClip(f,C.stoss_speer,sJit[f],true);sAct[f]=A_REAKT;sActT[f]=ci;sFace[f]=i;sKX[f]=sKZ[f]=0;
@@ -5100,7 +5185,7 @@ function aufprall(i,f){
   const dmg=(gf?ANST_LINIE:rr?ANST_REITER:1.25)*w*(.75+Math.random()*.5);   // 23.12.: gestreut, sonst verpuffte der Keil an der Lebensschwelle (2,25 und 2,81 bei 3 Leben)
   sHP[f]-=dmg;zaehler.treffer++;sFat[f]=Math.min(1,sFat[f]+.03*WFATK);
   spritzer(sX[f],sZ[f],nx,nz,3+(Math.random()*3|0));if(Math.random()<.5)blutFleck(sX[f]+nx*.5,sZ[f]+nz*.5,.6);
-  ud.morale-=(gf||rr?ANST_MUT:.45)*w*(ua.ele?2.2:1);
+  ud.morale-=(gf||rr?ANST_MUT:.45)*w*(ua.ele?2.2:1)*(zR>0&&FD.flanke.schock||1);
   sCool[i]=.35;
   if(ua.ele){zaehler.elefAnsturm++;sTT[i]=.3;elefTrampel(i,5.5,2.2,.8*w,false);/* abgeschwächt 30.10., vorher 1,1·w */}
   if(sHP[f]<=0){sterbeDir(f,-nx,-nz,ua,vorn?1:hinten?2:1.5);}
@@ -5178,8 +5263,8 @@ function fernZiel(u){   // Ziel-Einheit u.fZ : befohlene, sonst nächste in Reic
   if(!F||u.mun<=0||gone(u)||u.state==='flieht'||u.engaged){u.sperrG='';return;}if(LAU&&LAU.an&&u.side===0)return;   // auf der Lauer schießt niemand
   const R=Math.min(F.reich+3,WSICHT);let gr='';
   if(u.fBef>=0){const T=U[u.fBef];if(T.side!==u.side&&!gone(T)&&T.sn>0&&!T.vers){if(Math.hypot(T.mx-u.mx,T.mz-u.mz)<=R){const g=sicht(u,T);if(!g){u.fZ=u.fBef;sperre(u,'');return;}gr=g;}}else u.fBef=-1;}
-  let bd=R;
-  for(const v of U){if(v.side===u.side||gone(v)||v.sn<=0||v.vers)continue;const d=Math.hypot(v.mx-u.mx,v.mz-u.mz)/(1+Math.max(-.12,Math.min(.25,(u.hoehe-v.hoehe)*.02)));if(d<bd){const g=sicht(u,v);if(g){if(!gr)gr=g;continue;}bd=d;u.fZ=v.i;}}   // von oben weiter (22.12.)
+  let bw=R;
+  for(const v of U){if(v.side===u.side||gone(v)||v.sn<=0||v.vers)continue;const d=Math.hypot(v.mx-u.mx,v.mz-u.mz)/(1+Math.max(-.12,Math.min(.25,(u.hoehe-v.hoehe)*.02))),w=KIS[u.side]&&v.ant?d*(formW(v).ziel||1):d;if(d<R&&w<bw){const g=sicht(u,v);if(g){if(!gr)gr=g;continue;}bw=w;u.fZ=v.i;}}   // von oben weiter (22.12.)
   sperre(u,u.fZ<0&&!u.wZ?gr:'');
 }
 function artSchuetze(u,i){   // Geschütz: nur der erste lebende, nicht fliehende Mann der Bedienung schießt
@@ -5323,7 +5408,8 @@ function geschossAufprall(q){
   if(WA&&Ud.wA&&!Ud.wA.k&&!Ud.hasDest&&WA.ram&&!WA.nz&&F.typ!=='kanone'&&Math.random()<.45){G.abgewehrt++;ereignis('abgewehrt',sX[j],sZ[j]);return;}   // Schutzdach des Rammbocks vor dem Tor
   if(WA&&Ud.wehr&&F.typ!=='kanone'&&Math.random()<(BU?.66:WA.fest.wall==='wehrgang'?.76:.5)){G.abgewehrt++;ereignis('abgewehrt',sX[j],sZ[j]);return;}   // Zinnen decken
   const von=Math.abs(wrap(Math.atan2(gSX[q]-sX[j],gSZ[q]-sZ[j])-sR[j]));
-  if(Kd.schild>0&&von<SCHILD_WINKEL&&sSt[j]!==S_FLIEH&&sAct[j]!==A_TREFFER&&Math.random()<Kd.schild*(F.schildW||1)*(1-.3*Math.min(2,sSpk[j]))){   // Schild fängt es ab
+  const FD=formW(Ud);
+  if(Kd.schild>0&&von<SCHILD_WINKEL&&sSt[j]!==S_FLIEH&&sAct[j]!==A_TREFFER&&Math.random()<Math.min(.9,Kd.schild+(F.typ==='kanone'||F.typ==='brocken'?0:FD.schild||0))*(F.schildW||1)*(1-.3*Math.min(2,sSpk[j]))){   // Schild fängt es ab
     G.abgewehrt++;if(F.typ==='speer'&&sSpk[j]<9)sSpk[j]++;ereignis('abgewehrt',sX[j],sZ[j]);
     if(F.typ==='speer'&&Math.random()<.18){sHP[j]-=.9*FERN_FELD*WFERN;Ud.morale-=.3;if(sHP[j]<=0){const ex=sX[j]-gSX[q],ez=sZ[j]-gSZ[q],el=Math.hypot(ex,ez)+1e-6;G.treffer++;zaehler.fernTreffer++;sterbeDir(j,-ex/el,-ez/el,u0,1);return;}}   // der Speer geht durch den Schild
     if(sAct[j]===A_NIX){const dur=setClip(j,C.abwehr_schild,sJit[j],true);sAct[j]=A_REAKT;sActT[j]=dur;sFace[j]=-1;sKX[j]=sKZ[j]=0;}
@@ -5331,7 +5417,7 @@ function geschossAufprall(q){
   }
   const ex=sX[j]-gSX[q],ez=sZ[j]-gSZ[q],el=Math.hypot(ex,ez)+1e-6,nx=ex/el,nz=ez/el;
   if(F.durch&&Math.random()<.5)durchTreffer(j,nx,nz,u0,F);   // Bolzen schlägt durch: noch ein Mann dahinter
-  const dmg=(u0.art?1:FERN_FELD)*F.schaden*(F.voll&&Math.random()<F.voll?2.4:1)*WFERN*((F.ungeschuetzt&&Kd.bloss)?F.ungeschuetzt:1)*(Kd.ele?1.5:1)*(Ud.fa==='schildkroete'?.25:1);   // Schildkröte: Schilde auch oben
+  const dmg=(u0.art?1:FERN_FELD)*F.schaden*(F.voll&&Math.random()<F.voll?2.4:1)*WFERN*((F.ungeschuetzt&&Kd.bloss)?F.ungeschuetzt:1)*(Kd.ele?1.5:1)*(F.typ==='kanone'||F.typ==='brocken'?1:FD.fern||1);   // Schildkröte: Schilde auch oben; Ring: dichtes Ziel
   sHP[j]-=dmg;G.treffer++;zaehler.fernTreffer++;stoss(j,nx,nz,F.typ==='kanone'||F.typ==='brocken'?.22:.11);sFat[j]=Math.min(1,sFat[j]+.01*WFATK);ereignis('treffer_fern',sX[j],sZ[j]);
   if(F.typ==='brocken'){krater(tx,tz,.9+Math.random()*.4);erde(tx,H(tx,tz),tz,5,.6);}
   if(F.typ==='kanone'){krater(tx,tz,1.7+Math.random()*.7);erde(tx,H(tx,tz),tz,7,.85);}
@@ -5428,7 +5514,7 @@ function kampfTick(dt){
   versteckTick(dt);
   // --- Einheitswerte, Nähe
   for(const u of U){u.kontakt=false;u.nahF=false;u.nF=0;u.fatS=0;u.nL=0;u.kaempfend=0;u.cnt.fill(0);u.munS=0;u.scheu=0;
-    if(u.beschuss>0)u.beschuss-=dt;if(u.schiessT>0)u.schiessT-=dt;if(u.fern)fernZiel(u);if(u.salveT>0)salveTick(u,dt);if(u.panikCool>0)u.panikCool-=dt;
+    if(u.beschuss>0)u.beschuss-=dt;if(u.schiessT>0)u.schiessT-=dt;formTick(u,dt);if(u.fern)fernZiel(u);if(u.salveT>0)salveTick(u,dt);if(u.panikCool>0)u.panikCool-=dt;
     u.m0=u.morale;u.aura=0;}
   for(const g of U){   // Aura des Feldherrn: eigene Einheiten im Umkreis (wirkt nur, solange er nicht selbst flieht)
     if(!g.gen||!g.genAlive||g.genId<0||sSt[g.genId]>S_KAMPF)continue;
@@ -5540,7 +5626,8 @@ function kampfTick(dt){
     let best=0;u.foeU=-1;for(let k=0;k<NU;k++)if(u.cnt[k]>best){best=u.cnt[k];u.foeU=k;}
     if(u.foeU<0){for(let k=0;k<NU;k++)if(U[k].cnt[u.i]>best){best=U[k].cnt[u.i];u.foeU=k;}}
     u.pr=0;u.flank=1;
-    for(let k=0;k<NU;k++)if(U[k].cnt[u.i]>(WA?2:4)&&!gone(U[k])){const f=flankF(u,U[k]);if(f>u.flank)u.flank=f;}
+    for(let k=0;k<NU;k++)if(U[k].cnt[u.i]>(WA?2:4)&&!gone(U[k])&&!(formW(U[k]).starr&&(U[k].flank>1||flankF(U[k],u)>1))){const f=flankF(u,U[k]);if(f>u.flank)u.flank=f;}
+    if(u.qU===u.i)u.flank=1;   // Ring: keine Flanke
     if(u.state==='flieht')continue;
     if(u.engaged&&u.foeU>=0){
       const F=U[u.foeU];
@@ -5549,7 +5636,7 @@ function kampfTick(dt){
       const dH=u.hoehe-F.hoehe;u.pr*=dH>2?.85:dH<-2?1.12:1;   // Hügelkuppe: wer oben steht, wankt weniger (Sicht/Moral)
       if(u.pr>1)u.pr=1;
       if(u.pr>.3)u.morale-=MV_UEBER*u.pr*dt/ZK;                 // Übermacht im Zweikampf
-      if(u.flank>1)u.morale-=(u.linie?(u.flank>1.6?MV_RUECKEN:MV_FLANKE):1.5)*frisch(u)*dt/ZK;      // Flanke / Rücken (im Sturm für frische Einheiten gedämpft)
+      if(u.flank>1)u.morale-=(u.linie?(u.flank>1.6?MV_RUECKEN:MV_FLANKE):1.5)*formFlankMut(u)*frisch(u)*dt/ZK;      // Flanke / Rücken (im Sturm für frische Einheiten gedämpft)
       if(u.linie&&u.lnN)u.morale-=MV_MUEDE*(.5+u.muede)*dt/ZK;   // Zermürbung
     }else if(!u.engaged){u.morale=Math.min(u.def.mor,u.morale+(u.beschuss>0&&!WA?.3:1.2)*dt/ZK);}   // unter Beschuss fasst sich kaum jemand
     if(u.druck)u.morale-=u.druck*dt;   // nur für Tests: gleichmäßiger Moralverlust je Sekunde
@@ -5759,7 +5846,9 @@ function vorVerstecktem(u){   // nur versteckte Gegner im Feld: ohne Auftrag in 
   if(b){u.destX=b.cx;u.destZ=b.cz;u.hasDest=true;u.atkT=-1;u.run=false;}
 }
 /* ---- Fähigkeiten (31.10., R1): Schildkröte, Keil, Schildwall (An/Aus) und Wurfsalve (einmal) ---- */
-function faehigListe(u){let L=FAEH[u.def.pakId]||[];if(u.def.reit&&!u.fern&&!u.wagen&&!u.def.wagen&&!L.includes('keil'))L=L.concat('keil');return u.def.ele||u.def.art?[]:L.filter(n=>n==='keil'?u.def.reit:!u.def.reit&&!(n==='salve'&&u.fern));}
+function faehigListe(u){let L=FAEH[u.def.pakId]||[];
+  if(u.ant&&!u.def.reit&&!u.fern&&u.gat==='wild'&&u.def.schild>0){const n=u.ein.kultur==='germanisch'&&!u.def.speer?'keil':'schildwall';L=L.filter(x=>x==='salve').concat(n);}   // Kelten: Schildwall (Caesar, BG I 24) · Germanen: Speere Schildwall, Schwerter Keil (Tacitus, Germ. 6)
+  if(u.def.reit&&!u.fern&&!u.wagen&&!u.def.wagen&&!L.includes('keil'))L=L.concat('keil');return u.def.ele||u.def.art?[]:L.filter(n=>n==='keil'?u.def.reit||u.ant&&u.gat==='wild':!u.def.reit&&!(n==='salve'&&u.fern));}
 function salveZiel(u){let b=-1,bd=PULVER_PAK[u.def.pakId]?54:30;for(const v of U){if(v.side===u.side||gone(v)||v.sn<=0||v.vers)continue;const d=Math.hypot(v.mx-u.mx,v.mz-u.mz);if(d<bd){bd=d;b=v.i;}}return b;}
 function salveBereit(u){return phase==='schlacht'&&!u.salveVerbr&&u.salveT<=0&&!u.engaged&&!u.fern&&!gone(u)&&u.state!=='flieht'&&u.fa!=='schildkroete'&&salveZiel(u)>=0;}
 function faehigWahl(u){const L=faehigListe(u);if(!L.length)return null;if(L.includes('salve')&&salveBereit(u))return'salve';return L.find(n=>n!=='salve')||'salve';}
@@ -5772,10 +5861,12 @@ function faehigAnwenden(u,n){
     for(let s=0;s<PRO;s++){const id=u.occ[s];if(id>=0&&sSt[id]<=S_FLIEH){sAmmo[id]=1;sCool[id]=Math.random()*1.2;}}
     return true;
   }
-  const an=u.fa!==n;
-  u.fa=an?n:null;u.faV=u.fa==='schildkroete'?.4:1;u.faNoRun=u.fa==='schildkroete'||u.fa==='schildwall';
-  if(u.faNoRun){u.run=false;u.runT=0;}
-  faehigFk(u);return true;
+  if(u.ant){   // Antike: der Wechsel dauert, im Nahkampf geht er nicht
+    if(u.faT>0){u.faT=0;formStand(u);if(u.faZ===(u.fa===n?null:n))return true;}
+    if(u.engaged){if(!u.side)hinweis(u.name+': Im Nahkampf lässt sich die Ordnung nicht wechseln.');return false;}
+    u.faZ=u.fa===n?null:n;u.faT=FORM_WECHSEL[n];u.faV=Math.min(u.faV,.5);u.faNoRun=true;u.run=false;u.runT=0;return true;
+  }
+  u.fa=u.fa===n?null:n;formStand(u);faehigFk(u);return true;
 }
 function salveEnde(u){u.salveT=0;u.fZ=-1;for(let s=0;s<PRO;s++){const id=u.occ[s];if(id>=0)sAmmo[id]=0;}}
 function salveTick(u,dt){
@@ -5783,19 +5874,21 @@ function salveTick(u,dt){
   if(u.engaged||u.state==='flieht'||gone(u)||rest===0||u.salveT<=0||(u.fZ>=0&&gone(U[u.fZ])))salveEnde(u);
 }
 function kiFaehig(u){   // vorsichtig: Schildwall gegen anstürmende Reiter von vorn, Schildkröte nur unter Beschuss
-  const L=faehigListe(u);if(!L.length||gone(u)||u.state==='flieht')return;
+  const L=faehigListe(u);if(!L.length||gone(u)||u.state==='flieht'||u.faT>0)return;
+  const weit=u.ant?18:0;   // Antike: der Wechsel dauert, also früher anfangen
   if(L.includes('schildwall')){
     let drohend=false,nah=false;
     for(const v of U){if(v.side===u.side||gone(v)||!v.def.reit||v.def.ele||v.state==='flieht')continue;
-      const dx=v.cx-u.cx,dz=v.cz-u.cz,d=Math.hypot(dx,dz);if(d<75)nah=true;
-      if(d<55&&v.hasDest&&v.run&&Math.abs(wrap(Math.atan2(dx,dz)-u.f))<1.3)drohend=true;}
+      const dx=v.cx-u.cx,dz=v.cz-u.cz,d=Math.hypot(dx,dz);if(d<75+weit)nah=true;
+      if(d<55+weit&&v.hasDest&&v.run&&Math.abs(wrap(Math.atan2(dx,dz)-u.f))<1.3)drohend=true;}
     if(u.fa!=='schildwall'&&drohend&&!u.engaged)faehigAnwenden(u,'schildwall');
     else if(u.fa==='schildwall'&&!nah)faehigAnwenden(u,'schildwall');
     return;
   }
   if(L.includes('schildkroete')){
-    if(u.fa!=='schildkroete'&&u.beschuss>0&&!u.engaged&&u.salveT<=0)faehigAnwenden(u,'schildkroete');
-    else if(u.fa==='schildkroete'&&(u.beschuss<=0||u.engaged))faehigAnwenden(u,'schildkroete');
+    const feind=u.ant&&U.some(v=>v.side!==u.side&&!gone(v)&&v.state!=='flieht'&&!v.fern&&Math.hypot(v.cx-u.cx,v.cz-u.cz)<65);   // vor dem Nahkampf wieder lösen
+    if(u.fa!=='schildkroete'&&u.beschuss>0&&!u.engaged&&u.salveT<=0&&!feind)faehigAnwenden(u,'schildkroete');
+    else if(u.fa==='schildkroete'&&(u.beschuss<=0||u.engaged||feind))faehigAnwenden(u,'schildkroete');
   }
 }
 function auftrag(u,t,laufen){
@@ -5959,10 +6052,10 @@ function reitKI(u){
   if(!best){vorVerstecktem(u);return;}
   const d=Math.hypot(best.cx-u.cx,best.cz-u.cz);
   const ang=Math.abs(wrap(Math.atan2(u.cx-best.cx,u.cz-best.cz)-best.f));   // 0 = wir stehen vor ihm, π = hinter ihm
-  const front=best.def.speer&&ang<1.3&&best.state!=='flieht';
-  if(front&&d>30&&(!BD||BD.flanke)){   // Speere von vorn: erst um die Flanke herum
+  const ph=best.ant&&(best.fo==='sar'||best.fo==='hoplit'),front=best.def.speer&&ang<(ph?1.5:1.3)&&best.state!=='flieht';
+  if(front&&d>(ph?12:30)&&(!BD||BD.flanke)){   // Speere von vorn: erst um die Flanke herum
     const fx=Math.sin(best.f),fz=Math.cos(best.f),rx=fz,rz=-fx,sg=((u.cx-best.cx)*rx+(u.cz-best.cz)*rz)>=0?1:-1;
-    const hb=(Math.min(best.np,BREIT)-1)*ABST*.5+16;
+    const hb=(Math.min(best.np,ph?best.br:BREIT)-1)*ABST*.5+16;
     const wx=Math.max(-FELD_X+6,Math.min(FELD_X-6,best.cx+rx*sg*(hb+14)-fx*14)),wz=Math.max(-FELD_Z+6,Math.min(FELD_Z-6,best.cz+rz*sg*(hb+14)-fz*14));
     u.destX=wx;u.destZ=wz;u.hasDest=true;u.atkT=-1;u.run=Math.hypot(wx-u.cx,wz-u.cz)>45;u.fBef=-1;
     return;
@@ -6118,7 +6211,7 @@ function bewegen(dt){
     if(u.engaged){   // Anker folgt den Kämpfenden
       if(u.sn>0){const k=Math.min(1,dt*1.5);u.cx+=(u.mx-u.cx)*k;u.cz+=(u.mz-u.cz)*k;}
       const F=u.foeU>=0?U[u.foeU]:null;
-      if(F)u.f+=Math.max(-2*dt,Math.min(2*dt,wrap(Math.atan2(F.cx-u.cx,F.cz-u.cz)-u.f)));
+      if(F&&!formW(u).starr)u.f+=Math.max(-2*dt,Math.min(2*dt,wrap(Math.atan2(F.cx-u.cx,F.cz-u.cz)-u.f)));
       u.curSpeed=0;u.loose=Math.max(0,u.loose-dt*.9);u.state='kampf';continue;
     }
     let moving=false;
@@ -6154,7 +6247,7 @@ function bewegen(dt){
     }
     if(!moving){u.stau=null;u.curSpeed=0;u.rueck=false;u.stX=u.cx;u.stZ=u.cz;if(u.zielF!=null){const df=wrap(u.zielF-u.f);u.f+=Math.max(-1.5*dt,Math.min(1.5*dt,df));u.blF=null;u.blT=3;if(Math.abs(df)<.03)u.zielF=null;}
       if(phase==='schlacht'&&!u.ele&&!(LAU&&LAU.an)){if((u.blT=(u.blT||0)-dt)<=0){u.blT=.4+Math.random()*.2;const e=naechster(u,false),R=KIS[u.side]?150:60;u.blF=e&&Math.hypot(e.cx-u.cx,e.cz-u.cz)<R?Math.atan2(e.cx-u.cx,e.cz-u.cz):null;}   // steht: dreht die Front zum nächsten Feind, der Spieler nur bei naher Gefahr
-        if(u.blF!=null&&!u.wehr&&u.festF==null){const df=wrap(u.blF-u.f);if(Math.abs(df)>.3)u.f+=Math.max(-.3*dt,Math.min(.3*dt,df));}}}
+        if(u.blF!=null&&!u.wehr&&u.festF==null){const df=wrap(u.blF-u.f);if(Math.abs(df)>.3){const dr=.3*(formW(u).dreh||1)*dt;u.f+=Math.max(-dr,Math.min(dr,df));}}}}
     u.hoehe=H(u.cx,u.cz);
     {const wd=WF(u.cx,u.cz),lz=Math.max(moving?1:0,.85*wd);u.loose+=(lz-u.loose)*Math.min(1,dt*(lz>u.loose?.6:.9));}   // Wald lockert die Formation
     u.cx=Math.max(-FELD_X,Math.min(FELD_X,u.cx));u.cz=Math.max(-FELD_Z,Math.min(FELD_Z,u.cz));
@@ -6641,6 +6734,7 @@ function gfSturz(j,vorn){
 /* ---- Umfassen: freie Männer der hinteren Glieder lockerer Völker gehen um die Ecke des Gegners, statt hinten zu warten ---- */
 const sUm=new Int8Array(N),UM_MAX=3,UM_TAKT=2.2;   // Umfassende schlagen seltener zu, sonst fielen Schlachten von Stammeskriegern um 15–35 % kürzer aus (gemessen 28.12.)
 function umfassen(u,dt){
+  if(formW(u).starr)return;   // die Sarissen-Phalanx schickt niemanden um die Flanke
   if(!GFAN||WA||u.gat!=='wild'||(u.umT=(u.umT||0)-dt)>0)return;u.umT=.5;
   const F=u.nahE>=0?U[u.nahE]:null,an=F&&F.linie&&!F.fern&&u.engaged&&F.engaged&&F.state!=='flieht'&&!u.kessel&&!u.fa&&!FLU&&u.pauseT<=0&&u.lnN>=3&&u.ringT>2*ZK&&Math.abs(wrap(F.f-u.f))>2.2;
   for(const sg of[-1,1]){let n=0;const frei=an&&umFrei(u,F,sg);
@@ -7873,6 +7967,7 @@ function zustand(u){   // -> [Zeichen, Text]
   if(u.loesen)return['zs-flucht',u.hasDest?'löst sich':'sammelt sich'];
   if(u.salveT>0)return['zs-schuss','Wurfsalve'];
   if(u.vers)return['zs-steht','getarnt'];   // kurz für die schmale Karte (versteckt im Wald)
+  if(u.faT>0)return['zs-steht','ordnet sich'];
   if(u.fa)return['zs-steht',FAEH_KURZ[u.fa]||FAEH_NAME[u.fa]];   // schmale Karte: Kurzform
   if(u.feuB>2)return['zs-flucht','im Feuer!'];
   if(u.feuW>0&&u.hasDest&&!u.engaged)return['zs-steht','vor dem Feuer'];
@@ -7887,12 +7982,17 @@ function zustand(u){   // -> [Zeichen, Text]
 }
 function vorgemerkt(u){   // Pause: was beim Weiterlaufen geschieht (28.12.)
   if(u.salveT>0)return['zs-schuss','Salve'];
+  if(u.faT>0)return['zs-steht','ordnet sich'];
   if(u.atkT>=0||u.fBef>=0)return['zs-kampf','Angriff'];
   if(u.hasDest)return['zs-marsch',u.run?'im Lauf':'Marsch'];
   if(u.zielF!=null&&Math.abs(wrap(u.zielF-u.f))>.05)return['zs-steht','dreht'];
   return null;
 }
 function moralFarbe(m){return m>55?'#7bbf5a':m>35?'#d9a63a':'#c4503f';}
+function formZeilen(u){   // Stärke und Schwäche der jetzigen Ordnung (004b)
+  const p=$('fenster').querySelector('p.fw'),T=u.ant?formW(u):FORM_LEER,k=T.stark?formName(u):'';if(!p||p.dataset.k===k)return;p.dataset.k=k;
+  p.innerHTML=k?'<b>'+T.n+'</b><br>Stark gegen '+T.stark+'<br>Schwach gegen '+T.schwach:'';p.hidden=!k;
+}
 function fensterBauen(u){
   const K=u.def,E=u.ein,e=$('fenster');
   const gear=(E.waffen||E.ruestung||E.tier||E.rang)?'Waffen: '+STUFE_NAME[E.waffen]+' · Rüstung: '+STUFE_NAME[E.ruestung]+(E.rang?' · Rang: '+E.rangName:'')+(E.tier?' · aufgewertet (Stärke ×1,2)':''):'Waffen und Rüstung: einfach';
@@ -7900,12 +8000,13 @@ function fensterBauen(u){
     +'<div class="zl"><span>Mannschaft</span><b data-k="m"></b></div><div class="zl"><span>Angriff</span><b data-k="a"></b></div>'
     +'<div class="zl"><span>Abwehr</span><b data-k="d"></b></div><div class="zl"><span>Moral</span><b data-k="o"></b></div><div class="zl"><span>Ausdauer</span><b data-k="f"></b></div>'
     +'<div class="zl"><span>Tempo</span><b data-k="t"></b></div><div class="zl"><span>'+(K.fern?'Reichweite':'Kampf')+'</span><b data-k="r"></b></div></div>'
-    +'<p class="fa"></p><p class="sub" style="flex-basis:100%;margin:0"></p><p class="bs"></p><p class="bs fh"></p><p class="vl"></p>';
+    +'<p class="fa"></p><p class="sub" style="flex-basis:100%;margin:0"></p><p class="bs"></p><p class="bs fw"></p><p class="bs fh"></p><p class="vl"></p>';
   e.querySelector('h3').textContent=u.name;
   e.querySelector('.w .sub').textContent='Kampagnenstärke '+fmt(E.str)+' · '+E.mann+' Mann';
   e.querySelector('.fa').textContent=(u.gen?'Feldherr: '+u.gname+' · Aura '+AURA_R+' m (Moral hält besser, Sammeln, Anfeuern). ':'')+(E.faehigkeiten.length?E.faehigkeiten.join(' · ')+'. ':'')+gear;
-  e.querySelector('p.sub').textContent=E.paketGenau?'Figuren: eigenes Paket ('+E.paket+')':'Figuren vorläufig ('+E.paket+' als Ersatz)';
+  e.querySelector('p.sub').textContent='';
   e.querySelector('p.bs').textContent=E.beschreibung||'';
+  formZeilen(u);
   e.querySelector('p.fh').textContent=faehigListe(u).map(n=>FAEH_TEXT[n]).join(' ');
   e.querySelector('.vl').textContent=E.paketGenau?'':'Für diese Einheit gibt es noch keine eigenen Figuren.';
   fw={m:e.querySelector('[data-k=m]'),a:e.querySelector('[data-k=a]'),d:e.querySelector('[data-k=d]'),o:e.querySelector('[data-k=o]'),f:e.querySelector('[data-k=f]'),t:e.querySelector('[data-k=t]'),r:e.querySelector('[data-k=r]')};
@@ -8010,8 +8111,8 @@ function uiAktualisieren(){
     if(fensterId!==h.i){fensterId=h.i;fensterBauen(h);}
     fe.classList.add('an');
     const K=h.def;
-    txt(fw.m,h.strength+' von '+h.np);txt(fw.a,fmt(K.atk*(h.anfT>0?1.2:1)*(h.fa==='schildkroete'?.8:1)));txt(fw.d,fmt(K.def*(h.fa==='schildwall'?1.2:h.fa==='keil'?.85:1))+(h.fa==='schildwall'?' (Schildwall, von vorn)':h.fa==='keil'?' (Keil)':''));txt(fw.o,fmt(Math.max(0,h.morale))+' / '+fmt(K.mor));txt(fw.f,h.muede>.45?'erschöpft':h.muede>.22?'müde':'frisch');
-    txt(fw.t,h.fa==='schildkroete'?fmt(K.walk*.4)+' m/s (Schildkröte)':h.fa==='schildwall'?fmt(K.walk)+' m/s (kein Laufen)':fmt(K.walk)+' · '+fmt(K.run)+' m/s');txt(fw.r,K.fern?fmt(K.fern.reich)+' m · '+h.mun+'×'+(h.sperrG?' · keine freie Sicht: '+SICHT_TXT[h.sperrG]:WF(h.cx,h.cz)>.5?' · im Wald gedeckt':''):h.gedr>.3&&h.engaged?'Gedränge: Angriff schwächer':WF(h.cx,h.cz)>.5?'im Wald gedeckt':'Nahkampf');
+    txt(fw.m,h.strength+' von '+h.np);formZeilen(h);const FH=formW(h).vorn||FORM_LEER;txt(fw.a,fmt(K.atk*(h.anfT>0?1.2:1)*(FH.atk||1)));txt(fw.d,fmt(K.def*(FH.def||1))+(h.fa==='schildwall'?' (Schildwall, von vorn)':h.fa==='keil'?' (Keil)':''));txt(fw.o,fmt(Math.max(0,h.morale))+' / '+fmt(K.mor));txt(fw.f,h.muede>.45?'erschöpft':h.muede>.22?'müde':'frisch');
+    txt(fw.t,h.faNoRun?fmt(K.walk*h.faV)+' m/s (kein Laufen)':fmt(K.walk*h.faV)+' · '+fmt(K.run*h.faV)+' m/s');txt(fw.r,K.fern?fmt(K.fern.reich)+' m · '+h.mun+'×'+(h.sperrG?' · keine freie Sicht: '+SICHT_TXT[h.sperrG]:WF(h.cx,h.cz)>.5?' · im Wald gedeckt':''):h.gedr>.3&&h.engaged?'Gedränge: Angriff schwächer':WF(h.cx,h.cz)>.5?'im Wald gedeckt':'Nahkampf');
   }else{fe.classList.remove('an');fensterId=-2;}
   // Knöpfe
   const L=selListe(),hz=L.length?L[0]:null;
@@ -8035,8 +8136,8 @@ function uiAktualisieren(){
      btnText('bSammeln','Sammeln',cs>0?'noch '+cs+' s':'Fliehende kehren um');btnText('bAnfeuern','Anfeuern',ca>0?'noch '+ca+' s':'Moral und Angriff');btnMarke('bSammeln',cs>0?String(cs):'');btnMarke('bAnfeuern',ca>0?String(ca):'');
      $('bSammeln').style.opacity=cs>0?.55:1;$('bAnfeuern').style.opacity=ca>0?.55:1;}}
   $('bHalt').style.opacity=$('bForm').style.opacity=hz?1:.55;
-  {const wn=hz&&phase==='schlacht'?faehigWahl(hz):null;$('bFaeh').hidden=!wn;
-   btnText('bFaeh',wn?FAEH_NAME[wn]:'Fähigkeit',!hz?'Einheit wählen':!wn?'keine':FAEH_NAME[wn]+' · '+(wn==='salve'?'bereit':hz.fa===wn?'an':'aus'));btnBild('bFaeh',FAEH_BILD[wn]||'schildwall');klasse($('bFaeh'),'an',!!(hz&&hz.fa));}
+  {const wn=hz&&phase==='schlacht'?faehigWahl(hz):null,nk=!!(wn&&wn!=='salve'&&hz.ant&&hz.engaged),we=!!(hz&&hz.faT>0);$('bFaeh').hidden=!wn;$('bFaeh').style.opacity=nk?.55:1;
+   btnText('bFaeh',wn?FAEH_NAME[wn]:'Fähigkeit',!hz?'Einheit wählen':!wn?'keine':FAEH_NAME[wn]+' · '+(wn==='salve'?'bereit':nk?'im Nahkampf fest':we?'ordnet sich':hz.fa===wn?'an':'aus'));btnBild('bFaeh',FAEH_BILD[wn]||'schildwall');klasse($('bFaeh'),'an',!!(hz&&(hz.fa||we)));}
   if(hz){
     const ang=hz.stance==='angreifen';
     btnZwei('bHalt','Halten','Angreifen',ang?1:0,hz.fern?(ang?'rückt in Schussweite':'schießt vom Platz'):(ang?'stürmt auf Feinde':'steht fest'));

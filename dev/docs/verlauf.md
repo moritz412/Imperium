@@ -822,3 +822,10 @@ Tests: kz_t 6/6, smoke, welt_t 7/7, wesen_t 21/21, leiste_t 13/13, tisch_t 12/12
 - Weniger Last als eine Schlachtstadt mit Heeren (Cloud, Straße groß: 188 statt 356 Zeichenaufrufe, Stand vor der letzten Verdichtung der Menschen). Zivile Figuren rund 4,8 MB.
 - Türkisfarbener Fleck in der Sonne behoben (Himmel, auch in der Schlacht).
 - Tests: besuch 35/35 (darunter 60 s ohne Leute in Wänden, Hänger und Überlappungen), smoke 4/4, sturm 7/7, burg 19/19, ui2 20/20, integ 24/24, gefuege, umstellt, figurheil. Fingergesten und echtes iPad nicht getestet. Offen: Gesichter aus nächster Nähe, kahle Hofmauern, Zugang aus der Kampagne (Etappe 2).
+
+## v480 (28.12.) Formationen mit Wirkung (Antike)
+- Tabelle `FORM` in `dev/src/schlacht/004b_formationen.js`, Quellen in `dev/docs/formationen_werte.md`: Sarissen-Phalanx, Hopliten, geschlossener Schildwall, Schildwall der Kelten und Germanen, freier Kampf, Keil, Schildkröte, Ring. Stärken und Schwächen stehen im i-Fenster. Spätere Epochen unverändert.
+- Fehler behoben, der alle Feldschlachten betraf: Waren zwei Truppen ineinander verkeilt, sprang die Angriffsrichtung (`flankF`) von Rücken auf Front, sobald ihre Mitten aneinander vorbeirutschten; die Angreifer im Rücken verloren Mut. Jetzt gilt die Richtung, aus der der Gegner kam.
+- Gemessen (Cloud, je 8 Saaten, Phalanx gegen Schwertkämpfer): von vorn 100 % Siege, Seite 0 %, Rücken 0 % (bricht nach im Mittel 22 s). Hopliten: vorn 100 %, Seite 50 %, Rücken 75 % (drehen sich um). Germanischer Keil gegen dünne Linie 13 auf 75 %. Siegquoten bei gleichen Kosten: Rom 47, Makedonien 38, Griechen 63, Kelten 50, Germanen 53 % (je 32 Schlachten). Mittlere Dauer Feldschlacht 314 bis 420 s Spielzeit.
+- Reiterkeil: je Stoß mehr Schaden gegen dünne Linien, im ganzen Gefecht aber kaum Unterschied. Peltasten gegen Hopliten noch wirkungsarm.
+- Tests: form, gefuege, umstellt (fünf Saaten je Fall), front, sicht, smoke 4/4, sturm 7/7, burg, fuehrung, faehigkeit 30/30 (Ansturm jetzt Summe über sechs Läufe, Keil gegen drei Glieder), ui2 20/20, besuch 35/35, besondere 20/20, integ 24/24. kampagnen_t in dieser Version nicht gelaufen. Echtes iPad nicht getestet.
