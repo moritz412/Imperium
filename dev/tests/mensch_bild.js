@@ -15,8 +15,8 @@ if(SZ==='niedrig'){
   const je={};let k=0;for(const a of S){if(k>=8||(je[a.kit]||0)>(a.kit==='Z_frau'?1:0))continue;const G=S.filter(o=>Math.hypot(o.x-a.x,o.z-a.z)<1.75);if(G.length<2)continue;
     const cx=G.reduce((s,o)=>s+o.x,0)/G.length,cz=G.reduce((s,o)=>s+o.z,0)/G.length,dx=cx-a.x,dz=cz-a.z,d=Math.hypot(dx,dz);if(d<.3)continue;
     const D=Math.max(.8,d);await stell({x:a.x+dx/d*D,z:a.z+dz/d*D,yaw:Math.atan2(-dx,-dz),h:0});await warte(2);
-    const c=await p.evaluate(([x,z])=>STADTBESUCH.bildschirm(x,1.58,z),[a.x,a.z]),r=Array.isArray(c)?c:[c.x,c.y];if(!(r[0]>170&&r[0]<1020&&r[1]>110&&r[1]<600))continue;
-    je[a.kit]=(je[a.kit]||0)+1;await bild('kopf'+(k++)+'_'+a.kit,{x:r[0]-150,y:r[1]-110,width:300,height:340});}
+    const r=await p.evaluate(([x,z])=>STADTBESUCH.bildschirm(x,1.58,z),[a.x,a.z]);console.log('Kopf',a.kit,JSON.stringify(r.map(v=>Math.round(v))),JSON.stringify(await p.evaluate(()=>STADTBESUCH.zustand.hoehe)));
+    je[a.kit]=(je[a.kit]||0)+1;await bild('kopf'+(k++)+'_'+a.kit,{x:447,y:Math.max(0,Math.min(490,Math.round(r[1])-130)),width:300,height:340});}
   const g=S.filter(a=>a.kit!=='Z_arbeiter');let i=0;for(const a of [g[0],g[9]]){await stell(blick(a,3.1,.9));await bild('drei'+(i++));}
   await p.evaluate(()=>{const s=STADTBESUCH.stand;STADTBESUCH.stelle(s.cx+3,s.cz+s.PR*.7,Math.PI);});await bild('forum');
   await p.evaluate(()=>{const s=STADTBESUCH.stand,a=s.stra[1],q=s.PR+30;STADTBESUCH.stelle(s.cx+Math.sin(a)*q,s.cz-Math.cos(a)*q,-a);});await bild('strasse');
