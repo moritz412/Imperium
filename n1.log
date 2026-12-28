@@ -1,0 +1,9 @@
+LAUF nagashino {"sieg":true,"eig":64,"feind":60,"med":1,"t":323,"ph":"ende"}
+LAUF nagashino {"sieg":true,"eig":55,"feind":78,"med":1,"t":280,"ph":"ende"}
+LAUF nagashino {"sieg":true,"eig":29,"feind":58,"med":2,"t":274,"ph":"ende"}
+LAUF nagashino {"sieg":true,"eig":42,"feind":77,"med":2,"t":363,"ph":"ende"}
+LAUF nagashino {"sieg":true,"eig":74,"feind":65,"med":1,"t":355,"ph":"ende"}
+MESS nagashino feld Siege 5/5 eigene 64/55/29/42/74 feind 60/78/58/77/65 s 323/280/274/363/355
+PASS keine Seitenfehler  []
+REIHE 1/1
+ENDE 0 nach 185 s
