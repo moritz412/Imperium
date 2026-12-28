@@ -1,0 +1,8 @@
+Feld [79.47029414592217,-46,22]
+WERTE mann {"aufrufe":1,"dreiecke":1,"geometrien":138,"texturen":67}
+WERTE halb {"aufrufe":1,"dreiecke":1,"geometrien":139,"texturen":67}
+WERTE total {"aufrufe":1,"dreiecke":1,"geometrien":139,"texturen":67}
+KORN {"reihen":0,"sichtbar":0}
+WERTE kampf {"aufrufe":64,"dreiecke":942458,"geometrien":141,"texturen":63}
+FEHLER ["Failed to load resource: net::ERR_FAILED"]
+ENDE 0 nach 72 s
