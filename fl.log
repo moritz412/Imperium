@@ -1,0 +1,6 @@
+Gelände {"typ":"plain","klima":"mittelmeer","saat":0,"gesetzt":true,"form":"ebene","name":"Weite Ebene","wald":0.18,"acker":0.6,"vorteil":0,"fluss":{"z":-4,"fords":[-70,55],"bruecken":[]}}
+Phase 1: furt
+{"querte":[0,220],"wasserMax":1,"wasserZeit":3,"furtKampf":14593,"furtSteher":79181,"furtBild":[53.38816833496094,-5.015785217285156],"dauer":155,"phase":"ende","gefallen":[27,45]}
+keine Seitenfehler
+FLUSS FAIL
+ENDE 1 nach 286 s

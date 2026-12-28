@@ -1,0 +1,9 @@
+PASS stein: Bahn liegt über dem Wasser  {"mitte":1.5499999999999998,"ufer":0.5857135710393689,"bett":-1,"g":{"z":-4,"fords":[],"bruecken":[15]}}
+PASS stein: Fußvolk und Reiter kommen hinüber, keiner im Tiefwasser, keine Sprünge  {"tief":0,"auf":5312,"enge":0,"engN":0,"druebenT":64,"sprung":0,"ende":null,"z":160,"g":[0,0]}
+PASS stein: Kampf auf der Brücke, dicht gedrängt  {"tief":0,"auf":81032,"enge":0.842,"engN":77658,"druebenT":0,"sprung":0,"ende":"sieg","z":225,"g":[1,19]}
+PASS holz: Bahn liegt über dem Wasser  {"mitte":1.15,"ufer":0.5857135710393689,"bett":-1,"g":{"z":-4,"fords":[],"bruecken":[15]}}
+PASS holz: Fußvolk und Reiter kommen hinüber, keiner im Tiefwasser, keine Sprünge  {"tief":0,"auf":5102,"enge":0,"engN":0,"druebenT":60,"sprung":0,"ende":null,"z":160,"g":[0,0]}
+PASS holz: Kampf auf der Brücke, dicht gedrängt  {"tief":0,"auf":65835,"enge":0.796,"engN":53906,"druebenT":0,"sprung":0,"ende":"niederlage","z":195,"g":[5,27]}
+PASS keine Seitenfehler  []
+7/7
+ENDE 0 nach 109 s
