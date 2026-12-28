@@ -1,0 +1,1 @@
+[{"n": "p0", "c": "git -C ../.. fetch -q --depth 90 origin pruef/sim6; git -C ../.. show fa52f20:dev/proto/schlacht_spiel.html > /tmp/alt.html && cp /tmp/alt.html ../proto/schlacht_spiel.html; node -r ./cloud.js schlacht_punkt_t.js; node -r ./cloud.js schlacht_art_t.js"}, {"n": "p1", "c": "node -r ./cloud.js schlacht_punkt_t.js"}]
