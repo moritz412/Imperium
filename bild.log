@@ -1,0 +1,5 @@
+PASS langkerl: Figur in der Schlacht  [{"x":-6,"z":0,"f":0,"s":0,"p":"N1_langerkerl","n":"Lange Kerls","mor":81,"atk":8.9,"def":10.5},{"x":6,"z":0,"f":0,"s":0,"p":"N2_linie","n":"Füsiliere","mor":65,"atk":8,"def":9.4}]
+PASS graureiter: Figur in der Schlacht  [{"x":-7,"z":0,"f":0,"s":0,"p":"N2_graureiter","n":"Schottische Graue Reiter","mor":70,"atk":17.7,"def":13.3},{"x":7,"z":0,"f":0,"s":0,"p":"N2_reiter","n":"Linienkavallerie","mor":70,"atk":12,"def":9}]
+PASS keine Seitenfehler  []
+3/3
+ENDE 0 nach 173 s
