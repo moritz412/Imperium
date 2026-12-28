@@ -334,7 +334,7 @@ async function beginne(g,grafik){
   const balken=f=>{if(!abbauT)$('balki').style.width=Math.round(f*100)+'%';},ladeBar=f=>balken(f*.7),luft=()=>new Promise(r=>setTimeout(r,30));
   if(LFORM){const t=$('lade').querySelector('.titel');if(t&&!BESUCH)t.textContent=(GEL.name?GEL.name+' – ':'')+LNAME[LFORM]+(FLU?' am Fluss':LP.ks?' an der Küste':'');}
   $('ladez').textContent='Kampagnendaten …';
-  KAMP=await (await fetch(AS+'einheiten_kampagne.json')).json();
+  KAMP=await (await holFest(AS+'einheiten_kampagne.json')).json();
   GEFECHT=g;ROSTER=gefechtAufloesen(GEFECHT);SEITE=GEFECHT.seiten;
   $('kS0').textContent=SEITE[0];$('kS1').textContent=SEITE[1];
   await paketeFuer(ROSTER,ladeBar);
