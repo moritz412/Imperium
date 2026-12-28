@@ -1,0 +1,16 @@
+KONSOLE Failed to load resource: net::ERR_FAILED
+KONSOLE TypeError: Cannot set property fachwand of #<Object> which has only a getter
+    at bilder (http://localhost:8772/dev/proto/schlacht_spiel.html?besuch=rom&stand=gross&g=hoch:9444:19)
+    at Object.stadt (http://localhost:8772/dev/proto/schlacht_spiel.html?besuch=rom&stand=gross&g=hoch:9697:25)
+    at HANTIK (http://localhost:8772/dev/proto/schlacht_spiel.html?besuch=rom&stand=gross&g=hoch:11247:19
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.waitForFunction: Timeout 900000ms exceeded.
+    at /home/runner/work/Imperium/Imperium/dev/tests/tex_bild.js:19:11 {
+  name: 'TimeoutError'
+}
+
+Node.js v22.23.5
+ENDE 1 nach 917 s
