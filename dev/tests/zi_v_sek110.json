@@ -1,0 +1,1 @@
+[["if(dd>-6)continue;const d=RI?", "if(dd>-6)continue;if(RI){const ox=t.x-RI.cx,oz=t.zz-RI.cz,vx=v.cx-t.x,vz=v.cz-t.zz;if(ox*vx+oz*vz<.5*Math.hypot(ox,oz)*Math.hypot(vx,vz))continue;}const d=RI?"], ["let b=null,bd=150;for(const v of feind){const dd=wandD(v.cz,v.cx);if(dd>-6)", "let b=null,bd=RI?100:150;for(const v of feind){const dd=wandD(v.cz,v.cx);if(dd>-6)"]]
