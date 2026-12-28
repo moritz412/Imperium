@@ -363,14 +363,14 @@ function wurfStart(i,u){
   const F=u.def.fern||salveF(u),T=U[u.fZ];
   if(sVX[i]*sVX[i]+sVZ[i]*sVZ[i]>.25){sCool[i]=.3;return;}   // nur im Stehen
   if(u.wZ){const l_=(Math.random()-.5)*5,tx=qx(u.wZ,-1.2,l_),tz=qz(u.wZ,-1.2,l_);if(Math.hypot(tx-sX[i],tz-sZ[i])>F.reich){sCool[i]=.6;return;}
-    sAX[i]=tx;sAZ[i]=tz;sTgt[i]=-1;const dur=setClip(i,C[F.clip],sJit[i],true);sAct[i]=A_WURF;sAT[i]=0;sDur[i]=dur;sHitT[i]=dur*F.wurfT;sPh[i]=0;sPer[i]=(F.nachl[0]+Math.random()*(F.nachl[1]-F.nachl[0]))*ZK;artSchuss(u,i,dur*F.wurfT);return;}
+    sAX[i]=tx;sAZ[i]=tz;sTgt[i]=-1;const dur=setClip(i,C[F.clip],F.feuer?1:sJit[i],true);sAct[i]=A_WURF;sAT[i]=0;sDur[i]=dur;sHitT[i]=dur*F.wurfT;sPh[i]=0;sPer[i]=(F.nachl[0]+Math.random()*(F.nachl[1]-F.nachl[0]))*ZK;artSchuss(u,i,dur*F.wurfT);return;}
   let j=-1;for(let k=0;k<6;k++){const id=T.occ[(Math.random()*T.np)|0];if(id>=0&&sSt[id]<=S_FLIEH){j=id;break;}}   // Zielpunkt: eine zufällige Figur der Zieleinheit
   let tx,tz;if(j>=0){tx=sX[j];tz=sZ[j];}else{tx=T.mx;tz=T.mz;}
   const dx=tx-sX[i],dz=tz-sZ[i],d=Math.hypot(dx,dz);
   if(d>F.reich||d>WSICHT||d<3){sCool[i]=.4+Math.random()*.4;return;}
   if(j>=0){const tf=fpFlug(d,F);tx+=sVX[j]*tf;tz+=sVZ[j]*tf;}   // Vorhalt
   sAX[i]=tx;sAZ[i]=tz;sTgt[i]=-1;
-  const dur=setClip(i,C[F.clip],sJit[i],true);
+  const dur=setClip(i,C[F.clip],F.feuer?1:sJit[i],true);   // Feuerpfeile: im Gleichtakt, als Salve
   sAct[i]=A_WURF;sAT[i]=0;sDur[i]=dur;sHitT[i]=dur*F.wurfT;sPh[i]=0;
   sPer[i]=(F.nachl[0]+Math.random()*(F.nachl[1]-F.nachl[0]))*ZK*(u.art&&u.art.geraet==='blide'?1.35:1);artSchuss(u,i,sHitT[i]);
 }

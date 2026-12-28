@@ -1,16 +1,16 @@
 /* ---- Feuerpfeile (28.12., Moritz: „verunsichern auch feindliche Truppen … ein taktisches Mittel“): Schalter für Bogen- und Armbrustschützen. Kern ist der Schrecken, nicht der Schaden.
    Belege und Schätzungen: dev/docs/feuerpfeile.md. ALLE WERTE stehen in FEUERPFEIL. ---- */
 const FEUERPFEIL={
-  reich:.7,nachl:1.35,schaden:.95,voll:.07,ungenau:1.65,   // Faktoren auf den Bogen: kürzer, langsamer (Salve im Mittel so oft wie vorher je Mann), je Treffer kaum schwächer, aber streut deutlich mehr
-  zuend:.8,fenster:.8,streu:.45,bogen:.18,               // Salve: Entzünden (s), Zeitfenster, Streuung der Abschüsse (s); Scheitel des Bogens ≈ bogen × Entfernung
+  reich:.7,nachl:1.25,schaden:1.05,voll:.1,ungenau:1.5,   // Faktoren auf den Bogen: kürzer, langsamer (Salve im Mittel so oft wie vorher je Mann), je Treffer kaum schwächer, aber streut deutlich mehr
+  zuend:.8,fenster:.5,streu:.4,bogen:.18,               // Salve: Entzünden (s), Zeitfenster, Streuung der Abschüsse (s); Scheitel des Bogens ≈ bogen × Entfernung
   treffer:1.1,nah:.5,radius:4.5,                        // Moralpunkte je Treffer bzw. Naheinschlag vor Sättigung (normaler Pfeil: 0,3 je Treffer)
   deckel:5.5,abkling:1,unruhe:10,                       // Sättigung: höchstens „deckel“ Punkte je Salve, wieder aufnahmefähig mit „abkling“ je s (÷ZK); so lange (s) fasst sich die Truppe kaum
-  reiter:1.8,elefant:2.4,geordnet:.8,rang:.07,          // Pferde/Elefanten schneller; geschlossene Ordnung und erfahrene Truppen langsamer
+  reiter:1.8,elefant:2,geordnet:.8,rang:.07,          // Pferde/Elefanten schneller; geschlossene Ordnung und erfahrene Truppen langsamer
   frisch:.75,nahkampf:.5,                               // nur wer noch 75 % stark ist, nicht kämpft und nicht umfasst ist, hat eine Untergrenze; im Nahkampf wirken sie halb
   boden:{schwert:12,speer:17,fern:8,reiter:4},bodenRang:2,bodenOrd:5,bodenBloss:3,   // Untergrenze = Fluchtschwelle + Truppe + Rang + Ordnung − ungeschützt (Elefanten: keine)
   scheu:2.5,panik:1.2,                                 // Sekunden scheuende Pferde; Reizung je Treffer am Elefanten
   turm:30,turmSteht:80,ramme:20,leiter:14,haut:.35,                 // Hitze bis das Gerät brennt; nasse Häute an Turm und Rammbock bremsen
-  torGlut:900,torBrand:200,dach:.02,feld:.004,         // Holztor: Glut je Pfeil = max/torGlut, abgebrannt höchstens max/torBrand je s · Brandchance Dach (Stadt) und trockenes Feld
+  torGlut:750,torBrand:210,dach:.02,feld:.004,         // Holztor: Glut je Pfeil = max/torGlut, abgebrannt höchstens max/torBrand je s · Brandchance Dach (Stadt) und trockenes Feld
   ohne:['U1_','M4_'],                                  // Amerika und Westafrika: kein Beleg
 };
 FAEH_NAME.feuerpfeil='Feuerpfeile';
@@ -37,7 +37,7 @@ function fpTick(u,dt){
   if(u.fpB>0)u.fpB=Math.max(0,u.fpB-W.abkling*(u.fpK||1)*dt/ZK);
   if(u.fpS>0){u.fpS-=dt;u.scheu=1;}
   if(!u.fp)return;
-  if(WA&&u.side===WA.seite){const q=WA.towQ;u.wZ=q&&Math.hypot(u.mx-qx(q,-5),u.mz-qz(q,-5))<u.def.fern.reich?q:null;}   // steht der Belagerungsturm an der Mauer, gilt ihm die Salve
+  if(WA&&u.side===WA.seite){const q=WA.towQ;u.wZ=q&&Math.hypot(u.cx-qx(q,-5),u.cz-qz(q,-5))<u.def.fern.reich?q:null;}   // steht der Belagerungsturm an der Mauer, gilt ihm die Salve
   // Salve: kurz entzünden, dann schießen alle innerhalb eines Augenblicks
   const ziel=(u.fZ>=0||!!u.wZ)&&!u.engaged&&u.state!=='flieht'&&u.state!=='wartet'&&!(u.hasDest&&u.curSpeed>.4);
   if(u.fpFrei>0)u.fpFrei-=dt;
