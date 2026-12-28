@@ -65,6 +65,8 @@ const TIPPS_S=[
 ];
 const TIPP_SICHT={k:'s_sicht',neu:1};
 function tippSchlachtFrei(){return!!(ESCH&&ESCH.api&&!ESCH.api.regie&&!ESCH.api.ergebnis&&!document.querySelector('#flug,#esch .regie,#esch.vorbei'))&&['aufstellung','schlacht'].includes(ESCH.api.phase);}
+function tippFlanke(u){if(!tippDarf('s_flanke',1)||!tippSchlachtFrei()||performance.now()-TIPP.sZeit<TIPP_PAUSE)return false;
+  tippZeigen('s_flanke',{t:u.side?'Flanke! Die feindliche Phalanx ist dort schwach.':'Deine Phalanx wird in der Flanke getroffen. Dort ist sie schwach.',z:sPunkt(u),ico:'heer'},true);return true;}
 function tippSicht(u){if(!tippDarf(TIPP_SICHT.k,1)||!tippSchlachtFrei()||performance.now()-TIPP.sZeit<TIPP_PAUSE)return false;
   tippZeigen(TIPP_SICHT.k,{t:'Keine freie Sicht: Schützen vor die Reihe oder auf Höhen stellen.',z:sPunkt(u),ico:'heer'},true);return true;}
 function tippZu(){const e=TIPP.el;TIPP.k=null;TIPP.ziel=null;TIPP.el=null;if(e)e.remove();tippGl(null);const r=$('#tippRing');if(r)r.remove();}
