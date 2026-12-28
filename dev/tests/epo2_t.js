@@ -28,7 +28,7 @@ const shot=async(n)=>{try{await p.evaluate(()=>{const c=capitalOf(S.player);if(c
 const st=await p.evaluate(async(mode)=>{const w=ms=>new Promise(z=>setTimeout(z,ms));const t=performance.now();
   if(mode.startsWith('w')){const[we,f]=mode.slice(1).split(':');const W=await loadWorlds();const S0=S;startWorld(+we,f);for(let k=0;k<240&&(S===S0||ep()!==+we);k++)await w(500);if(S===S0)return{err:'Welt nicht gestartet'};}
   else{newGame(mode);loadGame(S);}
-  for(let k=0;k<20;k++){if(!__cm())break;await w(400);}try{$('#tut').hidden=true;}catch(e){}
+  for(let k=0;k<20;k++){if(!__cm())break;await w(400);}try{0;}catch(e){}
   for(let k=0;k<60&&!KIT[ep()];k++)await w(250);return{ms:Math.round(performance.now()-t),chk:__chk()};},MODE);
 const setup=await p.evaluate(()=>{const f=S.player,F=S.fac[f];F.gold=99999;const A=S.armies.filter(a=>a.f===f&&!a.boat);const a=A[0];const out={};
   try{out.tross=trossBuy(a);}catch(e){out.trossE=e.message;}

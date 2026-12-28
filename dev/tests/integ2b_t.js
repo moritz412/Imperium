@@ -11,7 +11,7 @@ await p.route(/fonts\.g/,r=>r.abort());
 await p.route(/\.html$/,r=>r.fulfill({body:fs.readFileSync(FILE),contentType:'text/html; charset=utf-8'}));
 await p.goto('http://localhost:8796/imperium.html',{timeout:300000});await p.waitForFunction(()=>document.getElementById('loading').hidden,null,{timeout:400000});await p.waitForTimeout(1500);
 ok('Pixelratio auf Touch-Gerät begrenzt',await p.evaluate(()=>renderer.getPixelRatio()<=2),'pr='+await p.evaluate(()=>renderer.getPixelRatio()+' dpr='+devicePixelRatio));
-const load=async k=>{await p.evaluate(()=>openTestSaves());await p.waitForTimeout(400);await p.evaluate(k=>document.querySelectorAll('[data-ts]')[k].click(),k);await p.waitForTimeout(2500);await p.evaluate(()=>{document.getElementById('tut').hidden=true;});};
+const load=async k=>{await p.evaluate(()=>openTestSaves());await p.waitForTimeout(400);await p.evaluate(k=>document.querySelectorAll('[data-ts]')[k].click(),k);await p.waitForTimeout(2500);await p.evaluate(()=>{0;});};
 await load(0);
 ok('Heer-Plaketten mit Stärke und Zusammensetzung',await p.evaluate(()=>{refresh();const c=[...document.querySelectorAll('.achip:not(.fchip)')];return c.length>0&&c.every(e=>e.querySelector('.pw')&&e.querySelector('.cmp'));}));
 ok('Vegetation gekachelt, Kacheln mit Grenzen',await p.evaluate(()=>TREES.length>5&&TREES.every(T=>T.c&&T.im.geometry.boundingSphere)));

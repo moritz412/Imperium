@@ -10,7 +10,7 @@ await p.route(/cdnjs/,r=>r.fulfill({body:fs.readFileSync(__dirname+'/node_module
 await p.route(/fonts\.g/,r=>r.abort());
 await p.route(/\.html$/,r=>r.fulfill({body:fs.readFileSync(FILE),contentType:'text/html; charset=utf-8'}));
 await p.goto('http://localhost:8796/imperium.html',{timeout:300000});await p.waitForFunction(()=>document.getElementById('loading').hidden,null,{timeout:400000});await p.waitForTimeout(1500);
-const load=async k=>{await p.evaluate(()=>openTestSaves());await p.waitForTimeout(400);await p.evaluate(k=>document.querySelectorAll('[data-ts]')[k].click(),k);await p.waitForTimeout(2500);await p.evaluate(()=>{document.getElementById('tut').hidden=true;});};
+const load=async k=>{await p.evaluate(()=>openTestSaves());await p.waitForTimeout(400);await p.evaluate(k=>document.querySelectorAll('[data-ts]')[k].click(),k);await p.waitForTimeout(2500);await p.evaluate(()=>{0;});};
 console.log('tiles',await p.evaluate(()=>['mandubier','lingonen','bellovaker','ambianer','eburonen','osismer','ariminum','salasser','segusiner','vocontier','daunien','ilerkavonen','nordalbingien','seeland','gotland','orkney','hebriden'].map(id=>id+':'+(PROV_TILES[PI[id]]||[]).length).join(' ')));
 const IDS=process.argv[3]?process.argv[3].split(','):await p.evaluate(()=>Object.keys(SCEN));
 for(const id of IDS){

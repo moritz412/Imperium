@@ -10,7 +10,7 @@ async function run(b,name,vp){
   await p.route(/\.html$/,r=>r.fulfill({body:fs.readFileSync(FILE),contentType:'text/html; charset=utf-8'}));
   await p.goto(`http://localhost:${PORT}/imperium.html`,{timeout:300000});await p.waitForFunction(()=>document.getElementById('loading').hidden,null,{timeout:300000});
   const w=ms=>p.waitForTimeout(ms);
-  const setup=await p.evaluate(()=>{window.showEvent=(E,c,n)=>{try{E.opts[0].fx(S.player,c);}catch(e){}n&&n();};window.picMsg=()=>{};newGame('rom');loadGame(S);closeModal();try{$('#tut').hidden=true;}catch(e){}
+  const setup=await p.evaluate(()=>{window.showEvent=(E,c,n)=>{try{E.opts[0].fx(S.player,c);}catch(e){}n&&n();};window.picMsg=()=>{};newGame('rom');loadGame(S);closeModal();try{0;}catch(e){}
     const a=S.armies.find(x=>x.f===S.player);const pi=a.p;const ids=[a.id];
     for(let i=0;i<3;i++){const n=JSON.parse(JSON.stringify(a));n.id=Math.max(...S.armies.map(x=>x.id))+1;n.name=a.name+' '+(i+2);n.pos=null;S.armies.push(n);ids.push(n.id);}
     S.armies.forEach(x=>{if(ids.includes(x.id))x.pos=null;});syncTokens();return{pi,ids};});

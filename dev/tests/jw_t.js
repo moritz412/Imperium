@@ -11,7 +11,7 @@ async function run(b,name,vp){
   await p.goto(`http://localhost:${PORT}/imperium.html`,{timeout:300000});await p.waitForFunction(()=>document.getElementById('loading').hidden,null,{timeout:300000});
   const w=ms=>p.waitForTimeout(ms);
   // Lage mit vielen Punkten: Gold knapp, Steuer niedrig, Unruhe, Forschung leer, Rat „alle“
-  const st=await p.evaluate(()=>{window.showEvent=(E,c,n)=>{try{E.opts[0].fx(S.player,c);}catch(e){}n&&n();};window.picMsg=()=>{};newGame('rom');loadGame(S);closeModal();try{$('#tut').hidden=true;}catch(e){}
+  const st=await p.evaluate(()=>{window.showEvent=(E,c,n)=>{try{E.opts[0].fx(S.player,c);}catch(e){}n&&n();};window.picMsg=()=>{};newGame('rom');loadGame(S);closeModal();try{0;}catch(e){}
     hofOpt().rat='alle';S.fac[S.player].res=null;S.rat={L:[],cd:{}};
     // mehrere Vorschläge erzwingen
     const own=provsOf(S.player);S.rat.L.push({k:'t1',o:'kanzler',urg:4.5,txt:'Die Kasse leert sich, Hoheit. Höhere Steuern für einige Runden würden helfen.',why:['Saldo −20'],act:{k:'tax',r:'high'},t:S.turn,id:'kasse',vo:'rat_kanzler_kasse_knapp_01'});
