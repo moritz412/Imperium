@@ -264,7 +264,7 @@ function uiAktualisieren(){
      $('bSammeln').style.opacity=cs>0?.55:1;$('bAnfeuern').style.opacity=ca>0?.55:1;}}
   $('bHalt').style.opacity=$('bForm').style.opacity=hz?1:.55;
   {const wn=hz&&phase==='schlacht'?faehigWahl(hz):null,nk=!!(wn&&wn!=='salve'&&hz.ant&&hz.engaged),we=!!(hz&&hz.faT>0),fg=wn==='feuerpfeil'?fpGrund():'',ein=!!(hz&&(wn==='feuerpfeil'?hz.fp:hz.fa===wn));$('bFaeh').hidden=!wn;$('bFaeh').style.opacity=nk||fg?.55:1;
-   btnText('bFaeh',wn?FAEH_NAME[wn]:'Fähigkeit',!hz?'Einheit wählen':!wn?'keine':fg?fg:FAEH_NAME[wn]+' · '+(wn==='salve'?'bereit':nk?'im Nahkampf fest':we?'ordnet sich':ein?'an':'aus'));btnBild('bFaeh',FAEH_BILD[wn]||'schildwall');klasse($('bFaeh'),'an',!!(hz&&(hz.fa||we||ein)));}
+   const fb=$('bFaeh').querySelector('b');if(wn==='feuerpfeil'&&!fg)btnZwei('bFaeh','Pfeile','Feuerpfeile',ein?1:0,'Feuerpfeile · '+(ein?'an':'aus'));else{if(fb._z){fb._z=null;fb.className='';fb._v=null;}btnText('bFaeh',fg?'Nicht '+fg.replace(' nicht',''):wn?FAEH_NAME[wn]:'Fähigkeit',!hz?'Einheit wählen':!wn?'keine':fg?'Feuerpfeile '+fg:FAEH_NAME[wn]+' · '+(wn==='salve'?'bereit':nk?'im Nahkampf fest':we?'ordnet sich':ein?'an':'aus'));};btnBild('bFaeh',FAEH_BILD[wn]||'schildwall');klasse($('bFaeh'),'an',!!(hz&&(hz.fa||we||ein)));}
   if(hz){
     const ang=hz.stance==='angreifen';
     btnZwei('bHalt','Halten','Angreifen',ang?1:0,hz.fern?(ang?'rückt in Schussweite':'schießt vom Platz'):(ang?'stürmt auf Feinde':'steht fest'));

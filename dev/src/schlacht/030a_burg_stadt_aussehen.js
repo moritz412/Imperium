@@ -565,7 +565,8 @@ float ab=sin(p.x*.31+sin(p.y*.23)*2.)*sin(p.y*.27+sin(p.x*.19)*2.)*.5+.5;vec3 hc
           const g=trag[n++],da=!v.hasDest&&!v.engaged&&wandD(v.cz,v.cx)>-9;g.visible=!da||v.wT<9;g.position.set(v.cx,H(v.cx,v.cz),v.cz);g.rotation.y=v.f;}   // am Fuß der Mauer werden sie aufgerichtet
         for(;n<trag.length;n++)trag[n].visible=false;
         const da=WA.lad&&!weg&&!WA.L.some(q=>q.leiter);liegt.forEach((g,k)=>{const x=17+k*11;g.visible=da;if(da){const p=pkt(x,PARK);g.position.set(p[0],H(p[0],p[1]),p[1]);g.rotation.y=dreh;}});}
-      WA.ramM=ram;if(!WA.ram||WA.nz){ram.visible=false;return;}
+      WA.ramM=ram;if(!WA.ram&&ram.visible&&spielzeit<WA.ramAsche)return;   // das Wrack brennt noch
+      if(!WA.ram||WA.nz){ram.visible=false;return;}
       const zi=v=>v.wA||vor&&v.vorQ,u=U.find(v=>zi(v)&&!zi(v).k&&!gone(v)&&v.state!=='flieht'&&!v.ele&&!v.art);
       if(u&&!u.wA){const p=RI?RI.pos(_wgs,wandD(u.cz,u.cx)+3.4):[u.cx,wandZ(wandD(u.cz,u.cx)+3.4)];ram.visible=true;ram.position.set(p[0],H(p[0],p[1]),p[1]);ram.rotation.y=RI?qf(wandAbschnitt(p[0],p[1]))+PI:dreh;WA.ramQ=u.vorQ;}
       else if(u){const da=!u.hasDest&&!u.engaged,d_=Math.min(-4.3,wandD(u.cz,u.cx)+3.4)+(da?Math.max(0,Math.sin(t*2.6))*1.1:0),p=RI?RI.pos(da?u.wA.s:_wgs,d_):[da?u.wA.x:u.cx,wandZ(d_)],x=p[0],z=p[1];ram.visible=true;ram.position.set(x,H(x,z),z);ram.rotation.y=RI?qf(da?u.wA:wandAbschnitt(x,z))+PI:dreh;WA.ramQ=u.wA;}

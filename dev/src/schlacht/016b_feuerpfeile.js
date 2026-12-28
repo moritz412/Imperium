@@ -5,7 +5,7 @@ const FEUERPFEIL={
   treffer:1.1,nah:.5,radius:4.5,                        // Moralpunkte je Treffer bzw. Naheinschlag (normaler Pfeil: 0,3 je Treffer)
   deckel:10,abkling:1.9,                               // Sättigung: höchstens „deckel“ Punkte auf einen Schlag, danach höchstens „abkling“ Punkte je Sekunde (geteilt durch ZK)
   reiter:1.6,elefant:2,geordnet:.75,rang:.07,          // Pferde/Elefanten scheuen stärker; geschlossene Ordnung und erfahrene Truppen halten mehr aus
-  frisch:.75,boden:5,                                  // wer noch 75 % stark ist, nicht kämpft und nicht umfasst ist, flieht durch Feuerpfeile allein nicht (Rest über der Fluchtschwelle)
+  frisch:.75,boden:12,bodenReiter:8,nahkampf:.5,        // wer noch 75 % stark ist, nicht kämpft und nicht umfasst ist, sinkt durch Feuerpfeile nur bis „Fluchtschwelle + boden“; im Nahkampf wirken sie halb
   scheu:2.5,panik:1.2,                                 // Sekunden scheuende Pferde; Reizung je Treffer am Elefanten
   turm:30,ramme:20,leiter:14,haut:.35,                 // Hitze bis das Gerät brennt; nasse Häute an Turm und Rammbock bremsen
   tor:.15,dach:.02,feld:.004,                          // Schaden je Pfeil am Holztor; Brandchance Dach (Stadt) und trockenes Feld
@@ -27,16 +27,16 @@ function fpSchalten(u,an){
 }
 /* Zustand für Bild und Rechnung */
 const gFp=new Uint8Array(GN),FPB=[];   // gFp: dieser Pfeil brennt (nur Art 0) · FPB: brennendes Gerät und Tor {x,y,z,u,bis}
-function fpLeer(){gFp.fill(0);FPB.length=0;fpErklaert=false;if(WA){if(WA.ram0===undefined){WA.ram0=WA.ram;WA.tow0=WA.tow;}else{WA.ram=WA.ram0;WA.tow=WA.tow0;}}}
+function fpLeer(){gFp.fill(0);FPB.length=0;fpErklaert=false;if(WA){if(WA.ram0===undefined){WA.ram0=WA.ram;WA.tow0=WA.tow;}else{WA.ram=WA.ram0;WA.tow=WA.tow0;WA.ramAsche=0;}}}
 function fpTick(u,dt){
   if(u.fpB>0)u.fpB=Math.max(0,u.fpB-FEUERPFEIL.abkling*dt/ZK);
   if(u.fpS>0){u.fpS-=dt;u.scheu=1;}
 }
 function fpSchreck(v,w){   // w: Gewicht des Einschlags (Moralpunkte vor Sättigung)
   const W=FEUERPFEIL,m=v.ele?W.elefant:v.def.reit?W.reiter:1,deckel=W.deckel*m;
-  let d=w*m*Math.max(0,1-(v.fpB||0)/deckel);if(v.fa)d*=W.geordnet;d*=(1-W.rang*(v.ein.rang||0))*(1-.35*v.aura);
+  let d=w*m*Math.max(0,1-(v.fpB||0)/deckel);if(v.fa)d*=W.geordnet;if(v.engaged)d*=W.nahkampf;d*=(1-W.rang*(v.ein.rang||0))*(1-.35*v.aura);
   v.fpB=(v.fpB||0)+d;
-  if(!v.ele&&!v.engaged&&v.flank<=1&&v.strength>=v.np*W.frisch)d=Math.min(d,Math.max(0,v.morale-FLIEH_MORAL-W.boden));
+  if(!v.ele&&!v.engaged&&v.flank<=1&&v.strength>=v.np*W.frisch)d=Math.min(d,Math.max(0,v.morale-FLIEH_MORAL-(v.def.reit?W.bodenReiter:W.boden)));
   v.morale-=d;zaehler.schreck=(zaehler.schreck||0)+d;
 }
 const fpGeraet=v=>{const q=v.wA;if(!q||q.offen||v.side===WA.seite)return'';return WA.towU===v?'turm':q.k?(WA.lad&&!q.leiter?'leiter':''):WA.ram&&!WA.nz&&!v.ele?'ramme':'';};
@@ -44,7 +44,7 @@ function fpBrennt(x,z,h,dauer,u){FPB.push({x,z,h,u:u||null,bis:spielzeit+dauer})
 function fpHitze(v,g,w){
   const W=FEUERPFEIL;v.fpG=(v.fpG||0)+w*(g==='leiter'?1:W.haut);if(v.fpG<W[g])return;v.fpG=0;const ich=v.side===0;
   if(g==='turm'){WA.towU=null;WA.tow=false;v.wA=null;hinweis(ich?'Der Belagerungsturm brennt!':'Der feindliche Belagerungsturm brennt!');}
-  else if(g==='ramme'){WA.ram=false;hinweis(ich?'Der Rammbock brennt! Jetzt bleiben nur die Äxte.':'Der feindliche Rammbock brennt!');}
+  else if(g==='ramme'){WA.ram=false;WA.ramAsche=spielzeit+14;if(WA.ramM&&WA.ramM.visible)fpBrennt(WA.ramM.position.x,WA.ramM.position.z,2.2,14);hinweis(ich?'Der Rammbock brennt! Jetzt bleiben nur die Äxte.':'Der feindliche Rammbock brennt!');}
   else{v.wT=0;hinweis(ich?'Die Leitern brennen, neue müssen her!':'Die feindlichen Leitern brennen!');}
   v.morale-=6;zaehler.geraetBrand=(zaehler.geraetBrand||0)+1;fpBrennt(v.cx,v.cz,g==='turm'?4:1,g==='leiter'?8:14);
 }

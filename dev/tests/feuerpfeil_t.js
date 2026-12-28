@@ -22,20 +22,20 @@ const seite=async(q,g=G,vp={width:1194,height:834})=>{const p=await b.newPage({v
   return p;};
 if(MODUS==='mess'){
   const p=await seite('niedrig'),T=NR[ZIEL],erg={};
-  for(const art of['normal','feuer'])for(const lauf of['beschuss','angriff']){const L=[];
-    for(let s=1;s<=8;s++){L.push(await p.evaluate(([s,T,art,lauf])=>{const S=SCHLACHT;H.saat(s);if(S.phase!=='aufstellung')S.neu();H.stell([[0,0,-30],[T,0,30],[1,0,-110]]);S.start();if(art==='feuer')S.faehigkeit(0,'feuerpfeil');S.angriff(0,T);
+  for(const art of['ohne','normal','feuer'])for(const lauf of art==='ohne'?['angriff']:['beschuss','angriff']){const L=[];
+    for(let s=1;s<=8;s++){L.push(await p.evaluate(([s,T,art,lauf])=>{const S=SCHLACHT;H.saat(s);if(S.phase!=='aufstellung')S.neu();H.stell([[0,0,-30],[T,0,30],[1,0,-110]]);S.start();if(art==='feuer')S.faehigkeit(0,'feuerpfeil');if(art!=='ohne')S.angriff(0,T);
         const v=S.units[T],np=v.np,z=()=>({tote:np-v.strength,moral:+v.morale.toFixed(1),flucht:v.state==='flieht'||v.state==='geflohen'?1:0});
         H.bis(30);const a=z(),o={np,t30:a.tote,m30:a.moral,f30:a.flucht};
         if(lauf==='beschuss'){H.bis(60);const c=z();Object.assign(o,{t60:c.tote,m60:c.moral,f60:c.flucht});}
-        else{const w=S.units[1];S.versetzen(1,v.cx,v.cz-28);S.angriff(1,T);let fl=0;const eigen=w.strength;for(let t=31;t<=150&&S.phase==='schlacht';t++){H.bis(t);if(v.state==='flieht'||v.strength<=0){fl=t-30;break;}if(w.state==='flieht')break;}Object.assign(o,{flucht:fl?1:0,nach:fl,eigeneTote:eigen-w.strength});}
+        else{const w=S.units[1];S.versetzen(1,v.cx,v.cz-28);S.angriff(1,T);let fl=0,nk=0,mk=0;const eigen=w.strength;for(let t=31;t<=150&&S.phase==='schlacht';t++){H.bis(t);if(!nk&&v.engaged){nk=t-30;mk=v.morale;}if(v.state==='flieht'||v.strength<=0){fl=t-30;break;}if(w.state==='flieht')break;}Object.assign(o,{flucht:fl?1:0,nach:fl,kontakt:nk,moralKontakt:+mk.toFixed(1),eigeneTote:eigen-w.strength,feindRest:v.strength});}
         return o;},[s,T,art,lauf]));}
     const m={};for(const k in L[0])m[k]=+(L.reduce((n,x)=>n+x[k],0)/L.length).toFixed(1);if(lauf==='angriff'){const f=L.filter(x=>x.flucht);m.nach=f.length?+(f.reduce((n,x)=>n+x.nach,0)/f.length).toFixed(1):0;}
     erg[art+'_'+lauf]=m;console.log('MESS '+ZIEL+' '+art+' '+lauf+' '+JSON.stringify(m));}
   const n=erg.normal_beschuss,f=erg.feuer_beschuss;
-  ok(ZIEL+': normale Pfeile töten mehr',n.t60>f.t60,[n.t60,f.t60]);ok(ZIEL+': Feuerpfeile zermürben mehr',f.m60<n.m60&&f.m30<n.m30,[n.m30,f.m30,n.m60,f.m60]);ok(ZIEL+': keine Flucht in 30 s allein durch Pfeile',f.f30===0,[f.f30]);
+  ok(ZIEL+': normale Pfeile töten mehr',n.t60>f.t60,[n.t60,f.t60]);ok(ZIEL+': Feuerpfeile zermürben in 30 s klar mehr',f.m30<n.m30-8,[n.m30,f.m30,n.m60,f.m60]);ok(ZIEL+': keine Flucht in 30 s allein durch Pfeile',f.f30===0,[f.f30]);
 }else if(MODUS==='bild'){
   for(const[n,q]of[['tag','mittel&gel=plain&saat=4'],['abend','mittel&gel=plain&saat=5'],['nacht','mittel&gel=plain&saat=4&nacht=0']]){
-    const p=await seite(q);await p.evaluate(()=>{const S=SCHLACHT;H.saat(3);H.stell([[0,0,-28],[6,0,28]]);S.start();S.waehle(0);S.faehigkeit(0,'feuerpfeil');S.angriff(0,6);for(let k=0;k<200&&!(S.geschosse.fliegend>18&&S.schlachtZeit>20);k++)S.rechne(.1,1/20);S.pause(true);S.kamera(1.57,.28,46,0,0);});
+    const p=await seite(q);await p.evaluate(()=>{const S=SCHLACHT;H.saat(3);H.stell([[0,0,-28],[6,0,28]]);S.start();S.waehle(0);S.faehigkeit(0,'feuerpfeil');S.angriff(0,6);for(let k=0;k<600&&!(S.geschosse.fliegend>=14&&S.schlachtZeit>8);k++)S.rechne(.1,1/20);S.pause(true);S.kamera(1.57,.28,46,0,0);});
     await p.waitForTimeout(2500);await p.screenshot({path:`/tmp/bild_fp_${n}.png`,timeout:120000});
     await p.evaluate(()=>SCHLACHT.kamera(.5,.5,30,0,-18));await p.waitForTimeout(2000);await p.screenshot({path:`/tmp/bild_fp_${n}_nah.png`,timeout:120000});await p.close();}
   const p=await seite('mittel&gel=plain&klima=gemaessigt&mauer=2,2,stein,0,sturm&ring=3&saat=5',S0);
@@ -68,7 +68,7 @@ if(MODUS==='mess'){
       return Object.assign(r,{ram:S._wa.ram,offen:tor.offen,t:Math.round(S.schlachtZeit),fp});},[kiV,feuer]);
   const o0=await sturm(false,false),o1=await sturm(false,true),o2=await sturm(true,false);
   ok('Ohne Feuerpfeile brennt der Rammbock nicht',o0.ram0&&o0.ram,o0);ok('Feuerpfeile setzen den Rammbock in Brand',!o1.ram,o1);ok('KI-Verteidiger setzt sie gegen den Rammbock ein',o2.fp>0,o2);
-  const tor=await p.evaluate(()=>{const S=SCHLACHT;H.saat(6);S.neu();S.kiSeiten(false,false);S.start();const q=S._wa.L.find(q=>!q.k),h0=q.hp,i=1;S.faehigkeit(i,'feuerpfeil');const r=S._stB(i,q);for(let k=0;k<120;k++)S.rechne(1,1/20);return{r,h0:Math.round(h0),h1:Math.round(q.hp),ram:S._wa.ram,wz:!!S.units[i].wZ,mun:S.units[i].mun};});
+  const tor=await p.evaluate(()=>{const S=SCHLACHT;H.saat(6);S.neu();S.kiSeiten(false,false);S.start();for(const v of S.units)if(v.side===1&&v.fern)for(const id of[...v.occ])if(id>=0)S.stirb(id);const q=S._wa.L.find(q=>!q.k),h0=q.hp,i=1;S.faehigkeit(i,'feuerpfeil');const r=S._stB(i,q);for(let k=0;k<120;k++)S.rechne(1,1/20);return{r,h0:Math.round(h0),h1:Math.round(q.hp),ram:S._wa.ram,wz:!!S.units[i].wZ,mun:S.units[i].mun};});
   ok('Holztor nimmt Feuerschaden durch Schützen; neue Schlacht: Rammbock wieder heil',tor.r&&tor.h1<tor.h0&&tor.ram,tor);
 }
 ok('keine Seitenfehler',!err.length,err.slice(0,4));console.log(R.filter(Boolean).length+'/'+R.length);await b.close();process.exit(R.every(Boolean)?0:1);})().catch(e=>{console.log('ABBRUCH',(e.stack||e.message).slice(0,600));process.exit(1);});

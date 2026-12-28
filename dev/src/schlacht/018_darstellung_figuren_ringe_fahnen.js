@@ -122,8 +122,8 @@ function baueGeschosse(){   // Speere liegen in Flugrichtung (Bahn-Tangente), St
       if(k===1&&a===1&&gNa[q]&&gGl[q]!==gT[q]){gGl[q]=gT[q];tl(KLEIN,px,py+.14,pz,0,.4,0,.3,.85,1,2,py-3);}   // brennende Lunte am fliegenden Topf; bei Pause keine neue Flamme
       M[o+12]=px;M[o+13]=py;M[o+14]=pz;M[o+15]=1;n++;
       if(k===0&&gFp[q]){const l=Math.sqrt(vx*vx+vy*vy+vz*vz)||1,fx=vx/l,fy=vy/l,fz=vz/l,se=(q*.618)%1;
-        if(a===1){fpFlamme(px+fx*.42,py+fy*.42,pz+fz*.42,fx,fy,fz,.14,3.2,se,1);if(gT[q]<gGl[q]||gT[q]-gGl[q]>.3){gGl[q]=gT[q];tlWolke(px-fx,py-fy,pz-fz,0,.25,0,.8,.22,.3,1);}}
-        else fpFlamme(px,py+.12,pz,0,-1,0,.11*Math.min(1,gT[q]/3),0,se,0);}
+        if(a===1){fpFlamme(px+fx*.42,py+fy*.42,pz+fz*.42,fx,fy,fz,.2,3.6,se,1);if(gT[q]<gGl[q]||gT[q]-gGl[q]>.3){gGl[q]=gT[q];tlWolke(px-fx,py-fy,pz-fz,0,.25,0,.8,.22,.3,1);}}
+        else fpFlamme(px,py+.12,pz,0,-1,0,.15*Math.min(1,gT[q]/3),0,se,0);}
     }
     m.count=n;m.instanceMatrix.needsUpdate=true;
   }
