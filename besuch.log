@@ -1,0 +1,12 @@
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.waitForFunction: Timeout 600000ms exceeded.
+    at seite (/home/runner/work/Imperium/Imperium/dev/tests/besuch_t.js:6:11)
+    at async /home/runner/work/Imperium/Imperium/dev/tests/besuch_t.js:10:11 {
+  name: 'TimeoutError'
+}
+
+Node.js v22.23.5
+ENDE 1 nach 608 s
