@@ -1,0 +1,13 @@
+PASS Epoche 0: Flussschlacht mit Brücke und Furt  {"F":{"z":5.77786134471563,"fords":[-55.09761116467902],"bruecken":[29.485402260138095]},"h":1.15}
+PASS Schlacht kommt zu Ende  {"ph":"ende","t":281,"g":[73,309],"e":"sieg","br":1801,"fu":1677}
+PASS Epoche 1: Flussschlacht mit Brücke und Furt  {"F":{"z":-0.4201836754391932,"fords":[-94.93325973698208],"bruecken":[28.80794093425797]},"h":1.15}
+PASS Schlacht kommt zu Ende  {"ph":"ende","t":373,"g":[72,233],"e":"sieg","br":3002,"fu":1522}
+PASS Epoche 2: Flussschlacht mit Brücke und Furt  {"F":{"z":-3.8903853555521355,"fords":[-86.13060928345438],"bruecken":[10.97144358653031]},"h":1.15}
+PASS Schlacht kommt zu Ende  {"ph":"ende","t":266,"g":[147,209],"e":"sieg","br":1288,"fu":714}
+PASS Epoche 3: Flussschlacht mit Brücke und Furt  {"F":{"z":5.480715136988371,"fords":[-66.95907057998554],"bruecken":[33.81986365800543]},"h":1.5499999999999998}
+PASS Schlacht kommt zu Ende  {"ph":"ende","t":641,"g":[167,208],"e":"sieg","br":516,"fu":2110}
+PASS Epoche 4: Flussschlacht mit Brücke und Furt  {"F":{"z":-5.353410956468533,"fords":[-56.93500118058807],"bruecken":[24.66806241669311]},"h":1.5499999999999998}
+PASS Schlacht kommt zu Ende  {"ph":"ende","t":242,"g":[154,191],"e":"sieg","br":2665,"fu":1629}
+PASS keine Fehler  []
+11/11
+ENDE 0 nach 358 s

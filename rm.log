@@ -1,0 +1,27 @@
+LAUF gaugamela {"sieg":true,"eig":24,"feind":42,"med":3,"t":212,"ph":"ende"}
+LAUF gaugamela {"sieg":false,"eig":0,"feind":40,"med":0,"t":764,"ph":"ende"}
+MESS gaugamela feld Siege 1/2 eigene 24/0 feind 42/40 s 212/764
+LAUF cannae {"sieg":true,"eig":28,"feind":76,"med":2,"t":317,"ph":"ende"}
+LAUF cannae {"sieg":true,"eig":17,"feind":68,"med":3,"t":403,"ph":"ende"}
+MESS cannae feld Siege 2/2 eigene 28/17 feind 76/68 s 317/403
+LAUF talas {"sieg":true,"eig":66,"feind":68,"med":1,"t":492,"ph":"ende"}
+LAUF talas {"sieg":true,"eig":46,"feind":61,"med":1,"t":473,"ph":"ende"}
+MESS talas feld Siege 2/2 eigene 66/46 feind 68/61 s 492/473
+LAUF hastings {"sieg":false,"eig":0,"feind":23,"med":0,"t":403,"ph":"ende"}
+LAUF hastings {"sieg":true,"eig":21,"feind":22,"med":3,"t":224,"ph":"ende"}
+MESS hastings feld Siege 1/2 eigene 0/21 feind 23/22 s 403/224
+LAUF panipat {"sieg":true,"eig":28,"feind":60,"med":2,"t":190,"ph":"ende"}
+LAUF panipat {"sieg":true,"eig":9,"feind":64,"med":3,"t":212,"ph":"ende"}
+MESS panipat feld Siege 2/2 eigene 28/9 feind 60/64 s 190/212
+LAUF nagashino {"sieg":false,"eig":0,"feind":36,"med":0,"t":247,"ph":"ende"}
+LAUF nagashino {"sieg":true,"eig":26,"feind":56,"med":2,"t":294,"ph":"ende"}
+MESS nagashino feld Siege 1/2 eigene 0/26 feind 36/56 s 247/294
+LAUF tondibi {"sieg":true,"eig":47,"feind":78,"med":2,"t":693,"ph":"ende"}
+LAUF tondibi {"sieg":true,"eig":13,"feind":61,"med":3,"t":214,"ph":"ende"}
+MESS tondibi feld Siege 2/2 eigene 47/13 feind 78/61 s 693/214
+LAUF waterloo {"sieg":true,"eig":34,"feind":55,"med":2,"t":284,"ph":"ende"}
+LAUF waterloo {"sieg":true,"eig":32,"feind":52,"med":2,"t":900,"ph":"ende"}
+MESS waterloo feld Siege 2/2 eigene 34/32 feind 55/52 s 284/900
+PASS keine Seitenfehler  []
+REIHE 1/1
+ENDE 0 nach 621 s
