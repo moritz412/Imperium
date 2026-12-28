@@ -1,5 +1,6 @@
 // Fähigkeiten R1 (31.10.): Schildkröte, Keil, Schildwall, Wurfsalve. Gefecht Makedonien, Einheiten gezielt aufgestellt, alle anderen weit weg geparkt.
 // Aufruf: node schlacht_faehigkeit_t.js [port=8772]   Bild: shot/faehigkeit_schildkroete.png
+// Antike (28.12.): ein Wechsel der Ordnung dauert 4-5 s, deshalb wird vor dem Messen gewartet.
 // Messungen sind einzelne Läufe mit Zufall (kein Mittel über viele Läufe); geprüft werden nur grobe Richtungen.
 const { chromium } = require('playwright');
 const PORT = process.argv[2] || 8772;
@@ -43,7 +44,7 @@ const check = (n, c, info) => { (c ? ok : fail).push(n); console.log((c ? 'OK   
   const beschuss = async (schild) => {
     await aufbau([[0, 0, 0, 0], [14, 0, 62, Math.PI]]);
     await p.evaluate(() => { SCHLACHT.start(); SCHLACHT.tempo(4); });
-    if (schild) { const r = await p.evaluate(() => SCHLACHT.faehigkeit(0, 'schildkroete')); check('Schildkröte einschalten', r === true && (await p.evaluate(() => SCHLACHT.units[0].fa)) === 'schildkroete'); }
+    if (schild) { const r = await p.evaluate(() => SCHLACHT.faehigkeit(0, 'schildkroete')); await warte(6); check('Schildkröte einschalten', r === true && (await p.evaluate(() => SCHLACHT.units[0].fa)) === 'schildkroete'); }
     const h0 = await hpSumme(0);
     await warte(60);
     const h1 = await hpSumme(0), g = await p.evaluate(() => ({ t: SCHLACHT.geschosse.treffer, ab: SCHLACHT.geschosse.abgewehrt, ges: SCHLACHT.geschosse.gesamt }));
@@ -57,7 +58,7 @@ const check = (n, c, info) => { (c ? ok : fail).push(n); console.log((c ? 'OK   
   const tempo = async (schild) => {
     await aufbau([[0, 0, 0, 0]]);
     await p.evaluate(() => { SCHLACHT.start(); SCHLACHT.tempo(1); });
-    if (schild) await p.evaluate(() => SCHLACHT.faehigkeit(0, 'schildkroete'));
+    if (schild) { await p.evaluate(() => SCHLACHT.faehigkeit(0, 'schildkroete')); await warte(6); }
     await p.evaluate(() => SCHLACHT.befehl(0, 0, 120, false));
     await p.waitForTimeout(6000);
     return p.evaluate(() => { const u = SCHLACHT.units[0]; return { v: +u.curSpeed.toFixed(2), z: Math.round(u.cz), fk: u.fk }; });
@@ -71,6 +72,7 @@ const check = (n, c, info) => { (c ? ok : fail).push(n); console.log((c ? 'OK   
     await aufbau([[7, 0, -75, 0], [ziel, 0, 0, Math.PI]]);
     await p.evaluate(() => { SCHLACHT.start(); SCHLACHT.tempo(1); });
     if (wie) check(wie + ' einschalten', await p.evaluate(([i, n]) => SCHLACHT.faehigkeit(i, n), [wie === 'keil' ? 7 : ziel, wie]));
+    if (wie) await warte(6);
     await p.evaluate(([e, z]) => SCHLACHT.angriff(e, z), [7, ziel]);
     let h0 = null, t0 = 0;
     for (let t = 0; t < 600; t++) {
@@ -92,7 +94,8 @@ const check = (n, c, info) => { (c ? ok : fail).push(n); console.log((c ? 'OK   
 
   // Schildwall: kein Laufen
   await aufbau([[11, 0, 0, Math.PI]]);
-  await p.evaluate(() => { SCHLACHT.start(); SCHLACHT.faehigkeit(11, 'schildwall'); SCHLACHT.befehl(11, 0, -100, true); });
+  await p.evaluate(() => { SCHLACHT.start(); SCHLACHT.faehigkeit(11, 'schildwall'); });
+  await warte(6); await p.evaluate(() => SCHLACHT.befehl(11, 0, -100, true));
   let vmax = 0, vwalk = await p.evaluate(() => SCHLACHT.units[11].def.walk);
   for (let t = 0; t < 12; t++) { await p.waitForTimeout(500); vmax = Math.max(vmax, await p.evaluate(() => SCHLACHT.units[11].curSpeed)); }
   check('Schildwall: kann nicht laufen (Tempo höchstens Gehtempo)', vmax > 0.3 && vmax <= vwalk * 1.02 && !(await p.evaluate(() => SCHLACHT.units[11].run)), `(Befehl „laufen“ bleibt ohne Wirkung) höchstes Tempo ${vmax.toFixed(2)}, Gehen ${vwalk.toFixed(2)} m/s`);
@@ -117,7 +120,7 @@ const check = (n, c, info) => { (c ? ok : fail).push(n); console.log((c ? 'OK   
   await p.waitForTimeout(500);
   const ui0 = await p.evaluate(() => ({ b: document.querySelector('#bFaeh').innerText.replace(/\s+/g, ' '), op: getComputedStyle(document.querySelector('#bFaeh')).opacity }));
   await p.click('#bFaeh'); await p.waitForTimeout(300);
-  await p.evaluate(() => SCHLACHT.pause(false)); await p.waitForTimeout(700);
+  await p.evaluate(() => { SCHLACHT.pause(false); SCHLACHT.tempo(4); }); await warte(6); await p.waitForTimeout(700);
   const ui1 = await p.evaluate(() => ({ b: document.querySelector('#bFaeh').innerText.replace(/\s+/g, ' '), fa: SCHLACHT.units[7].fa, zst: [...document.querySelectorAll('#esch .karte .zst span, .karte .zst span')].map(e => e.textContent).join('|') }));
   await p.locator('.karte .info').nth(7).click();
   await p.waitForTimeout(800);
@@ -141,8 +144,8 @@ const check = (n, c, info) => { (c ? ok : fail).push(n); console.log((c ? 'OK   
 
   // ---------- Bild: Schildkröte ----------
   await aufbau([[0, 0, 0, 0]]);
-  await p.evaluate(() => { SCHLACHT.start(); SCHLACHT.faehigkeit(0, 'schildkroete'); });
-  await p.waitForTimeout(3500);
+  await p.evaluate(() => { SCHLACHT.start(); SCHLACHT.faehigkeit(0, 'schildkroete'); SCHLACHT.tempo(4); });
+  await warte(12);
   const ku = await p.evaluate(() => { const u = SCHLACHT.units[0]; return [u.cx, u.cz]; });
   await p.evaluate(([x, z]) => { SCHLACHT.pause(true); SCHLACHT.kamera(Math.PI * 0.9, 0.35, 16, x, z); }, ku);
   await p.waitForTimeout(1500); await p.screenshot({ path: 'shot/faehigkeit_schildkroete.png' });
