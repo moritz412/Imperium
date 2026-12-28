@@ -47,7 +47,9 @@ function suche(ax,az,bx,bz){const A=naechstes(ax,az),B=naechstes(bx,bz);if(!A||!
   push(s,0);let da=false;const eng=k=>{const i=k%NB,j=k/NB|0;let n=0;for(const[u,v]of[[2,0],[-2,0],[0,2],[0,-2]])if(!(FREI[(j+v)*NB+i+u]))n++;return n;};
   while(Hf.length){const a=pop();if(a===t){da=true;break;}if(C[a])continue;C[a]=1;const i=a%NB,j=a/NB|0;for(let v=-1;v<2;v++)for(let u=-1;u<2;u++){if(!u&&!v)continue;const e=(j+v)*NB+i+u;if(!FREI[e])continue;const w=G[a]+(u&&v?1.414:1)+eng(e)*.35;if(w<G[e]){G[e]=w;V[e]=a;push(e,w+Math.hypot(i+u-ti,j+v-tj));}}}
   if(!da)return[];const P=[];for(let k=t;k>=0;k=V[k])P.push([X0+(k%NB+.5)*ZE,Z0+((k/NB|0)+.5)*ZE]);P.reverse();
-  const R=[];let k=0;while(k<P.length-1){let m=P.length-1;while(m>k+1&&!sicht(P[k][0],P[k][1],P[m][0],P[m][1]))m=Math.max(k+1,m-Math.max(1,(m-k)>>2));R.push(P[m]);k=m;}return R;}
+  const R=[];let k=0;while(k<P.length-1){let m=P.length-1;while(m>k+1&&!sicht(P[k][0],P[k][1],P[m][0],P[m][1]))m=Math.max(k+1,m-Math.max(1,(m-k)>>2));R.push(P[m]);k=m;}
+  /* am Ende genau auf den gewünschten Fleck, nicht nur in die Mitte seines Felds */
+  if(R.length){const v=R.length>1?R[R.length-2]:A;if(sicht(v[0],v[1],B[0],B[1]))R[R.length-1]=B;}return R;}
 /* ---------- Kamera ---------- */
 function kamera(){
   if(!an)return;

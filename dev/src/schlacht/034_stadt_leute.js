@@ -60,6 +60,8 @@ function start(st,freiFn){ST=st;frei=freiFn;rs=90+st.plan.saat*13;uhr=0;L=[];git
   for(let i=0;L.length<anzahl&&i<400;i++){const[k,c]=gang[i%gang.length],m=ziele[(i*7)%ziele.length],p=freiOrt(m[0]+zw(-4,4),m[1]+zw(-4,4));if(!p||L.some(o=>Math.hypot(o.x-p[0],o.z-p[1])<2.2))continue;
     person(k,p[0],p[1],z()*TAU,'stehen',{art:'geht',gang:c,v:zw(.95,1.3)*(k===1?.75:1),pause:z()<.8?0:zw(1,6),spur:zw(.25,.7)});}
   for(let i=0;i<L.length;i++)if(L[i].art==='geht'&&!L[i].pause){const a=L[i];a.weg=suche(a.x,a.z,...zufallsZiel(a.x,a.z,40));if(a.weg){a.clip=a.alt=a.gang;a.w=a.v/(GEHV*a.gr);a.dreh=Math.atan2(a.weg[0][0]-a.x,a.weg[0][1]-a.z);}}}
+/* nicht auf der Kante eines belegten Felds */
+const ganz=(x,zz)=>frei(x-.01,zz-.01)&&frei(x+.01,zz+.01)&&frei(x-.01,zz+.01)&&frei(x+.01,zz-.01);
 /* ---------- je Bild ---------- */
 const m4=new THREE.Matrix4(),qu=new THREE.Quaternion(),ve=new THREE.Vector3(),sk=new THREE.Vector3(),YA=new THREE.Vector3(0,1,0),kugel=new THREE.Sphere(new THREE.Vector3(),1.4),frust=new THREE.Frustum(),pm=new THREE.Matrix4();
 function tick(dt,cam,ruht){if(!netze||!ST)return;uhr+=dt;ZEIT.value=uhr;let planen=2;const cx=cam.position.x,cz=cam.position.z,nah=cam.position.y-ST.y<6;
@@ -78,12 +80,12 @@ function tick(dt,cam,ruht){if(!netze||!ST)return;uhr+=dt;ZEIT.value=uhr;let plan
     setze(a,a.gang,a.v/(GEHV*a.gr));
     const st=a.v*dt*tempo*(Math.abs(e)>1.6?.35:1);let nx=a.x+vx*st,nz=a.z+vz*st;
     /* nie in eine Wand: sonst gerade auf den Wegpunkt, sonst neu suchen */
-    if(!frei(nx,nz)){nx=a.x+lx/ld*st;nz=a.z+lz/ld*st;if(!frei(nx,nz)){const k=nahFrei(a.x,a.z);if(k>=0){const c=mitte(k);a.x=c[0];a.z=c[1];}a.weg=null;a.pause=.2;continue;}}
+    if(!ganz(nx,nz)){nx=a.x+lx/ld*st;nz=a.z+lz/ld*st;if(!ganz(nx,nz)){const k=nahFrei(a.x,a.z),c=k>=0?mitte(k):null;if(c&&Math.hypot(c[0]-a.x,c[1]-a.z)>.6&&a.weg.length>1){a.weg=[c];continue;}if(c){a.x=c[0];a.z=c[1];}a.weg=null;a.pause=.2;continue;}}
     a.x=nx;a.z=nz;
     if(Math.hypot(P[0]-a.x,P[1]-a.z)<Math.max(.45,st*1.5)){a.weg.shift();if(!a.weg.length){a.weg=null;a.pause=z()<.55?zw(.1,.5):zw(2,7);}}}
   /* nie ineinander: wer unterwegs ist, weicht zur Seite (Standfiguren bleiben stehen) */
   for(const a of L){if(a.art!=='geht'||!a.weg||a.durch)continue;for(const o of L){if(o===a)continue;let ex=a.x-o.x,ez=a.z-o.z,r=ex*ex+ez*ez;if(r>=.36)continue;r=Math.sqrt(r);if(r<.01){ex=Math.sin(a.dreh+1.6);ez=Math.cos(a.dreh+1.6);r=1;}
-      const q=Math.min(.6-r,dt*1.6)/r,x=a.x+ex*q,zz=a.z+ez*q;if(frei(x,zz)){a.x=x;a.z=zz;}}}
+      const q=Math.min(.6-r,dt*1.6)/r,x=a.x+ex*q,zz=a.z+ez*q;if(ganz(x,zz)){a.x=x;a.z=zz;}}}
   /* Zeichnen: Stufe nach Entfernung */
   pm.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);frust.setFromProjectionMatrix(pm);
   const zahl=netze.map(()=>[0,0,0]);let f=0;
