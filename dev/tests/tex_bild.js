@@ -1,4 +1,4 @@
-// node -r ./cloud.js tex_bild.js <besuch|sturm> [hoch|niedrig] – Vergleichsbilder (feste Kameras) samt Zeichenaufrufen, Dreiecken, Texturspeicher. Bilder nach /tmp/bild_*.png
+// node -r ./cloud.js tex_bild.js <besuch|sturm|trailer> [hoch|niedrig] – Vergleichsbilder (feste Kameras) samt Zeichenaufrufen, Dreiecken, Texturspeicher. Bilder nach /tmp/bild_*.png
 const {chromium}=require('playwright');const PORT=process.env.PORT||8772,WAS=process.argv[2]||'besuch',G=process.argv[3]||'hoch',F=process.argv[4]==='alt'?'&foto=0':'';
 /* zählt, was an Texturen wirklich zur Grafikkarte geht (Ebene 0; mit Mipmaps mal 4/3); Zeichenpuffer und Puffer für Netze zählen nicht mit */
 const HAKEN=`(()=>{const P=WebGL2RenderingContext.prototype,T=new Map(),B=new Map();let n=0;const akt=t=>B.get(t>=34069&&t<=34074?34067:t);
@@ -15,7 +15,14 @@ p.on('console',m=>{if(/error|warn/.test(m.type()))console.log('KONSOLE',m.text()
 const bild=async n=>{await p.evaluate(()=>new Promise(r=>{let n=0;const f=()=>++n<9?requestAnimationFrame(f):r();requestAnimationFrame(f);}));await p.screenshot({path:`/tmp/bild_${n}${F?'_alt':''}.png`,timeout:180000});
   console.log('Bild',n,JSON.stringify(await p.evaluate(()=>new Promise(res=>{const I=SCHLACHT._gl.info;requestAnimationFrame(()=>{I.autoReset=false;I.reset();requestAnimationFrame(()=>{const o=Object.assign({aufrufe:I.render.calls,dreiecke:I.render.triangles,geometrien:I.memory.geometries,texturen:I.memory.textures},window.__texMB());I.autoReset=true;res(o);});});}))));};
 const t0=Date.now();
-if(WAS==='besuch'){await p.goto(`http://localhost:${PORT}/dev/proto/schlacht_spiel.html?besuch=rom&stand=gross&g=${G}${F}`);
+if(WAS==='trailer'){await p.goto(`http://localhost:${PORT}/dev/proto/schlacht_spiel.html?besuch=rom&stand=gross&tz=0&g=${G}${F}`);
+  await p.waitForFunction(()=>window.STADTBESUCH&&document.getElementById('lade').style.display==='none',null,{polling:1000});
+  const st=await p.evaluate(()=>STADTBESUCH.stand),sonne=Math.atan2(.72,.42),ab=w=>Math.abs(Math.atan2(Math.sin(w-sonne),Math.cos(w-sonne)));
+  /* Straßen in beide Richtungen: die, die am ehesten zur Sonne schauen */
+  const K=st.stra.flatMap(a=>[{a,yaw:Math.PI-a,q:14},{a,yaw:-a,q:52}]).sort((u,v)=>ab(u.yaw)-ab(v.yaw)).slice(0,3);
+  for(const[i,k]of K.entries())for(const[j,dq]of[[0,0],[1,14]]){const q=st.PR+k.q+(k.q<30?dq:-dq);
+    await p.evaluate(([x,z,yaw])=>{STADTBESUCH.stelle(x,z,yaw);STADTBESUCH.setze({yaw,pitch:.13});},[st.cx+Math.sin(k.a)*q,st.cz-Math.cos(k.a)*q,k.yaw]);await bild(G+'_trailer'+i+j);}}
+else if(WAS==='besuch'){await p.goto(`http://localhost:${PORT}/dev/proto/schlacht_spiel.html?besuch=rom&stand=gross&g=${G}${F}`);
   await p.waitForFunction(()=>window.STADTBESUCH&&document.getElementById('lade').style.display==='none',null,{polling:1000});console.log('geladen s',(Date.now()-t0)/1000);
   const st=await p.evaluate(()=>STADTBESUCH.stand);
   const stelle=(x,z,yaw,h)=>p.evaluate(([x,z,yaw,h])=>{STADTBESUCH.stelle(x,z,yaw);if(h)STADTBESUCH.setze({h});},[x,z,yaw,h]);

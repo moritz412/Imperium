@@ -19,5 +19,8 @@ Heruntergeladen in 1K, danach verkleinert, umgefärbt, große Helligkeitsflecken
 | himmel_frueh | Poly Haven (HDRI) | Qwantani Morning (Pure Sky) | https://polyhaven.com/a/qwantani_morning_puresky | Umgebungslicht früh |
 | himmel_mittag | Poly Haven (HDRI) | Qwantani Noon (Pure Sky) | https://polyhaven.com/a/qwantani_noon_puresky | Umgebungslicht Mittag |
 | himmel_spaet | Poly Haven (HDRI) | Qwantani Late Afternoon (Pure Sky) | https://polyhaven.com/a/qwantani_late_afternoon_puresky | Umgebungslicht spät |
+| kuppel_frueh | Poly Haven (HDRI) | Kloppenheim 06 (Pure Sky) | https://polyhaven.com/a/kloppenheim_06_puresky | Himmelskuppel früh |
+| kuppel_mittag | Poly Haven (HDRI) | Kloofendal 48d Partly Cloudy (Pure Sky) | https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky | Himmelskuppel Mittag |
+| kuppel_spaet | Poly Haven (HDRI) | Wasteland Clouds (Pure Sky) | https://polyhaven.com/a/wasteland_clouds_puresky | Himmelskuppel spät |
 
 Die Himmel sind auf 256×128 verkleinert, die Sonnenscheibe gekappt, die untere Hälfte durch die Rückstrahlung des Bodens ersetzt.

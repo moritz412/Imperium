@@ -299,8 +299,11 @@ function stadtMat(bl,I,Z){const m=new THREE.MeshStandardMaterial({vertexColors:t
 #ifdef FOTO
 /* Quader und Verbandmauerwerk rechnen ihre Fugen selbst: darunter ruhiger Travertin */
 if(quad>.5)fa=textureGrad(tFarb,vec3(vU3.xy*.7,13.),dU*.7,dV*.7);
-else if(u3.z<.5){float yb=vWp.y-uBoden,w1=smoothstep(.50,.68,nz(vWp*vec3(.23,.34,.23)+vec3(3.,7.,1.))),w2=smoothstep(.70,.73,nz(vWp*vec3(.55,.9,.55)+11.)+.26*(nz(vWp*2.9)-.5)+.14*(nz(vWp*9.)-.5))*(1.-smoothstep(.7,1.8,yb+.6*nz(vWp*1.9)))*step(abs(vWn.y),.4);
-fa=mix(fa,texture(tFarb,vec3(vU3.xy*.73+.31,11.)),w1);fa=mix(fa,texture(tFarb,vec3(vU3.xy*1.19+.63,12.)),w2);}
+else if(u3.z<.5){float yb=vWp.y-uBoden,w1=smoothstep(.50,.68,nz(vWp*vec3(.23,.34,.23)+vec3(3.,7.,1.))),br=nz(vWp*vec3(.55,.9,.55)+11.)+.3*(nz(vWp*2.9)-.5)+.18*(nz(vWp*9.)-.5),br2=nz((vWp+vec3(0.,.05,0.))*vec3(.55,.9,.55)+11.)+.3*(nz((vWp+vec3(0.,.05,0.))*2.9)-.5)+.18*(nz((vWp+vec3(0.,.05,0.))*9.)-.5),
+tief=(1.-smoothstep(.5,1.5,yb+.7*(nz(vWp*1.9)-.5)))*step(abs(vWn.y),.4),sw_=.735+.04*smoothstep(.2,1.2,yb),w2=step(sw_,br)*tief;
+fa=mix(fa,texture(tFarb,vec3(vU3.xy*.73+.31,11.)),w1);fa=mix(fa,texture(tFarb,vec3(vU3.xy*1.19+.63,12.)),w2);
+/* Tiefe: oben wirft die stehengebliebene Putzkante Schatten, rundum ein heller Bruchrand */
+fa.rgb*=1.-.45*w2*(1.-step(sw_,br2));fa.rgb*=1.+.16*step(sw_-.018,br)*(1.-step(sw_,br))*tief;}
 /* Spritzschmutz und Moos am Fuß der Wände */
 if(u3.z<2.5&&abs(vWn.y)<.4){float yb=vWp.y-uBoden,sp=1.-smoothstep(.05,.55+.35*nz(vWp*1.7),yb),mo=sp*smoothstep(.56,.74,nz(vWp*vec3(.8,2.,.8)+5.)+.12*nz(vWp*9.));fa.rgb*=mix(vec3(1.),vec3(.78,.71,.62),sp*(.6+.4*nz(vWp*7.)));fa.rgb=mix(fa.rgb,vec3(.33,.37,.22)*(.8+.5*nz(vWp*13.)),mo*.7);}
 /* zweiter Maßstab gegen sichtbare Wiederholung */

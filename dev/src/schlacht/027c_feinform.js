@@ -44,3 +44,43 @@ function gebaelk(x0,z0,x1,z1,y){const K=HAUS.kit,{kasten,mal,wo}=K,H=HAUSAN.helf
     for(let q=.02;q<L-.1;q+=.23)kasten('marmor',q,y+.81,-.03,q+.12,y+.95,.11,c,'ho');
     for(let q=.1;q<L-.3;q+=.78)for(let i=0;i<3;i++)kasten('marmor',q+i*.085,y+.49,-.03,q+i*.085+.05,y+.79,.028,mal(c,.88),'h');}));}
 return{traufe,sockel,rahmen,gesims,saeule,gebaelk};})();
+/* Leben zwischen den Häusern (nur Besuch): Wäscheleinen über den Gassen, Kübelpflanzen, Ranken, Sonnentücher, Laternen.
+   Alles im selben Netz wie der Straßenschmuck (kein zusätzlicher Zeichenaufruf); Rauch ist ein einziges Punktnetz. */
+var LEBEN=(()=>{
+const uv=[[0,0],[1,0],[1,1],[0,1]];
+function alles(ST){const K=HAUS.kit;if(!K.fein||!HSTADT||!HSTADT.haus)return;const{q4,kasten,rohr,wo,mal,lin,ht}=K,R=ST.RI;K.W=0;
+  let s=7919;const z=()=>{s=(s*16807)%2147483647;return s/2147483647;},zw=(a,b)=>a+(b-a)*z(),wahl=a=>a[Math.floor(z()*a.length)];
+  const TUCH=['#8d3b28','#c9b58a','#e4dcc8','#4f6a7a','#7a6a3a','#d8c9a4','#9a5a3a'].map(lin),GRUEN=['#4c6328','#5d7430','#3f5522','#6d7c36'].map(lin),TON=['#a5673f','#96573a','#b07a4c'].map(lin),HZ=lin('#4a3522');
+  const blatt=(x,y,zz,r)=>{const c=mal(wahl(GRUEN),zw(.75,1.3)),a=zw(0,6.28),b=zw(-.9,.9),u=[Math.cos(a)*r,0,Math.sin(a)*r],v=[-Math.sin(a)*Math.sin(b)*r*.7,Math.cos(b)*r*.7,Math.cos(a)*Math.sin(b)*r*.7];
+    q4('stoff',[x-u[0],y,zz-u[2]],[x-v[0],y-v[1],zz-v[2]],[x+u[0],y,zz+u[2]],[x+v[0],y+v[1],zz+v[2]],uv,c);};
+  const H=[];for(let i=0;i<HSTADT.n;i++){const h=HSTADT.haus(i);if(h.h.viertelbau||h.h.kirche||Math.hypot(h.h.x-R.cx,h.h.z-R.cz)>85)continue;const g=h.g,b=g.boundingBox||(g.computeBoundingBox(),g.boundingBox),e=h.m.elements,
+      sx=Math.hypot(e[0],e[1],e[2]),sz=Math.hypot(e[8],e[9],e[10]);H.push({x:h.h.x,y:h.h.y,z:h.h.z,ry:h.h.ry,w:h.h.b?h.h.b/2:Math.min(b.max.x,-b.min.x)*sx-.2,d:h.h.t?h.h.t/2:Math.min(b.max.z,-b.min.z)*sz-.2});}
+  /* an der Front: Kübel, Ranken, Sonnentuch, Laterne */
+  for(const h of H)wo(h.x,h.y,h.z,h.ry,()=>{const w=h.w,d=h.d+.12;
+    if(z()<.55)for(let k=0,n=1+(z()*3|0),x=zw(-w+.4,w-1.4);k<n;k++){const r=zw(.14,.24),X=x+k*.55;wo(X,0,d+.2,0,()=>{rohr('putz',r*.7,r,r*1.7,9,wahl(TON),1,r*.15);for(let j=0;j<22;j++)blatt(zw(-r,r)*1.2,r*1.7+zw(0,.45),zw(-r,r),zw(.07,.13));});}
+    if(z()<.22){const X=(z()<.5?-1:1)*(w-.25),H_=zw(2.4,4.6);kasten('holz',X-.02,0,d-.03,X+.02,H_*.8,d+.01,HZ,'hu');for(let j=0;j<150;j++){const t=z(),b=.18+.75*t*t;blatt(X+zw(-b,b)*.8,.2+H_*t+zw(-.2,.2),d+zw(0,.1),zw(.08,.15));}}
+    if(z()<.3){const x0=zw(-w+.3,0),x1=x0+zw(1.3,Math.min(2.6,w)),c=wahl(TUCH),y=zw(2.55,2.85);for(let i=0;i<6;i++){const a=x0+(x1-x0)*i/6,b=x0+(x1-x0)*(i+1)/6,f=i&1?mal(c,.82):c;
+          q4('stoff',[a,y-.45,d+.95],[b,y-.45,d+.95],[b,y,d-.05],[a,y,d-.05],uv,f);q4('stoff',[a,y-.66,d+.97],[(a+b)/2,y-.73,d+.98],[b,y-.66,d+.97],[b,y-.45,d+.95],uv,mal(f,.9));}
+        for(const X of[x0+.03,x1-.03])kasten('holz',X-.02,y-.47,d-.05,X+.02,y-.43,d+.95,HZ);}
+    if(z()<.28){const X=zw(-w+.3,w-.3);kasten('holz',X-.02,2.62,d-.06,X+.02,2.66,d+.34,HZ);kasten('glas',X-.006,2.44,d+.3,X+.006,2.62,d+.312,[1.4,1.2,.9]);kasten('glas',X-.075,2.22,d+.23,X+.075,2.44,d+.38,[3,2.3,1.3]);kasten('holz',X-.1,2.44,d+.2,X+.1,2.49,d+.41,HZ);}});
+  /* Wäsche und Tücher quer über die Gassen: zwischen zwei Häusern, deren Wände sich nah gegenüberstehen */
+  const wandpunkt=(h,dx,dz)=>{const c=Math.cos(h.ry),sn=Math.sin(h.ry),u=dx*c-dz*sn,v=dx*sn+dz*c,t=Math.min(h.w/Math.max(1e-3,Math.abs(u)),h.d/Math.max(1e-3,Math.abs(v)));return[h.x+dx*t,h.z+dz*t,t];};
+  const benutzt=new Map();let leinen=0;
+  for(let i=0;i<H.length&&leinen<60;i++)for(let j=i+1;j<H.length;j++){const a=H[i],b=H[j];let dx=b.x-a.x,dz=b.z-a.z;const l=Math.hypot(dx,dz);if(l<4||l>22||(benutzt.get(i)|0)>2||(benutzt.get(j)|0)>2)continue;dx/=l;dz/=l;
+    const A=wandpunkt(a,dx,dz),B=wandpunkt(b,-dx,-dz),g=l-A[2]-B[2];if(g<2||g>8.5||z()<.35)continue;benutzt.set(i,(benutzt.get(i)|0)+1);benutzt.set(j,(benutzt.get(j)|0)+1);leinen++;
+    const y=Math.max(a.y,b.y)+zw(3.7,5.2),P=t=>[A[0]+(B[0]-A[0])*t,y-Math.sin(t*Math.PI)*g*.05,A[1]+(B[1]-A[1])*t];
+    for(let k=0;k<8;k++){const p=P(k/8),q=P((k+1)/8);q4('holz',[p[0],p[1]-.012,p[2]],[q[0],q[1]-.012,q[2]],[q[0],q[1]+.012,q[2]],[p[0],p[1]+.012,p[2]],uv,mal(HZ,.8));}
+    for(let t=.08+z()*.08;t<.9;){const br=zw(.45,1.1)/g,lang=zw(.5,1.15),c=wahl(TUCH),p=P(t),q=P(Math.min(.95,t+br)),m=P(Math.min(.95,t+br/2)),f=zw(-.09,.09),nx=-(B[1]-A[1])/g*f,nz=(B[0]-A[0])/g*f;
+      q4('stoff',[p[0]+nx,p[1]-lang,p[2]+nz],[m[0]-nx,m[1]-lang*.93,m[2]-nz],[m[0],m[1],m[2]],[p[0],p[1],p[2]],uv,c);q4('stoff',[m[0]-nx,m[1]-lang*.93,m[2]-nz],[q[0]+nx,q[1]-lang*1.04,q[2]+nz],[q[0],q[1],q[2]],[m[0],m[1],m[2]],uv,mal(c,.88));t+=br+zw(.04,.2);}}
+  rauch(H,z,zw);}
+/* Rauch über Herdstellen und Garküchen: weiche Punkte, die im Shader aufsteigen */
+let punkte=null;
+function rauch(H,z,zw){if(punkte){scene.remove(punkte);punkte.geometry.dispose();}const Q=H.filter(()=>z()<.09).slice(0,11),N=14,p=[],a=[];for(const h of Q)for(let i=0;i<N;i++){p.push(h.x+zw(-1,1),h.y+(z()<.4?2.6:7.2),h.z+zw(-1,1));a.push(i/N+zw(0,.05),zw(0,6.28));}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('aS',new THREE.Float32BufferAttribute(a,2));
+  const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');for(let i=0;i<14;i++){const X=32+Math.cos(i*2.4)*i,Y=32+Math.sin(i*2.4)*i,gr=x.createRadialGradient(X,Y,0,X,Y,16);gr.addColorStop(0,'rgba(255,255,255,.22)');gr.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gr;x.fillRect(0,0,64,64);}
+  const T=new THREE.CanvasTexture(c);TEXS.push(T);
+  const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uT:UWT,tR:{value:T},uH:{value:renderer.domElement.height}},
+    vertexShader:'attribute vec2 aS;uniform float uT;uniform float uH;varying float vA;void main(){float t=fract(aS.x+uT*.045);vec3 p=position+vec3(t*t*3.2+sin(aS.y+t*5.)*.35,t*6.,t*t*1.1+cos(aS.y+t*4.)*.3);vec4 mv=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;gl_PointSize=min(360.,(.7+t*2.6)*uH/max(1.,-mv.z));vA=smoothstep(0.,.12,t)*(1.-t)*smoothstep(2.,7.,-mv.z);}',
+    fragmentShader:'uniform sampler2D tR;varying float vA;void main(){gl_FragColor=vec4(.62,.59,.56,texture2D(tR,gl_PointCoord).a*vA*.55);}'});
+  punkte=new THREE.Points(g,m);punkte.frustumCulled=false;punkte.renderOrder=40;scene.add(punkte);}
+return{alles};})();
