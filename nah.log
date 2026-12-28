@@ -1,0 +1,24 @@
+Pakete A1_legion A7_hoplit A1_hastatus A1_legion
+Bild e0_0_vorn {"aufrufe":57,"dreiecke":961338,"geometrien":104,"texturen":37}
+Bild e0_0_seite {"aufrufe":57,"dreiecke":961338,"geometrien":104,"texturen":37}
+Bild e0_1_vorn {"aufrufe":58,"dreiecke":1032090,"geometrien":116,"texturen":37}
+Bild e0_1_seite {"aufrufe":58,"dreiecke":1032554,"geometrien":116,"texturen":37}
+Bild e0_2_vorn {"aufrufe":52,"dreiecke":942319,"geometrien":121,"texturen":37}
+Bild e0_fern {"aufrufe":60,"dreiecke":701654,"geometrien":121,"texturen":37}
+Pakete M2_ritter M3_kataphrakt O1_jp_tachi M2_ritter
+Bild e2_0_vorn {"aufrufe":58,"dreiecke":930178,"geometrien":104,"texturen":40}
+Bild e2_0_seite {"aufrufe":58,"dreiecke":930178,"geometrien":104,"texturen":40}
+Bild e2_1_vorn {"aufrufe":57,"dreiecke":1008893,"geometrien":117,"texturen":40}
+Bild e2_1_seite {"aufrufe":58,"dreiecke":1008921,"geometrien":117,"texturen":40}
+Bild e2_2_vorn {"aufrufe":53,"dreiecke":925144,"geometrien":122,"texturen":40}
+Bild e2_fern {"aufrufe":57,"dreiecke":709291,"geometrien":122,"texturen":40}
+Pakete M2_pike N1_rodela N1_landsknecht M2_pike
+Bild e3_0_vorn {"aufrufe":58,"dreiecke":900281,"geometrien":104,"texturen":38}
+Bild e3_0_seite {"aufrufe":58,"dreiecke":900281,"geometrien":104,"texturen":38}
+Bild e3_1_vorn {"aufrufe":57,"dreiecke":984308,"geometrien":116,"texturen":38}
+Bild e3_1_seite {"aufrufe":58,"dreiecke":984336,"geometrien":116,"texturen":38}
+Bild e3_2_vorn {"aufrufe":52,"dreiecke":917507,"geometrien":121,"texturen":38}
+Bild e3_fern {"aufrufe":57,"dreiecke":701726,"geometrien":121,"texturen":38}
+Rechenzeit ms/Schritt 0.748
+Fehler ["Failed to load resource: net::ERR_FAILED","Failed to load resource: net::ERR_FAILED","Failed to load resource: net::ERR_FAILED"]
+ENDE 0 nach 260 s
