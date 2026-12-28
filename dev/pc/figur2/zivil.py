@@ -115,7 +115,7 @@ def bauen(namen):
     def klasse(f, k=KP.KL_STOFF): f.teile[-1]['klasse'] = k
 
     def tunika(f, saum, arm, farbe, toenen=False, borte=None, falten=1.35, **k):
-        h, l = f.gewand(saum=saum, armlang=arm, tief=880, falten=falten, voxel=.009, **k); basis = tuch(farbe, toenen, saum)
+        h, l = f.gewand(saum=saum, armlang=arm, tief=700, falten=falten, voxel=.009, **k); basis = tuch(farbe, toenen, saum)
         def mal(p, n):
             m = basis(p, n)
             if borte is not None: q = np.maximum(ss(.026, .022, p[:, 2] - saum), np.exp(-((p[:, 2] - saum - .042) / .004) ** 2)); m['c'] = L.mix(m['c'], A(*borte) * (.85 + .3 * L.vn(p, 60))[:, None], q * .85); m['k'] = np.where(q > .5, 0, m['k'])
@@ -191,7 +191,7 @@ def bauen(namen):
 
     def glieder(f, ton, saum, arm=.20):
         k = KP.stil(ton=ton); f.ton = 'oliv'
-        for n_, pred, z, d in (('armR', lambda P, W_: (P[:, 0] < -arm) & (P[:, 2] > .8), 780, .9), ('armL', lambda P, W_: (P[:, 0] > arm) & (P[:, 2] > .8), 740, .85), ('bein', lambda P, W_: (P[:, 2] < saum + .045) & (P[:, 2] > .09) & (np.abs(P[:, 0]) < .4), 440, .75)):
+        for n_, pred, z, d in (('armR', lambda P, W_: (P[:, 0] < -arm) & (P[:, 2] > .8), 540, .9), ('armL', lambda P, W_: (P[:, 0] > arm) & (P[:, 2] > .8), 500, .85), ('bein', lambda P, W_: (P[:, 2] < saum + .045) & (P[:, 2] > .09) & (np.abs(P[:, 0]) < .4), 440, .75)):
             q = pred(f.bP, f.bW); Fk = f.bF[q[f.bF].all(1)]; P, F, sc = N.aufraeumen(f.bP, Fk, f.sk); lo = N.dezimiere(P, F, z)
             f.teil('haut_' + n_, (f.hP, f.hF), lo, KP.koerperhaut_mal(f, k), dichte=d); klasse(f, KP.KL_HAUT)
         T.schuhe(f, 'caligae', .085, (.30, .19, .11))
@@ -203,7 +203,7 @@ def bauen(namen):
      'Z_arbeiter': [('breit', dict(ton='sonne', haar='braun', frisur='cato', stoppel=.55, alter=.55, braue=1.2)), ('kantig', dict(ton='sonne', haar='schwarz', frisur='locken', bart='voll', alter=.45))],
      'Z_traeger': [('schmal', dict(ton='braun', haar='schwarz', frisur='kurz', stoppel=.15, alter=.12, bogen=1.3)), ('wuchtig', dict(ton='braun', haar='dunkel', frisur='cato', stoppel=.65, alter=.62, braue=1.25, bogen=.5))],
      'Z_haendler': [('rund', dict(ton='oliv', haar='rotbraun', frisur='glatze', stoppel=.30, alter=.58, bogen=1.2)), ('hager', dict(ton='oliv', haar='grau', frisur='kurz', stoppel=.22, alter=.70, bogen=.6))],
-     'Z_frau': [('f_jung', dict(ton='hell', haar='dunkel', frisur='knoten', frau=True, alter=.05)), ('f_rund', dict(ton='hell', haar='rotbraun', frisur='welle', frau=True, alter=.20, lippe=1.2)), ('f_reif', dict(ton='hell', haar='schwarz', frisur='tutulus', frau=True, alter=.45, bogen=1.3))],
+     'Z_frau': [('f_jung', dict(ton='hell', haar='dunkel', frisur='knoten', frau=True, alter=.05)), ('f_rund', dict(ton='hell', haar='rotbraun', frisur='welle', frau=True, alter=.20, lippe=1.2))],
      'Z_matrone': [('f_alt', dict(ton='oliv', haar='grau', frisur='haube', frau=True, alter=.85, braue=.8)), ('f_reif', dict(ton='oliv', haar='braun', frisur='haube', frau=True, alter=.45))],
     }
     def Z_mann(f): tunika(f, .55, .44, LEINEN, True); glieder(f, 'oliv', .55); guert(f)

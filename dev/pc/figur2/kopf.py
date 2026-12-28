@@ -252,7 +252,7 @@ def bart(f, st, rg):
     _teil(f, 'barthaar', _nach_aussen(*_band(W, B, .0016)), _nach_aussen(*_band(W[::2], B[::2] * 2, .0016)), mal, .7)
 
 # ---------- Kopf in eine Figur setzen ----------
-def setze(f, ordner, name, st, marke, saat=1, tief=1200):
+def setze(f, ordner, name, st, marke, saat=1, tief=900):
     """Kopf 'name' mit Stil st als Teile fuer den Look 'marke' an die Figur f haengen"""
     k = figur.Figur(ordner, None, None, 'eu', art=f.art, kit=name, kopfn=name)
     rg = np.random.default_rng(saat)
