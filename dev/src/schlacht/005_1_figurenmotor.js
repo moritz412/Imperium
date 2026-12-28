@@ -136,7 +136,7 @@ float dkl=gKopf*un*smoothstep(1.12,1.4,rg)*(1.0-step(.5,tr.b))*smoothstep(.006,.
 bc=mix(bc,bc*mix(vec3(.98,.94,.90),vec3(.60,.50,.42),g2*g2*.55+.45*g2),un*smoothstep(1.12,1.4,rg)*(1.0-hb)*(1.0-step(.5,tr.b)));
 bc=mix(bc,mix(vec3(.30),vec3(lu),.62)*mix(vec3(.80,.60,.36),mix(vec3(.42,.27,.15),vec3(.62,.55,.46),g3),g2),hb);
 ${o.mensch&&!o.glatt?'{float st=gHaut*gKopf*smoothstep(1.525,1.545,vRu.y)*(1.0-smoothstep(1.585,1.60,vRu.y))*smoothstep(.06,.10,vRu.z)*step(.45,fract(vGr*3.17));bc*=mix(vec3(1.0),vec3(.66,.64,.66),st*(.45+.55*nz1(vRu*260.0)));bc*=mix(vec3(1.0),mix(vec3(1.05,1.01,.94),vec3(.76,.72,.63),fract(vGr*7.31)),gKopf*step(.5,tr.b));bc=max(bc,vec3(.030,.020,.013)*gKopf*(1.0-step(.5,tr.b)));}':''}   // 28.12.: Bartschatten bei jedem zweiten Mann, Helme verschieden angelaufen, Bärte dunkelbraun statt schwarzer Block
-gStoff=smoothstep(.70,.86,tr.g)*(1.0-gHaut)*(1.0-hb)*(1.0-step(.3,tr.b))*nf;
+gStoff=smoothstep(.70,.86,tr.g)*(1.0-gHaut)*(1.0-hb)*(1.0-step(.3,tr.b))*nf${o.zivil?'*(1.0-gKopf)':''};
 if(nf>.01){vec3 rp=vRu+vec3(vGr*9.0,0.0,vGr*5.0);
 if(gStoff>.01){float a=nz1(rp*vec3(17.0,3.6,17.0)),b=nz1(rp*vec3(39.0,8.0,39.0)+a*1.6);gFalt=(a*.65+b*.35)*gStoff;bc*=1.0+(gFalt/gStoff-.5)*.62*gStoff;bc*=1.0-.22*(1.0-.7*hlt)*gStoff*smoothstep(.52,.75,nz1(rp*6.0));}
 if(gHaut>.01){float a=nz1(rp*vec3(24.0,17.0,24.0)),b=nz1(rp*95.0);bc*=mix(vec3(1.0),mix(vec3(.74,.64,.54),vec3(1.08,1.02,.98),smoothstep(.28,.62,a)),gHaut*nf*.6);bc*=1.0+(b-.5)*.2*gHaut*nf;tr.g=mix(tr.g,.40+.26*a,gHaut*nf*.8);}}}
