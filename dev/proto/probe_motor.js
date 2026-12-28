@@ -9,7 +9,7 @@ async function start(){
   const s0=t.indexOf('const STIMMUNG='),s1=t.indexOf('const COM0=',s0),a=t.indexOf('const F2=(()=>{'),e=t.indexOf('return{leer,bewegung,geometrie,texturen,material};})();',a);
   if(s0<0||a<0||e<0)throw new Error('F2 im Schlachtkern nicht gefunden');
   (0,eval)(t.slice(s0,s1));
-  F2=new Function('THREE','KNAPP','SONNE_AN','GKL','HINT','NACHT',t.slice(a,e+'return{leer,bewegung,geometrie,texturen,material};})();'.length)+'return F2;')(THREE,false,false,'',false,false);
+  F2=new Function('THREE','KNAPP','SONNE_AN','GKL','HINT','NACHT','OPT',t.slice(a,e+'return{leer,bewegung,geometrie,texturen,material};})();'.length)+'return F2;')(THREE,false,false,'',false,false,{});
   // gedeckte Volks- und Stofffarben: 0 Römerrot, 1 Weißleinen, 2.. Keltentuche, 8.. Aufgebot
   PAL.value=['#8e2f22','#b9ad92','#3f5a44','#7a5a2a','#35465e','#6e2f2a','#8a7440','#4b4a3a','#6b5a44','#877a62','#4a5347','#5d4636','#7d6a3e','#9a8f7a','#424b57','#73402c'].map(c=>new THREE.Color(c).convertSRGBToLinear());
 }
