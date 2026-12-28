@@ -342,7 +342,7 @@ ${Z&&Z.nacht?'float fh=hz(floor(vWp/vec3(1.7,2.6,1.7)));totalEmissiveRadiance+=v
 ${Z&&Z.nass&&Z.himmel?`{vec3 vr=normalize(vViewPosition);vec3 rw=inverseTransformDirection(reflect(-vr,normal),viewMatrix);float fr=.03+.97*pow(1.-clamp(dot(vr,normal),0.,1.),5.);   // 27.12.: nasse Dächer und Pflaster spiegeln den Himmel (gerechnet, keine Umgebungskarte)
 totalEmissiveRadiance+=uHim*fr*smoothstep(.25,.85,abs(vWn.y))*smoothstep(-.08,.22,rw.y)*(1.-roughnessFactor)*(1.-gFen);}`:''}
 ${Z?`{vec3 gl=vec3(0.);for(int i=0;i<12;i++){float a=smoothstep(0.,14.,uTb-uBrf[i].w);if(a<=0.)continue;vec3 v=uBrf[i].xyz-vWp;float d2=dot(v,v);gl+=vec3(1.,.40,.11)*a*(.86+.14*sin(uTb*9.+float(i)*2.))*(.35+.65*abs(dot(normalize(v),vWn)))/(1.+d2*.022);}totalEmissiveRadiance+=diffuseColor.rgb*(gl*${Z.nacht?'1.9':'.75'}+vec3(${Z.nacht?'.0':'.055,.058,.066'}));}`:''}`);
-    s.fragmentShader='#define uBoden '+(Z?(+Z.boden).toFixed(3):'0.')+'\n'+(FOTOAN?'#define FOTO\n':'')+s.fragmentShader;};
+    s.fragmentShader='#define uBoden ('+(Z?(+Z.boden).toFixed(3):'0.')+')\n'+(FOTOAN?'#define FOTO\n':'')+s.fragmentShader;};
   m.customProgramCacheKey=()=>'stadt7'+(FOTOAN?'f':'')+(ANTD?'a':'')+(bl?'b':'')+(I||0)+(Z?[+!!Z.nacht,+!!Z.schnee,+!!Z.nass+(Z.nass&&Z.himmel?2:0),(+Z.boden).toFixed(3)].join(''):'');return m;}
 /* Überblenden in 12 Schritten: positiver Wert = erscheint, negativer = verschwindet; beide zusammen ergeben immer ein volles Bild */
 const BLN=12,BLM={};function blende(m,x){const q=Math.round(x*BLN);if(q>=BLN){m.visible=true;m.material=SM;}else if(q<=0)m.visible=false;else{m.visible=true;m.material=BLM[q]||(BLM[q]=stadtMat(q/BLN));}}
