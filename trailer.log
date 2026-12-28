@@ -1,0 +1,291 @@
+KONSOLE Failed to load resource: net::ERR_FAILED
+KONSOLE THREE.WebGLProgram: shader error:  0 35715 false gl.getProgramInfoLog Fragment shader is not compiled.  THREE.WebGLShader: gl.getShaderInfoLog() fragment
+ERROR: 0:1244: '0.8' : syntax error1: #version 300 es
+2: #define varying in
+3: out highp vec4 pc_fragColor;
+4: #define gl_FragColor pc_fragColor
+5: #define gl_FragDepthEXT gl_FragDepth
+6: #define texture2D texture
+7: #define textureCube texture
+8
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE THREE.WebGLProgram: shader error:  1282 35715 false gl.getProgramInfoLog Fragment shader is not compiled.  THREE.WebGLShader: gl.getShaderInfoLog() fragment
+ERROR: 0:1223: '0.8' : syntax error1: #version 300 es
+2: #define varying in
+3: out highp vec4 pc_fragColor;
+4: #define gl_FragColor pc_fragColor
+5: #define gl_FragDepthEXT gl_FragDepth
+6: #define texture2D texture
+7: #define textureCube textur
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE THREE.WebGLProgram: shader error:  1282 35715 false gl.getProgramInfoLog Fragment shader is not compiled.  THREE.WebGLShader: gl.getShaderInfoLog() fragment
+ERROR: 0:1223: '0.8' : syntax error1: #version 300 es
+2: #define varying in
+3: out highp vec4 pc_fragColor;
+4: #define gl_FragColor pc_fragColor
+5: #define gl_FragDepthEXT gl_FragDepth
+6: #define texture2D texture
+7: #define textureCube textur
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+Bild hoch_trailer00 {"aufrufe":199,"dreiecke":1988763,"geometrien":156,"texturen":34,"MB":127.2,"n":36}
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+Bild hoch_trailer01 {"aufrufe":203,"dreiecke":2127987,"geometrien":158,"texturen":34,"MB":127.2,"n":36}
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+Bild hoch_trailer10 {"aufrufe":191,"dreiecke":2122680,"geometrien":165,"texturen":34,"MB":127.2,"n":36}
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+Bild hoch_trailer11 {"aufrufe":192,"dreiecke":2166820,"geometrien":165,"texturen":34,"MB":127.2,"n":36}
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+Bild hoch_trailer20 {"aufrufe":193,"dreiecke":1884321,"geometrien":167,"texturen":34,"MB":127.2,"n":36}
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: INVALID_OPERATION: useProgram: program not valid
+KONSOLE WebGL: too many errors, no more errors will be reported to the console for this context.
+Bild hoch_trailer21 {"aufrufe":184,"dreiecke":1912291,"geometrien":168,"texturen":34,"MB":127.2,"n":36}
+Fehler 0
+ENDE 0 nach 982 s
