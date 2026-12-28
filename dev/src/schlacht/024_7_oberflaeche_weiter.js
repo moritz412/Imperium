@@ -349,8 +349,9 @@ const trifft=(a,b,r)=>a[0]<b[2]+r&&a[2]>b[0]-r&&a[1]<b[3]+r&&a[3]>b[1]-r;
 function unterFlaeche(q){for(const f of FLA.L)if(trifft(q,f,0))return true;return false;}
 /* Gedränge an Tor, Brücke und Mauer (28.12.): Wo gekämpft wird, sind die Wappen kleiner und höher, dicht stehende derselben Seite werden eines (+n). */
 function gedraenge(sk){
-  for(const b of MK){let n=0,k=!!b.u.engaged;for(const c of MK)if(c!==b&&Math.hypot(c.u.cx-b.u.cx,c.u.cz-b.u.cz)<16){n++;k=k||!!c.u.engaged;}
-    b.eng=n>0&&k;if(b.eng){b.s*=.68;b.y-=30*sk;}}
+  for(const b of MK){let k=!!b.u.engaged;for(const c of MK)if(c!==b&&Math.hypot(c.u.cx-b.u.cx,c.u.cz-b.u.cz)<16)k=k||!!c.u.engaged;
+    const br=BU&&BU.P.bruecke;if(br&&!k){const q=BU.toB(b.u.cx,b.u.cz);k=q[0]>br.von[0]-6&&q[0]<br.nach[0]+6&&Math.abs(q[1]-br.von[2])<8;}   // Kolonne auf der Burgbrücke
+    b.eng=k;if(b.eng){b.s*=.68;b.y-=30*sk;}}
 }
 /* Die kleinen Wappen im Gedränge sind selbst antippbar, mit einem Ziel von mindestens 44 px. */
 function wappenBei(px,py){
