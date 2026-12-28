@@ -1,0 +1,1 @@
+[{"n": "takt", "c": "node -r ./cloud.js personen_t.js takt"}, {"n": "krise", "c": "node -r ./cloud.js krise_t.js kette,rest"}, {"n": "kriseaus", "c": "sed -i 's/^let PE_AN=true;/let PE_AN=false;/' ../imperium.html; grep -c '^let PE_AN=false' ../imperium.html; node -r ./cloud.js krise_t.js kette,rest"}]
