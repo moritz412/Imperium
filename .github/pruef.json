@@ -1,0 +1,1 @@
+[{"n": "neu", "c": "SEITEN=1 node -r ./cloud.js form_mess.js volk"}, {"n": "alt", "c": "SEITEN=1 HTML=tmp_alt.html node -r ./cloud.js form_mess.js volk"}, {"n": "alt2", "c": "SEITEN=1 HTML=tmp_alt.html node -r ./cloud.js form_mess.js volk"}, {"n": "form", "c": "node -r ./cloud.js form_t.js"}]
