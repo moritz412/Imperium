@@ -1,0 +1,13 @@
+SEE 4 0 {"t":516,"sieg":"A","s":[{"n":8,"da":2,"gen":2,"weg":4,"fl":0,"men":16},{"n":8,"da":0,"gen":1,"weg":6,"fl":1,"men":3}],"erst":{"feuer":43,"entern":58,"verlust":80},"brand":5}
+SEE 4 1 {"t":677,"sieg":"A","s":[{"n":8,"da":1,"gen":1,"weg":6,"fl":0,"men":4},{"n":8,"da":0,"gen":0,"weg":7,"fl":1,"men":2}],"erst":{"feuer":79,"entern":72,"verlust":90},"brand":9}
+SEE 4 2 {"t":437,"sieg":"B","s":[{"n":8,"da":0,"gen":0,"weg":5,"fl":3,"men":2},{"n":8,"da":1,"gen":0,"weg":7,"fl":0,"men":11}],"erst":{"feuer":58,"entern":76,"verlust":75},"brand":13}
+SEE 4 3 {"t":530,"sieg":"A","s":[{"n":8,"da":1,"gen":0,"weg":6,"fl":1,"men":3},{"n":8,"da":0,"gen":1,"weg":6,"fl":1,"men":3}],"erst":{"feuer":63,"entern":64,"verlust":90},"brand":12}
+SEE 4 4 {"t":477,"sieg":"A","s":[{"n":8,"da":3,"gen":0,"weg":5,"fl":0,"men":13},{"n":8,"da":0,"gen":0,"weg":6,"fl":2,"men":4}],"erst":{"feuer":45,"entern":253,"verlust":73},"brand":10}
+SEE 4 5 {"t":809,"sieg":"A","s":[{"n":8,"da":1,"gen":3,"weg":4,"fl":0,"men":10},{"n":8,"da":0,"gen":2,"weg":5,"fl":1,"men":5}],"erst":{"feuer":45,"entern":85,"verlust":70},"brand":7}
+SEE 4 6 {"t":587,"sieg":"B","s":[{"n":8,"da":0,"gen":0,"weg":7,"fl":1,"men":0},{"n":8,"da":3,"gen":0,"weg":5,"fl":0,"men":16}],"erst":{"feuer":76,"entern":226,"verlust":87},"brand":9}
+SEE 4 7 {"t":828,"sieg":"B","s":[{"n":8,"da":0,"gen":1,"weg":6,"fl":1,"men":6},{"n":8,"da":2,"gen":2,"weg":4,"fl":0,"men":13}],"erst":{"feuer":45,"entern":59,"verlust":102},"brand":7}
+SEE 4 8 {"t":210,"sieg":"B","s":[{"n":8,"da":0,"gen":1,"weg":5,"fl":2,"men":8},{"n":8,"da":5,"gen":0,"weg":2,"fl":1,"men":23}],"erst":{"feuer":53,"entern":58,"verlust":83},"brand":10}
+SEE 4 9 {"t":742,"sieg":"B","s":[{"n":8,"da":0,"gen":1,"weg":6,"fl":1,"men":1},{"n":8,"da":1,"gen":1,"weg":6,"fl":0,"men":7}],"erst":{"feuer":41,"entern":72,"verlust":87},"brand":9}
+MITTEL ep=4 Dauer 581.3 s (210-828) Sieg A 5/10 offen 0 | A versenkt 5.4 genommen 0.9 von 8 | B versenkt 5.4 genommen 0.7 von 8 | brennende 9.1 | erster Verlust 83.7 s, Entern ab 102.3 s
+FERTIG
+ENDE 0 nach 75 s
