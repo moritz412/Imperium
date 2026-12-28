@@ -1,0 +1,9 @@
+PASS Einblendung bei geschlossenem Rat  {"has":true,"vis":true,"speak":true,"txt":"💰QuästorHoheit, der Rat ist versammelt.","last":"rat_kanzler_gruss_01","anim":"ratGlow","paused":false,"dur":null}
+PASS Clipende → Einblendung weg, kein Glühen  {"ended":true,"paused":true,"ms":1398,"hidden":true,"speak":0}
+PASS Rat offen: Porträt glüht in der Ratskarte  {"busy":true,"ratV":{"t":1,"cd":{"rat_kanzler_kasse_knapp":7},"alt":{"rat_kanzler_kasse_knapp":1}},"row":true,"speak":true,"box":false,"last":"rat_kanzler_kasse_knapp_01","anim":"ratGlow"}
+PASS Rat offen: Clipende → Glühen aus  {"speak":0}
+PASS Antippen schließt Einblendung  {"vis":true,"after":true,"speak":0}
+PASS Keine Seiten-/Konsolenfehler
+PASS Bewegung reduzieren: keine Animation, festes Glühen  {"has":true,"anim":"none","sh":"rgba(243, 210, 122, 0.8) 0px 0px 0px 3px"}
+ANIM 7/7
+ENDE 0 nach 270 s
