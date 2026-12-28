@@ -19,6 +19,7 @@ let LETZT=null;
 /* o.schlacht: Fassung für die Echtzeitschlacht. Die Burg liegt auf einem Bergsporn, die Hochfläche davor wird zum Feld hin breit, der Halsgraben ist an der Sturmstelle zugeschüttet,
    Brücke und Durchfahrten sind breiter. o.feld(x,z) = Höhe des Schlachtfelds in Burgmetern. Zusätzlich: P.sturm (Stellen für Leitern mit Holztreppe innen). */
 function plan(o={}){
+  if(o.art&&ART[o.art])return planArt(o);
   const SL=!!o.schlacht;
   const saat=o.saat==null?1:o.saat,stufe=o.stufe===1?1:2,R=zufall(saat),j=(p,a=1.2)=>p.map(q=>[+(q[0]+R(-a,a)).toFixed(2),+(q[1]+R(-a,a)).toFixed(2)]);
   const YK=46,YV=40,YZ=38,YA=stufe===2?38:45.5,GX=stufe===2?59:7;
@@ -138,6 +139,78 @@ function plan(o={}){
   P.wege.push({id:'angriff',name:'Weg des Angreifers',breite:3,punkte:sturm});
   LETZT=P;return P;}
 
+/* ================= Weitere Bauweisen (28.12.) =================
+   Jede Bauweise liefert dieselben Daten wie die deutsche Höhenburg (Ringe, Tore, Sturmstellen, Türme, Bauten, Höhen), dazu
+   reihe (Ringe von außen nach innen), fuehrung (Namen und Posten der Schlacht) und kniff. Alles für die Echtzeitschlacht, Feldhöhe YA=38.
+   Maße: dev/docs/bauplaene/burgen_europa.md. stufe 1 = nur der Kern. */
+const st01=(a,b,v)=>{v=klemm((v-a)/(b-a),0,1);return v*v*(3-2*v);};
+function planArt(o){
+  const art=o.art,saat=o.saat==null?1:o.saat,stufe=o.stufe===1?1:2,R=zufall(saat),j=(p,a=1)=>p.map(q=>[+(q[0]+R(-a,a)).toFixed(2),+(q[1]+R(-a,a)).toFixed(2)]);
+  const YA=38,P={version:1,einheit:'m',art,saat,stufe,talboden:0,YA,mass:{breite:110,tiefe:100,mensch:1.75},ringe:[],tore:[],tuerme:[],bauten:[],hoefe:[],wege:[],laufwege:[],orte:[],treppen:[],rampen:[],sturm:[],fels:[]};
+  const feld=o.feld||(()=>YA);
+  const A=ART[art]({P,R,j,stufe,saat,YA});
+  const GX=A.GX;P.graben={x:GX,halbbreite:3.5,sohle:YA-4,breite:7};P.sporn=x=>17+Math.max(0,x-GX-6)*1.6;
+  P.reihe=A.ringe.map(r=>r.id);if(A.wasser!=null)P.aussen=A.ringe[0].pts;P.kasten0=A.kasten;P.wasser=A.wasser==null?null:A.wasser;P.fuehrung=A.fuehrung;P.kniff=A.kniff||null;
+  for(const r of A.ringe){const pts=r.pts,M=pts.map((q,i)=>{const k=(r.kante&&r.kante[i])||r.wand,h=+(k[0]+(A.glatt?0:R(-.25,.35))).toFixed(2);return{id:r.id+'_'+i,von:q,nach:pts[(i+1)%pts.length],hoehe:h,oben:+(r.boden+h).toFixed(2),dicke:k[1],art:k[2],gang:k[3]||'offen'};});P.ringe.push({id:r.id,name:r.name,boden:r.boden,umriss:pts,mauern:M});}
+  const lage=(rid,kante,f)=>{const rg=P.ringe.find(r=>r.id===rid),m=rg.mauern[kante],x=lerp(m.von[0],m.nach[0],f),z=lerp(m.von[1],m.nach[1],f),L=Math.hypot(m.nach[0]-m.von[0],m.nach[1]-m.von[1]);let nx=(m.nach[1]-m.von[1])/L,nz=-(m.nach[0]-m.von[0])/L;if(drin(x+nx*2,z+nz*2,rg.umriss)){nx=-nx;nz=-nz;}return{rg,m,x:+x.toFixed(2),z:+z.toFixed(2),nx,nz,L};};
+  /* Anteil einer Kante, an dem sie die Querlage z schneidet */
+  const beiZ=(rid,kante,z)=>{const m=P.ringe.find(r=>r.id===rid).mauern[kante];return klemm((z-m.von[1])/(m.nach[1]-m.von[1]),.08,.92);};
+  A.tore.forEach(t=>{const l=lage(t.ring,t.kante,t.f!=null?t.f:beiZ(t.ring,t.kante,t.z0));const d={...t,mauer:l.m.id,x:l.x,z:l.z,n:[+l.nx.toFixed(3),+l.nz.toFixed(3)],ry:+Math.atan2(l.nx,l.nz).toFixed(4),breite:3.8,durch:3.6};delete d.z0;delete d.f;delete d.kante;P.tore.push(d);});
+  for(const s of A.sturm){const l=lage(s.ring,s.kante,s.f!=null?s.f:beiZ(s.ring,s.kante,s.z0)),hb=l.m.dicke/2,q={ring:s.ring,mauer:l.m.id,x:l.x,z:l.z,n:[l.nx,l.nz],hb,oben:l.m.oben,boden:l.rg.boden,breite:6.8,lauf:(l.m.oben-l.rg.boden)*(s.steil||.6)};P.sturm.push(q);
+    if(s.damm){const k=(GX+8.2-q.x)/q.n[0];P.rampen.push({von:[q.x+q.n[0]*k,q.z+q.n[1]*k,YA],nach:[q.x+q.n[0]*(hb+.2),q.z+q.n[1]*(hb+.2),l.rg.boden],breite:8.6,damm:1});}}
+  for(const r of A.rampen||[])P.rampen.push(r);
+  for(const t of A.tuerme)P.tuerme.push(t);
+  for(const b of A.bauten)P.bauten.push({...b,ry:+(b.ry||0).toFixed(4)});
+  P.hoefe=A.hoefe;
+  /* Brücke vom äußersten Tor (oder an fester Stelle) zum Feld */
+  {const G=P.tore[0],n=G.n,bz=G.z+n[1]*G.t/2;P.bruecke=A.bruecke||{von:[+(G.x+n[0]*G.t/2).toFixed(2),G.boden,bz],nach:[GX+6.8,YA,bz+(GX+6.8-G.x-n[0]*G.t/2)*n[1]/(n[0]||1)],breite:4.4,zugbruecke:4.2};}
+  const E=P.bruecke.nach;P.wege.push({id:'aufweg',name:'Weg',breite:3.4,punkte:[[E[0]+34,YA,E[2]-2],[E[0]+14,YA,E[2]+.6],[E[0],YA,E[2]]]});
+  const nsaat=saat*31+7;
+  P.rohhoehe=(x,z)=>{const fe=feld(x,z),n=(fb(x*.09,z*.09,nsaat+13)-.5),W=st01(95,240,Math.hypot(x+4,z));let h=A.boden(x,z,fe,n,nsaat);
+    if(W>0)h=lerp(h,fe,W);
+    if(x>GX+3.5&&Math.abs(z)<=P.sporn(x)-3){const f=lerp(YA,fe,st01(22,75,x-GX))+n*.5*klemm((x-GX-14)/10,0,1);h=Math.max(h,lerp(Math.min(h,f),f,st01(GX+3.5,GX+6.6,x)));}
+    return h;};
+  P.hoehe=(x,z)=>{let h=P.rohhoehe(x,z);
+    for(const r of P.rampen){const[d,t]=strecke(x,z,r.von,r.nach),w=r.breite/2,rd=r.damm?4.5:.9;if(d<w+rd&&t>0&&t<1){let k=d<w?1:1-(d-w)/rd;if(r.damm){k=k*k*(3-2*k);if(h>lerp(r.von[2],r.nach[2],t))continue;}h+=(lerp(r.von[2],r.nach[2],t)-h)*k;}}
+    return h;};
+  /* Treppen auf die Wehrgänge, Laufwege */
+  for(const[rid,kante,f0]of A.treppen){const l=lage(rid,kante,.5),m=l.m,L=l.L,ux=(m.nach[0]-m.von[0])/L,uz=(m.nach[1]-m.von[1])/L,nx=-l.nx,nz=-l.nz,v=m.dicke/2+.62,lauf=Math.min(L*.75,(m.oben-l.rg.boden)*1.35),s0=L*f0,pt=(s,y)=>[+(m.von[0]+ux*s+nx*v).toFixed(2),y,+(m.von[1]+uz*s+nz*v).toFixed(2)];
+    P.treppen.push({id:'treppe_'+m.id,mauer:m.id,von:pt(s0,l.rg.boden),nach:pt(Math.min(L-.5,s0+lauf),m.oben),breite:1.1});}
+  LETZT=P;return P;}
+/* Flachland mit Wassergraben: Hof auf seiner Höhe, Berme, Graben, außen wieder Feld. ringe = [[Umriss, Höhe]] von außen nach innen */
+function wasserBoden(ringe,opt){return(x,z,fe,n,sa)=>{const[aussen,ya]=ringe[0],d=abstand(x,z,aussen);
+  if(d<=0){let h=ya;for(let i=1;i<ringe.length;i++){const q=abstand(x,z,ringe[i][0]);h=lerp(h,ringe[i][1],1-st01(1,3.2,q));}return h;}
+  if(d<opt.berme)return ya-d*.12;const bett=YAW-4.2+n*.6,e=d-opt.berme,innen=Math.max(bett,ya-.4-e*.62),breit=opt.breite+(fb(x*.03,z*.03,sa+41)-.5)*opt.breite*.5*klemm((Math.abs(z)-24)/14,0,1),aus=fe+n*1.4-.2;
+  return e<breit?innen:Math.min(aus,Math.max(innen,bett+(e-breit)*.55));};}
+const YAW=38;
+const ART={};
+/* Englisch-walisische Ringburg nach Beaumaris: zwei Ringe rund 17 m auseinander, innen 10,5 m hoch und 4,7 m dick, außen 5,5 m, Wassergraben */
+ART.ring=({P,R,j,stufe,saat,YA})=>{
+  const YZ=38.6,YK=40.4,voll=stufe===2;
+  const innen=j([[-45,-25],[-21,-27],[5,-24.5],[6,24.5],[-20,26],[-45,24]],.6),aussen=j([[-65,-36],[-52,-46],[-22,-48],[8,-45],[24,-33],[27,0],[25,31],[10,45],[-20,49],[-52,45],[-65,34],[-68,0]],.8);
+  const ringe=[{id:'kern',name:'Innerer Ring',boden:YK,pts:innen,wand:[10.6,4.7,'schild']}];
+  if(voll)ringe.unshift({id:'aussen',name:'Äußerer Ring',boden:YZ,pts:aussen,wand:[5.6,2.2,'mauer']});
+  const GX=voll?36:17,T2z=voll?-6:0;
+  const tore=[{id:'tor2',name:'Inneres Torhaus',ring:'kern',kante:2,z0:T2z,b:17,t:8,boden:YK,hoch:14,dach:'zinnen',zugbruecke:!voll}];
+  if(voll)tore.unshift({id:'tor1',name:'Äußeres Tor',ring:'aussen',kante:5,z0:10,b:9,t:6,boden:YZ,hoch:9.5,dach:'zinnen',zugbruecke:true});
+  const sturm=voll?[{ring:'aussen',kante:4,z0:-11,damm:1,steil:.75},{ring:'kern',kante:2,z0:13,steil:.6}]:[{ring:'kern',kante:2,z0:13,damm:1,steil:.6}];
+  const rampen=voll?[{von:[innen[2][0]+9,T2z,YZ],nach:[innen[2][0]-6,T2z,YK],breite:5}]:[];
+  const tuerme=[{id:'bergfried',name:'Großes Torhaus',form:'torhalle',x:-45,z:0,b:12,t:18,boden:YK,hoehe:+(14.5+R(-.5,.8)).toFixed(1),eingang:4}];
+  const rund=(id,x,z,r,boden,h)=>tuerme.push({id,name:'Turm',form:'rund',x:+x.toFixed(2),z:+z.toFixed(2),r,boden,hoehe:+(h+R(-.3,.5)).toFixed(1),dach:'zinnen'});
+  [0,2,3,5].forEach((i,k)=>rund('it'+k,innen[i][0],innen[i][1],6,YK,14));rund('itn',innen[1][0],innen[1][1]-1,4.6,YK,13);rund('its',innen[4][0],innen[4][1]+1,4.6,YK,13);
+  if(voll)[0,1,2,3,4,6,7,8,9,10].forEach((i,k)=>rund('at'+k,aussen[i][0],aussen[i][1],3.5,YZ,7.4));
+  const bauten=[{id:'halle',name:'Halle',art:'palas',x:-23,z:-18.2,b:19,t:8,ry:0,boden:YK,traufe:7},{id:'kueche',name:'Küche',art:'kemenate',x:-27,z:18.2,b:12,t:7,ry:Math.PI,boden:YK,traufe:5.6},{id:'kapelle',name:'Kapelle',art:'kapelle',x:-11,z:18.6,b:9,t:6,ry:Math.PI,boden:YK,traufe:5.4},{id:'brunnen',name:'Brunnen',art:'brunnen',x:-20,z:-2,b:2.6,t:2.6,boden:YK}];
+  if(voll)bauten.push({id:'stall',name:'Stall',art:'stall',x:-30,z:-39.5,b:16,t:5.5,ry:0,boden:YZ,traufe:3},{id:'schmiede',name:'Schmiede',art:'schmiede',x:-30,z:40,b:6.5,t:5,ry:Math.PI,boden:YZ,traufe:2.8});
+  const hoefe=[{id:'kernhof',name:'Innenhof',ring:'kern',boden:YK,umriss:innen}];if(voll)hoefe.push({id:'zwinger',name:'Zwischenraum',ring:'aussen',boden:YZ,umriss:aussen});
+  const fuehrung=voll?{name:['Zwischenraum','Innenhof'],den:['den Zwischenraum','den Innenhof'],nom:['Der Zwischenraum','Der Innenhof'],post:[[[17,11],[15,-12]],[[-6,-6],[-8,9]]],hinten:[[2,34],[-31,0]],mitte:[[16,2],[-18,0]],warte:[null,[[16,14],[16,-16]]],turm:{n:'Großes Torhaus',kurz:'Torhaus',im:'im großen Torhaus',der:'Das Torhaus',den:'das Torhaus'}}
+    :{name:['Innenhof'],den:['den Innenhof'],nom:['Der Innenhof'],post:[[[-6,0],[-14,8]]],hinten:[[-32,-4]],mitte:[[-18,0]],warte:[null],turm:{n:'Großes Torhaus',kurz:'Torhaus',im:'im großen Torhaus',der:'Das Torhaus',den:'das Torhaus'}};
+  return{GX,ringe,tore,sturm,rampen,tuerme,bauten,hoefe,fuehrung,wasser:YA-1.3,kasten:[-94,GX+13,-80,82],
+    boden:wasserBoden(voll?[[aussen,YZ],[innen,YK]]:[[innen,YK]],{berme:2.5,breite:11.5}),
+    /* Kreuzfeuer: die Türme beiderseits des inneren Torhauses schießen in den Zwischenraum */
+    kniff:voll?{art:'kreuz',hof:0,takt:3.2,tuerme:[[innen[2][0]+1,T2z-14,12],[innen[3][0]+1,T2z+15,12]]}:null,
+    treppen:voll?[['kern',1,.15],['kern',3,.15],['aussen',2,.1],['aussen',7,.1]]:[['kern',1,.15],['kern',3,.15]],
+    farbe:null};};
+
 /* Prüfung: Stehen Bauten und Türme auf ebenem Hof? (Fundamente reichen immer bis unter das Gelände.) */
 function pruefen(P){const aus=[];const pruef=(name,x,z,b,t,ry,boden)=>{let lo=1e9,hi=-1e9;const c=Math.cos(ry||0),s=Math.sin(ry||0);for(let i=0;i<=4;i++)for(let k=0;k<=4;k++){const a=(i/4-.5)*b,q=(k/4-.5)*t,h=P.hoehe(x+c*a+s*q,z-s*a+c*q);lo=Math.min(lo,h);hi=Math.max(hi,h);}aus.push({name,unter:+Math.max(0,boden-lo).toFixed(2),ueber:+Math.max(0,hi-boden).toFixed(2)});};
   for(const g of P.bauten)pruef(g.name,g.x,g.z,g.b,g.t,g.ry,g.boden);for(const t of P.tuerme)pruef(t.name,t.x,t.z,t.b||t.r*2,t.t||t.r*2,0,t.boden);
@@ -145,6 +218,8 @@ function pruefen(P){const aus=[];const pruef=(name,x,z,b,t,ry,boden)=>{let lo=1e
   return aus;}
 
 /* ================= AUSSEHEN ================= */
+/* Steinfarben je Bauweise; schicht = Muster der Wandflächen im Stadtmaterial (2.375 Stampflehm, 2.4375 Backstein), band = dunkle Steinlagen */
+const FARBEN={ring:{stein:[.95,.95,.91],hell:[1.05,1.03,.95],quader:[1.05,1.02,.94],band:[.66,.64,.60],schicht:2.25}};
 let TEX=null;
 function texturen(){if(TEX)return TEX;const mach=(fn,N=256)=>{const D=new Uint8Array(N*N*4);for(let y=0;y<N;y++)for(let x=0;x<N;x++){const c=fn(x/N,y/N);for(let k=0;k<4;k++)D[(y*N+x)*4+k]=klemm(c[k]*255,0,255);}const T=new THREE.DataTexture(D,N,N,THREE.RGBAFormat);T.wrapS=T.wrapT=THREE.RepeatWrapping;T.minFilter=THREE.LinearMipmapLinearFilter;T.magFilter=THREE.LinearFilter;T.generateMipmaps=true;T.anisotropy=8;T.needsUpdate=true;return T;};
   const H=THREE.MathUtils,pv=(u,v,p,q,s)=>{const X=Math.floor(u*p),Y=Math.floor(v*q);let f=u*p-X,g=v*q-Y;f=f*f*(3-2*f);g=g*g*(3-2*g);const m=(a,b)=>ht(((a%p)+p)%p,((b%q)+q)%q,s);return lerp(lerp(m(X,Y),m(X+1,Y),f),lerp(m(X,Y+1),m(X+1,Y+1),f),g);},pf=(u,v,p,q,s,o=4)=>{let r=0,a=.5,k=0;for(let i=0;i<o;i++){r+=a*pv(u,v,p<<i,q<<i,s+i);k+=a;a*=.5;}return r/k;};
@@ -204,17 +279,24 @@ function gelaende(P,G){
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('aM',new THREE.BufferAttribute(a,3));g.setIndex(I);g.computeVertexNormals();
   /* Schlacht: nur Fels, Graben und Höfe tragen das Burgmaterial, der Rest den Boden des Schlachtfelds. So gibt es keinen eckigen Rand. */
   let mt=gelaendeMat();if(P.matFeld){const A=[],F=[];for(let i=0;i<I.length;i+=3){const x=(p[I[i]*3]+p[I[i+1]*3]+p[I[i+2]*3])/3,z=(p[I[i]*3+2]+p[I[i+1]*3+2]+p[I[i+2]*3+2])/3,rn=fb(x*.16,z*.16,77)*9;
-      (Math.min(x-X[0],z-Z[0],Z[nz-1]-z)>3+rn&&x<P.graben.x+5.5+rn*.45?A:F).push(I[i],I[i+1],I[i+2]);}
+      (P.aussen?Math.min(p[I[i]*3+1],p[I[i+1]*3+1],p[I[i+2]*3+1])<P.YA-.35||abstand(x,z,P.aussen)<2.4+rn*.15:Math.min(x-X[0],z-Z[0],Z[nz-1]-z)>3+rn&&x<P.graben.x+5.5+rn*.45)?A.push(I[i],I[i+1],I[i+2]):F.push(I[i],I[i+1],I[i+2]);}
     g.setIndex(A.concat(F));g.addGroup(0,A.length,0);g.addGroup(A.length,F.length,1);mt=[mt,P.matFeld];}
   const m=new THREE.Mesh(g,mt);m.receiveShadow=m.castShadow=true;G.add(m);return m;}
 
 /* ---- Felsblöcke und Geröll an den Hängen ---- */
-function felsen(P,G){const geo=new THREE.IcosahedronGeometry(1,1),q=geo.attributes.position;for(let i=0;i<q.count;i++){const x=q.getX(i),y=q.getY(i),z=q.getZ(i),k=.62+.75*ht(Math.round(x*9),Math.round(y*9)+31*Math.round(z*9),7);q.setXYZ(i,x*k,y*k*.8,z*k);}geo.computeVertexNormals();{const nn=geo.attributes.normal,v=new THREE.Vector3(),a=new THREE.Vector3();for(let i=0;i<q.count;i++){v.fromBufferAttribute(q,i).normalize();a.fromBufferAttribute(nn,i).addScaledVector(v,1.4).normalize();nn.setXYZ(i,a.x,a.y,a.z);}}
+function felsen(P,G){if(P.wasser!=null)return;const geo=new THREE.IcosahedronGeometry(1,1),q=geo.attributes.position;for(let i=0;i<q.count;i++){const x=q.getX(i),y=q.getY(i),z=q.getZ(i),k=.62+.75*ht(Math.round(x*9),Math.round(y*9)+31*Math.round(z*9),7);q.setXYZ(i,x*k,y*k*.8,z*k);}geo.computeVertexNormals();{const nn=geo.attributes.normal,v=new THREE.Vector3(),a=new THREE.Vector3();for(let i=0;i<q.count;i++){v.fromBufferAttribute(q,i).normalize();a.fromBufferAttribute(nn,i).addScaledVector(v,1.4).normalize();nn.setXYZ(i,a.x,a.y,a.z);}}
   const R=zufall(P.saat+400),L=[],M=new THREE.Matrix4(),Q=new THREE.Quaternion(),E=new THREE.Euler();let v=0;
   while(L.length<(P.kasten?200:520)&&v++<9000){const nah=v%4!==0,x=nah?R(-72,P.graben.x+12):R(-110,P.graben.x+90),z=nah?R(-48,50):R(-90,95),h=P.hoehe(x,z),gx=P.hoehe(x+1,z)-h,gz=P.hoehe(x,z+1)-h,st=Math.hypot(gx,gz);
     if(st<.55||h<3||P.kasten&&(x<P.kasten[0]+4||x>P.graben.x+6||z<P.kasten[2]+4||z>P.kasten[3]-4||P.rampen.some(q=>strecke(x,z,q.von,q.nach)[0]<q.breite/2+2)))continue;if(P.hoefe.some(H=>abstand(x,z,H.umriss)<1.6))continue;if(P.wege[0].punkte.some((a,i,A)=>i&&strecke(x,z,[A[i-1][0],A[i-1][2]],[a[0],a[2]])[0]<4))continue;if(Math.abs(z-P.bruecke.von[2])<3.5&&Math.abs(x-P.graben.x)<9)continue;
     const s=R(.35,1)*R(.6,2.4);E.set(R(-.4,.4),R(0,6.3),R(-.4,.4));M.compose(new THREE.Vector3(x,h-s*.25,z),Q.setFromEuler(E),new THREE.Vector3(s,s*R(.7,1.5),s*R(.7,1.3)));L.push(M.clone());}
   const m=new THREE.InstancedMesh(geo,gelaendeMat(),L.length);L.forEach((x,i)=>m.setMatrixAt(i,x));m.castShadow=m.receiveShadow=true;m.frustumCulled=false;G.add(m);}
+
+/* ---- Wasser: eine dunkle, leicht gekräuselte Fläche auf Grabenhöhe (nur Flachland-Burgen) ---- */
+function wasser(P,G){if(P.wasser==null)return;const N=128,D=new Uint8Array(N*N*4),H=(x,y)=>fb(((x+N)%N)/N*8,((y+N)%N)/N*8,401,3);
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const dx=(H(x+1,y)-H(x-1,y))*5,dy=(H(x,y+1)-H(x,y-1))*5,l=Math.hypot(dx,dy,1),o=(y*N+x)*4;D[o]=127.5-dx/l*127;D[o+1]=127.5-dy/l*127;D[o+2]=127.5+127/l;D[o+3]=255;}
+  const T=new THREE.DataTexture(D,N,N,THREE.RGBAFormat);T.wrapS=T.wrapT=THREE.RepeatWrapping;T.minFilter=THREE.LinearMipmapLinearFilter;T.magFilter=THREE.LinearFilter;T.generateMipmaps=true;T.needsUpdate=true;
+  const K=P.kasten,x0=K[0]+2,x1=P.graben.x+9,z0=K[2]+2,z1=K[3]-2,geo=new THREE.PlaneGeometry(x1-x0,z1-z0);geo.rotateX(-Math.PI/2);const u=geo.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,u.getX(i)*(x1-x0)/11,u.getY(i)*(z1-z0)/11);
+  const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:new THREE.Color('#4a5e54').convertSRGBToLinear(),roughness:.12,metalness:.18,normalMap:T,normalScale:new THREE.Vector2(.35,.35)}));m.position.set((x0+x1)/2,P.wasser,(z0+z1)/2);m.receiveShadow=true;G.add(m);return m;}
 
 /* ---- Bäume und Büsche ---- */
 let LAUB=null;
@@ -238,7 +320,7 @@ function wald(P,G){const R=zufall(P.saat+90),L=[[],[],[],[]],bt=P.wege[0].punkte
   const frei=(x,z)=>{if(P.hoefe.some(H=>abstand(x,z,H.umriss)<3))return false;if(bt.some((a,i)=>i&&strecke(x,z,[bt[i-1][0],bt[i-1][2]],[a[0],a[2]])[0]<3.6))return false;if(Math.abs(x-P.graben.x)<9&&Math.abs(z)<32)return false;return true;};
   const vorn=(x,z)=>P.sturm.some(q=>Math.hypot(x-q.x-q.n[0]*4,z-q.z-q.n[1]*4)<7.5)||P.tore.some(t=>Math.hypot(x-t.x-t.n[0]*5,z-t.z-t.n[1]*5)<6)||P.rampen.some(q=>q.damm&&strecke(x,z,q.von,q.nach)[0]<q.breite/2+2);const KA=P.kasten,N1=KA?260:2700,N2=KA?120:320;let n=0,v=0;while(n<N1&&v++<60000){const nah=KA||R()<.68,x=nah?R(-130,P.graben.x+130):R(-260,300),z=nah?R(-110,125):R(-220,230);
     const feld=x>P.graben.x+8&&x<P.graben.x+55&&Math.abs(z)<19;const h=P.hoehe(x,z);
-    const dichte=fb(x*.028,z*.028,P.saat+17);if(dichte<(h<6?.56:.40))continue;if(feld||!frei(x,z)||KA&&(vorn(x,z)||x>P.graben.x-8||x<KA[0]+3||z<KA[2]+3||z>KA[3]-3||R()<.75*klemm(1-(Math.min(x-KA[0],z-KA[2],KA[3]-z)-3)/14,0,1)))continue;
+    if(P.wasser!=null&&(h<P.wasser+.5||abstand(x,z,P.aussen)<24))continue;const dichte=fb(x*.028,z*.028,P.saat+17);if(dichte<(h<6?.56:.40))continue;if(feld||!frei(x,z)||KA&&(vorn(x,z)||x>P.graben.x-8||x<KA[0]+3||z<KA[2]+3||z>KA[3]-3||R()<.75*klemm(1-(Math.min(x-KA[0],z-KA[2],KA[3]-z)-3)/14,0,1)))continue;
     const st=Math.hypot(P.hoehe(x+1,z)-h,P.hoehe(x,z+1)-h);if(st>1.5)continue;
     let H=R(6,12);let art=fb(x*.015,z*.015,P.saat+29)>.56?2:R()<.4?1:0;
     const d=Math.max(Math.abs(x+8)-55,Math.abs(z)-30,0);if(d<34&&x<P.graben.x+10)H=Math.min(H,Math.max(2,34+d*.3-h));
@@ -256,7 +338,7 @@ function wald(P,G){const R=zufall(P.saat+90),L=[[],[],[],[]],bt=P.wege[0].punkte
 /* ================= BAUWERKE (mit den HAUS-Bauteilen) ================= */
 function burgbau(P,G,opt){
   const W=HAUS.werk,{q4,kasten,balken,rohr,wo,rein,kugel,lin,mal}=W,R=zufall(P.saat+7),hz=P.hoehe;
-  const STEIN=[.77,.74,.66],HELL=[.95,.91,.80],QUADER=[1.02,.97,.85],PUTZ=lin('#d9cfb8'),HOLZ=lin('#7d6247'),ALT=lin('#6a5a48'),SCHIEFER=[.48,.72,1.02],ZIEGEL=[.90,.80,.74],ALTZIEGEL=[.66,.66,.64],BRAUN=[.76,.64,.56],STROH=[.95,.90,.78];
+  const F_=(P.art&&FARBEN[P.art])||{},STEIN=F_.stein||[.77,.74,.66],HELL=F_.hell||[.95,.91,.80],QUADER=F_.quader||[1.02,.97,.85],PUTZ=lin('#d9cfb8'),HOLZ=lin('#7d6247'),ALT=lin('#6a5a48'),SCHIEFER=[.48,.72,1.02],ZIEGEL=[.90,.80,.74],ALTZIEGEL=[.66,.66,.64],BRAUN=[.76,.64,.56],STROH=[.95,.90,.78];
   const meshes=[];
   /* Flickwerk auf Ziegel (Schicht 3) und Stroh (9): Felder aus alten, bemoosten und neu gedeckten Stücken */
   const wetter=g=>{const p=g.attributes.position,u=g.attributes.aU,c=g.attributes.color,A=c.array;for(let i=0;i<p.count;i+=6){const L=u.getZ(i);if(L!==3&&L!==9)continue;const x=(p.getX(i)+p.getX(i+2))/2,y=(p.getY(i)+p.getY(i+2))/2,z=(p.getZ(i)+p.getZ(i+2))/2,
@@ -266,19 +348,19 @@ function burgbau(P,G,opt){
       else if(gross<.44){f=[f[0]*.86,f[1]*.98,f[2]*1.08];}/* vergraut */
       if(zz>.93)f=[f[0]*1.35,f[1]*1.22,f[2]*1.05];else if(zz<.07)f=[f[0]*.66,f[1]*.66,f[2]*.7];/* ausgebessert */
       for(let v=0;v<6;v++)for(let k=0;k<3;k++){const o=(i+v)*4+k;A[o]=Math.min(255,A[o]*Math.sqrt(f[k]));}}};
-  const gruppe=(saat,fn)=>{W.start(saat,0);fn();const m=W.netz();wetter(m.geometry);m.castShadow=m.receiveShadow=true;G.add(m);meshes.push(m);return m;};
+  const gruppe=(saat,fn)=>{W.start(saat,0);fn();const m=W.netz();wetter(m.geometry);if(F_.schicht){const u=m.geometry.attributes.aU,A=u.array;for(let i=2;i<A.length;i+=3)if(A[i]===2)A[i]=F_.schicht;}m.castShadow=m.receiveShadow=true;G.add(m);meshes.push(m);return m;};
   const kreuz=(a,b,d)=>[(b[1]-a[1])*(d[2]-a[2])-(b[2]-a[2])*(d[1]-a[1]),(b[2]-a[2])*(d[0]-a[0])-(b[0]-a[0])*(d[2]-a[2]),(b[0]-a[0])*(d[1]-a[1])-(b[1]-a[1])*(d[0]-a[0])];
   /* Viereck, dessen Vorderseite in Richtung n zeigt; uv je Ecke */
   const viereck=(m,p,uv,n,col,ao)=>{const k=kreuz(p[0],p[1],p[3]);let k2=k;if(!(k[0]||k[1]||k[2]))k2=kreuz(p[1],p[2],p[0]);if(k2[0]*n[0]+k2[1]*n[1]+k2[2]*n[2]<0){p=[p[1],p[0],p[3],p[2]];uv=[uv[1],uv[0],uv[3],uv[2]];ao=ao&&[ao[1],ao[0],ao[3],ao[2]];}q4(m,p[0],p[1],p[2],p[3],uv,col,ao);};
   const flaeche=(m,p,n,col,ao,dreh)=>{const s=W.MASS[m],ax=Math.abs(n[0]),ay=Math.abs(n[1]),az=Math.abs(n[2]);const uv=p.map(q=>ay>.75?[q[0]/s,q[2]/s]:dreh?[dreh(q),q[1]/s]:ax>az?[q[2]/s,q[1]/s]:[q[0]/s,q[1]/s]);viereck(m,p,uv,n,col,ao);};
   const flick=(x,y,z)=>(.93+.14*ht(Math.floor(y/2.4),Math.floor((x-z)*.045),91))*(.82+.38*W.fb((x+z*.7)*.011+.3,y*.013,31,31,77,4)+(W.fb((x-z)*.07,y*.05,41,41,5,3)-.5)*.22);
   /* Mauerwerk zwischen zwei Grundrisspunkten: unten dem Gelände folgend, mit Anlauf, fleckig */
-  function steinflaeche(a,b,ya0,yb0,ya1,yb1,n,u0,anlauf=0,col=STEIN){const L=Math.hypot(b[0]-a[0],b[1]-a[1]),H=Math.max(ya1-ya0,yb1-yb0);if(H<.02)return;const K=Math.max(1,Math.ceil(H/2.4)),s=1/2.1,va=typeof anlauf==='number'?[n[0]*anlauf,n[1]*anlauf,n[0]*anlauf,n[1]*anlauf]:anlauf;
+  function steinflaeche(a,b,ya0,yb0,ya1,yb1,n,u0,anlauf=0,col=STEIN){const L=Math.hypot(b[0]-a[0],b[1]-a[1]),H=Math.max(ya1-ya0,yb1-yb0);if(H<.02)return;const K=Math.max(1,Math.ceil(H/(F_.band?1.1:2.4))),s=1/2.1,va=typeof anlauf==='number'?[n[0]*anlauf,n[1]*anlauf,n[0]*anlauf,n[1]*anlauf]:anlauf;
     for(let k=0;k<K;k++){const t0=k/K,t1=(k+1)/K,P1=(p,y0,y1,t,o)=>{const f=(1-t)*(1-t);return[p[0]+va[o]*f,lerp(y0,y1,t),p[1]+va[o+1]*f];},A=P1(a,ya0,ya1,t0,0),B=P1(b,yb0,yb1,t0,2),C=P1(b,yb0,yb1,t1,2),D=P1(a,ya0,ya1,t1,0),p=[A,B,C,D];
       const ao=p.map((q,i)=>{const boden=i<2?t0:t1;return flick(q[0],q[1],q[2])*(boden<.01?.72:1);});
       const moos=k===0&&H>3&&anlauf!==0;/* Moos nur am Mauerfuß *//* Bild leicht verzogen, damit sich das Muster nicht sichtbar wiederholt */
       const wz=(q,u)=>[(u+(W.fb(q[0]*.21+q[2]*.17+40,q[1]*.19,31,31,61,2)-.5)*1.0)*s,(q[1]+(W.fb(q[0]*.16-q[2]*.2+40,q[1]*.23,31,31,67,2)-.5)*.7)*s];
-      viereck('stein',p,[wz(A,u0),wz(B,u0+L),wz(C,u0+L),wz(D,u0)],[n[0],0,n[1]],moos?[col[0]*.88,col[1]*.95,col[2]*.82]:col,ao);}}
+      const bd=F_.band&&Math.floor((A[1]+D[1])/2/1.1)%4===0?F_.band:col;viereck('stein',p,[wz(A,u0),wz(B,u0+L),wz(C,u0+L),wz(D,u0)],[n[0],0,n[1]],moos?[bd[0]*.88,bd[1]*.95,bd[2]*.82]:bd,ao);}}
   const decke=(p,col=STEIN,m='stein')=>flaeche(m,p,[0,1,0],col);
   /* Zinne 0,9 breit; mit Scharte: Spalt von 9 cm, außen abgefast */
   function zinne(mit,c){if(!mit){kasten('stein',-.45,0,-.5,.45,.86,0,c,'u');return;}for(const s of[-1,1]){const A=s*.45,I=s*.045,F=s*.13,x0=Math.min(A,F),x1=Math.max(A,F);kasten('stein',x0,0,-.5,x1,.86,0,c,'u');kasten('stein',Math.min(F,I),0,-.5,Math.max(F,I),.86,-.14,mal(c,.62),'u');kasten('stein',Math.min(F,I),0,-.14,Math.max(F,I),.16,0,c,'u');kasten('stein',Math.min(F,I),.72,-.14,Math.max(F,I),.86,0,c,'u');}}
@@ -399,7 +481,7 @@ function burgbau(P,G,opt){
     lauf(x0-2.5,z+3.4,z-3.6,0,H/2);podest(x0-2.55,x0,z-5.1,z-3.6,H/2);lauf(x0-1.3,z-3.6,z+3.4,H/2,H);podest(x0-1.6,x0,z+3.4,z+5.2,H);
     for(const zz of[z-.1])for(const px of[x0-2.5,x0-1.4])kasten('holz',px-.08,y-.3,zz-.08,px+.08,y+H*.25+(px>x0-2?H*.5:0),zz+.08,HOLZ);
     balken3([x0-1.6,y+H+2.5,z+3.3],[x0,y+H+3.1,z+3.3],.12,HOLZ);balken3([x0-1.6,y+H+2.5,z+5.2],[x0,y+H+3.1,z+5.2],.12,HOLZ);for(const pz of[z+3.4,z+5.15])balken3([x0-1.55,y+H,pz],[x0-1.55,y+H+2.5,pz],.11,HOLZ);dachfeld([x0,y+H+3.2,z+3.15],[x0,y+H+3.2,z+5.4],[x0-1.85,y+H+2.5,z+5.4],[x0-1.85,y+H+2.5,z+3.15],ZIEGEL,3);}
-  function rundturm(t){const N=13,y1=t.boden+t.hoehe,rad=i=>t.r*(.95+.1*ht(i%N,Math.round(t.x),12)),pt=(i,k=1)=>{const a=i/N*6.2832;return[t.x+Math.sin(a)*rad(i)*k,t.z+Math.cos(a)*rad(i)*k];};
+  function rundturm(t){const N=t.ecken||13,y1=t.boden+t.hoehe,rad=i=>t.r*(.95+.1*ht(i%N,Math.round(t.x),12)),pt=(i,k=1)=>{const a=i/N*6.2832;return[t.x+Math.sin(a)*rad(i)*k,t.z+Math.cos(a)*rad(i)*k];};
     const fuss=i=>{const p=pt(i,1.1);return Math.min(hz(p[0],p[1]),t.boden)-.8;};
     for(let i=0;i<N;i++){const a=pt(i),b=pt(i+1),am=(i+.5)/N*6.2832,n=[Math.sin(am),Math.cos(am)],L=Math.hypot(b[0]-a[0],b[1]-a[1]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2];
       const ry=Math.atan2(n[0],n[1]),mit=i%3===1&&!drin(m[0]+n[0],m[1]+n[1],P.hoefe[0].umriss),ys=t.boden+t.hoehe*.3;
@@ -414,6 +496,15 @@ function burgbau(P,G,opt){
       if(t.dach==='kegel'){const S=[t.x,y1+1.1+t.r*1.75,t.z],p=pt(i,1.13),q=pt(i+1,1.13),ym=y1+1.05,v=pt(i,.82),w=pt(i+1,.82),h=ym+t.r*.45;
         dachfeld([v[0],h,v[1]],[w[0],h,w[1]],[q[0],ym,q[1]],[p[0],ym,p[1]],SCHIEFER,i*1.3);dachfeld(S,S,[w[0],h,w[1]],[v[0],h,v[1]],SCHIEFER,i*1.3);}}
     if(t.dach==='kegel'){kasten('glas',t.x-.04,y1+1+t.r*1.75,t.z-.04,t.x+.04,y1+2.4+t.r*1.75,t.z+.04,[2,1.9,1.6]);kugel('putz',t.x,y1+1.5+t.r*1.75,t.z,.18,lin('#8a7440'));}}
+  /* Großes Torhaus als letzte Zuflucht (Ringburg): breiter Saalbau, zwei halbrunde Türme zum Hof */
+  function torhalle(t){const b=t.b,d=t.t,h=t.hoehe;let lo=t.boden;for(const a of[-1,0,1])for(const c of[-1,0,1])lo=Math.min(lo,hz(t.x+a*b/2,t.z+c*d/2));
+    wo(t.x,t.boden,t.z,0,()=>{const u=lo-t.boden-.8;seiten(b,d,(i,w)=>{const oe=[];if(i===1){oe.push({x:w/2-1.1,y:.1,b:2.2,h:3.4,art:'tuer',tief:.9});for(const x of[2.2,5.2,w-5.9,w-2.9])oe.push({x,y:5.2,b:.7,h:2.2,art:'fen'},{x,y:h-3.6,b:.7,h:1.7,art:'fen'});}
+          else{for(let x=2;x<w-2;x+=3.4)oe.push(SCHARTE(x,4.5,1.2),{x,y:h-3.6,b:.65,h:1.4,art:'fen'});}
+          wand(w,h,oe,'stein',STEIN,0);q4('stein',[-.4,u,.4],[w+.4,u,.4],[w,0,0],[0,0,0],W.UV('stein',w,-u),mal(STEIN,.82));kasten('stein',-.05,4.3,-.02,w+.05,4.55,.1,QUADER,'h');});
+      quader(b,d,0,h-.3);kasten('holz',-b/2+.4,h-.08,-d/2+.4,b/2-.4,h,d/2-.4,ALT,'u');zinnenkranz(b+.1,d+.1,h);});
+    for(const s of[-1,1])rundturm({x:t.x+b/2-.6,z:t.z+s*d*.36,r:2.9,boden:t.boden,hoehe:h+2.6,dach:'zinnen'});}
+  /* Wassergräben und Uferbefestigung der weiteren Bauweisen */
+  function rand_(){}
   /* ---- Torhäuser ---- */
   function torhaus(g){const b=g.b,t=g.t,w=g.breite,h=g.durch,H=g.hoch,r=w/2,ym=h-r;let lo=g.boden;for(const a of[-1,0,1])for(const c of[-1,0,1]){const p=welt({x:g.x,z:g.z,ry:g.ry},a*b/2,c*t/2);lo=Math.min(lo,hz(p[0],p[1]));}
     wo(g.x,g.boden,g.z,g.ry,()=>{const u=lo-g.boden-.8,x0=b/2-r,aussen=i=>i===0||i===2;
@@ -421,7 +512,7 @@ function burgbau(P,G,opt){
         if(aussen(i)){q4('stein',[sw-x0,u,.3],[sw+.3,u,.3],[sw,0,0],[sw-x0,0,0],W.UV('stein',x0,-u),mal(STEIN,.8));
           wand(sw,H,[{x:x0,y:0,b:w,h,art:'gang',tief:.001},SCHARTE((x0*.45)+.11,H*.62,1.1),SCHARTE((sw-x0*.45-.2)+.11,H*.62,1.1),{x:sw/2-.4,y:H-2.5,b:.8,h:1.1,art:'fen'}].filter(o=>o.art!=='gang'),'stein',STEIN);}
         else wand(sw,H,[SCHARTE((sw/2-.1)+.11,H*.55,1.1),{x:sw/2-.35,y:H-2.4,b:.7,h:1,art:'fen'}],'stein',STEIN);});
-      quader(b,t,0,H-.3);kasten('stein',-b/2-.16,H-.22,-t/2-.16,b/2+.16,H+.05,t/2+.16,QUADER);walm(0,H+.05,0,b,t,Math.min(b,t)*.62,g.id==='tor3'?SCHIEFER:g.id==='tor2'?ALTZIEGEL:ZIEGEL);
+      quader(b,t,0,H-.3);kasten('stein',-b/2-.16,H-.22,-t/2-.16,b/2+.16,H+.05,t/2+.16,QUADER);if(g.dach==='zinnen')zinnenkranz(b+.1,t+.1,H+.05);else walm(0,H+.05,0,b,t,Math.min(b,t)*.62,g.id==='tor3'?SCHIEFER:g.id==='tor2'?ALTZIEGEL:ZIEGEL);
       /* Fundament unter der Durchfahrt und Boden */
       for(const s of[-1,1])q4('stein',[-s*r,u,s*t/2],[s*r,u,s*t/2],[s*r,.02,s*t/2],[-s*r,.02,s*t/2],W.UV('stein',w,-u),mal(STEIN,.85));
       decke([[-r,.03,-t/2],[r,.03,-t/2],[r,.03,t/2],[-r,.03,t/2]],[.75,.70,.62],'pflaster');
@@ -444,7 +535,7 @@ function burgbau(P,G,opt){
     /* Wappen */
     kasten('stein',-.5,h+.5,t/2,.5,h+1.55,t/2+.08,HELL);kasten('putz',-.34,h+.82,t/2+.08,.34,h+1.42,t/2+.11,lin('#7c2a22'));kasten('putz',-.18,h+.64,t/2+.08,.18,h+.82,t/2+.11,lin('#7c2a22'));kasten('putz',-.07,h+.72,t/2+.11,.07,h+1.38,t/2+.13,lin('#c6a24e'));}
   /* ---- Brücke und Zugbrücke über den Halsgraben ---- */
-  function bruecke(){const br=P.bruecke,a=br.von,b=br.nach,L=Math.hypot(b[0]-a[0],b[2]-a[2]),g=P.stufe===2?P.tore[0]:P.tore[P.tore.length-1];
+  function bruecke(){const br=P.bruecke,a=br.von,b=br.nach,L=Math.hypot(b[0]-a[0],b[2]-a[2]),g=P.art||P.stufe===2?P.tore[0]:P.tore[P.tore.length-1];
     wo(a[0],a[1],a[2],Math.atan2(b[0]-a[0],b[2]-a[2]),()=>{});
     const ux=(b[0]-a[0])/L,uz=(b[2]-a[2])/L,at=(s,q,y)=>[a[0]+ux*s-uz*q,(lerp(a[1],b[1],s/L))+y,a[2]+uz*s+ux*q],B=br.breite/2;
     for(let s=.15;s<L+.4;s+=.27){const c=mal(ALT,W.zw(.8,1.3));balken3(at(s,-B,-.05),at(s,B,-.05+R(-.012,.012)),.1,c);if(s<br.zugbruecke){balken3(at(s+.12,-B,-.04),at(s+.12,B,-.04),.09,c);}else balken3(at(s+.13,-B,-.05),at(s+.13,B,-.05),.1,c);}
@@ -454,7 +545,7 @@ function burgbau(P,G,opt){
     for(const s of[br.zugbruecke+.4,L-2.8]){for(const q of[-B+.25,B-.25]){const p=at(s,q,0),f=hz(p[0],p[2]);kasten('stein',p[0]-.45,f-.6,p[2]-.45,p[0]+.45,f+1.1,p[2]+.45,mal(STEIN,.85));balken3([p[0],f+1,p[2]],[p[0],p[1]-.35,p[2]],.34,HOLZ);}
       const f=hz(at(s,0,0)[0],at(s,0,0)[2]),y=lerp(f+1,a[1],.55)-a[1];balken3(at(s,-B+.25,y),at(s,B-.25,-.5),.16,HOLZ);balken3(at(s,B-.25,y),at(s,-B+.25,-.5),.16,HOLZ);}
     /* Schwungruten und Ketten */
-    for(const q of[-1.15,1.15]){const k=at(br.zugbruecke,q,.05),dr=at(-.1,q,g.durch+1.3),sp=at(br.zugbruecke*.95,q,g.durch+1.3);balken3(at(-1.6,q,g.durch+.95),sp,.24,HOLZ);
+    if(br.zugbruecke)for(const q of[-1.15,1.15]){const k=at(br.zugbruecke,q,.05),dr=at(-.1,q,g.durch+1.3),sp=at(br.zugbruecke*.95,q,g.durch+1.3);balken3(at(-1.6,q,g.durch+.95),sp,.24,HOLZ);
       for(let i=0;i<14;i++){const p=(n)=>[lerp(sp[0],k[0],n),lerp(sp[1],k[1],n),lerp(sp[2],k[2],n)];balken3(p(i/14),p((i+.82)/14),i%2?.05:.085,[1.6,1.5,1.4],'glas');}}
     /* Holzstützmauer am Ende */
     const e=at(L+.2,0,0),f=hz(e[0],e[2]);kasten('stein',e[0]-.6,Math.min(f,e[1])-2.5,e[2]-B-.3,e[0]+.5,e[1]-.12,e[2]+B+.3,mal(STEIN,.9));}
@@ -552,22 +643,22 @@ function burgbau(P,G,opt){
 
   /* ================= Zusammenbau in wenigen Netzen ================= */
   P.ringe.forEach((rg,ri)=>gruppe(100+ri,()=>{const M=rg.mauern;M.forEach((m,i)=>{const vor=M.find(q=>q!==m&&q.nach[0]===m.von[0]&&q.nach[1]===m.von[1]),nach=M.find(q=>q!==m&&q.von[0]===m.nach[0]&&q.von[1]===m.nach[1]);mauer(rg,m,vor,nach);});for(const t of P.treppen)if(t.mauer.startsWith(rg.id+'_'))treppe(t);}));
-  gruppe(200,()=>{for(const t of P.tuerme)if(t.id!=='bergfried')(t.form==='rund'?rundturm:eckturm)(t);});
-  gruppe(210,()=>eckturm(P.tuerme[0]));
+  gruppe(200,()=>{for(const t of P.tuerme)if(t.id!=='bergfried')(t.form==='rund'?rundturm:eckturm)(t);if(P.art)rand_();});
+  gruppe(210,()=>(P.tuerme[0].form==='torhalle'?torhalle:eckturm)(P.tuerme[0]));
   gruppe(220,()=>{for(const g of P.tore)torhaus(g);bruecke();rampenmauern();});
   P.bauten.forEach((g,i)=>gruppe(300+i,()=>wo(g.x,g.boden,g.z,g.ry,()=>BAU[g.art](g))));
   /* Die Bauten zu zwei Netzen verschmelzen spart Zeichenaufrufe */
   const bn=meshes.splice(meshes.length-P.bauten.length),zus=new THREE.BufferGeometry();for(const a of['position','normal','aU','color']){const L=bn.map(m=>m.geometry.attributes[a]),n=L.reduce((s,q)=>s+q.array.length,0),A=new L[0].array.constructor(n);let o=0;for(const q of L){A.set(q.array,o);o+=q.array.length;}zus.setAttribute(a,new THREE.BufferAttribute(A,L[0].itemSize,L[0].normalized));}
   for(const m of bn){G.remove(m);m.geometry.dispose();}const bm=new THREE.Mesh(zus,W.mat);bm.castShadow=bm.receiveShadow=true;G.add(bm);
   /* Kleinteile in den Höfen */
-  if(!opt.schlacht)gruppe(400,()=>{const Y=(x,z,f)=>wo(x,hz(x,z),z,0,f);
+  if(!opt.schlacht&&!P.art)gruppe(400,()=>{const Y=(x,z,f)=>wo(x,hz(x,z),z,0,f);
     if(P.stufe===2){Y(20.5,-2.5,()=>{W.korb(0,0,lin('#7f8a3c'),0,.9);});Y(8,4,()=>W.karren(0,0,.5,.2));Y(23,6,()=>{W.kiste(0,0,.7,.55,.3);W.kiste(.1,.05,.55,.45,.8,.55);W.fass(1,.2);W.fass(1.6,-.3,.9);W.sack(-.8,.3);W.sack(-1,-.2,.6,1);});Y(30,-7,()=>W.scheite(0,0,2.6,1.1,-.35));Y(1,-10,()=>{W.fass(0,0);W.fass(.7,.15,.9);});
       for(const[x,z,a]of[[12,-6,1],[13,-5,3],[10,-8,5],[14,3,2],[2,4,4],[19,8,0]])Y(x,z,()=>W.huhn(0,0,a,lin(a%2?'#6b452c':'#c4b79c')));}
     Y(-37,-9,()=>{W.fass(0,0);W.fass(.75,.1);W.kiste(1.6,0,.6,.5,.2);});Y(-23,-9,()=>{W.kiste(0,0,.8,.5,0);W.sack(1,0);W.sack(.8,.5,.6,1);});Y(-38,14,()=>W.scheite(0,0,2.2,1,1.4));Y(-27,3,()=>W.huhn(0,0,2,lin('#8a4a26')));Y(-10,13,()=>{W.fass(0,0);W.fass(0,.8,.9);W.kiste(.1,-1,.6,.5,.4);});
     for(const t of P.tore){const n=t.n,q=[t.x+n[0]*(t.t/2+.6)-n[1]*(t.breite/2+.9),t.z+n[1]*(t.t/2+.6)+n[0]*(t.breite/2+.9)];if(t.id!=='tor1'&&!t.zugbruecke)Y(q[0],q[1],()=>W.fass(0,0,.8));}
     });gruppe(401,()=>{/* Fahne auf dem Bergfried */
     const bf=P.tuerme[0],fahne=(x,y,z,l)=>{kasten('holz',x-.06,y,z-.06,x+.06,y+l,z+.06,ALT);const N=8;for(let i=0;i<N;i++){const p=k=>[x+k/N*2.3,y+l-.05-k/N*.25,z+Math.sin(k*1.1)*.16*k/N],a=p(i),b=p(i+1);q4('stoff',[a[0],a[1]-1.1,a[2]],[b[0],b[1]-1.1,b[2]],[b[0],b[1],b[2]],[a[0],a[1],a[2]],[[i*.2,0],[i*.2+.2,0],[i*.2+.2,.9],[i*.2,.9]],lin(i<3?'#c6a24e':'#7c2a22'));}};
-    fahne(bf.x,bf.boden+bf.hoehe+2.5+6.8,bf.z,3.2);});
+    fahne(bf.x,bf.boden+bf.hoehe+(P.art?0:2.5+6.8),bf.z,P.art?5:3.2);});
   if(opt.schlacht){const Sg=opt.schlacht;Sg.zu=P.tore.map((g,i)=>gruppe(410+i,()=>wo(g.x,g.boden,g.z,g.ry,()=>{fluegel(g,0);for(const y of[1.1,2.1])kasten('holz',-g.breite/2+.1,y,g.t/2-1.35,g.breite/2-.1,y+.2,g.t/2-1.2,mal(HOLZ,.7));})));
     Sg.auf=P.tore.map((g,i)=>{const m=gruppe(420+i,()=>wo(g.x,g.boden,g.z,g.ry,()=>{fluegel(g,1.35);for(let k=0;k<5;k++)rein(new THREE.Matrix4().makeRotationY(R(0,3)).setPosition(R(-1.2,1.2),.06,R(-g.t/2,g.t/2-1)),()=>kasten('holz',-.7,0,-.12,.7,.07,.12,mal(ALT,.8)));}));m.visible=false;return m;});
     /* Leitern an den Sturmstellen: je drei, oben an der Brustwehr angelehnt */
@@ -577,7 +668,7 @@ function burgbau(P,G,opt){
       for(let i=0;i<N;i++){const y=q.oben-(i+1)*H/N,d=d0+(i+.5)*q.lauf/N,a=at(d,-w,y-.05),b=at(d,w,y-.05);wo((a[0]+b[0])/2,a[1],(a[2]+b[2])/2,Math.atan2(n[0],n[1]),()=>kasten('holz',-w,-.03,-q.lauf/N*.62,w,.05,q.lauf/N*.62,mal(ALT,W.zw(1.0,1.35))));}
       for(const l of[-w,0,w]){balken3(at(d0-.2,l,q.oben-.35),at(d0+q.lauf,l,q.boden-.1),.24,HOLZ);for(const t of[.05,.4,.72])balken3(at(d0+q.lauf*t,l,q.boden-.3),at(d0+q.lauf*t,l,q.oben-H*t-.3),.2,HOLZ);}
       for(const l of[-w,w]){balken3(at(d0,l,q.oben+.85),at(d0+q.lauf,l,q.boden+.9),.1,HOLZ);for(const t of[0,.33,.66,1])balken3(at(d0+q.lauf*t,l,q.oben-H*t-.2),at(d0+q.lauf*t,l,q.oben-H*t+.95),.1,HOLZ);}}});}
-  const figuren=opt.schlacht?new THREE.Group():gruppe(500,()=>{const bf=P.tuerme[0],g3=P.tore.find(t=>t.id==='tor3');mensch(bf.x-8.2,bf.z+4.8,1.9);mensch(-37.3,4.2,1.2);mensch(g3.x-g3.n[0]*5,g3.z-g3.n[1]*5+.8,1.4);mensch(bf.x-5.7,bf.z+4.1,-1.57,bf.boden+bf.eingang);
+  const figuren=opt.schlacht||P.art?new THREE.Group():gruppe(500,()=>{const bf=P.tuerme[0],g3=P.tore.find(t=>t.id==='tor3');mensch(bf.x-8.2,bf.z+4.8,1.9);mensch(-37.3,4.2,1.2);mensch(g3.x-g3.n[0]*5,g3.z-g3.n[1]*5+.8,1.4);mensch(bf.x-5.7,bf.z+4.1,-1.57,bf.boden+bf.eingang);
     if(P.stufe===2){mensch(19,1.5,-.6);mensch(10,-10.8,.4);mensch(25,-8.4,2.8);mensch(3,7.6,.2);const t2=P.tore[1];mensch(t2.x+t2.n[0]*5.5,t2.z+t2.n[1]*5.5+1,.9);mensch(P.tore[0].x-5,-1,1.6);}
     const br=P.bruecke;mensch((br.von[0]+br.nach[0])/2+2,br.von[2]+.6,-1.4,br.von[1]+.02);});
   figuren.visible=opt.figuren!==false;
@@ -585,7 +676,7 @@ function burgbau(P,G,opt){
 
 /* Alles in eine Gruppe; weg() gibt den Speicher frei */
 function bauen(szene,P,opt={}){const G=new THREE.Group();szene.add(G);const t0=performance.now(),Z={};const z=(k,f)=>{const a=performance.now(),r=f();Z[k]=Math.round(performance.now()-a);return r;};
-  z('material',()=>HAUS.werk.mat);z('gelaende',()=>gelaende(P,G));z('felsen',()=>felsen(P,G));z('wald',()=>wald(P,G));const b=z('burg',()=>burgbau(P,G,opt));
+  z('material',()=>HAUS.werk.mat);z('gelaende',()=>gelaende(P,G));z('felsen',()=>felsen(P,G));z('wasser',()=>wasser(P,G));z('wald',()=>wald(P,G));const b=z('burg',()=>burgbau(P,G,opt));
   let D=0;G.traverse(m=>{if(m.isMesh){const g=m.geometry,n=(g.index?g.index.count:g.attributes.position.count)/3;D+=n*(m.isInstancedMesh?m.count:1);}});
   return{gruppe:G,figuren:b.figuren,dreiecke:D,zeiten:Z,ms:Math.round(performance.now()-t0),weg(){szene.remove(G);G.traverse(m=>{if(m.isMesh)m.geometry.dispose();});}};}
 
