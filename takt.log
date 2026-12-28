@@ -1,0 +1,6 @@
+PASS Takt, Antwort erfüllen: höchstens eine Entscheidung je 10 Runden, Personen und Ketten zusammen  {"runden":120,"pe":6,"ke":6,"min":10,"max":6,"verschieden":9,"rival":0,"buch":["alter","alter","alter","alter","alter","alter","alter","alter","alter","alter","alter","alter","alter","alter","alter","alter","alter","alter","alter","alter"],"err":[]}
+PASS Takt, Antwort vertrösten: höchstens eine Entscheidung je 10 Runden, Personen und Ketten zusammen  {"runden":120,"pe":6,"ke":6,"min":10,"max":6,"verschieden":12,"rival":0,"buch":["alter","alter","alter","alter","alter","alter","alter","alter","alter","alter","alter","alter","alter","alter","alter","alter","alter","alter","alter","alter"],"err":[]}
+PASS Takt, Antwort ablehnen: höchstens eine Entscheidung je 10 Runden, Personen und Ketten zusammen  {"runden":120,"pe":6,"ke":6,"min":10,"max":6,"verschieden":12,"rival":0,"buch":["alter","alter","alter","alter","alter","alter","alter","alter","alter","alter","alter","alter","alter","alter","alter","alter","alter","alter","alter","alter"],"err":[]}
+PASS keine Fehler  []
+4/4
+ENDE 0 nach 295 s
