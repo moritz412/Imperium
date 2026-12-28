@@ -45,10 +45,6 @@ async function run(tag,vp,mob,ph){const b=await chromium.launch({executablePath:
  ok(`${tag}: Langes Drücken zeigt Beschriftung, normaler Tipp öffnet`,lp.t&&!lp.opened&&lp.opened2,JSON.stringify(lp));
  const lab=await p.evaluate(()=>[...document.querySelectorAll('.navbtn span')].map(s=>getComputedStyle(s).display+':'+s.textContent));
  console.log(tag,'Beschriftungen',JSON.stringify(lab),'Forschung:',await p.evaluate(()=>$('#resPct').textContent));
- // Einführung Schritt 3
- await p.evaluate(()=>{tutI=2;showTut();});await sh('tut3');
- const tt=await p.evaluate(()=>({txt:$('#tutText').textContent.slice(0,40),n:TUT.length}));ok(`${tag}: Einführung aktualisiert`,/Heere bewegen/.test(tt.txt)&&tt.n===7,JSON.stringify(tt));
- await p.evaluate(()=>{tutI=-1;showTut();});
  // Doppeltes Schließen
  const dc=await p.evaluate(async()=>{const w=ms=>new Promise(z=>setTimeout(z,ms));showModal('<h2>Test</h2><p>x</p>',[{label:'Schließen'}]);await w(200);const a=$('#dialog .actions');const vis=a&&getComputedStyle(a).display!=='none';$('#dialog .dlgx').click();await w(200);return{vis,closed:$('#modal').hidden};});
  ok(`${tag}: Fenster schließt über ✕`,dc.closed,JSON.stringify(dc));

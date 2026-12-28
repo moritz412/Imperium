@@ -12,7 +12,7 @@ async function run(b,name,vp){
   const w=ms=>p.waitForTimeout(ms);
   const tick=()=>p.evaluate(()=>{for(let i=0;i<30;i++)applyCam();camera.updateMatrixWorld();placeChips();placeBub();placeUndo();HD.t=0;hintDodge();});
   // 1) Drei eigene Heere in eine Provinz
-  const st=await p.evaluate(()=>{window.showEvent=(E,c,n)=>{try{E.opts[0].fx(S.player,c);}catch(e){}n&&n();};window.picMsg=()=>{};newGame('rom');loadGame(S);closeModal();try{$('#tut').hidden=true;}catch(e){}
+  const st=await p.evaluate(()=>{window.showEvent=(E,c,n)=>{try{E.opts[0].fx(S.player,c);}catch(e){}n&&n();};window.picMsg=()=>{};newGame('rom');loadGame(S);closeModal();try{0;}catch(e){}
     const pi=capitalOf(S.player);const a1=scenArmy(S.player,pi,[['sword','legion']]),a2=scenArmy(S.player,pi,[['spear','hastati'],['missile','schleud']]);
     syncTokens();refresh();const c=CAP[pi];camTween=null;CAM.tx=c.x;CAM.tz=c.z+1.2;CAM.d=9;
     return{pi,ids:armiesAt(pi).filter(a=>a.f===S.player).map(a=>a.id)};});
