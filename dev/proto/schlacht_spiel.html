@@ -3729,14 +3729,14 @@ const CN=['stehen','gehen','laufen','fliehen','stehen_bereit','kampf_bereit','sc
   'abwehr_schild','parade','ausweichen','treffer','sterben_vorn','sterben_hinten','jubeln',
   'speerwurf','schleuder','bogen','schild_hoch','gehen_b','laufen_b','stehen_b','schlag_a_b','schlag_b_b','sterben_knie',
   'stolpern','reiten','lanze_gesenkt','stoss_reiter','schlag_reiter','treffer_reiter','wurf_reiter','sarissa_bereit','sarissa_stoss','gehen_sarissa','bogen_reiter',
-  'ueberkopf','tiefstich','draengen','niederstoss','bruell','sterben_wurf','sterben_dreh','sterben_langsam','testudo_dach','testudo_vorn','testudo_links','testudo_rechts','nachsetzen','kurbeln','wischen','laden','zuenden','ohren','heben','schieben','hinken','umsehen','helm','schultern','strecken','waffe_heben','reiten_umsehen','klettern','sturm','sturm_b','vorgehen'];
+  'ueberkopf','tiefstich','draengen','niederstoss','bruell','sterben_wurf','sterben_dreh','sterben_langsam','testudo_dach','testudo_vorn','testudo_links','testudo_rechts','nachsetzen','kurbeln','wischen','laden','zuenden','ohren','heben','schieben','hinken','umsehen','helm','schultern','strecken','waffe_heben','reiten_umsehen','klettern','sturm','sturm_b','vorgehen','ruhe_bein','ruhe_ab','ruhe_stuetz','ruhe_blick'];
 /* Varianten (24.12.): beim Wechsel in einen dieser Clips nimmt jeder Mann zufällig den Grundclip oder eine Spielart; Treffpunkt und Ablauf sind gleich */
 const ALT={schlag_a:['schlag_a2','schlag_a3'],schlag_a_b:['schlag_a3'],schlag_b:['schlag_b2','schlag_b3'],schlag_b_b:['schlag_b2'],schlag_c:['schlag_c2','schlag_c3'],ueberkopf:['ueberkopf2'],stoss_speer:['stoss_speer2','stoss_speer3'],schild_stoss:['schild_stoss2'],treffer:['treffer2','treffer3'],stolpern:['stolpern2'],ausweichen:['ausweichen2'],abwehr_schild:['abwehr_schild2'],
   sterben_hinten:['sterben_starr','sterben_seite'],sterben_vorn:['sterben_bauch','sterben_seite'],jubeln:['jubeln2','jubeln3'],bruell:['bruell2'],fliehen:['fliehen2'],stoss_reiter:['stoss_reiter2'],schlag_reiter:['schlag_reiter2','schlag_reiter3'],treffer_reiter:['treffer_reiter2']};
-const CN_ERSATZ={sturm:'laufen',sturm_b:'laufen',vorgehen:'gehen',gehen_b:'gehen',laufen_b:'laufen',stehen_b:'stehen_bereit',schlag_a_b:'schlag_a',schlag_b_b:'schlag_b',sterben_knie:'sterben_vorn',schild_hoch:'stehen_bereit',
+const CN_ERSATZ={ruhe_bein:'stehen',ruhe_ab:'stehen',ruhe_stuetz:'stehen',ruhe_blick:'stehen',sturm:'laufen',sturm_b:'laufen',vorgehen:'gehen',gehen_b:'gehen',laufen_b:'laufen',stehen_b:'stehen_bereit',schlag_a_b:'schlag_a',schlag_b_b:'schlag_b',sterben_knie:'sterben_vorn',schild_hoch:'stehen_bereit',
   stolpern:'treffer',reiten:'stehen',lanze_gesenkt:'stehen',stoss_reiter:'schlag_a',schlag_reiter:'schlag_a',treffer_reiter:'treffer',wurf_reiter:'speerwurf',sarissa_bereit:'kampf_bereit',sarissa_stoss:'stoss_speer',gehen_sarissa:'gehen',bogen_reiter:'wurf_reiter',ueberkopf:'schlag_b',tiefstich:'schlag_a',draengen:'kampf_bereit',niederstoss:'schlag_b',bruell:'kampf_bereit',sterben_wurf:'sterben_hinten',sterben_dreh:'sterben_vorn',sterben_langsam:'sterben_knie',testudo_dach:'schild_hoch',testudo_vorn:'schild_hoch',testudo_links:'schild_hoch',testudo_rechts:'schild_hoch',nachsetzen:'gehen',kurbeln:'stehen_bereit',wischen:'stehen_bereit',laden:'stehen_bereit',zuenden:'speerwurf',ohren:'stehen_bereit',heben:'stehen_bereit',schieben:'gehen',hinken:'gehen',klettern:'gehen',umsehen:'stehen_bereit',helm:'stehen_bereit',schultern:'stehen_bereit',strecken:'stehen_bereit',waffe_heben:'stehen_bereit',reiten_umsehen:'stehen'};   // fehlt ein Clip im Paket
 /* Reiterpakete (haben den Clip „reiten“): die Fußclips werden durch Sitzclips ersetzt, damit der übrige Kampfcode unverändert bleibt */
-const RIT={stehen:'reiten',gehen:'reiten',laufen:'reiten',fliehen:'reiten',stehen_bereit:'reiten',kampf_bereit:'reiten',stehen_b:'reiten',gehen_b:'reiten',laufen_b:'reiten',schild_hoch:'reiten',
+const RIT={ruhe_ab:'reiten',stehen:'reiten',gehen:'reiten',laufen:'reiten',fliehen:'reiten',stehen_bereit:'reiten',kampf_bereit:'reiten',stehen_b:'reiten',gehen_b:'reiten',laufen_b:'reiten',schild_hoch:'reiten',
   parade:'reiten',abwehr_schild:'reiten',ausweichen:'reiten',jubeln:'reiten',treffer:'treffer_reiter',schlag_a:'stoss_reiter',schlag_a_b:'stoss_reiter',schlag_b:'schlag_reiter',schlag_b_b:'schlag_reiter',
   schlag_c:'schlag_reiter',stoss_speer:'stoss_reiter',schild_stoss:'schlag_reiter',speerwurf:'wurf_reiter',schleuder:'wurf_reiter',bogen:'bogen_reiter',ueberkopf:'schlag_reiter',niederstoss:'schlag_reiter',tiefstich:'stoss_reiter',draengen:'reiten',bruell:'reiten',stolpern:'treffer_reiter',nachsetzen:'reiten',reiten_umsehen:'reiten_umsehen',hinken:'reiten',umsehen:'reiten',helm:'reiten'};
 /* Pferd (Paket P_pferd): eigene Clipliste, unabhängig von CN */
@@ -5497,13 +5497,19 @@ function wankt(u,i){   // Moral 25-35: hinten wenden sich erst einzelne, dann me
   const rw=(sSlot[i]/u.br)|0;return rw>=Math.max(1,u.tief-3)&&((i*29)%23)/23<(35-u.morale)/12;
 }
 /* Regungen im Leerlauf: Bruellen, Waffe heben, Schild schlagen, angerempelt stolpern, sich umdrehen und rufen. Aendert nichts am Kampf. */
+/* Ruhehaltungen (28.12.): Wartende lösen sich einzeln aus dem Stillstand (Gewicht auf ein Bein, Schild sinken lassen, auf die Waffe stützen, zum Nachbarn sehen);
+   Platz und Blickrichtung bleiben, die Reihe bleibt erkennbar. Sobald es ernst wird, stehen sie sofort wieder */
+const istRuhe=c=>c>=C.ruhe_bein&&c<=C.ruhe_blick;
+function ruhe(i,c){const K=KIT[sKit[i]];if(!K.cl[c].n.startsWith('ruhe_'))return false;setClip(i,c,.3+Math.random()*.2,true);sGest[i]=5+Math.random()*9;return true;}
 function eigenleben(i,u,st,sp,dt){
-  if(sGest[i]>0){sGest[i]-=dt;if(sp>1.8||st===S_FLIEH){sGest[i]=0;sDreh[i]=0;}return;}
+  if(sGest[i]>0){sGest[i]-=dt;if(sp>1.8||st===S_FLIEH||istRuhe(sCur[i])&&(sp>.25||st!==S_FORM||u.feindD<=45||u.fa||u.beschuss>0||u.engaged)){sGest[i]=0;sDreh[i]=0;}return;}
   sDreh[i]=0;
   if((sGT[i]-=dt)>0)return;
   const zog=u.zoeg>0;sGT[i]=zog?.4+Math.random():1.2+Math.random()*4.5;
   if(st===S_FORM&&sp<.2&&!u.fa&&!zog&&u.feindD>45&&!u.art){   // Ruhe vor dem Kampf: umsehen, Helm richten, Schultern lockern, Waffe prüfen
-    if(Math.random()<.34){const L=[C.umsehen,C.helm,C.schultern,u.fern?C.strecken:C.waffe_heben],c=L[(Math.random()*4)|0],K=KIT[sKit[i]];if(K.cl[c]!==K.cl[C.stehen_bereit])sGest[i]=setClip(i,c,.8+Math.random()*.4,true);}
+    const rz=Math.random();
+    if(rz<.3&&!(u.beschuss>0)&&!u.engaged){ruhe(i,C.ruhe_bein+((Math.random()*4)|0));return;}
+    if(rz<.55){const L=[C.umsehen,C.helm,C.schultern,u.fern?C.strecken:C.waffe_heben],c=L[(Math.random()*4)|0],K=KIT[sKit[i]];if(K.cl[c]!==K.cl[C.stehen_bereit])sGest[i]=setClip(i,c,.8+Math.random()*.4,true);}
     return;}
   if(st===S_FLIEH||sp>(zog?1.8:.7)||u.fa||u.fern||!u.linie||sFoe[i]>=0&&(sSlot[i]<u.br||u.def.sar))return;
   const nah=st===S_KAMPF||u.feindD<45,rw=(sSlot[i]/u.br)|0,r=Math.random();let ci,d,tp=.8+Math.random()*.45;
@@ -5654,7 +5660,7 @@ function figuren(dt){
     if(hf){face+=sDreh[i];const df=wrap(face-sR[i]),mx=(reit?(u.wagen?Math.min(1.7,.5+sp*.2):u.ele?(sPanK[i]?2.4:Math.min(1.6,.5+sp*.22)):Math.min(DREH*.62,1.4+sp*.4)):DREH)*dt;sR[i]+=df>mx?mx:df<-mx?-mx:df;}   // Wenderadius: im Stand langsam, im Lauf weit
     // Clip nach tatsächlicher Geschwindigkeit
     if(reit){
-      if(act===A_NIX&&!sJub[i]){const ch=sCh[i]===1||sRush[i]>0||(u.atkT>=0&&u.run&&sp>6);if(sGest[i]>0&&!ch&&sp<1.6)sGest[i]-=dt;else if(!ch&&sp<1.2&&!u.ele&&!u.wagen&&(sGT[i]-=dt)<0){sGT[i]=2+Math.random()*7;sGest[i]=setClip(i,C.reiten_umsehen,.35+Math.random()*.8,true);}else setClip(i,(ch||K.lanze&&phase==='schlacht'&&sp>3.2&&u.feindD<70&&u.atkT>=0)&&K.lanze?C.lanze_gesenkt:C.reiten,ch&&K.lanze?1.3:Math.max(.8,Math.min(1.5,.8+sp*.12)));}
+      if(act===A_NIX&&!sJub[i]){const ch=sCh[i]===1||sRush[i]>0||(u.atkT>=0&&u.run&&sp>6);if(sGest[i]>0&&!ch&&sp<(istRuhe(sCur[i])?.25:1.6))sGest[i]-=dt;else if(!ch&&sp<1.2&&!u.ele&&!u.wagen&&(sGT[i]-=dt)<0){sGT[i]=2+Math.random()*7;if(!(sp<.2&&u.feindD>45&&Math.random()<.55&&ruhe(i,[C.ruhe_bein,C.ruhe_stuetz,C.ruhe_blick][(Math.random()*3)|0])))sGest[i]=setClip(i,C.reiten_umsehen,.35+Math.random()*.8,true);}else setClip(i,(ch||K.lanze&&phase==='schlacht'&&sp>3.2&&u.feindD<70&&u.atkT>=0)&&K.lanze?C.lanze_gesenkt:C.reiten,ch&&K.lanze?1.3:Math.max(.8,Math.min(1.5,.8+sp*.12)));}
       pferdClip(i,sp,u);if(!u.wagen)reiterTakt(i,sp);
     }else if(act===A_NIX&&!sJub[i]){
       eigenleben(i,u,st,sp,dt);
