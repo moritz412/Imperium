@@ -1,0 +1,36 @@
+/* Filmausgabe (dev/film/). Aufruf im Ordner dev/tests:
+     node -r ./cloud.js film_t.js still <einstellung[:k[.k]],…> [breite=1920] [proben=24]
+     node -r ./cloud.js film_t.js film <einstellung:k> <ab> <bis> [breite=1920] [proben=8]      (Bilder <ab>..<bis-1> bei 24 B/s)
+   Bilder nach /tmp/bild_*.jpg, Rechenzeiten ins Protokoll. */
+const {chromium}=require('playwright'),fs=require('fs');
+const PORT=process.env.PORT||8772,[modus,was,...rest]=process.argv.slice(2);
+const sek=t=>((Date.now()-t)/1000).toFixed(1)+' s';
+async function seite(b,name,w){
+  const h=Math.round(w*804/1920),p=await b.newPage({viewport:{width:640,height:268}});p.setDefaultTimeout(0);
+  p.on('pageerror',e=>console.log('FEHLER Seite',e.message.slice(0,400)));p.on('console',m=>{if(m.type()==='error'||m.type()==='warning'){const t=m.text();if(!/GPU stall|fonts/.test(t))console.log('Konsole',t.slice(0,300));}});
+  await p.route(/fonts\.g/,r=>r.abort());
+  const t=Date.now();await p.goto(`http://localhost:${PORT}/dev/film/szene.html?sz=${name}&w=${w}&h=${h}`);
+  await p.waitForFunction(()=>window.FERTIG||window.FEHLER,null,{polling:500,timeout:900000});
+  const f=await p.evaluate(()=>window.FEHLER);if(f)throw new Error(f);
+  console.log(name,'geladen mit Vorlauf in',sek(t),JSON.stringify(await p.evaluate(()=>FILM.info())));return p;
+}
+const bild=(p,dat,url)=>fs.writeFileSync(dat,Buffer.from(url.split(',')[1],'base64'));
+(async()=>{
+  const b=await chromium.launch();
+  if(modus==='still'){
+    const w=+rest[0]||1920,n=+rest[1]||24;
+    for(const s of was.split(',')){const[name,ks]=s.split(':');let p;try{p=await seite(b,name,w);
+        const K=ks!=null?ks.split('.').map(Number):await p.evaluate(n=>window.SZENEN[n].kams.map((_,i)=>i),name);
+        const nach=await p.evaluate(n=>window.SZENEN[n].nach||0,name);if(nach)await p.evaluate(s=>FILM.gang(s),nach);
+        for(const k of K){const t=Date.now();const u=await p.evaluate(([k,n])=>{FILM.bild(k,FILM.T||0,n,1/24,true);return FILM.jpg();},[k,n]);bild(p,`/tmp/bild_${name}_${k}.jpg`,u);console.log(name,'Kamera',k,w+' px',n+' Proben',sek(t));}
+        console.log(name,JSON.stringify(await p.evaluate(()=>FILM.info())));
+      }catch(e){console.log('ABBRUCH',name,e.message.slice(0,600));}if(p)await p.close();}
+  }else{
+    const[name,k]=was.split(':'),ab=+rest[0],bis=+rest[1],w=+rest[2]||1920,n=+rest[3]||8,p=await seite(b,name,w);
+    const t0=Date.now();
+    for(let i=0;i<bis;i++){const malen=i>=ab,t=Date.now();const u=await p.evaluate(([k,i,n,m])=>{FILM.bild(k,i/24,n,1/24,m);return m?FILM.jpg():null;},[+k||0,i,n,malen]);
+      if(u){bild(p,`/tmp/bild_f_${name}_${String(i).padStart(4,'0')}.jpg`,u);if(i%8===0)console.log('Bild',i,sek(t));}}
+    console.log('Bilder',ab,'bis',bis-1,':',sek(t0),'=',((Date.now()-t0)/1000/(bis-ab)).toFixed(1),'s je Bild');
+  }
+  await b.close();
+})();
