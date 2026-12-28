@@ -1,0 +1,25 @@
+PASS ostasien: Verteidiger, Aufgänge gebaut [4,10,0,23]
+PASS ostasien: Truppe steht auf der Mauer 
+PASS ostasien: Antippen lässt die Truppe oben [601.2409426349257,472.1823383999842]
+PASS ostasien: Angriffsbefehl und leerer Köcher holen niemanden herunter [true,true]
+PASS ostasien: Zeichen über freien Abschnitten, groß genug [[1022,397,52]]
+PASS ostasien: Zeichen antippen: Truppe wechselt den Abschnitt [10,9]
+PASS mittelalter: Verteidiger, Aufgänge gebaut [4,9,0,21]
+PASS mittelalter: Truppe steht auf der Mauer 
+PASS mittelalter: Antippen lässt die Truppe oben [639.268445442193,324.05331653567384]
+PASS mittelalter: Angriffsbefehl und leerer Köcher holen niemanden herunter [true,true]
+PASS mittelalter: Zeichen über freien Abschnitten, groß genug [[1032,380,52.00006103515625]]
+PASS mittelalter: Zeichen antippen: Truppe wechselt den Abschnitt [9,8]
+PASS gerade: Verteidiger, Aufgänge gebaut [4,5,0,6]
+PASS gerade: Truppe steht auf der Mauer 
+PASS gerade: Antippen lässt die Truppe oben [454.5136142312168,185.72028957225035]
+PASS gerade: Angriffsbefehl und leerer Köcher holen niemanden herunter [true,true]
+PASS gerade: Zeichen über freien Abschnitten, groß genug [[1047,390,52]]
+PASS Feld: erster Tipp zeigt nur das Ziel, zweiter schickt los [false,"Noch einmal tippen: Marsch dorthin.",true,false]
+PASS Zweiter Tipp woanders verschiebt nur die Vormerkung [-10,-10,-10]
+PASS Nach 4,5 s ist die Vormerkung erloschen [-10,-10]
+PASS Doppeltipp auf die Karte bringt die Kamera zur Truppe [-1,-2]
+PASS Feind antippen greift sofort an [6,6]
+PASS keine Seitenfehler []
+ALLES OK
+ENDE 0 nach 307 s
