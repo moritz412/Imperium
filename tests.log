@@ -1,0 +1,100 @@
+PASS Muskete: eigene Reihe sperrt, Grund steht an der Einheit  {"schuss":0,"tote":0,"wald":0,"abprall":0,"s":"reihe","txt":"keine Sicht","hin":["Truppen wählen, kurz halten und eine Linie ziehen: So stellst du deine Front auf.","Musketiere ohne freie Sicht: eigene Reihe davor. Stellt sie in eine Lücke, vor die Reihe oder auf eine Anhöhe."]}
+PASS Einmaliger Hinweis erklärt den Grund  ["Truppen wählen, kurz halten und eine Linie ziehen: So stellst du deine Front auf.","Musketiere ohne freie Sicht: eigene Reihe davor. Stellt sie in eine Lücke, vor die Reihe oder auf eine Anhöhe."]
+PASS Spieler: keine selbsttätige Bewegung
+PASS Bogen: schießt über die eigene Reihe  {"schuss":100,"tote":1,"wald":0,"abprall":0,"s":"reihe","txt":"schießt · 560","hin":["Truppen wählen, kurz halten und eine Linie ziehen: So stellst du deine Front auf."]}
+PASS Kanone: eigene Reihe sperrt, Grund steht an der Einheit  {"schuss":0,"tote":0,"wald":0,"abprall":0,"s":"reihe","txt":"keine Sicht","hin":["Truppen wählen, kurz halten und eine Linie ziehen: So stellst du deine Front auf.","Feldartillerie ohne freie Sicht: eigene Reihe davor. Stellt sie in eine Lücke, vor die Reihe oder auf eine Anhöhe."]}
+PASS Blide: schießt über die eigene Reihe  {"schuss":3,"tote":7,"wald":0,"abprall":0,"s":"reihe","txt":"bereit · 78","hin":["Pause"]}
+PASS Computer: verdecktes Geschütz sucht sich eine Stellung und feuert  {"schuss":6,"tote":0,"wald":0,"abprall":1,"weg":30}
+PASS Trockener Boden: Kugeln prallen ab  {"schuss":24,"tote":27,"wald":0,"abprall":46}
+PASS Enge: im Kessel deutlich dichter als in der offenen Linie  {"kessel":{"mittel":0.22500000000000006,"g":0.5605222561126927,"txt":"im Gedränge"},"linie":0.02983333333333337}
+PASS Regen: keine Abpraller, Schritt langsamer  {"schuss":24,"tote":24,"wald":0,"abprall":0,"w":1.215}
+PASS Wald fängt Pfeile ab  {"W":{"b":[-104,-81,1],"f":[-96,-41]},"wald":{"schuss":555,"tote":8,"wald":99,"abprall":0},"frei":{"schuss":555,"tote":23,"wald":0,"abprall":0}}
+PASS Reiter im Wald: kein Ansturm mit Wucht  {"wald":{"an":3,"wald":3,"um":0},"frei":{"an":0,"wald":0,"um":0}}
+PASS Hügel sperrt Musketen  {"schuss":0,"tote":0,"wald":0,"abprall":0,"x":-120,"z":-78,"d":65,"txt":"keine Sicht"}
+PASS Stadtmauer sperrt Flachfeuer nach innen, nicht auf die Mauerkrone  {"typ":"speer","innen":["mauer","mauer","mauer","mauer","mauer","mauer","mauer"],"mauer":[""]}
+PASS Feuer breitet sich mit dem Wind aus  {"b":[-120,-38,84],"max":77,"wind":15.3,"quer":1.1,"imF":24,"vord":14,"vor":[[-98,-56],[-90,-16],[-184,-139]],"nach":[[-98,-45],[-96,-40],[-130,-81]],"tote":3,"ms":0.434,"hin":["Truppen wählen, kurz halten und eine Linie ziehen: So stellst du deine Front auf.","Hitze: Die Truppen ermüden schneller.","Das Kornfeld brennt! Der Wind treibt das Feuer weiter. Truppen warten davor, Rauch nimmt Schützen die Sicht.","Der Feind bricht bei Hastati durch!"]}
+PASS Rauch sperrt Flachfeuer, Neustart löscht
+PASS Regen: kein Feuer
+PASS keine Fehler  []
+18/18
+PASS Ohne Schalter: keine Schlüsselorte, Markt wie bisher  {"o":null,"pk":true,"z":0}
+PASS Vier Orte angelegt, Angreifer braucht Markt und zwei weitere  {"n":5,"fehlt":2,"orte":["kirche -41.7/49.4","zeughaus -24.9/108.6","torhaus 58.5/58.5","turm 4.8/19.6"]}
+PASS Orte liegen auseinander und außerhalb des Marktkreises  28
+PASS Alle Orte gehören anfangs dem Verteidiger
+PASS Am Anfang wirkt kein Vorteil (kein Ort ist erobert)  [false,false,false,false]
+PASS Zeichen je Ort vorhanden  [["block","ortz txt","Kirche"],["block","ortz txt","Zeughaus"],["block","ortz txt","Torhaus"],["block","ortz txt","Torturm"]]
+PASS Kirche: nach 6 s läuft die Uhr, nach 10 s allein gehört sie dem Angreifer  {"A":[0,1,2,3],"halb":[1,6],"nach":{"typ":"kirche","name":"Kirche","x":-41.7,"z":49.4,"r":9,"bes":0,"akt":true,"uhr":0,"a":1,"d":0,"tor":null},"fehlt":1,"hin":"Tippe auf Tor oder Mauer. Dann den Marktplatz 45 s halten. | Schlüsselorte: nimm den Markt und 2 weitere Orte. | Kirche genommen: Truppen in der Nähe halten länger stand. Noch 1 Ort und der Markt."}
+PASS Hinweis beim Wechsel  "Tippe auf Tor oder Mauer. Dann den Marktplatz 45 s halten. | Schlüsselorte: nimm den Markt und 2 weitere Orte. | Kirche genommen: Truppen in der Nähe halten länger stand. Noch 1 Ort und der Markt."
+PASS Es fehlt danach noch ein Ort
+PASS Markt allein genügt nicht: Uhr steht bei der Hälfte  {"uhr":22.5,"zeit":45,"a":1,"d":0,"phase":"schlacht","fehlt":1}
+PASS Torhaus genommen: das Nebentor steht offen  {"v":0,"n":1,"art":["tor"],"bes":0,"fehlt":0,"tor":7}
+PASS Mit Mehrheit und Markt: Sieg  {"phase":"ende","e":"sieg","uhr":45}
+PASS Neustart: alle Orte wieder beim Verteidiger, Tor zu  {"a":[1,1,1,1],"akt0":[false,false,false,false],"akt":true,"tor":0,"m":0,"z":1}
+PASS Verteidiger holt das Zeughaus zurück  {"a":[1,1,1,1],"akt0":[false,false,false,false],"akt":true,"tor":0,"m":0,"z":1}
+PASS Neustart: kein Vorteil aktiv; nach dem Zurückerobern wirkt der Ort für den Verteidiger  [[false,false,false,false],true]
+PASS Kirche: am Anfang kein Vorteil für den Verteidiger, nach dem Zurückerobern rund +2 Moral in 5 s  {"kirV0":6.06,"kirA0":6.06,"b1":0,"kirA1":8.08,"b2":1,"kirV1":8.08,"turmV0":0,"p0":"schlacht","tb0":1,"tb1":0,"turmA1":15,"p1":"schlacht"}
+PASS Kirche: der Angreifer hat den Vorteil erst nach dem Erobern  [6.06,8.08]
+PASS Torturm: schießt am Anfang nicht für den Verteidiger (60 s, kein Schuss)  0
+PASS Torturm: vom Angreifer erobert schießt er auf den Verteidiger (rund 15 Schüsse in 60 s)  15
+NICHT GEPRÜFT  Zeughaus (Munition), Verstärkung am Torhaus, Zeitende: kein eigener Nachweis
+PASS Keine Seitenfehler  []
+ERGEBNIS: alle 20 PASS
+20/20
+[{"i":0,"n":"Krieger I","fern":false,"reit":false,"art":false,"f":[]},{"i":1,"n":"Miliz","fern":false,"reit":false,"art":false,"f":[]},{"i":2,"n":"Krieger II","fern":false,"reit":false,"art":false,"f":[]},{"i":3,"n":"Schwertkämpfer","fern":false,"reit":false,"art":false,"f":[]},{"i":4,"n":"Plänkler","fern":true,"reit":false,"art":false,"f":[]},{"i":5,"n":"Adlige Reiter","fern":false,"reit":true,"art":false,"f":["keil"]}]
+PASS Nahkampfreiter haben den Keil  [["Adlige Reiter",["keil"]]]
+PASS Aufstellung: Truppe steht sofort am neuen Platz  {"a":[-9.987792491912842,-50.00547685623169],"s":[60,-60],"m":[60.01337607006651,-59.99968984411985],"d":0.013379665432822723}
+PASS Aufstellung hinter der Stadt möglich  [1.010531650165659e-14,142,0.03283242326980242,141.93874874369948]
+PASS Rammbock, Leitern und Schützen vorher zugeteilt  {"tor":true,"leiter":true,"fern":true,"art":null,"p":[["Krieger I",-119,60,true],["Miliz",-106,112,true],["Plänkler",-114,118,true]]}
+PASS Rammbock höchstens 0,8 m/s, Leiterträger höchstens 1,15 m/s  [[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42]]
+PASS Schützen holen keine Leitern  {"wA":false,"mun":168,"schiess":true,"atk":-1}
+ZEITEN Tor/Leiter ab Beginn (s) {"v":[[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42]],"tor":55,"leiter":40,"schuetze":{"wA":false,"mun":168,"schiess":true,"atk":-1},"torhp":[0,144],"st":["flieht",11,"steht",40]}
+PASS keine Fehler  []
+7/7
+PASS Ohne Schalter keine Burg
+PASS Kleine Burg: ein Hof, Tor zu, Belagerer draußen, Besatzung drinnen, Schützen auf der Mauer  {"b":{"hof":0,"von":1,"name":"Kernburg","uhr":0,"a":0,"d":0,"offen":[false],"leiter":[false],"finale":null,"turm":0,"ergebnis":null},"w":2,"z":[[0,0,false],[0,0,false],[0,0,false],[0,0,false],[0,0,false],[0,0,false],[0,0,false],[0,0,false],[1,1,false],[1,1,false],[1,1,true],[1,1,true],[1,1,false]]}
+PASS Geschlossenes Tor hält, offenes Tor lässt durch  {"zu":[0,[1.5,-7.7]],"auf":[1,[-19.6,-4.1]],"dicht":[0,6679]}
+PASS Niemand steckt in Mauer oder Fels  [0,6679]
+PASS Leitern werden angelegt, Männer klettern und kommen im Hof an  {"an":true,"st":true,"t":33,"kl":9,"z":1,"dicht":[0,286]}
+PASS Umkämpfter Hof: die Uhr steht  [0,1,1]
+PASS Nach 15 s allein im Hof beginnt das Finale  {"mitF":[0,1,1],"vor":[13,null],"fin":["wahl",52],"g":true,"nach":"wahl2","noch":false,"f":true,"mitte":"schlacht","ph":"ende","sieg":true,"burg":{"wahl":"feuer","turm":52,"gefallen":26,"gefangen":26,"entkommen":0,"schaden":true,"abgelehnt":true},"sum":[]}
+PASS Abzug wird abgelehnt (Mut und Vorräte), nur einmal möglich, dann Feuer 20 s bis zum Sieg  {"wahl":"feuer","turm":52,"gefallen":26,"gefangen":26,"entkommen":0,"schaden":true,"abgelehnt":true}
+PASS Köpfe gehen auf (Rest, geflohen, gefallen, gefangen)  []
+PASS Volle Burg: drei Höfe, Besatzung gestaffelt  {"von":3,"zonen":[1,1,2,2],"innen":false,"aussen":true,"dritte":0,"hof":1,"name":"Vorburg","zurueck":0}
+PASS Nur der nächste Ring ist angreifbar
+PASS Die dritte Einheit wartet vor dem Hof
+PASS Zwinger genommen, danach zählt die Vorburg
+PASS Verteidiger holt den Hof zurück
+PASS Als Verteidiger: Burg gespiegelt, alle am richtigen Platz  16
+PASS Rückzug durch das geschlossene Tor in den nächsten Hof  [true,[2,1,2,2]]
+PASS Letzte Verteidiger fallen: Finale statt sofortigem Ende  ["wahl",20]
+PASS Volle Burg, Computer gegen Computer: Schlacht geht zu Ende, niemand in Mauer oder Fels  {"ph":"ende","e":"niederlage","t":586,"hof":2,"erg":{"wahl":"sturm","turm":20,"gefallen":0,"gefangen":20,"entkommen":0,"schaden":false,"abgelehnt":true},"bad":0,"n":94785}
+NICHT GEPRÜFT  Entsatz während des Finales, Antippen von Tor und Mauer mit dem Finger, Bilder je Sekunde, echtes iPad
+PASS Keine Seitenfehler  []
+ERGEBNIS: alle 19 PASS
+PASS Umstellt, Mut gebrochen: kämpft weiter (Seite 0)  {"kes":6,"txt":"im Kessel","state":"kampf","moral":0}
+PASS Umstellt (Seite 1) genauso  {"kes":6,"txt":"im Kessel","state":"kampf","moral":0}
+PASS Ein Gegner, Weg frei: flieht  {"kes":0,"txt":"","state":"flieht","fl":7}
+PASS Fluss im Rücken: kein Fluchtweg  {"f":2.1058006809911816,"w":{"kes":6,"txt":"im Kessel","state":"kampf","moral":0}}
+PASS keine Fehler  []
+5/5
+PASS Vorschau beim Ziehen
+PASS Gerade Linie: beide Einheiten marschieren an ihren Platz  [{"br":20,"tief":2,"x":-17.00600475210244,"z":-32.919998816817795,"f":-0.11538953248574363,"ziel":true},{"br":20,"tief":2,"x":18.704840298679372,"z":-28.78095467012395,"f":-0.11538953248574363,"ziel":true}]
+PASS Breite folgt der Linie  {"L":[{"i":0,"br":10,"tief":4},{"i":1,"br":10,"tief":4}],"n":[[20,2],[20,2]]}
+PASS Angekommen und ausgerichtet  [[false,null,-16.783334029847342,-33.46284974743353,-0.11538953248574363,false],[true,-0.11538953248574363,16.586856943043436,-35.09085721765291,-0.32920736727017347,true]]
+PASS Bogen wählt weiterhin aus
+PASS Schleifen ohne Sprung (Grad über dem größten Schritt)  {"schwert":0.2,"speer":0.2,"lang":0.2,"sarissa":0.2}
+PASS keine Fehler  []
+7/7
+PASS Epoche 3: Geschütze stehen in der Schanze  {"k":14,"x":-88,"z":-48,"bt":2}
+PASS Epoche 3: Bresche wächst in Stufen  {"st":[0,1,2,3],"offen":74,"rest":12,"phase":"schlacht"}
+PASS Epoche 3: Fußvolk geht durch die Bresche  41.247467178805366
+PASS Epoche 4: Geschütze stehen in der Schanze  {"k":14,"x":-88,"z":-48,"bt":2}
+PASS Epoche 4: Bresche wächst in Stufen  {"st":[0,1,2,3],"offen":64,"rest":12,"phase":"schlacht"}
+PASS Epoche 4: Fußvolk geht durch die Bresche  41.481074414528734
+PASS Bastion ist fest: niemand steht darin  [97.75651325899013,-22.38117515339571]
+PASS Kampagne: Stadt in Epoche 3 sturmreif  {"ep":3,"g":true,"st":true,"eq":{"lad":true,"ram":false,"tow":false,"bat":true}}
+FAIL Kampagne: Belagerungsbatterie steht bereit  [["Belagerungsbatterie",-76,-72]]
+PASS Sturm endet  {"ph":"ende","erg":"niederlage","v":360,"o":[{"x":32.77417575947027,"art":"bresche"},{"x":-15.470790419124354,"art":"bresche"},{"x":0.2756790347473989,"art":"tor"},{"x":-40.7789174221751,"art":"tor"}]}
+PASS keine Fehler  []
+10/11
+ENDE 1 nach 528 s

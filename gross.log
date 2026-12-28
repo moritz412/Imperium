@@ -1,0 +1,13 @@
+Schlachtkern abgeglichen, geänderte Abschnitte: 1
+PASS Menü Ort 2 (sturm, Epoche 2)  {"w":true,"an":["","","an"]}
+PASS Schlacht um die große Stadt geladen  {"ph":"aufstellung","breit":297,"tore":4,"n":[11,11],"nah":-40}
+PASS Schlacht kommt zu Ende  {"ph":"ende","t":562,"g":[194,134],"e":"sieg"}
+PASS Menü Ort 2 (halten, Epoche 0)  {"w":true,"an":["","","an"]}
+PASS Schlacht um die große Stadt geladen  {"ph":"aufstellung","breit":316,"tore":4,"n":[11,11],"nah":-45}
+PASS Schlacht kommt zu Ende  {"ph":"ende","t":835,"g":[117,227],"e":"sieg"}
+PASS Menü Ort 1 (sturm, Epoche 2)  {"w":true,"an":["","an",""]}
+PASS Schlacht um die große Stadt geladen  {"ph":"aufstellung","breit":227,"tore":3,"n":[11,11],"nah":-45}
+PASS Schlacht kommt zu Ende  {"ph":"ende","t":430,"g":[216,194],"e":"sieg"}
+PASS keine Fehler  []
+10/10
+ENDE 0 nach 384 s
