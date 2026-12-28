@@ -1,0 +1,6 @@
+ZAHL or laden 20835 {"aufrufe":375,"dreiecke":1319240,"geo":62.7,"tex":281.5,"rb":32.9,"gesamt":377,"hz":44,"wehr":711,"hart":0,"umland":{"karren":5,"ruine":5,"feld":6,"garten":3,"lehmhaus":13,"gehoeft":5,"palmgarten":11,"obstgarten":4,"friedhof":2,"ofen":2,"brunnen":2}}
+ABBRUCH page.evaluate: ReferenceError: scene is not defined
+    at eval (eval at evaluate (:290:30), <anonymous>:1:17)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+ENDE 1 nach 38 s
