@@ -730,3 +730,8 @@ Tests: kz_t 6/6, smoke, welt_t 7/7, wesen_t 21/21, leiste_t 13/13, tisch_t 12/12
 - `body.kp` unter 960×620 quer: neue Leiste und Schauplätze auch auf dem Handy. iPad-Vergleich 36 von 39 Seiten gleich, der Rest unterschied sich durch Zufall. Offen: Infotafel der Einheiten ist auf dem Handy nicht erreichbar (Knopf unter 500 px Höhe ausgeblendet).
 - `HOUSE_EUR`: Herrscherhäuser je Kultur und Epoche. `BILD_AUS`: zehn Bilder mit grob falscher Zeit ruhen, bis der PC Ersatz liefert (**nach dem Einbau der PC-Bilder austragen**). Rom beginnt mit einem Bild der Republik.
 - Tests: iphone_t 844 und 740 je 44/44, smoke 4/4, welt 7/7, wende 27/27, leiste 13/13, bote 7/7, viertel 32/32, tisch 12/12, kampagnen 213/213, front 7/7, schlacht_ui2 20/20. Echtes iPhone und iPad nicht getestet.
+
+## v467 (28.12.) Stadtbilder und Umland je Kultur, Haltungen
+- Umland für alle Kulturen, eigener Häusermix für Byzanz, Orient und Süden (`stadtbild_kulturen.md`). Dreiecke höchstens +10 % (Orient-Sturm 1,17 → 1,29 Mio.), Grafikspeicher etwa +1 % (Cloud). Schwach: Getreidefelder flach, Umland stellenweise dünn, Korea wie China.
+- Figuren: vier Ruhehaltungen, Sarissen gestaffelt, Lanzen ruhig, Tote auf Wehrgang und Leiter. Offen: dunkle Löcher im Leinenpanzer der Phalanx in der Nahsicht (in Arbeit).
+- Tests: smoke 4/4, welt 7/7, front 7/7, orte 20/20, sturm 7/7, burg 19/19, festung 14/14, frei_gross 10/10, eschlacht_integ 24/24, sicht 18/18, reihe 27/27 und 18/18, nb 11/11. Echtes iPad nicht getestet.
