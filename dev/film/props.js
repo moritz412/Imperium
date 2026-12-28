@@ -23,5 +23,24 @@ const PROPS=(()=>{
   /* Tageslicht im Torbogen: gegen die grelle Öffnung stehen Splitter und Männer als Schatten */
   function torlicht(x,y,z,b,h){const f=new THREE.Shape(),r=b/2;f.moveTo(-r,0);f.lineTo(r,0);f.lineTo(r,h-r);f.absarc(0,h-r,r,0,PI,false);f.lineTo(-r,0);
     const m=new THREE.Mesh(new THREE.ShapeGeometry(f,24),new THREE.MeshBasicMaterial({color:0xffe4b4,fog:false,side:THREE.DoubleSide,toneMapped:false}));m.position.set(x,y,z);scene.add(m);return m;}
-  return{torlicht,splitter,fahne,bild(t){for(const q of L)q.bild(t);},get n(){return L.length;}};
+  /* Feuerpfeil-Salven als Film-Effekt: glühende Bahnen im Bogen (Zusatz zu den Spielgeschossen, die auf die Entfernung kaum zu sehen sind) */
+  function pfeile(von,nach,n,hoch){const S=14,P=new Float32Array(n*S*12),C=new Float32Array(n*S*12),I=[],g=new THREE.BufferGeometry(),A=[];
+    for(let i=0;i<n;i++){const a=von[(zf()*von.length)|0],b=nach[(zf()*nach.length)|0];A.push({a:[a[0]+zf()-.5,a[1],a[2]+zf()-.5],b:[b[0]+(zf()-.5)*9,b[1]+(zf()-.5)*4,b[2]+(zf()-.5)*9],t0:-2.3+zf()*3.2,d:2.1+zf()*.7,h:hoch*(.75+zf()*.45)});
+      for(let k=0;k<S;k++){const o=(i*S+k)*4;I.push(o,o+1,o+2,o+1,o+3,o+2);}}
+    g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('color',new THREE.BufferAttribute(C,3));g.setIndex(I);
+    const M=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false,toneMapped:false}));M.frustumCulled=false;M.renderOrder=6;scene.add(M);
+    const p=(q,u)=>[q.a[0]+(q.b[0]-q.a[0])*u,q.a[1]+(q.b[1]-q.a[1])*u+4*q.h*u*(1-u),q.a[2]+(q.b[2]-q.a[2])*u],v=new THREE.Vector3(),w=new THREE.Vector3(),s=new THREE.Vector3();
+    L.push({bild(t){for(let i=0;i<n;i++){const q=A[i],kopf=(t-q.t0)/q.d,an=kopf>0&&kopf<1;
+        for(let k=0;k<S;k++){const o=(i*S+k)*12,u0=Math.max(0,kopf-k*.016),u1=Math.max(0,kopf-(k+1)*.016);
+          if(!an){P.fill(0,o,o+12);continue;}
+          const a=p(q,u0),b=p(q,u1);v.set(a[0],a[1],a[2]);w.set(b[0],b[1],b[2]).sub(v);s.copy(camera.position).sub(v);const dd=s.length();s.crossVectors(w,s).normalize();
+          const br0=Math.max(.035,dd*.0011)*(1-k/S*.8),br1=Math.max(.035,dd*.0011)*(1-(k+1)/S*.8);
+          P.set([a[0]+s.x*br0,a[1]+s.y*br0,a[2]+s.z*br0,a[0]-s.x*br0,a[1]-s.y*br0,a[2]-s.z*br0,b[0]+s.x*br1,b[1]+s.y*br1,b[2]+s.z*br1,b[0]-s.x*br1,b[1]-s.y*br1,b[2]-s.z*br1],o);
+          const h0=Math.pow(1-k/S,1.8),h1=Math.pow(1-(k+1)/S,1.8),c=(h,j)=>[h*.95,h*(k||j?.34:.72),h*(k||j?.05:.32)];C.set([...c(h0,0),...c(h0,0),...c(h1,1),...c(h1,1)],o);}}
+      g.attributes.position.needsUpdate=true;g.attributes.color.needsUpdate=true;}});
+  }
+  /* Mündungsfeuer */
+  function blitz(x,y,z,gr){const m=new THREE.MeshBasicMaterial({color:0xffc070,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,fog:false,toneMapped:false});
+    for(const[l,d,o]of[[1,.34,1],[1.9,.2,.55]]){const k=new THREE.ConeGeometry(d*gr,l*gr,9,1,true);k.rotateX(-PI/2);k.translate(0,0,l*gr/2);const n=m.clone();n.opacity=o;const c=new THREE.Mesh(k,n);c.position.set(x,y,z);scene.add(c);}}
+  return{blitz,pfeile,torlicht,splitter,fahne,bild(t){for(const q of L)q.bild(t);},get n(){return L.length;}};
 })();
