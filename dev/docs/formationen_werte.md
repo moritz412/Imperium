@@ -58,3 +58,18 @@ Völker bei gleichen Kosten, je 16 Saaten (64 Schlachten je Volk), vorher → na
 - Frühe Neuzeit: Spanien 64→61, Osmanen 47→42, Polen 48→42, Japan 28→33, Azteken 63→72. Dauer 303→296 s.
 - Napoleon: Frankreich 63→73, England 28→41, Russland 47→48, Osmanen 45→41, China 67→47. Dauer 268→274 s.
 Ziel 40–60 % nicht überall erreicht, schon vorher nicht (Einheitenwerte und Preise). Der Computerkampf ist nicht exakt wiederholbar (gleicher Stand, gleiche Saaten: bis ±9 Punkte bei 32 Schlachten).
+
+## Nacharbeit 28.12.: Flanke, Balance, Reiterstoß
+**Ursache der schwachen Flanke:** Jede Linie drehte sich vor dem Kontakt und 1,5 s danach zum Angreifer; die Flanke erlosch sofort (nur die starre Phalanx behielt sie).
+**Regel jetzt** (`FORM_UMF` in 004b): Ein Gegner näher als 45 m dreht eine stehende Truppe nicht mehr von selbst (Befehl „Drehen“ geht). Wer in Seite/Rücken gefasst wird, bleibt überrumpelt: Kampfwert ×0,8 / ×0,75, Moral −7 / −9 (Reiter mehr), kein Drehen, bis er 6 s aus dem Nahkampf ist. Geschosse von Seite/Rücken erschüttern stärker. Ausgenommen: Plänkler, Schwärme, Elefanten, Geschütze, Stürme auf Städte.
+**Reiterstoß** (`FORM_STOSS`): Keil gegen dünne Linie Moral −14 und Durchbruch, in tiefer Linie selbst −10; en haie gegen Reiter und Lockere −14.
+**Grundordnungen:** Das Tempo (Sarissen ×0,95, Hopliten ×0,88) gilt von Anfang an.
+**Balance:** nur Schlachtwerte, Tabellen `ABGLEICH` und `ABGLEICH_LEBEN` in `004_kern.js`, jeder Wert höchstens ±15 %; Kampagne und Preise unverändert.
+
+Völker, je 128 Schlachten (Siegquote %, mittlere Dauer):
+- Antike: Rom 43, Makedonien 54, Griechen 55, Kelten 48, Germanen 51 (355 s)
+- Mittelalter: England 47, Byzanz 59, Araber 48, Mongolen 45, China 50 (257 s)
+- Frühe Neuzeit: Spanien 39, Osmanen 45, Polen 39, Japan 63, Azteken 63 (257 s)
+- Napoleon: Frankreich 63, England 49, Russland 38, Osmanen 56, China 44 (244 s)
+
+Gleiche Truppe gegen gleiche (16 Saaten, Verteidiger gedreht): Seite und Rücken Fußvolk 94–100 %, Reiter Seite 63–84 %, Rücken 100 %. Von vorn streut 38–75 %, Ausreißer Piken (13–25 %, Angreifer im Nachteil) und Reiter (bis 91 %).
