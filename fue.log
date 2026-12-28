@@ -1,0 +1,63 @@
+PASS Temposchalter: 1 → 2 → 4 → ½ → 1  [[2,"2×"],[4,"4×"],[0.5,"½×"],[1,""]]
+PASS Pause: Marschziel vorgemerkt und auf der Karte angezeigt  {"d":true,"z":"Marsch"}
+PASS Pause: Drehen vorgemerkt  -1.326761808668261
+PASS Pause: Angriff vorgemerkt  [6,"Angriff"]
+PASS Pause: Fähigkeit schaltet (Antike: vorgemerkt, Wechsel läuft nach dem Weiter)  "keil"
+PASS Pause: Linie ziehen merkt die Front vor  {"d":true,"f":-0.01191107263800484}
+PASS Pause: nichts bewegt sich
+PASS Gruppenknopf nur bei Auswahl ab zwei
+PASS Zwei gewählt: „Gruppe“  {"da":true,"t":"Gruppe"}
+PASS Verbunden: Knopf heißt „Trennen“, Zeichen an beiden Karten  {"da":true,"t":"Trennen"}
+PASS Andere Karte: nur diese
+PASS Tipp auf die Karte wählt nur diese Einheit  [0]
+PASS Danach wieder die einzelne Einheit
+PASS Tipp auf das Zeichen wählt die Gruppe
+PASS Aufstellung: Ziehen an der gewählten Gruppe versetzt sie mit gleichen Abständen  {"q":{"q":[651.0102938111812,382.7249483392245],"v":[24,0],"s":[-10,-50]},"q2":{"v":[24,0],"s":[-21.350324908644787,-52.62344682828832]}}
+PASS Marsch in Ordnung: Abstände bleiben unterwegs und am Ziel  {"weg":[[[-30,-35,0,"steht",20,0,0,-30,-36],[0,-35,0,"steht",40,0,0.23,0,-36],[30,-35,0,"steht",40,0,0,30,-36]],[[-30,-35,0,"steht",20,0,0,-30,-36],[0,-35,0,"steht",40,0,0.23,0,-36],[30,-35,0,"steht",40,0,0,30,-36]],[[-30,-35,0,"steht",20,0,0,-30,-36],[0,-35,0,"steht",40,0,0.23,0,-36],[30,-35,0,"flieht",34,2.88,-3.17,22,-51]],[[-30,-35,0,"steht",20,0,0,-30,-36],[0,-35,0,"steht",40,0,0.23,0,-36],[30,-35,0,"flieht",33,2.88,-2.45,-1,-98]],[[-30,-35,0,"steht",20,0,0,-30,-36],[0,-35,0,"steht",40,0,0.23,0,-36],[30,-35,0,"flieht",25,2.88,-2.48,-35,-136]],[[-30,-35,0,"steht",20,0,0,-30,-36],[0,-35,0,"flieht",34,3.04,-2.52,-7,-37],[30,-35,0,"flieht",5,2.88,-2.27,-97,-141]]],"v0":[[-30,0],[30,0]],"mitte":[[-30,0.3],[30,-0.4]],"am":[[-30,0],[30,0]],"sp":[1.04,1.04,1.03],"walk":[1.6,1.08,1.04],"da":[false,false,false],"z":-37.369110219618854}
+PASS Alle im Schritt der Langsamsten  [1.04,1.04,1.03]
+PASS Angriff: die Gruppe verteilt sich der Reihe nach auf die Gegner gegenüber  {"z":[6,7,8],"x":[-22,0,22],"ex":[6,7,8],"fl":"flieht","w":2}
+PASS Fliehende zählen nicht zur Gruppe  {"z":[6,7,8],"x":[-22,0,22],"ex":[6,7,8],"fl":"flieht","w":2}
+PASS Höchstens vier Gruppen  {"geladen":true,"n":[true,true,true,true,false],"g":[0,1,2,3],"len":11}
+PASS karthago: 5 bis 7 Ordnungen, nichts überlappt, alles auf der eigenen Seite  {"treffen":[0,0,0],"linie":[0,0,0],"fluegel":[0,0,0],"mond":[0,0,0],"schuetzen":[0,0,0]}
+PASS makedonien: 5 bis 7 Ordnungen, nichts überlappt, alles auf der eigenen Seite  {"treffen":[0,0,0],"linie":[0,0,0],"fluegel":[0,0,0],"mond":[0,0,0],"schuetzen":[0,0,0]}
+PASS kelten: 5 bis 7 Ordnungen, nichts überlappt, alles auf der eigenen Seite  {"treffen":[0,0,0],"linie":[0,0,0],"fluegel":[0,0,0],"mond":[0,0,0],"schuetzen":[0,0,0]}
+PASS kreuzzug: 5 bis 7 Ordnungen, nichts überlappt, alles auf der eigenen Seite  {"treffen":[0,0,0],"linie":[0,0,0],"mond":[0,0,0],"schuetzen":[0,0,0],"haufen":[0,0,0],"wall":[0,0,0]}
+PASS neuzeit: 5 bis 7 Ordnungen, nichts überlappt, alles auf der eigenen Seite  {"linie":[0,0,0],"batterie":[0,0,0],"schuetzen":[0,0,0],"haufen":[0,0,0],"mond":[0,0,0],"fluegel":[0,0,0]}
+PASS napoleon: 5 bis 7 Ordnungen, nichts überlappt, alles auf der eigenen Seite  {"linie":[0,0,0],"batterie":[0,0,0],"schuetzen":[0,0,0],"mond":[0,0,0],"fluegel":[0,0,0]}
+PASS Fluss: Ordnungen weichen Wasser und Hindernissen aus  {"wall":[0,0,0,0],"haufen":[0,0,0,0],"linie":[0,0,0,0],"schuetzen":[0,0,0,0],"fluegel":[0,0,0,0],"mond":[0,0,0,0],"treffen":[0,0,0,0]}
+PASS Hügel und Wald: Ordnungen weichen Wasser und Hindernissen aus  {"wall":[0,0,0,0],"haufen":[0,0,0,0],"linie":[0,0,0,0],"schuetzen":[0,0,0,0],"fluegel":[0,0,0,0],"mond":[0,0,0,0],"treffen":[0,0,0,0]}
+PASS Gebirge: Ordnungen weichen Wasser und Hindernissen aus  {"wall":[0,0,0,0],"haufen":[0,0,0,0],"linie":[0,0,0,0],"schuetzen":[0,0,0,0],"fluegel":[0,0,0,0],"mond":[0,0,0,0],"treffen":[0,0,0,0]}
+PASS Eigene Ordnung: speichern und wieder stellen (nach Rollen)  {"s":true,"l":true,"d":0.006599708206898924,"e":36.15093359790311,"roh":[{"r":"schwert","x":-7.9,"z":-5.2,"br":10},{"r":"speer","x":-23.7,"z":13,"br":10}]}
+PASS Eigene Ordnung passt auf ein anderes Heer  {"n":9,"kreuz":[],"rand":0,"nass":0,"vorn":0}
+PASS Eigene Ordnung löschen
+PASS Ohne Speicher kein Absturz
+PASS Ein Tipp stellt alle auf  {"o":"linie","d":93.6558060132953,"on":true}
+PASS Nach Beginn keine Ordnungsleiste
+PASS Sturm: keine Schlachtordnung angeboten
+PASS Hinterhalt: keine Schlachtordnung angeboten
+PASS ipad: Leiste und Knöpfe überdecken sich nicht, Täfelchen ≥ 44 px  {"u":[],"karten":false,"klein":88,"O":[205.5,530,974.5,636]}
+PASS ipad: volle Knopfspalte passt  {"u":[],"P":[["bAlle",16,92],["bLauf",99,190],["bHalt",197,288],["bForm",295,386],["bRicht",392,469],["bFaeh",475,552],["bPause",16,92],["bTempo",99,175],["bBlick",182,258]]}
+PASS handy: Leiste und Knöpfe überdecken sich nicht, Täfelchen ≥ 44 px  {"u":[],"karten":false,"klein":72,"O":[111.5,206.625,732.5,292]}
+PASS handy: volle Knopfspalte passt  {"u":[],"P":[["bAlle",6,53],["bLauf",55,103],["bHalt",105,153],["bForm",155,203],["bRicht",205,252],["bFaeh",254,301],["bPause",6,53],["bTempo",55,102],["bBlick",104,152]]}
+PASS keine Fehler  []
+42/42
+PASS Muskete: eigene Reihe sperrt, Grund steht an der Einheit  {"schuss":0,"tote":0,"wald":0,"abprall":0,"s":"reihe","txt":"keine Sicht","hin":["Truppen wählen, kurz halten und eine Linie ziehen: So stellst du deine Front auf.","Musketiere ohne freie Sicht: eigene Reihe davor. Stellt sie in eine Lücke, vor die Reihe oder auf eine Anhöhe."]}
+PASS Einmaliger Hinweis erklärt den Grund  ["Truppen wählen, kurz halten und eine Linie ziehen: So stellst du deine Front auf.","Musketiere ohne freie Sicht: eigene Reihe davor. Stellt sie in eine Lücke, vor die Reihe oder auf eine Anhöhe."]
+PASS Spieler: keine selbsttätige Bewegung
+PASS Bogen: schießt über die eigene Reihe  {"schuss":64,"tote":0,"wald":0,"abprall":0,"s":"reihe","txt":"schießt · 596","hin":["Truppen wählen, kurz halten und eine Linie ziehen: So stellst du deine Front auf."]}
+PASS Kanone: eigene Reihe sperrt, Grund steht an der Einheit  {"schuss":0,"tote":0,"wald":0,"abprall":0,"s":"reihe","txt":"keine Sicht","hin":["Truppen wählen, kurz halten und eine Linie ziehen: So stellst du deine Front auf.","Feldartillerie ohne freie Sicht: eigene Reihe davor. Stellt sie in eine Lücke, vor die Reihe oder auf eine Anhöhe."]}
+PASS Blide: schießt über die eigene Reihe  {"schuss":3,"tote":8,"wald":0,"abprall":0,"s":"reihe","txt":"schießt · 78","hin":["Pause"]}
+PASS Computer: verdecktes Geschütz sucht sich eine Stellung und feuert  {"schuss":6,"tote":3,"wald":0,"abprall":8,"weg":32.861047576411245}
+PASS Trockener Boden: Kugeln prallen ab  {"schuss":14,"tote":18,"wald":0,"abprall":28}
+PASS Enge: im Kessel deutlich dichter als in der offenen Linie  {"kessel":{"mittel":0.1858330784907545,"g":0.6103364898238494,"txt":["im Gedränge","im Gedränge","im Gedränge","im Gedränge","im Gedränge","im Gedränge"],"einzeln":[0.179,0.178,0.152,0.181,0.193,0.232]},"linie":0.017999999999999985}
+PASS Regen: keine Abpraller, Schritt langsamer  {"schuss":23,"tote":30,"wald":0,"abprall":0,"w":1.215}
+PASS Wald fängt Pfeile ab  {"W":{"b":[-104,-81,1],"f":[-96,-41]},"wald":{"schuss":311,"tote":3,"wald":39,"abprall":0},"frei":{"schuss":309,"tote":13,"wald":0,"abprall":0}}
+PASS Reiter im Wald: kein Ansturm mit Wucht  {"wald":{"an":0,"wald":0,"um":0},"frei":{"an":19,"wald":0,"um":1}}
+PASS Hügel sperrt Musketen  {"schuss":0,"tote":0,"wald":0,"abprall":0,"x":-120,"z":-78,"d":65,"txt":"keine Sicht"}
+PASS Stadtmauer sperrt Flachfeuer nach innen, nicht auf die Mauerkrone  {"typ":"speer","innen":["mauer","mauer","mauer","mauer","mauer","mauer","mauer"],"mauer":[""]}
+PASS Feuer breitet sich mit dem Wind aus  {"b":[-120,-38,84],"max":90,"wind":12.1,"quer":-0.9,"imF":21,"vord":0,"vor":[[-98,-56],[-90,-16],[-185,-140]],"nach":[[-98,-45],[-96,-40],[-141,-94]],"tote":1,"ms":0.683,"hin":["Truppen wählen, kurz halten und eine Linie ziehen: So stellst du deine Front auf.","Hitze: Die Truppen ermüden schneller.","Das Kornfeld brennt! Der Wind treibt das Feuer weiter. Truppen warten davor, Rauch nimmt Schützen die Sicht."]}
+PASS Rauch sperrt Flachfeuer, Neustart löscht
+PASS Regen: kein Feuer
+PASS keine Fehler  []
+18/18
+ENDE 0 nach 629 s
