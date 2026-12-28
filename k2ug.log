@@ -1,0 +1,17 @@
+OK   Zeichen je Vertrag  ["trade","nap","trade,ally","acc","trib"]
+OK   Porträtreihe zeigt Zeichen, ohne Überlappung mit der Tafel  {"soll":["trade","nap","trade,ally","acc","trib"],"portrait":5,"ov":0,"text":false}
+OK   Karte: Zeichen an den Wappen  5
+OK   Liste: Zeichen auf den Karten  5
+OK   vollzählig: nicht wählbar  "Das Heer ist vollzählig"
+OK   füllt schneller als ohne und als befestigt  {"voll":"Das Heer ist vollzählig","ohne":{"plus":54,"def":1},"fest":{"plus":51,"def":1.25},"sam":{"plus":78,"def":0.75},"n":1,"ziel":null,"runden":2,"ende":"sammeln","knopf":true,"nachKlick":"sammeln"}
+OK   verwundbarer (0,75), Marschziel gelöscht
+OK   Knopf in der Leiste schaltet die Haltung  {"voll":"Das Heer ist vollzählig","ohne":{"plus":54,"def":1},"fest":{"plus":51,"def":1.25},"sam":{"plus":78,"def":0.75},"n":1,"ziel":null,"runden":2,"ende":"sammeln","knopf":true,"nachKlick":"sammeln"}
+OK   fünf Haltungen im Heerblatt  {"n":5}
+OK   Rundenwechsel: Haltung bleibt, Heer füllt auf  {"turn":1,"st":"sammeln","lebt":true,"stand":0.7}
+OK   drei neue Geschichten in der Auswahl  3
+OK   tzitzi: Start  {"r":"Tzitzipandácuare","sex":"m","provs":["michoacan"],"netto":-9}
+OK   amanirenas: Start  {"r":"Amanirenas","sex":"f","provs":["numidien","faras","dongola","meroe"],"netto":0}
+OK   askia: Start  {"r":"Askia Muhammad","sex":"m","provs":["numidien","timbuktu"],"netto":0}
+OK   keine Seitenfehler  []
+15/15 bestanden
+ENDE 0 nach 487 s
