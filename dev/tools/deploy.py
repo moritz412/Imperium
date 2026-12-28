@@ -6,7 +6,8 @@ Die Spieldaten (img/, audio/, models/, snd/, saves/) liegen bereits im Repo-Wurz
 """
 import os, shutil, subprocess, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-KEEP = {'.git', 'dev', '.gitignore', 'CLAUDE.md', '_build'}
+KEEP = {'.git', '.claude', 'dev', '.gitignore', 'CLAUDE.md', '_build'}
+if os.path.isdir(os.path.join(ROOT, 'dev', 'src')) and subprocess.run([sys.executable, os.path.join(ROOT, 'dev', 'tools', 'bauen.py')]).returncode: sys.exit('Teile lassen sich nicht zusammensetzen')
 B = os.path.join(ROOT, '_build')
 # Assets aus dem Repo in einen Arbeitsordner kopieren (build.py leert den Ausgabeordner)
 A = os.path.join(ROOT, '_build_assets')
