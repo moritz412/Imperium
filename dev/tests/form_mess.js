@@ -23,7 +23,7 @@ for(const[n,br]of[['dünn',20],['tief',6]])for(const k of['ohne','Keil']){F.push
 // 6 Völker gegeneinander: je 8 Einheiten bei gleichen Kosten (Mann = Grundzahl der Rolle / Preisfaktor der Sondertruppe), Seiten wechseln je Saat
 const VOLK={Rom:{volk:'rom',kultur:'latein'},Makedonien:{volk:'makedonien',kultur:'griechisch',v:{spear:'phalanx'}},Griechen:{volk:'sparta',kultur:'griechisch',v:{spear:'hoplit'}},Kelten:{volk:'arverner',kultur:'keltisch'},Germanen:{volk:'sueben',kultur:'germanisch'}};
 const MANN={spear:170,sword:120,missile:131,cav:43},PREIS={phalanx:+(process.env.P_PH||1.3),hoplit:+(process.env.P_HO||1.15)};
-const heer=(N,s)=>{const o=VOLK[N],v=s?1:-1,e=(rolle,x,z)=>{const va=o.v&&o.v[rolle];return Object.assign({s,volk:o.volk,kultur:o.kultur,rolle,epoche:0,x,z:z*v,mann:Math.round(MANN[rolle]/(PREIS[va]||1))},va?{variante:va}:{});};
+const heer=(N,s)=>{const o=VOLK[N],v=s?1:-1,e=(rolle,x,z)=>{const va=o.v&&!(process.env.OHNE||'').split(',').includes(N)&&o.v[rolle];return Object.assign({s,volk:o.volk,kultur:o.kultur,rolle,epoche:0,x,z:z*v,mann:Math.round(MANN[rolle]/(PREIS[va]||1))},va?{variante:va}:{});};
   return[e('spear',-14,50),e('spear',14,50),e('sword',-40,50),e('sword',40,50),e('missile',-18,62),e('missile',18,62),e('cav',-66,52),e('cav',66,52)];};
 const NAMEN=Object.keys(VOLK);NAMEN.forEach((a,i)=>NAMEN.slice(i+1).forEach(b=>F.push({g:'volk',k:a+' – '+b,A:a,B:b,heer:1,a:{},b:{},x:0,z:50,dauer:900})));
 // 7 Epochen 2–4 (Mittelalter, Frühe Neuzeit, Napoleon): typische Paarungen vorn/Seite/Rücken, gegen Reiter, gegen Geschosse
@@ -40,12 +40,20 @@ for(const[ep,Q]of Object.entries(SPAET)){const M=o=>{const c=Object.assign({},o,
   for(const[n,o]of Object.entries(Q.k))for(const br of[20,6])F.push({g,k:t+n+' gegen Schwert '+(br>9?'dünn':'tief'),a:M(o),b:M(Q.sw),x:0,z:60,faeA:o._f,brB:br,angreift:'a',dauer:45});
   for(const[n,o]of Object.entries(Q.r)){F.push({g,k:t+'Beschuss auf '+n,a:M(o),b:M(Q.bg),x:0,z:55,dauer:60,schuss:1});F.push({g,k:t+n+'-Schwert Nahkampf',a:M(o),b:M(Q.sw),x:0,z:32});}
 }
+// 9 Flanke und Rücken: gleiche Truppe gegen gleiche Truppe (A steht, B greift an; ausgegeben wird der Sieg des Angreifers B)
+const GL={0:{Schwert:RO,Phalanx:PH,Hopliten:HO,Kelten:KE},1:{Schwert:L('sword',130,{kultur:'germanisch'}),Speer:L('spear',150,{kultur:'germanisch'})},2:{Speer:L('spear',150),Schwert:L('sword',130),Reiter:L('cav',45)},
+  3:{Pike:L('spear',150),Schwert:L('sword',130),Reiter:L('cav',45)},4:{Linie:L('spear',150),Grenadiere:L('sword',130),Reiter:L('cav',45),Musketenfeuer:L('missile',130)}};
+for(const[ep,Q]of Object.entries(GL))for(const[n,o]of Object.entries(Q))for(const[m,[x,z]]of[['vorn',[0,30]],['Seite',[30,0]],['Rücken',[0,-30]]]){const e=Object.assign({},o,{epoche:+ep});F.push({g:'flanke'+ep,k:'E'+ep+' gleich '+n+' '+m,a:e,b:e,x,z,dauer:900,gleich:1});}
+// Reiterstoß im ganzen Gefecht (lange Dauer)
+for(const[ep,a,b]of[[0,CAV,RO],[2,L('cav',45),L('sword',130)]])for(const[n,br]of[['dünn',20],['tief',6]])for(const k of['ohne','Keil'])F.push({g:'stoss',k:'E'+ep+' Reiter '+k+' gegen Linie '+n,a:Object.assign({},a,{epoche:ep}),b:Object.assign({},b,{epoche:ep}),x:0,z:60,faeA:k==='Keil'?'keil':0,brB:br,angreift:'a',dauer:600});
+for(const[n,o]of[['Ritter',L('cav',45,{kultur:'steppe',variante:'mongbog'})],['Bogner',L('missile',130)],['Schwert',L('sword',130)]])F.push({g:'stoss',k:'E2 Ritter en haie gegen '+(n==='Ritter'?'Bogenreiter':n),a:L('cav',45,{epoche:2}),b:Object.assign({},o,{epoche:2}),x:0,z:60,angreift:'a',dauer:600});
 // 8 Völker der Epochen 2–4 bei gleichen Kosten (Mann = Grundzahl / Preisfaktor der Sondertruppe)
 const KOST={lang:1.3,mongbog:1.05,tercio:1.45,janits:1.35,samurai:1.4,teppo:1.15,fluegelh:1.6,jaguar:1.2,voltig:.8,garde:1.5,jaeger:1.3};
+const OHNE=(process.env.OHNE||'').split(',');
 const VS={2:{England:['england','latein',{missile:'lang'}],Byzanz:['byzanz','griechisch'],Araber:['araber','arabisch'],Mongolen:['mongolen','steppe',{cav:'mongbog'}],China:['song','chinesisch']},
   3:{Spanien:['spanien','iberisch',{spear:'tercio'}],Osmanen:['osmanen','arabisch',{missile:'janits'}],Polen:['polen','slawisch',{cav:'fluegelh'}],Japan:['japan','japanisch',{sword:'samurai',missile:'teppo'}],Azteken:['azteken','indigen',{sword:'jaguar'}]},
   4:{Frankreich:['frankreich','latein',{missile:'voltig'}],England:['grossbritannien','latein',{missile:'jaeger'}],Russland:['russland','slawisch'],Osmanen:['osmanen','arabisch'],China:['qing','chinesisch']}};
-for(const[ep,V]of Object.entries(VS)){const heerE=(N,s)=>{const[volk,kultur,v={}]=V[N],r=s?1:-1,e=(rolle,x,z)=>{const va=v[rolle];return Object.assign({s,volk,kultur,rolle,epoche:+ep,x,z:z*r,mann:Math.round(MANN[rolle]/(KOST[va]||1))},va?{variante:va}:{});};
+for(const[ep,V]of Object.entries(VS)){const heerE=(N,s)=>{const[volk,kultur,v0={}]=V[N],v=OHNE.includes(N)?{}:v0,r=s?1:-1,e=(rolle,x,z)=>{const va=v[rolle];return Object.assign({s,volk,kultur,rolle,epoche:+ep,x,z:z*r,mann:Math.round(MANN[rolle]/(KOST[va]||1))},va?{variante:va}:{});};
     return[e('spear',-14,50),e('spear',14,50),e('sword',-40,50),e('sword',40,50),e('missile',-18,62),e('missile',18,62),e('cav',-66,52),e('cav',66,52)];};
   const N=Object.keys(V);N.forEach((a,i)=>N.slice(i+1).forEach(b=>F.push({g:'volk'+ep,k:'E'+ep+' '+a+' – '+b,A:a,B:b,heer:heerE,a:{},b:{},x:0,z:50,dauer:900})));}
 // 5 Peltasten (Wurfspeere, weichen aus) gegen Hopliten (Lechaion)
@@ -91,6 +99,6 @@ await Promise.all(Array.from({length:+(process.env.SEITEN||3)},arbeiter));
 for(const G of['volk','volk2','volk3','volk4']){const V={};let T=[];for(const f of F)if(f.g===G&&R[f.k]){const L=R[f.k],w=L.reduce((a,q)=>a+q.wA,0),n=L.length;(V[f.A]=V[f.A]||[0,0]);(V[f.B]=V[f.B]||[0,0]);V[f.A][0]+=w;V[f.A][1]+=n;V[f.B][0]+=n-w;V[f.B][1]+=n;T.push(...L.map(q=>q.t));console.log(f.k.padEnd(26),f.A,'siegt',w,'von',n,'· offen',L.reduce((a,q)=>a+q.off,0),'·',(L.reduce((a,q)=>a+q.t,0)/n).toFixed(0),'s');}
   if(T.length)console.log(G.toUpperCase()+' Siegquote '+Object.entries(V).map(([k,v])=>k+' '+(100*v[0]/v[1]).toFixed(0)+' % ('+v[1]+')').join(' · ')+' · mittlere Dauer '+(T.reduce((a,b)=>a+b,0)/T.length).toFixed(0)+' s');}
 for(const f of F){const L=R[f.k];if(!L||f.heer)continue;const m=k=>(L.reduce((a,q)=>a+q[k],0)/L.length);
-  if(f.schuss)console.log(`${f.k.padEnd(36)} n=${L.length} Leben verloren ${m('lp').toFixed(1)} · Treffer ${m('tr').toFixed(1)} · abgewehrt ${m('ab').toFixed(1)} · tot ${m('vA').toFixed(1)} %`);
+  if(f.gleich)console.log(`${f.k.padEnd(36)} n=${L.length} Angreifer siegt ${(100-100*m('sieg')).toFixed(0)} % · ${m('t').toFixed(0)} s`);else if(f.schuss)console.log(`${f.k.padEnd(36)} n=${L.length} Leben verloren ${m('lp').toFixed(1)} · Treffer ${m('tr').toFixed(1)} · abgewehrt ${m('ab').toFixed(1)} · tot ${m('vA').toFixed(1)} %`);
   else console.log(`${f.k.padEnd(36)} n=${L.length} A siegt ${(100*m('sieg')).toFixed(0)} % · tot A ${m('vA').toFixed(1)} % · tot B ${m('vB').toFixed(1)} % · ${m('t').toFixed(0)} s · Leben A verl. ${m('lp').toFixed(1)} · Ende ${[...new Set(L.map(q=>q.enden))].map(e=>e+'×'+L.filter(q=>q.enden===e).length).join(' ')}${f.hang?' · Neigung '+m('nei').toFixed(2):''}`);}
 await br.close();})();
