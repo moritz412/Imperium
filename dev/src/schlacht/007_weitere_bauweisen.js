@@ -76,7 +76,8 @@ ART.castello=({P,R,j,stufe,saat,YA})=>{
   const fuehrung=voll?{name:['Burgbezirk','Palasthof'],den:['den Burgbezirk','den Palasthof'],nom:['Der Burgbezirk','Der Palasthof'],post:[[[21,-7],[21,-18]],[[-28,-6],[-30,9]]],hinten:[[-2,16],[-47,7]],mitte:[[6,-2],[-31,4]],warte:[null,[[8,14],[8,-16]]],turm:T}
     :{name:['Palasthof'],den:['den Palasthof'],nom:['Der Palasthof'],post:[[[-28,0],[-32,9]]],hinten:[[-47,6]],mitte:[[-33,4]],warte:[null],turm:T};
   const fels=[[innen,YK]];if(voll)fels.push([aussen,YZ],[[[24,-29],[GX-5,-23],[GX-5,24],[24,31]],YZ]);
-  return{GX,ringe,tore,sturm,rampen,tuerme,bauten,hoefe,fuehrung,kasten:[-86,GX+13,-58,60],boden:felsBoden(P,fels.slice().sort((a,b)=>a[1]-b[1]),GX,YA),
+  return{GX,ringe,tore,sturm,rampen,tuerme,bauten,hoefe,fuehrung,kasten:[-86,GX+13,-58,60],boden:felsBoden(P,fels.concat(tuerme.filter(t=>t.form==='eck').map(t=>{const r=t.b/2+.7;return[[[t.x-r,t.z-r],[t.x+r,t.z-r],[t.x+r,t.z+r],[t.x-r,t.z+r]],t.boden-1.2];})).sort((a,b)=>a[1]-b[1]),GX,YA),   // Fels auch unter den vorspringenden Ecktürmen, sonst liefen ihre Fundamente als Keile in die Tiefe
+   
     bruecke:voll?{von:[GX-6.6,YZ,15],nach:[GX+6.8,YA,15],breite:7,zugbruecke:0}:null,
     bogen:voll?{von:[30.5,-10],nach:[36,-10],y:YZ+9,breite:3}:null,
     kniff:voll?{art:'albarrana',hof:0,takt:4,reich:32,fuss:[40,-10],tuerme:[[40,-10,18.5]]}:null,
