@@ -5,12 +5,14 @@ from netz import ss, norm, fbm, vn, blech, gitter, schlauch, dreher
 import netz as N
 from kits import kit, tunika, haut, rock, muskete, brustplatte, linie, schnurrbart, saebel, beutel, DUNK, BRAUN, BLOND, ROTB, GRAU
 A = L.A
-NEU = ('A1_praetorianer', 'A7_silberschild', 'A2_heiligeschar', 'A6_gaesat', 'M2_plattenreiter', 'M2_gewalthaufe', 'M2_almogavar', 'N1_doppelsoeldner', 'N1_langerkerl', 'N2_graureiter')
+NEU = ('A1_praetorianer', 'A7_silberschild', 'A2_heiligeschar', 'A6_gaesat', 'M2_plattenreiter', 'M2_gewalthaufe', 'M2_almogavar', 'N1_doppelsoeldner', 'N1_langerkerl', 'N2_graureiter', 'M3_naphtha')
 
 def look(f, n):
     """vier Gesichter je Figur; Kopfbedeckung bleibt gleich (geschlossene Verbände)"""
     import looks as K
     if n == 'M2_plattenreiter': return
+    if n == 'M3_naphtha':   # unter der Kapuze: dunkle Vollbärte, kein heller Typ
+        K.gesicht(f, 2 | 8, bart=.85, haarf=DUNK, alter=.6); K.gesicht2(f, 8, bart=.95, haarf=DUNK, alter=.4); return
     h = {'A6_gaesat': (BLOND, ROTB), 'M2_almogavar': (DUNK, BRAUN), 'N2_graureiter': (BRAUN, ROTB), 'A2_heiligeschar': (DUNK, DUNK), 'A7_silberschild': (GRAU, DUNK)}.get(n, (BRAUN, DUNK))
     bart = {'N1_langerkerl': .2, 'N2_graureiter': .3, 'A1_praetorianer': .12}.get(n, .8)
     K.gesicht(f, 2 | 8, bart=bart, haarf=h[0], alter=.85 if n == 'A7_silberschild' else .6)
@@ -241,3 +243,61 @@ def _(f):
     T.busch(f, np.stack([np.full(8, .112), np.full(8, T.KY - .035), np.linspace(1.80, 2.08, 8)], 1), .026, .022, (.86, .84, .78), 'stutz', .7, seg=8)
     T.schuhe(f, 'stiefel', .50, (.060, .056, .054)); T.scheide(f, lang=.92, breit=.036, gurt=False, beschlag='bronze')
     saebel(f, 1.00, .040, .0, 'spatha')
+
+# ================= Naphthawerfer (naffat) =================
+def tontopf(f, name, o, ax, r, gew, gruppe='koerper', hals=.040):
+    """spitzkugeliges Tongefaess (Naphthatopf, islamische Funde 9.-13. Jh.): Hals mit Wulst, bauchig, spitzer Boden; ax zeigt vom Hals zum Boden"""
+    pr = [(.001, -r - hals), (.021, -r - hals), (.023, -r - hals + .010), (.015, -r - hals + .016), (.017, -r), (.62 * r, -.80 * r), (.94 * r, -.34 * r), (r, .04 * r), (.86 * r, .48 * r), (.52 * r, .90 * r), (.24 * r, 1.22 * r), (.001, 1.42 * r)]
+    def mal(p, n):
+        w = fbm(p, 22, 4, 2); g = fbm(p, 90, 3, 5); c = A(.40, .20, .10) * (.62 + .55 * w + .25 * (g - .5))[:, None]; t = (p - o) @ ax
+        band = linie(t + .10 * r, .10 * r, .004) + linie(t - .46 * r, .045 * r, .003); c = L.mix(c, A(.10, .07, .05) * (.8 + .4 * g)[:, None], np.clip(band, 0, 1) * .85)
+        return L.M(len(p), np.clip(c, 0, 1), (g - .5) * .0010 - .0012 * band, .70 + .2 * w)
+    f.teil(name, T.dreher(T.lin(pr, 28), 28, o, ax), T.dreher(pr, 10, o, ax), mal, gew=gew, dichte=1.5, gruppe=gruppe)
+
+def brandtopf(f):
+    """Topf in der Wurffaust, am Hals gefasst, mit glimmender Lunte; Koordinaten im fertigen Stand, teil() rechnet in die alte Lage zurueck"""
+    C, g, a = (np.array(f.griff[k]) for k in ('C', 'g', 'galt')); alt = lambda q: a + (np.asarray(q, 'f8') - g) @ C.T
+    ax = norm(np.array([-.53, -.72, -.46])) @ C; r = .082; o = g + ax * (r + .050); oa, axa = alt(o), ax @ C.T
+    tontopf(f, 'topf_hand', oa, axa, r, f.starr('RightHand'), 'waffe', .052)
+    hoch = norm(np.array([0, 0, 1.]) - ax * ax[2]); hals = o - ax * (r + .050)
+    pts = np.stack([hals, hals - ax * .030 + hoch * .014, hals - ax * .045 + hoch * .045, hals - ax * .040 + hoch * .078])
+    f.teil('lunte', schlauch(alt(T.lin(pts, 16)), .0085, 8), schlauch(alt(pts), .009, 4), lambda p, n: L.stoff(p, (.30, .23, .14), False, None, 2.), gew=f.starr('RightHand'), dichte=.7, gruppe='waffe')
+    ende = pts[-1]; fl = [(.001, -.012), (.017, .0), (.019, .014), (.011, .036), (.005, .052), (.001, .066)]
+    def glut(p, n):
+        z = np.clip((((p - a) @ C + g - ende)[:, 2] + .012) / .078, 0, 1); c = L.mix(np.broadcast_to(A(1., .86, .38), (len(p), 3)), A(.90, .27, .03), ss(.15, .75, z)); return L.M(len(p), c * (.9 + .2 * vn(p, 90))[:, None], 0., .5)
+    f.teil('flamme', T.dreher(T.lin(fl, 14), 14, alt(ende), np.array([0, 0, 1.]) @ C.T), T.dreher(fl, 7, alt(ende), np.array([0, 0, 1.]) @ C.T), glut, gew=f.starr('RightHand'), dichte=.8, gruppe='waffe')
+
+def kapuze(f):
+    """schwere Filzkapuze mit Schulterkragen, Gesicht frei"""
+    farbe = (.115, .095, .078)
+    def mal(p, n):
+        m = L.stoff(p, farbe, False, None, 2.2, 7); m['h'] += .0016 * (fbm(p, 55, 3, 4) - .5); q = linie(p[:, 2] - 1.470, .007, .002); m['c'] = L.mix(m['c'], A(.24, .17, .10), q * .8); return m
+    T._k(f, 'kapuze_oben', T.kalotte(f, 1.722, .118, .80, .030, 56, 18), T.kalotte(f, 1.722, .118, .80, .030, 16, 6), mal, 1.2)
+    def vorh(nu, nv): return T.schale(f, lambda u, v: .78 + .20 * np.sin(v * np.pi) * 0 + u * (2 * np.pi - 1.56), lambda u, v: 1.735 - .195 * v, lambda u, v: .030 + .018 * v + .006 * np.sin(u * 37) * v, .007, nu, nv)
+    T._k(f, 'kapuze_fall', vorh(64, 20), vorh(18, 6), mal, 1.1)
+    def kr(nu, nv):
+        th = np.linspace(0, 2 * np.pi, nu, endpoint=False); X = []
+        for v in np.linspace(0, 1, nv):
+            falte = 1 + .045 * np.sin(th * 11) * v; rx = (.092 + .130 * v ** .7) * falte; ry = (.100 + .062 * v ** .7) * falte; z = 1.560 - .150 * v - .028 * v * np.cos(th) ** 2
+            X.append(np.stack([np.sin(th) * rx, .004 - np.cos(th) * ry, z], -1))
+        P, F = N.gitter(np.array(X), zu_v=True); q = P - [0, 0, 1.3]
+        return (P, F) if (N.normalen(P, F) * q).sum() > 0 else (P, F[:, ::-1])
+    f.teil('kragen', kr(72, 14), kr(20, 5), mal, gew=lambda P: f.gew(P, 10), dichte=.9)
+
+@kit('M3_naphtha', 'schleuder', 'speer', 'leer')
+def _(f):
+    X.kaftan(f, .38, tief=760); T.hose(f, (.16, .13, .10))
+    f.teile[0]['mal'] = lambda p, n, alt=f.teile[0]['mal']: dict(alt(p, n), c=alt(p, n)['c'] * .58)   # Rock darunter in gedeckter Volksfarbe (Aermel, Saum)
+    haut(f, .5, ton='oliv', bart=.9, haar=DUNK, bein=False, arm=.44)
+    # schwerer Lederrock darueber (mit Talk und Essig getraenkt, gegen die eigene Flamme)
+    h, l = f.gewand(saum=.60, armlang=.50, weit=.032, falten=.9, tief=1100, rockw=(.250, .215))
+    def leder_(p, n):
+        m = L.leder(p, (.125, .080, .048), 9); x, z = p[:, 0], p[:, 2]; naht = linie(np.abs(x) - .030, .004, .0015) * (p[:, 1] < -.02) * (z < 1.40) + linie(z - .625, .006, .002)
+        m['c'] = L.mix(m['c'], A(.30, .21, .12), np.clip(naht, 0, 1) * .8); russ = ss(.52, .74, fbm(p, 8, 3, 21)); m['c'] = m['c'] * (1 - .45 * russ)[:, None]; m['h'] -= .0014 * np.clip(naht, 0, 1); return m
+    f.teil('wams', h, l, leder_, gew=f.rockgew, dichte=1.05)
+    T.guertel(f, ab=.042, breit=.085, farbe=(.22, .13, .07), schnalle='eisen')
+    kapuze(f); T.schuhe(f, 'stiefel', .34, (.13, .085, .055))
+    for s in ('Right', 'Left'): T.armreif(f, s, .95, (.085, .058, .038))   # lange Stulpen
+    for i, (x, y, z) in enumerate(((.225, -.045, .915), (.235, .065, .905))):   # Vorrat: zwei Toepfe am Guertel
+        tontopf(f, 'topf%d' % i, np.array([x, y, z]), np.array([0, 0, -1.]), .060, f.starr('Hips'), 'scheide', .030)
+    brandtopf(f)
