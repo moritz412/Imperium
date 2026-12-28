@@ -84,6 +84,7 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
 - Besondere Orte: Flut, abziehendes Lager, Vorhof als Falle: Ideen aus der Recherche zu Südostasien, der Steppe und China.
 
 ## Zuletzt erledigt
+- **v479 (erledigt):** Rom begehbar, Etappe 1
 - **v478 (erledigt):** Besondere Einheiten Europas, Figurenfehler
 - **v477 (erledigt):** Bewegung eingebaut, China antik, Alcázar-Befunde
 - **v476 (erledigt):** Burgtore und Bliden (Befund Alcázar)

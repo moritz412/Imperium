@@ -816,3 +816,9 @@ Tests: kz_t 6/6, smoke, welt_t 7/7, wesen_t 21/21, leiste_t 13/13, tisch_t 12/12
 - Naphthawerfer: eigene Figur, brennende Töpfe als Geschoss, Feuer beim Aufschlag. Der Topf bleibt beim Wurf in der Hand.
 - Fehler aus v477 behoben: Nach einem Heerwechsel und beim Fahnenwechsel blendete das Gefüge aus einer Zeile des alten Pakets ein, der Mann lag für einen Augenblick zerdrückt da (`gfNeu`). Neuer Test `figurheil_t.js` (statisch, wechsel, lauf): alle 160 Pakete in Ordnung, Heerwechsel 0 statt 190 und 214 kaputte Maße.
 - Burgen: Fels unter den Ecktürmen des Alcázar, Höhenburg heller. Kein Test auf dem echten iPad.
+
+## v479 (28.12.) Rom begehbar, Etappe 1
+- `proto/schlacht_spiel.html?besuch=rom` (`&stand=klein|gross`): Rom der Antike in Augenhöhe, Forum mit Tempel, Läden, Stände, Träger, Gruppen. Ein Finger: umsehen, antippen: hingehen oder Bau ansehen, zwei Finger: bis zur Übersicht. Teile `004_0_stadtplan.js` und `035_besuch.js`. Noch nicht mit der Kampagne verbunden.
+- Weniger Last als eine Schlachtstadt mit Heeren (Cloud, Straße groß: 188 statt 356 Zeichenaufrufe, Stand vor der letzten Verdichtung der Menschen). Zivile Figuren rund 4,8 MB.
+- Türkisfarbener Fleck in der Sonne behoben (Himmel, auch in der Schlacht).
+- Tests: besuch 35/35 (darunter 60 s ohne Leute in Wänden, Hänger und Überlappungen), smoke 4/4, sturm 7/7, burg 19/19, ui2 20/20, integ 24/24, gefuege, umstellt, figurheil. Fingergesten und echtes iPad nicht getestet. Offen: Gesichter aus nächster Nähe, kahle Hofmauern, Zugang aus der Kampagne (Etappe 2).

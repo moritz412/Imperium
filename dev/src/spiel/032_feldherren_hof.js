@@ -377,6 +377,7 @@ const RUL_TRAITS={
 // v476 (28.12.): Burgtore sichtbar offen (waren zugemauert), Bliden werfen blind über Mauern, Steine nur von der Mauer, Zielmarken an der Burg
 // v477 (28.12.): Neue Bewegung (Gefüge) in der Schlacht, Städte im antiken China, Alcázar, Wappen, Startkamera beim Sturm
 // v478 (28.12.): Zehn besondere Einheiten, Naphthawerfer mit Feuertöpfen, zerdrückte Figuren behoben, Burgen
+// v479 (28.12.): Rom begehbar (Probe, ?besuch=rom), Sonne ohne türkisen Fleck
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},

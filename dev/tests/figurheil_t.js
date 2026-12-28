@@ -123,6 +123,7 @@ function statisch(){
   console.log(`${paket.length} Pakete, ${Object.keys(BEW).length} Bewegungssätze, ${nClip} Paket-Clips, ${nBild} Bilder gerechnet`);
   ok('jede erreichbare Bewegung hat in jedem Paket eine gültige Zeile',!zeilen.length,zeilen.slice(0,20));
   ok('kein Paket spricht Knochen an, die sein Bewegungssatz nicht hat',!knochen.length,knochen);
+  for(let i=ersatz.length-1;i>=0;i--)if(/^Z_/.test(String(ersatz[i])))ersatz.splice(i,1);   // Bürger der Besuchsstadt kämpfen nie
   ok('Sturz, Hieb, Treffer und Gang fallen nirgends still auf „stehen“ zurück',!ersatz.length,{n:ersatz.length,bsp:ersatz.slice(0,24)});
   ok('Maße je Clipbild (Gelenkhöhe, Boden, Gliedlänge) in allen Paketen möglich',!masse.length,{n:masse.length,bsp:masse.slice(0,16)});
   ok('keine zwei Haltungen Lebender mit mehr als 120° Hüftdrehung',!dreh.size,[...dreh].slice(0,16));
