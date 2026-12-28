@@ -87,6 +87,7 @@ if(BU){(()=>{
     let t=tot;for(const u of S.imTurm){const k=u.turmN||0;u.turmN=0;const a=Math.min(k,Math.ceil(tot*k/m),t);t-=a;u.gef+=a;gefallen[u.side]+=a;if(was==='abzug')u.fled+=k;else u.gefangen=(u.gefangen||0)+k-a;}
     S.fin=null;PK.fertig=true;tafelZu();ende(att===0?'sieg':'niederlage');}
   Object.defineProperty(BU,'stand',{get:()=>({hof:S.hof,von:n,name:NAME[Math.min(S.hof,n-1)],uhr:+S.uhr.toFixed(1),a:S.a,d:S.d,offen:BU.offen.slice(),leiter:BU.leiter.slice(),finale:S.fin?S.fin.ph:null,turm:S.turm,ergebnis:S.erg})});
+  BU.imTurm=()=>S.fin?S.turm||0:0;
   BU.schild=ich=>{const k=Math.min(S.hof,n-1),F=S.fin;if(F)return[TN.kurz,F.ph==='feuer'||F.ph==='sturm'?'noch '+Math.ceil(F.dauer-F.t)+' s':'Die letzten '+S.turm+' Mann'];
     const q=stelle(k),auf=BU.offen[k]||BU.leiter[k];return[NAME[k]+(ich?' einnehmen':' halten'),S.uhr>0?'noch '+Math.ceil(T_HOF-S.uhr)+' s'+(S.a&&S.d?', umkämpft':''):ich?(auf?T_HOF+' s ohne Feind im Hof stehen':q&&WA.lad?'Tor aufbrechen oder Leitern anlegen':'Erst das Tor aufbrechen'):'Kein Feind darf '+T_HOF+' s allein im Hof stehen'];};
   BU.leiste=()=>{const F=S.fin;return F?TN.kurz+(F.dauer?': '+Math.floor(F.t)+'/'+F.dauer+' s':''):NAME[Math.min(S.hof,n-1)]+': '+Math.floor(S.uhr)+'/'+T_HOF+' s';};

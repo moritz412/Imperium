@@ -60,6 +60,9 @@
 5. Feuerpfeile als Befehl für Schützen: gegen Dächer, Rammböcke, Belagerungstürme (gefragt am 28.12., Vorschlag, noch nicht freigegeben).
 6. Formationen mit Wirkung (`dev/docs/formationen_werte.md`), nach dem Einbau der Bewegung.
 
+7. Aus Moritz' Alcázar-Schlacht (28.12.): in Arbeit (Zweig ag2-nachsehen) Mauern zu hell, Felsen verschmiert, gezackte Grabenkanten, Wappen verdecken den Kampf, Startkamera beim Sturm. Gedränge auf der Brücke: Zweig ag2-einbau. Naphthawerfer-Figur: Zweig ag2-einheiten. Kopfleiste zählt die Männer im Turm: erledigt, kommt mit der nächsten Version.
+8. Eigene Skills für das Projekt (Vorschlag nach Recherche, wartet auf Moritz): Prüfung, Bewegung, Grafik iPad.
+
 ## Aus dem Chat wiedergefunden (28.12., Moritz: in den Backlog)
 Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschichten für Afrika, Haltung „Sammeln“, Handelszeichen in der Diplomatie.
 - Ego-Perspektive am Geschütz oder als Bogenschütze (für später).
