@@ -91,6 +91,30 @@ function formTick(u,dt){
     else if((u.faT-=dt)<=0){u.faT=0;u.fa=u.faZ;formStand(u);faehigFk(u);}
   }
 }
+/* Überrumpelt (28.12., Moritz: „Flanke und Rücken müssen klar spürbar sein“). Ursache vorher: jede Linie drehte sich vor und nach dem Kontakt in wenigen Sekunden zum Angreifer, die Flanke erlosch.
+   wende: so nah (m) dreht eine stehende Truppe nicht mehr von selbst (Befehl „Drehen“ geht) · seite/ruecken: Kampfwert, solange sie so gefasst bleibt · mutS/mutR: Moralschock beim Erkennen ·
+   loese: Sekunden ohne Nahkampf, bis sie sich neu geordnet hat. Ausgenommen: lockere Truppen, Elefanten, Geschütze, Stürme auf Städte. */
+const FORM_UMF={wende:45,seite:.8,ruecken:.75,mutS:7,mutR:9,loese:6};
+const formLose=u=>u.leicht||u.fo==='plaenkler'||u.fo==='schwarm'||u.ele||!!u.art;
+const formHaelt=(u,df)=>!WA&&!formLose(u)&&u.blD<FORM_UMF.wende&&Math.abs(df)>.6;
+function formFlanke(u,dt){   // nach dem Bestimmen von u.flank
+  if(WA||u.state==='flieht'||formLose(u)){u.umf=0;u.umfK=1;return;}
+  if(!u.engaged){if(u.umf&&(u.umfT+=dt)>FORM_UMF.loese){u.umf=0;u.umfK=1;}return;}
+  u.umfT=0;
+  if(u.flank>1&&u.flank>(u.umf||1)){const r=u.flank>1.6;u.morale-=((r?FORM_UMF.mutR:FORM_UMF.mutS)-(u.umf?FORM_UMF.mutS:0))*(u.reit?1.8:1);u.umf=u.flank;u.umfK=r?FORM_UMF.ruecken:FORM_UMF.seite;}
+}
+/* Geschoss von der Seite oder von hinten erschüttert stärker */
+function formBeschuss(u,F,x,z){const w=Math.abs(wrap(Math.atan2(x-u.mx,z-u.mz)-u.f));return(F.moral||0)*(w>2.35?2:w>1.05?1.5:1)+(w>1.05&&!WA&&!formLose(u)?(w>2.35?.5:.3):0);}
+/* Reiterstoß im ganzen Gefecht: der Keil reißt eine dünne Linie auf und bleibt in einer tiefen stecken; Ritter en haie überreiten Reiter und Lockere. Höchstens alle 20 s je Truppe. */
+const FORM_STOSS={duenn:14,tief:10,haie:14,pause:20};
+function formStoss(a,d){
+  if(WA||!a.reit||a.ele||d.state==='flieht'||a.stossT>schlachtZ)return;
+  if(a.fa==='keil'){
+    if(d.reit)return;
+    if(d.tief<=3){d.morale-=FORM_STOSS.duenn;d.lochT=Math.max(d.lochT||0,7*ZK);d.lochS=2;}else if(d.tief>=5)a.morale-=FORM_STOSS.tief;else return;
+  }else if(a.fo==='haie'&&(d.reit&&d.fo!=='haie'||formLose(d)||d.fern))d.morale-=FORM_STOSS.haie;else return;
+  a.stossT=schlachtZ+FORM_STOSS.pause*ZK;
+}
 /* erster Flankentreffer auf eine Phalanx: ein kurzer Hinweis (im Hauptspiel abschaltbar wie alle Hinweise) */
 let formGesagt=false;
 function formFlankeSagen(u){
