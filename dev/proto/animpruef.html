@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prüfstand Figurenbewegung</title>
+<!-- Entwicklerseite (nicht Teil des Spiels): eine Figur auf dem Laufband, Zeitlupe, Übergänge wie im Schlachtkern, Reiter auf Tier, hundert Figuren.
+     Figuren und Material aus figur2.js, Messwerte aus animmess.js (dieselben wie dev/tests/animpruef.js). Aufruf über einen Server aus der Repo-Wurzel:
+     /dev/proto/animpruef.html?fig=A1_legion&clip=gehen&modus=einzeln|reiter|hundert&nach=laufen&zeit=1 -->
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#2a2d2a;color:#e8e2d4;font:14px system-ui,sans-serif}
+canvas{display:block}
+#p{position:fixed;left:8px;top:8px;width:250px;display:flex;flex-direction:column;gap:6px;background:#161412e0;padding:10px;border-radius:8px;max-height:calc(100% - 36px);overflow:auto}
+label{display:flex;justify-content:space-between;gap:8px;align-items:center}select{max-width:160px}button{padding:5px}
+#m{white-space:pre-wrap;font:12px ui-monospace,monospace}
+#t{position:fixed;right:8px;bottom:8px;left:270px;max-height:55%;overflow:auto;background:#161412f0;padding:8px;border-radius:8px;display:none;font:12px ui-monospace,monospace}
+td,th{padding:1px 8px;text-align:left}
+</style></head><body>
+<div id="p">
+ <label>Ansicht<select id="modus"><option value="einzeln">eine Figur</option><option value="reiter">Reiter auf Tier</option><option value="hundert">hundert Figuren</option></select></label>
+ <label>Figur<select id="fig"></select></label>
+ <label id="ltier">Tier<select id="tier"><option value="P_pferd">Pferd</option><option value="K_kamel">Kamel</option><option value="E_elefant">Elefant</option></select></label>
+ <label>Bewegung<select id="clip"></select></label>
+ <label>Tempo m/s<input id="tempo" type="range" min="0" max="10" step="0.05"><span id="tv"></span></label>
+ <label>Zeitlupe<input id="zeit" type="range" min="0" max="1.5" step="0.05" value="1"><span id="zv"></span></label>
+ <label>Übergang nach<select id="nach"></select></label>
+ <button id="los">Übergang ausführen</button>
+ <label>alle 2 s hin und her<input id="auto" type="checkbox"></label>
+ <label>Blickwinkel<input id="az" type="range" min="-3.14" max="3.14" step="0.05" value="1.3"></label>
+ <label>Abstand<input id="dist" type="range" min="2" max="40" step="0.5" value="5"></label>
+ <button id="alle">Alle Bewegungen messen (zehn schlechteste)</button>
+ <div id="m">lädt …</div>
+</div>
+<div id="t"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="figur2.js"></script>
+<script src="animmess.js"></script>
+<script>
+const KITS={"A1_eques":"r_lanze","A1_hastatus":"schwert","A1_legion":"schwert","A1_triarius":"speer","A1_veles":"wurf","A2_beduine":"r_lanze","A2_libysch":"speer","A2_numidisch":"r_wurf","A3_iberisch":"lang","A4_balearisch":"schleuder","A6_adlig":"lang","A6_falx":"zweihand","A6_keltisch":"lang","A6_nackt":"lang","A6_plaenkler":"wurf","A6_reiter":"r_lanze","A6_speer":"speer","A7_hellenistisch":"speer","A7_hetairos":"r_lanze","A7_hoplit":"speer","A7_machimoi":"speer","A7_phalangit":"sarissa","A7_toxotes":"bogen","A8_aksum":"speer","A8_nubisch":"bogen","A9_skythe":"r_bogen","E_elefant":"elefant","F_afr":"fahne","F_frueh":"fahne","F_hell":"fahne","F_hoch":"fahne","F_ind":"fahne","F_kelt":"fahne","F_kr":"fahne","F_nap":"fahne","F_nz":"fahne","F_orient":"fahne","F_ost":"fahne","F_qing":"fahne","F_rom":"fahne","F_so":"fahne","F_spaet":"fahne","G0_mann":"geschuetz","G2_mann":"geschuetz","G3_mann":"geschuetz","G4_mann":"geschuetz","G5_mann":"geschuetz","G6_mann":"geschuetz","K_kamel":"kamel","M1_berserker":"lang","M1_bogen":"bogen","M1_heerbann":"speer","M1_huskarl":"lang","M1_panzerreiter":"r_lanze","M2_armbrust":"armbrust","M2_hellebarde":"stange","M2_knecht":"lang","M2_langbogen":"bogen","M2_pike":"pike","M2_ritter":"r_lanze","M2_sergeant":"speer","M2_templer":"r_lanze","M3_ar_bogen":"bogen","M3_ar_reiter":"r_lanze","M3_ar_schwert":"lang","M3_ar_speer":"speer","M3_kataphrakt":"r_lanze","M3_mamluk":"r_lanze","M3_skutatos":"speer","M3_st_bogen":"r_bogen","M3_st_lanze":"r_lanze","M3_st_speer":"speer","M3_thematen":"lang","M3_toxotes":"bogen","M4_af_bogen":"bogen","M4_af_reiter":"r_lanze","M4_af_schwert":"lang","M4_af_speer":"speer","M4_tuareg":"r_lanze","N1_ar_musket":"muskete","N1_as_musket":"muskete","N1_fluegelhusar":"r_lanze","N1_janitschar":"muskete","N1_karolin":"muskete","N1_kizil":"r_lanze","N1_kosak":"r_lanze","N1_landsknecht":"stange","N1_musketier":"muskete","N1_reiter":"r_lanze","N1_rodela":"schwert","N1_sipahi":"r_lanze","N1_strelitze":"muskete","N2_bey":"r_lanze","N2_grenadier":"muskete","N2_guerilla":"muskete","N2_hochland":"muskete","N2_husar":"r_lanze","N2_jaeger":"muskete","N2_kontin":"muskete","N2_kuerass":"r_lanze","N2_linie":"muskete","N2_nizam":"muskete","N2_reiter":"r_lanze","N2_sepoy":"muskete","O1_ashigaru":"stange","O1_cn_armbrust":"armbrust","O1_cn_dao":"schwert","O1_cn_reiter":"r_lanze","O1_cn_speer":"speer","O1_jp_bogen":"bogen","O1_jp_reiter":"r_bogen","O1_jp_sohei":"stange","O1_jp_speer":"stange","O1_jp_tachi":"zweihand","O1_kr_bogen":"bogen","O1_kr_hwarang":"schwert","O1_kr_schwert":"schwert","O1_kr_speer":"speer","O1_qing_reiter":"r_bogen","O1_qing_schwert":"schwert","O1_qing_speer":"speer","P_pferd":"pferd","R1_comitat":"lang","R1_speer":"speer","S1_in_bogen":"bogen","S1_in_reiter":"r_lanze","S1_in_schwert":"lang","S1_in_speer":"speer","S1_mansab":"r_lanze","S2_kris":"schwert","S2_so_bogen":"bogen","S2_so_reiter":"r_lanze","S2_so_schwert":"schwert","S2_so_speer":"speer","S2_viet":"speer","U1_az_adler":"schwert","U1_az_jaguar":"schwert","U1_az_schwert":"schwert","U1_az_speer":"speer","U1_az_wurf":"wurf","U1_in_keule":"schwert","U1_in_schleuder":"schleuder","U1_in_speer":"speer","U1_pl_bogen":"bogen","U1_pl_keule":"schwert","U1_pl_muskete":"muskete","U1_pl_reiter":"r_lanze","U1_pl_speer":"speer"}, M=ANIMMESS, $=id=>document.getElementById(id), Qp=new URLSearchParams(location.search);
+const b64=s=>{const x=atob(s),u=new Uint8Array(x.length);for(let i=0;i<x.length;i++)u[i]=x.charCodeAt(i);return u.buffer;};
+const holen=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json();});
+const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(2,devicePixelRatio));R.setSize(innerWidth,innerHeight);R.outputEncoding=THREE.sRGBEncoding;document.body.appendChild(R.domElement);
+const S=new THREE.Scene();S.background=new THREE.Color(0x6d7680);const cam=new THREE.PerspectiveCamera(40,innerWidth/innerHeight,.1,300);
+S.add(new THREE.HemisphereLight(0xcfd8e8,0x5a4a36,.9));const sonne=new THREE.DirectionalLight(0xfff0d8,1.5);sonne.position.set(3,6,4);S.add(sonne);
+onresize=()=>{R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();};
+/* Laufband: Streifen alle 0,5 m, wandern mit dem Tempo nach hinten (vorn = +z) */
+const band=(()=>{const c=document.createElement('canvas');c.width=64;c.height=64;const g=c.getContext('2d');g.fillStyle='#6b5c42';g.fillRect(0,0,64,64);g.fillStyle='#54472f';g.fillRect(0,0,64,6);g.fillStyle='#7c6c50';g.fillRect(0,32,64,2);
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(120,120);t.anisotropy=8;t.encoding=THREE.sRGBEncoding;const m=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.MeshLambertMaterial({map:t}));m.rotation.x=-Math.PI/2;S.add(m);return t;})();
+const zeit={value:0},PAL={value:[new THREE.Vector3(.33,.03,.025)]},PAKET={},BEW={};
+async function bew(art){if(BEW[art])return BEW[art];const d=await holen('figuren/b2_'+art+'.json'),A=F2.bewegung(d,b64),t=new THREE.DataTexture(A.f,A.w,A.h,THREE.RGBAFormat,THREE.FloatType);t.needsUpdate=true;
+  return BEW[art]={d,tex:{value:t},gr:{value:new THREE.Vector2(A.w,A.h)},mess:M.paket(d,b64),sattel:sattel(d)};}
+/* Sitzbahn wie sattelBahn im Schlachtkern: vor, hoch, Neigung je Bild */
+function sattel(d){const nm=d.bones.map(b=>b.n),pf=nm.includes('pf_ruecken'),k=nm.indexOf(pf?'pf_ruecken':'el_brust');if(k<0)return null;const P=M.paket(d,b64),S_=d.sitz||(pf?[0,.12,1.45]:[0,-1.05,2.6]),o=[];
+  for(let f=0;f<d.h;f++){const X=M.welt(P,f)[k],w=(f*P.n+k)*4,Q=P.Q,a=Q[w]/32767,e=Q[w+1]/32767,c=Q[w+2]/32767,q=Q[w+3]/32767,rot=(x,y,z)=>{const tx=2*(e*z-c*y),ty=2*(c*x-a*z),tz=2*(a*y-e*x);return[x+q*tx+e*tz-c*ty,y+q*ty+c*tx-a*tz,z+q*tz+a*ty-e*tx];},
+    v=rot(S_[0]-P.J[k][0],S_[1]-P.J[k][1],S_[2]-P.J[k][2]),g=rot(0,-1,0);o.push([-(X[1]+v[1]-S_[1]),X[2]+v[2]-S_[2],Math.atan2(g[2],Math.hypot(g[0],g[1]))]);}
+  return o;}
+async function paket(id){if(PAKET[id])return PAKET[id];const [j,tex]=await Promise.all([holen('figuren/f2_'+id+'.json'),F2.texturen('figuren/f2_'+id)]),b=await bew(j.clips),g=F2.geometrie(j.stufen[0],b64);
+  return PAKET[id]={id,art:j.clips,b,g,mat:F2.material({tex,anim:b.tex,gr:b.gr,zeit,pal:PAL,palN:1})};}
+/* eine Gruppe Instanzen mit eigenem Bewegungszustand (wie setClip im Spiel) */
+function gruppe(p,n){const g=new THREE.BufferGeometry();for(const a in p.g.attributes)g.setAttribute(a,p.g.attributes[a]);g.setIndex(p.g.index);
+  for(const [name,z] of [['aAnim',4],['aAnimAlt',4],['aLoop',3],['aTon',4]])g.setAttribute(name,new THREE.InstancedBufferAttribute(new Float32Array(n*z),z));
+  const m=new THREE.InstancedMesh(g,p.mat,n);m.frustumCulled=false;const T=g.attributes.aTon.array;for(let i=0;i<n;i++){T[i*4]=0;T[i*4+1]=0;T[i*4+2]=1;T[i*4+3]=1;g.attributes.aLoop.array[i*3+2]=-9;m.setMatrixAt(i,new THREE.Matrix4());}
+  S.add(m);return{p,m,n,clip:new Array(n)};}
+const loop=c=>!!c.loop||/sarissa/.test(c.n);
+function setze(G,i,name,rate,neu){const P=G.p.b.mess,c=P.cl[name],A=G.m.geometry.attributes,a=A.aAnim.array,o=A.aAnimAlt.array,l=A.aLoop.array,t=zeit.value,alt=G.clip[i];
+  if(alt&&!neu){const q=i*4;for(let k=0;k<4;k++)o[q+k]=a[q+k];l[i*3+1]=l[i*3]%2;
+    let an=-1;const ph=M.phasen(P);if(ph[alt]!==undefined&&ph[name]!==undefined&&l[i*3]%2){const x=(t-a[q+2])*a[q+3]*30/a[q+1]-ph[alt]+ph[name];an=x-Math.floor(x);}
+    a[q+2]=t-(an>=0?an*c.len/30/rate:loop(c)?(G.n>1?Math.random():0)*c.len/30/rate:0);l[i*3+2]=t;}
+  else{a[i*4+2]=t-(neu?Math.random()*c.len/30:0);l[i*3+2]=-9;for(let k=0;k<4;k++)o[i*4+k]=k===1?1:0;}
+  a[i*4]=c.row;a[i*4+1]=c.len;a[i*4+3]=rate;l[i*3]=loop(c)?1:0;G.clip[i]=name;
+  for(const k of['aAnim','aAnimAlt','aLoop'])A[k].needsUpdate=true;}
+function tempoSetzen(G,i,rate){const a=G.m.geometry.attributes.aAnim.array,q=i*4;if(Math.abs(a[q+3]-rate)<.005||G.m.geometry.attributes.aLoop.array[i*3]%2<1)return;const L=a[q+1]/30;let ph=((zeit.value-a[q+2])*a[q+3])%L;if(ph<0)ph+=L;a[q+3]=rate;a[q+2]=zeit.value-ph/rate;G.m.geometry.attributes.aAnim.needsUpdate=true;}
+let GR=[],haupt=null,tier=null,zuletzt='',beschaeftigt=false;
+const istReiter=id=>/^r_/.test(KITS[id]),tierArt=id=>id==='P_pferd'?'pferd':id==='K_kamel'?'kamel':'elefant';
+const opt=(el,L,w)=>{el.innerHTML=L.map(x=>'<option value="'+x[0]+'">'+x[1]+'</option>').join('');if(L.some(x=>x[0]===w))el.value=w;};
+function figuren(){const r=$('modus').value==='reiter';opt($('fig'),Object.keys(KITS).filter(k=>r?istReiter(k):!/^(P_|K_|E_)/.test(k)).map(k=>[k,k+' ('+KITS[k]+')']),$('fig').value||Qp.get('fig')||(r?'A1_eques':'A1_legion'));$('ltier').style.display=r?'':'none';}
+const einheit=()=>$('modus').value==='reiter'?tier:haupt;   // Gruppe, deren Gang Tempo und Messung bestimmt
+async function aufbauen(){beschaeftigt=true;GR.forEach(G=>S.remove(G.m));GR=[];const mo=$('modus').value,id=$('fig').value;
+  const p=await paket(id),n=mo==='hundert'?100:1;haupt=gruppe(p,n);GR.push(haupt);tier=null;
+  if(mo==='reiter'){tier=gruppe(await paket($('tier').value),1);GR.push(tier);}
+  if(mo==='hundert')for(let i=0;i<n;i++)haupt.m.setMatrixAt(i,new THREE.Matrix4().makeTranslation((i%10-4.5)*1.3,0,(4.5-(i/10|0))*1.5));
+  haupt.m.instanceMatrix.needsUpdate=true;
+  const G=einheit(),L=G.p.b.d.clips.map(c=>[c.n,c.n+(loop(c)?' ↻':'')]);opt($('clip'),L,$('clip').value||Qp.get('clip')||(mo==='reiter'?'trab':'gehen'));opt($('nach'),L,$('nach').value||Qp.get('nach')||(mo==='reiter'?'galopp':'laufen'));
+  wechsel($('clip').value,true);beschaeftigt=false;}
+const tempoVon=(G,n)=>{const c=G.p.b.mess.cl[n];return c.speed?M.tempo(G===tier?tierArt(G.p.id):'fuss',n,c):0;};
+const rateVon=(G,n,v)=>{const c=G.p.b.mess.cl[n];return c.speed&&v>0?M.rate(G===tier?tierArt(G.p.id):'fuss',v,c.speed,1):1;};
+function wechsel(n,neu){const G=einheit(),v=tempoVon(G,n);$('tempo').value=v;for(let i=0;i<G.n;i++)setze(G,i,n,rateVon(G,n,v)*(G.n>1?.92+Math.random()*.16:1),neu||false);
+  if(tier){const rn=/^(sterben)/.test(n)?'sterben_hinten':'reiten';setze(haupt,0,haupt.p.b.mess.cl[rn]?rn:'stehen',1,neu||false);}
+  zuletzt=n;messen();}
+function messen(){const G=einheit(),P=G.p.b.mess,n=zuletzt,z=$('nach').value,c=P.cl[n],art=G===tier?tierArt(G.p.id):G.p.art,v=+$('tempo').value,f=x=>x.toFixed(1).replace('.',',');
+  let s=G.p.id+' · '+n+' ('+c.len+' Bilder'+(loop(c)?', Schleife':'')+')\n';
+  s+='Fußgleiten: '+(c.speed&&v>0?f(M.gleiten(P,n,v,M.rate(art,v,c.speed,1),1))+' cm/Schritt':'– (kein Gang)')+'\n';
+  if(loop(c))s+='Naht der Schleife: '+f(M.naht(P,n))+' cm\n';
+  const u=M.uebergang(P,n,z);if(u)s+='Übergang → '+z+':\n  Sprung '+f(u.mittel)+' cm (max '+f(u.max)+' cm, '+u.knochen+')\n  Glieder gestaucht bis '+f(u.schrumpf)+' %';
+  $('m').textContent=s;}
+function alleMessen(){const t=$('t');t.style.display='block';t.textContent='rechnet …';setTimeout(async()=>{let L=[];const arten=[...new Set(Object.values(KITS))].concat(['pferd','elefant','kamel']);
+  for(const a of new Set(arten)){try{L=L.concat(M.alle((await bew(a)).mess,a));}catch(e){}}
+  L.sort((a,b)=>b.note-a.note);const G=[],da=new Set();for(const r of L){const k=r.mass+r.fall;if(!da.has(k)){da.add(k);G.push(r);if(G.length===10)break;}}
+  t.innerHTML='<table><tr><th>Maß</th><th>Kampfart</th><th>Fall</th><th>Wert</th><th>Zusatz</th></tr>'+G.map(r=>'<tr><td>'+r.mass+'</td><td>'+r.art+'</td><td>'+r.fall+'</td><td>'+r.wert.toFixed(1).replace('.',',')+(r.mass==='schrumpf'?' %':' cm')+'</td><td>'+r.zusatz+'</td></tr>').join('')+'</table>';window.TABELLE=G;},30);}
+$('modus').value=Qp.get('modus')||'einzeln';$('zeit').value=Qp.get('zeit')||1;if(Qp.get('az'))$('az').value=Qp.get('az');if(Qp.get('dist'))$('dist').value=Qp.get('dist');
+$('modus').onchange=()=>{$('fig').value='';$('clip').value='';$('nach').value='';figuren();aufbauen();};$('fig').onchange=$('tier').onchange=aufbauen;
+$('clip').onchange=()=>wechsel($('clip').value,true);$('nach').onchange=messen;
+$('tempo').oninput=()=>{const G=einheit();for(let i=0;i<G.n;i++)tempoSetzen(G,i,rateVon(G,zuletzt,+$('tempo').value));messen();};
+let von='',senken=null;
+/* wie setClip: aus dem einmaligen Jubel erst den Arm senken (Clip rückwärts), dann wechseln */
+function jubelSenken(b){const G=einheit(),c=G.p.b.mess.cl[zuletzt],a=G.m.geometry.attributes.aAnim.array;for(let i=0;i<G.n;i++){a[i*4+3]=-1.4;a[i*4+2]=zeit.value;}G.m.geometry.attributes.aAnim.needsUpdate=true;senken={b,bis:zeit.value+(c.len-1)/42};}
+const uebergang=()=>{if(senken)return;const a=zuletzt,b=a===$('nach').value?von:$('nach').value;if(!b)return;if(a!==$('nach').value)von=a;const z=$('nach').value;if(/^jubeln/.test(a)&&!loop(einheit().p.b.mess.cl[a]))jubelSenken(b);else wechsel(b,false);$('clip').value=b;if(z!==$('nach').value)$('nach').value=z;};
+$('los').onclick=uebergang;$('alle').onclick=()=>$('t').style.display==='block'?($('t').style.display='none'):alleMessen();
+let last=performance.now(),autoT=0,weg=0;
+function bild(t){const dt=Math.min(.1,(t-last)/1000)*+$('zeit').value;last=t;
+  if(!beschaeftigt){zeit.value+=dt;const v=+$('tempo').value;weg+=v*dt;band.offset.y=(weg*2)%1;
+    if(senken&&zeit.value>=senken.bis){const b=senken.b;senken=null;wechsel(b,false);}
+    if($('auto').checked&&(autoT+=dt)>2){autoT=0;uebergang();}
+    if(tier){const A=tier.m.geometry.attributes.aAnim.array,c=A[1],k=(zeit.value-A[2])*A[3]*30,f=A[0]+(tier.m.geometry.attributes.aLoop.array[0]%2?((k%c)+c)%c:Math.max(0,Math.min(c-1,k)))|0,SB=tier.p.b.sattel;
+      const art=tierArt(tier.p.id),mh0=art==='elefant'?1.98:art==='kamel'?1.30:.62,mf0=art==='elefant'?1.05:art==='kamel'?-.06:-.05,s=SB?SB[f]:[0,0,0],p=s[2]*.8,mh=mh0+s[1],mf=mf0+s[0],cp=Math.cos(p),sp=Math.sin(p);
+      haupt.m.setMatrixAt(0,new THREE.Matrix4().makeRotationX(-p).setPosition(0,mh*cp+mf*sp,-mh0*sp+mf*cp));haupt.m.instanceMatrix.needsUpdate=true;}}
+  $('tv').textContent=(+$('tempo').value).toFixed(1);$('zv').textContent=(+$('zeit').value).toFixed(2)+'×';
+  const az=+$('az').value,d=+$('dist').value*($('modus').value==='hundert'?3:1),y=$('modus').value==='reiter'?1.6:1;cam.position.set(Math.sin(az)*d,y+d*($('modus').value==='hundert'?.45:.14),Math.cos(az)*d);cam.lookAt(0,y,0);
+  R.render(S,cam);requestAnimationFrame(bild);}
+figuren();aufbauen().then(()=>{window.BEREIT=true;requestAnimationFrame(bild);}).catch(e=>{$('m').textContent='Fehler: '+e.message;console.error(e);});
+window.PRUEF={uebergang,alleMessen,get zahl(){return $('m').textContent;}};
+</script></body></html>
