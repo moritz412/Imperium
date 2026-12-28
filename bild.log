@@ -1,0 +1,5 @@
+PASS almogavar: Figur in der Schlacht  [{"x":-6,"z":0,"f":0,"s":0,"p":"M2_almogavar","n":"Almogavaren","mor":62,"atk":16.3,"def":14.8},{"x":6,"z":0,"f":0,"s":0,"p":"N1_rodela","n":"Degenfechter","mor":62,"atk":11,"def":10}]
+PASS langkerl: Figur in der Schlacht  [{"x":-6,"z":0,"f":0,"s":0,"p":"N1_langerkerl","n":"Lange Kerls","mor":81,"atk":8.9,"def":10.5},{"x":6,"z":0,"f":0,"s":0,"p":"N2_linie","n":"Füsiliere","mor":65,"atk":8,"def":9.4}]
+PASS keine Seitenfehler  []
+3/3
+ENDE 0 nach 191 s
