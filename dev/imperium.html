@@ -33028,10 +33028,24 @@ function eschEnde(r){
     if(uns){showModal(`${heroHtml(gut?'battle_win':'battle_lose',S.turn,true)}<h2>${gut?'Der Hinterhalt ist zerschlagen':'Die Straße gehört ihnen'}</h2><p>${gut?`Sie hatten eine Kolonne erwartet. ${esc(genOf(e).n)} hat ihnen eine Schlacht gegeben.`:'Zwischen den Hängen war kein Platz zum Fliehen. Wenige kommen zurück.'}</p><div class="stats"><div><span>Eigene Verluste</span><b>${zahl(v.le)}</b></div><div><span>Verluste des Feindes</span><b>${zahl(v.lx)}</b></div></div>`,[{label:'Weiter',cls:'primary',fn:()=>B.done()}]);return;}
     showModal(`${heroHtml(gut?'battle_win':'battle_lose',S.turn,true)}<h2>${gut?'Der Überfall ist geglückt':'Der Überfall ist gescheitert'}</h2><p>${gut?`${esc(genOf(x).n)} hat die Kolonne zerschlagen. ${e.units.length?'Der Rest flieht.':'Niemand bringt die Nachricht nach Hause.'}`:'Der Feind hat sich auf der Straße gesammelt. Der Wald hat euch nicht geholfen.'}</p><div class="stats"><div><span>Verluste des Feindes</span><b>${zahl(v.le)}</b></div><div><span>Eigene Verluste</span><b>${zahl(v.lx)}</b></div></div>`,[{label:'Weiter',cls:'primary',fn:()=>B.done()}]);return;}
   B.ctx.eschGen=!!eschFeldherr;   // neue Schlacht: Schicksal des Feldherrn aus dem Gefecht statt Würfel 12 %
-  const res=concludeAttack(B.ctx,attWin);res.feldherr=eschFeldherr;eschGenSchicksal(B,eschFeldherr);battleLog(res);try{res.regH=(res.regH||'')+nbText(B.ti);}catch(e){}
+  const zitAlt=P.owner,res=concludeAttack(B.ctx,attWin);try{zitNachSchlacht(B.ti,zitAlt,res,r.zitadelle);}catch(e){console.warn('Zitadelle',e);}res.feldherr=eschFeldherr;eschGenSchicksal(B,eschFeldherr);battleLog(res);try{res.regH=(res.regH||'')+nbText(B.ti);}catch(e){}
   if(B.attSide===0){UI.mode=res.captured?'prov':'idle';UI.sel=res.captured?B.ti:null;UI.army=null;}
   refreshOwnership();refresh();showBattle(res,B.done);
 }
+/* ---------- Zitadelle aushungern (28.12., dev/docs/regeln_belagerung.md Teil D) ----------
+   Wählt der Angreifer in der Schlacht „Stadt halten“, gehört ihm die Stadt; die Zitadelle bleibt eingeschlossen und fällt nach ZIT_RUNDEN Runden.
+   Kein Verlust und keine weitere Folge. Erhält erst Wirkung, wenn der Schlachtkern hier das Feld `zitadelle` liefert. */
+const ZIT_RUNDEN=3;
+function zitNachSchlacht(ti,alt,res,z){const P=S.prov[ti];delete P.zit;
+  if(!res.captured||!z||z.wahl!=='halten')return;
+  P.zit={a:P.owner,v:alt,n:z.besatzung|0,r:ZIT_RUNDEN};
+  if(P.owner===S.player||alt===S.player)addLog(`${PROV_DEF[ti].city||PROV_DEF[ti].name}: Die Stadt ist genommen, ${zahl(P.zit.n)} Mann halten noch die Zitadelle. Sie fällt in ${ZIT_RUNDEN} Runden.`,true,P.owner===S.player?'info':'bad');}
+function zitRunde(){for(let ti=0;ti<S.prov.length;ti++){const P=S.prov[ti],z=P&&P.zit;if(!z)continue;
+  if(P.owner!==z.a){delete P.zit;continue;}   // die Stadt hat wieder den Besitzer gewechselt
+  if(--z.r>0)continue;delete P.zit;
+  if(z.a===S.player||z.v===S.player)addLog(`${PROV_DEF[ti].city||PROV_DEF[ti].name}: Die ausgehungerte Zitadelle ergibt sich.`,true,z.a===S.player?'good':'bad');}}
+{const _r=siegeRound;siegeRound=function(){_r.apply(this,arguments);try{zitRunde();}catch(e){console.warn('Zitadelle',e);}};
+ const _p=stadtProblem;stadtProblem=function(pi){const P=S.prov[pi],z=P.zit;if(z&&z.a===P.owner&&!siegeAt(pi))return{t:'Die Zitadelle ist eingeschlossen.',l:`Sie ergibt sich in ${z.r} ${z.r===1?'Runde':'Runden'}`,c:1};return _p.apply(this,arguments);};}
 /* ---------- Angriffsfenster, Weg in die Schlacht und Schlachtfelder (22.12.) ---------- */
 const WETN={klar:'Klares Wetter',regen:'Regen: Bögen schwächer',nebel:'Nebel: Fernkampf nur nah',schnee:'Schnee: Truppen langsamer',hitze:'Hitze: Truppen ermüden'};
 const armZus=L=>{const z={};for(const a of L)for(const u of a.units)if(u.men>0)z[u.r]=(z[u.r]||0)+u.men;return['spear','sword','missile','cav','art'].filter(k=>z[k]).map(k=>[({spear:'Speere',sword:'Schwerter',missile:'Schützen',cav:'Reiter',art:'Geschütze'})[k],z[k]]);};
