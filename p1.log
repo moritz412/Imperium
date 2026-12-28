@@ -1,0 +1,11 @@
+OK   ?punkt=1: Kreis hinter Seite 1  {"x":0,"z":120,"r":22,"seite":1,"zeit":60,"uhr":0,"a":0,"d":0,"fertig":false,"ring":true}
+FAIL Uhr lief mit Angreifer allein  uhr=0.0
+OK   Verteidiger im Kreis hält die Uhr an  [0,{"u":0,"d":1,"a":1}]
+FAIL Angreifer außerhalb: Uhr sinkt zurück  0.0 -> 0.0
+OK   Sieg des Angreifers (Seite 0) durch Eroberung  {"x":0,"z":120,"r":22,"seite":1,"zeit":60,"uhr":60,"a":1,"d":0,"fertig":true,"ring":true}
+OK   Restdauer passt zur Uhr (60 s Gesamt)  gebraucht 60.0 s, erwartet ~60.0 s (Uhr stand bei 0.0)
+OK   Endtext nennt die Siedlung  Sieg  Die Siedlung ist erobert.  Hastati I Rest 40 · geflohen 0 · gefallen 0 · A
+OK   keine Seitenfehler
+
+6 OK, 2 FAIL
+ENDE 1 nach 34 s
