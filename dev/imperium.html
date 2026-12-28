@@ -32874,6 +32874,13 @@ const BDIFF_N=['Leicht','Normal','Schwer','Sehr schwer'];
 let startBDiff=1;try{const d=localStorage.getItem('imperium.bdiff');if(d!=null)startBDiff=Math.max(0,Math.min(3,+d||0));}catch(e){}
 const bdiffNow=()=>S&&S.bdiff!=null?Math.max(0,Math.min(3,S.bdiff|0)):1;   // alte Spielstände ohne bdiff: Normal
 function eschGewollt(){try{if(/[?&]eschlacht=1(&|$)/.test(location.search))return true;}catch(e){}return!!ESCFG.an;}
+/* Höhenburg in der Kampagne (28.12.): Wer im Hochmittelalter Europas eine zur Burg ausgebaute Siedlung stürmt, kämpft um Höfe und Bergfried statt um eine Stadt.
+   Nur wenn die Besatzung hineinpasst (höchstens sieben Einheiten, höchstens zwei zu Pferd, keine Geschütze), sonst bleibt es bei der Stadtmauer. Schalter BURG_KAMPAGNE. */
+const BURG_KAMPAGNE=true;
+function burgGeht(ti,gel,E,att){if(!BURG_KAMPAGNE||ep()!==2||!gel||!gel.mauer||!gel.mauer.sturm||gel.mauer.stil||gel.mauer.art!=='stein'||pKind(ti)!=='burg'||isCapP(ti))return false;const d=E.filter(e=>e.s===(att?1:0)&&!e.verst);
+  return d.length>0&&d.length<=7&&d.filter(e=>e.rolle==='cav'&&e.tag!=='gen').length<=2&&!d.some(e=>e.rolle==='art'||e.rolle==='ele');}
+function burgAus(ti,gel,E,att){const s=S.sieges&&S.sieges[ti],w=S.prov[ti].b.walls||0,f=S.prov[ti].owner,n=E.filter(e=>e.s===(att?1:0)&&!e.verst).length;
+  return{stufe:w>=2||n>5?2:1,seite:gel.mauer.seite,saat:1+ti%40,schaden:gel.mauer.schaden,vorrat:Math.max(0,3+w-(s?s.t||0:0)),entsatz:S.armies.some(a=>a.f===f&&a.p!==ti&&a.units.length&&ADJ[ti].includes(a.p)),pluendert:false};}
 function eschGeeignet(a,ti){
   try{if(ESCH||!eschGewollt()||!S||S.mp||typeof schlachtKern!=='function')return false;
     // Mauern (22.12.): sturmreif = Sturm in der neuen Schlacht (gel.mauer.sturm), vorher treffen sich die Heere vor den Toren
@@ -33006,7 +33013,7 @@ function eschStart(args){
     if(gel.mauer&&P.gar>0&&stormOk(a.f,ti,a)){const e=siegeEq(a.f,ti);gel.mauer.sturm=true;gel.mauer.toroffen=gaTor(ti,a.f)==='offen'?1:0;gel.mauer.ring=ringGeht(gel.mauer);gel.mauer.grad=festGrad(ti,gel.mauer);gel.mauer.geraet={lad:e.lad,ram:e.ram||e.tow,tow:e.tow,bat:e.bat&&!gel.mauer.stil};
       if(gel.mauer.geraet.bat&&gel.mauer.art!=='holz'){const f=a.f,sd=playerAttacker?0:1;einheiten.push({s:sd,volk:f,...eschVolk(f),kultur:facCul(f)||'latein',rolle:'art',variante:'kanone',epoche:ep(),mann:40,name:'Belagerungsbatterie',tag:'batterie',minFig:8,x:sd?88:-88,z:sd?48:-48,mult:{atk:1,def:1,mor:10}});}}   // v372: die schweren Geschütze der Belagerung, gehören nicht zum Heer   // Belagerung und Verwüstung sieht man der Stadt an
     if(args.nacht)gel.nacht={von:playerAttacker?0:1};
-    gel.wetter=wetterVon(ti);if(args.frei)freiGel(gel,args.frei,ti,playerAttacker);if(args.frei&&gel.mauer&&gel.mauer.sturm)gel.mauer.orte=1;   // dasselbe Wetter, das die Karte zeigt
+    gel.wetter=wetterVon(ti);if(args.frei)freiGel(gel,args.frei,ti,playerAttacker);if(args.frei&&gel.mauer&&gel.mauer.sturm)gel.mauer.orte=1;if(!args.frei&&!HI&&!LG&&burgGeht(ti,gel,einheiten,playerAttacker)){gel.burg=burgAus(ti,gel,einheiten,playerAttacker);gel.typ='plain';gel.form=undefined;gel.kueste=false;if(gel.klima==='wueste')gel.klima='mittelmeer';}   // dasselbe Wetter, das die Karte zeigt
     if(ty!=='mountain'&&!HI&&!args.frei){   // Fluss wie in der alten Schlacht: Provinz am Fluss (RIVER_PTS nahe der Hauptstadt / Angriff über einen Fluss), sonst 10 % Zufall
       const cap=CAP[ti],nearR=(cap&&RIVER_PTS.some(q=>Math.hypot(q[0]-cap.x,q[1]-cap.z)<0.9))||!!(ctx&&ctx.res&&ctx.res.river);
       if(nearR||((ti*977+(S.turn||0)*31)>>>0)%100<10){const fr=k=>((Math.sin((ti*131+(S.turn||0))*12.9898+k*78.233)*43758.5453)%1+1)%1;const li=-(40+fr(2)*70),re=40+fr(3)*70,br=roadLv(ti)>0||fr(4)<[.25,.3,.45,.6,.75][ep()]||0;gel.fluss=br?Object.assign({z:(fr(1)-.5)*12},fr(5)<.5?{fords:[li*1.1],bruecken:[re*.45]}:{fords:[re*1.1],bruecken:[li*.45]},{stil:flussBr(cul0,ti)}):{z:(fr(1)-.5)*12,fords:[li,re]};}
@@ -33067,6 +33074,8 @@ function eschEnde(r){
   if(best&&best.k>=5)addLog(`Herausragend in der Schlacht: ${best.n} mit ${best.k} Abschüssen (+${best.add} Erfahrung${best.r0?', jetzt '+RANKS[rankOf(best.r0)].n:''}).`,false,'good');
   if(!attWin&&milN&&!E.args.lager)P.gar=clamp(Math.round(gar/120*7),1,PROV_DEF[B.ti].gar);   // Garnison zurück (Verteidiger gewinnt)
   try{nbMerken(E,r,winSide);}catch(e){console.warn('Narben',e);}
+  try{const b=r.burg&&r.burg.ergebnis;if(b&&attWin){const c=PROV_DEF[B.ti].city||PROV_DEF[B.ti].name;if(b.wahl==='feuer')P.ms=Math.max(P.ms||0,.8);
+    addLog({abzug:`Die Besatzung von ${c} durfte frei abziehen.`,feuer:`Der Bergfried von ${c} ist ausgebrannt. Die Burg muss instand gesetzt werden.`,sturm:`Der Bergfried von ${c} wurde gestürmt, die letzte Besatzung ist gefangen.`,leer:`Der Bergfried von ${c} stand leer.`}[b.wahl]||`Die Burg ${c} ist gefallen.`,true,winSide===0?'good':'bad');}}catch(e){console.warn('Burg',e);}
   eschAbbau();try{schlachtHeim(E.args);}catch(e){}
   if(E.args.lager){const L=E.args.lager;try{eschGenSchicksal(B,eschFeldherr);}catch(er){}const res=reliefBattle(E.args.a,B.ti,{win:attWin,am:L.m0[0],dm:L.m0[1]});removeEmpty();if(res)res.feldherr=eschFeldherr;refreshOwnership();refresh();B.done(res);return;}
   if(E.args.hinter){const{x,e,m0,uns}=E.args.hinter,gut=winSide===0;try{eschGenSchicksal(B,eschFeldherr);}catch(er){}const v=ambushFolge(x,e,uns?!gut:gut,m0[0],m0[1]);removeEmpty();refreshOwnership();refresh();
