@@ -1,0 +1,22 @@
+REICH rom WELT 0 Runden 150 Fenster je Runde 2.11 höchstens 11 Runden ohne 19 Wörter im Mittel 30
+VERLAUF 1 2 2 4 2 0 0 1 1 4 4 2 2 2 2 1 3 1 1 1 3 1 3 5 1 1 0 1 1 3 2 2 3 0 0 1 3 2 4 0 2 2 0 11 5 2 1 1 4 2 1 2 2 1 1 0 2 4 1 3 1 4 1 1 0 0 0 2 1 3 1 3 1 2 6 2 5 1 1 1 1 0 9 4 1 1 0 1 1 5 3 0 4 1 1 1 1 2 2 2 1 4 3 6 2 1 2 1 7 3 3 0 3 1 8 3 3 2 2 5 2 1 0 0 7 1 3 1 3 1 4 1 3 1 2 1 5 1 2 0 7 1 3 1 0 3 3 2 1 1
+ARTEN Eroberung 44 | Ereignis 31 | Eine Gesandtschaft 30 | Mission oder Zwang 20 | Meldung · Verlust 19 | Erzfeind 13 | Historisches Ereignis 12 | Folge deiner Entscheidung 12 | Herrscherhaus 11 | Weltgeschehen · Hungersnot 9 | Zwischen den Religionen 8 | Heer 7 | Krise der Epoche 4 | # Gold, # Runden. Du entscheidest am En 4 | Wie soll es enden? 4 | Es ist gelungen 4 | Völkerwanderung · Wanderzug 4 | Ist vorbereitet. 4 | Angriff durch Seldschuken 4 | Folge deiner Tat 3 | Krise der Epoche, Nachspiel 3 | Belagerungen #, Abwehren # 3 | Epochenwechsel · Entscheidung 3 | Epochenwechsel · Reform 3 | Ordnung +#,#, dauerhaft 2
+RUNDE 4 Reiche Ernte > Eine Gesandtschaft > Caralis ist gefallen > Asculum ist gefallen
+RUNDE 10 Claudia besteigt den Thron > Olympische Spiele > Der Keltensturm > Der Keltensturm
+RUNDE 11 Kimbern und Teutonen > Ein Heer bekommt einen Namen > Der Glaube in Edetaner > Saguntum ist gefallen
+RUNDE 16 Das Kind mit dem Siegelring > Der Glaube in Oretaner > Castulo ist gefallen
+RUNDE 18 Heiratsangebot aus Athen > Der Keltensturm > Eine Gesandtschaft
+RUNDE 20 Kimbern und Teutonen > Hungersnot in Osthispanien > Bitte aus Keltiberer
+RUNDE 21 Asculum ist gefallen > Der Mann im Vorzimmer > Der Glaube in Bastetaner > Der Keltensturm: schwer gezeichnet > Malaka ist gefallen
+RUNDE 25 Alalia ist gefallen > Eine Gesandtschaft > Eine Gesandtschaft
+SPITZE 39 [["Völkerwanderung","Es drohen wandernde Völker, Föderaten un",90],["Christentum erfasst dein Reich","Epochenwechsel · Glaube",81],["Die Zeit der Eroberer","Belagerungen 0, Abwehren 2",57],["Die Grenzen brennen","Epochenwechsel · Entscheidung",94],["Eine Reform für Rom","Epochenwechsel · Reform",49],["Der Sturm der Hunnen","",44],["Vom Stadtstaat zur Herrin Italiens","Geschichte · Deine Geschichte beginnt🔊 ",141],["Südhispanien sagt sich los","Zeitenwende",112],["Caralis","Kundschafter",39],["Die Völker am Grenzfluss","Bononia, Arretium und Spoletium: je 6 Ma",158],["Die Völker am Grenzfluss","Bononia, Arretium und Spoletium: je 6 Ma",129]]
+PERSONENFENSTER 0
+STAND {"r":23,"prov":9,"gold":48,"ordnung":5.49,"personen":0,"pe":0}
+STAND {"r":46,"prov":18,"gold":183,"ordnung":2.82,"personen":0,"pe":0}
+STAND {"r":71,"prov":26,"gold":522,"ordnung":7.65,"personen":0,"pe":0}
+STAND {"r":96,"prov":29,"gold":1139,"ordnung":11.29,"personen":0,"pe":0}
+STAND {"r":121,"prov":32,"gold":6,"ordnung":5.93,"personen":0,"pe":0}
+STAND {"r":142,"prov":32,"gold":2314,"ordnung":4.18,"personen":0,"pe":0}
+ENDE {"r":142,"prov":32,"gold":2314,"ordnung":4.18,"personen":0,"pe":0} MITTEL Ordnung 6.09 Gold 645 Provinzen 22.0
+FEHLER []
+ENDE 0 nach 389 s

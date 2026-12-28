@@ -1,0 +1,22 @@
+REICH rom WELT 0 Runden 150 Fenster je Runde 1.53 höchstens 14 Runden ohne 30 Wörter im Mittel 65
+VERLAUF 1 3 1 2 1 0 0 0 0 1 4 1 4 1 3 0 3 1 2 1 1 2 2 0 1 2 0 0 1 0 0 1 0 2 2 2 2 3 1 1 1 5 0 14 2 0 2 1 2 1 1 0 1 1 2 3 3 1 1 1 1 2 1 2 1 0 0 1 3 2 1 1 2 2 2 1 1 1 0 2 0 0 9 1 1 2 2 1 3 1 3 1 1 1 3 1 1 2 4 3 2 1 1 1 0 0 2 4 0 1 1 3 1 1 1 0 1 1 1 2 0 7 3 1 1 5 1 3 1 1 2 3 2 0 1 0 1 1 1 1 0 0 0 2 1 2 3 0 1 1
+ARTEN Ereignis 44 | Eine Gesandtschaft 31 | Folge deiner Entscheidung 14 | Historisches Ereignis 12 | Erzfeind 9 | Herrscherhaus 8 | Zwischen den Religionen 8 | Eroberung 7 | Folge deiner Tat 6 | Völkerwanderung · Wanderzug 6 | Krise der Epoche 4 | Krise der Epoche, Nachspiel 3 | Friedenskongress 3 | Epochenwechsel · Entscheidung 3 | Epochenwechsel · Reform 3 | Ist vorbereitet. 3 | Angriff +# %, dauerhaft 2 | Angriff durch Samniten 2 | Reate und Roma: je # Mann mehr Garnison, 2 | Überfall in der Nacht 2 | Kimbern und Teutonen 2 | Heer 2 | Angriff durch Karthago 2 | Bitte aus Numider 2 | Krise der Epoche, Ausbruch 2
+RUNDE 2 Ein fähiger Feldherr > Olbia ist gefallen > Alalia ist gefallen
+RUNDE 10 Olympische Spiele > Der Mann im Vorzimmer > Der Keltensturm > Der Keltensturm
+RUNDE 11 Kimbern und Teutonen > Ein Heer bekommt einen Namen > Eine Gesandtschaft > Capua ist gefallen
+RUNDE 12 Karthago > Eine Gesandtschaft > Beneventum ist gefallen
+RUNDE 14 Karthago > Valeria besteigt den Thron > Plünderer
+RUNDE 33 Aufstieg: Konsul von Tyrrhenische Inseln > Ein Heer bekommt einen Namen > Messana ist gefallen
+RUNDE 37 Ein Denker > Roma > Eine Gesandtschaft > Eine Gesandtschaft > Eine Gesandtschaft
+RUNDE 39 Völkerwanderung > Christentum erfasst dein Reich > Die Zeit der Gesetzgeber > Die Grenzen brennen > Eine Reform für Rom > Der Sturm der Hunnen > Kineas ist erwachsen > Vom Stadtstaat zur Herrin Italiens > Süditalien sagt sich los > Wie soll es enden? > Es ist gelungen > Die Völker am Grenzfluss > Die Völker am Grenzfluss > Die Völker am Grenzfluss
+SPITZE 39 [["Völkerwanderung","Es drohen wandernde Völker, Föderaten un",108],["Christentum erfasst dein Reich","Epochenwechsel · Glaube",81],["Die Zeit der Gesetzgeber","Belagerungen 0, Abwehren 0",60],["Die Grenzen brennen","Epochenwechsel · Entscheidung",94],["Eine Reform für Rom","Epochenwechsel · Reform",49],["Der Sturm der Hunnen","",44],["Kineas ist erwachsen","Folge deiner Entscheidung",85],["Vom Stadtstaat zur Herrin Italiens","Geschichte · Deine Geschichte beginnt🔊 ",139],["Süditalien sagt sich los","Zeitenwende",116],["Wie soll es enden?","",45],["Es ist gelungen","",19],["Die Völker am Grenzfluss","Reate, Roma und Consentia: je 6 Mann meh",150],["Die Völker am Grenzfluss","Ist vorbereitet.",122],["Die Völker am Grenzfluss","Ist vorbereitet.",72]]
+PERSONENFENSTER 0
+STAND {"r":21,"prov":7,"gold":6,"ordnung":9.16,"personen":0,"pe":0}
+STAND {"r":46,"prov":7,"gold":113,"ordnung":5.89,"personen":0,"pe":0}
+STAND {"r":71,"prov":7,"gold":3,"ordnung":7.89,"personen":0,"pe":0}
+STAND {"r":95,"prov":7,"gold":18,"ordnung":10.41,"personen":0,"pe":0}
+STAND {"r":120,"prov":7,"gold":0,"ordnung":10.3,"personen":0,"pe":0}
+STAND {"r":145,"prov":7,"gold":468,"ordnung":11.59,"personen":0,"pe":0}
+ENDE {"r":145,"prov":7,"gold":468,"ordnung":11.59,"personen":0,"pe":0} MITTEL Ordnung 8.98 Gold 143 Provinzen 6.9
+FEHLER []
+ENDE 0 nach 318 s

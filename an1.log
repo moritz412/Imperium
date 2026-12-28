@@ -1,0 +1,22 @@
+REICH rom WELT 0 Runden 150 Fenster je Runde 1.68 höchstens 12 Runden ohne 27 Wörter im Mittel 20
+VERLAUF 1 2 1 1 2 0 1 0 0 1 4 4 1 2 2 5 1 0 1 2 1 2 1 0 1 3 1 4 1 0 1 1 1 3 1 2 1 3 1 0 1 0 1 2 0 0 1 0 0 3 1 0 0 10 1 2 1 1 2 1 3 1 1 1 1 1 7 1 2 1 0 1 1 3 2 2 0 1 2 3 2 1 1 1 2 1 6 1 1 0 2 2 0 1 0 2 1 2 0 6 2 1 2 1 5 1 4 0 1 1 3 2 2 1 1 1 3 2 2 1 3 3 5 3 0 1 1 6 0 0 1 1 1 0 2 1 1 0 12 2 4 5 1 1 1 2 0 2 3 2
+ARTEN Eine Gesandtschaft 36 | Ereignis 30 | Erzfeind 17 | Eroberung 13 | Angriff durch Karthago 13 | Historisches Ereignis 7 | Herrscherhaus 7 | Zwischen den Religionen 7 | Meldung · Verlust 6 | Ist vorbereitet. 6 | Angriff durch Mauren 6 | Völkerwanderung · Wanderzug 5 | Heer 4 | Krise der Epoche 4 | # Gold, # Runden. Du entscheidest am En 4 | Friedenskongress 4 | Wie soll es enden? 4 | Überfall in der Nacht 3 | Mission oder Zwang 3 | Krise der Epoche, Nachspiel 3 | Es ist gelungen 3 | Belagerungen #, Abwehren # 3 | Epochenwechsel · Entscheidung 3 | Epochenwechsel · Reform 3 | Ordnung +#,#, dauerhaft 2
+RUNDE 10 Olympische Spiele > Der Keltensturm > Der Keltensturm > Eine Gesandtschaft
+RUNDE 11 Kimbern und Teutonen > Ein Heer bekommt einen Namen > Der Glaube in Edetaner > Saguntum ist gefallen
+RUNDE 15 Karthago > Caralis ist gefallen > Cornelia besteigt den Thron > Ungemischter Wein > Saguntum ist gefallen
+RUNDE 20 Karthago > Eine Gesandtschaft > Eine Gesandtschaft
+RUNDE 21 Quintus besteigt den Thron > Aufruhr > Der Keltensturm: überstanden > Eine Gesandtschaft
+RUNDE 24 Karthago > Der Söldnerkrieg > Ein Anschlag droht
+RUNDE 26 Friedenskongress auf Einladung von Epirus > Wie soll es enden? > Es ist gelungen
+RUNDE 35 Heiratsangebot aus Bithynien > Wasser für die Unterstadt > Bitte aus Samniten
+SPITZE 117 [["Frühe Neuzeit","Es drohen Glaubensspaltung und aufsässig",1],["Die Zeit der Gesetzgeber","Belagerungen 0, Abwehren 0",1],["Das neue Geld","Epochenwechsel · Entscheidung",1],["Eine Reform für Rom","Epochenwechsel · Reform",1],["Was soll diese Zeit bringen?","Wachstum +5 %, dauerhaft",1],["Sultanat Marokko","Erzfeind",1],["Die Zeit der Burgen: Rom","Geschichte · Neues Kapitel🔊 Vorlesen au",1],["Ein Anschlag droht","75 Gold, 2 Runden. Du entscheidest am En",1],["Etwas, das bleibt","Statthalter · Cosimo Visconti",1],["Eine Gesandtschaft","",1],["Eine Gesandtschaft","",1],["Eine Gesandtschaft","",1]]
+PERSONENFENSTER 6
+STAND {"r":20,"prov":5,"gold":87,"ordnung":5.54,"personen":4,"pe":2}
+STAND {"r":36,"prov":5,"gold":329,"ordnung":8.92,"personen":3,"pe":4}
+STAND {"r":57,"prov":7,"gold":85,"ordnung":6.8,"personen":3,"pe":6}
+STAND {"r":79,"prov":10,"gold":521,"ordnung":14.17,"personen":5,"pe":8}
+STAND {"r":104,"prov":7,"gold":402,"ordnung":12.67,"personen":5,"pe":10}
+STAND {"r":129,"prov":8,"gold":464,"ordnung":6.18,"personen":5,"pe":13}
+ENDE {"r":129,"prov":8,"gold":464,"ordnung":6.18,"personen":5,"pe":13} MITTEL Ordnung 7.68 Gold 255 Provinzen 6.9
+FEHLER []
+ENDE 0 nach 295 s
