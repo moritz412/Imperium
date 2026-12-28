@@ -1,0 +1,13 @@
+ZI {"ep":3,"grad":4,"saat":1,"lade":11,"rech":9,"e":"niederlage","t":305,"gef":[233,70],"np":[304,304],"rest":[0,146],"uhr":0,"abbruch":null,"auf":[72,"b"],"offen":"bt","ort":{"aussen":247,"mauer":28,"innen":0},"tor":[89,0,100],"wand":5}
+LAGE 1 [2,304,304,0,"",["F33-67g528","F33-60g528","F33-55g528","F33-59g528","N40-85s","N40-75s","N40-80s","R20-98s","R20-80s","A12-98s*-3144"]]
+LAGE 1 [62,257,304,0,"",["F24-34s384","F33-34s528","F33-34s528","N40-17g>0","N40-41g>-6","N35-37g>6","R20-98s","R20-80s","A12-98s*-3126"]]
+LAGE 1 [122,177,229,0,"b",["F12-33s168","F33-34s462","F27-34s405","N30-6s>0","N34-28g>-6","R11-6k","R18-38g","A12-99s106"]]
+LAGE 1 [180,101,191,0,"b",["F10-34k111","F32-32s384","N22-5s>0","N11-10s>-6","R14-29k","A12-99s96"]]
+LAGE 1 [240,54,182,1,"bt",["F7-32k64","F22-31s175","N7-29g>6","R63k","A12-99s96"]]
+LAGE 1 [300,31,146,0,"bt",["F18-31s59","N1-26g>6","A12-99s96"]]
+ZI {"ep":3,"grad":4,"saat":2,"lade":8,"rech":7,"e":"niederlage","t":276,"gef":[241,114],"np":[304,304],"rest":[0,90],"uhr":0,"abbruch":null,"auf":[74,"b"],"offen":"b","ort":{"aussen":209,"mauer":49,"innen":0},"tor":[100,44,100],"wand":3}
+ZI {"ep":3,"grad":4,"saat":3,"lade":9,"rech":6,"e":"niederlage","t":252,"gef":[228,112],"np":[304,304],"rest":[0,123],"uhr":0,"abbruch":null,"auf":[78,"b"],"offen":"b","ort":{"aussen":245,"mauer":22,"innen":0},"tor":[97,59,97],"wand":5}
+ZI {"ep":3,"grad":4,"saat":4,"lade":8,"rech":8,"e":"niederlage","t":325,"gef":[251,71],"np":[304,304],"rest":[0,186],"uhr":0,"abbruch":null,"auf":[76,"b"],"offen":"blt","ort":{"aussen":248,"mauer":16,"innen":0},"tor":[100,0,100],"wand":4}
+ZI {"ep":3,"grad":4,"saat":5,"lade":9,"rech":7,"e":"niederlage","t":284,"gef":[224,124],"np":[304,304],"rest":[0,108],"uhr":0,"abbruch":null,"auf":[72,"b"],"offen":"b","ort":{"aussen":248,"mauer":35,"innen":0},"tor":[100,66,100],"wand":3}
+ZI {"ep":3,"grad":4,"saat":6,"lade":8,"rech":9,"e":"niederlage","t":434,"gef":[240,127],"np":[304,304],"rest":[0,112],"uhr":0,"abbruch":null,"auf":[70,"b"],"offen":"bt","ort":{"aussen":265,"mauer":9,"innen":1},"tor":[97,0,100],"wand":5}
+ENDE 0 nach 105 s

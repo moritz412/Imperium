@@ -1,0 +1,12 @@
+ZI {"ep":3,"grad":3,"saat":7,"lade":15,"rech":14,"e":"niederlage","t":297,"gef":[254,59],"np":[304,304],"rest":[0,145],"uhr":0,"abbruch":null,"auf":[70,"b"],"offen":"bt","ort":{"aussen":268,"mauer":7,"innen":0},"tor":[77,0,100],"wand":5}
+LAGE 7 [2,304,304,0,"",["F33-41s528","F33-45g528","F33-58g528","F33-78g528","N40-58s","N40-87s","N40-70s","R20-61s","R20-107s","A12-57s*-3144"]]
+LAGE 7 [62,229,304,0,"",["F17-40s272","F18-33s288","F30-34s480","N37-16g>0","N40-32g>-9","N35-56g>9","R20-62s","R20-107s","A12-57s*-3125"]]
+LAGE 7 [122,157,231,0,"b",["F8-40s120","F17-33s238","F19-33s249","N34-6s>0","N30-32g>-9","N22-30g>9","R5-4k","R10-17k","A12-57s106"]]
+LAGE 7 [180,115,158,0,"bt",["F7-40s77","F16-33s172","F17-33s195","N28-14g>10","N15-25g>-9","N12-28g>9","R1-35g","R7-15k","A12-57s96"]]
+LAGE 7 [240,66,149,0,"bt",["F7-39s56","F10-33s79","F14-33s133","N13-26g>10","N8-6s>-9","R1-29g","R1-64g","A12-57s96"]]
+ZI {"ep":3,"grad":3,"saat":8,"lade":15,"rech":12,"e":"niederlage","t":289,"gef":[252,53],"np":[304,304],"rest":[0,225],"uhr":0,"abbruch":null,"auf":[76,"b"],"offen":"bl","ort":{"aussen":210,"mauer":46,"innen":0},"tor":[91,2,100],"wand":5}
+ZI {"ep":3,"grad":3,"saat":9,"lade":14,"rech":15,"e":"niederlage","t":536,"gef":[250,115],"np":[304,304],"rest":[0,12],"uhr":0,"abbruch":null,"auf":[78,"b"],"offen":"bt","ort":{"aussen":251,"mauer":51,"innen":0},"tor":[88,0,30],"wand":4}
+ZI {"ep":3,"grad":3,"saat":10,"lade":15,"rech":11,"e":"niederlage","t":284,"gef":[251,105],"np":[304,304],"rest":[0,111],"uhr":0,"abbruch":null,"auf":[72,"b"],"offen":"b","ort":{"aussen":239,"mauer":41,"innen":0},"tor":[92,39,97],"wand":5}
+ZI {"ep":3,"grad":3,"saat":11,"lade":15,"rech":11,"e":"niederlage","t":272,"gef":[226,123],"np":[304,304],"rest":[0,91],"uhr":0,"abbruch":null,"auf":[74,"b"],"offen":"bb","ort":{"aussen":225,"mauer":48,"innen":0},"tor":[96,44,100],"wand":4}
+ZI {"ep":3,"grad":3,"saat":12,"lade":15,"rech":14,"e":"niederlage","t":544,"gef":[276,103],"np":[304,304],"rest":[0,81],"uhr":0,"abbruch":null,"auf":[68,"b"],"offen":"bt","ort":{"aussen":269,"mauer":19,"innen":0},"tor":[97,0,100],"wand":3}
+ENDE 0 nach 174 s

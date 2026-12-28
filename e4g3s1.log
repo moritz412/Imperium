@@ -1,0 +1,11 @@
+ZI {"ep":4,"grad":3,"saat":1,"lade":12,"rech":11,"e":"niederlage","t":236,"gef":[231,61],"np":[304,304],"rest":[0,227],"uhr":0,"abbruch":null,"auf":[68,"b"],"offen":"bt","ort":{"aussen":214,"mauer":36,"innen":0},"tor":[98,0,100],"wand":4}
+LAGE 1 [2,304,304,0,"",["F33-68g528","F33-60g528","F33-55g528","F33-60g528","N40-86s","N40-75s","N40-80s","R20-100s","R20-82s","A12-99s*-3144"]]
+LAGE 1 [62,242,304,0,"",["F19-34s304","F33-34s528","F27-34s432","N38-17g>0","N39-41g>-6","N34-36g>6","R20-100s","R20-82s","A12-99s*-3125"]]
+LAGE 1 [122,172,266,1,"b",["F11-33s165","F32-34s512","F20-34s320","N37-6s>0","N24-29g>-6","N12-32g>6","R94k","R153k","A12-100s105"]]
+LAGE 1 [180,102,245,0,"bt",["F7-33s84","F32-34s390","F15-33s197","N32-21g>7","N4-5s>-6","A12-100s96"]]
+ZI {"ep":4,"grad":3,"saat":2,"lade":10,"rech":8,"e":"niederlage","t":220,"gef":[208,93],"np":[304,304],"rest":[0,145],"uhr":0,"abbruch":null,"auf":[74,"b"],"offen":"b","ort":{"aussen":236,"mauer":19,"innen":0},"tor":[99,50,94],"wand":5}
+ZI {"ep":4,"grad":3,"saat":3,"lade":11,"rech":10,"e":"niederlage","t":762,"gef":[277,143],"np":[304,304],"rest":[0,12],"uhr":0,"abbruch":null,"auf":[74,"b"],"offen":"b","ort":{"aussen":259,"mauer":33,"innen":10},"tor":[77,24,38],"wand":4}
+ZI {"ep":4,"grad":3,"saat":4,"lade":9,"rech":11,"e":"niederlage","t":418,"gef":[249,86],"np":[304,304],"rest":[0,189],"uhr":0,"abbruch":null,"auf":[70,"b"],"offen":"blt","ort":{"aussen":238,"mauer":29,"innen":0},"tor":[100,0,100],"wand":3}
+ZI {"ep":4,"grad":3,"saat":5,"lade":10,"rech":12,"e":"niederlage","t":491,"gef":[258,108],"np":[304,304],"rest":[0,100],"uhr":0,"abbruch":null,"auf":[70,"b"],"offen":"bltb","ort":{"aussen":240,"mauer":44,"innen":1},"tor":[100,0,100],"wand":4}
+ZI {"ep":4,"grad":3,"saat":6,"lade":10,"rech":12,"e":"niederlage","t":527,"gef":[276,141],"np":[304,304],"rest":[0,62],"uhr":0,"abbruch":null,"auf":[70,"b"],"offen":"bt","ort":{"aussen":239,"mauer":45,"innen":1},"tor":[92,0,3],"wand":5}
+ENDE 0 nach 136 s

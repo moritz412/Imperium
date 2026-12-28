@@ -1,0 +1,14 @@
+ZI {"ep":4,"grad":4,"saat":1,"lade":14,"rech":12,"e":"niederlage","t":382,"gef":[247,68],"np":[304,304],"rest":[0,116],"uhr":0,"abbruch":null,"auf":[76,"b"],"offen":"bt","ort":{"aussen":269,"mauer":13,"innen":0},"tor":[98,0,100],"wand":5}
+LAGE 1 [2,304,304,0,"",["F33-67g528","F33-60g528","F33-55g528","F33-59g528","N40-85s","N40-75s","N40-80s","R20-98s","R20-80s","A12-98s*-3144"]]
+LAGE 1 [62,256,304,0,"",["F26-34s416","F33-34s528","F33-34s528","N40-17g>0","N39-41g>-6","N33-36g>6","R20-98s","R20-80s","A12-98s*-3127"]]
+LAGE 1 [122,191,231,0,"b",["F19-34s266","F33-34s464","F28-34s448","N34-7s>0","N32-28g>-6","R14-15k","R19-18g","A12-99s107"]]
+LAGE 1 [180,102,191,0,"bt",["F14-33s154","F31-32s423","F11-33s167","N25-13g>6","N9-17g>-6","A12-99s96"]]
+LAGE 1 [240,67,118,0,"bt",["F5-33s33","F31-32s269","F11-32s121","N8-24g>6","A12-99s96"]]
+LAGE 1 [300,57,117,0,"bt",["F3-33s6","F31-32s207","F9-32s91","N2-12g>6","A12-99s96"]]
+LAGE 1 [360,30,117,0,"bt",["F2-40g>60","F12-28g>-677","F4-33s41","A12-99s96"]]
+ZI {"ep":4,"grad":4,"saat":2,"lade":11,"rech":8,"e":"niederlage","t":220,"gef":[211,71],"np":[304,304],"rest":[0,180],"uhr":0,"abbruch":null,"auf":[74,"b"],"offen":"b","ort":{"aussen":225,"mauer":14,"innen":0},"tor":[99,42,100],"wand":4}
+ZI {"ep":4,"grad":4,"saat":3,"lade":10,"rech":10,"e":"sieg","t":488,"gef":[254,130],"np":[304,304],"rest":[23,33],"uhr":45,"abbruch":null,"auf":[68,"b"],"offen":"b","ort":{"aussen":235,"mauer":21,"innen":25},"tor":[99,59,100],"wand":5}
+ZI {"ep":4,"grad":4,"saat":4,"lade":10,"rech":13,"e":"niederlage","t":361,"gef":[244,94],"np":[304,304],"rest":[0,177],"uhr":0,"abbruch":null,"auf":[74,"b"],"offen":"bltl","ort":{"aussen":219,"mauer":37,"innen":4},"tor":[96,0,100],"wand":5}
+ZI {"ep":4,"grad":4,"saat":5,"lade":10,"rech":7,"e":"niederlage","t":179,"gef":[196,63],"np":[304,304],"rest":[0,222],"uhr":0,"abbruch":null,"auf":[74,"b"],"offen":"b","ort":{"aussen":229,"mauer":32,"innen":0},"tor":[100,65,100],"wand":4}
+ZI {"ep":4,"grad":4,"saat":6,"lade":11,"rech":11,"e":"niederlage","t":430,"gef":[280,147],"np":[304,304],"rest":[0,105],"uhr":0,"abbruch":null,"auf":[68,"b"],"offen":"bt","ort":{"aussen":251,"mauer":32,"innen":1},"tor":[100,0,94],"wand":4}
+ENDE 0 nach 137 s

@@ -1,0 +1,14 @@
+ZI {"ep":4,"grad":3,"saat":7,"lade":12,"rech":10,"e":"niederlage","t":418,"gef":[259,77],"np":[304,304],"rest":[0,118],"uhr":0,"abbruch":null,"auf":[70,"b"],"offen":"b","ort":{"aussen":234,"mauer":36,"innen":11},"tor":[88,11,100],"wand":5}
+LAGE 7 [2,304,304,0,"",["F33-41s528","F33-45g528","F33-58g528","F33-78g528","N40-58s","N40-87s","N40-70s","R20-61s","R20-107s","A12-57s*-3144"]]
+LAGE 7 [62,243,304,0,"",["F28-40s448","F22-34s352","F30-34s480","N34-16g>0","N39-32g>-9","N38-55g>9","R20-62s","R20-107s","A12-57s*-3126"]]
+LAGE 7 [122,178,268,0,"b",["F20-40s300","F20-33s320","F26-33s416","N18-5s>0","N25-32g>-9","N25-30g>9","R14-6k","R18-15k","A12-57s110"]]
+LAGE 7 [180,124,222,2,"b",["F17-40s238","F15-33s225","F26-34s390","N11-5s>0","N14-25g>-9","N10-28g>9","R78k","R126k","A12-57s96"]]
+LAGE 7 [240,81,146,0,"b",["F11-40k143","F13-33s165","F26-33s338","N8-6s>0","N5-6s>-9","R6-21k","A12-57s96"]]
+LAGE 7 [300,44,138,0,"b",["F11-40s112","F10-33s88","F10-33s96","N1-7s>0","A12-57s96"]]
+LAGE 7 [360,33,118,0,"b",["F6-40s55","F5-25g>-934","F9-32s60","N1-3g>0","A12-57s96"]]
+ZI {"ep":4,"grad":3,"saat":8,"lade":10,"rech":10,"e":"niederlage","t":402,"gef":[264,90],"np":[304,304],"rest":[0,163],"uhr":0,"abbruch":null,"auf":[74,"b"],"offen":"blt","ort":{"aussen":228,"mauer":42,"innen":2},"tor":[98,0,100],"wand":5}
+ZI {"ep":4,"grad":3,"saat":9,"lade":10,"rech":10,"e":"sieg","t":669,"gef":[275,168],"np":[304,304],"rest":[4,0],"uhr":0,"abbruch":null,"auf":[74,"b"],"offen":"btt","ort":{"aussen":239,"mauer":42,"innen":19},"tor":[94,0,0],"wand":4}
+ZI {"ep":4,"grad":3,"saat":10,"lade":9,"rech":7,"e":"niederlage","t":374,"gef":[240,114],"np":[304,304],"rest":[0,72],"uhr":0,"abbruch":null,"auf":[74,"b"],"offen":"b","ort":{"aussen":251,"mauer":35,"innen":4},"tor":[78,46,97],"wand":5}
+ZI {"ep":4,"grad":3,"saat":11,"lade":10,"rech":8,"e":"niederlage","t":341,"gef":[254,94],"np":[304,304],"rest":[0,99],"uhr":0,"abbruch":null,"auf":[76,"b"],"offen":"bl","ort":{"aussen":215,"mauer":64,"innen":0},"tor":[96,9,100],"wand":4}
+ZI {"ep":4,"grad":3,"saat":12,"lade":10,"rech":8,"e":"niederlage","t":357,"gef":[245,77],"np":[304,304],"rest":[0,85],"uhr":0,"abbruch":null,"auf":[70,"b"],"offen":"bt","ort":{"aussen":266,"mauer":16,"innen":6},"tor":[100,0,100],"wand":3}
+ENDE 0 nach 121 s
