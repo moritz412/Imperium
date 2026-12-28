@@ -1,0 +1,1 @@
+[["if(u.fern&&u.mun>0&&!u.bajo&&auf&&u.fern.typ==='kugel'&&(u.sperrT>12&&schlachtZ>NZ_BAJO||stillT>25))", "if(u.fern&&u.mun>0&&!u.bajo&&auf&&u.fern.typ==='kugel'&&WA.nz)"]]
