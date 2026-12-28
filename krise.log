@@ -1,0 +1,19 @@
+PASS Zehn oder mehr Ketten, je 2 bis 5 Glieder angelegt  {"eid":4,"stadt":4,"rebell":4,"bitte":3,"gesandt":4,"geisel":4,"kanal":4,"salz":4,"bank":5,"buch":3,"weber":3}
+PASS Jeder Weg: Text, Folge, Abstand 4 bis 20 Runden, Kontext wandert mit  [189,548,[]]
+PASS Jede Antwort ändert etwas, jeder Preis ist über 0  [[],[]]
+PASS Taten: Wortbruch, geplünderte Stadt, abgewiesene Bitte, besiegter Aufrührer beginnen ihre Kette  {"bruch":"ke_eid_1","raub":"ke_stadt_1","pi":true,"weg":false,"nein":"ke_bitte_1","mann":"ke_rebell_1 Testmann","von":12,"zurueck":6,"verschieden":10,"dopp":false,"err":[],"json":true}
+PASS Beteiligter verschwunden: Glied entfällt
+PASS 60 Runden: Ketten beginnen und kommen zurück, nie zwei Anfänge zugleich  {"bruch":"ke_eid_1","raub":"ke_stadt_1","pi":true,"weg":false,"nein":"ke_bitte_1","mann":"ke_rebell_1 Testmann","von":12,"zurueck":6,"verschieden":10,"dopp":false,"err":[],"json":true}
+PASS Alle Bilder auflösbar  [31,[]]
+PASS Jedes Kettenglied hat in jeder seiner Epochen ein Bild  []
+INFO Krisenart ohne eigenes Bild (Ersatzbild der Epoche): []
+PASS Schalter aus: kein Kapitel, keine Kette, keine Anzeige
+PASS Alte Spielstände laufen weiter und bekommen ein Kapitel  {"aus":true,"alt0":true,"alt":true,"laden":true,"scen":true,"scen2":true,"mp":true,"wende":[true,true],"uhr":"krise","wort":"Krise naht","err":[],"k":"bruch"}
+PASS Laufendes Kapitel übersteht Speichern und Laden
+PASS Geschichten und Mehrspieler unverändert
+PASS Epochenwende im Vorzeichen lässt nichts zurück  [true,true]
+PASS Stundenglas zeigt „Krise naht“  {"aus":true,"alt0":true,"alt":true,"laden":true,"scen":true,"scen2":true,"mp":true,"wende":[true,true],"uhr":"krise","wort":"Krise naht","err":[],"k":"bruch"}
+PASS Vorbereitung antippen: Gold abgezogen, Karte zeigt „vorbereitet“  [true,1,1]
+PASS keine Fehler im Browser  []
+16/16
+ENDE 0 nach 79 s

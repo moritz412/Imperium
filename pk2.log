@@ -1,0 +1,21 @@
+PASS Aufbau  52 Provinzen
+PASS Feldherr: Vorwarnung, Jetzt-wichtig, Karte  {"hon":2,"dist":1.6,"pw":43,"q":1,"td":["Putsch droht: Appius Domitius"],"loy":16.3,"line":true}
+PASS Feldherr: vier Entscheidungen  {"tri":true,"kalt":true,"weg":true,"gew":true}
+PASS Feldherr: Triumph kostet Gold, Treue +30, Gefahr weg  {"dg":150,"cost":150,"dl":30,"pw":null,"open":false}
+PASS Putsch: eigenes Reich mit seinem Heer, Krieg, zählt zur Grenze  {"sl":"pk2_a","name":"Usurpator Appius Domitius","ps":3,"army":true,"war":true,"lc":3,"force":true,"q":["feld","sec"],"cul":true}
+PASS Abfall-Entscheidung: Bestechen/Vasall/Zurückholen, Vasall wirkt  {"has":true,"txt":"Putsch\n\nUsurpator Appius Domitius sagt sich los\n\n300 v. Chr. · Transsilvanien\n\nDer Feldherr Appius Domitius hält 3 Provinzen (Transsilvanien, Theißebene, Obere ","vas":true,"war":false}
+PASS Thronstreit: Vorwarnung + Fenster  {"td":["Thronstreit droht: Manius"],"mt":"✕\n\nHerrscherhaus · Vorwarnung\n\nManius wartet auf seine Stunde\n\nQuintus Fabius ist 66 Jahre alt. Manius (Vetter) gilt vie","room":7,"n":4}
+PASS Thronstreit: Gegenkönig als Reich, mehr als 3 Provinzen bei großem Reich, Heer  {"n0":49,"ps":4,"sl":"pk2_b","name":"Gegenkönig Manius","lc":4,"pret":true,"army":6,"room":3,"max":10,"L":{"e":0,"n":0,"base":52,"c":7}}
+PASS Bestechen: Land zurück, Verlust zurückgebucht  {"c":320,"back":true,"alive":false,"lc":4,"n":4}
+PASS Statthalter: nimmt Region als Reich mit  {"reg":"it_nord","n":7,"sl":"pk2_b","name":"Norditalien","ps":7,"lc":7,"room":0,"gone":true}
+PASS Verlustgrenze 20 %: Thronstreit ohne Landverlust  {"n0":42,"n1":42,"cap":true}
+PASS Zeitenwende: Ankündigung, Hinweis, Fenster  {"U":{"e":0,"t":40,"n0":8},"L":8,"td":1,"txt":"✕\n\nDie Zeitenwende naht\n\n8 Regionen wanken\n\nMit dem neuen Zeitalter ordnet sich die Welt neu. Region"}
+PASS Zeitenwende: Prüfung frühestens 5 Runden nach Ankündigung, höchstens 2 Regionen  {"e":1,"due":45,"done2":true,"sl":["Illyrien und Epirus:3","Mittelgallien:3"],"L":{"e":1,"n":0,"base":42,"c":6}}
+PASS Grenzmark: Heer ohne Sold, keine Steuern, Verwaltungsgrenze +1  [{"pi":1,"inc0":2.3,"ac0":20,"up0":101,"panel":true,"txt":true},{"M":true,"inc":0,"ac":21,"army":4,"levy":1000000000,"upk":101}]
+PASS Föderatenaufstand mit Vorwarnung: Provinz + Heer als Reich  {"w":47,"sl":"pk2_e","owner":"pk2_e","name":"Awaren","arm":true}
+PASS Wanderzug: „Als Grenzmark ansiedeln“  {"n":1,"opts":["Als Föderaten aufnehmen","Als Grenzmark ansiedeln","Abweisen"]}
+FAIL 3 Runden mit neuen Reichen  ok 0 Runden
+PASS Speichern/Laden: neue Reiche behalten Namen  {"names":[["pk2_a","Wenden"],["pk2_b","Norditalien"],["pk2_c","Illyrien und Epirus"],["pk2_d","Mittelgallien"],["pk2_e","Awaren"]],"after":["Wenden","Norditalien","Illyrien und Epirus","Mittelgallien","Awaren"],"ok":true,"q":"object"}
+PASS Keine Seiten-/Konsolenfehler
+PK2 18/19
+ENDE 0 nach 153 s

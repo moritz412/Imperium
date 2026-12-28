@@ -1,0 +1,51 @@
+PASS Spiel rom 2 Runden + Fenster  ok T3
+PASS Spiel qin 2 Runden + Fenster  ok T3
+PASS Startwelt Epoche 2 + 1 Runde  ok 939
+PASS Keine Seiten-/Konsolenfehler
+SMOKE 4/4 in 71 s
+OK   Epoche 1: jede Kultur hat ein Ereignis
+OK   Epoche 1: jede Kultur hat einen Großbau
+OK   Epoche 1: Bilder und Wirkungen der Ereignisse
+OK   Epoche 3: jede Kultur hat ein Ereignis
+OK   Epoche 3: jede Kultur hat einen Großbau
+OK   Epoche 3: Bilder und Wirkungen der Ereignisse
+OK   keine Seitenfehler
+7/7 bestanden
+PASS rom Wende 1: Bild, höchstens vier Punkte, nichts ragt heraus  {"auf":true,"h":"Völkerwanderung","n":4,"k":["Rom","Weströmisches Reich"],"w":1,"aus":[],"u":false}
+PASS passt bei 1180x820  []
+PASS Ganzer Bericht und zurück  [true,true,true]
+PASS rom Wende 1: Wahl führt weiter  [1,false,"Weströmisches Reich","Weströmisches Reich"]
+PASS rom Wende 2: Bild, höchstens vier Punkte, nichts ragt heraus  {"auf":true,"h":"Mittelalter","n":4,"k":["Weströmisches Reich","Kirchenstaat"],"w":1,"aus":[],"u":false}
+PASS rom Wende 2: Wahl führt weiter  [1,false,"Kirchenstaat","Kirchenstaat"]
+PASS rom Wende 3: Bild, höchstens vier Punkte, nichts ragt heraus  {"auf":true,"h":"Frühe Neuzeit","n":4,"k":["Kirchenstaat","Italienische Staaten"],"w":1,"aus":[],"u":false}
+PASS rom Wende 3: Wahl führt weiter  [1,false,"Italienische Staaten","Italienische Staaten"]
+PASS rom Wende 4: Bild, höchstens vier Punkte, nichts ragt heraus  {"auf":true,"h":"Napoleonisches Zeitalter","n":4,"k":["Italienische Staaten","Königreich Italien"],"w":1,"aus":[],"u":false}
+PASS rom Wende 4: Wahl führt weiter  [1,false,"Königreich Italien","Königreich Italien"]
+PASS karthago Wende 1: Bild, höchstens vier Punkte, nichts ragt heraus  {"auf":true,"h":"Völkerwanderung","n":4,"k":["Karthago","Vandalen","Mauren"],"w":1,"aus":[],"u":false}
+PASS karthago Wende 1: Wahl führt weiter  [1,false,"Mauren","Mauren"]
+PASS karthago Wende 2: Bild, höchstens vier Punkte, nichts ragt heraus  {"auf":true,"h":"Mittelalter","n":4,"k":["Mauren","Fatimiden","Almohaden"],"w":1,"aus":[],"u":false}
+PASS karthago Wende 2: Wahl führt weiter  [1,false,"Almohaden","Almohaden"]
+PASS karthago Wende 3: Bild, höchstens vier Punkte, nichts ragt heraus  {"auf":true,"h":"Frühe Neuzeit","n":4,"k":["Almohaden","Tunis"],"w":1,"aus":[],"u":false}
+PASS karthago Wende 3: Wahl führt weiter  [1,false,"Tunis","Tunis"]
+PASS karthago Wende 4: Bild, höchstens vier Punkte, nichts ragt heraus  {"auf":true,"h":"Napoleonisches Zeitalter","n":4,"k":[],"w":0,"aus":[],"u":false}
+PASS karthago Wende 4: Wahl führt weiter  [1,false,null,"Tunis"]
+PASS germanen Wende 1: Bild, höchstens vier Punkte, nichts ragt heraus  {"auf":true,"h":"Völkerwanderung","n":2,"k":[],"w":0,"aus":[],"u":false}
+PASS germanen Wende 1: Wahl führt weiter  [1,false,null,"Germanen"]
+PASS germanen Wende 2: Bild, höchstens vier Punkte, nichts ragt heraus  {"auf":true,"h":"Mittelalter","n":4,"k":["Germanen","Heiliges Römisches Reich"],"w":1,"aus":[],"u":false}
+PASS germanen Wende 2: Wahl führt weiter  [1,false,"Heiliges Römisches Reich","Heiliges Römisches Reich"]
+PASS germanen Wende 3: Bild, höchstens vier Punkte, nichts ragt heraus  {"auf":true,"h":"Frühe Neuzeit","n":4,"k":["Heiliges Römisches Reich","Habsburgermonarchie"],"w":1,"aus":[],"u":false}
+PASS germanen Wende 3: Wahl führt weiter  [1,false,"Habsburgermonarchie","Habsburgermonarchie"]
+PASS germanen Wende 4: Bild, höchstens vier Punkte, nichts ragt heraus  {"auf":true,"h":"Napoleonisches Zeitalter","n":4,"k":["Habsburgermonarchie","Rheinbund","Königreich Preußen"],"w":1,"aus":[],"u":false}
+PASS germanen Wende 4: Wahl führt weiter  [1,false,"Königreich Preußen","Königreich Preußen"]
+übersprungen chola
+PASS keine Fehler  []
+27/27
+PASS Vier Marken, Rest in einer Zeile  {"da":true,"n":4,"t":"Latium: Ein Aufstand droht, die Ordnung ist sehr niedrigDen Heeren fehlt GetreideDie Gelehrten haben die Straßenbaukunst erforschtRoma: Der Markt ist fertigSonst geschah: 2 Meldungen✕","r":[0,0,0,0],"bild":["url(\"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAA","url(\"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAA","url(\"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAA","url(\"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAA"]}
+PASS Jede Marke hat ein Bild  ["url(\"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAA","url(\"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAA","url(\"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAA","url(\"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAA"]
+PASS Bilder geladen  ["url(\"blob:http://localhost:877","url(\"blob:http://localhost:877","url(\"blob:http://localhost:877","url(\"blob:http://localhost:877"]
+PASS Antippen springt zum Ort  {"sel":0,"c":0,"g":true}
+PASS „Alles“ öffnet die Liste  {"m":true,"b":false,"t":"✕\nBericht\n\nRunde 6 · 300 v. Chr.\n\nundefined n. Chr.\nLatium: "}
+PASS Acht Runden, kein Berichtsfenster  ["R7 -","Ereignis  Das Kind mit dem Siegelring  2","R8 -","Ereignis  Heiratsangebot aus Tarent  240","R9 Bote 1","Ereignis  Plünderer  220 v. Chr. · Sabin","✕ Eine Gesandtschaft  Tarent · Beziehung","R10 -","Historisches Ereignis  Olympische Spiele","✕ Der Keltensturm Vorzeichen Ausbruch Na","✕ Der Keltensturm Vorzeichen Ausbruch Na","✕ Der Keltensturm Vorzeichen Ausbruch Na","R11 Bote 2","✕ Kimbern und Teutonen  Kunde aus der Fe","R12 -","Ereignis  Stadtbrand  160 v. Chr. · Lati","R13 -","R14 -"]
+PASS keine Fehler  []
+7/7
+ENDE 0 nach 423 s
