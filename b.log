@@ -1,0 +1,19 @@
+antike_vor geladen mit Vorlauf in 40.9 s {"vorlauf":1.83,"einheiten":30,"figuren":1800,"aufrufe":1,"dreiecke":1,"sonne":[-0.83,0.19,-0.52],"spitzen":[[[12,-32,-65,"lauf"],[13,-19,-66,"lauf"],[14,-6,-66,"lauf"],[15,6,-64,"lauf"],[16,19,-65,"lauf"],[17,32,-65,"lauf"]],[[0,-32,-55,"lauf"],[1,-19,-55,"lauf"],[2,-7,-55,"lauf"],[3,7,-56,"lauf"],[4,19,-55,"lauf"],[5,31,-54,"lauf"]]]}
+ABBRUCH antike_vor page.evaluate: ReferenceError: DU is not defined
+    at szeneBereit (<anonymous>:12296:5)
+    at <anonymous>:12313:48
+    at mitSaat (<anonymous>:12234:51)
+    at Object.bild (<anonymous>:12308:12)
+    at eval (eval at evaluate (:290:30), <anonymous>:1:16)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+antike_prall geladen mit Vorlauf in 36.4 s {"vorlauf":3.2,"einheiten":30,"figuren":1800,"aufrufe":1,"dreiecke":1,"sonne":[-0.83,0.19,-0.52],"spitzen":[[[12,-32,-64,"kampf"],[13,-19,-64,"kampf"],[14,-6,-64,"kampf"],[15,6,-64,"kampf"],[16,19,-64,"kampf"],[17,32,-63,"kampf"]],[[0,-32,-56,"kampf"],[1,-19,-57,"kampf"],[2,-7,-57,"kampf"],[3,7,-56,"kampf"],[4,19,-56,"kampf"],[5,31,-56,"kampf"]]]}
+ABBRUCH antike_prall page.evaluate: ReferenceError: DU is not defined
+    at szeneBereit (<anonymous>:12296:5)
+    at <anonymous>:12313:48
+    at mitSaat (<anonymous>:12234:51)
+    at Object.bild (<anonymous>:12308:12)
+    at eval (eval at evaluate (:290:30), <anonymous>:1:16)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+ENDE 0 nach 84 s

@@ -1,0 +1,19 @@
+stadt geladen mit Vorlauf in 38.6 s {"vorlauf":1.5,"einheiten":2,"figuren":120,"aufrufe":1,"dreiecke":1,"sonne":[0.4,0.11,0.91],"spitzen":[[],[[0,-36,22,"steht"],[1,32,24,"steht"]]]}
+ABBRUCH stadt page.evaluate: ReferenceError: DU is not defined
+    at szeneBereit (<anonymous>:12296:5)
+    at <anonymous>:12313:48
+    at mitSaat (<anonymous>:12234:51)
+    at Object.bild (<anonymous>:12308:12)
+    at eval (eval at evaluate (:290:30), <anonymous>:1:16)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+waechter geladen mit Vorlauf in 46.1 s {"vorlauf":2,"einheiten":48,"figuren":2781,"aufrufe":1,"dreiecke":1,"sonne":[0.19,0.1,-0.98],"spitzen":[[[1,-76,-89,"marsch"],[2,-58,-90,"marsch"],[3,-37,-90,"marsch"],[4,-19,-89,"marsch"],[5,0,-89,"marsch"],[6,19,-90,"marsch"]],[[0,3,10,"steht"]]]}
+ABBRUCH waechter page.evaluate: ReferenceError: DU is not defined
+    at szeneBereit (<anonymous>:12296:5)
+    at <anonymous>:12313:48
+    at mitSaat (<anonymous>:12234:51)
+    at Object.bild (<anonymous>:12308:12)
+    at eval (eval at evaluate (:290:30), <anonymous>:1:16)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+ENDE 0 nach 92 s

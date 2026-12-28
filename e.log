@@ -1,0 +1,19 @@
+kanonen geladen mit Vorlauf in 55.8 s {"vorlauf":7.03,"einheiten":33,"figuren":1733,"aufrufe":1,"dreiecke":1,"sonne":[-0.94,0.17,-0.3],"spitzen":[[[0,-25,-61,"steht"],[1,-7,-62,"kampf"],[2,13,-63,"kampf"],[3,21,-63,"kampf"],[19,-32,-82,"marsch"],[20,-19,-82,"marsch"]],[[4,-24,-36,"lauf"],[5,-10,-36,"lauf"],[6,-3,-40,"lauf"],[7,11,-37,"lauf"],[8,42,-16,"steht"],[9,-22,-13,"steht"]]]}
+ABBRUCH kanonen page.evaluate: ReferenceError: DU is not defined
+    at szeneBereit (<anonymous>:12296:5)
+    at <anonymous>:12313:48
+    at mitSaat (<anonymous>:12234:51)
+    at Object.bild (<anonymous>:12308:12)
+    at eval (eval at evaluate (:290:30), <anonymous>:1:16)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+salve geladen mit Vorlauf in 48.3 s {"vorlauf":5.63,"einheiten":45,"figuren":2521,"aufrufe":1,"dreiecke":1,"sonne":[-0.93,0.16,-0.34],"spitzen":[[[18,-50,-75,"steht"],[19,-35,-67,"marsch"],[20,-23,-67,"marsch"],[21,-13,-74,"steht"],[22,-1,-74,"steht"],[23,12,-74,"steht"]],[[0,-17,-19,"steht"],[1,102,33,"steht"],[2,-97,71,"steht"],[3,-12,-35,"steht"],[4,0,-34,"steht"],[5,12,-34,"steht"]]]}
+ABBRUCH salve page.evaluate: ReferenceError: DU is not defined
+    at szeneBereit (<anonymous>:12296:5)
+    at <anonymous>:12313:48
+    at mitSaat (<anonymous>:12234:51)
+    at Object.bild (<anonymous>:12308:12)
+    at eval (eval at evaluate (:290:30), <anonymous>:1:16)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+ENDE 0 nach 106 s

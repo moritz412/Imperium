@@ -1,0 +1,19 @@
+feuerpfeile geladen mit Vorlauf in 48.4 s {"vorlauf":7.63,"einheiten":13,"figuren":700,"aufrufe":1,"dreiecke":1,"sonne":[0.31,0.06,0.95],"spitzen":[[[0,-34,-53,"marsch"],[1,-11,-53,"marsch"],[2,12,-52,"marsch"],[3,36,-53,"marsch"],[4,-27,-23,"marsch"],[5,-6,-25,"marsch"]],[[9,-22,135,"steht"],[10,-5,138,"steht"],[11,12,140,"steht"],[12,29,141,"steht"]]]}
+ABBRUCH feuerpfeile page.evaluate: ReferenceError: DU is not defined
+    at szeneBereit (<anonymous>:12296:5)
+    at <anonymous>:12313:48
+    at mitSaat (<anonymous>:12234:51)
+    at Object.bild (<anonymous>:12308:12)
+    at eval (eval at evaluate (:290:30), <anonymous>:1:16)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+tor geladen mit Vorlauf in 42.2 s {"vorlauf":1.2,"einheiten":13,"figuren":740,"aufrufe":1,"dreiecke":1,"sonne":[-0.02,0.16,-0.99],"spitzen":[[[0,1,0,"lauf"],[1,0,-13,"lauf"],[2,-19,-28,"steht"],[3,-5,-29,"steht"],[4,6,-28,"steht"],[5,18,-28,"steht"]],[[10,3,28,"lauf"],[11,-7,40,"lauf"],[12,9,30,"lauf"]]]}
+ABBRUCH tor page.evaluate: ReferenceError: DU is not defined
+    at szeneBereit (<anonymous>:12296:5)
+    at <anonymous>:12313:48
+    at mitSaat (<anonymous>:12234:51)
+    at Object.bild (<anonymous>:12308:12)
+    at eval (eval at evaluate (:290:30), <anonymous>:1:16)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+ENDE 0 nach 93 s

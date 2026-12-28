@@ -1,0 +1,19 @@
+bajonett geladen mit Vorlauf in 49.7 s {"vorlauf":3.53,"einheiten":45,"figuren":2661,"aufrufe":1,"dreiecke":1,"sonne":[-0.85,0.17,-0.49],"spitzen":[[[18,-45,-62,"lauf"],[19,-34,-61,"lauf"],[20,-22,-61,"lauf"],[21,-12,-60,"lauf"],[22,0,-60,"lauf"],[23,12,-60,"lauf"]],[[0,-17,-19,"steht"],[1,102,33,"steht"],[2,-97,71,"steht"],[3,-12,-49,"lauf"],[4,0,-48,"lauf"],[5,12,-47,"lauf"]]]}
+ABBRUCH bajonett page.evaluate: ReferenceError: DU is not defined
+    at szeneBereit (<anonymous>:12296:5)
+    at <anonymous>:12313:48
+    at mitSaat (<anonymous>:12234:51)
+    at Object.bild (<anonymous>:12308:12)
+    at eval (eval at evaluate (:290:30), <anonymous>:1:16)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+stille geladen mit Vorlauf in 41.0 s {"vorlauf":7.03,"einheiten":31,"figuren":51,"aufrufe":1,"dreiecke":1,"sonne":[0.24,0.14,0.96],"spitzen":[[[0,-33,-47,"aufgerieben"],[1,-19,-48,"aufgerieben"],[2,-7,-48,"aufgerieben"],[3,7,-49,"aufgerieben"],[4,20,-48,"aufgerieben"],[5,32,-48,"aufgerieben"]],[[18,-20,-21,"flieht"],[19,103,40,"flieht"],[20,-95,70,"geflohen"],[21,8,-24,"flieht"],[22,16,-34,"flieht"],[23,33,-32,"flieht"]]]}
+ABBRUCH stille page.evaluate: ReferenceError: DU is not defined
+    at szeneBereit (<anonymous>:12296:5)
+    at <anonymous>:12313:48
+    at mitSaat (<anonymous>:12234:51)
+    at Object.bild (<anonymous>:12308:12)
+    at eval (eval at evaluate (:290:30), <anonymous>:1:16)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+ENDE 0 nach 92 s
