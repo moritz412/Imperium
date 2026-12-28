@@ -43,7 +43,7 @@ for(const[ep,Q]of Object.entries(SPAET)){const M=o=>{const c=Object.assign({},o,
 // 9 Flanke und Rücken: gleiche Truppe gegen gleiche Truppe (A steht, B greift an; ausgegeben wird der Sieg des Angreifers B)
 const GL={0:{Schwert:RO,Phalanx:PH,Hopliten:HO,Kelten:KE},1:{Schwert:L('sword',130,{kultur:'germanisch'}),Speer:L('spear',150,{kultur:'germanisch'})},2:{Speer:L('spear',150),Schwert:L('sword',130),Reiter:L('cav',45)},
   3:{Pike:L('spear',150),Schwert:L('sword',130),Reiter:L('cav',45)},4:{Linie:L('spear',150),Grenadiere:L('sword',130),Reiter:L('cav',45),Musketenfeuer:L('missile',130)}};
-for(const[ep,Q]of Object.entries(GL))for(const[n,o]of Object.entries(Q))for(const[m,dreh]of[['vorn',0],['Seite',Math.PI/2],['Rücken',Math.PI]]){const e=Object.assign({},o,{epoche:+ep});F.push({g:'flanke'+ep,k:'E'+ep+' gleich '+n+' '+m,a:e,b:e,x:0,z:30,dreh,dauer:900,gleich:1});}
+for(const[ep,Q]of Object.entries(GL))for(const[n,o]of Object.entries(Q))for(const[m,dreh]of[['vorn',0],['Seite',Math.PI/2],['Rücken',Math.PI]]){const e=Object.assign({},o,{epoche:+ep});F.push({g:'flanke'+ep,k:'E'+ep+' gleich '+n+' '+m,a:e,b:e,x:0,z:30,dreh,dauer:900,gleich:1,frei:!!process.env.FREI});}
 // Reiterstoß im ganzen Gefecht (lange Dauer, 90 Reiter, damit der Ausgang offen ist)
 for(const[ep,a,b]of[[0,CAV,RO],[2,L('cav',45),L('sword',130)]])for(const[n,br]of[['dünn',20],['tief',6]])for(const k of['ohne','Keil'])F.push({g:'stoss',k:'E'+ep+' Reiter '+k+' gegen Linie '+n,a:Object.assign({},a,{epoche:ep,mann:90}),b:Object.assign({},b,{epoche:ep}),x:0,z:60,faeA:k==='Keil'?'keil':0,brB:br,angreift:'a',dauer:600});
 for(const[n,o]of[['Reiter',L('cav',60,{kultur:'arabisch'})],['Bogner',L('missile',200)],['Schwert',L('sword',130)]])F.push({g:'stoss',k:'E2 Ritter en haie gegen '+n,a:L('cav',60,{epoche:2}),b:Object.assign({},o,{epoche:2}),x:0,z:60,angreift:'a',dauer:600});
@@ -76,6 +76,7 @@ async function arbeiter(){const p=await br.newPage({viewport:{width:320,height:2
       const rot=(x,z)=>f.hang?[ox+x*Math.cos(dir)+z*Math.sin(dir),oz-x*Math.sin(dir)+z*Math.cos(dir)]:[x,z];
       const mk=(sd,o,x,z)=>{const[px,pz]=rot(x,z);return Object.assign({s:sd,epoche:0,x:px,z:pz},o);};
       const e=[mk(0,f.a,0,0),mk(1,f.b,f.x,f.schuss?200:f.z)];if(f.zwei)e.push(mk(1,f.b,f.x2!=null?f.x2:f.x+25,f.z2!=null?f.z2:f.z));
+      if(f.gleich&&f.dreh&&!f.frei)e.push(mk(1,{volk:'rom',kultur:'latein',rolle:'sword',mann:60},-0+Math.sin(f.dreh)*55,Math.cos(f.dreh)*55));   // ein Gegner steht vor der Front und bindet sie; FREI=1: allein (sie darf sich zuwenden)
       e.push(mk(0,{volk:'rom',kultur:'latein',rolle:'sword',mann:60},-190,-150),mk(1,{volk:'rom',kultur:'latein',rolle:'sword',mann:60},190,150));
       await S.gefecht({id:f.k+s,n:'M',seiten:['A','B'],text:'',umgebung:'keine',einheiten:e});S.kiSeiten(false,!!f.peltast);const U=S.units,A=U[0],B=U[1];U.forEach(u=>S.haltung(u.i,'halten'));
       const ziel=Math.atan2(B.cx-A.cx,B.cz-A.cz);A.f=f.x===0&&f.z<0?ziel+Math.PI:f.x&&!f.z?0:Math.abs(f.x)>20?dir:f.hang?dir:0;B.f=Math.atan2(A.cx-B.cx,A.cz-B.cz);if(f.gleich)A.f=ziel+f.dreh;

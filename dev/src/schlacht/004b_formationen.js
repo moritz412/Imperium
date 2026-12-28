@@ -92,11 +92,13 @@ function formTick(u,dt){
   }
 }
 /* Überrumpelt (28.12., Moritz: „Flanke und Rücken müssen klar spürbar sein“). Ursache vorher: jede Linie drehte sich vor und nach dem Kontakt in wenigen Sekunden zum Angreifer, die Flanke erlosch.
-   wende: so nah (m) dreht eine stehende Truppe nicht mehr von selbst (Befehl „Drehen“ geht) · seite/ruecken: Kampfwert, solange sie so gefasst bleibt · mutS/mutR: Moralschock beim Erkennen ·
+   wende: so nah (m) dreht eine stehende Truppe nicht mehr von selbst, wenn vor ihr (vorn, m) schon ein Gegner steht · frei: dasselbe ohne Gegner vorn (Befehl „Drehen“ geht immer) · seite/ruecken: Kampfwert, solange sie so gefasst bleibt · mutS/mutR: Moralschock beim Erkennen ·
    loese: Sekunden ohne Nahkampf, bis sie sich neu geordnet hat. Ausgenommen: lockere Truppen, Elefanten, Geschütze, Stürme auf Städte. */
-const FORM_UMF={wende:45,seite:.8,ruecken:.75,mutS:7,mutR:9,loese:6};
+const FORM_UMF={wende:45,frei:16,vorn:70,seite:.8,ruecken:.75,mutS:7,mutR:9,loese:6};
 const formLose=u=>u.leicht||u.fo==='plaenkler'||u.fo==='schwarm'||u.ele||!!u.art;
-const formHaelt=(u,df)=>!WA&&!formLose(u)&&u.blD<FORM_UMF.wende&&Math.abs(df)>.6;
+const formHaelt=(u,df)=>!WA&&!formLose(u)&&Math.abs(df)>.6&&u.blD<(formGebunden(u)?FORM_UMF.wende:FORM_UMF.frei);
+/* Steht vor der Front ein Gegner? Nur dann hält die Truppe sie; sonst wendet sie sich dem einzigen Angreifer zu, solange Zeit bleibt (kein ständiges Nachdrehen von Hand) */
+function formGebunden(u){for(const v of U)if(v.side!==u.side&&!gone(v)&&v.state!=='flieht'&&v.state!=='wartet'&&!v.vers){const x=v.cx-u.cx,z=v.cz-u.cz;if(x*x+z*z<FORM_UMF.vorn*FORM_UMF.vorn&&Math.abs(wrap(Math.atan2(x,z)-u.f))<1.05)return true;}return false;}
 function formFlanke(u,dt){   // nach dem Bestimmen von u.flank
   if(WA||u.state==='flieht'||formLose(u)){u.umf=0;u.umfK=1;return;}
   if(!u.engaged){if(u.umf&&(u.umfT+=dt)>FORM_UMF.loese){u.umf=0;u.umfK=1;}return;}
