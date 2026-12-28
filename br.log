@@ -1,0 +1,6 @@
+zu {"A":["Speermiliz I 40","Huskarle I 40","Hellebardiere I 40","Speersergeanten 40"],"br":{"von":[46.4,39.2,15],"nach":[59.8,38,15],"breite":7,"zugbruecke":0}}
+MESS zu {"im_graben":1,"auf_der_bruecke_mittel":30,"einheiten_mittel":0.93,"einheiten_max":4,"bruecke_unter045_pz":0.8,"bruecke_fremde_unter06_pz":4.5,"abstand_median":0.71,"paare_unter3m":2,"ueberall_unter045_pz":0.1,"stand":["34,16 20","35,15 37","40,14 36","42,15 40"]}
+auf {"A":["Speermiliz I 40","Huskarle I 40","Hellebardiere I 40","Speersergeanten 40"],"br":{"von":[46.4,39.2,15],"nach":[59.8,38,15],"breite":7,"zugbruecke":0}}
+MESS auf {"im_graben":151,"auf_der_bruecke_mittel":44,"einheiten_mittel":1.51,"einheiten_max":4,"bruecke_unter045_pz":0.4,"bruecke_fremde_unter06_pz":2,"abstand_median":0.73,"paare_unter3m":1,"ueberall_unter045_pz":0.1,"stand":["34,14 22","35,15 37","40,15 32","47,16 40"]}
+PASS keine Seitenfehler
+ENDE 0 nach 306 s

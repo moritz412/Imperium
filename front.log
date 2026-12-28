@@ -1,0 +1,28 @@
+PASS Vorschau beim Ziehen
+PASS Gerade Linie: beide Einheiten marschieren an ihren Platz  [{"br":20,"tief":2,"x":-17.00600475210244,"z":-32.919998816817795,"f":-0.11538953248574363,"ziel":true},{"br":20,"tief":2,"x":18.704840298679372,"z":-28.78095467012395,"f":-0.11538953248574363,"ziel":true}]
+PASS Breite folgt der Linie  {"L":[{"i":0,"br":10,"tief":4},{"i":1,"br":10,"tief":4}],"n":[[20,2],[20,2]]}
+PASS Angekommen und ausgerichtet  [[false,null,-16.795962776056715,-33.43206201493402,-0.11538953248574363,false],[true,-0.11538953248574363,16.445274941116804,-35.73033714356987,-0.40992713569764705,true]]
+PASS Bogen wählt weiterhin aus
+PASS Schleifen ohne Sprung (Grad über dem größten Schritt)  {"schwert":0.8,"speer":0.8,"lang":0.7,"sarissa":0.2}
+PASS keine Fehler  []
+7/7
+PASS Muskete: eigene Reihe sperrt, Grund steht an der Einheit  {"schuss":0,"tote":0,"wald":0,"abprall":0,"s":"reihe","txt":"keine Sicht","hin":["Truppen wählen, kurz halten und eine Linie ziehen: So stellst du deine Front auf.","Musketiere ohne freie Sicht: eigene Reihe davor. Stellt sie in eine Lücke, vor die Reihe oder auf eine Anhöhe."]}
+PASS Einmaliger Hinweis erklärt den Grund  ["Truppen wählen, kurz halten und eine Linie ziehen: So stellst du deine Front auf.","Musketiere ohne freie Sicht: eigene Reihe davor. Stellt sie in eine Lücke, vor die Reihe oder auf eine Anhöhe."]
+PASS Spieler: keine selbsttätige Bewegung
+PASS Bogen: schießt über die eigene Reihe  {"schuss":65,"tote":0,"wald":0,"abprall":0,"s":"reihe","txt":"schießt · 595","hin":["Truppen wählen, kurz halten und eine Linie ziehen: So stellst du deine Front auf."]}
+PASS Kanone: eigene Reihe sperrt, Grund steht an der Einheit  {"schuss":0,"tote":0,"wald":0,"abprall":0,"s":"reihe","txt":"keine Sicht","hin":["Truppen wählen, kurz halten und eine Linie ziehen: So stellst du deine Front auf.","Feldartillerie ohne freie Sicht: eigene Reihe davor. Stellt sie in eine Lücke, vor die Reihe oder auf eine Anhöhe."]}
+PASS Blide: schießt über die eigene Reihe  {"schuss":3,"tote":10,"wald":0,"abprall":0,"s":"reihe","txt":"bereit · 78","hin":["Pause"]}
+PASS Computer: verdecktes Geschütz sucht sich eine Stellung und feuert  {"schuss":5,"tote":0,"wald":0,"abprall":0,"weg":30}
+PASS Trockener Boden: Kugeln prallen ab  {"schuss":14,"tote":15,"wald":0,"abprall":28}
+PASS Enge: im Kessel deutlich dichter als in der offenen Linie  {"kessel":{"mittel":0.1779563340966097,"g":0.5907574196373387,"txt":["im Gedränge","im Gedränge","im Gedränge","im Gedränge","im Gedränge","im Gedränge"],"einzeln":[0.174,0.216,0.194,0.168,0.159,0.158]},"linie":0.012499999999999989}
+PASS Regen: keine Abpraller, Schritt langsamer  {"schuss":24,"tote":25,"wald":0,"abprall":0,"w":1.215}
+PASS Wald fängt Pfeile ab  {"W":{"b":[-104,-81,1],"f":[-96,-41]},"wald":{"schuss":306,"tote":4,"wald":46,"abprall":0},"frei":{"schuss":307,"tote":7,"wald":0,"abprall":0}}
+PASS Reiter im Wald: kein Ansturm mit Wucht  {"wald":{"an":0,"wald":0,"um":0},"frei":{"an":20,"wald":0,"um":0}}
+PASS Hügel sperrt Musketen  {"schuss":0,"tote":0,"wald":0,"abprall":0,"x":-120,"z":-78,"d":65,"txt":"keine Sicht"}
+PASS Stadtmauer sperrt Flachfeuer nach innen, nicht auf die Mauerkrone  {"typ":"speer","innen":["mauer","mauer","mauer","mauer","mauer","mauer","mauer"],"mauer":[""]}
+PASS Feuer breitet sich mit dem Wind aus  {"b":[-120,-38,84],"max":90,"wind":14.7,"quer":0.6,"imF":12,"vord":0,"vor":[[-98,-56],[-90,-16],[-185,-140]],"nach":[[-98,-45],[-96,-40],[-140,-92]],"tote":1,"ms":0.722,"hin":["Truppen wählen, kurz halten und eine Linie ziehen: So stellst du deine Front auf.","Hitze: Die Truppen ermüden schneller.","Das Kornfeld brennt! Der Wind treibt das Feuer weiter. Truppen warten davor, Rauch nimmt Schützen die Sicht."]}
+PASS Rauch sperrt Flachfeuer, Neustart löscht
+PASS Regen: kein Feuer
+PASS keine Fehler  []
+18/18
+ENDE 0 nach 214 s
