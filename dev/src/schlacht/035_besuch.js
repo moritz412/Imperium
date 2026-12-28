@@ -144,7 +144,7 @@ const api={get zustand(){return{x:S.x,z:S.z,yaw:S.yaw,h:S.h,frei:frei(camera.pos
     let N=null,best=-1;for(const d of[0,3,-2,6,9,-4])for(const q2 of[0,2,-2,4,-4,7,-7]){const x=I.x+v[0]*(I.ht+(abstand||9)+d)+r[0]*((seit||0)+q2),z=I.z+v[1]*(I.ht+(abstand||9)+d)+r[1]*((seit||0)+q2);if(!luft(x,z,1.1)||!sicht(x,z,vx,vz))continue;
       const w=20-Math.abs(d)-Math.abs(q2)*.6;if(w>best){best=w;N=[x,z];}}
     if(!N)N=standort(vx+v[0]*6,vz+v[1]*6);
-    S.x=N[0];S.z=N[1];{const w=Math.atan2(I.x-N[0],I.z-N[1]);S.yaw=offen(N[0],N[1],w)>=2.5?w:offeneRichtung(N[0],N[1],w,6);}S.dreh=null;S.ging=false;S.h=S.hz=0;S.pitch=.1;weg=[];kamera();return I.name;},
+    S.x=N[0];S.z=N[1];{const w=Math.atan2(I.x-N[0],I.z-N[1]);S.yaw=offen(N[0],N[1],w)>=6?w:offeneRichtung(N[0],N[1],w,8);}S.dreh=null;S.ging=false;S.h=S.hz=0;S.pitch=.1;weg=[];kamera();return I.name;},
   /* nur für Tests: Gehen ohne Zeichnen; Stelle der Kamera gegen Häuser und Dächer prüfen */
   schritte(n,dt){for(let i=0;i<n;i++)schritt(dt||.05,0);},
   lage(){const x=camera.position.x,z=camera.position.z,y=camera.position.y-ST.y,i=zi(x),j=zj(z);let inBau=false;for(const b of ST.boxen){const dx=x-b.x,dz=z-b.z;if(y<(b.h||6)&&Math.abs(dx*b.c-dz*b.s)<b.hb+.15&&Math.abs(dx*b.s+dz*b.c)<b.ht+.15){inBau=true;break;}}
