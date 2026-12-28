@@ -255,9 +255,9 @@
 #esch #fenster .bild{width:40px;height:56px}#esch #fenster .w{display:grid;grid-template-columns:1fr 1fr;column-gap:10px;align-content:start}#esch #fenster .w h3,#esch #fenster .w .sub{grid-column:1/-1}#esch #fenster>p.sub,#esch #fenster>.vl{display:none}
 }
 /* Gruppen (28.12.): Bronzezeichen an Karte und Wappen */
-#esch .karte .gz{position:absolute;left:-7px;top:calc(var(--kh,108px)*.34);width:26px;height:26px;z-index:4;display:none;filter:drop-shadow(0 2px 3px #000c)}
+#esch .karte .gz{position:absolute;left:-7px;top:calc(var(--kh,108px)*.34);width:30px;height:30px;z-index:4;display:none;filter:drop-shadow(0 2px 3px #000c)}
 #esch .karte .gz.an{display:block}#esch .karte .gz svg{display:block;width:100%;height:100%;pointer-events:none}
-#esch .karte .gz::after{content:"";position:absolute;left:-9px;top:-9px;right:-9px;bottom:-9px}
+#esch .karte .gz::after{content:"";position:absolute;left:-11px;top:-11px;right:-11px;bottom:-11px}
 #esch .karte.sel.multi .mk{left:auto;right:4px}
 #esch .bnr .gz{position:absolute;left:-13px;bottom:-4px;width:27px;height:27px;display:none;text-decoration:none;filter:drop-shadow(0 1px 3px #000e)}
 #esch .bnr .gz.an{display:block}#esch .bnr .gz svg{display:block;width:100%;height:100%}
@@ -271,7 +271,7 @@
 #esch #ordn .ok span{font:700 12px/1.1 var(--f1);min-height:28px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 2px 1px;color:var(--ink)}
 #esch #ordn .ok.on{border-color:#ffdf9a;box-shadow:0 0 0 1px #ffdf9a,inset 0 0 14px #ffcf6a55}#esch #ordn .ok:active{transform:scale(.96)}
 #esch #ordn .ok.leer{border-style:dashed}#esch #ordn .ok.leer em{height:62px;display:grid;place-items:center;font:400 34px/1 var(--f1);font-style:normal;color:var(--gold)}
-#esch #ordn .tr{width:1px;flex:none;background:#8a6a3870;margin:2px 1px}
+#esch #ordn .otr{width:1px;flex:none;background:#8a6a3870;margin:2px 1px}
 #esch #ordn .weg{position:absolute;right:0;top:0;width:36px;height:36px;border:0;background:none;padding:0;color:#e9c9a0;font-size:19px;line-height:1;text-align:right;text-shadow:0 1px 3px #000}
 #esch #ordn .weg::before{content:"×";position:absolute;right:5px;top:2px}
 #esch #ordn>.x{position:absolute;right:-12px;top:-30px;width:44px;height:44px;border:0;background:none;color:var(--gold);font-size:26px;line-height:1;text-shadow:0 1px 4px #000,0 0 8px #000}

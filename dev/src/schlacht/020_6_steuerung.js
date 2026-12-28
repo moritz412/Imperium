@@ -155,7 +155,7 @@ function tippen(px,py){
 function select(i,add){   // add (langer Druck auf eine zweite Karte): zur Auswahl hinzufügen / entfernen
   if(i>=0&&U[i]&&U[i].state==='wartet')return;
   if(add&&i>=0&&sel>=0){if(selM.has(i)){selM.delete(i);if(sel===i)sel=selM.size?[...selM][0]:-1;}else{selM.add(i);sel=i;}}
-  else{const M=i>=0?gruppeFuerTipp(i):null;selM.clear();if(M)for(const u of M)selM.add(u.i);else if(i>=0)selM.add(i);sel=i;}   // 28.12.: erster Tipp die ganze Gruppe, zweiter die einzelne Einheit
+  else{selM.clear();if(i>=0)selM.add(i);sel=i;}   // Tipp auf Karte oder Truppe: immer nur sie; die ganze Gruppe über ihr Zeichen (Moritz 28.12.: „es sollte beides gehen“)
   if(i>=0)hilfeGetan(1);
   uiAuswahl();
 }
@@ -182,12 +182,11 @@ function gruppenBefehl(x,z,laufen){   // mehrere gewählte Einheiten: nebeneinan
   L.forEach((u,k)=>{const o=(k-(L.length-1)/2)*16;befehl(u.i,x+px*o,z+pz*o,laufen);});
 }
 
-/* ---- Gruppen (28.12., Moritz: „Ich kann keine Truppen gruppieren“): höchstens vier feste Gruppen (u.grp 0–3) der Spielerseite. Ein Tipp wählt die Gruppe, ein zweiter die einzelne Einheit.
+/* ---- Gruppen (28.12., Moritz: „Ich kann keine Truppen gruppieren“): höchstens vier feste Gruppen (u.grp 0–3) der Spielerseite. Ein Tipp auf das Zeichen I bis IV wählt die Gruppe, ein Tipp auf Karte oder Truppe die einzelne Einheit.
    Marsch in Ordnung: Die Abstände bleiben, alle gehen im Schritt der Langsamsten (Geschütze folgen für sich, Fliehende zählen nicht). Nichts davon handelt ohne Befehl. ---- */
 const GR_N=4;
 const grFrei=u=>u.side===0&&!gone(u)&&u.state!=='flieht';
 const mitglieder=g=>U.filter(u=>u.grp===g&&grFrei(u));
-function gruppeFuerTipp(i){const u=U[i];if(!u||u.side!==0||u.grp==null||!grFrei(u))return null;const M=mitglieder(u.grp);if(M.length<2)return null;return selM.size===M.length&&M.every(v=>selM.has(v.i))?null:M;}
 function gruppeWaehlen(g,i){const M=g==null?[]:mitglieder(g);if(M.length<2){select(i);return;}selM.clear();for(const u of M)selM.add(u.i);sel=M.some(u=>u.i===i)?i:M[0].i;hilfeGetan(1);uiAuswahl();}
 function gruppeKnopf(){   // 'bilden' | 'loesen' | null
   const L=selListe().filter(grFrei);if(L.length<2)return null;const g=L[0].grp;

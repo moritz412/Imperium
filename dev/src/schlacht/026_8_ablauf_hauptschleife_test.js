@@ -58,7 +58,7 @@ const STUFEN={   // pr Pixeldichte-Grenze · schatten Kartengröße (0 = aus) ·
   mittel:{n:'Mittel',umw:.75,nahR:45,pr:1.5,schatten:2048,grasN:7000,grasF:4200,baum:.75,busch:.7,staub:200,figS:1,blob:2,f0:12,f1:42,fmax:36},
   hoch:{n:'Hoch',umw:1,nahR:70,pr:2,schatten:2048,grasN:13000,grasF:9000,baum:1,busch:1,staub:520,figS:2,blob:0,f0:20,f1:70,fmax:90},
 };
-let zaeh=0,grafikName='mittel',STUFE=STUFEN.mittel,shExt=0;
+let zaeh=0,zfl=0,PRMAX=2,grafikName='mittel',STUFE=STUFEN.mittel,shExt=0;
 function setGrafik(nm){
   const S=STUFEN[nm];if(!S)return false;
   grafikName=nm;STUFE=S;NACHB.setze(nm!=='niedrig'&&!OPT.ohneNachbild);SPIEGEL.an=nm==='hoch';
@@ -204,7 +204,7 @@ function schleife(t){
   }
   for(const K of KIT)K.mat.userData.U.uTime.value=spielzeit;
   UWT.value=t/1000;
-  if(kz.on){const k=1-Math.exp(-dt*7);ziel.x+=(kz.x-ziel.x)*k;ziel.z+=(kz.z-ziel.z)*k;if(Math.hypot(kz.x-ziel.x,kz.z-ziel.z)<.4)kz.on=false;}
+  if(kz.on){const k=1-Math.exp(-dt*7);ziel.x+=(kz.x-ziel.x)*k;ziel.z+=(kz.z-ziel.z)*k;if(kz.d){dist+=(kz.d-dist)*k;if(Math.abs(dist-kz.d)<1)kz.d=0;}if(Math.hypot(kz.x-ziel.x,kz.z-ziel.z)<.4&&!kz.d)kz.on=false;}
   if(!REG)blickSchritt(dt);
   if(REG)try{regieSchritt(dt);}catch(e){console.warn('Filmszene',e);regieAus();camSetzen();}else camSetzen();   // Kamera folgt dem Gelände (auch wenn Ziel sich nicht bewegt hat: billig)
   himmel.position.copy(camera.position);
@@ -226,7 +226,9 @@ function schleife(t){
   if(t-bannerT>66){bannerT=t;bannerSchritt();}   // ~15 Hz
   fz++;if(!ft)ft=t;
   if(t-ft>=2000){const f=fz*1000/(t-ft);if(OPT.fps!==false)$('fps').textContent=fmt(f)+' B/s';fpsLog.push(Math.round(f*10)/10);fz=0;ft=t;zaeh=f<24&&phase==='schlacht'?zaeh+1:0;if(zaeh>=2&&NACHB.an){zaeh=0;NACHB.aus();if(!NACHB.an)SPIEGEL.an=false;}   // zuerst fällt das Nachbild weg
-    else if(zaeh>=3&&renderer.getPixelRatio()>1.25){zaeh=0;renderer.setPixelRatio(Math.max(1.25,renderer.getPixelRatio()-.25));groesse();}}   // wird es eng, sinkt nur die Pixeldichte, nicht die Ausstattung
+    /* Pixeldichte in beide Richtungen (28.12., Moritz: auf Entfernung unscharf): läuft es flüssig, wird das Bild schärfer; nach einem Rückschritt bleibt der tiefere Wert */
+    else if(zaeh>=3&&renderer.getPixelRatio()>1.25){zaeh=0;PRMAX=renderer.getPixelRatio()-.25;renderer.setPixelRatio(Math.max(1.25,renderer.getPixelRatio()-.25));groesse();}
+    zfl=f>=48&&!REG&&(phase==='schlacht'||phase==='aufstellung')&&grafikName!=='niedrig'?zfl+1:0;if(zfl>=2){const p0=renderer.getPixelRatio(),p1=Math.min(PRMAX,window.devicePixelRatio||1,p0+.25);zfl=0;if(p1>p0+.01){renderer.setPixelRatio(p1);groesse();}}}   // wird es eng, sinkt nur die Pixeldichte, nicht die Ausstattung
 }
 
 const GELADEN={};   // Paket-Id -> true (Figurenpakete werden nur für das gewählte Gefecht geladen)

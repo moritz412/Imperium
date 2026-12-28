@@ -40,6 +40,8 @@ function blickSchritt(dt){const m=BLICK.m;if(!m)return;BLICK.t+=dt;const k=1-Mat
   else{const a=BLICK.alt;if(!a||BLICK.t>1.4){blickAus();return;}Z=[a.az,a.el,a.dist,a.x,a.z];}
   az+=wrap(Z[0]-az)*k;el+=(Z[1]-el)*k;dist+=(Z[2]-dist)*k;ziel.x+=(Z[3]-ziel.x)*k;ziel.z+=(Z[4]-ziel.z)*k;}
 function kameraZu(u){if(BLICK.m===2)return;kz.on=true;kz.x=u.cx;kz.z=u.cz;}
+const KTIPP={i:-1,t:0};
+function kameraHin(u){if(!u||gone(u))return;if(BLICK.m)blickAus();kameraZu(u);kz.d=dist>75?62:0;}   // Doppeltipp auf eine Karte: hin zur Truppe und nah genug, um sie zu sehen (Moritz 28.12.)
 function langDruck(el,kurz,lang){
   let tm=0,l=false,t0=0;   // Zeitstempel zusätzlich zum Timer: bei langsamen Bildern kommt pointerup sonst vor dem Timer
   el.addEventListener('pointerdown',e=>{e.stopPropagation();l=false;t0=performance.now();clearTimeout(tm);tm=setTimeout(()=>{if(!l){l=true;lang();}},450);});
@@ -63,7 +65,7 @@ function uiBauen(){
       d.querySelector('.n').textContent=u.name;
       karten.push({i,d,ring:d.querySelector('.ring'),num:d.querySelector('.ring i'),zi:d.querySelector('.zst use'),zt:d.querySelector('.zst span'),
         bar:d.querySelector('.zbar i'),gz:d.querySelector('.gz'),gu:d.querySelector('.gz use'),sn:d.querySelector('.stz b'),mu:d.querySelector('.mud i'),mk:d.querySelector('.mk')});
-      langDruck(d,()=>{if(innerHeight<=500&&sel===i&&infoId!==i){infoId=i;return;}if(infoId>=0&&innerHeight<=500)infoId=-1;select(i);},()=>select(i,true));   // Handy: das kleine i fehlt dort, zweites Antippen der gewählten Karte zeigt die Einzelheiten
+      langDruck(d,()=>{const jt=performance.now(),dp=KTIPP.i===i&&jt-KTIPP.t<380;KTIPP.i=i;KTIPP.t=jt;if(dp){KTIPP.t=0;infoId=-1;select(i);kameraHin(U[i]);return;}if(innerHeight<=500&&sel===i&&infoId!==i){infoId=i;return;}if(infoId>=0&&innerHeight<=500)infoId=-1;select(i);},()=>select(i,true));   // Handy: das kleine i fehlt dort, zweites Antippen der gewählten Karte zeigt die Einzelheiten
       langDruck(d.querySelector('.gz'),()=>gruppeWaehlen(U[i].grp,i),()=>select(i,true));   // Zeichen: immer die ganze Gruppe
       {const ib=d.querySelector('.info');const auf=ev=>{ev.stopPropagation();ev.preventDefault();infoId=infoId===i?-1:i;};
        ib.addEventListener('pointerdown',ev=>ev.stopPropagation());ib.addEventListener('pointerup',auf);ib.addEventListener('click',ev=>{ev.stopPropagation();ev.preventDefault();});}

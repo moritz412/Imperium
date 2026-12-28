@@ -306,7 +306,7 @@ function ordnungBauen(){
   const tipp=(b,fn)=>{let p=null;b.addEventListener('pointerdown',ev=>{ev.stopPropagation();p=[ev.clientX,ev.clientY];});b.addEventListener('pointerup',ev=>{ev.stopPropagation();if(p&&Math.hypot(ev.clientX-p[0],ev.clientY-p[1])<12)fn();p=null;});b.addEventListener('pointercancel',()=>{p=null;});};   // Wischen rollt die Leiste
   const bez=(b,P,t)=>{const c=document.createElement('canvas');ordnungBild(c,P);b.appendChild(c);const sp=document.createElement('span');sp.textContent=t;b.appendChild(sp);};
   for(const k of ordnungen(L)){const n=k==='fluegel'&&volkArt()==='hellas'?'Phalanx, rechts stark':ORDN_NAME[k],b=karte('',n,k);bez(b,bild(ordnungPlan(k,L)),n);tipp(b,()=>ordnungWaehlen(k));}
-  const tr=document.createElement('i');tr.className='tr';e.appendChild(tr);
+  const tr=document.createElement('i');tr.className='otr';e.appendChild(tr);
   const A=eigeneLesen();let leer=false;
   for(let k=0;k<3;k++){if(A[k]){const b=karte('', 'Eigene Ordnung '+(k+1),k);bez(b,A[k].map(p=>({r:p.r,x:p.x,z:p.z,w:p.r==='art'?12:p.r==='reit'?14:13,t:6})),'Eigene '+(k+1));tipp(b,()=>ordnungWaehlen(k));
       const x=document.createElement('span');x.className='weg';x.setAttribute('role','button');x.setAttribute('aria-label','Eigene Ordnung '+(k+1)+' löschen');b.appendChild(x);tipp(x,()=>{const a=eigeneLesen();a[k]=null;eigeneSchreiben(a);ordnungBauen();});}

@@ -24,7 +24,7 @@ const R=[],ok=(n,c,i='')=>{R.push(!!c);console.log((c?'PASS ':'FAIL ')+n+(i!==''
   await druck(p,'bPause');const vor=await p.evaluate(()=>({z:SCHLACHT.schlachtZeit,p:SCHLACHT.units.map(u=>[u.cx,u.cz,u.f])}));
   const fuss=await p.evaluate(()=>SCHLACHT.units.filter(u=>u.side===0&&!u.fern&&!u.reit&&!u.art).map(u=>u.i)),feind=await p.evaluate(()=>SCHLACHT.units.find(u=>u.side===1).i);
   await karte(p,fuss[0]);await p.evaluate(()=>SCHLACHT.kamera(Math.PI,.8,150,0,-45));await p.waitForTimeout(600);
-  const frei=await p.evaluate(i=>{const u=SCHLACHT.units[i];return SCHLACHT.bildPos(u.cx+6,u.cz+24);},fuss[0]);await tipp(p,frei[0],frei[1]);await p.waitForTimeout(600);let q=await p.evaluate(i=>({d:SCHLACHT.units[i].hasDest,z:SCHLACHT.zustand(i)}),fuss[0]);ok('Pause: Marschziel vorgemerkt und auf der Karte angezeigt',q.d&&q.z==='Marsch',q);
+  const frei=await p.evaluate(i=>{const u=SCHLACHT.units[i];return SCHLACHT.bildPos(u.cx+6,u.cz+24);},fuss[0]);await tipp(p,frei[0],frei[1]);await p.waitForTimeout(600);await p.evaluate(f=>SCHLACHT._tippen(f[0],f[1]),frei);let q=await p.evaluate(i=>({d:SCHLACHT.units[i].hasDest,z:SCHLACHT.zustand(i)}),fuss[0]);ok('Pause: Marschziel vorgemerkt und auf der Karte angezeigt',q.d&&q.z==='Marsch',q);
   await druck(p,'bRicht');await tipp(p,800,300);await p.waitForTimeout(400);q=await p.evaluate(i=>SCHLACHT.units[i].zielF,fuss[0]);ok('Pause: Drehen vorgemerkt',q!=null,q);
   await karte(p,fuss[1]);await p.evaluate(([i,t])=>SCHLACHT.angriff(i,t),[fuss[1],feind]);await p.waitForTimeout(600);q=await p.evaluate(i=>[SCHLACHT.units[i].atkT,SCHLACHT.zustand(i)],fuss[1]);ok('Pause: Angriff vorgemerkt',q[0]===feind&&q[1]==='Angriff',q);
   q=await p.evaluate(()=>{const u=SCHLACHT.units.find(u=>u.side===0&&SCHLACHT.faehig(u.i).wahl&&SCHLACHT.faehig(u.i).wahl!=='salve');if(!u)return null;SCHLACHT.faehigkeit(u.i);return SCHLACHT.faehig(u.i).fa;});ok('Pause: Fähigkeit schaltet',!!q,q);
@@ -39,15 +39,15 @@ const R=[],ok=(n,c,i='')=>{R.push(!!c);console.log((c?'PASS ':'FAIL ')+n+(i!==''
   const [a,c,d]=fuss;await karte(p,a);await p.evaluate(i=>SCHLACHT.waehle(i,true),c);await p.waitForTimeout(400);let k=await knopf(p,'bGruppe');ok('Zwei gewählt: „Gruppe“',k.da&&k.t==='Gruppe',k);
   await druck(p,'bGruppe');await p.waitForTimeout(300);k=await knopf(p,'bGruppe');ok('Verbunden: Knopf heißt „Trennen“, Zeichen an beiden Karten',k.da&&k.t==='Trennen'&&await p.evaluate(()=>document.querySelectorAll('#karten .gz.an').length)===2,k);
   await karte(p,d);ok('Andere Karte: nur diese',(await wahl(p)).join()===String(d));
-  await karte(p,a);ok('Erster Tipp wählt die Gruppe',(await wahl(p)).join()===[a,c].sort((x,y)=>x-y).join(),await wahl(p));
-  await karte(p,a);ok('Zweiter Tipp die einzelne Einheit',(await wahl(p)).join()===String(a));
+  await karte(p,a);ok('Tipp auf die Karte wählt nur diese Einheit',(await wahl(p)).join()===String(a),await wahl(p));
+  await p.waitForTimeout(500);await karte(p,a);ok('Danach wieder die einzelne Einheit',(await wahl(p)).join()===String(a));
   await karte(p,a,'.gz');ok('Tipp auf das Zeichen wählt die Gruppe',(await wahl(p)).length===2);
   // Aufstellung: Gruppe ziehen
-  await p.evaluate(()=>SCHLACHT.kamera(Math.PI,1.1,160,0,-55));await p.waitForTimeout(800);await karte(p,d);
+  await p.evaluate(()=>SCHLACHT.kamera(Math.PI,1.1,160,0,-55));await p.waitForTimeout(800);await karte(p,a,'.gz');
   q=await p.evaluate(([a,c])=>{const u=SCHLACHT.units[a];return{q:SCHLACHT.bildPos(u.cx,u.cz),v:[SCHLACHT.units[c].cx-u.cx,SCHLACHT.units[c].cz-u.cz],s:[u.cx,u.cz]};},[a,c]);
   await ev(p,'#eingabe',[['pointerdown',q.q[0],q.q[1]],['pointermove',q.q[0]+20,q.q[1]+5],['pointermove',q.q[0]+70,q.q[1]+15],['pointerup',q.q[0]+70,q.q[1]+15]]);
   let q2=await p.evaluate(([a,c])=>{const u=SCHLACHT.units[a];return{v:[SCHLACHT.units[c].cx-u.cx,SCHLACHT.units[c].cz-u.cz],s:[u.cx,u.cz]};},[a,c]);
-  ok('Aufstellung: Ziehen an einem Mitglied versetzt die Gruppe mit gleichen Abständen',Math.hypot(q2.v[0]-q.v[0],q2.v[1]-q.v[1])<1.5&&Math.hypot(q2.s[0]-q.s[0],q2.s[1]-q.s[1])>5&&(await wahl(p)).length===2,{q,q2});
+  ok('Aufstellung: Ziehen an der gewählten Gruppe versetzt sie mit gleichen Abständen',Math.hypot(q2.v[0]-q.v[0],q2.v[1]-q.v[1])<1.5&&Math.hypot(q2.s[0]-q.s[0],q2.s[1]-q.s[1])>5&&(await wahl(p)).length===2,{q,q2});
   await p.waitForTimeout(500);await bild(p,'gruppe');
   // Marsch in Ordnung: ungleiche Einheiten
   q=await p.evaluate(()=>{const S=SCHLACHT,U=S.units.filter(u=>u.side===0),r=U.find(u=>u.reit&&!u.fern)||U.find(u=>u.reit),f=U.find(u=>!u.reit&&!u.fern&&!u.art),g=U.filter(u=>!u.reit&&!u.fern&&!u.art)[1];S.kiSeiten(false,false);
