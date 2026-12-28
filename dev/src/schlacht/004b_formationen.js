@@ -1,0 +1,74 @@
+/* ====================================================================================================
+   Formationen mit Wirkung (28.12., Moritz: „Die ganzen Formationen sollen natürlich auch Effekte und Werte haben“). Konzept und Quellen: dev/docs/formationen_werte.md
+   ALLE Werte stehen in dieser Tabelle. Gilt für die Antike (Epoche < FORM_EPOCHEN); spätere Epochen behalten über die *_alt-Einträge ihr bisheriges Verhalten.
+   Eine neue Epoche dazuholen: FORM_EPOCHEN anheben bzw. in formGrund eine Ordnung zuweisen.
+   vorn / flanke (Seite und Rücken) einer Truppe IN dieser Ordnung: def Abwehr · atk Angriff gegen einen Gegner dort · dmg erlittener Schaden je Treffer · ross Wucht eines Reiteransturms von dort ·
+   halt Chance, den Ansturm mit den Speeren zu brechen · reiter Angriff feindlicher Reiter im Nahkampf von vorn · moral Moralverlust bei Flankenangriff · schock Moralverlust durch einen Reiteransturm von dort
+   ritt Ansturmfaktor eines Reiterkeils gegen dünne (bis 3 Glieder), mittlere, tiefe (ab 5) Linie
+   zone: Front und Flanke nach der Lage zum Block (auch Umfassende zählen) · starr: Flanke ohne Schildreihe und kaum Parade, kein eigenes Umfassen · dreh Drehtempo · fern Schaden durch Geschosse ·
+   schild zusätzliche Schildchance gegen Geschosse von vorn · tempo · steht kein Laufen · eben Anteil, um den Hang und Wald die Vorteile nehmen · ziel Gewicht für feindliche Schützen (KI; kleiner = lieber)
+   ==================================================================================================== */
+const FORM_EPOCHEN=2,FORM_WECHSEL={schildwall:4,keil:4,schildkroete:5};   // Sekunden je Wechsel
+const FORM={
+  // Polybios XVIII 28–32: vorn unwiderstehlich, solange geschlossen und auf ebenem Boden; die hinteren Glieder können sich nicht umdrehen; schräge Sarissen fangen einen Teil der Geschosse.
+  sar:{n:'Sarissen-Phalanx',vorn:{def:1.4,atk:1.35,dmg:.75,ross:.25,halt:.95,reiter:.6},flanke:{def:.7,atk:.45,dmg:1.15,ross:1,schock:.4,moral:.7},zone:true,starr:true,dreh:.25,fern:.8,schild:0,tempo:.95,eben:1,ziel:.9,
+    stark:'Fußvolk und Reiter von vorn',schwach:'Flanke und Rücken, Geschosse, Hang und Wald'},
+  // Hopliten: großer Rundschild (Thuk. V 71); Lechaion 390 v. Chr. (Xenophon, Hell. IV 5): Peltasten, die man nicht einholt, reiben eine Abteilung auf.
+  hoplit:{n:'Hopliten-Schildwall',vorn:{def:1.15,atk:1,dmg:.9,ross:.5,halt:.8,reiter:.8},flanke:{def:.6,atk:.6,dmg:1.3,ross:1.25,moral:1.2},zone:true,starr:false,dreh:.4,fern:1,schild:.15,tempo:.88,eben:.5,ziel:1.1,
+    stark:'Fußvolk und Reiter von vorn',schwach:'Umfassen, Plänkler auf Abstand'},
+  // derselbe mit „Schildwall“ geschlossen
+  hoplit_wall:{n:'Geschlossener Schildwall',vorn:{def:1.3,atk:.95,dmg:.9,ross:.4,halt:.85,reiter:.8},flanke:{def:.65,atk:.65,dmg:1.25,ross:1.05,moral:1.2},zone:true,starr:false,dreh:.3,fern:.8,schild:.25,tempo:.85,steht:true,eben:.5,ziel:1.3,
+    stark:'Ansturm und Pfeile von vorn',schwach:'Umfassen, langer Beschuss'},
+  // Schildwall der Kelten und Germanen (Caesar, BG I 24–25 und I 52)
+  wand:{n:'Schildwall',vorn:{def:1.2,atk:.95,dmg:.95,ross:.5,reiter:.9},flanke:{def:.9,atk:.9,dmg:1.05,ross:1.1,moral:1.2},zone:true,dreh:.5,fern:.8,schild:.25,tempo:1,steht:true,ziel:1.3,
+    stark:'Ansturm und Pfeile von vorn',schwach:'Umfassen, langer Beschuss'},
+  // Freier Kampf: wuchtiger Ansturm, die freien Männer drängen an die Flanken (Kelten allgemein, wahrscheinlich)
+  frei:{n:'Freier Kampf',ansturm:1.15,umfass:1.15,gegenFront:.93,ziel:1,stark:'offene Flanken und müde Gegner',schwach:'geschlossene Front, langer Kampf'},
+  // Keil zu Fuß (Tacitus, Germania 6) und zu Pferd
+  keil:{n:'Keil',vorn:{def:.85,atk:1,ross:1.18},flanke:{def:.8,atk:.9,dmg:1.1,ross:1.2},zone:true,duenn:1.25,tief:.85,bruch:12,ritt:[1.45,1.25,1.05],ziel:1,stark:'dünne Linien und Schildwall',schwach:'tiefe Linien, Speere, Umfassen'},
+  // Schildkröte (Cassius Dio XLIX 30): gegen Pfeile, nicht für den Nahkampf
+  kroete:{n:'Schildkröte',vorn:{def:.75,atk:.8,ross:1.4},flanke:{def:.75,atk:.8,ross:1.4},fern:.25,tempo:.4,steht:true,ziel:1.6,stark:'Pfeile und Wurfspeere',schwach:'Nahkampf, Reiter, Geschütze'},
+  // Ring (orbis), wenn eingekreist (017c): keine Flanke, dichtes Ziel
+  ring:{n:'Ring',fern:1.25,ziel:.7,stark:'Umfassen (keine Flanke)',schwach:'Beschuss, langer Kampf'},
+  // --- bisheriges Verhalten für spätere Epochen ---
+  wand_alt:{vorn:{def:1.2,ross:.5},tempo:1,steht:true},
+  keil_alt:{vorn:{def:.85,ross:1/.85},flanke:{def:.85,ross:1/.85}},
+  kroete_alt:{vorn:{atk:.8},flanke:{atk:.8},fern:.25,tempo:.4,steht:true},
+};
+const FORM_LEER={};
+/* übliche Ordnung einer Einheit (ohne Knopf) */
+const formGrund=(K,r,gat)=>(r.epoche|0)>=FORM_EPOCHEN||K.reit||K.ele||K.art?'':K.sar?'sar':gat==='hoplit'?'hoplit':gat==='wild'&&!K.fern?'frei':'';
+const formName=u=>u.fa==='schildkroete'?(u.ant?'kroete':'kroete_alt'):u.fa==='keil'?(u.ant&&!u.reit?'keil':'keil_alt'):u.fa==='schildwall'?(!u.ant?'wand_alt':u.fo==='sar'?'sar':u.fo==='hoplit'?'hoplit_wall':'wand'):u.qU===u.i?'ring':u.fo;
+const formW=u=>FORM[formName(u)]||FORM_LEER;
+/* Keil zu Fuß beim Zusammenprall: eine dünne Linie oder ein Schildwall bricht in der Mitte auf, an tiefen Reihen und Speeren bleibt er stecken */
+function formBruch(u,F){
+  const T=formW(u);if(!T.bruch||u.reit||!F.linie)return;
+  if(F.def.speer&&F.fa!=='schildwall'||F.tief>=5){u.morale-=T.bruch/3;return;}
+  if(F.tief>3&&F.fa!=='schildwall')return;
+  F.morale-=T.bruch*frisch(F);F.lochT=Math.max(F.lochT||0,7*ZK);F.lochS=2;zaehler.durchbruch=(zaehler.durchbruch||0)+1;
+}
+/* Lage eines Punktes zum Block der Einheit: 0 vorn · 1 Seite · 2 Rücken */
+function formZone(x,z,u){
+  const dx=x-u.mx,dz=z-u.mz,s=Math.sin(u.f),c=Math.cos(u.f),vor=dx*s+dz*c,quer=Math.abs(dx*c-dz*s),b=u.br*u.abx*u.fk*.5+.6,t=Math.min(u.tief,Math.ceil(u.strength/u.br))*u.abz*u.fk*.5;
+  if(vor<-t-.3&&quer<=b)return 2;
+  if(quer>b&&vor<t-1)return 1;   // erst wer hinter der vordersten Reihe steht; breitere Gegner vorn bleiben „vorn“
+  return vor<0?1:0;
+}
+/* Wert der Seite (vorn/flanke) mit Gelände: Vorteile schrumpfen am Hang und im Wald */
+const formK=(u,T,z,k)=>{const q=z?T.flanke:T.vorn;if(!q)return 1;let v=q[k];if(v==null)return 1;if(!T.eben||z)return v;if(k==='ross'?v<1:v>1!==(k==='dmg'))v=1+(v-1)*u.eben;return T.starr&&k==='def'?v*(1-(1-u.eben)*.3):v;};   // die starre Phalanx gerät am Hang in Unordnung
+function formStand(u){const T=formW(u);u.faV=T.tempo||1;u.faNoRun=!!T.steht;if(u.faNoRun){u.run=false;u.runT=0;}}
+function formTick(u,dt){
+  const T=formW(u);
+  if(T.eben){grad(u.cx,u.cz);u.eben=1-T.eben*Math.min(1,Math.max(0,Math.min(1,(Math.hypot(_gx,_gz)-.05)*8))+Math.min(1,WF(u.cx,u.cz)*1.2));}else u.eben=1;
+  if(u.faT>0){
+    if(u.engaged||u.state==='flieht'||gone(u)){u.faT=0;formStand(u);if(!u.side&&!gone(u)&&u.state!=='flieht')hinweis(u.name+': Im Nahkampf lässt sich die Ordnung nicht wechseln.');}
+    else if((u.faT-=dt)<=0){u.faT=0;u.fa=u.faZ;formStand(u);faehigFk(u);}
+  }
+}
+/* erster Flankentreffer auf eine Phalanx: ein kurzer Hinweis (im Hauptspiel abschaltbar wie alle Hinweise) */
+let formGesagt=false;
+function formFlankeSagen(u){
+  if(formGesagt||REG||u.fo!=='sar'&&u.fo!=='hoplit')return;formGesagt=true;
+  if(OPT.tipp&&OPT.tipp('flanke',u))return;
+  if(!OPT.onEnde)hinweis(u.side===0?u.name+' wird in der Flanke getroffen – dort ist die Phalanx schwach.':'Flanke! Die feindliche Phalanx ist dort schwach.');
+}
