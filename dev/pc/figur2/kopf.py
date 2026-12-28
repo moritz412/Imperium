@@ -9,7 +9,7 @@ A = L.A
 KL_HAUT, KL_STOFF, KL_HAAR = .5, 1., .25          # Stoffklassen im Materialkanal (Schlachtkern liest sie fuer Einwohner)
 # Hauttoene des Mittelmeerraums (sRGB), wettergegerbt
 TON = {'hell': (.720, .540, .430), 'oliv': (.660, .475, .355), 'sonne': (.600, .405, .290), 'braun': (.520, .350, .245), 'dunkel': (.400, .262, .185)}
-HAAR = {'schwarz': (.085, .065, .050), 'dunkel': (.155, .100, .062), 'braun': (.260, .165, .095), 'rotbraun': (.345, .175, .090), 'blond': (.470, .345, .195), 'grau': (.470, .445, .410), 'weiss': (.690, .665, .620)}
+HAAR = {'schwarz': (.122, .095, .074), 'dunkel': (.155, .100, .062), 'braun': (.260, .165, .095), 'rotbraun': (.345, .175, .090), 'blond': (.470, .345, .195), 'grau': (.470, .445, .410), 'weiss': (.690, .665, .620)}
 KY = T.KY
 M_ = np.array([0, KY, 1.660])
 
@@ -47,7 +47,7 @@ def haut_mal(f, st):
         o = np.exp(-((x / .024) ** 4 + ((z - mu[2] - .0042) / .0042) ** 4)) * vorn; u = np.exp(-((x / .021) ** 4 + ((z - mu[2] + .0050) / .0048) ** 4)) * vorn
         lf = b0 * (A(.84, .55, .52) if not frau else A(.88, .50, .50)) * st['lippe'] ** .2
         c = mix(c, lf * (.88 if not frau else .95), np.clip(o * (.85 if not frau else .60), 0, 1)); c = mix(c, lf * (1.06 if not frau else 1.12), np.clip(u * (.75 if not frau else .55), 0, 1)); h += .0007 * u + .0004 * o; r = r - .16 * u
-        c = c * (1 - .50 * np.exp(-((x / .023) ** 4 + ((z - mu[2] + .0002) / .0016) ** 2)) * vorn)[:, None]
+        c = c * (1 - .50 * np.exp(-((x / .019) ** 4 + ((z - mu[2] + .0002) / .0016) ** 2)) * vorn)[:, None]
         # Nasenloecher, Nasenfluegel, Oberlippenrinne
         c = c * (1 - .55 * fl(.0085, ns[1] + .011, ns[2] - .0085, .0042, .008, .0030))[:, None]
         c = c * (1 - .14 * fl(.0185, ns[1] + .016, ns[2] - .002, .0026, .01, .007))[:, None]
@@ -107,10 +107,10 @@ def auge_mal(f, st):
     e = f.G['auge']; iris = dict(schwarz=(.12, .08, .055), dunkel=(.20, .12, .07), braun=(.30, .19, .09), blond=(.25, .30, .30), rotbraun=(.28, .24, .12), grau=(.24, .26, .24), weiss=(.30, .34, .36))[st['haar']]
     def mal(p, n):
         x = np.abs(p[:, 0]); dx = x - e[0] + .0004; dz = p[:, 2] - e[2] + .0004; d = np.hypot(dx, dz); v = p[:, 1] < e[1] + .005
-        c = mix(A(.66, .60, .55), A(*iris), ss(.0066, .0056, d) * v); c = mix(c, A(.02, .015, .012), ss(.0029, .0021, d) * v)
+        c = mix(A(.76, .71, .66), A(*iris), ss(.0060, .0050, d) * v); c = mix(c, A(.02, .015, .012), ss(.0026, .0019, d) * v)
         c = mix(c, c * .40, ss(.0052, .0064, d) * ss(.0078, .0064, d) * v)
         c = mix(c, A(.60, .42, .36), ss(.008, .014, np.abs(dx)) * .55)          # Augenwinkel roetlich-warm
-        c = c * (1 - .50 * np.clip(ss(e[2] + .0008, e[2] + .0062, p[:, 2]), 0, 1))[:, None]      # Schatten des Oberlids
+        c = c * (1 - .34 * np.clip(ss(e[2] + .0008, e[2] + .0062, p[:, 2]), 0, 1))[:, None]      # Schatten des Oberlids
         glanz = np.exp(-(((p[:, 0] * np.sign(p[:, 0] + 1e-9) - e[0] + .0022) / .0012) ** 2 + ((dz - .0022) / .0012) ** 2)) * v
         c = mix(c, A(.92, .92, .90), np.clip(glanz * .8, 0, 1))
         return L.M(len(p), np.clip(c, 0, 1), 0, .14)
@@ -152,7 +152,7 @@ def schale(f, st, voll, rg, lang=0.):
             X.append(M_ + D * (r + v)[:, None])
         P, F = N.gitter(np.array(X), zu_v=True); return _nach_aussen(P, F)
     def richt(p): q = p - M_; return np.stack([q[:, 0] * 1.4, -np.abs(q[:, 2]) - .02 if frisur in ('kurz', 'cato', 'locken') else np.abs(q[:, 1]) + .03, -.02 - np.abs(q[:, 0]) * .4], 1)
-    hi = g(36, 11); _teil(f, 'haar', hi, g(20, 7), _haar_mal(f, HAAR[st['haar']], richt), 1.15)
+    hi = g(32, 9); _teil(f, 'haar', hi, g(20, 7), _haar_mal(f, HAAR[st['haar']], richt), 1.15)
 
 def straehnen(f, st, rg, zahl, laenge, breite, hoch, fluss, kraus=0., k=4, name='locke', nur=None):
     """fluss(P) -> Richtung der Straehne ab Punkt P auf dem Kopf"""
@@ -191,15 +191,15 @@ def frisur(f, st, rg):
     def vom_scheitel(p, th, el):
         q = p - M_; return np.stack([np.sign(q[:, 0]) * .05, .08 + 0 * th, -.035 - .9 * np.abs(q[:, 0])], 1)
     if fr == 'kurz':
-        schale(f, st, .0065, rg); straehnen(f, st, rg, 88, .036, .0050, .0070, nach_vorn)
+        schale(f, st, .0065, rg); straehnen(f, st, rg, 68, .036, .0060, .0070, nach_vorn)
     elif fr == 'cato':       # kurz geschoren, Geheimratsecken
-        schale(f, st, .004, rg); straehnen(f, st, rg, 64, .023, .0042, .006, nach_vorn)
+        schale(f, st, .004, rg); straehnen(f, st, rg, 48, .023, .0050, .006, nach_vorn)
     elif fr == 'locken':
-        schale(f, st, .012, rg); straehnen(f, st, rg, 100, .028, .0064, .012, lambda p, th, el: np.stack([np.cos(th * 5 + el * 9), -.3 + np.sin(th * 7), np.sin(th * 3 + el * 11) - .2], 1), kraus=.0045, k=4)
+        schale(f, st, .012, rg); straehnen(f, st, rg, 76, .028, .0076, .012, lambda p, th, el: np.stack([np.cos(th * 5 + el * 9), -.3 + np.sin(th * 7), np.sin(th * 3 + el * 11) - .2], 1), kraus=.0045, k=4)
     elif fr == 'glatze':
-        schale(f, st, .004, rg); straehnen(f, st, rg, 50, .028, .0042, .0055, lambda p, th, el: np.stack([0 * th, .03 + 0 * th, -.09 + 0 * th], 1))
+        schale(f, st, .004, rg); straehnen(f, st, rg, 40, .028, .0048, .0055, lambda p, th, el: np.stack([0 * th, .03 + 0 * th, -.09 + 0 * th], 1))
     elif fr in ('knoten', 'tutulus'):
-        schale(f, st, .010, rg); straehnen(f, st, rg, 84, .060, .0058, .009, vom_scheitel, k=5)
+        schale(f, st, .010, rg); straehnen(f, st, rg, 66, .060, .0068, .009, vom_scheitel, k=5)
         if fr == 'knoten':
             D = norm(np.array([0, .9, -.35])); r = _radius(f, D[None])[0]; _kugelteil(f, st, M_ + D * (r + .030), (.046, .034, .040), rg)
             _kugelteil(f, st, M_ + norm(np.array([0, .72, -.62])) * (r + .018), (.030, .022, .026), rg, 'dutt2', 7)
@@ -209,7 +209,7 @@ def frisur(f, st, rg):
         schale(f, st, .006, rg); straehnen(f, st, rg, 70, .040, .0050, .004, vom_scheitel, k=5)
     elif fr == 'welle':
         schale(f, st, .013, rg)
-        straehnen(f, st, rg, 96, .072, .0070, .011, vom_scheitel, kraus=.0028, k=5)
+        straehnen(f, st, rg, 76, .072, .0082, .011, vom_scheitel, kraus=.0028, k=5)
         D = norm(np.array([0, .75, -.66])); r = _radius(f, D[None])[0]; _kugelteil(f, st, M_ + D * (r + .022), (.052, .032, .052), rg, 'dutt', 4)
     if st['frau'] and fr != 'haube':       # lose Straehne vor den Ohren
         W = []
@@ -231,7 +231,7 @@ def bart(f, st, rg):
     lip = np.exp(-((x / .026) ** 4 + ((z - mu[2]) / .011) ** 4)); w = w * (1 - np.clip(lip * 1.3, 0, 1))
     w = np.maximum(w, np.exp(-((x / .026) ** 4 + ((z - mu[2] - .0130) / .0045) ** 4)) * (y < mu[1] + .016))          # Schnurrbart
     w = w * (z > 1.49) * np.clip(1 + 1.3 * (vn(P, 150., 9) - .5), 0, 1.3)
-    dick, lang = dict(voll=(.0046, .012), kurz=(.0018, .004), lang=(.008, .036))[art]
+    dick, lang = dict(voll=(.0036, .011), kurz=(.0012, .003), lang=(.008, .036))[art]
     Fk = FF[(w[FF] > .30).all(1)]; Q, F, wq, nq = N.aufraeumen(P, Fk, w, nn)
     zz = vn(Q, 260., 3) - .5; hoch = dick * ss(.25, .9, wq) * (1 + .7 * zz) + .0004
     V = Q + nq * hoch[:, None]
@@ -252,7 +252,7 @@ def bart(f, st, rg):
     _teil(f, 'barthaar', _nach_aussen(*_band(W, B, .0016)), _nach_aussen(*_band(W[::2], B[::2] * 2, .0016)), mal, .7)
 
 # ---------- Kopf in eine Figur setzen ----------
-def setze(f, ordner, name, st, marke, saat=1, tief=1800):
+def setze(f, ordner, name, st, marke, saat=1, tief=1500):
     """Kopf 'name' mit Stil st als Teile fuer den Look 'marke' an die Figur f haengen"""
     k = figur.Figur(ordner, None, None, 'eu', art=f.art, kit=name, kopfn=name)
     rg = np.random.default_rng(saat)
