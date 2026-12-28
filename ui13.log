@@ -1,0 +1,18 @@
+Bild start
+Bild frei
+Bild volk0
+fdmap0 [ [ 'IMG', 381, 233 ] ]
+Bild karte
+unten {
+  h: 1024,
+  canvas: [ 0, 1024 ],
+  body: [ 0, 1024 ],
+  bg: 'rgb(14, 11, 8)'
+}
+Bild besetzen
+Bild dipkarte
+Bild dipreich0
+Bild dipreich1
+Bild dipreich2
+fehler []
+ENDE 0 nach 255 s
