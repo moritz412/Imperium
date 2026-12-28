@@ -204,9 +204,10 @@ function schleife(t){
   }
   for(const K of KIT)K.mat.userData.U.uTime.value=spielzeit;
   UWT.value=t/1000;
+  if(BESUCH&&BESUCH.an)BESUCH.schritt(Math.min(dt,.1),t);else{
   if(kz.on){const k=1-Math.exp(-dt*7);ziel.x+=(kz.x-ziel.x)*k;ziel.z+=(kz.z-ziel.z)*k;if(Math.hypot(kz.x-ziel.x,kz.z-ziel.z)<.4)kz.on=false;}
   if(!REG)blickSchritt(dt);
-  if(REG)try{regieSchritt(dt);}catch(e){console.warn('Filmszene',e);regieAus();camSetzen();}else camSetzen();   // Kamera folgt dem Gelände (auch wenn Ziel sich nicht bewegt hat: billig)
+  if(REG)try{regieSchritt(dt);}catch(e){console.warn('Filmszene',e);regieAus();camSetzen();}else camSetzen();}   // Kamera folgt dem Gelände (auch wenn Ziel sich nicht bewegt hat: billig)
   himmel.position.copy(camera.position);
   {let k=0;const wo=u=>{if(k<10&&!gone(u)&&u.state!=='wartet'&&!(u.side===1&&u.vers)&&WF(u.cx,u.cz)>.08)USICHT.value[k++].set(u.cx,H(u.cx,u.cz)+1.2,u.cz,9+u.rx*.5);};for(const i of selM)wo(U[i]);for(const u of U)if(u.side===0&&!selM.has(u.i))wo(u);for(const u of U)if(u.side===1)wo(u);for(;k<10;k++)USICHT.value[k].w=0;}
   GRAS[0].uni.uCen.value.set(ziel.x,ziel.z);GRAS[1].uni.uCen.value.set(ziel.x,ziel.z);

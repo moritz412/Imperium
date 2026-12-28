@@ -574,11 +574,13 @@ const STADTWAND=(function(){
   let lmV=0;const lm=(x,t,rb,rt)=>{if(RI){const o=lmR(rb,rt);ORTE_LM.push(o);return o;}if(lmV&&sv){const ax=Math.abs(x);x=x*(.86+vz()*.42)+(ax<20?(vz()-.5)*30:0);t+=(vz()-.3)*20;if(WA&&t<40)t=40;if(!holz&&ax>30&&ax<70&&LM.length&&Math.abs(Math.abs(LM[0][0])-Math.abs(x))<30)x*=1.1;}if(WA)t+=66;const z=t;LM.push([x,z,rb,rt]);return[x,lz(x)+dz*t,boden(x)+hang(t)];},setz=(o,d)=>{ort(o[0],o[2],o[1],RI?o[4]:vorn+(d||0));if(RI)ORT.k=o[3];},sg=zf()<.5?-1:1;
   zitadelle();lmV=1;
   /* Bebauungsplan (27.12.): eine große Kirche (bzw. Tempel) nie am Markt, ab Grad 3 eine kleine dazu; Rathaus und Zunfthaus am Markt, Speicher an der Mauergasse; dann geschlossene Straßenfronten, Hinterhäuser, Höfe */
-  let PLANA=null;if(NEUH){const G=RI.G,y=boden(0),gr=ANTIK?[{art:'tempel',w:12.6,d:19.6,ort:'kirche'},{art:'halle',w:20,d:6.6,ort:G>1?'markt':'rand'},...(G>2?[{art:'theater',w:23.5,d:20,ort:'rand'}]:[]),...(G>2?[{art:'tempel2',w:8.2,d:13.2,ort:'kirche'}]:[])]
+  let PLANA=null;if(NEUH){const G=RI.G,y=boden(0);let gr=ANTIK?[{art:'tempel',w:12.6,d:19.6,ort:'kirche'},{art:'halle',w:20,d:6.6,ort:G>1?'markt':'rand'},...(G>2?[{art:'theater',w:23.5,d:20,ort:'rand'}]:[]),...(G>2?[{art:'tempel2',w:8.2,d:13.2,ort:'kirche'}]:[])]
       :[{art:'kirche',s:G>2?.92:.8,w:(G>2?.92:.8)*13.4,d:(G>2?.92:.8)*31.2,ort:'kirche'},{art:'speicher',w:8.8,d:13.4,ort:'rand'},...(G>2?[{art:'kapelle',w:8,d:14,ort:'kirche'}]:[]),{art:'rathaus',w:10.6,d:14.2,ort:'markt'},...(G>1?[{art:'zunft',w:9,d:10.6,ort:'markt',fern:1}]:[]),...(GROSSE?[{art:'speicher',w:8.8,d:13.4,ort:'rand'},{art:'zunft',w:9,d:10.6,ort:'markt',fern:1}]:[]),...(GROSSE>1?[{art:'kapelle',w:8,d:14,ort:'kirche'},{art:'speicher',w:8.8,d:13.4,ort:'rand'}]:[])];
     if(ANTIK&&GROSSE)gr.push({art:'halle',w:20,d:6.6,ort:'kirche'},{art:'tempel2',w:8.2,d:13.2,ort:'kirche'});
+    if(OPT.stadtplan&&ANTIK)gr=STADTVIERTEL.bauplaetze({RI,s:WA.s,plan:OPT.stadtplan,gross:GROSSE});   // Besuchsstadt: Bauplätze nach Vierteln
     PLANA=STADTBAU.plan({RI,s:WA.s,ep:W.ep,plan:RI.plan,rnd:zf,gross:gr,sperr:BOX});
-    for(const g of PLANA.gross){ORTE_LM.push(g?[g.x,g.z,y,1,g.ry]:[0,0,-400,.1,0]);if(!g)continue;if(g.art==='theater'){ort(g.x,y,g.z,g.ry);ORT.k=.62;theater();continue;}NEUH.push({kirche:1,art:g.art,x:g.x,y,z:g.z,ry:g.ry,s:g.m.s||1,bw:g.m.w,bd:g.m.d,b:1,t:1,h:g.art==='kirche'?20:12,r:.8,c:ANTIK?[.84,.78,.66]:[1,1,1]});}}
+    if(OPT.stadtplan&&ANTIK)STADTVIERTEL.freiraum(PLANA);
+    for(const g of PLANA.gross){ORTE_LM.push(g?[g.x,g.z,y,1,g.ry]:[0,0,-400,.1,0]);if(!g||g.m.plot)continue;if(g.art==='theater'){ort(g.x,y,g.z,g.ry);ORT.k=.62;theater();continue;}NEUH.push({kirche:1,art:g.art,x:g.x,y,z:g.z,ry:g.ry,s:g.m.s||1,bw:g.m.w,bd:g.m.d,b:1,t:1,h:g.art==='kirche'?20:12,r:.8,c:ANTIK?[.84,.78,.66]:[1,1,1]});}}
   const nzP=NZL&&pStand(),nzO=ORTE_LM.length;
   if(!holz&&!NEUH){
     if(osa){const rot=lin(206,124,96),gelb=lin(224,186,116);let o=lm(sg*42,70,26,20);setz(o,sg*.05);   // Palasthalle auf Terrassen bzw. Burgturm, Stufenpagode, Tempel
@@ -714,6 +716,7 @@ ${NACHT?"{vec3 z=floor(vNw/vec3(2.6,2.7,2.6)+.37);float h=fract(sin(dot(z,vec3(1
     const n={},s=GEL.mauer.seite?1:0;for(const r of roster)if(r.s===s&&r.kultur)n[r.kultur]=(n[r.kultur]||0)+(r.tag==='gen'?3:1);
     const kultur=Object.keys(n).sort((a,b)=>n[b]-n[a])[0],bau=new URLSearchParams(location.search).get('bau')||HAUSAN.bauweise(kultur,ori),_t0=performance.now();
     for(const h of NEUH)if(h.pi>=0)h.c=HAUSAN.putz(bau,h.pi);
+    if(OPT.stadtplan)STADTVIERTEL.einrichten({NEUH,PLANA,RI,WA,GROSSE,plan:OPT.stadtplan,y:boden(0),H,scene,bau,boxen:BOX});
     HSTADT=HAUSAN.stadt(NEUH,{zeit:UWT,brand:BRF,nacht:NACHT,schnee,nass:nassW,himmel:LICHT_ALT?null:UHIM,boden:boden(0)},bau);HSTADT.det=HANDY?.7:1;HSTADT.bau=bau;window._hz=Math.round(performance.now()-_t0);for(const o of HSTADT.meshes)scene.add(o);GMATS.push(...HSTADT.mat);TEXS.push(...HAUS.stapel);KRAMB();};
   const brfSetzen=K=>{K.filter(q=>q[5]<1e5).slice(-12).forEach((q,i)=>BRF[i].set(q[0],q[1]+q[4]+2.5,q[2],q[5]));};m.userData.hang0=HANG0;
   // Trefferpunkt auf der Feldseite der Mauer für verirrte Kanonenkugeln

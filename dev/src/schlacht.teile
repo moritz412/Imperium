@@ -9,7 +9,9 @@ schlacht/003_kern_dom.dom.html
 testseite/006_geruest.html
 testseite/007_geruest.html
 testseite/008_programm.js
+schlacht/004_0_stadtplan.js
 schlacht/004_kern.js
+schlacht/032_stadt_viertel.js
 schlacht/005_1_figurenmotor.js
 schlacht/006_2_gelaende_bewuchs_himmel.js
 schlacht/007_weitere_bauweisen.js
@@ -36,6 +38,9 @@ schlacht/027_boden.js
 schlacht/028_rom_italien.js
 schlacht/029_kleinkram.js
 schlacht/030_kleinkram.js
+schlacht/033_stadt_boden.js
+schlacht/034_stadt_leute.js
+schlacht/035_besuch.js
 schlacht/031_geschuetze.js
 testseite/009_programm.js
 testseite/010_geruest.html

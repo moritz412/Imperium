@@ -1,0 +1,132 @@
+/* ====================================================================================================
+   BESUCH   („Deine Stadt wird echt“, 28.12.2026) – dieselbe Stadt wie beim Sturm, ohne Heere.
+   Ein Finger: umsehen (aus der Luft: verschieben) · Antippen: hingehen oder Bau ansehen · zwei Finger / Mausrad: von Straßenhöhe bis zur Übersicht.
+   Die Kamera steht nur auf freien Feldern eines Halbmeter-Rasters; beim Aufsteigen geht sie erst senkrecht hoch, erst über den Dächern zurück.
+   ==================================================================================================== */
+var BESUCH=!OPT.besuch?null:(function(){
+const Q=new URLSearchParams(OPT.standalone?location.search:''),OHNE=Q.get('ohne')==='1',BLICKQ=Q.get('blick');
+const ZE=.5,AUGE=1.72;
+let an=false,ST=null,NB=0,X0=0,Z0=0,FREI=null,HOCH=null,weg=[],ui=null,karte=null,fest=null;
+const S={x:0,z:0,yaw:0,pitch:.04,h:0,hz:0,ziehZeit:-9,uhr:0,gegangen:0};
+const glatt=(a,b,v)=>{const k=Math.max(0,Math.min(1,(v-a)/(b-a)));return k*k*(3-2*k);};
+const zi=x=>Math.floor((x-X0)/ZE),zj=z=>Math.floor((z-Z0)/ZE);
+const frei=(x,z)=>{const i=zi(x),j=zj(z);return i>=0&&j>=0&&i<NB&&j<NB&&FREI[j*NB+i]===1;};
+/* ---------- Raster ---------- */
+function raster(){const RI=ST.RI,rm=(RI.rmax||110)+4;NB=Math.ceil(rm*2/ZE);X0=RI.cx-rm;Z0=RI.cz-rm;FREI=new Uint8Array(NB*NB);HOCH=new Float32Array(NB*NB);
+  for(let j=0;j<NB;j++)for(let i=0;i<NB;i++){const x=X0+(i+.5)*ZE,z=Z0+(j+.5)*ZE;RI.at(x,z);if(_wgd>3.2)FREI[j*NB+i]=1;}
+  const sperr=(x,z,c,s,hb,ht,h,pad)=>{const R=Math.hypot(hb,ht)+pad;for(let j=Math.max(0,zj(z-R));j<=Math.min(NB-1,zj(z+R));j++)for(let i=Math.max(0,zi(x-R));i<=Math.min(NB-1,zi(x+R));i++){
+      const dx=X0+(i+.5)*ZE-x,dz=Z0+(j+.5)*ZE-z;if(Math.abs(dx*c-dz*s)<=hb+pad&&Math.abs(dx*s+dz*c)<=ht+pad){FREI[j*NB+i]=0;HOCH[j*NB+i]=Math.max(HOCH[j*NB+i],h||6);}}};
+  for(const b of ST.boxen)sperr(b.x,b.z,b.c,b.s,b.hb,b.ht,b.h,.6);
+  for(const h of ST.NEUH)if(!h.kirche&&!h.viertelbau)sperr(h.x,h.z,Math.cos(h.ry),Math.sin(h.ry),h.b/2,h.t/2,h.h*1.2+3,.6);
+  sperr(RI.cx,RI.cz,1,0,2.2,2.2,6,.5);
+  /* nur das zusammenhängende Stück, in dem der Markt liegt */
+  const M=new Uint8Array(NB*NB);let best=null;for(let k=0;k<NB*NB;k++){if(!FREI[k]||M[k])continue;const L=[k];M[k]=1;for(let h=0;h<L.length;h++){const a=L[h],i=a%NB,j=a/NB|0;for(const[u,v]of[[i+1,j],[i-1,j],[i,j+1],[i,j-1]]){const e=v*NB+u;if(u>=0&&v>=0&&u<NB&&v<NB&&FREI[e]&&!M[e]){M[e]=1;L.push(e);}}}if(!best||L.length>best.length)best=L;}
+  FREI.fill(0);for(const k of best||[])FREI[k]=1;}
+function naechstes(x,z){if(frei(x,z))return[x,z];for(let r=1;r<60;r++){let bd=1e9,b=null;for(let a=-r;a<=r;a++)for(const[u,v]of[[a,-r],[a,r],[-r,a],[r,a]]){const X=x+u*ZE,Z=z+v*ZE;if(frei(X,Z)){const d=u*u+v*v;if(d<bd){bd=d;b=[X,Z];}}}if(b)return b;}return null;}
+const sicht=(ax,az,bx,bz)=>{const l=Math.hypot(bx-ax,bz-az),n=Math.ceil(l/(ZE*.5));for(let k=0;k<=n;k++){const q=k/(n||1);if(!frei(ax+(bx-ax)*q,az+(bz-az)*q))return false;}return true;};
+/* A* auf dem Raster, danach gerade ziehen */
+function suche(ax,az,bx,bz){const A=naechstes(ax,az),B=naechstes(bx,bz);if(!A||!B)return[];if(sicht(A[0],A[1],B[0],B[1]))return[B];
+  const s=zj(A[1])*NB+zi(A[0]),t=zj(B[1])*NB+zi(B[0]),G=new Float32Array(NB*NB).fill(1e9),V=new Int32Array(NB*NB).fill(-1),Hf=[];G[s]=0;const ti=t%NB,tj=t/NB|0;
+  const push=(k,f)=>{Hf.push([f,k]);let i=Hf.length-1;while(i){const p=(i-1)>>1;if(Hf[p][0]<=Hf[i][0])break;[Hf[p],Hf[i]]=[Hf[i],Hf[p]];i=p;}},pop=()=>{const r=Hf[0],e=Hf.pop();if(Hf.length){Hf[0]=e;let i=0;for(;;){let a=2*i+1,b=a+1,m=i;if(a<Hf.length&&Hf[a][0]<Hf[m][0])m=a;if(b<Hf.length&&Hf[b][0]<Hf[m][0])m=b;if(m===i)break;[Hf[i],Hf[m]]=[Hf[m],Hf[i]];i=m;}}return r[1];};
+  push(s,0);let da=false;const eng=k=>{const i=k%NB,j=k/NB|0;let n=0;for(const[u,v]of[[2,0],[-2,0],[0,2],[0,-2]])if(!(FREI[(j+v)*NB+i+u]))n++;return n;};
+  while(Hf.length){const a=pop();if(a===t){da=true;break;}const i=a%NB,j=a/NB|0;for(let v=-1;v<2;v++)for(let u=-1;u<2;u++){if(!u&&!v)continue;const e=(j+v)*NB+i+u;if(!FREI[e])continue;const w=G[a]+(u&&v?1.414:1)+eng(e)*.35;if(w<G[e]){G[e]=w;V[e]=a;push(e,w+Math.hypot(i+u-ti,j+v-tj));}}}
+  if(!da)return[];const P=[];for(let k=t;k>=0;k=V[k])P.push([X0+(k%NB+.5)*ZE,Z0+((k/NB|0)+.5)*ZE]);P.reverse();
+  const R=[];let k=0;while(k<P.length-1){let m=P.length-1;while(m>k+1&&!sicht(P[k][0],P[k][1],P[m][0],P[m][1]))m=Math.max(k+1,m-Math.max(1,(m-k)>>2));R.push(P[m]);k=m;}return R;}
+/* ---------- Kamera ---------- */
+function kamera(){
+  if(!an)return;
+  if(fest){camera.position.set(...fest.p);camera.lookAt(...fest.l);if(camera.fov!==fest.fov||camera.near!==1){camera.fov=fest.fov;camera.near=1;camera.updateProjectionMatrix();}camera.updateMatrixWorld();return;}
+  const h=S.h,y0=ST.y,hoehe=AUGE+185*Math.pow(h,2.1),s=glatt(0,.55,h),pitch=S.pitch*(1-s)-.98*s,zurueck=Math.max(0,hoehe-27)*.66;
+  const fx=Math.sin(S.yaw),fz=Math.cos(S.yaw),x=S.x-fx*zurueck,z=S.z-fz*zurueck,cy=y0+hoehe,cp=Math.cos(pitch);
+  camera.position.set(x,cy,z);camera.lookAt(x+fx*cp,cy+Math.sin(pitch),z+fz*cp);
+  const near=hoehe<4?.2:Math.min(3,hoehe/30),fov=62-18*s;if(Math.abs(camera.near-near)>.04||Math.abs(camera.fov-fov)>.2){camera.near=near;camera.fov=fov;camera.updateProjectionMatrix();}
+  camera.updateMatrixWorld();}
+function schritt(dt,t){S.uhr+=dt;S.h+=(S.hz-S.h)*Math.min(1,dt*7);if(S.h<.002&&S.hz===0)S.h=0;
+  let geht=0;
+  if(weg.length){const P=weg[0],dx=P[0]-S.x,dz=P[1]-S.z,d=Math.hypot(dx,dz),v=(weg.length>1||d>6?3.4:Math.max(1,d*.6))*(1+S.h*6),st=v*dt;
+    if(d<=st||d<.15){S.x=P[0];S.z=P[1];weg.shift();}else{S.x+=dx/d*st;S.z+=dz/d*st;}geht=v;
+    if(S.h<.2&&S.uhr-S.ziehZeit>.8&&d>1.2){const w=Math.atan2(dx,dz),e=Math.atan2(Math.sin(w-S.yaw),Math.cos(w-S.yaw));S.yaw+=e*Math.min(1,dt*2.2);S.pitch+=(.04-S.pitch)*Math.min(1,dt);}}
+  S.gegangen+=geht*dt;
+  ziel.x=S.x;ziel.z=S.z;ziel.y=ST.y;const vor=Math.max(0,1-S.h*4)*14;ziel.x+=Math.sin(S.yaw)*vor;ziel.z+=Math.cos(S.yaw)*vor;
+  dist=40+S.h*200;el=.35+S.h*.7;az=S.yaw+PI;
+  kamera();
+  if(!OHNE)STADTLEUTE.tick(dt,camera);}
+/* ---------- Eingabe ---------- */
+const ray=new THREE.Vector3();
+function strahl(px,py){ray.set(px/innerWidth*2-1,-(py/innerHeight*2-1),.5).unproject(camera).sub(camera.position).normalize();return ray;}
+function trifft(px,py){const d=strahl(px,py),o=camera.position;let best=null,bt=1e9;
+  for(const I of ST.info){const c=Math.cos(I.ry),s=Math.sin(I.ry),ox=(o.x-I.x)*c-(o.z-I.z)*s,oz=(o.x-I.x)*s+(o.z-I.z)*c,dx=d.x*c-d.z*s,dz=d.x*s+d.z*c;let a=0,b=1e9;
+    for(const[p,v,lo,hi]of[[ox,dx,-I.hb,I.hb],[o.y-ST.y,d.y,I.h>4?.4:0,I.h],[oz,dz,-I.ht,I.ht]]){if(Math.abs(v)<1e-6){if(p<lo||p>hi){b=-1;break;}continue;}let t0=(lo-p)/v,t1=(hi-p)/v;if(t0>t1)[t0,t1]=[t1,t0];a=Math.max(a,t0);b=Math.min(b,t1);}
+    if(b>=a&&a<bt){bt=a;best=I;}}
+  const tb=d.y<-.01?(ST.y-o.y)/d.y:1e9;return{I:best&&bt<tb+1?best:null,boden:tb<900?[o.x+d.x*tb,o.z+d.z*tb]:null,weit:[o.x+d.x*30,o.z+d.z*30]};}
+function zeige(I){if(!ui)return;if(!I){karte.classList.remove('an');return;}karte.querySelector('b').textContent=I.name;karte.querySelector('p').textContent=I.satz;karte.classList.add('an');}
+function tippe(px,py){const r=trifft(px,py);zeige(r.I);
+  if(r.I&&S.h<.2){return;}
+  const z=r.boden||r.weit;if(r.I){weg=suche(S.x,S.z,r.I.x+Math.sin(r.I.ry)*(r.I.ht+4),r.I.z+Math.cos(r.I.ry)*(r.I.ht+4));return;}
+  weg=suche(S.x,S.z,z[0],z[1]);if(S.h>.3&&weg.length){const e=weg[weg.length-1];S.x=e[0];S.z=e[1];weg=[];S.hz=0;}
+  else if(weg.length&&ui){const m=ui.querySelector('.bziel');m.dataset.x=weg[weg.length-1][0];m.dataset.z=weg[weg.length-1][1];m.classList.remove('an');void m.offsetWidth;m.classList.add('an');m.style.left=px+'px';m.style.top=py+'px';}}
+const Z=new Map();let pinch=0,tip=null;
+function eingabe(el_){
+  el_.addEventListener('pointerdown',e=>{e.stopPropagation();try{el_.setPointerCapture(e.pointerId);}catch(x){}Z.set(e.pointerId,[e.clientX,e.clientY]);tip=Z.size===1?{x:e.clientX,y:e.clientY,t:performance.now(),weit:0}:null;pinch=0;});
+  el_.addEventListener('pointermove',e=>{const p=Z.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];p[0]=e.clientX;p[1]=e.clientY;
+    if(Z.size>=2){const[a,b]=[...Z.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)S.hz=Math.max(0,Math.min(1,S.hz-(d-pinch)/420));pinch=d;return;}
+    if(tip){tip.weit+=Math.abs(dx)+Math.abs(dy);if(tip.weit<9)return;}S.ziehZeit=S.uhr;
+    if(S.h<.35){S.yaw+=dx*.0052;S.pitch=Math.max(-.55,Math.min(.7,S.pitch+dy*.004));}
+    else{const k=(AUGE+185*Math.pow(S.h,2.1))/innerHeight*1.5,fx=Math.sin(S.yaw),fz=Math.cos(S.yaw),x=S.x+(dx*-fz+dy*fx)*k*-1,z=S.z+(dx*fx+dy*fz)*k;const R=ST.RI;if(Math.hypot(x-R.cx,z-R.cz)<R.rmax){S.x=x;S.z=z;}weg=[];}});
+  const los=e=>{if(!Z.delete(e.pointerId))return;if(tip&&tip.weit<9&&performance.now()-tip.t<500&&e.type==='pointerup')tippe(e.clientX,e.clientY);tip=null;pinch=0;if(!Z.size&&S.h<.35){const n=naechstes(S.x,S.z);if(n){S.x=n[0];S.z=n[1];}}};
+  el_.addEventListener('pointerup',los);el_.addEventListener('pointercancel',los);
+  el_.addEventListener('wheel',e=>{e.preventDefault();S.hz=Math.max(0,Math.min(1,S.hz+e.deltaY*.0009));},{passive:false});
+  lis(window,'keydown',e=>{const k=e.key.toLowerCase(),v={w:[0,3],s:[0,-3],arrowup:[0,3],arrowdown:[0,-3],a:[.25,0],d:[-.25,0],arrowleft:[.12,0],arrowright:[-.12,0]}[k];if(!v)return;e.preventDefault();
+    if(v[1]){const x=S.x+Math.sin(S.yaw)*v[1],z=S.z+Math.cos(S.yaw)*v[1];weg=suche(S.x,S.z,x,z);S.ziehZeit=S.uhr;}else{S.yaw+=v[0];S.ziehZeit=S.uhr;}});}
+/* ---------- Oberfläche: nur Zurück, Stadtname, Karte eines Baus ---------- */
+function oberflaeche(){
+  const st=document.createElement('style');st.textContent=`#esch.besuch>*:not(#cv):not(#lade):not(#bes){display:none!important}
+#bes{position:absolute;inset:0;z-index:40;touch-action:none;-webkit-user-select:none;user-select:none;font-family:'Alegreya Sans',system-ui,sans-serif;color:#efe4cd}
+#bes .bz{position:absolute;left:calc(14px + env(safe-area-inset-left));top:calc(14px + env(safe-area-inset-top));height:48px;padding:0 20px 0 14px;display:flex;align-items:center;gap:10px;border:1px solid #c9a25c;border-radius:4px;background:linear-gradient(#3a2f22,#241d16);box-shadow:0 3px 10px rgba(0,0,0,.45),inset 0 0 0 2px rgba(0,0,0,.35);color:#f3e7c9;font:17px 'Marcellus',Georgia,serif;cursor:pointer}
+#bes .bn{position:absolute;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);padding:4px 46px 7px;font:30px 'Marcellus',Georgia,serif;letter-spacing:.06em;color:#f6ead0;text-shadow:0 2px 6px rgba(0,0,0,.85),0 0 18px rgba(0,0,0,.55);pointer-events:none;white-space:nowrap}
+#bes .bn::after{content:'';position:absolute;left:8px;right:8px;bottom:0;height:2px;background:linear-gradient(90deg,transparent,#d8b56a 30%,#d8b56a 70%,transparent)}
+#bes .bk{position:absolute;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,14px);width:min(520px,86vw);padding:14px 26px 16px;text-align:center;background:linear-gradient(#2e261d,#1f1913);border:1px solid #c9a25c;border-radius:5px;box-shadow:0 10px 30px rgba(0,0,0,.55),inset 0 0 0 3px rgba(0,0,0,.35),inset 0 0 0 4px rgba(201,162,92,.35);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+#bes .bk.an{opacity:1;transform:translate(-50%,0)}#bes .bk b{display:block;font:23px 'Marcellus',Georgia,serif;color:#e8c67e}#bes .bk p{margin:6px 0 0;font-size:17px;line-height:1.4}
+#bes .bziel{position:absolute;width:34px;height:14px;margin:-7px 0 0 -17px;border:2px solid #f0d28c;border-radius:50%;opacity:0;pointer-events:none}#bes .bziel.an{animation:bz .8s ease-out}@keyframes bz{0%{opacity:.95;transform:scale(1.4)}100%{opacity:0;transform:scale(.4)}}`;
+  WURZ.appendChild(st);WURZ.classList.add('besuch');
+  ui=document.createElement('div');ui.id='bes';ui.innerHTML='<div class="bziel"></div><div class="bn"></div><button class="bz"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M11 3 5 9l6 6" fill="none" stroke="#e8c67e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Zurück</button><div class="bk"><b></b><p></p></div>';
+  ui.querySelector('.bn').textContent=OPT.stadtplan.ort;karte=ui.querySelector('.bk');
+  const z=ui.querySelector('.bz');z.addEventListener('pointerdown',e=>e.stopPropagation());z.addEventListener('click',()=>{if(OPT.onEnde)OPT.onEnde({besuch:true});else if(history.length>1)history.back();else location.href=location.pathname;});
+  if(OHNE){for(const c of ui.children)c.style.display='none';}
+  WURZ.appendChild(ui);eingabe(ui);}
+/* Fester Blickpunkt je Viertel (Standbild für das Baumenü): hängt nur am Bauplatz. Hauptbau rechts der Mitte, links ruhiger */
+function blickpunkt(q){const P=ST.plots[q]||ST.plots.markt;const g=Math.max(P.w,P.d),y=ST.y;
+  const vor=[Math.sin(P.ry),Math.cos(P.ry)],re=[Math.cos(P.ry),-Math.sin(P.ry)];
+  const px=P.x+vor[0]*(g*.9+9)+re[0]*g*.45,pz=P.z+vor[1]*(g*.9+9)+re[1]*g*.45,hy=y+Math.max(15,Math.min(24,g*.7));
+  let dx=P.x-px,dz=P.z-pz;const l=Math.hypot(dx,dz);dx/=l;dz/=l;const rx=-dz,rz=dx,ab=l*.2;   // rx,rz = rechts im Bild
+  return{p:[px,hy,pz],l:[P.x-rx*ab,y+2.5,P.z-rz*ab],fov:48};}
+function start(){
+  ST=STADTVIERTEL.stand;if(!ST)return false;raster();
+  const RI=ST.RI,a=RI.stra[0],q=RI.PR+(ST.g?22:16),P=RI.st(a,q),N=naechstes(P[0],P[1]);S.x=N[0];S.z=N[1];S.yaw=Math.atan2(RI.cx-S.x,RI.cz-S.z);
+  an=true;if(BLICKQ)fest=blickpunkt(BLICKQ);if(!OHNE)STADTLEUTE.start(ST,frei);oberflaeche();kamera();return true;}
+/* leeres Gefecht: keine Truppen, nur die Kultur der Stadt */
+const gefecht=()=>({id:'besuch',n:OPT.stadtplan.ort,name:OPT.stadtplan.ort,seiten:['—',OPT.stadtplan.ort],einheiten:[]});
+const roster=()=>[{s:1,kultur:'roemisch',tag:''}];
+/* ---- Test- und Bildschnittstelle ---- */
+const api={get zustand(){return{x:S.x,z:S.z,yaw:S.yaw,h:S.h,frei:frei(camera.position.x,camera.position.z),hoehe:camera.position.y-ST.y,weg:weg.length,gegangen:S.gegangen};},
+  get stand(){return{info:ST.info.map(I=>({q:I.q,name:I.name,x:+I.x.toFixed(1),z:+I.z.toFixed(1),ry:+I.ry.toFixed(3),hb:I.hb,ht:I.ht,h:I.h})),plots:ST.plots,haeuser:ST.NEUH.filter(h=>!h.viertelbau&&!h.kirche).map(h=>[+h.x.toFixed(2),+h.z.toFixed(2),h.liste?h.liste.join(''):'']),cx:ST.RI.cx,cz:ST.RI.cz,PR:ST.RI.PR,stra:ST.RI.stra.slice(),rmax:ST.RI.rmax};},
+  setze(o){Object.assign(S,o);if(o.h!=null)S.hz=o.h;weg=[];kamera();},
+  geheZu(x,z){weg=suche(S.x,S.z,x,z);return weg.length;},
+  zuBau(q,abstand,seit){const I=ST.info.find(v=>v.q===q)||ST.info[0];if(!I)return null;const v=[Math.sin(I.ry),Math.cos(I.ry)],r=[Math.cos(I.ry),-Math.sin(I.ry)],vx=I.x+v[0]*(I.ht+.9),vz=I.z+v[1]*(I.ht+.9);
+    let N=null,best=-1;for(const d of[0,3,-2,6,9,-4])for(const q2 of[0,2,-2,4,-4,7,-7]){const x=I.x+v[0]*(I.ht+(abstand||9)+d)+r[0]*((seit||0)+q2),z=I.z+v[1]*(I.ht+(abstand||9)+d)+r[1]*((seit||0)+q2);if(!frei(x,z)||!sicht(x,z,vx,vz))continue;
+      const w=20-Math.abs(d)-Math.abs(q2)*.6;if(w>best){best=w;N=[x,z];}}
+    if(!N)N=naechstes(vx+v[0]*4,vz+v[1]*4);
+    S.x=N[0];S.z=N[1];S.yaw=Math.atan2(I.x-N[0],I.z-N[1]);S.h=S.hz=0;S.pitch=.1;weg=[];kamera();return I.name;},
+  /* nur für Tests: Gehen ohne Zeichnen; Stelle der Kamera gegen Häuser und Dächer prüfen */
+  schritte(n,dt){for(let i=0;i<n;i++)schritt(dt||.05,0);},
+  lage(){const x=camera.position.x,z=camera.position.z,y=camera.position.y-ST.y,i=zi(x),j=zj(z);let inBau=false;for(const b of ST.boxen){const dx=x-b.x,dz=z-b.z;if(y<(b.h||6)&&Math.abs(dx*b.c-dz*b.s)<b.hb+.15&&Math.abs(dx*b.s+dz*b.c)<b.ht+.15){inBau=true;break;}}
+    return{x,z,y,inBau,frei:frei(x,z),dach:i>=0&&j>=0&&i<NB&&j<NB?HOCH[j*NB+i]:0};},
+  frei,tippe,get leute(){return STADTLEUTE.stand;},
+  /* nur für Tests: n Schritte ohne Zeichnen */ lauf(n,dt){for(let i=0;i<n;i++)STADTLEUTE.tick(dt||.05,camera);return STADTLEUTE.stand;},bildschirm(x,y,z){const v=new THREE.Vector3(x,ST.y+y,z).project(camera);return[(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight,v.z];}};
+return{gefecht,roster,start,schritt,kamera,api,get an(){return an;}};
+})();
+/* Testseite: grober Speicher der gezeichneten Szene (Netzdaten und Bilder), für den Vergleich Besuch / Schlachtstadt */
+if(OPT.standalone)window.__speicher=()=>{const G=new Set(),T=new Set(TEXS);let netz=0,bild=0;scene.traverse(o=>{if(o.geometry)G.add(o.geometry);if(o.isInstancedMesh){netz+=o.instanceMatrix.array.byteLength;}});
+  const A=new Set();for(const g of G){for(const k in g.attributes)A.add(g.attributes[k].array);if(g.index)A.add(g.index.array);}for(const a of A)if(a)netz+=a.byteLength;
+  for(const t of T){const i=t.image;if(i&&i.width)bild+=i.width*i.height*(i.depth||1)*(t.type===THREE.FloatType?16:4)*(t.generateMipmaps?1.33:1);}
+  return{netzMB:+(netz/1048576).toFixed(1),bildMB:+(bild/1048576).toFixed(1)};};

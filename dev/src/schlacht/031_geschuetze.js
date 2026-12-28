@@ -330,8 +330,9 @@ lis(document,'pointerdown',e=>{if($('gefechte').classList.contains('an')&&!$('ge
 async function beginne(g,grafik){
   if(OPT.fps===false)$('fps').style.display='none';   // Bilderanzeige nur auf Wunsch (Hauptspiel: Einstellung Leistungsanzeige)
   groesse();
+  if(BESUCH){const t=$('lade').querySelector('.titel');if(t)t.textContent=OPT.stadtplan.ort;}
   const balken=f=>{if(!abbauT)$('balki').style.width=Math.round(f*100)+'%';},ladeBar=f=>balken(f*.7),luft=()=>new Promise(r=>setTimeout(r,30));
-  if(LFORM){const t=$('lade').querySelector('.titel');if(t)t.textContent=(GEL.name?GEL.name+' – ':'')+LNAME[LFORM]+(FLU?' am Fluss':LP.ks?' an der Küste':'');}
+  if(LFORM){const t=$('lade').querySelector('.titel');if(t&&!BESUCH)t.textContent=(GEL.name?GEL.name+' – ':'')+LNAME[LFORM]+(FLU?' am Fluss':LP.ks?' an der Küste':'');}
   $('ladez').textContent='Kampagnendaten …';
   KAMP=await (await fetch(AS+'einheiten_kampagne.json')).json();
   GEFECHT=g;ROSTER=gefechtAufloesen(GEFECHT);SEITE=GEFECHT.seiten;
@@ -341,7 +342,8 @@ async function beginne(g,grafik){
   if(abbauT)return false;
   $('ladez').textContent='Gelände …';balken(.8);await luft();if(abbauT)return false;
   umweltBauen(g);balken(.9);$('ladez').textContent='Aufstellung …';await luft();if(abbauT)return false;
-  if(HANTIK)HANTIK(ROSTER);einheitenAnlegen();marker();uiBauen();
+  if(BESUCH&&!(new URLSearchParams(location.search).get('ohne')==='1')){await STADTLEUTE.laden();if(abbauT)return false;}
+  if(HANTIK)HANTIK(BESUCH?BESUCH.roster():ROSTER);einheitenAnlegen();marker();uiBauen();
   {let gr=grafik;
    if(!STUFEN[gr])gr=HANDY?'mittel':'hoch';
    setGrafik(gr);}
@@ -353,7 +355,8 @@ async function beginne(g,grafik){
 }
 async function laden(){
   let g=null;try{const q=new URLSearchParams(location.search).get('g');g=STUFEN[q]?q:localStorage.getItem('schlachtGrafik');}catch(e){}
-  await beginne(GEFECHTE[0],g);
+  await beginne(BESUCH?BESUCH.gefecht():GEFECHTE[0],g);
+  if(BESUCH){BESUCH.start();window.STADTBESUCH=BESUCH.api;}
   requestAnimationFrame(schleife);
 }
 function feldherrInfo(g){   // lebt: nicht gefallen (auch geflohen); verwundet: lebt mit weniger als 60 % Leben

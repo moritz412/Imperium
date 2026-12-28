@@ -4,6 +4,7 @@
 let az=PI,el=GEL&&GEL.mauer&&GEL.mauer.seite===1?.2:.4,dist=95;const ziel=new THREE.Vector3(0,0,-38);
 if(WA&&WA.seite===1){el=.43;dist=GROSSE?138:112;ziel.z=-12-GRV;}else if(GROSSE){dist=125;ziel.z=GRV-34;}   // Sturm als Angreifer (23.12.): Mauer, Tor und Gerät gleich im Blick
 function camSetzen(){
+  if(typeof BESUCH!=='undefined'&&BESUCH&&BESUCH.an){BESUCH.kamera();return;}
   ziel.x=Math.max(-FELD_X,Math.min(FELD_X,ziel.x));ziel.z=Math.max(-FELD_Z,Math.min(FELD_Z,ziel.z));
   el=Math.max(.06,Math.min(1.38,el));dist=Math.max(5,Math.min(GROSSE?380:300,dist));   // nah heran für Zweikämpfe (30.10.)
   ziel.y=H(ziel.x,ziel.z);
