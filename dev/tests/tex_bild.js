@@ -11,7 +11,7 @@ const s3=P.texStorage3D;P.texStorage3D=function(t,l,f,w,h,d){setz(t,t,w*h*d*4,l>
 const gm=P.generateMipmap;P.generateMipmap=function(t){const e=T.get(akt(t));if(e)e.mip=1;return gm.call(this,t);};
 window.__texMB=()=>{let s=0,m=[];for(const e of T.values()){const b=Object.values(e.s).reduce((a,b)=>a+b,0)*(e.mip?4/3:1);s+=b;m.push(b);}return{MB:+(s/1048576).toFixed(1),n:T.size};};})();`;
 (async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1194,height:834}});p.setDefaultTimeout(900000);const err=[];p.on('pageerror',e=>{err.push(e.message);console.log('FEHLER',e.stack);});
-p.on('console',m=>{if(/error|warn/.test(m.type()))console.log('KONSOLE',m.text().slice(0,400));});await p.route(/fonts\.g/,r=>r.abort());await p.addInitScript(HAKEN);
+p.on('console',m=>{const t=m.text();if(/shader error/i.test(t))err.push('Shader');if(/error|warn/.test(m.type()))console.log('KONSOLE',t.slice(0,400));});await p.route(/fonts\.g/,r=>r.abort());await p.addInitScript(HAKEN);
 const bild=async n=>{await p.evaluate(()=>new Promise(r=>{let n=0;const f=()=>++n<9?requestAnimationFrame(f):r();requestAnimationFrame(f);}));await p.screenshot({path:`/tmp/bild_${n}${F?'_alt':''}.png`,timeout:180000});
   console.log('Bild',n,JSON.stringify(await p.evaluate(()=>new Promise(res=>{const I=SCHLACHT._gl.info;requestAnimationFrame(()=>{I.autoReset=false;I.reset();requestAnimationFrame(()=>{const o=Object.assign({aufrufe:I.render.calls,dreiecke:I.render.triangles,geometrien:I.memory.geometries,texturen:I.memory.textures},window.__texMB());I.autoReset=true;res(o);});});}))));};
 const t0=Date.now();

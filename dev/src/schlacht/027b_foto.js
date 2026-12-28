@@ -7,6 +7,9 @@ const NAMEN=['putz','putz_alt','putz_bruch','tuff','travertin','ziegelmauer','da
 const aus=(()=>{let g=OPT.grafik;try{g=g||new URLSearchParams(location.search).get('g');if(new URLSearchParams(location.search).get('foto')==='0')return true;}catch(e){}return HANDY||g==='niedrig';})();
 let P=null,IMG=null,HIM=null,rt=null;
 const HIMMEL=['himmel_frueh','himmel_mittag','himmel_spaet'],HIM_=['kuppel_frueh','kuppel_mittag','kuppel_spaet'];
+/* Three r128 legt mit einer Umgebungskarte Makros r0…m6 an (cube_uv), die eigene Variablen gleichen Namens zerstören
+   (Figurenmotor: r1, r2 → Figuren unsichtbar). Die Makros bekommen deshalb einen Vorsatz. */
+if(!aus&&THREE.ShaderChunk.cube_uv_reflection_fragment.indexOf('cubeUV_r1')<0)THREE.ShaderChunk.cube_uv_reflection_fragment=THREE.ShaderChunk.cube_uv_reflection_fragment.replace(/\b([rvm][0-9])\b/g,'cubeUV_$1');
 /* Himmelskuppel aus dem Foto: obere Halbkugel, nahe dem Horizont höher aufgelöst; gedreht, bis die Sonne dort steht, wo die Schatten herkommen */
 let KUP=null;
 function himmelBild(tz){const i=KUP&&KUP[tz];if(!i)return;const T=new THREE.Texture(i);T.wrapS=THREE.RepeatWrapping;T.minFilter=T.magFilter=THREE.LinearFilter;T.generateMipmaps=false;T.needsUpdate=true;TEXS.push(T);
@@ -56,7 +59,7 @@ function pflaster(){
   const mach=(img,hell)=>{const c=document.createElement('canvas');c.width=c.height=1024;const x=c.getContext('2d');if(hell!==1)x.filter='brightness('+hell+')';x.drawImage(img,0,0,1024,1024);const T=new THREE.CanvasTexture(c);T.wrapS=T.wrapT=THREE.RepeatWrapping;T.anisotropy=8;return T;};
   const n=document.createElement('canvas');n.width=n.height=512;const x=n.getContext('2d');x.drawImage(IMG.basalt[1],0,0,512,512);const d=x.getImageData(0,0,512,512),D=d.data;
   for(let i=0;i<D.length;i+=4){const a=D[i]/127.5-1,b=D[i+1]/127.5-1;D[i+2]=127.5+127.5*Math.sqrt(Math.max(0,1-a*a-b*b));}x.putImageData(d,0,0);
-  const N=new THREE.CanvasTexture(n);N.wrapS=N.wrapT=THREE.RepeatWrapping;N.anisotropy=4;return[mach(IMG.basalt[0],1.8),N];}
+  const N=new THREE.CanvasTexture(n);N.wrapS=N.wrapT=THREE.RepeatWrapping;N.anisotropy=4;return[mach(IMG.basalt[0],1.35),N];}
 /* Umgebungslicht und Spiegelung aus einem Himmel von Poly Haven (früh, Mittag, spät; Sonnenscheibe gekappt).
    Ersetzt einen Teil des gleichförmigen Himmelslichts: Schatten werden heller, nach oben blauer, vom Boden her warm. */
 function licht(tz){if(!HIM)return false;
@@ -71,9 +74,9 @@ vec3 zwei=texture2D(map,vUv*.23+.41).rgb;diffuseColor.rgb*=mix(1.,dot(zwei,vec3(
 float mitte=(1.-smoothstep(.5,1.7,d))*sw;diffuseColor.rgb*=1.+.22*mitte*(.6+.7*pn_(vPq.xz*1.7));
 float rand=smoothstep(2.28,2.34,d)*sw,bord=rand*(1.-smoothstep(2.6,2.66,d));
 float fuge=smoothstep(.02,.05,abs(fract(laengs/.95+.3*pn_(vPq.xz*.5))-.5)*.95);
-diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.33,.29,.22)*(.8+.35*pn_(vPq.xz*3.)+.12*gr)*mix(.45,1.,fuge),bord*.92);
+diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.22,.19,.145)*(.8+.35*pn_(vPq.xz*3.)+.12*gr)*mix(.45,1.,fuge),bord*.92);
 diffuseColor.rgb*=1.-.55*smoothstep(2.12,2.24,d)*(1.-smoothstep(2.28,2.33,d))*sw;
 float weg=smoothstep(2.66,2.8,d)*(1.-smoothstep(4.2,5.2,d))*sw;vec3 kies=vec3(.21,.165,.11)*(.7+.5*pn_(vPq.xz*2.3)+.3*gr);diffuseColor.rgb=mix(diffuseColor.rgb,kies,weg*.7);
-float gras=smoothstep(.62,.78,pn_(vPq.xz*2.1+3.)+.25*(gr-.5))*smoothstep(2.6,3.4,d)*(1.-smoothstep(4.5,6.,d))*sw;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.075,.105,.03)*(.7+.9*gr),gras*.85);
+float gras=smoothstep(.66,.84,pn_(vPq.xz*2.1+3.)+.25*(gr-.5)+.34*(pn_(vPq.xz*23.)-.5))*smoothstep(2.6,3.4,d)*(1.-smoothstep(4.5,6.,d))*sw;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.075,.105,.03)*(.7+.9*gr),gras*.7);
 diffuseColor.rgb*=1.-.3*smoothstep(.6,.9,pn_(vPq.xz*vec2(.9,.9)+17.)+.2*(gr-.5))*(1.-mitte);}`;
 return{laden,anwenden,STRASSE,get aktiv(){return !aus;},get an(){return an;}};})();

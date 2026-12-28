@@ -389,7 +389,7 @@ if(!LICHT_ALT){
   sun.color.setRGB(L.sc[0],L.sc[1],L.sc[2]);sun.intensity=L.si;renderer.toneMappingExposure=L.bel;
   // antike Stadt mit Fotooberflächen: Sonne als klares Streiflicht, mehr und kühleres Himmelslicht in den Schatten, flachere Tonwertkurve
   if(!NACHT&&DECK<.5&&GEL&&GEL.mauer&&(GEL.mauer.ep|0)<=1&&FOTO.aktiv){set({si:L.si*1.16,he:L.he*1.4,bel:L.bel*1.04,k:L.k*.45,sh:[.92,.98,1.09],hi:mix3(L.hi,[1.02,1,.97],.6)});sun.color.setRGB(L.sc[0],L.sc[1],L.sc[2]);sun.intensity=L.si;renderer.toneMappingExposure=L.bel;sun.color.lerp(new THREE.Color(1,1,1),.18);}
-  if(OPT.besuch&&TAGZ===0&&!DECK&&FOTO.aktiv){FOG_N=4;FOG_F=360;HOR.lerp(new THREE.Color(.80,.62,.44),.35);}   // früher Morgen in der Stadt: Dunst in den Gassen
+  if(OPT.besuch&&TAGZ===0&&!DECK&&FOTO.aktiv){FOG_N=2;FOG_F=230;HOR.lerp(new THREE.Color(.80,.62,.44),.35);}   // früher Morgen in der Stadt: Dunst in den Gassen
   // mittlere Bodenfarbe der Lage (Arbeitsfarbe) und Anteil des Bodens, der in der Sonne liegt
   const g0=lin(...GCOL[0]),g1=lin(...GCOL[1]);let alb=[g0.r*.55+g1.r*.45,g0.g*.55+g1.g*.45,g0.b*.55+g1.b*.45];
   if(WET==='schnee'&&GKL!=='schnee')alb=mix3(alb,[.52,.58,.68],.6);if(WET==='regen')alb=alb.map(v=>v*.75);if(GEL&&GEL.mauer)alb=mix3(alb,[.30,.27,.23],.5);
