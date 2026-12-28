@@ -1,0 +1,10 @@
+MESS phalanx normal beschuss {"np":40,"t30":0.9,"m30":51,"f30":0,"t60":4.9,"m60":19.8,"f60":0.6}
+MESS phalanx normal angriff {"np":40,"t30":0.5,"m30":53.3,"f30":0,"flucht":1,"nach":21.8,"eigeneTote":0}
+MESS phalanx feuer beschuss {"np":40,"t30":0,"m30":35.8,"f30":0,"t60":0,"m60":30,"f60":0}
+MESS phalanx feuer angriff {"np":40,"t30":0,"m30":36.2,"f30":0,"flucht":1,"nach":10.4,"eigeneTote":0}
+PASS phalanx: normale Pfeile töten mehr  [4.9,0]
+FAIL phalanx: Feuerpfeile zermürben mehr  [51,35.8,19.8,30]
+PASS phalanx: keine Flucht in 30 s allein durch Pfeile  [0]
+PASS keine Seitenfehler  []
+3/4
+ENDE 1 nach 42 s

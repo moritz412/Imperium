@@ -1,0 +1,10 @@
+MESS reiter normal beschuss {"np":20,"t30":0,"m30":69.3,"f30":0,"t60":0.5,"m60":66.8,"f60":0}
+MESS reiter normal angriff {"np":20,"t30":0,"m30":69.6,"f30":0,"flucht":1,"nach":35.9,"eigeneTote":0}
+MESS reiter feuer beschuss {"np":20,"t30":0,"m30":36.3,"f30":0,"t60":0,"m60":30,"f60":0}
+MESS reiter feuer angriff {"np":20,"t30":0,"m30":36.2,"f30":0,"flucht":1,"nach":10.5,"eigeneTote":0}
+PASS reiter: normale Pfeile töten mehr  [0.5,0]
+PASS reiter: Feuerpfeile zermürben mehr  [69.3,36.3,66.8,30]
+PASS reiter: keine Flucht in 30 s allein durch Pfeile  [0]
+PASS keine Seitenfehler  []
+4/4
+ENDE 0 nach 58 s
