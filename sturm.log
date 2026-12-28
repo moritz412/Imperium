@@ -1,0 +1,9 @@
+PASS Belagerungsturm erreicht die Mauer  {"da":true,"t":51,"d":10,"str":40}
+PASS Turm an der Mauer brennt ab, Weg über ihn ist weg  {"da":true,"weg":true,"nachS":9,"turm":1,"leiter":false,"abstand":1,"mun":[218,220],"schuetzen":[33,33]}
+PASS Leitern brennen  {"brand":1,"leiter":false,"t":151,"str":40}
+PASS Dächer in der Stadt fangen Feuer  {"dach":2,"mun":[363,398],"fz":4}
+PASS Holztor: zwei Einheiten brennen es in 3 bis 4 min ab  {"h0":144,"h":[130,109,89,68,48,27,7],"offen":true,"t":220,"ab":6,"mun":[257,251]}
+PASS Burg: Mauerschützen schalten Feuerpfeile, Rammbock brennt  {"burg":true,"q":true,"ram0":true,"befehl":true,"ram":false,"offen":false,"wehr":[true,true],"fp":[true,true],"brand":1,"t":32,"str":39}
+PASS keine Seitenfehler  []
+7/7
+ENDE 0 nach 67 s
