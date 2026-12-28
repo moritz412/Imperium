@@ -24,6 +24,14 @@ async function zwei(scene,modus,abl,K){
     }};
 }
 /* ================= B: Gefüge 40 gegen 40 ================= */
+const SCHLAG=['g_stich','g_hieb','g_schulter','ueberkopf','schlag_a','schlag_b','schlag_c','schild_stoss','abwehr_schild','parade','tiefstich'],V_VOR=.90,V_SEIT=.69;   // m/s der Schritt-Clips
+/* Clip wechseln oder Tempo nachführen, ohne dass die Beine springen (Bildnummer bleibt erhalten) */
+function gehe(m,name,sp,now){
+  const c=m.kit.clip[name];if(m.clip===c&&Math.abs(sp-m.sp)<Math.abs(m.sp)*.08+.03&&Math.sign(sp)===Math.sign(m.sp))return;
+  let bild=m.clip===c?(Math.max(now-m.t0,0)*m.sp*30):0;bild=((bild%c.len)+c.len)%c.len;
+  if(m.clip!==c)PM.setze(m,name,now,sp);
+  m.sp=sp;m.t0=now-(sp<0?bild-c.len:bild)/(sp*30);
+}
 async function trupp(scene,modus,K){
   const neu=modus==='neu',R=zufall(4711),bew=a=>(neu?'figuren/probe_b2_':'figuren/b2_')+a+'.json';
   const kr=await PM.kit(scene,neu?'probe_f2_legion':'f2_A1_legion',bew('schwert'),40,0),kk=await PM.kit(scene,neu?'probe_f2_kelt':'f2_A6_keltisch',bew('lang'),40,0);
@@ -37,7 +45,7 @@ async function trupp(scene,modus,K){
   const leben=m=>m.state!=='tot';
   let naechstTod=2.2,stoss=3.5,linie=0,sim=0;
   const tu=(m,c,sp=1,neuStart=true,phase)=>{const d=setze(m,c,sim,sp,{neu:neuStart,phase});m.frei=sim+d;m.tun=c;return d;};
-  function stirb(m){m.state='tot';setze(m,['sterben_hinten','sterben_vorn','sterben_knie','sterben_dreh'][(R()*4)|0],sim,.9+R()*.2,{neu:true});
+  function stirb(m){m.state='tot';const w=(R()*4)|0;setze(m,neu?['g_fall_knie','g_fall_seite','g_fall_hinten','g_fall_schild'][w]:['sterben_hinten','sterben_vorn','sterben_knie','sterben_dreh'][w],sim,.9+R()*.2,{neu:true});
     if(!m.side){const s=spalten[m.file];s.splice(s.indexOf(m),1);}m.tun='tot';}
   function vorne(f){return spalten[f][0];}
   function gegnerVon(m){let b=null,bd=2.3;for(const g of M){if(g.side===m.side||!leben(g))continue;const d=Math.hypot(g.x-m.x,g.z-m.z);if(d<bd){bd=d;b=g;}}return b;}
@@ -89,16 +97,32 @@ async function trupp(scene,modus,K){
       if(m.gasse){const s=spalten[m.file],i=s.indexOf(m),hz=-FRONT-i*AB;tx=m.spX+(m.gasse>sim?.46:0);tz=hz;if(Math.abs(m.z-hz)<.15&&sim>m.gasse)m.gasse=0;m.tx=tx;m.tz=tz;}
       else if(m.side)denkKelt(m);else denkRom(m);
       let dx=m.tx-m.x,dz=m.tz-m.z,d=Math.hypot(dx,dz),v=Math.min(1.25,d*2.6);
-      if(d>.03){m.x+=dx/d*v*dt;m.z+=dz/d*v*dt;}
-      if(v>.45&&!['g_stich','g_hieb','g_schulter','ueberkopf','schlag_a','schlag_b','schlag_c','schild_stoss','abwehr_schild','parade','tiefstich'].includes(m.tun)){
+      m.px=m.x;m.pz=m.z;
+      if(d>.03&&!(neu&&SCHLAG.includes(m.tun)&&sim<m.frei)){m.x+=dx/d*v*dt;m.z+=dz/d*v*dt;}   // wer gerade schlägt, steht
+      if(!neu&&v>.45&&!['g_stich','g_hieb','g_schulter','ueberkopf','schlag_a','schlag_b','schlag_c','schild_stoss','abwehr_schild','parade','tiefstich'].includes(m.tun)){
         const c=neu?(m.gasse?'gehen':'nachsetzen'):(d>.5?'gehen':'vorgehen');if(m.tun!==c){setze(m,c,sim,Math.max(.7,Math.min(1.4,v)),{neu:false});m.tun=c;}m.frei=sim+.1;}
     }
     // Abstand halten: niemand steht im anderen
     for(let i=0;i<M.length;i++){const a=M[i];if(!leben(a))continue;for(let j=i+1;j<M.length;j++){const b=M[j];if(!leben(b))continue;const dx=b.x-a.x,dz=b.z-a.z,d2=dx*dx+dz*dz,min=a.side!==b.side?1.12:.56;
-      if(d2<min*min&&d2>1e-6){const d=Math.sqrt(d2),k=(min-d)/d*.3;a.x-=dx*k;a.z-=dz*k;b.x+=dx*k;b.z+=dz*k;}}}
+      if(d2<min*min&&d2>1e-6){const d=Math.sqrt(d2),k=(min-d)/d*(neu?.12:.3);a.x-=dx*k;a.z-=dz*k;b.x+=dx*k;b.z+=dz*k;}}}
+    // Beine folgen dem WIRKLICH zurückgelegten Weg (mit Abstandschieben): vor/zurück oder seitlich, Tempo = v/v0
+    if(neu&&dt>0)for(const m of M){
+      if(!leben(m)||m.px==null)continue;
+      const s=m.side?-1:1,a=Math.min(1,dt*8);m.vf=(m.vf||0)*(1-a)+(m.z-m.pz)*s/dt*a;m.vs=(m.vs||0)*(1-a)+(m.x-m.px)*s/dt*a;
+      const v=Math.hypot(m.vf,m.vs),geht=m.tun==='g_vor'||m.tun==='g_seit';
+      if(v>(geht?.07:.16)&&!(SCHLAG.includes(m.tun)&&sim<m.frei)){
+        const seit=Math.abs(m.vs)>Math.abs(m.vf)*(m.tun==='g_seit'?.8:1.25),c=seit?'g_seit':'g_vor',w=seit?m.vs:m.vf,v0=seit?V_SEIT:V_VOR;
+        gehe(m,c,Math.sign(w||1)*Math.max(.12,Math.min(1.7,v/v0/m.sy)),sim);m.tun=c;m.frei=Math.max(m.frei,sim+.08);
+      }else if(geht){tu(m,'g_deckung',m.j,true);m.frei=sim+.25;}
+    }
   }
   tick(0);
-  return{maenner:M,kits:[kr,kk],schritt(now){while(sim<now-1e-6)tick(Math.min(1/30,now-sim));},get sim(){return sim;}};
+  /* Rutschen messen: waagerechtes Tempo des Standfußes, während der Mann geht (0 = klebt am Boden) */
+  function rutschen(sek){let s=0,n=0,k=0;const vor=new Map();for(let i=0;i<sek*30;i++){tick(1/30);for(const m of M){if(!leben(m)){vor.delete(m);continue;}
+        const f=PM.fuesse(m,sim),o=vor.get(m);vor.set(m,{f,x:m.x,z:m.z,c:m.clip});if(!o||Math.hypot(m.x-o.x,m.z-o.z)*30<.25)continue;
+        const t=f[0][1]<f[1][1]?0:1,v=Math.hypot(f[t][0]-o.f[t][0],f[t][2]-o.f[t][2])*30;s+=v;n++;k+=Math.hypot(m.x-o.x,m.z-o.z)*30;}}
+    return{standfuss_m_s:+(s/n).toFixed(2),koerper_m_s:+(k/n).toFixed(2),proben:n};}
+  return{maenner:M,kits:[kr,kk],rutschen,schritt(now){while(sim<now-1e-6)tick(Math.min(1/30,now-sim));},get sim(){return sim;}};
 }
 /* ================= C: Gesichter ================= */
 async function reihe(scene,modus,K){
