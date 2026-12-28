@@ -941,7 +941,7 @@ function kitBauen(i,pk,id){
   const clip={};pk.clips.forEach((c,k)=>{c.k=k;clip[c.n]=c;});
   GMATS.push(mat,mat.userData.depth);
   KITIX[id]=i;if(id==='P_pferd')PFK=i;if(clip.stampfen&&clip.trompeten&&clip.ansturm)EFK=i;
-  for(const n of['sarissa_bereit','gehen_sarissa'])if(clip[n])clip[n].loop=true;   // Pike gesenkt: Schleifen (in der Paketdatei als einmalig gekennzeichnet)
+  for(const n of['sarissa_bereit','gehen_sarissa','sarissa_schraeg','sarissa_hoch','gehen_sarissa_hoch'])if(clip[n])clip[n].loop=true;   // Pike gesenkt: Schleifen (in der Paketdatei als einmalig gekennzeichnet)
   const rit=!!clip.reiten;
   const cl=CN.map(n=>(rit&&RIT[n]&&clip[RIT[n]])||clip[n]||clip[CN_ERSATZ[n]]||clip.stehen||pk.clips[0]);
   for(const m of sch?[...im,sch]:im)m.userData.sonne=0;   // bewegt sich: nicht in die Sonnenkarte
@@ -3729,11 +3729,11 @@ const CN=['stehen','gehen','laufen','fliehen','stehen_bereit','kampf_bereit','sc
   'abwehr_schild','parade','ausweichen','treffer','sterben_vorn','sterben_hinten','jubeln',
   'speerwurf','schleuder','bogen','schild_hoch','gehen_b','laufen_b','stehen_b','schlag_a_b','schlag_b_b','sterben_knie',
   'stolpern','reiten','lanze_gesenkt','stoss_reiter','schlag_reiter','treffer_reiter','wurf_reiter','sarissa_bereit','sarissa_stoss','gehen_sarissa','bogen_reiter',
-  'ueberkopf','tiefstich','draengen','niederstoss','bruell','sterben_wurf','sterben_dreh','sterben_langsam','testudo_dach','testudo_vorn','testudo_links','testudo_rechts','nachsetzen','kurbeln','wischen','laden','zuenden','ohren','heben','schieben','hinken','umsehen','helm','schultern','strecken','waffe_heben','reiten_umsehen','klettern','sturm','sturm_b','vorgehen','ruhe_bein','ruhe_ab','ruhe_stuetz','ruhe_blick'];
+  'ueberkopf','tiefstich','draengen','niederstoss','bruell','sterben_wurf','sterben_dreh','sterben_langsam','testudo_dach','testudo_vorn','testudo_links','testudo_rechts','nachsetzen','kurbeln','wischen','laden','zuenden','ohren','heben','schieben','hinken','umsehen','helm','schultern','strecken','waffe_heben','reiten_umsehen','klettern','sturm','sturm_b','vorgehen','ruhe_bein','ruhe_ab','ruhe_stuetz','ruhe_blick','sarissa_schraeg','sarissa_hoch','gehen_sarissa_hoch'];
 /* Varianten (24.12.): beim Wechsel in einen dieser Clips nimmt jeder Mann zufällig den Grundclip oder eine Spielart; Treffpunkt und Ablauf sind gleich */
 const ALT={schlag_a:['schlag_a2','schlag_a3'],schlag_a_b:['schlag_a3'],schlag_b:['schlag_b2','schlag_b3'],schlag_b_b:['schlag_b2'],schlag_c:['schlag_c2','schlag_c3'],ueberkopf:['ueberkopf2'],stoss_speer:['stoss_speer2','stoss_speer3'],schild_stoss:['schild_stoss2'],treffer:['treffer2','treffer3'],stolpern:['stolpern2'],ausweichen:['ausweichen2'],abwehr_schild:['abwehr_schild2'],
   sterben_hinten:['sterben_starr','sterben_seite'],sterben_vorn:['sterben_bauch','sterben_seite'],jubeln:['jubeln2','jubeln3'],bruell:['bruell2'],fliehen:['fliehen2'],stoss_reiter:['stoss_reiter2'],schlag_reiter:['schlag_reiter2','schlag_reiter3'],treffer_reiter:['treffer_reiter2']};
-const CN_ERSATZ={ruhe_bein:'stehen',ruhe_ab:'stehen',ruhe_stuetz:'stehen',ruhe_blick:'stehen',sturm:'laufen',sturm_b:'laufen',vorgehen:'gehen',gehen_b:'gehen',laufen_b:'laufen',stehen_b:'stehen_bereit',schlag_a_b:'schlag_a',schlag_b_b:'schlag_b',sterben_knie:'sterben_vorn',schild_hoch:'stehen_bereit',
+const CN_ERSATZ={sarissa_schraeg:'sarissa_bereit',sarissa_hoch:'sarissa_bereit',gehen_sarissa_hoch:'gehen_sarissa',ruhe_bein:'stehen',ruhe_ab:'stehen',ruhe_stuetz:'stehen',ruhe_blick:'stehen',sturm:'laufen',sturm_b:'laufen',vorgehen:'gehen',gehen_b:'gehen',laufen_b:'laufen',stehen_b:'stehen_bereit',schlag_a_b:'schlag_a',schlag_b_b:'schlag_b',sterben_knie:'sterben_vorn',schild_hoch:'stehen_bereit',
   stolpern:'treffer',reiten:'stehen',lanze_gesenkt:'stehen',stoss_reiter:'schlag_a',schlag_reiter:'schlag_a',treffer_reiter:'treffer',wurf_reiter:'speerwurf',sarissa_bereit:'kampf_bereit',sarissa_stoss:'stoss_speer',gehen_sarissa:'gehen',bogen_reiter:'wurf_reiter',ueberkopf:'schlag_b',tiefstich:'schlag_a',draengen:'kampf_bereit',niederstoss:'schlag_b',bruell:'kampf_bereit',sterben_wurf:'sterben_hinten',sterben_dreh:'sterben_vorn',sterben_langsam:'sterben_knie',testudo_dach:'schild_hoch',testudo_vorn:'schild_hoch',testudo_links:'schild_hoch',testudo_rechts:'schild_hoch',nachsetzen:'gehen',kurbeln:'stehen_bereit',wischen:'stehen_bereit',laden:'stehen_bereit',zuenden:'speerwurf',ohren:'stehen_bereit',heben:'stehen_bereit',schieben:'gehen',hinken:'gehen',klettern:'gehen',umsehen:'stehen_bereit',helm:'stehen_bereit',schultern:'stehen_bereit',strecken:'stehen_bereit',waffe_heben:'stehen_bereit',reiten_umsehen:'stehen'};   // fehlt ein Clip im Paket
 /* Reiterpakete (haben den Clip „reiten“): die Fußclips werden durch Sitzclips ersetzt, damit der übrige Kampfcode unverändert bleibt */
 const RIT={ruhe_ab:'reiten',stehen:'reiten',gehen:'reiten',laufen:'reiten',fliehen:'reiten',stehen_bereit:'reiten',kampf_bereit:'reiten',stehen_b:'reiten',gehen_b:'reiten',laufen_b:'reiten',schild_hoch:'reiten',
@@ -3918,7 +3918,7 @@ function anschluss(A,o,c,ph,sp){
 }
 const GROSS=i=>.91+((i*7919)%101)/101*.14;   // Körpergröße je Figur (wie in baueInstanzen): kleine Leute machen kleinere Schritte
 /* Wechsel zwischen verwandten Haltungen (Schild hoch, Waffe vor) nicht alle im selben Augenblick: jeder Mann braucht 0 bis 0,7 s */
-const sWz=new Float32Array(N),HALT_G=[C.gehen,C.gehen_b,C.vorgehen,C.gehen_sarissa,C.hinken],HALT_L=[C.laufen,C.laufen_b,C.sturm,C.sturm_b],HALT_S=[C.stehen,C.stehen_b,C.stehen_bereit,C.kampf_bereit,C.schild_hoch,C.sarissa_bereit];
+const sWz=new Float32Array(N),HALT_G=[C.gehen,C.gehen_b,C.vorgehen,C.gehen_sarissa,C.gehen_sarissa_hoch,C.hinken],HALT_L=[C.laufen,C.laufen_b,C.sturm,C.sturm_b],HALT_S=[C.stehen,C.stehen_b,C.stehen_bereit,C.kampf_bereit,C.schild_hoch,C.sarissa_bereit,C.sarissa_schraeg,C.sarissa_hoch];
 function spaet(i,ci,dt){
   const a=sCur[i];if(a===ci){sWz[i]=0;return ci;}
   if(![HALT_G,HALT_L,HALT_S].some(L=>L.includes(a)&&L.includes(ci))){sWz[i]=0;return ci;}
@@ -5673,7 +5673,7 @@ function figuren(dt){
         }else{
         if(WA&&WA.o.length&&!reit&&!u.wehr&&leiterT(sX[i],sZ[i])>=0)setClip(i,C.klettern,2.1);
         else if(u.art&&st===S_FORM&&u.hasDest&&sSlot[i]%u.art.crew<2&&u.art.geraet&&sp>.25&&sp<2.4)setClip(i,C.schieben,Math.max(.5,Math.min(1.5,sp/1.35)));else{
-        const cur=sCur[i],laeuft=cur===C.gehen||cur===C.laufen||cur===C.gehen_b||cur===C.laufen_b||cur===C.gehen_sarissa||cur===C.sturm||cur===C.sturm_b||cur===C.vorgehen;
+        const cur=sCur[i],laeuft=cur===C.gehen||cur===C.laufen||cur===C.gehen_b||cur===C.laufen_b||cur===C.gehen_sarissa||cur===C.gehen_sarissa_hoch||cur===C.sturm||cur===C.sturm_b||cur===C.vorgehen;
         // Kampf: kein Trippeln – erst ab deutlichem Tempo Gehschritte, und Gehen/Stehen wechseln nicht schneller als alle 0,6 s
         if(st===S_KAMPF&&sAn[i*12+8]>.5&&spielzeit-sAn[i*12+10]<.6){}
         else if(sp>(st===S_KAMPF?(laeuft?.45:.6):(laeuft?.12:.3))){
@@ -5683,7 +5683,7 @@ function figuren(dt){
             const cb=lauf?C.laufen_b:C.gehen_b,rb=cl[cb].speed||(lauf?K.run:K.walk),r=sp/rb,war=cur===cb;
             if(cl[cb]!==cl[ci]&&r>(war?.6:.75)&&r<(war?1.7:1.4)){ci=cb;ref=rb;}
           }
-          if(K.sar&&!lauf&&u.feindD<40&&phase==='schlacht'){ci=C.gehen_sarissa;ref=cl[ci].speed||K.walk;}   // Vorrücken in Formation nahe am Feind: Pike gesenkt
+          if(K.sar&&!lauf&&u.feindD<40&&phase==='schlacht'){ci=(sSlot[i]/u.br|0)>=2?C.gehen_sarissa_hoch:C.gehen_sarissa;ref=cl[ci].speed||K.walk;}   // Vorrücken in Formation nahe am Feind: vorn gefällt, ab dem 3. Glied schräg nach oben
           // 26.12.: zum Feind hin mit der Waffe voran – beim Sturm gefällter Speer, vorgestrecktes oder erhobenes Schwert, Bajonett; auf den letzten Metern geduckt hinter dem Schild
           if(phase==='schlacht'&&!u.art&&(!u.fern||!(u.mun>0)||u.engaged)&&!u.fa){const nd=lauf?62:38,hz=u.nahE>=0&&U[u.nahE]?(U[u.nahE].cx-sX[i])*sVX[i]+(U[u.nahE].cz-sZ[i])*sVZ[i]:1;
             if(st===S_KAMPF||u.feindD<nd&&hz>0){const cs=lauf?((i*7)%10<(D_SPEER(K)?3:4)?C.sturm_b:C.sturm):C.vorgehen;if(cl[cs]&&cl[cs]!==cl[ci]){ci=cs;ref=cl[cs].speed||ref;}}}
@@ -5692,13 +5692,13 @@ function figuren(dt){
           else{const hk=ci===C.gehen&&tp>0&&u.def.hp>1&&sHP[i]<u.def.hp*.45&&!u.fa;setClip(i,spaet(i,hk?C.hinken:ci,dt),hk?tp*ref/(cl[C.hinken].speed||ref):tp);}
         }else{   // Stehen: jeder in seiner Haltung und seinem Takt
           const h=(i*13)%12,rw=(sSlot[i]/u.br)|0;let ci;
-          if(K.sar&&phase==='schlacht'&&(st===S_KAMPF||u.feindD<40))ci=C.sarissa_bereit;
+          if(K.sar&&phase==='schlacht'&&(st===S_KAMPF||u.feindD<40))ci=rw>=3?C.sarissa_hoch:rw===2?C.sarissa_schraeg:C.sarissa_bereit;
           else if(st===S_KAMPF)ci=!u.linie||u.fern?C.kampf_bereit:u.pauseT>0?(h<5?C.stehen_bereit:C.kampf_bereit):(rw&&h<(u.gat==='hoplit'?8:4))||(!rw&&(i&1)&&h<6&&sFoe[i]>=0)?C.draengen:h===6&&K.schild>0?C.schild_hoch:h===7&&rw>1?C.stehen_bereit:C.kampf_bereit;
           else if(st===S_FORM&&((u.beschuss>0&&K.schild>0)||u.fa==='schildkroete'||u.fa==='schildwall'))ci=C.schild_hoch;
           else if(u.art&&st===S_FORM)ci=(sCur[i]===C.zuenden?null:artPlatz(u,sSlot[i])[3])??C.stehen;
           else if(!(u.beschuss>0)&&!u.engaged&&(phase!=='schlacht'||u.feindD>(u.fern?u.def.fern.reich+25:95)))ci=h<5?C.stehen_b:C.stehen;   // 26.12.: weit vom Feind steht die Truppe bei Fuß, Waffe aufrecht
           else ci=u.linie&&u.feindD<35&&h<5?C.kampf_bereit:h<3&&!u.fern?C.stehen_b:C.stehen_bereit;
-          setClip(i,spaet(i,ci,dt),u.fa?sJit[i]:sJit[i]*(.7+((i*31)%61)/100));}}
+          setClip(i,spaet(i,ci,dt),ci===C.sarissa_schraeg||ci===C.sarissa_hoch?sJit[i]*(.18+((i*31)%11)/100):u.fa?sJit[i]:sJit[i]*(.7+((i*31)%61)/100));}}
         }
       }
     }
