@@ -1,0 +1,7 @@
+// Vorher-Bild der Stadtseite (nur zum Ansehen): node -r ./cloud.js stadtbesuch_vor.js
+const {chromium}=require('playwright');const PORT=process.env.PORT||8772;
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1194,height:834}});p.setDefaultTimeout(600000);p.on('pageerror',e=>console.log('FEHLER',e.message));
+await p.route(/fonts\.g/,r=>r.abort());await p.route(/\/imperium\.html$/,r=>r.fulfill({body:require('fs').readFileSync(__dirname+'/../imperium.html'),contentType:'text/html; charset=utf-8'}));
+await p.goto(`http://localhost:${PORT}/imperium.html`,{timeout:600000});await p.waitForFunction(()=>document.getElementById('loading').hidden,null,{polling:1000});await p.waitForTimeout(4000);
+const r=await p.evaluate(()=>{window.showEvent=()=>{};newGame('rom');loadGame(S);closeModal();const pi=capitalOf('rom');window.__pi=pi;szStadt(pi,null);return{pi,id:PROV_DEF[pi].id,lvl:lvlOf(pi),vq:vqAn()&&vtAn(pi),b:S.prov[pi].b,A:vqVon(pi),lst:lstAn(),ep:ep(),sea:season(),w:wetterVon(pi),ord:provOrder(pi)};});
+console.log(JSON.stringify(r));await p.waitForTimeout(5000);await p.screenshot({path:'/tmp/bild_stadtseite.png'});await b.close();})();
