@@ -38,7 +38,7 @@ const check = (n, c, info) => { (c ? ok : fail).push(n); console.log((c ? 'OK   
   check('Hastati: Schildkröte + Wurfsalve', L[0] === 'schildkroete+salve', L[0]);
   check('Equites: Keil', L[7] === 'keil', L[7]);
   check('Hopliten/Phalanx: Schildwall', L[11] === 'schildwall' && L[9] === 'schildwall', L[11] + '/' + L[9]);
-  check('Velites/Bogenschützen: keine', L[6] === '' && L[14] === '', '[' + L[6] + '][' + L[14] + ']');
+  check('Velites: keine; Bogenschützen: höchstens Feuerpfeile (28.12.)', L[6] === '' && (L[14] === '' || L[14] === 'feuerpfeil'), '[' + L[6] + '][' + L[14] + ']');
 
   // ---------- 1 Schildkröte: Beschuss ohne / mit, je 60 s Spielzeit ----------
   const beschuss = async (schild) => {
@@ -68,8 +68,9 @@ const check = (n, c, info) => { (c ? ok : fail).push(n); console.log((c ? 'OK   
   check('Schildkröte: Tempo etwa ×0,4 und enger Verband', tB.v > 0 && tB.v < tA.v * 0.6 && tB.fk < tA.fk, `${tB.v} gegen ${tA.v} m/s`);
 
   // ---------- 2/3 Keil und Schildwall: Reiteransturm ----------
-  const ansturm = async (ziel, wie) => {   // Messfenster: 1,5 s Spielzeit ab dem ersten Stoß (danach überwiegt der Nahkampf); Leben des Ziels je Stoß
+  const einAnsturm = async (ziel, wie, duenn) => {   // Messfenster: 1,5 s Spielzeit ab dem ersten Stoß (danach überwiegt der Nahkampf); Leben des Ziels je Stoß
     await aufbau([[7, 0, -75, 0], [ziel, 0, 0, Math.PI]]);
+    if (duenn) await p.evaluate(i => { const u = SCHLACHT.units[i]; u.br = Math.ceil(u.np / 3); u.tief = 3; }, ziel);   // der Keil bricht dünne Linien (004b_formationen, ritt)
     await p.evaluate(() => { SCHLACHT.start(); SCHLACHT.tempo(1); });
     if (wie) check(wie + ' einschalten', await p.evaluate(([i, n]) => SCHLACHT.faehigkeit(i, n), [wie === 'keil' ? 7 : ziel, wie]));
     if (wie) await warte(6);
@@ -83,7 +84,12 @@ const check = (n, c, info) => { (c ? ok : fail).push(n); console.log((c ? 'OK   
     }
     return null;
   };
-  const kA = await ansturm(13, null), kB = await ansturm(13, 'keil');   // Ziel: Epilektoi (kein Speerwall)
+  const ansturm = async (...a) => {   // ein einzelner Ansturm streut stark: Summe über sechs
+    const S = { stoesse: 0, abgewehrt: 0, zielVerlust: 0 }; let n = 0;
+    for (let k = 0; k < 6; k++) { const r = await einAnsturm(...a); if (r) { n++; for (const q in S) S[q] = +(S[q] + r[q]).toFixed(1); } }
+    return n ? S : null;
+  };
+  const kA = await ansturm(13, null, true), kB = await ansturm(13, 'keil', true);   // Ziel: Epilektoi (kein Speerwall)
   console.log('KEIL ohne', JSON.stringify(kA), '| mit', JSON.stringify(kB));
   if (kA && kB) check('Keil: Ansturm wuchtiger (Verlust des Ziels je Stoß höher)', kB.zielVerlust / kB.stoesse > kA.zielVerlust / kA.stoesse * 1.05, `je Stoß ${(kA.zielVerlust / kA.stoesse).toFixed(2)} -> ${(kB.zielVerlust / kB.stoesse).toFixed(2)}`);
   else check('Keil: Ansturm gemessen', false, 'kein Ansturm erreicht');

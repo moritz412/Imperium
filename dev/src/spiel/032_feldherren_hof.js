@@ -378,6 +378,9 @@ const RUL_TRAITS={
 // v477 (28.12.): Neue Bewegung (Gefüge) in der Schlacht, Städte im antiken China, Alcázar, Wappen, Startkamera beim Sturm
 // v478 (28.12.): Zehn besondere Einheiten, Naphthawerfer mit Feuertöpfen, zerdrückte Figuren behoben, Burgen
 // v479 (28.12.): Rom begehbar (Probe, ?besuch=rom), Sonne ohne türkisen Fleck
+// v480 (28.12.): Formationen der Antike wirken (Phalanx vorn stark, Seite und Ruecken schwach, Schildwall, Keil, Schildkroete); Angriffsrichtung bei verkeilten Truppen behoben
+// v481 (28.12.): Trittspuren von Reitern und Truppen deutlich schwaecher; kariertes Muster in Gesichtern (Rom) behoben
+// v482 (28.12.): Feuerpfeile: Schalter fuer Bogen- und Armbrustschuetzen, Salve mit Rauchspur, zermuerben, weniger genau, setzen Geraet in Brand
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},

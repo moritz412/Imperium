@@ -34,7 +34,7 @@
 - Städte auf der Karte feiner: Näher am neuen Schlachtbild, auch in den späteren Epochen.
 - Staub, Funken und Rauch auf die Grafikkarte: Entlastet den Prozessor in großen Schlachten.
 - Rüstungen mit mehr Tiefe: Rest der Lichtliste vom 26.12.
-- Trailer neu aufnehmen: Ein Sprecher, neuer Anfang, letztes Wort nicht gezogen. Braucht den PC.
+- **Trailer 5** (Moritz 28.12.: „richtig stark … AAA-Game“): Drehbuch `dev/docs/drehbuch_trailer5.md`. Drehen, sobald die neue Grafik in main ist. Fassung A mit Schrift ohne PC, Sprecher danach vom PC.
 - Gemalte Gesichter für Bauern und Bürger: Braucht den PC.
 - Familien- und Hofszenen in antiker Kleidung malen: Bis dahin zeigt das Spiel Ersatzbilder. Braucht den PC.
 - Sturm auf Sternfestungen dauert zu lange: Computer gegen Computer oft über 700 Sekunden.
@@ -84,6 +84,9 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
 - Besondere Orte: Flut, abziehendes Lager, Vorhof als Falle: Ideen aus der Recherche zu Südostasien, der Steppe und China.
 
 ## Zuletzt erledigt
+- **v482 (erledigt):** Feuerpfeile. Offen: einzelne Schützen am Holztor laufen auf der Stelle; Kornfelder aus der Höhe schöner.
+- **v481 (erledigt):** Trittspuren schwächer, Gesichter in Rom ohne Karomuster.
+- **v480 (erledigt):** Formationen mit Wirkung in der Antike, Fehler bei der Angriffsrichtung behoben. Offen: Makedonien etwas schwach (38 %), Griechen stark (63 %), Reiterkeil und Peltasten wirkungsarm, spätere Epochen und übrige Völker.
 - **v479 (erledigt):** Rom begehbar, Etappe 1
 - **v478 (erledigt):** Besondere Einheiten Europas, Figurenfehler
 - **v477 (erledigt):** Bewegung eingebaut, China antik, Alcázar-Befunde
