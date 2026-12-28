@@ -1,0 +1,20 @@
+const {chromium}=require('playwright'),fs=require('fs');const PORT=process.env.PORT||8772;
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1194,height:834}});p.setDefaultTimeout(900000);const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.addInitScript(()=>{try{localStorage.setItem('imperium.gfx',JSON.stringify({q:'hoch'}))}catch(e){}});await p.route(/fonts\.g/,r=>r.abort());
+await p.route(/\/imperium\.html$/,r=>r.fulfill({body:fs.readFileSync(__dirname+'/../imperium.html'),contentType:'text/html; charset=utf-8'}));
+await p.goto(`http://localhost:${PORT}/imperium.html`);await p.waitForFunction(()=>document.getElementById('loading').hidden,null,{polling:1000});
+await p.evaluate(()=>{window.showEvent=(E,c,n)=>{n&&n()};window.picMsg=()=>{};newGame('rom');loadGame(S);closeModal();for(let i=0;i<S.prov.length;i++)S.known[i]=true;refresh();try{RIVG.clear();buildRivers();}catch(e){console.log(e)}});
+await p.waitForTimeout(20000);
+const nah=async(n,x,z,d)=>{await p.evaluate(([x,z,d])=>{closeModal();CAM.tx=x;CAM.tz=z;CAM.d=d;camTween=null;clampCam();applyCam();needRender=3;},[x,z,d]);await p.waitForTimeout(9000);await p.screenshot({path:`/tmp/bild_k_${n}.png`});console.log('Bild',n);};
+const info=await p.evaluate(()=>{const rom=CAP[PROV_DEF.findIndex(d=>d.id==='latium')];let br=[];RIVG.children.forEach(o=>{if(o.isInstancedMesh){const m=new THREE.Matrix4(),a=new THREE.Vector3(),q=new THREE.Quaternion(),s=new THREE.Vector3();for(let i=0;i<o.count;i++){o.getMatrixAt(i,m);m.decompose(a,q,s);br.push({x:a.x,z:a.z,l:.148*s.x})}}});
+ const paare=[];for(let i=0;i<br.length;i++)for(let j=i+1;j<br.length;j++){const d=Math.hypot(br[i].x-br[j].x,br[i].z-br[j].z);if(d<(br[i].l+br[j].l)*.75)paare.push({d:+d.toFixed(3),l:+br[i].l.toFixed(3),x:br[i].x,z:br[i].z})}
+ paare.sort((a,b)=>a.d-b.d);const w=WAHR.L.map(w=>[w.id,!!(w.o&&w.o.visible),w.o?w.o.position.x:w.x,w.o?w.o.position.z:w.z]);
+ return{rom:rom&&[rom.x,rom.z],n:br.length,np:paare.length,paare:paare.slice(0,5),wahr:w.filter(a=>a[1]).map(a=>a[0]),kol:w.filter(a=>/kolos|amphi|aqua/.test(a[0]))}});
+console.log(JSON.stringify(info));
+const[x,z]=info.rom;await nah('rom_weit',x,z,9);await nah('rom_mittel',x,z,4);await nah('rom_nah',x,z,1.8);
+for(let i=0;i<Math.min(3,info.paare.length);i++)await nah('bruecke'+i,info.paare[i].x,info.paare[i].z,1.6);
+const lat=await p.evaluate(()=>{const i=PROV_DEF.findIndex(d=>d.id==='latium');S.wonders=S.wonders||{};S.wonders.amphitheater={pi:i};CITY.forEach(c=>{c.psig='';c.ksig2=''});syncCities();needRender=3;return[CAP[i].x,CAP[i].z]});
+await p.waitForTimeout(20000);await nah('amphi',lat[0],lat[1],.9);await nah('felder',lat[0]+.6,lat[1]+.5,.9);
+const n=await p.evaluate(async()=>{await loadWorlds();const t=await wjGet(2),f=WORLDS_IDX[2].facs.find(x=>x.f==='belger').f;prepWorld(2,f,t);finishWorld(2,f);for(let i=0;i<S.prov.length;i++)S.known[i]=true;const c=capitalOf(f);S.prov[c].b.walls=3;S.prov[c].b.keep=3;CITY.forEach(c=>{c.psig='';c.ksig2=''});refresh();try{syncCities()}catch(e){}return[CAP[c].x,CAP[c].z,PROV_DEF[c].id]});
+console.log('MA',n);await p.waitForTimeout(30000);await nah('ma_mittel',n[0],n[1],4);await nah('ma_nah',n[0],n[1],1.5);await nah('ma_baum',n[0]+1.2,n[1]+.6,.9);
+console.log('fehler',errs.slice(0,4));await b.close();})().catch(e=>{console.log('ABBRUCH',e.message.slice(0,600));process.exit(1)});
