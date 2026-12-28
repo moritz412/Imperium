@@ -1,0 +1,50 @@
+art "castello"
+tor [-1.91,44.65,3.5,4.5]
+start [[0,"Speermiliz",40,0,false],[0,"Huskarle I",40,0,false],[0,"Hellebardiere",40,0,false],[0,"Speersergeanten",40,0,false],[0,"Huskarle II",40,0,false],[0,"Armbrustschützen I",33,0,false],[0,"Armbrustschützen II",33,0,false],[0,"Gefolge des Grafen",20,0,false],[1,"Speersergeanten",40,1,false],[1,"Huskarle",40,1,false],[1,"Armbrustschützen I",33,1,true],[1,"Armbrustschützen II",33,1,true],[1,"Burgmannen",20,1,false],[0,"Torsionsgeschütze",12,0,false],[1,"Torsionsgeschütze",12,1,false]]
+durch 0
+falsch 0
+beisp []
+q0 ["x","z","st","act","hp","fat","clip","foe","unit","pferd","ch","rush","v","reit","ele","pan","hurt","rad","tr"]
+ende [[0,"Speermiliz","tot 17","fl 0","Ab 17"],[0,"Huskarle I","tot 21","fl 19","Ab 3"],[0,"Hellebardiere","tot 27","fl 0","Ab 3"],[0,"Speersergeanten","tot 22","fl 14","Ab 12"],[0,"Huskarle II","tot 19","fl 21","Ab 11"],[0,"Armbrustschützen I","tot 23","fl 10","Ab 0"],[0,"Armbrustschützen II","tot 33","fl 0","Ab 1"],[0,"Gefolge des Grafen","tot 0","fl 0","Ab 0"],[1,"Speersergeanten","tot 19","fl 21","Ab 32"],[1,"Huskarle","tot 15","fl 25","Ab 21"],[1,"Armbrustschützen I","tot 13","fl 0","Ab 58"],[1,"Armbrustschützen II","tot 0","fl 0","Ab 41"],[1,"Burgmannen","tot 0","fl 0","Ab 8"],[0,"Torsionsgeschütze","tot 0","fl 0","Ab 0"],[1,"Torsionsgeschütze","tot 0","fl 0","Ab 2"]]
+phase "ende"
+30 119 zu  40 40 40 40 40 22 15 20 40 40 32 33 20 12 12
+60 96 zu  39 40 39 40 40 10f 0 20 40 40 32 33 20 12 12
+90 96 zu  39 36 17 40 40 6f 0 20 40 40 32 33 20 12 12
+120 96 zu  39 36 17 40 40 0 0 20 40 40 32 33 20 12 12
+150 20 zu leiter 39 36 17 40 40 0 0 20 40 40 32 33 20 12 12
+180 20 zu leiter 39 36 17 31k 40 0 0 20 37k 40k 32 33 20 12 12
+210 20 zu leiter 39 34k 17 11f 40 0 0 20 33k 37k 32 33 20 12 12
+240 20 zu leiter 39 19f 17 11 40 0 0 20 33 37 32 33 20 12 12
+270 20 zu leiter 39 19f 16k 11k 40 0 0 20 33k 37k 32 33 20 12 12
+300 0 offen leiter,tor 39k 0 15k 11k 39k 0 0 20 30k 31k 32 33 20 12 12
+330 0 offen leiter,tor 39k 0 15k 11k 20f 0 0 20 24k 26f 32 33 20 12 12
+360 0 offen leiter,tor 39k 0 15k 11k 20f 0 0 20 21f 25f 32 33 20 12 12
+390 0 offen leiter,tor 39 0 15 11 0 0 0 20 21f 25f 32 33 20 12 12
+420 0 offen leiter,tor 39 0 15 11 0 0 0 20 0 0 32 33 20 12 12
+450 0 offen leiter,tor 37k 0 15 6k 0 0 0 20 0 0 24k 33 20k 12 12
+480 0 offen leiter,tor 23f 0 13f 4f 0 0 0 20f 0 0 20k 33k 20k 12f 12
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.evaluate: TypeError: Cannot read properties of undefined (reading 'traeger')
+    at Object.soldat (http://localhost:8772/dev/proto/schlacht_spiel.html?g=niedrig&gel=plain&klima=mittelmeer&saat=4&burg=1&art=castello&bsaat=3:11012:354)
+    at eval (eval at evaluate (:290:30), <anonymous>:4:57)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /home/runner/work/Imperium/Imperium/dev/tests/burgtor_mess.js:5:17
+
+Node.js v22.23.5
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.evaluate: TypeError: Cannot read properties of undefined (reading 'traeger')
+    at Object.soldat (http://localhost:8772/dev/proto/schlacht_spiel.html?g=niedrig&gel=plain&klima=mittelmeer&saat=3&burg=1&art=hoehe&bsaat=3:11012:354)
+    at eval (eval at evaluate (:290:30), <anonymous>:4:57)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /home/runner/work/Imperium/Imperium/dev/tests/burgtor_mess.js:5:17
+
+Node.js v22.23.5
+ENDE 1 nach 65 s
