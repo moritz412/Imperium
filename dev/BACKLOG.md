@@ -40,6 +40,14 @@
 - Sturm auf Sternfestungen dauert zu lange: Computer gegen Computer oft über 700 Sekunden.
 - Rom-Kampagne vom Stadtstaat zum Herrn des Mittelmeers: Entwurf liegt vor, Umfang noch nicht entschieden.
 
+## Große Projekte (Moritz, 28.12.)
+1. **Deine Stadt wird echt** (freigegeben): Karte, Stadtseite und Schlachtstadt werden ein Ort. Von der Karte in die Straßen fliegen, eigene Bauten und Wahrzeichen stehen wirklich dort, Leben auf der Straße, Belagerung in genau dieser Stadt, Schäden bleiben. Zuerst Probe: Rom in der Antike. Start nach der Struktur-Umstellung.
+2. **Bewegung und Menschen** (freigegeben, Probe läuft in `ag-bewegung`): abgestimmte Zweikämpfe mit vielen Ausgängen, Formation als Gefüge mit Rollen je Reihe, keine Klone (Gesichter, Statur, Kleidung, Waffen, vor allem bei gemischten Truppen).
+3. **Schlachtführung** (läuft in `ag-fuehrung`): ruhigeres Tempo, Stufe ½, feste Gruppen, Schlachtordnung vor Beginn.
+4. **Besondere Einheiten Europas** (nach den Rüstungen): Prätorianer, Silberschilde, Heilige Schar Karthagos, Gaesaten; Plattenreiter auf Panzerpferd, Schweizer Gewalthaufen, Almogávares; Doppelsöldner, Lange Kerls, Graue Reiter.
+5. **Kampagne wie ein Film** (PC ab 29.12.): Erzähler, Gemälde, Musik, vertonte Szenen, Trailer.
+- Struktur: Umstellung auf `dev/src/` (Zweig `struktur`, fertig geprobt) nach den laufenden Paketen.
+
 ## Aus dem Chat wiedergefunden (28.12., Moritz: in den Backlog)
 - Handel zwischen Kontinenten: regulär nur bestimmte Fernhandelswaren übers Meer, der Rest über Handel und Sonderbedarf (Lager je Kontinent).
 - Amerika vor 1492 mit eigener Geschichte.
@@ -60,6 +68,10 @@
 - Besondere Orte: Flut, abziehendes Lager, Vorhof als Falle: Ideen aus der Recherche zu Südostasien, der Steppe und China.
 
 ## Zuletzt erledigt
+- **v474 (erledigt):** Zitadelle, Burgarten, Schlachtführung, Kampagnen-Wünsche online (v474)
+- **v473 (erledigt):** Rüstungen mit Tiefe, Gefallene, Animationsprüfstand
+- **v472 (erledigt):** Schnellerer Start, Probe Bewegung online
+- **v471 (erledigt):** Personen: wichtige Leute mit Wunsch, Makel und Gedächtnis
 - **v470 (erledigt):** Neuzeit-Häuser, Kornfelder, Kulturen, Höhenburg, Stände
 - **v469 (erledigt):** Brücken als Engstelle, Leibwachen schwächer
 - **v468 (erledigt):** Abschaltbare Hinweise, Einzelheiten auf dem Handy, Leinenpanzer

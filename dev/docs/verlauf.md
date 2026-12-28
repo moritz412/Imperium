@@ -757,3 +757,29 @@ Tests: kz_t 6/6, smoke, welt_t 7/7, wesen_t 21/21, leiste_t 13/13, tisch_t 12/12
 - Stände (`ZS_SCHALTER`): Mangel warnt zwei Runden, wirkt ab Runde 3, Folgen ab Runde 6. Ordnung im Mittel unverändert (9,5; mit Krieg 6,6 → 6,5). Viertel für alle Völker (`VQ_ALLE`); KI-Viertel aus (`VQ_KI`, Gold der KI am Ende +20 %).
 - Seeschlacht: nach zwölf Minuten lassen die Kräfte nach, keine endlose Jagd mehr. **Nicht gelöst:** In den Epochen 1 und 2 gewinnt weiter fast immer die Spielerseite (KI gegen KI 19 von 20), Entern, Brücke, Feuer und Flucht waren nicht die Ursache.
 - Tests: smoke 4/4, welt 7/7, burg_kampagne 7/7, orte 20/20, sturm 7/7, staende 24/24, viertel 32/32, wende 27/27, nb 11/11, front 7/7, sicht 18/18, bruecke_spiel 11/11. Echtes iPad nicht getestet.
+
+## v471 (28.12.) Personen statt Posten
+- Höchstens sechs wichtige Leute mit Wunsch und Makel, 51 Szenen, höchstens eine Entscheidung je zehn Runden gemeinsam mit den Ereignisketten (die dadurch seltener werden), Gedächtnis (treu, Rivale). Schalter `PE_AN`. Offene Geschichten enden nicht mehr durch Altersschwäche.
+- Dauerlauf 9 Saaten paarweise (150 Schritte): Fenster je Runde 1,81 → 1,72, Ordnung 7,4 → 7,7, Provinzen 11,2 → 9,4 (Streuung groß, Wirkung weder belegt noch ausgeschlossen).
+- Tests: personen 2 × 32/32, smoke 4/4, welt 7/7, bote 7/7, wende 27/27, staende 24/24. Echtes iPad nicht getestet.
+- Gemessen (`start_mess.js`): Schlachtkern auslagern verkürzt den Start **nicht** (52,3 gegen 52,4 s bei vierfach gedrosseltem Cloud-Rechner ohne Grafikkarte). Struktur Schritt 2 entfällt. Auffällig: fast die ganze Zeit ist Rechenzeit der Skripte beim Start, dort lohnt Suchen.
+
+## v472 (28.12.) Schnellerer Start, Probe Bewegung
+- Start: ein Verlauf je Farbe in `vegGround` statt eines je Baum, Gitterwerte in `vnoise` gemerkt. Kartenbilder und Höhenraster nach Prüfsumme gleich. Karte bereit in der Cloud 30,6 → 26 bis 27 s (Rechner ohne Grafikkarte, streut stark). Werkzeug `start_profil.js`.
+- `proto/probe_bewegung.html`: Zweikampf, Gefüge, gemischte Trupps, Heute gegen Neu. Noch nicht im Spiel.
+- Tests: smoke 4/4, welt 7/7, Probe ohne Seitenfehler. Echtes iPad nicht getestet.
+
+## v473 (28.12.) Rüstungen mit Tiefe, Gefallene, Animationsprüfstand
+- Relief und Glanz für Kettenhemd, Schuppen, Lamellen, Platten, Nieten, Leder in der nahen Stufe, ohne neue Texturen. Gefallene verschiedener gedreht, dunkle Lachen am Boden, Schalter `OPT.blut` (Standard an, im Spiel noch ohne Einstellung).
+- Prüfstand `proto/animpruef.html`, Tabelle der schlechtesten Fälle `animpruef.js`. Behoben: Jubeln zu Stehen, Schieben am Geschütz (Fußgleiten 22,3 → 0 cm je Schritt). Offen: Kamel Trab/Galopp springt, Glieder stauchen bei Sarissa, Wurf, Armbrust.
+- Bildzeit nah im Software-Rendering etwa gleich, ein früherer Lauf bis +12 %.
+- Tests: smoke 4/4, front 7/7, schlacht_ui2 20/20, eschlacht_integ 24/24, sturm 7/7, bruecke 7/7. Echtes iPad nicht getestet.
+
+## v474 (28.12.) Zitadelle, Burgarten, Schlachtführung, Kampagnen-Wünsche
+- Zitadelle in großen Festungsstädten: fällt der Markt, entscheidet der Sieger zwischen Sturm und Aushungern. Eigene Form je Epoche, Sternfestung in der Neuzeit. Ohne Aussicht bricht die KI den Sturm auf Sternfestungen früher ab.
+- Burgarten: Ringburg (Britische Inseln), Alcázar (Italien, Iberien), sonst Höhenburg; in Freier Schlacht wählbar.
+- Schlachtführung: ruhiges Tempo als Standard (`ZK`, `T_WEG`, `OPT.tempo`), Gruppen (`u.grp`), sieben Schlachtordnungen und eine eigene, Befehle in der Pause sichtbar.
+- Kampagne: Haltung Sammeln, Handel zwischen Kontinenten (`KONT_AN`), Handelszeichen in der Diplomatie, Geschichten Amanirenas, Askia Muhammad, Tzitzipandácuare.
+- Bewegungsprobe Phase 2: Köpfe, Stürze; nach Rückmeldung von Moritz Kelten mit festen Gegnerpaaren neu (Schläge ohne Gegner in Reichweite: 2 von 190 in 40 s). Noch nicht im Spiel.
+- Tests: smoke 4/4, kampagnen 231/231, kamp2 11/11, zitadelle, zi_kampagne, fuehrung 42/42, burgarten 16/16, burg_kampagne 7/7, festung 14/14, sturm 7/7, orte 20/20, ui2 20/20, bruecke 7/7, burg 19/19, personen 32/32, leiste 13/13, sicht 18/18 (Vergleichsstelle im Test korrigiert). Echtes iPad nicht getestet.
+- Höhenburg KI gegen KI im neuen Tempo: Median 719 s (8 Schlachten, 5 Siege der Belagerer).
