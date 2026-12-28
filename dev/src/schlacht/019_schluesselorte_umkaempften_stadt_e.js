@@ -215,7 +215,7 @@ function markerUpdate(t){
     ringSetzen(u.ring,u.cx,u.cz,u.f,u.rx*u.fk,u.rz*u.fk,.3);
     const s=selM.has(u.i);
     u.ring.material.color.setHex(s?0xe0b45a:RW.feuer.has(u.i)?0xff5a2a:RW.ziel.has(u.i)?0xffb04a:FARBE[u.side]);
-    u.ring.material.opacity=s?.65+.3*Math.sin(t*.006):RW.feuer.has(u.i)?.7+.25*Math.sin(t*.008):RW.ziel.has(u.i)?.5:(u.state==='flieht'?.12:.2);if(u.vers&&u.side===0)u.ring.material.opacity*=.5;u.ring.material.opacity*=Math.max(s?.25:0,Math.min(1,(dist-16)/26));   // eigene versteckte Einheit: Ring halbtransparent; nicht gewählte Ringe zurückhaltender
+    u.ring.material.opacity=s?.65+.3*Math.sin(t*.006):RW.feuer.has(u.i)?.7+.25*Math.sin(t*.008):RW.ziel.has(u.i)?.5:(u.state==='flieht'?.12:.2);if(u.vers&&u.side===0)u.ring.material.opacity*=.5;u.ring.material.opacity*=Math.max(s?.25:0,Math.min(1,(dist-16)/26));if(s&&u.engaged)u.ring.material.opacity*=selM.size>2?.28:.6;   // eigene versteckte Einheit: Ring halbtransparent; nicht gewählte Ringe zurückhaltender
     const c=Math.cos(u.f),sn=Math.sin(u.f);let fx=u.cx-3.4*sn,fz=u.cz-3.4*c;
     if(u.gen&&u.genAlive&&u.genId>=0&&sSt[u.genId]<=S_FLIEH){fx=sX[u.genId]-1.1*sn+1.0*c;fz=sZ[u.genId]-1.1*c-1.0*sn;u.flag.visible=true;}   // Standarte steht beim Feldherrn
     if(u.traeger>=0&&traegerFahne(u,t)){u.flag.visible=sichtbar;}else{u.flag.position.set(WA&&u.wehr?qx(u.wehr,1.2):fx,(BU&&u.wehr?u.wehr.oben:H(fx,fz)+(WA&&u.wehr?WA.h:0)),WA&&u.wehr?qz(u.wehr,1.2):fz);u.flag.rotation.set(0,u.f,0);}
