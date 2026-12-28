@@ -1,0 +1,55 @@
+PLAN klein {"v":1,"ort":"Roma","saat":11,"kultur":"rom","epoche":0,"groesse":1,"festung":{"stufe":1,"art":"stein"},"viertel":{"markt":{"w":null,"s":0},"handwerk":{"w":null,"s":0},"heer":{"w":null,"s":1},"geist":{"w":null,"s":1}},"wahrzeichen":[],"schaeden":{},"stimmung":"ruhe","jahreszeit":"sommer","wetter":"regen"}
+PLAN gross {"v":1,"ort":"Roma","saat":11,"kultur":"rom","epoche":0,"groesse":3,"festung":{"stufe":3,"art":"stein"},"viertel":{"markt":{"w":"volk","s":3},"handwerk":{"w":"waffen","s":2},"heer":{"w":"fuss","s":3},"geist":{"w":"glaube","s":3}},"wahrzeichen":["amphi","aquae"],"schaeden":{},"stimmung":"ruhe","jahreszeit":"sommer","wetter":"regen"}
+PASS Stadtplan liest nur (Spielstand unverändert)
+PASS gleicher Stand -> gleicher Plan
+PASS zwei Spielstände -> zwei verschiedene Pläne
+PASS nur Rom in der Antike unterstützt
+PASS Zustände aus dem Spielstand: Hunger, Bau, Fest  ["hunger",true,"fest"]
+SPEICHER vor {"geo":205,"tex":33,"prog":34,"heapMB":253,"enc":3000,"tm":0,"bel":1,"sh":false}
+LADEZEIT Besuch 1 46.77 s
+BESUCH 1 {"frei":true,"leute":60,"bauten":["Marktplatz","Werkplatz","Kaserne","Kleiner Tempel","Curia","Tempel am Forum"],"mem":{"aufrufe":87,"dreiecke":596591,"geometrien":118,"texturen":47},"sichtbar":["Zurück"]}
+PASS Besuch 1: Straße steht, Leute da, nur Zurück als Knopf  [60,["Zurück"]]
+FAIL Besuch 1: Antippen zeigt die Karte des Viertels  {"an":false,"t":"","z":"","kn":""}
+PASS Besuch 1: zurück auf der Stadtseite   ["heer","stsz stvq vrt"]
+PASS Besuch 1: Spielstand unverändert
+SPEICHER nach 1 {"geo":107,"tex":33,"prog":37,"heapMB":357,"enc":3000,"tm":0,"bel":1,"sh":false,"ladeS":46.77}
+LADEZEIT Besuch 2 42.724 s
+BESUCH 2 {"frei":true,"leute":108,"bauten":["Basilika","Speicher","Schmiede","Waffenlager","Kaserne","Großer Tempel des Iuppiter","Curia","Amphitheater","Wasserleitung","Tempel am Forum"],"mem":{"aufrufe":110,"dreiecke":994311,"geometrien":144,"texturen":47},"sichtbar":["Zurück"]}
+PASS Besuch 2: Straße steht, Leute da, nur Zurück als Knopf  [108,["Zurück"]]
+FAIL Besuch 2: Antippen zeigt die Karte des Viertels  {"an":false,"t":"","z":"","kn":""}
+PASS Besuch 2: zurück auf der Stadtseite   ["heer","stsz stvq vrt"]
+PASS Besuch 2: Spielstand unverändert
+SPEICHER nach 2 {"geo":108,"tex":33,"prog":37,"heapMB":420,"enc":3000,"tm":0,"bel":1,"sh":false,"ladeS":42.724}
+LADEZEIT Besuch 3 40.596 s
+BESUCH 3 {"frei":true,"leute":108,"bauten":["Basilika","Speicher","Schmiede","Waffenlager","Kaserne","Großer Tempel des Iuppiter","Curia","Amphitheater","Wasserleitung","Tempel am Forum"],"mem":{"aufrufe":109,"dreiecke":993099,"geometrien":144,"texturen":47},"sichtbar":["Zurück"]}
+PASS Besuch 3: Straße steht, Leute da, nur Zurück als Knopf  [108,["Zurück"]]
+FAIL Besuch 3: Antippen zeigt die Karte des Viertels  {"an":false,"t":"","z":"","kn":""}
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.click: Timeout 900000ms exceeded.
+Call log:
+  - waiting for locator('#bes .bk button')
+    - locator resolved to <button></button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is not visible
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is not visible
+    - retrying click action
+      - waiting 100ms
+    65 × waiting for element to be visible, enabled and stable
+       - element is not visible
+     - retrying click action
+       - waiting 500ms
+    - waiting for element to be visible, enabled and stable
+
+    at /home/runner/work/Imperium/Imperium/dev/tests/stadtbesuch_t.js:65:26 {
+  name: 'TimeoutError'
+}
+
+Node.js v22.23.5
+ENDE 1 nach 1460 s
