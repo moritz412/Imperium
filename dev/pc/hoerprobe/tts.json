@@ -1,0 +1,85 @@
+{
+ "paket": "x_hoerprobe",
+ "saetze": [
+  {
+   "id": "hp01_caesar_intro",
+   "text": "Rom, im Frühjahr achtundfünfzig vor Christus. Gaius Julius Cäsar ist zweiundvierzig Jahre alt und schuldet halb Rom Geld. Als Prokonsul erhält er drei Provinzen und vier Legionen."
+  },
+  {
+   "id": "hp02_caesar_intro",
+   "text": "Bote um Bote erreicht Genava am Genfer See: Das ganze Volk der Helvetier ist aufgebrochen, mit Frauen, Kindern, Wagen und Vieh."
+  },
+  {
+   "id": "hp03_caesar_ende",
+   "text": "Cäsar zieht als Sieger in Rom ein. Der Senat überhäuft ihn mit Ehren und ernennt ihn zum Diktator. Doch in den Säulenhallen wird schon geflüstert, er wolle König werden. Was macht Cäsar aus seiner Macht?"
+  },
+  {
+   "id": "hp04_chronik_caesar",
+   "text": "Zwischen den Jahren achtundfünfzig und fünfzig vor Christus unterwarf Gaius Iulius Cäsar ganz Gallien. Bei Alesia schloss er Vercingetorix mit einem doppelten Belagerungsring ein. Neunundvierzig vor Christus überschritt er mit seiner Legion den Rubikon und begann den Bürgerkrieg."
+  },
+  {
+   "id": "hp05_gen_ende",
+   "text": "Dein Reich hat die Prüfungen dieser Zeit bestanden. Nun entscheidet der Herrscher, was von dieser Zeit bleiben soll."
+  },
+  {
+   "id": "hp06_saladin_k2",
+   "text": "Im Mai elfhundertvierundsiebzig stirbt Nur ad-Din. Sein Sohn ist ein Kind, und um ihn streiten die Emire. Die Bürger von Damaskus fürchten die Kreuzfahrer und den Zerfall. Sie schicken Boten nach Kairo: Wenn Saladin kommt, öffnen sie die Tore."
+  },
+  {
+   "id": "hp07_kleopatra_k2",
+   "text": "Wenige Tage später landet Gaius Julius Cäsar in Alexandria, mit nur wenigen Legionären. Man zeigt ihm das Haupt des Pompeius, und er weint. Kleopatra braucht ihn, aber der Palast ist voller Spione ihres Bruders."
+  },
+  {
+   "id": "hp08_temujin_k1",
+   "text": "Die Tataren haben einst Temüjins Vater vergiftet. Sie weiden ihre Herden im Osten, am Hulun-See, und dienen den Kaisern der Jin. Vor der Schlacht verbietet Temüjin seinen Kriegern zu plündern, bevor der Feind geschlagen ist."
+  },
+  {
+   "id": "hp09_rat_kanzler_zeitenwende_01",
+   "text": "Die Zeitenwende naht. Wo kein Statthalter regiert und Unruhe herrscht, wanken die Regionen."
+  },
+  {
+   "id": "hp10_rat_kanzler_sold_01",
+   "text": "Der Sold frisst die Kasse. Wir müssen Truppen entlassen oder neue Einnahmen finden."
+  },
+  {
+   "id": "hp11_rat_marschall_putsch_01",
+   "text": "Er hat den Rubikon überschritten. Sein Heer marschiert unter fremder Fahne."
+  },
+  {
+   "id": "hp12_rat_marschall_putsch_ehre_01",
+   "text": "Ein Triumph würde ihn binden. Er kostet Gold, aber er kostet keine Krone."
+  },
+  {
+   "id": "hp13_rat_diplomat_gruss_01",
+   "text": "Die Gesandten warten auf Antwort."
+  },
+  {
+   "id": "hp14_rat_diplomat_frieden_muede_01",
+   "text": "Unsere Leute sind erschöpft. Ein Frieden jetzt wäre klüger als ein Sieg später."
+  },
+  {
+   "id": "hp15_rat_gelehrter_forschung_01",
+   "text": "Die Gelehrten sitzen untätig. Gebt ihnen ein neues Ziel, Hoheit."
+  },
+  {
+   "id": "hp16_rat_gelehrter_warn_bann_01",
+   "text": "Das geistliche Oberhaupt hat uns verstoßen. Das Volk ist beunruhigt, wir sollten Buße erwägen."
+  },
+  {
+   "id": "hp17_rat_statthalter_unruhe_01",
+   "text": "Eine Provinz steht kurz vor dem Aufruhr. Ein Fest würde die Lage entspannen."
+  },
+  {
+   "id": "hp18_rat_statthalter_warn_seuche_01",
+   "text": "Eine Seuche breitet sich aus. Die Menschen sterben in den Gassen."
+  },
+  {
+   "id": "hp19_wikinger_kino1",
+   "text": "Im Frühjahr des Jahres siebenhundertdreiundneunzig liegt Nebel über dem Fjord. Die Männer stoßen die Langschiffe ins Wasser, schmal, schnell und mit flachem Kiel. Draußen auf dem offenen Meer packt sie der Sturm, doch die Schiffe halten. Nach Tagen taucht im Westen eine Insel auf, und auf ihr ein Kloster. Lindisfarne."
+  },
+  {
+   "id": "hp20_hannibal_kino5b",
+   "text": "Publius Cornelius Scipio, der Sohn des Konsuls, landet mit seinem Heer in Africa. Karthago ruft Hannibal zurück. Er steht am Heck seines Schiffes und sieht Italien im Dunst verschwinden. Bei Zama treffen sie aufeinander."
+  }
+ ]
+}
