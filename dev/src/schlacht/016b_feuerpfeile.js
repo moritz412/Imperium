@@ -44,9 +44,10 @@ function fpBrennt(x,z,h,dauer,u){FPB.push({x,z,h,u:u||null,bis:spielzeit+dauer})
 function fpHitze(v,g,w){
   const W=FEUERPFEIL;v.fpG=(v.fpG||0)+w*(g==='leiter'?1:W.haut);if(v.fpG<W[g])return;v.fpG=0;const ich=v.side===0;
   if(g==='turm'){WA.towU=null;WA.tow=false;v.wA=null;hinweis(ich?'Der Belagerungsturm brennt!':'Der feindliche Belagerungsturm brennt!');}
-  else if(g==='ramme'){WA.ram=false;WA.ramAsche=spielzeit+14;if(WA.ramM&&WA.ramM.visible)fpBrennt(WA.ramM.position.x,WA.ramM.position.z,2.2,14);hinweis(ich?'Der Rammbock brennt! Jetzt bleiben nur die Äxte.':'Der feindliche Rammbock brennt!');}
+  else if(g==='ramme'){WA.ram=false;WA.ramAsche=spielzeit+14;hinweis(ich?'Der Rammbock brennt! Jetzt bleiben nur die Äxte.':'Der feindliche Rammbock brennt!');}
   else{v.wT=0;hinweis(ich?'Die Leitern brennen, neue müssen her!':'Die feindlichen Leitern brennen!');}
-  v.morale-=6;zaehler.geraetBrand=(zaehler.geraetBrand||0)+1;fpBrennt(v.cx,v.cz,g==='turm'?4:1,g==='leiter'?8:14);
+  v.morale-=6;zaehler.geraetBrand=(zaehler.geraetBrand||0)+1;
+  const R=g==='ramme'&&WA.ramM&&WA.ramM.visible?WA.ramM.position:null;fpBrennt(R?R.x:v.cx,R?R.z:v.cz,R?3.6:g==='turm'?4:1,g==='leiter'?8:14,R?null:v);   // Rammbock: Flammen über dem Dach des Wracks
 }
 function fpAufprall(tx,tz,side,u0){
   const W=FEUERPFEIL,R=W.radius,N=new Map();
