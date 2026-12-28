@@ -1,0 +1,5 @@
+ABBRUCH browser.newContext: viewport.width: expected integer, got float NaN
+    at async b.newContext (/home/runner/work/Imperium/Imperium/dev/tests/cloud.js:10:41)
+    at async oeffne (/home/runner/work/Imperium/Imperium/dev/tests/iphone_seiten.js:4:45)
+    at async /home/runner/work/Imperium/Imperium/dev/tests/iphone_t.js:34:37
+ENDE 1 nach 6 s
