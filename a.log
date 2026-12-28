@@ -1,0 +1,8 @@
+ZAHL or laden 11670 {"aufrufe":375,"dreiecke":1291236,"geo":61.4,"tex":281.5,"rb":32.9,"gesamt":375.8,"hz":22,"wehr":419,"hart":0,"umland":{"karren":5,"ruine":5,"feld":4,"garten":3,"lehmhaus":13,"gehoeft":5,"palmgarten":9,"obstgarten":4,"friedhof":2,"ofen":2,"brunnen":1}}
+ZAHL nzg laden 7119 {"aufrufe":321,"dreiecke":1174228,"geo":27.1,"tex":253,"rb":32.9,"gesamt":313,"hart":0,"umland":{"karren":6,"ruine":3,"feld":12,"scheune":8,"garten":3,"haus":8,"landhaus":3,"muehle":3,"obst":4,"heu":5}}
+ZAHL nz laden 6891 {"aufrufe":323,"dreiecke":1051978,"geo":22,"tex":252.7,"rb":32.9,"gesamt":307.6,"hart":0,"umland":{"karren":6,"ruine":3,"feld":8,"scheune":3,"wirtshaus":2,"haus":9,"garten":5,"landhaus":2,"muehle":2,"obst":2,"heu":3}}
+ABBRUCH page.evaluate: TypeError: Cannot read properties of null (reading 'pos')
+    at eval (eval at evaluate (:290:30), <anonymous>:1:57)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+ENDE 1 nach 143 s
