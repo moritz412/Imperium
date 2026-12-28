@@ -1,0 +1,39 @@
+FOTO 01 Erzfeind
+FOTO 02 Eroberung
+FOTO 03 Ordnung +#,#, dauerhaft
+FOTO 04 Mann, dazu ein Ausfall der Garnison
+FOTO 05 gefallen von #
+FOTO 06 Folge deiner Tat
+FOTO 07 Eine Gesandtschaft
+FOTO 08 Ereignis
+FOTO 09 Herrscherhaus
+FOTO 10 Historisches Ereignis
+FOTO 11 Reate und Roma: je # Mann mehr Garnison, sofort. Palisaden und Wachtürme machen die Orte bei Überfällen um ein Viertel stärker · # Gold · Zu wenig Gold
+FOTO 12 Kimbern und Teutonen
+FOTO 13 Heer
+FOTO 14 Folge deiner Entscheidung
+FOTO 15 Krise der Epoche, Ausbruch
+FOTO 16 Krise der Epoche, Nachspiel
+FOTO 17 Krise der Epoche
+FOTO 18 Bitte aus Keltiberer
+FOTO 19 Es drohen wandernde Völker, Föderaten und Invasionen.
+FOTO 20 Belagerungen #, Abwehren #
+FOTO 21 Epochenwechsel · Entscheidung
+FOTO 22 Epochenwechsel · Reform
+FOTO 23 Der Sturm der Hunnen
+FOTO 24 Geschichte · Deine Geschichte beginnt🔊 Vorlesen automatisch
+FOTO 25 Reate, Roma und Capua: je # Mann mehr Garnison, sofort. Palisaden und Wachtürme machen die Orte bei Überfällen um ein Viertel stärker · # Gold
+FOTO 26 Ist vorbereitet.
+FOTO 27 Völkerwanderung · Wanderzug
+REICH rom WELT 0 Runden 50 Fenster je Runde 1.44 höchstens 9 Runden ohne 11 Wörter im Mittel 63
+VERLAUF 1 2 1 3 2 2 2 0 1 3 3 0 1 2 3 0 2 1 1 1 2 1 0 1 0 1 0 1 2 1 2 0 2 0 1 2 1 0 1 9 3 2 0 2 2 0 1 1 1 2
+ARTEN Ereignis 13 | Eine Gesandtschaft 11 | Erzfeind 6 | Eroberung 4 | Herrscherhaus 4 | Folge deiner Entscheidung 4 | Ordnung +#,#, dauerhaft 2 | Historisches Ereignis 2 | Reate und Roma: je # Mann mehr Garnison, 2 | Kimbern und Teutonen 2 | Krise der Epoche, Ausbruch 2 | Krise der Epoche, Nachspiel 2 | Krise der Epoche 2 | Der Sturm der Hunnen 2 | Ist vorbereitet. 2 | Mann, dazu ein Ausfall der Garnison 1 | gefallen von # 1 | Folge deiner Tat 1 | Heer 1 | Bitte aus Keltiberer 1 | Es drohen wandernde Völker, Föderaten un 1 | Belagerungen #, Abwehren # 1 | Epochenwechsel · Entscheidung 1 | Epochenwechsel · Reform 1 | Geschichte · Deine Geschichte beginnt🔊  1
+RUNDE 4 Ein Entsatzheer greift deine Belagerer an > Niederlage bei Asculum > Caralis ist gefallen
+RUNDE 10 Olympische Spiele > Der Keltensturm > Der Keltensturm
+RUNDE 11 Kimbern und Teutonen > Ein Heer bekommt einen Namen > Capua ist gefallen
+RUNDE 15 Karthago > Eine Liste mit Namen > Eine Gesandtschaft
+RUNDE 40 Die Zeit der Gesetzgeber > Die Grenzen brennen > Eine Reform für Rom > Was soll diese Zeit bringen? > Der Sturm der Hunnen > Vom Stadtstaat zur Herrin Italiens > Die Völker am Grenzfluss > Die Völker am Grenzfluss > Die Völker am Grenzfluss
+RUNDE 41 Oben und unten am Wasser > Eine Gesandtschaft > Eine Gesandtschaft
+SPITZE 40 [["Die Zeit der Gesetzgeber","Belagerungen 0, Abwehren 0",60],["Die Grenzen brennen","Epochenwechsel · Entscheidung",87],["Eine Reform für Rom","Epochenwechsel · Reform",49],["Was soll diese Zeit bringen?","Ordnung +0,3, dauerhaft",87],["Der Sturm der Hunnen","",44],["Vom Stadtstaat zur Herrin Italiens","Geschichte · Deine Geschichte beginnt🔊 ",139],["Die Völker am Grenzfluss","Reate, Roma und Capua: je 6 Mann mehr Ga",150],["Die Völker am Grenzfluss","Ist vorbereitet.",122],["Die Völker am Grenzfluss","Ist vorbereitet.",72]]
+FEHLER []
+ENDE 0 nach 588 s
