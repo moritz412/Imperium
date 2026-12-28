@@ -709,3 +709,7 @@ Tests: kz_t 6/6, smoke, welt_t 7/7, wesen_t 21/21, leiste_t 13/13, tisch_t 12/12
 - Sonnenkarte: Fernschatten für das ganze Feld (2 MB), ferne Bäume werfen jetzt Schatten. Dreiecke in der Totale etwa 28 bis 35 % weniger im Hauptbild, 14 bis 21 % weniger im Schattendurchlauf (Cloud).
 - Figuren: neue Todesbewegungen, Pike, Schildhaltung, Nachgeben bei Treffern (im Bild nicht geprüft). Offen: Sarissa-Handabstand, Ruhehaltungen, Lanze kippt im Ansturm.
 - Tests: smoke 4/4, welt 7/7, krise 48/48, eschlacht_integ ohne Fehler, front 7/7, orte 20/20, sturm 7/7, burg 19/19, frei_gross 10/10, leiste 13/13, bote 7/7; anim_t 7/7 nur im Zweig. Echtes iPad nicht getestet.
+
+## v463 (28.12.) Ambitionen und Epochenwertung
+- 20 Ambitionen (`AMBI_AN`), je Epoche eine aus drei, Titel mit kleinem Bonus, Wertungsblatt an der Wende. Nicht im Mehrspieler, nicht in Geschichten. Messung und Schwierigkeit nur grob (KI-geführt): 29 % der passenden Ziele von selbst erreicht.
+- Tests: ambi 24/24, kapitel 9/9, kampagnen 213/213, epochen 30/30, kz 6/6, bote 7/7, leiste 13/13, welt 7/7, smoke 4/4. Echtes iPad nicht getestet.
