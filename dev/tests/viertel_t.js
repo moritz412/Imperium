@@ -13,7 +13,7 @@ await p.evaluate(()=>document.querySelector('[data-vt=\"wasser\"]').click());awa
 // ---- Viertel 2 (Markt, Handwerk, Heer, Geist; Schalter VQ_SCHALTER, Regeln in dev/docs/regeln_viertel.md) ----
 await p.evaluate(()=>closeModal());
 const q=await p.evaluate(()=>{const o={},pi=__pi,P=S.prov[pi],F=S.fac.rom,reg=PROV_DEF[pi].reg,run=k=>{for(let i=0;i<k;i++)vtRunde();},nah=(a,b,d)=>Math.abs(a-b)<=(d||.11);o.std=__vqStd;o.aus=viertelStand(pi).an;
- P.vo=null;P.vb=null;F.gold=20000;F.store=F.store||{};F.vqH=null;const tx=o.tax0=income('rom').tax;VQ_SCHALTER=true;o.an=vqAn()&&viertelStand(pi).an;S.scen={id:'x'};o.scen=vqAn();S.scen=null;const pl=S.player;S.player='karthago';o.fremd=vqAn();S.player=pl;
+ P.vo=null;P.vb=null;F.gold=20000;F.store=F.store||{};F.vqH=null;const tx=o.tax0=income('rom').tax;VQ_SCHALTER=true;o.an=vqAn()&&viertelStand(pi).an;S.scen={id:'x'};o.scen=vqAn();S.scen=null;const pl=S.player;S.player='karthago';o.fremd=vqAn();VQ_ALLE=false;o.nurRom=!vqAn();VQ_ALLE=true;S.player=pl;
  // Stufen je Ortsgröße
  const b0=Object.assign({},P.b);P.b.market=1;P.b.barracks=1;P.b.temple=1;P.lvl=2;let T=viertelStand(pi);o.cap2=T.max;o.st2=T.stufen;o.voll=vqSchritt(pi,'heer','fuss').why||'';P.lvl=1;o.cap1=viertelStand(pi).max;P.lvl=5;o.cap5=viertelStand(pi).max;P.lvl=4;o.haupt=viertelStand(pi).haupt;
  // Vorschau und Bau: Markt II in Richtung Fernhandel
@@ -40,7 +40,7 @@ const q=await p.evaluate(()=>{const o={},pi=__pi,P=S.prov[pi],F=S.fac.rom,reg=PR
   // Verlust der Hauptstadt: Frist ohne Markt, dann neue Hauptstadt
   S.prov[z].owner=alt[A.indexOf(z)];PRV++;vqRunde();o.verl=[vqHaupt(R2),F.vqH[R2]&&F.vqH[R2].w-S.turn];S.turn+=VQ_NEU;vqRunde();o.verlNeu=vqHaupt(R2)===h0;S.turn=t0;A.forEach((i,k)=>{S.prov[i].owner=alt[k];S.prov[i].vo=null;});PRV++;delete F.vqH[R2];}
  if(gel!=null){Pj.owner=gel;PRV++;}Pj.vo=null;S.land=lg;P.vo={markt:{w:'fern',s:2,e:ep()},heer:{w:'fuss',s:1,e:ep()},geist:{w:'glaube',s:2,e:ep(),m:3}};F.store.schreib=0;P.vb=null;UI.sel=null;selProv(pi);refresh();return o;});console.log(JSON.stringify(q));
-t(q.std===true&&!q.aus,'Schalter steht auf AN; ausgeschaltet keine neuen Viertel');t(q.an&&!q.scen&&!q.fremd,'AN: nur Rom im freien Spiel');t(q.cap1===1&&q.cap2===3&&q.cap5===9&&q.st2===3&&/Erst als/.test(q.voll),'Stufen je Ortsgröße 1/3/5/7/9',q.voll);
+t(q.std===true&&!q.aus,'Schalter steht auf AN; ausgeschaltet keine neuen Viertel');t(q.an&&!q.scen&&q.fremd&&q.nurRom,'AN: jedes geführte Volk im freien Spiel; VQ_ALLE aus: nur Rom');t(q.cap1===1&&q.cap2===3&&q.cap5===9&&q.st2===3&&/Erst als/.test(q.voll),'Stufen je Ortsgröße 1/3/5/7/9',q.voll);
 t(/Richtung/.test(q.ohne)&&q.vor.ok&&q.vor.st===2&&q.vor.ri==='fern'&&q.vor.k>0&&q.vor.r>0&&q.vor.b&&q.vor.g&&q.vor.l&&q.vor.typ,'Vorschau: braucht, bringt, belastet',q.vor.txt.join(' | '));t(q.nach[0]&&q.nach[1]===1&&q.nach[2],'Gesperrt, aber unvollständig: Nachholen auf gleicher Stufe',q.nach[3]);t(q.start&&!q.doppelt&&q.bau&&q.markt&&q.markt.s===2&&q.markt.w==='fern'&&q.geb[0]>=2,'Markt II Fernhandel wird gebaut',JSON.stringify(q.geb));
 t(q.m1[0]===1&&q.m1[1]===1&&q.m1[2]&&q.m3[0]===3&&q.m3[1]===.5&&q.w3<q.w0&&q.fehlt.includes('Schreibstoff')&&q.m0[0]===0&&q.m0[1]===1,'Mangel: Warnung nach einer, halbe Wirkung nach drei Runden',q.w0+' -> '+q.w3);
 t(q.um[0]===1&&q.um[1]>=3&&q.um[2]===2&&q.umS&&q.umK===0&&q.umMitte>=1&&q.umE&&q.umE[0]==='glaube'&&q.umE[1]===2&&q.umE[2]===1,'Umwidmen: drei Runden ohne Wirkung',JSON.stringify(q.um));t(!!q.stt&&!!q.bn&&!!q.rolle,'Stadttruppe, Beiname, Rolle',q.stt+' · '+q.bn+' · '+q.rolle);

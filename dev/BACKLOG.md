@@ -52,7 +52,7 @@
 ## Ideen (nicht freigegeben)
 - **Schlachten im Hauptmenü ausbauen**: Freie Schlacht gibt es schon. Dazu könnten kommen: berühmte Schlachten, eine Belagerungsreihe, Aufgaben mit Medaillen, gespeicherte eigene Aufstellungen.
 - Geführter Einstieg: Kurzer erster Weg durch das Spiel. Noch nicht freigegeben.
-- Verhandlungstisch für die Diplomatie: Beide Seiten legen etwas hin, eine Waage zeigt die Stimmung.
+
 - Seegebiete statt Einzelfahrten: Wer ein Meer beherrscht, kassiert Handel und sperrt Überfahrten.
 - Flüsse als Straßen und Grenzen: Schiffbare Flüsse beschleunigen Handel und Nachschub.
 - Spätspiel: Ambitionen, Epochenwertung, Reichsteilung: Drittes Paket des Spätspiels.
@@ -60,7 +60,7 @@
 - Besondere Orte: Flut, abziehendes Lager, Vorhof als Falle: Ideen aus der Recherche zu Südostasien, der Steppe und China.
 
 ## Zuletzt erledigt
-- **v470 (erledigt):** Kornfelder, Häuser je Kultur, Höhenburg in der Kampagne
+- **v470 (erledigt):** Neuzeit-Häuser, Kornfelder, Kulturen, Höhenburg, Stände
 - **v469 (erledigt):** Brücken als Engstelle, Leibwachen schwächer
 - **v468 (erledigt):** Abschaltbare Hinweise, Einzelheiten auf dem Handy, Leinenpanzer
 - **v467 (erledigt):** Schlachtstädte und Umland je Kultur, Ruhehaltungen, Sarissa, Reiter

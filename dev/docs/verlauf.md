@@ -749,3 +749,11 @@ Tests: kz_t 6/6, smoke, welt_t 7/7, wesen_t 21/21, leiste_t 13/13, tisch_t 12/12
 - Leibwachen treffen im Feld mit 65 % (`L_GEN`), Zahlen in `simulation_stand.md`. Im Sturm unverändert.
 - `see_mess.js`: erste Messung der Seeschlachten. Rom gegen Karthago und Byzanz gegen die Rus 10 von 10 für die Spielerseite, spätere Epochen ausgeglichen. Abstimmung folgt.
 - Tests: bruecke 7/7, bruecke_spiel 11/11, smoke 4/4, welt 7/7, front 7/7, sturm 7/7, sicht 18/18, tipps 28/28, schlacht_ui2 20/20. Der alte `schlacht_fluss_t.js` läuft in der Cloud nicht zu Ende (rechnet Bild für Bild), Ergebnis: nicht getestet. Echtes iPad nicht getestet.
+
+## v470 (28.12.) Neuzeit-Häuser, Kornfelder, Kulturen, Höhenburg in der Kampagne, Stände
+- Schlacht: Häuser der Neuzeit aus Bauteilen (Bürgerhaus, Reihenhaus, Speicher, Wirtshaus, Palais, Kirche), Stadtboden mit Rinne, Wagenspuren, Schmutz. Dreiecke +4,4 bis +6,5 %, Großstadt +9,3 %, Grafikspeicher +8 bis +9,9 MB (Cloud).
+- Kornfelder 0,8 bis 1,1 m hoch, im Kampf niedergetreten. Korea, Nord- und Südchina, Kelten, Germanen, Slawen mit eigenen Häusern (`gel.kultur/breite/laenge`).
+- Kampagne: Sturm auf eine zur Burg ausgebaute Siedlung im Hochmittelalter Europas wird zum Kampf um die Höhenburg (`BURG_KAMPAGNE`, `burgGeht`, `burgAus`). Feuer im Bergfried hinterlässt eine beschädigte Burg.
+- Stände (`ZS_SCHALTER`): Mangel warnt zwei Runden, wirkt ab Runde 3, Folgen ab Runde 6. Ordnung im Mittel unverändert (9,5; mit Krieg 6,6 → 6,5). Viertel für alle Völker (`VQ_ALLE`); KI-Viertel aus (`VQ_KI`, Gold der KI am Ende +20 %).
+- Seeschlacht: nach zwölf Minuten lassen die Kräfte nach, keine endlose Jagd mehr. **Nicht gelöst:** In den Epochen 1 und 2 gewinnt weiter fast immer die Spielerseite (KI gegen KI 19 von 20), Entern, Brücke, Feuer und Flucht waren nicht die Ursache.
+- Tests: smoke 4/4, welt 7/7, burg_kampagne 7/7, orte 20/20, sturm 7/7, staende 24/24, viertel 32/32, wende 27/27, nb 11/11, front 7/7, sicht 18/18, bruecke_spiel 11/11. Echtes iPad nicht getestet.
