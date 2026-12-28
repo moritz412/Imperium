@@ -735,3 +735,11 @@ Tests: kz_t 6/6, smoke, welt_t 7/7, wesen_t 21/21, leiste_t 13/13, tisch_t 12/12
 - Umland für alle Kulturen, eigener Häusermix für Byzanz, Orient und Süden (`stadtbild_kulturen.md`). Dreiecke höchstens +10 % (Orient-Sturm 1,17 → 1,29 Mio.), Grafikspeicher etwa +1 % (Cloud). Schwach: Getreidefelder flach, Umland stellenweise dünn, Korea wie China.
 - Figuren: vier Ruhehaltungen, Sarissen gestaffelt, Lanzen ruhig, Tote auf Wehrgang und Leiter. Offen: dunkle Löcher im Leinenpanzer der Phalanx in der Nahsicht (in Arbeit).
 - Tests: smoke 4/4, welt 7/7, front 7/7, orte 20/20, sturm 7/7, burg 19/19, festung 14/14, frei_gross 10/10, eschlacht_integ 24/24, sicht 18/18, reihe 27/27 und 18/18, nb 11/11. Echtes iPad nicht getestet.
+
+## v468 (28.12.) Hinweise statt Einführung, Handy, Leinenpanzer
+- Kurze Hinweise beim ersten Mal (28 Kampagne, 8 Schlacht), abschaltbar unter Einstellungen > Oberfläche. Die alte Einführung in sieben Schritten ist entfernt.
+- Handy: zweites Antippen der gewählten Truppenkarte zeigt die Einzelheiten. Leinenpanzer ohne Löcher (`unterkleid.py`), Rest: kleine dunkle Sichel am Armloch.
+- Nagashino leichter (Takeda 0,85): Spielerseite unter KI-Führung 2/5 → 9/10 Siege.
+- Tests: smoke 4/4, welt 7/7, bote 7/7, tipps 28/28, front 7/7, sturm 7/7, schlacht_ui 20/20, integ 24/24, hinfo 1/1, wende 27/27, zwei Dauerläufe (150 und 100 Runden) ohne Auffälligkeiten.
+- Zwei Tests waren zu empfindlich und sind umgebaut: `leiste_t` wartet auf den Handy-Rahmen (danach 4 × 13/13); `sicht_t` mittelt den Kessel über sechs Zufallsstarts. Beleg, dass sich die Enge nicht geändert hat: `kessel_mess.js` liefert für v467 und v468 bei 13 von 14 Startwerten dieselben Zahlen (0,03–0,23 je nach Verlauf).
+- Echtes iPad und iPhone nicht getestet.
