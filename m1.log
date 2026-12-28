@@ -1,0 +1,38 @@
+LAUF gaugamela {"sieg":true,"eig":56,"feind":85,"med":1,"t":375,"ph":"ende"}
+LAUF gaugamela {"sieg":true,"eig":17,"feind":29,"med":3,"t":216,"ph":"ende"}
+LAUF gaugamela {"sieg":true,"eig":21,"feind":33,"med":3,"t":187,"ph":"ende"}
+LAUF gaugamela {"sieg":true,"eig":25,"feind":31,"med":2,"t":242,"ph":"ende"}
+LAUF gaugamela {"sieg":true,"eig":32,"feind":54,"med":2,"t":308,"ph":"ende"}
+LAUF gaugamela {"sieg":true,"eig":23,"feind":74,"med":3,"t":305,"ph":"ende"}
+MESS gaugamela feld Siege 6/6 eigene 56/17/21/25/32/23 feind 85/29/33/31/54/74 s 375/216/187/242/308/305
+LAUF cannae {"sieg":true,"eig":17,"feind":52,"med":3,"t":368,"ph":"ende"}
+LAUF cannae {"sieg":true,"eig":19,"feind":49,"med":3,"t":256,"ph":"ende"}
+LAUF cannae {"sieg":true,"eig":44,"feind":59,"med":2,"t":612,"ph":"ende"}
+LAUF cannae {"sieg":false,"eig":0,"feind":36,"med":0,"t":386,"ph":"ende"}
+LAUF cannae {"sieg":true,"eig":34,"feind":79,"med":2,"t":335,"ph":"ende"}
+LAUF cannae {"sieg":true,"eig":22,"feind":58,"med":3,"t":337,"ph":"ende"}
+MESS cannae feld Siege 5/6 eigene 17/19/44/0/34/22 feind 52/49/59/36/79/58 s 368/256/612/386/335/337
+LAUF talas {"sieg":true,"eig":20,"feind":46,"med":3,"t":163,"ph":"ende"}
+LAUF talas {"sieg":false,"eig":0,"feind":51,"med":0,"t":375,"ph":"ende"}
+LAUF talas {"sieg":true,"eig":40,"feind":63,"med":2,"t":405,"ph":"ende"}
+LAUF talas {"sieg":true,"eig":52,"feind":78,"med":1,"t":537,"ph":"ende"}
+LAUF talas {"sieg":true,"eig":50,"feind":59,"med":1,"t":447,"ph":"ende"}
+LAUF talas {"sieg":true,"eig":45,"feind":49,"med":1,"t":297,"ph":"ende"}
+MESS talas feld Siege 5/6 eigene 20/0/40/52/50/45 feind 46/51/63/78/59/49 s 163/375/405/537/447/297
+LAUF hastings {"sieg":true,"eig":6,"feind":20,"med":3,"t":148,"ph":"ende"}
+LAUF hastings {"sieg":true,"eig":9,"feind":23,"med":3,"t":171,"ph":"ende"}
+LAUF hastings {"sieg":true,"eig":9,"feind":30,"med":3,"t":208,"ph":"ende"}
+LAUF hastings {"sieg":true,"eig":9,"feind":33,"med":3,"t":184,"ph":"ende"}
+LAUF hastings {"sieg":true,"eig":6,"feind":36,"med":3,"t":147,"ph":"ende"}
+LAUF hastings {"sieg":true,"eig":24,"feind":38,"med":3,"t":363,"ph":"ende"}
+MESS hastings feld Siege 6/6 eigene 6/9/9/9/6/24 feind 20/23/30/33/36/38 s 148/171/208/184/147/363
+LAUF panipat {"sieg":true,"eig":23,"feind":52,"med":3,"t":126,"ph":"ende"}
+LAUF panipat {"sieg":true,"eig":16,"feind":57,"med":3,"t":199,"ph":"ende"}
+LAUF panipat {"sieg":true,"eig":33,"feind":42,"med":2,"t":143,"ph":"ende"}
+LAUF panipat {"sieg":true,"eig":15,"feind":37,"med":3,"t":98,"ph":"ende"}
+LAUF panipat {"sieg":true,"eig":13,"feind":62,"med":3,"t":139,"ph":"ende"}
+LAUF panipat {"sieg":true,"eig":28,"feind":56,"med":2,"t":232,"ph":"ende"}
+MESS panipat feld Siege 6/6 eigene 23/16/33/15/13/28 feind 52/57/42/37/62/56 s 126/199/143/98/139/232
+PASS keine Seitenfehler  []
+REIHE 1/1
+ENDE 0 nach 1203 s
