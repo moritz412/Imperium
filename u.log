@@ -1,0 +1,65 @@
+PASS Aufstellung: drei Gesten
+PASS Verstärkung in derselben Kartenreihe  1
+PASS Karte getippt: erste Geste erledigt
+PASS Feld getippt: zweite Geste erledigt
+PASS × blendet die Hilfe aus
+PASS Nach dem Beginn flache Zeile ohne Namen, Tippziel ≥ 44  {"zu":true,"h":28,"ziel":44,"namen":false}
+PASS Frühere Kartenfläche gehört dem Feld
+PASS Tipp trifft das Feld: frühere Karte  {"tipp":[359,131.4375],"hat":true,"q":[358.9942145894149,131.41810296559123],"z":[-119.47495230407063,-78.68687327395818]}
+PASS Tipp trifft das Feld: Hinweiszeile  {"tipp":[597,118],"hat":true,"q":[596.9999999999995,117.98764924450722],"z":[-150,-76.5353226767504]}
+PASS Tipp trifft das Feld: ausgeblendete Hilfe  {"tipp":[50,420],"hat":true,"q":[49.98442167050105,419.98549273157744],"z":[-90.82406851210357,-120.7834593348702]}
+PASS Antippen klappt auf, Namen da
+PASS Pfeil klappt ein
+PASS Tipp aufs Feld klappt ein
+PASS Wappen frei iPad 0.6/170  {"wappen":13,"unter":0,"kreuz":0}
+PASS Wappen frei iPad 0.3/120  {"wappen":12,"unter":0,"kreuz":0}
+PASS Wappen frei iPhone 0.6/170  {"wappen":14,"unter":0,"kreuz":0}
+PASS Wappen frei iPhone 0.3/120  {"wappen":14,"unter":0,"kreuz":0}
+PASS Gedränge entzerrt  {"wappen":14,"unter":0,"kreuz":0,"zusammengefasst":[]}
+PASS Antwort auf Tipp erscheint sofort in der einen Hinweiszeile  [1,"Befehle im Laufschritt. Laufen macht müde."]
+PASS keine Fehler  []
+20/20
+PASS Temposchalter: 1 → 2 → 4 → ½ → 1  [[2,"2×"],[4,"4×"],[0.5,"½×"],[1,""]]
+PASS Pause: Marschziel vorgemerkt und auf der Karte angezeigt  {"d":true,"z":"Marsch"}
+PASS Pause: Drehen vorgemerkt  -1.326761808668261
+PASS Pause: Angriff vorgemerkt  [6,"Angriff"]
+PASS Pause: Fähigkeit schaltet  "keil"
+PASS Pause: Linie ziehen merkt die Front vor  {"d":true,"f":-0.01191107263800484}
+PASS Pause: nichts bewegt sich
+PASS Gruppenknopf nur bei Auswahl ab zwei
+PASS Zwei gewählt: „Gruppe“  {"da":true,"t":"Gruppe"}
+PASS Verbunden: Knopf heißt „Trennen“, Zeichen an beiden Karten  {"da":true,"t":"Trennen"}
+PASS Andere Karte: nur diese
+PASS Tipp auf die Karte wählt nur diese Einheit  [0]
+PASS Danach wieder die einzelne Einheit
+PASS Tipp auf das Zeichen wählt die Gruppe
+PASS Aufstellung: Ziehen an der gewählten Gruppe versetzt sie mit gleichen Abständen  {"q":{"q":[651.0102938111812,382.7249483392245],"v":[24,0],"s":[-10,-50]},"q2":{"v":[24,0],"s":[-21.350324908644787,-52.62344682828832]}}
+PASS Marsch in Ordnung: Abstände bleiben unterwegs und am Ziel  {"weg":[[[-30,-35,0,"steht",20,0,0,-30,-36],[0,-35,0,"steht",40,0,0.23,0,-36],[30,-35,0,"steht",40,0,0,30,-36]],[[-30,-35,0,"steht",20,0,0,-30,-36],[0,-35,0,"steht",40,0,0.23,0,-36],[30,-35,0,"steht",40,0,0,30,-36]],[[-30,-35,0,"steht",20,0,0,-30,-36],[0,-35,0,"steht",40,0,0.23,0,-36],[30,-35,0,"steht",34,0,0,30,-36]],[[-30,-35,0,"steht",20,0,0,-30,-36],[0,-35,0,"steht",40,0,0.23,0,-36],[30,-35,0,"flieht",32,2.88,-3,9,-77]],[[-30,-35,0,"steht",20,0,0,-30,-36],[0,-35,0,"steht",40,0,0.23,0,-36],[30,-35,0,"flieht",31,2.88,-2.5,-15,-122]],[[-30,-35,0,"steht",20,0,0,-30,-36],[0,-35,0,"steht",40,0,0.23,0,-36],[30,-35,0,"flieht",13,2.88,-2.38,-67,-138]]],"v0":[[-30,0],[30,0]],"mitte":[[-30,0.3],[30,-0.4]],"am":[[-30,0],[30,0]],"sp":[1.04,1.04,1.03],"walk":[1.6,1.08,1.04],"da":[false,false,false],"z":-35.54949452416771}
+PASS Alle im Schritt der Langsamsten  [1.04,1.04,1.03]
+PASS Angriff: die Gruppe verteilt sich der Reihe nach auf die Gegner gegenüber  {"z":[6,7,8],"x":[-22,0,22],"ex":[6,7,8],"fl":"flieht","w":2}
+PASS Fliehende zählen nicht zur Gruppe  {"z":[6,7,8],"x":[-22,0,22],"ex":[6,7,8],"fl":"flieht","w":2}
+PASS Höchstens vier Gruppen  {"geladen":true,"n":[true,true,true,true,false],"g":[0,1,2,3],"len":11}
+PASS karthago: 5 bis 7 Ordnungen, nichts überlappt, alles auf der eigenen Seite  {"treffen":[0,0,0],"linie":[0,0,0],"fluegel":[0,0,0],"mond":[0,0,0],"schuetzen":[0,0,0]}
+PASS makedonien: 5 bis 7 Ordnungen, nichts überlappt, alles auf der eigenen Seite  {"treffen":[0,0,0],"linie":[0,0,0],"fluegel":[0,0,0],"mond":[0,0,0],"schuetzen":[0,0,0]}
+PASS kelten: 5 bis 7 Ordnungen, nichts überlappt, alles auf der eigenen Seite  {"treffen":[0,0,0],"linie":[0,0,0],"fluegel":[0,0,0],"mond":[0,0,0],"schuetzen":[0,0,0]}
+PASS kreuzzug: 5 bis 7 Ordnungen, nichts überlappt, alles auf der eigenen Seite  {"treffen":[0,0,0],"linie":[0,0,0],"mond":[0,0,0],"schuetzen":[0,0,0],"haufen":[0,0,0],"wall":[0,0,0]}
+PASS neuzeit: 5 bis 7 Ordnungen, nichts überlappt, alles auf der eigenen Seite  {"linie":[0,0,0],"batterie":[0,0,0],"schuetzen":[0,0,0],"haufen":[0,0,0],"mond":[0,0,0],"fluegel":[0,0,0]}
+PASS napoleon: 5 bis 7 Ordnungen, nichts überlappt, alles auf der eigenen Seite  {"linie":[0,0,0],"batterie":[0,0,0],"schuetzen":[0,0,0],"mond":[0,0,0],"fluegel":[0,0,0]}
+PASS Fluss: Ordnungen weichen Wasser und Hindernissen aus  {"wall":[0,0,0,0],"haufen":[0,0,0,0],"linie":[0,0,0,0],"schuetzen":[0,0,0,0],"fluegel":[0,0,0,0],"mond":[0,0,0,0],"treffen":[0,0,0,0]}
+PASS Hügel und Wald: Ordnungen weichen Wasser und Hindernissen aus  {"wall":[0,0,0,0],"haufen":[0,0,0,0],"linie":[0,0,0,0],"schuetzen":[0,0,0,0],"fluegel":[0,0,0,0],"mond":[0,0,0,0],"treffen":[0,0,0,0]}
+PASS Gebirge: Ordnungen weichen Wasser und Hindernissen aus  {"wall":[0,0,0,0],"haufen":[0,0,0,0],"linie":[0,0,0,0],"schuetzen":[0,0,0,0],"fluegel":[0,0,0,0],"mond":[0,0,0,0],"treffen":[0,0,0,0]}
+PASS Eigene Ordnung: speichern und wieder stellen (nach Rollen)  {"s":true,"l":true,"d":0.006599708206898924,"e":36.15093359790311,"roh":[{"r":"schwert","x":-7.9,"z":-5.2,"br":10},{"r":"speer","x":-23.7,"z":13,"br":10}]}
+PASS Eigene Ordnung passt auf ein anderes Heer  {"n":9,"kreuz":[],"rand":0,"nass":0,"vorn":0}
+PASS Eigene Ordnung löschen
+PASS Ohne Speicher kein Absturz
+PASS Ein Tipp stellt alle auf  {"o":"linie","d":93.6558060132953,"on":true}
+PASS Nach Beginn keine Ordnungsleiste
+PASS Sturm: keine Schlachtordnung angeboten
+PASS Hinterhalt: keine Schlachtordnung angeboten
+PASS ipad: Leiste und Knöpfe überdecken sich nicht, Täfelchen ≥ 44 px  {"u":[],"karten":false,"klein":88,"O":[205.5,530,974.5,636]}
+PASS ipad: volle Knopfspalte passt  {"u":[],"P":[["bAlle",16,92],["bLauf",99,190],["bHalt",197,288],["bForm",295,386],["bRicht",392,469],["bPause",16,92],["bTempo",99,175],["bBlick",182,258]]}
+PASS handy: Leiste und Knöpfe überdecken sich nicht, Täfelchen ≥ 44 px  {"u":[],"karten":false,"klein":72,"O":[111.5,206.625,732.5,292]}
+PASS handy: volle Knopfspalte passt  {"u":[],"P":[["bAlle",6,53],["bLauf",55,103],["bHalt",105,153],["bForm",155,203],["bRicht",205,252],["bPause",6,53],["bTempo",55,102],["bBlick",104,152]]}
+PASS keine Fehler  []
+42/42
+ENDE 0 nach 365 s
