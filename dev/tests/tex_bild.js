@@ -25,7 +25,7 @@ if(WAS==='besuch'){await p.goto(`http://localhost:${PORT}/dev/proto/schlacht_spi
   await stelle(st.cx+3,st.cz+st.PR*.7,Math.PI);await bild(G+'_forum');
   for(const[n,k,q2,d]of[['gasse',2,22,.45],['gasse2',3,34,.45],['nah',2,22,1.6],['strasse',1,30,0]]){const a=st.stra[k],q=st.PR+q2;await stelle(st.cx+Math.sin(a)*q,st.cz-Math.cos(a)*q,-a+d);await bild(G+'_'+n);}
   for(const h of[.35,.62]){await p.evaluate(h=>{const s=STADTBESUCH.stand;STADTBESUCH.setze({x:s.cx,z:s.cz,yaw:Math.PI*.82,h});},h);await bild(G+'_luft'+Math.round(h*100));}}
-else{await p.goto(`http://localhost:${PORT}/dev/proto/schlacht_spiel.html?g=${G==='hoch'?'hoch':'niedrig'}&gel=plain&klima=gemaessigt&mauer=2,2,stein,0,sturm&ring=4&orte=1&saat=5${F}`);
+else{await p.goto(`http://localhost:${PORT}/dev/proto/schlacht_spiel.html?g=${G==='hoch'?'hoch':'niedrig'}&gel=plain&klima=gemaessigt&mauer=2,0,stein,0,sturm&ring=4&orte=1&saat=5${F}`);
   await p.waitForFunction(()=>window.SCHLACHT&&SCHLACHT.phase==='aufstellung',null,{polling:1000});console.log('geladen s',(Date.now()-t0)/1000);
   const r=await p.evaluate(()=>SCHLACHT._ri&&{cx:SCHLACHT._ri.cx,cz:SCHLACHT._ri.cz});
   for(const[n,a,el,d,dx,dz]of[['uebersicht',3.14159,.6,170,0,0],['stadt',2.6,.5,70,0,0],['platz',3.6,.3,34,4,6],['dach',2.2,.22,22,-14,10]]){await p.evaluate(([a,el,d,x,z])=>SCHLACHT.kamera(a,el,d,x,z),[a,el,d,r.cx+dx,r.cz+dz]);await p.waitForTimeout(2500);await bild(G+'_sturm_'+n);}}
