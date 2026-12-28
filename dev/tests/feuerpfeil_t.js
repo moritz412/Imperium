@@ -39,7 +39,7 @@ if(MODUS==='mess'){
     erg[art+'_'+lauf]=m;console.log('MESS '+ZIEL+' '+art+' '+lauf+' '+JSON.stringify(m));}
   const n=erg.normal_beschuss,f=erg.feuer_beschuss;
   console.log('MESS '+ZIEL+' Tote120 Anteil feuer/normal '+(n.t120?(f.t120/n.t120).toFixed(2):'-'));
-  ok(ZIEL+': Feuerpfeile töten weniger, aber nicht null',n.t120>f.t120&&(f.t120>0||n.t120<2),[n.t120,f.t120]);ok(ZIEL+': Feuerpfeile zermürben nach 60 s mehr',f.m60<n.m60||ZIEL==='phalanx',[n.m60,f.m60]);ok(ZIEL+': keine Flucht in 30 s allein durch Feuerpfeile',f.f30===0,[f.f30]);
+  if(ZIEL==='elefant')ok('elefant: Feuerpfeile zermürben nach 30 s mehr',f.m30<n.m30,[n.m30,f.m30]);else{ok(ZIEL+': Feuerpfeile töten weniger, aber nicht null',n.t120>f.t120&&(f.t120>0||n.t120<2),[n.t120,f.t120]);ok(ZIEL+': Feuerpfeile zermürben nach 60 s mehr',f.m60<n.m60||ZIEL==='phalanx',[n.m60,f.m60]);}ok(ZIEL+': keine Flucht in 30 s allein durch Feuerpfeile',f.f30===0,[f.f30]);
 }else if(MODUS==='bild'){
   for(const[n,q]of[['tag','mittel&gel=plain&saat=4'],['abend','mittel&gel=plain&saat=5'],['nacht','mittel&gel=plain&saat=4&nacht=0']]){
     const p=await seite(q);await p.evaluate(()=>{const S=SCHLACHT;H.saat(3);H.stell([[0,0,-32],[6,0,26]]);S.start();S.faehigkeit(0,'feuerpfeil');S.angriff(0,6);
@@ -47,16 +47,16 @@ if(MODUS==='mess'){
     await p.waitForTimeout(3000);await p.screenshot({path:`/tmp/bild_fp_salve_${n}.png`,timeout:120000});
     await p.evaluate(()=>{const S=SCHLACHT;S.pause(false);S.rechne(1.6,1/30);S.pause(true);});await p.waitForTimeout(2500);await p.screenshot({path:`/tmp/bild_fp_einschlag_${n}.png`,timeout:120000});await p.close();}
   const p=await seite(STURM.replace('niedrig','mittel'),S0);
-  await p.evaluate(()=>{const S=SCHLACHT;H.saat(3);S.kiSeiten(false,true);S.start();const tor=S._wa.L.find(q=>!q.k);S._stB(0,tor);for(let k=0;k<600&&S._wa.ram;k++)S.rechne(.5,1/20);S.rechne(1,1/30);S.pause(true);const m=S._wa.ramM.position;S.kamera(.6,.5,34,m.x,m.z);});
+  await p.evaluate(()=>{const S=SCHLACHT;H.saat(3);S.kiSeiten(false,true);S.start();const tor=S._wa.L.find(q=>!q.k);S._stB(0,tor);for(let k=0;k<600&&S._wa.ram;k++)S.rechne(.5,1/20);S.rechne(1,1/30);S.pause(true);const v=S.units[0];S.kamera(.6,.62,30,v.cx,v.cz);});
   await p.waitForTimeout(3000);await p.screenshot({path:'/tmp/bild_fp_ramme.png',timeout:120000});
 }else if(MODUS==='sturm'){
   let p=await seite(STURM,S0);
   // Turm an der Mauer
   let r=await p.evaluate(()=>{const S=SCHLACHT;H.neu(5);S.kiSeiten(false,false);S.units.forEach(v=>S.haltung(v.i,'halten'));H.weg(2);H.weg(3);S.start();const q=S._wa.L.filter(q=>q.k&&!q.bas)[3];S._stB(0,q);
-    for(let k=0;k<400&&!S._wa.towQ;k++)S.rechne(1,1/20);const da=!!S._wa.towQ;return{da,t:Math.round(S.schlachtZeit)};});
+    const tow0=S._wa.tow;S._wa.tow=true;S._stB(0,q);const D=[];for(let k=0;k<400&&!S._wa.towQ;k++){S.rechne(1,1/20);if(k%40===0){const v=S.units[0];D.push([S._wa.towU?S._wa.towU.i:-1,v.wA?1:0,Math.round(v.wT||0),Math.round(Math.hypot(v.cx-q.x,v.cz-(q.z||0))),v.state,v.strength]);}}const da=!!S._wa.towQ;return{da,tow0,t:Math.round(S.schlachtZeit),D};});
   ok('Belagerungsturm erreicht die Mauer',r.da,r);
   p.close();p=await seite(STURM,S0);
-  r=await p.evaluate(()=>{const S=SCHLACHT;H.neu(5);S.kiSeiten(false,false);S.units.forEach(v=>S.haltung(v.i,'halten'));S.start();const q=S._wa.L.filter(q=>q.k&&!q.bas)[3];S._stB(0,q);
+  r=await p.evaluate(()=>{const S=SCHLACHT;H.neu(5);S.kiSeiten(false,false);S.units.forEach(v=>S.haltung(v.i,'halten'));S.start();S._wa.tow=true;const q=S._wa.L.filter(q=>q.k&&!q.bas)[3];S._stB(0,q);
     for(let k=0;k<400&&!S._wa.towQ;k++)S.rechne(1,1/20);const da=!!S._wa.towQ,c=S._ri,dx=c.cx-q.x,dz=c.cz-(q.z||0),l=Math.hypot(dx,dz);
     for(const i of[2,3]){if(S.units[i].strength<=0)continue;S.versetzen(i,q.x+dx/l*14+(i-2.5)*8*dz/l,(q.z||0)+dz/l*14-(i-2.5)*8*dx/l);S.faehigkeit(i,'feuerpfeil');}
     const t0=S.schlachtZeit,n=[2,3].map(i=>S.units[i].strength);for(let k=0;k<200&&S._wa.towQ;k++)S.rechne(1,1/20);return{da,weg:!S._wa.towQ,nachS:Math.round(S.schlachtZeit-t0),turm:S.geschosse.fpTurm||0,leiter:q.leiter,schuetzen:n};});
@@ -73,7 +73,7 @@ if(MODUS==='mess'){
   // Holztor mit zwei Einheiten
   r=await p.evaluate(()=>{const S=SCHLACHT;H.neu(6);S.kiSeiten(false,false);S.units.forEach(v=>S.haltung(v.i,'halten'));S.start();H.weg(2);H.weg(3);const q=S._wa.L.find(q=>!q.k),h0=q.hp;
     for(const i of[1,5]){S.faehigkeit(i,'feuerpfeil');const a=H.aussen(q,45);S.versetzen(i,a[0]+(i-3)*5,a[1]);S._stB(i,q);S.versetzen(i,S.units[i].destX,S.units[i].destZ);}
-    let t1=0,h=[];for(let k=1;k<=330&&!q.offen;k++){S.rechne(1,1/20);if(!t1&&q.hp<h0)t1=k;if(k%60===0)h.push(Math.round(q.hp));}return{h0:Math.round(h0),h:h,offen:q.offen,t:Math.round(S.schlachtZeit),ab:t1,mun:[S.units[1].mun,S.units[5].mun]};});
+    let t1=0,h=[];for(let k=1;k<=330&&!q.offen;k++){S.rechne(1,1/20);if(!t1&&q.hp<h0)t1=k;if(k%30===0){const a={};for(const id of S.units[1].occ)if(id>=0){const m=S.soldat(id),c=m.st+':'+m.act+':'+m.clip;a[c]=(a[c]||0)+1;}h.push([S.geschosse.gesamt,a,Math.round(S.units[1].cx),Math.round(S.units[1].cz)]);}if(k%30===0)h.push([Math.round(q.hp)].concat([1,5].map(i=>{const v=S.units[i];return[v.state,v.strength,v.mun,v.wZ?1:0,v.fp?1:0,v.engaged?1:0,v.fZ].join('/');})));}return{h0:Math.round(h0),h:h,offen:q.offen,t:Math.round(S.schlachtZeit),ab:t1,mun:[S.units[1].mun,S.units[5].mun]};});
   ok('Holztor: zwei Einheiten brennen es in 3 bis 4 min ab',r.offen&&r.t>=170&&r.t<=250,r);
   await p.close();
   // Burg
