@@ -23,7 +23,7 @@ const MP=(()=>{let box=null;const K=new Map(),_p=new THREE.Vector3();
   const knopf=q=>{let b=K.get(q);if(b)return b;b=document.createElement('button');b.className='mplatz';b.type='button';b.setAttribute('aria-label','Auf diesen Mauerabschnitt');b.innerHTML=BILD;
     b.addEventListener('pointerdown',e=>e.stopPropagation());b.addEventListener('pointerup',e=>{e.stopPropagation();mauerAuf(q,selListe());});box.appendChild(b);K.set(q,b);return b;};
   /* Aufgänge: eine Treppe je Abschnitt, in einem Netz; an einer Bresche verschwindet sie */
-  let T=null;function treppen(){T={m:null,R:[]};if(BU||WA.nz||!renderer.capabilities.isWebGL2)return;const k=HAUS.kit,h=WA.h,holz=WA.art==='holz'||!!WA.holz,mat=holz?'holz':'stein';if(!(h>2))return;
+  let T=null;function treppen(){T={m:null,R:[]};if(BU||WA.nz||GEL.mauer.offen||!renderer.capabilities.isWebGL2)return;const k=HAUS.kit,h=WA.h,holz=WA.art==='holz'||!!WA.holz,mat=holz?'holz':'stein';if(!(h>2))return;
     try{k.material();k.beginn();const n=Math.max(6,Math.round(h/.34)),lauf=Math.min(.42,9.5/n),D=WA.b+.85;
       for(const q of WA.L){if(!q.k||q.bas)continue;const a=k.zahl(),re=q.k%2?1:-1,x=qx(q,D),z=qz(q,D),y=Math.min(H(x,z),H(qx(q,D,4),qz(q,D,4)),H(qx(q,D,-4),qz(q,D,-4)));
         const A=RI?RI.pos(q.s-RI.seg*.3,D).slice():[0,0],B=RI?RI.pos(q.s+RI.seg*.3,D).slice():[1,0];let ry=Math.atan2(-(B[1]-A[1]),B[0]-A[0]);if(Math.cos(ry-qf(q))<0)ry+=PI;   // Sehne der Mauer, nicht die Ecknormale
