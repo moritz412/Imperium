@@ -3807,7 +3807,7 @@ function einheitenAnlegen(){
   else if(WA){sWY.fill(0);const F=U.filter(u=>u.fern&&wehrGeht(u)&&!u.ank);F.forEach((u,k)=>{const q=RI?WA.L.filter(o=>wehrFrei(o,u)&&Math.min(...[...RI.tor].map(i=>Math.abs(dS(o.s,i*RI.seg))))<RI.seg*1.5).sort((a,b)=>Math.abs(a.s)-Math.abs(b.s))[k<2?0:0]:WA.L[3+[1,-1,2,-2,3,-3][k]||0];if(k<6&&q&&!q.offen)wehrAuf(u,q,true);});}
   reserveWaehlen();
 }
-function reserveWaehlen(){   // Feldschlacht: letzte Fußeinheit der KI (bei mindestens 4) bleibt Reserve, bis die Linie wankt oder 130 s um sind (28.12., vorher nur „Sehr schwer“ und 40 s; Stärke der KI gemessen unverändert). Nicht auf „Leicht“
+function reserveWaehlen(){   // Feldschlacht: letzte Fußeinheit der KI (bei mindestens 4) bleibt Reserve, bis die Linie wankt oder 130 s um sind (28.12., vorher nur „Sehr schwer“ und 40 s; gemessen höchstens ein kleiner Vorteil). Nicht auf „Leicht“
   const alt=!!(WA||HINT||PK);if(alt?!BD||!BD.reserve:BD&&BD.n==='Leicht')return;   // Sturm, Hinterhalt und Siedlung wie bisher
   for(const sd of alt?[1]:[0,1]){const L=U.filter(u=>u.side===sd&&!u.def.reit&&!u.fern&&!u.ank&&!u.art);if(L.length>=4)L[L.length-1].reserve=true;}
 }
@@ -4491,7 +4491,7 @@ function festungTick(dt,ab){   // Türme schießen, solange jemand die Stadt ver
   if(fe.turm==='schuetzen'||fe.turm==='geschuetz'||tb)for(const t of WA.TU){t.z-=dt;if(t.z>0)continue;const F=fe.turm==='schuetzen'||tb?ECHT_FERN.pfeil:GEL.mauer.ep>=3?ECHT_FERN.kanone:ECHT_FERN.bolzen,re=fe.turm==='schuetzen'?78:tb?62:170;let b=null,bd=re;for(const v of feind){const dd=wandD(v.cz,v.cx);if(dd>-1.5)continue;const d=(RI?Math.hypot(v.cx-t.x,v.cz-t.q.z):Math.hypot(v.cx-t.x,dd))-(fe.turm==='geschuetz'&&(v.art||v.ele)?60:0);if(d<bd){bd=d;b=v;}}
     if(!b){t.z=1.2;continue;}t.z=tb?5+Math.random()*2.5:fe.turm==='schuetzen'?(3.2+Math.random()*1.4)*(RI?2.1:1):F.typ==='kanone'?17+Math.random()*6:11+Math.random()*4;for(let k=0;k<(fe.turm==='schuetzen'?2:1);k++)turmSchuss(t,F,ab[0],b);}
   const bsch=Math.max(0,Math.min(1,+GEL.mauer.schaden||0));   // 25.12.: beschossene Bastionen verlieren Geschütze (ab halber Zerstörung eins, ab 80 % beide) und laden langsamer nach
-  for(const t of WA.BA){t.z-=dt;if(t.z>0||!ab.length||bsch>=.8||bsch>=.5&&t===WA.BA[0])continue;let b=null,bd=150;for(const v of feind){const dd=wandD(v.cz,v.cx);if(dd>-6)continue;const d=RI?Math.hypot(v.cx-t.x,v.cz-t.zz):Math.hypot(v.cx-t.x,dd-t.d);if(d<bd){bd=d;b=v;}}if(!b){t.z=2;continue;}t.z=(22+Math.random()*8)*(1+bsch*1.2);turmSchuss(t,ECHT_FERN.kanone,ab[0],b);}   // Geschütze auf den Bastionen (v372)
+  for(const t of WA.BA){t.z-=dt;if(t.z>0||!ab.length||bsch>=.8||bsch>=.5&&t===WA.BA[0])continue;let b=null,bd=150;for(const v of feind){const dd=wandD(v.cz,v.cx);if(dd>-6)continue;const d=RI?Math.hypot(v.cx-t.x,v.cz-t.zz):Math.hypot(v.cx-t.x,dd-t.d);if(d<bd){bd=d;b=v;}}if(!b){t.z=2;continue;}t.z=(13+Math.random()*5)*(1+bsch*1.2);turmSchuss(t,ECHT_FERN.kanone,ab[0],b);}   // Geschütze auf den Bastionen (v372), 28.12. schneller (vorher 22-30 s): Die Musketiere der Stadt schießen nicht mehr durch Mauern und Häuser; gemessen siegt der Angreifer damit so oft wie zuvor
   WA.feT=(WA.feT||0)-dt;if(WA.feT>0)return;WA.feT=1;const treff=(v,n,w,m)=>{for(let k=0,c=0;k<n*4&&c<n;k++){const id=v.occ[(Math.random()*v.np)|0];if(id<0||sSt[id]>S_KAMPF)continue;c++;sHP[id]-=w;spritzer(sX[id],sZ[id],0,-WA.s,3);ereignis('treffer_fern',sX[id],sZ[id]);if(sHP[id]<=0)sterbeDir(id,0,WA.s,ab[0]||v,1);}v.morale-=m;};
   for(const v of feind){const d=wandD(v.cz,v.cx),s_=RI?RI.torN():v.cx;
     if(fe.graben==='pfahl'&&d>-15&&d<-7&&Math.abs(s_)>6&&v.curSpeed>.4)treff(v,v.def.reit?2:1,v.def.reit?1.4:.5,v.def.reit?1.6:.3);
@@ -5210,18 +5210,9 @@ function hoeheHalten(u){
   return!HALT[u.side];
 }
 const KIS=[false,true];   // welche Seite die Computer-Führung hat (Seite 0 = Spieler; nur Tests schalten sie, kiSeiten)
-/* Großstadt (28.12.): Die Trupps des angreifenden Computers kamen einzeln am Markt an. Wer hinter der Mauer steht und keinen Feind nah hat, wartet höchstens SAM_T Sekunden, bis drei Trupps beisammen sind. */
-const SAM_T=40,NZ_BAJO=300;
-function sammelnInnen(u){
-  if(!RI||BU||GROSSE<2||u.side===WA.seite||!u.linie||u.gen||u.engaged||!aktiv(u)||(u.samT||0)>=SAM_T||!wandInnen(u.cz,u.cx))return false;
-  for(const v of U)if(v.side!==u.side&&aktiv(v)&&!v.wehr&&v.sn>0&&Math.hypot(v.mx-u.cx,v.mz-u.cz)<34){return false;}
-  let a=0,n=0;for(const v of U)if(v.side===u.side&&v.linie&&!v.gen&&aktiv(v)){a++;if(Math.hypot(v.cx-u.cx,v.cz-u.cz)<42&&wandInnen(v.cz,v.cx))n++;}
-  if(n>=Math.min(3,a)){u.samT=99;return false;}
-  u.samT=(u.samT||0)+(u.side===1?KI_IV:.5);halt(u);return true;
-}
+const NZ_BAJO=300;   // ab dann gehen Musketiere ohne freie Sicht im Sturm mit dem Bajonett durch einen offenen Weg (sturmKI)
 function ki(u){
   if(NACHT&&u.side!==NACHT.von&&KIS[u.side]&&schlachtZ<18&&!u.engaged&&!(u.gen))return;   // überrascht: die Reihen stehen erst nach einer Weile
-  if(GROSSE>1&&KIS[u.side]&&sammelnInnen(u))return;
   if(ORTE&&ORTE.ki(u))return;
   if(WA&&KIS[u.side]&&!gone(u)&&u.state!=='flieht'){if(u.gen&&u.genAlive)genFaehigKI(u);if(sturmKI(u)){if(u.fern&&u.side===WA.seite)fernKI(u);return;}}
   if(u.gen&&KIS[u.side]&&u.genAlive){genFaehigKI(u);genKI(u);return;}
