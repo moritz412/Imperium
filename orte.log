@@ -1,0 +1,24 @@
+PASS Ohne Schalter: keine Schlüsselorte, Markt wie bisher  {"o":null,"pk":true,"z":0}
+PASS Vier Orte angelegt, Angreifer braucht Markt und zwei weitere  {"n":5,"fehlt":2,"orte":["kirche -41.7/49.4","zeughaus -24.9/108.6","torhaus 58.5/58.5","turm 4.8/19.6"]}
+PASS Orte liegen auseinander und außerhalb des Marktkreises  28
+PASS Alle Orte gehören anfangs dem Verteidiger
+PASS Am Anfang wirkt kein Vorteil (kein Ort ist erobert)  [false,false,false,false]
+PASS Zeichen je Ort vorhanden  [["block","ortz txt","Kirche"],["block","ortz txt","Zeughaus"],["block","ortz txt","Torhaus"],["block","ortz txt","Torturm"]]
+PASS Kirche: nach 6 s läuft die Uhr, nach 10 s allein gehört sie dem Angreifer  {"A":[0,1,2,3],"halb":[1,6],"nach":{"typ":"kirche","name":"Kirche","x":-41.7,"z":49.4,"r":9,"bes":0,"akt":true,"uhr":0,"a":1,"d":0,"tor":null},"fehlt":1,"hin":"Tippe auf Tor oder Mauer. Dann den Marktplatz 45 s halten. | Schlüsselorte: nimm den Markt und 2 weitere Orte. | Kirche genommen: Truppen in der Nähe halten länger stand. Noch 1 Ort und der Markt."}
+PASS Hinweis beim Wechsel  "Tippe auf Tor oder Mauer. Dann den Marktplatz 45 s halten. | Schlüsselorte: nimm den Markt und 2 weitere Orte. | Kirche genommen: Truppen in der Nähe halten länger stand. Noch 1 Ort und der Markt."
+PASS Es fehlt danach noch ein Ort
+PASS Markt allein genügt nicht: Uhr steht bei der Hälfte  {"uhr":22.5,"zeit":45,"a":1,"d":0,"phase":"schlacht","fehlt":1}
+PASS Torhaus genommen: das Nebentor steht offen  {"v":0,"n":1,"art":["tor"],"bes":0,"fehlt":0,"tor":7}
+PASS Mit Mehrheit und Markt: Sieg  {"phase":"ende","e":"sieg","uhr":45}
+PASS Neustart: alle Orte wieder beim Verteidiger, Tor zu  {"a":[1,1,1,1],"akt0":[false,false,false,false],"akt":true,"tor":0,"m":0,"z":1}
+PASS Verteidiger holt das Zeughaus zurück  {"a":[1,1,1,1],"akt0":[false,false,false,false],"akt":true,"tor":0,"m":0,"z":1}
+PASS Neustart: kein Vorteil aktiv; nach dem Zurückerobern wirkt der Ort für den Verteidiger  [[false,false,false,false],true]
+PASS Kirche: am Anfang kein Vorteil für den Verteidiger, nach dem Zurückerobern rund +2 Moral in 5 s  {"kirV0":5.51,"kirA0":5.51,"b1":0,"kirA1":7.53,"b2":1,"kirV1":7.53,"turmV0":0,"p0":"schlacht","tb0":1,"tb1":0,"turmA1":15,"p1":"schlacht"}
+PASS Kirche: der Angreifer hat den Vorteil erst nach dem Erobern  [5.51,7.53]
+PASS Torturm: schießt am Anfang nicht für den Verteidiger (60 s, kein Schuss)  0
+PASS Torturm: vom Angreifer erobert schießt er auf den Verteidiger (rund 15 Schüsse in 60 s)  15
+NICHT GEPRÜFT  Zeughaus (Munition), Verstärkung am Torhaus, Zeitende: kein eigener Nachweis
+PASS Keine Seitenfehler  []
+ERGEBNIS: alle 20 PASS
+20/20
+ENDE 0 nach 61 s
