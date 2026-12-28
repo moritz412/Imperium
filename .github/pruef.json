@@ -1,0 +1,1 @@
+[{"n": "volk", "c": "SAATEN=20 SEITEN=4 node -r ./cloud.js form_mess.js volk"}, {"n": "feld", "c": "EP=0,1 SEITEN=4 node -r ./cloud.js balance_mess.js feld 1-8"}, {"n": "form", "c": "node -r ./cloud.js form_t.js; node -r ./cloud.js schlacht_faehigkeit_t.js"}]
