@@ -13,12 +13,12 @@ canvas{display:block;touch-action:none}
 </style></head><body>
 <canvas id="cv"></canvas><div id="knopf"></div><div class="tafel" id="tl"></div><div class="tafel" id="tr"></div><div id="info">lädt …</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="probe_kopf.js?v=9"></script><script src="probe_motor.js?v=9"></script><script src="probe_szenen.js?v=9"></script>
+<script src="probe_kopf.js?v=14"></script><script src="probe_motor.js?v=14"></script><script src="probe_szenen.js?v=14"></script>
 <script>
 (async()=>{
 const q=new URLSearchParams(location.search);
 let kx=+(q.get('cx')||0),szene=q.get('szene')||'A',pn=+(q.get('p')||1),fn=+(q.get('f')||1),modus=q.get('modus')||'beide',pause=q.has('t'),zeit=+(q.get('t')||0),lupe=1,yaw=null,dist=null,hoch=null,gen=0;
-const FORM=[['schildwall','Schildwall'],['phalanx','Phalanx'],['keil','Keil'],['schildkroete','Schildkröte']];
+const FORM=[['keltwall','Kelten-Schildwall'],['schildwall','Hopliten-Wall'],['phalanx','Makedonen-Phalanx'],['keil','Germanen-Keil'],['schildkroete','Römer-Schildkröte']];
 const masse=()=>szene==='B'?'gefuege':szene==='K'?'kessel':szene==='F'?FORM[fn-1][0]:null,nurNeu=()=>szene==='K'||szene==='F';
 const ren=new THREE.WebGLRenderer({canvas:document.getElementById('cv'),antialias:true});ren.setPixelRatio(Math.min(2,devicePixelRatio||1));ren.setSize(innerWidth,innerHeight);
 ren.outputEncoding=THREE.sRGBEncoding;ren.toneMapping=THREE.ACESFilmicToneMapping;ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;ren.info.autoReset=false;

@@ -55,3 +55,26 @@ Empfohlene Reihenfolge: 1, 2, 5, 3, 4.
 - Filzkappen wirken wie hoher Haarschopf; Aufgebot-Stoffe etwas streifig.
 - Gefüge: die Männer gleiten beim Aufschließen stellenweise (Schritttempo nicht an den Clip gekoppelt).
 - Speer: nur ein Überhandstoß.
+
+## Zweite Runde (28.12.): Masse, Einkreisung, Formationen
+Alle drei Szenenarten laufen in **einer** kleinen Simulation (`PS.masse` in `probe_szenen.js`): Plätze je Formation, feste Rotten (Vorder- und
+Hintermann), freie Männer an den Flanken. Es ist weiter eine eigene Simulation der Probe, **nicht** die Kampfregeln. Belege und Erfahrungswerte:
+`dev/docs/formationen.md`. Bildraten nicht gemessen, echtes iPad nicht getestet.
+
+### Einbau in den Schlachtkern, je Szene
+**Gefüge.** Der Kern kennt Glieder (`gliedVon`, `sSlot`), aber keine festen Rotten. Nötig: je Mann ein Verweis auf den Vordermann; das zweite
+Glied zieht seinen Zielpunkt aus dessen wirklicher Lage (0,86 m dahinter) und bekommt beim Fall des Vordermanns sofort dessen Gegner.
+Haltungen des zweiten Glieds nur in Leerlauf-Zweigen (`017_bewegung.js`), dafür die Clips `g_*` und `schild_hoch` in die Bausätze.
+Umfassen braucht Zielplätze an der Flanke der gegnerischen Einheit (Breite und Ausrichtung sind je Einheit bekannt) und einen Umweg vor oder
+neben dem Block. Das **ändert das Verhalten** (wer wen erreicht) und damit die Balance: vorher mit Kampfläufen vergleichen.
+Fußarbeit: Cliptempo an den wirklichen Weg koppeln (`setClip` mit Tempo = Weg je Sekunde / Schrittempo × Größe), quer mit `g_seit`.
+
+**Eingekreist.** Der Kern hat schon `kessel` (`kesselAn`) und die Enge (`enge(i)`, `u.gedr`). Neu wäre nur das Bild: beim Kessel Plätze auf
+einem gerundeten Viereck (Umfang = Lebende × 0,78 m / 0,74), Blick nach außen, Innenreserve; die Angreifer verteilen sich nach Winkel.
+`enge` wirkt unverändert weiter. Die Plätze sollten die Einheit nicht gegen den Befehl des Spielers festhalten.
+
+**Formationen.** `u.fa` kennt `schildwall`, `schildkroete`, `keil`. Schildwall: vorn Deckung (heute `testudo_vorn`), Glied 2 stößt über die
+Schulter (Reichweite je Waffe prüfen), Abstand 0,64 m. Phalanx (`def.sar`): Gegner an der Front bleiben an den Spitzen (etwa 3,5 m), Flanke
+ist verwundbar. Keil: nur Plätze und Schiebegewicht (Keilmänner geben weniger nach). Aufbrechen des keltischen Walls wäre ein neuer Zustand
+(Formation fällt auf `locker`, ausgelöst von Verlusten oder Moral) – eine Regeländerung, die Moritz freigeben müsste. Völker je Formation nach
+der Tabelle in `formationen.md`.
