@@ -1,0 +1,88 @@
+Fußgleiten in cm je Schritt (Mittel über kleine, mittlere, große Figuren)
+Gangart                Tempo   vorher  nachher  Schritte/s nachher
+fatal: invalid object name 'a19ee36'.
+node:child_process:955
+    throw err;
+    ^
+
+Error: Command failed: git show a19ee36:dev/proto/figuren/b2_schwert.json
+fatal: invalid object name 'a19ee36'.
+
+    at genericNodeError (node:internal/errors:983:15)
+    at wrappedFn (node:internal/errors:537:14)
+    at checkExecSyncError (node:child_process:916:11)
+    at execFileSync (node:child_process:952:15)
+    at lies (/home/runner/work/Imperium/Imperium/dev/tests/fussgleiten.js:6:93)
+    at hol (/home/runner/work/Imperium/Imperium/dev/tests/fussgleiten.js:25:45)
+    at Object.<anonymous> (/home/runner/work/Imperium/Imperium/dev/tests/fussgleiten.js:27:39)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32) {
+  status: 128,
+  signal: null,
+  output: [
+    null,
+    Buffer(0) [Uint8Array] [],
+    Buffer(38) [Uint8Array] [
+      102, 97, 116,  97, 108,  58,  32, 105, 110,
+      118, 97, 108, 105, 100,  32, 111,  98, 106,
+      101, 99, 116,  32, 110,  97, 109, 101,  32,
+       39, 97,  49,  57, 101, 101,  51,  54,  39,
+       46, 10
+    ]
+  ],
+  pid: 2237,
+  stdout: Buffer(0) [Uint8Array] [],
+  stderr: Buffer(38) [Uint8Array] [
+    102, 97, 116,  97, 108,  58,  32, 105, 110,
+    118, 97, 108, 105, 100,  32, 111,  98, 106,
+    101, 99, 116,  32, 110,  97, 109, 101,  32,
+     39, 97,  49,  57, 101, 101,  51,  54,  39,
+     46, 10
+  ]
+}
+
+Node.js v22.23.5
+20 Pakete, 2459 Messungen. Schwellen: gleiten 8 cm/Schritt, naht 6 cm, sprung 60 cm, schrumpf 35 %
+
+Die zehn schlechtesten Fälle
+Rang  Maß       Kampfart    Fall                                Wert        Arten über Schwelle  Zusatz
+1     sprung    kamel       trab > galopp                       127,1 cm            2            max 189 cm pf_hr_huf
+2     sprung    kamel       galopp > trab                       122,7 cm            2            max 181 cm pf_hr_huf
+3     schrumpf  sarissa     vorgehen > gehen                    60 %                2            
+4     schrumpf  sarissa     gehen > vorgehen                    59,5 %              2            
+5     schrumpf  stange      gehen > laufen                      56,6 %              3            
+6     schrumpf  stange      laufen > gehen                      56 %                3            
+7     schrumpf  wurf        stehen > jubeln                     55,4 %              2            
+8     schrumpf  sarissa     laufen > sturm                      53,2 %              2            
+9     schrumpf  sarissa     sturm > laufen                      52,3 %              2            
+10    schrumpf  armbrust    schlag_a > kampf_bereit             52,1 %              1            
+
+Schlechteste je Maß: gleiten
+Rang  Maß       Kampfart    Fall                                Wert        Arten über Schwelle  Zusatz
+1     gleiten   elefant     gehen                               6,3 cm/Schritt      0            1.6 m/s
+2     gleiten   zweihand    hinken                              2,7 cm/Schritt      0            0.9 m/s
+3     gleiten   elefant     ansturm                             1,7 cm/Schritt      0            5.0 m/s
+4     gleiten   kamel       schritt                             0,3 cm/Schritt      0            1.8 m/s
+
+Schlechteste je Maß: naht
+Rang  Maß       Kampfart    Fall                                Wert        Arten über Schwelle  Zusatz
+1     naht      zweihand    kampf_bereit                        0,6 cm              0            
+2     naht      fahne       draengen                            0,3 cm              0            
+3     naht      pike        stehen_b                            0 cm                0            
+4     naht      kamel       stehen                              0 cm                0            
+
+Schlechteste je Maß: sprung
+Rang  Maß       Kampfart    Fall                                Wert        Arten über Schwelle  Zusatz
+1     sprung    kamel       trab > galopp                       127,1 cm            2            max 189 cm pf_hr_huf
+2     sprung    kamel       galopp > trab                       122,7 cm            2            max 181 cm pf_hr_huf
+3     sprung    pike        gehen > laufen                      66,9 cm             2            max 77 cm LeftHand
+4     sprung    pike        laufen > gehen                      66,9 cm             2            max 76 cm LeftHand
+
+Schlechteste je Maß: schrumpf
+Rang  Maß       Kampfart    Fall                                Wert        Arten über Schwelle  Zusatz
+1     schrumpf  sarissa     vorgehen > gehen                    60 %                2            
+2     schrumpf  sarissa     gehen > vorgehen                    59,5 %              2            
+3     schrumpf  stange      gehen > laufen                      56,6 %              3            
+4     schrumpf  stange      laufen > gehen                      56 %                3            
+ENDE 0 nach 1 s
