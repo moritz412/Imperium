@@ -15,7 +15,7 @@ if(TEIL==='wurf'){
  /* Kamera zuerst stellen, dann bis mitten in den Flug rechnen und sofort aufnehmen (das Spiel läuft in Echtzeit weiter) */
  const lauf=async(n,cam,vor,nach)=>{await p.evaluate(([a,e,d,x,z])=>SCHLACHT.kamera(a,e,d,x,z),cam);await p.waitForTimeout(1500);const q=await p.evaluate(([vor,nach])=>{const S=SCHLACHT,G=S.geschosse;for(let i=0;i<1200&&G.fliegend<vor;i++)S.rechne(.1,1/20);if(nach)S.rechne(nach,1/20);   // rechne(Sekunden, Schritt)
 return{fliegt:G.fliegend,t:S.schlachtZeit};},[vor,nach]);await p.screenshot({path:`/tmp/bild_topf_${n}.png`,timeout:300000});return q;};
- const q1=await lauf('flug',[1.45,.16,17,0,9],3,.4),q2=await lauf('flug2',[1.3,.3,30,0,18],5,.6),q3=await lauf('aufschlag',[1.2,.34,17,0,36],4,1.3),q4=await lauf('fern',[1.2,.75,55,0,18],4,.6);
+ const q1=await lauf('flug',[1.45,.16,22,0,7],3,.4),q2=await lauf('flug2',[1.3,.3,30,0,18],2,.3),q3=await lauf('aufschlag',[1.2,.34,17,0,36],2,1.3),q4=await lauf('fern',[1.2,.75,55,0,18],2,.3);
  ok('Töpfe im Flug aufgenommen',q1.fliegt>0&&q2.fliegt>0,[q1,q2,q3,q4]);
 }else if(TEIL==='spiel'){await p.addInitScript(()=>{try{localStorage.setItem('imperium.gfx',JSON.stringify({q:'leicht'}));}catch(e){}});
  await p.route(/\/imperium\.html$/,r=>r.fulfill({body:fs.readFileSync(path.join(__dirname,'../imperium.html')),contentType:'text/html; charset=utf-8'}));

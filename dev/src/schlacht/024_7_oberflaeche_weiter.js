@@ -319,8 +319,9 @@ function bannerSchritt(){
       if(x<-60||x>W+60||y<-80||y>Hh+60)op=0;
       s=Math.max(.42,Math.min(.9,74/dist)*sk);                    // mit Entfernung kleiner
     }
-    b.op1=op;b.x=x;b.y=y;b.s=s;b.n=0;b.u=u;if(op>0)MK.push(b);
+    b.op1=op;b.x=x;b.y=y;b.s=s;b.n=0;b.eng=false;b.u=u;if(op>0)MK.push(b);
   }
+  if(WA||BU)gedraenge(sk);
   markenOrdnen();const jz=performance.now(),gl=1-Math.exp(-(jz-(ORT.t||0))/150);ORT.t=jz;   // gleitet unabhängig von der Bildrate
   for(const b of BN){if(!b)continue;
     if(b.op1<=0){if(b.vis){b.el.style.display='none';b.vis=false;}b.zx=b.zy=0;continue;}
@@ -329,6 +330,7 @@ function bannerSchritt(){
     const tf='translate3d('+(b.x+b.ox-22).toFixed(1)+'px,'+(b.y+b.oy-64).toFixed(1)+'px,0) scale('+b.s.toFixed(2)+')';
     if(tf!==b.tf){b.tf=tf;b.el.style.transform=tf;}
     txt(b.em,b.n?'+'+b.n:'');if(b.n){const k=(1/b.s).toFixed(1);if(k!==b.bk){b.bk=k;b.el.style.setProperty('--bk',k);}}
+    klasse(b.el,'eng',!!b.eng);
     const o=Math.round(b.op1*20)/20;if(o!==b.op){b.op=o;b.el.style.opacity=o;}
   }
 }
@@ -346,6 +348,18 @@ function flaechen(){const n=performance.now();if(n-FLA.t<500)return;FLA.t=n;cons
 }
 const trifft=(a,b,r)=>a[0]<b[2]+r&&a[2]>b[0]-r&&a[1]<b[3]+r&&a[3]>b[1]-r;
 function unterFlaeche(q){for(const f of FLA.L)if(trifft(q,f,0))return true;return false;}
+/* Gedränge an Tor, Brücke und Mauer (28.12.): Wo gekämpft wird, sind die Wappen kleiner und höher, dicht stehende derselben Seite werden eines (+n). */
+function gedraenge(sk){
+  for(const b of MK){let k=!!b.u.engaged;for(const c of MK)if(c!==b&&Math.hypot(c.u.cx-b.u.cx,c.u.cz-b.u.cz)<16)k=k||!!c.u.engaged;
+    const br=BU&&BU.P.bruecke;if(br&&!k){const q=BU.toB(b.u.cx,b.u.cz);k=q[0]>br.von[0]-6&&q[0]<br.nach[0]+6&&Math.abs(q[1]-br.von[2])<8;}   // Kolonne auf der Burgbrücke
+    b.eng=k;if(b.eng){b.s*=.68;b.y-=30*sk;}}
+}
+/* Die kleinen Wappen im Gedränge sind selbst antippbar, mit einem Ziel von mindestens 44 px. */
+function wappenBei(px,py){
+  let best=null,bd=24;
+  for(const b of BN){if(!b||!b.vis||!b.eng||b.op1<=0)continue;const d=Math.hypot(px-(b.x+b.ox),py-(b.y+b.oy-5-29.5*b.s));if(d<bd){bd=d;best=b.u;}}
+  return best;
+}
 /* Wappen, die sich decken: um höchstens gut eine Breite versetzen, sonst mit dem nächsten derselben Seite zusammenfassen (+n) */
 function markenOrdnen(){
   const P=[];if(ORT.r)P.push({q:ORT.r,b:null});
@@ -354,6 +368,7 @@ function markenOrdnen(){
     const w=44*b.s,h=59*b.s,K=(x,y)=>[b.x-w/2+x,b.y-5-h+y,b.x+w/2+x,b.y-5+y],q0=K(0,0);
     if(unterFlaeche(q0)){b.op1=0;b.zu=false;continue;}
     const frei=(x,y,r)=>{const q=K(x,y);for(const p of P)if(trifft(q,p.q,r))return false;return !(x||y)||!unterFlaeche(q);};
+    if(b.eng&&!selM.has(b.u.i)){const H=P.find(p=>p.b&&p.b.eng&&p.b.u.side===b.u.side&&Math.hypot(p.b.x-b.x,p.b.y-b.y)<52);if(H){H.b.n+=1;b.op1=0;b.zu=true;continue;}}
     let z=null;
     if(frei(0,0,b.zx||b.zy||b.zu?3:-1))z=[0,0];
     else if((b.zx||b.zy)&&Math.abs(b.zx)<=w*1.6&&frei(b.zx,b.zy,0))z=[b.zx,b.zy];   // bleibt, wo es steht: kein Zappeln

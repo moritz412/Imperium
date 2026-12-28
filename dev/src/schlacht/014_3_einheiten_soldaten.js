@@ -130,7 +130,7 @@ function einheitenAnlegen(){
       occ:new Int16Array(PRO).fill(-1),charge:0,runT:0,engaged:false,kT:0,sperre:0,kontakt:false,nahF:false,foeU:-1,curSpeed:0,aiT:Math.random()*.5,
       wpK:-1,wpS:0,stX:0,stZ:0,feindD:999,sarT:0,fx:0,fz:(side===0?-1:1),fAng:0,fled:0,flank:1,pr:0,loose:0,startX:r.x,startZ:r.z,
       mx:r.x,mz:r.z,sn:np,ax:0,az:0,an:0,nF:0,fatS:0,nL:np,cnt:new Int16Array(NU),
-      lebend:np,kaempfend:0,muede:0,hoehe:0,kessel:false,kesZ:0,kesT:0,zaeh:WA?1:Math.max(.5,(r.tag==='gen'?.65:1)*(1-.07*(r.rang||0))*(1-Math.max(0,r.werte.mor-72)*.012)),dAcc:0,linie:!K.reit&&!K.ele&&!K.art,leicht:!WA&&r.rolle==='missile'&&(r.epoche|0)<3,lnN:0,nahE:-1,lueck:2,ringT:0,ringZ:(16+Math.random()*10)*ZK,pauseT:0,stoss:false,wendT:0,
+      lebend:np,kaempfend:0,muede:0,hoehe:0,kessel:false,kesZ:0,kesT:0,qU:-1,qR:-1,zaeh:WA?1:Math.max(.5,(r.tag==='gen'?.65:1)*(1-.07*(r.rang||0))*(1-Math.max(0,r.werte.mor-72)*.012)),dAcc:0,linie:!K.reit&&!K.ele&&!K.art,leicht:!WA&&r.rolle==='missile'&&(r.epoche|0)<3,lnN:0,nahE:-1,lueck:2,ringT:0,ringZ:(16+Math.random()*10)*ZK,pauseT:0,stoss:false,wendT:0,
       mkt:MKT?MKT[Math.max(0,Math.min(4,r.epoche|0))]:1,gen:r.tag==='gen',gname:r.fname||'Feldherr',auraW:Math.max(1,Math.min(1.6,r.aura||1)),genId:-1,genAlive:false,genHP0:1,genWund:false,aura:0,m0:K.mor,anfT:0,festT:0,druck:0,kiW:0,reserve:false,fern:K.fern||null,fBef:-1,fZ:-1,plaenk:true,rueck:false,zurueck:false,gedr:0,feuB:0,feuW:0,sperrG:'',sperrT:0,sperrS:false,siT:null,siG:null,stelT:0,beschuss:0,schiessT:0,mun:K.fern?K.fern.vorrat*np:0,munS:0,eng:true,fk:1,gef:0,weichT:0,fa:null,faV:1,faNoRun:false,salveT:0,salveVerbr:false,vers:false,aufT:0};
     if(r.f0!=null)u.f=r.f0;
     if(r.verst){u.state='wartet';u.ank={t:Math.max(0,+r.verst.t||60)*ZK,rand:['links','rechts','ruecken'].includes(r.verst.rand)?r.verst.rand:'hinten',grp:r.verst.grp,heer:r.verst.heer||''};if(u.ank.rand==='ruecken'&&GEL&&GEL.mauer&&GEL.mauer.seite!==u.side)u.ank.rand='rechts';}   // hinter dem Feind steht seine Stadt: von dort kann keine Hilfe kommen, sie umgeht die Stadt und kommt über die Flanke
@@ -139,7 +139,7 @@ function einheitenAnlegen(){
       const id=i*PRO+s;
       sKit[id]=KITIX[r.paket];sUnit[id]=i;sTon.fill(-1,id*4,id*4+4);if(!K.ele)tonSetzen(id,u);sSide[id]=side;sSt[id]=r.verst?S_WEG:S_FORM;sAct[id]=0;sSlot[id]=s;u.occ[s]=id;sMov[id]=0;sFoe[id]=-1;sAtt[id]=-1;sTgt[id]=-1;sFace[id]=-1;
       sJit[id]=.88+Math.random()*.24;sJX[id]=(Math.random()-.5)*.5;sJZ[id]=(Math.random()-.5)*.5;sJR[id]=(Math.random()-.5)*.14;
-      sOX[id]=sOZ[id]=sNg[id]=sGest[id]=sDreh[id]=0;sScheu[id]=0;sGT[id]=Math.random()*5;sWild[id]=u.gat==='wild'&&Math.random()<.55?.6+Math.random()*2.2:0;
+      sOX[id]=sOZ[id]=sNg[id]=sGest[id]=sDreh[id]=0;sUm[id]=sPl[id]=0;sScheu[id]=0;sGT[id]=Math.random()*5;sWild[id]=u.gat==='wild'&&Math.random()<.55?.6+Math.random()*2.2:0;
       sHP[id]=K.hp;sLeih[id]=0;sZei[id]=0;sSpk[id]=0;sFat[id]=0;sFrei[id]=0;sDelay[id]=0;sCool[id]=K.fern?Math.random()*K.fern.nachl[1]:Math.random()*.8;sAmmo[id]=K.fern?K.fern.vorrat:0;sVar[id]=Math.random()<.5?1:0;sRet[id]=Math.random()*.2;sBackT[id]=Math.random()*2;
       sPX[id]=NOGOAL;sPZ[id]=0;sVX[id]=sVZ[id]=0;sKX[id]=sKZ[id]=0;sJub[id]=0;sNAtt[id]=0;sFOff[id]=0;sFA[id]=0;sFSp[id]=1;
       sRt[id]=K.reit?1:0;sRad[id]=K.ele?1.6:K.wagen?1.3:K.reit?.75:.375;sCh[id]=0;sRush[id]=0;sImp[id]=0;pT[id]=0;sSd[id]=K.ele?-1:Math.random()<.5?1:-1;pCur[id]=-1;
@@ -176,11 +176,11 @@ function traegerFahne(u,t){   // Feldzeichen an die Hände des Trägers; true = 
     if(w>2.6&&u.state!=='flieht'){let b=-1,bd=49;for(let s=0;s<PRO;s++){const j=u.occ[s];if(j<0||j===u.genId||sSt[j]>=S_STIRBT||sSt[j]===S_WEG||sSt[j]>S_KAMPF)continue;const d=(sX[j]-u.trX)**2+(sZ[j]-u.trZ)**2;if(d<bd){bd=d;b=j;}}
       if(b>=0&&traegerSetzen(u,b)){const c=sCur[b];setClip(b,c>=0?c:C.stehen_bereit,sAn[b*12+3]||1,true);u.fpX=null;}else if(b<0&&w>12)u.traeger=-1;}
     return true;}
-  const o=id*12,ln=sAn[o+1];let f=(spielzeit-sAn[o+2])*sAn[o+3]*30;f=sAn[o+8]>.5?((f%ln)+ln)%ln:Math.max(0,Math.min(ln-1,f));const q=(sAn[o]+Math.min(ln-1,f|0))*6,gr=.91+((id*7919)%101)/101*.14;
+  const o=id*12,ln=gAn[o+1];let f=(spielzeit-gAn[o+2])*gAn[o+3]*30;f=gAn[o+8]>.5?((f%ln)+ln)%ln:Math.max(0,Math.min(ln-1,f));const q=(gAn[o]+Math.min(ln-1,f|0))*6,gr=.91+((id*7919)%101)/101*.14;
   if(u.fpX==null){u.fpX=new Float32Array(6);for(let k=0;k<6;k++)u.fpX[k]=B[q+k];}else for(let k=0;k<6;k++)u.fpX[k]+=(B[q+k]-u.fpX[k])*.4;   // weich über Clipwechsel
-  const F=u.fpX;_fy.setFromAxisAngle(OBEN,sR[id]);_fg.set(F[0]*gr,F[1]*gr,F[2]*gr).applyQuaternion(_fy);_fa.set(F[3],F[4],F[5]).normalize().applyQuaternion(_fy);
+  const F=u.fpX;_fy.setFromAxisAngle(OBEN,gRo[id]);_fg.set(F[0]*gr,F[1]*gr,F[2]*gr).applyQuaternion(_fy);_fa.set(F[3],F[4],F[5]).normalize().applyQuaternion(_fy);
   const gy=H(sX[id],sZ[id])+(WA?Math.max(sWY[id],wandHoehe(sX[id],sZ[id]))+(GRT?grabenY(sX[id],sZ[id]):0):0),L=.98;
-  u.flag.quaternion.setFromUnitVectors(OBEN,_fa).multiply(_fy);u.flag.position.set(sX[id]+sOX[id]+_fg.x-_fa.x*L,gy+_fg.y-_fa.y*L,sZ[id]+sOZ[id]+_fg.z-_fa.z*L);return true;
+  u.flag.quaternion.setFromUnitVectors(OBEN,_fa).multiply(_fy);u.flag.position.set(sX[id]+gOX[id]+_fg.x-_fa.x*L,gy+_fg.y-_fa.y*L,sZ[id]+gOZ[id]+_fg.z-_fa.z*L);return true;
 }
 let _tx=0,_tz=0;
 const ART_ABST=8;   // Abstand der Geschütze (m)
@@ -349,7 +349,7 @@ const FERN_FELD=WA?1:.7,L_GEN=WA?1:.65,L_JAGD=WA?1:.55,[L_WUNDE,L_SEITE,L_REITER
 const MV_NACHBAR=4,[MV_TOT,MV_REIT]=WA?[2.1,0]:[3.2,3.2],[MV_MUEDE,MV_UEBER,MV_FLANKE,MV_RUECKEN]=WA?[.13,.35,1.8,3.2]:[.09,.25,.75,1.8];
 const LEICHT_SCHILD=.55,LEICHT_WUNDE=2;   // Schleuderer, Bogenschützen, Speerwerfer haben keine Schildreihe: gegen Schwert und Speer deckt sie der Schild seltener, Treffer wiegen schwerer (Moritz 28.12.: hielten über zwei Minuten durch)
 const LSCHILD=WA?.84:.88,LTAKT=1.85,LEINE=[1.7,1.15,.6,.45],sFrei=new Float32Array(60*64);
-function gliedVon(i){const u=U[sUnit[i]];return(sSlot[i]/u.br)|0;}
+function gliedVon(i){if(sPl[i])return sPl[i]-1;const u=U[sUnit[i]];return(sSlot[i]/u.br)|0;}
 function abloesen(u){   // Atempause: müde Männer des ersten Glieds tauschen mit dem Hintermann
   for(let c=0;c<u.br;c++){const a=u.occ[c],b=u.occ[u.br+c];if(a<0||b<0||sFat[a]<sFat[b]+.04||a===u.genId||b===u.genId)continue;u.occ[c]=b;u.occ[u.br+c]=a;sSlot[b]=c;sSlot[a]=u.br+c;sFoe[a]=sFoe[b]=-1;}
 }
@@ -385,6 +385,7 @@ function frontDruck(u,dt){if(!u.bf){u.bf=new Float32Array(BFN);u.bn=new Float32A
 }
 const biegung=(u,col)=>{const x=(col+.5)/u.br*BFN-.5,a=Math.max(0,Math.min(BFN-1,Math.floor(x))),b=Math.min(BFN-1,a+1),k=Math.max(0,Math.min(1,x-a)),h=k*k*(3-2*k);return u.bf[a]*(1-h)+u.bf[b]*h;};
 function linienTick(u,dt){   // je Kampfschritt: Fühlung, Ringen und Atempause
+  umfassen(u,dt);
   let n=0,g=0;const K=u.def;
   for(let c=0;c<u.br;c++){const i=u.occ[c];if(i<0||sSt[i]!==S_KAMPF)continue;const f=sFoe[i];
     if(f>=0&&sSt[f]<=S_KAMPF){const dx=sX[f]-sX[i],dz=sZ[f]-sZ[i];if(dx*Math.sin(u.f)+dz*Math.cos(u.f)>0){n++;g+=Math.sqrt(dx*dx+dz*dz)-K.reach-(K.sar?.5:0);}}}
