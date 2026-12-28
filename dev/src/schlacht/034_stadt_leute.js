@@ -55,8 +55,18 @@ function start(st,freiFn){FO=null;ST=st;frei=freiFn;rs=90+st.plan.saat*13;uhr=0;
   /* dichter auf dem Forum und in der Hauptstraße */
   for(let i=0;i<[4,7,9][g];i++){const a=i*2.39+.4,r=R.PR*(.22+.6*((i*4)%7)/7);um(R.cx+Math.sin(a)*r,R.cz+Math.cos(a)*r,2+(i%3===0),.7,[[0,5],[1,6,4],[6,0],[3,2],[4,5,0]][i%5]);}
   for(let i=0;i<[3,5,6][g];i++){const P=R.st(R.stra[0],R.PR+2+i*6.5);um(P[0]+(i%2?2.1:-2.1),P[1]+zw(-1,1),2+(i%3===1),.65,[[5,0],[1,4],[6,6],[0,2]][i%4]);}
+  const stimm=st.plan.stimmung;
+  /* Hunger: eine Schlange vor dem Speicher · Unruhe: dichte Haufen um das Feuer · Fest: mehr Gruppen auf dem Forum */
+  if(ST.schlange){const S=ST.schlange,p=freiOrt(S.x,S.z);if(p){let[x,zz]=p,w=Math.atan2(S.dx,S.dz);
+      /* Schritt für Schritt nach hinten anstellen; wo eine Wand kommt, knickt die Schlange ab */
+      for(let q=0;q<18;q++){person(wahl([0,1,5,6,0,2]),x+zw(-.1,.1),zz+zw(-.1,.1),w+PI+zw(-.25,.25),'stehen',{fest:1,reihe:1});let ok=false;
+        for(const k of[0,.5,-.5,1.05,-1.05,1.6,-1.6,2.2,-2.2]){const nx=x+Math.sin(w+k)*.7,nz=zz+Math.cos(w+k)*.7;if(frei(nx,nz)&&frei(x+Math.sin(w+k)*1.4,zz+Math.cos(w+k)*1.4)&&!L.some(o=>Math.hypot(o.x-nx,o.z-nz)<.56)){x=nx;zz=nz;w+=k;ok=true;break;}}
+        if(!ok)break;}}}
+  if(ST.brand)for(const[dx,dz,n]of[[-3.4,1,6],[1,3.6,5],[3.4,-1.6,5],[-1.5,-3.4,4]])um(ST.brand.x+dx,ST.brand.z+dz,n,.85,[0,2,3,1,0,6]);
+  if(stimm==='fest')for(let i=0;i<9;i++){const a=i*TAU/9+.2,r=R.PR*.45;um(R.cx+Math.sin(a)*r,R.cz+Math.cos(a)*r,3,.75,[5,0,6,4,1]);}
   /* Verkäuferinnen und Kunden an den Ständen */
   let n=0;for(const S of ST.staende||[]){if(n>=(g?22:12))break;const vx=Math.sin(S.ry),vz=Math.cos(S.ry);
+    if(stimm==='hunger'){n++;if(n%3===0&&frei(S.x-vx*1.15,S.z-vz*1.15))person(4,S.x-vx*1.15,S.z-vz*1.15,S.ry,'stehen',{fest:1});continue;}
     if(frei(S.x-vx*1.15,S.z-vz*1.15)){person(z()<.5?4:5,S.x-vx*1.15,S.z-vz*1.15,S.ry,'bieten',{fest:1});n++;}
     if(z()<.85&&frei(S.x+vx*1.35,S.z+vz*1.35)){person(wahl([0,5,6,1]),S.x+vx*1.35+vz*zw(-.6,.6),S.z+vz*1.35-vx*zw(-.6,.6),S.ry+PI+zw(-.3,.3),z()<.5?'stehen':'reden_b');n++;}}
   for(const A of ST.arbeit||[]){const p=freiOrt(A[0],A[1]);if(p)person(2,p[0],p[1],Math.atan2(A[2]-p[0],A[3]-p[1]),'arbeiten',{fest:1});}
@@ -120,4 +130,4 @@ function tick(dt,cam,ruht){if(!netze||!ST)return;uhr+=dt;ZEIT.value=uhr;let plan
     sk.setScalar(1);ve.y=ST.y+.035;m4.compose(ve,qu,sk);fleck.setMatrixAt(f++,m4);}
   netze.forEach((K,k)=>K.forEach((m,st)=>{m.count=zahl[k][st];m.visible=m.count>0;m.instanceMatrix.needsUpdate=true;for(const n of['aAnim','aAnimAlt','aLoop','aTon'])m.geometry.attributes[n].needsUpdate=true;}));
   fleck.count=f;fleck.instanceMatrix.needsUpdate=true;}
-return{laden,start,tick,get stand(){return L.map(a=>({x:+a.x.toFixed(2),z:+a.z.toFixed(2),kit:KITS[a.kit],clip:a.clip,v:a.art==='geht'&&a.weg?a.v:0,w:+a.w.toFixed(2),art:a.art}));},get ticks(){return uhr;}};})();
+return{laden,start,tick,get stand(){return L.map(a=>({x:+a.x.toFixed(2),z:+a.z.toFixed(2),kit:KITS[a.kit],clip:a.clip,v:a.art==='geht'&&a.weg?a.v:0,w:+a.w.toFixed(2),art:a.art,reihe:a.reihe}));},get ticks(){return uhr;}};})();

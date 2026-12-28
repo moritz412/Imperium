@@ -1,0 +1,53 @@
+# Prüfläufe auf Anstoß: läuft nur, wenn ein Zweig pruef/… hochgeladen wird. Liste in .github/pruef.json, Ergebnis im Zweig pruef-ergebnis/…
+name: Pruefung
+on:
+  push:
+    branches: ['pruef/**']
+permissions:
+  contents: write
+jobs:
+  liste:
+    runs-on: ubuntu-latest
+    outputs:
+      m: ${{ steps.a.outputs.m }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: .github }
+      - id: a
+        run: echo "m=$(jq -c . .github/pruef.json)" >> "$GITHUB_OUTPUT"
+  test:
+    needs: liste
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        t: ${{ fromJSON(needs.liste.outputs.m) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-audit --no-fund && sudo mkdir -p /opt/pw-browsers && sudo ln -sf "$(which google-chrome)" /opt/pw-browsers/chromium && google-chrome --version
+        working-directory: dev/tests
+      - name: lauf
+        env: { BEFEHL: "${{ matrix.t.c }}", NAME: "${{ matrix.t.n }}" }
+        run: |
+          mkdir -p /tmp/erg shot; export PORT=8772 NODE_PATH=$PWD/dev/tests/node_modules
+          python3 -m http.server 8772 >/dev/null 2>&1 &
+          sleep 2; cd dev/tests; S=$(date +%s)
+          (timeout 2400 bash -c "$BEFEHL"; echo "ENDE $? nach $(( $(date +%s)-S )) s") > /tmp/erg/$NAME.log 2>&1 || true
+          tail -c 200000 /tmp/erg/$NAME.log > /tmp/erg/x && mv /tmp/erg/x /tmp/erg/$NAME.log
+          cp /tmp/bild_*.png /tmp/bild_*.jpg /tmp/erg/ 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        with: { name: "erg-${{ matrix.t.n }}", path: /tmp/erg, retention-days: 2 }
+  sammeln:
+    needs: test
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: erg, merge-multiple: true }
+      - run: |
+          mkdir -p erg; cd erg; git init -q; git config user.name pruefung; git config user.email pruefung@users.noreply.github.com
+          git checkout -q -b e; echo "$GITHUB_SHA" > SHA; git add -A; git commit -qm "Ergebnis"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "HEAD:refs/heads/pruef-ergebnis/${GITHUB_REF_NAME#pruef/}"

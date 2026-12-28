@@ -4,7 +4,7 @@
    Die Kamera steht nur auf freien Feldern eines Halbmeter-Rasters; beim Aufsteigen geht sie erst senkrecht hoch, erst über den Dächern zurück.
    ==================================================================================================== */
 var BESUCH=!OPT.besuch?null:(function(){
-const Q=new URLSearchParams(OPT.standalone?location.search:''),OHNE=Q.get('ohne')==='1',BLICKQ=Q.get('blick');
+const Q=new URLSearchParams(OPT.standalone?location.search:''),OHNE=Q.get('ohne')==='1',LEUTE=!OHNE||Q.get('leute')==='1',BLICKQ=Q.get('blick');
 const ZE=.5,AUGE=1.72;
 let an=false,ST=null,NB=0,X0=0,Z0=0,ROH=null,FREI=null,HOCH=null,weg=[],ui=null,karte=null,fest=null;
 const S={x:0,z:0,yaw:0,pitch:.04,h:0,hz:0,ziehZeit:-9,uhr:0,gegangen:0};
@@ -71,7 +71,7 @@ function schritt(dt,t){S.uhr+=dt;S.h+=(S.hz-S.h)*Math.min(1,dt*7);if(S.h<.002&&S
   ziel.x=S.x;ziel.z=S.z;ziel.y=ST.y;const vor=Math.max(0,1-S.h*4)*14;ziel.x+=Math.sin(S.yaw)*vor;ziel.z+=Math.cos(S.yaw)*vor;
   dist=40+S.h*200;el=.35+S.h*.7;az=S.yaw+PI;
   kamera();
-  if(!OHNE)STADTLEUTE.tick(dt,camera);}
+  if(LEUTE)STADTLEUTE.tick(dt,camera);}
 /* ---------- Eingabe ---------- */
 const ray=new THREE.Vector3();
 function strahl(px,py){ray.set(px/innerWidth*2-1,-(py/innerHeight*2-1),.5).unproject(camera).sub(camera.position).normalize();return ray;}
@@ -80,7 +80,9 @@ function trifft(px,py){const d=strahl(px,py),o=camera.position;let best=null,bt=
     for(const[p,v,lo,hi]of[[ox,dx,-I.hb,I.hb],[o.y-ST.y,d.y,I.h>4?.4:0,I.h],[oz,dz,-I.ht,I.ht]]){if(Math.abs(v)<1e-6){if(p<lo||p>hi){b=-1;break;}continue;}let t0=(lo-p)/v,t1=(hi-p)/v;if(t0>t1)[t0,t1]=[t1,t0];a=Math.max(a,t0);b=Math.min(b,t1);}
     if(b>=a&&a<bt){bt=a;best=I;}}
   const tb=d.y<-.01?(ST.y-o.y)/d.y:1e9;return{I:best&&bt<tb+1?best:null,boden:tb<900?[o.x+d.x*tb,o.z+d.z*tb]:null,weit:[o.x+d.x*30,o.z+d.z*30]};}
-function zeige(I){if(!ui)return;if(!I){karte.classList.remove('an');return;}karte.querySelector('b').textContent=I.name;karte.querySelector('p').textContent=I.satz;karte.classList.add('an');}
+/* im Hauptspiel liefert OPT.karte(viertel) Stand und Wirkung des Viertels; der Knopf führt auf der Stadtseite zu seiner Karte */
+function zeige(I){if(!ui)return;if(!I){karte.classList.remove('an');return;}karte.querySelector('b').textContent=I.name;karte.querySelector('p').textContent=I.satz;
+  const K=OPT.karte&&I.q?OPT.karte(I.q):null,s=karte.querySelector('small'),k=karte.querySelector('button');s.textContent=K?K.zeile:'';k.textContent=K?K.knopf:'';k.dataset.q=K?I.q:'';karte.classList.toggle('mit',!!K);karte.classList.add('an');}
 function tippe(px,py){const r=trifft(px,py);zeige(r.I);const hin=(x,z)=>{const n=standort(x,z);return n?suche(S.x,S.z,n[0],n[1]):[];};
   if(r.I&&S.h<.2){return;}
   const z=r.boden||r.weit;if(r.I){weg=hin(r.I.x+Math.sin(r.I.ry)*(r.I.ht+7),r.I.z+Math.cos(r.I.ry)*(r.I.ht+7));return;}
@@ -88,13 +90,13 @@ function tippe(px,py){const r=trifft(px,py);zeige(r.I);const hin=(x,z)=>{const n
   else if(weg.length&&ui){const m=ui.querySelector('.bziel');m.dataset.x=weg[weg.length-1][0];m.dataset.z=weg[weg.length-1][1];m.classList.remove('an');void m.offsetWidth;m.classList.add('an');m.style.left=px+'px';m.style.top=py+'px';}}
 const Z=new Map();let pinch=0,tip=null;
 function eingabe(el_){
-  el_.addEventListener('pointerdown',e=>{e.stopPropagation();try{el_.setPointerCapture(e.pointerId);}catch(x){}Z.set(e.pointerId,[e.clientX,e.clientY]);tip=Z.size===1?{x:e.clientX,y:e.clientY,t:performance.now(),weit:0}:null;pinch=0;});
+  el_.addEventListener('pointerdown',e=>{e.stopPropagation();try{el_.setPointerCapture(e.pointerId);}catch(x){}Z.set(e.pointerId,[e.clientX,e.clientY]);tip=Z.size===1?{x:e.clientX,y:e.clientY,t:e.timeStamp,weit:0}:null;pinch=0;});
   el_.addEventListener('pointermove',e=>{const p=Z.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];p[0]=e.clientX;p[1]=e.clientY;
     if(Z.size>=2){const[a,b]=[...Z.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)S.hz=Math.max(0,Math.min(1,S.hz-(d-pinch)/420));pinch=d;return;}
     if(tip){tip.weit+=Math.abs(dx)+Math.abs(dy);if(tip.weit<9)return;}S.ziehZeit=S.uhr;
     if(S.h<.35){S.yaw+=dx*.0052;S.pitch=Math.max(-.55,Math.min(.7,S.pitch+dy*.004));}
     else{const k=(AUGE+185*Math.pow(S.h,2.1))/innerHeight*1.5,fx=Math.sin(S.yaw),fz=Math.cos(S.yaw),x=S.x+(dx*-fz+dy*fx)*k*-1,z=S.z+(dx*fx+dy*fz)*k;const R=ST.RI;if(Math.hypot(x-R.cx,z-R.cz)<R.rmax){S.x=x;S.z=z;}weg=[];}});
-  const los=e=>{if(!Z.delete(e.pointerId))return;if(tip&&tip.weit<9&&performance.now()-tip.t<500&&e.type==='pointerup')tippe(e.clientX,e.clientY);tip=null;pinch=0;if(!Z.size&&S.h<.35&&!frei(S.x,S.z)){const n=standort(S.x,S.z);if(n){S.x=n[0];S.z=n[1];}}};
+  const los=e=>{if(!Z.delete(e.pointerId))return;if(tip&&tip.weit<9&&e.timeStamp-tip.t<500&&e.type==='pointerup')tippe(e.clientX,e.clientY);tip=null;pinch=0;if(!Z.size&&S.h<.35&&!frei(S.x,S.z)){const n=standort(S.x,S.z);if(n){S.x=n[0];S.z=n[1];}}};
   el_.addEventListener('pointerup',los);el_.addEventListener('pointercancel',los);
   el_.addEventListener('wheel',e=>{e.preventDefault();S.hz=Math.max(0,Math.min(1,S.hz+e.deltaY*.0009));},{passive:false});
   lis(window,'keydown',e=>{const k=e.key.toLowerCase(),v={w:[0,3],s:[0,-3],arrowup:[0,3],arrowdown:[0,-3],a:[.25,0],d:[-.25,0],arrowleft:[.12,0],arrowright:[-.12,0]}[k];if(!v)return;e.preventDefault();
@@ -104,16 +106,18 @@ function oberflaeche(){
   const st=document.createElement('style');st.textContent=`#esch.besuch>*:not(#cv):not(#lade):not(#bes){display:none!important}
 #esch.besuch::before,#esch.besuch::after{display:none}
 #bes .bn{filter:drop-shadow(0 0 10px rgba(0,0,0,.6))}
-#bes{position:absolute;inset:0;z-index:40;touch-action:none;-webkit-user-select:none;user-select:none;font-family:'Alegreya Sans',system-ui,sans-serif;color:#efe4cd}
+#bes{position:absolute;inset:0;z-index:40;pointer-events:auto;touch-action:none;-webkit-user-select:none;user-select:none;font-family:'Alegreya Sans',system-ui,sans-serif;color:#efe4cd}
 #bes .bz{position:absolute;left:calc(14px + env(safe-area-inset-left));top:calc(14px + env(safe-area-inset-top));height:48px;padding:0 20px 0 14px;display:flex;align-items:center;gap:10px;border:1px solid #c9a25c;border-radius:4px;background:linear-gradient(#3a2f22,#241d16);box-shadow:0 3px 10px rgba(0,0,0,.45),inset 0 0 0 2px rgba(0,0,0,.35);color:#f3e7c9;font:17px 'Marcellus',Georgia,serif;cursor:pointer}
 #bes .bn{position:absolute;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);padding:4px 46px 7px;font:30px 'Marcellus',Georgia,serif;letter-spacing:.06em;color:#f6ead0;text-shadow:0 2px 6px rgba(0,0,0,.85),0 0 18px rgba(0,0,0,.55);pointer-events:none;white-space:nowrap}
 #bes .bn::after{content:'';position:absolute;left:8px;right:8px;bottom:0;height:2px;background:linear-gradient(90deg,transparent,#d8b56a 30%,#d8b56a 70%,transparent)}
 #bes .bk{position:absolute;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,14px);width:min(520px,86vw);padding:14px 26px 16px;text-align:center;background:linear-gradient(#2e261d,#1f1913);border:1px solid #c9a25c;border-radius:5px;box-shadow:0 10px 30px rgba(0,0,0,.55),inset 0 0 0 3px rgba(0,0,0,.35),inset 0 0 0 4px rgba(201,162,92,.35);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
-#bes .bk.an{opacity:1;transform:translate(-50%,0)}#bes .bk b{display:block;font:23px 'Marcellus',Georgia,serif;color:#e8c67e}#bes .bk p{margin:6px 0 0;font-size:17px;line-height:1.4}
+#bes .bk.an{opacity:1;transform:translate(-50%,0)}#bes .bk small,#bes .bk button{display:none}#bes .bk.mit.an{pointer-events:auto}#bes .bk.mit small{display:block;margin-top:7px;font-size:16px;color:#c9b995}
+#bes .bk.mit button{display:inline-block;margin-top:11px;min-height:46px;padding:0 26px;border:1px solid #e8c98a;border-radius:6px;background:linear-gradient(#c79a4c,#9a6f2c);color:#1c1408;font:18px 'Marcellus',Georgia,serif;cursor:pointer}#bes .bk b{display:block;font:23px 'Marcellus',Georgia,serif;color:#e8c67e}#bes .bk p{margin:6px 0 0;font-size:17px;line-height:1.4}
 #bes .bziel{position:absolute;width:34px;height:14px;margin:-7px 0 0 -17px;border:2px solid #f0d28c;border-radius:50%;opacity:0;pointer-events:none}#bes .bziel.an{animation:bz .8s ease-out}@keyframes bz{0%{opacity:.95;transform:scale(1.4)}100%{opacity:0;transform:scale(.4)}}`;
   WURZ.appendChild(st);WURZ.classList.add('besuch');
-  ui=document.createElement('div');ui.id='bes';ui.innerHTML='<div class="bziel"></div><div class="bn"></div><button class="bz"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M11 3 5 9l6 6" fill="none" stroke="#e8c67e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Zurück</button><div class="bk"><b></b><p></p></div>';
+  ui=document.createElement('div');ui.id='bes';ui.innerHTML='<div class="bziel"></div><div class="bn"></div><button class="bz"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M11 3 5 9l6 6" fill="none" stroke="#e8c67e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Zurück</button><div class="bk"><b></b><p></p><small></small><button></button></div>';
   ui.querySelector('.bn').textContent=OPT.stadtplan.ort;karte=ui.querySelector('.bk');
+  const kk=karte.querySelector('button');karte.addEventListener('pointerdown',e=>e.stopPropagation());kk.addEventListener('click',()=>{if(OPT.onEnde)OPT.onEnde({besuch:true,q:kk.dataset.q});});
   const z=ui.querySelector('.bz');z.addEventListener('pointerdown',e=>e.stopPropagation());z.addEventListener('click',()=>{if(OPT.onEnde)OPT.onEnde({besuch:true});else if(history.length>1)history.back();else location.href=location.pathname;});
   if(OHNE){for(const c of ui.children)c.style.display='none';}
   WURZ.appendChild(ui);eingabe(ui);}
@@ -122,22 +126,26 @@ function blickpunkt(q){const P=ST.plots[q]||ST.plots.markt;const g=Math.max(P.w,
   const vor=[Math.sin(P.ry),Math.cos(P.ry)],re=[Math.cos(P.ry),-Math.sin(P.ry)];
   const px=P.x+vor[0]*(g*.9+9)+re[0]*g*.45,pz=P.z+vor[1]*(g*.9+9)+re[1]*g*.45,hy=y+Math.max(15,Math.min(24,g*.7));
   let dx=P.x-px,dz=P.z-pz;const l=Math.hypot(dx,dz);dx/=l;dz/=l;const rx=-dz,rz=dx,ab=l*.2;   // rx,rz = rechts im Bild
-  return{p:[px,hy,pz],l:[P.x-rx*ab,y+2.5,P.z-rz*ab],fov:48};}
+  return{p:[px,hy,pz],l:[P.x-rx*ab,y-2,P.z-rz*ab],fov:48};}
 function start(){
   ST=STADTVIERTEL.stand;if(!ST)return false;raster();
-  const RI=ST.RI,a=RI.stra[0],q=RI.PR+[7,9,10][ST.g],P=RI.st(a,q),N=standort(P[0],P[1]),T=ST.tempel;S.x=N[0];S.z=N[1];
+  const RI=ST.RI,a=RI.stra[0],q=RI.PR+[7,9,10][ST.g],T=ST.tempel;
+  /* auf der Hauptstraße den ersten Fleck nehmen, von dem der Tempel frei zu sehen ist */
+  let N=null;for(const d of[0,-4,4,-7,8,-10]){const P=RI.st(a,q+d),n=standort(P[0],P[1]);if(!N)N=n;if(T&&n&&offen(n[0],n[1],Math.atan2(T.x-n[0],T.z-n[1]))>=9){N=n;break;}}S.x=N[0];S.z=N[1];
   /* Ankunft: Blick auf den Tempel am Forum */
   {const w=T?Math.atan2(T.x-S.x,T.z-S.z):Math.atan2(RI.cx-S.x,RI.cz-S.z);S.yaw=offen(S.x,S.z,w)>=8?w:offeneRichtung(S.x,S.z,w,9);S.pitch=.09;}
   markerWeg();   // keine Schlachtmarken: Kreise, Fahnen, Orte
   hemi.intensity*=1.55;hemi.groundColor.lerp(new THREE.Color(0xc9ae84),.5);renderer.toneMappingExposure*=1.07;   // Schatten auf Augenhöhe heller
   if(HSTADT){HSTADT.sofort=true;HSTADT.det=HANDY?1:1.45;}   // Häuser in der Nähe immer ganz: kein Punktmuster beim Stufenwechsel
-  an=true;if(BLICKQ)fest=blickpunkt(BLICKQ);if(!OHNE)STADTLEUTE.start(ST,roh);oberflaeche();kamera();return true;}
+  if(BLICKQ){hemi.intensity*=1.18;renderer.toneMappingExposure*=1.16;}   // Standbilder liegen hinter Schrift und Verlauf: etwas heller
+  an=true;if(BLICKQ)fest=blickpunkt(BLICKQ);if(LEUTE)STADTLEUTE.start(ST,roh);oberflaeche();kamera();return true;}
 /* leeres Gefecht: keine Truppen, nur die Kultur der Stadt */
 const gefecht=()=>({id:'besuch',n:OPT.stadtplan.ort,name:OPT.stadtplan.ort,seiten:['—',OPT.stadtplan.ort],einheiten:[]});
 const roster=()=>[{s:1,kultur:'roemisch',tag:''}];
 /* ---- Test- und Bildschnittstelle ---- */
 const api={get zustand(){return{x:S.x,z:S.z,yaw:S.yaw,h:S.h,frei:frei(camera.position.x,camera.position.z),hoehe:camera.position.y-ST.y,weg:weg.length,gegangen:S.gegangen};},
-  get stand(){return{info:ST.info.map(I=>({q:I.q,name:I.name,x:+I.x.toFixed(1),z:+I.z.toFixed(1),ry:+I.ry.toFixed(3),hb:I.hb,ht:I.ht,h:I.h})),plots:ST.plots,haeuser:ST.NEUH.filter(h=>!h.viertelbau&&!h.kirche).map(h=>[+h.x.toFixed(2),+h.z.toFixed(2),h.liste?h.liste.join(''):'']),cx:ST.RI.cx,cz:ST.RI.cz,PR:ST.RI.PR,stra:ST.RI.stra.slice(),rmax:ST.RI.rmax};},
+  zeigeBau(q){const I=ST.info.find(v=>v.q===q);zeige(I);return!!I;},
+  get stand(){return{schlange:ST.schlange||false,brand:ST.brand||false,info:ST.info.map(I=>({q:I.q,name:I.name,x:+I.x.toFixed(1),z:+I.z.toFixed(1),ry:+I.ry.toFixed(3),hb:I.hb,ht:I.ht,h:I.h})),plots:ST.plots,haeuser:ST.NEUH.filter(h=>!h.viertelbau&&!h.kirche).map(h=>[+h.x.toFixed(2),+h.z.toFixed(2),h.liste?h.liste.join(''):'']),cx:ST.RI.cx,cz:ST.RI.cz,PR:ST.RI.PR,stra:ST.RI.stra.slice(),rmax:ST.RI.rmax};},
   setze(o){Object.assign(S,o);if(o.h!=null)S.hz=o.h;weg=[];S.dreh=null;S.ging=false;kamera();},
   /* wie ein Spaziergänger hingestellt: freier Fleck, Blick ins Offene */
   stelle(x,z,yaw){const n=standort(x,z);S.x=n[0];S.z=n[1];S.yaw=offeneRichtung(n[0],n[1],yaw,8);S.h=S.hz=0;S.pitch=.04;weg=[];S.dreh=null;S.ging=false;kamera();},
@@ -147,6 +155,9 @@ const api={get zustand(){return{x:S.x,z:S.z,yaw:S.yaw,h:S.h,frei:frei(camera.pos
       const w=20-Math.abs(d)-Math.abs(q2)*.6;if(w>best){best=w;N=[x,z];}}
     if(!N)N=standort(vx+v[0]*6,vz+v[1]*6);
     S.x=N[0];S.z=N[1];{const w=Math.atan2(I.x-N[0],I.z-N[1]);S.yaw=offen(N[0],N[1],w)>=6?w:offeneRichtung(N[0],N[1],w,8);}S.dreh=null;S.ging=false;S.h=S.hz=0;S.pitch=.1;weg=[];kamera();return I.name;},
+  /* nur für Bilder: fester Blick (Viertel wie im Standbild oder {p,l,fov}), ohne Angabe wieder frei */
+  get hoeheGrund(){return ST.y;},
+  schau(v){fest=!v?null:typeof v==='string'?blickpunkt(v):v;kamera();},
   /* nur für Tests: Gehen ohne Zeichnen; Stelle der Kamera gegen Häuser und Dächer prüfen */
   schritte(n,dt){for(let i=0;i<n;i++)schritt(dt||.05,0);},
   lage(){const x=camera.position.x,z=camera.position.z,y=camera.position.y-ST.y,i=zi(x),j=zj(z);let inBau=false;for(const b of ST.boxen){const dx=x-b.x,dz=z-b.z;if(y<(b.h||6)&&Math.abs(dx*b.c-dz*b.s)<b.hb+.15&&Math.abs(dx*b.s+dz*b.c)<b.ht+.15){inBau=true;break;}}
@@ -154,7 +165,7 @@ const api={get zustand(){return{x:S.x,z:S.z,yaw:S.yaw,h:S.h,frei:frei(camera.pos
     return{x,z,y,inBau,nah,roh:roh(x,z),sicht:offen(x,z,S.yaw),frei:frei(x,z),dach:i>=0&&j>=0&&i<NB&&j<NB?HOCH[j*NB+i]:0};},
   get schmuck(){return ST.schmuck;},frei,roh,tippe,get leute(){return STADTLEUTE.stand;},
   /* nur für Tests: n Schritte ohne Zeichnen */ lauf(n,dt){for(let i=0;i<n;i++)STADTLEUTE.tick(dt||.05,camera);return STADTLEUTE.stand;},bildschirm(x,y,z){const v=new THREE.Vector3(x,ST.y+y,z).project(camera);return[(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight,v.z];}};
-return{gefecht,roster,start,schritt,kamera,api,get an(){return an;}};
+return{gefecht,roster,start,schritt,kamera,api,leute:LEUTE,get an(){return an;}};
 })();
 /* Testseite: grober Speicher der gezeichneten Szene (Netzdaten und Bilder), für den Vergleich Besuch / Schlachtstadt */
 if(OPT.standalone)window.__speicher=()=>{const G=new Set(),T=new Set(TEXS);let netz=0,bild=0;scene.traverse(o=>{if(o.geometry)G.add(o.geometry);if(o.isInstancedMesh){netz+=o.instanceMatrix.array.byteLength;}});
