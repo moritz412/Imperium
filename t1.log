@@ -1,0 +1,48 @@
+PASS Spiel rom 2 Runden + Fenster  ok T3
+PASS Spiel qin 2 Runden + Fenster  ok T3
+PASS Startwelt Epoche 2 + 1 Runde  ok 939
+PASS Keine Seiten-/Konsolenfehler
+SMOKE 4/4 in 69 s
+PASS Ohne Schalter keine Burg
+PASS Kleine Burg: ein Hof, Tor zu, Belagerer draußen, Besatzung drinnen, Schützen auf der Mauer  {"b":{"hof":0,"von":1,"name":"Kernburg","uhr":0,"a":0,"d":0,"offen":[false],"leiter":[false],"finale":null,"turm":0,"ergebnis":null},"w":2,"z":[[0,0,false],[0,0,false],[0,0,false],[0,0,false],[0,0,false],[0,0,false],[0,0,false],[0,0,false],[1,1,false],[1,1,false],[1,1,true],[1,1,true],[1,1,false]]}
+PASS Geschlossenes Tor hält, offenes Tor lässt durch  {"zu":[0,[1.5,-7.7]],"auf":[1,[-19.4,-4.1]],"dicht":[0,6836]}
+PASS Niemand steckt in Mauer oder Fels  [0,6836]
+PASS Leitern werden angelegt, Männer klettern und kommen im Hof an  {"an":true,"st":true,"t":33,"kl":10,"z":1,"dicht":[0,286]}
+PASS Umkämpfter Hof: die Uhr steht  [0,1,1]
+PASS Nach 15 s allein im Hof beginnt das Finale  {"mitF":[0,1,1],"vor":[13,null],"fin":["wahl",54],"g":true,"nach":"wahl2","noch":false,"f":true,"mitte":"schlacht","ph":"ende","sieg":true,"burg":{"wahl":"feuer","turm":54,"gefallen":27,"gefangen":27,"entkommen":0,"schaden":true,"abgelehnt":true},"sum":[]}
+PASS Abzug wird abgelehnt (Mut und Vorräte), nur einmal möglich, dann Feuer 20 s bis zum Sieg  {"wahl":"feuer","turm":54,"gefallen":27,"gefangen":27,"entkommen":0,"schaden":true,"abgelehnt":true}
+PASS Köpfe gehen auf (Rest, geflohen, gefallen, gefangen)  []
+PASS Volle Burg: drei Höfe, Besatzung gestaffelt  {"von":3,"zonen":[1,1,2,2],"innen":false,"aussen":true,"dritte":0,"hof":1,"name":"Vorburg","zurueck":0}
+PASS Nur der nächste Ring ist angreifbar
+PASS Die dritte Einheit wartet vor dem Hof
+PASS Zwinger genommen, danach zählt die Vorburg
+PASS Verteidiger holt den Hof zurück
+PASS Als Verteidiger: Burg gespiegelt, alle am richtigen Platz  16
+PASS Rückzug durch das geschlossene Tor in den nächsten Hof  [true,[2,1,2,2]]
+PASS Letzte Verteidiger fallen: Finale statt sofortigem Ende  ["wahl",20]
+PASS Volle Burg, Computer gegen Computer: Schlacht geht zu Ende, niemand in Mauer oder Fels  {"ph":"ende","e":"sieg","t":530,"hof":2,"erg":null,"bad":0,"n":82952}
+NICHT GEPRÜFT  Entsatz während des Finales, Antippen von Tor und Mauer mit dem Finger, Bilder je Sekunde, echtes iPad
+PASS Keine Seitenfehler  []
+ERGEBNIS: alle 19 PASS
+PASS hoehe Stufe 1: Toröffnung frei [[0,8,9]]
+PASS ring Stufe 1: Toröffnung frei [[0,8,9]]
+PASS castello Stufe 1: Toröffnung frei [[0,8,9]]
+PASS hoehe Stufe 2: Toröffnung frei [[0,8,9],[1,8,9],[2,7,9]]
+PASS ring Stufe 2: Toröffnung frei [[0,8,9],[1,8,9]]
+PASS castello Stufe 2: Toröffnung frei [[0,8,9],[1,8,9]]
+FEHLER 0
+PASS Neuer Rahmen an, alter weg  {"top":false,"rail":false,"sheet":false,"lst":true}
+PASS Heer: Symbole mit Namen, gleich groß, nichts ragt hinaus  {"t":["Marschieren","Eilmarsch","Ausheben","Lagern","Hinterhalt"],"w":[86],"u":0,"frei":true,"rei":2}
+PASS Marschieren, Lagern, Feldherr, weitere Befehle  {"m":"move","m2":"army","st":"fest","pr":"Titus Domitius","alt":true,"zurueck":true}
+PASS Rom: Leiste öffnet die Stadtseite, sechs gleich breite Kacheln, ein Tipp baut  {"auf":true,"n":6,"h":[175],"bau":true,"b":true}
+PASS Ausheben  {"n":8,"plus":1}
+PASS Fremde Stadt: Diplomatie, Geheimes  {"t":["Angreifen","Diplomatie","Geheimes","Heer"],"d":true}
+PASS Alle Orte öffnen, Chronik im Menü  [["forsch",true,false],["reich",true,false],["dipl",true,false],["hof",true,false],["gold",true,false],["menue",true,false],true]
+PASS Menü, Hilfe, dunkle Fenster  {"m":true,"h":8,"t":false,"bleibt":true,"l3":"not all"}
+PASS Schatzkammer als Schauplatz  {"auf":true,"a":0,"st":"high","n":3,"w":true,"alt":true}
+PASS Hof und Diplomatie als Schauplätze  {"hof":true,"a":0,"ern":1,"alt":true,"dip":true,"d":0,"n":14,"verh":true}
+PASS Runde beenden  {"t":20,"n":21,"w":["Forschung wählen","Etwas bauen","Runde beenden"]}
+PASS Handy quer: neuer Rahmen  {"top":false,"rail":false,"sheet":false,"lst":true,"d":{"sz":false,"m":false,"an":true,"kp":true,"busy":false}}
+PASS keine Fehler  []
+13/13
+ENDE 0 nach 252 s

@@ -1,0 +1,44 @@
+Bild start
+Bild karten
+KARTE DIV.bild s0 80x98 bg=radial-gradient(circle at 28% 18%, rgba(255, 226, 160, 0.38) rgba(0, 0, 0, 0)
+DIV.ph 55x64 bg=none rgba(0, 0, 0, 0)
+svg.sy 55x64 bg=none rgba(0, 0, 0, 0)
+use. 24x50 bg=none rgba(0, 0, 0, 0)
+IMG.pb 76x94 bg=none rgba(0, 0, 0, 0)
+BUTTON.info 40x40 bg=none rgba(0, 0, 0, 0)
+SPAN. 22x22 bg=none rgba(21, 17, 11, 0.85)
+DIV.ring 30x30 bg=conic-gradient(rgb(123, 191, 90) 65%, rgba(0, 0, 0, 0.667) 0 rgba(0, 0, 0, 0)
+I. 23x23 bg=none rgb(21, 17, 11)
+DIV.mk 0x0 bg=none rgb(233, 194, 119)
+DIV.gz 0x0 bg=none rgba(0, 0, 0, 0)
+svg. 0x0 bg=none rgba(0, 0, 0, 0)
+use. 0x0 bg=none rgba(0, 0, 0, 0)
+DIV.zst still 0x0 bg=none rgba(0, 0, 0, 0)
+svg. 0x0 bg=none rgba(0, 0, 0, 0)
+use. 0x0 bg=none rgba(0, 0, 0, 0)
+SPAN.wort 0x0 bg=none rgba(0, 0, 0, 0)
+DIV.band 80x98 bg=none rgba(0, 0, 0, 0)
+DIV.n 86x15 bg=none rgba(0, 0, 0, 0)
+DIV.stz 69x14 bg=none rgba(0, 0, 0, 0)
+DIV.zbar 52x5 bg=none rgba(0, 0, 0, 0.733)
+I. 52x5 bg=none rgb(185, 208, 137)
+B. 14x14 bg=none rgba(0, 0, 0, 0)
+DIV.mud 64x3 bg=none rgba(0, 0, 0, 0)
+I. 0x3 bg=none rgb(201, 162, 74)
+PUNKT
+IMG.pb 76x94 bg=none rgba(0, 0, 0, 0)
+svg.sy 55x64 bg=none rgba(0, 0, 0, 0)
+DIV.ph 55x64 bg=none rgba(0, 0, 0, 0)
+DIV.bild s0 80x98 bg=radial-gradient(circle at 28% 18%, rgba(255, 226, 160, 0.38) rgba(0, 0, 0, 0)
+DIV.karte 80x132 bg=none rgba(0, 0, 0, 0)
+DIV. 1194x834 bg=none rgba(0, 0, 0, 0)
+<div class="karte" title=""><div class="bild s0"><div class="ph"><svg class="sy"><use href="#sy-speer"></use></svg></div><img class="pb" alt="" src="data:image/webp;base64,UklGRngXAABXRUJQVlA4WAoAAAAgAAAAvwAAvwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggihUAABBQAJ0BKsAAwAA+USSORSOiIRN6VfA4BQSygGeQTFZv0mSM844a3cfH7to+lP/JelN6ZPTv5i/M6/KT339E96y39m9YfzpvSVyXLbfi497/Q/qQ4++qbUX+Z/fj+F61/6PwB+ReoR7U3iG2/oF2cupT4N82j/l+pf+98R77f/zPYK/o/+L/9H3AfLx9Z+jz6y9hL9gut16Kv7bnLQqRffI+oDmOkkle9xYYvJ7Te4wC/zSGWFpp36W5KpjfEMG+VEWE+ZXpEkbIuSKXiD78gPd8jHndwxCRlE8yXrrboarAbzW0aYmXD1g2jIpuU04TsTLvCOupKyIPucrpuGOXzN9ptjYPgdtsaYZtd15EubpBI2IPuGuDdy8ovLHsU36wQmXs/QzJje7v4WSGu66nv1QazlBqnNcnKaXwNUI/dO18viT/ezbeN8cUmrDjvUrHaMdkjrprUo31z8WSVhpj0Xc815ifcSjNOK/KCNXRC3JvWOAgzXT4pusNu3xRqfAsJmWphaf28N8+axnss8tujFY2DMf6sfYSilD9Qrzp4r+GnT8h59u54+XZo69IhoqwAtyw+erO8mqsbJqCdRP4kO2OGOhZS0QNvnX9Ll73mqUAtyIxbffioiuvJ4lSWIpdURyMm3ADP13Eqz047eff
+{"G":{"a":"graben","tor":[[-0.049942025440648845,3.0874392378514557],[3.7440962172372685,-127.10181991792577]],"q":[[65.27022499492274,-6.4665539587610255],[63.03966677353177,-121.4656759234002],[-69.50406124598719,-121.6980684584997]],"c":[0,-61.67201713012969]},"PG":[22.254650370181324,-83.31022724328342,-1.5417221221531678]}
+Bild graben0
+Bild graben1
+Bild graben_nah
+Bild graben_hoch
+Bild pagode
+Bild pagode2
+fehler []
+ENDE 0 nach 350 s
