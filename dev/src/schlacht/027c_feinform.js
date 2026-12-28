@@ -6,7 +6,7 @@ const uv=(a,b)=>[[0,0],[a,0],[a,b],[0,b]];
 function traufe(a,b,d,o){const K=HAUS.kit,{q4,mal}=K,ex=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],L=Math.hypot(...ex);if(L<1)return;for(let i=0;i<3;i++)ex[i]/=L;
   let inx=d[0]-a[0],inz=d[2]-a[2];const m=(inx*ex[0]+inz*ex[2]);inx-=ex[0]*m;inz-=ex[2]*m;const l=Math.hypot(inx,inz);if(l<.3)return;inx/=l;inz/=l;
   const P=(q,i,y)=>[a[0]+ex[0]*q+inx*i,a[1]+ex[1]*q+y,a[2]+ex[2]*q+inz*i],h=o.holz;
-  for(let q=.3;q<L-.2;q+=.62){const w=.055,y0=-.2,y1=-.07,i0=.04,i1=.46;
+  for(let q=.3;q<L-.2;q+=.76){const w=.055,y0=-.2,y1=-.07,i0=.04,i1=.46;
     q4('holz',P(q-w,i0,y0),P(q+w,i0,y0),P(q+w,i0,y1),P(q-w,i0,y1),uv(.08,.08),mal(h,.9));
     q4('holz',P(q-w,i1,y0),P(q+w,i1,y0),P(q+w,i0,y0),P(q-w,i0,y0),uv(.08,.3),mal(h,.55));
     for(const s of[-w,w])q4('holz',P(q+s,i1,y0),P(q+s,i0,y0),P(q+s,i0,y1),P(q+s,i1,y1),uv(.3,.08),mal(h,.7));}
@@ -25,12 +25,12 @@ function rahmen(x,y,b,h,t,o){const K=HAUS.kit,{kasten,mal}=K,H=HAUSAN.helfer;
   kasten(m,x-j-.05,y+h+.13,-.02,x+b+j+.05,y+h+.25,.07,c,'h');}
 /* Traufgesims: zwei Stufen und Zahnschnitt entlang einer Wand */
 function gesims(L,H,putz){const K=HAUS.kit,{kasten,mal}=K;kasten('putz',-.02,H-.34,-.02,L+.02,H-.27,.05,mal(putz,.95),'h');
-  for(let x=.08;x<L-.1;x+=.24)kasten('putz',x,H-.27,-.02,x+.11,H-.18,.085,mal(putz,.9),'ho');kasten('putz',-.05,H-.18,-.02,L+.05,H-.1,.13,mal(putz,1.02),'h');}
+  for(let x=.08;x<L-.1;x+=.34)kasten('putz',x,H-.27,-.02,x+.11,H-.18,.085,mal(putz,.9),'ho');kasten('putz',-.05,H-.18,-.02,L+.05,H-.1,.13,mal(putz,1.02),'h');}
 /* kannelierte Säule: attische Basis, Schaft mit 20 Kanneluren und Schwellung, korinthisches Kapitell */
 function saeule(x,y,zz,h,r,o){const K=HAUS.kit,{wo,q4,rohr,kasten,mal}=K,H=HAUSAN.helfer,c=H.MARMOR,bh=r*.62,kh=Math.min(r*2,h*.2),sh=h-bh-kh;
   wo(x,y,zz,0,()=>{kasten('marmor',-r*1.4,0,-r*1.4,r*1.4,bh*.34,r*1.4,c,'u');
     wo(0,bh*.34,0,0,()=>{rohr('marmor',r*1.2,r*1.2,bh*.28,20,c,1,r*.14);wo(0,bh*.28,0,0,()=>{rohr('marmor',r*1.08,r*1.08,bh*.16,20,mal(c,.9),1,-r*.08);wo(0,bh*.16,0,0,()=>rohr('marmor',r*1.08,r*1.04,bh*.22,20,c,0,r*.08));});});
-    const N=40,S=4,rad=t=>r*(1-.16*t+.035*Math.sin(t*Math.PI));
+    const N=32,S=3,rad=t=>r*(1-.16*t+.035*Math.sin(t*Math.PI));
     for(let s=0;s<S;s++){const t0=s/S,t1=(s+1)/S,y0=bh+sh*t0,y1=bh+sh*t1;for(let i=0;i<N;i++){const a=i/N*6.2832,b=(i+1)/N*6.2832,ka=i&1?.895:1,kb=i&1?1:.895,P=(w,k,t,yy)=>[Math.sin(w)*rad(t)*k,yy,Math.cos(w)*rad(t)*k],ao=(ka<1?.86:1);
       q4('marmor',P(a,ka,t0,y0),P(b,kb,t0,y0),P(b,kb,t1,y1),P(a,ka,t1,y1),[[i*.04,y0/2.2],[i*.04+.04,y0/2.2],[i*.04+.04,y1/2.2],[i*.04,y1/2.2]],mal(c,ao*(s===S-1?.95:1)));}}
     const yk=bh+sh,rt=r*.84;wo(0,yk,0,0,()=>{rohr('marmor',rt*1.1,rt*1.1,kh*.07,20,c,1);rohr('marmor',rt,rt*1.32,kh*.8,16,mal(c,.82),1);
@@ -53,12 +53,12 @@ function alles(ST){const K=HAUS.kit;if(!K.fein||!HSTADT||!HSTADT.haus)return;con
   const TUCH=['#8d3b28','#c9b58a','#e4dcc8','#4f6a7a','#7a6a3a','#d8c9a4','#9a5a3a'].map(lin),GRUEN=['#4c6328','#5d7430','#3f5522','#6d7c36'].map(lin),TON=['#a5673f','#96573a','#b07a4c'].map(lin),HZ=lin('#4a3522');
   const blatt=(x,y,zz,r)=>{const c=mal(wahl(GRUEN),zw(.75,1.3)),a=zw(0,6.28),b=zw(-.9,.9),u=[Math.cos(a)*r,0,Math.sin(a)*r],v=[-Math.sin(a)*Math.sin(b)*r*.7,Math.cos(b)*r*.7,Math.cos(a)*Math.sin(b)*r*.7];
     q4('stoff',[x-u[0],y,zz-u[2]],[x-v[0],y-v[1],zz-v[2]],[x+u[0],y,zz+u[2]],[x+v[0],y+v[1],zz+v[2]],uv,c);};
-  const H=[];for(let i=0;i<HSTADT.n;i++){const h=HSTADT.haus(i);if(h.h.viertelbau||h.h.kirche||Math.hypot(h.h.x-R.cx,h.h.z-R.cz)>85)continue;const g=h.g,b=g.boundingBox||(g.computeBoundingBox(),g.boundingBox),e=h.m.elements,
+  const H=[];for(let i=0;i<HSTADT.n;i++){const h=HSTADT.haus(i);if(h.h.viertelbau||h.h.kirche||Math.hypot(h.h.x-R.cx,h.h.z-R.cz)>70)continue;const g=h.g,b=g.boundingBox||(g.computeBoundingBox(),g.boundingBox),e=h.m.elements,
       sx=Math.hypot(e[0],e[1],e[2]),sz=Math.hypot(e[8],e[9],e[10]);H.push({x:h.h.x,y:h.h.y,z:h.h.z,ry:h.h.ry,w:h.h.b?h.h.b/2:Math.min(b.max.x,-b.min.x)*sx-.2,d:h.h.t?h.h.t/2:Math.min(b.max.z,-b.min.z)*sz-.2});}
   /* an der Front: Kübel, Ranken, Sonnentuch, Laterne */
   for(const h of H)wo(h.x,h.y,h.z,h.ry,()=>{const w=h.w,d=h.d+.12;
-    if(z()<.55)for(let k=0,n=1+(z()*3|0),x=zw(-w+.4,w-1.4);k<n;k++){const r=zw(.14,.24),X=x+k*.55;wo(X,0,d+.2,0,()=>{rohr('putz',r*.7,r,r*1.7,9,wahl(TON),1,r*.15);for(let j=0;j<22;j++)blatt(zw(-r,r)*1.2,r*1.7+zw(0,.45),zw(-r,r),zw(.07,.13));});}
-    if(z()<.22){const X=(z()<.5?-1:1)*(w-.25),H_=zw(2.4,4.6);kasten('holz',X-.02,0,d-.03,X+.02,H_*.8,d+.01,HZ,'hu');for(let j=0;j<150;j++){const t=z(),b=.18+.75*t*t;blatt(X+zw(-b,b)*.8,.2+H_*t+zw(-.2,.2),d+zw(0,.1),zw(.08,.15));}}
+    if(z()<.55)for(let k=0,n=1+(z()*3|0),x=zw(-w+.4,w-1.4);k<n;k++){const r=zw(.14,.24),X=x+k*.55;wo(X,0,d+.2,0,()=>{rohr('putz',r*.7,r,r*1.7,9,wahl(TON),1,r*.15);for(let j=0;j<12;j++)blatt(zw(-r,r)*1.2,r*1.7+zw(0,.45),zw(-r,r),zw(.09,.16));});}
+    if(z()<.22){const X=(z()<.5?-1:1)*(w-.25),H_=zw(2.4,4.6);kasten('holz',X-.02,0,d-.03,X+.02,H_*.8,d+.01,HZ,'hu');for(let j=0;j<80;j++){const t=z(),b=.18+.75*t*t;blatt(X+zw(-b,b)*.8,.2+H_*t+zw(-.2,.2),d+zw(0,.1),zw(.11,.19));}}
     if(z()<.3){const x0=zw(-w+.3,0),x1=x0+zw(1.3,Math.min(2.6,w)),c=wahl(TUCH),y=zw(2.55,2.85);for(let i=0;i<6;i++){const a=x0+(x1-x0)*i/6,b=x0+(x1-x0)*(i+1)/6,f=i&1?mal(c,.82):c;
           q4('stoff',[a,y-.45,d+.95],[b,y-.45,d+.95],[b,y,d-.05],[a,y,d-.05],uv,f);q4('stoff',[a,y-.66,d+.97],[(a+b)/2,y-.73,d+.98],[b,y-.66,d+.97],[b,y-.45,d+.95],uv,mal(f,.9));}
         for(const X of[x0+.03,x1-.03])kasten('holz',X-.02,y-.47,d-.05,X+.02,y-.43,d+.95,HZ);}
