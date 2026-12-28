@@ -1,0 +1,5 @@
+const {chromium}=require('playwright'),fs=require('fs');const PORT=process.env.PORT||8772;
+(async()=>{const b=await chromium.launch();for(const f of['../imperium.html','zi_alt.html']){const p=await b.newPage({viewport:{width:900,height:620}});const err=[];p.on('pageerror',e=>err.push(e.message.slice(0,200)));p.on('console',m=>{if(m.type()==='error')err.push('CON '+m.text().slice(0,200));});await p.route(/fonts\.g/,r=>r.abort());
+ await p.route(/\.html$/,r=>r.fulfill({body:fs.readFileSync(__dirname+'/'+f),contentType:'text/html; charset=utf-8'}));const t=Date.now();await p.goto(`http://localhost:${PORT}/imperium.html`,{timeout:300000});
+ for(let i=0;i<20;i++){await new Promise(r=>setTimeout(r,15000));const s=await p.evaluate(()=>{const l=document.getElementById('loading');return{h:l.hidden,t:l.innerText.replace(/\s+/g,' ').slice(0,120),g:l.dataset.gate}});if(s.h||i%4===3)console.log(f,Math.round((Date.now()-t)/1000),JSON.stringify(s));if(s.h)break;}
+ console.log(f,'Fehler',JSON.stringify(err.slice(0,8)));await p.close();}await b.close();})();
