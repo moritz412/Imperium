@@ -1,0 +1,19 @@
+[{"i":0,"n":"Krieger I","fern":false,"reit":false,"art":false,"f":[]},{"i":1,"n":"Miliz","fern":false,"reit":false,"art":false,"f":[]},{"i":2,"n":"Krieger II","fern":false,"reit":false,"art":false,"f":[]},{"i":3,"n":"Schwertkämpfer","fern":false,"reit":false,"art":false,"f":[]},{"i":4,"n":"Plänkler","fern":true,"reit":false,"art":false,"f":[]},{"i":5,"n":"Adlige Reiter","fern":false,"reit":true,"art":false,"f":["keil"]}]
+PASS Nahkampfreiter haben den Keil  [["Adlige Reiter",["keil"]]]
+PASS Aufstellung: Truppe steht sofort am neuen Platz  {"a":[-10.003481793403626,-50.01987705230713],"s":[60,-60],"m":[60.00541108007616,-60.01944059753437],"d":0.020179609017122707}
+PASS Aufstellung hinter der Stadt möglich  [1.010531650165659e-14,142,0.03012177566998715,141.9967601313955]
+PASS Rammbock, Leitern und Schützen vorher zugeteilt  {"tor":true,"leiter":true,"fern":true,"art":null,"p":[["Krieger I",-119,60,true],["Miliz",-106,112,true],["Plänkler",-114,118,true]]}
+PASS Rammbock höchstens 0,8 m/s, Leiterträger höchstens 1,15 m/s  [[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42]]
+PASS Schützen holen keine Leitern  {"wA":false,"mun":169,"schiess":true,"atk":-1}
+ZEITEN Tor/Leiter ab Beginn (s) {"v":[[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42]],"tor":55,"leiter":40,"schuetze":{"wA":false,"mun":169,"schiess":true,"atk":-1},"torhp":[0,144],"st":["kampf",35,"steht",40]}
+PASS keine Fehler  []
+7/7
+PASS Vorschau beim Ziehen
+PASS Gerade Linie: beide Einheiten marschieren an ihren Platz  [{"br":20,"tief":2,"x":-17.00600475210244,"z":-32.919998816817795,"f":-0.11538953248574363,"ziel":true},{"br":20,"tief":2,"x":18.704840298679372,"z":-28.78095467012395,"f":-0.11538953248574363,"ziel":true}]
+PASS Breite folgt der Linie  {"L":[{"i":0,"br":10,"tief":4},{"i":1,"br":10,"tief":4}],"n":[[20,2],[20,2]]}
+PASS Angekommen und ausgerichtet  [[false,null,-16.783333910521804,-33.462850038338324,-0.11538953248574363,false],[true,-0.11538953248574363,16.562618299908614,-35.1221832159798,-0.32002539192354124,true]]
+PASS Bogen wählt weiterhin aus
+PASS Schleifen ohne Sprung (Grad über dem größten Schritt)  {"schwert":0.2,"speer":0.2,"lang":0.2,"sarissa":0.2}
+PASS keine Fehler  []
+7/7
+ENDE 0 nach 118 s
