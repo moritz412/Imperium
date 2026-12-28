@@ -92,6 +92,7 @@ function zustand(u){   // -> [Zeichen, Text]
   if(u.loesen)return['zs-flucht',u.hasDest?'löst sich':'sammelt sich'];
   if(u.salveT>0)return['zs-schuss','Wurfsalve'];
   if(u.vers)return['zs-steht','getarnt'];   // kurz für die schmale Karte (versteckt im Wald)
+  if(u.faT>0)return['zs-steht','ordnet sich'];
   if(u.fa)return['zs-steht',FAEH_KURZ[u.fa]||FAEH_NAME[u.fa]];   // schmale Karte: Kurzform
   if(u.feuB>2)return['zs-flucht','im Feuer!'];
   if(u.feuW>0&&u.hasDest&&!u.engaged)return['zs-steht','vor dem Feuer'];
@@ -112,6 +113,10 @@ function vorgemerkt(u){   // Pause: was beim Weiterlaufen geschieht (28.12.)
   return null;
 }
 function moralFarbe(m){return m>55?'#7bbf5a':m>35?'#d9a63a':'#c4503f';}
+function formZeilen(u){   // Stärke und Schwäche der jetzigen Ordnung (004b)
+  const p=$('fenster').querySelector('p.fw'),T=u.ant?formW(u):FORM_LEER,k=T.stark?formName(u):'';if(!p||p.dataset.k===k)return;p.dataset.k=k;
+  p.innerHTML=k?'<b>'+T.n+'</b><br>Stark gegen '+T.stark+'<br>Schwach gegen '+T.schwach:'';p.hidden=!k;
+}
 function fensterBauen(u){
   const K=u.def,E=u.ein,e=$('fenster');
   const gear=(E.waffen||E.ruestung||E.tier||E.rang)?'Waffen: '+STUFE_NAME[E.waffen]+' · Rüstung: '+STUFE_NAME[E.ruestung]+(E.rang?' · Rang: '+E.rangName:'')+(E.tier?' · aufgewertet (Stärke ×1,2)':''):'Waffen und Rüstung: einfach';
@@ -119,12 +124,13 @@ function fensterBauen(u){
     +'<div class="zl"><span>Mannschaft</span><b data-k="m"></b></div><div class="zl"><span>Angriff</span><b data-k="a"></b></div>'
     +'<div class="zl"><span>Abwehr</span><b data-k="d"></b></div><div class="zl"><span>Moral</span><b data-k="o"></b></div><div class="zl"><span>Ausdauer</span><b data-k="f"></b></div>'
     +'<div class="zl"><span>Tempo</span><b data-k="t"></b></div><div class="zl"><span>'+(K.fern?'Reichweite':'Kampf')+'</span><b data-k="r"></b></div></div>'
-    +'<p class="fa"></p><p class="sub" style="flex-basis:100%;margin:0"></p><p class="bs"></p><p class="bs fh"></p><p class="vl"></p>';
+    +'<p class="fa"></p><p class="sub" style="flex-basis:100%;margin:0"></p><p class="bs"></p><p class="bs fw"></p><p class="bs fh"></p><p class="vl"></p>';
   e.querySelector('h3').textContent=u.name;
   e.querySelector('.w .sub').textContent='Kampagnenstärke '+fmt(E.str)+' · '+E.mann+' Mann';
   e.querySelector('.fa').textContent=(u.gen?'Feldherr: '+u.gname+' · Aura '+AURA_R+' m (Moral hält besser, Sammeln, Anfeuern). ':'')+(E.faehigkeiten.length?E.faehigkeiten.join(' · ')+'. ':'')+gear;
   e.querySelector('p.sub').textContent=E.paketGenau?'Figuren: eigenes Paket ('+E.paket+')':'Figuren vorläufig ('+E.paket+' als Ersatz)';
   e.querySelector('p.bs').textContent=E.beschreibung||'';
+  formZeilen(u);
   e.querySelector('p.fh').textContent=faehigListe(u).map(n=>FAEH_TEXT[n]).join(' ');
   e.querySelector('.vl').textContent=E.paketGenau?'':'Für diese Einheit gibt es noch keine eigenen Figuren.';
   fw={m:e.querySelector('[data-k=m]'),a:e.querySelector('[data-k=a]'),d:e.querySelector('[data-k=d]'),o:e.querySelector('[data-k=o]'),f:e.querySelector('[data-k=f]'),t:e.querySelector('[data-k=t]'),r:e.querySelector('[data-k=r]')};
@@ -229,8 +235,8 @@ function uiAktualisieren(){
     if(fensterId!==h.i){fensterId=h.i;fensterBauen(h);}
     fe.classList.add('an');
     const K=h.def;
-    txt(fw.m,h.strength+' von '+h.np);txt(fw.a,fmt(K.atk*(h.anfT>0?1.2:1)*(h.fa==='schildkroete'?.8:1)));txt(fw.d,fmt(K.def*(h.fa==='schildwall'?1.2:h.fa==='keil'?.85:1))+(h.fa==='schildwall'?' (Schildwall, von vorn)':h.fa==='keil'?' (Keil)':''));txt(fw.o,fmt(Math.max(0,h.morale))+' / '+fmt(K.mor));txt(fw.f,h.muede>.45?'erschöpft':h.muede>.22?'müde':'frisch');
-    txt(fw.t,h.fa==='schildkroete'?fmt(K.walk*.4)+' m/s (Schildkröte)':h.fa==='schildwall'?fmt(K.walk)+' m/s (kein Laufen)':fmt(K.walk)+' · '+fmt(K.run)+' m/s');txt(fw.r,K.fern?fmt(K.fern.reich)+' m · '+h.mun+'×'+(h.sperrG?' · keine freie Sicht: '+SICHT_TXT[h.sperrG]:WF(h.cx,h.cz)>.5?' · im Wald gedeckt':''):h.gedr>.3&&h.engaged?'Gedränge: Angriff schwächer':WF(h.cx,h.cz)>.5?'im Wald gedeckt':'Nahkampf');
+    txt(fw.m,h.strength+' von '+h.np);formZeilen(h);const FH=formW(h).vorn||FORM_LEER;txt(fw.a,fmt(K.atk*(h.anfT>0?1.2:1)*(FH.atk||1)));txt(fw.d,fmt(K.def*(FH.def||1))+(h.fa==='schildwall'?' (Schildwall, von vorn)':h.fa==='keil'?' (Keil)':''));txt(fw.o,fmt(Math.max(0,h.morale))+' / '+fmt(K.mor));txt(fw.f,h.muede>.45?'erschöpft':h.muede>.22?'müde':'frisch');
+    txt(fw.t,h.faNoRun?fmt(K.walk*h.faV)+' m/s (kein Laufen)':fmt(K.walk*h.faV)+' · '+fmt(K.run*h.faV)+' m/s');txt(fw.r,K.fern?fmt(K.fern.reich)+' m · '+h.mun+'×'+(h.sperrG?' · keine freie Sicht: '+SICHT_TXT[h.sperrG]:WF(h.cx,h.cz)>.5?' · im Wald gedeckt':''):h.gedr>.3&&h.engaged?'Gedränge: Angriff schwächer':WF(h.cx,h.cz)>.5?'im Wald gedeckt':'Nahkampf');
   }else{fe.classList.remove('an');fensterId=-2;}
   // Knöpfe
   const L=selListe(),hz=L.length?L[0]:null;
@@ -254,8 +260,8 @@ function uiAktualisieren(){
      btnText('bSammeln','Sammeln',cs>0?'noch '+cs+' s':'Fliehende kehren um');btnText('bAnfeuern','Anfeuern',ca>0?'noch '+ca+' s':'Moral und Angriff');btnMarke('bSammeln',cs>0?String(cs):'');btnMarke('bAnfeuern',ca>0?String(ca):'');
      $('bSammeln').style.opacity=cs>0?.55:1;$('bAnfeuern').style.opacity=ca>0?.55:1;}}
   $('bHalt').style.opacity=$('bForm').style.opacity=hz?1:.55;
-  {const wn=hz&&phase==='schlacht'?faehigWahl(hz):null;$('bFaeh').hidden=!wn;
-   btnText('bFaeh',wn?FAEH_NAME[wn]:'Fähigkeit',!hz?'Einheit wählen':!wn?'keine':FAEH_NAME[wn]+' · '+(wn==='salve'?'bereit':hz.fa===wn?'an':'aus'));btnBild('bFaeh',FAEH_BILD[wn]||'schildwall');klasse($('bFaeh'),'an',!!(hz&&hz.fa));}
+  {const wn=hz&&phase==='schlacht'?faehigWahl(hz):null,nk=!!(wn&&wn!=='salve'&&hz.ant&&hz.engaged),we=!!(hz&&hz.faT>0);$('bFaeh').hidden=!wn;$('bFaeh').style.opacity=nk?.55:1;
+   btnText('bFaeh',wn?FAEH_NAME[wn]:'Fähigkeit',!hz?'Einheit wählen':!wn?'keine':FAEH_NAME[wn]+' · '+(wn==='salve'?'bereit':nk?'im Nahkampf fest':we?'ordnet sich':hz.fa===wn?'an':'aus'));btnBild('bFaeh',FAEH_BILD[wn]||'schildwall');klasse($('bFaeh'),'an',!!(hz&&(hz.fa||we)));}
   if(hz){
     const ang=hz.stance==='angreifen';
     btnZwei('bHalt','Halten','Angreifen',ang?1:0,hz.fern?(ang?'rückt in Schussweite':'schießt vom Platz'):(ang?'stürmt auf Feinde':'steht fest'));
