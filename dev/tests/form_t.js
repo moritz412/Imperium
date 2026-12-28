@@ -27,7 +27,7 @@ check('im Nahkampf kein Wechsel, ein laufender Wechsel endet mit dem Kontakt',n.
 // spätere Epoche unverändert: sofort, keine Ordnung
 await laden([E(0,{volk:'rom',kultur:'latein',rolle:'cav',epoche:3},0,0),E(1,RO,0,120)]);
 const s=await p.evaluate(()=>{SCHLACHT.start();const L=SCHLACHT.faehig(0).liste;const r=L.length?SCHLACHT.faehigkeit(0,L[0]):null;return{L,r,fa:SCHLACHT.units[0].fa,fo:SCHLACHT.units[0].fo};});
-check('spätere Epoche: Wechsel sofort wie bisher',s.fo===''&&(!s.L.length||s.fa===s.L[0]),s);
+check('spätere Epoche: Wechsel sofort wie bisher',s.fo==='attacke'&&(!s.L.length||s.fa===s.L[0]),s);
 // Geschosse: Schildwall und Schildkröte schützen, Phalanx kaum
 const bogen1=async(z,fae,saat)=>{await laden([E(0,z,0,0),E(1,{volk:'persien',kultur:'persisch',rolle:'missile',mann:130},0,200)]);return p.evaluate(([fae,saat])=>{let q=saat;Math.random=()=>{q=q+0x6D2B79F5>>>0;let t=Math.imul(q^q>>>15,1|q);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
   const S=SCHLACHT,U=S.units;U[0].f=0;S.start();if(fae)S.faehigkeit(0,fae);S.rechne(7,1/20);S.versetzen(1,0,55);U[1].f=Math.PI;const L=()=>{let l=0;for(let k=0;k<120;k++){const m=S.soldat(k);if(m&&m.unit===0&&m.st<=3)l+=Math.max(0,m.hp);}return l;};const a=L();S.angriff(1,0);S.rechne(60,1/20);return a-L();},[fae,saat]);};
@@ -42,5 +42,24 @@ const f=await p.evaluate(()=>{const e=document.querySelector('#fenster p.fw'),b=
 check('i-Fenster: Stark gegen / Schwach gegen',/Stark gegen/.test(f.t)&&/Schwach gegen/.test(f.t),f);
 check('i-Fenster passt auf den Schirm',f.u<=f.hoehe,f);
 await p.screenshot({path:'/tmp/bild_form_fenster.png'});
+// Epochen 2–4: übliche Ordnung, Knopf, Zeilen im i-Fenster
+const U=(rolle,o)=>Object.assign({volk:'x',kultur:'latein',rolle},o);
+const SOLL={2:[[U('spear'),'speer'],[U('spear',{variante:'pikenier'}),'gewalt'],[U('cav'),'haie'],[U('cav',{kultur:'steppe',variante:'mongbog'}),'schwarm'],[U('sword'),''],[U('missile'),'']],
+  3:[[U('spear'),'gewalt'],[U('missile'),'linie'],[U('cav'),'attacke'],[U('sword',{volk:'azteken',kultur:'indigen'}),''],[U('missile',{variante:'jaeger'}),'plaenkler'],[U('sword'),'']],
+  4:[[U('spear'),'linie'],[U('sword'),'kolonne'],[U('missile',{variante:'jaeger'}),'plaenkler'],[U('cav'),'attacke'],[U('missile'),'linie'],[U('spear',{kultur:'japanisch'}),'']]};
+for(const[ep,L]of Object.entries(SOLL)){await laden(L.map(([o],k)=>E(0,Object.assign({},o,{epoche:+ep}),-90+k*30,0)).concat(E(1,Object.assign({},RO,{epoche:+ep}),0,120)));
+  const q=await p.evaluate(()=>SCHLACHT.units.slice(0,-1).map(u=>u.fo));check('Epoche '+ep+': übliche Ordnung',q.every((f,k)=>f===L[k][1]),q);}
+const fenster=async()=>{await p.evaluate(()=>{SCHLACHT.start();SCHLACHT.pause(true);SCHLACHT.waehle(0);});await p.waitForTimeout(400);await p.locator('.karte .info').first().click();
+  await p.waitForFunction(()=>document.querySelector('#fenster.an p.fw'),null,{timeout:90000}).catch(()=>0);await p.waitForTimeout(1200);
+  return p.evaluate(()=>{const e=document.querySelector('#fenster p.fw'),b=document.querySelector('#fenster').getBoundingClientRect();return{t:e&&e.innerText,u:Math.round(b.bottom),hoehe:innerHeight};});};
+for(const[ep,o,name]of[[2,U('spear'),'Speerlinie'],[3,U('spear'),'Pikenhaufen'],[4,U('spear'),'Feuerlinie']]){await laden([E(0,Object.assign({},o,{epoche:ep}),0,0),E(1,Object.assign({},RO,{epoche:ep}),0,120)]);const f=await fenster();
+  check('Epoche '+ep+': i-Fenster '+name,(f.t||'').includes(name)&&/Stark gegen/.test(f.t)&&/Schwach gegen/.test(f.t)&&f.u<=f.hoehe,f);await p.screenshot({path:'/tmp/bild_form_e'+ep+'.png'});}
+// Schildwall-Knopf der Speere: sofort an (Speerwall), Pfeile treffen ihn härter als die offene Feuerlinie
+await laden([E(0,Object.assign({},U('spear'),{epoche:2}),0,0),E(1,Object.assign({},RO,{epoche:2}),0,120)]);
+const sw=await p.evaluate(()=>{SCHLACHT.start();const r=SCHLACHT.faehigkeit(0,'schildwall'),u=SCHLACHT.units[0];return{r,fa:u.fa,lauf:u.faNoRun,v:u.faV};});
+check('Epoche 2: Speerwall sofort, ohne Laufen, langsamer',sw.r===true&&sw.fa==='schildwall'&&sw.lauf&&sw.v<1,sw);
+// Ritter: Keil wird zum Reiterkeil, Zeile im i-Fenster
+await laden([E(0,Object.assign({},U('cav'),{epoche:2}),0,0),E(1,Object.assign({},RO,{epoche:2}),0,120)]);
+await p.evaluate(()=>{SCHLACHT.start();SCHLACHT.faehigkeit(0,'keil');});const rk=await fenster();check('Epoche 2: Ritter mit Knopf im Reiterkeil',/Reiterkeil/.test(rk.t||''),rk.t);
 check('keine Fehler',!fehler.length,fehler.slice(0,3));
 console.log(`ERGEBNIS ${ok} ok, ${schlecht} fehlgeschlagen`);await b.close();process.exit(schlecht?1:0);})();
