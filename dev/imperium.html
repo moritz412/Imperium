@@ -32880,7 +32880,7 @@ const BURG_KAMPAGNE=true;
 function burgGeht(ti,gel,E,att){if(!BURG_KAMPAGNE||ep()!==2||!gel||!gel.mauer||!gel.mauer.sturm||gel.mauer.stil||gel.mauer.art!=='stein'||pKind(ti)!=='burg'||isCapP(ti))return false;const d=E.filter(e=>e.s===(att?1:0)&&!e.verst);
   return d.length>0&&d.length<=7&&d.filter(e=>e.rolle==='cav'&&e.tag!=='gen').length<=2&&!d.some(e=>e.rolle==='art'||e.rolle==='ele');}
 function burgAus(ti,gel,E,att){const s=S.sieges&&S.sieges[ti],w=S.prov[ti].b.walls||0,f=S.prov[ti].owner,n=E.filter(e=>e.s===(att?1:0)&&!e.verst).length;
-  return{stufe:w>=2||n>5?2:1,seite:gel.mauer.seite,saat:1+ti%40,schaden:gel.mauer.schaden,vorrat:Math.max(0,3+w-(s?s.t||0:0)),entsatz:S.armies.some(a=>a.f===f&&a.p!==ti&&a.units.length&&ADJ[ti].includes(a.p)),pluendert:false};}
+  return{stufe:w>=2||n>5?2:1,seite:gel.mauer.seite,saat:1+ti%40,schaden:gel.mauer.schaden,vorrat:Math.max(0,3+w-(s?s.t||0:0)),entsatz:S.armies.some(a=>a.f===f&&a.p!==ti&&a.units.length&&[...ADJ[ti]].includes(a.p)),pluendert:false};}
 function eschGeeignet(a,ti){
   try{if(ESCH||!eschGewollt()||!S||S.mp||typeof schlachtKern!=='function')return false;
     // Mauern (22.12.): sturmreif = Sturm in der neuen Schlacht (gel.mauer.sturm), vorher treffen sich die Heere vor den Toren
