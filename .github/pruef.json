@@ -1,0 +1,1 @@
+[{"n": "alt", "c": "node -r ./cloud.js tex_bild.js besuch hoch alt"}, {"n": "salt", "c": "node -r ./cloud.js tex_bild.js sturm hoch alt"}]
