@@ -1,0 +1,1 @@
+[{"n": "k2vg", "c": "node -r ./cloud.js kamp2_t.js 8772 g"}, {"n": "k2vr", "c": "node -r ./cloud.js smoke.js; node -r ./cloud.js welt_t.js; node -r ./cloud.js wende_t.js; node -r ./cloud.js bote_t.js"}]
