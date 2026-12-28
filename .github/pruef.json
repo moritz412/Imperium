@@ -1,0 +1,1 @@
+[{"n": "dbg", "c": "node -r ./cloud.js ru_dbg.js"}]
