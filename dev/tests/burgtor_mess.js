@@ -1,0 +1,10 @@
+// node -r ./cloud.js burgtor_mess.js [bauweise] [saaten] – Kampf am geschlossenen Burgtor: wer steht auf der falschen Seite, wer kämpft durch das Tor (Meldung Moritz 28.12.)
+const {chromium}=require('playwright');const PORT=process.env.PORT||8772;
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:600,height:420}});p.setDefaultTimeout(400000);p.on('pageerror',e=>console.log('FEHLER',e.message));await p.route(/fonts\.g/,r=>r.abort());
+for(const saat of (process.argv[3]||'3').split(',')){await p.goto(`http://localhost:${PORT}/dev/proto/schlacht_spiel.html?g=niedrig&gel=plain&klima=mittelmeer&saat=${saat}&burg=${process.env.ST||1}&art=${process.argv[2]||'castello'}&bsaat=3`);await p.waitForFunction(()=>window.SCHLACHT&&SCHLACHT.phase==='aufstellung');
+const r=await p.evaluate(()=>{window.requestAnimationFrame=()=>0;const S=SCHLACHT,B=S._bu,L=S._wa.L,tor=L.find(q=>!q.k&&q.ring===0),o={art:B.P.art,tor:[tor.x,tor.z,tor.hb,tor.lat],start:S.units.map(u=>[u.side,u.name,u.strength,B.zone(u.cx,u.cz),!!u.wehr])};S.start();S.pause(true);S.kiSeiten(true,true);const V=[];
+ let durch=0,falsch=0,beisp=[];for(let t=0;t<600&&S.phase==='schlacht';t++){S.rechne(1,1/20);const zu=!S._wa.o.length;if(zu){for(const u of S.units)if(u.state!=='wartet')for(const id of u.occ){if(id<0)continue;let q;try{q=S.soldat(id);}catch(e){continue;}if(q.st>2)continue;const z=B.zone(q.x,q.z);if(!u.wehr&&(u.side===0?z>0:z===0)){falsch++;if(beisp.length<4)beisp.push([t,u.name,z,B.toB(q.x,q.z).map(v=>+v.toFixed(1))]);}if(q.foe>=0){const f=S.soldat(q.foe);if(f&&!u.wehr&&B.zone(f.x,f.z)!==z)durch++;}}}
+  if(t%30===29)V.push([t+1,Math.round(tor.hp),tor.offen?'offen':'zu',S._wa.o.map(x=>x.art).join(),...S.units.map(u=>u.strength+(u.state==='flieht'?'f':u.engaged?'k':''))]);}
+ Object.assign(o,{durch,falsch,beisp,V,q0:Object.keys(S.soldat(S.units[0].occ[0])),ende:S.units.map(u=>[u.side,u.name,'tot '+u.gef,'fl '+u.fled,'Ab '+(u.kills||0)]),phase:S.phase});return o;});
+for(const k in r)if(k!=='V')console.log(k,JSON.stringify(r[k]));for(const v of r.V)console.log(v.join(' '));}
+await b.close();})();

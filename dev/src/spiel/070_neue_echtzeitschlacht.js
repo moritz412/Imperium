@@ -39,7 +39,7 @@ function wetterVon(ti){   // Wetter einer Provinz in dieser Runde: fest je Runde
   return w;
 }
 const eschVolk=(f,ti)=>{const F=S&&S.fac&&S.fac[f]||{};let g='';try{const c0=capitalOf(f),c=c0!=null&&c0>=0?c0:ti;if(facCul(f)==='indigen'&&c!=null&&!/azt|maya|taras|tlax/.test(facPid(f)||''))g={meso:'',anden:' inka',nordam:' irokesen'}[eschStil(c)]||'';}catch(e){}return{stamm:String(facPid(f)||F.people||f||'')+g,gewehr:!!F.gun};};   // für die Figuren der Völker Amerikas
-function eschBild(f,u){   // außerhalb Europas das Bild aus der Kampagne (dort hat jedes Volk seine eigenen), sonst die Schlachtkarten
+function eschBild(f,u){if(u.r==='art'&&(!u.v||u.v==='chinkat')&&(u.ep===1||u.ep===2))try{const n=u.v?VARIANTS[u.v].n:unitName(f,'art',u.ep),b=PIC.unit(f,'art',u.ep,n,false);if(b)return b;}catch(e){}   // Katapulte und Bliden: Bild der Kampagne statt der Ballista   // außerhalb Europas das Bild aus der Kampagne (dort hat jedes Volk seine eigenen), sonst die Schlachtkarten
   try{return(u.v?!SP_IMGS.includes(u.v)||u.v==='machimoi':PIC.figur(f,u.r))||(!u.v||!SP_IMGS.includes(u.v))&&['cn','jp','sea','ind','afr','hab','ame','stp'].includes(CUL_ART(f))?PIC.unit(f,u.r,u.ep==null?0:u.ep,unitName(f,u.r,u.ep==null?0:u.ep),false)||undefined:undefined;}catch(e){return undefined;}
 }
 const CUL_ART=f=>({habescha:'hab',chinesisch:'cn',koreanisch:'cn',japanisch:'jp',suedostasiatisch:'sea',khmer:'sea',suedost:'sea',indisch:'ind',indigen:'ame',afrikanisch:'afr',steppe:'stp'})[facCul(f)];

@@ -145,7 +145,7 @@ if(BU){(()=>{
     for(const u of U){if(u.side!==att)continue;if(gone(u)||u.state==='flieht'){u.wA=null;continue;}if(u.wZ&&(u.wZ.offen||u.mun<=0))u.wZ=null;const q=u.wA;if(!q)continue;
       if(q.offen||q.leiter||q.ring!==S.hof){u.wA=null;if(!u.engaged&&(u.side===1||KIS[0]||!u.hasDest)&&q.ring===S.hof&&!BU.voll(u,...Wmit[S.hof])){const p=Wmit[S.hof];befehl(u.i,p[0],p[1],false);}continue;}
       BU.lok(q,u.cx,u.cz);if(u.engaged||Math.abs(BU.bl)>5||BU.bd<-10||BU.bd>0)continue;const m=u.strength/Math.max(1,u.np);u.wT+=dt;
-      const w0=ob.find(v=>Math.hypot(v.cx-q.x,v.cz-q.z)<20);
+      const w0=ob.find(v=>v.wehr&&Math.hypot(v.cx-q.x,v.cz-q.z)<24);   // Steine wirft nur, wer oben steht, nicht wer hinter dem Tor wartet (Moritz 28.12.)
       if(w0){u.stT=(u.stT||0)-dt;if(u.stT<=0){u.stT=1.5+Math.random()*1.2;for(let t=0;t<6;t++){const id=u.occ[(Math.random()*u.np)|0];if(id<0||sSt[id]>S_KAMPF)continue;if(u.fa==='schildkroete'&&Math.random()<.7)break;sHP[id]-=.9;spritzer(sX[id],sZ[id],0,-WA.s,3);ereignis('treffer_fern',sX[id],sZ[id]);u.morale-=.35;if(sHP[id]<=0)sterbeDir(id,0,WA.s,w0,1);break;}}}
       if(!q.k){wandSchaden(q,(u.ele?5.5:WA.ram?3.1:1.15)*m*(1+(u.anfT>0?.2:0))*dt);if(Math.random()<dt*(WA.ram||u.ele?.8:2)){ereignis(WA.ram||u.ele?'ramme':'schild',qx(q,-3),qz(q,-3));staub(qx(q,-3.4),qz(q,-3.4),2,.8,.35);}}
       else{if(w0&&!w0.wehr&&u.wT>7*ZK&&Math.random()<dt*.045/ZK){u.wT=2;u.morale-=2.5;for(let t=0;t<3;t++){const id=u.occ[(Math.random()*Math.min(u.np,u.br*2))|0];if(id>=0&&sSt[id]<=S_KAMPF){sHP[id]-=1.6;if(sHP[id]<=0)sterbeDir(id,0,WA.s,w0,1);}}staub(qx(q,-4),qz(q,-4),8,1.8,.5);ereignis('leiter',qx(q,-3),qz(q,-3));hinweis(u.side===0?'Sie stoßen die Leitern um!':'Eure Männer stoßen die Leitern um!');}

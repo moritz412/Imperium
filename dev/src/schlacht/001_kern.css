@@ -113,6 +113,7 @@
 #esch .plak i[data-m]:not([data-m=""])::after{content:attr(data-m);position:absolute;right:-6px;top:-2px;min-width:24px;height:22px;padding:0 5px;border-radius:11px;background:var(--gold);color:#1c1408;font:700 13.5px/22px var(--f1);text-shadow:none}
 #esch .plak span{display:block;max-width:100%}
 #esch .plak b{font:inherit;display:block;white-space:nowrap}
+#esch .plak b.zwei em{display:block;font-style:normal;opacity:.45;font-size:.88em;line-height:1.15}#esch .plak b.zwei em.an{opacity:1;color:#ffdf9a;font-size:1em}@media (max-height:500px){#esch .plak b.zwei em:not(.an){display:none}}
 #esch .plak small{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;opacity:0;white-space:nowrap}
 #esch .plak:active i{transform:scale(.93)}
 #esch .plak:focus-visible i{outline:2px solid #ffdf9a;outline-offset:3px}
@@ -255,9 +256,9 @@
 #esch #fenster .bild{width:40px;height:56px}#esch #fenster .w{display:grid;grid-template-columns:1fr 1fr;column-gap:10px;align-content:start}#esch #fenster .w h3,#esch #fenster .w .sub{grid-column:1/-1}#esch #fenster>p.sub,#esch #fenster>.vl{display:none}
 }
 /* Gruppen (28.12.): Bronzezeichen an Karte und Wappen */
-#esch .karte .gz{position:absolute;left:-7px;top:calc(var(--kh,108px)*.34);width:26px;height:26px;z-index:4;display:none;filter:drop-shadow(0 2px 3px #000c)}
+#esch .karte .gz{position:absolute;left:-7px;top:calc(var(--kh,108px)*.34);width:30px;height:30px;z-index:4;display:none;filter:drop-shadow(0 2px 3px #000c)}
 #esch .karte .gz.an{display:block}#esch .karte .gz svg{display:block;width:100%;height:100%;pointer-events:none}
-#esch .karte .gz::after{content:"";position:absolute;left:-9px;top:-9px;right:-9px;bottom:-9px}
+#esch .karte .gz::after{content:"";position:absolute;left:-11px;top:-11px;right:-11px;bottom:-11px}
 #esch .karte.sel.multi .mk{left:auto;right:4px}
 #esch .bnr .gz{position:absolute;left:-13px;bottom:-4px;width:27px;height:27px;display:none;text-decoration:none;filter:drop-shadow(0 1px 3px #000e)}
 #esch .bnr .gz.an{display:block}#esch .bnr .gz svg{display:block;width:100%;height:100%}
@@ -271,11 +272,13 @@
 #esch #ordn .ok span{font:700 12px/1.1 var(--f1);min-height:28px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 2px 1px;color:var(--ink)}
 #esch #ordn .ok.on{border-color:#ffdf9a;box-shadow:0 0 0 1px #ffdf9a,inset 0 0 14px #ffcf6a55}#esch #ordn .ok:active{transform:scale(.96)}
 #esch #ordn .ok.leer{border-style:dashed}#esch #ordn .ok.leer em{height:62px;display:grid;place-items:center;font:400 34px/1 var(--f1);font-style:normal;color:var(--gold)}
-#esch #ordn .tr{width:1px;flex:none;background:#8a6a3870;margin:2px 1px}
+#esch #ordn .otr{width:1px;flex:none;background:#8a6a3870;margin:2px 1px}
 #esch #ordn .weg{position:absolute;right:0;top:0;width:36px;height:36px;border:0;background:none;padding:0;color:#e9c9a0;font-size:19px;line-height:1;text-align:right;text-shadow:0 1px 3px #000}
 #esch #ordn .weg::before{content:"×";position:absolute;right:5px;top:2px}
 #esch #ordn>.x{position:absolute;right:-12px;top:-30px;width:44px;height:44px;border:0;background:none;color:var(--gold);font-size:26px;line-height:1;text-shadow:0 1px 4px #000,0 0 8px #000}
 @media (max-height:500px){#esch #ordn{bottom:calc(var(--sb) + 92px);max-width:calc(100vw - var(--sl) - var(--sr) - 150px)}#esch #ordn .oz{gap:4px;padding:4px}#esch #ordn .ok{width:72px}#esch #ordn .ok canvas{height:46px}#esch #ordn .ok span{min-height:26px;font-size:12px}#esch #ordn .ok.leer em{height:46px}}
+#esch #zziele{position:fixed;inset:0;z-index:3;pointer-events:none}#esch #zziele[hidden]{display:none}#esch .mplatz.ziel.an{color:#1c1408;background:radial-gradient(circle at 50% 35%,#ffe0a0,#d6a54c);border-color:#fff0c8;box-shadow:0 0 18px #ffcf6acc,0 3px 10px #000a}
+#esch .mplatz.ziel.wund::after{content:"";position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(#e2b964 calc(var(--hp)*1%),#6b2a1e 0);-webkit-mask:radial-gradient(closest-side,#0000 calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(closest-side,#0000 calc(100% - 4px),#000 calc(100% - 3px))}
 #esch #mplaetze{position:fixed;inset:0;z-index:3;pointer-events:none}#esch #mplaetze[hidden],#esch .mplatz[hidden]{display:none}
 #esch .mplatz{all:unset;box-sizing:border-box;position:absolute;left:0;top:0;width:52px;height:52px;padding:10px;border-radius:50%;pointer-events:auto;cursor:pointer;color:#f0cd85;background:radial-gradient(circle at 50% 35%,#3a2c1cee,#17110bee);border:2px solid #c79a4c;box-shadow:0 3px 10px #000a,inset 0 0 0 2px #0006;-webkit-tap-highlight-color:transparent}
 #esch .mplatz:active{color:#1c1408;background:#e2b964}#esch .mplatz svg{display:block;width:100%;height:100%}
