@@ -1,0 +1,4 @@
+Werte [{"modus":"alt","maenner":80,"zeichenaufrufe":5,"dreiecke":2022482},{"modus":"neu","maenner":80,"zeichenaufrufe":73,"dreiecke":1169622}]
+Rechenzeit je Bild (Cloud, Chromium, 80 Mann) [{"modus":"alt","sim_ms":0.218,"instanzen_ms":0.033},{"modus":"neu","sim_ms":0.202,"instanzen_ms":0.096}]
+Seitenfehler 0
+ENDE 0 nach 102 s
