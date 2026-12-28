@@ -13,7 +13,7 @@ for(const stand of['klein','gross']){
   /* Gehen: kreuz und quer, dabei jede Stellung prüfen */
   const g=await p.evaluate(()=>{const A=STADTBESUCH,s=A.stand;let n=0,schlecht=[],eng=[],weg=0,q=7;const z=()=>{q=(q*16807)%2147483647;return q/2147483647;};
     const ziele=s.info.map(I=>[I.x+Math.sin(I.ry)*(I.ht+2),I.z+Math.cos(I.ry)*(I.ht+2)]);for(let i=0;i<14;i++){const a=z()*6.28,r=z()*s.rmax*.8;ziele.push([s.cx+Math.sin(a)*r,s.cz+Math.cos(a)*r]);}
-    for(const Zt of ziele){if(A.geheZu(Zt[0],Zt[1]))weg++;for(let i=0;i<600&&A.zustand.weg;i++){A.schritte(1,.08);const l=A.lage();n++;if(l.inBau||!l.roh||l.nah<.45)schlecht.push([+l.x.toFixed(1),+l.z.toFixed(1),l.inBau,l.frei,l.nah]);}for(let i=0;i<60;i++)A.schritte(1,.08);const s2=A.lage().sicht;if(s2<4)eng.push(+s2.toFixed(1));}
+    for(const Zt of ziele){if(A.geheZu(Zt[0],Zt[1]))weg++;for(let i=0;i<2000&&A.zustand.weg;i++){A.schritte(1,.08);const l=A.lage();n++;if(l.inBau||!l.roh||l.nah<.45)schlecht.push([+l.x.toFixed(1),+l.z.toFixed(1),l.inBau,l.frei,l.nah]);}for(let i=0;i<60;i++)A.schritte(1,.08);const s2=A.lage().sicht;if(s2<4)eng.push(+s2.toFixed(1));}
     return{n,schlecht:schlecht.slice(0,5),zahl:schlecht.length,eng,weg,ziele:ziele.length};});
   ok(stand+': Kamera beim Gehen nie in einem Haus',g.n>300&&g.zahl===0&&g.weg>g.ziele*.8,g);
   ok(stand+': am Ziel steht die Kamera nie vor einer Wand (Sicht mindestens 4 m)',g.eng.length===0,g.eng);

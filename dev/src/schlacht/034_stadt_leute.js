@@ -65,13 +65,15 @@ const m4=new THREE.Matrix4(),qu=new THREE.Quaternion(),ve=new THREE.Vector3(),sk
 function tick(dt,cam,ruht){if(!netze||!ST)return;uhr+=dt;ZEIT.value=uhr;let planen=2;const cx=cam.position.x,cz=cam.position.z,nah=cam.position.y-ST.y<6;
   for(const a of L){if(a.art!=='geht')continue;
     if(!a.weg){a.pause-=dt;setze(a,'stehen',1);if(a.pause<=0&&planen>0){planen--;const p=zufallsZiel(a.x,a.z,40);a.weg=p&&suche(a.x,a.z,p[0],p[1]);if(!a.weg)a.pause=1;}continue;}
+    /* kommt jemand nicht voran: neuer Weg, und kurz ohne Ausweichen durch das Gedränge */
+    a.ct=(a.ct||0)+dt;a.durch=Math.max(0,(a.durch||0)-dt);if(a.ct>4){if(a.cp&&Math.hypot(a.x-a.cp[0],a.z-a.cp[1])<.8){a.durch=3;a.weg=null;a.pause=.1;}a.cp=[a.x,a.z];a.ct=0;if(!a.weg)continue;}
     const P=a.weg[0];let tx=P[0],tz=P[1];const lx=tx-a.x,lz=tz-a.z,ld=Math.hypot(lx,lz)||1e-6;
     /* Die Stelle folgt genau dem geprüften Weg, die Figur dreht sich weich hinterher. Rechts halten, wo Platz ist */
     if(ld>1.5){const x=a.x+lx/ld*1.4-lz/ld*a.spur,zz=a.z+lz/ld*1.4+lx/ld*a.spur;if(sicht(a.x,a.z,x,zz)){tx=x;tz=zz;}}
     let w=Math.atan2(tx-a.x,tz-a.z),tempo=1,vx=Math.sin(w),vz=Math.cos(w);
     /* dem Betrachter Platz lassen; um andere herumgehen */
     if(nah&&Math.hypot(cx-a.x,cz-a.z)<1.5&&(cx-a.x)*vx+(cz-a.z)*vz>0){if((a.stau=(a.stau||0)+dt)<2.5){setze(a,'stehen',1);continue;}a.weg=null;a.pause=.2;a.stau=0;continue;}a.stau=0;
-    for(const o of L){if(o===a)continue;const ex=o.x-a.x,ez=o.z-a.z,r=ex*ex+ez*ez;if(r<.8&&ex*vx+ez*vz>.12){const w2=w+(ex*vz-ez*vx>0?-1:1)*.9;if(frei(a.x+Math.sin(w2)*.6,a.z+Math.cos(w2)*.6)){w=w2;vx=Math.sin(w);vz=Math.cos(w);}tempo=.7;break;}}
+    for(const o of L){if(a.durch)break;if(o===a)continue;const ex=o.x-a.x,ez=o.z-a.z,r=ex*ex+ez*ez;if(r<.8&&ex*vx+ez*vz>.12){const w2=w+(ex*vz-ez*vx>0?-1:1)*.9;if(frei(a.x+Math.sin(w2)*.6,a.z+Math.cos(w2)*.6)){w=w2;vx=Math.sin(w);vz=Math.cos(w);}tempo=.7;break;}}
     const e=Math.atan2(Math.sin(w-a.dreh),Math.cos(w-a.dreh));a.dreh+=Math.max(-dt*5,Math.min(dt*5,e));
     setze(a,a.gang,a.v/(GEHV*a.gr));
     const st=a.v*dt*tempo*(Math.abs(e)>1.6?.35:1);let nx=a.x+vx*st,nz=a.z+vz*st;
@@ -80,7 +82,7 @@ function tick(dt,cam,ruht){if(!netze||!ST)return;uhr+=dt;ZEIT.value=uhr;let plan
     a.x=nx;a.z=nz;
     if(Math.hypot(P[0]-a.x,P[1]-a.z)<Math.max(.45,st*1.5)){a.weg.shift();if(!a.weg.length){a.weg=null;a.pause=z()<.55?zw(.1,.5):zw(2,7);}}}
   /* nie ineinander: wer unterwegs ist, weicht zur Seite (Standfiguren bleiben stehen) */
-  for(const a of L){if(a.art!=='geht')continue;for(const o of L){if(o===a)continue;let ex=a.x-o.x,ez=a.z-o.z,r=ex*ex+ez*ez;if(r>=.36)continue;r=Math.sqrt(r);if(r<.01){ex=Math.sin(a.dreh+1.6);ez=Math.cos(a.dreh+1.6);r=1;}
+  for(const a of L){if(a.art!=='geht'||!a.weg||a.durch)continue;for(const o of L){if(o===a)continue;let ex=a.x-o.x,ez=a.z-o.z,r=ex*ex+ez*ez;if(r>=.36)continue;r=Math.sqrt(r);if(r<.01){ex=Math.sin(a.dreh+1.6);ez=Math.cos(a.dreh+1.6);r=1;}
       const q=Math.min(.6-r,dt*1.6)/r,x=a.x+ex*q,zz=a.z+ez*q;if(frei(x,zz)){a.x=x;a.z=zz;}}}
   /* Zeichnen: Stufe nach Entfernung */
   pm.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);frust.setFromProjectionMatrix(pm);
