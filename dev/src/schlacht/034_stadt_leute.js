@@ -55,8 +55,15 @@ function start(st,freiFn){FO=null;ST=st;frei=freiFn;rs=90+st.plan.saat*13;uhr=0;
   /* dichter auf dem Forum und in der Hauptstraße */
   for(let i=0;i<[4,7,9][g];i++){const a=i*2.39+.4,r=R.PR*(.22+.6*((i*4)%7)/7);um(R.cx+Math.sin(a)*r,R.cz+Math.cos(a)*r,2+(i%3===0),.7,[[0,5],[1,6,4],[6,0],[3,2],[4,5,0]][i%5]);}
   for(let i=0;i<[3,5,6][g];i++){const P=R.st(R.stra[0],R.PR+2+i*6.5);um(P[0]+(i%2?2.1:-2.1),P[1]+zw(-1,1),2+(i%3===1),.65,[[5,0],[1,4],[6,6],[0,2]][i%4]);}
+  const stimm=st.plan.stimmung;
+  /* Hunger: eine Schlange vor dem Speicher · Unruhe: dichte Haufen um das Feuer · Fest: mehr Gruppen auf dem Forum */
+  if(ST.schlange){const S=ST.schlange;let q=0;for(let i=0;i<30&&q<14;i++){const d=i*.66,knick=d>5?d-5:0,x=S.x+S.dx*(d-knick)+S.dz*knick+zw(-.12,.12),zz=S.z+S.dz*(d-knick)-S.dx*knick+zw(-.12,.12);
+      if(!frei(x,zz))continue;if(person(wahl([0,1,5,6,0,2]),x,zz,Math.atan2(-S.dx,-S.dz)+zw(-.3,.3),'stehen',{fest:1}))q++;}}
+  if(ST.brand)for(const[dx,dz,n]of[[-3.4,1,6],[1,3.6,5],[3.4,-1.6,5],[-1.5,-3.4,4]])um(ST.brand.x+dx,ST.brand.z+dz,n,.85,[0,2,3,1,0,6]);
+  if(stimm==='fest')for(let i=0;i<9;i++){const a=i*TAU/9+.2,r=R.PR*.45;um(R.cx+Math.sin(a)*r,R.cz+Math.cos(a)*r,3,.75,[5,0,6,4,1]);}
   /* Verkäuferinnen und Kunden an den Ständen */
   let n=0;for(const S of ST.staende||[]){if(n>=(g?22:12))break;const vx=Math.sin(S.ry),vz=Math.cos(S.ry);
+    if(stimm==='hunger'){n++;if(n%3===0&&frei(S.x-vx*1.15,S.z-vz*1.15))person(4,S.x-vx*1.15,S.z-vz*1.15,S.ry,'stehen',{fest:1});continue;}
     if(frei(S.x-vx*1.15,S.z-vz*1.15)){person(z()<.5?4:5,S.x-vx*1.15,S.z-vz*1.15,S.ry,'bieten',{fest:1});n++;}
     if(z()<.85&&frei(S.x+vx*1.35,S.z+vz*1.35)){person(wahl([0,5,6,1]),S.x+vx*1.35+vz*zw(-.6,.6),S.z+vz*1.35-vx*zw(-.6,.6),S.ry+PI+zw(-.3,.3),z()<.5?'stehen':'reden_b');n++;}}
   for(const A of ST.arbeit||[]){const p=freiOrt(A[0],A[1]);if(p)person(2,p[0],p[1],Math.atan2(A[2]-p[0],A[3]-p[1]),'arbeiten',{fest:1});}
