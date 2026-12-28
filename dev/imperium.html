@@ -13820,7 +13820,7 @@ function importGoods(f){const F=S.fac[f],E=F.eco;if(!E)return;const st=F.store||
       sx[g]-=amt;st[g]=(st[g]||0)+amt;X.exp=(X.exp||0)+cost;X.expG=X.expG||{};X.expG[g]=(X.expG[g]||0)+amt;paid+=cost;d.used=(d.used||0)+amt;left-=amt;const I=F.imp[g]||(F.imp[g]={amt:0,from:[]});I.amt+=amt;if(!I.from.includes(x))I.from.push(x);}}
   F.impPaid=paid;}
 function goodSrcHtml(g){const f=S.player,F=S.fac[f],G=GOODS[g],own=provsOf(f),PP={};for(const pi of own)PP[pi]=provProd(pi);
-  const fm=v=>(Math.round(v*10)/10).toLocaleString('de-DE');let h=`<h2>${G.i} ${G.n}: woher?</h2><p class="sub">Lager ${fm((F.store||{})[g]||0)} · Preis ${fm(priceOf(g))}</p>`;
+  const fm=v=>(Math.round(v*10)/10).toLocaleString('de-DE');let h=`<h2>${G.i} ${G.n}: woher?</h2><p class="sub">Lager ${fm((F.store||{})[g]||0)} · Preis ${fm(priceOf(g))}</p>`;{const kn=kontNamen(f,g);if(kn)h+=`<p class="note">In Übersee lagern: ${kn}. ${KONT.fern.has(g)?'':'Übers Meer kommt davon nur, was der Heimat fehlt.'}</p>`;}
   const prod=own.filter(pi=>(PP[pi][g]||0)>0.05).sort((a,b)=>PP[b][g]-PP[a][g]);
   h+=`<h3>Eigene Erzeugung</h3>`+(prod.length?`<div class="pchips">${prod.slice(0,10).map(provChip).join('')}</div>`:'<p class="note">Keine deiner Provinzen erzeugt diese Ware.</p>');
   const deps=Object.keys(DEPOSITS).filter(k=>DEPOSITS[k].g===g),C=ECO_CHAINS.find(c=>c.out===g),opts=[];
@@ -13860,15 +13860,36 @@ const AUTO_TXT=['Noch nichts. In der Antike kommen alle Waren aus eigenen Betrie
 // Startausstattung: Neu gewonnene Provinzen beginnen in späteren Epochen nicht leer
 function epochKit(pi){const P=S.prov[pi],e=ep();if(e<1||!P||P.owner==='frei')return;const put=(k,lv)=>{if((P.b[k]||0)>=lv)return;if(!(P.b[k]>0)&&!BUILDINGS[k].free&&slotsUsed(pi)>=slotsOf(pi))return;P.b[k]=lv;};
   put('farm',1);if(e>=3){put('market',1);put(roadKey(pi),1);}if(e>=4)put('farm',2);}
+/* ===== Lager je Kontinent (28.12., Wunsch Moritz; konzept: regulär nur Fernhandelswaren übers Meer). Schalter KONT_AN.
+   Heimat = der Erdteil der Hauptstadt samt allem, was über Land daran hängt. Überseeische Besitzungen (nur über See erreichbar) liefern Fernwaren wie bisher ins Reichslager;
+   alles andere bleibt im Lager ihres Erdteils. Fehlt der Heimat etwas, geht eine Sonderfracht hinüber (10 % Verlust). Was das Überseelager nicht fasst, wird dort verkauft.
+   Nichts zu tun für den Spieler; Handel mit Partnern bleibt unverändert. ===== */
+let KONT_AN=true;
+const KONT={fracht:0.1,polster:8,bau:{holz:24,stein:24,ziegel:16,eisen:8,waffen:8,pferde:6,metall:8,geschuetz:4,pulver:4},fern:new Set(['weihrauch','bernstein','purpur','seide','gewuerz','zucker','pelz','kaffee','tabak','porzellan','edel','salpeter'])};
+function kontUebersee(f,NETW){if(!KONT_AN||f==='horde')return null;const cap=capitalOf(f);if(cap==null)return null;const own=provsOf(f),mine=new Set(own),heim=PCENTER[cap].th,seen=new Set(own.filter(pi=>PCENTER[pi].th===heim)),Q=[...seen];
+  while(Q.length){const c=Q.pop();for(const n of ADJ[c])if(mine.has(n)&&!seen.has(n)&&!(isSeaLink(c,n)&&PCENTER[c].th!==PCENTER[n].th)){seen.add(n);Q.push(n);}}
+  const U={};let any=false;for(const pi of own)if(!seen.has(pi)&&!NETW.iso.has(pi)){U[pi]=PCENTER[pi].th;any=true;}return any?U:null;}
+// Sonderfracht: die Heimat auf den Bedarf der letzten Runde (doppelt, plus Polster) auffüllen
+function kontNachschub(F,st,use,need){const L=F.kl;if(!L)return;const E=F.eco||{},vor=E.use||null,fehlt=F.fehlt||{};
+  for(const g of GKEYS){let da=0;for(const th in L)da+=L[th][g]||0;if(da<=0)continue;
+    let ziel=vor?2*((vor[g]||0)+(fehlt[g]||0))+(KONT.bau[g]||KONT.polster):Infinity;if(GOODS[g].food)ziel=Math.max(ziel,2*need/GOODS[g].food+10);
+    const will=Math.min(da,Math.max(0,ziel-(st[g]||0))/(1-KONT.fracht));if(will<=0)continue;for(const th in L)L[th][g]=(L[th][g]||0)*(1-will/da);st[g]=(st[g]||0)+will*(1-KONT.fracht);F.kf=(F.kf||0)+will;}}
+// Überlauf der Überseelager: Verkauf vor Ort zum gewohnten Satz
+function kontUeberlauf(f,F){const L=F.kl;if(!L)return 0;const own=provsOf(f),r=saleRate(f);let sale=0;
+  for(const th in L){const P=own.filter(pi=>PCENTER[pi].th===+th),cap=30+8*P.length+20*P.reduce((s,pi)=>s+(S.prov[pi].b.lagerhaus||0),0);
+    for(const g in L[th]){const v=L[th][g];if(v>cap){sale+=(v-cap)*priceOf(g)*r;L[th][g]=cap;}L[th][g]=Math.round(L[th][g]*10)/10;}}return sale;}
+function kontNamen(f,g){const L=S.fac[f]&&S.fac[f].kl;if(!KONT_AN||!L)return'';return Object.keys(L).filter(th=>(L[th][g]||0)>=0.5).map(th=>`${THEATERS[th].name} ${Math.round(L[th][g])}`).join(', ');}
 function ecoRound(f){
   const F=S.fac[f],st=F.store||(F.store={}),own=provsOf(f),prod={},use={};
   const add=(g,v)=>{if(v<=0)return;st[g]=(st[g]||0)+v;prod[g]=(prod[g]||0)+v;};
   const take=(g,v)=>{const h=Math.max(0,Math.min(st[g]||0,v));st[g]=(st[g]||0)-h;if(h>0)use[g]=(use[g]||0)+h;return h;};
-  const NETW=supplyNet(f),isoFr={};
+  const NETW=supplyNet(f),isoFr={};const UE=kontUebersee(f,NETW);
+  if(UE){const alt=F.kl||{};F.kl={};for(const pi in UE){const th=UE[pi];F.kl[th]=F.kl[th]||alt[th]||{};}}else delete F.kl;F.kf=0;
   for(const pi of own){const o=provProd(pi);
     if(NETW.iso.has(pi)){const need=2.6*S.prov[pi].pop;let have=0;for(const g of['getreide','fisch'])have+=(o[g]||0)*GOODS[g].food;isoFr[pi]=Math.min(1.2,have/Math.max(0.1,need));continue;}
-    const k=transLoss(f,NETW.dist[pi]);for(const g in o)add(g,o[g]*k);}
+    const k=transLoss(f,NETW.dist[pi]),ue=UE?UE[pi]:null;for(const g in o){const v=o[g]*k;if(ue!=null&&!KONT.fern.has(g)){if(v>0){F.kl[ue][g]=(F.kl[ue][g]||0)+v;prod[g]=(prod[g]||0)+v;}}else add(g,v);}}
   const needEst=own.filter(pi=>!NETW.iso.has(pi)).reduce((s,pi)=>s+2.6*S.prov[pi].pop,0);
+  if(UE)kontNachschub(F,st,use,needEst+0.3*S.armies.filter(a=>a.f===f).reduce((s,a)=>s+a.units.length,0));
   const CEN=guildCenters(f);F.cen=CEN;const GQ=F.ghq&&CEN[F.ghq.r]&&CEN[F.ghq.r][F.ghq.k]?F.ghq:null;
   for(const pi of own){if(NETW.iso.has(pi))continue;const b0=S.prov[pi].b,zf=1+0.2*(b0.zunfthaus||0),cz=CEN[PROV_DEF[pi].reg]||{},b=(zf>1||Object.keys(cz).length||(GQ&&b0[GQ.k]>0))?Object.fromEntries(Object.entries(b0).map(([k,v])=>[k,EKEYS.includes(k)?v*zf*(cz[k]?1.25:1)*(cz[k]&&hasPriv(f,PROV_DEF[pi].reg,k)?1.25:1)*(GQ&&GQ.k===k?(GQ.r===PROV_DEF[pi].reg?1.2:1.1):1):v])):b0;
     if(b0.druckerei){const k=Math.min(b0.druckerei,st.papier||0);take('papier',k);add('schreib',1*b0.druckerei+2*k);}
@@ -13929,7 +13950,7 @@ function ecoRound(f){
     if(lvlOf(pi)>=2&&!NETW.iso.has(pi)){civS+=P.sup.s;civN++;cS+=P.sup.c;}if(lvlOf(pi)>=4&&!NETW.iso.has(pi)){nS+=P.sup.n;nN++;}}
   tierR[0]=fr;tierR[1]=civN?cS/civN:1;tierR[2]=nN?nS/nN:1;
   const civR=civN?civS/civN:1,luxR=needR.schmuck!=null?needR.schmuck:null;
-  const cap=storeCap(f);let sale=0;
+  const cap=storeCap(f);let sale=kontUeberlauf(f,F);
   const HOLD=F.hold||{};for(const g of GKEYS){const v=st[g]||0,hold=HOLD[g]&&g!=='edel',sell=g==='edel'?v:hold?0:Math.max(0,v-cap);if(sell>0){st[g]=v-sell;sale+=sell*priceOf(g)*(g==='edel'?1:saleRate(f));}if(hold&&v>cap*2)st[g]=cap*2;st[g]=Math.round((st[g]||0)*10)/10;}
   F.eco={prod,use,foodProd:Math.round(foodProd*10)/10,foodNeed:Math.round(need*10)/10,foodArmy:Math.round(0.3*units*10)/10,foodStock:Math.round(((st.getreide||0)+(st.fisch||0)*GOODS.fisch.food+(st.brot||0)*GOODS.brot.food)*10)/10,foodR:need>0?Math.min(1.2,got/need):1,civR,civN,sale:Math.round(sale*EPOCH_INC[ep()]),buy,cap,isoFr,iso:[...NETW.iso],schrR,libs,luxR,tierPop,tierR,needR};
 }
@@ -15740,7 +15761,7 @@ function startScenario(id){const D=SCEN[id];if(!D)return;newGame(D.slot);S.addon
   S.known=PROV_DEF.map(()=>false);for(const r of D.reveal||[]){if(REG[r])REG[r].provs.forEach(i=>S.known[i]=true);else if(PI[r]!=null)S.known[PI[r]]=true;}discover();
   for(const x of PLAYABLE)if(S.fac[x]){S.fac[x].dyn=null;S.fac[x].cand=null;S.fac[x].hof={};}
   try{if(D.house)dynOf(D.slot).house=D.house;}catch(e){}
-  try{const R=dynOf(D.slot).ruler;const hero=D.armies.find(x=>x.hero);if(R&&hero){R.n=D.ruler||hero.hero;R.age=42;}}catch(e){}
+  try{const R=dynOf(D.slot).ruler;const hero=D.armies.find(x=>x.hero);if(R&&hero){R.n=D.ruler||hero.hero;R.age=42;if(D.sex)R.sex=D.sex;}}catch(e){}
   if(PI[D.cap]!=null)S.fac[D.slot].capP=PI[D.cap];for(const f in (D.caps||{})){const i=PI[D.caps[f]];if(i!=null&&S.fac[f]&&S.prov[i].owner===f)S.fac[f].capP=i;}// v202: eigene Hauptstädte je Reich
   // v212: Häfen und Startflotten aus dem Szenario (Wikinger starten mit Langschiffen)
   for(const id2 of D.ports||[]){const i=PI[id2];if(i!=null)S.prov[i].b.port=Math.max(S.prov[i].b.port||0,1);}
@@ -19000,6 +19021,144 @@ kampZiel('naresuan','Akt III · Die säumigen Feldherren','Akt III · Zwei Front
  'Birma kann nach jeder Regenzeit wiederkommen, und im Osten wartet Kambodscha. Bevor Naresuan gegen Lovek zieht, müssen Norden und Hauptstadt gedeckt sein.',
  {cond:'heere',orte:[['sukhothai'],['ayutthaya']],txt:'Je ein Heer in Sukhothai und in Ayutthaya.'},{gold:300});
 
+/* ===================== Geschichten Amerika und Afrika: Tzitzipandácuare, Amanirenas, Askia Muhammad (Schalter GESCH_AAM) ===================== */
+const GESCH_AAM=true;
+if(GESCH_AAM){
+Object.assign(PEOPLE,{kusch:{name:'Kusch',color:'#8a3a22',prefix:'Heer',desc:'Das Königreich am mittleren Nil mit der Hauptstadt Meroe.',next:[]},
+  sonni:{name:'Sonni Baru',color:'#6a4a2a',prefix:'Heer',desc:'Die Anhänger des Hauses Sonni.',next:[]},
+  mossi_r:{name:'Mossi-Reiche',color:'#7a2a2a',prefix:'Heer',desc:'Reiterreiche südlich des Niger-Bogens.',next:[]},
+  hausa_s:{name:'Hausa-Städte',color:'#2a6a5a',prefix:'Heer',desc:'Ummauerte Handelsstädte zwischen Niger und Tschadsee.',next:[]}});
+Object.assign(SC_LEG,{
+  tzitzi:{h:'Tzitzipandácuare',cul:['indigen'],tr:['taktiker','standhaft'],r:{n:'Kupferäxte vom See',d:'Angriff aller Heere +3 %',k:'atk',v:0.03}},
+  amanirenas:{h:'Amanirenas',cul:['afrikanisch','aegyptisch'],tr:['standhaft','tapfer'],r:{n:'Der Kopf unter der Schwelle',d:'Ordnung +0,5',k:'order',v:0.5}},
+  askia:{h:'Askia Muhammad',cul:['afrikanisch','berber','arabisch'],tr:['richter','ausbilder'],r:{n:'Die geeichten Maße',d:'Steuern +5 %',k:'tax',v:0.05}}});
+const aamSpawn=(f,id,u,gen)=>{const i=PI[id];if(i!=null)scenArmy(f,i,u,gen);try{refreshOwnership();}catch(e){}};
+const aamWahl=(t,txt,frage,flag,a,b,img)=>({t,img,txt,vo:txt,g:{cond:'choice',flag:'k_'+flag,txt:frage},rew:{gold:0},choice:[a,b]});
+Object.assign(SCEN,{
+ tzitzi:{n:'Herren des Sees',sub:'Tzitzipandácuare und die Purépecha',ruler:'Tzitzipandácuare',ep:3,year:1454,ypt:0.4,slot:'tarasken',people:'tarasken',cul:'indigen',turns:64,img:'am_tribut',startGold:450,
+  desc:'1454. Am See von Pátzcuaro teilen sich drei Städte die Herrschaft, die einst Tariácuri begründet hat. Tzitzipandácuare will sie unter einem Herrn vereinen. Jenseits der Berge im Osten wächst der Dreibund.',
+  win:'Die Purépecha blieben, was kein anderes Volk in der Nachbarschaft der Mexica war: unbesiegt von ihnen. Ihre Grenzfesten hielten, ihre Schmiede gossen Kupfer und Bronze. Erst eine Generation nach dem Fall Tenochtitlans verloren sie ihre Selbstständigkeit an die Spanier. Ihre Sprache wird in Michoacán bis heute gesprochen.',
+  lose:'Die Städte am See gehen wieder eigene Wege. Wer allein steht, zahlt bald Tribut an das Hochtal.',
+  feats:['Die drei Städte am See','Kupfer und Bronze','Der Sieg bei Taximaroa'],
+  own:{tarasken:['michoacan'],azteken:['tenochtitlan'],samniten:['oaxaca'],tarent:['veracruz']},free:['zacatecas'],
+  peopleOf:{tarasken:'tarasken',azteken:'azteken',samniten:'mixteken',tarent:'totonaken'},
+  armies:[{f:'tarasken',p:'michoacan',hero:'Tzitzipandácuare',u:[['missile','tarbog'],['missile','tarbog'],['spear'],['spear'],['sword','jaguar'],['sword']]},
+   {f:'tarasken',p:'michoacan',gen:'Zuangua',u:[['missile','tarbog'],['spear'],['sword']]},
+   {f:'azteken',p:'tenochtitlan',gen:'Moctezuma Ilhuicamina',u:[['sword','jaguar'],['spear'],['spear'],['missile']]},
+   {f:'samniten',p:'oaxaca',u:[['spear'],['missile']]},{f:'tarent',p:'veracruz',u:[['spear'],['missile']]}],
+  allies:[],wars:[],cap:'michoacan',
+  reveal:['neuspanien'],
+  names:{michoacan:['Michoacán','Tzintzuntzan'],zacatecas:['Chichimekenland','Zacatecas'],tenochtitlan:['Anáhuac','Tenochtitlan']},
+  chapter:{t:'Herren des Sees: Tzitzipandácuare und die Purépecha',img:'am_tribut',txt:'Am See von Pátzcuaro, um 1454. Die Alten erzählen von Tariácuri, der aus Jägern und Fischern ein Herrscherhaus machte und die Macht auf drei Städte verteilte: Pátzcuaro, Ihuatzio und Tzintzuntzan. Jetzt regiert in Tzintzuntzan sein Nachfahr Tzitzipandácuare. Er ist der Irecha, und er will, dass es nur einen Irecha gibt.',steps:[
+   {t:'Akt I · Das Feuer des Curicaueri',txt:'Curicaueri, der Gott des Feuers, hat den Vorfahren das Land versprochen. Solange sein Holz brennt, gehört es ihnen. Errichte in Tzintzuntzan die großen Plattformen, die Yácatas: Baue den Tempel auf Stufe II.',g:{cond:'bau',k:['temple'],lv:2,p:'michoacan',txt:'Tempel II in Tzintzuntzan.'},rew:{gold:200,order:1}},
+   aamWahl('Akt I · Drei Städte, ein Herr','Die Herren von Pátzcuaro und Ihuatzio sind Verwandte. Sie erinnern daran, dass Tariácuri die Macht geteilt hat. Tzitzipandácuare kann Tribut und Heeresfolge in Tzintzuntzan bündeln oder den Vettern ihre Würde lassen.','Über die drei Städte entscheiden.','tz_sitz',
+     {l:'Alles nach Tzintzuntzan',d:'Steuern +12 % für 40 Runden, Ordnung −1 für 10 Runden',act:'tz_sitz'},{l:'Den Vettern ihre Würde lassen',d:'Ordnung +2 für 30 Runden',act:'tz_rat'}),
+   {t:'Akt II · Der Norden',txt:'Nördlich des Sees beginnt das Land der Jäger, die die Nahua Chichimeken nennen. Auch die Vorfahren der Herren vom See rühmen sich dieser Herkunft. Wer die Wege dort hält, sichert Obsidian, Häute und Krieger. Nimm Zacatecas.',g:{hold:['zacatecas']},rew:{gold:300}},
+   {t:'Akt II · Kupfer und Bronze',txt:'Die Schmiede vom See gießen Kupfer und Bronze zu Äxten, Nadeln, Zangen und Schellen, wie es kaum ein anderes Volk in Mittelamerika versteht. Gib dem Handwerk einen Ort: Baue in Tzintzuntzan einen Markt oder ein Lagerhaus auf Stufe II.',g:{cond:'bau',k:['market','lagerhaus'],lv:2,p:'michoacan',txt:'Markt oder Lagerhaus II in Tzintzuntzan.'},rew:{gold:250,tax:0.05}},
+   {t:'Akt III · Die Grenze im Osten',txt:'Kaufleute berichten, dass in Tenochtitlan ein neuer Herrscher die Krieger mustert. Entlang der östlichen Grenze lässt der Irecha Posten und Wälle anlegen. Baue Mauern in Tzintzuntzan.',g:{build:['walls',1,'michoacan']},rew:{gold:200}},
+   {t:'Akt III · Taximaroa',img:'am_blumenkrieg',txt:'1479 zieht Axayácatl mit dem Heer des Dreibunds nach Westen. Bei Taximaroa treffen sie auf die Krieger vom See: auf Bogenschützen, Schleuderer und Männer mit Äxten aus Kupfer. Gewinne 2 Schlachten.',g:{wins:2},rew:{gold:400}},
+   {t:'Akt IV · Die Schatzkammer des Irecha',txt:'Auf den Inseln im See liegen Gold, Silber, Federn und feine Stoffe, der Schatz des Herrschers und seiner Götter. Ein volles Haus ernährt die Grenzfesten. Sammle 1000 Gold.',g:{gold:1000},rew:{gold:0}}],
+   end:{t:'Der Irecha',txt:'Die Krieger des Dreibunds sind geschlagen, nur ein Teil von ihnen kehrt über die Berge zurück. Sie werden die Grenze noch oft versuchen und nicht durchbrechen. Was soll von dieser Herrschaft bleiben?',opts:[
+     {l:'Die Grenzfesten',d:'Garnisonen +20 % für 40 Runden',fx:{gar:0.2}},{l:'Die Werkstätten',d:'Steuern +15 % für 40 Runden',fx:{tax:0.15}},{l:'Das eine Haus am See',d:'Ordnung +2 für 40 Runden',fx:{order:2}}]}},
+  hooks:{5:f=>{SCX.war('azteken',f);aamSpawn('azteken','tenochtitlan',[['sword','jaguar'],['sword','jaguar'],['spear'],['spear'],['missile']],'Axayácatl');addLog('Axayácatl zieht mit dem Heer des Dreibunds nach Westen.',true,'bad');}},
+  gold:f=>SCX.own('zacatecas',f)},
+ amanirenas:{n:'Amanirenas',sub:'Die Kandake gegen Rom',ruler:'Amanirenas',sex:'f',ep:0,year:-25,ypt:0.1,slot:'numider',people:'kusch',cul:'afrikanisch',turns:60,img:'ev_goldkarawane_af',startGold:600,
+  desc:'25 v. Chr. Seit fünf Jahren ist Ägypten römisch. Der neue Präfekt behandelt die Länder südlich von Syene als Schutzgebiet und verlangt Abgaben. In Meroe herrscht die Kandake Amanirenas.',
+  win:'Strabo, der den römischen Präfekten kannte, beschreibt die Kandake als eine Frau von männlichem Mut, die ein Auge verloren hatte. Ihre Gesandten trafen Augustus auf Samos. Er gewährte ihnen, was sie verlangten, und erließ den Tribut. Kusch blieb unabhängig und baute noch jahrhundertelang Tempel und Pyramiden.',
+  lose:'Die Legionen stehen in Napata und bleiben. Meroe zahlt Tribut, und über die Grenze am Nil bestimmt der Präfekt in Alexandria.',
+  feats:['Eine Herrscherin führt','Nubische Bogenschützen','Frieden mit Augustus'],
+  own:{numider:['meroe','dongola','faras'],rom:['assuan','thebais','memphis','alexandria','numidien']},free:['alwa','beja'],
+  peopleOf:{numider:'kusch'},
+  armies:[{f:'numider',p:'faras',hero:'Amanirenas',u:[['missile','nubbow'],['missile','nubbow'],['missile','nubbow'],['spear'],['spear'],['spear'],['sword'],['cav']]},
+   {f:'numider',p:'dongola',gen:'Prinz Akinidad',u:[['missile','nubbow'],['spear'],['sword']]},
+   {f:'rom',p:'assuan',u:[['sword'],['spear']]},{f:'rom',p:'memphis',u:[['sword'],['sword'],['spear'],['cav']]}],
+  allies:[],wars:[['numider','rom']],cap:'meroe',capGrace:6,
+  reveal:['nubien','aegypten'],
+  names:{meroe:['Meroe','Meroe'],dongola:['Napata','Napata'],faras:['Unternubien','Primis'],assuan:['Syene','Syene']},
+  chapter:{t:'Amanirenas: Die Kandake gegen Rom',img:'ev_goldkarawane_af',txt:'Meroe, im Jahr 25 v. Chr. Zwischen den Pyramiden der Vorfahren und den Öfen, in denen Eisen geschmolzen wird, herrscht Amanirenas. Im Norden hat sich die Welt verändert: Kleopatra ist tot, Ägypten gehört Augustus. Sein Präfekt ließ in Philae eine Inschrift setzen, die Kusch zu einem Reich unter römischem Schutz erklärt. Nun ist ein Teil der Besatzung nach Arabien abgezogen.',steps:[
+   {t:'Akt I · Syene',txt:'Syene, die Insel Elephantine und der Tempel von Philae sind schwach besetzt. Wer jetzt zuschlägt, zeigt Rom, dass Kusch keinen Schutzherrn braucht. Nimm Syene.',g:{hold:['assuan']},rew:{gold:300}},
+   aamWahl('Akt I · Der Kopf des Augustus','Auf den Plätzen von Syene stehen Bildnisse des neuen Herrn Ägyptens. Die Krieger stürzen sie und bringen einen Kopf aus Bronze nach Süden, mit Augen aus Stein und Glas.','Über den Bronzekopf entscheiden.','am_kopf',
+     {l:'Unter die Tempelschwelle legen',d:'Jeder, der eintritt, tritt auf den Kaiser. Ordnung +2 für 30 Runden',act:'am_kopf'},{l:'Als Pfand verwahren',d:'Händler zahlen 500 Gold Vorschuss auf den späteren Rückkauf',act:'am_pfand'}),
+   {t:'Akt II · Petronius',txt:'Der Präfekt Publius Petronius sammelt, was er hat: weniger Männer als Kusch, aber in Reih und Glied geschult. Er marschiert nilaufwärts. Stelle dich ihm und gewinne eine Schlacht.',g:{wins:1},rew:{gold:300}},
+   {t:'Akt II · Napata brennt nicht wieder',txt:'Napata am heiligen Berg ist die alte Stadt der Könige. Strabo berichtet, Petronius habe sie zerstört. Lass es nicht so weit kommen: Halte Napata 6 Runden.',g:{cond:'holdfor',ids:['dongola'],n:6,k:'am_napata',txt:'Napata 6 Runden halten.'},rew:{gold:300}},
+   {t:'Akt III · Primis',txt:'Auf dem Felsen von Primis über dem Nil entscheidet sich, wo die Grenze läuft. Wer die Festung hält, sieht jedes Schiff. Halte Unternubien 5 Runden.',g:{cond:'holdfor',ids:['faras'],n:5,k:'am_primis',txt:'Unternubien (Primis) 5 Runden halten.'},rew:{gold:300}},
+   aamWahl('Akt III · Die Gesandten','Petronius lässt ausrichten, wer Klage führe, solle sie dem Kaiser selbst vortragen. Augustus weilt auf der Insel Samos, weit jenseits des Meeres. Man kann Gesandte schicken oder weiterkämpfen.','Über die Gesandtschaft entscheiden.','am_samos',
+     {l:'Gesandte nach Samos',d:'Friede mit Rom, Steuern +10 % für 40 Runden',act:'am_samos'},{l:'Weiter Krieg führen',d:'Angriff +8 % für 30 Runden',act:'am_krieg'}),
+   {t:'Akt IV · Das Reich der Kandaken',txt:'Krieg und Verhandlung sind nur die halbe Herrschaft. Die Götter wollen Häuser. Baue den Tempel in Meroe auf Stufe II.',g:{build:['temple',2,'meroe']},rew:{gold:0}}],
+   end:{t:'Kandake',txt:'Kein Tribut verlässt Meroe. Die Grenze liegt dort, wo die Heere von Kusch sie gehalten haben. Was soll von Amanirenas bleiben?',opts:[
+     {l:'Die Bogenschützen',d:'Angriff +10 % für 40 Runden',fx:{atk:0.1}},{l:'Die Tempel',d:'Ordnung +2 für 40 Runden',fx:{order:2}},{l:'Die Wege nach Norden',d:'Steuern +15 % für 40 Runden',fx:{tax:0.15}}]}},
+  hooks:{2:f=>{aamSpawn('rom','assuan',[['sword','legion'],['sword','legion'],['spear'],['cav']],'Publius Petronius');addLog('Petronius zieht nilaufwärts.',true,'bad');}},
+  gold:f=>SCX.own('thebais',f)},
+ askia:{n:'Askia Muhammad',sub:'Die Ordnung von Gao',ruler:'Askia Muhammad',ep:3,year:1493,ypt:0.5,slot:'numider',people:'songhai',cul:'afrikanisch',turns:70,img:'ev_goldkarawane_af',startGold:500,
+  desc:'1493. Sonni Ali hat am Niger ein großes Reich erobert und ist auf dem Heimweg gestorben. Sein Sohn Sonni Baru folgt ihm. Der Heerführer Muhammad Turre erkennt ihn nicht an.',
+  win:'Askia Muhammad gab Songhai Ämter, Statthalter, ein stehendes Heer und geeichte Maße. Timbuktu wurde eine der großen Städte der Gelehrsamkeit. 1528, alt und erblindet, setzte ihn sein eigener Sohn ab. Sein Grab in Gao steht noch heute. Das Reich hielt bis zum Einfall aus Marokko 1591.',
+  lose:'Sonni Barus Anhänger behaupten sich. Das Reich am Niger zerfällt wieder in die Herrschaften, aus denen Sonni Ali es zusammengezwungen hatte.',
+  feats:['Thronstreit am Niger','Pilgerfahrt und Gelehrte','Salz- und Goldwege'],
+  own:{numider:['timbuktu'],seleukiden:['gao'],rom:['mali_k'],ptolemaeer:['mossi'],araber:['air'],aksum:['hausa']},free:['numidien'],
+  peopleOf:{numider:'songhai',seleukiden:'sonni',rom:'mali',ptolemaeer:'mossi_r',araber:'tuareg',aksum:'hausa_s'},
+  armies:[{f:'numider',p:'timbuktu',hero:'Askia Muhammad',u:[['cav','mandinka'],['cav','mandinka'],['spear'],['spear'],['spear'],['missile','malibog'],['missile','malibog'],['sword']]},
+   {f:'numider',p:'timbuktu',gen:'Umar Komdiagha',u:[['cav','mandinka'],['spear'],['missile','malibog']]},
+   {f:'seleukiden',p:'gao',gen:'Sonni Baru',u:[['cav','mandinka'],['spear'],['spear'],['missile','malibog'],['sword']]},
+   {f:'rom',p:'mali_k',u:[['cav','mandinka'],['spear'],['missile','malibog']]},
+   {f:'ptolemaeer',p:'mossi',u:[['cav'],['spear'],['missile']]},{f:'araber',p:'air',u:[['cav'],['spear']]},{f:'aksum',p:'hausa',u:[['spear'],['missile']]}],
+  allies:[],wars:[['numider','seleukiden']],cap:'timbuktu',
+  reveal:['sahel_w','sahel_o','sahara'],
+  names:{gao:['Gao','Gao'],timbuktu:['Timbuktu','Timbuktu']},
+  chapter:{t:'Askia Muhammad: Die Ordnung von Gao',img:'ev_goldkarawane_af',txt:'Am Niger, im Frühjahr 1493. Sonni Ali hat Timbuktu und Djenné genommen und die Flüsse mit Kriegsbooten beherrscht. Er war gefürchtet, auch von den Gelehrten. Nun ist er tot. In Gao trägt sein Sohn Sonni Baru die Würde. Muhammad Turre, einer der erfahrensten Heerführer des Vaters, verlangt, dass der neue Herr sich offen zum Islam bekennt. Baru lehnt ab.',steps:[
+   {t:'Akt I · Anfao',txt:'Bei Anfao, nahe Gao, stehen sich die Heere des alten Reiches gegenüber. Wer hier siegt, bekommt Flotte, Reiterei und Schatz. Nimm Gao.',g:{hold:['gao']},rew:{gold:400}},
+   aamWahl('Akt I · Die Gelehrten von Timbuktu','Unter Sonni Ali sind Gelehrte aus Timbuktu geflohen. Der Askia ruft sie zurück. Sie erwarten Gehör bei Hof und Ruhe vor den Steuereinnehmern.','Über die Gelehrten entscheiden.','as_gel',
+     {l:'Steuerfreiheit und Richterämter',d:'Ordnung +2 für 30 Runden, Forschung +10 % für 30 Runden',act:'as_gel'},{l:'Rat ja, Vorrechte nein',d:'Steuern +10 % für 30 Runden',act:'as_rat'}),
+   {t:'Akt II · Die Pilgerfahrt',txt:'1496 bricht der Askia nach Mekka auf, mit Reitern, Fußvolk und viel Gold. In Kairo wird er als Kalif, als Stellvertreter im Land Takrur, anerkannt. Kein Gegner daheim kann ihm nun die Rechtmäßigkeit absprechen. Halte 900 Gold bereit.',g:{gold:900},rew:{order:2,gold:0}},
+   {t:'Akt III · Der Salzweg',txt:'Im Norden führen die Karawanen über Agadez und die Gebirge des Aïr. Salz geht nach Süden, Gold nach Norden. Wer die Wege hält, verdient an beidem. Nimm das Aïr.',g:{hold:['air']},rew:{gold:400,tax:0.05}},
+   {t:'Akt III · Die Städte der Hausa',txt:'Östlich des Niger liegen die ummauerten Städte der Hausa, mit Färbern, Gerbern und großen Märkten. Nimm das Hausaland.',g:{hold:['hausa']},rew:{gold:400}},
+   {t:'Akt IV · Statthalter und Maße',txt:'Ein so großes Land regiert man nicht vom Sattel aus. Der Askia setzt Statthalter für die Provinzen ein, Aufseher für die Märkte und lässt die Maße eichen. Baue in Gao einen Markt auf Stufe II.',g:{build:['market',2,'gao']},rew:{gold:0}}],
+   end:{t:'Askia',txt:'Von den Salzgruben der Wüste bis zu den Städten der Hausa gilt das Wort aus Gao. Was soll bleiben?',opts:[
+     {l:'Die Ämter',d:'Ordnung +2 für 40 Runden',fx:{order:2}},{l:'Die Märkte',d:'Steuern +15 % für 40 Runden',fx:{tax:0.15}},{l:'Das stehende Heer',d:'Angriff +10 % für 40 Runden',fx:{atk:0.1}}]}},
+  hooks:{},
+  gold:f=>SCX.own('mossi',f)&&SCX.own('mali_k',f)}});
+
+kampW('tz_sitz','tz_sitz',0,(f,m)=>{m('tax',0.12,40,'Alles nach Tzintzuntzan');m('order',-1,10,'Gekränkte Vettern');});
+kampW('tz_rat','tz_sitz',0,(f,m)=>m('order',2,30,'Drei Städte im Einvernehmen'));
+kampEin('tzitzi','Akt II · Der Norden','Akt II · Die Fischer und die Jäger','am_salz',
+ 'Fischer vom See, Bauern und die Nachfahren der Jäger sprechen nicht alle gleich und opfern nicht alle gleich. Der Petámuti, der oberste Priester, erzählt jedes Jahr die Geschichte der Herren vor allem Volk.','Über die Völker am See entscheiden.',
+ [{l:'Eine Geschichte für alle',d:'Ordnung +1 für 40 Runden',act:'tz_eins'},{l:'Die Krieger zuerst ehren',d:'Angriff +8 % für 25 Runden',act:'tz_krieger'}]);
+kampW('tz_eins','tz_eins',0,(f,m)=>m('order',1,40,'Die Rede des Petámuti'));
+kampW('tz_krieger','tz_eins',0,(f,m)=>m('atk',0.08,25,'Geehrte Krieger'));
+kampEin('tzitzi','Akt III · Die Grenze im Osten','Akt III · Flüchtlinge','av_tikal',
+ 'Familien aus dem Osten, die dem Dreibund entkommen sind, bitten um Land an der Grenze. Als Gegenleistung wollen sie dort wachen.','Über die Flüchtlinge entscheiden.',
+ [{l:'Ansiedeln',d:'Ein neues Grenzheer, Ordnung −1 für 10 Runden',act:'tz_auf'},{l:'Weiterschicken',d:'+300 Gold aus den Speichern, die sonst gebraucht würden',act:'tz_ab'}]);
+kampW('tz_auf','tz_auf',0,(f,m)=>{kHeer(f,'michoacan',[['spear'],['spear'],['missile','tarbog']],'Grenzwache');m('order',-1,10,'Neue Nachbarn');});
+kampW('tz_ab','tz_auf',0,f=>{S.fac[f].gold+=300;});
+
+kampW('am_kopf','am_kopf',0,(f,m)=>m('order',2,30,'Der Kaiser unter der Schwelle'));
+kampW('am_pfand','am_kopf',0,f=>{S.fac[f].gold+=500;});
+kampW('am_samos','am_samos',0,(f,m)=>{m('tax',0.1,40,'Friede mit Rom');try{const d=dip(f,'rom');d.st='peace';d.rel=20;}catch(e){}});
+kampW('am_krieg','am_samos',0,(f,m)=>m('atk',0.08,30,'Kein Friede ohne Sieg'));
+kampEin('amanirenas','Akt II · Petronius','Akt II · Das Eisen von Meroe','ev_haendler',
+ 'Die Öfen von Meroe brauchen Holzkohle, und die Wälder am Fluss werden licht. Die Schmiede können jetzt Pfeilspitzen für den Krieg gießen und schmieden oder Geräte für die Felder.','Über die Öfen entscheiden.',
+ [{l:'Pfeilspitzen für das Heer',d:'Angriff +10 % für 25 Runden',act:'am_pfeil'},{l:'Hacken für die Felder',d:'Steuern +8 % für 30 Runden',act:'am_hacke'}]);
+kampW('am_pfeil','am_pfeil',0,(f,m)=>m('atk',0.1,25,'Eisen für die Bogenschützen'));
+kampW('am_hacke','am_pfeil',0,(f,m)=>m('tax',0.08,30,'Gutes Gerät'));
+kampEin('amanirenas','Akt III · Primis','Akt III · Die Wüstenvölker','ev_thron',
+ 'Die Völker zwischen Nil und Rotem Meer kennen jeden Brunnen. Gegen Geschenke reiten sie mit Kusch, ohne Geschenke vielleicht mit dem Präfekten.','Über die Wüstenvölker entscheiden.',
+ [{l:'Geschenke schicken',d:'300 Gold. Ein Trupp aus der Wüste stößt dazu',act:'am_gabe'},{l:'Brunnen selbst besetzen',d:'Ordnung +1 für 20 Runden',act:'am_brunnen'}]);
+kampW('am_gabe','am_gabe',300,f=>kHeer(f,'meroe',[['cav'],['cav'],['missile','nubbow']],'Reiter der Wüste'));
+kampW('am_brunnen','am_gabe',0,(f,m)=>m('order',1,20,'Gesicherte Brunnen'));
+
+kampW('as_gel','as_gel',0,(f,m)=>{m('order',2,30,'Die Richter von Timbuktu');m('rp',0.1,30,'Gelehrte kehren zurück');});
+kampW('as_rat','as_gel',0,(f,m)=>m('tax',0.1,30,'Alle zahlen'));
+kampEin('askia','Akt II · Die Pilgerfahrt','Akt II · Das stehende Heer','battle_win',
+ 'Sonni Ali rief zu jedem Feldzug die Männer von den Feldern. Der Askia kann ein Heer halten, das immer dient, und die Bauern bei der Saat lassen.','Über das Heer entscheiden.',
+ [{l:'Ein stehendes Heer',d:'Angriff +10 % für 40 Runden, Steuern −5 % für 40 Runden',act:'as_heer'},{l:'Aufgebot wie bisher',d:'Ein zusätzliches Heer in Timbuktu, Ordnung −1 für 10 Runden',act:'as_auf'}]);
+kampW('as_heer','as_heer',0,(f,m)=>{m('atk',0.1,40,'Stehendes Heer');m('tax',-0.05,40,'Sold');});
+kampW('as_auf','as_heer',0,(f,m)=>{kHeer(f,'timbuktu',[['spear'],['spear'],['missile','malibog']],'Aufgebot vom Fluss');m('order',-1,10,'Leere Felder');});
+kampEin('askia','Akt III · Die Städte der Hausa','Akt III · Die Brüder','ev_unrest',
+ 'Umar Komdiagha, der Bruder des Askia, hat die Heere mit geführt. In Gao raten manche, ihm das Land im Westen zu geben. Andere warnen: Ein starker Bruder ist ein zweiter Herr.','Über den Bruder entscheiden.',
+ [{l:'Ihm den Westen geben',d:'Ordnung +1 für 30 Runden',act:'as_west'},{l:'Ihn am Hof halten',d:'Steuern +6 % für 30 Runden',act:'as_hof'}]);
+kampW('as_west','as_west',0,(f,m)=>m('order',1,30,'Der Bruder als Statthalter'));
+kampW('as_hof','as_west',0,(f,m)=>m('tax',0.06,30,'Alles bleibt beim Askia'));
+}
+
 // ---- Entscheidungen für Republik, Hannibal und Wikinger: Frage neben der Kette (deren Schrittnummern bleiben)
 function kampNeben(id,bei,t,img,txt,choice){const D=SCEN[id];if(!D.chapter.steps.some(x=>x.t===bei)){console.warn('Schritt fehlt',id,bei);return;}(D.neben=D.neben||{})[bei]={t,img,txt,choice};}
 function kampNebenEv(k){const N=S.scen&&SCEN[S.scen.id].neben,q=N&&N[k];if(!q||S.scen.flags['k_'+q.choice[0].act])return null;
@@ -20576,6 +20735,7 @@ aksum|0-2|Zoskales,Gadarat,Endubis,Aphilas,Wazeba,Ousanas,Ezana,Kaleb,Armah,Ella
 aethiopien|3-4|Fasil,Mikael,Wossen Seged,Gelawdewos,Dagalhan,Degelhan,Isaak,Fasilides,Iyasu,Eskender,Gugsa,Wolde Selassie,Gebre,Wube|Eleni,Seble,Mentewab,Walatta,Sabla,Taytu|von Gondar,von Schoa,von Tigray,von Godscham,von Begemder,von Lasta,Sehul,von Amhara
 medri_bahri|3-4|Roel,Isaak,Yeshaq,Habte Mikael,Gebre Kristos,Solomon,Bokru,Wolde Kiros,Tesfazion,Habtesion,Kinfu,Zerai|Eleni,Masqal,Walatta,Letekidan|von Debarwa,von Hamasien,von Tsazega,von Hazega,von Serae,von Akele Guzay`;
 const VN={};for(const z of VN_T.split('\n')){const[a,e,m,w,b]=z.split('|'),E=e.split('-').map(Number),q={e:E,m:m.split(','),f:w.split(','),s:b.split(',')};for(const k of a.split(','))(VN[k]=VN[k]||[]).push(q);}
+VN.kusch=[{e:[0,0],m:['Akinidad','Teriteqas','Arikankharor','Shorkaror','Tanyidamani','Arkamani'],f:['Amanishakheto','Amanitore','Nawidemak','Shanakdakhete'],s:['von Meroe','von Napata']}];
 function vnPool(f,e){const L=VN[facPid(f)];if(!L)return null;e=e==null?ep():e;return L.find(x=>e>=x.e[0]&&e<=x.e[1])||null;}
 // Ostasien, Suedostasien: Heerfuehrer und Beamte mit eigenem Familiennamen (nicht dem des Herrscherhauses) statt beruehmter Personen aus anderen Jahrhunderten
 const ASS={cn0:'Meng,Wang,Bai,Li,Tian,Zhao,Wei,Gongsun,Sima,Zhang,Guo,Pang,Yue,Ying',cn1:'Wang,Xie,Huan,Yin,Cui,Lu,Yuan,Liu,Shen,Tan,Zhu,Xiahou',cn2:'Zhao,Li,Yang,Wang,Han,Zhang,Liu,Cao,Pan,Di,Shi,Chen,Guo,Meng',cn3:'Wang,Yang,Li,Yu,Xu,Zhang,Liu,Chen,Hu,Qi,Shen,Ma,Tang,Lin',cn4:'Zhang,Yue,Yang,Sun,Lin,Chen,Fuca,Niohuru,Guwalgiya,Li,Zeng,Luo,Wang,Liu',
@@ -20881,7 +21041,8 @@ const STANCES={
 function stanceDef(a){return!a?1:a.st==='sammeln'?1-SAMMEL.schwach:a.st==='fest'?1.25:a.st==='hinter'?1.3:a.st==='gewalt'?0.85:1;}
 /* ===== Haltung „Sammeln“ (28.12., Wunsch Moritz): Das Heer bleibt im eigenen Land stehen, füllt deutlich schneller auf und zieht Mannschaften aus den eigenen Nachbarprovinzen heran, ist dafür verwundbarer.
    Schalter SAMMEL_AN (Spieler), SAMMEL_KI (Computerreiche). „Befestigt/Lagern“ (fest) bleibt: Abwehr statt Zulauf. Vollzählige Heere beenden die Haltung von selbst. ===== */
-const SAMMEL_AN=true,SAMMEL_KI=false,SAMMEL={grund:0.08,je:0.03,max:4,schwach:0.25,kiAb:0.65};
+let SAMMEL_KI=false;
+const SAMMEL_AN=true,SAMMEL={grund:0.08,je:0.03,max:4,schwach:0.25,kiAb:0.65};
 STANCES.sammeln={n:'Sammeln',ico:'⊕',d:'Füllt deutlich schneller auf: je Runde +8 %, dazu +3 % je eigener Nachbarprovinz (höchstens vier). Verteidigung −25 %.'};
 function sammelNachbarn(a){return[...ADJ[a.p]].filter(n=>!isSeaLink(a.p,n)&&S.prov[n].owner===a.f&&!siegeAt(n)&&!armiesAt(n).some(x=>x.f!==a.f&&atWar(a.f,x.f))).length;}
 function sammelPlus(a){return a.st==='sammeln'?SAMMEL.grund+SAMMEL.je*Math.min(SAMMEL.max,sammelNachbarn(a)):0;}
@@ -21804,6 +21965,7 @@ function culMaj(f,share){const own=provsOf(f);if(!own.length)return share?null:n
 // Heimatkultur eines Volks aus den Regionen, in denen es als Nachfolger vorgesehen ist (REG[g].p)
 let PID_CUL=null;function pidCul(pid){if(!pid)return null;if(!PID_CUL){PID_CUL={};const T={};for(const g in REG){const R=REG[g];if(!R||!R.p||!R.provs||!R.provs.length)continue;let c=null;{const m={};for(const pi of R.provs){const k=cultOfProv(pi);m[k]=(m[k]||0)+1;}let v=0;for(const k in m)if(m[k]>v){v=m[k];c=k;}}if(!c)continue;for(const L of R.p)for(const id of (L||[])){(T[id]=T[id]||{})[c]=(T[id][c]||0)+1;}}
   for(const id in T){let b=null,v=0;for(const c in T[id])if(T[id][c]>v){v=T[id][c];b=c;}PID_CUL[id]=b;}}return PID_CUL[pid]||null;}
+Object.assign(PEOPLE_CUL,{kusch:'afrikanisch',sonni:'afrikanisch',mossi_r:'afrikanisch',hausa_s:'afrikanisch'});// Geschichten Kusch und Songhai
 function facCul(f){const F=S&&S.fac&&S.fac[f];if(!F)return null;if(F.culO)return F.culO;{const pc=PEOPLE_CUL[F.people]||pidCul(F.people);if(pc)return pc;}if(F.cul)return F.cul;const m=culMaj(f);if(m)F.cul=m;return m;}
 // Staatsglaube eigenes Feld F.rel (Start: Glaube der Hauptstadt); wechselt nur bewusst (Glauben annehmen, Reformation, KI bei klarer Mehrheit)
 function facRel(f){const F=S&&S.fac&&S.fac[f];if(!F)return null;if(F.rel)return F.rel;const own=provsOf(f);if(!own.length)return null;const c=capC(f),cnt={};for(const pi of own){const r=S.prov[pi].rel;if(r)cnt[r]=(cnt[r]||0)+(pi===c?2:1);}let r=null,v=0;for(const k in cnt)if(cnt[k]>v){v=cnt[k];r=k;}if(r)F.rel=r;return r;}
@@ -29826,6 +29988,7 @@ const EMP_PID=new Set(['westrom','ostrom','byzanz','rhomaeer','hrr','habsburg','
 const TITLE_FEM={Fürst:'Fürstin',Herzog:'Herzogin',König:'Königin',Kaiser:'Kaiserin',Großkönig:'Großkönigin',Großfürst:'Großfürstin',Zar:'Zarin',Basileus:'Basilissa',Imperator:'Imperatrix',Sultan:'Sultanin',Khan:'Khatun',Khagan:'Khatun',Großkhan:'Khatun',Qore:'Kandake',Pharao:'Pharaonin',Signore:'Signora',Hochkönig:'Hochkönigin',Emir:'Emira',Despot:'Despotin',Woiwode:'Woiwodin',Großherzog:'Großherzogin',Markgraf:'Markgräfin',Kurfürst:'Kurfürstin',Graf:'Gräfin',Negus:'Nigist','Negus Nagast':'Negiste Negestat',Raja:'Rani',Maharaja:'Maharani',Wang:'Yeowang',Daimyō:'Onna-Daimyō',Vua:'Nữ vương','Hoàng đế':'Nữ hoàng đế'};
 function titleSet(f){const e=ep(),cu=facCul(f),pid=facPid(f),F=S&&S.fac[f],rel=(()=>{try{return facRel(f);}catch(x){return null;}})(),isl=rel==='islam',emp=EMP_PID.has(pid)||!!(F&&F.emp);
   const T=(n,r)=>({n,r});const EUR=['Fürstentum','Herzogtum','Königreich','Großreich'];
+  if(S&&S.scen&&f===S.player){const q={tzitzi:['Irecha','Reich der Purépecha'],amanirenas:['Kandake','Königreich Kusch'],askia:['Askia','Reich Songhai']}[S.scen.id];if(q)return T([q[0],q[0],q[0],q[0]],[q[1],q[1],q[1],q[1]]);}
   // Neue Welt
   if(cu==='indigen'){{const _a=amkTitle(f,pid);if(_a)return T(_a[0],_a[1]);}if(['azteken'].includes(pid))return T(['Tecuhtli','Tlatoani','Tlatoani','Huey Tlatoani'],['Altepetl','Stadtstaat','Königreich','Dreibund']);
     if(pid==='maya')return T(['Batab','Ajaw','Ajaw',"K'uhul Ajaw"],['Batabil','Stadtstaat','Königreich','Großreich']);
@@ -34733,6 +34896,9 @@ const CHRON_TXT={
   kleopatra:'Kleopatra VII. war die letzte Herrscherin der Ptolemäer, einer makedonischen Dynastie, die seit Alexander dem Großen über Ägypten regierte. Sie sprach als Erste ihres Hauses Ägyptisch und verbündete sich nacheinander mit Cäsar und Marcus Antonius.',
   caesar:'Zwischen 58 und 50 v. Chr. unterwarf Gaius Iulius Cäsar ganz Gallien. Bei Alesia schloss er Vercingetorix mit einem doppelten Belagerungsring ein. 49 v. Chr. überschritt er mit seiner Legion den Rubikon und begann den Bürgerkrieg.',
   augustus:'Nach dem Sieg bei Actium 31 v. Chr. wurde Octavian der erste römische Kaiser. Er nannte sich Augustus und behielt die Formen der Republik bei, regierte aber allein. Unter ihm begann eine lange Zeit des inneren Friedens.',
+  tzitzi:'Das Reich der Purépecha in Michoacán war der mächtige westliche Nachbar der Mexica. Um 1479 schlug es das Heer Axayácatls zurück. Die Geschichte folgt dem Herrscher Tzitzipandácuare, gestützt auf die im 16. Jahrhundert aufgezeichnete Relación de Michoacán. Jahreszahlen aus dieser Zeit sind Näherungen.',
+  amanirenas:'Amanirenas, Kandake von Kusch, führte von etwa 25 v. Chr. an Krieg gegen das römische Ägypten und erreichte einen Frieden ohne Tribut. Die wichtigsten Nachrichten stammen von Strabo, also aus römischer Sicht; die meroitischen Inschriften sind noch kaum zu verstehen.',
+  askia:'Askia Muhammad kam 1493 durch einen Sieg über Sonni Alis Sohn an die Macht und regierte Songhai bis 1528. Er ordnete die Verwaltung, pilgerte nach Mekka und förderte die Gelehrten von Timbuktu.',
   kaleb:'Um 525 setzte König Kaleb von Aksum über das Rote Meer und eroberte Himjar im heutigen Jemen. Aksum prägte eigene Goldmünzen und handelte bis nach Indien. Die äthiopische Kirche verehrt Kaleb als Heiligen.',
   karl:'Karl der Große vereinte im 8. Jahrhundert große Teile Westeuropas im Frankenreich. Am Weihnachtstag des Jahres 800 krönte ihn Papst Leo III. in Rom zum Kaiser. Seine Pfalz in Aachen wurde ein Zentrum von Bildung und Kunst.',
   wikinger:'793 überfielen Nordmänner das Kloster Lindisfarne, für viele der Beginn der Wikingerzeit. Wikinger handelten, plünderten und siedelten von Konstantinopel bis Grönland. Um das Jahr 1000 erreichte Leif Eriksson die Küste Nordamerikas.',
