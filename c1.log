@@ -1,0 +1,8 @@
+SCHLACHT {"art":"castello","saat":1,"sieg":true,"t":654,"ph":"ende","hof":1,"von":2,"Th":{"1":220},"fin":"sturm","bad":0,"n":116680,"n_":[378,225],"g_":[180,169],"offen":[false,true],"leiter":[true,false],"sek":15}
+SCHLACHT {"art":"castello","saat":2,"sieg":false,"t":819,"ph":"ende","hof":1,"von":2,"Th":{"1":268},"fin":null,"bad":0,"n":163311,"n_":[378,225],"g_":[142,129],"offen":[true,true],"leiter":[true,false],"sek":17}
+SCHLACHT {"art":"castello","saat":3,"sieg":false,"t":860,"ph":"ende","hof":1,"von":2,"Th":{"1":218},"fin":null,"bad":0,"n":170653,"n_":[378,225],"g_":[128,159],"offen":[false,true],"leiter":[true,true],"sek":17}
+SCHLACHT {"art":"castello","saat":4,"sieg":false,"t":356,"ph":"ende","hof":1,"von":2,"Th":{"1":320},"fin":null,"bad":0,"n":88790,"n_":[378,225],"g_":[59,65],"offen":[true,false],"leiter":[true,false],"sek":12}
+SCHLACHT {"art":"castello","saat":5,"sieg":false,"t":706,"ph":"ende","hof":1,"von":2,"Th":{"1":294},"fin":null,"bad":0,"n":144204,"n_":[378,225],"g_":[160,145],"offen":[true,true],"leiter":[true,true],"sek":16}
+SCHLACHT {"art":"castello","saat":6,"sieg":false,"t":633,"ph":"ende","hof":1,"von":2,"Th":{"1":240},"fin":null,"bad":0,"n":138570,"n_":[378,225],"g_":[97,97],"offen":[false,false],"leiter":[true,true],"sek":15}
+MESS {"art":"castello","stufe":2,"n":6,"siege":1,"anteil":17,"median":680,"von":356,"bis":860,"haengt":0,"inMauer":0,"fehler":[]}
+ENDE 0 nach 164 s
