@@ -3806,9 +3806,9 @@ function einheitenAnlegen(){
   else if(WA){sWY.fill(0);const F=U.filter(u=>u.fern&&wehrGeht(u)&&!u.ank);F.forEach((u,k)=>{const q=RI?WA.L.filter(o=>wehrFrei(o,u)&&Math.min(...[...RI.tor].map(i=>Math.abs(dS(o.s,i*RI.seg))))<RI.seg*1.5).sort((a,b)=>Math.abs(a.s)-Math.abs(b.s))[k<2?0:0]:WA.L[3+[1,-1,2,-2,3,-3][k]||0];if(k<6&&q&&!q.offen)wehrAuf(u,q,true);});}
   reserveWaehlen();
 }
-function reserveWaehlen(){   // Sehr schwer: letzte Fußeinheit der KI (bei mindestens 4) als Reserve
-  if(!BD||!BD.reserve)return;
-  const L=U.filter(u=>u.side===1&&!u.def.reit&&!u.fern&&!u.ank);if(L.length>=4)L[L.length-1].reserve=true;
+function reserveWaehlen(){   // Feldschlacht: letzte Fußeinheit der KI (bei mindestens 4) bleibt Reserve, bis die Linie wankt oder 130 s um sind (28.12., vorher nur „Sehr schwer“ und 40 s; Stärke der KI gemessen unverändert). Nicht auf „Leicht“
+  const alt=!!(WA||HINT||PK);if(alt?!BD||!BD.reserve:BD&&BD.n==='Leicht')return;   // Sturm, Hinterhalt und Siedlung wie bisher
+  for(const sd of alt?[1]:[0,1]){const L=U.filter(u=>u.side===sd&&!u.def.reit&&!u.fern&&!u.ank&&!u.art);if(L.length>=4)L[L.length-1].reserve=true;}
 }
 /* Fahnenträger (26.12.): ein Mann je Fußtruppe trägt das Feldzeichen wirklich in beiden Händen; fällt er, sinkt es, und der Nächste hebt es auf */
 function traegerKit(pk){const P=/^([A-Z]\d)_(..)/.exec(pk||'');if(!P)return null;const a=P[1],b=P[2];
@@ -3992,10 +3992,11 @@ function slotFrei(u,id){   // Hintermann der Spalte rückt nach
    - Ringen 16-26 s, dann Atempause 5-7 s: beide Linien lösen sich auf etwa 3 m, müde Männer vorn werden abgelöst.
    - Wer an den Enden keinen Gegner hat, schwenkt nach einigen Sekunden ein (Umfassung). ---- */
 /* Kampfwerte der Feldschlacht (28.12., gemessen mit dev/tests/balance_mess.js). Im Sturm auf Stadt und Burg (WA) gelten unverändert die alten Werte, dort ist die Belagerung eigens abgestimmt.
-   Schadensfaktor im Handgemenge: L_WUNDE Front gegen Front (meist Fleischwunden), L_SEITE in Flanke oder Durchbruch, L_REITER mit Reitern · JAGD_TREFF Reiterhieb auf Fliehende
+   Schadensfaktor im Handgemenge: L_WUNDE Front gegen Front (meist Fleischwunden), L_SEITE in Flanke oder Durchbruch, L_REITER Reiter gegen Fußvolk, L_GEGEN Fußvolk gegen Reiter, L_RR Reiter gegen Reiter,
+   L_JAGD Fußvolk gegen Fliehende, FERN_FELD Pfeile, Speere, Steine, Musketenkugeln (nicht Geschütze) · JAGD_TREFF Reiterhieb auf Fliehende
    ANST_… Ansturm: Schaden gegen geschlossene Front und gegen Reiter, Mutverlust je Aufprall · MV_… Mutverlust: je Gefallenem (bei 40 Mann, Reiter bei 20), Nachbarflucht, je Sekunde bei Ermüdung, Unterlegenheit, in Flanke und Rücken */
-const[L_WUNDE,L_SEITE,L_REITER]=WA?[1,1,1]:[.25,.45,.45],JAGD_TREFF=WA?1:.25,[ANST_LINIE,ANST_REITER,ANST_MUT]=WA?[1.25,1.25,.45]:[.55,.7,.15];
-const MV_NACHBAR=4,[MV_TOT,MV_REIT]=WA?[2.1,0]:[3.2,2.4],[MV_MUEDE,MV_UEBER,MV_FLANKE,MV_RUECKEN]=WA?[.13,.35,1.8,3.2]:[.09,.25,.6,1.5];
+const FERN_FELD=WA?1:.7,L_JAGD=WA?1:.55,[L_WUNDE,L_SEITE,L_REITER,L_GEGEN,L_RR]=WA?[1,1,1,1,1]:[.25,.22,.2,.34,.12],JAGD_TREFF=WA?1:.25,[ANST_LINIE,ANST_REITER,ANST_MUT]=WA?[1.25,1.25,.45]:[.55,.3,.15];
+const MV_NACHBAR=4,[MV_TOT,MV_REIT]=WA?[2.1,0]:[3.2,3.2],[MV_MUEDE,MV_UEBER,MV_FLANKE,MV_RUECKEN]=WA?[.13,.35,1.8,3.2]:[.09,.25,.75,1.8];
 const LSCHILD=WA?.84:.88,LTAKT=1.85,LEINE=[1.7,1.15,.6,.45],sFrei=new Float32Array(60*64);
 function gliedVon(i){const u=U[sUnit[i]];return(sSlot[i]/u.br)|0;}
 function abloesen(u){   // Atempause: müde Männer des ersten Glieds tauschen mit dem Hintermann
@@ -4254,7 +4255,7 @@ function trefferWirkung(i,j){
   const UA=U[sUnit[i]],UD=U[sUnit[j]];
   const ang=Math.abs(wrap(Math.atan2(sX[i]-sX[j],sZ[i]-sZ[j])-sR[j]));
   const fm=Math.max(UD.lochT>0&&((sSlot[j]%UD.br)*BFN/UD.br|0)===UD.lochS?1.5:1,ang<1.15?1:ang<2.4?1.5:2);   // im Durchbruch trifft es wie aus der Flanke
-  const dmg=sDmg[i]*(UD.state==='flieht'||UD.kessel||UA.ele||UD.ele?1:UA.linie&&UD.linie?(UD.flank<=1&&UD.lochT<=0?L_WUNDE:L_SEITE):L_REITER)*(fm>1.6?1.35:fm>1?1.15:1)*(FLU&&imFurt(sX[j],sZ[j])?1.25:1)*(WA&&!BU&&sSide[j]!==WA.seite&&Math.abs(wandD(sZ[j],sX[j])-3)<9&&WA.o.length?.62:1);   // Sturm: an der Mauer kämpfen beide auf engem Raum, der Angreifer mit Schild voran;   // Furt: Abwehr ×0,8
+  const dmg=sDmg[i]*(UD.state==='flieht'&&UA.linie?L_JAGD:UD.state==='flieht'||UD.kessel||UA.ele||UD.ele?1:UA.linie&&UD.linie?(UD.flank<=1&&UD.lochT<=0?L_WUNDE:L_SEITE):UA.reit&&UD.reit?L_RR:UD.reit?L_GEGEN:L_REITER)*(fm>1.6?1.35:fm>1?1.15:1)*(FLU&&imFurt(sX[j],sZ[j])?1.25:1)*(WA&&!BU&&sSide[j]!==WA.seite&&Math.abs(wandD(sZ[j],sX[j])-3)<9&&WA.o.length?.62:1);   // Sturm: an der Mauer kämpfen beide auf engem Raum, der Angreifer mit Schild voran;   // Furt: Abwehr ×0,8
   sHP[j]-=dmg;zaehler.treffer++;sZei[j]=Math.min(1,sZei[j]+.3);sZei[i]=Math.min(1,sZei[i]+.12);sFat[j]=Math.min(1,sFat[j]+.01*WFATK);
   if(sHP[j]>0)ereignis(sDmg[i]<.9?'schildstoss':U[sUnit[i]].def.speer?'speer':'treffer',sX[j],sZ[j]);
   if(Math.random()<.18)staub(sX[j],sZ[j],1,.9,.3);
@@ -4497,13 +4498,13 @@ function geschossAufprall(q){
   const von=Math.abs(wrap(Math.atan2(gSX[q]-sX[j],gSZ[q]-sZ[j])-sR[j]));
   if(Kd.schild>0&&von<SCHILD_WINKEL&&sSt[j]!==S_FLIEH&&sAct[j]!==A_TREFFER&&Math.random()<Kd.schild*(F.schildW||1)*(1-.3*Math.min(2,sSpk[j]))){   // Schild fängt es ab
     G.abgewehrt++;if(F.typ==='speer'&&sSpk[j]<9)sSpk[j]++;ereignis('abgewehrt',sX[j],sZ[j]);
-    if(F.typ==='speer'&&Math.random()<.18){sHP[j]-=.9*WFERN;Ud.morale-=.3;if(sHP[j]<=0){const ex=sX[j]-gSX[q],ez=sZ[j]-gSZ[q],el=Math.hypot(ex,ez)+1e-6;G.treffer++;zaehler.fernTreffer++;sterbeDir(j,-ex/el,-ez/el,u0,1);return;}}   // der Speer geht durch den Schild
+    if(F.typ==='speer'&&Math.random()<.18){sHP[j]-=.9*FERN_FELD*WFERN;Ud.morale-=.3;if(sHP[j]<=0){const ex=sX[j]-gSX[q],ez=sZ[j]-gSZ[q],el=Math.hypot(ex,ez)+1e-6;G.treffer++;zaehler.fernTreffer++;sterbeDir(j,-ex/el,-ez/el,u0,1);return;}}   // der Speer geht durch den Schild
     if(sAct[j]===A_NIX){const dur=setClip(j,C.abwehr_schild,sJit[j],true);sAct[j]=A_REAKT;sActT[j]=dur;sFace[j]=-1;sKX[j]=sKZ[j]=0;}
     return;
   }
   const ex=sX[j]-gSX[q],ez=sZ[j]-gSZ[q],el=Math.hypot(ex,ez)+1e-6,nx=ex/el,nz=ez/el;
   if(F.durch&&Math.random()<.5)durchTreffer(j,nx,nz,u0,F);   // Bolzen schlägt durch: noch ein Mann dahinter
-  const dmg=F.schaden*(F.voll&&Math.random()<F.voll?2.4:1)*WFERN*((F.ungeschuetzt&&Kd.bloss)?F.ungeschuetzt:1)*(Kd.ele?1.5:1)*(Ud.fa==='schildkroete'?.25:1);   // Schildkröte: Schilde auch oben
+  const dmg=(u0.art?1:FERN_FELD)*F.schaden*(F.voll&&Math.random()<F.voll?2.4:1)*WFERN*((F.ungeschuetzt&&Kd.bloss)?F.ungeschuetzt:1)*(Kd.ele?1.5:1)*(Ud.fa==='schildkroete'?.25:1);   // Schildkröte: Schilde auch oben
   sHP[j]-=dmg;G.treffer++;zaehler.fernTreffer++;sFat[j]=Math.min(1,sFat[j]+.01*WFATK);ereignis('treffer_fern',sX[j],sZ[j]);
   if(F.typ==='brocken'){krater(tx,tz,.9+Math.random()*.4);erde(tx,H(tx,tz),tz,5,.6);}
   if(F.typ==='kanone'){krater(tx,tz,1.7+Math.random()*.7);erde(tx,H(tx,tz),tz,7,.85);}
@@ -5096,8 +5097,8 @@ function ki(u){
   kiFaehig(u);
   if(u.def.reit){reitKI(u);return;}
   if(u.engaged)return;
-  if(u.reserve){   // Sehr schwer: eine Einheit bleibt zurück, bis die Linie wankt oder es lange dauert
-    if(schlachtZ>40||U.some(v=>v.side===1&&!v.reserve&&!gone(v)&&!v.def.reit&&(v.state==='flieht'||v.strength<v.np*.6)))u.reserve=false;
+  if(u.reserve){   // eine Einheit bleibt zurück, bis die Linie wankt oder es lange dauert
+    if(schlachtZ>(WA||HINT||PK?40:130)||U.some(v=>v.side===u.side&&!v.reserve&&!gone(v)&&!v.def.reit&&(v.state==='flieht'||v.strength<v.np*.6)))u.reserve=false;
     else{halt(u);return;}
   }
   if(PK&&punktKI(u))return;
