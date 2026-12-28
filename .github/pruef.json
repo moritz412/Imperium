@@ -1,0 +1,1 @@
+[{"n": "epoche", "c": "node -r ./cloud.js eschlacht_epoche_t.js 8772"}, {"n": "integ", "c": "node -r ./cloud.js eschlacht_integ_t.js 8772"}, {"n": "ui", "c": "node -r ./cloud.js schlacht_ui_t.js"}, {"n": "ui2", "c": "node -r ./cloud.js schlacht_ui2_t.js"}, {"n": "blut", "c": "node -r ./cloud.js schlacht_blut_t.js"}, {"n": "fuss", "c": "node fussgleiten.js; node animpruef.js"}]
