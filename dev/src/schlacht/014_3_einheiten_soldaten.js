@@ -137,7 +137,7 @@ function einheitenAnlegen(){
       const id=i*PRO+s;
       sKit[id]=KITIX[r.paket];sUnit[id]=i;sTon.fill(-1,id*4,id*4+4);if(!K.ele)tonSetzen(id,u);sSide[id]=side;sSt[id]=r.verst?S_WEG:S_FORM;sAct[id]=0;sSlot[id]=s;u.occ[s]=id;sMov[id]=0;sFoe[id]=-1;sAtt[id]=-1;sTgt[id]=-1;sFace[id]=-1;
       sJit[id]=.88+Math.random()*.24;sJX[id]=(Math.random()-.5)*.5;sJZ[id]=(Math.random()-.5)*.5;sJR[id]=(Math.random()-.5)*.14;
-      sOX[id]=sOZ[id]=sNg[id]=sGest[id]=sDreh[id]=0;sScheu[id]=0;sGT[id]=Math.random()*5;sWild[id]=u.gat==='wild'&&Math.random()<.55?.6+Math.random()*2.2:0;
+      sOX[id]=sOZ[id]=sNg[id]=sGest[id]=sDreh[id]=0;sUm[id]=0;sScheu[id]=0;sGT[id]=Math.random()*5;sWild[id]=u.gat==='wild'&&Math.random()<.55?.6+Math.random()*2.2:0;
       sHP[id]=K.hp;sLeih[id]=0;sZei[id]=0;sSpk[id]=0;sFat[id]=0;sFrei[id]=0;sDelay[id]=0;sCool[id]=K.fern?Math.random()*K.fern.nachl[1]:Math.random()*.8;sAmmo[id]=K.fern?K.fern.vorrat:0;sVar[id]=Math.random()<.5?1:0;sRet[id]=Math.random()*.2;sBackT[id]=Math.random()*2;
       sPX[id]=NOGOAL;sPZ[id]=0;sVX[id]=sVZ[id]=0;sKX[id]=sKZ[id]=0;sJub[id]=0;sNAtt[id]=0;sFOff[id]=0;sFA[id]=0;sFSp[id]=1;
       sRt[id]=K.reit?1:0;sRad[id]=K.ele?1.6:K.wagen?1.3:K.reit?.75:.375;sCh[id]=0;sRush[id]=0;sImp[id]=0;pT[id]=0;sSd[id]=K.ele?-1:Math.random()<.5?1:-1;pCur[id]=-1;
@@ -174,11 +174,11 @@ function traegerFahne(u,t){   // Feldzeichen an die Hände des Trägers; true = 
     if(w>2.6&&u.state!=='flieht'){let b=-1,bd=49;for(let s=0;s<PRO;s++){const j=u.occ[s];if(j<0||j===u.genId||sSt[j]>=S_STIRBT||sSt[j]===S_WEG||sSt[j]>S_KAMPF)continue;const d=(sX[j]-u.trX)**2+(sZ[j]-u.trZ)**2;if(d<bd){bd=d;b=j;}}
       if(b>=0&&traegerSetzen(u,b)){const c=sCur[b];setClip(b,c>=0?c:C.stehen_bereit,sAn[b*12+3]||1,true);u.fpX=null;}else if(b<0&&w>12)u.traeger=-1;}
     return true;}
-  const o=id*12,ln=sAn[o+1];let f=(spielzeit-sAn[o+2])*sAn[o+3]*30;f=sAn[o+8]>.5?((f%ln)+ln)%ln:Math.max(0,Math.min(ln-1,f));const q=(sAn[o]+Math.min(ln-1,f|0))*6,gr=.91+((id*7919)%101)/101*.14;
+  const o=id*12,ln=gAn[o+1];let f=(spielzeit-gAn[o+2])*gAn[o+3]*30;f=gAn[o+8]>.5?((f%ln)+ln)%ln:Math.max(0,Math.min(ln-1,f));const q=(gAn[o]+Math.min(ln-1,f|0))*6,gr=.91+((id*7919)%101)/101*.14;
   if(u.fpX==null){u.fpX=new Float32Array(6);for(let k=0;k<6;k++)u.fpX[k]=B[q+k];}else for(let k=0;k<6;k++)u.fpX[k]+=(B[q+k]-u.fpX[k])*.4;   // weich über Clipwechsel
-  const F=u.fpX;_fy.setFromAxisAngle(OBEN,sR[id]);_fg.set(F[0]*gr,F[1]*gr,F[2]*gr).applyQuaternion(_fy);_fa.set(F[3],F[4],F[5]).normalize().applyQuaternion(_fy);
+  const F=u.fpX;_fy.setFromAxisAngle(OBEN,gRo[id]);_fg.set(F[0]*gr,F[1]*gr,F[2]*gr).applyQuaternion(_fy);_fa.set(F[3],F[4],F[5]).normalize().applyQuaternion(_fy);
   const gy=H(sX[id],sZ[id])+(WA?Math.max(sWY[id],wandHoehe(sX[id],sZ[id]))+(GRT?grabenY(sX[id],sZ[id]):0):0),L=.98;
-  u.flag.quaternion.setFromUnitVectors(OBEN,_fa).multiply(_fy);u.flag.position.set(sX[id]+sOX[id]+_fg.x-_fa.x*L,gy+_fg.y-_fa.y*L,sZ[id]+sOZ[id]+_fg.z-_fa.z*L);return true;
+  u.flag.quaternion.setFromUnitVectors(OBEN,_fa).multiply(_fy);u.flag.position.set(sX[id]+gOX[id]+_fg.x-_fa.x*L,gy+_fg.y-_fa.y*L,sZ[id]+gOZ[id]+_fg.z-_fa.z*L);return true;
 }
 let _tx=0,_tz=0;
 const ART_ABST=8;   // Abstand der Geschütze (m)
@@ -382,6 +382,7 @@ function frontDruck(u,dt){if(!u.bf){u.bf=new Float32Array(BFN);u.bn=new Float32A
 }
 const biegung=(u,col)=>{const x=(col+.5)/u.br*BFN-.5,a=Math.max(0,Math.min(BFN-1,Math.floor(x))),b=Math.min(BFN-1,a+1),k=Math.max(0,Math.min(1,x-a)),h=k*k*(3-2*k);return u.bf[a]*(1-h)+u.bf[b]*h;};
 function linienTick(u,dt){   // je Kampfschritt: Fühlung, Ringen und Atempause
+  umfassen(u,dt);
   let n=0,g=0;const K=u.def;
   for(let c=0;c<u.br;c++){const i=u.occ[c];if(i<0||sSt[i]!==S_KAMPF)continue;const f=sFoe[i];
     if(f>=0&&sSt[f]<=S_KAMPF){const dx=sX[f]-sX[i],dz=sZ[f]-sZ[i];if(dx*Math.sin(u.f)+dz*Math.cos(u.f)>0){n++;g+=Math.sqrt(dx*dx+dz*dz)-K.reach-(K.sar?.5:0);}}}
