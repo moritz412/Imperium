@@ -148,7 +148,7 @@ const kit={q4,kasten,rohr,balken,wo,rein,mal,lin,UV,UVP,MASS,EIGEN,LAG,z,zw,wahl
   /* für WEHR (Mauern) */ dach,giebel,brunnen,stand,mat:Z=>stadtMat(0,0,Z),beginn(){B={};},zahl:()=>B.a?B.a.p.length/3:0,saat(s){sd=s;W=0;DET=0;}};
 /* Werkzeugkasten für andere Module (burg.js): die Bauteile samt Sammler */
 const werk={start(s,det){material();B={};sd=s||1;DET=det||0;W=0;T.length=1;T[0].identity();RAUCH.length=0;},netz,wo,rein,q4,kasten,balken,rohr,kugel,dach,fass,kiste,sack,scheite,karren,rad,huhn,korb,UV,UVP,MASS,lin,mal,z,zw,vn,fb,ht,get mat(){material();return SM;}};
-return{strasse,haus,viertel,stadt,kit,werk,get stapel(){return ARR;}};})();
+return{strasse,haus,viertel,stadt,kit,werk,get stapel(){return ARR;},get antikeBilder(){return ANTB;}};})();
 /*<HAUS*/
 /*HAUSAN>*/
 /* Häuser der Antike aus Bauteilen in echten Maßen (Meter). Baut auf HAUS (haus.js) auf: dieselben Sammler, derselbe Schichtenstapel,

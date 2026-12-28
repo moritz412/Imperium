@@ -12,10 +12,10 @@ function stadtPlan(pi){if(!stadtUnterstuetzt(pi))return null;
   const stimmung=zsZahl(pi,'b')>0?'hunger':provOrder(pi)<0?'unruhe':festOn(P)?'fest':'ruhe';
   const si=S.sieges&&S.sieges[pi],mauer=Math.round(Math.max(siegeAt(pi)?Math.min(1,.12+(si.t||0)*.2):0,nbMauer(pi))*10)/10;
   let wetter='klar';try{wetter=wetterVon(pi);}catch(e){}
-  return{v:1,ort:PROV_DEF[pi].city,saat:O.saat,kultur:O.kultur,epoche:O.epoche,groesse:wz.length?3:l<=2?1:l===3?2:3,festung:{stufe:clamp(P.b.walls||0,1,3),art:'stein'},
+  return{v:1,ort:PROV_DEF[pi].city,saat:O.saat,kultur:O.kultur,epoche:O.epoche,groesse:wz.length?3:l<=2?1:l===3?2:3,festung:{stufe:clamp(P.b.walls||0,0,3),art:'stein'},
     viertel,wahrzeichen:wz,schaeden:mauer?{mauer}:{},stimmung,jahreszeit:STADT_JAHR[season()],wetter};}
 /* ---------- Standbilder der Viertel ---------- */
-const stadtBildUrl=(q,s,w)=>`img/vr_rom_${q}_${s}${s>=2?(w&&w===STADT_RICHTUNG_B[q]?'b':'a'):''}.webp`;
+const stadtBildUrl=(q,s,w,offen)=>`img/vr_rom_${q}_${s}${s>=2?(w&&w===STADT_RICHTUNG_B[q]?'b':'a'):''}${offen?'o':''}.webp`;   // o: offene Stadt ohne Mauer
 const STADT_RICHTUNG_B={markt:'volk',handwerk:'waffen',heer:'reit',geist:'wissen'};
 /* ---------- Besuch ---------- */
 function stadtKarte(pi,q){if(!VQ[q])return null;const x=viertelStand(pi).viertel.find(v=>v.v===q);if(!x)return null;
@@ -61,9 +61,9 @@ function vrZeigen(pi){
   if(!VRB.el){VRB.el=document.createElement('div');VRB.el.className='vrbild';}
   if(VRB.pi!==pi){VRB.pi=pi;VRB.url='';VRB.el.textContent='';VRB.gezeigt={};}
   const bg=SZ.el.querySelector('.szbg');if(!bg)return;bg.after(VRB.el);
-  const T=viertelStand(pi);for(const x of T.viertel)vrBereit(stadtBildUrl(x.v,Math.min(3,x.stufe),x.richtung));
+  const T=viertelStand(pi);const O=!(S.prov[pi].b.walls>0);for(const x of T.viertel)vrBereit(stadtBildUrl(x.v,Math.min(3,x.stufe),x.richtung,O));
   const x=T.viertel.find(v=>v.v===STZ.k),v=SZ.el.querySelector('.szv');let u='',neu=false;
-  if(x){const b=x.bau;neu=!!b;u=b?stadtBildUrl(x.v,Math.min(3,b.stufe),b.richtung):stadtBildUrl(x.v,Math.min(3,x.stufe),x.richtung);}
+  if(x){const b=x.bau;neu=!!b;u=b?stadtBildUrl(x.v,Math.min(3,b.stufe),b.richtung,O):stadtBildUrl(x.v,Math.min(3,x.stufe),x.richtung,O);}
   SZ.el.classList.toggle('vrt',!!u);
   const vorher=x&&VRB.gezeigt[x.v],wechsel=!!(vorher&&vorher!==u);if(x)VRB.gezeigt[x.v]=u;
   /* beim Bauen: erst vorher stehen lassen, dann langsam zum Nachher */
@@ -77,8 +77,8 @@ function besuchKnopf(pi){if(!stadtUnterstuetzt(pi))return;const h=SZ.el.querySel
 {const st=document.createElement('style');st.textContent=`
 #szene .besk{position:absolute;right:var(--r);top:78px;z-index:5;min-width:148px;height:48px;padding:0 22px;border-radius:8px;border:1px solid #e8c98a;background:linear-gradient(#c79a4c,#8f6728);color:#1c1408;font:700 19px/46px Alegreya,serif;text-align:center;box-shadow:inset 0 1px 0 #ffe9b8aa,0 6px 18px #0008}
 #szene .besk:active{filter:brightness(.88)}
-.vrbild{position:absolute;inset:0;pointer-events:none;overflow:hidden}.vrbild>i{position:absolute;inset:0;transform:translateY(-19%);background:center/cover;opacity:0;transition:opacity .5s ease}
+.vrbild{position:absolute;inset:0;pointer-events:none;overflow:hidden}.vrbild>i{position:absolute;inset:0;background:center/cover;opacity:0;transition:opacity .5s ease}
 #szene.stvq.vrt .szv{background:linear-gradient(90deg,#0d0a07d0 0,#0d0a0788 30%,#0d0a0700 58%),linear-gradient(#0d0a0766 0,#0d0a0700 22%,#0d0a0700 38%,#0d0a07b8 50%,#0d0a07e6 66%,#0d0a07 100%)!important}
 #szene.vrt .stb,#szene.vrt .stq button{text-shadow:0 1px 4px #000,0 0 10px #000,0 0 18px #000}
 .vrwird{position:absolute;right:var(--r);top:150px;font:italic 500 18px Alegreya,serif;color:#f3ead6;text-shadow:0 1px 6px #000,0 0 12px #000;pointer-events:none}
-#flug.stadt{cursor:default}#flug.stadt.weg{animation:none;transition:opacity 1.4s ease,filter 1.4s ease;opacity:0;filter:blur(9px) brightness(1.5) sepia(.25);pointer-events:none}`;document.head.appendChild(st);}
+#flug.stadt{cursor:default}#flug.stadt .fbild{animation:stfahrt 45s cubic-bezier(.2,.6,.4,1) forwards;transform-origin:62% 38%}@keyframes stfahrt{from{transform:scale(1.02)}to{transform:scale(1.34) translate(-3%,2%)}}#flug.stadt.weg{animation:none;transition:opacity 1.4s ease,filter 1.4s ease;opacity:0;filter:blur(9px) brightness(1.5) sepia(.25);pointer-events:none}`;document.head.appendChild(st);}

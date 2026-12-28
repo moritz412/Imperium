@@ -121,12 +121,14 @@ function oberflaeche(){
   const z=ui.querySelector('.bz');z.addEventListener('pointerdown',e=>e.stopPropagation());z.addEventListener('click',()=>{if(OPT.onEnde)OPT.onEnde({besuch:true});else if(history.length>1)history.back();else location.href=location.pathname;});
   if(OHNE){for(const c of ui.children)c.style.display='none';}
   WURZ.appendChild(ui);eingabe(ui);}
-/* Fester Blickpunkt je Viertel (Standbild für das Baumenü): hängt nur am Bauplatz. Hauptbau rechts der Mitte, links ruhiger */
-function blickpunkt(q){const P=ST.plots[q]||ST.plots.markt;const g=Math.max(P.w,P.d),y=ST.y;
+/* Fester Blickpunkt je Viertel (Standbild für das Baumenü): hängt nur am Bauplatz. Im Baumenü ist nur oben rechts frei (links Schrift, ab einem Drittel
+   der Höhe Kacheln): der Hauptbau steht dort, bei NX/NY in Bildschirmkoordinaten (-1…1). Die Blickrichtung wird so gedreht, dass er genau dort landet. */
+function blickpunkt(q){const P=ST.plots[q]||ST.plots.markt;const g=Math.max(P.w,P.d),y=ST.y,NX=.46,NY=.50,FOV=48,SEITE=1194/834;
   const vor=[Math.sin(P.ry),Math.cos(P.ry)],re=[Math.cos(P.ry),-Math.sin(P.ry)];
-  const px=P.x+vor[0]*(g*.9+9)+re[0]*g*.45,pz=P.z+vor[1]*(g*.9+9)+re[1]*g*.45,hy=y+Math.max(15,Math.min(24,g*.7));
-  let dx=P.x-px,dz=P.z-pz;const l=Math.hypot(dx,dz);dx/=l;dz/=l;const rx=-dz,rz=dx,ab=l*.2;   // rx,rz = rechts im Bild
-  return{p:[px,hy,pz],l:[P.x-rx*ab,y-2,P.z-rz*ab],fov:48};}
+  const B=new THREE.Vector3(P.x-vor[0]*g*.12,y+3,P.z-vor[1]*g*.12),p=new THREE.Vector3(B.x+vor[0]*(g*1.15+17)+re[0]*g*.4,y+Math.max(21,Math.min(34,g*1.1+9)),B.z+vor[1]*(g*1.15+17)+re[1]*g*.4);
+  const d=B.clone().sub(p).normalize(),f=d.clone(),oben=new THREE.Vector3(0,1,0),ty=Math.tan(FOV*PI/360);
+  for(let i=0;i<12;i++){const r=f.clone().cross(oben).normalize(),u=r.clone().cross(f),z=f.clone().addScaledVector(r,NX*ty*SEITE).addScaledVector(u,NY*ty).normalize();f.add(d).sub(z).normalize();}
+  return{p:p.toArray(),l:p.clone().addScaledVector(f,30).toArray(),fov:FOV};}
 function start(){
   ST=STADTVIERTEL.stand;if(!ST)return false;raster();
   const RI=ST.RI,a=RI.stra[0],q=RI.PR+[7,9,10][ST.g],T=ST.tempel;
@@ -145,7 +147,7 @@ const roster=()=>[{s:1,kultur:'roemisch',tag:''}];
 /* ---- Test- und Bildschnittstelle ---- */
 const api={get zustand(){return{x:S.x,z:S.z,yaw:S.yaw,h:S.h,frei:frei(camera.position.x,camera.position.z),hoehe:camera.position.y-ST.y,weg:weg.length,gegangen:S.gegangen};},
   zeigeBau(q){const I=ST.info.find(v=>v.q===q);zeige(I);return!!I;},
-  get stand(){return{schlange:ST.schlange||false,brand:ST.brand||false,info:ST.info.map(I=>({q:I.q,name:I.name,x:+I.x.toFixed(1),z:+I.z.toFixed(1),ry:+I.ry.toFixed(3),hb:I.hb,ht:I.ht,h:I.h})),plots:ST.plots,haeuser:ST.NEUH.filter(h=>!h.viertelbau&&!h.kirche).map(h=>[+h.x.toFixed(2),+h.z.toFixed(2),h.liste?h.liste.join(''):'']),cx:ST.RI.cx,cz:ST.RI.cz,PR:ST.RI.PR,stra:ST.RI.stra.slice(),rmax:ST.RI.rmax};},
+  get stand(){return{schlange:ST.schlange||false,brand:ST.brand||false,antikeBilder:HAUS.antikeBilder,offen:!!GEL.mauer.offen,info:ST.info.map(I=>({q:I.q,name:I.name,x:+I.x.toFixed(1),z:+I.z.toFixed(1),ry:+I.ry.toFixed(3),hb:I.hb,ht:I.ht,h:I.h})),plots:ST.plots,haeuser:ST.NEUH.filter(h=>!h.viertelbau&&!h.kirche).map(h=>[+h.x.toFixed(2),+h.z.toFixed(2),h.liste?h.liste.join(''):'']),cx:ST.RI.cx,cz:ST.RI.cz,PR:ST.RI.PR,stra:ST.RI.stra.slice(),rmax:ST.RI.rmax};},
   setze(o){Object.assign(S,o);if(o.h!=null)S.hz=o.h;weg=[];S.dreh=null;S.ging=false;kamera();},
   /* wie ein Spaziergänger hingestellt: freier Fleck, Blick ins Offene */
   stelle(x,z,yaw){const n=standort(x,z);S.x=n[0];S.z=n[1];S.yaw=offeneRichtung(n[0],n[1],yaw,8);S.h=S.hz=0;S.pitch=.04;weg=[];S.dreh=null;S.ging=false;kamera();},
