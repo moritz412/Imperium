@@ -1,0 +1,31 @@
+PASS Fußvolk beginnt außer Reichweite der Türme (62 m) [["Krieger I",72],["Miliz",73],["Krieger II",73],["Schwertkämpfer",74],["Plänkler",82],["Adlige Reiter",79]]
+PASS Fußvolk: Rammbock am Tor, Leitern an der Mauer [{"k":0,"a":"ram","an":false},{"k":-1,"a":"leiter","an":false},{"k":1,"a":"leiter","an":false},{"k":2,"a":"leiter","an":false},{"k":-2,"a":"leiter","an":false},{"k":3,"a":"leiter","an":false},{"k":-3,"a":"leiter","an":false},{"k":-4,"a":"leiter","an":false}]
+PASS Zeichen am Tor: Rammbock steht bereit 
+PASS Tipp auf den Rammbock wählt seinen Trupp [[597.2388482326521,462.46240450281454],[0]]
+PASS Knöpfe zeigen beide Zustände [["GehenLaufen","Gehen"],["HaltenAngreifen","Halten"],["LockerEng","Eng"]]
+PASS Angreifen leuchtet nach dem Umschalten ["Angreifen","angreifen"]
+PASS Geschütz: Fadenkreuz über Mauer und Tor [{"k":0,"a":"schuss","an":false},{"k":-1,"a":"schuss","an":false},{"k":1,"a":"schuss","an":false},{"k":2,"a":"schuss","an":false},{"k":-2,"a":"schuss","an":false},{"k":3,"a":"schuss","an":false},{"k":-3,"a":"schuss","an":false},{"k":-4,"a":"schuss","an":false}]
+PASS Befohlenes Ziel leuchtet [{"k":0,"a":"schuss","an":true},{"k":-1,"a":"schuss","an":false},{"k":1,"a":"schuss","an":false},{"k":2,"a":"schuss","an":false},{"k":-2,"a":"schuss","an":false},{"k":3,"a":"schuss","an":false},{"k":-3,"a":"schuss","an":false},{"k":-4,"a":"schuss","an":false}]
+ALLES OK
+PASS Aufstellung: drei Gesten
+PASS Verstärkung in derselben Kartenreihe  1
+PASS Karte getippt: erste Geste erledigt
+PASS Feld getippt: zweite Geste erledigt
+PASS × blendet die Hilfe aus
+PASS Nach dem Beginn flache Zeile ohne Namen, Tippziel ≥ 44  {"zu":true,"h":28,"ziel":44,"namen":false}
+PASS Frühere Kartenfläche gehört dem Feld
+PASS Tipp trifft das Feld: frühere Karte  {"tipp":[359,131.4375],"hat":true,"q":[358.9942145894149,131.41810296559123],"z":[-119.47495230407063,-78.68687327395818]}
+PASS Tipp trifft das Feld: Hinweiszeile  {"tipp":[597,118],"hat":true,"q":[596.9999999999995,117.98764924450722],"z":[-150,-76.5353226767504]}
+PASS Tipp trifft das Feld: ausgeblendete Hilfe  {"tipp":[50,420],"hat":true,"q":[49.98442167050105,419.98549273157744],"z":[-90.82406851210357,-120.7834593348702]}
+PASS Antippen klappt auf, Namen da
+PASS Pfeil klappt ein
+PASS Tipp aufs Feld klappt ein
+PASS Wappen frei iPad 0.6/170  {"wappen":13,"unter":0,"kreuz":0}
+PASS Wappen frei iPad 0.3/120  {"wappen":12,"unter":0,"kreuz":0}
+PASS Wappen frei iPhone 0.6/170  {"wappen":14,"unter":0,"kreuz":0}
+PASS Wappen frei iPhone 0.3/120  {"wappen":14,"unter":0,"kreuz":0}
+PASS Gedränge entzerrt  {"wappen":14,"unter":0,"kreuz":0,"zusammengefasst":[]}
+PASS Antwort auf Tipp erscheint sofort in der einen Hinweiszeile  [1,"Befehle im Laufschritt. Laufen macht müde."]
+PASS keine Fehler  []
+20/20
+ENDE 0 nach 111 s
