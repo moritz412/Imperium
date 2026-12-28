@@ -1,0 +1,17 @@
+PASS Bogen, Langbogen, Armbrust: Feuerpfeile  [["A7_toxotes",["feuerpfeil"]],["M2_langbogen",["feuerpfeil"]],["M2_armbrust",["feuerpfeil"]]]
+PASS Schwert, Wurfspeer, Reiter, Phalanx, Elefant, Westafrika: nicht  [["A1_hastatus",["schildkroete","salve"]],["A1_veles",[]],["M4_af_bogen",[]]]
+PASS Knopf da, ein Tipp an, ein Tipp aus  ["PfeileFeuerpfeileFeuerpfeile · aus","PfeileFeuerpfeileFeuerpfeile · an","PfeileFeuerpfeileFeuerpfeile · aus"]
+PASS An: kürzer und ungenauer; aus: wie vorher  [[126.49999999999999,1],[88.54999999999998,1.65],[126.49999999999999,1]]
+PASS Gruppe: alle drei zusammen an und aus  [[true,true,true],[false,false,false]]
+FAIL Salven: gemeinsam in höchstens 0,6 s, dann Pause  {"salven":5,"dauer":[1.1,1.2,0.9,1.1,0.9],"mann":[33,33,33,33,33],"abstand":[9.3,9.7,9.2,9.6]}
+PASS Pferde scheuen  {"sch":21,"m":45.688678572167234}
+PASS KI im offenen Feld nutzt sie nicht  0
+PASS Trockenes Feld kann brennen  {"feld":1,"brennt":14,"laeufe":2}
+PASS regen: Knopf nicht verfügbar, mit Grund  {"t":"Nicht bei RegenFeuerpfeile bei Regen nicht","r":false,"fp":false}
+PASS schnee: Knopf nicht verfügbar, mit Grund  {"t":"Nicht bei SchneeFeuerpfeile bei Schnee nicht","r":false,"fp":false}
+PASS Ohne Feuerpfeile brennt der Rammbock nicht  {"ram0":true,"ram":true,"offen":false,"t":180,"fp":0}
+PASS Feuerpfeile setzen den Rammbock in Brand  {"ram0":true,"ram":false,"offen":false,"t":88,"fp":176}
+PASS KI-Verteidiger setzt sie gegen den Rammbock ein  {"ram0":true,"ram":false,"offen":false,"t":85,"fp":17}
+PASS keine Seitenfehler  []
+14/15
+ENDE 1 nach 162 s
