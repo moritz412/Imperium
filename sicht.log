@@ -1,0 +1,20 @@
+PASS Muskete: eigene Reihe sperrt, Grund steht an der Einheit  {"schuss":0,"tote":0,"wald":0,"abprall":0,"s":"reihe","txt":"keine Sicht","hin":["Truppen wählen, kurz halten und eine Linie ziehen: So stellst du deine Front auf.","Musketiere ohne freie Sicht: eigene Reihe davor. Stellt sie in eine Lücke, vor die Reihe oder auf eine Anhöhe."]}
+PASS Einmaliger Hinweis erklärt den Grund  ["Truppen wählen, kurz halten und eine Linie ziehen: So stellst du deine Front auf.","Musketiere ohne freie Sicht: eigene Reihe davor. Stellt sie in eine Lücke, vor die Reihe oder auf eine Anhöhe."]
+PASS Spieler: keine selbsttätige Bewegung
+PASS Bogen: schießt über die eigene Reihe  {"schuss":97,"tote":0,"wald":0,"abprall":0,"s":"reihe","txt":"schießt · 564","hin":["Truppen wählen, kurz halten und eine Linie ziehen: So stellst du deine Front auf."]}
+PASS Kanone: eigene Reihe sperrt, Grund steht an der Einheit  {"schuss":0,"tote":0,"wald":0,"abprall":0,"s":"reihe","txt":"keine Sicht","hin":["Truppen wählen, kurz halten und eine Linie ziehen: So stellst du deine Front auf.","Feldartillerie ohne freie Sicht: eigene Reihe davor. Stellt sie in eine Lücke, vor die Reihe oder auf eine Anhöhe."]}
+PASS Blide: schießt über die eigene Reihe  {"schuss":3,"tote":6,"wald":0,"abprall":0,"s":"reihe","txt":"schießt · 78","hin":["Pause"]}
+PASS Computer: verdecktes Geschütz sucht sich eine Stellung und feuert  {"schuss":9,"tote":0,"wald":0,"abprall":3,"weg":30}
+PASS Trockener Boden: Kugeln prallen ab  {"schuss":21,"tote":26,"wald":0,"abprall":42}
+PASS Enge: im Kessel deutlich dichter als in der offenen Linie  {"kessel":{"mittel":0.17800687285223368,"g":0.4811994369182893,"txt":"im Kessel"},"linie":0.026833333333333362}
+PASS Regen: keine Abpraller, Schritt langsamer  {"schuss":23,"tote":27,"wald":0,"abprall":0,"w":1.215}
+PASS Wald fängt Pfeile ab  {"W":{"b":[-104,-81,1],"f":[-96,-41]},"wald":{"schuss":551,"tote":5,"wald":93,"abprall":0},"frei":{"schuss":556,"tote":29,"wald":0,"abprall":0}}
+PASS Reiter im Wald: kein Ansturm mit Wucht  {"wald":{"an":4,"wald":4,"um":0},"frei":{"an":0,"wald":0,"um":0}}
+PASS Hügel sperrt Musketen  {"schuss":0,"tote":0,"wald":0,"abprall":0,"x":-120,"z":-78,"d":65,"txt":"keine Sicht"}
+PASS Stadtmauer sperrt Flachfeuer nach innen, nicht auf die Mauerkrone  {"typ":"speer","innen":["mauer","mauer","mauer","mauer","mauer","mauer","mauer"],"mauer":[""]}
+PASS Feuer breitet sich mit dem Wind aus  {"b":[-120,-38,84],"max":75,"wind":13.2,"quer":0.2,"imF":22,"vord":14,"vor":[[-98,-56],[-90,-16],[-184,-139]],"nach":[[-98,-45],[-96,-40],[-130,-81]],"tote":4,"ms":0.574,"hin":["Truppen wählen, kurz halten und eine Linie ziehen: So stellst du deine Front auf.","Das Kornfeld brennt! Der Wind treibt das Feuer weiter. Truppen warten davor, Rauch nimmt Schützen die Sicht.","Der Feind bricht bei Hastati durch!","Hastati bricht durch die Reihen!"]}
+PASS Rauch sperrt Flachfeuer, Neustart löscht
+PASS Regen: kein Feuer
+PASS keine Fehler  []
+18/18
+ENDE 0 nach 118 s
