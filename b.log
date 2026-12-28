@@ -1,0 +1,5 @@
+Werte [{"modus":"alt","maenner":80,"zeichenaufrufe":5,"dreiecke":2022482},{"modus":"neu","maenner":80,"zeichenaufrufe":11,"dreiecke":2358162}]
+Rechenzeit je Bild (Cloud, Chromium, 80 Mann) [{"modus":"alt","sim_ms":0.244,"instanzen_ms":0.029},{"modus":"neu","sim_ms":0.273,"instanzen_ms":0.041}]
+Rutschen [{"modus":"alt","standfuss_m_s":1.23,"koerper_m_s":0.84,"proben":765},{"modus":"neu","standfuss_m_s":0.42,"koerper_m_s":0.68,"proben":11623}]
+Seitenfehler 0
+ENDE 0 nach 107 s
