@@ -10,7 +10,7 @@ mat4 bMat(float bone,float r0,float r1,float fr){
 mat4 skinClip(vec4 an,float lp){
   float fLen=an.y;float fT=max(uTime-an.z,0.0)*an.w*30.0;float fA;float fB;
   if(lp>0.5){fT=mod(fT,fLen);fA=floor(fT);fB=mod(fA+1.0,fLen);}
-  else{fT=min(fT,fLen-1.0);fA=floor(fT);fB=min(fA+1.0,fLen-1.0);}
+  else{fT=an.w<0.0?max(fLen-1.0+fT,0.0):min(fT,fLen-1.0);fA=floor(fT);fB=min(fA+1.0,fLen-1.0);}
   float fF=fT-fA;float rowA=an.x+fA;float rowB=an.x+fB;
   mat4 sk=mat4(0.0);
   for(int i=0;i<4;i++){float w=aWeight[i];if(w>0.0){sk+=w*bMat(aBone[i],rowA,rowB,fF);}}
