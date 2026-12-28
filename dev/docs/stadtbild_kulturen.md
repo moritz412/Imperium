@@ -38,7 +38,7 @@ Große Bauten (byz, sued, orient) sind verkleinerte Typen ohne Vorbild und ohne 
 
 Vor dem Haupttor stehen nahe der Mauer nur niedergebrannte Häuser und verlassene Karren.
 Neues Umland ist kein Hindernis (Ausnahme: antike große Orientstadt, wo es vorher schon Hindernisse gab).
-Es nutzt Bildatlas und Netz der Stadt: keine neuen Bilder, keine neuen Zeichenaufrufe.
+Es nutzt Bildatlas und Netz der Stadt und keine neuen Bilder. Die Orient-Häuser aus Bauteilen kosten im großen Sturm rund 55 Zeichenaufrufe mehr (320 auf 375).
 
 ## Offen
 
