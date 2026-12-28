@@ -1,0 +1,1 @@
+[{"n": "vornah", "c": "SEITE=ru_basis.html node -r ./cloud.js ruestung_bild.js vg nah"}, {"n": "vortote", "c": "SEITE=ru_basis.html node -r ./cloud.js ruestung_bild.js vg tote"}, {"n": "nah", "c": "node -r ./cloud.js ruestung_bild.js n4 nah"}, {"n": "tote", "c": "node -r ./cloud.js ruestung_bild.js n4 tote"}, {"n": "front", "c": "node -r ./cloud.js front_t.js"}]
