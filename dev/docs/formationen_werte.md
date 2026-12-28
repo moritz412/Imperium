@@ -1,19 +1,25 @@
 # Formationen mit Wirkung (Moritz, 28.12.: „sollen Effekte und Werte haben, spielerische Relevanz“)
 
-Reihenfolge laut Moritz: **zuerst die neue Bewegung einbauen**, danach die Werte. Zahlen unten sind Startwerte, sie werden gemessen und angepasst.
+Stand 28.12.: eingebaut und gemessen (Bewegung seit v477, Wirkung im Zweig ag2-form). Die Zahlen unten sind die gemessenen Endwerte.
 
 ## Grundsatz
 Jede Formation hat eine Stärke, eine Schwäche und einen klaren Gegner. Kein Pflicht-Klicken: Truppen stehen von selbst in ihrer üblichen Ordnung, der Spieler wechselt nur, wenn es sich lohnt. Wechsel dauert einige Sekunden und ist im Nahkampf nicht möglich (Ring ausgenommen).
 
-| Formation | Front | Seite, Rücken | Geschosse | Tempo | Gut gegen | Schlecht gegen |
-|---|---|---|---|---|---|---|
-| Sarissen-Phalanx | sehr stark, hält auf Abstand | sehr schwach, dreht langsam | etwas Schutz oben, sonst anfällig: dicht, langsam, kleiner Schild | langsam, braucht ebenen Boden | Fußvolk und Reiter von vorn | Flankenangriff, Bogen- und Speerwerfer, Hang, Wald |
-| Hopliten-Schildwall | stark | schwach | vorn gut (große Schilde), Seite schwach | langsam | Fußvolk, Reiter von vorn | Plänkler, die Abstand halten, Umfassen |
-| Schildwall (Kelten, Germanen, später Wikinger, Angelsachsen) | stark | mittel | gut von vorn | kein Laufen | Ansturm, Pfeile von vorn | Umfassen, langer Beschuss |
-| Freier Kampf (Kelten u. a.) | mittel, Ansturm stark | umfasst selbst | schwach | schnell | offene Flanken, müde Gegner | geschlossene Front, langer Kampf |
-| Keil | Spitze sehr stark, durchbricht | schwach | schwach | schnell im Ansturm | dünne Linie, Schildwall | tiefe Linie, Speere, Umfassen |
-| Schildkröte | schwach im Nahkampf | wie Front | sehr gut | sehr langsam | Bogenschützen, Mauern | Nahkampf, Reiter, Geschütze |
-| Ring, Viereck (eingekreist) | mittel | keine Flanke | schwach, dichtes Ziel | steht | Umfassen, Reiter | Beschuss, langer Kampf |
+| Formation | Wer / wie | Front | Seite, Rücken | Geschosse | Tempo |
+|---|---|---|---|---|---|
+| Sarissen-Phalanx | von selbst (Piken) | Abwehr ×1,4, Angriff ×1,35, Schaden ×0,8, Ansturmwucht ×0,25, hält Reiter mit 0,95 | Abwehr ×0,7, Angriff ×0,45, Schaden ×1,15, kaum Parade, keine Schildreihe, Moralverlust ×0,7 (Rücken ×1,6 dazu), dreht im Nahkampf nicht | ×0,8 | ×0,95 |
+| Hopliten-Schildwall | von selbst (griech. Speer) | Abwehr ×1,15, Schaden ×0,9, Ansturm ×0,5, hält 0,8 | Abwehr ×0,6, Angriff ×0,6, Schaden ×1,3, Ansturm ×1,25, Moral ×1,2 (Rücken ×1,3) | Schild vorn +0,15 | ×0,88 |
+| Geschlossener Schildwall | Hopliten mit Knopf | Abwehr ×1,3, Ansturm ×0,4 | wie oben, etwas milder | ×0,8, Schild +0,25 | ×0,85, kein Lauf |
+| Schildwall | Knopf: Kelten, germanische Speere, Triarier u. a. | Abwehr ×1,2, Ansturm ×0,5 | Abwehr ×0,9, Schaden ×1,05 | ×0,8, Schild +0,25 | kein Lauf |
+| Freier Kampf | von selbst (Kelten, Germanen) | Ansturm ×1,15; gegen geschlossene Front Angriff ×0,93 | Angriff auf offene Flanke ×1,15 | – | – |
+| Keil zu Fuß | Knopf: germanische Schwerter | Abwehr ×0,85; bricht Linie bis 3 Glieder oder Schildwall (Angriff ×1,25, Moral −12, Durchbruch), gegen tiefe/Speere ×0,85 | Abwehr ×0,8 | – | – |
+| Reiterkeil | Knopf | wie bisher; Ansturm gegen dünn ×1,45 / mittel ×1,25 / tief ×1,05 | wie bisher | – | – |
+| Schildkröte | Knopf (Legionäre) | Abwehr ×0,75, Angriff ×0,8, Ansturm ×1,4 | wie Front | ×0,25 | ×0,4 |
+| Ring (eingekreist) | von selbst | – | keine Flanke | ×1,25 | steht |
+
+Wechsel: Schildwall und Keil 4 s, Schildkröte 5 s. Im Nahkampf kein Wechsel; ein begonnenes Auflösen läuft zu Ende, ein begonnenes Bilden bricht ab.
+Hang und Wald: ab Neigung 0,05 schrumpfen die Frontvorteile der Phalanx (Hopliten halb), die Sarissen-Phalanx verliert bis 30 % Abwehr.
+Gilt für Epoche 0 und 1; spätere Epochen unverändert. **Verbindliche Werte: `dev/src/schlacht/004b_formationen.js`.** Messen: `dev/tests/form_mess.js`, Prüfen: `dev/tests/form_t.js`.
 
 ## Quellen
 - Phalanx: Polybios XVIII 28–32: vorn unwiderstehlich, solange sie geschlossen auf ebenem Boden steht; die hinteren Glieder können sich nicht umdrehen. Die schräg gehaltenen Sarissen der hinteren Glieder fangen Geschosse ab, die über die vorderen fliegen. Also **etwas** Schutz von oben, nicht keiner.

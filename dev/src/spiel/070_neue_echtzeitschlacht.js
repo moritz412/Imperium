@@ -164,7 +164,7 @@ function eschStart(args){
     }
   }catch(e){gel=undefined;}
   if(!HI&&!LG&&!(gel&&(gel.burg||gel.mauer&&gel.mauer.sturm)))for(const d of einheiten)if(!d.verst)d.z+=d.s?20:-20;   // 28.12.: Feldschlacht mit mehr Abstand (Schlachtdauer, Raum für Reserven)
-  const api=schlachtKern({root,renderer,canvas,extern:true,hilfen:!hintsOff(),tipp:(k,u)=>k==='sicht'&&tippSicht(u),regie:GFX.film!==false&&!REDUCED,musik:eschMusik(),assets:'proto/',img:'img/',bdiff:bdiffNow(),tempo:stempo?'zuegig':'ruhig',limit:gel&&gel.mauer&&gel.mauer.sturm?(gel.mauer.gross|0)*150+780:900,punkt:(HI||LG||hatMauer(ti)||!P.owner)?undefined:{seite:playerAttacker?1:0},gelaende:gel,zeitSieg:playerAttacker?'niederlage':'sieg',
+  const api=schlachtKern({root,renderer,canvas,extern:true,hilfen:!hintsOff(),tipp:(k,u)=>k==='sicht'?tippSicht(u):k==='flanke'&&tippFlanke(u),regie:GFX.film!==false&&!REDUCED,musik:eschMusik(),assets:'proto/',img:'img/',bdiff:bdiffNow(),tempo:stempo?'zuegig':'ruhig',limit:gel&&gel.mauer&&gel.mauer.sturm?(gel.mauer.gross|0)*150+780:900,punkt:(HI||LG||hatMauer(ti)||!P.owner)?undefined:{seite:playerAttacker?1:0},gelaende:gel,zeitSieg:playerAttacker?'niederlage':'sieg',
     farben:[c0!=null?c0:0xb02a22,c1!=null?c1:0x7a3fa0],fps:!!GFX.fps,log:(a,b)=>LOGB.ort(a,b),ton:{ac:(()=>{try{return AUDIO.ac();}catch(e){return null;}})(),anfang:()=>{if(ESCH&&ESCH.B===B)AUDIO.hush(true);},an:!!(au.sfx||au.music),m:Math.round((au.mv==null?0.6:au.mv)*100),g:Math.round((au.sv==null?0.8:au.sv)*100)},
     onEnde:r=>setTimeout(()=>eschEnde(r),0)});
   ESCH.api=api;
