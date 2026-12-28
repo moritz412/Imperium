@@ -1,0 +1,7 @@
+PASS naffat: Figur in der Schlacht  [{"x":-6,"z":0,"f":0,"s":0,"p":"M3_naphtha","n":"Naphthawerfer","mor":63,"atk":6,"def":6},{"x":6,"z":0,"f":0,"s":0,"p":"M3_ar_bogen","n":"Bogenschützen","mor":55,"atk":6,"def":6}]
+PASS keine Seitenfehler  []
+2/2
+PASS naffat: Figur und Wurfclip  {"p":"M3_naphtha","fern":{"typ":"stein","reich":35,"nachl":[7,10],"vorrat":5,"schaden":2.38,"moral":2.2,"clip":"speerwurf","wurfT":0.55,"v":22,"weich":20,"rueck":30,"schildW":0.45,"voll":0.33},"schild":0}
+PASS keine Seitenfehler  []
+2/2
+ENDE 0 nach 188 s
