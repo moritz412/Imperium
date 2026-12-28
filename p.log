@@ -1,0 +1,91 @@
+gelesen 15843
+bereit 29731
+SELBST
+8297 ms Jr:2136
+6336 ms fleck:27773
+2636 ms buildWorld:26915
+2514 ms h:26599
+1092 ms (ohne Namen):12110
+757 ms (program):0
+520 ms _g:20145
+486 ms nearCity:27607
+459 ms (garbage collector):0
+455 ms (idle):0
+363 ms tn:26609
+354 ms W.sg:26928
+331 ms blob:12116
+307 ms mix:26976
+187 ms scanFill:26921
+185 ms texImage2D:2136
+172 ms vnoise:26599
+170 ms st:27095
+167 ms fbm:26600
+153 ms hash:12153
+146 ms clamp:12148
+135 ms frei:27611
+126 ms probe:26573
+123 ms nearRiver:27609
+119 ms inPoly:12152
+116 ms riverBridges:27232
+109 ms mount:20173
+105 ms hainOk:27612
+94 ms landPathXZ:27157
+94 ms (ohne Namen):27597
+
+GESAMT
+29756 ms (root):0
+11700 ms (ohne Namen):12110
+8707 ms frame:30163
+8552 ms render:2136
+8517 ms Ct:2136
+8517 ms Rt:2136
+8516 ms renderBufferDirect:2136
+8505 ms It:2136
+8310 ms Pt:2136
+8304 ms acquireProgram:2136
+8303 ms Jr:2136
+8189 ms buildWorld:26915
+7044 ms im.onload:27748
+7038 ms vegBBBuild:27780
+6435 ms vegGround:27772
+6344 ms fleck:27773
+2686 ms vnoise:26599
+2514 ms h:26599
+1808 ms fbm:26600
+757 ms (program):0
+520 ms _g:20145
+497 ms applyEpochLook:15923
+488 ms aridAt:20146
+486 ms nearCity:27607
+459 ms (garbage collector):0
+455 ms (idle):0
+449 ms edt:26606
+441 ms buildRivers:27240
+441 ms syncRoads:27260
+440 ms hainOk:27612
+379 ms W.sg:26928
+363 ms tn:26609
+348 ms riverBridges:27232
+343 ms blob:12116
+343 ms (ohne Namen):12118
+313 ms vegBBMesh:27758
+307 ms mix:26976
+231 ms roadPts:27180
+230 ms roadPlan:27176
+214 ms landPathXZ:27157
+193 ms (ohne Namen):26924
+191 ms Cr.upload:2136
+190 ms V:2136
+190 ms safeSetTexture2D:2136
+190 ms ir:2136
+189 ms Z:2136
+188 ms scanFill:26921
+185 ms texImage2D:2136
+183 ms sampleGrid:26620
+175 ms st:27095
+167 ms tropAt:20165
+156 ms nach:26575
+153 ms hash:12153
+146 ms vegChunks:27596
+146 ms clamp:12148
+ENDE 0 nach 32 s
