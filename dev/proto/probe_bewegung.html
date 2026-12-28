@@ -12,11 +12,11 @@ canvas{display:block;touch-action:none}
 </style></head><body>
 <canvas id="cv"></canvas><div id="knopf"></div><div class="tafel" id="tl"></div><div class="tafel" id="tr"></div><div id="info">lädt …</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="probe_motor.js"></script><script src="probe_szenen.js"></script>
+<script src="probe_kopf.js"></script><script src="probe_motor.js"></script><script src="probe_szenen.js"></script>
 <script>
 (async()=>{
 const q=new URLSearchParams(location.search);
-let kx=+(q.get('cx')||0),szene=q.get('szene')||'A',pn=+(q.get('p')||1),modus=q.get('modus')||'beide',pause=q.has('t'),zeit=+(q.get('t')||0),lupe=1,yaw=null,dist=null,gen=0;
+let kx=+(q.get('cx')||0),szene=q.get('szene')||'A',pn=+(q.get('p')||1),modus=q.get('modus')||'beide',pause=q.has('t'),zeit=+(q.get('t')||0),lupe=1,yaw=null,dist=null,hoch=null,gen=0;
 const ren=new THREE.WebGLRenderer({canvas:document.getElementById('cv'),antialias:true});ren.setPixelRatio(Math.min(2,devicePixelRatio||1));ren.setSize(innerWidth,innerHeight);
 ren.outputEncoding=THREE.sRGBEncoding;ren.toneMapping=THREE.ACESFilmicToneMapping;ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;ren.info.autoReset=false;
 await PM.start();const ABL=await PM.json('figuren/probe_paare.json');
@@ -42,7 +42,7 @@ function kamera(asp){
   if(szene==='A'){const D=ABL[pn-1].D;z=D/2+(pn===4?.45:pn===3?.25:0);h=1.0;a=yaw??YAW[pn];d=dist??(asp<1.1?7.6:6.2);y=.20;}
   else if(szene==='B'){z=-.2;h=.7;a=yaw??-1.12;d=dist??(asp<1.1?21:17);y=.44;}
   else{z=-.55;h=+(q.get('ch')||1.15);a=yaw??0;d=dist??(kx||q.has('cx')?9.5:30);y=.14;}
-  const cx=szene==='C'?kx:0;cam.position.set(cx+Math.sin(a)*Math.cos(y)*d,h+Math.sin(y)*d,z+Math.cos(a)*Math.cos(y)*d);cam.lookAt(cx,h,z);
+  const cx=szene==='C'?kx:0;if(hoch!=null)y=hoch;cam.position.set(cx+Math.sin(a)*Math.cos(y)*d,h+Math.sin(y)*d,z+Math.cos(a)*Math.cos(y)*d);cam.lookAt(cx,h,z);
 }
 const mess={n:0,ms:0};
 function bild(now){
@@ -54,9 +54,10 @@ function bild(now){
 function knoepfe(){
   const k=document.getElementById('knopf');k.innerHTML='';if(q.has('ohne')){k.remove();return;}
   const B=(text,an,fn)=>{const b=document.createElement('button');b.textContent=text;if(an)b.className='an';b.onclick=fn;k.appendChild(b);};
-  const um=()=>{zeit=0;yaw=dist=null;baue();};
+  const um=()=>{zeit=0;yaw=dist=hoch=null;baue();};
   B('Zweikampf',szene==='A',()=>{szene='A';um();});B('Gefüge 40 gegen 40',szene==='B',()=>{szene='B';um();});B('Gesichter',szene==='C',()=>{szene='C';um();});
-  if(szene==='A')ABL.forEach((a,i)=>B(a.name,pn===i+1,()=>{pn=i+1;um();}));
+  if(szene==='A'){ABL.forEach((a,i)=>B(a.name,pn===i+1,()=>{pn=i+1;um();}));
+    B('Blick wie im Spiel',hoch!=null,()=>{hoch=hoch==null?.62:null;dist=hoch==null?null:14;knoepfe();if(pause)bild(zeit);});}
   if(szene==='C')[['Alle',0,false],['Legion nah',-7.4,true],['Kelten nah',0,true],['Aufgebot nah',7.4,true]].forEach(([t,x,n])=>B(t,false,()=>{kx=x;dist=n?9:30;yaw=0;if(pause)bild(zeit);}));
   B('Heute und neu nebeneinander',modus==='beide',()=>{modus='beide';um();});B('Nur heute',modus==='alt',()=>{modus='alt';um();});B('Nur neu',modus==='neu',()=>{modus='neu';um();});
   B(pause?'Weiter':'Anhalten',false,()=>{pause=!pause;knoepfe();});B('Zeitlupe',lupe<1,()=>{lupe=lupe<1?1:.3;knoepfe();});
@@ -64,7 +65,8 @@ function knoepfe(){
 {const c=ren.domElement;let a=null;c.onpointerdown=e=>{a=[e.clientX,yaw??(szene==='A'?YAW[pn]:szene==='B'?-1.12:0)];};c.onpointermove=e=>{if(a)yaw=a[1]-(e.clientX-a[0])*.008;};c.onpointerup=c.onpointercancel=()=>a=null;
   c.onwheel=e=>{dist=Math.max(2,Math.min(40,(dist??(szene==='A'?6.2:szene==='B'?17:30))*(e.deltaY>0?1.1:.9)));};}
 window.probe={fertig:false,
-  zeige(t,o={}){pause=true;zeit=t;if(o.yaw!=null)yaw=o.yaw;if(o.dist!=null)dist=o.dist;bild(t);},
+  rutschen(s=14){return teile.filter(t=>t.S.rutschen).map(t=>Object.assign({modus:t.m},t.S.rutschen(s)));},
+  zeige(t,o={}){pause=true;zeit=t;if(o.yaw!=null)yaw=o.yaw;if(o.dist!=null)dist=o.dist;hoch=o.hoch??null;bild(t);},
   werte(){return teile.map(t=>({modus:t.m,maenner:t.S.maenner.length,zeichenaufrufe:t.calls,dreiecke:t.tris}));},
   /* Rechenzeit je Bild ohne Zeichnen: Simulation + Instanzdaten */
   rechne(n=300){const r=teile.map(t=>{const s=[0,0];let now=t.S.sim||zeit;for(let i=0;i<n;i++){now+=1/30;const a=performance.now();t.S.schritt(now);const b=performance.now();PM.zeichne(t.S.kits,t.S.maenner,now);s[0]+=b-a;s[1]+=performance.now()-b;}return{modus:t.m,sim_ms:+(s[0]/n).toFixed(3),instanzen_ms:+(s[1]/n).toFixed(3)};});return r;}};
