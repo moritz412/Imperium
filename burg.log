@@ -1,0 +1,39 @@
+PASS Ohne Schalter keine Burg
+PASS Kleine Burg: ein Hof, Tor zu, Belagerer draußen, Besatzung drinnen, Schützen auf der Mauer  {"b":{"hof":0,"von":1,"name":"Kernburg","uhr":0,"a":0,"d":0,"offen":[false],"leiter":[false],"finale":null,"turm":0,"ergebnis":null},"w":2,"z":[[0,0,false],[0,0,false],[0,0,false],[0,0,false],[0,0,false],[0,0,false],[0,0,false],[0,0,false],[1,1,false],[1,1,false],[1,1,true],[1,1,true],[1,1,false]]}
+PASS Geschlossenes Tor hält, offenes Tor lässt durch  {"zu":[0,[1.5,-7.7]],"auf":[1,[-19.5,-4.1]],"dicht":[0,6688]}
+PASS Niemand steckt in Mauer oder Fels  [0,6688]
+PASS Leitern werden angelegt, Männer klettern und kommen im Hof an  {"an":true,"st":true,"t":33,"kl":8,"z":1,"dicht":[0,286]}
+PASS Umkämpfter Hof: die Uhr steht  [0,1,1]
+PASS Nach 15 s allein im Hof beginnt das Finale  {"mitF":[0,1,1],"vor":[13,null],"fin":["wahl",51],"g":true,"nach":"wahl2","noch":false,"f":true,"mitte":"schlacht","ph":"ende","sieg":true,"burg":{"wahl":"feuer","turm":51,"gefallen":26,"gefangen":25,"entkommen":0,"schaden":true,"abgelehnt":true},"sum":[]}
+PASS Abzug wird abgelehnt (Mut und Vorräte), nur einmal möglich, dann Feuer 20 s bis zum Sieg  {"wahl":"feuer","turm":51,"gefallen":26,"gefangen":25,"entkommen":0,"schaden":true,"abgelehnt":true}
+PASS Köpfe gehen auf (Rest, geflohen, gefallen, gefangen)  []
+PASS Volle Burg: drei Höfe, Besatzung gestaffelt  {"von":3,"zonen":[1,1,2,2],"innen":false,"aussen":true,"dritte":0,"hof":1,"name":"Vorburg","zurueck":0}
+PASS Nur der nächste Ring ist angreifbar
+PASS Die dritte Einheit wartet vor dem Hof
+PASS Zwinger genommen, danach zählt die Vorburg
+PASS Verteidiger holt den Hof zurück
+PASS Als Verteidiger: Burg gespiegelt, alle am richtigen Platz  16
+PASS Rückzug durch das geschlossene Tor in den nächsten Hof  [true,[2,1,2,2]]
+PASS Letzte Verteidiger fallen: Finale statt sofortigem Ende  ["wahl",20]
+PASS Volle Burg, Computer gegen Computer: Schlacht geht zu Ende, niemand in Mauer oder Fels  {"ph":"ende","e":"niederlage","t":360,"hof":2,"erg":{"wahl":"sturm","turm":20,"gefallen":0,"gefangen":20,"entkommen":0,"schaden":false,"abgelehnt":false},"bad":0,"n":72744}
+NICHT GEPRÜFT  Entsatz während des Finales, Antippen von Tor und Mauer mit dem Finger, Bilder je Sekunde, echtes iPad
+PASS Keine Seitenfehler  []
+ERGEBNIS: alle 19 PASS
+PASS hoehe 1: geladen, Tore und Sturmstellen sitzen auf der Mauer  {"art":"hoehe","von":1,"tore":[0],"sturm":[0],"mauer":2}
+PASS hoehe 1: Computer gegen Computer endet, niemand steckt in Mauer oder Fels  {"ph":"ende","t":439,"sieg":false,"hof":0,"offen":[true],"leiter":[false],"inMauer":0}
+PASS hoehe 2: geladen, Tore und Sturmstellen sitzen auf der Mauer  {"art":"hoehe","von":3,"tore":[0,0,0],"sturm":[0,0],"mauer":1}
+PASS hoehe 2: Computer gegen Computer endet, niemand steckt in Mauer oder Fels  {"ph":"ende","t":707,"sieg":false,"hof":2,"offen":[true,true,true],"leiter":[false,false,false],"inMauer":0}
+PASS ring 1: geladen, Tore und Sturmstellen sitzen auf der Mauer  {"art":"ring","von":1,"tore":[0],"sturm":[0],"mauer":2}
+PASS ring 1: Computer gegen Computer endet, niemand steckt in Mauer oder Fels  {"ph":"ende","t":383,"sieg":false,"hof":0,"offen":[false],"leiter":[true],"inMauer":0}
+PASS ring 2: geladen, Tore und Sturmstellen sitzen auf der Mauer  {"art":"ring","von":2,"tore":[0,0],"sturm":[0,0],"mauer":1}
+PASS ring 2: Computer gegen Computer endet, niemand steckt in Mauer oder Fels  {"ph":"ende","t":476,"sieg":false,"hof":1,"offen":[true,false],"leiter":[false,true],"inMauer":0}
+PASS castello 1: geladen, Tore und Sturmstellen sitzen auf der Mauer  {"art":"castello","von":1,"tore":[0],"sturm":[0],"mauer":2}
+PASS castello 1: Computer gegen Computer endet, niemand steckt in Mauer oder Fels  {"ph":"ende","t":439,"sieg":false,"hof":0,"offen":[true],"leiter":[true],"inMauer":0}
+PASS castello 2: geladen, Tore und Sturmstellen sitzen auf der Mauer  {"art":"castello","von":2,"tore":[0,0],"sturm":[0,0],"mauer":1}
+PASS castello 2: Computer gegen Computer endet, niemand steckt in Mauer oder Fels  {"ph":"ende","t":646,"sieg":false,"hof":1,"offen":[false,true],"leiter":[true,false],"inMauer":0}
+PASS Nach Verteidiger und Lage kommen alle drei Bauweisen vor  {"castello":9,"hoehe":506,"ring":4}
+PASS Menü: Bauweise wählbar  {"k":["bauw:hoehe","bauw:ring","bauw:castello"],"w":true}
+PASS Freie Schlacht startet mit der gewählten Ringburg  {"ph":"aufstellung","art":"ring"}
+PASS keine Fehler  []
+16/16
+ENDE 0 nach 292 s
