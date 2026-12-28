@@ -1,0 +1,206 @@
+[
+ {
+  "id": "p1",
+  "name": "Stich nach Parade",
+  "D": 1.62,
+  "T": 3.0,
+  "a": {
+   "art": "lang",
+   "kit": "A6_keltisch"
+  },
+  "b": {
+   "art": "schwert",
+   "kit": "A1_hastatus"
+  },
+  "treffer": [
+   [
+    0.8,
+    "schild"
+   ],
+   [
+    1.3,
+    "leib"
+   ]
+  ],
+  "sieger": "b",
+  "mess": [
+   {
+    "t": 0.8,
+    "art": "schild",
+    "abstand_cm": 3.8
+   },
+   {
+    "t": 1.3,
+    "art": "leib",
+    "abstand_cm": 0.7
+   }
+  ]
+ },
+ {
+  "id": "p2",
+  "name": "Hieb mit Treffer",
+  "D": 1.62,
+  "T": 3.0,
+  "a": {
+   "art": "lang",
+   "kit": "A6_keltisch"
+  },
+  "b": {
+   "art": "schwert",
+   "kit": "A1_hastatus"
+  },
+  "treffer": [
+   [
+    1.12,
+    "leib"
+   ]
+  ],
+  "sieger": "a",
+  "mess": [
+   {
+    "t": 1.12,
+    "art": "leib",
+    "abstand_cm": 3.4
+   }
+  ]
+ },
+ {
+  "id": "p3",
+  "name": "Schildstoß und Stich",
+  "D": 1.6,
+  "T": 3.0,
+  "a": {
+   "art": "schwert",
+   "kit": "A1_hastatus"
+  },
+  "b": {
+   "art": "lang",
+   "kit": "A6_keltisch"
+  },
+  "treffer": [
+   [
+    0.64,
+    "schild"
+   ],
+   [
+    1.28,
+    "leib"
+   ]
+  ],
+  "sieger": "a",
+  "mess": [
+   {
+    "t": 0.64,
+    "art": "schild",
+    "abstand_cm": 0.3
+   },
+   {
+    "t": 1.28,
+    "art": "leib",
+    "abstand_cm": 3.1
+   }
+  ]
+ },
+ {
+  "id": "p4",
+  "name": "Niederringen und Stich",
+  "D": 1.62,
+  "T": 3.6,
+  "a": {
+   "art": "schwert",
+   "kit": "A1_hastatus"
+  },
+  "b": {
+   "art": "lang",
+   "kit": "A6_keltisch"
+  },
+  "treffer": [
+   [
+    0.7,
+    "schild"
+   ],
+   [
+    2.02,
+    "leib"
+   ]
+  ],
+  "sieger": "a",
+  "mess": [
+   {
+    "t": 0.7,
+    "art": "schild",
+    "abstand_cm": 0.7
+   },
+   {
+    "t": 2.02,
+    "art": "leib",
+    "abstand_cm": 5.5
+   }
+  ]
+ },
+ {
+  "id": "p5",
+  "name": "Speer in die Lücke",
+  "D": 2.05,
+  "T": 2.8,
+  "a": {
+   "art": "speer",
+   "kit": "A6_speer"
+  },
+  "b": {
+   "art": "schwert",
+   "kit": "A1_hastatus"
+  },
+  "treffer": [
+   [
+    0.98,
+    "leib"
+   ]
+  ],
+  "sieger": "a",
+  "mess": [
+   {
+    "t": 0.98,
+    "art": "leib",
+    "abstand_cm": 3.5
+   }
+  ]
+ },
+ {
+  "id": "p6",
+  "name": "Abwehr und Gegenstoß",
+  "D": 1.62,
+  "T": 2.5,
+  "a": {
+   "art": "lang",
+   "kit": "A6_keltisch"
+  },
+  "b": {
+   "art": "schwert",
+   "kit": "A1_hastatus"
+  },
+  "treffer": [
+   [
+    0.62,
+    "schild"
+   ],
+   [
+    1.14,
+    "schild"
+   ]
+  ],
+  "sieger": null,
+  "mess": [
+   {
+    "t": 0.62,
+    "art": "schild",
+    "abstand_cm": 1.9
+   },
+   {
+    "t": 1.14,
+    "art": "schild",
+    "abstand_cm": 1.3
+   }
+  ]
+ }
+]
