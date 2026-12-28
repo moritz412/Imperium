@@ -1,0 +1,1 @@
+[{"n": "ipad", "c": "node -r ./cloud.js tipps_t.js ipad"}, {"n": "iphone", "c": "node -r ./cloud.js tipps_t.js iphone"}]
