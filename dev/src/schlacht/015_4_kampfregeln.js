@@ -255,7 +255,7 @@ function aufprall(i,f){
   ereignis('aufprall',sX[i],sZ[i]);
   const gf=!WA&&ud.linie&&!ua.ele&&ud.flank<=1&&flankF(ud,ua)<=1&&zR<=0,rr=!WA&&ud.reit&&!ud.ele&&ua.reit&&!ua.ele;   // geschlossene Front: einzelne, die sich gerade zur Seite drehen, stehen trotzdem in der Reihe (28.12.)
   const wd=ua.ele?0:WF(sX[f],sZ[f]);if(wd>.6){zaehler.waldAnsturm=(zaehler.waldAnsturm||0)+1;return;}   // zwischen Bäumen gibt es keinen geschlossenen Ansturm (28.12.)
-  const w=(v/8)*WANST*(1-wd)*A.ans*(vorn?1:gf?1.2:hinten?2:1.6)*formK(ud,FD,vorn?0:1,'ross')*(ua.fa!=='keil'?1:ua.ant?FORM.keil.ritt[ud.tief<=3?0:ud.tief>=5?2:1]:1.25);   // Keil: wuchtiger, aber verwundbar · Schildwall: Ansturm von vorn abgeschwächt
+  const w=(v/8)*WANST*(1-wd)*A.ans*(vorn?1:gf?1.2:hinten?2:1.6)*formK(ud,FD,vorn?0:1,'ross')*(ua.fa!=='keil'?1:(ua.ant?FORM.keil:formW(ua)).ritt?(ua.ant?FORM.keil:formW(ua)).ritt[ud.tief<=3?0:ud.tief>=5?2:1]:1.25);   // Keil: wuchtiger, aber verwundbar · Schildwall: Ansturm von vorn abgeschwächt
   if(D.speer&&vorn&&stehend){
     const pw=Math.min(.95,(FD.vorn&&FD.vorn.halt?1-(1-FD.vorn.halt*ud.eben)*(1+sFat[f]):(D.pike?.78:D.pakId==='A7_hoplit'?.66:.52)*(1-.25*sFat[f]))+(ud.fa==='schildwall'?.1:0));
     if(Math.random()<pw){   // Speere halten: das Pferd scheut, der Reiter stürzt oder wird getroffen

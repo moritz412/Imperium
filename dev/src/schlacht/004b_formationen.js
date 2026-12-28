@@ -1,7 +1,7 @@
 /* ====================================================================================================
    Formationen mit Wirkung (28.12., Moritz: „Die ganzen Formationen sollen natürlich auch Effekte und Werte haben“). Konzept und Quellen: dev/docs/formationen_werte.md
-   ALLE Werte stehen in dieser Tabelle. Gilt für die Antike (Epoche < FORM_EPOCHEN); spätere Epochen behalten über die *_alt-Einträge ihr bisheriges Verhalten.
-   Eine neue Epoche dazuholen: FORM_EPOCHEN anheben bzw. in formGrund eine Ordnung zuweisen.
+   ALLE Werte stehen in dieser Tabelle. FORM_EPOCHEN trennt nur noch das Verhalten: davor (Antike, Völkerwanderung) dauert ein Wechsel und geht nicht im Nahkampf, danach schaltet der Knopf sofort wie bisher.
+   Übliche Ordnung ab dem Mittelalter: formSpaet. *_alt sind die bisherigen Knopf-Wirkungen für Truppen ohne eigenen Eintrag.
    vorn / flanke (Seite und Rücken) einer Truppe IN dieser Ordnung: def Abwehr · atk Angriff gegen einen Gegner dort · dmg erlittener Schaden je Treffer · ross Wucht eines Reiteransturms von dort ·
    halt Chance, den Ansturm mit den Speeren zu brechen · reiter Angriff feindlicher Reiter im Nahkampf von vorn · moral Moralverlust bei Flankenangriff · hinten zusätzlich im Rücken · rueck weiterer Abwehrfaktor bei Hieben in den Rücken · schock Moralverlust durch einen Reiteransturm von dort
    ritt Ansturmfaktor eines Reiterkeils gegen dünne (bis 3 Glieder), mittlere, tiefe (ab 5) Linie
@@ -31,15 +31,40 @@ const FORM={
   kroete:{n:'Schildkröte',vorn:{def:.75,atk:.8,ross:1.4},flanke:{def:.75,atk:.8,ross:1.4},fern:.25,tempo:.4,steht:true,ziel:1.6,stark:'Pfeile und Wurfspeere',schwach:'Nahkampf, Reiter, Geschütze'},
   // Ring (orbis), wenn eingekreist (017c): keine Flanke, dichtes Ziel
   ring:{n:'Ring',fern:1.25,ziel:.7,stark:'Umfassen (keine Flanke)',schwach:'Beschuss, langer Kampf'},
-  // --- bisheriges Verhalten für spätere Epochen ---
+  // ---------- Mittelalter, Frühe Neuzeit, Napoleon ----------
+  // tiefer Pikenhaufen: hält vorn alles auf, dicht gedrängt ein Ziel (Bicocca 1522)
+  gewalt:{n:'Pikenhaufen',vorn:{def:1.2,atk:1.15,dmg:.9,ross:.4,halt:.9,reiter:.7},flanke:{def:.85,atk:.75,ross:1,moral:1},zone:true,dreh:.5,fern:1.2,stark:'Reiter und Fußvolk von vorn',schwach:'Pfeile, Kugeln, Flanke'},
+  speer:{n:'Speerlinie',vorn:{def:1.05,ross:.75,halt:.8},flanke:{def:.9,moral:1.1},zone:true,fern:1.1,stark:'Reiter von vorn',schwach:'Flanke, Beschuss'},
+  // „Schildwall“ der Speere ab dem Mittelalter: Schiltron (Falkirk 1298: hielt die Reiter, fiel den Bogen zum Opfer)
+  speerwall:{n:'Speerwall',vorn:{def:1.2,dmg:.9,ross:.35,halt:.95,reiter:.8},flanke:{def:.8,ross:1.1,moral:1.1},zone:true,dreh:.4,fern:1.25,tempo:.8,steht:true,stark:'Reiter von vorn',schwach:'Pfeile und Kugeln, Umfassen'},
+  haie:{n:'Ritter en haie',ansturm:1.12,vorn:{def:.92},flanke:{def:.9},stark:'Fußvolk ohne Speere im Ansturm',schwach:'Speere von vorn, langer Nahkampf'},
+  rkeil:{n:'Reiterkeil',vorn:{def:.85,ross:1/.85},flanke:{def:.85,ross:1/.85},ritt:[1.45,1.25,1.05],stark:'dünne Linien',schwach:'tiefe Linien, Speere'},
+  schwarm:{n:'Offener Schwarm',vorn:{def:.85,ross:1.2},flanke:{def:.85,ross:1.2},fern:.75,stark:'Pfeile und Kugeln',schwach:'Nahkampf, Reiteransturm'},
+  // Feuerlinie: dünnes Ziel, aber empfindliche Flanken
+  linie:{n:'Feuerlinie',vorn:{def:1},flanke:{def:.75,atk:.8,dmg:1.15,ross:1.35,moral:1.25},zone:true,fern:.85,stark:'Beschuss (dünnes Ziel)',schwach:'Flanke, Rücken, Reiter von der Seite'},
+  kolonne:{n:'Angriffskolonne',ansturm:1.25,vorn:{def:1.05},flanke:{def:.9},fern:1.3,stark:'Sturm mit dem Bajonett',schwach:'Feuer'},
+  plaenkler:{n:'Plänklerkette',vorn:{def:.8,ross:1.6},flanke:{def:.8,ross:1.6},fern:.5,stark:'Beschuss',schwach:'Reiter, Nahkampf'},
+  attacke:{n:'Attacke mit blankem Säbel',ansturm:1.12,vorn:{def:.95},flanke:{def:.9},stark:'Schützen und offene Reihen',schwach:'Speere von vorn, langer Nahkampf'},
+  // --- bisherige Knopf-Wirkung ab dem Mittelalter (Truppen ohne eigenen Eintrag) ---
   wand_alt:{vorn:{def:1.2,ross:.5},tempo:1,steht:true},
   keil_alt:{vorn:{def:.85,ross:1/.85},flanke:{def:.85,ross:1/.85}},
   kroete_alt:{vorn:{atk:.8},flanke:{atk:.8},fern:.25,tempo:.4,steht:true},
 };
 const FORM_LEER={};
 /* übliche Ordnung einer Einheit (ohne Knopf) */
-const formGrund=(K,r,gat)=>(r.epoche|0)>=FORM_EPOCHEN||K.reit||K.ele||K.art?'':K.sar?'sar':gat==='hoplit'?'hoplit':gat==='wild'&&!K.fern?'frei':'';
-const formName=u=>u.fa==='schildkroete'?(u.ant?'kroete':'kroete_alt'):u.fa==='keil'?(u.ant&&!u.reit?'keil':'keil_alt'):u.fa==='schildwall'?(!u.ant?'wand_alt':u.fo==='sar'?'sar':u.fo==='hoplit'?'hoplit_wall':'wand'):u.qU===u.i?'ring':u.fo;
+const FORM_HAIE=/^(M1_panzerreiter|M2_ritter|M2_templer|M2_plattenreiter|M3_kataphrakt)$/,FORM_SAEBEL=/^(N1_reiter|N1_fluegelhusar|N2_reiter|N2_kuerass|N2_husar|N2_graureiter)$/;
+function formSpaet(K,r){
+  const p=r.paket||K.pakId,ep=r.epoche|0;if(K.ele||K.art||K.wagen)return'';
+  if(K.reit)return K.fern?'schwarm':FORM_HAIE.test(p)?'haie':ep>2&&FORM_SAEBEL.test(p)?'attacke':'';
+  if(K.sar)return'gewalt';
+  if(p==='N2_jaeger'||p==='N2_guerilla')return'plaenkler';
+  if(p==='N2_grenadier')return'kolonne';
+  if(PULVER_PAK[p])return'linie';
+  if(/^U1_/.test(p))return K.fern?'':'frei';   // Amerika: nach dem ersten Stoß Einzelkampf
+  return K.speer?'speer':'';
+}
+const formGrund=(K,r,gat)=>(r.epoche|0)>=FORM_EPOCHEN?formSpaet(K,r):K.reit||K.ele||K.art?'':K.sar?'sar':gat==='hoplit'?'hoplit':gat==='wild'&&!K.fern?'frei':'';
+const formName=u=>u.fa==='schildkroete'?(u.ant?'kroete':'kroete_alt'):u.fa==='keil'?(u.ant&&!u.reit?'keil':u.reit&&u.ein.epoche===2?'rkeil':'keil_alt'):u.fa==='schildwall'?(!u.ant?(u.def.speer?'speerwall':'wand_alt'):u.fo==='sar'?'sar':u.fo==='hoplit'?'hoplit_wall':'wand'):u.qU===u.i?'ring':u.fo;
 const formW=u=>FORM[formName(u)]||FORM_LEER;
 /* Keil zu Fuß beim Zusammenprall: eine dünne Linie oder ein Schildwall bricht in der Mitte auf, an tiefen Reihen und Speeren bleibt er stecken */
 function formBruch(u,F){
