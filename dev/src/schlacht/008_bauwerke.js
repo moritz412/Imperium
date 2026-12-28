@@ -348,5 +348,5 @@ function bauen(szene,P,opt={}){const G=new THREE.Group();szene.add(G);const t0=p
   let D=0;G.traverse(m=>{if(m.isMesh){const g=m.geometry,n=(g.index?g.index.count:g.attributes.position.count)/3;D+=n*(m.isInstancedMesh?m.count:1);}});
   return{gruppe:G,figuren:b.figuren,dreiecke:D,zeiten:Z,ms:Math.round(performance.now()-t0),weg(){szene.remove(G);G.traverse(m=>{if(m.isMesh)m.geometry.dispose();});}};}
 
-return{plan,pruefen,bauen,hoehe:(x,z)=>(LETZT||plan()).hoehe(x,z)};})();
+return{plan,pruefen,bauen,texturen,hoehe:(x,z)=>(LETZT||plan()).hoehe(x,z)};})();
 /*<BURG*/

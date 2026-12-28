@@ -398,7 +398,7 @@ const matGel=new THREE.MeshLambertMaterial({color:0xffffff});   // Licht je Eckp
 matGel.defines={SONK_BODEN:''};
 matGel.onBeforeCompile=sh=>{
   Object.assign(sh.uniforms,GU,ULU,{uSo:{value:SD},uTE:{value:TE},uTR:{value:TR},uTP:{value:TP}});
-  if(BU)sh.uniforms.uFels={value:texturen().fels};
+  if(BU)sh.uniforms.uFels={value:BURG.texturen().fels};
   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\n'+(GRT?'attribute float aGr;varying float vGr;':'')+'varying vec3 vWP;')
     .replace('#include <begin_vertex>','#include <begin_vertex>\nvWP=(modelMatrix*vec4(transformed,1.0)).xyz;'+(GRT?'vGr=aGr;':''));
   sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\n'+(GRT?'varying float vGr;':'')+KORNGL+(BU?'uniform sampler2D uFels;':'')+'varying vec3 vWP;uniform sampler2D uTE;uniform sampler2D uTR;uniform sampler2D uTP;uniform float uWT;uniform vec3 uSo;\n'+GDECL+WSDECL)
