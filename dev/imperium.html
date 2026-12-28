@@ -13820,7 +13820,7 @@ function importGoods(f){const F=S.fac[f],E=F.eco;if(!E)return;const st=F.store||
       sx[g]-=amt;st[g]=(st[g]||0)+amt;X.exp=(X.exp||0)+cost;X.expG=X.expG||{};X.expG[g]=(X.expG[g]||0)+amt;paid+=cost;d.used=(d.used||0)+amt;left-=amt;const I=F.imp[g]||(F.imp[g]={amt:0,from:[]});I.amt+=amt;if(!I.from.includes(x))I.from.push(x);}}
   F.impPaid=paid;}
 function goodSrcHtml(g){const f=S.player,F=S.fac[f],G=GOODS[g],own=provsOf(f),PP={};for(const pi of own)PP[pi]=provProd(pi);
-  const fm=v=>(Math.round(v*10)/10).toLocaleString('de-DE');let h=`<h2>${G.i} ${G.n}: woher?</h2><p class="sub">Lager ${fm((F.store||{})[g]||0)} · Preis ${fm(priceOf(g))}</p>`;
+  const fm=v=>(Math.round(v*10)/10).toLocaleString('de-DE');let h=`<h2>${G.i} ${G.n}: woher?</h2><p class="sub">Lager ${fm((F.store||{})[g]||0)} · Preis ${fm(priceOf(g))}</p>`;{const kn=kontNamen(f,g);if(kn)h+=`<p class="note">In Übersee lagern: ${kn}. ${KONT.fern.has(g)?'':'Übers Meer kommt davon nur, was der Heimat fehlt.'}</p>`;}
   const prod=own.filter(pi=>(PP[pi][g]||0)>0.05).sort((a,b)=>PP[b][g]-PP[a][g]);
   h+=`<h3>Eigene Erzeugung</h3>`+(prod.length?`<div class="pchips">${prod.slice(0,10).map(provChip).join('')}</div>`:'<p class="note">Keine deiner Provinzen erzeugt diese Ware.</p>');
   const deps=Object.keys(DEPOSITS).filter(k=>DEPOSITS[k].g===g),C=ECO_CHAINS.find(c=>c.out===g),opts=[];
@@ -13860,15 +13860,36 @@ const AUTO_TXT=['Noch nichts. In der Antike kommen alle Waren aus eigenen Betrie
 // Startausstattung: Neu gewonnene Provinzen beginnen in späteren Epochen nicht leer
 function epochKit(pi){const P=S.prov[pi],e=ep();if(e<1||!P||P.owner==='frei')return;const put=(k,lv)=>{if((P.b[k]||0)>=lv)return;if(!(P.b[k]>0)&&!BUILDINGS[k].free&&slotsUsed(pi)>=slotsOf(pi))return;P.b[k]=lv;};
   put('farm',1);if(e>=3){put('market',1);put(roadKey(pi),1);}if(e>=4)put('farm',2);}
+/* ===== Lager je Kontinent (28.12., Wunsch Moritz; konzept: regulär nur Fernhandelswaren übers Meer). Schalter KONT_AN.
+   Heimat = der Erdteil der Hauptstadt samt allem, was über Land daran hängt. Überseeische Besitzungen (nur über See erreichbar) liefern Fernwaren wie bisher ins Reichslager;
+   alles andere bleibt im Lager ihres Erdteils. Fehlt der Heimat etwas, geht eine Sonderfracht hinüber (10 % Verlust). Was das Überseelager nicht fasst, wird dort verkauft.
+   Nichts zu tun für den Spieler; Handel mit Partnern bleibt unverändert. ===== */
+let KONT_AN=true;
+const KONT={fracht:0.1,polster:8,bau:{holz:24,stein:24,ziegel:16,eisen:8,waffen:8,pferde:6,metall:8,geschuetz:4,pulver:4},fern:new Set(['weihrauch','bernstein','purpur','seide','gewuerz','zucker','pelz','kaffee','tabak','porzellan','edel','salpeter'])};
+function kontUebersee(f,NETW){if(!KONT_AN||f==='horde')return null;const cap=capitalOf(f);if(cap==null)return null;const own=provsOf(f),mine=new Set(own),heim=PCENTER[cap].th,seen=new Set(own.filter(pi=>PCENTER[pi].th===heim)),Q=[...seen];
+  while(Q.length){const c=Q.pop();for(const n of ADJ[c])if(mine.has(n)&&!seen.has(n)&&!(isSeaLink(c,n)&&PCENTER[c].th!==PCENTER[n].th)){seen.add(n);Q.push(n);}}
+  const U={};let any=false;for(const pi of own)if(!seen.has(pi)&&!NETW.iso.has(pi)){U[pi]=PCENTER[pi].th;any=true;}return any?U:null;}
+// Sonderfracht: die Heimat auf den Bedarf der letzten Runde (doppelt, plus Polster) auffüllen
+function kontNachschub(F,st,use,need){const L=F.kl;if(!L)return;const E=F.eco||{},vor=E.use||null,fehlt=F.fehlt||{};
+  for(const g of GKEYS){let da=0;for(const th in L)da+=L[th][g]||0;if(da<=0)continue;
+    let ziel=vor?2*((vor[g]||0)+(fehlt[g]||0))+(KONT.bau[g]||KONT.polster):Infinity;if(GOODS[g].food)ziel=Math.max(ziel,2*need/GOODS[g].food+10);
+    const will=Math.min(da,Math.max(0,ziel-(st[g]||0))/(1-KONT.fracht));if(will<=0)continue;for(const th in L)L[th][g]=(L[th][g]||0)*(1-will/da);st[g]=(st[g]||0)+will*(1-KONT.fracht);F.kf=(F.kf||0)+will;}}
+// Überlauf der Überseelager: Verkauf vor Ort zum gewohnten Satz
+function kontUeberlauf(f,F){const L=F.kl;if(!L)return 0;const own=provsOf(f),r=saleRate(f);let sale=0;
+  for(const th in L){const P=own.filter(pi=>PCENTER[pi].th===+th),cap=30+8*P.length+20*P.reduce((s,pi)=>s+(S.prov[pi].b.lagerhaus||0),0);
+    for(const g in L[th]){const v=L[th][g];if(v>cap){sale+=(v-cap)*priceOf(g)*r;L[th][g]=cap;}L[th][g]=Math.round(L[th][g]*10)/10;}}return sale;}
+function kontNamen(f,g){const L=S.fac[f]&&S.fac[f].kl;if(!KONT_AN||!L)return'';return Object.keys(L).filter(th=>(L[th][g]||0)>=0.5).map(th=>`${THEATERS[th].name} ${Math.round(L[th][g])}`).join(', ');}
 function ecoRound(f){
   const F=S.fac[f],st=F.store||(F.store={}),own=provsOf(f),prod={},use={};
   const add=(g,v)=>{if(v<=0)return;st[g]=(st[g]||0)+v;prod[g]=(prod[g]||0)+v;};
   const take=(g,v)=>{const h=Math.max(0,Math.min(st[g]||0,v));st[g]=(st[g]||0)-h;if(h>0)use[g]=(use[g]||0)+h;return h;};
-  const NETW=supplyNet(f),isoFr={};
+  const NETW=supplyNet(f),isoFr={};const UE=kontUebersee(f,NETW);
+  if(UE){const alt=F.kl||{};F.kl={};for(const pi in UE){const th=UE[pi];F.kl[th]=F.kl[th]||alt[th]||{};}}else delete F.kl;F.kf=0;
   for(const pi of own){const o=provProd(pi);
     if(NETW.iso.has(pi)){const need=2.6*S.prov[pi].pop;let have=0;for(const g of['getreide','fisch'])have+=(o[g]||0)*GOODS[g].food;isoFr[pi]=Math.min(1.2,have/Math.max(0.1,need));continue;}
-    const k=transLoss(f,NETW.dist[pi]);for(const g in o)add(g,o[g]*k);}
+    const k=transLoss(f,NETW.dist[pi]),ue=UE?UE[pi]:null;for(const g in o){const v=o[g]*k;if(ue!=null&&!KONT.fern.has(g)){if(v>0){F.kl[ue][g]=(F.kl[ue][g]||0)+v;prod[g]=(prod[g]||0)+v;}}else add(g,v);}}
   const needEst=own.filter(pi=>!NETW.iso.has(pi)).reduce((s,pi)=>s+2.6*S.prov[pi].pop,0);
+  if(UE)kontNachschub(F,st,use,needEst+0.3*S.armies.filter(a=>a.f===f).reduce((s,a)=>s+a.units.length,0));
   const CEN=guildCenters(f);F.cen=CEN;const GQ=F.ghq&&CEN[F.ghq.r]&&CEN[F.ghq.r][F.ghq.k]?F.ghq:null;
   for(const pi of own){if(NETW.iso.has(pi))continue;const b0=S.prov[pi].b,zf=1+0.2*(b0.zunfthaus||0),cz=CEN[PROV_DEF[pi].reg]||{},b=(zf>1||Object.keys(cz).length||(GQ&&b0[GQ.k]>0))?Object.fromEntries(Object.entries(b0).map(([k,v])=>[k,EKEYS.includes(k)?v*zf*(cz[k]?1.25:1)*(cz[k]&&hasPriv(f,PROV_DEF[pi].reg,k)?1.25:1)*(GQ&&GQ.k===k?(GQ.r===PROV_DEF[pi].reg?1.2:1.1):1):v])):b0;
     if(b0.druckerei){const k=Math.min(b0.druckerei,st.papier||0);take('papier',k);add('schreib',1*b0.druckerei+2*k);}
@@ -13929,7 +13950,7 @@ function ecoRound(f){
     if(lvlOf(pi)>=2&&!NETW.iso.has(pi)){civS+=P.sup.s;civN++;cS+=P.sup.c;}if(lvlOf(pi)>=4&&!NETW.iso.has(pi)){nS+=P.sup.n;nN++;}}
   tierR[0]=fr;tierR[1]=civN?cS/civN:1;tierR[2]=nN?nS/nN:1;
   const civR=civN?civS/civN:1,luxR=needR.schmuck!=null?needR.schmuck:null;
-  const cap=storeCap(f);let sale=0;
+  const cap=storeCap(f);let sale=kontUeberlauf(f,F);
   const HOLD=F.hold||{};for(const g of GKEYS){const v=st[g]||0,hold=HOLD[g]&&g!=='edel',sell=g==='edel'?v:hold?0:Math.max(0,v-cap);if(sell>0){st[g]=v-sell;sale+=sell*priceOf(g)*(g==='edel'?1:saleRate(f));}if(hold&&v>cap*2)st[g]=cap*2;st[g]=Math.round((st[g]||0)*10)/10;}
   F.eco={prod,use,foodProd:Math.round(foodProd*10)/10,foodNeed:Math.round(need*10)/10,foodArmy:Math.round(0.3*units*10)/10,foodStock:Math.round(((st.getreide||0)+(st.fisch||0)*GOODS.fisch.food+(st.brot||0)*GOODS.brot.food)*10)/10,foodR:need>0?Math.min(1.2,got/need):1,civR,civN,sale:Math.round(sale*EPOCH_INC[ep()]),buy,cap,isoFr,iso:[...NETW.iso],schrR,libs,luxR,tierPop,tierR,needR};
 }

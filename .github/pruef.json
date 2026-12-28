@@ -1,0 +1,1 @@
+[{"n": "k2m0", "c": "node -r ./cloud.js kont_mess.js 0 basis,samm 1-4"}, {"n": "k2m2", "c": "node -r ./cloud.js kont_mess.js 2 basis,kont,samm 1-4"}, {"n": "k2m3", "c": "node -r ./cloud.js kont_mess.js 3 basis,kont,samm 1-4"}, {"n": "k2m4", "c": "node -r ./cloud.js kont_mess.js 4 basis,kont,samm 1-4"}]

@@ -6,7 +6,7 @@ const check = (n, c, i) => { (c ? ok : fail).push(n); console.log((c ? 'OK   ' :
   p.on('pageerror', e => fehler.push(String(e).slice(0, 200))); await p.addInitScript(() => { try { localStorage.setItem('imperium.gfx', JSON.stringify({ q: 'leicht' })); localStorage.setItem('imperium.hints', 'off'); } catch (e) {} }); await p.route(/fonts\.g/, r => r.abort());
   await p.route(/\/imperium\.html$/, r => r.fulfill({ body: fs.readFileSync(__dirname + '/../imperium.html'), contentType: 'text/html; charset=utf-8' }));
   const lade = async () => { await p.goto(`http://localhost:${PORT}/imperium.html`); await p.waitForFunction(() => document.getElementById('loading').hidden, null, { polling: 1000 }); await p.evaluate(() => { window.toast = () => {}; window.playCine = (o, d) => { d && d(); }; }); };
-  const bild = async n => { await p.waitForTimeout(2500); await p.screenshot({ path: `/tmp/bild_k2_${n}.png` }); };
+  const bild = async n => { await p.waitForFunction(() => !document.querySelector('#loading[data-gate]') && document.getElementById('loading').hidden, null, { polling: 1000 }).catch(() => {}); await p.waitForTimeout(3500); await p.screenshot({ path: `/tmp/bild_k2_${n}.png` }); };
   if (/z/.test(TEILE)) {   // Vertragszeichen
     await lade();
     const r = await p.evaluate(async () => {
@@ -38,7 +38,7 @@ const check = (n, c, i) => { (c ? ok : fail).push(n); console.log((c ? 'OK   ' :
       return { voll: voll.why, ohne, fest, sam, n, ziel, runden, ende: a.st, knopf: !!knopf, nachKlick: a.st };
     });
     check('vollzählig: nicht wählbar', r.voll === 'Das Heer ist vollzählig', r.voll);
-    check('füllt schneller als ohne und als befestigt', r.sam.plus > r.fest.plus && r.fest.plus > r.ohne.plus, r);
+    check('füllt schneller als ohne und als befestigt', r.sam.plus > r.fest.plus && r.sam.plus > r.ohne.plus && r.runden < 20, r);
     check('verwundbarer (0,75), Marschziel gelöscht', r.sam.def === .75 && r.ziel === null);
     check('Knopf in der Leiste schaltet die Haltung', r.knopf && r.nachKlick === 'sammeln', r); await bild('2_sammeln');
     const q = await p.evaluate(async () => { const a = getArmy(UI.army); a.st = null; a.mp = maxMP(a); SZ_ALT = true; document.getElementById('sheet').hidden = false; refresh(); const h = stanceHtml(a, true); return { n: (h.match(/data-act="stance"/g) || []).length }; });
