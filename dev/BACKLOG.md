@@ -52,6 +52,14 @@
 - Struktur: erledigt am 28.12., Quelltext in `dev/src/`, Regeln in `dev/docs/struktur.md`.
 - **Seeschlacht überarbeiten** (Moritz 28.12.: keine Schiffsauswahl, sieht nicht gut aus, steuert sich komisch, kein Spaß; niedrigere Priorität als der Rest). Zwischenstand im Zweig `see-umbau`.
 
+## Eingereiht nach den laufenden Themen (Moritz testet, 28.12. nachmittags)
+1. Umstellte Truppen fallen zügig, Lehmhäuser bei Gaugamela, Bodenspur, Ringe, Kopfleiste unter der Statusleiste (Zweig `gaugamela`, fast fertig).
+2. Mauer verteidigen: Antippen holt niemanden herunter, Zeichen über freien Plätzen, Aufgänge, Marsch erst beim zweiten Tipp (Zweig `mauer2`, fast fertig).
+3. Chinesische Städte der Antike: Häuser mit Türen, Fenstern, Höfen; Dächer ohne Karomuster; Stampflehmmauern statt heller Quader; Wappen, Zielpfeil und Torhaus verdecken den Kampf am Tor.
+4. Truppenkarten Chinas: Tigerschilde passen eher zu Ming/Qing, für die Antike neu malen (PC).
+5. Feuerpfeile als Befehl für Schützen: gegen Dächer, Rammböcke, Belagerungstürme (gefragt am 28.12., Vorschlag, noch nicht freigegeben).
+6. Formationen mit Wirkung (`dev/docs/formationen_werte.md`), nach dem Einbau der Bewegung.
+
 ## Aus dem Chat wiedergefunden (28.12., Moritz: in den Backlog)
 Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschichten für Afrika, Haltung „Sammeln“, Handelszeichen in der Diplomatie.
 - Ego-Perspektive am Geschütz oder als Bogenschütze (für später).

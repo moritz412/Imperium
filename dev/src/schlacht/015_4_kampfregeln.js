@@ -82,6 +82,7 @@ function endEngage(u){
   for(let s=0;s<PRO;s++){const id=u.occ[s];if(id<0||sSt[id]!==S_KAMPF)continue;
     sSt[id]=S_FORM;sFoe[id]=-1;sMov[id]=1;sDelay[id]=Math.random()*.4;sCh[id]=0;sRush[id]=0;}
 }
+const sWart=new Float32Array(N),REST_MANN=12,WART_FREI=.8;   // Zeit außer Reichweite des eigenen Ziels
 function suche(i){   // Gegner für Soldat i; setzt sFoe oder das Drängel-Ziel sPX/sPZ
   const side=sSide[i],cx=((sX[i]-GX0)/ZELLE)|0,cz=((sZ[i]-GZ0)/ZELLE)|0;
   let best=-1,bs=1e12,near=-1,nd=1e12;
@@ -632,6 +633,8 @@ function kampfTick(dt){
     if(sSt[i]!==S_KAMPF||sSt[j]>S_FLIEH){sFoe[i]=-1;continue;}
     const dx=sX[j]-sX[i],dz=sZ[j]-sZ[i];
     if(dx*dx+dz*dz>196||WA&&wandTrennt(sX[i],sZ[i],sX[j],sZ[j])){sFoe[i]=-1;continue;}
+    /* 28.12. (Moritz: 200 Mann stehen um 7 Schützen, keiner fällt): Bei wenigen Übrigen, Eingekesselten und Fliehenden gibt ein Angreifer, der im Gedränge nicht herankommt, das Ziel frei. Sonst sperrten zwei Ferne die Männer, die direkt daneben stehen (MAXANG). */
+    {const Ud=U[sUnit[j]],r=U[sUnit[i]].def.rg+.9+(sRad[j]>1?1.3:0);if((Ud.kessel||Ud.state==='flieht'||Ud.strength<=REST_MANN)&&dx*dx+dz*dz>r*r&&!sAct[i]){if((sWart[i]+=dt)>WART_FREI){sWart[i]=0;sFoe[i]=-1;sRet[i]=.7+Math.random()*.6;continue;}}else sWart[i]=0;}
     sNAtt[j]++;sAtt[j]=i;
   }
   // --- Soldaten (Reihenfolge je Takt umgekehrt: sonst gewinnt bei gleichzeitigem Treffer immer der Soldat mit dem kleineren Index, also Seite 0; gemessen 69 % Siege in Spiegelgefechten)
