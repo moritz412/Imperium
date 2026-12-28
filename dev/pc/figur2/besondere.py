@@ -167,7 +167,7 @@ def wurfspeere(f):   # zwei Wurfspeere (Azcona) griffbereit auf dem Rücken
 @kit('M2_almogavar', 'schwert')
 def _(f):
     tunika(f, .74, .55, farbe=(.50, .42, .30), toenen=False, tief=700); haut(f, .74, ton='oliv', bart=1., haar=DUNK, arm=.20)
-    X.kurzrock(f, .80, (.34, .27, .18))   # kurzer Rock aus ungebleichtem Wollstoff
+    X.kurzrock(f, .80, (.34, .27, .18), False)   # kurzer Rock aus ungebleichtem Wollstoff, ohne Volksfarbe
     T.fell(f, (.24, .16, .095)); f.teile = [t for t in f.teile if not t['n'].startswith('ohr')]
     T.guertel(f, breit=.085, farbe=(.20, .12, .07), schnalle='eisen')
     T.haarschopf(f, DUNK, .09, voll=.022, strubbel=2.0)
