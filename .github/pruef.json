@@ -1,0 +1,1 @@
+[{"n": "besuch", "c": "node -r ./cloud.js besuch_t.js"}, {"n": "smoke", "c": "node -r ./cloud.js smoke.js"}, {"n": "sturm", "c": "node -r ./cloud.js sturm_t.js"}, {"n": "orte", "c": "node -r ./cloud.js orte_t.js"}, {"n": "bildk", "c": "node -r ./cloud.js besuch_bild.js klein"}, {"n": "bildg", "c": "node -r ./cloud.js besuch_bild.js gross"}]
