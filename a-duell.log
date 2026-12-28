@@ -1,0 +1,23 @@
+node:fs:440
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open '/home/claude/wt/ag-form/dev/tests/_alt477.html'
+    at Object.readFileSync (node:fs:440:20)
+    at /home/runner/work/Imperium/Imperium/dev/tests/balance_mess.js:30:58
+    at RouteHandler._handleInternal (/home/runner/work/Imperium/Imperium/dev/tests/node_modules/playwright-core/lib/client/network.js:695:7)
+    at RouteHandler._handleImpl (/home/runner/work/Imperium/Imperium/dev/tests/node_modules/playwright-core/lib/client/network.js:662:25)
+    at /home/runner/work/Imperium/Imperium/dev/tests/node_modules/playwright-core/lib/client/network.js:656:55
+    at AsyncLocalStorage.run (node:internal/async_local_storage/async_hooks:91:14)
+    at Zone.run (/home/runner/work/Imperium/Imperium/dev/tests/node_modules/playwright-core/lib/server/utils/zones.js:42:36)
+    at NodeZone.run (/home/runner/work/Imperium/Imperium/dev/tests/node_modules/playwright-core/lib/server/utils/nodePlatform.js:57:23)
+    at RouteHandler.handle (/home/runner/work/Imperium/Imperium/dev/tests/node_modules/playwright-core/lib/client/network.js:656:34)
+    at Page._onRoute (/home/runner/work/Imperium/Imperium/dev/tests/node_modules/playwright-core/lib/client/page.js:146:42) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/home/claude/wt/ag-form/dev/tests/_alt477.html'
+}
+
+Node.js v22.23.5
+ENDE 1 nach 6 s
