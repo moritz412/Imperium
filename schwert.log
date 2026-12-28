@@ -1,0 +1,11 @@
+MESS schwert ohne angriff {"np":40,"t30":0.3,"m30":58.3,"f30":0,"flucht":1,"nach":42.9,"kontakt":8,"moralKontakt":52,"eigeneTote":0.1,"feindRest":35.9}
+MESS schwert normal beschuss {"np":40,"t30":0.5,"m30":57.4,"f30":0,"t60":1.8,"m60":49.4,"f60":0}
+MESS schwert normal angriff {"np":40,"t30":0.5,"m30":57.5,"f30":0,"flucht":1,"nach":43.1,"kontakt":8,"moralKontakt":50.2,"eigeneTote":0,"feindRest":35.6}
+MESS schwert feuer beschuss {"np":40,"t30":0,"m30":37.1,"f30":0,"t60":0,"m60":37,"f60":0}
+MESS schwert feuer angriff {"np":40,"t30":0,"m30":37.1,"f30":0,"flucht":1,"nach":18.1,"kontakt":8,"moralKontakt":33.8,"eigeneTote":0,"feindRest":40}
+PASS schwert: normale Pfeile töten mehr  [1.8,0]
+PASS schwert: Feuerpfeile zermürben in 30 s klar mehr  [57.4,37.1,49.4,37]
+PASS schwert: keine Flucht in 30 s allein durch Pfeile  [0]
+PASS keine Seitenfehler  []
+4/4
+ENDE 0 nach 71 s

@@ -1,0 +1,116 @@
+PASS Muskete: eigene Reihe sperrt, Grund steht an der Einheit  {"schuss":0,"tote":0,"wald":0,"abprall":0,"s":"reihe","txt":"keine Sicht","hin":["Truppen wählen, kurz halten und eine Linie ziehen: So stellst du deine Front auf.","Musketiere ohne freie Sicht: eigene Reihe davor. Stellt sie in eine Lücke, vor die Reihe oder auf eine Anhöhe."]}
+PASS Einmaliger Hinweis erklärt den Grund  ["Truppen wählen, kurz halten und eine Linie ziehen: So stellst du deine Front auf.","Musketiere ohne freie Sicht: eigene Reihe davor. Stellt sie in eine Lücke, vor die Reihe oder auf eine Anhöhe."]
+PASS Spieler: keine selbsttätige Bewegung
+PASS Bogen: schießt über die eigene Reihe  {"schuss":63,"tote":0,"wald":0,"abprall":0,"s":"reihe","txt":"schießt · 597","hin":["Truppen wählen, kurz halten und eine Linie ziehen: So stellst du deine Front auf."]}
+PASS Kanone: eigene Reihe sperrt, Grund steht an der Einheit  {"schuss":0,"tote":0,"wald":0,"abprall":0,"s":"reihe","txt":"keine Sicht","hin":["Truppen wählen, kurz halten und eine Linie ziehen: So stellst du deine Front auf.","Feldartillerie ohne freie Sicht: eigene Reihe davor. Stellt sie in eine Lücke, vor die Reihe oder auf eine Anhöhe."]}
+PASS Blide: schießt über die eigene Reihe  {"schuss":3,"tote":10,"wald":0,"abprall":0,"s":"reihe","txt":"schießt · 78","hin":["Pause"]}
+PASS Computer: verdecktes Geschütz sucht sich eine Stellung und feuert  {"schuss":4,"tote":0,"wald":0,"abprall":1,"weg":30}
+PASS Trockener Boden: Kugeln prallen ab  {"schuss":15,"tote":19,"wald":0,"abprall":30}
+PASS Enge: im Kessel deutlich dichter als in der offenen Linie  {"kessel":{"mittel":0.17403472674756726,"g":0.4294957918021858,"txt":["im Gedränge","im Gedränge","im Gedränge","im Gedränge","im Gedränge","im Gedränge"],"einzeln":[0.187,0.164,0.158,0.178,0.192,0.164]},"linie":0.015999999999999983}
+PASS Regen: keine Abpraller, Schritt langsamer  {"schuss":23,"tote":26,"wald":0,"abprall":0,"w":1.215}
+PASS Wald fängt Pfeile ab  {"W":{"b":[-104,-81,1],"f":[-96,-41]},"wald":{"schuss":312,"tote":1,"wald":54,"abprall":0},"frei":{"schuss":310,"tote":9,"wald":0,"abprall":0}}
+PASS Reiter im Wald: kein Ansturm mit Wucht  {"wald":{"an":0,"wald":0,"um":0},"frei":{"an":20,"wald":0,"um":1}}
+PASS Hügel sperrt Musketen  {"schuss":0,"tote":0,"wald":0,"abprall":0,"x":-120,"z":-78,"d":65,"txt":"keine Sicht"}
+PASS Stadtmauer sperrt Flachfeuer nach innen, nicht auf die Mauerkrone  {"typ":"speer","innen":["mauer","mauer","mauer","mauer","mauer","mauer","mauer"],"mauer":[""]}
+PASS Feuer breitet sich mit dem Wind aus  {"b":[-120,-38,84],"max":81,"wind":12.5,"quer":0,"imF":24,"vord":0,"vor":[[-98,-56],[-90,-16],[-185,-140]],"nach":[[-98,-45],[-96,-40],[-142,-94]],"tote":2,"ms":0.749,"hin":["Truppen wählen, kurz halten und eine Linie ziehen: So stellst du deine Front auf.","Hitze: Die Truppen ermüden schneller.","Das Kornfeld brennt! Der Wind treibt das Feuer weiter. Truppen warten davor, Rauch nimmt Schützen die Sicht."]}
+PASS Rauch sperrt Flachfeuer, Neustart löscht
+PASS Regen: kein Feuer
+PASS keine Fehler  []
+18/18
+0:A1_hastatus:schildkroete+salve | 1:A1_hastatus:schildkroete+salve | 2:A1_hastatus:schildkroete+salve | 3:A1_hastatus:schildkroete+salve | 4:A1_triarius:schildwall | 5:A1_triarius:schildwall | 6:A1_veles: | 7:A1_eques:keil | 8:A1_eques:keil | 9:A7_phalangit:schildwall | 10:A7_phalangit:schildwall | 11:A7_hoplit:schildwall | 12:A7_hoplit:schildwall | 13:A7_hellenistisch: | 14:A7_toxotes:feuerpfeil | 15:A7_hetairos:keil | 16:A6_reiter:keil | 17:A1_eques:keil | 18:A7_hetairos:keil
+OK   Hastati: Schildkröte + Wurfsalve  schildkroete+salve
+OK   Equites: Keil  keil
+OK   Hopliten/Phalanx: Schildwall  schildwall/schildwall
+OK   Velites: keine; Bogenschützen: höchstens Feuerpfeile (28.12.)  [][feuerpfeil]
+OK   Schildkröte einschalten
+BESCHUSS ohne Schildkröte {"verlust":23.6,"tote":1,"treffer":31,"abgewehrt":96,"geschosse":289} | mit {"verlust":5.6,"tote":0,"treffer":35,"abgewehrt":103,"geschosse":280}
+OK   Schildkröte mindert Beschussverlust (Leben) deutlich  ohne 23.6, mit 5.6 Lebenspunkte in 60 s
+TEMPO ohne {"v":1.06,"z":1,"fk":1} mit {"v":0.42,"z":0,"fk":0.62}
+OK   Schildkröte: Tempo etwa ×0,4 und enger Verband  0.42 gegen 1.06 m/s
+OK   keil einschalten
+OK   keil einschalten
+OK   keil einschalten
+OK   keil einschalten
+OK   keil einschalten
+OK   keil einschalten
+KEIL ohne {"stoesse":118,"abgewehrt":0,"zielVerlust":105} | mit {"stoesse":119,"abgewehrt":0,"zielVerlust":149.9}
+OK   Keil: Ansturm wuchtiger (Verlust des Ziels je Stoß höher)  je Stoß 0.89 -> 1.26
+OK   schildwall einschalten
+OK   schildwall einschalten
+OK   schildwall einschalten
+OK   schildwall einschalten
+OK   schildwall einschalten
+OK   schildwall einschalten
+SCHILDWALL ohne {"stoesse":75,"abgewehrt":56,"zielVerlust":7} | mit {"stoesse":79,"abgewehrt":71,"zielVerlust":1.6}
+OK   Phalanx/Schildwall: Reiteransturm von vorn bringt fast nichts (Verlust je Stoß unter 0,3)  je Stoß 0.09 -> 0.02; abgewehrt 56 -> 71
+OK   Schildwall: kann nicht laufen (Tempo höchstens Gehtempo)  (Befehl „laufen“ bleibt ohne Wirkung) höchstes Tempo 0.89, Gehen 1.04 m/s
+SALVE {"wahlVorher":"salve","speere1":40,"speere2":40,"mann":40}
+OK   Wurfsalve: Standardwahl bei Feind in Wurfweite
+OK   Wurfsalve: feuert (bis auf Gefallene/Unruhige) einmal je Mann  40 Speere bei 40 Mann
+OK   Wurfsalve: zweite Salve nicht möglich, keine weiteren Würfe  nach 26 s 0 weitere
+UI {"ui0":{"b":"Keil Keil · aus","op":"1"},"ui1":{"b":"Keil Keil · an","fa":"keil","zst":"bereit|bereit|bereit|bereit|bereit|bereit|231|Keil|bereit|bereit"},"fw":{"d":"7,7 (Keil)","fh":"Keil: eine Spitze, die den Gegner aufbrechen soll."}}
+OK   Knopf „Fähigkeit“ zeigt Keil, schaltet ein  Keil Keil · aus -> Keil Keil · an
+OK   Zustand „Keil“ auf der Einheitenkarte  bereit|bereit|bereit|bereit|bereit|bereit|231|Keil|bereit|bereit
+OK   Einheitenfenster: Abwehr ×0,85 und Erklärung  7,7 (Keil) / Keil: eine Spitze, die den Gegner aufbre
+OK   Kein Fähigkeits-Knopf ohne Fähigkeit (Velites)  Fähigkeitkeine
+OK   KI: Schildwall erst bei anstürmenden Reitern  vorher null, bei Ansturm true
+Bild: shot/faehigkeit_schildkroete.png
+FEHLER (Seite) keine
+ERGEBNIS 30 ok, 0 fehlgeschlagen
+PASS Aufstellung: drei Gesten
+PASS Verstärkung in derselben Kartenreihe  1
+PASS Karte getippt: erste Geste erledigt
+PASS Feld getippt: zweite Geste erledigt
+PASS × blendet die Hilfe aus
+PASS Nach dem Beginn flache Zeile ohne Namen, Tippziel ≥ 44  {"zu":true,"h":28,"ziel":44,"namen":false}
+PASS Frühere Kartenfläche gehört dem Feld
+PASS Tipp trifft das Feld: frühere Karte  {"tipp":[359,131.4375],"hat":true,"q":[358.9942145894149,131.41810296559123],"z":[-119.47495230407063,-78.68687327395818]}
+PASS Tipp trifft das Feld: Hinweiszeile  {"tipp":[597,118],"hat":true,"q":[596.9999999999995,117.98764924450722],"z":[-150,-76.5353226767504]}
+PASS Tipp trifft das Feld: ausgeblendete Hilfe  {"tipp":[50,420],"hat":true,"q":[49.98442167050105,419.98549273157744],"z":[-90.82406851210357,-120.7834593348702]}
+PASS Antippen klappt auf, Namen da
+PASS Pfeil klappt ein
+PASS Tipp aufs Feld klappt ein
+PASS Wappen frei iPad 0.6/170  {"wappen":13,"unter":0,"kreuz":0}
+PASS Wappen frei iPad 0.3/120  {"wappen":12,"unter":0,"kreuz":0}
+PASS Wappen frei iPhone 0.6/170  {"wappen":14,"unter":0,"kreuz":0}
+PASS Wappen frei iPhone 0.3/120  {"wappen":14,"unter":0,"kreuz":0}
+PASS Gedränge entzerrt  {"wappen":14,"unter":0,"kreuz":0,"zusammengefasst":[]}
+PASS Antwort auf Tipp erscheint sofort in der einen Hinweiszeile  [1,"Befehle im Laufschritt. Laufen macht müde."]
+PASS keine Fehler  []
+20/20
+SETUP {"aid":1,"units":["sword 120","sword 120","spear 120","missile 100","cav 60","sword 120"],"ti":2,"prov":"Etrurien","owner":"etrusker","gar":11,"ep":0,"bdiff":1}
+PASS Aufbau: Heer und Ziel gefunden
+PASS S.bdiff gesetzt (Standard Normal)  bdiff=1
+RENDERER vor Schlacht {"g":206,"t":33,"enc":3000,"tm":0,"sh":false}
+KI bdiff 0 {"name":"Leicht","iv":2,"eigene":["Hastati I 40","Hastati II 40","Triarii I 40","Velites 33","Equites 20","Principes 40","Leibwache des Sextus Domitius 20","Triarii II 40"],"gegner":["Miliz 40","Schützen 33","Garnison I 31","Garnison II 31","Leibwache des Larce Matuna 20"],"atk":8.42,"def":8.24,"mor":50.4,"reserve":0,"eigeneGleich":true,"gegnerAngepasst":true,"eigenAtk":11.97}
+PASS Figuren geladen, Einheiten aus dem Heer  ["Hastati I 40","Hastati II 40","Triarii I 40","Velites 33","Equites 20","Principes 40","Leibwache des Sextus Domitius 20","Triarii II 40"]
+PASS Leibwache des Feldherrn dabei (Name „Leibwache des …“)
+PASS Garnison beim Verteidiger  ["Miliz 40","Schützen 33","Garnison I 31","Garnison II 31","Leibwache des Larce Matuna 20"]
+KI bdiff 3 {"name":"Sehr schwer","iv":0.5,"eigene":["Hastati I 35","Hastati II 35","Triarii I 35","Velites 29","Equites 18","Principes 35","Leibwache des Sextus Domitius 20","Triarii II 35"],"gegner":["Miliz 40","Schützen 33","Garnison I 31","Garnison II 31","Leibwache des Larce Matuna 20"],"atk":10.53,"def":10.33,"mor":73.6,"reserve":0,"eigeneGleich":true,"gegnerAngepasst":true,"eigenAtk":11.97}
+PASS Schwierigkeit wirkt auf die KI (Angriff Leicht < Sehr schwer)  Leicht atk 8.42 mor 50.4 iv 2 s | Sehr schwer atk 10.53 mor 73.6 iv 0.5 s, Reserve 0
+PASS Eigene Werte unverändert, nur die Gegner angepasst  eigene Seite = Kampagnenwerte, Gegner Leicht atk 8.42 def 8.24 / Sehr schwer atk 10.53 def 10.33
+PASS Speicher nach Rückzug: Geometrien/Texturen der Schlacht freigegeben  Kampagne vorher 206/33 · in der Schlacht 104/50 · nach Rückzug 2/0 (Geometrien/Texturen)
+PASS Rückzug räumt auf (kein ESCH/BATTLE, #esch leer, Leiste da, done)  {"esch":false,"battle":false,"hidden":true,"empty":0,"top":true,"done":0}
+LAUF 2b {"n":14,"wartet":4,"tags":[1,1,1,1],"men":[120,120,120]} Einheiten im Heer 12
+PASS R5: Heer mit 12 Einheiten -> Einheiten ab Nr. 10 als wartende Verstärkung angelegt  {"n":14,"wartet":4,"tags":[1,1,1,1],"men":[120,120,120]}
+PASS R5: Schlachtergebnis enthält die Verstärkung (nicht eingetroffen = unversehrt)  {"n":19,"ver":[[40,40,0],[40,40,0],[40,40,0],[31,31,0]],"tags":4}
+PASS R5: nicht eingetroffene Einheiten bleiben im Heer (nur Rückzugsverlust 12 %)  120,120,120 -> 106,106,106
+LAUF 3 {"name":"Normal","iv":1,"n":13,"tris":[8178,8992,6955,8731,7780,7352]}
+PASS Normal: KI-Intervall 1 s
+MITTEN {"phase":"schlacht","st":["0:27/27","0:27/27","0:27/27","0:23/23","0:14/14","0:27/27","0:20/20","0:27/27","1:40/40","1:33/33","1:31/31","1:31/31","1:20/20"],"fps":[0.4,0.4,0.5]}
+ENDE {"erg":"sieg","zeit":540,"st":["0:27+0/27","0:25+0/27","0:27+0/27","0:0+4/23","0:14+0/14","0:12+10/27","0:16+0/20","0:27+0/27","1:0+24/40","1:0+0/33","1:0+8/31","1:0+18/31","1:3+3/20"],"weiter":true}
+PASS Endtafel mit Weiter-Knopf
+NACH SCHLACHT {"esch":false,"battle":false,"hidden":true,"kinder":0,"top":true,"done":0,"men1":[82,82,82,68,41,82],"men2":[82,76,82,41,67],"modal":"✕ Sieg bei Tarquinii Etrurien · 300 v. Chr. Rom 89 gefallen von 437 Etrusker 280 gefallen von 352 Die Verteidiger wur","r":{"g":118,"t":33,"enc":3000,"tm":0,"sh":false},"ratio":1,"pratio":1}
+PASS Zurück in der Kampagne, aufgeräumt
+PASS Männer der Einheiten verändert  82,82,82,68,41,82 -> 82,76,82,41,67
+ERFAHRUNG {"kills":null,"vor":[0,0,0,0,0,320],"nach":[173,206,250,224,558],"log":["Herausragend in der Schlacht: Triarii I mit 16 Abschüssen (+48 Erfahrung, jetzt Erprobt)."]}
+PASS Erfahrung nach der Schlacht gestiegen (R7: Abschüsse + Kampagnenwert)  0,0,0,0,0,320 -> 173,206,250,224,558
+PASS Feldherr-Ergebnis kommt in der Kampagne an (je Seite name/lebt/verwundet)  [{"name":"Sextus Domitius","lebt":true,"verwundet":false},{"name":"Larce Matuna","lebt":true,"verwundet":true}]
+PASS Schlussmodal der Kampagne (showBattle)  ✕ Sieg bei Tarquinii Etrurien · 300 v. Chr. Rom 89 gefallen von 437 Etrusker 280 gefallen von 352 Die Verteidiger wur
+PASS Renderer-Zustand wiederhergestellt  {"g":118,"t":33,"enc":3000,"tm":0,"sh":false} Pixelrate 1/1
+PASS Speicher: Geometrien/Texturen der Schlacht freigegeben  Geometrien 206 -> 118, Texturen 33 -> 33
+PASS Kampagne läuft nach der Schlacht weiter  ok T2
+PASS Schalter aus: alte Schlacht startet wie bisher  {"esch":false,"battle":true,"alt":true,"neu":false}
+PASS Keine Seiten-/Konsolenfehler
+ESCH-INTEG 24/24 in 469 s
+ENDE 0 nach 886 s

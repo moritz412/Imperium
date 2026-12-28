@@ -1,0 +1,18 @@
+[{"i":0,"pak":"A7_toxotes","f":["feuerpfeil"],"typ":"pfeil","reit":false},{"i":1,"pak":"A1_hastatus","f":["schildkroete","salve"],"typ":null,"reit":false},{"i":2,"pak":"A1_veles","f":[],"typ":"speer","reit":false},{"i":3,"pak":"M2_langbogen","f":["feuerpfeil"],"typ":"pfeil","reit":false},{"i":4,"pak":"M2_armbrust","f":["feuerpfeil"],"typ":"pfeil","reit":false},{"i":5,"pak":"M4_af_bogen","f":[],"typ":"pfeil","reit":false},{"i":6,"pak":"A1_hastatus","f":["schildkroete","salve"],"typ":null,"reit":false},{"i":7,"pak":"A7_phalangit","f":["schildwall"],"typ":null,"reit":false},{"i":8,"pak":"A1_eques","f":["keil"],"typ":null,"reit":true},{"i":9,"pak":"A2_numidisch","f":[],"typ":null,"reit":true},{"i":10,"pak":"A1_hastatus","f":["schildkroete","salve"],"typ":null,"reit":false}]
+PASS Bogen, Langbogen, Armbrust: Feuerpfeile  [["A7_toxotes",["feuerpfeil"]],["M2_langbogen",["feuerpfeil"]],["M2_armbrust",["feuerpfeil"]]]
+PASS Schwert, Wurfspeer, Reiter, Phalanx, Elefant, Westafrika: nicht  [["A1_hastatus",["schildkroete","salve"]],["A1_veles",[]],["M4_af_bogen",[]]]
+PASS Knopf da, ein Tipp an, ein Tipp aus  [{"da":true,"t":"PfeileFeuerpfeileFeuerpfeile · aus","an":false,"op":"1","fp":false,"reich":126.49999999999999,"nachl":[3,4.5]},{"da":true,"t":"PfeileFeuerpfeileFeuerpfeile · an","an":true,"op":"1","fp":true,"reich":88.54999999999998,"nachl":[4.050000000000001,6.075]},{"da":true,"t":"PfeileFeuerpfeileFeuerpfeile · aus","an":false,"op":"1","fp":false,"reich":126.49999999999999,"nachl":[3,4.5]}]
+PASS An: kürzer und langsamer; aus: wie vorher  [126.49999999999999,88.54999999999998,126.49999999999999]
+PASS Schwertträger: kein Feuerpfeil-Knopf  {"da":true,"t":"SchildkröteSchildkröte · aus","an":false,"op":"1","fp":false,"reich":126.49999999999999,"nachl":[3,4.5]}
+PASS Feuerpfeile fliegen und wirken  {"max":11,"ges":120,"m":37}
+PASS Pferde scheuen  {"sch":55,"m":33.01621621621622}
+PASS KI im offenen Feld nutzt sie nicht  0
+PASS regen: Knopf nicht verfügbar, mit Grund  {"t":"Nicht bei RegenFeuerpfeile bei Regen nicht","r":false,"fp":false}
+PASS schnee: Knopf nicht verfügbar, mit Grund  {"t":"Nicht bei SchneeFeuerpfeile bei Schnee nicht","r":false,"fp":false}
+PASS Ohne Feuerpfeile brennt der Rammbock nicht  {"ram0":true,"ram":true,"offen":false,"t":180,"fp":0}
+PASS Feuerpfeile setzen den Rammbock in Brand  {"ram0":true,"ram":false,"offen":false,"t":76,"fp":152}
+PASS KI-Verteidiger setzt sie gegen den Rammbock ein  {"ram0":true,"ram":false,"offen":false,"t":81,"fp":13}
+FAIL Holztor nimmt Feuerschaden durch Schützen; neue Schlacht: Rammbock wieder heil  {"r":true,"h0":144,"h1":144,"ram":true,"wz":true,"mun":660}
+PASS keine Seitenfehler  []
+14/15
+ENDE 1 nach 111 s
