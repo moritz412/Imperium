@@ -175,9 +175,13 @@ function kram(o){const{A,RI,yb,H,Z,antik}=o,K=HAUS.kit;K.material();K.saat((o.sa
 /* ---- Umland außerhalb Mitteleuropas und in der Neuzeit (28.12.) ----
    umlandTyp() wählt den Kulturraum, land() nur die Lage (ohne Three.js), malen() das Bild. Gemalt wird mit den Bausteinen und dem Bildatlas der Stadt (schlacht_spiel.html, STADTWAND):
    keine neuen Bilder, keine neuen Zeichenaufrufe, Farben und Dächer folgen dem Baustil. Tabelle: dev/docs/stadtbild_kulturen.md. */
-function umlandTyp(o){const{ep,art,stil,klima,flora}=o;
-  if(art==='holz')return flora==='karg'?'nordam':'holz';
-  if(stil)return/^ostasien_jp/.test(stil)?'japan':/^ostasien/.test(stil)?'china':{suedost:'suedost',indien:'indien',afrika:'afrika',habescha:'habescha',meso:'meso',anden:'anden'}[stil]||null;
+/* Region innerhalb Ostasiens aus Kulturname und Lage: 'korea', 'chinanord', 'chinasued', 'china' (Breite unbekannt) oder '' (nicht Korea/China). Grenze Nord/Süd am Huai (33,5°) */
+function region(o){const{stil,kultur,breite,laenge}=o,k=kultur||'';if(stil&&stil!=='ostasien_cn')return'';
+  if(k==='koreanisch'||stil&&laenge>=124.3&&laenge<=131&&breite>=33&&breite<=41.5)return'korea';
+  if(!stil&&k!=='chinesisch')return'';return breite==null?'china':breite>=33.5?'chinanord':'chinasued';}
+function umlandTyp(o){const{ep,art,stil,klima,flora,kultur}=o,k=kultur||'';
+  if(art==='holz')return flora==='karg'?'nordam':/kelt|brit/.test(k)?'holzkelt':/german|nord/.test(k)?'holzgerm':/slaw/.test(k)?'holzslaw':'holz';
+  if(stil)return/^ostasien_jp/.test(stil)?'japan':/^ostasien/.test(stil)?region(o)||'china':{suedost:'suedost',indien:'indien',afrika:'afrika',habescha:'habescha',meso:'meso',anden:'anden'}[stil]||null;
   return art==='orient'||klima==='wueste'?'orient':ep>=3?'neuzeit':null;}   // null: Mitteleuropa und Mittelmeer bis zum Mittelalter wie bisher (umland/vorstadt)
 /* je Kulturraum: am Weg [Art, Gewicht], in der Fläche [Art, Anzahl große Stadt] */
 const LAND={
@@ -188,6 +192,12 @@ const LAND={
   suedost:{weg:[['pfahlhaus',5],['garten',1],['speicher',1],['palmen',2]],flaeche:[['reis',10],['pfahlhaus',4],['speicher',2],['palmen',6],['obst',2]]},
   indien:{weg:[['lehmhaus',4],['gehoeft',2],['garten',1],['obst',1]],flaeche:[['reis',6],['feld',6],['obst',4],['brunnen',2],['ofen',1],['schrein',1],['gehoeft',3]]},
   holz:{weg:[['langhaus',4],['grubenhaus',2],['garten',2],['speicher',1],['pferch',1]],flaeche:[['feld',9],['heu',5],['pferch',3],['langhaus',3],['speicher',3],['grubenhaus',2]]},
+  chinanord:{weg:[['hof',6],['garten',2],['speicher',1]],flaeche:[['feld',13],['hof',5],['speicher',3],['garten',2],['schrein',1]]},
+  chinasued:{weg:[['hof',5],['garten',1],['speicher',1],['bambus',2]],flaeche:[['reis',17],['hof',4],['speicher',2],['bambus',6],['schrein',1]]},
+  korea:{weg:[['hof',6],['garten',2],['speicher',1]],flaeche:[['reis',8],['feld',5],['hof',5],['speicher',2],['garten',2],['bambus',2],['schrein',1]]},
+  holzkelt:{weg:[['kelthaus',5],['garten',2],['speicher',1],['pferch',1]],flaeche:[['feld',9],['heu',5],['pferch',3],['kelthaus',5],['speicher',3]]},
+  holzgerm:{weg:[['langhaus',5],['grubenhaus',2],['garten',1],['pferch',1]],flaeche:[['feld',9],['heu',5],['pferch',3],['langhaus',4],['speicher',2],['grubenhaus',2]]},
+  holzslaw:{weg:[['blockhaus',5],['garten',2],['speicher',1],['grubenhaus',1],['pferch',1]],flaeche:[['feld',9],['heu',5],['pferch',2],['blockhaus',5],['speicher',3],['grubenhaus',1]]},
   nordam:{weg:[['rindenhaus',4],['garten',2],['gestell',2]],flaeche:[['feld',12],['gestell',5],['rindenhaus',3]]},
   meso:{weg:[['lehmhaus',4],['garten',2],['speicher',1]],flaeche:[['feld',11],['garten',3],['lehmhaus',3],['obst',3],['speicher',2]]},
   anden:{weg:[['steinhaus',5],['pferch',1],['speicher',1]],flaeche:[['terrasse',8],['feld',4],['speicher',4],['pferch',3],['steinhaus',3]]},
@@ -196,7 +206,7 @@ const LAND={
 /* Art: [Radius, Abstand der Mitte vom Weg, fester Bau] */
 const MASSE={haus:[5.4,9,1],wirtshaus:[6.6,10,1],scheune:[5.6,9,1],landhaus:[13,18,1],muehle:[5,10,1],lehmhaus:[5,8.5,1],gehoeft:[8,11,1],palmgarten:[7.5,11],obstgarten:[7.5,11],friedhof:[9,13],ofen:[5,9,1],brunnen:[3,6],
   hof:[8.5,11.5,1],speicher:[3.2,7,1],schrein:[3.6,8],reis:[9.5,13],bambus:[3.5,8],palmen:[4,8],pfahlhaus:[5.4,9,1],langhaus:[7,10,1],grubenhaus:[3.6,7,1],pferch:[5.5,9],rindenhaus:[7,10,1],gestell:[3.5,7],steinhaus:[4.6,8,1],
-  rundhof:[7,10,1],terrasse:[9,13],garten:[5,8.6],feld:[9.5,13],obst:[8.6,12],heu:[2.6,6],ruine:[4,8.4],karren:[2.4,5.4]};
+  rundhof:[7,10,1],kelthaus:[6.2,9.5,1],blockhaus:[4.8,8,1],terrasse:[9,13],garten:[5,8.6],feld:[9.5,13],obst:[8.6,12],heu:[2.6,6],ruine:[4,8.4],karren:[2.4,5.4]};
 function land(o){const{RI,gross,typ,ep,big,hart,nass}=o;let q=((o.saat|0)*199+4801)%2147483646+1;const z=()=>{q=(q*16807)%2147483647;return q/2147483647;},zw=(a,b)=>a+(b-a)*z(),L=[],T=LAND[typ];if(!T)return L;
   const nz=ep>=3,d0=nz?62:25,d1=nz?122:big?100:78,weg=(i,d)=>RI.pos(i*RI.seg+Math.sin(d*.07+i)*d*.10,-d).slice(),WG=[];for(const i of RI.tor)for(let d=14;d<134;d+=3.5)WG.push(weg(i,d));
   /* Lage zur Mauerlinie selbst gerechnet (RI.dv gibt es nur bei der großen Stadt): außerhalb und mindestens m entfernt */
@@ -216,7 +226,7 @@ function land(o){const{RI,gross,typ,ep,big,hart,nass}=o;let q=((o.saat|0)*199+48
 /* Bild: B = {ort,lage,quader,vier,satteldach,walmdach,schweif,rundum,ballen,H,lin,stein,putz,dach,holzf,z,BAEU,typ,kahl,wasser(Name der Stadt am See)} */
 function malen(L,B){const{ort,lage,quader,vier,satteldach,walmdach,schweif,rundum,H,lin,stein,putz,dach,holzf,z,BAEU,typ,kahl}=B,zw=(a,b)=>a+(b-a)*z(),wahl=a=>a[Math.floor(z()*a.length)],mal=(c,f)=>c.map(v=>v*f);
   const erde=lin(150,122,88),acker=lin(132,104,74),stroh=lin(214,184,118),reet=lin(178,152,104),lehm=typ==='orient'||typ==='indien'||typ==='afrika'||typ==='meso'?lin(206,168,122):lin(180,156,120),dunkel=lin(44,36,28),russ=lin(62,54,46),
-    GR=[lin(128,158,62),lin(108,140,58),lin(146,160,72)],KORN=[lin(206,180,112),lin(186,160,96),lin(146,152,82)],LAUB=[lin(92,122,52),lin(108,134,56),lin(80,110,48)],FELL=[lin(158,128,92),lin(132,108,80)];
+    fam=/^china|^korea/.test(typ)?'china':/^holz/.test(typ)?'holz':typ,GR=[lin(128,158,62),lin(108,140,58),lin(146,160,72)],KORN=[lin(206,180,112),lin(186,160,96),lin(146,152,82)],LAUB=[lin(92,122,52),lin(108,134,56),lin(80,110,48)],FELL=[lin(158,128,92),lin(132,108,80)];
   /* Weltlage eines Punkts im Bauteil und Gelände darunter */
   const klump=(mx,my,mz,r,hy,col)=>{const R=[0,1,2,3,4].map(()=>r*zw(.75,1.3)),P=(i,o)=>{const a=i/5*6.283;return[mx+Math.sin(a)*R[i%5],my+o,mz+Math.cos(a)*R[i%5]];};for(let i=0;i<5;i++)for(const e of[-1,1]){const T=[mx,my+e*hy,mz];vier(P(i,0),P(i+1,0),T,T,11,mal(col,e>0?zw(.95,1.15):zw(.65,.8)),[0,0,.45,.45],1.1);}};
   const welt=(x,zz)=>{const O=lage();return[O.x+x*O.c+zz*O.s,O.z-x*O.s+zz*O.c];},g=(x,zz)=>{const p=welt(x,zz);return H(p[0],p[1])-lage().y;};
@@ -261,13 +271,13 @@ function malen(L,B){const{ort,lage,quader,vier,satteldach,walmdach,schweif,rundu
   const mais=(b,t)=>{if(kahl)return;for(let Q=-t/2+.8;Q<t/2;Q+=1.6)for(let u=-b/2+.8+zw(0,1);u<b/2-zw(0,1.5);u+=1.5){if(z()<.12)continue;const x=u+zw(-.3,.3),Z=Q+zw(-.3,.3),y=g(x,Z),h=zw(1.1,1.8),c=mal(wahl(GR),zw(1.1,1.4));for(const a of[zw(0,1),zw(1.8,2.8)]){const dx=Math.cos(a)*.42,dz=Math.sin(a)*.42;vier([x-dx*.3,y,Z-dz*.3],[x+dx*.3,y,Z+dz*.3],[x+dx,y+h*.8,Z+dz],[x-dx,y+h*.8,Z-dz],11,c,[.1,0,.5,.5],1.25);}quader(x,y+h*.72,Z,.07,y+h*1.12,.07,15,15,15,stroh);}};
   const gemuese=(b,t)=>{const n=Math.max(2,Math.floor(t/1.7));for(let i=0;i<n;i++){const Q=-t/2+(i+.5)*t/n;flach(-b/2,Q-.34,b/2,Q+.34,.1,mal(acker,.92),3,1);if(!kahl){const c=wahl(GR);for(let u=-b/2+.4;u<b/2-.2;u+=zw(.9,1.35))if(z()<.85){const y=g(u,Q),r=zw(.24,.4),h=zw(.3,.5),k=mal(c,zw(.95,1.35));vier([u-r,y,Q],[u+r,y,Q],[u+r*.6,y+h,Q],[u-r*.6,y+h,Q],11,k);vier([u,y,Q-r],[u,y,Q+r],[u,y+h,Q+r*.6],[u,y+h,Q-r*.6],11,mal(k,.85));}}}};
   const ART={
-    ruine:()=>{const holzig=typ==='holz'||typ==='nordam'||typ==='japan'||typ==='suedost',c=mal(holzig?holzf:lehm,holzig?.55:.82),b=zw(2.2,3.4),t=zw(1.6,2.4);
+    ruine:()=>{const holzig=fam==='holz'||typ==='nordam'||typ==='japan'||typ==='suedost',c=mal(holzig?holzf:lehm,holzig?.55:.82),b=zw(2.2,3.4),t=zw(1.6,2.4);
       for(const[ax,az,bx,bz]of[[-b,-t,b,-t],[b,-t,b,t],[b,t,-b,t],[-b,t,-b,-t]]){const n=Math.max(2,Math.round(Math.hypot(bx-ax,bz-az)/1.1)),voll=z();for(let i=0;i<n;i++){if(z()<.3+voll*.3)continue;const x=ax+(bx-ax)*(i+.5)/n,Q=az+(bz-az)*(i+.5)/n,y=g(x,Q),h=zw(.2,1)*(voll<.35?2.2:1);quader(x,y-.4,Q,ax===bx?.34:Math.abs(bx-ax)/n+.02,y+h,ax===bx?Math.abs(bz-az)/n+.02:.34,12,12,12,mal(c,zw(.7,1.05)));}}
       for(let i=0;i<4;i++){const x=zw(-b,b),Q=zw(-t,t),dx=zw(-2,2),dz=zw(-1.5,1.5),y=g(x,Q);vier([x,y+.08,Q],[x+dx,y+zw(.1,1.1),Q+dz],[x+dx+.14,y+zw(.2,1.2),Q+dz+.12],[x+.14,y+.2,Q+.12],15,russ);}
       for(let i=0;i<16;i++){const x=zw(-b-1,b+1),Q=zw(-t-1,t+1),y=g(x,Q),r=zw(.14,.42);quader(x,y-.1,Q,r*1.6,y+r*.8,r,12,12,12,mal(z()<.3?russ:c,zw(.7,1.1)));}},
     karren:()=>{karre(0,0,zw(-.4,.4));for(let i=0;i<4;i++){const x=zw(-2,2),Q=zw(.9,2.2);if(z()<.5)krug(x,Q,zw(.8,1.2));else quader(x,g(x,Q),Q,.6,g(x,Q)+zw(.35,.55),.5,15,15,15,holzf);}},
     heu:()=>{heuh(0,0,zw(1.1,1.5));heuh(2.4,zw(-.8,.8),zw(.8,1.2));},
-    feld:v=>{const hirse=typ==='china'||typ==='afrika'||typ==='indien'||typ==='orient';if(typ==='meso'||typ==='nordam')mais(15,11);else saat(16,11,typ==='anden'||typ==='habescha'?KORN[v.k*3|0]:hirse&&v.k<.6?lin(196,164,84):KORN[v.k*3|0],typ==='afrika'?1.2:hirse&&v.k<.6?1:.55);
+    feld:v=>{const hirse=fam==='china'||typ==='afrika'||typ==='indien'||typ==='orient';if(typ==='meso'||typ==='nordam')mais(15,11);else saat(16,11,typ==='anden'||typ==='habescha'?KORN[v.k*3|0]:hirse&&v.k<.6?lin(196,164,84):KORN[v.k*3|0],typ==='afrika'?1.2:hirse&&v.k<.6?1:.55);
       if(typ==='orient'){flach(-8.6,-6.4,8.6,-5.7,.09,lin(72,92,92),6,1);for(const e of[-5.55,-6.55])zug(-8.6,e,8.6,e,'mauer',.22,lehm);}
       else if(v.k>.7&&typ==='neuzeit')for(let i=0;i<9;i++){const x=zw(-7,7),Q=zw(-4.5,4.5),y=g(x,Q);rundum(x,Q,6,[[.5,y],[.14,y+.85],[.3,y+1.15],[0,y+1.3]],11,stroh);}},
     reis:v=>{const xs=[-8.4+zw(-.8,.8),zw(-2,2),8.4+zw(-.8,.8)],zs=[-6.4+zw(-.6,.6),zw(-1.4,1.4),6.4+zw(-.6,.6)];for(let i=0;i<2;i++)for(let j=0;j<2;j++){const x0=xs[i],x1=xs[i+1],z0=zs[j],z1=zs[j+1],reif=(v.k*7+i*3+j)%3|0;flach(x0+.15,z0+.15,x1-.15,z1-.15,.1,reif===1?lin(168,160,104):lin(142,168,162),3,2);
@@ -275,7 +285,7 @@ function malen(L,B){const{ort,lage,quader,vier,satteldach,walmdach,schweif,rundu
       for(const x of xs)zug(x,zs[0],x,zs[2],'mauer',.26,lin(178,148,104));for(const q of zs)zug(xs[0],q,xs[2],q,'mauer',.26,lin(178,148,104));},
     terrasse:v=>{for(let i=0;i<4;i++){const Q=6-i*3.6,hh=.45*i;const y=Math.max(g(-7,Q),g(7,Q),g(0,Q));quader(0,y-1,Q,15,y+.35+hh,.5,12,12,12,mal(stein,zw(.85,1)));quader(0,y-1,Q-1.8,14.6,y+.22+hh,3.1,12,12,16,acker,3,acker);
         if(!kahl)for(let u=-6.6;u<6.6;u+=1.5){if(z()<.12)continue;const c=mal(v.k<.5?lin(222,198,110):GR[i%3],zw(1,1.3));for(const e of[-1,1])vier([u,y+hh+.22,Q-1.8+e*.5],[u+1.3,y+hh+.22,Q-1.8+e*.5],[u+1.3,y+hh+.7,Q-1.8+e*.15],[u,y+hh+.7,Q-1.8+e*.15],11,c,[0,0,.5,.4]);}}},
-    garten:v=>{const m=typ==='orient'||typ==='indien'||typ==='china';hecke(8.4,6.8,m?'mauer':typ==='afrika'||typ==='habescha'?'dorn':'zaun',m?1.3:.95,typ==='china'?stein:lehm,2);gemuese(6.6,5);if(v.k<.45)baum('laub',-3,-2.4,.34);},
+    garten:v=>{const m=typ==='orient'||typ==='indien'||fam==='china';hecke(8.4,6.8,m?'mauer':typ==='afrika'||typ==='habescha'?'dorn':'zaun',m?1.3:.95,fam==='china'?stein:lehm,2);gemuese(6.6,5);if(v.k<.45)baum('laub',-3,-2.4,.34);},
     obst:v=>{hecke(13,11,typ==='indien'?'mauer':'zaun',1,lehm,3);const art=typ==='orient'?'olive':'laub';for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)if(z()<.45)baum(art,i*4.1+zw(-.6,.6),j*3.5+zw(-.5,.5),zw(.36,.5));},
     palmgarten:v=>{hecke(12,10.5,'mauer',2.1,mal(lehm,.96),2.2,zw(-2,2));flach(-5.7,-5,5.7,5,.04,lin(150,146,86),4,4);for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)if(z()<.55)palme(i*3.6+zw(-.8,.8),j*3.2+zw(-.7,.7),zw(4.6,7.6));flach(-5.4,-1.9,5.4,-1.4,.08,lin(76,98,96),4,1);gemuese(4.4,3);},
     palmen:()=>{for(let i=0;i<4;i++)palme(zw(-3,3),zw(-3,3),zw(4.5,8));},
@@ -303,7 +313,13 @@ function malen(L,B){const{ort,lage,quader,vier,satteldach,walmdach,schweif,rundu
       for(let k=0;k<4;k++){const a=w+k*1.5708,c=Math.cos(a),s=Math.sin(a),P=(r,q,d=0)=>[c*r-s*q,cy+s*r+c*q,zz+d];vier(P(.2,-.07),P(6.2,-.07),P(6.2,.07),P(.2,.07),15,holzf);vier(P(1.4,.1,.02),P(6,.1,.02),P(6,1.25,.02),P(1.4,1.25,.02),16,k<3?lin(226,218,196):mal(holzf,.9));
         for(let i=0;i<=5;i++)vier(P(1.4+i*.92,.07,.05),P(1.5+i*.92,.07,.05),P(1.5+i*.92,1.3,.05),P(1.4+i*.92,1.3,.05),15,holzf);vier(P(1.4,1.24,.05),P(6,1.24,.05),P(6,1.34,.05),P(1.4,1.34,.05),15,holzf);}
       for(let i=0;i<4;i++){const x=zw(-2.6,2.6),Q=zw(3.4,4.6);klump(x,g(x,Q)+.3,Q,.34,.34,lin(186,170,134));}karre(4.6,1.6,1.2);},
-    hof:v=>{const jp=typ==='japan',d=jp&&v.k<.55?'stroh':'schweif',o={dach:d,rh:d==='stroh'?3:2,s:12,f:v.k*4|0};haus(0,-4,9.6,4.8,3.4,o);haus(-5,.8,3.4,4.4,2.8,Object.assign({},o,{dach:jp?'sattel':'schweif',rh:1.4}));
+    kelthaus:v=>{const w=()=>mal(lin(168,140,100),zw(.8,1.05));rundhaus(-.8,-.8,zw(2.9,3.4),1.5,w());if(v.k<.55)rundhaus(3.6,1.8,1.7,1.3,w());else{for(let i=0;i<3;i++)krug(3.2+i*.6,1.4,1.1);heuh(3.8,-2.6,.8);}
+      for(let i=0;i<14;i++){const a=.5+i/14*5.3,b=.5+(i+1)/14*5.3;zug(Math.sin(a)*5.8,Math.cos(a)*5.8,Math.sin(b)*5.8,Math.cos(b)*5.8,'zaun',.9,holzf);}},
+    blockhaus:v=>{const b=zw(5.4,6.6),t=zw(4,4.6),y=Math.min(g(-b/2,0),g(b/2,0),g(0,-t/2),g(0,t/2)),h=2.2,c=mal(holzf,zw(.95,1.4));quader(0,y-.6,0,b-.3,y+h,t-.3,15,15,null,mal(c,.5));
+      for(let i=0;i<7;i++){const y0=y+i*h/7,y1=y0+h/7*.82,k=mal(c,zw(.85,1.2));for(const e of[-1,1]){quader(0,y0,e*(t/2-.14),b+.45,y1,.26,15,15,15,k);quader(e*(b/2-.14),y0+h/14,0,.26,y1+h/14,t+.45,15,15,15,k);}}   // liegende Stämme mit überstehenden Köpfen
+      satteldach(0,y+h+.1,0,b,t,t*.62,11,mal(v.k<.5?reet:lin(150,132,104),zw(.7,.95)),15,mal(c,.8),.55);vier([-.5,y,t/2+.04],[.5,y,t/2+.04],[.5,y+1.65,t/2+.04],[-.5,y+1.65,t/2+.04],16,dunkel);
+      quader(b/2+.9,g(b/2+.9,.5),.5,.9,g(b/2+.9,.5)+.8,2,15,15,15,mal(holzf,.8));},
+    hof:v=>{if(typ==='korea'){hanok(v);return;}if(typ==='chinanord'){nordhof(v);return;}if(typ==='chinasued'){suedhof(v);return;}const jp=typ==='japan',d=jp&&v.k<.55?'stroh':'schweif',o={dach:d,rh:d==='stroh'?3:2,s:12,f:v.k*4|0};haus(0,-4,9.6,4.8,3.4,o);haus(-5,.8,3.4,4.4,2.8,Object.assign({},o,{dach:jp?'sattel':'schweif',rh:1.4}));
       if(jp){zug(-7,5,-1.4,5,'zaun',1.3,holzf);zug(1.4,5,7,5,'zaun',1.3,holzf);zug(7,-4,7,5,'zaun',1.3,holzf);zug(-7,3.2,-7,5,'zaun',1.3,holzf);}
       else{if(v.k<.6)haus(5,.8,3.4,4.4,2.8,Object.assign({},o,{rh:1.4}));const c=v.k<.5?lin(196,176,146):lin(170,166,158);for(const[a,b,e,f]of[[-7,5,-1.5,5],[1.5,5,7,5],[7,-6,7,5],[-7,-6,-7,5],[-7,-6,7,-6]]){zug(a,b,e,f,'mauer',2,c);zug(a,b,e,f,'mauer',2.14,lin(96,94,92));}
         const y=g(0,5);for(const e of[-1.3,1.3])quader(e,y,5,.36,y+2.6,.5,15,15,15,holzf);schweif(0,y+2.6,5,3,.8,.8,8,dach[0],.4,.2);}
@@ -331,6 +347,28 @@ function malen(L,B){const{ort,lage,quader,vier,satteldach,walmdach,schweif,rundu
     steinhaus:v=>{const c=mal(stein,zw(.8,1.02)),o={c,s:12,f:12,gz:12,dach:'stroh',rh:2.8};haus(-.4,-.6,6.2,4.4,2.6,o);vier([-.9,g(0,2),1.64],[.1,g(0,2),1.64],[0,g(0,2)+1.7,1.64],[-.8,g(0,2)+1.7,1.64],16,dunkel);zug(-4,3,-1.4,3,'mauer',.8,c);zug(.8,3,3.6,3,'mauer',.8,c);if(v.k<.5)rundhaus(3.8,-1.6,1.3,2,c);krug(2.4,2);},
     rundhof:v=>{const st=typ==='habescha',c=()=>st?mal(stein,zw(.82,1)):wahl(putz);rundhaus(-1.2,-2.6,2.5,2.2,c());rundhaus(3.4,.4,1.8,1.9,c());if(v.k<.65)rundhaus(-3.8,1.8,1.7,1.8,c());if(v.k<.3)haus(2.6,-3.8,3.2,3,2.4,{c:c(),dach:'stroh',rh:1.6});
       for(const[a,b,d,e]of[[-6,-5.6,6,-5.6],[6,-5.6,6,5],[-6,-5.6,-6,5],[-6,5,-1.4,5],[1.6,5,6,5]])zug(a,b,d,e,st?'mauer':v.k<.5?'dorn':'zaun',st?1.1:1.2,stein);krug(.4,.6,1.3);krug(1,.9);}};
+  /* Korea: Hanok – Steinsockel, helle Wände zwischen dunklem Holz, geschwungenes graues Ziegeldach, Ondol-Kamin, niedrige Feldsteinmauer mit Ziegelkappe */
+  function hanok(v){const wand=lin(232,224,206),ho=lin(74,56,40),grau=lin(104,108,112),
+    fl=(x,zz,b,t,dach_)=>{const y=Math.min(g(x-b/2,zz),g(x+b/2,zz),g(x,zz-t/2),g(x,zz+t/2));quader(x,y-.6,zz,b+.5,y+.55,t+.5,12,12,12,mal(stein,.9),1.5);quader(x,y+.55,zz,b,y+2.6,t,12,12,null,wand);
+      for(let i=0;i<=Math.round(b/1.9);i++){const X=x-b/2+i*b/Math.round(b/1.9);quader(X,y+.55,zz+t/2+.04,.15,y+2.6,.1,15,15,15,ho);}for(const h of[.6,1.45,2.45])quader(x,y+h,zz+t/2+.06,b+.1,y+h+.12,.08,15,15,15,ho);
+      for(let i=0;i<Math.round(b/1.9);i+=2){const X=x-b/2+(i+.5)*b/Math.round(b/1.9);vier([X-.5,y+.72,zz+t/2+.03],[X+.5,y+.72,zz+t/2+.03],[X+.5,y+2.4,zz+t/2+.03],[X-.5,y+2.4,zz+t/2+.03],16,lin(150,128,96));}
+      if(dach_)walmdach(x,y+2.6,zz,b,t,1.7,11,mal(stroh,zw(.82,.95)),.7);else{schweif(x,y+2.65,zz,b,t,1.55,8,mal(grau,zw(.9,1.08)),1.0,.36);quader(x,y+4.1,zz,Math.max(.6,b-t)+.5,y+4.36,.34,8,8,8,mal(grau,.6));}};
+    fl(0,-3.6,8.4,3.8,false);fl(-4.6,.6,3.2,3.6,v.k>.62);const y=g(3.6,-6);quader(5,y-.3,-4.6,.75,y+2.3,.75,12,12,12,mal(stein,.75),1);quader(5,y+2.3,-4.6,1.0,y+2.45,1.0,8,8,8,mal(grau,.6));   // Ondol-Kamin neben dem Haus
+    const st=mal(stein,.95);for(const[a,b,e,f]of[[-7,5,-1.3,5],[1.3,5,7,5],[7,-6.4,7,5],[-7,-6.4,-7,5],[-7,-6.4,7,-6.4]]){zug(a,b,e,f,'mauer',1.05,st);zug(a,b,e,f,'mauer',1.19,mal(grau,.7));}
+    const y5=g(0,5);for(const e of[-1.15,1.15])quader(e,y5,5,.24,y5+2.1,.3,15,15,15,ho);schweif(0,y5+2.1,5,2.4,.9,.7,8,grau,.45,.18);for(let i=0;i<5;i++)krug(2.6+(i%3)*.75,.6+(i/3|0)*.8,1.05+(i%2)*.3);}
+  /* Nordchina: Lehmziegel, gerade Satteldächer mit grauen Ziegeln, hohe Lehmmauern, kahler Hof */
+  function nordhof(v){const c=v.k<.5?lin(190,160,116):lin(168,148,118),grau=lin(112,110,106),
+    fl=(x,zz,b,t,h)=>{const y=Math.min(g(x-b/2,zz),g(x+b/2,zz),g(x,zz-t/2),g(x,zz+t/2));quader(x,y-.6,zz,b,y+h,t,12,12,null,c,1.4);satteldach(x,y+h,zz,b,t,t*.3,8,mal(grau,zw(.85,1.05)),12,c,.25);quader(x,y+h+t*.3-.05,zz,b+.6,y+h+t*.3+.18,.28,8,8,8,mal(grau,.65));
+      vier([x-.5,y,zz+t/2+.03],[x+.5,y,zz+t/2+.03],[x+.5,y+2,zz+t/2+.03],[x-.5,y+2,zz+t/2+.03],16,lin(96,58,40));for(const e of[-1,1])vier([x+e*b*.3-.5,y+1,zz+t/2+.03],[x+e*b*.3+.5,y+1,zz+t/2+.03],[x+e*b*.3+.5,y+1.9,zz+t/2+.03],[x+e*b*.3-.5,y+1.9,zz+t/2+.03],16,lin(176,164,138));};
+    fl(0,-3.8,9.2,4,3);fl(-5,.9,3,4.2,2.5);if(v.k<.65)fl(5,.9,3,4.2,2.5);for(const[a,b,e,f]of[[-7,5,-1.2,5],[1.2,5,7,5],[7,-6.2,7,5],[-7,-6.2,-7,5],[-7,-6.2,7,-6.2]])zug(a,b,e,f,'mauer',2.3,mal(c,.94));
+    const y=g(0,5);for(const e of[-1.15,1.15])quader(e,y,5,.5,y+2.6,.7,12,12,12,c);satteldach(0,y+2.6,5,2.8,.9,.55,8,grau,12,c,.2);krug(2.4,-.6,1.2);krug(3,-.3,.9);}
+  /* Südchina: weiße Wände, schwarze Ziegel, Stufengiebel (Pferdekopfmauern) */
+  function suedhof(v){const w=lin(236,232,222),sw=lin(62,66,74),
+    fl=(x,zz,b,t,h)=>{const y=Math.min(g(x-b/2,zz),g(x+b/2,zz),g(x,zz-t/2),g(x,zz+t/2)),rh=t*.3;quader(x,y-.6,zz,b,y+h,t,12,12,null,w,1.6);satteldach(x,y+h,zz,b,t,rh,8,mal(sw,zw(.9,1.1)),12,w,.3);
+      for(const e of[-1,1]){const X=x+e*(b/2+.02);for(const[q,hh]of[[.9,.42],[.56,rh*.75+.45],[.24,rh+.62]]){quader(X,y+h-.2,zz,.3,y+h+hh,t*q+.25,12,12,12,w);quader(X,y+h+hh,zz,.46,y+h+hh+.16,t*q+.55,8,8,8,sw);}}
+      vier([x-.55,y,zz+t/2+.03],[x+.55,y,zz+t/2+.03],[x+.55,y+2,zz+t/2+.03],[x-.55,y+2,zz+t/2+.03],16,dunkel);for(const e of[-1,1])vier([x+e*b*.3-.3,y+h-1.1,zz+t/2+.03],[x+e*b*.3+.3,y+h-1.1,zz+t/2+.03],[x+e*b*.3+.3,y+h-.6,zz+t/2+.03],[x+e*b*.3-.3,y+h-.6,zz+t/2+.03],16,dunkel);};
+    fl(0,-3.6,8.6,4.4,4.4);fl(-5,.9,3.2,4,3);if(v.k<.6)fl(5,.9,3.2,4,3);for(const[a,b,e,f]of[[-7,5,-1.3,5],[1.3,5,7,5],[7,-6,7,5],[-7,-6,-7,5],[-7,-6,7,-6]]){zug(a,b,e,f,'mauer',2,w);zug(a,b,e,f,'mauer',2.15,sw);}
+    krug(2.6,-.4,1.2);if(v.k>.4)baum('laub',3.6,2.4,.34);}
   for(const v of L){const f=ART[v.art];if(!f)continue;ort(v.x,H(v.x,v.z),v.z,v.ry);f(v);}
   ort(0,0,0,0);}
 /* ---- Hausmix Byzanz, Süden, Orient (Mittelalter, 28.12.): eigene Musterhäuser für HAUS.stadt aus denselben Bildern (Putz, Bruchstein, Ziegel, Holz), kein neuer Grafikspeicher.
@@ -464,5 +502,5 @@ function mix(L,Z,bau){const K=HAUS.kit;K.material();const{q4,kasten,rohr,wo,rein
     wahl(h,i,mu){if(h.kirche){const k=mu.findIndex(m=>m.art===(h.art||'kirche'));return k<0?mu.length-1:k;}const g=h.h>7.2?2:h.h>4.9?1:0;let best=0,bw=1e9;mu.forEach((m,k)=>{if(m.g!==g)return;const e=Math.abs(Math.log(m.w/h.b))+Math.abs(Math.log(m.d/h.t))*.6+K.ht(i,k,5)*.5;if(e<bw){bw=e;best=k;}});return best;}});
   return S;}
 const mixPutz=(bau,i)=>{const c=new THREE.Color(PUTZ[bau][((i%8)+8)%8]).convertSRGBToLinear();return[c.r*1.12,c.g*1.12,c.b*1.12];};
-return{plan,vorstadt,umland,kram,umlandTyp,land,malen,mix,mixWahl,mixPutz};})();
+return{plan,vorstadt,umland,kram,region,umlandTyp,land,malen,mix,mixWahl,mixPutz};})();
 if(typeof module!=='undefined')module.exports=STADTBAU;
