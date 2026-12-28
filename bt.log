@@ -1,0 +1,166 @@
+geladen klein s 9.293
+PASS klein: Hauptbauten aller vier Viertel und Curia  ["Säulenhalle am Markt","Werkplatz","Kaserne","Kleiner Tempel","Curia","Tempel am Forum"]
+PASS klein: nur der Knopf Zurück, keine Schlacht-Knöpfe  ["Zurück"]
+PASS klein: Kamera beim Gehen nie in einem Haus  {"n":8699,"schlecht":[],"zahl":0,"eng":[],"weg":20,"ziele":20}
+PASS klein: am Ziel steht die Kamera nie vor einer Wand (Sicht mindestens 4 m)  []
+PASS klein: Türen, Läden, Inschriften, Putzschäden an den Wänden  {"tuer":62,"laden":8,"schrift":4,"schaden":23}
+PASS klein: keine Schlachtmarken
+PASS klein: Kamera beim Zoomen nie in einem Haus oder Dach  {"n":630,"zahl":0,"schlecht":[]}
+PASS klein: 55 bis 115 Einwohner  60
+PASS klein: 60 s Spielzeit – niemand in Wänden  {"bsp":[],"bsh":[],"proben":3600,"wand":0,"haengt":0,"ineinander":1,"geher":39}
+PASS klein: 60 s – höchstens 2 Fälle von 15 s Stillstand  0
+PASS klein: 60 s – Überlappungen (unter 0,4 m) selten  1
+PASS klein: viele sind unterwegs, niemand gleitet im Stand  {"n":60,"weg":39,"gleit":0,"klone":0,"eng":0,"clips":{"reden":9,"stehen":10,"stehen_b":2,"reden_b":3,"arbeiten":1,"gehen":15,"tragen_korb":3,"tragen_schulter":10,"gehen_b":7}}
+PASS klein: keine gleichen Nachbarn im Stand, kaum Überlappung  {"n":60,"weg":39,"gleit":0,"klone":0,"eng":0,"clips":{"reden":9,"stehen":10,"stehen_b":2,"reden_b":3,"arbeiten":1,"gehen":15,"tragen_korb":3,"tragen_schulter":10,"gehen_b":7}}
+PASS klein: Antippen zeigt Name und Satz  {"P":[-580.4050593421687,328.9588167779003,0.9294770577399475],"z":{"x":8.086477451760313,"z":74.94637752846333,"yaw":-0.5873937834817917,"h":0,"frei":true,"hoehe":1.7199999999999998,"weg":0,"gegangen":2760.8150451330134},"an":true,"n":"Curia","s":"Hier berät der Rat. Die Stadt wird von diesen Stufen aus verwaltet."}
+geladen gross s 7.87
+PASS gross: Hauptbauten aller vier Viertel und Curia  ["Basilika","Speicher","Schmiede","Waffenlager","Kaserne","Großer Tempel des Iuppiter","Curia","Amphitheater","Wasserleitung","Tempel am Forum"]
+PASS gross: nur der Knopf Zurück, keine Schlacht-Knöpfe  ["Zurück"]
+PASS gross: Kamera beim Gehen nie in einem Haus  {"n":11183,"schlecht":[],"zahl":0,"eng":[],"weg":24,"ziele":24}
+PASS gross: am Ziel steht die Kamera nie vor einer Wand (Sicht mindestens 4 m)  []
+PASS gross: Türen, Läden, Inschriften, Putzschäden an den Wänden  {"tuer":189,"laden":25,"schrift":17,"schaden":91}
+PASS gross: keine Schlachtmarken
+PASS gross: Kamera beim Zoomen nie in einem Haus oder Dach  {"n":630,"zahl":0,"schlecht":[]}
+PASS gross: 55 bis 115 Einwohner  108
+PASS gross: 60 s Spielzeit – niemand in Wänden  {"bsp":[],"bsh":[],"proben":6480,"wand":0,"haengt":0,"ineinander":1,"geher":71}
+PASS gross: 60 s – höchstens 2 Fälle von 15 s Stillstand  0
+PASS gross: 60 s – Überlappungen (unter 0,4 m) selten  1
+PASS gross: viele sind unterwegs, niemand gleitet im Stand  {"n":108,"weg":70,"gleit":0,"klone":0,"eng":0,"clips":{"reden":18,"stehen":9,"reden_b":6,"stehen_b":2,"arbeiten":4,"tragen_korb":18,"tragen_schulter":13,"gehen_b":11,"gehen":27}}
+PASS gross: keine gleichen Nachbarn im Stand, kaum Überlappung  {"n":108,"weg":70,"gleit":0,"klone":0,"eng":0,"clips":{"reden":18,"stehen":9,"reden_b":6,"stehen_b":2,"arbeiten":4,"tragen_korb":18,"tragen_schulter":13,"gehen_b":11,"gehen":27}}
+PASS gross: Antippen zeigt Name und Satz  {"P":[5532.221894480118,3.073788553824764,0.7834598096589196],"z":{"x":-11.109197495370093,"z":82.00410025927445,"yaw":1.5238594060310793,"h":0,"frei":true,"hoehe":1.7199999999999998,"weg":0,"gegangen":3073.9294182875933},"an":true,"n":"Curia","s":"Hier berät der Rat. Die Stadt wird von diesen Stufen aus verwaltet."}
+PASS klein und gross sind verschieden ausgebaut  {"klein":["Säulenhalle am Markt","Werkplatz","Kaserne","Kleiner Tempel","Curia","Tempel am Forum"],"gross":["Basilika","Speicher","Schmiede","Waffenlager","Kaserne","Großer Tempel des Iuppiter","Curia","Amphitheater","Wasserleitung","Tempel am Forum"]}
+PASS Stufe 0 und 3: gleiche Häuser, gleiche Bauplätze, gleicher Blickpunkt  [["63.47,20.16,-0.93",["Marktplatz"]],["63.47,20.16,-0.93",["Basilika","Speicher"]]]
+PASS Standbild ohne Oberfläche
+PASS Ohne ?besuch: Schlacht wie bisher, kein Besuch
+PASS Schlacht: kein türkiser Fleck im Himmel  0
+ZAHLEN {
+ "klein Straße": {
+  "aufrufe": 159,
+  "dreiecke": 1229311,
+  "geometrien": 116,
+  "texturen": 53,
+  "netzMB": 26.3,
+  "bildMB": 146.6,
+  "heapMB": 107
+ },
+ "klein start": {
+  "aufrufe": 150,
+  "dreiecke": 1102217,
+  "geometrien": 121,
+  "texturen": 53,
+  "netzMB": 26.3,
+  "bildMB": 146.6,
+  "heapMB": 120,
+  "leuteImBild40m": 27
+ },
+ "klein forum": {
+  "aufrufe": 151,
+  "dreiecke": 1119325,
+  "geometrien": 122,
+  "texturen": 53,
+  "netzMB": 26.3,
+  "bildMB": 146.6,
+  "heapMB": 127,
+  "leuteImBild40m": 32
+ },
+ "klein strasse": {
+  "aufrufe": 151,
+  "dreiecke": 1187512,
+  "geometrien": 123,
+  "texturen": 53,
+  "netzMB": 26.3,
+  "bildMB": 146.6,
+  "heapMB": 109,
+  "leuteImBild40m": 26
+ },
+ "klein markt": {
+  "aufrufe": 156,
+  "dreiecke": 1322742,
+  "geometrien": 123,
+  "texturen": 53,
+  "netzMB": 26.3,
+  "bildMB": 146.6,
+  "heapMB": 116,
+  "leuteImBild40m": 42
+ },
+ "klein Luft": {
+  "aufrufe": 128,
+  "dreiecke": 1060177,
+  "geometrien": 125,
+  "texturen": 53,
+  "netzMB": 26.3,
+  "bildMB": 146.6,
+  "heapMB": 89
+ },
+ "gross Straße": {
+  "aufrufe": 189,
+  "dreiecke": 2004601,
+  "geometrien": 142,
+  "texturen": 52,
+  "netzMB": 58.9,
+  "bildMB": 147.3,
+  "heapMB": 282
+ },
+ "gross start": {
+  "aufrufe": 192,
+  "dreiecke": 1882632,
+  "geometrien": 164,
+  "texturen": 52,
+  "netzMB": 58.9,
+  "bildMB": 147.3,
+  "heapMB": 177,
+  "leuteImBild40m": 66
+ },
+ "gross forum": {
+  "aufrufe": 183,
+  "dreiecke": 1899741,
+  "geometrien": 164,
+  "texturen": 52,
+  "netzMB": 58.9,
+  "bildMB": 147.3,
+  "heapMB": 159,
+  "leuteImBild40m": 33
+ },
+ "gross strasse": {
+  "aufrufe": 191,
+  "dreiecke": 2035431,
+  "geometrien": 164,
+  "texturen": 52,
+  "netzMB": 58.9,
+  "bildMB": 147.3,
+  "heapMB": 151,
+  "leuteImBild40m": 23
+ },
+ "gross markt": {
+  "aufrufe": 184,
+  "dreiecke": 1926936,
+  "geometrien": 169,
+  "texturen": 52,
+  "netzMB": 58.9,
+  "bildMB": 147.3,
+  "heapMB": 152,
+  "leuteImBild40m": 64
+ },
+ "gross Luft": {
+  "aufrufe": 164,
+  "dreiecke": 1811757,
+  "geometrien": 169,
+  "texturen": 52,
+  "netzMB": 58.9,
+  "bildMB": 147.3,
+  "heapMB": 152
+ },
+ "Schlachtstadt (mit Heeren)": {
+  "aufrufe": 356,
+  "dreiecke": 2023459,
+  "geometrien": 170,
+  "texturen": 72,
+  "netzMB": 61.8,
+  "bildMB": 220.8,
+  "heapMB": 226
+ }
+}
+FAIL Besuch unter der Schlachtstadt mit Heeren (Aufrufe und Dreiecke)  [["gross strasse",{"aufrufe":191,"dreiecke":2035431,"geometrien":164,"texturen":52,"netzMB":58.9,"bildMB":147.3,"heapMB":151,"leuteImBild40m":23}]]
+PASS keine Seitenfehler  []
+34/35
+ENDE 1 nach 583 s
