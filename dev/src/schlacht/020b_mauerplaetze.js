@@ -1,0 +1,45 @@
+/* ---- Verteidigung der Mauer (28.12., Moritz: „Schützen auf der Mauer angeklickt und sie sind sofort runter“, „Positionierung auf der Mauer leichter machen“, „ich sehe keine Aufgänge“) ----
+   MP: Zeichen über jedem freien Mauerabschnitt, solange eigene Truppen gewählt sind, die auf die Mauer können. Antippen schickt sie hinauf.
+   VORM: Marschziele auf dem Feld. Der erste Tipp zeigt das Ziel, der zweite an derselben Stelle gibt den Befehl.
+   Aufgänge: Treppen an der Innenseite jedes Abschnitts, nur Bild. */
+function mannAuf(px,py){   // Einheit auf der Mauer unter dem Finger. Der Sehstrahl zum Boden landet weit hinter der Mauer, darum am Bild messen
+  if(!WA)return null;let b=null,bd=30;
+  for(const u of U){if(!u.wehr||gone(u))continue;for(let s=0;s<PRO;s++){const id=u.occ[s];if(id==null||id<0)continue;_v.set(sX[id],H(sX[id],sZ[id])+sWY[id]+1.1,sZ[id]).project(camera);if(_v.z>1)continue;
+    const d=Math.hypot((_v.x+1)/2*innerWidth-px,(1-_v.y)/2*innerHeight-py);if(d<bd){bd=d;b=u;}}}
+  return b;}
+function mauerAuf(q,L){   // gewählte Truppen auf Abschnitt q und die nächsten freien
+  let n=0;for(const u of L){if(!wehrGeht(u))continue;const z=wehrFrei(q,u)?q:WA.L.filter(o=>wehrFrei(o,u)&&(!BU||o.ring===q.ring)).sort((a,b)=>Math.abs(dS(qs(a),qs(q)))-Math.abs(dS(qs(b),qs(q))))[0];if(!z)continue;
+    if(phase==='aufstellung'){wehrAuf(u,z,true);n++;}else if(wehrBefehl(u.i,z))n++;}
+  if(n){VORM.weg();hinweis(n>1?'Truppen auf die Mauer!':L.find(wehrGeht).name+' auf die Mauer!');uiAktualisieren();}return n;}
+const VORM=(()=>{let r=null,x=0,z=0,px=0,py=0,t0=-1e9;const LANG=4500;
+  return{
+    gleich(a,b,g){return performance.now()-t0<LANG&&(Math.hypot(a-px,b-py)<52||Math.hypot(g.x-x,g.z-z)<7);},ort(){return[x,z];},
+    setz(a,b,g){px=a;py=b;x=g.x;z=g.z;t0=performance.now();if(!r){r=ringBauen(0xffe2a0,.9);scene.add(r);}const R=Math.max(3.5,Math.min(9,camera.position.distanceTo(_v.set(x,H(x,z),z))*.045));ringSetzen(r,x,z,0,R,R,.42);r.visible=true;
+      const w=selListe().some(u=>u.wehr);hinweis(w?'Noch einmal tippen: Die Truppe verlässt die Mauer.':'Noch einmal tippen: Marsch dorthin.');},
+    frame(t){if(!r||!r.visible)return;const d=performance.now()-t0;if(d>LANG||phase!=='schlacht'||sel<0){this.weg();return;}r.material.opacity=(.55+.4*Math.sin(t*.009))*Math.min(1,(LANG-d)/600);},
+    weg(){t0=-1e9;if(r)r.visible=false;}};})();
+const MP=(()=>{let box=null;const K=new Map(),_p=new THREE.Vector3();
+  const BILD='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 41V27h6v4h6v-4h10v4h6v-4h6v14z" fill="currentColor" opacity=".9"/><path d="M24 5l9 10h-5.500v9h-7v-9H15z" fill="currentColor"/></svg>';
+  const knopf=q=>{let b=K.get(q);if(b)return b;b=document.createElement('button');b.className='mplatz';b.type='button';b.setAttribute('aria-label','Auf diesen Mauerabschnitt');b.innerHTML=BILD;
+    b.addEventListener('pointerdown',e=>e.stopPropagation());b.addEventListener('pointerup',e=>{e.stopPropagation();mauerAuf(q,selListe());});box.appendChild(b);K.set(q,b);return b;};
+  /* Aufgänge: eine Treppe je Abschnitt, in einem Netz; an einer Bresche verschwindet sie */
+  let T=null;function treppen(){T={m:null,R:[]};if(BU||WA.nz||!renderer.capabilities.isWebGL2)return;const k=HAUS.kit,h=WA.h,holz=WA.art==='holz'||!!WA.holz,mat=holz?'holz':'stein';if(!(h>2))return;
+    try{k.material();k.beginn();const n=Math.max(6,Math.round(h/.34)),lauf=Math.min(.42,9.5/n),D=WA.b+.85;
+      for(const q of WA.L){if(!q.k||q.bas)continue;const a=k.zahl(),re=q.k%2?1:-1,x=qx(q,D),z=qz(q,D),y=Math.min(H(x,z),H(qx(q,D,4),qz(q,D,4)),H(qx(q,D,-4),qz(q,D,-4)));
+        const A=RI?RI.pos(q.s-RI.seg*.3,D).slice():[0,0],B=RI?RI.pos(q.s+RI.seg*.3,D).slice():[1,0];let ry=Math.atan2(-(B[1]-A[1]),B[0]-A[0]);if(Math.cos(ry-qf(q))<0)ry+=PI;   // Sehne der Mauer, nicht die Ecknormale
+        k.wo(x,y,z,ry,()=>{for(let i=0;i<n;i++){const u=re*(i+.5-n/2)*lauf,o=(i+1)*h/n,c=holz?[.62,.5,.38]:[.64+.09*((i*7%5)/5),.62+.09*((i*7%5)/5),.57+.09*((i*7%5)/5)];
+          if(holz)k.kasten(mat,u-lauf/2-.03,o-.12,-.7,u+lauf/2+.03,o,.75,c);else k.kasten(mat,u-lauf/2,i?-.5:-.6,-.8,u+lauf/2,o,.9,c);}
+          if(holz)for(const s of[-.72,.72])for(let i=2;i<n;i+=4){const u=re*(i+.5-n/2)*lauf;k.kasten(mat,u-.08,-.5,s-.08,u+.08,(i+1)*h/n,s+.08,[.5,.4,.3]);}});
+        T.R.push({q,a,b:k.zahl(),weg:false});}
+      const m=k.netz();m.castShadow=m.receiveShadow=true;scene.add(m);T.m=m;}catch(e){console.warn('Aufgänge',e);}}
+  function bruch(){if(T&&T.m)for(const r of T.R)if(r.q.offen!==r.weg){r.weg=!!r.q.offen;const p=T.m.geometry.attributes.position;if(!r.y)r.y=Array.from({length:r.b-r.a},(_,i)=>p.getY(r.a+i));for(let i=r.a;i<r.b;i++)p.setY(i,r.weg?-90:r.y[i-r.a]);p.needsUpdate=true;}}
+  let tk=0;
+  return{frame(){if(!WA||REG)return;if(!T)treppen();if((tk++&31)===0)bruch();
+      const an=(phase==='aufstellung'||phase==='schlacht')&&angr()===1,L=an?selListe().filter(u=>wehrGeht(u)&&!gone(u)&&u.state!=='flieht'&&u.state!=='wartet'):[];
+      if(!L.length){if(box&&!box.hidden)box.hidden=true;return;}
+      if(!box){box=document.createElement('div');box.id='mplaetze';WURZ.appendChild(box);}box.hidden=false;
+      const w=innerWidth,h=innerHeight,G=[];for(const q of WA.L){if(!wehrFrei(q,L[0])||L.some(u=>u.wehr===q||u.wehrZ===q))continue;const x=qx(q,0),z=qz(q,0);_p.set(x,(BU?q.oben:H(x,z)+WA.h)+2.6,z);const d=_p.distanceTo(camera.position);_p.project(camera);if(_p.z>1)continue;
+        const sx=(_p.x+1)/2*w,sy=(1-_p.y)/2*h;if(sx<112||sx>w-112||sy<118||sy>h-(h<500?120:205))continue;G.push([d,q,sx,sy]);}
+      G.sort((a,b)=>a[0]-b[0]);const Z=[];for(const g of G)if(Z.length<9&&!Z.some(o=>Math.hypot(o[2]-g[2],o[3]-g[3])<62))Z.push(g);
+      const da=new Set();for(const[,q,sx,sy]of Z){const b=knopf(q);b.style.transform='translate('+(sx-26).toFixed(1)+'px,'+(sy-26).toFixed(1)+'px)';b.hidden=false;da.add(q);}for(const[q,b]of K)if(!da.has(q))b.hidden=true;},
+    zahl(){return[...K.values()].filter(b=>!b.hidden&&!box.hidden).length;},treppen(){return T?T.R.length:0;}};})();

@@ -223,7 +223,7 @@ function markerUpdate(t){
       if(ag){ringSetzen(u.auraR,sX[u.genId],sZ[u.genId],0,AURA_R,AURA_R,.35);u.auraR.material.opacity=.3+.1*Math.sin(t*.004);}}
   });
   const S=sel>=0?U[sel]:null,wipp=Math.sin(t*.008)*.35;
-  destPfeil.visible=false;ZM.frame(t);
+  destPfeil.visible=false;ZM.frame(t);VORM.frame(t);MP.frame();
   const Z=S&&!gone(S)?(S.atkT>=0?U[S.atkT]:(S.fBef>=0?U[S.fBef]:null)):null;
   if(Z&&!gone(Z)&&phase==='schlacht'){zielPfeil.visible=true;zielPfeil.position.set(Z.cx,H(Z.cx,Z.cz)+9.5+wipp,Z.cz);}
   else zielPfeil.visible=false;
