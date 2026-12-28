@@ -1,0 +1,12 @@
+MESS schwert normal beschuss {"m10":61.3,"t10":0,"f10":0,"m30":57.7,"t30":0.4,"f30":0,"m60":45.6,"t60":2.3,"f60":0,"m90":26.4,"t90":5.3,"f90":0.5,"m120":15.3,"t120":13.2,"f120":0.8}
+MESS schwert feuer beschuss {"m10":57.1,"t10":0,"f10":0,"m30":49.9,"t30":0.2,"f30":0,"m60":33.6,"t60":1.1,"f60":0,"m90":29.2,"t90":2.3,"f90":0.3,"m120":22.2,"t120":8.3,"f120":0.7}
+MESS schwert ohne angriff {"moralVorher":62,"toteVorher":0,"geflohenVorher":0,"flucht":0,"nach":0,"kontakt":14,"toteNahkampf":0.3,"eigeneTote":0.4}
+MESS schwert normal angriff {"moralVorher":46.1,"toteVorher":2.3,"geflohenVorher":0,"flucht":1,"nach":26.3,"kontakt":12.8,"toteNahkampf":3.2,"eigeneTote":0}
+MESS schwert feuer angriff {"moralVorher":35.4,"toteVorher":0.8,"geflohenVorher":0,"flucht":1,"nach":22.3,"kontakt":12.8,"toteNahkampf":1.7,"eigeneTote":0}
+MESS schwert Tote120 Anteil feuer/normal 0.63
+PASS schwert: Feuerpfeile töten weniger, aber nicht null  [13.2,8.3]
+PASS schwert: Feuerpfeile zermürben nach 60 s mehr  [45.6,33.6]
+PASS schwert: keine Flucht in 30 s allein durch Feuerpfeile  [0]
+PASS keine Seitenfehler  []
+4/4
+ENDE 0 nach 83 s

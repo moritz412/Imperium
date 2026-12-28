@@ -1,0 +1,12 @@
+MESS reiter normal beschuss {"m10":69.8,"t10":0,"f10":0,"m30":69.6,"t30":0,"f30":0,"m60":68.3,"t60":0.2,"f60":0,"m90":62.4,"t90":1.3,"f90":0,"m120":55.4,"t120":2.6,"f120":0}
+MESS reiter feuer beschuss {"m10":60.5,"t10":0,"f10":0,"m30":46.7,"t30":0,"f30":0,"m60":28.9,"t60":0.1,"f60":0.1,"m90":27.3,"t90":4.8,"f90":0.4,"m120":25.4,"t120":10.1,"f120":0.7}
+MESS reiter ohne angriff {"moralVorher":70,"toteVorher":0,"geflohenVorher":0,"flucht":0.3,"nach":58.7,"kontakt":14,"toteNahkampf":0.8,"eigeneTote":0.6}
+MESS reiter normal angriff {"moralVorher":68.2,"toteVorher":0.2,"geflohenVorher":0,"flucht":1,"nach":36.5,"kontakt":14,"toteNahkampf":4.4,"eigeneTote":0}
+MESS reiter feuer angriff {"moralVorher":29.4,"toteVorher":0.1,"geflohenVorher":0,"flucht":1,"nach":14.3,"kontakt":12.8,"toteNahkampf":0.2,"eigeneTote":0}
+MESS reiter Tote120 Anteil feuer/normal 3.88
+FAIL reiter: Feuerpfeile töten weniger, aber nicht null  [2.6,10.1]
+PASS reiter: Feuerpfeile zermürben nach 60 s mehr  [68.3,28.9]
+PASS reiter: keine Flucht in 30 s allein durch Feuerpfeile  [0]
+PASS keine Seitenfehler  []
+3/4
+ENDE 1 nach 71 s
