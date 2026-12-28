@@ -52,6 +52,7 @@
 - Besondere Orte: Flut, abziehendes Lager, Vorhof als Falle: Ideen aus der Recherche zu Südostasien, der Steppe und China.
 
 ## Zuletzt erledigt
+- **v468 (erledigt):** Abschaltbare Hinweise, Einzelheiten auf dem Handy, Leinenpanzer
 - **v467 (erledigt):** Schlachtstädte und Umland je Kultur, Ruhehaltungen, Sarissa, Reiter
 - **v466 (erledigt):** Kampagne auf dem iPhone quer, Herrscherhäuser je Kultur
 - **v465 (erledigt):** Epochenwende als Bild, Simulation: Sicht, Deckung, Enge, Boden, Feuer
