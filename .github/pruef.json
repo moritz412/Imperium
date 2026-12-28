@@ -1,0 +1,1 @@
+[{"n": "vd", "c": "TAUSCH=_vd.json SAATEN=20 SEITEN=4 node -r ./cloud.js form_mess.js volk && TAUSCH=_vd.json node -r ./cloud.js form_mess.js phalanx"}, {"n": "ve", "c": "TAUSCH=_ve.json SAATEN=20 SEITEN=4 node -r ./cloud.js form_mess.js volk && TAUSCH=_ve.json node -r ./cloud.js form_mess.js phalanx"}]
