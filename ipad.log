@@ -1,0 +1,44 @@
+PASS 1194×834 start: 28 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 start_mehr: 18 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 start_volk: 307 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 start_gesch: 178 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 frei: 278 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 ruhm: 87 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 ruhm_blatt: 110 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 karte: 28 Teile, abweichend 0/0, Bildpunkte 1.79 %
+PASS 1194×834 heer: 60 Teile, abweichend 0/0, Bildpunkte 1.16 %
+PASS 1194×834 profil: 79 Teile, abweichend 0/0, Bildpunkte 0.24 %
+PASS 1194×834 ort: 75 Teile, abweichend 0/0, Bildpunkte 1.30 %
+PASS 1194×834 ort_fremd: 51 Teile, abweichend 0/0, Bildpunkte 2.04 %
+PASS 1194×834 ausheben: 131 Teile, abweichend 0/0, Bildpunkte 1.03 %
+PASS 1194×834 bote: 44 Teile, abweichend 0/0, Bildpunkte 1.59 %
+PASS 1194×834 stadt: 91 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 stadt_fest: 86 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 stadt_einzel: 109 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 forschung: 134 Teile, abweichend 0/0, Bildpunkte 1.46 %
+PASS 1194×834 reich: 34 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 reich_ziele: 53 Teile, abweichend 0/0, Bildpunkte 0.00 %
+FAIL 1194×834 dip_karte: 26 Teile, abweichend 8/8, Bildpunkte 1.11 % [["szene|SPAN|crest|955|369|32|39|17px|","szene|SPAN|t|994|371|67|35|17px|","szene|B||994|371|67|17|16.5px|Samniten"],["szene|SPAN|crest|943|369|32|39|17px|","szene|SPAN|t|982|371|67|35|17px|","szene|B||982|371|67|17|16.5px|Samniten"]]
+FAIL 1194×834 dip_gewaehlt: 37 Teile, abweichend 8/8, Bildpunkte 1.94 % [["szene|SPAN|crest|806|340|32|39|17px|","szene|SPAN|t|845|342|67|35|17px|","szene|B||845|342|67|17|16.5px|Samniten"],["szene|SPAN|crest|641|277|32|39|17px|","szene|SPAN|t|680|279|67|35|17px|","szene|B||680|279|67|17|16.5px|Samniten"]]
+PASS 1194×834 dip_wand: 113 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 tisch: 59 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 tisch_wahl: 81 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 kriegsziel: 106 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 amb_wahl: 43 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 amb_wertung: 54 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 krise: 26 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 hof: 96 Teile, abweichend 0/0, Bildpunkte 2.12 %
+PASS 1194×834 hof_fam: 60 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 hof_gen: 41 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 hof_pol: 65 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 hof_gov: 32 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 hof_kir: 45 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 hof_ag: 46 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 schatz: 76 Teile, abweichend 0/0, Bildpunkte 0.00 %
+PASS 1194×834 menue: 14 Teile, abweichend 0/0, Bildpunkte 0.37 %
+PASS 1194×834 hilfe: 21 Teile, abweichend 0/0, Bildpunkte 0.05 %
+neu ruhm öffnet nicht page.evaluate: Target page, context or browser has been closed
+ABBRUCH page.waitForTimeout: Target page, context or browser has been closed
+    at seite (/home/runner/work/Imperium/Imperium/dev/tests/ipad_vgl.js:9:182)
+    at async /home/runner/work/Imperium/Imperium/dev/tests/ipad_vgl.js:11:65
+ENDE 124 nach 2400 s
