@@ -743,3 +743,9 @@ Tests: kz_t 6/6, smoke, welt_t 7/7, wesen_t 21/21, leiste_t 13/13, tisch_t 12/12
 - Tests: smoke 4/4, welt 7/7, bote 7/7, tipps 28/28, front 7/7, sturm 7/7, schlacht_ui 20/20, integ 24/24, hinfo 1/1, wende 27/27, zwei Dauerläufe (150 und 100 Runden) ohne Auffälligkeiten.
 - Zwei Tests waren zu empfindlich und sind umgebaut: `leiste_t` wartet auf den Handy-Rahmen (danach 4 × 13/13); `sicht_t` mittelt den Kessel über sechs Zufallsstarts. Beleg, dass sich die Enge nicht geändert hat: `kessel_mess.js` liefert für v467 und v468 bei 13 von 14 Startwerten dieselben Zahlen (0,03–0,23 je nach Verlauf).
 - Echtes iPad und iPhone nicht getestet.
+
+## v469 (28.12.) Brücken im Feld, Leibwachen schwächer
+- `gelaende.fluss.bruecken`: Steinbogen oder Holzjoche, 5 m breit, trocken und schnell, aber eine Engstelle. In der Kampagne nach Straße und Epoche (`flussBr`), in der Freien Schlacht unter „Fluss“ immer eine Brücke und eine Furt. Männer stehen am Ufer nicht mehr im Wasser (`FLWB` 5,4). Hinweis `s_bruecke`.
+- Leibwachen treffen im Feld mit 65 % (`L_GEN`), Zahlen in `simulation_stand.md`. Im Sturm unverändert.
+- `see_mess.js`: erste Messung der Seeschlachten. Rom gegen Karthago und Byzanz gegen die Rus 10 von 10 für die Spielerseite, spätere Epochen ausgeglichen. Abstimmung folgt.
+- Tests: bruecke 7/7, bruecke_spiel 11/11, smoke 4/4, welt 7/7, front 7/7, sturm 7/7, sicht 18/18, tipps 28/28, schlacht_ui2 20/20. Der alte `schlacht_fluss_t.js` läuft in der Cloud nicht zu Ende (rechnet Bild für Bild), Ergebnis: nicht getestet. Echtes iPad nicht getestet.
