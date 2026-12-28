@@ -1,0 +1,22 @@
+const {chromium}=require('playwright'),fs=require('fs');const PORT=process.env.PORT||8772,[W,H]=(process.argv[2]||'1194x834').split('x').map(Number);
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:W,height:H},hasTouch:true});p.setDefaultTimeout(600000);const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.addInitScript(()=>{try{localStorage.setItem('imperium.gfx',JSON.stringify({q:'mittel'}))}catch(e){}});await p.route(/fonts\.g/,r=>r.abort());
+await p.route(/\/imperium\.html$/,r=>r.fulfill({body:fs.readFileSync(__dirname+'/../imperium.html'),contentType:'text/html; charset=utf-8'}));
+await p.goto(`http://localhost:${PORT}/imperium.html`);await p.waitForFunction(()=>document.getElementById('loading').hidden,null,{polling:1000});
+const shot=async n=>{await p.waitForTimeout(2500);await p.screenshot({path:`/tmp/bild_${W}_${n}.png`});console.log('Bild',n);};
+const tu=async(n,f)=>{try{await f();await shot(n);}catch(e){console.log('FEHLT',n,e.message.slice(0,200));}};
+await tu('start',async()=>{});
+await tu('frei',async()=>p.evaluate(()=>document.querySelector('[data-stgo=stFree]').click()));
+await tu('volk0',async()=>p.evaluate(()=>document.querySelector('.faccard[data-f]').click()));
+console.log('fdmap0',await p.evaluate(()=>[...document.querySelectorAll('.fdmap')].map(e=>[e.tagName,e.getBoundingClientRect().width|0,e.getBoundingClientRect().height|0])));
+for(const e of[1,3]){await p.reload();await p.waitForFunction(()=>document.getElementById('loading').hidden,null,{polling:1000});
+ await tu('volk'+e,async()=>{await p.evaluate(()=>document.querySelector('[data-stgo=stFree]').click());await p.waitForTimeout(800);await p.evaluate(e=>document.querySelector(`[data-sep="${e}"]`).click(),e);await p.waitForTimeout(1500);await p.evaluate(()=>document.querySelector('[data-wf]').click());await p.waitForTimeout(4000);});
+ console.log('fdmap'+e,await p.evaluate(()=>[...document.querySelectorAll('.fdmap')].map(e=>[e.tagName,e.getBoundingClientRect().width|0,e.getBoundingClientRect().height|0])));}
+await p.reload();await p.waitForFunction(()=>document.getElementById('loading').hidden,null,{polling:1000});
+await p.evaluate(()=>{window.showEvent=(E,c,n)=>{n&&n()};newGame('rom');loadGame(S);closeModal();});await p.waitForTimeout(8000);
+await tu('karte',async()=>{});
+console.log('unten',await p.evaluate(()=>{const r=e=>{const b=e&&e.getBoundingClientRect();return b&&[b.top|0,b.bottom|0]};return{h:innerHeight,canvas:r(document.querySelector('canvas')),body:r(document.body),bg:getComputedStyle(document.body).backgroundColor}}));
+await tu('diplo',async()=>p.evaluate(()=>{const f=rivals(S.player).find(x=>x!=='horde'&&alive(x)&&sharesBorder(S.player,x));S.fac[S.player].met[f]=1;openDiplomacy(f);}));
+await tu('diplo_fern',async()=>p.evaluate(()=>{closeModal();const l=rivals(S.player).filter(x=>x!=='horde'&&alive(x)&&!sharesBorder(S.player,x));const f=l[0];S.fac[S.player].met[f]=1;openDiplomacy(f);}));
+await tu('besetzen',async()=>p.evaluate(()=>{closeModal();const i=S.prov.findIndex((x,i)=>x.owner!==S.player&&isAct(i)&&ADJ[i].some(n=>S.prov[n].owner===S.player));S.prov[i].owner=S.player;S.capQ=[i];showConquest();}));
+console.log('fehler',errs.slice(0,4));await b.close();})().catch(e=>{console.log('ABBRUCH',e.message.slice(0,600));process.exit(1)});
