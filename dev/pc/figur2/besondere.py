@@ -174,15 +174,38 @@ def wurfspeere(f):   # zwei Wurfspeere (Azcona) griffbereit auf dem Rücken
     for t in f.teile:
         if t['n'].startswith('azcona'): t['g'] = 'koerper'
 
+def teil_look(f, m, name, netz, mal, **k):
+    """dasselbe Netz mit anderer Bemalung nur in den Looks m (Bit 1, 2, 4, 8)"""
+    alt = f.marke; f.marke = m; f.teil(name, *netz, mal, **k); f.marke = alt
+
+def wolle(farbe, s):
+    """Schaffell und Ziegenfell: helle Locken, fleckig"""
+    def mal(p, n):
+        g = fbm(p, 55, 4, s); w = fbm(p, 13, 3, s + 2); c = A(*farbe) * (.66 + .44 * w + .50 * (g - .5))[:, None]
+        rand = np.maximum(linie(np.abs(p[:, 0]) - .030, .007, .002) * (p[:, 1] < -.02) * (p[:, 2] < 1.42), ss(.835, .815, p[:, 2]))   # Ledersaum vorn und unten
+        c = L.mix(c, A(.27, .16, .08) * (.8 + .4 * g)[:, None], rand)
+        return L.M(len(p), np.clip(c, 0, 1), (g - .5) * .012 + (w - .5) * .006, .95)
+    return mal
+
 @kit('M2_almogavar', 'schwert')
 def _(f):
-    tunika(f, .56, .55, farbe=(.19, .135, .085), toenen=False, tief=700); haut(f, .56, ton='oliv', bart=1., haar=DUNK, arm=.20)   # knielanger Kittel aus grober dunkler Wolle, ohne Volksfarbe
-    T.fell(f, (.24, .16, .095)); f.teile = [t for t in f.teile if not t['n'].startswith('ohr')]
-    T.guertel(f, breit=.085, farbe=(.20, .12, .07), schnalle='eisen')
-    T.haarschopf(f, DUNK, .09, voll=.022, strubbel=2.0)
-    T.helm_haube(f, 'dunkel', spitz=.80, top=1.805, knauf=.012, wangen=False, nackenschutz=0, naht=4, off=.022)   # eiserne Reifenkappe
-    T.schuhe(f, 'bund', .09, (.30, .19, .10)); T.armreif(f, 'Right'); T.armreif(f, 'Left')
-    for s in ('Left', 'Right'): T.beinschiene(f, (s,), 'eisen', .40, .12); f.teile[-1]['mal'] = lambda p, n: L.leder(p, (.34, .23, .13), 4)   # Lederstrümpfe
+    kittel = f.gewand(saum=.58, armlang=.55, weit=.014, falten=.9, tief=600)
+    for m, farbe, sd in ((1 | 8, (.42, .23, .11), 0), (2 | 4, (.55, .42, .24), 4)):   # rotbraun und ockerbraun
+        teil_look(f, m, 'tunika%d' % m, kittel, lambda p, n, c=farbe, sd=sd: L.stoff(p, c, False, .58, 1.6, sd), gew=f.rockgew, dichte=.6)
+    haut(f, .58, ton='oliv', bart=1., haar=DUNK, arm=.20)
+    weste = f.gewand(saum=.80, armlang=.13, weit=.034, falten=.25, tief=600, rockw=(.215, .185))
+    for m, mal in ((1 | 2, wolle((.86, .78, .60), 11)), (4, wolle((.60, .47, .32), 23)),
+                   (8, lambda p, n: L.leder(p, (.58, .39, .20), 6))):   # Schaffell, Ziegenfell, Lederwams
+        teil_look(f, m, 'wams%d' % m, weste, mal, gew=f.rockgew, dichte=.65)
+    T.guertel(f, ab=.046, breit=.075, farbe=(.22, .12, .06), schnalle='eisen')
+    T.haarschopf(f, DUNK, .07, voll=.020, strubbel=2.0)
+    for m, farbe in ((1 | 4, (.50, .31, .15)), (2 | 8, (.36, .21, .11))):   # Lederkappe in zwei Braun
+        f.marke = m; T.helm_haube(f, 'dunkel', spitz=.80, top=1.812, knauf=.012, wangen=False, nackenschutz=0, naht=4, off=.028)
+        for t in f.teile:
+            if t['var'] == m and t['n'].startswith(('helm', 'haube')): t['mal'] = lambda p, n, c=farbe: L.leder(p, c, 8)
+        f.marke = 255
+    T.schuhe(f, 'bund', .09, (.46, .31, .17)); T.armreif(f, 'Right'); T.armreif(f, 'Left')
+    for s in ('Left', 'Right'): T.beinschiene(f, (s,), 'eisen', .44, .12); f.teile[-1]['mal'] = lambda p, n: L.leder(p, (.55, .39, .22), 4)   # helle Ledergamaschen
     wurfspeere(f); beutel(f)
     T.klinge(f, f.Gr[0], f.d['A_schwert'], X.FB, .50, .092, 'falcata', griff=.11, knauf=None, parier=False)   # Colltell
 
@@ -199,6 +222,13 @@ def _(f):
     for s in (1, -1):   # Parierhaken über der Fehlschärfe
         pts = np.stack([g0 + fl * s * .02, g0 + fl * s * .085 + a_ * .02, g0 + fl * s * .10 + a_ * .075])
         T._w(f, 'haken%d' % s, schlauch(T.lin(pts, 10), .010, 6), schlauch(pts, .011, 3), lambda p, n: L.eisen(p, 5, .15, 1.1), .6)
+
+def uniform(f, farbe):
+    """Tuch des Rocks in fester Regimentsfarbe statt Volksfarbe; Aufschlaege, Knoepfe und Riemen bleiben"""
+    t = f.teile[-1]; assert t['n'] == 'rock'
+    def mal(p, n, alt=t['mal']):
+        m = alt(p, n); q = m['k'] > .5; c = np.array(m['c']); c[q] = np.clip(c[q] / .62 * A(*farbe), 0, 1); m['c'] = c; m['k'] = np.where(q, 0, m['k']); return m
+    t['mal'] = mal
 
 def grenadiermuetze(f):
     """Preußische Grenadiermütze: hohes, spitzes Messingblech vorn, Stoffbeutel dahinter, Puschel"""
@@ -218,11 +248,15 @@ def grenadiermuetze(f):
     def stoffm(p, n):
         m = L.stoff(p, (.62, .60, .56), True, None, 1.4, 5); q = linie(p[:, 2] - 1.735, .024, .003); c = L.stoff(p, (.82, .79, .70), False); return L.ueber(m, c, q)
     T._k(f, 'muetzenbeutel', g(40, 22), g(12, 0), stoffm, 1.)
-    T.busch(f, np.stack([np.zeros(6), np.full(6, T.KY - .045), np.linspace(2.015, 2.07, 6)], 1), .026, .024, (.82, .79, .70), 'pompon', .7, seg=8)
+    T.busch(f, np.stack([np.zeros(6), np.full(6, T.KY - .045), np.linspace(2.015, 2.07, 6)], 1), .026, .024, (.62, .60, .56), 'pompon', .7, toenen=1, seg=8)
 
 @kit('N1_langerkerl', 'muskete', 'schwert', 'leer')
 def _(f):
-    rock(f, .66, (.62, .12, .09), kreuz=False, weit=.016); T.hose(f, (.82, .79, .70), weit=.008)
+    rock(f, .66, (.66, .09, .07), kreuz=False, weit=.016); uniform(f, (.085, .125, .34))   # dunkelblau mit roten Aufschlaegen
+    def weste(p, n, alt=f.teile[-1]['mal']):   # rote Weste unter dem offenen Rock
+        m = alt(p, n); z = p[:, 2]; q = ss(.008, .0, np.abs(p[:, 0]) - (.018 + .040 * ss(1.40, 1.08, z))) * (p[:, 1] < -.03) * (z > 1.03) * (z < 1.40)
+        m['c'] = L.mix(m['c'], A(.66, .09, .07) * (.8 + .3 * vn(p, 50))[:, None], q); return m
+    f.teile[-1]['mal'] = weste; T.hose(f, (.64, .09, .07), weit=.008)
     haut(f, .5, bart=.15, haar=DUNK, bein=False, arm=.45); schnurrbart(f, DUNK); T.haarschopf(f, DUNK, .0, voll=.012)
     T.guertel(f, ab=.024, breit=.06, farbe=(.80, .72, .50))
     grenadiermuetze(f); T.schuhe(f, 'stiefel', .48, (.86, .84, .78)); bandelier_weiss(f)
@@ -237,7 +271,8 @@ def bandelier_weiss(f):   # Patronentasche an der Hüfte
 
 @kit('N2_graureiter', 'r_lanze', 'speer', 'leer')
 def _(f):
-    rock(f, .76, (.10, .12, .30), kreuz=True, weit=.016); T.hose(f, (.82, .80, .72), weit=.010)
+    rock(f, .76, (.09, .11, .32), kreuz=True, weit=.016); uniform(f, (.68, .075, .055))   # Scharlach mit dunkelblauen Aufschlaegen (Royal Scots Greys)
+    T.hose(f, (.82, .80, .72), weit=.010)
     haut(f, .5, bart=.3, haar=BRAUN, bein=False, arm=.45); schnurrbart(f, BRAUN); T.guertel(f, ab=.024, breit=.055, farbe=(.80, .76, .64))
     T.haarschopf(f, BRAUN, .0, voll=.012); X.baermuetze(f)
     T.busch(f, np.stack([np.full(8, .112), np.full(8, T.KY - .035), np.linspace(1.80, 2.08, 8)], 1), .026, .022, (.86, .84, .78), 'stutz', .7, seg=8)
@@ -262,9 +297,9 @@ def brandtopf(f):
     hoch = norm(np.array([0, 0, 1.]) - ax * ax[2]); hals = o - ax * (r + .050)
     pts = np.stack([hals + ax * .040, hals + ax * .030 + hoch * .040, hals + ax * .012 + hoch * .068, hals + ax * .008 + hoch * .100])   # ueber dem Faustruecken, nicht in den Arm
     f.teil('lunte', schlauch(alt(T.lin(pts, 16)), .0085, 8), schlauch(alt(pts), .009, 4), lambda p, n: L.stoff(p, (.30, .23, .14), False, None, 2.), gew=f.starr('RightHand'), dichte=.7, gruppe='waffe')
-    ende = pts[-1]; fl = [(.001, -.014), (.022, .0), (.026, .018), (.016, .048), (.007, .070), (.001, .090)]
+    ende = pts[-1]; fl = [(.001, -.016), (.028, .0), (.034, .022), (.022, .060), (.010, .090), (.001, .115)]
     def glut(p, n):
-        z = np.clip((((p - a) @ C + g - ende)[:, 2] + .014) / .104, 0, 1); c = L.mix(np.broadcast_to(A(1., .86, .38), (len(p), 3)), A(.90, .27, .03), ss(.15, .75, z)); return L.M(len(p), c * (.9 + .2 * vn(p, 90))[:, None], 0., .5)
+        z = np.clip((((p - a) @ C + g - ende)[:, 2] + .016) / .131, 0, 1); c = L.mix(np.broadcast_to(A(1., .86, .38), (len(p), 3)), A(.90, .27, .03), ss(.15, .75, z)); return L.M(len(p), c * (.9 + .2 * vn(p, 90))[:, None], 0., 0.)   # Rauheit 0 = leuchtet (Schlachtshader)
     f.teil('flamme', T.dreher(T.lin(fl, 14), 14, alt(ende), np.array([0, 0, 1.]) @ C.T), T.dreher(fl, 7, alt(ende), np.array([0, 0, 1.]) @ C.T), glut, gew=f.starr('RightHand'), dichte=.8, gruppe='waffe')
 
 def kapuze(f):

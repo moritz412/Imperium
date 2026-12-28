@@ -89,14 +89,16 @@ function fuse(parts){   // mehrere Teile mit Einzelfarbe zu einer Geometrie
     for(let i=0;i<c;i++){Co[(o+i)*3]=col.r;Co[(o+i)*3+1]=col.g;Co[(o+i)*3+2]=col.b;}o+=c;});
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('normal',new THREE.BufferAttribute(Nr,3));g.setAttribute('color',new THREE.BufferAttribute(Co,3));return g;
 }
+const G_STEIN=lin(44,40,36),G_TOPF=lin(190,96,44);
 const gMesh=(function(){
   const schaft=new THREE.CylinderGeometry(.03,.03,1.45,5,1);schaft.rotateX(PI/2);   // Stab entlang +Z (Flugrichtung)
   const spitze=new THREE.ConeGeometry(.07,.28,5,1);spitze.rotateX(PI/2);spitze.translate(0,0,.86);
   const sg=fuse([{g:schaft,col:lin(122,88,52)},{g:spitze,col:lin(170,170,176)}]);
   const st=new THREE.SphereGeometry(.13,6,5);
   const mk=(g,vc,col)=>{const m=new THREE.InstancedMesh(g,new THREE.MeshLambertMaterial(vc?{vertexColors:true}:{color:col}),GN);
+    if(!vc){for(let i=0;i<GN;i++)m.setColorAt(i,G_STEIN);}   // Farbe je Instanz: Stein oder Tontopf
     m.frustumCulled=false;m.count=0;m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);scene.add(m);return m;};
-  return[mk(sg,true),mk(st,false,lin(44,40,36))];
+  return[mk(sg,true),mk(st,false,0xffffff)];
 })();
 function baueGeschosse(){   // Speere liegen in Flugrichtung (Bahn-Tangente), Steine nur als Punkt
   for(let k=0;k<2;k++){
@@ -107,7 +109,7 @@ function baueGeschosse(){   // Speere liegen in Flugrichtung (Bahn-Tangente), St
       if(a===1){const t=gT[q];px=gO[o3]+gV[o3]*t;py=gO[o3+1]+gV[o3+1]*t-.5*GRAV*t*t;pz=gO[o3+2]+gV[o3+2]*t;vx=gV[o3];vy=gV[o3+1]-GRAV*t;vz=gV[o3+2];}
       if(a===1){const qx=px-camera.position.x,qy=py-camera.position.y,qz=pz-camera.position.z;if(qx*qx+qy*qy+qz*qz<16)continue;}   // direkt vor der Linse wirkt ein Speer riesig
       else{px=gO[o3];py=gO[o3+1];pz=gO[o3+2];vx=gV[o3];vy=gV[o3+1];vz=gV[o3+2];}
-      if(k===1){const e=gSk[q]||1;M[o]=e;M[o+1]=0;M[o+2]=0;M[o+3]=0;M[o+4]=0;M[o+5]=e;M[o+6]=0;M[o+7]=0;M[o+8]=0;M[o+9]=0;M[o+10]=e;M[o+11]=0;}
+      if(k===1){m.setColorAt(n,gNa[q]?G_TOPF:G_STEIN);m.instanceColor.needsUpdate=true;const e=gSk[q]||1;M[o]=e;M[o+1]=0;M[o+2]=0;M[o+3]=0;M[o+4]=0;M[o+5]=gNa[q]?e*1.3:e;M[o+6]=0;M[o+7]=0;M[o+8]=0;M[o+9]=0;M[o+10]=e;M[o+11]=0;}
       else{
         const l=Math.sqrt(vx*vx+vy*vy+vz*vz)||1,fx=vx/l,fy=vy/l,fz=vz/l;let rl=Math.sqrt(fx*fx+fz*fz),rx,rz;
         if(rl<1e-4){rx=1;rz=0;}else{rx=fz/rl;rz=-fx/rl;}

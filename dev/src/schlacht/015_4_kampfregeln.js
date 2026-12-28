@@ -294,7 +294,7 @@ const gA=new Uint8Array(GN*2);   // 0 frei · 1 fliegt · 2 steckt im Boden (Spe
 const gO=new Float32Array(GN*6),gV=new Float32Array(GN*6),gT=new Float32Array(GN*2),gL=new Float32Array(GN*2);
 const gTX=new Float32Array(GN*2),gTZ=new Float32Array(GN*2),gSX=new Float32Array(GN*2),gSZ=new Float32Array(GN*2);
 const gS=new Uint8Array(GN*2),gUq=new Uint8Array(GN*2),gUz=new Uint8Array(GN*2);
-const gHead=[0,0],gSk=new Float32Array(GN*2).fill(1);   // gSk: Größe je Geschoss (Pfeil = verkleinerter Speer)
+const gHead=[0,0],gSk=new Float32Array(GN*2).fill(1),gNa=new Uint8Array(GN*2);   // gNa: brennender Tontopf (Naphtha)   // gSk: Größe je Geschoss (Pfeil = verkleinerter Speer)
 /* ---- Freie Sicht (28.12.): Musketen, Kanonen und Ballisten schießen flach. Hügel, Häuser, Mauern und die eigene Reihe versperren ihnen den Schuss; Bögen, Schleudern, Wurfspeere, Onager und Bliden schießen im Bogen darüber.
    Ein Strahl je Einheit und Ziel, höchstens alle 0,5 s, Mitte zu Mitte. Rückgabe: '' = frei, sonst der Grund. ---- */
 const BLIND=4.5;
@@ -374,7 +374,7 @@ function artSchuss(u,i,in_){   // Gerät und Helfer wissen vorher, wann der Schu
 function abwurf(i){   // Geschoss startet: ballistische Bahn, Streuung wächst mit der Entfernung
   const u=U[sUnit[i]],F=u.def.fern||(u.salveT>0?salveF(u):null);if(!F||sAmmo[i]<=0)return;
   sAmmo[i]--;
-  const k=F.typ==='stein'||F.typ==='brocken'?1:0,q=k*GN+gHead[k];gHead[k]=(gHead[k]+1)%GN;gSk[q]=F.typ==='brocken'?u.art&&u.art.geraet==='blide'?4.2:2.6:F.typ==='pfeil'?.55:F.typ==='bolzen'?1.6:F.typ==='kugel'?.001:F.typ==='kanone'?.12:1;
+  const k=F.typ==='stein'||F.typ==='brocken'?1:0,q=k*GN+gHead[k];gHead[k]=(gHead[k]+1)%GN;gNa[q]=F.naft?1:0;gSk[q]=F.naft?1.15:F.typ==='brocken'?u.art&&u.art.geraet==='blide'?4.2:2.6:F.typ==='pfeil'?.55:F.typ==='bolzen'?1.6:F.typ==='kugel'?.001:F.typ==='kanone'?.12:1;
   if(gA[q]===1)G.fliegend--;
   const aq=u.art&&u.art.geraet&&u.gun&&u.gun[(sSlot[i]/u.art.crew)|0],am=aq&&ARTG.mund(u.art.geraet),fx=Math.sin(aq?u.f:sR[i]),fz=Math.cos(aq?u.f:sR[i]),ox=aq?aq.x+fx*am[0]:sX[i]+fx*.35,oz=aq?aq.z+fz*am[0]:sZ[i]+fz*.35,oy=aq?H(aq.x,aq.z)+am[1]:H(sX[i],sZ[i])+(WA?sWY[i]:0)+1.65+(sRt[i]?.75:0);
   const d=Math.hypot(sAX[i]-ox,sAZ[i]-oz),blei=F.typ==='kugel'||F.typ==='kanone',T=Math.max(blei?.08:.35,d/F.v);if(blei){pulver(ox,oy,oz,fx,fz,F.typ==='kanone');if(FEU&&F.typ==='kugel')FEU.zuend(ox+fx*3,oz+fz*3,.0006);}   // glimmende Pfropfen
@@ -403,7 +403,7 @@ function durchTreffer(j,nx,nz,u0,F){   // zweiter Mann in der Schusslinie hinter
 const gFT=[];   // Geschosse der Mauertürme bringen ihre eigene Art mit
 function turmSchuss(t,F,u0,v){   // Turm bei t.x schießt auf Einheit v; Zurechnung an die Verteidiger u0
   let j=-1;for(let k=0;k<6;k++){const id=v.occ[(Math.random()*v.np)|0];if(id>=0&&sSt[id]<=S_FLIEH){j=id;break;}}if(j<0)return;
-  const k=F.typ==='brocken'?1:0,q=k*GN+gHead[k];gHead[k]=(gHead[k]+1)%GN;if(gA[q]===1)G.fliegend--;gFT[q]=F;gSk[q]=F.typ==='brocken'?2.6:F.typ==='pfeil'?.55:F.typ==='bolzen'?1.6:.12;
+  const k=F.typ==='brocken'?1:0,q=k*GN+gHead[k];gHead[k]=(gHead[k]+1)%GN;if(gA[q]===1)G.fliegend--;gFT[q]=F;gNa[q]=0;gSk[q]=F.typ==='brocken'?2.6:F.typ==='pfeil'?.55:F.typ==='bolzen'?1.6:.12;
   const ox=RI?qx(t.q,t.d||-2.6,-RI.seg/2):t.x+(Math.random()-.5)*2.4,oz=RI?qz(t.q,t.d||-2.6,-RI.seg/2):wandZ(t.d||-2.6),oy=H(t.x,RI?t.q.z:wandZ(0))+(t.h!=null?t.h:WA.h)+(t.h!=null?1.5:t.d?1.5:WA.nz?.6:4.6),d=Math.hypot(sX[j]-ox,sZ[j]-oz),T=Math.max(F.typ==='kanone'?.08:.35,d/F.v),r=(STREU0+STREU1*d)*(F.streu||1)*Math.sqrt(Math.random()),a=Math.random()*TAU,tx=sX[j]+sVX[j]*T+Math.cos(a)*r,tz=sZ[j]+sVZ[j]*T+Math.sin(a)*r,ty=H(tx,tz)+.9,o3=q*3;
   gO[o3]=ox;gO[o3+1]=oy;gO[o3+2]=oz;gV[o3]=(tx-ox)/T;gV[o3+1]=(ty-oy)/T+.5*GRAV*T;gV[o3+2]=(tz-oz)/T;gT[q]=0;gL[q]=T;gA[q]=1;gTX[q]=tx;gTZ[q]=tz;gSX[q]=ox;gSZ[q]=oz;gS[q]=WA.seite;gUq[q]=u0.i;gUz[q]=v.i;v.beschuss=Math.max(v.beschuss||0,T+.8);G.gesamt++;G.fliegend++;
   if(F.typ==='kanone')pulver(ox,oy,oz,0,-WA.s,true);ereignis(F.typ==='pfeil'?'pfeil':F.typ==='kanone'?'kanone':'katapult',ox,oz);
@@ -453,12 +453,13 @@ function abprall(q,F,n,wd){
   if(Math.abs(tx)>FELD_X||Math.abs(tz)>FELD_Z||H(x+nx*w*.5,z+nz*w*.5)>y+1.5||H(tx,tz)>y+2||WA&&(wandTrennt(x,z,tx,tz)||RI&&RI.haus(tx,tz,0)>.2)||FLU&&Math.abs(tz-flussZ(tx))<FLHW)return;
   if(!ROLL[st]){const K=ECHT_FERN.kanone;ROLL[st]=Object.assign({},K,{roll:st+1,schaden:K.schaden*(st?.4:.65),moral:K.moral*(st?.3:.6)});}
   const p=gHead[1];gHead[1]=(p+1)%GN;const m=GN+p;if(gA[m]===1)G.fliegend--;const T=w/Math.max(30,l*(st?.35:.5)),m3=m*3;
-  gFT[m]=ROLL[st];gSk[m]=.12;gO[m3]=x;gO[m3+1]=y;gO[m3+2]=z;gV[m3]=(tx-x)/T;gV[m3+1]=(H(tx,tz)+.3-y)/T+.5*GRAV*T;gV[m3+2]=(tz-z)/T;
+  gFT[m]=ROLL[st];gNa[m]=0;gSk[m]=.12;gO[m3]=x;gO[m3+1]=y;gO[m3+2]=z;gV[m3]=(tx-x)/T;gV[m3+1]=(H(tx,tz)+.3-y)/T+.5*GRAV*T;gV[m3+2]=(tz-z)/T;
   gT[m]=0;gL[m]=T;gA[m]=1;gTX[m]=tx;gTZ[m]=tz;gSX[m]=gSX[q];gSZ[m]=gSZ[q];gS[m]=gS[q];gUq[m]=gUq[q];gUz[m]=gUz[q];G.fliegend++;G.abprall=(G.abprall||0)+1;
 }
 function geschossAufprall(q){
   const tx=gTX[q],tz=gTZ[q],side=gS[q],k=q>=GN?1:0,u0=U[gUq[q]],F=gFT[q]||u0.def.fern||salveF(u0);
   gA[q]=0;G.fliegend--;gFT[q]=null;
+  if(gNa[q])brandFleck(tx,tz);
   if(WA&&u0.art&&!F.roll&&side!==WA.seite&&(u0.wZ||Math.abs(wandD(tz,tx))<3.5)&&wandD(tz,tx)>-7&&wandD(tz,tx)<9&&(RI||Math.abs(tx)<60)){const a=wandAbschnitt(tx,tz);if(!a.offen){mauerTreffer(tx,tz);if(!a.bas)wandSchaden(a,F.typ==='kanone'?8.5:F.typ==='brocken'?(WA.holz?6.5:4.4):WA.holz?6:3.4);G.treffer++;ereignis('aufprall',tx,tz);return;}}
   const cx=((tx-GX0)/ZELLE)|0,cz=((tz-GZ0)/ZELLE)|0;let best=-1,bq=1;
   for(let gz=Math.max(0,cz-1);gz<=Math.min(GH-1,cz+1);gz++)for(let gx=Math.max(0,cx-1);gx<=Math.min(GW-1,cx+1);gx++)
@@ -509,9 +510,16 @@ function geschossAufprall(q){
   if(sAct[j]===A_SCHLAG)sCool[j]=.3;
   sAct[j]=A_TREFFER;sActT[j]=dur;sFace[j]=-1;sKX[j]=sKZ[j]=0;sVX[j]+=nx*.9;sVZ[j]+=nz*.9;
 }
+function brandFleck(x,z){   // Naphthatopf zerplatzt: kurz Flammen, Funken und schwarzer Rauch aus den vorhandenen Teilchen
+  const g=H(x,z);
+  for(let k=0;k<7;k++)tl(KLEIN,x+(Math.random()-.5)*1.1,g+.2+Math.random()*.6,z+(Math.random()-.5)*1.1,(Math.random()-.5)*.5,.5+Math.random()*.9,(Math.random()-.5)*.5,.35+Math.random()*.7,.55+Math.random()*.65,1,2,g-3);
+  for(let k=0;k<6;k++)tl(KLEIN,x,g+.4,z,(Math.random()-.5)*3,1+Math.random()*2.5,(Math.random()-.5)*3,.4+Math.random()*.6,.07,1,5,g);
+  for(let k=0;k<3;k++)tlWolke(x+(Math.random()-.5),g+.9+Math.random()*.6,z+(Math.random()-.5),(Math.random()-.5)*.5,.6+Math.random()*.6,(Math.random()-.5)*.5,2+Math.random()*1.5,.8+Math.random()*.5,.5,1);
+}
 function geschossSchritt(dt){
   for(let q=0;q<GN*2;q++){
     const a=gA[q];if(!a)continue;
+    if(a===1&&gNa[q]){const t=gT[q],o=q*3,x=gO[o]+gV[o]*t,y=gO[o+1]+gV[o+1]*t-.5*GRAV*t*t,z=gO[o+2]+gV[o+2]*t;tl(KLEIN,x,y+.08,z,0,.5,0,.13,.62,1,2,y-3);if(Math.random()<dt*6)tlWolke(x,y,z,0,.3,0,.9,.28,.4,1);}   // brennende Lunte und Rauchfahne
     if(a===2){gT[q]-=dt;if(gT[q]<=0)gA[q]=0;continue;}
     gT[q]+=dt;if(gT[q]>=gL[q])geschossAufprall(q);
   }

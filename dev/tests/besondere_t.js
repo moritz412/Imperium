@@ -10,10 +10,12 @@ const nur=(process.argv[3]||'').split(',').filter(Boolean),L=E.filter(e=>!nur.le
 (async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1194,height:834}});p.setDefaultTimeout(400000);const err=[];p.on('pageerror',e=>err.push(e.message));await p.route(/fonts\.g/,r=>r.abort());
 if(TEIL==='wurf'){
  await p.goto(`http://localhost:${PORT}/dev/proto/schlacht_spiel.html?g=hoch&klima=gemaessigt&gel=plain&saat=5`);await p.waitForFunction(()=>window.SCHLACHT&&SCHLACHT.phase==='aufstellung');await p.waitForTimeout(2000);
- const u=await p.evaluate(async()=>{const S=SCHLACHT,o={volk:'probe',kultur:'arabisch',epoche:1,mann:48};await S.gefecht({id:'wurf',n:'Wurf',seiten:['A','B'],text:'',umgebung:'keine',einheiten:[Object.assign({s:0,variante:'naffat',rolle:'missile',x:0,z:0},o),Object.assign({s:1,x:0,z:38},o,{rolle:'sword'})]});return S.units.map(u=>({p:u.def.pakId,fern:u.def.fern,schild:u.def.schild}));});
- ok('naffat: Figur und Wurfclip',u[0].p==='M3_naphtha'&&u[0].fern.clip==='speerwurf',u[0]);await p.evaluate(()=>{const S=SCHLACHT;S.start();});
- for(let i=0;i<5;i++){const q=await p.evaluate(i=>{const S=SCHLACHT;S.rechne(i?7:50,1/20);const u=S.units[0];return{x:u.cx,z:u.cz,f:u.f};},i);
-  await p.evaluate(q=>SCHLACHT.kamera(q.f+1.35,.14,9,q.x,q.z),q);await p.waitForTimeout(1800);await p.screenshot({path:`/tmp/bild_wurf_${i}.png`,timeout:300000});}
+ const u=await p.evaluate(async()=>{const S=SCHLACHT,o={volk:'probe',kultur:'arabisch',epoche:1,mann:48};await S.gefecht({id:'wurf',n:'Wurf',seiten:['A','B'],text:'',umgebung:'keine',einheiten:[Object.assign({s:0,variante:'naffat',rolle:'missile',x:0,z:0},o),Object.assign({s:1,x:0,z:36},o,{rolle:'sword'})]});return S.units.map(u=>({p:u.def.pakId,fern:u.def.fern}));});
+ ok('naffat: Figur, Wurfclip, Tontopf als Geschoss',u[0].p==='M3_naphtha'&&u[0].fern.clip==='speerwurf'&&u[0].fern.naft===1,u[0]);await p.evaluate(()=>{const S=SCHLACHT;S.kiSeiten(false,false);S.units.forEach(u=>S.haltung(u.i,'halten'));S.start();});
+ /* Kamera zuerst stellen, dann bis mitten in den Flug rechnen und sofort aufnehmen (das Spiel läuft in Echtzeit weiter) */
+ const lauf=async(n,cam,vor,nach)=>{await p.evaluate(([a,e,d,x,z])=>SCHLACHT.kamera(a,e,d,x,z),cam);await p.waitForTimeout(1500);const q=await p.evaluate(([vor,nach])=>{const S=SCHLACHT,G=S.geschosse;for(let i=0;i<900&&G.fliegend<vor;i++)S.rechne(1,1/20);S.rechne(nach,1/20);return{fliegt:G.fliegend,t:S.schlachtZeit};},[vor,nach]);await p.screenshot({path:`/tmp/bild_topf_${n}.png`,timeout:300000});return q;};
+ const q1=await lauf('flug',[1.45,.16,17,0,9],8,9),q2=await lauf('flug2',[1.3,.3,30,0,18],8,14),q3=await lauf('aufschlag',[1.2,.34,17,0,36],10,26),q4=await lauf('fern',[1.2,.75,55,0,18],8,16);
+ ok('Töpfe im Flug aufgenommen',q1.fliegt>0&&q2.fliegt>0,[q1,q2,q3,q4]);
 }else if(TEIL==='spiel'){await p.addInitScript(()=>{try{localStorage.setItem('imperium.gfx',JSON.stringify({q:'leicht'}));}catch(e){}});
  await p.route(/\/imperium\.html$/,r=>r.fulfill({body:fs.readFileSync(path.join(__dirname,'../imperium.html')),contentType:'text/html; charset=utf-8'}));
  /* Schlachtdaten und Figuren aus dev/proto (die Fassung in der Wurzel ist der letzte Stand der Web-App) */
