@@ -1,0 +1,18 @@
+PASS übliche Ordnung: Phalanx, Hopliten, freier Kampf, Römer ohne  ["sar","hoplit","frei","frei","","",""]
+PASS Kelten: Schildwall, Germanen mit Schwert: Keil  ["schildwall","keil"]
+PASS Wechsel dauert einige Sekunden  {"r":true,"a":null,"m":null,"t":2.000000000000007,"e":"schildwall","lauf":true,"abbruch":"schildwall"}
+PASS zweites Tippen während des Wechsels bricht ihn ab  "schildwall"
+PASS Hinweis beim ersten Flankentreffer auf die Phalanx  "Pikenphalanx wird in der Flanke getroffen – dort ist die Phalanx schwach."
+PASS im Nahkampf kein Wechsel, ein laufender Wechsel endet mit dem Kontakt  {"eng":true,"fa":null,"r":false,"faT":0}
+PASS spätere Epoche: Wechsel sofort wie bisher  {"L":["keil"],"r":true,"fa":"keil","fo":""}
+FAIL Pfeile treffen die Phalanx deutlich härter als Schildwall und Schildkröte  [49.2,42.8,15.9]
+PASS i-Fenster: Stark gegen / Schwach gegen  {"t":"Sarissen-Phalanx\nStark gegen Fußvolk und Reiter von vorn\nSchwach gegen Flanke und Rücken, Geschosse, Hang und Wald","h":463,"u":656,"hoehe":834}
+PASS i-Fenster passt auf den Schirm  {"t":"Sarissen-Phalanx\nStark gegen Fußvolk und Reiter von vorn\nSchwach gegen Flanke und Rücken, Geschosse, Hang und Wald","h":463,"u":656,"hoehe":834}
+PASS keine Fehler  []
+ERGEBNIS 10 ok, 1 fehlgeschlagen
+PASS Spiel rom 2 Runden + Fenster  ok T3
+PASS Spiel qin 2 Runden + Fenster  ok T3
+PASS Startwelt Epoche 2 + 1 Runde  ok 939
+PASS Keine Seiten-/Konsolenfehler
+SMOKE 4/4 in 83 s
+ENDE 0 nach 137 s
