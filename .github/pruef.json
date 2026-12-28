@@ -1,0 +1,1 @@
+[{"n": "tA", "c": "node -r ./cloud.js form_t.js; node -r ./cloud.js smoke.js"}]
