@@ -20,10 +20,7 @@ def gesicht(f, m, **kw):
     """zweites Gesicht (Bart, Haarfarbe, Alter) für die Looks m; Grundgesicht gilt für den Rest"""
     t = next(t for t in f.teile if t['n'] == 'haut_kopf' and t['var'] == 255); t['var'] = 255 & ~m; k = dict(ton=f.ton, bart=.5, haarf=BRAUN, alter=.4); k.update(kw); u = dict(t); u.update(mal=lambda p, n: L.haut(p, n, f.G, **k), var=m, d=t['d'] * .92); u.pop('hs', None)
     rg = np.random.default_rng(int(m) * 37 + int(f.form0.integers(1, 9999)))   # eigene Kopfform für diesen Look
-    if f.kopf3:   # anderer Mann aus demselben Fotokopf: eigene Form, Bart, Haar, Alter
-        import gesicht3d as G3; T0 = f.d['J'][G3.s_kopf(f)] - G3.kopf(f.kopf3).J[G3.s_kopf(f)]; alt, neu = f.feld3, G3.feld(f.kopf3, f.ordner, f.kit, int(m), augen=True, rasse=f.rasse); R0 = G3._Rueck(f.kopf3, T0, alt); ex = 1 - np.exp(-(np.linalg.norm(np.c_[np.abs(G3.kopf(f.kopf3).P[:, 0]), G3.kopf(f.kopf3).P[:, 1:]] - G3.kopf(f.kopf3).G[0], axis=1) / .024) ** 4)
-        neu = alt + (neu - alt) * ex[:, None]; R1 = G3._Rueck(f.kopf3, T0, neu - alt); R1.t = R0.t; ko = lambda P: P + R1.feld(P - T0) * np.clip((P[:, 2] - 1.45) / .05, 0, 1)[:, None]
-        u['mal'] = G3.maler(f.kopf3, f, L.HAUT[k['ton']], feld=neu, bart=k['bart'], haarf=k['haarf'], alter=k['alter'], info=(inf_ := {})); inf_['t'] = u; u['ges'] = G3.mimikgewicht(f.kopf3, f, neu); u['h'], u['l'] = (ko(u['h'][0]), u['h'][1]), (ko(u['l'][0]), u['l'][1]); u['d'] = t['d']; f.teile.append(u); return
+    if f.kopf3: import gesicht3d as G3; G3.anderer(f, u, t, k, m); return
     h, lo = (u['h'][0].copy(), u['h'][1]), (u['l'][0].copy(), u['l'][1]); f.gesichtsform(rg, h[0], lo[0], nase=.5); u['h'], u['l'] = h, lo; f.teile.append(u)
 def haare(f, m, farbe, lang=.03, **k):
     with nur(f, m): T.haarschopf(f, farbe, lang, **k)
@@ -84,10 +81,7 @@ def kelten(f, n):
 def gesicht2(f, m, **kw):   # drittes Gesicht
     t = next(t for t in f.teile if t['n'] == 'haut_kopf' and t['var'] & m == m); t['var'] &= ~m; k = dict(ton=f.ton, bart=.5, haarf=BRAUN, alter=.4); k.update(kw); u = dict(t); u.update(mal=lambda p, n: L.haut(p, n, f.G, **k), var=m); u.pop('hs', None)
     rg = np.random.default_rng(int(m) * 37 + int(f.form0.integers(1, 9999)))   # eigene Kopfform für diesen Look
-    if f.kopf3:   # anderer Mann aus demselben Fotokopf: eigene Form, Bart, Haar, Alter
-        import gesicht3d as G3; T0 = f.d['J'][G3.s_kopf(f)] - G3.kopf(f.kopf3).J[G3.s_kopf(f)]; alt, neu = f.feld3, G3.feld(f.kopf3, f.ordner, f.kit, int(m), augen=True, rasse=f.rasse); R0 = G3._Rueck(f.kopf3, T0, alt); ex = 1 - np.exp(-(np.linalg.norm(np.c_[np.abs(G3.kopf(f.kopf3).P[:, 0]), G3.kopf(f.kopf3).P[:, 1:]] - G3.kopf(f.kopf3).G[0], axis=1) / .024) ** 4)
-        neu = alt + (neu - alt) * ex[:, None]; R1 = G3._Rueck(f.kopf3, T0, neu - alt); R1.t = R0.t; ko = lambda P: P + R1.feld(P - T0) * np.clip((P[:, 2] - 1.45) / .05, 0, 1)[:, None]
-        u['mal'] = G3.maler(f.kopf3, f, L.HAUT[k['ton']], feld=neu, bart=k['bart'], haarf=k['haarf'], alter=k['alter'], info=(inf_ := {})); inf_['t'] = u; u['ges'] = G3.mimikgewicht(f.kopf3, f, neu); u['h'], u['l'] = (ko(u['h'][0]), u['h'][1]), (ko(u['l'][0]), u['l'][1]); u['d'] = t['d']; f.teile.append(u); return
+    if f.kopf3: import gesicht3d as G3; G3.anderer(f, u, t, k, m); return
     h, lo = (u['h'][0].copy(), u['h'][1]), (u['l'][0].copy(), u['l'][1]); f.gesichtsform(rg, h[0], lo[0], nase=.5); u['h'], u['l'] = h, lo; f.teile.append(u)
 def nubien(f, n):
     kopf(f, 1); gesicht(f, 2 | 4, bart=.6, haarf=DUNK, alter=.7); haare(f, 2, DUNK, .02, voll=.026, strubbel=1.2); band(f, 2, (.78, .72, .60)); haare(f, 4, DUNK, .0, voll=.008, strubbel=.3)

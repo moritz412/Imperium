@@ -263,7 +263,7 @@ def setze(f, ordner, name, st, marke, saat=1, tief=900):
     """Kopf 'name' mit Stil st als Teile fuer den Look 'marke' an die Figur f haengen"""
     fe = None
     if st.get('vorlage'):
-        fe = gesicht3d._feld(st['vorlage'], ordner, name if name in gesicht3d.SPENDER or name == 'breit' or (name.startswith('f_') and name != 'f_jung') else None, .8); name = 'v3z_' + name; gesicht3d.lege(st['vorlage'], ordner, name, D=fe); tief = max(tief, 2400)
+        fe = gesicht3d._feld(st['vorlage'], ordner, name if name in gesicht3d.SPENDER or name == 'breit' or (name.startswith('f_') and name != 'f_jung') else None, .8 if st['vorlage'] in 'ab' else .4); name = 'v3z_' + name; gesicht3d.lege(st['vorlage'], ordner, name, D=fe); tief = max(tief, 2400)
     k = figur.Figur(ordner, None, None, 'eu', art=f.art, kit=name, kopfn=name)
     rg = np.random.default_rng(saat)
     v3 = st.get('vorlage'); fo = foto.an(f.kit) and not st['frau'] and not v3; k.foto = None
