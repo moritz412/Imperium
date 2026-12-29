@@ -1,0 +1,11 @@
+SPEICHER Aufstellung {"textur":273.3,"ziel":185.6,"puffer":12.6,"js":94,"objekte":913,"phase":"aufstellung","zeichnen":{"aufrufe":1,"dreiecke":1,"geometrien":124,"texturen":69}}
+SPEICHER 30 s {"textur":273.3,"ziel":185.6,"puffer":12.6,"js":95,"objekte":913,"phase":"schlacht","zeichnen":{"aufrufe":1,"dreiecke":1,"geometrien":124,"texturen":69}}
+SPEICHER 60 s {"textur":273.3,"ziel":185.6,"puffer":12.6,"js":96,"objekte":915,"phase":"schlacht","zeichnen":{"aufrufe":1,"dreiecke":1,"geometrien":125,"texturen":69}}
+SPEICHER 90 s {"textur":273.3,"ziel":185.6,"puffer":12.6,"js":96,"objekte":915,"phase":"schlacht","zeichnen":{"aufrufe":1,"dreiecke":1,"geometrien":125,"texturen":69}}
+SPEICHER 120 s {"textur":222.4,"ziel":17,"puffer":13,"js":96,"objekte":931,"phase":"schlacht","zeichnen":{"aufrufe":1,"dreiecke":1,"geometrien":129,"texturen":63}}
+SPEICHER 150 s {"textur":252.2,"ziel":199.6,"puffer":13,"js":96,"objekte":939,"phase":"schlacht","zeichnen":{"aufrufe":1,"dreiecke":1,"geometrien":130,"texturen":66}}
+SPEICHER 180 s {"textur":268.2,"ziel":207.6,"puffer":13,"js":96,"objekte":943,"phase":"schlacht","zeichnen":{"aufrufe":1,"dreiecke":1,"geometrien":130,"texturen":68}}
+SPEICHER 210 s {"textur":268.2,"ziel":207.6,"puffer":13,"js":96,"objekte":943,"phase":"ende","zeichnen":{"aufrufe":1,"dreiecke":1,"geometrien":130,"texturen":68}}
+SPEICHER nach dem Ende {"textur":268.2,"ziel":207.6,"puffer":13,"js":96,"objekte":943,"phase":"ende","zeichnen":{"aufrufe":1,"dreiecke":1,"geometrien":130,"texturen":68}}
+Fehler []
+ENDE 0 nach 71 s
