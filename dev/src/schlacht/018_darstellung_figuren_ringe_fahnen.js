@@ -2,7 +2,7 @@
    Darstellung der Figuren, Ringe, Fahnen
    ==================================================================================================== */
 /* Looks (24.12.): jede Figur trägt mehrere Köpfe, Gesichter und Schilde; welcher Mann welchen hat, steht fest. LOOKS_FUER: Einheiten, die nur bestimmte zeigen */
-let sSat=new Float32Array(0);
+let sSat=new Float32Array(0),sPfK=new Float32Array(0),sPfW=new Float32Array(0);
 const lookVon=(i,K)=>{if(K.mann)return sSlot[i]%3;const h=hash2(i,131);return h<.34?0:h<.58?1%K.looks:h<.80?2%K.looks:3%K.looks;};
 let _li=0,SPREIZT=0;   // 2 = Elefantenführer (Beine gespreizt)
 const sStoss=new Float32Array(N*3).fill(-9);   // Treffer nach Schlagrichtung: Richtung x, z und Zeitpunkt (nur Bild, keine Regel)
@@ -31,7 +31,7 @@ const GEN_TON=[[1,1,1],[1,1,1]];   // Tönung des Feldherrn je Seite (aus den Wa
 function genTonSetzen(){for(let k=0;k<2;k++){const c=FARBE[k];GEN_TON[k]=[1.5,1.2-.25*((c&255)/255),.5+.35*((c&255)/255)];}}   // goldener Stich, Blauanteil der Wappenfarbe schimmert durch
 function baueInstanzen(){
   gefuegeBild();
-  if(sSat.length<NA*3)sSat=new Float32Array(NA*3).fill(99);
+  if(sSat.length<NA*3)sSat=new Float32Array(NA*3).fill(99);if(sPfK.length<NA){sPfK=new Float32Array(NA);sPfW=new Float32Array(NA);}
   const cx=camera.position.x,cz=camera.position.z,cy=camera.position.y;WAGEN.neu();
   for(const k of KIT){k.n.fill(0);k.ns=0;k.nah=0;if(k.tint){for(const m of k.im)m.instanceColor.array.fill(1);k.tint=false;k.tintD=true;}}
   const schat=renderer.shadowMap.enabled?STUFE.figS:0,L0=STUFE.f0*STUFE.f0,L1=STUFE.f1*STUFE.f1;   // Feldherr-Tönung zurücksetzen
@@ -46,8 +46,11 @@ function baueInstanzen(){
     if(rt&&U[sUnit[i]].wagen){WAGEN.zeichne(i,U[sUnit[i]],l,gr,gy,schat&&(schat>1||la===0));}
     else if(rt&&KIT[sMk[i]]){   // Reiter: Pferd am Platz, Reiter darüber (+0,62 m, 0,05 m nach hinten); Elefant: Treiber 2,45 m hoch, 1,05 m vor dem Nullpunkt; gestürzt liegt der Reiter daneben am Boden
       const ue=U[sUnit[i]],v_=sSt[i]<S_STIRBT?Math.sqrt(sVX[i]*sVX[i]+sVZ[i]*sVZ[i]):9,ru=Math.max(0,1-v_/1.4),h1=((i*53)%31)/30-.5,h2=((i*37)%23)/22-.5,
-        rp=sR[i]+(ue.ele?.12:.26)*h1*ru,rr=rp+(ue.ele?0:(.20*h2+.07*Math.sin(spielzeit*(.21+.1*h1)+i*1.7))*ru);   // 27.12.: im Stand steht jedes Tier etwas anders, jeder Reiter sitzt anders gedreht
-      const hx=ue.ele?sX[i]:sX[i]+gOX[i],hz=ue.ele?sZ[i]:sZ[i]+gOZ[i];   // Pferd samt Reiter dort gezeichnet, wo es niemanden durchdringt
+        pk=ue.ele?0:(sPfK[i]+=((sSt[i]<S_STIRBT&&v_<.9&&pfKampf(i,ue)?1:0)-sPfK[i])*.04),   // 29.12.: im Handgemenge dreht und schiebt sich das Tier, der Reiter wendet sich zum Gegner
+        rp=sR[i]+(ue.ele?.12:.26)*h1*ru+pk*(.24*Math.sin(spielzeit*(.55+.2*h2)+i*2.1)+.09*Math.sin(spielzeit*1.4+i));
+      let zum=0;if(pk>.02&&sFoe[i]>=0){const j=sFoe[i];zum=Math.max(-.45,Math.min(.45,wrap(Math.atan2(sX[j]-sX[i],sZ[j]-sZ[i])-rp)*.6));}if(!ue.ele)sPfW[i]+=(zum-sPfW[i])*.06;
+      const rr=rp+(ue.ele?0:(.20*h2+.07*Math.sin(spielzeit*(.21+.1*h1)+i*1.7))*ru*(1-pk*.7)+sPfW[i]);   // 27.12.: im Stand steht jedes Tier etwas anders, jeder Reiter sitzt anders gedreht
+      const vr=pk*(.20*Math.sin(spielzeit*(.8+.25*h1)+i*1.3)),hx=ue.ele?sX[i]:sX[i]+gOX[i]+Math.sin(rp)*vr,hz=ue.ele?sZ[i]:sZ[i]+gOZ[i]+Math.cos(rp)*vr;   // Pferd samt Reiter dort gezeichnet, wo es niemanden durchdringt
       const sn=Math.sin(rp),cs=Math.cos(rp),mh=ue.mh,mf=ue.mf,hs=ue.ele?2:1.1;
       let p=0;if(sSt[i]<S_STIRBT){p=Math.atan2(H(sX[i]+sn*hs,sZ[i]+cs*hs)-H(sX[i]-sn*hs,sZ[i]-cs*hs),hs*2);p=Math.max(-.35,Math.min(.35,p));}
       instSchreiben(KIT[sMk[i]],l,rp,gr,hx,gy,hz,pAn,i*12,p);if(schat&&(schat>1||la===0))instSchreiben(KIT[sMk[i]],-1,rp,gr,hx,gy,hz,pAn,i*12,p);
@@ -57,7 +60,8 @@ function baueInstanzen(){
         if(SB){const c=pAn[w+1];let t=(spielzeit-pAn[w+2])*pAn[w+3]*30;t=pAn[w+8]>.5?((t%c)+c)%c:Math.max(0,Math.min(c-1,t));const f=(pAn[w]+Math.min(c-1,t|0))*3,k=sSat[q+2]===99?1:.45;if(k===1)sSat[q+2]=0;
           sSat[q]+=(SB[f]-sSat[q])*k;sSat[q+1]+=(SB[f+1]-sSat[q+1])*k;sSat[q+2]+=(SB[f+2]-sSat[q+2])*k;vo=sSat[q];ho=sSat[q+1];p=Math.max(-.7,Math.min(.8,p+sSat[q+2]*.8));}
         const mh=ue.mh+ho,mf=ue.mf+vo,cp=Math.cos(p),sp=Math.sin(p),f=gr*(-ue.mh*(SB?Math.sin(p-sSat[q+2]*.8):sp)+mf*cp);px=hx+sn*f;pz=hz+cs*f;py=gy+gr*(mh*(SB?Math.cos(p-sSat[q+2]*.8):cp)+(SB?0:mf*sp));
-        if(!ue.ele){const a=-Math.max(0,Math.min(1,(v_-2.5)/6))*(sCh[i]===1?.24:.17)+.07*h2*ru,pn=p+a,hb=.94*gr;px+=sn*hb*(Math.sin(pn)-Math.sin(p));pz+=cs*hb*(Math.sin(pn)-Math.sin(p));py-=hb*(Math.cos(pn)-Math.cos(p));p=pn;}}   // im schnellen Lauf vorgelehnt, Drehpunkt ist die Hüfte
+        if(!ue.ele){let hieb=0;const sc=sCur[i];if(sc===C.stoss_reiter||sc===C.schlag_reiter){const c=sAn[w+1],t=(spielzeit-sAn[w+2])*sAn[w+3]*30/c;if(t>0&&t<1)hieb=Math.sin(Math.PI*t);}   // der Reiter legt sich in den Hieb
+          const a=-Math.max(0,Math.min(1,(v_-2.5)/6))*(sCh[i]===1?.24:.17)+.07*h2*ru-.24*hieb,pn=p+a,hb=.94*gr;px+=sn*hb*(Math.sin(pn)-Math.sin(p));pz+=cs*hb*(Math.sin(pn)-Math.sin(p));py-=hb*(Math.cos(pn)-Math.cos(p));p=pn;}}   // im schnellen Lauf vorgelehnt, Drehpunkt ist die Hüfte
       SPREIZT=ue.ele&&sSt[i]<S_STIRBT?2:0;instSchreiben(K,l,rr,sGen[i]?gr*1.1:gr,px,py,pz,sAn,i*12,sSt[i]>=S_STIRBT?0:p);if(K.sch&&schat&&(schat>1||la===0))instSchreiben(K,-1,rr,sGen[i]?gr*1.1:gr,px,py,pz,sAn,i*12,sSt[i]>=S_STIRBT?0:p);SPREIZT=0;
     }else{let px=sX[i]+gOX[i],pz=sZ[i]+gOZ[i],p=sSt[i]<S_STIRBT?sNg[i]*(GFAN&&gMo[i]?.4:1):0,py=gy,ro=gRo[i];{const ue=U[sUnit[i]];if(sSt[i]===S_FORM&&!ue.fa&&!ue.art&&ue.feindD>40){const ru=Math.max(0,1-(Math.abs(sVX[i])+Math.abs(sVZ[i]))*2.5)*Math.min(1,(ue.feindD-40)/25);ro+=(hash2(i,37)-.5)*.75*ru*ru;}} /* in Ruhe schaut nicht jeder stur geradeaus */if(sSt[i]>=S_STIRBT)ro+=(hash2(i,53)-.5)*.85*Math.max(0,Math.min(1,(spielzeit-sAn[i*12+2])*1.4));   // 28.12.: Gefallene liegen nicht alle in dieselbe Richtung
       if(WA&&sSt[i]>=S_STIRBT&&(sFall[i]||sWY[i]>WA.h*.8)){const t=Math.min(1,(spielzeit-sAn[i*12+2])*1.7);if(sFall[i])py+=sFall[i]*(1-t*t);if(!BU){   // 28.12., nur Bild: wer von der Leiter fällt, landet vor der Mauer (nicht in ihr); wer auf dem Wehrgang stirbt, liegt längs darauf statt über die Kante

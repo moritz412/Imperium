@@ -163,26 +163,39 @@ function ansturmKontakt(i){   // erster lebender Gegner in 2 m vor dem Reiter ->
     }
 }
 function pferdClip(i,sp,u){   // Pferd: Gangart nach tatsächlicher Geschwindigkeit, Abspielrate = Tempo / Schritttempo des Clips
-  if(pT[i]>0)return;
+  if(pT[i]>0){if(pfNur[i]&&sp>.6&&!u.ele)pT[i]=0;else return;}   // aus der Regung sofort in den Gang, sonst rutscht das Tier
   const cl=KIT[sMk[i]].pcl;let ci;
   if(u.ele){   // Elefant: Stehen, Gehen, Ansturm (Tempo je Clip aus dem Paket, vom Stützfuß gemessen); Panik hat eigenen Clip
     if(sPanK[i]){setClipP(i,P_PANIK,Math.max(.5,Math.min(1.7,sp/((cl[P_PANIK].speed||4.5)*GROSS(i)))));return;}
     if(sp<(pCur[i]===P_ST?.3:.12))ci=P_ST;else if(sp<(pCur[i]===P_ANST?1.8:2.1))ci=P_SCHR;else ci=P_ANST;
     if(ci===P_ST&&tierRegung(i,u))return;setClipP(i,ci,ci===P_ST?1:Math.max(.4,Math.min(1.8,sp/((cl[ci].speed||(ci===P_SCHR?1.8:5.5))*GROSS(i)))));return;
   }
-  if(sp<(pCur[i]===P_ST?.3:.12))ci=P_ST;
+  if(sp<(PF_STAND.has(pCur[i])?.3:.12))ci=P_ST;
   else if(sp<(pCur[i]===P_SCHR?2.2:1.9))ci=P_SCHR;   // Grenzen so, dass jeder Gang in seinem natürlichen Takt bleibt
   else if(sp<(pCur[i]===P_TRAB?4.8:4.4))ci=P_TRAB;
   else ci=(sCh[i]===1||sRush[i]>0||(u.atkT>=0&&u.run&&sp>6))?P_ANST:P_GAL;
-  if(ci===P_ST&&tierRegung(i,u))return;
+  if(ci===P_ST){pferdSteht(i,u);return;}
   if((i*31)%7<3)ci=ci===P_GAL?P_GAL2:ci===P_ANST?P_ANST2:ci;   // knapp die Hälfte galoppiert auf der anderen Hand
-  setClipP(i,ci,ci===P_ST?1:Math.max(.4,Math.min(1.75,sp/((cl[ci].speed||4)*GROSS(i)))));
+  setClipP(i,ci,Math.max(.4,Math.min(1.75,sp/((cl[ci].speed||4)*GROSS(i)))));
 }
 const TIER_RUHE=[P_SCHARR,P_WERF,P_UMS,P_SENK,P_WERF,P_UMS],TIER_ENG=[P_TANZ,P_WERF,P_SCHARR,P_TANZ];
 function tierRegung(i,u){   // Tier im Stand: ab und zu scharren, Kopf werfen, umsehen, Hals senken; nah am Feind tänzelt es. Reines Bild
   if(pCur[i]!==P_ST||Math.random()>(u.state==='kampf'?.0044:.0055))return false;
   const L=u.state==='kampf'||sFoe[i]>=0?TIER_ENG:TIER_RUHE,ci=L[Math.random()*L.length|0],c=KIT[sMk[i]].pcl[ci];if(c.loop&&ci!==P_TANZ)return false;
   const sp=.88+Math.random()*.24,d=setClipP(i,ci,sp,true);pT[i]=(ci===P_TANZ?1.6+Math.random()*2.4:d)-.05;return true;
+}
+/* Pferde nehmen teil (29.12.): im Handgemenge nie still (auf der Stelle stampfen, zurückweichen, drängen, Kopf hochwerfen, selten austreten oder steigen), im Stand davor
+   ruhen, scharren, schnauben. Reines Bild: eigener fester Zufall je Tier, Treffer und Ausgang bleiben */
+const PF_STAND=new Set([P_ST,P_TANZ,P_KAMPF,P_KAMPF2,P_ZUR,P_DRAENG,P_HOCH,P_RUH,P_SCHN,P_SCHARR,P_WERF,P_UMS,P_SENK,P_AUS,P_STEIG,P_STEIG2]);
+const PF_HAND=[[P_KAMPF,.30],[P_KAMPF2,.52],[P_TANZ,.66],[P_ZUR,.76],[P_DRAENG,.86],[P_HOCH,.95],[P_AUS,.98],[P_STEIG,1]],PF_RUHE=[P_SCHARR,P_WERF,P_UMS,P_SENK,P_SCHN,P_SCHN,P_UMS,P_SCHARR];
+const pfKampf=(i,u)=>phase==='schlacht'&&(u.state==='kampf'||sFoe[i]>=0);
+const pfWurf=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x);};
+function pferdSteht(i,u){
+  const kampf=pfKampf(i,u),gang=.86+((i*17)%13)/48;
+  if(kampf){const k=++pfZahl[i],w=pfWurf(i,k),ci=PF_HAND.find(e=>w<e[1])[0],c=KIT[sMk[i]].pcl[ci],v=gang*(.92+pfWurf(i,k+.5)*.2),d=setClipP(i,ci,v,true);
+    pT[i]=c.loop?1.1+pfWurf(i,k+.25)*1.9:d-.05;pfNur[i]=1;return;}
+  if(Math.random()<.006){const ci=PF_RUHE[(pfWurf(i,++pfZahl[i])*PF_RUHE.length)|0];pT[i]=setClipP(i,ci,gang,true)-.05;pfNur[i]=1;return;}
+  setClipP(i,(i*7)%5<2?P_RUH:P_ST,gang);
 }
 const umblick=i=>.5*Math.sin(spielzeit*(.22+(i%7)*.05)+i*2.4);
 function wankt(u,i){   // Moral 25-35: hinten wenden sich erst einzelne, dann mehr

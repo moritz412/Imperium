@@ -30,9 +30,9 @@ const RIT={ruhe_ab:'reiten',stehen:'reiten',gehen:'reiten',laufen:'reiten',flieh
   parade:'reiten',abwehr_schild:'reiten',ausweichen:'reiten',jubeln:'reiten',treffer:'treffer_reiter',schlag_a:'stoss_reiter',schlag_a_b:'stoss_reiter',schlag_b:'schlag_reiter',schlag_b_b:'schlag_reiter',
   schlag_c:'schlag_reiter',stoss_speer:'stoss_reiter',schild_stoss:'schlag_reiter',speerwurf:'wurf_reiter',schleuder:'wurf_reiter',bogen:'bogen_reiter',ueberkopf:'schlag_reiter',niederstoss:'schlag_reiter',tiefstich:'stoss_reiter',draengen:'reiten',bruell:'reiten',stolpern:'treffer_reiter',nachsetzen:'reiten',reiten_umsehen:'reiten_umsehen',hinken:'reiten',umsehen:'reiten',helm:'reiten'};
 /* Pferd (Paket P_pferd): eigene Clipliste, unabhängig von CN */
-const PFN=['stehen','schritt','trab','galopp','ansturm','steigen','treffer','sterben','panik','trompeten','scharren','kopfwerfen','umsehen','senken','taenzeln','ausschlagen','treffer2','sterben2','galopp2','ansturm2','steigen2'];
+const PFN=['stehen','schritt','trab','galopp','ansturm','steigen','treffer','sterben','panik','trompeten','scharren','kopfwerfen','umsehen','senken','taenzeln','ausschlagen','treffer2','sterben2','galopp2','ansturm2','steigen2','kampf','kampf2','zurueck','draengen','hochwerfen','ruhen','schnauben'];
 const EFN=['stehen','gehen','gehen','ansturm','ansturm','stampfen','treffer','sterben','panik','trompeten','staub','ohren','umsehen','schaukeln','schaukeln','kopfstoss','treffer2','sterben2','ansturm','ansturm','stampfen'];   // Elefant: gleiche Plätze wie beim Pferd (Steigen = Stampfen)
-const P_ST=0,P_SCHR=1,P_TRAB=2,P_GAL=3,P_ANST=4,P_STEIG=5,P_TREFF=6,P_STERB=7,P_PANIK=8,P_TRUMP=9,P_SCHARR=10,P_WERF=11,P_UMS=12,P_SENK=13,P_TANZ=14,P_AUS=15,P_TREFF2=16,P_STERB2=17,P_GAL2=18,P_ANST2=19,P_STEIG2=20;
+const P_ST=0,P_SCHR=1,P_TRAB=2,P_GAL=3,P_ANST=4,P_STEIG=5,P_TREFF=6,P_STERB=7,P_PANIK=8,P_TRUMP=9,P_SCHARR=10,P_WERF=11,P_UMS=12,P_SENK=13,P_TANZ=14,P_AUS=15,P_TREFF2=16,P_STERB2=17,P_GAL2=18,P_ANST2=19,P_STEIG2=20,P_KAMPF=21,P_KAMPF2=22,P_ZUR=23,P_DRAENG=24,P_HOCH=25,P_RUH=26,P_SCHN=27;
 const C={};CN.forEach((n,i)=>C[n]=i);
 const S_FORM=0,S_KAMPF=1,S_FLIEH=2,S_STIRBT=3,S_TOT=4,S_WEG=5;
 const A_NIX=0,A_SCHLAG=1,A_REAKT=2,A_TREFFER=3,A_WURF=4;
@@ -52,6 +52,7 @@ const sAn=new Float32Array(N*12);   // je Soldat: [row,len,start,spd, rowAlt,len
 /* Reiterei: Pferd und Reiter teilen sich einen Platz (Ort, Richtung, Tempo); das Pferd hat eigenen Clipzustand pAn (wie sAn) */
 const sRt=new Uint8Array(N),sCh=new Uint8Array(N),sSd=new Int8Array(N);          // Reiter? · Ansturm 0 nein / 1 bereit / 2 vollzogen · Seite, auf die der Reiter fällt
 const sCT=new Int16Array(N).fill(-1),sChT=new Float32Array(N),sRush=new Float32Array(N),sImp=new Float32Array(N),sRad=new Float32Array(N).fill(.375),pT=new Float32Array(N);   // Eindringzeit · Aufprallgeschwindigkeit · Kollisionsradius · Sonderclip des Pferdes läuft noch
+const pfNur=new Uint8Array(N),pfZahl=new Uint16Array(N);   // Regung im Stand (nur Bild, weicht sofort dem Gang) · wie viele es schon waren (fester Zufall je Tier, ändert den Spielzufall nicht)
 const sWA=new Float32Array(N*4);   // Streitwagen: Achse x, z, Raddrehung, bereit
 const pAn=new Float32Array(N*12),pCur=new Int8Array(N).fill(-1);
 /* Elefanten: Reittier-Kit je Soldat · Panik (0 nein, 1 läuft, 2 läuft vom Feld) mit Dauer und Richtung · Trompeten (Warten/Dauer) · Trampel-Takt · Fernkampf-Wunden */
@@ -259,7 +260,7 @@ function setClipP(id,ci,sp,force){   // wie setClip, für das Pferd
   A[o+10]=spielzeit;pCur[id]=ci;
   return dur;
 }
-function pferdZuck(j,ci,dur){if(ci===P_STEIG&&(j*17)%5<2)ci=P_STEIG2;pT[j]=dur;setClipP(j,ci,1,true);}   // Sonderclip des Pferdes (Treffer, Steigen)
+function pferdZuck(j,ci,dur){pfNur[j]=0;if(ci===P_STEIG&&(j*17)%5<2)ci=P_STEIG2;pT[j]=dur;setClipP(j,ci,1,true);}   // Sonderclip des Pferdes (Treffer, Steigen)
 /* ---- Kriegselefanten (30.10.): je Figur Tier + Treiber. Stampfen statt Hieb, Trampelkegel beim Ansturm, Furcht, Panik einzelner Tiere ---- */
 function elefStampf(i,f){   // Nahkampf: Vorhand hoch, niederstampfen (Wirkung bei 62 % des Clips); der Treiber sitzt
   const dur=setClipP(i,Math.random()<.4?P_AUS:P_STEIG,.95+Math.random()*.1,true);pT[i]=dur+.05;
