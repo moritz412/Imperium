@@ -1,0 +1,15 @@
+MESS fuss [{"an":26.999999999998998,"rest":40,"weg":false},{"an":25.999999999999055,"rest":40,"weg":false},{"an":25.999999999999055,"rest":40,"weg":false},{"an":26.749999999999012,"rest":40,"weg":false},{"an":25.74999999999907,"rest":40,"weg":false}]
+MESS reiter [{"an":21.499999999999844,"rest":20,"weg":false},{"an":18.500000000000014,"rest":20,"weg":false},{"an":20.249999999999915,"rest":20,"weg":false},{"an":22.2499999999998,"rest":20,"weg":false},{"an":19.499999999999957,"rest":20,"weg":false}]
+MESS vorbei [{"an":22.25000000000018,"gef":false},{"an":22.25000000000018,"gef":false},{"an":22.25000000000018,"gef":false},{"an":22.25000000000018,"gef":false},{"an":22.25000000000018,"gef":false}]
+MESS sch0 [{"dauer":21.5,"sieger":"A","a":38,"b":32},{"dauer":16.5,"sieger":"A","a":36,"b":32},{"dauer":15.5,"sieger":"A","a":38,"b":31},{"dauer":20,"sieger":"A","a":39,"b":32},{"dauer":20.5,"sieger":"A","a":37,"b":32}]
+MESS sch3 [{"dauer":38.5,"sieger":"A","a":40,"b":33},{"dauer":38,"sieger":"A","a":40,"b":33},{"dauer":38.5,"sieger":"A","a":39,"b":33},{"dauer":38.5,"sieger":"A","a":40,"b":33},{"dauer":38,"sieger":"A","a":40,"b":33}]
+MESS druck0 [{"dauer":156.5,"sieger":"B","a":38,"b":40},{"dauer":196,"sieger":"B","a":39,"b":39},{"dauer":160,"sieger":"A","a":38,"b":38},{"dauer":124.5,"sieger":"B","a":38,"b":39},{"dauer":126.5,"sieger":"B","a":37,"b":39}]
+MESS druck3 [{"dauer":278,"sieger":"B","a":35,"b":37},{"dauer":242.5,"sieger":"B","a":36,"b":38},{"dauer":255.5,"sieger":"B","a":35,"b":36},{"dauer":271,"sieger":"A","a":36,"b":37},{"dauer":276.5,"sieger":"A","a":39,"b":36}]
+PASS Fußvolk wechselt auf Befehl den Gegner 25.999999999999055
+PASS Reiter wechseln auf Befehl den Gegner 20.249999999999915
+PASS Reiter werden im Vorbeireiten nicht gefangen 
+PASS Schützen (Antike) halten Speeren nicht lange stand 20
+FAIL Schützen (Frühe Neuzeit) halten Speeren nicht lange stand 38.5
+MITTEL Druck Antike 156.5 s, Frühe Neuzeit 271 s
+FAIL 1
+ENDE 1 nach 67 s
