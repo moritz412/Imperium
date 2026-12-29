@@ -920,3 +920,12 @@ Tests: kz_t 6/6, smoke, welt_t 7/7, wesen_t 21/21, leiste_t 13/13, tisch_t 12/12
 - Atlas-Kacheln 6/7 mit feineren Halmen, dunkler Fuß, Farbvielfalt je Klima; auf „hoch“ 16000 Büschel in der Nähe (vorher weniger, kostet also mehr Zeichenarbeit).
 - Die Trittkarte gilt jetzt auf allen Feldern: Wo gekämpft und gelaufen wird, liegt das Gras nieder.
 - Tests: smoke 4/4, integ 24/24, sturm und ui2 ohne FAIL; Bilder je Klima mit `gras_bild.js`. Bildrate nicht gemessen. Echtes iPad nicht getestet.
+
+## v494 (29.12.): Gesichter vom PC, Werkstoffe, Korn, Schnee
+- 23 erfundene Menschen (FLUX auf Moritz' PC, `_neu/54b_gesichter`): `figur2/kopf3d/foto_kopf.py` passt das Kopfnetz an ein Bild von vorn an (Aufruf `vorlagen.sh`), `gesicht3d.py` rechnet das Licht des Bildes heraus (Kugelfunktion über die Netzrichtung), Tabelle `VOLK`/`mensch()` ordnet je Volk zu, `anderer()` gibt jedem Look einen eigenen Menschen. Alle Truppen und Einwohner neu gebacken.
+- `waffenfest.py` (nach bau.py und unterkleid.py aufrufen): Muskete, Bogen und Pfeil hatten in den vereinfachten Stufen Gewichte der Hand; beim Gehen wurde die Muskete zum schwarzen Dreieck (Screenshot Moritz).
+- `werkstoff.py`: Stoff, Leinen, Leder, Metall aus Scans von ambientCG (CC0), im Figuren-Shader `webe`/`werk`. Stahl war tiefblau, jetzt grau.
+- Ungültige Bildpunkte (NaN) machten über den Lichtschein ein ganzes Bild schwarz (einmal im Prüflauf gesehen): in Figuren-Shader und Nachbild abgefangen. Die Ursache selbst ist nicht gefunden.
+- Kornfeld: Wand am Rand entfernt, der Bestand läuft ausgefranst auf den Boden aus. Schnee neutral statt blau. Freie Schlacht: gewähltes Wetter ohne Schnee setzt auch das Winterklima zurück.
+- Speicher (`verlauf_speicher.js`): beim Vorspulen bis zum Ende kein Wachstum; Stufe hoch rund 270 MB Texturen und 200 MB Bildpuffer (rechnerisch, 1148×802 bei Dichte 2). Am Tablet Dichte jetzt höchstens 1,75 (hoch) bzw. 1,5 (mittel).
+- Tests: smoke 4/4, integ 24/24, sturm 7/7, ui2 20/20, stadtbesuch 34/34; figurheil 5/5 und kinomoment 20/20 auf dem Stand vor der Stahlfarbe. Echtes iPad nicht getestet.

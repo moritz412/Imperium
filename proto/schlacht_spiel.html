@@ -1408,7 +1408,7 @@ function licht(tz,ton,fuell){ton=ton||[1,1,1];const SH=Array.from({length:9},()=
   if(!ab('fuell')){const d=new THREE.Vector3(-SD.x,.18,-SD.z).normalize(),f=new THREE.Color(0xffc089),st=sun.intensity*.17*(fuell==null?1:fuell);add(d.x,d.y,d.z,[f.r,f.g,f.b],st);}
   const k=1/Math.max(.05,PROBE.intensity);PROBE.sh.coefficients.forEach((c,i)=>{c.x+=SH[i][0]*k;c.y+=SH[i][1]*k;c.z+=SH[i][2]*k;});}
 /* 29.12.: Himmelsaufnahme (Licht und Kuppel) auch auf freiem Feld, bei Burgen und in allen Epochen, je Klima getönt; nur bei klarem Himmel. Die Stadt (spaeter) hat sie schon. */
-const KTOEN={schnee:[.92,.97,1.08],wueste:[1.08,1.0,.90],steppe:[1.04,1.0,.95],gemaessigt:[.97,1.0,1.03],wald:[.96,1.0,1.0]};
+const KTOEN={schnee:[.985,.995,1.015],wueste:[1.08,1.0,.90],steppe:[1.04,1.0,.95],gemaessigt:[.97,1.0,1.03],wald:[.96,1.0,1.0]};
 function himmelUeberall(){
   if(nach||HANDY||NACHT||DECK>=.5||!PROBE||!renderer.capabilities.isWebGL2||!bildAn('himmel'))return Promise.resolve();nach=true;
   return Promise.all([bild(HIMMEL[TAGZ]),bild(HIM_[TAGZ])]).then(([a,k])=>{if(abbauT)return;HIM=HIM||[];KUP=KUP||[];HIM[TAGZ]=a;KUP[TAGZ]=k;licht(TAGZ,KTOEN[GKL]||[1,1,1],.5);himmelBild(TAGZ);}).catch(e=>{console.warn('Himmel nicht geladen',e);});}
@@ -1583,7 +1583,7 @@ const SPREIZ=`if(mod(aLoop.y,8.0)>1.5){float bw=0.0;for(int i=0;i<4;i++){float b
 if(uLooks>0.5&&aLoop.x>2.0){float hw=0.0;for(int i=0;i<4;i++){if(aBone[i]<0.5)hw+=aWeight[i];}   // 29.12. Einwohner unterwegs: der Rock schwingt verzögert nach (nur Stoff hängt am Becken)
 float rk=smoothstep(0.0,0.5,hw)*smoothstep(1.0,0.45,position.y),ph=6.2832*fract(max(uTime-aAnim.z,0.0)*aAnim.w*30.0/aAnim.y)*2.0;transformed.z+=rk*.045*sin(ph-1.4);transformed.x+=rk*.022*sin(ph*.5-1.0);}
 if(aLoop.w>0.5){float sx=mod(aLoop.w,256.0)/200.0-0.635,sz=floor(aLoop.w/256.0)/200.0-0.635,hh=max(transformed.y-0.45,0.0);transformed.x+=sx*hh;transformed.z+=sz*hh;transformed.y-=length(vec2(sx,sz))*0.15*clamp(transformed.y,0.0,1.0);}`;   // Treffer (aLoop.w): Oberkörper gibt nach, die Unterschenkel bleiben stehen
-let BLOCK=0;const GEW={value:null};   // Zeilen je Haltungsblock (b2_zivil); Webstruktur fuer Stoff in der Naehe (pc/figur2/gewebe.py, Vorlage KI-erzeugt mit Gemini)
+let BLOCK=0;const GEW={value:null},WERK={value:null};   // Zeilen je Haltungsblock (b2_zivil); Webstruktur fuer Stoff in der Naehe (pc/figur2/gewebe.py, Vorlage KI-erzeugt mit Gemini)
 function bewegung(d,b64){if(d.block)BLOCK=d.block;   // b2_*.json -> Animations-Textur (4 Spalten je Knochen, three-Achsen) wie bisher
   const nb=d.bones.length,Q=new Int16Array(b64(d.q)),H=new Float32Array(b64(d.hip)),FR=d.frei?new Float32Array(b64(d.frei)):null,nf=FR?d.bones.filter(b=>b.p===-2).length:0,F=new Float32Array(d.h*nb*16),R=new Float32Array(nb*9),X=new Float32Array(nb*3),J=d.j;
   for(let f=0;f<d.h;f++)for(let i=0;i<nb;i++){
@@ -1643,8 +1643,13 @@ if(leder>0.0){float a=nz1(vRu*165.0),b=nz1(vRu*vec3(40.0,75.0,40.0)+a*.8),falz=1
 /* 28.12.: Webstruktur in Ruhelage (dreiseitig), Faeden ca. 2 mm; blendet ueber die Mipmaps von selbst aus */
 const WEB_GLSL=`void webe(float k,vec3 tn,inout vec3 bc){vec3 dx=dFdx(vRu),dy=dFdy(vRu);float px=max(length(dx),length(dy));k*=uGewAn*(1.0-smoothstep(.0028,.0075,px));if(k<=0.001)return;
 vec3 nr=abs(cross(dx,dy));vec2 q,qx,qy;if(nr.z>=nr.x&&nr.z>=nr.y){q=vRu.xy;qx=dx.xy;qy=dy.xy;}else if(nr.x>=nr.y){q=vRu.zy;qx=dx.zy;qy=dy.zy;}else{q=vRu.xz;qx=dx.xz;qy=dy.xz;}
-vec3 w=texture2D(tG,q*2.6).rgb;float grob=texture2D(tG,q*.71+.37).b;bc*=1.0+k*((w.b-.5)*.34+(grob-.5)*.16);
-vec2 g=(vec2(.5)-w.rg)*k*.55;gRx+=dot(g,qx);gRy+=dot(g,qy);gRel=max(gRel,.12*k);}`;
+vec3 w=texture2D(tG,q*3.1).rgb;float lein=step(.55,fract(vGr*7.77+.13)),lb=texture2D(tW,q*1.55+.37).b;bc*=1.0+k*((w.b-.5)*.46+(lb-.5)*mix(.22,.62,lein));
+vec2 g=(vec2(.5)-w.rg)*k*.55;gRx+=dot(g,qx);gRy+=dot(g,qy);gRel=max(gRel,.12*k);}
+/* 29.12.: echte Oberflaechen aus Scans fuer alles, was nicht Stoff oder Haut ist: Metall mit Kratzern und Patina, Leder mit Narben */
+void werk(float met,float led,inout vec3 bc,inout float ra){vec3 dx=dFdx(vRu),dy=dFdy(vRu);float px=max(length(dx),length(dy)),nah=uGewAn*(1.0-smoothstep(.004,.011,px));if(nah<=0.001)return;
+vec3 nr=abs(cross(dx,dy));vec2 q=nr.z>=nr.x&&nr.z>=nr.y?vRu.xy:nr.x>=nr.y?vRu.zy:vRu.xz;q+=vec2(vGr*3.1,vGr*5.7);
+if(met>.01){float m=texture2D(tW,q*1.7).g,f=texture2D(tW,q*4.3+.21).g,k=met*nah;bc*=1.0+k*((m-.5)*.62+(f-.5)*.34);ra=clamp(ra+k*((.5-m)*.42+(.5-f)*.22),.16,.92);float h=(f-.5)*.0009*k;gRx+=dFdx(h);gRy+=dFdy(h);gRel=max(gRel,.2*k);}
+if(led>.01){float l=texture2D(tW,q*3.4).r,k=led*nah*(1.0-smoothstep(.0022,.0050,px));bc*=1.0+k*(l-.5)*.85;ra=clamp(ra-k*(l-.45)*.45,.30,.92);float h=(l-.5)*.0011*k;gRx+=dFdx(h);gRy+=dFdy(h);gRel=max(gRel,.2*k);}}`;
 /* Einwohner: Stoffklasse aus dem Materialkanal (Haut .5, Stoff 1, Haar .25) statt geraten; jede Person eigener Hautton, Haar bleibt wie gemalt */
 const ZIV_GLSL=`{float kl=tr.b;tr.b=0.0;float nf=1.0-smoothstep(14.0,30.0,length(vViewPosition)),g2=fract(vGr*5.37+.21);
 gHaut=smoothstep(.34,.42,kl)*(1.0-smoothstep(.60,.70,kl));float tuch=smoothstep(.72,.90,kl);
@@ -1655,11 +1660,11 @@ if(gHaut>.01){float a=nz1(rp*55.0),b=nz1(rp*190.0);bc*=1.0+((a-.5)*.10+(b-.5)*.0
 function texturen(pfad,mass){
   const lade=k=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{let q=i;if(mass&&mass<1&&k!=='r'){q=document.createElement('canvas');q.width=i.width*mass;q.height=i.height*mass;q.getContext('2d').drawImage(i,0,0,q.width,q.height);}const t=new THREE.Texture(q);t.flipY=false;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=4;t.needsUpdate=true;if(KNAPP)t.onUpdate=()=>{const b=t.image;t.onUpdate=null;if(b&&b.getContext){b.width=b.height=0;}else if(b)b.removeAttribute('src');t.image={width:1,height:1};};   // liegt jetzt auf der Grafikkarte, das Original wird frei
 ok(t);};i.onerror=()=>no(new Error(pfad+k));i.src=pfad+'_'+k+'.webp';});
-  if(!GEW.value){const g=new THREE.TextureLoader().load(pfad.replace(/f2_[^/]*$/,'')+'gewebe.webp');g.wrapS=g.wrapT=THREE.RepeatWrapping;g.anisotropy=4;GEW.value=g;TEXS.push(g);}
+  if(!GEW.value){const g=new THREE.TextureLoader().load(pfad.replace(/f2_[^/]*$/,'')+'gewebe.webp');g.wrapS=g.wrapT=THREE.RepeatWrapping;g.anisotropy=4;GEW.value=g;TEXS.push(g);const w=new THREE.TextureLoader().load(pfad.replace(/f2_[^/]*$/,'')+'werkstoff.webp');w.wrapS=w.wrapT=THREE.RepeatWrapping;w.anisotropy=4;WERK.value=w;TEXS.push(w);}   // echte Scans (CC0, pc/figur2/werkstoff.py): Leder, Metall, Leinen
   const z=/f2_(Z_[a-z]+)$/.exec(pfad),block=z?{Z_alt:1,Z_frau:2,Z_matrone:2,Z_traeger:3,Z_haendler:4}[z[1]]||0:0;
   return Promise.all(['a','n','r'].map(lade)).then(([a,n,r])=>({a,n,r,block}));}
 function material(o){   // o: {tex,anim,gr,zeit,pal,palN}
-  const U={uTime:o.zeit,uAnimTex:o.anim,uTexSize:o.gr,uPal:o.pal,tA:{value:o.tex.a},tN:{value:o.tex.n},tR:{value:o.tex.r},uZeile:{value:(o.tex.block||0)*BLOCK},uLooks:{value:o.zivil?1:0},tG:GEW,uGewAn:{value:grafikName==='niedrig'?0:1}};const R=o.rue||null;if(R){U.uRue={value:new THREE.Vector4(R[0],R[1],R[2],R[3])};U.uRueO={value:R[4]};}
+  const U={uTime:o.zeit,uAnimTex:o.anim,uTexSize:o.gr,uPal:o.pal,tA:{value:o.tex.a},tN:{value:o.tex.n},tR:{value:o.tex.r},uZeile:{value:(o.tex.block||0)*BLOCK},uLooks:{value:o.zivil?1:0},tG:GEW,tW:WERK,uGewAn:{value:grafikName==='niedrig'?0:1}};const R=o.rue||null;if(R){U.uRue={value:new THREE.Vector4(R[0],R[1],R[2],R[3])};U.uRueO={value:R[4]};}
   const m=new THREE.MeshStandardMaterial({side:THREE.DoubleSide,roughness:1,metalness:0});if(SONNE_AN)m.defines.SONK_V='max(0.0,sonW.y-SONFUSS)';   // Sonnenkarte je Ecke: der Schatten steigt am Mann hoch
   m.onBeforeCompile=sh=>{
     Object.assign(sh.uniforms,U);
@@ -1677,7 +1682,7 @@ vZei=aTon.x>=0.0?fract(aTon.x)/.44:(-1.0-aTon.x)/.44;vZei=clamp(vZei,0.0,1.0);
 vTon=aTon.x>=0.0?uPal[int(aTon.x+0.5)]*aTon.z:vec3(.5);vTon2=aTon.y>=0.0?uPal[int(aTon.y+0.5)]*aTon.w:vec3(.5);vGr=fract(aTon.z*7.7+aTon.w*3.1);vSm=vec2(transformed.y,clamp((uTime-20.0)/110.0,0.0,1.0));`)
     .replace('#include <color_vertex>','#ifdef USE_INSTANCING_COLOR\nvColor=instanceColor;\n#endif');
     sh.fragmentShader=sh.fragmentShader
-    .replace('#include <common>','#include <common>\nuniform sampler2D tG;uniform float uGewAn;uniform sampler2D tA;uniform sampler2D tN;uniform sampler2D tR;varying vec2 vU2;varying vec3 vTon;varying vec3 vTon2;varying float vGr;varying float vZei;varying vec2 vSm;varying vec3 vRu;float gHaut=0.0,gKopf=0.0,gFalt=0.0,gStoff=0.0,gRel=0.0,gRx=0.0,gRy=0.0,gGlut=0.0;'+(R?'uniform vec4 uRue;uniform float uRueO;':'')+'float nz1(vec3 p){vec3 i=floor(p),f=p-i;f=f*f*(3.0-2.0*f);vec4 h=vec4(dot(i,vec3(1.0,57.0,113.0)))+vec4(0.0,1.0,57.0,58.0);vec4 a=fract(sin(h)*43758.5),b=fract(sin(h+113.0)*43758.5);vec4 m=mix(a,b,f.z);vec2 n=mix(m.xz,m.yw,f.x);return mix(n.x,n.y,f.y);}\n'+WEB_GLSL)
+    .replace('#include <common>','#include <common>\nuniform sampler2D tG;uniform sampler2D tW;uniform float uGewAn;uniform sampler2D tA;uniform sampler2D tN;uniform sampler2D tR;varying vec2 vU2;varying vec3 vTon;varying vec3 vTon2;varying float vGr;varying float vZei;varying vec2 vSm;varying vec3 vRu;float gHaut=0.0,gKopf=0.0,gFalt=0.0,gStoff=0.0,gRel=0.0,gRx=0.0,gRy=0.0,gGlut=0.0;'+(R?'uniform vec4 uRue;uniform float uRueO;':'')+'float nz1(vec3 p){vec3 i=floor(p),f=p-i;f=f*f*(3.0-2.0*f);vec4 h=vec4(dot(i,vec3(1.0,57.0,113.0)))+vec4(0.0,1.0,57.0,58.0);vec4 a=fract(sin(h)*43758.5),b=fract(sin(h+113.0)*43758.5);vec4 m=mix(a,b,f.z);vec2 n=mix(m.xz,m.yw,f.x);return mix(n.x,n.y,f.y);}\n'+WEB_GLSL)
     .replace('#include <map_fragment>',`vec3 tn=texture2D(tN,vU2).rgb;vec3 tr=texture2D(tR,vU2).rgb;vec3 bc=pow(texture2D(tA,vU2).rgb,vec3(2.2));
 float mk=tn.b;vec3 tf=mk>.75?vTon2:vTon;float gl=dot(bc,vec3(.3,.59,.11));tf=mix(vec3(dot(tf,vec3(.3,.59,.11))),tf,.86);
 ${o.zivil?'tf=mix(tf,vec3(.46,.36,.24),.22);   // Einwohner: gedeckte Faerbung, nie fast schwarz':''}
@@ -1693,9 +1698,11 @@ bc=mix(bc,mix(vec3(.30),vec3(lu),.62)*mix(vec3(.80,.60,.36),mix(vec3(.42,.27,.15
 ${o.mensch&&!o.glatt?'{float st=gHaut*gKopf*smoothstep(1.525,1.545,vRu.y)*(1.0-smoothstep(1.585,1.60,vRu.y))*smoothstep(.06,.10,vRu.z)*step(.45,fract(vGr*3.17));bc*=mix(vec3(1.0),vec3(.66,.64,.66),st*(.45+.55*nz1(vRu*260.0)));bc*=mix(vec3(1.0),mix(vec3(1.05,1.01,.94),vec3(.76,.72,.63),fract(vGr*7.31)),gKopf*step(.5,tr.b));bc=max(bc,vec3(.030,.020,.013)*gKopf*(1.0-step(.5,tr.b)));}':''}   // 28.12.: Bartschatten bei jedem zweiten Mann, Helme verschieden angelaufen, Bärte dunkelbraun statt schwarzer Block
 gStoff=smoothstep(.70,.86,tr.g)*(1.0-gHaut)*(1.0-hb)*(1.0-step(.3,tr.b))*nf${o.zivil?'*(1.0-gKopf)':''};
 if(nf>.01){vec3 rp=vRu+vec3(vGr*9.0,0.0,vGr*5.0);
-if(gStoff>.01){float a=nz1(rp*vec3(17.0,3.6,17.0)),b=nz1(rp*vec3(39.0,8.0,39.0)+a*1.6);gFalt=(a*.65+b*.35)*gStoff;bc*=1.0+(gFalt/gStoff-.5)*.62*gStoff;bc*=1.0-.22*(1.0-.7*hlt)*gStoff*smoothstep(.52,.75,nz1(rp*6.0));}
+if(gStoff>.01){float a=nz1(rp*vec3(17.0,3.6,17.0)),b=nz1(rp*vec3(39.0,8.0,39.0)+a*1.6);gFalt=(a*.65+b*.35)*gStoff;bc*=1.0+(gFalt/gStoff-.5)*.34*gStoff;bc*=1.0-.09*(1.0-.7*hlt)*gStoff*smoothstep(.50,.80,nz1(rp*3.0));}   // 29.12.: Tücher sahen gefleckt aus
 if(gHaut>.01){float a=nz1(rp*vec3(24.0,17.0,24.0)),b=nz1(rp*95.0);bc*=mix(vec3(1.0),mix(vec3(.74,.64,.54),vec3(1.08,1.02,.98),smoothstep(.28,.62,a)),gHaut*nf*.6);bc*=1.0+(b-.5)*.2*gHaut*nf;tr.g=mix(tr.g,.40+.26*a,gHaut*nf*.8);}}}
 if(gStoff>.01)webe(gStoff,tn,bc);
+{float gm=smoothstep(.12,.40,tr.b)*(1.0-smoothstep(.2,.35,mk)),gg=dot(bc,vec3(.3,.59,.11));if(bc.b>bc.r*.92)bc=mix(bc,gg*vec3(1.13,1.0,.82),gm);   // 29.12.: Stahl war tiefblau (kühle Schattenfarbe auf bläulichem Eisen) – warmes Grau hebt das auf, Bronze bleibt
+float me=smoothstep(.35,.6,tr.b)*(1.0-smoothstep(.2,.35,mk)),le=(1.0-smoothstep(.10,.2,tr.b))*(1.0-smoothstep(.2,.35,mk))*(1.0-gHaut)*(1.0-gKopf)*smoothstep(.44,.52,tr.g)*(1.0-smoothstep(.70,.80,tr.g));if(max(me,le)>.01)werk(me,le,bc,tr.g);}
 `}
 ${R?RUE_GLSL:''}
 {float fl=texture2D(tN,vU2*3.1+vGr*1.7).r*.6+texture2D(tR,vU2*5.3+vGr).r*.4,sl=smoothstep(.95,.08,vSm.x+(fl-.5)*.7)*(.22+.4*vSm.y+.3*vZei);   // Schlamm an Beinen und Schildrand, mit der Schlacht mehr
@@ -1716,7 +1723,7 @@ if(gStoff>.01){float hx=dFdx(gFalt)*.030,hy=dFdy(gFalt)*.030;vec3 r1=cross(q1,no
     .replace('#include <aomap_fragment>',`float fw=smoothstep(12.0,80.0,length(vViewPosition)),ao=mix(mix(tr.r,.52+.48*tr.r,gKopf),1.0,fw*.6);reflectedLight.indirectDiffuse*=ao*(${GKL==='schnee'||GKL==='wueste'?'1.6+2.2':HINT?'1.12+.25':'1.3+1.5'}*fw);   // in der Ferne mehr Himmelslicht, sonst werden Truppen im Gegenlicht zu schwarzen Flecken (25.12.)
 reflectedLight.indirectDiffuse*=mix(vec3(1.0),vec3(1.36,1.15,1.04),gHaut)*(1.0+.25*gKopf);reflectedLight.indirectDiffuse+=diffuseColor.rgb*vec3(.09,.056,.038)*gHaut;   // 28.12.: Haut im Schatten bleibt lesbar und warm (Streulicht in der Haut)
 reflectedLight.directDiffuse*=mix(.55,1.0,ao);reflectedLight.directSpecular*=ao;
-{vec3 V=normalize(vViewPosition);vec3 rw=inverseTransformDirection(reflect(-V,normal),viewMatrix);float h=rw.y;vec3 sky=mix(vec3(.62,.66,.70),vec3(.30,.42,.62),clamp(h*1.3,0.,1.))${NACHT?'*vec3(.10,.12,.19)':''};vec3 env=mix(vec3(.16,.14,.09)${NACHT?'*.15':''},sky,smoothstep(-.18-.4*roughnessFactor,.12+.4*roughnessFactor,h));
+{vec3 V=normalize(vViewPosition);vec3 rw=inverseTransformDirection(reflect(-V,normal),viewMatrix);float h=rw.y;vec3 sky=mix(vec3(.66,.67,.68),vec3(.37,.42,.49),clamp(h*1.3,0.,1.))${NACHT?'*vec3(.10,.12,.19)':''};vec3 env=mix(vec3(.16,.14,.09)${NACHT?'*.15':''},sky,smoothstep(-.18-.4*roughnessFactor,.12+.4*roughnessFactor,h));
 float nv=clamp(dot(normal,V),0.,1.);vec3 F0=material.specularColor;vec3 F=F0+(max(vec3(1.0-roughnessFactor),F0)-F0)*pow(1.0-nv,5.0);reflectedLight.indirectSpecular+=env*F*ao*ao*mix(1.0,.55,roughnessFactor);}\n${SONNE_AN?'{float hs=mix(1.0,gHim,.7)*mix(.72,1.0,gSon);reflectedLight.indirectDiffuse*=hs;reflectedLight.indirectSpecular*=hs;}':''}${bildAn('truppen')?`
 {float fz=smoothstep(16.0,55.0,length(vViewPosition)),nv=clamp(dot(normal,normalize(vViewPosition)),0.0,1.0),saum=pow(1.0-nv,2.0)*fz;
 reflectedLight.indirectDiffuse+=diffuseColor.rgb*vec3(${NACHT?'.02,.035,.07':'.06,.095,.17'})*fz;   // kühler Himmelsanteil in den Schatten
@@ -1725,7 +1732,7 @@ reflectedLight.directSpecular*=1.0+.8*fz*metalnessFactor;
 reflectedLight.directSpecular+=directionalLights[0].color*(diffuseColor.rgb*.55+.045)*saum*${NACHT?'.08':'.11'}*mix(.35,1.0,${SONNE_AN?'gSon':'1.0'});   // Lichtsaum gegen den Boden
 #endif
 }`:''}`)
-    .replace('#include <dithering_fragment>','#include <dithering_fragment>'+(bildAn('truppen')?'\ngl_FragColor.a=.75;':''));   // Kennung Figur: die Raumverschattung dunkelt nur den Boden dazwischen
+    .replace('#include <dithering_fragment>','#include <dithering_fragment>\nif(!(dot(gl_FragColor.rgb,vec3(1.0))<1.0e4))gl_FragColor.rgb=diffuseColor.rgb*.3;'+(bildAn('truppen')?'\ngl_FragColor.a=.75;':''));   // Kennung Figur: die Raumverschattung dunkelt nur den Boden dazwischen
   };
   m.customProgramCacheKey=()=>'f2h'+o.palN+(o.mensch?'m':'t')+(o.glatt?'g':'')+(o.zivil?'z':'')+(R?'r':'')+(GKL==='wueste'?'w':'');m.userData.U=U;
   const d=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking});
@@ -3102,7 +3109,7 @@ const cloudTex=(function(){
 const UCS={value:.3},ULU={uCloud:{value:cloudTex},uCS:UCS,uWT:UWT,uKam:{value:camera.position}};   // uKam: Three.js r128 setzt cameraPosition bei Lambert-Materialien nicht (blieb 0,0,0)
 const WSDECL='uniform sampler2D uCloud;uniform float uCS;uniform vec3 uKam;\nfloat wsch(vec2 p,float t){return 1.0-uCS*smoothstep(.35,.75,texture2D(uCloud,p*.0021+t*vec2(.0024,.0009)).g);}\n'
   // großflächige Farbflecken (zwei Maßstäbe, glattes Rauschen): Gelände und Gras bekommen dieselben
-  +'vec3 makroAus(vec4 a,vec4 b){return (1.0+(a.r-.5)*.35+(b.r-.5)*.5)*mix(vec3(1.0),vec3('+(GKL==='schnee'?'.84,.9,1.0':'1.12,1.02,.8')+'),smoothstep(.2,.8,b.g));}\n'
+  +'vec3 makroAus(vec4 a,vec4 b){return (1.0+(a.r-.5)*.35+(b.r-.5)*.5)*mix(vec3(1.0),vec3('+(GKL==='schnee'?'.93,.95,1.0':'1.12,1.02,.8')+'),smoothstep(.2,.8,b.g));}\n'
   +'vec3 makro(vec2 p){return makroAus(texture2D(uCloud,p*.027+vec2(.37,.11)),texture2D(uCloud,p*.0061+vec2(.61,.27)));}\n';
 const DUNST=(y)=>`#include <fog_fragment>
 gl_FragColor.rgb=mix(gl_FragColor.rgb,fogColor,.3*smoothstep(70.,480.,fogDepth)*(1.0-smoothstep(-1.,8.,${y})));`;
@@ -3232,7 +3239,7 @@ ${WET==='regen'?`{float eb=1.-smoothstep(.03,.12,abs(dFdx(vWP.y))/max(length(dFd
   vec3 vv=normalize(uKam-vWP);float fr=pow(1.-clamp(vv.y,0.,1.),2.);float rp=texture2D(uTP,w*.9+uWT*vec2(.21,.13)).r;
   c=mix(c,mix(c*.55,fogColor*(.42+.16*rp),.22+.5*fr),pf*.75);nx*=1.-pf;
   ${LICHT_ALT?'':'c=mix(c,fogColor*(.50+.14*rp),pow(1.-clamp(vv.y,0.,1.),4.)*(.10+.30*max(sp.r,wd))*eb*(1.-pf)*(1.-smoothstep(60.,260.,dd)));   // 27.12.: nasse Erde und Wege glänzen im flachen Blick\n'}}`:''}
-${WET==='schnee'&&GKL!=='schnee'?`{float sn=smoothstep(.30,.62,mA.g*.5+mB.r*.35+(tG.r-.4)*.6)*(1.-sp.b*.5);c=mix(c*.86,vec3(.62,.67,.75)*(1.+hG*.3*lk),sn*.8);}`:''}
+${WET==='schnee'&&GKL!=='schnee'?`{float sn=smoothstep(.30,.62,mA.g*.5+mB.r*.35+(tG.r-.4)*.6)*(1.-sp.b*.5);c=mix(c*.86,vec3(.67,.69,.73)*(1.+hG*.3*lk),sn*.8);}`:''}
 {float fw=smoothstep(380.,820.,length(w));if(fw>0.){vec2 a=w*.0093,b=w*.031;vec2 i1=floor(a),f1=fract(a);f1=f1*f1*(3.-2.*f1);vec2 i2=floor(b),f2=fract(b);f2=f2*f2*(3.-2.*f2);
 #define FH(p) fract(sin(dot(mod(p,97.),vec2(12.9898,78.233)))*4375.85)
   float n1=mix(mix(FH(i1),FH(i1+vec2(1,0)),f1.x),mix(FH(i1+vec2(0,1)),FH(i1+vec2(1,1)),f1.x),f1.y),n2=mix(mix(FH(i2),FH(i2+vec2(1,0)),f2.x),mix(FH(i2+vec2(0,1)),FH(i2+vec2(1,1)),f2.x),f2.y),nn=n1*.62+n2*.38;
@@ -4380,11 +4387,11 @@ if(!LICHT_ALT){
     }
     if(GKL==='mittelmeer'||GKL==='steppe')set({bel:L.bel*(TAGZ===1?.90:.84),k:L.k+.05});   // trockener heller Boden: weniger Belichtung, mehr Kontrast (Moritz 28.12.: „sieht sehr hell aus“)
     if(GKL==='wueste')set({bel:L.bel*.90,k:L.k+.04,sat:L.sat-.04,hi:mix3(L.hi,[1.06,1,.90],.5)});
-    else if(GKL==='schnee')set({sh:[.92,.975,1.075],hi:mix3(L.hi,[1.01,1,.985],.7),sat:Math.min(L.sat,.80),k:Math.min(L.k,.30)});
+    else if(GKL==='schnee')set({sh:[.975,.995,1.02],hi:mix3(L.hi,[1.015,1,.98],.7),sat:Math.min(L.sat,.80),k:Math.min(L.k,.30)});
     else if(GKL==='wald'||GKL==='gemaessigt')set({sat:L.sat-.02});
     if(WET==='regen')set({sc:mix3(L.sc,[.78,.84,.92],.75),si:L.si*.30,he:.92,bel:1.2,sat:.74,k:.38,sp:.018,sh:[.90,.97,1.07],hi:[.97,1,1.035]});
     else if(WET==='nebel')set({sc:mix3(L.sc,[.9,.9,.9],.7),si:L.si*.36,he:1.0,bel:1.04,sat:.70,k:.16,sp:-.025,sh:[.96,.99,1.04],hi:[1,1,1]});
-    else if(WET==='schnee')set({sc:mix3(L.sc,[.86,.9,.96],.7),si:L.si*.55,he:.92,bel:1.08,sat:.74,k:.26,sh:[.87,.96,1.13],hi:[.99,1,1.02]});
+    else if(WET==='schnee')set({sc:mix3(L.sc,[.95,.96,.98],.7),si:L.si*.55,he:.92,bel:1.08,sat:.74,k:.26,sh:[.965,.99,1.03],hi:[1.0,1,1.0]});
     else if(WET==='hitze')set({sc:mix3(L.sc,[1,.90,.70],.5),si:L.si*1.04,bel:L.bel*.97,sat:L.sat-.05,k:L.k+.03,hi:[1.05,1,.90]});
     if(DECK<.5){   // Himmel der Jahreszeit (Anzeigefarben; Tageszeit und Wetter sind oben schon eingerechnet)
       if(TAGZ===2&&JZ===2){HOR.lerp(disp(238,176,108),.4);SUNC.setRGB(1,.64,.32);}
@@ -4402,7 +4409,7 @@ if(!LICHT_ALT){
   const g0=lin(...GCOL[0]),g1=lin(...GCOL[1]);let alb=[g0.r*.55+g1.r*.45,g0.g*.55+g1.g*.45,g0.b*.55+g1.b*.45];
   if(WET==='schnee'&&GKL!=='schnee')alb=mix3(alb,[.52,.58,.68],.6);if(WET==='regen')alb=alb.map(v=>v*.75);if(GEL&&GEL.mauer)alb=mix3(alb,[.30,.27,.23],.5);
   const vis=HINT?.35:GEL&&GEL.mauer?.7:LWALD>.5?.6:1,lum=c=>c[0]*.2126+c[1]*.7152+c[2]*.0722,ent=(c,k)=>{const l=lum(c);return c.map(v=>v+(l-v)*k);};
-  const hL=HOR.clone().convertSRGBToLinear(),zL=ZEN.clone().convertSRGBToLinear(),eg=NACHT?.2:DECK>.5?.35:GKL==='schnee'||JZ===3?.2:0,hor=ent([hL.r,hL.g,hL.b],.35+eg),zen=ent([zL.r,zL.g,zL.b],.6+eg);   // Himmelslicht blasser als die Himmelsfarbe (Wolken, Dunst)
+  const hL=HOR.clone().convertSRGBToLinear(),zL=ZEN.clone().convertSRGBToLinear(),eg=NACHT?.2:GKL==='schnee'||WET==='schnee'?.55:DECK>.5?.35:JZ===3?.2:0,hor=ent([hL.r,hL.g,hL.b],.35+eg),zen=ent([zL.r,zL.g,zL.b],.6+eg);   // Himmelslicht blasser als die Himmelsfarbe (Wolken, Dunst)
   const q=NACHT?.5:DECK>.5?.12:HINT?.2:.7+.6*(1-SD.y),sh2=Math.hypot(SD.x,SD.z)||1,sx=SD.x/sh2,sz=SD.z/sh2,ga=(NACHT||DECK>.5?.12:.4)*(1-SD.y);
   const him=(x,y,z,o)=>{const e=Math.pow(Math.max(y,0),.55),s1=x*SD.x+y*SD.y+z*SD.z,s=Math.max(s1,0),b=[0,0,0];for(let i=0;i<3;i++)b[i]=hor[i]+(zen[i]-hor[i])*e;const lb=lum(b);for(let i=0;i<3;i++)o[i]=b[i]*(1+q*.35*s1)+L.sc[i]*lb*q*.9*s*s*s*s;};
   const C=[],NT=24,NP=48,o=[0,0,0],up=[0,0,0];for(let i=0;i<9;i++)C.push([0,0,0]);
@@ -4606,10 +4613,11 @@ diffuseColor.rgb=mix(diffuseColor.rgb*(1.+.07*(fn(q*.007+31.)-.5)),diffuseColor.
 
 /* ====================================================================================================
    Kornfeld als stehender Bestand (29.12.): statt einzelner Karten eine geschlossene Fläche in Halmhöhe mit Ährenbild von oben,
-   an den Feldrändern eine Wand aus Halmen (etwa 1 m), darauf die kleinen Büschel der Grasschichten (012). Ein Netz, ein Aufruf,
+   zum Feldrand hin läuft der Bestand schräg und ausgefranst auf den Boden aus (Moritz 29.12.: die Wand am Rand sah wie eine angehobene Platte aus),
+   darauf die kleinen Büschel der Grasschichten (012). Ein Netz, ein Aufruf,
    höchstens KORN_DREI Dreiecke (wie vorher die Halmreihen). Wo Männer stehen, gehen oder kämpfen, liegt das Korn flacher (KTRIT). Nur Aussehen.
    ==================================================================================================== */
-const KORN_H=.92,KORN_DREI=24000,KORNR={m:null,n:0,h:null};
+const KORN_H=.80,KORN_DREI=24000,KORNR={m:null,n:0,h:null};
 /* Ähren von oben, selbst gezeichnet (keine Vorlage): R Helligkeit (128 = Feldfarbe), G Ähre; 3,5 m je Kachel, kachelbar */
 const ahrenTex=(()=>{const D=KORN_DA?512:2,c=document.createElement('canvas');c.width=c.height=D;const g=c.getContext('2d'),r=mulberry(8123);g.lineCap='round';g.fillStyle='rgb(62,0,0)';g.fillRect(0,0,D,D);
   const linie=(x,y,x2,y2,w,v,a)=>{g.strokeStyle=`rgb(${v|0},${a},0)`;g.lineWidth=w;for(const ox of[-D,0,D])for(const oy of[-D,0,D]){if(Math.max(x,x2)+ox<-4||Math.min(x,x2)+ox>D+4||Math.max(y,y2)+oy<-4||Math.min(y,y2)+oy>D+4)continue;g.beginPath();g.moveTo(x+ox,y+oy);g.lineTo(x2+ox,y2+oy);g.stroke();}};
@@ -4638,30 +4646,28 @@ const ahrenTex=(()=>{const D=KORN_DA?512:2,c=document.createElement('canvas');c.
       for(let k=0;k<L.length;k++){const o=L[k],i=o%w;for(const q of[i>0?o-1:-1,i<w-1?o+1:-1,o-w,o+w])if(q>=0&&q<V.length&&!seen[q]&&V[q]>0===an){seen[q]=1;L.push(q);}}
       if(L.length<(an?16:8))for(const o of L)V[o]=an?-.3:.3;}};
   const XR=Math.min(HX-4,FELD_X+90),ZR=Math.min(HZ-4,FELD_Z+90);
-  let zelle=2.6,T,R;
+  let zelle=2.6,T;
   for(let versuch=0;versuch<9;versuch++,zelle*=1.13){
     const nx=Math.ceil(2*XR/zelle),nz=Math.ceil(2*ZR/zelle),V=new Float32Array((nx+1)*(nz+1));
     for(let j=0;j<=nz;j++)for(let i=0;i<=nx;i++)V[j*(nx+1)+i]=wert(-XR+i*zelle,-ZR+j*zelle)-.5;
     glaetten(V,nx+1,nz+1);
-    T=[];R=[];
+    T=[];
     for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){
       const E=[[i,j],[i,j+1],[i+1,j+1],[i+1,j]],P=[];
       for(let k=0;k<4;k++){const a=E[k],b=E[(k+1)%4],va=V[a[1]*(nx+1)+a[0]],vb=V[b[1]*(nx+1)+b[0]];
-        if(va>0)P.push([-XR+a[0]*zelle,-ZR+a[1]*zelle,0]);
-        if(va>0!==vb>0){const t=va/(va-vb);P.push([-XR+(a[0]+(b[0]-a[0])*t)*zelle,-ZR+(a[1]+(b[1]-a[1])*t)*zelle,va>0?1:2]);}}   // 1 Austritt, 2 Eintritt
+        if(va>0){const o=a[1]*(nx+1)+a[0],w=nx+1;P.push([-XR+a[0]*zelle,-ZR+a[1]*zelle,0,V[o-1]>0&&V[o+1]>0&&V[o-w]>0&&V[o+w]>0?1:.72]);}
+        if(va>0!==vb>0){const t=va/(va-vb);P.push([-XR+(a[0]+(b[0]-a[0])*t)*zelle,-ZR+(a[1]+(b[1]-a[1])*t)*zelle,va>0?1:2,0]);}}   // 1 Austritt, 2 Eintritt; vierter Wert: Höhe am Rand
       if(P.length<3)continue;
       for(let k=1;k<P.length-1;k++)T.push(P[0],P[k],P[k+1]);
-      for(let k=0;k<P.length;k++){const a=P[k],b=P[(k+1)%P.length];if(a[2]===1&&b[2]===2)R.push([a,b]);}}
-    if(T.length/3+R.length*2<=KORN_DREI)break;}
+      }
+    if(T.length/3<=KORN_DREI)break;}
   if(!T.length)return;
-  const n=T.length+R.length*6,pos=new Float32Array(n*3),nor=new Float32Array(n*3),K=new Float32Array(n*3),C=new Float32Array(n*3);let o=0;
+  const n=T.length,pos=new Float32Array(n*3),nor=new Float32Array(n*3),K=new Float32Array(n*3),C=new Float32Array(n*3);let o=0;
   const rand=(x)=>Math.min(1,Math.max(0,x/14));
   const punkt=(x,z,top,seite,u,nx,nz)=>{const s=(Math.min(SPZ-1,((z+HZ)/(2*HZ)*SPZ)|0)*SPX+Math.min(SPX-1,((x+HX)/(2*HX)*SPX)|0))*4,[wx,wz]=kwarp(x,z),
       f=(Math.min(SPZ-1,Math.max(0,((wz+HZ)/(2*HZ)*SPZ)|0))*SPX+Math.min(SPX-1,Math.max(0,((wx+HX)/(2*HX)*SPX)|0)))*4,q=korn((wx+HX)/(2*HX)*SPX,(wz+HZ)/(2*HZ)*SPZ)?f:s,g=D[q]<51?[146,125,84]:[D[q],D[q+1],D[q+2]];
     pos.set([x,H(x,z),z],o*3);nor.set([nx*.7,.71,nz*.7],o*3);K.set([seite,u,top*rand(XR-Math.abs(x))*rand(ZR-Math.abs(z))],o*3);C.set([g[0]/255,g[1]/255,g[2]/255],o*3);if(!seite)nor.set([0,1,0],o*3);o++;};
-  for(const p of T)punkt(p[0],p[1],1,0,0,0,0);
-  let lauf=0;for(const[a,b]of R){const dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)||1e-3,nx=dz/l,nz=-dx/l,u0=lauf,u1=lauf+=l;
-    for(const[p,t,u]of[[a,0,u0],[b,0,u1],[a,1,u0],[b,0,u1],[b,1,u1],[a,1,u0]])punkt(p[0],p[1],t,1,u,nx,nz);}
+  for(const p of T)punkt(p[0],p[1],p[3],0,0,0,0);
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('normal',new THREE.BufferAttribute(nor,3));g.setAttribute('aK',new THREE.BufferAttribute(K,3));g.setAttribute('aC',new THREE.BufferAttribute(C,3));
   const mat=new THREE.MeshLambertMaterial({side:THREE.DoubleSide,alphaTest:.45});mat.alphaToCoverage=true;if(SONNE_AN)mat.defines={SONK_V:'0.0'};
   mat.onBeforeCompile=sh=>{
@@ -4677,15 +4683,15 @@ float ho=aK.x>.5?aK.z*(h+.24*step(.3,h)):aK.z*h;
 float gust=sin(uWT*1.6+wp.x*.31+wp.y*.23)+.6*sin(uWT*2.7+wp.x*.77+wp.y*.59);
 vec3 transformed=vec3(wp.x,position.y+ho-(aK.z<.5?.06:0.),wp.y);
 transformed.xz+=uWind*(gust*.07+.05)*aK.z;
-vW=wp;vKC=aC;vKS=vec4(aK.x,aK.y,aK.x>.5?ho/max(.05,h):1.,tr);`);
+vW=wp;vKC=aC;vKS=vec4(aK.x,aK.y,aK.z,tr);`);
     sh.fragmentShader=sh.fragmentShader.split('gl_FrontFacing').join('true')
-      .replace('#include <common>','#include <common>\nuniform sampler2D uKorn;uniform sampler2D uAhr;uniform vec2 uFR;uniform float uWT;varying vec2 vW;varying vec3 vKC;varying vec4 vKS;\n'+WSDECL+KTON+'const vec3 KTONG=vec3(.86,.74,.52);\n')
+      .replace('#include <common>','#include <common>\nuniform sampler2D uKorn;uniform sampler2D uAhr;uniform vec2 uFR;uniform float uWT;varying vec2 vW;varying vec3 vKC;varying vec4 vKS;\n'+WSDECL+KTON+'const vec3 KTONG=vec3(.84,.76,.59);\n')
       .replace('#include <map_fragment>',`
 vec2 w=vW;float dd=length(vec3(w.x,0.,w.y)-vec3(uKam.x,0.,uKam.z));
 float fq=dot(w,uFR),fp=dot(w,vec2(-uFR.y,uFR.x));
 vec3 bc=vKC*kton(w)*wsch(w,uWT)${WET==='regen'?'*.66':''};
 float welle=sin(dot(w,vec2(.8,.6))*.34-uWT*1.7+texture2D(uCloud,w*.019).r*7.)*sin(dot(w,vec2(-.6,.8))*.12+texture2D(uCloud,w*.0061).g*6.);
-if(vKS.x<.5){
+{
   vec4 a=texture2D(uAhr,vec2(fq,fp)/3.5),b=texture2D(uAhr,vec2(fp,-fq)/8.9+vec2(.37,.61));
   float hell=mix(a.r,b.r,.3)*1.9+.06;
   float reihe=sin(fq*5.46+b.r*1.6);
@@ -4695,16 +4701,12 @@ if(vKS.x<.5){
   bc*=mix(.80,1.,smoothstep(10.,48.,dd));
   float nieder=smoothstep(.08,.48,vKS.w);
   if(nieder>0.){vec4 s=texture2D(uAhr,vec2(fq*.45,fp*.17));bc=mix(bc,vKC*(.20+s.r*1.0)*vec3(.82,.68,.50),nieder);}
-  diffuseColor=vec4(bc*KTONG,1.);
-}else{
-  vec4 k=texture2D(uKorn,vec2(vKS.y*.62,1.-vKS.z*.93));
-  float voll=1.-smoothstep(.40,.80,vKS.z+(k.r-.5)*.5);
-  float al=max(voll,k.a);
-  bc*=mix(vec3(1.),vec3(1.20,1.06,.76),k.g)*mix(.5,k.r*2.1,max(k.a,.0))*mix(.52,1.08,smoothstep(0.,1.,vKS.z));
-  diffuseColor=vec4(bc*KTONG,al);
+  float saum=smoothstep(.0,.62,vKS.z),fr=texture2D(uAhr,vec2(fq*.9,fp*.31)).r*.55+texture2D(uCloud,w*.21).r*.45;   // Rand: einzelne Halme und Büschel, dahinter schließt sich der Bestand
+  bc*=mix(.74,1.,saum);
+  diffuseColor=vec4(bc*KTONG,smoothstep(-.10,.10,saum-fr*1.05+.12));
 }`);
   };
-  mat.customProgramCacheKey=()=>'kornfeld3'+WET;GMATS.push(mat);
+  mat.customProgramCacheKey=()=>'kornfeld4'+WET;GMATS.push(mat);
   const m=new THREE.Mesh(g,mat);m.frustumCulled=false;m.receiveShadow=true;scene.add(m);KORNR.m=m;KORNR.n=n/3;
   KORNR.h=(x,z)=>wert(x,z)>.5;
   const B=KBEST.image.data;for(let j=0;j<KTH;j++)for(let i=0;i<KTW;i++)B[j*KTW+i]=wert((i+.5)/KTW*2*HX-HX,(j+.5)/KTH*2*HZ-HZ)>.6?255:0;KBEST.needsUpdate=true;})();
@@ -9800,7 +9802,7 @@ const NACHB=(()=>{let an=false,tot=false,fest=false,W=0,H_=0,A=null,B=null,C=nul
   geo.setAttribute('position',new THREE.Float32BufferAttribute([-1,-1,0,3,-1,0,-1,3,0],3));geo.setAttribute('uv',new THREE.Float32BufferAttribute([0,0,2,0,0,2],2));
   const VS='varying vec2 vU;void main(){vU=uv;gl_Position=vec4(position.xy,0.,1.);}',mk=(u,f,d)=>new THREE.ShaderMaterial({uniforms:u,defines:d||{},vertexShader:VS,fragmentShader:'varying vec2 vU;'+f,depthTest:false,depthWrite:false,toneMapped:false}),
    q=new THREE.Mesh(geo,null);q.frustumCulled=false;sc.add(q);
-  const mHell=mk({t:{value:null},p:{value:new THREE.Vector2()}},`uniform sampler2D t;uniform vec2 p;void main(){vec4 c=vec4(0.);for(int i=0;i<4;i++){vec2 o=vec2(i<2?-1.:1.,(i==0||i==2)?-1.:1.);c+=texture2D(t,vU+o*p);}c*=.25;
+  const mHell=mk({t:{value:null},p:{value:new THREE.Vector2()}},`uniform sampler2D t;uniform vec2 p;void main(){vec4 c=vec4(0.);for(int i=0;i<4;i++){vec2 o=vec2(i<2?-1.:1.,(i==0||i==2)?-1.:1.);vec4 e=texture2D(t,vU+o*p);if(dot(e.rgb,vec3(1.))<1.e4)c+=e;}c*=.25;
     #ifdef HDR
     float m=max(c.r,max(c.g,c.b)),glut=smoothstep(.22,.62,min(c.r,1.)-c.b)*smoothstep(.62,.95,c.r),hell=max(m-.97,0.)/max(m,.001)*1.15*(.35+.65*step(.5,c.a));
     #ifndef NACHT
@@ -9828,7 +9830,8 @@ void main(){if(texture2D(d,vU).x>=.99999){gl_FragColor=vec4(1.,1.,1.,1.);return;
    mAOw=mk({t:{value:null},d:{value:new THREE.Vector2()}},`uniform sampler2D t;uniform vec2 d;float tf(vec3 c){return (c.g*255.+c.b)*900./255.;}void main(){vec4 c=texture2D(t,vU);float z=tf(c.rgb),s=c.r,g=1.;for(int i=0;i<4;i++){float o=i<2?float(i)+1.:-(float(i)-1.);vec3 q=texture2D(t,vU+d*o).rgb;float w=max(0.,1.-abs(tf(q)-z)/(.35+z*.018))*(abs(o)>1.5?.5:1.);s+=q.r*w;g+=w;}gl_FragColor=vec4(s/g,c.g,c.b,1.);}`);
   const FRAG_HDR=`uniform sampler2D t,b,s,a;uniform float k,g,ao,bel,sat,kon,spu,gg,vg;uniform vec3 f,sh,hi,ab;uniform vec2 m,px;
 float ma(vec3 c){return max(c.r,max(c.g,c.b));}float lu(vec3 c){return dot(c,vec3(.299,.587,.114));}
-void main(){vec3 c=texture2D(t,vU).rgb;
+void main(){vec3 c=texture2D(t,vU).rgb;if(!(dot(c,vec3(1.))<1.e4))c=vec3(.05);   // ein einziger ungültiger Bildpunkt machte sonst über den Lichtschein das ganze Bild schwarz (29.12.)
+
 #ifdef FXAA
  {vec3 n=texture2D(t,vU+vec2(-.6,-.45)*px).rgb,o=texture2D(t,vU+vec2(.45,-.6)*px).rgb,p=texture2D(t,vU+vec2(-.45,.6)*px).rgb,r=texture2D(t,vU+vec2(.6,.45)*px).rgb;
   float lo=min(lu(c),min(min(lu(n),lu(o)),min(lu(p),lu(r)))),hh=max(lu(c),max(max(lu(n),lu(o)),max(lu(p),lu(r))));c=mix(c,(n+o+p+r)*.25,clamp((hh-lo-.06)*2.5,0.,.7));}
@@ -9934,12 +9937,13 @@ const STUFEN={   // pr Pixeldichte-Grenze · schatten Kartengröße (0 = aus) ·
   mittel:{n:'Mittel',umw:.75,nahR:45,pr:1.5,schatten:2048,grasN:7000,grasF:4200,baum:.75,busch:.7,staub:200,figS:1,blob:2,f0:12,f1:42,fmax:36},
   hoch:{n:'Hoch',umw:1,nahR:70,pr:2,schatten:2048,grasN:16000,grasF:9000,baum:1,busch:1,staub:520,figS:2,blob:0,f0:20,f1:70,fmax:90},
 };
-let zaeh=0,zfl=0,PRMAX=2,grafikName='mittel',STUFE=STUFEN.mittel,shExt=0;
+let zaeh=0,zfl=0,PRMAX=2,TABLET=(()=>{try{return navigator.maxTouchPoints>1;}catch(e){return false;}})(),grafikName='mittel',STUFE=STUFEN.mittel,shExt=0;
 function setGrafik(nm){
   const S=STUFEN[nm];if(!S)return false;
   grafikName=nm;STUFE=S;NACHB.setze(nm!=='niedrig'&&!OPT.ohneNachbild);SPIEGEL.an=nm==='hoch';
   const sh=S.schatten>0;
-  renderer.setPixelRatio(Math.min(S.pr,window.devicePixelRatio||1));
+  if(TABLET)PRMAX=nm==='hoch'?1.75:1.5;   // 29.12.: iPad brach beim Spulen wegen Speichermangel ab – die Bildpuffer sind der größte einzelne Posten (rund 200 MB bei Dichte 2)
+  renderer.setPixelRatio(Math.min(S.pr,PRMAX,window.devicePixelRatio||1));
   renderer.shadowMap.type=nm==='hoch'?THREE.PCFSoftShadowMap:THREE.PCFShadowMap;
   renderer.shadowMap.enabled=sh;sun.castShadow=sh;
   const sk=HANDY||(SCHFEST.an&&KNAPP)?1536:S.schatten;   // iPad: kleinere Karte, dafür das feste Schattenbild daneben (Speicher bleibt etwa gleich)
