@@ -1,0 +1,10 @@
+PASS Aufstellung: keine Lücke, eine Linie {"vor":{"luecken":[10.4,27.2,22.2,27.2,15.4],"versatz":25,"folge":"RFFFFR","schuetze":20,"grp":1},"m":{"luecken":[0,0,0,0,0],"versatz":0,"folge":"RFFFFR","schuetze":-12.1,"grp":1}}
+PASS Reiter außen RFFFFR
+PASS Schützen dahinter -12.1
+PASS eine Gruppe 
+PASS nach dem Marsch weiter geschlossen {"luecken":[0,0,0,0,0],"versatz":2.3,"folge":"RFFFFR","schuetze":-11.6,"grp":1}
+PASS mitten in der Schlacht geschlossen {"l":[0.2,0.7,0.2],"f":[-6.26,-6.26,6.31,6.31],"ged":["10","11","11","01"]}
+PASS Mitte beidseits gedeckt, Enden nur innen 
+PASS keine Seitenfehler 
+ALLES PASS
+ENDE 0 nach 45 s
