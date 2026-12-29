@@ -1,0 +1,13 @@
+PASS Hinterhalt wird dem Spieler angeboten statt ausgewürfelt  {"t":"rough","q":1,"me":600,"ma":660}
+PASS Fenster mit drei Wegen
+PASS Eigene im Wald, Feind als Kolonne  [[0,8,-50,0],[0,32,-50,0],[0,56,-50,0],[0,-16,-50,0],[0,-40,-50,0],[0,96,-48,0],[0,8,-60,0],[1,61,0,-1.6],[1,76,0,-1.6],[1,16,0,-1.6],[1,31,0,-1.6],[1,91,0,-1.6],[1,46,0,-1.6]]
+PASS Knopf heißt Zuschlagen
+PASS Film läuft
+EV ["vor 78232 regie=true","pointerdown:DIV#regie 78247 regie=true","pointerup:DIV#regie 78252 regie=false","click:DIV#regie 78252 regie=false","nach click 78253 regie=false"]
+PASS Antippen beendet den Film
+PASS Schlacht endet  ["sieg",[152,158]]
+PASS Zurück auf der Karte, Verluste übernommen  {"esch":false,"t":"Der Überfall ist geglückt","me":159,"ma":225,"st":null,"p":true}
+PASS Runde geht weiter
+FAIL keine Fehler  ["Cannot read properties of null (reading 'api')    at L (eval at evaluate (:290:30), <anonymous>:1:79)"]
+9/10
+ENDE 0 nach 103 s
