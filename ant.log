@@ -1,0 +1,7 @@
+stoss: stoss linie+ wert 58
+feld: feld hinten+ wert 43
+flanke: KEIN MOMENT []
+Phase ende sieg
+ende: ende hinter+ wert 48
+tor: tor davor+ wert 65
+ENDE 0 nach 809 s
