@@ -136,12 +136,12 @@ def china(f, n):
     haube(f, 8, 'eisen', spitz=.90, top=1.81, knauf=0, wangen=False, nackenschutz=.06, naht=4, off=.022)
     if n in ('O1_cn_speer', 'O1_cn_dao'): schild2(f, 2 | 8, .56, .84, 'eckig', zyl=.03, buckel=None, mal=X.m_stern(5, X.S), vor=.05)
 def X_dutt(f, m):
-    with nur(f, m): pr = [(.012, 0), (.030, .012), (.034, .034), (.022, .056), (.001, .062)]; o = (0, T.KY + .030, 1.768); T._k(f, 'dutt', T.dreher(pr, 16, o), T.dreher(pr[::2], 6, o), lambda p, n: L.haar(p, (0, 0, 1), DUNK, 3), 1.)
+    with nur(f, m): pr = [(.026, 0), (.031, .014), (.035, .034), (.024, .053), (.001, .060)]; o = (0, T.KY + .034, 1.742); T._k(f, 'dutt', T.dreher(pr, 16, o), T.dreher(pr[::2], 6, o), lambda p, n: L.haar(p, (0, 0, 1), DUNK, 3), 1.)
 def japan(f, n):
     kopf(f, 1); gesicht(f, 2 | 4, bart=.6, haarf=DUNK, alter=.8)
     with nur(f, 2): T.helm_haube(f, 'dunkel', spitz=1., top=1.795, knauf=.02, wangen=False, nackenschutz=.075, naht=12, off=.020, stirnband=True)
     with nur(f, 4):   # Jingasa
-        pr = [(.215, -.030), (.15, .005), (.08, .040), (.02, .062), (.001, .064)]; T._k(f, 'hut', T.dreher(T.lin(pr, 18), 48, (0, T.KY, 1.775)), T.dreher(pr, 14, (0, T.KY, 1.775)), lambda p, n: L.leder(p, (.085, .065, .055), 4), 1.)
+        pr = [(.215, -.030), (.15, .005), (.08, .040), (.02, .062), (.001, .064)]; T._k(f, 'hut', T.dreher(T.lin(pr, 18), 48, (0, T.KY, 1.738)), T.dreher(pr, 14, (0, T.KY, 1.738)), lambda p, n: L.leder(p, (.085, .065, .055), 4), 1.)
     haare(f, 8, DUNK, .0, voll=.012, strubbel=.4); band(f, 8, (.80, .77, .70)); X_dutt(f, 8)
 def orient(f, n):
     kopf(f, 1); gesicht(f, 2 | 8, bart=.6, haarf=BRAUN, alter=.2); m = n in ('M3_ar_schwert', 'M3_ar_reiter')
