@@ -78,7 +78,7 @@ function setGrafik(nm){
   lodUpdate(true);
   GRAS[0].m.geometry.instanceCount=Math.min(GRAS[0].max,S.grasN);GRAS[1].m.geometry.instanceCount=Math.min(GRAS[1].max,S.grasF);
   for(const g of GRAS)g.m.receiveShadow=sh;
-  if(KORNR.m){KORNR.m.geometry.instanceCount=Math.min(KORNR.n,nm==='niedrig'?3500:nm==='mittel'?7500:12000);KORNR.m.receiveShadow=sh;}
+  if(KORNR.m)KORNR.m.receiveShadow=sh;
   for(const k in UMW){const w=UMW[k];w.m.count=Math.round(w.n*(/^fels/.test(k)?S.umw:1));w.m.castShadow=sh&&!(SONNE_AN&&/^fels/.test(k));w.m.receiveShadow=sh;}
   for(const K of KRAM){K.m.count=Math.round(K.n*(nm==='niedrig'?.35:nm==='mittel'?.75:1));K.m.receiveShadow=sh;}   // Felsen je Stufe ausgedünnt, Häuser immer
   hindGridBauen();
@@ -216,6 +216,7 @@ function schleife(t){
   if(HSTADT)HSTADT.tick(camera);
   baueInstanzen();baueGeschosse();baueGeschuetze();try{markerUpdate(t);}catch(e){if(!schleife.m){schleife.m=1;console.warn('Marken',e);}}   // Marken sind Zierde: ein Fehler dort darf die Schlacht nie anhalten
   if(WA&&WA.bild)WA.bild(spielzeit);
+  KTRIT.stand();
   if(!pausiert&&phase!=='aufstellung'){staubEmission(Math.min(.1,dt));TRITT.schritt();KTRIT.laden();}
   if(FEU&&!pausiert)FEU.bild(Math.min(.1,dt));if(!pausiert){staubSchritt(Math.min(.1,dt));spritzSchritt(Math.min(.1,dt)*(REG?REG.z:tempoV));}
   tlHoch();
