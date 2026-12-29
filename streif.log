@@ -1,0 +1,199 @@
+0 Mesh  22168 MeshLambertMaterial    
+1 Mesh  10098 MeshLambertMaterial    
+2 Mesh 32 98 MeshPhongMaterial   wirft 
+3 Mesh 71 6 MeshLambertMaterial  0.36  
+4 Mesh 0 3168 MeshLambertMaterial  0.5  
+5 Mesh 1 3552 MeshLambertMaterial  0.5  
+6 Mesh 0 3168 MeshLambertMaterial  0.5  
+7 Mesh 72 6 MeshBasicMaterial   wirft 
+8 Mesh 72 12 MeshBasicMaterial   wirft 
+9 Mesh 18 6 MeshLambertMaterial  0.36  
+10 Mesh 0 828 MeshLambertMaterial  0.5  
+11 Mesh 0 828 MeshLambertMaterial  0.5  
+12 Mesh 0 828 MeshLambertMaterial  0.5  
+13 Mesh 18 6 MeshBasicMaterial   wirft 
+14 Mesh 18 12 MeshBasicMaterial   wirft 
+15 Mesh 24 6 MeshLambertMaterial  0.36  
+16 Mesh 0 1422 MeshLambertMaterial  0.5  
+17 Mesh 0 1422 MeshLambertMaterial  0.5  
+18 Mesh 0 1422 MeshLambertMaterial  0.5  
+19 Mesh 24 6 MeshBasicMaterial   wirft 
+20 Mesh 24 12 MeshBasicMaterial   wirft 
+21 Mesh 0 6 MeshLambertMaterial  0.36  
+22 Mesh 0 954 MeshLambertMaterial  0.5  
+23 Mesh 0 1230 MeshLambertMaterial  0.5  
+24 Mesh 0 954 MeshLambertMaterial  0.5  
+25 Mesh 690 6 MeshLambertMaterial  0.36  
+26 Mesh 3 258 MeshLambertMaterial  0.5  
+27 Mesh 4 258 MeshLambertMaterial  0.5  
+28 Mesh 3 258 MeshLambertMaterial  0.5  
+29 Mesh 700 6 MeshBasicMaterial   wirft 
+30 Mesh 110 3900 MeshPhongMaterial    
+31 Mesh 300 1980 MeshStandardMaterial    
+32 Mesh 360 42 MeshLambertMaterial  0.45  
+33 Mesh 1000 30 MeshLambertMaterial  0.45  
+34 Mesh  8 MeshLambertMaterial  0.5  
+35 Mesh  8 MeshLambertMaterial  0.5  
+36 Mesh  561 ShaderMaterial    
+37 Mesh  25974 MeshBasicMaterial    
+38 Mesh 120 4 MeshBasicMaterial transp   
+39 Mesh  4 ShaderMaterial transp   
+40 Mesh  4 ShaderMaterial transp   
+41 Mesh 700 4 MeshBasicMaterial transp   
+42 Mesh 0 4 MeshBasicMaterial transp   
+43 Mesh 130 4 MeshLambertMaterial transp   
+44 Mesh 0 1482 MeshLambertMaterial    
+45 Mesh 0 96 MeshLambertMaterial    
+46 Mesh 1 132 MeshLambertMaterial    
+47 Mesh 0 564 MeshLambertMaterial    
+48 Mesh 0 132 MeshLambertMaterial    
+49 Mesh 0 240 MeshLambertMaterial    
+50 Mesh 0 105 MeshLambertMaterial    
+51 Mesh 0 42 MeshLambertMaterial    
+52 Mesh  3 MeshBasicMaterial    
+53 Mesh 9 12043 MeshStandardMaterial    
+54 Mesh 10 12043 MeshStandardMaterial    
+55 Mesh 9 12043 MeshStandardMaterial    
+56 Mesh 10 12043 MeshStandardMaterial    
+57 Mesh 39 1445 MeshBasicMaterial   wirft 
+58 Mesh 1 1274 MeshBasicMaterial   wirft 
+59 Mesh 20 11119 MeshStandardMaterial    
+60 Mesh 20 11119 MeshStandardMaterial    
+61 Mesh 14 11119 MeshStandardMaterial    
+62 Mesh 21 11119 MeshStandardMaterial    
+63 Mesh 75 1352 MeshBasicMaterial   wirft 
+64 Mesh 1 652 MeshBasicMaterial   wirft 
+65 Mesh 1 10786 MeshStandardMaterial    
+66 Mesh 1 1427 MeshBasicMaterial   wirft 
+67 Mesh 1 10535 MeshStandardMaterial    
+68 Mesh 1 10535 MeshStandardMaterial    
+69 Mesh 2 1392 MeshBasicMaterial   wirft 
+70 Mesh 0 612 MeshStandardMaterial   wirft 
+71 Mesh 3 3840 MeshStandardMaterial    
+72 Mesh 6 960 MeshStandardMaterial    
+73 Mesh 20 960 MeshStandardMaterial    
+74 Mesh 3 960 MeshStandardMaterial    
+75 Mesh 7 3690 MeshStandardMaterial   wirft 
+76 Mesh 0 4206 MeshStandardMaterial   wirft 
+77 Mesh 4 282 MeshStandardMaterial   wirft 
+78 Mesh 7 510 MeshStandardMaterial   wirft 
+79 Mesh 2 720 MeshStandardMaterial   wirft 
+80 Mesh 4 1152 MeshStandardMaterial   wirft 
+81 Mesh  114 MeshBasicMaterial transp   
+82 Mesh  46 MeshLambertMaterial   wirft 
+83 Mesh  27 MeshLambertMaterial   wirft 
+84 Mesh  63 MeshLambertMaterial   wirft 
+85 Mesh  40 MeshLambertMaterial   wirft 
+86 Mesh  63 MeshLambertMaterial   wirft 
+87 Mesh  63 MeshLambertMaterial   wirft 
+88 Mesh  45 MeshLambertMaterial  0.5 wirft 
+89 Mesh  114 MeshBasicMaterial transp   
+90 Mesh  46 MeshLambertMaterial   wirft 
+91 Mesh  27 MeshLambertMaterial   wirft 
+92 Mesh  63 MeshLambertMaterial   wirft 
+93 Mesh  40 MeshLambertMaterial   wirft 
+94 Mesh  63 MeshLambertMaterial   wirft 
+95 Mesh  63 MeshLambertMaterial   wirft 
+96 Mesh  45 MeshLambertMaterial  0.5 wirft 
+97 Mesh  114 MeshBasicMaterial transp   
+98 Mesh  46 MeshLambertMaterial   wirft 
+99 Mesh  27 MeshLambertMaterial   wirft 
+100 Mesh  63 MeshLambertMaterial   wirft 
+101 Mesh  40 MeshLambertMaterial   wirft 
+102 Mesh  63 MeshLambertMaterial   wirft 
+103 Mesh  63 MeshLambertMaterial   wirft 
+104 Mesh  45 MeshLambertMaterial  0.5 wirft 
+105 Mesh  114 MeshBasicMaterial transp   
+106 Mesh  46 MeshLambertMaterial   wirft 
+107 Mesh  27 MeshLambertMaterial   wirft 
+108 Mesh  63 MeshLambertMaterial   wirft 
+109 Mesh  40 MeshLambertMaterial   wirft 
+110 Mesh  63 MeshLambertMaterial   wirft 
+111 Mesh  63 MeshLambertMaterial   wirft 
+112 Mesh  45 MeshLambertMaterial  0.5 wirft 
+113 Mesh  114 MeshBasicMaterial transp   
+114 Mesh  46 MeshLambertMaterial   wirft 
+115 Mesh  27 MeshLambertMaterial   wirft 
+116 Mesh  63 MeshLambertMaterial   wirft 
+117 Mesh  40 MeshLambertMaterial   wirft 
+118 Mesh  63 MeshLambertMaterial   wirft 
+119 Mesh  63 MeshLambertMaterial   wirft 
+120 Mesh  45 MeshLambertMaterial  0.5 wirft 
+121 Mesh  114 MeshBasicMaterial transp   
+122 Mesh  46 MeshLambertMaterial   wirft 
+123 Mesh  27 MeshLambertMaterial   wirft 
+124 Mesh  63 MeshLambertMaterial   wirft 
+125 Mesh  40 MeshLambertMaterial   wirft 
+126 Mesh  63 MeshLambertMaterial   wirft 
+127 Mesh  63 MeshLambertMaterial   wirft 
+128 Mesh  45 MeshLambertMaterial  0.5 wirft 
+129 Mesh  114 MeshBasicMaterial transp   
+130 Mesh  46 MeshLambertMaterial   wirft 
+131 Mesh  27 MeshLambertMaterial   wirft 
+132 Mesh  63 MeshLambertMaterial   wirft 
+133 Mesh  40 MeshLambertMaterial   wirft 
+134 Mesh  63 MeshLambertMaterial   wirft 
+135 Mesh  63 MeshLambertMaterial   wirft 
+136 Mesh  45 MeshLambertMaterial  0.5 wirft 
+137 Mesh  114 MeshBasicMaterial transp   
+138 Mesh  46 MeshLambertMaterial   wirft 
+139 Mesh  27 MeshLambertMaterial   wirft 
+140 Mesh  63 MeshLambertMaterial   wirft 
+141 Mesh  40 MeshLambertMaterial   wirft 
+142 Mesh  63 MeshLambertMaterial   wirft 
+143 Mesh  63 MeshLambertMaterial   wirft 
+144 Mesh  45 MeshLambertMaterial  0.5 wirft 
+145 Mesh  114 MeshBasicMaterial transp   
+146 Mesh  46 MeshLambertMaterial   wirft 
+147 Mesh  27 MeshLambertMaterial   wirft 
+148 Mesh  63 MeshLambertMaterial   wirft 
+149 Mesh  40 MeshLambertMaterial   wirft 
+150 Mesh  63 MeshLambertMaterial   wirft 
+151 Mesh  63 MeshLambertMaterial   wirft 
+152 Mesh  45 MeshLambertMaterial  0.5 wirft 
+153 Mesh  114 MeshBasicMaterial transp   
+154 Mesh  46 MeshLambertMaterial   wirft 
+155 Mesh  27 MeshLambertMaterial   wirft 
+156 Mesh  63 MeshLambertMaterial   wirft 
+157 Mesh  40 MeshLambertMaterial   wirft 
+158 Mesh  63 MeshLambertMaterial   wirft 
+159 Mesh  63 MeshLambertMaterial   wirft 
+160 Mesh  45 MeshLambertMaterial  0.5 wirft 
+161 Mesh  114 MeshBasicMaterial transp   
+162 Mesh  46 MeshLambertMaterial   wirft 
+163 Mesh  27 MeshLambertMaterial   wirft 
+164 Mesh  63 MeshLambertMaterial   wirft 
+165 Mesh  40 MeshLambertMaterial   wirft 
+166 Mesh  63 MeshLambertMaterial   wirft 
+167 Mesh  63 MeshLambertMaterial   wirft 
+168 Mesh  45 MeshLambertMaterial  0.5 wirft 
+169 Mesh  114 MeshBasicMaterial transp   
+170 Mesh  46 MeshLambertMaterial   wirft 
+171 Mesh  27 MeshLambertMaterial   wirft 
+172 Mesh  63 MeshLambertMaterial   wirft 
+173 Mesh  40 MeshLambertMaterial   wirft 
+174 Mesh  63 MeshLambertMaterial   wirft 
+175 Mesh  63 MeshLambertMaterial   wirft 
+176 Mesh  45 MeshLambertMaterial  0.5 wirft 
+177 Mesh  114 MeshBasicMaterial transp   
+178 Mesh  46 MeshLambertMaterial   wirft 
+179 Mesh  27 MeshLambertMaterial   wirft 
+180 Mesh  63 MeshLambertMaterial   wirft 
+181 Mesh  40 MeshLambertMaterial   wirft 
+182 Mesh  63 MeshLambertMaterial   wirft 
+183 Mesh  63 MeshLambertMaterial   wirft 
+184 Mesh  45 MeshLambertMaterial  0.5 wirft 
+185 Mesh  114 MeshBasicMaterial transp   
+186 Mesh  46 MeshLambertMaterial   wirft 
+187 Mesh  27 MeshLambertMaterial   wirft 
+188 Mesh  63 MeshLambertMaterial   wirft 
+189 Mesh  40 MeshLambertMaterial   wirft 
+190 Mesh  63 MeshLambertMaterial   wirft 
+191 Mesh  63 MeshLambertMaterial   wirft 
+192 Mesh  45 MeshLambertMaterial  0.5 wirft 
+193 Mesh 24 1980 MeshStandardMaterial    
+194 Mesh 7 42 MeshLambertMaterial  0.45  
+195 Mesh 50 30 MeshLambertMaterial  0.45  
+196 Mesh  88 MeshBasicMaterial transp   
+fertig
+ENDE 0 nach 795 s
