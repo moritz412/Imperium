@@ -1,0 +1,21 @@
+Momente: [{"typ":"stoss","uhr":14.600000000000072,"shot":"linie+","wert":60}]  abgelehnt: []
+PASS Schlacht entschieden  ["ende",177.25]
+PASS Mindestens ein Moment (erster Zusammenstoß)  ["stoss"]
+PASS Höchstens drei  1
+PASS Mindestens 60 s Abstand  [15]
+PASS Schalter aus: kein Moment  []
+PASS Gleiche Saat, gleicher Ausgang mit und ohne  {"a":177.25,"b":177.25,"anders":0}
+PASS Stoß-Moment läuft, Zeitlupe
+PASS Feldherr fällt: Moment  []
+PASS Kamera ist im Moment woanders
+PASS Nach dem Ende genau zurück  {"vor":[57.85262209288095,53.084332972946676,61.8126347256176,45,2,0],"nach":[57.85262209288095,53.084332972946676,61.8126347256176,45,2,0]}
+PASS Moment für den Tipp da  []
+PASS Tipp bricht sofort ab
+PASS Kamera genau zurück  [[0.3,0.7,80,0,0],[0.3,0.7,80,0,0]]
+PASS Der Tipp ist kein Befehl und ändert die Auswahl nicht  [[0],[0]]
+PASS Danach ist die Oberfläche wieder bedienbar
+PASS Bei hohem Tempo kein Moment  {"r":false,"g":["schnell"]}
+PASS Während der Finger liegt kein Moment  {"r":false,"g":["eingabe"]}
+PASS keine Fehler  []
+18/18
+ENDE 0 nach 237 s

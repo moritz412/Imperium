@@ -1,0 +1,7 @@
+stoss: stoss linie+ wert 53
+feld: KEIN MOMENT []
+flanke: KEIN MOMENT [{"typ":"flanke","grund":"not","uhr":61.735882523146756}]
+Phase ende sieg
+ende: ende jubel- wert 44
+tor: tor davor- wert 44
+ENDE 0 nach 436 s
