@@ -1,0 +1,7 @@
+// node -r ./cloud.js tiefe_mess.js – welche Tiefengenauigkeit haben die Zwischenbilder? (29.12.: 16 Bit gaben Streifen auf Trittspuren)
+const {chromium}=require('playwright');const PORT=process.env.PORT||8772;
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:900,height:640},deviceScaleFactor:1});p.setDefaultTimeout(900000);p.on('console',m=>{if(/GL_|INVALID|WebGL/i.test(m.text()))console.log('GL',m.text().slice(0,300));});await p.route(/fonts\.g/,r=>r.abort());
+await p.addInitScript(()=>{window.__rb=[];const G=WebGL2RenderingContext.prototype;for(const n of['renderbufferStorageMultisample','renderbufferStorage','texImage2D']){const f=G[n];G[n]=function(...a){const r=f.apply(this,a);const i=n==='texImage2D'?a[2]:n==='renderbufferStorage'?a[1]:a[2];if([33189,33190,36012,35056,34041,36013].includes(i)){const e={n,i,a:a.slice(0,6).join(','),bits:n==='texImage2D'?0:this.getRenderbufferParameter(this.RENDERBUFFER,this.RENDERBUFFER_DEPTH_SIZE)};window.__rb.push(e);}return r;};}});
+await p.goto(`http://localhost:${PORT}/dev/proto/schlacht_spiel.html?g=hoch&klima=gemaessigt&saat=5&gel=plain`);await p.waitForFunction(()=>window.SCHLACHT&&SCHLACHT.phase==='aufstellung');await p.waitForTimeout(4000);
+const r=await p.evaluate(()=>{const gl=SCHLACHT._szene.renderer.getContext();return{rb:__rb,err:gl.getError(),bild:SCHLACHT.bild,standard:gl.getParameter(gl.DEPTH_BITS)};});console.log(JSON.stringify(r,null,1));
+await b.close();})().catch(e=>{console.log('ABBRUCH',(e.stack||e.message).slice(0,600));process.exit(1);});
