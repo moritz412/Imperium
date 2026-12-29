@@ -1,0 +1,16 @@
+stoss_napoleon geladen mit Vorlauf in 34.0 s {"vorlauf":0.57,"einheiten":10,"figuren":288,"fern":[[0,"kugel",false,-1,false,"steht",960],[1,"kugel",false,-1,false,"steht",960],[2,"kugel",false,-1,false,"steht",960],[3,"kugel",false,-1,false,"steht",960]],"front":[[-90,27],[-60,-5],[-30,-17],[0,-19],[30,-14],[60,-2],[90,15]],"sonne":[0.44,0.37,0.82],"spitzen":[[[5,-30,-118,"steht"],[6,-17,-118,"steht"],[7,-6,-118,"steht"],[8,6,-118,"steht"],[9,18,-118,"steht"]],[[0,-17,-19,"steht"],[1,102,33,"steht"],[2,-97,71,"steht"],[3,70,8,"steht"],[4,-83,27,"steht"]]]}
+Bilder 67 bis 71 : 144.9 s = 29.0 s je Bild
+feuerpfeile geladen mit Vorlauf in 32.9 s {"vorlauf":11,"einheiten":13,"figuren":700,"fern":[[0,"pfeil",true,-1,true,"steht",999],[1,"pfeil",true,-1,true,"steht",999],[2,"pfeil",true,-1,true,"steht",999],[3,"pfeil",true,-1,true,"steht",999]],"front":[[-90,27],[-60,-5],[-30,-17],[0,-19],[30,-14],[60,-2],[90,15]],"sonne":[0.31,0.06,0.95],"spitzen":[[[0,-37,-67,"steht"],[1,-12,-68,"steht"],[2,13,-68,"steht"],[3,39,-69,"steht"],[4,-36,-35,"marsch"],[5,-13,-38,"marsch"]],[[9,-22,135,"steht"],[10,-5,138,"steht"],[11,12,140,"steht"],[12,29,141,"steht"]]]}
+Bild 0 23.4 s
+Bild 8 20.8 s
+Bild 16 20.8 s
+Bild 24 20.8 s
+Bild 32 20.9 s
+Bild 40 20.8 s
+Bild 48 20.5 s
+Bild 56 20.4 s
+Bild 64 20.4 s
+Bilder 0 bis 71 : 1492.5 s = 20.7 s je Bild
+MESS stoss_ritter {"figuren":162,"bilder":67,"neustart":10,"posen":21,"blick":0,"ruck":0,"flugHoch":0.158,"versatzFuss":1.999,"versatzReiter":1.501,"kameraRuck":0.011,"clipWechselJeSek":0.67,"neustartAnteil":0.00094,"posenAnteil":0.00196,"blickAnteil":0,"ruckAnteil":0,"stuerze":100,"nachClip":{"g_fall_knie":{"n":41,"hoch":0.11,"weg":1.01},"g_fall_schild":{"n":21,"hoch":0.12,"weg":0.68},"g_fall_hinten":{"n":14,"hoch":0.1,"weg":2},"g_fall_seite":{"n":18,"hoch":0.16,"weg":1.21},"sterben_knie":{"n":6,"hoch":0.16,"weg":1.5}},"wer":{"posen:wehr/tot/g_fall_knie":13,"posen:wehr/tot/g_fall_schild":7,"neustart:wehr/tot/g_fall_knie":6,"neustart:wehr/tot/g_fall_schild":2,"posen:wehr/sticht/stoss_speer2":1,"neustart:wehr/tot/g_fall_hinten":1,"neustart:wehr/tot/g_fall_seite":1}}
+FAIL stoss_ritter neustart flugHoch versatzFuss
+ENDE 1 nach 1747 s
