@@ -416,7 +416,7 @@ function linienTick(u,dt){   // je Kampfschritt: Fühlung, Ringen und Atempause
 /* Der Augenblick des Zusammenpralls, je Gattung anders (nur Darstellung und Klang; Roemer und Piken halten das erste Glied kurz fest) */
 function aufprallLinie(u,F){
   const sx=Math.sin(u.f),sz=Math.cos(u.f),vor=(u.tief-1)/2*u.abz+.8;
-  formBruch(u,F);
+  formBruch(u,F);prallBild(u,F);
   if(u.stoss||!F.knall||schlachtZ-F.knallZ>2){ereignis('aufprall_linie',u.cx+sx*vor,u.cz+sz*vor,Math.random()*.15);
     for(let k=0;k<5;k++){const q=(Math.random()-.5)*u.br*u.abz;staub(u.cx+sx*vor+sz*q,u.cz+sz*vor-sx*q,2,1.2,.4);}}
   const regt=(id,ci,d,tp)=>{if(id<0||sAct[id]!==A_NIX||sSt[id]>S_KAMPF||sRt[id])return;setClip(id,ci,tp||1,true);sGest[id]=d;sDreh[id]=0;};
