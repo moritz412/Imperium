@@ -2,6 +2,7 @@
   python3 trailer.py dreh    <ordner> [breite=1280] [proben=4] [bps=24] [nur=a,b]   Bilder auf den Pruef-Rechnern rechnen (8 gleichzeitig)
   python3 trailer.py montage <ordner> <ziel.mp4> [breite=1280] [bps=24]             Siegel, Unschaerfe, Schnitt, Ton
   Endfassung in einem Befehl:  python3 trailer.py alles <ordner> <ziel.mp4> 1920 8 30
+Nachtdreh der Endfassung: bash nacht.sh (prueft die Zweige, holt main, baut, dreht, schneidet).
 Die Rechner-Zeit je Bild (s bei 1280 px, 4 Proben) steht in der Liste und dient nur dem Aufteilen in Auftraege."""
 import sys,os,glob,json,re,shutil,subprocess,tempfile,math
 import numpy as np,cv2
@@ -10,19 +11,20 @@ HIER=os.path.dirname(os.path.abspath(__file__));WURZ=os.path.abspath(os.path.joi
 TON=os.path.join(HIER,'..','proto','ton')
 # (Name, Kamera, Beginn in s, Dauer in s, s je Bild, Nachunschaerfe)
 LISTE=[('siegel',None,0,1.8,0,0),
- ('aufmarsch',0,0,3.0,32,.5),
- ('anmarsch',0,0,3.0,36,.5),
+ ('aufmarsch',0,0,3.0,55,.5),
+ ('anmarsch',0,0,3.0,46,.5),
  ('stoss_antike',0,0,3.4,30,.5),
  ('stoss_ritter',0,0,2.8,32,.5),
  ('stoss_neuzeit',0,0,2.8,32,.5),
- ('stoss_napoleon',0,0,3.0,34,.5),
+ ('stoss_napoleon',0,0,3.0,47,.5),
  ('feuerpfeile',0,0,3.0,24,0),
- ('salve',1,0,2.4,62,0),
+ ('salve',1,0,2.4,70,0),
  ('finale',0,0,5.0,34,.3),
  ('logo',None,0,2.8,0,0)]
 
 # Nur fuer die Montage (gedreht wird immer nach LISTE): (Einstieg s, Laenge s, Ausschnitt-Vergroesserung, Mitte x, Mitte y)
-SCHNITT={"salve":(.125,2.25,1.12,.42,.5),"finale":(0,4.2,1,.5,.5)}
+SCHNITT={"stoss_antike":(.35,3.05,1,.5,.5),"stoss_napoleon":(0,2.75,1,.5,.5),"feuerpfeile":(0,1.9,1,.5,.5),
+         "salve":(.125,2.25,1.12,.42,.5),"finale":(0,4.2,1,.5,.5)}
 def schnitt(name,dauer): return SCHNITT.get(name,(0,dauer,1,.5,.5))
 
 def pruef(*a): return subprocess.run(a,capture_output=True,text=True)
@@ -32,7 +34,8 @@ def dreh(ordner,breite=1280,proben=4,bps=24,nur=None):
     jobs=[]
     for name,kam,t0,dauer,kost,_ in LISTE:
         if kam is None or (nur and name not in nur): continue
-        ab=round(t0*bps);n=round(dauer*bps);st=max(1,math.ceil(n*kost*faktor/1700));g=math.ceil(n/st)
+        ab=round(t0*bps);n=round(sum(schnitt(name,dauer)[:2])*bps);   # nur drehen, was die Montage zeigt
+        st=max(1,math.ceil(n*kost*faktor/1700));g=math.ceil(n/st)
         for a in range(ab,ab+n,g):
             if all(os.path.exists(os.path.join(ordner,name,f'bild_f_{name}_{i:04d}.jpg')) for i in range(a,min(ab+n,a+g))): continue  # schon gedreht
             jobs.append((name,kam,a,min(ab+n,a+g),min(ab+n,a+g)-a,kost*faktor*min(g,n-(a-ab))))
@@ -56,8 +59,8 @@ def dreh(ordner,breite=1280,proben=4,bps=24,nur=None):
         shutil.rmtree(f'/tmp/erg_{pn}',ignore_errors=True)
     for name,kam,t0,dauer,_,_ in LISTE:
         if kam is None or (nur and name not in nur): continue
-        ist=len(glob.glob(os.path.join(ordner,name,'*.jpg')));print(name,ist,'von',round(dauer*bps))
-        if ist<round(dauer*bps): fehlt.append(name)
+        ist=len(glob.glob(os.path.join(ordner,name,'*.jpg')));soll=round(sum(schnitt(name,dauer)[:2])*bps);print(name,ist,'von',soll)
+        if ist<soll: fehlt.append(name)
     return fehlt
 
 # ---------- Siegel und Abschluss ----------
@@ -110,8 +113,9 @@ def karte(art,n,W,H,bps):
 def montage(ordner,ziel,breite=1280,bps=24):
     W=breite;H={1280:544,1920:816}.get(W,round(W*.425)//2*2)
     tmp=tempfile.mkdtemp();roh=os.path.join(tmp,'bild.mp4')
+    deckel=int(23e6*8/sum(schnitt(x[0],x[3])[1] for x in LISTE))-200000   # Datei bleibt unter 25 MB
     enc=subprocess.Popen(['ffmpeg','-loglevel','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(bps),'-i','-',
-        '-c:v','libx264','-preset','slow','-crf','21','-pix_fmt','yuv420p',roh],stdin=subprocess.PIPE)
+        '-c:v','libx264','-preset','slow','-crf','21','-maxrate',str(deckel),'-bufsize',str(2*deckel),'-pix_fmt','yuv420p',roh],stdin=subprocess.PIPE)
     zeiten={};t=0
     for name,kam,t0,dauer,_,S in LISTE:
         ein,dauer,zoom,cx,cy=schnitt(name,dauer);n=round(dauer*bps);ab=round(ein*bps);zeiten[name]=(t,t+n/bps);t+=n/bps
@@ -149,21 +153,21 @@ def ton(z,ENDE,roh,ziel,tmp):
     a=lambda n:z[n][0]
     T('s_gong_1',.33,2.4,-3,.01,1.2);T('s_trommel_krieg_1',.33,1.6,-6,.01,.6)
     T('s_wind_1',a('aufmarsch')-.4,6,-10,.6,1);T('s_marsch_1',a('aufmarsch'),3.2,-5,.3,.4);T('s_marsch_2',a('anmarsch'),3.2,-4,.2,.2);T('s_horn_1',a('aufmarsch')+.2,3,-9)
-    T('m_aufmarsch_rom_b',a('aufmarsch')-.3,a('stoss_antike')-a('aufmarsch')+1.2,-7,.8,.3);T('s_kriegsgeschrei_1',a('anmarsch')+1.6,2.4,-6,.2,.5)
-    h=a('stoss_antike')+.9
+    T('m_aufmarsch_rom_b',a('aufmarsch')-.3,a('stoss_antike')-a('aufmarsch')+1.75,-7,.8,.25);T('s_kriegsgeschrei_1',a('anmarsch')+1.6,2.4,-6,.2,.5)
+    h=a('stoss_antike')+1.45   # Einsaetze an den gedrehten Bildern abgelesen
     T('s_aufprall_linie_1',h-.08,2.6,1);T('s_schild_1',h,1.2,-3);T('s_schildstoss_1',h+.3,1.2,-4)
     T('m_kampf_1_a',h,a('feuerpfeile')-h+.3,-6,.05,.5);T('s_kampflaerm_nah_1',h+.3,a('stoss_ritter')-h,-8,.3,.4)
-    r=a('stoss_ritter');T('s_huf_donner_2',r-.2,1.4,-2,.1,.3);T('s_reiter_aufprall_1',r+.84,2.2,1);T('s_speer_1',r+.9,1.2,-5);T('s_wiehern_1',r+1.5,1.3,-9)
-    p=a('stoss_neuzeit');T('s_sturm_1',p-.1,1.5,-7);T('s_aufprall_linie_2',p+.82,2.2,0);T('s_speer_3',p+.95,1.2,-5);T('s_kampflaerm_nah_3',p+1,2,-8)
+    r=a('stoss_ritter');T('s_huf_donner_2',r-.2,1.4,-2,.1,.3);T('s_reiter_aufprall_1',r+1.2,2.2,1);T('s_speer_1',r+1.26,1.2,-5);T('s_wiehern_1',r+1.5,1.3,-9)
+    p=a('stoss_neuzeit');T('s_sturm_1',p-.1,1.5,-7);T('s_aufprall_linie_2',p+1.3,1.6,0);T('s_speer_3',p+1.4,1.2,-5);T('s_kampflaerm_nah_3',p+1.45,1.5,-8)
     n=a('stoss_napoleon')
-    for k in range(7): T(f's_muskete_{k%5+1}',n+.33+k*.035,1.6,-6)
-    T('s_aufprall_linie_3',n+.82,2.2,1);T('s_kampflaerm_nah_2',n+1,2.2,-8)
+    for k in range(7): T(f's_muskete_{k%5+1}',n+.5+k*.035,1.6,-6)
+    T('s_aufprall_linie_3',n+1.4,1.6,1);T('s_kampflaerm_nah_2',n+1.5,1.4,-8)
     f=a('feuerpfeile')
     for k in range(4): T(f's_pfeil_{k+1}',f+.05+k*.13,1.5,-4)
     T('s_feuer_1',f+.4,3,-7,.3,.6);T('m_hoehepunkt_2_a',f-.2,a('finale')-f+.3,-6,.5,.08)
     s=a('salve')
     for k in range(10): T(f's_muskete_{k%5+1}',s+.4+k*.04,1.8,-5)
-    T('s_kanone_1',s+.35,2,0);T('s_kanone_2',s+1.5,.9,-4,.01,.1)
+    T('s_kanone_1',s+.35,2,0);T('s_kanone_2',s+1.35,.9,-4,.01,.1)
     fi=a('finale');T('s_wind_2',fi,5,-6,.5,.8);T('s_feuer_1',fi+.2,4.8,-13,.5,.8);T('s_glocke_1',fi+1,3.5,-9);T('m_ruhe_2_a',fi+.4,a('logo')-fi-.4,-12,1.2,.4)
     l=a('logo');T('s_gong_1',l+.05,ENDE-l,0,.01,1.2);T('s_trommel_krieg_1',l+.05,2,-4,.01,.8);T('m_sieg_1_a',l,ENDE-l,-8,.2,1.2)
     args=['ffmpeg','-loglevel','error','-y'];fil=[];aus=[]
@@ -176,7 +180,7 @@ def ton(z,ENDE,roh,ziel,tmp):
     m=subprocess.run(['ffmpeg','-hide_banner','-i',wav,'-af','loudnorm=I=-15:TP=-1:LRA=14:print_format=json','-f','null','-'],capture_output=True,text=True).stderr
     j=json.loads(m[m.rindex('{'):m.rindex('}')+1])
     ln=f"loudnorm=I=-15:TP=-1:LRA=14:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}"
-    subprocess.run(['ffmpeg','-loglevel','error','-y','-i',roh,'-i',wav,'-map','0:v','-map','1:a','-c:v','copy','-af',ln,'-ar','48000','-c:a','aac','-b:a','192k','-shortest',ziel],check=True)
+    subprocess.run(['ffmpeg','-loglevel','error','-y','-i',roh,'-i',wav,'-map','0:v','-map','1:a','-c:v','copy','-af',ln,'-ar','48000','-c:a','aac','-b:a','192k','-movflags','+faststart','-shortest',ziel],check=True)
 
 if __name__=='__main__':
     m=sys.argv[1];o=sys.argv[2].rstrip('/');a=sys.argv[3:]
