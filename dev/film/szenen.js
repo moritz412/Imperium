@@ -267,9 +267,9 @@ window.SZENEN=(()=>{
     Z.aufmarsch.kams=[t=>{const k=Math.min(1,t/3.2);return{p:[mix(-13,-11.2,k),mix(3.4,3.0,k),mix(-75,-73.2,k)],l:[1.5,1.5,-58],fov:32,f:11,auf:.012,schatten:[0,-58,30]};}];}
   {const F=feld([0,-52],.46,.89);
     Z.anmarsch=Object.assign({ep:0,heer:[...figuren(1,'rom','sword',6),...figuren(0,'kelt','sword',6)],
-      stoss:A=>Object.assign({},F,{baue(B){for(const s of[1,-1])zug(B,s>0?0:1,s,{glieder:7,von:-11,bis:26,dl:1.08,versatz:true,vorn:-7.5,tief:1.15,v:1.35,lauf:()=>A.C.gehen});},
+      stoss:A=>Object.assign({},F,{baue(B){for(const s of[1,-1])zug(B,s>0?0:1,s,{glieder:7,von:-11,bis:26,dl:1.08,versatz:true,vorn:-5.6,tief:1.15,v:1.35,lauf:()=>A.C.gehen});},
         jede(T,H_){staubZug(A,H_,T,this,-10,26,[-13,13]);}})},GOLD,{sonne:[305,13],schattenKarte:2048,weich:.008,vor:.8,staub:0,verschluss:.001,o:Object.assign({},GOLD.o,{bel:1.1,glanz:.5})});
-    Z.anmarsch.kams=[t=>{const k=Math.min(1,t/3.2),d=mix(25,22.5,k),mx=F.M[0],mz=F.M[1];return{p:[mx-F.L[0]*d,mix(8.6,7.4,k),mz-F.L[1]*d],l:[mx+F.L[0]*3,.4,mz+F.L[1]*3],fov:33,f:d+1,auf:.012,schatten:[mx+F.L[0]*6,mz+F.L[1]*6,34]};}];}
+    Z.anmarsch.kams=[t=>{const k=Math.min(1,t/3.2),d=mix(21,18.5,k),mx=F.M[0],mz=F.M[1];return{p:[mx-F.L[0]*d,mix(6.4,5.2,k),mz-F.L[1]*d],l:[mx+F.L[0]*3,.6,mz+F.L[1]*3],fov:35,f:d+1,auf:.012,schatten:[mx+F.L[0]*6,mz+F.L[1]*6,34]};}];}
   /* Spanien gegen Schweden: Pikeniere im Sturm */
   {const F=feld([0,-52],.46,.89);
     Z.stoss_neuzeit=Object.assign({ep:3,heer:[...figuren(1,'span','spear',5),...figuren(0,'schwed','spear',5)],
@@ -289,7 +289,8 @@ window.SZENEN=(()=>{
         for(const[x,z,h]of[[-9,-62,.9],[14,-47,.8]])A.PROPS.fahne(x,A.H(x,z)-.3,z,0x8e1c14,h,t=>.34);
         for(const[x,z,g]of[[-34,52,7],[22,66,8],[48,44,6],[-60,95,8],[4,40,7],[-18,30,5],[34,28,5]]){A.rauch({x,y:6,z,gr:g,al:.38,rate:2,leben:18,art:0,steig:2.4,wx:1.6});const ud=A.STADT.userData;if(ud.zuend){ud.zuend(x,1,z,12);ud.zuend(x+7,1,z-4,10);}}
         for(let i=0;i<16;i++)A.rauch({x:(A.zufall()-.5)*80,y:.3,z:-28-A.zufall()*55,gr:1.7,al:.12,rate:.6,leben:10,steig:.6,art:1});},
-      kams:[t=>{const k=Math.min(1,t/5),u=k*k*(3-2*k);return{p:[mix(10,6,u),mix(2.2,11,u),mix(-86,-93,u)],l:[1,mix(3,1.5,u),-40],fov:33,f:mix(16,34,u),auf:.012,schatten:[0,-58,48]};}]},ASCHE);}
+      kams:[t=>{const k=Math.min(1,t/5),u=k*k*(3-2*k);return{p:[mix(10,6,u),mix(1.7,7,u),mix(-83,-90,u)],l:[1,mix(2.6,1.2,u),-42],fov:33,f:mix(14,30,u),auf:.012,schatten:[0,-58,48]};}]},ASCHE);
+    Z.finale.o=Object.assign({},ASCHE.o,{bel:1.12,kon:.50,sat:.68,schacht:.45,nebel:[.0038,.6,10,.95]});}
 
   /* Hilfsansicht: Draufsicht je Zeit (nur zum Setzen der Kameras) */
   [0,2,3,4].forEach(ep=>{Z['karte'+ep]={ep,sonne:[200,60],heer:[E(1,'rom','spear',0,-40),E(0,'kelt','spear',0,-90)],vor:.1,los(A){aufstellen(A,this.heer);},kams:[{p:[0,330,-41],l:[0,0,-40],fov:42,schatten:[0,0,130]}],himmel:MORGEN.himmel,o:Object.assign({},GOLD.o,{nebel:[0,.6,9,0],schacht:0,bel:1.2,cLuft:[0,0,0]})};});
