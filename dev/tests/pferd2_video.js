@@ -32,7 +32,7 @@ const { chromium } = require('playwright'); const PORT = process.env.PORT || pro
   await schritt(25, 100); o = await ort(rom[0].i); console.log('Kampf', JSON.stringify(o));
   await kam([Math.PI * .72, .16, 9.5, o.x, o.z]); await schritt(15); await film('kampf', 75);
   await kam([Math.PI * .95, .42, 30, o.x, o.z]); await schritt(15); await film('hoehe', 30);
-  console.log('Zustand', JSON.stringify(await p.evaluate(() => { const c = {}; for (let i = 0; i < 2000; i++) { const s = SCHLACHT.soldat(i); if (s && s.pferd && s.st < 3) c[s.pferd] = (c[s.pferd] || 0) + 1; } return { zaehler: SCHLACHT.zaehler.kills, pferde: c }; })));
+  console.log('Zustand', JSON.stringify(await p.evaluate(() => { const c = {}; for (let i = 0; i < 2000; i++) { let s; try { s = SCHLACHT.soldat(i); } catch (e) { break; } if (s && s.pferd && s.st < 3) c[s.pferd] = (c[s.pferd] || 0) + 1; } return { zaehler: SCHLACHT.zaehler.kills, pferde: c }; })));
   console.log(fehler.length ? 'FAIL Seitenfehler ' + fehler.length : 'PASS keine Seitenfehler');
   await b.close();
 })();

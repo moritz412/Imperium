@@ -20,7 +20,7 @@ const { chromium } = require('playwright'); const PORT = process.env.PORT || pro
   await p.waitForFunction(() => window.SCHLACHT && SCHLACHT.phase === 'aufstellung', null, { polling: 500 });
   await p.evaluate(() => SCHLACHT.gefecht('karthago'));
   await p.waitForFunction(() => SCHLACHT.phase === 'aufstellung' && SCHLACHT.units.length > 0, null, { polling: 500 }); await warte(30);
-  const u = await p.evaluate(() => { const u = SCHLACHT.units.find(u => u.side === 0 && /Hastati|Legion/.test(u.name)); let best = null; for (let i = 0; i < 3000; i++) { const s = SCHLACHT.soldat(i); if (!s || s.unit !== u.i) continue; const v = (s.x - u.cx) * Math.sin(u.f) + (s.z - u.cz) * Math.cos(u.f) - .15 * Math.abs((s.x - u.cx) * Math.cos(u.f) - (s.z - u.cz) * Math.sin(u.f)); if (!best || v > best.v) best = { v, x: s.x, z: s.z }; } return { x: best.x, z: best.z, f: u.f, name: u.name }; });
+  const u = await p.evaluate(() => { const u = SCHLACHT.units.find(u => u.side === 0 && /Hastati|Legion/.test(u.name)); let best = null; for (let i = 0; i < 3000; i++) { let s; try { s = SCHLACHT.soldat(i); } catch (e) { break; } if (!s || s.unit !== u.i) continue; const v = (s.x - u.cx) * Math.sin(u.f) + (s.z - u.cz) * Math.cos(u.f) - .15 * Math.abs((s.x - u.cx) * Math.cos(u.f) - (s.z - u.cz) * Math.sin(u.f)); if (!best || v > best.v) best = { v, x: s.x, z: s.z }; } return { x: best.x, z: best.z, f: u.f, name: u.name }; });
   console.log('Einheit', JSON.stringify(u));
   for (const [n, d, pi] of [['nah', 4, .1], ['mittel', 13, .2], ['fern', 40, .5]]) { await p.evaluate(a => SCHLACHT.kamera(...a), [u.f + .3, pi, d, u.x, u.z]); await warte(20); await bild('legion_' + n); }
   await b.close();

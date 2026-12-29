@@ -84,7 +84,7 @@ Reiter: `lanze_gesenkt` ist seit v401 eine Schleife (loop in der Datei gesetzt).
 - `schau.py`: Figuren ohne Browser ansehen.
 
 ## 29.12.2026: Pferde, die teilnehmen
-`pferd_fein.py ../../proto/figuren` (einmal; neue Knochen für Ohren, Kiefer, Mähne, Schweif, Muskeln, Augen), danach `pferd_kampf.py` (wiederholbar; Kampf- und Standbewegungen).
+`pferd_fein.py ../../proto/figuren` (einmal; neue Knochen für Ohren, Kiefer, Mähne, Schweif, Muskeln, Augen), danach `pferd_fell.py` (einmal; Muskeln und Adern aus `vorlagen/pferd_braun.jpg`, KI-erzeugt mit Google Gemini, von Moritz) und `pferd_kampf.py` (wiederholbar; Kampf- und Standbewegungen).
 
 ## 29.12.2026: Gesichter aus Vorlage
 `foto.py` legt `vorlagen/gesicht_a.jpg` (KI-erzeugt mit Google Gemini, von Moritz; erfundener Mann) auf die Köpfe und zieht die Kopfform nach.
