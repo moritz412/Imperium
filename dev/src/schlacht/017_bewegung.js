@@ -163,26 +163,39 @@ function ansturmKontakt(i){   // erster lebender Gegner in 2 m vor dem Reiter ->
     }
 }
 function pferdClip(i,sp,u){   // Pferd: Gangart nach tatsächlicher Geschwindigkeit, Abspielrate = Tempo / Schritttempo des Clips
-  if(pT[i]>0)return;
+  if(pT[i]>0){if(pfNur[i]&&sp>.6&&!u.ele)pT[i]=0;else return;}   // aus der Regung sofort in den Gang, sonst rutscht das Tier
   const cl=KIT[sMk[i]].pcl;let ci;
   if(u.ele){   // Elefant: Stehen, Gehen, Ansturm (Tempo je Clip aus dem Paket, vom Stützfuß gemessen); Panik hat eigenen Clip
     if(sPanK[i]){setClipP(i,P_PANIK,Math.max(.5,Math.min(1.7,sp/((cl[P_PANIK].speed||4.5)*GROSS(i)))));return;}
     if(sp<(pCur[i]===P_ST?.3:.12))ci=P_ST;else if(sp<(pCur[i]===P_ANST?1.8:2.1))ci=P_SCHR;else ci=P_ANST;
     if(ci===P_ST&&tierRegung(i,u))return;setClipP(i,ci,ci===P_ST?1:Math.max(.4,Math.min(1.8,sp/((cl[ci].speed||(ci===P_SCHR?1.8:5.5))*GROSS(i)))));return;
   }
-  if(sp<(pCur[i]===P_ST?.3:.12))ci=P_ST;
+  if(sp<(PF_STAND.has(pCur[i])?.3:.12))ci=P_ST;
   else if(sp<(pCur[i]===P_SCHR?2.2:1.9))ci=P_SCHR;   // Grenzen so, dass jeder Gang in seinem natürlichen Takt bleibt
   else if(sp<(pCur[i]===P_TRAB?4.8:4.4))ci=P_TRAB;
   else ci=(sCh[i]===1||sRush[i]>0||(u.atkT>=0&&u.run&&sp>6))?P_ANST:P_GAL;
-  if(ci===P_ST&&tierRegung(i,u))return;
+  if(ci===P_ST){pferdSteht(i,u);return;}
   if((i*31)%7<3)ci=ci===P_GAL?P_GAL2:ci===P_ANST?P_ANST2:ci;   // knapp die Hälfte galoppiert auf der anderen Hand
-  setClipP(i,ci,ci===P_ST?1:Math.max(.4,Math.min(1.75,sp/((cl[ci].speed||4)*GROSS(i)))));
+  setClipP(i,ci,Math.max(.4,Math.min(1.75,sp/((cl[ci].speed||4)*GROSS(i)))));
 }
 const TIER_RUHE=[P_SCHARR,P_WERF,P_UMS,P_SENK,P_WERF,P_UMS],TIER_ENG=[P_TANZ,P_WERF,P_SCHARR,P_TANZ];
 function tierRegung(i,u){   // Tier im Stand: ab und zu scharren, Kopf werfen, umsehen, Hals senken; nah am Feind tänzelt es. Reines Bild
   if(pCur[i]!==P_ST||Math.random()>(u.state==='kampf'?.0044:.0055))return false;
   const L=u.state==='kampf'||sFoe[i]>=0?TIER_ENG:TIER_RUHE,ci=L[Math.random()*L.length|0],c=KIT[sMk[i]].pcl[ci];if(c.loop&&ci!==P_TANZ)return false;
   const sp=.88+Math.random()*.24,d=setClipP(i,ci,sp,true);pT[i]=(ci===P_TANZ?1.6+Math.random()*2.4:d)-.05;return true;
+}
+/* Pferde nehmen teil (29.12.): im Handgemenge nie still (auf der Stelle stampfen, zurückweichen, drängen, Kopf hochwerfen, selten austreten oder steigen), im Stand davor
+   ruhen, scharren, schnauben. Reines Bild: eigener fester Zufall je Tier, Treffer und Ausgang bleiben */
+const PF_STAND=new Set([P_ST,P_TANZ,P_KAMPF,P_KAMPF2,P_ZUR,P_DRAENG,P_HOCH,P_RUH,P_SCHN,P_SCHARR,P_WERF,P_UMS,P_SENK,P_AUS,P_STEIG,P_STEIG2]);
+const PF_HAND=[[P_KAMPF,.30],[P_KAMPF2,.52],[P_TANZ,.66],[P_ZUR,.76],[P_DRAENG,.86],[P_HOCH,.95],[P_AUS,.98],[P_STEIG,1]],PF_RUHE=[P_SCHARR,P_WERF,P_UMS,P_SENK,P_SCHN,P_SCHN,P_UMS,P_SCHARR];
+const pfKampf=(i,u)=>phase==='schlacht'&&(u.state==='kampf'||sFoe[i]>=0);
+const pfWurf=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x);};
+function pferdSteht(i,u){
+  const kampf=pfKampf(i,u),gang=.86+((i*17)%13)/48;
+  if(kampf){const k=++pfZahl[i],w=pfWurf(i,k),ci=PF_HAND.find(e=>w<e[1])[0],c=KIT[sMk[i]].pcl[ci],v=gang*(.92+pfWurf(i,k+.5)*.2),d=setClipP(i,ci,v,true);
+    pT[i]=c.loop?1.1+pfWurf(i,k+.25)*1.9:d-.05;pfNur[i]=1;return;}
+  if(Math.random()<.006){const ci=PF_RUHE[(pfWurf(i,++pfZahl[i])*PF_RUHE.length)|0];pT[i]=setClipP(i,ci,gang,true)-.05;pfNur[i]=1;return;}
+  setClipP(i,(i*7)%5<2?P_RUH:P_ST,gang);
 }
 const umblick=i=>.5*Math.sin(spielzeit*(.22+(i%7)*.05)+i*2.4);
 function wankt(u,i){   // Moral 25-35: hinten wenden sich erst einzelne, dann mehr
@@ -256,7 +269,8 @@ function figuren(dt){
       sTT[i]-=dt;if(sTT[i]<=0){sTT[i]=.22;elefTrampel(i,3.4,1.0,3.4,true);}
     }
     else if(sTr[i]>0){am=4;hf=true;face=sR[i];}   // Trompeten: das Tier bleibt stehen
-    else if(sJub[i]){am=8;hf=true;face=u.f+sJR[i];}
+    else if(sJub[i]){am=8;hf=true;face=u.f+sJR[i];
+      if(sJub[i]===1&&sJa[i]&&phase==='ende'){const o=i*12;if((spielzeit-sAn[o+2])*sAn[o+3]*30>sAn[o+1]+20+((i*37)%80)){sAn[o+4]=sAn[o];sAn[o+5]=sAn[o+1];sAn[o+6]=sAn[o+2];sAn[o+7]=sAn[o+3];sAn[o+9]=0;sAn[o+10]=spielzeit;jubelBild(i,KIT[sKit[i]],sJit[i]);}}}   // nach einer Pause noch einmal, anders
     else if(st===S_FLIEH){
       if(sDelay[i]<=0){const sp=K.run*sJit[i]*sFSp[i]*(1-.2*sFat[i]);dvx=Math.sin(sFA[i])*sp;dvz=Math.cos(sFA[i])*sp;am=6;hf=true;face=sFA[i];}
       else am=8;
@@ -370,12 +384,12 @@ function figuren(dt){
         else if(u.art&&st===S_FORM&&u.hasDest&&sSlot[i]%u.art.crew<2&&u.art.geraet&&sp>.25&&sp<2.4)setClip(i,C.schieben,Math.max(.5,Math.min(1.5,sp/((KIT[sKit[i]].cl[C.schieben].speed||1.2)*GROSS(i)))));else{
         const cur=sCur[i],laeuft=cur===C.gehen||cur===C.laufen||cur===C.gehen_b||cur===C.laufen_b||cur===C.gehen_sarissa||cur===C.gehen_sarissa_hoch||cur===C.sturm||cur===C.sturm_b||cur===C.vorgehen;
         // Kampf: kein Trippeln – erst ab deutlichem Tempo Gehschritte, und Gehen/Stehen wechseln nicht schneller als alle 0,6 s
-        if(st===S_KAMPF&&sAn[i*12+8]>.5&&spielzeit-sAn[i*12+10]<.6){}
+        if(st===S_KAMPF&&(sJa[i]&&sCur[i]===C.jubeln?sJo[i*5+4]:sAn[i*12+8])>.5&&spielzeit-sAn[i*12+10]<.6){}
         else if(sp>(st===S_KAMPF?(laeuft?.45:.6):(laeuft?.12:.3))){
           const lauf=sp>2.25||((cur===C.laufen||cur===C.laufen_b||cur===C.sturm||cur===C.sturm_b)&&sp>1.95),cl=KIT[sKit[i]].cl;
           let ci=lauf?C.laufen:C.gehen,ref=cl[ci].speed||(lauf?K.run:K.walk);   // gemessenes Schritttempo des Clips (Paket), sonst Einheitentempo
           if(sVar[i]){   // Variante _b für weniger Gleichschritt – nur, wenn ihr Schritttempo ungefähr passt
-            const cb=lauf?C.laufen_b:C.gehen_b,rb=cl[cb].speed||(lauf?K.run:K.walk),r=sp/rb,war=cur===cb;
+            const cb=lauf?C.laufen_b:C.gehen_b,rb=cl[cb].speed||(lauf?K.run:K.walk),r=sp/(cl[cb].speed?(lauf?2.95:1.12):rb),war=cur===cb;   // 29.12.: Wahl mit festem Maß – neue Bewegungsdaten ändern so nie den Ablauf (gleiche Saat)
             if(cl[cb]!==cl[ci]&&r>(war?.6:.75)&&r<(war?1.7:1.4)){ci=cb;ref=rb;}
           }
           if(K.sar&&!lauf&&u.feindD<40&&phase==='schlacht'){ci=(sSlot[i]/u.br|0)>=2?C.gehen_sarissa_hoch:C.gehen_sarissa;ref=cl[ci].speed||K.walk;}   // Vorrücken in Formation nahe am Feind: vorn gefällt, ab dem 3. Glied schräg nach oben
@@ -455,6 +469,7 @@ let tickAcc=0,kiAcc=0;
 function sturmAussichtslos(){let a=0,v=0;const s=angr();for(const u of U){if(gone(u)||u.state==='flieht')continue;if(u.side!==s)v+=u.strength;else if(!u.art)a+=u.strength;}return a<.4*v;}
 function schritt(dt){
   spielzeit+=dt;
+  if(phase==='schlacht'||phase==='ende')kinoTakt(dt);
   if(phase==='schlacht'){
     schlachtZ+=dt;
     tickAcc+=dt;
@@ -462,7 +477,7 @@ function schritt(dt){
     verstTick();punktTick(dt);
     kiAcc+=dt;
     if(kiAcc>=.5){kiAcc=0;if(LAU&&LAU.an)lauerTick();for(const u of U){if(LAU&&(LAU.an||u.side===1&&schlachtZ<LAU.bis))continue;if(u.side===1&&KI_IV>.5){u.kiW+=.5;if(u.kiW<KI_IV-1e-6)continue;u.kiW=0;}ki(u);}}
-    if(schlachtZ>90*ZK&&(aufT_+=dt)>4){aufT_=0;for(const s of[0,1]){if(!KIS[s]||REG||WA&&s!==angr()||U.some(u=>u.side===s&&u.state==='wartet'))continue;let m=0,n=0,g=0;for(const u of U){if(u.side===s){n+=u.np;if(!gone(u)&&u.state!=='flieht')m+=u.strength;}else if(!gone(u)&&u.state!=='flieht')g+=u.strength;}
+    if(schlachtZ>90*ZK&&(aufT_+=dt)>4){aufT_=0;for(const s of[0,1]){if(!KIS[s]||REG&&!REG.kino||WA&&s!==angr()||U.some(u=>u.side===s&&u.state==='wartet'))continue;let m=0,n=0,g=0;for(const u of U){if(u.side===s){n+=u.np;if(!gone(u)&&u.state!=='flieht')m+=u.strength;}else if(!gone(u)&&u.state!=='flieht')g+=u.strength;}
       if(m>0&&(m<n*(WA?.16:.09)&&g>m*5||!WA&&m<n*.04&&m<g||BU&&!BU.st.fin&&m<n*.22&&g>m*.6))for(const u of U)if(u.side===s&&aktiv(u)&&!u.kessel)floh(u);}}   // 27.12.: klägliche Reste des Computers geben auf, statt minutenlang ziellos vor der Mauer zu laufen
     if(!WA&&!LAU&&stillT>45&&schlachtZ>120*ZK&&!U.some(u=>u.state==='wartet')){   // 28.12.: Eine Seite hat nur noch Geschütze, und seit 45 s kämpft oder schießt niemand: Sie zieht ab (beide: die schwächere). Gemessen: 6 von 300 Schlachten standen sonst bis zur Zeitgrenze
       const L=[0,1].map(sd=>U.filter(u=>u.side===sd&&aktiv(u))),m=L.map(q=>q.reduce((n,u)=>n+u.strength,0)),nur=L.map(q=>q.length>0&&q.every(u=>u.art)),sd=nur[0]&&nur[1]?(m[0]<m[1]?0:1):nur[0]?0:nur[1]?1:-1;

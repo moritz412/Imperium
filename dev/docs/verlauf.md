@@ -868,3 +868,36 @@ Tests: kz_t 6/6, smoke, welt_t 7/7, wesen_t 21/21, leiste_t 13/13, tisch_t 12/12
 - Regen, Nebel und Schnee ohne Sonnenhimmel im Licht, Pfützen dunkel. Helle Fassaden mit Zeichnung, SPQR im Gebälk.
 - 48 Stadtteilbilder hinter dem Baumenü mit neuer Grafik neu gerechnet.
 - Tests: smoke 4/4, sturm, burg, orte, zitadelle, ui2 20/20, feuerpfeil 15/15, integ 24/24; besuch 35/35 und stadtbesuch 34/34 auf dem Zweig (gleicher Quelltext, vor den neuen Stadtteilbildern). Echtes iPad und Bildrate nicht getestet.
+
+## v487 (29.12.) Rom: Krüge, Körbe und Joch richtig getragen, natürlichere Haltung
+- Einwohner tragen Lasten mit festen Griffpunkten (Amphore auf der Schulter, Korb, Sack, Joch mit Eimern, Krug auf dem Kopf); Abstand Hand zu Griff höchstens 0,2 cm (gemessen). Stand auf einem Bein, unterschiedliche Statur, wechselnde Gesten im Gespräch.
+- Schwarze Klotzbärte weg: weniger und weichere Bärte, Römer rasiert. Gesichter ruhiger, bleiben von ganz nah grob.
+- Soldaten: Stand mit Standbein und Spielbein, aus Spielhöhe kaum zu sehen. Echte Bewegungsaufnahmen und Pferde folgen.
+- Tests auf dem Endstand: smoke 4/4, besuch 35/35, stadtbesuch 34/34. Bildkosten im Besuch nicht gegen v486 verglichen. Echtes iPad nicht getestet.
+
+## v488 (29.12.) Kinomomente in der Schlacht
+- Kurze Zeitlupe (2,7 s) mit schmalen Balken bei erstem Zusammenstoß, Angriff in Flanke oder Rücken, Sturm aufs Tor und Entscheidung (`015b_kinomoment.js`). Höchstens drei je Schlacht, mindestens 60 s Abstand, keiner während einer Eingabe, bei hohem Tempo oder wenn eine eigene Truppe in Not ist (außer am Schluss). Ein Tipp bricht ab, Schalter „Kinomomente“ im Grafikmenü.
+- Nur mit guter Einstellung: Zusammenstoß mit mindestens 8 Mann je Seite, Tor ab 12 Mann im Bild; sonst kein Moment.
+- Gleiche Saat ergibt mit und ohne Kinomomente denselben Ausgang (Rechenlauf ohne Bild).
+- Tests auf dem Endstand: smoke 4/4, kinomoment 20/20, fuehrung 42/42, integ 24/24, sturm 7/7, zange 6/6, hinterhalt_k 11/11 (die beiden letzten waren veraltet und wurden angepasst). Ton nicht angehört, echtes iPad nicht getestet.
+
+## v489 (29.12.) Neues Licht und neue Farben
+- Bild rechnet in hoher Farbtiefe mit eigener Tonwertkurve (`025z_bildlicht.js`), wenn das Gerät es kann, sonst wie bisher. Raumverschattung nur auf „hoch“, feste Schatten werden bei ruhendem Blick einmal gerechnet (`025x_schattenfest.js`), gebackene Eckschatten an Bauten (`025y_eckschatten.js`).
+- Sonne seitlich und warm, Schatten kühl, Ferne im Dunst, Wolkenschatten, Truppen heller und mit Bodenkontakt. Wiese mit Büscheln und Bodenwellen, Äcker mit Furchen, gedecktes Grün. Dunkle Verläufe der Oberfläche schwächer.
+- Vergleich: `?licht=v486`, Stimmungen `?look=1|2|3` (1 ist Standard).
+- Kosten gegen v486 (Software-Grafik der Cloud, nur Vergleichswert): hoch +12,8 %, mittel +13 %, niedrig unverändert. Grafikspeicher rechnerisch hoch 363 auf 400 MB.
+- Größe der Spielseite 7,9 MB, Grenze in der Strukturprüfung angehoben.
+- Schwach: Burg in der Ferne leicht milchig. Echtes iPad (Farbtiefe, Bildrate) nicht getestet.
+- Rom-Besuch kostet im Vergleichslauf mehr als v487: hoch 3777 statt 2938 ms, mittel 3094 statt 2466 ms je Bild (Software-Grafik, rund +25 bis +29 %). Die Pixeldichte regelt weiter nach.
+- Tests: smoke 4/4, sturm 7/7, kinomoment 20/20, integ 24/24, ui2 20/20, besuch 34/35. Der eine Fehler war die Messung im Bild, in dem die festen Schatten einmal neu gezeichnet werden (Test misst jetzt das ruhige Bild, dieser Teil noch nicht erneut gelaufen).
+
+## v490 (29.12.): Neue Gesichter, Mimik, echte Bewegung, lebendigere Pferde
+- Köpfe aller Truppen und Einwohner neu: 3D-Kopf nach Moritz' Bildvorlagen (Mann vorn/Profil/hinten, Frau vorn), je Volk eigene Kopfform, Haut, Bart, Alter. Werkzeug `dev/pc/figur2/gesicht3d.py`, abschaltbar mit `KOPF3=0`.
+- Mimik im Vertex-Shader: ruhig, angespannt, Schrei, tot, redend (auch Einwohner).
+- Stand, Gang, Angriffe, Treffer, Stürze, Jubel nach Bewegungsaufnahmen (CMU). Pferde mit Ohren, Kopf, Schweif, Scharren.
+- Haar: Strähnen statt Punktmuster. Ursache der Sprenkel: Rauheit über 0,7 galt im Shader als Stoff und bekam ein Webmuster. Haar daher immer unter 0,7 backen.
+- Haarknoten und Jingasa saßen zu hoch und schwebten: behoben.
+- `018b_blickfeld.js`: Soldaten und Streuteile außerhalb des Bildes werden nicht gezeichnet. Dreiecke z. B. Sturm nah 2007 → 951 Tsd., Zeichenaufrufe 363 → 280 (Stufe mittel).
+- Tests Endstand: smoke 4/4, figurheil 5/5, integ 24/24, sturm 7/7, ui2 20/20, kinomoment 20/20. Stand davor (ohne Knoten/Jingasa): besuch 35/35, stadtbesuch 34/34, burg_t ohne Fehler, blickfeld Sturm 7/7, Burg 7/7, Feld (hoch) 5/7: in 2 Bildern 1 bzw. 11 abweichende Pixel.
+- umstellt_t schwankt auch auf v489 (einzelne Werte bis 70 s bei Grenze 60 s), nicht durch diese Version verursacht.
+- Offen: Handgelenksprung in `ueberkopf2`; gleiche Saat läuft wegen der Pferderegungen anders ab als in v489. Echtes iPad nicht getestet.

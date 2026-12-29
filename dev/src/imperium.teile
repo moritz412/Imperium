@@ -38,12 +38,14 @@ schlacht/012b_kornfeld.js
 schlacht/013_weiche_kontaktschatten_figuren_wen.js
 schlacht/014_3_einheiten_soldaten.js
 schlacht/015_4_kampfregeln.js
+schlacht/015b_kinomoment.js
 schlacht/016_verstaerkung.js
 schlacht/016b_feuerpfeile.js
 schlacht/017_bewegung.js
 schlacht/017b_gefuege.js
 schlacht/017c_umstellt.js
 schlacht/017d_gedraenge.js
+schlacht/018b_blickfeld.js
 schlacht/018_darstellung_figuren_ringe_fahnen.js
 schlacht/019_schluesselorte_umkaempften_stadt_e.js
 schlacht/020_6_steuerung.js
@@ -53,6 +55,9 @@ schlacht/022_7_oberflaeche.js
 schlacht/023_daten_symb.js
 schlacht/024_7_oberflaeche_weiter.js
 schlacht/025_7b_ton.js
+schlacht/025x_schattenfest.js
+schlacht/025y_eckschatten.js
+schlacht/025z_bildlicht.js
 schlacht/026_8_ablauf_hauptschleife_test.js
 schlacht/027_boden.js
 schlacht/028_rom_italien.js

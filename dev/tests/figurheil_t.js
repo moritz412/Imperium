@@ -11,7 +11,7 @@ function PRUEFER(){
   window.__heil=function(){
     const F=SCHLACHT._figuren,{KIT,sX,sZ,sSt,sKit,sCur,CN,NA}=F,out=[];
     for(const K of KIT){const namen={};K.pk.clips.forEach(c=>namen[c.row]=c);
-      for(const m of K.im){if(!m.visible||!m.count)continue;const g=m.geometry,P=g.attributes.position.array,BI=g.attributes.aBone.array,BW=g.attributes.aWeight.array,VG=g.attributes.aVG.array,I=g.index.array;
+      for(const m of K.im){if(!m.visible||!m.count)continue;const g=m.geometry,P=g.attributes.position.array,BI=g.attributes.aBone.array,BW=g.attributes.aWeight.array,VG=g.attributes.aVG.array.filter((_,i)=>i%4===0),I=g.index.array;
         const U=m.material.userData.U,D=U.uAnimTex.value.image.data,W=U.uAnimTex.value.image.width,T=U.uTime.value;
         const A=g.attributes.aAnim.array,B=g.attributes.aAnimAlt.array,L=g.attributes.aLoop.array,MI=m.instanceMatrix.array;
         const benutzt=[...new Set(I)],Q=new Float32Array(P.length),mensch=W>=124,haupt=v=>{let j=0;for(let q=1;q<4;q++)if(BW[v*4+q]>BW[v*4+j])j=q;return BI[v*4+j];};

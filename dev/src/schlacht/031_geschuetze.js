@@ -347,6 +347,8 @@ async function beginne(g,grafik){
   {let gr=grafik;
    if(!STUFEN[gr])gr=HANDY?'mittel':'hoch';
    setGrafik(gr);}
+  if(bildAn('eck'))try{eckSchatten();}catch(e){console.warn('Eckschatten',e);}
+  await FOTO.himmelUeberall();if(abbauT)return false;
   sturmBlick();
   phase='aufstellung';TON.bereit();balken(.96);
   uiAktualisieren();
@@ -373,6 +375,7 @@ function abbau(){   // Szene, Geometrien, Texturen, Ton, Zuhörer freigeben; gem
   if(abbauT)return;abbauT=true;phase='aus';
   for(const f of ZL.splice(0))try{f();}catch(e){}
   clearTimeout(hinweisTm);
+  try{SCHFEST.weg();}catch(e){}
   try{TON.abbau();}catch(e){}
   scene.traverse(o=>{
     try{if(o.geometry)o.geometry.dispose();}catch(e){}
@@ -412,6 +415,7 @@ return{
   get punkt(){return PK?{x:PK.x,z:PK.z,r:PK.r,seite:PK.seite,zeit:PK.zeit,uhr:PK.uhr,a:PK.a,d:PK.d,fertig:PK.fertig,ring:!!PK.ring}:null;},
   get _vorst(){return VORST;},_rg:(x,z)=>{RI.at(x,z);return[_wgs,_wgd,_wgr,_wgt];},_gas:(a,b,c,d)=>RI.gasse(a,b,c,d)?[_fx,_fz]:null,
   get tris(){return KIT.map(k=>k.tris);},get _figuren(){return{KIT,sX,sZ,sSt,sUnit,sKit,sCur,CN,NA,U};},   // nur für Tests (figurheil_t.js)
+  get _szene(){return{scene,camera,renderer,KIT,LODV,VEG,UMW,KRAM,GARB,GRAS,KORNR,blobMesh,gelNetz,gelAussen,HSTADT,STUFE,SONNE,SD,H,baueInstanzen,BFELD};},   // nur für Tests (blickfeld_mess.js, blickfeld_t.js)
 _wz:(a,b,c,d,p)=>{let x=c,z=d;if(WA&&wandZiel(a,b,c,d,true)){x=_fx;z=_fz;}const l=Math.hypot(x-a,z-b)||1e-6,k=Math.min(1,1/l);let n=a+(x-a)*k,m=b+(z-b)*k;if(wandPush(n,m,.5,true)){n=_hx;m=_hz;}return[n,m];},get _ri(){return RI;},get _tritt(){return TRITT;},_wehrB(i,q){return wehrBefehl(i,q);},get nachbild(){return NACHB;},get feuer(){return FEU;},get spiegel(){return SPIEGEL;},get sonne(){return SD;},get licht(){return LAGE;},get sonnenkarte(){return SONNE;},get _gl(){return renderer;},_wd(x,z){return wandD(z,x).toFixed(1);},_stB(i,q){return sturmBefehl(i,q);},_innen(u){return wandInnen(u.cz,u.cx);},get _wa(){return WA;},get _veg(){return{N:NEARGEO,S:VEGGEO.stein,A:atlas,T:THREE};},get zaehler(){return zaehler;},
   get zeichnen(){return{aufrufe:renderer.info.render.calls,dreiecke:renderer.info.render.triangles,geometrien:renderer.info.memory.geometries,texturen:renderer.info.memory.textures};},
   stirb(id){sterbeDir(id,0,1,U.find(v=>v.side!==sSide[id]),false);},   /* nur für Bilder und Tests */
@@ -425,7 +429,9 @@ _wz:(a,b,c,d,p)=>{let x=c,z=d;if(WA&&wandZiel(a,b,c,d,true)){x=_fx;z=_fz;}const 
   druck(i,w){if(U[i])U[i].druck=+w||0;},
   tötefeldherr(sd){const g=U.find(u=>u.gen&&u.side===sd&&u.genAlive);if(!g)return false;sHP[g.genId]=0;sterbeDir(g.genId,0,1,U.find(u=>u.side!==sd)||g,1);return true;},
   get ton(){return TON.info();},get geschosse(){return G;},get ereignisse(){return evZ;},get auswahl(){return[...selM];},get schlachtZeit(){return schlachtZ;},
-  zuschlagen,get lauer(){return LAU?{an:LAU.an,teil:LAU.teil,txt:LAU.txt,p:LAU.p}:null;},get regie(){return REG?{k:REG.k,t:REG.t,n:REG.L.length,z:REG.z}:null;},regieAus,_heer(i){return augenblick('heer',i);},_kam(){return[az,el,dist,ziel.x,ziel.z];},get augenblicke(){return AUG.n;},
+  zuschlagen,get lauer(){return LAU?{an:LAU.an,teil:LAU.teil,txt:LAU.txt,p:LAU.p}:null;},get regie(){return REG?{k:REG.k,t:REG.t,n:REG.L.length,z:REG.z,kino:REG.kino}:null;},regieAus,
+  get kino(){return{n:AUG.n,uhr:AUG.uhr,letzt:AUG.letzt,q:AUG.q.map(c=>c.typ),log:AUG.log.slice(),nein:AUG.nein.slice()};},_kinoFrei(){AUG.n=0;AUG.letzt=-1e9;ZIEHT=-1e9;},
+  _kinoSchalter(v){OPT.regie=v;},_kinoNur(t){AUG.nur=t||'';},_kinoHalt(){if(REG)REG.ende=1e15;},_kinoLauf(){return camera.position.toArray().concat(camera.fov,camera.near,REG?1:0);},_kinoWahl(c){const r=kinoWahl(c);return r.e?{shot:r.e.name,wert:r.wert}:r;},_heer(i){return augenblick('heer',i);},_kam(){return[az,el,dist,ziel.x,ziel.z];},get augenblicke(){return AUG.n;},
   start,befehl,angriff,neu,waehle:select,setGrafik,get grafik(){return grafikName;},hoehe:H,wald:WF,vegInfo,lodUpdate,
   kamera(a,e,d,x,z){az=a;el=e;dist=d;ziel.x=x;ziel.z=z;camSetzen();},
   tempo(n){tempoV=Math.max(.1,Math.min(30,+n||1));uiAktualisieren();},
@@ -438,7 +444,7 @@ _wz:(a,b,c,d,p)=>{let x=c,z=d;if(WA&&wandZiel(a,b,c,d,true)){x=_fx;z=_fz;}const 
   _info(){renderer.render(scene,camera);return{calls:renderer.info.render.calls,tri:renderer.info.render.triangles,reihen:KORNR.n};},_kornNah(x,z){if(!KORNR.h)return null;for(let r=0;r<200;r+=4)for(let a=0;a<6.28;a+=.3){const px=x+Math.cos(a)*r,pz=z+Math.sin(a)*r;if(KORNR.h(px,pz)&&KORNR.h(px+14,pz)&&KORNR.h(px-14,pz)&&KORNR.h(px,pz+14)&&KORNR.h(px,pz-14))return[+px.toFixed(1),+pz.toFixed(1)];}return[x,z];},   // nur Tests
   _gf(){gefuegeBild();},bildMann(i){const K=KIT[sKit[i]],r=gAn[i*12];let c=null;for(const n in K.clip)if(K.clip[n].row===r){c=n;break;}return{x:sX[i]+gOX[i],z:sZ[i]+gOZ[i],r:sRt[i]?sR[i]:gRo[i],reit:sRt[i],st:sSt[i],clip:c,sp:gAn[i*12+3],eigen:GFAN?gMo[i]:0,um:sUm[i],tempo:c&&K.clip[c].speed||0,gr:GROSS(i)};},   // nur Tests: der Mann, wie er gezeichnet wird
   _enge:i=>enge(i),_strahl:(i,j)=>sichtStrahl(U[i],U[i].mx,U[i].mz,U[j]),zustand:i=>zustand(U[i])[1],   // nur für Tests
-  hoehe(x,z){return H(x,z);},get wetter(){return WET;},get gelaende(){return{typ:GTYP,klima:GKL,saat:GSAAT,gesetzt:!!GEL,form:LFORM,name:LFORM?LNAME[LFORM]:'',wald:LWALD,acker:LACKER,vorteil:LP?(LP.vs<0?0:1):-1,fluss:FLU?{z:FLU.z,fords:FLU.fords.filter((f,k)=>!FLU.br[k]),bruecken:FLU.fords.filter((f,k)=>FLU.br[k])}:null};},
+  hoehe(x,z){return H(x,z);},get wetter(){return WET;},bildFest(){NACHB.zwang(true);},get licht(){return{bild:NACHB.info,eck:ECK,himmel:!!PROBE,fest:SCHFEST.info};},get gelaende(){return{typ:GTYP,klima:GKL,saat:GSAAT,gesetzt:!!GEL,form:LFORM,name:LFORM?LNAME[LFORM]:'',wald:LWALD,acker:LACKER,vorteil:LP?(LP.vs<0?0:1):-1,fluss:FLU?{z:FLU.z,fords:FLU.fords.filter((f,k)=>!FLU.br[k]),bruecken:FLU.fords.filter((f,k)=>FLU.br[k])}:null};},
   fluss:{aktiv:!!FLU,zAt(x){return FLU?flussZ(x):null;},tief(x,z){return!!FLU&&Math.abs(z-flussZ(x))<FLWB-.6&&!FLU.fords.some((f,k)=>Math.abs(x-f)<ueB(k));},furt:imFurt,bruecke:aufBruecke},
   bildPos(x,z){const v=new THREE.Vector3(x,H(x,z),z).project(camera);return[(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight];},
   verst(i){const u=U[i];return u?{vers:!!u.vers,aufT:+u.aufT.toFixed(2),wald:+WF(u.cx,u.cz).toFixed(2),zustand:zustand(u)[1],ring:u.ring?u.ring.visible:null,bannerAus:u.side===1&&!!u.vers,fkVerst:!!(feinde.find(f=>f.i===i)&&feinde.find(f=>f.i===i).d.classList.contains('verst'))}:null;},

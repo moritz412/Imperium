@@ -33,7 +33,7 @@ def _(f): sampot(f); T.haarschopf(f, DUNK, .0, voll=.014, strubbel=.5); dutt(f);
 def _(f): sampot(f, .66); T.haarschopf(f, DUNK, .02, voll=.014, strubbel=.8); T.ring_rand(f, lambda t: 1.712 + 0 * t, .022, .008, lambda p, n: L.stoff(p, (.62, .58, .50), True), 'stirnband'); T.koecher(f, farbe=(.42, .26, .14)); T.armreif(f, 'Left', metall=True); T.bogen(f, 1.55, 'einfach')
 @kit('S2_so_reiter', 'r_lanze', 'speer', rasse='as')
 def _(f): sampot(f, .60); T.hose(f, (.46, .36, .24)); T.haarschopf(f, DUNK, .0, voll=.012, strubbel=.5); helmkrone(f); T.armreif(f, 'Right', metall=True); T.schild(f, .54, .54, 'rund', woelb=.05, buckel='bronze', rand='bronze', mal=m_stern(10, G), vor=.045); T.speer(f, 2.7, spitze=.26)
-def dutt(f): pr = [(.012, 0), (.030, .012), (.034, .034), (.022, .056), (.001, .062)]; o = (0, T.KY + .030, 1.768); T._k(f, 'dutt', T.dreher(pr, 16, o), T.dreher(pr[::2], 6, o), lambda p, n: L.haar(p, (0, 0, 1), DUNK, 3), 1.)
+def dutt(f): pr = [(.026, 0), (.031, .014), (.035, .034), (.024, .053), (.001, .060)]; o = (0, T.KY + .034, 1.742); T._k(f, 'dutt', T.dreher(pr, 16, o), T.dreher(pr[::2], 6, o), lambda p, n: L.haar(p, (0, 0, 1), DUNK, 3), 1.)
 # ---------- Korea ----------
 KR = dict(ton='ost', bart=.45, haar=DUNK, bein=False, arm=.44)
 def filzhut(f, farbe=(.075, .065, .06)):

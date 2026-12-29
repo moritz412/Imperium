@@ -1,0 +1,10 @@
+// node -r ./cloud.js mimik_bild.js [port] – Gesichter im Kampf: Kamera dicht an kämpfenden Fußsoldaten, vier Zeitpunkte; dazu Zustände der Mimik zählen
+const {chromium}=require('playwright');const PORT=process.env.PORT||8772;
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1100,height:800},deviceScaleFactor:1});p.setDefaultTimeout(900000);let f=0;p.on('pageerror',e=>{f++;console.log('FEHLER',e.message);});p.on('console',m=>{if(/error|shader/i.test(m.text())&&m.type()==='error'){f++;console.log('KONSOLE',m.text().slice(0,400));}});await p.route(/fonts\.g/,r=>r.abort());
+await p.goto(`http://localhost:${PORT}/dev/proto/schlacht_spiel.html?g=hoch&klima=gemaessigt&saat=5&gel=plain&acker=0&wald=0`);await p.waitForFunction(()=>window.SCHLACHT&&SCHLACHT.phase==='aufstellung');await p.waitForTimeout(2500);await p.addStyleTag({content:'body *:not(canvas){visibility:hidden!important}canvas{visibility:visible!important}'});
+await p.evaluate(()=>{SCHLACHT.start();SCHLACHT.kiSeiten(true,true);SCHLACHT.rechne(26,1/20);SCHLACHT.pause&&SCHLACHT.pause(true);});
+let k=0;for(let r=0;r<4;r++){const U=await p.evaluate(()=>SCHLACHT.units.map(u=>({s:u.side,x:u.cx,z:u.cz,mx:u.mx,mz:u.mz,f:u.f,fern:!!u.fern,reit:!!u.reit,k:!!(u.kampf||u.inNah||u.ng)})));
+ const F=U.filter(u=>!u.fern&&!u.reit);let best=null,bd=1e9;for(const u of F)for(const v of F)if(u.s!==v.s){const d=Math.hypot(u.x-v.x,u.z-v.z);if(d<bd){bd=d;best=[u,v];}}
+ if(best){const[u,v]=best;for(const[n,o,a]of[['a',u,.0],['b',v,.0]]){await p.evaluate(([w,h,d,x,z])=>SCHLACHT.kamera(w,h,d,x,z),[o.f+Math.PI+(k%2?.5:-.45),.07,3.4,o.x+Math.sin(o.f)*3.2,o.z+Math.cos(o.f)*3.2]);await p.waitForTimeout(1200);await p.screenshot({path:`/tmp/bild_mimik${r}${n}.png`,timeout:300000});console.log('Bild',r+n,'Abstand',bd.toFixed(1));k++;}}
+ await p.evaluate(()=>SCHLACHT.rechne(5,1/20));}
+console.log(f?'FAIL':'PASS','keine Seiten-/Shaderfehler',f);await b.close();})().catch(e=>{console.log('ABBRUCH',(e.stack||e.message).slice(0,600));process.exit(1);});

@@ -13,12 +13,17 @@ def kopf(f, m):
     for t in f.teile:
         if istkopf(t) and t['var'] == 255: t['var'] = m
 def nurname(f, namen, m):
+    if 'schnauz' in namen: f.schnauz = [(m if a == 255 else a, b) for a, b in getattr(f, 'schnauz', [])]
     for t in f.teile:
         if t['n'].startswith(tuple(namen)) and t['var'] == 255: t['var'] = m
 def gesicht(f, m, **kw):
     """zweites Gesicht (Bart, Haarfarbe, Alter) für die Looks m; Grundgesicht gilt für den Rest"""
     t = next(t for t in f.teile if t['n'] == 'haut_kopf' and t['var'] == 255); t['var'] = 255 & ~m; k = dict(ton=f.ton, bart=.5, haarf=BRAUN, alter=.4); k.update(kw); u = dict(t); u.update(mal=lambda p, n: L.haut(p, n, f.G, **k), var=m, d=t['d'] * .92); u.pop('hs', None)
     rg = np.random.default_rng(int(m) * 37 + int(f.form0.integers(1, 9999)))   # eigene Kopfform für diesen Look
+    if f.kopf3:   # anderer Mann aus demselben Fotokopf: eigene Form, Bart, Haar, Alter
+        import gesicht3d as G3; T0 = f.d['J'][G3.s_kopf(f)] - G3.kopf(f.kopf3).J[G3.s_kopf(f)]; alt, neu = f.feld3, G3.feld(f.kopf3, f.ordner, f.kit, int(m), augen=True, rasse=f.rasse); R0 = G3._Rueck(f.kopf3, T0, alt); ex = 1 - np.exp(-(np.linalg.norm(np.c_[np.abs(G3.kopf(f.kopf3).P[:, 0]), G3.kopf(f.kopf3).P[:, 1:]] - G3.kopf(f.kopf3).G[0], axis=1) / .024) ** 4)
+        neu = alt + (neu - alt) * ex[:, None]; R1 = G3._Rueck(f.kopf3, T0, neu - alt); R1.t = R0.t; ko = lambda P: P + R1.feld(P - T0) * np.clip((P[:, 2] - 1.45) / .05, 0, 1)[:, None]
+        u['mal'] = G3.maler(f.kopf3, f, L.HAUT[k['ton']], feld=neu, bart=k['bart'], haarf=k['haarf'], alter=k['alter'], info=(inf_ := {})); inf_['t'] = u; u['ges'] = G3.mimikgewicht(f.kopf3, f, neu); u['h'], u['l'] = (ko(u['h'][0]), u['h'][1]), (ko(u['l'][0]), u['l'][1]); u['d'] = t['d']; f.teile.append(u); return
     h, lo = (u['h'][0].copy(), u['h'][1]), (u['l'][0].copy(), u['l'][1]); f.gesichtsform(rg, h[0], lo[0], nase=.5); u['h'], u['l'] = h, lo; f.teile.append(u)
 def haare(f, m, farbe, lang=.03, **k):
     with nur(f, m): T.haarschopf(f, farbe, lang, **k)
@@ -36,10 +41,11 @@ def mantel(f, m, farbe=(.62, .60, .56), **k):
 def kapuze(f, m, farbe, toenen=False):   # Gugel: enge Stoffhaube
     with nur(f, m):
         a = len(f.teile); T.maschenhaube(f, weit=.055, off=.014)
+        if f.kopf3: T._k(f, 'filz', T.kalotte(f, 1.668, .110, .95, .021, 48, 18), T.kalotte(f, 1.668, .110, .95, .021, 16, 7), None, 1.)   # Kapuze oben geschlossen (vorher schaute das Haar heraus)
         for t in f.teile[a:]: t['mal'] = lambda p, n: L.stoff(p, farbe, toenen, None, 1.4, 4)
 # ---------- Familien ----------
 def rom(f, n):
-    kopf(f, 1); gesicht(f, 2 | 8, bart=.75, haarf=GRAU if n == 'A1_triarius' else BRAUN, alter=.85)
+    kopf(f, 1); gesicht(f, 2 | 8, bart=.2, haarf=GRAU if n == 'A1_triarius' else BRAUN, alter=.85)   # Römer überwiegend rasiert (29.12.)
     haube(f, 2, 'bronze', kamm=(.075, .015, (.10, .08, .08)), spitz=.86, top=1.80, knauf=0, nackenschutz=.03, braue=True)
     with nur(f, 4): T.helm_montefortino(f, schmuck='schweif', farbe=(.42, .09, .06))
     haube(f, 8, 'eisen' if n == 'A1_legion' else 'bronze', spitz=.95, top=1.79, knauf=.035, nackenschutz=.05, stirnband=True)
@@ -78,6 +84,10 @@ def kelten(f, n):
 def gesicht2(f, m, **kw):   # drittes Gesicht
     t = next(t for t in f.teile if t['n'] == 'haut_kopf' and t['var'] & m == m); t['var'] &= ~m; k = dict(ton=f.ton, bart=.5, haarf=BRAUN, alter=.4); k.update(kw); u = dict(t); u.update(mal=lambda p, n: L.haut(p, n, f.G, **k), var=m); u.pop('hs', None)
     rg = np.random.default_rng(int(m) * 37 + int(f.form0.integers(1, 9999)))   # eigene Kopfform für diesen Look
+    if f.kopf3:   # anderer Mann aus demselben Fotokopf: eigene Form, Bart, Haar, Alter
+        import gesicht3d as G3; T0 = f.d['J'][G3.s_kopf(f)] - G3.kopf(f.kopf3).J[G3.s_kopf(f)]; alt, neu = f.feld3, G3.feld(f.kopf3, f.ordner, f.kit, int(m), augen=True, rasse=f.rasse); R0 = G3._Rueck(f.kopf3, T0, alt); ex = 1 - np.exp(-(np.linalg.norm(np.c_[np.abs(G3.kopf(f.kopf3).P[:, 0]), G3.kopf(f.kopf3).P[:, 1:]] - G3.kopf(f.kopf3).G[0], axis=1) / .024) ** 4)
+        neu = alt + (neu - alt) * ex[:, None]; R1 = G3._Rueck(f.kopf3, T0, neu - alt); R1.t = R0.t; ko = lambda P: P + R1.feld(P - T0) * np.clip((P[:, 2] - 1.45) / .05, 0, 1)[:, None]
+        u['mal'] = G3.maler(f.kopf3, f, L.HAUT[k['ton']], feld=neu, bart=k['bart'], haarf=k['haarf'], alter=k['alter'], info=(inf_ := {})); inf_['t'] = u; u['ges'] = G3.mimikgewicht(f.kopf3, f, neu); u['h'], u['l'] = (ko(u['h'][0]), u['h'][1]), (ko(u['l'][0]), u['l'][1]); u['d'] = t['d']; f.teile.append(u); return
     h, lo = (u['h'][0].copy(), u['h'][1]), (u['l'][0].copy(), u['l'][1]); f.gesichtsform(rg, h[0], lo[0], nase=.5); u['h'], u['l'] = h, lo; f.teile.append(u)
 def nubien(f, n):
     kopf(f, 1); gesicht(f, 2 | 4, bart=.6, haarf=DUNK, alter=.7); haare(f, 2, DUNK, .02, voll=.026, strubbel=1.2); band(f, 2, (.78, .72, .60)); haare(f, 4, DUNK, .0, voll=.008, strubbel=.3)
@@ -126,12 +136,12 @@ def china(f, n):
     haube(f, 8, 'eisen', spitz=.90, top=1.81, knauf=0, wangen=False, nackenschutz=.06, naht=4, off=.022)
     if n in ('O1_cn_speer', 'O1_cn_dao'): schild2(f, 2 | 8, .56, .84, 'eckig', zyl=.03, buckel=None, mal=X.m_stern(5, X.S), vor=.05)
 def X_dutt(f, m):
-    with nur(f, m): pr = [(.012, 0), (.030, .012), (.034, .034), (.022, .056), (.001, .062)]; o = (0, T.KY + .030, 1.768); T._k(f, 'dutt', T.dreher(pr, 16, o), T.dreher(pr[::2], 6, o), lambda p, n: L.haar(p, (0, 0, 1), DUNK, 3), 1.)
+    with nur(f, m): pr = [(.026, 0), (.031, .014), (.035, .034), (.024, .053), (.001, .060)]; o = (0, T.KY + .034, 1.742); T._k(f, 'dutt', T.dreher(pr, 16, o), T.dreher(pr[::2], 6, o), lambda p, n: L.haar(p, (0, 0, 1), DUNK, 3), 1.)
 def japan(f, n):
     kopf(f, 1); gesicht(f, 2 | 4, bart=.6, haarf=DUNK, alter=.8)
     with nur(f, 2): T.helm_haube(f, 'dunkel', spitz=1., top=1.795, knauf=.02, wangen=False, nackenschutz=.075, naht=12, off=.020, stirnband=True)
     with nur(f, 4):   # Jingasa
-        pr = [(.215, -.030), (.15, .005), (.08, .040), (.02, .062), (.001, .064)]; T._k(f, 'hut', T.dreher(T.lin(pr, 18), 48, (0, T.KY, 1.775)), T.dreher(pr, 14, (0, T.KY, 1.775)), lambda p, n: L.leder(p, (.085, .065, .055), 4), 1.)
+        pr = [(.215, -.030), (.15, .005), (.08, .040), (.02, .062), (.001, .064)]; T._k(f, 'hut', T.dreher(T.lin(pr, 18), 48, (0, T.KY, 1.738)), T.dreher(pr, 14, (0, T.KY, 1.738)), lambda p, n: L.leder(p, (.085, .065, .055), 4), 1.)
     haare(f, 8, DUNK, .0, voll=.012, strubbel=.4); band(f, 8, (.80, .77, .70)); X_dutt(f, 8)
 def orient(f, n):
     kopf(f, 1); gesicht(f, 2 | 8, bart=.6, haarf=BRAUN, alter=.2); m = n in ('M3_ar_schwert', 'M3_ar_reiter')

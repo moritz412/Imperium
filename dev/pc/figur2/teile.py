@@ -59,16 +59,17 @@ def bahn_kamm(f, zt, off=.02, von=.35, bis=2.9, n=40, r=.118, z0=1.655):
     a = np.linspace(von, bis, n); return np.stack([0 * a, KY - np.cos(a) * (r + .012), z0 + np.sin(a) * (zt - z0) + off], 1)
 def haarschopf(f, farbe=(.17, .11, .07), lang=0., voll=.016, strubbel=1., stirn=1.695, **_):
     """Haar als Schale um den Kopf; lang = Ueberhang im Nacken"""
-    M_ = np.array([0, KY, 1.660])
+    M_ = np.array([0, KY, 1.660]); neu_ = bool(getattr(f, 'kopf3', None))
     def g(seg, ringe, nl):
         th = np.arange(seg) / seg * TAU; ct = np.cos(th); w = np.abs(np.arctan2(np.sin(th), ct)); e0 = np.interp(w, [0, .55, .95, 1.25, 1.55, 1.85, 2.2, np.pi], [.42, .40, .22, -.10, -.02, -.10, -.52, -.62]); X = []
         for k in range(ringe):
-            q = k / (ringe - 1); e = e0 + (np.pi / 2 - e0) * q * .995; D = np.stack([np.sin(th) * np.cos(e), -ct * np.cos(e), np.sin(e)], 1); t_, _, _ = f.S.treffer(M_ + D * .4, -D); r = np.where(np.isfinite(t_), .4 - t_, .09); r = np.minimum(r, .135); loc = strubbel * (.0045 * np.sin(th * 13 + 7 * q + 3 * np.sin(th * 3)) + .012 * (vn(D * 4.2, 1., 3) - .5) + .010 * (vn(D * 9., 1., 5) - .5)); X.append(M_ + D * (r + voll * (.30 + .70 * np.sin(min(q * 2.4 + .12, 1) * np.pi / 2)) + loc * min(q * 6 + .3, 1))[:, None])
+            q = k / (ringe - 1); e = e0 + (np.pi / 2 - e0) * q * .995; D = np.stack([np.sin(th) * np.cos(e), -ct * np.cos(e), np.sin(e)], 1); t_, _, _ = f.S.treffer(M_ + D * .4, -D); r = np.where(np.isfinite(t_), .4 - t_, .09); r = np.minimum(r, .135); loc = strubbel * (.0045 * np.sin(th * 13 + 7 * q + 3 * np.sin(th * 3)) + .012 * (vn(D * 4.2, 1., 3) - .5) + .010 * (vn(D * 9., 1., 5) - .5)); X.append(M_ + D * (r + (-.0020 + (voll * (.26 + .50 * ss(.45, 1.5, w)) + .0020) * np.sin(min(q * 2.4, 1) * np.pi / 2) ** 1.3 + .40 * loc * min(q * 3, 1) if neu_ else voll * (.30 + .70 * np.sin(min(q * 2.4 + .12, 1) * np.pi / 2)) + loc * min(q * 6 + .3, 1)))[:, None])
         if lang > .012:
             u = X[0]; hint = ss(-.05, -.45, ct)[:, None]; L_ = [u + hint * np.array([0, .012 * np.sin(j * 1.5), -lang * j / nl]) + hint * strubbel * .006 * np.stack([np.sin(th * 9 + j), np.cos(th * 7 + j), 0 * th], 1) for j in range(nl, 0, -1)]; X = L_ + X
         X = np.array(X); P, F = gitter(X, zu_v=True); inn = X[0] + norm(M_ - X[0]) * .012 * [1, 1, 0]; m = len(P); i = np.arange(seg); P = np.r_[P, inn]; F = np.r_[F, np.stack([np.roll(i, -1), i, i + m, np.roll(i, -1) + m], 1)]; n = N.normalen(P, F); return P, F if (n * (P - M_)).sum(1).mean() > 0 else F[:, ::-1]
     def mal(p, n): q = p - M_; r = norm(np.stack([q[:, 0] * 2.2, q[:, 1] * 2.2, -np.abs(q[:, 2]) - .04], 1)); r = norm(r - n * (r * n).sum(1)[:, None] + .35 * (np.stack([vn(p, 34, 1), vn(p, 34, 2), vn(p, 34, 3)], 1) - .5)); return L.haar(p, r, farbe, 5)
-    _k(f, 'haar', g(84, 26, 6), g(18, 8, 2), mal, 1.15)
+    if neu_: import gesicht3d; mal = gesicht3d.haarmal(farbe)
+    _k(f, 'haar', g(84, 26, 6), g(26, 9, 2) if neu_ else g(18, 8, 2), mal, 1.7 if neu_ else 1.15)
 def ring_rand(f, zf, off, dick, mal, name='helmrand', seg=(64, 20), form=1.): 
     def g(k): th = np.arange(k) / k * TAU; z = zf(th); r = np.nan_to_num(f.kopf(th, z), nan=.09); r = np.fft.irfft(np.fft.rfft(r)[:5], k) + off; return np.stack([np.sin(th) * r, KY - np.cos(th) * r, z], 1)
     _k(f, name, schlauch(g(seg[0]), dick, 8, zu=True, flach=form), schlauch(g(seg[1]), dick, 4, zu=True, flach=form), mal, .9)

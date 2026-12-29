@@ -59,6 +59,10 @@ Geschichte „Sie kamen alle“ verworfen („gekünstelt“). Neu: nur Echtzeit
 „Rom läuft flüssig.“ Noch puppenhaft: Haltung, Gesichter, Bärte, Krüge falsch gehalten. „Man spielt das Spiel in erster Linie von etwas weiter weg“ → Farbmischung und Licht vor Gesichtern. Ziel: kein matter, veralteter Look.
 Befund: Bild wird je Material sofort in 8 Bit umgerechnet, Leuchten danach (kein HDR); keine Raumverschattung; eine Schattenkarte für alles; Umgebungslicht überall gleich; brauner Rand oben und unten; Erdtöne ohne Farbplan.
 
+## Gesichter (Moritz 29.12., 10:29)
+Kopf aus drei Fotos (Gemini, von Moritz) funktioniert im Spiel. Reihenfolge: 1. verschiedene Köpfe für die Truppen, 2. Gesichter bewegen (blinzeln, Blick zum Gegner, Kampfschrei), auch für den Film.
+Danach (Moritz' Idee, erst nach Truppen und Film, vorher kurz beschreiben): Verhandlung mit sichtbarem, bewegtem Gegenüber; Berater mit bewegtem Gesicht.
+
 ## Eingereiht nach den laufenden Themen (Moritz testet, 28.12. nachmittags)
 1. Erledigt mit v475: Umstellte Truppen fallen zügig, Lehmhäuser bei Gaugamela, Bodenspur, Ringe, Kopfleiste. Offen: Lehmhäuser brauchen Türen auf der Feldseite.
 2. Erledigt mit v475: Mauer verteidigen, Zielzeichen für Belagerer, Rammbock antippen, Startabstand, Tonwache, Leichte im Nahkampf, Naphtha, Artilleriebilder. Offen: Naphthawerfer tragen noch die Bogenschützen-Figur; Startkamera beim Sturm zeigt das eigene Heer nicht.
@@ -91,6 +95,10 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
 - Besondere Orte: Flut, abziehendes Lager, Vorhof als Falle: Ideen aus der Recherche zu Südostasien, der Steppe und China.
 
 ## Zuletzt erledigt
+- **v490 (erledigt):** Neue Gesichter (3D-Koepfe aus Moritz' Bildvorlagen) fuer alle Truppen und Einwohner, Mimik (ruhig, angespannt, Schrei, tot, redend), Stand/Gang/Angriffe nach Bewegungsaufnahmen, Pferde mit Regungen, Haar in Straehnen, Haarknoten und Jingasa sitzen, Soldaten und Streuteile ausserhalb des Bildes werden nicht mehr gezeichnet.
+- **v489 (erledigt):** Neues Licht und neue Farben
+- **v488 (erledigt):** Kinomomente in der Schlacht
+- **v487 (erledigt):** Einwohner tragen Lasten richtig, natürlichere Haltung, Bärte entschärft
 - **v486 (erledigt):** Rom ohne Mehrkosten, Wetter stimmig, Stadtteilbilder neu.
 - **v485 (erledigt):** Neue Häuser, Himmel und Licht in Rom, Getreidefelder, Pferde, Plänkler, Holztor. Offen: Bildkosten in Rom senken, Viertelbilder neu rechnen.
 - **v484 (erledigt):** Rom aus der Kampagne besuchen, Stadtteil hinter dem Baumenü, neue Einwohner. Offen: Häuser und Licht, danach Etappe 3 (Sturm auf genau diese Stadt).

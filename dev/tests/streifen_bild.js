@@ -1,0 +1,9 @@
+// node -r ./cloud.js streifen_bild.js – Trittspuren nah am Kampf: früher Streifen durch 16-Bit-Tiefe (29.12.)
+const {chromium}=require('playwright');const PORT=process.env.PORT||8772;
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1100,height:800},deviceScaleFactor:1});p.setDefaultTimeout(900000);p.on('pageerror',e=>console.log('FEHLER',e.message));await p.route(/fonts\.g/,r=>r.abort());
+await p.goto(`http://localhost:${PORT}/dev/proto/schlacht_spiel.html?g=hoch&klima=gemaessigt&saat=5&gel=plain&acker=0&wald=0`);await p.waitForFunction(()=>window.SCHLACHT&&SCHLACHT.phase==='aufstellung');await p.waitForTimeout(2500);await p.addStyleTag({content:'body *:not(canvas){visibility:hidden!important}canvas{visibility:visible!important}'});
+await p.evaluate(()=>{SCHLACHT.start();SCHLACHT.kiSeiten(true,true);SCHLACHT.rechne(31,1/20);SCHLACHT.pause&&SCHLACHT.pause(true);});
+await p.evaluate(()=>{const U=SCHLACHT.units.map(u=>({s:u.side,x:u.cx,z:u.cz,f:u.f,fern:!!u.fern,reit:!!u.reit})).filter(u=>!u.fern&&!u.reit);let best=null,bd=1e9;for(const u of U)for(const v of U)if(u.s!==v.s){const d=Math.hypot(u.x-v.x,u.z-v.z);if(d<bd){bd=d;best=u;}}const o=best;(window.__k=()=>SCHLACHT.kamera(o.f+Math.PI-.45,.07,3.4,o.x+Math.sin(o.f)*3.2,o.z+Math.cos(o.f)*3.2))();});for(let i=0;i<4;i++){await p.waitForTimeout(1500);await p.evaluate(()=>__k());}
+await p.evaluate(()=>new Promise(r=>{let k=0;const f=()=>++k>12?r():requestAnimationFrame(f);f();}));await p.screenshot({path:'/tmp/bild_streif_0.png',timeout:300000});
+for(const[n,h,d]of[['mittel',.35,60],['fern',.18,160]]){await p.evaluate(([h,d])=>{const o=SCHLACHT.units[0];SCHLACHT.kamera(.6,h,d,o.cx,o.cz);},[h,d]);await p.waitForTimeout(1500);await p.screenshot({path:`/tmp/bild_streif_${n}.png`,timeout:300000});}
+await b.close();console.log('fertig');})().catch(e=>{console.log('ABBRUCH',(e.stack||e.message).slice(0,600));process.exit(1);});

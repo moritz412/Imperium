@@ -30,9 +30,9 @@ const RIT={ruhe_ab:'reiten',stehen:'reiten',gehen:'reiten',laufen:'reiten',flieh
   parade:'reiten',abwehr_schild:'reiten',ausweichen:'reiten',jubeln:'reiten',treffer:'treffer_reiter',schlag_a:'stoss_reiter',schlag_a_b:'stoss_reiter',schlag_b:'schlag_reiter',schlag_b_b:'schlag_reiter',
   schlag_c:'schlag_reiter',stoss_speer:'stoss_reiter',schild_stoss:'schlag_reiter',speerwurf:'wurf_reiter',schleuder:'wurf_reiter',bogen:'bogen_reiter',ueberkopf:'schlag_reiter',niederstoss:'schlag_reiter',tiefstich:'stoss_reiter',draengen:'reiten',bruell:'reiten',stolpern:'treffer_reiter',nachsetzen:'reiten',reiten_umsehen:'reiten_umsehen',hinken:'reiten',umsehen:'reiten',helm:'reiten'};
 /* Pferd (Paket P_pferd): eigene Clipliste, unabhängig von CN */
-const PFN=['stehen','schritt','trab','galopp','ansturm','steigen','treffer','sterben','panik','trompeten','scharren','kopfwerfen','umsehen','senken','taenzeln','ausschlagen','treffer2','sterben2','galopp2','ansturm2','steigen2'];
+const PFN=['stehen','schritt','trab','galopp','ansturm','steigen','treffer','sterben','panik','trompeten','scharren','kopfwerfen','umsehen','senken','taenzeln','ausschlagen','treffer2','sterben2','galopp2','ansturm2','steigen2','kampf','kampf2','zurueck','draengen','hochwerfen','ruhen','schnauben'];
 const EFN=['stehen','gehen','gehen','ansturm','ansturm','stampfen','treffer','sterben','panik','trompeten','staub','ohren','umsehen','schaukeln','schaukeln','kopfstoss','treffer2','sterben2','ansturm','ansturm','stampfen'];   // Elefant: gleiche Plätze wie beim Pferd (Steigen = Stampfen)
-const P_ST=0,P_SCHR=1,P_TRAB=2,P_GAL=3,P_ANST=4,P_STEIG=5,P_TREFF=6,P_STERB=7,P_PANIK=8,P_TRUMP=9,P_SCHARR=10,P_WERF=11,P_UMS=12,P_SENK=13,P_TANZ=14,P_AUS=15,P_TREFF2=16,P_STERB2=17,P_GAL2=18,P_ANST2=19,P_STEIG2=20;
+const P_ST=0,P_SCHR=1,P_TRAB=2,P_GAL=3,P_ANST=4,P_STEIG=5,P_TREFF=6,P_STERB=7,P_PANIK=8,P_TRUMP=9,P_SCHARR=10,P_WERF=11,P_UMS=12,P_SENK=13,P_TANZ=14,P_AUS=15,P_TREFF2=16,P_STERB2=17,P_GAL2=18,P_ANST2=19,P_STEIG2=20,P_KAMPF=21,P_KAMPF2=22,P_ZUR=23,P_DRAENG=24,P_HOCH=25,P_RUH=26,P_SCHN=27;
 const C={};CN.forEach((n,i)=>C[n]=i);
 const S_FORM=0,S_KAMPF=1,S_FLIEH=2,S_STIRBT=3,S_TOT=4,S_WEG=5;
 const A_NIX=0,A_SCHLAG=1,A_REAKT=2,A_TREFFER=3,A_WURF=4;
@@ -52,6 +52,7 @@ const sAn=new Float32Array(N*12);   // je Soldat: [row,len,start,spd, rowAlt,len
 /* Reiterei: Pferd und Reiter teilen sich einen Platz (Ort, Richtung, Tempo); das Pferd hat eigenen Clipzustand pAn (wie sAn) */
 const sRt=new Uint8Array(N),sCh=new Uint8Array(N),sSd=new Int8Array(N);          // Reiter? · Ansturm 0 nein / 1 bereit / 2 vollzogen · Seite, auf die der Reiter fällt
 const sCT=new Int16Array(N).fill(-1),sChT=new Float32Array(N),sRush=new Float32Array(N),sImp=new Float32Array(N),sRad=new Float32Array(N).fill(.375),pT=new Float32Array(N);   // Eindringzeit · Aufprallgeschwindigkeit · Kollisionsradius · Sonderclip des Pferdes läuft noch
+const pfNur=new Uint8Array(N),pfZahl=new Uint16Array(N);   // Regung im Stand (nur Bild, weicht sofort dem Gang) · wie viele es schon waren (fester Zufall je Tier, ändert den Spielzufall nicht)
 const sWA=new Float32Array(N*4);   // Streitwagen: Achse x, z, Raddrehung, bereit
 const pAn=new Float32Array(N*12),pCur=new Int8Array(N).fill(-1);
 /* Elefanten: Reittier-Kit je Soldat · Panik (0 nein, 1 läuft, 2 läuft vom Feld) mit Dauer und Richtung · Trompeten (Warten/Dauer) · Trampel-Takt · Fernkampf-Wunden */
@@ -79,7 +80,7 @@ const KFARB={
   chinesisch:{s:[[122,32,26],[96,28,22],[58,50,44]],h:[[150,112,52],[122,34,26]]},japanisch:{s:[[42,54,98],[112,32,26],[50,48,46]],h:[[60,50,40]]},   // Lack und Schnürung (31.10.)
   habescha:{s:[[222,212,190],[160,52,42]],h:[[132,96,62]]},afrikanisch:{s:[[222,212,190],[160,52,42]],h:[[132,96,62]]}};
 for(const k in KFARB){const F=KFARB[k];for(const t of['s','h'])F[t+'i']=F[t].map(c=>{UPAL.value.push(new THREE.Vector3(...c.map(v=>Math.pow(v/255,2.2))));return UPAL.value.length-1;});}   // Palette (linear) für den Figuren-Shader
-const FELL0=UPAL.value.length,FELLE=[[126,74,42],[126,74,42],[96,54,32],[150,92,52],[62,44,34],[176,166,150],[112,66,40],[44,36,32]],KAMF=FELL0+FELLE.length,KAMELE=[[168,122,74],[156,110,64],[178,138,92],[134,92,56],[186,152,108]];   // Pferde: Braune, Füchse, Rappen, Schimmel
+const FELL0=UPAL.value.length,FELLE=[[126,74,42],[126,74,42],[96,54,32],[150,92,52],[62,44,34],[176,166,150],[112,66,40],[44,36,32],[172,134,84],[150,88,48]],KAMF=FELL0+FELLE.length,KAMELE=[[168,122,74],[156,110,64],[178,138,92],[134,92,56],[186,152,108]];   // Pferde: Braune, Füchse, Rappen, Schimmel
 for(const c of FELLE.concat(KAMELE))UPAL.value.push(new THREE.Vector3(...c.map(v=>Math.pow(v/255,2.2))));
 /* Uniformen je Reich ab der Frühen Neuzeit (22.12.), nach den gebräuchlichen Rockfarben; Ersatz: Farbton der Kultur. Gleiche Farbe auf beiden Seiten: der Gegner trägt seine zweite */
 const UNIFORM={frankreich_nz:[[38,52,104],[176,168,148]],frankreich:[[38,52,104],[176,168,148]],england:[[146,34,30],[52,66,108]],grossbritannien:[[146,34,30],[40,62,50]],habsburg:[[204,197,178],[112,82,52]],oesterreich:[[204,197,178],[112,82,52]],brandenburg:[[36,44,74],[96,96,100]],preussen:[[30,38,64],[96,96,100]],
@@ -109,7 +110,7 @@ const TON_ANTEIL={tod:.25,treffer:.6,wiehern:.6,pferd_tod:.35};   // 30.10. Mori
 function ereignis(typ,x,z,verz){evZ[typ]=(evZ[typ]||0)+1;if(tonAn&&!(TON_ANTEIL[typ]&&Math.random()>TON_ANTEIL[typ]))TON.ereignis(typ,x,z,verz);}
 
 function einheitenAnlegen(){
-  LAU=null;if(REG)regieAus();AUG.n=0;AUG.z=-99;
+  LAU=null;if(REG)regieAus();kinoNeu();
   verstLetzt[0]=verstLetzt[1]=-99;HALT[0]=HALT[1]=false;U.length=0;cHead.fill(-1);sCell.fill(-1);sSt.fill(S_WEG);sGen.fill(0);genTonSetzen();FK[0].s=FK[0].a=FK[1].s=FK[1].a=0;
   TRITT.leer();for(const k in zaehler)zaehler[k]=0;for(const k in G)G[k]=0;for(const k in evZ)evZ[k]=0;gA.fill(0);sAmmo.fill(0);fpLeer();
   NU=ROSTER.length;NA=NU*PRO;nachS=0;
@@ -196,7 +197,7 @@ function slotPos(u,s,id){   // Weltposition des Platzes s -> _tx,_tz ; lockert s
   const c=Math.cos(u.f),sn=Math.sin(u.f);
   _tx=u.cx+lx*c+lz*sn;_tz=u.cz-lx*sn+lz*c;
 }
-function initClip(id,ci,halten){
+function initClip(id,ci,halten){sJa[id]=0;
   const o=id*12,c=KIT[sKit[id]].cl[ci];
   sAn[o]=sAn[o+4]=c.row;sAn[o+1]=sAn[o+5]=c.len;sAn[o+2]=sAn[o+6]=spielzeit-Math.random()*c.len/30;sAn[o+3]=sAn[o+7]=sJit[id];
   sAn[o+8]=sAn[o+9]=c.loop?1:0;sAn[o+10]=-10;sCur[id]=ci;gfNeu(id,halten);
@@ -225,20 +226,31 @@ function reiterTakt(i,sp){
   if(ph&&ph[pAn[o]]!==undefined&&pAn[o+8]>.5){const q=pAn[o+3]*sAn[o+1]/pAn[o+1];sAn[o+3]=q;sAn[o+2]=pAn[o+2]-(((i*17)%11)/11*.08)*sAn[o+1]/30/q;}
   else{const q=.2+((i*29)%13)/13*.16;if(Math.abs(sAn[o+3]-q)>.001){const L=sAn[o+1]/30;let p=((spielzeit-sAn[o+2])*sAn[o+3])%L;if(p<0)p+=L;sAn[o+3]=q;sAn[o+2]=spielzeit-p/q;}}
 }
+/* Jubel (29.12., Moritz: alle rissen zugleich beide Arme hoch): jeder Mann seine Art, versetzt und im eigenen Tempo. Nur Bild – gezogen wird weiter wie bisher,
+   die Art, die der Spielzufall gewählt hat, steht in sJo [Zeile, Länge, Start, Tempo, Schleife] und bestimmt allein, wann gewechselt werden darf */
+const sJo=new Float32Array(N*5),sJa=new Uint8Array(N),sJn=new Uint16Array(N);
+function jubelBild(i,K,sp){
+  const x=Math.sin(i*91.7+(++sJn[i])*47.3)*43758.5453,h=x-Math.floor(x),h2=(h*97)%1,c=K.jub[(h*K.jub.length)|0],o=i*12;
+  sAn[o]=c.row;sAn[o+1]=c.len;sAn[o+8]=0;sAn[o+3]=Math.abs(sp)*(.86+h2*.26);sAn[o+2]=spielzeit+((h*13)%1)*(phase==='ende'?1.9:.8);
+}
 function setClip(id,ci,sp,force){   // sp < 0: rückwärts (weicht mit Blick zum Feind)
-  const A=sAn,o=id*12,K_=KIT[sKit[id]];let c=K_.cl[ci],dur=c.len/30/Math.abs(sp);
-  if(!force&&sCur[id]!==ci&&A[o+8]>.5&&spielzeit-A[o+10]<CLIP_HALT)return dur;
+  const A=sAn,o=id*12,K_=KIT[sKit[id]];let c=K_.cl[ci],dur=(c.len0||c.len)/30/Math.abs(sp);   // len0: Länge vor den Aufnahmen (29.12.) – die Regeln sehen nur sie, so bleibt bei gleicher Saat der Ablauf
+  const J=sJa[id]&&sCur[id]===C.jubeln?sJo:null,j=id*5;
+  if(!force&&sCur[id]!==ci&&(J?J[j+4]:A[o+8])>.5&&spielzeit-A[o+10]<CLIP_HALT)return dur;
   if(sCur[id]===ci&&!force){
+    if(J){if(J[j+4]>.5&&Math.abs(sp-J[j+3])>.03*Math.abs(J[j+3])){const L=J[j+1]/30;let ph=((spielzeit-J[j+2])*J[j+3])%L;if(ph<0)ph+=L;J[j+3]=sp;J[j+2]=spielzeit-ph/sp;}return dur;}
     if(A[o+8]>.5&&Math.abs(sp-A[o+3])>.03*Math.abs(A[o+3])){const L=A[o+1]/30;let ph=((spielzeit-A[o+2])*A[o+3])%L;if(ph<0)ph+=L;if(sp<0)ph-=L;A[o+3]=sp;A[o+2]=spielzeit-ph/sp;}   // Phase bleibt stetig
     return dur;
   }
-  if(!force&&sCur[id]!==ci){const T=K_.pk.bew.tief&&K_.pk.bew.tief[A[o]];if(T){const L=A[o+1],r=A[o+3],t=Math.max(0,spielzeit-A[o+2])*r*30,f=r<0?Math.max(L-1+t,0):Math.min(t,L-1);if(!T[f|0]){if(r>0){A[o+3]=-r*1.4;A[o+2]=spielzeit-(L-1-f)/(42*r);}return dur;}}}   // erst den Jubelarm senken (Clip rückwärts), dann wechseln
-  const al=K_.alt[ci];if(al){c=al[(Math.random()*al.length)|0];dur=c.len/30/Math.abs(sp);}
+  if(!force&&sCur[id]!==ci){const Q=J||A,q=J?j:o,T=K_.pk.bew.tief&&K_.pk.bew.tief[Q[q]];if(T){const L=Q[q+1],r=Q[q+3],t=Math.max(0,spielzeit-Q[q+2])*r*30,f=r<0?Math.max(L-1+t,0):Math.min(t,L-1);if(!T[f|0]){if(r>0){Q[q+3]=-r*1.4;Q[q+2]=spielzeit-(L-1-f)/(42*r);
+    if(J){const l=A[o+1],v=A[o+3],g=Math.max(0,Math.min(l-1,(spielzeit-A[o+2])*v*30));A[o+3]=-Math.abs(v)*1.4;A[o+2]=spielzeit-(l-1-g)/(42*Math.abs(v));}}return dur;}}}   // erst den Jubelarm senken (Clip rückwärts), dann wechseln
+  const al=K_.alt[ci];if(al){c=al[(Math.random()*al.length)|0];dur=(c.len0||c.len)/30/Math.abs(sp);}
   const an=anschluss(A,o,c,K_.pk.bew.ph,sp);
   A[o+4]=A[o];A[o+5]=A[o+1];A[o+6]=A[o+2];A[o+7]=A[o+3];A[o+9]=A[o+8];
   A[o]=c.row;A[o+1]=c.len;A[o+3]=sp;A[o+8]=c.loop?1:0;
-  A[o+2]=spielzeit-(an>=0?(sp<0?an-1:an)*c.len/30/sp:c.loop?Math.random()*dur:0);
-  A[o+10]=spielzeit;sCur[id]=ci;
+  A[o+2]=spielzeit-(an>=0?(sp<0?an-1:an)*c.len/30/sp:c.loop?Math.random()*c.len/30/Math.abs(sp):0);
+  A[o+10]=spielzeit;sCur[id]=ci;sJa[id]=0;
+  if(ci===C.jubeln&&K_.jub){const k=id*5;sJo[k]=A[o];sJo[k+1]=A[o+1];sJo[k+2]=A[o+2];sJo[k+3]=A[o+3];sJo[k+4]=A[o+8];sJa[id]=1;jubelBild(id,K_,sp);}
   return dur;
 }
 function initClipP(id,ci){
@@ -259,7 +271,7 @@ function setClipP(id,ci,sp,force){   // wie setClip, für das Pferd
   A[o+10]=spielzeit;pCur[id]=ci;
   return dur;
 }
-function pferdZuck(j,ci,dur){if(ci===P_STEIG&&(j*17)%5<2)ci=P_STEIG2;pT[j]=dur;setClipP(j,ci,1,true);}   // Sonderclip des Pferdes (Treffer, Steigen)
+function pferdZuck(j,ci,dur){pfNur[j]=0;if(ci===P_STEIG&&(j*17)%5<2)ci=P_STEIG2;pT[j]=dur;setClipP(j,ci,1,true);}   // Sonderclip des Pferdes (Treffer, Steigen)
 /* ---- Kriegselefanten (30.10.): je Figur Tier + Treiber. Stampfen statt Hieb, Trampelkegel beim Ansturm, Furcht, Panik einzelner Tiere ---- */
 function elefStampf(i,f){   // Nahkampf: Vorhand hoch, niederstampfen (Wirkung bei 62 % des Clips); der Treiber sitzt
   const dur=setClipP(i,Math.random()<.4?P_AUS:P_STEIG,.95+Math.random()*.1,true);pT[i]=dur+.05;

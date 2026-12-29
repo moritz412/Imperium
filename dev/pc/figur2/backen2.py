@@ -83,7 +83,7 @@ def stufen(fig, ziele=(None, 1700, 480)):
     P = []; Nn = []; U = []; W = []; F = []; G = []; o = 0
     for t in fig.teile:
         w = t['gew'](t['P']); P.append(t['P']); Nn.append(t['N']); U.append(t['uv']); W.append(w); F.append(t['F'] + o); G.append(np.full(len(t['P']), t['var'])); o += len(t['P'])
-    P, Nn, U, W, F, G = map(np.concatenate, (P, Nn, U, W, F, G)); aus = [pack(P, Nn, U, W, F, G)]; gF = G[F[:, 0]]; eins = (gF & 1).astype(bool).sum()
+    P, Nn, U, W, F, G = map(np.concatenate, (P, Nn, U, W, F, G)); MK = np.concatenate([np.round(t['ges'](t['P'], t['N']) * 255).astype('u1') if 'ges' in t else np.zeros((len(t['P']), 3), 'u1') for t in fig.teile]); aus = [pack(P, Nn, U, W, F, G)]; aus[0]['mk'] = b64(MK) if MK.any() else None; aus[0] = {k_: v_ for k_, v_ in aus[0].items() if v_ is not None}; gF = G[F[:, 0]]; eins = (gF & 1).astype(bool).sum()
     for z in ziele[1:]:
         T = []; n = 0
         for g in np.unique(G):
