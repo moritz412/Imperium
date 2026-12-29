@@ -1,0 +1,6 @@
+START {"ep":0,"jahr":-300,"u":{"{\"r\":\"sword\",\"men\":120,\"xp\":0,\"wpn\":0,\"arm\":0,\"tier\":0,\"ep\":":15,"{\"r\":\"spear\",\"men\":120,\"xp\":0,\"wpn\":0,\"arm\":0,\"tier\":0,\"ep\":":45,"{\"r\":\"missile\",\"men\":100,\"xp\":0,\"wpn\":0,\"arm\":0,\"tier\":0,\"ep":29,"{\"r\":\"cav\",\"men\":60,\"xp\":0,\"wpn\":0,\"arm\":0,\"tier\":0,\"ep\":0}":14},"form":"{\"id\":1,\"f\":\"rom\",\"p\":0,\"mp\":85,\"name\":\"Legio I\",\"units\":[{\"r\":\"sword\",\"men\":120,\"xp\":0,\"wpn\":0,\"arm\":0,\"tier\":0,\"ep\":0},{\"r\":\"sword\",\"men\":120,\"xp\":0,\"wpn\":0,\"arm\":0,\"tier\":0,\"ep\":0},{\"r\":\"spear\",\"men\":120,\"xp\":0,\"wpn\":0,\"arm\":0,\"tier\":0,\"ep\":0}],\"gen\":{\"n\":\"Aulus Tullius\",\"lvl\":1,\"xp\":0,\"tr\":[\"tap","tech":0}
+PASS Start: keine Forschung aus späterer Zeit  0
+PASS Vor 70 v. Chr. kein Amphitheater vor Rom  {"vor":["temple","forum","temple","temple_s"],"nach":["temple","forum","amphi","temple_s"]}
+PASS Eroberungsfenster: keine Aufzählungspunkte an den Knöpfen  [["besetzen","none","none","block"],["bund","none","none","block"],["pluendern","none","none","block"],["ausloeschen","none","none","block"]]
+KAMEL kamel
+ENDE 0 nach 714 s
