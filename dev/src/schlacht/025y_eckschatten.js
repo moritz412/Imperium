@@ -22,12 +22,12 @@ function eckSchatten(){
       for(let i=0;i<n;i++){const x=P[i*3],y=P[i*3+1],w=P[i*3+2],nx=Q[i*3],ny=Q[i*3+1],nz=Q[i*3+2],ax=x+nx*z*1.1,ay=y+ny*z*1.1,az=w+nz*z*1.1,h0=boden(x,w);let zu=0,g_=0;
         for(const d of R){const s=d[0]*nx+d[1]*ny+d[2]*nz;if(s<-.25)continue;const gw=Math.max(.15,s);g_+=gw;
           for(let k=1;k<=5;k++){const l=z*(k*.9+(k>3?k-3:0)),X=ax+d[0]*l,Y=ay+d[1]*l,W_=az+d[2]*l;if(Y<h0||Z.has(key(X,Y,W_))){zu+=gw*(1-(k-1)*.14);break;}}}
-        let f=1-stark*(g_?zu/g_:0);const hb=y-h0;if(hb<1.6&&Math.abs(ny)<.6)f*=1-stark*.35*(1-Math.max(0,hb)/1.6);   // Sockel: Spritzwasser und Schatten am Fuß
+        let f=1-stark*(g_?zu/g_:0);const hb=y-h0;if(hb<1.6&&Math.abs(ny)<.6)f*=1-stark*.15*(1-Math.max(0,hb)/1.6);   // Sockel: Spritzwasser und Schatten am Fuß
         f=Math.max(.5,f);for(let k=0;k<3;k++)c.array[i*K+k]*=f;}
       c.needsUpdate=true;}
   }
   let n=0;const F=[];for(const o of fest){n+=o.geometry.attributes.position.count;if(n>9e5)break;F.push([o.geometry,o.matrixWorld]);}
-  try{backen(F,.7,.5,(x,z)=>H(x,z)-.05);}catch(e){console.warn('Eckschatten Bauten',e);}
+  try{backen(F,.7,.38,(x,z)=>H(x,z)-.05);}catch(e){console.warn('Eckschatten Bauten',e);}
   for(const o of teile){const g=o.geometry;if(g.attributes.position.count>40000)continue;g.computeBoundingBox();const b=g.boundingBox,d=Math.max(b.max.x-b.min.x,b.max.y-b.min.y,b.max.z-b.min.z);if(!(d>.3))continue;
     backen([[g,null]],Math.min(.6,Math.max(.06,d/22)),.42,()=>b.min.y-.01);}
   ECK={ms:Math.round(performance.now()-t0),netze:F.length,teile:teile.length,ecken};
