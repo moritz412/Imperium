@@ -34,7 +34,7 @@
 - Städte auf der Karte feiner: Näher am neuen Schlachtbild, auch in den späteren Epochen.
 - Staub, Funken und Rauch auf die Grafikkarte: Entlastet den Prozessor in großen Schlachten.
 - Rüstungen mit mehr Tiefe: Rest der Lichtliste vom 26.12.
-- **Trailer 5** (Moritz 28.12.: „richtig stark … AAA-Game“): Drehbuch `dev/docs/drehbuch_trailer5.md`. Drehen, sobald die neue Grafik in main ist. Fassung A mit Schrift ohne PC, Sprecher danach vom PC.
+- **Trailer 5** (Moritz 28.12.: „richtig stark … AAA-Game“): Drehbuch `dev/docs/drehbuch_trailer5.md`. Drehen, sobald die neue Grafik in main ist. Fassung A mit Schrift ohne PC, Sprecher danach vom PC. Stand 29.12.: Technik und Rohschnitt (60 s) im Zweig ag2-film (`dev/film/`), voller Dreh etwa 35 bis 46 Rechnerstunden, wartet auf Moritz' Urteil zum Rohschnitt.
 - Gemalte Gesichter für Bauern und Bürger: Braucht den PC.
 - Familien- und Hofszenen in antiker Kleidung malen: Bis dahin zeigt das Spiel Ersatzbilder. Braucht den PC.
 - Sturm auf Sternfestungen dauert zu lange: Computer gegen Computer oft über 700 Sekunden.
