@@ -84,6 +84,8 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
 - Besondere Orte: Flut, abziehendes Lager, Vorhof als Falle: Ideen aus der Recherche zu Südostasien, der Steppe und China.
 
 ## Zuletzt erledigt
+- **v484 (erledigt):** Rom aus der Kampagne besuchen, Stadtteil hinter dem Baumenü, neue Einwohner. Offen: Häuser und Licht, danach Etappe 3 (Sturm auf genau diese Stadt).
+- **v483 (erledigt):** Formationen in allen Epochen, Flanke und Rücken entscheidend, Völker ausgeglichener. Vorschläge offen: Karree, Pfähle der Langbogner, Pike und Schuss.
 - **v482 (erledigt):** Feuerpfeile. Offen: einzelne Schützen am Holztor laufen auf der Stelle; Kornfelder aus der Höhe schöner.
 - **v481 (erledigt):** Trittspuren schwächer, Gesichter in Rom ohne Karomuster.
 - **v480 (erledigt):** Formationen mit Wirkung in der Antike, Fehler bei der Angriffsrichtung behoben. Offen: Makedonien etwas schwach (38 %), Griechen stark (63 %), Reiterkeil und Peltasten wirkungsarm, spätere Epochen und übrige Völker.

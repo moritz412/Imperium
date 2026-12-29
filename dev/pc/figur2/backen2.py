@@ -19,18 +19,22 @@ def uvpack(teile, res=1024):
     for i, t in enumerate(teile):
         v, f, uv = best[i]; t['vm'] = v; t['F'] = f.astype('i8'); t['uv'] = uv * [W, H] / res if uv.max() <= 1.0001 else uv / res
     return lo
-def raster(teile, res):
-    """je Texel: Teil, Dreieck, Baryzentrik (konservativ genug durch spaeteres Ausbluten)"""
+def raster(teile, res, saum=0.):
+    """je Texel: Teil, Dreieck, Baryzentrik (konservativ genug durch spaeteres Ausbluten).
+    saum > 0: zweiter Durchgang fuer schmale Dreiecke, die keine Texelmitte treffen (sonst blutet fremde Farbe ein: helle Zaehnchen an Mundwinkeln)."""
     ID = np.full((res, res), -1, 'i4'); PT = np.full((res, res), -1, 'i4'); B = np.zeros((res, res, 3), 'f4')
-    for k, t in enumerate(teile):
-        U = t['uv'] * res - .5
-        for j, f in enumerate(t['F']):
-            a, b, c = U[f]; x0, y0 = np.floor(np.minimum(np.minimum(a, b), c)).astype(int); x1, y1 = np.ceil(np.maximum(np.maximum(a, b), c)).astype(int); x0, y0 = max(x0, 0), max(y0, 0); x1, y1 = min(x1, res - 1), min(y1, res - 1)
-            if x1 < x0 or y1 < y0: continue
-            X, Y = np.meshgrid(np.arange(x0, x1 + 1), np.arange(y0, y1 + 1)); d = (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1])
-            if abs(d) < 1e-9: continue
-            w1 = ((X - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (Y - a[1])) / d; w2 = ((b[0] - a[0]) * (Y - a[1]) - (X - a[0]) * (b[1] - a[1])) / d; w0 = 1 - w1 - w2; m = (w0 >= -1e-4) & (w1 >= -1e-4) & (w2 >= -1e-4)
-            Y, X = Y[m], X[m]; ID[Y, X] = j; PT[Y, X] = k; B[Y, X, 0] = w0[m]; B[Y, X, 1] = w1[m]; B[Y, X, 2] = w2[m]
+    for durchgang in (0., saum) if saum else (0.,):
+        for k, t in enumerate(teile):
+            U = t['uv'] * res - .5
+            for j, f in enumerate(t['F']):
+                a, b, c = U[f]; x0, y0 = np.floor(np.minimum(np.minimum(a, b), c) - durchgang).astype(int); x1, y1 = np.ceil(np.maximum(np.maximum(a, b), c) + durchgang).astype(int); x0, y0 = max(x0, 0), max(y0, 0); x1, y1 = min(x1, res - 1), min(y1, res - 1)
+                if x1 < x0 or y1 < y0: continue
+                X, Y = np.meshgrid(np.arange(x0, x1 + 1), np.arange(y0, y1 + 1)); d = (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1])
+                if abs(d) < 1e-9: continue
+                w1 = ((X - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (Y - a[1])) / d; w2 = ((b[0] - a[0]) * (Y - a[1]) - (X - a[0]) * (b[1] - a[1])) / d; w0 = 1 - w1 - w2
+                tol = [1e-4 + durchgang * np.linalg.norm(q - r) / abs(d) for q, r in ((b, c), (c, a), (a, b))]; m = (w0 >= -tol[0]) & (w1 >= -tol[1]) & (w2 >= -tol[2])
+                if durchgang: m &= PT[Y, X] < 0
+                Y, X = Y[m], X[m]; W = np.clip(np.stack([w0[m], w1[m], w2[m]], 1), 0, 1); W /= np.maximum(W.sum(1, keepdims=True), 1e-9); ID[Y, X] = j; PT[Y, X] = k; B[Y, X] = W
     return PT, ID, B
 def blute(I, m, n=8):
     I = I.copy(); m = m.copy(); ker = np.ones((3, 3), 'f4')
@@ -38,7 +42,7 @@ def blute(I, m, n=8):
         w = cv2.filter2D(m.astype('f4'), -1, ker, borderType=0); s = cv2.filter2D(I * m[..., None].astype('f4'), -1, ker, borderType=0); s = s[..., None] if s.ndim == 2 else s; neu = (~m) & (w > 0); I[neu] = s[neu] / w[neu][:, None]; m |= neu
     return I
 def backe(fig, res=1024, strahlen=40, ss_=1, ruhe=True):
-    fig.verdecke(); T = fig.teile; t0 = time.time(); tpu = uvpack(T, res); R = res * ss_; PT, ID, B = raster(T, R); print('  Raster', round(time.time() - t0, 1))
+    fig.verdecke(); T = fig.teile; t0 = time.time(); tpu = uvpack(T, res); R = res * ss_; PT, ID, B = raster(T, R, getattr(fig, 'saum_texel', 0.)); print('  Raster', round(time.time() - t0, 1))
     alb = np.zeros((R, R, 3), 'f4'); nor = np.zeros((R, R, 3), 'f4'); nor[..., 2] = 1; orm = np.zeros((R, R, 3), 'f4'); orm[..., 0] = 1; msk = np.zeros((R, R), 'f4'); H = np.zeros((R, R), 'f4')
     szenen = {}
     sicht = lambda t: t['var'] if t['var'] != 255 else 1   # Verschattung nur durch Teile, die im selben Look zu sehen sind
@@ -57,6 +61,7 @@ def backe(fig, res=1024, strahlen=40, ss_=1, ruhe=True):
             m['c'] = N.mix(m['c'], np.array([.36, .295, .215]) * (.75 + .5 * fl)[:, None], np.clip(sk, 0, .72)); m['r'] = np.clip(m['r'] + sk * .25, 0, 1); m['m'] = m['m'] * (1 - np.clip(sk, 0, .7)); m['c'] = m['c'] * (1 - .16 * N.ss(.52, .78, fl))[:, None]
         else:   # Schild und Waffen: abgegriffen, matter, Schrammen
             fl = N.fbm(p, 9, 3, 37); lu = m['c'] @ np.array([.3, .59, .11]); m['c'] = (lu[:, None] + (m['c'] - lu[:, None]) * .86) * (1 - .24 * N.ss(.48, .78, fl) - .06)[:, None]
+        if 'klasse' in t: m['m'] = np.full(len(p), t['klasse'])   # Einwohner: Stoffklasse statt Metall (Haut .5, Stoff 1, Haar .25) für den Schlachtkern
         # Tangentenrahmen aus UV (wie im Shader: dP/du, dP/dv)
         u = t['uv'] * R; a0, a1, a2 = P[F[:, 0]], P[F[:, 1]], P[F[:, 2]]; d1, d2 = u[F[:, 1]] - u[F[:, 0]], u[F[:, 2]] - u[F[:, 0]]; det = d1[:, 0] * d2[:, 1] - d2[:, 0] * d1[:, 1]; det = np.where(np.abs(det) < 1e-9, 1e-9, det)[:, None]
         S = ((a1 - a0) * d2[:, 1:] - (a2 - a0) * d1[:, 1:]) / det; Tt = ((a2 - a0) * d1[:, :1] - (a1 - a0) * d2[:, :1]) / det; mpt = (np.linalg.norm(S, axis=1) + np.linalg.norm(Tt, axis=1)) / 2; S, Tt = norm(S)[ID[y, x]], norm(Tt)[ID[y, x]]

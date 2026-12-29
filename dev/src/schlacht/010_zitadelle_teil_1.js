@@ -323,6 +323,7 @@ const ANISO=Math.min(4,renderer.capabilities.getMaxAnisotropy());
 const kachel=(d,D)=>{const t=new THREE.DataTexture(d,D,D,THREE.RGBAFormat,THREE.UnsignedByteType);
   t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=ANISO;t.needsUpdate=true;return t;};
 function bodenTex(D,saat,stark,malen,wolk=.55){
+  const key=[D,saat,stark,wolk,GKL,String(malen)].join('|'),alt=BESUCH_SP.get(key);if(alt)return kachel(alt.slice(),D);
   const c=document.createElement('canvas');c.width=c.height=D;const g=c.getContext('2d'),r=mulberry(saat);
   g.fillStyle='rgb(128,40,0)';g.fillRect(0,0,D,D);g.lineCap='round';
   const rund=(x,y,m,f)=>{for(let ox=-D;ox<=D;ox+=D)for(let oy=-D;oy<=D;oy+=D){if(x+ox+m<0||x+ox-m>D||y+oy+m<0||y+oy-m>D)continue;f(x+ox,y+oy);}};   // nahtlos über die Ränder
@@ -337,7 +338,7 @@ function bodenTex(D,saat,stark,malen,wolk=.55){
   for(let y=0;y<D;y++){const yu=((y+D-1)%D)*D,yd=((y+1)%D)*D,yc=y*D;for(let x=0;x<D;x++){const i=yc+x,l=(x+D-1)%D,rr=(x+1)%D;
     d[i*4]=Math.max(0,Math.min(255,128+(h[i]-mh)*255));d[i*4+1]=w[i]*255;
     d[i*4+2]=Math.max(0,Math.min(255,128+(h[yc+l]-h[yc+rr])*stark*127));d[i*4+3]=Math.max(0,Math.min(255,128+(h[yu+x]-h[yd+x])*stark*127));}}
-  return kachel(d,D);
+  BESUCH_SP.set(key,d.slice());return kachel(d,D);
 }
 const strich=(g,x,y,x2,y2,w,col)=>{g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo((x+x2)/2+(y2-y)*.18,(y+y2)/2-(x2-x)*.18,x2,y2);g.stroke();};
 const fleck=(g,x,y,a,b,an,col)=>{g.fillStyle=col;g.beginPath();g.ellipse(x,y,a,b,an,0,TAU);g.fill();};
