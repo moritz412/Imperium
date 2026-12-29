@@ -197,7 +197,7 @@ function slotPos(u,s,id){   // Weltposition des Platzes s -> _tx,_tz ; lockert s
   const c=Math.cos(u.f),sn=Math.sin(u.f);
   _tx=u.cx+lx*c+lz*sn;_tz=u.cz-lx*sn+lz*c;
 }
-function initClip(id,ci,halten){
+function initClip(id,ci,halten){sJa[id]=0;
   const o=id*12,c=KIT[sKit[id]].cl[ci];
   sAn[o]=sAn[o+4]=c.row;sAn[o+1]=sAn[o+5]=c.len;sAn[o+2]=sAn[o+6]=spielzeit-Math.random()*c.len/30;sAn[o+3]=sAn[o+7]=sJit[id];
   sAn[o+8]=sAn[o+9]=c.loop?1:0;sAn[o+10]=-10;sCur[id]=ci;gfNeu(id,halten);
@@ -234,7 +234,7 @@ function jubelBild(i,K,sp){
   sAn[o]=c.row;sAn[o+1]=c.len;sAn[o+8]=0;sAn[o+3]=Math.abs(sp)*(.86+h2*.26);sAn[o+2]=spielzeit+((h*13)%1)*(phase==='ende'?1.9:.8);
 }
 function setClip(id,ci,sp,force){   // sp < 0: rückwärts (weicht mit Blick zum Feind)
-  const A=sAn,o=id*12,K_=KIT[sKit[id]];let c=K_.cl[ci],dur=c.len/30/Math.abs(sp);
+  const A=sAn,o=id*12,K_=KIT[sKit[id]];let c=K_.cl[ci],dur=(c.len0||c.len)/30/Math.abs(sp);   // len0: Länge vor den Aufnahmen (29.12.) – die Regeln sehen nur sie, so bleibt bei gleicher Saat der Ablauf
   const J=sJa[id]&&sCur[id]===C.jubeln?sJo:null,j=id*5;
   if(!force&&sCur[id]!==ci&&(J?J[j+4]:A[o+8])>.5&&spielzeit-A[o+10]<CLIP_HALT)return dur;
   if(sCur[id]===ci&&!force){
@@ -244,11 +244,11 @@ function setClip(id,ci,sp,force){   // sp < 0: rückwärts (weicht mit Blick zum
   }
   if(!force&&sCur[id]!==ci){const Q=J||A,q=J?j:o,T=K_.pk.bew.tief&&K_.pk.bew.tief[Q[q]];if(T){const L=Q[q+1],r=Q[q+3],t=Math.max(0,spielzeit-Q[q+2])*r*30,f=r<0?Math.max(L-1+t,0):Math.min(t,L-1);if(!T[f|0]){if(r>0){Q[q+3]=-r*1.4;Q[q+2]=spielzeit-(L-1-f)/(42*r);
     if(J){const l=A[o+1],v=A[o+3],g=Math.max(0,Math.min(l-1,(spielzeit-A[o+2])*v*30));A[o+3]=-Math.abs(v)*1.4;A[o+2]=spielzeit-(l-1-g)/(42*Math.abs(v));}}return dur;}}}   // erst den Jubelarm senken (Clip rückwärts), dann wechseln
-  const al=K_.alt[ci];if(al){c=al[(Math.random()*al.length)|0];dur=c.len/30/Math.abs(sp);}
+  const al=K_.alt[ci];if(al){c=al[(Math.random()*al.length)|0];dur=(c.len0||c.len)/30/Math.abs(sp);}
   const an=anschluss(A,o,c,K_.pk.bew.ph,sp);
   A[o+4]=A[o];A[o+5]=A[o+1];A[o+6]=A[o+2];A[o+7]=A[o+3];A[o+9]=A[o+8];
   A[o]=c.row;A[o+1]=c.len;A[o+3]=sp;A[o+8]=c.loop?1:0;
-  A[o+2]=spielzeit-(an>=0?(sp<0?an-1:an)*c.len/30/sp:c.loop?Math.random()*dur:0);
+  A[o+2]=spielzeit-(an>=0?(sp<0?an-1:an)*c.len/30/sp:c.loop?Math.random()*c.len/30/Math.abs(sp):0);
   A[o+10]=spielzeit;sCur[id]=ci;sJa[id]=0;
   if(ci===C.jubeln&&K_.jub){const k=id*5;sJo[k]=A[o];sJo[k+1]=A[o+1];sJo[k+2]=A[o+2];sJo[k+3]=A[o+3];sJo[k+4]=A[o+8];sJa[id]=1;jubelBild(id,K_,sp);}
   return dur;

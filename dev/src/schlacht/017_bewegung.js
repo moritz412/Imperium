@@ -384,7 +384,7 @@ function figuren(dt){
         else if(u.art&&st===S_FORM&&u.hasDest&&sSlot[i]%u.art.crew<2&&u.art.geraet&&sp>.25&&sp<2.4)setClip(i,C.schieben,Math.max(.5,Math.min(1.5,sp/((KIT[sKit[i]].cl[C.schieben].speed||1.2)*GROSS(i)))));else{
         const cur=sCur[i],laeuft=cur===C.gehen||cur===C.laufen||cur===C.gehen_b||cur===C.laufen_b||cur===C.gehen_sarissa||cur===C.gehen_sarissa_hoch||cur===C.sturm||cur===C.sturm_b||cur===C.vorgehen;
         // Kampf: kein Trippeln – erst ab deutlichem Tempo Gehschritte, und Gehen/Stehen wechseln nicht schneller als alle 0,6 s
-        if(st===S_KAMPF&&sAn[i*12+8]>.5&&spielzeit-sAn[i*12+10]<.6){}
+        if(st===S_KAMPF&&(sJa[i]&&sCur[i]===C.jubeln?sJo[i*5+4]:sAn[i*12+8])>.5&&spielzeit-sAn[i*12+10]<.6){}
         else if(sp>(st===S_KAMPF?(laeuft?.45:.6):(laeuft?.12:.3))){
           const lauf=sp>2.25||((cur===C.laufen||cur===C.laufen_b||cur===C.sturm||cur===C.sturm_b)&&sp>1.95),cl=KIT[sKit[i]].cl;
           let ci=lauf?C.laufen:C.gehen,ref=cl[ci].speed||(lauf?K.run:K.walk);   // gemessenes Schritttempo des Clips (Paket), sonst Einheitentempo
