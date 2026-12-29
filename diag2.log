@@ -1,0 +1,13 @@
+PASS Hinterhalt wird dem Spieler angeboten statt ausgewürfelt  {"t":"rough","q":1,"me":600,"ma":660}
+PASS Fenster mit drei Wegen
+PASS Eigene im Wald, Feind als Kolonne  [[0,8,-50,0],[0,32,-50,0],[0,56,-50,0],[0,-16,-50,0],[0,-40,-50,0],[0,96,-48,0],[0,8,-60,0],[1,61,0,-1.6],[1,76,0,-1.6],[1,16,0,-1.6],[1,31,0,-1.6],[1,91,0,-1.6],[1,46,0,-1.6]]
+PASS Knopf heißt Zuschlagen
+PASS Film läuft
+DIAG {"ev":["pointerdown:DIV#regie t=0","pointerup:DIV#regie t=null","click:DIV#regie t=null"],"r":null}
+PASS Antippen beendet den Film
+PASS Schlacht endet  ["niederlage",[206,149]]
+PASS Zurück auf der Karte, Verluste übernommen  {"esch":false,"t":"Der Überfall ist gescheitert","me":210,"ma":45,"st":null,"p":false}
+PASS Runde geht weiter
+PASS keine Fehler  []
+10/10
+ENDE 0 nach 85 s
