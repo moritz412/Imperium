@@ -149,6 +149,15 @@ function naechsterNahk(u){   // nächste feindliche Einheit, die im Nahkampf gef
   _nv=null;_nd=1e9;
   for(const v of U){if(v.side===u.side||gone(v)||v.state==='flieht'||v.vers)continue;if(v.fern&&v.mun>0||WA&&wandTrennt(u.cx,u.cz,v.cx,v.cz))continue;const d=Math.hypot(v.cx-u.cx,v.cz-u.cz);if(d<_nd){_nd=d;_nv=v;}}
 }
+/* Plänkler weichen nicht in die eigenen Linien (29.12., gemessen: bis 97 % der Männer standen im eigenen Fußvolk): Liegt auf dem Weg ein eigener Nahkampftrupp, wird schräg oder seitlich ausgewichen */
+function inEigenen(u,x,z){const eb=u.br*u.abx/2;
+  for(const v of U){if(v===u||v.side!==u.side||v.fern||!v.linie||gone(v)||v.state==='flieht'||v.state==='wartet')continue;
+    const rx=x-v.mx,rz=z-v.mz,sn=Math.sin(v.f),cs=Math.cos(v.f);if(Math.abs(rx*cs-rz*sn)<v.br*v.abx*v.fk/2+eb*.6&&Math.abs(rx*sn+rz*cs)<v.tief*v.abz*v.fk/2+2.5)return true;}
+  return false;}
+function freierRueckweg(u,x,z,weit){
+  for(const a of[0,.6,-.6,1.15,-1.15,1.6,-1.6]){const c=Math.cos(a),s=Math.sin(a),dx=x*c-z*s,dz=x*s+z*c,px=u.cx+dx*weit,pz=u.cz+dz*weit;
+    if(Math.abs(px)>FELD_X-4||Math.abs(pz)>FELD_Z-4)continue;let frei=true;for(let t=3;t<weit+3&&frei;t+=3)if(inEigenen(u,u.cx+dx*Math.min(t,weit),u.cz+dz*Math.min(t,weit)))frei=false;if(frei)return[dx,dz];}
+  return[x,z];}
 function fernKI(u){   // true = Fernkampf-Verhalten führt die Einheit (Aufruf alle 0,5 s)
   const F=u.fern;if(!F||u.bajo&&!u.art)return false;
   if(WA&&u.wehr){if(u.mun>0||!KIS[u.side])return true;wehrAb(u);return false;}if(WA&&u.wehrZ)return true;
@@ -170,7 +179,7 @@ function fernKI(u){   // true = Fernkampf-Verhalten führt die Einheit (Aufruf a
   if(u.rueck&&u.hasDest&&!kommt&&_nd>Math.min(F.reich*.55,F.weich*.8)){u.hasDest=false;u.rueck=false;u.weichT=1;}
   if(u.plaenk&&_nv&&(_nd<nahW&&kommt||_nd<7)&&u.weichT<=0&&(u.rueck||!(eigen&&u.hasDest))){   // Nahkämpfer zu nah: zurückweichen (nicht, wenn der Spieler marschieren lässt)
     const ax=u.cx-_nv.cx,az=u.cz-_nv.cz,l=Math.hypot(ax,az)||1,weit=Math.max(9,Math.min(F.rueck,F.reich*.9-_nd));
-    u.destX=Math.max(-FELD_X+4,Math.min(FELD_X-4,u.cx+ax/l*weit));u.destZ=Math.max(-FELD_Z+4,Math.min(FELD_Z-4,u.cz+az/l*weit));
+    const[rx,rz]=freierRueckweg(u,ax/l,az/l,weit);u.destX=Math.max(-FELD_X+4,Math.min(FELD_X-4,u.cx+rx*weit));u.destZ=Math.max(-FELD_Z+4,Math.min(FELD_Z-4,u.cz+rz*weit));
     u.hasDest=true;u.atkT=-1;u.run=true;u.rueck=true;u.zurueck=true;u.weichT=2.5;
     return true;
   }
