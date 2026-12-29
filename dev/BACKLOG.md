@@ -104,6 +104,7 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
   2. Reiter werden unterwegs abgefangen: `kampfTick` (015) wertet jeden Feind unter 6 m als Kontakt, auch wenn er nicht das Ziel ist.
   3. Schützen halten gegen Speerträger viel zu lange stand, Drücken dauert allgemein zu lange (Moralwerte MV_* in 014).
   4. Wetter in der Freien Schlacht: normal → Schnee → normal lässt den Schnee liegen (098_freie_schlacht, `freiGel`).
+- **v494 (erledigt):** 23 neue Gesichter je Volk, Kornfelder ohne Kanten, Schnee weiß, Stahl grau, echte Werkstoffscans, Musketen und Bögen in der Ferne heil, Wetter in der Freien Schlacht gilt, weniger Grafikspeicher am Tablet (Absturz beim Spulen; am iPad ungeprüft).
 - **v493 (erledigt):** Gras in der Schlacht neu: feinere Halme, dichter, je Klima eigene Farben, wird unter Kämpfenden und auf Laufwegen niedergetreten. Echtes iPad nicht getestet.
 - **v492 (erledigt):** Aufprall mit Wucht (Stoss je Mann, Auflaufen des zweiten Glieds, Wurfbahn beim Reiterstoss), reine Darstellung, Kampfablauf bei gleicher Saat identisch.
 - **v491 (erledigt):** Haar ohne Zebrastreifen, Streifenflecken am Boden deutlich seltener (Tiefenformat des Zwischenbilds seit v489; ein kleiner Rest an Büschen bleibt offen), ruhigere Umgebungsverschattung.
