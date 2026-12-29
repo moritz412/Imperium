@@ -2,10 +2,10 @@
    höchstens drei je Schlacht, mindestens 60 s Abstand, ein Tipp bricht ab, abschaltbar (OPT.regie===false).
    Die Kampfregeln MELDEN nur (augenblick); hier wird gewählt, die Kamera geprüft und gezeigt. Nichts hier ändert Regeln, verbraucht keinen
    Zufall der Schlacht und ruft ereignis() nicht auf: gleiche Saat, gleicher Ausgang. Findet sich keine gute Einstellung, gibt es keinen Moment. */
-const AUG={nur:'',n:0,max:3,abstand:60,uhr:0,letzt:-1e9,q:[],log:[],nein:[],stoss:false,pruefT:0};
-const KINO_RANG={ende:5,feld:4,tor:3,flanke:2,heer:1.5,stoss:1};
-const KINO_WART={ende:1.2,feld:.25,tor:.5,flanke:.35,heer:.3,stoss:.3};   // so lange sammelt sich das Bild (Reiter nachrücken, Splitter, Jubel)
-function kinoNeu(){Object.assign(AUG,{n:0,uhr:0,letzt:-1e9,stoss:false,pruefT:0});AUG.q.length=AUG.log.length=AUG.nein.length=0;}
+const AUG={nur:'',n:0,max:3,abstand:60,uhr:0,letzt:-1e9,q:[],log:[],nein:[],stoss:false,reitAb:null,pruefT:0};
+const KINO_RANG={ende:5,tor:3,flanke:2,heer:1.5,stoss:1};
+const KINO_WART={ende:1.2,tor:.5,flanke:.35,heer:.3,stoss:.3};   // so lange sammelt sich das Bild (Reiter nachrücken, Splitter, Jubel)
+function kinoNeu(){Object.assign(AUG,{n:0,uhr:0,letzt:-1e9,stoss:false,reitAb:null,pruefT:0});AUG.q.length=AUG.log.length=AUG.nein.length=0;}
 
 /* Eingaben des Spielers: während er zieht oder zielt (und kurz danach) kein Moment */
 let ZIEHT=-1e9;
@@ -20,29 +20,36 @@ function augenblick(typ,i,f){
   if(typ==='flanke'){const a=U[sUnit[i]],b=U[sUnit[f]];if(!a.reit||a.ele||b.state==='flieht'||b.lebend<12||a.augT&&schlachtZ-a.augT<60)return false;
     const w=Math.abs(wrap(Math.atan2(sX[i]-sX[f],sZ[i]-sZ[f])-b.f));if(w<1.2)return false;a.augT=schlachtZ;
     const v=Math.hypot(sVX[i],sVZ[i])||1;Object.assign(c,{u:a.i,v:b.i,x:sX[f],z:sZ[f],dx:sVX[i]/v,dz:sVZ[i]/v,ruecken:w>2.3});}
-  else if(typ==='tor')c.q=i;
-  else if(typ==='feld'){c.u=i;c.id=f;}
+  else if(typ==='tor'){c.q=i;c.bis=AUG.uhr+8;}
   else if(typ==='heer')c.u=i;
   else if(typ==='ende')c.was=i;
   AUG.q.push(c);return true;
 }
 
+/* Erster großer Zusammenstoß: Fußvolk gegen Fußvolk zählt sofort; Reiter nur, wenn sie auf Fußvolk treffen, und erst wenn 8 s lang kein Fußgefecht kommt */
+function kinoStoss(){
+  let reit=null;
+  for(const u of U){if(u.side!==0||u.fern||u.art||u.ele||gone(u)||!u.engaged||u.kaempfend<8)continue;
+    let v=null,d=1e9;for(const e of U)if(e.side!==0&&!gone(e)&&e.sn>0){const q=Math.hypot(e.mx-u.mx,e.mz-u.mz);if(q<d){d=q;v=e;}}
+    if(!v||d>=40||v.ele||v.art||u.reit&&v.reit)continue;const c={typ:'stoss',u:u.i,v:v.i};
+    if(!u.reit&&!v.reit){reit=c;AUG.reitAb=-1e9;break;}reit=c;}   // Fußgefecht gefunden: sofort
+  if(!reit)return;if(AUG.reitAb===null)AUG.reitAb=AUG.uhr;
+  if(AUG.uhr-AUG.reitAb<8)return;AUG.stoss=true;AUG.q.push(Object.assign(reit,{t:AUG.uhr,bis:AUG.uhr+14}));
+}
 /* je Rechenschritt: Uhr, erster großer Zusammenstoß, Auswahl des bedeutendsten */
 function kinoTakt(dt){
   AUG.uhr+=dt/(phase==='schlacht'?Math.max(1,tempoV):1);   // Sekunden, wie der Spieler sie erlebt
   if(REG){if(!REG.kino)AUG.letzt=AUG.uhr;if(performance.now()>REG.ende)regieAus();}
   if(OPT.regie===false){AUG.q.length=0;return;}
   if((AUG.pruefT+=dt)<.2)return;AUG.pruefT=0;
-  if(!AUG.stoss&&(!AUG.nur||AUG.nur==='stoss')&&phase==='schlacht')for(const u of U)if(u.side===0&&!u.fern&&!u.art&&!gone(u)&&u.engaged&&u.kaempfend>=8){
-    let v=null,d=1e9;for(const e of U)if(e.side!==u.side&&!gone(e)&&e.sn>0){const q=Math.hypot(e.mx-u.mx,e.mz-u.mz);if(q<d){d=q;v=e;}}
-    if(v&&d<40){AUG.stoss=true;AUG.q.push({typ:'stoss',t:AUG.uhr,u:u.i,v:v.i});}break;}
+  if(!AUG.stoss&&(!AUG.nur||AUG.nur==='stoss')&&phase==='schlacht')kinoStoss();
   if(!AUG.q.length)return;
-  const reif=AUG.q.filter(c=>AUG.uhr-c.t>=KINO_WART[c.typ]);if(!reif.length)return;
+  const reif=AUG.q.filter(c=>c.ab?AUG.uhr>=c.ab:AUG.uhr-c.t>=KINO_WART[c.typ]);if(!reif.length)return;
   reif.sort((a,b)=>KINO_RANG[b.typ]-KINO_RANG[a.typ]);const c=reif[0];
   for(const o of reif)AUG.q.splice(AUG.q.indexOf(o),1);   // nur der bedeutendste; die anderen verfallen
   const grund=kinoSperre(c.typ);
   if(grund){AUG.nein.push({typ:c.typ,grund,uhr:AUG.uhr});return;}
-  kinoZeigen(c);
+  if(!kinoZeigen(c)&&c.bis>AUG.uhr){c.ab=AUG.uhr+1;AUG.q.push(c);}   // Tor und Stoß: das Bild darf sich noch füllen
 }
 function kinoSperre(typ){
   if(REG)return'läuft';if(pausiert)return'pause';if(tempoV>2)return'schnell';if(AUG.n>=AUG.max)return'drei';
@@ -58,11 +65,11 @@ function kinoPlan(c){
       L.push({name:name+(s>0?'+':'-')+(hoch?' hoch':''),P:[x,h+hoch,z],W:w,B:[F[0]+(o&&o.vor||0)*dx,o&&o.bh||1.3,F[1]+(o&&o.vor||0)*dz],fov:o&&o.fov||38,rang:(o&&o.rang||0)-ab});}};
   let soll={n:14},F,dx,dz;
   const achse=(ax,az_)=>{const l=Math.hypot(ax,az_)||1;dx=ax/l;dz=az_/l;};
-  if(c.typ==='stoss'){const u=U[c.u],v=U[c.v];if(gone(u)||gone(v))return null;const m=kinoMitte(u,true);F=m;achse(v.mx-u.mx,v.mz-u.mz);const r=Math.max(6,Math.min(22,(u.rx||10)*.6));
-    soll={n:20,beide:[u.i,v.i]};
-    dazu('linie',F,dx,dz,1.5,r+6,2.3,{rang:6,weg:[dx*.4,dz*.4],fov:36});
-    dazu('hinter',F,dx,dz,11,4,3.6,{vor:3,rang:4,fov:40});
-    dazu('schraeg',F,dx,dz,7,12,4.6,{rang:2});}
+  if(c.typ==='stoss'){const u=U[c.u],v=U[c.v];if(gone(u)||gone(v))return null;const a=kinoMitte(u,true),b=kinoMitte(v,true);F=[(a[0]+b[0])/2,(a[1]+b[1])/2];achse(v.mx-u.mx,v.mz-u.mz);
+    const r=Math.max(9,Math.min(24,(u.rx||10)*.7+6));soll={n:20,beide:[u.i,v.i],min:8,deck:true};   // nur quer zur Angriffsrichtung: die Berührungslinie entlang, beide Seiten im Bild
+    dazu('linie',F,dx,dz,0,r,2.8,{rang:6,weg:[dx*.6,dz*.6],fov:36});
+    dazu('weit',F,dx,dz,0,r+7,5,{rang:4,weg:[dx*.6,dz*.6],fov:36});
+    dazu('schraeg',F,dx,dz,3.5,r+3,4,{rang:2,weg:[dx*.6,dz*.6],fov:36});}
   else if(c.typ==='flanke'){const a=U[c.u],b=U[c.v];if(gone(a)||gone(b))return null;let x=0,z=0,n=0;
     for(let s=0;s<PRO;s++){const id=a.occ[s];if(id>=0&&sSt[id]<=S_KAMPF&&Math.hypot(sX[id]-c.x,sZ[id]-c.z)<14){x+=sX[id];z+=sZ[id];n++;}}
     if(n<6)return null;F=[(x/n+c.x)/2,(z/n+c.z)/2];achse(c.dx,c.dz);soll={n:14,beide:[a.i,b.i]};
@@ -70,14 +77,13 @@ function kinoPlan(c){
     dazu('seite',F,dx,dz,0,12,2.6,{rang:4,weg:[dx*1.5,dz*1.5]});
     dazu('gegen',F,dx,dz,-9,7,3.2,{rang:1,weg:[-dx,-dz]});}
   else if(c.typ==='tor'){const q=c.q;if(!q||BU&&q.k)return null;
-    const gx=q.x,gz=qz(q,0),ox=qx(q,-1)-qx(q,0),oz=qz(q,-1)-qz(q,0);achse(-ox,-oz);F=[gx-dx*1.5,gz-dz*1.5];soll={n:6,tor:true};
-    dazu('davor',F,dx,dz,17,5,3.4,{vor:2,bh:2.6,rang:6,weg:[dx*3,dz*3],fov:40});
-    dazu('schraeg',F,dx,dz,12,13,4.8,{vor:1,bh:2.4,rang:4});
-    dazu('nah',F,dx,dz,11,2.5,2.4,{vor:2,bh:2.4,rang:2,weg:[dx*2,dz*2],fov:44});}
-  else if(c.typ==='feld'){const u=U[c.u];if(!u||u.state==='flieht')return null;F=[sX[c.id],sZ[c.id]];achse(Math.sin(u.f),Math.cos(u.f));soll={n:10,mann:c.id,kampf:8};   // fällt er abseits des Getümmels, sieht man nur Rücken im Feld: dann lieber nichts
-    dazu('seite',F,dx,dz,1,8,2.4,{bh:.9,rang:5,weg:[dx*.3,dz*.3],fov:34});
-    dazu('hinten',F,dx,dz,9,3.5,3.4,{bh:.9,rang:4,fov:36});
-    dazu('hoch',F,dx,dz,6,10,6,{bh:.8,rang:2,fov:34});}
+    const gx=q.x,gz=qz(q,0),ox=qx(q,-1)-qx(q,0),oz=qz(q,-1)-qz(q,0);achse(-ox,-oz);F=[gx-dx*4,gz-dz*4];
+    const T={x:gx,z:gz,ox:-dx,oz:-dz,min:12};soll={n:6,tor:T};
+    let md=0,n=0;for(const u of U){if(gone(u))continue;for(let s=0;s<PRO;s++){const id=u.occ[s];if(id<0||sSt[id]>S_FLIEH)continue;const d=kinoAmTor(T,sX[id],sZ[id]);if(d!==null){md+=d;n++;}}}
+    md=Math.max(4,n?md/n:8);   // die Kamera steht hinter bzw. seitlich über der stürmenden Truppe
+    dazu('hinter',F,dx,dz,md+10,4,8.5,{vor:3,bh:2,rang:6,weg:[dx*2,dz*2],fov:40});
+    dazu('seite',F,dx,dz,md+5,11,9,{vor:2,bh:2,rang:4,fov:40});
+    dazu('hoch',F,dx,dz,md+15,7,13,{vor:2,bh:2,rang:2,weg:[dx*2.5,dz*2.5],fov:40});}
   else if(c.typ==='ende'){const sd=c.was==='sieg'?0:1;let u=null;for(const v of U)if(v.side===sd&&!gone(v)&&v.state!=='flieht'&&!v.art&&(!u||v.sn>u.sn))u=v;if(!u||u.sn<20)return null;
     F=kinoMitte(u);achse(Math.sin(u.f),Math.cos(u.f));const t=Math.min(12,(u.rz||8)*.5);soll={n:18};
     dazu('jubel',F,dx,dz,-(t+8),5,2.2,{bh:1.5,rang:6,weg:[-dx*1.5,-dz*1.5]});
@@ -106,6 +112,19 @@ function kinoFrei(px,py,pz,bx,by,bz,ziel_r){   // Sichtlinie von der Kamera zum 
     for(const o of KBAUM)if(y<o[3]+.4&&(x-o[0])*(x-o[0])+(z-o[1])*(z-o[1])<(o[2]+(k?.2:1.4))**2&&(rest>2.5||!k))return'hindernis';}
   return'';
 }
+/* Wie viel vom Bild verstellen Korn und nahe Rücken? Raster aus KDX×KDY Feldern */
+const KDX=20,KDY=12;
+function kinoRuecken(deck,x,y,t,reit,th,tv){const bw=(reit?.6:.35)/(t*th),bh=(reit?1.1:.8)/(t*tv),cx=x/th,cy=y/tv;
+  for(let j=0;j<KDY;j++){const gy=1-(j+.5)/KDY*2;if(Math.abs(gy-cy)>bh)continue;for(let i=0;i<KDX;i++)if(Math.abs((i+.5)/KDX*2-1-cx)<=bw)deck[j*KDX+i]=1;}}
+function kinoVerdeckt(deck,P,py,dF,th,tv){
+  let n=0;for(let j=0;j<KDY;j++)for(let i=0;i<KDX;i++){let zu=deck[j*KDX+i];
+    if(!zu&&KORNR.h){const sx=((i+.5)/KDX*2-1)*th,sy=(1-(j+.5)/KDY*2)*tv,rx=_kf.x+_kr.x*sx+_ko.x*sy,ry=_kf.y+_ko.y*sy,rz=_kf.z+_kr.z*sx+_ko.z*sy;
+      for(let t=1;t<dF-1;t+=.7){const x=P[0]+rx*t,y=py+ry*t,z=P[2]+rz*t,h=H(x,z);if(y<h)break;if(y<h+KORN_H&&KORNR.h(x,z)){zu=1;break;}}}
+    n+=zu;}
+  return n/(KDX*KDY);
+}
+/* steht oder läuft ein Mann vor dem Tor? Abstand nach außen, sonst null */
+const kinoAmTor=(T,x,z)=>{const d=(x-T.x)*T.ox+(z-T.z)*T.oz;return d>-2&&d<20&&Math.abs((x-T.x)*T.oz-(z-T.z)*T.ox)<9?d:null;};
 const _kf=new THREE.Vector3(),_kr=new THREE.Vector3(),_ko=new THREE.Vector3();
 function kinoPruefe(e,soll){
   const P=e.P,B=e.B;
@@ -117,20 +136,22 @@ function kinoPruefe(e,soll){
     for(const q of[0,-3,3]){const g=kinoFrei(x,y,z,B[0]+(B[2]-z)*q/20,by,B[2]-(B[0]-x)*q/20,soll.tor?6:3);if(g)return{nein:g};}}
   _kf.set(B[0]-P[0],by-py,B[2]-P[2]).normalize();_kr.set(-_kf.z,0,_kf.x).normalize();_ko.crossVectors(_kr,_kf);
   const tv=Math.tan(e.fov*PI/360)*.84,th=Math.tan(e.fov*PI/360)*camera.aspect;
-  let mitte=0,vorn=0,a=0,b=0,kampf=0,held=false;const nah=[];
+  let mitte=0,vorn=0,a=0,b=0,amTor=0;const T=soll.tor,dF=Math.hypot(B[0]-P[0],by-py,B[2]-P[2]),deck=soll.deck?new Uint8Array(KDX*KDY):null;const nah=[];
   for(const u of U){if(gone(u)||u.side===1&&u.vers)continue;
     for(let s=0;s<PRO;s++){const id=u.occ[s];if(id<0||sSt[id]>S_TOT)continue;const tot=sSt[id]>S_FLIEH,x=sX[id],z=sZ[id],y=H(x,z)+(tot?.3:sRt[id]?1.8:1.1);
       if(!tot&&Math.hypot(x-P[0],z-P[2])<(sRt[id]?3.2:2.2)&&P[1]<4.5)return{nein:'mann an der Kamera'};
       if(tot)continue;
       const rx=x-P[0],ry=y-py,rz=z-P[2],t=rx*_kf.x+ry*_kf.y+rz*_kf.z;if(t<.5||t>55)continue;
-      const h=Math.abs(rx*_kr.x+rz*_kr.z)/(t*th),v=Math.abs(rx*_ko.x+ry*_ko.y+rz*_ko.z)/(t*tv);if(h>1||v>1)continue;
+      const sh=(rx*_kr.x+rz*_kr.z)/(t*th),sv=(rx*_ko.x+ry*_ko.y+rz*_ko.z)/(t*tv),h=Math.abs(sh),v=Math.abs(sv);if(h>1||v>1)continue;
+      if(T&&h<.75&&v<.85&&kinoAmTor(T,x,z)!==null)amTor++;
+      if(deck&&t<dF-3&&Math.sin(sR[id])*_kf.x+Math.cos(sR[id])*_kf.z>.5)kinoRuecken(deck,sh*th,sv*tv,t,sRt[id],th,tv);   // Rücken vor dem Geschehen
       if(t<(sRt[id]?6:4)){vorn++;continue;}
-      if(h<.65&&v<.75&&t<36){mitte++;if(sSt[id]===S_KAMPF)kampf++;if(soll.beide){if(u.i===soll.beide[0])a++;else if(u.i===soll.beide[1])b++;}if(id===soll.mann)held=true;if(nah.length<140)nah.push(x,z);}}}
+      if(h<.65&&v<.75&&t<36+(deck?8:0)){mitte++;if(soll.beide){if(u.i===soll.beide[0])a++;else if(u.i===soll.beide[1])b++;}if(nah.length<140)nah.push(x,z);}}}
   if(vorn>(e.name.startsWith('hinter')?2:1))return{nein:'Rücken im Bild'};
   if(mitte<soll.n)return{nein:'leeres Feld'};
-  if(soll.kampf&&kampf<soll.kampf)return{nein:'kein Gefecht im Bild'};
-  if(soll.beide&&(a<4||b<4))return{nein:'nur eine Seite im Bild'};
-  if(soll.mann!=null&&sSt[soll.mann]<=S_FLIEH&&!held)return{nein:'Feldherr nicht im Bild'};
+  if(T&&amTor<T.min)return{nein:'zu wenige am Tor'};
+  if(soll.beide&&(a<(soll.min||4)||b<(soll.min||4)))return{nein:'nur eine Seite im Bild'};
+  if(deck&&kinoVerdeckt(deck,P,py,dF,th,tv)>1/3)return{nein:'Korn oder Rücken verdecken'};
   let eng=0;for(let i=0;i<nah.length;i+=2)for(let j=0;j<nah.length;j+=2)if(i!==j&&(nah[i]-nah[j])**2+(nah[i+1]-nah[j+1])**2<.14){eng++;break;}
   if(eng>nah.length/2*.3)return{nein:'Figuren ineinander'};
   const l=Math.hypot(_kf.x,_kf.z)||1,gegen=(_kf.x*SD.x+_kf.z*SD.z)/(l*(Math.hypot(SD.x,SD.z)||1));   // Gegenlicht: Blick zur Sonne hin
@@ -149,6 +170,7 @@ function kinoZeigen(c){
   const r=kinoWahl(c);if(!r.e){AUG.nein.push({typ:c.typ,grund:r.grund,uhr:AUG.uhr});return false;}
   const e=r.e,M={az,el,dist,x:ziel.x,z:ziel.z,near:camera.near,fov:camera.fov},P0=new THREE.Vector3(),B0=new THREE.Vector3();
   let schwarz=null,drin=false,schlag=false,alt=null,neu=null;
+  const staubK=c.typ==='stoss'?.3:c.typ==='tor'?.55:.7;
   const shot={d:KINO_D,z:1,fov:M.fov,
     an(){P0.copy(camera.position);B0.set(M.x,H(M.x,M.z),M.z);},
     f(t){const s=t*KINO_D;
@@ -166,7 +188,8 @@ function kinoZeigen(c){
   schwarz=b.querySelector('u');if(!schwarz){schwarz=document.createElement('u');b.appendChild(schwarz);}schwarz.style.opacity='0';
   TON.dicht(true,true);
   if(STUFE.f0&&grafikName!=='niedrig'){alt=STUFE;neu=STUFE=Object.assign({},STUFE,{f0:Math.max(STUFE.f0,34),f1:Math.max(STUFE.f1,60),fmax:Math.max(STUFE.fmax,70)});}   // die Männer im Bild in der höchsten Figurenstufe
-  REG.kino=true;REG.weg=()=>{if(neu&&STUFE===neu)STUFE=alt;};
+  REG.kino=true;TLU.uKino.value=staubK;   // der Staub soll die Kämpfenden nicht zudecken
+  REG.weg=()=>{TLU.uKino.value=1;if(neu&&STUFE===neu)STUFE=alt;};
   return true;
 }
 /* Antippen irgendwo: sofort zurück, und der Tipp wird verschluckt (er ist kein Befehl) */

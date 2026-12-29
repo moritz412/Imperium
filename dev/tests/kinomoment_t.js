@@ -11,7 +11,8 @@ const lauf=async an=>{const p=await neu();await lade(p,Q,'karthago',3);
 const A=await lauf(true),B=await lauf(false);
 console.log('Momente: '+JSON.stringify(A.k.log)+'  abgelehnt: '+JSON.stringify(A.k.nein).slice(0,900));
 ok('Schlacht entschieden',A.phase==='ende',[A.phase,A.z]);
-ok('Mindestens ein Moment (erster Zusammenstoß)',A.k.log.some(m=>m.typ==='stoss'),A.k.log.map(m=>m.typ));
+ok('Mindestens ein Moment',A.k.log.length>0,A.k.log.map(m=>m.typ));
+ok('Stoß, falls gezeigt, nur mit Fußvolk und quer zur Linie',A.k.log.filter(m=>m.typ==='stoss').every(m=>/^(linie|weit|schraeg)/.test(m.shot)),A.k.log);
 ok('Höchstens drei',A.k.log.length<=3,A.k.log.length);
 ok('Mindestens 60 s Abstand',A.k.log.every((m,i)=>!i||m.uhr-A.k.log[i-1].uhr>=60),A.k.log.map(m=>Math.round(m.uhr)));
 ok('Schalter aus: kein Moment',B.k.log.length===0,B.k.log);
@@ -21,12 +22,13 @@ const p=await neu();await lade(p,Q,'karthago',3);
 await p.evaluate(()=>{const S=SCHLACHT;S.kiSeiten(false,true);S.start();});
 for(let k=0;k<60;k++){const n=await p.evaluate(f=>{const S=SCHLACHT;eval('('+f+')')();S.rechne(1,1/20);return S.kino.log.length;},angriffe.toString());if(n)break;}
 const laufen=async()=>{let n=0;for(;n<60&&await p.evaluate(()=>!!SCHLACHT.regie);n++)await p.evaluate(()=>takt(200));return n;};
-ok('Stoß-Moment läuft, Zeitlupe',await p.evaluate(()=>{takt(200);takt(200);takt(200);const r=SCHLACHT.regie;return!!r&&r.kino&&r.z<.5;}));
+ok('Erster Moment läuft, Zeitlupe',await p.evaluate(()=>{takt(200);takt(200);takt(200);const r=SCHLACHT.regie;return!!r&&r.kino&&r.z<.5;}));
 await laufen();
 const vor=await p.evaluate(()=>{const S=SCHLACHT;S.regieAus();S.kamera(.7,.6,90,10,5);takt(20);return{k:S._kam(),c:S._kinoLauf()};});
-const feld=async()=>p.evaluate(()=>{const S=SCHLACHT;S._kinoFrei();const n=S.kino.nein.length;S.tötefeldherr(1);S.rechne(.8,1/20);const k=S.kino;return{r:!!S.regie,typ:k.log.length&&k.log[k.log.length-1].typ,n:k.nein.slice(n)};});
-let r=await feld();ok('Feldherr fällt wird erkannt (Moment oder begründet keiner)',r.r&&r.typ==='feld'||r.n.some(x=>x.typ==='feld'),r);
-if(!r.r)r=await p.evaluate(()=>{const S=SCHLACHT;S._kinoFrei();S._heer(S.units.find(u=>!u.side&&!u.art&&u.strength>0).i);S.rechne(.8,1/20);return{r:!!S.regie,n:S.kino.nein.slice(-2)};});
+/* Feldherr fällt: seit 29.12. kein Moment mehr */
+let r=await p.evaluate(()=>{const S=SCHLACHT;S._kinoFrei();const n=S.kino.log.length;S.tötefeldherr(1);S.rechne(.8,1/20);return{r:!!S.regie,m:S.kino.log.slice(n),q:S.kino.q};});
+ok('Feldherr fällt: kein Moment',!r.m.some(x=>x.typ==='feld')&&!r.q.includes('feld'),r);await p.evaluate(()=>SCHLACHT.regieAus());
+r=await p.evaluate(()=>{const S=SCHLACHT;S._kinoFrei();S._heer(S.units.find(u=>!u.side&&!u.art&&u.strength>0).i);S.rechne(.8,1/20);return{r:!!S.regie,n:S.kino.nein.slice(-2)};});
 ok('Moment für die Kameraprüfung da',r.r,r);
 if(r.r){await p.evaluate(()=>{for(let i=0;i<4;i++)takt(200);});
   const mitte=await p.evaluate(()=>SCHLACHT._kinoLauf());ok('Kamera ist im Moment woanders',Math.hypot(mitte[0]-vor.c[0],mitte[1]-vor.c[1],mitte[2]-vor.c[2])>5);
