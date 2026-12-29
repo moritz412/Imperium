@@ -1,0 +1,1 @@
+[{"n": "gem", "c": "node -r ./cloud.js hoehe_bild.js gem gemaessigt"}, {"n": "mit", "c": "node -r ./cloud.js hoehe_bild.js mit mittelmeer"}, {"n": "step", "c": "node -r ./cloud.js hoehe_bild.js step steppe '&saat=5&gel=hills'"}, {"n": "wald", "c": "node -r ./cloud.js hoehe_bild.js wald wald '&saat=5&gel=forest'"}]
