@@ -331,8 +331,7 @@ const TON=(()=>{
     if(t-retryT>60000){retryT=t;lade();}   // fehlende Dateien später nachholen (ok-Marken bleiben, nur Fehlendes wird erneut angefragt)
   }
   let DI=1;
-  function dicht(an,tief){DI=an?.2:1;try{if(ctx&&busM){busM.gain.setTargetAtTime(kurve(volM)*DI,ctx.currentTime,an?.1:.8);busS.gain.setTargetAtTime(kurve(volG)*(an&&tief?.3:1),ctx.currentTime,an?.08:.4);}}catch(e){}}
-  function schlag(typ,x,z){try{if(ctx&&busS)busS.gain.setTargetAtTime(kurve(volG),ctx.currentTime,.02);}catch(e){}if(tonAn)spiele(typ==='tor'?'tor_bruch':typ==='flanke'||typ==='stoss'?'aufprall':typ==='feld'?'horn':'schildstoss',x,z);}   // Kinomoment: erst gedämpft, dann ein klarer Schlag   // Regie: Musik tritt zurück, Horn und Schreie tragen
+  function dicht(an){DI=an?.2:1;try{if(ctx&&busM)busM.gain.setTargetAtTime(kurve(volM)*DI,ctx.currentTime,an?.1:.8);}catch(e){}}   // Regie: Musik tritt zurück, Horn und Schreie tragen
   function start(){ereignis('horn',ziel.x,ziel.z);lade();retryT=performance.now();}
   function bereit(){kultSetzen();figFertig=true;if(OPT.ton&&OPT.ton.ac&&OPT.ton.ac.state==='running'){ctxMachen();aktiv=!!ctx&&ctx.state==='running';}lade();}
 
@@ -369,7 +368,7 @@ const TON=(()=>{
   }
 
   return{
-    ereignis:spiele,schritt,start,bereit,lautstaerke,abbau,dicht,schlag,
+    ereignis:spiele,schritt,start,bereit,lautstaerke,abbau,dicht,
     karte(){if(karteOffen())karteInfo();},
     _pruef(){return{tot,neuN,waS,nAkt,setz(o){if('ctx'in o)ctx=o.ctx;if('nAkt'in o)nAkt=o.nAkt;if('tot'in o)tot=o.tot;}};},   // nur Tests
     info(){return{zustand:zust,stueck:cur?cur.id:null,geladen:{musik:nM,geraeusche:nS},aktiv:!!(aktiv&&tonAn),kontext:ctx?ctx.state:'keiner',gespielt,

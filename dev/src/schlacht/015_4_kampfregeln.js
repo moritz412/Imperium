@@ -756,7 +756,7 @@ function kampfTick(dt){
 /* ---- Hinterhalt und Regie (23.12.2026, Wunsch Moritz: filmreife Szenen) ----
    LAU: Der Feind zieht in Marschkolonne die Straße entlang, die eigenen Leute liegen im Wald. Der Spieler wählt den Augenblick; je mehr der Kolonne vor ihm ist, desto größer der Schreck.
    REG: kurze Einstellungen (Kamera, Zeitlupe, Balken), nur nach eigener Leistung des Spielers, Antippen beendet sie. OPT.regie===false schaltet sie ab. */
-let LAU=null,REG=null;
+let LAU=null,REG=null;const AUG={n:0,z:-99,max:3};
 const HUNS=HINT&&GEL.hinterhalt===2;   // v371: wir sind die Überfallenen: eigene Kolonne auf der Straße, Feind auf beiden Hängen
 const lauerAn=()=>HINT&&!HUNS;
 function hunsStart(){   // der Feind bricht aus dem Wald: Schreck für die Kolonne, kleiner, wenn die Vorhut gewarnt hat
@@ -809,13 +809,13 @@ function ueberfallSzene(){
 }
 function regie(L,fertig){
   if(OPT.regie===false||!L.length)return false;if(REG)regieAus();
-  REG={kino:false,L,k:-1,t:0,z:1,ende:performance.now()+L.reduce((s,q)=>s+q.d,0)*1600+1500,fertig,fov:camera.fov,m:{az,el,dist,x:ziel.x,z:ziel.z}};kz.on=false;
-  const w=$('hinweis').parentNode.parentNode;w.classList.add('regie');let b=$('regie');if(!b){b=document.createElement('div');b.id='regie';b.innerHTML='<i></i><i></i><small>Antippen: weiter</small>';w.appendChild(b);b.addEventListener('pointerdown',e=>regieTipp(b,e));}
-  b.classList.remove('an','kino');b.style.pointerEvents='';{const u=b.querySelector('u');if(u)u.style.opacity='0';}void b.offsetWidth;b.classList.add('an');TON.dicht(true);if(OPT.log)OPT.log('Filmszene',L.length+' Einstellungen');regieWeiter();return true;
+  REG={L,k:-1,t:0,z:1,ende:performance.now()+L.reduce((s,q)=>s+q.d,0)*1600+1500,fertig,fov:camera.fov,m:{az,el,dist,x:ziel.x,z:ziel.z}};kz.on=false;
+  const w=$('hinweis').parentNode.parentNode;w.classList.add('regie');let b=$('regie');if(!b){b=document.createElement('div');b.id='regie';b.innerHTML='<i></i><i></i><small>Antippen: weiter</small>';w.appendChild(b);b.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();regieAus();});}
+  b.classList.remove('an');void b.offsetWidth;b.classList.add('an');TON.dicht(true);if(OPT.log)OPT.log('Filmszene',L.length+' Einstellungen');regieWeiter();return true;
 }
 function regieWeiter(){const s=REG.L[++REG.k];if(!s){regieAus();return;}REG.t=0;REG.z=s.z||1;if(s.an)s.an();camera.fov=s.fov||38;camera.updateProjectionMatrix();}
 function regieAus(){
-  const R=REG;if(!R)return;REG=null;camera.fov=R.fov;camera.updateProjectionMatrix();TON.dicht(false);if(R.weg)R.weg();
+  const R=REG;if(!R)return;REG=null;camera.fov=R.fov;camera.updateProjectionMatrix();TON.dicht(false);
   const L=R.L[R.L.length-1];if(L&&L.heim)L.heim();else if(R.k<R.L.length&&LAU){az=PI;el=.4;dist=78;const u=U.find(q=>q.side===0&&!gone(q));if(u){ziel.x=u.cx;ziel.z=wegZ(u.cx)-4;}}
   const b=$('regie');if(b)b.classList.remove('an');b&&b.parentNode.classList.remove('regie');if(R.fertig&&!abbauT)R.fertig();
 }
@@ -827,3 +827,23 @@ function regieSchritt(dt){
   const hc=HA(_rp.x,_rp.z)+.7;if(_rp.y<hc)_rp.y=hc;camera.position.copy(_rp);camera.lookAt(_rb);camera.updateMatrixWorld();
   if(s!==REG.L[REG.L.length-1]||s.heim){ziel.set(_rb.x,H(_rb.x,_rb.z),_rb.z);dist=Math.max(12,_rp.distanceTo(_rb));}   // Schatten, Gras und Bäume folgen der Aufnahme
 }
+// Augenblicke in jeder Schlacht: höchstens drei, mit Abstand, nie während der Spieler zieht
+function augenblick(typ,i,f){
+  if(OPT.regie===false||REG||phase!=='schlacht'||KIS[0]||selZieht()||tempoV>2||typ==='flanke'&&(AUG.n>=AUG.max||schlachtZ-AUG.z<28))return false;
+  if(typ==='flanke'){const a=U[sUnit[i]],b=U[sUnit[f]];if(!a.reit||a.ele||KIS[0]||b.state==='flieht'||b.lebend<12)return false;const w=Math.abs(wrap(Math.atan2(sX[i]-sX[f],sZ[i]-sZ[f])-b.f));if(w<1.2||a.augT&&schlachtZ-a.augT<60)return false;a.augT=schlachtZ;
+    AUG.n++;AUG.z=schlachtZ;const x=sX[f],z=sZ[f],rx=Math.sin(a.f),rz=Math.cos(a.f),M={az,el,dist,x:ziel.x,z:ziel.z};
+    return regie([{d:2.9,z:.3,f(t){REG.z=t<.6?.26:.26+.74*sanft((t-.6)/.4);const s=7.5+1.5*t;_rp.set(x-rx*(5-2*t)+rz*s,0,z-rz*(5-2*t)-rx*s);_rp.y=H(_rp.x,_rp.z)+1.6+.9*t;_rb.set(x+rx*2,H(x,z)+1.5,z+rz*2);},heim(){az=M.az;el=M.el;dist=M.dist;ziel.x=M.x;ziel.z=M.z;}}],()=>hinweis(a.name+(w>2.3?' bricht dem Feind in den Rücken!':' schlägt in die Flanke!')));}
+  const M0={az,el,dist,x:ziel.x,z:ziel.z},zur=()=>{az=M0.az;el=M0.el;dist=M0.dist;ziel.x=M0.x;ziel.z=M0.z;};
+  if(typ==='heer'){const u=U[i];AUG.z=schlachtZ;const cx=u.cx,cz=u.cz,mx=0,mz=0,l=Math.hypot(mx-cx,mz-cz)||1,vx=(mx-cx)/l,vz=(mz-cz)/l,eig=u.side===0;   // Horn, Kamera steigt hinter dem Heer auf, das Feld öffnet sich
+    return regie([{d:2.4,z:.9,fov:32,f(t){const s=7-3*t;_rp.set(cx+vx*13+vz*s,0,cz+vz*13-vx*s);_rp.y=H(_rp.x,_rp.z)+1.5;_rb.set(cx-vx*2,H(cx,cz)+1.7,cz-vz*2);}},
+      {d:3.6,z:.8,fov:44,f(t){const k=sanft(t);_rp.set(cx-vx*(9+16*k)+vz*(8-4*k),0,cz-vz*(9+16*k)-vx*(8-4*k));_rp.y=H(cx,cz)+2.6+19*k;_rb.set(cx+vx*(16+34*k),H(cx,cz)+1.5,cz+vz*(16+34*k));},heim:zur}]);}
+  if(typ==='tor'&&RI)return;if(typ==='tor'&&WA){AUG.z=schlachtZ;const x=i,a=angr()===0,s=a?1:-1,W=d=>wandZ(d*s),y0=H(x,wandZ(0));   // Sturmfahrt: Splitter und Staub, dann mit der ersten Welle hindurch in die Stadt; der Verteidiger sieht es von innen
+    if(!a)return regie([{d:3.4,z:.4,fov:40,f(t){_rp.set(x+7-3*t,y0+2.1+.6*t,W(-24+5*t));_rb.set(x,y0+2.4,W(0));},heim:zur}],()=>hinweis('Das Tor ist gefallen! Schließt die Lücke!'));
+    return regie([{d:2.2,z:.32,fov:36,f(t){_rp.set(x-5+1.5*t,y0+1.7,W(-15+3*t));_rb.set(x,y0+3-.6*t,W(0));}},
+      {d:4.4,z:.75,fov:52,f(t){const k=sanft(t);_rp.set(x+.5*Math.sin(t*9),y0+2.3+.06*Math.sin(t*26)+(k>.75?(k-.75)*14:0),W(-12+23*k));_rb.set(x+3*k,y0+2.1+.5*k,W(6+46*k));}},
+      {d:1.8,z:1,fov:45,an(){this.v=camera.position.clone();},f(t){const k=sanft(t);az=a===(WA.s>0)?PI:0;el=.5;dist=62;ziel.x=x;ziel.z=W(8);const y=H(ziel.x,ziel.z);_rp.set(x+dist*Math.sin(az)*Math.cos(el),y+dist*Math.sin(el),ziel.z+dist*Math.cos(az)*Math.cos(el)).lerp(this.v,1-k);_rb.set(x,y+1.5,ziel.z+20*(1-k)*s);},heim(){}}],()=>hinweis('Das Tor ist offen! Hinein, zum Marktplatz!'));}
+  return false;
+}
+let ZIEHT=0;const selZieht=()=>performance.now()-ZIEHT<900;
+lis(window,'pointerdown',()=>{ZIEHT=performance.now()+1e7;});lis(window,'pointerup',()=>{ZIEHT=performance.now();});lis(window,'pointercancel',()=>{ZIEHT=performance.now();});
+
