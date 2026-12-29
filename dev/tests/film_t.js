@@ -1,6 +1,6 @@
 /* Filmausgabe (dev/film/). Aufruf im Ordner dev/tests:
      node -r ./cloud.js film_t.js still <einstellung[:k[.k]],…> [breite=1920] [proben=24]
-     node -r ./cloud.js film_t.js film <einstellung:k> <ab> <bis> [breite=1920] [proben=8]      (Bilder <ab>..<bis-1> bei 24 B/s)
+     node -r ./cloud.js film_t.js film <einstellung:k> <ab> <bis> [breite=1920] [proben=8] [bps=24]   (Bilder <ab>..<bis-1>)
    Bilder nach /tmp/bild_*.jpg, Rechenzeiten ins Protokoll. */
 const {chromium}=require('playwright'),fs=require('fs');
 const PORT=process.env.PORT||8772,[modus,was,...rest]=process.argv.slice(2);
@@ -34,9 +34,9 @@ const bild=(p,dat,url)=>fs.writeFileSync(dat,Buffer.from(url.split(',')[1],'base
       for(let i=0;i<=F[F.length-1];i++){const m=F.includes(i),t=Date.now();const u=await p.evaluate(([k,i,n,m])=>{FILM.bild(k,i/24,n,1/24,m);return m?FILM.jpg():null;},[+k||0,i,m?n:1,m]);if(u){bild(p,`/tmp/bild_r_${name}_${String(i).padStart(4,'0')}.jpg`,u);console.log(name,'Bild',i,sek(t));}}
       console.log(name,JSON.stringify(await p.evaluate(()=>FILM.info())));}catch(e){console.log('ABBRUCH',name,e.message.slice(0,600));}if(p)await p.close();}
   }else{
-    const[name,k]=was.split(':'),ab=+rest[0],bis=+rest[1],w=+rest[2]||1920,n=+rest[3]||8,p=await seite(b,name,w);
+    const[name,k]=was.split(':'),ab=+rest[0],bis=+rest[1],w=+rest[2]||1920,n=+rest[3]||8,fps=+rest[4]||24,p=await seite(b,name,w);
     const t0=Date.now();
-    for(let i=0;i<bis;i++){const malen=i>=ab,t=Date.now();const u=await p.evaluate(([k,i,n,m])=>{FILM.bild(k,i/24,n,1/24,m);return m?FILM.jpg():null;},[+k||0,i,n,malen]);
+    for(let i=0;i<bis;i++){const malen=i>=ab,t=Date.now();const u=await p.evaluate(([k,i,n,m,f])=>{FILM.bild(k,i/f,n,1/f,m);return m?FILM.jpg():null;},[+k||0,i,n,malen,fps]);
       if(u){bild(p,`/tmp/bild_f_${name}_${String(i).padStart(4,'0')}.jpg`,u);if(i%8===0)console.log('Bild',i,sek(t));}}
     console.log('Bilder',ab,'bis',bis-1,':',sek(t0),'=',((Date.now()-t0)/1000/(bis-ab)).toFixed(1),'s je Bild');
   }
