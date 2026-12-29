@@ -868,3 +868,9 @@ Tests: kz_t 6/6, smoke, welt_t 7/7, wesen_t 21/21, leiste_t 13/13, tisch_t 12/12
 - Regen, Nebel und Schnee ohne Sonnenhimmel im Licht, Pfützen dunkel. Helle Fassaden mit Zeichnung, SPQR im Gebälk.
 - 48 Stadtteilbilder hinter dem Baumenü mit neuer Grafik neu gerechnet.
 - Tests: smoke 4/4, sturm, burg, orte, zitadelle, ui2 20/20, feuerpfeil 15/15, integ 24/24; besuch 35/35 und stadtbesuch 34/34 auf dem Zweig (gleicher Quelltext, vor den neuen Stadtteilbildern). Echtes iPad und Bildrate nicht getestet.
+
+## v487 (29.12.) Rom: Krüge, Körbe und Joch richtig getragen, natürlichere Haltung
+- Einwohner tragen Lasten mit festen Griffpunkten (Amphore auf der Schulter, Korb, Sack, Joch mit Eimern, Krug auf dem Kopf); Abstand Hand zu Griff höchstens 0,2 cm (gemessen). Stand auf einem Bein, unterschiedliche Statur, wechselnde Gesten im Gespräch.
+- Schwarze Klotzbärte weg: weniger und weichere Bärte, Römer rasiert. Gesichter ruhiger, bleiben von ganz nah grob.
+- Soldaten: Stand mit Standbein und Spielbein, aus Spielhöhe kaum zu sehen. Echte Bewegungsaufnahmen und Pferde folgen.
+- Tests auf dem Endstand: smoke 4/4, besuch 35/35, stadtbesuch 34/34. Bildkosten im Besuch nicht gegen v486 verglichen. Echtes iPad nicht getestet.
