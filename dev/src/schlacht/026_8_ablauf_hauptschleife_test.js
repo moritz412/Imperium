@@ -313,7 +313,9 @@ fa.rgb*=1.-.45*w2*(1.-step(sw_,br2));fa.rgb*=1.+.16*step(sw_-.018,br)*(1.-step(s
 /* Spritzschmutz und Moos am Fuß der Wände */
 if(u3.z<2.5&&abs(vWn.y)<.4&&vWp.y-uBoden<1.){float yb=vWp.y-uBoden,sp=1.-smoothstep(.05,.55+.35*nz(vWp*1.7),yb),mo=sp*smoothstep(.56,.74,nz(vWp*vec3(.8,2.,.8)+5.)+.12*nz(vWp*9.));fa.rgb*=mix(vec3(1.),vec3(.78,.71,.62),sp*(.6+.4*nz(vWp*7.)));fa.rgb=mix(fa.rgb,vec3(.33,.37,.22)*(.8+.5*nz(vWp*13.)),mo*.7);}
 /* zweiter Maßstab gegen sichtbare Wiederholung */
-if((u3.z<.5||u3.z>1.5&&u3.z<2.5||u3.z>3.5&&u3.z<5.5||u3.z>9.5)&&length(vViewPosition)<60.){float mg=textureLod(tFarb,vec3(.5,.5,u3.z),12.).g;fa.rgb*=mix(1.,texture(tFarb,vec3(vU3.xy*.213+.37,u3.z)).g/max(mg,.05),.32);}
+if((u3.z<.5||u3.z>1.5&&u3.z<2.5||u3.z>3.5&&u3.z<5.5||u3.z>9.5)&&length(vViewPosition)<60.){float mg=textureLod(tFarb,vec3(.5,.5,u3.z),12.).g;fa.rgb*=mix(1.,texture(tFarb,vec3(vU3.xy*.213+.37,u3.z)).g/max(mg,.05),.32);
+/* heller Putz und Travertin: Zeichnung verstärken, damit sie in der Sonne nicht als weiße Fläche stehen */
+if(u3.z<.5||u3.z>12.5)fa.rgb*=clamp(1.+.7*(fa.g/max(mg,.05)-1.),.7,1.2);}
 #endif
 
 if(u3.z>2.5&&u3.z<3.5||u3.z>8.5&&u3.z<9.5){float w2=smoothstep(.38,.62,nz(vWp*.62+3.));fa=mix(fa,textureGrad(tFarb,vec3(vU3.xy+vec2(${DV[0].toFixed(5)},${DV[1].toFixed(5)}),u3.z),dU,dV),w2);}
@@ -334,6 +336,8 @@ diffuseColor.rgb*=.80+.40*nz(vec3(vU3.x*2.7,vU3.y*.45,vDh*50.));float mo=smooths
 {float g1=nz(vWp*.33),g2=nz(vWp*vec3(1.1,.45,1.1)+7.);
 #ifdef FOTO
 diffuseColor.rgb*=.87+.18*g1+.09*g2;
+/* Schulter für helle Flächen: was sehr hell ist, wird gedämpft, dunklere bleiben */
+diffuseColor.rgb*=1.-.2*smoothstep(.3,.72,dot(diffuseColor.rgb,vec3(.3,.55,.15)))*step(u3.z,.5)+0.;if(u3.z>12.5)diffuseColor.rgb*=.86;
 #else
 diffuseColor.rgb*=.70+.40*g1+.22*g2;
 #endif
