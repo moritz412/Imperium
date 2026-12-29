@@ -385,7 +385,7 @@ if(!LICHT_ALT){
   {let mn=1e9;lauf((x,y,z)=>{const v=irr(x,y,z);mn=Math.min(mn,v[0],v[1],v[2]);});const u=.03*L.he;if(mn<u)for(let k=0;k<3;k++)C[0][k]+=(u-mn)*PI/.886227;}   // nie negativ (Überschwinger der 2. Ordnung)
   UHIM.value.setRGB((hor[0]*.7+zen[0]*.3)*ks,(hor[1]*.7+zen[1]*.3)*ks,(hor[2]*.7+zen[2]*.3)*ks);   // Himmel knapp über dem Horizont: was nasse Flächen spiegeln
   if(bildAn('farbe')&&!NACHT&&DECK<.5&&!HINT&&LWALD<=.5){sun.intensity*=1.09;C.forEach(c=>{c[0]*=.85;c[1]*=.89;c[2]*=.99;});
-    renderer.toneMappingExposure*=Math.max(GKL==='schnee'||WET==='schnee'?.95:.72,Math.min(1.03,1.03-(lum(alb)-.13)*1.5));   // heller Boden (Sand, Stein) wird knapper belichtet}   // 29.12.: Sonne klar, Schatten kühl und dunkler – die Schulter im Schlussbild fängt die Lichter
+    renderer.toneMappingExposure*=Math.max(GKL==='schnee'||WET==='schnee'?.95:.72,Math.min(1.03,1.03-(lum(alb)-.13)*1.5));   /* heller Boden (Sand, Stein) wird knapper belichtet */}   // 29.12.: Sonne klar, Schatten kühl und dunkler – die Schulter im Schlussbild fängt die Lichter
   const sh=new THREE.SphericalHarmonics3();C.forEach((c,i)=>sh.coefficients[i].set(c[0],c[1],c[2]));PROBE=new THREE.LightProbe(sh,1);scene.remove(hemi);scene.add(PROBE);
   const r3=v=>v.map(x=>Math.round(x*1000)/1000);Object.assign(LAGE,L,{sonne:r3(SD.toArray()),boden:r3(alb),oben:r3(irr(0,1,0)),unten:r3(irr(0,-1,0)),zurSonne:r3(irr(sx,0,sz)),vonSonne:r3(irr(-sx,0,-sz)),quer:r3(irr(-sz,0,sx))});
   // Farbstimmung der Lage: dieselbe Funktion wie bisher, Werte je Schlacht eingesetzt (kein zusätzlicher Durchlauf)
