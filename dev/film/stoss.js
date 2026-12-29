@@ -25,6 +25,9 @@ const STOSS=(()=>{
   function staubStoss(l,n,k,f){const[x,z]=welt(l,n,f),y=H(x,z);for(let j=0;j<3;j++)tlWolke(x+rnd(-.5,.5),y+rnd(.1,.5),z+rnd(-.5,.5),rnd(-1,1),rnd(.5,1.7),rnd(-1,1),rnd(1.6,3.2),rnd(.7,1.5)*k*cfg.staub,rnd(.22,.4),0);
     erde(x,y+.05,z,2,.4*k,0,0);}
   const flug=(a,h)=>{if(a.vy||a.y>0){a.vy-=9.81*h;a.y+=a.vy*h;if(a.y<=0){a.y=0;a.vy=0;}}};
+  /* ---- Stille: Gefallene liegen (Sturz laeuft im Vorlauf ab), ein Pferd steht bei seinem Reiter ---- */
+  function liegt(a){}
+  function pferdLos(a){pferd(a,P_ST,1,true);}
   /* ---- Fusstruppen gegen Fusstruppen: beide stürmen ---- */
   function fuss(a,h){
     const s=a.blick,tt=T-a.t0;
@@ -88,8 +91,8 @@ const STOSS=(()=>{
   return{
     get liste(){return A;},get treffer(){return cfg?cfg.treffer:null;},
     los(api,c){A=[];T=0;Z=api.zufall;cfg=Object.assign({staub:1},c);cfg.treffer=null;cfg.baue({neu,vorrat,rnd,wahl,welt,Z});rest();for(const a of A){setze(a);gRo[a.id]=sR[a.id];a.seit=0;}
-      for(const a of A){if(a.typ==='wehr'){a.st='steht';wehr(a,0);}else if(a.typ==='linie'){a.st='kampf';linie(a,0);}else if(a.typ==='ross'){ross(a,0);}else fuss(a,0);}},
-    schritt(h){T+=h;for(const a of A){(a.typ==='ross'?ross:a.typ==='wehr'?wehr:a.typ==='linie'?linie:fuss)(a,h);setze(a);}if(cfg.jede)cfg.jede(T,{welt,rnd,stirb,umsetzen,A,staubStoss});},
+      for(const a of A){if(a.typ==='liegt'||a.typ==='pferd'){sSt[a.id]=S_STIRBT;const c=a.typ==='pferd'?C.sterben_hinten:wahl(C.sterben_hinten,C.sterben_vorn,C.sterben_knie,C.sterben_dreh,C.sterben_langsam);setClip(a.id,c,1,true);if(a.typ==='pferd')pferdLos(a);continue;}if(a.typ==='wehr'){a.st='steht';wehr(a,0);}else if(a.typ==='linie'){a.st='kampf';linie(a,0);}else if(a.typ==='ross'){ross(a,0);}else fuss(a,0);}},
+    schritt(h){T+=h;for(const a of A){if(a.typ==='liegt')continue;if(a.typ==='pferd'){if(T%5<h)pferd(a,Z()<.5?P_UMS:P_ST,1,true);continue;}(a.typ==='ross'?ross:a.typ==='wehr'?wehr:a.typ==='linie'?linie:fuss)(a,h);setze(a);}if(cfg.jede)cfg.jede(T,{welt,rnd,stirb,umsetzen,A,staubStoss});},
     welt:(l,n)=>welt(l,n)
   };
 })();

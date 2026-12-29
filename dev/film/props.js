@@ -4,8 +4,8 @@ const PROPS=(()=>{
   /* Splitter: Instancing, Flugbahn rechnet aus der Zeit */
   function splitter(x,y,z,dirZ,n,breite,hoehe,wucht){
     const g=new THREE.BoxGeometry(1,1,1),m=new THREE.MeshLambertMaterial({color:0xffffff}),M=new THREE.InstancedMesh(g,m,n),S=[],c=new THREE.Color();
-    for(let i=0;i<n;i++){const gross=zf()<.12,l=gross?1.1+zf()*1.5:.18+zf()*.55;
-      S.push({p:[x+(zf()-.5)*breite,y+zf()*hoehe,z+(zf()-.5)*.4],v:[(zf()-.5)*4.5,1+zf()*5-(gross?1:0),dirZ*(2+zf()*wucht)*(gross?.55:1)],a:[zf()*6,zf()*6,zf()*6],w:[(zf()-.5)*11,(zf()-.5)*11,(zf()-.5)*11],s:[(gross?.16:.035)+zf()*.06,l,(gross?.09:.025)+zf()*.04]});
+    for(let i=0;i<n;i++){const art=zf(),gross=art<.06,mittel=art<.3,l=gross?.8+zf()*1.1:mittel?.25+zf()*.5:.05+zf()*zf()*.22,b=gross?.22+zf()*.2:mittel?.07+zf()*.09:.025+zf()*.06,d=gross?.07+zf()*.05:mittel?.04+zf()*.05:.02+zf()*.04;
+      S.push({p:[x+(zf()-.5)*breite,y+zf()*hoehe,z+(zf()-.5)*.4],v:[(zf()-.5)*4.5,1+zf()*5-(gross?1:0),dirZ*(2+zf()*wucht)*(gross?.55:1)],a:[zf()*6,zf()*6,zf()*6],w:[(zf()-.5)*11,(zf()-.5)*11,(zf()-.5)*11],s:[b,l,d]});
       c.setHSL(.075+zf()*.02,.38+zf()*.15,.09+zf()*.14);M.setColorAt(i,c);}
     M.frustumCulled=false;M.castShadow=true;M.receiveShadow=true;scene.add(M);
     const o=new THREE.Object3D();
@@ -23,28 +23,29 @@ const PROPS=(()=>{
   /* Tageslicht im Torbogen: gegen die grelle Öffnung stehen Splitter und Männer als Schatten */
   function torlicht(x,y,z,b,h){const f=new THREE.Shape(),r=b/2;f.moveTo(-r,0);f.lineTo(r,0);f.lineTo(r,h-r);f.absarc(0,h-r,r,0,PI,false);f.lineTo(-r,0);
     const m=new THREE.Mesh(new THREE.ShapeGeometry(f,24),new THREE.MeshBasicMaterial({color:0xffe4b4,fog:false,side:THREE.DoubleSide,toneMapped:false}));m.position.set(x,y,z);scene.add(m);return m;}
-  /* Feuerpfeil-Salven als Film-Effekt: glühende Bahnen im Bogen (Zusatz zu den Spielgeschossen, die auf die Entfernung kaum zu sehen sind) */
-  function pfeile(von,nach,n,hoch){const S=14,P=new Float32Array(n*S*12),C=new Float32Array(n*S*12),I=[],g=new THREE.BufferGeometry(),A=[];
-    for(let i=0;i<n;i++){const a=von[(zf()*von.length)|0],b=nach[(zf()*nach.length)|0];A.push({a:[a[0]+zf()-.5,a[1],a[2]+zf()-.5],b:[b[0]+(zf()-.5)*9,b[1]+(zf()-.5)*4,b[2]+(zf()-.5)*9],t0:-2.3+zf()*3.2,d:2.1+zf()*.7,h:hoch*(.75+zf()*.45)});
-      for(let k=0;k<S;k++){const o=(i*S+k)*4;I.push(o,o+1,o+2,o+1,o+3,o+2);}}
-    g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('color',new THREE.BufferAttribute(C,3));g.setIndex(I);
-    const M=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false,toneMapped:false}));M.frustumCulled=false;M.renderOrder=6;scene.add(M);
-    const p=(q,u)=>[q.a[0]+(q.b[0]-q.a[0])*u,q.a[1]+(q.b[1]-q.a[1])*u+4*q.h*u*(1-u),q.a[2]+(q.b[2]-q.a[2])*u],v=new THREE.Vector3(),w=new THREE.Vector3(),s=new THREE.Vector3();
-    L.push({bild(t){for(let i=0;i<n;i++){const q=A[i],kopf=(t-q.t0)/q.d,an=kopf>0&&kopf<1;
-        for(let k=0;k<S;k++){const o=(i*S+k)*12,u0=Math.max(0,kopf-k*.016),u1=Math.max(0,kopf-(k+1)*.016);
-          if(!an){P.fill(0,o,o+12);continue;}
-          const a=p(q,u0),b=p(q,u1);v.set(a[0],a[1],a[2]);w.set(b[0],b[1],b[2]).sub(v);s.copy(camera.position).sub(v);const dd=s.length();s.crossVectors(w,s).normalize();
-          const br0=Math.max(.035,dd*.0011)*(1-k/S*.8),br1=Math.max(.035,dd*.0011)*(1-(k+1)/S*.8);
-          P.set([a[0]+s.x*br0,a[1]+s.y*br0,a[2]+s.z*br0,a[0]-s.x*br0,a[1]-s.y*br0,a[2]-s.z*br0,b[0]+s.x*br1,b[1]+s.y*br1,b[2]+s.z*br1,b[0]-s.x*br1,b[1]-s.y*br1,b[2]-s.z*br1],o);
-          const h0=Math.pow(1-k/S,1.8),h1=Math.pow(1-(k+1)/S,1.8),c=(h,j)=>[h*.95,h*(k||j?.34:.72),h*(k||j?.05:.32)];C.set([...c(h0,0),...c(h0,0),...c(h1,1),...c(h1,1)],o);}}
-      g.attributes.position.needsUpdate=true;g.attributes.color.needsUpdate=true;}});
-  }
-  /* Mündungsfeuer: weiche, leuchtende Ballen nach vorn (keine harten Kegel) */
+  /* weicher runder Schein (Flamme, Licht auf der Mauer, Mündungsfeuer) */
   let glut=null;
-  function blitz(x,y,z,gr){
+  function schein(farbe,gr,op,x,y,z){
     if(!glut){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),v=g.createRadialGradient(64,64,0,64,64,64);
-      v.addColorStop(0,'rgba(255,248,225,1)');v.addColorStop(.18,'rgba(255,205,120,.85)');v.addColorStop(.5,'rgba(255,120,30,.28)');v.addColorStop(1,'rgba(255,90,0,0)');g.fillStyle=v;g.fillRect(0,0,128,128);glut=new THREE.CanvasTexture(c);}
-    for(const[d,w,o]of[[.15,.55,1],[.45,.75,.8],[.85,.6,.55],[1.25,.4,.35]]){const q=new THREE.Sprite(new THREE.SpriteMaterial({map:glut,transparent:true,opacity:o,blending:THREE.AdditiveBlending,depthWrite:false,fog:false,toneMapped:false}));q.position.set(x,y,z+d*gr);q.scale.set(w*gr,w*gr*.75,1);scene.add(q);}
+      v.addColorStop(0,'rgba(255,255,255,1)');v.addColorStop(.18,'rgba(255,255,255,.7)');v.addColorStop(.5,'rgba(255,255,255,.2)');v.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=v;g.fillRect(0,0,128,128);glut=new THREE.CanvasTexture(c);}
+    const q=new THREE.Sprite(new THREE.SpriteMaterial({map:glut,color:farbe,transparent:true,opacity:op,blending:THREE.AdditiveBlending,depthWrite:false,fog:false,toneMapped:false}));q.position.set(x||0,y||0,z||0);q.scale.set(gr,gr,1);q.renderOrder=7;scene.add(q);return q;}
+  /* Feuerpfeil-Salve: ein gemeinsamer Abschuss in eine Richtung; Schaft, Flamme an der Spitze, kurzer Glutschweif. mauer(x) = z der Mauerfront, krone(x) = Höhe */
+  function pfeile(von,nach,n,hoch,mauer,krone){
+    const A=[],schaft=new THREE.CylinderGeometry(.035,.035,1,5);schaft.rotateX(PI/2);
+    const holz=new THREE.MeshBasicMaterial({color:0x2a160a,fog:false}),glow=new THREE.MeshBasicMaterial({color:0xff8a2a,transparent:true,opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false,fog:false,toneMapped:false});
+    const schweif=new THREE.CylinderGeometry(.07,0,1,5,1,true);schweif.rotateX(PI/2);
+    for(let i=0;i<n;i++){const a=von[(i*7919+13)%von.length],b=nach[(zf()*nach.length)|0];
+      const q={a:[a[0]+zf()-.5,a[1],a[2]+zf()-.5],b:[b[0]+(zf()-.5)*4,b[1]+(zf()-.5)*2,b[2]],t0:-1.3+zf()*.32,d:2.05+zf()*.2,h:hoch*(.9+zf()*.2),
+        m:new THREE.Mesh(schaft,holz),s:new THREE.Mesh(schweif,glow),f:schein(0xff7a18,1.5,.95),k:schein(0xffe9a8,.55,1)};scene.add(q.m,q.s);A.push(q);}
+    const p=(q,u)=>new THREE.Vector3(q.a[0]+(q.b[0]-q.a[0])*u,q.a[1]+(q.b[1]-q.a[1])*u+4*q.h*u*(1-u),q.a[2]+(q.b[2]-q.a[2])*u);
+    if(mauer)for(let x=-30;x<=30;x+=10){const z=mauer(x)-.7;schein(0xff6a14,11+zf()*5,.34,x+(zf()-.5)*4,krone(x)-3.2,z);schein(0xffa040,3,.6,x+(zf()-.5)*5,krone(x)-.3,z+.2);}
+    L.push({bild(t){for(const q of A){const u=(t-q.t0)/q.d,an=u>0&&u<1;q.m.visible=q.s.visible=q.f.visible=q.k.visible=an;if(!an)continue;
+        const a=p(q,u),v=p(q,Math.min(1,u+.01)).sub(p(q,Math.max(0,u-.01))).normalize(),dd=camera.position.distanceTo(a),gr=Math.max(1,dd/42);
+        q.m.position.copy(a).addScaledVector(v,-.75*gr);q.m.lookAt(a);q.m.scale.set(gr,gr,1.5*gr);
+        q.s.position.copy(a).addScaledVector(v,-1.3*gr);q.s.lookAt(a);q.s.scale.set(gr,gr,2.6*gr);
+        q.f.position.copy(a);q.f.scale.setScalar(1.35*gr*(.85+.3*Math.abs(Math.sin(t*31+q.t0*50))));q.k.position.copy(a);q.k.scale.setScalar(.5*gr);}}});
   }
+  /* Mündungsfeuer: weiche, leuchtende Ballen nach vorn */
+  function blitz(x,y,z,gr){for(const[d,w,o]of[[.15,.7,1],[.45,.95,.9],[.85,.75,.65],[1.3,.5,.45]]){const q=schein(0xffb050,w*gr*1.2,o,x,y,z+d*gr);q.scale.y*=.75;}schein(0xfff2cc,.6*gr,1,x,y,z+.2*gr);}
   return{blitz,pfeile,torlicht,splitter,fahne,bild(t){for(const q of L)q.bild(t);},get n(){return L.length;}};
 })();
