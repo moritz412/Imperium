@@ -1,0 +1,1 @@
+[{"n": "korn", "c": "node -r ./cloud.js korn_bild.js vor"}]
