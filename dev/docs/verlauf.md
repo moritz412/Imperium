@@ -874,3 +874,8 @@ Tests: kz_t 6/6, smoke, welt_t 7/7, wesen_t 21/21, leiste_t 13/13, tisch_t 12/12
 - Schwarze Klotzbärte weg: weniger und weichere Bärte, Römer rasiert. Gesichter ruhiger, bleiben von ganz nah grob.
 - Soldaten: Stand mit Standbein und Spielbein, aus Spielhöhe kaum zu sehen. Echte Bewegungsaufnahmen und Pferde folgen.
 - Tests auf dem Endstand: smoke 4/4, besuch 35/35, stadtbesuch 34/34. Bildkosten im Besuch nicht gegen v486 verglichen. Echtes iPad nicht getestet.
+
+## v488 (29.12.) Kinomomente in der Schlacht
+- Kurze Zeitlupe (2,7 s) mit schmalen Balken bei erstem Zusammenstoß, Angriff in Flanke oder Rücken, Sturm aufs Tor und Entscheidung (`015b_kinomoment.js`). Höchstens drei je Schlacht, mindestens 60 s Abstand, keiner während einer Eingabe, bei hohem Tempo oder wenn eine eigene Truppe in Not ist (außer am Schluss). Ein Tipp bricht ab, Schalter „Kinomomente“ im Grafikmenü.
+- Nur mit guter Einstellung: Zusammenstoß mit mindestens 8 Mann je Seite, Tor ab 12 Mann im Bild; sonst kein Moment.
+- Gleiche Saat ergibt mit und ohne Kinomomente denselben Ausgang (Rechenlauf ohne Bild).

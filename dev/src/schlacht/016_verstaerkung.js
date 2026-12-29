@@ -44,7 +44,7 @@ function ende(was){
     if(sSide[i]===gew){sJub[i]=1;setClip(i,C.jubeln,sJit[i],true);}
     else{sJub[i]=2;setClip(i,C.stehen_bereit,sJit[i],true);}
   }
-  uiEnde();
+  augenblick('ende',was);uiEnde();
 }
 
 /* ====================================================================================================
