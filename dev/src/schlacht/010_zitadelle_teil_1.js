@@ -391,6 +391,12 @@ const HDECL='uniform sampler2D uHM;uniform vec2 uHS;uniform vec2 uHO;\n'
   +'float hgt(vec2 p){vec2 q=clamp((p-uHO)*0.5,vec2(0.0),uHS-vec2(1.001));vec2 i=floor(q);vec2 f=q-i;\n'
   +'float a=texture2D(uHM,(i+.5)/uHS).r;float b=texture2D(uHM,(i+vec2(1.,0.)+.5)/uHS).r;float c=texture2D(uHM,(i+vec2(0.,1.)+.5)/uHS).r;float d=texture2D(uHM,(i+vec2(1.,1.)+.5)/uHS).r;\n'
   +'return a+(b-a)*f.x+(c-a)*f.y+(a-b-c+d)*f.x*f.y;}\n';
+/* Kornfelder (29.12.): gemeinsame Formeln für Boden, Halme und Büschel – Feldränder unregelmäßig (kwarp), schmale gewundene Trampelpfade (kpfad, Abstand in m), Flecken im Bestand (kton: grünlich bis goldreif) */
+const kwarp=(x,z)=>[x+1.6*Math.sin(z*.117+1.3)+.9*Math.sin(z*.41+x*.13),z+1.6*Math.sin(x*.103)+.9*Math.sin(x*.37-z*.17)];
+const kpfad=(x,z)=>{const q=x*.78-z*.62,p=(x*.62+z*.78+5*Math.sin(q*.047)+1.2*Math.sin(q*.19))/57;return Math.abs(p-Math.floor(p)-.5)*57;};
+const KFORM='vec2 kwarp(vec2 w){return w+vec2(1.6*sin(w.y*.117+1.3)+.9*sin(w.y*.41+w.x*.13),1.6*sin(w.x*.103)+.9*sin(w.x*.37-w.y*.17));}\n'
+  +'float kpfad(vec2 w){float q=w.x*.78-w.y*.62;return abs(fract((w.x*.62+w.y*.78+5.*sin(q*.047)+1.2*sin(q*.19))/57.)-.5)*57.;}\n';
+const KTON='vec3 kton(vec2 w){float a=texture2D(uCloud,w*.0113+vec2(.19,.43)).r,b=texture2D(uCloud,w*.043+vec2(.7,.1)).g;return mix(vec3(.80,.89,.74),vec3(1.10,1.0,.82),smoothstep(.36,.64,a))*(1.+(b-.5)*.36);}\n';
 const HU={uHM:{value:hmTex},uHS:{value:new THREE.Vector2(GNX,GNZ)},uHO:{value:new THREE.Vector2(-HX,-HZ)}};
 const GMATS=[];   // alle Materialien, die beim Wechsel der Grafikstufe neu übersetzt werden müssen
 
@@ -398,11 +404,11 @@ const GMATS=[];   // alle Materialien, die beim Wechsel der Grafikstufe neu übe
 const matGel=new THREE.MeshLambertMaterial({color:0xffffff});   // Licht je Eckpunkt, Schatten je Bildpunkt; das Relief steckt in der Farbe (billiger als Phong + Normalen, wichtig fürs iPad)
 matGel.defines={SONK_BODEN:''};
 matGel.onBeforeCompile=sh=>{
-  Object.assign(sh.uniforms,GU,ULU,{uSo:{value:SD},uTE:{value:TE},uTR:{value:TR},uTP:{value:TP}});
+  Object.assign(sh.uniforms,GU,ULU,KORNU,{uSo:{value:SD},uTE:{value:TE},uTR:{value:TR},uTP:{value:TP}});
   if(BU)sh.uniforms.uFels={value:BURG.texturen().fels};
   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\n'+(GRT?'attribute float aGr;varying float vGr;':'')+'varying vec3 vWP;')
     .replace('#include <begin_vertex>','#include <begin_vertex>\nvWP=(modelMatrix*vec4(transformed,1.0)).xyz;'+(GRT?'vGr=aGr;':''));
-  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\n'+(GRT?'varying float vGr;':'')+KORNGL+(BU?'uniform sampler2D uFels;':'')+'varying vec3 vWP;uniform sampler2D uTE;uniform sampler2D uTR;uniform sampler2D uTP;uniform float uWT;uniform vec3 uSo;\n'+GDECL+WSDECL)
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\n'+(GRT?'varying float vGr;':'')+KORNGL+(BU?'uniform sampler2D uFels;':'')+'varying vec3 vWP;uniform sampler2D uTE;uniform sampler2D uTR;uniform sampler2D uTP;uniform float uWT;uniform vec3 uSo;uniform sampler2D uTrit;\n'+GDECL+WSDECL+KFORM+KTON)
     .replace('#include <map_fragment>',`${GRT?'if(vGr>.3)discard;':''}
 vec2 w=vWP.xz;
 float dd=length(vWP-uKam);
@@ -413,7 +419,7 @@ vec4 sp=texture2D(uSplat,(w+(mA.rg-.5)*1.2-uSplO)*uSplK);
 ${GEL?`float au=smoothstep(-8.,34.,max(abs(w.x)-${HX.toFixed(1)},abs(w.y)-${HZ.toFixed(1)}));   // jenseits der Bodenkarte: Wälder und Felder aus Rauschen
 vec4 mC=texture2D(uCloud,w*.0021+vec2(.13,.71));
 sp=mix(sp,vec4(0.,clamp(mB.r*1.5-.35,0.,1.),smoothstep(${(.72-LWALD*.42).toFixed(3)},${(.80-LWALD*.42).toFixed(3)},mC.r*.7+mA.r*.3),0.),au);`:''}
-vec4 fe=texture2D(uFeld,(w-uSplO)*uSplK);
+vec4 fe=texture2D(uFeld,(kwarp(w)-uSplO)*uSplK);
 vec4 tG=(texture2D(uDet,w*.37)+texture2D(uDet,mat2(.8,.6,-.6,.8)*w*.149+vec2(.19,.43)))*.5;
 vec4 tE=vec4(.5),tR=vec4(.5);
 tE=texture2D(uTE,w*.23);
@@ -446,7 +452,12 @@ float fq=dot(w,uFR)+(mA.g-.5)*.55+(tH.r-.5)*.22,fu=sin(fq*8.4),fb=sin(fq*.73+(mB
 vec3 fz=fe.rgb*(1.0+hG*1.15*lk)*(1.0+(mB.r-.5)*.5);fz=mix(fz,fz*vec3(.62,.60,.58),smoothstep(-.1,.75,fu)*(.26+.40*br)*mix(.38,1.,step(fe.g,fe.r))*(1.-smoothstep(22.,80.,dd)));fz*=1.+fb*.055*(.4+br)*zl+(tH.r-.5)*.34*lk+(mD.g-.5)*.22;fz=mix(fz,uC3*(1.05+hE*.8*lk),lu*.42);
 ${KORN_DA?`{float kr=kreif(fe),er=step(fe.g,fe.r)*(1.-kr),wt=1.-smoothstep(35.,120.,dd);   // 28.12.: reifes Korn als helles Fell mit Windwellen, Stoppel und Acker mit Furchen
 vec4 tK=texture2D(uDet,vec2(dot(w,uFR)*.9,dot(w,vec2(-uFR.y,uFR.x))*.34));
-fz*=1.+kr*((tK.r-.5)*.85*(1.-smoothstep(90.,260.,dd))+.08*sin(dot(w,vec2(.8,.6))*.33-uWT*1.5+mA.g*7.)+.04);
+// 29.12.: aus der Höhe eine ruhige Fläche mit Saatreihen, Flecken, Farbspiel und Windwellen; Pfade; niedergetretenes Korn liegt als Stroh mit Erde darin
+fz*=1.+kr*((tK.r-.5)*.55*(1.-smoothstep(60.,200.,dd))+.09*sin(dot(w,vec2(.8,.6))*.33-uWT*1.5+mA.g*7.)*sin(dot(w,vec2(-.6,.8))*.11+mB.r*5.)+.02);
+fz*=mix(vec3(1.0),kton(w)*(1.0+.11*sin(fq*5.45)*(1.-smoothstep(70.,230.,dd))),kr);
+{float tr=texture2D(uTrit,(w-uSplO)*uSplK).r*kr;if(tr>.01){vec4 tS=texture2D(uDet,mat2(.8,.6,-.6,.8)*w*vec2(.53,.19));float q=smoothstep(.04,.62,tr+(tH.r-.5)*.5+(tS.r-.5)*.3);
+  vec3 st=fe.rgb*vec3(.66,.58,.46)*(1.+(tS.g-.5)*.9+(tK.g-.5)*.5);st=mix(st,uC3*.95,smoothstep(.55,.9,tr+(tG.r-.5)*.8)*.55);fz=mix(fz,st,q*.85);}}
+fz=mix(fz,uC3*(1.12+(tG.r-.5)*.6),kr*(1.-smoothstep(.35,.95,kpfad(w)+(tH.g-.5)*.5))*.8);
 float fw=sin(fq*5.2);fz*=1.+er*fe.a*wt*fw*.06;kfur=er*fe.a*wt*cos(fq*5.2)*.10;kfell=(tK.ba-.5)*kr*fe.a*1.6*(1.-smoothstep(60.,200.,dd));}`:''}
 c=mix(c,fz,fe.a*(.93-.45*smoothstep(.56,.74,mA.r*.5+mD.g*.5)));}`:''}
 c=mix(c,uC2*(1.0+(hE*.9+hG*.5)*lk),sp.b);

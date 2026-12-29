@@ -1,0 +1,1 @@
+[{"n": "um_neu", "c": "N=30 node -r ./cloud.js zz_um.js"}, {"n": "um_alt", "c": "N=30 HTML=$PWD/zz_basis.html node -r ./cloud.js zz_um.js"}, {"n": "dach_neu", "c": "node -r ./cloud.js zz_dach.js"}, {"n": "dach_alt", "c": "HTML=$PWD/zz_basis.html node -r ./cloud.js zz_dach.js"}]
