@@ -1,0 +1,1 @@
+[{"n": "d0", "c": "EP=0,1 node -r ./cloud.js balance_mess.js duell 1-4"}, {"n": "d2", "c": "EP=2,3 node -r ./cloud.js balance_mess.js duell 1-4"}, {"n": "d4", "c": "EP=4 node -r ./cloud.js balance_mess.js duell 1-4"}, {"n": "feld", "c": "node -r ./cloud.js balance_mess.js feld 1-2"}, {"n": "vor", "c": "node -r ./cloud.js balance_mess.js vorlage 1-2"}]
