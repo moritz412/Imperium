@@ -63,6 +63,7 @@ for art,a,b,q,fahrt,schrift in plan:
         L=clip(q if art=='clip' else q[0])
     tx=text(q,64 if q==['IMPERIUM DER EPOCHEN'] else 46) if art=='tafel' else None
     ty=text(schrift,44,H-150) if schrift else None
+    if q==['IMPERIUM DER EPOCHEN']: tx=np.maximum(tx,text(['Gedreht mit den Modellen des Spiels.'],22,H-110)*.6)
     for i in range(n):
         k=i/max(1,n-1);e=k*k*(3-2*k)*.35+k*.65
         if art=='bild':
