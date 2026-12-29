@@ -1,0 +1,14 @@
+Pakete A1_legion A7_hoplit A1_hastatus A1_legion
+Bild e0_0_vorn {"aufrufe":41,"dreiecke":521300,"geometrien":99,"texturen":46}
+Bild e0_0_seite {"aufrufe":40,"dreiecke":431315,"geometrien":99,"texturen":46}
+Bild e0_0_hinten {"aufrufe":36,"dreiecke":442379,"geometrien":99,"texturen":46}
+Bild e0_1_vorn {"aufrufe":41,"dreiecke":508445,"geometrien":110,"texturen":46}
+Bild e0_1_seite {"aufrufe":48,"dreiecke":477492,"geometrien":111,"texturen":46}
+Bild e0_1_hinten {"aufrufe":34,"dreiecke":556769,"geometrien":111,"texturen":46}
+Bild e0_2_vorn {"aufrufe":41,"dreiecke":475302,"geometrien":121,"texturen":46}
+Bild e0_2_seite {"aufrufe":51,"dreiecke":449221,"geometrien":122,"texturen":46}
+Bild e0_2_hinten {"aufrufe":35,"dreiecke":389703,"geometrien":122,"texturen":46}
+Bild e0_fern {"aufrufe":45,"dreiecke":282240,"geometrien":122,"texturen":46}
+Rechenzeit ms/Schritt 0.624
+Fehler ["Failed to load resource: net::ERR_FAILED"]
+ENDE 0 nach 336 s
