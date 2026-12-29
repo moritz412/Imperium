@@ -12,7 +12,7 @@ Geprüft per WebFetch/WebSearch (gespeicherte Seitenfassungen, keine Rechtsberat
 | Mixamo | Rohdaten nicht weiterverteilbar (Stand Review 27.12., hier nicht neu geprüft) | **Nein** | – |
 
 ## Was verwendet wurde
-Für die Probe **keine neuen Daten**. Die Zweikampf- und Gefügebewegungen sind aus Schlüsselhaltungen berechnet (`dev/pc/figur2/probe_paare.py`), Beine und Stürze der
+Stand 28.12. (Probe): keine neuen Daten. Die Zweikampf- und Gefügebewegungen sind aus Schlüsselhaltungen berechnet (`dev/pc/figur2/probe_paare.py`), Beine und Stürze der
 Grundclips stammen wie bisher aus CMU.
 
 ## Downloads
@@ -20,3 +20,20 @@ Die Shell-Umgebung hat mocap.cs.cmu.edu und zenodo.org abgewiesen (Netz-Einstell
 Falls Moritz am PC laden will (nur für abwechslungsreichere Gänge, für den Kampf nicht nötig):
 - 100STYLE.zip von https://zenodo.org/record/8127870 (BVH; CC BY 4.0, Nennung „Ian Mason et al., 100STYLE“).
 - Eine freie, kampftaugliche Aufnahme mit Schild/Speer wurde nicht gefunden.
+
+## Verwendete Schnitte (29.12., `dev/pc/figur2/aufnahme.py`)
+Quelle: CMU Motion Capture Database (mocap.cs.cmu.edu), BVH-Umwandlung von cgspeed über den Spiegel github.com/una-dinosauria/cmu-mocap.
+Rohdaten liegen nicht im Repo; in `b2_<art>.json` stehen nur kurze, umgerechnete Schleifen. Nennung in LIZENZEN.html (`dev/tools/build.py`).
+
+| Clip | Aufnahme | Inhalt laut CMU |
+|---|---|---|
+| gehen, gehen_b | 07_01, 35_01 (Muskete: 20_06, 21_06) | walk (soldiers march) |
+| vorgehen | 16_15 | walk |
+| laufen, laufen_b | 35_17, 09_01 | run/jog, run |
+| sturm, sturm_b | 09_03, 16_55 | run |
+| stehen | 139_02 | shifting weight |
+| stehen_b | 140_06 | idle |
+| stehen_bereit | 137_28 | normal wait |
+| kampf_bereit (Rumpfbewegung) | 144_07 | left blocks |
+
+Bandai-Namco-Motiondataset wurde nicht verwendet.

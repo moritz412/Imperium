@@ -269,7 +269,8 @@ function figuren(dt){
       sTT[i]-=dt;if(sTT[i]<=0){sTT[i]=.22;elefTrampel(i,3.4,1.0,3.4,true);}
     }
     else if(sTr[i]>0){am=4;hf=true;face=sR[i];}   // Trompeten: das Tier bleibt stehen
-    else if(sJub[i]){am=8;hf=true;face=u.f+sJR[i];}
+    else if(sJub[i]){am=8;hf=true;face=u.f+sJR[i];
+      if(sJub[i]===1&&sJa[i]&&phase==='ende'){const o=i*12;if((spielzeit-sAn[o+2])*sAn[o+3]*30>sAn[o+1]+20+((i*37)%80)){sAn[o+4]=sAn[o];sAn[o+5]=sAn[o+1];sAn[o+6]=sAn[o+2];sAn[o+7]=sAn[o+3];sAn[o+9]=0;sAn[o+10]=spielzeit;jubelBild(i,KIT[sKit[i]],sJit[i]);}}}   // nach einer Pause noch einmal, anders
     else if(st===S_FLIEH){
       if(sDelay[i]<=0){const sp=K.run*sJit[i]*sFSp[i]*(1-.2*sFat[i]);dvx=Math.sin(sFA[i])*sp;dvz=Math.cos(sFA[i])*sp;am=6;hf=true;face=sFA[i];}
       else am=8;
@@ -383,12 +384,12 @@ function figuren(dt){
         else if(u.art&&st===S_FORM&&u.hasDest&&sSlot[i]%u.art.crew<2&&u.art.geraet&&sp>.25&&sp<2.4)setClip(i,C.schieben,Math.max(.5,Math.min(1.5,sp/((KIT[sKit[i]].cl[C.schieben].speed||1.2)*GROSS(i)))));else{
         const cur=sCur[i],laeuft=cur===C.gehen||cur===C.laufen||cur===C.gehen_b||cur===C.laufen_b||cur===C.gehen_sarissa||cur===C.gehen_sarissa_hoch||cur===C.sturm||cur===C.sturm_b||cur===C.vorgehen;
         // Kampf: kein Trippeln – erst ab deutlichem Tempo Gehschritte, und Gehen/Stehen wechseln nicht schneller als alle 0,6 s
-        if(st===S_KAMPF&&sAn[i*12+8]>.5&&spielzeit-sAn[i*12+10]<.6){}
+        if(st===S_KAMPF&&(sJa[i]&&sCur[i]===C.jubeln?sJo[i*5+4]:sAn[i*12+8])>.5&&spielzeit-sAn[i*12+10]<.6){}
         else if(sp>(st===S_KAMPF?(laeuft?.45:.6):(laeuft?.12:.3))){
           const lauf=sp>2.25||((cur===C.laufen||cur===C.laufen_b||cur===C.sturm||cur===C.sturm_b)&&sp>1.95),cl=KIT[sKit[i]].cl;
           let ci=lauf?C.laufen:C.gehen,ref=cl[ci].speed||(lauf?K.run:K.walk);   // gemessenes Schritttempo des Clips (Paket), sonst Einheitentempo
           if(sVar[i]){   // Variante _b für weniger Gleichschritt – nur, wenn ihr Schritttempo ungefähr passt
-            const cb=lauf?C.laufen_b:C.gehen_b,rb=cl[cb].speed||(lauf?K.run:K.walk),r=sp/rb,war=cur===cb;
+            const cb=lauf?C.laufen_b:C.gehen_b,rb=cl[cb].speed||(lauf?K.run:K.walk),r=sp/(cl[cb].speed?(lauf?2.95:1.12):rb),war=cur===cb;   // 29.12.: Wahl mit festem Maß – neue Bewegungsdaten ändern so nie den Ablauf (gleiche Saat)
             if(cl[cb]!==cl[ci]&&r>(war?.6:.75)&&r<(war?1.7:1.4)){ci=cb;ref=rb;}
           }
           if(K.sar&&!lauf&&u.feindD<40&&phase==='schlacht'){ci=(sSlot[i]/u.br|0)>=2?C.gehen_sarissa_hoch:C.gehen_sarissa;ref=cl[ci].speed||K.walk;}   // Vorrücken in Formation nahe am Feind: vorn gefällt, ab dem 3. Glied schräg nach oben

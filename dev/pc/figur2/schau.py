@@ -70,7 +70,7 @@ def zeichne(bild, zb, pk, V, winkel, look, mitte, massstab, auge=0., nrm=None):
         for k in range(3): np.add.at(n, F[:, k], fn)
     else: n = np.stack([nrm[:, 0]*c + nrm[:, 1]*s, -nrm[:, 0]*s + nrm[:, 1]*c, nrm[:, 2]], 1)   # Ecknormalen wie im Spiel
     n /= np.linalg.norm(n, axis=1)[:, None] + 1e-12
-    if nrm is None and n[:, 1].mean() > 0: n = -n
+    if nrm is None: n[n[:, 1] > 0] *= -1   # beidseitig beleuchtet (sonst flackert es im Video)
     L = np.array([-.45, -.65, .62]); L /= np.linalg.norm(L); licht = .55 + .75*np.clip(n @ L, 0, 1) + .12*np.clip(n[:, 2], 0, 1)
     _raster(X, Y, tiefe, pk.uv[:, 0], pk.uv[:, 1], licht, F, pk.tex, bild, zb)
 

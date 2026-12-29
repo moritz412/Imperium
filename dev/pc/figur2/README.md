@@ -86,6 +86,20 @@ Reiter: `lanze_gesenkt` ist seit v401 eine Schleife (loop in der Datei gesetzt).
 ## 29.12.2026: Pferde, die teilnehmen
 `pferd_fein.py ../../proto/figuren` (einmal; neue Knochen für Ohren, Kiefer, Mähne, Schweif, Muskeln, Augen), danach `pferd_fell.py` (einmal; Muskeln und Adern aus `vorlagen/pferd_braun.jpg`, KI-erzeugt mit Google Gemini, von Moritz) und `pferd_kampf.py` (wiederholbar; Kampf- und Standbewegungen).
 
-## 29.12.2026: Gesichter aus Vorlage
-`foto.py` legt `vorlagen/gesicht_a.jpg` (KI-erzeugt mit Google Gemini, von Moritz; erfundener Mann) auf die Köpfe und zieht die Kopfform nach.
-Nur beim Backen mit `FOTO=<kit,…|alle>`, z. B. `FOTO=A1_legion python3 bau.py …`. Probe: A1_hastatus, A1_legion, Z_mann, Z_arbeiter (ein Neubacken ohne FOTO nimmt sie zurück).
+## 29.12.2026: Gesichter aus Fotos (`gesicht3d.py`, Werkstatt `kopf3d/`)
+- Vorlagen (KI-erzeugt mit Google Gemini, von Moritz; erfundene Personen): `vorlagen/gesicht_a*.jpg` (Mann: vorn, Profil, hinten), `gesicht_b.jpg` (Frau: vorn).
+- `kopf3d/`: Gesichtspunkte (`lm.py`, MediaPipe Face Landmark, Apache 2.0) -> Kopfform (`warp.py`, drei Bilder; `frau.py`, ein Bild) -> `vorlagen/kopf_<x>.npz`. Pfade darin zeigen auf /home/claude/kopf.
+- `gesicht3d.py` malt durch Projektion und macht daraus viele Männer: Kopfform (`SPENDER`), Hautton, Haarfarbe, Bart, Schnurrbart, Alter. Gilt für alle Soldaten (`figur.py`, aus mit `KOPF3=0`) und Einwohner (`stil(vorlage='a'|'b')`).
+- Mimik: `mimikgewicht` schreibt je Ecke Kiefer/Lid/Braue nach `stufen[0].mk`; der Schlachtkern bewegt sie (005 `MIMIK`, 018 `mimik()`).
+- Alles neu: `bau.py <koerper> <ausgabe> alle`, `zivil.py …`, dann `unterkleid.py`, `sarissa2.py`. `bartweich.py` und `foto.py` sind damit überholt.
+
+## 29.12.2026: Echte Aufnahmen für Stand und Gang (`aufnahme.py`, ganz zuletzt)
+- `python3 aufnahme.py ../../proto/figuren <ordner für BVH>` (fehlende CMU-BVH werden geladen; einmal je Datei, Kennzeichen `aufn`). Danach `node dev/tools/off_schlacht.js`.
+- Ersetzt stehen/_b/_bereit, kampf_bereit, gehen/_b, vorgehen, laufen/_b, sturm/_b der Fußtruppen. Arme, Waffe, Schild aus dem bisherigen Clip (fest am Brustkorb), Füße per IK fest.
+- Ausgangsstand ohne diesen Schritt: `git show a3a8fde:dev/proto/figuren/b2_<art>.json`. Schnitte: `dev/docs/lizenzen_bewegung.md`.
+
+## 29.12.2026: Wucht und Vielfalt (`schwung.py`, nach `aufnahme.py`, ganz zuletzt)
+- `python3 schwung.py ../../proto/figuren` (einmal je Datei, Kennzeichen `schwung`; `KOERPER=<koerper_eu.npz>`). Danach OFF_MAN und OFF_VER nachziehen.
+- Angriffe mit Ausfallschritt, Hüfte vor Arm, Nachschwung; Treffer mit Kopfschlag und Rückschritt; Stürze mit nachziehenden Gliedern; Jubel in bis zu fünf Arten.
+- Gleiche Saat = gleicher Ablauf: Längen der Einmal-Clips bleiben; ersetzte Schleifen tragen `len0` (alte Länge, nur sie sehen die Regeln), `tief` hält die
+  Jubel-Sperre fest, `ruhe_hand` die alten Ruhehände. Prüfen: `node -r ./cloud.js bew_saat_t.js <gefecht> [gleich|code]` (alter Stand in `dev/tests/tmp_alt/`, nicht im Repo).
