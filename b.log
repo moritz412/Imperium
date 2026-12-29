@@ -1,0 +1,22 @@
+stoss_ritter geladen mit Vorlauf in 39.7 s {"vorlauf":0.57,"einheiten":9,"figuren":156,"fern":[],"front":[[-90,27],[-60,-5],[-30,-17],[0,-19],[30,-14],[60,-2],[90,15]],"sonne":[0.89,0.31,0.33],"spitzen":[[[5,-24,-118,"steht"],[6,-13,-119,"steht"],[7,0,-118,"steht"],[8,12,-118,"steht"]],[[0,0,56,"steht"],[1,7,65,"steht"],[2,-9,63,"steht"],[3,-1,68,"steht"],[4,0,53,"steht"]]]}
+stoss_ritter Bild 14 15.0 s
+stoss_ritter Bild 17 11.7 s
+stoss_ritter Bild 20 11.7 s
+stoss_ritter Bild 23 11.9 s
+stoss_ritter Bild 26 12.0 s
+stoss_ritter Bild 29 12.2 s
+stoss_ritter Bild 32 12.3 s
+stoss_ritter Bild 36 12.4 s
+stoss_ritter Bild 40 12.3 s
+ABBRUCH stoss_ritter page.evaluate: TypeError: Cannot read properties of undefined (reading 'len0')
+    at setClip (<anonymous>:4812:63)
+    at clip (<anonymous>:13351:74)
+    at gerammt (<anonymous>:13454:50)
+    at wehr (<anonymous>:13431:138)
+    at Object.schritt (<anonymous>:13532:486)
+    at schrittEins (<anonymous>:13573:37)
+    at vor (<anonymous>:13580:105)
+    at <anonymous>:13627:88
+    at mitSaat (<anonymous>:13542:51)
+    at Object.bild (<anonymous>:13622:12)
+ENDE 0 nach 158 s

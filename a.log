@@ -1,0 +1,13 @@
+stoss_antike geladen mit Vorlauf in 37.6 s {"vorlauf":0.57,"einheiten":10,"figuren":277,"fern":[],"front":[[-90,27],[-60,-5],[-30,-17],[0,-19],[30,-14],[60,-2],[90,15]],"sonne":[-0.79,0.24,0.56],"spitzen":[[[5,-29,-118,"steht"],[6,-18,-118,"steht"],[7,-7,-118,"steht"],[8,6,-118,"steht"],[9,18,-119,"steht"]],[[0,0,-6,"steht"],[1,93,50,"steht"],[2,-85,55,"steht"],[3,12,-12,"steht"],[4,98,37,"steht"]]]}
+ABBRUCH stoss_antike page.evaluate: TypeError: Cannot read properties of undefined (reading 'len0')
+    at setClip (<anonymous>:4812:63)
+    at clip (<anonymous>:13351:74)
+    at faellt (<anonymous>:13448:93)
+    at prallSchritt (<anonymous>:13492:81)
+    at Object.schritt (<anonymous>:13532:34)
+    at schrittEins (<anonymous>:13573:37)
+    at vor (<anonymous>:13580:105)
+    at <anonymous>:13634:68
+    at mitSaat (<anonymous>:13542:51)
+    at Object.bild (<anonymous>:13622:12)
+ENDE 0 nach 50 s
