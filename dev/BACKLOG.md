@@ -84,6 +84,7 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
 - Besondere Orte: Flut, abziehendes Lager, Vorhof als Falle: Ideen aus der Recherche zu Südostasien, der Steppe und China.
 
 ## Zuletzt erledigt
+- **v485 (erledigt):** Neue Häuser, Himmel und Licht in Rom, Getreidefelder, Pferde, Plänkler, Holztor. Offen: Bildkosten in Rom senken, Viertelbilder neu rechnen.
 - **v484 (erledigt):** Rom aus der Kampagne besuchen, Stadtteil hinter dem Baumenü, neue Einwohner. Offen: Häuser und Licht, danach Etappe 3 (Sturm auf genau diese Stadt).
 - **v483 (erledigt):** Formationen in allen Epochen, Flanke und Rücken entscheidend, Völker ausgeglichener. Vorschläge offen: Karree, Pfähle der Langbogner, Pike und Schuss.
 - **v482 (erledigt):** Feuerpfeile. Offen: einzelne Schützen am Holztor laufen auf der Stelle; Kornfelder aus der Höhe schöner.
