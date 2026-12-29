@@ -249,7 +249,7 @@ def baue(pfad, ordner):
     for c in d['clips']:
         c = dict(c); r = slice(c['row'], c['row'] + c['len']); N = neu.get(c['n'])
         if N:
-            L = len(N['G']); q.append(Ro.from_matrix(N['G'].reshape(-1, 3, 3)).as_quat().reshape(L, F.n, 4)); hip.append(N['h']); frei.append(N['frei']); c['len'] = L; c['loop'] = True
+            L = len(N['G']); L != c['len'] and c.setdefault('len0', c['len']); q.append(Ro.from_matrix(N['G'].reshape(-1, 3, 3)).as_quat().reshape(L, F.n, 4)); hip.append(N['h']); frei.append(N['frei']); c['len'] = L; c['loop'] = True
             if N['speed']: c['speed'] = round(float(N['speed']), 2)
         else: q.append(F.q[r]); hip.append(F.hip[r]); frei.append(F.frei[r])
         c['row'] = zeile; zeile += c['len']; clips.append(c)
