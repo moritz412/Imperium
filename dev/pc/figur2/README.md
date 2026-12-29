@@ -90,3 +90,9 @@ Reiter: `lanze_gesenkt` ist seit v401 eine Schleife (loop in der Datei gesetzt).
 - `python3 aufnahme.py ../../proto/figuren <ordner für BVH>` (fehlende CMU-BVH werden geladen; einmal je Datei, Kennzeichen `aufn`). Danach `node dev/tools/off_schlacht.js`.
 - Ersetzt stehen/_b/_bereit, kampf_bereit, gehen/_b, vorgehen, laufen/_b, sturm/_b der Fußtruppen. Arme, Waffe, Schild aus dem bisherigen Clip (fest am Brustkorb), Füße per IK fest.
 - Ausgangsstand ohne diesen Schritt: `git show a3a8fde:dev/proto/figuren/b2_<art>.json`. Schnitte: `dev/docs/lizenzen_bewegung.md`.
+
+## 29.12.2026: Wucht und Vielfalt (`schwung.py`, nach `aufnahme.py`, ganz zuletzt)
+- `python3 schwung.py ../../proto/figuren` (einmal je Datei, Kennzeichen `schwung`; `KOERPER=<koerper_eu.npz>`). Danach OFF_MAN und OFF_VER nachziehen.
+- Angriffe mit Ausfallschritt, Hüfte vor Arm, Nachschwung; Treffer mit Kopfschlag und Rückschritt; Stürze mit nachziehenden Gliedern; Jubel in bis zu fünf Arten.
+- Gleiche Saat = gleicher Ablauf: Längen der Einmal-Clips bleiben; ersetzte Schleifen tragen `len0` (alte Länge, nur sie sehen die Regeln), `tief` hält die
+  Jubel-Sperre fest, `ruhe_hand` die alten Ruhehände. Prüfen: `node -r ./cloud.js bew_saat_t.js <gefecht> [gleich|code]` (alter Stand in `dev/tests/tmp_alt/`, nicht im Repo).

@@ -1,0 +1,1 @@
+[{"n": "kr", "c": "node -r ./cloud.js bew_saat_t.js kreuzzug code"}, {"n": "nap", "c": "node -r ./cloud.js bew_saat_t.js napoleon code"}, {"n": "kar", "c": "node -r ./cloud.js bew_saat_t.js karthago code"}]
