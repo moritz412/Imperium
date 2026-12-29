@@ -110,6 +110,7 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
   2. Reiter werden unterwegs abgefangen: `kampfTick` (015) wertet jeden Feind unter 6 m als Kontakt, auch wenn er nicht das Ziel ist.
   3. Schützen halten gegen Speerträger viel zu lange stand, Drücken dauert allgemein zu lange (Moralwerte MV_* in 014).
   4. Wetter in der Freien Schlacht: normal → Schnee → normal lässt den Schnee liegen (098_freie_schlacht, `freiGel`).
+- **v497 (erledigt):** Ladebildschirm: Siegel sofort sichtbar (war am iPad beim Start leer).
 - **v496 (erledigt):** Schlacht: Lösen auf Angriffsbefehl, Reiter im Vorbeireiten frei, Schützen und Drücken kürzer. Siegel als Ladebildschirm und App-Symbol. Rund 100 neue Bilder.
 - **v495 (erledigt):** Schlachtfeld aus Spielhöhe: Wiese, Stoppel und Acker aus echten Luftaufnahmen (CC0), natürlichere Sonnenfarbe morgens/abends (vorher alles orange), Berge mit Luftperspektive, Korn sandfarben, Garben zeltförmig
 - **v494 (erledigt):** 23 neue Gesichter je Volk, Kornfelder ohne Kanten, Schnee weiß, Stahl grau, echte Werkstoffscans, Musketen und Bögen in der Ferne heil, Wetter in der Freien Schlacht gilt, weniger Grafikspeicher am Tablet (Absturz beim Spulen; am iPad ungeprüft).
