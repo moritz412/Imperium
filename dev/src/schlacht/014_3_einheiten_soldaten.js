@@ -80,7 +80,7 @@ const KFARB={
   chinesisch:{s:[[122,32,26],[96,28,22],[58,50,44]],h:[[150,112,52],[122,34,26]]},japanisch:{s:[[42,54,98],[112,32,26],[50,48,46]],h:[[60,50,40]]},   // Lack und Schnürung (31.10.)
   habescha:{s:[[222,212,190],[160,52,42]],h:[[132,96,62]]},afrikanisch:{s:[[222,212,190],[160,52,42]],h:[[132,96,62]]}};
 for(const k in KFARB){const F=KFARB[k];for(const t of['s','h'])F[t+'i']=F[t].map(c=>{UPAL.value.push(new THREE.Vector3(...c.map(v=>Math.pow(v/255,2.2))));return UPAL.value.length-1;});}   // Palette (linear) für den Figuren-Shader
-const FELL0=UPAL.value.length,FELLE=[[126,74,42],[126,74,42],[96,54,32],[150,92,52],[62,44,34],[176,166,150],[112,66,40],[44,36,32]],KAMF=FELL0+FELLE.length,KAMELE=[[168,122,74],[156,110,64],[178,138,92],[134,92,56],[186,152,108]];   // Pferde: Braune, Füchse, Rappen, Schimmel
+const FELL0=UPAL.value.length,FELLE=[[126,74,42],[126,74,42],[96,54,32],[150,92,52],[62,44,34],[176,166,150],[112,66,40],[44,36,32],[172,134,84],[150,88,48]],KAMF=FELL0+FELLE.length,KAMELE=[[168,122,74],[156,110,64],[178,138,92],[134,92,56],[186,152,108]];   // Pferde: Braune, Füchse, Rappen, Schimmel
 for(const c of FELLE.concat(KAMELE))UPAL.value.push(new THREE.Vector3(...c.map(v=>Math.pow(v/255,2.2))));
 /* Uniformen je Reich ab der Frühen Neuzeit (22.12.), nach den gebräuchlichen Rockfarben; Ersatz: Farbton der Kultur. Gleiche Farbe auf beiden Seiten: der Gegner trägt seine zweite */
 const UNIFORM={frankreich_nz:[[38,52,104],[176,168,148]],frankreich:[[38,52,104],[176,168,148]],england:[[146,34,30],[52,66,108]],grossbritannien:[[146,34,30],[40,62,50]],habsburg:[[204,197,178],[112,82,52]],oesterreich:[[204,197,178],[112,82,52]],brandenburg:[[36,44,74],[96,96,100]],preussen:[[30,38,64],[96,96,100]],

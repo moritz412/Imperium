@@ -83,6 +83,9 @@ Reiter: `lanze_gesenkt` ist seit v401 eine Schleife (loop in der Datei gesetzt).
 - Soldaten, einmal je Datei, nach allen anderen Schritten: `stand2.py ../../proto/figuren` (Standbein/Spielbein in `stehen`, `stehen_b`, `umsehen`), `bartweich.py ../../proto/figuren` (nach jedem Neubacken eines Kits erneut).
 - `schau.py`: Figuren ohne Browser ansehen.
 
+## 29.12.2026: Pferde, die teilnehmen
+`pferd_fein.py ../../proto/figuren` (einmal; neue Knochen für Ohren, Kiefer, Mähne, Schweif, Muskeln, Augen), danach `pferd_fell.py` (einmal; Muskeln und Adern aus `vorlagen/pferd_braun.jpg`, KI-erzeugt mit Google Gemini, von Moritz) und `pferd_kampf.py` (wiederholbar; Kampf- und Standbewegungen).
+
 ## 29.12.2026: Echte Aufnahmen für Stand und Gang (`aufnahme.py`, ganz zuletzt)
 - `python3 aufnahme.py ../../proto/figuren <ordner für BVH>` (fehlende CMU-BVH werden geladen; einmal je Datei, Kennzeichen `aufn`). Danach `node dev/tools/off_schlacht.js`.
 - Ersetzt stehen/_b/_bereit, kampf_bereit, gehen/_b, vorgehen, laufen/_b, sturm/_b der Fußtruppen. Arme, Waffe, Schild aus dem bisherigen Clip (fest am Brustkorb), Füße per IK fest.
