@@ -102,7 +102,7 @@ const STOSS=(()=>{
   /* ==== Prall (29.12., zweite Fassung): Koerper mit Masse und Schwung statt fester Haltelinie. Ursachen des alten, unechten Bildes (gemessen am Tagesfilm):
      alle hielten im selben Bild auf einer Linie, der Hieb begann erst nach der Beruehrung, niemand gab Schwung weiter, Treffer und Sturz hatten nichts miteinander zu tun.
      Jetzt: welliger Ansturm, Ausholen vor der Beruehrung (Treffer faellt auf den Stoss), der Schwaechere wird zurueckgetragen, Hintermaenner laufen auf und schieben, jeder Sturz folgt auf einen sichtbaren Hieb ==== */
-  const RP=.66;
+  const RP=.76;
   function wende(a,b,h,k){const f=cfg,dl=b.l-a.l,dn=b.n-a.n,w=Math.atan2(f.L[0]*dl+f.N[0]*dn,f.L[1]*dl+f.N[1]*dn),z=Math.atan2(f.N[0]*a.blick,f.N[1]*a.blick);let d=w-z-a.dreh;d=Math.atan2(Math.sin(d),Math.cos(d));a.dreh+=Math.max(-1,Math.min(1,d))*Math.min(1,h*(k||5));}
   function faellt(a,von,wucht,art){   // von: Richtung (+1/-1 entlang n), wucht m/s; art 4 hinten, 2 Seite, 0 Knie, 3 ueber den Schild
     if(a.st==='tot')return;const v=von*wucht;stirb(a,von,.2);weichFallen(a.id,art==null?(wucht>1.2?(Z()<.7?4:2):Z()*4|0):art);a.vn=v;a.vl=rnd(-.5,.5);
