@@ -467,7 +467,7 @@ function openHof(tab){if(typeof tab!=='string')tab=null;if(tab)HOF_TAB=tab;const
   let h=`<h2>Hof</h2><p class="sub">${esc(FACTIONS[f].name)} · Gold ${F.gold} · Gehälter ${hofCost(f)} je Runde</p>${hofTabsHtml(HOF_TAB)}${hg[1].length>1?`<div class="seg subtabs">${hg[1].map(k=>`<button data-htab="${k}" class="${HOF_TAB===k?'on':''}">${HN[k]}</button>`).join('')}</div>`:''}`;
   if(HOF_TAB==='hof'){
     const stars=s=>`<span class="hst">${'★'.repeat(s)}<i>${'★'.repeat(Math.max(0,3-s))}</i></span>`;
-    h+=`<header class="fban hban" style="background-image:url('${heroImg('ev_thron',0,true)}')"><h3>Ämter</h3><p class="fcnt">Gehälter <b>${hofCost(f)}</b> je Runde · Gold <b>${F.gold}</b></p></header>
+    h+=`<header class="fban hban" style="background-image:url('${hofBg(heroImg('ev_thron',0,true))}')"><h3>Ämter</h3><p class="fcnt">Gehälter <b>${hofCost(f)}</b> je Runde · Gold <b>${F.gold}</b></p></header>
       <p class="hnote">Ernennen kostet einmalig Gold, danach zahlt jedes Amt ein Gehalt. Alle acht Runden bewerben sich neue Kandidaten.</p><div class="hgrid">`;
     for(const o of OKEYS){const O=OFFICES[o],m=hof[o];
       if(O.rank>facRank(f)){h+=`<div class="hoff locked"><div class="hseat"><span class="hchair"><img src="img/ui_hof.webp" alt=""></span><div><b class="hon">${offName(o,S.player)}</b><small class="hlock">🔒 Benötigt Rang ${rankName(S.player,O.rank)}</small><small>${O.d(1)}</small></div></div></div>`;continue;}

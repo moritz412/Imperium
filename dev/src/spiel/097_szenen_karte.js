@@ -119,7 +119,7 @@ function gwNimm(pi,i){const f=S.player,P=S.prov[pi],G=gwListe(pi)[i];if(!G||P.ow
 
 /* v416: Familien- und Hofszenen gibt es nur als Mittelalter-/Renaissancebild; in der Antike treten passende antike Szenen an ihre Stelle. */
 const ANTIK={fam_regentschaft:'war_frieden',fam_zwist:'war_frieden',fam_enkel:'fest',fam_lehen:'dip_tribut',fam_onkelmacht:'ev_statthalterkrone',ev_verschwoerung:'ev_statthalterkrone',fam_personalunion:'dip_buendnis',fam_fremdheirat:'dip_buendnis',fam_verlobung:'dip_buendnis',fam_tochterhilfe:'dip_frieden',ev_steuerstreik:'hunger'};
-const antikKey=k=>{try{return S&&ANTIK[k]&&eraOf(ep())==='a'?ANTIK[k]:k;}catch(e){return k;}};
+const antikKey=k=>{try{return S&&ANTIK[k]&&eraOf(ep())==='a'&&!(IMGLIB[k]||[]).includes('a1')?ANTIK[k]:k;}catch(e){return k;}};
 {const _h=heroImg;heroImg=function(k,s,f){return _h(antikKey(k),s,f);};const _y=sysImg;sysImg=function(k,c){return _y(antikKey(k),c);};}
 
 /* v417: Ein feindliches Heer direkt stellen. Wer sein eigenes Heer gewählt hat und ein feindliches antippt (oder das Heer darauf zieht), schlägt eine Feldschlacht nur gegen dieses Heer, ohne Garnison und Mauern. Geschlagene fliehen in ihre Stadt. */

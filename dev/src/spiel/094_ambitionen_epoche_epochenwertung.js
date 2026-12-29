@@ -29,7 +29,7 @@ const DEF={
   neu:(f,c)=>{const k=grenz((13+c.n*.4)*c.q,7,34);return{z:k,u:'Siegen',txt:`Gewinne ${k} Schlachten, im Angriff oder in der Abwehr.`,x:siege(f)};},val:(f,a)=>siege(f)-a.x},
  mauern:{cat:'wehr',n:'Ein Ring aus Mauern',img:'ev_grenzmark',i:'prov',b:['gar',.05],t:['Erbauer der Mauern','Wächter der Grenzen','Burgenherr','Herr der Schanzen','Hüter der Festungen'],
   neu:(f,c)=>{const s=mauern(f),z=Math.min(c.n,s+grenz((2+c.n*.2)*c.q,2,8));return z-s>=1&&z>=2?{z,s,u:'ummauerten Orten',txt:`Gib ${z} Orten Mauern der Stufe II.`}:null;},val:f=>mauern(f)},
- treu:{cat:'wehr',n:'Keinen Fußbreit',img:'ev_feldherr',i:'prov',b:['gar',.05],t:['Schirmherr des Landes','Wächter der Marken','Schild des Reiches','Wahrer des Gleichgewichts','Bollwerk der Heimat'],
+ treu:{cat:'wehr',n:'Keinen Fußbreit',img:'amb_grenze|ev_feldherr',i:'prov',b:['gar',.05],t:['Schirmherr des Landes','Wächter der Marken','Schild des Reiches','Wahrer des Gleichgewichts','Bollwerk der Heimat'],
   neu:(f,c)=>{if(c.n<3)return null;const k=grenz(22*c.q,12,22);return{z:k,u:'Runden ohne Verlust',txt:`Verliere ${k} Runden lang keinen Ort. Geht einer verloren, beginnt die Zählung neu.`,x:own(f)};},
   tick:(f,a)=>{if(a.x.some(i=>S.prov[i].owner!==f))a.c=0;else a.c=(a.c||0)+1;a.x=own(f);},val:(f,a)=>a.c||0},
  ruhe:{cat:'frieden',n:'Ein Land ohne Murren',img:'ev_ernte',i:'brief',b:['order',.3],t:['Friedensstifter','Stifter des Landfriedens','Gesetzgeber','Vater des Landes','Reformer'],
@@ -41,13 +41,13 @@ const DEF={
   neu:(f,c)=>{let net=0;try{net=Math.max(15,income(f).net);}catch(e){}const g=Math.max(0,S.fac[f].gold),z=Math.ceil(Math.max(900*ec(),g+net*18*c.q)/100)*100;return{z,s:Math.round(g),u:'Gold',txt:`Fülle die Schatzkammer auf ${z.toLocaleString('de-DE')} Gold.`};},val:f=>Math.round(S.fac[f].gold)},
  flotte:{cat:'see',n:'Flotte auf allen Wellen',img:'naval_win',i:'karte',b:['trade',.05],t:['Herr der Meerengen','Seekönig','Herr der Galeeren','Admiral der Meere','Herr der Ozeane'],
   neu:(f,c)=>{if(!kueste(f).length)return null;const s=schiffe(f),k=grenz((4+c.n/8)*c.q,3,10);return{z:s+k,s,u:'Schiffen',txt:`Unterhalte eine Flotte von ${s+k} Schiffen.`};},val:f=>schiffe(f)},
- hafen:{cat:'see',n:'Häfen an jeder Küste',img:'dip_handel',i:'trade',b:['tax',.03],t:['Gründer der Häfen','Herr der Küsten','Schutzherr der Seestädte','Herr der Häfen','Meister der Werften'],
+ hafen:{cat:'see',n:'Häfen an jeder Küste',img:'amb_haefen|dip_handel',i:'trade',b:['tax',.03],t:['Gründer der Häfen','Herr der Küsten','Schutzherr der Seestädte','Herr der Häfen','Meister der Werften'],
   neu:(f,c)=>{const K=kueste(f).length,s=hafen(f),z=Math.min(K,s+grenz((2+K*.25)*c.q,2,7));return z-s>=2?{z,s,u:'Häfen',txt:`Besitze ${z} Häfen.`}:null;},val:f=>hafen(f)},
  staedte:{cat:'bau',n:'Städte wachsen lassen',img:'fest',i:'prov',b:['grow',.05],t:['Städtegründer','Neugründer der Städte','Städtefürst','Zierde der Residenzen','Baumeister der Metropolen'],
   neu:(f,c)=>{const k=grenz((4+c.n*.45)*c.q,3,16);return{z:k,u:'Aufstiegen',txt:`Lass deine Orte zusammen ${k} Stufen wachsen (Dorf, Stadt, Großstadt).`,x:basis(f,lvlOf)};},val:(f,a)=>zuwachs(f,a.x,lvlOf)},
- bau:{cat:'bau',n:'Ein Zeitalter des Bauens',img:'ev_reform',i:'prov',b:['grow',.05],t:['Baumeister','Erneuerer der Straßen','Dombauherr','Bauherr des Reiches','Ingenieur auf dem Thron'],
+ bau:{cat:'bau',n:'Ein Zeitalter des Bauens',img:'amb_bauen|ev_reform',i:'prov',b:['grow',.05],t:['Baumeister','Erneuerer der Straßen','Dombauherr','Bauherr des Reiches','Ingenieur auf dem Thron'],
   neu:(f,c)=>{const k=grenz((12+c.n*2)*c.q,8,45);return{z:k,u:'Ausbauten',txt:`Stelle ${k} Ausbaustufen in deinen heutigen Orten fertig.`,x:basis(f,i=>stufen(S.prov[i]))};},val:(f,a)=>zuwachs(f,a.x,i=>stufen(S.prov[i]))},
- wunder:{cat:'bau',n:'Werke für die Ewigkeit',img:'ev_triumph',i:'gb',b:['order',.3],t:['Erbauer der Wunder','Stifter der Denkmäler','Erbauer der Kathedralen','Herr der Prachtbauten','Schöpfer der Monumente'],
+ wunder:{cat:'bau',n:'Werke für die Ewigkeit',img:'amb_werke|ev_triumph',i:'gb',b:['order',.3],t:['Erbauer der Wunder','Stifter der Denkmäler','Erbauer der Kathedralen','Herr der Prachtbauten','Schöpfer der Monumente'],
   neu:(f,c)=>{const moeglich=vqAn()&&own(f).some(i=>vtAn(i))||WONDERS.some(W=>W.ep===ep()&&wonderDarf(f,W)&&!S.wonders[W.id]);if(!moeglich||c.q<.6)return null;const k=c.n>=4?2:1;return{z:k,u:k>1?'Werken':'Werk',txt:`Vollende ${k===1?'ein Wahrzeichen oder einen Großbau':`${k} Wahrzeichen oder Großbauten`} dieser Zeit.`,x:werke(f)};},val:(f,a)=>werke(f).filter(k=>!a.x.includes(k)).length},
  schrift:{cat:'geist',n:'Vorsprung des Wissens',img:'ev_gelehrte',i:'buch',b:['rp',.04],t:['Freund der Weisheit','Hüter der Schriften','Stifter der Schulen','Mäzen der Gelehrten','Förderer der Wissenschaft'],
   neu:(f,c)=>{const L=TECHS.filter(t=>t.ep===ep()&&!t.xc),s=epochTechCount(f,ep()),r=Math.max(1,researchRate(f)),av=L.length?L.reduce((a,t)=>a+t.cost,0)/L.length:60,z=Math.min(L.length-3,Math.max(EPOCH_TECHS+5,s+grenz(c.R*r*1.7/av,8,20)));return z-s>=3?{z,s,u:'Künsten dieser Zeit',txt:`Erforsche ${z} Künste dieses Zeitalters.`}:null;},val:f=>epochTechCount(f,ep())},
@@ -91,7 +91,10 @@ function pruefen(runde){if(!an())return;const a=st().act;if(!a||a.done||a.e!==ep
   if(!a.half&&(v-a.s)*2>=a.z-a.s){a.half=1;addLog(`Ambition „${DEF[a.k].n}“: Die Hälfte ist geschafft (${v.toLocaleString('de-DE')} von ${a.z.toLocaleString('de-DE')}).`,true,'good');}}
 return{DEF,an,st,bauen,stand,anteil,angebot,anbieten,offen,waehlen,ablehnen,pruefen,erfuellt,bonus,lage};})();
 // ---------- Oberfläche: Wahl, Stand unter „Ziele“, Wertungsblatt an der Wende ----------
-const amBild=(k,s)=>{try{return heroImg(k,s||0,true)||`img/ep_${ep()}.webp`;}catch(e){return`img/ep_${ep()}.webp`;}};
+// „neu|alt“: das eigene Bild der Ambition, sonst (andere Zeit, noch nicht geladen) das bisherige
+const amKey=k=>{const L=String(k).split('|');return L.find((x,i)=>i===L.length-1||heroImg(x,0,false));};
+const amWertBg=e=>{const n=`amb_wertung_${eraOf(e)}1`;return PKOF[n]&&pkUrl(n)||`img/ep_${e}.webp`;};
+const amBild=(k,s)=>{try{return heroImg(amKey(k),s||0,true)||`img/ep_${ep()}.webp`;}catch(e){return`img/ep_${ep()}.webp`;}};
 function amNach(){for(const q of[600,2000,4500])setTimeout(()=>{if(!SZ.auf||!SZ.el.classList.contains('amb'))return;SZ.el.querySelectorAll('[data-ab]').forEach(e=>{const u=amBild(e.dataset.ab,+e.dataset.as||0);if(u&&!u.startsWith('data:image/gif'))e.style.backgroundImage=`url('${u}')`;});},q);}
 const amHg=(k,s)=>`data-ab="${k}" data-as="${s||0}" style="background-image:url('${amBild(k,s)}')"`;
 let AM_BOTE=null;
@@ -101,7 +104,7 @@ function zeigWahl(done){const weiter=done||(()=>{const L=AM_BOTE;AM_BOTE=null;if
   S.ambi.offen.gezeigt=1;const kopf=`<h1>Was soll diese Zeit bringen?</h1><p class="szm">Eine Ambition für das Zeitalter ${esc(EPOCHS[ep()].gen)}. Gelingt sie, bleibt der Titel für immer.</p>`;
   if(!SZ.ok()){showModal(`<h2>Was soll diese Zeit bringen?</h2><div class="list">${L.map(a=>`<button class="rcard evopt" data-amw="${a.k}"><b>${esc(AMBI.DEF[a.k].n)}</b><small>${esc(a.txt)} Titel „${esc(a.titel)}“: ${AMBI.bonus(a.k)}.</small></button>`).join('')}</div>`,[{label:'Ohne Ambition weiter',fn:()=>{AMBI.ablehnen();weiter();}},{label:'Später',fn:weiter}]);
     document.querySelectorAll('#dialog [data-amw]').forEach(b=>b.onclick=()=>{AMBI.waehlen(b.dataset.amw);closeModal();refresh();weiter();});return true;}
-  boteWeg();SZ.zeigen('amb awa',`<div class="szbg" ${amHg('ev_thron',ep())}></div><div class="szv"></div><header>${kopf}</header><div class="amk">${amWahlKarten(L)}</div><button class="amx" data-amx>Ohne Ambition weiter</button>`,weiter);amNach();AUDIO.sfx('horn');return true;}
+  boteWeg();SZ.zeigen('amb awa',`<div class="szbg" ${amHg('amb_wahl|ev_thron',ep())}></div><div class="szv"></div><header>${kopf}</header><div class="amk">${amWahlKarten(L)}</div><button class="amx" data-amx>Ohne Ambition weiter</button>`,weiter);amNach();AUDIO.sfx('horn');return true;}
 function amFort(a){const v=AMBI.stand(a);return`<div class="amp"><i style="width:${Math.round(AMBI.anteil(a)*100)}%"></i></div><small>${a.done?'Erfüllt':`${Math.min(v,a.z).toLocaleString('de-DE')} von ${a.z.toLocaleString('de-DE')} ${esc(a.u)}`}</small>`;}
 function amZiele(){const A=AMBI.st(),a=A.act&&A.act.e===ep()?A.act:null;let h='';
   if(a){const D=AMBI.DEF[a.k];h+=`<h3>Ambition dieser Zeit</h3><div class="amz"><i style="background-image:url('${amBild(D.img,0)}')"></i><div><b>${esc(D.n)}</b><p>${esc(a.txt)}</p>${amFort(a)}<p class="ti">${a.done?'Titel errungen: ':'Winkt: '}<b>${esc(a.titel)}</b>, ${AMBI.bonus(a.k)}</p></div></div>`;}
@@ -116,7 +119,7 @@ function amSammeln(){const f=S.player,e=ep(),A=AMBI.st(),L=provsOf(f),M=PLAYABLE
     herr:(()=>{try{return dynOf(f).ruler.n;}catch(x){return'';}})(),amb:a?{k:a.k,n:AMBI.DEF[a.k].n,titel:a.titel,done:!!a.done,v:AMBI.stand(a),z:a.z,u:a.u}:null};}
 function amWertHtml(W){const x=W.kap,K=x&&KAP[x.k],a=W.amb,me=S.player,zahl=(n,l,s)=>!n?'':`<li><b>${n}</b><span>${l}${s?`<small>${s}</small>`:''}</span></li>`;
   const rang=W.top.map((t,i)=>[i+1,...t]);if(W.rang>4)rang[3]=[W.rang,me,FACTIONS[me].name,W.p];
-  return`<div class="szbg" style="background-image:url('img/ep_${W.e}.webp')"></div><div class="szv"></div><section class="aml"><p class="ey">Das Zeitalter ${esc(EPOCHS[W.e].gen)} endet</p><h1>${K?`Die Zeit der ${esc(kapPl(x.k))}`:esc(EPOCHS[W.e].name)}</h1><p class="sa">${K?esc(K.s):'Was blieb, erzählen die Enkel.'}</p>
+  return`<div class="szbg" style="background-image:url('${amWertBg(W.e)}')"></div><div class="szv"></div><section class="aml"><p class="ey">Das Zeitalter ${esc(EPOCHS[W.e].gen)} endet</p><h1>${K?`Die Zeit der ${esc(kapPl(x.k))}`:esc(EPOCHS[W.e].name)}</h1><p class="sa">${K?esc(K.s):'Was blieb, erzählen die Enkel.'}</p>
    ${a?`<div class="ama${a.done?' ja':''}"><i>${SIEG(AMBI.DEF[a.k]?AMBI.DEF[a.k].i:'gb')}</i><span><b>${a.done?esc(a.titel):esc(a.n)}</b><small>${a.done?`Ambition „${esc(a.n)}“ erfüllt · ${AMBI.bonus(a.k)}, dauerhaft`:`Nicht vollendet: ${a.v.toLocaleString('de-DE')} von ${a.z.toLocaleString('de-DE')} ${esc(a.u)}`}</small></span></div>`:''}
    <ul class="amn">${zahl(W.werke,W.werke===1?'Werk vollendet':'Werke vollendet')}${zahl(W.siege,W.siege===1?'Sieg im Feld':'Siege im Feld',`Belagerungen ${W.bel}, Abwehren ${W.abw}`)}${zahl(W.staedte,W.staedte===1?'große Stadt':'große Städte',`${W.p0} → ${W.p} Orte`)}${zahl(W.kunst,'Künste erforscht')}${zahl(W.ehen,W.ehen===1?'Hochzeit':'Hochzeiten',`unter ${esc(W.herr)}`)}</ul>
    <button class="szc" data-amweiter>Die neue Zeit beginnt</button></section>

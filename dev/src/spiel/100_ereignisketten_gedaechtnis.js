@@ -116,8 +116,10 @@ const KETTEN={
   '2b':{t:()=>'Der Umzug der Fabriken',i:['hist_industrie','ev_haendler'],s:c=>`Seit deinem Eingreifen rechnen die Fabrikanten von ${keDo(c.pi)} neu. Drei von ihnen haben sich im Ausland Grundstücke zeigen lassen. Die Weber haben zum ersten Mal Schuhe für den Winter gekauft.`,o:[
     ['Eine Prämie fürs Bleiben zahlen',150,[['tax',.1,14]]],['Sie ziehen lassen',0,[['order',1.5,12],['tax',-.05,12]]],['Schulen für Arbeiterkinder bauen',90,[['rp',.1,16],['adel',-5]]]]}}}};
 const keFrei=(id,ab)=>{const t=(S.ke||{})[id];return t==null||ab&&S.turn-t>=ab;};
+// Eigenes Bild für den Anfang jeder Kette; fehlt es für diese Zeit, gelten die Bilder des Glieds
+const KE_BILD={eid:'ke_urkunde',stadt:'ke_vier_alte',rebell:'ke_ketten',gesandt:'ke_vorzimmer',geisel:'ke_geisel',kanal:'ke_kanal',salz:'ke_brunnen',bank:'ke_geldwechsler',buch:'ke_buch',weber:'ke_weber'};
 // Glieder als HIST-Einträge anmelden
-for(const id in KETTEN){const K=KETTEN[id];for(const g in K.g){const D=K.g[g];HIST.push({id:`ke_${id}_${g}`,ke:id,chain:true,imgs:D.i,get img(){return D.i.find(k=>{try{return heroImg(k,1,false);}catch(e){return false;}})||D.i[0];},eb:g==='1'?K.tat?'Folge deiner Tat':'Ereignis':'Folge deiner Entscheidung',title:D.t,text:D.s,
+for(const id in KETTEN){const K=KETTEN[id];for(const g in K.g){const D=K.g[g],I=g==='1'&&KE_BILD[id]?[KE_BILD[id],...D.i]:D.i;HIST.push({id:`ke_${id}_${g}`,ke:id,chain:true,imgs:I,get img(){return I.find(k=>{try{return heroImg(k,1,false);}catch(e){return false;}})||D.i[0];},eb:g==='1'?K.tat?'Folge deiner Tat':'Ereignis':'Folge deiner Entscheidung',title:D.t,text:D.s,
   gilt:c=>{const f=S.player,x=K.x||D.x;return!(K.pi&&(c.pi==null||S.prov[c.pi].owner!==f))&&!(x&&(!c.x||!alive(c.x)))&&!(K.y&&(!c.y||!alive(c.y)))&&!((D.fr||K.fr)&&atWar(f,c.x));},
   opts:D.o.map(([l,p,w,n,t])=>({label:l,cost:p?()=>Math.round(pk2Gold(p)/10)*10:undefined,desc:c=>keTxt(w,c),w,nx:n!=null?[`ke_${id}_${n}`,t]:undefined,fx:(f,c)=>{for(const[k,v,d]of w)KE_FX[k](f,c,v,d,K.n);}}))});}}
 // Höchstens zwei Ketten zugleich, alle vier Runden kann eine neue beginnen; Folgen eigener Taten gehen vor

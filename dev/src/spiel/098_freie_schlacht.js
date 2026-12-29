@@ -185,8 +185,10 @@ function ruhmExtra(einheiten,z,a,feind){
   if(z.batterie){const sd=z.art==='halten'?1:0,f=(sd?z.er:z.du).f;einheiten.push({s:sd,volk:f,...eschVolk(f),kultur:facCul(f),rolle:'art',variante:'kanone',epoche:ep(),mann:40,name:'Belagerungsbatterie',tag:'batterie',minFig:8,x:sd?88:-88,z:sd?48:-48,mult:{atk:1,def:1,mor:10}});}}
 const ruhmStufe=(z,r)=>{if(!r||!r.sieg||r.rueckzug)return{stufe:0,anteil:0};let n=0,g=0;for(const e of r.einheiten)if(e.seite===0){n+=e.np;g+=Math.max(0,e.np-e.rest-e.geflohen);}const a=n?g/n:0;return{stufe:a<=z.gold?3:a<=z.silber?2:1,anteil:a};};
 
+// Eigene Gemälde (29.12.) ersetzen die Ersatzbilder; lädt eines nicht, bleibt das bisherige
+const RUHM_ALT={};for(const z of RUHM){const n=`ruhm_${z.id}_x1`;if(PKOF[n]){RUHM_ALT[n]=z.bild;z.bild=n;}}
 function ruhmEl(){let e=$('#ruhm');if(!e){e=document.createElement('div');e.id='ruhm';e.hidden=true;document.body.appendChild(e);e.addEventListener('click',ruhmKlick);}return e;}
-function ruhmBild(k){if(PKU[k])return PKU[k];const p=PKOF[k]||RUHM_PK[k];if(p){const w=pkLoad(p);Promise.resolve(w).then(()=>{if(PKU[k])document.querySelectorAll(`#ruhm [data-bild="${k}"]`).forEach(x=>x.style.backgroundImage=`url('${PKU[k]}')`);}).catch(()=>{});}return'';}
+function ruhmBild(k){if(PKU[k])return PKU[k];const p=PKOF[k]||RUHM_PK[k];if(p){const zeig=()=>{const u=PKU[k]||RUHM_ALT[k]&&ruhmBild(RUHM_ALT[k]);if(u)document.querySelectorAll(`#ruhm [data-bild="${k}"]`).forEach(x=>x.style.backgroundImage=`url('${u}')`);};Promise.resolve(pkLoad(p)).then(zeig,zeig);}return'';}
 const RUHM_PK={in_akbar_4:'in_n1',in_suleiman_3:'in_n1',in_nobunaga_3:'in_as',in_hannibal_4:'in_a',in_dreibund_1:'in_am',battle_win_n2:'pb_kampf',siege_m1:'pb_kampf',siege_n1:'pb_kampf',hist_cannae_x1:'pb_ev_x',sc_hundert_x1:'pb_sc'};
 const ruhmBg=k=>{const u=ruhmBild(k);return`data-bild="${k}"${u?` style="background-image:url('${u}')"`:''}`;};
 const ruhmSiegel=s=>s?`<span class="ru-rsieg s${s}"><i></i>${RUHM_MED[s]}</span>`:'';
@@ -224,7 +226,7 @@ async function ruhmLos(id){const z=RUHM.find(x=>x.id===id),el=ruhmEl(),U=RUHM_UI
       frei:{szen:z,art:z.art,e:z.ep,land:'heimat',wet:z.wet,nacht:false,fest,ort:0,ger,burg:z.burg||1,bh:0,
         extra:L=>ruhmExtra(L,z,hz[0],hz[1]),
         ende(r){zurueck();$('#start').hidden=false;el.hidden=false;U.laedt=0;if(r){const q=ruhmStufe(z,r);U.erg={...q,rueckzug:!!r.rueckzug};if(q.stufe)ruhmMerken(z.id,q.stufe);}else U.erg=null;ruhmBau();}}});
-    const fb=document.querySelector('#flug .fbild');if(fb&&PKU[z.bild])fb.style.backgroundImage=`linear-gradient(#0006 0,#0000 24%,#0000 45%,#000c 100%),url('${PKU[z.bild]}')`;
+    const fb=document.querySelector('#flug .fbild');const fu=PKU[z.bild]||PKU[RUHM_ALT[z.bild]];if(fb&&fu)fb.style.backgroundImage=`linear-gradient(#0006 0,#0000 24%,#0000 45%,#000c 100%),url('${fu}')`;
     U.laedt=0;
   }catch(x){console.warn('Berühmte Schlacht',x);zurueck();U.laedt=0;el.hidden=false;$('#start').hidden=false;toast('Diese Schlacht ließ sich nicht beginnen.');ruhmBau();}}
 {const st=document.createElement('style');st.textContent=`#ruhm{position:fixed;inset:0;z-index:1200;color:#f3ead6;font:500 17px/1.3 'Alegreya Sans',sans-serif;background:radial-gradient(circle at 50% -10%,#33281a,#0d0a07 65%);overflow:auto;-webkit-overflow-scrolling:touch}#ruhm[hidden]{display:none}
