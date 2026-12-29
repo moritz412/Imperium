@@ -1,0 +1,1 @@
+[{"n": "front", "c": "node -r ./cloud.js front_t.js"}, {"n": "ui", "c": "node -r ./cloud.js schlacht_ui2_t.js"}, {"n": "feld", "c": "SEITEN=3 EP=0,2,4 node -r ./cloud.js balance_mess.js feld 1-6"}, {"n": "ueb", "c": "MUT=40 N=3 node -r ./cloud.js ueberzahl_t.js"}, {"n": "integ", "c": "node -r ./cloud.js eschlacht_integ_t.js"}]

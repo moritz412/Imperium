@@ -197,10 +197,25 @@ function gruppenBefehl(x,z,laufen){   // mehrere gewählte Einheiten: nebeneinan
   if(L.length===1){befehl(L[0].i,x,z,laufen);return;}
   if(imVerband(L)){marschOrdnung(L,x,z,laufen);return;}
   let cx=0,cz=0;for(const u of L){cx+=u.cx;cz+=u.cz;}cx/=L.length;cz/=L.length;
-  let dx=x-cx,dz=z-cz;const l=Math.hypot(dx,dz)||1;dx/=l;dz/=l;const px=-dz,pz=dx;
+  let dx=x-cx,dz=z-cz;const l=Math.hypot(dx,dz)||1;dx/=l;dz/=l;const px=-dz,pz=dx,W=L.reduce((s,u)=>s+frontMass(u),0);let t=-W/2;
   L.sort((p,q)=>((p.cx-cx)*px+(p.cz-cz)*pz)-((q.cx-cx)*px+(q.cz-cz)*pz));
-  L.forEach((u,k)=>{const o=(k-(L.length-1)/2)*16;befehl(u.i,x+px*o,z+pz*o,laufen);});
+  L.forEach((u,k)=>{const w=frontMass(u),o=t+w/2;t+=w;befehl(u.i,x+px*o,z+pz*o,laufen);if(l>20)u.zielF=Math.atan2(dx,dz);});   // Trupp an Trupp (29.12., vorher fest 16 m: Lücken)
 }
+/* ---- Front schließen (30.12., Moritz: „dass sie quasi Seite an Seite stehen … keine offene Flanke“): Fußvolk Schulter an Schulter in einer Linie zum Feind, Reiter außen, Schützen und Geschütze dahinter.
+   Die Truppen werden zugleich eine Gruppe und halten beim Marschieren die Linie. Wer einen Nachbarn dicht an der Seite hat, ist dort nicht aus der Flanke zu fassen (gedeckt() in 015). ---- */
+const frontMass=u=>(u.art||u.ele||u.wagen?u.rx*2:(u.br-1)*u.abx*u.fk+1)+1;
+const frontMoeglich=()=>!WA&&selListe().filter(u=>grFrei(u)&&u.state!=='wartet').length>1;
+function frontSchliessen(){
+  const L=selListe().filter(u=>grFrei(u)&&u.state!=='wartet'&&!u.engaged);if(L.length<2||WA){if(phase==='schlacht')hinweis('Wer kämpft, kann sich nicht einreihen.');return false;}
+  let cx=0,cz=0,ex=0,ez=0,n=0;const hint=u=>u.art||u.fern&&u.mun>0&&!u.reit,V0=L.filter(u=>!hint(u)),K=V0.length?V0:L,B=L.filter(u=>!K.includes(u));
+  for(const u of K){cx+=u.cx;cz+=u.cz;}cx/=K.length;cz/=K.length;
+  const F=U.filter(v=>v.side===1&&!gone(v)&&v.state!=='flieht'&&!v.vers).sort((a,b)=>Math.hypot(a.cx-cx,a.cz-cz)-Math.hypot(b.cx-cx,b.cz-cz)).slice(0,5);for(const v of F){ex+=v.cx;ez+=v.cz;n++;}
+  const f=phase==='aufstellung'||!n?0:Math.atan2(ex/n-cx,ez/n-cz),nx=Math.sin(f),nz=Math.cos(f),px=nz,pz=-nx,quer=u=>u.cx*px+u.cz*pz;
+  const R=K.filter(u=>u.reit||u.ele).sort((a,b)=>quer(a)-quer(b)),M=K.filter(u=>!R.includes(u)).sort((a,b)=>quer(a)-quer(b)),mitte=cx*px+cz*pz,li=R.filter((u,k)=>M.length?quer(u)<mitte:k<R.length/2),V=M.length?li.concat(M,R.filter(u=>!li.includes(u))):R;
+  const reihe=(A,ab)=>{const W=A.reduce((s,u)=>s+frontMass(u),0);let t=-W/2;const lim=FELD_X-6-W/2,mx=Math.max(-Math.max(0,lim),Math.min(Math.max(0,lim),cx-nx*ab)),mz=cz-nz*ab;   // passt die Linie nicht mehr aufs Feld, rückt sie zur Mitte
+    for(const u of A){const w=frontMass(u),o=t+w/2;t+=w;const x=(Math.abs(nz)>.7?mx:cx-nx*ab)+px*o,z=mz+pz*o;if(phase==='aufstellung'){platziere(u,x,z);u.f=f;setzSofort(u);}else{befehl(u.i,x,z,laufAn);u.zielF=u.festF=f;}}};
+  reihe(V,0);if(B.length)reihe(B.sort((a,b)=>quer(a)-quer(b)),Math.max(...V.map(u=>u.rz))+Math.max(...B.map(u=>u.rz))+3);
+  if(!imVerband(L)||new Set(L.map(u=>u.grp)).size>1)gruppeBilden();hinweis('Die Front ist geschlossen: Seite an Seite, keine offene Flanke in der Mitte.');ereignis('horn',cx,cz);return true;}
 
 /* ---- Gruppen (28.12., Moritz: „Ich kann keine Truppen gruppieren“): höchstens vier feste Gruppen (u.grp 0–3) der Spielerseite. Ein Tipp auf das Zeichen I bis IV wählt die Gruppe, ein Tipp auf Karte oder Truppe die einzelne Einheit.
    Marsch in Ordnung: Die Abstände bleiben, alle gehen im Schritt der Langsamsten (Geschütze folgen für sich, Fliehende zählen nicht). Nichts davon handelt ohne Befehl. ---- */

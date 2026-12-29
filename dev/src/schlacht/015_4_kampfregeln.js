@@ -4,9 +4,15 @@
 function flankF(b,a){   // Angriff von Einheit a auf b: Front 1, Seite 1,5, Rücken 2
   const x=a.cx-b.cx,z=a.cz-b.cz,W=b.vonW||(b.vonW={});
   if(x*x+z*z>20||W[a.i]===undefined)W[a.i]=Math.atan2(x,z);   // dicht ineinander verkeilt gilt die Richtung, aus der der Gegner kam; sonst springt „Rücken“ auf „Front“, sobald die Mitten aneinander vorbeirutschen (28.12.)
-  const d=Math.abs(wrap(W[a.i]-b.f));
-  return d<1.05?1:d<2.35?1.5:2;
+  const s=wrap(W[a.i]-b.f),d=Math.abs(s);
+  return d<1.05||d<2.0&&gedeckt(b,s>0?1:-1)?1:d<2.35?1.5:2;
 }
+/* Steht ein eigener Trupp dicht an der Seite (Lücke unter 3 m, gleiche Front), schützt er diese Flanke. Gilt für beide Heere. */
+function gedeckt(b,sg){
+  if(WA)return false;const c=Math.cos(b.f),s=Math.sin(b.f);
+  for(const v of U){if(v===b||v.side!==b.side||gone(v)||v.state==='flieht'||v.reit||v.art||v.sn<8||b.reit)continue;const dx=v.cx-b.cx,dz=v.cz-b.cz,q=(dx*c-dz*s)*sg,t=dx*s+dz*c;
+    if(q>0&&q<b.rx+v.rx+3&&Math.abs(t)<b.rz+v.rz&&Math.abs(wrap(v.f-b.f))<.7)return true;}
+  return false;}
 function hashBauen(){
   for(let i=0;i<NA;i++){const c=sCell[i];if(c>=0){cHead[c]=-1;sCell[i]=-1;}}
   for(let i=0;i<NA;i++){
