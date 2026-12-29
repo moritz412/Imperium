@@ -16,7 +16,7 @@ const K={
  pulver:{q:'gel=plain&klima=gemaessigt&saat=9&tz=2',cam:[2.2,.45,95,4,0],gefecht:NZ,kampf:2},
  forum:{q:'besuch=rom&stand=gross',besuch:1}};
 (async()=>{const b=await chromium.launch();
-for(const id of IDS){const k=K[id],p=await b.newPage({viewport:{width:1194,height:834}});p.setDefaultTimeout(900000);const err=[];p.on('pageerror',e=>err.push(e.message));p.on('console',m=>{const t=m.text();if(/WebGL|GL_|shader|THREE\./i.test(t))err.push(t.slice(0,600));});
+for(const id of IDS){const k=K[id],p=await b.newPage({viewport:{width:1194,height:834}});p.setDefaultTimeout(240000);const err=[];p.on('pageerror',e=>{err.push(e.message);console.log('SEITENFEHLER',id,e.message.slice(0,300));});p.on('console',m=>{const t=m.text();if(/WebGL|GL_|shader|THREE\./i.test(t))err.push(t.slice(0,600));});
   await p.route(/fonts\.g/,r=>r.abort());if(ALT)await p.route(/schlacht_spiel\.html/,r=>r.fulfill({path:path.resolve(__dirname,ALT),contentType:'text/html'}));
   const T=Date.now();
   try{await p.goto(`http://localhost:${PORT}/dev/proto/schlacht_spiel.html?g=hoch&${k.q}${ZU?'&'+ZU:''}`);

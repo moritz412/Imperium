@@ -13,7 +13,6 @@ if(R0)R0.gf=renderer.gammaFactor;
 const BQ=(()=>{try{return new URLSearchParams(location.search);}catch(e){return new URLSearchParams('');}})();
 const BILD_STUFE=(()=>{try{return OPT.grafik||BQ.get('g')||localStorage.getItem('schlachtGrafik')||'';}catch(e){return'';}})();
 const BILD_NEU=!LICHT_ALT&&renderer.capabilities.isWebGL2&&BQ.get('licht')!=='v486'&&OPT.licht!=='v486'&&BILD_STUFE!=='niedrig',bildAn=k=>BILD_NEU&&BQ.get(k)!=='0';
-if(BILD_NEU){sun.shadow.bias=-.0004;sun.shadow.normalBias=.13;}   // Schatten beginnt an den Füßen
 if(bildAn('schleier'))WURZ.classList.add('hell');else WURZ.classList.remove('hell');
 renderer.shadowMap.enabled=false;
 const scene=new THREE.Scene();      // Nebel und Himmel: siehe Abschnitt 2
@@ -26,6 +25,7 @@ const COM0=THREE.ShaderChunk._com0||(THREE.ShaderChunk._com0=THREE.ShaderChunk.c
 const hemi=new THREE.HemisphereLight(0xa9c4f2,0x6a5f3a,.8);scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xffe7c4,2.2);scene.add(sun);scene.add(sun.target);
 sun.shadow.camera.near=10;sun.shadow.camera.far=700;sun.shadow.bias=-.0006;sun.shadow.normalBias=.35;
+if(BILD_NEU){sun.shadow.bias=-.0004;sun.shadow.normalBias=.13;}   // Schatten beginnt an den Füßen
 
 const UPAL={value:[]};   // Farbpalette der Völker (aus KFARB, beim Start gefüllt)
 /* ---- Figuren v2 (Dez. 2026): eigene Figuren aus dev/pc/figur2 (3 Stufen, Farb-/Normal-/Materialtextur, gemeinsame Bewegungen je Kampfart) ---- */
