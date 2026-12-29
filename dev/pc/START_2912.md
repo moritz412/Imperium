@@ -5,6 +5,8 @@ Einreihen heißt: Ordner unter `Desktop\imperium-bilder\_neu` anlegen, **eine** 
 
 | # | Was | Datei (aus `dev\pc`) | Ordner unter `_neu` | Dauer |
 |---|---|---|---|---|
+| **0** | **Zuerst: Gesichter, 78 Bilder (26 Köpfe, je 3)** | `gesichter\items.json` | `48_gesichter` | nicht gemessen |
+| **0b** | **Stoffe, Leder, Metall, Pferdefell, 30 Bilder** | `gesichter\stoffe_items.json` (als `items.json` hineinkopieren) | `49_stoffe` | nicht gemessen |
 | 1 | Ratstexte einsammeln: `python dev\pc\hoerprobe\einsammeln.py` | – | – | nicht gemessen |
 | 2 | Hörprobe, 20 Zeilen | `hoerprobe\tts.json` | `54_hoerprobe` | nicht gemessen |
 | 3 | Bilder Nacht 1, 90 Stück (Fehler, Familie, Antike) | `nacht1\items.json` | `50_bild_nacht1` | 90 nicht gemessen; Job 34 mit 130 Bildern lief über Nacht (`auftraege_29_10.md`) |

@@ -217,7 +217,7 @@ function sterbeDir(j,dx,dz,ua,fm){   // (dx,dz) zeigt vom Gefallenen zum Angreif
       if(!lt&&(BU||wandD(sZ[j],sX[j])>-WA.b-.3||wh<1.6))sWY[j]=Math.max(sWY[j],wh);else sFall[j]=wh;}}   // auf Wehrgang, Rampe und Bresche liegen bleiben, von der Leiter herunterfallen
   sSt[j]=S_STIRBT;sAct[j]=0;sFoe[j]=-1;sZei[j]=Math.max(.75,sZei[j]);fundLegen(j,u);
   let ct,z=Math.random();const wucht=!sRt[j]&&ua&&(ua.reit||ua.ele||ua.charge>0||ua.art);
-  if(wucht&&von_vorn&&z<.75){ct=z<.36?C.sterben_wurf:z<.54?C.sterben_dreh:C.sterben_hinten;const l=Math.hypot(dx,dz)+1e-6,v=ua.reit||ua.ele||ua.art?5.6:2.6;sR[j]=Math.atan2(dx,dz);sVX[j]=-dx/l*v;sVZ[j]=-dz/l*v;}   // weggeschleudert (28.12.: nicht mehr immer dieselbe Wurf-Lage)
+  if(wucht&&von_vorn&&z<.75){ct=z<.36?C.sterben_wurf:z<.54?C.sterben_dreh:C.sterben_hinten;const l=Math.hypot(dx,dz)+1e-6,v=ua.reit||ua.ele||ua.art?5.6:2.6;sR[j]=Math.atan2(dx,dz);sVX[j]=-dx/l*v;sVZ[j]=-dz/l*v;if(ua.reit||ua.ele)wurfBild(j,2.5);}   // weggeschleudert (28.12.: nicht mehr immer dieselbe Wurf-Lage)
   else{if(!sRt[j])sVX[j]=sVZ[j]=0;ct=wucht?(z<.6?C.sterben_dreh:C.sterben_vorn):z<.18?C.sterben_dreh:z<.34?C.sterben_langsam:z<.44?C.sterben_knie:von_vorn?(z<.88?C.sterben_hinten:C.sterben_vorn):C.sterben_vorn;}
   sActT[j]=setClip(j,ct,.9+Math.random()*.25,true);if(!wucht)gfSturz(j,von_vorn);
   if(sRt[j]){   // Pferd stürzt und bleibt liegen, der Reiter wird neben ihm zur Leiche
@@ -281,7 +281,7 @@ function aufprall(i,f){
     const dur=setClip(f,umw?C.stolpern:C.treffer,sJit[f],true);
     if(umw)zaehler.ansturmUmgeworfen++;
     if(sAct[f]===A_SCHLAG)sCool[f]=.3;
-    sAct[f]=A_TREFFER;sActT[f]=Math.max(dur,umw?1.3:.5);sFace[f]=i;sKX[f]=sKZ[f]=0;sVX[f]+=nx*kb;sVZ[f]+=nz*kb;
+    sAct[f]=A_TREFFER;sActT[f]=Math.max(dur,umw?1.3:.5);sFace[f]=i;sKX[f]=sKZ[f]=0;sVX[f]+=nx*kb;sVZ[f]+=nz*kb;if(umw)wurfBild(f,1.5);
   }
   staub(sX[f],sZ[f],4,1.9,.5);if(Math.random()<.5)schwaden(sX[f],sZ[f],3.4,.5);if(w>1)erde(sX[f],H(sX[f],sZ[f])+.2,sZ[f],3,.5);
   {   // Umstehende werden zur Seite gestoßen

@@ -7186,7 +7186,7 @@ function linienTick(u,dt){   // je Kampfschritt: Fühlung, Ringen und Atempause
 /* Der Augenblick des Zusammenpralls, je Gattung anders (nur Darstellung und Klang; Roemer und Piken halten das erste Glied kurz fest) */
 function aufprallLinie(u,F){
   const sx=Math.sin(u.f),sz=Math.cos(u.f),vor=(u.tief-1)/2*u.abz+.8;
-  formBruch(u,F);
+  formBruch(u,F);prallBild(u,F);
   if(u.stoss||!F.knall||schlachtZ-F.knallZ>2){ereignis('aufprall_linie',u.cx+sx*vor,u.cz+sz*vor,Math.random()*.15);
     for(let k=0;k<5;k++){const q=(Math.random()-.5)*u.br*u.abz;staub(u.cx+sx*vor+sz*q,u.cz+sz*vor-sx*q,2,1.2,.4);}}
   const regt=(id,ci,d,tp)=>{if(id<0||sAct[id]!==A_NIX||sSt[id]>S_KAMPF||sRt[id])return;setClip(id,ci,tp||1,true);sGest[id]=d;sDreh[id]=0;};
@@ -7441,7 +7441,7 @@ function sterbeDir(j,dx,dz,ua,fm){   // (dx,dz) zeigt vom Gefallenen zum Angreif
       if(!lt&&(BU||wandD(sZ[j],sX[j])>-WA.b-.3||wh<1.6))sWY[j]=Math.max(sWY[j],wh);else sFall[j]=wh;}}   // auf Wehrgang, Rampe und Bresche liegen bleiben, von der Leiter herunterfallen
   sSt[j]=S_STIRBT;sAct[j]=0;sFoe[j]=-1;sZei[j]=Math.max(.75,sZei[j]);fundLegen(j,u);
   let ct,z=Math.random();const wucht=!sRt[j]&&ua&&(ua.reit||ua.ele||ua.charge>0||ua.art);
-  if(wucht&&von_vorn&&z<.75){ct=z<.36?C.sterben_wurf:z<.54?C.sterben_dreh:C.sterben_hinten;const l=Math.hypot(dx,dz)+1e-6,v=ua.reit||ua.ele||ua.art?5.6:2.6;sR[j]=Math.atan2(dx,dz);sVX[j]=-dx/l*v;sVZ[j]=-dz/l*v;}   // weggeschleudert (28.12.: nicht mehr immer dieselbe Wurf-Lage)
+  if(wucht&&von_vorn&&z<.75){ct=z<.36?C.sterben_wurf:z<.54?C.sterben_dreh:C.sterben_hinten;const l=Math.hypot(dx,dz)+1e-6,v=ua.reit||ua.ele||ua.art?5.6:2.6;sR[j]=Math.atan2(dx,dz);sVX[j]=-dx/l*v;sVZ[j]=-dz/l*v;if(ua.reit||ua.ele)wurfBild(j,2.5);}   // weggeschleudert (28.12.: nicht mehr immer dieselbe Wurf-Lage)
   else{if(!sRt[j])sVX[j]=sVZ[j]=0;ct=wucht?(z<.6?C.sterben_dreh:C.sterben_vorn):z<.18?C.sterben_dreh:z<.34?C.sterben_langsam:z<.44?C.sterben_knie:von_vorn?(z<.88?C.sterben_hinten:C.sterben_vorn):C.sterben_vorn;}
   sActT[j]=setClip(j,ct,.9+Math.random()*.25,true);if(!wucht)gfSturz(j,von_vorn);
   if(sRt[j]){   // Pferd stürzt und bleibt liegen, der Reiter wird neben ihm zur Leiche
@@ -7505,7 +7505,7 @@ function aufprall(i,f){
     const dur=setClip(f,umw?C.stolpern:C.treffer,sJit[f],true);
     if(umw)zaehler.ansturmUmgeworfen++;
     if(sAct[f]===A_SCHLAG)sCool[f]=.3;
-    sAct[f]=A_TREFFER;sActT[f]=Math.max(dur,umw?1.3:.5);sFace[f]=i;sKX[f]=sKZ[f]=0;sVX[f]+=nx*kb;sVZ[f]+=nz*kb;
+    sAct[f]=A_TREFFER;sActT[f]=Math.max(dur,umw?1.3:.5);sFace[f]=i;sKX[f]=sKZ[f]=0;sVX[f]+=nx*kb;sVZ[f]+=nz*kb;if(umw)wurfBild(f,1.5);
   }
   staub(sX[f],sZ[f],4,1.9,.5);if(Math.random()<.5)schwaden(sX[f],sZ[f],3.4,.5);if(w>1)erde(sX[f],H(sX[f],sZ[f])+.2,sZ[f],3,.5);
   {   // Umstehende werden zur Seite gestoßen
@@ -9333,7 +9333,7 @@ function gefuegeBild(){   // je gezeichnetem Bild einmal, vor den Instanzen
   if(!neu)for(const u of U){if(!gfAktiv(u))continue;
     for(let c=0;c<u.br;c++){let vor=-1;for(let r=0;r<u.tief;r++){const i=u.occ[r*u.br+c];if(i<0||sSt[i]!==S_KAMPF||sRt[i])continue;
       if(sPl[i])gfMann(u,i,Math.min(9,sPl[i]-1),c,-1,dt);else gfMann(u,i,sUm[i]?0:r,c,vor,dt);gBild[i]=gfBild;if(!sUm[i]&&!sPl[i])vor=i;}}}
-  if(!neu)gfPlatz(dt);
+  if(!neu)gfPlatz(dt);wurfSchritt(dt);
   if(PF_AN)gfPferde(dt);
   for(let i=0;i<NA;i++){if(sSt[i]===S_WEG||sRt[i]||gBild[i]===gfBild)continue;
     if(neu||sSt[i]>=S_STIRBT){if(neu&&sSt[i]<S_STIRBT){gOX[i]=sOX[i];gOZ[i]=sOZ[i];}gRo[i]=neu?sR[i]:sR[i]+wrap(gRo[i]-sR[i])*Math.max(0,1-dt*3);}
@@ -9383,9 +9383,24 @@ function gfPferde(dt){
   const s=1.4*dt;   // höchstens 1,4 m/s zusätzlich, nie weiter als PF_MAX vom Platz: kein Zittern, kein Springen
   for(const i of pfF){let dx=gOX[i]-_pfA[i],dz=gOZ[i]-_pfB[i],l=Math.hypot(dx,dz);if(l>s){dx*=s/l;dz*=s/l;}let x=_pfA[i]+dx,z=_pfB[i]+dz;l=Math.hypot(x,z);if(l>PF_MAX){x*=PF_MAX/l;z*=PF_MAX/l;}gOX[i]=x;gOZ[i]=z;gRo[i]=sR[i];}
 }
+/* Wucht des Zusammenpralls (29.12., nur Bild): beim Ansturm rennt jeder durch, bis er auf SEINEN Gegner trifft (also zu verschiedenen Zeiten); dann stößt er ihn zurück und das zweite Glied läuft auf.
+   Vorher standen alle im selben Augenblick still. Kein Zufall aus der Spielsaat, keine Regel liest diese Werte; das Zurückfinden in die Reihe übernimmt gfMann */
+const gWS=new Float32Array(gfN).fill(-9),gWX=new Float32Array(gfN),gWZ=new Float32Array(gfN);   // gWS: Beginn des Ansturms (scharf), -9 = nichts
+const wH=(i,k)=>((i*7919+k*104729)%997)/997;
+/* Wurfbahn (nur Bild): wer von Pferd oder Elefant getroffen wird, hebt ab und fällt nach der Schwerkraft zurück; waagerecht trägt ihn der Schwung aus den Kampfregeln. Kein Zufall aus der Spielsaat */
+const gWH=new Float32Array(gfN),gWV=new Float32Array(gfN),gWL=[];
+function wurfBild(j,v){if(!GFAN||sRt[j])return;if(!gWH[j])gWL.push(j);gWV[j]=v*(.7+.6*wH(j,5));gWH[j]=.01;}
+function wurfSchritt(dt){for(let k=gWL.length-1;k>=0;k--){const j=gWL[k];gWV[j]-=9.81*dt;gWH[j]+=gWV[j]*dt;if(gWH[j]<=0||sSt[j]===S_WEG){gWH[j]=0;gWL.splice(k,1);}}}
+function prallBild(u,F){if(!GFAN||!u.stoss||WA||u.reit||F.reit)return;for(const v of[u,F])for(let c=0;c<v.br*2;c++){const i=v.occ[c];if(i>=0&&!sRt[i]){gWS[i]=spielzeit;gWX[i]=gWZ[i]=0;}}}
+function prallMann(u,i,f,V,dx,dz,d){   // Mann i (Einheit u) trifft auf f (Einheit V); dx,dz,d: Weg zum Gegner
+  const nx=dx/d,nz=dz/d,eng=u.def.sar||V.def.sar?.35:1,a=(u.stoss?1:.35)*(.7+.6*wH(i,1)),b=(V.stoss?1:.35)*(.7+.6*wH(f,1)),w=(a-b)*1.9,v=(k)=>k*eng;
+  const setz=(k,x,z)=>{gWX[k]=x;gWZ[k]=z;gWS[k]=-9;},q=(wH(i,2)-.5)*.6;
+  setz(i,(nx+nz*q)*v(w>0?1.1+w:w*1.2),(nz-nx*q)*v(w>0?1.1+w:w*1.2));setz(f,(nx-nz*q)*v(w>0?1+w*1.4:w-.8),(nz+nx*q)*v(w>0?1+w*1.4:w-.8));
+  const s=sSlot[i]+u.br,h=s<PRO?u.occ[s]:-1;if(h>=0&&!sRt[h])setz(h,nx*(1.3+wH(h,1)),nz*(1.3+wH(h,1)));   // der Hintermann läuft auf
+}
 function gfMann(u,i,r,c,vor,dt){
   const K=KIT[sKit[i]],D=u.def,act=sAct[i],f=sFoe[i],o=i*12,nx=Math.sin(u.f),nz=Math.cos(u.f),schlaegt=act===A_SCHLAG,pl=sPl[i],um=sUm[i]!==0||pl>0;
-  let px=sX[i]+gOX[i],pz=sZ[i]+gOZ[i],tx=sX[i],tz=sZ[i],so=sR[i];
+  let px=sX[i]+gOX[i],pz=sZ[i]+gOZ[i],tx=sX[i],tz=sZ[i],so=sR[i],renn=false;
   /* --- Platz im Bild --- */
   if(act===A_TREFFER||act===A_REAKT){tx=px+sVX[i]*dt;tz=pz+sVZ[i]*dt;}
   else if(WA||wankt(u,i)){tx+=sOX[i];tz+=sOZ[i];}
@@ -9393,7 +9408,8 @@ function gfMann(u,i,r,c,vor,dt){
     if(!um){tx+=sOX[i]*.6;tz+=sOZ[i]*.6;}
     if(f>=0&&!sRt[f]&&sRad[f]<=1&&sSt[f]===S_KAMPF){
       const fx=sX[f]+gOX[f]-tx,fz=sZ[f]+gOZ[f]-tz,d=Math.hypot(fx,fz)+1e-6,V=U[sUnit[f]];
-      if(d<4.2&&u.pauseT<=0){const w=gfAbstand(u,V),halb=sFoe[f]===i&&V.linie&&!V.fern?(V.def.sar&&!D.sar?.8:D.sar&&!V.def.sar?.2:.5):1,m=Math.max(-1.3,Math.min(.9,(d-w)*halb));tx+=fx/d*m;tz+=fz/d*m;}
+      if(d<4.2&&u.pauseT<=0){const w=gfAbstand(u,V),halb=sFoe[f]===i&&V.linie&&!V.fern?(V.def.sar&&!D.sar?.8:D.sar&&!V.def.sar?.2:.5):1,scharf=spielzeit-gWS[i]<4,m=Math.max(-1.3,Math.min(scharf?1.7:.9,(d-w)*halb));tx+=fx/d*m;tz+=fz/d*m;
+        if(scharf&&!D.sar&&!V.def.sar){const ex=sX[f]+gOX[f]-px,ez=sZ[f]+gOZ[f]-pz,e=Math.hypot(ex,ez)+1e-6;if(e<w+.12)prallMann(u,i,f,V,ex,ez,e);else renn=true;}}
       so=Math.atan2(sX[f]+gOX[f]-px,sZ[f]+gOZ[f]-pz);
     }else if(!um){   // eben erst nach vorn gerückt: bleibt vorn, bis der Mann der Kampfregeln aufgeschlossen hat
       const v=gOX[i]*nx+gOZ[i]*nz;if(v>0){slotPos(u,sSlot[i],i);const s=(_tx-sX[i])*nx+(_tz-sZ[i])*nz,w=Math.max(0,Math.min(v,s));tx+=nx*w;tz+=nz*w;}}
@@ -9408,11 +9424,12 @@ function gfMann(u,i,r,c,vor,dt){
   let dx=tx-px,dz=tz-pz,d=Math.hypot(dx,dz),v=0;
   if(gGe[i]?d<.06:d>(r===1?.13:.2))gGe[i]^=1;
   if(gGe[i]&&!(schlaegt&&d<.9)||act===A_TREFFER||act===A_REAKT){
-    const s=Math.hypot(sVX[i],sVZ[i]);v=Math.max(.55,Math.min(1.3,d*2.6));if(d>.3)v=1.65;if(d>1.3)v=Math.min(3.2,d*1.7);if(d>2.4)v=d*3;v=Math.max(v,s*1.05);
+    const s=Math.hypot(sVX[i],sVZ[i]);v=Math.max(.55,Math.min(1.3,d*2.6));if(d>.3)v=1.65;if(d>1.3)v=Math.min(3.2,d*1.7);if(d>2.4)v=d*3;if(renn)v=Math.max(v,3.6);v=Math.max(v,s*1.05);
     if(d>1e-4){const sn=Math.sin(gRo[i]),cs=Math.cos(gRo[i]);let a=dx*sn+dz*cs,q=dx*cs-dz*sn;
       if(act===A_NIX&&d<1.3&&s<1.2){if(spielzeit>gAcB[i]||Math.abs(gAch[i]?q:a)<.05){const n=Math.abs(q)>Math.abs(a)?1:0;if(n!==gAch[i])gAcB[i]=spielzeit+.45;gAch[i]=n;}if(gAch[i]){a=0;v=Math.min(v,1.1);}else{q=0;if(a<0)v=Math.min(v,1.3);}}
       const l=Math.hypot(a,q);if(l>1e-4){const w=Math.min(v*dt,l)/l;dx=(a*sn+q*cs)*w;dz=(a*cs-q*sn)*w;}else dx=dz=0;px+=dx;pz+=dz;}else dx=dz=0;
   }else dx=dz=0;
+  if(gWX[i]||gWZ[i]){const w=Math.exp(-5*dt);px+=gWX[i]*dt;pz+=gWZ[i]*dt;gWX[i]*=w;gWZ[i]*=w;if(Math.abs(gWX[i])+Math.abs(gWZ[i])<.08)gWX[i]=gWZ[i]=0;}
   gOX[i]=px-sX[i];gOZ[i]=pz-sZ[i];
   {const w=wrap(so-gRo[i]),m=dt*(gGe[i]?4.2:3.2);gRo[i]+=w>m?m:w<-m?-m:w;}
   /* --- Bewegung --- */
@@ -9697,7 +9714,7 @@ function baueInstanzen(){
         if(!ue.ele){let hieb=0;const sc=sCur[i];if(sc===C.stoss_reiter||sc===C.schlag_reiter){const c=sAn[w+1],t=(spielzeit-sAn[w+2])*sAn[w+3]*30/c;if(t>0&&t<1)hieb=Math.sin(Math.PI*t);}   // der Reiter legt sich in den Hieb
           const a=-Math.max(0,Math.min(1,(v_-2.5)/6))*(sCh[i]===1?.24:.17)+.07*h2*ru-.24*hieb,pn=p+a,hb=.94*gr;px+=sn*hb*(Math.sin(pn)-Math.sin(p));pz+=cs*hb*(Math.sin(pn)-Math.sin(p));py-=hb*(Math.cos(pn)-Math.cos(p));p=pn;}}   // im schnellen Lauf vorgelehnt, Drehpunkt ist die Hüfte
       SPREIZT=ue.ele&&sSt[i]<S_STIRBT?2:0;instSchreiben(K,l,rr,sGen[i]?gr*1.1:gr,px,py,pz,sAn,i*12,sSt[i]>=S_STIRBT?0:p);if(K.sch&&schat&&(schat>1||la===0))instSchreiben(K,-1,rr,sGen[i]?gr*1.1:gr,px,py,pz,sAn,i*12,sSt[i]>=S_STIRBT?0:p);SPREIZT=0;
-    }else if(BLI_M||BLI_W){let px=sX[i]+gOX[i],pz=sZ[i]+gOZ[i],p=sSt[i]<S_STIRBT?sNg[i]*(GFAN&&gMo[i]?.4:1):0,py=gy,ro=gRo[i];{const ue=U[sUnit[i]];if(sSt[i]===S_FORM&&!ue.fa&&!ue.art&&ue.feindD>40){const ru=Math.max(0,1-(Math.abs(sVX[i])+Math.abs(sVZ[i]))*2.5)*Math.min(1,(ue.feindD-40)/25);ro+=(hash2(i,37)-.5)*.75*ru*ru;}} /* in Ruhe schaut nicht jeder stur geradeaus */if(sSt[i]>=S_STIRBT)ro+=(hash2(i,53)-.5)*.85*Math.max(0,Math.min(1,(spielzeit-sAn[i*12+2])*1.4));   // 28.12.: Gefallene liegen nicht alle in dieselbe Richtung
+    }else if(BLI_M||BLI_W){let px=sX[i]+gOX[i],pz=sZ[i]+gOZ[i],p=sSt[i]<S_STIRBT?sNg[i]*(GFAN&&gMo[i]?.4:1):0,py=GFAN?gy+gWH[i]:gy,ro=gRo[i];{const ue=U[sUnit[i]];if(sSt[i]===S_FORM&&!ue.fa&&!ue.art&&ue.feindD>40){const ru=Math.max(0,1-(Math.abs(sVX[i])+Math.abs(sVZ[i]))*2.5)*Math.min(1,(ue.feindD-40)/25);ro+=(hash2(i,37)-.5)*.75*ru*ru;}} /* in Ruhe schaut nicht jeder stur geradeaus */if(sSt[i]>=S_STIRBT)ro+=(hash2(i,53)-.5)*.85*Math.max(0,Math.min(1,(spielzeit-sAn[i*12+2])*1.4));   // 28.12.: Gefallene liegen nicht alle in dieselbe Richtung
       if(WA&&sSt[i]>=S_STIRBT&&(sFall[i]||sWY[i]>WA.h*.8)){const t=Math.min(1,(spielzeit-sAn[i*12+2])*1.7);if(sFall[i])py+=sFall[i]*(1-t*t);if(!BU){   // 28.12., nur Bild: wer von der Leiter fällt, landet vor der Mauer (nicht in ihr); wer auf dem Wehrgang stirbt, liegt längs darauf statt über die Kante
         const d=wandD(pz,px),s_=RI?_wgs:px,zd=sFall[i]?(d>-WA.b-1.2&&d<WA.b?-WA.b-1.2-((i*7)%5)*.22:d):Math.abs(d)<WA.b+.6?Math.max(-WA.b+.55,Math.min(WA.b-.55,d)):d,k=Math.min(1,t*1.6);
         if(!sFall[i]&&Math.abs(d)<WA.b+.6){const a=(RI?qf(wandAbschnitt(px,pz)):0)+PI/2+(i&1)*PI,dw=Math.atan2(Math.sin(a-ro),Math.cos(a-ro));ro+=dw*k;}
@@ -24260,6 +24277,7 @@ const RUL_TRAITS={
 // v489 (29.12.): Neues Licht und neue Farben in Schlacht und Stadt: warme Sonne, kuehle Schatten, Tiefe, Wiese und Aecker mit Struktur
 // v490 (29.12.): Neue Gesichter aus Fotovorlagen fuer alle Voelker, Mimik im Kampf, Bewegung nach Aufnahmen echter Menschen, lebendigere Pferde, nur Sichtbares wird gezeichnet
 // v491 (29.12.): Nachbesserung Koepfe und Licht: Haar ohne Zebrastreifen, deutlich weniger Streifenflecken am Boden (genauere Tiefe im Zwischenbild), Umgebungsverschattung ruhiger
+// v492 (29.12.): Aufprall mit Wucht: jeder trifft zu seiner Zeit auf seinen Gegner und stoesst ihn zurueck, das zweite Glied laeuft auf; von Pferden Getroffene heben ab und fallen (nur Bild, Regeln unveraendert)
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},

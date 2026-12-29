@@ -39,7 +39,7 @@ function gefuegeBild(){   // je gezeichnetem Bild einmal, vor den Instanzen
   if(!neu)for(const u of U){if(!gfAktiv(u))continue;
     for(let c=0;c<u.br;c++){let vor=-1;for(let r=0;r<u.tief;r++){const i=u.occ[r*u.br+c];if(i<0||sSt[i]!==S_KAMPF||sRt[i])continue;
       if(sPl[i])gfMann(u,i,Math.min(9,sPl[i]-1),c,-1,dt);else gfMann(u,i,sUm[i]?0:r,c,vor,dt);gBild[i]=gfBild;if(!sUm[i]&&!sPl[i])vor=i;}}}
-  if(!neu)gfPlatz(dt);
+  if(!neu)gfPlatz(dt);wurfSchritt(dt);
   if(PF_AN)gfPferde(dt);
   for(let i=0;i<NA;i++){if(sSt[i]===S_WEG||sRt[i]||gBild[i]===gfBild)continue;
     if(neu||sSt[i]>=S_STIRBT){if(neu&&sSt[i]<S_STIRBT){gOX[i]=sOX[i];gOZ[i]=sOZ[i];}gRo[i]=neu?sR[i]:sR[i]+wrap(gRo[i]-sR[i])*Math.max(0,1-dt*3);}
@@ -89,9 +89,24 @@ function gfPferde(dt){
   const s=1.4*dt;   // höchstens 1,4 m/s zusätzlich, nie weiter als PF_MAX vom Platz: kein Zittern, kein Springen
   for(const i of pfF){let dx=gOX[i]-_pfA[i],dz=gOZ[i]-_pfB[i],l=Math.hypot(dx,dz);if(l>s){dx*=s/l;dz*=s/l;}let x=_pfA[i]+dx,z=_pfB[i]+dz;l=Math.hypot(x,z);if(l>PF_MAX){x*=PF_MAX/l;z*=PF_MAX/l;}gOX[i]=x;gOZ[i]=z;gRo[i]=sR[i];}
 }
+/* Wucht des Zusammenpralls (29.12., nur Bild): beim Ansturm rennt jeder durch, bis er auf SEINEN Gegner trifft (also zu verschiedenen Zeiten); dann stößt er ihn zurück und das zweite Glied läuft auf.
+   Vorher standen alle im selben Augenblick still. Kein Zufall aus der Spielsaat, keine Regel liest diese Werte; das Zurückfinden in die Reihe übernimmt gfMann */
+const gWS=new Float32Array(gfN).fill(-9),gWX=new Float32Array(gfN),gWZ=new Float32Array(gfN);   // gWS: Beginn des Ansturms (scharf), -9 = nichts
+const wH=(i,k)=>((i*7919+k*104729)%997)/997;
+/* Wurfbahn (nur Bild): wer von Pferd oder Elefant getroffen wird, hebt ab und fällt nach der Schwerkraft zurück; waagerecht trägt ihn der Schwung aus den Kampfregeln. Kein Zufall aus der Spielsaat */
+const gWH=new Float32Array(gfN),gWV=new Float32Array(gfN),gWL=[];
+function wurfBild(j,v){if(!GFAN||sRt[j])return;if(!gWH[j])gWL.push(j);gWV[j]=v*(.7+.6*wH(j,5));gWH[j]=.01;}
+function wurfSchritt(dt){for(let k=gWL.length-1;k>=0;k--){const j=gWL[k];gWV[j]-=9.81*dt;gWH[j]+=gWV[j]*dt;if(gWH[j]<=0||sSt[j]===S_WEG){gWH[j]=0;gWL.splice(k,1);}}}
+function prallBild(u,F){if(!GFAN||!u.stoss||WA||u.reit||F.reit)return;for(const v of[u,F])for(let c=0;c<v.br*2;c++){const i=v.occ[c];if(i>=0&&!sRt[i]){gWS[i]=spielzeit;gWX[i]=gWZ[i]=0;}}}
+function prallMann(u,i,f,V,dx,dz,d){   // Mann i (Einheit u) trifft auf f (Einheit V); dx,dz,d: Weg zum Gegner
+  const nx=dx/d,nz=dz/d,eng=u.def.sar||V.def.sar?.35:1,a=(u.stoss?1:.35)*(.7+.6*wH(i,1)),b=(V.stoss?1:.35)*(.7+.6*wH(f,1)),w=(a-b)*1.9,v=(k)=>k*eng;
+  const setz=(k,x,z)=>{gWX[k]=x;gWZ[k]=z;gWS[k]=-9;},q=(wH(i,2)-.5)*.6;
+  setz(i,(nx+nz*q)*v(w>0?1.1+w:w*1.2),(nz-nx*q)*v(w>0?1.1+w:w*1.2));setz(f,(nx-nz*q)*v(w>0?1+w*1.4:w-.8),(nz+nx*q)*v(w>0?1+w*1.4:w-.8));
+  const s=sSlot[i]+u.br,h=s<PRO?u.occ[s]:-1;if(h>=0&&!sRt[h])setz(h,nx*(1.3+wH(h,1)),nz*(1.3+wH(h,1)));   // der Hintermann läuft auf
+}
 function gfMann(u,i,r,c,vor,dt){
   const K=KIT[sKit[i]],D=u.def,act=sAct[i],f=sFoe[i],o=i*12,nx=Math.sin(u.f),nz=Math.cos(u.f),schlaegt=act===A_SCHLAG,pl=sPl[i],um=sUm[i]!==0||pl>0;
-  let px=sX[i]+gOX[i],pz=sZ[i]+gOZ[i],tx=sX[i],tz=sZ[i],so=sR[i];
+  let px=sX[i]+gOX[i],pz=sZ[i]+gOZ[i],tx=sX[i],tz=sZ[i],so=sR[i],renn=false;
   /* --- Platz im Bild --- */
   if(act===A_TREFFER||act===A_REAKT){tx=px+sVX[i]*dt;tz=pz+sVZ[i]*dt;}
   else if(WA||wankt(u,i)){tx+=sOX[i];tz+=sOZ[i];}
@@ -99,7 +114,8 @@ function gfMann(u,i,r,c,vor,dt){
     if(!um){tx+=sOX[i]*.6;tz+=sOZ[i]*.6;}
     if(f>=0&&!sRt[f]&&sRad[f]<=1&&sSt[f]===S_KAMPF){
       const fx=sX[f]+gOX[f]-tx,fz=sZ[f]+gOZ[f]-tz,d=Math.hypot(fx,fz)+1e-6,V=U[sUnit[f]];
-      if(d<4.2&&u.pauseT<=0){const w=gfAbstand(u,V),halb=sFoe[f]===i&&V.linie&&!V.fern?(V.def.sar&&!D.sar?.8:D.sar&&!V.def.sar?.2:.5):1,m=Math.max(-1.3,Math.min(.9,(d-w)*halb));tx+=fx/d*m;tz+=fz/d*m;}
+      if(d<4.2&&u.pauseT<=0){const w=gfAbstand(u,V),halb=sFoe[f]===i&&V.linie&&!V.fern?(V.def.sar&&!D.sar?.8:D.sar&&!V.def.sar?.2:.5):1,scharf=spielzeit-gWS[i]<4,m=Math.max(-1.3,Math.min(scharf?1.7:.9,(d-w)*halb));tx+=fx/d*m;tz+=fz/d*m;
+        if(scharf&&!D.sar&&!V.def.sar){const ex=sX[f]+gOX[f]-px,ez=sZ[f]+gOZ[f]-pz,e=Math.hypot(ex,ez)+1e-6;if(e<w+.12)prallMann(u,i,f,V,ex,ez,e);else renn=true;}}
       so=Math.atan2(sX[f]+gOX[f]-px,sZ[f]+gOZ[f]-pz);
     }else if(!um){   // eben erst nach vorn gerückt: bleibt vorn, bis der Mann der Kampfregeln aufgeschlossen hat
       const v=gOX[i]*nx+gOZ[i]*nz;if(v>0){slotPos(u,sSlot[i],i);const s=(_tx-sX[i])*nx+(_tz-sZ[i])*nz,w=Math.max(0,Math.min(v,s));tx+=nx*w;tz+=nz*w;}}
@@ -114,11 +130,12 @@ function gfMann(u,i,r,c,vor,dt){
   let dx=tx-px,dz=tz-pz,d=Math.hypot(dx,dz),v=0;
   if(gGe[i]?d<.06:d>(r===1?.13:.2))gGe[i]^=1;
   if(gGe[i]&&!(schlaegt&&d<.9)||act===A_TREFFER||act===A_REAKT){
-    const s=Math.hypot(sVX[i],sVZ[i]);v=Math.max(.55,Math.min(1.3,d*2.6));if(d>.3)v=1.65;if(d>1.3)v=Math.min(3.2,d*1.7);if(d>2.4)v=d*3;v=Math.max(v,s*1.05);
+    const s=Math.hypot(sVX[i],sVZ[i]);v=Math.max(.55,Math.min(1.3,d*2.6));if(d>.3)v=1.65;if(d>1.3)v=Math.min(3.2,d*1.7);if(d>2.4)v=d*3;if(renn)v=Math.max(v,3.6);v=Math.max(v,s*1.05);
     if(d>1e-4){const sn=Math.sin(gRo[i]),cs=Math.cos(gRo[i]);let a=dx*sn+dz*cs,q=dx*cs-dz*sn;
       if(act===A_NIX&&d<1.3&&s<1.2){if(spielzeit>gAcB[i]||Math.abs(gAch[i]?q:a)<.05){const n=Math.abs(q)>Math.abs(a)?1:0;if(n!==gAch[i])gAcB[i]=spielzeit+.45;gAch[i]=n;}if(gAch[i]){a=0;v=Math.min(v,1.1);}else{q=0;if(a<0)v=Math.min(v,1.3);}}
       const l=Math.hypot(a,q);if(l>1e-4){const w=Math.min(v*dt,l)/l;dx=(a*sn+q*cs)*w;dz=(a*cs-q*sn)*w;}else dx=dz=0;px+=dx;pz+=dz;}else dx=dz=0;
   }else dx=dz=0;
+  if(gWX[i]||gWZ[i]){const w=Math.exp(-5*dt);px+=gWX[i]*dt;pz+=gWZ[i]*dt;gWX[i]*=w;gWZ[i]*=w;if(Math.abs(gWX[i])+Math.abs(gWZ[i])<.08)gWX[i]=gWZ[i]=0;}
   gOX[i]=px-sX[i];gOZ[i]=pz-sZ[i];
   {const w=wrap(so-gRo[i]),m=dt*(gGe[i]?4.2:3.2);gRo[i]+=w>m?m:w<-m?-m:w;}
   /* --- Bewegung --- */
