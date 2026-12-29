@@ -1,0 +1,14 @@
+KONSOLE Failed to load resource: net::ERR_FAILED
+Bild regen_start {"aufrufe":185,"dreiecke":1944363,"geometrien":144,"texturen":53,"MB":200.8,"n":55}
+Bild regen_tempel {"aufrufe":177,"dreiecke":1863610,"geometrien":165,"texturen":53,"MB":200.8,"n":55}
+Bild regen_forum {"aufrufe":182,"dreiecke":1763923,"geometrien":165,"texturen":53,"MB":200.8,"n":55}
+KONSOLE Failed to load resource: net::ERR_FAILED
+Bild schnee_start {"aufrufe":182,"dreiecke":1943357,"geometrien":142,"texturen":49,"MB":186.6,"n":51}
+Bild schnee_tempel {"aufrufe":177,"dreiecke":1828349,"geometrien":162,"texturen":52,"MB":198.6,"n":54}
+Bild schnee_forum {"aufrufe":181,"dreiecke":1747280,"geometrien":163,"texturen":52,"MB":198.6,"n":54}
+KONSOLE Failed to load resource: net::ERR_FAILED
+Bild klar_start {"aufrufe":184,"dreiecke":1944363,"geometrien":143,"texturen":54,"MB":204.8,"n":56}
+Bild klar_tempel {"aufrufe":176,"dreiecke":1863610,"geometrien":164,"texturen":54,"MB":204.8,"n":56}
+Bild klar_forum {"aufrufe":181,"dreiecke":1763923,"geometrien":164,"texturen":54,"MB":204.8,"n":56}
+Fehler 0
+ENDE 0 nach 579 s
