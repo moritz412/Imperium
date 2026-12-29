@@ -26,8 +26,13 @@ const bild=(p,dat,url)=>fs.writeFileSync(dat,Buffer.from(url.split(',')[1],'base
         console.log(name,JSON.stringify(await p.evaluate(()=>FILM.info())));
       }catch(e){console.log('ABBRUCH',name,e.message.slice(0,600));}if(p)await p.close();}
   }else if(modus==='summe'){   // Wiederholbarkeit: Prüfsummen nach dem Vorlauf und nach <ab> gerechneten Bildern
-    const p=await seite(b,was,640);for(const d of await p.evaluate(()=>FILM.DIAG))console.log('DIAG',JSON.stringify(d));console.log('SUMME 0',JSON.stringify(await p.evaluate(()=>FILM.summe())));
+    const p=await seite(b,was,640);console.log('SUMME 0',JSON.stringify(await p.evaluate(()=>FILM.summe())));
     const N=+rest[0]||24;for(let i=0;i<N;i++){const m=i===N-1&&rest[1]==='malen'||rest[1]==='alle';await p.evaluate(([i,m])=>{FILM.bild(0,i/24,6,1/24,m);},[i,m]);if((i+1)%6===0)console.log('SUMME',i+1,JSON.stringify(await p.evaluate(()=>FILM.summe())));}
+  }else if(modus==='reihe'){   // Vorschau einer Bewegung: einzelne Bildnummern, dazwischen nur gerechnet. reihe <name[:k],…> <b,b,…> [breite] [proben]
+    const F=rest[0].split(',').map(Number),w=+rest[1]||960,n=+rest[2]||4;
+    for(const s of was.split(',')){const[name,k]=s.split(':');let p;try{p=await seite(b,name,w);
+      for(let i=0;i<=F[F.length-1];i++){const m=F.includes(i),t=Date.now();const u=await p.evaluate(([k,i,n,m])=>{FILM.bild(k,i/24,n,1/24,m);return m?FILM.jpg():null;},[+k||0,i,m?n:1,m]);if(u){bild(p,`/tmp/bild_r_${name}_${String(i).padStart(4,'0')}.jpg`,u);console.log(name,'Bild',i,sek(t));}}
+      console.log(name,JSON.stringify(await p.evaluate(()=>FILM.info())));}catch(e){console.log('ABBRUCH',name,e.message.slice(0,600));}if(p)await p.close();}
   }else{
     const[name,k]=was.split(':'),ab=+rest[0],bis=+rest[1],w=+rest[2]||1920,n=+rest[3]||8,p=await seite(b,name,w);
     const t0=Date.now();

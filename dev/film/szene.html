@@ -7,7 +7,7 @@
 <script>
 (async()=>{
   const q=new URLSearchParams(location.search),name=q.get('sz'),S=window.SZENEN[name];if(!S)throw new Error('unbekannte Einstellung '+name);
-  await FILMKERN(['optik.js','props.js','regie.js']);
+  await FILMKERN(['optik.js','props.js','stoss.js','regie.js']);
   if(!window.schlachtKern)throw new Error('Kern nicht geladen');
   schlachtKern(window.ORT.opt(S));
   await window.FILM.laden(S,+q.get('w')||1920,+q.get('h')||804);

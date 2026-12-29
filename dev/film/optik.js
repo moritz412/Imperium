@@ -34,8 +34,8 @@ void main(){
   gl_FragColor=vec4(c*gew,gew);}`,true);
   const mHell=mk({t:{value:null},p:{value:new THREE.Vector2()},ab:{value:0}},`uniform sampler2D t;uniform vec2 p;uniform float ab;void main(){vec3 c=vec3(0.);for(int i=0;i<4;i++){vec2 o=vec2(i<2?-1.:1.,(i==0||i==2)?-1.:1.);c+=texture2D(t,vU+o*p).rgb;}c*=.25;float l=max(c.r,max(c.g,c.b));gl_FragColor=vec4(ab>0.?c*max(0.,l-ab)/max(l,1e-4):c,1.);}`);
   const mWeich=mk({t:{value:null},d:{value:new THREE.Vector2()}},`uniform sampler2D t;uniform vec2 d;void main(){vec3 c=texture2D(t,vU).rgb*.227;c+=(texture2D(t,vU+d*1.385).rgb+texture2D(t,vU-d*1.385).rgb)*.316;c+=(texture2D(t,vU+d*3.231).rgb+texture2D(t,vU-d*3.231).rgb)*.0703;gl_FragColor=vec4(c,1.);}`);
-  const mEnd=mk({t:{value:null},b1:{value:null},b2:{value:null},b3:{value:null},bel:{value:1},glanz:{value:.5},tief:{value:new THREE.Vector3(1,1,1)},hoch:{value:new THREE.Vector3(1,1,1)},sat:{value:1},kon:{value:.3},hebe:{value:0},zeit:{value:0},px:{value:new THREE.Vector2()},blende:{value:1}},
-    `uniform sampler2D t,b1,b2,b3;uniform float bel,glanz,sat,kon,hebe,zeit,blende;uniform vec3 tief,hoch;uniform vec2 px;
+  const mEnd=mk({t:{value:null},b1:{value:null},b2:{value:null},b3:{value:null},bel:{value:1},glanz:{value:.5},tief:{value:new THREE.Vector3(1,1,1)},hoch:{value:new THREE.Vector3(1,1,1)},sat:{value:1},kon:{value:.3},hebe:{value:0},zeit:{value:0},korn:{value:1},px:{value:new THREE.Vector2()},blende:{value:1}},
+    `uniform sampler2D t,b1,b2,b3;uniform float bel,glanz,sat,kon,hebe,zeit,blende,korn;uniform vec3 tief,hoch;uniform vec2 px;
 float sch(float x){return x<.62?x:.62+.38*(1.-exp(-(x-.62)/.44));}
 void main(){
   vec2 v=vU-.5;
@@ -52,7 +52,7 @@ void main(){
   c=hebe+c*(1.-hebe);
   c*=1.-smoothstep(.18,.95,length(v*vec2(1.,.72))*1.55)*.42;
   float n=fract(sin(dot(gl_FragCoord.xy+fract(zeit*7.31)*97.,vec2(12.9898,78.233)))*43758.5453)-.5,m=fract(sin(dot(gl_FragCoord.xy*.73+fract(zeit*3.17)*53.,vec2(39.346,11.135)))*24634.6345)-.5;
-  c+=(n+m)*.022*(1.-l*.65);
+  c+=(n+m)*.022*(1.-l*.65)*korn;
   gl_FragColor=vec4(c*blende,1.);}`);
   function bauen(w,h){
     if(!Q){const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute([-1,-1,0,3,-1,0,-1,3,0],3));geo.setAttribute('uv',new THREE.Float32BufferAttribute([0,0,2,0,0,2],2));
@@ -80,7 +80,7 @@ void main(){
         for(const s of[1,2]){mWeich.uniforms.t.value=A.texture;mWeich.uniforms.d.value.set(s/A.width,0);pass(mWeich,B);mWeich.uniforms.t.value=B.texture;mWeich.uniforms.d.value.set(0,s/A.height);pass(mWeich,A);}
         q=A;w=A.width;h=A.height;}
       const E=mEnd.uniforms;E.t.value=rtA.texture;E.b1.value=rtB1[0].texture;E.b2.value=rtB1[2].texture;E.b3.value=rtB1[4].texture;
-      E.bel.value=o.bel;E.glanz.value=o.glanz;E.tief.value.fromArray(o.tief);E.hoch.value.fromArray(o.hoch);E.sat.value=o.sat;E.kon.value=o.kon;E.hebe.value=o.hebe||0;E.zeit.value=o.zeit;E.blende.value=o.blende==null?1:o.blende;
+      E.bel.value=o.bel;E.glanz.value=o.glanz;E.tief.value.fromArray(o.tief);E.hoch.value.fromArray(o.hoch);E.sat.value=o.sat;E.kon.value=o.kon;E.hebe.value=o.hebe||0;E.zeit.value=o.zeit;E.korn.value=o.korn==null?1:o.korn;E.blende.value=o.blende==null?1:o.blende;
       pass(mEnd,null);renderer.setRenderTarget(null);
     }
   };
