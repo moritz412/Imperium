@@ -41,7 +41,7 @@ ok('Tipp bricht sofort ab',!z1.r);ok('Kamera genau zurück',z1.k.every((v,i)=>Ma
 ok('Der Tipp ist kein Befehl und ändert die Auswahl nicht',JSON.stringify([z0.s,z0.o])===JSON.stringify([z1.s,z1.o]),[z0.s,z1.s]);
 await p2.waitForTimeout(400);ok('Danach ist die Oberfläche wieder bedienbar',await p2.evaluate(()=>{const e=document.elementFromPoint(300,560);return!!e&&!e.closest('#regie');}));
 /* Sperren */
-const sperre=async(vorher)=>p2.evaluate(v=>{const S=SCHLACHT;S.regieAus();S._kinoFrei();eval(v);const n=S.kino.nein.length;S._heer(S.units.find(u=>!u.side&&!u.art&&u.strength>0).i);S.rechne(.8,1/20);const k=S.kino;S.tempo(1);return{r:!!S.regie,g:k.nein.slice(n).map(x=>x.grund)};},vorher);
+const sperre=async(vorher)=>p2.evaluate(v=>{const S=SCHLACHT;S.regieAus();S._kinoFrei();eval(v);const n=S.kino.nein.length;S._heer(S.units.find(u=>!u.side&&!u.art&&u.strength>0).i);S.rechne(3,1/20);const k=S.kino;S.tempo(1);return{r:!!S.regie,g:k.nein.slice(n).map(x=>x.grund)};},vorher);
 r=await sperre('S.tempo(4)');ok('Bei hohem Tempo kein Moment',!r.r&&r.g[0]==='schnell',r);
 await p2.mouse.move(600,400);await p2.mouse.down();r=await p2.evaluate(()=>{const S=SCHLACHT,n=S.kino.nein.length;S._heer(S.units.find(u=>!u.side&&!u.art&&u.strength>0).i);S.rechne(.8,1/20);return{r:!!S.regie,g:S.kino.nein.slice(n).map(x=>x.grund)};});await p2.mouse.up();
 ok('Während der Finger liegt kein Moment',!r.r&&r.g[0]==='eingabe',r);
