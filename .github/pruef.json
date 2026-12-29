@@ -1,0 +1,1 @@
+[{"n": "krise", "c": "timeout 900 node -r ./cloud.js krise_t.js"}]
