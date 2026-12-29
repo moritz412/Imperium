@@ -11,7 +11,7 @@ const STOSS=(()=>{
   function clip(a,ci,sp,neu){if(a.ci===ci&&!neu){return;}a.ci=ci;a.dauer=setClip(a.id,ci,sp||sJit[a.id],true);a.seit=T;}
   function gang(a,ci,v){const c=KIT[sKit[a.id]].cl[ci],sp=Math.max(.4,v/(c.speed||1.4));a.ci=ci;setClip(a.id,ci,sp,a.neu);a.neu=false;}
   function pferd(a,p,sp,neu){if(a.pc===p&&!neu)return;a.pc=p;setClipP(a.id,p,sp||1,true);}
-  function setze(a){const i=a.id,f=a.f||cfg,[x,z]=welt(a.l,a.n,f);sX[i]=x;sZ[i]=z;sR[i]=Math.atan2(f.N[0]*a.blick,f.N[1]*a.blick)+a.dreh;sVX[i]=f.N[0]*a.vn+f.L[0]*a.vl;sVZ[i]=f.N[1]*a.vn+f.L[1]*a.vl;sWY[i]=0;sNg[i]=a.neig;sZei[i]=a.schmutz;}
+  function setze(a){const i=a.id,f=a.f||cfg,[x,z]=welt(a.l,a.n,f);sX[i]=x;sZ[i]=z;sR[i]=Math.atan2(f.N[0]*a.blick,f.N[1]*a.blick)+a.dreh;sVX[i]=f.N[0]*a.vn+f.L[0]*a.vl;sVZ[i]=f.N[1]*a.vn+f.L[1]*a.vl;sWY[i]=a.y||0;sNg[i]=a.neig;sZei[i]=a.schmutz;}
   /* Figuren aus den Einheiten ziehen: seite, zu Pferd oder zu Fuss */
   function vorrat(seite,ritt){const L=[];for(const u of U){if(u.side!==seite)continue;for(let s=0;s<PRO;s++){const id=u.occ[s];if(id>=0&&sSt[id]!==S_WEG&&!!sRt[id]===!!ritt&&!(u.genId===id))L.push(id);}}
     for(let i=L.length-1;i>0;i--){const j=Z()*(i+1)|0;[L[i],L[j]]=[L[j],L[i]];}return L;}
@@ -19,18 +19,20 @@ const STOSS=(()=>{
   function rest(){const da=new Set(A.map(a=>a.id));for(const u of U){if(u.flag){u.flag.visible=false;u.flag.userData.weg=1;}u.feindD=0;u.engaged=false;u.hasDest=false;for(let s=0;s<PRO;s++){const id=u.occ[s];if(id>=0&&!da.has(id))sSt[id]=S_WEG;}}
     for(const u of U){let x=0,z=0,k=0;for(let s=0;s<PRO;s++){const id=u.occ[s];if(id>=0&&sSt[id]!==S_WEG){x+=sX[id];z+=sZ[id];k++;}}if(k){u.cx=u.mx=u.destX=x/k;u.cz=u.mz=u.destZ=z/k;}}}
   function stirb(a,von,weit){   // fällt: von = Richtung des Stosses (+1 nach +N), weit = Wurfweite
-    if(a.st==='tot')return;a.st='tot';a.t0=T;sSt[a.id]=S_STIRBT;a.vn=von*weit*3.2;a.vl=rnd(-.8,.8);a.neig=0;
+    if(a.st==='tot')return;a.st='tot';a.vy=weit>.55?1.2+weit*1.6*Z():0;a.y=0;a.t0=T;sSt[a.id]=S_STIRBT;a.vn=von*weit*3.2;a.vl=rnd(-.8,.8);a.neig=0;
     const vorn=von*a.blick<0;clip(a,vorn?(weit>.6?wahl(C.sterben_wurf,C.sterben_hinten,C.sterben_dreh):wahl(C.sterben_hinten,C.sterben_knie,C.sterben_dreh)):C.sterben_vorn,rnd(.9,1.15),true);
     staubStoss(a.l,a.n,.5,a.f);}
   function staubStoss(l,n,k,f){const[x,z]=welt(l,n,f),y=H(x,z);for(let j=0;j<3;j++)tlWolke(x+rnd(-.5,.5),y+rnd(.1,.5),z+rnd(-.5,.5),rnd(-1,1),rnd(.5,1.7),rnd(-1,1),rnd(1.6,3.2),rnd(.7,1.5)*k*cfg.staub,rnd(.22,.4),0);
-    erde(x,y+.1,z,6,.8*k,0,0);}
+    erde(x,y+.05,z,2,.4*k,0,0);}
+  const flug=(a,h)=>{if(a.vy||a.y>0){a.vy-=9.81*h;a.y+=a.vy*h;if(a.y<=0){a.y=0;a.vy=0;}}};
   /* ---- Fusstruppen gegen Fusstruppen: beide stürmen ---- */
   function fuss(a,h){
     const s=a.blick,tt=T-a.t0;
     if(a.st==='lauf'){
       const halt=-s*(a.halt),d=(halt-a.n)*s,v=a.v;
       if(d<=v*h){a.n=halt;a.vn=0;a.t0=T;
-        if(a.r===0){const q=Z();if(q<.24){stirb(a,-s,rnd(.35,1));return;}if(q<.5){a.st='wanken';a.vn=-s*rnd(2.2,3.6);clip(a,wahl(C.stolpern,C.treffer),rnd(.9,1.2),true);}else if(q<.78){a.st='kampf';clip(a,C.schild_stoss,rnd(1,1.25),true);}else{a.st='kampf';clip(a,cfg.hieb(),rnd(1,1.2),true);}
+        if(a.r===1&&Z()<.16){a.st='wanken';a.vn=-s*rnd(1.2,2.2);clip(a,C.stolpern,rnd(.9,1.2),true);return;}
+        if(a.r===0){const q=Z();if(q<.33){stirb(a,-s,rnd(.45,1.15));return;}if(q<.66){a.st='wanken';a.vn=-s*rnd(2.8,4.4);clip(a,wahl(C.stolpern,C.treffer),rnd(.9,1.2),true);}else if(q<.85){a.st='kampf';clip(a,C.schild_stoss,rnd(1,1.25),true);}else{a.st='kampf';clip(a,cfg.hieb(),rnd(1,1.2),true);}
           staubStoss(a.l,a.n,1);cfg.treffer=cfg.treffer==null?T:cfg.treffer;}
         else{a.st='draengen';clip(a,C.draengen,rnd(.9,1.2),true);}}
       else{a.vn=s*v;a.n+=a.vn*h;gang(a,a.lauf,v);a.neig=.12;}
@@ -48,7 +50,7 @@ const STOSS=(()=>{
       const d=(-s*.62-a.n)*s;if(Math.abs(d)>.08){a.n+=Math.sign(d)*s*Math.min(.6*h,Math.abs(d));}
       if(T-a.seit>Math.max(.5,a.dauer||.8)){clip(a,Z()<.6?cfg.hieb():wahl(C.abwehr_schild,C.schild_stoss,C.kampf_bereit),rnd(.9,1.15),true);}
       if(T-a.t0>.55&&Z()<h*.11)stirb(a,-s,rnd(0,.4));
-    }else{a.n+=a.vn*h;a.l+=a.vl*h;a.vn*=Math.exp(-h*4.5);a.vl*=Math.exp(-h*4.5);if(T-a.t0>.4&&!a.liegt){a.liegt=true;staubStoss(a.l,a.n,.55,a.f);}}
+    }else{flug(a,h);a.n+=a.vn*h;a.l+=a.vl*h;a.vn*=Math.exp(-h*4.5);a.vl*=Math.exp(-h*4.5);if(T-a.t0>.4&&!a.liegt){a.liegt=true;staubStoss(a.l,a.n,.55,a.f);}}
   }
   /* ---- Reiter (von -N nach +N) gegen stehende Speere / Linie ---- */
   function ross(a,h){
@@ -61,7 +63,7 @@ const STOSS=(()=>{
         else if(a.r===0){a.st='durch';}else{a.st='halt';}}
     }else if(a.st==='sturz'){a.n+=a.vn*h;a.vn*=Math.exp(-h*3);if(tt>.45&&!a.liegt){a.liegt=true;staubStoss(a.l,a.n,1.4,a.f);}
     }else if(a.st==='steig'){a.vn*=Math.exp(-h*9);a.n+=a.vn*h;if(tt>1.3){a.st='halt';}
-    }else if(a.st==='durch'){a.vn=Math.max(1.4,a.vn*Math.exp(-h*1.3));a.n+=a.vn*h;pferd(a,a.vn>3.5?a.pgal:P_TRAB,a.vn/(KIT[sMk[i]].cl[a.vn>3.5?a.pgal:P_TRAB].speed||3.5));reiterTakt(i,a.vn/6);
+    }else if(a.st==='durch'){a.vn=Math.max(1.4,a.vn*Math.exp(-h*(cfg.brems||1.3)));a.n+=a.vn*h;pferd(a,a.vn>3.5?a.pgal:P_TRAB,a.vn/(KIT[sMk[i]].cl[a.vn>3.5?a.pgal:P_TRAB].speed||3.5));reiterTakt(i,a.vn/6);
       if(T-a.seit>.7)clip(a,wahl(C.stoss_reiter,C.schlag_reiter),1,true);
     }else if(a.st==='halt'){
       let vorn=1e9;for(const b of A)if(b!==a&&sRt[b.id]&&Math.abs(b.l-a.l)<1.1&&b.n>a.n)vorn=Math.min(vorn,b.n);
@@ -76,11 +78,11 @@ const STOSS=(()=>{
       for(const b of A)if(sRt[b.id]&&b.r===0&&Math.abs(b.l-a.l)<1.4&&a.n-b.n<3.2&&a.n-b.n>0&&!a.stoss){a.stoss=true;clip(a,C.stoss_speer,rnd(1,1.3),true);a.st='sticht';a.t0=T;}
     }else if(a.st==='sticht'){for(const b of A){if(!sRt[b.id]||b.vn<1.8||b.st==='sturz')continue;const d=a.n-b.n;if(d>-.3&&d<1.35&&Math.abs(b.l-a.l)<.75){stirb(a,1,rnd(.5,1.5));return;}}
       if(T-a.seit>(a.dauer||.8))clip(a,wahl(C.stoss_speer,C.abwehr_schild,C.kampf_bereit),rnd(.9,1.2),true);
-    }else if(a.st==='tot'){a.n+=a.vn*h;a.l+=a.vl*h;a.vn*=Math.exp(-h*3.2);a.vl*=Math.exp(-h*4);if(tt>.45&&!a.liegt){a.liegt=true;staubStoss(a.l,a.n,.7);}}
+    }else if(a.st==='tot'){flug(a,h);a.n+=a.vn*h;a.l+=a.vl*h;a.vn*=Math.exp(-h*3.2);a.vl*=Math.exp(-h*4);if(tt>.45&&!a.liegt){a.liegt=true;staubStoss(a.l,a.n,.7);}}
   }
   /* kämpfende Linie (für die Flanke): steht im Gefecht, schlägt, schiebt */
   function linie(a,h){
-    if(a.st==='tot'){a.n+=a.vn*h;a.l+=a.vl*h;a.vn*=Math.exp(-h*3.2);a.vl*=Math.exp(-h*3.2);return;}
+    if(a.st==='tot'){flug(a,h);a.n+=a.vn*h;a.l+=a.vl*h;a.vn*=Math.exp(-h*3.2);a.vl*=Math.exp(-h*3.2);return;}
     if(T-a.seit>(a.dauer||.9)||a.ci==null){const vorn=a.r<1;clip(a,vorn?(Z()<.6?cfg.hieb():wahl(C.abwehr_schild,C.schild_stoss,C.kampf_bereit)):wahl(C.draengen,C.draengen,C.ueberkopf,C.kampf_bereit),rnd(.85,1.15),true);a.dauer=Math.max(.6,a.dauer||.9)*rnd(.9,1.6);}
   }
   return{
