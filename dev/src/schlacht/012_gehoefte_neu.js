@@ -386,7 +386,7 @@ if(!LICHT_ALT){
   {let mn=1e9;lauf((x,y,z)=>{const v=irr(x,y,z);mn=Math.min(mn,v[0],v[1],v[2]);});const u=.03*L.he;if(mn<u)for(let k=0;k<3;k++)C[0][k]+=(u-mn)*PI/.886227;}   // nie negativ (Überschwinger der 2. Ordnung)
   UHIM.value.setRGB((hor[0]*.7+zen[0]*.3)*ks,(hor[1]*.7+zen[1]*.3)*ks,(hor[2]*.7+zen[2]*.3)*ks);   // Himmel knapp über dem Horizont: was nasse Flächen spiegeln
   if(bildAn('farbe')&&!NACHT&&DECK<.5&&!HINT&&LWALD<=.5){sun.intensity*=(TAGZ===1?1.30:1.22)*(GEL&&GEL.mauer?1.08:1);C.forEach(c=>{c[0]*=.78;c[1]*=.85;c[2]*=1.0;});
-    renderer.toneMappingExposure*=Math.max(GKL==='schnee'||WET==='schnee'?.85:.62,Math.min(1.03,1.03-(lum(alb)-.13)*2.4));   /* heller Boden (Sand, Stein) wird knapper belichtet */}   // 29.12.: Sonne klar, Schatten kühl und dunkler – die Schulter im Schlussbild fängt die Lichter
+    renderer.toneMappingExposure*=Math.max(GKL==='schnee'||WET==='schnee'?.85:GKL==='wueste'?.77:.62,Math.min(1.03,1.03-(lum(alb)-.13)*2.4));   /* heller Boden (Sand, Stein) wird knapper belichtet */}   // 29.12.: Sonne klar, Schatten kühl und dunkler – die Schulter im Schlussbild fängt die Lichter
   const sh=new THREE.SphericalHarmonics3();C.forEach((c,i)=>sh.coefficients[i].set(c[0],c[1],c[2]));PROBE=new THREE.LightProbe(sh,1);scene.remove(hemi);scene.add(PROBE);
   const r3=v=>v.map(x=>Math.round(x*1000)/1000);Object.assign(LAGE,L,{sonne:r3(SD.toArray()),boden:r3(alb),oben:r3(irr(0,1,0)),unten:r3(irr(0,-1,0)),zurSonne:r3(irr(sx,0,sz)),vonSonne:r3(irr(-sx,0,-sz)),quer:r3(irr(-sz,0,sx))});
   // Farbstimmung der Lage: dieselbe Funktion wie bisher, Werte je Schlacht eingesetzt (kein zusätzlicher Durchlauf)
@@ -404,7 +404,7 @@ const FOG0=THREE.ShaderChunk._fog0||(THREE.ShaderChunk._fog0=[THREE.ShaderChunk.
 {const v3=(x,y,z)=>`vec3(${x.toFixed(4)},${y.toFixed(4)},${z.toFixed(4)})`,st=NACHT?.35:DECK>.5?.25:TAGZ===1?1.25:1.8;
 THREE.ShaderChunk.fog_pars_fragment=FOG0[1]+'\n#ifdef USE_FOG\nvarying vec3 vFogV;\nvec3 streuung(vec3 fc,float fd){vec3 w=normalize((vec4(vFogV,0.)*viewMatrix).xyz);float s=max(dot(w,'+v3(SD.x,SD.y,SD.z)+'),0.),h=max(dot(normalize(w.xz+1e-4),normalize('+`vec2(${SD.x.toFixed(4)},${SD.z.toFixed(4)})`+')),0.);vec3 kuehl=mix(fc,fc*vec3(.80,.93,1.16),'+Math.min(1,.75*st).toFixed(2)+'*(1.-h)*smoothstep(20.,420.,fd));return kuehl+'+v3(SUNC.r,SUNC.g,SUNC.b)+'*('+st.toFixed(2)+'*(pow(h,3.)*.13+pow(s,5.)*.16+pow(s,36.)*.25)*smoothstep(8.,240.,fd));}\n#endif';
 THREE.ShaderChunk.fog_pars_vertex=FOG0[3]+'\n#ifdef USE_FOG\nvarying vec3 vFogV;\n#endif';THREE.ShaderChunk.fog_vertex=FOG0[2]+'\n#ifdef USE_FOG\nvFogV=mvPosition.xyz;\n#endif';}
-const DUNSTX=bildAn('dunst')&&!NACHT&&DECK<.5&&!HINT&&!OPT.besuch?'{vec3 wp=(vec4(vFogV-viewMatrix[3].xyz,0.)*viewMatrix).xyz;float tal=exp(-max(wp.y+1.,0.)/6.)*smoothstep(75.,300.,fogDepth)*'+[.20,.08,.13][TAGZ].toFixed(2)+',fern=smoothstep(95.,480.,fogDepth)*'+(GKL==='wueste'?.30:.27).toFixed(2)+';gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.66,.76,.90),smoothstep(95.,400.,fogDepth)*.34);fogFactor=1.-(1.-fogFactor)*(1.-tal)*(1.-fern);}':'';
+const DUNSTX=bildAn('dunst')&&!NACHT&&DECK<.5&&!HINT&&!OPT.besuch?'{vec3 wp=(vec4(vFogV-viewMatrix[3].xyz,0.)*viewMatrix).xyz;float tal=exp(-max(wp.y+1.,0.)/6.)*smoothstep(75.,300.,fogDepth)*'+[.13,.08,.12][TAGZ].toFixed(2)+',fern=smoothstep(95.,480.,fogDepth)*'+(GKL==='wueste'?.30:.27).toFixed(2)+';gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.66,.76,.90),smoothstep(95.,400.,fogDepth)*.29);fogFactor=1.-(1.-fogFactor)*(1.-tal)*(1.-fern);}':'';
 THREE.ShaderChunk.fog_fragment=FOG0[0].replace('fogColor, fogFactor','streuung(fogColor,fogDepth), fogFactor').replace('gl_FragColor.rgb = mix(',DUNSTX+'fogFactor*='+({regen:'.9',nebel:'1.0',schnee:'.85'}[WET]||(HINT?'.70':'(.52+.30*pow(max(dot(normalize((vec4(vFogV,0.)*viewMatrix).xyz),vec3('+[SD.x,SD.y,SD.z].map(v=>v.toFixed(4))+')),0.),3.))'))+';gl_FragColor.rgb = mix(');
 scene.fog=new THREE.Fog(HOR,FOG_N,FOG_F);renderer.setClearColor(HOR);
 /* ---- Sonnenkarte, Teil 1 (27.12., Maßnahme D aus review_2712/grafik.md): alle beleuchteten Materialien lesen eine Karte über das ganze Feld (720 × 600 m, bei großen Städten mehr; 768 × 640 Punkte, 2 MB).
@@ -419,7 +419,7 @@ if(SONNE_AN){
   C.fog_pars_vertex+='\n#if defined(USE_FOG)&&defined(SONK_V)\nuniform sampler2D uSonK;varying vec3 vSonK;\n#ifdef USE_INSTANCING\n#define SONFUSS instanceMatrix[3].y\n#else\n#define SONFUSS sonW.y\n#endif\n#endif';
   C.fog_vertex+='\n#if defined(USE_FOG)&&defined(SONK_V)\n{vec3 sonW=(vec4(mvPosition.xyz-viewMatrix[3].xyz,0.)*viewMatrix).xyz;vSonK=texture2D(uSonK,(sonW.xz-vec2('+f(SD.x/SD.y)+','+f(SD.z/SD.y)+')*(SONK_V))*vec2('+f(.5/SKX)+','+f(.5/SKZ)+')+.5).rgb;}\n#endif';
   // ziehende Wolkenschatten: nur die Sonne, gerechnet aus Wellen (kein Bild, kein Zugriff); Stärke und Zeit in uWolk
-  const WOLK=bildAn('wolken')&&!NACHT&&DECK<.5&&!HINT&&!OPT.besuch;if(WOLK)UWOLK.value.set(0,GKL==='wueste'?.18:.34,0,0);
+  const WOLK=bildAn('wolken')&&!NACHT&&DECK<.5&&!HINT&&!OPT.besuch;if(WOLK)UWOLK.value.set(0,GKL==='wueste'?.08:.34,0,0);
   C.shadowmap_pars_fragment+=`
 float gSon=1.,gHim=1.;
 #ifdef USE_FOG

@@ -384,7 +384,7 @@ gl_FragColor.rgb=mix(gl_FragColor.rgb,fogColor,.3*smoothstep(70.,480.,fogDepth)*
 const GCOL=({steppe:[[126,114,70],[154,134,86],[94,86,54],[134,108,78],[128,118,104]],wueste:[[166,134,92],[184,152,106],[146,118,84],[158,126,88],[140,120,98]],
   wald:[[66,76,46],[98,98,64],[52,56,38],[104,86,62],[112,110,102]],gemaessigt:[[78,86,52],[116,109,72],[58,61,41],[112,88,62],[128,124,114]],schnee:[[160,170,184],[138,144,150],[112,122,130],[100,96,92],[120,124,132]]})[GKL]||[[92,94,58],[142,126,88],[70,69,47],[140,113,80],[134,126,112]];
 if(bildAn('farbe')){const N={gemaessigt:[[74,90,46],[112,112,66],[47,64,34],[114,88,60],[130,124,112]],mittelmeer:[[90,99,56],[132,123,86],[60,75,43],[126,104,80],[134,126,112]],
-  wald:[[58,80,40],[102,108,58],[40,57,31],[104,82,56],[112,110,102]],steppe:[[124,114,66],[152,136,86],[90,92,52],[134,104,72],[128,118,104]],wueste:[[158,122,82],[180,148,102],[128,96,70],[146,108,76],[134,112,94]]};
+  wald:[[58,80,40],[102,108,58],[40,57,31],[104,82,56],[112,110,102]],steppe:[[124,114,66],[152,136,86],[90,92,52],[134,104,72],[128,118,104]],wueste:[[174,140,96],[196,166,118],[138,108,78],[160,124,88],[140,120,100]]};
   if(!GEL||GKL!=='schnee'){const n=N[GKL]||N.mittelmeer;for(let i=0;i<5;i++)GCOL[i]=n[i];}}
 const GU={uFeld:{value:feldTex},uFR:{value:LP?new THREE.Vector2(Math.cos(LP.feld),-Math.sin(LP.feld)):new THREE.Vector2(1,0)},uWg:{value:new THREE.Vector4(WG[0],WG[1],WG[2],WG[3])},uSplat:{value:splTex},uSplO:{value:new THREE.Vector2(-HX,-HZ)},uSplK:{value:new THREE.Vector2(1/(2*HX),1/(2*HZ))},uDet:{value:TG},
   uC0:{value:lin(...GCOL[0])},uC1:{value:lin(...GCOL[1])},uC2:{value:lin(...GCOL[2])},uC3:{value:lin(...GCOL[3])},uC4:{value:lin(...GCOL[4])}};
@@ -450,10 +450,10 @@ c*=1.+(clamp(e1*3.0+e2*2.4,-.45,.48)+strich*.38-smoothstep(.54,.72,h1)*.30+(h2-.
 float horst=smoothstep(.60,.72,texture2D(uDet,w*.047+.21).g*.62+mD.g*.38);c=mix(c,uC2*(.95+e1*1.6),horst*.55*nk);
 float blu=smoothstep(.70,.80,texture2D(uDet,w*.19+.6).r)*smoothstep(.56,.70,mA.r*.5+mB.g*.5)*(1.-smoothstep(110.,190.,dd));c=mix(c,mix(vec3(.62,.56,.34),vec3(.50,.20,.12),step(.55,mD.b)),blu*.5);}`:
 `c=mix(c,uC1*vec3(1.22,1.14,.86),smoothstep(.54,.72,mD.r*.6+mA.r*.4+(tH.g-.4)*.25)*.6);
-c=mix(c,uC0*vec3(.66,.72,.62),smoothstep(.55,.73,(1.0-mD.r)*.55+mA.g*.2+tG.g*.3)*.45);`}
+c=mix(c,uC0*vec3(.66,.72,.62),smoothstep(.55,.73,(1.0-mD.r)*.55+mA.g*.2+tG.g*.3)*${GKL==='wueste'&&bildAn('boden')?'.14':'.45'});`}
 float kfur=0.;vec2 kfell=vec2(0.);
 float tritt=(1.0-smoothstep(.5,1.25,length(w/vec2(130.,85.))))*smoothstep(.50,.68,mD.r*.45+mA.r*.45+(tH.r-.5)*.5+.04);
-c=mix(c,uC3*(1.12+(tE.r-.5)*.5+(hG*.5+tH.r-.5)*lk),tritt*.72*(1.0-sp.b));
+c=mix(c,uC3*(1.12+(tE.r-.5)*.5+(hG*.5+tH.r-.5)*lk),tritt*${GKL==='wueste'&&bildAn('boden')?'.30':'.72'}*(1.0-sp.b));
 c*=mix(vec3(1.0),vec3(1.3,1.08,.68),smoothstep(.45,.95,tG.g)*.55*lk);
 c*=1.0+hG*1.25*lk;
 ${LACKER>0?`if(au>.01){vec2 q=vec2(dot(w,uFR),dot(w,vec2(-uFR.y,uFR.x)))+(mB.rg-.5)*16.+(mA.gr-.5)*5.;q.y+=30.*floor(q.x/86.);vec2 fz=floor(q/vec2(86.,120.)),fr=abs(fract(q/vec2(86.,120.))-.5);
@@ -519,7 +519,7 @@ ${LACKER>0?'rn+=uFR*cos(fq*8.4)*fe.a*(.10+.16*smoothstep(.60,.42,mD.r*.5+tH.g*.3
 float fern=smoothstep(170.,520.,dd)*(1.0-smoothstep(.10,.32,(uKam.y-vWP.y)/max(dd,1.)));
 vec3 ruh=mix(mix(uC0,uC1,${GKL==='wald'?'.12':GKL==='gemaessigt'?'.22':'.42'}),uC2,${Math.min(.75,(HINT?.7:LWALD*.6)).toFixed(2)});
 c=mix(c,ruh*(.94+.12*texture2D(uCloud,w*.0006+.4).r),fern*.86);
-c*=mix(makroAus(mA,mB)${GRUEN?'':'*wsch(w,uWT)'},vec3(.92),fern*.9)*mix(sonne,1.,fern);
+c*=mix(makroAus(mA,mB)${GRUEN||(GKL==='wueste'&&bildAn('wolken'))?'':'*wsch(w,uWT)'},vec3(.92),fern*.9)*mix(sonne,1.,fern);
 ${BU?`{vec3 fl=cross(dFdx(vWP),dFdy(vWP));vec3 fnn=abs(fl)/max(length(fl),1e-9);float st=smoothstep(.13,.33,1.-fnn.y+(texture2D(uCloud,w*.045).r-.5)*.12)*(1.-fern);
 vec2 aw=fnn.xz*fnn.xz;aw/=max(aw.x+aw.y,1e-4);vec4 ro=texture2D(uFels,vWP.zy/9.)*aw.x+texture2D(uFels,vWP.xy/9.)*aw.y;float gr=(texture2D(uFels,vWP.zy/37.+.3).a*aw.x+texture2D(uFels,vWP.xy/37.+.3).a*aw.y);
 c=mix(c,pow(ro.rgb*(.76+.6*gr),vec3(2.2))*vec3(.80,.70,.56),st);}`:''}

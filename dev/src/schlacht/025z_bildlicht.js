@@ -13,7 +13,11 @@ const NACHB=(()=>{let an=false,tot=false,fest=false,W=0,H_=0,A=null,B=null,C=nul
    q=new THREE.Mesh(geo,null);q.frustumCulled=false;sc.add(q);
   const mHell=mk({t:{value:null},p:{value:new THREE.Vector2()}},`uniform sampler2D t;uniform vec2 p;void main(){vec4 c=vec4(0.);for(int i=0;i<4;i++){vec2 o=vec2(i<2?-1.:1.,(i==0||i==2)?-1.:1.);c+=texture2D(t,vU+o*p);}c*=.25;
     #ifdef HDR
-    float m=max(c.r,max(c.g,c.b)),glut=smoothstep(.22,.62,min(c.r,1.)-c.b)*smoothstep(.62,.95,c.r),hell=max(m-.97,0.)/max(m,.001)*1.15*(.35+.65*step(.5,c.a));gl_FragColor=vec4(min(c.rgb,vec3(2.5))*(glut*.8+hell),1.-c.a);
+    float m=max(c.r,max(c.g,c.b)),glut=smoothstep(.22,.62,min(c.r,1.)-c.b)*smoothstep(.62,.95,c.r),hell=max(m-.97,0.)/max(m,.001)*1.15*(.35+.65*step(.5,c.a));
+    #ifndef NACHT
+    glut*=smoothstep(.20,.34,(c.r-c.g)/max(c.r,.001))*smoothstep(.45,.65,(c.r-c.b)/max(c.r,.001))*smoothstep(.96,1.2,c.r);   // am Tag nur Feuer: sonniges Korn, Sand und Dächer galten sonst als Glut und legten einen Schleier über Truppen
+    #endif
+    gl_FragColor=vec4(min(c.rgb,vec3(2.5))*(glut*.8+hell),1.-c.a);
     #else
     float l=max(c.r,max(c.g,c.b)),glut=smoothstep(.22,.62,c.r-c.b)*smoothstep(.62,.95,c.r),hell=smoothstep(.90,1.0,min(c.r,c.g))*step(.5,c.a);gl_FragColor=vec4(c.rgb*(glut*.95+hell*.30),1.-c.a);
     #endif
@@ -77,7 +81,7 @@ void main(){vec3 c=texture2D(t,vU).rgb;
     ms=hdr?(KNAPP&&px>2e6?0:KNAPP?2:px>4e6?2:4):(KNAPP?2:4);
     A=rt(W,H_,{szene:true,tiefe:true,ms,f:hdr,dt:aoN});const w=Math.max(8,W>>2),h=Math.max(8,H_>>2);B=rt(w,h);C=rt(w,h);D=rt(w,h);
     if(aoN){E1=rt(Math.max(8,W>>1),Math.max(8,H_>>1));E2=rt(E1.width,E1.height);}
-    mHell.defines=hdr?{HDR:1}:{};mHell.needsUpdate=true;mHdr.defines={};if(aoN)mHdr.defines.AO=1;if(aoN&&BQ.get('ao')==='zeig')mHdr.defines.ZEIG=1;if(hdr&&ms===0)mHdr.defines.FXAA=1;mHdr.needsUpdate=true;
+    mHell.defines=hdr?{HDR:1}:{};if(NACHT)mHell.defines.NACHT=1;mHell.needsUpdate=true;mHdr.defines={};if(aoN)mHdr.defines.AO=1;if(aoN&&BQ.get('ao')==='zeig')mHdr.defines.ZEIG=1;if(hdr&&ms===0)mHdr.defines.FXAA=1;mHdr.needsUpdate=true;
   }
   function stimmungSetzen(u){   // Werte der Lage (012) plus gewählte Farbstimmung
     const L=LAGE,O=LOOK,n=NACHT?.3:DECK>.5?.5:1,misch=(a,f)=>a.map((x,i)=>x*(1+(f[i]-1)*n)),h=misch(L.hi||[1,1,1],O.hi),s=misch(L.sh||[1,1,1],O.sh),farbe=BQ.get('farbe')!=='0';

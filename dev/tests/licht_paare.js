@@ -29,6 +29,7 @@ for(const id of IDS){const k=K[id],p=await b.newPage({viewport:{width:1194,heigh
       else await p.evaluate(c=>SCHLACHT.kamera(...c),k.cam);}
     await p.evaluate(()=>{if(window.SCHLACHT&&SCHLACHT.bildFest)SCHLACHT.bildFest();});
     await p.waitForTimeout(k.kampf===2?2500:6000);
+    await p.evaluate(()=>{const S=window.SCHLACHT;if(S&&S.regie)S.regieAus();});await p.waitForTimeout(500);
     await p.screenshot({path:`/tmp/bild_licht_${id}_${NAME}.jpg`,type:'jpeg',quality:88,timeout:300000});
     const s=await p.evaluate(()=>{const S=window.SCHLACHT;return S&&S.licht?S.licht:null;}).catch(()=>null);
     console.log('BILD',id,NAME,Math.round((Date.now()-T)/1000)+' s',JSON.stringify(s));
