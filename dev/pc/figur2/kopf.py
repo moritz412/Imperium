@@ -3,7 +3,7 @@ Haar als Schale plus Straehnen (Umriss statt Kappe), Baerte in mehreren Formen. 
 auch fuer Soldaten nutzbar: kopf.setze(f, ordner, 'jung', STIL, marke).  Koerperdaten: koepfe.py -> koerper_k_<name>.npz."""
 import numpy as np
 from scipy.spatial import cKDTree
-import netz as N, malen as L, teile as T, figur
+import netz as N, malen as L, teile as T, figur, foto
 from netz import ss, fbm, vn, mix, norm
 A = L.A
 KL_HAUT, KL_STOFF, KL_HAAR = .5, 1., .25          # Stoffklassen im Materialkanal (Schlachtkern liest sie fuer Einwohner)
@@ -262,6 +262,8 @@ def setze(f, ordner, name, st, marke, saat=1, tief=900):
     """Kopf 'name' mit Stil st als Teile fuer den Look 'marke' an die Figur f haengen"""
     k = figur.Figur(ordner, None, None, 'eu', art=f.art, kit=name, kopfn=name)
     rg = np.random.default_rng(saat)
+    fo = foto.an(f.kit) and not st['frau']; k.foto = None
+    if fo: foto.form(k.G, [k.bP, k.hP, k.augen[0]]); ab = foto.abbildung(k.G, k.bP)
     P0 = k.bP; kk = (P0[:, 2] > 1.43) & (np.abs(P0[:, 0]) < .125) & (P0[:, 2] < 1.95); F = k.bF[kk[k.bF].all(1)]; P, F, sc = N.aufraeumen(P0, F, k.sk)
     e, mu, ns = k.G['auge'], k.G['mund'], k.G['nase']
     # Dreiecke dort lassen, wo man hinschaut: Augen, Nase, Mund, Ohren
@@ -285,9 +287,13 @@ def setze(f, ordner, name, st, marke, saat=1, tief=900):
     EA = k.augen[0]; dA, _ = cKDTree(EA).query(hP, k=1); lid = ss(.0075, .0025, dA) * ss(e[2] - .0005, e[2] + .0030, hP[:, 2]) * (hP[:, 1] < e[1] + .022)      # Oberlid senken
     hP = hP.copy(); hP[:, 2] -= .0017 * lid
     lo = N.dezimiere(hP, hF, tief, gew)
-    k.teil('haut_kopf', (hP, hF), lo, haut_mal(k, st), dichte=1.9); k.teile[-1]['klasse'] = KL_HAUT
+    hm = haut_mal(k, st); am = auge_mal(k, st)
+    if fo:
+        kw = dict(stoppel=1. if st['bart'] else st['stoppel'] + .12, alter=st['alter'], haar=HAAR[st['haar']] if st['haar'] not in ('schwarz', 'dunkel') else None)
+        hm = foto.malen(hm, k.G, ab, TON[st['ton']], narbe={'breit': 1, 'wuchtig': -1}.get(name, 0), **kw); am = foto.malen(am, k.G, ab, TON[st['ton']], auge=True)
+    k.teil('haut_kopf', (hP, hF), lo, hm, dichte=foto.DICHTE if fo else 1.9); k.teile[-1]['klasse'] = KL_HAUT
     EP, EF = k.augen; v = EF[(EP[EF][:, :, 1] < k.G['auge'][1] + .013).all(1)]; EP, EF = N.aufraeumen(EP, v)
-    k.teil('auge', (EP, EF), N.dezimiere(EP, EF, 60), auge_mal(k, st), gew=k.starr('Head'), dichte=2.2); k.teile[-1]['klasse'] = 0.
+    k.teil('auge', (EP, EF), N.dezimiere(EP, EF, 60), am, gew=k.starr('Head'), dichte=3.4 if fo else 2.2); k.teile[-1]['klasse'] = 0.
     frisur(k, st, rg); bart(k, st, rg)
     for t in k.teile:
         t['var'] = marke

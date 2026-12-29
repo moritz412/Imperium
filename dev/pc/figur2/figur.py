@@ -2,15 +2,17 @@
 Aufruf: python3 figur.py <kit|alle> <koerperordner> <ausgabeordner> [--schnell]"""
 import sys, os, json, base64, time, io, numpy as np, bpy, cv2
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import netz as N, malen as L
+import netz as N, malen as L, foto
 from netz import ss, fbm, vn, mix, norm
 from scipy.spatial import cKDTree
 if not bpy.app.background or len(bpy.data.objects): bpy.ops.wm.read_factory_settings(use_empty=True)
+DICHTE_AUGE = 3.4
 WAFFE = norm(np.array([-.53, -.72, -.46])); SN = norm(np.array([.66, -.57, -.49])); SL = norm(np.array([.14, -.54, .83])); SQ = np.cross(SL, SN)
 BOGEN = norm(np.array([-.23, -.55, .80]))
 
 class Figur:
     def __init__(s, ordner, rechts='schwert', links='schild', rasse='eu', muskel=0., art=None, kit=None, kopfn=None):
+        s.kit = kit
         d = np.load(os.path.join(ordner, 'koerper_eu.npz')); s.names = list(d['names']); s.bones = list(d['bones']); W = d['W']; s.J = dict(zip(s.bones, d['J']))
         P0 = d['P']; P = P0.copy(); s.art = art; j_ = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'griff.json'); s.griff = json.load(open(j_)).get(art) if art and os.path.exists(j_) else None   # Lage der Waffe in der Faust (griff.py)
         for h in (rechts, links):
@@ -38,6 +40,8 @@ class Figur:
             P[:, 2] += -.0042 * k(.016, e[2] + .019, .016, .009) - .0022 * k(.034, e[2] + .017, .016, .007) - .0026 * k(e[0], e[2] + .0065, .016, .0045) + .0030 * k(.027, m[2] - .001, .010, .008); P[:, 1] -= .0016 * k(.020, e[2] + .015, .018, .007); return P
         if kopfn: s.form0 = np.random.default_rng(1); return
         miene(s.bP); miene(s.hP); s.form0 = np.random.default_rng(sum(ord(c) * (i + 7) for i, c in enumerate(kit or art or 'x')) % 9973); s.gesichtsform(s.form0, s.bP, s.hP)
+        s.foto = None
+        if rasse == 'eu' and foto.an(kit): foto.form(s.G, [s.bP, s.hP, s.augen[0]]); s.foto = foto.abbildung(s.G, s.bP); s.S = N.Strahl(s.hP, s.hF); s.tree = cKDTree(s.hP)
     # Radius um senkrechte Achse (theta 0 = vorn, + = links)
     SK = None; marke = 255   # marke: Bitmaske der Looks, in denen neue Teile sichtbar sind (255 = immer)
     def richtig(s, m):
@@ -88,8 +92,12 @@ class Figur:
         """bereiche: Liste (name, Praedikat auf Punkte, Dreiecke, Dichte)"""
         for n, f, z, d in bereiche:
             k = f(s.bP, s.bW); Fk = s.bF[k[s.bF].all(1)]; P, F, sc = N.aufraeumen(s.bP, Fk, s.sk); lo = N.dezimiere(P, F, z)
-            s.teil('haut_' + n, (s.hP, s.hF), lo, lambda p, nn, kw=kw: L.haut(p, nn, s.G, **kw), dichte=d)
-        P, F = s.augen; v = F[(P[F][:, :, 1] < s.G['auge'][1] + .013).all(1)]; P, F = N.aufraeumen(P, v); s.teil('auge', (P, F), N.dezimiere(P, F, 40), lambda p, n: L.auge(p, s.G), gew=s.starr('Head'), dichte=1.6)
+            mal = lambda p, nn, kw=kw: L.haut(p, nn, s.G, **kw)
+            if n == 'kopf' and s.foto: mal = foto.malen(mal, s.G, s.foto, L.HAUT[kw.get('ton', 'hell')], stoppel=kw.get('bart', .5), alter=kw.get('alter', .3)); d = foto.DICHTE
+            s.teil('haut_' + n, (s.hP, s.hF), lo, mal, dichte=d)
+        P, F = s.augen; v = F[(P[F][:, :, 1] < s.G['auge'][1] + .013).all(1)]; P, F = N.aufraeumen(P, v); ma = lambda p, n: L.auge(p, s.G)
+        if s.foto: ma = foto.malen(ma, s.G, s.foto, L.HAUT[kw.get('ton', 'hell')], auge=True)
+        s.teil('auge', (P, F), N.dezimiere(P, F, 40), ma, gew=s.starr('Head'), dichte=DICHTE_AUGE if s.foto else 1.6)
     def bw(s, W, *b): return W[:, [s.bones.index(x) for x in b]].sum(1)
 
     # ---------- Gewand ----------

@@ -169,7 +169,7 @@ LIZ = f'''<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name=
 <p>Private, nicht-kommerzielle Fassung. Keine Werbung, kein Verkauf.</p>
 <h2>Musik</h2><p><b>Musik erzeugt mit MusicGen (Meta), CC-BY-NC 4.0.</b> Modellgewichte: Creative Commons Namensnennung – Nicht kommerziell 4.0 (<a href="https://creativecommons.org/licenses/by-nc/4.0/deed.de">Lizenztext</a>). Nutzung nur nicht-kommerziell.</p>
 <h2>Stimmen</h2><p>Stimmen erzeugt mit Coqui XTTS-v2, Coqui Public Model License (nur nicht-kommerzielle Nutzung).</p>
-<h2>Bilder</h2><p>Bilder erzeugt mit FLUX.1 [schnell] (Black Forest Labs), Apache License 2.0. Freistellen mit rembg/IS-Net (MIT/Apache 2.0).</p>
+<h2>Bilder</h2><p>Bilder erzeugt mit FLUX.1 [schnell] (Black Forest Labs), Apache License 2.0. Freistellen mit rembg/IS-Net (MIT/Apache 2.0). Die Vorlage für die Gesichter der Figuren (ein erfundener Mann, kein echter Mensch) ist KI-erzeugt mit Google Gemini, von Moritz.</p>
 <h2>3D-Modelle</h2><p>3D-Modelle erzeugt mit TRELLIS (Microsoft), MIT License.</p>
 <h2>Software</h2><ul><li>three.js r128 – MIT License, Copyright 2010-2021 three.js authors.</li></ul>
 <h2>Schriften</h2><ul><li>Alegreya, Cinzel, Metamorphous, Almendra, IM Fell DW Pica, Bodoni Moda – SIL Open Font License 1.1 (Lizenztexte im Ordner fonts)</li><li>Marcellus – SIL Open Font License 1.1 (<a href="fonts/marcellus-OFL.txt">Lizenz</a>)</li><li>Alegreya Sans – SIL Open Font License 1.1, Copyright 2013 The Alegreya Sans Project Authors (<a href="fonts/alegreya-sans-OFL.txt">Lizenz</a>)</li><li>Eingebunden über Fontsource.</li></ul>

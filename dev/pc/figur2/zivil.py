@@ -89,6 +89,11 @@ def bauen(namen):
                     z = 1.50 - q * (.42 + .12 * hinten); D = np.stack([np.sin(u), -np.cos(u), 0 * u], 1); c = np.stack([0 * z, 0 * z, np.minimum(z, 1.36)], 1)
                     t, _, _ = f.rumpfstrahl().treffer(c + D * .7, -D); r = np.where(np.isfinite(t), .7 - t, .15); r = np.clip(r, .10, .24) + .028 + .014 * np.sin(u * 11 + 3 * q) * q
                     ziel = c + D * r[:, None]; ziel[:, 2] = z; w = ss(0, .45, q); X[:, j] = oben * (1 - w) + ziel * w
+            # nichts darf durch das Tuch stechen (Aermel und Schultern der Tunika): jeden Punkt waagrecht vor das Gewand schieben
+            G = N.Strahl(*N.fuege(*[t['h'] for t in f.teile if t['n'] == 'tunika'])); q = X.reshape(-1, 3); c = q * [0, 0, 1]; rq = np.hypot(q[:, 0], q[:, 1]); D = q * [1, 1, 0] / np.maximum(rq, 1e-6)[:, None]
+            t, _, _ = G.treffer(c + D * .7, -D); r = np.where(np.isfinite(t) & (q[:, 2] < 1.52), .7 - t + (.020 if nu > 20 else .034), 0); r = np.minimum(r, .31).reshape(nu, nv)
+            for _ in range(2): r[1:-1] = np.maximum(r[1:-1], (r[:-2] + r[2:]) / 2); r[:, 1:-1] = np.maximum(r[:, 1:-1], (r[:, :-2] + r[:, 2:]) / 2)
+            X = (c + D * np.maximum(rq, r.ravel())[:, None]).reshape(nu, nv, 3)
             P, F = blech(X, .005); nn = N.normalen(*gitter(X)); m = X.reshape(-1, 3); return (P, F) if (nn * (m - A(0, 0, 1.45))).sum(1).mean() > 0 else blech(X[::-1], .005)
         def gew(P): t = ss(1.50, 1.62, P[:, 2])[:, None]; return f.gew(P, 8) * (1 - t) + f.starr('Head')(P) * t
         f.teil('schleier', netz(40, 24), netz(14, 9), tuch(farbe, False, None, s), gew=gew, dichte=.62); klasse(f)

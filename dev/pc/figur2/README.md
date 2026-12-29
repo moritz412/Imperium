@@ -82,3 +82,10 @@ Reiter: `lanze_gesenkt` ist seit v401 eine Schleife (loop in der Datei gesetzt).
   Sack, Joch und Krug hängen am Zusatzknochen `Last` und sind nur in ihren Tragebewegungen sichtbar; `*_steht` hält die Last beim Stehen.
 - Soldaten, einmal je Datei, nach allen anderen Schritten: `stand2.py ../../proto/figuren` (Standbein/Spielbein in `stehen`, `stehen_b`, `umsehen`), `bartweich.py ../../proto/figuren` (nach jedem Neubacken eines Kits erneut).
 - `schau.py`: Figuren ohne Browser ansehen.
+
+## 29.12.2026: Pferde, die teilnehmen
+`pferd_fein.py ../../proto/figuren` (einmal; neue Knochen für Ohren, Kiefer, Mähne, Schweif, Muskeln, Augen), danach `pferd_kampf.py` (wiederholbar; Kampf- und Standbewegungen).
+
+## 29.12.2026: Gesichter aus Vorlage
+`foto.py` legt `vorlagen/gesicht_a.jpg` (KI-erzeugt mit Google Gemini, von Moritz; erfundener Mann) auf die Köpfe und zieht die Kopfform nach.
+Nur beim Backen mit `FOTO=<kit,…|alle>`, z. B. `FOTO=A1_legion python3 bau.py …`. Probe: A1_hastatus, A1_legion, Z_mann, Z_arbeiter (ein Neubacken ohne FOTO nimmt sie zurück).
