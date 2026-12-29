@@ -398,6 +398,7 @@ const RUL_TRAITS={
 // v497 (29.12.): Ladebildschirm: Siegel eingebettet, war am iPad beim Start leer
 // v498 (29.12.): Neue Schlachtmusik, komponiert aus dem Trailerthema: Ruhe, Aufmarsch, drei Kampfstuecke, Entscheidung, Sieg, Niederlage
 // v499 (29.12.): Schlacht nach dem iPad-Test: bedraengte und eingekesselte Trupps brechen schneller, freie Seite und Ruecken werden umgangen, Reiterkeil sichtbar, Stand vor jeder Schlacht (drei), Kampagnenmeldungen in der Schlacht weg, Kinomomente laenger mit Satz, Schlachtbericht im Spielprotokoll
+// v500 (30.12.): Schlacht: Knopf Front schliessen (Seite an Seite, gedeckte Flanken), gewaehlte Trupps marschieren dicht nebeneinander, Wartende stehen verschieden, Verstaerkung kommt auch als elfte Truppe, wenn Platz ist
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},

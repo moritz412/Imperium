@@ -364,6 +364,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
   <button class="plak" id="bGefecht"><i><img alt=""></i><span><b>Gefecht</b><small></small></span></button>
   <button class="plak" id="bAlle"><i><img alt=""></i><span><b>Alle</b><small></small></span></button>
   <button class="plak" id="bGruppe" hidden><i><img alt=""></i><span><b>Gruppe</b><small></small></span></button>
+  <button class="plak" id="bFront" hidden><i><img alt=""></i><span><b>Front</b><small></small></span></button>
   <button class="plak" id="bLauf"><i><img alt=""></i><span><b>Laufen</b><small></small></span></button>
   <button class="plak" id="bHalt"><i><img alt=""></i><span><b>Halten</b><small></small></span></button>
   <button class="plak" id="bForm"><i><img alt=""></i><span><b>Eng</b><small></small></span></button>
@@ -5459,9 +5460,15 @@ function linienAnker(u,dt){
 function flankF(b,a){   // Angriff von Einheit a auf b: Front 1, Seite 1,5, Rücken 2
   const x=a.cx-b.cx,z=a.cz-b.cz,W=b.vonW||(b.vonW={});
   if(x*x+z*z>20||W[a.i]===undefined)W[a.i]=Math.atan2(x,z);   // dicht ineinander verkeilt gilt die Richtung, aus der der Gegner kam; sonst springt „Rücken“ auf „Front“, sobald die Mitten aneinander vorbeirutschen (28.12.)
-  const d=Math.abs(wrap(W[a.i]-b.f));
-  return d<1.05?1:d<2.35?1.5:2;
+  const s=wrap(W[a.i]-b.f),d=Math.abs(s);
+  return d<1.05||d<2.0&&gedeckt(b,s>0?1:-1)?1:d<2.35?1.5:2;
 }
+/* Steht ein eigener Trupp dicht an der Seite (Lücke unter 3 m, gleiche Front), schützt er diese Flanke. Gilt für beide Heere. */
+function gedeckt(b,sg){
+  if(WA)return false;const c=Math.cos(b.f),s=Math.sin(b.f);
+  for(const v of U){if(v===b||v.side!==b.side||gone(v)||v.state==='flieht'||v.reit||v.art||v.sn<8||b.reit)continue;const dx=v.cx-b.cx,dz=v.cz-b.cz,q=(dx*c-dz*s)*sg,t=dx*s+dz*c;
+    if(q>0&&q<b.rx+v.rx+3&&Math.abs(t)<b.rz+v.rz&&Math.abs(wrap(v.f-b.f))<.7)return true;}
+  return false;}
 function hashBauen(){
   for(let i=0;i<NA;i++){const c=sCell[i];if(c>=0){cHead[c]=-1;sCell[i]=-1;}}
   for(let i=0;i<NA;i++){
@@ -6502,15 +6509,16 @@ function regieTipp(b,e){
 /* ---- Verstärkung (R5, 31.10.): Einheiten mit Beschreibung verst:{t,rand} warten (state 'wartet', unsichtbar, zählen nicht). Regel je Seite: die nächste (kleinste t) trifft ein, wenn
    ihre Zeit t erreicht ist UND weniger als VERST_MAX Einheiten auf dem Feld stehen (fliehende zählen mit, bis sie das Feld verlassen haben) UND seit der letzten Ankunft der Seite 10 s vergangen sind;
    hat die Seite gar keine kampffähige Einheit mehr auf dem Feld, kommt sie sofort. Eintritt am Rand (links/rechts/hinten), eigene Einheiten marschieren ein Stück ins Feld. ---- */
-const VERST_MAX=10,VERST_ABST=10,verstLetzt=[-99,-99];
+const VERST_MAX=10,VERST_GES=16,VERST_ABST=10,verstLetzt=[-99,-99];
 function verstTick(){
   for(let sd=0;sd<2;sd++){
     let w=null;for(const u of U)if(u.side===sd&&u.state==='wartet'&&(!w||u.ank.t<w.ank.t))w=u;
     if(!w)continue;
-    let feld=0,leer=true;for(const u of U)if(u.side===sd&&!gone(u)){feld++;if(u.state!=='flieht')leer=false;}
-    if(leer||(schlachtZ>=w.ank.t&&feld<VERST_MAX&&schlachtZ-verstLetzt[sd]>=VERST_ABST)){
+    let feld=0,ges=0,leer=true;for(const u of U)if(!gone(u)&&u.state!=='wartet'){ges++;if(u.side===sd){feld++;if(u.state!=='flieht')leer=false;}}
+    const platz=feld<VERST_MAX||feld<VERST_MAX+3&&ges<VERST_GES;   // 29.12.: sind auf dem Feld weniger Truppen übrig, darf auch die elfte kommen (sie stand sonst bis zum Schluss auf „rückt nach“)
+    if(leer||(schlachtZ>=w.ank.t&&platz&&schlachtZ-verstLetzt[sd]>=VERST_ABST)){
       if(w.ank.grp==null)verstAnkunft(w,0,1);
-      else{const G=U.filter(u=>u.side===sd&&u.state==='wartet'&&u.ank.grp===w.ank.grp).slice(0,Math.max(1,VERST_MAX-feld));G.forEach((u,k)=>verstAnkunft(u,k,G.length));heerAnkunft(G);}}
+      else{const G=U.filter(u=>u.side===sd&&u.state==='wartet'&&u.ank.grp===w.ank.grp).slice(0,Math.max(1,Math.max(VERST_MAX-feld,ges<VERST_GES?Math.min(VERST_MAX+3-feld,VERST_GES-ges):0)));G.forEach((u,k)=>verstAnkunft(u,k,G.length));heerAnkunft(G);}}
   }
 }
 /* Ein ganzes Heer trifft ein (Zange, 23.12.): aus der Richtung, in der es auf der Karte steht. In Flanke oder Rücken erschüttert es den Gegner und macht den eigenen Reihen Mut. */
@@ -7118,7 +7126,7 @@ function blockWeg(u,x,z,tx,tz,vx,vz){   // Geschwindigkeit an den Blöcken entla
    geht die nächste außen herum und packt an der freien Seite oder im Rücken an, statt sich hinten anzustellen. Nur Truppen des Spielers, nur auf freiem Feld. -> _wx,_wz */
 const ANL=[1.6,-1.6,2.1,-2.1,2.6,-2.6,Math.PI,1.1,-1.1],_anB=[];
 function anlauf(u,T,dt){
-  if(WA||FLU||KIS[u.side]||u.ele||u.art||u.engaged||phase!=='schlacht'||T.state==='flieht'||u.fern&&u.mun>0){u.anl=null;return false;}
+  if(WA||FLU||KIS[u.side]||u.anlAus===T.i||u.ele||u.art||u.engaged||phase!=='schlacht'||T.state==='flieht'||u.fern&&u.mun>0){u.anl=null;return false;}
   const tx=T.sn>0?T.mx:T.cx,tz=T.sn>0?T.mz:T.cz,dx=u.cx-tx,dz=u.cz-tz,d=Math.hypot(dx,dz),w0=Math.atan2(dx,dz);
   if(u.anlZ!==T.i){u.anlZ=T.i;u.anl=null;u.anlT=0;u.anlF=false;}
   if(u.anlF||d<9&&!u.anl)return false;
@@ -7269,7 +7277,7 @@ function wankt(u,i){   // Moral 25-35: hinten wenden sich erst einzelne, dann me
 const istRuhe=c=>c>=C.ruhe_bein&&c<=C.ruhe_blick;
 function ruhe(i,c){const K=KIT[sKit[i]];if(!K.cl[c].n.startsWith('ruhe_'))return false;setClip(i,c,.3+Math.random()*.2,true);sGest[i]=5+Math.random()*9;return true;}
 function eigenleben(i,u,st,sp,dt){
-  if(sGest[i]>0){sGest[i]-=dt;if(sp>1.8||st===S_FLIEH||istRuhe(sCur[i])&&(sp>.25||st!==S_FORM||u.feindD<=45||u.fa||u.beschuss>0||u.engaged)){sGest[i]=0;sDreh[i]=0;}return;}
+  if(sGest[i]>0){sGest[i]-=dt;if(sp>1.8||st===S_FLIEH||sGest[i]>0&&istRuhe(sCur[i])&&(sp>.25||st!==S_FORM||u.feindD<=45||u.fa||u.beschuss>0||u.engaged)){sGest[i]=0;sDreh[i]=0;}return;}
   sDreh[i]=0;
   if((sGT[i]-=dt)>0)return;
   const zog=u.zoeg>0;sGT[i]=zog?.4+Math.random():1.2+Math.random()*4.5;
@@ -7466,7 +7474,7 @@ function figuren(dt){
           else if(st===S_KAMPF)ci=!u.linie||u.fern?C.kampf_bereit:u.pauseT>0?(h<5?C.stehen_bereit:C.kampf_bereit):(rw&&h<(u.gat==='hoplit'?8:4))||(!rw&&(i&1)&&h<6&&sFoe[i]>=0)?C.draengen:h===6&&K.schild>0?C.schild_hoch:h===7&&rw>1?C.stehen_bereit:C.kampf_bereit;
           else if(st===S_FORM&&((u.beschuss>0&&K.schild>0)||u.fa==='schildkroete'||u.fa==='schildwall'))ci=C.schild_hoch;
           else if(u.art&&st===S_FORM)ci=(sCur[i]===C.zuenden?null:artPlatz(u,sSlot[i])[3])??C.stehen;
-          else if(!(u.beschuss>0)&&!u.engaged&&(phase!=='schlacht'||u.feindD>(u.fern?u.def.fern.reich+25:95)))ci=h<5?C.stehen_b:C.stehen;   // 26.12.: weit vom Feind steht die Truppe bei Fuß, Waffe aufrecht
+          else if(!(u.beschuss>0)&&!u.engaged&&(phase!=='schlacht'||u.feindD>(u.fern?u.def.fern.reich+25:95))){ci=h<5?C.stehen_b:C.stehen;const q=(h+(spielzeit+i*3.7)/(11+i%7)|0)%7;if(q<4&&!u.fa&&KIT[sKit[i]].cl[C.ruhe_bein+q].n.startsWith('ruhe_'))ci=C.ruhe_bein+q;}   // 29.12.: jeder ruht anders und wechselt für sich (Schleuderer standen alle gleich) · 26.12.: weit vom Feind steht die Truppe bei Fuß, Waffe aufrecht
           else ci=u.linie&&u.feindD<35&&h<5?C.kampf_bereit:h<3&&!u.fern?C.stehen_b:C.stehen_bereit;
           setClip(i,spaet(i,ci,dt),ci===C.sarissa_schraeg||ci===C.sarissa_hoch?sJit[i]*(.18+((i*31)%11)/100):u.fa?sJit[i]:sJit[i]*(.7+((i*31)%61)/100));}}
         }
@@ -8585,10 +8593,25 @@ function gruppenBefehl(x,z,laufen){   // mehrere gewählte Einheiten: nebeneinan
   if(L.length===1){befehl(L[0].i,x,z,laufen);return;}
   if(imVerband(L)){marschOrdnung(L,x,z,laufen);return;}
   let cx=0,cz=0;for(const u of L){cx+=u.cx;cz+=u.cz;}cx/=L.length;cz/=L.length;
-  let dx=x-cx,dz=z-cz;const l=Math.hypot(dx,dz)||1;dx/=l;dz/=l;const px=-dz,pz=dx;
+  let dx=x-cx,dz=z-cz;const l=Math.hypot(dx,dz)||1;dx/=l;dz/=l;const px=-dz,pz=dx,W=L.reduce((s,u)=>s+frontMass(u),0);let t=-W/2;
   L.sort((p,q)=>((p.cx-cx)*px+(p.cz-cz)*pz)-((q.cx-cx)*px+(q.cz-cz)*pz));
-  L.forEach((u,k)=>{const o=(k-(L.length-1)/2)*16;befehl(u.i,x+px*o,z+pz*o,laufen);});
+  L.forEach((u,k)=>{const w=frontMass(u),o=t+w/2;t+=w;befehl(u.i,x+px*o,z+pz*o,laufen);if(l>20)u.zielF=Math.atan2(dx,dz);});   // Trupp an Trupp (29.12., vorher fest 16 m: Lücken)
 }
+/* ---- Front schließen (30.12., Moritz: „dass sie quasi Seite an Seite stehen … keine offene Flanke“): Fußvolk Schulter an Schulter in einer Linie zum Feind, Reiter außen, Schützen und Geschütze dahinter.
+   Die Truppen werden zugleich eine Gruppe und halten beim Marschieren die Linie. Wer einen Nachbarn dicht an der Seite hat, ist dort nicht aus der Flanke zu fassen (gedeckt() in 015). ---- */
+const frontMass=u=>(u.art||u.ele||u.wagen?u.rx*2:(u.br-1)*u.abx*u.fk+1)+1;
+const frontMoeglich=()=>!WA&&selListe().filter(u=>grFrei(u)&&u.state!=='wartet').length>1;
+function frontSchliessen(){
+  const L=selListe().filter(u=>grFrei(u)&&u.state!=='wartet'&&!u.engaged);if(L.length<2||WA){if(phase==='schlacht')hinweis('Wer kämpft, kann sich nicht einreihen.');return false;}
+  let cx=0,cz=0,ex=0,ez=0,n=0;const hint=u=>u.art||u.fern&&u.mun>0&&!u.reit,V0=L.filter(u=>!hint(u)),K=V0.length?V0:L,B=L.filter(u=>!K.includes(u));
+  for(const u of K){cx+=u.cx;cz+=u.cz;}cx/=K.length;cz/=K.length;
+  const F=U.filter(v=>v.side===1&&!gone(v)&&v.state!=='flieht'&&!v.vers).sort((a,b)=>Math.hypot(a.cx-cx,a.cz-cz)-Math.hypot(b.cx-cx,b.cz-cz)).slice(0,5);for(const v of F){ex+=v.cx;ez+=v.cz;n++;}
+  const f=phase==='aufstellung'||!n?0:Math.atan2(ex/n-cx,ez/n-cz),nx=Math.sin(f),nz=Math.cos(f),px=nz,pz=-nx,quer=u=>u.cx*px+u.cz*pz;
+  const R=K.filter(u=>u.reit||u.ele).sort((a,b)=>quer(a)-quer(b)),M=K.filter(u=>!R.includes(u)).sort((a,b)=>quer(a)-quer(b)),mitte=cx*px+cz*pz,li=R.filter((u,k)=>M.length?quer(u)<mitte:k<R.length/2),V=M.length?li.concat(M,R.filter(u=>!li.includes(u))):R;
+  const reihe=(A,ab)=>{const W=A.reduce((s,u)=>s+frontMass(u),0);let t=-W/2;const lim=FELD_X-6-W/2,mx=Math.max(-Math.max(0,lim),Math.min(Math.max(0,lim),cx-nx*ab)),mz=cz-nz*ab;   // passt die Linie nicht mehr aufs Feld, rückt sie zur Mitte
+    for(const u of A){const w=frontMass(u),o=t+w/2;t+=w;const x=(Math.abs(nz)>.7?mx:cx-nx*ab)+px*o,z=mz+pz*o;if(phase==='aufstellung'){platziere(u,x,z);u.f=f;setzSofort(u);}else{befehl(u.i,x,z,laufAn);u.zielF=u.festF=f;}}};
+  reihe(V,0);if(B.length)reihe(B.sort((a,b)=>quer(a)-quer(b)),Math.max(...V.map(u=>u.rz))+Math.max(...B.map(u=>u.rz))+3);
+  if(!imVerband(L)||new Set(L.map(u=>u.grp)).size>1)gruppeBilden();hinweis('Die Front ist geschlossen: Seite an Seite, keine offene Flanke in der Mitte.');ereignis('horn',cx,cz);return true;}
 
 /* ---- Gruppen (28.12., Moritz: „Ich kann keine Truppen gruppieren“): höchstens vier feste Gruppen (u.grp 0–3) der Spielerseite. Ein Tipp auf das Zeichen I bis IV wählt die Gruppe, ein Tipp auf Karte oder Truppe die einzelne Einheit.
    Marsch in Ordnung: Die Abstände bleiben, alle gehen im Schritt der Langsamsten (Geschütze folgen für sich, Fliehende zählen nicht). Nichts davon handelt ohne Befehl. ---- */
@@ -8616,13 +8639,13 @@ function marschOrdnung(L,x,z,laufen){
   for(const u of L){const ox=u.cx-mx,oz=u.cz-mz;if(!befehl(u.i,x+ox*c+oz*s,z-ox*s+oz*c,laufen))continue;u.zielF=wrap(f0+rot);if(M.includes(u))u.gm=gm;}
 }
 function gruppenAngriff(t){   // Verband greift an: jede Einheit nimmt den Gegner, der ihr gegenübersteht (im Umkreis von 40 m um den angetippten); Schützen und Geschütze halten auf den angetippten
-  const L=selListe(),T=U[t];if(!imVerband(L)||!T){for(const a of L)angriff(a.i,t);return;}
+  const L=selListe(),T=U[t];for(const u of L)u.anlAus=-1;if(!imVerband(L)||!T){for(const a of L)angriff(a.i,t);return;}
   const nah=L.filter(u=>!(u.fern&&u.mun>0)&&!u.art);for(const u of L)if(!nah.includes(u))angriff(u.i,t);
   if(!nah.length)return;
   let cx=0,cz=0;for(const u of nah){cx+=u.cx;cz+=u.cz;}cx/=nah.length;cz/=nah.length;const l=Math.hypot(T.cx-cx,T.cz-cz)||1,px=-(T.cz-cz)/l,pz=(T.cx-cx)/l,quer=v=>v.cx*px+v.cz*pz;
   let Z=U.filter(v=>v.side!==0&&!gone(v)&&v.state!=='flieht'&&!v.vers&&Math.hypot(v.cx-T.cx,v.cz-T.cz)<40);if(!Z.includes(T))Z=[T];
   Z.sort((a,b)=>Math.hypot(a.cx-T.cx,a.cz-T.cz)-Math.hypot(b.cx-T.cx,b.cz-T.cz));Z=Z.slice(0,nah.length).sort((a,b)=>quer(a)-quer(b));
-  nah.sort((a,b)=>quer(a)-quer(b)).forEach((u,k)=>angriff(u.i,Z[Math.floor(k*Z.length/nah.length)].i));
+  nah.sort((a,b)=>quer(a)-quer(b)).forEach((u,k)=>{const z=Z[Math.floor(k*Z.length/nah.length)].i;angriff(u.i,z);if(nah.length<=Z.length*3)u.anlAus=z;});   // die geschlossene Front bleibt beisammen, niemand schert zur Flanke aus
 }
 
 /* ---- Sturm (22.12.): Befehle gegen Tor und Mauer, Schaden, Steine von der Mauer, Führung beider Seiten ---- */
@@ -9052,7 +9075,7 @@ function uiBauen(){
 function gzSetzen(o,u){const g=u.side===0&&u.grp!=null&&grFrei(u)&&mitglieder(u.grp).length>1?u.grp:-1;klasse(o.gz,'an',g>=0);if(g>=0)hrefSet(o.gu,'gz'+g);}
 function zustand(u){   // -> [Zeichen, Text]
   if(pausiert&&phase==='schlacht'&&u.side===0&&!gone(u)&&u.state!=='flieht'){const v=vorgemerkt(u);if(v)return v;}
-  if(u.state==='wartet')return['zs-steht',phase==='schlacht'&&schlachtZ>=u.ank.t?'rückt nach':'in '+Math.max(1,Math.ceil(u.ank.t-schlachtZ))+' s'];
+  if(u.state==='wartet')return['zs-steht',phase==='schlacht'&&schlachtZ>=u.ank.t?'wartet auf Platz':'in '+Math.max(1,Math.ceil(u.ank.t-schlachtZ))+' s'];
   if(u.state==='geflohen')return['zs-flucht','geflohen'];
   if(u.state==='aufgerieben')return['zs-kampf','aufgerieben'];
   if(u.state==='flieht')return['zs-flucht','flieht!'];
@@ -9131,6 +9154,7 @@ function hilfeZeigen(){const e=$('hgesten'),an=phase==='aufstellung'&&OPT.hilfen
 let FE_AUF=false;
 function feindeKlappen(auf){if(FE_AUF===auf)return;FE_AUF=auf;FLA.t=-1e9;uiAktualisieren();}
 SYMB.gruppe='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0cf8c"/><stop offset=".55" stop-color="#b98a44"/><stop offset="1" stop-color="#6f4b1f"/></linearGradient></defs><g fill="url(#g)" stroke="#2a1a0a" stroke-width="4" stroke-linejoin="round"><path d="M8 24h28v24c0 10-7 15-14 18-7-3-14-8-14-18z"/><path d="M76 24h28v24c0 10-7 15-14 18-7-3-14-8-14-18z"/><path d="M39 34h34v30c0 13-8 19-17 23-9-4-17-10-17-23z"/></g><path d="M14 98h84" stroke="#2a1a0a" stroke-width="14" stroke-linecap="round"/><path d="M14 98h84" stroke="url(#g)" stroke-width="8" stroke-linecap="round"/></svg>');
+SYMB.front='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0cf8c"/><stop offset=".55" stop-color="#b98a44"/><stop offset="1" stop-color="#6f4b1f"/></linearGradient></defs><g fill="url(#g)" stroke="#2a1a0a" stroke-width="4" stroke-linejoin="round"><path d="M8 30h24v34c0 11-5 17-12 21-7-4-12-10-12-21z"/><circle cx="20" cy="54" r="4.5"/><path d="M32 30h24v34c0 11-5 17-12 21-7-4-12-10-12-21z"/><circle cx="44" cy="54" r="4.5"/><path d="M56 30h24v34c0 11-5 17-12 21-7-4-12-10-12-21z"/><circle cx="68" cy="54" r="4.5"/><path d="M80 30h24v34c0 11-5 17-12 21-7-4-12-10-12-21z"/><circle cx="92" cy="54" r="4.5"/></g><path d="M14 98h84" stroke="#2a1a0a" stroke-width="14" stroke-linecap="round"/><path d="M14 98h84" stroke="url(#g)" stroke-width="8" stroke-linecap="round"/></svg>');
 SYMB.ordnung='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0cf8c"/><stop offset=".55" stop-color="#b98a44"/><stop offset="1" stop-color="#6f4b1f"/></linearGradient></defs><g fill="url(#g)" stroke="#2a1a0a" stroke-width="4" stroke-linejoin="round"><path d="M45 12h22L56 28z"/><path d="M8 40h28v16H8zM42 40h28v16H42zM76 40h28v16H76zM25 66h28v16H25zM59 66h28v16H59z"/><path d="M44 101l12-13 12 13z"/></g></svg>');
 SYMB.richtung='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0cf8c"/><stop offset=".55" stop-color="#b98a44"/><stop offset="1" stop-color="#6f4b1f"/></linearGradient></defs><g fill="none" stroke="#2a1a0a" stroke-width="17" stroke-linecap="round"><path d="M26 78a34 34 0 1 1 60 0"/></g><g fill="none" stroke="url(#g)" stroke-width="11" stroke-linecap="round"><path d="M26 78a34 34 0 1 1 60 0"/></g><path d="M70 76l18 24 14-27z" fill="url(#g)" stroke="#2a1a0a" stroke-width="4" stroke-linejoin="round"/><path d="M56 44l13 26H43z" fill="url(#g)" stroke="#2a1a0a" stroke-width="4" stroke-linejoin="round"/></svg>');
 SYMB.feuerpfeil='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0cf8c"/><stop offset=".55" stop-color="#b98a44"/><stop offset="1" stop-color="#6f4b1f"/></linearGradient></defs><path d="M14 98L70 42" stroke="#2a1a0a" stroke-width="13" stroke-linecap="round"/><path d="M14 98L70 42" stroke="url(#g)" stroke-width="7" stroke-linecap="round"/><g fill="url(#g)" stroke="#2a1a0a" stroke-width="4" stroke-linejoin="round"><path d="M10 82l12 8-2 14-9-9zM24 68l12 8 14-2-9-9z"/><path d="M58 40c-2-14 6-20 14-24-2 8 2 10 6 8 2-8 8-14 18-18-4 10 6 18 2 32-4 14-16 20-28 16-8-3-11-8-12-14z"/><path d="M70 44c0-6 4-9 8-12 0 5 3 6 6 4 2 6 0 14-6 16-4 1-8-2-8-8z"/></g></svg>');
@@ -9224,6 +9248,7 @@ function uiAktualisieren(){
    $('bLauf').hidden=phase!=='schlacht'||!hz;$('bHalt').hidden=$('bForm').hidden=$('bRicht').hidden=!hz;btnText('bRicht','Drehen',RICHT?'tippe die Richtung an':'Blickrichtung');btnBild('bRicht','richtung');klasse($('bRicht'),'an',RICHT);btnZwei('bLauf','Gehen','Laufen',laufAn?1:0,laufAn?'im Laufschritt':'im Schritt');btnBild('bLauf',laufAn?'laufen':'schritt');klasse($('bLauf'),'an',laufAn);}
   {const gk=phase==='aufstellung'||phase==='schlacht'?gruppeKnopf():null;$('bGruppe').hidden=!gk;
    if(gk){btnText('bGruppe',gk==='loesen'?'Trennen':'Gruppe',gk==='loesen'?'Gruppe auflösen':'fest verbinden');btnBild('bGruppe','gruppe');klasse($('bGruppe'),'an',gk==='loesen');}}
+  {const fm=(phase==='aufstellung'||phase==='schlacht')&&frontMoeglich();$('bFront').hidden=!fm;if(fm){btnText('bFront','Front','schließen');btnBild('bFront','front');}}
   $('bPlaenk').hidden=!(hz&&hz.fern&&!hz.art);
   $('bLoesen').hidden=!(hz&&hz.def.reit&&!hz.def.ele&&phase==='schlacht');
   {const gu=phase==='schlacht'?genU(0):null;$('bSammeln').hidden=$('bAnfeuern').hidden=!gu;
@@ -9389,6 +9414,7 @@ $('bLauf').onclick=()=>{laufAn=!laufAn;for(const u of selListe())if(u.hasDest&&u
 $('bHalt').onclick=()=>{
   const L=selListe();if(!L.length)return;const s=L[0].stance==='angreifen'?'halten':'angreifen';
   for(const u of L){u.stance=s;if(s==='angreifen'&&!u.fern&&!u.engaged&&u.atkT<0&&phase==='schlacht')autoZiel(u);}uiAktualisieren();};
+$('bFront').onclick=()=>{frontSchliessen();uiAktualisieren();};
 $('bGruppe').onclick=()=>{const k=gruppeKnopf();if(k==='loesen')gruppeLoesen();else if(k)gruppeBilden();uiAktualisieren();};
 $('bOrdnung').onclick=()=>{ordnAn=!ordnAn;ordnStand='';uiAktualisieren();};
 {const x=$('ordn').querySelector('.x');x.addEventListener('pointerdown',e=>e.stopPropagation());x.onclick=()=>{ordnungZu();};}
@@ -9404,7 +9430,7 @@ $('bPause').onclick=()=>{pausiert=!pausiert;uiAktualisieren();};
 $('bBlick').onclick=()=>blickWechsel();
 $('bTempo').onclick=()=>{const T=[.5,1,2,4];tempoV=T[(T.indexOf(tempoV)+1)%T.length]||1;hinweis('Tempo '+tempoTxt(tempoV)+'×'+(tempoV<1?' – halb so schnell':tempoV===1?' – gewöhnlich':' – schneller')+'  (½ · 1 · 2 · 4)');uiAktualisieren();};
 $('bGrafik').onclick=()=>setGrafik(GRAFIK_ORDNUNG[(GRAFIK_ORDNUNG.indexOf(grafikName)+1)%3]);
-for(const id of['bOrdnung','bBegin','bAlle','bGruppe','bLauf','bHalt','bPlaenk','bLoesen','bForm','bRicht','bFaeh','bSammeln','bAnfeuern','bPause','bTempo','bBlick','bGrafik','bTon','bRueck'])$(id).addEventListener('pointerdown',e=>e.stopPropagation());
+for(const id of['bOrdnung','bBegin','bAlle','bGruppe','bFront','bLauf','bHalt','bPlaenk','bLoesen','bForm','bRicht','bFaeh','bSammeln','bAnfeuern','bPause','bTempo','bBlick','bGrafik','bTon','bRueck'])$(id).addEventListener('pointerdown',e=>e.stopPropagation());
 
 
 /* ====================================================================================================
@@ -13721,6 +13747,7 @@ _wz:(a,b,c,d,p)=>{let x=c,z=d;if(WA&&wandZiel(a,b,c,d,true)){x=_fx;z=_fz;}const 
   verst(i){const u=U[i];return u?{vers:!!u.vers,aufT:+u.aufT.toFixed(2),wald:+WF(u.cx,u.cz).toFixed(2),zustand:zustand(u)[1],ring:u.ring?u.ring.visible:null,bannerAus:u.side===1&&!!u.vers,fkVerst:!!(feinde.find(f=>f.i===i)&&feinde.find(f=>f.i===i).d.classList.contains('verst'))}:null;},
   get hinterhalt(){return zaehler.hinterhalt;},
   get _mp(){return MP;},get _zz(){return ZZ;},_ram(){if(!WA||!WA.ramM||!WA.ramM.visible)return null;const p=WA.ramM.position,v=new THREE.Vector3(p.x,p.y+1.4,p.z).project(camera);return[(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight];},_tippen(x,y){tippen(x,y);},_wzz(q){return qz(q,0);},_mauerAuf(k,L){return mauerAuf(WA.L[k],L.map(i=>U[i]));},_mannPunkt(i){const u=U[i],id=u.occ.find(q=>q>=0);_v.set(sX[id],H(sX[id],sZ[id])+sWY[id]+1.1,sZ[id]).project(camera);return[(_v.x+1)/2*innerWidth,(1-_v.y)/2*innerHeight];},   // nur für Tests
+  gedeckt(i,s){return gedeckt(U[i],s);},marsch(x,z){gruppenBefehl(x,z,false);},front(L){selM.clear();for(const i of L)selM.add(i);sel=L[0];return frontSchliessen();},frontMass(i){return frontMass(U[i]);},
   haltung(i,s){if(U[i])U[i].stance=s;},ordnung_(k){return ordnungWaehlen(k);},ordnungen(){return ordnungen(eigene());},ordnungSpeichern(k){return ordnungSpeichern(k);},ordnungMass(){return eigene().map(u=>({i:u.i,r:oRolle(u),x:u.cx,z:u.cz,w:oBreit(u),t:oTief(u),nass:!!FLU&&Math.abs(u.cz-flussZ(u.cx))<FLWB&&!imFurt(u.cx,u.cz)}));},gruppe(L){selM.clear();for(const i of L)selM.add(i);sel=L.length?L[0]:-1;const k=gruppeBilden();uiAktualisieren();return k;},marsch(x,z,l){gruppenBefehl(x,z,!!l);},greif(t){gruppenAngriff(t);},partikel(sek){for(let t=0;t<sek;t+=.05){staubEmission(.05);staubSchritt(.05);}},rechne(sek,dt){dt=dt||1/30;for(let t=0;t<sek&&phase==='schlacht';t+=dt)schritt(dt);return phase;},   // nur Tests: Rechenlauf ohne Bild
   ordnung(){   // nur Tests: je kämpfender Fußeinheit Anteil der Männer mit Feind im Rücken (Knäuel) und mittlerer Abstand zum Platz
     let n=0,m=0,ab=0;for(let i=0;i<NA;i++){if(sSt[i]!==S_KAMPF||sRt[i])continue;const u=U[sUnit[i]];if(u.art||!u.engaged)continue;n++;slotPos(u,sSlot[i],i);ab+=Math.hypot(_tx-sX[i],_tz-sZ[i]);

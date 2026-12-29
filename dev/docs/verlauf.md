@@ -964,3 +964,8 @@ Frühere Balance-Messungen liefen ohne Feldherrenzuschlag und zeigten den Fehler
 - Kampagnenschlachten laden im Gefecht alle drei Kampfstücke (vorher nur eines).
 - Haut-Sprenkel: Textur wird an Dreieckskanten mit `centroid` gelesen. In der Cloud waren die Punkte nicht nachzustellen, Wirkung nur am iPad prüfbar.
 Tests: integ 24, ui2 20, sturm 7, form 24, loesen 6, krise 48, kinomoment 20, schlachtton 12, tonwache, schlachtstand 11, smoke 4, alle bestanden. Echtes iPad nicht getestet.
+
+## v500 (30.12.): Front schließen
+Wunsch Moritz: Trupps „Seite an Seite“, keine offene Flanke. `frontSchliessen()` (020) reiht das gewählte Fußvolk lückenlos auf, Reiter an die Enden, Schützen und Geschütze dahinter, bildet eine Gruppe. `gedeckt()` (015): ein eigener Trupp dicht an der Seite schützt diese Flanke, gilt für beide Heere. `gruppenBefehl` stellt nach wirklicher Breite auf statt fest 16 m. Greift eine Gruppe an, schert niemand zur Flanke aus (`anlAus`).
+Dazu: wartende Männer wechseln je für sich die Ruhehaltung; Verstärkung darf bis 13 je Seite, solange insgesamt weniger als 16 Truppen stehen.
+Tests: front_t 9, ui2 20, integ 24, sturm 7, form 24, loesen 6, ueberzahl 4. Echtes iPad nicht getestet.

@@ -84,7 +84,7 @@ function uiBauen(){
 function gzSetzen(o,u){const g=u.side===0&&u.grp!=null&&grFrei(u)&&mitglieder(u.grp).length>1?u.grp:-1;klasse(o.gz,'an',g>=0);if(g>=0)hrefSet(o.gu,'gz'+g);}
 function zustand(u){   // -> [Zeichen, Text]
   if(pausiert&&phase==='schlacht'&&u.side===0&&!gone(u)&&u.state!=='flieht'){const v=vorgemerkt(u);if(v)return v;}
-  if(u.state==='wartet')return['zs-steht',phase==='schlacht'&&schlachtZ>=u.ank.t?'rückt nach':'in '+Math.max(1,Math.ceil(u.ank.t-schlachtZ))+' s'];
+  if(u.state==='wartet')return['zs-steht',phase==='schlacht'&&schlachtZ>=u.ank.t?'wartet auf Platz':'in '+Math.max(1,Math.ceil(u.ank.t-schlachtZ))+' s'];
   if(u.state==='geflohen')return['zs-flucht','geflohen'];
   if(u.state==='aufgerieben')return['zs-kampf','aufgerieben'];
   if(u.state==='flieht')return['zs-flucht','flieht!'];
@@ -163,6 +163,7 @@ function hilfeZeigen(){const e=$('hgesten'),an=phase==='aufstellung'&&OPT.hilfen
 let FE_AUF=false;
 function feindeKlappen(auf){if(FE_AUF===auf)return;FE_AUF=auf;FLA.t=-1e9;uiAktualisieren();}
 SYMB.gruppe='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0cf8c"/><stop offset=".55" stop-color="#b98a44"/><stop offset="1" stop-color="#6f4b1f"/></linearGradient></defs><g fill="url(#g)" stroke="#2a1a0a" stroke-width="4" stroke-linejoin="round"><path d="M8 24h28v24c0 10-7 15-14 18-7-3-14-8-14-18z"/><path d="M76 24h28v24c0 10-7 15-14 18-7-3-14-8-14-18z"/><path d="M39 34h34v30c0 13-8 19-17 23-9-4-17-10-17-23z"/></g><path d="M14 98h84" stroke="#2a1a0a" stroke-width="14" stroke-linecap="round"/><path d="M14 98h84" stroke="url(#g)" stroke-width="8" stroke-linecap="round"/></svg>');
+SYMB.front='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0cf8c"/><stop offset=".55" stop-color="#b98a44"/><stop offset="1" stop-color="#6f4b1f"/></linearGradient></defs><g fill="url(#g)" stroke="#2a1a0a" stroke-width="4" stroke-linejoin="round"><path d="M8 30h24v34c0 11-5 17-12 21-7-4-12-10-12-21z"/><circle cx="20" cy="54" r="4.5"/><path d="M32 30h24v34c0 11-5 17-12 21-7-4-12-10-12-21z"/><circle cx="44" cy="54" r="4.5"/><path d="M56 30h24v34c0 11-5 17-12 21-7-4-12-10-12-21z"/><circle cx="68" cy="54" r="4.5"/><path d="M80 30h24v34c0 11-5 17-12 21-7-4-12-10-12-21z"/><circle cx="92" cy="54" r="4.5"/></g><path d="M14 98h84" stroke="#2a1a0a" stroke-width="14" stroke-linecap="round"/><path d="M14 98h84" stroke="url(#g)" stroke-width="8" stroke-linecap="round"/></svg>');
 SYMB.ordnung='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0cf8c"/><stop offset=".55" stop-color="#b98a44"/><stop offset="1" stop-color="#6f4b1f"/></linearGradient></defs><g fill="url(#g)" stroke="#2a1a0a" stroke-width="4" stroke-linejoin="round"><path d="M45 12h22L56 28z"/><path d="M8 40h28v16H8zM42 40h28v16H42zM76 40h28v16H76zM25 66h28v16H25zM59 66h28v16H59z"/><path d="M44 101l12-13 12 13z"/></g></svg>');
 SYMB.richtung='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0cf8c"/><stop offset=".55" stop-color="#b98a44"/><stop offset="1" stop-color="#6f4b1f"/></linearGradient></defs><g fill="none" stroke="#2a1a0a" stroke-width="17" stroke-linecap="round"><path d="M26 78a34 34 0 1 1 60 0"/></g><g fill="none" stroke="url(#g)" stroke-width="11" stroke-linecap="round"><path d="M26 78a34 34 0 1 1 60 0"/></g><path d="M70 76l18 24 14-27z" fill="url(#g)" stroke="#2a1a0a" stroke-width="4" stroke-linejoin="round"/><path d="M56 44l13 26H43z" fill="url(#g)" stroke="#2a1a0a" stroke-width="4" stroke-linejoin="round"/></svg>');
 SYMB.feuerpfeil='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0cf8c"/><stop offset=".55" stop-color="#b98a44"/><stop offset="1" stop-color="#6f4b1f"/></linearGradient></defs><path d="M14 98L70 42" stroke="#2a1a0a" stroke-width="13" stroke-linecap="round"/><path d="M14 98L70 42" stroke="url(#g)" stroke-width="7" stroke-linecap="round"/><g fill="url(#g)" stroke="#2a1a0a" stroke-width="4" stroke-linejoin="round"><path d="M10 82l12 8-2 14-9-9zM24 68l12 8 14-2-9-9z"/><path d="M58 40c-2-14 6-20 14-24-2 8 2 10 6 8 2-8 8-14 18-18-4 10 6 18 2 32-4 14-16 20-28 16-8-3-11-8-12-14z"/><path d="M70 44c0-6 4-9 8-12 0 5 3 6 6 4 2 6 0 14-6 16-4 1-8-2-8-8z"/></g></svg>');
@@ -256,6 +257,7 @@ function uiAktualisieren(){
    $('bLauf').hidden=phase!=='schlacht'||!hz;$('bHalt').hidden=$('bForm').hidden=$('bRicht').hidden=!hz;btnText('bRicht','Drehen',RICHT?'tippe die Richtung an':'Blickrichtung');btnBild('bRicht','richtung');klasse($('bRicht'),'an',RICHT);btnZwei('bLauf','Gehen','Laufen',laufAn?1:0,laufAn?'im Laufschritt':'im Schritt');btnBild('bLauf',laufAn?'laufen':'schritt');klasse($('bLauf'),'an',laufAn);}
   {const gk=phase==='aufstellung'||phase==='schlacht'?gruppeKnopf():null;$('bGruppe').hidden=!gk;
    if(gk){btnText('bGruppe',gk==='loesen'?'Trennen':'Gruppe',gk==='loesen'?'Gruppe auflösen':'fest verbinden');btnBild('bGruppe','gruppe');klasse($('bGruppe'),'an',gk==='loesen');}}
+  {const fm=(phase==='aufstellung'||phase==='schlacht')&&frontMoeglich();$('bFront').hidden=!fm;if(fm){btnText('bFront','Front','schließen');btnBild('bFront','front');}}
   $('bPlaenk').hidden=!(hz&&hz.fern&&!hz.art);
   $('bLoesen').hidden=!(hz&&hz.def.reit&&!hz.def.ele&&phase==='schlacht');
   {const gu=phase==='schlacht'?genU(0):null;$('bSammeln').hidden=$('bAnfeuern').hidden=!gu;
@@ -421,6 +423,7 @@ $('bLauf').onclick=()=>{laufAn=!laufAn;for(const u of selListe())if(u.hasDest&&u
 $('bHalt').onclick=()=>{
   const L=selListe();if(!L.length)return;const s=L[0].stance==='angreifen'?'halten':'angreifen';
   for(const u of L){u.stance=s;if(s==='angreifen'&&!u.fern&&!u.engaged&&u.atkT<0&&phase==='schlacht')autoZiel(u);}uiAktualisieren();};
+$('bFront').onclick=()=>{frontSchliessen();uiAktualisieren();};
 $('bGruppe').onclick=()=>{const k=gruppeKnopf();if(k==='loesen')gruppeLoesen();else if(k)gruppeBilden();uiAktualisieren();};
 $('bOrdnung').onclick=()=>{ordnAn=!ordnAn;ordnStand='';uiAktualisieren();};
 {const x=$('ordn').querySelector('.x');x.addEventListener('pointerdown',e=>e.stopPropagation());x.onclick=()=>{ordnungZu();};}
@@ -436,6 +439,6 @@ $('bPause').onclick=()=>{pausiert=!pausiert;uiAktualisieren();};
 $('bBlick').onclick=()=>blickWechsel();
 $('bTempo').onclick=()=>{const T=[.5,1,2,4];tempoV=T[(T.indexOf(tempoV)+1)%T.length]||1;hinweis('Tempo '+tempoTxt(tempoV)+'×'+(tempoV<1?' – halb so schnell':tempoV===1?' – gewöhnlich':' – schneller')+'  (½ · 1 · 2 · 4)');uiAktualisieren();};
 $('bGrafik').onclick=()=>setGrafik(GRAFIK_ORDNUNG[(GRAFIK_ORDNUNG.indexOf(grafikName)+1)%3]);
-for(const id of['bOrdnung','bBegin','bAlle','bGruppe','bLauf','bHalt','bPlaenk','bLoesen','bForm','bRicht','bFaeh','bSammeln','bAnfeuern','bPause','bTempo','bBlick','bGrafik','bTon','bRueck'])$(id).addEventListener('pointerdown',e=>e.stopPropagation());
+for(const id of['bOrdnung','bBegin','bAlle','bGruppe','bFront','bLauf','bHalt','bPlaenk','bLoesen','bForm','bRicht','bFaeh','bSammeln','bAnfeuern','bPause','bTempo','bBlick','bGrafik','bTon','bRueck'])$(id).addEventListener('pointerdown',e=>e.stopPropagation());
 
 

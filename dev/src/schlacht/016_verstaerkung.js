@@ -1,15 +1,16 @@
 /* ---- Verstärkung (R5, 31.10.): Einheiten mit Beschreibung verst:{t,rand} warten (state 'wartet', unsichtbar, zählen nicht). Regel je Seite: die nächste (kleinste t) trifft ein, wenn
    ihre Zeit t erreicht ist UND weniger als VERST_MAX Einheiten auf dem Feld stehen (fliehende zählen mit, bis sie das Feld verlassen haben) UND seit der letzten Ankunft der Seite 10 s vergangen sind;
    hat die Seite gar keine kampffähige Einheit mehr auf dem Feld, kommt sie sofort. Eintritt am Rand (links/rechts/hinten), eigene Einheiten marschieren ein Stück ins Feld. ---- */
-const VERST_MAX=10,VERST_ABST=10,verstLetzt=[-99,-99];
+const VERST_MAX=10,VERST_GES=16,VERST_ABST=10,verstLetzt=[-99,-99];
 function verstTick(){
   for(let sd=0;sd<2;sd++){
     let w=null;for(const u of U)if(u.side===sd&&u.state==='wartet'&&(!w||u.ank.t<w.ank.t))w=u;
     if(!w)continue;
-    let feld=0,leer=true;for(const u of U)if(u.side===sd&&!gone(u)){feld++;if(u.state!=='flieht')leer=false;}
-    if(leer||(schlachtZ>=w.ank.t&&feld<VERST_MAX&&schlachtZ-verstLetzt[sd]>=VERST_ABST)){
+    let feld=0,ges=0,leer=true;for(const u of U)if(!gone(u)&&u.state!=='wartet'){ges++;if(u.side===sd){feld++;if(u.state!=='flieht')leer=false;}}
+    const platz=feld<VERST_MAX||feld<VERST_MAX+3&&ges<VERST_GES;   // 29.12.: sind auf dem Feld weniger Truppen übrig, darf auch die elfte kommen (sie stand sonst bis zum Schluss auf „rückt nach“)
+    if(leer||(schlachtZ>=w.ank.t&&platz&&schlachtZ-verstLetzt[sd]>=VERST_ABST)){
       if(w.ank.grp==null)verstAnkunft(w,0,1);
-      else{const G=U.filter(u=>u.side===sd&&u.state==='wartet'&&u.ank.grp===w.ank.grp).slice(0,Math.max(1,VERST_MAX-feld));G.forEach((u,k)=>verstAnkunft(u,k,G.length));heerAnkunft(G);}}
+      else{const G=U.filter(u=>u.side===sd&&u.state==='wartet'&&u.ank.grp===w.ank.grp).slice(0,Math.max(1,Math.max(VERST_MAX-feld,ges<VERST_GES?Math.min(VERST_MAX+3-feld,VERST_GES-ges):0)));G.forEach((u,k)=>verstAnkunft(u,k,G.length));heerAnkunft(G);}}
   }
 }
 /* Ein ganzes Heer trifft ein (Zange, 23.12.): aus der Richtung, in der es auf der Karte steht. In Flanke oder Rücken erschüttert es den Gegner und macht den eigenen Reihen Mut. */
