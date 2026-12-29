@@ -1,0 +1,1 @@
+[{"n": "mem", "c": "node -r ./cloud.js verlauf_speicher.js hoch"}, {"n": "memm", "c": "node -r ./cloud.js verlauf_speicher.js mittel"}, {"n": "schnee", "c": "node -r ./cloud.js gras_bild.js schnee"}]
