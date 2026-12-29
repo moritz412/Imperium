@@ -1,0 +1,395 @@
+PASS 37 Kampagnen vorhanden  37
+PASS caesar: Start, Verweise, Bilder  []
+PASS caesar: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":52,"heimat":0}
+PASS caesar: Bauziele nach heutigen Regeln möglich  []
+PASS caesar: Aufgabenkette (12 Schritte) bis zum Sieg  "win"
+PASS caesar: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":12,"hauptstadtWeg":null}
+PASS caesar: keine Fehler in Konsole und Texten  []
+PASS republik: Start, Verweise, Bilder  []
+PASS republik: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":3,"heimat":0}
+PASS republik: Bauziele nach heutigen Regeln möglich  []
+PASS republik: Aufgabenkette (13 Schritte) bis zum Sieg  "win"
+PASS republik: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":3,"hauptstadtWeg":null}
+PASS republik: keine Fehler in Konsole und Texten  []
+PASS hannibal: Start, Verweise, Bilder  []
+PASS hannibal: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":64,"heimat":0}
+PASS hannibal: Bauziele nach heutigen Regeln möglich  []
+PASS hannibal: Aufgabenkette (10 Schritte) bis zum Sieg  "win"
+PASS hannibal: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":9,"hauptstadtWeg":null}
+PASS hannibal: keine Fehler in Konsole und Texten  []
+PASS karl: Start, Verweise, Bilder  []
+PASS karl: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":169,"heimat":0}
+PASS karl: Bauziele nach heutigen Regeln möglich  []
+PASS karl: Aufgabenkette (12 Schritte) bis zum Sieg  "win"
+PASS karl: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":18,"hauptstadtWeg":null}
+PASS karl: keine Fehler in Konsole und Texten  []
+PASS wikinger: Start, Verweise, Bilder  []
+PASS wikinger: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":-17,"heimat":0}
+PASS wikinger: Bauziele nach heutigen Regeln möglich  []
+PASS wikinger: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS wikinger: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":3,"hauptstadtWeg":null}
+PASS wikinger: keine Fehler in Konsole und Texten  []
+PASS kleopatra: Start, Verweise, Bilder  []
+PASS kleopatra: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":65,"heimat":0}
+PASS kleopatra: Bauziele nach heutigen Regeln möglich  []
+PASS kleopatra: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS kleopatra: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":6,"hauptstadtWeg":null}
+PASS kleopatra: keine Fehler in Konsole und Texten  []
+PASS kaleb: Start, Verweise, Bilder  []
+PASS kaleb: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":77,"heimat":0}
+PASS kaleb: Bauziele nach heutigen Regeln möglich  []
+PASS kaleb: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS kaleb: 20 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":20,"res":null,"why":"","provs":8,"hauptstadtWeg":null}
+PASS kaleb: Hauptstadt hält 20 Runden ohne Handeln  null
+PASS kaleb: keine Fehler in Konsole und Texten  []
+PASS augustus: Start, Verweise, Bilder  []
+PASS augustus: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":118,"heimat":0}
+PASS augustus: Bauziele nach heutigen Regeln möglich  []
+PASS augustus: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS augustus: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":22,"hauptstadtWeg":null}
+PASS augustus: keine Fehler in Konsole und Texten  []
+PASS cuauhtemoc: Start, Verweise, Bilder  []
+PASS cuauhtemoc: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":53,"heimat":0}
+PASS cuauhtemoc: Bauziele nach heutigen Regeln möglich  []
+PASS cuauhtemoc: Aufgabenkette (7 Schritte) bis zum Sieg  "win"
+PASS cuauhtemoc: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":2,"hauptstadtWeg":null}
+PASS cuauhtemoc: keine Fehler in Konsole und Texten  []
+PASS hundert: Start, Verweise, Bilder  []
+PASS hundert: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":217,"heimat":0}
+PASS hundert: Bauziele nach heutigen Regeln möglich  []
+PASS hundert: Aufgabenkette (7 Schritte) bis zum Sieg  "win"
+PASS hundert: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":27,"hauptstadtWeg":null}
+PASS hundert: keine Fehler in Konsole und Texten  []
+PASS harun: Start, Verweise, Bilder  []
+PASS harun: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":200,"heimat":0}
+PASS harun: Bauziele nach heutigen Regeln möglich  []
+PASS harun: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS harun: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":34,"hauptstadtWeg":null}
+PASS harun: keine Fehler in Konsole und Texten  []
+PASS saladin: Start, Verweise, Bilder  []
+PASS saladin: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":30,"heimat":0}
+PASS saladin: Bauziele nach heutigen Regeln möglich  []
+PASS saladin: Aufgabenkette (10 Schritte) bis zum Sieg  "win"
+PASS saladin: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":6,"hauptstadtWeg":null}
+PASS saladin: keine Fehler in Konsole und Texten  []
+PASS mongolen: Start, Verweise, Bilder  []
+PASS mongolen: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":0,"heimat":118}
+PASS mongolen: Bauziele nach heutigen Regeln möglich  []
+PASS mongolen: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS mongolen: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":5,"hauptstadtWeg":null}
+PASS mongolen: keine Fehler in Konsole und Texten  []
+PASS mansa: Start, Verweise, Bilder  []
+PASS mansa: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":83,"heimat":0}
+PASS mansa: Bauziele nach heutigen Regeln möglich  []
+PASS mansa: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS mansa: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":7,"hauptstadtWeg":null}
+PASS mansa: keine Fehler in Konsole und Texten  []
+PASS venedig: Start, Verweise, Bilder  []
+PASS venedig: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":0,"heimat":54}
+PASS venedig: Bauziele nach heutigen Regeln möglich  []
+PASS venedig: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS venedig: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":3,"hauptstadtWeg":null}
+PASS venedig: keine Fehler in Konsole und Texten  []
+PASS suleiman: Start, Verweise, Bilder  []
+PASS suleiman: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":631,"heimat":0}
+PASS suleiman: Bauziele nach heutigen Regeln möglich  []
+PASS suleiman: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS suleiman: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":39,"hauptstadtWeg":null}
+PASS suleiman: keine Fehler in Konsole und Texten  []
+PASS napoleon: Start, Verweise, Bilder  []
+PASS napoleon: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":198,"heimat":0}
+PASS napoleon: Bauziele nach heutigen Regeln möglich  []
+PASS napoleon: Aufgabenkette (10 Schritte) bis zum Sieg  "win"
+PASS napoleon: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":33,"hauptstadtWeg":null}
+PASS napoleon: keine Fehler in Konsole und Texten  []
+PASS kastilien: Start, Verweise, Bilder  []
+PASS kastilien: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":119,"heimat":0}
+PASS kastilien: Bauziele nach heutigen Regeln möglich  []
+PASS kastilien: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS kastilien: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":11,"hauptstadtWeg":null}
+PASS kastilien: keine Fehler in Konsole und Texten  []
+PASS portugal: Start, Verweise, Bilder  []
+PASS portugal: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":0,"heimat":59}
+PASS portugal: Bauziele nach heutigen Regeln möglich  []
+PASS portugal: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS portugal: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":5,"hauptstadtWeg":null}
+PASS portugal: keine Fehler in Konsole und Texten  []
+PASS ostindien: Start, Verweise, Bilder  []
+PASS ostindien: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":0,"heimat":82}
+PASS ostindien: Bauziele nach heutigen Regeln möglich  []
+PASS ostindien: Aufgabenkette (10 Schritte) bis zum Sieg  "win"
+PASS ostindien: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":3,"hauptstadtWeg":null}
+PASS ostindien: keine Fehler in Konsole und Texten  []
+PASS akbar: Start, Verweise, Bilder  []
+PASS akbar: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":53,"heimat":0}
+PASS akbar: Bauziele nach heutigen Regeln möglich  []
+PASS akbar: Aufgabenkette (10 Schritte) bis zum Sieg  "win"
+PASS akbar: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":5,"hauptstadtWeg":null}
+PASS akbar: keine Fehler in Konsole und Texten  []
+PASS pachacutec: Start, Verweise, Bilder  []
+PASS pachacutec: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":61,"heimat":0}
+PASS pachacutec: Bauziele nach heutigen Regeln möglich  []
+PASS pachacutec: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS pachacutec: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":1,"hauptstadtWeg":null}
+PASS pachacutec: keine Fehler in Konsole und Texten  []
+PASS usa: Start, Verweise, Bilder  []
+PASS usa: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":66,"heimat":0}
+PASS usa: Bauziele nach heutigen Regeln möglich  []
+PASS usa: Aufgabenkette (10 Schritte) bis zum Sieg  "win"
+PASS usa: 20 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":20,"res":null,"why":"","provs":1,"hauptstadtWeg":null}
+PASS usa: Hauptstadt hält 20 Runden ohne Handeln  null
+PASS usa: keine Fehler in Konsole und Texten  []
+PASS nuernberg: Start, Verweise, Bilder  []
+PASS nuernberg: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":0,"heimat":44}
+PASS nuernberg: Bauziele nach heutigen Regeln möglich  []
+PASS nuernberg: Aufgabenkette (11 Schritte) bis zum Sieg  "win"
+PASS nuernberg: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":1,"hauptstadtWeg":null}
+PASS nuernberg: keine Fehler in Konsole und Texten  []
+PASS berlin: Start, Verweise, Bilder  []
+PASS berlin: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":1,"heimat":66}
+PASS berlin: Bauziele nach heutigen Regeln möglich  []
+PASS berlin: Aufgabenkette (11 Schritte) bis zum Sieg  "win"
+PASS berlin: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":2,"hauptstadtWeg":null}
+PASS berlin: keine Fehler in Konsole und Texten  []
+PASS nobunaga: Start, Verweise, Bilder  []
+PASS nobunaga: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":0,"heimat":55}
+PASS nobunaga: Bauziele nach heutigen Regeln möglich  []
+PASS nobunaga: Aufgabenkette (12 Schritte) bis zum Sieg  "win"
+PASS nobunaga: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":1,"hauptstadtWeg":null}
+PASS nobunaga: keine Fehler in Konsole und Texten  []
+PASS temujin: Start, Verweise, Bilder  []
+PASS temujin: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":0,"heimat":126}
+PASS temujin: Bauziele nach heutigen Regeln möglich  []
+PASS temujin: Aufgabenkette (10 Schritte) bis zum Sieg  "win"
+PASS temujin: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":1,"hauptstadtWeg":null}
+PASS temujin: keine Fehler in Konsole und Texten  []
+PASS dreibund: Start, Verweise, Bilder  []
+PASS dreibund: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":32,"heimat":0}
+PASS dreibund: Bauziele nach heutigen Regeln möglich  []
+PASS dreibund: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS dreibund: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":1,"hauptstadtWeg":null}
+PASS dreibund: keine Fehler in Konsole und Texten  []
+PASS atahualpa: Start, Verweise, Bilder  []
+PASS atahualpa: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":0,"heimat":39}
+PASS atahualpa: Bauziele nach heutigen Regeln möglich  []
+PASS atahualpa: Aufgabenkette (11 Schritte) bis zum Sieg  "win"
+PASS atahualpa: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":1,"hauptstadtWeg":null}
+PASS atahualpa: keine Fehler in Konsole und Texten  []
+PASS yisunsin: Start, Verweise, Bilder  []
+PASS yisunsin: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":-8,"heimat":0}
+PASS yisunsin: Bauziele nach heutigen Regeln möglich  []
+PASS yisunsin: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS yisunsin: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":2,"hauptstadtWeg":null}
+PASS yisunsin: keine Fehler in Konsole und Texten  []
+PASS kublai: Start, Verweise, Bilder  []
+PASS kublai: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":94,"heimat":0}
+PASS kublai: Bauziele nach heutigen Regeln möglich  []
+PASS kublai: Aufgabenkette (11 Schritte) bis zum Sieg  "win"
+PASS kublai: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":11,"hauptstadtWeg":null}
+PASS kublai: keine Fehler in Konsole und Texten  []
+PASS zhenghe: Start, Verweise, Bilder  []
+PASS zhenghe: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":284,"heimat":0}
+PASS zhenghe: Bauziele nach heutigen Regeln möglich  []
+PASS zhenghe: Aufgabenkette (10 Schritte) bis zum Sieg  "win"
+PASS zhenghe: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":16,"hauptstadtWeg":null}
+PASS zhenghe: keine Fehler in Konsole und Texten  []
+PASS naresuan: Start, Verweise, Bilder  []
+PASS naresuan: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":0,"heimat":40}
+PASS naresuan: Bauziele nach heutigen Regeln möglich  []
+PASS naresuan: Aufgabenkette (8 Schritte) bis zum Sieg  "win"
+PASS naresuan: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":1,"hauptstadtWeg":null}
+PASS naresuan: keine Fehler in Konsole und Texten  []
+PASS haudenosaunee: Start, Verweise, Bilder  []
+PASS haudenosaunee: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":-20,"heimat":0}
+PASS haudenosaunee: Bauziele nach heutigen Regeln möglich  []
+PASS haudenosaunee: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS haudenosaunee: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":1,"hauptstadtWeg":null}
+PASS haudenosaunee: keine Fehler in Konsole und Texten  []
+PASS tzitzi: Start, Verweise, Bilder  []
+PASS tzitzi: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":-5,"heimat":0}
+PASS tzitzi: Bauziele nach heutigen Regeln möglich  []
+PASS tzitzi: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS tzitzi: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":1,"hauptstadtWeg":null}
+PASS tzitzi: keine Fehler in Konsole und Texten  []
+PASS amanirenas: Start, Verweise, Bilder  []
+PASS amanirenas: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":0,"heimat":29}
+PASS amanirenas: Bauziele nach heutigen Regeln möglich  []
+PASS amanirenas: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS amanirenas: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":3,"hauptstadtWeg":null}
+PASS amanirenas: keine Fehler in Konsole und Texten  []
+PASS askia: Start, Verweise, Bilder  []
+PASS askia: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":0,"heimat":78}
+PASS askia: Bauziele nach heutigen Regeln möglich  []
+PASS askia: Aufgabenkette (8 Schritte) bis zum Sieg  "win"
+PASS askia: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":1,"hauptstadtWeg":null}
+PASS askia: keine Fehler in Konsole und Texten  []
+PASS Jede Kampagne hat mindestens zwei zusätzliche Entscheidungen, Orte der Heeresziele gültig  {"o":[],"ohne":[]}
+PASS Schonfrist: nur fremde Mächte, nur 20 Runden, nur USA und Kaleb  {"schon":[true,false],"nach":false,"fremd":false,"voll":130,"soll":130,"log":true,"w":[130,65,7,0,0]}
+PASS Heimat-Sold läuft nach dem Sieg in 20 Runden aus, mit Meldung  {"schon":[true,false],"nach":false,"fremd":false,"voll":130,"soll":130,"log":true,"w":[130,65,7,0,0]}
+PASS Entscheidung mit Kosten: ohne Gold nichts, mit Gold Heer, nur einmal  {"arm":true,"heer":true,"gold":400,"einmal":true,"moschee":true,"islam":"islam","fakt":3,"bund":[0,1]}
+PASS Mansa Musa: Lehmmoschee in Niani baubar, Glaube passt zur Pilgerfahrt  [true,"islam"]
+PASS Portugal: drei Faktoreien möglich  3
+Dauer 238 s
+231/231
+{"an":true,"anfang":"{\"herz\":{\"w\":\"heilig\",\"s\":1,\"e\":0},\"vor\":{\"w\":\"lager\",\"s\":1,\"e\":0}}","pl":4,"eink0":37,"kost":{"st":1,"L":[["market",0,1],["lagerhaus",0,1]],"mod":[],"weg":["temple"],"gold":145,"alt":false,"t":3,"why":""},"s":true,"doppelt":false,"mark":1,"eink1":40,"vorA":{"w":"lager","s":1,"e":0},"reiter":1,"farmWeg":1,"rek":true,"zur":65,"f0":7.2,"umbau":[0,1],"f1":9.7,"verb":["Gelehrte Priester"],"name":"Gelehrte Priester","rolle":"reiter","stufe":{"st":2,"L":[["temple",1,2]],"mod":[],"weg":[],"gold":155,"alt":false,"t":3,"why":""},"scen":false,"uml":false,"slots":true,"verl":1}
+PASS Viertel nur in eigenen Hauptorten des freien Spiels
+PASS Bau beginnt, immer nur einer
+PASS Forum bringt Gold  37 -> 40
+PASS Reiterhof erlaubt Reiterei
+PASS Abbruch erstattet  65
+PASS Umbau ersetzt den alten Bau  0/1
+PASS Verbindung wirkt  7.2 -> 9.7
+PASS Beiname  Gelehrte Priester · reiter
+PASS Stadttruppe: erst ab Stufe II, eine je Stadt, eigener Name  {"a":false,"n":"Stadtgarde von Roma","z":false,"k":true,"xp":300,"str":[10.6,9.6]}
+PASS Verlust der Hauptstadt halbiert das Umland  1
+PASS Bauplätze stimmen
+PASS Leiste zeigt die fünf Orte  {"v":4,"f":1,"g":5}
+PASS Provinzfenster: vier Viertel und Festung, keine Einzelgebäude  {"n":4,"f":true,"e":false,"h":1}
+PASS Auswahl öffnet  {"w":3,"b":true}
+{"std":true,"aus":false,"tax0":51,"an":true,"scen":false,"fremd":true,"nurRom":true,"cap2":3,"st2":3,"voll":"Erst als Stadt (ein Marktflecken trägt 3 Stufen)","cap1":1,"cap5":9,"haupt":true,"ohne":"Erst die Richtung wählen","nach":[true,1,true,"Gebaut wird Straßenstation I."],"vor":{"ok":true,"st":2,"ri":"fern","k":570,"r":4,"b":2,"g":5,"l":2,"txt":["Straße oder Hafen fehlt hier noch. Der Ausbau des Marktes baut die Straße mit.","Gebaut wird Markt II, Straßenstation II, Lagerhaus I, Handelskontor I.","Mehr Bürger, höhere Ansprüche: Ordnung −0,3."],"typ":true},"start":true,"doppelt":false,"bau":{"richtung":"fern","name":"Fernhandel","stufe":2,"runden":4,"von":4,"umwidmen":false},"markt":{"w":"fern","s":2,"e":0,"m":19},"geb":[2,1],"w0":3,"m1":[1,1,true],"m3":[3,0.5],"w3":1.5,"fehlt":["Schreibstoff"],"m0":[0,1],"um":[1,3,2,""],"umS":true,"umK":0,"umN":"die Reiche","umMitte":1,"umE":["glaube",2,1],"stt":"Stadtgarde von Roma","bn":"die Reiche","rolle":"heer","L":2,"h":true,"summe":[66.8,66.8],"gleich":true,"neben":[14,10.5],"nebenOk":true,"hauptOk":true,"f1":0.9,"h1":true,"bel":[10.5,10.5,19,19,0.8],"s3n":"Stufe III nur in der Provinzhauptstadt","s3h":"Markt: braucht Handelsrouten","wirkt":2,"mauer":"Die große Mauer steht nur in der Provinzhauptstadt","vz":{"ok":true,"k":300,"r":3,"w":"","selbst":"Ist schon die Hauptstadt","reich":"Die Hauptstadt des Reiches bleibt Hauptstadt ihrer Provinz"},"vzS":true,"vzG":300,"vzRuht":[null,11.5,11.5],"vzNeu":true,"verl":[null,3],"verlNeu":true}
+PASS Schalter steht auf AN; ausgeschaltet keine neuen Viertel
+PASS AN: jedes geführte Volk im freien Spiel; VQ_ALLE aus: nur Rom
+PASS Stufen je Ortsgröße 1/3/5/7/9  Erst als Stadt (ein Marktflecken trägt 3 Stufen)
+PASS Vorschau: braucht, bringt, belastet  Straße oder Hafen fehlt hier noch. Der Ausbau des Marktes baut die Straße mit. | Gebaut wird Markt II, Straßenstation II, Lagerhaus I, Handelskontor I. | Mehr Bürger, höhere Ansprüche: Ordnung −0,3.
+PASS Gesperrt, aber unvollständig: Nachholen auf gleicher Stufe  Gebaut wird Straßenstation I.
+PASS Markt II Fernhandel wird gebaut  [2,1]
+PASS Mangel: Warnung nach einer, halbe Wirkung nach drei Runden  3 -> 1.5
+PASS Umwidmen: drei Runden ohne Wirkung  [1,3,2,""]
+PASS Stadttruppe, Beiname, Rolle  Stadtgarde von Roma · die Reiche · heer
+PASS Hauptstadt-Anteil verlagert und vermehrt nicht (Markt II)  66.8 = 66.8, Nebenort 14 -> 10.5
+PASS Markt I: Anteil kommt zu 90 % an
+PASS Belagerte Hauptstadt: der Anteil der Nebenorte fehlt  10.5/10.5/19/19/0.8
+PASS Stufe III und große Mauer nur in der Provinzhauptstadt  Markt: braucht Handelsrouten
+PASS Hauptstadt verlegen: Kosten, Umzug, Markt ruht  {"ok":true,"k":300,"r":3,"w":"","selbst":"Ist schon die Hauptstadt","reich":"Die Hauptstadt des Reiches bleibt Hauptstadt ihrer Provinz"}
+PASS Hauptstadt verloren: drei Runden kein Markt, dann neue Hauptstadt  [null,3]
+PASS AN: vier Viertel bedienbar  {"k":4,"l":4,"txt":"Roma, die Reiche · Provinzhauptstadt · 5 von 7 StufenMarktFernhandelHandwerkNoch freiHeerFußvolkGeistGlaubewirkt halb: Schreibstoff\n   Fest
+PASS AN: Stadtseite zeigt sechs Kacheln (mit Wahrzeichen), Richtung, Vorschau und Umwidmen  Geist: Glaube II Schreibstoff fehlt. Schreibstoff einhandeln. Ausbau auf III Braucht Schreibstoff fehlt, Luxuswaren fehlt Bringt Ordnung +2,7 Belastet −3 Gold je Runde Tempel: braucht Schrift Umwidmen
+PASS Keine Fehler  
+32/32
+{"an":true,"ki":0,"scen":false,"vorher":"","verlauf":[{"i":1,"z":1,"posten":"","satz":"Dem Adel fehlt etwas. Unzufrieden in 2 Runden: herstellen oder einhandeln","karten":1,"karte":"Dem Adel in Roma fehlt etwas"},{"i":2,"z":2,"posten":"","satz":"Dem Adel fehlt etwas. Unzufrieden nächste Runde: herstellen oder einhandeln","karten":0,"karte":null},{"i":3,"z":3,"posten":"Plebejer unzufrieden -1, Patrizier unzufrieden -2","satz":"Der Adel ist unzufrieden: Etwas fehlt. In 3 Runden grollt er offen","karten":1,"karte":"Der Adel in Roma ist unzufrieden"},{"i":4,"z":4,"posten":"Plebejer unzufrieden -1, Patrizier unzufrieden -2","satz":"Der Adel ist unzufrieden: Etwas fehlt. In 2 Runden grollt er offen","karten":0,"karte":null},{"i":5,"z":5,"posten":"Plebejer unzufrieden -1, Patrizier unzufrieden -2","satz":"Der Adel ist unzufrieden: Etwas fehlt. Nächste Runde grollt er offen","karten":0,"karte":null},{"i":6,"z":6,"posten":"Plebejer unzufrieden -1, Patrizier unzufrieden -2","satz":"Der Adel grollt: Etwas fehlt. Ausheben hier 10 % teurer","karten":1,"karte":"Der Adel grollt in Roma"}],"ein6":31.1,"ein0":34.6,"aus":[94,85],"pop":[1,0.995,8],"gut":[0,0,0,"Plebejer versorgt 1, Patrizier versorgt 1"],"alt":"Plebejer unzufrieden -1, Patrizier unzufrieden -2","echt":true}
+PASS Stände nur im freien Spiel, KI-Viertel stehen auf aus
+PASS Zwei Runden Vorwarnung ohne Folge
+PASS Vorwarnung steht als Satz auf der Stadtseite  Dem Adel fehlt etwas. Unzufrieden in 2 Runden: herstellen oder einhandeln | Dem Adel fehlt etwas. Unzufrieden nächste Runde: herstellen oder einhandeln
+PASS Ab der dritten Runde derselbe Ordnungsposten wie früher  Plebejer unzufrieden -1, Patrizier unzufrieden -2
+PASS Ab der sechsten Runde: Streik und Groll  34.6 -> 31.1 Gold, Ausheben 85 -> 94
+PASS Bauern wandern ab  1 0.995 8
+PASS Wieder versorgt: sofort vorbei  Plebejer versorgt 1, Patrizier versorgt 1
+PASS Schalter aus: alte Posten sofort  Plebejer unzufrieden -1, Patrizier unzufrieden -2
+PASS Höchstens eine Karte, nur bei Neuem  Dem Adel in Roma fehlt etwas | - | Der Adel in Roma ist unzufrieden | - | - | Der Adel grollt in Roma
+PASS Echte Runden laufen
+PASS Epoche 0: 34 Völker mit Vierteln, Namen und Bau  []
+NAMEN 0 rom rom Forum/Werkstätten/Legionslager/Heiligtum | Amphitheater, Aquädukt, Zeughaus
+NAMEN 0 punien karthago Marktplatz/Werkstätten/Heerlager/Heiligtum | Tanit-Tempel, Zisternen, Zeughaus
+NAMEN 0 kelten massilia Marktplatz/Werkstätten/Heerlager/Heiliger Hain | Heiliger Hain, Aquädukt, Waffenhalle
+NAMEN 0 nord epirus Marktplatz/Werkstätten/Heerlager/Heiliger Hain | Thingplatz, Aquädukt, Waffenhalle
+NAMEN 0 hellas makedonien Agora/Werkstätten/Heerlager/Heiligtum | Theater, Wassertunnel, Skeuothek
+NAMEN 0 iberien keltiberer Marktplatz/Werkstätten/Heerlager/Heiliger Hain | Höhenheiligtum, Aquädukt, Zeughaus
+NAMEN 0 nil ptolemaeer Markt/Werkstätten/Heerlager/Tempelbezirk | Pylonentempel, Großer Kanal, Zeughaus
+NAMEN 0 orient seleukiden Markt/Werkstätten/Heerlager/Heiligtum | Hochheiligtum, Zisternen, Zeughaus
+NAMEN 0 habescha aksum Marktplatz/Werkstätten/Heerlager/Heiligtum | Stelenfeld, Wasserbecken, Zeughaus
+NAMEN 0 ostasien qin Marktviertel/Werkstätten/Heerlager/Tempelbezirk | Ahnenhalle, Dammwerk, Waffenkammer
+NAMEN 0 steppe xiongnu Viehmarkt/Werkstätten/Heerlager/Owoo-Heiligtum | Fürstenkurgan, Brunnenkette, Waffenlager
+NAMEN 0 suedost aulac Markt/Werkstätten/Heerlager/Heiligtum | Tempelberg, Baray, Zeughaus
+OHNEBILD 0 []
+PASS Epoche 1: 44 Völker mit Vierteln, Namen und Bau  []
+NAMEN 1 rom rom Marktplatz/Werkstätten/Heerlager/Kirche | Klosterschule, Pfalz, Münze
+NAMEN 1 nord samniten Marktplatz/Werkstätten/Heerlager/Heiligtum | Skaldenhalle, Königshalle, Münze
+NAMEN 1 berber syrakus Suq/Werkstätten/Heerlager/Heiligtum | Halle der Ältesten, Kasbah, Münze
+NAMEN 1 steppe arverner Lagermarkt/Werkstätten/Ordu/Owoo-Heiligtum | Schamanenstätte, Zelt des Khans, Münze
+NAMEN 1 kaukasus athen Marktplatz/Werkstätten/Heerlager/Kirche | Klosterschule, Pfalz, Münze
+NAMEN 1 afrika ptolemaeer Marktplatz/Werkstätten/Heerlager/Heiligtum | Halle der Ältesten, Königshof, Münze
+NAMEN 1 persien seleukiden Basar/Werkstätten/Heerlager/Feuerheiligtum | Priesterschule, Königspalast, Münze
+NAMEN 1 orient pergamon Suq/Werkstätten/Heerlager/Heiligtum | Schreiberschule, Emirpalast, Münze
+NAMEN 1 hellas bithynien Agora/Werkstätten/Heerlager/Kirche | Klosterschule, Kaiserpalast, Münze
+NAMEN 1 kelten numider Marktplatz/Werkstätten/Heerlager/Kirche | Klosterschule, Pfalz, Münze
+NAMEN 1 habescha aksum Marktplatz/Werkstätten/Heerlager/Kirche | Klosterschule, Königshof, Münze
+NAMEN 1 ostasien qin Marktviertel/Werkstätten/Heerlager/Klosterbezirk | Klosterhochschule, Präfektenpalast, Münze
+NAMEN 1 suedost chu Hafenmarkt/Werkstätten/Heerlager/Tempelbezirk | Tempelschule, Königspalast, Münze
+NAMEN 1 japan yamato Markt/Werkstätten/Heerlager/Schreinbezirk | Schreinschule, Provinzresidenz, Münze
+OHNEBILD 1 []
+PASS Epoche 2: 62 Völker mit Vierteln, Namen und Bau  []
+NAMEN 2 rom rom Marktplatz/Handwerkergasse/Waffenhof/Kirche | Dom, Universität, Zunfthalle
+NAMEN 2 nord syrakus Marktplatz/Handwerkergasse/Waffenhof/Heiligtum | Großtempel, Universität, Zunfthalle
+NAMEN 2 iberien karthago Marktplatz/Handwerkergasse/Waffenhof/Kirche | Dom, Universität, Zunfthalle
+NAMEN 2 steppe makedonien Basar/Handwerkergasse/Ordu/Owoo-Heiligtum | Großes Owoo, Universität, Karawanserei
+NAMEN 2 kelten keltiberer Marktplatz/Handwerkergasse/Waffenhof/Kirche | Dom, Universität, Zunfthalle
+NAMEN 2 punien ptolemaeer Marktplatz/Handwerkergasse/Waffenhof/Moschee | Freitagsmoschee, Madrasa, Zunfthalle
+NAMEN 2 hellas bithynien Marktplatz/Handwerkergasse/Waffenhof/Kirche | Kathedrale, Hohe Schule, Zunfthalle
+NAMEN 2 berber araber Suq/Handwerkergasse/Waffenhof/Moschee | Freitagsmoschee, Madrasa, Funduq
+NAMEN 2 habescha aksum Marktplatz/Handwerkergasse/Waffenhof/Kirche | Felsenkirche, Kirchenschule, Handwerkerhof
+NAMEN 2 afrika ghana Marktplatz/Handwerkergasse/Waffenhof/Moschee | Freitagsmoschee, Madrasa, Handwerkerhof
+NAMEN 2 orient zimbabwe Suq/Handwerkergasse/Waffenhof/Moschee | Freitagsmoschee, Madrasa, Karawanserei
+NAMEN 2 ostasien qin Marktviertel/Handwerkergasse/Waffenhof/Klosterbezirk | Großpagode, Klosteruniversität, Gildenhaus
+NAMEN 2 kaukasus xiongnu Marktplatz/Handwerkergasse/Waffenhof/Kirche | Kathedrale, Hohe Schule, Zunfthalle
+NAMEN 2 suedost yamato Hafenmarkt/Handwerkergasse/Waffenhof/Tempelbezirk | Großer Tempel, Tempelschule, Gildenhaus
+NAMEN 2 persien xixia Basar/Handwerkergasse/Waffenhof/Moschee | Freitagsmoschee, Madrasa, Karawanserei
+NAMEN 2 japan heian Marktviertel/Handwerkergasse/Waffenhof/Klosterbezirk | Großpagode, Klosteruniversität, Gildenhaus
+OHNEBILD 2 ["punien:handwerk=salpeterei","steppe:handwerk=salpeterei","kelten:handwerk=salpeterei","nord:handwerk=salpeterei","afrika:handwerk=salpeterei","ostasien:handwerk=salpeterei"]
+PASS Epoche 3: 80 Völker mit Vierteln, Namen und Bau  []
+NAMEN 3 rom rom Handelsplatz/Manufakturen/Exerzierplatz/Kirche | Börse, Werft, Arsenal
+NAMEN 3 afrika syrakus Handelsplatz/Manufakturen/Exerzierplatz/Moschee | Handelshof, Palastschule, Arsenal
+NAMEN 3 kelten karthago Handelsplatz/Manufakturen/Exerzierplatz/Kirche | Börse, Werft, Arsenal
+NAMEN 3 nord massilia Handelsplatz/Manufakturen/Exerzierplatz/Kirche | Börse, Akademie, Arsenal
+NAMEN 3 habescha athen Handelsplatz/Manufakturen/Exerzierplatz/Kirche | Handelshof, Akademie, Arsenal
+NAMEN 3 iberien keltiberer Handelsplatz/Manufakturen/Exerzierplatz/Kirche | Börse, Werft, Arsenal
+NAMEN 3 steppe tarent Basar/Manufakturen/Heerlager/Kirche | Handelshof, Akademie, Arsenal
+NAMEN 3 nil ptolemaeer Basar/Manufakturen/Exerzierplatz/Moschee | Großer Basar, Palastschule, Arsenal
+NAMEN 3 persien seleukiden Basar/Manufakturen/Exerzierplatz/Moschee | Großer Basar, Palastschule, Arsenal
+NAMEN 3 kaukasus pergamon Handelsplatz/Manufakturen/Exerzierplatz/Kirche | Börse, Akademie, Arsenal
+NAMEN 3 orient aksum Basar/Manufakturen/Exerzierplatz/Moschee | Großer Basar, Werft, Arsenal
+NAMEN 3 meso azteken Tianguis/Manufakturen/Kriegerhaus/Tempelbezirk | Handelshof, Werft, Arsenal
+NAMEN 3 anden inka Tauschplatz/Manufakturen/Kriegerhaus/Tempelbezirk | Handelshof, Werft, Arsenal
+NAMEN 3 indien mogul Basar/Manufakturen/Exerzierplatz/Moschee | Großer Basar, Palastschule, Arsenal
+NAMEN 3 nordam haudeno Tauschplatz/Manufakturen/Kriegerhaus/Heiligtum | Handelshof, Werft, Arsenal
+NAMEN 3 suedost qi Basar/Manufakturen/Exerzierplatz/Klosterbezirk | Handelshof, Werft, Arsenal
+NAMEN 3 japan baekje Kaufmannsviertel/Manufakturen/Exerzierplatz/Klosterbezirk | Reisbörse, Werft, Waffenspeicher
+NAMEN 3 punien xixia Handelsplatz/Manufakturen/Exerzierplatz/Moschee | Börse, Werft, Arsenal
+NAMEN 3 berber mongol_o Suq/Manufakturen/Exerzierplatz/Moschee | Großer Suq, Palastschule, Arsenal
+NAMEN 3 ostasien ming Marktviertel/Manufakturen/Exerzierplatz/Tempelbezirk | Bankhaus, Werft, Pulverhof
+OHNEBILD 3 []
+PASS Epoche 4: 74 Völker mit Vierteln, Namen und Bau  []
+NAMEN 4 rom rom Geschäftsviertel/Fabrikviertel/Kasernen/Kirche | Fabrik, Kriegsschule, Museum
+NAMEN 4 nord samniten Geschäftsviertel/Fabrikviertel/Kasernen/Kirche | Fabrik, Kriegsschule, Museum
+NAMEN 4 afrika makedonien Geschäftsviertel/Fabrikviertel/Kasernen/Moschee | Fabrik, Kriegsschule, Museum
+NAMEN 4 habescha athen Geschäftsviertel/Fabrikviertel/Kasernen/Kirche | Fabrik, Kriegsschule, Museum
+NAMEN 4 berber keltiberer Suq/Fabrikviertel/Kasernen/Moschee | Fabrik, Kriegsschule, Museum
+NAMEN 4 nil ptolemaeer Basar/Fabrikviertel/Kasernen/Moschee | Fabrik, Kriegsschule, Museum
+NAMEN 4 orient seleukiden Basar/Fabrikviertel/Kasernen/Moschee | Fabrik, Kriegsschule, Museum
+NAMEN 4 kaukasus pergamon Geschäftsviertel/Fabrikviertel/Kasernen/Kirche | Fabrik, Kriegsschule, Museum
+NAMEN 4 persien bithynien Basar/Fabrikviertel/Kasernen/Moschee | Fabrik, Kriegsschule, Museum
+NAMEN 4 punien numider Geschäftsviertel/Fabrikviertel/Kasernen/Moschee | Fabrik, Kriegsschule, Museum
+NAMEN 4 iberien lusitaner Geschäftsviertel/Fabrikviertel/Kasernen/Kirche | Fabrik, Kriegsschule, Museum
+NAMEN 4 kelten belger Geschäftsviertel/Fabrikviertel/Kasernen/Kirche | Fabrik, Kriegsschule, Museum
+NAMEN 4 steppe osmanen Basar/Fabrikviertel/Kasernen/Moschee | Fabrik, Kriegsschule, Museum
+NAMEN 4 indien mogul Basar/Fabrikviertel/Kasernen/Moschee | Fabrik, Kriegsschule, Museum
+NAMEN 4 anden mapuche Tauschplatz/Fabrikviertel/Kasernen/Heiligtum | Fabrik, Kriegsschule, Museum
+NAMEN 4 nordam haudeno Tauschplatz/Fabrikviertel/Kasernen/Heiligtum | Fabrik, Kriegsschule, Museum
+NAMEN 4 suedost qin Basar/Fabrikviertel/Kasernen/Klosterbezirk | Fabrik, Kriegsschule, Museum
+NAMEN 4 ostasien zhao Marktviertel/Fabrikviertel/Kasernen/Tempelbezirk | Fabrik, Militärschule, Museum
+NAMEN 4 japan silla Kaufmannsviertel/Fabrikviertel/Kasernen/Schreinbezirk | Fabrik, Militärschule, Museum
+OHNEBILD 4 []
+PASS rom 1180x820: Satz ganz sichtbar  Roma: Den Bürgern fehlt Kleidung. Unzufrieden in 2 Runden: herstellen oder einhandeln. 1120/1120/24/24
+PASS rom 844x390: Satz ganz sichtbar  Roma: Den Bürgern fehlt Kleidung. Unzufrieden in 2 Runden: herstellen oder einhandeln. 784/784/24/24
+PASS athen 1180x820: Satz ganz sichtbar  Athen: Den Bürgern fehlt Kleidung. Unzufrieden nächste Runde: herstellen oder einhandeln. 1158/1158/17/17
+PASS athen 844x390: Satz ganz sichtbar  Athen: Den Bürgern fehlt Kleidung. Unzufrieden nächste Runde: herstellen oder einhandeln. 822/822/17/17
+PASS gallier 1180x820: Satz ganz sichtbar  Gergovia: Die Bürger sind unzufrieden: Kleidung fehlt. In 2 Runden streiken sie. 1120/1120/24/24
+PASS gallier 844x390: Satz ganz sichtbar  Gergovia: Die Bürger sind unzufrieden: Kleidung fehlt. In 2 Runden streiken sie. 784/784/24/24
+PASS islam 1180x820: Satz ganz sichtbar  Konstantinopel: Die Bürger streiken: Kleidung fehlt. Steuern hier −10 %. 1120/1120/24/24
+PASS islam 844x390: Satz ganz sichtbar  Konstantinopel: Die Bürger streiken: Kleidung fehlt. Steuern hier −10 %. 784/784/24/24
+PASS Keine Fehler  
+24/24
+PASS Neuer Rahmen an, alter weg  {"top":false,"rail":false,"sheet":false,"lst":true}
+PASS Heer: Symbole mit Namen, gleich groß, nichts ragt hinaus  {"t":["Marschieren","Eilmarsch","Ausheben","Lagern","Hinterhalt"],"w":[86],"u":0,"frei":true,"rei":2}
+PASS Marschieren, Lagern, Feldherr, weitere Befehle  {"m":"move","m2":"army","st":"fest","pr":"Publius Cornelius","alt":true,"zurueck":true}
+PASS Rom: Leiste öffnet die Stadtseite, sechs gleich breite Kacheln, ein Tipp baut  {"auf":true,"n":6,"h":[175],"bau":true,"b":true}
+PASS Ausheben  {"n":8,"plus":1}
+PASS Fremde Stadt: Diplomatie, Geheimes  {"t":["Angreifen","Diplomatie","Geheimes","Heer"],"d":true}
+PASS Alle Orte öffnen, Chronik im Menü  [["forsch",true,false],["reich",true,false],["dipl",true,false],["hof",true,false],["gold",true,false],["menue",true,false],true]
+PASS Menü, Hilfe, dunkle Fenster  {"m":true,"h":8,"t":false,"bleibt":true,"l3":"not all"}
+PASS Schatzkammer als Schauplatz  {"auf":true,"a":0,"st":"high","n":3,"w":true,"alt":true}
+PASS Hof und Diplomatie als Schauplätze  {"hof":true,"a":0,"ern":1,"alt":true,"dip":true,"d":0,"n":14,"verh":true}
+PASS Runde beenden  {"t":20,"n":21,"w":["Forschung wählen","Etwas bauen","Runde beenden"]}
+PASS Handy quer: neuer Rahmen  {"top":false,"rail":false,"sheet":false,"lst":true,"d":{"sz":false,"m":false,"an":true,"kp":true,"busy":false}}
+PASS keine Fehler  []
+13/13
+ENDE 0 nach 538 s
