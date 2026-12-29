@@ -9,7 +9,7 @@ A = L.A
 KL_HAUT, KL_STOFF, KL_HAAR = .5, 1., .25          # Stoffklassen im Materialkanal (Schlachtkern liest sie fuer Einwohner)
 # Hauttoene des Mittelmeerraums (sRGB), wettergegerbt
 TON = {'hell': (.720, .540, .430), 'oliv': (.660, .475, .355), 'sonne': (.600, .405, .290), 'braun': (.520, .350, .245), 'dunkel': (.400, .262, .185)}
-TON['foto'] = gesicht3d.HALS['a']
+TON['foto'] = gesicht3d.HALS['a']; TON['fotob'] = gesicht3d.HALS['b']
 HAAR = {'foto': (.17, .13, .105), 'schwarz': (.122, .095, .074), 'dunkel': (.155, .100, .062), 'braun': (.260, .165, .095), 'rotbraun': (.345, .175, .090), 'blond': (.470, .345, .195), 'grau': (.470, .445, .410), 'weiss': (.690, .665, .620)}
 KY = T.KY
 M_ = np.array([0, KY, 1.660])
@@ -263,7 +263,7 @@ def setze(f, ordner, name, st, marke, saat=1, tief=900):
     """Kopf 'name' mit Stil st als Teile fuer den Look 'marke' an die Figur f haengen"""
     fe = None
     if st.get('vorlage'):
-        fe = gesicht3d._feld(st['vorlage'], ordner, name if name in gesicht3d.SPENDER or name == 'breit' else None, .8); name = 'v3z_' + name; gesicht3d.lege(st['vorlage'], ordner, name, D=fe); tief = max(tief, 2400)
+        fe = gesicht3d._feld(st['vorlage'], ordner, name if name in gesicht3d.SPENDER or name == 'breit' or (name.startswith('f_') and name != 'f_jung') else None, .8); name = 'v3z_' + name; gesicht3d.lege(st['vorlage'], ordner, name, D=fe); tief = max(tief, 2400)
     k = figur.Figur(ordner, None, None, 'eu', art=f.art, kit=name, kopfn=name)
     rg = np.random.default_rng(saat)
     v3 = st.get('vorlage'); fo = foto.an(f.kit) and not st['frau'] and not v3; k.foto = None
@@ -303,7 +303,11 @@ def setze(f, ordner, name, st, marke, saat=1, tief=900):
     EP, EF = k.augen; v = EF[(EP[EF][:, :, 1] < k.G['auge'][1] + .013).all(1)]; EP, EF = N.aufraeumen(EP, v)
     k.teil('auge', (EP, EF), N.dezimiere(EP, EF, 60), am, gew=k.starr('Head'), dichte=3.4 if fo or v3 else 2.2); k.teile[-1]['klasse'] = 0.
     if not v3: frisur(k, st, rg); bart(k, st, rg)
-    elif st['frisur'] in ('locken', 'cato'): k.kopf3 = v3; T.haarschopf(k, HAAR[st['haar']], .02 if st['frisur'] == 'locken' else 0., voll=.020 if st['frisur'] == 'locken' else .010, strubbel=2.4 if st['frisur'] == 'locken' else 1.); k.teile[-1]['klasse'] = KL_HAAR
+    elif st['frau']:     # glatt anliegend, Scheitel, Knoten im Nacken; echte Haarstruktur statt loser Lappen
+        k.kopf3 = v3; hf_ = HAAR[st['haar']]; fr_ = st['frisur']; T.haarschopf(k, hf_, 0., voll={'haube': .008, 'welle': .017}.get(fr_, .012), strubbel={'welle': .8}.get(fr_, .3)); k.teile[-1]['klasse'] = KL_HAUT
+        if fr_ != 'haube':
+            D = norm(np.array([0, .86, -.42 if fr_ == 'knoten' else -.62])); r = _radius(k, D[None])[0]; _kugelteil(k, st, M_ + D * (r + .026), (.044, .034, .040) if fr_ == 'knoten' else (.056, .032, .042), rg, 'dutt', 5); k.teile[-1]['mal'] = gesicht3d.haarmal(hf_)
+    elif st['frisur'] in ('locken', 'cato'): k.kopf3 = v3; T.haarschopf(k, HAAR[st['haar']], .02 if st['frisur'] == 'locken' else 0., voll=.020 if st['frisur'] == 'locken' else .010, strubbel=2.4 if st['frisur'] == 'locken' else 1.); k.teile[-1]['klasse'] = KL_HAUT
     for t in k.teile:
         t['var'] = marke
         # Gewichte immer gegen die Figur rechnen (gleiche Knochenliste)

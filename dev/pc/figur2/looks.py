@@ -41,6 +41,7 @@ def mantel(f, m, farbe=(.62, .60, .56), **k):
 def kapuze(f, m, farbe, toenen=False):   # Gugel: enge Stoffhaube
     with nur(f, m):
         a = len(f.teile); T.maschenhaube(f, weit=.055, off=.014)
+        if f.kopf3: T._k(f, 'filz', T.kalotte(f, 1.668, .110, .95, .021, 48, 18), T.kalotte(f, 1.668, .110, .95, .021, 16, 7), None, 1.)   # Kapuze oben geschlossen (vorher schaute das Haar heraus)
         for t in f.teile[a:]: t['mal'] = lambda p, n: L.stoff(p, farbe, toenen, None, 1.4, 4)
 # ---------- Familien ----------
 def rom(f, n):

@@ -120,8 +120,8 @@ def bauen(namen):
      'Z_arbeiter': [('breit', dict(vorlage='a', ton='sonne', haar='braun', frisur='cato', stoppel=.55, alter=.55, braue=1.2)), ('kantig', dict(vorlage='a', ton='sonne', haar='schwarz', frisur='locken', bart='kurz', alter=.45))],
      'Z_traeger': [('schmal', dict(vorlage='a', ton='braun', haar='schwarz', frisur='kurz', stoppel=.15, alter=.12, bogen=1.3)), ('wuchtig', dict(vorlage='a', ton='braun', haar='dunkel', frisur='cato', stoppel=.65, alter=.62, braue=1.25, bogen=.5))],
      'Z_haendler': [('rund', dict(vorlage='a', ton='oliv', haar='rotbraun', frisur='glatze', stoppel=.30, alter=.58, bogen=1.2)), ('hager', dict(vorlage='a', ton='oliv', haar='grau', frisur='kurz', stoppel=.22, alter=.70, bogen=.6))],
-     'Z_frau': [('f_jung', dict(ton='hell', haar='dunkel', frisur='knoten', frau=True, alter=.05)), ('f_rund', dict(ton='hell', haar='rotbraun', frisur='welle', frau=True, alter=.20, lippe=1.2))],
-     'Z_matrone': [('f_alt', dict(ton='oliv', haar='grau', frisur='haube', frau=True, alter=.85, braue=.8)), ('f_reif', dict(ton='oliv', haar='braun', frisur='haube', frau=True, alter=.45))],
+     'Z_frau': [('f_jung', dict(vorlage='b', ton='hell', haar='dunkel', frisur='knoten', frau=True, alter=.05)), ('f_rund', dict(vorlage='b', ton='hell', haar='rotbraun', frisur='welle', frau=True, alter=.20, lippe=1.2))],
+     'Z_matrone': [('f_alt', dict(vorlage='b', ton='oliv', haar='grau', frisur='haube', frau=True, alter=.85, braue=.8)), ('f_reif', dict(vorlage='b', ton='hell', haar='braun', frisur='haube', frau=True, alter=.45))],
     }
     def Z_mann(f): tunika(f, .55, .44, LEINEN, True); glieder(f, 'foto', .55); guert(f); last(f, 'joch')
     def Z_alt(f):

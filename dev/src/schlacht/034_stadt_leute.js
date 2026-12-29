@@ -142,7 +142,7 @@ function tick(dt,cam,ruht){if(!netze||!ST)return;uhr+=dt;ZEIT.value=uhr;let plan
     qu.setFromAxisAngle(YA,a.dreh);ve.set(a.x,ST.y+.02,a.z);sk.set(a.gr*a.br,a.gr,a.gr*a.br);m4.compose(ve,qu,sk);m.setMatrixAt(i,m4);
     const c=clips[a.clip],o=clips[a.alt],g=m.geometry.attributes,A=g.aAnim.array,B=g.aAnimAlt.array,Lp=g.aLoop.array,T=g.aTon.array,j=i*4;
     A[j]=c.row;A[j+1]=c.len;A[j+2]=a.seit;A[j+3]=tempo(a.clip,a.w);B[j]=o.row;B[j+1]=o.len;B[j+2]=a.seitAlt!=null?a.seitAlt:a.seit;B[j+3]=tempo(a.alt,a.wOld!=null?a.wOld:a.w);Lp[j]=a.v&&a.weg?3:1;   /* 3 statt 1: unterwegs, der Rock schwingt nach (Schleife bleibt, nur x>2 liest der Kern) */
-    Lp[j+1]=1;Lp[j+2]=a.wechsel;Lp[j+3]=0;
+    Lp[j+1]=st===0?(/reden|bieten/.test(a.clip)?33:1):1;Lp[j+2]=a.wechsel;Lp[j+3]=0;
     T[j]=a.ton[0];T[j+1]=a.ton[1];T[j+2]=a.ton[2];T[j+3]=a.ton[3];
     sk.setScalar(1);ve.y=ST.y+.035;m4.compose(ve,qu,sk);fleck.setMatrixAt(f++,m4);}
   netze.forEach((K,k)=>K.forEach((m,st)=>{m.count=zahl[k][st];m.visible=m.count>0;m.instanceMatrix.needsUpdate=true;for(const n of['aAnim','aAnimAlt','aLoop','aTon'])m.geometry.attributes[n].needsUpdate=true;}));
