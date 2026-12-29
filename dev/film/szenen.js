@@ -99,7 +99,7 @@ window.SZENEN=(()=>{
   {const heer=[...[-36,-12,14,38].map(x=>E(0,'sara','missile',x,-68,{minFig:60})),...[-24,0,26].map(x=>E(0,'sara','sword',x,-36,{minFig:60})),...[-48,48].map(x=>E(0,'sara','spear',x,-48)),...[-26,-9,9,26].map(x=>E(1,'kreuz','missile',x,14,{minFig:36}))];
     const B=idx(heer,e=>e.s===0&&e.rolle==='missile'),F=idx(heer,e=>e.s===0&&e.rolle==='sword'),W=idx(heer,e=>e.s===1);
     let nachSalve=-1;
-    Z.feuerpfeile=Object.assign({ep:2,flamme:2.6,sonne:[18,3.2],heer,vorMax:22,staub:.6,leitern:true,
+    Z.feuerpfeile=Object.assign({ep:2,flamme:1.25,sonne:[18,3.2],heer,vorMax:22,staub:.6,leitern:true,
       bis(front,U){if(nachSalve<0){if(U.some(u=>u.fp&&u.fpFrei>0)&&++this.n>0&&this.t>6)nachSalve=0;}else nachSalve+=1/30;this.t+=1/30;return nachSalve>.75;},n:0,t:0,
       jede(h,t,A){B.forEach((i,k)=>{const u=A.U[i];if(this.q){u.wZ=this.q[k];u.hasDest=false;u.wA=null;u.mun=999;}});},
       dann(A){const von=[];for(const i of B)for(const id of A.leute(i))von.push(A.pos(id));
@@ -147,7 +147,7 @@ window.SZENEN=(()=>{
       los(A){aufstellen(A,heer,.12);A.halten(D);paare(A,D,A0);paare(A,A0,D);},
       dann(A){for(const[L,dz]of[[D,-1.8],[A0,1.8]])for(const i of L)for(let n=0;n<5;n++){const x=A.U[i].cx+(A.zufall()-.5)*11,z=A.front([i],0,dz<0?-1:1)*(dz<0?-1:1)+dz*(.5+A.zufall()*.6);A.tlWolke(x,A.H(x,z)+1.3+A.zufall()*.5,z,.5,.18,dz*.5,8,.9+A.zufall()*1.3,.5,1);}},
       kams:[{p:[-7,3.4,-44],l:[8,1.2,-94],fov:28,f:38,auf:.02},
-        {p:[66,2.4,-60],l:[30,1.6,-58],fov:17,f:12,auf:.02},
+        {p:[63,3.4,-75],l:[20,1.4,-74],fov:40,f:26,auf:.018},
         {p:[-48,11,-112],l:[6,3,-55],fov:28,f:60,auf:.03}]},NAPO);
     const heer2=heer.map(e=>Object.assign({},e)),g=spitzen(heer2);
     Z.bajonett=Object.assign({ep:4,sonne:[240,10],heer:heer2,vorMax:14,staub:.55,verschluss:.22,
@@ -263,7 +263,7 @@ window.SZENEN=(()=>{
   {const F=feld([0,-52],1,0);   // +N zeigt nach -z: das Heer kommt von der Stadt her auf die Kamera zu
     Z.aufmarsch=Object.assign({ep:0,heer:figuren(0,'pun','spear',7),
       stoss:A=>Object.assign({},F,{baue(B){zug(B,0,1,{glieder:22,von:-9,bis:9.5,dl:1.12,vorn:13,tief:1.3,v:1.3,gasse:-2.6,lauf:()=>A.C.gehen});},
-        jede(T,H_){staubZug(A,H_,T,this,-10,10,[-12,10]);}})},GOLD,{sonne:[252,12],schattenKarte:2048,weich:.008,vor:1.2,staub:0,verschluss:.001,o:Object.assign({},GOLD.o,{bel:1.08})});
+        jede(T,H_){staubZug(A,H_,T,this,-10,10,[-12,10]);}})},GOLD,{sonne:[252,12],schattenKarte:2048,weich:.008,vor:1.2,staub:0,verschluss:.001,o:Object.assign({},GOLD.o,{bel:.90})});
     Z.aufmarsch.kams=[t=>{const k=Math.min(1,t/3.2);return{p:[mix(-13,-11.2,k),mix(3.4,3.0,k),mix(-75,-73.2,k)],l:[1.5,1.5,-58],fov:32,f:11,auf:.012,schatten:[0,-58,30]};}];}
   {const F=feld([0,-52],.46,.89);
     Z.anmarsch=Object.assign({ep:0,heer:[...figuren(1,'rom','sword',6),...figuren(0,'kelt','sword',6)],
@@ -283,13 +283,13 @@ window.SZENEN=(()=>{
         const a=B.vorrat(0,false),b=B.vorrat(1,false),P=[];let k=0;
         const frei=(x,z,d)=>P.every(p=>Math.hypot(p[0]-x,p[1]-z)>d);
         const leg=(x,z)=>{P.push([x,z]);const q=k%2?a:b,id=q[k>>1];k++;if(id==null)return;B.neu(id,{typ:'liegt',l:x,n:z+60,blick:1,dreh:B.rnd(-PI,PI),schmutz:B.rnd(.4,.9)});};
-        for(let t=0;t<9000&&k<230;t++){const x=B.rnd(-34,34),z=B.rnd(-80,-22);if(frei(x,z,1.75))leg(x,z);}
+        for(let t=0;t<9000&&k<230;t++){const nah=t<2500,x=nah?B.rnd(-11,13):B.rnd(-34,34),z=nah?B.rnd(-79,-58):B.rnd(-80,-22);if(frei(x,z,nah?1.35:1.75))leg(x,z);}
       },jede(){}}),
       dann(A){for(let i=0;i<46;i++)A.fund(['schild','muskete','hut','muskete'][i%4],(A.zufall()-.5)*56,-78+A.zufall()*48);
         for(const[x,z,g]of[[-34,52,7],[22,66,8],[48,44,6],[-60,95,8],[4,40,7],[-18,30,5],[34,28,5]]){A.rauch({x,y:6,z,gr:g,al:.38,rate:2,leben:18,art:0,steig:2.4,wx:1.6});const ud=A.STADT.userData;if(ud.zuend){ud.zuend(x,1,z,12);ud.zuend(x+7,1,z-4,10);}}
         for(let i=0;i<16;i++)A.rauch({x:(A.zufall()-.5)*80,y:.3,z:-28-A.zufall()*55,gr:1.7,al:.12,rate:.6,leben:10,steig:.6,art:1});},
-      kams:[t=>{const k=Math.min(1,t/5),u=k*k*(3-2*k);return{p:[mix(10,6,u),mix(1.7,7,u),mix(-83,-90,u)],l:[1,mix(2.6,1.2,u),-42],fov:33,f:mix(14,30,u),auf:.012,schatten:[0,-58,48]};}]},ASCHE);
-    Z.finale.o=Object.assign({},ASCHE.o,{bel:1.12,kon:.50,sat:.68,schacht:.45,nebel:[.0038,.6,10,.95]});}
+      kams:[t=>{const k=Math.min(1,t/5),u=k*k*(3-2*k);return{p:[mix(5,2,u),mix(1.5,5.2,u),mix(-82,-87,u)],l:[1,mix(3.0,2.2,u),-42],fov:30,f:mix(9,24,u),auf:.012,schatten:[0,-58,48]};}]},ASCHE);
+    Z.finale.o=Object.assign({},ASCHE.o,{bel:1.55,kon:.42,sat:.78,schacht:.6,nebel:[.0030,.6,10,.95]});}
 
   /* Hilfsansicht: Draufsicht je Zeit (nur zum Setzen der Kameras) */
   [0,2,3,4].forEach(ep=>{Z['karte'+ep]={ep,sonne:[200,60],heer:[E(1,'rom','spear',0,-40),E(0,'kelt','spear',0,-90)],vor:.1,los(A){aufstellen(A,this.heer);},kams:[{p:[0,330,-41],l:[0,0,-40],fov:42,schatten:[0,0,130]}],himmel:MORGEN.himmel,o:Object.assign({},GOLD.o,{nebel:[0,.6,9,0],schacht:0,bel:1.2,cLuft:[0,0,0]})};});
