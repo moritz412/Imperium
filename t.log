@@ -1,0 +1,31 @@
+{
+ "rb": [
+  {
+   "n": "renderbufferStorage",
+   "i": 33189,
+   "a": "36161,33189,3072,1536",
+   "bits": 16
+  },
+  {
+   "n": "renderbufferStorage",
+   "i": 33189,
+   "a": "36161,33189,2048,2048",
+   "bits": 16
+  },
+  {
+   "n": "renderbufferStorageMultisample",
+   "i": 35056,
+   "a": "36161,4,35056,900,640",
+   "bits": 24
+  },
+  {
+   "n": "texImage2D",
+   "i": 35056,
+   "a": "3553,0,35056,900,640,0",
+   "bits": 0
+  }
+ ],
+ "err": 0,
+ "standard": 24
+}
+ENDE 0 nach 23 s
