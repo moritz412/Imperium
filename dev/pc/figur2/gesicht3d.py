@@ -137,11 +137,11 @@ def bartvolumen(x, q, b):
 def s_kopf(f): return list(f.d['bones']).index('Head')
 def haarmal(farbe):
     """Kopfhaar mit echter Haarstruktur, Strähnen fallen vom Wirbel nach unten"""
-    fa = np.array(farbe); ko = .55 + .5 * (1 - fa.mean())
+    fa = np.maximum(np.array(farbe), np.array([.205, .165, .135])); ko = .55 + .5 * (1 - fa.mean())
     def mal(p, n):
         q = p - np.array([0, -.03, 1.66]); th = np.arctan2(q[:, 0], -q[:, 1]); el = np.arctan2(q[:, 2], np.hypot(q[:, 0], q[:, 1])); lauf = .10 * (np.pi / 2 - el); fl = L.fbm(np.stack([th * .1, lauf, 0 * th], 1), 16, 2, 7) - .5
         sp = lambda u, k: np.abs((u % (2 * k)) - k); c = _hol(kopf('a').cam[2][3], np.c_[440 + sp(th * 430 + fl * 60, 140), 480 + sp(lauf * 2600, 100)]); rel = np.clip(c[:, :3] / np.array([.215, .165, .135]), .45, 1.9) ** (ko * .75)
-        s_ = L.fbm(np.stack([th * 1.0 + fl * .22, lauf * .8, 0 * th], 1), 70, 3, 3) - .5; g = .90 + .55 * s_; return L.M(len(p), np.clip(fa * rel * g[:, None], 0, 1), c[:, 3] * .0024 + s_ * .0012, .88)
+        s_ = L.fbm(np.stack([th * 1.0 + fl * .22, lauf * .8, 0 * th], 1), 70, 3, 3) - .5; g = .90 + .55 * s_; return L.M(len(p), np.clip(fa * rel * g[:, None], 0, 1), c[:, 3] * .0024 + s_ * .0012, 1.)
     return mal
 def mimikgewicht(x, f, feld=None):
     """je Ecke (Kiefer, Oberlid, Braue) 0..1 für die Mimik im Schlachtkern (005: MIMIK)"""

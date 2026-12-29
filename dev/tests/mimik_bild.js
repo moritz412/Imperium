@@ -5,6 +5,6 @@ await p.goto(`http://localhost:${PORT}/dev/proto/schlacht_spiel.html?g=hoch&klim
 await p.evaluate(()=>{SCHLACHT.start();SCHLACHT.kiSeiten(true,true);SCHLACHT.rechne(26,1/20);SCHLACHT.pause&&SCHLACHT.pause(true);});
 let k=0;for(let r=0;r<4;r++){const U=await p.evaluate(()=>SCHLACHT.units.map(u=>({s:u.side,x:u.cx,z:u.cz,mx:u.mx,mz:u.mz,f:u.f,fern:!!u.fern,reit:!!u.reit,k:!!(u.kampf||u.inNah||u.ng)})));
  const F=U.filter(u=>!u.fern&&!u.reit);let best=null,bd=1e9;for(const u of F)for(const v of F)if(u.s!==v.s){const d=Math.hypot(u.x-v.x,u.z-v.z);if(d<bd){bd=d;best=[u,v];}}
- if(best){const[u,v]=best;for(const[n,o,a]of[['a',u,.0],['b',v,.0]]){await p.evaluate(([w,h,d,x,z])=>SCHLACHT.kamera(w,h,d,x,z),[o.f+(k%2?.5:-.45),.05,4.2,o.x+Math.sin(o.f)*2.5,o.z+Math.cos(o.f)*2.5]);await p.waitForTimeout(1200);await p.screenshot({path:`/tmp/bild_mimik${r}${n}.png`,timeout:300000});console.log('Bild',r+n,'Abstand',bd.toFixed(1));k++;}}
+ if(best){const[u,v]=best;for(const[n,o,a]of[['a',u,.0],['b',v,.0]]){await p.evaluate(([w,h,d,x,z])=>SCHLACHT.kamera(w,h,d,x,z),[o.f+Math.PI+(k%2?.5:-.45),.07,3.4,o.x+Math.sin(o.f)*3.2,o.z+Math.cos(o.f)*3.2]);await p.waitForTimeout(1200);await p.screenshot({path:`/tmp/bild_mimik${r}${n}.png`,timeout:300000});console.log('Bild',r+n,'Abstand',bd.toFixed(1));k++;}}
  await p.evaluate(()=>SCHLACHT.rechne(5,1/20));}
 console.log(f?'FAIL':'PASS','keine Seiten-/Shaderfehler',f);await b.close();})().catch(e=>{console.log('ABBRUCH',(e.stack||e.message).slice(0,600));process.exit(1);});
