@@ -85,6 +85,12 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
 - Chat noch ungelesen: Beiträge 110–540, 729–755, große Teile 791–1090 (`ideen_6.md`).
 
 ## Ideen (nicht freigegeben)
+- **Selbst kämpfen, Richtung Mount & Blade II** (Moritz 29.12., „alles für später“): mitten in der Schlacht einen Kämpfer oder ein Geschütz selbst übernehmen und die Truppen weiter führen. Reihenfolge nach Aufwand:
+  1. Geschütz selbst richten und feuern (Blick übers Rohr, Entfernung, Wind).
+  2. Bogenschütze oder Musketier aus der eigenen Sicht.
+  3. Reiter: Kamera hinter dem Pferd, lenken, Lanze senken, in die Reihe reiten.
+  4. Fußkämpfer mit Schlagrichtung und Schild; Feldherr als spielbare Figur.
+  Grundsatz: freiwillig, jederzeit zurück zur Feldherrnsicht; die übrige Schlacht läuft nach den letzten Befehlen weiter. Vorher Konzept und Probe am Geschütz.
 - **Schlachten im Hauptmenü ausbauen**: Freie Schlacht gibt es schon. Dazu könnten kommen: berühmte Schlachten, eine Belagerungsreihe, Aufgaben mit Medaillen, gespeicherte eigene Aufstellungen.
 - Geführter Einstieg: Kurzer erster Weg durch das Spiel. Noch nicht freigegeben.
 
