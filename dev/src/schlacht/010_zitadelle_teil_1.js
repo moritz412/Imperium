@@ -376,7 +376,7 @@ const cloudTex=(function(){
 const UCS={value:.3},ULU={uCloud:{value:cloudTex},uCS:UCS,uWT:UWT,uKam:{value:camera.position}};   // uKam: Three.js r128 setzt cameraPosition bei Lambert-Materialien nicht (blieb 0,0,0)
 const WSDECL='uniform sampler2D uCloud;uniform float uCS;uniform vec3 uKam;\nfloat wsch(vec2 p,float t){return 1.0-uCS*smoothstep(.35,.75,texture2D(uCloud,p*.0021+t*vec2(.0024,.0009)).g);}\n'
   // großflächige Farbflecken (zwei Maßstäbe, glattes Rauschen): Gelände und Gras bekommen dieselben
-  +'vec3 makroAus(vec4 a,vec4 b){return (1.0+(a.r-.5)*.35+(b.r-.5)*.5)*mix(vec3(1.0),vec3('+(GKL==='schnee'?'.84,.9,1.0':'1.12,1.02,.8')+'),smoothstep(.2,.8,b.g));}\n'
+  +'vec3 makroAus(vec4 a,vec4 b){return (1.0+(a.r-.5)*.35+(b.r-.5)*.5)*mix(vec3(1.0),vec3('+(GKL==='schnee'?'.93,.95,1.0':'1.12,1.02,.8')+'),smoothstep(.2,.8,b.g));}\n'
   +'vec3 makro(vec2 p){return makroAus(texture2D(uCloud,p*.027+vec2(.37,.11)),texture2D(uCloud,p*.0061+vec2(.61,.27)));}\n';
 const DUNST=(y)=>`#include <fog_fragment>
 gl_FragColor.rgb=mix(gl_FragColor.rgb,fogColor,.3*smoothstep(70.,480.,fogDepth)*(1.0-smoothstep(-1.,8.,${y})));`;
@@ -506,7 +506,7 @@ ${WET==='regen'?`{float eb=1.-smoothstep(.03,.12,abs(dFdx(vWP.y))/max(length(dFd
   vec3 vv=normalize(uKam-vWP);float fr=pow(1.-clamp(vv.y,0.,1.),2.);float rp=texture2D(uTP,w*.9+uWT*vec2(.21,.13)).r;
   c=mix(c,mix(c*.55,fogColor*(.42+.16*rp),.22+.5*fr),pf*.75);nx*=1.-pf;
   ${LICHT_ALT?'':'c=mix(c,fogColor*(.50+.14*rp),pow(1.-clamp(vv.y,0.,1.),4.)*(.10+.30*max(sp.r,wd))*eb*(1.-pf)*(1.-smoothstep(60.,260.,dd)));   // 27.12.: nasse Erde und Wege glänzen im flachen Blick\n'}}`:''}
-${WET==='schnee'&&GKL!=='schnee'?`{float sn=smoothstep(.30,.62,mA.g*.5+mB.r*.35+(tG.r-.4)*.6)*(1.-sp.b*.5);c=mix(c*.86,vec3(.62,.67,.75)*(1.+hG*.3*lk),sn*.8);}`:''}
+${WET==='schnee'&&GKL!=='schnee'?`{float sn=smoothstep(.30,.62,mA.g*.5+mB.r*.35+(tG.r-.4)*.6)*(1.-sp.b*.5);c=mix(c*.86,vec3(.67,.69,.73)*(1.+hG*.3*lk),sn*.8);}`:''}
 {float fw=smoothstep(380.,820.,length(w));if(fw>0.){vec2 a=w*.0093,b=w*.031;vec2 i1=floor(a),f1=fract(a);f1=f1*f1*(3.-2.*f1);vec2 i2=floor(b),f2=fract(b);f2=f2*f2*(3.-2.*f2);
 #define FH(p) fract(sin(dot(mod(p,97.),vec2(12.9898,78.233)))*4375.85)
   float n1=mix(mix(FH(i1),FH(i1+vec2(1,0)),f1.x),mix(FH(i1+vec2(0,1)),FH(i1+vec2(1,1)),f1.x),f1.y),n2=mix(mix(FH(i2),FH(i2+vec2(1,0)),f2.x),mix(FH(i2+vec2(0,1)),FH(i2+vec2(1,1)),f2.x),f2.y),nn=n1*.62+n2*.38;

@@ -95,6 +95,11 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
 - Besondere Orte: Flut, abziehendes Lager, Vorhof als Falle: Ideen aus der Recherche zu Südostasien, der Steppe und China.
 
 ## Zuletzt erledigt
+- **OFFEN, nach der Grafik (Moritz, Spieltest iPad 29.12. 18:33, v493, Frühe Neuzeit im Schnee):**
+  1. Reiter lösen sich nicht aus dem Kampf und gehen nicht auf das neue Ziel. Ursache gefunden: `angriff()` (021) setzt im Gefecht weder `abzug` noch `sperre`, nur `befehl()` tut das; der Angriffsbefehl bleibt gespeichert, die Einheit klebt am alten Gegner.
+  2. Reiter werden unterwegs abgefangen: `kampfTick` (015) wertet jeden Feind unter 6 m als Kontakt, auch wenn er nicht das Ziel ist.
+  3. Schützen halten gegen Speerträger viel zu lange stand, Drücken dauert allgemein zu lange (Moralwerte MV_* in 014).
+  4. Wetter in der Freien Schlacht: normal → Schnee → normal lässt den Schnee liegen (098_freie_schlacht, `freiGel`).
 - **v493 (erledigt):** Gras in der Schlacht neu: feinere Halme, dichter, je Klima eigene Farben, wird unter Kämpfenden und auf Laufwegen niedergetreten. Echtes iPad nicht getestet.
 - **v492 (erledigt):** Aufprall mit Wucht (Stoss je Mann, Auflaufen des zweiten Glieds, Wurfbahn beim Reiterstoss), reine Darstellung, Kampfablauf bei gleicher Saat identisch.
 - **v491 (erledigt):** Haar ohne Zebrastreifen, Streifenflecken am Boden deutlich seltener (Tiefenformat des Zwischenbilds seit v489; ein kleiner Rest an Büschen bleibt offen), ruhigere Umgebungsverschattung.
