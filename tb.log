@@ -1,0 +1,13 @@
+PASS burg uebersicht: Bild gleich  {"pixel":0,"max":0,"rausch":25,"wo":null,"fig":[599,579],"sch":[0,0],"nah":[0,0]}
+INFO burg uebersicht: mit freigewordener feiner Stufe 0 Pixel anders (feine Figuren 0→0)
+PASS burg spiel: Bild gleich  {"pixel":0,"max":0,"rausch":0,"wo":null,"fig":[599,550],"sch":[156,127],"nah":[0,0]}
+INFO burg spiel: mit freigewordener feiner Stufe 0 Pixel anders (feine Figuren 0→0)
+PASS burg nah: Bild gleich  {"pixel":0,"max":0,"rausch":0,"wo":null,"fig":[599,176],"sch":[576,173],"nah":[3,3]}
+INFO burg nah: mit freigewordener feiner Stufe 0 Pixel anders (feine Figuren 3→3)
+PASS burg rand: Bild gleich  {"pixel":0,"max":0,"rausch":0,"wo":null,"fig":[599,0],"sch":[0,0],"nah":[0,0]}
+INFO burg rand: mit freigewordener feiner Stufe 0 Pixel anders (feine Figuren 0→0)
+PASS burg: Kamerafahrt 24 Bilder ohne Unterschied (kein Aufpoppen, keine fehlenden Schatten; Figuren 14376→7569, Rauschen 0 Pixel)  []
+PASS burg: Kampf bei gleicher Saat identisch (Orte, Zustände, Verluste)  {"aus":[280350580,"39/62","37,40,27,33,40,40,40,17,33,20,14,2,40,40,33,20"],"an":[280350580,"39/62","37,40,27,33,40,40,40,17,33,20,14,2,40,40,33,20"]}
+PASS keine Seitenfehler  []
+7/7
+ENDE 0 nach 683 s
