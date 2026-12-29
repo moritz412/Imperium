@@ -26,7 +26,7 @@ window.SZENEN=(()=>{
   const PULVER={himmel:{hor:[210,188,152],zen:[90,104,128],schein:[255,210,150],dunst:[50,900],sonne:[0xffc680,2.8]},
     o:{cSonne:[1.12,.82,.48],cLuft:[.24,.22,.21],nebel:[.0052,.6,9,.95],schacht:.9,bel:.95,glanz:.45,tief:[.94,.97,1.06],hoch:[1.06,1,.89],sat:.74,kon:.42,hebe:.008}};
   const NAPO={himmel:{hor:[178,180,184],zen:[74,84,102],schein:[255,176,110],dunst:[45,800],sonne:[0xffc090,3.0]},
-    o:{cSonne:[1.05,.74,.50],cLuft:[.23,.24,.27],nebel:[.0060,.6,10,.95],schacht:1.1,bel:1.14,glanz:.75,tief:[.93,.98,1.07],hoch:[1.05,1,.95],sat:.64,kon:.42,hebe:.008}};
+    o:{cSonne:[1.05,.74,.50],cLuft:[.18,.20,.24],nebel:[.0058,.6,10,.95],schacht:.9,bel:.94,glanz:.55,tief:[.93,.98,1.07],hoch:[1.05,1,.95],sat:.64,kon:.42,hebe:.008}};
   const ASCHE={himmel:{hor:[188,166,150],zen:[78,86,108],schein:[255,186,130],dunst:[50,800],sonne:[0xffb27c,2.3]},
     o:{cSonne:[.95,.66,.44],cLuft:[.20,.21,.24],nebel:[.0065,.6,10,.95],schacht:1.1,bel:.98,glanz:.45,tief:[.92,.97,1.09],hoch:[1.05,1,.93],sat:.56,kon:.40,hebe:.012}};
 
@@ -39,10 +39,10 @@ window.SZENEN=(()=>{
     Z.stadt.o=Object.assign({},MORGEN.o,{bel:.74,nebel:[.0019,.6,8,.9],schacht:.35,glanz:.22,kon:.56,hebe:0,cSonne:[.85,.5,.3],cLuft:[.09,.12,.20]});}
 
   /* ---------- 1 Wächter und Horizont ---------- */
-  {const heer=[E(1,'rom','spear',3,0),...block(0,'pun',['spear','sword','spear','sword'],0,-92,9,3,19,17),...block(0,'kelt',['sword','spear'],-105,-128,3,3,17,15),...block(0,'kelt',['sword','spear'],108,-134,3,3,17,15),E(0,'pun','cav',-70,-78,{minFig:24}),E(0,'pun','cav',74,-86,{minFig:24})];
+  {const heer=[E(1,'rom','spear',3,0),...block(0,'kelt',['spear','sword','spear','sword'],0,-92,9,3,19,17),...block(0,'kelt',['sword','spear'],-105,-128,3,3,17,15),...block(0,'kelt',['sword','spear'],108,-134,3,3,17,15),E(0,'pun','cav',-70,-78,{minFig:24}),E(0,'pun','cav',74,-86,{minFig:24})];
     Z.waechter=Object.assign({ep:0,sonne:[169,6],heer,vor:2,staub:2.2,
       los(A){aufstellen(A,heer,.6);for(let i=1;i<heer.length;i++)A.befehl(i,A.U[i].cx,A.U[i].cz+40,false);A.einzel(0,11,A.mz(11,.3),PI,A.WA.h);},
-      kams:[(t,A)=>({abs:true,p:[12.3,A.krone(11)+1.72,A.mz(11,3.7)],l:[12.3,A.krone(11)+1.12,A.mz(11,-20)],fov:30,f:5.5,auf:.012,schatten:[0,-45,70],o:{bel:.6,kon:.62,hebe:0,sat:.85,cSonne:[.7,.42,.24],cLuft:[.09,.11,.18],nebel:[.0016,.6,9,.9],schacht:.3,glanz:.22}}),
+      kams:[(t,A)=>({abs:true,p:[12.2,A.krone(11)+2.15,A.mz(11,2.9)],l:[12.6,A.krone(11)+1.45,A.mz(11,-20)],fov:30,f:4.6,auf:.012,schatten:[0,-45,70],o:{bel:.6,kon:.62,hebe:0,sat:.85,cSonne:[.7,.42,.24],cLuft:[.09,.11,.18],nebel:[.0016,.6,9,.9],schacht:.3,glanz:.22}}),
         (t,A)=>({abs:true,p:[11.9,A.krone(11)+1.95,A.mz(11,1.7)],l:[9.0,A.krone(11)+1.25,A.mz(11,-28)],fov:30,f:1.9,auf:.012,schatten:[0,-30,60],o:{bel:.6,kon:.62,hebe:0,sat:.85,cSonne:[.7,.42,.24],cLuft:[.09,.11,.18],nebel:[.0016,.6,9,.9],schacht:.3,glanz:.22}}),
         (t,A)=>({abs:true,p:[11,A.krone(11)+4.5,A.mz(11,-3.5)],l:[2,3,-125],fov:16,f:100,auf:.02,schatten:[0,-100,120],o:{bel:.6,kon:.62,hebe:0,sat:.85,cSonne:[.7,.42,.24],cLuft:[.09,.11,.18],nebel:[.0016,.6,9,.9],schacht:.3,glanz:.22}})],
       dann(A){for(let i=0;i<90;i++){const x=(A.zufall()-.5)*230,z=-106-A.zufall()*45;A.tlWolke(x,A.H(x,z)+1+A.zufall()*3,z,.6,.25,.3,40,3+A.zufall()*5,.3,0);}}},MORGEN);}
@@ -212,7 +212,7 @@ window.SZENEN=(()=>{
     Z.stoss_antike.kams=stossKams(F,1.85,6.6);}
   {const F=feld([0,-52],.46,.89);
     Z.stoss_napoleon=Object.assign({ep:4,heer:[...figuren(1,'franz','missile',5),...figuren(0,'oest','missile',5)],
-      stoss:A=>{const C=A.C;return Object.assign(sturm(F,()=>[C.stoss_speer,C.stoss_speer,C.tiefstich][A.zufall()*3|0],{lauf:()=>[C.sturm,C.laufen,C.laufen_b],von:-2.4,dl:1.02,halt:.62}),{
+      stoss:A=>{const C=A.C;return Object.assign(sturm(F,()=>[C.stoss_speer,C.stoss_speer,C.tiefstich][A.zufall()*3|0],{lauf:()=>[C.sturm,C.laufen,C.laufen_b],von:.1,dl:1.02,halt:.62,helden:[[-3.3,-1],[-1.7,1],[-.6,-1]]}),{
         schub:.95,th:TH,sterbe:.32,wurf:.46,fall1:.16,
         jede(T,H_){
           /* Salve aus beiden vorderen Gliedern, unmittelbar vor dem Stoss: Feuer, Pulverdampf, Getroffene */
@@ -220,7 +220,7 @@ window.SZENEN=(()=>{
               for(let j=0;j<2;j++)A.tlWolke(x+H_.rnd(-.3,.3),y+H_.rnd(-.1,.3),z+H_.rnd(-.3,.3),H_.rnd(-.5,.5),H_.rnd(.2,.8),H_.rnd(-.5,.5),H_.rnd(4,7),H_.rnd(.9,1.9),H_.rnd(.3,.5),1);}
             A.PROPS.salve(P,TH-.42-VOR);
             for(const a of H_.A)if(a.r<=1&&a.st==='lauf'&&A.zufall()<.14)H_.stirb(a,-a.blick,H_.rnd(.3,.7));}
-          this.rz=this.rz||TH;if(T>=this.rz&&T<TH+2.2){this.rz+=.16;const l=H_.rnd(-2,14),[x,z]=H_.welt(l,H_.rnd(-.8,.8)+this.schub*Math.max(0,T-TH-.35));A.tlWolke(x,A.H(x,z)+H_.rnd(.2,1.8),z,H_.rnd(-.6,.6),H_.rnd(.4,1.2),H_.rnd(-.6,.6),H_.rnd(3,5),H_.rnd(1,2.2),H_.rnd(.2,.34),H_.rnd(0,1)<.5?0:1);}}});}},STOSSLICHT(NAPO,28,22,{bel:1.36,glanz:.85,schacht:1.3}));
+          this.rz=this.rz||TH;if(T>=this.rz&&T<TH+2.2){this.rz+=.16;const l=H_.rnd(-2,14),[x,z]=H_.welt(l,H_.rnd(-.8,.8)+this.schub*Math.max(0,T-TH-.35));A.tlWolke(x,A.H(x,z)+H_.rnd(.2,1.8),z,H_.rnd(-.6,.6),H_.rnd(.4,1.2),H_.rnd(-.6,.6),H_.rnd(3,5),H_.rnd(1,2.2),H_.rnd(.2,.34),H_.rnd(0,1)<.5?0:1);}}});}},STOSSLICHT(NAPO,28,22,{bel:1.10,glanz:.6,schacht:1.0,sat:.58,kon:.48,hebe:.002}));
     Z.stoss_napoleon.kams=stossKams(F,1.95,6.2,null,1.5);}
   /* Reiter gegen stehende Speere */
   {const F=feld([0,-52],.55,.84);
@@ -231,7 +231,7 @@ window.SZENEN=(()=>{
         for(let r=0;r<4;r++)for(let l=-2.4+(r%2)*.8;l<18;l+=1.65){if(j>=rt.length)break;const v=7.2*B.rnd(.94,1.06),halt=-1.15-r*2.9;
           B.neu(rt[j++],{typ:'ross',blick:1,r,l:l+B.rnd(-.2,.2),n:halt-v*(TH+B.rnd(-.07,.07))-r*.3,v,halt,art:B.Z(),pgal:B.Z()<.5?A.P_GAL:A.P_ANST,schmutz:B.rnd(.1,.5)});}}})},
       STOSSLICHT(REGEN,70,18,{bel:1.16,cSonne:[.85,.92,1.05],schein:.6}));
-    Z.stoss_ritter.kams=stossKams(F,1.75,8,{fov:33},3.4,1.5);}
+    Z.stoss_ritter.kams=stossKams(F,2.15,8,{fov:33},3.4,1.45);}
   /* ---------- Flanke: Reiter schlagen in die Seite einer kaempfenden Linie, von schraeg oben hinter den Reitern ---------- */
   {const F={M:[0,-52],L:[1,0],N:[0,1]},R={M:[9,-53.5],L:[0,1],N:[-1,0]};
     Z.flanke=Object.assign({ep:0,heer:[...figuren(1,'rom','sword',4),...figuren(0,'pun','spear',4),...figuren(1,'rom','cav',3,{minFig:30})],
