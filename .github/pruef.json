@@ -1,0 +1,1 @@
+[{"n": "a", "c": "node -r ./cloud.js korn_bild.js neu gemaessigt"}, {"n": "b", "c": "node -r ./cloud.js korn_bild.js regen gemaessigt '&saat=4&wetter=regen'"}, {"n": "c", "c": "node -r ./cloud.js korn_bild.js abend gemaessigt '&saat=5'"}]
