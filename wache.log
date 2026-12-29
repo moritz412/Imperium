@@ -1,0 +1,8 @@
+PASS Ton läuft nach der ersten Berührung {"musik":7,"geraeusche":158}
+PASS Angehalten: läuft ohne Berührung weiter "running"
+PASS Verstopfte Stimmen werden frei 0
+PASS Stehende Uhr wird erkannt {"tot":true,"neuN":0,"waS":4,"nAkt":0}
+PASS Nächste Berührung: neuer Ton, Geräusche noch geladen ["running",2,{"musik":7,"geraeusche":158}]
+PASS Geräusche spielen im neuen Ton [0,6]
+FEHLER 0
+ENDE 0 nach 35 s
