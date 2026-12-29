@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Filmrechner Karte</title></head><body style="margin:0;background:#000;color:#caa86a;font:15px serif"><div id="st" style="position:fixed;z-index:9;left:8px;top:8px;background:#000c;padding:6px 10px">Karte</div>
+<script>
+/* Kampagnenkarte filmen: Spiel in einem Rahmen, Bildtakt von Hand, Kamerafahrt aus dem Auftrag (j.fahrt: Liste [t,x,z,abstand,drehung]) */
+const st=t=>document.getElementById('st').textContent=t,log=t=>fetch('/log',{method:'POST',body:t}),warte=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{const j=JSON.parse(sessionStorage.getItem('auftrag'));const F=document.createElement('iframe');F.style.cssText=`position:absolute;left:0;top:0;border:0;width:${j.w/2}px;height:${j.h/2}px`;
+  try{localStorage.setItem('imperium.gfx',JSON.stringify({q:'hoch',v:2}));}catch(e){}
+  F.src='/imperium.html';document.body.appendChild(F);await new Promise(r=>F.onload=r);const I=F.contentWindow,E=c=>I.eval(c);
+  for(let i=0;i<240&&!E("document.getElementById('loading').hidden");i++)await warte(500);
+  E("window.showEvent=()=>{};window.alert=()=>{}");E(j.vor);await warte(2500);for(let i=0;i<120&&!E("document.getElementById('loading').hidden");i++)await warte(500);E("try{closeModal()}catch(e){}");
+  E("document.querySelectorAll('#top,#sheet,#modal,#start').forEach(e=>e.style.visibility='hidden')");if(j.nach)E(j.nach);
+  const M=j.mitte?E(j.mitte):[0,0],S=j.fahrt,weich=k=>k*k*(3-2*k),lage=t=>{let a=S[0],b=S[S.length-1];for(let i=0;i<S.length-1;i++)if(t>=S[i][0]&&t<=S[i+1][0]){a=S[i];b=S[i+1];}const k=b===a||b[0]===a[0]?0:weich(Math.max(0,Math.min(1,(t-a[0])/(b[0]-a[0]))));return a.map((v,i)=>v+(b[i]-v)*k);};
+  E("window.__raf=[];window.requestAnimationFrame=f=>{window.__raf.push(f);return 1;}");await warte(300);
+  E(`renderer.setPixelRatio(${j.dichte||2});renderer.setSize(${j.w/2},${j.h/2},true);camera.aspect=${j.w}/${j.h};camera.updateProjectionMatrix();`);
+  const uhr0=E('performance.now()');let n=0;const vorlauf=j.vorlauf||70;
+  for(let i=-vorlauf;i<=Math.max(...j.fehlt);i++){const t=Math.max(0,i)/j.fps,L=lage(t),ms=uhr0+(i+vorlauf)*1000/j.fps;
+    for(const x of j.takt||[])if(!x.weg&&t>=x.t&&i>=0){x.weg=1;E(x.js);}
+    E(`camTween=null;CAM.tx=${L[1]+M[0]};CAM.tz=${L[2]+M[1]};CAM.d=${L[3]};CAM.yaw=${L[4]||0};needRender=Math.max(needRender,3);{const R=window.__raf;window.__raf=[];for(const f of R)try{f(${ms})}catch(e){}}`);
+    if(i>=0&&j.fehlt.includes(i)){const u=E("renderer.domElement.toDataURL('image/jpeg',.95)");const b=await(await fetch(u)).blob();await fetch(`/bild?ordner=${j.ordner}&nr=${i}`,{method:'POST',body:b});n++;st('Bild '+i);}
+    await warte(i<0?30:4);}
+  await log(j.ordner+': '+n+' Kartenbilder');location.href='/dev/film/pc/pc.html';
+})().catch(async e=>{await log('FEHLER Karte '+(e.stack||e));await warte(60000);location.href='/dev/film/pc/pc.html';});
+</script></body></html>

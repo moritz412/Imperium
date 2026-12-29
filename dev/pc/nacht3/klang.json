@@ -1,0 +1,362 @@
+[
+[
+"bogen_salve",
+"hundreds of archers releasing longbows at the same time, many bowstrings snapping and a rush of arrows whooshing away, outdoors",
+4,
+8
+],
+[
+"bogen_einzel",
+"a single wooden longbow being drawn creaking and then released, sharp bowstring twang and arrow whoosh, close microphone",
+3,
+8
+],
+[
+"bogen_reihe",
+"a line of archers shooting bows one after another, bowstrings snapping, arrows whistling",
+4,
+6
+],
+[
+"pfeilregen",
+"a rain of many arrows whistling down and hitting shields, wood and ground, thuds",
+4,
+8
+],
+[
+"pfeil_vorbei",
+"several arrows hissing past very close to the listener",
+2,
+6
+],
+[
+"armbrust",
+"a heavy medieval crossbow firing, loud mechanical snap of the steel bow, bolt flying away",
+2,
+6
+],
+[
+"feuerpfeil",
+"burning fire arrows flying past, roaring flames whoosh",
+3,
+6
+],
+[
+"kanone_nah",
+"a large napoleonic field cannon firing very close, huge deep boom with echo rolling over open field",
+4,
+8
+],
+[
+"kanone_fern",
+"distant cannon fire, deep rolling booms over a wide field",
+5,
+6
+],
+[
+"kanone_batterie",
+"an artillery battery of cannons firing one after another, deep explosions, echoes",
+6,
+5
+],
+[
+"kugel_einschlag",
+"a cannonball hitting the ground, earth exploding, dirt and stones raining down",
+3,
+6
+],
+[
+"kugel_mauer",
+"a cannonball smashing into a stone wall, masonry breaking, rubble falling",
+4,
+6
+],
+[
+"muskete_salve",
+"a volley of a hundred muskets fired together, crackling loud gunshots with echo outdoors",
+4,
+8
+],
+[
+"muskete_einzel",
+"a single flintlock musket shot, spark hiss and loud bang, outdoors",
+2,
+8
+],
+[
+"moerser",
+"an old mortar firing with a dull deep thump, then a shell whistling",
+4,
+4
+],
+[
+"aufprall_fuss",
+"two shield walls of soldiers crashing into each other, huge wooden and metal impact, shouting men",
+4,
+8
+],
+[
+"aufprall_reiter",
+"cavalry horses crashing into infantry with shields, heavy impact, screaming men, whinnying horses",
+4,
+8
+],
+[
+"piken",
+"long wooden pikes clattering and knocking together, men grunting and pushing",
+5,
+6
+],
+[
+"schwert_schild",
+"sword hitting a wooden shield hard, close",
+2,
+10
+],
+[
+"schwert_schwert",
+"two steel swords clashing and scraping, close, realistic",
+2,
+10
+],
+[
+"axt",
+"an axe chopping into a wooden shield, cracking wood",
+2,
+6
+],
+[
+"ruestung_fall",
+"a man in metal armor falling to the ground, clattering armor",
+2,
+8
+],
+[
+"koerper_fall",
+"a body falling heavily onto grass, dull thud",
+2,
+6
+],
+[
+"gedraenge",
+"a tight crowd of fighting soldiers pushing, grunting, shields grinding against each other",
+8,
+5
+],
+[
+"kampf_nah",
+"a large ancient battle, swords, shields, shouting men, chaos, no music, no guns",
+10,
+5
+],
+[
+"kampf_fern",
+"a big battle heard from a distant hill, muffled roar of thousands of men and metal",
+10,
+4
+],
+[
+"angriff_ruf",
+"thousands of warriors yelling a battle cry while running into battle",
+6,
+6
+],
+[
+"jubel",
+"an army cheering after victory, weapons banging on shields",
+6,
+5
+],
+[
+"flucht",
+"panicked soldiers running away, screaming, dropping weapons",
+6,
+4
+],
+[
+"marsch_erde",
+"hundreds of soldiers marching in step on dirt, leather and metal rattling, no music",
+10,
+4
+],
+[
+"marsch_kies",
+"hundreds of boots marching in step on gravel road, equipment rattling",
+10,
+4
+],
+[
+"trommel_marsch",
+"military field drums marching beat, several snare drums and a bass drum outdoors, no melody",
+8,
+4
+],
+[
+"trommel_krieg",
+"huge deep war drums beating slowly before battle, ancient, reverberant",
+8,
+4
+],
+[
+"galopp",
+"a large group of horses galloping past from left to right on grass, thunder of hooves",
+8,
+5
+],
+[
+"trab",
+"a few horses trotting on dirt with rattling tack",
+8,
+3
+],
+[
+"schnauben",
+"a war horse snorting and stamping nervously",
+3,
+6
+],
+[
+"ramme",
+"a huge wooden battering ram hitting a heavy wooden gate, deep crash and creaking",
+3,
+8
+],
+[
+"tor_bruch",
+"a massive wooden castle gate splintering and collapsing",
+5,
+5
+],
+[
+"mauer_einsturz",
+"a castle wall collapsing, heavy stones falling, dust",
+7,
+4
+],
+[
+"trebuchet",
+"a trebuchet releasing, wooden creaking, heavy swoosh",
+5,
+5
+],
+[
+"leiter",
+"wooden siege ladders thrown against a stone wall, soldiers climbing, shouting",
+5,
+4
+],
+[
+"brand",
+"a burning town, crackling flames, wood breaking, distant screams",
+10,
+3
+],
+[
+"wind_feld",
+"wind over an empty field after a battle, a few crows, lonely",
+10,
+4
+],
+[
+"regen_feld",
+"steady rain on grass and mud outdoors, distant thunder",
+10,
+3
+],
+[
+"nacht",
+"quiet summer night outdoors, crickets, a distant owl",
+10,
+2
+],
+[
+"lager",
+"an army camp in the evening, campfire crackling, quiet voices, a horse",
+10,
+3
+],
+[
+"stadt_markt",
+"a busy medieval market square, people talking, chickens, a cart on cobblestone, no music",
+10,
+4
+],
+[
+"stadt_antike",
+"an ancient Roman forum with many people talking, footsteps on stone, a fountain",
+10,
+3
+],
+[
+"hafen",
+"an old harbour with wooden ships creaking, seagulls, waves, men working",
+10,
+3
+],
+[
+"schmiede",
+"a blacksmith hammering hot iron on an anvil, fire, bellows",
+8,
+3
+],
+[
+"baustelle",
+"workers building with wood and stone, hammering, sawing, ropes, no engines",
+10,
+3
+],
+[
+"kirche",
+"a large church bell ringing slowly in a town",
+8,
+3
+],
+[
+"siegel",
+"a heavy metal seal being pressed into wax, short dull thump",
+2,
+5
+],
+[
+"pergament",
+"a parchment scroll being unrolled, paper crackle",
+2,
+5
+],
+[
+"muenzen",
+"a pouch of old coins dropped on a wooden table",
+2,
+5
+],
+[
+"feder",
+"a quill pen writing on parchment, scratching",
+3,
+4
+],
+[
+"tuer",
+"a heavy old wooden door opening slowly with iron hinges",
+3,
+4
+],
+[
+"horn_signal",
+"a deep ancient war horn blown twice, echo over the valley",
+5,
+6
+],
+[
+"seeschlacht",
+"wooden galleys colliding at sea, oars breaking, men shouting, waves",
+8,
+4
+],
+[
+"ruder",
+"many oars rowing in rhythm on a wooden galley, water splashing",
+8,
+3
+]
+]

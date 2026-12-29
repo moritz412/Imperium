@@ -25,3 +25,6 @@ Heruntergeladen in 1K, danach verkleinert, umgefärbt, große Helligkeitsflecken
 | kuppel_spaet | Poly Haven (HDRI) | Wasteland Clouds (Pure Sky) | https://polyhaven.com/a/wasteland_clouds_puresky | Himmelskuppel spät |
 
 Die Himmel sind auf 256×128 verkleinert, die Sonnenscheibe gekappt, die untere Hälfte durch die Rückstrahlung des Bodens ersetzt.
+
+Trailermusik: Einzeltoene aus VSCO 2 Community Edition (Versilian Studios, CC0 1.0), Komposition dev/film/musik/trailermusik.py.
+Schlammtextur (Trailer): Poly Haven Brown Mud 03, CC0.

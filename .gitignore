@@ -9,3 +9,4 @@ dev/tests/node_modules
 __pycache__/
 dev/imperium.html
 dev/proto/schlacht_spiel.html
+dev/pc/nacht3/thema_*.wav

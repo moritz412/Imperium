@@ -1,0 +1,22 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Filmrechner</title></head><body style="margin:0;background:#000;color:#caa86a;font:15px serif">
+<div id="st" style="position:fixed;z-index:9999;left:10px;top:10px;background:#000c;padding:8px 12px">Filmrechner wartet auf einen Auftrag. Das Fenster bitte offen lassen.</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const st=t=>document.getElementById('st').textContent=t,log=t=>fetch('/log',{method:'POST',body:t}),warte=ms=>new Promise(r=>setTimeout(r,ms));
+const lade=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error(u));document.body.appendChild(s);});
+(async()=>{let j;while(!(j=await(await fetch('/auftrag')).json()))await warte(15000);
+  if(j.seite){sessionStorage.setItem('auftrag',JSON.stringify(j));location.href=j.seite;return;}
+  history.replaceState(null,'','/dev/'+(j.dir||'film')+'/szene.html?sz='+j.szene);   // gleiche Bezugsadresse wie die Filmseite
+  st('Lade '+j.szene);const t0=performance.now(),h=j.h||Math.round(j.w*804/1920);
+  await lade('orte.js');await lade('szenen.js');await lade('kern.js');const Z=window.SZENEN[j.szene];
+  await FILMKERN(['optik.js','props.js','stoss.js',...(j.mehr||[]),'regie.js']);schlachtKern(window.ORT.opt(Z));await window.FILM.laden(Z,j.w,h);
+  let gpu='?';try{const g=document.createElement('canvas').getContext('webgl');gpu=g.getParameter(g.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL);}catch(e){}
+  await log(`${j.ordner}: ${j.fehlt.length} Bilder, geladen in ${((performance.now()-t0)/1000).toFixed(0)} s, Grafik: ${gpu}`);
+  const F=new Set(j.fehlt),bis=Math.max(...j.fehlt);let t1=performance.now(),n=0;
+  for(let i=0;i<=bis;i++){const m=F.has(i);FILM.bild(j.k||0,i/j.fps,j.proben,1/j.fps,m);
+    if(m){const b=await(await fetch(FILM.jpg())).blob();const r=await fetch(`/bild?ordner=${encodeURIComponent(j.ordner)}&nr=${i}`,{method:'POST',body:b});if(!r.ok)throw new Error('Speichern');n++;st(`${j.szene}: Bild ${i+1} von ${bis+1}`);
+      if(n===5||n===F.size)await log(`${j.ordner}: ${n} Bilder, ${((performance.now()-t1)/1000/n).toFixed(2)} s je Bild`);}
+    if(i%4===0)await warte(0);}
+  location.href='/dev/film/pc/pc.html';
+})().catch(async e=>{st('Fehler: '+e.message);await log('FEHLER '+(e.stack||e));await warte(60000);location.href='/dev/film/pc/pc.html';});
+</script></body></html>
