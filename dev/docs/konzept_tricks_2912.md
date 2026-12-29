@@ -10,4 +10,4 @@ Grundsatz: Rechenzeit dort ausgeben, wo das Auge hinsieht; alles Feste vorher re
 7. Ferne Truppen als vorgerechnete kleine Bilder aus mehreren Winkeln: riesige Heere fast kostenlos.
 8. Etwas kleiner rechnen und klug hochskalieren; Schrift und Knöpfe bleiben scharf.
 9. Inszenierte Augenblicke: Beginn, erster Zusammenstoß, Tor bricht, Sieg. Kurz, abschaltbar, mit Kinokamera; wenige Figuren im Bild, dafür in höchster Stufe.
-Reihenfolge: 1 (Arbeit ag2-spar), 2 und 3 (ag2-licht), danach 4 und 6, dann 5, 7, 8. Punkt 9 vorher mit Moritz abstimmen.
+Reihenfolge: 1 (Arbeit ag2-spar), 2 und 3 (ag2-licht), danach 4 und 6, dann 5, 7, 8. Punkt 9 freigegeben (Moritz 08:20: „Ja, an sich gerne, natürlich auch nicht übertrieben“).
