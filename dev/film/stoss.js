@@ -19,11 +19,11 @@ const STOSS=(()=>{
   function rest(){const da=new Set(A.map(a=>a.id));for(const u of U){if(u.flag){u.flag.visible=false;u.flag.userData.weg=1;}u.feindD=0;u.engaged=false;u.hasDest=false;for(let s=0;s<PRO;s++){const id=u.occ[s];if(id>=0&&!da.has(id))sSt[id]=S_WEG;}}
     for(const u of U){let x=0,z=0,k=0;for(let s=0;s<PRO;s++){const id=u.occ[s];if(id>=0&&sSt[id]!==S_WEG){x+=sX[id];z+=sZ[id];k++;}}if(k){u.cx=u.mx=u.destX=x/k;u.cz=u.mz=u.destZ=z/k;}}}
   function stirb(a,von,weit){   // fällt: von = Richtung des Stosses (+1 nach +N), weit = Wurfweite
-    if(a.st==='tot')return;a.st='tot';a.vy=weit>.55?1.2+weit*1.6*Z():0;a.y=0;a.t0=T;sSt[a.id]=S_STIRBT;a.vn=von*weit*3.2;a.vl=rnd(-.8,.8);a.neig=0;
+    if(a.st==='tot')return;a.st='tot';a.vy=weit>.55?1.6+weit*(1+Z()):0;a.y=0;a.t0=T;sSt[a.id]=S_STIRBT;a.vn=von*weit*3.2;a.vl=rnd(-.8,.8);a.neig=0;
     const vorn=von*a.blick<0;clip(a,vorn?(weit>.6?wahl(C.sterben_wurf,C.sterben_hinten,C.sterben_dreh):wahl(C.sterben_hinten,C.sterben_knie,C.sterben_dreh)):C.sterben_vorn,rnd(.9,1.15),true);
     staubStoss(a.l,a.n,.5,a.f);}
   function staubStoss(l,n,k,f){const[x,z]=welt(l,n,f),y=H(x,z);for(let j=0;j<5;j++)tlWolke(x+rnd(-.6,.6),y+rnd(.05,.45),z+rnd(-.6,.6),rnd(-1.4,1.4),rnd(.4,1.9),rnd(-1.4,1.4),rnd(1.8,3.4),rnd(1,2.1)*k*cfg.staub,rnd(.36,.6),0);
-    erde(x,y+.05,z,2,.4*k,0,0);}
+    erde(x,y+.05,z,3,.55*k,0,0);}
   const flug=(a,h)=>{if(a.vy||a.y>0){a.vy-=9.81*h;a.y+=a.vy*h;if(a.y<=0){a.y=0;a.vy=0;}}};
   /* ---- Stille: Gefallene liegen (Sturz laeuft im Vorlauf ab), ein Pferd steht bei seinem Reiter ---- */
   function liegt(a){}

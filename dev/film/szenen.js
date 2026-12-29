@@ -105,7 +105,7 @@ window.SZENEN=(()=>{
         F.forEach((i,k)=>{const x=A.U[i].cx,s=q.slice().sort((a,b)=>Math.abs(a.x-x)-Math.abs(b.x-x))[0];if(s)A.sturm(i,s);});
         const ud=A.STADT.userData;if(ud.zuend){ud.zuend(-20,1,60,12);ud.zuend(34,1,85,12);}
         A.rauch({x:-20,y:7,z:60,gr:4,al:.3,rate:2,leben:14,art:0});A.rauch({x:34,y:7,z:85,gr:4,al:.3,rate:2,leben:14,art:0});},
-      kams:[{p:[-30,2.3,-86],l:[0,15,10],fov:29,f:80,auf:.05,schatten:[0,-30,80]},
+      kams:[{p:[-23,6.5,-80],l:[3,9.5,-19],fov:34,f:40,auf:.02,schatten:[0,-35,70],o:{bel:.92}},
         {p:[4,2.2,-83],l:[-3,15,-19],fov:40,f:16,auf:.015,schatten:[0,-35,70]},
         {p:[-52,11,-40],l:[6,7,12],fov:30,f:60,auf:.05,schatten:[-10,-5,70]}]},DAEMMER);}
 
@@ -198,7 +198,7 @@ window.SZENEN=(()=>{
 
   {const F=feld([0,-52],.46,.89);
     Z.stoss_antike=Object.assign({ep:0,heer:[...figuren(1,'rom','sword',5),...figuren(0,'kelt','sword',5)],
-      stoss:A=>{const C=A.C;return sturm(F,()=>[C.schlag_a,C.schlag_b,C.ueberkopf,C.stoss_speer][A.zufall()*4|0],{lauf:()=>[C.sturm,C.sturm_b,C.laufen]});}},STOSSLICHT(GOLD,305,13,{bel:1.14,glanz:.6}));
+      stoss:A=>{const C=A.C;return Object.assign(sturm(F,()=>[C.schlag_a,C.schlag_b,C.ueberkopf,C.stoss_speer][A.zufall()*4|0],{lauf:()=>[C.sturm,C.sturm_b,C.laufen],dl:1.04,glieder:5}),{jede(T,H_){if(this.wolke||T<TH)return;this.wolke=true;for(let l=-1;l<13;l+=.7){const[x,z]=H_.welt(l,H_.rnd(-.5,.5));A.tlWolke(x,A.H(x,z)+H_.rnd(.2,.9),z,H_.rnd(-.8,.8),H_.rnd(.8,1.8),H_.rnd(-.8,.8),H_.rnd(2.4,4),H_.rnd(1.6,2.8),H_.rnd(.3,.45),0);}}});}},STOSSLICHT(GOLD,305,13,{bel:1.14,glanz:.6}));
     Z.stoss_antike.kams=stossKams(F,2.05,6.4);}
   {const F=feld([0,-52],.46,.89);
     Z.stoss_napoleon=Object.assign({ep:4,heer:[...figuren(1,'franz','missile',5),...figuren(0,'oest','missile',5)],
@@ -216,7 +216,7 @@ window.SZENEN=(()=>{
     Z.stoss_ritter.kams=stossKams(F,1.75,8,{fov:33,l:[F.M[0]+F.L[0]*2.2,1.5,F.M[1]+F.L[1]*2.2]});}
   /* ---------- Flanke: Reiter schlagen in die Seite einer kaempfenden Linie, von schraeg oben hinter den Reitern ---------- */
   {const F={M:[0,-52],L:[1,0],N:[0,1]},R={M:[9,-53.5],L:[0,1],N:[-1,0]};
-    Z.flanke=Object.assign({ep:0,heer:[...figuren(1,'rom','sword',4),...figuren(0,'kelt','sword',4),...figuren(1,'rom','cav',3,{minFig:30})],
+    Z.flanke=Object.assign({ep:0,heer:[...figuren(1,'rom','sword',4),...figuren(0,'pun','spear',4),...figuren(1,'rom','cav',3,{minFig:30})],
       stoss:A=>Object.assign({},F,{brems:.55,hieb:()=>[A.C.schlag_a,A.C.schlag_b,A.C.stoss_speer,A.C.schild_stoss][A.zufall()*4|0],
         baue(B){
           for(const s of[1,-1]){const v=B.vorrat(s>0?0:1,false);let k=0;for(let r=0;r<4;r++)for(let l=-30+(r%2)*.45;l<8+(r%3)*.4;l+=1){if(k>=v.length)break;B.neu(v[k++],{typ:'linie',st:'kampf',blick:s,r,l:l+B.rnd(-.14,.14),n:-s*(1.05+r*1.05+B.rnd(0,.2)),dreh:B.rnd(-.1,.1),schmutz:B.rnd(.1,.5)});}}
@@ -226,7 +226,7 @@ window.SZENEN=(()=>{
           for(const a of H_.A){if(sRt[a.id]||a.st==='tot'||a.blick!==1&&!a.f)continue;if(sSt[a.id]!==S_FORM)continue;
             for(const b of rt){const dx=sX[a.id]-sX[b.id],dz=sZ[a.id]-sZ[b.id],vor=-dx,quer=dz;if(vor>-.3&&vor<1.5&&Math.abs(quer)<.8){H_.umsetzen(a,R);a.vl=quer*2.5;H_.stirb(a,1,H_.rnd(1,2.1));break;}}}}})},
       STOSSLICHT(GOLD,200,24,{bel:1.05,nebel:[.0025,.6,7,.85]}),{tempo:t=>t<TS-.1?1:t<TS+.9?.55:1});
-    Z.flanke.kams=[t=>{const k=Math.min(1,t/3.6);return{p:[mix(23.5,16,k),mix(6.2,4.8,k),-60.5],l:[3,.7,-52.6],fov:33,f:14,auf:.015,beben:beben(t,.06),schatten:[2,-52,34]};}];}
+    Z.flanke.kams=[t=>{const k=Math.min(1,t/3.6);return{p:[mix(17,11.5,k),mix(4.6,3.7,k),-58.6],l:[1,.8,-52.2],fov:36,f:10,auf:.015,beben:beben(t,.06),schatten:[2,-52,34]};}];}
 
   /* Hilfsansicht: Draufsicht je Zeit (nur zum Setzen der Kameras) */
   [0,2,3,4].forEach(ep=>{Z['karte'+ep]={ep,sonne:[200,60],heer:[E(1,'rom','spear',0,-40),E(0,'kelt','spear',0,-90)],vor:.1,los(A){aufstellen(A,this.heer);},kams:[{p:[0,330,-41],l:[0,0,-40],fov:42,schatten:[0,0,130]}],himmel:MORGEN.himmel,o:Object.assign({},GOLD.o,{nebel:[0,.6,9,0],schacht:0,bel:1.2,cLuft:[0,0,0]})};});

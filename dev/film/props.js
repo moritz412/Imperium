@@ -35,7 +35,7 @@ const PROPS=(()=>{
     const holz=new THREE.MeshBasicMaterial({color:0x2a160a,fog:false}),glow=new THREE.MeshBasicMaterial({color:0xff8a2a,transparent:true,opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false,fog:false,toneMapped:false});
     const schweif=new THREE.CylinderGeometry(.07,0,1,5,1,true);schweif.rotateX(PI/2);
     for(let i=0;i<n;i++){const a=von[(i*7919+13)%von.length],b=nach[(zf()*nach.length)|0];
-      const q={a:[a[0]+zf()-.5,a[1],a[2]+zf()-.5],b:[b[0]+(zf()-.5)*4,b[1]+(zf()-.5)*2,b[2]],t0:-1.3+zf()*.32,d:2.05+zf()*.2,h:hoch*(.9+zf()*.2),
+      const q={a:[a[0]+zf()-.5,a[1],a[2]+zf()-.5],b:[b[0]+(zf()-.5)*4,b[1]+(zf()-.5)*2,b[2]],t0:-.95+zf()*.42,d:2.05+zf()*.2,h:hoch*(.9+zf()*.2),
         m:new THREE.Mesh(schaft,holz),s:new THREE.Mesh(schweif,glow),f:schein(0xff7a18,1.5,.95),k:schein(0xffe9a8,.55,1)};scene.add(q.m,q.s);A.push(q);}
     const p=(q,u)=>new THREE.Vector3(q.a[0]+(q.b[0]-q.a[0])*u,q.a[1]+(q.b[1]-q.a[1])*u+4*q.h*u*(1-u),q.a[2]+(q.b[2]-q.a[2])*u);
     if(mauer)for(let x=-30;x<=30;x+=10){const z=mauer(x)-.7;schein(0xff6a14,15+zf()*6,.6,x+(zf()-.5)*4,krone(x)-3.2,z);schein(0xffa040,4,.85,x+(zf()-.5)*5,krone(x)-.3,z+.2);}
@@ -43,7 +43,7 @@ const PROPS=(()=>{
         const a=p(q,u),v=p(q,Math.min(1,u+.01)).sub(p(q,Math.max(0,u-.01))).normalize(),dd=camera.position.distanceTo(a),gr=Math.max(1,dd/42);
         q.m.position.copy(a).addScaledVector(v,-.75*gr);q.m.lookAt(a);q.m.scale.set(gr,gr,1.5*gr);
         q.s.position.copy(a).addScaledVector(v,-1.3*gr);q.s.lookAt(a);q.s.scale.set(gr,gr,2.6*gr);
-        q.f.position.copy(a);q.f.scale.setScalar(1.35*gr*(.85+.3*Math.abs(Math.sin(t*31+q.t0*50))));q.k.position.copy(a);q.k.scale.setScalar(.5*gr);}}});
+        q.f.position.copy(a);q.f.scale.setScalar(1.9*gr*(.85+.3*Math.abs(Math.sin(t*31+q.t0*50))));q.k.position.copy(a);q.k.scale.setScalar(.5*gr);}}});
   }
   /* Mündungsfeuer: weiche, leuchtende Ballen nach vorn */
   function blitz(x,y,z,gr){for(const[d,w,o]of[[.15,.7,1],[.45,.95,.9],[.85,.75,.65],[1.3,.5,.45]]){const q=schein(0xffb050,w*gr*1.2,o,x,y,z+d*gr);q.scale.y*=.75;}schein(0xfff2cc,.6*gr,1,x,y,z+.2*gr);}
