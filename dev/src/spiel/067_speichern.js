@@ -34,7 +34,7 @@ function gatePending(){let n=0,st='Karte';const e=S?ep():0;if(KIT_ON&&!KIT[e]&&!
 function mapGate(soft){if(GATE||typeof document==='undefined')return;const L=$('#loading');if(!L)return;const t0=performance.now(),CAPMS=soft?12000:20000;
   const B=L.querySelector('.ldbar'),I=B&&B.querySelector('i'),T=L.querySelector('.ldbox b');let shown=false,mx=1,quiet=0;
   const show=()=>{if(shown)return;shown=true;L.dataset.gate='1';if(T)T.textContent='Die Karte wird vorbereitet …';if(B)B.classList.add('det');L.hidden=false;};
-  const set=(p,st)=>{if(I)I.style.width=Math.round(5+90*p)+'%';if(T)T.textContent='Die Karte wird vorbereitet … · '+st;};
+  const set=(p,st)=>{if(I)I.style.width=Math.round(5+90*p)+'%';L.style.setProperty('--ld',(.06+.94*p).toFixed(3));if(p>=1)L.dataset.voll='1';else delete L.dataset.voll;if(T)T.textContent='Die Karte wird vorbereitet … · '+st;};
   GATE={t0};if(!soft)show();
   const step=()=>{if(!GATE)return;const dt=performance.now()-t0,[n,st]=gatePending();mx=Math.max(mx,n+1);needRender=Math.max(needRender||0,2);
     if(n>0&&soft&&dt>150)show();quiet=n?0:quiet+150;if(shown)set(1-n/mx,n?st:'Bereit');
