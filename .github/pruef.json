@@ -1,0 +1,1 @@
+[{"n": "smoke", "c": "node -r ./cloud.js smoke.js"}, {"n": "sb", "c": "timeout 2300 node -r ./cloud.js stadtbesuch_t.js"}, {"n": "bk", "c": "timeout 2300 node -r ./cloud.js burg_kampagne_t.js"}]
