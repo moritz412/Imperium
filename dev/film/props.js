@@ -48,5 +48,8 @@ const PROPS=(()=>{
   }
   /* Mündungsfeuer: weiche, leuchtende Ballen nach vorn */
   function blitz(x,y,z,gr){for(const[d,w,o]of[[.15,.7,1],[.45,.95,.9],[.85,.75,.65],[1.3,.5,.45]]){const q=schein(0xffb050,w*gr*1.2,o,x,y,z+d*gr);q.scale.y*=.75;}schein(0xfff2cc,.6*gr,1,x,y,z+.2*gr);}
-  return{blitz,pfeile,torlicht,splitter,fahne,bild(t){for(const q of L)q.bild(t);},get n(){return L.length;}};
+  /* Salve: Muendungsfeuer an den Punkten P, kurz und leicht versetzt ab Zeit t0 */
+  function salve(P,t0){for(const p of P){const s0=t0+zf()*.22,g=[schein(0xff9a30,1.5,.95,...p),schein(0xfff0c8,.6,1,...p)];for(const q of g)q.visible=false;
+    L.push({bild(t){const an=t>=s0&&t<s0+.1;for(const q of g)q.visible=an;}});}}
+  return{salve,blitz,pfeile,torlicht,splitter,fahne,bild(t){for(const q of L)q.bild(t);},get n(){return L.length;}};
 })();

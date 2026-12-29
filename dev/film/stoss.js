@@ -29,30 +29,33 @@ const STOSS=(()=>{
   function liegt(a){}
   function pferdLos(a){pferd(a,P_ST,1,true);}
   /* ---- Fusstruppen gegen Fusstruppen: beide stürmen ---- */
+  let abst=.62;const schub=()=>cfg.schub?cfg.schub*Math.max(0,T-cfg.th-.35):0;   // nach dem Stoss draengt Seite A die Linie zurueck: kein stehendes Ende
   function fuss(a,h){
     const s=a.blick,tt=T-a.t0;
     if(a.st==='lauf'){
       const halt=-s*(a.halt),d=(halt-a.n)*s,v=a.v;
       if(d<=v*h){a.n=halt;a.vn=0;a.t0=T;
+        if(a.held){cfg.treffer=cfg.treffer==null?T:cfg.treffer;if(a.held==='faellt'){stirb(a,-s,1.15);a.vl=.3*s;}else{a.st='kampf';clip(a,C.schild_stoss,1.1,true);staubStoss(a.l,a.n+s*.6,.8,a.f);}return;}
+        if(a.r===1&&Z()<(cfg.fall1||0)){stirb(a,-s,rnd(.4,.9));return;}
         if(a.r===1&&Z()<.16){a.st='wanken';a.vn=-s*rnd(1.2,2.2);clip(a,C.stolpern,rnd(.9,1.2),true);return;}
-        if(a.r===0){const q=a.rolle!=null?a.rolle:Z();if(q<.33){stirb(a,-s,a.rolle!=null?1.15:rnd(.45,1.15));return;}if(q<.66){a.st='wanken';a.vn=-s*rnd(2.8,4.4);clip(a,wahl(C.stolpern,C.treffer),rnd(.9,1.2),true);}else if(q<.85){a.st='kampf';clip(a,C.schild_stoss,rnd(1,1.25),true);}else{a.st='kampf';clip(a,cfg.hieb(),rnd(1,1.2),true);}
+        if(a.r===0){const q=a.rolle!=null?a.rolle:Z();if(q<(cfg.wurf||.33)){stirb(a,-s,a.rolle!=null?1.15:rnd(.45,1.15));return;}if(q<.66){a.st='wanken';a.vn=-s*rnd(2.8,4.4);clip(a,wahl(C.stolpern,C.treffer),rnd(.9,1.2),true);}else if(q<.85){a.st='kampf';clip(a,C.schild_stoss,rnd(1,1.25),true);}else{a.st='kampf';clip(a,cfg.hieb(),rnd(1,1.2),true);}
           staubStoss(a.l,a.n,1);cfg.treffer=cfg.treffer==null?T:cfg.treffer;}
         else{a.st='draengen';clip(a,C.draengen,rnd(.9,1.2),true);}}
       else{a.vn=s*v;a.n+=a.vn*h;gang(a,a.lauf,v);a.neig=.12;}
     }else if(a.st==='wanken'){a.n+=a.vn*h;a.vn*=Math.exp(-h*4.2);a.neig=-.18*Math.exp(-tt*2);
       if(tt>.8){a.st='zurueck';a.ci=-1;a.neu=true;}
-    }else if(a.st==='zurueck'){const d=(-s*.62-a.n)*s;if(d<=.05){a.st='kampf';a.ci=-1;a.vn=0;}else{a.vn=s*1.6;a.n+=a.vn*h;gang(a,C.vorgehen,1.6);}
+    }else if(a.st==='zurueck'){const d=(-s*abst+schub()-a.n)*s;if(d<=.05){a.st='kampf';a.ci=-1;a.vn=0;}else{a.vn=s*1.6;a.n+=a.vn*h;gang(a,C.vorgehen,1.6);}
     }else if(a.st==='draengen'){
       // hinten nachrücken, solange vorn Platz ist
       let vorn=null;for(const b of A)if(b!==a&&b.blick===s&&b.st!=='tot'&&Math.abs(b.l-a.l)<.55&&(b.n-a.n)*s>0&&(!vorn||(b.n-vorn.n)*s<0))vorn=b;
-      const ziel=vorn?vorn.n-s*.82:-s*.62,d=(ziel-a.n)*s;
+      const ziel=vorn?vorn.n-s*(abst+.2):-s*abst+schub(),d=(ziel-a.n)*s;
       if(d>.15){a.vn=s*Math.min(1.5,d*2);a.n+=a.vn*h;gang(a,C.vorgehen,Math.max(.6,Math.abs(a.vn)));a.neu=false;}
       else{a.vn=0;if(a.ci!==C.draengen&&a.ci!==C.ueberkopf){a.ci=-1;clip(a,C.draengen,1,true);}if(Z()<h*.35){clip(a,wahl(C.ueberkopf,C.bruell,C.waffe_heben),1,true);a.t0=T;}else if(tt>1.1&&a.ci===C.ueberkopf){a.ci=-1;clip(a,C.draengen,1,true);}}
       a.neig=.08;
     }else if(a.st==='kampf'){a.vn*=Math.exp(-h*6);a.neig=.06+.05*Math.sin(T*3+a.l*5);
-      const d=(-s*.62-a.n)*s;if(Math.abs(d)>.08){a.n+=Math.sign(d)*s*Math.min(.6*h,Math.abs(d));}
+      const d=(-s*(a.held?.45:abst)+schub()-a.n)*s;if(Math.abs(d)>.08){a.n+=Math.sign(d)*s*Math.min((cfg.schub?1.3:.6)*h,Math.abs(d));}
       if(T-a.seit>Math.max(.5,a.dauer||.8)){clip(a,Z()<.6?cfg.hieb():wahl(C.abwehr_schild,C.schild_stoss,C.kampf_bereit),rnd(.9,1.15),true);}
-      if(T-a.t0>.55&&Z()<h*.11)stirb(a,-s,rnd(0,.4));
+      if(!a.held&&T-a.t0>.45&&Z()<h*(cfg.sterbe||.11)*(cfg.schub&&s<0?1.6:1))stirb(a,-s,rnd(0,cfg.schub?.8:.4));
     }else{flug(a,h);a.n+=a.vn*h;a.l+=a.vl*h;a.vn*=Math.exp(-h*4.5);a.vl*=Math.exp(-h*4.5);if(T-a.t0>.4&&!a.liegt){a.liegt=true;staubStoss(a.l,a.n,.55,a.f);}}
   }
   /* ---- Reiter (von -N nach +N) gegen stehende Speere / Linie ---- */
@@ -62,11 +65,11 @@ const STOSS=(()=>{
       if(a.staubT>.06){a.staubT=0;const[x,z]=welt(a.l,a.n-1.2,a.f);staub(x,z,1,rnd(1,1.8),.28);if(Z()<.25)schwaden(x,z,2.4,.14);}
       if(a.n>=a.halt){a.t0=T;cfg.treffer=cfg.treffer==null?T:cfg.treffer;if(a.r===0)staubStoss(a.l,a.n+.8,1.3,a.f);
         if(a.r===0&&a.art<.26){a.st='sturz';sSt[i]=S_STIRBT;pferd(a,Z()<.5?P_STERB:P_STERB2,1,true);sSd[i]=Z()<.5?1:-1;a.ci=-1;clip(a,C.sterben_wurf,1,true);}
-        else if(a.r===0&&a.art<.6){a.st='steig';pferd(a,P_STEIG,rnd(.9,1.1),true);a.ci=-1;clip(a,wahl(C.treffer,C.schlag_a),1,true);}
-        else if(a.r===0){a.st='durch';}else{a.st='halt';}}
+        else if(a.r===0&&a.art<.6&&!(cfg.durch&&a.l<9)){a.st='steig';pferd(a,P_STEIG,rnd(.9,1.1),true);a.ci=-1;clip(a,wahl(C.treffer,C.schlag_a),1,true);}
+        else if(a.r===0||cfg.durch){a.st='durch';}else{a.st='halt';}}
     }else if(a.st==='sturz'){a.n+=a.vn*h;a.vn*=Math.exp(-h*3);if(tt>.45&&!a.liegt){a.liegt=true;staubStoss(a.l,a.n,1.4,a.f);}
-    }else if(a.st==='steig'){a.vn*=Math.exp(-h*9);a.n+=a.vn*h;if(tt>1.3){a.st='halt';}
-    }else if(a.st==='durch'){a.vn=Math.max(1.4,a.vn*Math.exp(-h*(cfg.brems||1.3)));a.n+=a.vn*h;pferd(a,a.vn>3.5?a.pgal:P_TRAB,a.vn/(KIT[sMk[i]].cl[a.vn>3.5?a.pgal:P_TRAB].speed||3.5));reiterTakt(i,a.vn/6);
+    }else if(a.st==='steig'){a.vn*=Math.exp(-h*9);a.n+=a.vn*h;if(tt>1.3){a.st=cfg.durch?'durch':'halt';if(cfg.durch)a.vn=2;}
+    }else if(a.st==='durch'){a.vn=Math.max(cfg.vmin||1.4,a.vn*Math.exp(-h*(cfg.brems||1.3)));a.n+=a.vn*h;pferd(a,a.vn>3.5?a.pgal:P_TRAB,a.vn/(KIT[sMk[i]].cl[a.vn>3.5?a.pgal:P_TRAB].speed||3.5));reiterTakt(i,a.vn/6);
       if(T-a.seit>.7)clip(a,wahl(C.stoss_reiter,C.schlag_reiter),1,true);
     }else if(a.st==='halt'){
       let vorn=1e9;for(const b of A)if(b!==a&&sRt[b.id]&&Math.abs(b.l-a.l)<1.1&&b.n>a.n)vorn=Math.min(vorn,b.n);
@@ -90,7 +93,7 @@ const STOSS=(()=>{
   }
   return{
     get liste(){return A;},get treffer(){return cfg?cfg.treffer:null;},
-    los(api,c){A=[];T=0;Z=api.zufall;cfg=Object.assign({staub:1},c);cfg.treffer=null;cfg.baue({neu,vorrat,rnd,wahl,welt,Z});rest();for(const a of A){setze(a);gRo[a.id]=sR[a.id];a.seit=0;}
+    los(api,c){A=[];T=0;Z=api.zufall;cfg=Object.assign({staub:1},c);cfg.treffer=null;abst=cfg.abst||.62;cfg.baue({neu,vorrat,rnd,wahl,welt,Z});rest();for(const a of A){setze(a);gRo[a.id]=sR[a.id];a.seit=0;}
       for(const a of A){if(a.typ==='liegt'||a.typ==='pferd'){sSt[a.id]=S_STIRBT;const c=a.typ==='pferd'?C.sterben_hinten:wahl(C.sterben_hinten,C.sterben_vorn,C.sterben_knie,C.sterben_dreh,C.sterben_langsam);setClip(a.id,c,1,true);if(a.typ==='pferd')pferdLos(a);continue;}if(a.typ==='wehr'){a.st='steht';wehr(a,0);}else if(a.typ==='linie'){a.st='kampf';linie(a,0);}else if(a.typ==='ross'){ross(a,0);}else fuss(a,0);}},
     schritt(h){T+=h;for(const a of A){if(a.typ==='liegt')continue;if(a.typ==='pferd'){if(T%5<h)pferd(a,Z()<.5?P_UMS:P_ST,1,true);continue;}(a.typ==='ross'?ross:a.typ==='wehr'?wehr:a.typ==='linie'?linie:fuss)(a,h);setze(a);}if(cfg.jede)cfg.jede(T,{welt,rnd,stirb,umsetzen,A,staubStoss});},
     welt:(l,n)=>welt(l,n)
