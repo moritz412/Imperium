@@ -112,7 +112,7 @@ const STOSS=(()=>{
   function gerammt(a,b){
     const q=a.l-b.l,sn=Math.max(-.92,Math.min(.92,q/.8)),cs=Math.sqrt(1-sn*sn),v=Math.max(0,b.vn-a.vn)*cs,va=(1+EZ)*MP/(MP+MM)*v*rnd(.82,1);
     if(a.st==='tot')return;stirb(a,1,.2);a.ci=-1;clip(a,va>3?C.sterben_wurf:wahl(C.sterben_dreh,C.sterben_vorn,C.sterben_hinten),rnd(1,1.25),true);
-    a.vn=va*cs+b.vn*.05;a.vl=va*sn+rnd(-.5,.5);a.vy=.20*va+rnd(.2,1.3);a.y=.02;a.flug=true;b.vn-=MM/MP*va*cs*1.5;b.gebremst=T;b.neig=.12;
+    a.vn=va*cs+b.vn*.05;a.vl=va*sn+rnd(-.5,.5);a.vy=.26*va+rnd(.4,1.5);a.y=.02;a.flug=true;b.vn-=MM/MP*va*cs*1.5;b.gebremst=T;b.neig=.12;
     const[x,z]=welt(a.l,a.n);if(typeof spritzer==='function')spritzer(x,z,cfg.N[0],cfg.N[1],3);staubStoss(a.l,a.n,.8);if(Z()<.35&&b.st==='durch'){pferd(b,P_TREFF2,1,true);b.zuck=T+.5;}
   }
   /* Fallende und Fliegende: Wurfbahn, dann Rutschen mit Reibung (.7 g); wer im Weg steht, wird mitgerissen und nimmt die Haelfte des Schwungs */

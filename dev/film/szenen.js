@@ -243,7 +243,7 @@ window.SZENEN=(()=>{
       STOSSLICHT(REGEN,70,18,{bel:1.16,cSonne:[.85,.92,1.05],schein:.6}));
     {const P=(l,n)=>[F.M[0]+F.L[0]*l+F.N[0]*n,F.M[1]+F.L[1]*l+F.N[1]*n];
       Z.stoss_ritter.kams=[t=>{if(t<TS-.35){const a=P(-1.2,4.6),b=P(3.2,-14);return{p:[a[0],1.95,a[1]],l:[b[0],1.5,b[1]],fov:34,f:5+Math.max(0,(TS-t)*7),auf:.012,schatten:[P(3,0)[0],P(3,0)[1],24]};}
-        const k=Math.min(1,(t-TS+.35)/2.2),u=t-TS,ruck=u>0?.06*Math.exp(-u*6)*Math.sin(u*34):0,a=P(-4.7+k*.4,-.5+2.4*k),b=P(3.4,.9+2.6*k);return{p:[a[0],1.25+ruck,a[1]],l:[b[0],1.35+ruck*.6,b[1]],fov:42,f:6,auf:.012,schatten:[P(5,1)[0],P(5,1)[1],24]};}];}}
+        const k=Math.min(1,(t-TS+.35)/2.4),u=t-TS,ruck=u>0?.06*Math.exp(-u*6)*Math.sin(u*34):0,a=P(-3.4+k*.3,6.4+1.1*k),b=P(2.7,-.4+2.2*k);return{p:[a[0],1.75+ruck,a[1]],l:[b[0],1.3+ruck*.6,b[1]],fov:40,f:7,auf:.012,schatten:[P(4,1)[0],P(4,1)[1],24]};}];}}
   /* ---------- Flanke: Reiter schlagen in die Seite einer kaempfenden Linie, von schraeg oben hinter den Reitern ---------- */
   {const F={M:[0,-52],L:[1,0],N:[0,1]},R={M:[9,-53.5],L:[0,1],N:[-1,0]};
     Z.flanke=Object.assign({ep:0,heer:[...figuren(1,'rom','sword',4),...figuren(0,'pun','spear',4),...figuren(1,'rom','cav',3,{minFig:30})],
