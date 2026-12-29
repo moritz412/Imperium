@@ -6,6 +6,8 @@ var FOTO=(()=>{
 const NAMEN=['putz','putz_alt','putz_bruch','tuff','travertin','ziegelmauer','dachton','basalt','erde','holz'];
 const aus=(()=>{let g=OPT.grafik;try{g=g||new URLSearchParams(location.search).get('g');if(new URLSearchParams(location.search).get('foto')==='0')return true;}catch(e){}return HANDY||g==='niedrig';})();
 let P=null,IMG=null,HIM=null,rt=null;
+/* nur zum Messen (tests/besuch_teile.js): ?k=env,fuell,… lässt einzelne Teile weg */
+const KAUS=(()=>{try{return(new URLSearchParams(location.search).get('k')||'').split(',');}catch(e){return[];}})(),ab=k=>KAUS.indexOf(k)>=0;
 const HIMMEL=['himmel_frueh','himmel_mittag','himmel_spaet'],HIM_=['kuppel_frueh','kuppel_mittag','kuppel_spaet'];
 /* Three r128 legt mit einer Umgebungskarte Makros r0…m6 an (cube_uv), die eigene Variablen gleichen Namens zerstören
    (Figurenmotor: r1, r2 → Figuren unsichtbar). Die Makros bekommen deshalb einen Vorsatz. */
@@ -30,7 +32,7 @@ function schicht(name,NS,NR){const[fi,ni]=IMG[name],a=new Uint8Array(pixel(fi,NS
 const tast=(D,S)=>(u,v)=>{const x=((u%1+1)%1*S)|0,y=((v%1+1)%1*S)|0,o=(y*S+x)*4;return[D[o]/255,D[o+1]/255,D[o+2]/255];};
 let an=false;
 /* vor HAUS.kit.material(): Bilder in den Stapel einsetzen und echte Maße (Meter je Bild) setzen */
-function anwenden(bau){const K=HAUS.kit;spaeter(bau);if(K.fertig&&!an)return;/* Stapel schon gerechnet: bei den alten Bildern bleiben */K.fein=false;if(!IMG||!renderer.capabilities.isWebGL2)return;an=true;K.fein=!!BESUCH;
+function anwenden(bau){const K=HAUS.kit;spaeter(bau);if(K.fertig&&!an)return;/* Stapel schon gerechnet: bei den alten Bildern bleiben */K.fein=false;if(!IMG||!renderer.capabilities.isWebGL2)return;an=true;K.fein=!!BESUCH&&!ab('fein');
   const NS=512,NR=256,E=K.EIGEN;K.NS=NS;K.NR=NR;K.schichten=14;K.foto=true;
   /* erst bei Bedarf rechnen; bilder() darf die Schlüssel später neu belegen */
   const lege=(k,n)=>{let c=null;Object.defineProperty(E,k,{configurable:true,enumerable:true,get:()=>c||(c=schicht(n,NS,NR)),set:v=>Object.defineProperty(E,k,{configurable:true,enumerable:true,writable:true,value:v})});};
@@ -47,10 +49,10 @@ function anwenden(bau){const K=HAUS.kit;spaeter(bau);if(K.fertig&&!an)return;/* 
 /* Licht und Straßenpflaster entstehen schon beim Aufbau des Feldes, die Bilder sind erst danach da: beim Häuserbau nachsetzen */
 let nach=false;
 function spaeter(bau){if(nach||!IMG||!renderer.capabilities.isWebGL2)return;nach=true;
-  if(!NACHT&&licht(TAGZ)){scene.environment=rt.texture;TEXS.push(rt);if(PROBE)PROBE.intensity*=.85;/* gleichförmiges Himmelslicht zurücknehmen */
+  if(!NACHT&&licht(TAGZ)){if(!ab('env')){scene.environment=rt.texture;if(PROBE)PROBE.intensity*=.85;}TEXS.push(rt);/* gleichförmiges Himmelslicht zurücknehmen */
     /* Rückstrahlung der sonnigen Wände: schwaches warmes Licht von der Gegenseite, ohne Schatten */
-    const g=new THREE.DirectionalLight(0xffc089,sun.intensity*.17);g.position.set(-SD.x,.18,-SD.z).normalize();scene.add(g);
-    if(DECK<.5)himmelBild(TAGZ);}
+    const g=new THREE.DirectionalLight(0xffc089,sun.intensity*.17);g.position.set(-SD.x,.18,-SD.z).normalize();if(!ab('fuell'))scene.add(g);
+    if(DECK<.5&&!ab('kuppel'))himmelBild(TAGZ);}
   /* Pflaster: die vorhandenen Polygonplatten bleiben (schärfer und echter als ein Foto davon); Abnutzung, Bordstein und Rand kommen aus STRASSE */}
 /* Umgebungslicht und Spiegelung aus einem Himmel von Poly Haven (früh, Mittag, spät; Sonnenscheibe gekappt).
    Ersetzt einen Teil des gleichförmigen Himmelslichts: Schatten werden heller, nach oben blauer, vom Boden her warm. */
@@ -71,4 +73,4 @@ diffuseColor.rgb*=1.-.55*smoothstep(2.12,2.24,d)*(1.-smoothstep(2.28,2.33,d))*sw
 float weg=smoothstep(2.66,2.8,d)*(1.-smoothstep(4.2,5.2,d))*sw;vec3 kies=vec3(.21,.165,.11)*(.7+.5*pn_(vPq.xz*2.3)+.3*gr);diffuseColor.rgb=mix(diffuseColor.rgb,kies,weg*.7);
 float gras=smoothstep(.66,.84,pn_(vPq.xz*2.1+3.)+.25*(gr-.5)+.34*(pn_(vPq.xz*23.)-.5))*smoothstep(2.6,3.4,d)*(1.-smoothstep(4.5,6.,d))*sw;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.075,.105,.03)*(.7+.9*gr),gras*.7);
 diffuseColor.rgb*=1.-.3*smoothstep(.6,.9,pn_(vPq.xz*vec2(.9,.9)+17.)+.2*(gr-.5))*(1.-mitte);}`;
-return{laden,anwenden,STRASSE,get aktiv(){return !aus;},get an(){return an;}};})();
+return{laden,anwenden,ab,get STRASSE(){return ab('strasse')?'':STRASSE;},get aktiv(){return !aus;},get an(){return an;}};})();
