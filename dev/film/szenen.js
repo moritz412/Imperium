@@ -314,12 +314,12 @@ window.SZENEN=(()=>{
       if(t<.66){const k=t/.66;return{p:[-7.2+k*.5,1.62,-81.6],l:[2.5,1.38,-84.6],fov:36,f:5.5,auf:.012,schatten:[0,-82,20]};}   // an der eigenen Reihe entlang: Muendungsfeuer
       const k=Math.min(1,(t-.66)/2);return{p:[-4.6+k*.5,1.35,-70.6+k*.4],l:[2.6,1.02,-61.8],fov:38,f:8,auf:.011,schatten:[1,-63,20]};}];}   // drueben: Getroffene fallen, dann feuert die Linie zurueck
   /* Feldzeichen ueber den nachrueckenden Haufen, sie ziehen mit */
-  const feldzeichen=(n,F,fa,fb,orte)=>{const S=Z[n],alt=S.stoss,vorher=S.dann;let fl=[];
-    S.dann=A=>{if(vorher)vorher(A);fl=[];for(const s of[1,-1])for(const[l,N]of orte){const x=F.M[0]+F.L[0]*l-F.N[0]*s*N,z=F.M[1]+F.L[1]*l-F.N[1]*s*N,g=A.PROPS.fahne(x,A.H(x,z),z,s>0?fa:fb,.92,t=>.05*Math.sin(t*2.1+l));g.children[0].material.fog=true;fl.push({g,l,N,s});}};
+  const feldzeichen=(n,F,fa,fb,orte,wa,wb)=>{const S=Z[n],alt=S.stoss,vorher=S.dann;let fl=[];
+    S.dann=A=>{if(vorher)vorher(A);fl=[];for(const s of[1,-1])for(const[l,N]of orte){const x=F.M[0]+F.L[0]*l-F.N[0]*s*N,z=F.M[1]+F.L[1]*l-F.N[1]*s*N,g=A.PROPS.fahne(x,A.H(x,z),z,s>0?fa:fb,.92,t=>.05*Math.sin(t*2.1+l),s>0?wa:wb);g.children[0].material.fog=true;fl.push({g,l,N,s});}};
     S.stoss=A=>{const o=alt(A),j=o.jede;let t0=null;o.jede=function(T,H_){if(j)j.call(o,T,H_);if(t0==null)t0=T;for(const q of fl){const n=q.N-1.35*(T-t0),x=F.M[0]+F.L[0]*q.l-F.N[0]*q.s*n,z=F.M[1]+F.L[1]*q.l-F.N[1]*q.s*n;q.g.position.set(x,A.H(x,z),z);}};return o;};};
   {const O=[[5,16],[19,18],[35,17],[52,19],[12,28],[28,30],[46,29]],F1=feld([0,-52],.46,.89),F2=feld([0,-52],.55,.84);
-    feldzeichen('stoss_antike',F1,0x23415f,0x8e1c14,O);feldzeichen('stoss_napoleon',F1,0xb8a878,0x24346a,O);feldzeichen('stoss_ritter',F2,0x9a1f1a,0x2a3f74,O.map(q=>[q[0],q[1]+6]));
-    feldzeichen('stoss_neuzeit',F1,0x8a2a1c,0x2c4a78,O);feldzeichen('salve2',{M:[0,-74],L:[1,0],N:[0,1]},0xb8a878,0x24346a,[[-6,17],[10,18],[26,17],[42,19]]);}
+    feldzeichen('stoss_antike',F1,0x23415f,0x8e1c14,O,'sonne','raute');feldzeichen('stoss_napoleon',F1,0x8a7038,0x24346a,O,'raute','baender');feldzeichen('stoss_ritter',F2,0x9a1f1a,0x2a3f74,O.map(q=>[q[0],q[1]+6]),'kreuz','sparren');
+    feldzeichen('stoss_neuzeit',F1,0x8a2a1c,0x2c4a78,O,'andreas','kreuz');feldzeichen('salve2',{M:[0,-74],L:[1,0],N:[0,1]},0x8a7038,0x24346a,[[-6,17],[10,18],[26,17],[42,19]],'raute','baender');}
   /* Das Feld voller Gefallener vor der brennenden Stadt; die Kamera hebt sich */
   {Z.finale=Object.assign({ep:4,schaden:.75,sonne:[14,7],heer:[...figuren(0,'oest','missile',4),...figuren(1,'franz','missile',4)],vor:4.5,staub:0,
       stoss:A=>({M:[0,-60],L:[1,0],N:[0,1],staub:0,baue(B){

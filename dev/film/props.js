@@ -13,9 +13,18 @@ const PROPS=(()=>{
       o.position.set(q.p[0]+q.v[0]*u,y,q.p[2]+q.v[2]*u);o.rotation.set(q.a[0]+q.w[0]*u,q.a[1]+q.w[1]*u,y===boden?PI/2:q.a[2]+q.w[2]*u);o.scale.set(...q.s);o.updateMatrix();M.setMatrixAt(i,o.matrix);}M.instanceMatrix.needsUpdate=true;}});
   }
   /* Fahne an einer Stange, Tuch weht; hoch = 0..1 aufgerichtet */
-  function fahne(x,y,z,farbe,gr,neig){
+  /* erfundene Wappen, gealtertes Tuch */
+  const TUCH={};
+  function tuchbild(farbe,art){const k=farbe+art;if(TUCH[k])return TUCH[k];const c=document.createElement('canvas');c.width=256;c.height=160;const g=c.getContext('2d'),h='#'+farbe.toString(16).padStart(6,'0'),z=art==='baender'?'#d8cfb4':'#cdb474';g.fillStyle=h;g.fillRect(0,0,256,160);g.fillStyle=g.strokeStyle=z;
+    if(art==='kreuz'){g.fillRect(78,0,26,160);g.fillRect(0,67,256,26);}else if(art==='sparren'){g.lineWidth=22;for(const y of[60,112]){g.beginPath();g.moveTo(-6,y+34);g.lineTo(128,y-34);g.lineTo(262,y+34);g.stroke();}}
+    else if(art==='andreas'){g.lineWidth=20;g.beginPath();g.moveTo(0,0);g.lineTo(256,160);g.moveTo(256,0);g.lineTo(0,160);g.stroke();}else if(art==='baender'){g.fillRect(0,54,256,52);}
+    else if(art==='sonne'){g.beginPath();g.arc(128,80,26,0,7);g.fill();for(let i=0;i<12;i++){const a=i*Math.PI/6;g.beginPath();g.moveTo(128+Math.cos(a-.12)*32,80+Math.sin(a-.12)*32);g.lineTo(128+Math.cos(a)*56,80+Math.sin(a)*56);g.lineTo(128+Math.cos(a+.12)*32,80+Math.sin(a+.12)*32);g.fill();}}
+    else{g.lineWidth=9;g.strokeRect(14,14,228,132);g.beginPath();g.moveTo(128,36);g.lineTo(168,80);g.lineTo(128,124);g.lineTo(88,80);g.closePath();g.stroke();}
+    let q=farbe%9973+7;const R=()=>(q=q*16807%2147483647)/2147483647;for(let i=0;i<900;i++){g.fillStyle=R()<.6?`rgba(40,28,16,${R()*.10})`:`rgba(230,215,180,${R()*.06})`;const w=2+R()*26;g.fillRect(R()*256,R()*160,w,1+R()*5);}
+    const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return TUCH[k]=t;}
+  function fahne(x,y,z,farbe,gr,neig,art){
     const grp=new THREE.Group(),stange=new THREE.Mesh(new THREE.CylinderGeometry(.035,.05,4.6*gr,7),new THREE.MeshLambertMaterial({color:0x3a2a1a}));stange.position.y=2.3*gr;
-    const g=new THREE.PlaneGeometry(2.3*gr,1.5*gr,28,14),tuch=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:farbe,side:THREE.DoubleSide,emissive:farbe,emissiveIntensity:.12}));
+    const g=new THREE.PlaneGeometry(2.3*gr,1.5*gr,28,14),tuch=new THREE.Mesh(g,new THREE.MeshLambertMaterial({map:tuchbild(farbe,art||'raute'),side:THREE.DoubleSide}));
     const P0=g.attributes.position.array.slice();grp.add(stange,tuch);grp.position.set(x,y,z);stange.castShadow=tuch.castShadow=true;scene.add(grp);
     L.push({bild(t){const P=g.attributes.position;for(let i=0;i<P.count;i++){const u=P0[i*3]/(2.3*gr)+.5,v=P0[i*3+1];P.setXYZ(i,u*2.3*gr*.96,4.6*gr-.78*gr+v-u*u*.22*gr+Math.sin(u*7-t*7+v)*.06*u*gr,Math.sin(u*9-t*8.5+v*2.2)*.2*u*gr);}P.needsUpdate=true;g.computeVertexNormals();grp.rotation.set(0,0,typeof neig==='function'?neig(t):(neig||0));}});
     return grp;
