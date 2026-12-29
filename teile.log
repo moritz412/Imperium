@@ -1,0 +1,10 @@
+v484           3779 ms | 190 Aufrufe | 1928528 Dreiecke
+vor_opt        5017 ms | 190 Aufrufe | 1938530 Dreiecke
+voll           3827 ms | 190 Aufrufe | 1943405 Dreiecke
+ohne_env       3814 ms | 191 Aufrufe | 1944825 Dreiecke
+ohne_shader    3583 ms | 190 Aufrufe | 1943405 Dreiecke
+ohne_fein      3744 ms | 190 Aufrufe | 1941303 Dreiecke
+ohne_foto      3509 ms | 190 Aufrufe | 1945083 Dreiecke
+mittel         3174 ms | 189 Aufrufe | 1794449 Dreiecke
+niedrig        2553 ms | 109 Aufrufe | 1023865 Dreiecke
+ENDE 0 nach 700 s
