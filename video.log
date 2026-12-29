@@ -1,0 +1,22 @@
+Reiter [{"i":7,"side":0,"x":70,"z":-66,"n":20,"name":"Equites I"},{"i":8,"side":0,"x":-70,"z":-66,"n":20,"name":"Equites II"},{"i":16,"side":1,"x":86,"z":64,"n":20,"name":"Numidische Reiter"},{"i":17,"side":1,"x":-84,"z":64,"n":20,"name":"Adlige Reiter"},{"i":18,"side":0,"x":0,"z":-86,"n":20,"name":"Leibwache des Konsuls"},{"i":19,"side":1,"x":0,"z":88,"n":20,"name":"Leibwache des Feldherrn der Punier"}]
+(kein Bild: page.screenshot: Timeout 60000ms exceeded.)
+Szene stand 45
+Ansturm {"x":70.28388782480614,"z":-63.649232708643986,"v":6.6003272165956455,"st":"lauf","eng":false,"n":20}
+Szene sturm 24
+Kampf {"x":91.90277867909226,"z":-9.20097218519951,"v":0,"st":"kampf","eng":true,"n":20}
+(kein Bild: page.screenshot: Timeout 60000ms exceeded.)
+Szene kampf 75
+Szene hoehe 30
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.evaluate: TypeError: Cannot read properties of undefined (reading 'traeger')
+    at Object.soldat (http://localhost:8772/dev/proto/schlacht_spiel.html?g=hoch:13107:354)
+    at eval (eval at evaluate (:290:30), <anonymous>:1:75)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /home/runner/work/Imperium/Imperium/dev/tests/pferd2_video.js:35:49
+
+Node.js v22.23.5
+ENDE 1 nach 956 s
