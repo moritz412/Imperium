@@ -1,0 +1,14 @@
+PASS feld uebersicht: Bild gleich  {"pixel":0,"max":0,"rausch":33,"wo":null,"fig":[766,766],"sch":[766,766],"nah":[0,0]}
+INFO feld uebersicht: mit freigewordener feiner Stufe 0 Pixel anders (feine Figuren 0→0)
+PASS feld spiel: Bild gleich  {"pixel":0,"max":0,"rausch":0,"wo":null,"fig":[766,597],"sch":[766,597],"nah":[0,0]}
+INFO feld spiel: mit freigewordener feiner Stufe 0 Pixel anders (feine Figuren 0→0)
+FAIL feld nah: Bild gleich  {"pixel":1,"max":50,"rausch":0,"wo":[440,146,440,146],"fig":[766,318],"sch":[766,311],"nah":[97,51]}
+INFO feld nah: mit 40 m Rand noch 0Pixel anders
+INFO feld nah: mit freigewordener feiner Stufe 1 Pixel anders (feine Figuren 97→45)
+PASS feld rand: Bild gleich  {"pixel":0,"max":0,"rausch":0,"wo":null,"fig":[766,0],"sch":[766,0],"nah":[0,0]}
+INFO feld rand: mit freigewordener feiner Stufe 0 Pixel anders (feine Figuren 0→0)
+FAIL feld: Kamerafahrt 24 Bilder ohne Unterschied (kein Aufpoppen, keine fehlenden Schatten; Figuren 18384→8568, Rauschen 0 Pixel)  [{"i":12,"pixel":11,"max":8,"rausch":0,"wo":[312,227,688,363],"fig":[766,297],"sch":[766,342],"nah":[176,155],"mit40m":0,"k":[10.5,0.1,14,0.8,10.9]}]
+PASS feld: Kampf bei gleicher Saat identisch (Orte, Zustände, Verluste)  {"aus":[1578313680,"6/58","40,38,40,40,40,40,33,0,20,0,39,40,0,37,40,40,33,0,0,0"],"an":[1578313680,"6/58","40,38,40,40,40,40,33,0,20,0,39,40,0,37,40,40,33,0,0,0"]}
+PASS keine Seitenfehler  []
+5/7
+ENDE 1 nach 1169 s

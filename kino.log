@@ -1,0 +1,23 @@
+Momente: [{"typ":"flanke","uhr":15.200000000000081,"shot":"ritt+","wert":41}]  abgelehnt: [{"typ":"stoss","grund":"läuft","uhr":40.79999999999982}]
+PASS Schlacht entschieden  ["ende",174.6]
+PASS Mindestens ein Moment  ["flanke"]
+PASS Stoß, falls gezeigt, nur mit Fußvolk und quer zur Linie  [{"typ":"flanke","uhr":15.200000000000081,"shot":"ritt+","wert":41}]
+PASS Höchstens drei  1
+PASS Mindestens 60 s Abstand  [15]
+PASS Schalter aus: kein Moment  []
+PASS Gleiche Saat, gleicher Ausgang mit und ohne  {"a":174.6,"b":174.6,"anders":0}
+PASS Erster Moment läuft, Zeitlupe
+PASS Feldherr fällt: kein Moment  {"r":false,"m":[],"q":["flanke"]}
+PASS Moment für die Kameraprüfung da  {"r":true,"n":[]}
+PASS Kamera ist im Moment woanders
+PASS Nach dem Ende genau zurück  {"vor":[57.85262209288095,53.084332972946676,61.8126347256176,45,2,0],"nach":[57.85262209288095,53.084332972946676,61.8126347256176,45,2,0]}
+PASS Moment für den Tipp da  []
+PASS Tipp bricht sofort ab
+PASS Kamera genau zurück  [[0.3,0.7,80,0,0],[0.3,0.7,80,0,0]]
+PASS Der Tipp ist kein Befehl und ändert die Auswahl nicht  [[0],[0]]
+PASS Danach ist die Oberfläche wieder bedienbar
+PASS Bei hohem Tempo kein Moment  {"r":false,"g":["schnell"]}
+PASS Während der Finger liegt kein Moment  {"r":false,"g":["eingabe"]}
+PASS keine Fehler  []
+20/20
+ENDE 0 nach 212 s
