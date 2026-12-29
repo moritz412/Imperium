@@ -6,12 +6,12 @@ from scipy.ndimage import distance_transform_edt as edt
 from netz import ss
 import malen as L
 HIER = os.path.dirname(os.path.abspath(__file__)); V = os.path.join(HIER, 'vorlagen'); _K = {}
-BILDER = dict(a=('gesicht_a', 'gesicht_a_profil', 'gesicht_a_hinten')); NARBE = dict(a=([(697, 601, 20), (716, 594, 9), (680, 603, 9)], [(399, 603, 19), (410, 585, 9), (335, 546, 12)], []))
+BILDER = dict(a=('gesicht_a', 'gesicht_a_profil', 'gesicht_a_hinten'), b=('gesicht_b',)); GRUND = dict(a='breit', b='f_jung'); NARBE = dict(b=([],), a=([(697, 601, 20), (716, 594, 9), (680, 603, 9)], [(399, 603, 19), (410, 585, 9), (335, 546, 12)], []))
 SPENDER = [None, 'hager', 'rund', 'alt', 'kantig', 'schmal', 'wuchtig', 'jung', 'kraeftig', 'greis']   # Formen für die Vielfalt
 def wahl(kit, look=0):
     i = sum(ord(c) * (j + 3) for j, c in enumerate(kit)); return SPENDER[(i + look * 3) % len(SPENDER)], .55 + .35 * ((i * 7 + look * 5) % 10) / 10
-GP = dict(a=((.0295, -.1438, 1.6316), (0., -.159, 1.5603), (0., -.1753, 1.5904)))   # Auge, Mund, Nase im Raum der Vorlage (aus dem Netz gemessen)
-HALS = dict(a=(.693, .490, .385))
+GP = dict(b=((.0282, -.1303, 1.6261), (0., -.1522, 1.564), (0., -.1612, 1.5957)), a=((.0295, -.1438, 1.6316), (0., -.159, 1.5603), (0., -.1753, 1.5904)))   # Auge, Mund, Nase im Raum der Vorlage (aus dem Netz gemessen)
+HALS = dict(b=(.78, .60, .50), a=(.693, .490, .385))
 def _raster(U, Z, F, W=1024):
     import numba as nb
     global _r
@@ -55,7 +55,10 @@ class Kopf:
                 if k == 1: w = w * np.clip(q[:, 0] / .02, 0, 1) * np.where(uv[:, 0] < 300, .25, 1)
                 C += _hol(G, uv) * w[:, None]; W += w
         c = C / W[:, None]; leer = np.clip(1 - W / .012, 0, 1)
-        if (leer > 0).any():   # nirgends sichtbar: Oberkopf, hinter dem Ohr, unter dem Kinn
+        if len(s.cam) == 1:   # nur ein Bild: Haar an den Seiten und hinten aus dem Haarmuster, sonst Hautton
+            gl = np.clip((p[:, 2] - 1.600 + .30 * np.minimum(p[:, 1] + .035, 0) + .5 * np.maximum(p[:, 1] - .01, 0)) / .010, 0, 1) * np.clip((p[:, 1] + .088 + .9 * np.maximum(p[:, 2] - 1.66, 0)) / .012, 0, 1); r_, st = _haarmuster(p * [1, 1, .55]); hc = np.array([.150, .108, .085]) * np.clip(r_, .5, 1.8) ** .45
+            f = hc * gl[:, None] + np.array(HALS[s.x]) * .97 * (1 - gl[:, None]); w_ = np.clip(1 - W / .10, 0, 1) ** 1.5; c = c * (1 - w_[:, None]) + np.c_[f, st * .4 * gl] * w_[:, None]
+        elif (leer > 0).any():   # nirgends sichtbar: Oberkopf, hinter dem Ohr, unter dem Kinn
             uv = s.cam[2][0](p); ob = np.clip((p[:, 2] - 1.66) / .02, 0, 1)[:, None]; h = _hol(s.cam[2][3], np.c_[512 + (uv[:, 0] - 512) * .8, np.clip(uv[:, 1] + 40 + (p[:, 1] + .02) * 900, 130, 430)])
             hh = (np.clip((p[:, 2] - 1.585) / .03, 0, 1) * np.clip((p[:, 1] + .055) / .02, 0, 1))[:, None]; u = np.array([*HALS[s.x], 0]) * np.array([.93, .90, .88, 0]) * (1 - hh) + np.array([.20, .155, .13, 0]) * hh
             c = c * (1 - leer[:, None]) + (h * ob + u * (1 - ob)) * leer[:, None]
@@ -67,7 +70,7 @@ def _feld(x, ordner, spender, staerke, augen=False):
     """Formfeld: Unterschied eines MakeHuman-Kopfes zum Ausgangskopf 'breit' (gleiches Netz), am Kopfgelenk ausgerichtet. Augen bleiben auf Wunsch stehen."""
     k = kopf(x)
     if not spender: return np.zeros_like(k.P)
-    a = np.load(os.path.join(ordner, 'koerper_k_breit.npz')); b = np.load(os.path.join(ordner, f'koerper_{spender}.npz' if spender.endswith('_reif') else f'koerper_k_{spender}.npz')); d = (b['P'] - b['J'][s_kopf_ix(ordner)]) - (a['P'] - a['J'][s_kopf_ix(ordner)])
+    a = np.load(os.path.join(ordner, f'koerper_k_{GRUND[x]}.npz')); b = np.load(os.path.join(ordner, f'koerper_{spender}.npz' if spender in ('af_reif', 'as_reif') else f'koerper_k_{spender}.npz')); d = (b['P'] - b['J'][s_kopf_ix(ordner)]) - (a['P'] - a['J'][s_kopf_ix(ordner)])
     d = d * staerke * np.clip((k.P[:, 2] - 1.44) / .06, 0, 1)[:, None]
     if augen:
         e = kopf(x).G[0]; q = np.c_[np.abs(k.P[:, 0]), k.P[:, 1:]] - e; d = d * (1 - np.exp(-(np.linalg.norm(q, axis=1) / .024) ** 4))[:, None]
@@ -123,7 +126,7 @@ def maler(x, f, ton, auge=False, feld=None, bart=None, haarf=None, alter=.35, st
         if sf:   # Schnurrbart: voll über der Lippe, hängende Enden neben dem Mund
             rel, st = _haarmuster(q * [1.4, 1, .8]); zb = mu[2] + .0125 - .55 * np.maximum(ax - .016, 0) - 9. * np.maximum(ax - .026, 0) ** 1.6; w = np.exp(-(np.abs(z - zb) / (.0072 - .05 * np.maximum(ax - .02, 0))) ** 3.) * ss(.041, .034, ax) * (y < mu[1] + .035) + ss(.0050, .0015, np.abs(ax - .0335)) * ss(mu[2] - .034, mu[2] - .022, z) * ss(mu[2] + .006, mu[2] - .004, z) * (y < mu[1] + .045)
             w = np.clip(w * 1.5 + (L.fbm(q, 300, 2, 5) - .5) * .9 * (w > .03) - .2, 0, 1) * .96; c = c * (1 - w[:, None]) + np.clip(np.array(hf_ if b > .55 else sf[-1]) * 1.05 * np.clip(rel, .3, 2.2) ** .7, 0, .95) * w[:, None]; hh = hh * (1 - w) + (.0022 + st * .006) * w; r = r + (.82 - r) * w
-        ti = tiefer(k, q); inn = ss(.0050, .0080, ti) * (ax < .044) * (z > 1.529) * (z < mu[2] + .034) * (y > mu[1] + .004) * (y < mu[1] + .125)      # Mundraum mit oberer Zahnreihe
+        ti = tiefer(k, q); inn = ss(.0050, .0080, ti) * (ax < .034) * (z > mu[2] - .031 + .45 * np.maximum(ax - .024, 0) + .16 * np.maximum(y - mu[1] - .035, 0)) * (z < mu[2] + .034) * (y > mu[1] + .004) * (y < mu[1] + .105)      # Mundraum mit oberer Zahnreihe
         c = c * (1 - inn[:, None]) + np.array([.17, .050, .040]) * inn[:, None]
         return L.M(len(p), np.clip(c, 0, 1), hh * (1 - inn), np.clip(r, .3, 1))
     return mal
