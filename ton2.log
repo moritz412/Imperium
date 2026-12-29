@@ -1,0 +1,13 @@
+PASS rom Epoche 0: Musikwahl
+PASS rom Epoche 0: Stück geladen und läuft  aufmarsch_rom · kampf_1 ruhe_1 kampf_rom aufmarsch_rom sieg_1 hoehepunkt_1 niederlage_1
+PASS rom Epoche 2: Musikwahl  {"marsch":"eu_ma","kampf":"schlacht_ma"}
+PASS rom Epoche 2: Stück geladen und läuft  eu_ma · eu_ma schlacht_ma sieg_1 niederlage_1 hoehepunkt_1 kampf_2 kampf_3
+PASS rom Epoche 4: Musikwahl  {"marsch":"eu_nap","kampf":"schlacht_nz"}
+PASS rom Epoche 4: Stück geladen und läuft  eu_nap · schlacht_nz eu_nap sieg_1 hoehepunkt_1 niederlage_1 kampf_2 kampf_3
+PASS china Epoche 2: Musikwahl  {"marsch":"china","kampf":"schlacht_ma"}
+PASS china Epoche 2: Stück geladen und läuft  china · schlacht_ma china sieg_1 niederlage_1 hoehepunkt_1 kampf_2 kampf_3
+ABBRUCH page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "http://localhost:8772/dev/proto/schlacht_spiel.html?g=niedrig&gel=plain&klima=gemaessigt&wetter=regen&mauer=2,2,stein,.6,sturm&saat=7", waiting until "load"
+
+ENDE 1 nach 199 s
