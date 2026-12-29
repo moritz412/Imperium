@@ -20,6 +20,10 @@
 #esch::before,#esch::after{content:"";position:fixed;left:0;right:0;pointer-events:none}
 #esch::before{top:0;height:calc(var(--st) + 150px);background:linear-gradient(#0b0906d0,#0b090670 55%,#0b090600)}
 #esch::after{bottom:0;height:230px;background:linear-gradient(#0b090600,#0b0906a8 60%,#0b0906e0)}
+/* 29.12.: neues Licht – Verläufe über dem Feld nur so stark, wie Schrift und Karten sie brauchen */
+#esch.hell::before{height:calc(var(--st) + 84px);background:linear-gradient(#0b090660,#0b090628 55%,#0b090600)}
+#esch.hell::after{height:96px;background:linear-gradient(#0b090600,#0b090666)}
+#esch.hell{text-shadow:0 1px 2px #000,0 0 3px #000d,0 0 9px #000a}
 #esch.regie::before,#esch.regie::after{opacity:0}
 #esch #fps{position:fixed;left:50%;bottom:2px;transform:translateX(-50%);padding:0 6px;font:11px monospace;color:var(--mut);pointer-events:none;z-index:3;text-shadow:0 1px 3px #000}
 

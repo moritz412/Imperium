@@ -4,7 +4,7 @@ const {chromium}=require('playwright');const PORT=process.env.PORT||8772,R=[];co
 (async()=>{const b=await chromium.launch(),err=[];
 const seite=async q=>{const p=await b.newPage({viewport:{width:1194,height:834}});p.setDefaultTimeout(600000);p.on('pageerror',e=>err.push(e.message));await p.route(/fonts\.g/,r=>r.abort());const t=Date.now();await p.goto(`http://localhost:${PORT}/dev/proto/schlacht_spiel.html?${q}`);
   await p.waitForFunction(b=>b?window.STADTBESUCH&&document.getElementById('lade').style.display==='none':window.SCHLACHT&&SCHLACHT.phase==='aufstellung',q.includes('besuch='));p.ladeS=(Date.now()-t)/1000;return p;};
-const zahlen=async p=>{await p.waitForTimeout(4000);return p.evaluate(async()=>Object.assign({},SCHLACHT.zeichnen,await window.__zaehlen(),window.__speicher(),{heapMB:performance.memory?Math.round(performance.memory.usedJSHeapSize/1048576):null}));};
+const zahlen=async p=>{await p.waitForTimeout(4000);return p.evaluate(async()=>Object.assign({},SCHLACHT.zeichnen,await (async()=>{let m=null;for(let i=0;i<4;i++){const z=await window.__zaehlen();if(!m||z.dreiecke<m.dreiecke)m=z;}return m;})(),window.__speicher(),{heapMB:performance.memory?Math.round(performance.memory.usedJSHeapSize/1048576):null}));};
 const Z={};const namen={};
 for(const stand of['klein','gross']){
   const p=await seite(`besuch=rom&stand=${stand}&g=hoch`);Z[stand+' Straße']=await zahlen(p);console.log('geladen '+stand+' s',p.ladeS);

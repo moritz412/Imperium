@@ -95,6 +95,7 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
 - Besondere Orte: Flut, abziehendes Lager, Vorhof als Falle: Ideen aus der Recherche zu Südostasien, der Steppe und China.
 
 ## Zuletzt erledigt
+- **v489 (erledigt):** Neues Licht und neue Farben
 - **v488 (erledigt):** Kinomomente in der Schlacht
 - **v487 (erledigt):** Einwohner tragen Lasten richtig, natürlichere Haltung, Bärte entschärft
 - **v486 (erledigt):** Rom ohne Mehrkosten, Wetter stimmig, Stadtteilbilder neu.
