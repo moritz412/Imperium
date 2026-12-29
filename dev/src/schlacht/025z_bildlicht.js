@@ -3,7 +3,7 @@
    Danach: Raumverschattung aus der Tiefe (halbe Auflösung), Leuchten aus echten Helligkeiten, EINE Tonwertkurve mit weicher Schulter (Farbton bleibt), Farbstimmung der Lage.
    Ohne Gleitkommaziele, bei ?hdr=0 oder ?licht=v486: der bisherige Weg (26.12.: Leuchten und Strahlen über dem fertigen Bild). Wird es eng, fällt stufenweise: Raumverschattung, Strahlen, alles. ---- */
 const BILD_LOOKS={   // sat Sättigung dazu · k Kontrast (Anteil der Lage, fest dazu) · sh/hi Tönung Schatten/Lichter (Faktor) · bel Helligkeit · sp Schwarzpunkt · vg Randabdunklung
-  1:{n:'natürlich-kontrastreich',sat:.02,ka:.6,kb:.14,sh:[.97,.99,1.035],hi:[1.015,1,.975],bel:1,sp:.006,vg:.13},
+  1:{n:'natürlich-kontrastreich',sat:.05,ka:.6,kb:.14,sh:[.97,.99,1.035],hi:[1.015,1,.975],bel:1,sp:.006,vg:.07},
   2:{n:'warm-dramatisch',sat:.07,ka:1,kb:.20,sh:[.91,.95,1.09],hi:[1.09,1.0,.87],bel:.97,sp:.012,vg:.25},
   3:{n:'kühl-filmisch',sat:-.14,ka:.6,kb:.20,sh:[.89,.99,1.11],hi:[.975,1.0,1.03],bel:1,sp:.014,vg:.2}};
 const NACHB=(()=>{let an=false,tot=false,fest=false,W=0,H_=0,A=null,B=null,C=null,D=null,E1=null,E2=null,hdr=false,sp=0,ms=0,geprueft=false,stufeN='';
@@ -29,9 +29,9 @@ vec3 pos(vec2 u){u=(floor(u*res)+.5)/res;float z=pr.x*pr.y/((pr.y-pr.x)*texture2
 void main(){if(texture2D(d,vU).x>=.99999){gl_FragColor=vec4(1.,1.,1.,1.);return;}vec3 P=pos(vU);float dist=-P.z;
  vec3 l=pos(vU-vec2(px.x,0.)),r=pos(vU+vec2(px.x,0.)),u=pos(vU+vec2(0.,px.y)),o=pos(vU-vec2(0.,px.y));
  vec3 n=normalize(cross(abs(l.z-P.z)<abs(r.z-P.z)?P-l:r-P,abs(o.z-P.z)<abs(u.z-P.z)?P-o:u-P));
- float R=clamp(dist*.016,.9,3.2),rp=clamp(R*sk/dist,3.,48.),a=fract(52.9829*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))*6.2832,occ=0.;
+ float R=clamp(dist*.012,.6,2.1),rp=clamp(R*sk/dist,3.,48.),a=fract(52.9829*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))*6.2832,occ=0.;
  for(int i=0;i<10;i++){float t=(float(i)+.6)/10.;a+=2.39996;vec3 v=pos(vU+vec2(cos(a),sin(a))*t*rp*px)-P;float vv=dot(v,v);occ+=max(0.,(dot(v,n)-.03*R)/sqrt(vv+.02*R*R))*max(0.,1.-vv/(R*R*2.2));}
- float z=min(dist/900.,.999)*255.;gl_FragColor=vec4(clamp(1.-occ*.34,0.,1.),floor(z)/255.,fract(z),1.);}`),
+ float z=min(dist/900.,.999)*255.;gl_FragColor=vec4(clamp(1.-occ*.24,0.,1.),floor(z)/255.,fract(z),1.);}`),
    mAOw=mk({t:{value:null},d:{value:new THREE.Vector2()}},`uniform sampler2D t;uniform vec2 d;float tf(vec3 c){return (c.g*255.+c.b)*900./255.;}void main(){vec4 c=texture2D(t,vU);float z=tf(c.rgb),s=c.r,g=1.;for(int i=0;i<4;i++){float o=i<2?float(i)+1.:-(float(i)-1.);vec3 q=texture2D(t,vU+d*o*1.2).rgb;float w=max(0.,1.-abs(tf(q)-z)/(.35+z*.018))*(1.-abs(o)*.28);s+=q.r*w;g+=w;}gl_FragColor=vec4(s/g,c.g,c.b,1.);}`);
   const FRAG_HDR=`uniform sampler2D t,b,s,a;uniform float k,g,ao,bel,sat,kon,spu,gg,vg;uniform vec3 f,sh,hi,ab;uniform vec2 m,px;
 float ma(vec3 c){return max(c.r,max(c.g,c.b));}float lu(vec3 c){return dot(c,vec3(.299,.587,.114));}
@@ -48,7 +48,7 @@ void main(){vec3 c=texture2D(t,vU).rgb;
   c*=max(vec3(0.),1.-x*vec3(1.06,.98,.84));}
 #endif
  c*=bel;
- float mm=ma(c);if(mm>.74){float n=.74+.26*(1.-exp(-(mm-.74)/.26));c*=n/mm;c=mix(c,vec3(n),clamp((mm-1.15)*.28,0.,.5));}
+ float mm=ma(c);if(mm>.76){float n=.76+.24*(1.-exp(-(mm-.76)/.38));c*=n/mm;c=mix(c,vec3(n),clamp((mm-1.15)*.28,0.,.5));}
  vec3 l=texture2D(b,vU).rgb*g;c=1.-(1.-c)*(1.-min(l,vec3(.9)));
  if(k>0.){float r=texture2D(s,vU).r,h=max(0.,1.-length((vU-m)*vec2(1.,.8))*.72);c=1.-(1.-c)*(1.-min(f*(r*r*k*h*h),vec3(.7)));}
  float y=lu(c),gr=max(0.,c.g-max(c.r,c.b)),ge=max(0.,min(c.r,c.g)-c.b),ro=max(0.,c.r-max(c.g,c.b));
@@ -61,7 +61,7 @@ void main(){vec3 c=texture2D(t,vU).rgb;
   const hdrKann=()=>{if(!gl2||!BILD_NEU||BQ.get('hdr')==='0')return false;const g=renderer.getContext();return !!(g.getExtension('EXT_color_buffer_float')||g.getExtension('EXT_color_buffer_half_float'));};
   function hdrSetzen(x){
     if(x===hdr)return;hdr=x;
-    if(x)THREE.ShaderChunk.tonemapping_pars_fragment=TP0.replace(CT,'vec3 CustomToneMapping( vec3 color ) { return color*toneMappingExposure*1.02; }');else THREE.ShaderChunk.tonemapping_pars_fragment=TP0;
+    if(x)THREE.ShaderChunk.tonemapping_pars_fragment=TP0.replace(CT,'vec3 CustomToneMapping( vec3 color ) { return color*toneMappingExposure*1.45; }');else THREE.ShaderChunk.tonemapping_pars_fragment=TP0;
     renderer.toneMapping=x?THREE.CustomToneMapping:THREE.ACESFilmicToneMapping;
     const von=x?STIM:ID,nach=x?ID:STIM,C=THREE.ShaderChunk;C.common=C.common.replace(von,nach);
     scene.traverse(o=>{if(o.material)for(const m of[].concat(o.material)){if(m.isShaderMaterial&&m.fragmentShader.indexOf(von)>=0)m.fragmentShader=m.fragmentShader.replace(von,nach);m.needsUpdate=true;}});

@@ -5,8 +5,8 @@ const u=(s,volk,kultur,rolle,epoche,x,z,extra)=>Object.assign({s,volk,kultur,rol
 const NZ={id:'nz',n:'nz',seiten:['A','B'],text:'',einheiten:[u(0,'england','latein','missile',4,-30,-32),u(0,'england','latein','missile',4,4,-32),u(0,'england','latein','missile',4,38,-32),u(0,'england','latein','cav',4,-64,-40),u(0,'england','latein','art',4,70,-50),
   u(1,'genua','latein','missile',4,-30,32),u(1,'genua','latein','missile',4,4,32),u(1,'genua','latein','missile',4,38,32),u(1,'genua','latein','cav',4,70,40),u(1,'genua','latein','art',4,-60,55)]};
 const K={
- ref:{q:'gel=plain&klima=gemaessigt&saat=8&tz=1&wald=.5&acker=.8',cam:[3.75,.58,108,20,-24],kampf:1},
- ref2:{q:'gel=plain&klima=gemaessigt&saat=12&tz=1&wald=.5&acker=.8',cam:[3.75,.58,108,20,-24],kampf:1},
+ ref:{q:'gel=plain&klima=gemaessigt&saat=8&tz=1&wald=.5&acker=.8',cam:[3.45,.58,108,16,-26],kampf:1},
+ ref2:{q:'gel=plain&klima=gemaessigt&saat=12&tz=1&wald=.5&acker=.8',cam:[3.45,.58,108,16,-26],kampf:1},
  feld:{q:'gel=plain&klima=gemaessigt&saat=3&tz=1',cam:[2.75,.62,100,0,-34],kampf:1},
  abend:{q:'gel=plain&klima=mittelmeer&saat=4&tz=2',cam:[2.6,.55,100,0,-34],kampf:1},
  wueste:{q:'gel=plain&klima=wueste&saat=3&tz=1',cam:[2.9,.62,105,0,-10]},

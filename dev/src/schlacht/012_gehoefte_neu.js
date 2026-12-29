@@ -314,6 +314,7 @@ else if(TAGZ===2){HOR.lerp(disp(232,190,140),.6);ZEN.lerp(disp(84,98,134),.45);S
 else{sun.intensity*=1.08;hemi.intensity*=.92;}
 if(HINT){hemi.intensity*=2.35;sun.intensity*=.84;}else if(LWALD>.5)hemi.intensity*=1.55;   // unter dichtem Laub kommt mehr Himmelslicht an: Truppen im Waldschatten bleiben lesbar (25.12.)
 if(GEL&&GEL.mauer&&GEL.mauer.sturm&&GEL.mauer.seite!==0)SD.z=-Math.abs(SD.z);   // Sturm als Angreifer: die Sonne steht im Rücken, Mauer und Fassaden liegen im warmen Licht
+if(bildAn('sonne')&&!HINT){const h=Math.hypot(SD.x,SD.z),vert=GEL&&GEL.mauer&&GEL.mauer.sturm&&GEL.mauer.seite===0;SD.set((TAGZ===0?.82:-.82)*h,SD.y,(vert?.57:-.57)*h);}   // 29.12.: Sonne im Anfangsblick seitlich von vorn, in jeder Schlacht
 let FOG_N=55,FOG_F=1350,DECK=0;   // Dunst nach hinten gibt Tiefe
 {   // Wetter: Dunst/Himmel/Licht (nur Farb- und Intensitätswerte, keine neue Beleuchtung)
   const gr=(c,r,g,b,k)=>c.lerp(disp(r,g,b),k);
@@ -384,8 +385,8 @@ if(!LICHT_ALT){
   const irr=(x,y,z)=>[0,1,2].map(k=>(C[0][k]*.886227+C[1][k]*1.023328*y+C[2][k]*1.023328*z+C[3][k]*1.023328*x+C[4][k]*.858086*x*y+C[5][k]*.858086*y*z+C[6][k]*(.743125*z*z-.247708)+C[7][k]*.858086*x*z+C[8][k]*.429043*(x*x-y*y))/PI);   // wie shGetIrradianceAt, in Einheiten „Farbe mal Fläche“
   {let mn=1e9;lauf((x,y,z)=>{const v=irr(x,y,z);mn=Math.min(mn,v[0],v[1],v[2]);});const u=.03*L.he;if(mn<u)for(let k=0;k<3;k++)C[0][k]+=(u-mn)*PI/.886227;}   // nie negativ (Überschwinger der 2. Ordnung)
   UHIM.value.setRGB((hor[0]*.7+zen[0]*.3)*ks,(hor[1]*.7+zen[1]*.3)*ks,(hor[2]*.7+zen[2]*.3)*ks);   // Himmel knapp über dem Horizont: was nasse Flächen spiegeln
-  if(bildAn('farbe')&&!NACHT&&DECK<.5&&!HINT&&LWALD<=.5){sun.intensity*=(TAGZ===1?1.22:1.14)*(GEL&&GEL.mauer?1.08:1);C.forEach(c=>{c[0]*=.85;c[1]*=.89;c[2]*=.99;});
-    renderer.toneMappingExposure*=Math.max(GKL==='schnee'||WET==='schnee'?.95:.72,Math.min(1.03,1.03-(lum(alb)-.13)*1.5));   /* heller Boden (Sand, Stein) wird knapper belichtet */}   // 29.12.: Sonne klar, Schatten kühl und dunkler – die Schulter im Schlussbild fängt die Lichter
+  if(bildAn('farbe')&&!NACHT&&DECK<.5&&!HINT&&LWALD<=.5){sun.intensity*=(TAGZ===1?1.30:1.22)*(GEL&&GEL.mauer?1.08:1);C.forEach(c=>{c[0]*=.78;c[1]*=.85;c[2]*=1.0;});
+    renderer.toneMappingExposure*=Math.max(GKL==='schnee'||WET==='schnee'?.85:.62,Math.min(1.03,1.03-(lum(alb)-.13)*2.4));   /* heller Boden (Sand, Stein) wird knapper belichtet */}   // 29.12.: Sonne klar, Schatten kühl und dunkler – die Schulter im Schlussbild fängt die Lichter
   const sh=new THREE.SphericalHarmonics3();C.forEach((c,i)=>sh.coefficients[i].set(c[0],c[1],c[2]));PROBE=new THREE.LightProbe(sh,1);scene.remove(hemi);scene.add(PROBE);
   const r3=v=>v.map(x=>Math.round(x*1000)/1000);Object.assign(LAGE,L,{sonne:r3(SD.toArray()),boden:r3(alb),oben:r3(irr(0,1,0)),unten:r3(irr(0,-1,0)),zurSonne:r3(irr(sx,0,sz)),vonSonne:r3(irr(-sx,0,-sz)),quer:r3(irr(-sz,0,sx))});
   // Farbstimmung der Lage: dieselbe Funktion wie bisher, Werte je Schlacht eingesetzt (kein zusätzlicher Durchlauf)
@@ -418,7 +419,7 @@ if(SONNE_AN){
   C.fog_pars_vertex+='\n#if defined(USE_FOG)&&defined(SONK_V)\nuniform sampler2D uSonK;varying vec3 vSonK;\n#ifdef USE_INSTANCING\n#define SONFUSS instanceMatrix[3].y\n#else\n#define SONFUSS sonW.y\n#endif\n#endif';
   C.fog_vertex+='\n#if defined(USE_FOG)&&defined(SONK_V)\n{vec3 sonW=(vec4(mvPosition.xyz-viewMatrix[3].xyz,0.)*viewMatrix).xyz;vSonK=texture2D(uSonK,(sonW.xz-vec2('+f(SD.x/SD.y)+','+f(SD.z/SD.y)+')*(SONK_V))*vec2('+f(.5/SKX)+','+f(.5/SKZ)+')+.5).rgb;}\n#endif';
   // ziehende Wolkenschatten: nur die Sonne, gerechnet aus Wellen (kein Bild, kein Zugriff); Stärke und Zeit in uWolk
-  const WOLK=bildAn('wolken')&&!NACHT&&DECK<.5&&!HINT&&!OPT.besuch;if(WOLK)UWOLK.value.set(0,GKL==='wueste'?.22:.46,0,0);
+  const WOLK=bildAn('wolken')&&!NACHT&&DECK<.5&&!HINT&&!OPT.besuch;if(WOLK)UWOLK.value.set(0,GKL==='wueste'?.18:.34,0,0);
   C.shadowmap_pars_fragment+=`
 float gSon=1.,gHim=1.;
 #ifdef USE_FOG
@@ -448,7 +449,7 @@ float sonne(float rt){
 #if defined(USE_SHADOWMAP)&&NUM_DIR_LIGHT_SHADOWS>0&&!defined(SONK_BAUM)
   if(receiveShadow){vec2 c=abs(vDirectionalShadowCoord[0].xy*2.-1.);s=mix(min(rt,ge),bo,smoothstep(.78,.97,max(c.x,c.y)));}
 #endif
-  ${bildAn('eck')?'gHim*=mix(1.,gHim,.45);':''}
+  ${bildAn('eck')?'gHim*=mix(1.,gHim,.12);':''}
   gSon=mix(1.,s,${st.toFixed(2)});${WOLK?'gSon*=wolke();':''}return gSon;}
 #else
 float sonne(float rt){return rt;}
