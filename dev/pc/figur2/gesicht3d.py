@@ -91,9 +91,14 @@ class _Rueck:
     def __init__(s, x, T, D): from scipy.spatial import cKDTree; k = kopf(x); q = k.P[:, 2] > 1.40; s.t = cKDTree(k.P[q] + D[q]); s.D = D[q]; s.T = T; s.null = not np.abs(D).any()
     def feld(s, q, k=6): d, i = s.t.query(q, k=k); w = 1 / np.maximum(d, 1e-4) ** 2; w /= w.sum(1, keepdims=True); return (s.D[i] * w[..., None]).sum(1)
     def __call__(s, p): q = p - s.T; return q if s.null else q - s.feld(q)
+_WEICH = {}
+def _haarbild():
+    """Haar vom Hinterkopf, auf Texelgröße der Figuren (rund 5 mm) geglättet: Strähnen statt Punkterauschen"""
+    if 'g' not in _WEICH: G = kopf('a').cam[2][3]; g = cv2.GaussianBlur(G, (0, 0), 7); g[..., 3] = (g[..., :3] - cv2.GaussianBlur(G[..., :3], (0, 0), 26)).mean(-1); _WEICH['g'] = g
+    return _WEICH['g']
 def _haarmuster(q, dichte=5200.):
     """echtes kurzes Haar aus dem Bild des Hinterkopfs, gespiegelt gekachelt: (Farbe relativ zum Haarton, Struktur)"""
-    G = kopf('a').cam[2][3]; sp = lambda u, n: np.abs((u % (2 * n)) - n); th = np.arctan2(q[:, 0], -(q[:, 1] + .01)) * .085
+    G = _haarbild(); sp = lambda u, n: np.abs((u % (2 * n)) - n); th = np.arctan2(q[:, 0], -(q[:, 1] + .01)) * .085
     c = _hol(G, np.c_[430 + sp(th * dichte, 150), 470 + sp(-q[:, 2] * dichte, 110)]); return c[:, :3] / np.array([.215, .165, .135]), c[:, 3]
 def maler(x, f, ton, auge=False, feld=None, bart=None, haarf=None, alter=.35, stoppel=None, info=None):
     """bart 0..1 (ab .75 Vollbart), haarf Haarfarbe sRGB, alter 0..1"""
@@ -101,7 +106,7 @@ def maler(x, f, ton, auge=False, feld=None, bart=None, haarf=None, alter=.35, st
     def mal(p, n):
         q = Z(p); c, h = k.farbe(q, n); L_ = c.mean(1); tief = np.maximum(ss(1.505, 1.465, q[:, 2]), ss(1.535, 1.495, q[:, 2]) * ss(-.02, .02, q[:, 1]))
         if auge: c = np.clip(c * (ton / H) ** .4, 0, 1) * (1 - .20 * ss(e[2] + .001, e[2] + .006, q[:, 2]))[:, None]; return L.M(len(p), c, 0, .16)
-        ax, y, z = np.abs(q[:, 0]), q[:, 1], q[:, 2]; haar = np.maximum(ss(.40, .24, L_), ss(.52, .36, L_) * ss(.052, .060, ax) * ss(e[2] - .004, e[2] + .012, z)) * (1 - ss(e[2] - .006, e[2] - .030, z) * ss(.030, .005, y)); r = .58 + .26 * haar; hh = h * .0030 * (1 + haar)
+        ax, y, z = np.abs(q[:, 0]), q[:, 1], q[:, 2]; haar = np.maximum(ss(.40, .24, L_), ss(.52, .36, L_) * ss(.052, .060, ax) * ss(e[2] - .004, e[2] + .012, z)) * (1 - ss(e[2] - .006, e[2] - .030, z) * ss(.030, .005, y)); r = .58 + .08 * haar; hh = h * .0030 * (1 + haar)
         lippe = np.exp(-((ax / .026) ** 4 + ((z - mu[2]) / .0085) ** 4)) * (y < mu[1] + .02); lo = np.exp(-((ax / .030) ** 4 + ((z - mu[2]) / .012) ** 4)) * (y < mu[1] + .03)
         haut = c * (1 - tief[:, None]) + H * (.95 + .1 * L.fbm(p, 20, 3, 3))[:, None] * tief[:, None]
         if haarf is not None: m = haar * (1 - lo) * ((np.abs(z - e[2]) > .012) | (ax > .062) | (y > e[1] + .06)); ko_ = .45 + .4 * (1 - np.mean(haarf)); haut = haut * (1 - m[:, None]) + np.clip(np.array(haarf) * (.98 - .25 * np.mean(haarf)) * np.minimum((np.clip(L_, .03, .5) / .145) ** ko_, 1.75)[:, None] * (.93 + .5 * (L.fbm(np.stack([q[:, 0] * 2.2, q[:, 1] * 2.2, z * .5], 1), 260, 2, 6) - .36))[:, None], 0, .95) * m[:, None]
@@ -121,11 +126,11 @@ def maler(x, f, ton, auge=False, feld=None, bart=None, haarf=None, alter=.35, st
         if b < .35: w = zone * (1 - b / .35) * .55; gl = H * (ton / H) * .97; c = c * (1 - w[:, None]) + (c * .35 + gl * .65) * w[:, None]; hh = hh * (1 - .6 * w)      # rasiert
         elif b > .55:
             rel, st = _haarmuster(q); rel = np.clip(rel, .35, 2.0) ** (.35 + .45 * (1 - np.mean(hf_))); v = np.clip((b - .55) / .35, 0, 1); rand = np.clip(zone * 1.6 + (L.fbm(q, 260, 2, 9) - .5) * 1.3 * (zone > .02) - .35, 0, 1); w = rand * (.35 + .62 * v)
-            c = c * (1 - w[:, None]) + np.clip(hf_ * np.clip(rel, .35, 2.2) * 1.02, 0, .95) * w[:, None]; hh = hh * (1 - w) + (st * .0020 + .0004) * w; r = r + (.84 - r) * w
+            c = c * (1 - w[:, None]) + np.clip(hf_ * np.clip(rel, .35, 2.2) * 1.02, 0, .95) * w[:, None]; hh = hh * (1 - w) + (st * .0020 + .0004) * w; r = r + (.66 - r) * w
         sf = [f_ for mk, f_ in getattr(f, 'schnauz', []) if info is not None and 't' in info and mk & info['t']['var']]
         if sf:   # Schnurrbart: voll über der Lippe, hängende Enden neben dem Mund
             rel, st = _haarmuster(q * [1.4, 1, .8]); zb = mu[2] + .0125 - .55 * np.maximum(ax - .016, 0) - 9. * np.maximum(ax - .026, 0) ** 1.6; w = np.exp(-(np.abs(z - zb) / (.0072 - .05 * np.maximum(ax - .02, 0))) ** 3.) * ss(.041, .034, ax) * (y < mu[1] + .035) + ss(.0050, .0015, np.abs(ax - .0335)) * ss(mu[2] - .034, mu[2] - .022, z) * ss(mu[2] + .006, mu[2] - .004, z) * (y < mu[1] + .045)
-            w = np.clip(w * 1.5 + (L.fbm(q, 300, 2, 5) - .5) * .9 * (w > .03) - .2, 0, 1) * .96; c = c * (1 - w[:, None]) + np.clip(np.array(hf_ if b > .55 else sf[-1]) * 1.05 * np.clip(rel, .3, 2.2) ** .7, 0, .95) * w[:, None]; hh = hh * (1 - w) + (.0011 + st * .0022) * w; r = r + (.82 - r) * w
+            w = np.clip(w * 1.5 + (L.fbm(q, 300, 2, 5) - .5) * .9 * (w > .03) - .2, 0, 1) * .96; c = c * (1 - w[:, None]) + np.clip(np.array(hf_ if b > .55 else sf[-1]) * 1.05 * np.clip(rel, .3, 2.2) ** .7, 0, .95) * w[:, None]; hh = hh * (1 - w) + (.0011 + st * .0022) * w; r = r + (.66 - r) * w
         ti = tiefer(k, q); inn = ss(.0050, .0080, ti) * (ax < .034) * (z > mu[2] - .031 + .45 * np.maximum(ax - .024, 0) + .16 * np.maximum(y - mu[1] - .035, 0)) * (z < mu[2] + .034) * (y > mu[1] + .004) * (y < mu[1] + .105)      # Mundraum mit oberer Zahnreihe
         c = c * (1 - inn[:, None]) + np.array([.17, .050, .040]) * inn[:, None]
         return L.M(len(p), np.clip(c, 0, 1), hh * (1 - inn), np.clip(r, .3, 1))
@@ -137,11 +142,11 @@ def bartvolumen(x, q, b):
 def s_kopf(f): return list(f.d['bones']).index('Head')
 def haarmal(farbe):
     """Kopfhaar mit echter Haarstruktur, Strähnen fallen vom Wirbel nach unten"""
-    fa = np.maximum(np.array(farbe), np.array([.205, .165, .135])); ko = .55 + .5 * (1 - fa.mean())
+    fa = np.array(farbe) * max(1., .150 / float(np.dot(farbe, (.3, .59, .11)))); ko = .55 + .5 * (1 - fa.mean())
     def mal(p, n):
         q = p - np.array([0, -.03, 1.66]); th = np.arctan2(q[:, 0], -q[:, 1]); el = np.arctan2(q[:, 2], np.hypot(q[:, 0], q[:, 1])); lauf = .10 * (np.pi / 2 - el); fl = L.fbm(np.stack([th * .1, lauf, 0 * th], 1), 16, 2, 7) - .5
-        sp = lambda u, k: np.abs((u % (2 * k)) - k); c = _hol(kopf('a').cam[2][3], np.c_[440 + sp(th * 430 + fl * 60, 140), 480 + sp(lauf * 2600, 100)]); rel = np.clip(c[:, :3] / np.array([.215, .165, .135]), .45, 1.9) ** (ko * .75)
-        s_ = L.fbm(np.stack([th * 1.0 + fl * .22, lauf * .8, 0 * th], 1), 70, 3, 3) - .5; g = .90 + .55 * s_; return L.M(len(p), np.clip(fa * rel * g[:, None], 0, 1), c[:, 3] * .0024 + s_ * .0012, 1.)
+        sp = lambda u, k: np.abs((u % (2 * k)) - k); c = _hol(_haarbild(), np.c_[440 + sp(th * 430 + fl * 60, 140), 480 + sp(lauf * 2600, 100)]); rel = np.clip(c[:, :3] / np.array([.215, .165, .135]), .45, 1.9) ** (ko * .75)
+        s_ = L.fbm(np.stack([th * .55 + fl * .16, lauf * .45, 0 * th], 1), 42, 2, 3) - .5; g = .95 + .55 * s_; return L.M(len(p), np.clip(fa * rel * g[:, None], 0, 1), c[:, 3] * .0024 + s_ * .0010, .66)
     return mal
 def mimikgewicht(x, f, feld=None):
     """je Ecke (Kiefer, Oberlid, Braue) 0..1 für die Mimik im Schlachtkern (005: MIMIK)"""
