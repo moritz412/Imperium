@@ -383,6 +383,7 @@ const RUL_TRAITS={
 // v482 (28.12.): Feuerpfeile: Schalter fuer Bogen- und Armbrustschuetzen, Salve mit Rauchspur, zermuerben, weniger genau, setzen Geraet in Brand
 // v483 (28.12.): Formationen in allen Epochen; Angriffe in Flanke und Ruecken entscheiden; Voelker bei gleichen Kosten ausgeglichener
 // v484 (28.12.): Rom aus der Kampagne besuchen, Stadtteil hinter dem Baumenue, neue Einwohner mit feinen Koepfen und Stoffen
+// v485 (28.12.): Rom mit neuen Haeusern, Himmel und Licht; Getreidefelder neu; Pferde, Plaenkler, Holztor verbessert
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},

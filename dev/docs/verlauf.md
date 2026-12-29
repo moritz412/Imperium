@@ -855,3 +855,10 @@ Tests: kz_t 6/6, smoke, welt_t 7/7, wesen_t 21/21, leiste_t 13/13, tisch_t 12/12
 - Einwohner: feine Köpfe (14 Personen), Strähnenhaar, Toga, Tunika, Palla, Webstruktur, hellere Haut im Schatten; feine Stufe nur nah. Lizenzen in `dev/docs/lizenzen_texturen_menschen.md`.
 - Tests auf dem Endstand: stadtbesuch 34/34, besuch 35/35, form 24/24, kampagnen, viertel, staende, leiste 13/13, smoke 4/4, sturm, burg, feuerpfeil 15/15, figurheil (statisch, wechsel), ui2 20/20, integ 24/24. Echtes iPad und Ladezeit dort nicht getestet.
 - Offen: Haare aus nächster Nähe zackig, Häuser und Licht folgen, Viertelbilder danach neu rechnen.
+
+## v485 (29.12.) Neue Häuser, Himmel und Licht in Rom, Getreidefelder, ältere Fehler
+- Rom und antike Schlachtstadt: zehn CC0-Materialien (`dev/docs/lizenzen_texturen.md`), tiefe Öffnungen, Gesimse, Sparren, kannelierte Säulen, Bordsteine, Himmel und Umgebungslicht aus Aufnahmen (`027b_foto.js`). Risse an Fassaden, Bruchsteingiebel und angeschnittenes SPQR behoben. Stufe „niedrig“ und Handy ohne Fotos.
+- **Kosten:** ein Bild im Besuch kostet in der Software-Grafik der Cloud 3148 statt 1850 ms (`besuch_kosten.js`, nur Vergleichswert). Darum sinkt im Besuch die Pixeldichte schon unter 40 B/s; Senkung der Kosten läuft.
+- Getreide neu (`012b_kornfeld.js`): geschlossene Ährenfläche mit Höhe am Rand statt Strohkarten, Kosten wie vorher.
+- Pferde stehen kaum noch ineinander (umstellt 67 auf 14 %, Kessel 9 auf 2 %, Reiter gegen Reiter 52 auf 4 % überlappende Pferde). Plänkler weichen nicht mehr durch die eigenen Reihen aus (97 auf 3 % der Männer). Schützen am Holztor bekommen eigene Plätze. Seleukiden-Bild nicht mehr angeschnitten. Amphitheater vor Städten erst ab 70 v. Chr.
+- Tests: Endstand smoke 4/4, stadtbesuch 34/34, besuch 35/35. Davor (danach nur die Regel zur Pixeldichte): sturm, burg, form, front, gefuege, sicht 18/18, ui2, feuerpfeil 15/15, integ 24/24. Vor dem neuen Korn: kampagnen 231/231, orte, zitadelle, umstellt, figurheil. Echtes iPad und Bildrate nicht getestet.
