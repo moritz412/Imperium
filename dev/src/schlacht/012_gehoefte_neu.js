@@ -207,7 +207,9 @@ const GRAS=[];   // {m, uni, max}
 const KORN_DA=LACKER>0&&GKL!=='schnee'&&GKL!=='wueste'&&WET!=='schnee';
 const KTW=KORN_DA?256:1,KTH=KORN_DA?216:1,KTRIT=(()=>{const d=new Uint8Array(KTW*KTH),t=new THREE.DataTexture(d,KTW,KTH,THREE.LuminanceFormat,THREE.UnsignedByteType);t.unpackAlignment=1;t.minFilter=t.magFilter=THREE.LinearFilter;t.generateMipmaps=false;t.needsUpdate=true;
   return{d,t,neu:false,zuletzt:0,fleck(x,z,r){if(!KORN_DA)return;const cx=(x+HX)/(2*HX)*KTW,cz=(z+HZ)/(2*HZ)*KTH,rx=r/(2*HX)*KTW+.6,rz=r/(2*HZ)*KTH+.6;
-      for(let j=Math.max(0,cz-rz|0);j<=Math.min(KTH-1,cz+rz|0);j++)for(let i=Math.max(0,cx-rx|0);i<=Math.min(KTW-1,cx+rx|0);i++){const e=1-Math.hypot((i+.5-cx)/rx,(j+.5-cz)/rz);if(e<=0)continue;const o=j*KTW+i,v=Math.min(255,d[o]+110*Math.min(1,e*2));if(v>d[o]){d[o]=v;this.neu=true;}}},
+      for(let j=Math.max(0,cz-rz|0);j<=Math.min(KTH-1,cz+rz|0);j++)for(let i=Math.max(0,cx-rx|0);i<=Math.min(KTW-1,cx+rx|0);i++){const e=1-Math.hypot((i+.5-cx)/rx,(j+.5-cz)/rz);if(e<=0)continue;const o=j*KTW+i,v=Math.min(232,d[o]+110*Math.min(1,e*2));if(v>d[o]){d[o]=v;this.neu=true;}}},
+    setze(x,z,v){if(!KORN_DA)return;const i=(x+HX)/(2*HX)*KTW|0,j=(z+HZ)/(2*HZ)*KTH|0;if(i<0||j<0||i>=KTW||j>=KTH)return;const o=j*KTW+i;if(v>d[o]){d[o]=v;this.neu=true;}},
+    stTs:0,stand(){if(!KORN_DA)return;const n=performance.now();if(n-this.stTs<450)return;this.stTs=n;for(let i=0;i<NA;i++)if(sSt[i]<=S_KAMPF&&sSt[i]!==S_WEG){const x=sX[i],z=sZ[i];this.setze(x,z,105);this.setze(x+1.2,z,70);this.setze(x-1.2,z,70);}this.laden();},
     laden(){const n=performance.now();if(this.neu&&n-this.zuletzt>400){this.neu=false;this.zuletzt=n;t.needsUpdate=true;}},leer(){d.fill(0);this.neu=false;t.needsUpdate=true;}};})();
 /* Ährentextur, selbst gezeichnet: R Helligkeit als Faktor auf die Feldfarbe (128 = Feldfarbe), G Ähre (1) oder Halm (0), A Deckung; waagrecht kachelbar */
 const kornTex=(()=>{const W=KORN_DA?512:2,H_=KORN_DA?256:2,c=document.createElement('canvas');c.width=W;c.height=H_;const g=c.getContext('2d'),r=mulberry(4177);g.lineCap='round';
@@ -252,11 +254,11 @@ float keep=(1.0-smoothstep(uRad*.55,uRad,dc))*(1.0-smoothstep(.2,.6,sp.r+(r2-.5)
 float horst=texture2D(uCloud,wp*.035).r;
 vec3 bl=uKam-vec3(wp.x,hgt(wp),wp.y);
 float steil=smoothstep(.34,.58,bl.y/length(bl));   // von oben sähe man die gekreuzten Karten: dann in den Boden absenken
-keep*=1.0-steil*(1.0-korn*.85);
+keep*=1.0-steil*(1.0-korn);
 keep*=1.0-acker;${WET==='schnee'&&GKL!=='schnee'?'keep*=step(r2,.42);':''}
 float sc=uBH*(.86+aSeed.w*.28)*(.92+horst*.16)*keep;
 float tr=texture2D(uTrit,(wp-uSplO)*uSplK).r;
-if(korn>.5)sc=(.76+aSeed.w*.34)*(.86+horst*.28)*keep*(1.0-tr*(.66+.24*r2))*smoothstep(.45,1.0,kpfad(wp));
+if(korn>.5){keep*=smoothstep(.5,1.1,kpfad(wp));sc=keep;}
 if(stop>.5)sc*=.55;
 float art=korn>.5?8.0:stop>.5?8.0:r1<${BLUMEN.toFixed(3)}*smoothstep(.45,.65,horst)*4.0?9.0:(r1>1.0-${DUERR.toFixed(3)}*(.4+sp.g*1.4)?8.0:(r2<.5?6.0:7.0));
 if(art==8.0&&korn<=.5)sc*=1.12;
@@ -268,63 +270,33 @@ float vh=position.y*(1.0-steil);
 float ph=wp.x*.35+wp.y*.27;
 float gust=sin(uTime*1.7+ph)+.6*sin(uTime*3.1+ph*2.3);
 p.xz+=uWind*(gust*.10+.12)*tip*tip*sc*(1.0-korn*.3);
-if(korn>.5){float a2=aSeed.z*31.0;p.xz+=vec2(cos(a2),sin(a2))*tip*tr*.55;}
+if(korn>.5){   // Halmbüschel: beide Karten zur Kamera gedreht und nebeneinander (keine Kreuze)
+float steilk=smoothstep(.30,.68,bl.y/length(bl));
+float kb=abs(position.x)<.01?1.0:0.0;vec2 vor=normalize(uKam.xz-wp+vec2(1e-4)),re=vec2(-vor.y,vor.x);
+float br=(.42+aSeed.w*.24)*(1.0+tr*.4)*step(.02,keep);
+p.xz=re*((uv.x-.5)*br+(kb*2.0-1.0)*.27*(.6+r2))+vor*(kb*.16-.08);
+p.y=position.y*(1.02+aSeed.w*.34)*(.9+horst*.2)*mix(1.0,.55,steilk)*(1.0-smoothstep(.04,.72,tr)*.84)*step(.02,keep)*(tr>.96?0.0:1.0);
+p.xz+=uWind*(gust*.09+.08)*tip*tip+re*(r1-.5)*.3*tip;
+vh=position.y;}
 vec3 transformed=vec3(wp.x,hgt(wp),wp.y)+p;
 vGU=vec2((mod(art,4.0)+.015+uv.x*.97)/4.0,(floor(art/4.0)+.015+uv.y*.97)/4.0);
 vec3 mk=makro(wp)*wsch(wp,uWT)${WET==='regen'?'*.66':''};
 vGK=step(7.5,art);
 vGH=vh;
-if(korn>.5){vGK=2.0;vGU=vec2(uv.x*.42+floor(aSeed.z*13.0)*.077,uv.y);}
-vGC=vGK>1.5?fe.rgb*(.50+r2*.22)*mix(vec3(1.0),vec3(.82,.90,.70),step(.72,r1)*.8)*kton(wp)*mk*mix(.36,1.08,position.y)*(1.0+.11*max(0.0,gust)*tip)*(1.0-.22*tr):vGK>.5?vec3(wsch(wp,uWT)${WET==='regen'?'*.6':''})*mix(art==8.0?mix(vec3(.40+r2*.16),groundCol(sp)*mk*(1.9+r2*.5),.72):vec3(.46+r2*.2),vec3(1.0,.86,.6)*(.8+r2*.3),korn):mix(groundCol(sp),fe.rgb,fe.a*.93)*mk*mix(vec3(1.0),(.94+r2*.12)*mix(vec3(1.0),vec3(1.08,1.03,.82),step(.82,aSeed.z)),vh)*(uBW>.6?mix(.86,1.16+.16*r1,vh):1.0);
+if(korn>.5){vGK=2.0;vGU=vec2(uv.x*.36+floor(aSeed.z*13.0)*.077,uv.y*.93);}
+vGC=vGK>1.5?fe.rgb*vec3(.84,.73,.52)*(.72+r2*.3)*kton(wp)*wsch(wp,uWT)*mix(.50,1.16,position.y)*(1.0+.11*max(0.0,gust)*tip)*(1.0-.22*tr):vGK>.5?vec3(wsch(wp,uWT)${WET==='regen'?'*.6':''})*mix(art==8.0?mix(vec3(.40+r2*.16),groundCol(sp)*mk*(1.9+r2*.5),.72):vec3(.46+r2*.2),vec3(1.0,.86,.6)*(.8+r2*.3),korn):mix(groundCol(sp),fe.rgb,fe.a*.93)*mk*mix(vec3(1.0),(.94+r2*.12)*mix(vec3(1.0),vec3(1.08,1.03,.82),step(.82,aSeed.z)),vh)*(uBW>.6?mix(.86,1.16+.16*r1,vh):1.0);
 ${WET==='schnee'&&GKL!=='schnee'?'vGC=mix(vGC,vec3(.60,.65,.73),vGK>.5?.25:.62);':''}`);
     sh.fragmentShader=sh.fragmentShader.split('gl_FrontFacing').join('true')
       .replace('#include <common>','#include <common>\nuniform sampler2D uKorn;uniform sampler2D uAtlas;varying vec2 vGU;varying vec3 vGC;varying float vGK;varying float vGH;')
       .replace('#include <map_fragment>',`vec4 gt=texture2D(uAtlas,vGU),kt=texture2D(uKorn,vGU);
 diffuseColor=vGK>1.5?vec4(vGC*(kt.r*1.95)*mix(vec3(1.0),vec3(1.24,1.06,.76),kt.g),kt.a):vec4(vGK>.5?pow(gt.rgb,vec3(2.2))*vGC:vGC*mix(vec3(1.0),clamp(gt.rgb/vec3(.5,.51,.47),.74,1.3),vGH),gt.a);`);
   };
-  mat.customProgramCacheKey=()=>'gras7'+WET+KORN_DA;GMATS.push(mat);
+  mat.customProgramCacheKey=()=>'gras9'+WET+KORN_DA;GMATS.push(mat);
   const m=new THREE.Mesh(ig,mat);m.frustumCulled=false;scene.add(m);GRAS.push({m,uni,max:n});return m;
 }
 grasSchicht(Math.round(13000*KV.gras),24,.35,.4);  // nah, dicht (Wadenhöhe 0,25–0,4 m)
 grasSchicht(Math.round(9000*KV.gras),85,GKL==='wald'||GKL==='gemaessigt'||GKL==='steppe'?.50:.38,.85);  // fern, breitere Büschel
-/* Halmreihen: aufrechte Streifen längs der Saatreihen auf allen reifen Feldern ums Schlachtfeld (ein Netz, ein Aufruf, 2 Dreiecke je Streifen). Höchstzahl nach Grafikstufe */
-const KORNR={m:null,n:0};
-(function(){
-  if(!KORN_DA)return;const D=feldTex.image.data,c=Math.cos(LP.feld),e=Math.sin(LP.feld),q=mulberry(9173+(GSAAT|0)),L=[],B=2.7,AB=1.15;
-  const feld=(x0,z0)=>{const[x,z]=kwarp(x0,z0);if(kpfad(x0,z0)<1.1)return null;if(Math.abs(x)>HX-3||Math.abs(z)>HZ-3)return null;const o=(Math.min(SPZ-1,((z+HZ)/(2*HZ)*SPZ)|0)*SPX+Math.min(SPX-1,((x+HX)/(2*HX)*SPX)|0))*4;return D[o+3]>170&&D[o]>=51&&D[o+2]<D[o]*.36?o:null;};
-  for(let u=-340;u<340;u+=B*.94)for(let v=-340;v<340;v+=AB){
-    const uu=u+(q()-.5)*1.7,vv=v+(q()-.5)*.6,x=uu*c+vv*e,z=-uu*e+vv*c;if(Math.abs(x)>FELD_X+35||Math.abs(z)>FELD_Z+35)continue;
-    const o=feld(x,z);if(o===null||feld(x+c*B*.5,z-e*B*.5)===null||feld(x-c*B*.5,z+e*B*.5)===null)continue;
-    L.push([x,z,LP.feld+(q()-.5)*(q()<.3?2.6:1.1),q(),D[o]/255,D[o+1]/255,D[o+2]/255,Math.hypot(x*.8,z)+q()*60]);}
-  if(!L.length)return;L.sort((a,b)=>a[7]-b[7]);const n=Math.min(L.length,12000),ig=new THREE.InstancedBufferGeometry(),P=new Float32Array(n*4),Y=new Float32Array(n*2),C=new Float32Array(n*4);
-  ig.setAttribute('position',new THREE.Float32BufferAttribute([-.5,0,0,.5,0,0,-.5,1,0,.5,1,0],3));ig.setAttribute('normal',new THREE.Float32BufferAttribute([0,1,0,0,1,0,0,1,0,0,1,0],3));ig.setIndex([0,1,2,1,3,2]);
-  for(let i=0;i<n;i++){const s=L[i],hx=Math.cos(s[2])*B*.5,hz=-Math.sin(s[2])*B*.5;P.set([s[0],s[1],s[2],s[3]],i*4);Y.set([H(s[0]-hx,s[1]-hz),H(s[0]+hx,s[1]+hz)],i*2);C.set([s[4],s[5],s[6],0],i*4);}
-  ig.setAttribute('aP',new THREE.InstancedBufferAttribute(P,4));ig.setAttribute('aY',new THREE.InstancedBufferAttribute(Y,2));ig.setAttribute('aC',new THREE.InstancedBufferAttribute(C,4));ig.instanceCount=n;
-  const mat=new THREE.MeshLambertMaterial({side:THREE.DoubleSide,alphaTest:.45});mat.alphaToCoverage=true;if(SONNE_AN)mat.defines={SONK_V:'0.0'};
-  mat.onBeforeCompile=sh=>{
-    Object.assign(sh.uniforms,GU,ULU,KORNU,{uWT:UWT,uWind:{value:WIND},uTime:UWT,uB:{value:B}});
-    sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 aP;attribute vec2 aY;attribute vec4 aC;uniform sampler2D uTrit;uniform vec2 uSplO;uniform vec2 uSplK;uniform vec2 uWind;uniform float uTime;uniform float uWT;uniform float uB;varying vec2 vGU;varying vec3 vGC;varying float vKX;varying float vKY;\n'+WSDECL+KTON+'vec3 kmk(vec2 p){vec4 a=texture2D(uCloud,p*.027+vec2(.37,.11)),b=texture2D(uCloud,p*.0061+vec2(.61,.27));return (1.+(a.r-.5)*.35+(b.r-.5)*.5)*mix(vec3(1.),vec3(1.12,1.02,.8),smoothstep(.2,.8,b.g));}\n')
-    .replace('#include <begin_vertex>',`
-vec2 ax=vec2(cos(aP.z),-sin(aP.z));
-float lg=uB*(.72+.6*fract(aP.w*3.7));
-vec2 wp=aP.xy+ax*position.x*lg;
-float tr=texture2D(uTrit,(wp-uSplO)*uSplK).r;
-float dc=length(uKam-vec3(aP.x,aY.x,aP.y));
-vec3 bl=uKam-vec3(wp.x,aY.x,wp.y);
-float steil=smoothstep(.45,.82,bl.y/length(bl))*smoothstep(35.,110.,dc);   // von oben trägt der Boden das Bild: stehende Streifen sähen wie Latten aus
-float h=(.74+.30*aP.w+.09*sin(wp.x*.53+wp.y*.71)+position.x*(fract(aP.w*7.3)-.5)*.42)*(1.-tr*.76)*(1.-.8*steil)*(1.-smoothstep(130.,240.,dc));
-float top=position.y;
-float gust=sin(uTime*1.7+wp.x*.35+wp.y*.27)+.6*sin(uTime*3.1+wp.x*.81+wp.y*.62);
-vec3 transformed=vec3(wp.x,mix(aY.x,aY.y,position.x+.5)+top*h-.02,wp.y);
-transformed.xz+=(uWind*(gust*.05+.06)+vec2(-ax.y,ax.x)*((aP.w-.5)*.3+tr*(aP.w-.5)*1.2))*top;
-vGU=vec2((position.x+.5)*lg*.5+aP.w*7.,1.-top);vKX=position.x;
-vGC=aC.rgb*(.60+aP.w*.18)*kton(wp)*kmk(wp)*wsch(wp,uWT)${WET==='regen'?'*.66':''}*mix(.70,1.02,top*top)*(1.+.14*max(0.,gust)*top)*(1.-.22*tr);vKY=top;`);
-    sh.fragmentShader=sh.fragmentShader.split('gl_FrontFacing').join('true')
-      .replace('#include <common>','#include <common>\nuniform sampler2D uKorn;varying vec2 vGU;varying vec3 vGC;varying float vKX;varying float vKY;')
-      .replace('#include <map_fragment>',`vec4 kt=texture2D(uKorn,vGU);diffuseColor=vec4(vGC*(kt.r*1.95)*mix(vec3(1.0),vec3(1.22,1.06,.78),kt.g),kt.a*(1.0-smoothstep(.20,.5,abs(vKX)))*(1.0-.5*smoothstep(.45,1.0,vKY+(texture2D(uKorn,vec2(vGU.x*.23,.55)).r-.5)*.9)));`);   // Enden und Oberkante fransen aus: keine Kanten wie bei Pappe
-  };
-  mat.customProgramCacheKey=()=>'kornreihe3'+WET;GMATS.push(mat);
-  const m=new THREE.Mesh(ig,mat);m.frustumCulled=false;scene.add(m);KORNR.m=m;KORNR.n=n;})();
+
 
 /* ---- Licht: tiefe, warme Sonne und kühles Himmelslicht (nur Farbe/Stärke der vorhandenen Lichter) ---- */
 sun.color.set(0xffdcac);sun.intensity=2.45;hemi.color.set(0xb2c8f2);hemi.groundColor.set(0x7c6a46);hemi.intensity=.86;
