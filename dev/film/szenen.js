@@ -42,9 +42,10 @@ window.SZENEN=(()=>{
   {const heer=[E(1,'rom','spear',3,0),...block(0,'kelt',['spear','sword','spear','sword'],0,-92,9,3,19,17),...block(0,'kelt',['sword','spear'],-105,-128,3,3,17,15),...block(0,'kelt',['sword','spear'],108,-134,3,3,17,15),E(0,'pun','cav',-70,-78,{minFig:24}),E(0,'pun','cav',74,-86,{minFig:24})];
     Z.waechter=Object.assign({ep:0,sonne:[169,6],heer,vor:2,staub:2.2,
       los(A){aufstellen(A,heer,.6);for(let i=1;i<heer.length;i++)A.befehl(i,A.U[i].cx,A.U[i].cz+40,false);A.einzel(0,11,A.mz(11,.3),PI,A.WA.h);},
-      kams:[(t,A)=>({abs:true,p:[12.2,A.krone(11)+2.15,A.mz(11,2.9)],l:[12.6,A.krone(11)+1.45,A.mz(11,-20)],fov:30,f:4.6,auf:.012,schatten:[0,-45,70],o:{bel:.6,kon:.62,hebe:0,sat:.85,cSonne:[.7,.42,.24],cLuft:[.09,.11,.18],nebel:[.0016,.6,9,.9],schacht:.3,glanz:.22}}),
+      kams:[(t,A)=>({abs:true,p:[12.2,A.krone(11)+1.55,A.mz(11,4.0)],l:[12.7,A.krone(11)+1.40,A.mz(11,-20)],fov:30,f:5.4,auf:.012,schatten:[0,-45,70],o:{bel:.6,kon:.62,hebe:0,sat:.85,cSonne:[.7,.42,.24],cLuft:[.09,.11,.18],nebel:[.0016,.6,9,.9],schacht:.3,glanz:.22}}),
         (t,A)=>({abs:true,p:[11.9,A.krone(11)+1.95,A.mz(11,1.7)],l:[9.0,A.krone(11)+1.25,A.mz(11,-28)],fov:30,f:1.9,auf:.012,schatten:[0,-30,60],o:{bel:.6,kon:.62,hebe:0,sat:.85,cSonne:[.7,.42,.24],cLuft:[.09,.11,.18],nebel:[.0016,.6,9,.9],schacht:.3,glanz:.22}}),
-        (t,A)=>({abs:true,p:[11,A.krone(11)+4.5,A.mz(11,-3.5)],l:[2,3,-125],fov:16,f:100,auf:.02,schatten:[0,-100,120],o:{bel:.6,kon:.62,hebe:0,sat:.85,cSonne:[.7,.42,.24],cLuft:[.09,.11,.18],nebel:[.0016,.6,9,.9],schacht:.3,glanz:.22}})],
+        (t,A)=>({abs:true,p:[11,A.krone(11)+4.5,A.mz(11,-3.5)],l:[2,3,-125],fov:16,f:100,auf:.02,schatten:[0,-100,120],o:{bel:.6,kon:.62,hebe:0,sat:.85,cSonne:[.7,.42,.24],cLuft:[.09,.11,.18],nebel:[.0016,.6,9,.9],schacht:.3,glanz:.22}}),
+        (t,A)=>({abs:true,p:[12.2,A.krone(11)+1.9,A.mz(11,3.8)],l:[12.7,A.krone(11)+1.05,A.mz(11,-20)],fov:30,f:5.2,auf:.012,schatten:[0,-45,70],o:{bel:.6,kon:.62,hebe:0,sat:.85,cSonne:[.7,.42,.24],cLuft:[.09,.11,.18],nebel:[.0016,.6,9,.9],schacht:.3,glanz:.22}})],
       dann(A){for(let i=0;i<90;i++){const x=(A.zufall()-.5)*230,z=-106-A.zufall()*45;A.tlWolke(x,A.H(x,z)+1+A.zufall()*3,z,.6,.25,.3,40,3+A.zufall()*5,.3,0);}}},MORGEN);}
 
   /* Mitte zwischen den vordersten Männern beider Seiten */
