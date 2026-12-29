@@ -14,12 +14,16 @@ await p.evaluate(()=>{const S=SCHLACHT;S.kiSeiten(false,true);S._kinoNur('stoss'
 await bis(.5,240);await film('stoss');
 /* Feldherr fällt, mitten im Gefecht */
 await p.evaluate(f=>{const S=SCHLACHT;S.regieAus();S._kinoNur('feld');for(let i=0;i<8;i++){eval('('+f+')')();S.rechne(1,1/20);}S._kinoFrei();S.tötefeldherr(1);S.rechne(.8,1/20);if(!S.regie){S._kinoFrei();S.tötefeldherr(0);S.rechne(.8,1/20);}},angriffe.toString());await film('feld');
-/* Reiter in den Rücken: eigener Reiterverband hinter feindliches Fußvolk */
-for(let v=0;v<4;v++){const da=await p.evaluate(v=>{const S=SCHLACHT;S.regieAus();S._kinoNur('flanke');S._kinoFrei();const U=S.units,w=u=>u.state!=='geflohen'&&u.state!=='aufgerieben'&&u.state!=='wartet'&&u.state!=='flieht';
-  const R=U.filter(u=>!u.side&&w(u)&&u.reit&&!u.fern),E=U.filter(u=>u.side&&w(u)&&!u.reit&&!u.art&&!u.fern&&u.strength>24);if(!R.length||!E.length)return false;
-  const r=R[v%R.length],e=E[v%E.length],fx=Math.sin(e.f),fz=Math.cos(e.f);S.versetzen(r.i,e.cx-fx*40,e.cz-fz*40);S.angriff(r.i,e.i);for(let k=0;k<60&&!S.regie;k++){S._kinoFrei();S.rechne(.2,1/20);}return !!S.regie;},v);if(da)break;}
+/* Reiter in den Rücken: frische Schlacht, eigener Reiterverband hinter feindliches Fußvolk */
+await p.close();p=await neu();await lade(p,'g=mittel&gel=plain&klima=gemaessigt&saat=5',G,3);
+for(let v=0;v<6;v++){const da=await p.evaluate(v=>{const S=SCHLACHT;S.regieAus();if(S.phase==='aufstellung'){S.kiSeiten(false,false);S.start();}S._kinoNur('flanke');S._kinoFrei();const U=S.units,w=u=>u.state!=='geflohen'&&u.state!=='aufgerieben'&&u.state!=='wartet'&&u.state!=='flieht';
+  const R=U.filter(u=>!u.side&&w(u)&&u.reit&&!u.fern&&!u.engaged),E=U.filter(u=>u.side&&w(u)&&!u.reit&&!u.art&&!u.fern&&u.strength>24);if(!R.length||!E.length)return false;
+  const r=R[v%R.length],e=E[(v*2+1)%E.length],fx=Math.sin(e.f),fz=Math.cos(e.f);S.versetzen(r.i,e.cx-fx*45,e.cz-fz*45);S.angriff(r.i,e.i);for(let k=0;k<60&&!S.regie;k++){S._kinoFrei();S.rechne(.2,1/20);}return !!S.regie;},v);if(da)break;}
 await film('flanke');
-await p.evaluate(()=>{SCHLACHT.regieAus();SCHLACHT._kinoNur('ende');});
+/* Ende: wieder eine eigene Schlacht */
+await p.close();p=await neu();await lade(p,'g=mittel&gel=plain&klima=gemaessigt&saat=5',G,3);
+await p.evaluate(()=>{const S=SCHLACHT;S.kiSeiten(false,true);S._kinoNur('ende');S.start();});
+
 for(let k=0;k<200;k++){const r=await p.evaluate(f=>{const S=SCHLACHT;eval('('+f+')')();S.rechne(8,1/20);return S.phase;},angriffe.toString());if(r!=='schlacht')break;}
 console.log('Phase '+await p.evaluate(()=>SCHLACHT.phase+' '+SCHLACHT.ergebnis));
 await p.evaluate(()=>{for(let i=0;i<14&&!SCHLACHT.regie;i++)takt(200);});await film('ende');

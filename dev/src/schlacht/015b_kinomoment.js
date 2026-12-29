@@ -74,7 +74,7 @@ function kinoPlan(c){
     dazu('davor',F,dx,dz,17,5,3.4,{vor:2,bh:2.6,rang:6,weg:[dx*3,dz*3],fov:40});
     dazu('schraeg',F,dx,dz,12,13,4.8,{vor:1,bh:2.4,rang:4});
     dazu('nah',F,dx,dz,11,2.5,2.4,{vor:2,bh:2.4,rang:2,weg:[dx*2,dz*2],fov:44});}
-  else if(c.typ==='feld'){const u=U[c.u];if(!u||u.state==='flieht')return null;F=[sX[c.id],sZ[c.id]];achse(Math.sin(u.f),Math.cos(u.f));soll={n:10,mann:c.id};
+  else if(c.typ==='feld'){const u=U[c.u];if(!u||u.state==='flieht')return null;F=[sX[c.id],sZ[c.id]];achse(Math.sin(u.f),Math.cos(u.f));soll={n:10,mann:c.id,kampf:8};   // fällt er abseits des Getümmels, sieht man nur Rücken im Feld: dann lieber nichts
     dazu('seite',F,dx,dz,1,8,2.4,{bh:.9,rang:5,weg:[dx*.3,dz*.3],fov:34});
     dazu('hinten',F,dx,dz,9,3.5,3.4,{bh:.9,rang:4,fov:36});
     dazu('hoch',F,dx,dz,6,10,6,{bh:.8,rang:2,fov:34});}
@@ -117,7 +117,7 @@ function kinoPruefe(e,soll){
     for(const q of[0,-3,3]){const g=kinoFrei(x,y,z,B[0]+(B[2]-z)*q/20,by,B[2]-(B[0]-x)*q/20,soll.tor?6:3);if(g)return{nein:g};}}
   _kf.set(B[0]-P[0],by-py,B[2]-P[2]).normalize();_kr.set(-_kf.z,0,_kf.x).normalize();_ko.crossVectors(_kr,_kf);
   const tv=Math.tan(e.fov*PI/360)*.84,th=Math.tan(e.fov*PI/360)*camera.aspect;
-  let mitte=0,vorn=0,a=0,b=0,held=false;const nah=[];
+  let mitte=0,vorn=0,a=0,b=0,kampf=0,held=false;const nah=[];
   for(const u of U){if(gone(u)||u.side===1&&u.vers)continue;
     for(let s=0;s<PRO;s++){const id=u.occ[s];if(id<0||sSt[id]>S_TOT)continue;const tot=sSt[id]>S_FLIEH,x=sX[id],z=sZ[id],y=H(x,z)+(tot?.3:sRt[id]?1.8:1.1);
       if(!tot&&Math.hypot(x-P[0],z-P[2])<(sRt[id]?3.2:2.2)&&P[1]<4.5)return{nein:'mann an der Kamera'};
@@ -125,9 +125,10 @@ function kinoPruefe(e,soll){
       const rx=x-P[0],ry=y-py,rz=z-P[2],t=rx*_kf.x+ry*_kf.y+rz*_kf.z;if(t<.5||t>55)continue;
       const h=Math.abs(rx*_kr.x+rz*_kr.z)/(t*th),v=Math.abs(rx*_ko.x+ry*_ko.y+rz*_ko.z)/(t*tv);if(h>1||v>1)continue;
       if(t<(sRt[id]?6:4)){vorn++;continue;}
-      if(h<.65&&v<.75&&t<36){mitte++;if(soll.beide){if(u.i===soll.beide[0])a++;else if(u.i===soll.beide[1])b++;}if(id===soll.mann)held=true;if(nah.length<140)nah.push(x,z);}}}
+      if(h<.65&&v<.75&&t<36){mitte++;if(sSt[id]===S_KAMPF)kampf++;if(soll.beide){if(u.i===soll.beide[0])a++;else if(u.i===soll.beide[1])b++;}if(id===soll.mann)held=true;if(nah.length<140)nah.push(x,z);}}}
   if(vorn>(e.name.startsWith('hinter')?2:1))return{nein:'Rücken im Bild'};
   if(mitte<soll.n)return{nein:'leeres Feld'};
+  if(soll.kampf&&kampf<soll.kampf)return{nein:'kein Gefecht im Bild'};
   if(soll.beide&&(a<4||b<4))return{nein:'nur eine Seite im Bild'};
   if(soll.mann!=null&&sSt[soll.mann]<=S_FLIEH&&!held)return{nein:'Feldherr nicht im Bild'};
   let eng=0;for(let i=0;i<nah.length;i+=2)for(let j=0;j<nah.length;j+=2)if(i!==j&&(nah[i]-nah[j])**2+(nah[i+1]-nah[j+1])**2<.14){eng++;break;}
