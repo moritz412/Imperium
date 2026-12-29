@@ -95,6 +95,10 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
 - Besondere Orte: Flut, abziehendes Lager, Vorhof als Falle: Ideen aus der Recherche zu Südostasien, der Steppe und China.
 
 ## Zuletzt erledigt
+- **GEPLANT, eigenes Projekt nach der Grafikrunde (Moritz 29.12.): Three.js von r128 auf den aktuellen Stand.** Zuerst nur WebGL2, WebGPU erst danach (Safari ab iPadOS 26).
+  Nutzen: gepflegter Code, einheitliche Farb- und Lichtberechnung, Weg zu WebGPU; schöner wird das Bild davon allein nicht. Risiken laut Migrationsliste: Farbverwaltung (r152), Lichtstärken (r155),
+  klassische Skriptdatei entfällt (r161), Schatten (r182); im Quelltext 57 Nennungen von `ShaderMaterial`, 48 von `onBeforeCompile`. In eigenem Zweig, mit Bildvergleich vorher/nachher, Städte Roms und Limes getrennt.
+- **ENTSCHIEDEN (Moritz 29.12.): Unreal ist raus.** Kein offizieller Weg in den Browser gefunden, Streaming braucht dauerhaft einen Rechner, eine iPad-App im Kern Mac und Entwicklerkonto; es wäre ein Neubau. Nicht wieder vorschlagen.
 - **OFFEN, nach der Grafik (Moritz, Spieltest iPad 29.12. 18:33, v493, Frühe Neuzeit im Schnee):**
   1. Reiter lösen sich nicht aus dem Kampf und gehen nicht auf das neue Ziel. Ursache gefunden: `angriff()` (021) setzt im Gefecht weder `abzug` noch `sperre`, nur `befehl()` tut das; der Angriffsbefehl bleibt gespeichert, die Einheit klebt am alten Gegner.
   2. Reiter werden unterwegs abgefangen: `kampfTick` (015) wertet jeden Feind unter 6 m als Kontakt, auch wenn er nicht das Ziel ist.
