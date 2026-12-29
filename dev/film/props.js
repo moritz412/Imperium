@@ -38,7 +38,7 @@ const PROPS=(()=>{
       const q={a:[a[0]+zf()-.5,a[1],a[2]+zf()-.5],b:[b[0]+(zf()-.5)*4,b[1]+(zf()-.5)*2,b[2]],t0:-1.3+zf()*.32,d:2.05+zf()*.2,h:hoch*(.9+zf()*.2),
         m:new THREE.Mesh(schaft,holz),s:new THREE.Mesh(schweif,glow),f:schein(0xff7a18,1.5,.95),k:schein(0xffe9a8,.55,1)};scene.add(q.m,q.s);A.push(q);}
     const p=(q,u)=>new THREE.Vector3(q.a[0]+(q.b[0]-q.a[0])*u,q.a[1]+(q.b[1]-q.a[1])*u+4*q.h*u*(1-u),q.a[2]+(q.b[2]-q.a[2])*u);
-    if(mauer)for(let x=-30;x<=30;x+=10){const z=mauer(x)-.7;schein(0xff6a14,11+zf()*5,.34,x+(zf()-.5)*4,krone(x)-3.2,z);schein(0xffa040,3,.6,x+(zf()-.5)*5,krone(x)-.3,z+.2);}
+    if(mauer)for(let x=-30;x<=30;x+=10){const z=mauer(x)-.7;schein(0xff6a14,15+zf()*6,.6,x+(zf()-.5)*4,krone(x)-3.2,z);schein(0xffa040,4,.85,x+(zf()-.5)*5,krone(x)-.3,z+.2);}
     L.push({bild(t){for(const q of A){const u=(t-q.t0)/q.d,an=u>0&&u<1;q.m.visible=q.s.visible=q.f.visible=q.k.visible=an;if(!an)continue;
         const a=p(q,u),v=p(q,Math.min(1,u+.01)).sub(p(q,Math.max(0,u-.01))).normalize(),dd=camera.position.distanceTo(a),gr=Math.max(1,dd/42);
         q.m.position.copy(a).addScaledVector(v,-.75*gr);q.m.lookAt(a);q.m.scale.set(gr,gr,1.5*gr);

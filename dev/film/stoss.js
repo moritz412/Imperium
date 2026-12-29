@@ -22,7 +22,7 @@ const STOSS=(()=>{
     if(a.st==='tot')return;a.st='tot';a.vy=weit>.55?1.2+weit*1.6*Z():0;a.y=0;a.t0=T;sSt[a.id]=S_STIRBT;a.vn=von*weit*3.2;a.vl=rnd(-.8,.8);a.neig=0;
     const vorn=von*a.blick<0;clip(a,vorn?(weit>.6?wahl(C.sterben_wurf,C.sterben_hinten,C.sterben_dreh):wahl(C.sterben_hinten,C.sterben_knie,C.sterben_dreh)):C.sterben_vorn,rnd(.9,1.15),true);
     staubStoss(a.l,a.n,.5,a.f);}
-  function staubStoss(l,n,k,f){const[x,z]=welt(l,n,f),y=H(x,z);for(let j=0;j<3;j++)tlWolke(x+rnd(-.5,.5),y+rnd(.1,.5),z+rnd(-.5,.5),rnd(-1,1),rnd(.5,1.7),rnd(-1,1),rnd(1.6,3.2),rnd(.7,1.5)*k*cfg.staub,rnd(.22,.4),0);
+  function staubStoss(l,n,k,f){const[x,z]=welt(l,n,f),y=H(x,z);for(let j=0;j<5;j++)tlWolke(x+rnd(-.6,.6),y+rnd(.05,.45),z+rnd(-.6,.6),rnd(-1.4,1.4),rnd(.4,1.9),rnd(-1.4,1.4),rnd(1.8,3.4),rnd(1,2.1)*k*cfg.staub,rnd(.36,.6),0);
     erde(x,y+.05,z,2,.4*k,0,0);}
   const flug=(a,h)=>{if(a.vy||a.y>0){a.vy-=9.81*h;a.y+=a.vy*h;if(a.y<=0){a.y=0;a.vy=0;}}};
   /* ---- Stille: Gefallene liegen (Sturz laeuft im Vorlauf ab), ein Pferd steht bei seinem Reiter ---- */
@@ -35,7 +35,7 @@ const STOSS=(()=>{
       const halt=-s*(a.halt),d=(halt-a.n)*s,v=a.v;
       if(d<=v*h){a.n=halt;a.vn=0;a.t0=T;
         if(a.r===1&&Z()<.16){a.st='wanken';a.vn=-s*rnd(1.2,2.2);clip(a,C.stolpern,rnd(.9,1.2),true);return;}
-        if(a.r===0){const q=Z();if(q<.33){stirb(a,-s,rnd(.45,1.15));return;}if(q<.66){a.st='wanken';a.vn=-s*rnd(2.8,4.4);clip(a,wahl(C.stolpern,C.treffer),rnd(.9,1.2),true);}else if(q<.85){a.st='kampf';clip(a,C.schild_stoss,rnd(1,1.25),true);}else{a.st='kampf';clip(a,cfg.hieb(),rnd(1,1.2),true);}
+        if(a.r===0){const q=a.rolle!=null?a.rolle:Z();if(q<.33){stirb(a,-s,a.rolle!=null?1.15:rnd(.45,1.15));return;}if(q<.66){a.st='wanken';a.vn=-s*rnd(2.8,4.4);clip(a,wahl(C.stolpern,C.treffer),rnd(.9,1.2),true);}else if(q<.85){a.st='kampf';clip(a,C.schild_stoss,rnd(1,1.25),true);}else{a.st='kampf';clip(a,cfg.hieb(),rnd(1,1.2),true);}
           staubStoss(a.l,a.n,1);cfg.treffer=cfg.treffer==null?T:cfg.treffer;}
         else{a.st='draengen';clip(a,C.draengen,rnd(.9,1.2),true);}}
       else{a.vn=s*v;a.n+=a.vn*h;gang(a,a.lauf,v);a.neig=.12;}
