@@ -12,6 +12,7 @@ const MESS=an=>{const Z=SCHLACHT._szene,{scene,camera,renderer,KIT,LODV,VEG,GRAS
   const sum={};const plus=(k,n,t,na,ta)=>{const s=sum[k]||(sum[k]={stueck:0,aus:0,dreiecke:0,dreieckeAus:0,aufrufe:0});s.stueck+=n;s.aus+=na;s.dreiecke+=t;s.dreieckeAus+=ta;s.aufrufe++;};
   scene.traverseVisible(o=>{if(!(o.isMesh||o.isLineSegments||o.isPoints)||art.get(o)===null)return;const g=o.geometry,m=[].concat(o.material)[0];if(!m||m.visible===false||m.colorWrite===false||!g.attributes.position||o.isPoints||o.isLineSegments)return;
     if(!o.layers.test(camera.layers))return;
+    if(an&&Z.BFELD.fest&&Z.BFELD.fest.get(o))return;   // Original eines Streuteils: zeichnet nur noch in die Schatten
     const nTri=Math.min(g.drawRange.count===Infinity?1e12:g.drawRange.count,g.index?g.index.count:g.attributes.position.count)/3;let k=art.get(o)||(o.isInstancedMesh?'sonst_instanzen':'feste_netze');
     if(k==='gras'){const u=GRAS.find(q=>q.m===o).uni,P=u.uP.value,c=u.uCen.value,A=g.attributes.aSeed.array,n=g.instanceCount;let aus=0;const md=(a,b)=>((a%b)+b)%b;
       for(let i=0;i<n;i++){const x=c.x+md(A[i*4]*P-c.x+P*.5,P)-P*.5,z=c.y+md(A[i*4+1]*P-c.y+P*.5,P)-P*.5;S.center.set(x,H(x,z)+.4,z);S.radius=1;if(!F.intersectsSphere(S))aus++;}plus(k,n,n*nTri,aus,aus*nTri);return;}

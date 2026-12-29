@@ -37,7 +37,7 @@ function baueInstanzen(){
   for(const k of KIT){k.n.fill(0);k.ns=0;k.nah=0;if(k.tint){for(const m of k.im)m.instanceColor.array.fill(1);k.tint=false;k.tintD=true;}}
   const schat=renderer.shadowMap.enabled?STUFE.figS:0,L0=STUFE.f0*STUFE.f0,L1=STUFE.f1*STUFE.f1;   // Feldherr-Tönung zurücksetzen
   let nb=0;const BM=blobMesh.instanceMatrix.array,bm=STUFE.blob;
-  const blk=BFELD.an;if(blk)blickSetzen();const spiel=WA?4.5:0;   // spiel: Leiter und Wehrgang rücken die gezeichnete Figur
+  const blk=BFELD.an;if(blk)blickSetzen();festeSicht();const spiel=WA?4.5:0;   // spiel: Leiter und Wehrgang rücken die gezeichnete Figur
   for(let i=0;i<NA;i++){
     if(sSt[i]===S_WEG)continue;
     {const ue=U[sUnit[i]];if(ue.vers&&ue.side===1)continue;}   // versteckter Feind: nicht zeichnen

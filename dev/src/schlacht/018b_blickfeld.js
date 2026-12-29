@@ -31,3 +31,35 @@ function blickWeite(K){
   if(K.weite)return K.weite;const A=K.im[0].geometry.attributes.position.array;let m=0;for(let v=0;v<A.length;v+=3){const d=A[v]*A[v]+A[v+1]*A[v+1]+A[v+2]*A[v+2];if(d>m)m=d;}
   return K.weite=Math.min(9,Math.sqrt(m))*1.2+1.6;
 }
+/* ---- Feste Streuteile (Kraut, Steine, Garben, Hofteile): je ein Zweitnetz mit den Exemplaren im Bild. Das Original behält alle Daten und wirft weiter die Schatten
+   (Schattenkarte, Sonnenkarte), nur im Bild der Hauptkamera zeichnet es nichts. Neu gefüllt nur, wenn sich Kamera oder Bestand ändern. ---- */
+const FEST=new Map();BFELD.fest=FEST;
+function festeQuellen(){const L=[];if(VEG.stein)L.push(VEG.stein.m);if(GARB)L.push(GARB);for(const k of KRAM)L.push(k.m);for(const k in UMW)if(k!=='balliste')L.push(UMW[k].m);return L;}   // Balliste: ändert sich erst nach diesem Schritt
+function festeNeu(m){
+  if(Object.values(m.geometry.attributes).some(a=>a.isInstancedBufferAttribute))return null;   // eigene Werte je Exemplar: nicht umsortieren
+  const w=new THREE.InstancedMesh(m.geometry,m.material,m.instanceMatrix.count);w.frustumCulled=false;w.castShadow=false;w.receiveShadow=m.receiveShadow;w.userData.sonne=0;w.visible=false;w.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  if(m.instanceColor){w.setColorAt(0,_blF0);w.instanceColor.setUsage(THREE.DynamicDrawUsage);}scene.add(w);
+  const f={w,k:'',kv:-1,kc:0,B:new Float32Array(m.instanceMatrix.count*4),ist:false,n:-1};
+  const vor=m.onBeforeRender,nach=m.onAfterRender;
+  m.onBeforeRender=function(r,s,c,...a){vor.call(this,r,s,c,...a);if(BFELD.an&&c===camera){f.n=m.count;m.count=0;}};
+  m.onAfterRender=function(r,s,c,...a){if(f.n>=0){m.count=f.n;f.n=-1;}nach.call(this,r,s,c,...a);};
+  return f;
+}
+const _blF0=new THREE.Color(1,1,1),
+  _blS2=new THREE.Sphere(),_blM2=new THREE.Matrix4();
+function festeSicht(){
+  const P=BFELD.P;let kam='';for(let k=0;k<24;k++)kam+=Math.round(P[k]*1e4)+',';
+  for(const m of festeQuellen()){
+    let f=FEST.get(m);if(f===undefined){f=festeNeu(m);FEST.set(m,f);}if(!f)continue;
+    if(!BFELD.an){f.w.visible=false;f.k='';continue;}
+    f.w.geometry=m.geometry;f.w.material=m.material;f.w.receiveShadow=m.receiveShadow;
+    const ver=m.instanceMatrix.version,fv=m.instanceColor?m.instanceColor.version:0,k=kam+m.count+'|'+ver+'|'+fv+'|'+m.visible;if(k===f.k)continue;f.k=k;
+    const A=m.instanceMatrix.array,B=f.B,n=m.count;
+    if(ver!==f.kv||n>f.kc){f.kv=ver;f.kc=n;const g=m.geometry;if(!g.boundingSphere)g.computeBoundingSphere();   // Umkreise je Exemplar nur bei neuem Bestand
+      for(let i=0;i<n;i++){_blM2.fromArray(A,i*16).premultiply(m.matrixWorld);_blS2.copy(g.boundingSphere).applyMatrix4(_blM2);B[i*4]=_blS2.center.x;B[i*4+1]=_blS2.center.y;B[i*4+2]=_blS2.center.z;B[i*4+3]=_blS2.radius+1;}}   // +1 m: Wind
+    const D=f.w.instanceMatrix.array,C=m.instanceColor&&m.instanceColor.array,DC=C&&f.w.instanceColor.array;let z=0;
+    for(let i=0;i<n;i++){if(!imBild(B[i*4],B[i*4+1],B[i*4+2],B[i*4+3]))continue;const o=i*16,q=z*16;for(let j=0;j<16;j++)D[q+j]=A[o+j];if(C){DC[z*3]=C[i*3];DC[z*3+1]=C[i*3+1];DC[z*3+2]=C[i*3+2];}z++;}
+    f.w.count=z;f.w.visible=m.visible&&z>0;
+    const I=f.w.instanceMatrix;I.updateRange.offset=0;I.updateRange.count=Math.max(1,z)*16;I.needsUpdate=true;if(C)f.w.instanceColor.needsUpdate=true;
+  }
+}
