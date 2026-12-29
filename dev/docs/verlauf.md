@@ -849,3 +849,9 @@ Tests: kz_t 6/6, smoke, welt_t 7/7, wesen_t 21/21, leiste_t 13/13, tisch_t 12/12
 - Völker bei gleichen Kosten (64 Schlachten je Volk): Antike Rom 48, Makedonien 55, Griechen 59, Kelten 45, Germanen 42; Mittelalter England 63, Byzanz 45, Araber 42, Mongolen 55, China 45; Frühe Neuzeit Spanien 39, Osmanen 63, Polen 41, Japan 47, Azteken 61; Napoleon Frankreich 55, England 56, Russland 45, Osmanen 38, China 56. Streuung etwa ±6 Punkte. Korrekturen nur Schlachtwerte (`ABGLEICH` in 004_kern, höchstens ±15 %).
 - Tests: form, front, gefuege, umstellt, smoke 4/4, sturm, burg, feuerpfeil, sicht 18/18, faehigkeit, besondere 20/20, fuehrung, ui2 20/20, integ 24/24. Echtes iPad nicht getestet.
 - Offen: Ein einzelner Plänkler gegen Hopliten bleibt schwach; Karree, Pfähle der Langbogner und Pike-und-Schuss-Verbund nur Vorschläge.
+
+## v484 (29.12.) Dein Rom aus der Kampagne, neue Einwohner
+- „Besuchen“ auf der Stadtseite (Rom, Antike): `stadtPlan(pi)` in `dev/src/spiel/104_stadt_besuch.js` liest den Spielstand, zeigt Viertel, Wahrzeichen, Festung oder offene Stadt, Hunger, Fest, Unruhe, Bau, Jahreszeit und Wetter. Antippen eines Hauptbaus öffnet seine Karte. Zurück auf dieselbe Seite, Spielstand unverändert. Hinter dem Baumenü steht das Viertel (`img/vr_rom_*`, per Skript neu rechenbar).
+- Einwohner: feine Köpfe (14 Personen), Strähnenhaar, Toga, Tunika, Palla, Webstruktur, hellere Haut im Schatten; feine Stufe nur nah. Lizenzen in `dev/docs/lizenzen_texturen_menschen.md`.
+- Tests auf dem Endstand: stadtbesuch 34/34, besuch 35/35, form 24/24, kampagnen, viertel, staende, leiste 13/13, smoke 4/4, sturm, burg, feuerpfeil 15/15, figurheil (statisch, wechsel), ui2 20/20, integ 24/24. Echtes iPad und Ladezeit dort nicht getestet.
+- Offen: Haare aus nächster Nähe zackig, Häuser und Licht folgen, Viertelbilder danach neu rechnen.
