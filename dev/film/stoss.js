@@ -105,15 +105,15 @@ const STOSS=(()=>{
   const RP=.76;
   function wende(a,b,h,k){const f=cfg,dl=b.l-a.l,dn=b.n-a.n,w=Math.atan2(f.L[0]*dl+f.N[0]*dn,f.L[1]*dl+f.N[1]*dn),z=Math.atan2(f.N[0]*a.blick,f.N[1]*a.blick);let d=w-z-a.dreh;d=Math.atan2(Math.sin(d),Math.cos(d));a.dreh+=Math.max(-1,Math.min(1,d))*Math.min(1,h*(k||5));}
   function faellt(a,von,wucht,art){   // von: Richtung (+1/-1 entlang n), wucht m/s; art 4 hinten, 2 Seite, 0 Knie, 3 ueber den Schild
-    if(a.st==='tot')return;const v=von*wucht;stirb(a,von,.2);if(art==null&&Z()<.45){a.ci=-1;clip(a,wahl(C.sterben_dreh,C.sterben_seite,C.sterben_bauch,C.sterben_langsam,C.sterben_hinten),rnd(.95,1.2),true);}else weichFallen(a.id,art==null?(wucht>1.2?(Z()<.7?4:2):Z()*4|0):art);a.vn=v;a.vl=rnd(-.5,.5);
+    if(a.st==='tot')return;const v=von*wucht;stirb(a,von,.2);if(art==null&&Z()<.45){a.ci=-1;clip(a,wahl(C.sterben_dreh,C.sterben_vorn,C.sterben_knie,C.sterben_langsam,C.sterben_hinten),rnd(.95,1.2),true);}else weichFallen(a.id,art==null?(wucht>1.2?(Z()<.7?4:2):Z()*4|0):art);a.vn=v;a.vl=rnd(-.5,.5);
     const[x,z]=welt(a.l,a.n);if(typeof spritzer==='function'&&!cfg.sauber)spritzer(x,z,cfg.N[0]*von,cfg.N[1]*von,2);}
   /* Pferd trifft Mann: Stoss zweier Massen (Pferd mit Reiter 600 kg, Mann mit Waffen 85 kg, Stosszahl .25). q = seitlicher Versatz: mittig getroffen fliegt er nach vorn, am Rand zur Seite */
   const MP=600,MM=85,EZ=.25;
   function gerammt(a,b){
     const q=a.l-b.l,sn=Math.max(-.92,Math.min(.92,q/.8)),cs=Math.sqrt(1-sn*sn),v=Math.max(0,b.vn-a.vn)*cs,va=(1+EZ)*MP/(MP+MM)*v*rnd(.82,1);
-    if(a.st==='tot')return;stirb(a,1,.2);a.ci=-1;clip(a,va>3?C.sterben_wurf:wahl(C.sterben_dreh,C.sterben_seite,C.sterben_hinten),rnd(1,1.25),true);
+    if(a.st==='tot')return;stirb(a,1,.2);a.ci=-1;clip(a,va>3?C.sterben_wurf:wahl(C.sterben_dreh,C.sterben_vorn,C.sterben_hinten),rnd(1,1.25),true);
     a.vn=va*cs+b.vn*.05;a.vl=va*sn+rnd(-.5,.5);a.vy=.20*va+rnd(.2,1.3);a.y=.02;a.flug=true;b.vn-=MM/MP*va*cs*1.5;b.gebremst=T;b.neig=.12;
-    const[x,z]=welt(a.l,a.n);if(typeof spritzer==='function')spritzer(x,z,cfg.N[0],cfg.N[1],3);staubStoss(a.l,a.n,.8);if(Z()<.35&&b.st==='durch'){pferd(b,P_TREFF2==null?P_STEIG:P_TREFF2,1,true);b.zuck=T+.5;}
+    const[x,z]=welt(a.l,a.n);if(typeof spritzer==='function')spritzer(x,z,cfg.N[0],cfg.N[1],3);staubStoss(a.l,a.n,.8);if(Z()<.35&&b.st==='durch'){pferd(b,P_TREFF2,1,true);b.zuck=T+.5;}
   }
   /* Fallende und Fliegende: Wurfbahn, dann Rutschen mit Reibung (.7 g); wer im Weg steht, wird mitgerissen und nimmt die Haelfte des Schwungs */
   function wurfbahn(a,h){
