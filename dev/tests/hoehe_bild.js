@@ -1,0 +1,8 @@
+// node -r ./cloud.js hoehe_bild.js <marke> <klima> [zusatz] – Gelände aus Spielhöhe: Startblick, mittlere Höhe, weit, flacher Blick zum Horizont
+const {chromium}=require('playwright');const PORT=process.env.PORT||8772,M=process.argv[2]||'neu',KL=process.argv[3]||'gemaessigt',ZU=process.argv[4]||'&saat=5&gel=plain';
+let SCH;(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1194,height:834}});let f=0;p.setDefaultTimeout(900000);p.on('pageerror',e=>{f++;console.log('FEHLER',e.message);});p.on('console',m=>{if(m.type()==='error'&&/shader|THREE/i.test(m.text())){f++;console.log('KONSOLE',m.text().slice(0,500));}});await p.route(/fonts\.g/,r=>r.abort());
+await p.goto(`http://localhost:${PORT}/dev/proto/schlacht_spiel.html?g=hoch&klima=${KL}${ZU}`);await p.waitForFunction(()=>window.SCHLACHT&&SCHLACHT.phase==='aufstellung',null,{timeout:600000});await p.waitForTimeout(3000);
+await p.addStyleTag({content:'body *:not(canvas){visibility:hidden!important}canvas{visibility:visible!important}.kv{display:none!important}'});
+await p.screenshot({path:`/tmp/bild_hoehe_${M}_0start.png`,timeout:300000});await p.evaluate(()=>SCHLACHT.bildFest&&SCHLACHT.bildFest());
+for(const[n,k]of[['1spiel',[.25,.62,70,0,-40]],['2weit',[.25,.8,170,0,0]],['3flach',[.25,.24,60,0,-60]],['4quer',[1.6,.5,95,20,-30]]]){for(let i=0;i<4;i++){await p.evaluate(k=>SCHLACHT.kamera(...k),k);await p.waitForTimeout(700);}await p.screenshot({path:`/tmp/bild_hoehe_${M}_${n}.png`,timeout:300000});if(SCH=await p.evaluate(()=>SCHLACHT._info&&SCHLACHT._info()))console.log('ZAHL',n,JSON.stringify(SCH));}
+console.log(f?'FAIL':'PASS','keine Seiten-/Shaderfehler',f);await b.close();})().catch(e=>{console.log('ABBRUCH',(e.stack||e.message).slice(0,500));process.exit(1);});
