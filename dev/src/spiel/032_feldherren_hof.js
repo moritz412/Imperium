@@ -389,6 +389,7 @@ const RUL_TRAITS={
 // v488 (29.12.): Kinomomente in der Schlacht: kurze Zeitlupe bei Zusammenstoss, Flanke, Tor und Entscheidung, abschaltbar
 // v489 (29.12.): Neues Licht und neue Farben in Schlacht und Stadt: warme Sonne, kuehle Schatten, Tiefe, Wiese und Aecker mit Struktur
 // v490 (29.12.): Neue Gesichter aus Fotovorlagen fuer alle Voelker, Mimik im Kampf, Bewegung nach Aufnahmen echter Menschen, lebendigere Pferde, nur Sichtbares wird gezeichnet
+// v491 (29.12.): Nachbesserung Koepfe und Licht: Haar ohne Zebrastreifen, keine Streifen mehr auf Trittspuren (genauere Tiefe im Zwischenbild), Umgebungsverschattung ruhiger
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
