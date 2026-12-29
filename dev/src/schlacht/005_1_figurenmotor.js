@@ -25,7 +25,6 @@ const COM0=THREE.ShaderChunk._com0||(THREE.ShaderChunk._com0=THREE.ShaderChunk.c
 const hemi=new THREE.HemisphereLight(0xa9c4f2,0x6a5f3a,.8);scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xffe7c4,2.2);scene.add(sun);scene.add(sun.target);
 sun.shadow.camera.near=10;sun.shadow.camera.far=700;sun.shadow.bias=-.0006;sun.shadow.normalBias=.35;
-if(BILD_NEU){sun.shadow.bias=-.0006;sun.shadow.normalBias=.22;}   // Schatten beginnt an den Füßen
 
 const UPAL={value:[]};   // Farbpalette der Völker (aus KFARB, beim Start gefüllt)
 /* ---- Figuren v2 (Dez. 2026): eigene Figuren aus dev/pc/figur2 (3 Stufen, Farb-/Normal-/Materialtextur, gemeinsame Bewegungen je Kampfart) ---- */
