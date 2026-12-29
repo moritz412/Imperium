@@ -9,7 +9,7 @@ async function seite(b,name,w){
   const h=Math.round(w*804/1920),p=await b.newPage({viewport:{width:640,height:268}});p.setDefaultTimeout(0);
   p.on('pageerror',e=>console.log('FEHLER Seite',e.message.slice(0,400)));p.on('console',m=>{if(m.type()==='error'||m.type()==='warning'){const t=m.text();if(!/GPU stall|fonts/.test(t))console.log('Konsole',t.slice(0,300));}});
   await p.route(/fonts\.g/,r=>r.abort());
-  const t=Date.now();await p.goto(`http://localhost:${PORT}/dev/film/szene.html?sz=${name}&w=${w}&h=${h}`);
+  const t=Date.now();await p.goto(`http://localhost:${PORT}/dev/film/szene.html?sz=${name}&w=${w}&h=${h}${process.env.ALT?'&alt=1':''}`);
   await p.waitForFunction(()=>window.FERTIG||window.FEHLER,null,{polling:500,timeout:900000});
   const f=await p.evaluate(()=>window.FEHLER);if(f)throw new Error(f);
   console.log(name,'geladen mit Vorlauf in',sek(t),JSON.stringify(await p.evaluate(()=>FILM.info())));return p;

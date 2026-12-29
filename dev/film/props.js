@@ -60,5 +60,16 @@ const PROPS=(()=>{
   /* Salve: Muendungsfeuer an den Punkten P, kurz und leicht versetzt ab Zeit t0 */
   function salve(P,t0){for(const p of P){const s0=t0+zf()*.22,g=[schein(0xff8a20,.8,.9,...p),schein(0xffe8b0,.3,1,...p)];for(const q of g)q.visible=false;
     L.push({bild(t){const an=t>=s0&&t<s0+.1;for(const q of g)q.visible=an;}});}}
-  return{salve,blitz,pfeile,torlicht,splitter,fahne,bild(t){for(const q of L)q.bild(t);},get n(){return L.length;}};
+  /* Erdbrocken und Grasbueschel, die an Hufen und Fuessen hochfliegen (ein Vorrat fuer alle, Flugbahn aus der Zeit) */
+  let BR=null;
+  function brocken(x,z,vx,vz,n,t0){
+    if(!BR){const M=new THREE.InstancedMesh(new THREE.TetrahedronGeometry(1),new THREE.MeshLambertMaterial({color:0xffffff}),900),o=new THREE.Object3D(),S=[],c=new THREE.Color();
+      o.scale.set(0,0,0);o.updateMatrix();for(let i=0;i<900;i++){M.setMatrixAt(i,o.matrix);M.setColorAt(i,c);}M.frustumCulled=false;M.castShadow=true;scene.add(M);BR={M,o,S,h:0,c};
+      L.push({bild(t){for(let i=0;i<900;i++){const q=S[i];if(!q)continue;const u=Math.max(0,t-q.t0),boden=H(q.x+q.vx*u,q.z+q.vz*u)+q.gr*.5;let y=q.y+q.vy*u-4.9*u*u,w=u;const lande=(q.vy+Math.sqrt(q.vy*q.vy+19.6*Math.max(0,q.y-boden)))/9.8;if(u>lande){w=lande;y=boden;}
+        o.position.set(q.x+q.vx*w,y,q.z+q.vz*w);o.rotation.set(q.a+q.w*w,q.a*2+q.w*w*.7,q.a*3);o.scale.set(q.gr*q.sx,t<q.t0?0:q.gr*q.sy,t<q.t0?0:q.gr);o.updateMatrix();M.setMatrixAt(i,o.matrix);}M.instanceMatrix.needsUpdate=true;}});}
+    for(let i=0;i<n;i++){const gras=zf()<.45,k=BR.h++%900;BR.S[k]={x:x+(zf()-.5)*.6,z:z+(zf()-.5)*.6,y:H(x,z)+.08,vx:vx*(.3+zf()*.5)+(zf()-.5)*2.4,vz:vz*(.3+zf()*.5)+(zf()-.5)*2.4,vy:1.4+zf()*3.2,t0,a:zf()*6,w:(zf()-.5)*16,gr:.025+zf()*zf()*.08,sx:gras?.35:1,sy:gras?2.6:.8};
+      BR.c.setHSL(gras?.22+zf()*.05:.07+zf()*.02,gras?.38:.34,gras?.16+zf()*.1:.09+zf()*.11);BR.M.setColorAt(k,BR.c);}
+    BR.M.instanceColor.needsUpdate=true;
+  }
+  return{brocken,salve,blitz,pfeile,torlicht,splitter,fahne,bild(t){for(const q of L)q.bild(t);},get n(){return L.length;}};
 })();

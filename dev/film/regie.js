@@ -1,6 +1,7 @@
 /* Film-Regie (läuft im Schlachtkern). Fester Zeitschritt, feste Saat: jede Einstellung ist einzeln wiederholbar. */
 window.FILM=(()=>{
-  let SZ,BW,BH,zeit=0,uhr=0,bildNr=0,saat=1,propsZeit=0;
+  const ALT=/[?&]alt=1/.test(location.search);   // alt=1: ohne die Massnahmen gegen Flimmern (nur zum Messen)
+  let fuell=null,SZ,BW,BH,zeit=0,uhr=0,bildNr=0,saat=1,propsZeit=0;
   const PINS=[],echt=Math.random;
   const zufall=()=>{saat=(saat*16807)%2147483647;return saat/2147483647;};
   const mitSaat=f=>{Math.random=zufall;try{return f();}finally{Math.random=echt;}};
@@ -60,6 +61,7 @@ window.FILM=(()=>{
     const px=BH/(2*Math.tan(c.fov*PI/360));
     camera.setViewOffset(BW,BH,-ax*px/f+(HA_(s+1,2)-.5),ay*px/f+(HA_(s+1,3)-.5),BW,BH);
     camera.updateProjectionMatrix();camera.updateMatrixWorld();
+    if(fuell){const v=c.P.clone().sub(c.L);v.y=0;v.normalize();fuell.position.copy(c.L).addScaledVector(v,60);fuell.position.y+=26;fuell.target.position.copy(c.L);fuell.target.updateMatrixWorld();fuell.updateMatrixWorld();}   // Aufhellung aus Kamerarichtung
     himmel.position.copy(camera.position);
     /* Schattenkarte der Sonne: Mitte und Ausdehnung je Kamera, je Probe leicht versetzt = weiche Schatten */
     const d=c.P.distanceTo(c.L),q=c.schatten||[c.L.x+(c.P.x-c.L.x)*.25,c.L.z+(c.P.z-c.L.z)*.25,Math.min(120,Math.max(22,d*.9))],ext=q[2],sc=sun.shadow.camera;
@@ -89,17 +91,27 @@ window.FILM=(()=>{
       if(malen)bildschirm(()=>OPTIK.start(BW,BH));
       for(let s=0;s<n;s++){
         const d=s?offen/(n-1||1):0;zeit=T+offen*(s/Math.max(1,n-1));propsZeit+=d*tempo;vor(d*tempo);
-        const c=kamera(K,zeit);anwenden(c,s,n);szeneBereit(zeit);
+        const c=kamera(K,zeit);if(!ALT&&c.korn==null)c.o=Object.assign({korn:.25},c.o);anwenden(c,s,n);szeneBereit(zeit);
         if(malen)bildschirm(()=>{if(s===0&&SPIEGEL.an){SPIEGEL.zeichne();SPIEGEL.zeichne();}
-          OPTIK.probe(n,Object.assign({zeit:zeit},SZ.o,c.o),s+n*bildNr);});
+          OPTIK.probe(n,Object.assign({zeit:zeit},SZ.o,c.o),ALT?s+n*bildNr:s);});   // Nebel-Streuung je Bild gleich: sonst rauscht und flimmert der Dunst
       }
       let url=null;
-      if(malen){bildschirm(()=>OPTIK.ende(Object.assign({zeit:T+bildNr*.04},SZ.o,K.o||{},typeof K==='function'?kamera(K,zeit).o:{})));url=renderer.domElement;}
+      if(malen){bildschirm(()=>OPTIK.ende(Object.assign({zeit:T+bildNr*.04},ALT?{}:{korn:.25},SZ.o,K.o||{},typeof K==='function'?kamera(K,zeit).o:{})));url=renderer.domElement;}
       bildNr++;zeit=T+dt;const rest=dt-offen;propsZeit+=rest*tempo;vor(rest*tempo);
       return url;
     });
   }
 
+  /* Spiesse und Piken: Schaefte etwas dicker (unter einem Bildpunkt flimmern sie), bei den Film-Pikenieren das Ende hinter der Hand kuerzer (ragte in den Hintermann) */
+  function schaefte(){const fertig=new Set();KIT.forEach((K,ki)=>{const pike=ki===KITIX.M2_pike||ki===KITIX.M2_gewalthaufe;
+    for(const m of[...K.im,K.sch]){if(!m)continue;const g=m.geometry,P=g.attributes.position,B=g.attributes.aBone,G=g.attributes.aWeight;if(!B||fertig.has(P))continue;fertig.add(P);
+      const L=[];for(let i=0;i<P.count;i++)if(B.getX(i)===22&&G.array[i*4]>250)L.push(new THREE.Vector3().fromBufferAttribute(P,i));else L.push(null);
+      const W=L.filter(Boolean);if(W.length<6)continue;const weit=q=>W.reduce((a,p)=>p.distanceToSquared(q)>a.distanceToSquared(q)?p:a,W[0]);
+      let a=weit(W[0]),b=weit(a);if(b.y<a.y){const t=a;a=b;b=t;}const d=b.clone().sub(a),len=d.length();if(len<1.7)continue;
+      const hand=pike?.30:0,v=new THREE.Vector3(),q=new THREE.Vector3();
+      L.forEach((p,i)=>{if(!p)return;let t=v.copy(p).sub(a).dot(d)/(len*len);q.copy(a).addScaledVector(d,t);const quer=v.copy(p).sub(q);if(quer.length()>.13||pike&&Math.abs(t-hand)<.05)return;
+        if(pike&&t<hand)t=hand-(hand-t)*.5;quer.multiplyScalar(1.55);P.setXYZ(i,a.x+d.x*t+quer.x,a.y+d.y*t+quer.y,a.z+d.z*t+quer.z);});
+      P.needsUpdate=true;}});}
   async function laden(sz,w,h){
     SZ=sz;BW=w;BH=h;
     const G={id:'film',n:'Film',seiten:['A','B'],text:'',einheiten:SZ.heer.map(e=>Object.assign({},e))};
@@ -115,6 +127,8 @@ window.FILM=(()=>{
       document.body.appendChild(renderer.domElement);renderer.domElement.style.cssText='position:fixed;left:0;top:0;width:'+BW+'px;height:'+BH+'px;display:block';
       if(SONNE.faellig)SONNE.backe(true);
       pMax=PN;WOLKEN.leer(PN);KLEIN.leer(SN);
+      if(!ALT)schaefte();
+      if(SZ.fuell){fuell=new THREE.DirectionalLight(SZ.fuell[0],SZ.fuell[1]);scene.add(fuell,fuell.target);}
       phase='schlacht';pausiert=false;KIS[0]=KIS[1]=false;tickAcc=0;kiAcc=0;
       if(WA){WA.ram=false;WA.tow=false;WA.towQ=WA.towU=null;WA.lad=!!SZ.leitern;WA.ramAsche=0;if(WA.neu)WA.neu(null);}
       if(SZ.stoss)STOSS.los(API(),SZ.stoss(API()));else SZ.los(API());
@@ -128,7 +142,7 @@ window.FILM=(()=>{
   /* Prüfsumme über Lage, Blick und Zustand aller Figuren: gleiche Zahl auf zwei Rechnern = wiederholbar */
   const summe=()=>{let h=0;for(const u of U)for(const id of leute(u.i))h=(Math.imul(h,31)+Math.round(sX[id]*100)*7+Math.round(sZ[id]*100)*3+Math.round(sR[id]*100)+sSt[id]+Math.round(sVar[id]))|0;return{h,uhr:Math.round(uhr*100)/100,spielzeit:Math.round(spielzeit*1000)/1000,saat};};
   return{laden,bild,summe,ev:code=>eval(code),   // nur Messung: Blick in den Kern
-    info:()=>({vorlauf:window.VORLAUF,einheiten:U.length,figuren:U.reduce((s,u)=>s+leute(u.i).length,0),...OPTIK.info,fern:U.filter(u=>u.fern).slice(0,4).map(u=>[u.i,u.fern.typ,!!u.fp,u.fZ,!!u.wZ,u.state,u.mun]),front:WA?[-90,-60,-30,0,30,60,90].map(x=>{for(let z=-150;z<120;z++)if(wandD(z,x)>=0)return[x,z];return[x,null];}):null,sonne:SD.toArray().map(v=>+v.toFixed(2)),
+    info:()=>({pakete:U.filter((u,i)=>i%4===0).map(u=>u.def.pakId),vorlauf:window.VORLAUF,einheiten:U.length,figuren:U.reduce((s,u)=>s+leute(u.i).length,0),...OPTIK.info,fern:U.filter(u=>u.fern).slice(0,4).map(u=>[u.i,u.fern.typ,!!u.fp,u.fZ,!!u.wZ,u.state,u.mun]),front:WA?[-90,-60,-30,0,30,60,90].map(x=>{for(let z=-150;z<120;z++)if(wandD(z,x)>=0)return[x,z];return[x,null];}):null,sonne:SD.toArray().map(v=>+v.toFixed(2)),
       spitzen:[0,1].map(sd=>U.filter(u=>u.side===sd).slice(0,6).map(u=>[u.i,Math.round(u.cx),Math.round(u.cz),u.state]))}),
     png:()=>renderer.domElement.toDataURL('image/png'),jpg:()=>renderer.domElement.toDataURL('image/jpeg',.94),
     gang(sek){mitSaat(()=>{for(let t=0;t<sek-1e-6;t+=1/30){vor(1/30*(SZ.tempo?SZ.tempo(zeit):1));zeit+=1/30;propsZeit+=1/30;}});}};

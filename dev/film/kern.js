@@ -22,6 +22,8 @@ window.FILMKERN=async function(dateien){
   ersetze('umweltBauen(g);balken(.9)','OPT.filmSaat?OPT.filmSaat(()=>umweltBauen(g)):umweltBauen(g);balken(.9)');
   ersetze("if(phase==='aufstellung'){schritt(Math.min(dt,.05));}","if(phase==='aufstellung'){if(!OPT.filmSaat)schritt(Math.min(dt,.05));}");   // beim Laden nichts in Echtzeit vorrechnen
   ersetze('hoch(){if(R.alles){','hoch(){if(R.alles||OPT.filmSaat){');               // Teilchen immer ganz hochladen: übersprungene Bilder (Teilstücke) verlören sie sonst
+  ersetze("if(pid==='naffat'){pak='M3_naphtha';genau=true;}","if(e.filmPak){pak=e.filmPak;genau=true;}if(pid==='naffat'){pak='M3_naphtha';genau=true;}");   // Film: Figur je Trupp waehlbar
+  ersetze('float roughnessFactor=clamp(tr.g,.12,1.0);','float roughnessFactor=clamp(tr.b>.35?tr.g:max(tr.g,.88),.12,1.0);');   // Film: Stoff und Haut matt, nur Metall glaenzt (sonst sah Kleidung wie Leder aus)
   const marke='/* Test-Schnittstelle (Testseite';
   ersetze(marke,teile.join('\n')+'\n'+marke);
   const stil=document.createElement('style');stil.textContent=zw('<style>','</style>');document.head.appendChild(stil);

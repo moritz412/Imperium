@@ -214,7 +214,7 @@ window.SZENEN=(()=>{
   const stossKams=(F,o)=>{const O=Object.assign({v:4.6,h1:1.95,z1:2.7,fov1:42,h2:2.15,d2:3.9,fov2:40,ly2:1.28,quer:0,mit:0},o);
     const P=(l,n)=>[F.M[0]+F.L[0]*l+F.N[0]*n,F.M[1]+F.L[1]*l+F.N[1]*n];
     return[t=>{
-      if(t<SCHNITTZ){const n=-.33-O.v*(TS-t)-O.z1,a=P(KAML,n),b=P(KAML+.5,n+9);return{p:[a[0],O.h1+.035*Math.sin(t*11),a[1]],l:[b[0],1.25,b[1]],fov:O.fov1,f:O.z1+4,auf:.010,schatten:[b[0],b[1],24]};}
+      if(t<SCHNITTZ){const n=-.33-O.v*(TS-t)-O.z1,a=P(KAML,n),b=P(KAML+.5,n+9),m=P(3,-2);return{p:[a[0],O.h1,a[1]],l:[b[0],1.25,b[1]],fov:O.fov1,f:O.z1+4,auf:.010,schatten:[m[0],m[1],24]};}
       const q=t-SCHNITTZ,k=Math.min(1,q/2.4),n=O.mit*k*k*(3-2*k),a=P(-O.d2+k*.55,O.quer+n),b=P(3.2,n*1.0),u=t-TS,ruck=u>0?.05*Math.exp(-u*7)*Math.sin(u*38):0;   // ein einziger gedaempfter Ruck beim Stoss
       return{p:[a[0],O.h2+ruck,a[1]],l:[b[0],O.ly2+ruck*.6,b[1]],fov:O.fov2-3*k,f:O.d2+1.4,auf:.012,schatten:[P(6,0)[0],P(6,0)[1],22]};}];};
   const STOSSLICHT=(G,az,el,o)=>Object.assign({},G,{sonne:[az,el],schattenKarte:2048,weich:.008,vor:VOR,staub:0,verschluss:.001,tempo:tempoStoss,o:Object.assign({},G.o,o)});
@@ -290,13 +290,23 @@ window.SZENEN=(()=>{
       stoss:A=>Object.assign({},F,{baue(B){for(const s of[1,-1])zug(B,s>0?0:1,s,{glieder:7,von:-11,bis:26,dl:1.08,versatz:true,vorn:-5.6,tief:1.15,v:1.35,lauf:()=>A.C.gehen});},
         jede(T,H_){staubZug(A,H_,T,this,-10,26,[-13,13]);}})},GOLD,{sonne:[305,13],schattenKarte:2048,weich:.008,vor:.8,staub:0,verschluss:.001,o:Object.assign({},GOLD.o,{bel:1.1,glanz:.5})});
     Z.anmarsch.kams=[t=>{const k=Math.min(1,t/3.2),d=mix(21,18.5,k),mx=F.M[0],mz=F.M[1];return{p:[mx-F.L[0]*d,mix(6.4,5.2,k),mz-F.L[1]*d],l:[mx+F.L[0]*3,.6,mz+F.L[1]*3],fov:35,f:d+1,auf:.012,schatten:[mx+F.L[0]*6,mz+F.L[1]*6,34]};}];}
-  /* Spanien gegen Schweden: Pikeniere im Sturm */
-  {const F=feld([0,-52],.46,.89);
-    Z.stoss_neuzeit=Object.assign({ep:3,heer:[...figuren(1,'span','spear',14),...figuren(0,'schwed','spear',14)],
-      stoss:A=>{const C=A.C;return Object.assign(sturm(F,()=>[C.stoss_speer,C.stoss_speer,C.tiefstich][A.zufall()*3|0],{lauf:()=>[C.sturm,C.laufen,C.laufen_b],v:3.6,gehen:C.gehen,schildW:0,spitzen:3.2,pike:1.35,wirft:.34,toetet:.34}),{
-        
-        jede(T,H_){if(!this.w1&&T>=TH){this.w1=true;for(let l=0;l<16;l+=.75){const[x,z]=H_.welt(l,H_.rnd(-.7,.7));A.tlWolke(x,A.H(x,z)+H_.rnd(.2,1.4),z,H_.rnd(-.9,.9),H_.rnd(1.2,2.6),H_.rnd(-.9,.9),H_.rnd(2.6,4.2),H_.rnd(1.6,3),H_.rnd(.28,.46),0);}}}});}},STOSSLICHT(PULVER,305,16,{bel:1.1,glanz:.5}));
-    Z.stoss_neuzeit.kams=stossKams(F,{v:3.6,h1:2.3,h2:2.35,d2:4.3});}
+  /* Spanien gegen Schweden: zwei Pikenhaufen (Fuehrung in stoss.js, typ 'pike') */
+  {const F=feld([0,-52],.46,.89),P=(l,n)=>[F.M[0]+F.L[0]*l+F.N[0]*n,F.M[1]+F.L[1]*l+F.N[1]*n],PTH=1.62;
+    Z.stoss_neuzeit=Object.assign({ep:3,heer:[...figuren(1,'span','spear',14),...figuren(0,'schwed','spear',14),...figuren(1,'span','sword',2,{filmPak:'N1_rodela'})]},STOSSLICHT(PULVER,292,21,{bel:1.14,glanz:.45}),{
+      tempo:t=>1-.3*(rampe(t,.75,.35)-rampe(t,1.9,.5)),fuell:[0xffe2c0,.45],
+      stoss:A=>Object.assign({},F,{v:1.5,g0:8.6,reich:3.7,tief:1.15,th:PTH,schieb:.22,reihe:{},baue(B){
+        const RE=this.reihe;
+        for(const s of[1,-1]){const v=B.vorrat(s>0?0:1,false,d=>d.sar);let k=0;
+          for(let l=-4.5+(s>0?0:.52),f=0;l<27;l+=1.0,f++){const key=s+':'+f;RE[key]=[];
+            for(let r=0;r<8;r++){if(k>=v.length)break;const a=B.neu(v[k++],{typ:'pike',blick:s,key,rg:r,l:l+B.rnd(-.05,.05),j:B.rnd(-.07,.07),ph:B.rnd(0,.05),schmutz:B.rnd(.05,.4),art:[4,4,0,2][B.Z()*4|0]});RE[key].push(a);
+              if(r===0&&B.Z()<.4)a.faellt=PTH+B.rnd(.02,.8);else if(r===1&&B.Z()<.16)a.faellt=PTH+B.rnd(.8,1.6);}}
+          heerHinten(B,s,v,k,{linie:null,lauf:A.C.gehen_sarissa_hoch,v:.8,haufen:[[7,21],[22,22],[37,21],[14,32],[31,33]]});}
+        const rd=B.vorrat(0,false,d=>!d.sar);[.0,3,6,11].forEach((f,i)=>{if(i<rd.length)B.neu(rd[i],{typ:'brecher',blick:1,l:-4.5+f+.5,los:PTH+B.rnd(.1,.6),schmutz:.2});});
+      },jede(T,H_){
+        if(!this.w1&&T>=PTH){this.w1=true;for(let l=-3;l<16;l+=1.1){const[x,z]=H_.welt(l,H_.rnd(-1.6,1.6));A.tlWolke(x,A.H(x,z)+H_.rnd(.1,.4),z,H_.rnd(-.7,.7),H_.rnd(.5,1.2),H_.rnd(-.7,.7),H_.rnd(2.4,3.6),H_.rnd(.8,1.7),H_.rnd(.22,.36),0);}}
+        if(T>=PTH-.1&&T<PTH+1.5&&T>=(this.br||0)){this.br=T+.07;const l=H_.rnd(-4,5),n=(H_.rnd(0,1)<.5?-1:1)*H_.rnd(1.6,3),[x,z]=H_.welt(l,n);A.PROPS.brocken(x,z,0,0,5,T-VOR);}}})});
+    Z.stoss_neuzeit.kams=[t=>{if(t<1.12){const k=t/1.12,a=P(-13.5+k*.6,-2.4),b=P(2,.2),m=P(2,0);return{p:[a[0],3.7,a[1]],l:[b[0],1.35,b[1]],fov:36,f:11,auf:.006,schatten:[m[0],m[1],22]};}
+      const k=Math.min(1,(t-1.12)/2.1),a=P(-9.6+k*.5,1.9),b=P(0,-.15),m=P(1,0);return{p:[a[0],3.0-k*.15,a[1]],l:[b[0],1.15,b[1]],fov:36,f:6.5,auf:.007,schatten:[m[0],m[1],18]};}];}
   /* Salve auf Salve: erst feuern wir, drueben fallen Maenner; dann antwortet der Gegner, und vorn im Bild fallen eigene */
   {const F={M:[0,-74],L:[1,0],N:[0,1]};
     Z.salve2=Object.assign({ep:4,sonne:[250,9],heer:[...figuren(1,'franz','missile',15),...figuren(0,'oest','missile',15)],
