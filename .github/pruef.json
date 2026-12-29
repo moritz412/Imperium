@@ -1,0 +1,1 @@
+[{"n": "t", "c": "node -r ./cloud.js kinomoment_t.js"}, {"n": "nap", "c": "node -r ./cloud.js kinomoment_bild.js napoleon kurz"}, {"n": "ant", "c": "node -r ./cloud.js kinomoment_bild.js karthago kurz"}]
