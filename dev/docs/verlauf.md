@@ -954,3 +954,13 @@ Tests: kz_t 6/6, smoke, welt_t 7/7, wesen_t 21/21, leiste_t 13/13, tisch_t 12/12
 - `dev/film/musik/satz.py` + `schlacht.py`: acht Stücke, gesetzt aus Einzeltönen von VSCO 2 CE (CC0). Ersetzt die alten allgemeinen MusicGen-Stücke; Volksstücke für Rom, Hellenen, Karthago, Kelten bleiben. Moritz hat die Hörproben freigegeben.
 - `schlachtton_t.js` 10/11: im Sturmteil fiel das Tor in der Testzeit nicht (Rammstöße waren hörbar); auf dem alten Stand (v495) brach der Test vor dieser Stelle ab, kein direkter Vergleich. tonwache 6, integ 24/24, smoke 4/4. Echtes iPad nicht getestet.
 - Geräusche: AudioGen-Szenen verworfen (Moritz: Schreie und Pferde ungefragt dabei). Neuer Weg `dev/pc/schnipsel/`: ein Ereignis je Datei, das Spiel mischt. Hörprobe offen.
+
+## v499 (29.12., nachts): nach Moritz' Schlacht vom Abend
+Gemessen mit `ueberzahl_t.js` unter Kampagnenbedingungen (Mut 98 statt 62, `MUT=40`), Median alt → neu: fünf gegen einen 83 (einmal 467) → 52 s, zwei gegen einen 63 → 40 s, Leibwache gegen sechs 154 → 60 s, eins gegen eins 160 → 114 s.
+Frühere Balance-Messungen liefen ohne Feldherrenzuschlag und zeigten den Fehler deshalb nicht: künftig immer auch mit `MUT=40` messen.
+- Mut: `MV_ZAHL` je weiterer angreifender Einheit, `mutHoch` (hoher Startmut fällt schneller), `MV_REITLANG` für stehende Reiter; Kessel tödlicher, nach 9 bis 18 s ergeben sich die Letzten.
+- Wege: `anlauf()` schickt Truppen des Spielers an die freie Seite oder in den Rücken; ist alles besetzt, bleiben sie als Rückhalt stehen. Fußvolk des Spielers umgeht auch Feinde. KI unverändert.
+- Reiterkeil steht jetzt als Keil (vorher nur Werte). Fußkeil doppelt so spitz.
+- Kampagnenschlachten laden im Gefecht alle drei Kampfstücke (vorher nur eines).
+- Haut-Sprenkel: Textur wird an Dreieckskanten mit `centroid` gelesen. In der Cloud waren die Punkte nicht nachzustellen, Wirkung nur am iPad prüfbar.
+Tests: integ 24, ui2 20, sturm 7, form 24, loesen 6, krise 48, kinomoment 20, schlachtton 12, tonwache, schlachtstand 11, smoke 4, alle bestanden. Echtes iPad nicht getestet.
