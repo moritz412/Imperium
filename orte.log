@@ -1,0 +1,67 @@
+PASS Ohne Schalter: keine Schlüsselorte, Markt wie bisher  {"o":null,"pk":true,"z":0}
+PASS Vier Orte angelegt, Angreifer braucht Markt und zwei weitere  {"n":5,"fehlt":2,"orte":["kirche -41.7/49.4","zeughaus -24.9/108.6","torhaus 58.5/58.5","turm 4.8/19.6"]}
+PASS Orte liegen auseinander und außerhalb des Marktkreises  28
+PASS Alle Orte gehören anfangs dem Verteidiger
+PASS Am Anfang wirkt kein Vorteil (kein Ort ist erobert)  [false,false,false,false]
+PASS Zeichen je Ort vorhanden  [["block","ortz txt","Kirche"],["block","ortz txt","Zeughaus"],["block","ortz txt","Torhaus"],["block","ortz txt","Torturm"]]
+PASS Kirche: nach 6 s läuft die Uhr, nach 10 s allein gehört sie dem Angreifer  {"A":[0,1,2,3],"halb":[1,6],"nach":{"typ":"kirche","name":"Kirche","x":-41.7,"z":49.4,"r":9,"bes":0,"akt":true,"uhr":0,"a":1,"d":0,"tor":null},"fehlt":1,"hin":"Tippe auf Tor oder Mauer. Dann den Marktplatz 45 s halten. | Schlüsselorte: nimm den Markt und 2 weitere Orte. | Kirche genommen: Truppen in der Nähe halten länger stand. Noch 1 Ort und der Markt."}
+PASS Hinweis beim Wechsel  "Tippe auf Tor oder Mauer. Dann den Marktplatz 45 s halten. | Schlüsselorte: nimm den Markt und 2 weitere Orte. | Kirche genommen: Truppen in der Nähe halten länger stand. Noch 1 Ort und der Markt."
+PASS Es fehlt danach noch ein Ort
+PASS Markt allein genügt nicht: Uhr steht bei der Hälfte  {"uhr":22.5,"zeit":45,"a":1,"d":0,"phase":"schlacht","fehlt":1}
+PASS Torhaus genommen: das Nebentor steht offen  {"v":0,"n":1,"art":["tor"],"bes":0,"fehlt":0,"tor":7}
+PASS Mit Mehrheit und Markt: Sieg  {"phase":"ende","e":"sieg","uhr":45}
+PASS Neustart: alle Orte wieder beim Verteidiger, Tor zu  {"a":[1,1,1,1],"akt0":[false,false,false,false],"akt":true,"tor":0,"m":0,"z":1}
+PASS Verteidiger holt das Zeughaus zurück  {"a":[1,1,1,1],"akt0":[false,false,false,false],"akt":true,"tor":0,"m":0,"z":1}
+PASS Neustart: kein Vorteil aktiv; nach dem Zurückerobern wirkt der Ort für den Verteidiger  [[false,false,false,false],true]
+PASS Kirche: am Anfang kein Vorteil für den Verteidiger, nach dem Zurückerobern rund +2 Moral in 5 s  {"kirV0":5.51,"kirA0":5.51,"b1":0,"kirA1":7.53,"b2":1,"kirV1":7.53,"turmV0":0,"p0":"schlacht","tb0":1,"tb1":0,"turmA1":15,"p1":"schlacht"}
+PASS Kirche: der Angreifer hat den Vorteil erst nach dem Erobern  [5.51,7.53]
+PASS Torturm: schießt am Anfang nicht für den Verteidiger (60 s, kein Schuss)  0
+PASS Torturm: vom Angreifer erobert schießt er auf den Verteidiger (rund 15 Schüsse in 60 s)  15
+NICHT GEPRÜFT  Zeughaus (Munition), Verstärkung am Torhaus, Zeitende: kein eigener Nachweis
+PASS Keine Seitenfehler  []
+ERGEBNIS: alle 20 PASS
+20/20
+Aufbau ms 7549 ohne
+ohne {"aufrufeJeBild":301,"dreieckeJeBild":1980042}
+OK   ohne Festungsteil keine Zitadelle
+Aufbau ms 6981 zitadelle
+mit {"aufrufeJeBild":305,"dreieckeJeBild":2031618} wehr ms [ undefined, undefined ]
+OK   Zitadelle steht von Anfang an ({"X":0,"Z":114,"k":0.94,"f":[0,-1]})
+OK   Stadtfall beginnt den zweiten Abschnitt
+OK   Schild steht, Schlacht angehalten
+Schild: Zitadelle | Die Stadt ist dein. 92 Mann halten die Zitadelle. | Stürmen | 30 s allein im Hof: alles gehört dir | Stadt halten, Zitadelle aushungern | Keine weiteren Verluste, sie fällt nach wenigen Runden
+Besatzung 92 ergeben 212 Mauerstücke 21
+OK   Zitadelle noch geschlossen
+OK   Stürmen läuft weiter
+Sturm Ende {"e":"sieg","t":267,"wahl":"sturm","genommen":false,"offen":["bresche","leiter"],"d":{"wahl":"sturm","genommen":true,"besatzung":0,"ergeben":212}}
+OK   Sturm endet mit Ergebnis und Zitadellen-Daten
+OK   Neustart setzt zurück (29 Abschnitte)
+OK   Halten: Sieg, Zitadelle belagert {"wahl":"halten","genommen":false,"besatzung":92,"ergeben":212}
+OK   Computer entscheidet selbst: sturm
+ALLES OK
+PASS übliche Ordnung: Phalanx, Hopliten, freier Kampf, Römer ohne  ["sar","hoplit","frei","frei","","",""]
+PASS Kelten: Schildwall, Germanen mit Schwert: Keil  ["schildwall","keil"]
+PASS Wechsel dauert einige Sekunden  {"r":true,"a":null,"m":null,"t":2.000000000000007,"e":"schildwall","lauf":true,"abbruch":"schildwall"}
+PASS zweites Tippen während des Wechsels bricht ihn ab  "schildwall"
+PASS Hinweis beim ersten Flankentreffer auf die Phalanx  "Pikenphalanx wird in der Flanke getroffen – dort ist die Phalanx schwach."
+PASS im Nahkampf kein Wechsel, ein laufender Wechsel endet mit dem Kontakt  {"eng":true,"fa":null,"r":false,"faT":0}
+PASS spätere Epoche: Wechsel sofort wie bisher  {"L":["keil"],"r":true,"fa":"keil","fo":"attacke"}
+PASS Pfeile treffen die Phalanx deutlich härter als Schildwall und Schildkröte  [59.1,47.3,14.8]
+PASS i-Fenster: Stark gegen / Schwach gegen  {"t":"Sarissen-Phalanx\nStark gegen Fußvolk und Reiter von vorn\nSchwach gegen Flanke und Rücken, Geschosse, Hang und Wald","h":434,"u":656,"hoehe":834}
+PASS i-Fenster passt auf den Schirm  {"t":"Sarissen-Phalanx\nStark gegen Fußvolk und Reiter von vorn\nSchwach gegen Flanke und Rücken, Geschosse, Hang und Wald","h":434,"u":656,"hoehe":834}
+PASS Epoche 2: übliche Ordnung  ["speer","gewalt","haie","schwarm","",""]
+PASS Epoche 3: übliche Ordnung  ["gewalt","linie","attacke","","plaenkler",""]
+PASS Epoche 4: übliche Ordnung  ["linie","kolonne","plaenkler","attacke","linie",""]
+PASS Epoche 2: i-Fenster Speerlinie  {"t":"Speerlinie\nStark gegen Reiter von vorn\nSchwach gegen Flanke, Beschuss","u":656,"hoehe":834}
+PASS Epoche 3: i-Fenster Pikenhaufen  {"t":"Pikenhaufen\nStark gegen Reiter und Fußvolk von vorn\nSchwach gegen Pfeile und Kugeln","u":656,"hoehe":834}
+PASS Epoche 4: i-Fenster Feuerlinie  {"t":"Feuerlinie\nStark gegen Beschuss (dünnes Ziel)\nSchwach gegen Flanke, Rücken, Reiter von der Seite","u":656,"hoehe":834}
+PASS Epoche 2: Speerwall sofort, ohne Laufen, langsamer  {"r":true,"fa":"schildwall","lauf":true,"v":0.8}
+PASS Epoche 2: Ritter mit Knopf im Reiterkeil  "Reiterkeil\nStark gegen dünne Linien\nSchwach gegen tiefe Linien, Speere"
+PASS Tempo der Grundordnung gilt von Anfang an (Sarissen 0,95, Hopliten 0,88)  [0.95,0.88]
+PASS Pikeniere: „Speerwall“ statt „Schild an Schild“  "Speerwall: Spitzen nach vorn gesenkt; die Einheit läuft nicht."
+PASS Epoche 0: Flankenangriff bleibt Flankenangriff  {"eng":true,"flank":1.5,"umf":1.5,"dreh":0,"m":[48,62]}
+PASS Epoche 3: Flankenangriff bleibt Flankenangriff  {"eng":true,"flank":1.5,"umf":1.5,"dreh":0,"m":[48,62]}
+PASS Ein einzelner Angreifer aus 42 m: die Truppe wendet sich ihm von selbst zu  {"eng":true,"umf":0,"f":-0.08}
+PASS keine Fehler  []
+ERGEBNIS 24 ok, 0 fehlgeschlagen
+ENDE 0 nach 311 s

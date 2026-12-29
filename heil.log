@@ -1,0 +1,42 @@
+PASS Heerwechsel Epoche 3 → 4: keine Zeile aus dem alten Heer, kein Mann zerdrückt (768 Maße)  {"kaputt":0,"beispiele":[]}
+PASS Heerwechsel Epoche 0 → 3: keine Zeile aus dem alten Heer, kein Mann zerdrückt (768 Maße)  {"kaputt":0,"beispiele":[]}
+PASS keine Seitenfehler  []
+3/3
+PASS Aufstellung: drei Gesten
+PASS Verstärkung in derselben Kartenreihe  1
+PASS Karte getippt: erste Geste erledigt
+PASS Feld getippt: zweite Geste erledigt
+PASS × blendet die Hilfe aus
+PASS Nach dem Beginn flache Zeile ohne Namen, Tippziel ≥ 44  {"zu":true,"h":28,"ziel":44,"namen":false}
+PASS Frühere Kartenfläche gehört dem Feld
+PASS Tipp trifft das Feld: frühere Karte  {"tipp":[359,131.4375],"hat":true,"q":[358.9942145894149,131.41810296559123],"z":[-119.47495230407063,-78.68687327395818]}
+PASS Tipp trifft das Feld: Hinweiszeile  {"tipp":[597,118],"hat":true,"q":[596.9999999999995,117.98764924450722],"z":[-150,-76.5353226767504]}
+PASS Tipp trifft das Feld: ausgeblendete Hilfe  {"tipp":[50,420],"hat":true,"q":[49.98442167050105,419.98549273157744],"z":[-90.82406851210357,-120.7834593348702]}
+PASS Antippen klappt auf, Namen da
+PASS Pfeil klappt ein
+PASS Tipp aufs Feld klappt ein
+PASS Wappen frei iPad 0.6/170  {"wappen":13,"unter":0,"kreuz":0}
+PASS Wappen frei iPad 0.3/120  {"wappen":12,"unter":0,"kreuz":0}
+PASS Wappen frei iPhone 0.6/170  {"wappen":14,"unter":0,"kreuz":0}
+PASS Wappen frei iPhone 0.3/120  {"wappen":14,"unter":0,"kreuz":0}
+PASS Gedränge entzerrt  {"wappen":14,"unter":0,"kreuz":0,"zusammengefasst":[]}
+PASS Antwort auf Tipp erscheint sofort in der einen Hinweiszeile  [1,"Befehle im Laufschritt. Laufen macht müde."]
+PASS keine Fehler  []
+20/20
+PASS Bogen, Langbogen, Armbrust: Feuerpfeile  [["A7_toxotes",["feuerpfeil"]],["M2_langbogen",["feuerpfeil"]],["M2_armbrust",["feuerpfeil"]]]
+PASS Schwert, Wurfspeer, Reiter, Phalanx, Elefant, Westafrika: nicht  [["A1_hastatus",["schildkroete","salve"]],["A1_veles",[]],["M4_af_bogen",[]]]
+PASS Knopf da, ein Tipp an, ein Tipp aus  ["PfeileFeuerpfeileFeuerpfeile · aus","PfeileFeuerpfeileFeuerpfeile · an","PfeileFeuerpfeileFeuerpfeile · aus"]
+PASS An: kürzer und ungenauer; aus: wie vorher  [[126.49999999999999,1],[88.54999999999998,1.5],[126.49999999999999,1]]
+PASS Gruppe: alle drei zusammen an und aus  [[true,true,true],[false,false,false]]
+PASS Salven: gemeinsam in höchstens 0,6 s, dann Pause  {"eng":[32,32,32,32,32],"salven":5,"dauer":[0.85,0.85,0.7,0.85,1],"mann":[33,33,33,33,33],"abstand":[8.7,8.9,8.6,8.5]}
+PASS Pferde scheuen  {"sch":22,"m":38.8838254544027}
+PASS KI im offenen Feld nutzt sie nicht  0
+PASS Trockenes Feld kann brennen  {"feld":1,"brennt":7,"laeufe":1}
+PASS regen: Knopf nicht verfügbar, mit Grund  {"t":"Nicht bei RegenFeuerpfeile bei Regen nicht","r":false,"fp":false}
+PASS schnee: Knopf nicht verfügbar, mit Grund  {"t":"Nicht bei SchneeFeuerpfeile bei Schnee nicht","r":false,"fp":false}
+PASS Ohne Feuerpfeile brennt der Rammbock nicht  {"ram0":true,"ram":true,"offen":false,"t":180,"fp":0}
+PASS Feuerpfeile setzen den Rammbock in Brand  {"ram0":true,"ram":false,"offen":false,"t":84,"fp":168}
+PASS KI-Verteidiger setzt sie gegen den Rammbock ein  {"ram0":true,"ram":false,"offen":false,"t":89,"fp":21}
+PASS keine Seitenfehler  []
+15/15
+ENDE 0 nach 549 s
