@@ -1,0 +1,19 @@
+// node -r ./cloud.js bew_saat_t.js [gefecht] – gleiche Saat, gleicher Ablauf? Vergleicht den Kampf mit zwei Bewegungsständen (tmp_alt/ = vorher) Schritt für Schritt
+// und nennt die erste Abweichung. Ohne tmp_alt/ werden zwei Läufe desselben Stands verglichen.
+const {chromium}=require('playwright'),fs=require('fs');const PORT=process.env.PORT||8772,G=process.argv[2]||'napoleon',ALT=__dirname+'/tmp_alt/';
+async function lauf(b,alt,bis,detail){const p=await b.newPage({viewport:{width:320,height:200}});p.setDefaultTimeout(600000);p.on('pageerror',e=>console.log('FEHLER',e.message));await p.route(/fonts\.g/,r=>r.abort());
+ if(alt)await p.route(/figuren\/b2_\w+\.json/,r=>{const f=ALT+r.request().url().split('/').pop().split('?')[0];return fs.existsSync(f)?r.fulfill({body:fs.readFileSync(f),contentType:'application/json'}):r.continue();});
+ await p.route(/schlacht_spiel\.html/,r=>{let s=fs.readFileSync(__dirname+'/../proto/schlacht_spiel.html','utf8');const a='let spielzeit=0;';if(!s.includes(a))console.log('FEHLER Anker');
+  s=s.replace(a,a+'window.__Z=()=>({NA,f:{x:sX,z:sZ,r:sR,hp:sHP,gest:sGest,dreh:sDreh,cur:sCur,st:sSt,act:sAct,wz:sWz,an:sAn}});');r.fulfill({body:s,contentType:'text/html'});});
+ await p.goto(`http://localhost:${PORT}/dev/proto/schlacht_spiel.html?g=niedrig&gel=plain&klima=gemaessigt&saat=0`);await p.waitForFunction(()=>window.SCHLACHT&&SCHLACHT.phase==='aufstellung');
+ await p.evaluate(()=>{window.requestAnimationFrame=()=>0;let z=12345;window.__n=0;Math.random=()=>{window.__n++;z=z+0x6D2B79F5>>>0;let t=Math.imul(z^z>>>15,1|z);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};});
+ await p.evaluate(async g=>{const S=SCHLACHT;if(S.phase==='schlacht')S.neu();await S.gefecht(g);S.kiSeiten(true,true);S.units.forEach(u=>S.haltung(u.i,'angreifen'));window.__n=0;},G);
+ const spur=[];let k=0,fertig=false;
+ while(!fertig){const r=await p.evaluate(([k,bis])=>{const S=SCHLACHT,o=[],t0=performance.now();while(k<bis&&S.phase==='schlacht'&&performance.now()-t0<8000){S.rechne(1/20,1/20);k++;const Z=__Z(),h={n:__n};for(const [name,A] of Object.entries(Z.f)){if(name==='an')continue;let v=0;for(let i=0;i<A.length;i++)v=(Math.imul(v,31)+Math.round(A[i]*1000))|0;h[name]=v;}o.push(h);}return{o,k,ende:k>=bis||S.phase!=='schlacht'};},[k,bis]);spur.push(...r.o);k=r.k;fertig=r.ende;}
+ const d=detail?await p.evaluate(()=>{const Z=__Z();return Object.fromEntries(Object.entries(Z.f).map(([n,A])=>[n,Array.from(A.length>Z.NA*2?A.slice(0,Z.NA*12):A.slice(0,Z.NA))]));}):null;await p.close();return{spur,d};}
+(async()=>{const b=await chromium.launch();const A=await lauf(b,true,6000),B=await lauf(b,false,6000);
+ const n=Math.min(A.spur.length,B.spur.length);let i=0;for(;i<n;i++)if(JSON.stringify(A.spur[i])!==JSON.stringify(B.spur[i]))break;
+ if(i===n&&A.spur.length===B.spur.length)console.log(`GLEICH ${G}: ${n} Schritte identisch (Zufallsaufrufe ${A.spur[n-1].n})`);
+ else{console.log(`ABWEICHUNG ${G} bei Schritt ${i} von ${A.spur.length}/${B.spur.length}`);console.log('vorher',JSON.stringify(A.spur[i]));console.log('nachher',JSON.stringify(B.spur[i]));
+  const x=await lauf(b,true,i+1,true),y=await lauf(b,false,i+1,true);for(const k in x.d){if(k==='an')continue;const w=[];x.d[k].forEach((v,j)=>{if(Math.abs(v-y.d[k][j])>1e-3)w.push(j);});if(w.length){const j=w[0];console.log(k,w.length,'Mann',j,x.d[k][j],y.d[k][j],'cur',x.d.cur[j],y.d.cur[j],'act',x.d.act[j],'st',x.d.st[j],'an',JSON.stringify(x.d.an.slice(j*12,j*12+11)),JSON.stringify(y.d.an.slice(j*12,j*12+11)));}}}
+ await b.close();})();
