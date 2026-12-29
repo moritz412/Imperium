@@ -27,16 +27,16 @@ const NACHB=(()=>{let an=false,tot=false,fest=false,W=0,H_=0,A=null,B=null,C=nul
    mEnd=mk({t:{value:null},b:{value:null},s:{value:null},k:{value:0},f:{value:new THREE.Color()},m:{value:new THREE.Vector2()},g:{value:1}},`uniform sampler2D t,b,s;uniform float k,g;uniform vec3 f;uniform vec2 m;void main(){vec3 c=texture2D(t,vU).rgb;vec3 l=texture2D(b,vU).rgb*g;c=1.-(1.-c)*(1.-min(l,vec3(1.)));
     if(k>0.){float a=texture2D(s,vU).r,h=max(0.,1.-length((vU-m)*vec2(1.,.8))*.72);c=1.-(1.-c)*(1.-min(f*(a*a*k*h*h),vec3(.8)));}
     float v=length(vU-.5);c*=1.-.16*smoothstep(.42,.80,v);gl_FragColor=vec4(c,1.);}`);
-  /* Raumverschattung: Lage je Bildpunkt aus der Tiefe, 10 Proben auf einer Spirale, Radius in Metern (wächst mit der Entfernung, damit Truppen auch aus Spielhöhe auf dem Boden stehen) */
+  /* Raumverschattung: Lage je Bildpunkt aus der Tiefe, 10 Proben auf einer Spirale (Drehung im 4×4-Muster, das sich im Weichzeichner mit Gewichten ½ 1 1 1 ½ genau aufhebt; vorher Schrägstreifen neben Büschen), Radius in Metern (wächst mit der Entfernung, damit Truppen auch aus Spielhöhe auf dem Boden stehen) */
   const mAO=mk({d:{value:null},pr:{value:new THREE.Vector4()},px:{value:new THREE.Vector2()},res:{value:new THREE.Vector2()},sk:{value:1}},`uniform highp sampler2D d;uniform vec4 pr;uniform vec2 px,res;uniform float sk;
 vec3 pos(vec2 u){u=(floor(u*res)+.5)/res;float z=pr.x*pr.y/((pr.y-pr.x)*texture2D(d,u).x-pr.y);return vec3((u*2.-1.)*pr.zw*(-z),z);}
 void main(){if(texture2D(d,vU).x>=.99999){gl_FragColor=vec4(1.,1.,1.,1.);return;}vec3 P=pos(vU);float dist=-P.z;
  vec3 l=pos(vU-vec2(px.x,0.)),r=pos(vU+vec2(px.x,0.)),u=pos(vU+vec2(0.,px.y)),o=pos(vU-vec2(0.,px.y));
  vec3 n=normalize(cross(abs(l.z-P.z)<abs(r.z-P.z)?P-l:r-P,abs(o.z-P.z)<abs(u.z-P.z)?P-o:u-P));
- float R=clamp(dist*.012,.6,2.1),rp=clamp(R*sk/dist,3.,48.),a=fract(52.9829*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))*6.2832,occ=0.;
+ float R=clamp(dist*.012,.6,2.1),rp=clamp(R*sk/dist,3.,48.),a=mod((mod(floor(gl_FragCoord.x),4.)+4.*mod(floor(gl_FragCoord.y),4.))*7.,16.)/16.*6.2832,occ=0.;
  for(int i=0;i<10;i++){float t=(float(i)+.6)/10.;a+=2.39996;vec3 v=pos(vU+vec2(cos(a),sin(a))*t*rp*px)-P;float vv=dot(v,v);occ+=max(0.,(dot(v,n)-.03*R)/sqrt(vv+.02*R*R))*max(0.,1.-vv/(R*R*2.2));}
  float z=min(dist/900.,.999)*255.;gl_FragColor=vec4(clamp(1.-occ*.24,0.,1.),floor(z)/255.,fract(z),1.);}`),
-   mAOw=mk({t:{value:null},d:{value:new THREE.Vector2()}},`uniform sampler2D t;uniform vec2 d;float tf(vec3 c){return (c.g*255.+c.b)*900./255.;}void main(){vec4 c=texture2D(t,vU);float z=tf(c.rgb),s=c.r,g=1.;for(int i=0;i<4;i++){float o=i<2?float(i)+1.:-(float(i)-1.);vec3 q=texture2D(t,vU+d*o*1.2).rgb;float w=max(0.,1.-abs(tf(q)-z)/(.35+z*.018))*(1.-abs(o)*.28);s+=q.r*w;g+=w;}gl_FragColor=vec4(s/g,c.g,c.b,1.);}`);
+   mAOw=mk({t:{value:null},d:{value:new THREE.Vector2()}},`uniform sampler2D t;uniform vec2 d;float tf(vec3 c){return (c.g*255.+c.b)*900./255.;}void main(){vec4 c=texture2D(t,vU);float z=tf(c.rgb),s=c.r,g=1.;for(int i=0;i<4;i++){float o=i<2?float(i)+1.:-(float(i)-1.);vec3 q=texture2D(t,vU+d*o).rgb;float w=max(0.,1.-abs(tf(q)-z)/(.35+z*.018))*(abs(o)>1.5?.5:1.);s+=q.r*w;g+=w;}gl_FragColor=vec4(s/g,c.g,c.b,1.);}`);
   const FRAG_HDR=`uniform sampler2D t,b,s,a;uniform float k,g,ao,bel,sat,kon,spu,gg,vg;uniform vec3 f,sh,hi,ab;uniform vec2 m,px;
 float ma(vec3 c){return max(c.r,max(c.g,c.b));}float lu(vec3 c){return dot(c,vec3(.299,.587,.114));}
 void main(){vec3 c=texture2D(t,vU).rgb;
@@ -71,8 +71,8 @@ void main(){vec3 c=texture2D(t,vU).rgb;
     scene.traverse(o=>{if(o.material)for(const m of[].concat(o.material)){if(m.isShaderMaterial&&m.fragmentShader.indexOf(von)>=0)m.fragmentShader=m.fragmentShader.replace(von,nach);m.needsUpdate=true;}});
     renderer.gammaFactor+=x?3e-6:-3e-6;   // zählt zum Programmschlüssel
   }
-  const rt=(w,h,p)=>{p=p||{};const o={minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat,type:p.f?THREE.HalfFloatType:THREE.UnsignedByteType,depthBuffer:!!p.tiefe,stencilBuffer:!!p.tiefe&&!p.dt/* sonst nur 16 Bit Tiefe (r128): Trittspuren und Ferne flimmern */,encoding:p.szene?THREE.sRGBEncoding:THREE.LinearEncoding},R=p.ms&&gl2?new THREE.WebGLMultisampleRenderTarget(w,h,o):new THREE.WebGLRenderTarget(w,h,o);if(R.samples)R.samples=p.ms;
-    if(p.dt){R.depthTexture=new window.THREE.DepthTexture(w,h);R.depthTexture.type=THREE.UnsignedIntType;R.depthTexture.minFilter=R.depthTexture.magFilter=THREE.NearestFilter;}return R;};
+  const rt=(w,h,p)=>{p=p||{};const o={minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat,type:p.f?THREE.HalfFloatType:THREE.UnsignedByteType,depthBuffer:!!p.tiefe,stencilBuffer:!!p.tiefe/* Tiefe+Stempel: sonst 16 Bit (r128), Streifen auf Trittspuren */,encoding:p.szene?THREE.sRGBEncoding:THREE.LinearEncoding},R=p.ms&&gl2?new THREE.WebGLMultisampleRenderTarget(w,h,o):new THREE.WebGLRenderTarget(w,h,o);if(R.samples)R.samples=p.ms;
+    if(p.dt){R.depthTexture=new window.THREE.DepthTexture(w,h);R.depthTexture.format=THREE.DepthStencilFormat;R.depthTexture.type=THREE.UnsignedInt248Type;R.depthTexture.minFilter=R.depthTexture.magFilter=THREE.NearestFilter;}return R;};
   const weg=()=>{for(const x of[A,B,C,D,E1,E2])if(x){if(x.depthTexture)x.depthTexture.dispose();x.dispose();}A=B=C=D=E1=E2=null;W=0;},pass=(m,z)=>{q.material=m;renderer.setRenderTarget(z);renderer.render(sc,cam);},v=new THREE.Vector3(),vv=new THREE.Vector3();
   const aoAn=()=>hdr&&grafikName==='hoch'&&sp<1&&BQ.get('ao')!=='0';
   function ziele(g){
