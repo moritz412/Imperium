@@ -1,0 +1,22 @@
+PASS drei Schlachtstände {"L":[true,true,true,true],"n":3,"gold":[1003,1002,1001],"ort":["Bovianum","Asculum","Spoletium"],"auto":true,"gr":[23742,23743,23743]}
+PASS neuester zuerst 
+PASS Rundenstand unberührt 
+PASS mit Ort 
+PASS im Ladefenster sichtbar 
+PASS lädt den gewählten Stand 
+PASS Kampagnenmeldung in der Schlacht ausgeblendet 
+PASS Stand vor echter Schlacht angelegt 
+BERICHT -- Tarquinii · Runde 3 · 29.12.2026, 22:40:37 · Sieg nach 391 s
+  Eigen Hastati I | Mann 40→0 (+38 geflohen) | Mut 59→19 | Kontakt 136 s, im Kampf 29 s, davon in Flanke/Rücken 11 s, im Gedränge 4 s | floh bei 165 s | Gegner höchstens 3 | Treffer 2
+  Eigen Hastati II | Mann 40→0 (+23 geflohen) | Mut 62→0 | Kontakt 155 s, im Kampf 50 s, davon in Flanke/Rücken 28 s, im Gedränge 29 s | floh bei 205 s | Gegner höchstens 3 | Treffer 5
+  Eigen Triarii I | Mann 40→32 | Mut 62→8 | Kontakt 168 s, im Kampf 122 s, davon in Flanke/Rücken 0 s, im Gedränge 0 s | floh bei 374 s | Gegner höchstens 1 | Treffer 9
+  Eigen Leibwache des Titus Valerius | Mann 20→20 | Mut 70→70 | Kontakt –, im Kampf –, davon in Flanke/Rücken –, im Gedränge – | hielt stand | Gegner höchstens 0 | Treffer 0
+  Eigen Triarii II | Mann 40→40 | Mut 62→49 | Kontakt 278 s, im Kampf 55 s, davon in Flanke/Rücken 9 s, im Gedränge 0 s | hielt stand | Gegner höchstens 1 | Treffer 14
+  Feind Miliz | Mann 40→0 (+37 geflohen) | Mut 65→24 | Kontakt 137 s, im Kampf 60 s, davon in Flanke/Rücken 21 s, im Gedränge 37 s | floh bei 197 s | Gegner höchstens 1 | Treffer 10
+  Feind Schützen | Mann 33→0 (+32 geflohen) | Mut 52→25 | Kontakt 136 s, im Kampf 38 s, davon in Flanke/Rücken 0 s, im Gedränge 0 s | floh bei 174 s | Gegner höchstens 1 | Treffer 0
+  Feind Garnison I | Mann 31→0 (+16 geflohen) | Mut 65→2 | Kontakt 145 s, im Kampf 73 s, davon in Flanke/Rücken 41 s, im Gedränge 29 s | floh bei 197 s | Gegner höchstens 1 | Treffer 9
+  Feind G
+PASS Schlachtbericht im Protokoll ende
+PASS keine Seitenfehler 
+ALLES PASS
+ENDE 0 nach 103 s
