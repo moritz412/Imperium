@@ -1,0 +1,1 @@
+[{"n": "a", "c": "MUT=40 N=4 NUR=eins,zwei,fuenf node -r ./cloud.js ueberzahl_t.js"}, {"n": "b", "c": "MUT=40 N=4 NUR=ruecken,wacheeins,wache node -r ./cloud.js ueberzahl_t.js"}]
