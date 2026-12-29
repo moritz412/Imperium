@@ -28,12 +28,12 @@ function wegpunkt(u){   // Liegt ein Hindernis auf der Geraden zum Ziel, steht e
 /* Reiter reiten um Truppen herum (Spieltest 23.12.): Rechteck um jede Einheit im Weg (Feinde mit Abstand, eigene stehende knapp), Umweg über die günstigere Seite -> _wx,_wz */
 function truppenWeg(u){
   if(stillT>45)return false;
-  const T=u.atkT>=0?U[u.atkT]:null,sx=u.cx,sz=u.cz;let tx=u.destX,tz=u.destZ,hit=false,skip=null;
+  const T=u.atkT>=0&&!u.anl?U[u.atkT]:null,sp=!KIS[u.side],sx=u.cx,sz=u.cz;let tx=u.destX,tz=u.destZ,hit=false,skip=null;
   for(let it=0;it<3;it++){
     let best=null,bt=2,B=null;const D=Math.hypot(tx-sx,tz-sz);if(D<6)break;
     for(const v of U){
       if(v===u||v===T||v===skip||gone(v)||v.state==='flieht'||v.state==='wartet'||u.gm&&v.gm===u.gm)continue;   // im Verband niemandem ausweichen, der mitmarschiert
-      const eig=v.side===u.side;if(eig&&v.curSpeed>1&&!v.engaged||!eig&&(v.vers||!u.reit))continue;   // Fußvolk umgeht nur die eigenen Reihen
+      const eig=v.side===u.side;if(eig&&v.curSpeed>1&&!v.engaged||!eig&&(v.vers||!u.reit&&!sp))continue;   // Fußvolk des Computers umgeht nur die eigenen Reihen, deines auch den Feind (29.12.)
       const eng=v.engaged&&v.sn>0,ox=eng?v.mx:v.cx,oz=eng?v.mz:v.cz,L=v.rx+u.rx*(eig?.6:.8)+(eig?1.5:4),Q=v.rz+(eig?4:v.def.pike?11:8),c=Math.cos(v.f),s=Math.sin(v.f);
       const lok=(x,z)=>[(x-ox)*c-(z-oz)*s,(x-ox)*s+(z-oz)*c],a=lok(sx,sz),b=lok(tx,tz);
       if(Math.abs(a[0])<L&&Math.abs(a[1])<Q||Math.abs(b[0])<L*.9&&Math.abs(b[1])<Q*.8)continue;   // schon daran vorbei oder Ziel steht dicht daneben
@@ -41,10 +41,10 @@ function truppenWeg(u){
       if(ok&&t0<bt){bt=t0;best=v;B={ox,oz,c,s,L:L+1.5,Q:Q+1.5,a,b};}
     }
     if(!best)break;
-    const {a,b,Q}=B,kante=sg=>{let L=B.L;for(let k=0,neu=true;k<6&&neu;k++){neu=false;for(const w of U){if(w===best||w===u||w===T||gone(w)||w.state==='flieht'||w.state==='wartet'||w.vers&&w.side!==u.side)continue;if(w.side===u.side?w.curSpeed>1&&!w.engaged:!u.reit)continue;   // Nachbarn in derselben Reihe mit umgehen
+    const {a,b,Q}=B,kante=sg=>{let L=B.L;for(let k=0,neu=true;k<6&&neu;k++){neu=false;for(const w of U){if(w===best||w===u||w===T||gone(w)||w.state==='flieht'||w.state==='wartet'||w.vers&&w.side!==u.side)continue;if(w.side===u.side?w.curSpeed>1&&!w.engaged:!u.reit&&!sp)continue;   // Nachbarn in derselben Reihe mit umgehen
       const wx=w.engaged&&w.sn>0?w.mx:w.cx,wz=w.engaged&&w.sn>0?w.mz:w.cz,lw=((wx-B.ox)*B.c-(wz-B.oz)*B.s)*sg,qw=(wx-B.ox)*B.s+(wz-B.oz)*B.c,g=w.rx+u.rx*.8+5.5;if(Math.abs(qw)<Q+w.rz+2&&Math.abs(lw-L)<g&&lw+g>L+.5){L=lw+g;neu=true;}}}return L;},weg=sg=>{const L=kante(sg),n=[sg*L,(a[1]>=0?1:-1)*Q],f=[sg*L,(b[1]>=0?1:-1)*Q],d1=Math.hypot(a[0]-n[0],a[1]-n[1]),d2=Math.hypot(n[0]-f[0],n[1]-f[1]),d3=Math.hypot(f[0]-b[0],f[1]-b[1]),wx=B.ox+sg*L*B.c,wz=B.oz-sg*L*B.s;return{L,n,f,k:d1+d2+d3+(Math.abs(wx)>FELD_X-4||Math.abs(wz)>FELD_Z-4?400:0)};};
     const p=weg(1),q=weg(-1);let sg=p.k<=q.k?1:-1;if(u.twK===best.i&&u.twS&&spielzeit-u.twZ<1&&(u.twS>0?p.k-q.k:q.k-p.k)<45)sg=u.twS;
-    if(!u.reit&&(sg>0?p:q).k>Math.hypot(b[0]-a[0],b[1]-a[1])+55)break;   // zu weit für Männer zu Fuß
+    if(!u.reit&&(sg>0?p:q).k>Math.hypot(b[0]-a[0],b[1]-a[1])+(sp?95:55))break;   // zu weit für Männer zu Fuß
     u.twK=best.i;u.twS=sg;u.twZ=spielzeit;const w=sg>0?p:q,z=a[0]*sg>=w.L-3||Math.hypot(a[0]-w.n[0],a[1]-w.n[1])<5?w.f:w.n;
     tx=Math.max(-FELD_X+3,Math.min(FELD_X-3,B.ox+z[0]*B.c+z[1]*B.s));tz=Math.max(-FELD_Z+3,Math.min(FELD_Z-3,B.oz-z[0]*B.s+z[1]*B.c));skip=best;hit=true;
   }
@@ -71,6 +71,22 @@ function blockWeg(u,x,z,tx,tz,vx,vz){   // Geschwindigkeit an den Blöcken entla
     vx=wx*B.c+wz*B.s;vz=-wx*B.s+wz*B.c;}
   _dx=vx;_dz=vz;
 }
+/* Freie Seite (29.12., Moritz: „Meine Einheiten taten sich schwer, in den Rücken zu fallen“): Greifen schon eigene Truppen dasselbe Ziel an und versperren den geraden Weg,
+   geht die nächste außen herum und packt an der freien Seite oder im Rücken an, statt sich hinten anzustellen. Nur Truppen des Spielers, nur auf freiem Feld. -> _wx,_wz */
+const ANL=[0,.9,-.9,1.4,-1.4,1.9,-1.9,2.4,-2.4,2.8,-2.8,Math.PI],_anB=[];
+function anlauf(u,T,dt){
+  if(WA||FLU||KIS[u.side]||u.ele||u.art||u.engaged||phase!=='schlacht'||T.state==='flieht'||u.fern&&u.mun>0){u.anl=null;return false;}
+  const tx=T.sn>0?T.mx:T.cx,tz=T.sn>0?T.mz:T.cz,dx=u.cx-tx,dz=u.cz-tz,d=Math.hypot(dx,dz),w0=Math.atan2(dx,dz);
+  if(u.anlZ!==T.i){u.anlZ=T.i;u.anl=null;u.anlT=0;u.anlF=false;}
+  if(u.anlF||d<9&&!u.anl)return false;
+  if((u.anlT-=dt)<=0){u.anlT=.5;_anB.length=0;
+    for(const v of U)if(v!==u&&v.side===u.side&&!gone(v)&&v.state!=='flieht'&&(v.engaged?v.foeU===T.i||v.nahE===T.i:v.atkT===T.i&&(v.anl||Math.hypot(v.cx-tx,v.cz-tz)<d-4)))_anB.push(v.anl?v.anl.w:Math.atan2((v.engaged?v.mx:v.cx)-tx,(v.engaged?v.mz:v.cz)-tz));
+    const frei=w=>_anB.every(b=>Math.abs(wrap(w-b))>.8);
+    if(u.anl?!frei(u.anl.w):true){u.anl=null;if(_anB.length&&!frei(w0))for(const a of ANL){const w=w0+a,R=Math.max(T.rx,T.rz)+u.rz+9;if(frei(w)&&Math.abs(tx+Math.sin(w)*R)<FELD_X-4&&Math.abs(tz+Math.cos(w)*R)<FELD_Z-4){u.anl={w};break;}}}}
+  if(!u.anl)return false;
+  const R=Math.max(T.rx,T.rz)+u.rz+9;_wx=tx+Math.sin(u.anl.w)*R;_wz=tz+Math.cos(u.anl.w)*R;
+  if(Math.abs(wrap(u.anl.w-w0))<.4||Math.hypot(_wx-u.cx,_wz-u.cz)<5){u.anl=null;u.anlF=true;return false;}   // an der freien Seite: jetzt zupacken
+  return true;}
 function bewegen(dt){
   bloeckeSuchen();
   for(const u of U){
@@ -87,7 +103,7 @@ function bewegen(dt){
     }
     if(phase==='ende'){u.curSpeed=0;continue;}
     if(u.atkT>=0){const T=U[u.atkT];
-      if(gone(T)){u.atkT=-1;u.hasDest=false;}else{u.destX=T.cx;u.destZ=T.cz;u.hasDest=true;}}
+      if(gone(T)){u.atkT=-1;u.hasDest=false;}else{if(anlauf(u,T,dt)){u.destX=_wx;u.destZ=_wz;}else{u.destX=T.cx;u.destZ=T.cz;}u.hasDest=true;}}
     if((u.engaged||u.qU>=0)&&u.linie){if(u.qU>=0)ringAnker(u,dt);else linienAnker(u,dt);u.curSpeed=0;u.loose=Math.max(0,u.loose-dt*.9);u.state=u.engaged?'kampf':'marsch';
       u.hoehe=H(u.cx,u.cz);u.cx=Math.max(-FELD_X,Math.min(FELD_X,u.cx));u.cz=Math.max(-FELD_Z,Math.min(FELD_Z,u.cz));if(HN){hindPush(u.cx,u.cz,1.5);u.cx=_hx;u.cz=_hz;}if(FLU&&flussPush(u.cx,u.cz,0)){u.cx=_hx;u.cz=_hz;}if(WA&&wandPush(u.cx,u.cz,BU?.3:0,BU?BU.v(u):false)){u.cx=_hx;u.cz=_hz;}continue;}
     if(u.engaged){   // Anker folgt den Kämpfenden

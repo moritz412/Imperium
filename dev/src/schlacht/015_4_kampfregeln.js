@@ -25,7 +25,7 @@ let aufT_=0;
 /* ---- Eingekesselt (28.12., Moritz: „Truppen ganz vernichten, nicht nur fliehen“): Wessen Mut bricht, der flieht nur, wenn ein Weg frei ist. Stehen ringsum Gegner dicht (mindestens drei, Lücke unter 130°)
    oder liegt hinter ihm tiefes Wasser, kämpft er weiter bis zum letzten Mann, mit sinkendem Kampfwert (KESSEL_MIN); im Gedränge schützt die Reihe nicht mehr, Treffer wirken voll. Öffnet sich ein Weg, flieht er doch. Gilt für beide Seiten.
    Im Sturm auf Städte aus: dort sind Mauern und Gassen überall nah (KESSEL_STURM). ---- */
-const KESSEL_R=26,KESSEL_MIN=.6,KESSEL_STURM=false;
+const KESSEL_R=26,KESSEL_MIN=.35,KESSEL_STURM=false;
 const _kw=[];
 function kesselZu(u){
   if(WA&&!KESSEL_STURM||u.ele||u.wagen||u.art||!u.engaged||u.sn<=0)return false;
@@ -38,16 +38,19 @@ function kesselZu(u){
   _kw.sort((p,q)=>p[0]-q[0]);let e=_kw[0][1],l=0;for(let k=1;k<n;k++){l=Math.max(l,_kw[k][0]-e);e=Math.max(e,_kw[k][1]);}l=Math.max(l,_kw[0][0]+TAU-e);
   return l<(u.kessel?3.2:2.3);   // zu bis 130° Lücke, wieder offen ab 185°
 }
-function kesselAn(u){u.kessel=true;u.kesZ=schlachtZ;u.kesT=0;zaehler.kessel=(zaehler.kessel||0)+1;ereignis('kriegsgeschrei',u.mx,u.mz);hinweis(u.side===0?u.name+' ist eingekesselt und kämpft bis zum Ende!':'Eingekesselt: '+u.name+' kann nicht mehr fliehen.');}
+function kesselAn(u){u.kessel=true;u.kesZ=schlachtZ;u.kesT=0;zaehler.kessel=(zaehler.kessel||0)+1;ereignis('kriegsgeschrei',u.mx,u.mz);hinweis(u.side===0?u.name+' ist eingekesselt!':'Eingekesselt: '+u.name+' kann nicht mehr fliehen.');}
+function ergeben(u){const n=u.strength;u.gefangen=(u.gefangen||0)+n;zaehler.ergeben=(zaehler.ergeben||0)+1;for(let s=0;s<PRO;s++){const id=u.i*PRO+s;if(sSt[id]<=S_FLIEH)soldatWeg(id);}u.fled=Math.max(0,u.fled-n);u.kessel=false;
+  hinweis(u.side===0?u.name+' streckt die Waffen.':u.name+' ergibt sich.');}
 function kesselTick(u,dt){
   if(u.morale>=FLIEH_MORAL+10){u.kessel=false;return;}   // wieder gefasst (Feldherr)
+  const kz=(schlachtZ-u.kesZ)/ZK;if(kz>14&&u.strength<=u.np*.4||kz>26){ergeben(u);return;}   // 29.12.: ausweglos und aufgerieben
   if(kesselZu(u)){u.kesT=0;return;}
   if((u.kesT+=dt)>4*ZK){u.kessel=false;if(u.morale<FLIEH_MORAL&&u.strength>0)floh(u);}
 }
-const kesselK=u=>(u.kessel?Math.max(KESSEL_MIN,.95-.006*(schlachtZ-u.kesZ)/ZK):1)*(u.umfK||1);
+const kesselK=u=>(u.kessel?Math.max(KESSEL_MIN,.9-.015*(schlachtZ-u.kesZ)/ZK):1)*(u.umfK||1);
 function floh(u){
   if(u.state==='flieht'||gone(u))return;
-  ereignis('horn',u.mx,u.mz);ereignis('flucht',u.mx,u.mz);u.state='flieht';u.atkT=-1;u.hasDest=false;u.stance='halten';u.engaged=false;u.kT=0;
+  if(u.fluchtZ==null)u.fluchtZ=schlachtZ;ereignis('horn',u.mx,u.mz);ereignis('flucht',u.mx,u.mz);u.state='flieht';u.atkT=-1;u.hasDest=false;u.stance='halten';u.engaged=false;u.kT=0;
   const e=naechster(u,true);let dx=0,dz=u.side===0?-1:1;
   if(e){dx=u.cx-e.cx;dz=u.cz-e.cz;const l=Math.hypot(dx,dz)||1;dx/=l;dz/=l;}
   u.fx=dx;u.fz=dz;u.fAng=Math.atan2(dx,dz);
@@ -189,7 +192,7 @@ function trefferWirkung(i,j){
   const ang=sUm[i]?0:Math.abs(wrap(Math.atan2(sX[i]-sX[j],sZ[i]-sZ[j])-sR[j]));   // Umfassende zählen wie von vorn, bis Formationen Wirkung bekommen (Stufe 2)
   const FD=formW(UD),zF=FD.zone?formZone(sX[i],sZ[i],UD):0;if(zF)formFlankeSagen(UD);
   const fm=Math.max(UD.lochT>0&&((sSlot[j]%UD.br)*BFN/UD.br|0)===UD.lochS?1.5:1,ang<1.15?1:ang<2.4?1.5:2,zF?zF===2?2:1.5:1);   // im Durchbruch trifft es wie aus der Flanke
-  const dmg=sDmg[i]*formK(UD,FD,zF?1:0,'dmg')*(UA.gen?L_GEN:1)*(UD.state==='flieht'&&UA.linie?L_JAGD:UD.state==='flieht'||UD.kessel||UA.ele||UD.ele?1:UA.linie&&UD.linie?(UD.flank<=1&&!zF&&UD.lochT<=0?L_WUNDE:L_SEITE)*(UD.leicht&&!UA.leicht?LEICHT_WUNDE:1):UA.reit&&UD.reit?L_RR:UD.reit?L_GEGEN:L_REITER)*(fm>1.6?1.35:fm>1?1.15:1)*(FLU&&imFurt(sX[j],sZ[j])?1.25:1)*(WA&&!BU&&sSide[j]!==WA.seite&&Math.abs(wandD(sZ[j],sX[j])-3)<9&&WA.o.length?.62:1);   // Sturm: an der Mauer kämpfen beide auf engem Raum, der Angreifer mit Schild voran;   // Furt: Abwehr ×0,8
+  const dmg=sDmg[i]*formK(UD,FD,zF?1:0,'dmg')*(UA.gen?L_GEN:1)*(UD.state==='flieht'&&UA.linie?L_JAGD:UD.state==='flieht'||UD.kessel?1+Math.min(1,.05*(schlachtZ-UD.kesZ)/ZK):UA.ele||UD.ele?1:UA.linie&&UD.linie?(UD.flank<=1&&!zF&&UD.lochT<=0?L_WUNDE:L_SEITE)*(UD.leicht&&!UA.leicht?LEICHT_WUNDE:1):UA.reit&&UD.reit?L_RR:UD.reit?L_GEGEN:L_REITER)*(fm>1.6?1.35:fm>1?1.15:1)*(FLU&&imFurt(sX[j],sZ[j])?1.25:1)*(WA&&!BU&&sSide[j]!==WA.seite&&Math.abs(wandD(sZ[j],sX[j])-3)<9&&WA.o.length?.62:1);   // Sturm: an der Mauer kämpfen beide auf engem Raum, der Angreifer mit Schild voran;   // Furt: Abwehr ×0,8
   sHP[j]-=dmg;zaehler.treffer++;stoss(j,sX[j]-sX[i],sZ[j]-sZ[i],sDmg[i]<.9?.1:.16);sZei[j]=Math.min(1,sZei[j]+.3);sZei[i]=Math.min(1,sZei[i]+.12);sFat[j]=Math.min(1,sFat[j]+.01*WFATK);
   if(sHP[j]>0)ereignis(sDmg[i]<.9?'schildstoss':U[sUnit[i]].def.speer?'speer':'treffer',sX[j],sZ[j]);
   if(Math.random()<.18)staub(sX[j],sZ[j],1,.9,.3);
@@ -721,6 +724,8 @@ function kampfTick(dt){
     u.pr=0;u.flank=1;
     for(let k=0;k<NU;k++)if(U[k].cnt[u.i]>(WA?2:u.reit&&U[k].reit?1:4)&&!gone(U[k])&&!(formW(U[k]).starr&&(U[k].flank>1||flankF(U[k],u)>1))){const f=flankF(u,U[k]);if(f>u.flank)u.flank=f;}
     if(u.qU===u.i)u.flank=1;formFlanke(u,dt);   // Ring: keine Flanke
+    let nG=0;for(let k=0;k<NU;k++)if(U[k].side!==u.side&&!gone(U[k])&&(U[k].cnt[u.i]>2||U[k].atkT===u.i&&U[k].engaged&&U[k].foeU===u.i))nG++;u.nG=nG;   // so viele Einheiten setzen ihr zu
+    if(u.engaged){const P=u.prot||(u.prot={a:schlachtZ,k:0,f:0,g:0,n:0,m:u.morale});P.k+=dt;if(u.flank>1)P.f+=dt;if(u.gedr>.3)P.g+=dt;if(nG>P.n)P.n=nG;}   // Schlachtbericht
     if(u.state==='flieht')continue;
     if(u.engaged&&u.foeU>=0){
       const F=U[u.foeU];
@@ -732,10 +737,12 @@ function kampfTick(dt){
       if(u.flank>1)u.morale-=(u.linie?(u.flank>1.6?MV_RUECKEN:MV_FLANKE):1.5)*formFlankMut(u)*frisch(u)*dt/ZK;      // Flanke / Rücken (im Sturm für frische Einheiten gedämpft)
       if(u.linie&&u.lnN)u.morale-=MV_MUEDE*(.5+u.muede)*dt/ZK;   // Zermürbung
       if(u.linie&&!WA){u.kaT=(u.kaT||0)+dt;u.morale-=MV_LANG*Math.min(1,u.kaT/(30*ZK))*dt/ZK;}   // 29.12. (Moritz: „halten viel zu lang stand“): je länger das Drücken dauert, desto schneller sinkt der Mut
+      if(!WA&&u.nG>1)u.morale-=MV_ZAHL*Math.min(5,u.nG-1)*dt/ZK;   // von mehreren Einheiten zugleich bedrängt
+      if(!WA&&u.reit&&!u.ele&&!F.reit){u.kaT=(u.kaT||0)+dt;u.morale-=MV_REITLANG*Math.min(1,u.kaT/(20*ZK))*dt/ZK;}   // Reiter leben vom Stoß, nicht vom Stehen
       if(u.fern&&!u.bajo&&!F.fern&&!WA&&(u.ein.epoche|0)<4)u.morale-=MV_SCHUETZ*(F.reit?1.5:1)*dt/ZK;   // 29.12.: Schützen mit Messer und Kurzschwert halten einer Nahkampftruppe nicht stand
     }else if(!u.engaged){if(u.kaT>0)u.kaT=Math.max(0,u.kaT-dt*1.5);u.morale=Math.min(u.def.mor,u.morale+(u.beschuss>0&&!WA?.3:1.2)*dt/ZK);}   // unter Beschuss fasst sich kaum jemand
     if(u.druck)u.morale-=u.druck*dt;   // nur für Tests: gleichmäßiger Moralverlust je Sekunde
-    if(u.aura>0||u.zaeh<1){const d=u.morale-u.m0;if(d<0)u.morale=u.m0+d*(1-.35*u.aura)*u.zaeh;   // Aura: Moralverlust ×0,65 (bei Stärke 1), Erholung schneller
+    const mH=mutHoch(u);if(u.aura>0||u.zaeh<1||mH>1){const d=u.morale-u.m0;if(d<0)u.morale=u.m0+d*(1-.35*u.aura)*u.zaeh*mH;   // Aura: Moralverlust ×0,65 (bei Stärke 1), Erholung schneller
       if(!u.engaged)u.morale=Math.min(u.def.mor,u.morale+.9*u.aura*dt/ZK);}
     if(u.festT>0){u.festT-=dt;if(u.morale<FLIEH_MORAL+2)u.morale=FLIEH_MORAL+2;}   // frisch gesammelt: kurz standfest
     if(u.anfT>0){u.anfT-=dt;if(u.anfT<0)u.anfT=0;}   // Anfeuern: Angriff ×1,2 (in reaktion), solange anfT läuft
