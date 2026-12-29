@@ -11,7 +11,7 @@ const NACHB=(()=>{let an=false,tot=false,fest=false,W=0,H_=0,A=null,B=null,C=nul
   geo.setAttribute('position',new THREE.Float32BufferAttribute([-1,-1,0,3,-1,0,-1,3,0],3));geo.setAttribute('uv',new THREE.Float32BufferAttribute([0,0,2,0,0,2],2));
   const VS='varying vec2 vU;void main(){vU=uv;gl_Position=vec4(position.xy,0.,1.);}',mk=(u,f,d)=>new THREE.ShaderMaterial({uniforms:u,defines:d||{},vertexShader:VS,fragmentShader:'varying vec2 vU;'+f,depthTest:false,depthWrite:false,toneMapped:false}),
    q=new THREE.Mesh(geo,null);q.frustumCulled=false;sc.add(q);
-  const mHell=mk({t:{value:null},p:{value:new THREE.Vector2()}},`uniform sampler2D t;uniform vec2 p;void main(){vec4 c=vec4(0.);for(int i=0;i<4;i++){vec2 o=vec2(i<2?-1.:1.,(i==0||i==2)?-1.:1.);c+=texture2D(t,vU+o*p);}c*=.25;
+  const mHell=mk({t:{value:null},p:{value:new THREE.Vector2()}},`uniform sampler2D t;uniform vec2 p;void main(){vec4 c=vec4(0.);for(int i=0;i<4;i++){vec2 o=vec2(i<2?-1.:1.,(i==0||i==2)?-1.:1.);vec4 e=texture2D(t,vU+o*p);if(dot(e.rgb,vec3(1.))<1.e4)c+=e;}c*=.25;
     #ifdef HDR
     float m=max(c.r,max(c.g,c.b)),glut=smoothstep(.22,.62,min(c.r,1.)-c.b)*smoothstep(.62,.95,c.r),hell=max(m-.97,0.)/max(m,.001)*1.15*(.35+.65*step(.5,c.a));
     #ifndef NACHT
@@ -39,7 +39,8 @@ void main(){if(texture2D(d,vU).x>=.99999){gl_FragColor=vec4(1.,1.,1.,1.);return;
    mAOw=mk({t:{value:null},d:{value:new THREE.Vector2()}},`uniform sampler2D t;uniform vec2 d;float tf(vec3 c){return (c.g*255.+c.b)*900./255.;}void main(){vec4 c=texture2D(t,vU);float z=tf(c.rgb),s=c.r,g=1.;for(int i=0;i<4;i++){float o=i<2?float(i)+1.:-(float(i)-1.);vec3 q=texture2D(t,vU+d*o).rgb;float w=max(0.,1.-abs(tf(q)-z)/(.35+z*.018))*(abs(o)>1.5?.5:1.);s+=q.r*w;g+=w;}gl_FragColor=vec4(s/g,c.g,c.b,1.);}`);
   const FRAG_HDR=`uniform sampler2D t,b,s,a;uniform float k,g,ao,bel,sat,kon,spu,gg,vg;uniform vec3 f,sh,hi,ab;uniform vec2 m,px;
 float ma(vec3 c){return max(c.r,max(c.g,c.b));}float lu(vec3 c){return dot(c,vec3(.299,.587,.114));}
-void main(){vec3 c=texture2D(t,vU).rgb;
+void main(){vec3 c=texture2D(t,vU).rgb;if(!(dot(c,vec3(1.))<1.e4))c=vec3(.05);   // ein einziger ungültiger Bildpunkt machte sonst über den Lichtschein das ganze Bild schwarz (29.12.)
+
 #ifdef FXAA
  {vec3 n=texture2D(t,vU+vec2(-.6,-.45)*px).rgb,o=texture2D(t,vU+vec2(.45,-.6)*px).rgb,p=texture2D(t,vU+vec2(-.45,.6)*px).rgb,r=texture2D(t,vU+vec2(.6,.45)*px).rgb;
   float lo=min(lu(c),min(min(lu(n),lu(o)),min(lu(p),lu(r)))),hh=max(lu(c),max(max(lu(n),lu(o)),max(lu(p),lu(r))));c=mix(c,(n+o+p+r)*.25,clamp((hh-lo-.06)*2.5,0.,.7));}
