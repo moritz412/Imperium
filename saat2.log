@@ -1,0 +1,18 @@
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.evaluate: TypeError: Cannot read properties of undefined (reading 'sar')
+    at wuchtTreffer (http://localhost:8772/dev/proto/schlacht_spiel.html?g=niedrig&gel=plain&klima=gemaessigt&saat=0:7598:35)
+    at geschossAufprall (http://localhost:8772/dev/proto/schlacht_spiel.html?g=niedrig&gel=plain&klima=gemaessigt&saat=0:5911:91)
+    at geschossSchritt (http://localhost:8772/dev/proto/schlacht_spiel.html?g=niedrig&gel=plain&klima=gemaessigt&saat=0:5963:57)
+    at schritt (http://localhost:8772/dev/proto/schlacht_spiel.html?g=niedrig&gel=plain&klima=gemaessigt&saat=0:7498:26)
+    at Object.rechne (http://localhost:8772/dev/proto/schlacht_spiel.html?g=niedrig&gel=plain&klima=gemaessigt&saat=0:13655:677)
+    at eval (eval at evaluate (:290:30), <anonymous>:1:156)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at lauf (/home/runner/work/Imperium/Imperium/dev/tests/bew_saat_t.js:17:33)
+    at async /home/runner/work/Imperium/Imperium/dev/tests/bew_saat_t.js:19:121
+
+Node.js v22.23.5
+ENDE 1 nach 41 s
