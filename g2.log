@@ -1,0 +1,48 @@
+Bild trag_amphore_vorn
+Bild trag_amphore_seite
+Trag amphore tragen_schulter
+Bild trag_korb_vorn
+Bild trag_korb_seite
+Trag korb tragen_korb
+Bild trag_sack_vorn
+Bild trag_sack_seite
+Trag sack tragen_schulter
+Bild trag_joch_vorn
+Bild trag_joch_seite
+Trag joch tragen_joch
+Bild trag_krug_vorn
+Bild trag_krug_seite
+Trag krug tragen_kopf
+Bild streif_mann_0
+Bild streif_mann_1
+Bild streif_mann_2
+Bild streif_mann_3
+Bild streif_mann_4
+Bild streif_mann_5
+Bild streif_alt_0
+Bild streif_alt_1
+Bild streif_alt_2
+Bild streif_alt_3
+Bild streif_alt_4
+Bild streif_alt_5
+Bild streif_frau_0
+Bild streif_frau_1
+Bild streif_frau_2
+Bild streif_frau_3
+Bild streif_frau_4
+Bild streif_frau_5
+Bild streif_amphore_0
+Bild streif_amphore_1
+Bild streif_amphore_2
+Bild streif_amphore_3
+Bild streif_amphore_4
+Bild streif_amphore_5
+Bild drei0
+Bild gespraech0
+Bild gespraech1
+(kein Bild: page.screenshot: Target page, context or browser has been closed)
+Bild gespraech2
+ABBRUCH page.evaluate: Target page, context or browser has been closed
+    at stell (/home/runner/work/Imperium/Imperium/dev/tests/mensch2_bild.js:18:31)
+    at /home/runner/work/Imperium/Imperium/dev/tests/mensch2_bild.js:30:11
+ENDE 124 nach 2400 s
