@@ -1,0 +1,6 @@
+ABBRUCH page.evaluate: TypeError: a.u is not iterable
+    at eval (eval at evaluate (:290:30), <anonymous>:1:58)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /home/runner/work/Imperium/Imperium/dev/tests/rest_t.js:8:17
+ENDE 1 nach 71 s

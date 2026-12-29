@@ -1,0 +1,8 @@
+KONSOLE Failed to load resource: net::ERR_FAILED
+FELD [1.5,1.3]
+ZAHL 1spiel {"calls":127,"tri":780558,"reihen":12000}
+ZAHL 2nah {"calls":109,"tri":884680,"reihen":12000}
+ZAHL 3mittel {"calls":153,"tri":781998,"reihen":12000}
+ZAHL 4hoch {"calls":181,"tri":783494,"reihen":12000}
+ZAHL 5tritt {"calls":138,"tri":782079,"reihen":12000}
+ENDE 0 nach 99 s

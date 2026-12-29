@@ -1,0 +1,294 @@
+PASS übliche Ordnung: Phalanx, Hopliten, freier Kampf, Römer ohne  ["sar","hoplit","frei","frei","","",""]
+PASS Kelten: Schildwall, Germanen mit Schwert: Keil  ["schildwall","keil"]
+PASS Wechsel dauert einige Sekunden  {"r":true,"a":null,"m":null,"t":2.000000000000007,"e":"schildwall","lauf":true,"abbruch":"schildwall"}
+PASS zweites Tippen während des Wechsels bricht ihn ab  "schildwall"
+PASS Hinweis beim ersten Flankentreffer auf die Phalanx  "Pikenphalanx wird in der Flanke getroffen – dort ist die Phalanx schwach."
+PASS im Nahkampf kein Wechsel, ein laufender Wechsel endet mit dem Kontakt  {"eng":true,"fa":null,"r":false,"faT":0}
+PASS spätere Epoche: Wechsel sofort wie bisher  {"L":["keil"],"r":true,"fa":"keil","fo":"attacke"}
+PASS Pfeile treffen die Phalanx deutlich härter als Schildwall und Schildkröte  [63.2,48.4,13.7]
+PASS i-Fenster: Stark gegen / Schwach gegen  {"t":"Sarissen-Phalanx\nStark gegen Fußvolk und Reiter von vorn\nSchwach gegen Flanke und Rücken, Geschosse, Hang und Wald","h":434,"u":656,"hoehe":834}
+PASS i-Fenster passt auf den Schirm  {"t":"Sarissen-Phalanx\nStark gegen Fußvolk und Reiter von vorn\nSchwach gegen Flanke und Rücken, Geschosse, Hang und Wald","h":434,"u":656,"hoehe":834}
+PASS Epoche 2: übliche Ordnung  ["speer","gewalt","haie","schwarm","",""]
+PASS Epoche 3: übliche Ordnung  ["gewalt","linie","attacke","","plaenkler",""]
+PASS Epoche 4: übliche Ordnung  ["linie","kolonne","plaenkler","attacke","linie",""]
+PASS Epoche 2: i-Fenster Speerlinie  {"t":"Speerlinie\nStark gegen Reiter von vorn\nSchwach gegen Flanke, Beschuss","u":656,"hoehe":834}
+PASS Epoche 3: i-Fenster Pikenhaufen  {"t":"Pikenhaufen\nStark gegen Reiter und Fußvolk von vorn\nSchwach gegen Pfeile und Kugeln","u":656,"hoehe":834}
+PASS Epoche 4: i-Fenster Feuerlinie  {"t":"Feuerlinie\nStark gegen Beschuss (dünnes Ziel)\nSchwach gegen Flanke, Rücken, Reiter von der Seite","u":656,"hoehe":834}
+PASS Epoche 2: Speerwall sofort, ohne Laufen, langsamer  {"r":true,"fa":"schildwall","lauf":true,"v":0.8}
+PASS Epoche 2: Ritter mit Knopf im Reiterkeil  "Reiterkeil\nStark gegen dünne Linien\nSchwach gegen tiefe Linien, Speere"
+PASS Tempo der Grundordnung gilt von Anfang an (Sarissen 0,95, Hopliten 0,88)  [0.95,0.88]
+PASS Pikeniere: „Speerwall“ statt „Schild an Schild“  "Speerwall: Spitzen nach vorn gesenkt; die Einheit läuft nicht."
+PASS Epoche 0: Flankenangriff bleibt Flankenangriff  {"eng":true,"flank":1.5,"umf":1.5,"dreh":0,"m":[48,62]}
+PASS Epoche 3: Flankenangriff bleibt Flankenangriff  {"eng":true,"flank":1.5,"umf":1.5,"dreh":0,"m":[48,62]}
+PASS Ein einzelner Angreifer aus 42 m: die Truppe wendet sich ihm von selbst zu  {"eng":true,"umf":0,"f":-0.08}
+PASS keine Fehler  []
+ERGEBNIS 24 ok, 0 fehlgeschlagen
+SETUP {"aid":1,"units":["sword 120","sword 120","spear 120","missile 100","cav 60","sword 120"],"ti":2,"prov":"Etrurien","owner":"etrusker","gar":11,"ep":0,"bdiff":1}
+PASS Aufbau: Heer und Ziel gefunden
+PASS S.bdiff gesetzt (Standard Normal)  bdiff=1
+RENDERER vor Schlacht {"g":211,"t":33,"enc":3000,"tm":0,"sh":false}
+KI bdiff 0 {"name":"Leicht","iv":2,"eigene":["Hastati I 40","Hastati II 40","Triarii I 40","Velites 33","Equites 20","Principes 40","Leibwache des Aulus Caecilius 20","Triarii II 40"],"gegner":["Miliz 40","Schützen 33","Garnison I 31","Garnison II 31","Leibwache des Arnth Seiante 20"],"atk":8.42,"def":8.24,"mor":54,"reserve":0,"eigeneGleich":true,"gegnerAngepasst":true,"eigenAtk":12.13}
+PASS Figuren geladen, Einheiten aus dem Heer  ["Hastati I 40","Hastati II 40","Triarii I 40","Velites 33","Equites 20","Principes 40","Leibwache des Aulus Caecilius 20","Triarii II 40"]
+PASS Leibwache des Feldherrn dabei (Name „Leibwache des …“)
+PASS Garnison beim Verteidiger  ["Miliz 40","Schützen 33","Garnison I 31","Garnison II 31","Leibwache des Arnth Seiante 20"]
+KI bdiff 3 {"name":"Sehr schwer","iv":0.5,"eigene":["Hastati I 35","Hastati II 35","Triarii I 35","Velites 29","Equites 18","Principes 35","Leibwache des Aulus Caecilius 20","Triarii II 35"],"gegner":["Miliz 40","Schützen 33","Garnison I 31","Garnison II 31","Leibwache des Arnth Seiante 20"],"atk":10.53,"def":10.33,"mor":77.2,"reserve":0,"eigeneGleich":true,"gegnerAngepasst":true,"eigenAtk":12.13}
+PASS Schwierigkeit wirkt auf die KI (Angriff Leicht < Sehr schwer)  Leicht atk 8.42 mor 54 iv 2 s | Sehr schwer atk 10.53 mor 77.2 iv 0.5 s, Reserve 0
+PASS Eigene Werte unverändert, nur die Gegner angepasst  eigene Seite = Kampagnenwerte, Gegner Leicht atk 8.42 def 8.24 / Sehr schwer atk 10.53 def 10.33
+PASS Speicher nach Rückzug: Geometrien/Texturen der Schlacht freigegeben  Kampagne vorher 211/33 · in der Schlacht 104/51 · nach Rückzug 2/0 (Geometrien/Texturen)
+PASS Rückzug räumt auf (kein ESCH/BATTLE, #esch leer, Leiste da, done)  {"esch":false,"battle":false,"hidden":true,"empty":0,"top":true,"done":0}
+LAUF 2b {"n":14,"wartet":4,"tags":[1,1,1,1],"men":[120,120,120]} Einheiten im Heer 12
+PASS R5: Heer mit 12 Einheiten -> Einheiten ab Nr. 10 als wartende Verstärkung angelegt  {"n":14,"wartet":4,"tags":[1,1,1,1],"men":[120,120,120]}
+PASS R5: Schlachtergebnis enthält die Verstärkung (nicht eingetroffen = unversehrt)  {"n":19,"ver":[[40,40,0],[40,40,0],[40,40,0],[31,31,0]],"tags":4}
+PASS R5: nicht eingetroffene Einheiten bleiben im Heer (nur Rückzugsverlust 12 %)  120,120,120 -> 106,106,106
+LAUF 3 {"name":"Normal","iv":1,"n":13,"tris":[8178,8992,6955,8731,7780,7352]}
+PASS Normal: KI-Intervall 1 s
+MITTEN {"phase":"schlacht","st":["0:27/27","0:27/27","0:27/27","0:23/23","0:14/14","0:27/27","0:20/20","0:27/27","1:40/40","1:33/33","1:31/31","1:31/31","1:20/20"],"fps":[0.4,0.2,0.9]}
+ENDE {"erg":"niederlage","zeit":631,"st":["0:1+22/27","0:0+22/27","0:0+26/27","0:0+19/23","0:0+14/14","0:0+22/27","0:0+16/20","0:0+23/27","1:33+0/40","1:33+0/33","1:0+0/31","1:0+23/31","1:20+0/20"],"weiter":true}
+PASS Endtafel mit Weiter-Knopf
+NACH SCHLACHT {"esch":false,"battle":false,"hidden":true,"kinder":0,"top":true,"done":0,"men1":[82,82,82,68,41,82],"men2":[70,67,79,56,41,67],"modal":"✕ Niederlage bei Tarquinii Etrurien · 300 v. Chr. Rom 57 gefallen von 437 Etrusker 105 gefallen von 352 Der Angriff i","r":{"g":112,"t":34,"enc":3000,"tm":0,"sh":false},"ratio":1,"pratio":1}
+PASS Zurück in der Kampagne, aufgeräumt
+PASS Männer der Einheiten verändert  82,82,82,68,41,82 -> 70,67,79,56,41,67
+ERFAHRUNG {"kills":null,"vor":[0,0,0,0,0,320],"nach":[138,120,110,104,99,422],"log":["Herausragend in der Schlacht: Hastati I mit 14 Abschüssen (+42 Erfahrung, jetzt Erprobt)."]}
+PASS Erfahrung nach der Schlacht gestiegen (R7: Abschüsse + Kampagnenwert)  0,0,0,0,0,320 -> 138,120,110,104,99,422
+PASS Feldherr-Ergebnis kommt in der Kampagne an (je Seite name/lebt/verwundet)  [{"name":"Aulus Caecilius","lebt":true,"verwundet":false},{"name":"Arnth Seiante","lebt":true,"verwundet":false}]
+PASS Schlussmodal der Kampagne (showBattle)  ✕ Niederlage bei Tarquinii Etrurien · 300 v. Chr. Rom 57 gefallen von 437 Etrusker 105 gefallen von 352 Der Angriff i
+PASS Renderer-Zustand wiederhergestellt  {"g":112,"t":34,"enc":3000,"tm":0,"sh":false} Pixelrate 1/1
+PASS Speicher: Geometrien/Texturen der Schlacht freigegeben  Geometrien 211 -> 112, Texturen 33 -> 34
+PASS Kampagne läuft nach der Schlacht weiter  ok T2
+PASS Schalter aus: alte Schlacht startet wie bisher  {"esch":false,"battle":true,"alt":true,"neu":false}
+PASS Keine Seiten-/Konsolenfehler
+ESCH-INTEG 24/24 in 477 s
+PASS 37 Kampagnen vorhanden  37
+PASS caesar: Start, Verweise, Bilder  []
+PASS caesar: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":59,"heimat":0}
+PASS caesar: Bauziele nach heutigen Regeln möglich  []
+PASS caesar: Aufgabenkette (12 Schritte) bis zum Sieg  "win"
+PASS caesar: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":12,"hauptstadtWeg":null}
+PASS caesar: keine Fehler in Konsole und Texten  []
+PASS republik: Start, Verweise, Bilder  []
+PASS republik: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":3,"heimat":0}
+PASS republik: Bauziele nach heutigen Regeln möglich  []
+PASS republik: Aufgabenkette (13 Schritte) bis zum Sieg  "win"
+PASS republik: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":3,"hauptstadtWeg":null}
+PASS republik: keine Fehler in Konsole und Texten  []
+PASS hannibal: Start, Verweise, Bilder  []
+PASS hannibal: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":51,"heimat":0}
+PASS hannibal: Bauziele nach heutigen Regeln möglich  []
+PASS hannibal: Aufgabenkette (10 Schritte) bis zum Sieg  "win"
+PASS hannibal: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":9,"hauptstadtWeg":null}
+PASS hannibal: keine Fehler in Konsole und Texten  []
+PASS karl: Start, Verweise, Bilder  []
+PASS karl: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":175,"heimat":0}
+PASS karl: Bauziele nach heutigen Regeln möglich  []
+PASS karl: Aufgabenkette (12 Schritte) bis zum Sieg  "win"
+PASS karl: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":18,"hauptstadtWeg":null}
+PASS karl: keine Fehler in Konsole und Texten  []
+PASS wikinger: Start, Verweise, Bilder  []
+PASS wikinger: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":-17,"heimat":0}
+PASS wikinger: Bauziele nach heutigen Regeln möglich  []
+PASS wikinger: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS wikinger: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":3,"hauptstadtWeg":null}
+PASS wikinger: keine Fehler in Konsole und Texten  []
+PASS kleopatra: Start, Verweise, Bilder  []
+PASS kleopatra: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":65,"heimat":0}
+PASS kleopatra: Bauziele nach heutigen Regeln möglich  []
+PASS kleopatra: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS kleopatra: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":6,"hauptstadtWeg":null}
+PASS kleopatra: keine Fehler in Konsole und Texten  []
+PASS kaleb: Start, Verweise, Bilder  []
+PASS kaleb: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":71,"heimat":0}
+PASS kaleb: Bauziele nach heutigen Regeln möglich  []
+PASS kaleb: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS kaleb: 20 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":20,"res":null,"why":"","provs":8,"hauptstadtWeg":null}
+PASS kaleb: Hauptstadt hält 20 Runden ohne Handeln  null
+PASS kaleb: keine Fehler in Konsole und Texten  []
+PASS augustus: Start, Verweise, Bilder  []
+PASS augustus: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":111,"heimat":0}
+PASS augustus: Bauziele nach heutigen Regeln möglich  []
+PASS augustus: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS augustus: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":22,"hauptstadtWeg":null}
+PASS augustus: keine Fehler in Konsole und Texten  []
+PASS cuauhtemoc: Start, Verweise, Bilder  []
+PASS cuauhtemoc: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":65,"heimat":0}
+PASS cuauhtemoc: Bauziele nach heutigen Regeln möglich  []
+PASS cuauhtemoc: Aufgabenkette (7 Schritte) bis zum Sieg  "win"
+PASS cuauhtemoc: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":2,"hauptstadtWeg":null}
+PASS cuauhtemoc: keine Fehler in Konsole und Texten  []
+PASS hundert: Start, Verweise, Bilder  []
+PASS hundert: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":217,"heimat":0}
+PASS hundert: Bauziele nach heutigen Regeln möglich  []
+PASS hundert: Aufgabenkette (7 Schritte) bis zum Sieg  "win"
+PASS hundert: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":26,"hauptstadtWeg":null}
+PASS hundert: keine Fehler in Konsole und Texten  []
+PASS harun: Start, Verweise, Bilder  []
+PASS harun: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":184,"heimat":0}
+PASS harun: Bauziele nach heutigen Regeln möglich  []
+PASS harun: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS harun: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":32,"hauptstadtWeg":null}
+PASS harun: keine Fehler in Konsole und Texten  []
+PASS saladin: Start, Verweise, Bilder  []
+PASS saladin: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":32,"heimat":0}
+PASS saladin: Bauziele nach heutigen Regeln möglich  []
+PASS saladin: Aufgabenkette (10 Schritte) bis zum Sieg  "win"
+PASS saladin: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":6,"hauptstadtWeg":null}
+PASS saladin: keine Fehler in Konsole und Texten  []
+PASS mongolen: Start, Verweise, Bilder  []
+PASS mongolen: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":0,"heimat":107}
+PASS mongolen: Bauziele nach heutigen Regeln möglich  []
+PASS mongolen: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS mongolen: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":6,"hauptstadtWeg":null}
+PASS mongolen: keine Fehler in Konsole und Texten  []
+PASS mansa: Start, Verweise, Bilder  []
+PASS mansa: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":97,"heimat":0}
+PASS mansa: Bauziele nach heutigen Regeln möglich  []
+PASS mansa: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS mansa: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":7,"hauptstadtWeg":null}
+PASS mansa: keine Fehler in Konsole und Texten  []
+PASS venedig: Start, Verweise, Bilder  []
+PASS venedig: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":0,"heimat":54}
+PASS venedig: Bauziele nach heutigen Regeln möglich  []
+PASS venedig: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS venedig: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":3,"hauptstadtWeg":null}
+PASS venedig: keine Fehler in Konsole und Texten  []
+PASS suleiman: Start, Verweise, Bilder  []
+PASS suleiman: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":613,"heimat":0}
+PASS suleiman: Bauziele nach heutigen Regeln möglich  []
+PASS suleiman: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS suleiman: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":40,"hauptstadtWeg":null}
+PASS suleiman: keine Fehler in Konsole und Texten  []
+PASS napoleon: Start, Verweise, Bilder  []
+PASS napoleon: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":201,"heimat":0}
+PASS napoleon: Bauziele nach heutigen Regeln möglich  []
+PASS napoleon: Aufgabenkette (10 Schritte) bis zum Sieg  "win"
+PASS napoleon: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":33,"hauptstadtWeg":null}
+PASS napoleon: keine Fehler in Konsole und Texten  []
+PASS kastilien: Start, Verweise, Bilder  []
+PASS kastilien: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":130,"heimat":0}
+PASS kastilien: Bauziele nach heutigen Regeln möglich  []
+PASS kastilien: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS kastilien: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":11,"hauptstadtWeg":null}
+PASS kastilien: keine Fehler in Konsole und Texten  []
+PASS portugal: Start, Verweise, Bilder  []
+PASS portugal: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":0,"heimat":64}
+PASS portugal: Bauziele nach heutigen Regeln möglich  []
+PASS portugal: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS portugal: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":5,"hauptstadtWeg":null}
+PASS portugal: keine Fehler in Konsole und Texten  []
+PASS ostindien: Start, Verweise, Bilder  []
+PASS ostindien: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":0,"heimat":78}
+PASS ostindien: Bauziele nach heutigen Regeln möglich  []
+PASS ostindien: Aufgabenkette (10 Schritte) bis zum Sieg  "win"
+PASS ostindien: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":3,"hauptstadtWeg":null}
+PASS ostindien: keine Fehler in Konsole und Texten  []
+PASS akbar: Start, Verweise, Bilder  []
+PASS akbar: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":57,"heimat":0}
+PASS akbar: Bauziele nach heutigen Regeln möglich  []
+PASS akbar: Aufgabenkette (10 Schritte) bis zum Sieg  "win"
+PASS akbar: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":5,"hauptstadtWeg":null}
+PASS akbar: keine Fehler in Konsole und Texten  []
+PASS pachacutec: Start, Verweise, Bilder  []
+PASS pachacutec: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":59,"heimat":0}
+PASS pachacutec: Bauziele nach heutigen Regeln möglich  []
+PASS pachacutec: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS pachacutec: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":1,"hauptstadtWeg":null}
+PASS pachacutec: keine Fehler in Konsole und Texten  []
+PASS usa: Start, Verweise, Bilder  []
+PASS usa: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":75,"heimat":0}
+PASS usa: Bauziele nach heutigen Regeln möglich  []
+PASS usa: Aufgabenkette (10 Schritte) bis zum Sieg  "win"
+PASS usa: 20 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":20,"res":null,"why":"","provs":1,"hauptstadtWeg":null}
+PASS usa: Hauptstadt hält 20 Runden ohne Handeln  null
+PASS usa: keine Fehler in Konsole und Texten  []
+PASS nuernberg: Start, Verweise, Bilder  []
+PASS nuernberg: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":0,"heimat":38}
+PASS nuernberg: Bauziele nach heutigen Regeln möglich  []
+PASS nuernberg: Aufgabenkette (11 Schritte) bis zum Sieg  "win"
+PASS nuernberg: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":1,"hauptstadtWeg":null}
+PASS nuernberg: keine Fehler in Konsole und Texten  []
+PASS berlin: Start, Verweise, Bilder  []
+PASS berlin: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":1,"heimat":66}
+PASS berlin: Bauziele nach heutigen Regeln möglich  []
+PASS berlin: Aufgabenkette (11 Schritte) bis zum Sieg  "win"
+PASS berlin: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":3,"hauptstadtWeg":null}
+PASS berlin: keine Fehler in Konsole und Texten  []
+PASS nobunaga: Start, Verweise, Bilder  []
+PASS nobunaga: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":0,"heimat":55}
+PASS nobunaga: Bauziele nach heutigen Regeln möglich  []
+PASS nobunaga: Aufgabenkette (12 Schritte) bis zum Sieg  "win"
+PASS nobunaga: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":1,"hauptstadtWeg":null}
+PASS nobunaga: keine Fehler in Konsole und Texten  []
+PASS temujin: Start, Verweise, Bilder  []
+PASS temujin: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":0,"heimat":123}
+PASS temujin: Bauziele nach heutigen Regeln möglich  []
+PASS temujin: Aufgabenkette (10 Schritte) bis zum Sieg  "win"
+PASS temujin: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":1,"hauptstadtWeg":null}
+PASS temujin: keine Fehler in Konsole und Texten  []
+PASS dreibund: Start, Verweise, Bilder  []
+PASS dreibund: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":40,"heimat":0}
+PASS dreibund: Bauziele nach heutigen Regeln möglich  []
+PASS dreibund: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS dreibund: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":1,"hauptstadtWeg":null}
+PASS dreibund: keine Fehler in Konsole und Texten  []
+PASS atahualpa: Start, Verweise, Bilder  []
+PASS atahualpa: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":0,"heimat":39}
+PASS atahualpa: Bauziele nach heutigen Regeln möglich  []
+PASS atahualpa: Aufgabenkette (11 Schritte) bis zum Sieg  "win"
+PASS atahualpa: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":1,"hauptstadtWeg":null}
+PASS atahualpa: keine Fehler in Konsole und Texten  []
+PASS yisunsin: Start, Verweise, Bilder  []
+PASS yisunsin: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":-14,"heimat":0}
+PASS yisunsin: Bauziele nach heutigen Regeln möglich  []
+PASS yisunsin: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS yisunsin: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":3,"hauptstadtWeg":null}
+PASS yisunsin: keine Fehler in Konsole und Texten  []
+PASS kublai: Start, Verweise, Bilder  []
+PASS kublai: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":98,"heimat":0}
+PASS kublai: Bauziele nach heutigen Regeln möglich  []
+PASS kublai: Aufgabenkette (11 Schritte) bis zum Sieg  "win"
+PASS kublai: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":11,"hauptstadtWeg":null}
+PASS kublai: keine Fehler in Konsole und Texten  []
+PASS zhenghe: Start, Verweise, Bilder  []
+PASS zhenghe: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":243,"heimat":0}
+PASS zhenghe: Bauziele nach heutigen Regeln möglich  []
+PASS zhenghe: Aufgabenkette (10 Schritte) bis zum Sieg  "win"
+PASS zhenghe: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":15,"hauptstadtWeg":null}
+PASS zhenghe: keine Fehler in Konsole und Texten  []
+PASS naresuan: Start, Verweise, Bilder  []
+PASS naresuan: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":0,"heimat":71}
+PASS naresuan: Bauziele nach heutigen Regeln möglich  []
+PASS naresuan: Aufgabenkette (8 Schritte) bis zum Sieg  "win"
+PASS naresuan: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":1,"hauptstadtWeg":null}
+PASS naresuan: keine Fehler in Konsole und Texten  []
+PASS haudenosaunee: Start, Verweise, Bilder  []
+PASS haudenosaunee: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":-14,"heimat":0}
+PASS haudenosaunee: Bauziele nach heutigen Regeln möglich  []
+PASS haudenosaunee: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS haudenosaunee: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":1,"hauptstadtWeg":null}
+PASS haudenosaunee: keine Fehler in Konsole und Texten  []
+PASS tzitzi: Start, Verweise, Bilder  []
+PASS tzitzi: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":-8,"heimat":0}
+PASS tzitzi: Bauziele nach heutigen Regeln möglich  []
+PASS tzitzi: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS tzitzi: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":1,"hauptstadtWeg":null}
+PASS tzitzi: keine Fehler in Konsole und Texten  []
+PASS amanirenas: Start, Verweise, Bilder  []
+PASS amanirenas: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":0,"heimat":32}
+PASS amanirenas: Bauziele nach heutigen Regeln möglich  []
+PASS amanirenas: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS amanirenas: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":3,"hauptstadtWeg":null}
+PASS amanirenas: keine Fehler in Konsole und Texten  []
+PASS askia: Start, Verweise, Bilder  []
+PASS askia: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":0,"heimat":81}
+PASS askia: Bauziele nach heutigen Regeln möglich  []
+PASS askia: Aufgabenkette (8 Schritte) bis zum Sieg  "win"
+PASS askia: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":1,"hauptstadtWeg":null}
+PASS askia: keine Fehler in Konsole und Texten  []
+PASS Jede Kampagne hat mindestens zwei zusätzliche Entscheidungen, Orte der Heeresziele gültig  {"o":[],"ohne":[]}
+PASS Schonfrist: nur fremde Mächte, nur 20 Runden, nur USA und Kaleb  {"schon":[true,false],"nach":false,"fremd":false,"voll":134,"soll":134,"log":true,"w":[134,67,7,0,0]}
+PASS Heimat-Sold läuft nach dem Sieg in 20 Runden aus, mit Meldung  {"schon":[true,false],"nach":false,"fremd":false,"voll":134,"soll":134,"log":true,"w":[134,67,7,0,0]}
+PASS Entscheidung mit Kosten: ohne Gold nichts, mit Gold Heer, nur einmal  {"arm":true,"heer":true,"gold":400,"einmal":true,"moschee":true,"islam":"islam","fakt":3,"bund":[0,1]}
+PASS Mansa Musa: Lehmmoschee in Niani baubar, Glaube passt zur Pilgerfahrt  [true,"islam"]
+PASS Portugal: drei Faktoreien möglich  3
+Dauer 184 s
+231/231
+ENDE 0 nach 767 s

@@ -1,0 +1,25 @@
+PASS Bogen, Langbogen, Armbrust: Feuerpfeile  [["A7_toxotes",["feuerpfeil"]],["M2_langbogen",["feuerpfeil"]],["M2_armbrust",["feuerpfeil"]]]
+PASS Schwert, Wurfspeer, Reiter, Phalanx, Elefant, Westafrika: nicht  [["A1_hastatus",["schildkroete","salve"]],["A1_veles",[]],["M4_af_bogen",[]]]
+PASS Knopf da, ein Tipp an, ein Tipp aus  ["PfeileFeuerpfeileFeuerpfeile · aus","PfeileFeuerpfeileFeuerpfeile · an","PfeileFeuerpfeileFeuerpfeile · aus"]
+PASS An: kürzer und ungenauer; aus: wie vorher  [[126.49999999999999,1],[88.54999999999998,1.5],[126.49999999999999,1]]
+PASS Gruppe: alle drei zusammen an und aus  [[true,true,true],[false,false,false]]
+PASS Salven: gemeinsam in höchstens 0,6 s, dann Pause  {"eng":[32,32,32,32,32],"salven":5,"dauer":[0.75,0.75,0.85,0.75,0.85],"mann":[33,33,33,33,33],"abstand":[8.7,8.6,8.8,8.6]}
+PASS Pferde scheuen  {"sch":21,"m":38.739024633881684}
+PASS KI im offenen Feld nutzt sie nicht  0
+PASS Trockenes Feld kann brennen  {"feld":1,"brennt":6,"laeufe":2}
+PASS regen: Knopf nicht verfügbar, mit Grund  {"t":"Nicht bei RegenFeuerpfeile bei Regen nicht","r":false,"fp":false}
+PASS schnee: Knopf nicht verfügbar, mit Grund  {"t":"Nicht bei SchneeFeuerpfeile bei Schnee nicht","r":false,"fp":false}
+PASS Ohne Feuerpfeile brennt der Rammbock nicht  {"ram0":true,"ram":true,"offen":false,"t":180,"fp":0}
+PASS Feuerpfeile setzen den Rammbock in Brand  {"ram0":true,"ram":false,"offen":false,"t":87,"fp":174}
+PASS KI-Verteidiger setzt sie gegen den Rammbock ein  {"ram0":true,"ram":false,"offen":false,"t":89,"fp":21}
+PASS keine Seitenfehler  []
+15/15
+PASS Belagerungsturm erreicht die Mauer  {"da":true,"t":51,"d":10,"str":40}
+PASS Turm an der Mauer brennt ab, Weg über ihn ist weg  {"da":true,"weg":true,"nachS":35,"turm":1,"leiter":false,"abstand":1,"mun":[42,52],"schuetzen":[33,33]}
+PASS Leitern brennen  {"brand":1,"leiter":false,"t":156,"str":40}
+PASS Dächer in der Stadt fangen Feuer  {"dach":1,"mun":[297,329],"fz":4}
+PASS Holztor: zwei Einheiten brennen es in 3 bis 4 min ab  {"h0":144,"h":[130,109,89,68,48,27,6],"offen":true,"t":220,"ab":6,"mun":[0,0]}
+PASS Burg: Mauerschützen schalten Feuerpfeile, Rammbock brennt  {"burg":true,"q":true,"ram0":true,"befehl":true,"ram":false,"offen":false,"wehr":[true,true],"fp":[true,true],"brand":1,"t":32,"str":39}
+PASS keine Seitenfehler  []
+7/7
+ENDE 0 nach 139 s
