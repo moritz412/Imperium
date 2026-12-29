@@ -18,7 +18,7 @@ class Figur:
         for h in (rechts, links):
             if h: Q = d['H_' + ('faust' if h in ('schwert', 'speer', 'bogen') else 'faustl' if art in ('bogen', 'r_bogen', 'muskete', 'armbrust', 'stange', 'zweihand', 'pike', 'fahne') else h) if s.griff else 'H_' + h]; k = np.abs(Q - P0).max(1) > 1e-4; k &= (P0[:, 0] < 0) if h in ('schwert', 'speer', 'bogen') else (P0[:, 0] > 0); P[k] = Q[k]; s.__dict__['G' + ('r' if h in ('schwert', 'speer', 'bogen') else 'l')] = d['G_' + h]
         kn = rasse + '_reif'; kp = os.path.join(ordner, 'koerper_%s.npz' % kn)   # reife Koepfe (25.12.2026); fehlt die Datei, bleibt der bisherige Kopf
-        s.kopf3 = 'a' if not kopfn and kit and os.environ.get('KOPF3', '1') == '1' else None; s.ordner = ordner
+        s.kopf3 = gesicht3d.mensch(kit) if not kopfn and kit and os.environ.get('KOPF3', '1') == '1' else None; s.ordner = ordner
         if s.kopf3: s.rasse = rasse; s.feld3 = gesicht3d.feld(s.kopf3, ordner, kit, rasse=rasse); kp = os.path.join(ordner, 'koerper_k_v3%s.npz' % kit); gesicht3d.lege(s.kopf3, ordner, 'v3' + kit, D=s.feld3)
         if kopfn: kp = os.path.join(ordner, 'koerper_k_%s.npz' % kopfn)   # eigener Kopf je Person (koepfe.py)
         if rasse != 'eu' or os.path.exists(kp):   # Kopfform der anderen Grundnetze, an unser Skelett verschoben
