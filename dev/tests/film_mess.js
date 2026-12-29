@@ -30,7 +30,7 @@ function seiteMess(PRO_){
         let d=0;for(let v=0;v<b.P.length;v+=3)d=Math.max(d,Math.hypot(b.P[v]-a.P[v],b.P[v+1]-a.P[v+1],b.P[v+2]-a.P[v+2]));
         if(d>.45)zaehl('posen',b);
         const w=Math.atan2(Math.sin(b.r-a.r),Math.cos(b.r-a.r));if(Math.abs(w)>.26)zaehl('blick',b);
-        if(k>1){const z=h[k-2],ax=b.x-2*a.x+z.x,az=b.z-2*a.z+z.z;if(Math.hypot(ax,az)>.09)zaehl('ruck',b);}}
+        if(k>1){const z=h[k-2],ax=b.x-2*a.x+z.x,az=b.z-2*a.z+z.z;if(Math.hypot(ax,az)>.09&&b.st!=='tot'&&b.st!=='sturz')zaehl('ruck',b);}}
       const s=h.findIndex(q=>q.st==='tot'||q.st==='sturz');
       if(s>0){const a=h[s-1],e=h[h.length-1];const mitte=q=>{let x=0,z=0,unten=9;for(let v=0;v<q.P.length;v+=3){x+=q.P[v];z+=q.P[v+2];unten=Math.min(unten,q.P[v+1]);}const m=q.P.length/3,c=Math.cos(q.r),sn=Math.sin(q.r);x/=m;z/=m;return[q.x+x*c+z*sn,q.z-x*sn+z*c,unten+q.y];};
         const m0=mitte(a);let hoch=0,weg=0;for(let k=s;k<h.length;k++){const m=mitte(h[k]);hoch=Math.max(hoch,m[2]);weg=Math.max(weg,Math.hypot(m[0]-m0[0],m[1]-m0[1]));}

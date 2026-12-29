@@ -189,9 +189,10 @@ window.SZENEN=(()=>{
   const feld=(M,lx,lz)=>{const L=norm(lx,lz);return{M,L,N:[L[1],-L[0]]};};   // +N zeigt im Bild nach links, A kommt von rechts, B von links
   const TH=1.45;   // Aufprall nach so vielen Sekunden (davon VOR Sekunden vor dem ersten Bild)
   const VOR=.55,TS=TH-VOR;
-  const tempoStoss=t=>t<TS-.12?1:t<TS+.75?.42:1;
+  const rampe=(t,a,d)=>{const k=Math.max(0,Math.min(1,(t-a)/d));return k*k*(3-2*k);};
+  const tempoStoss=t=>1-.58*(rampe(t,TS-.3,.35)-rampe(t,TS+.7,.45));   // Zeitlupe weich hinein und heraus
   /* Film-Sekunde des Aufpralls (fuer das Ruetteln) */
-  const beben=(t,k)=>{const d=t-TS-.05;return d<0?0:k*Math.exp(-d*4.5);};
+  const beben=()=>0;   // das Ruetteln wirkte als Zittern (gemessen: Kameraruck 11 cm je Bild)
   /* Fusstruppen beider Seiten im Sturm */
   const sturm=(F,hieb,o)=>{const O=Object.assign({von:-3,bis:24,glieder:6,dl:.92,v:3.9,halt:.5,helden:[]},o);return Object.assign({},F,{hieb,staub:O.staub||1,abst:O.halt+.12,baue(B){
     for(const s of[1,-1]){const vor=B.vorrat(s>0?0:1,false);let k=0;
@@ -248,7 +249,7 @@ window.SZENEN=(()=>{
           const{sRt,sX,sZ,sSt,S_FORM}=A,rt=H_.A.filter(a=>sRt[a.id]&&a.st!=='sturz'&&a.vn>1.5);
           for(const a of H_.A){if(sRt[a.id]||a.st==='tot'||a.blick!==1&&!a.f)continue;if(sSt[a.id]!==S_FORM)continue;
             for(const b of rt){const dx=sX[a.id]-sX[b.id],dz=sZ[a.id]-sZ[b.id],vor=-dx,quer=dz;if(vor>-.3&&vor<1.5&&Math.abs(quer)<.8){H_.umsetzen(a,R);a.vl=quer*2.5;H_.stirb(a,1,H_.rnd(1,2.1));break;}}}}})},
-      STOSSLICHT(GOLD,200,24,{bel:1.05,nebel:[.0025,.6,7,.85]}),{tempo:t=>t<TS-.1?1:t<TS+.9?.55:1});
+      STOSSLICHT(GOLD,200,24,{bel:1.05,nebel:[.0025,.6,7,.85]}),{tempo:t=>1-.45*(rampe(t,TS-.25,.35)-rampe(t,TS+.8,.45))});
     Z.flanke.nach=1.9;   // Standbild: erst nach dem Einschlag
     Z.flanke.kams=[t=>{const k=Math.min(1,t/3.6);return{p:[mix(17,12,k),mix(6,4.8,k),-59.5],l:[2,.6,-52.4],fov:34,f:11,auf:.015,beben:beben(t,.06),schatten:[2,-52,34]};}];}
 
