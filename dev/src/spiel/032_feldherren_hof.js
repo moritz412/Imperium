@@ -385,6 +385,8 @@ const RUL_TRAITS={
 // v484 (28.12.): Rom aus der Kampagne besuchen, Stadtteil hinter dem Baumenue, neue Einwohner mit feinen Koepfen und Stoffen
 // v485 (28.12.): Rom mit neuen Haeusern, Himmel und Licht; Getreidefelder neu; Pferde, Plaenkler, Holztor verbessert
 // v486 (28.12.): Rom rechnet wieder so schnell wie vor der neuen Grafik; Regen und Schnee stimmen; Stadtteilbilder neu
+// v487 (29.12.): Einwohner in Rom tragen Kruege, Koerbe und Joch mit festen Griffen, Standbein und Statur, weichere Baerte
+// v488 (29.12.): Kinomomente in der Schlacht: kurze Zeitlupe bei Zusammenstoss, Flanke, Tor und Entscheidung, abschaltbar
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},

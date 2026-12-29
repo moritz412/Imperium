@@ -68,8 +68,8 @@ def haut(p, n, G, ton='hell', bart=.5, haarf=(.17, .11, .07), alter=.7, s=0.):
     st_ = fbm(np.stack([x * 1.6 - z, z * .25 + x * .2, y * .2], 1), 520, 2, s + 13); c = mix(c, hf * .55 + b * .05, np.clip(br * (.28 + 1.45 * st_), 0, 1) * .90); h = h + br * .0012 * bst
     # Bart
     bg = ss(mu[2] + .021, mu[2] + .006, z) * ss(-.02, -.055, y) * kopf * ss(1.505, 1.53, z); ob = np.exp(-((x / .028) ** 4 + ((z - mu[2] - .0125) / .006) ** 2)) * vorn; koteletten = ss(-.012, -.03, y) * ss(-.075, -.06, y) * ss(e[2] + .01, e[2] - .02, z) * ss(1.51, 1.54, z) * (x > .045)
-    bg = np.clip(np.maximum(np.maximum(bg, ob), koteletten) * (1 - lip * .9), 0, 1); st = fbm(p * [1, 1, .35], 380, 2, s + 11)
-    bd = bg * (np.clip(bart * 1.5 * (.45 + st), 0, .97) if bart > .3 else bart * 1.1); c = mix(c, hf * (.65 + .6 * st)[:, None], bd); h = h + bg * bart * st * .0022; r = r + bg * .2
+    bg = np.clip(np.maximum(np.maximum(bg, ob), koteletten) * (1 - lip * .9), 0, 1); st = fbm(p * [1, 1, .28], 420, 2, s + 11); bg = np.clip(bg * (1 + 1.1 * (fbm(p, 120, 3, s + 33) - .5)), 0, 1) ** 1.3
+    bd = bg * (np.clip(bart * (.35 + st), 0, .78) if bart > .3 else bart * .8); c = mix(c, hf * (.75 + .8 * st)[:, None] + b * .14, bd); h = h + bg * bart * (st - .3) * .003; r = r + bg * .2
     # Knie, Ellbogen, Knoechel, Staub
     c = c * (1 - .22 * ss(.16, .02, z) - .10 * fbm(p, 7, 2, s + 13))[:, None]
     return M(len(p), np.clip(c, 0, 1), h, np.clip(r, .3, 1))

@@ -242,6 +242,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 #esch .balken i{display:block;height:100%;width:0;background:linear-gradient(#e6bd6c,#a8722a)}
 
 #esch #regie{position:absolute;inset:0;z-index:60;pointer-events:none;opacity:0;transition:opacity .25s}#esch #regie.an{opacity:1;pointer-events:auto}#esch #regie i{position:absolute;left:0;right:0;height:0;background:#050505;transition:height .45s cubic-bezier(.2,.7,.2,1)}#esch #regie i:first-child{top:0}#esch #regie i:nth-child(2){bottom:0}#esch #regie.an i{height:11.5vh}#esch #regie small{position:absolute;right:22px;bottom:4vh;color:#cfc6b2;font:500 14px/1 Alegreya,serif;opacity:.7}
+#esch #regie.kino.an i{height:7vh}#esch #regie u{position:absolute;inset:0;background:#050505;opacity:0;text-decoration:none;pointer-events:none}#esch #regie i,#esch #regie small{z-index:1}
 #esch.regie>*:not(#regie):not(#eingabe){opacity:0!important;pointer-events:none!important;transition:opacity .25s}
 #esch #ortsch{position:fixed;left:0;top:0;display:none;pointer-events:none;text-align:center;white-space:nowrap;z-index:1;text-shadow:0 1px 3px #000,0 0 8px #000,0 0 14px #000}#esch #ortsch b{display:block;font:700 17px/1.2 var(--f1);color:var(--oc,#e9c277)}#esch #ortsch span{font:500 13.5px/1.2 var(--f2)}#esch #ortsch i{display:block;height:4px;margin:4px 20px 0;border-radius:2px;background:#0009;box-shadow:0 0 0 1px #a07a3e88}#esch #ortsch u{display:block;height:100%;width:0;border-radius:2px;background:var(--oc,#e9c277)}
 #esch #ortsch svg{display:none;width:30px;height:30px;margin:0 auto;padding:5px;border-radius:50%;background:#15110bcc;border:2px solid var(--oc,#e9c277);fill:none;stroke:var(--oc,#e9c277);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
@@ -1557,6 +1558,8 @@ if(blN<1.0){mat4 skO=skinClip(aAnimAlt+zv,mod(aLoop.y,2.0));skM=skO+(skM-skO)*bl
 if(aVG<254.5&&mod(floor(aVG/exp2(lk)+0.001),2.0)<0.5)skM=mat4(0.0);`;
 /* 28.12.: Elefantenführer (aLoop.y+2) spreizen die Beine um den breiten Hals, sonst verschwinden sie im Tier. Knochen 2–5 und 27–30 = Beine */
 const SPREIZ=`if(aLoop.y>1.5){float bw=0.0;for(int i=0;i<4;i++){float b=aBone[i];if((b>1.5&&b<5.5)||(b>26.5&&b<30.5))bw+=aWeight[i];}transformed.x+=sign(position.x)*bw*.27*clamp((.99-transformed.y)/.34,0.0,1.0);}
+if(uLooks>0.5&&aLoop.x>2.0){float hw=0.0;for(int i=0;i<4;i++){if(aBone[i]<0.5)hw+=aWeight[i];}   // 29.12. Einwohner unterwegs: der Rock schwingt verzögert nach (nur Stoff hängt am Becken)
+float rk=smoothstep(0.0,0.5,hw)*smoothstep(1.0,0.45,position.y),ph=6.2832*fract(max(uTime-aAnim.z,0.0)*aAnim.w*30.0/aAnim.y)*2.0;transformed.z+=rk*.045*sin(ph-1.4);transformed.x+=rk*.022*sin(ph*.5-1.0);}
 if(aLoop.w>0.5){float sx=mod(aLoop.w,256.0)/200.0-0.635,sz=floor(aLoop.w/256.0)/200.0-0.635,hh=max(transformed.y-0.45,0.0);transformed.x+=sx*hh;transformed.z+=sz*hh;transformed.y-=length(vec2(sx,sz))*0.15*clamp(transformed.y,0.0,1.0);}`;   // Treffer (aLoop.w): Oberkörper gibt nach, die Unterschenkel bleiben stehen
 let BLOCK=0;const GEW={value:null};   // Zeilen je Haltungsblock (b2_zivil); Webstruktur fuer Stoff in der Naehe (ambientCG Fabric030, CC0)
 function bewegung(d,b64){if(d.block)BLOCK=d.block;   // b2_*.json -> Animations-Textur (4 Spalten je Knochen, three-Achsen) wie bisher
@@ -2806,7 +2809,7 @@ if(RI&&!BU){RI.torN=()=>{let b=1e9;for(const i of RI.tor){const d=dS(_wgs,i*RI.s
 // Führung des Computers im Ring: der Hauptstoß geht aufs Haupttor, bei großem Heer ein zweiter Keil aufs nächste Nebentor (geballt statt überall ein bisschen)
 if(RI)RI.keil=u=>{const T=[...RI.tor].map(i=>RI.wrapS(i*RI.seg)).sort((a,b)=>Math.abs(a)-Math.abs(b)),n=U.filter(v=>v.side===angr()&&!v.def.reit&&!v.art&&!v.fern).length;if(T.length<2||n<6)return 0;return u.i%3===2?T[1+GSAAT%(T.length-1)]:0;};
 function wandReset(){const sch=Math.max(0,Math.min(1,+GEL.mauer.schaden||0));WA.o.length=0;WA.towU=WA.towQ=null;for(const q of WA.L){q.hp=q.max*(1-sch*.6);q.offen=q.leiter=false;q.stein=0;}if(WA.neu)WA.neu(null);if(sch>=.75)wandOffen(BU?WA.L[0]:RI?WA.L.find(q=>q.id===2):WA.L[sch>.9?1:5]);if(GEL.mauer.toroffen&&!BU){const q=WA.L.find(q=>RI?q.id===0:!q.k);if(q)wandOffen(q);}}   // toroffen: eine bestochene Wache hat das Haupttor geöffnet (Geheimauftrag)
-function wandOffen(q){if(q.offen)return;if(!q.k&&phase==='schlacht')setTimeout(()=>{if(!abbauT)augenblick('tor',q.x);},250);q.offen=true;q.hp=0;q.leiter=false;for(let i=WA.o.length-1;i>=0;i--)if(WA.o[i].q===q)WA.o.splice(i,1);WA.o.push({q,x:q.x,s:qs(q),hw:q.k?5.2:2.9,art:q.k?'bresche':'tor'});if(WA.neu)WA.neu(q);if(phase==='schlacht'&&STADTWAND&&STADTWAND.userData.zuend){STADTWAND.userData.zuend(q.x,3,q.z);STADTWAND.userData.zuend(-q.x*.6+20,16,q.z);}}
+function wandOffen(q){if(q.offen)return;if(phase==='schlacht')augenblick('tor',q);q.offen=true;q.hp=0;q.leiter=false;for(let i=WA.o.length-1;i>=0;i--)if(WA.o[i].q===q)WA.o.splice(i,1);WA.o.push({q,x:q.x,s:qs(q),hw:q.k?5.2:2.9,art:q.k?'bresche':'tor'});if(WA.neu)WA.neu(q);if(phase==='schlacht'&&STADTWAND&&STADTWAND.userData.zuend){STADTWAND.userData.zuend(q.x,3,q.z);STADTWAND.userData.zuend(-q.x*.6+20,16,q.z);}}
 function wandLeiter(q,turm){if(q.offen||q.leiter)return;ereignis('leiter',qx(q,-2),qz(q,-2));q.leiter=true;if(turm)WA.towQ=q;WA.o.push({q,x:q.x,s:qs(q),hw:turm?2.6:3.4,art:'leiter',turm:!!turm});if(WA.neu)WA.neu(q);}
 function wandBei(x,rand,fest,z){if(!WA.o.length)return null;const s=wandS(x,z);for(let i=0;i<WA.o.length;i++){const o=WA.o[i];if(fest&&o.art==='leiter')continue;if(Math.abs(dS(s,o.s))<o.hw+rand)return o;}return null;}
 function wandZiel(sx,sz,tx,tz,fest){   // Mauer zwischen Standort und Ziel -> Zwischenpunkt _fx,_fz (wie furtZiel); fest = Reiter, Geschütze, Elefanten (keine Leitern)
@@ -4663,7 +4666,7 @@ const rauschTex=(function(){const D=128,d=new Uint8Array(D*D*4),R=mulberry(9137)
   const w=(o,x,y)=>{const f=o.f,px=x/D*f,py=y/D*f,i=px|0,j=py|0,a=px-i,b=py-j,u=a*a*(3-2*a),v=b*b*(3-2*b),g=(p,q)=>o.v[(q%f)*f+p%f];return(g(i,j)*(1-u)+g(i+1,j)*u)*(1-v)+(g(i,j+1)*(1-u)+g(i+1,j+1)*u)*v;};
   for(let y=0;y<D;y++)for(let x=0;x<D;x++)for(let k=0;k<2;k++){const n=w(G[k][0],x,y)*.55+w(G[k][1],x,y)*.30+w(G[k][2],x,y)*.15;d[(y*D+x)*4+k]=Math.max(0,Math.min(255,(.5+(n-.5)*1.7)*255));}
   const t=new THREE.DataTexture(d,D,D,THREE.RGBAFormat,THREE.UnsignedByteType);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.generateMipmaps=true;t.needsUpdate=true;TEXS.push(t);return t;})();
-const TLU={uT:{value:0},uT2:{value:0},uW:{value:WIND},uSD:{value:SD},uN:{value:rauschTex},uFog:{value:new THREE.Vector2(FOG_N,FOG_F)},uHor:{value:HOR},
+const TLU={uKino:{value:1},uT:{value:0},uT2:{value:0},uW:{value:WIND},uSD:{value:SD},uN:{value:rauschTex},uFog:{value:new THREE.Vector2(FOG_N,FOG_F)},uHor:{value:HOR},
   uSonne:{value:new THREE.Vector3(SUNC.r,SUNC.g,SUNC.b)},uLicht:{value:NACHT?new THREE.Vector3(.17,.20,.30):T_NASS?new THREE.Vector3(.74,.76,.80):new THREE.Vector3(1,1,1)},
   uStaub:{value:T_STAUB},uErde:{value:T_ERDE},uTru:{value:T_TRUEMMER},uSonK:USK};
 const tlMat=new THREE.ShaderMaterial({uniforms:TLU,transparent:true,depthWrite:false,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,
@@ -4686,7 +4689,7 @@ vU=position.xy*2.;float r=se*6.283+ag*(se-.5)*.35;vR=mat2(cos(r),sin(r),-sin(r),
 if(ty>5.5&&ty<6.5)vR.y*=2.4;
 vH=vec2(p.y+position.y*w*viewMatrix[1][1]-g,.05+w*.22);vD=vec4(ty,se,t,a);vS=(viewMatrix*vec4(uSD,0.)).xyz;vN=smoothstep(uFog.x,uFog.y,d);
 m.xy+=position.xy*w*q;gl_Position=projectionMatrix*m;}`,
-  fragmentShader:`${SONNE_AN?'varying float vSo;':''}uniform sampler2D uN;uniform vec3 uSonne,uLicht,uStaub,uErde,uTru,uHor;varying vec2 vU,vR,vH;varying vec4 vD;varying vec3 vS;varying float vN;
+  fragmentShader:`${SONNE_AN?'varying float vSo;':''}uniform sampler2D uN;uniform vec3 uSonne,uLicht,uStaub,uErde,uTru,uHor;uniform float uKino;varying vec2 vU,vR,vH;varying vec4 vD;varying vec3 vS;varying float vN;
 void main(){float ty=vD.x,se=vD.y,t=vD.z,r=length(vU),a;vec3 c;if(r>1.)discard;
 if(ty<1.5||(ty>3.5&&ty<4.5)||ty>7.5){vec2 n=texture2D(uN,vR*.27+vec2(se*7.31,se*3.7)).rg;
   float d=(1.-r)*1.35+(n.r-.5)*(.9+.9*t)+(n.g-.5)*.45;a=smoothstep(0.,.8,d)*(1.-smoothstep(.72,1.,r))*vD.w*smoothstep(-.04,vH.y,vH.x);
@@ -4699,7 +4702,7 @@ else if(ty<3.5||ty>6.5){vec2 n=texture2D(uN,vR*1.1+vec2(se*5.3,se*9.1)).rg;   //
   a=max(smoothstep(.60,.70,n.g)*(1.-smoothstep(.55,1.,r)),(1.-smoothstep(.1,.9,r))*n.r*.55*(1.-t))*vD.w;c=(ty>6.5?mix(uErde,uStaub,.28):uErde)*(.7+.7*n.r)*uLicht;}
 else if(ty<5.5){a=(1.-smoothstep(.15,1.,r))*vD.w;gl_FragColor=vec4(vec3(1.,.56,.17)*a*1.5,a*.25)*(1.-.6*vN);return;}
 else{float q=length(vR);if(q>1.)discard;a=min(1.,vD.w)*(1.-q*q*q);c=vec3(.35,.02,.02);}
-c=mix(c,uHor,vN*.75);gl_FragColor=vec4(c*a,a);}`});
+c=mix(c,uHor,vN*.75);a*=uKino;gl_FragColor=vec4(c*a,a);}`});
 function teilchenRing(max){   // Ringpuffer: h zählt geschrieben, o hochgeladen
   const d=new Float32Array(max*TS),ib=new THREE.InstancedInterleavedBuffer(d,TS).setUsage(THREE.DynamicDrawUsage),g=new THREE.InstancedBufferGeometry();
   g.setAttribute('position',new THREE.Float32BufferAttribute([-.5,-.5,0,.5,-.5,0,.5,.5,0,-.5,.5,0],3));g.setIndex([0,1,2,0,2,3]);
@@ -5017,7 +5020,7 @@ const TON_ANTEIL={tod:.25,treffer:.6,wiehern:.6,pferd_tod:.35};   // 30.10. Mori
 function ereignis(typ,x,z,verz){evZ[typ]=(evZ[typ]||0)+1;if(tonAn&&!(TON_ANTEIL[typ]&&Math.random()>TON_ANTEIL[typ]))TON.ereignis(typ,x,z,verz);}
 
 function einheitenAnlegen(){
-  LAU=null;if(REG)regieAus();AUG.n=0;AUG.z=-99;
+  LAU=null;if(REG)regieAus();kinoNeu();
   verstLetzt[0]=verstLetzt[1]=-99;HALT[0]=HALT[1]=false;U.length=0;cHead.fill(-1);sCell.fill(-1);sSt.fill(S_WEG);sGen.fill(0);genTonSetzen();FK[0].s=FK[0].a=FK[1].s=FK[1].a=0;
   TRITT.leer();for(const k in zaehler)zaehler[k]=0;for(const k in G)G[k]=0;for(const k in evZ)evZ[k]=0;gA.fill(0);sAmmo.fill(0);fpLeer();
   NU=ROSTER.length;NA=NU*PRO;nachS=0;
@@ -6106,7 +6109,7 @@ function kampfTick(dt){
 /* ---- Hinterhalt und Regie (23.12.2026, Wunsch Moritz: filmreife Szenen) ----
    LAU: Der Feind zieht in Marschkolonne die Straße entlang, die eigenen Leute liegen im Wald. Der Spieler wählt den Augenblick; je mehr der Kolonne vor ihm ist, desto größer der Schreck.
    REG: kurze Einstellungen (Kamera, Zeitlupe, Balken), nur nach eigener Leistung des Spielers, Antippen beendet sie. OPT.regie===false schaltet sie ab. */
-let LAU=null,REG=null;const AUG={n:0,z:-99,max:3};
+let LAU=null,REG=null;
 const HUNS=HINT&&GEL.hinterhalt===2;   // v371: wir sind die Überfallenen: eigene Kolonne auf der Straße, Feind auf beiden Hängen
 const lauerAn=()=>HINT&&!HUNS;
 function hunsStart(){   // der Feind bricht aus dem Wald: Schreck für die Kolonne, kleiner, wenn die Vorhut gewarnt hat
@@ -6159,13 +6162,13 @@ function ueberfallSzene(){
 }
 function regie(L,fertig){
   if(OPT.regie===false||!L.length)return false;if(REG)regieAus();
-  REG={L,k:-1,t:0,z:1,ende:performance.now()+L.reduce((s,q)=>s+q.d,0)*1600+1500,fertig,fov:camera.fov,m:{az,el,dist,x:ziel.x,z:ziel.z}};kz.on=false;
-  const w=$('hinweis').parentNode.parentNode;w.classList.add('regie');let b=$('regie');if(!b){b=document.createElement('div');b.id='regie';b.innerHTML='<i></i><i></i><small>Antippen: weiter</small>';w.appendChild(b);b.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();regieAus();});}
-  b.classList.remove('an');void b.offsetWidth;b.classList.add('an');TON.dicht(true);if(OPT.log)OPT.log('Filmszene',L.length+' Einstellungen');regieWeiter();return true;
+  REG={kino:false,L,k:-1,t:0,z:1,ende:performance.now()+L.reduce((s,q)=>s+q.d,0)*1600+1500,fertig,fov:camera.fov,m:{az,el,dist,x:ziel.x,z:ziel.z}};kz.on=false;
+  const w=$('hinweis').parentNode.parentNode;w.classList.add('regie');let b=$('regie');if(!b){b=document.createElement('div');b.id='regie';b.innerHTML='<i></i><i></i><small>Antippen: weiter</small>';w.appendChild(b);b.addEventListener('pointerdown',e=>regieTipp(b,e));}
+  b.classList.remove('an','kino');b.style.pointerEvents='';{const u=b.querySelector('u');if(u)u.style.opacity='0';}void b.offsetWidth;b.classList.add('an');TON.dicht(true);if(OPT.log)OPT.log('Filmszene',L.length+' Einstellungen');regieWeiter();return true;
 }
 function regieWeiter(){const s=REG.L[++REG.k];if(!s){regieAus();return;}REG.t=0;REG.z=s.z||1;if(s.an)s.an();camera.fov=s.fov||38;camera.updateProjectionMatrix();}
 function regieAus(){
-  const R=REG;if(!R)return;REG=null;camera.fov=R.fov;camera.updateProjectionMatrix();TON.dicht(false);
+  const R=REG;if(!R)return;REG=null;camera.fov=R.fov;camera.updateProjectionMatrix();TON.dicht(false);if(R.weg)R.weg();
   const L=R.L[R.L.length-1];if(L&&L.heim)L.heim();else if(R.k<R.L.length&&LAU){az=PI;el=.4;dist=78;const u=U.find(q=>q.side===0&&!gone(q));if(u){ziel.x=u.cx;ziel.z=wegZ(u.cx)-4;}}
   const b=$('regie');if(b)b.classList.remove('an');b&&b.parentNode.classList.remove('regie');if(R.fertig&&!abbauT)R.fertig();
 }
@@ -6177,26 +6180,206 @@ function regieSchritt(dt){
   const hc=HA(_rp.x,_rp.z)+.7;if(_rp.y<hc)_rp.y=hc;camera.position.copy(_rp);camera.lookAt(_rb);camera.updateMatrixWorld();
   if(s!==REG.L[REG.L.length-1]||s.heim){ziel.set(_rb.x,H(_rb.x,_rb.z),_rb.z);dist=Math.max(12,_rp.distanceTo(_rb));}   // Schatten, Gras und Bäume folgen der Aufnahme
 }
-// Augenblicke in jeder Schlacht: höchstens drei, mit Abstand, nie während der Spieler zieht
-function augenblick(typ,i,f){
-  if(OPT.regie===false||REG||phase!=='schlacht'||KIS[0]||selZieht()||tempoV>2||typ==='flanke'&&(AUG.n>=AUG.max||schlachtZ-AUG.z<28))return false;
-  if(typ==='flanke'){const a=U[sUnit[i]],b=U[sUnit[f]];if(!a.reit||a.ele||KIS[0]||b.state==='flieht'||b.lebend<12)return false;const w=Math.abs(wrap(Math.atan2(sX[i]-sX[f],sZ[i]-sZ[f])-b.f));if(w<1.2||a.augT&&schlachtZ-a.augT<60)return false;a.augT=schlachtZ;
-    AUG.n++;AUG.z=schlachtZ;const x=sX[f],z=sZ[f],rx=Math.sin(a.f),rz=Math.cos(a.f),M={az,el,dist,x:ziel.x,z:ziel.z};
-    return regie([{d:2.9,z:.3,f(t){REG.z=t<.6?.26:.26+.74*sanft((t-.6)/.4);const s=7.5+1.5*t;_rp.set(x-rx*(5-2*t)+rz*s,0,z-rz*(5-2*t)-rx*s);_rp.y=H(_rp.x,_rp.z)+1.6+.9*t;_rb.set(x+rx*2,H(x,z)+1.5,z+rz*2);},heim(){az=M.az;el=M.el;dist=M.dist;ziel.x=M.x;ziel.z=M.z;}}],()=>hinweis(a.name+(w>2.3?' bricht dem Feind in den Rücken!':' schlägt in die Flanke!')));}
-  const M0={az,el,dist,x:ziel.x,z:ziel.z},zur=()=>{az=M0.az;el=M0.el;dist=M0.dist;ziel.x=M0.x;ziel.z=M0.z;};
-  if(typ==='heer'){const u=U[i];AUG.z=schlachtZ;const cx=u.cx,cz=u.cz,mx=0,mz=0,l=Math.hypot(mx-cx,mz-cz)||1,vx=(mx-cx)/l,vz=(mz-cz)/l,eig=u.side===0;   // Horn, Kamera steigt hinter dem Heer auf, das Feld öffnet sich
-    return regie([{d:2.4,z:.9,fov:32,f(t){const s=7-3*t;_rp.set(cx+vx*13+vz*s,0,cz+vz*13-vx*s);_rp.y=H(_rp.x,_rp.z)+1.5;_rb.set(cx-vx*2,H(cx,cz)+1.7,cz-vz*2);}},
-      {d:3.6,z:.8,fov:44,f(t){const k=sanft(t);_rp.set(cx-vx*(9+16*k)+vz*(8-4*k),0,cz-vz*(9+16*k)-vx*(8-4*k));_rp.y=H(cx,cz)+2.6+19*k;_rb.set(cx+vx*(16+34*k),H(cx,cz)+1.5,cz+vz*(16+34*k));},heim:zur}]);}
-  if(typ==='tor'&&RI)return;if(typ==='tor'&&WA){AUG.z=schlachtZ;const x=i,a=angr()===0,s=a?1:-1,W=d=>wandZ(d*s),y0=H(x,wandZ(0));   // Sturmfahrt: Splitter und Staub, dann mit der ersten Welle hindurch in die Stadt; der Verteidiger sieht es von innen
-    if(!a)return regie([{d:3.4,z:.4,fov:40,f(t){_rp.set(x+7-3*t,y0+2.1+.6*t,W(-24+5*t));_rb.set(x,y0+2.4,W(0));},heim:zur}],()=>hinweis('Das Tor ist gefallen! Schließt die Lücke!'));
-    return regie([{d:2.2,z:.32,fov:36,f(t){_rp.set(x-5+1.5*t,y0+1.7,W(-15+3*t));_rb.set(x,y0+3-.6*t,W(0));}},
-      {d:4.4,z:.75,fov:52,f(t){const k=sanft(t);_rp.set(x+.5*Math.sin(t*9),y0+2.3+.06*Math.sin(t*26)+(k>.75?(k-.75)*14:0),W(-12+23*k));_rb.set(x+3*k,y0+2.1+.5*k,W(6+46*k));}},
-      {d:1.8,z:1,fov:45,an(){this.v=camera.position.clone();},f(t){const k=sanft(t);az=a===(WA.s>0)?PI:0;el=.5;dist=62;ziel.x=x;ziel.z=W(8);const y=H(ziel.x,ziel.z);_rp.set(x+dist*Math.sin(az)*Math.cos(el),y+dist*Math.sin(el),ziel.z+dist*Math.cos(az)*Math.cos(el)).lerp(this.v,1-k);_rb.set(x,y+1.5,ziel.z+20*(1-k)*s);},heim(){}}],()=>hinweis('Das Tor ist offen! Hinein, zum Marktplatz!'));}
-  return false;
-}
-let ZIEHT=0;const selZieht=()=>performance.now()-ZIEHT<900;
-lis(window,'pointerdown',()=>{ZIEHT=performance.now()+1e7;});lis(window,'pointerup',()=>{ZIEHT=performance.now();});lis(window,'pointercancel',()=>{ZIEHT=performance.now();});
+/* ---- Kinomomente (29.12., Moritz: „an sich gerne, natürlich auch nicht übertrieben“): zwei bis drei Sekunden in leichter Zeitlupe,
+   höchstens drei je Schlacht, mindestens 60 s Abstand, ein Tipp bricht ab, abschaltbar (OPT.regie===false).
+   Die Kampfregeln MELDEN nur (augenblick); hier wird gewählt, die Kamera geprüft und gezeigt. Nichts hier ändert Regeln, verbraucht keinen
+   Zufall der Schlacht und ruft ereignis() nicht auf: gleiche Saat, gleicher Ausgang. Findet sich keine gute Einstellung, gibt es keinen Moment. */
+const AUG={nur:'',n:0,max:3,abstand:60,uhr:0,letzt:-1e9,q:[],log:[],nein:[],stoss:false,reitAb:null,pruefT:0};
+const KINO_RANG={ende:5,tor:3,flanke:2,heer:1.5,stoss:1};
+const KINO_WART={ende:1.2,tor:.5,flanke:.35,heer:.3,stoss:.3};   // so lange sammelt sich das Bild (Reiter nachrücken, Splitter, Jubel)
+function kinoNeu(){Object.assign(AUG,{n:0,uhr:0,letzt:-1e9,stoss:false,reitAb:null,pruefT:0});AUG.q.length=AUG.log.length=AUG.nein.length=0;}
 
+/* Eingaben des Spielers: während er zieht oder zielt (und kurz danach) kein Moment */
+let ZIEHT=-1e9;
+for(const e of['pointerdown','pointermove','pointerup','pointercancel','wheel'])lis(window,e,v=>{if(v.type!=='pointermove'||v.buttons||v.pointerType==='touch')ZIEHT=performance.now();},{capture:true,passive:true});
+const kinoBedient=()=>zeiger.size>0||performance.now()-ZIEHT<2500||$('tonkarte').classList.contains('an');
+const kinoNot=()=>U.some(u=>u.side===0&&!gone(u)&&u.state!=='flieht'&&u.sn>0&&(u.engaged||u.kessel)&&u.morale<FLIEH_MORAL+10);
+
+/* Meldungen aus den Kampfregeln */
+function augenblick(typ,i,f){
+  if(OPT.regie===false||phase!=='schlacht'&&typ!=='ende'||KIS[0])return false;
+  if(AUG.nur&&typ!==AUG.nur)return false;const c={typ,t:AUG.uhr};
+  if(typ==='flanke'){const a=U[sUnit[i]],b=U[sUnit[f]];if(!a.reit||a.ele||b.state==='flieht'||b.lebend<12||a.augT&&schlachtZ-a.augT<60)return false;
+    const w=Math.abs(wrap(Math.atan2(sX[i]-sX[f],sZ[i]-sZ[f])-b.f));if(w<1.2)return false;a.augT=schlachtZ;
+    const v=Math.hypot(sVX[i],sVZ[i])||1;Object.assign(c,{u:a.i,v:b.i,x:sX[f],z:sZ[f],dx:sVX[i]/v,dz:sVZ[i]/v,ruecken:w>2.3});}
+  else if(typ==='tor'){c.q=i;c.bis=AUG.uhr+8;}
+  else if(typ==='heer')c.u=i;
+  else if(typ==='ende')c.was=i;
+  AUG.q.push(c);return true;
+}
+
+/* Erster großer Zusammenstoß: Fußvolk gegen Fußvolk zählt sofort; Reiter nur, wenn sie auf Fußvolk treffen, und erst wenn 8 s lang kein Fußgefecht kommt */
+function kinoStoss(){
+  let reit=null;
+  for(const u of U){if(u.side!==0||u.fern||u.art||u.ele||gone(u)||!u.engaged||u.kaempfend<8)continue;
+    let v=null,d=1e9;for(const e of U)if(e.side!==0&&!gone(e)&&e.sn>0){const q=Math.hypot(e.mx-u.mx,e.mz-u.mz);if(q<d){d=q;v=e;}}
+    if(!v||d>=40||v.ele||v.art||u.reit&&v.reit)continue;const c={typ:'stoss',u:u.i,v:v.i};
+    if(!u.reit&&!v.reit){reit=c;AUG.reitAb=-1e9;break;}reit=c;}   // Fußgefecht gefunden: sofort
+  if(!reit)return;if(AUG.reitAb===null)AUG.reitAb=AUG.uhr;
+  if(AUG.uhr-AUG.reitAb<8)return;AUG.stoss=true;AUG.q.push(Object.assign(reit,{t:AUG.uhr,bis:AUG.uhr+14}));
+}
+/* je Rechenschritt: Uhr, erster großer Zusammenstoß, Auswahl des bedeutendsten */
+function kinoTakt(dt){
+  AUG.uhr+=dt/(phase==='schlacht'?Math.max(1,tempoV):1);   // Sekunden, wie der Spieler sie erlebt
+  if(REG){if(!REG.kino)AUG.letzt=AUG.uhr;if(performance.now()>REG.ende)regieAus();}
+  if(OPT.regie===false){AUG.q.length=0;return;}
+  if((AUG.pruefT+=dt)<.2)return;AUG.pruefT=0;
+  if(!AUG.stoss&&(!AUG.nur||AUG.nur==='stoss')&&phase==='schlacht')kinoStoss();
+  if(!AUG.q.length)return;
+  const reif=AUG.q.filter(c=>c.ab?AUG.uhr>=c.ab:AUG.uhr-c.t>=KINO_WART[c.typ]);if(!reif.length)return;
+  reif.sort((a,b)=>KINO_RANG[b.typ]-KINO_RANG[a.typ]);const c=reif[0];
+  for(const o of reif)AUG.q.splice(AUG.q.indexOf(o),1);   // nur der bedeutendste; die anderen verfallen
+  const grund=kinoSperre(c.typ);
+  if(grund){AUG.nein.push({typ:c.typ,grund,uhr:AUG.uhr});return;}
+  if(!kinoZeigen(c)&&c.bis>AUG.uhr){c.ab=AUG.uhr+1;AUG.q.push(c);}   // Tor und Stoß: das Bild darf sich noch füllen
+}
+function kinoSperre(typ){
+  if(REG)return'läuft';if(pausiert)return'pause';if(tempoV>2)return'schnell';if(AUG.n>=AUG.max)return'drei';
+  if(AUG.uhr-AUG.letzt<AUG.abstand)return'abstand';if(typ!=='ende'&&AUG.n>=AUG.max-1)return'aufgehoben';   // der letzte gehört der Entscheidung
+  if(kinoBedient())return'eingabe';if(typ!=='ende'&&kinoNot())return'not';return'';
+}
+
+/* ---- Einstellungen: je Anlass zwei bis drei. F Mittelpunkt, (dx,dz) Blickachse, s Seite ---- */
+function kinoMitte(u,nurKampf){let x=0,z=0,n=0;for(let s=0;s<PRO;s++){const id=u.occ[s];if(id<0||sSt[id]>S_FLIEH||nurKampf&&sSt[id]!==S_KAMPF)continue;x+=sX[id];z+=sZ[id];n++;}
+  return n>=4?[x/n,z/n,n]:nurKampf?kinoMitte(u,false):[u.cx,u.cz,n];}
+function kinoPlan(c){
+  const L=[],dazu=(name,F,dx,dz,a,quer,h,o)=>{for(const[hoch,ab]of[[0,0],[2.4,3]])for(const s of[1,-1]){const px=dz*s,pz=-dx*s,x=F[0]-dx*a+px*quer,z=F[1]-dz*a+pz*quer,w=o&&o.weg||[dx*1.2,dz*1.2];
+      L.push({name:name+(s>0?'+':'-')+(hoch?' hoch':''),P:[x,h+hoch,z],W:w,B:[F[0]+(o&&o.vor||0)*dx,o&&o.bh||1.3,F[1]+(o&&o.vor||0)*dz],fov:o&&o.fov||38,rang:(o&&o.rang||0)-ab});}};
+  let soll={n:14},F,dx,dz;
+  const achse=(ax,az_)=>{const l=Math.hypot(ax,az_)||1;dx=ax/l;dz=az_/l;};
+  if(c.typ==='stoss'){const u=U[c.u],v=U[c.v];if(gone(u)||gone(v))return null;const a=kinoMitte(u,true),b=kinoMitte(v,true);F=[(a[0]+b[0])/2,(a[1]+b[1])/2];achse(v.mx-u.mx,v.mz-u.mz);
+    const r=Math.max(9,Math.min(24,(u.rx||10)*.7+6));soll={n:20,beide:[u.i,v.i],min:8,deck:true};   // nur quer zur Angriffsrichtung: die Berührungslinie entlang, beide Seiten im Bild
+    dazu('linie',F,dx,dz,0,r,2.8,{rang:6,weg:[dx*.6,dz*.6],fov:36});
+    dazu('weit',F,dx,dz,0,r+7,5,{rang:4,weg:[dx*.6,dz*.6],fov:36});
+    dazu('schraeg',F,dx,dz,3.5,r+3,4,{rang:2,weg:[dx*.6,dz*.6],fov:36});}
+  else if(c.typ==='flanke'){const a=U[c.u],b=U[c.v];if(gone(a)||gone(b))return null;let x=0,z=0,n=0;
+    for(let s=0;s<PRO;s++){const id=a.occ[s];if(id>=0&&sSt[id]<=S_KAMPF&&Math.hypot(sX[id]-c.x,sZ[id]-c.z)<14){x+=sX[id];z+=sZ[id];n++;}}
+    if(n<6)return null;F=[(x/n+c.x)/2,(z/n+c.z)/2];achse(c.dx,c.dz);soll={n:14,beide:[a.i,b.i]};
+    dazu('ritt',F,dx,dz,10,5,2.9,{vor:2,rang:6,weg:[dx*4,dz*4],fov:40});
+    dazu('seite',F,dx,dz,0,12,2.6,{rang:4,weg:[dx*1.5,dz*1.5]});
+    dazu('gegen',F,dx,dz,-9,7,3.2,{rang:1,weg:[-dx,-dz]});}
+  else if(c.typ==='tor'){const q=c.q;if(!q||BU&&q.k)return null;
+    const gx=q.x,gz=qz(q,0),ox=qx(q,-1)-qx(q,0),oz=qz(q,-1)-qz(q,0);achse(-ox,-oz);F=[gx-dx*4,gz-dz*4];
+    const T={x:gx,z:gz,ox:-dx,oz:-dz,min:12};soll={n:6,tor:T};
+    let md=0,n=0;for(const u of U){if(gone(u))continue;for(let s=0;s<PRO;s++){const id=u.occ[s];if(id<0||sSt[id]>S_FLIEH)continue;const d=kinoAmTor(T,sX[id],sZ[id]);if(d!==null){md+=d;n++;}}}
+    md=Math.max(4,n?md/n:8);   // die Kamera steht hinter bzw. seitlich über der stürmenden Truppe
+    dazu('hinter',F,dx,dz,md+10,4,8.5,{vor:3,bh:2,rang:6,weg:[dx*2,dz*2],fov:40});
+    dazu('seite',F,dx,dz,md+5,11,9,{vor:2,bh:2,rang:4,fov:40});
+    dazu('hoch',F,dx,dz,md+15,7,13,{vor:2,bh:2,rang:2,weg:[dx*2.5,dz*2.5],fov:40});}
+  else if(c.typ==='ende'){const sd=c.was==='sieg'?0:1;let u=null;for(const v of U)if(v.side===sd&&!gone(v)&&v.state!=='flieht'&&!v.art&&(!u||v.sn>u.sn))u=v;if(!u||u.sn<20)return null;
+    F=kinoMitte(u);achse(Math.sin(u.f),Math.cos(u.f));const t=Math.min(12,(u.rz||8)*.5);soll={n:18};
+    dazu('jubel',F,dx,dz,-(t+8),5,2.2,{bh:1.5,rang:6,weg:[-dx*1.5,-dz*1.5]});
+    dazu('schraeg',F,dx,dz,-8,13,3.8,{rang:4});
+    dazu('hinter',F,dx,dz,t+10,4,3.6,{vor:6,rang:2,fov:42});}
+  else if(c.typ==='heer'){const u=U[c.u];if(!u||gone(u))return null;F=kinoMitte(u);achse(-F[0],-F[1]);soll={n:14};
+    dazu('hinter',F,dx,dz,15,6,4.2,{vor:8,rang:5,weg:[dx*3,dz*3]});
+    dazu('vorn',F,dx,dz,-15,7,2.6,{rang:4,weg:[dx,dz]});}
+  else return null;
+  return{L,soll,F};
+}
+
+/* ---- Bildaufbau prüfen: Boden, Haus, Baum, Mauer, Mann im Weg? Genug Geschehen in der Mitte? ---- */
+let KBAUM=null;
+function kinoBaeume(x,z,r){   // Bäume und Büsche im Umkreis: [x, z, Kronenradius, Oberkante]
+  const L=[];for(const sp of LODV){const g=NEARGEO[sp.t][0];if(!g.boundingBox)g.computeBoundingBox();const bb=g.boundingBox,w=Math.max(-bb.min.x,bb.max.x,-bb.min.z,bb.max.z),h=bb.max.y;
+    for(let i=0;i<sp.act;i++){const s=sp.M[i*16+5];if(!s||Math.abs(sp.X[i]-x)>r||Math.abs(sp.Z[i]-z)>r)continue;L.push([sp.X[i],sp.Z[i],w*Math.hypot(sp.M[i*16],sp.M[i*16+2])*.85,sp.Y[i]+h*s]);}}
+  for(const h of HIND)if(Math.abs(h.x-x)<r&&Math.abs(h.z-z)<r)L.push([h.x,h.z,h.r,HA(h.x,h.z)+(h.r>1.2?7:2)]);
+  return L;
+}
+function kinoFrei(px,py,pz,bx,by,bz,ziel_r){   // Sichtlinie von der Kamera zum Geschehen; die letzten Meter dürfen verdeckt sein (dort passiert es)
+  const d=Math.hypot(bx-px,bz-pz),n=Math.ceil(d/.8);
+  for(let k=0;k<=n;k++){const t=k/n,x=px+(bx-px)*t,y=py+(by-py)*t,z=pz+(bz-pz)*t,rest=d*(1-t);
+    if(y<HA(x,z)+(k?.35:1.2))return'boden';
+    if(WA){const w=wandD(z,x);if(Math.abs(w)<WA.b+1.5&&y<H(x,z)+WA.h+2&&rest>ziel_r)return'mauer';}
+    for(const o of KBAUM)if(y<o[3]+.4&&(x-o[0])*(x-o[0])+(z-o[1])*(z-o[1])<(o[2]+(k?.2:1.4))**2&&(rest>2.5||!k))return'hindernis';}
+  return'';
+}
+/* Wie viel vom Bild verstellen Korn und nahe Rücken? Raster aus KDX×KDY Feldern */
+const KDX=20,KDY=12;
+function kinoRuecken(deck,x,y,t,reit,th,tv){const bw=(reit?.6:.35)/(t*th),bh=(reit?1.1:.8)/(t*tv),cx=x/th,cy=y/tv;
+  for(let j=0;j<KDY;j++){const gy=1-(j+.5)/KDY*2;if(Math.abs(gy-cy)>bh)continue;for(let i=0;i<KDX;i++)if(Math.abs((i+.5)/KDX*2-1-cx)<=bw)deck[j*KDX+i]=1;}}
+function kinoVerdeckt(deck,P,py,dF,th,tv){
+  let n=0;for(let j=0;j<KDY;j++)for(let i=0;i<KDX;i++){let zu=deck[j*KDX+i];
+    if(!zu&&KORNR.h){const sx=((i+.5)/KDX*2-1)*th,sy=(1-(j+.5)/KDY*2)*tv,rx=_kf.x+_kr.x*sx+_ko.x*sy,ry=_kf.y+_ko.y*sy,rz=_kf.z+_kr.z*sx+_ko.z*sy;
+      for(let t=1;t<dF-1;t+=.7){const x=P[0]+rx*t,y=py+ry*t,z=P[2]+rz*t,h=H(x,z);if(y<h)break;if(y<h+KORN_H&&KORNR.h(x,z)){zu=1;break;}}}
+    n+=zu;}
+  return n/(KDX*KDY);
+}
+/* steht oder läuft ein Mann vor dem Tor? Abstand nach außen, sonst null */
+const kinoAmTor=(T,x,z)=>{const d=(x-T.x)*T.ox+(z-T.z)*T.oz;return d>-2&&d<20&&Math.abs((x-T.x)*T.oz-(z-T.z)*T.ox)<9?d:null;};
+const _kf=new THREE.Vector3(),_kr=new THREE.Vector3(),_ko=new THREE.Vector3();
+function kinoPruefe(e,soll){
+  const P=e.P,B=e.B;
+  if(Math.abs(P[0])>HX-4||Math.abs(P[2])>HZ-4)return{nein:'rand'};
+  if(WA&&!soll.tor&&(wandD(P[2],P[0])>-8||wandD(B[2],B[0])>-8))return{nein:'stadt'};   // zwischen Häusern und an der Mauer lässt sich die Sicht nicht sicher prüfen
+  const py=HA(P[0],P[2])+P[1],by=H(B[0],B[2])+B[1];
+  KBAUM=kinoBaeume((P[0]+B[0])/2,(P[2]+B[2])/2,45);
+  for(const k of[0,1]){const x=P[0]+e.W[0]*k,z=P[2]+e.W[1]*k,y=HA(x,z)+P[1];
+    for(const q of[0,-3,3]){const g=kinoFrei(x,y,z,B[0]+(B[2]-z)*q/20,by,B[2]-(B[0]-x)*q/20,soll.tor?6:3);if(g)return{nein:g};}}
+  _kf.set(B[0]-P[0],by-py,B[2]-P[2]).normalize();_kr.set(-_kf.z,0,_kf.x).normalize();_ko.crossVectors(_kr,_kf);
+  const tv=Math.tan(e.fov*PI/360)*.84,th=Math.tan(e.fov*PI/360)*camera.aspect;
+  let mitte=0,vorn=0,a=0,b=0,amTor=0;const T=soll.tor,dF=Math.hypot(B[0]-P[0],by-py,B[2]-P[2]),deck=soll.deck?new Uint8Array(KDX*KDY):null;const nah=[];
+  for(const u of U){if(gone(u)||u.side===1&&u.vers)continue;
+    for(let s=0;s<PRO;s++){const id=u.occ[s];if(id<0||sSt[id]>S_TOT)continue;const tot=sSt[id]>S_FLIEH,x=sX[id],z=sZ[id],y=H(x,z)+(tot?.3:sRt[id]?1.8:1.1);
+      if(!tot&&Math.hypot(x-P[0],z-P[2])<(sRt[id]?3.2:2.2)&&P[1]<4.5)return{nein:'mann an der Kamera'};
+      if(tot)continue;
+      const rx=x-P[0],ry=y-py,rz=z-P[2],t=rx*_kf.x+ry*_kf.y+rz*_kf.z;if(t<.5||t>55)continue;
+      const sh=(rx*_kr.x+rz*_kr.z)/(t*th),sv=(rx*_ko.x+ry*_ko.y+rz*_ko.z)/(t*tv),h=Math.abs(sh),v=Math.abs(sv);if(h>1||v>1)continue;
+      if(T&&h<.75&&v<.85&&kinoAmTor(T,x,z)!==null)amTor++;
+      if(deck&&t<dF-3&&Math.sin(sR[id])*_kf.x+Math.cos(sR[id])*_kf.z>.5)kinoRuecken(deck,sh*th,sv*tv,t,sRt[id],th,tv);   // Rücken vor dem Geschehen
+      if(t<(sRt[id]?6:4)){vorn++;continue;}
+      if(h<.65&&v<.75&&t<36+(deck?8:0)){mitte++;if(soll.beide){if(u.i===soll.beide[0])a++;else if(u.i===soll.beide[1])b++;}if(nah.length<140)nah.push(x,z);}}}
+  if(vorn>(e.name.startsWith('hinter')?2:1))return{nein:'Rücken im Bild'};
+  if(mitte<soll.n)return{nein:'leeres Feld'};
+  if(T&&amTor<T.min)return{nein:'zu wenige am Tor'};
+  if(soll.beide&&(a<(soll.min||4)||b<(soll.min||4)))return{nein:'nur eine Seite im Bild'};
+  if(deck&&kinoVerdeckt(deck,P,py,dF,th,tv)>1/3)return{nein:'Korn oder Rücken verdecken'};
+  let eng=0;for(let i=0;i<nah.length;i+=2)for(let j=0;j<nah.length;j+=2)if(i!==j&&(nah[i]-nah[j])**2+(nah[i+1]-nah[j+1])**2<.14){eng++;break;}
+  if(eng>nah.length/2*.3)return{nein:'Figuren ineinander'};
+  const l=Math.hypot(_kf.x,_kf.z)||1,gegen=(_kf.x*SD.x+_kf.z*SD.z)/(l*(Math.hypot(SD.x,SD.z)||1));   // Gegenlicht: Blick zur Sonne hin
+  return{wert:e.rang*5+Math.min(60,mitte)*.6+Math.max(0,gegen)*14-vorn*4};
+}
+function kinoWahl(c){
+  const p=kinoPlan(c);if(!p)return{grund:'nichts zu zeigen'};
+  let best=null,w=-1e9;const nein={};
+  for(const e of p.L){const r=kinoPruefe(e,p.soll);if(r.nein){nein[r.nein]=(nein[r.nein]||0)+1;continue;}if(r.wert>w){w=r.wert;best=e;}}
+  return best?{e:best,wert:w}:{grund:'keine gute Einstellung '+JSON.stringify(nein)};
+}
+
+/* ---- Zeigen: kurz abblenden, Schnitt, Zeitlupe mit leiser Fahrt, ein Schlag, abblenden, genau zurück ---- */
+const KINO_D=2.7;
+function kinoZeigen(c){
+  const r=kinoWahl(c);if(!r.e){AUG.nein.push({typ:c.typ,grund:r.grund,uhr:AUG.uhr});return false;}
+  const e=r.e,M={az,el,dist,x:ziel.x,z:ziel.z,near:camera.near,fov:camera.fov},P0=new THREE.Vector3(),B0=new THREE.Vector3();
+  let schwarz=null,drin=false,schlag=false,alt=null,neu=null;
+  const staubK=c.typ==='stoss'?.3:c.typ==='tor'?.55:.7;
+  const shot={d:KINO_D,z:1,fov:M.fov,
+    an(){P0.copy(camera.position);B0.set(M.x,H(M.x,M.z),M.z);},
+    f(t){const s=t*KINO_D;
+      if(s<.2){_rp.copy(P0);_rb.copy(B0);REG.z=1;}
+      else{const k=sanft((s-.2)/(KINO_D-.2)),x=e.P[0]+e.W[0]*k,z=e.P[2]+e.W[1]*k;_rp.set(x,HA(x,z)+e.P[1],z);_rb.set(e.B[0],H(e.B[0],e.B[2])+e.B[1],e.B[2]);
+        REG.z=c.typ==='ende'?.6:s<KINO_D-.6?.35:.35+.65*sanft((s-(KINO_D-.6))/.6);
+        if(!drin){drin=true;camera.near=.5;camera.fov=e.fov;camera.updateProjectionMatrix();}}
+      if(!schlag&&s>.75){schlag=true;TON.schlag(c.typ,e.B[0],e.B[2]);}
+      if(schwarz)schwarz.style.opacity=(s<.2?s/.2:s>KINO_D-.18?(s-KINO_D+.18)/.18:Math.max(0,1-(s-.2)/.25)).toFixed(2);},
+    heim(){az=M.az;el=M.el;dist=M.dist;ziel.x=M.x;ziel.z=M.z;camera.near=M.near;camera.updateProjectionMatrix();}};
+  const text=c.typ==='flanke'?()=>hinweis(U[c.u].name+(c.ruecken?' bricht dem Feind in den Rücken!':' schlägt in die Flanke!')):null;
+  if(!regie([shot],text))return false;
+  AUG.n++;AUG.letzt=AUG.uhr;AUG.log.push({typ:c.typ,uhr:AUG.uhr,shot:e.name,wert:Math.round(r.wert)});
+  const b=$('regie');b.classList.add('kino');b.style.pointerEvents='';
+  schwarz=b.querySelector('u');if(!schwarz){schwarz=document.createElement('u');b.appendChild(schwarz);}schwarz.style.opacity='0';
+  TON.dicht(true,true);
+  if(STUFE.f0&&grafikName!=='niedrig'){alt=STUFE;neu=STUFE=Object.assign({},STUFE,{f0:Math.max(STUFE.f0,34),f1:Math.max(STUFE.f1,60),fmax:Math.max(STUFE.fmax,70)});}   // die Männer im Bild in der höchsten Figurenstufe
+  REG.kino=true;TLU.uKino.value=staubK;   // der Staub soll die Kämpfenden nicht zudecken
+  REG.weg=()=>{TLU.uKino.value=1;if(neu&&STUFE===neu)STUFE=alt;};
+  return true;
+}
+/* Antippen irgendwo: sofort zurück, und der Tipp wird verschluckt (er ist kein Befehl) */
+function regieTipp(b,e){
+  e.stopPropagation();e.preventDefault();b.style.pointerEvents='auto';const u=b.querySelector('u');if(u)u.style.opacity='0';regieAus();
+  let fertig=false;const los=()=>{if(fertig)return;fertig=true;window.removeEventListener('pointerup',los,true);window.removeEventListener('pointercancel',los,true);setTimeout(()=>{if(!b.classList.contains('an'))b.style.pointerEvents='';},90);};
+  window.addEventListener('pointerup',los,true);window.addEventListener('pointercancel',los,true);setTimeout(los,1500);
+}
 /* ---- Verstärkung (R5, 31.10.): Einheiten mit Beschreibung verst:{t,rand} warten (state 'wartet', unsichtbar, zählen nicht). Regel je Seite: die nächste (kleinste t) trifft ein, wenn
    ihre Zeit t erreicht ist UND weniger als VERST_MAX Einheiten auf dem Feld stehen (fliehende zählen mit, bis sie das Feld verlassen haben) UND seit der letzten Ankunft der Seite 10 s vergangen sind;
    hat die Seite gar keine kampffähige Einheit mehr auf dem Feld, kommt sie sofort. Eintritt am Rand (links/rechts/hinten), eigene Einheiten marschieren ein Stück ins Feld. ---- */
@@ -6243,7 +6426,7 @@ function ende(was){
     if(sSide[i]===gew){sJub[i]=1;setClip(i,C.jubeln,sJit[i],true);}
     else{sJub[i]=2;setClip(i,C.stehen_bereit,sJit[i],true);}
   }
-  uiEnde();
+  augenblick('ende',was);uiEnde();
 }
 
 /* ====================================================================================================
@@ -7196,6 +7379,7 @@ let tickAcc=0,kiAcc=0;
 function sturmAussichtslos(){let a=0,v=0;const s=angr();for(const u of U){if(gone(u)||u.state==='flieht')continue;if(u.side!==s)v+=u.strength;else if(!u.art)a+=u.strength;}return a<.4*v;}
 function schritt(dt){
   spielzeit+=dt;
+  if(phase==='schlacht'||phase==='ende')kinoTakt(dt);
   if(phase==='schlacht'){
     schlachtZ+=dt;
     tickAcc+=dt;
@@ -7203,7 +7387,7 @@ function schritt(dt){
     verstTick();punktTick(dt);
     kiAcc+=dt;
     if(kiAcc>=.5){kiAcc=0;if(LAU&&LAU.an)lauerTick();for(const u of U){if(LAU&&(LAU.an||u.side===1&&schlachtZ<LAU.bis))continue;if(u.side===1&&KI_IV>.5){u.kiW+=.5;if(u.kiW<KI_IV-1e-6)continue;u.kiW=0;}ki(u);}}
-    if(schlachtZ>90*ZK&&(aufT_+=dt)>4){aufT_=0;for(const s of[0,1]){if(!KIS[s]||REG||WA&&s!==angr()||U.some(u=>u.side===s&&u.state==='wartet'))continue;let m=0,n=0,g=0;for(const u of U){if(u.side===s){n+=u.np;if(!gone(u)&&u.state!=='flieht')m+=u.strength;}else if(!gone(u)&&u.state!=='flieht')g+=u.strength;}
+    if(schlachtZ>90*ZK&&(aufT_+=dt)>4){aufT_=0;for(const s of[0,1]){if(!KIS[s]||REG&&!REG.kino||WA&&s!==angr()||U.some(u=>u.side===s&&u.state==='wartet'))continue;let m=0,n=0,g=0;for(const u of U){if(u.side===s){n+=u.np;if(!gone(u)&&u.state!=='flieht')m+=u.strength;}else if(!gone(u)&&u.state!=='flieht')g+=u.strength;}
       if(m>0&&(m<n*(WA?.16:.09)&&g>m*5||!WA&&m<n*.04&&m<g||BU&&!BU.st.fin&&m<n*.22&&g>m*.6))for(const u of U)if(u.side===s&&aktiv(u)&&!u.kessel)floh(u);}}   // 27.12.: klägliche Reste des Computers geben auf, statt minutenlang ziellos vor der Mauer zu laufen
     if(!WA&&!LAU&&stillT>45&&schlachtZ>120*ZK&&!U.some(u=>u.state==='wartet')){   // 28.12.: Eine Seite hat nur noch Geschütze, und seit 45 s kämpft oder schießt niemand: Sie zieht ab (beide: die schwächere). Gemessen: 6 von 300 Schlachten standen sonst bis zur Zeitgrenze
       const L=[0,1].map(sd=>U.filter(u=>u.side===sd&&aktiv(u))),m=L.map(q=>q.reduce((n,u)=>n+u.strength,0)),nur=L.map(q=>q.length>0&&q.every(u=>u.art)),sd=nur[0]&&nur[1]?(m[0]<m[1]?0:1):nur[0]?0:nur[1]?1:-1;
@@ -9309,7 +9493,8 @@ const TON=(()=>{
     if(t-retryT>60000){retryT=t;lade();}   // fehlende Dateien später nachholen (ok-Marken bleiben, nur Fehlendes wird erneut angefragt)
   }
   let DI=1;
-  function dicht(an){DI=an?.2:1;try{if(ctx&&busM)busM.gain.setTargetAtTime(kurve(volM)*DI,ctx.currentTime,an?.1:.8);}catch(e){}}   // Regie: Musik tritt zurück, Horn und Schreie tragen
+  function dicht(an,tief){DI=an?.2:1;try{if(ctx&&busM){busM.gain.setTargetAtTime(kurve(volM)*DI,ctx.currentTime,an?.1:.8);busS.gain.setTargetAtTime(kurve(volG)*(an&&tief?.3:1),ctx.currentTime,an?.08:.4);}}catch(e){}}
+  function schlag(typ,x,z){try{if(ctx&&busS)busS.gain.setTargetAtTime(kurve(volG),ctx.currentTime,.02);}catch(e){}if(tonAn)spiele(typ==='tor'?'tor_bruch':typ==='flanke'||typ==='stoss'?'aufprall':'schildstoss',x,z);}   // Kinomoment: erst gedämpft, dann ein klarer Schlag   // Regie: Musik tritt zurück, Horn und Schreie tragen
   function start(){ereignis('horn',ziel.x,ziel.z);lade();retryT=performance.now();}
   function bereit(){kultSetzen();figFertig=true;if(OPT.ton&&OPT.ton.ac&&OPT.ton.ac.state==='running'){ctxMachen();aktiv=!!ctx&&ctx.state==='running';}lade();}
 
@@ -9346,7 +9531,7 @@ const TON=(()=>{
   }
 
   return{
-    ereignis:spiele,schritt,start,bereit,lautstaerke,abbau,dicht,
+    ereignis:spiele,schritt,start,bereit,lautstaerke,abbau,dicht,schlag,
     karte(){if(karteOffen())karteInfo();},
     _pruef(){return{tot,neuN,waS,nAkt,setz(o){if('ctx'in o)ctx=o.ctx;if('nAkt'in o)nAkt=o.nAkt;if('tot'in o)tot=o.tot;}};},   // nur Tests
     info(){return{zustand:zust,stueck:cur?cur.id:null,geladen:{musik:nM,geraeusche:nS},aktiv:!!(aktiv&&tonAn),kontext:ctx?ctx.state:'keiner',gespielt,
@@ -12360,12 +12545,16 @@ return{bauen,belegt,figur:(x,z,ry,h,g)=>{K=HAUS.kit;figur(x,z,ry,h,g);}};})();
 /* ====================================================================================================
    EINWOHNER der Besuchsstadt (28.12.2026, einfache Fassung): vorhandene Körper in ziviler Kleidung (dev/pc/figur2/zivil.py).
    Gehen, tragen, stehen im Gespräch, verkaufen, arbeiten. Keine Kampfrechnung. Schrittgeschwindigkeit und Bewegungsbild sind gekoppelt.
+   29.12.: Standbein/Spielbein, Gespräche mit Wechsel des Sprechers, fünf Traglasten (Griffe in lasten.py/zivil_bew.py), Statur je Person.
    ==================================================================================================== */
 const STADTLEUTE=(()=>{
 const KITS=['Z_mann','Z_alt','Z_arbeiter','Z_traeger','Z_haendler','Z_frau','Z_matrone'];
 const FARBEN=['#d8cbae','#c3a878','#8e3f2c','#6f7550','#8a6a48','#64788a','#a5653a','#e2d9c4','#7a5a6a','#9c8a68','#b0894a','#59636a'];
 const PAL={value:[]},ZEIT={value:0},CAP=96,GEHV=1.12;
-let clips=null,netze=null,fleck=null,L=[],ST=null,frei=null,uhr=0,rs=5;
+let clips=null,netze=null,fleck=null,L=[],ST=null,frei=null,uhr=0,rs=5,RUNDEN=[];
+/* wer steht: Träger behalten die Last oben (eigene Bewegung), die übrigen nehmen ihre Standart */
+const ruhe=a=>a.gang&&a.gang.startsWith('tragen')?a.gang+'_steht':a.stand;
+const tempo=(n,w)=>w*((clips[n]||{}).tempo||1),schritt=n=>(clips[n]||{}).speed||GEHV;
 const z=()=>{rs=(rs*16807)%2147483647;return rs/2147483647;},zw=(a,b)=>a+(b-a)*z(),wahl=a=>a[Math.floor(z()*a.length)%a.length];
 async function laden(){
   const basis=AS+'figuren/';PAL.value=FARBEN.map(h=>new THREE.Color(h).convertSRGBToLinear());
@@ -12400,13 +12589,18 @@ let ziele=[],FO=null;
 const freiOrt=(x,zz)=>{const k=nahFrei(x,zz);return k<0?null:mitte(k);};
 const zufallsZiel=(x,zz,weit)=>{for(let i=0;i<30;i++){const q=FO&&z()<.75?[FO.x+zw(-24,24),FO.z+zw(-24,24)]:z()<.7?wahl(ziele):[x+zw(-weit,weit),zz+zw(-weit,weit)];const d=Math.hypot(q[0]-x,q[1]-zz);if(d<8||d>weit*1.6)continue;const p=freiOrt(q[0]+zw(-2,2),q[1]+zw(-2,2));if(p)return p;}return freiOrt(x+zw(-12,12),zz+zw(-12,12));};
 const person=(kit,x,zz,dreh,clip,extra)=>{if(L.some(o=>Math.hypot(o.x-x,o.z-zz)<.55))return null;
-  if(!(extra&&extra.art==='geht'))for(let i=0;i<KITS.length&&L.some(o=>o.art==='steht'&&o.kit===kit&&Math.hypot(o.x-x,o.z-zz)<1.15);i++)kit=(kit+1)%KITS.length;const gr=kit>=5?zw(.91,.96):zw(.95,1.04),a=Object.assign({kit,x,z:zz,dreh,gr,clip,alt:clip,seit:-zw(0,9),wechsel:-9,w:zw(.9,1.1),ton:[Math.floor(z()*FARBEN.length),Math.floor(z()*FARBEN.length),zw(.85,1.15),zw(.85,1.1)],weg:null,pause:0,art:'steht'},extra||{});L.push(a);return a;};
+  if(!(extra&&extra.art==='geht'))for(let i=0;i<KITS.length&&L.some(o=>o.art==='steht'&&o.kit===kit&&Math.hypot(o.x-x,o.z-zz)<1.15);i++)kit=(kit+1)%KITS.length;
+  const gr=kit>=5?zw(.89,.98):kit===1?zw(.92,1):zw(.93,1.07), br=kit===3?zw(1,1.1):kit>=5?zw(.93,1.06):zw(.91,1.1),
+    a=Object.assign({kit,x,z:zz,dreh,gr,br,stand:wahl(['stehen','stehen','stehen_b','stehen_c']),clip,alt:clip,seit:-zw(0,9),wechsel:-9,w:zw(.9,1.1),
+    ton:[Math.floor(z()*FARBEN.length),Math.floor(z()*FARBEN.length),zw(.85,1.15),zw(.85,1.1)],weg:null,pause:0,art:'steht'},extra||{});
+  if(a.art==='geht')a.clip=a.alt=ruhe(a);else if(clip==='stehen')a.clip=a.alt=a.stand;else if(clip==='stehen_b'&&z()<.5)a.clip=a.alt='stehen_c';
+  a.w=zw(.9,1.1);L.push(a);return a;};
 const setze=(a,clip,w)=>{if(a.clip===clip){return;}a.alt=a.clip;a.wOld=a.w;a.seitAlt=a.seit;a.clip=clip;a.seit=uhr-zw(0,1);a.wechsel=uhr;if(w!=null)a.w=w;};
-function start(st,freiFn){FO=null;ST=st;frei=freiFn;rs=90+st.plan.saat*13;uhr=0;L=[];gitter();const R=ST.RI,g=ST.g,anzahl=[60,86,108][g];
+function start(st,freiFn){FO=null;ST=st;frei=freiFn;rs=90+st.plan.saat*13;uhr=0;L=[];RUNDEN=[];gitter();const R=ST.RI,g=ST.g,anzahl=[60,86,108][g];
   ziele=[];for(let i=0;i<10;i++){const a=i/10*TAU;ziele.push([R.cx+Math.sin(a)*R.PR*.7,R.cz+Math.cos(a)*R.PR*.7]);}
   for(const a of R.stra)for(let q=R.PR+6;q<R.rmax-14;q+=9){const P=R.st(a,q);ziele.push([P[0],P[1]]);}
   for(const I of ST.info)ziele.push([I.x+Math.sin(I.ry)*(I.ht+3),I.z+Math.cos(I.ry)*(I.ht+3)]);
-  const um=(x,zz,n,r,kits)=>{const p=freiOrt(x,zz);if(!p)return;const d0=z()*TAU;for(let i=0;i<n;i++){const w=d0+i*TAU/n+zw(-.2,.2),q=[p[0]+Math.sin(w)*r,p[1]+Math.cos(w)*r];if(!F[zelle(q[0],q[1])])continue;person(kits[(i+L.length)%kits.length],q[0],q[1],w+PI,i===0?'reden':i===1?(z()<.5?'stehen':'reden_b'):'stehen_b');}};
+  const um=(x,zz,n,r,kits)=>{const p=freiOrt(x,zz);if(!p)return;const d0=z()*TAU,G=[];RUNDEN.push({g:G,t:zw(1,6),s:0});for(let i=0;i<n;i++){const w=d0+i*TAU/n+zw(-.2,.2),q=[p[0]+Math.sin(w)*r,p[1]+Math.cos(w)*r];if(!F[zelle(q[0],q[1])])continue;const a=person(kits[(i+L.length)%kits.length],q[0],q[1],w+PI,i===0?(z()<.5?'reden':'reden_b'):i===1?'zuhoeren':'stehen_b');if(a){a.dreh0=a.dreh;G.push(a);}}};
   /* Gespräche: auf dem Forum, an den Torstraßen */
   um(R.cx+R.PR*.3,R.cz+R.PR*.45,3,.75,[0,1,6]);um(R.cx-R.PR*.5,R.cz+R.PR*.1,2,.7,[5,6]);um(R.cx+R.PR*.1,R.cz-R.PR*.55,3,.8,[1,4,0]);
   um(R.cx-R.PR*.2,R.cz+R.PR*.3,3,.75,[5,1,4]);um(R.cx+R.PR*.45,R.cz-R.PR*.15,2,.65,[6,0]);   // Forum belebter
@@ -12430,10 +12624,11 @@ function start(st,freiFn){FO=null;ST=st;frei=freiFn;rs=90+st.plan.saat*13;uhr=0;
     if(z()<.85&&frei(S.x+vx*1.35,S.z+vz*1.35)){person(wahl([0,5,6,1]),S.x+vx*1.35+vz*zw(-.6,.6),S.z+vz*1.35-vx*zw(-.6,.6),S.ry+PI+zw(-.3,.3),z()<.5?'stehen':'reden_b');n++;}}
   for(const A of ST.arbeit||[]){const p=freiOrt(A[0],A[1]);if(p)person(2,p[0],p[1],Math.atan2(A[2]-p[0],A[3]-p[1]),'arbeiten',{fest:1});}
   /* Unterwegs */
-  const gang=[[0,'gehen'],[5,'gehen'],[3,'tragen_korb'],[2,'tragen_schulter'],[3,'tragen_schulter'],[1,'gehen_b'],[6,'gehen'],[4,'tragen_korb'],[2,'gehen'],[5,'gehen_b']];
+  /* je Kit nur passende Lasten: 3 Amphore, 2 Sack, 4 Korb, 5 Krug auf dem Kopf (nur Z_frau), 0 Joch */
+  const gang=[[0,'gehen'],[5,'gehen'],[3,'tragen_schulter'],[2,'tragen_schulter'],[5,'tragen_kopf'],[1,'gehen_b'],[6,'gehen'],[4,'tragen_korb'],[2,'gehen'],[5,'gehen_b'],[0,'tragen_joch'],[0,'gehen_b']];
   for(let i=0;L.length<anzahl&&i<2000;i++){const[k,c]=gang[i%gang.length],m=ziele[(i*7)%ziele.length],j=4+i/40,p=freiOrt(m[0]+zw(-j,j),m[1]+zw(-j,j));if(!p||L.some(o=>Math.hypot(o.x-p[0],o.z-p[1])<(i<400?2.2:1.1)))continue;
-    person(k,p[0],p[1],z()*TAU,'stehen',{art:'geht',gang:c,v:zw(.95,1.3)*(k===1?.75:1),pause:z()<.8?0:zw(1,6),spur:zw(.25,.7)});}
-  for(let i=0;i<L.length;i++)if(L[i].art==='geht'&&!L[i].pause){const a=L[i];a.weg=suche(a.x,a.z,...zufallsZiel(a.x,a.z,40));if(a.weg){a.clip=a.alt=a.gang;a.w=a.v/(GEHV*a.gr);a.dreh=Math.atan2(a.weg[0][0]-a.x,a.weg[0][1]-a.z);}}}
+    person(k,p[0],p[1],z()*TAU,'stehen',{art:'geht',gang:c,v:zw(.95,1.3)*(k===1?.75:c.startsWith('tragen')?.82:1),pause:z()<.8?0:zw(1,6),spur:zw(.25,.7)});}
+  for(let i=0;i<L.length;i++)if(L[i].art==='geht'&&!L[i].pause){const a=L[i];a.weg=suche(a.x,a.z,...zufallsZiel(a.x,a.z,40));if(a.weg){a.clip=a.alt=a.gang;a.w=a.v/(schritt(a.gang)*a.gr);a.dreh=Math.atan2(a.weg[0][0]-a.x,a.weg[0][1]-a.z);}}}
 /* nicht auf der Kante eines belegten Felds */
 const ganz=(x,zz)=>frei(x-.01,zz-.01)&&frei(x+.01,zz+.01)&&frei(x-.01,zz+.01)&&frei(x+.01,zz-.01);
 /* ---------- Wer weit weg und nicht zu sehen ist, taucht in der Nähe wieder auf ---------- */
@@ -12447,13 +12642,19 @@ function umziehen(cam,nah){if(!nah)return;vf.set(0,0,-1).applyQuaternion(cam.qua
     for(let i=0;i<14;i++){const r=i<9?zw(-22,22):zw(-32,32),t=zw(-13,i<9?18:30),x=FO.x+vx*t-vz*r,zz=FO.z+vz*t+vx*r,k=zelle(x,zz);if(!F[k])continue;const dc=Math.hypot(x-cx,zz-cz);
       if(dc<4||(!sprung&&dc<24&&sieht(x,zz))||L.some(o=>o!==a&&Math.hypot(o.x-x,o.z-zz)<1.2))continue;
       a.x=x;a.z=zz;a.weg=null;a.pause=0;a.cp=null;a.ct=0;a.stau=0;const p=zufallsZiel(x,zz,40);a.weg=p&&suche(x,zz,p[0],p[1]);
-      if(a.weg){a.clip=a.alt=a.gang;a.w=a.wOld=a.v/(GEHV*a.gr);a.dreh=Math.atan2(a.weg[0][0]-x,a.weg[0][1]-zz);}else{a.clip=a.alt='stehen';}rest--;break;}}}
+      if(a.weg){a.clip=a.alt=a.gang;a.w=a.wOld=a.v/(schritt(a.gang)*a.gr);a.dreh=Math.atan2(a.weg[0][0]-x,a.weg[0][1]-zz);}else{a.clip=a.alt=ruhe(a);}rest--;break;}}}
+/* ---------- Gespräche: einer spricht (mit Gesten und Pausen), die anderen hören zu und wenden sich ihm zu ---------- */
+function runden(dt){for(const R of RUNDEN){const G=R.g;if(G.length<2)continue;
+  if((R.t-=dt)<=0){R.t=zw(4,9);R.s=(R.s+1+Math.floor(z()*(G.length-1)))%G.length;const S=G[R.s];
+    G.forEach(a=>{setze(a,a===S?(z()<.55?'reden':'reden_b'):z()<.6?'zuhoeren':a.stand,zw(.9,1.1));if(a===S)a.seit=uhr;});}
+  const S=G[R.s];for(const a of G){const w=a===S?a.dreh0:a.dreh0+Math.max(-.4,Math.min(.4,Math.atan2(Math.sin(Math.atan2(S.x-a.x,S.z-a.z)-a.dreh0),Math.cos(Math.atan2(S.x-a.x,S.z-a.z)-a.dreh0))));
+    a.dreh+=(w-a.dreh)*Math.min(1,dt*1.4);}}}
 /* ---------- je Bild ---------- */
 const m4=new THREE.Matrix4(),qu=new THREE.Quaternion(),ve=new THREE.Vector3(),sk=new THREE.Vector3(),YA=new THREE.Vector3(0,1,0),kugel=new THREE.Sphere(new THREE.Vector3(),1.4),frust=new THREE.Frustum(),pm=new THREE.Matrix4();
 function tick(dt,cam,ruht){if(!netze||!ST)return;uhr+=dt;ZEIT.value=uhr;let planen=2;const cx=cam.position.x,cz=cam.position.z,nah=cam.position.y-ST.y<6;
-  umziehen(cam,nah);
+  umziehen(cam,nah);runden(dt);
   for(const a of L){if(a.art!=='geht')continue;
-    if(!a.weg){a.pause-=dt;setze(a,'stehen',1);if(a.pause<=0&&planen>0){planen--;const p=zufallsZiel(a.x,a.z,40);a.weg=p&&suche(a.x,a.z,p[0],p[1]);if(!a.weg)a.pause=1;}continue;}
+    if(!a.weg){a.pause-=dt;setze(a,ruhe(a),1);if(a.pause<=0&&planen>0){planen--;const p=zufallsZiel(a.x,a.z,40);a.weg=p&&suche(a.x,a.z,p[0],p[1]);if(!a.weg)a.pause=1;}continue;}
     /* kommt jemand nicht voran: neuer Weg, und kurz ohne Ausweichen durch das Gedränge */
     a.ct=(a.ct||0)+dt;a.durch=Math.max(0,(a.durch||0)-dt);if(a.ct>4){if(a.cp&&Math.hypot(a.x-a.cp[0],a.z-a.cp[1])<.8){a.durch=3;a.weg=null;a.pause=.1;
         /* zweimal in Folge festgefahren: ein paar Schritte weiter neu ansetzen */
@@ -12466,10 +12667,10 @@ function tick(dt,cam,ruht){if(!netze||!ST)return;uhr+=dt;ZEIT.value=uhr;let plan
     let aus=false;
     if(nah&&Math.hypot(cx-a.x,cz-a.z)<1.5&&(cx-a.x)*vx+(cz-a.z)*vz>0){const s0=(cx-a.x)*vz-(cz-a.z)*vx>0?-1:1;
       for(const q of[s0*1.2,-s0*1.2,s0*2,-s0*2]){const w2=w+q;if(ganz(a.x+Math.sin(w2)*.6,a.z+Math.cos(w2)*.6)){w=w2;vx=Math.sin(w);vz=Math.cos(w);aus=true;break;}}
-      if(!aus){setze(a,'stehen',1);continue;}}
+      if(!aus){setze(a,ruhe(a),1);continue;}}
     for(const o of L){if(a.durch)break;if(o===a)continue;const ex=o.x-a.x,ez=o.z-a.z,r=ex*ex+ez*ez;if(r<.8&&ex*vx+ez*vz>.12){const w2=w+(ex*vz-ez*vx>0?-1:1)*.9;if(frei(a.x+Math.sin(w2)*.6,a.z+Math.cos(w2)*.6)){w=w2;vx=Math.sin(w);vz=Math.cos(w);}tempo=.7;break;}}
     const e=Math.atan2(Math.sin(w-a.dreh),Math.cos(w-a.dreh));a.dreh+=Math.max(-dt*5,Math.min(dt*5,e));
-    setze(a,a.gang,a.v/(GEHV*a.gr));
+    setze(a,a.gang,a.v/(schritt(a.gang)*a.gr));
     const st=a.v*dt*tempo*(Math.abs(e)>1.6?.35:1);let nx=a.x+vx*st,nz=a.z+vz*st;
     /* nie in eine Wand: sonst gerade auf den Wegpunkt, sonst neu suchen */
     if(!ganz(nx,nz)){nx=a.x+lx/ld*st;nz=a.z+lz/ld*st;if(!ganz(nx,nz)){const k=nahFrei(a.x,a.z),c=k>=0?mitte(k):null;if(c&&Math.hypot(c[0]-a.x,c[1]-a.z)>.6&&a.weg.length>1){a.weg=[c];continue;}if(c){a.x=c[0];a.z=c[1];}a.weg=null;a.pause=.2;continue;}}
@@ -12482,9 +12683,10 @@ function tick(dt,cam,ruht){if(!netze||!ST)return;uhr+=dt;ZEIT.value=uhr;let plan
   pm.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);frust.setFromProjectionMatrix(pm);
   const zahl=netze.map(()=>[0,0,0]);let f=0;
   for(const a of L){kugel.center.set(a.x,ST.y+1,a.z);if(!frust.intersectsSphere(kugel))continue;const d=Math.hypot(a.x-cx,cam.position.y-ST.y-1,a.z-cz),st=d<11?0:d<30?1:2,m=netze[a.kit][st],i=zahl[a.kit][st]++;
-    qu.setFromAxisAngle(YA,a.dreh);ve.set(a.x,ST.y+.02,a.z);sk.setScalar(a.gr);m4.compose(ve,qu,sk);m.setMatrixAt(i,m4);
+    qu.setFromAxisAngle(YA,a.dreh);ve.set(a.x,ST.y+.02,a.z);sk.set(a.gr*a.br,a.gr,a.gr*a.br);m4.compose(ve,qu,sk);m.setMatrixAt(i,m4);
     const c=clips[a.clip],o=clips[a.alt],g=m.geometry.attributes,A=g.aAnim.array,B=g.aAnimAlt.array,Lp=g.aLoop.array,T=g.aTon.array,j=i*4;
-    A[j]=c.row;A[j+1]=c.len;A[j+2]=a.seit;A[j+3]=a.w;B[j]=o.row;B[j+1]=o.len;B[j+2]=a.seitAlt!=null?a.seitAlt:a.seit;B[j+3]=a.wOld!=null?a.wOld:a.w;Lp[j]=1;Lp[j+1]=1;Lp[j+2]=a.wechsel;Lp[j+3]=0;
+    A[j]=c.row;A[j+1]=c.len;A[j+2]=a.seit;A[j+3]=tempo(a.clip,a.w);B[j]=o.row;B[j+1]=o.len;B[j+2]=a.seitAlt!=null?a.seitAlt:a.seit;B[j+3]=tempo(a.alt,a.wOld!=null?a.wOld:a.w);Lp[j]=a.v&&a.weg?3:1;   /* 3 statt 1: unterwegs, der Rock schwingt nach (Schleife bleibt, nur x>2 liest der Kern) */
+    Lp[j+1]=1;Lp[j+2]=a.wechsel;Lp[j+3]=0;
     T[j]=a.ton[0];T[j+1]=a.ton[1];T[j+2]=a.ton[2];T[j+3]=a.ton[3];
     sk.setScalar(1);ve.y=ST.y+.035;m4.compose(ve,qu,sk);fleck.setMatrixAt(f++,m4);}
   netze.forEach((K,k)=>K.forEach((m,st)=>{m.count=zahl[k][st];m.visible=m.count>0;m.instanceMatrix.needsUpdate=true;for(const n of['aAnim','aAnimAlt','aLoop','aTon'])m.geometry.attributes[n].needsUpdate=true;}));
@@ -13095,7 +13297,9 @@ _wz:(a,b,c,d,p)=>{let x=c,z=d;if(WA&&wandZiel(a,b,c,d,true)){x=_fx;z=_fz;}const 
   druck(i,w){if(U[i])U[i].druck=+w||0;},
   tötefeldherr(sd){const g=U.find(u=>u.gen&&u.side===sd&&u.genAlive);if(!g)return false;sHP[g.genId]=0;sterbeDir(g.genId,0,1,U.find(u=>u.side!==sd)||g,1);return true;},
   get ton(){return TON.info();},get geschosse(){return G;},get ereignisse(){return evZ;},get auswahl(){return[...selM];},get schlachtZeit(){return schlachtZ;},
-  zuschlagen,get lauer(){return LAU?{an:LAU.an,teil:LAU.teil,txt:LAU.txt,p:LAU.p}:null;},get regie(){return REG?{k:REG.k,t:REG.t,n:REG.L.length,z:REG.z}:null;},regieAus,_heer(i){return augenblick('heer',i);},_kam(){return[az,el,dist,ziel.x,ziel.z];},get augenblicke(){return AUG.n;},
+  zuschlagen,get lauer(){return LAU?{an:LAU.an,teil:LAU.teil,txt:LAU.txt,p:LAU.p}:null;},get regie(){return REG?{k:REG.k,t:REG.t,n:REG.L.length,z:REG.z,kino:REG.kino}:null;},regieAus,
+  get kino(){return{n:AUG.n,uhr:AUG.uhr,letzt:AUG.letzt,q:AUG.q.map(c=>c.typ),log:AUG.log.slice(),nein:AUG.nein.slice()};},_kinoFrei(){AUG.n=0;AUG.letzt=-1e9;ZIEHT=-1e9;},
+  _kinoSchalter(v){OPT.regie=v;},_kinoNur(t){AUG.nur=t||'';},_kinoHalt(){if(REG)REG.ende=1e15;},_kinoLauf(){return camera.position.toArray().concat(camera.fov,camera.near,REG?1:0);},_kinoWahl(c){const r=kinoWahl(c);return r.e?{shot:r.e.name,wert:r.wert}:r;},_heer(i){return augenblick('heer',i);},_kam(){return[az,el,dist,ziel.x,ziel.z];},get augenblicke(){return AUG.n;},
   start,befehl,angriff,neu,waehle:select,setGrafik,get grafik(){return grafikName;},hoehe:H,wald:WF,vegInfo,lodUpdate,
   kamera(a,e,d,x,z){az=a;el=e;dist=d;ziel.x=x;ziel.z=z;camSetzen();},
   tempo(n){tempoV=Math.max(.1,Math.min(30,+n||1));uiAktualisieren();},

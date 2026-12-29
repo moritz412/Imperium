@@ -40,7 +40,8 @@ def haut_mal(f, st):
         w = fbm(p, 20, 3, 3); ff = fbm(p, 150, 2, 7); c = b0 * (.93 + .12 * w + .06 * (ff - .5))[:, None]; h = (ff - .5) * .00035; r = .52 + .14 * w
         # Durchblutung: Wangen, Nasenspitze, Ohren, Kinn
         rot = .55 * fl(0, ns[1], ns[2], .014, .03, .014) + (.55 if frau else .40) * fl(.042, e[1] + .02, ns[2] + .006, .020, .05, .018) + .8 * fl(.082, .0, e[2] - .02, .02, .04, .032) + .25 * fl(0, mu[1], mu[2] - .030, .02, .03, .016)
-        c = c * (1 + np.clip(rot, 0, 1)[:, None] * (A(1.04, .86, .83) - 1))
+        c = c * (1 + np.clip(rot * 1.25, 0, 1)[:, None] * (A(1.05, .83, .80) - 1))
+        c = c * (1 - .16 * fl(.052, -.035, mu[2] - .030, .026, .06, .012) - .10 * fl(.056, e[1] + .045, e[2] - .030, .013, .04, .024))[:, None]      # Kieferlinie, Schatten unter dem Jochbein
         c = c * (1 + (fbm(p, 55, 3, 11) - .5)[:, None] * A(.10, .12, .10))           # fleckige, lebendige Haut
         vorn = y < mu[1] + .035
         # Lippen mit Spalte und hellerer Unterlippe
@@ -80,9 +81,10 @@ def haut_mal(f, st):
         kot = ss(-.010, -.028, y) * ss(-.078, -.062, y) * ss(e[2] + .0, e[2] - .022, z) * ss(1.515, 1.545, z) * (x > .048)
         bg = np.clip(np.maximum(np.maximum(bg, ob), kot) * (1 - np.clip(o + u, 0, 1)), 0, 1)
         if not frau:
-            sb = fbm(p, 560, 2, 31); schatten = bg * np.clip(.10 + st['stoppel'] * (.20 + .9 * sb), 0, .75)
-            if st['bart']: schatten = np.maximum(schatten, bg * np.clip(.55 + .8 * fbm(p * [1, 1, .4], 380, 2, 11), 0, .96))
-            c = mix(c, hf * (.55 + .7 * sb)[:, None] + b0 * .07, schatten * .80); h = h + bg * sb * st['stoppel'] * .0007; r = r + bg * .15
+            sb = fbm(p, 560, 2, 31); weich = np.clip(bg * (1 + 1.1 * (fbm(p, 120, 3, 33) - .5)), 0, 1) ** 1.4; schatten = weich * np.clip(.08 + st['stoppel'] * (.16 + .7 * sb), 0, .6)
+            str_ = fbm(p * [1, 1, .28], 420, 2, 11)
+            if st['bart']: schatten = np.maximum(schatten, weich * np.clip(.30 + .9 * str_, 0, .80))
+            c = mix(c, hf * (.75 + .9 * sb)[:, None] + b0 * .16, schatten * .80); h = h + weich * sb * st['stoppel'] * .0006 + (weich * (str_ - .5) * .0022 if st['bart'] else 0); r = r + bg * .15
         # Kopfhaut unter dem Haar
         q = p - M_; qn = norm(q); el = np.arcsin(np.clip(qn[:, 2], -1, 1)); th = np.arctan2(qn[:, 0], -qn[:, 1])
         ha = ss(-.04, .10, el - ansatz(st['frisur'], th) + .06 * (fbm(p, 90, 2, 5) - .5)) * ss(1.56, 1.60, z) * (x < .10)
@@ -107,12 +109,12 @@ def auge_mal(f, st):
     e = f.G['auge']; iris = dict(schwarz=(.12, .08, .055), dunkel=(.20, .12, .07), braun=(.30, .19, .09), blond=(.25, .30, .30), rotbraun=(.28, .24, .12), grau=(.24, .26, .24), weiss=(.30, .34, .36))[st['haar']]
     def mal(p, n):
         x = np.abs(p[:, 0]); dx = x - e[0] + .0004; dz = p[:, 2] - e[2] + .0004; d = np.hypot(dx, dz); v = p[:, 1] < e[1] + .005
-        c = mix(A(.76, .71, .66), A(*iris), ss(.0060, .0050, d) * v); c = mix(c, A(.02, .015, .012), ss(.0026, .0019, d) * v)
+        c = mix(A(.56, .50, .46), A(*iris) * .85, ss(.0066, .0054, d) * v); c = mix(c, A(.02, .015, .012), ss(.0026, .0019, d) * v)
         c = mix(c, c * .40, ss(.0052, .0064, d) * ss(.0078, .0064, d) * v)
         c = mix(c, A(.60, .42, .36), ss(.008, .014, np.abs(dx)) * .55)          # Augenwinkel roetlich-warm
-        c = c * (1 - .34 * np.clip(ss(e[2] + .0008, e[2] + .0062, p[:, 2]), 0, 1))[:, None]      # Schatten des Oberlids
+        c = c * (1 - .48 * np.clip(ss(e[2] - .0004, e[2] + .0050, p[:, 2]), 0, 1))[:, None]      # Schatten des Oberlids
         glanz = np.exp(-(((p[:, 0] * np.sign(p[:, 0] + 1e-9) - e[0] + .0022) / .0012) ** 2 + ((dz - .0022) / .0012) ** 2)) * v
-        c = mix(c, A(.92, .92, .90), np.clip(glanz * .8, 0, 1))
+        c = mix(c, A(.80, .80, .78), np.clip(glanz * .32, 0, 1))
         return L.M(len(p), np.clip(c, 0, 1), 0, .14)
     return mal
 
@@ -152,7 +154,11 @@ def schale(f, st, voll, rg, lang=0.):
             X.append(M_ + D * (r + v)[:, None])
         P, F = N.gitter(np.array(X), zu_v=True); return _nach_aussen(P, F)
     def richt(p): q = p - M_; return np.stack([q[:, 0] * 1.4, -np.abs(q[:, 2]) - .02 if frisur in ('kurz', 'cato', 'locken') else np.abs(q[:, 1]) + .03, -.02 - np.abs(q[:, 0]) * .4], 1)
-    hi = g(32, 9); _teil(f, 'haar', hi, g(20, 7), _haar_mal(f, HAAR[st['haar']], richt), 1.15)
+    hm = _haar_mal(f, HAAR[st['haar']], richt); haut_ = A(*TON[st['ton']])
+    def weich(p, n):
+        q = hm(p, n); qn = norm(p - M_); el = np.arcsin(np.clip(qn[:, 2], -1, 1)); th = np.arctan2(qn[:, 0], -qn[:, 1])
+        rand = ss(.20, .0, el - ansatz(frisur, th) + .16 * (fbm(p, 260, 2, 29) - .5)); q['c'] = mix(q['c'], haut_ * .80, rand * .72); q['h'] = q['h'] * (1 - rand); return q
+    hi = g(32, 9); _teil(f, 'haar', hi, g(20, 7), weich, 1.15)
 
 def straehnen(f, st, rg, zahl, laenge, breite, hoch, fluss, kraus=0., k=4, name='locke', nur=None):
     """fluss(P) -> Richtung der Straehne ab Punkt P auf dem Kopf"""
@@ -224,7 +230,7 @@ def frisur(f, st, rg):
 def bart(f, st, rg):
     """Bart als Schale ueber Kinn und Wangen (ausgefranster Rand) plus anliegende Straehnen am Umriss"""
     art = st['bart']
-    if not art: return
+    if not art or art == 'kurz': return          # kurzer Bart: nur Farbton und Relief auf der Haut (haut_mal), keine Schale
     G = f.G; mu, e = G['mund'], G['auge']; P = f.hP; FF = N.tri(f.hF); nn = N.normalen(P, FF); x, y, z = np.abs(P[:, 0]), P[:, 1], P[:, 2]
     oben = np.interp(x, [0, .018, .030, .045, .062, .085], [mu[2] - .012, mu[2] - .012, mu[2] + .006, mu[2] + .012, mu[2] + .030, e[2] - .022])
     w = ss(oben + .006, oben - .010, z) * ss(-.020, -.050, y) * ss(mu[2] - .066, mu[2] - .052, z) * ss(.082, .070, x)
@@ -276,6 +282,8 @@ def setze(f, ordner, name, st, marke, saat=1, tief=900):
     hF = aussen; hP = P
     if rand:
         m = len(P); hP = np.vstack([P, P[[a for a, b in rand]].mean(0)]); hF = np.vstack([aussen, [[b, a, m] for a, b in rand]]); gew = np.append(gew, 1.)
+    EA = k.augen[0]; dA, _ = cKDTree(EA).query(hP, k=1); lid = ss(.0075, .0025, dA) * ss(e[2] - .0005, e[2] + .0030, hP[:, 2]) * (hP[:, 1] < e[1] + .022)      # Oberlid senken
+    hP = hP.copy(); hP[:, 2] -= .0017 * lid
     lo = N.dezimiere(hP, hF, tief, gew)
     k.teil('haut_kopf', (hP, hF), lo, haut_mal(k, st), dichte=1.9); k.teile[-1]['klasse'] = KL_HAUT
     EP, EF = k.augen; v = EF[(EP[EF][:, :, 1] < k.G['auge'][1] + .013).all(1)]; EP, EF = N.aufraeumen(EP, v)
