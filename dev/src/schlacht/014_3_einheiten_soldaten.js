@@ -198,7 +198,7 @@ function slotPos(u,s,id){   // Weltposition des Platzes s -> _tx,_tz ; lockert s
 }
 function initClip(id,ci,halten){
   const o=id*12,c=KIT[sKit[id]].cl[ci];
-  sAn[o]=sAn[o+4]=c.row;sAn[o+1]=sAn[o+5]=c.len;sAn[o+2]=sAn[o+6]=spielzeit-Math.random()*c.len/30;sAn[o+3]=sAn[o+7]=sJit[id];
+  sAn[o]=sAn[o+4]=c.row;sAn[o+1]=sAn[o+5]=c.len;sAn[o+2]=sAn[o+6]=spielzeit-zz(id,3)*c.len/30;sAn[o+3]=sAn[o+7]=sJit[id];
   sAn[o+8]=sAn[o+9]=c.loop?1:0;sAn[o+10]=-10;sCur[id]=ci;gfNeu(id,halten);
 }
 /* Clip wechseln (Überblendung im Shader). sp = absolute Abspielgeschwindigkeit. Gibt Dauer in Sekunden zurück. */
@@ -225,6 +225,8 @@ function reiterTakt(i,sp){
   if(ph&&ph[pAn[o]]!==undefined&&pAn[o+8]>.5){const q=pAn[o+3]*sAn[o+1]/pAn[o+1];sAn[o+3]=q;sAn[o+2]=pAn[o+2]-(((i*17)%11)/11*.08)*sAn[o+1]/30/q;}
   else{const q=.2+((i*29)%13)/13*.16;if(Math.abs(sAn[o+3]-q)>.001){const L=sAn[o+1]/30;let p=((spielzeit-sAn[o+2])*sAn[o+3])%L;if(p<0)p+=L;sAn[o+3]=q;sAn[o+2]=spielzeit-p/q;}}
 }
+/* 29.12.: Zufall der Darstellung (Phase, Spielart) zustandslos aus Mann und Spielzeit – so verschieben neue Bewegungsdaten nie den Zufall des Schlachtkerns */
+function zz(i,k){let h=Math.imul(i+1,0x6D2B79F5)^Math.imul((spielzeit*1000|0)+k*7919,0x9E3779B1);h=Math.imul(h^h>>>15,0x2C1B3C6D);h=Math.imul(h^h>>>12,0x297A2D39);return((h^h>>>15)>>>0)/4294967296;}
 function setClip(id,ci,sp,force){   // sp < 0: rückwärts (weicht mit Blick zum Feind)
   const A=sAn,o=id*12,K_=KIT[sKit[id]];let c=K_.cl[ci],dur=c.len/30/Math.abs(sp);
   if(!force&&sCur[id]!==ci&&A[o+8]>.5&&spielzeit-A[o+10]<CLIP_HALT)return dur;
@@ -233,17 +235,17 @@ function setClip(id,ci,sp,force){   // sp < 0: rückwärts (weicht mit Blick zum
     return dur;
   }
   if(!force&&sCur[id]!==ci){const T=K_.pk.bew.tief&&K_.pk.bew.tief[A[o]];if(T){const L=A[o+1],r=A[o+3],t=Math.max(0,spielzeit-A[o+2])*r*30,f=r<0?Math.max(L-1+t,0):Math.min(t,L-1);if(!T[f|0]){if(r>0){A[o+3]=-r*1.4;A[o+2]=spielzeit-(L-1-f)/(42*r);}return dur;}}}   // erst den Jubelarm senken (Clip rückwärts), dann wechseln
-  const al=K_.alt[ci];if(al){c=al[(Math.random()*al.length)|0];dur=c.len/30/Math.abs(sp);}
+  const al=K_.alt[ci];if(al){c=al[(zz(id,1)*al.length)|0];dur=c.len/30/Math.abs(sp);}
   const an=anschluss(A,o,c,K_.pk.bew.ph,sp);
   A[o+4]=A[o];A[o+5]=A[o+1];A[o+6]=A[o+2];A[o+7]=A[o+3];A[o+9]=A[o+8];
   A[o]=c.row;A[o+1]=c.len;A[o+3]=sp;A[o+8]=c.loop?1:0;
-  A[o+2]=spielzeit-(an>=0?(sp<0?an-1:an)*c.len/30/sp:c.loop?Math.random()*dur:0);
+  A[o+2]=spielzeit-(an>=0?(sp<0?an-1:an)*c.len/30/sp:c.loop?zz(id,2)*dur:0);
   A[o+10]=spielzeit;sCur[id]=ci;
   return dur;
 }
 function initClipP(id,ci){
   const o=id*12,c=KIT[sMk[id]].pcl[ci],A=pAn;
-  A[o]=A[o+4]=c.row;A[o+1]=A[o+5]=c.len;A[o+2]=A[o+6]=spielzeit-Math.random()*c.len/30;A[o+3]=A[o+7]=1;
+  A[o]=A[o+4]=c.row;A[o+1]=A[o+5]=c.len;A[o+2]=A[o+6]=spielzeit-zz(id,3)*c.len/30;A[o+3]=A[o+7]=1;
   A[o+8]=A[o+9]=c.loop?1:0;A[o+10]=-10;pCur[id]=ci;
 }
 function setClipP(id,ci,sp,force){   // wie setClip, für das Pferd
@@ -255,7 +257,7 @@ function setClipP(id,ci,sp,force){   // wie setClip, für das Pferd
   const an=anschluss(A,o,c,KIT[sMk[id]].pk.bew.ph,sp);
   A[o+4]=A[o];A[o+5]=A[o+1];A[o+6]=A[o+2];A[o+7]=A[o+3];A[o+9]=A[o+8];
   A[o]=c.row;A[o+1]=c.len;A[o+3]=sp;A[o+8]=c.loop?1:0;
-  A[o+2]=spielzeit-(an>=0?an*c.len/30/sp:c.loop?Math.random()*c.len/30/sp:0);
+  A[o+2]=spielzeit-(an>=0?an*c.len/30/sp:c.loop?zz(id,4)*c.len/30/sp:0);
   A[o+10]=spielzeit;pCur[id]=ci;
   return dur;
 }

@@ -65,7 +65,7 @@ def zeichne(bild, zb, pk, V, winkel, look, mitte, massstab, auge=0.):
     cam = np.stack([x, tiefe, hoch], 1); n = np.zeros_like(cam); fn = np.cross(cam[F[:, 1]]-cam[F[:, 0]], cam[F[:, 2]]-cam[F[:, 0]])
     for k in range(3): np.add.at(n, F[:, k], fn)
     n /= np.linalg.norm(n, axis=1)[:, None] + 1e-12
-    if n[:, 1].mean() > 0: n = -n
+    n[n[:, 1] > 0] *= -1   # beidseitig beleuchtet (sonst flackert es im Video)
     L = np.array([-.45, -.65, .62]); L /= np.linalg.norm(L); licht = .55 + .75*np.clip(n @ L, 0, 1) + .12*np.clip(n[:, 2], 0, 1)
     _raster(X, Y, tiefe, pk.uv[:, 0], pk.uv[:, 1], licht, F, pk.tex, bild, zb)
 
