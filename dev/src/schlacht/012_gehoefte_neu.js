@@ -205,8 +205,8 @@ const grasBasis=(function(){
 const GRAS=[];   // {m, uni, max}
 /* ---- Kornfelder mit Höhe (28.12.): reifes Korn steht 0,8–1,1 m hoch. Nah: die Grasbüschel werden zu Ährenbüscheln, weiter weg stehen Halmreihen; wo Truppen kämpfen, liegt es flach. Nur Aussehen ---- */
 const KORN_DA=LACKER>0&&GKL!=='schnee'&&GKL!=='wueste'&&WET!=='schnee';
-const KTW=KORN_DA?256:1,KTH=KORN_DA?216:1,KTRIT=(()=>{const d=new Uint8Array(KTW*KTH),t=new THREE.DataTexture(d,KTW,KTH,THREE.LuminanceFormat,THREE.UnsignedByteType);t.unpackAlignment=1;t.minFilter=t.magFilter=THREE.LinearFilter;t.generateMipmaps=false;t.needsUpdate=true;
-  return{d,t,neu:false,zuletzt:0,fleck(x,z,r){if(!KORN_DA)return;const cx=(x+HX)/(2*HX)*KTW,cz=(z+HZ)/(2*HZ)*KTH,rx=r/(2*HX)*KTW+.6,rz=r/(2*HZ)*KTH+.6;
+const KTW=256,KTH=216,KTRIT=(()=>{const d=new Uint8Array(KTW*KTH),t=new THREE.DataTexture(d,KTW,KTH,THREE.LuminanceFormat,THREE.UnsignedByteType);t.unpackAlignment=1;t.minFilter=t.magFilter=THREE.LinearFilter;t.generateMipmaps=false;t.needsUpdate=true;
+  return{d,t,neu:false,zuletzt:0,fleck(x,z,r){const cx=(x+HX)/(2*HX)*KTW,cz=(z+HZ)/(2*HZ)*KTH,rx=r/(2*HX)*KTW+.6,rz=r/(2*HZ)*KTH+.6;
       for(let j=Math.max(0,cz-rz|0);j<=Math.min(KTH-1,cz+rz|0);j++)for(let i=Math.max(0,cx-rx|0);i<=Math.min(KTW-1,cx+rx|0);i++){const e=1-Math.hypot((i+.5-cx)/rx,(j+.5-cz)/rz);if(e<=0)continue;const o=j*KTW+i,v=Math.min(232,d[o]+110*Math.min(1,e*2));if(v>d[o]){d[o]=v;this.neu=true;}}},
     setze(x,z,v){if(!KORN_DA)return;const i=(x+HX)/(2*HX)*KTW|0,j=(z+HZ)/(2*HZ)*KTH|0;if(i<0||j<0||i>=KTW||j>=KTH)return;const o=j*KTW+i;if(v>d[o]){d[o]=v;this.neu=true;}},
     stTs:0,stand(){if(!KORN_DA)return;const n=performance.now();if(n-this.stTs<450)return;this.stTs=n;for(let i=0;i<NA;i++)if(sSt[i]<=S_KAMPF&&sSt[i]!==S_WEG){const x=sX[i],z=sZ[i];this.setze(x,z,105);this.setze(x+1.2,z,70);this.setze(x-1.2,z,70);}this.laden();},
@@ -263,9 +263,10 @@ if(korn>.5){keep*=step(.6,texture2D(uBest,(wp-uSplO)*uSplK).r);sc=keep;}
 if(stop>.5)sc*=.55;
 float art=korn>.5?8.0:stop>.5?8.0:r1<${BLUMEN.toFixed(3)}*smoothstep(.45,.65,horst)*4.0?9.0:(r1>1.0-${DUERR.toFixed(3)}*(.4+sp.g*1.4)?8.0:(r2<.5?6.0:7.0));
 if(art==8.0&&korn<=.5)sc*=1.12;
+if(korn<=.5)sc*=1.0-.78*tr;   // niedergetretenes Gras, wo gekämpft wurde (29.12.)
 float cs=cos(aSeed.z*6.2832);float sn=sin(aSeed.z*6.2832);
 vec3 p=position;float tip=position.y;
-p.xz=vec2(p.x*cs-p.z*sn,p.x*sn+p.z*cs)*uBW*(.75+aSeed.w*.5)*clamp(keep*3.0-.05,0.0,1.0)*(korn>.5?1.6+tr*.5:art==8.0?.75:1.0);
+p.xz=vec2(p.x*cs-p.z*sn,p.x*sn+p.z*cs)*uBW*(.75+aSeed.w*.5)*clamp(keep*3.0-.05,0.0,1.0)*(korn>.5?1.6+tr*.5:art==8.0?.75:1.0+tr*.5);
 p.y*=sc;
 float vh=position.y*(1.0-steil);
 float ph=wp.x*.35+wp.y*.27;
@@ -285,17 +286,17 @@ vec3 mk=makro(wp)*wsch(wp,uWT)${WET==='regen'?'*.66':''};
 vGK=step(7.5,art);
 vGH=vh;
 if(korn>.5){vGK=2.0;vGU=vec2(uv.x*.36+floor(aSeed.z*13.0)*.077,uv.y*.93);}
-vGC=vGK>1.5?fe.rgb*vec3(.84,.73,.52)*(.55+r2*.26)*kton(wp)*wsch(wp,uWT)*mix(.36,1.16,position.y)*(1.0+.11*max(0.0,gust)*tip)*(1.0-.22*tr):vGK>.5?vec3(wsch(wp,uWT)${WET==='regen'?'*.6':''})*mix(art==8.0?mix(vec3(.40+r2*.16),groundCol(sp)*mk*(1.9+r2*.5),.72):vec3(.46+r2*.2),vec3(1.0,.86,.6)*(.8+r2*.3),korn):mix(groundCol(sp),fe.rgb,fe.a*.93)*mk*mix(vec3(1.0),(.94+r2*.12)*mix(vec3(1.0),vec3(1.08,1.03,.82),step(.82,aSeed.z)),vh)*(uBW>.6?mix(.86,1.16+.16*r1,vh):1.0);
+vGC=vGK>1.5?fe.rgb*vec3(.84,.73,.52)*(.55+r2*.26)*kton(wp)*wsch(wp,uWT)*mix(.36,1.16,position.y)*(1.0+.11*max(0.0,gust)*tip)*(1.0-.22*tr):vGK>.5?vec3(wsch(wp,uWT)${WET==='regen'?'*.6':''})*mix(art==8.0?mix(vec3(.40+r2*.16),groundCol(sp)*mk*(1.9+r2*.5),.72):vec3(.46+r2*.2),vec3(1.0,.86,.6)*(.8+r2*.3),korn):mix(groundCol(sp),fe.rgb,fe.a*.93)*mk*mix(vec3(1.0),(.94+r2*.12)*mix(vec3(1.0),vec3(1.08,1.03,.82),step(.82,aSeed.z)),vh)*mix(vec3(1.0),mix(vec3(.90,1.04,.80),vec3(1.16,1.02,.74),r1),.55)*(uBW>.6?mix(.86,1.06+.14*r1,vh):1.0);
 ${WET==='schnee'&&GKL!=='schnee'?'vGC=mix(vGC,vec3(.60,.65,.73),vGK>.5?.25:.62);':''}`);
     sh.fragmentShader=sh.fragmentShader.split('gl_FrontFacing').join('true')
       .replace('#include <common>','#include <common>\nuniform sampler2D uKorn;uniform sampler2D uAtlas;varying vec2 vGU;varying vec3 vGC;varying float vGK;varying float vGH;')
       .replace('#include <map_fragment>',`vec4 gt=texture2D(uAtlas,vGU),kt=texture2D(uKorn,vGU);
-diffuseColor=vGK>1.5?vec4(vGC*(kt.r*1.95)*mix(vec3(.92,.90,.86),vec3(1.36,1.08,.64),kt.g),kt.a):vec4(vGK>.5?pow(gt.rgb,vec3(2.2))*vGC:vGC*mix(vec3(1.0),clamp(gt.rgb/vec3(.5,.51,.47),.74,1.3),vGH),gt.a);`);
+diffuseColor=vGK>1.5?vec4(vGC*(kt.r*1.95)*mix(vec3(.92,.90,.86),vec3(1.36,1.08,.64),kt.g),kt.a):vec4(vGK>.5?pow(gt.rgb,vec3(2.2))*vGC:vGC*mix(vec3(1.0),clamp(gt.rgb/vec3(.5,.51,.45),.40,1.6),min(1.0,.35+vGH*1.5))*mix(.72,1.16,smoothstep(0.0,.55,vGH)),gt.a);`);
   };
-  mat.customProgramCacheKey=()=>'gras11'+WET+KORN_DA;GMATS.push(mat);
+  mat.customProgramCacheKey=()=>'gras13'+WET+KORN_DA;GMATS.push(mat);
   const m=new THREE.Mesh(ig,mat);m.frustumCulled=false;scene.add(m);GRAS.push({m,uni,max:n});return m;
 }
-grasSchicht(Math.round(13000*KV.gras),24,.35,.4);  // nah, dicht (Wadenhöhe 0,25–0,4 m)
+grasSchicht(Math.round(16000*KV.gras),24,.36,.43);  // nah, dicht (Wadenhöhe 0,25–0,4 m)
 grasSchicht(Math.round(9000*KV.gras),85,GKL==='wald'||GKL==='gemaessigt'||GKL==='steppe'?.50:.38,.85);  // fern, breitere Büschel
 
 
@@ -349,11 +350,11 @@ if(!LICHT_ALT){
     }
     if(GKL==='mittelmeer'||GKL==='steppe')set({bel:L.bel*(TAGZ===1?.90:.84),k:L.k+.05});   // trockener heller Boden: weniger Belichtung, mehr Kontrast (Moritz 28.12.: „sieht sehr hell aus“)
     if(GKL==='wueste')set({bel:L.bel*.90,k:L.k+.04,sat:L.sat-.04,hi:mix3(L.hi,[1.06,1,.90],.5)});
-    else if(GKL==='schnee')set({sh:[.92,.975,1.075],hi:mix3(L.hi,[1.01,1,.985],.7),sat:Math.min(L.sat,.80),k:Math.min(L.k,.30)});
+    else if(GKL==='schnee')set({sh:[.975,.995,1.02],hi:mix3(L.hi,[1.015,1,.98],.7),sat:Math.min(L.sat,.80),k:Math.min(L.k,.30)});
     else if(GKL==='wald'||GKL==='gemaessigt')set({sat:L.sat-.02});
     if(WET==='regen')set({sc:mix3(L.sc,[.78,.84,.92],.75),si:L.si*.30,he:.92,bel:1.2,sat:.74,k:.38,sp:.018,sh:[.90,.97,1.07],hi:[.97,1,1.035]});
     else if(WET==='nebel')set({sc:mix3(L.sc,[.9,.9,.9],.7),si:L.si*.36,he:1.0,bel:1.04,sat:.70,k:.16,sp:-.025,sh:[.96,.99,1.04],hi:[1,1,1]});
-    else if(WET==='schnee')set({sc:mix3(L.sc,[.86,.9,.96],.7),si:L.si*.55,he:.92,bel:1.08,sat:.74,k:.26,sh:[.87,.96,1.13],hi:[.99,1,1.02]});
+    else if(WET==='schnee')set({sc:mix3(L.sc,[.95,.96,.98],.7),si:L.si*.55,he:.92,bel:1.08,sat:.74,k:.26,sh:[.965,.99,1.03],hi:[1.0,1,1.0]});
     else if(WET==='hitze')set({sc:mix3(L.sc,[1,.90,.70],.5),si:L.si*1.04,bel:L.bel*.97,sat:L.sat-.05,k:L.k+.03,hi:[1.05,1,.90]});
     if(DECK<.5){   // Himmel der Jahreszeit (Anzeigefarben; Tageszeit und Wetter sind oben schon eingerechnet)
       if(TAGZ===2&&JZ===2){HOR.lerp(disp(238,176,108),.4);SUNC.setRGB(1,.64,.32);}
@@ -371,7 +372,7 @@ if(!LICHT_ALT){
   const g0=lin(...GCOL[0]),g1=lin(...GCOL[1]);let alb=[g0.r*.55+g1.r*.45,g0.g*.55+g1.g*.45,g0.b*.55+g1.b*.45];
   if(WET==='schnee'&&GKL!=='schnee')alb=mix3(alb,[.52,.58,.68],.6);if(WET==='regen')alb=alb.map(v=>v*.75);if(GEL&&GEL.mauer)alb=mix3(alb,[.30,.27,.23],.5);
   const vis=HINT?.35:GEL&&GEL.mauer?.7:LWALD>.5?.6:1,lum=c=>c[0]*.2126+c[1]*.7152+c[2]*.0722,ent=(c,k)=>{const l=lum(c);return c.map(v=>v+(l-v)*k);};
-  const hL=HOR.clone().convertSRGBToLinear(),zL=ZEN.clone().convertSRGBToLinear(),eg=NACHT?.2:DECK>.5?.35:GKL==='schnee'||JZ===3?.2:0,hor=ent([hL.r,hL.g,hL.b],.35+eg),zen=ent([zL.r,zL.g,zL.b],.6+eg);   // Himmelslicht blasser als die Himmelsfarbe (Wolken, Dunst)
+  const hL=HOR.clone().convertSRGBToLinear(),zL=ZEN.clone().convertSRGBToLinear(),eg=NACHT?.2:GKL==='schnee'||WET==='schnee'?.55:DECK>.5?.35:JZ===3?.2:0,hor=ent([hL.r,hL.g,hL.b],.35+eg),zen=ent([zL.r,zL.g,zL.b],.6+eg);   // Himmelslicht blasser als die Himmelsfarbe (Wolken, Dunst)
   const q=NACHT?.5:DECK>.5?.12:HINT?.2:.7+.6*(1-SD.y),sh2=Math.hypot(SD.x,SD.z)||1,sx=SD.x/sh2,sz=SD.z/sh2,ga=(NACHT||DECK>.5?.12:.4)*(1-SD.y);
   const him=(x,y,z,o)=>{const e=Math.pow(Math.max(y,0),.55),s1=x*SD.x+y*SD.y+z*SD.z,s=Math.max(s1,0),b=[0,0,0];for(let i=0;i<3;i++)b[i]=hor[i]+(zen[i]-hor[i])*e;const lb=lum(b);for(let i=0;i<3;i++)o[i]=b[i]*(1+q*.35*s1)+L.sc[i]*lb*q*.9*s*s*s*s;};
   const C=[],NT=24,NP=48,o=[0,0,0],up=[0,0,0];for(let i=0;i<9;i++)C.push([0,0,0]);

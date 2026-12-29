@@ -8,7 +8,7 @@ const m = s.match(/const OFF_MAN=(\[.*?\]\]),OFF_VER='([^']*)'/);
 if (!m) throw new Error('OFF_MAN nicht gefunden');
 const man = JSON.parse(m[1]).filter(([p]) => !p.startsWith('proto/'));
 const neu = [['proto/einheiten_kampagne.json', fs.statSync(path.join(P, 'einheiten_kampagne.json')).size]];
-for (const f of fs.readdirSync(path.join(P, 'figuren')).sort()) if (/^((f2|b2)_.*\.(json|webp)|umgebung\.json|gewebe\.webp)$/.test(f)) neu.push(['proto/figuren/' + f, fs.statSync(path.join(P, 'figuren', f)).size]);
+for (const f of fs.readdirSync(path.join(P, 'figuren')).sort()) if (/^((f2|b2)_.*\.(json|webp)|umgebung\.json|(gewebe|werkstoff)\.webp)$/.test(f)) neu.push(['proto/figuren/' + f, fs.statSync(path.join(P, 'figuren', f)).size]);
 for (const f of fs.readdirSync(path.join(P, 'kf')).sort()) neu.push(['proto/kf/' + f, fs.statSync(path.join(P, 'kf', f)).size]);
 for (const f of fs.readdirSync(path.join(P, 'ton')).sort()) if (/\.mp3$/.test(f)) neu.push(['proto/ton/' + f, fs.statSync(path.join(P, 'ton', f)).size]);
 for (const f of fs.readdirSync(path.join(P, 'tex')).sort()) neu.push(['proto/tex/' + f, fs.statSync(path.join(P, 'tex', f)).size]);

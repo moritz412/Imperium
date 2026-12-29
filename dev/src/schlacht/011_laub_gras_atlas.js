@@ -79,8 +79,9 @@ atlasKachel(5,laubKachel(lfarbe(...(GKL==='wald'||GKL==='gemaessigt'?[66,84,44]:
 const halm=(g,x,y,an,L,bog,w,c0,c1)=>{const x1=x+Math.cos(an)*L*.55,y1=y+Math.sin(an)*L*.55,x2=x1+Math.cos(an+bog)*L*.48,y2=y1+Math.sin(an+bog)*L*.48,nx=-Math.sin(an),ny=Math.cos(an);
   const gr=g.createLinearGradient(x,y,x2,y2);gr.addColorStop(0,c0);gr.addColorStop(1,c1);g.fillStyle=gr;g.beginPath();g.moveTo(x-nx*w,y-ny*w);g.quadraticCurveTo(x1-nx*w*.8,y1-ny*w*.8,x2,y2);g.quadraticCurveTo(x1+nx*w*.8,y1+ny*w*.8,x+nx*w,y+ny*w);g.fill();};
 for(let v=0;v<2;v++)atlasKachel(6+v,(g,r)=>{   // Grasbüschel: hell/dunkel als Faktor auf die Bodenfarbe (128 = Bodenfarbe)
-  for(let k=0;k<(v?100:130);k++){const x=128+(r()-.5)*(v?170:190),an=-PI/2+(x-128)/210+(r()-.5)*.55,L=(v?95:75)+r()*(v?150:110),h=.85+r()*.3,sn=GKL==='schnee';
-    halm(g,x,254,an,L,(r()-.5)*.7,2.1+r()*2,sn?'rgb(120,112,96)':rgb([116,118,112],h),sn?rgb([200,196,180],h):rgb(r()<.2?[212,194,138]:[176,188,140],h));}
+  const n=v?58:72;   // 29.12.: weniger, feinere Halme von hinten dunkel nach vorn hell; vorher füllten sie die untere Hälfte ganz aus und wirkten wie Pappe
+  for(let k=0;k<n;k++){const t=k/n,q=(r()+r()+r())/3-.5,x=128+q*(v?230:250),an=-PI/2+(x-128)/150+(r()-.5)*.6,L=((v?90:66)+Math.pow(r(),1.4)*(v?155:125))*(1-Math.abs(q)*.55),h=(.52+t*.62)*(.88+r()*.24),sn=GKL==='schnee',f=r();
+    halm(g,x,255,an,L,(r()-.5)*1.0,1.3+r()*1.5,sn?'rgb(120,112,96)':rgb([92,98,84],h),sn?rgb([200,196,180],h):rgb(f<.16?[220,198,136]:f<.3?[150,172,116]:[180,192,138],h));}
 },111+v);
 atlasKachel(8,(g,r)=>{for(let k=0;k<26;k++){const x=128+(r()-.5)*90,an=-PI/2+(x-128)/150+(r()-.5)*.5,L=140+r()*100,h=.8+r()*.35;
     halm(g,x,254,an,L,(r()-.5)*.7,1.8+r()*1.6,rgb([128,108,70],h),rgb([205,180,116],h));
