@@ -1,0 +1,8 @@
+PASS Angriff nach Norden: Osten ist rechts, Westen links, Norden der Rücken des Feindes  {"ost":["rechts","links","links"],"west":["links","rechts","rechts"],"nord":["vorn","ruecken","hinten"],"suedl":["hinten","hinten","ruecken"],"vOst":["links","rechts","rechts"]}
+PASS Hilfsheer wartet geschlossen  [{"ti":"Etrurien","re":["Heer des Decius"],"lage":"von rechts"},[["Hastati V","wartet","links","0_0"],["Triarii II","wartet","links","0_0"],["Equites","wartet","links","0_0"]]]
+FAIL Alle drei treffen zusammen ein, mit Film und Meldung  {"n":0,"z":[[0,-120],[0,-120],[0,-120]],"reg":false,"t":"Truppen wählen, kurz halten und eine Linie ziehen: So stellst du deine Front auf.","m":[65,55,65,65,70]}
+FAIL Der Feind ist erschüttert, wenn sie nicht von hinten kommen  [65,65]
+PASS Antippen gibt die Kamera zurück
+PASS keine Fehler  []
+4/6
+ENDE 0 nach 61 s
