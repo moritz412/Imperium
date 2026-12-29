@@ -29,7 +29,7 @@ window.FILM=(()=>{
   /* Einheit i als lose Gruppe neu setzen: nur die Plätze P=[[x,z],…] bleiben, der Rest verschwindet */
   function streu(i,P,f){const L=leute(i),u=U[i];L.forEach((id,k)=>{if(k>=P.length){sSt[id]=S_WEG;return;}sX[id]=P[k][0];sZ[id]=P[k][1];sR[id]=f;sWY[id]=0;});let x=0,z=0;for(const p of P){x+=p[0];z+=p[1];}u.cx=u.mx=u.destX=x/P.length;u.cz=u.mz=u.destZ=z/P.length;u.f=f;u.hasDest=false;}
   const halten=ids=>{for(const i of ids){const u=U[i];u.stance='halten';befehl(i,u.cx,u.cz,false);}};
-  const API=()=>({streu,halten,mz,krone,U,H,WA,RI,stell,front,leute,einzel,faelle,rauch,befehl,angriff,sturm:(i,q)=>sturmBefehl(i,q),umHide,wehrAuf,fpSchalten,wandSchaden,wandOffen,schwaden,staub,tlWolke,PROPS,zufall,sterbeDir,STADT:STADTWAND,PI});
+  const API=()=>({leute,pos:id=>[sX[id],H(sX[id],sZ[id])+1.6,sZ[id]],streu,halten,mz,krone,U,H,WA,RI,stell,front,leute,einzel,faelle,rauch,befehl,angriff,sturm:(i,q)=>sturmBefehl(i,q),umHide,wehrAuf,fpSchalten,wandSchaden,wandOffen,schwaden,staub,tlWolke,PROPS,zufall,sterbeDir,STADT:STADTWAND,PI});
 
   /* ---- ein Rechenschritt ---- */
   function schrittEins(h){
@@ -83,21 +83,28 @@ window.FILM=(()=>{
   /* ---- ein Filmbild: n Proben über den offenen Verschluss (180 Grad). malen=false: nur rechnen (Vorlauf eines Teilstücks) ---- */
   function bild(k,T,n,dt,malen){
     return mitSaat(()=>{
-      const K=SZ.kams[k],tempo=SZ.tempo?SZ.tempo(T):1,offen=dt*.5;
-      if(malen)OPTIK.start(BW,BH);
+      const K=SZ.kams[k],tempo=SZ.tempo?SZ.tempo(T):1,offen=dt*(SZ.verschluss||.5);
+      const bildschirm=f=>{Math.random=echt;try{f();}finally{Math.random=zufall;}};   // Zeichnen darf die Saat der Rechnung nicht verbrauchen
+      if(malen)bildschirm(()=>OPTIK.start(BW,BH));
       for(let s=0;s<n;s++){
         const d=s?offen/(n-1||1):0;zeit=T+offen*(s/Math.max(1,n-1));propsZeit+=d*tempo;vor(d*tempo);
         const c=kamera(K,zeit);anwenden(c,s,n);szeneBereit(zeit);
-        if(malen){if(s===0&&SPIEGEL.an){SPIEGEL.zeichne();SPIEGEL.zeichne();}
-          OPTIK.probe(n,Object.assign({zeit:zeit},SZ.o,c.o),s+n*bildNr);}
+        if(malen)bildschirm(()=>{if(s===0&&SPIEGEL.an){SPIEGEL.zeichne();SPIEGEL.zeichne();}
+          OPTIK.probe(n,Object.assign({zeit:zeit},SZ.o,c.o),s+n*bildNr);});
       }
       let url=null;
-      if(malen){OPTIK.ende(Object.assign({zeit:T+bildNr*.04},SZ.o,K.o||{},typeof K==='function'?kamera(K,zeit).o:{}));url=renderer.domElement;}
+      if(malen){bildschirm(()=>OPTIK.ende(Object.assign({zeit:T+bildNr*.04},SZ.o,K.o||{},typeof K==='function'?kamera(K,zeit).o:{})));url=renderer.domElement;}
       bildNr++;zeit=T+dt;const rest=dt-offen;propsZeit+=rest*tempo;vor(rest*tempo);
       return url;
     });
   }
 
+  /* Fehlersuche Wiederholbarkeit: Prüfsummen einzelner Felder an festen Stellen */
+  const DIAG=[];
+  const H32=a=>{let h=0;for(const v of a)h=(Math.imul(h,31)+Math.round((+v||0)*1000))|0;return h;};
+  function diag(wo){const n=U.length*PRO,A={sX,sZ,sR,sHP,sCool,sVar,sRet,sDelay,sSt,sWY,sVX};const o={wo,saat};for(const k in A)o[k]=H32(A[k].subarray?A[k].subarray(0,n):A[k]);
+    const uk={};for(const u of U)for(const k in u){const v=u[k];if(typeof v==='number'||typeof v==='boolean')(uk[k]=uk[k]||[]).push(v);}for(const k in uk)o['u.'+k]=H32(uk[k]);
+    if(WA)for(const k in WA){const v=WA[k];if(typeof v==='number')o['WA.'+k]=v;}o.H=H32([0,13,-27,41].map(x=>H(x,x*1.7-40)));DIAG.push(o);}
   async function laden(sz,w,h){
     SZ=sz;BW=w;BH=h;
     const G={id:'film',n:'Film',seiten:['A','B'],text:'',einheiten:SZ.heer.map(e=>Object.assign({},e))};
@@ -115,15 +122,17 @@ window.FILM=(()=>{
       pMax=PN;WOLKEN.leer(PN);KLEIN.leer(SN);
       phase='schlacht';pausiert=false;KIS[0]=KIS[1]=false;tickAcc=0;kiAcc=0;
       if(WA){WA.ram=false;WA.tow=false;WA.towQ=WA.towU=null;WA.lad=!!SZ.leitern;WA.ramAsche=0;if(WA.neu)WA.neu(null);}
-      SZ.los(API());
+      diag('vor los');SZ.los(API());diag('nach los');
       /* Vorlauf */
       uhr=0;zeit=-1;const h_=1/30;
-      while(uhr<(SZ.vorMax||SZ.vor||0)){schrittEins(h_);if(SZ.bis&&SZ.bis(front,U))break;}
+      let n_=0;while(uhr<(SZ.vorMax||SZ.vor||0)){schrittEins(h_);if(++n_<=4||n_%10===0)diag('schritt '+n_);if(SZ.bis&&SZ.bis(front,U))break;}
       window.VORLAUF=Math.round(uhr*100)/100;zeit=0;bildNr=0;
       if(SZ.dann)SZ.dann(API());
     });
   }
-  return{laden,bild,
+  /* Prüfsumme über Lage, Blick und Zustand aller Figuren: gleiche Zahl auf zwei Rechnern = wiederholbar */
+  const summe=()=>{let h=0;for(const u of U)for(const id of leute(u.i))h=(Math.imul(h,31)+Math.round(sX[id]*100)*7+Math.round(sZ[id]*100)*3+Math.round(sR[id]*100)+sSt[id]+Math.round(sVar[id]))|0;return{h,uhr:Math.round(uhr*100)/100,spielzeit:Math.round(spielzeit*1000)/1000,saat};};
+  return{laden,bild,summe,DIAG,
     info:()=>({vorlauf:window.VORLAUF,einheiten:U.length,figuren:U.reduce((s,u)=>s+leute(u.i).length,0),...OPTIK.info,fern:U.filter(u=>u.fern).slice(0,4).map(u=>[u.i,u.fern.typ,!!u.fp,u.fZ,!!u.wZ,u.state,u.mun]),front:WA?[-90,-60,-30,0,30,60,90].map(x=>{for(let z=-150;z<120;z++)if(wandD(z,x)>=0)return[x,z];return[x,null];}):null,sonne:SD.toArray().map(v=>+v.toFixed(2)),
       spitzen:[0,1].map(sd=>U.filter(u=>u.side===sd).slice(0,6).map(u=>[u.i,Math.round(u.cx),Math.round(u.cz),u.state]))}),
     png:()=>renderer.domElement.toDataURL('image/png'),jpg:()=>renderer.domElement.toDataURL('image/jpeg',.94),
