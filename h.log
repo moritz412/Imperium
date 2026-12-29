@@ -1,0 +1,10 @@
+probe geladen mit Vorlauf in 49.4 s {"vorlauf":2,"einheiten":30,"figuren":1800,"fern":[],"front":[[-90,27],[-60,-5],[-30,-17],[0,-19],[30,-14],[60,-2],[90,15]],"sonne":[-0.83,0.19,-0.52],"spitzen":[[[12,-32,-65,"lauf"],[13,-19,-65,"lauf"],[14,-6,-65,"lauf"],[15,6,-64,"lauf"],[16,19,-65,"lauf"],[17,32,-64,"lauf"]],[[0,-32,-55,"lauf"],[1,-19,-56,"lauf"],[2,-7,-56,"lauf"],[3,7,-56,"lauf"],[4,19,-55,"lauf"],[5,31,-55,"lauf"]]]}
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.evaluate: Target page, context or browser has been closed
+    at /home/runner/work/Imperium/Imperium/dev/tests/film_t.js:34:75
+
+Node.js v22.23.5
+ENDE 124 nach 2401 s
