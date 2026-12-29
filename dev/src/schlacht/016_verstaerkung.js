@@ -221,7 +221,7 @@ function loesen(u,w){
 }
 /* ---- Feldherr: lebt, Aura, Sammeln, Anfeuern, Tod ---- */
 function genU(side){for(const u of U)if(u.gen&&u.side===side&&u.genAlive&&u.genId>=0&&sSt[u.genId]<=S_FLIEH)return u;return null;}   // eigener Feldherr noch auf dem Feld (auch fliehend)
-function genFaellt(u,ua){augenblick('feld',u.i,u.genId);   // starker Moralschock für die ganze Seite, kleiner Gewinn für den Gegner
+function genFaellt(u,ua){   // starker Moralschock für die ganze Seite, kleiner Gewinn für den Gegner
   u.genAlive=false;sGen[u.genId]=0;zaehler.feldherrTod++;
   for(const v of U){if(gone(v))continue;
     if(v.side===u.side){v.morale=Math.max(0,v.morale-GEN_SCHOCK);v.m0=Math.max(0,v.m0-GEN_SCHOCK);}   // m0 mit, damit die Aura den Schock nicht abmildert

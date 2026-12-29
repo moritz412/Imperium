@@ -1,5 +1,5 @@
 // node -r ./cloud.js kinomoment_bild.js <karthago|kreuzzug|napoleon> – je Anlass sechs Bilder (1194×834) nach /tmp/bild_kino_*
-const {chromium}=require('playwright');const {lade,angriffe}=require('./kinomoment_hilf');const G=process.argv[2]||'karthago';
+const {chromium}=require('playwright');const {lade,angriffe}=require('./kinomoment_hilf');const G=process.argv[2]||'karthago',NUR=process.argv[3]||'';   // NUR 'kurz': nur Stoß und Tor
 (async()=>{const b=await chromium.launch();
 const neu=async()=>{const p=await(await b.newContext({viewport:{width:1194,height:834}})).newPage();p.setDefaultTimeout(600000);p.on('pageerror',e=>console.log('FEHLER',e.message));await p.route(/fonts\.g/,r=>r.abort());return p;};
 let p=await neu();
@@ -12,8 +12,7 @@ const bis=async(sek,max)=>{for(let k=0;k<max;k++){const r=await p.evaluate(([f,s
 await lade(p,'g=mittel&gel=plain&klima=gemaessigt&saat=5',G,3);
 await p.evaluate(()=>{const S=SCHLACHT;S.kiSeiten(false,true);S._kinoNur('stoss');S.start();});
 await bis(.5,240);await film('stoss');
-/* Feldherr fällt, mitten im Gefecht */
-await p.evaluate(f=>{const S=SCHLACHT;S.regieAus();S._kinoNur('feld');for(let i=0;i<8;i++){eval('('+f+')')();S.rechne(1,1/20);}S._kinoFrei();S.tötefeldherr(1);S.rechne(.8,1/20);if(!S.regie){S._kinoFrei();S.tötefeldherr(0);S.rechne(.8,1/20);}},angriffe.toString());await film('feld');
+if(NUR!=='kurz'){
 /* Reiter in den Rücken: frische Schlacht, eigener Reiterverband hinter feindliches Fußvolk */
 await p.close();p=await neu();await lade(p,'g=mittel&gel=plain&klima=gemaessigt&saat=5',G,3);
 for(let v=0;v<6;v++){const da=await p.evaluate(v=>{const S=SCHLACHT;S.regieAus();if(S.phase==='aufstellung'){S.kiSeiten(false,false);S.start();}S._kinoNur('flanke');S._kinoFrei();const U=S.units,w=u=>u.state!=='geflohen'&&u.state!=='aufgerieben'&&u.state!=='wartet'&&u.state!=='flieht';
@@ -27,8 +26,9 @@ await p.evaluate(()=>{const S=SCHLACHT;S.kiSeiten(false,true);S._kinoNur('ende')
 for(let k=0;k<200;k++){const r=await p.evaluate(f=>{const S=SCHLACHT;eval('('+f+')')();S.rechne(8,1/20);return S.phase;},angriffe.toString());if(r!=='schlacht')break;}
 console.log('Phase '+await p.evaluate(()=>SCHLACHT.phase+' '+SCHLACHT.ergebnis));
 await p.evaluate(()=>{for(let i=0;i<14&&!SCHLACHT.regie;i++)takt(200);});await film('ende');
+}
 /* Tor */
 await p.close();p=await neu();await lade(p,'g=mittel&gel=plain&klima=gemaessigt&mauer=2,2,stein,0,sturm&ring=3&orte=1&saat=5',G,5);
-await p.evaluate(()=>{const S=SCHLACHT;S.kiSeiten(false,true);S._kinoNur('tor');S.start();const tor=S.sturm.q.find(q=>!q.k),L=S.units.filter(u=>!u.side&&!u.art&&!u.fern);L.forEach((u,i)=>{S.versetzen(u.i,tor.x+(i%3-1)*14,tor.z+(tor.z>0?1:-1)*(16+12*(i/3|0)));S.sturmBefehl(u.i,S.sturm.q.indexOf(tor)-3);});S.rechne(3,1/20);S.regieAus();S._kinoFrei();S._wand([[S.sturm.q.indexOf(tor)-3,0]]);S.rechne(.8,1/20);});
+await p.evaluate(()=>{const S=SCHLACHT;S.kiSeiten(false,true);S._kinoNur('tor');S.start();const tor=S.sturm.q.find(q=>!q.k),L=S.units.filter(u=>!u.side&&!u.art&&!u.fern);L.forEach((u,i)=>{S.versetzen(u.i,tor.x+(i%3-1)*14,tor.z+(tor.z>0?1:-1)*(16+12*(i/3|0)));S.sturmBefehl(u.i,S.sturm.q.indexOf(tor)-3);});S.rechne(3,1/20);S.regieAus();S._kinoFrei();S._wand([[S.sturm.q.indexOf(tor)-3,0]]);for(let k=0;k<20&&!S.regie;k++)S.rechne(.5,1/20);});
 await film('tor');
 await b.close();})().catch(e=>{console.log('ABBRUCH',(e.stack||e.message).slice(0,900));process.exit(1);});
