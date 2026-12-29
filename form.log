@@ -1,0 +1,43 @@
+PASS übliche Ordnung: Phalanx, Hopliten, freier Kampf, Römer ohne  ["sar","hoplit","frei","frei","","",""]
+PASS Kelten: Schildwall, Germanen mit Schwert: Keil  ["schildwall","keil"]
+PASS Wechsel dauert einige Sekunden  {"r":true,"a":null,"m":null,"t":2.000000000000007,"e":"schildwall","lauf":true,"abbruch":"schildwall"}
+PASS zweites Tippen während des Wechsels bricht ihn ab  "schildwall"
+PASS Hinweis beim ersten Flankentreffer auf die Phalanx  "Pikenphalanx wird in der Flanke getroffen – dort ist die Phalanx schwach."
+PASS im Nahkampf kein Wechsel, ein laufender Wechsel endet mit dem Kontakt  {"eng":true,"fa":null,"r":false,"faT":0}
+PASS spätere Epoche: Wechsel sofort wie bisher  {"L":["keil"],"r":true,"fa":"keil","fo":"attacke"}
+PASS Pfeile treffen die Phalanx deutlich härter als Schildwall und Schildkröte  [62.6,48.9,14.8]
+PASS i-Fenster: Stark gegen / Schwach gegen  {"t":"Sarissen-Phalanx\nStark gegen Fußvolk und Reiter von vorn\nSchwach gegen Flanke und Rücken, Geschosse, Hang und Wald","h":434,"u":656,"hoehe":834}
+PASS i-Fenster passt auf den Schirm  {"t":"Sarissen-Phalanx\nStark gegen Fußvolk und Reiter von vorn\nSchwach gegen Flanke und Rücken, Geschosse, Hang und Wald","h":434,"u":656,"hoehe":834}
+PASS Epoche 2: übliche Ordnung  ["speer","gewalt","haie","schwarm","",""]
+PASS Epoche 3: übliche Ordnung  ["gewalt","linie","attacke","","plaenkler",""]
+PASS Epoche 4: übliche Ordnung  ["linie","kolonne","plaenkler","attacke","linie",""]
+PASS Epoche 2: i-Fenster Speerlinie  {"t":"Speerlinie\nStark gegen Reiter von vorn\nSchwach gegen Flanke, Beschuss","u":656,"hoehe":834}
+PASS Epoche 3: i-Fenster Pikenhaufen  {"t":"Pikenhaufen\nStark gegen Reiter und Fußvolk von vorn\nSchwach gegen Pfeile und Kugeln","u":656,"hoehe":834}
+PASS Epoche 4: i-Fenster Feuerlinie  {"t":"Feuerlinie\nStark gegen Beschuss (dünnes Ziel)\nSchwach gegen Flanke, Rücken, Reiter von der Seite","u":656,"hoehe":834}
+PASS Epoche 2: Speerwall sofort, ohne Laufen, langsamer  {"r":true,"fa":"schildwall","lauf":true,"v":0.8}
+PASS Epoche 2: Ritter mit Knopf im Reiterkeil  "Reiterkeil\nStark gegen dünne Linien\nSchwach gegen tiefe Linien, Speere"
+PASS Tempo der Grundordnung gilt von Anfang an (Sarissen 0,95, Hopliten 0,88)  [0.95,0.88]
+PASS Pikeniere: „Speerwall“ statt „Schild an Schild“  "Speerwall: Spitzen nach vorn gesenkt; die Einheit läuft nicht."
+PASS Epoche 0: Flankenangriff bleibt Flankenangriff  {"eng":true,"flank":1.5,"umf":1.5,"dreh":0,"m":[47,62]}
+PASS Epoche 3: Flankenangriff bleibt Flankenangriff  {"eng":true,"flank":1.5,"umf":1.5,"dreh":0,"m":[48,62]}
+PASS Ein einzelner Angreifer aus 42 m: die Truppe wendet sich ihm von selbst zu  {"eng":true,"umf":0,"f":-0.08}
+PASS keine Fehler  []
+ERGEBNIS 24 ok, 0 fehlgeschlagen
+PLAENK davor saat 1 Männer in eigenen Reihen: Mittel 0 %, Spitze 0 %, Ausweichschritte 62
+PLAENK davor saat 2 Männer in eigenen Reihen: Mittel 0 %, Spitze 0 %, Ausweichschritte 58
+PLAENK davor saat 3 Männer in eigenen Reihen: Mittel 0 %, Spitze 0 %, Ausweichschritte 38
+PLAENK breit saat 1 Männer in eigenen Reihen: Mittel 0 %, Spitze 0 %, Ausweichschritte 47
+PLAENK breit saat 2 Männer in eigenen Reihen: Mittel 0 %, Spitze 0 %, Ausweichschritte 36
+PLAENK breit saat 3 Männer in eigenen Reihen: Mittel 0 %, Spitze 0 %, Ausweichschritte 41
+PLAENK schraeg saat 1 Männer in eigenen Reihen: Mittel 0 %, Spitze 0 %, Ausweichschritte 63
+PLAENK schraeg saat 2 Männer in eigenen Reihen: Mittel 0.1 %, Spitze 3 %, Ausweichschritte 66
+PLAENK schraeg saat 3 Männer in eigenen Reihen: Mittel 0 %, Spitze 0 %, Ausweichschritte 78
+PASS keine Seitenfehler  []
+PFERDE alt umstellt Paare überlappend: Pferd-Pferd 66.9 %, Pferd-Mann 1.9 %, Richtungswechsel 0.7 % (56422), Rest [[20,20,20,20,6,40],[20,20,20,20,0,40],[20,20,20,20,0,40],[20,20,20,20,6,40]]
+PFERDE alt kessel Paare überlappend: Pferd-Pferd 8.5 %, Pferd-Mann 14.5 %, Richtungswechsel 2.5 % (7342), Rest [[8,20,40,40,39,40],[13,20,40,40,40,40],[12,20,40,40,40,38],[16,20,40,40,39,38]]
+PFERDE alt reiter Paare überlappend: Pferd-Pferd 52.3 %, Pferd-Mann 0 %, Richtungswechsel 1.5 % (27029), Rest [[20,20,20,20],[18,20,20,20],[20,20,19,20],[20,20,20,20]]
+PFERDE neu umstellt Paare überlappend: Pferd-Pferd 13.7 %, Pferd-Mann 0.3 %, Richtungswechsel 0.8 % (58470), Rest [[20,20,20,20,5,40],[20,20,20,20,4,40],[20,20,20,20,1,40],[20,20,20,20,9,40]]
+PFERDE neu kessel Paare überlappend: Pferd-Pferd 1.8 %, Pferd-Mann 3.9 %, Richtungswechsel 3.7 % (7311), Rest [[3,20,40,40,40,40],[13,20,40,40,40,39],[9,20,40,40,40,40],[12,20,40,40,40,39]]
+PFERDE neu reiter Paare überlappend: Pferd-Pferd 4.1 %, Pferd-Mann 0 %, Richtungswechsel 2.1 % (29703), Rest [[20,18,20,20],[20,20,20,20],[20,20,20,19],[20,20,20,20]]
+PASS keine Seitenfehler  []
+ENDE 0 nach 205 s
