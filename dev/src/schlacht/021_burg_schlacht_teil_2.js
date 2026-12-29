@@ -163,7 +163,7 @@ function befehl(i,x,z,laufen){
   if(LAU&&LAU.an&&laufen&&U[i]&&U[i].side===0)zuschlagen();
   const u=U[i];if(!u||gone(u)||u.state==='flieht')return false;
   if(WA){u.wA=u.wZ=u.wehrZ=null;wehrAb(u);if(WA.towU===u)WA.towU=null;wandPush(x,z,3.5,BU?BU.v(u):true);x=_hx;z=_hz;if(ZIT&&ZIT.voll(u,x,z)&&!KIS[u.side]){if(u.side===0)hinweis('Im Hof ist nur Platz für zwei Einheiten.');const p=ZIT.warteP(u);x=p[0];z=p[1];}if(BU&&BU.voll(u,x,z)&&!KIS[u.side]){if(u.side===0)hinweis('Im Hof ist nur Platz für zwei Einheiten.');if(u.side!==WA.seite){const p=BU.wartePlatz(u);x=p[0];z=p[1];}}}
-  u.gm=null;u.zielF=null;u.festF=null;u.atkT=-1;u.fBef=-1;u.rueck=false;u.zurueck=false;u.loesen=false;u.destX=Math.max(-FELD_X,Math.min(FELD_X,x));u.destZ=Math.max(-FELD_Z,Math.min(FELD_Z,z));
+  u.gm=null;u.zielF=null;u.festF=null;u.atkT=-1;u.fBef=-1;u.rueck=false;u.zurueck=false;u.loesen=false;u.abzT=0;u.befZ=-1;u.destX=Math.max(-FELD_X,Math.min(FELD_X,x));u.destZ=Math.max(-FELD_Z,Math.min(FELD_Z,z));
   if(HN){hindPush(u.destX,u.destZ,3.5);u.destX=_hx;u.destZ=_hz;}   // Ziele in Felsen und Häusern auf den Rand verschieben
   if(FLU){flussPush(u.destX,u.destZ,3.5);u.destZ=_hz;}              // Ziele im Tiefwasser ans Ufer
   u.hasDest=true;u.run=!!laufen&&!u.faNoRun;
@@ -175,6 +175,9 @@ function angriff(i,t){
   if(LAU&&LAU.an&&u.side===0)zuschlagen();
   if(WA){u.wA=u.wZ=null;}
   if(u.fern&&u.mun>0){u.fBef=t;u.atkT=-1;u.hasDest=false;u.rueck=false;fernKI(u);return true;}   // Schützen: feuern auf das Ziel, rücken in Schussweite vor
-  u.loesen=false;u.abzug=false;ereignis('kriegsgeschrei',u.mx,u.mz);auftrag(u,t,true);return true;
+  u.loesen=false;u.abzug=false;u.abzT=0;
+  /* 29.12. (Moritz: „sobald sie einmal gekämpft haben, haben sie total Probleme, sich zu lösen“): Angriffsbefehl auf einen anderen Gegner löst wie der Marschbefehl vom alten; endet beim neuen Ziel (abzugTick) */
+  if(u.engaged&&!KIS[u.side]&&!fechtMit(u,T)){u.sperre=2.5;u.kT=0;u.abzug=true;u.abzT=16;}
+  ereignis('kriegsgeschrei',u.mx,u.mz);auftrag(u,t,true);u.befZ=KIS[u.side]?-1:t;return true;
 }
 
