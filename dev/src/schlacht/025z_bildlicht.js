@@ -41,7 +41,7 @@ void main(){vec3 c=texture2D(t,vU).rgb;
   float lo=min(lu(c),min(min(lu(n),lu(o)),min(lu(p),lu(r)))),hh=max(lu(c),max(max(lu(n),lu(o)),max(lu(p),lu(r))));c=mix(c,(n+o+p+r)*.25,clamp((hh-lo-.06)*2.5,0.,.7));}
 #endif
 #ifdef AO
- {float x=(1.-texture2D(a,vU).r)*ao*(1.-.75*smoothstep(.8,1.2,ma(c)));
+ {float fig=smoothstep(.97,.86,texture2D(t,vU).a)*step(.5,texture2D(t,vU).a);float x=(1.-texture2D(a,vU).r)*ao*(1.-.75*smoothstep(.8,1.2,ma(c)))*(1.-.9*fig);
  #ifdef ZEIG
   gl_FragColor=vec4(vec3(1.-x),1.);return;
  #endif
@@ -52,7 +52,7 @@ void main(){vec3 c=texture2D(t,vU).rgb;
  vec3 l=texture2D(b,vU).rgb*g;c=1.-(1.-c)*(1.-min(l,vec3(.9)));
  if(k>0.){float r=texture2D(s,vU).r,h=max(0.,1.-length((vU-m)*vec2(1.,.8))*.72);c=1.-(1.-c)*(1.-min(f*(r*r*k*h*h),vec3(.7)));}
  float y=lu(c),gr=max(0.,c.g-max(c.r,c.b)),ge=max(0.,min(c.r,c.g)-c.b),ro=max(0.,c.r-max(c.g,c.b));
- c=mix(vec3(y),c,clamp(sat-gr*ab.x-ge*ab.y-ro*ab.z,.3,1.3));c*=mix(sh,hi,smoothstep(.12,.72,lu(c)));c=clamp(c,0.,1.);c=mix(c,c*c*(3.-2.*c),kon);c=clamp((c-spu)/(1.-spu),0.,1.)*gg;
+ c=mix(vec3(y),c,clamp(sat-gr*ab.x-ge*ab.y-ro*ab.z,.3,1.3)); c*=mix(sh,hi,smoothstep(.12,.72,lu(c)));c=clamp(c,0.,1.);c=mix(c,c*c*(3.-2.*c),kon);c=clamp((c-spu)/(1.-spu),0.,1.)*gg;
  c*=1.-vg*smoothstep(.42,.82,length(vU-.5));
  gl_FragColor=vec4(c+(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.,1.);}`;
   const mHdr=mk({t:{value:null},b:{value:null},s:{value:null},a:{value:null},k:{value:0},g:{value:1},ao:{value:1},bel:{value:1},sat:{value:1},kon:{value:.3},spu:{value:0},gg:{value:1},vg:{value:.15},f:{value:new THREE.Color()},sh:{value:new THREE.Vector3()},hi:{value:new THREE.Vector3()},ab:{value:new THREE.Vector3()},m:{value:new THREE.Vector2()},px:{value:new THREE.Vector2()}},FRAG_HDR);
@@ -82,7 +82,7 @@ void main(){vec3 c=texture2D(t,vU).rgb;
   function stimmungSetzen(u){   // Werte der Lage (012) plus gewählte Farbstimmung
     const L=LAGE,O=LOOK,n=NACHT?.3:DECK>.5?.5:1,misch=(a,f)=>a.map((x,i)=>x*(1+(f[i]-1)*n)),h=misch(L.hi||[1,1,1],O.hi),s=misch(L.sh||[1,1,1],O.sh),farbe=BQ.get('farbe')!=='0';
     u.sh.value.set(...s);u.hi.value.set(...h);u.sat.value=(L.sat==null?.9:L.sat)+(farbe?O.sat:-.02);u.kon.value=Math.min(.62,(L.k==null?.33:L.k)*O.ka+O.kb*n);u.spu.value=(L.sp||0)+O.sp;u.gg.value=L.g||.985;u.bel.value=O.bel;u.vg.value=O.vg;
-    if(farbe)u.ab.value.set(1.0,.24,.24);else u.ab.value.set(1.5,.42,.62);
+    if(farbe)u.ab.value.set(1.0,.34,.26);else u.ab.value.set(1.5,.42,.62);
   }
   const zeichne=()=>{if(!an||tot||!gl2){UNB.value=0;renderer.render(scene,camera);return;}
     const g=renderer.getDrawingBufferSize(new THREE.Vector2());if(g.x!==W||g.y!==H_||!A)ziele(g);

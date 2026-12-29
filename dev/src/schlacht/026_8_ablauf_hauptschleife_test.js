@@ -43,7 +43,8 @@ function setGrafik(nm){
   renderer.setPixelRatio(Math.min(S.pr,window.devicePixelRatio||1));
   renderer.shadowMap.type=nm==='hoch'?THREE.PCFSoftShadowMap:THREE.PCFShadowMap;
   renderer.shadowMap.enabled=sh;sun.castShadow=sh;
-  const sk=HANDY?1536:S.schatten;
+  const sk=HANDY||(SCHFEST.an&&KNAPP)?1536:S.schatten;   // iPad: kleinere Karte, dafür das feste Schattenbild daneben (Speicher bleibt etwa gleich)
+  
   if(sh&&sun.shadow.mapSize.x!==sk){sun.shadow.mapSize.set(sk,sk);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null;}}
   shExt=0;nahW.k='';SONNE.faellig=SONNE_AN;nSetzen();
   gelNetz.castShadow=sh&&!SONNE_AN;gelNetz.receiveShadow=sh;gelAussen.receiveShadow=sh;
@@ -200,7 +201,7 @@ function schleife(t){
   let vb=null;if(REG){vb=[];for(const u of U)for(const o of[u.ring,u.auraR])if(o&&o.visible){o.visible=false;vb.push(o);}if(PK)for(const o of[PK.ring,PK.fill])if(o&&o.visible){o.visible=false;vb.push(o);}}   // keine Spielmarken im Film
   if(SONNE.faellig){SONNE.backe();sonneNachfuehren();}
   UWOLK.value.x=UWT.value;
-  SPIEGEL.zeichne();NACHB.zeichne();bildN++;if(vb)for(const o of vb)o.visible=true;
+  SPIEGEL.zeichne();SCHFEST.vor();NACHB.zeichne();SCHFEST.nach();bildN++;if(vb)for(const o of vb)o.visible=true;
   if(t-uiT>250){uiT=t;uiAktualisieren();}
   TON.schritt(t);
   if(t-bannerT>66){bannerT=t;bannerSchritt();}   // ~15 Hz
