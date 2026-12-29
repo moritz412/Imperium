@@ -40,6 +40,7 @@ function gefuegeBild(){   // je gezeichnetem Bild einmal, vor den Instanzen
     for(let c=0;c<u.br;c++){let vor=-1;for(let r=0;r<u.tief;r++){const i=u.occ[r*u.br+c];if(i<0||sSt[i]!==S_KAMPF||sRt[i])continue;
       if(sPl[i])gfMann(u,i,Math.min(9,sPl[i]-1),c,-1,dt);else gfMann(u,i,sUm[i]?0:r,c,vor,dt);gBild[i]=gfBild;if(!sUm[i]&&!sPl[i])vor=i;}}}
   if(!neu)gfPlatz(dt);
+  if(PF_AN)gfPferde(dt);
   for(let i=0;i<NA;i++){if(sSt[i]===S_WEG||sRt[i]||gBild[i]===gfBild)continue;
     if(neu||sSt[i]>=S_STIRBT){if(neu&&sSt[i]<S_STIRBT){gOX[i]=sOX[i];gOZ[i]=sOZ[i];}gRo[i]=neu?sR[i]:sR[i]+wrap(gRo[i]-sR[i])*Math.max(0,1-dt*3);}
     else{const k=Math.max(0,1-dt*3.5);gOX[i]=sOX[i]+(gOX[i]-sOX[i])*k;gOZ[i]=sOZ[i]+(gOZ[i]-sOZ[i])*k;gRo[i]=sR[i]+wrap(gRo[i]-sR[i])*k*k;}
@@ -55,6 +56,38 @@ function gfPlatz(dt){
     for(let m=a-1;m<=a+1;m++)for(let n=b-1;n<=b+1;n++)for(let j=gfKopf[gfFach(m,n)];j>=0;j=gfNext[j]){
       const dx=x-sX[j]-gOX[j],dz=z-sZ[j]-gOZ[j],d2=dx*dx+dz*dz;if(d2>=GF_NAH*GF_NAH||d2<1e-6)continue;const d=Math.sqrt(d2),w=(GF_NAH-d)*k/d;px+=dx*w;pz+=dz*w;gOX[j]-=dx*w;gOZ[j]-=dz*w;}
     gOX[i]+=px;gOZ[i]+=pz;const h=gfFach(a,b);gfNext[i]=gfKopf[h];gfKopf[h]=i;}
+}
+/* Pferde nicht ineinander (29.12., nur Bild): ein Pferd ist ein Streifen längs der Blickrichtung, kein Punkt. Gezeichnete Pferde weichen sich und den Männern ein Stück aus;
+   Plätze, Reichweiten und Treffer der Kampfregeln bleiben, deshalb wird kein Reiter wirkungslos. Gestürzte bleiben liegen, wie sie fielen. */
+const PF_AN=GFAN&&new URLSearchParams(location.search).get('pferde')!=='alt';
+const PF_L=.75,PF_PP=.72,PF_PM=.55,PF_MAX=2.2,pfZ=new Map(),pfF=[],pfNext=new Int32Array(PF_AN?N:0),_pfA=new Float32Array(PF_AN?N:0),_pfB=new Float32Array(PF_AN?N:0);
+let pfdx=0,pfdz=0;
+function pfNah(px,pz,x,z,sn,cs){const t=Math.max(-PF_L,Math.min(PF_L,(px-x)*sn+(pz-z)*cs));pfdx=x+sn*t-px;pfdz=z+cs*t-pz;return pfdx*pfdx+pfdz*pfdz;}   // Punkt zu Pferd; pfd = vom Punkt zum Pferd
+function gfPferde(dt){
+  pfZ.clear();pfF.length=0;
+  for(let i=0;i<NA;i++){if(!sRt[i]||sSt[i]===S_WEG||sSt[i]>=S_STIRBT)continue;const u=U[sUnit[i]];if(u.ele||u.wagen)continue;
+    const k=1-Math.min(.5,dt*.7);gOX[i]*=k;gOZ[i]*=k;_pfA[i]=gOX[i];_pfB[i]=gOZ[i];pfF.push(i);}
+  if(!pfF.length)return;
+  const k=Math.min(.5,dt*7);
+  for(let it=0;it<2;it++){
+    pfZ.clear();
+    for(const i of pfF){const x=sX[i]+gOX[i],z=sZ[i]+gOZ[i],a=Math.floor(x/2.3),b=Math.floor(z/2.3),sn=Math.sin(sR[i]),cs=Math.cos(sR[i]);
+      for(let m=a-1;m<=a+1;m++)for(let n=b-1;n<=b+1;n++){const h=pfZ.get(m*4096+n);for(let j=h===undefined?-1:h;j>=0;j=pfNext[j]){
+        const x2=sX[j]+gOX[j],z2=sZ[j]+gOZ[j],ex=x-x2,ez=z-z2;if(ex*ex+ez*ez>(2*PF_L+PF_PP)*(2*PF_L+PF_PP))continue;
+        const sn2=Math.sin(sR[j]),cs2=Math.cos(sR[j]);let best=1e9,nx=0,nz=0;   // nächster Abstand der beiden Streifen über ihre Enden und Mitten
+        for(let e=-1;e<=1;e++){let d=pfNah(x+sn*PF_L*e,z+cs*PF_L*e,x2,z2,sn2,cs2);if(d<best){best=d;nx=-pfdx;nz=-pfdz;}d=pfNah(x2+sn2*PF_L*e,z2+cs2*PF_L*e,x,z,sn,cs);if(d<best){best=d;nx=pfdx;nz=pfdz;}}
+        if(best>=PF_PP*PF_PP)continue;let d=Math.sqrt(best);
+        if(d<.2){const s=ex*cs-ez*sn,v=s>.02?1:s<-.02?-1:(i&1?1:-1);nx=cs*v;nz=-sn*v;d=.0;}else{nx/=d;nz/=d;}   // gekreuzt oder aufeinander: seitlich auseinander
+        const w=(PF_PP-d)*k*.5;gOX[i]+=nx*w;gOZ[i]+=nz*w;gOX[j]-=nx*w;gOZ[j]-=nz*w;}}
+      const key=a*4096+b,h=pfZ.get(key);pfNext[i]=h===undefined?-1:h;pfZ.set(key,i);}
+    // Männer: wer am Pferd steht, weicht mehr als das Tier
+    for(let j=0;j<NA;j++){if(sRt[j]||sSt[j]===S_WEG||sSt[j]>=S_STIRBT)continue;const x=sX[j]+gOX[j],z=sZ[j]+gOZ[j],a=Math.floor(x/2.3),b=Math.floor(z/2.3);
+      for(let m=a-1;m<=a+1;m++)for(let n=b-1;n<=b+1;n++){const h=pfZ.get(m*4096+n);for(let i=h===undefined?-1:h;i>=0;i=pfNext[i]){
+        const d2=pfNah(sX[j]+gOX[j],sZ[j]+gOZ[j],sX[i]+gOX[i],sZ[i]+gOZ[i],Math.sin(sR[i]),Math.cos(sR[i]));if(d2>=PF_PM*PF_PM||d2<1e-6)continue;const d=Math.sqrt(d2),w=(PF_PM-d)*k/d;
+        gOX[i]+=pfdx*w*.6;gOZ[i]+=pfdz*w*.6;gOX[j]-=pfdx*w*.4;gOZ[j]-=pfdz*w*.4;}}}
+  }
+  const s=1.4*dt;   // höchstens 1,4 m/s zusätzlich, nie weiter als PF_MAX vom Platz: kein Zittern, kein Springen
+  for(const i of pfF){let dx=gOX[i]-_pfA[i],dz=gOZ[i]-_pfB[i],l=Math.hypot(dx,dz);if(l>s){dx*=s/l;dz*=s/l;}let x=_pfA[i]+dx,z=_pfB[i]+dz;l=Math.hypot(x,z);if(l>PF_MAX){x*=PF_MAX/l;z*=PF_MAX/l;}gOX[i]=x;gOZ[i]=z;gRo[i]=sR[i];}
 }
 function gfMann(u,i,r,c,vor,dt){
   const K=KIT[sKit[i]],D=u.def,act=sAct[i],f=sFoe[i],o=i*12,nx=Math.sin(u.f),nz=Math.cos(u.f),schlaegt=act===A_SCHLAG,pl=sPl[i],um=sUm[i]!==0||pl>0;
