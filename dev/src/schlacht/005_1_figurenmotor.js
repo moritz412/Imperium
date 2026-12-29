@@ -165,7 +165,7 @@ float hlt=smoothstep(.2,.4,mk)*smoothstep(.22,.62,dot(tf,vec3(.3,.59,.11)));   /
 bc=mix(bc,tf*mix(1.0,.86,hlt)*pow(mix(vec3(gl),bc,.25)*2.35,vec3(mix(1.35,.42,hlt))),smoothstep(.2,.4,mk));bc*=.88+.24*vGr;
 ${o.zivil?ZIV_GLSL:`{float nf=1.0-smoothstep(14.0,34.0,length(vViewPosition)),lu=dot(bc,vec3(.3,.59,.11)),rg=bc.r/max(bc.g,.004),gb=bc.g/max(bc.b,.004),un=1.0-smoothstep(.1,.25,mk);   // 26.12.: jeder Mann eigene Haut, eigenes Haar, eigener Faltenwurf – gegen den Puppenlook
 gHaut=un*smoothstep(1.35,1.6,rg)*smoothstep(1.12,1.2,gb)*(1.0-smoothstep(1.85,2.5,gb))*smoothstep(.02,.10,lu)*(1.0-step(.5,tr.b));
-float hb=un*smoothstep(1.9,2.5,gb)*(1.0-smoothstep(1.7,1.95,rg))*smoothstep(.07,.14,lu)*(1.0-step(.5,tr.b)),g2=fract(vGr*5.37+.21),g3=fract(vGr*11.9+.6);
+float hb=0.0,g2=fract(vGr*5.37+.21),g3=fract(vGr*11.9+.6);
 ${o.mensch?'gKopf=smoothstep(1.49,1.55,vRu.y)*(1.0-smoothstep(.15,.22,abs(vRu.x)))*(1.0-smoothstep(.20,.28,abs(vRu.z)));':''}   // 27.12.: Gesichter waren schwarze Flecken (Blut über das ganze Gesicht, dunkle Haut doppelt abgedunkelt, Helm eines anderen Looks im Schattenbild)
 float dkl=gKopf*un*smoothstep(1.12,1.4,rg)*(1.0-step(.5,tr.b))*smoothstep(.006,.014,lu)*(1.0-smoothstep(.022,.07,lu));bc*=1.0+1.15*dkl;g2*=1.0-.75*max(dkl,gKopf*.35);
 bc=mix(bc,bc*mix(vec3(.98,.94,.90),vec3(.80,.72,.66),g2*g2*.55+.45*g2),un*smoothstep(1.12,1.4,rg)*(1.0-hb)*(1.0-step(.5,tr.b)));
