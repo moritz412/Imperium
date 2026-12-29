@@ -226,6 +226,7 @@ window.SZENEN=(()=>{
           for(const a of H_.A){if(sRt[a.id]||a.st==='tot'||a.blick!==1&&!a.f)continue;if(sSt[a.id]!==S_FORM)continue;
             for(const b of rt){const dx=sX[a.id]-sX[b.id],dz=sZ[a.id]-sZ[b.id],vor=-dx,quer=dz;if(vor>-.3&&vor<1.5&&Math.abs(quer)<.8){H_.umsetzen(a,R);a.vl=quer*2.5;H_.stirb(a,1,H_.rnd(1,2.1));break;}}}}})},
       STOSSLICHT(GOLD,200,24,{bel:1.05,nebel:[.0025,.6,7,.85]}),{tempo:t=>t<TS-.1?1:t<TS+.9?.55:1});
+    Z.flanke.nach=1.9;   // Standbild: erst nach dem Einschlag
     Z.flanke.kams=[t=>{const k=Math.min(1,t/3.6);return{p:[mix(17,12,k),mix(6,4.8,k),-59.5],l:[2,.6,-52.4],fov:34,f:11,auf:.015,beben:beben(t,.06),schatten:[2,-52,34]};}];}
 
   /* Hilfsansicht: Draufsicht je Zeit (nur zum Setzen der Kameras) */
