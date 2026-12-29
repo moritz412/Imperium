@@ -25,6 +25,9 @@ const bild=(p,dat,url)=>fs.writeFileSync(dat,Buffer.from(url.split(',')[1],'base
         for(const k of K){const t=Date.now();const u=await p.evaluate(([k,n])=>{FILM.bild(k,FILM.T||0,n,1/24,true);return FILM.jpg();},[k,n]);bild(p,`/tmp/bild_${name}_${k}.jpg`,u);console.log(name,'Kamera',k,w+' px',n+' Proben',sek(t));}
         console.log(name,JSON.stringify(await p.evaluate(()=>FILM.info())));
       }catch(e){console.log('ABBRUCH',name,e.message.slice(0,600));}if(p)await p.close();}
+  }else if(modus==='summe'){   // Wiederholbarkeit: Prüfsummen nach dem Vorlauf und nach <ab> gerechneten Bildern
+    const p=await seite(b,was,640);for(const d of await p.evaluate(()=>FILM.DIAG))console.log('DIAG',JSON.stringify(d));console.log('SUMME 0',JSON.stringify(await p.evaluate(()=>FILM.summe())));
+    const N=+rest[0]||24;for(let i=0;i<N;i++){const m=i===N-1&&rest[1]==='malen'||rest[1]==='alle';await p.evaluate(([i,m])=>{FILM.bild(0,i/24,6,1/24,m);},[i,m]);if((i+1)%6===0)console.log('SUMME',i+1,JSON.stringify(await p.evaluate(()=>FILM.summe())));}
   }else{
     const[name,k]=was.split(':'),ab=+rest[0],bis=+rest[1],w=+rest[2]||1920,n=+rest[3]||8,p=await seite(b,name,w);
     const t0=Date.now();

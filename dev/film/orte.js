@@ -8,7 +8,8 @@ window.ORT=(()=>{
   /* az: 0 = Sonne hinter der Stadt (+z), 180 = hinter den Angreifern, 90 = +x. el: Höhe in Grad. */
   const sonne=(az,el)=>[Math.sin(az*rad)*Math.cos(el*rad),Math.sin(el*rad),Math.cos(az*rad)*Math.cos(el*rad)];
   function opt(S){
-    return{standalone:false,extern:true,regie:false,fps:false,ton:false,assets:'../proto/',tempo:'zuegig',limit:100000,filmMaxu:96,
+    const filmSaat=f=>{const e=Math.random;let z=977+(S.saat||0);Math.random=()=>{z=z*16807%2147483647;return z/2147483647;};try{return f();}finally{Math.random=e;}};   // Aufbau mit fester Saat
+    return{filmSaat,standalone:false,extern:true,regie:false,fps:false,ton:false,assets:'../proto/',tempo:'zuegig',limit:100000,filmMaxu:96,
       filmSonne:sonne(S.sonne[0],S.sonne[1]),filmHimmel:S.himmel,filmHuegel:huegel,filmFluss:true,filmFlamme:S.flamme,filmFrei:f=>!(Math.abs(f.x)<95&&f.z<22&&f.z>-150),wetter:S.wetter,
       gelaende:{typ:'plain',klima:'mittelmeer',saat:SAAT,wetter:S.wetter,fluss:{z:-118,fords:[-70,0,70]},
         mauer:{plan:false,ring:1,grad:3,gross:1,seite:1,stufe:2,schaden:S.schaden||0,sturm:true,ep:S.ep,art:'stein',form:SAAT}}};

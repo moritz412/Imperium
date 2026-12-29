@@ -18,6 +18,9 @@ window.FILMKERN=async function(dateien){
   ersetze('if(GROSSE&&!LTYP)umlandBau(','if(OPT.filmFrei)VORST=VORST.filter(OPT.filmFrei);if(GROSSE&&!LTYP)umlandBau(');          // keine Höfe und Zäune auf dem Schlachtfeld
   ersetze('STADTBAU.malen(VORST,','if(OPT.filmFrei)VORST=VORST.filter(OPT.filmFrei);STADTBAU.malen(VORST,');
   ersetze('.2,3.6,(q*.618)%1)','.2*(OPT.filmFlamme||1),3.6*(OPT.filmFlamme||1),(q*.618)%1)');       // Feuerpfeile im Bild auch auf große Entfernung sichtbar
+  ersetze('einheitenAnlegen();marker();uiBauen();','OPT.filmSaat?OPT.filmSaat(einheitenAnlegen):einheitenAnlegen();marker();uiBauen();');   // feste Saat schon beim Anlegen der Figuren
+  ersetze('umweltBauen(g);balken(.9)','OPT.filmSaat?OPT.filmSaat(()=>umweltBauen(g)):umweltBauen(g);balken(.9)');
+  ersetze("if(phase==='aufstellung'){schritt(Math.min(dt,.05));}","if(phase==='aufstellung'){if(!OPT.filmSaat)schritt(Math.min(dt,.05));}");   // beim Laden nichts in Echtzeit vorrechnen
   const marke='/* Test-Schnittstelle (Testseite';
   ersetze(marke,teile.join('\n')+'\n'+marke);
   const stil=document.createElement('style');stil.textContent=zw('<style>','</style>');document.head.appendChild(stil);

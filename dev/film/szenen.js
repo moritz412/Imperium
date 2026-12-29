@@ -39,7 +39,7 @@ window.SZENEN=(()=>{
       los(A){aufstellen(A,heer,.6);for(let i=1;i<heer.length;i++)A.befehl(i,A.U[i].cx,A.U[i].cz+40,false);A.einzel(0,11,A.mz(11,.3),PI,A.WA.h);},
       kams:[(t,A)=>({abs:true,p:[12.5,A.krone(11)+2.1,A.mz(11,3.4)],l:[8.6,A.krone(11)+.5,A.mz(11,-28)],fov:32,f:3.6,auf:.015,schatten:[0,-45,70]}),
         (t,A)=>({abs:true,p:[11.9,A.krone(11)+1.95,A.mz(11,1.7)],l:[9.0,A.krone(11)+1.25,A.mz(11,-28)],fov:30,f:1.9,auf:.012,schatten:[0,-30,60],o:{bel:.9}}),
-        (t,A)=>({abs:true,p:[11,A.krone(11)+4.5,A.mz(11,-3.5)],l:[2,3,-125],fov:16,f:100,auf:.02,schatten:[0,-100,120],o:{bel:.8,sat:.92,kon:.46}})]},MORGEN);}
+        (t,A)=>({abs:true,p:[11,A.krone(11)+4.5,A.mz(11,-3.5)],l:[2,3,-125],fov:16,f:100,auf:.02,schatten:[0,-100,120],o:{bel:.74,sat:.95,kon:.55,cSonne:[.8,.46,.24],cLuft:[.13,.13,.17],nebel:[.0025,.6,9,.9],schacht:.5,glanz:.35}})]},MORGEN);}
 
   /* Mitte zwischen den vordersten Männern beider Seiten */
   const naht=(A,heer)=>(A.front(idx(heer,e=>e.s===0),0,1)-A.front(idx(heer,e=>e.s===1),0,-1))/2;
@@ -53,20 +53,20 @@ window.SZENEN=(()=>{
   Z.antike_vor.kams=[an(Z.antike_vor.heer,z=>({p:[45,1.5,z],l:[18,1.5,z+.3],fov:24,auf:.035})),
     an(Z.antike_vor.heer,z=>({p:[24,.65,z-.6],l:[0,1.75,z],fov:34,f:8,auf:.02})),
     an(Z.antike_vor.heer,z=>({p:[47,3.4,z-19],l:[12,1.0,z+3],fov:28,f:34,auf:.04}))];
-  Z.antike_prall=antikeSzene({},.2,.45);
+  Z.antike_prall=antikeSzene({verschluss:.24},.2,.45);
   Z.antike_prall.kams=[an(Z.antike_prall.heer,z=>({p:[42,1.7,z],l:[18,1.3,z],fov:22,auf:.035})),
     an(Z.antike_prall.heer,z=>({p:[42,.7,z+5],l:[26,1.6,z-1],fov:30,auf:.025})),
     an(Z.antike_prall.heer,z=>({p:[46,9,z+17],l:[14,.6,z-1],fov:28,auf:.04}))];
 
   /* Testfilm: Lauf – Zeitlupe – volles Tempo (96 Bilder = 4 s) */
-  Z.probe=antikeSzene({saat:0,tempo:t=>t<.8?1:t<2.7?.28:1},6.5);
+  Z.probe=antikeSzene({saat:0,verschluss:.3,tempo:t=>t<.8?1:t<2.7?.28:1},6.5);
   Z.probe.dann=function(A){this.z=naht(A,this.heer);};
   Z.probe.kams=[function(t,A){const z=Z.probe.z,k=Math.min(1,t/4);return{p:[mix(46,43,k),mix(2.5,2.1,k),z-9],l:[mix(25,24,k),1.2,z],fov:23,auf:.02};}];
 
   /* ---------- 4 Reiter in die Flanke ---------- */
   {const heer=[...block(1,'rom',['sword','spear','sword'],-14,-50,3,2,12.6,9),...block(0,'kelt',['sword','spear'],-14,-62,3,3,12.6,9),...[0,1,2,3].map(k=>E(1,'rom','cav',42+(k%2)*13,-52-k*7,{minFig:30}))];
     const R=idx(heer,e=>e.rolle==='cav');
-    Z.reiter=Object.assign({ep:0,sonne:[245,9],heer,vorMax:9,staub:1.8,
+    Z.reiter=Object.assign({verschluss:.28,ep:0,sonne:[245,9],heer,vorMax:9,staub:1.8,
       los(A){aufstellen(A,heer);const d=idx(heer,e=>e.s===1&&e.rolle!=='cav'),a=idx(heer,e=>e.s===0);paare(A,a,d);paare(A,d,a);R.forEach(i=>A.stell(i,heer[i].x,heer[i].z,-PI/2,.5));
         this.frei=false;},
       jede(h,t,A){if(!this.frei&&A.front(R,-1,0)<-30){}},
@@ -95,6 +95,8 @@ window.SZENEN=(()=>{
     Z.feuerpfeile=Object.assign({ep:2,flamme:2.6,sonne:[18,3.2],heer,vorMax:22,staub:.6,leitern:true,
       bis(front,U){if(nachSalve<0){if(U.some(u=>u.fp&&u.fpFrei>0)&&++this.n>0&&this.t>6)nachSalve=0;}else nachSalve+=1/30;this.t+=1/30;return nachSalve>.75;},n:0,t:0,
       jede(h,t,A){B.forEach((i,k)=>{const u=A.U[i];if(this.q){u.wZ=this.q[k];u.hasDest=false;u.wA=null;u.mun=999;}});},
+      dann(A){const von=[];for(const i of B)for(const id of A.leute(i))von.push(A.pos(id));
+        const nach=[];for(let x=-30;x<=30;x+=6){const z=A.mz(x,0);nach.push([x,A.H(x,z)+A.WA.h+1,z+1],[x,A.H(x,z+20)+8,z+20]);}A.PROPS.pfeile(von,nach,170,15);},
       los(A){aufstellen(A,heer);const q=A.WA.L.filter(s=>s.k);this.q=B.map(i=>q.slice().sort((a,b)=>Math.abs(a.x-heer[i].x)-Math.abs(b.x-heer[i].x))[0]);A.halten(B);
         W.forEach((i,k)=>{const s=q.slice().sort((a,b)=>Math.abs(a.x-heer[i].x)-Math.abs(b.x-heer[i].x))[0];if(s)A.wehrAuf(A.U[i],s,true);});
         B.forEach(i=>{const u=A.U[i];A.fpSchalten(u,true);u.mun=999;});
@@ -126,7 +128,7 @@ window.SZENEN=(()=>{
     const K=idx(heer,e=>e.rolle==='art'),P=idx(heer,e=>e.s===1&&e.rolle==='spear');
     Z.kanonen=Object.assign({ep:3,sonne:[252,10],heer,vor:7,staub:1,
       los(A){aufstellen(A,heer);A.halten(idx(heer,e=>e.s===1));K.forEach((i,k)=>A.angriff(i,P[k%P.length]));idx(heer,e=>e.s===0&&e.z<-90).forEach(i=>A.befehl(i,A.U[i].cx,A.U[i].cz+18,false));},
-      dann(A){for(const i of K)for(let n=0;n<14;n++){const x=A.U[i].cx+(A.zufall()-.5)*9,z=A.U[i].cz+2+A.zufall()*9;A.tlWolke(x,A.H(x,z)+.7+A.zufall()*1.6,z,.6,.25,1.6+A.zufall(),9,1.4+A.zufall()*2,.55,1);}},
+      dann(A){for(const i of K){const x=A.U[i].cx,z=A.U[i].cz+2.6;A.PROPS.blitz(x,A.H(x,z)+1.25,z,1.5);}for(const i of K)for(let n=0;n<14;n++){const x=A.U[i].cx+(A.zufall()-.5)*9,z=A.U[i].cz+2+A.zufall()*9;A.tlWolke(x,A.H(x,z)+.7+A.zufall()*1.6,z,.6,.25,1.6+A.zufall(),9,1.4+A.zufall()*2,.55,1);}},
       kams:[{p:[42,1.9,-79],l:[0,1.9,-83],fov:24,f:34,auf:.025},
         {p:[17,2.3,-95],l:[-6,1.8,-58],fov:32,f:14,auf:.012},
         {p:[46,2.6,-66],l:[-4,2.4,-54],fov:24,f:46,auf:.02}],nach:.3},PULVER);}
@@ -141,7 +143,7 @@ window.SZENEN=(()=>{
         {p:[66,2.4,-60],l:[30,1.6,-58],fov:17,f:12,auf:.02},
         {p:[-48,11,-112],l:[6,3,-55],fov:28,f:60,auf:.03}]},PULVER);
     const heer2=heer.map(e=>Object.assign({},e)),g=spitzen(heer2);
-    Z.bajonett=Object.assign({ep:4,sonne:[240,10],heer:heer2,vorMax:14,staub:1.6,
+    Z.bajonett=Object.assign({ep:4,sonne:[240,10],heer:heer2,vorMax:14,staub:.55,verschluss:.22,
       los(A){aufstellen(A,heer2,.3);D.forEach(i=>{const u=A.U[i];u.mun=0;});A0.forEach(i=>{A.U[i].mun=0;});paare(A,D,A0);paare(A,A0,D);},
       bis:front=>g(front)<2.2,
       kams:[an(heer2,z=>({p:[62,2.6,z],l:[30,1.3,z],fov:24,auf:.03,beben:.008})),
@@ -151,13 +153,12 @@ window.SZENEN=(()=>{
   /* ---------- 10 Stille danach ---------- */
   {const heer=[...block(0,'oest',['missile','spear'],0,-68,6,3,13,11),...block(1,'franz',['missile'],0,-55,6,2,13,7),E(1,'franz','missile',-6,0,{minFig:12})];
     Z.stille=Object.assign({ep:4,schaden:.55,sonne:[14,8],heer,vor:7,staub:0,heil:false,brechen:true,
-      los(A){aufstellen(A,heer,3.5);A.faelle(idx(heer,e=>e.s===0),1);A.faelle(idx(heer,e=>e.s===1&&e.z<-10),.93);A.einzel(heer.length-1,-12,A.mz(-12,-.5),PI,A.WA.h);
-        A.PROPS.fahne(-11.2,A.krone(-12)-.2,A.mz(-12,-.5),0x8e1c14,1.2,.06);
+      los(A){aufstellen(A,heer,3.5);A.faelle(idx(heer,e=>e.s===0),1);A.faelle(idx(heer,e=>e.s===1&&e.z<-10),.93);A.einzel(heer.length-1,13,A.mz(13,.2),PI,A.WA.h);
+        A.PROPS.fahne(13.7,A.krone(13)-.2,A.mz(13,.2),0x8e1c14,1.2,.06);
         for(const[x,z,g]of[[-34,52,5],[22,70,6],[48,44,4],[-60,95,6]]){A.rauch({x,y:6,z,gr:g,al:.34,rate:1.8,leben:16,art:0,steig:2.2,wx:1.6});const ud=A.STADT.userData;if(ud.zuend)ud.zuend(x,1,z,9);}
         for(let i=0;i<12;i++)A.rauch({x:(A.zufall()-.5)*90,y:.3,z:-45-A.zufall()*60,gr:1.6,al:.14,rate:.6,leben:10,steig:.6,art:1});},
       kams:[{p:[12,.85,-86],l:[-6,9,-10],fov:33,f:22,auf:.025,schatten:[0,-55,70]},
-        {p:[-34,6,-102],l:[0,12,20],fov:26,f:90,auf:.02,schatten:[0,-50,100]},
-        (t,A)=>({abs:true,p:[-2,A.krone(-12)+1.5,A.mz(-12,-10)],l:[-11.8,A.krone(-12)+2.0,A.mz(-12,-.5)],fov:22,f:13,auf:.015,schatten:[-8,-12,30]})]},ASCHE);}
+        {p:[-34,6,-102],l:[0,12,20],fov:26,f:90,auf:.02,schatten:[0,-50,100]}]},ASCHE);}
 
   /* ---------- 11 Jetzt gehört sie dir: über die Schultern des Heeres ---------- */
   {const heer=[...block(1,'rom',['sword','spear','sword','spear'],0,-62,7,4,12.6,9),...block(0,'pun',['spear','sword'],0,-130,9,3,17,12),E(0,'pun','cav',-90,-108,{minFig:24}),E(0,'pun','cav',92,-112,{minFig:24})];
