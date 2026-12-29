@@ -445,7 +445,7 @@ c=mix(c,uC0*vec3(.74,.90,.66),smoothstep(.0,.75,feu)*.7);c=mix(c,uC1*vec3(1.10,1
 vec2 so=normalize(uSo.xz),b1=w*.085,b2=mat2(.8,.6,-.6,.8)*w*.031+.37;
 float h1=texture2D(uDet,b1).r,h2=texture2D(uDet,b2).g,e1=h1-texture2D(uDet,b1+so*.055).r,e2=h2-texture2D(uDet,b2+mat2(.8,.6,-.6,.8)*so*.06).g;
 float strich=texture2D(uDet,vec2(dot(w,vec2(.91,.41))*.21,dot(w,vec2(-.41,.91))*.047)).r-.5,nk=1.-smoothstep(170.,330.,dd);
-c*=1.+(clamp(e1*1.5+e2*1.3,-.34,.34)+strich*.20-smoothstep(.56,.74,h1)*.20+(h2-.5)*.22)*nk;
+c*=1.+(clamp(e1*3.0+e2*2.4,-.45,.48)+strich*.38-smoothstep(.54,.72,h1)*.30+(h2-.5)*.30)*nk;
 float horst=smoothstep(.60,.72,texture2D(uDet,w*.047+.21).g*.62+mD.g*.38);c=mix(c,uC2*(.95+e1*1.6),horst*.55*nk);
 float blu=smoothstep(.70,.80,texture2D(uDet,w*.19+.6).r)*smoothstep(.56,.70,mA.r*.5+mB.g*.5)*(1.-smoothstep(110.,190.,dd));c=mix(c,mix(vec3(.62,.56,.34),vec3(.50,.20,.12),step(.55,mD.b)),blu*.5);}`:
 `c=mix(c,uC1*vec3(1.22,1.14,.86),smoothstep(.54,.72,mD.r*.6+mA.r*.4+(tH.g-.4)*.25)*.6);
@@ -474,6 +474,9 @@ fz*=mix(vec3(1.0),kton(w)*(1.0+.11*sin(fq*5.45)*(1.-smoothstep(70.,230.,dd))),kr
 fz=mix(fz,uC3*(1.12+(tG.r-.5)*.6),kr*(1.-smoothstep(.35,.95,kpfad(w)+(tH.g-.5)*.5))*.8);
 {vec2 ws=w+normalize(uSo.xz)*1.5;vec4 fs=texture2D(uFeld,(kwarp(ws)-uSplO)*uSplK);fz*=1.-.34*kreif(fs)*step(.6,fs.a)*(1.-kr*step(.6,fe.a));}   // Schatten des stehenden Korns neben dem Feld
 float fw=sin(fq*5.2);fz*=1.+er*fe.a*wt*fw*.06;kfur=er*fe.a*wt*cos(fq*5.2)*.10;kfell=(tK.ba-.5)*kr*fe.a*1.6*(1.-smoothstep(60.,200.,dd));}`:''}
+${GRUEN?`{float er=step(fe.g,fe.r)*${KORN_DA?'(1.-kreif(fe))':'1.'};   // Äcker lesbar als Äcker: dunklere Scholle, breite Furchenbänder auch aus der Höhe, Rain am Feldrand
+fz*=mix(vec3(1.),vec3(.80,.76,.66)*(1.+.14*sin(fq*2.1+mB.g*2.)*(1.-smoothstep(110.,260.,dd))),er);
+c*=1.-.34*smoothstep(.02,.42,fe.a)*(1.-smoothstep(.45,.95,fe.a));}`:''}
 c=mix(c,fz,fe.a*(.93-.45*smoothstep(.56,.74,mA.r*.5+mD.g*.5)));}`:''}
 c=mix(c,uC2*(1.0+(hE*.9+hG*.5)*lk),sp.b);
 ${GKL==='wueste'?`{float rf=smoothstep(.40,.62,mD.r*.6+mB.r*.4)*(1.-smoothstep(70.,220.,dd)),wq=dot(w,vec2(.82,.57))*4.4+(mA.r-.5)*8.+(mB.g-.5)*16.+(tH.g-.5)*2.4,rs=sin(wq);   // 25.12.: Windrippen im Sand, dazwischen Kiesflächen, lange Dünenrücken
