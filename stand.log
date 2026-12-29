@@ -1,0 +1,14 @@
+PASS drei Schlachtstände {"L":[true,true,true,true],"n":3,"gold":[1003,1002,1001],"ort":["Bovianum","Asculum","Spoletium"],"auto":true,"gr":[23765,23766,23765]}
+PASS neuester zuerst 
+PASS Rundenstand unberührt 
+PASS mit Ort 
+PASS im Ladefenster sichtbar 
+PASS lädt den gewählten Stand 
+PASS Kampagnenmeldung in der Schlacht ausgeblendet 
+PASS Stand vor echter Schlacht angelegt 
+BERICHT --
+FAIL Schlachtbericht im Protokoll Fehler page.evaluate: TypeError: Cannot read properties of null (reading 'feldherr')
+    at eschEnde (http://localhost:8772/dev
+PASS keine Seitenfehler 
+FAIL 1
+ENDE 1 nach 151 s
