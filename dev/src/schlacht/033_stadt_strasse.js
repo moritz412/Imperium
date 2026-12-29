@@ -131,7 +131,7 @@ function bauen(ST,raw,dazu){rs=4111+ST.plan.saat*7;K=HAUS.kit;K.material();K.lee
             if(l>=1.4&&rz()<.75){const v=rw(p+.6,q2-.6);kram(v);dazu(...welt(v,d+.28),.6,.3,ry);}}});}
       /* leere Obergeschosse: ein Fenster mit Läden */
       for(const[a,b,d]of glatt_(s,4.4)){if(b-a>=1.6&&rz()<.85&&raw(...welt((a+b)/2,d+.8))){const[x,z]=welt(0,d);K.wo(x,h.y,z,ry,()=>fenster(rw(a+.75,b-.75),2.95));}}}}
-  LEBEN.alles(ST);
+  if(!FOTO.ab('leben'))LEBEN.alles(ST);
   const M=K.netz();K.W=0;M.castShadow=true;M.receiveShadow=true;M.frustumCulled=false;M.layers.enable(2);if(netz){scene.remove(netz);netz.geometry.dispose();}netz=M;scene.add(M);
   return zahl;}
 return{bauen,belegt,figur:(x,z,ry,h,g)=>{K=HAUS.kit;figur(x,z,ry,h,g);}};})();
