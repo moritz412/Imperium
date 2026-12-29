@@ -314,7 +314,7 @@ else if(TAGZ===2){HOR.lerp(disp(232,190,140),.6);ZEN.lerp(disp(84,98,134),.45);S
 else{sun.intensity*=1.08;hemi.intensity*=.92;}
 if(HINT){hemi.intensity*=2.35;sun.intensity*=.84;}else if(LWALD>.5)hemi.intensity*=1.55;   // unter dichtem Laub kommt mehr Himmelslicht an: Truppen im Waldschatten bleiben lesbar (25.12.)
 if(GEL&&GEL.mauer&&GEL.mauer.sturm&&GEL.mauer.seite!==0)SD.z=-Math.abs(SD.z);   // Sturm als Angreifer: die Sonne steht im Rücken, Mauer und Fassaden liegen im warmen Licht
-if(bildAn('sonne')&&!HINT){const h=Math.hypot(SD.x,SD.z),vert=GEL&&GEL.mauer&&GEL.mauer.sturm&&GEL.mauer.seite===0;SD.set((TAGZ===0?.82:-.82)*h,SD.y,(vert?.57:-.57)*h);}   // 29.12.: Sonne im Anfangsblick seitlich von vorn, in jeder Schlacht
+if(bildAn('sonne')&&!HINT){const h=Math.hypot(SD.x,SD.z),vert=GEL&&GEL.mauer&&GEL.mauer.sturm&&GEL.mauer.seite===0;SD.set((TAGZ===0?.72:-.72)*h,SD.y,(vert?.69:-.69)*h);}   // 29.12.: Sonne im Anfangsblick seitlich von vorn, in jeder Schlacht
 let FOG_N=55,FOG_F=1350,DECK=0;   // Dunst nach hinten gibt Tiefe
 {   // Wetter: Dunst/Himmel/Licht (nur Farb- und Intensitätswerte, keine neue Beleuchtung)
   const gr=(c,r,g,b,k)=>c.lerp(disp(r,g,b),k);

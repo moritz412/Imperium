@@ -48,7 +48,7 @@ void main(){vec3 c=texture2D(t,vU).rgb;
   c*=max(vec3(0.),1.-x*vec3(1.06,.98,.84));}
 #endif
  c*=bel;
- float mm=ma(c);if(mm>.76){float n=.76+.24*(1.-exp(-(mm-.76)/.38));c*=n/mm;c=mix(c,vec3(n),clamp((mm-1.15)*.28,0.,.5));}
+ float mm=ma(c);if(mm>.80){float n=.80+.20*(1.-exp(-(mm-.80)/.36));c*=n/mm;c=mix(c,vec3(n),clamp((mm-1.15)*.28,0.,.5));}
  vec3 l=texture2D(b,vU).rgb*g;c=1.-(1.-c)*(1.-min(l,vec3(.9)));
  if(k>0.){float r=texture2D(s,vU).r,h=max(0.,1.-length((vU-m)*vec2(1.,.8))*.72);c=1.-(1.-c)*(1.-min(f*(r*r*k*h*h),vec3(.7)));}
  float y=lu(c),gr=max(0.,c.g-max(c.r,c.b)),ge=max(0.,min(c.r,c.g)-c.b),ro=max(0.,c.r-max(c.g,c.b));
@@ -61,7 +61,7 @@ void main(){vec3 c=texture2D(t,vU).rgb;
   const hdrKann=()=>{if(!gl2||!BILD_NEU||BQ.get('hdr')==='0')return false;const g=renderer.getContext();return !!(g.getExtension('EXT_color_buffer_float')||g.getExtension('EXT_color_buffer_half_float'));};
   function hdrSetzen(x){
     if(x===hdr)return;hdr=x;
-    if(x)THREE.ShaderChunk.tonemapping_pars_fragment=TP0.replace(CT,'vec3 CustomToneMapping( vec3 color ) { return color*toneMappingExposure*1.45; }');else THREE.ShaderChunk.tonemapping_pars_fragment=TP0;
+    if(x)THREE.ShaderChunk.tonemapping_pars_fragment=TP0.replace(CT,'vec3 CustomToneMapping( vec3 color ) { return color*toneMappingExposure*1.68; }');else THREE.ShaderChunk.tonemapping_pars_fragment=TP0;
     renderer.toneMapping=x?THREE.CustomToneMapping:THREE.ACESFilmicToneMapping;
     const von=x?STIM:ID,nach=x?ID:STIM,C=THREE.ShaderChunk;C.common=C.common.replace(von,nach);
     scene.traverse(o=>{if(o.material)for(const m of[].concat(o.material)){if(m.isShaderMaterial&&m.fragmentShader.indexOf(von)>=0)m.fragmentShader=m.fragmentShader.replace(von,nach);m.needsUpdate=true;}});
