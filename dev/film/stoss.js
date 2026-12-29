@@ -21,7 +21,7 @@ const STOSS=(()=>{
   /* Sturz: die weichen Stuerze des Spiels (in die Knie, zur Seite, rueckwaerts, ueber den Schild). Niemand hebt ab; Versatz nur beim Reiteraufprall (weit>1) */
   function weichFallen(id,z){const K=KIT[sKit[id]],o=id*12,c=K.clip[['g_fall_knie','g_fall_knie','g_fall_seite','g_fall_schild','g_fall_hinten'][z]];if(!c)return false;sAn[o]=c.row;sAn[o+1]=c.len;sAn[o+3]=1;sAn[o+8]=0;return true;}
   function stirb(a,von,weit){
-    if(a.st==='tot')return;a.st='tot';a.vy=0;a.y=0;a.t0=T;sSt[a.id]=S_STIRBT;const ross=weit>1.02&&a.typ==='wehr';a.vn=von*(ross?Math.min(weit,1.7)*2.4:.25);a.vl=rnd(-.15,.15);a.neig=0;
+    if(a.st==='tot')return;a.st='tot';a.vy=0;a.y=0;a.t0=T;sSt[a.id]=S_STIRBT;const ross=weit>1.02&&a.typ==='wehr';a.vn=von*(ross?Math.min(weit,1.7)*1.35:.25);a.vl=rnd(-.15,.15);a.neig=0;
     a.ci=-1;clip(a,C.sterben_knie,1,true);weichFallen(a.id,Z()*5|0);
     staubStoss(a.l,a.n,.5,a.f);}
   function staubStoss(l,n,k,f){const[x,z]=welt(l,n,f),y=H(x,z);for(let j=0;j<5;j++)tlWolke(x+rnd(-.6,.6),y+rnd(.05,.45),z+rnd(-.6,.6),rnd(-1.4,1.4),rnd(.4,1.9),rnd(-1.4,1.4),rnd(1.8,3.4),rnd(1,2.1)*k*cfg.staub,rnd(.36,.6),0);
@@ -70,7 +70,7 @@ const STOSS=(()=>{
     if(a.st==='lauf'){a.vn=a.v;a.n+=a.v*h;pferd(a,a.pgal,a.v/(KIT[sMk[i]].cl[a.pgal].speed||7));clip(a,C.lanze_gesenkt,1);reiterTakt(i,a.v/6);sRush[i]=0;sCh[i]=1;a.staubT=(a.staubT||0)+h;
       if(a.staubT>.06){a.staubT=0;const[x,z]=welt(a.l,a.n-1.2,a.f);staub(x,z,1,rnd(1,1.8),.28);if(Z()<.25)schwaden(x,z,2.4,.14);}
       if(a.n>=a.halt){a.t0=T;cfg.treffer=cfg.treffer==null?T:cfg.treffer;if(a.r===0)staubStoss(a.l,a.n+.8,1.3,a.f);
-        if(a.r===0&&a.art<.26){a.st='sturz';sSt[i]=S_STIRBT;pferd(a,Z()<.5?P_STERB:P_STERB2,1,true);sSd[i]=Z()<.5?1:-1;a.ci=-1;clip(a,C.sterben_knie,1,true);weichFallen(i,2);}
+        if(a.r===0&&a.art<.26){a.st='sturz';a.vn=Math.min(a.vn,3.4);sSt[i]=S_STIRBT;pferd(a,Z()<.5?P_STERB:P_STERB2,1,true);sSd[i]=Z()<.5?1:-1;a.ci=-1;clip(a,C.sterben_knie,1,true);weichFallen(i,2);}
         else if(a.r===0&&a.art<.6&&!(cfg.durch&&a.l<9)){a.st='steig';pferd(a,P_STEIG,rnd(.9,1.1),true);a.ci=-1;clip(a,wahl(C.treffer,C.schlag_a),1,true);}
         else if(a.r===0||cfg.durch){a.st='durch';}else{a.st='halt';}}
     }else if(a.st==='sturz'){a.n+=a.vn*h;a.vn*=Math.exp(-h*3);if(tt>.45&&!a.liegt){a.liegt=true;staubStoss(a.l,a.n,1.4,a.f);}
