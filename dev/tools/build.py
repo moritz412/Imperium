@@ -171,6 +171,7 @@ LIZ = f'''<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name=
 <h2>Stimmen</h2><p>Stimmen erzeugt mit Coqui XTTS-v2, Coqui Public Model License (nur nicht-kommerzielle Nutzung).</p>
 <h2>Bilder</h2><p>Bilder erzeugt mit FLUX.1 [schnell] (Black Forest Labs), Apache License 2.0. Freistellen mit rembg/IS-Net (MIT/Apache 2.0).</p>
 <h2>3D-Modelle</h2><p>3D-Modelle erzeugt mit TRELLIS (Microsoft), MIT License.</p>
+<h2>Bewegungen</h2><p>Bewegungen der Figuren zum Teil aus Aufnahmen der CMU Graphics Lab Motion Capture Database. „The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.“</p>
 <h2>Software</h2><ul><li>three.js r128 – MIT License, Copyright 2010-2021 three.js authors.</li></ul>
 <h2>Schriften</h2><ul><li>Alegreya, Cinzel, Metamorphous, Almendra, IM Fell DW Pica, Bodoni Moda – SIL Open Font License 1.1 (Lizenztexte im Ordner fonts)</li><li>Marcellus – SIL Open Font License 1.1 (<a href="fonts/marcellus-OFL.txt">Lizenz</a>)</li><li>Alegreya Sans – SIL Open Font License 1.1, Copyright 2013 The Alegreya Sans Project Authors (<a href="fonts/alegreya-sans-OFL.txt">Lizenz</a>)</li><li>Eingebunden über Fontsource.</li></ul>
 <h2>Inhalte</h2><p>Texte, Spielregeln und historische Darstellungen: eigene Texte.</p>
