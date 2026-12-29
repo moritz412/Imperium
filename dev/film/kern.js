@@ -21,6 +21,7 @@ window.FILMKERN=async function(dateien){
   ersetze('function einheitenAnlegen(){','function einheitenAnlegen(){if(OPT.filmSaat&&!einheitenAnlegen.f){einheitenAnlegen.f=1;try{return OPT.filmSaat(einheitenAnlegen);}finally{einheitenAnlegen.f=0;}}');   // feste Saat schon beim Anlegen der Figuren (alle Aufrufe)
   ersetze('umweltBauen(g);balken(.9)','OPT.filmSaat?OPT.filmSaat(()=>umweltBauen(g)):umweltBauen(g);balken(.9)');
   ersetze("if(phase==='aufstellung'){schritt(Math.min(dt,.05));}","if(phase==='aufstellung'){if(!OPT.filmSaat)schritt(Math.min(dt,.05));}");   // beim Laden nichts in Echtzeit vorrechnen
+  ersetze('hoch(){if(R.alles){','hoch(){if(R.alles||OPT.filmSaat){');               // Teilchen immer ganz hochladen: übersprungene Bilder (Teilstücke) verlören sie sonst
   const marke='/* Test-Schnittstelle (Testseite';
   ersetze(marke,teile.join('\n')+'\n'+marke);
   const stil=document.createElement('style');stil.textContent=zw('<style>','</style>');document.head.appendChild(stil);
