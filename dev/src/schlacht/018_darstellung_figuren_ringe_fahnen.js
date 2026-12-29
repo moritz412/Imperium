@@ -47,15 +47,16 @@ function baueInstanzen(){
     else if(rt&&KIT[sMk[i]]){   // Reiter: Pferd am Platz, Reiter darüber (+0,62 m, 0,05 m nach hinten); Elefant: Treiber 2,45 m hoch, 1,05 m vor dem Nullpunkt; gestürzt liegt der Reiter daneben am Boden
       const ue=U[sUnit[i]],v_=sSt[i]<S_STIRBT?Math.sqrt(sVX[i]*sVX[i]+sVZ[i]*sVZ[i]):9,ru=Math.max(0,1-v_/1.4),h1=((i*53)%31)/30-.5,h2=((i*37)%23)/22-.5,
         rp=sR[i]+(ue.ele?.12:.26)*h1*ru,rr=rp+(ue.ele?0:(.20*h2+.07*Math.sin(spielzeit*(.21+.1*h1)+i*1.7))*ru);   // 27.12.: im Stand steht jedes Tier etwas anders, jeder Reiter sitzt anders gedreht
+      const hx=ue.ele?sX[i]:sX[i]+gOX[i],hz=ue.ele?sZ[i]:sZ[i]+gOZ[i];   // Pferd samt Reiter dort gezeichnet, wo es niemanden durchdringt
       const sn=Math.sin(rp),cs=Math.cos(rp),mh=ue.mh,mf=ue.mf,hs=ue.ele?2:1.1;
       let p=0;if(sSt[i]<S_STIRBT){p=Math.atan2(H(sX[i]+sn*hs,sZ[i]+cs*hs)-H(sX[i]-sn*hs,sZ[i]-cs*hs),hs*2);p=Math.max(-.35,Math.min(.35,p));}
-      instSchreiben(KIT[sMk[i]],l,rp,gr,sX[i],gy,sZ[i],pAn,i*12,p);if(schat&&(schat>1||la===0))instSchreiben(KIT[sMk[i]],-1,rp,gr,sX[i],gy,sZ[i],pAn,i*12,p);
+      instSchreiben(KIT[sMk[i]],l,rp,gr,hx,gy,hz,pAn,i*12,p);if(schat&&(schat>1||la===0))instSchreiben(KIT[sMk[i]],-1,rp,gr,hx,gy,hz,pAn,i*12,p);
       let px,py,pz;
-      if(sSt[i]>=S_STIRBT){const t=Math.min(1,(spielzeit-sAn[i*12+2])/.5),sd=sSd[i]*(ue.ele?2.4:.8)*t*gr;px=sX[i]+cs*sd;pz=sZ[i]-sn*sd;py=gy+(H(px,pz)-H(sX[i],sZ[i]))*t+mh*gr*(1-t)*(1-t);}
+      if(sSt[i]>=S_STIRBT){const t=Math.min(1,(spielzeit-sAn[i*12+2])/.5),sd=sSd[i]*(ue.ele?2.4:.8)*t*gr;px=hx+cs*sd;pz=hz-sn*sd;py=gy+(H(px,pz)-H(sX[i],sZ[i]))*t+mh*gr*(1-t)*(1-t);}
       else{const SB=KIT[sMk[i]].pk.bew&&KIT[sMk[i]].pk.bew.sattel,w=i*12,q=i*3;let vo=0,ho=0;
         if(SB){const c=pAn[w+1];let t=(spielzeit-pAn[w+2])*pAn[w+3]*30;t=pAn[w+8]>.5?((t%c)+c)%c:Math.max(0,Math.min(c-1,t));const f=(pAn[w]+Math.min(c-1,t|0))*3,k=sSat[q+2]===99?1:.45;if(k===1)sSat[q+2]=0;
           sSat[q]+=(SB[f]-sSat[q])*k;sSat[q+1]+=(SB[f+1]-sSat[q+1])*k;sSat[q+2]+=(SB[f+2]-sSat[q+2])*k;vo=sSat[q];ho=sSat[q+1];p=Math.max(-.7,Math.min(.8,p+sSat[q+2]*.8));}
-        const mh=ue.mh+ho,mf=ue.mf+vo,cp=Math.cos(p),sp=Math.sin(p),f=gr*(-ue.mh*(SB?Math.sin(p-sSat[q+2]*.8):sp)+mf*cp);px=sX[i]+sn*f;pz=sZ[i]+cs*f;py=gy+gr*(mh*(SB?Math.cos(p-sSat[q+2]*.8):cp)+(SB?0:mf*sp));
+        const mh=ue.mh+ho,mf=ue.mf+vo,cp=Math.cos(p),sp=Math.sin(p),f=gr*(-ue.mh*(SB?Math.sin(p-sSat[q+2]*.8):sp)+mf*cp);px=hx+sn*f;pz=hz+cs*f;py=gy+gr*(mh*(SB?Math.cos(p-sSat[q+2]*.8):cp)+(SB?0:mf*sp));
         if(!ue.ele){const a=-Math.max(0,Math.min(1,(v_-2.5)/6))*(sCh[i]===1?.24:.17)+.07*h2*ru,pn=p+a,hb=.94*gr;px+=sn*hb*(Math.sin(pn)-Math.sin(p));pz+=cs*hb*(Math.sin(pn)-Math.sin(p));py-=hb*(Math.cos(pn)-Math.cos(p));p=pn;}}   // im schnellen Lauf vorgelehnt, Drehpunkt ist die Hüfte
       SPREIZT=ue.ele&&sSt[i]<S_STIRBT?2:0;instSchreiben(K,l,rr,sGen[i]?gr*1.1:gr,px,py,pz,sAn,i*12,sSt[i]>=S_STIRBT?0:p);if(K.sch&&schat&&(schat>1||la===0))instSchreiben(K,-1,rr,sGen[i]?gr*1.1:gr,px,py,pz,sAn,i*12,sSt[i]>=S_STIRBT?0:p);SPREIZT=0;
     }else{let px=sX[i]+gOX[i],pz=sZ[i]+gOZ[i],p=sSt[i]<S_STIRBT?sNg[i]*(GFAN&&gMo[i]?.4:1):0,py=gy,ro=gRo[i];{const ue=U[sUnit[i]];if(sSt[i]===S_FORM&&!ue.fa&&!ue.art&&ue.feindD>40){const ru=Math.max(0,1-(Math.abs(sVX[i])+Math.abs(sVZ[i]))*2.5)*Math.min(1,(ue.feindD-40)/25);ro+=(hash2(i,37)-.5)*.75*ru*ru;}} /* in Ruhe schaut nicht jeder stur geradeaus */if(sSt[i]>=S_STIRBT)ro+=(hash2(i,53)-.5)*.85*Math.max(0,Math.min(1,(spielzeit-sAn[i*12+2])*1.4));   // 28.12.: Gefallene liegen nicht alle in dieselbe Richtung

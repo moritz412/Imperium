@@ -78,7 +78,7 @@ function setGrafik(nm){
   lodUpdate(true);
   GRAS[0].m.geometry.instanceCount=Math.min(GRAS[0].max,S.grasN);GRAS[1].m.geometry.instanceCount=Math.min(GRAS[1].max,S.grasF);
   for(const g of GRAS)g.m.receiveShadow=sh;
-  if(KORNR.m){KORNR.m.geometry.instanceCount=Math.min(KORNR.n,nm==='niedrig'?3500:nm==='mittel'?7500:12000);KORNR.m.receiveShadow=sh;}
+  if(KORNR.m)KORNR.m.receiveShadow=sh;
   for(const k in UMW){const w=UMW[k];w.m.count=Math.round(w.n*(/^fels/.test(k)?S.umw:1));w.m.castShadow=sh&&!(SONNE_AN&&/^fels/.test(k));w.m.receiveShadow=sh;}
   for(const K of KRAM){K.m.count=Math.round(K.n*(nm==='niedrig'?.35:nm==='mittel'?.75:1));K.m.receiveShadow=sh;}   // Felsen je Stufe ausgedünnt, Häuser immer
   hindGridBauen();
@@ -216,6 +216,7 @@ function schleife(t){
   if(HSTADT)HSTADT.tick(camera);
   baueInstanzen();baueGeschosse();baueGeschuetze();try{markerUpdate(t);}catch(e){if(!schleife.m){schleife.m=1;console.warn('Marken',e);}}   // Marken sind Zierde: ein Fehler dort darf die Schlacht nie anhalten
   if(WA&&WA.bild)WA.bild(spielzeit);
+  KTRIT.stand();
   if(!pausiert&&phase!=='aufstellung'){staubEmission(Math.min(.1,dt));TRITT.schritt();KTRIT.laden();}
   if(FEU&&!pausiert)FEU.bild(Math.min(.1,dt));if(!pausiert){staubSchritt(Math.min(.1,dt));spritzSchritt(Math.min(.1,dt)*(REG?REG.z:tempoV));}
   tlHoch();
@@ -226,9 +227,9 @@ function schleife(t){
   TON.schritt(t);
   if(t-bannerT>66){bannerT=t;bannerSchritt();}   // ~15 Hz
   fz++;if(!ft)ft=t;
-  if(t-ft>=2000){const f=fz*1000/(t-ft);if(OPT.fps!==false)$('fps').textContent=fmt(f)+' B/s';fpsLog.push(Math.round(f*10)/10);fz=0;ft=t;zaeh=f<24&&phase==='schlacht'?zaeh+1:0;if(zaeh>=2&&NACHB.an){zaeh=0;NACHB.aus();if(!NACHB.an)SPIEGEL.an=false;}   // zuerst fällt das Nachbild weg
+  if(t-ft>=2000){const f=fz*1000/(t-ft);if(OPT.fps!==false)$('fps').textContent=fmt(f)+' B/s';fpsLog.push(Math.round(f*10)/10);fz=0;ft=t;const BSU=!!window.STADTBESUCH&&!REG;zaeh=f<(BSU?40:24)&&(BSU||phase==='schlacht')?zaeh+1:0;if(zaeh>=2&&NACHB.an){zaeh=0;NACHB.aus();if(!NACHB.an)SPIEGEL.an=false;}   // zuerst fällt das Nachbild weg
     /* Pixeldichte in beide Richtungen (28.12., Moritz: auf Entfernung unscharf): läuft es flüssig, wird das Bild schärfer; nach einem Rückschritt bleibt der tiefere Wert */
-    else if(zaeh>=3&&renderer.getPixelRatio()>1.25){zaeh=0;PRMAX=renderer.getPixelRatio()-.25;renderer.setPixelRatio(Math.max(1.25,renderer.getPixelRatio()-.25));groesse();}
+    else if(zaeh>=(BSU?1:3)&&renderer.getPixelRatio()>(BSU?1:1.25)){zaeh=0;PRMAX=renderer.getPixelRatio()-.25;renderer.setPixelRatio(Math.max(BSU?1:1.25,renderer.getPixelRatio()-.25));groesse();}   // Stadtbesuch: schon unter 40 B/s, bis Pixeldichte 1 (29.12.)
     zfl=f>=48&&!REG&&(phase==='schlacht'||phase==='aufstellung')&&grafikName!=='niedrig'?zfl+1:0;if(zfl>=2){const p0=renderer.getPixelRatio(),p1=Math.min(PRMAX,window.devicePixelRatio||1,p0+.25);zfl=0;if(p1>p0+.01){renderer.setPixelRatio(p1);groesse();}}}   // wird es eng, sinkt nur die Pixeldichte, nicht die Ausstattung
 }
 

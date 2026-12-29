@@ -255,7 +255,7 @@ function sturmBefehl(i,q){   // Einheit gegen Abschnitt q: Geschütze beschieße
   if(u.fern&&u.mun>0&&q.k&&!q.leiter){   // 27.12.: Schützen beschießen die Mauer, sie holen keine Leitern. Steht dort niemand, gehen sie in Schussweite und warten
     let T=null,td=1e9;for(const v of U){if(v.side===u.side||gone(v)||v.state==='flieht'||v.sn<=0||!v.wehr)continue;const d=Math.hypot(v.cx-q.x,v.cz-qz(q,0));if(d<td){td=d;T=v;}}
     if(T&&td<34){angriff(i,T.i);return true;}
-    const d=-Math.max(12,Math.min(34,u.def.fern.reich*.45));befehl(i,qx(q,d),qz(q,d),false);u.zielF=u.festF=Math.atan2(q.x-qx(q,d),qz(q,0)-qz(q,d));return true;}
+    const d=-Math.max(12,Math.min(34,u.def.fern.reich*.45)),[px,pz]=schussPlatz(u,q,d);befehl(i,px,pz,false);u.zielF=u.festF=Math.atan2(q.x-px,qz(q,0)-pz);return true;}
   if(q.k&&(u.def.reit||u.ele)){if(u.side===0&&!KIS[0])hinweis('Reiter kommen nicht über Leitern. Sie brauchen das Tor oder eine Bresche.');return false;}
   if(q.k&&!WA.lad){if(u.side===0&&!KIS[0])hinweis('Keine Sturmleitern: Belagere die Stadt eine Runde oder ramme das Tor.');return false;}
   if(BU&&q.leiter){befehl(i,qx(q,q.hb+q.lauf+4),qz(q,q.hb+q.lauf+4),true);return true;}
