@@ -1,0 +1,12 @@
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.evaluate: ReferenceError: camera is not defined
+    at eval (eval at evaluate (:290:30), <anonymous>:1:54)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /home/runner/work/Imperium/Imperium/dev/tests/film_mess.js:52:38
+
+Node.js v22.23.5
+ENDE 1 nach 45 s
