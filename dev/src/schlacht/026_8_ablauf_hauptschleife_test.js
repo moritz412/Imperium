@@ -314,13 +314,13 @@ diffuseColor.rgb*=.80+.40*nz(vec3(vU3.x*2.7,vU3.y*.45,vDh*50.));float mo=smooths
 {float g1=nz(vWp*.33),g2=nz(vWp*vec3(1.1,.45,1.1)+7.);diffuseColor.rgb*=.70+.40*g1+.22*g2;${Z?`float fu=smoothstep(-.1,.75+.5*g2,vWp.y-uBoden);if(vU3.z<2.5)diffuseColor.rgb*=mix(vec3(.62,.56,.48),vec3(1.),fu);`:`if(vU3.z<2.5&&vU3.z>-.5)diffuseColor.rgb*=mix(vec3(.62,.56,.48),vec3(1.),smoothstep(-.1,.75+.5*g2,vWp.y));`}
 ${Z&&Z.schnee?'float up=smoothstep(.30,.62,abs(vWn.y)*step(1.5,vWp.y-uBoden)+(g2-.5)*.35);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.80,.85,.93),up*.92);':Z&&Z.nass?'diffuseColor.rgb*=.72;':''}}
 if(u3.z>6.5&&u3.z<7.5&&fa.b<.2)gFen=1.;else if(u3.z>7.5&&u3.z<8.5&&fa.a<.55)gFen=1.;`)
-      .replace('#include <roughnessmap_fragment>','float roughnessFactor='+(Z&&Z.nass?'mix(fa.a*.72,.30,smoothstep(.3,.9,abs(vWn.y)))':'fa.a')+';')
+      .replace('#include <roughnessmap_fragment>','float roughnessFactor='+(Z&&Z.nass?'mix(fa.a*.88,.68,smoothstep(.3,.9,abs(vWn.y)))':'fa.a')+';')
       .replace('#include <normal_fragment_maps>',`{float nah=1.-smoothstep(35.,90.,length(vViewPosition));if(nah>.01){vec3 mn=texture(tRel,u3).xyz*2.-1.;mn.xy*=nah*mix(1.,.30,quad);vec3 q0=dFdx(vViewPosition),q1=dFdy(vViewPosition);vec2 s0=dFdx(vU3.xy),s1=dFdy(vU3.xy);float sd=sign(s1.t*s0.s-s0.t*s1.s);vec3 T_=-(q0*s1.t-q1*s0.t)*sd,B_=-(-q0*s1.s+q1*s0.s)*sd;float lt=dot(T_,T_),lb=dot(B_,B_);if(lt>1e-20&&lb>1e-20)normal=normalize(T_*inversesqrt(lt)*mn.x+B_*inversesqrt(lb)*mn.y+normal*mn.z);}}`)
       .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
 if(gFen>.5){vec3 vr=normalize(vViewPosition);float fr=pow(1.-clamp(abs(dot(vr,normalize(vNormal))),0.,1.),2.);totalEmissiveRadiance+=vec3(.30,.36,.42)*(.035+.30*fr)${Z&&Z.nacht?'*.05':''};
 ${Z&&Z.nacht?'float fh=hz(floor(vWp/vec3(1.7,2.6,1.7)));totalEmissiveRadiance+=vec3(1.,.42,.10)*step(.62,fh)*(.35+.45*fract(fh*31.));':''}}
-${Z&&Z.nass&&Z.himmel?`{vec3 vr=normalize(vViewPosition);vec3 rw=inverseTransformDirection(reflect(-vr,normal),viewMatrix);float fr=.03+.97*pow(1.-clamp(dot(vr,normal),0.,1.),5.);   // 27.12.: nasse Dächer und Pflaster spiegeln den Himmel (gerechnet, keine Umgebungskarte)
-totalEmissiveRadiance+=uHim*fr*smoothstep(.25,.85,abs(vWn.y))*smoothstep(-.08,.22,rw.y)*(1.-roughnessFactor)*(1.-gFen);}`:''}
+${Z&&Z.nass&&Z.himmel?`{vec3 vr=normalize(vViewPosition);vec3 rw=inverseTransformDirection(reflect(-vr,normal),viewMatrix);float fr=.01+.99*pow(1.-clamp(dot(vr,normal),0.,1.),5.);   // 27.12.: nasse Dächer und Pflaster spiegeln den Himmel (gerechnet, keine Umgebungskarte)
+totalEmissiveRadiance+=uHim*fr*smoothstep(.25,.85,abs(vWn.y))*smoothstep(-.08,.22,rw.y)*.22*(1.-gFen);}`:''}
 ${Z?`{vec3 gl=vec3(0.);for(int i=0;i<12;i++){float a=smoothstep(0.,14.,uTb-uBrf[i].w);if(a<=0.)continue;vec3 v=uBrf[i].xyz-vWp;float d2=dot(v,v);gl+=vec3(1.,.40,.11)*a*(.86+.14*sin(uTb*9.+float(i)*2.))*(.35+.65*abs(dot(normalize(v),vWn)))/(1.+d2*.022);}totalEmissiveRadiance+=diffuseColor.rgb*(gl*${Z.nacht?'1.9':'.75'}+vec3(${Z.nacht?'.0':'.055,.058,.066'}));}`:''}`);
     if(Z)s.fragmentShader='#define uBoden '+(+Z.boden).toFixed(3)+'\n'+s.fragmentShader;};
   m.customProgramCacheKey=()=>'stadt7'+(ANTD?'a':'')+(bl?'b':'')+(I||0)+(Z?[+!!Z.nacht,+!!Z.schnee,+!!Z.nass+(Z.nass&&Z.himmel?2:0),(+Z.boden).toFixed(3)].join(''):'');return m;}
@@ -329,7 +329,7 @@ const BLN=12,BLM={};function blende(m,x){const q=Math.round(x*BLN);if(q>=BLN){m.
 function blendeAus(m,x){const q=Math.round(x*BLN);if(q<=0){m.visible=true;m.material=SM;}else if(q>=BLN)m.visible=false;else{m.visible=true;m.material=BLM[-q]||(BLM[-q]=stadtMat(-(1-q/BLN)));}}
 const zelle=(u,v,nx,ny,s,vz)=>{const y=v*ny,Y=Math.floor(y),o=vz?((Y%2)*.5+(ht(Y,3,s)-.5)*.3):0,x=u*nx+o,X=Math.floor(x);return[x-X,y-Y,((X%nx)+nx)%nx,Y];};
 function voro(u,v,n,s,ny=n){const x=u*n,y=v*ny,X=Math.floor(x),Y=Math.floor(y);let a=9,b=9,id=0;for(let j=-1;j<2;j++)for(let i=-1;i<2;i++){const p=(X+i+n)%n,q=(Y+j+ny)%ny,dx=X+i+.5+(ht(p,q,s)-.5)*.75-x,dy=Y+j+.5+(ht(p,q,s+1)-.5)*.75-y,d=Math.hypot(dx,dy);if(d<a){b=a;a=d;id=p*131+q;}else if(d<b)b=d;}return[a,b-a,ht(id,7,s)];}
-const EIGEN={};let M,SM;function material(){if(SM)return;M={
+const EIGEN={};let M,SM,ANTB=false;function material(){if(SM)return;M={
   putz:bild(1024,(u,v)=>{const f=fb(u,v,5,5,1,5),g=fb(u,v,60,60,9,3),r=fb(u,v,3,3,20,5),riss=Math.abs(fb(u,v,4,4,33,5)-.5)<.0022?1:0,ab=Math.max(0,r-.64)*7,k=Math.min(1,ab);let q=.80+(f-.5)*.26+(g-.5)*.12-riss*.07;const l=[q,q*.985,q*.95],m=[.60+g*.16,.52+g*.14,.42+g*.1];return[...l.map((c,i)=>c+(m[i]-c)*k),f*.6+g*.35-k*.35-riss*.3];},2.4,.95),
   holz:bild(1024,(u,v)=>{const m=fb(u,v,3,60,2,3),f=fb(u,v,14,260,5,2),l=fb(u,v,2,7,8,3),rs=fb(u,v,2,70,12,2),ri=rs<.24?(.24-rs)*3.2:0,q=.62+(m-.5)*.30+(f-.5)*.26+(l-.5)*.26-Math.min(.26,ri);return[q,q*.965,q*.915,m*.5+f*.4-ri*.8];},2.6,.9),
   stein:bild(1024,(u,v)=>{const w=fb(u,v,9,9,2,3)-.5,[a,b,t]=voro(u+w*.02,v+w*.016,7,5,11),n=fb(u,v,34,34,7,4),g=fb(u,v,4,4,31,4),k=Math.min(1,Math.max(0,(b-.05-(n-.5)*.10)/.13)),q=.40+t*.17+(n-.5)*.34+(g-.5)*.16,m=[.47+n*.16,.42+n*.14,.34+n*.12],wa=(t*7%1-.5)*.07;const s=[q*(1.03+wa),q*.96,q*(.84-wa)];return[...s.map((c,i)=>m[i]+(c-m[i])*k),k*(.8-a*.35)+n*.4];},3.2,.94),
@@ -342,7 +342,7 @@ const EIGEN={};let M,SM;function material(){if(SM)return;M={
   M.fassade=bild(512,(u,v)=>{const g=u*4,G=Math.floor(g),x=g-G,n=fb(u,v,24,24,5,3),b=Math.min(x,1-x)<.085||v<.09||v>.92||(v>.36&&v<.42),f=(G===1||G===2)&&x>.17&&x<.83&&v>.45&&v<.86,d=G%3===0&&Math.abs(x-(G?1-v:v))<.07;if(f)return[.10,.10,.09,.2,.4];if(b||d)return[.30+n*.12,.25+n*.10,.19+n*.08,.7,.9];const q=.72+n*.2;return[q,q*.98,q*.94,.4,.95];},1.6,.95);
   M.fachwand=bild(512,(u,v)=>{const g=u*4,G=Math.floor(g),x=g-G,n=fb(u,v,24,24,5,3),b=Math.min(x,1-x)<.085||v<.09||v>.92||(G%2&&v>.36&&v<.42),d=G%3===0&&Math.abs(x-(G?1-v:v))<.07;if(b||d)return[.30+n*.12,.25+n*.10,.19+n*.08,.7,.9];const q=.72+n*.2;return[q,q*.98,q*.94,.4,.95];},1.6,.95);
   M.stroh=bild(512,(u,v)=>{const h=fb(u,v,90,5,2,3),f=fb(u,v,200,12,6,2),l=fb(u,v,3,3,9,4),s=(v*3)%1,q=.42+(h-.5)*.34+(f-.5)*.30+(l-.5)*.24-(s<.1?.08:0);return[q*1.05,q*.93,q*.66,h*.6+f*.6];},2.6,.97);
-  Object.assign(M,EIGEN);   // Zusatzmodule (haus_antike.js) ersetzen Schichten, die ihre Epoche nicht braucht
+  Object.assign(M,EIGEN);ANTB=!!(EIGEN.fassade&&EIGEN.fachwand);   // Zusatzmodule (haus_antike.js) ersetzen Schichten, die ihre Epoche nicht braucht
   ARR=stapel(M);SM=stadtMat();
   M.pf=new THREE.MeshBasicMaterial({color:0x4d5a62,transparent:true,opacity:.42,depthWrite:false});}
 const MASS={quader:2.1,fassade:4.32,fachwand:4.32,stroh:2.2,putz:2.6,holz:1.1,stein:2.1,ziegel:1,pflaster:3.2,erde:3,stoff:1.2,glas:1};

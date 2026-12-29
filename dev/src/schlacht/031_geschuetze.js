@@ -334,7 +334,7 @@ async function beginne(g,grafik){
   const balken=f=>{if(!abbauT)$('balki').style.width=Math.round(f*100)+'%';},ladeBar=f=>balken(f*.7),luft=()=>new Promise(r=>setTimeout(r,30));
   if(LFORM){const t=$('lade').querySelector('.titel');if(t&&!BESUCH)t.textContent=(GEL.name?GEL.name+' – ':'')+LNAME[LFORM]+(FLU?' am Fluss':LP.ks?' an der Küste':'');}
   $('ladez').textContent='Kampagnendaten …';
-  KAMP=await (await fetch(AS+'einheiten_kampagne.json')).json();
+  KAMP=await (await holFest(AS+'einheiten_kampagne.json')).json();
   GEFECHT=g;ROSTER=gefechtAufloesen(GEFECHT);SEITE=GEFECHT.seiten;
   $('kS0').textContent=SEITE[0];$('kS1').textContent=SEITE[1];
   await paketeFuer(ROSTER,ladeBar);
@@ -342,7 +342,7 @@ async function beginne(g,grafik){
   if(abbauT)return false;
   $('ladez').textContent='Gelände …';balken(.8);await luft();if(abbauT)return false;
   umweltBauen(g);balken(.9);$('ladez').textContent='Aufstellung …';await luft();if(abbauT)return false;
-  if(BESUCH&&!(new URLSearchParams(location.search).get('ohne')==='1')){await STADTLEUTE.laden();if(abbauT)return false;}
+  if(BESUCH&&(OPT.extern||BESUCH.leute)){await STADTLEUTE.laden();if(abbauT)return false;}
   if(HANTIK)HANTIK(BESUCH?BESUCH.roster():ROSTER);einheitenAnlegen();marker();uiBauen();
   {let gr=grafik;
    if(!STUFEN[gr])gr=HANDY?'mittel':'hoch';
@@ -350,6 +350,7 @@ async function beginne(g,grafik){
   sturmBlick();
   phase='aufstellung';TON.bereit();balken(.96);
   uiAktualisieren();
+  if(OPT.extern&&BESUCH&&!BESUCH.start())return false;
   if(OPT.extern){const b0=bildN,t0=performance.now();while(!abbauT&&bildN<b0+3&&performance.now()-t0<20000)await new Promise(r=>setTimeout(r,60));if(abbauT)return false;}   // Schirm bleibt, bis das Feld wirklich gezeichnet ist
   balken(1);$('lade').style.display='none';
   return true;
@@ -406,6 +407,7 @@ return{
   beginne,abbau,schleife,ergebnisDaten,get bdiffName(){return BD?BD.n:null;},get kiIntervall(){return KI_IV;},get abgebaut(){return abbauT;},
   get phase(){return phase;},get pausiert(){return pausiert;},get tempoWert(){return tempoV;},get zeit(){return spielzeit;},
   get units(){return U;},get gefallen(){return gefallen.slice();},get ergebnis(){return ergebnis;},get fps(){return fpsLog;},
+  get besuch(){return BESUCH&&BESUCH.an?BESUCH.api:null;},
   get orte(){return ORTE?ORTE.stand:null;},get burg(){return BU?BU.stand:null;},_bu:BU,get zitadelle(){return ZIT?Object.assign({},ZIT.S(),{gar:[...ZIT.S().gar],T:ZIT.T_HOF,X:ZIT.form.X,Z:ZIT.form.Z,E:ZIT.form.E,k:ZIT.form.k,fx:ZIT.form.fx,fz:ZIT.form.fz}):null;},zitadelleWahl(w){return ZIT?ZIT.wahl(w):false;},zitadelleFall(){return ZIT?ZIT.stadtFaellt():false;},burgWahl(w){return BU?BU.wahl(w):false;},
   get punkt(){return PK?{x:PK.x,z:PK.z,r:PK.r,seite:PK.seite,zeit:PK.zeit,uhr:PK.uhr,a:PK.a,d:PK.d,fertig:PK.fertig,ring:!!PK.ring}:null;},
   get _vorst(){return VORST;},_rg:(x,z)=>{RI.at(x,z);return[_wgs,_wgd,_wgr,_wgt];},_gas:(a,b,c,d)=>RI.gasse(a,b,c,d)?[_fx,_fz]:null,
