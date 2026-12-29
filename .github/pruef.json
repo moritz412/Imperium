@@ -1,0 +1,1 @@
+[{"n": "k", "c": "NUR=karthago node -r ./cloud.js balance_mess.js vorlage 1-1"}, {"n": "n", "c": "NUR=napoleon node -r ./cloud.js balance_mess.js vorlage 1-1"}, {"n": "c", "c": "NUR=kreuzzug node -r ./cloud.js balance_mess.js vorlage 1-1"}]
