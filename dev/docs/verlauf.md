@@ -901,3 +901,9 @@ Tests: kz_t 6/6, smoke, welt_t 7/7, wesen_t 21/21, leiste_t 13/13, tisch_t 12/12
 - Tests Endstand: smoke 4/4, figurheil 5/5, integ 24/24, sturm 7/7, ui2 20/20, kinomoment 20/20. Stand davor (ohne Knoten/Jingasa): besuch 35/35, stadtbesuch 34/34, burg_t ohne Fehler, blickfeld Sturm 7/7, Burg 7/7, Feld (hoch) 5/7: in 2 Bildern 1 bzw. 11 abweichende Pixel.
 - umstellt_t schwankt auch auf v489 (einzelne Werte bis 70 s bei Grenze 60 s), nicht durch diese Version verursacht.
 - Offen: Handgelenksprung in `ueberkopf2`; gleiche Saat läuft wegen der Pferderegungen anders ab als in v489. Echtes iPad nicht getestet.
+
+## v491 (29.12.): Nachbesserung Köpfe und Licht
+- Haar hatte im Kampf Zebrastreifen: Rippen in der Haarform (`teile.haarschopf`) und Relief (`gesicht3d.haarmal`) waren zu tief. Beides flacher, alle Figuren neu gebacken.
+- Streifenflecken am Boden im Getümmel (seit v489): Das Zwischenbild in `025z_bildlicht.js` bekam ohne Verschattung nur 16 Bit Tiefe (Three.js r128). Jetzt überall Tiefe+Stempel (24/8), auch als Tiefentextur. Ein kleiner Rest an Büschen ist noch zu sehen; Verdacht: Schattenkarte, wo ein Werfer etwa so hoch über dem Boden liegt wie der Schattenversatz. Offen.
+- Umgebungsverschattung: Drehmuster 4×4, das sich im Weichzeichner genau aufhebt.
+- Tests: smoke 4/4, figurheil 5/5, integ 24/24, stadtbesuch 34/34, sturm 7/7, ui2 20/20, kinomoment 20/20 (in einem früheren Lauf desselben Tages einmal 19/20: „Moment für den Tipp da“, zeitabhängig; ein weiterer Lauf blieb auf dem Prüfrechner hängen). besuch_t auf diesem Stand nicht gelaufen. Echtes iPad nicht getestet.
