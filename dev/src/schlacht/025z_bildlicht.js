@@ -3,7 +3,7 @@
    Danach: Raumverschattung aus der Tiefe (halbe Auflösung), Leuchten aus echten Helligkeiten, EINE Tonwertkurve mit weicher Schulter (Farbton bleibt), Farbstimmung der Lage.
    Ohne Gleitkommaziele, bei ?hdr=0 oder ?licht=v486: der bisherige Weg (26.12.: Leuchten und Strahlen über dem fertigen Bild). Wird es eng, fällt stufenweise: Raumverschattung, Strahlen, alles. ---- */
 const BILD_LOOKS={   // sat Sättigung dazu · k Kontrast (Anteil der Lage, fest dazu) · sh/hi Tönung Schatten/Lichter (Faktor) · bel Helligkeit · sp Schwarzpunkt · vg Randabdunklung
-  1:{n:'natürlich-kontrastreich',sat:.05,ka:.6,kb:.14,sh:[.97,.99,1.035],hi:[1.015,1,.975],bel:1,sp:.006,vg:.07},
+  1:{n:'natürlich-kontrastreich',sat:.05,ka:.6,kb:.24,sh:[.97,.99,1.035],hi:[1.015,1,.975],bel:1,sp:.006,vg:.07},
   2:{n:'warm-dramatisch',sat:.07,ka:1,kb:.20,sh:[.91,.95,1.09],hi:[1.09,1.0,.87],bel:.97,sp:.012,vg:.25},
   3:{n:'kühl-filmisch',sat:-.14,ka:.6,kb:.20,sh:[.89,.99,1.11],hi:[.975,1.0,1.03],bel:1,sp:.014,vg:.2}};
 const NACHB=(()=>{let an=false,tot=false,fest=false,W=0,H_=0,A=null,B=null,C=null,D=null,E1=null,E2=null,hdr=false,sp=0,ms=0,geprueft=false,stufeN='';
