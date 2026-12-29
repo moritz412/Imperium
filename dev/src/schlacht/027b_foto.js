@@ -48,7 +48,8 @@ function anwenden(bau){const K=HAUS.kit;spaeter(bau);if(K.fertig&&!an)return;/* 
 /* Licht und Straßenpflaster entstehen schon beim Aufbau des Feldes, die Bilder sind erst danach da: beim Häuserbau nachsetzen */
 let nach=false;
 function spaeter(bau){if(nach||!IMG||!renderer.capabilities.isWebGL2)return;nach=true;
-  if(!NACHT&&PROBE&&HIM){licht(TAGZ);if(DECK<.5&&!ab('kuppel'))himmelBild(TAGZ);}
+  /* nur bei klarem Himmel: bei Regen, Nebel und Schneefall bleibt das zum Wetter gerechnete graue Licht, ohne Foto-Himmel und Gegenlicht */
+  if(!NACHT&&DECK<.5&&PROBE&&HIM){licht(TAGZ);if(!ab('kuppel'))himmelBild(TAGZ);}
   /* Pflaster: die vorhandenen Polygonplatten bleiben (schärfer und echter als ein Foto davon); Abnutzung, Bordstein und Rand kommen aus STRASSE */}
 /* Umgebungslicht aus einem Himmel von Poly Haven (früh, Mittag, spät; Sonnenscheibe gekappt) als Kugelflächenfunktionen in die
    vorhandene Lichtsonde gerechnet: kostet je Bildpunkt nichts (eine Umgebungskarte kostete vier Texturabfragen in jedem Material).

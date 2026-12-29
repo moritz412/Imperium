@@ -1,4 +1,4 @@
-// node -r ./cloud.js tex_bild.js <besuch|sturm|trailer> [hoch|niedrig] – Vergleichsbilder (feste Kameras) samt Zeichenaufrufen, Dreiecken, Texturspeicher. Bilder nach /tmp/bild_*.png
+// node -r ./cloud.js tex_bild.js <besuch|sturm|trailer|wetter> [hoch|niedrig] – Vergleichsbilder (feste Kameras) samt Zeichenaufrufen, Dreiecken, Texturspeicher. Bilder nach /tmp/bild_*.png
 const {chromium}=require('playwright');const PORT=process.env.PORT||8772,WAS=process.argv[2]||'besuch',G=process.argv[3]||'hoch',F=process.argv[4]==='alt'?'&foto=0':'';
 /* zählt, was an Texturen wirklich zur Grafikkarte geht (Ebene 0; mit Mipmaps mal 4/3); Zeichenpuffer und Puffer für Netze zählen nicht mit */
 const HAKEN=`(()=>{const P=WebGL2RenderingContext.prototype,T=new Map(),B=new Map();let n=0;const akt=t=>B.get(t>=34069&&t<=34074?34067:t);
@@ -22,6 +22,11 @@ if(WAS==='trailer'){await p.goto(`http://localhost:${PORT}/dev/proto/schlacht_sp
   const K=st.stra.flatMap(a=>[{a,yaw:Math.PI-a,q:14},{a,yaw:-a,q:52}]).sort((u,v)=>ab(u.yaw)-ab(v.yaw)).slice(0,3);
   for(const[i,k]of K.entries())for(const[j,dq]of[[0,0],[1,14]]){const q=st.PR+k.q+(k.q<30?dq:-dq);
     await p.evaluate(([x,z,yaw])=>{STADTBESUCH.stelle(x,z,yaw);STADTBESUCH.setze({yaw,pitch:.13});},[st.cx+Math.sin(k.a)*q,st.cz-Math.cos(k.a)*q,k.yaw]);await bild(G+'_trailer'+i+j);}}
+else if(WAS==='wetter'){for(const we of['regen','schnee','klar']){await p.goto(`http://localhost:${PORT}/dev/proto/schlacht_spiel.html?besuch=rom&stand=gross&wetter=${we}&g=${G}${F}`);
+  await p.waitForFunction(()=>window.STADTBESUCH&&document.getElementById('lade').style.display==='none',null,{polling:1000});
+  const st=await p.evaluate(()=>STADTBESUCH.stand);await bild(we+'_start');
+  await p.evaluate(()=>STADTBESUCH.zuBau('geist',11,2));await bild(we+'_tempel');
+  await p.evaluate(([x,z])=>STADTBESUCH.stelle(x,z,Math.PI),[st.cx+3,st.cz+st.PR*.7]);await bild(we+'_forum');}}
 else if(WAS==='besuch'){await p.goto(`http://localhost:${PORT}/dev/proto/schlacht_spiel.html?besuch=rom&stand=gross&g=${G}${F}`);
   await p.waitForFunction(()=>window.STADTBESUCH&&document.getElementById('lade').style.display==='none',null,{polling:1000});console.log('geladen s',(Date.now()-t0)/1000);
   const st=await p.evaluate(()=>STADTBESUCH.stand);
