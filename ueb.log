@@ -1,0 +1,17 @@
+MESS hinten 1 {"seite2":78,"dauer":51,"weg":true,"ziel":"40→33","verl":2,"gedraenge":0.4,"imKampf":1.7,"flanke":61,"mor":"95 77 48"}
+MESS hinten 2 {"seite2":79,"dauer":55.5,"weg":true,"ziel":"40→32","verl":7,"gedraenge":0.8,"imKampf":1.7,"flanke":65,"mor":"95 77 50"}
+MESS fuenf 1 {"seite2":0,"dauer":52.5,"weg":true,"ziel":"40→0","verl":3,"gedraenge":2,"imKampf":3.7,"flanke":52,"mor":"95 67 5"}
+MESS hinten 3 {"seite2":79,"dauer":47,"weg":true,"ziel":"40→33","verl":7,"gedraenge":0.7,"imKampf":1.6,"flanke":59,"mor":"95 80 39"}
+MESS acht 1 {"seite2":null,"dauer":49,"weg":true,"ziel":"40→0","verl":5,"gedraenge":0.9,"imKampf":3.1,"flanke":42,"mor":"95 66 0"}
+MESS fuenf 2 {"seite2":0,"dauer":51.5,"weg":true,"ziel":"40→0","verl":3,"gedraenge":0.5,"imKampf":3.1,"flanke":52,"mor":"95 64 0"}
+MESS acht 2 {"seite2":null,"dauer":51,"weg":true,"ziel":"40→0","verl":4,"gedraenge":0.8,"imKampf":2.6,"flanke":45,"mor":"95 69 0"}
+MESS acht 3 {"seite2":null,"dauer":52,"weg":true,"ziel":"40→0","verl":1,"gedraenge":1.6,"imKampf":3,"flanke":47,"mor":"95 72 0"}
+MESS fuenf 3 {"seite2":0,"dauer":49.5,"weg":true,"ziel":"40→0","verl":1,"gedraenge":1.7,"imKampf":3.6,"flanke":48,"mor":"95 62 0"}
+MITTEL fuenf 51.5 s
+MITTEL acht 51 s
+MITTEL hinten 51 s
+PASS fünf gegen einen: höchstens 55 s 51.5
+PASS der Zweite geht um den Ersten herum (Grad zur Front) 78 79 79
+PASS acht gegen einen: höchstens 55 s 51
+ALLES PASS
+ENDE 0 nach 61 s
