@@ -6,83 +6,7 @@ import sys, os, json, base64, shutil, tempfile, time, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 O, AUS = sys.argv[1:3]; W = sys.argv[3:] or ['alle', 'bew']
 A = lambda *c: np.array(c, 'f8')
-
-# ---------- Bewegungen ----------
-def bewegungen():
-    d = json.load(open(os.path.join(AUS, 'b2_schwert.json'))); B = [b['n'] for b in d['bones']]; J = np.array(d['j']); nb = len(B); I = B.index
-    Q = np.frombuffer(base64.b64decode(d['q']), np.int16).reshape(-1, nb, 4).astype('f8') / 32767; H = np.frombuffer(base64.b64decode(d['hip']), np.float32).reshape(-1, 3)
-    C = {c['n']: c for c in d['clips']}
-    def mat(q):
-        x, y, z, w = q / np.linalg.norm(q)
-        return np.array([[1-2*(y*y+z*z), 2*(x*y-z*w), 2*(x*z+y*w)], [2*(x*y+z*w), 1-2*(x*x+z*z), 2*(y*z-x*w)], [2*(x*z-y*w), 2*(y*z+x*w), 1-2*(x*x+y*y)]])
-    def quat(R):
-        t = np.trace(R)
-        if t > 0: s = np.sqrt(t + 1) * 2; return A((R[2,1]-R[1,2])/s, (R[0,2]-R[2,0])/s, (R[1,0]-R[0,1])/s, s/4)
-        i = int(np.argmax(np.diag(R))); j, k = (i+1) % 3, (i+2) % 3; s = np.sqrt(1 + R[i,i] - R[j,j] - R[k,k]) * 2; q = np.zeros(4); q[i] = s/4; q[j] = (R[j,i]+R[i,j])/s; q[k] = (R[k,i]+R[i,k])/s; q[3] = (R[k,j]-R[j,k])/s; return q
-    def bogen(a, b):
-        a = a/np.linalg.norm(a); b = b/np.linalg.norm(b); v = np.cross(a, b); c = a @ b; K = np.array([[0,-v[2],v[1]],[v[2],0,-v[0]],[-v[1],v[0],0]]); return np.eye(3) + K + K @ K / (1 + c + 1e-9)
-    rx = lambda a: np.array([[1,0,0],[0,np.cos(a),-np.sin(a)],[0,np.sin(a),np.cos(a)]])   # + = nach vorn geneigt (vorn = -y)
-    rz = lambda a: np.array([[np.cos(a),-np.sin(a),0],[np.sin(a),np.cos(a),0],[0,0,1]])
-    ARM = {s: [I(s + n) for n in ('Arm', 'ForeArm', 'Hand')] for s in ('Left', 'Right')}
-    FINGER = {s: [I(n) for n in (s + 'FingerBase', s + 'HandFinger1', s[0] + 'Thumb')] for s in ('Left', 'Right')}
-    def bein_phase(f): k = J[I('LeftLeg')] - J[I('LeftUpLeg')]; r = mat(Q[f, I('LeftUpLeg')]) @ k; return float(np.clip(-r[1] / np.linalg.norm(k) / .42, -1, 1))   # +1: linkes Bein vorn
-    rows = []; hips = []; clips = []
-    def clip(name, quelle, n, pose, speed=None, neig=.04, beine=True):
-        q0 = C[quelle]; row = len(rows)
-        for f in range(n):
-            fq = q0['row'] + (f % q0['len']); t = f / n; q = Q[fq].copy(); ph = bein_phase(fq) if speed else 0.
-            P = pose(t, ph); lean = P.get('neig', neig); dreh = P.get('dreh', 0.)
-            T = rz(dreh) @ rx(lean); TK = rz(dreh + P.get('kopfz', 0.)) @ rx(P.get('kopfx', lean * .3))
-            for n_, k in (('LowerBack', .35), ('Spine', .65), ('Spine1', 1.)): q[I(n_)] = quat(rz(dreh * k) @ rx(lean * k))
-            for n_ in ('LeftShoulder', 'RightShoulder'): q[I(n_)] = quat(T)
-            q[I('Neck')] = quat(T); q[I('Neck1')] = quat(TK); q[I('Head')] = quat(TK)
-            for s, sg in (('Left', 1), ('Right', -1)):
-                o, u = P[s]; a, fa, h = ARM[s]; o = A(o[0] * sg, o[1], o[2]); u = A(u[0] * sg, u[1], u[2])
-                q[a] = quat(T @ bogen(J[fa] - J[a], o)); Ru = T @ bogen(J[h] - J[fa], u); q[fa] = quat(Ru); q[h] = quat(Ru)
-                for k in FINGER[s]: q[k] = quat(Ru)
-            rows.append(q); hips.append(H[fq] if beine else H[q0['row']])
-        c = dict(n=name, row=row, len=n, loop=True, g=1)
-        if speed: c['speed'] = speed
-        clips.append(c)
-    S, P2 = np.sin, 2 * np.pi
-    # Arm: (Oberarm-Richtung, Unterarm-Richtung) als (außen, vorn = -y, hoch = z)
-    def haeng(schw=0., beug=.16, aus=.11):
-        vor = beug + .55 * max(0., schw)
-        return ((aus, -S(schw), -np.cos(schw)), (aus * .25, -S(schw + vor), -np.cos(schw + vor)))
-    g = C['gehen']['len']; gb = C['gehen_b']['len']; st = C['stehen']['len']; atm = lambda t: .010 * S(t * P2)
-    TOGA = ((.13, -.06, -.99), (-.42, -.90, -.06))          # linker Unterarm traegt den Bausch
-    PALLA = ((.10, .02, -.99), (-.62, -.72, .16))           # linke Hand haelt die Palla vor dem Leib
-    AMPH = ((.52, -.52, -.24), (-.30, .02, .95))           # rechte Hand am Bauch der Amphore
-    KORB = ((.17, -.02, -.98), (-.14, -.98, -.08))          # beide Haende seitlich am Korb
-    bloecke = []
-    for V in range(5):                                       # 0 Mann, 1 Alter (Toga), 2 Frau, 3 Amphore, 4 Korb
-        start = len(rows)
-        sw = (1., .45, .55, .8, 0.)[V]; aus = (.12, .10, .085, .17, .12)[V]; lean = (.035, .15, .03, .015, -.035)[V]
-        def arme(L_, R_):
-            if V == 1: L_ = TOGA
-            if V == 2: L_ = PALLA
-            if V == 3: R_ = AMPH
-            if V == 4: L_ = R_ = KORB
-            return dict(Left=L_, Right=R_)
-        def pose(L_, R_, **k): d = arme(L_, R_); d.update(k); d['neig'] = d.get('neig', 0.) + lean; d['kopfx'] = d.get('kopfx', 0.) + (.02, -.04, .03, -.02, .06)[V]; return d
-        H_ = lambda schw=0., beug=.16: haeng(schw, beug, aus)
-        rc = lambda n_, quelle, n, fn, speed=None, beine=True: clip(n_, quelle, n, fn, speed, beine=beine)
-        rc('gehen', 'gehen', g, lambda t, ph: pose(H_(-.36 * sw * ph, .14), H_(.36 * sw * ph, .14), dreh=.045 * ph * (1 if V < 3 else .4), neig=.02), 1.12)
-        rc('gehen_b', 'gehen_b', gb, lambda t, ph: pose(H_(-.16 * sw * ph, .22), H_(.16 * sw * ph, .22), dreh=.03 * ph * (1 if V < 3 else .4), neig=.055, kopfx=.09), 1.12)
-        rc('tragen_schulter', 'gehen', g, lambda t, ph: pose(H_(-.22 * sw * ph, .2), H_(.22 * sw * ph, .2), neig=.04, dreh=.025 * ph), 1.12)
-        rc('tragen_korb', 'gehen', g, lambda t, ph: pose(H_(-.22 * sw * ph, .2), H_(.22 * sw * ph, .2), neig=.02), 1.12)
-        rc('stehen', 'stehen', st, lambda t, ph: pose(H_(.01 + atm(t), .12), H_(-.02 - atm(t), .2), neig=atm(t), kopfz=.22 * S(t * P2)))
-        rc('stehen_b', 'stehen_b', C['stehen_b']['len'], lambda t, ph: pose(((.12, .04, -.99), (-.50, -.62, -.60)), H_(0, .16), kopfz=-.30 * S(t * P2), dreh=.05 * S(t * P2)))
-        rc('reden', 'stehen', st * 2, lambda t, ph: pose(H_(0, .14), ((.20, -.24, -.95), (-.12 + .20 * S(t * P2 * 3), -.90, .22 + .26 * S(t * P2 * 4))), neig=.02 + .015 * S(t * P2 * 2), kopfz=.14 * S(t * P2 * 2), kopfx=.05 * S(t * P2 * 5)), beine=False)
-        rc('reden_b', 'stehen', st * 2, lambda t, ph: pose(((.22, -.20, -.95), (.18, -.86, -.04 + .20 * S(t * P2 * 3 + 2))), ((.22, -.20, -.95), (.18, -.86, -.04 + .20 * S(t * P2 * 3))), kopfz=.10 * S(t * P2)), beine=False)
-        rc('bieten', 'stehen', st * 2, lambda t, ph: pose(((.14, -.20, -.97), (-.36, -.90, -.10)), ((.18, -.62, -.76), (-.05, -.98, .10 * S(t * P2 * 2) + .06)), neig=.09 + .04 * S(t * P2 * 2), kopfx=.08), beine=False)
-        rc('arbeiten', 'stehen', 54, lambda t, ph: (lambda s: pose(((.20, -.60, -.77), (-.25, -.95, -.20)), ((.30, -.55 - .2 * s, -.62 + .9 * s), (-.10, -.85 + .5 * s, -.45 + 1.3 * s)), neig=.40 - .08 * s, kopfx=.45, dreh=-.05 * s))(max(0, S(t * P2 * 2)) ** 1.5), beine=False)
-        bloecke.append(len(rows) - start)
-    assert len(set(bloecke)) == 1
-    clips = [c for c in clips if c['row'] < bloecke[0]]
-    Qn = np.stack(rows); out = dict(v=d['v'], art='zivil', fps=d['fps'], h=len(rows), block=bloecke[0], bones=d['bones'], j=d['j'], clips=clips,
-        q=base64.b64encode((np.clip(Qn, -1, 1) * 32767).astype('<i2').tobytes()).decode(), hip=base64.b64encode(np.array(hips, '<f4').tobytes()).decode())
-    json.dump(out, open(os.path.join(AUS, 'b2_zivil.json'), 'w'), separators=(',', ':')); print('b2_zivil', len(rows), 'Bilder', os.path.getsize(os.path.join(AUS, 'b2_zivil.json')) // 1024, 'KB')
+import zivil_bew, lasten
 
 # ---------- Frauenkörper auf das Skelett der Bewegungen bringen ----------
 def frauen_ordner():
@@ -170,24 +94,12 @@ def bauen(namen):
         f.teil('schleier', netz(40, 24), netz(14, 9), tuch(farbe, False, None, s), gew=gew, dichte=.62); klasse(f)
 
     def guert(f, farbe=(.22, .13, .08), b=.032, z=1.03): T.guertel(f, z=z, schnalle=None, breit=b, farbe=farbe)
-    ton_ = lambda p, n: L.leder(p, (.56, .30, .18), 5); bast = lambda p, n: L.leder(p, (.47, .34, .17), 9)
-    def amphore(f):
-        o = A(-.232, -.015, 1.575); a = N.norm(A(-.17, -.36, .92))
-        pr = [(.001, -.215), (.022, -.205), (.040, -.165), (.092, -.075), (.122, .025), (.118, .10), (.085, .165), (.046, .205), (.038, .285), (.055, .305), (.040, .318), (.001, .31)]
-        f.teil('amphore', N.dreher(pr, 22, o, a), N.dreher([pr[0], pr[2], pr[4], pr[6], pr[8], pr[9], pr[11]], 9, o, a), ton_, gew=f.starr('Spine1'), dichte=.6, gruppe='traglast'); klasse(f, 0.)
-        for sg in (-1, 1):
-            quer = N.norm(np.cross(a, A(0, 1, 0))) * sg; bahn = np.array([o + a * .27 + quer * .037, o + a * .275 + quer * .082, o + a * .22 + quer * .093, o + a * .14 + quer * .088])
-            f.teil('henkel%d' % (sg + 1), N.schlauch(bahn, .011, 6), N.schlauch(bahn[::3], .011, 4), ton_, gew=f.starr('Spine1'), dichte=.5, gruppe='traglast'); klasse(f, 0.)
-    def korb(f):
-        o = A(0, -.335, .95); pr = [(.001, .0), (.115, .004), (.150, .055), (.172, .12), (.186, .135), (.170, .142), (.001, .12)]
-        def flecht(p, n):
-            m = L.leder(p, (.47, .34, .17), 9); w = np.arctan2(p[:, 0], p[:, 1] + .335); q = np.sin(w * 30 + np.floor(p[:, 2] / .016) * np.pi) * np.sin(p[:, 2] / .016 * np.pi); m['c'] *= (1 + .28 * q)[:, None]; m['h'] += .002 * q; return m
-        f.teil('korb', N.dreher(pr, 28, o), N.dreher([pr[0], pr[1], pr[3], pr[4], pr[6]], 9, o), flecht, gew=f.starr('Spine1'), dichte=.55, gruppe='traglast'); klasse(f, 0.)
-        rg = np.random.default_rng(5)
-        for i in range(9):
-            w = i * 2.4; r = .035 + .012 * i; q = o + A(np.cos(w) * r, np.sin(w) * r, .135 + rg.uniform(0, .02)); R = .036
-            pk = [(.001, -R), (R * .8, -R * .55), (R, .0), (R * .75, R * .65), (.001, R * .9)]; fa = [(.48, .10, .06), (.60, .44, .09), (.34, .36, .11), (.52, .22, .08)][i % 4]
-            f.teil('frucht%d' % i, N.dreher(pk, 10, q), N.dreher(pk[::2], 6, q), (lambda c: lambda p, n: L.leder(p, c, 3))(fa), gew=f.starr('Spine1'), dichte=.35, gruppe='traglast'); klasse(f, 0.)
+    LAST = lasten.teile(N, L)
+    def last(f, was):
+        """Traglast aus lasten.py; Amphore und Korb haengen am Rumpf, die uebrigen am Zusatzknochen Last (nur in ihrer Tragebewegung sichtbar)"""
+        g = f.starr('Spine1' if was in ('amphore', 'korb') else 'Last')
+        for name, hoch, tief, mal, d in LAST[was]:
+            f.teil(name, hoch, tief, mal, gew=g, dichte=d, gruppe='traglast'); klasse(f, 0.)
 
     def glieder(f, ton, saum, arm=.20):
         k = KP.stil(ton=ton); f.ton = 'oliv'
@@ -198,15 +110,15 @@ def bauen(namen):
 
     LEINEN = (.74, .68, .55); WOLLE = (.71, .66, .55); BRAUNW = (.40, .29, .19); OCKER = (.60, .45, .24); ROST = (.48, .25, .17); OLIV = (.40, .40, .26); GRAUW = (.46, .43, .38); SCHIEFER = (.33, .37, .41)
     KOEPFE = {
-     'Z_mann': [('jung', dict(ton='oliv', haar='dunkel', frisur='kurz', stoppel=.10, alter=.22)), ('kraeftig', dict(ton='oliv', haar='schwarz', frisur='locken', bart='kurz', alter=.32))],
+     'Z_mann': [('jung', dict(ton='oliv', haar='dunkel', frisur='kurz', stoppel=.08, alter=.22)), ('kraeftig', dict(ton='oliv', haar='schwarz', frisur='locken', stoppel=.30, alter=.32))],
      'Z_alt': [('greis', dict(ton='sonne', haar='weiss', frisur='glatze', alter=1., braue=.8)), ('alt', dict(ton='sonne', haar='grau', frisur='cato', stoppel=.20, alter=.82))],
-     'Z_arbeiter': [('breit', dict(ton='sonne', haar='braun', frisur='cato', stoppel=.55, alter=.55, braue=1.2)), ('kantig', dict(ton='sonne', haar='schwarz', frisur='locken', bart='voll', alter=.45))],
+     'Z_arbeiter': [('breit', dict(ton='sonne', haar='braun', frisur='cato', stoppel=.55, alter=.55, braue=1.2)), ('kantig', dict(ton='sonne', haar='schwarz', frisur='locken', bart='kurz', alter=.45))],
      'Z_traeger': [('schmal', dict(ton='braun', haar='schwarz', frisur='kurz', stoppel=.15, alter=.12, bogen=1.3)), ('wuchtig', dict(ton='braun', haar='dunkel', frisur='cato', stoppel=.65, alter=.62, braue=1.25, bogen=.5))],
      'Z_haendler': [('rund', dict(ton='oliv', haar='rotbraun', frisur='glatze', stoppel=.30, alter=.58, bogen=1.2)), ('hager', dict(ton='oliv', haar='grau', frisur='kurz', stoppel=.22, alter=.70, bogen=.6))],
      'Z_frau': [('f_jung', dict(ton='hell', haar='dunkel', frisur='knoten', frau=True, alter=.05)), ('f_rund', dict(ton='hell', haar='rotbraun', frisur='welle', frau=True, alter=.20, lippe=1.2))],
      'Z_matrone': [('f_alt', dict(ton='oliv', haar='grau', frisur='haube', frau=True, alter=.85, braue=.8)), ('f_reif', dict(ton='oliv', haar='braun', frisur='haube', frau=True, alter=.45))],
     }
-    def Z_mann(f): tunika(f, .55, .44, LEINEN, True); glieder(f, 'oliv', .55); guert(f)
+    def Z_mann(f): tunika(f, .55, .44, LEINEN, True); glieder(f, 'oliv', .55); guert(f); last(f, 'joch')
     def Z_alt(f):
         f.rockmax = .68; tunika(f, .20, .55, WOLLE, False, falten=.9); glieder(f, 'sonne', .20); guert(f, (.34, .12, .09))
         t = (.68, .63, .52)
@@ -216,10 +128,11 @@ def bauen(namen):
     def Z_arbeiter(f):
         tunika(f, .66, .10, BRAUNW, False, falten=1.1); glieder(f, 'sonne', .66, .185); guert(f, (.26, .17, .09), .065)
         tuchbahn(f, [(0, -.20, 1.02), (0, -.22, .80), (.01, -.20, .60)], [.26, .30, .32], (.27, .17, .09), 'schurz', ab=.020, falten=.006, zahl=1, leder=True, fein=(22, 12), grob=(8, 4))
-    def Z_traeger(f): tunika(f, .60, .16, GRAUW, True); glieder(f, 'braun', .60); guert(f); amphore(f)
+        last(f, 'buendel')
+    def Z_traeger(f): tunika(f, .60, .16, GRAUW, True); glieder(f, 'braun', .60); guert(f); last(f, 'amphore')
     def Z_haendler(f):
         tunika(f, .40, .50, (.70, .60, .43), False, borte=(.40, .11, .10)); glieder(f, 'oliv', .40); guert(f, (.28, .15, .08), .045)
-        tuchbahn(f, [(.19, -.12, 1.06), (.17, -.12, 1.28), (.15, -.03, 1.47), (.0, .17, 1.49), (-.15, -.03, 1.47), (-.17, -.12, 1.28), (-.19, -.12, 1.06)], [.12, .13, .15, .26, .15, .13, .12], ROST, 'mantel', ab=.026, falten=.010, zahl=2, s=3.); korb(f)
+        tuchbahn(f, [(.19, -.12, 1.06), (.17, -.12, 1.28), (.15, -.03, 1.47), (.0, .17, 1.49), (-.15, -.03, 1.47), (-.17, -.12, 1.28), (-.19, -.12, 1.06)], [.12, .13, .15, .26, .15, .13, .12], ROST, 'mantel', ab=.026, falten=.010, zahl=2, s=3.); last(f, 'korb')
     def frau(f, ton, kleid, toenen, borte):
         f.rockmax = .66
         tunika(f, .06, .60, kleid, toenen, borte=borte, falten=1.5, guertel=1.14, rockw=(.235, .205)); glieder(f, ton, .06, .21); guert(f, (.42, .28, .14), .026, 1.14)
@@ -238,10 +151,14 @@ def bauen(namen):
             for q in os.listdir(O):
                 if q.startswith('koerper_k_'): shutil.copy(os.path.join(O, q), o_)
         f = figur.Figur(o_, None, None, 'eu', art='zivil', kit=n)
+        # Knochen in die Reihenfolge der Bewegungen bringen (die Finger standen vertauscht) und den Zusatzknochen fuer Lasten anhaengen
+        folge = [b['n'] for b in json.load(open(os.path.join(AUS, 'b2_schwert.json')))['bones']]; um = [list(f.bones).index(b) for b in folge]
+        f.bones = folge + ['Last']; f.bW = np.c_[f.bW[:, um], np.zeros(len(f.bW))]; f.hW = np.c_[f.hW[:, um], np.zeros(len(f.hW))]
         BAU[n](f)
+        if n == 'Z_frau': last(f, 'krug')
         marken = {2: [5, 10], 3: [9, 2, 4]}[len(KOEPFE[n])]
         for i, ((name, st), m) in enumerate(zip(KOEPFE[n], marken)): KP.setze(f, o_, name, KP.stil(**st), m, saat=sum(map(ord, name)) + i)
         f.art = 'zivil'; f.saum_texel = 1.2; B.backe(f, 1024, 32); B.stufen(f, (None, 950, 300, 4500)); aus = f.stufen; aus[0]['billig'] = aus.pop(3); B.schreibe(f, n, AUS, 'zivil'); print(n, round(time.time() - t), 's', flush=True)
 
-if 'bew' in W: bewegungen(); W = [w for w in W if w != 'bew']
+if 'bew' in W: zivil_bew.bau(AUS); W = [w for w in W if w != 'bew']
 if W: bauen(W)

@@ -52,6 +52,9 @@
 - Struktur: erledigt am 28.12., Quelltext in `dev/src/`, Regeln in `dev/docs/struktur.md`.
 - **Seeschlacht überarbeiten** (Moritz 28.12.: keine Schiffsauswahl, sieht nicht gut aus, steuert sich komisch, kein Spaß; niedrigere Priorität als der Rest). Zwischenstand im Zweig `see-umbau`.
 
+## Trailer (Moritz 29.12., 09:32)
+Geschichte „Sie kamen alle“ verworfen („gekünstelt“). Neu: nur Echtzeitschlachten verschiedener Epochen und Völker, keine Zwischentafeln, keine Erzählung, am Ende Titel. Zittern und Wegfliegen beim Aufprall zuerst beheben. Voller Dreh erst nach dem neuen Licht.
+
 ## Look (Moritz 29.12., 08:12): Hauptthema Farbe und Beleuchtung
 „Rom läuft flüssig.“ Noch puppenhaft: Haltung, Gesichter, Bärte, Krüge falsch gehalten. „Man spielt das Spiel in erster Linie von etwas weiter weg“ → Farbmischung und Licht vor Gesichtern. Ziel: kein matter, veralteter Look.
 Befund: Bild wird je Material sofort in 8 Bit umgerechnet, Leuchten danach (kein HDR); keine Raumverschattung; eine Schattenkarte für alles; Umgebungslicht überall gleich; brauner Rand oben und unten; Erdtöne ohne Farbplan.
@@ -88,6 +91,7 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
 - Besondere Orte: Flut, abziehendes Lager, Vorhof als Falle: Ideen aus der Recherche zu Südostasien, der Steppe und China.
 
 ## Zuletzt erledigt
+- **v487 (erledigt):** Einwohner tragen Lasten richtig, natürlichere Haltung, Bärte entschärft
 - **v486 (erledigt):** Rom ohne Mehrkosten, Wetter stimmig, Stadtteilbilder neu.
 - **v485 (erledigt):** Neue Häuser, Himmel und Licht in Rom, Getreidefelder, Pferde, Plänkler, Holztor. Offen: Bildkosten in Rom senken, Viertelbilder neu rechnen.
 - **v484 (erledigt):** Rom aus der Kampagne besuchen, Stadtteil hinter dem Baumenü, neue Einwohner. Offen: Häuser und Licht, danach Etappe 3 (Sturm auf genau diese Stadt).
