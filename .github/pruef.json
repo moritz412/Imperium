@@ -1,0 +1,1 @@
+[{"n": "rest", "c": "node -r ./cloud.js rest_t.js"}, {"n": "ubasis", "c": "HTML=$PWD/zz_basis.html node -r ./cloud.js umstellt_t.js"}, {"n": "gef", "c": "node -r ./cloud.js gefuege_t.js; node -r ./cloud.js umstellt_t.js"}]

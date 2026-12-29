@@ -235,6 +235,8 @@ function versatz(i,u,st,dt){
   const c=Math.cos(u.f),s=Math.sin(u.f),k=Math.min(1,dt*2.5);
   sOX[i]+=(s*v+c*q-sOX[i])*k;sOZ[i]+=(c*v-s*q-sOZ[i])*k;sNg[i]+=(n-sNg[i])*k;
 }
+const sTtD=new Float32Array(N),sTtT=new Float32Array(N);
+function tritt(i,d,dt){if(d<sTtD[i]-.04||d>sTtD[i]+.3){sTtD[i]=d;sTtT[i]=0;return false;}if((sTtT[i]+=dt)<1.2)return false;sTtT[i]=0;return true;}
 function figuren(dt){
   hashBauen();
   for(let k=0;k<NU;k++){const u=U[k];u.ax=0;u.az=0;u.an=0;}
@@ -322,7 +324,7 @@ function figuren(dt){
       if(BU&&!u.wehr)BU.platz(u,BU.v(u));
       if(FLU&&furtZiel(sX[i],sZ[i],_tx,_tz)||WA&&!u.wehr&&wandZiel(sX[i],sZ[i],_tx,_tz,BU?BU.v(u):reit===1||sSide[i]===WA.seite)){_tx=_fx;_tz=_fz;}   // Fluss zwischen Soldat und Platz: über die Furt
       const dx=_tx-sX[i],dz=_tz-sZ[i],d=Math.sqrt(dx*dx+dz*dz)+1e-6;
-      if(sMov[i]){if(d<.12)sMov[i]=0;}else if(d>(u.fa==='schildkroete'?.16:.45)){sMov[i]=1;sDelay[i]=u.fa==='schildkroete'?0:Math.random()*.4;}
+      if(sMov[i]){if(d<.12)sMov[i]=0;else if(d<.6&&tritt(i,d,dt))sMov[i]=0;/* kommt nicht näher: stehen bleiben statt auf der Stelle zu treten */}else if(d>(u.fa==='schildkroete'?.16:.45)){sMov[i]=1;sDelay[i]=u.fa==='schildkroete'?0:Math.random()*.4;}
       if(sMov[i]&&sDelay[i]<=0){
         const base=((((u.hasDest&&u.run)||u.runT>0)&&!u.faNoRun)?K.run:K.walk)*u.faV;
         const vmax=base*sJit[i]*(1-.25*sFat[i])*(d>2.5?1.3:d>1?1.12:1);

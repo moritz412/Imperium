@@ -109,10 +109,16 @@ function fpKI(u){
   if(z){fpSchalten(u,true);u.fBef=z.i;u.fpZiel=z.i;}
   else if(u.fp){fpSchalten(u,false);if(u.fBef===u.fpZiel)u.fBef=-1;}
 }
+/* Platz für einen Schützentrupp vor einem Abschnitt (29.12.): zwei Trupps bekamen denselben Fleck, standen ineinander und viele Männer traten auf der Stelle, ohne zu schießen. Jetzt nebeneinander */
+function schussPlatz(u,q,d){
+  const x=qx(q,d),z=qz(q,d),ex=x-qx(q,0),ez=z-qz(q,0),l=Math.hypot(ex,ez)||1,tx=-ez/l,tz=ex/l,w=u.br*u.abx+1.5;
+  for(const k of[0,1,-1,2,-2]){const px=x+tx*w*k,pz=z+tz*w*k;if(k&&wandPush(px,pz,1,false))continue;
+    if(!U.some(v=>v!==u&&v.side===u.side&&v.fern&&!gone(v)&&v.state!=='flieht'&&!v.wehr&&Math.hypot((v.hasDest?v.destX:v.cx)-px,(v.hasDest?v.destZ:v.cz)-pz)<w*.8))return[px,pz];}
+  return[x,z];}
 /* Schützen mit Feuerpfeilen gegen ein Holztor (Befehl wie Geschütze auf einen Abschnitt) */
 function fpTor(u,q){
   if(!u.fp||q.k||u.mun<=0)return false;
-  const d=-u.def.fern.reich*.6;befehl(u.i,qx(q,d),qz(q,d),false);u.wZ=q;u.wA=null;u.fBef=-1;u.zielF=u.festF=Math.atan2(q.x-qx(q,d),qz(q,0)-qz(q,d));return true;
+  const d=-u.def.fern.reich*.6,[px,pz]=schussPlatz(u,q,d);befehl(u.i,px,pz,false);u.wZ=q;u.wA=null;u.fBef=-1;u.zielF=u.festF=Math.atan2(q.x-px,qz(q,0)-pz);return true;
 }
 /* Bild: Flammen (eine Zeichnung), stehende Rauchspur (eine), Schein am Boden bei Nacht und Abend (eine) – alles Instancing, leuchtet ohne eigenes Licht. */
 const fpNetz=(N,attr,uni,vs,fs,add,order)=>{
