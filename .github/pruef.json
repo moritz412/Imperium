@@ -1,0 +1,1 @@
+[{"n": "krise", "c": "timeout 900 node -r ./cloud.js krise_t.js"}, {"n": "smoke", "c": "node -r ./cloud.js smoke.js"}, {"n": "integ", "c": "node -r ./cloud.js eschlacht_integ_t.js"}, {"n": "ui2", "c": "node -r ./cloud.js schlacht_ui2_t.js"}, {"n": "sturm", "c": "node -r ./cloud.js sturm_t.js"}, {"n": "bilder", "c": "node -r ./cloud.js bilder2912_t.js ../imperium.html 8772"}]
