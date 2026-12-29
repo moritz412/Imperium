@@ -1,0 +1,19 @@
+LAUF sturm hoch v486 2384 ms {"alt":false,"jz":1,"tagz":1,"nacht":false,"wetter":"klar","klima":"mittelmeer","sc":[1,0.96,0.88],"si":3.6539999999999995,"he":0.728,"bel":0.8087040000000001,"sat":0.92,"k":0.23850000000000002,"sh":[0.92,0.98,1.09],"hi":[1.024,1,0.962],"sp":0,"g":0.985,"sonne":[-0.493,0.788,-0.369],"boden":[0.24,0.213,0.149],"oben":[0.657,0.732,0.942],"unten":[0.606,0.55,0.427],"zurSonne":[0.84,0.841,0.852],"vonSonne":[0.622,0.623,0.635],"quer":[0.71,0.712,0.725],"sonnenkarte":{"rechnen":36,"gesamt":409,"werfer":38,"hoehe":[-5,11]}}
+LAUF sturm hoch neu 2768 ms {"bild":{"hdr":true,"ao":true,"ms":4,"stufe":0,"look":"natürlich-kontrastreich","w":1280,"h":544},"eck":{"ms":329,"netze":6,"teile":20,"ecken":364959},"himmel":true,"fest":{"bilder":17,"gespart":11,"neu":1}}
+LAUF sturm hoch neu ohne truppen 2747 ms {"bild":{"hdr":true,"ao":true,"ms":4,"stufe":0,"look":"natürlich-kontrastreich","w":1280,"h":544},"eck":{"ms":379,"netze":6,"teile":20,"ecken":364959},"himmel":true,"fest":{"bilder":17,"gespart":11,"neu":1}}
+LAUF sturm hoch neu ohne sonne 2716 ms {"bild":{"hdr":true,"ao":true,"ms":4,"stufe":0,"look":"natürlich-kontrastreich","w":1280,"h":544},"eck":{"ms":337,"netze":6,"teile":20,"ecken":364959},"himmel":true,"fest":{"bilder":17,"gespart":11,"neu":1}}
+LAUF sturm hoch neu ohne wolken 2716 ms {"bild":{"hdr":true,"ao":true,"ms":4,"stufe":0,"look":"natürlich-kontrastreich","w":1280,"h":544},"eck":{"ms":376,"netze":6,"teile":20,"ecken":364959},"himmel":true,"fest":{"bilder":17,"gespart":11,"neu":1}}
+LAUF sturm hoch neu ohne dunst 2705 ms {"bild":{"hdr":true,"ao":true,"ms":4,"stufe":0,"look":"natürlich-kontrastreich","w":1280,"h":544},"eck":{"ms":326,"netze":6,"teile":20,"ecken":364959},"himmel":true,"fest":{"bilder":17,"gespart":11,"neu":1}}
+LAUF sturm hoch v486 2319 ms {"alt":false,"jz":1,"tagz":1,"nacht":false,"wetter":"klar","klima":"mittelmeer","sc":[1,0.96,0.88],"si":3.6539999999999995,"he":0.728,"bel":0.8087040000000001,"sat":0.92,"k":0.23850000000000002,"sh":[0.92,0.98,1.09],"hi":[1.024,1,0.962],"sp":0,"g":0.985,"sonne":[-0.493,0.788,-0.369],"boden":[0.24,0.213,0.149],"oben":[0.657,0.732,0.942],"unten":[0.606,0.55,0.427],"zurSonne":[0.84,0.841,0.852],"vonSonne":[0.622,0.623,0.635],"quer":[0.71,0.712,0.725],"sonnenkarte":{"rechnen":17,"gesamt":70,"werfer":38,"hoehe":[-5,11]}}
+LAUF sturm hoch neu 2754 ms {"bild":{"hdr":true,"ao":true,"ms":4,"stufe":0,"look":"natürlich-kontrastreich","w":1280,"h":544},"eck":{"ms":324,"netze":6,"teile":20,"ecken":364959},"himmel":true,"fest":{"bilder":17,"gespart":11,"neu":1}}
+LAUF sturm hoch neu ohne truppen 2800 ms {"bild":{"hdr":true,"ao":true,"ms":4,"stufe":0,"look":"natürlich-kontrastreich","w":1280,"h":544},"eck":{"ms":341,"netze":6,"teile":20,"ecken":364959},"himmel":true,"fest":{"bilder":17,"gespart":11,"neu":1}}
+LAUF sturm hoch neu ohne sonne 2849 ms {"bild":{"hdr":true,"ao":true,"ms":4,"stufe":0,"look":"natürlich-kontrastreich","w":1280,"h":544},"eck":{"ms":372,"netze":6,"teile":20,"ecken":364959},"himmel":true,"fest":{"bilder":17,"gespart":11,"neu":1}}
+LAUF sturm hoch neu ohne wolken 2729 ms {"bild":{"hdr":true,"ao":true,"ms":4,"stufe":0,"look":"natürlich-kontrastreich","w":1280,"h":544},"eck":{"ms":399,"netze":6,"teile":20,"ecken":364959},"himmel":true,"fest":{"bilder":17,"gespart":11,"neu":1}}
+LAUF sturm hoch neu ohne dunst 2867 ms {"bild":{"hdr":true,"ao":true,"ms":4,"stufe":0,"look":"natürlich-kontrastreich","w":1280,"h":544},"eck":{"ms":380,"netze":6,"teile":20,"ecken":364959},"himmel":true,"fest":{"bilder":17,"gespart":11,"neu":1}}
+MESS sturm hoch v486                     2352 ms 0.0 %
+MESS sturm hoch neu                      2761 ms 17.4 %
+MESS sturm hoch neu ohne truppen         2774 ms 17.9 %
+MESS sturm hoch neu ohne sonne           2783 ms 18.3 %
+MESS sturm hoch neu ohne wolken          2723 ms 15.8 %
+MESS sturm hoch neu ohne dunst           2786 ms 18.5 %
+ENDE 0 nach 653 s
