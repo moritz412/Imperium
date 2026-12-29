@@ -322,8 +322,8 @@ const TON=(()=>{
     if(w!==zust){zust=w;neuWaehlen(true);}
     else if(cur&&ctx.currentTime>cur.t0+cur.dur-FADE-.2)neuWaehlen(false);
     else if(!cur)neuWaehlen(false);
-    if(!OM.marsch){   // mehr Kampfstuecke: im Gefecht Ruhe und Aufmarsch freigeben, dafuer kampf_2/3 nachladen (Speicher bleibt bei MAXM)
-      if(zust==='kampf'&&!nachM){nachM=true;for(const it of LISTE)if(it.ok&&it.id&&/^ruhe|^aufmarsch/.test(it.id)&&!(cur&&cur.id===it.id)){delete MB[it.id];it.ok=false;it.frei=true;nM--;}lade();}
+    {   // mehr Kampfstuecke: im Gefecht Ruhe und Aufmarsch freigeben, dafuer kampf_5/6 nachladen, auch in Kampagnenschlachten (Speicher bleibt bei MAXM)
+      if(zust==='kampf'&&!nachM){nachM=true;for(const it of LISTE)if(it.ok&&it.id&&MB[it.id]&&/^ruhe|^aufmarsch/.test(it.id)&&!(cur&&cur.id===it.id)){delete MB[it.id];it.ok=false;it.frei=true;nM--;}lade();}
       else if(phase==='aufstellung'&&nachM){nachM=false;for(const it of LISTE)it.frei=false;}}
     wellen(t);teppiche();hufe();nahschicht();
     if(phase==='schlacht'&&!pausiert){if(KLB.donner&&t>donT){if(donT)ereignis('donner',ziel.x,ziel.z);donT=t+22000+Math.random()*30000;}
