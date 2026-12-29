@@ -915,3 +915,8 @@ Tests: kz_t 6/6, smoke, welt_t 7/7, wesen_t 21/21, leiste_t 13/13, tisch_t 12/12
 - Tests: smoke 4/4, integ 24/24, sturm 7/7, ui2 20/20, kinomoment 20/20. Bildfolge: `wucht_bild.js`. Der Reiterstoß im Spiel wurde nicht als Bild geprüft. Echtes iPad nicht getestet.
 - Film (`dev/film/stoss.js`, Zweig ag2-film): Körperphysik mit Massen (Pferd 600 kg, Mann 85 kg), Wurfbahn, Mitreißen, Pikenabstand, Klinge bleibt kurz hängen; Salve mit Gefallenen.
 - PC: Aufträge 54_stoffe, 54b_gesichter, 55_hoerprobe, 56_bild_nacht1, 57_bild_nacht2 eingereiht. `gen.py` auf dem PC schreibt jetzt Abbrüche mit (`gen.err`, `gen.log`).
+
+## v493 (29.12.): Gras in der Schlacht
+- Atlas-Kacheln 6/7 mit feineren Halmen, dunkler Fuß, Farbvielfalt je Klima; auf „hoch“ 16000 Büschel in der Nähe (vorher weniger, kostet also mehr Zeichenarbeit).
+- Die Trittkarte gilt jetzt auf allen Feldern: Wo gekämpft und gelaufen wird, liegt das Gras nieder.
+- Tests: smoke 4/4, integ 24/24, sturm und ui2 ohne FAIL; Bilder je Klima mit `gras_bild.js`. Bildrate nicht gemessen. Echtes iPad nicht getestet.
