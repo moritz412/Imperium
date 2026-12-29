@@ -1,0 +1,1 @@
+[{"n": "a", "c": "MUT=40 N=5 NUR=acht,fuenf,hinten,wache node -r ./cloud.js ueberzahl_t.js"}, {"n": "integ", "c": "node -r ./cloud.js eschlacht_integ_t.js"}, {"n": "smoke", "c": "node -r ./cloud.js smoke.js"}, {"n": "loes", "c": "node -r ./cloud.js loesen_t.js"}, {"n": "form", "c": "node -r ./cloud.js form_t.js"}]

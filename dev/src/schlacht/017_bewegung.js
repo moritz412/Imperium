@@ -82,8 +82,10 @@ function anlauf(u,T,dt){
   if((u.anlT-=dt)<=0){u.anlT=.5;_anB.length=0;
     for(const v of U)if(v!==u&&v.side===u.side&&!gone(v)&&v.state!=='flieht'&&(v.engaged?v.foeU===T.i||v.nahE===T.i:v.atkT===T.i&&(v.anl||Math.hypot(v.cx-tx,v.cz-tz)<d-4)))_anB.push(v.anl?v.anl.w:Math.atan2((v.engaged?v.mx:v.cx)-tx,(v.engaged?v.mz:v.cz)-tz));
     const frei=w=>_anB.every(b=>Math.abs(wrap(w-b))>.8);
-    if(u.anl?!frei(u.anl.w):true){u.anl=null;if(_anB.length&&!frei(w0))for(const a0 of ANL){const a=(u.i&1)?-a0:a0,w=w0+a,R=Math.max(T.rx,T.rz)+u.rz+9;if(frei(w)&&Math.abs(tx+Math.sin(w)*R)<FELD_X-4&&Math.abs(tz+Math.cos(w)*R)<FELD_Z-4){u.anl={w};break;}}}}
+    if(u.anl?u.anl.wart||!frei(u.anl.w):true){u.anl=null;if(_anB.length&&!frei(w0))for(const a0 of ANL){const a=(u.i&1)?-a0:a0,w=w0+a,R=Math.max(T.rx,T.rz)+u.rz+9;if(frei(w)&&Math.abs(tx+Math.sin(w)*R)<FELD_X-4&&Math.abs(tz+Math.cos(w)*R)<FELD_Z-4){u.anl={w};break;}}
+      if(!u.anl&&_anB.length>3&&!frei(w0)&&d<Math.max(T.rx,T.rz)+u.rz+34)u.anl={w:w0,wart:true};}}   // ringsum besetzt: als Rückhalt stehen bleiben, statt von hinten zu drängeln; alle 0,5 s neu geprüft
   if(!u.anl)return false;
+  if(u.anl.wart){const R=Math.max(T.rx,T.rz)+u.rz+17;_wx=tx+Math.sin(u.anl.w)*Math.max(R,Math.min(d,R+6));_wz=tz+Math.cos(u.anl.w)*Math.max(R,Math.min(d,R+6));return true;}
   const R=Math.max(T.rx,T.rz)+u.rz+9;_wx=tx+Math.sin(u.anl.w)*R;_wz=tz+Math.cos(u.anl.w)*R;
   if(Math.abs(wrap(u.anl.w-w0))<.22||Math.hypot(_wx-u.cx,_wz-u.cz)<5){u.anl=null;u.anlF=true;return false;}   // an der freien Seite: jetzt zupacken
   return true;}
