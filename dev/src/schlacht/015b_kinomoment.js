@@ -165,7 +165,9 @@ function kinoWahl(c){
 }
 
 /* ---- Zeigen: kurz abblenden, Schnitt, Zeitlupe mit leiser Fahrt, ein Schlag, abblenden, genau zurück ---- */
-const KINO_D=2.7;
+const KINO_D=4.4;   // 29.12.: 2,7 s waren zu kurz, und niemand wusste, was er sah – jetzt mit einer Zeile dazu
+function kinoSatz(c){const n=k=>U[k]&&U[k].name;
+  return c.typ==='stoss'?n(c.u)+' trifft auf '+n(c.v):c.typ==='flanke'?n(c.u)+(c.ruecken?' bricht '+n(c.v)+' in den Rücken':' fällt '+n(c.v)+' in die Flanke'):c.typ==='tor'?(c.q&&c.q.k?'Die Mauer bricht':'Das Tor ist offen'):c.typ==='heer'?(U[c.u].side===0?'Verstärkung trifft ein':'Der Feind erhält Verstärkung'):c.was==='sieg'?'Der Feind ist geschlagen':'Das Heer ist geschlagen';}
 function kinoZeigen(c){
   const r=kinoWahl(c);if(!r.e){AUG.nein.push({typ:c.typ,grund:r.grund,uhr:AUG.uhr});return false;}
   const e=r.e,M={az,el,dist,x:ziel.x,z:ziel.z,near:camera.near,fov:camera.fov},P0=new THREE.Vector3(),B0=new THREE.Vector3();
@@ -176,9 +178,9 @@ function kinoZeigen(c){
     f(t){const s=t*KINO_D;
       if(s<.2){_rp.copy(P0);_rb.copy(B0);REG.z=1;}
       else{const k=sanft((s-.2)/(KINO_D-.2)),x=e.P[0]+e.W[0]*k,z=e.P[2]+e.W[1]*k;_rp.set(x,HA(x,z)+e.P[1],z);_rb.set(e.B[0],H(e.B[0],e.B[2])+e.B[1],e.B[2]);
-        REG.z=c.typ==='ende'?.6:s<KINO_D-.6?.35:.35+.65*sanft((s-(KINO_D-.6))/.6);
+        REG.z=c.typ==='ende'?.6:s<KINO_D-.6?.42:.35+.65*sanft((s-(KINO_D-.6))/.6);
         if(!drin){drin=true;camera.near=.5;camera.fov=e.fov;camera.updateProjectionMatrix();}}
-      if(!schlag&&s>.75){schlag=true;TON.schlag(c.typ,e.B[0],e.B[2]);}
+      if(!schlag&&s>1.1){schlag=true;TON.schlag(c.typ,e.B[0],e.B[2]);}
       if(schwarz)schwarz.style.opacity=(s<.2?s/.2:s>KINO_D-.18?(s-KINO_D+.18)/.18:Math.max(0,1-(s-.2)/.25)).toFixed(2);},
     heim(){az=M.az;el=M.el;dist=M.dist;ziel.x=M.x;ziel.z=M.z;camera.near=M.near;camera.updateProjectionMatrix();}};
   const text=c.typ==='flanke'?()=>hinweis(U[c.u].name+(c.ruecken?' bricht dem Feind in den Rücken!':' schlägt in die Flanke!')):null;
@@ -187,6 +189,7 @@ function kinoZeigen(c){
   const b=$('regie');b.classList.add('kino');b.style.pointerEvents='';
   schwarz=b.querySelector('u');if(!schwarz){schwarz=document.createElement('u');b.appendChild(schwarz);}schwarz.style.opacity='0';
   TON.dicht(true,true);
+  let sz=b.querySelector('em');if(!sz){sz=document.createElement('em');b.appendChild(sz);}sz.textContent=kinoSatz(c);
   if(STUFE.f0&&grafikName!=='niedrig'){alt=STUFE;neu=STUFE=Object.assign({},STUFE,{f0:Math.max(STUFE.f0,34),f1:Math.max(STUFE.f1,60),fmax:Math.max(STUFE.fmax,70)});}   // die Männer im Bild in der höchsten Figurenstufe
   REG.kino=true;TLU.uKino.value=staubK;   // der Staub soll die Kämpfenden nicht zudecken
   REG.weg=()=>{TLU.uKino.value=1;if(neu&&STUFE===neu)STUFE=alt;};

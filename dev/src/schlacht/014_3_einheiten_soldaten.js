@@ -191,9 +191,11 @@ function slotPos(u,s,id){   // Weltposition des Platzes s -> _tx,_tz ; lockert s
   if(u.art){const p=artPlatz(u,s),cs=Math.cos(u.f),sn=Math.sin(u.f),lx=p[0]+sJX[id]*.3,lz=p[1]+sJZ[id]*.3;_tx=u.cx+lx*cs+lz*sn;_tz=u.cz-lx*sn+lz*cs;return;}   // Geschützmannschaft: Richtschütze, Wischer/Kurbler, Träger
   if(WA&&u.wehr){const n=Math.max(1,Math.ceil(u.np/2)),c=s%n,rw=(s/n)|0,ab=Math.min(.86,(u.wehr.lg||14.5)/n);{const l=(c-(n-1)/2)*ab+(rw?.2:0)+sJX[id]*.3,d=.05+rw*.85;_tx=qx(u.wehr,d,l);_tz=qz(u.wehr,d,l);}return;}
   const br=u.br,col=s%br,row=(s/br)|0,L=u.loose;
+  if(u.fa==='keil'&&u.reit&&!u.engaged){   // Reiterkeil: einer an der Spitze, jede Reihe einer mehr (29.12.: vorher änderten sich nur die Werte, zu sehen war nichts)
+    const kr=(Math.sqrt(8*s+1)-1)/2|0,kn=(Math.sqrt(8*u.np+1)-1)/2,lx=(s-kr*(kr+1)/2-kr/2)*u.abx*.95+sJX[id]*.35,lz=(kn*.5-kr)*u.abz*.62+sJZ[id]*.35,c=Math.cos(u.f),sn=Math.sin(u.f);_tx=u.cx+lx*c+lz*sn;_tz=u.cz-lx*sn+lz*c;return;}
   const fk=u.fk;
   const tz=u.fa==='schildkroete',lx=tz?(col-(br-1)/2)*u.abx*fk+sJX[id]*.12:(col-(br-1)/2)*u.abx*fk*(1+.10*L)+((row&1)?.3:-.3)+sJX[id];   // Schildkröte: Mann an Mann, ohne Versatz
-  const lz=tz?((u.tief-1)/2-row)*u.abz*.8+sJZ[id]*.12:((u.tief-1)/2-row)*u.abz*fk*(1+.35*L)-row*.25*L+sJZ[id]+(u.bf&&!tz?biegung(u,col):0)-(u.fa==='keil'&&u.ant&&!u.reit?(Math.abs(col-(br-1)/2)-br/4)*u.abx*.6:0);   // Keil zu Fuß: die Flügel hängen zurück, die Mitte spitzt vor
+  const lz=tz?((u.tief-1)/2-row)*u.abz*.8+sJZ[id]*.12:((u.tief-1)/2-row)*u.abz*fk*(1+.35*L)-row*.25*L+sJZ[id]+(u.bf&&!tz?biegung(u,col):0)-(u.fa==='keil'&&u.ant&&!u.reit?(Math.abs(col-(br-1)/2)-br/4)*u.abx*(u.engaged?.6:1.2):0);   // Keil zu Fuß: die Flügel hängen zurück, die Mitte spitzt vor
   const c=Math.cos(u.f),sn=Math.sin(u.f);
   _tx=u.cx+lx*c+lz*sn;_tz=u.cz-lx*sn+lz*c;
 }
@@ -360,7 +362,10 @@ function slotFrei(u,id){   // Hintermann der Spalte rückt nach
    L_JAGD Fußvolk gegen Fliehende, FERN_FELD Pfeile, Speere, Steine, Musketenkugeln (nicht Geschütze) · JAGD_TREFF Reiterhieb auf Fliehende
    ANST_… Ansturm: Schaden gegen geschlossene Front und gegen Reiter, Mutverlust je Aufprall · MV_… Mutverlust: je Gefallenem (bei 40 Mann, Reiter bei 20), Nachbarflucht, je Sekunde bei Ermüdung, Unterlegenheit, in Flanke und Rücken */
 const FERN_FELD=WA?1:.7,L_GEN=WA?1:.65,L_JAGD=WA?1:.55,[L_WUNDE,L_SEITE,L_REITER,L_GEGEN,L_RR]=WA?[1,1,1,1,1]:[.9,.5,.2,.34,.12],JAGD_TREFF=WA?1:.25,[ANST_LINIE,ANST_REITER,ANST_MUT]=WA?[1.25,1.25,.45]:[.55,.3,.15];
-const MV_NACHBAR=4,[MV_TOT,MV_REIT]=WA?[2.1,0]:[1.5,3.2],[MV_MUEDE,MV_UEBER,MV_FLANKE,MV_RUECKEN]=WA?[.13,.35,1.8,3.2]:[.13,.32,.75,1.8],MV_SCHUETZ=1,MV_LANG=.35;
+const MV_NACHBAR=4,[MV_TOT,MV_REIT]=WA?[2.1,0]:[1.5,3.2],[MV_MUEDE,MV_UEBER,MV_FLANKE,MV_RUECKEN]=WA?[.13,.35,1.8,3.2]:[.13,.32,.75,1.8],MV_SCHUETZ=1,MV_LANG=.35,MV_ZAHL=.55,MV_REITLANG=.5;
+/* 29.12. abends (Moritz: „manche Einheiten halten so lange aus, dass es keinen Sinn ergibt“, gemessen mit ueberzahl_t.js): MV_ZAHL Mutverlust je Sekunde für jede weitere Einheit, die denselben Trupp angreift;
+   MV_REITLANG stehende Reiter im Handgemenge mit Fußvolk; mutHoch: gute Feldherren heben den Mut bis 98, dafür fällt er von so weit oben etwas schneller (sonst verdoppelte sich jede Kampfdauer) */
+const mutHoch=u=>WA||u.def.mor<=70?1:1+(u.def.mor-70)*.012;
 const LEICHT_SCHILD=.55,LEICHT_WUNDE=2;   // Schleuderer, Bogenschützen, Speerwerfer haben keine Schildreihe: gegen Schwert und Speer deckt sie der Schild seltener, Treffer wiegen schwerer (Moritz 28.12.: hielten über zwei Minuten durch)
 const LSCHILD=WA?.84:.88,LTAKT=1.85,LEINE=[1.7,1.15,.6,.45],sFrei=new Float32Array(60*64);
 function gliedVon(i){if(sPl[i])return sPl[i]-1;const u=U[sUnit[i]];return(sSlot[i]/u.br)|0;}
