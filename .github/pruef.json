@@ -1,0 +1,1 @@
+[{"n": "feld", "c": "SEITEN=3 EP=0,2,4 node -r ./cloud.js balance_mess.js feld 1-6"}, {"n": "gesicht", "c": "node -r ./cloud.js gesicht2_bild.js alt"}]
