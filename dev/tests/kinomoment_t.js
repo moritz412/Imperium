@@ -28,7 +28,7 @@ const vor=await p.evaluate(()=>{const S=SCHLACHT;S.regieAus();S.kamera(.7,.6,90,
 /* Feldherr fällt: seit 29.12. kein Moment mehr */
 let r=await p.evaluate(()=>{const S=SCHLACHT;S._kinoFrei();const n=S.kino.log.length;S.tötefeldherr(1);S.rechne(.8,1/20);return{r:!!S.regie,m:S.kino.log.slice(n),q:S.kino.q};});
 ok('Feldherr fällt: kein Moment',!r.m.some(x=>x.typ==='feld')&&!r.q.includes('feld'),r);await p.evaluate(()=>SCHLACHT.regieAus());
-r=await p.evaluate(()=>{const S=SCHLACHT;S._kinoFrei();S._heer(S.units.find(u=>!u.side&&!u.art&&u.strength>0).i);S.rechne(.8,1/20);return{r:!!S.regie,n:S.kino.nein.slice(-2)};});
+r=await p.evaluate(()=>{const S=SCHLACHT;S._kinoFrei();for(const u of S.units)if(!u.side)u.morale=Math.max(u.morale,60);S._heer(S.units.find(u=>!u.side&&!u.art&&u.strength>0).i);S.rechne(.8,1/20);return{r:!!S.regie,n:S.kino.nein.slice(-2)};});
 ok('Moment für die Kameraprüfung da',r.r,r);
 if(r.r){await p.evaluate(()=>{for(let i=0;i<4;i++)takt(200);});
   const mitte=await p.evaluate(()=>SCHLACHT._kinoLauf());ok('Kamera ist im Moment woanders',Math.hypot(mitte[0]-vor.c[0],mitte[1]-vor.c[1],mitte[2]-vor.c[2])>5);
