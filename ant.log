@@ -1,0 +1,6 @@
+stoss: ritt- wert 48
+flanke: KEIN MOMENT [{"typ":"stoss","grund":"abstand","uhr":14.225000000000062}]
+feld: KEIN MOMENT [{"typ":"stoss","grund":"abstand","uhr":14.225000000000062},{"typ":"feld","grund":"not","uhr":53.02499999999912}]
+ende: KEIN MOMENT [{"typ":"stoss","grund":"abstand","uhr":14.225000000000062},{"typ":"feld","grund":"not","uhr":53.02499999999912}]
+tor: davor+ wert 65
+ENDE 0 nach 198 s

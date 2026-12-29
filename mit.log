@@ -1,0 +1,6 @@
+stoss: ritt+ wert 48
+flanke: ritt+ wert 63
+feld: KEIN MOMENT [{"typ":"feld","grund":"keine gute Einstellung {\"Rücken im Bild\":3,\"mann an der Kamera\":1,\"leeres Feld\":2}","uhr":27.32750000000025}]
+ende: KEIN MOMENT [{"typ":"feld","grund":"keine gute Einstellung {\"Rücken im Bild\":3,\"mann an der Kamera\":1,\"leeres Feld\":2}","uhr":27.32750000000025}]
+tor: davor+ wert 65
+ENDE 0 nach 244 s

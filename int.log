@@ -1,0 +1,36 @@
+SETUP {"aid":1,"units":["sword 120","sword 120","spear 120","missile 100","cav 60","sword 120"],"ti":2,"prov":"Etrurien","owner":"etrusker","gar":11,"ep":0,"bdiff":1}
+PASS Aufbau: Heer und Ziel gefunden
+PASS S.bdiff gesetzt (Standard Normal)  bdiff=1
+RENDERER vor Schlacht {"g":205,"t":33,"enc":3000,"tm":0,"sh":false}
+KI bdiff 0 {"name":"Leicht","iv":2,"eigene":["Hastati I 40","Hastati II 40","Triarii I 40","Velites 33","Equites 20","Principes 40","Leibwache des Titus Valerius 20","Triarii II 40"],"gegner":["Miliz 40","Schützen 33","Garnison I 31","Garnison II 31","Leibwache des Avle Seiante 20"],"atk":8.42,"def":8.57,"mor":54,"reserve":0,"eigeneGleich":true,"gegnerAngepasst":true,"eigenAtk":11.34}
+PASS Figuren geladen, Einheiten aus dem Heer  ["Hastati I 40","Hastati II 40","Triarii I 40","Velites 33","Equites 20","Principes 40","Leibwache des Titus Valerius 20","Triarii II 40"]
+PASS Leibwache des Feldherrn dabei (Name „Leibwache des …“)
+PASS Garnison beim Verteidiger  ["Miliz 40","Schützen 33","Garnison I 31","Garnison II 31","Leibwache des Avle Seiante 20"]
+KI bdiff 3 {"name":"Sehr schwer","iv":0.5,"eigene":["Hastati I 35","Hastati II 35","Triarii I 35","Velites 29","Equites 18","Principes 35","Leibwache des Titus Valerius 20","Triarii II 35"],"gegner":["Miliz 40","Schützen 33","Garnison I 31","Garnison II 31","Leibwache des Avle Seiante 20"],"atk":10.53,"def":10.76,"mor":77.2,"reserve":0,"eigeneGleich":true,"gegnerAngepasst":true,"eigenAtk":11.34}
+PASS Schwierigkeit wirkt auf die KI (Angriff Leicht < Sehr schwer)  Leicht atk 8.42 mor 54 iv 2 s | Sehr schwer atk 10.53 mor 77.2 iv 0.5 s, Reserve 0
+PASS Eigene Werte unverändert, nur die Gegner angepasst  eigene Seite = Kampagnenwerte, Gegner Leicht atk 8.42 def 8.57 / Sehr schwer atk 10.53 def 10.76
+PASS Speicher nach Rückzug: Geometrien/Texturen der Schlacht freigegeben  Kampagne vorher 205/33 · in der Schlacht 104/53 · nach Rückzug 2/0 (Geometrien/Texturen)
+PASS Rückzug räumt auf (kein ESCH/BATTLE, #esch leer, Leiste da, done)  {"esch":false,"battle":false,"hidden":true,"empty":0,"top":true,"done":0}
+LAUF 2b {"n":14,"wartet":4,"tags":[1,1,1,1],"men":[120,120,120]} Einheiten im Heer 12
+PASS R5: Heer mit 12 Einheiten -> Einheiten ab Nr. 10 als wartende Verstärkung angelegt  {"n":14,"wartet":4,"tags":[1,1,1,1],"men":[120,120,120]}
+PASS R5: Schlachtergebnis enthält die Verstärkung (nicht eingetroffen = unversehrt)  {"n":19,"ver":[[40,40,0],[40,40,0],[40,40,0],[31,31,0]],"tags":4}
+PASS R5: nicht eingetroffene Einheiten bleiben im Heer (nur Rückzugsverlust 12 %)  120,120,120 -> 106,106,106
+LAUF 3 {"name":"Normal","iv":1,"n":13,"tris":[8178,8992,6955,8731,7780,7352]}
+PASS Normal: KI-Intervall 1 s
+MITTEN {"phase":"schlacht","st":["0:27/27","0:27/27","0:27/27","0:23/23","0:14/14","0:27/27","0:20/20","0:27/27","1:40/40","1:33/33","1:31/31","1:31/31","1:20/20"],"fps":[0.3,0.4,0.3]}
+ENDE {"erg":"niederlage","zeit":840,"st":["0:0+26/27","0:0+20/27","0:0+24/27","0:0+17/23","0:0+14/14","0:0+26/27","0:0+16/20","0:0+26/27","1:28+0/40","1:0+20/33","1:0+28/31","1:0+13/31","1:8+0/20"],"weiter":true}
+PASS Endtafel mit Weiter-Knopf
+NACH SCHLACHT {"esch":false,"battle":false,"hidden":true,"kinder":0,"top":true,"done":0,"men1":[82,82,82,68,41,82],"men2":[79,61,73,50,41,79],"modal":"✕ Niederlage bei Tarquinii Etrurien · 300 v. Chr. Rom 54 gefallen von 437 Etrusker 123 gefallen von 352 Der Angriff i","r":{"g":112,"t":34,"enc":3000,"tm":0,"sh":false},"ratio":1,"pratio":1}
+PASS Zurück in der Kampagne, aufgeräumt
+PASS Männer der Einheiten verändert  82,82,82,68,41,82 -> 79,61,73,50,41,79
+ERFAHRUNG {"kills":null,"vor":[0,0,0,0,0,320],"nach":[130,114,131,110,109,457],"log":["Herausragend in der Schlacht: Principes mit 13 Abschüssen (+39 Erfahrung)."]}
+PASS Erfahrung nach der Schlacht gestiegen (R7: Abschüsse + Kampagnenwert)  0,0,0,0,0,320 -> 130,114,131,110,109,457
+PASS Feldherr-Ergebnis kommt in der Kampagne an (je Seite name/lebt/verwundet)  [{"name":"Titus Valerius","lebt":true,"verwundet":true},{"name":"Avle Seiante","lebt":true,"verwundet":true}]
+PASS Schlussmodal der Kampagne (showBattle)  ✕ Niederlage bei Tarquinii Etrurien · 300 v. Chr. Rom 54 gefallen von 437 Etrusker 123 gefallen von 352 Der Angriff i
+PASS Renderer-Zustand wiederhergestellt  {"g":112,"t":34,"enc":3000,"tm":0,"sh":false} Pixelrate 1/1
+PASS Speicher: Geometrien/Texturen der Schlacht freigegeben  Geometrien 205 -> 112, Texturen 33 -> 34
+PASS Kampagne läuft nach der Schlacht weiter  ok T2
+PASS Schalter aus: alte Schlacht startet wie bisher  {"esch":false,"battle":true,"alt":true,"neu":false}
+PASS Keine Seiten-/Konsolenfehler
+ESCH-INTEG 24/24 in 657 s
+ENDE 0 nach 658 s
