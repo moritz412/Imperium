@@ -48,9 +48,9 @@ function seiteMess(PRO_){
     const p=await b.newPage({viewport:{width:640,height:268}});p.setDefaultTimeout(0);p.on('pageerror',e=>console.log('FEHLER Seite',e.message.slice(0,300)));
     await p.route(/fonts\.g/,r=>r.abort());await p.goto(`http://localhost:${PORT}/dev/film/szene.html?sz=${name}&w=480&h=201`);
     await p.waitForFunction(()=>window.FERTIG||window.FEHLER,null,{polling:500,timeout:900000});const f=await p.evaluate(()=>window.FEHLER);if(f)throw new Error(f);
-    await p.evaluate(seiteMess);
-    for(let i=0;i<BILDER;i++)await p.evaluate(([i,n])=>{FILM.bild(0,i/24,n,1/24,false);__M.bild(i,[camera.position.x,camera.position.y,camera.position.z]);},[i,PROBEN]);
-    const M=await p.evaluate(()=>__M.aus());console.log('MESS',name,JSON.stringify(M));
+    await p.evaluate(s=>FILM.ev(s),'('+seiteMess+')()');
+    for(let i=0;i<BILDER;i++)await p.evaluate(([i,n])=>{FILM.bild(0,i/24,n,1/24,false);FILM.ev('__M.bild('+i+',[camera.position.x,camera.position.y,camera.position.z])');},[i,PROBEN]);
+    const M=await p.evaluate(()=>window.__M.aus());console.log('MESS',name,JSON.stringify(M));
     const riss=[];for(const k of['neustart','posen','blick','ruck'])if(M[k+'Anteil']>GRENZE[k])riss.push(k);for(const k of['flugHoch','versatzFuss','versatzReiter','kameraRuck'])if(M[k]>GRENZE[k])riss.push(k);
     console.log(riss.length?'FAIL':'PASS',name,riss.join(' '));schlecht+=riss.length?1:0;await p.close();}
   await b.close();process.exit(schlecht?1:0);

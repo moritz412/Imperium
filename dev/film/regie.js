@@ -127,7 +127,7 @@ window.FILM=(()=>{
   }
   /* Prüfsumme über Lage, Blick und Zustand aller Figuren: gleiche Zahl auf zwei Rechnern = wiederholbar */
   const summe=()=>{let h=0;for(const u of U)for(const id of leute(u.i))h=(Math.imul(h,31)+Math.round(sX[id]*100)*7+Math.round(sZ[id]*100)*3+Math.round(sR[id]*100)+sSt[id]+Math.round(sVar[id]))|0;return{h,uhr:Math.round(uhr*100)/100,spielzeit:Math.round(spielzeit*1000)/1000,saat};};
-  return{laden,bild,summe,
+  return{laden,bild,summe,ev:code=>eval(code),   // nur Messung: Blick in den Kern
     info:()=>({vorlauf:window.VORLAUF,einheiten:U.length,figuren:U.reduce((s,u)=>s+leute(u.i).length,0),...OPTIK.info,fern:U.filter(u=>u.fern).slice(0,4).map(u=>[u.i,u.fern.typ,!!u.fp,u.fZ,!!u.wZ,u.state,u.mun]),front:WA?[-90,-60,-30,0,30,60,90].map(x=>{for(let z=-150;z<120;z++)if(wandD(z,x)>=0)return[x,z];return[x,null];}):null,sonne:SD.toArray().map(v=>+v.toFixed(2)),
       spitzen:[0,1].map(sd=>U.filter(u=>u.side===sd).slice(0,6).map(u=>[u.i,Math.round(u.cx),Math.round(u.cz),u.state]))}),
     png:()=>renderer.domElement.toDataURL('image/png'),jpg:()=>renderer.domElement.toDataURL('image/jpeg',.94),
