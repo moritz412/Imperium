@@ -1,0 +1,7 @@
+// node -r ./cloud.js keil_bild.js <ausgabe.jpg> – Reiterkeil von oben (29.12.)
+const {chromium}=require('playwright');const E=(s,rolle,x,z,o)=>Object.assign({s,volk:s?'arverner':'rom',kultur:s?'keltisch':'latein',rolle,epoche:0,x,z},o||{});
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1000,height:700}});p.setDefaultTimeout(600000);p.on('pageerror',e=>console.log('FEHLER',e.message));await p.route(/fonts\.g/,r=>r.abort());
+await p.goto(`http://localhost:${process.env.PORT||8772}/dev/proto/schlacht_spiel.html?g=niedrig&gel=plain`,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>window.SCHLACHT&&SCHLACHT.phase==='aufstellung');
+await p.evaluate(g=>{SCHLACHT.neu();SCHLACHT.gefecht({id:'k',n:'k',seiten:['A','B'],text:'',einheiten:g});},[E(0,'cav',-14,-10),E(0,'cav',14,-10),E(1,'sword',0,90)]);await p.waitForFunction(()=>SCHLACHT.phase==='aufstellung'&&SCHLACHT.units.length===3);await p.waitForTimeout(800);
+const r=await p.evaluate(()=>{const S=SCHLACHT;S.kiSeiten(false,false);S.start();S.pause(true);const k=Object.keys(S).filter(x=>/faeh|keil/i.test(x));const f=S.faehigkeit||S.faehig||S[k[0]];const ok=f?f(0,'keil'):null;for(let i=0;i<200;i++)S.rechne(.05,1/20);S.kamera(3.14,.9,42,0,-6);return{k,ok,fa:S.units[0].fa};});console.log('MESS',JSON.stringify(r));
+await p.waitForTimeout(3000);await p.screenshot({path:process.argv[2]||'keil.jpg',type:'jpeg',quality:85});await b.close();})().catch(e=>{console.log('ABBRUCH',e.message.slice(0,300));process.exit(1);});
