@@ -1,0 +1,3 @@
+FAIL umstellte Schützen fallen im Mittel in höchstens 45 s, nie über 60 s (Fähigkeit 0) 45 s · einzeln 45 25 25 60 70
+PASS umstellte Schützen fallen im Mittel in höchstens 45 s, nie über 60 s (Fähigkeit 1) 27 s · einzeln 20 25 30 35 25
+ENDE 1 nach 34 s
