@@ -39,7 +39,7 @@ def kapuze(f, m, farbe, toenen=False):   # Gugel: enge Stoffhaube
         for t in f.teile[a:]: t['mal'] = lambda p, n: L.stoff(p, farbe, toenen, None, 1.4, 4)
 # ---------- Familien ----------
 def rom(f, n):
-    kopf(f, 1); gesicht(f, 2 | 8, bart=.75, haarf=GRAU if n == 'A1_triarius' else BRAUN, alter=.85)
+    kopf(f, 1); gesicht(f, 2 | 8, bart=.2, haarf=GRAU if n == 'A1_triarius' else BRAUN, alter=.85)   # Römer überwiegend rasiert (29.12.)
     haube(f, 2, 'bronze', kamm=(.075, .015, (.10, .08, .08)), spitz=.86, top=1.80, knauf=0, nackenschutz=.03, braue=True)
     with nur(f, 4): T.helm_montefortino(f, schmuck='schweif', farbe=(.42, .09, .06))
     haube(f, 8, 'eisen' if n == 'A1_legion' else 'bronze', spitz=.95, top=1.79, knauf=.035, nackenschutz=.05, stirnband=True)

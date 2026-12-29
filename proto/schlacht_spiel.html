@@ -1557,6 +1557,8 @@ if(blN<1.0){mat4 skO=skinClip(aAnimAlt+zv,mod(aLoop.y,2.0));skM=skO+(skM-skO)*bl
 if(aVG<254.5&&mod(floor(aVG/exp2(lk)+0.001),2.0)<0.5)skM=mat4(0.0);`;
 /* 28.12.: Elefantenführer (aLoop.y+2) spreizen die Beine um den breiten Hals, sonst verschwinden sie im Tier. Knochen 2–5 und 27–30 = Beine */
 const SPREIZ=`if(aLoop.y>1.5){float bw=0.0;for(int i=0;i<4;i++){float b=aBone[i];if((b>1.5&&b<5.5)||(b>26.5&&b<30.5))bw+=aWeight[i];}transformed.x+=sign(position.x)*bw*.27*clamp((.99-transformed.y)/.34,0.0,1.0);}
+if(uLooks>0.5&&aLoop.x>2.0){float hw=0.0;for(int i=0;i<4;i++){if(aBone[i]<0.5)hw+=aWeight[i];}   // 29.12. Einwohner unterwegs: der Rock schwingt verzögert nach (nur Stoff hängt am Becken)
+float rk=smoothstep(0.0,0.5,hw)*smoothstep(1.0,0.45,position.y),ph=6.2832*fract(max(uTime-aAnim.z,0.0)*aAnim.w*30.0/aAnim.y)*2.0;transformed.z+=rk*.045*sin(ph-1.4);transformed.x+=rk*.022*sin(ph*.5-1.0);}
 if(aLoop.w>0.5){float sx=mod(aLoop.w,256.0)/200.0-0.635,sz=floor(aLoop.w/256.0)/200.0-0.635,hh=max(transformed.y-0.45,0.0);transformed.x+=sx*hh;transformed.z+=sz*hh;transformed.y-=length(vec2(sx,sz))*0.15*clamp(transformed.y,0.0,1.0);}`;   // Treffer (aLoop.w): Oberkörper gibt nach, die Unterschenkel bleiben stehen
 let BLOCK=0;const GEW={value:null};   // Zeilen je Haltungsblock (b2_zivil); Webstruktur fuer Stoff in der Naehe (ambientCG Fabric030, CC0)
 function bewegung(d,b64){if(d.block)BLOCK=d.block;   // b2_*.json -> Animations-Textur (4 Spalten je Knochen, three-Achsen) wie bisher
@@ -12360,12 +12362,16 @@ return{bauen,belegt,figur:(x,z,ry,h,g)=>{K=HAUS.kit;figur(x,z,ry,h,g);}};})();
 /* ====================================================================================================
    EINWOHNER der Besuchsstadt (28.12.2026, einfache Fassung): vorhandene Körper in ziviler Kleidung (dev/pc/figur2/zivil.py).
    Gehen, tragen, stehen im Gespräch, verkaufen, arbeiten. Keine Kampfrechnung. Schrittgeschwindigkeit und Bewegungsbild sind gekoppelt.
+   29.12.: Standbein/Spielbein, Gespräche mit Wechsel des Sprechers, fünf Traglasten (Griffe in lasten.py/zivil_bew.py), Statur je Person.
    ==================================================================================================== */
 const STADTLEUTE=(()=>{
 const KITS=['Z_mann','Z_alt','Z_arbeiter','Z_traeger','Z_haendler','Z_frau','Z_matrone'];
 const FARBEN=['#d8cbae','#c3a878','#8e3f2c','#6f7550','#8a6a48','#64788a','#a5653a','#e2d9c4','#7a5a6a','#9c8a68','#b0894a','#59636a'];
 const PAL={value:[]},ZEIT={value:0},CAP=96,GEHV=1.12;
-let clips=null,netze=null,fleck=null,L=[],ST=null,frei=null,uhr=0,rs=5;
+let clips=null,netze=null,fleck=null,L=[],ST=null,frei=null,uhr=0,rs=5,RUNDEN=[];
+/* wer steht: Träger behalten die Last oben (eigene Bewegung), die übrigen nehmen ihre Standart */
+const ruhe=a=>a.gang&&a.gang.startsWith('tragen')?a.gang+'_steht':a.stand;
+const tempo=(n,w)=>w*((clips[n]||{}).tempo||1),schritt=n=>(clips[n]||{}).speed||GEHV;
 const z=()=>{rs=(rs*16807)%2147483647;return rs/2147483647;},zw=(a,b)=>a+(b-a)*z(),wahl=a=>a[Math.floor(z()*a.length)%a.length];
 async function laden(){
   const basis=AS+'figuren/';PAL.value=FARBEN.map(h=>new THREE.Color(h).convertSRGBToLinear());
@@ -12400,13 +12406,18 @@ let ziele=[],FO=null;
 const freiOrt=(x,zz)=>{const k=nahFrei(x,zz);return k<0?null:mitte(k);};
 const zufallsZiel=(x,zz,weit)=>{for(let i=0;i<30;i++){const q=FO&&z()<.75?[FO.x+zw(-24,24),FO.z+zw(-24,24)]:z()<.7?wahl(ziele):[x+zw(-weit,weit),zz+zw(-weit,weit)];const d=Math.hypot(q[0]-x,q[1]-zz);if(d<8||d>weit*1.6)continue;const p=freiOrt(q[0]+zw(-2,2),q[1]+zw(-2,2));if(p)return p;}return freiOrt(x+zw(-12,12),zz+zw(-12,12));};
 const person=(kit,x,zz,dreh,clip,extra)=>{if(L.some(o=>Math.hypot(o.x-x,o.z-zz)<.55))return null;
-  if(!(extra&&extra.art==='geht'))for(let i=0;i<KITS.length&&L.some(o=>o.art==='steht'&&o.kit===kit&&Math.hypot(o.x-x,o.z-zz)<1.15);i++)kit=(kit+1)%KITS.length;const gr=kit>=5?zw(.91,.96):zw(.95,1.04),a=Object.assign({kit,x,z:zz,dreh,gr,clip,alt:clip,seit:-zw(0,9),wechsel:-9,w:zw(.9,1.1),ton:[Math.floor(z()*FARBEN.length),Math.floor(z()*FARBEN.length),zw(.85,1.15),zw(.85,1.1)],weg:null,pause:0,art:'steht'},extra||{});L.push(a);return a;};
+  if(!(extra&&extra.art==='geht'))for(let i=0;i<KITS.length&&L.some(o=>o.art==='steht'&&o.kit===kit&&Math.hypot(o.x-x,o.z-zz)<1.15);i++)kit=(kit+1)%KITS.length;
+  const gr=kit>=5?zw(.89,.98):kit===1?zw(.92,1):zw(.93,1.07), br=kit===3?zw(1,1.1):kit>=5?zw(.93,1.06):zw(.91,1.1),
+    a=Object.assign({kit,x,z:zz,dreh,gr,br,stand:wahl(['stehen','stehen','stehen_b','stehen_c']),clip,alt:clip,seit:-zw(0,9),wechsel:-9,w:zw(.9,1.1),
+    ton:[Math.floor(z()*FARBEN.length),Math.floor(z()*FARBEN.length),zw(.85,1.15),zw(.85,1.1)],weg:null,pause:0,art:'steht'},extra||{});
+  if(a.art==='geht')a.clip=a.alt=ruhe(a);else if(clip==='stehen')a.clip=a.alt=a.stand;else if(clip==='stehen_b'&&z()<.5)a.clip=a.alt='stehen_c';
+  a.w=zw(.9,1.1);L.push(a);return a;};
 const setze=(a,clip,w)=>{if(a.clip===clip){return;}a.alt=a.clip;a.wOld=a.w;a.seitAlt=a.seit;a.clip=clip;a.seit=uhr-zw(0,1);a.wechsel=uhr;if(w!=null)a.w=w;};
-function start(st,freiFn){FO=null;ST=st;frei=freiFn;rs=90+st.plan.saat*13;uhr=0;L=[];gitter();const R=ST.RI,g=ST.g,anzahl=[60,86,108][g];
+function start(st,freiFn){FO=null;ST=st;frei=freiFn;rs=90+st.plan.saat*13;uhr=0;L=[];RUNDEN=[];gitter();const R=ST.RI,g=ST.g,anzahl=[60,86,108][g];
   ziele=[];for(let i=0;i<10;i++){const a=i/10*TAU;ziele.push([R.cx+Math.sin(a)*R.PR*.7,R.cz+Math.cos(a)*R.PR*.7]);}
   for(const a of R.stra)for(let q=R.PR+6;q<R.rmax-14;q+=9){const P=R.st(a,q);ziele.push([P[0],P[1]]);}
   for(const I of ST.info)ziele.push([I.x+Math.sin(I.ry)*(I.ht+3),I.z+Math.cos(I.ry)*(I.ht+3)]);
-  const um=(x,zz,n,r,kits)=>{const p=freiOrt(x,zz);if(!p)return;const d0=z()*TAU;for(let i=0;i<n;i++){const w=d0+i*TAU/n+zw(-.2,.2),q=[p[0]+Math.sin(w)*r,p[1]+Math.cos(w)*r];if(!F[zelle(q[0],q[1])])continue;person(kits[(i+L.length)%kits.length],q[0],q[1],w+PI,i===0?'reden':i===1?(z()<.5?'stehen':'reden_b'):'stehen_b');}};
+  const um=(x,zz,n,r,kits)=>{const p=freiOrt(x,zz);if(!p)return;const d0=z()*TAU,G=[];RUNDEN.push({g:G,t:zw(1,6),s:0});for(let i=0;i<n;i++){const w=d0+i*TAU/n+zw(-.2,.2),q=[p[0]+Math.sin(w)*r,p[1]+Math.cos(w)*r];if(!F[zelle(q[0],q[1])])continue;const a=person(kits[(i+L.length)%kits.length],q[0],q[1],w+PI,i===0?(z()<.5?'reden':'reden_b'):i===1?'zuhoeren':'stehen_b');if(a){a.dreh0=a.dreh;G.push(a);}}};
   /* Gespräche: auf dem Forum, an den Torstraßen */
   um(R.cx+R.PR*.3,R.cz+R.PR*.45,3,.75,[0,1,6]);um(R.cx-R.PR*.5,R.cz+R.PR*.1,2,.7,[5,6]);um(R.cx+R.PR*.1,R.cz-R.PR*.55,3,.8,[1,4,0]);
   um(R.cx-R.PR*.2,R.cz+R.PR*.3,3,.75,[5,1,4]);um(R.cx+R.PR*.45,R.cz-R.PR*.15,2,.65,[6,0]);   // Forum belebter
@@ -12430,10 +12441,11 @@ function start(st,freiFn){FO=null;ST=st;frei=freiFn;rs=90+st.plan.saat*13;uhr=0;
     if(z()<.85&&frei(S.x+vx*1.35,S.z+vz*1.35)){person(wahl([0,5,6,1]),S.x+vx*1.35+vz*zw(-.6,.6),S.z+vz*1.35-vx*zw(-.6,.6),S.ry+PI+zw(-.3,.3),z()<.5?'stehen':'reden_b');n++;}}
   for(const A of ST.arbeit||[]){const p=freiOrt(A[0],A[1]);if(p)person(2,p[0],p[1],Math.atan2(A[2]-p[0],A[3]-p[1]),'arbeiten',{fest:1});}
   /* Unterwegs */
-  const gang=[[0,'gehen'],[5,'gehen'],[3,'tragen_korb'],[2,'tragen_schulter'],[3,'tragen_schulter'],[1,'gehen_b'],[6,'gehen'],[4,'tragen_korb'],[2,'gehen'],[5,'gehen_b']];
+  /* je Kit nur passende Lasten: 3 Amphore, 2 Sack, 4 Korb, 5 Krug auf dem Kopf (nur Z_frau), 0 Joch */
+  const gang=[[0,'gehen'],[5,'gehen'],[3,'tragen_schulter'],[2,'tragen_schulter'],[5,'tragen_kopf'],[1,'gehen_b'],[6,'gehen'],[4,'tragen_korb'],[2,'gehen'],[5,'gehen_b'],[0,'tragen_joch'],[0,'gehen_b']];
   for(let i=0;L.length<anzahl&&i<2000;i++){const[k,c]=gang[i%gang.length],m=ziele[(i*7)%ziele.length],j=4+i/40,p=freiOrt(m[0]+zw(-j,j),m[1]+zw(-j,j));if(!p||L.some(o=>Math.hypot(o.x-p[0],o.z-p[1])<(i<400?2.2:1.1)))continue;
-    person(k,p[0],p[1],z()*TAU,'stehen',{art:'geht',gang:c,v:zw(.95,1.3)*(k===1?.75:1),pause:z()<.8?0:zw(1,6),spur:zw(.25,.7)});}
-  for(let i=0;i<L.length;i++)if(L[i].art==='geht'&&!L[i].pause){const a=L[i];a.weg=suche(a.x,a.z,...zufallsZiel(a.x,a.z,40));if(a.weg){a.clip=a.alt=a.gang;a.w=a.v/(GEHV*a.gr);a.dreh=Math.atan2(a.weg[0][0]-a.x,a.weg[0][1]-a.z);}}}
+    person(k,p[0],p[1],z()*TAU,'stehen',{art:'geht',gang:c,v:zw(.95,1.3)*(k===1?.75:c.startsWith('tragen')?.82:1),pause:z()<.8?0:zw(1,6),spur:zw(.25,.7)});}
+  for(let i=0;i<L.length;i++)if(L[i].art==='geht'&&!L[i].pause){const a=L[i];a.weg=suche(a.x,a.z,...zufallsZiel(a.x,a.z,40));if(a.weg){a.clip=a.alt=a.gang;a.w=a.v/(schritt(a.gang)*a.gr);a.dreh=Math.atan2(a.weg[0][0]-a.x,a.weg[0][1]-a.z);}}}
 /* nicht auf der Kante eines belegten Felds */
 const ganz=(x,zz)=>frei(x-.01,zz-.01)&&frei(x+.01,zz+.01)&&frei(x-.01,zz+.01)&&frei(x+.01,zz-.01);
 /* ---------- Wer weit weg und nicht zu sehen ist, taucht in der Nähe wieder auf ---------- */
@@ -12447,13 +12459,19 @@ function umziehen(cam,nah){if(!nah)return;vf.set(0,0,-1).applyQuaternion(cam.qua
     for(let i=0;i<14;i++){const r=i<9?zw(-22,22):zw(-32,32),t=zw(-13,i<9?18:30),x=FO.x+vx*t-vz*r,zz=FO.z+vz*t+vx*r,k=zelle(x,zz);if(!F[k])continue;const dc=Math.hypot(x-cx,zz-cz);
       if(dc<4||(!sprung&&dc<24&&sieht(x,zz))||L.some(o=>o!==a&&Math.hypot(o.x-x,o.z-zz)<1.2))continue;
       a.x=x;a.z=zz;a.weg=null;a.pause=0;a.cp=null;a.ct=0;a.stau=0;const p=zufallsZiel(x,zz,40);a.weg=p&&suche(x,zz,p[0],p[1]);
-      if(a.weg){a.clip=a.alt=a.gang;a.w=a.wOld=a.v/(GEHV*a.gr);a.dreh=Math.atan2(a.weg[0][0]-x,a.weg[0][1]-zz);}else{a.clip=a.alt='stehen';}rest--;break;}}}
+      if(a.weg){a.clip=a.alt=a.gang;a.w=a.wOld=a.v/(schritt(a.gang)*a.gr);a.dreh=Math.atan2(a.weg[0][0]-x,a.weg[0][1]-zz);}else{a.clip=a.alt=ruhe(a);}rest--;break;}}}
+/* ---------- Gespräche: einer spricht (mit Gesten und Pausen), die anderen hören zu und wenden sich ihm zu ---------- */
+function runden(dt){for(const R of RUNDEN){const G=R.g;if(G.length<2)continue;
+  if((R.t-=dt)<=0){R.t=zw(4,9);R.s=(R.s+1+Math.floor(z()*(G.length-1)))%G.length;const S=G[R.s];
+    G.forEach(a=>{setze(a,a===S?(z()<.55?'reden':'reden_b'):z()<.6?'zuhoeren':a.stand,zw(.9,1.1));if(a===S)a.seit=uhr;});}
+  const S=G[R.s];for(const a of G){const w=a===S?a.dreh0:a.dreh0+Math.max(-.4,Math.min(.4,Math.atan2(Math.sin(Math.atan2(S.x-a.x,S.z-a.z)-a.dreh0),Math.cos(Math.atan2(S.x-a.x,S.z-a.z)-a.dreh0))));
+    a.dreh+=(w-a.dreh)*Math.min(1,dt*1.4);}}}
 /* ---------- je Bild ---------- */
 const m4=new THREE.Matrix4(),qu=new THREE.Quaternion(),ve=new THREE.Vector3(),sk=new THREE.Vector3(),YA=new THREE.Vector3(0,1,0),kugel=new THREE.Sphere(new THREE.Vector3(),1.4),frust=new THREE.Frustum(),pm=new THREE.Matrix4();
 function tick(dt,cam,ruht){if(!netze||!ST)return;uhr+=dt;ZEIT.value=uhr;let planen=2;const cx=cam.position.x,cz=cam.position.z,nah=cam.position.y-ST.y<6;
-  umziehen(cam,nah);
+  umziehen(cam,nah);runden(dt);
   for(const a of L){if(a.art!=='geht')continue;
-    if(!a.weg){a.pause-=dt;setze(a,'stehen',1);if(a.pause<=0&&planen>0){planen--;const p=zufallsZiel(a.x,a.z,40);a.weg=p&&suche(a.x,a.z,p[0],p[1]);if(!a.weg)a.pause=1;}continue;}
+    if(!a.weg){a.pause-=dt;setze(a,ruhe(a),1);if(a.pause<=0&&planen>0){planen--;const p=zufallsZiel(a.x,a.z,40);a.weg=p&&suche(a.x,a.z,p[0],p[1]);if(!a.weg)a.pause=1;}continue;}
     /* kommt jemand nicht voran: neuer Weg, und kurz ohne Ausweichen durch das Gedränge */
     a.ct=(a.ct||0)+dt;a.durch=Math.max(0,(a.durch||0)-dt);if(a.ct>4){if(a.cp&&Math.hypot(a.x-a.cp[0],a.z-a.cp[1])<.8){a.durch=3;a.weg=null;a.pause=.1;
         /* zweimal in Folge festgefahren: ein paar Schritte weiter neu ansetzen */
@@ -12466,10 +12484,10 @@ function tick(dt,cam,ruht){if(!netze||!ST)return;uhr+=dt;ZEIT.value=uhr;let plan
     let aus=false;
     if(nah&&Math.hypot(cx-a.x,cz-a.z)<1.5&&(cx-a.x)*vx+(cz-a.z)*vz>0){const s0=(cx-a.x)*vz-(cz-a.z)*vx>0?-1:1;
       for(const q of[s0*1.2,-s0*1.2,s0*2,-s0*2]){const w2=w+q;if(ganz(a.x+Math.sin(w2)*.6,a.z+Math.cos(w2)*.6)){w=w2;vx=Math.sin(w);vz=Math.cos(w);aus=true;break;}}
-      if(!aus){setze(a,'stehen',1);continue;}}
+      if(!aus){setze(a,ruhe(a),1);continue;}}
     for(const o of L){if(a.durch)break;if(o===a)continue;const ex=o.x-a.x,ez=o.z-a.z,r=ex*ex+ez*ez;if(r<.8&&ex*vx+ez*vz>.12){const w2=w+(ex*vz-ez*vx>0?-1:1)*.9;if(frei(a.x+Math.sin(w2)*.6,a.z+Math.cos(w2)*.6)){w=w2;vx=Math.sin(w);vz=Math.cos(w);}tempo=.7;break;}}
     const e=Math.atan2(Math.sin(w-a.dreh),Math.cos(w-a.dreh));a.dreh+=Math.max(-dt*5,Math.min(dt*5,e));
-    setze(a,a.gang,a.v/(GEHV*a.gr));
+    setze(a,a.gang,a.v/(schritt(a.gang)*a.gr));
     const st=a.v*dt*tempo*(Math.abs(e)>1.6?.35:1);let nx=a.x+vx*st,nz=a.z+vz*st;
     /* nie in eine Wand: sonst gerade auf den Wegpunkt, sonst neu suchen */
     if(!ganz(nx,nz)){nx=a.x+lx/ld*st;nz=a.z+lz/ld*st;if(!ganz(nx,nz)){const k=nahFrei(a.x,a.z),c=k>=0?mitte(k):null;if(c&&Math.hypot(c[0]-a.x,c[1]-a.z)>.6&&a.weg.length>1){a.weg=[c];continue;}if(c){a.x=c[0];a.z=c[1];}a.weg=null;a.pause=.2;continue;}}
@@ -12482,9 +12500,10 @@ function tick(dt,cam,ruht){if(!netze||!ST)return;uhr+=dt;ZEIT.value=uhr;let plan
   pm.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);frust.setFromProjectionMatrix(pm);
   const zahl=netze.map(()=>[0,0,0]);let f=0;
   for(const a of L){kugel.center.set(a.x,ST.y+1,a.z);if(!frust.intersectsSphere(kugel))continue;const d=Math.hypot(a.x-cx,cam.position.y-ST.y-1,a.z-cz),st=d<11?0:d<30?1:2,m=netze[a.kit][st],i=zahl[a.kit][st]++;
-    qu.setFromAxisAngle(YA,a.dreh);ve.set(a.x,ST.y+.02,a.z);sk.setScalar(a.gr);m4.compose(ve,qu,sk);m.setMatrixAt(i,m4);
+    qu.setFromAxisAngle(YA,a.dreh);ve.set(a.x,ST.y+.02,a.z);sk.set(a.gr*a.br,a.gr,a.gr*a.br);m4.compose(ve,qu,sk);m.setMatrixAt(i,m4);
     const c=clips[a.clip],o=clips[a.alt],g=m.geometry.attributes,A=g.aAnim.array,B=g.aAnimAlt.array,Lp=g.aLoop.array,T=g.aTon.array,j=i*4;
-    A[j]=c.row;A[j+1]=c.len;A[j+2]=a.seit;A[j+3]=a.w;B[j]=o.row;B[j+1]=o.len;B[j+2]=a.seitAlt!=null?a.seitAlt:a.seit;B[j+3]=a.wOld!=null?a.wOld:a.w;Lp[j]=1;Lp[j+1]=1;Lp[j+2]=a.wechsel;Lp[j+3]=0;
+    A[j]=c.row;A[j+1]=c.len;A[j+2]=a.seit;A[j+3]=tempo(a.clip,a.w);B[j]=o.row;B[j+1]=o.len;B[j+2]=a.seitAlt!=null?a.seitAlt:a.seit;B[j+3]=tempo(a.alt,a.wOld!=null?a.wOld:a.w);Lp[j]=a.v&&a.weg?3:1;   /* 3 statt 1: unterwegs, der Rock schwingt nach (Schleife bleibt, nur x>2 liest der Kern) */
+    Lp[j+1]=1;Lp[j+2]=a.wechsel;Lp[j+3]=0;
     T[j]=a.ton[0];T[j+1]=a.ton[1];T[j+2]=a.ton[2];T[j+3]=a.ton[3];
     sk.setScalar(1);ve.y=ST.y+.035;m4.compose(ve,qu,sk);fleck.setMatrixAt(f++,m4);}
   netze.forEach((K,k)=>K.forEach((m,st)=>{m.count=zahl[k][st];m.visible=m.count>0;m.instanceMatrix.needsUpdate=true;for(const n of['aAnim','aAnimAlt','aLoop','aTon'])m.geometry.attributes[n].needsUpdate=true;}));
