@@ -12,7 +12,7 @@ const HEER={0:['A1_legion','A7_hoplit','A1_hastatus','rom','latein'],2:['M2_ritt
  const bild=async(n,a,e,d,x,z)=>{await p.evaluate(([a,e,d,x,z])=>SCHLACHT.kamera(a,e,d,x,z),[a,e,d,x,z]);await p.waitForTimeout(3000);await p.screenshot({path:`/tmp/bild_ru_${M}_${n}.jpg`,quality:90,timeout:300000});console.log('Bild',n,JSON.stringify(await p.evaluate(()=>SCHLACHT.zeichnen)));};
  const units=()=>p.evaluate(()=>SCHLACHT.units.map(u=>({i:u.i,s:u.side,x:u.cx,z:u.cz,f:u.f,p:u.def&&(u.def.paket||u.def.pakId),ids:u.occ.slice()})));
  const mann=(u,w)=>p.evaluate(([u,w])=>{const fx=Math.sin(u.f+w),fz=Math.cos(u.f+w);let b=null,m=-1e9;for(const id of u.ids){if(id<0)continue;const s=SCHLACHT.soldat(id),v=(s.x-u.x)*fx+(s.z-u.z)*fz;if(v>m){m=v;b=[s.x,s.z];}}return b;},[u,w]);
- if(SZ==='nah')for(ep of[0,2,3]){await lade();const U=await units();console.log('Pakete',U.map(u=>u.p).join(' '));
+ if(SZ==='nah')for(ep of(process.argv[4]||"0,2,3").split(",").map(Number)){await lade();const U=await units();console.log('Pakete',U.map(u=>u.p).join(' '));
    for(let k=0;k<3;k++){const u=U[k];for(const[n,w,a]of[['vorn',.6,.35],['seite',1.5,1.6],['hinten',3.14,2.85]]){const c=await mann(u,w);await bild(`e${ep}_${k}_${n}`,u.f+a,.3,5,c[0],c[1]);}}
    await bild(`e${ep}_fern`,U[1].f+.5,.5,32,U[1].x,U[1].z);}
  if(SZ==='tote')for(const gel of['plain','mountain']){ep=0;await lade('&gel='+gel);const U=await units(),u=U[0];

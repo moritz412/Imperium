@@ -181,7 +181,8 @@ if(nf>.01){vec3 rp=vRu+vec3(vGr*9.0,0.0,vGr*5.0);
 if(gStoff>.01){float a=nz1(rp*vec3(17.0,3.6,17.0)),b=nz1(rp*vec3(39.0,8.0,39.0)+a*1.6);gFalt=(a*.65+b*.35)*gStoff;bc*=1.0+(gFalt/gStoff-.5)*.34*gStoff;bc*=1.0-.09*(1.0-.7*hlt)*gStoff*smoothstep(.50,.80,nz1(rp*3.0));}   // 29.12.: Tücher sahen gefleckt aus
 if(gHaut>.01){float a=nz1(rp*vec3(24.0,17.0,24.0)),b=nz1(rp*95.0);bc*=mix(vec3(1.0),mix(vec3(.74,.64,.54),vec3(1.08,1.02,.98),smoothstep(.28,.62,a)),gHaut*nf*.6);bc*=1.0+(b-.5)*.2*gHaut*nf;tr.g=mix(tr.g,.40+.26*a,gHaut*nf*.8);}}}
 if(gStoff>.01)webe(gStoff,tn,bc);
-{float me=smoothstep(.35,.6,tr.b)*(1.0-smoothstep(.2,.35,mk)),le=(1.0-smoothstep(.10,.2,tr.b))*(1.0-smoothstep(.2,.35,mk))*(1.0-gHaut)*(1.0-gKopf)*smoothstep(.44,.52,tr.g)*(1.0-smoothstep(.70,.80,tr.g));if(max(me,le)>.01)werk(me,le,bc,tr.g);}
+{float gm=smoothstep(.12,.40,tr.b)*(1.0-smoothstep(.2,.35,mk)),gg=dot(bc,vec3(.3,.59,.11));if(bc.b>bc.r*.92)bc=mix(bc,gg*vec3(1.10,1.0,.86),gm);   // 29.12.: Stahl war tiefblau (kühle Schattenfarbe auf bläulichem Eisen) – warmes Grau hebt das auf, Bronze bleibt
+float me=smoothstep(.35,.6,tr.b)*(1.0-smoothstep(.2,.35,mk)),le=(1.0-smoothstep(.10,.2,tr.b))*(1.0-smoothstep(.2,.35,mk))*(1.0-gHaut)*(1.0-gKopf)*smoothstep(.44,.52,tr.g)*(1.0-smoothstep(.70,.80,tr.g));if(max(me,le)>.01)werk(me,le,bc,tr.g);}
 `}
 ${R?RUE_GLSL:''}
 {float fl=texture2D(tN,vU2*3.1+vGr*1.7).r*.6+texture2D(tR,vU2*5.3+vGr).r*.4,sl=smoothstep(.95,.08,vSm.x+(fl-.5)*.7)*(.22+.4*vSm.y+.3*vZei);   // Schlamm an Beinen und Schildrand, mit der Schlacht mehr
