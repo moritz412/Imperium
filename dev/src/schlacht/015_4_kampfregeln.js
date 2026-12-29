@@ -67,6 +67,10 @@ function soldatWeg(i){   // Flüchtling verlässt das Feld
   const u=U[sUnit[i]];sSt[i]=S_WEG;slotFrei(u,i);u.strength--;u.fled++;
   if(u.strength<=0){u.strength=0;u.state='geflohen';}
 }
+/* Lösen auf Angriffsbefehl: kämpft die Einheit schon überwiegend gegen T? · Ende des Abzugs beim neuen Ziel · wer ein befohlenes Ziel hat, lässt sich erst auf Armlänge von anderen fangen (befZ setzt nur angriff() der Spielerseite) */
+function fechtMit(u,T){let a=0,b=0;for(let s=0;s<PRO;s++){const id=u.occ[s];if(id<0||sSt[id]!==S_KAMPF)continue;const j=sFoe[id];if(j<0)continue;a++;if(sUnit[j]===T.i)b++;}return a?b*3>=a:Math.hypot(T.mx-u.mx,T.mz-u.mz)<u.rz+T.rz+7;}
+function abzugTick(u,dt){const T=u.atkT>=0?U[u.atkT]:null;u.abzT-=dt;if(!T||gone(T)||u.abzT<=0||Math.hypot(T.mx-u.mx,T.mz-u.mz)<u.rz+T.rz+9){u.abzT=0;u.abzug=false;}}
+const KNAPP2=11.6,laesst=(u,v,d2)=>u.befZ>=0&&u.befZ===u.atkT&&u.atkT!==v.i&&v.atkT!==u.i&&!u.engaged&&u.hasDest&&d2>KNAPP2;
 function beginEngage(u){
   let foe=null,bd=1e9;
   for(const v of U){if(v.side===u.side||gone(v))continue;const d=Math.hypot(v.mx-u.mx,v.mz-u.mz);if(d<bd){bd=d;foe=v;}}
@@ -619,6 +623,7 @@ function kampfTick(dt){
   for(const e of U){if(!e.def.kamel||gone(e)||e.state==='flieht')continue;for(const v of U)if(v.side!==e.side&&!gone(v)&&v.def.reit&&!v.ele&&!v.def.kamel&&Math.hypot(v.mx-e.mx,v.mz-e.mz)<24){v.scheu=1;v.morale-=.25*dt/ZK;}}   // Pferde scheuen vor Kamelen
   for(const u of U){if(gone(u)||u.state==='flieht')continue;
     for(const v of U){if(v.side===u.side||gone(v))continue;if(Math.hypot(u.mx-v.mx,u.mz-v.mz)<55){u.nahF=true;break;}}}
+  for(const u of U)if(u.abzT>0)abzugTick(u,dt);
   // --- Kontakt (Raster) : Feind näher als 6 m
   for(let i=0;i<NA;i++){
     if(sSt[i]>S_KAMPF)continue;
@@ -629,7 +634,7 @@ function kampfTick(dt){
       for(let j=cHead[gz*GW+gx];j>=0;j=sNext[j]){
         if(sSide[j]===side||sSt[j]>S_FLIEH)continue;
         const dx=sX[j]-sX[i],dz=sZ[j]-sZ[i];
-        if(dx*dx+dz*dz<KONT_R2){if(WA&&wandTrennt(sX[i],sZ[i],sX[j],sZ[j]))continue;u.kontakt=true;const v=U[sUnit[j]];if(v.state!=='flieht'&&v.sperre<=0&&!((v.loesen||v.abzug)&&v.hasDest))v.kontakt=true;break found;}
+        if(dx*dx+dz*dz<KONT_R2){if(WA&&wandTrennt(sX[i],sZ[i],sX[j],sZ[j]))continue;const v=U[sUnit[j]],d2=dx*dx+dz*dz;if(laesst(u,v,d2))continue;u.kontakt=true;if(v.state!=='flieht'&&v.sperre<=0&&!laesst(v,u,d2)&&!((v.loesen||v.abzug)&&v.hasDest))v.kontakt=true;break found;}
       }
     }
   }
@@ -726,6 +731,7 @@ function kampfTick(dt){
       if(u.pr>.3)u.morale-=MV_UEBER*u.pr*dt/ZK;                 // Übermacht im Zweikampf
       if(u.flank>1)u.morale-=(u.linie?(u.flank>1.6?MV_RUECKEN:MV_FLANKE):1.5)*formFlankMut(u)*frisch(u)*dt/ZK;      // Flanke / Rücken (im Sturm für frische Einheiten gedämpft)
       if(u.linie&&u.lnN)u.morale-=MV_MUEDE*(.5+u.muede)*dt/ZK;   // Zermürbung
+      if(u.fern&&!u.bajo&&!F.fern&&!WA&&(u.ein.epoche|0)<4)u.morale-=MV_SCHUETZ*(F.reit?1.5:1)*dt/ZK;   // 29.12.: Schützen mit Messer und Kurzschwert halten einer Nahkampftruppe nicht stand
     }else if(!u.engaged){u.morale=Math.min(u.def.mor,u.morale+(u.beschuss>0&&!WA?.3:1.2)*dt/ZK);}   // unter Beschuss fasst sich kaum jemand
     if(u.druck)u.morale-=u.druck*dt;   // nur für Tests: gleichmäßiger Moralverlust je Sekunde
     if(u.aura>0||u.zaeh<1){const d=u.morale-u.m0;if(d<0)u.morale=u.m0+d*(1-.35*u.aura)*u.zaeh;   // Aura: Moralverlust ×0,65 (bei Stärke 1), Erholung schneller

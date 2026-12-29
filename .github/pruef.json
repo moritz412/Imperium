@@ -1,0 +1,1 @@
+[{"n": "loesen", "c": "node -r ./cloud.js loesen_t.js"}, {"n": "bal", "c": "node -r ./cloud.js schlacht_balance_t.js 6 8772 sp_hastati,p_hastati_kelten,p_veles_hastati,p_hastati_phalanx ki"}]
