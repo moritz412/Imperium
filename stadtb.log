@@ -1,0 +1,53 @@
+PLAN klein {"v":1,"ort":"Roma","saat":11,"kultur":"rom","epoche":0,"groesse":1,"festung":{"stufe":0,"art":"stein"},"viertel":{"markt":{"w":null,"s":0},"handwerk":{"w":null,"s":0},"heer":{"w":null,"s":1},"geist":{"w":null,"s":1}},"wahrzeichen":[],"schaeden":{},"stimmung":"ruhe","jahreszeit":"sommer","wetter":"regen"}
+PLAN gross {"v":1,"ort":"Roma","saat":11,"kultur":"rom","epoche":0,"groesse":3,"festung":{"stufe":3,"art":"stein"},"viertel":{"markt":{"w":"volk","s":3},"handwerk":{"w":"waffen","s":2},"heer":{"w":"fuss","s":3},"geist":{"w":"glaube","s":3}},"wahrzeichen":["amphi","aquae"],"schaeden":{},"stimmung":"ruhe","jahreszeit":"sommer","wetter":"regen"}
+PASS Stadtplan liest nur (Spielstand unverändert)
+PASS gleicher Stand -> gleicher Plan
+PASS zwei Spielstände -> zwei verschiedene Pläne
+PASS nur Rom in der Antike unterstützt
+PASS Zustände aus dem Spielstand: Hunger, Bau, Fest  ["hunger",true,"fest"]
+SPEICHER vor {"geo":204,"tex":33,"prog":35,"heapMB":253,"enc":3000,"tm":0,"bel":1,"sh":false}
+LADEZEIT Besuch 1 45.664 s
+BESUCH 1 {"antik":true,"offen":true,"mauern":0,"frei":true,"leute":60,"bauten":["Marktplatz","Werkplatz","Kaserne","Kleiner Tempel","Curia","Tempel am Forum"],"mem":{"aufrufe":84,"dreiecke":631734,"geometrien":114,"texturen":52},"sichtbar":["Zurück"]}
+PASS Besuch 1: Straße steht, Leute da, nur Zurück als Knopf  [60,["Zurück"]]
+PASS Besuch 1: antike Stadt, keine Hausbilder einer anderen Epoche (auch nicht in der Ferne)  true
+PASS Besuch 1: Mauer nur mit Festung im Spielstand  [true,0]
+TIPP 1 heer [895.7430923288259,171.66690825297982,0.9565668408929756]
+PASS Besuch 1: Antippen zeigt die Karte des Viertels  {"an":true,"t":"Kaserne","z":"Legionslager I","kn":"Heer ausbauen","q":"heer"}
+PASS Besuch 1: zurück auf der Stadtseite   ["heer","stsz stvq vrt"]
+PASS Besuch 1: Spielstand unverändert
+SPEICHER nach 1 {"geo":107,"tex":33,"prog":38,"heapMB":371,"enc":3000,"tm":0,"bel":1,"sh":false,"ladeS":45.664}
+LADEZEIT Besuch 2 41.619 s
+BESUCH 2 {"antik":true,"offen":false,"mauern":3,"frei":true,"leute":108,"bauten":["Basilika","Speicher","Schmiede","Waffenlager","Kaserne","Großer Tempel des Iuppiter","Curia","Amphitheater","Wasserleitung","Tempel am Forum"],"mem":{"aufrufe":108,"dreiecke":1037100,"geometrien":142,"texturen":51},"sichtbar":["Zurück"]}
+PASS Besuch 2: Straße steht, Leute da, nur Zurück als Knopf  [108,["Zurück"]]
+PASS Besuch 2: antike Stadt, keine Hausbilder einer anderen Epoche (auch nicht in der Ferne)  true
+PASS Besuch 2: Mauer nur mit Festung im Spielstand  [false,3]
+TIPP 2 heer [898.4394463914731,172.64804630099954,0.9668678468840597]
+PASS Besuch 2: Antippen zeigt die Karte des Viertels  {"an":true,"t":"Kaserne","z":"Fußvolk III","kn":"Heer ausbauen","q":"heer"}
+PASS Besuch 2: zurück auf der Stadtseite   ["heer","stsz stvq vrt"]
+PASS Besuch 2: Spielstand unverändert
+SPEICHER nach 2 {"geo":108,"tex":33,"prog":38,"heapMB":424,"enc":3000,"tm":0,"bel":1,"sh":false,"ladeS":41.619}
+LADEZEIT Besuch 3 43.283 s
+BESUCH 3 {"antik":true,"offen":false,"mauern":3,"frei":true,"leute":108,"bauten":["Basilika","Speicher","Schmiede","Waffenlager","Kaserne","Großer Tempel des Iuppiter","Curia","Amphitheater","Wasserleitung","Tempel am Forum"],"mem":{"aufrufe":108,"dreiecke":1037100,"geometrien":143,"texturen":51},"sichtbar":["Zurück"]}
+PASS Besuch 3: Straße steht, Leute da, nur Zurück als Knopf  [108,["Zurück"]]
+PASS Besuch 3: antike Stadt, keine Hausbilder einer anderen Epoche (auch nicht in der Ferne)  true
+PASS Besuch 3: Mauer nur mit Festung im Spielstand  [false,3]
+TIPP 3 heer [898.4394463914731,172.64804630099954,0.9668678468840597]
+PASS Besuch 3: Antippen zeigt die Karte des Viertels  {"an":true,"t":"Kaserne","z":"Fußvolk III","kn":"Heer ausbauen","q":"heer"}
+PASS Besuch 3: zurück auf der Stadtseite (Karte des Viertels)  ["heer","stsz stvq vrt"]
+PASS Besuch 3: Spielstand unverändert
+SPEICHER nach 3 {"geo":109,"tex":33,"prog":38,"heapMB":424,"enc":3000,"tm":0,"bel":1,"sh":false,"ladeS":43.283}
+PASS Speicher nach dem dritten Besuch nicht gewachsen (Netze, Bilder, Heap)  [[107,33,371],[108,33,424],[109,33,424]]
+PASS Zeichner zurückgesetzt  [{"geo":204,"tex":33,"prog":35,"heapMB":253,"enc":3000,"tm":0,"bel":1,"sh":false},{"geo":109,"tex":33,"prog":38,"heapMB":424,"enc":3000,"tm":0,"bel":1,"sh":false,"ladeS":43.283}]
+PASS Baumenü markt: Viertelbild steht hinten  ["url(\"img/vr_rom_markt_2b.webp\")","1",1]
+PASS Baumenü handwerk: Viertelbild steht hinten  ["url(\"img/vr_rom_handwerk_2b.webp\")","1",1]
+PASS Baumenü heer: Viertelbild steht hinten  ["url(\"img/vr_rom_heer_3b.webp\")","1",1]
+PASS Baumenü geist: Viertelbild steht hinten  ["url(\"img/vr_rom_geist_1.webp\")","1",1]
+PASS Bauen: Bild blendet zum Nachher, „So wird es“  {"bau":true,"u":"img/vr_rom_geist_2a.webp","wird":true}
+PASS Festung: wieder das Menübild
+SPEICHER in der Schlacht {"geo":58,"tex":23,"prog":62,"heapMB":364,"enc":3001,"tm":4,"bel":1.152,"sh":false}
+PASS Danach normale Schlacht startet
+SPEICHER nach der Schlacht {"geo":4,"tex":0,"prog":38,"heapMB":364,"enc":3000,"tm":0,"bel":1,"sh":false}
+PASS Runde beenden geht noch  [1,2]
+PASS keine Seitenfehler  []
+34/34 bestanden
+ENDE 0 nach 725 s
