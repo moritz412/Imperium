@@ -15,7 +15,7 @@ if not os.path.exists(os.path.join(V,"ok2.txt")):   # Windows: die als "linux" m
 if not os.path.exists(os.path.join(V,"ok3.txt")):   # Triton fuer Windows (Kerne der 4-Bit-Fassung)
     if sh(UV,"pip","install","--python",PY,"triton-windows==3.5.1.post24") and sh(UV,"pip","install","--python",PY,"triton-windows"): sys.exit("Triton gescheitert")
     open(os.path.join(V,"ok3.txt"),"w").write("ok")
-LOG=open(os.path.join(J,"dienst.log"),"a",encoding="utf-8");D=subprocess.Popen([PY,"-u","-c","from tontaube.cli import main;main(['serve','--host','127.0.0.1','--port','8097'])"],env=E,cwd=J,stdout=LOG,stderr=subprocess.STDOUT);atexit.register(D.kill)
+LOG=open(os.path.join(J,"dienst.log"),"a",encoding="utf-8");D=subprocess.Popen([PY,"-u","-c","from pydub import AudioSegment as A;o=A.from_file;A.from_file=staticmethod(lambda f,format=None,**k:o(f,format or 'wav',**k));from tontaube.cli import main;main(['serve','--host','127.0.0.1','--port','8097'])"],env=E,cwd=J,stdout=LOG,stderr=subprocess.STDOUT);atexit.register(D.kill)
 def ruf(p,d=None,t=600):
     q=urllib.request.Request("http://127.0.0.1:8097"+p,data=json.dumps(d).encode() if d is not None else None,headers={"content-type":"application/json"});return json.load(urllib.request.urlopen(q,timeout=t))
 for k in range(360):
@@ -33,7 +33,7 @@ if probe:
     R={}
     for x in sorted(L,key=lambda x:-x.get("alarm",0)): R.setdefault(x["rolle"],[]).append(x)
     L=[x for r in R.values() for x in r[:4]]
-REF={r:base64.b64encode(open(os.path.join(H,"stimmref",r+".mp3"),"rb").read()).decode() for r in {x["rolle"] for x in L}}
+REF={r:base64.b64encode(open(os.path.join(H,"stimmref",r+".wav"),"rb").read()).decode() for r in {x["rolle"] for x in L}}
 ART={"erzaehler":dict(rate=1,pause=2,pitch_range=4),"kanzler":dict(rate=2,pause=1,pitch_range=4),"marschall":dict(rate=2,pause=1,pitch_range=4),"statthalter":dict(rate=2,pause=1,pitch_range=4),"diplomat":dict(rate=2,pause=1,pitch_range=4),"gelehrter":dict(rate=1,pause=2,pitch_range=4)}
 norm=lambda t:re.sub(r"[^a-zäöüß ]","",t.lower().replace("-"," ")).split()
 def hoeren(x,sr):
@@ -44,7 +44,7 @@ def sprechen(x,v):
     d=dict(text=x["text"],language="german",tag="conversational" if x.get("alarm") else "audiobook",voice_audio_b64=REF[x["rolle"]],controls=c,format="wav",temperature=[.7,.6,.8,.5][v%4])
     a=ruf("/predict",d);w=wave.open(io.BytesIO(base64.b64decode(a["audio_b64"])));y=np.frombuffer(w.readframes(w.getnframes()),np.int16).astype(np.float32)/32768;return y.reshape(-1,w.getnchannels()).mean(1),w.getframerate()
 def ablegen(x,sr,p):
-    i=np.where(np.abs(x)>.012)[0];x=x[max(0,i[0]-int(.06*sr)):i[-1]+int(.22*sr)] if len(i) else x;x=x*min(.95/(np.abs(x).max()+1e-9),.085/(np.sqrt((x**2).mean())+1e-9))
+    i=np.where(np.abs(x)>.006)[0];x=x[max(0,i[0]-int(.16*sr)):i[-1]+int(.22*sr)] if len(i) else x;x=x*min(.95/(np.abs(x).max()+1e-9),.085/(np.sqrt((x**2).mean())+1e-9))
     e=lameenc.Encoder();e.set_bit_rate(64);e.set_in_sample_rate(sr);e.set_channels(1);e.set_quality(2);open(p,"wb").write(e.encode((np.clip(x,-1,1)*32767).astype(np.int16).tobytes())+e.flush());return round(len(x)/sr,2)
 t0=time.time();neu=0
 for n,x in enumerate(L,1):

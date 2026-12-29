@@ -969,3 +969,8 @@ Tests: integ 24, ui2 20, sturm 7, form 24, loesen 6, krise 48, kinomoment 20, sc
 Wunsch Moritz: Trupps „Seite an Seite“, keine offene Flanke. `frontSchliessen()` (020) reiht das gewählte Fußvolk lückenlos auf, Reiter an die Enden, Schützen und Geschütze dahinter, bildet eine Gruppe. `gedeckt()` (015): ein eigener Trupp dicht an der Seite schützt diese Flanke, gilt für beide Heere. `gruppenBefehl` stellt nach wirklicher Breite auf statt fest 16 m. Greift eine Gruppe an, schert niemand zur Flanke aus (`anlAus`).
 Dazu: wartende Männer wechseln je für sich die Ruhehaltung; Verstärkung darf bis 13 je Seite, solange insgesamt weniger als 16 Truppen stehen.
 Tests: front_t 9, ui2 20, integ 24, sturm 7, form 24, loesen 6, ueberzahl 4. Echtes iPad nicht getestet.
+
+## Laptop-Nacht 29./30.12.
+- Tontaube V1.1 läuft auf Windows: zusätzlich `triton-windows`, Referenzstimmen als WAV (kein ffmpeg da), `AudioSegment.from_file` mit Vorgabe `wav`. Rund 5 bis 9 s je Satz samt Gegenhören.
+- Kartenmusik Fassung 1 (38 Stücke) hat in etwa 18 Stücken Löcher bis 27 s. `musik2.py` misst die Stille je Teil und würfelt neu.
+- Aufträge: 63_stimmen (712 Sätze) → 64_a_musik2 (38) → 64_bild_kultur (408) → 65_bild_kultur2 (576, `nacht3b/mach2.py`).
