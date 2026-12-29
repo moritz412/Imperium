@@ -1,0 +1,9 @@
+PASS Vorschau beim Ziehen
+PASS Gerade Linie: beide Einheiten marschieren an ihren Platz  [{"br":20,"tief":2,"x":-17.00600475210244,"z":-32.919998816817795,"f":-0.11538953248574363,"ziel":true},{"br":20,"tief":2,"x":18.704840298679372,"z":-28.78095467012395,"f":-0.11538953248574363,"ziel":true}]
+PASS Breite folgt der Linie  {"L":[{"i":0,"br":10,"tief":4},{"i":1,"br":10,"tief":4}],"n":[[20,2],[20,2]]}
+PASS Angekommen und ausgerichtet  [[false,null,-16.795974479317184,-33.432033483451406,-0.11538953248574363,false],[true,-0.11538953248574363,16.33411681761001,-35.378250626286416,-0.45393038177118256,true]]
+PASS Bogen wählt weiterhin aus
+PASS Schleifen ohne Sprung (Grad über dem größten Schritt)  {"schwert":0.8,"speer":0.8,"lang":0.7,"sarissa":0.2}
+PASS keine Fehler  []
+7/7
+ENDE 0 nach 84 s
