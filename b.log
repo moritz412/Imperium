@@ -1,0 +1,14 @@
+Pakete M2_ritter M3_kataphrakt O1_jp_tachi M2_ritter
+Bild e2_0_vorn {"aufrufe":41,"dreiecke":510179,"geometrien":99,"texturen":49}
+Bild e2_0_seite {"aufrufe":40,"dreiecke":408825,"geometrien":99,"texturen":49}
+Bild e2_0_hinten {"aufrufe":36,"dreiecke":417150,"geometrien":99,"texturen":49}
+Bild e2_1_vorn {"aufrufe":41,"dreiecke":505302,"geometrien":110,"texturen":49}
+Bild e2_1_seite {"aufrufe":49,"dreiecke":443675,"geometrien":111,"texturen":49}
+Bild e2_1_hinten {"aufrufe":32,"dreiecke":496489,"geometrien":111,"texturen":49}
+Bild e2_2_vorn {"aufrufe":41,"dreiecke":464450,"geometrien":122,"texturen":49}
+Bild e2_2_seite {"aufrufe":51,"dreiecke":454119,"geometrien":123,"texturen":49}
+Bild e2_2_hinten {"aufrufe":36,"dreiecke":467485,"geometrien":123,"texturen":49}
+Bild e2_fern {"aufrufe":43,"dreiecke":285092,"geometrien":123,"texturen":49}
+Rechenzeit ms/Schritt 0.850
+Fehler ["Failed to load resource: net::ERR_FAILED"]
+ENDE 0 nach 323 s

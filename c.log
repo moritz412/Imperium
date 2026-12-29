@@ -1,0 +1,14 @@
+Pakete M2_pike N1_rodela N1_landsknecht M2_pike
+Bild e3_0_vorn {"aufrufe":41,"dreiecke":470346,"geometrien":99,"texturen":47}
+Bild e3_0_seite {"aufrufe":40,"dreiecke":397268,"geometrien":99,"texturen":47}
+Bild e3_0_hinten {"aufrufe":32,"dreiecke":477329,"geometrien":99,"texturen":47}
+Bild e3_1_vorn {"aufrufe":41,"dreiecke":485940,"geometrien":110,"texturen":47}
+Bild e3_1_seite {"aufrufe":48,"dreiecke":455348,"geometrien":111,"texturen":47}
+Bild e3_1_hinten {"aufrufe":35,"dreiecke":487876,"geometrien":111,"texturen":47}
+Bild e3_2_vorn {"aufrufe":41,"dreiecke":450017,"geometrien":121,"texturen":47}
+Bild e3_2_seite {"aufrufe":51,"dreiecke":445752,"geometrien":122,"texturen":47}
+Bild e3_2_hinten {"aufrufe":33,"dreiecke":437806,"geometrien":122,"texturen":47}
+Bild e3_fern {"aufrufe":43,"dreiecke":283393,"geometrien":122,"texturen":47}
+Rechenzeit ms/Schritt 0.615
+Fehler ["Failed to load resource: net::ERR_FAILED"]
+ENDE 0 nach 270 s
