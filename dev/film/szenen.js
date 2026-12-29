@@ -147,7 +147,7 @@ window.SZENEN=(()=>{
       los(A){aufstellen(A,heer,.12);A.halten(D);paare(A,D,A0);paare(A,A0,D);},
       dann(A){for(const[L,dz]of[[D,-1.8],[A0,1.8]])for(const i of L)for(let n=0;n<5;n++){const x=A.U[i].cx+(A.zufall()-.5)*11,z=A.front([i],0,dz<0?-1:1)*(dz<0?-1:1)+dz*(.5+A.zufall()*.6);A.tlWolke(x,A.H(x,z)+1.3+A.zufall()*.5,z,.5,.18,dz*.5,8,.9+A.zufall()*1.3,.5,1);}},
       kams:[{p:[-7,3.4,-44],l:[8,1.2,-94],fov:28,f:38,auf:.02},
-        {p:[63,3.4,-75],l:[20,1.4,-74],fov:40,f:26,auf:.018},
+        {p:[-7.5,2.35,-99],l:[4,1.5,-56],fov:33,f:16,auf:.012},
         {p:[-48,11,-112],l:[6,3,-55],fov:28,f:60,auf:.03}]},NAPO);
     const heer2=heer.map(e=>Object.assign({},e)),g=spitzen(heer2);
     Z.bajonett=Object.assign({ep:4,sonne:[240,10],heer:heer2,vorMax:14,staub:.55,verschluss:.22,
@@ -283,7 +283,7 @@ window.SZENEN=(()=>{
         const a=B.vorrat(0,false),b=B.vorrat(1,false),P=[];let k=0;
         const frei=(x,z,d)=>P.every(p=>Math.hypot(p[0]-x,p[1]-z)>d);
         const leg=(x,z)=>{P.push([x,z]);const q=k%2?a:b,id=q[k>>1];k++;if(id==null)return;B.neu(id,{typ:'liegt',l:x,n:z+60,blick:1,dreh:B.rnd(-PI,PI),schmutz:B.rnd(.4,.9)});};
-        for(let t=0;t<9000&&k<230;t++){const nah=t<2500,x=nah?B.rnd(-11,13):B.rnd(-34,34),z=nah?B.rnd(-79,-58):B.rnd(-80,-22);if(frei(x,z,nah?1.35:1.75))leg(x,z);}
+        for(let t=0;t<9000&&k<230;t++){const nah=t<2500,x=nah?B.rnd(-11,13):B.rnd(-34,34),z=nah?B.rnd(-79,-58):B.rnd(-80,-22);if(frei(x,z,nah?1.75:1.8))leg(x,z);}
       },jede(){}}),
       dann(A){for(let i=0;i<46;i++)A.fund(['schild','muskete','hut','muskete'][i%4],(A.zufall()-.5)*56,-78+A.zufall()*48);
         for(const[x,z,g]of[[-34,52,7],[22,66,8],[48,44,6],[-60,95,8],[4,40,7],[-18,30,5],[34,28,5]]){A.rauch({x,y:6,z,gr:g,al:.38,rate:2,leben:18,art:0,steig:2.4,wx:1.6});const ud=A.STADT.userData;if(ud.zuend){ud.zuend(x,1,z,12);ud.zuend(x+7,1,z-4,10);}}
