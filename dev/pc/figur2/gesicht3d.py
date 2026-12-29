@@ -146,7 +146,7 @@ def haarmal(farbe):
     def mal(p, n):
         q = p - np.array([0, -.03, 1.66]); th = np.arctan2(q[:, 0], -q[:, 1]); el = np.arctan2(q[:, 2], np.hypot(q[:, 0], q[:, 1])); lauf = .10 * (np.pi / 2 - el); fl = L.fbm(np.stack([th * .1, lauf, 0 * th], 1), 16, 2, 7) - .5
         sp = lambda u, k: np.abs((u % (2 * k)) - k); c = _hol(_haarbild(), np.c_[440 + sp(th * 430 + fl * 60, 140), 480 + sp(lauf * 2600, 100)]); rel = np.clip(c[:, :3] / np.array([.215, .165, .135]), .45, 1.9) ** (ko * .75)
-        s_ = L.fbm(np.stack([th * .55 + fl * .16, lauf * .45, 0 * th], 1), 42, 2, 3) - .5; g = .95 + .55 * s_; return L.M(len(p), np.clip(fa * rel * g[:, None], 0, 1), c[:, 3] * .0024 + s_ * .0010, .66)
+        s_ = L.fbm(np.stack([th * .55 + fl * .16, lauf * .45, 0 * th], 1), 42, 2, 3) - .5; g = .95 + .34 * s_; return L.M(len(p), np.clip(fa * rel * g[:, None], 0, 1), c[:, 3] * .0007 + s_ * .00022, .66)
     return mal
 def mimikgewicht(x, f, feld=None):
     """je Ecke (Kiefer, Oberlid, Braue) 0..1 für die Mimik im Schlachtkern (005: MIMIK)"""
