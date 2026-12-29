@@ -79,7 +79,7 @@ const STOSS=(()=>{
   /* stehende Linie, die den Ansturm empfängt (blick -1, schaut nach -N) */
   function wehr(a,h){
     const tt=T-a.t0;
-    if(a.st==='steht'){a.vn=0;clip(a,a.r===0?cfg.stand:wahl(C.kampf_bereit,C.stehen_bereit),1);
+    if(a.st==='steht'){a.vn=0;if(a.ruhe==null)a.ruhe=a.r===0?cfg.stand:wahl(C.kampf_bereit,C.stehen_bereit);clip(a,a.ruhe,1);   // Haltung einmal waehlen (staendiger Wechsel sah durchsichtig aus)
       for(const b of A){if(!sRt[b.id]||b.vn<1.6||b.st==='sturz')continue;const d=a.n-b.n;if(d>-.3&&d<1.5&&Math.abs(b.l-a.l)<.85){stirb(a,1,rnd(.6,1.7)*Math.min(1,b.vn/6));return;}}
       for(const b of A)if(sRt[b.id]&&b.r===0&&Math.abs(b.l-a.l)<1.4&&a.n-b.n<3.2&&a.n-b.n>0&&!a.stoss){a.stoss=true;clip(a,C.stoss_speer,rnd(1,1.3),true);a.st='sticht';a.t0=T;}
     }else if(a.st==='sticht'){for(const b of A){if(!sRt[b.id]||b.vn<1.8||b.st==='sturz')continue;const d=a.n-b.n;if(d>-.3&&d<1.35&&Math.abs(b.l-a.l)<.75){stirb(a,1,rnd(.5,1.5));return;}}
