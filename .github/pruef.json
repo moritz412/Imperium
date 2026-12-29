@@ -1,0 +1,1 @@
+[{"n": "nap", "c": "node -r ./cloud.js bew_saat_t.js napoleon"}, {"n": "kar", "c": "node -r ./cloud.js bew_saat_t.js karthago"}, {"n": "pf", "c": "node -r ./cloud.js pferd2_video.js n"}]
