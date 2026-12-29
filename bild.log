@@ -1,0 +1,5 @@
+BILD ref2 x 42 s {"bild":{"hdr":true,"ao":true,"ms":4,"stufe":0,"look":"natürlich-kontrastreich","w":1194,"h":834},"eck":{"ms":99,"netze":0,"teile":21,"ecken":27573},"himmel":true,"fest":{"bilder":8,"gespart":2,"neu":1}}
+BILD sturm x 47 s {"bild":{"hdr":true,"ao":true,"ms":4,"stufe":0,"look":"natürlich-kontrastreich","w":1194,"h":834},"eck":{"ms":433,"netze":6,"teile":20,"ecken":364959},"himmel":true,"fest":{"bilder":8,"gespart":2,"neu":1}}
+BILD feld x 83 s {"bild":{"hdr":true,"ao":true,"ms":4,"stufe":0,"look":"natürlich-kontrastreich","w":1194,"h":834},"eck":{"ms":86,"netze":0,"teile":21,"ecken":27573},"himmel":true,"fest":{"bilder":8,"gespart":2,"neu":1}}
+BILD burg x 49 s {"bild":{"hdr":true,"ao":true,"ms":4,"stufe":0,"look":"natürlich-kontrastreich","w":1194,"h":834},"eck":{"ms":594,"netze":13,"teile":20,"ecken":374661},"himmel":true,"fest":{"bilder":9,"gespart":3,"neu":1}}
+ENDE 0 nach 241 s
