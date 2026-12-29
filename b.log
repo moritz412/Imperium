@@ -1,0 +1,19 @@
+MESS wacheeins 1 {"seite2":null,"dauer":68.5,"weg":true,"ziel":"20→13","verl":2,"imKampf":1,"flanke":93,"mor":"97 97 78 58 32"}
+MESS ruecken 1 {"seite2":116,"dauer":42.5,"weg":true,"ziel":"40→33","verl":7,"imKampf":1.9,"flanke":80,"mor":"95 73 29"}
+MESS wacheeins 2 {"seite2":null,"dauer":65,"weg":true,"ziel":"20→13","verl":0,"imKampf":1,"flanke":95,"mor":"97 97 79 53 31"}
+MESS ruecken 2 {"seite2":116,"dauer":44,"weg":true,"ziel":"40→35","verl":5,"imKampf":1.9,"flanke":84,"mor":"95 73 35"}
+MESS wacheeins 3 {"seite2":null,"dauer":95,"weg":true,"ziel":"20→15","verl":4,"imKampf":1,"flanke":96,"mor":"97 97 80 65 53 39"}
+MESS wache 1 {"seite2":179,"dauer":63,"weg":true,"ziel":"20→7","verl":0,"imKampf":4.5,"flanke":95,"mor":"97 97 68 38 1"}
+MESS wacheeins 4 {"seite2":null,"dauer":79,"weg":true,"ziel":"20→13","verl":0,"imKampf":1,"flanke":95,"mor":"97 97 80 69 47"}
+MESS ruecken 3 {"seite2":117,"dauer":43,"weg":true,"ziel":"40→36","verl":2,"imKampf":1.9,"flanke":85,"mor":"95 73 29"}
+MESS wache 2 {"seite2":110,"dauer":56.5,"weg":true,"ziel":"20→9","verl":1,"imKampf":3.8,"flanke":95,"mor":"97 97 71 42"}
+MESS ruecken 4 {"seite2":116,"dauer":45,"weg":true,"ziel":"40→35","verl":5,"imKampf":1.9,"flanke":86,"mor":"95 74 34"}
+MESS wache 3 {"seite2":177,"dauer":69.5,"weg":true,"ziel":"20→17","verl":0,"imKampf":5,"flanke":96,"mor":"97 97 66 37 33"}
+MESS wache 4 {"seite2":160,"dauer":56.5,"weg":true,"ziel":"20→4","verl":1,"imKampf":4.1,"flanke":94,"mor":"97 97 65 28"}
+MITTEL wache 63 s
+MITTEL ruecken 44 s
+MITTEL wacheeins 79 s
+PASS Angriff vorn und in den Rücken: höchstens 50 s 44
+FAIL Leibwache gegen sechs: höchstens 60 s 63
+FAIL 1
+ENDE 1 nach 65 s
