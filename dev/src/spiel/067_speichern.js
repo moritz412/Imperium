@@ -1,5 +1,5 @@
 /* ===================== SPEICHERN ===================== */
-const KEY_AUTO='imperium.auto.v1',KEY_MAN='imperium.manual.v1',KEY_BATTLE='imperium.battle.v1';
+const KEY_AUTO='imperium.auto.v1',KEY_MAN='imperium.manual.v1',KEY_BATTLE='imperium.battle.v1',KEY_BMETA='imperium.battle.meta',KEYS_B=[KEY_BATTLE,'imperium.battle2.v1','imperium.battle3.v1'];
 /* Gepackte Spielstände (v437): Ein Stand hat 1,2–1,6 Mio. Zeichen. Safari gibt einer Seite nur rund 5 MB (je Zeichen 2 Byte), schon der zweite Stand passte dort womöglich nicht mehr.
    Kleiner, schneller Packer nach dem LZ4-Prinzip, 15 Bit je Zeichen. Ungepackte alte Stände werden weiter gelesen. */
 const PACKZ='\u0001P1';
@@ -10,8 +10,14 @@ function packe(str){const b=new TextEncoder().encode(str),n=b.length,H=new Int32
 function entpacke(s){if(!s.startsWith(PACKZ))return s;const p1=s.indexOf('|'),p2=s.indexOf('|',p1+1),n=+s.slice(PACKZ.length,p1),w=+s.slice(p1+1,p2),o=new Uint8Array(w),b=new Uint8Array(n);let a=0,z=0,k=0;for(let q=p2+1;q<s.length;q++){a|=(s.charCodeAt(q)-256)<<z;z+=15;while(z>=8&&k<w){o[k++]=a&255;a>>>=8;z-=8;}}
   let i=0,j=0;while(i<w){const t=o[i++];let l=t>>4,v;if(l===15)do{v=o[i++];l+=v;}while(v===255);b.set(o.subarray(i,i+l),j);i+=l;j+=l;if(i>=w)break;const d=o[i]|o[i+1]<<8;i+=2;let m=t&15;if(m===15)do{v=o[i++];m+=v;}while(v===255);m+=4;for(let q=0;q<m;q++,j++)b[j]=b[j-d];}
   if(j!==n)throw new Error('Spielstand beschädigt');return new TextDecoder().decode(b);}
-function sichere(k,s){let t;try{t=packe(s);if(entpacke(t)!==s)t=s;}catch(e){t=s;}try{localStorage.setItem(k,t);return true;}catch(e){try{if(k!==KEY_BATTLE)localStorage.removeItem(KEY_BATTLE);localStorage.setItem(k,t);return true;}catch(x){return false;}}}
-function save(k){if(S&&S.mp&&S.mp.gid&&k===KEY_AUTO)return true;try{return sichere(k,JSON.stringify(S));}catch(e){return false;}}
+function sichere(k,s){let t;try{t=packe(s);if(entpacke(t)!==s)t=s;}catch(e){t=s;}return setzen(k,t);}
+function setzen(k,t){for(let n=KEYS_B.length;;){try{localStorage.setItem(k,t);return true;}catch(e){do n--;while(n>=0&&(KEYS_B[n]===k||!localStorage.getItem(KEYS_B[n])));if(n<0)return false;localStorage.removeItem(KEYS_B[n]);}}}   // Speicher voll: die ältesten Schlachtstände weichen zuerst
+function save(k){if(S&&S.mp&&S.mp.gid&&k===KEY_AUTO)return true;try{const ok=sichere(k,JSON.stringify(S));if(ok&&k===KEY_AUTO)localStorage.setItem('imperium.auto.t',Date.now());return ok;}catch(e){return false;}}
+/* Vor jeder selbst geschlagenen Schlacht ein eigener Stand, getrennt vom Rundenstand; die letzten drei bleiben (Moritz 29.12.) */
+const schlachtMeta=()=>{try{const L=JSON.parse(localStorage.getItem(KEY_BMETA)||'[]');return Array.isArray(L)?L:[];}catch(e){return[];}};
+function schlachtSichern(ti){if(!S||S.mp)return false;try{const M=schlachtMeta(),n=KEYS_B.length;for(let i=n-1;i>0;i--){const t=localStorage.getItem(KEYS_B[i-1]);if(t){localStorage.removeItem(KEYS_B[i]);setzen(KEYS_B[i],t);}}
+    const ok=save(KEY_BATTLE);M.unshift({ort:PROV_DEF[ti]?PROV_DEF[ti].city||PROV_DEF[ti].name:'',t:Date.now()});localStorage.setItem(KEY_BMETA,JSON.stringify(M.slice(0,n)));return ok;}catch(e){return false;}}
+function schlachtStaende(){const M=schlachtMeta(),L=[];KEYS_B.forEach((k,i)=>{const s=readSave(k);if(s)L.push({s,ort:M[i]&&M[i].ort||'',t:M[i]&&M[i].t||0});});return L;}
 function readSave(k){try{const t=localStorage.getItem(k);return t?parseSave(t):null;}catch(e){return null;}}
 function parseSave(t){try{const s=typeof t==='string'?JSON.parse(entpacke(t)):t;if(!s||s.v!==2||!Array.isArray(s.prov)||s.prov.length>PROV_DEF.length||!Array.isArray(s.armies)||!FACTIONS[s.player])return null;return migrate(s);}catch(e){return null;}}
 const NEW_SLOTS=['araber','aksum','ghana','seldsch','azteken','inka','mogul','vijaya','usa','marathen','swahili','zimbabwe','buganda','maya','tarasken','muisca','mapuche','haudeno','komantschen'];
@@ -75,7 +81,7 @@ const SLOT_IDX='imperium.slots.v1',SLOT_MAX=12;
 function slotList(){try{const L=JSON.parse(localStorage.getItem(SLOT_IDX)||'[]');return Array.isArray(L)?L:[];}catch(e){return[];}}
 function slotListSet(L){try{localStorage.setItem(SLOT_IDX,JSON.stringify(L));return true;}catch(e){return false;}}
 async function slotWrite(id,name){if(!S)return{ok:false};const meta={id,name:String(name||'').slice(0,40)||saveInfo(S),turn:S.turn,year:S.year,player:S.player,scen:S.scen?S.scen.id:null,t:Date.now(),...slotLook(S)};
-  let ok=false;try{const{z,d}=await packSave(S);localStorage.setItem('imperium.slot.'+id,JSON.stringify({z,d}));ok=true;}catch(e){console.warn('Spielstand',e);}
+  let ok=false;try{const{z,d}=await packSave(S);ok=setzen('imperium.slot.'+id,JSON.stringify({z,d}));}catch(e){console.warn('Spielstand',e);}
   if(ok){const L=slotList().filter(x=>x.id!==id);L.unshift(meta);slotListSet(L);}
   let cloud=false;try{cloud=await cloudSave('s'+id);if(cloud){const db=await CLOUD.ready;const col=db.collection('data/users/'+CLOUD.uid);const ix=await col.doc('slotidx').get();let CL=ix.exists?(ix.data().L||[]):[];CL=CL.filter(x=>x.id!==id);CL.unshift(meta);await col.doc('slotidx').set({L:CL.slice(0,SLOT_MAX*2)});}}catch(e){}
   return{ok,cloud};}
@@ -104,15 +110,17 @@ function openSaveSlots(){if(!S)return;const L=slotList(),def=`${FACTIONS[S.playe
   document.querySelectorAll('[data-sover]').forEach(b=>b.onclick=()=>{const m=slotList().find(x=>x.id===b.dataset.sover);if(m)done(m.id,$('#slotName').value.trim()&&$('#slotName').value.trim()!==def?$('#slotName').value.trim():m.name);});
   document.querySelectorAll('[data-sdel]').forEach(b=>b.onclick=()=>{if(b.dataset.ok){slotDel(b.dataset.sdel);openSaveSlots();}else{b.dataset.ok=1;b.textContent='Löschen?';b.classList.add('warn');}});}
 function openLoad(fromStart){
-  const slots=[['Manuell gespeichert',readSave(KEY_MAN)],['Automatisch (letzte Runde)',readSave(KEY_AUTO)],['Vor der letzten Schlacht',readSave(KEY_BATTLE)]];
-  const SL=slotList(),au=slots[1][1],more=[0,2].filter(i=>slots[i][1]);
+  const slots=[['Manuell gespeichert',readSave(KEY_MAN)],['Automatisch (letzte Runde)',readSave(KEY_AUTO)]],BS=schlachtStaende();
+  const SL=slotList(),au=slots[1][1],more=[0].filter(i=>slots[i][1]);
   const chron=au?svCard(svMeta(au),{attr:'data-slot="1"',cls:'svbig',title:'Chronik · letzte Runde',act:'Weiterspielen'}):'';
   showModal(`<h2 class="svh">Spielstand laden</h2>${chron||`<header class="fban svban" style="background-image:url('img/load_1.webp')"><h3>Der Kartentisch</h3></header>`}
+    ${BS.length?`<div class="fsm"><h3>Vor der Schlacht</h3></div><div class="svgrid">${BS.map((b,i)=>svCard({...svMeta(b.s),t:b.t},{attr:`data-sbat="${i}"`,title:b.ort?`Vor ${b.ort}`:'Vor der Schlacht',act:'Laden'})).join('')}</div>`:''}
     ${SL.length?`<div class="fsm"><h3>Deine Spielstände</h3></div><div class="svgrid">${SL.map(m=>svCard(m,{attr:`data-sload="${m.id}"`,del:true,act:'Laden'})).join('')}</div>`:''}
     ${more.length?`<div class="fsm"><h3>Weitere Sicherungen</h3></div><div class="svgrid">${more.map(i=>svCard(svMeta(slots[i][1]),{attr:`data-slot="${i}"`,title:slots[i][0],act:'Laden',cls:'svsm'})).join('')}</div>`:''}
-    ${!au&&!SL.length&&!more.length?'<p class="note svnone">Noch kein Spielstand auf diesem Gerät. Beginne ein Spiel, die Chronik sichert jede Runde von selbst.</p>':''}
+    ${!au&&!SL.length&&!more.length&&!BS.length?'<p class="note svnone">Noch kein Spielstand auf diesem Gerät. Beginne ein Spiel, die Chronik sichert jede Runde von selbst.</p>':''}
     ${window.IMP_ENV==='pwa'?'<p class="note">Spielstände liegen auf diesem Gerät. Für ein anderes Gerät: im Spielmenü „Exportieren“ und dort „Importieren“.</p>':'<div class="fsm"><h3>In der Cloud</h3></div><div class="svgrid" id="cloudList"><p class="note" style="margin:0">Wird geladen …</p></div>'}`,[]);
   $('#dialog').classList.add('wide','svw');
+  document.querySelectorAll('[data-sbat]').forEach(b=>b.onclick=()=>{const x=BS[+b.dataset.sbat];if(x)loadGame(x.s);});
   document.querySelectorAll('[data-slot]').forEach(b=>b.onclick=()=>{const s=slots[+b.dataset.slot][1];if(s)loadGame(s);});
   document.querySelectorAll('[data-sload]').forEach(b=>b.onclick=async()=>{b.disabled=true;let s=await slotRead(b.dataset.sload);if(!s)s=await cloudLoad('s'+b.dataset.sload);if(s)loadGame(s);else{toast('Spielstand nicht lesbar.');b.disabled=false;}});
   document.querySelectorAll('[data-sdel]').forEach(b=>b.onclick=()=>{if(b.dataset.ok){slotDel(b.dataset.sdel);openLoad(fromStart);}else{b.dataset.ok=1;b.textContent='Löschen?';b.classList.add('warn');}});

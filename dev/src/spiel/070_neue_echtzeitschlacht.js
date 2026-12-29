@@ -104,7 +104,7 @@ function karteRuht(){try{KNBWEG();const T=new Set(),G=new Set();scene.traverse(o
 function eschStart(args){
   try{AUDIO.siegLaden();}catch(e){}
   const{a,ti,playerAttacker,done}=args;
-  try{if(!S.mp&&!args.frei){if(save(KEY_BATTLE))toast('Vor der Schlacht gespeichert');}}catch(e){}
+  if(!args.frei&&!args.gesichert&&schlachtSichern(ti)){args.gesichert=1;toast('Vor der Schlacht gespeichert');}
   const HI=args.hinter||null,LG=args.lager||null,ctx=HI?{a,defArmies:[HI.e],attRe:[],defRe:[],res:{}}:LG?{a,ti,defArmies:LG.foes,attRe:[],defRe:[],res:{}}:startAttackCtx(a,ti),P=S.prov[ti];
   const atk=a.units.map(u=>({ref:u,f:a.f,ga:a})),def=[];
   for(const d of ctx.defArmies)for(const u of d.units)def.push({ref:u,f:d.f,ga:d});
@@ -220,6 +220,7 @@ function eschEnde(r){
   try{nbMerken(E,r,winSide);}catch(e){console.warn('Narben',e);}
   try{const b=r.burg&&r.burg.ergebnis;if(b&&attWin){const c=PROV_DEF[B.ti].city||PROV_DEF[B.ti].name;if(b.wahl==='feuer')P.ms=Math.max(P.ms||0,.8);
     addLog({abzug:`Die Besatzung von ${c} durfte frei abziehen.`,feuer:`Der Bergfried von ${c} ist ausgebrannt. Die Burg muss instand gesetzt werden.`,sturm:`Der Bergfried von ${c} wurde gestürmt, die letzte Besatzung ist gefangen.`,leer:`Der Bergfried von ${c} stand leer.`}[b.wahl]||`Die Burg ${c} ist gefallen.`,true,winSide===0?'good':'bad');}}catch(e){console.warn('Burg',e);}
+  try{LOGB.schlacht(E.args,r);}catch(e){console.warn('Schlachtprotokoll',e);}
   eschAbbau();try{schlachtHeim(E.args);}catch(e){}
   if(E.args.lager){const L=E.args.lager;try{eschGenSchicksal(B,eschFeldherr);}catch(er){}const res=reliefBattle(E.args.a,B.ti,{win:attWin,am:L.m0[0],dm:L.m0[1]});removeEmpty();if(res)res.feldherr=eschFeldherr;refreshOwnership();refresh();B.done(res);return;}
   if(E.args.hinter){const{x,e,m0,uns}=E.args.hinter,gut=winSide===0;try{eschGenSchicksal(B,eschFeldherr);}catch(er){}const v=ambushFolge(x,e,uns?!gut:gut,m0[0],m0[1]);removeEmpty();refreshOwnership();refresh();
@@ -271,7 +272,7 @@ function mkFelder(vis){const je={};for(const f of(S.feld||[])){if(!vis(f.pi))con
 const FELDM={gras:new THREE.MeshLambertMaterial({color:'#5c6240'}),stein:new THREE.MeshLambertMaterial({color:'#8b887e'})};
 function startBattle(args){const{a,ti,playerAttacker,done}=args;
   if(!args.alt&&eschGeeignet(a,ti)){eschStart(args);return;}   // neue Echtzeitschlacht (Schalter, Antike bis Hochmittelalter, ohne Mauern); sonst die alte
-  try{if(!S.mp){if(save(KEY_BATTLE))toast('Vor der Schlacht gespeichert');}}catch(e){}
+  if(!args.gesichert&&schlachtSichern(ti)){args.gesichert=1;toast('Vor der Schlacht gespeichert');}
   const ctx=startAttackCtx(a,ti),P=S.prov[ti];
   const atk=a.units.map(u=>({ref:u,f:a.f,role:u.r,ga:a}));
   const def=[];for(const d of ctx.defArmies)for(const u of d.units)def.push({ref:u,f:d.f,role:u.r,ga:d});
