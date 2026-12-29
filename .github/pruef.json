@@ -1,0 +1,1 @@
+[{"n": "tb", "c": "node -r ./cloud.js blickfeld_t.js burg mittel"}, {"n": "ts", "c": "node -r ./cloud.js blickfeld_t.js sturm mittel"}, {"n": "tf", "c": "node -r ./cloud.js blickfeld_t.js feld hoch"}, {"n": "m", "c": "for s in feld sturm burg; do node -r ./cloud.js blickfeld_mess.js $s mittel; done; node -r ./cloud.js smoke.js; node -r ./cloud.js sturm_t.js"}]
