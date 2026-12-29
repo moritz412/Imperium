@@ -54,13 +54,18 @@ function spaeter(bau){if(nach||!IMG||!renderer.capabilities.isWebGL2)return;nach
 /* Umgebungslicht aus einem Himmel von Poly Haven (früh, Mittag, spät; Sonnenscheibe gekappt) als Kugelflächenfunktionen in die
    vorhandene Lichtsonde gerechnet: kostet je Bildpunkt nichts (eine Umgebungskarte kostete vier Texturabfragen in jedem Material).
    Dazu die Rückstrahlung der sonnigen Wände: schwaches warmes Licht von der Gegenseite, ebenfalls in der Sonde. */
-function licht(tz){const SH=Array.from({length:9},()=>[0,0,0]),basis=(x,y,z)=>[.282095,.488603*y,.488603*z,.488603*x,1.092548*x*y,1.092548*y*z,.315392*(3*z*z-1),1.092548*x*z,.546274*(x*x-y*y)];
+function licht(tz,ton,fuell){ton=ton||[1,1,1];const SH=Array.from({length:9},()=>[0,0,0]),basis=(x,y,z)=>[.282095,.488603*y,.488603*z,.488603*x,1.092548*x*y,1.092548*y*z,.315392*(3*z*z-1),1.092548*x*z,.546274*(x*x-y*y)];
   const add=(x,y,z,f,w)=>{const Y=basis(x,y,z);for(let i=0;i<9;i++)for(let k=0;k<3;k++)SH[i][k]+=f[k]*Y[i]*w;};
   if(!ab('env')){const W=64,H=32,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(HIM[tz]||HIM[1],0,0,W,H);const q=x.getImageData(0,0,W,H).data;
-    for(let j=0;j<H;j++){const el=(.5-(j+.5)/H)*Math.PI,ce=Math.cos(el),dw=ce*(Math.PI/H)*(2*Math.PI/W)/Math.PI;for(let i=0;i<W;i++){const a=((i+.5)/W-.5)*2*Math.PI,o=(j*W+i)*4;add(ce*Math.cos(a),Math.sin(el),ce*Math.sin(a),[0,1,2].map(k=>(q[o+k]/255)**2*4),dw);}}
+    for(let j=0;j<H;j++){const el=(.5-(j+.5)/H)*Math.PI,ce=Math.cos(el),dw=ce*(Math.PI/H)*(2*Math.PI/W)/Math.PI;for(let i=0;i<W;i++){const a=((i+.5)/W-.5)*2*Math.PI,o=(j*W+i)*4;add(ce*Math.cos(a),Math.sin(el),ce*Math.sin(a),[0,1,2].map(k=>(q[o+k]/255)**2*4*ton[k]),dw);}}
     PROBE.intensity*=.85;}/* gleichförmiges Himmelslicht zurücknehmen */
-  if(!ab('fuell')){const d=new THREE.Vector3(-SD.x,.18,-SD.z).normalize(),f=new THREE.Color(0xffc089),st=sun.intensity*.17;add(d.x,d.y,d.z,[f.r,f.g,f.b],st);}
+  if(!ab('fuell')){const d=new THREE.Vector3(-SD.x,.18,-SD.z).normalize(),f=new THREE.Color(0xffc089),st=sun.intensity*.17*(fuell==null?1:fuell);add(d.x,d.y,d.z,[f.r,f.g,f.b],st);}
   const k=1/Math.max(.05,PROBE.intensity);PROBE.sh.coefficients.forEach((c,i)=>{c.x+=SH[i][0]*k;c.y+=SH[i][1]*k;c.z+=SH[i][2]*k;});}
+/* 29.12.: Himmelsaufnahme (Licht und Kuppel) auch auf freiem Feld, bei Burgen und in allen Epochen, je Klima getönt; nur bei klarem Himmel. Die Stadt (spaeter) hat sie schon. */
+const KTOEN={schnee:[.92,.97,1.08],wueste:[1.08,1.0,.90],steppe:[1.04,1.0,.95],gemaessigt:[.97,1.0,1.03],wald:[.96,1.0,1.0]};
+function himmelUeberall(){
+  if(nach||HANDY||NACHT||DECK>=.5||!PROBE||!renderer.capabilities.isWebGL2||!bildAn('himmel'))return Promise.resolve();nach=true;
+  return Promise.all([bild(HIMMEL[TAGZ]),bild(HIM_[TAGZ])]).then(([a,k])=>{if(abbauT)return;HIM=HIM||[];KUP=KUP||[];HIM[TAGZ]=a;KUP[TAGZ]=k;licht(TAGZ,KTOEN[GKL]||[1,1,1],.5);himmelBild(TAGZ);}).catch(e=>{console.warn('Himmel nicht geladen',e);});}
 /* Straße: ungleiche Fugen, zweiter Maßstab, blank getretene Mitte, Bordstein, Rinne und festgetretener Gehweg am Rand (rr = Abstand zur Straßenmitte in Metern) */
 const STRASSE=`{float d=abs(rr),laengs=vPq.x*.707+vPq.z*.707,gr=pn_(vPq.xz*11.);
 vec3 zwei=texture2D(map,vUv*.23+.41).rgb;vec3 mm=texture2D(map,vUv,12.).rgb;diffuseColor.rgb*=1.18*mix(1.,clamp(zwei.g/max(mm.g,.02),.5,1.5),.3);
@@ -72,4 +77,4 @@ diffuseColor.rgb*=1.-.55*smoothstep(2.12,2.24,d)*(1.-smoothstep(2.28,2.33,d))*sw
 float weg=smoothstep(2.66,2.8,d)*(1.-smoothstep(4.2,5.2,d))*sw;vec3 kies=vec3(.21,.165,.11)*(.7+.5*pn_(vPq.xz*2.3)+.3*gr);diffuseColor.rgb=mix(diffuseColor.rgb,kies,weg*.7);
 float gras=smoothstep(.66,.84,pn_(vPq.xz*2.1+3.)+.25*(gr-.5)+.34*(pn_(vPq.xz*23.)-.5))*smoothstep(2.6,3.4,d)*(1.-smoothstep(4.5,6.,d))*sw;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.075,.105,.03)*(.7+.9*gr),gras*.7);
 diffuseColor.rgb*=1.-.3*smoothstep(.6,.9,pn_(vPq.xz*vec2(.9,.9)+17.)+.2*(gr-.5))*(1.-mitte);}`;
-return{laden,anwenden,ab,get schichten(){return !mittel&&!ab('shader');},get STRASSE(){return mittel||ab('strasse')?'':STRASSE;},get aktiv(){return !aus;},get an(){return an;}};})();
+return{laden,anwenden,himmelUeberall,ab,get schichten(){return !mittel&&!ab('shader');},get STRASSE(){return mittel||ab('strasse')?'':STRASSE;},get aktiv(){return !aus;},get an(){return an;}};})();

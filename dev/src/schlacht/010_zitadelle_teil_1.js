@@ -383,6 +383,9 @@ gl_FragColor.rgb=mix(gl_FragColor.rgb,fogColor,.3*smoothstep(70.,480.,fogDepth)*
 /* gemeinsame Boden-Uniforms (Gelände und Gras färben gleich) */
 const GCOL=({steppe:[[126,114,70],[154,134,86],[94,86,54],[134,108,78],[128,118,104]],wueste:[[166,134,92],[184,152,106],[146,118,84],[158,126,88],[140,120,98]],
   wald:[[66,76,46],[98,98,64],[52,56,38],[104,86,62],[112,110,102]],gemaessigt:[[78,86,52],[116,109,72],[58,61,41],[112,88,62],[128,124,114]],schnee:[[160,170,184],[138,144,150],[112,122,130],[100,96,92],[120,124,132]]})[GKL]||[[92,94,58],[142,126,88],[70,69,47],[140,113,80],[134,126,112]];
+if(bildAn('farbe')){const N={gemaessigt:[[74,90,46],[112,112,66],[47,64,34],[114,88,60],[130,124,112]],mittelmeer:[[92,100,54],[142,128,84],[62,76,42],[140,106,72],[138,128,112]],
+  wald:[[58,80,40],[102,108,58],[40,57,31],[104,82,56],[112,110,102]],steppe:[[124,114,66],[152,136,86],[90,92,52],[134,104,72],[128,118,104]],wueste:[[158,122,82],[180,148,102],[128,96,70],[146,108,76],[134,112,94]]};
+  if(!GEL||GKL!=='schnee'){const n=N[GKL]||N.mittelmeer;for(let i=0;i<5;i++)GCOL[i]=n[i];}}
 const GU={uFeld:{value:feldTex},uFR:{value:LP?new THREE.Vector2(Math.cos(LP.feld),-Math.sin(LP.feld)):new THREE.Vector2(1,0)},uWg:{value:new THREE.Vector4(WG[0],WG[1],WG[2],WG[3])},uSplat:{value:splTex},uSplO:{value:new THREE.Vector2(-HX,-HZ)},uSplK:{value:new THREE.Vector2(1/(2*HX),1/(2*HZ))},uDet:{value:TG},
   uC0:{value:lin(...GCOL[0])},uC1:{value:lin(...GCOL[1])},uC2:{value:lin(...GCOL[2])},uC3:{value:lin(...GCOL[3])},uC4:{value:lin(...GCOL[4])}};
 const GDECL='uniform sampler2D uFeld;uniform vec2 uFR;uniform vec4 uWg;uniform sampler2D uSplat;uniform sampler2D uDet;uniform vec2 uSplO;uniform vec2 uSplK;uniform vec3 uC0;uniform vec3 uC1;uniform vec3 uC2;uniform vec3 uC3;uniform vec3 uC4;\n'
@@ -505,7 +508,7 @@ c*=mix(makroAus(mA,mB)*wsch(w,uWT),vec3(.92),fern*.9)*mix(sonne,1.,fern);
 ${BU?`{vec3 fl=cross(dFdx(vWP),dFdy(vWP));vec3 fnn=abs(fl)/max(length(fl),1e-9);float st=smoothstep(.13,.33,1.-fnn.y+(texture2D(uCloud,w*.045).r-.5)*.12)*(1.-fern);
 vec2 aw=fnn.xz*fnn.xz;aw/=max(aw.x+aw.y,1e-4);vec4 ro=texture2D(uFels,vWP.zy/9.)*aw.x+texture2D(uFels,vWP.xy/9.)*aw.y;float gr=(texture2D(uFels,vWP.zy/37.+.3).a*aw.x+texture2D(uFels,vWP.xy/37.+.3).a*aw.y);
 c=mix(c,pow(ro.rgb*(.76+.6*gr),vec3(2.2))*vec3(.80,.70,.56),st);}`:''}
-diffuseColor.rgb=c;`)
+${bildAn('farbe')&&GKL!=='schnee'?'c*=mix(vec3(.88,.94,.86),vec3(1.09,1.04,.93),smoothstep(.36,.66,mB.r*.55+mB.g*.45));   // große Farbflächen: feuchte, satte Senken und trockene, helle Stellen\n':''}diffuseColor.rgb=c;`)
     .replace('#include <fog_fragment>',DUNST('vWP.y'));
 };
 matGel.customProgramCacheKey=()=>'gelaende18|'+(BU?'bu':'')+(GRT?'g':'')+(LICHT_ALT?'a':'')+HINT+WET+'|'+(GEL?1:0)+LWALD+'|'+LACKER+GKL+(GEL?GEL.jahr:'');GMATS.push(matGel);

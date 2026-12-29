@@ -9,6 +9,11 @@ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1;
 const LICHT_ALT=(()=>{try{return OPT.licht==='alt'||new URLSearchParams(location.search).get('licht')==='alt';}catch(e){return false;}})();   // 27.12.: ?licht=alt zeigt Licht, Farbstimmung, Schattenfilter und Tiefe wie vor dem Lichtpaket (Vergleich)
 const SONNE_AN=!LICHT_ALT&&renderer.capabilities.isWebGL2&&(()=>{try{return OPT.sonnenkarte!=='alt'&&new URLSearchParams(location.search).get('sonnenkarte')!=='alt';}catch(e){return true;}})();   // 27.12.: Sonnenkarte (Schatten und Himmelslicht über das ganze Feld, einmal je Schlacht); ?sonnenkarte=alt zeigt den Stand davor
 if(R0)R0.gf=renderer.gammaFactor;
+/* Bild und Licht (29.12.): BILD_NEU schaltet das neue Licht (nicht bei „niedrig“; ?licht=v486 zeigt den Stand davor). Einzeln abschaltbar: ?hdr=0 ?ao=0 ?wolken=0 ?dunst=0 ?farbe=0 ?himmel=0 ?eck=0 ?schleier=0, Farbstimmung ?look=1|2|3 */
+const BQ=(()=>{try{return new URLSearchParams(location.search);}catch(e){return new URLSearchParams('');}})();
+const BILD_STUFE=(()=>{try{return OPT.grafik||BQ.get('g')||localStorage.getItem('schlachtGrafik')||'';}catch(e){return'';}})();
+const BILD_NEU=!LICHT_ALT&&renderer.capabilities.isWebGL2&&BQ.get('licht')!=='v486'&&OPT.licht!=='v486'&&BILD_STUFE!=='niedrig',bildAn=k=>BILD_NEU&&BQ.get(k)!=='0';
+if(bildAn('schleier'))WURZ.classList.add('hell');else WURZ.classList.remove('hell');
 renderer.shadowMap.enabled=false;
 const scene=new THREE.Scene();      // Nebel und Himmel: siehe Abschnitt 2
 const camera=new THREE.PerspectiveCamera(45,1,.5,3200);

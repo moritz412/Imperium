@@ -21,29 +21,6 @@ function neu(){
   einheitenAnlegen();U.forEach((u,i)=>{u.ring=alt[i].ring;u.flag=alt[i].flag;u.auraR=alt[i].auraR;});
   phase='aufstellung';tickAcc=0;lastZ='';FE_AUF=false;hinweisLeeren();uiAktualisieren();
 }
-/* ---- Nachbild (26.12.): Leuchten (Bloom) für Feuer, Glanz und Sonne, Lichtstrahlen aus dem Himmel. Eigene kleine Shader, keine Bibliothek.
-   Das Bild entsteht wie bisher (gleiche Töne, vierfache Kantenglättung) in einem Zwischenbild; Leuchten und Strahlen rechnen in Viertelgröße. Wird es eng, schaltet es sich zuerst ab. ---- */
-const NACHB=(()=>{let an=false,tot=false,fest=false,W=0,H_=0,A=null,B=null,C=null,D=null;const gl2=renderer.capabilities.isWebGL2,cam=new THREE.OrthographicCamera(-1,1,1,-1,0,1),sc=new THREE.Scene(),geo=new THREE.BufferGeometry();
-  geo.setAttribute('position',new THREE.Float32BufferAttribute([-1,-1,0,3,-1,0,-1,3,0],3));geo.setAttribute('uv',new THREE.Float32BufferAttribute([0,0,2,0,0,2],2));
-  const VS='varying vec2 vU;void main(){vU=uv;gl_Position=vec4(position.xy,0.,1.);}',mk=(u,f)=>new THREE.ShaderMaterial({uniforms:u,vertexShader:VS,fragmentShader:'varying vec2 vU;'+f,depthTest:false,depthWrite:false,toneMapped:false}),
-   q=new THREE.Mesh(geo,null);q.frustumCulled=false;sc.add(q);
-  const mHell=mk({t:{value:null},p:{value:new THREE.Vector2()}},`uniform sampler2D t;uniform vec2 p;void main(){vec4 c=vec4(0.);for(int i=0;i<4;i++){vec2 o=vec2(i<2?-1.:1.,(i==0||i==2)?-1.:1.);c+=texture2D(t,vU+o*p);}c*.25;c*=.25;
-    float l=max(c.r,max(c.g,c.b)),glut=smoothstep(.22,.62,c.r-c.b)*smoothstep(.62,.95,c.r),hell=smoothstep(.90,1.0,min(c.r,c.g))*step(.5,c.a);gl_FragColor=vec4(c.rgb*(glut*.95+hell*.30),1.-c.a);}`),
-   mWeich=mk({t:{value:null},d:{value:new THREE.Vector2()}},`uniform sampler2D t;uniform vec2 d;void main(){vec4 c=texture2D(t,vU)*.227;c+=(texture2D(t,vU+d*1.385)+texture2D(t,vU-d*1.385))*.316;c+=(texture2D(t,vU+d*3.231)+texture2D(t,vU-d*3.231))*.0703;gl_FragColor=c;}`),
-   mStrahl=mk({t:{value:null},s:{value:new THREE.Vector2()}},`uniform sampler2D t;uniform vec2 s;void main(){vec2 d=(s-vU)/24.*.85,u=vU;float a=0.,w=1.,n=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);u+=d*n;for(int i=0;i<24;i++){vec2 c=clamp(u,0.,1.);a+=texture2D(t,c).a*w*step(abs(u.x-.5),.62)*step(u.y,1.15);w*=.955;u+=d;}gl_FragColor=vec4(vec3(a/15.),1.);}`),
-   mEnd=mk({t:{value:null},b:{value:null},s:{value:null},k:{value:0},f:{value:new THREE.Color()},m:{value:new THREE.Vector2()},g:{value:1}},`uniform sampler2D t,b,s;uniform float k,g;uniform vec3 f;uniform vec2 m;void main(){vec3 c=texture2D(t,vU).rgb;vec3 l=texture2D(b,vU).rgb*g;c=1.-(1.-c)*(1.-min(l,vec3(1.)));
-    if(k>0.){float a=texture2D(s,vU).r,h=max(0.,1.-length((vU-m)*vec2(1.,.8))*.72);c=1.-(1.-c)*(1.-min(f*(a*a*k*h*h),vec3(.8)));}
-    float v=length(vU-.5);c*=1.-.16*smoothstep(.42,.80,v);gl_FragColor=vec4(c,1.);}`);
-  const rt=(w,h,ms)=>{const o={minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat,depthBuffer:!!ms,stencilBuffer:false,encoding:ms?THREE.sRGBEncoding:THREE.LinearEncoding},R=ms&&gl2&&THREE.WebGLMultisampleRenderTarget?new THREE.WebGLMultisampleRenderTarget(w,h,o):new THREE.WebGLRenderTarget(w,h,o);if(R.samples)R.samples=KNAPP?2:4;return R;};
-  const weg=()=>{for(const x of[A,B,C,D])if(x)x.dispose();A=B=C=D=null;W=0;},pass=(m,z)=>{q.material=m;renderer.setRenderTarget(z);renderer.render(sc,cam);},v=new THREE.Vector3();
-  const zeichne=()=>{if(!an||tot||!gl2){UNB.value=0;renderer.render(scene,camera);return;}
-    const g=renderer.getDrawingBufferSize(new THREE.Vector2());if(g.x!==W||g.y!==H_){weg();W=g.x;H_=g.y;A=rt(W,H_,true);const w=Math.max(8,W>>2),h=Math.max(8,H_>>2);B=rt(w,h);C=rt(w,h);D=rt(w,h);}
-    const ac=renderer.autoClear;UNB.value=1;renderer.setRenderTarget(A);renderer.render(scene,camera);const sa=renderer.shadowMap.autoUpdate;renderer.shadowMap.autoUpdate=false;
-    mHell.uniforms.t.value=A.texture;mHell.uniforms.p.value.set(1/W,1/H_);pass(mHell,B);
-    let k=0;if(!NACHT&&DECK<.5){v.copy(camera.position).addScaledVector(SD,1000).project(camera);const vor=camera.getWorldDirection(new THREE.Vector3()).dot(SD);if(vor>.05&&Math.abs(v.x)<2.4&&v.y<3){mStrahl.uniforms.t.value=B.texture;mStrahl.uniforms.s.value.set(v.x*.5+.5,v.y*.5+.5);mEnd.uniforms.m.value.copy(mStrahl.uniforms.s.value);pass(mStrahl,D);k=Math.min(1,(vor-.05)*2.2)*(HINT?1.1:TAGZ===1?.75:1.0);}}
-    for(const n of NACHT?[1,2.4,5]:[1,2.4]){mWeich.uniforms.t.value=B.texture;mWeich.uniforms.d.value.set(n/B.width,0);pass(mWeich,C);mWeich.uniforms.t.value=C.texture;mWeich.uniforms.d.value.set(0,n/B.height);pass(mWeich,B);}
-    const E=mEnd.uniforms;E.t.value=A.texture;E.b.value=B.texture;E.s.value=D.texture;E.k.value=OPT.besuch?k*.3:k;E.f.value.setRGB(1,.80,.52);E.g.value=NACHT?2.6:OPT.besuch?.65:1.15;renderer.setRenderTarget(null);pass(mEnd,null);renderer.shadowMap.autoUpdate=sa;};
-  return{zeichne,setze(x){an=x&&!tot;if(!an)weg();},aus(){if(fest)return;tot=true;an=false;weg();},zwang(x){fest=true;tot=false;an=x!==false;},get an(){return an&&!tot;},weg(){weg();geo.dispose();for(const m of[mHell,mWeich,mStrahl,mEnd])m.dispose();}};})();
 const SPIEGEL=(()=>{let R=null,n=0;const c2=new THREE.PerspectiveCamera(),B=new THREE.Matrix4().set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1),d=new THREE.Vector3(),z=new THREE.Vector3();
   const mit=()=>{for(const o of[himmel,STADTWAND,...LODV.map(q=>q.far),sun,hemi,PROBE,...scene.children.filter(o=>o.userData.berge||o.isPointLight)])if(o)o.layers.enable(2);c2.layers.set(2);};
   return{an:false,zeichne(){if(!this.an||!WASSER){USP.uSpK.value=0;return;}if(!R){const o={minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat,encoding:THREE.sRGBEncoding};R=new THREE.WebGLRenderTarget(512,320,o);mit();}
@@ -222,6 +199,7 @@ function schleife(t){
   tlHoch();
   let vb=null;if(REG){vb=[];for(const u of U)for(const o of[u.ring,u.auraR])if(o&&o.visible){o.visible=false;vb.push(o);}if(PK)for(const o of[PK.ring,PK.fill])if(o&&o.visible){o.visible=false;vb.push(o);}}   // keine Spielmarken im Film
   if(SONNE.faellig){SONNE.backe();sonneNachfuehren();}
+  UWOLK.value.x=UWT.value;
   SPIEGEL.zeichne();NACHB.zeichne();bildN++;if(vb)for(const o of vb)o.visible=true;
   if(t-uiT>250){uiT=t;uiAktualisieren();}
   TON.schritt(t);
