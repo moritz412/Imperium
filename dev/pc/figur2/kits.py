@@ -88,6 +88,7 @@ def _(f): tunika(f, .62, .25, farbe=(.78, .73, .62), toenen=True); haut(f, .62, 
 @kit('A6_keltisch', 'lang')
 def _(f): haut(f, .56, bart=.45, haar=BLOND, arm=.10, bein=False, halsz=.96 + .0, armz=(1000, 900), kopfz=1300) if False else None; tunika(f, .66, .85, toenen=True, borte=(.70, .58, .28)); T.hose(f, (.40, .30, .18), (.22, .30, .18)); haut(f, .5, bart=.8, haar=BLOND, bein=False, arm=.27); T.guertel(f, breit=.04); T.haarschopf(f, BLOND, .07, voll=.022, strubbel=1.8); schnurrbart(f, BLOND); torques(f); T.schuhe(f, 'bund', .11, (.33, .22, .13)); T.scheide(f, lang=.72, breit=.055, beschlag='eisen'); T.schild(f, .60, 1.14, 'oval', zyl=.01, spina=True, mal=m_spirale, vor=.05, oben=.05); T.klinge(f, f.Gr[0], f.d['A_schwert'], FB, .72, .052, 'lang', knauf='bronze')
 def schnurrbart(f, farbe):
+    if f.kopf3: f.schnauz = getattr(f, 'schnauz', []) + [(f.marke, farbe)]; return
     m = f.G['mund']
     for s in (1, -1):
         b = T.bez(m + [s * .004, -.004, .013], m + [s * .022, -.006, .013], m + [s * .036, .012, -.004], m + [s * .038, .016, -.028], n=14); r = np.interp(np.linspace(0, 1, 14), [0, .4, 1], [.006, .0062, .0015]); T._k(f, 'schnauz%d' % s, T.schlauch(b, r, 8), T.schlauch(b[[0, 4, 8, 13]], r[[0, 4, 8, 13]], 4), lambda p, n: L.haar(p, (s, .2, -.6), farbe, 3), .9)

@@ -25,7 +25,7 @@ const UPAL={value:[]};   // Farbpalette der Völker (aus KFARB, beim Start gefü
 /* ---- Figuren v2 (Dez. 2026): eigene Figuren aus dev/pc/figur2 (3 Stufen, Farb-/Normal-/Materialtextur, gemeinsame Bewegungen je Kampfart) ---- */
 const F2=(()=>{
 const SKIN=`
-attribute vec4 aBone;attribute vec4 aWeight;attribute vec4 aAnim;attribute vec4 aAnimAlt;attribute vec4 aLoop;attribute float aVG;
+attribute vec4 aBone;attribute vec4 aWeight;attribute vec4 aAnim;attribute vec4 aAnimAlt;attribute vec4 aLoop;attribute vec4 aVG;
 uniform float uTime;uniform highp sampler2D uAnimTex;uniform vec2 uTexSize;uniform float uZeile;uniform float uLooks;attribute vec4 aTon;
 vec4 bTex(float bone,float row,float k){return texture2D(uAnimTex,vec2((bone*4.0+k+0.5)/uTexSize.x,(row+0.5)/uTexSize.y));}
 mat4 bMat(float bone,float r0,float r1,float fr){
@@ -44,9 +44,17 @@ const SKMAT=`vec4 zv=vec4(uZeile,0.0,0.0,0.0);float lk=uLooks>0.5?floor(fract(aT
 mat4 skM=aAnim.x<-0.5?mat4(1.0):skinClip(aAnim+zv,mod(aLoop.x,2.0));
 float blN=clamp((uTime-aLoop.z)/0.2,0.0,1.0);
 if(blN<1.0){mat4 skO=skinClip(aAnimAlt+zv,mod(aLoop.y,2.0));skM=skO+(skM-skO)*blN;}
-if(aVG<254.5&&mod(floor(aVG/exp2(lk)+0.001),2.0)<0.5)skM=mat4(0.0);`;
+if(aVG.x<254.5&&mod(floor(aVG.x/exp2(lk)+0.001),2.0)<0.5)skM=mat4(0.0);`;
 /* 28.12.: Elefantenführer (aLoop.y+2) spreizen die Beine um den breiten Hals, sonst verschwinden sie im Tier. Knochen 2–5 und 27–30 = Beine */
-const SPREIZ=`if(aLoop.y>1.5){float bw=0.0;for(int i=0;i<4;i++){float b=aBone[i];if((b>1.5&&b<5.5)||(b>26.5&&b<30.5))bw+=aWeight[i];}transformed.x+=sign(position.x)*bw*.27*clamp((.99-transformed.y)/.34,0.0,1.0);}
+/* 29.12. Mimik: Gewichte je Ecke in aVG (y Kiefer, z Oberlid, w Braue; nur nahe Stufe), Ausdruck je Mann in aLoop.y (+8 je Stufe): 0 ruhig, 1 angespannt, 2 schreit, 3 tot.
+   Ruhelage: x quer, y Höhe, z nach vorn. Kiefer dreht um das Gelenk vor dem Ohr, das Lid gleitet über den Augapfel. */
+const MIMIK=`if(aVG.y+aVG.z+aVG.w>0.5){float mi=floor(aLoop.y/8.0+0.01),se=fract(aTon.z*53.7+aTon.w*19.3+aAnim.z*0.0),ti=uTime+se*40.0;
+float bl=ti*(.19+.10*se);bl=fract(bl);bl=smoothstep(0.0,.014,bl)*(1.0-smoothstep(.022,.050,bl));   // Blinzeln alle drei bis fünf Sekunden
+float ru=fract(ti*(.42+.16*se)),sc=smoothstep(.0,.07,ru)*(1.0-smoothstep(.40,.62,ru));   // Schrei in Stößen
+float ki=mi<.5?.012*sin(ti*.9):mi<1.5?.05+.05*sin(ti*3.1+se*6.0):mi<2.5?.10+.62*sc:.26,li=mi<.5?bl:mi<1.5?max(bl,.16):mi<2.5?max(bl*(1.0-sc),.05+.10*sc):.72,br=mi<.5?0.0:mi<1.5?.75:mi<2.5?1.0:.0;
+vec3 mg=aVG.yzw/255.0;float wi=ki*.36*mg.x;vec2 ge=vec2(1.585,.028),d0=rp.yz-ge;rp.yz=ge+vec2(d0.x*cos(wi)-d0.y*sin(wi),d0.x*sin(wi)+d0.y*cos(wi));
+rp.y-=li*mg.y*.0105+br*mg.z*.0042;rp.z+=li*mg.y*.0016+br*mg.z*.0010;rp.x-=sign(rp.x)*br*mg.z*.0018;}`;
+const SPREIZ=`if(mod(aLoop.y,8.0)>1.5){float bw=0.0;for(int i=0;i<4;i++){float b=aBone[i];if((b>1.5&&b<5.5)||(b>26.5&&b<30.5))bw+=aWeight[i];}transformed.x+=sign(position.x)*bw*.27*clamp((.99-transformed.y)/.34,0.0,1.0);}
 if(uLooks>0.5&&aLoop.x>2.0){float hw=0.0;for(int i=0;i<4;i++){if(aBone[i]<0.5)hw+=aWeight[i];}   // 29.12. Einwohner unterwegs: der Rock schwingt verzögert nach (nur Stoff hängt am Becken)
 float rk=smoothstep(0.0,0.5,hw)*smoothstep(1.0,0.45,position.y),ph=6.2832*fract(max(uTime-aAnim.z,0.0)*aAnim.w*30.0/aAnim.y)*2.0;transformed.z+=rk*.045*sin(ph-1.4);transformed.x+=rk*.022*sin(ph*.5-1.0);}
 if(aLoop.w>0.5){float sx=mod(aLoop.w,256.0)/200.0-0.635,sz=floor(aLoop.w/256.0)/200.0-0.635,hh=max(transformed.y-0.45,0.0);transformed.x+=sx*hh;transformed.z+=sz*hh;transformed.y-=length(vec2(sx,sz))*0.15*clamp(transformed.y,0.0,1.0);}`;   // Treffer (aLoop.w): Oberkörper gibt nach, die Unterschenkel bleiben stehen
@@ -70,7 +78,7 @@ function geometrie(s,b64){
   g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('normal',new THREE.BufferAttribute(n4,4,true));
   g.setAttribute('uv',new THREE.BufferAttribute(new Uint16Array(b64(s.uv)),2,true));
   g.setAttribute('aBone',new THREE.BufferAttribute(new Uint8Array(b64(s.si)),4));g.setAttribute('aWeight',new THREE.BufferAttribute(new Uint8Array(b64(s.sw)),4,true));
-  {const v=s.vg?new Uint8Array(b64(s.vg)):new Uint8Array(s.n),w=new Float32Array(s.n);let m=0;for(let i=0;i<s.n;i++){w[i]=v[i]||255;if(w[i]<255)m|=v[i];}g.setAttribute('aVG',new THREE.BufferAttribute(w,1));g.userData.looks=m;}   // Looks je Ecke (24.12.)
+  {const v=s.vg?new Uint8Array(b64(s.vg)):new Uint8Array(s.n),mi=s.mk?new Uint8Array(b64(s.mk)):null,w=new Uint8Array(s.n*4);let m=0;for(let i=0;i<s.n;i++){w[i*4]=v[i]||255;if(w[i*4]<255)m|=v[i];if(mi)for(let k=0;k<3;k++)w[i*4+1+k]=mi[i*3+k];}g.setAttribute('aVG',new THREE.BufferAttribute(w,4));g.userData.looks=m;}   // Looks je Ecke (24.12.)
   g.setIndex(new THREE.BufferAttribute(new Uint16Array(b64(s.idx)),1));g.userData.tris=s.tris;return g;}
 const leer=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false});   // reine Schattenwerfer: im Hauptbild ohne Fläche
 leer.onBeforeCompile=sh=>{sh.vertexShader='void main(){gl_Position=vec4(2.0,2.0,2.0,1.0);}';sh.fragmentShader='void main(){gl_FragColor=vec4(0.0);}';};leer.customProgramCacheKey=()=>'f2leer';
@@ -138,6 +146,7 @@ float ax_=abs(rp.x),kw=smoothstep(1.47,1.53,rp.y)*(1.0-smoothstep(.13,.17,ax_))*
 float na=exp(-pow((rp.y-1.606)/.017,2.0)-pow(rp.x/.017,2.0))*smoothstep(.13,.155,rp.z);
 rp.y+=kw*(rp.y-1.62)*.07*z1*step(rp.y,1.62);rp.x*=1.0+kw*(.045*z4.x+ja*.10*z4.y);rp.z+=kw*(na*.009*z4.z+ja*vo*.008*z1+vo*.004*z4.y*exp(-pow((rp.y-1.655)/.014,2.0)));
 float ru=smoothstep(.92,1.02,rp.y)*(1.0-smoothstep(1.38,1.46,rp.y))*(1.0-smoothstep(.20,.26,ax_));rp.z*=1.0+ru*.10*z4.z;}
+${MIMIK}
 vec3 transformed=(skM*vec4(rp,1.0)).xyz;vU2=uv;vRu=position;${SPREIZ}
 vZei=aTon.x>=0.0?fract(aTon.x)/.44:(-1.0-aTon.x)/.44;vZei=clamp(vZei,0.0,1.0);
 vTon=aTon.x>=0.0?uPal[int(aTon.x+0.5)]*aTon.z:vec3(.5);vTon2=aTon.y>=0.0?uPal[int(aTon.y+0.5)]*aTon.w:vec3(.5);vGr=fract(aTon.z*7.7+aTon.w*3.1);vSm=vec2(transformed.y,clamp((uTime-20.0)/110.0,0.0,1.0));`)
@@ -208,7 +217,7 @@ function kitBauen(i,pk,id){
     const g0=F2.geometrie(pk.stufen[stufe==='schatten'?2:stufe],b64);if(!stufe)looks=g0.userData.looks?4:1;
     const teil=looks>1&&stufe!=='schatten';   // je Look ein eigenes Netz (gemeinsame Ecken), damit unsichtbare Varianten nichts kosten; nur der Schatten bleibt in einem
     for(let k=0;k<(teil?looks:1);k++){
-    let g=g0;if(teil){g=new THREE.BufferGeometry();for(const a in g0.attributes)g.setAttribute(a,g0.attributes[a]);const I=g0.index.array,V=g0.attributes.aVG.array,o=[];for(let q=0;q<I.length;q+=3)if(V[I[q]]>254||V[I[q]]>>k&1)o.push(I[q],I[q+1],I[q+2]);g.setIndex(new THREE.BufferAttribute(new Uint16Array(o),1));g.userData={tris:o.length/3,looks:g0.userData.looks};}
+    let g=g0;if(teil){g=new THREE.BufferGeometry();for(const a in g0.attributes)g.setAttribute(a,g0.attributes[a]);const I=g0.index.array,V=g0.attributes.aVG.array,o=[];for(let q=0;q<I.length;q+=3)if(V[I[q]*4]>254||V[I[q]*4]>>k&1)o.push(I[q],I[q+1],I[q+2]);g.setIndex(new THREE.BufferAttribute(new Uint16Array(o),1));g.userData={tris:o.length/3,looks:g0.userData.looks};}
     const cap=teil?(stufe?Math.ceil(N*.5):Math.min(N,96)):N;
     g.setAttribute('aAnim',new THREE.InstancedBufferAttribute(new Float32Array(cap*4),4));
     g.setAttribute('aAnimAlt',new THREE.InstancedBufferAttribute(new Float32Array(cap*4),4));

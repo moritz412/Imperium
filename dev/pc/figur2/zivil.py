@@ -115,11 +115,11 @@ def bauen(namen):
 
     LEINEN = (.74, .68, .55); WOLLE = (.71, .66, .55); BRAUNW = (.40, .29, .19); OCKER = (.60, .45, .24); ROST = (.48, .25, .17); OLIV = (.40, .40, .26); GRAUW = (.46, .43, .38); SCHIEFER = (.33, .37, .41)
     KOEPFE = {
-     'Z_mann': [('a1', dict(ton='foto', vorlage='a')), ('kraeftig', dict(ton='oliv', haar='schwarz', frisur='locken', stoppel=.30, alter=.32))],
-     'Z_alt': [('greis', dict(ton='sonne', haar='weiss', frisur='glatze', alter=1., braue=.8)), ('alt', dict(ton='sonne', haar='grau', frisur='cato', stoppel=.20, alter=.82))],
-     'Z_arbeiter': [('breit', dict(ton='sonne', haar='braun', frisur='cato', stoppel=.55, alter=.55, braue=1.2)), ('kantig', dict(ton='sonne', haar='schwarz', frisur='locken', bart='kurz', alter=.45))],
-     'Z_traeger': [('schmal', dict(ton='braun', haar='schwarz', frisur='kurz', stoppel=.15, alter=.12, bogen=1.3)), ('wuchtig', dict(ton='braun', haar='dunkel', frisur='cato', stoppel=.65, alter=.62, braue=1.25, bogen=.5))],
-     'Z_haendler': [('rund', dict(ton='oliv', haar='rotbraun', frisur='glatze', stoppel=.30, alter=.58, bogen=1.2)), ('hager', dict(ton='oliv', haar='grau', frisur='kurz', stoppel=.22, alter=.70, bogen=.6))],
+     'Z_mann': [('a1', dict(ton='foto', vorlage='a', haar='foto', stoppel=.6)), ('kraeftig', dict(vorlage='a', ton='oliv', haar='schwarz', frisur='locken', stoppel=.30, alter=.32))],
+     'Z_alt': [('greis', dict(vorlage='a', ton='sonne', haar='weiss', frisur='glatze', alter=1., braue=.8)), ('alt', dict(vorlage='a', ton='sonne', haar='grau', frisur='cato', stoppel=.20, alter=.82))],
+     'Z_arbeiter': [('breit', dict(vorlage='a', ton='sonne', haar='braun', frisur='cato', stoppel=.55, alter=.55, braue=1.2)), ('kantig', dict(vorlage='a', ton='sonne', haar='schwarz', frisur='locken', bart='kurz', alter=.45))],
+     'Z_traeger': [('schmal', dict(vorlage='a', ton='braun', haar='schwarz', frisur='kurz', stoppel=.15, alter=.12, bogen=1.3)), ('wuchtig', dict(vorlage='a', ton='braun', haar='dunkel', frisur='cato', stoppel=.65, alter=.62, braue=1.25, bogen=.5))],
+     'Z_haendler': [('rund', dict(vorlage='a', ton='oliv', haar='rotbraun', frisur='glatze', stoppel=.30, alter=.58, bogen=1.2)), ('hager', dict(vorlage='a', ton='oliv', haar='grau', frisur='kurz', stoppel=.22, alter=.70, bogen=.6))],
      'Z_frau': [('f_jung', dict(ton='hell', haar='dunkel', frisur='knoten', frau=True, alter=.05)), ('f_rund', dict(ton='hell', haar='rotbraun', frisur='welle', frau=True, alter=.20, lippe=1.2))],
      'Z_matrone': [('f_alt', dict(ton='oliv', haar='grau', frisur='haube', frau=True, alter=.85, braue=.8)), ('f_reif', dict(ton='oliv', haar='braun', frisur='haube', frau=True, alter=.45))],
     }

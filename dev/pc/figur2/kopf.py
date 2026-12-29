@@ -10,7 +10,7 @@ KL_HAUT, KL_STOFF, KL_HAAR = .5, 1., .25          # Stoffklassen im Materialkana
 # Hauttoene des Mittelmeerraums (sRGB), wettergegerbt
 TON = {'hell': (.720, .540, .430), 'oliv': (.660, .475, .355), 'sonne': (.600, .405, .290), 'braun': (.520, .350, .245), 'dunkel': (.400, .262, .185)}
 TON['foto'] = gesicht3d.HALS['a']
-HAAR = {'schwarz': (.122, .095, .074), 'dunkel': (.155, .100, .062), 'braun': (.260, .165, .095), 'rotbraun': (.345, .175, .090), 'blond': (.470, .345, .195), 'grau': (.470, .445, .410), 'weiss': (.690, .665, .620)}
+HAAR = {'foto': (.17, .13, .105), 'schwarz': (.122, .095, .074), 'dunkel': (.155, .100, .062), 'braun': (.260, .165, .095), 'rotbraun': (.345, .175, .090), 'blond': (.470, .345, .195), 'grau': (.470, .445, .410), 'weiss': (.690, .665, .620)}
 KY = T.KY
 M_ = np.array([0, KY, 1.660])
 
@@ -107,7 +107,7 @@ def koerperhaut_mal(f, st):
     return mal
 
 def auge_mal(f, st):
-    e = f.G['auge']; iris = dict(schwarz=(.12, .08, .055), dunkel=(.20, .12, .07), braun=(.30, .19, .09), blond=(.25, .30, .30), rotbraun=(.28, .24, .12), grau=(.24, .26, .24), weiss=(.30, .34, .36))[st['haar']]
+    e = f.G['auge']; iris = dict(foto=(.2, .12, .07), schwarz=(.12, .08, .055), dunkel=(.20, .12, .07), braun=(.30, .19, .09), blond=(.25, .30, .30), rotbraun=(.28, .24, .12), grau=(.24, .26, .24), weiss=(.30, .34, .36))[st['haar']]
     def mal(p, n):
         x = np.abs(p[:, 0]); dx = x - e[0] + .0004; dz = p[:, 2] - e[2] + .0004; d = np.hypot(dx, dz); v = p[:, 1] < e[1] + .005
         c = mix(A(.56, .50, .46), A(*iris) * .85, ss(.0066, .0054, d) * v); c = mix(c, A(.02, .015, .012), ss(.0026, .0019, d) * v)
@@ -261,7 +261,9 @@ def bart(f, st, rg):
 # ---------- Kopf in eine Figur setzen ----------
 def setze(f, ordner, name, st, marke, saat=1, tief=900):
     """Kopf 'name' mit Stil st als Teile fuer den Look 'marke' an die Figur f haengen"""
-    if st.get('vorlage'): gesicht3d.lege(st['vorlage'], ordner, name); tief = max(tief, 2400)
+    fe = None
+    if st.get('vorlage'):
+        fe = gesicht3d._feld(st['vorlage'], ordner, name if name in gesicht3d.SPENDER or name == 'breit' else None, .8); name = 'v3z_' + name; gesicht3d.lege(st['vorlage'], ordner, name, D=fe); tief = max(tief, 2400)
     k = figur.Figur(ordner, None, None, 'eu', art=f.art, kit=name, kopfn=name)
     rg = np.random.default_rng(saat)
     v3 = st.get('vorlage'); fo = foto.an(f.kit) and not st['frau'] and not v3; k.foto = None
@@ -285,6 +287,7 @@ def setze(f, ordner, name, st, marke, saat=1, tief=900):
     aussen = Ft[~innen]; weg = {(a, b) for t in Ft[innen].tolist() for a, b in zip(t, t[1:] + t[:1])}
     rand = [(a, b) for t in aussen.tolist() for a, b in zip(t, t[1:] + t[:1]) if (b, a) in weg]
     hF = aussen; hP = P
+    if v3: hF, hP, rand = Ft, P, []   # Mund bleibt offen: Mimik
     if rand:
         m = len(P); hP = np.vstack([P, P[[a for a, b in rand]].mean(0)]); hF = np.vstack([aussen, [[b, a, m] for a, b in rand]]); gew = np.append(gew, 1.)
     EA = k.augen[0]; dA, _ = cKDTree(EA).query(hP, k=1); lid = ss(.0075, .0025, dA) * ss(e[2] - .0005, e[2] + .0030, hP[:, 2]) * (hP[:, 1] < e[1] + .022)      # Oberlid senken
@@ -294,11 +297,13 @@ def setze(f, ordner, name, st, marke, saat=1, tief=900):
     if fo:
         kw = dict(stoppel=1. if st['bart'] else st['stoppel'] + .12, alter=st['alter'], haar=HAAR[st['haar']] if st['haar'] not in ('schwarz', 'dunkel') else None)
         hm = foto.malen(hm, k.G, ab, TON[st['ton']], narbe={'breit': 1, 'wuchtig': -1}.get(name, 0), **kw); am = foto.malen(am, k.G, ab, TON[st['ton']], auge=True)
-    if v3: hm = gesicht3d.maler(v3, k, TON[st['ton']]); am = gesicht3d.maler(v3, k, TON[st['ton']], auge=True)
+    if v3: kw3 = dict(feld=fe, haarf=HAAR[st['haar']] if st.get('haar') != 'foto' else None, alter=st['alter'], bart=.9 if st['bart'] else .2 + .5 * st['stoppel']); hm = gesicht3d.maler(v3, k, TON[st['ton']], **kw3); am = gesicht3d.maler(v3, k, TON[st['ton']], auge=True, feld=fe)
     k.teil('haut_kopf', (hP, hF), lo, hm, dichte=foto.DICHTE if fo or v3 else 1.9); k.teile[-1]['klasse'] = KL_HAUT
+    if v3: k.teile[-1]['ges'] = gesicht3d.mimikgewicht(v3, k, fe); gesicht3d.zaehne(k, v3, fe)
     EP, EF = k.augen; v = EF[(EP[EF][:, :, 1] < k.G['auge'][1] + .013).all(1)]; EP, EF = N.aufraeumen(EP, v)
     k.teil('auge', (EP, EF), N.dezimiere(EP, EF, 60), am, gew=k.starr('Head'), dichte=3.4 if fo or v3 else 2.2); k.teile[-1]['klasse'] = 0.
     if not v3: frisur(k, st, rg); bart(k, st, rg)
+    elif st['frisur'] in ('locken', 'cato'): k.kopf3 = v3; T.haarschopf(k, HAAR[st['haar']], .02 if st['frisur'] == 'locken' else 0., voll=.020 if st['frisur'] == 'locken' else .010, strubbel=2.4 if st['frisur'] == 'locken' else 1.); k.teile[-1]['klasse'] = KL_HAAR
     for t in k.teile:
         t['var'] = marke
         # Gewichte immer gegen die Figur rechnen (gleiche Knochenliste)

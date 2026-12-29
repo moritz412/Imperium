@@ -18,8 +18,8 @@ class Figur:
         for h in (rechts, links):
             if h: Q = d['H_' + ('faust' if h in ('schwert', 'speer', 'bogen') else 'faustl' if art in ('bogen', 'r_bogen', 'muskete', 'armbrust', 'stange', 'zweihand', 'pike', 'fahne') else h) if s.griff else 'H_' + h]; k = np.abs(Q - P0).max(1) > 1e-4; k &= (P0[:, 0] < 0) if h in ('schwert', 'speer', 'bogen') else (P0[:, 0] > 0); P[k] = Q[k]; s.__dict__['G' + ('r' if h in ('schwert', 'speer', 'bogen') else 'l')] = d['G_' + h]
         kn = rasse + '_reif'; kp = os.path.join(ordner, 'koerper_%s.npz' % kn)   # reife Koepfe (25.12.2026); fehlt die Datei, bleibt der bisherige Kopf
-        s.kopf3 = gesicht3d.AKTIV.get(kit) if not kopfn and rasse == 'eu' else None
-        if s.kopf3: kp = os.path.join(ordner, 'koerper_k_v3%s.npz' % s.kopf3); gesicht3d.lege(s.kopf3, ordner, 'v3' + s.kopf3)
+        s.kopf3 = 'a' if not kopfn and kit and os.environ.get('KOPF3', '1') == '1' else None; s.ordner = ordner
+        if s.kopf3: s.rasse = rasse; s.feld3 = gesicht3d.feld(s.kopf3, ordner, kit, rasse=rasse); kp = os.path.join(ordner, 'koerper_k_v3%s.npz' % kit); gesicht3d.lege(s.kopf3, ordner, 'v3' + kit, D=s.feld3)
         if kopfn: kp = os.path.join(ordner, 'koerper_k_%s.npz' % kopfn)   # eigener Kopf je Person (koepfe.py)
         if rasse != 'eu' or os.path.exists(kp):   # Kopfform der anderen Grundnetze, an unser Skelett verschoben
             e = np.load(kp if os.path.exists(kp) else os.path.join(ordner, 'koerper_%s.npz' % rasse)); wk = W[:, [s.names.index(x) for x in ('Head', 'Neck1')]].sum(1); jh = s.bones.index('Head'); Q = e['P'] - e['J'][jh] + d['J'][jh]; P = P + (Q - P) * np.clip(wk, 0, 1)[:, None]
@@ -97,13 +97,13 @@ class Figur:
             if n == 'kopf' and s.kopf3:
                 e, mu, ns = s.G['auge'], s.G['mund'], s.G['nase']; P, F = N.unterteile(P, F, 1); na = lambda c, r: np.exp(-((np.abs(P[:, 0]) - abs(c[0])) / r) ** 2 - ((P[:, 1] - c[1]) / (r * 1.6)) ** 2 - ((P[:, 2] - c[2]) / r) ** 2)
                 lo = N.dezimiere(P, F, max(z, 1700), np.clip(1 - .9 * np.clip(na(e, .016) + na((0, ns[1] + .008, ns[2]), .016) + na((0, mu[1], mu[2]), .018), 0, 1) - .35 * ((P[:, 1] < -.04) & (P[:, 2] > 1.53)), .05, 1))
-                s.teil('haut_kopf', (s.hP, s.hF), lo, gesicht3d.maler(s.kopf3, s, L.HAUT[kw.get('ton', 'hell')]), dichte=foto.DICHTE); continue
+                s.teil('haut_kopf', (s.hP, s.hF), lo, gesicht3d.maler(s.kopf3, s, L.HAUT[kw.get('ton', 'hell')], feld=s.feld3, bart=kw.get('bart', .5), haarf=kw.get('haarf'), alter=kw.get('alter', .4), info=(inf_ := {})), dichte=foto.DICHTE); inf_['t'] = s.teile[-1]; s.teile[-1]['ges'] = gesicht3d.mimikgewicht(s.kopf3, s, s.feld3); gesicht3d.zaehne(s, s.kopf3, s.feld3); [t_.pop('klasse', 0) for t_ in s.teile if t_['n'] == 'zahn']; continue
             lo = N.dezimiere(P, F, z)
             mal = lambda p, nn, kw=kw: L.haut(p, nn, s.G, **kw)
             if n == 'kopf' and s.foto: mal = foto.malen(mal, s.G, s.foto, L.HAUT[kw.get('ton', 'hell')], stoppel=kw.get('bart', .5), alter=kw.get('alter', .3)); d = foto.DICHTE
             s.teil('haut_' + n, (s.hP, s.hF), lo, mal, dichte=d)
         P, F = s.augen; v = F[(P[F][:, :, 1] < s.G['auge'][1] + .013).all(1)]; P, F = N.aufraeumen(P, v); ma = lambda p, n: L.auge(p, s.G)
-        if s.kopf3: ma = gesicht3d.maler(s.kopf3, s, L.HAUT[kw.get('ton', 'hell')], auge=True)
+        if s.kopf3: ma = gesicht3d.maler(s.kopf3, s, L.HAUT[kw.get('ton', 'hell')], auge=True, feld=s.feld3)
         if s.foto: ma = foto.malen(ma, s.G, s.foto, L.HAUT[kw.get('ton', 'hell')], auge=True)
         s.teil('auge', (P, F), N.dezimiere(P, F, 40), ma, gew=s.starr('Head'), dichte=DICHTE_AUGE if s.foto or s.kopf3 else 1.6)
     def bw(s, W, *b): return W[:, [s.bones.index(x) for x in b]].sum(1)

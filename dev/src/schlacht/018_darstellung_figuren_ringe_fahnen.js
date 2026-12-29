@@ -13,6 +13,8 @@ const sFall=new Float32Array(N);   // wer an der Leiter stirbt, fällt aus diese
 function liegeHang(M,o,x,z,t,oben){   // Gefallene liegen am Hang bzw. auf der Rampe an (Scherung nach dem Gefälle); an Kanten bleiben sie waagrecht
   const h=(a,b)=>H(a,b)+(oben?wandHoehe(a,b):GRT?grabenY(a,b):0),e=.7;let gx=(h(x+e,z)-h(x-e,z))/(2*e),gz=(h(x,z+e)-h(x,z-e))/(2*e);if(gx*gx+gz*gz>.64)return;gx*=t;gz*=t;
   M[o+1]+=gx*M[o]+gz*M[o+2];M[o+5]+=gx*M[o+4]+gz*M[o+6];M[o+9]+=gx*M[o+8]+gz*M[o+10];}
+/* Mimik (29.12.): 0 ruhig, 1 angespannt, 2 schreit, 3 tot; nur in der nahen Stufe, nur Bild */
+function mimik(i,K){const z=sSt[i];if(z>=S_STIRBT)return 3;if(!K.mim)K.mim=K.cl.map(c=>/bruell|sturm|jubel|schlag_|stoss|ueberkopf|draeng|hieb|stich|schieb|nachsetz|wurf/.test(c.n)?2:/bereit|vorgehen|parade|schild|abwehr|ausweich|treffer|flieh|lauf|bogen|schuss|zielen|laden|hinken|stolper|kletter|testudo|deckung/.test(c.n)?1:0);return z===S_KAMPF?Math.max(1,K.mim[sCur[i]]||0):K.mim[sCur[i]]||0;}
 function instSchreiben(K,l,rot,gr,px,py,pz,An,w,p,br){   // eine Instanz (Matrix + Clipdaten) in Kit K, Stufe l; p = Neigung nach vorn (Pferd am Hang)
   const lk=(An===sAn||An===gAn||An===WAGEN.dAn)&&K.looks>1?lookVon(w/12,K):0,li=l<0?-1:K.ix[l]+lk,m=l<0?K.sch:K.im[li];let k;if(l<0)k=K.ns++;else{if(K.n[li]>=m.userData.cap)return;k=K.n[li]++;if(!l)K.nah++;_li=li;}
   const M=m.instanceMatrix.array,o=k*16,b=br||1,c=Math.cos(rot)*gr*b,s=Math.sin(rot)*gr*b,cp=p?Math.cos(p):1,sp=p?Math.sin(p):0;
@@ -22,7 +24,7 @@ function instSchreiben(K,l,rot,gr,px,py,pz,An,w,p,br){   // eine Instanz (Matrix
   const g=m.geometry.attributes,A=g.aAnim.array,B=g.aAnimAlt.array,L=g.aLoop.array,a=k*4,q=k*4;
   A[a]=An[w];A[a+1]=An[w+1];A[a+2]=An[w+2];A[a+3]=An[w+3];
   B[a]=An[w+4];B[a+1]=An[w+5];B[a+2]=An[w+6];B[a+3]=An[w+7];
-  L[q]=An[w+8]+2*lk;L[q+1]=An[w+9]+SPREIZT;L[q+2]=An[w+10];L[q+3]=(An===sAn||An===gAn)&&!sRt[w/12]&&sSt[w/12]<S_STIRBT?stossPaket(w/12,rot):0;
+  L[q]=An[w+8]+2*lk;L[q+1]=An[w+9]+SPREIZT+(l===0&&(An===sAn||An===gAn)?8*mimik(w/12,K):0);L[q+2]=An[w+10];L[q+3]=(An===sAn||An===gAn)&&!sRt[w/12]&&sSt[w/12]<S_STIRBT?stossPaket(w/12,rot):0;
   const T=g.aTon.array,tw=(w/12)*4;T[a]=sTon[tw];if(An===sAn||An===gAn){const z=sZei[w/12]*.44;T[a]+=T[a]<0?-z:z;}T[a+2]=sTon[tw+2];   // Nachkommateil = wie gezeichnet der Mann ist (Blut, Schmutz)
     // Kleidung bzw. Satteldecke in Volksfarbe
   if(An===sAn||An===gAn||An===WAGEN.dAn){T[a+1]=sTon[tw+1];T[a+3]=sTon[tw+3];}else{const h=hash2(tw,71),ds=U[sUnit[w/12]].def.fell==='schimmel';T[a+1]=K.kamel?KAMF+Math.floor(h*KAMELE.length):ds?FELL0+5:FELL0+Math.floor(h*FELLE.length);T[a+3]=ds?1.02+.22*hash2(tw,83):.8+.45*hash2(tw,83);}   // Reittier: Fellfarbe je Tier
