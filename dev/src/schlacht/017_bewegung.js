@@ -226,7 +226,7 @@ function wankt(u,i){   // Moral 25-35: hinten wenden sich erst einzelne, dann me
 const istRuhe=c=>c>=C.ruhe_bein&&c<=C.ruhe_blick;
 function ruhe(i,c){const K=KIT[sKit[i]];if(!K.cl[c].n.startsWith('ruhe_'))return false;setClip(i,c,.3+Math.random()*.2,true);sGest[i]=5+Math.random()*9;return true;}
 function eigenleben(i,u,st,sp,dt){
-  if(sGest[i]>0){sGest[i]-=dt;if(sp>1.8||st===S_FLIEH||istRuhe(sCur[i])&&(sp>.25||st!==S_FORM||u.feindD<=45||u.fa||u.beschuss>0||u.engaged)){sGest[i]=0;sDreh[i]=0;}return;}
+  if(sGest[i]>0){sGest[i]-=dt;if(sp>1.8||st===S_FLIEH||sGest[i]>0&&istRuhe(sCur[i])&&(sp>.25||st!==S_FORM||u.feindD<=45||u.fa||u.beschuss>0||u.engaged)){sGest[i]=0;sDreh[i]=0;}return;}
   sDreh[i]=0;
   if((sGT[i]-=dt)>0)return;
   const zog=u.zoeg>0;sGT[i]=zog?.4+Math.random():1.2+Math.random()*4.5;
@@ -423,7 +423,7 @@ function figuren(dt){
           else if(st===S_KAMPF)ci=!u.linie||u.fern?C.kampf_bereit:u.pauseT>0?(h<5?C.stehen_bereit:C.kampf_bereit):(rw&&h<(u.gat==='hoplit'?8:4))||(!rw&&(i&1)&&h<6&&sFoe[i]>=0)?C.draengen:h===6&&K.schild>0?C.schild_hoch:h===7&&rw>1?C.stehen_bereit:C.kampf_bereit;
           else if(st===S_FORM&&((u.beschuss>0&&K.schild>0)||u.fa==='schildkroete'||u.fa==='schildwall'))ci=C.schild_hoch;
           else if(u.art&&st===S_FORM)ci=(sCur[i]===C.zuenden?null:artPlatz(u,sSlot[i])[3])??C.stehen;
-          else if(!(u.beschuss>0)&&!u.engaged&&(phase!=='schlacht'||u.feindD>(u.fern?u.def.fern.reich+25:95)))ci=h<5?C.stehen_b:C.stehen;   // 26.12.: weit vom Feind steht die Truppe bei Fuß, Waffe aufrecht
+          else if(!(u.beschuss>0)&&!u.engaged&&(phase!=='schlacht'||u.feindD>(u.fern?u.def.fern.reich+25:95))){ci=h<5?C.stehen_b:C.stehen;const q=(h+(spielzeit+i*3.7)/(11+i%7)|0)%7;if(q<4&&!u.fa&&KIT[sKit[i]].cl[C.ruhe_bein+q].n.startsWith('ruhe_'))ci=C.ruhe_bein+q;}   // 29.12.: jeder ruht anders und wechselt für sich (Schleuderer standen alle gleich) · 26.12.: weit vom Feind steht die Truppe bei Fuß, Waffe aufrecht
           else ci=u.linie&&u.feindD<35&&h<5?C.kampf_bereit:h<3&&!u.fern?C.stehen_b:C.stehen_bereit;
           setClip(i,spaet(i,ci,dt),ci===C.sarissa_schraeg||ci===C.sarissa_hoch?sJit[i]*(.18+((i*31)%11)/100):u.fa?sJit[i]:sJit[i]*(.7+((i*31)%61)/100));}}
         }

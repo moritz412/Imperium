@@ -84,7 +84,7 @@ function uiBauen(){
 function gzSetzen(o,u){const g=u.side===0&&u.grp!=null&&grFrei(u)&&mitglieder(u.grp).length>1?u.grp:-1;klasse(o.gz,'an',g>=0);if(g>=0)hrefSet(o.gu,'gz'+g);}
 function zustand(u){   // -> [Zeichen, Text]
   if(pausiert&&phase==='schlacht'&&u.side===0&&!gone(u)&&u.state!=='flieht'){const v=vorgemerkt(u);if(v)return v;}
-  if(u.state==='wartet')return['zs-steht',phase==='schlacht'&&schlachtZ>=u.ank.t?'rückt nach':'in '+Math.max(1,Math.ceil(u.ank.t-schlachtZ))+' s'];
+  if(u.state==='wartet')return['zs-steht',phase==='schlacht'&&schlachtZ>=u.ank.t?'wartet auf Platz':'in '+Math.max(1,Math.ceil(u.ank.t-schlachtZ))+' s'];
   if(u.state==='geflohen')return['zs-flucht','geflohen'];
   if(u.state==='aufgerieben')return['zs-kampf','aufgerieben'];
   if(u.state==='flieht')return['zs-flucht','flieht!'];
