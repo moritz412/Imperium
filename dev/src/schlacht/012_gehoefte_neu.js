@@ -205,8 +205,8 @@ const grasBasis=(function(){
 const GRAS=[];   // {m, uni, max}
 /* ---- Kornfelder mit Höhe (28.12.): reifes Korn steht 0,8–1,1 m hoch. Nah: die Grasbüschel werden zu Ährenbüscheln, weiter weg stehen Halmreihen; wo Truppen kämpfen, liegt es flach. Nur Aussehen ---- */
 const KORN_DA=LACKER>0&&GKL!=='schnee'&&GKL!=='wueste'&&WET!=='schnee';
-const KTW=KORN_DA?256:1,KTH=KORN_DA?216:1,KTRIT=(()=>{const d=new Uint8Array(KTW*KTH),t=new THREE.DataTexture(d,KTW,KTH,THREE.LuminanceFormat,THREE.UnsignedByteType);t.unpackAlignment=1;t.minFilter=t.magFilter=THREE.LinearFilter;t.generateMipmaps=false;t.needsUpdate=true;
-  return{d,t,neu:false,zuletzt:0,fleck(x,z,r){if(!KORN_DA)return;const cx=(x+HX)/(2*HX)*KTW,cz=(z+HZ)/(2*HZ)*KTH,rx=r/(2*HX)*KTW+.6,rz=r/(2*HZ)*KTH+.6;
+const KTW=256,KTH=216,KTRIT=(()=>{const d=new Uint8Array(KTW*KTH),t=new THREE.DataTexture(d,KTW,KTH,THREE.LuminanceFormat,THREE.UnsignedByteType);t.unpackAlignment=1;t.minFilter=t.magFilter=THREE.LinearFilter;t.generateMipmaps=false;t.needsUpdate=true;
+  return{d,t,neu:false,zuletzt:0,fleck(x,z,r){const cx=(x+HX)/(2*HX)*KTW,cz=(z+HZ)/(2*HZ)*KTH,rx=r/(2*HX)*KTW+.6,rz=r/(2*HZ)*KTH+.6;
       for(let j=Math.max(0,cz-rz|0);j<=Math.min(KTH-1,cz+rz|0);j++)for(let i=Math.max(0,cx-rx|0);i<=Math.min(KTW-1,cx+rx|0);i++){const e=1-Math.hypot((i+.5-cx)/rx,(j+.5-cz)/rz);if(e<=0)continue;const o=j*KTW+i,v=Math.min(232,d[o]+110*Math.min(1,e*2));if(v>d[o]){d[o]=v;this.neu=true;}}},
     setze(x,z,v){if(!KORN_DA)return;const i=(x+HX)/(2*HX)*KTW|0,j=(z+HZ)/(2*HZ)*KTH|0;if(i<0||j<0||i>=KTW||j>=KTH)return;const o=j*KTW+i;if(v>d[o]){d[o]=v;this.neu=true;}},
     stTs:0,stand(){if(!KORN_DA)return;const n=performance.now();if(n-this.stTs<450)return;this.stTs=n;for(let i=0;i<NA;i++)if(sSt[i]<=S_KAMPF&&sSt[i]!==S_WEG){const x=sX[i],z=sZ[i];this.setze(x,z,105);this.setze(x+1.2,z,70);this.setze(x-1.2,z,70);}this.laden();},
@@ -263,9 +263,10 @@ if(korn>.5){keep*=step(.6,texture2D(uBest,(wp-uSplO)*uSplK).r);sc=keep;}
 if(stop>.5)sc*=.55;
 float art=korn>.5?8.0:stop>.5?8.0:r1<${BLUMEN.toFixed(3)}*smoothstep(.45,.65,horst)*4.0?9.0:(r1>1.0-${DUERR.toFixed(3)}*(.4+sp.g*1.4)?8.0:(r2<.5?6.0:7.0));
 if(art==8.0&&korn<=.5)sc*=1.12;
+if(korn<=.5)sc*=1.0-.78*tr;   // niedergetretenes Gras, wo gekämpft wurde (29.12.)
 float cs=cos(aSeed.z*6.2832);float sn=sin(aSeed.z*6.2832);
 vec3 p=position;float tip=position.y;
-p.xz=vec2(p.x*cs-p.z*sn,p.x*sn+p.z*cs)*uBW*(.75+aSeed.w*.5)*clamp(keep*3.0-.05,0.0,1.0)*(korn>.5?1.6+tr*.5:art==8.0?.75:1.0);
+p.xz=vec2(p.x*cs-p.z*sn,p.x*sn+p.z*cs)*uBW*(.75+aSeed.w*.5)*clamp(keep*3.0-.05,0.0,1.0)*(korn>.5?1.6+tr*.5:art==8.0?.75:1.0+tr*.5);
 p.y*=sc;
 float vh=position.y*(1.0-steil);
 float ph=wp.x*.35+wp.y*.27;
@@ -285,14 +286,14 @@ vec3 mk=makro(wp)*wsch(wp,uWT)${WET==='regen'?'*.66':''};
 vGK=step(7.5,art);
 vGH=vh;
 if(korn>.5){vGK=2.0;vGU=vec2(uv.x*.36+floor(aSeed.z*13.0)*.077,uv.y*.93);}
-vGC=vGK>1.5?fe.rgb*vec3(.84,.73,.52)*(.55+r2*.26)*kton(wp)*wsch(wp,uWT)*mix(.36,1.16,position.y)*(1.0+.11*max(0.0,gust)*tip)*(1.0-.22*tr):vGK>.5?vec3(wsch(wp,uWT)${WET==='regen'?'*.6':''})*mix(art==8.0?mix(vec3(.40+r2*.16),groundCol(sp)*mk*(1.9+r2*.5),.72):vec3(.46+r2*.2),vec3(1.0,.86,.6)*(.8+r2*.3),korn):mix(groundCol(sp),fe.rgb,fe.a*.93)*mk*mix(vec3(1.0),(.94+r2*.12)*mix(vec3(1.0),vec3(1.08,1.03,.82),step(.82,aSeed.z)),vh)*(uBW>.6?mix(.86,1.16+.16*r1,vh):1.0);
+vGC=vGK>1.5?fe.rgb*vec3(.84,.73,.52)*(.55+r2*.26)*kton(wp)*wsch(wp,uWT)*mix(.36,1.16,position.y)*(1.0+.11*max(0.0,gust)*tip)*(1.0-.22*tr):vGK>.5?vec3(wsch(wp,uWT)${WET==='regen'?'*.6':''})*mix(art==8.0?mix(vec3(.40+r2*.16),groundCol(sp)*mk*(1.9+r2*.5),.72):vec3(.46+r2*.2),vec3(1.0,.86,.6)*(.8+r2*.3),korn):mix(groundCol(sp),fe.rgb,fe.a*.93)*mk*mix(vec3(1.0),(.94+r2*.12)*mix(vec3(1.0),vec3(1.08,1.03,.82),step(.82,aSeed.z)),vh)*mix(vec3(1.0),mix(vec3(.90,1.04,.80),vec3(1.16,1.02,.74),r1),.55)*(uBW>.6?mix(.86,1.06+.14*r1,vh):1.0);
 ${WET==='schnee'&&GKL!=='schnee'?'vGC=mix(vGC,vec3(.60,.65,.73),vGK>.5?.25:.62);':''}`);
     sh.fragmentShader=sh.fragmentShader.split('gl_FrontFacing').join('true')
       .replace('#include <common>','#include <common>\nuniform sampler2D uKorn;uniform sampler2D uAtlas;varying vec2 vGU;varying vec3 vGC;varying float vGK;varying float vGH;')
       .replace('#include <map_fragment>',`vec4 gt=texture2D(uAtlas,vGU),kt=texture2D(uKorn,vGU);
-diffuseColor=vGK>1.5?vec4(vGC*(kt.r*1.95)*mix(vec3(.92,.90,.86),vec3(1.36,1.08,.64),kt.g),kt.a):vec4(vGK>.5?pow(gt.rgb,vec3(2.2))*vGC:vGC*mix(vec3(1.0),clamp(gt.rgb/vec3(.5,.51,.47),.74,1.3),vGH),gt.a);`);
+diffuseColor=vGK>1.5?vec4(vGC*(kt.r*1.95)*mix(vec3(.92,.90,.86),vec3(1.36,1.08,.64),kt.g),kt.a):vec4(vGK>.5?pow(gt.rgb,vec3(2.2))*vGC:vGC*mix(vec3(1.0),clamp(gt.rgb/vec3(.5,.51,.45),.40,1.6),min(1.0,.35+vGH*1.5))*mix(.66,1.06,smoothstep(0.0,.55,vGH)),gt.a);`);
   };
-  mat.customProgramCacheKey=()=>'gras11'+WET+KORN_DA;GMATS.push(mat);
+  mat.customProgramCacheKey=()=>'gras12'+WET+KORN_DA;GMATS.push(mat);
   const m=new THREE.Mesh(ig,mat);m.frustumCulled=false;scene.add(m);GRAS.push({m,uni,max:n});return m;
 }
 grasSchicht(Math.round(13000*KV.gras),24,.35,.4);  // nah, dicht (Wadenhöhe 0,25–0,4 m)

@@ -1,0 +1,7 @@
+// node -r ./cloud.js gras_bild.js [name] – Gras und Boden aus Spielhöhe, mittlerer und naher Kamera in drei Landschaften
+const {chromium}=require('playwright');const PORT=process.env.PORT||8772,N=process.argv[2]||'neu';
+(async()=>{const b=await chromium.launch();let f=0;for(const kl of['gemaessigt','mittelmeer','steppe']){const p=await b.newPage({viewport:{width:1100,height:700},deviceScaleFactor:1});p.setDefaultTimeout(900000);p.on('pageerror',e=>{f++;console.log('FEHLER',e.message);});p.on('console',m=>{if(m.type()==='error'&&/shader|THREE/i.test(m.text())){f++;console.log('KONSOLE',m.text().slice(0,500));}});await p.route(/fonts\.g/,r=>r.abort());
+await p.goto(`http://localhost:${PORT}/dev/proto/schlacht_spiel.html?g=hoch&klima=${kl}&saat=5&gel=plain&acker=0&wald=0&tz=1`);await p.waitForFunction(()=>window.SCHLACHT&&SCHLACHT.phase==='aufstellung');await p.waitForTimeout(1500);await p.addStyleTag({content:'body *:not(canvas){visibility:hidden!important}canvas{visibility:visible!important}.kv{display:none!important}'});
+await p.evaluate(()=>SCHLACHT.bildFest&&SCHLACHT.bildFest());
+for(const[n,k]of[['nah',[.7,.16,6,0,-22]],['mittel',[.7,.35,22,0,-10]],['spiel',[.7,.6,75,0,0]]]){for(let i=0;i<4;i++){await p.evaluate(k=>SCHLACHT.kamera(...k),k);await p.waitForTimeout(500);}await p.screenshot({path:`/tmp/bild_gras_${kl}_${n}_${N}.png`,timeout:300000});}
+await p.close();}console.log(f?'FAIL':'PASS','keine Seiten-/Shaderfehler',f);await b.close();})().catch(e=>{console.log('ABBRUCH',(e.stack||e.message).slice(0,500));process.exit(1);});
