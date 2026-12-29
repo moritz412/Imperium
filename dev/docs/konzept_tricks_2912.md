@@ -11,3 +11,10 @@ Grundsatz: Rechenzeit dort ausgeben, wo das Auge hinsieht; alles Feste vorher re
 8. Etwas kleiner rechnen und klug hochskalieren; Schrift und Knöpfe bleiben scharf.
 9. Inszenierte Augenblicke: Beginn, erster Zusammenstoß, Tor bricht, Sieg. Kurz, abschaltbar, mit Kinokamera; wenige Figuren im Bild, dafür in höchster Stufe.
 Reihenfolge: 1 (Arbeit ag2-spar), 2 und 3 (ag2-licht), danach 4 und 6, dann 5, 7, 8. Punkt 9 freigegeben (Moritz 08:20: „Ja, an sich gerne, natürlich auch nicht übertrieben“).
+
+## Abgleich mit der zweiten fremden Analyse (29.12., 08:25)
+- Vorhanden: Instancing, drei Figurenstufen, Reliefbilder in der antiken Stadt, Auflösung nach Bildrate, Flecken am Boden, Stadt am Horizont als Kulisse.
+- Bestätigt laufende Arbeiten: gebackenes Licht, feste und bewegte Schatten getrennt, Verschattung an den Füßen, Blickfeld, Kinokamera.
+- Übernommen: (a) Material nach Entfernung vereinfachen, Schwellen aus unserer Spielhöhe messen; (b) ferne Truppen seltener neu animieren; (c) Auflösung feiner und unmerklich regeln, nach gemessener Bildzeit; (d) **fester Grafikstandard**: Wenn die Referenzschlacht von Moritz abgenommen ist, werden Licht, Farbe, Materialmaße, Budgets und Vergleichskameras als Prüfliste festgehalten, jeder neue Ort muss sie bestehen.
+- Prüfen: KTX2, sobald der Grafikspeicher begrenzt (braucht zusätzlichen Lader, r128 kann es über das Beispielmodul).
+- Nicht: Stadt in Ladezonen (unsere Orte sind klein und ganz geladen), aufwendige Verdeckungsprüfung (Blick von oben), Wechsel der Three.js-Version, Warten auf Freigabe vor jeder Phase.
