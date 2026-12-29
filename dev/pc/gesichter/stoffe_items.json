@@ -1,0 +1,212 @@
+[
+ {
+  "f": "leinen_s1",
+  "p": "Flat top-down scan of undyed handwoven linen cloth, off-white, visible irregular threads, fills the whole square frame edge to edge, even diffuse light, no shadows, no folds, no objects, uniform scale, seamless repeating texture, sharp fine detail, realistic photograph. Square format.",
+  "r": "1:1",
+  "g": "Stoffe2912",
+  "seed": 4100
+ },
+ {
+  "f": "leinen_s2",
+  "p": "Flat top-down scan of undyed handwoven linen cloth, off-white, visible irregular threads, fills the whole square frame edge to edge, even diffuse light, no shadows, no folds, no objects, uniform scale, seamless repeating texture, sharp fine detail, realistic photograph. Square format.",
+  "r": "1:1",
+  "g": "Stoffe2912",
+  "seed": 4101
+ },
+ {
+  "f": "wolle_grau_s1",
+  "p": "Flat top-down scan of coarse handwoven brown-grey wool cloth, slightly felted, fills the whole square frame edge to edge, even diffuse light, no shadows, no folds, no objects, uniform scale, seamless repeating texture, sharp fine detail, realistic photograph. Square format.",
+  "r": "1:1",
+  "g": "Stoffe2912",
+  "seed": 4110
+ },
+ {
+  "f": "wolle_grau_s2",
+  "p": "Flat top-down scan of coarse handwoven brown-grey wool cloth, slightly felted, fills the whole square frame edge to edge, even diffuse light, no shadows, no folds, no objects, uniform scale, seamless repeating texture, sharp fine detail, realistic photograph. Square format.",
+  "r": "1:1",
+  "g": "Stoffe2912",
+  "seed": 4111
+ },
+ {
+  "f": "wolle_waid_s1",
+  "p": "Flat top-down scan of handwoven wool cloth dyed with woad, faded blue, fills the whole square frame edge to edge, even diffuse light, no shadows, no folds, no objects, uniform scale, seamless repeating texture, sharp fine detail, realistic photograph. Square format.",
+  "r": "1:1",
+  "g": "Stoffe2912",
+  "seed": 4120
+ },
+ {
+  "f": "wolle_waid_s2",
+  "p": "Flat top-down scan of handwoven wool cloth dyed with woad, faded blue, fills the whole square frame edge to edge, even diffuse light, no shadows, no folds, no objects, uniform scale, seamless repeating texture, sharp fine detail, realistic photograph. Square format.",
+  "r": "1:1",
+  "g": "Stoffe2912",
+  "seed": 4121
+ },
+ {
+  "f": "wolle_ocker_s1",
+  "p": "Flat top-down scan of handwoven wool cloth dyed ochre yellow with weld, slightly uneven, fills the whole square frame edge to edge, even diffuse light, no shadows, no folds, no objects, uniform scale, seamless repeating texture, sharp fine detail, realistic photograph. Square format.",
+  "r": "1:1",
+  "g": "Stoffe2912",
+  "seed": 4130
+ },
+ {
+  "f": "wolle_ocker_s2",
+  "p": "Flat top-down scan of handwoven wool cloth dyed ochre yellow with weld, slightly uneven, fills the whole square frame edge to edge, even diffuse light, no shadows, no folds, no objects, uniform scale, seamless repeating texture, sharp fine detail, realistic photograph. Square format.",
+  "r": "1:1",
+  "g": "Stoffe2912",
+  "seed": 4131
+ },
+ {
+  "f": "wolle_krapp_s1",
+  "p": "Flat top-down scan of handwoven wool cloth dyed madder red, slightly faded, fills the whole square frame edge to edge, even diffuse light, no shadows, no folds, no objects, uniform scale, seamless repeating texture, sharp fine detail, realistic photograph. Square format.",
+  "r": "1:1",
+  "g": "Stoffe2912",
+  "seed": 4140
+ },
+ {
+  "f": "wolle_krapp_s2",
+  "p": "Flat top-down scan of handwoven wool cloth dyed madder red, slightly faded, fills the whole square frame edge to edge, even diffuse light, no shadows, no folds, no objects, uniform scale, seamless repeating texture, sharp fine detail, realistic photograph. Square format.",
+  "r": "1:1",
+  "g": "Stoffe2912",
+  "seed": 4141
+ },
+ {
+  "f": "wolle_gruen_s1",
+  "p": "Flat top-down scan of handwoven wool cloth dyed dull green, fills the whole square frame edge to edge, even diffuse light, no shadows, no folds, no objects, uniform scale, seamless repeating texture, sharp fine detail, realistic photograph. Square format.",
+  "r": "1:1",
+  "g": "Stoffe2912",
+  "seed": 4150
+ },
+ {
+  "f": "wolle_gruen_s2",
+  "p": "Flat top-down scan of handwoven wool cloth dyed dull green, fills the whole square frame edge to edge, even diffuse light, no shadows, no folds, no objects, uniform scale, seamless repeating texture, sharp fine detail, realistic photograph. Square format.",
+  "r": "1:1",
+  "g": "Stoffe2912",
+  "seed": 4151
+ },
+ {
+  "f": "leder_braun_s1",
+  "p": "Flat top-down scan of worn vegetable-tanned brown leather with scratches and creases, fills the whole square frame edge to edge, even diffuse light, no shadows, no folds, no objects, uniform scale, seamless repeating texture, sharp fine detail, realistic photograph. Square format.",
+  "r": "1:1",
+  "g": "Stoffe2912",
+  "seed": 4160
+ },
+ {
+  "f": "leder_braun_s2",
+  "p": "Flat top-down scan of worn vegetable-tanned brown leather with scratches and creases, fills the whole square frame edge to edge, even diffuse light, no shadows, no folds, no objects, uniform scale, seamless repeating texture, sharp fine detail, realistic photograph. Square format.",
+  "r": "1:1",
+  "g": "Stoffe2912",
+  "seed": 4161
+ },
+ {
+  "f": "leder_dunkel_s1",
+  "p": "Flat top-down scan of old dark greased leather with cracks, fills the whole square frame edge to edge, even diffuse light, no shadows, no folds, no objects, uniform scale, seamless repeating texture, sharp fine detail, realistic photograph. Square format.",
+  "r": "1:1",
+  "g": "Stoffe2912",
+  "seed": 4170
+ },
+ {
+  "f": "leder_dunkel_s2",
+  "p": "Flat top-down scan of old dark greased leather with cracks, fills the whole square frame edge to edge, even diffuse light, no shadows, no folds, no objects, uniform scale, seamless repeating texture, sharp fine detail, realistic photograph. Square format.",
+  "r": "1:1",
+  "g": "Stoffe2912",
+  "seed": 4171
+ },
+ {
+  "f": "kette_s1",
+  "p": "Flat top-down scan of riveted iron chain mail, small round rings in regular rows, fills the whole square frame edge to edge, even diffuse light, no shadows, no folds, no objects, uniform scale, seamless repeating texture, sharp fine detail, realistic photograph. Square format.",
+  "r": "1:1",
+  "g": "Stoffe2912",
+  "seed": 4180
+ },
+ {
+  "f": "kette_s2",
+  "p": "Flat top-down scan of riveted iron chain mail, small round rings in regular rows, fills the whole square frame edge to edge, even diffuse light, no shadows, no folds, no objects, uniform scale, seamless repeating texture, sharp fine detail, realistic photograph. Square format.",
+  "r": "1:1",
+  "g": "Stoffe2912",
+  "seed": 4181
+ },
+ {
+  "f": "bronze_s1",
+  "p": "Flat top-down scan of hammered bronze sheet with brown patina and fine scratches, fills the whole square frame edge to edge, even diffuse light, no shadows, no folds, no objects, uniform scale, seamless repeating texture, sharp fine detail, realistic photograph. Square format.",
+  "r": "1:1",
+  "g": "Stoffe2912",
+  "seed": 4190
+ },
+ {
+  "f": "bronze_s2",
+  "p": "Flat top-down scan of hammered bronze sheet with brown patina and fine scratches, fills the whole square frame edge to edge, even diffuse light, no shadows, no folds, no objects, uniform scale, seamless repeating texture, sharp fine detail, realistic photograph. Square format.",
+  "r": "1:1",
+  "g": "Stoffe2912",
+  "seed": 4191
+ },
+ {
+  "f": "eisen_s1",
+  "p": "Flat top-down scan of hammered iron plate, dull grey with fine scratches and traces of rust, fills the whole square frame edge to edge, even diffuse light, no shadows, no folds, no objects, uniform scale, seamless repeating texture, sharp fine detail, realistic photograph. Square format.",
+  "r": "1:1",
+  "g": "Stoffe2912",
+  "seed": 4200
+ },
+ {
+  "f": "eisen_s2",
+  "p": "Flat top-down scan of hammered iron plate, dull grey with fine scratches and traces of rust, fills the whole square frame edge to edge, even diffuse light, no shadows, no folds, no objects, uniform scale, seamless repeating texture, sharp fine detail, realistic photograph. Square format.",
+  "r": "1:1",
+  "g": "Stoffe2912",
+  "seed": 4201
+ },
+ {
+  "f": "schildholz_s1",
+  "p": "Flat top-down scan of old painted wooden shield planks, dark red paint worn off at the grain, fills the whole square frame edge to edge, even diffuse light, no shadows, no folds, no objects, uniform scale, seamless repeating texture, sharp fine detail, realistic photograph. Square format.",
+  "r": "1:1",
+  "g": "Stoffe2912",
+  "seed": 4210
+ },
+ {
+  "f": "schildholz_s2",
+  "p": "Flat top-down scan of old painted wooden shield planks, dark red paint worn off at the grain, fills the whole square frame edge to edge, even diffuse light, no shadows, no folds, no objects, uniform scale, seamless repeating texture, sharp fine detail, realistic photograph. Square format.",
+  "r": "1:1",
+  "g": "Stoffe2912",
+  "seed": 4211
+ },
+ {
+  "f": "fell_schimmel_s1",
+  "p": "Flat top-down scan of short coat of a white grey horse, hair lying in one direction, fills the whole square frame edge to edge, even diffuse light, no shadows, no folds, no objects, uniform scale, seamless repeating texture, sharp fine detail, realistic photograph. Square format.",
+  "r": "1:1",
+  "g": "Stoffe2912",
+  "seed": 4220
+ },
+ {
+  "f": "fell_schimmel_s2",
+  "p": "Flat top-down scan of short coat of a white grey horse, hair lying in one direction, fills the whole square frame edge to edge, even diffuse light, no shadows, no folds, no objects, uniform scale, seamless repeating texture, sharp fine detail, realistic photograph. Square format.",
+  "r": "1:1",
+  "g": "Stoffe2912",
+  "seed": 4221
+ },
+ {
+  "f": "fell_rappe_s1",
+  "p": "Flat top-down scan of short coat of a black horse, hair lying in one direction, soft sheen, fills the whole square frame edge to edge, even diffuse light, no shadows, no folds, no objects, uniform scale, seamless repeating texture, sharp fine detail, realistic photograph. Square format.",
+  "r": "1:1",
+  "g": "Stoffe2912",
+  "seed": 4230
+ },
+ {
+  "f": "fell_rappe_s2",
+  "p": "Flat top-down scan of short coat of a black horse, hair lying in one direction, soft sheen, fills the whole square frame edge to edge, even diffuse light, no shadows, no folds, no objects, uniform scale, seamless repeating texture, sharp fine detail, realistic photograph. Square format.",
+  "r": "1:1",
+  "g": "Stoffe2912",
+  "seed": 4231
+ },
+ {
+  "f": "fell_fuchs_s1",
+  "p": "Flat top-down scan of short coat of a chestnut horse, hair lying in one direction, soft sheen, fills the whole square frame edge to edge, even diffuse light, no shadows, no folds, no objects, uniform scale, seamless repeating texture, sharp fine detail, realistic photograph. Square format.",
+  "r": "1:1",
+  "g": "Stoffe2912",
+  "seed": 4240
+ },
+ {
+  "f": "fell_fuchs_s2",
+  "p": "Flat top-down scan of short coat of a chestnut horse, hair lying in one direction, soft sheen, fills the whole square frame edge to edge, even diffuse light, no shadows, no folds, no objects, uniform scale, seamless repeating texture, sharp fine detail, realistic photograph. Square format.",
+  "r": "1:1",
+  "g": "Stoffe2912",
+  "seed": 4241
+ }
+]
