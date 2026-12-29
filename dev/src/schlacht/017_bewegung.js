@@ -468,6 +468,7 @@ let tickAcc=0,kiAcc=0;
 function sturmAussichtslos(){let a=0,v=0;const s=angr();for(const u of U){if(gone(u)||u.state==='flieht')continue;if(u.side!==s)v+=u.strength;else if(!u.art)a+=u.strength;}return a<.4*v;}
 function schritt(dt){
   spielzeit+=dt;
+  if(phase==='schlacht'||phase==='ende')kinoTakt(dt);
   if(phase==='schlacht'){
     schlachtZ+=dt;
     tickAcc+=dt;
@@ -475,7 +476,7 @@ function schritt(dt){
     verstTick();punktTick(dt);
     kiAcc+=dt;
     if(kiAcc>=.5){kiAcc=0;if(LAU&&LAU.an)lauerTick();for(const u of U){if(LAU&&(LAU.an||u.side===1&&schlachtZ<LAU.bis))continue;if(u.side===1&&KI_IV>.5){u.kiW+=.5;if(u.kiW<KI_IV-1e-6)continue;u.kiW=0;}ki(u);}}
-    if(schlachtZ>90*ZK&&(aufT_+=dt)>4){aufT_=0;for(const s of[0,1]){if(!KIS[s]||REG||WA&&s!==angr()||U.some(u=>u.side===s&&u.state==='wartet'))continue;let m=0,n=0,g=0;for(const u of U){if(u.side===s){n+=u.np;if(!gone(u)&&u.state!=='flieht')m+=u.strength;}else if(!gone(u)&&u.state!=='flieht')g+=u.strength;}
+    if(schlachtZ>90*ZK&&(aufT_+=dt)>4){aufT_=0;for(const s of[0,1]){if(!KIS[s]||REG&&!REG.kino||WA&&s!==angr()||U.some(u=>u.side===s&&u.state==='wartet'))continue;let m=0,n=0,g=0;for(const u of U){if(u.side===s){n+=u.np;if(!gone(u)&&u.state!=='flieht')m+=u.strength;}else if(!gone(u)&&u.state!=='flieht')g+=u.strength;}
       if(m>0&&(m<n*(WA?.16:.09)&&g>m*5||!WA&&m<n*.04&&m<g||BU&&!BU.st.fin&&m<n*.22&&g>m*.6))for(const u of U)if(u.side===s&&aktiv(u)&&!u.kessel)floh(u);}}   // 27.12.: klägliche Reste des Computers geben auf, statt minutenlang ziellos vor der Mauer zu laufen
     if(!WA&&!LAU&&stillT>45&&schlachtZ>120*ZK&&!U.some(u=>u.state==='wartet')){   // 28.12.: Eine Seite hat nur noch Geschütze, und seit 45 s kämpft oder schießt niemand: Sie zieht ab (beide: die schwächere). Gemessen: 6 von 300 Schlachten standen sonst bis zur Zeitgrenze
       const L=[0,1].map(sd=>U.filter(u=>u.side===sd&&aktiv(u))),m=L.map(q=>q.reduce((n,u)=>n+u.strength,0)),nur=L.map(q=>q.length>0&&q.every(u=>u.art)),sd=nur[0]&&nur[1]?(m[0]<m[1]?0:1):nur[0]?0:nur[1]?1:-1;

@@ -1,5 +1,5 @@
 {
-"version": "v266b-1a8d5225b8",
+"version": "v266b-2d26b12980",
 "files": {
 "img/u_sheet2.webp": "95903d71f5ead29b",
 "img/boden_luft.webp": "52fb55c803c4020b",
@@ -1273,6 +1273,6 @@
 "proto/tex/tuff_n.webp": "864836bceeee0fb9",
 "proto/tex/ziegelmauer.webp": "bc69625ff5668b70",
 "proto/tex/ziegelmauer_n.webp": "b7686b8dbe2badee",
-"index.html": "95a276ba75bae45d"
+"index.html": "006c6427f135bd5e"
 }
 }
