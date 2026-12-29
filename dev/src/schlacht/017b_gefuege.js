@@ -89,6 +89,16 @@ function gfPferde(dt){
   const s=1.4*dt;   // höchstens 1,4 m/s zusätzlich, nie weiter als PF_MAX vom Platz: kein Zittern, kein Springen
   for(const i of pfF){let dx=gOX[i]-_pfA[i],dz=gOZ[i]-_pfB[i],l=Math.hypot(dx,dz);if(l>s){dx*=s/l;dz*=s/l;}let x=_pfA[i]+dx,z=_pfB[i]+dz;l=Math.hypot(x,z);if(l>PF_MAX){x*=PF_MAX/l;z*=PF_MAX/l;}gOX[i]=x;gOZ[i]=z;gRo[i]=sR[i];}
 }
+/* Wucht des Zusammenpralls (29.12., nur Bild): beim Ansturm läuft jeder Mann zu seiner eigenen Zeit mit Schwung in den Gegner, der weicht zurück, das zweite Glied läuft auf.
+   Vorher standen alle im selben Augenblick still. Kein Zufall aus der Spielsaat, keine Regel liest diese Werte; das Zurückfinden in die Reihe übernimmt gfMann */
+const gWT=new Float32Array(gfN),gWX=new Float32Array(gfN),gWZ=new Float32Array(gfN);
+function wuchtBild(u,F){
+  if(!GFAN||!u.stoss||WA||u.reit||F.reit)return;const nx=Math.sin(u.f),nz=Math.cos(u.f),h=(i,k)=>((i*7919+k*104729)%997)/997;
+  const gib=(i,ab,v,k)=>{if(i<0||sRt[i]||sSt[i]!==S_KAMPF&&sSt[i]!==S_FORM)return;const q=(h(i,k+3)-.5)*.5;gWT[i]=spielzeit+ab;gWX[i]=(nx+nz*q)*v;gWZ[i]=(nz-nx*q)*v;};
+  const eng=u.def.sar||F.def.sar?.35:1,gegen=F.stoss?.55:1;
+  for(let c=0;c<u.br*2;c++){const i=u.occ[c];if(i>=0)gib(i,(c<u.br?0:.15)+.3*h(i,1),(c<u.br?1.7+1.9*h(i,2):1.5+1.2*h(i,2))*eng,1);}
+  for(let c=0;c<F.br*2;c++){const i=F.occ[c];if(i>=0)gib(i,(c<F.br?.05:.2)+.3*h(i,1),(c<F.br?1.6+2.3*h(i,2):.7+.8*h(i,2))*eng*gegen,2);}
+}
 function gfMann(u,i,r,c,vor,dt){
   const K=KIT[sKit[i]],D=u.def,act=sAct[i],f=sFoe[i],o=i*12,nx=Math.sin(u.f),nz=Math.cos(u.f),schlaegt=act===A_SCHLAG,pl=sPl[i],um=sUm[i]!==0||pl>0;
   let px=sX[i]+gOX[i],pz=sZ[i]+gOZ[i],tx=sX[i],tz=sZ[i],so=sR[i];
@@ -119,6 +129,7 @@ function gfMann(u,i,r,c,vor,dt){
       if(act===A_NIX&&d<1.3&&s<1.2){if(spielzeit>gAcB[i]||Math.abs(gAch[i]?q:a)<.05){const n=Math.abs(q)>Math.abs(a)?1:0;if(n!==gAch[i])gAcB[i]=spielzeit+.45;gAch[i]=n;}if(gAch[i]){a=0;v=Math.min(v,1.1);}else{q=0;if(a<0)v=Math.min(v,1.3);}}
       const l=Math.hypot(a,q);if(l>1e-4){const w=Math.min(v*dt,l)/l;dx=(a*sn+q*cs)*w;dz=(a*cs-q*sn)*w;}else dx=dz=0;px+=dx;pz+=dz;}else dx=dz=0;
   }else dx=dz=0;
+  if(gWT[i]&&spielzeit>=gWT[i]){const w=Math.exp(-5.5*dt);px+=gWX[i]*dt;pz+=gWZ[i]*dt;gWX[i]*=w;gWZ[i]*=w;if(spielzeit-gWT[i]>.8)gWT[i]=0;}
   gOX[i]=px-sX[i];gOZ[i]=pz-sZ[i];
   {const w=wrap(so-gRo[i]),m=dt*(gGe[i]?4.2:3.2);gRo[i]+=w>m?m:w<-m?-m:w;}
   /* --- Bewegung --- */
