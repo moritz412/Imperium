@@ -1,0 +1,14 @@
+PASS rom Epoche 0: Musikwahl
+PASS rom Epoche 0: Stück geladen und läuft  aufmarsch_rom · kampf_4 hoehepunkt_3 ruhe_3 aufmarsch_neu sieg_3 niederlage_3 aufmarsch_rom
+PASS rom Epoche 2: Musikwahl  {"marsch":"eu_ma","kampf":"schlacht_ma"}
+PASS rom Epoche 2: Stück geladen und läuft  eu_ma · eu_ma kampf_4 hoehepunkt_3 ruhe_3 aufmarsch_neu sieg_3 niederlage_3
+PASS rom Epoche 4: Musikwahl  {"marsch":"eu_nap","kampf":"schlacht_nz"}
+PASS rom Epoche 4: Stück geladen und läuft  aufmarsch_neu · eu_nap kampf_4 ruhe_3 aufmarsch_neu hoehepunkt_3 sieg_3 niederlage_3
+PASS china Epoche 2: Musikwahl  {"marsch":"china","kampf":"schlacht_ma"}
+PASS china Epoche 2: Stück geladen und läuft  aufmarsch_neu · china kampf_4 ruhe_3 aufmarsch_neu hoehepunkt_3 sieg_3 niederlage_3
+PASS Kampagne: drei Kampfstücke im Gefecht  china kampf_4 hoehepunkt_3 sieg_3 niederlage_3 kampf_5 kampf_6
+PASS Sturm: Rammbock, Leitern, Öffnung hörbar  {"ramme":17,"leiter":1,"tor":1,"sturz":0}
+PASS Sturm: Glocke, Feuer, Regen  wind regen feuer marsch sturm · geladen 174 · Glocke 1 running
+PASS keine Seitenfehler
+12/12 252 s
+ENDE 0 nach 254 s
