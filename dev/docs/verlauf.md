@@ -907,3 +907,11 @@ Tests: kz_t 6/6, smoke, welt_t 7/7, wesen_t 21/21, leiste_t 13/13, tisch_t 12/12
 - Streifenflecken am Boden im Getümmel (seit v489): Das Zwischenbild in `025z_bildlicht.js` bekam ohne Verschattung nur 16 Bit Tiefe (Three.js r128). Jetzt überall Tiefe+Stempel (24/8), auch als Tiefentextur. Ein kleiner Rest an Büschen ist noch zu sehen; Verdacht: Schattenkarte, wo ein Werfer etwa so hoch über dem Boden liegt wie der Schattenversatz. Offen.
 - Umgebungsverschattung: Drehmuster 4×4, das sich im Weichzeichner genau aufhebt.
 - Tests: smoke 4/4, figurheil 5/5, integ 24/24, stadtbesuch 34/34, sturm 7/7, ui2 20/20, kinomoment 20/20 (in einem früheren Lauf desselben Tages einmal 19/20: „Moment für den Tipp da“, zeitabhängig; ein weiterer Lauf blieb auf dem Prüfrechner hängen). besuch_t auf diesem Stand nicht gelaufen. Echtes iPad nicht getestet.
+
+## v492 (29.12.): Aufprall mit Wucht
+- Analyse am Trailer (Moritz: „unecht“): alle hielten im selben Bild auf einer Linie, der Hieb begann erst nach der Berührung, niemand gab Schwung weiter, Getroffene rutschten im Stehen.
+- Im Spiel (`017b_gefuege.js`, nur Bild): `prallBild` macht die vorderen zwei Glieder scharf, `prallMann` löst den Stoß aus, wenn der Mann seinen Gegner wirklich erreicht; der Hintermann läuft auf. `wurfBild`/`wurfSchritt`: von Pferd oder Elefant Getroffene heben ab und fallen nach der Schwerkraft.
+- Regeln unverändert: `bew_saat_t.js cannae code` (4578 Schritte) und `napoleon code` (3978 Schritte) identisch gegen v491.
+- Tests: smoke 4/4, integ 24/24, sturm 7/7, ui2 20/20, kinomoment 20/20. Bildfolge: `wucht_bild.js`. Der Reiterstoß im Spiel wurde nicht als Bild geprüft. Echtes iPad nicht getestet.
+- Film (`dev/film/stoss.js`, Zweig ag2-film): Körperphysik mit Massen (Pferd 600 kg, Mann 85 kg), Wurfbahn, Mitreißen, Pikenabstand, Klinge bleibt kurz hängen; Salve mit Gefallenen.
+- PC: Aufträge 54_stoffe, 54b_gesichter, 55_hoerprobe, 56_bild_nacht1, 57_bild_nacht2 eingereiht. `gen.py` auf dem PC schreibt jetzt Abbrüche mit (`gen.err`, `gen.log`).
