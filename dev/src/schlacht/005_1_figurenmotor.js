@@ -190,7 +190,7 @@ reflectedLight.directDiffuse*=mix(.55,1.0,ao);reflectedLight.directSpecular*=ao;
 {vec3 V=normalize(vViewPosition);vec3 rw=inverseTransformDirection(reflect(-V,normal),viewMatrix);float h=rw.y;vec3 sky=mix(vec3(.62,.66,.70),vec3(.30,.42,.62),clamp(h*1.3,0.,1.))${NACHT?'*vec3(.10,.12,.19)':''};vec3 env=mix(vec3(.16,.14,.09)${NACHT?'*.15':''},sky,smoothstep(-.18-.4*roughnessFactor,.12+.4*roughnessFactor,h));
 float nv=clamp(dot(normal,V),0.,1.);vec3 F0=material.specularColor;vec3 F=F0+(max(vec3(1.0-roughnessFactor),F0)-F0)*pow(1.0-nv,5.0);reflectedLight.indirectSpecular+=env*F*ao*ao*mix(1.0,.55,roughnessFactor);}\n${SONNE_AN?'{float hs=mix(1.0,gHim,.7)*mix(.72,1.0,gSon);reflectedLight.indirectDiffuse*=hs;reflectedLight.indirectSpecular*=hs;}':''}${bildAn('truppen')?`
 {float fz=smoothstep(16.0,55.0,length(vViewPosition)),nv=clamp(dot(normal,normalize(vViewPosition)),0.0,1.0),saum=pow(1.0-nv,2.0)*fz;
-reflectedLight.indirectDiffuse+=diffuseColor.rgb*vec3(${NACHT?'.03,.05,.10':'.10,.15,.26'})*fz;   // kühler Himmelsanteil in den Schatten
+reflectedLight.indirectDiffuse+=diffuseColor.rgb*vec3(${NACHT?'.02,.035,.07':'.06,.095,.17'})*fz;   // kühler Himmelsanteil in den Schatten
 reflectedLight.directSpecular*=1.0+.8*fz*metalnessFactor;
 #if NUM_DIR_LIGHTS>0
 reflectedLight.directSpecular+=directionalLights[0].color*(diffuseColor.rgb*.55+.045)*saum*${NACHT?'.08':'.11'}*mix(.35,1.0,${SONNE_AN?'gSon':'1.0'});   // Lichtsaum gegen den Boden

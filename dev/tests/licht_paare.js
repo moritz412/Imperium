@@ -1,4 +1,4 @@
-// Licht und Farbe (29.12.): acht feste Vergleichskameras. node -r ./cloud.js licht_paare.js <kameras> <name> [zusatz] [alt-html]
+// Licht und Farbe (29.12.): feste Vergleichskameras. node -r ./cloud.js licht_paare.js <kameras> <name> [zusatz] [alt-html]
 // Bilder: /tmp/bild_licht_<kamera>_<name>.jpg · alt-html (z. B. alt486.html) wird statt der gebauten Schlachtseite geladen
 const path=require('path'),{chromium}=require('playwright');const PORT=process.env.PORT||8772,IDS=(process.argv[2]||'feld,abend').split(','),NAME=process.argv[3]||'neu',ZU=process.argv[4]&&process.argv[4]!=='-'?process.argv[4]:'',ALT=process.argv[5];
 const u=(s,volk,kultur,rolle,epoche,x,z,extra)=>Object.assign({s,volk,kultur,rolle,epoche,x,z},extra);
@@ -13,6 +13,7 @@ const K={
  winter:{q:'gel=plain&klima=schnee&saat=6&tz=0&jahr=3',cam:[2.75,.6,105,0,-10]},
  sturm:{q:'gel=plain&klima=mittelmeer&mauer=2,0,stein,0,sturm&ring=3&saat=5&tz=1',cam:[3.14,.62,150,0,10]},
  burg:{q:'gel=plain&klima=gemaessigt&saat=3&burg=2&art=hoehe&bsaat=3&tz=0',burg:1},
+ frosch:{q:'gel=plain&klima=mittelmeer&mauer=2,0,stein,0,sturm&ring=3&saat=5&tz=1',cam:[3.14,.06,120,0,10]},
  pulver:{q:'gel=plain&klima=gemaessigt&saat=9&tz=2',cam:[2.2,.45,95,4,0],gefecht:NZ,kampf:2},
  forum:{q:'besuch=rom&stand=gross',besuch:1}};
 (async()=>{const b=await chromium.launch();
