@@ -1,0 +1,26 @@
+TOR feuer=true saat=6 auf der Stelle im Mittel 0.0 von 66, Spitze 0, ohne Schuss in 2 s 40.7
+TOR  t=20 {"k":20,"n":66,"stelle":0,"ohne":32,"dest":[0,0],"st":["steht","steht"],"bsp":[]}
+TOR  t=40 {"k":40,"n":66,"stelle":0,"ohne":0,"dest":[0,0],"st":["steht","steht"],"bsp":[]}
+TOR  t=60 {"k":60,"n":66,"stelle":0,"ohne":0,"dest":[0,0],"st":["steht","steht"],"bsp":[]}
+TOR feuer=true saat=2 auf der Stelle im Mittel 0.0 von 66, Spitze 0, ohne Schuss in 2 s 40.6
+TOR  t=20 {"k":20,"n":66,"stelle":0,"ohne":31,"dest":[0,0],"st":["steht","steht"],"bsp":[]}
+TOR  t=40 {"k":40,"n":66,"stelle":0,"ohne":0,"dest":[0,0],"st":["steht","steht"],"bsp":[]}
+TOR  t=60 {"k":60,"n":65,"stelle":0,"ohne":0,"dest":[0,0],"st":["steht","steht"],"bsp":[]}
+TORD {"id":60,"x":-96.4,"z":69.7,"tx":-94.56,"tz":69.24,"slot":0,"br":10,"abx":1.2,"abz":1.2,"fk":1,"N":[{"j":70,"u":1,"d":0.76,"mov":0,"st":1,"pz":1.49},{"j":80,"u":1,"d":0.97,"mov":0,"st":1,"pz":2.65}]}
+TORD {"id":61,"x":-96.14,"z":68.21,"tx":-94.86,"tz":68.14,"slot":1,"br":10,"abx":1.2,"abz":1.2,"fk":1,"N":[{"j":70,"u":1,"d":0.75,"mov":0,"st":1,"pz":1.23},{"j":71,"u":1,"d":0.75,"mov":1,"st":1,"pz":1.28}]}
+TORD {"id":62,"x":-95.9,"z":66.84,"tx":-94.59,"tz":66.79,"slot":2,"br":10,"abx":1.2,"abz":1.2,"fk":1,"N":[{"j":71,"u":1,"d":0.75,"mov":1,"st":1,"pz":1.62},{"j":72,"u":1,"d":0.8,"mov":0,"st":1,"pz":1.73},{"j":309,"u":5,"d":0.75,"mov":1,"st":0,"pz":8.6}]}
+TORD {"id":63,"x":-95.66,"z":65.38,"tx":-94.74,"tz":65.88,"slot":3,"br":10,"abx":1.2,"abz":1.2,"fk":1,"N":[{"j":73,"u":1,"d":0.78,"mov":0,"st":1,"pz":1.33},{"j":309,"u":5,"d":0.75,"mov":1,"st":0,"pz":7.68}]}
+TORD {"id":64,"x":-95.36,"z":63.7,"tx":-94.91,"tz":64.52,"slot":4,"br":10,"abx":1.2,"abz":1.2,"fk":1,"N":[{"j":65,"u":1,"d":0.78,"mov":0,"st":1,"pz":1.25},{"j":308,"u":5,"d":0.75,"mov":1,"st":0,"pz":4.97}]}
+TORD {"id":71,"x":-96.29,"z":67.48,"tx":-96.01,"tz":67.57,"slot":11,"br":10,"abx":1.2,"abz":1.2,"fk":1,"N":[{"j":61,"u":1,"d":0.75,"mov":1,"st":1,"pz":1.28},{"j":62,"u":1,"d":0.75,"mov":1,"st":1,"pz":1.62}]}
+TOR feuer=false saat=6 auf der Stelle im Mittel 5.5 von 65, Spitze 7, ohne Schuss in 2 s 37.5
+TOR  t=20 {"k":20,"n":65,"stelle":7,"ohne":36,"dest":[0,0],"st":["steht","steht"],"bsp":[{"id":60,"i":1,"clip":"gehen_b","weg":0.12,"mov":1,"st":0,"zuTor":6.2,"zuPlatz":1.75,"platzTor":5.1,"mun":18,"v":1.27},{"id":61,"i":1,"clip":"gehen_b","weg":0.13,"mov":1,"st":0,"zuTor":4.9,"zuPlatz":1.16,"platzTor":4.2,"mun":18,"v":1.44},{"id":71,"i":1,"clip":"gehen","weg":0.26,"mov":1,"st":0,"zuTor":4.5,"zuPlatz":0.24,"platzTor":4.4,"mun":18,"v":0.72}]}
+TORD {"id":64,"x":-96.22,"z":61.43,"tx":-96.3,"tz":61.27,"slot":4,"br":10,"abx":1.2,"abz":1.2,"fk":1,"N":[{"j":65,"u":1,"d":0.99,"mov":0,"st":0,"pz":1.07},{"j":316,"u":5,"d":0.75,"mov":1,"st":0,"pz":0.07}]}
+TORD {"id":66,"x":-95.19,"z":59.45,"tx":-95.41,"tz":59.18,"slot":6,"br":10,"abx":1.2,"abz":1.2,"fk":1,"N":[{"j":307,"u":5,"d":0.73,"mov":1,"st":0,"pz":1.52},{"j":308,"u":5,"d":0.7,"mov":1,"st":0,"pz":0.48},{"j":309,"u":5,"d":0.95,"mov":0,"st":0,"pz":0.74}]}
+TORD {"id":76,"x":-96.27,"z":58.21,"tx":-96.4,"tz":58.07,"slot":16,"br":10,"abx":1.2,"abz":1.2,"fk":1,"N":[{"j":309,"u":5,"d":0.99,"mov":0,"st":0,"pz":1},{"j":318,"u":5,"d":0.74,"mov":0,"st":0,"pz":0.79},{"j":329,"u":5,"d":0.74,"mov":1,"st":0,"pz":0.29}]}
+TORD {"id":85,"x":-98.48,"z":59.51,"tx":-98.19,"tz":59.41,"slot":25,"br":10,"abx":1.2,"abz":1.2,"fk":1,"N":[{"j":84,"u":1,"d":1,"mov":0,"st":0,"pz":1.18},{"j":328,"u":5,"d":0.74,"mov":0,"st":0,"pz":0.44}]}
+TORD {"id":300,"x":-96.39,"z":69.63,"tx":-94.06,"tz":68.88,"slot":0,"br":10,"abx":1.2,"abz":1.2,"fk":1,"N":[{"j":310,"u":5,"d":0.76,"mov":1,"st":0,"pz":1.42},{"j":320,"u":5,"d":0.84,"mov":0,"st":0,"pz":2.52}]}
+TORD {"id":301,"x":-96.13,"z":68.14,"tx":-94.36,"tz":67.98,"slot":1,"br":10,"abx":1.2,"abz":1.2,"fk":1,"N":[{"j":310,"u":5,"d":0.76,"mov":1,"st":0,"pz":1.29},{"j":311,"u":5,"d":0.75,"mov":0,"st":0,"pz":1.67},{"j":321,"u":5,"d":0.95,"mov":0,"st":0,"pz":2.48}]}
+TOR feuer=false saat=3 auf der Stelle im Mittel 5.9 von 66, Spitze 14, ohne Schuss in 2 s 47.9
+TOR  t=20 {"k":20,"n":64,"stelle":3,"ohne":45,"dest":[0,0],"st":["kampf","steht"],"bsp":[{"id":67,"i":1,"clip":"gehen","weg":0.17,"mov":0,"st":1,"zuTor":4.2,"zuPlatz":0.24,"platzTor":4.2,"mun":20,"v":0.64},{"id":78,"i":1,"clip":"gehen","weg":0.35,"mov":0,"st":1,"zuTor":3.9,"zuPlatz":0.96,"platzTor":4.2,"mun":20,"v":1.28},{"id":310,"i":5,"clip":"gehen","weg":0,"mov":1,"st":0,"zuTor":5.4,"zuPlatz":0.64,"platzTor":5,"mun":20,"v":1.25}]}
+PASS keine Seitenfehler  []
+ENDE 0 nach 29 s
