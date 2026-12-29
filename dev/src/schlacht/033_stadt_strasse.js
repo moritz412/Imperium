@@ -124,10 +124,10 @@ function bauen(ST,raw,dazu){rs=4111+ST.plan.saat*7;K=HAUS.kit;K.material();K.lee
     for(const s of seiten(H)){const ry=h.ry+s.k*Math.PI/2,c=Math.cos(ry),sn=Math.sin(ry),welt=(u,t)=>[h.x+u*c+t*sn,h.z-u*sn+t*c];
       for(const[a,b,d]of glatt_(s,2.6)){const m=(a+b)/2,L=b-a;if(![a+.3,m,b-.3].every(u=>raw(...welt(u,d+.8))))continue;
         const[x,z]=welt(0,d);K.wo(x,h.y,z,ry,()=>{let frei=[[a,b]];const q=rz();
-          if(L>=2.8&&q<(K.fein?.39:.34)){const u=rw(a+1.35,b-1.35);laden(u);zahl.laden++;schild(u,2.72,rwahl(['PANIS','VINVM','OLEVM','SALVE','PANIS','VINVM']));frei=[[a,u-1.35],[u+1.35,b]];dazu(...welt(u,d+.3),1.2,.3,ry);}
+          if(L>=2.8&&(q<(K.fein?.37:.34)||K.fein&&zahl.laden<7)){const u=rw(a+1.35,b-1.35);laden(u);zahl.laden++;schild(u,2.72,rwahl(['PANIS','VINVM','OLEVM','SALVE','PANIS','VINVM']));frei=[[a,u-1.35],[u+1.35,b]];dazu(...welt(u,d+.3),1.2,.3,ry);}
           else if(q<.74){const u=rw(a+.75,b-.75);tuer(u);zahl.tuer++;frei=[[a,u-.75],[u+.75,b]];}
           const so=rz()<.85;for(const[p,q2]of frei){const l=q2-p;if(l<.6)continue;if(so)sockel(p,q2);const u=(p+q2)/2;
-            if(l>=(K.fein?1.75:1.9)&&(rz()<(K.fein?.42:.3)||K.fein&&zahl.schrift<4)){if(rz()<.5)schrift(u,1.35);else{const t=rwahl(['SPQR','AVE','SALVE','VOTA','LEPOS']);platte('putz',u-t.length*.14-.15,1.42,u+t.length*.14+.15,1.9,.008,[.9,.85,.72]);wort(t,u,1.51,.3,.012,lin('#8a2318'));}zahl.schrift++;}else if(rz()<(K.fein?.74:.6)){schaden(rw(p+.3,q2-.3),rz()<.6?rw(.15,.5):rw(1.4,2.2),rw(.22,Math.min(.55,l*.3)));zahl.schaden++;}
+            if(l>=(K.fein?1.75:1.9)&&(rz()<.3||K.fein&&zahl.schrift<4)){if(rz()<.5)schrift(u,1.35);else{const t=rwahl(['SPQR','AVE','SALVE','VOTA','LEPOS']);platte('putz',u-t.length*.14-.15,1.42,u+t.length*.14+.15,1.9,.008,[.9,.85,.72]);wort(t,u,1.51,.3,.012,lin('#8a2318'));}zahl.schrift++;}else if(rz()<(K.fein?.74:.6)){schaden(rw(p+.3,q2-.3),rz()<.6?rw(.15,.5):rw(1.4,2.2),rw(.22,Math.min(.55,l*.3)));zahl.schaden++;}
             if(l>=1.4&&rz()<.75){const v=rw(p+.6,q2-.6);kram(v);dazu(...welt(v,d+.28),.6,.3,ry);}}});}
       /* leere Obergeschosse: ein Fenster mit Läden */
       for(const[a,b,d]of glatt_(s,4.4)){if(b-a>=1.6&&rz()<.85&&raw(...welt((a+b)/2,d+.8))){const[x,z]=welt(0,d);K.wo(x,h.y,z,ry,()=>fenster(rw(a+.75,b-.75),2.95));}}}}
