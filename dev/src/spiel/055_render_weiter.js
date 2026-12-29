@@ -1,5 +1,6 @@
 function lmList(i,st,e){const d=PROV_DEF[i],P=S&&S.prov?S.prov[i]:null,c=(P&&P.cul)||cultOfProv(i);let rel=P&&P.rel;if(st!=='ame'&&c==='indigen')rel='christ';if(!rel)try{rel=relFor(i,c,e);}catch(er){rel=null;}
   const isl=rel==='islam',chr=['christ','ortho','evang','tewahedo'].includes(rel);let L=((LMK[st]||LMK.med)[e]||[]).slice();
+  if(S&&S.year<-70)L=L.map(x=>x==='amphi'?'temple':x);   // steinerne Amphitheater erst ab etwa 70 v. Chr. (Pompeji), davor kein Kolosseum vor Rom
   if(c==='aegyptisch')L=e===0?['egy','epyr','egy']:e===1?(chr?['basilica','egy','temple_s']:['egy','temple','egy']):L;
   else if(c==='griechisch')L=e===0?['temple','theater','temple_s']:e===1?['basilica','theater','temple_s']:L;
   else if(c==='punisch')L=e===0?['temple','temple_s','temple_s']:e===1?(chr?['basilica','temple_s','temple']:['temple_s','temple','temple_s']):L;
