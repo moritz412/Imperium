@@ -1,0 +1,1 @@
+[{"n": "neu", "c": "node -r ./cloud.js besuch_kosten.js"}, {"n": "alt", "c": "HTML=$PWD/_alt484.html node -r ./cloud.js besuch_kosten.js"}]
