@@ -350,11 +350,11 @@ if(!LICHT_ALT){
     }
     if(GKL==='mittelmeer'||GKL==='steppe')set({bel:L.bel*(TAGZ===1?.90:.84),k:L.k+.05});   // trockener heller Boden: weniger Belichtung, mehr Kontrast (Moritz 28.12.: „sieht sehr hell aus“)
     if(GKL==='wueste')set({bel:L.bel*.90,k:L.k+.04,sat:L.sat-.04,hi:mix3(L.hi,[1.06,1,.90],.5)});
-    else if(GKL==='schnee')set({sh:[.92,.975,1.075],hi:mix3(L.hi,[1.01,1,.985],.7),sat:Math.min(L.sat,.80),k:Math.min(L.k,.30)});
+    else if(GKL==='schnee')set({sh:[.975,.995,1.02],hi:mix3(L.hi,[1.015,1,.98],.7),sat:Math.min(L.sat,.80),k:Math.min(L.k,.30)});
     else if(GKL==='wald'||GKL==='gemaessigt')set({sat:L.sat-.02});
     if(WET==='regen')set({sc:mix3(L.sc,[.78,.84,.92],.75),si:L.si*.30,he:.92,bel:1.2,sat:.74,k:.38,sp:.018,sh:[.90,.97,1.07],hi:[.97,1,1.035]});
     else if(WET==='nebel')set({sc:mix3(L.sc,[.9,.9,.9],.7),si:L.si*.36,he:1.0,bel:1.04,sat:.70,k:.16,sp:-.025,sh:[.96,.99,1.04],hi:[1,1,1]});
-    else if(WET==='schnee')set({sc:mix3(L.sc,[.86,.9,.96],.7),si:L.si*.55,he:.92,bel:1.08,sat:.74,k:.26,sh:[.87,.96,1.13],hi:[.99,1,1.02]});
+    else if(WET==='schnee')set({sc:mix3(L.sc,[.95,.96,.98],.7),si:L.si*.55,he:.92,bel:1.08,sat:.74,k:.26,sh:[.965,.99,1.03],hi:[1.0,1,1.0]});
     else if(WET==='hitze')set({sc:mix3(L.sc,[1,.90,.70],.5),si:L.si*1.04,bel:L.bel*.97,sat:L.sat-.05,k:L.k+.03,hi:[1.05,1,.90]});
     if(DECK<.5){   // Himmel der Jahreszeit (Anzeigefarben; Tageszeit und Wetter sind oben schon eingerechnet)
       if(TAGZ===2&&JZ===2){HOR.lerp(disp(238,176,108),.4);SUNC.setRGB(1,.64,.32);}
@@ -372,7 +372,7 @@ if(!LICHT_ALT){
   const g0=lin(...GCOL[0]),g1=lin(...GCOL[1]);let alb=[g0.r*.55+g1.r*.45,g0.g*.55+g1.g*.45,g0.b*.55+g1.b*.45];
   if(WET==='schnee'&&GKL!=='schnee')alb=mix3(alb,[.52,.58,.68],.6);if(WET==='regen')alb=alb.map(v=>v*.75);if(GEL&&GEL.mauer)alb=mix3(alb,[.30,.27,.23],.5);
   const vis=HINT?.35:GEL&&GEL.mauer?.7:LWALD>.5?.6:1,lum=c=>c[0]*.2126+c[1]*.7152+c[2]*.0722,ent=(c,k)=>{const l=lum(c);return c.map(v=>v+(l-v)*k);};
-  const hL=HOR.clone().convertSRGBToLinear(),zL=ZEN.clone().convertSRGBToLinear(),eg=NACHT?.2:DECK>.5?.35:GKL==='schnee'||JZ===3?.2:0,hor=ent([hL.r,hL.g,hL.b],.35+eg),zen=ent([zL.r,zL.g,zL.b],.6+eg);   // Himmelslicht blasser als die Himmelsfarbe (Wolken, Dunst)
+  const hL=HOR.clone().convertSRGBToLinear(),zL=ZEN.clone().convertSRGBToLinear(),eg=NACHT?.2:GKL==='schnee'||WET==='schnee'?.55:DECK>.5?.35:JZ===3?.2:0,hor=ent([hL.r,hL.g,hL.b],.35+eg),zen=ent([zL.r,zL.g,zL.b],.6+eg);   // Himmelslicht blasser als die Himmelsfarbe (Wolken, Dunst)
   const q=NACHT?.5:DECK>.5?.12:HINT?.2:.7+.6*(1-SD.y),sh2=Math.hypot(SD.x,SD.z)||1,sx=SD.x/sh2,sz=SD.z/sh2,ga=(NACHT||DECK>.5?.12:.4)*(1-SD.y);
   const him=(x,y,z,o)=>{const e=Math.pow(Math.max(y,0),.55),s1=x*SD.x+y*SD.y+z*SD.z,s=Math.max(s1,0),b=[0,0,0];for(let i=0;i<3;i++)b[i]=hor[i]+(zen[i]-hor[i])*e;const lb=lum(b);for(let i=0;i<3;i++)o[i]=b[i]*(1+q*.35*s1)+L.sc[i]*lb*q*.9*s*s*s*s;};
   const C=[],NT=24,NP=48,o=[0,0,0],up=[0,0,0];for(let i=0;i<9;i++)C.push([0,0,0]);

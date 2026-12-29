@@ -8,7 +8,8 @@ const FR_ART={feld:['Feldschlacht','ev_feldherr'],tor:['Vor der Stadt','conq'],s
 function flussBr(cul,ti){const e=ep();return e>=3||/latein|byzant|griech|hellen/.test(cul)&&(e===0||e===2||roadLv(ti)>0)||/arab|pers|osman|chines|indisch/.test(cul)&&e>=1||e===2&&(S.prov[ti].b.market||0)>1?'stein':'holz';}
 function freiGel(g,F,ti,att){delete g.lager;delete g.hinterhalt;g.kueste=false;g.fluss=undefined;g.wetter=F.wet;g.saat=(Math.random()*9e4)|0;
   const L={ebene:{typ:'plain',form:'ebene',wald:.12},huegel:{typ:'rough',form:'huegel',wald:.25},berg:{typ:'mountain',form:'pass',wald:.35,acker:0},wald:{typ:'rough',form:'huegel',klima:'wald',wald:.75,acker:0},wueste:{typ:'plain',klima:'wueste',wald:0,acker:0,flora:undefined},fluss:{typ:'plain',form:'ebene',fluss:{z:(Math.random()-.5)*12,fords:[-(50+Math.random()*50)],bruecken:[10+Math.random()*25],stil:flussBr((()=>{try{return facCul(S.prov[ti].owner)||'';}catch(e){return'';}})(),ti)}}}[F.land];if(L)Object.assign(g,L);
-  if(F.wet==='schnee'&&g.klima!=='wueste')g.klima='schnee';if(F.nacht)g.nacht={von:att?0:1};
+  if(F.wet==='schnee'&&g.klima!=='wueste')g.klima='schnee';else if(F.wet!=='schnee'&&g.klima==='schnee')g.klima='gemaessigt';   // gewähltes Wetter gilt, auch wenn auf der Karte Winter ist (29.12.)
+  if(F.nacht)g.nacht={von:att?0:1};
   if(F.art==='feld'){g.mauer=undefined;return;}
   if(F.art==='burg'){g.mauer=undefined;g.fluss=undefined;g.typ='plain';g.form=undefined;if(g.klima==='wueste')g.klima='mittelmeer';g.burg={art:F.bauw||'hoehe',stufe:F.burg===2?2:1,seite:att?1:0,saat:1+((Math.random()*40)|0),schaden:0,vorrat:3};return;}   // Höhenburg (28.12.), nur Hochmittelalter
   const st=eschStil(ti),cu=(()=>{try{return facCul(S.prov[ti].owner)||'';}catch(e){return'';}})(),e=ep(),fe=[{},{graben:'graben'},{graben:'graben',turm:'schuetzen',tor:'doppel'},{graben:'wasser',turm:'geschuetz',tor:'torburg',wall:'hoch',innen:'zitadelle'}][F.fest],st_=F.art!=='tor';if(st_)g.fluss=undefined;
