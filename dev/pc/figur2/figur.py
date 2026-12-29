@@ -2,7 +2,7 @@
 Aufruf: python3 figur.py <kit|alle> <koerperordner> <ausgabeordner> [--schnell]"""
 import sys, os, json, base64, time, io, numpy as np, bpy, cv2
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import netz as N, malen as L, foto
+import netz as N, malen as L, foto, gesicht3d
 from netz import ss, fbm, vn, mix, norm
 from scipy.spatial import cKDTree
 if not bpy.app.background or len(bpy.data.objects): bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -18,6 +18,8 @@ class Figur:
         for h in (rechts, links):
             if h: Q = d['H_' + ('faust' if h in ('schwert', 'speer', 'bogen') else 'faustl' if art in ('bogen', 'r_bogen', 'muskete', 'armbrust', 'stange', 'zweihand', 'pike', 'fahne') else h) if s.griff else 'H_' + h]; k = np.abs(Q - P0).max(1) > 1e-4; k &= (P0[:, 0] < 0) if h in ('schwert', 'speer', 'bogen') else (P0[:, 0] > 0); P[k] = Q[k]; s.__dict__['G' + ('r' if h in ('schwert', 'speer', 'bogen') else 'l')] = d['G_' + h]
         kn = rasse + '_reif'; kp = os.path.join(ordner, 'koerper_%s.npz' % kn)   # reife Koepfe (25.12.2026); fehlt die Datei, bleibt der bisherige Kopf
+        s.kopf3 = gesicht3d.AKTIV.get(kit) if not kopfn and rasse == 'eu' else None
+        if s.kopf3: kp = os.path.join(ordner, 'koerper_k_v3%s.npz' % s.kopf3); gesicht3d.lege(s.kopf3, ordner, 'v3' + s.kopf3)
         if kopfn: kp = os.path.join(ordner, 'koerper_k_%s.npz' % kopfn)   # eigener Kopf je Person (koepfe.py)
         if rasse != 'eu' or os.path.exists(kp):   # Kopfform der anderen Grundnetze, an unser Skelett verschoben
             e = np.load(kp if os.path.exists(kp) else os.path.join(ordner, 'koerper_%s.npz' % rasse)); wk = W[:, [s.names.index(x) for x in ('Head', 'Neck1')]].sum(1); jh = s.bones.index('Head'); Q = e['P'] - e['J'][jh] + d['J'][jh]; P = P + (Q - P) * np.clip(wk, 0, 1)[:, None]
@@ -38,7 +40,7 @@ class Figur:
         def miene(P):   # Blick entschlossen: Brauenwulst innen tiefer, Oberlid gesenkt, Mundwinkel gerade (26.12.)
             e, m = s.G['auge'], s.G['mund']; x, y, z = np.abs(P[:, 0]), P[:, 1], P[:, 2]; v = ss(e[1] + .045, e[1] + .020, y); k = lambda cx, cz, rx, rz: np.exp(-((x - cx) / rx) ** 2 - ((z - cz) / rz) ** 2) * v
             P[:, 2] += -.0042 * k(.016, e[2] + .019, .016, .009) - .0022 * k(.034, e[2] + .017, .016, .007) - .0026 * k(e[0], e[2] + .0065, .016, .0045) + .0030 * k(.027, m[2] - .001, .010, .008); P[:, 1] -= .0016 * k(.020, e[2] + .015, .018, .007); return P
-        if kopfn: s.form0 = np.random.default_rng(1); return
+        if kopfn or s.kopf3: s.form0 = np.random.default_rng(1); s.foto = None; return
         miene(s.bP); miene(s.hP); s.form0 = np.random.default_rng(sum(ord(c) * (i + 7) for i, c in enumerate(kit or art or 'x')) % 9973); s.gesichtsform(s.form0, s.bP, s.hP)
         s.foto = None
         if rasse == 'eu' and foto.an(kit): foto.form(s.G, [s.bP, s.hP, s.augen[0]]); s.foto = foto.abbildung(s.G, s.bP); s.S = N.Strahl(s.hP, s.hF); s.tree = cKDTree(s.hP)
@@ -91,13 +93,19 @@ class Figur:
     def haut(s, bereiche, **kw):
         """bereiche: Liste (name, Praedikat auf Punkte, Dreiecke, Dichte)"""
         for n, f, z, d in bereiche:
-            k = f(s.bP, s.bW); Fk = s.bF[k[s.bF].all(1)]; P, F, sc = N.aufraeumen(s.bP, Fk, s.sk); lo = N.dezimiere(P, F, z)
+            k = f(s.bP, s.bW); Fk = s.bF[k[s.bF].all(1)]; P, F, sc = N.aufraeumen(s.bP, Fk, s.sk); 
+            if n == 'kopf' and s.kopf3:
+                e, mu, ns = s.G['auge'], s.G['mund'], s.G['nase']; P, F = N.unterteile(P, F, 1); na = lambda c, r: np.exp(-((np.abs(P[:, 0]) - abs(c[0])) / r) ** 2 - ((P[:, 1] - c[1]) / (r * 1.6)) ** 2 - ((P[:, 2] - c[2]) / r) ** 2)
+                lo = N.dezimiere(P, F, max(z, 1700), np.clip(1 - .9 * np.clip(na(e, .016) + na((0, ns[1] + .008, ns[2]), .016) + na((0, mu[1], mu[2]), .018), 0, 1) - .35 * ((P[:, 1] < -.04) & (P[:, 2] > 1.53)), .05, 1))
+                s.teil('haut_kopf', (s.hP, s.hF), lo, gesicht3d.maler(s.kopf3, s, L.HAUT[kw.get('ton', 'hell')]), dichte=foto.DICHTE); continue
+            lo = N.dezimiere(P, F, z)
             mal = lambda p, nn, kw=kw: L.haut(p, nn, s.G, **kw)
             if n == 'kopf' and s.foto: mal = foto.malen(mal, s.G, s.foto, L.HAUT[kw.get('ton', 'hell')], stoppel=kw.get('bart', .5), alter=kw.get('alter', .3)); d = foto.DICHTE
             s.teil('haut_' + n, (s.hP, s.hF), lo, mal, dichte=d)
         P, F = s.augen; v = F[(P[F][:, :, 1] < s.G['auge'][1] + .013).all(1)]; P, F = N.aufraeumen(P, v); ma = lambda p, n: L.auge(p, s.G)
+        if s.kopf3: ma = gesicht3d.maler(s.kopf3, s, L.HAUT[kw.get('ton', 'hell')], auge=True)
         if s.foto: ma = foto.malen(ma, s.G, s.foto, L.HAUT[kw.get('ton', 'hell')], auge=True)
-        s.teil('auge', (P, F), N.dezimiere(P, F, 40), ma, gew=s.starr('Head'), dichte=DICHTE_AUGE if s.foto else 1.6)
+        s.teil('auge', (P, F), N.dezimiere(P, F, 40), ma, gew=s.starr('Head'), dichte=DICHTE_AUGE if s.foto or s.kopf3 else 1.6)
     def bw(s, W, *b): return W[:, [s.bones.index(x) for x in b]].sum(1)
 
     # ---------- Gewand ----------

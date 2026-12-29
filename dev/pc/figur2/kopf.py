@@ -3,12 +3,13 @@ Haar als Schale plus Straehnen (Umriss statt Kappe), Baerte in mehreren Formen. 
 auch fuer Soldaten nutzbar: kopf.setze(f, ordner, 'jung', STIL, marke).  Koerperdaten: koepfe.py -> koerper_k_<name>.npz."""
 import numpy as np
 from scipy.spatial import cKDTree
-import netz as N, malen as L, teile as T, figur, foto
+import netz as N, malen as L, teile as T, figur, foto, gesicht3d
 from netz import ss, fbm, vn, mix, norm
 A = L.A
 KL_HAUT, KL_STOFF, KL_HAAR = .5, 1., .25          # Stoffklassen im Materialkanal (Schlachtkern liest sie fuer Einwohner)
 # Hauttoene des Mittelmeerraums (sRGB), wettergegerbt
 TON = {'hell': (.720, .540, .430), 'oliv': (.660, .475, .355), 'sonne': (.600, .405, .290), 'braun': (.520, .350, .245), 'dunkel': (.400, .262, .185)}
+TON['foto'] = gesicht3d.HALS['a']
 HAAR = {'schwarz': (.122, .095, .074), 'dunkel': (.155, .100, .062), 'braun': (.260, .165, .095), 'rotbraun': (.345, .175, .090), 'blond': (.470, .345, .195), 'grau': (.470, .445, .410), 'weiss': (.690, .665, .620)}
 KY = T.KY
 M_ = np.array([0, KY, 1.660])
@@ -260,16 +261,18 @@ def bart(f, st, rg):
 # ---------- Kopf in eine Figur setzen ----------
 def setze(f, ordner, name, st, marke, saat=1, tief=900):
     """Kopf 'name' mit Stil st als Teile fuer den Look 'marke' an die Figur f haengen"""
+    if st.get('vorlage'): gesicht3d.lege(st['vorlage'], ordner, name); tief = max(tief, 2400)
     k = figur.Figur(ordner, None, None, 'eu', art=f.art, kit=name, kopfn=name)
     rg = np.random.default_rng(saat)
-    fo = foto.an(f.kit) and not st['frau']; k.foto = None
+    v3 = st.get('vorlage'); fo = foto.an(f.kit) and not st['frau'] and not v3; k.foto = None
     if fo: foto.form(k.G, [k.bP, k.hP, k.augen[0]]); ab = foto.abbildung(k.G, k.bP)
     P0 = k.bP; kk = (P0[:, 2] > 1.43) & (np.abs(P0[:, 0]) < .125) & (P0[:, 2] < 1.95); F = k.bF[kk[k.bF].all(1)]; P, F, sc = N.aufraeumen(P0, F, k.sk)
+    if v3: P, F = N.unterteile(P, F, 1)
     e, mu, ns = k.G['auge'], k.G['mund'], k.G['nase']
     # Dreiecke dort lassen, wo man hinschaut: Augen, Nase, Mund, Ohren
     nah = lambda c, r: np.exp(-((np.abs(P[:, 0]) - abs(c[0])) / r) ** 2 - ((P[:, 1] - c[1]) / (r * 1.6)) ** 2 - ((P[:, 2] - c[2]) / r) ** 2)
     wicht = np.clip(nah((e[0], e[1], e[2]), .016) + nah((0, ns[1] + .008, ns[2]), .016) + nah((0, mu[1], mu[2]), .018) + .5 * nah((.08, .0, e[2] - .02), .028), 0, 1)
-    gew = np.clip(1 - .9 * wicht - .35 * ((P[:, 1] < -.04) & (P[:, 2] > 1.53)), .05, 1)
+    gew = np.clip(1 - .9 * wicht - .35 * ((P[:, 1] < -.04) & (P[:, 2] > 1.53)), .05, .5 if v3 else 1)
     # Mundinnenraum (nur von vorn unsichtbare Flaechen) vor dem Vereinfachen entfernen und mit einem Faecher schliessen:
     # sonst zieht das Vereinfachen ihn an den Mundwinkeln als dunkle Zacken nach aussen
     Ft = N.tri(F); c = P[Ft].mean(1); idx = np.flatnonzero((np.abs(c[:, 0]) < .04) & (np.abs(c[:, 2] - mu[2]) < .016) & (c[:, 1] > mu[1] + .006) & (c[:, 1] < mu[1] + .08))
@@ -285,16 +288,17 @@ def setze(f, ordner, name, st, marke, saat=1, tief=900):
     if rand:
         m = len(P); hP = np.vstack([P, P[[a for a, b in rand]].mean(0)]); hF = np.vstack([aussen, [[b, a, m] for a, b in rand]]); gew = np.append(gew, 1.)
     EA = k.augen[0]; dA, _ = cKDTree(EA).query(hP, k=1); lid = ss(.0075, .0025, dA) * ss(e[2] - .0005, e[2] + .0030, hP[:, 2]) * (hP[:, 1] < e[1] + .022)      # Oberlid senken
-    hP = hP.copy(); hP[:, 2] -= .0017 * lid
+    hP = hP.copy(); hP[:, 2] -= .0017 * lid * (0 if v3 else 1)
     lo = N.dezimiere(hP, hF, tief, gew)
     hm = haut_mal(k, st); am = auge_mal(k, st)
     if fo:
         kw = dict(stoppel=1. if st['bart'] else st['stoppel'] + .12, alter=st['alter'], haar=HAAR[st['haar']] if st['haar'] not in ('schwarz', 'dunkel') else None)
         hm = foto.malen(hm, k.G, ab, TON[st['ton']], narbe={'breit': 1, 'wuchtig': -1}.get(name, 0), **kw); am = foto.malen(am, k.G, ab, TON[st['ton']], auge=True)
-    k.teil('haut_kopf', (hP, hF), lo, hm, dichte=foto.DICHTE if fo else 1.9); k.teile[-1]['klasse'] = KL_HAUT
+    if v3: hm = gesicht3d.maler(v3, k, TON[st['ton']]); am = gesicht3d.maler(v3, k, TON[st['ton']], auge=True)
+    k.teil('haut_kopf', (hP, hF), lo, hm, dichte=foto.DICHTE if fo or v3 else 1.9); k.teile[-1]['klasse'] = KL_HAUT
     EP, EF = k.augen; v = EF[(EP[EF][:, :, 1] < k.G['auge'][1] + .013).all(1)]; EP, EF = N.aufraeumen(EP, v)
-    k.teil('auge', (EP, EF), N.dezimiere(EP, EF, 60), am, gew=k.starr('Head'), dichte=3.4 if fo else 2.2); k.teile[-1]['klasse'] = 0.
-    frisur(k, st, rg); bart(k, st, rg)
+    k.teil('auge', (EP, EF), N.dezimiere(EP, EF, 60), am, gew=k.starr('Head'), dichte=3.4 if fo or v3 else 2.2); k.teile[-1]['klasse'] = 0.
+    if not v3: frisur(k, st, rg); bart(k, st, rg)
     for t in k.teile:
         t['var'] = marke
         # Gewichte immer gegen die Figur rechnen (gleiche Knochenliste)

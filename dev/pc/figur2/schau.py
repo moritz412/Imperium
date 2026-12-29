@@ -12,7 +12,7 @@ class Paket:
         P = _b(q, 'pos', '<u2').reshape(n, 3) / 65535 * np.array(q['sp']) + np.array(q['lo']); s.P = np.stack([P[:, 0], -P[:, 2], P[:, 1]], 1)   # Blender-Achsen
         s.si = _b(q, 'si', 'u1').reshape(n, 4).astype(int); s.sw = _b(q, 'sw', 'u1').reshape(n, 4) / 255.
         s.uv = _b(q, 'uv', '<u2').reshape(n, 2) / 65535.; s.idx = _b(q, 'idx', '<u2').reshape(-1, 3).astype(np.int64)
-        s.vg = _b(q, 'vg', 'u1').astype(int) if 'vg' in q else np.zeros(n, int); s.tex = cv2.imread(f'{ordner}/f2_{kit}_a.webp').astype(np.float64)
+        s.vg = _b(q, 'vg', 'u1').astype(int) if 'vg' in q else np.zeros(n, int); N_ = _b(q, 'nrm', 'i1').reshape(n, 3) / 127.; s.N = np.stack([N_[:, 0], -N_[:, 2], N_[:, 1]], 1); s.tex = cv2.imread(f'{ordner}/f2_{kit}_a.webp').astype(np.float64)
     def sichtbar(s, look): return (s.vg == 0) | (s.vg == 255) | ((s.vg >> look) & 1 > 0)
 
 class Bew:
@@ -30,6 +30,9 @@ class Bew:
             elif p < 0: X[i] = s.H[zeile]
             else: X[i] = X[p] + R[p] @ (s.J[i] - s.J[p])
         return R, X - np.einsum('nij,nj->ni', R, s.J)
+
+def normalen(pk, bew, zeile):
+    R, _ = bew.lage(zeile); V = sum(pk.sw[:, k, None] * np.einsum('nij,nj->ni', R[pk.si[:, k]], pk.N) for k in range(4)); return V / (np.linalg.norm(V, axis=1)[:, None] + 1e-9)
 
 def haut(pk, bew, zeile):
     R, t = bew.lage(zeile); V = np.zeros_like(pk.P)
@@ -56,16 +59,18 @@ def _raster(X, Y, Z, U, V, S, F, tex, bild, zb):
                 tx = min(max(int(u*tw), 0), tw-1); ty = min(max(int(v*th), 0), th-1)
                 for k in range(3): bild[y, x, k] = min(tex[ty, tx, k]*l, 255.)
 
-def zeichne(bild, zb, pk, V, winkel, look, mitte, massstab, auge=0.):
+def zeichne(bild, zb, pk, V, winkel, look, mitte, massstab, auge=0., nrm=None):
     """orthografisch; winkel 0 = Kamera vor der Figur (-y), auge = Neigung von oben in Grad"""
     a = np.radians(winkel); c, s = np.cos(a), np.sin(a)
     x = V[:, 0]*c + V[:, 1]*s; tiefe = -V[:, 0]*s + V[:, 1]*c; z = V[:, 2]
     e = np.radians(auge); hoch = z*np.cos(e) + tiefe*np.sin(e); tiefe = tiefe*np.cos(e) - z*np.sin(e)
     X = mitte[0] + x*massstab; Y = mitte[1] - hoch*massstab; F = pk.idx[pk.sichtbar(look)[pk.idx].all(1)]
     cam = np.stack([x, tiefe, hoch], 1); n = np.zeros_like(cam); fn = np.cross(cam[F[:, 1]]-cam[F[:, 0]], cam[F[:, 2]]-cam[F[:, 0]])
-    for k in range(3): np.add.at(n, F[:, k], fn)
+    if nrm is None:
+        for k in range(3): np.add.at(n, F[:, k], fn)
+    else: n = np.stack([nrm[:, 0]*c + nrm[:, 1]*s, -nrm[:, 0]*s + nrm[:, 1]*c, nrm[:, 2]], 1)   # Ecknormalen wie im Spiel
     n /= np.linalg.norm(n, axis=1)[:, None] + 1e-12
-    if n[:, 1].mean() > 0: n = -n
+    if nrm is None and n[:, 1].mean() > 0: n = -n
     L = np.array([-.45, -.65, .62]); L /= np.linalg.norm(L); licht = .55 + .75*np.clip(n @ L, 0, 1) + .12*np.clip(n[:, 2], 0, 1)
     _raster(X, Y, tiefe, pk.uv[:, 0], pk.uv[:, 1], licht, F, pk.tex, bild, zb)
 
