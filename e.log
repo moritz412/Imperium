@@ -1,0 +1,6 @@
+salve geladen mit Vorlauf in 41.6 s {"vorlauf":5.63,"einheiten":36,"figuren":2139,"fern":[[0,"kugel",false,-1,false,"steht",960],[1,"kugel",false,-1,false,"steht",960],[2,"kugel",false,-1,false,"steht",960],[3,"kugel",false,21,false,"steht",915]],"front":[[-90,27],[-60,-5],[-30,-17],[0,-19],[30,-14],[60,-2],[90,15]],"sonne":[-0.93,0.16,-0.34],"spitzen":[[[18,-50,-94,"steht"],[19,-37,-93,"steht"],[20,-25,-94,"steht"],[21,-13,-93,"steht"],[22,-1,-93,"steht"],[23,12,-93,"steht"]],[[0,-16,-12,"steht"],[1,96,35,"steht"],[2,-91,69,"steht"],[3,-12,-57,"steht"],[4,0,-56,"steht"],[5,12,-56,"steht"]]]}
+salve Bild 0 21.3 s
+salve Bild 28 20.2 s
+salve Bild 56 20.1 s
+salve {"vorlauf":5.63,"einheiten":36,"figuren":2129,"aufrufe":142,"dreiecke":13437177,"fern":[[0,"kugel",false,-1,false,"marsch",960],[1,"kugel",false,-1,false,"marsch",960],[2,"kugel",false,-1,false,"marsch",960],[3,"kugel",false,21,false,"steht",910]],"front":[[-90,27],[-60,-5],[-30,-17],[0,-19],[30,-14],[60,-2],[90,15]],"sonne":[-0.93,0.16,-0.34],"spitzen":[[[18,-50,-94,"steht"],[19,-37,-93,"steht"],[20,-25,-94,"steht"],[21,-13,-93,"steht"],[22,-1,-93,"steht"],[23,12,-93,"steht"]],[[0,-16,-12,"marsch"],[1,96,35,"marsch"],[2,-91,69,"marsch"],[3,-12,-57,"steht"],[4,0,-56,"steht"],[5,12,-56,"steht"]]]}
+ENDE 0 nach 113 s
