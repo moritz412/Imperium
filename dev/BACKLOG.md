@@ -52,6 +52,17 @@
 - Struktur: erledigt am 28.12., Quelltext in `dev/src/`, Regeln in `dev/docs/struktur.md`.
 - **Seeschlacht überarbeiten** (Moritz 28.12.: keine Schiffsauswahl, sieht nicht gut aus, steuert sich komisch, kein Spaß; niedrigere Priorität als der Rest). Zwischenstand im Zweig `see-umbau`.
 
+## Trailer (Moritz 29.12., 09:32)
+Geschichte „Sie kamen alle“ verworfen („gekünstelt“). Neu: nur Echtzeitschlachten verschiedener Epochen und Völker, keine Zwischentafeln, keine Erzählung, am Ende Titel. Zittern und Wegfliegen beim Aufprall zuerst beheben. Voller Dreh erst nach dem neuen Licht.
+
+## Look (Moritz 29.12., 08:12): Hauptthema Farbe und Beleuchtung
+„Rom läuft flüssig.“ Noch puppenhaft: Haltung, Gesichter, Bärte, Krüge falsch gehalten. „Man spielt das Spiel in erster Linie von etwas weiter weg“ → Farbmischung und Licht vor Gesichtern. Ziel: kein matter, veralteter Look.
+Befund: Bild wird je Material sofort in 8 Bit umgerechnet, Leuchten danach (kein HDR); keine Raumverschattung; eine Schattenkarte für alles; Umgebungslicht überall gleich; brauner Rand oben und unten; Erdtöne ohne Farbplan.
+
+## Gesichter (Moritz 29.12., 10:29)
+Kopf aus drei Fotos (Gemini, von Moritz) funktioniert im Spiel. Reihenfolge: 1. verschiedene Köpfe für die Truppen, 2. Gesichter bewegen (blinzeln, Blick zum Gegner, Kampfschrei), auch für den Film.
+Danach (Moritz' Idee, erst nach Truppen und Film, vorher kurz beschreiben): Verhandlung mit sichtbarem, bewegtem Gegenüber; Berater mit bewegtem Gesicht.
+
 ## Eingereiht nach den laufenden Themen (Moritz testet, 28.12. nachmittags)
 1. Erledigt mit v475: Umstellte Truppen fallen zügig, Lehmhäuser bei Gaugamela, Bodenspur, Ringe, Kopfleiste. Offen: Lehmhäuser brauchen Türen auf der Feldseite.
 2. Erledigt mit v475: Mauer verteidigen, Zielzeichen für Belagerer, Rammbock antippen, Startabstand, Tonwache, Leichte im Nahkampf, Naphtha, Artilleriebilder. Offen: Naphthawerfer tragen noch die Bogenschützen-Figur; Startkamera beim Sturm zeigt das eigene Heer nicht.
@@ -84,6 +95,8 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
 - Besondere Orte: Flut, abziehendes Lager, Vorhof als Falle: Ideen aus der Recherche zu Südostasien, der Steppe und China.
 
 ## Zuletzt erledigt
+- **v488 (erledigt):** Kinomomente in der Schlacht
+- **v487 (erledigt):** Einwohner tragen Lasten richtig, natürlichere Haltung, Bärte entschärft
 - **v486 (erledigt):** Rom ohne Mehrkosten, Wetter stimmig, Stadtteilbilder neu.
 - **v485 (erledigt):** Neue Häuser, Himmel und Licht in Rom, Getreidefelder, Pferde, Plänkler, Holztor. Offen: Bildkosten in Rom senken, Viertelbilder neu rechnen.
 - **v484 (erledigt):** Rom aus der Kampagne besuchen, Stadtteil hinter dem Baumenü, neue Einwohner. Offen: Häuser und Licht, danach Etappe 3 (Sturm auf genau diese Stadt).

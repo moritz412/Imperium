@@ -23,7 +23,7 @@ const rauschTex=(function(){const D=128,d=new Uint8Array(D*D*4),R=mulberry(9137)
   const w=(o,x,y)=>{const f=o.f,px=x/D*f,py=y/D*f,i=px|0,j=py|0,a=px-i,b=py-j,u=a*a*(3-2*a),v=b*b*(3-2*b),g=(p,q)=>o.v[(q%f)*f+p%f];return(g(i,j)*(1-u)+g(i+1,j)*u)*(1-v)+(g(i,j+1)*(1-u)+g(i+1,j+1)*u)*v;};
   for(let y=0;y<D;y++)for(let x=0;x<D;x++)for(let k=0;k<2;k++){const n=w(G[k][0],x,y)*.55+w(G[k][1],x,y)*.30+w(G[k][2],x,y)*.15;d[(y*D+x)*4+k]=Math.max(0,Math.min(255,(.5+(n-.5)*1.7)*255));}
   const t=new THREE.DataTexture(d,D,D,THREE.RGBAFormat,THREE.UnsignedByteType);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.generateMipmaps=true;t.needsUpdate=true;TEXS.push(t);return t;})();
-const TLU={uT:{value:0},uT2:{value:0},uW:{value:WIND},uSD:{value:SD},uN:{value:rauschTex},uFog:{value:new THREE.Vector2(FOG_N,FOG_F)},uHor:{value:HOR},
+const TLU={uKino:{value:1},uT:{value:0},uT2:{value:0},uW:{value:WIND},uSD:{value:SD},uN:{value:rauschTex},uFog:{value:new THREE.Vector2(FOG_N,FOG_F)},uHor:{value:HOR},
   uSonne:{value:new THREE.Vector3(SUNC.r,SUNC.g,SUNC.b)},uLicht:{value:NACHT?new THREE.Vector3(.17,.20,.30):T_NASS?new THREE.Vector3(.74,.76,.80):new THREE.Vector3(1,1,1)},
   uStaub:{value:T_STAUB},uErde:{value:T_ERDE},uTru:{value:T_TRUEMMER},uSonK:USK};
 const tlMat=new THREE.ShaderMaterial({uniforms:TLU,transparent:true,depthWrite:false,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,
@@ -46,7 +46,7 @@ vU=position.xy*2.;float r=se*6.283+ag*(se-.5)*.35;vR=mat2(cos(r),sin(r),-sin(r),
 if(ty>5.5&&ty<6.5)vR.y*=2.4;
 vH=vec2(p.y+position.y*w*viewMatrix[1][1]-g,.05+w*.22);vD=vec4(ty,se,t,a);vS=(viewMatrix*vec4(uSD,0.)).xyz;vN=smoothstep(uFog.x,uFog.y,d);
 m.xy+=position.xy*w*q;gl_Position=projectionMatrix*m;}`,
-  fragmentShader:`${SONNE_AN?'varying float vSo;':''}uniform sampler2D uN;uniform vec3 uSonne,uLicht,uStaub,uErde,uTru,uHor;varying vec2 vU,vR,vH;varying vec4 vD;varying vec3 vS;varying float vN;
+  fragmentShader:`${SONNE_AN?'varying float vSo;':''}uniform sampler2D uN;uniform vec3 uSonne,uLicht,uStaub,uErde,uTru,uHor;uniform float uKino;varying vec2 vU,vR,vH;varying vec4 vD;varying vec3 vS;varying float vN;
 void main(){float ty=vD.x,se=vD.y,t=vD.z,r=length(vU),a;vec3 c;if(r>1.)discard;
 if(ty<1.5||(ty>3.5&&ty<4.5)||ty>7.5){vec2 n=texture2D(uN,vR*.27+vec2(se*7.31,se*3.7)).rg;
   float d=(1.-r)*1.35+(n.r-.5)*(.9+.9*t)+(n.g-.5)*.45;a=smoothstep(0.,.8,d)*(1.-smoothstep(.72,1.,r))*vD.w*smoothstep(-.04,vH.y,vH.x);
@@ -59,7 +59,7 @@ else if(ty<3.5||ty>6.5){vec2 n=texture2D(uN,vR*1.1+vec2(se*5.3,se*9.1)).rg;   //
   a=max(smoothstep(.60,.70,n.g)*(1.-smoothstep(.55,1.,r)),(1.-smoothstep(.1,.9,r))*n.r*.55*(1.-t))*vD.w;c=(ty>6.5?mix(uErde,uStaub,.28):uErde)*(.7+.7*n.r)*uLicht;}
 else if(ty<5.5){a=(1.-smoothstep(.15,1.,r))*vD.w;gl_FragColor=vec4(vec3(1.,.56,.17)*a*1.5,a*.25)*(1.-.6*vN);return;}
 else{float q=length(vR);if(q>1.)discard;a=min(1.,vD.w)*(1.-q*q*q);c=vec3(.35,.02,.02);}
-c=mix(c,uHor,vN*.75);gl_FragColor=vec4(c*a,a);}`});
+c=mix(c,uHor,vN*.75);a*=uKino;gl_FragColor=vec4(c*a,a);}`});
 function teilchenRing(max){   // Ringpuffer: h zählt geschrieben, o hochgeladen
   const d=new Float32Array(max*TS),ib=new THREE.InstancedInterleavedBuffer(d,TS).setUsage(THREE.DynamicDrawUsage),g=new THREE.InstancedBufferGeometry();
   g.setAttribute('position',new THREE.Float32BufferAttribute([-.5,-.5,0,.5,-.5,0,.5,.5,0,-.5,.5,0],3));g.setIndex([0,1,2,0,2,3]);
