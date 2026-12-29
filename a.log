@@ -1,0 +1,6 @@
+BILD ref2 neu 41 s {"bild":{"hdr":true,"ao":true,"ms":4,"stufe":0,"look":"natürlich-kontrastreich","w":1194,"h":834},"eck":{"ms":80,"netze":0,"teile":21,"ecken":27573},"himmel":true,"fest":{"bilder":8,"gespart":2,"neu":1}}
+BILD frosch neu 53 s {"bild":{"hdr":true,"ao":true,"ms":4,"stufe":0,"look":"natürlich-kontrastreich","w":1194,"h":834},"eck":{"ms":421,"netze":6,"teile":20,"ecken":364959},"himmel":true,"fest":{"bilder":9,"gespart":3,"neu":1}}
+BILD wueste neu 26 s {"bild":{"hdr":true,"ao":true,"ms":4,"stufe":0,"look":"natürlich-kontrastreich","w":1194,"h":834},"eck":{"ms":52,"netze":0,"teile":20,"ecken":27903},"himmel":true,"fest":{"bilder":9,"gespart":3,"neu":1}}
+BILD winter neu 27 s {"bild":{"hdr":true,"ao":true,"ms":4,"stufe":0,"look":"natürlich-kontrastreich","w":1194,"h":834},"eck":{"ms":67,"netze":0,"teile":20,"ecken":26523},"himmel":true,"fest":{"bilder":9,"gespart":3,"neu":1}}
+BILD abend neu 35 s {"bild":{"hdr":true,"ao":true,"ms":4,"stufe":0,"look":"natürlich-kontrastreich","w":1194,"h":834},"eck":{"ms":71,"netze":0,"teile":21,"ecken":27573},"himmel":true,"fest":{"bilder":8,"gespart":2,"neu":1}}
+ENDE 0 nach 203 s
