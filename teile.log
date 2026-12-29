@@ -1,0 +1,11 @@
+v484           3763 ms | 189 Aufrufe | 1927530 Dreiecke
+vor_merge      4987 ms | 190 Aufrufe | 1938530 Dreiecke
+voll           4982 ms | 190 Aufrufe | 1943405 Dreiecke
+ohne_env       4476 ms | 191 Aufrufe | 1944825 Dreiecke
+ohne_fuell     4920 ms | 191 Aufrufe | 1944825 Dreiecke
+ohne_kuppel    5021 ms | 190 Aufrufe | 1943405 Dreiecke
+ohne_strasse   4946 ms | 190 Aufrufe | 1943405 Dreiecke
+ohne_shader    4448 ms | 190 Aufrufe | 1943405 Dreiecke
+ohne_fein      4902 ms | 190 Aufrufe | 1941303 Dreiecke
+ohne_leben     5017 ms | 189 Aufrufe | 1929029 Dreiecke
+ENDE 0 nach 941 s
