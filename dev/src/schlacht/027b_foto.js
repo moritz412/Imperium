@@ -62,7 +62,7 @@ function licht(tz,ton,fuell){ton=ton||[1,1,1];const SH=Array.from({length:9},()=
   if(!ab('fuell')){const d=new THREE.Vector3(-SD.x,.18,-SD.z).normalize(),f=new THREE.Color(0xffc089),st=sun.intensity*.17*(fuell==null?1:fuell);add(d.x,d.y,d.z,[f.r,f.g,f.b],st);}
   const k=1/Math.max(.05,PROBE.intensity);PROBE.sh.coefficients.forEach((c,i)=>{c.x+=SH[i][0]*k;c.y+=SH[i][1]*k;c.z+=SH[i][2]*k;});}
 /* 29.12.: Himmelsaufnahme (Licht und Kuppel) auch auf freiem Feld, bei Burgen und in allen Epochen, je Klima getönt; nur bei klarem Himmel. Die Stadt (spaeter) hat sie schon. */
-const KTOEN={schnee:[.92,.97,1.08],wueste:[1.08,1.0,.90],steppe:[1.04,1.0,.95],gemaessigt:[.97,1.0,1.03],wald:[.96,1.0,1.0]};
+const KTOEN={schnee:[.985,.995,1.015],wueste:[1.08,1.0,.90],steppe:[1.04,1.0,.95],gemaessigt:[.97,1.0,1.03],wald:[.96,1.0,1.0]};
 function himmelUeberall(){
   if(nach||HANDY||NACHT||DECK>=.5||!PROBE||!renderer.capabilities.isWebGL2||!bildAn('himmel'))return Promise.resolve();nach=true;
   return Promise.all([bild(HIMMEL[TAGZ]),bild(HIM_[TAGZ])]).then(([a,k])=>{if(abbauT)return;HIM=HIM||[];KUP=KUP||[];HIM[TAGZ]=a;KUP[TAGZ]=k;licht(TAGZ,KTOEN[GKL]||[1,1,1],.5);himmelBild(TAGZ);}).catch(e=>{console.warn('Himmel nicht geladen',e);});}

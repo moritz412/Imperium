@@ -35,12 +35,13 @@ const STUFEN={   // pr Pixeldichte-Grenze · schatten Kartengröße (0 = aus) ·
   mittel:{n:'Mittel',umw:.75,nahR:45,pr:1.5,schatten:2048,grasN:7000,grasF:4200,baum:.75,busch:.7,staub:200,figS:1,blob:2,f0:12,f1:42,fmax:36},
   hoch:{n:'Hoch',umw:1,nahR:70,pr:2,schatten:2048,grasN:16000,grasF:9000,baum:1,busch:1,staub:520,figS:2,blob:0,f0:20,f1:70,fmax:90},
 };
-let zaeh=0,zfl=0,PRMAX=2,grafikName='mittel',STUFE=STUFEN.mittel,shExt=0;
+let zaeh=0,zfl=0,PRMAX=2,TABLET=(()=>{try{return navigator.maxTouchPoints>1;}catch(e){return false;}})(),grafikName='mittel',STUFE=STUFEN.mittel,shExt=0;
 function setGrafik(nm){
   const S=STUFEN[nm];if(!S)return false;
   grafikName=nm;STUFE=S;NACHB.setze(nm!=='niedrig'&&!OPT.ohneNachbild);SPIEGEL.an=nm==='hoch';
   const sh=S.schatten>0;
-  renderer.setPixelRatio(Math.min(S.pr,window.devicePixelRatio||1));
+  if(TABLET)PRMAX=nm==='hoch'?1.75:1.5;   // 29.12.: iPad brach beim Spulen wegen Speichermangel ab – die Bildpuffer sind der größte einzelne Posten (rund 200 MB bei Dichte 2)
+  renderer.setPixelRatio(Math.min(S.pr,PRMAX,window.devicePixelRatio||1));
   renderer.shadowMap.type=nm==='hoch'?THREE.PCFSoftShadowMap:THREE.PCFShadowMap;
   renderer.shadowMap.enabled=sh;sun.castShadow=sh;
   const sk=HANDY||(SCHFEST.an&&KNAPP)?1536:S.schatten;   // iPad: kleinere Karte, dafür das feste Schattenbild daneben (Speicher bleibt etwa gleich)
