@@ -6,15 +6,17 @@ from PIL import Image,ImageDraw,ImageFont
 BILD,CLIPS,ZIEL=sys.argv[1:4]
 TON=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','proto','ton')
 W,H,FPS=1920,804,24
-SCHRIFT='/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf'
+# Titelschrift des Spiels (Marcellus, OFL; liegt nicht im Repo), sonst Ersatz
+SCHRIFT=next(f for f in (os.environ.get('SCHRIFT',''),'/tmp/trailer5/schrift/Marcellus-Regular.ttf','/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf') if f and os.path.exists(f))
 def clip(n): return sorted(glob.glob(os.path.join(CLIPS,n,'*.jpg')))
 def still(n): return os.path.join(BILD,'bild_'+n+'.jpg')
 def text(zeilen,groesse=50,y=None):
+    zeilen=[z.upper() for z in zeilen]   # alle Tafeln wie der Titel
     im=Image.new('L',(W,H),0);d=ImageDraw.Draw(im)
     f=ImageFont.truetype(SCHRIFT,groesse);hz=int(groesse*1.7)
     y0=(H-hz*len(zeilen))//2 if y is None else y
     for k,z in enumerate(zeilen):
-        sp=groesse*.06;b=sum(d.textlength(c,font=f)+sp for c in z)-sp;x=(W-b)/2
+        sp=groesse*.14;b=sum(d.textlength(c,font=f)+sp for c in z)-sp;x=(W-b)/2
         for c in z: d.text((x,y0+k*hz),c,font=f,fill=235);x+=d.textlength(c,font=f)+sp
     return np.array(im,np.float32)[...,None]/255
 # (Art, Sekunden, Quelle, Fahrt (zoom von, zu, x von, zu, y von, zu), Schrift im Bild)
@@ -26,7 +28,7 @@ S=[('bild',3.6,'stadt_1',(1.00,1.07,0,0,0,-.3),None),
    ('clip',3.5,'antike',None,None),
    ('bild',2.2,'flanke_0',(1.00,1.09,0,0,0,.2),None),
    ('tafel',1.6,['Erst mit Schwertern.'],None,None),
-   ('clip',3.5,'ritter',None,None),
+   ('clip',2.5,'ritter',None,None),
    ('bild',2.8,'feuerpfeile_0',(1.01,1.08,-.2,.2,0,0),None),
    ('bild',2.4,'tor_0',(1.00,1.12,0,0,.1,0),None),
    ('tafel',1.5,['Dann mit Feuer.'],None,None),
@@ -39,14 +41,16 @@ S=[('bild',3.6,'stadt_1',(1.00,1.07,0,0,0,-.3),None),
    ('schnell',.4,('antike',44),None,None),('schnell',.35,('ritter',44),None,None),
    ('bild',4.6,'stille_0',(1.00,1.08,0,0,.1,-.2),None),
    ('tafel',1.8,['Sie steht noch.'],None,None),
-   ('bild',4.2,'heer_1',(1.10,1.00,0,0,.3,0),['Und jetzt gehört sie dir.']),
-   ('tafel',3.4,['IMPERIUM DER EPOCHEN'],None,None)]
+   ('bild',3.6,'heer_1',(1.10,1.00,0,0,.3,0),None),
+   ('tafel',2.4,['Und jetzt gehört sie dir.'],None,None),
+   ('tafel',4.8,['IMPERIUM DER EPOCHEN'],None,None)]
+ENDE=59.0
 ges=sum(s[1] for s in S)
-STUECK=60/ges   # auf genau 60 s strecken (Bewegungsclips behalten ihre Laenge)
-fest=sum(s[1] for s in S if s[0] in('clip','schnell'));dehn=(60-fest)/(ges-fest)
+TITEL=['IMPERIUM DER EPOCHEN']
+fest=sum(s[1] for s in S if s[0] in('clip','schnell') or s[2]==TITEL);dehn=(ENDE-fest)/(ges-fest)   # Clips und Titel behalten ihre Laenge
 zeiten={};t=0;plan=[]
 for art,d,q,fahrt,schrift in S:
-    d=d if art in('clip','schnell') else d*dehn
+    d=d if art in('clip','schnell') or q==TITEL else d*dehn
     plan.append((art,round(t*FPS),round((t+d)*FPS),q,fahrt,schrift))
     zeiten.setdefault(q if art in('bild','clip') else (q[0] if art=='tafel' else 'schnell'),(t,t+d));t+=d
 rng=np.random.default_rng(3)
@@ -71,7 +75,7 @@ for art,a,b,q,fahrt,schrift in plan:
             sc=s0*z;ox=(w*sc-W)*(.5+x*.5);oy=(h*sc-H)*(.5+y*.5)
             M=np.float32([[sc,0,-ox],[0,sc,-oy]]);f=cv2.warpAffine(im,M,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT).astype(np.float32)
         elif art=='tafel':
-            f=np.zeros((H,W,3),np.float32)+tx*np.array([205,222,235],np.float32)*min(1,i/8,(n-1-i)/8)
+            f=np.zeros((H,W,3),np.float32)+tx*np.array([205,222,235],np.float32)*min(1,i/8,(n-1-i)/(14 if q==TITEL else 8))
         else:
             j=i if art=='clip' else q[1]+i
             f=cv2.imread(L[min(j,len(L)-1)]).astype(np.float32)
@@ -112,15 +116,15 @@ for k,d in enumerate([.7,.6,.5,.4,.35]): ton(f's_aufprall_linie_{k%4+1}',t,d,-1,
 ton('s_wind_2',sti+.3,z('heer_1')-sti,-9,1.2,1);ton('s_feuer_1',sti+1,5,-18,1,1);ton('s_glocke_1',sti+2.2,4,-10);ton('m_ruhe_2_a',sti+3,z('heer_1')-sti-3,-16,2,1)
 he=z('heer_1');ti=z('IMPERIUM DER EPOCHEN')
 ton('m_sieg_1_a',he-.6,ti-he+.6,-6,1.5,.3);ton('s_masse_fern_2',he,ti-he,-10,1,.5);ton('s_trommel_krieg_1',he+1,ti-he-1,-9,.8,.3);ton('s_horn_3',he+1.6,3,-9)
-ton('s_gong_1',ti,60-ti,-1,.01,1.5);ton('s_trommel_krieg_1',ti,2,-4,.01,1)
+ton('s_gong_1',ti,ENDE-ti,-1,.01,1.5);ton('s_trommel_krieg_1',ti,2,-4,.01,1)
 args=['ffmpeg','-loglevel','error','-y'];fil=[];aus=[]
 fehlt=[e[0] for e in E if not os.path.exists(os.path.join(TON,e[0]+'.mp3'))]
 E=[e for e in E if e[0] not in fehlt]
 for i,(d,st,dur,db,ein,au) in enumerate(E):
     args+=['-i',os.path.join(TON,d+'.mp3')]
-    dur=min(dur,60-st)
+    dur=min(dur,ENDE-st)
     fil.append(f'[{i}:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=0:{dur:.3f},asetpts=PTS-STARTPTS,afade=t=in:d={ein},afade=t=out:st={max(0,dur-au):.3f}:d={au},volume={db}dB,adelay={int(st*1000)}:all=1[a{i}]');aus.append(f'[a{i}]')
-mix=';'.join(fil)+';'+''.join(aus)+f'amix=inputs={len(E)}:normalize=0:dropout_transition=0,apad=whole_dur=60,atrim=0:60'
+mix=';'.join(fil)+';'+''.join(aus)+f'amix=inputs={len(E)}:normalize=0:dropout_transition=0,apad=whole_dur={ENDE},atrim=0:{ENDE}'
 wav=os.path.join(tmp,'mix.wav')
 subprocess.run(args+['-filter_complex',mix+'[m]','-map','[m]','-c:a','pcm_f32le',wav],check=True)
 # zweistufige Lautheit: -15 LUFS, Spitze -1 dBTP
