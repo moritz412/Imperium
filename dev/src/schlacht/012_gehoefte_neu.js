@@ -105,7 +105,8 @@ function hofBauen(g,kel,wue){   // Netze der Umgebungsteile gegen die gebauten t
 let GARB=null;
 function garbenStellen(){
   if(!(LACKER>0)||WA||GKL==='schnee'||WET==='schnee'||GKL==='wueste'){if(GARB)GARB.count=0;return;}
-  if(!GARB){const B=hofTeil();for(const[x,z,h]of[[0,0,1.18],[.42,.12,1.05],[-.40,.16,1.08],[.10,-.42,1.02],[-.16,.44,1.0]])B.rund(x,z,7,[[.27,-.12],[.21,.34*h],[.135,.62*h],[.23,.92*h],[.29,1.10*h],[.05,1.20*h]],2,'#b48b42',.18);GARB=new THREE.InstancedMesh(B.geo(),hofMat(),220);GARB.frustumCulled=false;GARB.castShadow=!SONNE_AN;GARB.receiveShadow=true;scene.add(GARB);}
+  if(!GARB){const B=hofTeil();B.rund(0,0,9,[[.66,-.12],[.58,.22],[.37,.72],[.23,.98]],2,'#e2c98e',.34);B.rund(0,0,9,[[.23,.98],[.31,1.12],[.44,1.30],[.27,1.40],[.02,1.42]],2,'#f0d79a',.42);B.rund(0,0,7,[[.255,.93],[.255,1.02]],2,'#a88a52');   // 30.12.: Garben zeltförmig gegeneinander gelehnt, oben gebunden, Ähren stehen über
+    GARB=new THREE.InstancedMesh(B.geo(),hofMat(),220);GARB.frustumCulled=false;GARB.castShadow=!SONNE_AN;GARB.receiveShadow=true;scene.add(GARB);}
   const D=feldTex.image.data,r=mulberry(6203+(GSAAT|0)),c=Math.cos(LP.feld),e=Math.sin(LP.feld),M=new THREE.Matrix4(),Q=new THREE.Quaternion(),Y=new THREE.Vector3(0,1,0),V=new THREE.Vector3(),S=new THREE.Vector3(),ord=[];
   for(let u=-300;u<300;u+=15)for(let v=-300;v<300;v+=9.5){const uu=u+(r()-.5)*1.1,vv=v+(r()-.5)*1.4,x=uu*c+vv*e,z=-uu*e+vv*c;if(Math.abs(x)>HX-8||Math.abs(z)>HZ-8||(Math.abs(x)<104&&Math.abs(z)<96)||r()<.12)continue;
     if(vn(x*.012+40,z*.012+9)<.44)continue;const o=(Math.min(SPZ-1,((z+HZ)/(2*HZ)*SPZ)|0)*SPX+Math.min(SPX-1,((x+HX)/(2*HX)*SPX)|0))*4;if(D[o+3]<205||D[o]<48||D[o]<D[o+1]*1.15||D[o+2]<D[o]*.36)continue;ord.push([x,z,r()]);}
@@ -286,7 +287,7 @@ vec3 mk=makro(wp)*wsch(wp,uWT)${WET==='regen'?'*.66':''};
 vGK=step(7.5,art);
 vGH=vh;
 if(korn>.5){vGK=2.0;vGU=vec2(uv.x*.36+floor(aSeed.z*13.0)*.077,uv.y*.93);}
-vGC=vGK>1.5?fe.rgb*vec3(.84,.73,.52)*(.55+r2*.26)*kton(wp)*wsch(wp,uWT)*mix(.36,1.16,position.y)*(1.0+.11*max(0.0,gust)*tip)*(1.0-.22*tr):vGK>.5?vec3(wsch(wp,uWT)${WET==='regen'?'*.6':''})*mix(art==8.0?mix(vec3(.40+r2*.16),groundCol(sp)*mk*(1.9+r2*.5),.72):vec3(.46+r2*.2),vec3(1.0,.86,.6)*(.8+r2*.3),korn):mix(groundCol(sp),fe.rgb,fe.a*.93)*mk*mix(vec3(1.0),(.94+r2*.12)*mix(vec3(1.0),vec3(1.08,1.03,.82),step(.82,aSeed.z)),vh)*mix(vec3(1.0),mix(vec3(.90,1.04,.80),vec3(1.16,1.02,.74),r1),.55)*(uBW>.6?mix(.86,1.06+.14*r1,vh):1.0);
+vGC=vGK>1.5?fe.rgb*vec3(.86,.81,.73)*(.55+r2*.26)*kton(wp)*wsch(wp,uWT)*mix(.36,1.16,position.y)*(1.0+.11*max(0.0,gust)*tip)*(1.0-.22*tr):vGK>.5?vec3(wsch(wp,uWT)${WET==='regen'?'*.6':''})*mix(art==8.0?mix(vec3(.40+r2*.16),groundCol(sp)*mk*(1.9+r2*.5),.72):vec3(.46+r2*.2),vec3(1.0,.86,.6)*(.8+r2*.3),korn):mix(groundCol(sp),fe.rgb,fe.a*.93)*mk*mix(vec3(1.0),(.94+r2*.12)*mix(vec3(1.0),vec3(1.08,1.03,.82),step(.82,aSeed.z)),vh)*mix(vec3(1.0),mix(vec3(.90,1.04,.80),vec3(1.16,1.02,.74),r1),.55)*(uBW>.6?mix(.86,1.06+.14*r1,vh):1.0);
 ${WET==='schnee'&&GKL!=='schnee'?'vGC=mix(vGC,vec3(.60,.65,.73),vGK>.5?.25:.62);':''}`);
     sh.fragmentShader=sh.fragmentShader.split('gl_FrontFacing').join('true')
       .replace('#include <common>','#include <common>\nuniform sampler2D uKorn;uniform sampler2D uAtlas;varying vec2 vGU;varying vec3 vGC;varying float vGK;varying float vGH;')
@@ -311,7 +312,7 @@ if(!LICHT_ALT&&!HINT){const e=(bildAn('sonne')?[[28,35,26],[30,35,28],[25,31,23]
 const HZK=({gemaessigt:[[206,216,222],[70,114,182]],wueste:[[228,214,190],[100,138,192]],schnee:[[212,220,230],[112,138,176]],wald:[[198,210,220],[74,114,178]],steppe:[[220,216,204],[84,126,190]]})[GKL]||[[214,216,214],[76,118,184]];
 const HOR=disp(...HZK[0]),ZEN=disp(...HZK[1]),SUNC=disp(255,218,160);
 if(TAGZ===0){HOR.lerp(disp(226,206,186),.55);ZEN.lerp(disp(92,112,146),.4);sun.color.set(0xffd2a0);sun.intensity*=1.02;hemi.intensity*=.9;}
-else if(TAGZ===2){HOR.lerp(disp(232,190,140),.6);ZEN.lerp(disp(84,98,134),.45);SUNC.set(0xffb468);sun.color.set(0xffbf7c);sun.intensity*=1.06;hemi.intensity*=.82;hemi.color.set(0xa3b4e0);}
+else if(TAGZ===2){HOR.lerp(disp(230,206,174),.55);ZEN.lerp(disp(84,102,144),.4);SUNC.set(0xffc78c);sun.color.set(0xffbf7c);sun.intensity*=1.06;hemi.intensity*=.82;hemi.color.set(0xa3b4e0);}
 else{sun.intensity*=1.08;hemi.intensity*=.92;}
 if(HINT){hemi.intensity*=2.35;sun.intensity*=.84;}else if(LWALD>.5)hemi.intensity*=1.55;   // unter dichtem Laub kommt mehr Himmelslicht an: Truppen im Waldschatten bleiben lesbar (25.12.)
 if(GEL&&GEL.mauer&&GEL.mauer.sturm&&GEL.mauer.seite!==0)SD.z=-Math.abs(SD.z);   // Sturm als Angreifer: die Sonne steht im Rücken, Mauer und Fassaden liegen im warmen Licht
@@ -342,11 +343,11 @@ if(!LICHT_ALT){
       else if(JZ===2)set({sc:[1,.90,.74],si:2.7,he:.60,bel:1.02,k:.34,hi:[1.05,1,.92]});
       else if(JZ===3)set({sc:[1,.93,.85],si:2.6,he:.62,bel:1.08,sat:.80,k:.27,sh:[.89,.97,1.11],hi:[1,1,.99]});
     }else if(TAGZ===0){   // Morgen: klar, kühle Schatten
-      set({sc:[1,.80,.60],si:2.6,he:.58,bel:1.12,sat:.85,k:.29,sh:[.89,.97,1.11],hi:[1.05,1,.93]});
-      if(JZ===3)set({sc:[1,.84,.70],si:2.2,sat:.78,k:.25,bel:1.15});
-    }else{   // später Nachmittag: warm, im Herbst golden
-      set({sc:[1,.70,.42],si:2.7,he:.58,bel:1.15,sat:.92,k:.34,sh:[.90,.94,1.10],hi:[1.07,1,.88]});
-      if(JZ===2)set({sc:[1,.65,.34],sat:.96,hi:[1.09,1,.84],bel:1.18});else if(JZ===3)set({sc:[1,.72,.52],si:2.3,sat:.80,k:.27,hi:[1.04,1,.94]});
+      set({sc:[1,.87,.73],si:2.6,he:.58,bel:1.12,sat:.85,k:.29,sh:[.89,.97,1.11],hi:[1.05,1,.93]});
+      if(JZ===3)set({sc:[1,.89,.78],si:2.2,sat:.78,k:.25,bel:1.15});
+    }else{   // später Nachmittag: warm, im Herbst golden (30.12.: Sonnenfarbe wie in der Natur, vorher ertranken Wiese und Korn in Orange)
+      set({sc:[1,.83,.64],si:2.7,he:.58,bel:1.12,sat:.90,k:.34,sh:[.90,.95,1.10],hi:[1.04,1,.93]});
+      if(JZ===2)set({sc:[1,.78,.54],sat:.92,hi:[1.055,1,.90],bel:1.15});else if(JZ===3)set({sc:[1,.83,.68],si:2.3,sat:.80,k:.27,hi:[1.04,1,.94]});
     }
     if(GKL==='mittelmeer'||GKL==='steppe')set({bel:L.bel*(TAGZ===1?.90:.84),k:L.k+.05});   // trockener heller Boden: weniger Belichtung, mehr Kontrast (Moritz 28.12.: „sieht sehr hell aus“)
     if(GKL==='wueste')set({bel:L.bel*.90,k:L.k+.04,sat:L.sat-.04,hi:mix3(L.hi,[1.06,1,.90],.5)});
@@ -357,7 +358,7 @@ if(!LICHT_ALT){
     else if(WET==='schnee')set({sc:mix3(L.sc,[.95,.96,.98],.7),si:L.si*.55,he:.92,bel:1.08,sat:.74,k:.26,sh:[.965,.99,1.03],hi:[1.0,1,1.0]});
     else if(WET==='hitze')set({sc:mix3(L.sc,[1,.90,.70],.5),si:L.si*1.04,bel:L.bel*.97,sat:L.sat-.05,k:L.k+.03,hi:[1.05,1,.90]});
     if(DECK<.5){   // Himmel der Jahreszeit (Anzeigefarben; Tageszeit und Wetter sind oben schon eingerechnet)
-      if(TAGZ===2&&JZ===2){HOR.lerp(disp(238,176,108),.4);SUNC.setRGB(1,.64,.32);}
+      if(TAGZ===2&&JZ===2){HOR.lerp(disp(236,194,144),.4);SUNC.setRGB(1,.72,.44);}
       if(JZ===3){HOR.lerp(disp(226,228,232),.35);ZEN.lerp(disp(134,160,198),.35);}
       if(JZ===1&&TAGZ===1)ZEN.lerp(disp(58,100,176),.3);}
   }
@@ -540,9 +541,9 @@ function nSchritt(t){   // Kasten folgt dem Blick (Mitte zwischen Kamera und Zie
   const seg=480,Z=18,pos=[],col=[],idx=[];
   const S0=GEL?(Math.abs(GSAAT|0)%83)*1.37+(GKL?GKL.length*5.3+GKL.charCodeAt(0):0):0,HK=GTYP==='mountain'?1.75:GTYP==='rough'?1.15:GEL?.82:1,ZACK=GTYP==='mountain'?1.9:1;   // 25.12.: jede Schlacht hat ihre eigene Bergkette, im Gebirge höher und schroffer
   const rn=(a,f,s,h)=>vnp(a/TAU*f+s,(s+S0)*3.7+(h||0),f)-.5;
-  const misch=(c,k)=>[c[0]+(HOR.r*255-c[0])*k,c[1]+(HOR.g*255-c[1])*k,c[2]+(HOR.b*255-c[2])*k];
+  const LB=NACHT?[1,1,1]:[.90,.96,1.05],misch=(c,k)=>[c[0]+(HOR.r*255*LB[0]-c[0])*k,c[1]+(HOR.g*255*LB[1]-c[1])*k,c[2]+(HOR.b*255*LB[2]-c[2])*k];   // 30.12.: Berge heller und bläulicher als der Boden davor (Luftperspektive), Fuß löst sich im Dunst auf
   const berg=GKL==='wueste'?[176,138,104]:GKL==='schnee'?[150,164,184]:GKL==='steppe'?[134,128,100]:[96,108,88];
-  for(const[r,hb,hv,sd,dunst,wald]of[[2150,60,235,2,.66,0],[1760,35,150,9,.45,.3],[1380,10,82,17,.24,.8]]){
+  for(const[r,hb,hv,sd,dunst,wald]of[[2150,60,235,2,.74,0],[1760,35,150,9,.60,.3],[1380,10,82,17,.54,.8]]){
     const o0=pos.length/3;
     for(let i=0;i<=seg;i++){
       const a=(i%seg)/seg*TAU,grat=rn(a,9,sd)*1.1+rn(a,23,sd+1)*.55*ZACK+rn(a,61,sd+2)*.22*ZACK+rn(a,157,sd+3)*.07*ZACK;
@@ -556,7 +557,7 @@ function nSchritt(t){   // Kasten folgt dem Blick (Mitte zwischen Kamera und Zie
         const st=(ripp((a+da)%TAU,t)-ripp((a-da+TAU)%TAU,t))/(2*da*r)*(hv/120+.35),nx=-Math.cos(a)+Math.sin(a)*st*.95,nz=-Math.sin(a)-Math.cos(a)*st*.95,ln=Math.hypot(nx,.75,nz),li=Math.max(0,(nx*SD.x+.75*SD.y+nz*SD.z)/ln);
         const k=.60+.62*li;let c=[berg[0]*k,berg[1]*k,berg[2]*k];
         if((GKL==='schnee'&&y>60+rn(a,70,sd)*50)||(GTYP==='mountain'&&GKL!=='wueste'&&y>255+rn(a,70,sd)*150)){const w=.7;c=[c[0]+(232-c[0])*w,c[1]+(236-c[1])*w,c[2]+(244-c[2])*w];}
-        c=misch(c,Math.min(.9,dunst+(1-sst(0,.75,t))*.10));
+        c=misch(c,Math.min(.95,dunst+(1-sst(.28,1,t))*(.95-dunst)*.9));
         const l=lin(c[0],c[1],c[2]);col.push(l.r,l.g,l.b);
       }
       if(i<seg)for(let j=0;j<Z-1;j++){const o=o0+i*Z+j;idx.push(o,o+1,o+Z,o+1,o+Z+1,o+Z);}

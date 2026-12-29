@@ -72,7 +72,7 @@ vec3 transformed=vec3(wp.x,position.y+ho-(aK.z<.5?.06:0.),wp.y);
 transformed.xz+=uWind*(gust*.07+.05)*aK.z;
 vW=wp;vKC=aC;vKS=vec4(aK.x,aK.y,aK.z,tr);`);
     sh.fragmentShader=sh.fragmentShader.split('gl_FrontFacing').join('true')
-      .replace('#include <common>','#include <common>\nuniform sampler2D uKorn;uniform sampler2D uAhr;uniform vec2 uFR;uniform float uWT;varying vec2 vW;varying vec3 vKC;varying vec4 vKS;\n'+WSDECL+KTON+'const vec3 KTONG=vec3(.84,.76,.59);\n')
+      .replace('#include <common>','#include <common>\nuniform sampler2D uKorn;uniform sampler2D uAhr;uniform vec2 uFR;uniform float uWT;varying vec2 vW;varying vec3 vKC;varying vec4 vKS;\n'+WSDECL+KTON+'const vec3 KTONG=vec3(.86,.83,.77);\n')
       .replace('#include <map_fragment>',`
 vec2 w=vW;float dd=length(vec3(w.x,0.,w.y)-vec3(uKam.x,0.,uKam.z));
 float fq=dot(w,uFR),fp=dot(w,vec2(-uFR.y,uFR.x));
@@ -87,13 +87,13 @@ float welle=sin(dot(w,vec2(.8,.6))*.34-uWT*1.7+texture2D(uCloud,w*.019).r*7.)*si
   bc*=hell*(1.+.19*reihe*(1.-smoothstep(110.,330.,dd)))*(1.+.26*welle)*(1.+.34*fleck)*mix(vec3(1.),vec3(1.16,1.03,.74),a.g);
   bc*=mix(.80,1.,smoothstep(10.,48.,dd));
   float nieder=smoothstep(.08,.48,vKS.w);
-  if(nieder>0.){vec4 s=texture2D(uAhr,vec2(fq*.45,fp*.17));bc=mix(bc,vKC*(.20+s.r*1.0)*vec3(.82,.68,.50),nieder);}
+  if(nieder>0.){vec4 s=texture2D(uAhr,vec2(fq*.45,fp*.17));bc=mix(bc,vKC*(.20+s.r*1.0)*vec3(.82,.74,.64),nieder);}
   float saum=smoothstep(.0,.62,vKS.z),fr=texture2D(uAhr,vec2(fq*.9,fp*.31)).r*.55+texture2D(uCloud,w*.21).r*.45;   // Rand: einzelne Halme und Büschel, dahinter schließt sich der Bestand
   bc*=mix(.74,1.,saum);
   diffuseColor=vec4(bc*KTONG,smoothstep(-.10,.10,saum-fr*1.05+.12));
 }`);
   };
-  mat.customProgramCacheKey=()=>'kornfeld4'+WET;GMATS.push(mat);
+  mat.customProgramCacheKey=()=>'kornfeld5'+WET;GMATS.push(mat);
   const m=new THREE.Mesh(g,mat);m.frustumCulled=false;m.receiveShadow=true;scene.add(m);KORNR.m=m;KORNR.n=n/3;
   KORNR.h=(x,z)=>wert(x,z)>.5;
   const B=KBEST.image.data;for(let j=0;j<KTH;j++)for(let i=0;i<KTW;i++)B[j*KTW+i]=wert((i+.5)/KTW*2*HX-HX,(j+.5)/KTH*2*HZ-HZ)>.6?255:0;KBEST.needsUpdate=true;})();
