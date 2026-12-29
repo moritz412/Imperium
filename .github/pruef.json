@@ -1,0 +1,1 @@
+[{"n": "a", "c": "node -r ./cloud.js streifen2_bild.js"}, {"n": "b", "c": "node -r ./cloud.js streifen2_bild.js '&ao=0'"}, {"n": "c", "c": "node -r ./cloud.js streifen2_bild.js '&ao=zeig'"}, {"n": "d", "c": "node -r ./cloud.js streifen2_bild.js '&boden=0'"}]
