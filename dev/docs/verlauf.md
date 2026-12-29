@@ -880,3 +880,11 @@ Tests: kz_t 6/6, smoke, welt_t 7/7, wesen_t 21/21, leiste_t 13/13, tisch_t 12/12
 - Nur mit guter Einstellung: Zusammenstoß mit mindestens 8 Mann je Seite, Tor ab 12 Mann im Bild; sonst kein Moment.
 - Gleiche Saat ergibt mit und ohne Kinomomente denselben Ausgang (Rechenlauf ohne Bild).
 - Tests auf dem Endstand: smoke 4/4, kinomoment 20/20, fuehrung 42/42, integ 24/24, sturm 7/7, zange 6/6, hinterhalt_k 11/11 (die beiden letzten waren veraltet und wurden angepasst). Ton nicht angehört, echtes iPad nicht getestet.
+
+## v489 (29.12.) Neues Licht und neue Farben
+- Bild rechnet in hoher Farbtiefe mit eigener Tonwertkurve (`025z_bildlicht.js`), wenn das Gerät es kann, sonst wie bisher. Raumverschattung nur auf „hoch“, feste Schatten werden bei ruhendem Blick einmal gerechnet (`025x_schattenfest.js`), gebackene Eckschatten an Bauten (`025y_eckschatten.js`).
+- Sonne seitlich und warm, Schatten kühl, Ferne im Dunst, Wolkenschatten, Truppen heller und mit Bodenkontakt. Wiese mit Büscheln und Bodenwellen, Äcker mit Furchen, gedecktes Grün. Dunkle Verläufe der Oberfläche schwächer.
+- Vergleich: `?licht=v486`, Stimmungen `?look=1|2|3` (1 ist Standard).
+- Kosten gegen v486 (Software-Grafik der Cloud, nur Vergleichswert): hoch +12,8 %, mittel +13 %, niedrig unverändert. Grafikspeicher rechnerisch hoch 363 auf 400 MB.
+- Größe der Spielseite 7,9 MB, Grenze in der Strukturprüfung angehoben.
+- Schwach: Burg in der Ferne leicht milchig. Echtes iPad (Farbtiefe, Bildrate) nicht getestet.
