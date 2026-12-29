@@ -1,0 +1,13 @@
+PASS sturm uebersicht: Bild gleich  {"pixel":0,"max":0,"rausch":39,"wo":null,"fig":[546,546],"sch":[0,0],"nah":[0,0]}
+INFO sturm uebersicht: mit freigewordener feiner Stufe 0 Pixel anders (feine Figuren 0→0)
+PASS sturm spiel: Bild gleich  {"pixel":0,"max":0,"rausch":0,"wo":null,"fig":[546,423],"sch":[164,83],"nah":[0,0]}
+INFO sturm spiel: mit freigewordener feiner Stufe 0 Pixel anders (feine Figuren 0→0)
+PASS sturm nah: Bild gleich  {"pixel":0,"max":0,"rausch":0,"wo":null,"fig":[546,213],"sch":[433,194],"nah":[0,0]}
+INFO sturm nah: mit freigewordener feiner Stufe 0 Pixel anders (feine Figuren 0→0)
+PASS sturm rand: Bild gleich  {"pixel":0,"max":0,"rausch":0,"wo":null,"fig":[546,0],"sch":[0,0],"nah":[0,0]}
+INFO sturm rand: mit freigewordener feiner Stufe 0 Pixel anders (feine Figuren 0→0)
+FAIL sturm: Kamerafahrt 24 Bilder ohne Unterschied (kein Aufpoppen, keine fehlenden Schatten; Figuren 13104→6625, Rauschen 0 Pixel)  [{"i":6,"pixel":1,"max":18,"rausch":0,"wo":[668,29,668,29],"fig":[546,91],"sch":[421,64],"nah":[0,0],"mit40m":0,"k":[5.5,0.6,14,-9.7,-33.7]}]
+PASS sturm: Kampf bei gleicher Saat identisch (Orte, Zustände, Verluste)  {"aus":[-956255254,"34/35","38,40,38,0,24,20,20,25,40,40,38,0,30,40"],"an":[-956255254,"34/35","38,40,38,0,24,20,20,25,40,40,38,0,30,40"]}
+PASS keine Seitenfehler  []
+6/7
+ENDE 1 nach 946 s
