@@ -116,7 +116,7 @@ window.FILM=(()=>{
       pMax=PN;WOLKEN.leer(PN);KLEIN.leer(SN);
       phase='schlacht';pausiert=false;KIS[0]=KIS[1]=false;tickAcc=0;kiAcc=0;
       if(WA){WA.ram=false;WA.tow=false;WA.towQ=WA.towU=null;WA.lad=!!SZ.leitern;WA.ramAsche=0;if(WA.neu)WA.neu(null);}
-      diag('vor los');SZ.los(API());diag('nach los');
+      SZ.los(API());
       /* Vorlauf */
       uhr=0;zeit=-1;const h_=1/30;
       let n_=0;while(uhr<(SZ.vorMax||SZ.vor||0)){schrittEins(h_);if(++n_<=4||n_%10===0)diag('schritt '+n_);if(SZ.bis&&SZ.bis(front,U))break;}
