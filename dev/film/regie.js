@@ -29,7 +29,7 @@ window.FILM=(()=>{
   /* Einheit i als lose Gruppe neu setzen: nur die Plätze P=[[x,z],…] bleiben, der Rest verschwindet */
   function streu(i,P,f){const L=leute(i),u=U[i];L.forEach((id,k)=>{if(k>=P.length){sSt[id]=S_WEG;return;}sX[id]=P[k][0];sZ[id]=P[k][1];sR[id]=f;sWY[id]=0;});let x=0,z=0;for(const p of P){x+=p[0];z+=p[1];}u.cx=u.mx=u.destX=x/P.length;u.cz=u.mz=u.destZ=z/P.length;u.f=f;u.hasDest=false;}
   const halten=ids=>{for(const i of ids){const u=U[i];u.stance='halten';befehl(i,u.cx,u.cz,false);}};
-  const API=()=>({leute,pos:id=>[sX[id],H(sX[id],sZ[id])+1.6,sZ[id]],streu,halten,mz,krone,U,H,WA,RI,stell,front,leute,einzel,faelle,rauch,befehl,angriff,sturm:(i,q)=>sturmBefehl(i,q),umHide,wehrAuf,fpSchalten,wandSchaden,wandOffen,schwaden,staub,tlWolke,PROPS,zufall,sterbeDir,STADT:STADTWAND,PI});
+  const API=()=>({leute,pos:id=>[sX[id],H(sX[id],sZ[id])+1.6,sZ[id]],streu,halten,mz,krone,U,H,WA,RI,stell,front,leute,einzel,faelle,rauch,befehl,angriff,sturm:(i,q)=>sturmBefehl(i,q),umHide,wehrAuf,fpSchalten,wandSchaden,wandOffen,schwaden,staub,tlWolke,PROPS,zufall,sterbeDir,STADT:STADTWAND,PI,C,P_GAL,P_ANST,sRt,sX,sZ,sSt,S_FORM});
 
   /* ---- ein Rechenschritt ---- */
   function schrittEins(h){

@@ -178,7 +178,7 @@ window.SZENEN=(()=>{
   const beben=(t,k)=>{const d=t-TS-.05;return d<0?0:k*Math.exp(-d*4.5);};
   const figuren=(s,h,rolle,n,extra)=>Array.from({length:n},(_,i)=>E(s,h,rolle,(i-n/2)*12,s?-30:-90,Object.assign({mann:120,minFig:60},extra)));
   /* Fusstruppen beider Seiten im Sturm */
-  const sturm=(F,hieb,C_,o)=>{const O=Object.assign({von:-3,bis:24,glieder:6,dl:.92,v:3.9},o);return Object.assign({},F,{hieb,staub:O.staub||1,baue(B){
+  const sturm=(F,hieb,o)=>{const O=Object.assign({von:-3,bis:24,glieder:6,dl:.92,v:3.9},o);return Object.assign({},F,{hieb,staub:O.staub||1,baue(B){
     for(const s of[1,-1]){const vor=B.vorrat(s>0?0:1,false);let k=0;
       for(let r=0;r<O.glieder;r++)for(let l=O.von+(r%2)*.45;l<O.bis;l+=O.dl){if(k>=vor.length)break;const v=O.v*B.rnd(.93,1.07),halt=.56+r*.92+B.rnd(0,.12);
         B.neu(vor[k++],{typ:'fuss',blick:s,r,l:l+B.rnd(-.16,.16),n:-s*(halt+v*(TH+B.rnd(-.06,.06))+r*.35+B.rnd(0,.2)),v,halt,dreh:B.rnd(-.06,.06),lauf:B.wahl(...O.lauf()),schmutz:B.rnd(0,.4)});}}}});};
@@ -187,31 +187,31 @@ window.SZENEN=(()=>{
 
   {const F=feld([0,-52],.46,.89);
     Z.stoss_antike=Object.assign({ep:0,heer:[...figuren(1,'rom','sword',5),...figuren(0,'kelt','sword',5)],
-      stoss:A=>sturm(F,()=>[C.schlag_a,C.schlag_b,C.ueberkopf,C.stoss_speer][A.zufall()*4|0],C,{lauf:()=>[C.sturm,C.sturm_b,C.laufen]})},STOSSLICHT(GOLD,305,13,{bel:1.14,glanz:.6}));
+      stoss:A=>{const C=A.C;return sturm(F,()=>[C.schlag_a,C.schlag_b,C.ueberkopf,C.stoss_speer][A.zufall()*4|0],{lauf:()=>[C.sturm,C.sturm_b,C.laufen]});}},STOSSLICHT(GOLD,305,13,{bel:1.14,glanz:.6}));
     Z.stoss_antike.kams=stossKams(F,1.6,6.6);}
   {const F=feld([0,-52],.46,.89);
     Z.stoss_napoleon=Object.assign({ep:4,heer:[...figuren(1,'franz','missile',5),...figuren(0,'oest','missile',5)],
-      stoss:A=>sturm(F,()=>[C.stoss_speer,C.stoss_speer,C.tiefstich][A.zufall()*3|0],C,{lauf:()=>[C.sturm,C.laufen,C.laufen_b]})},STOSSLICHT(PULVER,58,14,{bel:1.0,nebel:[.0075,.6,9,.95]}));
+      stoss:A=>{const C=A.C;return sturm(F,()=>[C.stoss_speer,C.stoss_speer,C.tiefstich][A.zufall()*3|0],{lauf:()=>[C.sturm,C.laufen,C.laufen_b]});}},STOSSLICHT(PULVER,58,14,{bel:1.0,nebel:[.0075,.6,9,.95]}));
     Z.stoss_napoleon.kams=stossKams(F,1.5,6.4);}
   /* Reiter gegen stehende Speere */
   {const F=feld([0,-52],.55,.84);
     Z.stoss_ritter=Object.assign({ep:2,wetter:'regen',heer:[...figuren(1,'kreuz','cav',4,{minFig:30}),...figuren(0,'ngl','spear',4)],
-      stoss:A=>Object.assign({},F,{stand:C.kampf_bereit,hieb:()=>C.stoss_speer,baue(B){
+      stoss:A=>Object.assign({},F,{stand:A.C.kampf_bereit,hieb:()=>A.C.stoss_speer,baue(B){
         const sp=B.vorrat(0,false),rt=B.vorrat(1,true);let k=0,j=0;
         for(let r=0;r<4;r++)for(let l=-3+(r%2)*.45;l<22;l+=.9){if(k>=sp.length)break;B.neu(sp[k++],{typ:'wehr',st:'steht',blick:-1,r,l:l+B.rnd(-.1,.1),n:r*.9+B.rnd(-.1,.1),dreh:B.rnd(-.08,.08),schmutz:B.rnd(.1,.6)});}
         for(let r=0;r<3;r++)for(let l=-2.4+(r%2)*.8;l<22;l+=1.65){if(j>=rt.length)break;const v=7.2*B.rnd(.94,1.06),halt=-1.15-r*2.9;
-          B.neu(rt[j++],{typ:'ross',blick:1,r,l:l+B.rnd(-.2,.2),n:halt-v*(TH+B.rnd(-.07,.07))-r*.3,v,halt,art:B.Z(),pgal:B.Z()<.5?P_GAL:P_ANST,schmutz:B.rnd(.1,.5)});}}})},
+          B.neu(rt[j++],{typ:'ross',blick:1,r,l:l+B.rnd(-.2,.2),n:halt-v*(TH+B.rnd(-.07,.07))-r*.3,v,halt,art:B.Z(),pgal:B.Z()<.5?A.P_GAL:A.P_ANST,schmutz:B.rnd(.1,.5)});}}})},
       STOSSLICHT(REGEN,70,18,{bel:1.16,cSonne:[.85,.92,1.05],schein:.6}));
     Z.stoss_ritter.kams=stossKams(F,1.75,8,{fov:33,l:[F.M[0]+F.L[0]*2.2,1.5,F.M[1]+F.L[1]*2.2]});}
   /* ---------- Flanke: Reiter schlagen in die Seite einer kaempfenden Linie, von schraeg oben hinter den Reitern ---------- */
   {const F={M:[0,-52],L:[1,0],N:[0,1]},R={M:[9,-53.5],L:[0,1],N:[-1,0]};
     Z.flanke=Object.assign({ep:0,heer:[...figuren(1,'rom','sword',4),...figuren(0,'kelt','sword',4),...figuren(1,'rom','cav',3,{minFig:30})],
-      stoss:A=>Object.assign({},F,{hieb:()=>[C.schlag_a,C.schlag_b,C.stoss_speer,C.schild_stoss][A.zufall()*4|0],
+      stoss:A=>Object.assign({},F,{hieb:()=>[A.C.schlag_a,A.C.schlag_b,A.C.stoss_speer,A.C.schild_stoss][A.zufall()*4|0],
         baue(B){
           for(const s of[1,-1]){const v=B.vorrat(s>0?0:1,false);let k=0;for(let r=0;r<5;r++)for(let l=-34+(r%2)*.45;l<8+(r%3)*.4;l+=.92){if(k>=v.length)break;B.neu(v[k++],{typ:'linie',st:'kampf',blick:s,r,l:l+B.rnd(-.14,.14),n:-s*(.6+r*.95+B.rnd(0,.15)),dreh:B.rnd(-.1,.1),schmutz:B.rnd(.1,.5)});}}
           const rt=B.vorrat(1,true);let j=0;for(let r=0;r<5;r++)for(let l=-3.6+Math.abs(r)*0+(r%2)*.7;l<3.8;l+=1.45){if(j>=rt.length)break;if(Math.abs(l)>1.2+r*1.3)continue;const v=7.4*B.rnd(.95,1.05);
-            B.neu(rt[j++],{typ:'ross',f:R,blick:1,r:r?1:0,l:l+B.rnd(-.15,.15),n:-r*2.7-v*TH*1.02+Math.abs(l)*-.35,v,halt:1.0-r*1.6,art:.6+B.Z()*.4,pgal:B.Z()<.5?P_GAL:P_ANST,schmutz:B.rnd(0,.3)});}},
-        jede(T,H_){const rt=H_.A.filter(a=>sRt[a.id]&&a.st!=='sturz'&&a.vn>1.5);
+            B.neu(rt[j++],{typ:'ross',f:R,blick:1,r:r?1:0,l:l+B.rnd(-.15,.15),n:-r*2.7-v*TH*1.02+Math.abs(l)*-.35,v,halt:1.0-r*1.6,art:.6+B.Z()*.4,pgal:B.Z()<.5?A.P_GAL:A.P_ANST,schmutz:B.rnd(0,.3)});}},
+        jede(T,H_){const{sRt,sX,sZ,sSt,S_FORM}=A,rt=H_.A.filter(a=>sRt[a.id]&&a.st!=='sturz'&&a.vn>1.5);
           for(const a of H_.A){if(sRt[a.id]||a.st==='tot'||a.blick!==1&&!a.f)continue;if(sSt[a.id]!==S_FORM)continue;
             for(const b of rt){const dx=sX[a.id]-sX[b.id],dz=sZ[a.id]-sZ[b.id],vor=-dx,quer=dz;if(vor>-.3&&vor<1.5&&Math.abs(quer)<.8){H_.umsetzen(a,R);a.vl=quer*2.5;H_.stirb(a,1,H_.rnd(.6,1.8));break;}}}}})},
       STOSSLICHT(GOLD,200,24,{bel:1.05,nebel:[.0025,.6,7,.85]}),{tempo:t=>t<TS-.1?1:t<TS+.9?.55:1});
