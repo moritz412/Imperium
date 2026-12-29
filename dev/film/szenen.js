@@ -105,7 +105,7 @@ window.SZENEN=(()=>{
         F.forEach((i,k)=>{const x=A.U[i].cx,s=q.slice().sort((a,b)=>Math.abs(a.x-x)-Math.abs(b.x-x))[0];if(s)A.sturm(i,s);});
         const ud=A.STADT.userData;if(ud.zuend){ud.zuend(-20,1,60,12);ud.zuend(34,1,85,12);}
         A.rauch({x:-20,y:7,z:60,gr:4,al:.3,rate:2,leben:14,art:0});A.rauch({x:34,y:7,z:85,gr:4,al:.3,rate:2,leben:14,art:0});},
-      kams:[{p:[-23,6.5,-80],l:[3,9.5,-19],fov:34,f:40,auf:.02,schatten:[0,-35,70],o:{bel:.92}},
+      kams:[{p:[-34,8,-68],l:[2,10,-24],fov:36,f:28,auf:.015,schatten:[0,-35,70],o:{bel:.92}},
         {p:[4,2.2,-83],l:[-3,15,-19],fov:40,f:16,auf:.015,schatten:[0,-35,70]},
         {p:[-52,11,-40],l:[6,7,12],fov:30,f:60,auf:.05,schatten:[-10,-5,70]}]},DAEMMER);}
 
@@ -226,7 +226,7 @@ window.SZENEN=(()=>{
           for(const a of H_.A){if(sRt[a.id]||a.st==='tot'||a.blick!==1&&!a.f)continue;if(sSt[a.id]!==S_FORM)continue;
             for(const b of rt){const dx=sX[a.id]-sX[b.id],dz=sZ[a.id]-sZ[b.id],vor=-dx,quer=dz;if(vor>-.3&&vor<1.5&&Math.abs(quer)<.8){H_.umsetzen(a,R);a.vl=quer*2.5;H_.stirb(a,1,H_.rnd(1,2.1));break;}}}}})},
       STOSSLICHT(GOLD,200,24,{bel:1.05,nebel:[.0025,.6,7,.85]}),{tempo:t=>t<TS-.1?1:t<TS+.9?.55:1});
-    Z.flanke.kams=[t=>{const k=Math.min(1,t/3.6);return{p:[mix(17,11.5,k),mix(4.6,3.7,k),-58.6],l:[1,.8,-52.2],fov:36,f:10,auf:.015,beben:beben(t,.06),schatten:[2,-52,34]};}];}
+    Z.flanke.kams=[t=>{const k=Math.min(1,t/3.6);return{p:[mix(17,12,k),mix(6,4.8,k),-59.5],l:[2,.6,-52.4],fov:34,f:11,auf:.015,beben:beben(t,.06),schatten:[2,-52,34]};}];}
 
   /* Hilfsansicht: Draufsicht je Zeit (nur zum Setzen der Kameras) */
   [0,2,3,4].forEach(ep=>{Z['karte'+ep]={ep,sonne:[200,60],heer:[E(1,'rom','spear',0,-40),E(0,'kelt','spear',0,-90)],vor:.1,los(A){aufstellen(A,this.heer);},kams:[{p:[0,330,-41],l:[0,0,-40],fov:42,schatten:[0,0,130]}],himmel:MORGEN.himmel,o:Object.assign({},GOLD.o,{nebel:[0,.6,9,0],schacht:0,bel:1.2,cLuft:[0,0,0]})};});
