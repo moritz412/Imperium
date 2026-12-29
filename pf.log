@@ -1,0 +1,12 @@
+Reiter [{"i":7,"side":0,"x":70,"z":-66,"n":20,"name":"Equites I"},{"i":8,"side":0,"x":-70,"z":-66,"n":20,"name":"Equites II"},{"i":16,"side":1,"x":86,"z":64,"n":20,"name":"Numidische Reiter"},{"i":17,"side":1,"x":-84,"z":64,"n":20,"name":"Adlige Reiter"},{"i":18,"side":0,"x":0,"z":-86,"n":20,"name":"Leibwache des Konsuls"},{"i":19,"side":1,"x":0,"z":88,"n":20,"name":"Leibwache des Feldherrn der Punier"}]
+(kein Bild: page.screenshot: Timeout 60000ms exceeded.)
+Szene stand 45
+Ansturm {"x":70.28388566580392,"z":-63.64925082883472,"v":6.600122661079859,"st":"lauf","eng":false,"n":20}
+Szene sturm 24
+Kampf {"x":91.93340971338009,"z":-8.537858004403573,"v":0,"st":"kampf","eng":true,"n":20}
+(kein Bild: page.screenshot: Timeout 60000ms exceeded.)
+Szene kampf 75
+Szene hoehe 30
+Zustand {"zaehler":16,"pferde":{"schritt":35,"taenzeln":6,"kampf2":4,"kampf":14,"trab":11,"draengen":3,"ausschlagen":2,"zurueck":2,"steigen":1,"ansturm":8,"panik":1,"gehen":1,"treffer":1,"hochwerfen":1,"ruhen":12,"umsehen":3,"stehen":18,"scharren":5,"schnauben":1,"senken":1}}
+PASS keine Seitenfehler
+ENDE 0 nach 1596 s

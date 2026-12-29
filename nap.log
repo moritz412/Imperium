@@ -1,0 +1,9 @@
+/home/runner/work/Imperium/Imperium/dev/tests/bew_saat_t.js:16
+ if(i===n&&A.spur.length===B.spur.length)console.log(`GLEICH ${G}: ${n} Schritte identisch (Zufallsaufrufe ${A.spur[n-1].n})`);
+                                                                                                                         ^
+
+TypeError: Cannot read properties of undefined (reading 'n')
+    at /home/runner/work/Imperium/Imperium/dev/tests/bew_saat_t.js:16:122
+
+Node.js v22.23.5
+ENDE 1 nach 37 s
