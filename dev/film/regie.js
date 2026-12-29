@@ -34,6 +34,7 @@ window.FILM=(()=>{
   /* ---- ein Rechenschritt ---- */
   function schrittEins(h){
     uhr+=h;
+    if(SZ.stoss){spielzeit+=h;STOSS.schritt(h);staubEmission(h);TRITT.schritt();KTRIT.laden();staubSchritt(h);spritzSchritt(h);rauchSchritt(h);return;}   // Regie fuehrt, Kampfregeln stehen still
     schritt(h);pinnen();
     if(!SZ.heil)for(const u of U)if(u.state!=='flieht'&&!SZ.brechen)u.morale=Math.max(u.morale,u.def.mor*.85);
     marschStaub(h,SZ.staub==null?1:SZ.staub);rauchSchritt(h);
@@ -116,10 +117,10 @@ window.FILM=(()=>{
       pMax=PN;WOLKEN.leer(PN);KLEIN.leer(SN);
       phase='schlacht';pausiert=false;KIS[0]=KIS[1]=false;tickAcc=0;kiAcc=0;
       if(WA){WA.ram=false;WA.tow=false;WA.towQ=WA.towU=null;WA.lad=!!SZ.leitern;WA.ramAsche=0;if(WA.neu)WA.neu(null);}
-      SZ.los(API());
+      if(SZ.stoss)STOSS.los(API(),SZ.stoss(API()));else SZ.los(API());
       /* Vorlauf */
       uhr=0;zeit=-1;const h_=1/30;
-      let n_=0;while(uhr<(SZ.vorMax||SZ.vor||0)){schrittEins(h_);if(++n_<=4||n_%10===0)diag('schritt '+n_);if(SZ.bis&&SZ.bis(front,U))break;}
+      while(uhr<(SZ.vorMax||SZ.vor||0)){schrittEins(h_);if(SZ.bis&&SZ.bis(front,U))break;}
       window.VORLAUF=Math.round(uhr*100)/100;zeit=0;bildNr=0;
       if(SZ.dann)SZ.dann(API());
     });
