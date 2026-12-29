@@ -63,7 +63,7 @@ const SPREIZ=`if(mod(aLoop.y,8.0)>1.5){float bw=0.0;for(int i=0;i<4;i++){float b
 if(uLooks>0.5&&aLoop.x>2.0){float hw=0.0;for(int i=0;i<4;i++){if(aBone[i]<0.5)hw+=aWeight[i];}   // 29.12. Einwohner unterwegs: der Rock schwingt verzögert nach (nur Stoff hängt am Becken)
 float rk=smoothstep(0.0,0.5,hw)*smoothstep(1.0,0.45,position.y),ph=6.2832*fract(max(uTime-aAnim.z,0.0)*aAnim.w*30.0/aAnim.y)*2.0;transformed.z+=rk*.045*sin(ph-1.4);transformed.x+=rk*.022*sin(ph*.5-1.0);}
 if(aLoop.w>0.5){float sx=mod(aLoop.w,256.0)/200.0-0.635,sz=floor(aLoop.w/256.0)/200.0-0.635,hh=max(transformed.y-0.45,0.0);transformed.x+=sx*hh;transformed.z+=sz*hh;transformed.y-=length(vec2(sx,sz))*0.15*clamp(transformed.y,0.0,1.0);}`;   // Treffer (aLoop.w): Oberkörper gibt nach, die Unterschenkel bleiben stehen
-let BLOCK=0;const GEW={value:null};   // Zeilen je Haltungsblock (b2_zivil); Webstruktur fuer Stoff in der Naehe (pc/figur2/gewebe.py, Vorlage KI-erzeugt mit Gemini)
+let BLOCK=0;const GEW={value:null},WERK={value:null};   // Zeilen je Haltungsblock (b2_zivil); Webstruktur fuer Stoff in der Naehe (pc/figur2/gewebe.py, Vorlage KI-erzeugt mit Gemini)
 function bewegung(d,b64){if(d.block)BLOCK=d.block;   // b2_*.json -> Animations-Textur (4 Spalten je Knochen, three-Achsen) wie bisher
   const nb=d.bones.length,Q=new Int16Array(b64(d.q)),H=new Float32Array(b64(d.hip)),FR=d.frei?new Float32Array(b64(d.frei)):null,nf=FR?d.bones.filter(b=>b.p===-2).length:0,F=new Float32Array(d.h*nb*16),R=new Float32Array(nb*9),X=new Float32Array(nb*3),J=d.j;
   for(let f=0;f<d.h;f++)for(let i=0;i<nb;i++){
@@ -123,8 +123,13 @@ if(leder>0.0){float a=nz1(vRu*165.0),b=nz1(vRu*vec3(40.0,75.0,40.0)+a*.8),falz=1
 /* 28.12.: Webstruktur in Ruhelage (dreiseitig), Faeden ca. 2 mm; blendet ueber die Mipmaps von selbst aus */
 const WEB_GLSL=`void webe(float k,vec3 tn,inout vec3 bc){vec3 dx=dFdx(vRu),dy=dFdy(vRu);float px=max(length(dx),length(dy));k*=uGewAn*(1.0-smoothstep(.0028,.0075,px));if(k<=0.001)return;
 vec3 nr=abs(cross(dx,dy));vec2 q,qx,qy;if(nr.z>=nr.x&&nr.z>=nr.y){q=vRu.xy;qx=dx.xy;qy=dy.xy;}else if(nr.x>=nr.y){q=vRu.zy;qx=dx.zy;qy=dy.zy;}else{q=vRu.xz;qx=dx.xz;qy=dy.xz;}
-vec3 w=texture2D(tG,q*2.6).rgb;float grob=texture2D(tG,q*.71+.37).b;bc*=1.0+k*((w.b-.5)*.34+(grob-.5)*.16);
-vec2 g=(vec2(.5)-w.rg)*k*.55;gRx+=dot(g,qx);gRy+=dot(g,qy);gRel=max(gRel,.12*k);}`;
+vec3 w=texture2D(tG,q*3.1).rgb;float lein=step(.55,fract(vGr*7.77+.13)),lb=texture2D(tW,q*1.55+.37).b;bc*=1.0+k*((w.b-.5)*.46+(lb-.5)*mix(.22,.62,lein));
+vec2 g=(vec2(.5)-w.rg)*k*.55;gRx+=dot(g,qx);gRy+=dot(g,qy);gRel=max(gRel,.12*k);}
+/* 29.12.: echte Oberflaechen aus Scans fuer alles, was nicht Stoff oder Haut ist: Metall mit Kratzern und Patina, Leder mit Narben */
+void werk(float met,float led,inout vec3 bc,inout float ra){vec3 dx=dFdx(vRu),dy=dFdy(vRu);float px=max(length(dx),length(dy)),nah=uGewAn*(1.0-smoothstep(.004,.011,px));if(nah<=0.001)return;
+vec3 nr=abs(cross(dx,dy));vec2 q=nr.z>=nr.x&&nr.z>=nr.y?vRu.xy:nr.x>=nr.y?vRu.zy:vRu.xz;q+=vec2(vGr*3.1,vGr*5.7);
+if(met>.01){float m=texture2D(tW,q*1.7).g,f=texture2D(tW,q*4.3+.21).g,k=met*nah;bc*=1.0+k*((m-.5)*.62+(f-.5)*.34);ra=clamp(ra+k*((.5-m)*.42+(.5-f)*.22),.16,.92);float h=(f-.5)*.0009*k;gRx+=dFdx(h);gRy+=dFdy(h);gRel=max(gRel,.2*k);}
+if(led>.01){float l=texture2D(tW,q*3.4).r,k=led*nah*(1.0-smoothstep(.0022,.0050,px));bc*=1.0+k*(l-.5)*.85;ra=clamp(ra-k*(l-.45)*.45,.30,.92);float h=(l-.5)*.0011*k;gRx+=dFdx(h);gRy+=dFdy(h);gRel=max(gRel,.2*k);}}`;
 /* Einwohner: Stoffklasse aus dem Materialkanal (Haut .5, Stoff 1, Haar .25) statt geraten; jede Person eigener Hautton, Haar bleibt wie gemalt */
 const ZIV_GLSL=`{float kl=tr.b;tr.b=0.0;float nf=1.0-smoothstep(14.0,30.0,length(vViewPosition)),g2=fract(vGr*5.37+.21);
 gHaut=smoothstep(.34,.42,kl)*(1.0-smoothstep(.60,.70,kl));float tuch=smoothstep(.72,.90,kl);
@@ -135,11 +140,11 @@ if(gHaut>.01){float a=nz1(rp*55.0),b=nz1(rp*190.0);bc*=1.0+((a-.5)*.10+(b-.5)*.0
 function texturen(pfad,mass){
   const lade=k=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{let q=i;if(mass&&mass<1&&k!=='r'){q=document.createElement('canvas');q.width=i.width*mass;q.height=i.height*mass;q.getContext('2d').drawImage(i,0,0,q.width,q.height);}const t=new THREE.Texture(q);t.flipY=false;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=4;t.needsUpdate=true;if(KNAPP)t.onUpdate=()=>{const b=t.image;t.onUpdate=null;if(b&&b.getContext){b.width=b.height=0;}else if(b)b.removeAttribute('src');t.image={width:1,height:1};};   // liegt jetzt auf der Grafikkarte, das Original wird frei
 ok(t);};i.onerror=()=>no(new Error(pfad+k));i.src=pfad+'_'+k+'.webp';});
-  if(!GEW.value){const g=new THREE.TextureLoader().load(pfad.replace(/f2_[^/]*$/,'')+'gewebe.webp');g.wrapS=g.wrapT=THREE.RepeatWrapping;g.anisotropy=4;GEW.value=g;TEXS.push(g);}
+  if(!GEW.value){const g=new THREE.TextureLoader().load(pfad.replace(/f2_[^/]*$/,'')+'gewebe.webp');g.wrapS=g.wrapT=THREE.RepeatWrapping;g.anisotropy=4;GEW.value=g;TEXS.push(g);const w=new THREE.TextureLoader().load(pfad.replace(/f2_[^/]*$/,'')+'werkstoff.webp');w.wrapS=w.wrapT=THREE.RepeatWrapping;w.anisotropy=4;WERK.value=w;TEXS.push(w);}   // echte Scans (CC0, pc/figur2/werkstoff.py): Leder, Metall, Leinen
   const z=/f2_(Z_[a-z]+)$/.exec(pfad),block=z?{Z_alt:1,Z_frau:2,Z_matrone:2,Z_traeger:3,Z_haendler:4}[z[1]]||0:0;
   return Promise.all(['a','n','r'].map(lade)).then(([a,n,r])=>({a,n,r,block}));}
 function material(o){   // o: {tex,anim,gr,zeit,pal,palN}
-  const U={uTime:o.zeit,uAnimTex:o.anim,uTexSize:o.gr,uPal:o.pal,tA:{value:o.tex.a},tN:{value:o.tex.n},tR:{value:o.tex.r},uZeile:{value:(o.tex.block||0)*BLOCK},uLooks:{value:o.zivil?1:0},tG:GEW,uGewAn:{value:grafikName==='niedrig'?0:1}};const R=o.rue||null;if(R){U.uRue={value:new THREE.Vector4(R[0],R[1],R[2],R[3])};U.uRueO={value:R[4]};}
+  const U={uTime:o.zeit,uAnimTex:o.anim,uTexSize:o.gr,uPal:o.pal,tA:{value:o.tex.a},tN:{value:o.tex.n},tR:{value:o.tex.r},uZeile:{value:(o.tex.block||0)*BLOCK},uLooks:{value:o.zivil?1:0},tG:GEW,tW:WERK,uGewAn:{value:grafikName==='niedrig'?0:1}};const R=o.rue||null;if(R){U.uRue={value:new THREE.Vector4(R[0],R[1],R[2],R[3])};U.uRueO={value:R[4]};}
   const m=new THREE.MeshStandardMaterial({side:THREE.DoubleSide,roughness:1,metalness:0});if(SONNE_AN)m.defines.SONK_V='max(0.0,sonW.y-SONFUSS)';   // Sonnenkarte je Ecke: der Schatten steigt am Mann hoch
   m.onBeforeCompile=sh=>{
     Object.assign(sh.uniforms,U);
@@ -157,7 +162,7 @@ vZei=aTon.x>=0.0?fract(aTon.x)/.44:(-1.0-aTon.x)/.44;vZei=clamp(vZei,0.0,1.0);
 vTon=aTon.x>=0.0?uPal[int(aTon.x+0.5)]*aTon.z:vec3(.5);vTon2=aTon.y>=0.0?uPal[int(aTon.y+0.5)]*aTon.w:vec3(.5);vGr=fract(aTon.z*7.7+aTon.w*3.1);vSm=vec2(transformed.y,clamp((uTime-20.0)/110.0,0.0,1.0));`)
     .replace('#include <color_vertex>','#ifdef USE_INSTANCING_COLOR\nvColor=instanceColor;\n#endif');
     sh.fragmentShader=sh.fragmentShader
-    .replace('#include <common>','#include <common>\nuniform sampler2D tG;uniform float uGewAn;uniform sampler2D tA;uniform sampler2D tN;uniform sampler2D tR;varying vec2 vU2;varying vec3 vTon;varying vec3 vTon2;varying float vGr;varying float vZei;varying vec2 vSm;varying vec3 vRu;float gHaut=0.0,gKopf=0.0,gFalt=0.0,gStoff=0.0,gRel=0.0,gRx=0.0,gRy=0.0,gGlut=0.0;'+(R?'uniform vec4 uRue;uniform float uRueO;':'')+'float nz1(vec3 p){vec3 i=floor(p),f=p-i;f=f*f*(3.0-2.0*f);vec4 h=vec4(dot(i,vec3(1.0,57.0,113.0)))+vec4(0.0,1.0,57.0,58.0);vec4 a=fract(sin(h)*43758.5),b=fract(sin(h+113.0)*43758.5);vec4 m=mix(a,b,f.z);vec2 n=mix(m.xz,m.yw,f.x);return mix(n.x,n.y,f.y);}\n'+WEB_GLSL)
+    .replace('#include <common>','#include <common>\nuniform sampler2D tG;uniform sampler2D tW;uniform float uGewAn;uniform sampler2D tA;uniform sampler2D tN;uniform sampler2D tR;varying vec2 vU2;varying vec3 vTon;varying vec3 vTon2;varying float vGr;varying float vZei;varying vec2 vSm;varying vec3 vRu;float gHaut=0.0,gKopf=0.0,gFalt=0.0,gStoff=0.0,gRel=0.0,gRx=0.0,gRy=0.0,gGlut=0.0;'+(R?'uniform vec4 uRue;uniform float uRueO;':'')+'float nz1(vec3 p){vec3 i=floor(p),f=p-i;f=f*f*(3.0-2.0*f);vec4 h=vec4(dot(i,vec3(1.0,57.0,113.0)))+vec4(0.0,1.0,57.0,58.0);vec4 a=fract(sin(h)*43758.5),b=fract(sin(h+113.0)*43758.5);vec4 m=mix(a,b,f.z);vec2 n=mix(m.xz,m.yw,f.x);return mix(n.x,n.y,f.y);}\n'+WEB_GLSL)
     .replace('#include <map_fragment>',`vec3 tn=texture2D(tN,vU2).rgb;vec3 tr=texture2D(tR,vU2).rgb;vec3 bc=pow(texture2D(tA,vU2).rgb,vec3(2.2));
 float mk=tn.b;vec3 tf=mk>.75?vTon2:vTon;float gl=dot(bc,vec3(.3,.59,.11));tf=mix(vec3(dot(tf,vec3(.3,.59,.11))),tf,.86);
 ${o.zivil?'tf=mix(tf,vec3(.46,.36,.24),.22);   // Einwohner: gedeckte Faerbung, nie fast schwarz':''}
@@ -173,9 +178,10 @@ bc=mix(bc,mix(vec3(.30),vec3(lu),.62)*mix(vec3(.80,.60,.36),mix(vec3(.42,.27,.15
 ${o.mensch&&!o.glatt?'{float st=gHaut*gKopf*smoothstep(1.525,1.545,vRu.y)*(1.0-smoothstep(1.585,1.60,vRu.y))*smoothstep(.06,.10,vRu.z)*step(.45,fract(vGr*3.17));bc*=mix(vec3(1.0),vec3(.66,.64,.66),st*(.45+.55*nz1(vRu*260.0)));bc*=mix(vec3(1.0),mix(vec3(1.05,1.01,.94),vec3(.76,.72,.63),fract(vGr*7.31)),gKopf*step(.5,tr.b));bc=max(bc,vec3(.030,.020,.013)*gKopf*(1.0-step(.5,tr.b)));}':''}   // 28.12.: Bartschatten bei jedem zweiten Mann, Helme verschieden angelaufen, Bärte dunkelbraun statt schwarzer Block
 gStoff=smoothstep(.70,.86,tr.g)*(1.0-gHaut)*(1.0-hb)*(1.0-step(.3,tr.b))*nf${o.zivil?'*(1.0-gKopf)':''};
 if(nf>.01){vec3 rp=vRu+vec3(vGr*9.0,0.0,vGr*5.0);
-if(gStoff>.01){float a=nz1(rp*vec3(17.0,3.6,17.0)),b=nz1(rp*vec3(39.0,8.0,39.0)+a*1.6);gFalt=(a*.65+b*.35)*gStoff;bc*=1.0+(gFalt/gStoff-.5)*.62*gStoff;bc*=1.0-.22*(1.0-.7*hlt)*gStoff*smoothstep(.52,.75,nz1(rp*6.0));}
+if(gStoff>.01){float a=nz1(rp*vec3(17.0,3.6,17.0)),b=nz1(rp*vec3(39.0,8.0,39.0)+a*1.6);gFalt=(a*.65+b*.35)*gStoff;bc*=1.0+(gFalt/gStoff-.5)*.34*gStoff;bc*=1.0-.09*(1.0-.7*hlt)*gStoff*smoothstep(.50,.80,nz1(rp*3.0));}   // 29.12.: Tücher sahen gefleckt aus
 if(gHaut>.01){float a=nz1(rp*vec3(24.0,17.0,24.0)),b=nz1(rp*95.0);bc*=mix(vec3(1.0),mix(vec3(.74,.64,.54),vec3(1.08,1.02,.98),smoothstep(.28,.62,a)),gHaut*nf*.6);bc*=1.0+(b-.5)*.2*gHaut*nf;tr.g=mix(tr.g,.40+.26*a,gHaut*nf*.8);}}}
 if(gStoff>.01)webe(gStoff,tn,bc);
+{float me=smoothstep(.35,.6,tr.b)*(1.0-smoothstep(.2,.35,mk)),le=(1.0-smoothstep(.10,.2,tr.b))*(1.0-smoothstep(.2,.35,mk))*(1.0-gHaut)*(1.0-gKopf)*smoothstep(.44,.52,tr.g)*(1.0-smoothstep(.70,.80,tr.g));if(max(me,le)>.01)werk(me,le,bc,tr.g);}
 `}
 ${R?RUE_GLSL:''}
 {float fl=texture2D(tN,vU2*3.1+vGr*1.7).r*.6+texture2D(tR,vU2*5.3+vGr).r*.4,sl=smoothstep(.95,.08,vSm.x+(fl-.5)*.7)*(.22+.4*vSm.y+.3*vZei);   // Schlamm an Beinen und Schildrand, mit der Schlacht mehr
