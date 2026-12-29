@@ -393,6 +393,7 @@ const RUL_TRAITS={
 // v492 (29.12.): Aufprall mit Wucht: jeder trifft zu seiner Zeit auf seinen Gegner und stoesst ihn zurueck, das zweite Glied laeuft auf; von Pferden Getroffene heben ab und fallen (nur Bild, Regeln unveraendert)
 // v493 (29.12.): Gras in der Schlacht: feinere Halme in Bueschen mit dunklem Fuss, mehr Farbvielfalt, wird im Kampf niedergetreten
 // v494 (29.12.): 23 neue Gesichter fuer Truppen und Einwohner, Kornfelder ohne Kanten, Schnee weiss, Stahl grau, echte Stoff-, Leder- und Metallscans, Musketen und Boegen in der Ferne heil, weniger Grafikspeicher am Tablet
+// v495 (29.12.): Schlachtfeld aus Spielhoehe: Wiese und Acker aus Luftaufnahmen, natuerlichere Sonnenfarbe morgens und abends, Berge im Dunst, Korn sandfarben, Garben neu
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},

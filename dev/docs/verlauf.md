@@ -929,3 +929,10 @@ Tests: kz_t 6/6, smoke, welt_t 7/7, wesen_t 21/21, leiste_t 13/13, tisch_t 12/12
 - Kornfeld: Wand am Rand entfernt, der Bestand läuft ausgefranst auf den Boden aus. Schnee neutral statt blau. Freie Schlacht: gewähltes Wetter ohne Schnee setzt auch das Winterklima zurück.
 - Speicher (`verlauf_speicher.js`): beim Vorspulen bis zum Ende kein Wachstum; Stufe hoch rund 270 MB Texturen und 200 MB Bildpuffer (rechnerisch, 1148×802 bei Dichte 2). Am Tablet Dichte jetzt höchstens 1,75 (hoch) bzw. 1,5 (mittel).
 - Tests: smoke 4/4, integ 24/24, sturm 7/7, ui2 20/20, stadtbesuch 34/34; figurheil 5/5 und kinomoment 20/20 auf dem Stand vor der Stahlfarbe. Echtes iPad nicht getestet.
+
+## v495 (29.12.): Schlachtfeld aus Spielhöhe
+- Anlass Moritz: Gras nur ganz nah sichtbar, „hat das Gesamtspiel nicht verändert“. Bilder aus Spielhöhe (`hoehe_bild.js`, sieben Lagen) zeigten: abends und morgens ertrank alles in Orange, der Boden sah nach Rauschen aus, der vordere Bergzug war dunkler als der Dunst davor.
+- `wiese_luft.webp` (Poly Haven, CC0): Helligkeit, Grün-Stroh-Anteil und Erde aus Fotos auf drei Maßstäben, nur gemäßigt/Mittelmeer/Wald/Steppe, eine zusätzliche Textur. Schalter zum Vergleich: `?wl=0`.
+- Sonnenfarbe Nachmittag 1/.70/.42 → 1/.83/.64, Morgen 1/.80/.60 → 1/.87/.73. Berge heller und kühler, Fuß im Dunst. Kornfarbe: `kreif()` erkennt reifes Korn am Farbverhältnis, deshalb FELDC nicht ändern, sondern `kton`/`KTONG`.
+- Tests: smoke 4/4, integ 24/24, sturm 7/7, hoehe_bild ohne Shaderfehler. Echtes iPad nicht getestet.
+- Filmrechner (`dev/film/pc/`): Moritz' Laptop rechnet Filmbilder 1920 px mit 8 Proben in 0,43 s je Bild (gemessen, 24 Bilder), GitHub ein bis zwei Minuten.

@@ -16,6 +16,7 @@ Heruntergeladen in 1K, danach verkleinert, umgefärbt, große Helligkeitsflecken
 | basalt | ambientCG | Bricks075A | https://ambientcg.com/view?id=Bricks075A | Pflasterschicht an Gebäuden (die Straßen behalten ihr gerechnetes Pflaster) |
 | erde | Poly Haven | Dirt Floor | https://polyhaven.com/a/dirt_floor | gestampfter Boden |
 | holz | Poly Haven | Old Planks 02 | https://polyhaven.com/a/old_planks_02 | altes Holz |
+| wiese_luft | Poly Haven | Grass Ground, Dirt Aerial 02 | https://polyhaven.com/a/grass_ground, https://polyhaven.com/a/dirt_aerial_02 | Wiese und Erde des Schlachtfelds aus der Höhe (Helligkeit und Farbanteile, auf 512 verkleinert) |
 | himmel_frueh | Poly Haven (HDRI) | Qwantani Morning (Pure Sky) | https://polyhaven.com/a/qwantani_morning_puresky | Umgebungslicht früh |
 | himmel_mittag | Poly Haven (HDRI) | Qwantani Noon (Pure Sky) | https://polyhaven.com/a/qwantani_noon_puresky | Umgebungslicht Mittag |
 | himmel_spaet | Poly Haven (HDRI) | Qwantani Late Afternoon (Pure Sky) | https://polyhaven.com/a/qwantani_late_afternoon_puresky | Umgebungslicht spät |
