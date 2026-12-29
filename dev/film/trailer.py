@@ -18,13 +18,13 @@ LISTE=[('siegel',None,0,1.8,0,0),
  ('stoss_neuzeit',0,0,2.8,32,.5),
  ('stoss_napoleon',0,0,3.0,47,.5),
  ('feuerpfeile',0,0,3.0,24,0),
- ('salve',1,0,2.4,70,0),
+ ('salve2',0,0,2.8,60,.4),
  ('finale',0,0,5.0,34,.3),
  ('logo',None,0,2.8,0,0)]
 
 # Nur fuer die Montage (gedreht wird immer nach LISTE): (Einstieg s, Laenge s, Ausschnitt-Vergroesserung, Mitte x, Mitte y)
-SCHNITT={"stoss_antike":(.35,3.05,1,.5,.5),"stoss_napoleon":(0,2.75,1,.5,.5),"feuerpfeile":(0,1.9,1,.5,.5),
-         "salve":(.125,2.25,1.12,.42,.5),"finale":(0,4.2,1,.5,.5)}
+SCHNITT={"feuerpfeile":(0,1.9,1,.5,.5),
+         "finale":(0,4.2,1,.5,.5)}
 def schnitt(name,dauer): return SCHNITT.get(name,(0,dauer,1,.5,.5))
 
 def pruef(*a): return subprocess.run(a,capture_output=True,text=True)
@@ -165,7 +165,7 @@ def ton(z,ENDE,roh,ziel,tmp):
     f=a('feuerpfeile')
     for k in range(4): T(f's_pfeil_{k+1}',f+.05+k*.13,1.5,-4)
     T('s_feuer_1',f+.4,3,-7,.3,.6);T('m_hoehepunkt_2_a',f-.2,a('finale')-f+.3,-6,.5,.08)
-    s=a('salve')
+    s=a('salve2')
     for k in range(10): T(f's_muskete_{k%5+1}',s+.4+k*.04,1.8,-5)
     T('s_kanone_1',s+.35,2,0);T('s_kanone_2',s+1.35,.9,-4,.01,.1)
     fi=a('finale');T('s_wind_2',fi,5,-6,.5,.8);T('s_feuer_1',fi+.2,4.8,-13,.5,.8);T('s_glocke_1',fi+1,3.5,-9);T('m_ruhe_2_a',fi+.4,a('logo')-fi-.4,-12,1.2,.4)
