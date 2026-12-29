@@ -10,12 +10,13 @@ WAFFE = norm(np.array([-.53, -.72, -.46])); SN = norm(np.array([.66, -.57, -.49]
 BOGEN = norm(np.array([-.23, -.55, .80]))
 
 class Figur:
-    def __init__(s, ordner, rechts='schwert', links='schild', rasse='eu', muskel=0., art=None, kit=None):
+    def __init__(s, ordner, rechts='schwert', links='schild', rasse='eu', muskel=0., art=None, kit=None, kopfn=None):
         d = np.load(os.path.join(ordner, 'koerper_eu.npz')); s.names = list(d['names']); s.bones = list(d['bones']); W = d['W']; s.J = dict(zip(s.bones, d['J']))
         P0 = d['P']; P = P0.copy(); s.art = art; j_ = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'griff.json'); s.griff = json.load(open(j_)).get(art) if art and os.path.exists(j_) else None   # Lage der Waffe in der Faust (griff.py)
         for h in (rechts, links):
             if h: Q = d['H_' + ('faust' if h in ('schwert', 'speer', 'bogen') else 'faustl' if art in ('bogen', 'r_bogen', 'muskete', 'armbrust', 'stange', 'zweihand', 'pike', 'fahne') else h) if s.griff else 'H_' + h]; k = np.abs(Q - P0).max(1) > 1e-4; k &= (P0[:, 0] < 0) if h in ('schwert', 'speer', 'bogen') else (P0[:, 0] > 0); P[k] = Q[k]; s.__dict__['G' + ('r' if h in ('schwert', 'speer', 'bogen') else 'l')] = d['G_' + h]
         kn = rasse + '_reif'; kp = os.path.join(ordner, 'koerper_%s.npz' % kn)   # reife Koepfe (25.12.2026); fehlt die Datei, bleibt der bisherige Kopf
+        if kopfn: kp = os.path.join(ordner, 'koerper_k_%s.npz' % kopfn)   # eigener Kopf je Person (koepfe.py)
         if rasse != 'eu' or os.path.exists(kp):   # Kopfform der anderen Grundnetze, an unser Skelett verschoben
             e = np.load(kp if os.path.exists(kp) else os.path.join(ordner, 'koerper_%s.npz' % rasse)); wk = W[:, [s.names.index(x) for x in ('Head', 'Neck1')]].sum(1); jh = s.bones.index('Head'); Q = e['P'] - e['J'][jh] + d['J'][jh]; P = P + (Q - P) * np.clip(wk, 0, 1)[:, None]
         s.d, s.W0 = d, W; g = lambda x: W[:, s.names.index(x)]
@@ -35,6 +36,7 @@ class Figur:
         def miene(P):   # Blick entschlossen: Brauenwulst innen tiefer, Oberlid gesenkt, Mundwinkel gerade (26.12.)
             e, m = s.G['auge'], s.G['mund']; x, y, z = np.abs(P[:, 0]), P[:, 1], P[:, 2]; v = ss(e[1] + .045, e[1] + .020, y); k = lambda cx, cz, rx, rz: np.exp(-((x - cx) / rx) ** 2 - ((z - cz) / rz) ** 2) * v
             P[:, 2] += -.0042 * k(.016, e[2] + .019, .016, .009) - .0022 * k(.034, e[2] + .017, .016, .007) - .0026 * k(e[0], e[2] + .0065, .016, .0045) + .0030 * k(.027, m[2] - .001, .010, .008); P[:, 1] -= .0016 * k(.020, e[2] + .015, .018, .007); return P
+        if kopfn: s.form0 = np.random.default_rng(1); return
         miene(s.bP); miene(s.hP); s.form0 = np.random.default_rng(sum(ord(c) * (i + 7) for i, c in enumerate(kit or art or 'x')) % 9973); s.gesichtsform(s.form0, s.bP, s.hP)
     # Radius um senkrechte Achse (theta 0 = vorn, + = links)
     SK = None; marke = 255   # marke: Bitmaske der Looks, in denen neue Teile sichtbar sind (255 = immer)
@@ -129,7 +131,7 @@ class Figur:
         q1 = np.stack([V[:, 1], V[:, 0], r[:, 0] + o, r[:, 1] + o], 1); q2 = np.stack([r[:, 1] + o, r[:, 0] + o, r[:, 0] + o + k, r[:, 1] + o + k], 1); return np.r_[P, a1, a2], np.r_[F, N.tri(q1), N.tri(q2)]
     def rockgew(s, P):
         """Gewichte: oben wie Koerper, Rock zwischen Huefte und Oberschenkeln"""
-        W = s.gew(P, 12); t = ss(s.guert + .02, s.saum - .02, P[:, 2]) ; W2 = np.zeros_like(W); l = ss(-.055, .055, P[:, 0]); b = .90 * t ** .85; h = s.bones.index; W2[:, h('Hips')] = 1 - b; W2[:, h('LeftUpLeg')] = b * l; W2[:, h('RightUpLeg')] = b * (1 - l); m = ss(s.guert + .05, s.guert - .03, P[:, 2]) * (np.abs(P[:, 0]) < .34); return mix(W, W2, m)
+        W = s.gew(P, 12); t = ss(s.guert + .02, s.saum - .02, P[:, 2]) ; W2 = np.zeros_like(W); l = ss(-.055, .055, P[:, 0]); b = getattr(s, 'rockmax', .90) * t ** .85; h = s.bones.index; W2[:, h('Hips')] = 1 - b; W2[:, h('LeftUpLeg')] = b * l; W2[:, h('RightUpLeg')] = b * (1 - l); m = ss(s.guert + .05, s.guert - .03, P[:, 2]) * (np.abs(P[:, 0]) < .34); return mix(W, W2, m)
     def verdecke(s):
         """Dreiecke entfernen, die unter einer spaeteren Huelle (Panzer, Rock, Helm, Schuh) liegen; ein Ring am Saum bleibt"""
         n0 = sum(len(t['l'][1]) for t in s.teile); H = ('kette', 'schuppen', 'panzer', 'rock', 'gambeson', 'do', 'haube', 'helm', 'schuh', 'tunika', 'haar', 'topf', 'hose', 'kusazuri', 'schiene')
