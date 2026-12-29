@@ -359,8 +359,8 @@ function slotFrei(u,id){   // Hintermann der Spalte rückt nach
    Schadensfaktor im Handgemenge: L_WUNDE Front gegen Front (meist Fleischwunden), L_SEITE in Flanke oder Durchbruch, L_REITER Reiter gegen Fußvolk, L_GEGEN Fußvolk gegen Reiter, L_RR Reiter gegen Reiter,
    L_JAGD Fußvolk gegen Fliehende, FERN_FELD Pfeile, Speere, Steine, Musketenkugeln (nicht Geschütze) · JAGD_TREFF Reiterhieb auf Fliehende
    ANST_… Ansturm: Schaden gegen geschlossene Front und gegen Reiter, Mutverlust je Aufprall · MV_… Mutverlust: je Gefallenem (bei 40 Mann, Reiter bei 20), Nachbarflucht, je Sekunde bei Ermüdung, Unterlegenheit, in Flanke und Rücken */
-const FERN_FELD=WA?1:.7,L_GEN=WA?1:.65,L_JAGD=WA?1:.55,[L_WUNDE,L_SEITE,L_REITER,L_GEGEN,L_RR]=WA?[1,1,1,1,1]:[.25,.22,.2,.34,.12],JAGD_TREFF=WA?1:.25,[ANST_LINIE,ANST_REITER,ANST_MUT]=WA?[1.25,1.25,.45]:[.55,.3,.15];
-const MV_NACHBAR=4,[MV_TOT,MV_REIT]=WA?[2.1,0]:[3.2,3.2],[MV_MUEDE,MV_UEBER,MV_FLANKE,MV_RUECKEN]=WA?[.13,.35,1.8,3.2]:[.09,.25,.75,1.8];
+const FERN_FELD=WA?1:.7,L_GEN=WA?1:.65,L_JAGD=WA?1:.55,[L_WUNDE,L_SEITE,L_REITER,L_GEGEN,L_RR]=WA?[1,1,1,1,1]:[.9,.5,.2,.34,.12],JAGD_TREFF=WA?1:.25,[ANST_LINIE,ANST_REITER,ANST_MUT]=WA?[1.25,1.25,.45]:[.55,.3,.15];
+const MV_NACHBAR=4,[MV_TOT,MV_REIT]=WA?[2.1,0]:[1.5,3.2],[MV_MUEDE,MV_UEBER,MV_FLANKE,MV_RUECKEN]=WA?[.13,.35,1.8,3.2]:[.13,.32,.75,1.8],MV_SCHUETZ=1,MV_LANG=.35;
 const LEICHT_SCHILD=.55,LEICHT_WUNDE=2;   // Schleuderer, Bogenschützen, Speerwerfer haben keine Schildreihe: gegen Schwert und Speer deckt sie der Schild seltener, Treffer wiegen schwerer (Moritz 28.12.: hielten über zwei Minuten durch)
 const LSCHILD=WA?.84:.88,LTAKT=1.85,LEINE=[1.7,1.15,.6,.45],sFrei=new Float32Array(60*64);
 function gliedVon(i){if(sPl[i])return sPl[i]-1;const u=U[sUnit[i]];return(sSlot[i]/u.br)|0;}
