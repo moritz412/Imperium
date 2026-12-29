@@ -394,6 +394,7 @@ const RUL_TRAITS={
 // v493 (29.12.): Gras in der Schlacht: feinere Halme in Bueschen mit dunklem Fuss, mehr Farbvielfalt, wird im Kampf niedergetreten
 // v494 (29.12.): 23 neue Gesichter fuer Truppen und Einwohner, Kornfelder ohne Kanten, Schnee weiss, Stahl grau, echte Stoff-, Leder- und Metallscans, Musketen und Boegen in der Ferne heil, weniger Grafikspeicher am Tablet
 // v495 (29.12.): Schlachtfeld aus Spielhoehe: Wiese und Acker aus Luftaufnahmen, natuerlichere Sonnenfarbe morgens und abends, Berge im Dunst, Korn sandfarben, Garben neu
+// v496 (29.12.): Loesen im Kampf auf Befehl, Reiter nicht mehr im Vorbeireiten gefangen, Schuetzen weichen frueher, Druecken kuerzer mit echten Verlusten; Siegel als Ladebildschirm und App-Symbol; rund 100 neue Bilder
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},

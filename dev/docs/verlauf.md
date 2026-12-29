@@ -936,3 +936,13 @@ Tests: kz_t 6/6, smoke, welt_t 7/7, wesen_t 21/21, leiste_t 13/13, tisch_t 12/12
 - Sonnenfarbe Nachmittag 1/.70/.42 → 1/.83/.64, Morgen 1/.80/.60 → 1/.87/.73. Berge heller und kühler, Fuß im Dunst. Kornfarbe: `kreif()` erkennt reifes Korn am Farbverhältnis, deshalb FELDC nicht ändern, sondern `kton`/`KTONG`.
 - Tests: smoke 4/4, integ 24/24, sturm 7/7, hoehe_bild ohne Shaderfehler. Echtes iPad nicht getestet.
 - Filmrechner (`dev/film/pc/`): Moritz' Laptop rechnet Filmbilder 1920 px mit 8 Proben in 0,43 s je Bild (gemessen, 24 Bilder), GitHub ein bis zwei Minuten.
+
+## v496 (29.12.): Lösen im Kampf, Siegel, neue Bilder
+- Anlass Moritz (iPad-Testschlacht): Einheiten lösen sich nach dem ersten Kampf nicht mehr, Reiter werden im Vorbeireiten gefangen, Schützen halten zu lange, das Drücken dauert zu lange.
+- `angriff()` löst jetzt wie `befehl()` (`fechtMit`, `abzugTick`, `abzT`); wer ein befohlenes Ziel hat, wird erst auf Armlänge gefangen (`laesst`, KNAPP2). Nur auf Spielerbefehl, KI unverändert.
+- Kampfwerte Feldschlacht: L_WUNDE .25→.9, L_SEITE .22→.5, MV_TOT 3,2→1,5, MV_MUEDE .13, MV_UEBER .32, neu MV_SCHUETZ 1 (nur vor der Neuzeit), MV_LANG .35 (wächst über 30 s Linienkampf). Sturm auf Städte unverändert.
+- Gemessen (`balance_mess.js duell 1-4`, je 20 Duelle, alt → neu): Schwert gegen Schwert 202 → 91 s, Speer gegen Speer 231 → 115 s, Verluste der Verlierer 5–8 % → 14–18 %. Speer schlägt Reiter weiter in 20 von 20.
+- `loesen_t.js`: Fußvolk und Reiter wechseln den Gegner in 5 von 5 Läufen (vorher 0 von 5).
+- Siegel (`dev/tools/siegel.py`) als Ladebildschirm (Glut steigt mit dem Fortschritt) und App-Symbol. 98 neue Bilder in `pk_n1`/`pk_n2`, Startbilder 6–9.
+- `krise_t.js` läuft auf GitHub rund 11 Minuten, auch auf dem alten Stand.
+- Echtes iPad nicht getestet.
