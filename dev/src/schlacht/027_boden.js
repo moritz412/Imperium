@@ -209,7 +209,7 @@ function oeffnung([x,y,b,h,t],o){const h0=o.holz;
     else{const c=mal(o.farbe,zw(.8,1.2)),a=zw(-.1,.1);for(const s of[0,1])wo(s?x+b:x,y,.02,(s?-1:1)*(2.5+a),()=>kasten('holz',0,0,0,(s?-1:1)*0+b/2,h,.035,c));}}
   else if(t==='t'){const c=mal(o.farbe,.85);for(let i=0;i<4;i++)kasten('holz',x+i*b/4+.008,y,tief,x+(i+1)*b/4-.008,y+h,tief+.04,mal(c,zw(.8,1.2)),'hlro');for(const q of[.2,.5,.8])kasten('glas',x+.05,y+h*q,tief+.04,x+b-.05,y+h*q+.035,tief+.055,[2.4,2,1.5],'h');
     kasten('stein',x-.2,y-.14,-.2,x+b+.2,y+.02,.22,STEIN,'h');}
-  else{/* Laden: gemauerte Theke, Steckbretter zur Seite, Ware */const tw=b*.55;kasten(o.wand,x,y,-.34,x+tw,y+.95,-.02,mal(o.putz,.85),'h');kasten('stein',x-.02,y+.95,-.40,x+tw+.04,y+1.02,.05,MARMOR,'h');
+  else{/* Laden: gemauerte Theke, Steckbretter zur Seite, Ware */const tw=b*.55;kasten(o.wand,x,y,-.34,x+tw,y+.95,-.02,mal(o.putz,.85),'h');kasten('stein',x-.02,y+.95,-.40,x+tw+.04,y+1.02,.05,K.fein?mal(STEIN,.9):MARMOR,'h');
     for(let i=0;i<3;i++){const X=x+.2+i*(tw-.3)/3;wo(X,y+1.02,-.18,0,()=>rohr('putz',.08,.05,.22,7,lin(wahl(['#a5673f','#96573a','#b07a4c'])),0,.05));}
     for(let i=0;i<3;i++)kasten('holz',x+b-.16*(i+1),y,.0,x+b-.16*i-.01,y+h,.05+i*.012,mal(o.farbe,zw(.75,1.15)),'h');}}
 /* Wandstreifen mit Sockel und Öffnungen; oeff = [x,y,b,h,art], nach x geordnet, ohne Überschneidung in x */
