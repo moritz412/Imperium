@@ -291,12 +291,12 @@ ${WET==='schnee'&&GKL!=='schnee'?'vGC=mix(vGC,vec3(.60,.65,.73),vGK>.5?.25:.62);
     sh.fragmentShader=sh.fragmentShader.split('gl_FrontFacing').join('true')
       .replace('#include <common>','#include <common>\nuniform sampler2D uKorn;uniform sampler2D uAtlas;varying vec2 vGU;varying vec3 vGC;varying float vGK;varying float vGH;')
       .replace('#include <map_fragment>',`vec4 gt=texture2D(uAtlas,vGU),kt=texture2D(uKorn,vGU);
-diffuseColor=vGK>1.5?vec4(vGC*(kt.r*1.95)*mix(vec3(.92,.90,.86),vec3(1.36,1.08,.64),kt.g),kt.a):vec4(vGK>.5?pow(gt.rgb,vec3(2.2))*vGC:vGC*mix(vec3(1.0),clamp(gt.rgb/vec3(.5,.51,.45),.40,1.6),min(1.0,.35+vGH*1.5))*mix(.66,1.06,smoothstep(0.0,.55,vGH)),gt.a);`);
+diffuseColor=vGK>1.5?vec4(vGC*(kt.r*1.95)*mix(vec3(.92,.90,.86),vec3(1.36,1.08,.64),kt.g),kt.a):vec4(vGK>.5?pow(gt.rgb,vec3(2.2))*vGC:vGC*mix(vec3(1.0),clamp(gt.rgb/vec3(.5,.51,.45),.40,1.6),min(1.0,.35+vGH*1.5))*mix(.72,1.16,smoothstep(0.0,.55,vGH)),gt.a);`);
   };
-  mat.customProgramCacheKey=()=>'gras12'+WET+KORN_DA;GMATS.push(mat);
+  mat.customProgramCacheKey=()=>'gras13'+WET+KORN_DA;GMATS.push(mat);
   const m=new THREE.Mesh(ig,mat);m.frustumCulled=false;scene.add(m);GRAS.push({m,uni,max:n});return m;
 }
-grasSchicht(Math.round(13000*KV.gras),24,.35,.4);  // nah, dicht (Wadenhöhe 0,25–0,4 m)
+grasSchicht(Math.round(16000*KV.gras),24,.36,.43);  // nah, dicht (Wadenhöhe 0,25–0,4 m)
 grasSchicht(Math.round(9000*KV.gras),85,GKL==='wald'||GKL==='gemaessigt'||GKL==='steppe'?.50:.38,.85);  // fern, breitere Büschel
 
 
