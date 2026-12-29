@@ -1,8 +1,8 @@
 // node -r ./cloud.js korn_bild.js <marke> [klima] – Kornfelder aus Spielhöhe, nah, hoch und zertrampelt; Zeichenaufrufe und Dreiecke dazu
-const {chromium}=require('playwright');const PORT=process.env.PORT||8772,M=process.argv[2]||'jetzt',KL=process.argv[3]||'gemaessigt';
+const {chromium}=require('playwright');const PORT=process.env.PORT||8772,M=process.argv[2]||'jetzt',KL=process.argv[3]||'gemaessigt',ZU=process.argv[4]||'&saat=4';
 (async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1194,height:834}});p.setDefaultTimeout(900000);p.on('pageerror',e=>console.log('FEHLER',e.message));p.on('console',m=>{if(m.type()==='error')console.log('KONSOLE',m.text().slice(0,400));});await p.route(/fonts\.g/,r=>r.abort());
-await p.goto(`http://localhost:${PORT}/dev/proto/schlacht_spiel.html?g=mittel&gel=plain&klima=${KL}&acker=0.9&wald=0.1&saat=4`);await p.waitForFunction(()=>window.SCHLACHT&&SCHLACHT.phase==='aufstellung',null,{timeout:600000});
-const F=await p.evaluate(()=>SCHLACHT._korn(0,0));console.log('FELD',JSON.stringify(F));
+await p.goto(`http://localhost:${PORT}/dev/proto/schlacht_spiel.html?g=mittel&gel=plain&klima=${KL}&acker=0.9&wald=0.1${ZU}`);await p.waitForFunction(()=>window.SCHLACHT&&SCHLACHT.phase==='aufstellung',null,{timeout:600000});
+const F=await p.evaluate(()=>SCHLACHT._kornNah(0,0));console.log('FELD',JSON.stringify(F));
 const bild=async(n,a,e,d,x,z)=>{await p.evaluate(([a,e,d,x,z])=>{SCHLACHT.kamera(a,e,d,x,z);},[a,e,d,x,z]);await p.waitForTimeout(5000);await p.screenshot({path:`/tmp/bild_korn_${M}_${n}.png`,timeout:200000});console.log('ZAHL',n,JSON.stringify(await p.evaluate(()=>SCHLACHT._info())));};
 const[x,z]=F;
 await bild('1spiel',0,.62,55,x,z);await bild('2nah',.5,.22,16,x,z);await bild('3mittel',.3,.75,120,x,z);await bild('4hoch',0,1.15,260,x,z);
