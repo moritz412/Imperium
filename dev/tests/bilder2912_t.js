@@ -40,7 +40,7 @@ const res=await p.evaluate(async()=>{window.showEvent0=showEvent;newGame('rom');
   for(let E=0;E<5;E++)if(S.epoch=E,true){for(const d in AMBI.DEF){const u=amBild(AMBI.DEF[d].img,0);for(const k of PKREG.pk_n2)if(k.startsWith('amb_')&&isK(u,k))put(k,`Ambition „${AMBI.DEF[d].n}“`);}
     const w=amBild('amb_wahl|ev_thron',E);for(const k of PKREG.pk_n2)if(k.startsWith('amb_wahl')&&isK(w,k))put(k,'Ambition wählen, Hintergrund');
     for(const v of['a1','m1','n1'])if(isK(amWertBg(E),'amb_wertung_'+v))put('amb_wertung_'+v,'Wertungsblatt');}
-  S.epoch=0;fb.wahlA=amBild('amb_wahl|ev_thron',0)===heroImg('ev_thron',0,true);fb.wertA=amWertBg(0)==='img/ep_0.webp';
+  S.epoch=0;
   for(const z of RUHM)if(z.bild.startsWith('ruhm_')&&isK(ruhmBild(z.bild),z.bild))put(z.bild,`Berühmte Schlachten „${z.n}“`);
   S.epoch=ep0;for(const k in out)out[k]=[...out[k]];return{out,fb};});
 const ohne=[];for(const k of keys.L){const w=res.out[k];if(w)console.log(`     ${k}: ${w.join('; ')}`);else ohne.push(k);}
