@@ -211,7 +211,7 @@ window.SZENEN=(()=>{
   const KAML=2.05;
   /* Zwei Einstellungen in einer: erst laeuft die Kamera in der Gasse hinter dem ersten Glied mit, kurz vor dem Stoss Schnitt auf die Beruehrungslinie, nah und tief */
   const SCHNITTZ=TS-.12;
-  const stossKams=(F,o)=>{const O=Object.assign({v:4.6,h1:1.95,z1:2.7,fov1:42,h2:1.35,d2:3.3,fov2:40,ly2:1.12,quer:0,mit:0},o);
+  const stossKams=(F,o)=>{const O=Object.assign({v:4.6,h1:1.95,z1:2.7,fov1:42,h2:2.15,d2:3.9,fov2:40,ly2:1.28,quer:0,mit:0},o);
     const P=(l,n)=>[F.M[0]+F.L[0]*l+F.N[0]*n,F.M[1]+F.L[1]*l+F.N[1]*n];
     return[t=>{
       if(t<SCHNITTZ){const n=-.33-O.v*(TS-t)-O.z1,a=P(KAML,n),b=P(KAML+.5,n+9);return{p:[a[0],O.h1+.035*Math.sin(t*11),a[1]],l:[b[0],1.25,b[1]],fov:O.fov1,f:O.z1+4,auf:.010,schatten:[b[0],b[1],24]};}
@@ -239,7 +239,7 @@ window.SZENEN=(()=>{
             A.PROPS.salve(P,TH-.42-VOR);
             for(const a of H_.A)if(a.r<=1&&a.st==='lauf'&&A.zufall()<.14)H_.stirb(a,-a.blick,H_.rnd(.3,.7));}
           this.rz=this.rz||TH;if(T>=this.rz&&T<TH+2.2){this.rz+=.16;const l=H_.rnd(-2,14),[x,z]=H_.welt(l,H_.rnd(-.8,.8)+this.schub*Math.max(0,T-TH-.35));A.tlWolke(x,A.H(x,z)+H_.rnd(.2,1.8),z,H_.rnd(-.6,.6),H_.rnd(.4,1.2),H_.rnd(-.6,.6),H_.rnd(3,5),H_.rnd(1,2.2),H_.rnd(.2,.34),H_.rnd(0,1)<.5?0:1);}}});}},STOSSLICHT(NAPO,28,22,{bel:1.10,glanz:.6,schacht:1.0,sat:.58,kon:.48,hebe:.002}));
-    Z.stoss_napoleon.kams=stossKams(F,{h1:2.05,h2:1.45});}
+    Z.stoss_napoleon.kams=stossKams(F,{h1:2.25,h2:2.3});}
   /* Reiter gegen stehende Speere */
   {const F=feld([0,-52],.55,.84);
     Z.stoss_ritter=Object.assign({ep:2,wetter:'regen',heer:[...figuren(1,'kreuz','cav',7,{minFig:30}),...figuren(1,'kreuz','sword',9),...figuren(0,'ngl','spear',14)],
@@ -250,10 +250,10 @@ window.SZENEN=(()=>{
           B.neu(rt[j++],{typ:'ross',blick:1,r,l:l+B.rnd(-.2,.2),n:halt-v*(TH+B.rnd(-.07,.07))-r*.3,v,halt,art:B.Z(),pgal:B.Z()<.5?A.P_GAL:A.P_ANST,schmutz:B.rnd(.1,.5)});}
         heerHinten(B,-1,sp,k,{linie:null,lauf:A.C.gehen,haufen:[[2,9],[17,9],[33,10],[49,10],[9,19],[26,19],[43,20]]});
         heerHinten(B,1,B.vorrat(1,false),0,{linie:null,lauf:A.C.gehen,haufen:[[3,24],[19,25],[36,24],[52,26],[11,35],[29,35]]});}})},
-      STOSSLICHT(REGEN,70,18,{bel:1.16,cSonne:[.85,.92,1.05],schein:.6}));
+      STOSSLICHT(REGEN,70,18,{bel:1.5,cSonne:[.85,.92,1.05],schein:.6}));
     {const P=(l,n)=>[F.M[0]+F.L[0]*l+F.N[0]*n,F.M[1]+F.L[1]*l+F.N[1]*n];
       Z.stoss_ritter.kams=[t=>{if(t<TS-.35){const a=P(-1.2,4.6),b=P(3.2,-14);return{p:[a[0],1.95,a[1]],l:[b[0],1.5,b[1]],fov:34,f:5+Math.max(0,(TS-t)*7),auf:.012,schatten:[P(3,0)[0],P(3,0)[1],24]};}
-        const k=Math.min(1,(t-TS+.35)/2.4),u=t-TS,ruck=u>0?.06*Math.exp(-u*6)*Math.sin(u*34):0,a=P(-3.4+k*.3,6.4+1.1*k),b=P(2.7,-.4+2.2*k);return{p:[a[0],1.75+ruck,a[1]],l:[b[0],1.3+ruck*.6,b[1]],fov:40,f:7,auf:.012,schatten:[P(4,1)[0],P(4,1)[1],24]};}];}}
+        const k=Math.min(1,(t-TS+.35)/2.4),u=t-TS,ruck=u>0?.06*Math.exp(-u*6)*Math.sin(u*34):0,a=P(-4.3+k*.4,3.1+1.6*k),b=P(2.4,-.5+2.2*k);return{p:[a[0],1.9+ruck,a[1]],l:[b[0],1.25+ruck*.6,b[1]],fov:41,f:7,auf:.012,schatten:[P(4,1)[0],P(4,1)[1],24]};}];}}
   /* ---------- Flanke: Reiter schlagen in die Seite einer kaempfenden Linie, von schraeg oben hinter den Reitern ---------- */
   {const F={M:[0,-52],L:[1,0],N:[0,1]},R={M:[9,-53.5],L:[0,1],N:[-1,0]};
     Z.flanke=Object.assign({ep:0,heer:[...figuren(1,'rom','sword',4),...figuren(0,'pun','spear',4),...figuren(1,'rom','cav',3,{minFig:30})],
@@ -296,7 +296,7 @@ window.SZENEN=(()=>{
       stoss:A=>{const C=A.C;return Object.assign(sturm(F,()=>[C.stoss_speer,C.stoss_speer,C.tiefstich][A.zufall()*3|0],{lauf:()=>[C.sturm,C.laufen,C.laufen_b],v:3.6,gehen:C.gehen,schildW:0,spitzen:3.2,pike:1.35,wirft:.34,toetet:.34}),{
         
         jede(T,H_){if(!this.w1&&T>=TH){this.w1=true;for(let l=0;l<16;l+=.75){const[x,z]=H_.welt(l,H_.rnd(-.7,.7));A.tlWolke(x,A.H(x,z)+H_.rnd(.2,1.4),z,H_.rnd(-.9,.9),H_.rnd(1.2,2.6),H_.rnd(-.9,.9),H_.rnd(2.6,4.2),H_.rnd(1.6,3),H_.rnd(.28,.46),0);}}}});}},STOSSLICHT(PULVER,305,16,{bel:1.1,glanz:.5}));
-    Z.stoss_neuzeit.kams=stossKams(F,{v:3.6,h1:2.1,h2:1.5,d2:3.8});}
+    Z.stoss_neuzeit.kams=stossKams(F,{v:3.6,h1:2.3,h2:2.35,d2:4.3});}
   /* Salve auf Salve: erst feuern wir, drueben fallen Maenner; dann antwortet der Gegner, und vorn im Bild fallen eigene */
   {const F={M:[0,-74],L:[1,0],N:[0,1]};
     Z.salve2=Object.assign({ep:4,sonne:[250,9],heer:[...figuren(1,'franz','missile',15),...figuren(0,'oest','missile',15)],
@@ -313,6 +313,13 @@ window.SZENEN=(()=>{
     Z.salve2.kams=[t=>{
       if(t<.66){const k=t/.66;return{p:[-7.2+k*.5,1.62,-81.6],l:[2.5,1.38,-84.6],fov:36,f:5.5,auf:.012,schatten:[0,-82,20]};}   // an der eigenen Reihe entlang: Muendungsfeuer
       const k=Math.min(1,(t-.66)/2);return{p:[-4.6+k*.5,1.35,-70.6+k*.4],l:[2.6,1.02,-61.8],fov:38,f:8,auf:.011,schatten:[1,-63,20]};}];}   // drueben: Getroffene fallen, dann feuert die Linie zurueck
+  /* Feldzeichen ueber den nachrueckenden Haufen, sie ziehen mit */
+  const feldzeichen=(n,F,fa,fb,orte)=>{const S=Z[n],alt=S.stoss,vorher=S.dann;let fl=[];
+    S.dann=A=>{if(vorher)vorher(A);fl=[];for(const s of[1,-1])for(const[l,N]of orte){const x=F.M[0]+F.L[0]*l-F.N[0]*s*N,z=F.M[1]+F.L[1]*l-F.N[1]*s*N,g=A.PROPS.fahne(x,A.H(x,z),z,s>0?fa:fb,.92,t=>.05*Math.sin(t*2.1+l));g.children[0].material.fog=true;fl.push({g,l,N,s});}};
+    S.stoss=A=>{const o=alt(A),j=o.jede;let t0=null;o.jede=function(T,H_){if(j)j.call(o,T,H_);if(t0==null)t0=T;for(const q of fl){const n=q.N-1.35*(T-t0),x=F.M[0]+F.L[0]*q.l-F.N[0]*q.s*n,z=F.M[1]+F.L[1]*q.l-F.N[1]*q.s*n;q.g.position.set(x,A.H(x,z),z);}};return o;};};
+  {const O=[[5,16],[19,18],[35,17],[52,19],[12,28],[28,30],[46,29]],F1=feld([0,-52],.46,.89),F2=feld([0,-52],.55,.84);
+    feldzeichen('stoss_antike',F1,0x23415f,0x8e1c14,O);feldzeichen('stoss_napoleon',F1,0xb8a878,0x24346a,O);feldzeichen('stoss_ritter',F2,0x9a1f1a,0x2a3f74,O.map(q=>[q[0],q[1]+6]));
+    feldzeichen('stoss_neuzeit',F1,0x8a2a1c,0x2c4a78,O);feldzeichen('salve2',{M:[0,-74],L:[1,0],N:[0,1]},0xb8a878,0x24346a,[[-6,17],[10,18],[26,17],[42,19]]);}
   /* Das Feld voller Gefallener vor der brennenden Stadt; die Kamera hebt sich */
   {Z.finale=Object.assign({ep:4,schaden:.75,sonne:[14,7],heer:[...figuren(0,'oest','missile',4),...figuren(1,'franz','missile',4)],vor:4.5,staub:0,
       stoss:A=>({M:[0,-60],L:[1,0],N:[0,1],staub:0,baue(B){
