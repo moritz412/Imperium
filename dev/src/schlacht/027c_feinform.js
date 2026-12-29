@@ -53,12 +53,20 @@ function alles(ST){const K=HAUS.kit;if(!K.fein||!HSTADT||!HSTADT.haus)return;con
   const TUCH=['#8d3b28','#c9b58a','#e4dcc8','#4f6a7a','#7a6a3a','#d8c9a4','#9a5a3a'].map(lin),GRUEN=['#4c6328','#5d7430','#3f5522','#6d7c36'].map(lin),TON=['#a5673f','#96573a','#b07a4c'].map(lin),HZ=lin('#4a3522');
   const blatt=(x,y,zz,r)=>{const c=mal(wahl(GRUEN),zw(.75,1.3)),a=zw(0,6.28),b=zw(-.9,.9),u=[Math.cos(a)*r,0,Math.sin(a)*r],v=[-Math.sin(a)*Math.sin(b)*r*.7,Math.cos(b)*r*.7,Math.cos(a)*Math.sin(b)*r*.7];
     q4('stoff',[x-u[0],y,zz-u[2]],[x-v[0],y-v[1],zz-v[2]],[x+u[0],y,zz+u[2]],[x+v[0],y+v[1],zz+v[2]],uv,c);};
+  /* Kletterranke: zwei geschlängelte Triebe, daran Büschel hängender, spitz zulaufender Blätter; nach oben lichter */
+  const ranke=(X,d,hoch)=>{const holz=lin('#4a3a26');
+    for(let t=0;t<2;t++){let x=X+(t?.08:-.04),y=0;const ende=hoch*(t?zw(.55,.8):1);while(y<ende){const x2=X+(x-X)*.6+zw(-.2,.2),y2=y+zw(.28,.45),zz=d+.012+t*.012;
+      q4('holz',[x-.014,y,zz],[x+.014,y,zz],[x2+.011,y2,zz],[x2-.011,y2,zz],uv,mal(holz,zw(.8,1.2)));
+      const n=y2<.5?2:Math.round(9-4*y2/hoch),br=.1+.16*Math.sin(Math.min(1,y2/hoch)*2.6);
+      for(let j=0;j<n;j++){const bx=x2+zw(-br,br),by=y2+zw(-.22,.18),bz=d+zw(.03,.13),r=zw(.055,.105),w=zw(-.8,.8),sn=Math.sin(w),cs=Math.cos(w),P=(u,v,o)=>[bx+u*cs-v*sn,by+u*sn+v*cs,bz+o],c=mal(wahl(GRUEN),zw(.62,1.25)*(.8+1.4*(bz-d)));
+        q4('stoff',P(0,r*.55,-.012),P(-r*.68,r*.08,.01),P(zw(-.02,.02),-r,.028),P(r*.68,r*.12,.008),uv,c);}
+      x=x2;y=y2;}}};
   const H=[];for(let i=0;i<HSTADT.n;i++){const h=HSTADT.haus(i);if(h.h.viertelbau||h.h.kirche||Math.hypot(h.h.x-R.cx,h.h.z-R.cz)>54)continue;const g=h.g,b=g.boundingBox||(g.computeBoundingBox(),g.boundingBox),e=h.m.elements,
       sx=Math.hypot(e[0],e[1],e[2]),sz=Math.hypot(e[8],e[9],e[10]);H.push({x:h.h.x,y:h.h.y,z:h.h.z,ry:h.h.ry,w:h.h.b?h.h.b/2:Math.min(b.max.x,-b.min.x)*sx-.2,d:h.h.t?h.h.t/2:Math.min(b.max.z,-b.min.z)*sz-.2});}
   /* an der Front: Kübel, Ranken, Sonnentuch, Laterne */
   for(const h of H)wo(h.x,h.y,h.z,h.ry,()=>{const w=h.w,d=h.d+.12;
     if(z()<.55)for(let k=0,n=1+(z()*3|0),x=zw(-w+.4,w-1.4);k<n;k++){const r=zw(.14,.24),X=x+k*.55;wo(X,0,d+.2,0,()=>{rohr('putz',r*.7,r,r*1.7,9,wahl(TON),1,r*.15);for(let j=0;j<12;j++)blatt(zw(-r,r)*1.2,r*1.7+zw(0,.45),zw(-r,r),zw(.09,.16));});}
-    if(z()<.22){const X=(z()<.5?-1:1)*(w-.25),H_=zw(2.4,4.6);kasten('holz',X-.02,0,d-.03,X+.02,H_*.8,d+.01,HZ,'hu');for(let j=0;j<80;j++){const t=z(),b=.18+.75*t*t;blatt(X+zw(-b,b)*.8,.2+H_*t+zw(-.2,.2),d+zw(0,.1),zw(.11,.19));}}
+    if(z()<.22)ranke((z()<.5?-1:1)*(w-.25),d,zw(2.4,4.6));
     if(z()<.3){const x0=zw(-w+.3,0),x1=x0+zw(1.3,Math.min(2.6,w)),c=wahl(TUCH),y=zw(2.55,2.85);for(let i=0;i<6;i++){const a=x0+(x1-x0)*i/6,b=x0+(x1-x0)*(i+1)/6,f=i&1?mal(c,.82):c;
           q4('stoff',[a,y-.45,d+.95],[b,y-.45,d+.95],[b,y,d-.05],[a,y,d-.05],uv,f);q4('stoff',[a,y-.66,d+.97],[(a+b)/2,y-.73,d+.98],[b,y-.66,d+.97],[b,y-.45,d+.95],uv,mal(f,.9));}
         for(const X of[x0+.03,x1-.03])kasten('holz',X-.02,y-.47,d-.05,X+.02,y-.43,d+.95,HZ);}
