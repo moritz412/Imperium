@@ -10,15 +10,21 @@ function blickSetzen(){   // je Bild: die sechs Ebenen der Kamera, Richtung zur 
   const P=BFELD.P;for(let k=0;k<6;k++){const e=_blF.planes[k];P[k*4]=e.normal.x;P[k*4+1]=e.normal.y;P[k*4+2]=e.normal.z;P[k*4+3]=e.constant;}
   _blS.subVectors(sun.position,sun.target.position).normalize();BFELD.sx=_blS.x;BFELD.sy=Math.max(.08,_blS.y);BFELD.sz=_blS.z;
   BFELD.ext=sun.castShadow?sun.shadow.camera.right:0;
+  if(BFELD.tal===undefined){let m=1e9;for(const h of HG)if(h<m)m=h;BFELD.tal=m-2.5;}   // tiefster Punkt des Geländes
 }
 function imBild(x,y,z,r){const P=BFELD.P;for(let k=0;k<24;k+=4)if(P[k]*x+P[k+1]*y+P[k+2]*z+P[k+3]<-r)return false;return true;}
-/* Schatten ins Bild? Schlauch vom Fußpunkt sonnenabwärts: jeder Punkt der Figur (höchstens r vom Fuß) wirft seinen Schatten höchstens (r+tief)/Sonnenhöhe weit.
-   tief: so viel tiefer als der Fuß kann der Boden unter dem Schatten liegen (Gefälle, Wehrgang). Draußen nur, wenn beide Enden hinter derselben Bildebene liegen. */
-function wirftInsBild(x,y,z,r,tief){
-  if(BFELD.ext){const t=sun.target.position,dx=x-t.x,dy=y-t.y,dz=z-t.z,e=BFELD.ext+r;if(Math.abs(dx*LR.x+dy*LR.y+dz*LR.z)>e||Math.abs(dx*LU.x+dy*LU.y+dz*LU.z)>e)return false;}   // außerhalb der Schattenkarte: wirft ohnehin nichts
-  const P=BFELD.P,L=(r+tief)/BFELD.sy,bx=x-BFELD.sx*L,by=y-BFELD.sy*L,bz=z-BFELD.sz*L;
+/* Schatten ins Bild? Schlauch vom Fußpunkt sonnenabwärts. Das Gelände wirft in der Echtzeit-Karte selbst keinen Schatten: ein Mann am Burgberg schattet durch den Boden hindurch
+   bis in den 25 m tieferen Graben. Der Schlauch reicht darum bis zur fernsten Stelle, an der der Strahl noch über (oder knapp an) dem Gelände liegt.
+   r: Reichweite der Figur um den Fuß · hoeher: so viel höher als der Fuß kann sie gezeichnet sein (Leiter, Sturz). Draußen nur, wenn beide Enden hinter derselben Bildebene liegen. */
+function schlauch(x,y,z,r,L){const P=BFELD.P,bx=x-BFELD.sx*L,by=y-BFELD.sy*L,bz=z-BFELD.sz*L;
   for(let k=0;k<24;k+=4)if(P[k]*x+P[k+1]*y+P[k+2]*z+P[k+3]<-r&&P[k]*bx+P[k+1]*by+P[k+2]*bz+P[k+3]<-r)return false;
-  return true;
+  return true;}
+function wirftInsBild(x,y,z,r,hoeher){
+  if(BFELD.ext){const t=sun.target.position,dx=x-t.x,dy=y-t.y,dz=z-t.z,e=BFELD.ext+r;if(Math.abs(dx*LR.x+dy*LR.y+dz*LR.z)>e||Math.abs(dx*LU.x+dy*LU.y+dz*LU.z)>e)return false;}   // außerhalb der Schattenkarte: wirft ohnehin nichts
+  const oben=r+hoeher,ende=(oben+Math.max(0,y-BFELD.tal))/BFELD.sy;
+  if(!schlauch(x,y,z,r,ende))return false;   // auch im tiefsten Fall nicht im Bild
+  let L=ende;while(L>8&&y+oben-BFELD.sy*L<H(x-BFELD.sx*L,z-BFELD.sz*L)-2.5)L-=8;   // 2,5 m: Gräben liegen unter der Geländehöhe
+  return schlauch(x,y,z,r,Math.min(ende,Math.max(8,L)+8));
 }
 /* Reichweite einer Figurenart um ihren Fußpunkt: aus der Ruhehaltung (lange Lanzen, Piken) plus Spiel für die Bewegung */
 function blickWeite(K){
