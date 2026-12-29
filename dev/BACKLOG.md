@@ -95,6 +95,7 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
 - Besondere Orte: Flut, abziehendes Lager, Vorhof als Falle: Ideen aus der Recherche zu Südostasien, der Steppe und China.
 
 ## Zuletzt erledigt
+- **v490 (erledigt):** Neue Gesichter (3D-Koepfe aus Moritz' Bildvorlagen) fuer alle Truppen und Einwohner, Mimik (ruhig, angespannt, Schrei, tot, redend), Stand/Gang/Angriffe nach Bewegungsaufnahmen, Pferde mit Regungen, Haar in Straehnen, Haarknoten und Jingasa sitzen, Soldaten und Streuteile ausserhalb des Bildes werden nicht mehr gezeichnet.
 - **v489 (erledigt):** Neues Licht und neue Farben
 - **v488 (erledigt):** Kinomomente in der Schlacht
 - **v487 (erledigt):** Einwohner tragen Lasten richtig, natürlichere Haltung, Bärte entschärft
