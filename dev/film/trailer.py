@@ -21,6 +21,10 @@ LISTE=[('siegel',None,0,1.8,0,0),
  ('finale',0,0,5.0,34,.3),
  ('logo',None,0,2.8,0,0)]
 
+# Nur fuer die Montage (gedreht wird immer nach LISTE): (Einstieg s, Laenge s, Ausschnitt-Vergroesserung, Mitte x, Mitte y)
+SCHNITT={"salve":(.125,2.25,1.12,.42,.5),"finale":(0,4.2,1,.5,.5)}
+def schnitt(name,dauer): return SCHNITT.get(name,(0,dauer,1,.5,.5))
+
 def pruef(*a): return subprocess.run(a,capture_output=True,text=True)
 def dreh(ordner,breite=1280,proben=4,bps=24,nur=None):
     os.makedirs(ordner,exist_ok=True)
@@ -29,10 +33,12 @@ def dreh(ordner,breite=1280,proben=4,bps=24,nur=None):
     for name,kam,t0,dauer,kost,_ in LISTE:
         if kam is None or (nur and name not in nur): continue
         ab=round(t0*bps);n=round(dauer*bps);st=max(1,math.ceil(n*kost*faktor/1700));g=math.ceil(n/st)
-        for a in range(ab,ab+n,g): jobs.append((name,kam,a,min(ab+n,a+g),min(ab+n,a+g)-a,kost*faktor*min(g,n)))
+        for a in range(ab,ab+n,g):
+            if all(os.path.exists(os.path.join(ordner,name,f'bild_f_{name}_{i:04d}.jpg')) for i in range(a,min(ab+n,a+g))): continue  # schon gedreht
+            jobs.append((name,kam,a,min(ab+n,a+g),min(ab+n,a+g)-a,kost*faktor*min(g,n-(a-ab))))
     jobs.sort(key=lambda j:-j[5])
     print(len(jobs),'Auftraege,',round(sum(j[5] for j in jobs)/3600,1),'Rechnerstunden (Schaetzung)',flush=True)
-    lauf=0
+    lauf=0;fehlt=[]
     while jobs:
         block,jobs=jobs[:8],jobs[8:];lauf+=1;pn=f'trl{lauf}_{os.path.basename(ordner)}'
         arg=[f'j{i}|node -r ./cloud.js film_t.js film {n}:{k} {a} {b} {breite} {proben} {bps}' for i,(n,k,a,b,_,_) in enumerate(block)]
@@ -51,6 +57,8 @@ def dreh(ordner,breite=1280,proben=4,bps=24,nur=None):
     for name,kam,t0,dauer,_,_ in LISTE:
         if kam is None or (nur and name not in nur): continue
         ist=len(glob.glob(os.path.join(ordner,name,'*.jpg')));print(name,ist,'von',round(dauer*bps))
+        if ist<round(dauer*bps): fehlt.append(name)
+    return fehlt
 
 # ---------- Siegel und Abschluss ----------
 def schrift():
@@ -106,20 +114,23 @@ def montage(ordner,ziel,breite=1280,bps=24):
         '-c:v','libx264','-preset','slow','-crf','21','-pix_fmt','yuv420p',roh],stdin=subprocess.PIPE)
     zeiten={};t=0
     for name,kam,t0,dauer,_,S in LISTE:
-        n=round(dauer*bps);zeiten[name]=(t,t+n/bps);t+=n/bps
+        ein,dauer,zoom,cx,cy=schnitt(name,dauer);n=round(dauer*bps);ab=round(ein*bps);zeiten[name]=(t,t+n/bps);t+=n/bps
         if kam is None:
             for b in karte(name,n,W,H,bps): enc.stdin.write(b.tobytes())
             continue
         q=os.path.join(ordner,name)
         L=sorted(glob.glob(os.path.join(q,'*.jpg')))
-        if len(L)<n: print('WARNUNG',name,len(L),'von',n,'Bildern')
+        if len(L)<ab+n: print('WARNUNG',name,len(L),'von',ab+n,'Bildern')
         if not L: L=[None]
         if S and L[0]:
             aus=os.path.join(tmp,name)
             subprocess.run([sys.executable,os.path.join(HIER,'unschaerfe.py'),q,f'bild_f_{name}_%04d.jpg',aus,str(S),str(W)],check=True)
             L=sorted(glob.glob(os.path.join(aus,'*.jpg')))
         for i in range(n):
-            f=cv2.imread(L[min(i,len(L)-1)]) if L[0] else np.zeros((H,W,3),np.uint8)
+            f=cv2.imread(L[min(ab+i,len(L)-1)]) if L[0] else np.zeros((H,W,3),np.uint8)
+            if zoom>1:   # ruhiger Ausschnitt ohne Rundung auf ganze Bildpunkte
+                hh,ww=f.shape[:2];ox=min(max(cx*ww-ww/zoom/2,0),ww-ww/zoom);oy=min(max(cy*hh-hh/zoom/2,0),hh-hh/zoom)
+                f=cv2.warpAffine(f,np.float32([[zoom,0,-ox*zoom],[0,zoom,-oy*zoom]]),(ww,hh),flags=cv2.INTER_CUBIC)
             h,w=f.shape[:2]
             if w!=W: f=cv2.resize(f,(W,round(h*W/w)),interpolation=cv2.INTER_LANCZOS4);h=f.shape[0]
             if h<H: f=cv2.copyMakeBorder(f,(H-h)//2,H-h-(H-h)//2,0,0,cv2.BORDER_CONSTANT)
@@ -171,7 +182,13 @@ if __name__=='__main__':
     m=sys.argv[1];o=sys.argv[2].rstrip('/');a=sys.argv[3:]
     if m=='dreh': dreh(o,*(int(x) for x in a[:3]),**({'nur':a[3].split(',')} if len(a)>3 else {}))
     elif m=='montage': montage(o,a[0],*(int(x) for x in a[1:3]))
-    elif m=='alles': ziel=a[0];b,p,f=(int(x) for x in a[1:4]) if len(a)>3 else (1920,8,30);dreh(o,b,p,f);montage(o,ziel,b,f)
+    elif m=='alles':
+        ziel=a[0];b,p,f=(int(x) for x in a[1:4]) if len(a)>3 else (1920,8,30)
+        for versuch in range(2):   # fehlende Bilder (Zeitgrenze, Ausfall) einmal nachdrehen
+            fehlt=dreh(o,b,p,f)
+            if not fehlt: break
+        if fehlt: raise SystemExit('Bilder fehlen: '+', '.join(fehlt)+' - denselben Befehl noch einmal starten')
+        montage(o,ziel,b,f)
     elif m=='karte': # nur Siegel/Abschluss ansehen
         for art in('siegel','logo'):
             L=list(karte(art,48,1280,544,24));cv2.imwrite(f'{o}/{art}.jpg',np.vstack([L[6],L[20],L[40]]))
