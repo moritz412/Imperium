@@ -949,3 +949,8 @@ Tests: kz_t 6/6, smoke, welt_t 7/7, wesen_t 21/21, leiste_t 13/13, tisch_t 12/12
 
 ## v497 (29.12.): Siegel sofort sichtbar
 - iPad-Bild von Moritz: Kreis im Ladebildschirm leer. Vermutete Ursache: Bilddatei wurde nicht nachgeladen, solange der Aufbau der Welt den Rechner blockiert. Jetzt eingebettet (2 × rund 38 KB). Echtes iPad noch nicht bestätigt.
+
+## v498 (29.12.): Schlachtmusik aus dem Trailerthema
+- `dev/film/musik/satz.py` + `schlacht.py`: acht Stücke, gesetzt aus Einzeltönen von VSCO 2 CE (CC0). Ersetzt die alten allgemeinen MusicGen-Stücke; Volksstücke für Rom, Hellenen, Karthago, Kelten bleiben. Moritz hat die Hörproben freigegeben.
+- `schlachtton_t.js` 10/11: im Sturmteil fiel das Tor in der Testzeit nicht (Rammstöße waren hörbar); auf dem alten Stand (v495) brach der Test vor dieser Stelle ab, kein direkter Vergleich. tonwache 6, integ 24/24, smoke 4/4. Echtes iPad nicht getestet.
+- Geräusche: AudioGen-Szenen verworfen (Moritz: Schreie und Pferde ungefragt dabei). Neuer Weg `dev/pc/schnipsel/`: ein Ereignis je Datei, das Spiel mischt. Hörprobe offen.

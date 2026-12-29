@@ -396,6 +396,7 @@ const RUL_TRAITS={
 // v495 (29.12.): Schlachtfeld aus Spielhoehe: Wiese und Acker aus Luftaufnahmen, natuerlichere Sonnenfarbe morgens und abends, Berge im Dunst, Korn sandfarben, Garben neu
 // v496 (29.12.): Loesen im Kampf auf Befehl, Reiter nicht mehr im Vorbeireiten gefangen, Schuetzen weichen frueher, Druecken kuerzer mit echten Verlusten; Siegel als Ladebildschirm und App-Symbol; rund 100 neue Bilder
 // v497 (29.12.): Ladebildschirm: Siegel eingebettet, war am iPad beim Start leer
+// v498 (29.12.): Neue Schlachtmusik, komponiert aus dem Trailerthema: Ruhe, Aufmarsch, drei Kampfstuecke, Entscheidung, Sieg, Niederlage
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},

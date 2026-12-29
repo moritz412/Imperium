@@ -9386,13 +9386,13 @@ const TON=(()=>{
   /* Musik nach der Kultur der Spielerseite (31.10.): Aufmarsch- und Kampfstück des eigenen Volkes, sonst die allgemeinen Stücke */
   const KMUS={latein:'rom',griechisch:'hellen',punisch:'karthago',berber:'karthago',iberisch:'karthago',aegyptisch:'karthago',semitisch:'karthago',keltisch:'kelt',germanisch:'kelt'};
   let KULT='rom';
-  const KAMPF=['kampf_1','kampf_2','kampf_3'];
+  const KAMPF=['kampf_4','kampf_5','kampf_6'];   // 30.12.: komponiert aus dem Trailerthema (dev/film/musik/schlacht.py)
   const GR={   // Zustand -> Gruppen in Ausweichreihenfolge (erste Gruppe mit geladenem Stück gewinnt)
-    ruhe:[['ruhe_1','ruhe_2']],
-    aufmarsch:[['aufmarsch_rom'],['aufmarsch_rom','aufmarsch_karthago','aufmarsch_kelt','aufmarsch_hellen'],KAMPF],
+    ruhe:[['ruhe_3']],
+    aufmarsch:[['aufmarsch_rom','aufmarsch_neu'],['aufmarsch_rom','aufmarsch_karthago','aufmarsch_kelt','aufmarsch_hellen'],KAMPF],
     kampf:[KAMPF],
-    hoehepunkt:[['hoehepunkt_1','hoehepunkt_2'],KAMPF],
-    sieg:[['sieg_1','sieg_2']],niederlage:[['niederlage_1','niederlage_2']]};
+    hoehepunkt:[['hoehepunkt_3'],KAMPF],
+    sieg:[['sieg_3']],niederlage:[['niederlage_3']]};
   const FAC={ruhe:.8,aufmarsch:.8,kampf:1,hoehepunkt:1,sieg:.9,niederlage:.8};
   /* Spielereignis -> Geräuschart · v Lautstärke · t Mindestabstand (s) je Ereignisart · w Hörweite (m) */
   const EV={
@@ -9409,21 +9409,21 @@ const TON=(()=>{
   const M_FEHLT={m_aufmarsch_rom_a:1};   // beim Erzeugen aussortiert: gleich die andere Fassung laden (kein 404)
   const mItem=id=>({alt:['m_'+id+'_a','m_'+id+'_b'].filter(n=>!M_FEHLT[n]),id,art:null,ok:false});
   const OM=OPT.musik||{},KAM=id=>({alt:[id],id,art:null,ok:false,lad:()=>OM.laden(id)});   // Musik der Kampagne nach Volk und Epoche (22.12.)
-  const OML=[...new Set([OM.marsch,OM.kampf].filter(Boolean))];for(const id of OML)LISTE.push(KAM(id));
-  if(!OM.kampf)LISTE.push(mItem('kampf_1'));
+  if(OM.marsch)LISTE.push(KAM(OM.marsch));   // OM.kampf (altes Kampfstück je Epoche) ist durch KAMPF ersetzt
+  LISTE.push(mItem('kampf_4'));
   const SFX_FEHLT={s_speer_1:1};   // beim Erzeugen aussortiert (fast stumm)
   const KLB={wald:GKL==='wald',wueste:GKL==='wueste',kueste:!!(GEL&&GEL.kueste),fluss:!!FLU,regen:WET==='regen',donner:WET==='regen'};   // Klima-Teppiche nur laden, wenn gebraucht
   {const m=GEL&&GEL.mauer,ep0=m?m.ep:0,st=m&&m.stil||'',B=!!(m&&(m.sturm||m.schaden>.1));for(const a of['ramme','mauer_treffer','mauer_sturz','tor_bruch','leiter'])KLB[a]=!!(m&&m.sturm);KLB.feuer=B;
     KLB.gong=!!(m&&m.sturm&&/^ostasien|suedost/.test(st));KLB.glocke=!!(m&&m.sturm&&!st&&m.art==='stein'&&ep0>=1&&ep0<=3);}
   const VORN={ramme:1,leiter:1,tor_bruch:1,mauer_sturz:1,mauer_treffer:1,feuer:1,glocke:1,gong:1};   // im Sturm zuerst, sonst gar nicht geladen
   for(const a of Object.keys(SFX).sort((x,y)=>(VORN[y]||0)-(VORN[x]||0)))for(let n=1;n<=SFX[a];n++)if((!(a in KLB)||KLB[a])&&!SFX_FEHLT['s_'+a+'_'+n])LISTE.push({alt:['s_'+a+'_'+n],id:null,art:a,ok:false});
-  for(const id of ['ruhe_1','aufmarsch_%','kampf_%','sieg_1','niederlage_1','hoehepunkt_1','kampf_2','kampf_3','hoehepunkt_2','sieg_2','ruhe_2','niederlage_2']){const m=mItem(id);if(id.endsWith('%'))m.kz=id;LISTE.push(m);}
+  for(const id of ['ruhe_3','aufmarsch_neu','hoehepunkt_3','sieg_3','niederlage_3','aufmarsch_%','kampf_%','kampf_5','kampf_6']){const m=mItem(id);if(id.endsWith('%'))m.kz=id;LISTE.push(m);}
   function kultSetzen(){   // stärkste Kultur der Spielerseite (nach Figuren); noch nicht geladene Volksstücke umstellen
     const z={};for(const u of U){const k=u.side===0&&u.ein&&KMUS[u.ein.kultur];if(k)z[k]=(z[k]||0)+u.np;}
     KULT='rom';for(const k in z)if(z[k]>(z[KULT]||0))KULT=k;
-    if(OM.marsch){GR.ruhe=[[OM.marsch],['ruhe_1','ruhe_2']];GR.aufmarsch=[[OM.marsch],KAMPF];if(OM.kampf)GR.kampf=[[OM.kampf,'kampf_2','kampf_3']];GR.hoehepunkt[1]=GR.kampf[0];
-      for(const it of LISTE)if(it.id&&/%|^kampf_1$|^ruhe_1$/.test(it.kz||it.id))it.ok=true;return;}   // Stücke für Rom, Karthago, Kelten und Griechen passen hier nicht
-    GR.aufmarsch[0]=['aufmarsch_'+KULT];GR.kampf=[KAMPF.concat('kampf_'+KULT)];GR.hoehepunkt[1]=GR.kampf[0];
+    if(OM.marsch){GR.ruhe=[[OM.marsch,'ruhe_3']];GR.aufmarsch=[[OM.marsch,'aufmarsch_neu'],KAMPF];
+      for(const it of LISTE)if(it.id&&/%/.test(it.kz||it.id))it.ok=true;return;}   // Stücke für Rom, Karthago, Kelten und Griechen passen hier nicht
+    GR.aufmarsch[0]=['aufmarsch_'+KULT,'aufmarsch_neu'];GR.kampf=[KAMPF.concat('kampf_'+KULT)];GR.hoehepunkt[1]=GR.kampf[0];
     for(const it of LISTE)if(it.kz&&!it.ok){it.id=it.kz.replace('%',KULT);it.alt=['m_'+it.id+'_a','m_'+it.id+'_b'].filter(n=>!M_FEHLT[n]);}
   }
   const MB={},SB={};          // geladene Puffer: Musik je Stück · Geräusche je Art (Liste)
