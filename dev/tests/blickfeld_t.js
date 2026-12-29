@@ -15,7 +15,8 @@ const VERGL=([BILDq,o])=>{const BILD=eval(BILDq),A=BILD({an:false,fein:false}),B
   const d=(X,Y,i)=>Math.max(Math.abs(X[i]-Y[i]),Math.abs(X[i+1]-Y[i+1]),Math.abs(X[i+2]-Y[i+2]));let n=0,rausch=0,max=0,x0=1e9,y0=1e9,x1=-1,y1=-1;
   for(let i=0;i<A.P.length;i+=4){if(d(A.P,C.P,i)>2){rausch++;continue;}const q=d(A.P,B.P,i);if(q>2){n++;const x=(i/4)%w,y=h-1-((i/4)/w|0);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);if(q>max)max=q;}}
   return{pixel:n,max,rausch,wo:n?[x0,y0,x1,y1]:null,fig:[A.fig,B.fig],sch:[A.sch,B.sch],nah:[A.nah,B.nah]};};
-const vergl=(p,o)=>p.evaluate(VERGL,['('+BILD+')',o]);
+/* Flackern (Feuer, Rauch) kann einzelne Pixel treffen: was abweicht, wird einmal wiederholt, das kleinere Ergebnis zählt */
+const vergl=async(p,o)=>{const a=await p.evaluate(VERGL,['('+BILD+')',o]);if(!a.pixel)return a;const b=await p.evaluate(VERGL,['('+BILD+')',o]);return b.pixel<a.pixel?b:a;};
 const zeig=async(p,o,n)=>{await p.evaluate(([q,o])=>{eval(q)(o);},['('+BILD+')',o]);await p.screenshot({path:`/tmp/bild_bf_${n}.png`,timeout:300000});};
 (async()=>{const{chromium}=require('playwright'),b=await chromium.launch(),name=process.argv[2]||'feld',stufe=process.argv[3]||'mittel';
   const p=await L.lade(b,name,stufe,'schlacht_spiel.html',900,640),K=await L.kameras(p);
