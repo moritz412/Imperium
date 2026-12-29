@@ -1,9 +1,10 @@
 // node -r ./cloud.js bew_saat_t.js [gefecht] – gleiche Saat, gleicher Ablauf? Vergleicht den Kampf mit zwei Bewegungsständen (tmp_alt/ = vorher) Schritt für Schritt
 // und nennt die erste Abweichung. Ohne tmp_alt/ werden zwei Läufe desselben Stands verglichen.
+// Zusatz `code`: vorher auch mit der alten Seite tmp_alt/schlacht_spiel.html (für Änderungen am Schlachtkern).
 const {chromium}=require('playwright'),fs=require('fs');const PORT=process.env.PORT||8772,G=process.argv[2]||'napoleon',ALT=__dirname+'/tmp_alt/';
 async function lauf(b,alt,bis,detail){const p=await b.newPage({viewport:{width:320,height:200}});p.setDefaultTimeout(600000);p.on('pageerror',e=>console.log('FEHLER',e.message));await p.route(/fonts\.g/,r=>r.abort());
  if(alt)await p.route(/figuren\/b2_\w+\.json/,r=>{const f=ALT+r.request().url().split('/').pop().split('?')[0];return fs.existsSync(f)?r.fulfill({body:fs.readFileSync(f),contentType:'application/json'}):r.continue();});
- await p.route(/schlacht_spiel\.html/,r=>{let s=fs.readFileSync(__dirname+'/../proto/schlacht_spiel.html','utf8');const a='let spielzeit=0;';if(!s.includes(a))console.log('FEHLER Anker');
+ await p.route(/schlacht_spiel\.html/,r=>{let s=fs.readFileSync(alt&&process.argv[3]==='code'?ALT+'schlacht_spiel.html':__dirname+'/../proto/schlacht_spiel.html','utf8');const a='let spielzeit=0;';if(!s.includes(a))console.log('FEHLER Anker');
   s=s.replace(a,a+'window.__Z=()=>({NA,f:{x:sX,z:sZ,r:sR,hp:sHP,gest:sGest,dreh:sDreh,cur:sCur,st:sSt,act:sAct,wz:sWz,an:sAn}});');r.fulfill({body:s,contentType:'text/html'});});
  await p.goto(`http://localhost:${PORT}/dev/proto/schlacht_spiel.html?g=niedrig&gel=plain&klima=gemaessigt&saat=0`);await p.waitForFunction(()=>window.SCHLACHT&&SCHLACHT.phase==='aufstellung');
  await p.evaluate(()=>{window.requestAnimationFrame=()=>0;let z=12345;window.__n=0;Math.random=()=>{window.__n++;z=z+0x6D2B79F5>>>0;let t=Math.imul(z^z>>>15,1|z);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};});

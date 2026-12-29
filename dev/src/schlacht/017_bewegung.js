@@ -269,7 +269,8 @@ function figuren(dt){
       sTT[i]-=dt;if(sTT[i]<=0){sTT[i]=.22;elefTrampel(i,3.4,1.0,3.4,true);}
     }
     else if(sTr[i]>0){am=4;hf=true;face=sR[i];}   // Trompeten: das Tier bleibt stehen
-    else if(sJub[i]){am=8;hf=true;face=u.f+sJR[i];}
+    else if(sJub[i]){am=8;hf=true;face=u.f+sJR[i];
+      if(sJub[i]===1&&sJa[i]&&phase==='ende'){const o=i*12;if((spielzeit-sAn[o+2])*sAn[o+3]*30>sAn[o+1]+20+((i*37)%80)){sAn[o+4]=sAn[o];sAn[o+5]=sAn[o+1];sAn[o+6]=sAn[o+2];sAn[o+7]=sAn[o+3];sAn[o+9]=0;sAn[o+10]=spielzeit;jubelBild(i,KIT[sKit[i]],sJit[i]);}}}   // nach einer Pause noch einmal, anders
     else if(st===S_FLIEH){
       if(sDelay[i]<=0){const sp=K.run*sJit[i]*sFSp[i]*(1-.2*sFat[i]);dvx=Math.sin(sFA[i])*sp;dvz=Math.cos(sFA[i])*sp;am=6;hf=true;face=sFA[i];}
       else am=8;
