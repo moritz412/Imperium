@@ -50,7 +50,7 @@ const SPREIZ=`if(aLoop.y>1.5){float bw=0.0;for(int i=0;i<4;i++){float b=aBone[i]
 if(uLooks>0.5&&aLoop.x>2.0){float hw=0.0;for(int i=0;i<4;i++){if(aBone[i]<0.5)hw+=aWeight[i];}   // 29.12. Einwohner unterwegs: der Rock schwingt verzögert nach (nur Stoff hängt am Becken)
 float rk=smoothstep(0.0,0.5,hw)*smoothstep(1.0,0.45,position.y),ph=6.2832*fract(max(uTime-aAnim.z,0.0)*aAnim.w*30.0/aAnim.y)*2.0;transformed.z+=rk*.045*sin(ph-1.4);transformed.x+=rk*.022*sin(ph*.5-1.0);}
 if(aLoop.w>0.5){float sx=mod(aLoop.w,256.0)/200.0-0.635,sz=floor(aLoop.w/256.0)/200.0-0.635,hh=max(transformed.y-0.45,0.0);transformed.x+=sx*hh;transformed.z+=sz*hh;transformed.y-=length(vec2(sx,sz))*0.15*clamp(transformed.y,0.0,1.0);}`;   // Treffer (aLoop.w): Oberkörper gibt nach, die Unterschenkel bleiben stehen
-let BLOCK=0;const GEW={value:null};   // Zeilen je Haltungsblock (b2_zivil); Webstruktur fuer Stoff in der Naehe (ambientCG Fabric030, CC0)
+let BLOCK=0;const GEW={value:null};   // Zeilen je Haltungsblock (b2_zivil); Webstruktur fuer Stoff in der Naehe (pc/figur2/gewebe.py, Vorlage KI-erzeugt mit Gemini)
 function bewegung(d,b64){if(d.block)BLOCK=d.block;   // b2_*.json -> Animations-Textur (4 Spalten je Knochen, three-Achsen) wie bisher
   const nb=d.bones.length,Q=new Int16Array(b64(d.q)),H=new Float32Array(b64(d.hip)),FR=d.frei?new Float32Array(b64(d.frei)):null,nf=FR?d.bones.filter(b=>b.p===-2).length:0,F=new Float32Array(d.h*nb*16),R=new Float32Array(nb*9),X=new Float32Array(nb*3),J=d.j;
   for(let f=0;f<d.h;f++)for(let i=0;i<nb;i++){
@@ -110,7 +110,7 @@ if(leder>0.0){float a=nz1(vRu*165.0),b=nz1(vRu*vec3(40.0,75.0,40.0)+a*.8),falz=1
 /* 28.12.: Webstruktur in Ruhelage (dreiseitig), Faeden ca. 2 mm; blendet ueber die Mipmaps von selbst aus */
 const WEB_GLSL=`void webe(float k,vec3 tn,inout vec3 bc){vec3 dx=dFdx(vRu),dy=dFdy(vRu);float px=max(length(dx),length(dy));k*=uGewAn*(1.0-smoothstep(.0028,.0075,px));if(k<=0.001)return;
 vec3 nr=abs(cross(dx,dy));vec2 q,qx,qy;if(nr.z>=nr.x&&nr.z>=nr.y){q=vRu.xy;qx=dx.xy;qy=dy.xy;}else if(nr.x>=nr.y){q=vRu.zy;qx=dx.zy;qy=dy.zy;}else{q=vRu.xz;qx=dx.xz;qy=dy.xz;}
-vec3 w=texture2D(tG,q*3.4).rgb;float grob=texture2D(tG,q*.71+.37).b;bc*=1.0+k*((w.b-.5)*.34+(grob-.5)*.16);
+vec3 w=texture2D(tG,q*2.6).rgb;float grob=texture2D(tG,q*.71+.37).b;bc*=1.0+k*((w.b-.5)*.34+(grob-.5)*.16);
 vec2 g=(vec2(.5)-w.rg)*k*.55;gRx+=dot(g,qx);gRy+=dot(g,qy);gRel=max(gRel,.12*k);}`;
 /* Einwohner: Stoffklasse aus dem Materialkanal (Haut .5, Stoff 1, Haar .25) statt geraten; jede Person eigener Hautton, Haar bleibt wie gemalt */
 const ZIV_GLSL=`{float kl=tr.b;tr.b=0.0;float nf=1.0-smoothstep(14.0,30.0,length(vViewPosition)),g2=fract(vGr*5.37+.21);
