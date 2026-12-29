@@ -283,7 +283,7 @@ window.SZENEN=(()=>{
   /* Spanien gegen Schweden: Pikeniere im Sturm */
   {const F=feld([0,-52],.46,.89);
     Z.stoss_neuzeit=Object.assign({ep:3,heer:[...figuren(1,'span','spear',5),...figuren(0,'schwed','spear',5)],
-      stoss:A=>{const C=A.C;return Object.assign(sturm(F,()=>[C.stoss_speer,C.stoss_speer,C.tiefstich][A.zufall()*3|0],{lauf:()=>[C.sturm,C.laufen,C.laufen_b],v:3.6,schildW:.1,spitzen:3.4,wirft:.3}),{
+      stoss:A=>{const C=A.C;return Object.assign(sturm(F,()=>[C.stoss_speer,C.stoss_speer,C.tiefstich][A.zufall()*3|0],{lauf:()=>[C.sturm,C.laufen,C.laufen_b],v:3.6,schildW:0,spitzen:3.2,pike:1.35,wirft:.34,toetet:.34}),{
         
         jede(T,H_){if(!this.w1&&T>=TH){this.w1=true;for(let l=0;l<16;l+=.75){const[x,z]=H_.welt(l,H_.rnd(-.7,.7));A.tlWolke(x,A.H(x,z)+H_.rnd(.2,1.4),z,H_.rnd(-.9,.9),H_.rnd(1.2,2.6),H_.rnd(-.9,.9),H_.rnd(2.6,4.2),H_.rnd(1.6,3),H_.rnd(.28,.46),0);}}}});}},STOSSLICHT(PULVER,305,16,{bel:1.1,glanz:.5}));
     Z.stoss_neuzeit.kams=stossKams(F,{v:3.6,h1:2.1,h2:1.5,d2:3.8});}
