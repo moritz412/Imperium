@@ -4,7 +4,13 @@ const {chromium}=require('playwright');const PORT=process.env.PORT||8772,SZ=proc
 (async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1194,height:834},deviceScaleFactor:1});p.setDefaultTimeout(900000);const err=[];p.on('pageerror',e=>{err.push(e.message);console.log('FEHLER',e.message);});await p.route(/fonts\.g/,r=>r.abort());
 const warte=n=>p.evaluate(n=>new Promise(r=>{let i=0;const f=()=>++i<n?requestAnimationFrame(f):r();requestAnimationFrame(f);}),n);
 const bild=async(n,clip)=>{await warte(2);await p.screenshot(Object.assign({path:`/tmp/bild_${M}_${n}.png`,timeout:300000},clip?{clip}:{}));console.log('Bild',n);};
-if(SZ==='besuch'){
+if(SZ==='tafel'){
+  /* Umriss aus Spielentfernung: Blickrichtungen mit freier Sicht (keine Wand, kein Stand zwischen Kamera und Gruppe) */
+  await p.goto(`http://localhost:${PORT}/dev/proto/schlacht_spiel.html?besuch=rom&stand=gross&g=hoch`);await p.waitForFunction(()=>window.STADTBESUCH&&document.getElementById('lade').style.display==='none',null,{polling:1000});await warte(2);
+  const V=await p.evaluate(()=>{const A=STADTBESUCH,L=A.leute,aus=[];for(const a of L){const n=L.filter(o=>Math.hypot(o.x-a.x,o.z-a.z)<4).length;for(let i=0;i<16;i++){const w=i*Math.PI/8;let ok=true;for(let d=.6;ok&&d<11;d+=.4)for(const q of[-1.2,0,1.2])if(!A.frei(a.x+Math.sin(w)*d+Math.cos(w)*q*Math.min(1,d/3),a.z+Math.cos(w)*d-Math.sin(w)*q*Math.min(1,d/3)))ok=false;if(ok){aus.push({x:a.x,z:a.z,w,n});break;}}}
+    aus.sort((u,v)=>v.n-u.n);const r=[];for(const q of aus)if(!r.some(o=>Math.hypot(o.x-q.x,o.z-q.z)<8))r.push(q);return r.slice(0,3);});
+  console.log('Blicke',JSON.stringify(V));let k=0;for(const q of V){await p.evaluate(v=>STADTBESUCH.setze(v),{x:q.x+Math.sin(q.w)*9,z:q.z+Math.cos(q.w)*9,yaw:q.w+Math.PI,h:0});await warte(3);await bild('tafel'+k++,{x:197,y:180,width:800,height:500});}
+}else if(SZ==='besuch'){
   await p.goto(`http://localhost:${PORT}/dev/proto/schlacht_spiel.html?besuch=rom&stand=gross&g=hoch`);await p.waitForFunction(()=>window.STADTBESUCH&&document.getElementById('lade').style.display==='none',null,{polling:1000});await warte(2);
   const leute=()=>p.evaluate(()=>STADTBESUCH.leute);
   /* Richtung eines Gehenden aus zwei Zeitpunkten; Index bleibt je Person gleich */
