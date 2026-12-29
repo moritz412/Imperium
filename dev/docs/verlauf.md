@@ -862,3 +862,9 @@ Tests: kz_t 6/6, smoke, welt_t 7/7, wesen_t 21/21, leiste_t 13/13, tisch_t 12/12
 - Getreide neu (`012b_kornfeld.js`): geschlossene Ährenfläche mit Höhe am Rand statt Strohkarten, Kosten wie vorher.
 - Pferde stehen kaum noch ineinander (umstellt 67 auf 14 %, Kessel 9 auf 2 %, Reiter gegen Reiter 52 auf 4 % überlappende Pferde). Plänkler weichen nicht mehr durch die eigenen Reihen aus (97 auf 3 % der Männer). Schützen am Holztor bekommen eigene Plätze. Seleukiden-Bild nicht mehr angeschnitten. Amphitheater vor Städten erst ab 70 v. Chr.
 - Tests: Endstand smoke 4/4, stadtbesuch 34/34, besuch 35/35. Davor (danach nur die Regel zur Pixeldichte): sturm, burg, form, front, gefuege, sicht 18/18, ui2, feuerpfeil 15/15, integ 24/24. Vor dem neuen Korn: kampagnen 231/231, orte, zitadelle, umstellt, figurheil. Echtes iPad und Bildrate nicht getestet.
+
+## v486 (29.12.) Rom: gleiche Schönheit, weniger Rechenaufwand, Wetter stimmt
+- Bildkosten im Besuch gegenüber v484 (Software-Grafik der Cloud, nur Vergleichswert): hoch +2 %, mittel −10 %, niedrig −9 %. v485 lag bei etwa +70 %. Umgebungslicht in der Lichtsonde, Putzschichten nur nah, Himmel zuletzt.
+- Regen, Nebel und Schnee ohne Sonnenhimmel im Licht, Pfützen dunkel. Helle Fassaden mit Zeichnung, SPQR im Gebälk.
+- 48 Stadtteilbilder hinter dem Baumenü mit neuer Grafik neu gerechnet.
+- Tests: smoke 4/4, sturm, burg, orte, zitadelle, ui2 20/20, feuerpfeil 15/15, integ 24/24; besuch 35/35 und stadtbesuch 34/34 auf dem Zweig (gleicher Quelltext, vor den neuen Stadtteilbildern). Echtes iPad und Bildrate nicht getestet.
