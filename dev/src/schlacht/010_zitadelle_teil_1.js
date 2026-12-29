@@ -441,14 +441,16 @@ vec4 mD=texture2D(uCloud,w*.0135+vec2(.23,.79));
 c*=1.0+(tH.r-.5)*1.25*(1.0-fk*.45);
 ${GRUEN?`{float feu=clamp(vFeu+(mD.r-.5)*.45+(mA.g-.5)*.3,-1.,1.);   // 29.12.: Farbe folgt dem Gelände – satt in Senken, strohig auf Kuppen, weich dazwischen
 c=mix(c,uC0*vec3(.94,1.0,.70),smoothstep(.0,.8,feu)*.45);
-float h3=texture2D(uCloud,w*.011).r;c*=1.+clamp((h3-texture2D(uCloud,w*.011+normalize(uSo.xz)*.05).r)*2.2,-.17,.22)*(1.-smoothstep(220.,420.,dd));   // Bodenwellen: nur im Licht überzeichnetc=mix(c,uC1*vec3(1.10,1.03,.86),smoothstep(.05,.8,-feu)*.6);
+float h3=texture2D(uCloud,w*.011).r;c*=1.+clamp((h3-texture2D(uCloud,w*.011+normalize(uSo.xz)*.05).r)*2.2,-.17,.22)*(1.-smoothstep(220.,420.,dd));   // Bodenwellen: nur im Licht überzeichnet
+c=mix(c,uC1*vec3(1.10,1.03,.86),smoothstep(.05,.8,-feu)*.6);
 // Büschel, Strich und kleine Wellen: Helligkeit gegen den Nachbarn zur Sonne hin, so bekommt jeder Horst eine Licht- und eine Schattenseite (bleibt aus Spielhöhe sichtbar)
 vec2 so=normalize(uSo.xz),b1=w*.085,b2=mat2(.8,.6,-.6,.8)*w*.031+.37;
 float h1=texture2D(uDet,b1).r,h2=texture2D(uDet,b2).g,e1=h1-texture2D(uDet,b1+so*.055).r,e2=h2-texture2D(uDet,b2+mat2(.8,.6,-.6,.8)*so*.06).g;
 float strich=texture2D(uDet,vec2(dot(w,vec2(.91,.41))*.21,dot(w,vec2(-.41,.91))*.047)).r-.5,nk=1.-smoothstep(170.,330.,dd);
 c*=1.+(clamp(e1*3.0+e2*2.4,-.45,.48)+strich*.38-smoothstep(.54,.72,h1)*.30+(h2-.5)*.30)*nk;
-float horst=smoothstep(.60,.72,texture2D(uDet,w*.047+.21).g*.62+mD.g*.38);c=mix(c,uC2*(.95+e1*1.6),horst*.55*nk);
-float blu=smoothstep(.70,.80,texture2D(uDet,w*.19+.6).r)*smoothstep(.56,.70,mA.r*.5+mB.g*.5)*(1.-smoothstep(110.,190.,dd));c=mix(c,mix(vec3(.62,.56,.34),vec3(.50,.20,.12),step(.55,mD.b)),blu*.5);}`:
+float horst=smoothstep(.60,.72,texture2D(uDet,w*.047+.21).g*.62+mD.g*.38);c=mix(c,uC2*vec3(.95,.90,.98)*(.93+e1*1.4),horst*.38*nk);
+float blu=smoothstep(.70,.80,texture2D(uDet,w*.19+.6).r)*smoothstep(.56,.70,mA.r*.5+mB.g*.5)*(1.-smoothstep(110.,190.,dd));c=mix(c,mix(vec3(.62,.56,.34),vec3(.50,.20,.12),step(.55,mD.b)),blu*.5);
+float gu=clamp((c.g-c.b)*2.2,0.,1.)*step(c.r,c.g*1.04);c=mix(c,vec3(dot(c,vec3(.3,.59,.11)))*vec3(1.02,1.0,.78),gu*.30);}`:
 `c=mix(c,uC1*vec3(1.22,1.14,.86),smoothstep(.54,.72,mD.r*.6+mA.r*.4+(tH.g-.4)*.25)*.6);
 c=mix(c,uC0*vec3(.66,.72,.62),smoothstep(.55,.73,(1.0-mD.r)*.55+mA.g*.2+tG.g*.3)*${GKL==='wueste'&&bildAn('boden')?'.14':'.45'});`}
 float kfur=0.;vec2 kfell=vec2(0.);
