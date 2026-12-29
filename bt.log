@@ -1,0 +1,191 @@
+geladen klein s 9.912
+PASS klein: Hauptbauten aller vier Viertel und Curia  ["Säulenhalle am Markt","Werkplatz","Kaserne","Kleiner Tempel","Curia","Tempel am Forum"]
+PASS klein: nur der Knopf Zurück, keine Schlacht-Knöpfe  ["Zurück"]
+PASS klein: Kamera beim Gehen nie in einem Haus  {"n":8678,"schlecht":[],"zahl":0,"eng":[],"weg":20,"ziele":20}
+PASS klein: am Ziel steht die Kamera nie vor einer Wand (Sicht mindestens 4 m)  []
+PASS klein: Türen, Läden, Inschriften, Putzschäden an den Wänden  {"tuer":50,"laden":11,"schrift":5,"schaden":23}
+PASS klein: keine Schlachtmarken
+PASS klein: Kamera beim Zoomen nie in einem Haus oder Dach  {"n":630,"zahl":0,"schlecht":[]}
+PASS klein: 55 bis 115 Einwohner  60
+PASS klein: 60 s Spielzeit – niemand in Wänden  {"bsp":[],"bsh":[],"proben":3600,"wand":0,"haengt":0,"ineinander":0,"geher":39}
+PASS klein: 60 s – höchstens 2 Fälle von 15 s Stillstand  0
+PASS klein: 60 s – Überlappungen (unter 0,4 m) selten  0
+PASS klein: viele sind unterwegs, niemand gleitet im Stand  {"n":60,"weg":39,"gleit":0,"klone":0,"eng":0,"clips":{"reden":9,"stehen":7,"stehen_b":2,"reden_b":3,"arbeiten":1,"gehen":15,"tragen_korb":3,"tragen_schulter":11,"gehen_b":9}}
+PASS klein: keine gleichen Nachbarn im Stand, kaum Überlappung  {"n":60,"weg":39,"gleit":0,"klone":0,"eng":0,"clips":{"reden":9,"stehen":7,"stehen_b":2,"reden_b":3,"arbeiten":1,"gehen":15,"tragen_korb":3,"tragen_schulter":11,"gehen_b":9}}
+PASS klein: Antippen zeigt Name und Satz  {"P":[-580.4050593421687,328.9588167779003,0.9294770577399475],"z":{"x":8.086477451760313,"z":74.94637752846333,"yaw":-0.5873937834817917,"h":0,"frei":true,"hoehe":1.7199999999999998,"weg":0,"gegangen":2756.831045133014},"an":true,"n":"Curia","s":"Hier berät der Rat. Die Stadt wird von diesen Stufen aus verwaltet."}
+geladen gross s 10.445
+PASS gross: Hauptbauten aller vier Viertel und Curia  ["Basilika","Speicher","Schmiede","Waffenlager","Kaserne","Großer Tempel des Iuppiter","Curia","Amphitheater","Wasserleitung","Tempel am Forum"]
+PASS gross: nur der Knopf Zurück, keine Schlacht-Knöpfe  ["Zurück"]
+PASS gross: Kamera beim Gehen nie in einem Haus  {"n":11150,"schlecht":[],"zahl":0,"eng":[],"weg":24,"ziele":24}
+PASS gross: am Ziel steht die Kamera nie vor einer Wand (Sicht mindestens 4 m)  []
+PASS gross: Türen, Läden, Inschriften, Putzschäden an den Wänden  {"tuer":122,"laden":27,"schrift":8,"schaden":63}
+PASS gross: keine Schlachtmarken
+PASS gross: Kamera beim Zoomen nie in einem Haus oder Dach  {"n":630,"zahl":0,"schlecht":[]}
+PASS gross: 55 bis 115 Einwohner  108
+PASS gross: 60 s Spielzeit – niemand in Wänden  {"bsp":[],"bsh":[],"proben":6480,"wand":0,"haengt":0,"ineinander":0,"geher":71}
+PASS gross: 60 s – höchstens 2 Fälle von 15 s Stillstand  0
+PASS gross: 60 s – Überlappungen (unter 0,4 m) selten  0
+PASS gross: viele sind unterwegs, niemand gleitet im Stand  {"n":108,"weg":71,"gleit":0,"klone":0,"eng":0,"clips":{"reden":18,"stehen":12,"reden_b":6,"stehen_b":2,"arbeiten":4,"tragen_korb":16,"tragen_schulter":13,"gehen_b":11,"gehen":26}}
+PASS gross: keine gleichen Nachbarn im Stand, kaum Überlappung  {"n":108,"weg":71,"gleit":0,"klone":0,"eng":0,"clips":{"reden":18,"stehen":12,"reden_b":6,"stehen_b":2,"arbeiten":4,"tragen_korb":16,"tragen_schulter":13,"gehen_b":11,"gehen":26}}
+PASS gross: Antippen zeigt Name und Satz  {"P":[5532.221894480118,3.073788553824764,0.7834598096589196],"z":{"x":-11.109197495370093,"z":82.00410025927445,"yaw":1.5238594060310793,"h":0,"frei":true,"hoehe":1.7199999999999998,"weg":0,"gegangen":3064.7925410667867},"an":true,"n":"Curia","s":"Hier berät der Rat. Die Stadt wird von diesen Stufen aus verwaltet."}
+PASS klein und gross sind verschieden ausgebaut  {"klein":["Säulenhalle am Markt","Werkplatz","Kaserne","Kleiner Tempel","Curia","Tempel am Forum"],"gross":["Basilika","Speicher","Schmiede","Waffenlager","Kaserne","Großer Tempel des Iuppiter","Curia","Amphitheater","Wasserleitung","Tempel am Forum"]}
+PASS Stufe 0 und 3: gleiche Häuser, gleiche Bauplätze, gleicher Blickpunkt  [["62.89,34.00,10.88",["Marktplatz"]],["62.89,34.00,10.88",["Basilika","Speicher"]]]
+PASS Standbild ohne Oberfläche
+PASS Ohne ?besuch: Schlacht wie bisher, kein Besuch
+PASS Schlacht: kein türkiser Fleck im Himmel  0
+ZAHLEN {
+ "klein Straße": {
+  "aufrufe": 154,
+  "dreiecke": 1299023,
+  "geometrien": 118,
+  "texturen": 55,
+  "netzMB": 29.7,
+  "bildMB": 166.7,
+  "heapMB": 136
+ },
+ "klein start": {
+  "aufrufe": 146,
+  "dreiecke": 1178119,
+  "geometrien": 122,
+  "texturen": 55,
+  "netzMB": 29.7,
+  "bildMB": 166.7,
+  "heapMB": 141,
+  "leuteImBild40m": 32
+ },
+ "klein forum": {
+  "aufrufe": 148,
+  "dreiecke": 1207036,
+  "geometrien": 122,
+  "texturen": 55,
+  "netzMB": 29.7,
+  "bildMB": 166.7,
+  "heapMB": 147,
+  "leuteImBild40m": 35
+ },
+ "klein strasse": {
+  "aufrufe": 158,
+  "dreiecke": 1248163,
+  "geometrien": 123,
+  "texturen": 55,
+  "netzMB": 29.7,
+  "bildMB": 166.7,
+  "heapMB": 130,
+  "leuteImBild40m": 35
+ },
+ "klein markt": {
+  "aufrufe": 159,
+  "dreiecke": 1285886,
+  "geometrien": 125,
+  "texturen": 55,
+  "netzMB": 29.7,
+  "bildMB": 166.7,
+  "heapMB": 130,
+  "leuteImBild40m": 38
+ },
+ "klein Luft": {
+  "aufrufe": 129,
+  "dreiecke": 1099165,
+  "geometrien": 127,
+  "texturen": 56,
+  "netzMB": 29.7,
+  "bildMB": 166.7,
+  "heapMB": 130
+ },
+ "gross Straße": {
+  "aufrufe": 190,
+  "dreiecke": 1940218,
+  "geometrien": 142,
+  "texturen": 55,
+  "netzMB": 62.3,
+  "bildMB": 167.4,
+  "heapMB": 264
+ },
+ "gross start": {
+  "aufrufe": 192,
+  "dreiecke": 1848284,
+  "geometrien": 161,
+  "texturen": 55,
+  "netzMB": 62.3,
+  "bildMB": 167.4,
+  "heapMB": 274,
+  "leuteImBild40m": 68
+ },
+ "gross forum": {
+  "aufrufe": 188,
+  "dreiecke": 1805386,
+  "geometrien": 161,
+  "texturen": 55,
+  "netzMB": 62.3,
+  "bildMB": 167.4,
+  "heapMB": 262,
+  "leuteImBild40m": 34
+ },
+ "gross strasse": {
+  "aufrufe": 193,
+  "dreiecke": 1943307,
+  "geometrien": 161,
+  "texturen": 55,
+  "netzMB": 62.3,
+  "bildMB": 167.4,
+  "heapMB": 190,
+  "leuteImBild40m": 21
+ },
+ "gross markt": {
+  "aufrufe": 182,
+  "dreiecke": 1954630,
+  "geometrien": 161,
+  "texturen": 55,
+  "netzMB": 62.3,
+  "bildMB": 167.4,
+  "heapMB": 191,
+  "leuteImBild40m": 65
+ },
+ "gross Luft": {
+  "aufrufe": 165,
+  "dreiecke": 1747759,
+  "geometrien": 167,
+  "texturen": 55,
+  "netzMB": 62.3,
+  "bildMB": 167.4,
+  "heapMB": 191
+ },
+ "Schlachtstadt (mit Heeren)": {
+  "aufrufe": 356,
+  "dreiecke": 2023459,
+  "geometrien": 170,
+  "texturen": 74,
+  "netzMB": 61.9,
+  "bildMB": 240.9,
+  "heapMB": 205
+ }
+}
+PASS Besuch unter der Schlachtstadt mit Heeren (Aufrufe und Dreiecke)  []
+PASS keine Seitenfehler  []
+35/35
+konsole Failed to load resource: net::ERR_FAILED
+geladen s 16.006
+SCHMUCK {"tuer":122,"laden":27,"schrift":8,"schaden":63}
+{"info":[{"q":"markt","name":"Basilika","x":43,"z":-39.4,"ry":0.073,"hb":10.067999999999998,"ht":6.1160000000000005,"h":10},{"q":"markt","name":"Speicher","x":58,"z":-38.2,"ry":-1.498,"hb":8.5,"ht":4.532000000000001,"h":8},{"q":"handwerk","name":"Schmiede","x":27.2,"z":100.3,"ry":-3.069,"hb":6.48,"ht":4.7,"h":5},{"q":"handwerk","name":"Waffenlager","x":13.6,"z":101.3,"ry":-3.069,"hb":6.48,"ht":4.7,"h":5},{"q":"heer","name":"Kaserne","x":-20.6,"z":-7.1,"ry":0.073,"hb":13.46,"ht":3.6590000000000007,"h":6},{"q":"geist","name":"Großer Tempel des Iuppiter","x":-53.7,"z":101.5,"ry":1.644,"hb":7.5,"ht":10.868,"h":13},{"q":"curia","name":"Curia","x":-10,"z":95.2,"ry":3.215,"hb":6.48,"ht":8.32,"h":13},{"q":"amphi","name":"Amphitheater","x":-92,"z":105.2,"ry":1.644,"hb":13.4024,"ht":10.7144,"h":9.5},{"q":"aquae","name":"Wasserleitung","x":-22,"z":-40.8,"ry":0.073,"hb":16,"ht":1.5,"h":8.5},{"q":"forum","name":"Tempel am Forum","x":0,"z":63.7,"ry":3.142,"hb":7.25,"ht":6.5,"h":12.6}],"cx":0,"cz":49.18362860887295,"PR":21,"stra":[0.000017729235103569607,1.4963302329518937,-1.6496363971916237,3.1017851569334463],"rmax":163.7036895751953,"haeuser":517,"plots":{"markt":{"x":48,"z":-34.81637139112705,"ry":0.07294229313970572,"w":28.8,"d":21.6},"handwerk":{"x":20,"z":95.18362860887295,"ry":-3.0686503604500874,"w":26,"d":20},"heer":{"x":-20,"z":1.1836286088729508,"ry":0.07294229313970572,"w":28.8,"d":23.400000000000002},"geist":{"x":-50,"z":101.18362860887295,"ry":1.6437386199346022,"w":24.3,"d":28.8},"curia":{"x":-10,"z":95.18362860887295,"ry":3.214534946729499,"w":13,"d":17},"amphi":{"x":-92,"z":105.18362860887295,"ry":1.6437386199346022,"w":26.880000000000003,"d":21.28},"aquae":{"x":-22,"z":-40.81637139112705,"ry":0.07294229313970572,"w":32,"d":4}}}
+Bild a_start {"z":{"x":0.0005496062881818653,"z":18.183628613745,"yaw":-0.00001772923510356961,"h":0,"frei":true,"hoehe":1.7199999999999998,"weg":0,"gegangen":0},"d":{"aufrufe":1,"dreiecke":1,"geometrien":143,"texturen":55}}
+Bild b_markt {"z":{"x":43.965670102987666,"z":-20.96816018859554,"yaw":-4.661108010374415,"h":0,"frei":true,"hoehe":1.7199999999999998,"weg":0,"gegangen":0},"d":{"aufrufe":1,"dreiecke":1,"geometrien":159,"texturen":55}}
+Bild b_geist {"z":{"x":-33.22968466692313,"z":101.30876852193309,"yaw":0.13806512798806203,"h":0,"frei":true,"hoehe":1.7199999999999998,"weg":0,"gegangen":0},"d":{"aufrufe":1,"dreiecke":1,"geometrien":170,"texturen":55}}
+Bild b_heer {"z":{"x":-19.83835742150257,"z":15.395730703446503,"yaw":-4.809148222394517,"h":0,"frei":true,"hoehe":1.7199999999999998,"weg":0,"gegangen":0},"d":{"aufrufe":1,"dreiecke":1,"geometrien":170,"texturen":55}}
+Bild b_handwerk {"z":{"x":23.68581507804629,"z":82.23540111808664,"yaw":-1.6396340973730554,"h":0,"frei":true,"hoehe":1.7199999999999998,"weg":0,"gegangen":0},"d":{"aufrufe":1,"dreiecke":1,"geometrien":173,"texturen":56}}
+Bild b_curia {"z":{"x":-11.109197495370093,"z":82.00410025927445,"yaw":1.5238594060310793,"h":0,"frei":true,"hoehe":1.7199999999999998,"weg":0,"gegangen":0},"d":{"aufrufe":1,"dreiecke":1,"geometrien":173,"texturen":56}}
+Bild b_amphi {"z":{"x":-70.43243862278793,"z":103.89993292145856,"yaw":-3.082143047506511,"h":0,"frei":true,"hoehe":1.7199999999999998,"weg":0,"gegangen":0},"d":{"aufrufe":1,"dreiecke":1,"geometrien":174,"texturen":56}}
+Bild b_aquae {"z":{"x":-21.38782792633976,"z":-47.93870791303063,"yaw":-1.6565366213177497,"h":0,"frei":true,"hoehe":1.7199999999999998,"weg":0,"gegangen":0},"d":{"aufrufe":1,"dreiecke":1,"geometrien":177,"texturen":56}}
+Bild c_forum {"z":{"x":3,"z":73.38362860887295,"yaw":5.759586531581288,"h":0,"frei":true,"hoehe":1.7199999999999998,"weg":0,"gegangen":0},"d":{"aufrufe":1,"dreiecke":1,"geometrien":177,"texturen":56}}
+Bild c_strasse {"z":{"x":50.85866275217238,"z":45.389366749064926,"yaw":-1.4963302329518937,"h":0,"frei":true,"hoehe":1.7199999999999998,"weg":0,"gegangen":0},"d":{"aufrufe":1,"dreiecke":1,"geometrien":177,"texturen":56}}
+Bild c_gasse {"z":{"x":-42.86643043877871,"z":52.570240697280255,"yaw":2.099636397191624,"h":0,"frei":true,"hoehe":1.7199999999999998,"weg":0,"gegangen":0},"d":{"aufrufe":1,"dreiecke":1,"geometrien":177,"texturen":56}}
+Bild c_gasse2 {"z":{"x":2.1888341246947096,"z":104.14005685138679,"yaw":-2.9135845447325956,"h":0,"frei":true,"hoehe":1.7199999999999998,"weg":0,"gegangen":0},"d":{"aufrufe":1,"dreiecke":1,"geometrien":177,"texturen":56}}
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.evaluate: Target page, context or browser has been closed
+    at bild (/home/runner/work/Imperium/Imperium/dev/tests/besuch_bild.js:7:30)
+    at /home/runner/work/Imperium/Imperium/dev/tests/besuch_bild.js:13:141
+
+Node.js v22.23.5
+ENDE 124 nach 2400 s
