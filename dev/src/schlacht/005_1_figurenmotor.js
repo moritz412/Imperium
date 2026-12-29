@@ -46,12 +46,12 @@ float blN=clamp((uTime-aLoop.z)/0.2,0.0,1.0);
 if(blN<1.0){mat4 skO=skinClip(aAnimAlt+zv,mod(aLoop.y,2.0));skM=skO+(skM-skO)*blN;}
 if(aVG.x<254.5&&mod(floor(aVG.x/exp2(lk)+0.001),2.0)<0.5)skM=mat4(0.0);`;
 /* 28.12.: Elefantenführer (aLoop.y+2) spreizen die Beine um den breiten Hals, sonst verschwinden sie im Tier. Knochen 2–5 und 27–30 = Beine */
-/* 29.12. Mimik: Gewichte je Ecke in aVG (y Kiefer, z Oberlid, w Braue; nur nahe Stufe), Ausdruck je Mann in aLoop.y (+8 je Stufe): 0 ruhig, 1 angespannt, 2 schreit, 3 tot.
+/* 29.12. Mimik: Gewichte je Ecke in aVG (y Kiefer, z Oberlid, w Braue; nur nahe Stufe), Ausdruck je Mann in aLoop.y (+8 je Stufe): 0 ruhig, 1 angespannt, 2 schreit, 3 tot, 4 redet.
    Ruhelage: x quer, y Höhe, z nach vorn. Kiefer dreht um das Gelenk vor dem Ohr, das Lid gleitet über den Augapfel. */
 const MIMIK=`if(aVG.y+aVG.z+aVG.w>0.5){float mi=floor(aLoop.y/8.0+0.01),se=fract(aTon.z*53.7+aTon.w*19.3+aAnim.z*0.0),ti=uTime+se*40.0;
 float bl=ti*(.19+.10*se);bl=fract(bl);bl=smoothstep(0.0,.014,bl)*(1.0-smoothstep(.022,.050,bl));   // Blinzeln alle drei bis fünf Sekunden
 float ru=fract(ti*(.42+.16*se)),sc=smoothstep(.0,.07,ru)*(1.0-smoothstep(.40,.62,ru));   // Schrei in Stößen
-float ki=mi<.5?.012*sin(ti*.9):mi<1.5?.05+.05*sin(ti*3.1+se*6.0):mi<2.5?.10+.62*sc:.26,li=mi<.5?bl:mi<1.5?max(bl,.16):mi<2.5?max(bl*(1.0-sc),.05+.10*sc):.72,br=mi<.5?0.0:mi<1.5?.75:mi<2.5?1.0:.0;
+float ki=mi<.5?.012*sin(ti*.9):mi<1.5?.05+.05*sin(ti*3.1+se*6.0):mi<2.5?.10+.62*sc:mi<3.5?.26:.02+.16*max(0.0,sin(ti*11.0)*sin(ti*3.7+1.0)),li=mi<.5?bl:mi<1.5?max(bl,.16):mi<2.5?max(bl*(1.0-sc),.05+.10*sc):mi<3.5?.72:bl,br=mi<.5?0.0:mi<1.5?.75:mi<2.5?1.0:mi<3.5?0.0:.25*sin(ti*1.7);
 vec3 mg=aVG.yzw/255.0;float wi=ki*.36*mg.x;vec2 ge=vec2(1.585,.028),d0=rp.yz-ge;rp.yz=ge+vec2(d0.x*cos(wi)-d0.y*sin(wi),d0.x*sin(wi)+d0.y*cos(wi));
 rp.y-=li*mg.y*.0105+br*mg.z*.0042;rp.z+=li*mg.y*.0016+br*mg.z*.0010;rp.x-=sign(rp.x)*br*mg.z*.0018;}`;
 const SPREIZ=`if(mod(aLoop.y,8.0)>1.5){float bw=0.0;for(int i=0;i<4;i++){float b=aBone[i];if((b>1.5&&b<5.5)||(b>26.5&&b<30.5))bw+=aWeight[i];}transformed.x+=sign(position.x)*bw*.27*clamp((.99-transformed.y)/.34,0.0,1.0);}
