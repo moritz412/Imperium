@@ -76,3 +76,9 @@ Reiter: `lanze_gesenkt` ist seit v401 eine Schleife (loop in der Datei gesetzt).
 - Je Kit 2–3 Köpfe als Looks; der Schlachtkern wählt sie aus der Zufallszahl der Person. `b2_zivil.json` hat 5 Haltungsblöcke (Mann, Alter, Frau, Amphore, Korb), Zuordnung in `F2.texturen`.
 - Materialkanal der Einwohner = Stoffklasse (Haut .5, Stoff 1, Haar .25). `stufen[0].billig` ist die Nahfigur der Grafikstufe „niedrig“.
 - Für Soldaten nutzbar: `kopf.setze(f, ordner, name, stil, marke)`.
+
+## 29.12.2026: Traglasten, Haltung, Bärte
+- Einwohner: `zivil.py <koerper> <ausgabe> bew alle` ruft `zivil_bew.py` (braucht `<ausgabe>/b2_schwert.json`). Lasten und Griffpunkte stehen nur in `lasten.py`; danach `mess_griff.py <ausgabe>` (Ziel höchstens 3 cm).
+  Sack, Joch und Krug hängen am Zusatzknochen `Last` und sind nur in ihren Tragebewegungen sichtbar; `*_steht` hält die Last beim Stehen.
+- Soldaten, einmal je Datei, nach allen anderen Schritten: `stand2.py ../../proto/figuren` (Standbein/Spielbein in `stehen`, `stehen_b`, `umsehen`), `bartweich.py ../../proto/figuren` (nach jedem Neubacken eines Kits erneut).
+- `schau.py`: Figuren ohne Browser ansehen.

@@ -45,7 +45,10 @@ let ziele=[],FO=null;
 const freiOrt=(x,zz)=>{const k=nahFrei(x,zz);return k<0?null:mitte(k);};
 const zufallsZiel=(x,zz,weit)=>{for(let i=0;i<30;i++){const q=FO&&z()<.75?[FO.x+zw(-24,24),FO.z+zw(-24,24)]:z()<.7?wahl(ziele):[x+zw(-weit,weit),zz+zw(-weit,weit)];const d=Math.hypot(q[0]-x,q[1]-zz);if(d<8||d>weit*1.6)continue;const p=freiOrt(q[0]+zw(-2,2),q[1]+zw(-2,2));if(p)return p;}return freiOrt(x+zw(-12,12),zz+zw(-12,12));};
 const person=(kit,x,zz,dreh,clip,extra)=>{if(L.some(o=>Math.hypot(o.x-x,o.z-zz)<.55))return null;
-  if(!(extra&&extra.art==='geht'))for(let i=0;i<KITS.length&&L.some(o=>o.art==='steht'&&o.kit===kit&&Math.hypot(o.x-x,o.z-zz)<1.15);i++)kit=(kit+1)%KITS.length;const gr=kit>=5?zw(.89,.98):kit===1?zw(.92,1):zw(.93,1.07),br=kit===3?zw(1,1.1):kit>=5?zw(.93,1.06):zw(.91,1.1),a=Object.assign({kit,x,z:zz,dreh,gr,br,stand:wahl(['stehen','stehen','stehen_b','stehen_c']),clip,alt:clip,seit:-zw(0,9),wechsel:-9,w:zw(.9,1.1),ton:[Math.floor(z()*FARBEN.length),Math.floor(z()*FARBEN.length),zw(.85,1.15),zw(.85,1.1)],weg:null,pause:0,art:'steht'},extra||{});
+  if(!(extra&&extra.art==='geht'))for(let i=0;i<KITS.length&&L.some(o=>o.art==='steht'&&o.kit===kit&&Math.hypot(o.x-x,o.z-zz)<1.15);i++)kit=(kit+1)%KITS.length;
+  const gr=kit>=5?zw(.89,.98):kit===1?zw(.92,1):zw(.93,1.07), br=kit===3?zw(1,1.1):kit>=5?zw(.93,1.06):zw(.91,1.1),
+    a=Object.assign({kit,x,z:zz,dreh,gr,br,stand:wahl(['stehen','stehen','stehen_b','stehen_c']),clip,alt:clip,seit:-zw(0,9),wechsel:-9,w:zw(.9,1.1),
+    ton:[Math.floor(z()*FARBEN.length),Math.floor(z()*FARBEN.length),zw(.85,1.15),zw(.85,1.1)],weg:null,pause:0,art:'steht'},extra||{});
   if(a.art==='geht')a.clip=a.alt=ruhe(a);else if(clip==='stehen')a.clip=a.alt=a.stand;else if(clip==='stehen_b'&&z()<.5)a.clip=a.alt='stehen_c';
   a.w=zw(.9,1.1);L.push(a);return a;};
 const setze=(a,clip,w)=>{if(a.clip===clip){return;}a.alt=a.clip;a.wOld=a.w;a.seitAlt=a.seit;a.clip=clip;a.seit=uhr-zw(0,1);a.wechsel=uhr;if(w!=null)a.w=w;};
