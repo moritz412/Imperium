@@ -1,0 +1,1 @@
+[{"n": "burg", "c": "node -r ./cloud.js be_burg_bild.js nach"}, {"n": "rand", "c": "G=hoch NUR='rand|turm' node -r ./cloud.js be_burg_bild.js nachr"}, {"n": "gleich", "c": "node -r ./cloud.js be_gleich_t.js"}]
