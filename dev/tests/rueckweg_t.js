@@ -72,7 +72,7 @@ const punkt=()=>p.evaluate(()=>!!document.querySelector('#lst [data-lt="forsch"]
 await p.evaluate(()=>{const f=S.player;window.__res=S.fac[f].res;setResearch(f,TECHS.find(t=>techAvail(f,t)).id);refresh();});await p.waitForTimeout(700);ok('Punkt verschwindet nach der Wahl',!await punkt());
 await p.evaluate(()=>{S.fac[S.player].res=null;refresh();});await p.waitForTimeout(700);
 await tipp('#lst .lwart',1500);await ist('Marke öffnet die Lage',/^lgsz/);
-let Z=await p.evaluate(()=>{const l=document.querySelector('#szene .lgl'),B=[...l.querySelectorAll('button')];return{n:B.length,klein:B.filter(b=>b.getBoundingClientRect().height<44).length,scroll:getComputedStyle(l).overflowY,text:l.innerText,font:Math.min(...[...l.querySelectorAll('b,small')].map(e=>parseFloat(getComputedStyle(e).fontSize)))};});
+let Z=await p.evaluate(()=>{const l=document.querySelector('#szene .lgl'),B=[...l.querySelectorAll('button')];return{n:l.querySelectorAll('[data-lg]').length,klein:B.filter(b=>b.getBoundingClientRect().height<44).length,scroll:getComputedStyle(l).overflowY,text:l.innerText,font:Math.min(...[...l.querySelectorAll('b,small')].map(e=>parseFloat(getComputedStyle(e).fontSize)))};});
 ok('Lage zeigt jedes offene Ding',Z.n===L.n&&!Z.klein&&Z.scroll==='auto'&&Z.font>=14,Z);ok('Folge steht dabei (Forschung)',/verfällt die Forschung dieser Runde/.test(Z.text),Z.text);await foto('lage');
 const iRes=await p.evaluate(()=>LAGE_L.findIndex(x=>x.k==='res'&&!x.rat));if(iRes>=0){await tipp(`#szene [data-lg="${iRes}"]`,2000);await ist('Lage → Forschung',/^fsz|^fenster:/);await X();await ist('✕ → Lage',/^lgsz/);}else console.log('  (kein Eintrag „Forschung wählen“, nur Rat-Vorschlag: nicht geprüft)');
 await X();await ist('✕ → Karte (Lage)',/^karte$/);

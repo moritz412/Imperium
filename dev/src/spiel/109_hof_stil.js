@@ -47,7 +47,7 @@
 #szene.hz-fam .hsp,#szene .hzpo h2,#szene.lgsz .lgk p,#szene .lgl .lgs{text-shadow:0 1px 5px #000,0 0 12px #000,0 0 3px #000}
 #szene .hzv .hzvl{max-height:calc(100vh - 230px);overflow-y:auto}
 .vmroll p,.vmroll small,.vmroll span,.vmroll div{font-size:max(15px,1em)}
-#lst .lprof:has(.pk2line){height:min(520px,calc(100vh - 250px));width:min(660px,62vw)}#lst .lprof .lpt{overflow-y:auto}#lst .lprof .lpt>*{flex:none}#lst .lprof .deeds,#lst .lprof .ltat{display:block;margin:0;font:500 15px/1.25 var(--ui-text);color:var(--ui-beiwort)}
+#lst .lprof:has(.pk2line){height:min(520px,calc(100vh - 250px));width:min(660px,62vw)}#lst .lprof .lpt{overflow-y:auto}#lst .lprof .lpt>*{flex:none}#lst .lprof .sysimg,#lst .lprof img.sys{display:none}#lst .lprof .deeds,#lst .lprof .ltat{display:block;margin:0;font:500 15px/1.25 var(--ui-text);color:var(--ui-beiwort)}
 #lst .lprof .pk2line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0;padding:8px 10px;font:500 15px var(--ui-text);color:var(--ui-elfenbein)}#lst .lprof .pk2line em{font-size:15px}#lst .lprof .pk2line>*{font-size:max(14px,1em)}#lst .lprof .pk2acts{display:flex;flex-wrap:wrap;gap:8px;width:100%}
 #lst .lprof .pk2line button{box-sizing:border-box;display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:46px;margin:0;padding:4px 12px;border:1px solid var(--ui-bronze);border-radius:8px;font:700 16px/1.15 var(--ui-titel);color:var(--ui-gold);text-align:left}#lst .lprof .pk2line button[disabled]{opacity:.5}#lst .lprof .pk2line button small{font:500 14px/1.2 var(--ui-text);color:var(--ui-beiwort)}#lst .lprof .pk2tag{font-size:14px}
 /* Feldherren-Tafel */
