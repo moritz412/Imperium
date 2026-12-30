@@ -40,7 +40,7 @@ var GER=WA?(()=>{
     if(u.wQ){const p=o.platzKolonne(u);u.destX=p[0];u.destZ=p[1];u.hasDest=true;u.run=false;return;}
     const g=q.graben;if(g&&!g.voll){d=-(g.kante+1.6+u.rz);const an=U.filter(v=>v!==u&&v.wA===q&&!gone(v)&&!v.wQ&&v.i<u.i).length;l=an?(an%2?1:-1)*(5+an*3):0;}
     else d=BU?-q.hb-(q.k?3.4:5.6):-WA.b-(u.ele?4:3.6);
-    u.destX=qx(q,d,l);u.destZ=qz(q,d,l);u.hasDest=true;u.run=!u.faNoRun&&WA.towU!==u&&!(q.k||WA.ram&&!u.ele);if(WA.towU===u){u.destX=qx(q,-WA.b-8.5);u.destZ=qz(q,-WA.b-8.5);}};
+    u.destX=qx(q,d,l);u.destZ=qz(q,d,l);u.hasDest=true;u.run=!u.faNoRun&&WA.towU!==u&&(!!BU||!(q.k||WA.ram&&!u.ele));if(WA.towU===u){u.destX=qx(q,-WA.b-8.5);u.destZ=qz(q,-WA.b-8.5);}};
   /* ---- Kolonne vor dem Tor (30.12., Moritz: 300 Mann als Haufen): einer am Tor, die nächsten warten hintereinander außerhalb der Schussweite ---- */
   o.amTor=(u,q)=>U.find(v=>v!==u&&v.side===u.side&&v.wA===q&&!v.wQ&&lebt(v));
   o.platzKolonne=u=>{const L=U.filter(v=>v.side===u.side&&v.wQ&&lebt(v)),n=Math.max(0,L.indexOf(u)),bz=BU.P.bruecke.nach[2];return BU.toW(SW.linie(bz)+8+n*(Math.max(6,u.rz*2)+4),bz);};

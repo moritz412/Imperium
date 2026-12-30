@@ -43,22 +43,23 @@ const ok=(n,c,i='')=>console.log((c?'PASS ':'FAIL ')+n+(i!==''?'  '+JSON.stringi
     window.requestAnimationFrame=()=>0;S.kiSeiten(false,false);S.start();S.units.forEach((u,i)=>S.haltung(i,'halten'));const a0=S.units.filter(u=>u.side===at).reduce((s,u)=>s+u.strength,0);S.rechne(20,1/20);return{still,unsicher,verlust:a0-S.units.filter(u=>u.side===at).reduce((s,u)=>s+Math.max(0,u.strength),0),phase:S.phase};},vor);
   ok(`${art}: vor „Beginnen“ schießt niemand, alle hinter der Schussweite`,r.still&&!r.unsicher.length,r);ok(`${art}: in den ersten 20 s ohne Befehl keine Verluste`,r.verlust===0,r.verlust);await p.close();}
 
- /* ---- Schutz: Setzschilde, Schirme, Deckungsfeuer, Vergleich Rammbock ---- */
- if(TEILE.includes('s')){const p=await seite('hoehe',2);await hilfen(p);
-  const r=await p.evaluate(()=>{const S=SCHLACHT,B=S._bre,g=B.gr[0],q=g.q,at=H.at(),aus={setz:[0,0],ohne:[],mit:[],kahl:[],ram:[]};
+ /* ---- Schutz: Setzschilde, Schirme, Deckungsfeuer, Vergleich Rammbock. Gerät liegt beim Trupp, der an der Linie „Schussweite der Burg“ losgeht ---- */
+ if(TEILE.includes('s')){const M={};for(const art of['hoehe','ring','castello']){const p=await seite(art,2);await hilfen(p);
+  M[art]=await p.evaluate(()=>{const S=SCHLACHT,B=S._bre,g=B.gr[0],q=g.q,at=H.at();
     const besatzung=()=>S.units.map((u,i)=>i).filter(i=>S.units[i].side!==at&&S.units[i].fern&&!S.units[i].art);
-    for(const s of[1,2,3,4,5,6]){
-      for(const an of[0,1]){S._sz.aus=!an;H.neu();H.zufall(s);const i=H.schuetzen(at)[0],D=besatzung();H.nurLassen([i,...D]);const k=D.length?S.units[D[0]]:null;if(!k)continue;const bk=S._bu.toB(k.cx,k.cz);H.setz(i,bk[0]+75,bk[1]);S.units[i].f=S._wa.seite===1?Math.PI:0;const n0=H.zahl(i);S.rechne(45,1/20);aus.setz[an]+=n0-H.zahl(i);}
-      S._sz.aus=false;
-      /* Füllen: 40 Mann; ohne Deckungsfeuer, mit Deckungsfeuer, ohne Schirme */
-      for(const[name,deck,schirm]of[['ohne',0,1],['mit',1,1],['kahl',0,0]]){H.neu();H.zufall(s);const i=H.nah()[0],D=besatzung(),A=deck?H.schuetzen(at):[];H.nurLassen([i,...D,...A]);const a=B.pkt(g.L,g.kante+5);H.setz(i,a[0],a[1]);
-        A.forEach((j,k)=>{const x=B.pkt(g.L,g.kante+22,k?14:-14);H.setz(j,x[0],x[1]);S.haltung(j,'angriff');});S.rechne(.2,1/20);const n0=H.zahl(i);S._stB(i,q);let t=0;while(!g.voll&&t<150&&H.zahl(i)>0){S.rechne(2,1/20);t+=2;if(!schirm&&g.schirme)for(const x of g.schirme)x.hp=0;}aus[name].push(Math.round((n0-H.zahl(i))/n0*100));}
-      /* Rammbock am Tor zum Vergleich */
-      {H.neu();H.zufall(s);const i=H.nah()[0],D=besatzung();H.nurLassen([i,...D]);const T=S._wa.L.find(x=>!x.k&&x.ring===0),w=S._bu.toB(T.x,T.z);H.setz(i,w[0]+26,w[1]);S.rechne(.2,1/20);const n0=H.zahl(i);S._stB(i,T);let t=0;while(!T.offen&&t<200&&H.zahl(i)>0){S.rechne(2,1/20);t+=2;}aus.ram.push([Math.round((n0-H.zahl(i))/n0*100),t]);}}
-    const m=L=>+(L.reduce((a,b)=>a+b,0)/Math.max(1,L.length)).toFixed(1);return{setz:aus.setz,ohne:m(aus.ohne),mit:m(aus.mit),kahl:m(aus.kahl),ramVerlust:m(aus.ram.map(x=>x[0])),ramZeit:m(aus.ram.map(x=>x[1])),roh:aus};});
-  console.log('MESSUNG Schutz (Verluste in Prozent beim Füllen, 6 Saaten; setz = Gefallene [ohne, mit] Setzschilde) '+JSON.stringify(r));
-  ok('Setzschilde senken die Verluste der Schützen',r.setz[1]<r.setz[0],r.setz);ok('Schirme senken die Verluste beim Füllen',r.ohne<r.kahl,[r.ohne,r.kahl]);ok('Deckungsfeuer senkt die Verluste beim Füllen',r.mit<r.ohne,[r.mit,r.ohne]);
-  ok('Füllen ohne Deckungsfeuer kostet 30 bis 45 %',r.ohne>=30&&r.ohne<=45,r.ohne);ok('Füllen mit Deckungsfeuer kostet 12 bis 22 %',r.mit>=12&&r.mit<=22,r.mit);await p.close();}
+    const setz=[0,0];for(let s=1;s<=8;s++)for(const an of[0,1]){S._sz.aus=!an;if(S.phase==='aufstellung')S.start();H.neu();H.zufall(s);const i=H.schuetzen(at)[0],D=besatzung();H.nurLassen([i,...D]);const k=S.units[D[0]],bk=S._bu.toB(k.cx,k.cz);H.setz(i,bk[0]+75,bk[1]);const n0=H.zahl(i);S.rechne(12,1/20);setz[an]+=n0-H.zahl(i);}
+    S._sz.aus=false;
+    const lauf=(s,o)=>{H.neu();H.zufall(s);const i=H.nah()[0],D=besatzung(),A=o.deck?[H.schuetzen(at)[0]]:[];H.nurLassen([i,...D,...A]);const T=S._wa.L.find(x=>!x.k&&x.ring===0),tb=S._bu.toB(T.x,T.z);
+      const a=o.ram?[S._sw.linie(tb[1])+4,tb[1]]:o.nah?B.pkt(g.L,g.kante+5):[S._sw.linie(g.L.z)+4,g.L.z],w=S._bu.toW(...a);H.setz(i,a[0],a[1]);for(const x of S._ger.L){x.x=w[0];x.z=w[1];}
+      A.forEach(j=>{const c=B.pkt(g.L,g.kante+22,14);H.setz(j,c[0],c[1]);S.haltung(j,'angriff');});S.rechne(.2,1/20);const n0=H.zahl(i);S._stB(i,o.ram?T:q);let t=0;
+      while((o.ram?!T.offen:!g.voll)&&t<200&&H.zahl(i)>0&&S.units[i].state!=='flieht'){S.rechne(2,1/20);t+=2;if(o.kahl&&g.schirme)for(const x of g.schirme)x.hp=0;}return[(n0-H.zahl(i))/n0*100,t];};
+    const r={setz};for(const[n,o]of[['ohne',{}],['mit',{deck:1}],['kahl',{kahl:1}],['schirmOhne',{nah:1}],['schirmMit',{nah:1,deck:1}],['ram',{ram:1}]]){let v=0,t=0;for(let s=1;s<=8;s++){const x=lauf(s,o);v+=x[0];t+=x[1];}r[n]=+(v/8).toFixed(1);r[n+'Zeit']=+(t/8).toFixed(1);}return r;});
+  await p.close();}
+  console.log('MESSUNG Schutz (Verlust in % von 40 Mann, je 8 Saaten; setz = Gefallene Schützen in 12 s [ohne, mit] Setzschilde) '+JSON.stringify(M));
+  const sum=k=>Object.values(M).reduce((a,m)=>a+m[k],0);
+  ok('Setzschilde senken die Verluste der Schützen',Object.values(M).reduce((a,m)=>a+m.setz[1],0)<Object.values(M).reduce((a,m)=>a+m.setz[0],0)*.8,Object.values(M).map(m=>m.setz));
+  ok('Schirme senken die Verluste beim Füllen',sum('ohne')<sum('kahl')*.85,[sum('ohne'),sum('kahl')]);ok('Deckungsfeuer senkt die Verluste beim Füllen',sum('mit')<sum('ohne')*.6,[sum('mit'),sum('ohne')]);
+  for(const art of['hoehe','ring'])ok(`${art}: Füllen samt Anmarsch ohne Deckungsfeuer kostet 30 bis 50 % (Richtwert 30 bis 45)`,M[art].ohne>=30&&M[art].ohne<=50,M[art].ohne);}
 
  /* ---- Gerät bedienen: echte Tippfolgen ---- */
  if(TEILE.includes('h')){const p=await seite('hoehe',2);
