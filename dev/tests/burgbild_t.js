@@ -31,6 +31,10 @@ for(const art of ARTEN)for(const stufe of STUFEN){const c=await b.newContext({vi
  ok(K+' Naht: Höhenunterschied < 0,05 m, keine Lücke',naht.gross<.05&&!naht.luecke,naht);
  await p.evaluate(()=>{SCHLACHT.kiSeiten(false,false);SCHLACHT.start();SCHLACHT.rechne(2,1/20);});
  const G=await f(`(()=>{const q=WA.L.find(q=>!q.k&&q.ring===0);return{a:Math.atan2(-q.nx,-q.nz),GX:BU.GX};})()`);
+ /* MANN=1: je Truppenart ein Blick aus der Nähe auf den Mann vorn */
+ if(process.env.MANN){const U=await f('U.map(u=>{const i=u.occ.find(q=>q>=0);return{i:u.i,s:u.side,f:u.f,n:u.name,p:Object.keys(KITIX).find(k=>KITIX[k]===sKit[i])};})');console.log(JSON.stringify(U.map(u=>[u.n,u.p,u.s])));const da={};
+  for(const u of U){if(da[u.p]||!u.p||(process.env.KIT&&!process.env.KIT.split(',').includes(u.p)))continue;da[u.p]=1;const e=await f(`(()=>{const u=U[${u.i}],fx=Math.sin(u.f),fz=Math.cos(u.f);let b=null,m=-1e9;for(const id of u.occ){if(id<0)continue;const w=(sX[id]-u.cx)*fx+(sZ[id]-u.cz)*fz+Math.random()*.3;if(w>m){m=w;b=[sX[id],sZ[id]];}}return b;})()`);
+   await p.evaluate(v=>SCHLACHT.kamera(...v),[u.f+Math.PI+.45,.3,+(process.env.ABSTAND||5),e[0],e[1]]);await schritt(4,30);await p.screenshot({path:`/tmp/bild_bb_${M}_mann_${u.p}.png`,timeout:600000,clip:{x:347,y:167,width:500,height:500}});}}
  for(const[n,bx,bz,w,el,d]of BLICKE){if(NUR&&!NUR.includes(n))continue;
   await p.evaluate(v=>{const S=SCHLACHT,o=S._bu.toW(v[0],v[1]);S.kamera(v[2],v[3],v[4],o[0],o[1]);},[G.GX+bx,bz,G.a+w,el,d]);await schritt(4,30);
   await f('(renderer.info.autoReset=false,renderer.info.reset(),1)');await schritt(1,30);const z=await f('(()=>{const r={d:renderer.info.render.triangles,c:renderer.info.render.calls,geo:renderer.info.memory.geometries,tex:renderer.info.memory.textures};renderer.info.autoReset=true;return r;})()');
