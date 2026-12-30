@@ -1,0 +1,6 @@
+ABBRUCH page.evaluate: ReferenceError: BU is not defined
+    at eval (eval at evaluate (:290:30), <anonymous>:1:14)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /home/runner/work/Imperium/Imperium/dev/tests/be_burg_bild.js:6:17
+ENDE 1 nach 15 s

@@ -1,0 +1,6 @@
+ABBRUCH page.evaluate: ReferenceError: UMW is not defined
+    at eval (eval at evaluate (:290:30), <anonymous>:1:164)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /home/runner/work/Imperium/Imperium/dev/tests/be_hof_bild.js:9:17
+ENDE 1 nach 17 s
