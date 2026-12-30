@@ -1,0 +1,10 @@
+{"knapp":true,"pr":1.75,"bild":{"hdr":true,"ao":true,"ms":0,"stufe":0,"look":"natürlich-kontrastreich","w":2089,"h":1459},"stufe":{"n":"Hoch","umw":1,"nahR":70,"pr":2,"schatten":2048,"grasN":16000,"grasF":9000,"baum":1,"busch":1,"staub":520,"figS":2,"blob":0,"f0":20,"f1":70,"fmax":90}}
+[["Linieninfanterie I","N2_linie",0],["Linieninfanterie II","N2_linie",0],["Linieninfanterie III","N2_linie",0],["Linieninfanterie IV","N2_linie",0],["Füsiliere I","N2_linie",0],["Füsiliere II","N2_linie",0],["Sturminfanterie","N2_grenadier",0],["Linienkavallerie I","N2_reiter",0],["Linienkavallerie II","N2_reiter",0],["Feldartillerie","G4_mann",0],["Linieninfanterie I","N2_linie",1],["Linieninfanterie II","N2_linie",1],["Linieninfanterie III","N2_linie",1],["Linieninfanterie IV","N2_linie",1],["Füsiliere I","N2_linie",1],["Füsiliere II","N2_linie",1],["Sturminfanterie","N2_grenadier",1],["Linienkavallerie I","N2_reiter",1],["Linienkavallerie II","N2_reiter",1],["Feldartillerie","G4_mann",1]]
+Bild s_stand_25
+Bild s_stand_45
+Bild s_stand_70
+Bild s_stand_110
+Bild s_gegen_25
+Bild s_gegen_45
+Fehler []
+ENDE 0 nach 146 s
