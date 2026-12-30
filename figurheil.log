@@ -1,0 +1,13 @@
+Gefechte 9 hinterhalt karthago makedonien kelten kreuzzug neuzeit napoleon weltreiche mexiko
+PASS hinterhalt: Aufstellung und 102 s Kampf, 14657 Maße  {"kaputt":0,"engstesGelenk":0.14,"beispiele":[]}
+PASS karthago: Aufstellung und 101 s Kampf, 19970 Maße  {"kaputt":0,"engstesGelenk":0.2,"beispiele":[]}
+PASS makedonien: Aufstellung und 101 s Kampf, 23839 Maße  {"kaputt":0,"engstesGelenk":0.05,"beispiele":[]}
+PASS kelten: Aufstellung und 101 s Kampf, 17026 Maße  {"kaputt":0,"engstesGelenk":0.07,"beispiele":[]}
+geladene Pakete 24 A1_eques A1_hastatus A1_triarius A1_veles A2_libysch A2_numidisch A3_iberisch A4_balearisch A6_adlig A6_keltisch A6_nackt A6_plaenkler A6_reiter A6_speer A7_hellenistisch A7_hetairos A7_hoplit A7_phalangit A7_toxotes E_elefant F_hell F_kelt F_rom P_pferd
+PASS keine Seitenfehler  []
+5/5
+PASS Heerwechsel Epoche 3 → 4: keine Zeile aus dem alten Heer, kein Mann zerdrückt (360 Maße)  {"kaputt":0,"beispiele":[]}
+PASS Heerwechsel Epoche 0 → 3: keine Zeile aus dem alten Heer, kein Mann zerdrückt (372 Maße)  {"kaputt":0,"beispiele":[]}
+PASS keine Seitenfehler  []
+3/3
+ENDE 0 nach 1866 s
