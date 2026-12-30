@@ -1,0 +1,22 @@
+PASS Ohne Schalter keine Burg
+PASS Kleine Burg: ein Hof, Tor zu, Belagerer draußen, Besatzung drinnen, Schützen auf der Mauer  {"b":{"hof":0,"von":1,"name":"Kernburg","uhr":0,"a":0,"d":0,"offen":[false],"leiter":[false],"finale":null,"turm":0,"ergebnis":null},"w":2,"z":[[0,0,false],[0,0,false],[0,0,false],[0,0,false],[0,0,false],[0,0,false],[0,0,false],[0,0,false],[1,1,false],[1,1,false],[1,1,true],[1,1,true],[1,1,false]]}
+PASS Geschlossenes Tor hält, offenes Tor lässt durch  {"zu":[0,[1.6,-7.8]],"auf":[1,[-19.5,-4.1]],"dicht":[0,6769]}
+PASS Niemand steckt in Mauer oder Fels  [0,6769]
+PASS Leitern werden angelegt, Männer klettern und kommen im Hof an  {"an":true,"st":true,"t":33,"kl":10,"z":1,"dicht":[0,286]}
+PASS Umkämpfter Hof: die Uhr steht  [0,1,1]
+PASS Nach 15 s allein im Hof beginnt das Finale  {"mitF":[0,1,1],"vor":[13,null],"fin":["wahl",49],"g":true,"nach":"wahl2","noch":false,"f":true,"mitte":"schlacht","ph":"ende","sieg":true,"burg":{"wahl":"feuer","turm":49,"gefallen":25,"gefangen":24,"entkommen":0,"schaden":true,"abgelehnt":true},"sum":[]}
+PASS Abzug wird abgelehnt (Mut und Vorräte), nur einmal möglich, dann Feuer 20 s bis zum Sieg  {"wahl":"feuer","turm":49,"gefallen":25,"gefangen":24,"entkommen":0,"schaden":true,"abgelehnt":true}
+PASS Köpfe gehen auf (Rest, geflohen, gefallen, gefangen)  []
+PASS Volle Burg: drei Höfe, Besatzung gestaffelt  {"von":3,"zonen":[1,1,2,2],"innen":false,"aussen":true,"dritte":0,"hof":1,"name":"Vorburg","zurueck":0}
+PASS Nur der nächste Ring ist angreifbar
+PASS Die dritte Einheit wartet vor dem Hof
+PASS Zwinger genommen, danach zählt die Vorburg
+PASS Verteidiger holt den Hof zurück
+PASS Als Verteidiger: Burg gespiegelt, alle am richtigen Platz  16
+PASS Rückzug durch das geschlossene Tor in den nächsten Hof  [true,[2,1,2,2]]
+PASS Letzte Verteidiger fallen: Finale statt sofortigem Ende  ["wahl",20]
+PASS Volle Burg, Computer gegen Computer: Schlacht geht zu Ende, niemand in Mauer oder Fels  {"ph":"ende","e":"niederlage","t":623,"hof":2,"erg":{"wahl":"sturm","turm":20,"gefallen":0,"gefangen":20,"entkommen":0,"schaden":false,"abgelehnt":true},"bad":0,"n":98510}
+NICHT GEPRÜFT  Entsatz während des Finales, Antippen von Tor und Mauer mit dem Finger, Bilder je Sekunde, echtes iPad
+PASS Keine Seitenfehler  []
+ERGEBNIS: alle 19 PASS
+ENDE 0 nach 64 s
