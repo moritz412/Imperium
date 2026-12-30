@@ -1,0 +1,1 @@
+[{"n": "smoke", "c": "node -r ./cloud.js smoke.js"}, {"n": "sh", "c": "G=hoch W=nebel Q='&hdr=0' node -r ./cloud.js shader_t.js"}]
