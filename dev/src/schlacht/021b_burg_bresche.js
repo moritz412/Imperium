@@ -63,12 +63,18 @@ var BRE=BU?(()=>{
       for(let k=0;k<22;k++)lege((zf()-.5)*(hb*2+2),(k%2?1:-1)*(hw+.1+zf()*.6),.45+zf()*.55,zf()*.8);   // Blöcke an den Bruchkanten
       const nu=12,nv=26;e.m2=TRM.decke(nu,nv,(u,v)=>{const l=(u-.5)*2*(hw+1.2),d=-e.B+v*(e.A+e.B),p=pkt(L,d,l),w=welt(p[0],p[1]),y=H(w[0],w[1]);return y-h0(p[0],p[1])>.12||Math.abs(d)<hb+.5?[w[0],y+.06,w[1]]:null;},seed,0x8d8373);G().add(e.m2);}
     e.m1=TRM.schutt(P_,seed);G().add(e.m1);}
+  /* Die Füllung ist ein Damm mit Böschung, keine Kiste: die Flanken laufen 1 zu 2 aus und sind mit Faschinenlagen belegt */
+  const BOESCH=.5,sohle=g=>{let y=g.y0;for(let d=g.hb;d<g.kante;d+=.5){const p=pkt(g.L,d);y=Math.min(y,h0(p[0],p[1]));}return y;};   // tiefster Punkt des Grabens: von dort wächst die Füllung waagrecht
   function fuellBild(g){if(!g.f){weg(g.m1);weg(g.m2);g.m1=g.m2=null;g.st_=0;return;}
-    if(!g.m1){const P_=[];let s=g.k*31+17;const zf=()=>(s=(s*16807)%2147483647)/2147483647,N=380,ry=Math.atan2(g.L.n[0],g.L.n[1]),ryw=Math.atan2(welt(g.L.x+g.L.n[0],g.L.z+g.L.n[1])[0]-welt(g.L.x,g.L.z)[0],welt(g.L.x+g.L.n[0],g.L.z+g.L.n[1])[1]-welt(g.L.x,g.L.z)[1]);
-      for(let k=0;k<N;k++){const d=g.hb+.5+zf()*(g.kante-g.hb-.3),l=(zf()-.5)*2*(g.hw-.5),p=pkt(g.L,d,l),w=welt(p[0],p[1]),lo=h0(p[0],p[1]),hi=Math.max(lo+.15,g.yAt(d)),u=Math.min(1,(k+zf()*18)/(N*.96));if(g.yAt(d)-lo<.5)continue;P_.push([w[0],lo+(hi-lo)*u+.05,w[1],ryw+(zf()-.5)*.7,zf()<.62?0:zf()<.62?1:2]);}
-      g.m1=TRM.fuellung(P_,g.k*5+3);G().add(g.m1);}
+    if(!g.m1){const P_=[];let s=g.k*31+17;const zf=()=>(s=(s*16807)%2147483647)/2147483647,N=260,a0=welt(g.L.x,g.L.z),a1=welt(g.L.x+g.L.n[0],g.L.z+g.L.n[1]),ryw=Math.atan2(a1[0]-a0[0],a1[1]-a0[1]),tal=sohle(g);
+      const lege=(d,l,h,ry,art)=>{const p=pkt(g.L,d,l),w=welt(p[0],p[1]);P_.push([w[0],h,w[1],ry,art,h-g.yAt(d)]);};   // letzter Wert: Höhe unter der Krone (Reihenfolge des Wachsens)
+      for(let k=0;k<N;k++){const d=g.hb+.5+zf()*(g.kante-g.hb-.3),l=(zf()-.5)*2*(g.hw-.5),p=pkt(g.L,d,l),lo=h0(p[0],p[1]),u=Math.min(1,(k+zf()*18)/(N*.96)),y=tal+(g.yAt(d)-tal)*u;if(g.yAt(d)-lo<.5||y<lo-.2)continue;lege(d,l,y+.05,ryw+(zf()-.5)*.7,zf()<.72?0:zf()<.6?1:2);}
+      for(const sn of[-1,1])for(let tief=.45;tief<12;tief+=.85)for(let d=g.hb+1+(tief%1.7>.85?1:0);d<g.kante;d+=2){const l=sn*(g.hw-.25+tief*BOESCH+(zf()-.5)*.3),p=pkt(g.L,d,l),y=g.yAt(d)-tief;if(y<h0(p[0],p[1])+.1)continue;lege(d+(zf()-.5)*.5,l,y,ryw+Math.PI/2+(zf()-.5)*.35,0);}
+      P_.sort((a,b)=>a[5]-b[5]);g.m1=TRM.fuellung(P_,g.k*5+3);G().add(g.m1);}
     const e=g.m1.userData.ende,n=Math.max(1,Math.min(e.length,Math.ceil(e.length*Math.max(.04,g.f))));g.m1.geometry.setDrawRange(0,e[n-1]);
-    const st=Math.min(3,Math.floor(g.f*3+.001));if(st!==g.st_){g.st_=st;weg(g.m2);g.m2=null;if(st){g.m2=TRM.decke(10,22,(u,v)=>{const l=(u-.5)*2*(g.hw-.3+(st<3?0:.5)),d=g.hb+.2+v*(g.kante-g.hb+.6),p=pkt(g.L,d,l),w=welt(p[0],p[1]),lo=h0(p[0],p[1]),hi=g.yAt(d);return hi-lo<.5?null:[w[0],lo+(hi-lo)*(st/3)*.97-(st<3?.3:.02),w[1]];},g.k+st*7,0x75603f,p=>{const b=BU.toB(p[0],p[2]);return h0(b[0],b[1])+Y0*0;});G().add(g.m2);}}}
+    const st=Math.min(3,Math.floor(g.f*3+.001));if(st!==g.st_){g.st_=st;weg(g.m2);g.m2=null;if(st){const rau=(a,b)=>Math.sin(a*17.3+b*29.7),tal=sohle(g);
+      g.m2=TRM.decke(10,22,(u,v)=>{const rand=u===0||u===1,l=(u-.5)*2*(g.hw-.3+(st<3?0:.5))+(rand?rau(u,v*7)*.35:0),d=g.hb+.2+v*(g.kante-g.hb+.6),p=pkt(g.L,d,l),w=welt(p[0],p[1]),lo=h0(p[0],p[1]),hi=g.yAt(d);return hi-lo<.5?null:[w[0],tal+(hi-tal)*(st/3)-(st<3?.3:.05)+(st<3?.35:.12)*rau(u*3,v*11),w[1]];},g.k+st*7,0x5d4a31,
+        q=>{const b=BU.toB(q[0],q[2]),l=(b[0]-g.L.x)*g.L.t[0]+(b[1]-g.L.z)*g.L.t[1],d=(b[0]-g.L.x)*g.L.n[0]+(b[1]-g.L.z)*g.L.n[1],aus=Math.max(0,q[1]-h0(b[0],b[1]))*BOESCH,p=pkt(g.L,d,l+(l<0?-aus:aus)),w=welt(p[0],p[1]);return[w[0],Math.min(h0(p[0],p[1])-.2,aus?1e9:q[1]),w[1]];});G().add(g.m2);}}}
   o.bild=()=>{let neu=false;for(const e of o.br){const q=e.q,s=e.offen?3:q.hp<q.max*.34?2:q.hp<q.max*.67?1:0;if(s!==e.stufe){e.stufe=s;truemmer(e);neu=true;}else if(s&&!e.m1&&!e.m2)truemmer(e);}
     if(neu)kerben();for(const g of o.gr){const k=Math.round(g.f*60);if(k!==g.k_){g.k_=k;fuellBild(g);}}};
   o.bildReset=()=>{for(const e of o.br){weg(e.m1);weg(e.m2);e.m1=e.m2=null;}for(const g of o.gr){weg(g.m1);weg(g.m2);g.m1=g.m2=null;g.k_=0;g.st_=0;}if(heil.size)kerben();};

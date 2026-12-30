@@ -280,7 +280,7 @@ function uiAktualisieren(){
   TON.karte();btnText('bTon','Ton',tonAn?'an':'aus');
   // Hinweiszeile (blendet nach 6 s aus)
   let z;
-  if(phase==='aufstellung')z=(BU&&angr()===0?'Stelle deine Truppen vor die Burg. Wähle eine Einheit und tippe auf das Tor oder die Mauer: Dann stehen Rammbock und Leitern bereit.':WA&&angr()===0?'Stelle deine Truppen rings um die Stadt. Wähle eine Einheit und tippe auf Tor oder Mauer: Dann stehen Rammbock und Leitern bereit.':'Ziehe deine Einheiten. Dann: Beginnen.')+(NACHT?' '+NACHT_TEXT():WET!=='klar'?' '+WET_TEXT[WET]:'');
+  if(phase==='aufstellung')z=(BU&&angr()===0?'Stelle deine Truppen vor die Burg. Wähle eine Einheit und tippe auf das Tor oder die Mauer: '+(BRE&&BRE.gr.length?'Am Tor hilft der Rammbock. Vor der Mauer liegt ein Graben: erst Faschinen hinein, dann Leitern.':'Dann stehen Rammbock und Leitern bereit.'):WA&&angr()===0?'Stelle deine Truppen rings um die Stadt. Wähle eine Einheit und tippe auf Tor oder Mauer: Dann stehen Rammbock und Leitern bereit.':'Ziehe deine Einheiten. Dann: Beginnen.')+(NACHT?' '+NACHT_TEXT():WET!=='klar'?' '+WET_TEXT[WET]:'');
   else if(phase==='schlacht'&&(NACHT||WET!=='klar')&&!pausiert&&schlachtZ<7)z=NACHT?NACHT_TEXT():WET_TEXT[WET];
   else if(phase==='ende')z=ergebnis==='sieg'?'Das Feld gehört '+SEITE[0]+'.':SEITE[0]+' ist geschlagen.';
   else if(pausiert)z='Pause';

@@ -59,7 +59,7 @@ function fpSchreck(v,w){   // w: Gewicht des Einschlags (Moralpunkte vor Sättig
   if(!v.ele&&!v.engaged&&v.flank<=1&&v.strength>=v.np*W.frisch)d=Math.min(d,Math.max(0,v.morale-fpBoden(v)));
   v.morale-=d;v.beschuss=Math.max(v.beschuss,W.unruhe);zaehler.schreck=(zaehler.schreck||0)+d;
 }
-const fpGeraet=v=>{const q=v.wA;if(!q||q.offen||v.side===WA.seite)return'';return WA.towU===v?'turm':q.k?(WA.lad&&!q.leiter?'leiter':''):WA.ram&&!WA.nz&&!v.ele?'ramme':'';};
+const fpGeraet=v=>{const q=v.wA;if(!q||q.offen||v.side===WA.seite)return'';const g=v.gr&&!v.gr.holt?v.gr.art:'';return WA.towU===v?'turm':q.k?(g==='lad'&&!q.leiter?'leiter':''):g==='ram'&&!v.ele?'ramme':'';};   // nur was der Trupp wirklich trägt (31.12.: „Die Leitern brennen“ beim Faschinenfüllen)
 function fpBrennt(x,z,h,dauer,u){FPB.push({x,z,h,u:u||null,bis:spielzeit+dauer});if(FPB.length>12)FPB.shift();}
 function fpHitze(v,g,w){
   const W=FEUERPFEIL;v.fpG=(v.fpG||0)+w*(g==='leiter'?1:W.haut);if(v.fpG<W[g])return;v.fpG=0;const ich=v.side===0;

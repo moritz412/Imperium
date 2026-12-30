@@ -1,6 +1,6 @@
 // node -r ./cloud.js burgkampf_t.js [port] [teile] – Burgkampf: Breschen, Graben, Aufstellung, Schutz (Setzschilde, Schirme, Deckungsfeuer), Gerätebedienung, Zielzeichen.
-// teile: Auswahl aus b (Bresche), g (Graben), a (Aufstellung), s (Schutz), h (Handhabung), z (Zielzeichen). BILD=<ordner> für Bilder. Echtes iPad ist nicht getestet.
-const {chromium}=require('playwright');const PORT=process.argv[2]||process.env.PORT||'8772',TEILE=process.argv[3]||'bgashz';
+// teile: Auswahl aus b (Bresche), g (Graben), a (Aufstellung), s (Schutz), h (Handhabung), z (Zielzeichen), k (Kolonne vor dem Tor). BILD=<ordner> für Bilder. Echtes iPad ist nicht getestet.
+const {chromium}=require('playwright');const PORT=process.argv[2]||process.env.PORT||'8772',TEILE=process.argv[3]||'bgashzk';
 const ok=(n,c,i='')=>console.log((c?'PASS ':'FAIL ')+n+(i!==''?'  '+JSON.stringify(i):''));
 (async()=>{const b=await chromium.launch(),errs=[];
  const seite=async(art,st,q='')=>{const p=await b.newPage({viewport:{width:1180,height:820}});p.setDefaultTimeout(600000);p.on('pageerror',e=>errs.push(art+': '+e.message));await p.route(/fonts\.g/,r=>r.abort());
@@ -64,7 +64,7 @@ const ok=(n,c,i='')=>console.log((c?'PASS ':'FAIL ')+n+(i!==''?'  '+JSON.stringi
  /* ---- Gerät bedienen: echte Tippfolgen ---- */
  if(TEILE.includes('h')){const p=await seite('hoehe',2);
   const Z=()=>p.evaluate(()=>{const S=SCHLACHT,G=S._ger;return{frei:G.frei&&G.frei.id,g:G.L.map(g=>({id:g.id,art:g.art,u:g.u?g.u.i:-1})),u:S.units.map(u=>({wA:u.wA?u.wA.id:u.vorQ?u.vorQ.id:-1,gr:u.gr?u.gr.id:''})),z:S._sb.liste().map(e=>{const r=e.el.getBoundingClientRect();return{id:e.g.id,art:e.art,st:e.st,x:r.left+r.width/2,y:r.top+r.height/2};})};});
-  const warte=()=>p.waitForTimeout(1600);
+  const warte=async()=>{await p.waitForTimeout(600);await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(r)))));};   // Zeichen werden je Bild gesetzt; auf langsamen Rechnern reicht eine feste Pause nicht
   const tipp=async(x,y)=>{await p.mouse.click(x,y);await warte();};
   const geraet=async id=>{const z=(await Z()).z.find(e=>e.id===id);if(!z)return false;await tipp(z.x,z.y);return true;};
   const karte=async i=>{const c=await p.evaluate(i=>{const d=document.querySelectorAll('#karten .karte')[SCHLACHT.units.filter(u=>u.side===0).findIndex(u=>u.i===i)];if(!d)return null;const r=d.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height*.6];},i);await tipp(c[0],c[1]);};
@@ -99,4 +99,9 @@ const ok=(n,c,i='')=>console.log((c?'PASS ':'FAIL ')+n+(i!==''?'  '+JSON.stringi
      return SCHLACHT._zz.liste().map(e=>e.el.getBoundingClientRect()).filter(a=>L.some(b=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top)).length+'/'+SCHLACHT._zz.liste().length;});r.push(u);
    if(process.env.BILD||1)await p.screenshot({path:`/tmp/bild_zz_${art}_${d}.png`});}
   const L=r.filter(x=>typeof x==='string');ok(`${art}: Zielzeichen überdecken weder Leiste noch Hinweis`,L.length>0&&L.every(x=>x.startsWith('0/')),L);await p.close();}
+ /* ---- Kolonne vor dem Tor: vier Trupps aufs Tor, kein Haufen auf der Brücke ---- */
+ if(TEILE.includes('k'))for(const art of['hoehe','ring','castello']){const p=await seite(art,2);await hilfen(p);
+  const r=await p.evaluate(()=>{const S=SCHLACHT;H.neu();const L=H.nah().slice(0,4),T=S._wa.L.find(q=>!q.k&&q.ring===0),D=[];H.nurLassen(L);L.forEach(i=>S._stB(i,T));S.rechne(45,1/20);
+    const P=L.map(i=>[S.units[i].cx,S.units[i].cz]);P.forEach((a,i)=>P.slice(i+1).forEach(b=>D.push(Math.hypot(a[0]-b[0],a[1]-b[1]))));return{n:L.length,warten:L.filter(i=>S.units[i].wQ).length,abstand:+Math.min(...D).toFixed(1),amTor:P.filter(a=>Math.hypot(a[0]-T.x,a[1]-T.z)<22).length};});
+  ok(`${art}: vier Trupps aufs Tor = einer vorn, die anderen dahinter in der Reihe`,r.warten===r.n-1&&r.abstand>5&&r.amTor<=1,r);await p.close();}
  ok('Keine Seitenfehler',errs.length===0,errs.slice(0,4));await b.close();})().catch(e=>{console.log('ABBRUCH',(e.stack||e.message).slice(0,900));process.exit(1);});
