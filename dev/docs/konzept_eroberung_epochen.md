@@ -200,6 +200,8 @@ Jede Etappe ist für sich veröffentlichbar. Bis Etappe 4 ändert sich an den Re
 
 ## 17. Entscheidungen für Moritz
 
+**Angenommen am 30.12. („Klingt gut“), alle fünf wie empfohlen.**
+
 1. **Begriffe:** Orte heißen künftig „Ort“, Regionen „Provinz“. Empfehlung: ja.
 2. **Stufen wie in Abschnitt 3** statt eines harten Schnitts ab dem Mittelalter. Empfehlung: Stufen.
 3. **Kernland geschützt.** Empfehlung: ja.

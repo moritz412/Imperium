@@ -6,7 +6,7 @@
 > **Ableger Städte Roms:** eigener Backlog in `dev/staedte/BACKLOG.md`.
 
 ## Wartet auf Moritz
-- **Erobern nach Epochen** (Konzept `docs/konzept_eroberung_epochen.md`, 30.12.): fünf Entscheidungen in Abschnitt 17. Danach Etappe 0 (Messbasis). Nichts eingebaut.
+- **Erobern nach Epochen** (Konzept `docs/konzept_eroberung_epochen.md`, 30.12.): Entscheidungen angenommen (30.12.). Etappe 0 (Messbasis) läuft in `wt/mess`. Nichts eingebaut.
 - **Probeviertel noch einmal ansehen**: Das Punktmuster beim Überblenden ist weg. Bitte Seite neu laden und auf iPad und iPhone einmal messen: https://claude.ai/artifact/9VL8wL8jtrRh9xABTP6da1
 - Spielprotokoll nach einer Schlacht schicken: Einstellungen, Grafik, Spielprotokoll, Kopieren. Zeigt Bildrate, Ruckler und Abstürze auf deinen Geräten.
 - Seeschlacht ausprobieren: Steuerung und Tempo in der Freien Schlacht prüfen, bevor sie fest in die Kampagne kommt.
