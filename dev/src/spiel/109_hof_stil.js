@@ -4,6 +4,7 @@
 /* Gemälde bleibt sichtbar, hinter jeder Schrift ein eigener Schatten */
 #szene .hfbg{background-position:50% 24%;filter:contrast(1.05) saturate(1.06)}#szene .hfv{background:linear-gradient(#0d0a07d8 0,#0d0a0760 17%,#0d0a0718 40%,#0d0a07c0 62%,#0d0a07f4 82%,var(--ui-grund));box-shadow:inset 0 0 150px 20px #0d0a07c0}
 .hfk h1{font:700 40px/1.05 var(--ui-titel);text-shadow:0 2px 14px #000,0 0 4px #000}.hfk p{margin-top:5px!important;font:500 17px/1.3 var(--ui-text);color:var(--ui-hell);text-shadow:0 1px 4px #000,0 0 12px #000;max-width:760px}.hfk p b{color:var(--ui-gut)}
+#szene .hzv .stl,#szene .hzw button{min-height:44px}
 #szene .hzn{top:100px;z-index:2}#szene .hzn button{font-size:18px;min-height:44px;text-shadow:0 1px 5px #000,0 0 10px #000}
 #szene .hfu,#szene.hfu .hfk{max-width:none}
 .hfbox{box-sizing:border-box;border-radius:var(--ui-radius);background:linear-gradient(#1d1812e8,#14100cf2);border:1px solid #e8c98a30;box-shadow:0 10px 26px #0009;padding:14px 18px;color:var(--ui-elfenbein);font:500 17px/1.35 var(--ui-text)}
