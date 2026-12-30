@@ -1,0 +1,8 @@
+167 Pakete, 21 Bewegungssätze, 8989 Paket-Clips, 181354 Bilder gerechnet
+PASS jede erreichbare Bewegung hat in jedem Paket eine gültige Zeile  []
+PASS kein Paket spricht Knochen an, die sein Bewegungssatz nicht hat  []
+PASS Sturz, Hieb, Treffer und Gang fallen nirgends still auf „stehen“ zurück  {"n":0,"bsp":[]}
+PASS Maße je Clipbild (Gelenkhöhe, Boden, Gliedlänge) in allen Paketen möglich  {"n":0,"bsp":[]}
+PASS keine zwei Haltungen Lebender mit mehr als 120° Hüftdrehung  []
+5/5
+ENDE 0 nach 1 s
