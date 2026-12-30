@@ -1,0 +1,10 @@
+PASS Anzeige im Familienreiter + Auswahl  {"law0":"best","opts":["prim","sen"],"box":true,"txt":true,"rows":2,"cust":"best"}
+PASS Wechsel mit Kosten (Gold, Adel, Ordnung)  {"k":"prim","law":"prim","dg":150,"cg":150,"da":-12,"ca":-12,"mod":-1,"co":-1,"set":1,"T":true}
+PASS Sperre 30 Runden  {"w":"Erst in 30 Runden wieder möglich.","r":false}
+PASS Gesperrt bei Regentschaft/Thronstreit  {"w1":"Während einer Regentschaft kann das Hausgesetz nicht geändert werden.","w2":"Erst muss der Thronstreit beendet sein.","w3":""}
+PASS Erbe richtet sich nach Gesetz (sen vs prim)  {"d":{"law":"sen","heir":"Sextus","heirAge":41,"isKid":false,"kids":2,"kin":3},"d2":{"heir":"Marcus","isKid":true}}
+PASS Zeitsprung behält Wahl, Speichern/Laden  {"afterJump":"sal","loaded":"sal","lawT":-30,"set":1}
+PASS Alter Spielstand ohne Felder, 2 Runden  ok "" T3
+PASS Keine Seiten-/Konsolenfehler
+FAM3 8/8
+ENDE 0 nach 61 s

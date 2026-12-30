@@ -1,0 +1,10 @@
+{"prov":true,"provTxt":"Bekehrung zu Götter Roms und Griechenlands 20 % · +0,6 je Runde · fertig in etwa 134 RundenGrundwert 0,6Ein Gotteshaus (Tempel) brächte +1,6 je Runde.","hof":true,"tol1":1,"tolLocked":false,"tol2":1,"map":true,"dip":true,"missMig":true,"missLeft":0}
+PASS Provinz: Bekehrung mit Rate/Restrunden  Bekehrung zu Götter Roms und Griechenlands 20 % · +0,6 je Runde · fertig in etwa 134 RundenGrundwert 0,6Ein Gotteshaus (Tempel) brächte +1,6 je Runde.
+PASS Hof-Glaubensreiter
+FAIL Toleranzwechsel + Sperre  [1,false,1]
+PASS Religionskarte mit Legende
+PASS Diplomatie zeigt Glaubenspolitik
+PASS Alter Stand mit P.miss  [0,null]
+PASS Keine Fehler
+GLAUBE 6/7
+ENDE 0 nach 66 s
