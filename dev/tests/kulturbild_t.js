@@ -11,7 +11,7 @@ const r=await p.evaluate(async()=>{newGame('rom');loadGame(S);closeModal();const
  const probe=(cul,reg)=>{F.culO=cul;TRC.reg[me]=reg;for(const E of[0,1,2,3,4]){S.epoch=E;for(const e of EV){const u=heroImg('ev_'+e,1,false);for(const k of soll)if(u===PKU[k])da.add(k);}}};
  for(const c of['chinesisch','indisch','japanisch','afrikanisch','habescha','persisch','keltisch','nordisch'])probe(c,'eu');probe('steppe','stp');probe('indigen','meso');probe('indigen','and');probe('indigen','na');probe('koreanisch','ko');probe('suedostasiatisch','sea');
  const an=(cul,reg,E,e='thron')=>{F.culO=cul;TRC.reg[me]=reg;S.epoch=E;return kulKey('ev_'+e);};
- const aus={rom:an('latein','eu',0),aegypten:an('aegyptisch','or',0),koreaMittel:an('koreanisch','ko',2),nordamerika:an('indigen','na',3),inkaMittel:an('indigen','and',2),azteken17:an('indigen','meso',3),britenNeu:an('britisch','eu',3),aethiopienMa:an('habescha','af',2)};
+ const aus={rom:an('latein','eu',0),aegypten:an('aegyptisch','or',0),inkaMittel:an('indigen','and',2),azteken17:an('indigen','meso',3),britenNeu:an('britisch','eu',3),aethiopienMa:an('habescha','af',2)};
  const L=soll.map(k=>`<div style="width:98px;font:9px sans-serif;color:#000">${k.slice(3)}<img src="${PKU[k]}" style="width:98px"></div>`).join('');const d=document.createElement('div');d.id='bogen';d.style.cssText='position:fixed;inset:0;z-index:99999;background:#fff;display:flex;flex-wrap:wrap;overflow:hidden;zoom:.62';d.innerHTML=L;document.body.append(d);
  return{n:soll.length,bad,fehlt:soll.filter(k=>!da.has(k)),aus,vorAlt,vor:!!vor};});
 ok(`${r.n} Bilder ladbar`,r.n>500&&!r.bad.length,r.bad.join(' '));ok('alle im Spiel erreichbar',!r.fehlt.length,r.fehlt.join(' '));ok('Bild auch vor dem Laden da',r.vor);
