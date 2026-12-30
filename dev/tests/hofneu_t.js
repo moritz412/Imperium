@@ -25,8 +25,8 @@ const hof=async t=>{await zurKarte();await tipp('[data-lt="hof"]',1800);if(t)awa
 const partie=(f,e)=>js(([f,e])=>{try{SZ.weg();}catch(x){}closeModal();newGame(f);const me=S.player;S.fac[me].alive=true;S.fac[me].born=true;S.epoch=e;S.fac[me].epoch=e;
   const rx={heian:/Japan|Hons|Kans|Kant|Kyu/i,osmanen:/Anatol|Kleinasi|Bithyn|Phryg/i,briten:/Brit|England/i}[f];if(rx&&!provsOf(me).length){let n=0;PROV_DEF.forEach((q,i)=>{if(n<5&&isAct(i)&&(rx.test(q.name)||rx.test((REG[q.reg]||{}).name||''))){S.prov[i].owner=me;n++;}});}
   loadGame(S);closeModal();window.save=()=>true;window.cloudSave=()=>{};window.showEvent=(E,c,n)=>n&&n();for(const x of PLAYABLE)if(x!==me&&S.fac[x]&&S.fac[x].alive&&provsOf(x).length)S.fac[me].met=Object.assign(S.fac[me].met||{},{[x]:1});
-  let n=0;const c=capitalOf(me);if(c!=null&&ADJ[c])for(const i of ADJ[c])if(n<3&&S.prov[i].owner==='frei'&&!isSeaLink(c,i)){S.prov[i].owner=me;n++;}try{refreshOwnership();}catch(x){}S.fac[me].gold=20000;S.turn=40;refresh();},[f,e]);
-await partie('rom',0);await p.waitForTimeout(8000);
+  let n=0;const c=capitalOf(me);if(c!=null&&ADJ[c])for(const i of ADJ[c])if(n<3&&S.prov[i].owner==='frei'&&!isSeaLink(c,i)){S.prov[i].owner=me;n++;}try{refreshOwnership();}catch(x){}S.fac[me].gold=20000;S.turn=40;refresh();},[f,e]).then(async()=>{await p.waitForTimeout(3000);await p.waitForFunction(()=>document.getElementById('loading').hidden,null,{timeout:400000,polling:1000});});
+await partie('rom',0);await p.waitForTimeout(5000);
 
 // ---------- 1. Vier Seiten ----------
 await zurKarte();console.log('  oben am Hof-Knopf:',await js(()=>{const r=document.querySelector('[data-lt="hof"]').getBoundingClientRect(),e=document.elementFromPoint(r.x+r.width/2,r.y+Math.min(r.height/2,30));return e?e.id+' '+e.className+' '+(e.closest('[id]')||{}).id:'';}));await hof();await ist('Hof öffnet den Saal (Ämter)',/\bhsz\b/);
@@ -52,6 +52,10 @@ await js(()=>{const me=S.player,c=capitalOf(me);if(!dynGenArmies(me).length)S.ar
 await tipp(`#szene [data-u="gen:${k}"]`);await ist('Person: Heer führen, Auswahl',/wahl/);await wahl(0);ok('Kind führt ein Heer',await js(()=>S.armies.some(a=>a.gen&&a.gen.fam===__k)));
 await tipp(`#szene [data-u="gov:${k}"]`);await wahl(0);ok('Kind wird Statthalter',await js(()=>Object.values(govsOf(S.player)).some(G=>G&&G.fam===__k)));
 await tipp(`#szene [data-u="wed:${k}"]`);await ist('Person: verheiraten, Auswahl',/wahl/);await wahl(0);ok('Kind heiratet',await js(()=>!!dynPool(dynOf(S.player)).find(x=>x.id===__k).sp));
+// Gunst und Botschaft (altes Personenblatt)
+const l1=await js(()=>loyOf(dynPool(dynOf(S.player)).find(x=>x.id===__k)));await tipp(`#szene [data-u="gunst:${k}"]`);ok('Person: Ehrengeschenk',await js(()=>loyOf(dynPool(dynOf(S.player)).find(x=>x.id===__k)))>l1);
+await js(()=>{const q=dynPool(dynOf(S.player)).find(x=>x.id===__k);delete q.job;szPerson(__k);});await p.waitForTimeout(900);
+await tipp(`#szene [data-u="amb:${k}"]`);await ist('Person: Botschafter, Auswahl',/wahl/);if(await wahl(0)){ok('Person: Botschafter entsenden',await js(()=>(dynPool(dynOf(S.player)).find(x=>x.id===__k).job||{}).k==='amb'));await tipp(`#szene [data-u="ambx:${k}"]`);ok('Person: Botschafter zurückrufen',await js(()=>!dynPool(dynOf(S.player)).find(x=>x.id===__k).job));}else{console.log('  Botschafter: kein Reich in Reichweite, nicht durchgespielt');await tipp('#szene .hzv [data-nein]');}
 await X();await ist('✕ → Stammbaum',/stsm/);await tipp(`#szene [data-u="person:${j}"]`,1500);
 await tipp(`#szene [data-u="bet:${j}"]`);const bet=await js(()=>!!document.querySelector('#szene .hzv [data-i]:not([disabled])'));if(bet){await wahl(0);ok('Kind verloben',await js(()=>!!dynPool(dynOf(S.player)).find(x=>x.id===__j).bet));await tipp(`#szene [data-u="unbet:${j}"]`);await wahl(0);ok('Verlobung lösen',await js(()=>!dynPool(dynOf(S.player)).find(x=>x.id===__j).bet));}else{ok('Verloben: Auswahl offen (kein Haus willig, nicht durchgespielt)',/wahl/.test(await wo()),await wo());await tipp('#szene .hzv [data-nein]');}
 await X();await X();await ist('✕ ✕ → Familie',/hz-fam/);
@@ -59,6 +63,8 @@ await tipp('#szene [data-hz="gesetz"]',1500);await ist('Familie → Hausgesetz',
 const l0=await js(()=>lawOf(S.player));await tipp('#szene [data-u^="law:"]',1500);ok('Hausgesetz ändern',await js(()=>lawOf(S.player))!==l0);await X();await ist('✕ → Familie (Gesetz)',/hz-fam/);
 await js(()=>{dynOf(S.player).ruler.sp=null;dynOf(S.player).ruler.age=30;});await hof('fam');await tipp('#szene [data-hz="ehe"]');await ist('Ehe stiften: Auswahl',/wahl/);await wahl(0);ok('Herrscher heiratet',await js(()=>!!dynOf(S.player).ruler.sp));
 await js(()=>{const D=dynOf(S.player);D.kids=[];D.ruler.sp=Object.assign(D.ruler.sp,{age:50});D.ruler.age=55;});await hof('fam');if(await tipp('#szene [data-hz="adopt"]')){await wahl(0);ok('Erben adoptieren',await js(()=>dynOf(S.player).kids.length>0));}else ok('Erben adoptieren',false,await wo());
+
+await js(()=>{const D=dynOf(S.player);D.kids=[];D.ruler.sp=null;D.ruler.age=55;});await hof('fam');ok('Unverheiratet ohne Erben: Ehe und Adoption',await js(()=>!!document.querySelector('#szene [data-hz="ehe"]')&&(!adoptCands(S.player).length||!!document.querySelector('#szene [data-hz="adopt"]'))));
 
 // ---------- 3. Stände und Völker ----------
 await hof('pol');await ist('Stände',/hz-pol/);await foto('rom_staende');
@@ -90,11 +96,14 @@ ok('Region: Karte „Statthalter ernennen“',await tipp('Statthalter ernennen',
 await zurKarte();await js(()=>{const me=S.player,c=capitalOf(me);if(hofHeere(me).length<2)S.armies.push({id:9998,f:me,p:c,units:[{t:'inf',hp:100}],mp:2,name:'Zweites Heer'});zeigeFeldherr(hofHeere(me)[0].id);});await p.waitForTimeout(1500);
 ok('Heer-Tafel zeigt Feldherrn mit Erfahrung',await js(()=>LTAB==='profil'&&!!document.querySelector('.lerf')));await foto('rom_feldherr');
 const u0=await js(()=>UI.army);await tipp('[data-lt^="gsel:"]',1500);ok('Tafel: zum anderen Feldherrn wechseln',await js(()=>UI.army)!==u0);
+// Feldherr mit Ehrentitel: Treue, Geschenk, Landgut (früher Feldherren-Seite)
+await js(()=>{const a=getArmy(UI.army);genOf(a).hon=1;fhMig(a.gen);LTAB='profil';refresh();});await p.waitForTimeout(900);
+if(await js(()=>pk2F()&&fhOk(getArmy(UI.army)))){const t0=await js(()=>fhMig(getArmy(UI.army).gen).loy=50);await tipp('[data-pk2^="fhg:"]');ok('Feldherr beschenken',await js(()=>getArmy(UI.army).gen.loy)>t0);ok('Feldherr: Landgut, Einheirat, Ehrgeiz erreichbar',await js(()=>!!document.querySelector('#lst [data-pk2^="fhl:"]')&&!!document.querySelector('#lst [data-pk2^="fh:"]')));await foto('rom_feldherr_treue');}else console.log('  Feldherrnpflege in dieser Epoche aus, nicht durchgespielt');
 // ---------- 7. Geheimes über Diplomatie ----------
 await zurKarte();await tipp('[data-lt="dipl"]',3000);ok('Diplomatie: „Geheimes“',await tipp('#szene [data-dw="geh"]',1800));await ist('→ Geheime Aufträge',/^(?!karte)/);await foto('rom_geheim');await X();await ist('✕ → Diplomatiekarte',/dkarte/);
 
 // ---------- 8. Rat in der Lage ----------
-await zurKarte();await js(()=>{S.rat=S.rat||{L:[]};S.rat.L=[1,2,3].map(i=>({id:900+i,o:'kanzler',txt:'Vorschlag Nummer '+i,why:['Grund'],urg:3,vo:'x',act:{k:'res'},cost:0}));S.fac[S.player].res=null;szLage();});await p.waitForTimeout(3000);await foto('rom_lage_rat');
+await zurKarte();await js(()=>{S.rat=S.rat||{L:[]};S.rat.cd=S.rat.cd||{};S.rat.L=[1,2,3].map(i=>({id:900+i,o:'kanzler',txt:'Vorschlag Nummer '+i,why:['Grund'],urg:3,vo:'x',act:{k:'res'},cost:0}));S.fac[S.player].res=null;szLage();});await p.waitForTimeout(3000);await foto('rom_lage_rat');
 ok('Vorschläge des Rats als Karten',await js(()=>document.querySelectorAll('#szene .lgc.rat').length===3));
 await tipp('#szene [data-lr^="later:"]',1200);ok('Rat: Später',await js(()=>S.rat.L.length===2));await tipp('#szene [data-lr^="never:"]',1200);ok('Rat: Nie mehr',await js(()=>S.rat.L.length===1));
 await tipp('#szene [data-lr^="ok:"]',1800);ok('Rat: Annehmen',await js(()=>S.rat.L.length===0));
@@ -116,5 +125,7 @@ for(const[n,f,e]of[['rom','rom',0],['china','qin',0],['japan','heian',2],['osman
   for(const[s,auf]of[['amt',"openHof('hof')"],['fam',"openHof('fam')"],['staende',"openHof('pol')"],['glaube',"openHof('kir')"],['statthalter',"szGov(PROV_DEF[provsOf(S.player)[0]].reg)"],['lage',"szLage()"]]){
     await zurKarte();await js(auf);await p.waitForTimeout(1200);await foto(`${n}_${s}`);const M=await messen();ok(`${n} ${s}: Schrift ≥ 14 px`,!M.klein.length,M.klein.slice(0,4));ok(`${n} ${s}: lesbar (hell, Schatten oder Fläche)`,!M.matt.length,M.matt.slice(0,4));}}
 
+await partie('rom',0);await p.waitForTimeout(2000);
+for(const[s,auf]of[['stamm','szStamm()'],['person','szPerson(dynOf(S.player).ruler.id)'],['gesetz','szGesetz()'],['voelker','szVoelker()'],['kirche','szKirche()'],['govl','szGovListe()']]){await zurKarte();await js(auf);await p.waitForTimeout(1500);await foto(`u_${s}`);const M=await messen();ok(`Unterseite ${s}: Schrift ≥ 14 px`,!M.klein.length,M.klein.slice(0,4));}
 ok('Keine Skriptfehler',!errs.length,errs.slice(0,5));
 console.log(`${R.filter(x=>x).length}/${R.length}`);await b.close();process.exit(R.every(x=>x)?0:1);})();

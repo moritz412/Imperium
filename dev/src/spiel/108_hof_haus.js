@@ -38,20 +38,28 @@ function personHtml(){const f=S.player,D=dynOf(f),M=dynAll(D),R=D.ruler,p=PSZ.id
   if(p.age>=6&&p.age<16&&!p.sp&&!p.bet&&p.spOf==null)L.push(['bet',`Verloben · ${zahl(betCost())} Gold`,'']);
   if(p.bet)L.push(['unbet','Verlobung lösen','Beziehung −20']);
   if(p===R)L.push(['fam','Ehe, Erziehung und Erbe','Auf der Seite Familie']);else if(p.age<6)L.push(['','','Ab 6 Jahren kann das Kind verlobt werden, ab 16 ein Amt übernehmen.']);
+  // Gunst und Botschaft (früher unten im alten Personenblatt)
+  const gunst=p!==R&&p.age>=16&&p.spOf==null;
+  if(gunst){const gc=giftCost(),cd=(p.giftT||-99)+10-S.turn;L.push(cd>0?['','',`Ehrengeschenk wieder in ${cd} Runden.`]:S.fac[f].gold<gc?['','',`Ein Ehrengeschenk kostet ${zahl(gc)} Gold.`]:['gunst',`Ehrengeschenk · ${zahl(gc)} Gold`,'Treue +15']);
+    if(!p.job)L.push(['amb','Als Botschafter entsenden','']);else if(p.job.k==='amb')L.push(['ambx','Botschafter zurückrufen','']);}
   let haupt=true;const akt=L.map(([k,n,s])=>{if(!k)return`<small>${s}</small>`;const c=haupt&&k!=='unbet'&&k!=='fam'?'hkt':'hfl';if(c==='hkt')haupt=false;return`<button class="${c}${k==='unbet'?' hart':''}" data-u="${k}:${p.id}">${n}</button>${s?`<small>${s}</small>`:''}`;}).join('');
+  const treue=gunst?`${Math.round(loyOf(p))}, ${esc(loyTxt(Math.round(loyOf(p))))}${p.kenner&&FACTIONS[p.kenner]?`. Kennt den Hof von ${esc(FACTIONS[p.kenner].name)}`:''}`:'';
   return`${hofGrund(heroImg('ev_thron',1,true))}${hofKopfzeile(esc(p.n),`${esc(p===R?(p.sex==='f'?'Herrscherin':'Herrscher'):relOf(D,p,M))}, ${Math.floor(p.age)} Jahre, Haus der ${esc(D.house)}${erbe?'. <b>Erbt den Thron.</b>':''}`)}
-   <i class="psb">${hzPort(f,p)}</i><section class="hfbox psf">${fakten}</section><div class="gva">${akt}</div>`;}
+   <i class="psb">${hzPort(f,p)}</i><section class="hfbox psf">${fakten}${row('Treue',treue)}</section><div class="gva">${akt}</div>`;}
 function szPerson(id){const D=dynOf(S.player);if(id!==D.ruler.id&&!dynPool(D).some(x=>x.id===id)){szHof2('fam');return;}PSZ.id=id;closeModal();hofUnter('person:'+id,'pssz',personHtml(),()=>szPerson(id));}
 // Aufträge an eine Person: dieselben Auswahlen wie früher, als Tafel über der Seite
 function psWahl(f,p,k){const neu=()=>{renderTop();szPerson(p.id);},wahl=(t,rows,tu)=>rows.length?hzWahl(t,rows.map(r=>({n:r.n,s:r.s,b:r.b,zu:r.zu,fn:()=>{tu(r);AUDIO.sfx('build');neu();}}))):toast('Keine Auswahl möglich.'),ic=x=>`<i class="vic">${SIEG(x)}</i>`,wap=g=>g?`<span class="crest" style="${cst(g)}"></span>`:ic('ring');
   if(k==='gen')wahl(`${p.n} als Feldherr`,dynGenArmies(f).sort((a,b)=>b.units.length-a.units.length).map(a=>({a,n:a.name,s:`${a.units.length} ${a.units.length===1?'Einheit':'Einheiten'} in ${PROV_DEF[a.p].name}, bisher ${genOf(a).n} (Stufe ${genOf(a).lvl||1})`,b:ic('krieg')})),r=>dynMakeGen(f,p,r.a.id));
   else if(k==='gov')wahl(`${p.n} als Statthalter`,dynRegs(f).map(r=>{const G=govOf(f,r),n=regOwn(f,r).length;return{r,n:REG[r].name,s:`${govOrte(n)}, ${G?'bisher '+G.n:'noch ohne Statthalter'}`,b:ic('brief')};}),x=>dynMakeGov(f,p,x.r));
   else if(k==='wed'){const own=kidWedOk(f,p,null);wahl(`${p.n} verheiraten`,[{g:null,n:'Eigener Adel',s:'Kostenlos, 4 Runden mehr Ordnung',b:wap(null),zu:!own.ok}].concat(marryTargets(f).map(g=>{const c=kidWedOk(f,p,g);return{g,n:FACTIONS[g].name,s:c.ok?`${marryCost()} Gold, Beziehung +${WED_REL}, die Häuser sind verschwägert`:c.why,b:wap(g),zu:!c.ok};})),r=>kidWed(f,p,r.g));}
+  else if(k==='amb')wahl(`${p.n} als Botschafter`,rivals(f).filter(g=>g!=='horde'&&knows(g)&&inContact(f,g)&&!atWar(f,g)).map(g=>{const c=ambOk(f,p,g);return{g,n:FACTIONS[g].name,s:c.ok?`Beziehung +1 je Runde bis +${p.kenner===g?30:20}${p.kenner===g?' (kennt diesen Hof: doppelt)':''}, genaue Kenntnis des fremden Hauses`:c.why,b:wap(g),zu:!c.ok};}),r=>{p.job={k:'amb',g:r.g};loyAdd(p,5);addLog(`${p.n} geht als Botschafter an den Hof von ${FACTIONS[r.g].name}.`,true,'good');});
   else if(k==='bet')wahl(`${p.n} verloben`,marryTargets(f).map(g=>{const c=dynBetOk(f,p,g);return{g,n:FACTIONS[g].name,s:c.ok?`Haus der ${dynOf(g).house}, ${betCost()} Gold, Beziehung +10, bei der Hochzeit +15`:c.why,b:wap(g),zu:!c.ok};}),r=>dynBetroth(f,p,r.g));}
 function psKlick(k,id){const f=S.player,D=dynOf(f),p=id===D.ruler.id?D.ruler:dynPool(D).find(x=>x.id===id);if(!p)return;
   if(k==='person'){szPerson(id);return;}if(k==='fam'){HZ.fam=D.ruler.id;szHof2('fam');return;}
   if(k==='erbe'){D.heir=id;const h=dynHeir(f);toast(h?`${h.n} ist nun Erbe`:'Erbe bestimmt');szPerson(id);}
   else if(k==='unbet'){hzWahl(`Verlobung von ${p.n} lösen?`,[{n:'Verlobung lösen',s:'Beziehung −20',b:`<i class="vic">${SIEG('ring')}</i>`,fn:()=>{dynUnbet(f,p);renderTop();szPerson(id);}}]);}
+  else if(k==='gunst'){const c=giftCost();if(S.fac[f].gold>=c){S.fac[f].gold-=c;p.giftT=S.turn;loyAdd(p,15);AUDIO.sfx('recruit');renderTop();}szPerson(id);}
+  else if(k==='ambx'){delete p.job;szPerson(id);}
   else psWahl(f,p,k);}
 
 // ---------- Hausgesetz ----------
