@@ -31,21 +31,21 @@ const tlMat=new THREE.ShaderMaterial({uniforms:TLU,transparent:true,depthWrite:f
 varying vec2 vU,vR,vH;varying vec4 vD;varying vec3 vS;varying float vN;${SONNE_AN?'varying float vSo;uniform sampler2D uSonK;':''}
 void main(){float s0=aC.x,al=aC.y,ty=aC.z,se=aC.w,L=aB.w,ag=(abs(ty-6.)<.5?uT2:uT)-aA.w;
 if(ag<0.||ag>=L){gl_Position=vec4(2.,2.,2.,1.);return;}
-float t=ag/L,w=s0,a=al,g=mix(aD.x,aD.y,t),k=.9,ky=1.8;vec3 p=aA.xyz,v=aB.xyz;bool wolke=ty<1.5||(ty>3.5&&ty<4.5)||ty>7.5;
+float t=ag/L,w=s0,a=al,g=mix(aD.x,aD.y,t),k=.9,ky=1.8;vec3 p=aA.xyz,v=aB.xyz;float fl=abs(fract(ty)-.25)<.01?.45:1.;bool wolke=ty<1.5||(ty>3.5&&ty<4.5)||ty>7.5;
 if(wolke){float f=(1.-exp(-k*ag))/k,wf=ty<.5?.5:ty<1.5?.38:ty<4.5?.6:.3;p.xz+=v.xz*f+uW*wf*(ag-f);p.y+=v.y*(1.-exp(-ky*ag))/ky+(ty>.5?.07*ag:0.);
-  p.xz+=vec2(sin(ag*.9+se*40.),cos(ag*.7+se*23.))*min(ag*.12,.5);w=s0*(.55+1.5*t+.6*sqrt(t));a*=min(1.,t*9.)*(1.-t)*(ty>.5&&ty<1.5?1.+.5*t:1.);p.y=max(p.y,g+w*.24);}
+  p.xz+=vec2(sin(ag*.9+se*40.),cos(ag*.7+se*23.))*min(ag*.12,.5);w=s0*(.55+1.5*t+.6*sqrt(t));a*=min(1.,t*9.)*(1.-t)*(ty>.5&&ty<1.5?1.+.5*t:1.);p.y=max(p.y,g+w*.24*(fl<1.?.4:1.));}
 else if(ty<2.5){p+=v*ag;a*=1.-t;}
 else if(ty<3.5){float f=(1.-exp(-k*ag))/k;p.xz+=v.xz*f;p.y+=v.y*ag-4.9*ag*ag;w=s0*(.8+.9*t);a*=1.-t*t;}
 else if(ty<5.5){p+=v*ag+vec3(uW.x,0.,uW.y)*ag*ag*.25+vec3(sin(ag*7.+se*40.),sin(ag*5.+se*17.)*.5,cos(ag*6.+se*29.))*.22*min(ag,1.);p.y-=.5*ag*ag;a*=(1.-t)*(.6+.4*sin(ag*23.+se*90.));}
 else{p+=v*ag;p.y-=4.9*ag*ag;a*=ty<6.5?1.:1.-t*t;if(p.y<g)a=0.;}
 if(a<.004){gl_Position=vec4(2.,2.,2.,1.);return;}
 ${SONNE_AN?`vSo=texture2D(uSonK,(p.xz-uSD.xz/uSD.y*max(0.,p.y-g))/vec2(${2*SKX}.,${2*SKZ}.)+.5).r;`:''}
-vec4 m=viewMatrix*vec4(p,1.);float d=length(m.xyz),zu=min(w*.22,d*.4),q=(d-zu)/d;m.xyz*=q;   // ein Stück zur Kamera: weniger harte Schnitte an Männern und Boden
+vec4 m=viewMatrix*vec4(p,1.);float d=length(m.xyz),zu=fl<1.?0.:min(w*.22,d*.4),q=(d-zu)/d;m.xyz*=q;   // ein Stück zur Kamera: weniger harte Schnitte an Männern und Boden
 if(wolke)a*=smoothstep(3.,14.,d);   // dicht vor der Kamera verdeckt nichts die Truppen
 vU=position.xy*2.;float r=se*6.283+ag*(se-.5)*.35;vR=mat2(cos(r),sin(r),-sin(r),cos(r))*vU;
 if(ty>5.5&&ty<6.5)vR.y*=2.4;
-vH=vec2(p.y+position.y*w*viewMatrix[1][1]-g,.05+w*.22);vD=vec4(ty,se,t,a);vS=(viewMatrix*vec4(uSD,0.)).xyz;vN=smoothstep(uFog.x,uFog.y,d);
-m.xy+=position.xy*w*q;gl_Position=projectionMatrix*m;}`,
+vH=vec2(p.y+position.y*w*fl*viewMatrix[1][1]-g,.05+w*.22);vD=vec4(ty,se,t,a);vS=(viewMatrix*vec4(uSD,0.)).xyz;vN=smoothstep(uFog.x,uFog.y,d);
+m.xy+=position.xy*w*q*vec2(1.,fl);gl_Position=projectionMatrix*m;}`,
   fragmentShader:`${SONNE_AN?'varying float vSo;':''}uniform sampler2D uN;uniform vec3 uSonne,uLicht,uStaub,uErde,uTru,uHor;uniform float uKino;varying vec2 vU,vR,vH;varying vec4 vD;varying vec3 vS;varying float vN;
 void main(){float ty=vD.x,se=vD.y,t=vD.z,r=length(vU),a;vec3 c;if(r>1.)discard;
 if(ty<1.5||(ty>3.5&&ty<4.5)||ty>7.5){vec2 n=texture2D(uN,vR*.27+vec2(se*7.31,se*3.7)).rg;
@@ -83,20 +83,20 @@ function tlWolke(x,y,z,vx,vy,vz,leben,gr,al,art){const g=H(x,z),e=Math.min(leben
 function spritzBoden(x,z,n,gr){   // nasser Boden oder Schnee: kurze Spritzer statt Staub
   const g=H(x,z);for(let k=0;k<n;k++){const a=Math.random()*6.283,v=.4+Math.random()*1.1;tl(KLEIN,x+(Math.random()-.5),g+.15,z+(Math.random()-.5),Math.cos(a)*v,1.2+Math.random()*1.8,Math.sin(a)*v,.45+Math.random()*.35,gr*(.35+Math.random()*.3),.85,7,g);}
 }
-function staub(x,z,n,gr,al){   // n Wölkchen am Boden bei (x,z); große (Mauer, Tor, Bresche) sind Trümmerstaub
+function staub(x,z,n,gr,al,tief){   // n Wölkchen am Boden bei (x,z); große (Mauer, Tor, Bresche) sind Trümmerstaub · tief = Staub im Handgemenge (30.12.): flach, dünn, hinter den Männern
   const tru=gr>=2.5;
   if(!tru&&T_NASS){spritzBoden(x,z,Math.max(1,n),gr);return;}
   for(let k=0;k<n;k++){
     const px=x+(Math.random()-.5)*(tru?3:1.2),pz=z+(Math.random()-.5)*(tru?3:1.2);
     if(tru)tlWolke(px,H(px,pz)+.4+Math.random()*1.6,pz,(Math.random()-.5)*3.4,.6+Math.random()*2.2,(Math.random()-.5)*3.4,4+Math.random()*4,gr*(.6+Math.random()*.6),al*.9,8);
-    else tlWolke(px,H(px,pz)+.25,pz,(Math.random()-.5)*.8,.5+Math.random()*.6,(Math.random()-.5)*.8,1.8+Math.random()*1.5,gr*(.8+Math.random()*.6),Math.min(.7,al*1.15),0);
+    else tlWolke(px,H(px,pz)+(tief?.12:.25),pz,(Math.random()-.5)*.8,(.5+Math.random()*.6)*(tief?.35:1),(Math.random()-.5)*.8,1.8+Math.random()*1.5,gr*(.8+Math.random()*.6),Math.min(.7,al*(tief?.8:1.15)),tief?.25:0);
   }
   if(T_SCHNEE&&Math.random()<.35)spritzBoden(x,z,2,gr*.8);
 }
-function schwaden(x,z,gr,al){   // 24.12.: große, träge Staubwolke über Gemenge und Reiterei, zieht mit dem Wind
+function schwaden(x,z,gr,al,tief){   // 24.12.: große, träge Staubwolke über Gemenge und Reiterei, zieht mit dem Wind
   if(T_NASS)return;
   const a=Math.random()*6.283,d=Math.random()*1.6,px=x+Math.cos(a)*d,pz=z+Math.sin(a)*d;
-  tlWolke(px,H(px,pz)+.5+Math.random()*.5,pz,(Math.random()-.5)*.5,.35+Math.random()*.35,(Math.random()-.5)*.5,4.5+Math.random()*3,gr*(.75+Math.random()*.6),al*Math.min(1,T_MENGE)*(T_SCHNEE?.5:.72),4);
+  tlWolke(px,H(px,pz)+(.5+Math.random()*.5)*(tief?.35:1),pz,(Math.random()-.5)*.5,(.35+Math.random()*.35)*(tief?.25:1),(Math.random()-.5)*.5,4.5+Math.random()*3,gr*(.75+Math.random()*.6)*(tief?.72:1),al*Math.min(1,T_MENGE)*(T_SCHNEE?.5:.72)*(tief?.6:1),tief?4.25:4);
 }
 function pulver(x,y,z,fx,fz,kan){   // Mündungsfeuer und Pulverdampf, zieht mit dem Wind ab und bleibt lange stehen
   const l=kan?1.3:1.05,n=kan?14:2,g=H(x,z);
@@ -255,14 +255,19 @@ function landFahne(pid,farbe,gold){const L=LANDFAHNE[pid],key='L'+pid+farbe+(gol
   const t=new THREE.CanvasTexture(cv);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return FAHNTEX[key]=t;}
 function fahnenStoff(tex,hoch){
   const m=new THREE.MeshLambertMaterial({map:tex,alphaTest:.5,side:THREE.DoubleSide});
-  m.onBeforeCompile=sh=>{sh.uniforms.uWT=UWT;
-    sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nuniform float uWT;')
-    .replace('#include <begin_vertex>',hoch?`#include <begin_vertex>
+  m.onBeforeCompile=sh=>{sh.uniforms.uWT=UWT;sh.uniforms.uKam=ULU.uKam;   // cameraPosition bleibt bei Lambert in r128 leer
+    /* 30.12.: aus 70–110 m kaum zu erkennen – das Tuch wächst mit dem Abstand (ab 35 m, höchstens um 45 %), bleibt am Mast bzw. Querholz hängen und leuchtet im Gegenlicht etwas nach */
+    sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nuniform float uWT;uniform vec3 uKam;')
+    .replace('#include <begin_vertex>',`#include <begin_vertex>
+float gr=1.0+.45*smoothstep(35.0,95.0,length(uKam-modelMatrix[3].xyz));`+(hoch?`
 float fk=.5-position.y/1.65;
-transformed.z+=(sin(position.y*2.6+uWT*2.6)*.12+sin(position.x*4.0+uWT*1.7)*.05+.10)*fk;`:`#include <begin_vertex>
+transformed.z+=(sin(position.y*2.6+uWT*2.6)*.12+sin(position.x*4.0+uWT*1.7)*.05+.10)*fk;
+transformed.x*=min(gr,1.2);transformed.y=.51-(.51-transformed.y)*gr;`:`
 float fk=(position.x+.975)/1.95;
-transformed.z+=(sin(position.x*3.4-uWT*6.0)*.16+sin(position.y*4.0+uWT*3.3)*.06)*fk;
-transformed.y-=fk*fk*.12;`);};
-  m.customProgramCacheKey=()=>'fahne2'+(hoch?1:0);GMATS.push(m);return m;
+transformed.z+=(sin(position.x*3.4-uWT*6.0)*.16+sin(position.y*4.0+uWT*3.3)*.06)*fk*gr;
+transformed.y-=fk*fk*.12;
+transformed.x=(transformed.x+.75)*gr-.75;transformed.y=.5-(.5-transformed.y)*gr;`));
+    sh.fragmentShader=sh.fragmentShader.replace('#include <emissivemap_fragment>',NACHT?'#include <emissivemap_fragment>':'#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*.16;');};
+  m.customProgramCacheKey=()=>'fahne4'+(hoch?1:0);GMATS.push(m);return m;
 }
 
