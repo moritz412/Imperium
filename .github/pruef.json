@@ -1,0 +1,1 @@
+[{"n": "burg", "c": "node -r ./cloud.js be_burg_bild.js vor"}, {"n": "hof", "c": "node -r ./cloud.js be_hof_bild.js vor"}, {"n": "gauga", "c": "node -r ./cloud.js gauga_bild.js"}, {"n": "kessel", "c": "node -r ./cloud.js be_kessel_bild.js vor"}, {"n": "mess", "c": "node -r ./cloud.js maengel_mess.js pferde"}]
