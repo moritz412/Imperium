@@ -1,0 +1,23 @@
+Rom Antike             rom_ant (Latium, latein, -300)
+Byzanz (E2)            byz_ma (Ionien, griechisch, 922)
+Frankreich Neuzeit     eu_nz (Ligurien, keltisch, 1510)
+Mongolen/Steppe        steppe (Taurien, steppe, 922)
+China                  china (Zhili, chinesisch, 922)
+Japan                  japan (Nord-Kyūshū, japanisch, 1510)
+Azteken                meso (Anáhuac, indigen, 1510)
+Inka                   anden (Tawantinsuyu, indigen, 1510)
+Mali                   afrika (Syene, afrikanisch, 922)
+Äthiopien              habescha (Aksum, habescha, 1510)
+Osmanen                osman (Ionien, griechisch, 1510)
+Napoleon (E4)          eu_nap (Korsika, latein, 1792)
+Schlacht E0            schlacht_ant (Regel ep<=1/2/>=3)
+Schlacht E2            schlacht_ma (Regel ep<=1/2/>=3)
+Schlacht E3            schlacht_nz (Regel ep<=1/2/>=3)
+Wiedergabe Karte {"run":true,"id":"gri_ant","want":"gri_ant","loaded":["gri_ant"]}
+Wiedergabe Schlacht {"id":"schlacht_ant","want":"gri_ant","loaded":["gri_ant","schlacht_ant"]}
+PASS höchstens zwei Stücke entpackt 2
+PASS Wechsel des Stücks
+PASS zurück zur Karte lädt neu {"id":"rom_ant","want":"rom_ant","loaded":["gri_ant","rom_ant"]}
+Stil Klassisch {"id":null,"want":"rom_ant","loaded":["gri_ant","rom_ant"]}
+errs []
+ENDE 0 nach 125 s
