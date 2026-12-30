@@ -349,7 +349,7 @@ async function beginne(g,grafik){
    setGrafik(gr);}
   if(bildAn('eck'))try{eckSchatten();}catch(e){console.warn('Eckschatten',e);}
   await FOTO.himmelUeberall();if(abbauT)return false;
-  sturmBlick();
+  sturmBlick();$('ladez').textContent='Truppen treten an …';await luft();if(abbauT)return false;vorwaermen();
   phase='aufstellung';TON.bereit();balken(.96);
   uiAktualisieren();
   if(OPT.extern&&BESUCH&&!BESUCH.start())return false;

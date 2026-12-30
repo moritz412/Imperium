@@ -145,10 +145,13 @@ const GFX_CAP={leicht:1.25,mittel:1.75,hoch:2};
 function gfxSave(){try{localStorage.setItem('imperium.gfx',JSON.stringify(GFX));}catch(e){}}
 function gfxApply(){try{const cap=Math.min(window.devicePixelRatio||1,GFX_CAP[GFX.q]||2);if(typeof PRATIO!=='undefined'&&typeof renderer!=='undefined'){PRATIO=Math.min(cap,Math.max(1,PRATIO>cap?cap:(GFX.q==='hoch'?cap:PRATIO)));renderer.setPixelRatio(PRATIO);resize();}}catch(e){}
   try{for(const[,t]of TOK)t.mk=null;}catch(e){}try{if(S)refresh();}catch(e){}try{needRender=Math.max(needRender||0,2);}catch(e){}FPSMON.show(GFX.fps);}
+/* Dreiecke je ganzem Bild: Three.js setzt seinen Zähler bei jedem Durchgang zurück, mit Nachbild stand dort nur noch der letzte Durchgang („0k Dreiecke“) */
+const DREI=(()=>{let n=0,letzt=0,an=false;const haken=()=>{try{const I=renderer.info,u=I.update;I.update=function(c,m,k){if(m===4)n+=c*(k||1)/3;return u.call(I,c,m,k);};an=true;}catch(e){}};
+  return{bild(){if(!an)haken();if(n>0)letzt=n;n=0;},get zahl(){return letzt;}};})();
 const FPSMON=(()=>{let el=null,n=0,cost=0,t0=0,last=0;
   function show(on){if(on&&!el){el=document.createElement('div');el.id='fpsmon';el.style.cssText='position:fixed;left:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);z-index:60;background:rgba(0,0,0,.65);color:#e8dcc0;font:12px/1.3 ui-monospace,monospace;padding:4px 8px;border-radius:6px;pointer-events:none';document.body.appendChild(el);}if(el)el.hidden=!on;}
-  function tick(t,c){if(!el||el.hidden)return;n++;cost+=c;if(!t0)t0=t;if(t-t0>=1000){const fps=n*1000/(t-t0),ms=cost/n;let tri=0;try{tri=renderer.info.render.triangles;}catch(e){}el.textContent=`${fps.toFixed(0)} Bilder/s · ${ms.toFixed(1)} ms · ${(tri/1000).toFixed(0)}k Dreiecke · ${GFX.q}`;n=0;cost=0;t0=t;}}
-  return{show,tick};})();
+  function tick(t,c){if(!el||el.hidden)return;n++;cost+=c;if(!t0)t0=t;if(t-t0>=1000){const fps=n*1000/(t-t0),ms=cost/n;const tri=DREI.zahl;el.textContent=`${fps.toFixed(0)} Bilder/s · ${ms.toFixed(1)} ms · ${(tri/1000).toFixed(0)}k Dreiecke · ${GFX.q}`;n=0;cost=0;t0=t;}}
+  return{show,tick,ruht(){if(el)el.hidden=true;}};})();
 /* ---- Spielprotokoll (27.12.): kleiner Flugschreiber. Alle 15 s eine Zeile (Ort, Bilder je Sekunde, längster Ruckler, Speicherzahlen), dazu Fehler und Abstürze.
    Bleibt auf dem Gerät (höchstens rund 40 KB), wird nirgendwohin gesendet; der Spieler kopiert es selbst. ---- */
 const LOGB=(()=>{const KJ='imperium.log.jetzt',KA='imperium.log',MAX=90,t0=Date.now();let n=0,lz=0,mx=0,tk=0,tS=performance.now(),wo='',sturz=null,N={},alt=[];
@@ -158,10 +161,10 @@ const LOGB=(()=>{const KJ='imperium.log.jetzt',KA='imperium.log',MAX=90,t0=Date.
   if(V&&V.e){if(!V.zu&&V.e.length){V.ab=1;const l=V.e[V.e.length-1];sturz={ort:l[1],txt:l[2]||''};}alt.push(V);while(alt.length>8||JSON.stringify(alt).length>38000)alt.shift();try{localStorage.setItem(KA,JSON.stringify(alt));}catch(e){}}
   const sich=()=>{try{localStorage.setItem(KJ,JSON.stringify(J));}catch(e){}},zeile=(a,b)=>{J.e.push([Math.round((Date.now()-t0)/1000),a,String(b||'').slice(0,190)]);if(J.e.length>MAX)J.e.splice(6,1);sich();};
   const ortJ=()=>{try{if(typeof ESCH!=='undefined'&&ESCH)return'Schlacht '+((ESCH.api&&ESCH.api.phase)||'lädt');if(typeof BATTLE!=='undefined'&&BATTLE)return'Schlacht alt';if(typeof S==='undefined'||!S)return'Menü';return'Karte Runde '+S.turn+' Epoche '+(ep()+1);}catch(e){return'Start';}};
-  const probe=t=>{const s=(t-tS)/1000;if(s<15)return;let z='';try{const m=renderer.info.memory,r=renderer.info.render;z=' · '+m.textures+' Bilder, '+m.geometries+' Netze, '+Math.round(r.triangles/1000)+'k Dreiecke, Schärfe '+renderer.getPixelRatio();}catch(e){}
+  const probe=(t,jetzt)=>{const s=Math.max(.001,(t-tS)/1000);if(s<15&&!jetzt)return;let z='';try{const m=renderer.info.memory;z=' · '+m.textures+' Bilder, '+m.geometries+' Netze, '+Math.round(DREI.zahl/1000)+'k Dreiecke, Schärfe '+renderer.getPixelRatio();}catch(e){}
     zeile(ortJ(),(n/s).toFixed(0)+' B/s, längster Ruckler '+Math.round(mx)+' ms, '+tk+' über 50 ms'+z+' · '+GFX.q);n=0;mx=0;tk=0;tS=t;};
-  const takt=t=>{if(lz){const d=t-lz;n++;if(d>mx)mx=d;if(d>50)tk++;probe(t);}lz=t;requestAnimationFrame(takt);};requestAnimationFrame(takt);
-  const fehler=(a,m)=>{m=String(m||'').slice(0,170);if(N[m]||Object.keys(N).length>24)return;N[m]=1;zeile(a,m);};
+  const takt=t=>{if(lz){const d=t-lz;n++;if(d>mx)mx=d;if(d>50)tk++;probe(t);}lz=t;DREI.bild();requestAnimationFrame(takt);};requestAnimationFrame(takt);
+  let weg=false;const fehler=(a,m)=>{if(weg)return;m=String(m||'').slice(0,170);if(N[m]||Object.keys(N).length>24)return;N[m]=1;zeile(a,m);};
   addEventListener('error',e=>{if(e.message)fehler('FEHLER',e.message+' @'+(e.lineno||0)+':'+(e.colno||0));});addEventListener('unhandledrejection',e=>fehler('FEHLER',(e.reason&&(e.reason.stack||e.reason.message))||e.reason));
   const w0=console.warn;console.warn=function(...a){try{fehler('Hinweis',a.map(x=>x&&x.message||x).join(' '));}catch(e){}return w0.apply(console,a);};const f0=console.error;console.error=function(...a){try{fehler('FEHLER',a.map(x=>x&&(x.stack||x.message)||x).join(' '));}catch(e){}return f0.apply(console,a);};
   addEventListener('pagehide',()=>{J.zu=1;sich();});document.addEventListener('visibilitychange',()=>{J.zu=document.hidden?1:0;lz=0;tS=performance.now();n=0;mx=0;tk=0;sich();});
@@ -172,7 +175,7 @@ const LOGB=(()=>{const KJ='imperium.log.jetzt',KA='imperium.log',MAX=90,t0=Date.
   const schlacht=(args,r)=>{const K='imperium.log.schlacht',Z=x=>x==null?'–':Math.round(x)+' s',L=['-- Schlacht '+(PROV_DEF[args.ti].city||PROV_DEF[args.ti].name)+' · Runde '+S.turn+' · '+new Date().toLocaleString('de-DE')+' · '+(r.rueckzug?'Rückzug':r.sieg?'Sieg':'Niederlage')+' nach '+Z(r.zeit)];
     for(const e of r.einheiten)L.push((e.seite?'  Feind ':'  Eigen ')+e.name+' | Mann '+e.np+'→'+e.rest+(e.geflohen?' (+'+e.geflohen+' geflohen)':'')+' | Mut '+e.mut+'→'+e.mutE+' | Kontakt '+Z(e.kontakt)+', im Kampf '+Z(e.kampf)+', davon in Flanke/Rücken '+Z(e.flanke)+', im Gedränge '+Z(e.gedraenge)+' | '+(e.flucht==null?'hielt stand':'floh bei '+Z(e.flucht))+' | Gegner höchstens '+e.gegner+' | Treffer '+e.kills);
     let A=[];try{A=JSON.parse(localStorage.getItem(K)||'[]');}catch(e){}A.unshift(L.join('\n'));A.length=Math.min(A.length,5);localStorage.setItem(K,JSON.stringify(A));};
-  return{ort:(a,b)=>zeile(a,b),text,schlacht,get sturz(){return sturz;}};})();
+  return{ort:(a,b)=>zeile(a,b),verlust(b){probe(performance.now(),true);zeile('GRAFIK WEG',b);weg=true;},text,schlacht,get sturz(){return sturz;}};})();
 /* Nach einem Absturz in der Schlacht eine Stufe sparsamer weiter, einmal und mit Ansage */
 setTimeout(()=>{try{const s=LOGB.sturz;if(!s||!/^Schlacht/.test(s.ort))return;if(GFX.q!=='leicht'){GFX.q=GFX.q==='hoch'?'mittel':'leicht';GFX.v=2;gfxSave();gfxApply();toast('Die letzte Schlacht brach ab. Die Grafik läuft jetzt eine Stufe sparsamer.');}}catch(e){}},4000);
 function openGfx(){const D={leicht:['Leicht','Einfache Kartenfiguren, kein Kartenleben, keine Figurenschatten, geringere Auflösung. Für ältere Geräte.'],mittel:['Mittel','Detaillierte Figuren mit Schatten, weniger Kartenleben (Herden, Karren, Boote, Lagerfeuer).'],hoch:['Hoch','Alles an, volle Auflösung. Das Gerät wird schneller warm.']};

@@ -331,7 +331,7 @@ const NEARGEO={laub:[],pinie:[],zypresse:[],olive:[],busch:[]},VEGGEO={},FERN={}
     }
   }
   /* ---- Fernstufe (v421): jede Art wird aus 6 Richtungen und 3 Höhenwinkeln gerendert; in der Ferne steht eine einzige Karte, die die passende Ansicht zeigt. Vorher drei gekreuzte Bildkarten, von oben verzerrt. ---- */
-  const arten=['laub','pinie','zypresse','olive','busch'],alt=renderer.getRenderTarget(),altC=renderer.getClearColor(new THREE.Color()),altA=renderer.getClearAlpha(),FK=(()=>{try{return HANDY||localStorage.getItem('schlachtGrafik')==='niedrig'}catch(e){}})()?128:192;
+  const arten=['laub','pinie','zypresse','olive','busch'],alt=renderer.getRenderTarget(),altC=renderer.getClearColor(new THREE.Color()),altA=renderer.getClearAlpha(),FK=(()=>{try{return HANDY||BILD_STUFE==='niedrig'}catch(e){}})()?128:192;
   const rt=new THREE.WebGLRenderTarget(FK*16,FK*8,{generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter}),sc=new THREE.Scene(),cam=new THREE.OrthographicCamera(-1,1,1,-1,.1,120);
   rt.texture.encoding=THREE.sRGBEncoding;rt.texture.anisotropy=Math.min(2,ANISO);
   const bm=new THREE.ShaderMaterial({side:THREE.DoubleSide,blending:THREE.NoBlending,uniforms:{m:{value:atlas}},vertexShader:'attribute vec3 color;varying vec3 vC;varying vec2 vU;void main(){vC=color;vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
@@ -344,7 +344,8 @@ const NEARGEO={laub:[],pinie:[],zypresse:[],olive:[],busch:[]},VEGGEO={},FERN={}
     sc.remove(me);
     const G=new THREE.BufferGeometry(),q=[[-1,-1],[1,-1],[-1,1],[1,-1],[1,1],[-1,1]];G.setAttribute('position',new THREE.Float32BufferAttribute(q.flatMap(([u,v])=>[u,v,0]),3));G.setAttribute('normal',new THREE.Float32BufferAttribute(q.flatMap(()=>[0,1,0]),3));G.setAttribute('color',new THREE.Float32BufferAttribute(q.flatMap(()=>[1,1,1]),3));G.setAttribute('uv',new THREE.Float32BufferAttribute(q.flatMap(()=>[0,0]),2));G.setAttribute('aFl',new THREE.Float32BufferAttribute(q.map(()=>.002),1));G.setAttribute('aArt',new THREE.Float32BufferAttribute(q.flatMap(()=>[i*18,w,h]),3));
     FERN[a]=VEGGEO[a]=G;});
-  rt.scissorTest=false;rt.viewport.set(0,0,FK*16,FK*8);renderer.setRenderTarget(alt);renderer.setClearColor(altC,altA);renderer.autoClear=altAuto;bm.dispose();FERNTEX=rt.texture;FERNRT=rt;matFern.map=matFernTiefe.map=FERNTEX;matFern.needsUpdate=matFernTiefe.needsUpdate=true;
+  rt.scissorTest=false;rt.viewport.set(0,0,FK*16,FK*8);{const p=renderer.properties.get(rt),g=renderer.getContext();if(p.__webglDepthbuffer){renderer.setRenderTarget(rt);g.framebufferRenderbuffer(g.FRAMEBUFFER,g.DEPTH_ATTACHMENT,g.RENDERBUFFER,null);g.deleteRenderbuffer(p.__webglDepthbuffer);p.__webglDepthbuffer=null;}}   // Tiefe nur zum Backen gebraucht (9 MB)
+  renderer.setRenderTarget(alt);renderer.setClearColor(altC,altA);renderer.autoClear=altAuto;bm.dispose();FERNTEX=rt.texture;FERNRT=rt;matFern.map=matFernTiefe.map=FERNTEX;matFern.needsUpdate=matFernTiefe.needsUpdate=true;
   atlas.mipmaps=atlasMips();atlas.needsUpdate=true;
   /* ---- Fels mit Moos: Hauptblock + zwei Brocken, Oberseiten (Normale nach oben) bemoost ---- */
   const P={pos:[],nrm:[],col:[]};

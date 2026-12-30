@@ -98,7 +98,7 @@ const LAGE_T={rechts:'von rechts',links:'von links',vorn:['in den Rücken des Fe
 function lageText(x,a,ti,eigen){const w=reLage(x,a,ti,a.f===S.player),t=LAGE_T[w];return typeof t==='string'?t:t[eigen?0:1];}
 const gelName=ti=>{try{return PROV_DEF[ti].city||PROV_DEF[ti].name;}catch(e){return'';}};
 /* Während der Schlacht braucht niemand die Kampagnenkarte auf der Grafikkarte: Bilder und Netze freigeben, Three.js lädt sie danach von selbst wieder hoch (27.12., Absturz auf dem iPhone) */
-function karteRuht(){try{KNBWEG();const T=new Set(),G=new Set();scene.traverse(o=>{if(o.geometry)G.add(o.geometry);for(const m of o.material?(Array.isArray(o.material)?o.material:[o.material]):[]){for(const k in m)if(m[k]&&m[k].isTexture)T.add(m[k]);
+function karteRuht(){FPSMON.ruht();try{KNBWEG();const T=new Set(),G=new Set();scene.traverse(o=>{if(o.geometry)G.add(o.geometry);for(const m of o.material?(Array.isArray(o.material)?o.material:[o.material]):[]){for(const k in m)if(m[k]&&m[k].isTexture)T.add(m[k]);
     for(const U of[m.uniforms,(renderer.properties.get(m)||{}).uniforms])if(U)for(const k in U){const v=U[k]&&U[k].value;if(v&&v.isTexture)T.add(v);}}});
   for(const x of T)if(!x.isVideoTexture&&x.image)x.dispose();for(const g of G)g.dispose();}catch(e){console.warn('Karte ruht',e);}}
 function eschStart(args){
@@ -140,7 +140,7 @@ function eschStart(args){
   const root=$('#esch'),tpl=$('#eschTpl');
   root.textContent='';root.appendChild(tpl.content.cloneNode(true));root.hidden=false;
   const LS=ladeSchirm(ti,HI,root);   // ein Bild von der Karte bis aufs Feld (Spieltest 23.12.)
-  const au=AUDIO.cfg,gq=GFX.q==='leicht'?'niedrig':GFX.q==='mittel'||HANDYG?'mittel':null;
+  const au=AUDIO.cfg,gq=GFX.q==='leicht'?'niedrig':GFX.q==='mittel'||HANDYG?'mittel':'hoch';
   karteRuht();LOGB.ort('Schlacht lädt',(gelName(ti)||'')+' · '+einheiten.length+' Einheiten · Grafik '+(gq||'hoch'));
   let gel;try{   // Gelände aus der Provinz: Typ wie in der alten Schlacht, Klima aus Trockenheit, Breite, Jahreszeit
     const pd=PROV_DEF[ti],ar=aridAt(pd.lon,pd.lat),se=season(),ft=feat(ti),h=((ti*131+(S.turn||0)*17)>>>0)%100;
@@ -180,7 +180,7 @@ function eschAbbau(){   // Szene und Oberfläche der neuen Schlacht abbauen, Kam
   try{if(E&&E.api)E.api.abbau();}catch(e){console.warn('Abbau',e);}
   BATTLE=null;CV=CAM;
   const r=$('#esch');r.hidden=true;r.textContent='';r.removeAttribute('style');
-  $('#top').hidden=false;$('#sheet').hidden=false;labelsEl.style.display='';
+  $('#top').hidden=false;$('#sheet').hidden=false;labelsEl.style.display='';FPSMON.show(GFX.fps);
   try{renderer.setPixelRatio(PRATIO);resize();}catch(e){}
   try{AUDIO.hush(false);AUDIO.setTheme('map');}catch(e){}
   needRender=5;

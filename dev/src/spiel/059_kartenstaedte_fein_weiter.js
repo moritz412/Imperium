@@ -30,7 +30,7 @@ function frame(t){
   TU.uSea.value=season();try{seasonLight();TAG.frame(t);}catch(e){}try{BAUKRAN.frame(t);}catch(e){if(!window.__bkErr){window.__bkErr=1;console.warn('Baustellen',e);}}try{fleetAnim(t);}catch(e){}updateShips(t);try{if(!AMB.g.parent)scene.add(AMB.g);AMB.frame(t);}catch(e){}try{DORF.frame();}catch(e){if(!window.__dfErr){window.__dfErr=1;console.warn('Dörfer',e);}}try{KWET.frame(t);}catch(e){if(!window.__kwErr){window.__kwErr=1;console.warn('Kartenwetter',e);}}try{if(!LIFE.g.parent)scene.add(LIFE.g);LIFE.frame(t);}catch(e){if(!window.__lifeErr){window.__lifeErr=1;console.warn('Kartenleben',e);}}try{MAPWX.frame(t);}catch(e){}
   {const fd=CAM.d;TMAT.uniforms.time.value=t/1000;TMAT.uniforms.fogNear.value=scene.fog.near=fd*1.3;TMAT.uniforms.fogFar.value=scene.fog.far=fd*3.3;}
   try{KF.zeichnen(t);}catch(e){}
-  {const c0=performance.now();renderer.render(scene,camera);KNB.nach();try{FPSMON.tick(performance.now(),performance.now()-c0);}catch(e){}}
+  {const c0=performance.now();KNB.zeichne(scene,camera,true);try{FPSMON.tick(performance.now(),performance.now()-c0);}catch(e){}}
   try{placeRealmLabels();}catch(e){}
   const showNames=CAM.d<15;
   PLAB.forEach((el,i)=>{if(!isAct(i)||!isKnown(i)||(!showNames&&!PROV_DEF[i].cap)){el.style.visibility='hidden';return;}const c=CAP[i];placeEl(el,c.x,c.hd+(PROV_DEF[i].cap?0.75:0.6),c.z);});

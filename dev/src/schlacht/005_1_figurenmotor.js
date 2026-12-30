@@ -3,7 +3,6 @@
    ==================================================================================================== */
 const renderer=OPT.renderer||new THREE.WebGLRenderer({canvas:OPT.canvas||document.getElementById('cv'),antialias:true,powerPreference:'high-performance'});
 const R0=OPT.renderer?{enc:renderer.outputEncoding,tm:renderer.toneMapping,ex:renderer.toneMappingExposure,sh:renderer.shadowMap.enabled,st:renderer.shadowMap.type}:null;   // Zustand des Kampagnen-Renderers, wird beim Abbau zurückgesetzt
-renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
 renderer.outputEncoding=THREE.sRGBEncoding;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1;
 const LICHT_ALT=(()=>{try{return OPT.licht==='alt'||new URLSearchParams(location.search).get('licht')==='alt';}catch(e){return false;}})();   // 27.12.: ?licht=alt zeigt Licht, Farbstimmung, Schattenfilter und Tiefe wie vor dem Lichtpaket (Vergleich)
@@ -12,6 +11,8 @@ if(R0)R0.gf=renderer.gammaFactor;
 /* Bild und Licht (29.12.): BILD_NEU schaltet das neue Licht (nicht bei „niedrig“; ?licht=v486 zeigt den Stand davor). Einzeln abschaltbar: ?hdr=0 ?ao=0 ?wolken=0 ?dunst=0 ?farbe=0 ?himmel=0 ?eck=0 ?schleier=0, Farbstimmung ?look=1|2|3 */
 const BQ=(()=>{try{return new URLSearchParams(location.search);}catch(e){return new URLSearchParams('');}})();
 const BILD_STUFE=(()=>{try{return OPT.grafik||BQ.get('g')||localStorage.getItem('schlachtGrafik')||'';}catch(e){return'';}})();
+const STARR=KNAPP&&!HANDY;   // iPad: Schärfe und Nachbild bleiben im Kampf, wie sie sind (Umschalten legt alle Bildpuffer neu an, kurz liegen beide im Speicher)
+renderer.setPixelRatio(Math.min(BILD_STUFE==='niedrig'?1:!KNAPP?2:BILD_STUFE==='mittel'?1.5:1.75,window.devicePixelRatio||1));   // gleich in der Schärfe der Stufe laden: vorher lag während des Ladens ein Bildschirmpuffer in voller Dichte im Speicher
 const BILD_NEU=!LICHT_ALT&&renderer.capabilities.isWebGL2&&BQ.get('licht')!=='v486'&&OPT.licht!=='v486'&&BILD_STUFE!=='niedrig',bildAn=k=>BILD_NEU&&BQ.get(k)!=='0';
 const FERN_NEU=bildAn('truppen')&&bildAn('fern');   // 30.12.: Körper statt Farbflächen aus Spielhöhe; ?fern=0 zeigt den Stand davor
 if(bildAn('schleier'))WURZ.classList.add('hell');else WURZ.classList.remove('hell');

@@ -4,23 +4,35 @@ const canvas=$('#gl');
    Eine Funktion am Ende aller eingebauten Materialien (Three.js-Baustein encodings_fragment), keine zusätzliche Bildnachbearbeitung. */
 const STIMMUNG='vec3 stimmung(vec3 g){float l=dot(g,vec3(.299,.587,.114));float gr=max(0.,g.g-max(g.r,g.b)),ge=max(0.,min(g.r,g.g)-g.b);g=mix(vec3(l),g,clamp(.88-gr*1.5-ge*.42-max(0.,g.r-max(g.g,g.b))*.62,.3,1.));l=dot(g,vec3(.299,.587,.114));g*=mix(vec3(.93,.98,1.07),vec3(1.035,1.,.945),smoothstep(.12,.72,l));g=mix(g,g*g*(3.-2.*g),.34);return clamp(g*.985,0.,1.);}\n';
 if(!THREE.ShaderChunk._stimmung){THREE.ShaderChunk._stimmung=1;THREE.ShaderChunk.common=THREE.ShaderChunk.common+'\n'+STIMMUNG;THREE.ShaderChunk.encodings_fragment=THREE.ShaderChunk.encodings_fragment+'\ngl_FragColor.rgb=stimmung(gl_FragColor.rgb);';}
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+/* iPad (30.12.): Der Bildschirmpuffer hat dort keine Mehrfachproben mehr. Sie kosteten in jeder Schlacht rund 90 MB und wurden nicht gebraucht, weil dort nur ein fertiges Bild hineinkopiert wird. Die Karte glättet in einem eigenen Ziel (KNB.zeichne, vierfach wie bisher), das in der Schlacht frei wird. */
+const EIGENGL=KNAPPG&&!HANDYG&&!!window.WebGL2RenderingContext;
+const renderer=new THREE.WebGLRenderer({canvas,antialias:!EIGENGL});
 let PRATIO=Math.min(window.devicePixelRatio||1,2,GFX_CAP[GFX.q]||2);setTimeout(()=>{try{FPSMON.show(GFX.fps);}catch(e){}},0);try{localStorage.removeItem('imperium.pr');}catch(e){}renderer.setPixelRatio(PRATIO);   // 27.12.: die gesenkte Auflösung gilt nur für diese Sitzung – ein Ruckler beim Laden machte die Karte sonst dauerhaft unscharf
 /* Nachbild der Karte (v433): sanftes Leuchten für Feuer, Fackeln und Sonne auf hellen Flächen, dazu Farbstimmung (Lichter warm, Schatten kühl, etwas mehr Tiefe).
    Kein zweites großes Zwischenbild: Das fertige Bild wird kopiert und mit einem Durchgang verfeinert. Wird es eng, fällt es als Erstes weg. */
 let KNBWEG=()=>{};
-const KNB=(()=>{let tot=false,W=0,H=0,T=null,B=null,C=null,Q=null;const gl2=renderer.capabilities.isWebGL2;
+const KNB=(()=>{let tot=false,W=0,H=0,T=null,B=null,C=null,Q=null,R=null;const gl2=renderer.capabilities.isWebGL2;
   const bau=()=>{const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute([-1,-1,0,3,-1,0,-1,3,0],3));geo.setAttribute('uv',new THREE.Float32BufferAttribute([0,0,2,0,0,2],2));
     const mk=(u,f)=>new THREE.ShaderMaterial({uniforms:u,vertexShader:'varying vec2 vU;void main(){vU=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:'varying vec2 vU;'+f,depthTest:false,depthWrite:false,toneMapped:false}),q=new THREE.Mesh(geo,null),sc=new THREE.Scene();q.frustumCulled=false;sc.add(q);
     return{q,sc,cam:new THREE.OrthographicCamera(-1,1,1,-1,0,1),hell:mk({t:{value:null},p:{value:new THREE.Vector2()}},`uniform sampler2D t;uniform vec2 p;void main(){vec3 c=vec3(0.);for(int i=0;i<4;i++)c+=texture2D(t,vU+vec2(i<2?-1.:1.,(i==0||i==2)?-1.:1.)*p).rgb;c*=.25;
       float l=dot(c,vec3(.3,.59,.11)),glut=smoothstep(.30,.62,c.r-c.b)*smoothstep(.70,.96,c.r),hell=smoothstep(.62,.95,l);gl_FragColor=vec4(c*(glut*.9+hell*.42),1.);}`),
       weich:mk({t:{value:null},d:{value:new THREE.Vector2()}},`uniform sampler2D t;uniform vec2 d;void main(){vec4 c=texture2D(t,vU)*.227;c+=(texture2D(t,vU+d*1.385)+texture2D(t,vU-d*1.385))*.316;c+=(texture2D(t,vU+d*3.231)+texture2D(t,vU-d*3.231))*.0703;gl_FragColor=c;}`),
+      kopie:mk({t:{value:null}},'uniform sampler2D t;void main(){gl_FragColor=vec4(texture2D(t,vU).rgb,1.);}'),
       ende:mk({t:{value:null},b:{value:null}},`uniform sampler2D t,b;void main(){vec3 c=texture2D(t,vU).rgb,l=texture2D(b,vU).rgb;c=1.-(1.-c)*(1.-min(l*.9,vec3(1.)));float y=dot(c,vec3(.3,.59,.11));
         c*=1.07;c=mix(c,c*c*(3.-2.*c),.14);c+=mix(vec3(-.010,.002,.016),vec3(.022,.010,-.016),smoothstep(.12,.62,y));c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,1.07);gl_FragColor=vec4(c,1.);}`)};};
-  KNBWEG=()=>{for(const x of[T,B,C])if(x)x.dispose();T=B=C=null;W=0;};const weg=KNBWEG,v2=new THREE.Vector2(),null2=new THREE.Vector2(0,0);
+  KNBWEG=()=>{for(const x of[T,B,C,R])if(x)x.dispose();T=B=C=R=null;W=0;};const weg=KNBWEG,v2=new THREE.Vector2(),null2=new THREE.Vector2(0,0);
   let pruef=0;const px=new Uint8Array(4),probe=gl=>{let s=0;for(const[a,b]of[[.5,.5],[.3,.4],[.7,.4],[.3,.65],[.6,.7]]){gl.readPixels(W*a|0,H*b|0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);s+=px[0]+px[1]+px[2];}return s;};   // einmal je Bildgröße nachsehen, ob das verfeinerte Bild stimmt; sonst bleibt es aus
   const an=()=>gl2&&!tot&&GFX.q!=='leicht';
-  return{an,aus(){tot=true;weg();needRender=Math.max(needRender||0,2);},nach(){if(!an())return;try{if(!Q)Q=bau();renderer.getDrawingBufferSize(v2);if(v2.x!==W||v2.y!==H){weg();W=v2.x;H=v2.y;T=new THREE.DataTexture(null,W,H,THREE.RGBFormat);T.minFilter=T.magFilter=THREE.LinearFilter;T.needsUpdate=true;
+  const pass=(m,z)=>{Q.q.material=m;renderer.setRenderTarget(z);renderer.render(Q.sc,Q.cam);};
+  function eigen(sc,cam,mitNach){   // iPad: vierfach geglättetes Ziel, danach in einem Durchgang (mit oder ohne Nachbild) auf den Bildschirm
+    if(!Q)Q=bau();renderer.getDrawingBufferSize(v2);if(!R||v2.x!==W||v2.y!==H){weg();W=v2.x;H=v2.y;R=new THREE.WebGLMultisampleRenderTarget(W,H,{minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat,depthBuffer:true,stencilBuffer:true,encoding:renderer.outputEncoding});R.samples=4;}
+    renderer.setRenderTarget(R);renderer.render(sc,cam);const sa=renderer.shadowMap.autoUpdate;renderer.shadowMap.autoUpdate=false;
+    if(!mitNach||!an()){Q.kopie.uniforms.t.value=R.texture;pass(Q.kopie,null);}
+    else{if(!B){const o={minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat,depthBuffer:false,stencilBuffer:false},w=Math.max(8,W>>2),h=Math.max(8,H>>2);B=new THREE.WebGLRenderTarget(w,h,o);C=new THREE.WebGLRenderTarget(w,h,o);}
+      Q.hell.uniforms.t.value=R.texture;Q.hell.uniforms.p.value.set(1/W,1/H);pass(Q.hell,B);for(const n of[1,2.4]){Q.weich.uniforms.t.value=B.texture;Q.weich.uniforms.d.value.set(n/B.width,0);pass(Q.weich,C);Q.weich.uniforms.t.value=C.texture;Q.weich.uniforms.d.value.set(0,n/B.height);pass(Q.weich,B);}
+      Q.ende.uniforms.t.value=R.texture;Q.ende.uniforms.b.value=B.texture;pass(Q.ende,null);}
+    renderer.shadowMap.autoUpdate=sa;}
+  return{an,zeichne(sc,cam,mitNach){if(EIGENGL&&gl2){eigen(sc,cam,mitNach);return;}renderer.render(sc,cam);if(mitNach)this.nach();},aus(){tot=true;weg();needRender=Math.max(needRender||0,2);},nach(){if(!an())return;try{if(!Q)Q=bau();renderer.getDrawingBufferSize(v2);if(v2.x!==W||v2.y!==H){weg();W=v2.x;H=v2.y;T=new THREE.DataTexture(null,W,H,THREE.RGBFormat);T.minFilter=T.magFilter=THREE.LinearFilter;T.needsUpdate=true;
         const o={minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat,depthBuffer:false,stencilBuffer:false},w=Math.max(8,W>>2),h=Math.max(8,H>>2);B=new THREE.WebGLRenderTarget(w,h,o);C=new THREE.WebGLRenderTarget(w,h,o);pruef=1;}
       const gl=renderer.getContext(),vor=pruef?probe(gl):0;if(pruef)while(gl.getError());renderer.copyFramebufferToTexture(null2,T);if(pruef&&gl.getError())throw new Error('Kopie');const sa=renderer.shadowMap.autoUpdate;renderer.shadowMap.autoUpdate=false;const p=(m,z)=>{Q.q.material=m;renderer.setRenderTarget(z);renderer.render(Q.sc,Q.cam);};
       Q.hell.uniforms.t.value=T;Q.hell.uniforms.p.value.set(1/W,1/H);p(Q.hell,B);for(const n of[1,2.4]){Q.weich.uniforms.t.value=B.texture;Q.weich.uniforms.d.value.set(n/B.width,0);p(Q.weich,C);Q.weich.uniforms.t.value=C.texture;Q.weich.uniforms.d.value.set(0,n/B.height);p(Q.weich,B);}

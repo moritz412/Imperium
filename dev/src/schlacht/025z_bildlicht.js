@@ -37,6 +37,7 @@ void main(){if(texture2D(d,vU).x>=.99999){gl_FragColor=vec4(1.,1.,1.,1.);return;
  for(int i=0;i<10;i++){float t=(float(i)+.6)/10.;a+=2.39996;vec3 v=pos(vU+vec2(cos(a),sin(a))*t*rp*px)-P;float vv=dot(v,v);occ+=max(0.,(dot(v,n)-.03*R)/sqrt(vv+.02*R*R))*max(0.,1.-vv/(R*R*2.2));}
  float z=min(dist/900.,.999)*255.;gl_FragColor=vec4(clamp(1.-occ*.24,0.,1.),floor(z)/255.,fract(z),1.);}`),
    mAOw=mk({t:{value:null},d:{value:new THREE.Vector2()}},`uniform sampler2D t;uniform vec2 d;float tf(vec3 c){return (c.g*255.+c.b)*900./255.;}void main(){vec4 c=texture2D(t,vU);float z=tf(c.rgb),s=c.r,g=1.;for(int i=0;i<4;i++){float o=i<2?float(i)+1.:-(float(i)-1.);vec3 q=texture2D(t,vU+d*o).rgb;float w=max(0.,1.-abs(tf(q)-z)/(.35+z*.018))*(abs(o)>1.5?.5:1.);s+=q.r*w;g+=w;}gl_FragColor=vec4(s/g,c.g,c.b,1.);}`);
+  const OHNE=!((renderer.getContext().getContextAttributes()||{}).antialias)&&!!R0,mKopie=mk({t:{value:null}},'uniform sampler2D t;void main(){gl_FragColor=vec4(texture2D(t,vU).rgb,1.);}');let G=null;   // iPad: der Bildschirm hat keine Mehrfachproben (051); ohne Nachbild glättet dieses Ziel
   const FRAG_HDR=`uniform sampler2D t,b,s,a;uniform float k,g,ao,bel,sat,kon,spu,gg,vg;uniform vec3 f,sh,hi,ab;uniform vec2 m,px;
 float ma(vec3 c){return max(c.r,max(c.g,c.b));}float lu(vec3 c){return dot(c,vec3(.299,.587,.114));}
 #ifdef FXAA
@@ -88,7 +89,7 @@ void main(){vec3 c=texture2D(t,vU).rgb;if(!(dot(c,vec3(1.))<1.e4))c=vec3(.05);  
   }
   const rt=(w,h,p)=>{p=p||{};const o={minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat,type:p.f?THREE.HalfFloatType:THREE.UnsignedByteType,depthBuffer:!!p.tiefe,stencilBuffer:!!p.tiefe/* Tiefe+Stempel: sonst 16 Bit (r128), Streifen auf Trittspuren */,encoding:p.szene?THREE.sRGBEncoding:THREE.LinearEncoding},R=p.ms&&gl2?new THREE.WebGLMultisampleRenderTarget(w,h,o):new THREE.WebGLRenderTarget(w,h,o);if(R.samples)R.samples=p.ms;
     if(p.dt){R.depthTexture=new window.THREE.DepthTexture(w,h);R.depthTexture.format=THREE.DepthStencilFormat;R.depthTexture.type=THREE.UnsignedInt248Type;R.depthTexture.minFilter=R.depthTexture.magFilter=THREE.NearestFilter;}return R;};
-  const weg=()=>{for(const x of[A,B,C,D,E1,E2])if(x){if(x.depthTexture)x.depthTexture.dispose();x.dispose();}A=B=C=D=E1=E2=null;W=0;},pass=(m,z)=>{q.material=m;renderer.setRenderTarget(z);renderer.render(sc,cam);},v=new THREE.Vector3(),vv=new THREE.Vector3(),vz=new THREE.Vector2();
+  const weg=()=>{for(const x of[A,B,C,D,E1,E2,G])if(x){if(x.depthTexture)x.depthTexture.dispose();x.dispose();}A=B=C=D=E1=E2=G=null;W=0;},pass=(m,z)=>{q.material=m;renderer.setRenderTarget(z);renderer.render(sc,cam);},v=new THREE.Vector3(),vv=new THREE.Vector3(),vz=new THREE.Vector2();
   const aoAn=()=>hdr&&grafikName==='hoch'&&sp<1&&BQ.get('ao')!=='0';
   function ziele(g){
     weg();W=g.x;H_=g.y;const px=W*H_,aoN=aoAn();
@@ -103,7 +104,9 @@ void main(){vec3 c=texture2D(t,vU).rgb;if(!(dot(c,vec3(1.))<1.e4))c=vec3(.05);  
     u.sh.value.set(...s);u.hi.value.set(...h);u.sat.value=(L.sat==null?.9:L.sat)+(farbe?O.sat:-.02);u.kon.value=Math.min(.62,(L.k==null?.33:L.k)*O.ka+O.kb*n);u.spu.value=(L.sp||0)+O.sp;u.gg.value=L.g||.985;u.bel.value=O.bel;u.vg.value=O.vg;
     if(farbe)u.ab.value.set(1.0,.34,.26);else u.ab.value.set(1.5,.42,.62);
   }
-  const zeichne=()=>{F2.UDUENN.value=(hdr&&an&&ms===0&&!tot?.72:.5)*2*Math.tan(camera.fov*Math.PI/360)/renderer.getDrawingBufferSize(vz).y;if(!an||tot||!gl2){UNB.value=0;renderer.render(scene,camera);return;}
+  const zeichne=()=>{F2.UDUENN.value=(hdr&&an&&ms===0&&!tot?.72:.5)*2*Math.tan(camera.fov*Math.PI/360)/renderer.getDrawingBufferSize(vz).y;if(!an||tot||!gl2){UNB.value=0;if(!OHNE||!gl2){renderer.render(scene,camera);return;}
+      const g=renderer.getDrawingBufferSize(vz);if(!G||G.width!==g.x||G.height!==g.y){weg();G=rt(g.x,g.y,{szene:true,tiefe:true,ms:4});}
+      renderer.setRenderTarget(G);renderer.render(scene,camera);mKopie.uniforms.t.value=G.texture;const sa=renderer.shadowMap.autoUpdate;renderer.shadowMap.autoUpdate=false;pass(mKopie,null);renderer.shadowMap.autoUpdate=sa;return;}
     const g=renderer.getDrawingBufferSize(new THREE.Vector2());if(g.x!==W||g.y!==H_||!A)ziele(g);
     const ac=renderer.autoClear;UNB.value=1;renderer.setRenderTarget(A);renderer.render(scene,camera);const sa=renderer.shadowMap.autoUpdate;renderer.shadowMap.autoUpdate=false;
     if(hdr&&!geprueft){geprueft=true;const x=renderer.getContext(),e=x.checkFramebufferStatus(x.FRAMEBUFFER);if(e!==x.FRAMEBUFFER_COMPLETE){console.warn('HDR nicht möglich',e);renderer.setRenderTarget(null);renderer.shadowMap.autoUpdate=sa;hdrSetzen(false);weg();return;}}
@@ -122,4 +125,4 @@ void main(){vec3 c=texture2D(t,vU).rgb;if(!(dot(c,vec3(1.))<1.e4))c=vec3(.05);  
       if(hdr&&sp===0&&aoAn()){sp=1;weg();return;}if(hdr&&sp<2){sp=2;weg();return;}tot=true;an=false;hdrSetzen(false);weg();},
     zwang(x){fest=true;tot=false;sp=0;an=x!==false;hdrSetzen(an&&hdrKann());weg();},
     get an(){return an&&!tot;},get info(){return{hdr,ao:!!E1,ms,stufe:sp,look:LOOK.n,w:W,h:H_};},
-    weg(){weg();geo.dispose();for(const m of[mHell,mWeich,mStrahl,mEnd,mHdr,mAO,mAOw])m.dispose();THREE.ShaderChunk.tonemapping_pars_fragment=TP0;}};})();
+    weg(){weg();geo.dispose();for(const m of[mKopie,mHell,mWeich,mStrahl,mEnd,mHdr,mAO,mAOw])m.dispose();THREE.ShaderChunk.tonemapping_pars_fragment=TP0;}};})();

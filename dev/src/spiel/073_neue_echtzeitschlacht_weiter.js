@@ -371,7 +371,8 @@ function renderFacGrid0(){
 /* Grafik angehalten (v436): Nimmt das Gerät dem Spiel den Grafikspeicher weg (vor allem iPad mit vielen offenen Programmen), blieb bisher ein eingefrorenes Bild stehen.
    Jetzt wird gesichert, die Grafikstufe eine Stufe gesenkt und nach einem Tipp genau dort weitergespielt; aus einer Schlacht heraus beim Stand davor. */
 const GWEG='imperium.weiter';
-canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();if(document.getElementById('grafikWeg'))return;let k=null,inS=false;
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();if(document.getElementById('grafikWeg'))return;try{LOGB.verlust('Gerät hat den Grafikspeicher genommen');}catch(x){}renderer.render=()=>{};   // nichts mehr zeichnen: Three.js lüde sonst nach der Rückkehr alles neu hoch, obwohl gleich neu geladen wird (daher die Zeile „texImage2D“ in alten Protokollen)
+  let k=null,inS=false;
   try{inS=!!ESCH;if(FREI||!S||S.mp)k=null;else if(inS)k=readSave(KEY_BATTLE)?KEY_BATTLE:KEY_AUTO;else{if(!busy)save(KEY_AUTO);k=KEY_AUTO;}if(k)sessionStorage.setItem(GWEG,k);}catch(x){}
   let runter=false;try{if(GFX.q==='hoch'||GFX.q==='mittel'){GFX.q=GFX.q==='hoch'?'mittel':'leicht';GFX.v=2;gfxSave();runter=true;}}catch(x){}
   const d=document.createElement('div');d.id='grafikWeg';d.style.cssText='position:fixed;inset:0;z-index:100000;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center;background:#14100cf2;color:#f2e6cc;font:500 19px/1.4 "Alegreya Sans",sans-serif';
