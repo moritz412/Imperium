@@ -31,7 +31,7 @@ const SPIEGEL=(()=>{let R=null,n=0;const c2=new THREE.PerspectiveCamera(),B=new 
 /* ---- Grafikstufen ---- */
 const GRAFIK_ORDNUNG=['niedrig','mittel','hoch'];
 const STUFEN={   // pr Pixeldichte-Grenze · schatten Kartengröße (0 = aus) · Gras nah/fern · baum/busch Anteil · staub Wölkchen · figS 0 keine, 1 nahe, 2 alle Figuren werfen Schatten · blob 1 alle, 2 ferne, 0 keine
-  niedrig:{n:'Niedrig',umw:.4,nahR:0,pr:1,schatten:0,grasN:2600,grasF:1800,baum:.4,busch:.4,staub:80,figS:0,blob:1,f0:5,f1:20,fmax:8},
+  niedrig:{n:'Niedrig',umw:.4,nahR:0,pr:1,schatten:0,grasN:2600,grasF:1800,baum:.4,busch:.4,staub:80,figS:0,blob:1,f0:8,f1:20,fmax:8},
   mittel:{n:'Mittel',umw:.75,nahR:45,pr:1.5,schatten:2048,grasN:7000,grasF:4200,baum:.75,busch:.7,staub:200,figS:1,blob:2,f0:12,f1:42,fmax:36},
   hoch:{n:'Hoch',umw:1,nahR:70,pr:2,schatten:2048,grasN:16000,grasF:9000,baum:1,busch:1,staub:520,figS:2,blob:0,f0:20,f1:70,fmax:90},
 };

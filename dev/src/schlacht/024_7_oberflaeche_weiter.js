@@ -351,7 +351,8 @@ function flaechen(){const n=performance.now();if(n-FLA.t<500)return;FLA.t=n;cons
   const r=(e,p)=>{if(!e)return null;const q=e.getBoundingClientRect();if(!q.width||!q.height)return null;L.push([q.left-p,q.top-p,q.right+p,q.bottom+p]);return q;};
   for(const k of karten)r(k.d,2);
   WURZ.querySelectorAll('#spalte>.plak,#zeit>.plak').forEach(e=>r(e,0));
-  r($('kraft'),2);let u=0;const f=$('feinde');if(phase==='schlacht'){const q=r(f,3);if(q)u=q.bottom;}else for(const k of feinde){const q=r(k.d,2);if(q)u=Math.max(u,q.bottom);}
+  {const k=r($('kraft'),8);if(k)L.push([-1e4,-1e4,1e5,k.top+10]);}let u=0;   // 30.12.: auch der Streifen darüber (Statusleiste) bleibt ohne Wappen
+  const f=$('feinde');if(phase==='schlacht'){const q=r(f,3);if(q)u=q.bottom;}else for(const k of feinde){const q=r(k.d,2);if(q)u=Math.max(u,q.bottom);}
   if($('hinweis').classList.contains('an')){const q=r($('hinweis'),3);if(q)u=q.bottom;}
   FLA.u=u||$('kraft').getBoundingClientRect().bottom;
   for(const id of['fenster','tonkarte','gefechte'])r($(id),0);
