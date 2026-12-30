@@ -1,0 +1,1 @@
+[{"n": "lauf", "c": "node -r ./cloud.js figur5_bild.js alt lauf karthago ipad"}, {"n": "wueste", "c": "KLIMA=wueste KURZ=1 node -r ./cloud.js figur5_bild.js altw strategie karthago ipad"}, {"n": "nah", "c": "node -r ./cloud.js figur5_bild.js alt nah karthago ipad"}]
