@@ -401,6 +401,7 @@ const RUL_TRAITS={
 // v500 (30.12.): Schlacht: Knopf Front schliessen (Seite an Seite, gedeckte Flanken), gewaehlte Trupps marschieren dicht nebeneinander, Wartende stehen verschieden, Verstaerkung kommt auch als elfte Truppe, wenn Platz ist
 // v501 (30.12.): Schlacht: Hoehenburg heller und ohne schwarze Zacken am Graben, Fels unter den Tuermen, Pferde im dichten Kampf stehen nicht mehr ineinander
 // v502 (30.12.): Kartenmusik: Rom, Mittelalter und China neu komponiert (Thema des Trailers, echte Instrumente), laengere Stuecke, hoechstens zwei entpackt im Speicher
+// v503 (30.12.): Hof- und Ereignisbilder je Kulturraum: 118 neue Bilder fuer Orient, China, Indien, Japan, Afrika, Steppe, Amerika und Norden (Hochzeit, Thron, Erbstreit, Gelehrte, Haendler, Krankheit)
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},

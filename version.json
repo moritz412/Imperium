@@ -1,5 +1,5 @@
 {
-"version": "v283b-8e0b2d1cf1",
+"version": "v284b-a80528c6a5",
 "files": {
 "img/u_sheet2.webp": "95903d71f5ead29b",
 "img/boden_luft.webp": "52fb55c803c4020b",
@@ -201,6 +201,14 @@
 "img/vr_rom_markt_3bo.webp": "4b30dd2721f9fd01",
 "img/pk_n1.json": "5982ac02258941fc",
 "img/pk_n2.json": "c912183613e11497",
+"img/pk_ku_afrika.json": "abb585e115845db9",
+"img/pk_ku_china.json": "68af03c408b43c17",
+"img/pk_ku_indien.json": "e907a0d934dd7105",
+"img/pk_ku_japan.json": "23aef8b75d945d29",
+"img/pk_ku_meso.json": "88e5d0006cf76552",
+"img/pk_ku_nord.json": "46a006868e88c308",
+"img/pk_ku_orient.json": "479352bdf1627c4a",
+"img/pk_ku_steppe.json": "3e7bcbccda33982f",
 "img/start_6.webp": "f0bc36300aaa8bef",
 "img/start_7.webp": "fc9a6f006eedc304",
 "img/start_8.webp": "c8b07985727424ec",
@@ -1276,6 +1284,6 @@
 "proto/tex/wiese_luft.webp": "df72ada97ea33372",
 "proto/tex/ziegelmauer.webp": "bc69625ff5668b70",
 "proto/tex/ziegelmauer_n.webp": "b7686b8dbe2badee",
-"index.html": "951aac01a3c80900"
+"index.html": "04a7bcf1b36c0598"
 }
 }

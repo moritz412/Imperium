@@ -189,6 +189,16 @@ PKREG.pk_n2=(
   'amb_wahl_a1 amb_wahl_n1 amb_wertung_a1 amb_bauen_a1 amb_bauen_m1 amb_bauen_n1 amb_grenze_a1 amb_grenze_m1 amb_grenze_n1 amb_haefen_a1 amb_haefen_m1 amb_haefen_n1 amb_wahl_m1 amb_werke_a1 amb_werke_m1 amb_werke_n1 amb_wertung_m1 amb_wertung_n1 kr_koalition_n1 kr_nach_gut_a1 kr_nach_gut_m1 kr_nach_gut_n1 kr_nach_schlecht_a1 kr_nach_schlecht_m1 kr_nach_schlecht_n1 kr_vorzeichen_bruch_a1 kr_vorzeichen_bruch_m1 '+
   'kr_vorzeichen_bruch_n1 kr_vorzeichen_konf_n1 kr_vorzeichen_pest_m1 kr_vorzeichen_sturm_a1 kr_vorzeichen_sturm_m1 kr_vorzeichen_sturm_n1 ruhm_ansi_x1 ruhm_azcapotzalco_x1 ruhm_gaillard_x1 ruhm_gaugamela_x1 ruhm_handan_x1 ruhm_hastings_x1 ruhm_konstantinopel_x1 ruhm_nagashino_x1 ruhm_panipat_x1 ruhm_saragossa_x1 ruhm_syrakus_x1 ruhm_talas_x1 ruhm_tondibi_x1 ruhm_waterloo_x1 '+
   'ruhm_wien_x1 ').trim().split(' ');
+// v503 (30.12.): Hof- und Ereignisbilder je Kulturraum (Pakete img/pk_ku_<raum>.json, geladen erst bei Bedarf); Ereignis:Zeiten
+const KU_LISTE={afrika:'erbstreit:amn gelehrte:amn haendler:amn heirat:n krank:amn thron:amn',
+  china:'erbstreit:n gelehrte:mn haendler:mn heirat:n krank:mn thron:mn',
+  indien:'erbstreit:mn gelehrte:mn haendler:mn heirat:mn krank:mn thron:mn',
+  japan:'erbstreit:amn gelehrte:am haendler:amn heirat:mn krank:amn thron:amn',
+  meso:'erbstreit:amn gelehrte:am haendler:amn heirat:mn krank:amn thron:amn',
+  nord:'erbstreit:amn gelehrte:amn haendler:amn heirat:am krank:amn thron:amn',
+  orient:'erbstreit:amn gelehrte:amn haendler:amn krank:amn thron:amn',
+  steppe:'erbstreit:amn gelehrte:amn haendler:mn heirat:amn krank:mn thron:amn'};
+for(const r in KU_LISTE)PKREG['pk_ku_'+r]=KU_LISTE[r].split(' ').flatMap(x=>{const[e,z]=x.split(':');return[...z].map(q=>`ev_${e}_${r}_${q}1`);});
 const PKOF={},PKU={},PKST={};for(const p in PKREG)for(const n of PKREG[p])PKOF[n]=p;
 try{Object.assign(IMGLIB,{"ev_gegenkoenig":["a1","m1","n1"],"ev_grenzmark":["a1","m1","n1"],"ev_putsch":["m1","n1"],"ev_statthalterkrone":["a1","m1","n1"],"ev_triumph":["a1","m1","n1"],"ev_zeitenwende":["x1"],"vm_aegyptisch":["x1"],"vm_afrikanisch":["x1"],"vm_arabisch":["x1"],"vm_berber":["x1"],"vm_britisch":["x1"],"vm_chinesisch":["x1"],"vm_germanisch":["x1"],"vm_griechisch":["x1"],"vm_iberisch":["x1"],"vm_indisch":["x1"],"vm_kaukasisch":["x1"],"vm_keltisch":["x1"],"vm_latein":["x1"],"vm_nordisch":["x1"],"vm_persisch":["x1"],"vm_punisch":["x1"],"vm_semitisch":["x1"],"vm_slawisch":["x1"],"vm_steppe":["x1"],"vm_thrakisch":["x1"]});}catch(e){}
 Object.assign(IMGLIB,{ev_glaubensbund:['x1'],ev_glaubenswelle:['x1'],ev_hausgesetz:['x1'],ev_soeldner_meuterei:['x1'],ev_westfalen:['x1'],war_feldzug:['x1'],war_soeldner:['a1','m1','n1'],war_musterung:['a1','m1','n1'],war_triumph:['a1','m1','n1'],war_frieden:['a1','m1','n1'],war_tross:['x1']});
@@ -214,9 +224,14 @@ function eraOf(e){return e<=1?'a':e===2?'m':'n';}
 // Variante zufällig, aber stabil für denselben Anlass (seed)
 // v466: Bilder mit grob falscher Zeit (Fachwerk und Barock in der Antike, Flugzeug am Himmel) ruhen, bis der PC Ersatz gemalt hat. Nach dem Einbau der neuen Bilder hier austragen.
 const BILD_AUS=new Set([]);
-// 29.12.: In der Antike haben diese Ereignisse für China und Indien eigene Bilder; solange sie nicht geladen sind, gilt das allgemeine
-const KUL_BILD={chinesisch:'china',indisch:'indien'};
-function kulKey(key){try{if(!/^ev_(heirat|thron|erbstreit|gelehrte|haendler|krank)$/.test(key)||eraOf(ep())!=='a')return key;const g=KUL_BILD[facCul(S.player)],n=g&&`${key}_${g}_a1`;if(n&&PKOF[n]&&pkUrl(n))return`${key}_${g}`;}catch(e){}return key;}
+// Diese Ereignisse haben je Kulturraum und Zeit eigene Bilder; solange sie nicht geladen sind, gilt das allgemeine
+const KUL_REG={cn:'china',in:'indien',jp:'japan',af:'afrika',stp:'steppe',or:'orient',meso:'meso',and:'meso'};
+function kulRaum(f,z){const c=facCul(f),r=c==='indigen'||c==='steppe'?techRegion(f):TREG_CUL[c]||'eu';
+  if(r==='eu')return['keltisch','germanisch','nordisch','britisch','slawisch'].includes(c)&&(z==='a'||c==='nordisch')?'nord':null;
+  if(r==='meso'&&z==='n'||r==='and'&&z!=='n')return null;   // Pyramiden nur in Mesoamerika, Andendorf nur in den Anden
+  if(z==='a'&&(c==='aegyptisch'||c==='berber')||z!=='a'&&c==='habescha')return null;
+  return KUL_REG[r]||null;}
+function kulKey(key){try{if(!/^ev_(heirat|thron|erbstreit|gelehrte|haendler|krank)$/.test(key))return key;const z=eraOf(ep()),g=kulRaum(S.player,z),n=g&&`${key}_${g}_${z}1`;if(n&&PKOF[n]&&pkUrl(n))return`${key}_${g}`;}catch(e){}return key;}
 // Hofseite in der Antike: Szene aus dem eigenen Kulturraum; ohne passende das bisherige Bild
 const HOF_SZENE={orient:1,med:2,nord:3,indien:4};
 function hofBg(alt){try{const c=facCul(S.player),i=eraOf(ep())==='a'&&c!=='aegyptisch'&&c!=='berber'&&HOF_SZENE[CUL_GRP[c]],n=`hof_szene_a${i}`;if(i&&PKOF[n])return pkUrl(n)||alt;}catch(e){}return alt;}

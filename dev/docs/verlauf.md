@@ -980,3 +980,5 @@ Höhenburg: Boden des Grabens gilt in der Sonnenkarte jetzt als Boden (vorher sc
 Tests im Zweig: smoke 4, integ 24, sturm 7, form 24, burg 19, ueberzahl. Echtes iPad nicht getestet. Helle Flecken am Grabenrand nicht nachstellbar.
 
 - **v502 (30.12.):** Kartenmusik für Rom, europäisches Mittelalter und China komponiert statt KI (`dev/film/musik/karte.py`, Einbau `einbau.py`), 1:44 bis 2:25 min je Stück, Lautheit an die übrigen angeglichen; entpackt bleiben höchstens zwei Stücke. smoke 4 PASS, mus_t 3 PASS. Echtes iPad nicht getestet. Zweite Gruppe (`karte2.py`: Griechen, Orient, Japan, Neuzeit, Kelten) liegt als Hörprobe bei Moritz, noch nicht im Spiel.
+
+- **v503 (30.12.):** 118 Hof- und Ereignisbilder je Kulturraum (`KU_LISTE`, `kulRaum`, Pakete `img/pk_ku_*.json`, zusammen 10,5 MB, geladen erst wenn der Kulturraum gespielt wird). Aussortiert: Hochzeiten mit Gitarre, Tipis in der Steppe, Bilder mit Schrift. Tests: kulturbild_t alle PASS, bilder2912_t PASS, smoke 4 PASS. Echtes iPad nicht getestet.

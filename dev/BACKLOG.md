@@ -110,6 +110,7 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
   2. Reiter werden unterwegs abgefangen: `kampfTick` (015) wertet jeden Feind unter 6 m als Kontakt, auch wenn er nicht das Ziel ist.
   3. Schützen halten gegen Speerträger viel zu lange stand, Drücken dauert allgemein zu lange (Moralwerte MV_* in 014).
   4. Wetter in der Freien Schlacht: normal → Schnee → normal lässt den Schnee liegen (098_freie_schlacht, `freiGel`).
+- **v503 (erledigt):** 118 Ereignisbilder je Kulturraum (Pakete pk_ku_<raum>, laden erst bei Bedarf); Hochzeiten Orient, Rom-ferne Antike ohne Gitarre werden neu gemalt.
 - **v502 (erledigt):** Kartenmusik Rom, europaeisches Mittelalter und China komponiert (dev/film/musik/karte.py, Einbau einbau.py); die uebrigen 16 Kulturen folgen als Hoerprobe.
 - **v501 (erledigt):** Schlacht: Höhenburg heller, keine schwarzen Zacken am Graben, Fels unter den Türmen, Pferde stehen im dichten Kampf nicht mehr ineinander.
 - **v500 (erledigt):** Schlacht: Knopf „Front schließen“ (Trupps Seite an Seite, Nachbarn decken die Flanke, Reiter außen, Schützen dahinter), Marsch ohne Lücken, Wartende in eigenen Haltungen, elfte Truppe rückt ein, sobald das Feld leerer wird.
