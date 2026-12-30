@@ -1,0 +1,1 @@
+[{"n": "nap", "c": "BLICKE=m30,m70,m110 node -r ./cloud.js s2_bild.js napoleon gemaessigt nach"}, {"n": "kar", "c": "BLICKE=m30,m70,m110,a95 node -r ./cloud.js s2_bild.js karthago gemaessigt nach"}]
