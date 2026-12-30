@@ -191,6 +191,7 @@ PKREG.pk_n2=(
   'ruhm_wien_x1 ').trim().split(' ');
 // v503 (30.12.): Hof- und Ereignisbilder je Kulturraum (Pakete img/pk_ku_<raum>.json, geladen erst bei Bedarf); Ereignis:Zeiten
 // v504 (30.12.): Startkamera: Beim Angriff auf Burgen steht das eigene Fussvolk mit dem Tor im Bild, in Feldschlachten auch die Fluegel
+// v505 (30.12.): Kartenmusik: Griechen, Orient, Japan, Neuzeit und Kelten neu komponiert
 const KU_LISTE={afrika:'erbstreit:amn gelehrte:amn haendler:amn heirat:n krank:amn thron:amn',
   china:'erbstreit:n gelehrte:mn haendler:mn heirat:n krank:mn thron:mn',
   indien:'erbstreit:mn gelehrte:mn haendler:mn heirat:mn krank:mn thron:mn',
