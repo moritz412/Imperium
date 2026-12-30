@@ -148,10 +148,13 @@ function gfxApply(){try{const cap=Math.min(window.devicePixelRatio||1,GFX_CAP[GF
 /* Dreiecke je ganzem Bild: Three.js setzt seinen Zähler bei jedem Durchgang zurück, mit Nachbild stand dort nur noch der letzte Durchgang („0k Dreiecke“) */
 const DREI=(()=>{let n=0,letzt=0,an=false;const haken=()=>{try{const I=renderer.info,u=I.update;I.update=function(c,m,k){if(m===4)n+=c*(k||1)/3;return u.call(I,c,m,k);};an=true;}catch(e){}};
   return{bild(){if(!an)haken();if(n>0)letzt=n;n=0;},get zahl(){return letzt;}};})();
-const FPSMON=(()=>{let el=null,n=0,cost=0,t0=0,last=0;
+const FPSMON=(()=>{let el=null,b=0,n=0,cost=0,t0=0;
   function show(on){if(on&&!el){el=document.createElement('div');el.id='fpsmon';el.style.cssText='position:fixed;left:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);z-index:60;background:rgba(0,0,0,.65);color:#e8dcc0;font:12px/1.3 ui-monospace,monospace;padding:4px 8px;border-radius:6px;pointer-events:none';document.body.appendChild(el);}if(el)el.hidden=!on;}
-  function tick(t,c){if(!el||el.hidden)return;n++;cost+=c;if(!t0)t0=t;if(t-t0>=1000){const fps=n*1000/(t-t0),ms=cost/n;const tri=DREI.zahl;el.textContent=`${fps.toFixed(0)} Bilder/s · ${ms.toFixed(1)} ms · ${(tri/1000).toFixed(0)}k Dreiecke · ${GFX.q}`;n=0;cost=0;t0=t;}}
-  return{show,tick,ruht(){if(el)el.hidden=true;}};})();
+  function tick(t,c){n++;cost+=c;}   // ein gezeichnetes Kartenbild
+  /* zählt wie Protokoll und Schlacht jedes Bild des Geräts; die Karte zeichnet absichtlich nicht jedes davon neu (ruhige Karte: höchstens 30) */
+  function bild(t){if(!el)return;let S_=null;try{S_=ESCH;}catch(e){}if(S_)el.hidden=true;if(el.hidden){b=n=cost=t0=0;return;}
+    b++;if(!t0)t0=t;if(t-t0<1000)return;el.textContent=`${(b*1000/(t-t0)).toFixed(0)} Bilder/s · ${(n*1000/(t-t0)).toFixed(0)} gezeichnet · ${(n?cost/n:0).toFixed(1)} ms · ${(DREI.zahl/1000).toFixed(0)}k Dreiecke · ${GFX.q}`;b=n=cost=0;t0=t;}
+  return{show,tick,bild,ruht(){if(el)el.hidden=true;}};})();
 /* ---- Spielprotokoll (27.12.): kleiner Flugschreiber. Alle 15 s eine Zeile (Ort, Bilder je Sekunde, längster Ruckler, Speicherzahlen), dazu Fehler und Abstürze.
    Bleibt auf dem Gerät (höchstens rund 40 KB), wird nirgendwohin gesendet; der Spieler kopiert es selbst. ---- */
 const LOGB=(()=>{const KJ='imperium.log.jetzt',KA='imperium.log',MAX=90,t0=Date.now();let n=0,lz=0,mx=0,tk=0,tS=performance.now(),wo='',sturz=null,N={},alt=[];
@@ -163,7 +166,7 @@ const LOGB=(()=>{const KJ='imperium.log.jetzt',KA='imperium.log',MAX=90,t0=Date.
   const ortJ=()=>{try{if(typeof ESCH!=='undefined'&&ESCH)return'Schlacht '+((ESCH.api&&ESCH.api.phase)||'lädt');if(typeof BATTLE!=='undefined'&&BATTLE)return'Schlacht alt';if(typeof S==='undefined'||!S)return'Menü';return'Karte Runde '+S.turn+' Epoche '+(ep()+1);}catch(e){return'Start';}};
   const probe=(t,jetzt)=>{const s=Math.max(.001,(t-tS)/1000);if(s<15&&!jetzt)return;let z='';try{const m=renderer.info.memory;z=' · '+m.textures+' Bilder, '+m.geometries+' Netze, '+Math.round(DREI.zahl/1000)+'k Dreiecke, Schärfe '+renderer.getPixelRatio();}catch(e){}
     zeile(ortJ(),(n/s).toFixed(0)+' B/s, längster Ruckler '+Math.round(mx)+' ms, '+tk+' über 50 ms'+z+' · '+GFX.q+(()=>{try{return(ESCH&&ESCH.api?', Schlacht '+ESCH.api.grafik:'')+' · '+GBUCH.zeile();}catch(e){return'';}})());n=0;mx=0;tk=0;tS=t;};
-  const takt=t=>{if(lz){const d=t-lz;n++;if(d>mx)mx=d;if(d>50)tk++;probe(t);}lz=t;DREI.bild();requestAnimationFrame(takt);};requestAnimationFrame(takt);
+  const takt=t=>{if(lz){const d=t-lz;n++;if(d>mx)mx=d;if(d>50)tk++;probe(t);}lz=t;DREI.bild();FPSMON.bild(t);requestAnimationFrame(takt);};requestAnimationFrame(takt);
   let weg=false;const fehler=(a,m)=>{if(weg)return;m=String(m||'').slice(0,170);if(N[m]||Object.keys(N).length>24)return;N[m]=1;zeile(a,m);};
   addEventListener('error',e=>{if(e.message)fehler('FEHLER',e.message+' @'+(e.lineno||0)+':'+(e.colno||0));});addEventListener('unhandledrejection',e=>fehler('FEHLER',(e.reason&&(e.reason.stack||e.reason.message))||e.reason));
   const w0=console.warn;console.warn=function(...a){try{fehler('Hinweis',a.map(x=>x&&x.message||x).join(' '));}catch(e){}return w0.apply(console,a);};const f0=console.error;console.error=function(...a){try{fehler('FEHLER',a.map(x=>x&&(x.stack||x.message)||x).join(' '));}catch(e){}return f0.apply(console,a);};

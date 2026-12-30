@@ -181,7 +181,7 @@ function eschAbbau(){   // Szene und Oberfläche der neuen Schlacht abbauen, Kam
   BATTLE=null;CV=CAM;
   const r=$('#esch');r.hidden=true;r.textContent='';r.removeAttribute('style');
   $('#top').hidden=false;$('#sheet').hidden=false;labelsEl.style.display='';FPSMON.show(GFX.fps);
-  try{renderer.setPixelRatio(PRATIO);resize();}catch(e){}
+  try{renderer.setPixelRatio(PRATIO);resize();prSchon();}catch(e){}
   try{AUDIO.hush(false);AUDIO.setTheme('map');}catch(e){}
   needRender=5;
   return E;
