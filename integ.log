@@ -1,0 +1,7 @@
+SETUP {"aid":1,"units":["sword 120","sword 120","spear 120","missile 100","cav 60","sword 120"],"ti":2,"prov":"Etrurien","owner":"etrusker","gar":11,"ep":0,"bdiff":1}
+PASS Aufbau: Heer und Ziel gefunden
+PASS S.bdiff gesetzt (Standard Normal)  bdiff=1
+RENDERER vor Schlacht {"g":206,"t":33,"enc":3000,"tm":0,"sh":false}
+ABBRUCH page.waitForFunction: Timeout 240000ms exceeded.
+SEITENFEHLER []
+ENDE 1 nach 371 s

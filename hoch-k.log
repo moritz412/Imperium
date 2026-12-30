@@ -1,0 +1,23 @@
+
+SZENE Startmenü | hoch | Summe 304.3 | Höchststand 304.3 | Texturen 85.2 (Figuren 0, Bewegung 0) | Ziele 155.7 | Schirm 34.2 | Puffer 29.1 | 2D-Flächen 36.7 (300) | Uploads 824× 102.4 MB in 163.1 s
+  Posten: 76 Tiefe 4 Proben 2388×1668 · 60.8 Farbe 4 Proben 2388×1668 · 34.2 Bildschirmpuffer 2388×1668 · 29.1 Puffer (alle) (806×) · 26.5  im.onload 3072×1696 · 19 Tiefe 2388×1668 · 17.7 Data buildWorld 1602×1451 (2×) · 15.2  2388×1668 · 11.8 Canvas buildWorld 1602×1451 · 5.3 boden_luft.webp 1024×1024 · 5.3 berge.webp 1024×1024 · 1.9  597×417 (2×) · 1.3 Data ? 512×512 · 0.1 Data ? 128×128
+  Uploads: 29.1 Puffer (806×) · 26.6 Data buildWorld 1602×1451 (3×) · 19.9  im.onload 3072×1696 (1×) · 17.7 Canvas buildWorld 1602×1451 (2×) · 4 boden_luft.webp 1024×1024 (1×) · 4 berge.webp 1024×1024 (1×) · 1 Data ? 512×512 (1×) · 0.1 Data ? 128×128 (1×) · 0 Data ? 1024×3 (1×) · 0  1×1 (7×) · 3745 KB je Bild (28 Bilder)
+  2D: 14.8 SH.onload 192×192 (105×) · 8.9 buildWorld 1602×1451 · 5 updateBanner 96×148 (93×) · 3.9 updateFlag 128×86 (93×) · 1.6 buildWorld 571×750 · 1 buildWorld 439×599 · 0.8 buildWorld 352×581
+  Neu angelegt: Textur ? 5× · Renderpuffer 3× · Puffer 806× · Canvas buildWorld · Data buildWorld 2× · Data ? 3× · boden_luft.webp · berge.webp ·  im.onload · Programme 15
+
+SZENE Karte Epoche 0 | hoch | Summe 334.4 | Höchststand 334.4 | Texturen 97 (Figuren 0, Bewegung 0) | Ziele 155.7 | Schirm 34.2 | Puffer 47.5 | 2D-Flächen 41.6 (313) | Uploads 514× 37.1 MB in 75.6 s
+  Posten: 76 Tiefe 4 Proben 2388×1668 · 60.8 Farbe 4 Proben 2388×1668 · 47.5 Puffer (alle) (1087×) · 34.2 Bildschirmpuffer 2388×1668 · 26.5  im.onload 3072×1696 · 19 Tiefe 2388×1668 · 17.7 Data buildWorld 1602×1451 (2×) · 15.2  2388×1668 · 11.8 Canvas buildWorld 1602×1451 · 5.3 boden_luft.webp 1024×1024 · 5.3 berge.webp 1024×1024 · 4 Canvas stadtBoden<stadtBodenMesh<dioAttach 512×512 (3×) · 2.6  ? 320×320 (5×) · 2.1  ? 640×320 (2×)
+  Uploads: 28.1 Puffer (483×) · 3 Canvas stadtBoden<stadtBodenMesh<dioAttach 512×512 (3×) · 2  ? 320×320 (5×) · 1.6  ? 640×320 (2×) · 1.6 Canvas bild<pool<frame 256×320 (5×) · 0.3 Canvas stadtBoden<stadtBodenMesh<dioAttach 128×128 (4×) · 0.1 Data ? 4936×6 (1×) · 0.1 Data ? 4668×6 (1×) · 0.1 Data ? 3461×6 (1×) · 0.1 Data ? 3364×6 (1×) · 0.1 Data ? 3325×6 (1×) · 0.1 Data ? 3271×6 (1×) · 0.1 Data ? 2932×6 (1×) · 0.1 Data softTex 64×64 (4×) · 7598 KB je Bild (5 Bilder)
+  2D: 14.8 SH.onload 192×192 (105×) · 8.9 buildWorld 1602×1451 · 5 updateBanner 96×148 (93×) · 3.9 updateFlag 128×86 (93×) · 3 stadtBoden<stadtBodenMesh<dioAttach 512×512 (3×) · 1.6 buildWorld 571×750 · 1.6 bild<pool<frame 256×320 (5×)
+  Neu angelegt: Puffer 289× · Data ? 7× ·  ? 7× · Canvas bild<pool<frame 5× · Canvas stadtBoden<stadtBodenMesh<dioAttach 7× · Data softTex 4× · Programme 23
+
+SZENE Karte Epoche 4 | hoch | Summe 415.3 | Höchststand 415.3 | Texturen 119 (Figuren 0, Bewegung 0) | Ziele 155.7 | Schirm 34.2 | Puffer 106.4 | 2D-Flächen 105.5 (387) | Uploads 1289× 131.8 MB in 133.5 s
+  Posten: 106.4 Puffer (alle) (1483×) · 76 Tiefe 4 Proben 2388×1668 · 60.8 Farbe 4 Proben 2388×1668 · 34.2 Bildschirmpuffer 2388×1668 · 26.5  im.onload 3072×1696 · 19 Tiefe 2388×1668 · 18.7 Canvas stadtBoden<stadtBodenMesh<dioAttach 512×512 (14×) · 17.7 Data buildWorld 1602×1451 (2×) · 15.2  2388×1668 · 11.8 Canvas buildWorld 1602×1451 · 5.3 boden_luft.webp 1024×1024 · 5.3 berge.webp 1024×1024 · 4.7  ? 320×320 (9×) · 4.2  ? 640×320 (4×)
+  Uploads: 111.9 Puffer (1254×) · 14 Canvas stadtBoden<stadtBodenMesh<dioAttach 512×512 (14×) · 2.3 Canvas bild<pool<frame 384×256 (6×) · 1.6  ? 640×320 (2×) · 1.6  ? 320×320 (4×) · 0.1 Data ? 4604×6 (1×) · 0.1 Data ? 4565×6 (1×) · 0.1 Data ? 3089×6 (1×) · 0.1 Data ? 2917×6 (1×) · 0.1 Data ? 2775×6 (1×) · 0.1 Data ? 2583×6 (1×) · 0 Data ? 1024×3 (2×) · 0 Data softTex 64×64 (1×) · 10382 KB je Bild (13 Bilder)
+  2D: 63 stadtBoden<stadtBodenMesh<dioAttach 512×512 (63×) · 14.8 SH.onload 192×192 (105×) · 8.9 buildWorld 1602×1451 · 5 updateBanner 96×148 (93×) · 3.9 updateFlag 128×86 (93×) · 2.3 bild<pool<frame 384×256 (6×) · 1.6 buildWorld 571×750
+  Neu angelegt: Puffer 526× · Canvas bild<pool<frame 6× · Canvas stadtBoden<stadtBodenMesh<dioAttach 14× · Data softTex · Data ? 6× ·  ? 6× · Programme 8
+Ziel Kampanien
+SZENE verlust ABGEBROCHEN page.waitForFunction: Timeout 600000ms exceeded.
+    at da (/home/runner/work/Imperium/Imperium/dev/tests/speicher_mess.js:66:17)
+    at /home/runner/work/Imperium/Imperium/dev/tests/speicher_mess.js:80:84
+ENDE 0 nach 1032 s

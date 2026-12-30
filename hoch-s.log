@@ -1,0 +1,10 @@
+Ziel Etrurien
+SZENE sturm ABGEBROCHEN page.waitForFunction: Timeout 600000ms exceeded.
+    at da (/home/runner/work/Imperium/Imperium/dev/tests/speicher_mess.js:66:17)
+    at /home/runner/work/Imperium/Imperium/dev/tests/speicher_mess.js:74:162
+SZENE besuch ABGEBROCHEN page.waitForFunction: Timeout 900000ms exceeded.
+    at /home/runner/work/Imperium/Imperium/dev/tests/speicher_mess.js:79:508
+SZENE burg ABGEBROCHEN page.waitForFunction: Target page, context or browser has been closed
+    at /home/runner/work/Imperium/Imperium/dev/tests/speicher_mess.js:70:161
+(kein Bild: page.screenshot: Target page, context or browser has been closed)
+ENDE 124 nach 2400 s

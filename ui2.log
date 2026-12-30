@@ -1,0 +1,3 @@
+ABBRUCH page.waitForFunction: Timeout 240000ms exceeded.
+    at /home/runner/work/Imperium/Imperium/dev/tests/schlacht_ui2_t.js:4:126
+ENDE 1 nach 251 s
