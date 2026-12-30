@@ -60,7 +60,7 @@ function gfPlatz(dt){
 /* Pferde nicht ineinander (29.12., nur Bild): ein Pferd ist ein Streifen längs der Blickrichtung, kein Punkt. Gezeichnete Pferde weichen sich und den Männern ein Stück aus;
    Plätze, Reichweiten und Treffer der Kampfregeln bleiben, deshalb wird kein Reiter wirkungslos. Gestürzte bleiben liegen, wie sie fielen. */
 const PF_AN=GFAN&&new URLSearchParams(location.search).get('pferde')!=='alt';
-const PF_L=.75,PF_PP=.72,PF_PM=.55,PF_MAX=2.2,pfZ=new Map(),pfF=[],pfNext=new Int32Array(PF_AN?N:0),_pfA=new Float32Array(PF_AN?N:0),_pfB=new Float32Array(PF_AN?N:0);
+const _Q=new URLSearchParams(location.search),PF_L=.75,PF_PP=+(_Q.get('pp')||.72),PF_PM=.55,PF_MAX=+(_Q.get('pmax')||2.2),PF_IT=+(_Q.get('pit')||2),PF_S=+(_Q.get('ps')||1.4),pfZ=new Map(),pfF=[],pfNext=new Int32Array(PF_AN?N:0),_pfA=new Float32Array(PF_AN?N:0),_pfB=new Float32Array(PF_AN?N:0);
 let pfdx=0,pfdz=0;
 function pfNah(px,pz,x,z,sn,cs){const t=Math.max(-PF_L,Math.min(PF_L,(px-x)*sn+(pz-z)*cs));pfdx=x+sn*t-px;pfdz=z+cs*t-pz;return pfdx*pfdx+pfdz*pfdz;}   // Punkt zu Pferd; pfd = vom Punkt zum Pferd
 function gfPferde(dt){
@@ -69,7 +69,7 @@ function gfPferde(dt){
     const k=1-Math.min(.5,dt*.7);gOX[i]*=k;gOZ[i]*=k;_pfA[i]=gOX[i];_pfB[i]=gOZ[i];pfF.push(i);}
   if(!pfF.length)return;
   const k=Math.min(.5,dt*7);
-  for(let it=0;it<2;it++){
+  for(let it=0;it<PF_IT;it++){
     pfZ.clear();
     for(const i of pfF){const x=sX[i]+gOX[i],z=sZ[i]+gOZ[i],a=Math.floor(x/2.3),b=Math.floor(z/2.3),sn=Math.sin(sR[i]),cs=Math.cos(sR[i]);
       for(let m=a-1;m<=a+1;m++)for(let n=b-1;n<=b+1;n++){const h=pfZ.get(m*4096+n);for(let j=h===undefined?-1:h;j>=0;j=pfNext[j]){
@@ -86,7 +86,7 @@ function gfPferde(dt){
         const d2=pfNah(sX[j]+gOX[j],sZ[j]+gOZ[j],sX[i]+gOX[i],sZ[i]+gOZ[i],Math.sin(sR[i]),Math.cos(sR[i]));if(d2>=PF_PM*PF_PM||d2<1e-6)continue;const d=Math.sqrt(d2),w=(PF_PM-d)*k/d;
         gOX[i]+=pfdx*w*.6;gOZ[i]+=pfdz*w*.6;gOX[j]-=pfdx*w*.4;gOZ[j]-=pfdz*w*.4;}}}
   }
-  const s=1.4*dt;   // höchstens 1,4 m/s zusätzlich, nie weiter als PF_MAX vom Platz: kein Zittern, kein Springen
+  const s=PF_S*dt;   // höchstens 1,4 m/s zusätzlich, nie weiter als PF_MAX vom Platz: kein Zittern, kein Springen
   for(const i of pfF){let dx=gOX[i]-_pfA[i],dz=gOZ[i]-_pfB[i],l=Math.hypot(dx,dz);if(l>s){dx*=s/l;dz*=s/l;}let x=_pfA[i]+dx,z=_pfB[i]+dz;l=Math.hypot(x,z);if(l>PF_MAX){x*=PF_MAX/l;z*=PF_MAX/l;}gOX[i]=x;gOZ[i]=z;gRo[i]=sR[i];}
 }
 /* Wucht des Zusammenpralls (29.12., nur Bild): beim Ansturm rennt jeder durch, bis er auf SEINEN Gegner trifft (also zu verschiedenen Zeiten); dann stößt er ihn zurück und das zweite Glied läuft auf.
