@@ -81,7 +81,7 @@ function baueInstanzen(){
     if(sGen[i]&&BLI_M){const ic=K.im[_li].instanceColor.array,q=(K.n[_li]-1)*3,tc=GEN_TON[sSide[i]];ic[q]=tc[0];ic[q+1]=tc[1];ic[q+2]=tc[2];K.tint=true;}
     if(blk&&!imBild(sX[i]+gOX[i],gy,sZ[i]+gOZ[i],rt?9:6))continue;   // Bodenfleck außerhalb des Bildes
     if(!(bm===1||(bm===2&&la===1))){   // auch mit echtem Schatten: kleiner dunkler Kern unter den Füßen, sonst schweben die Figuren (27.12.)
-      const q=nb++*16,bs=rt?(U[sUnit[i]].ele?4.2:2):1.05;BM[q]=bs;BM[q+1]=BM[q+2]=BM[q+3]=BM[q+4]=0;BM[q+5]=1;BM[q+6]=BM[q+7]=BM[q+8]=BM[q+9]=0;BM[q+10]=bs;BM[q+11]=0;BM[q+12]=sX[i]+gOX[i]+BLV[2];BM[q+13]=gy+.06;BM[q+14]=sZ[i]+gOZ[i]+BLV[3];BM[q+15]=1;
+      const q=nb++*16,bs=rt?(U[sUnit[i]].ele?4.2:2):FERN_NEU?1.05+.55*Math.min(1,Math.max(0,(Math.sqrt(d2)-14)/40)):1.05;BM[q]=bs;BM[q+1]=BM[q+2]=BM[q+3]=BM[q+4]=0;BM[q+5]=1;BM[q+6]=BM[q+7]=BM[q+8]=BM[q+9]=0;BM[q+10]=bs;BM[q+11]=0;BM[q+12]=sX[i]+gOX[i]+BLV[2];BM[q+13]=gy+.06;BM[q+14]=sZ[i]+gOZ[i]+BLV[3];BM[q+15]=1;
     }else{   // weicher Kontaktschatten, leicht vom Licht weg versetzt
       const q=nb++*16,bs=rt?(U[sUnit[i]].ele?5.2:2.7):1.9;BM[q]=bs;BM[q+1]=0;BM[q+2]=0;BM[q+3]=0;BM[q+4]=0;BM[q+5]=1;BM[q+6]=0;BM[q+7]=0;BM[q+8]=0;BM[q+9]=0;BM[q+10]=bs;BM[q+11]=0;
       BM[q+12]=sX[i]+gOX[i]+BLV[0];BM[q+13]=gy+.07;BM[q+14]=sZ[i]+gOZ[i]+BLV[1];BM[q+15]=1;
