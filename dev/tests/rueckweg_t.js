@@ -23,7 +23,9 @@ const dunkel=k=>k.neu&&k.look3==='not all'&&k.schrift==='Alegreya';
 await foto('start');
 await tipp('#stSetBtn',1500);let k=await kleid();ok('Startmenü: Einstellungen im dunklen Kleid',dunkel(k),k);await foto('start_einstellungen');await X();await ist('✕ führt ins Startmenü',/^start$/);
 await tipp('#loadBtn',1500);k=await kleid();ok('Startmenü: Laden im dunklen Kleid',dunkel(k),k);await foto('start_laden');await X();await ist('✕ führt ins Startmenü (Laden)',/^start$/);
-await tipp('[data-stgo=stFree]',2000);await tipp('#facGrid .faccard',9000);k=await kleid();ok('Startmenü: Volk wählen im dunklen Kleid',dunkel(k),k);await foto('start_volk');await X();await tipp('#stBack');
+await tipp('[data-stgo=stFree]',2000);await tipp('#facGrid .faccard',9000);k=await kleid();ok('Startmenü: Volk wählen im dunklen Kleid',dunkel(k),k);await foto('start_volk');
+const fd=()=>p.evaluate(()=>{const d=document.getElementById('dialog'),f=d.querySelector('.fdet'),a=d.querySelector('.actions');f.scrollTop=1e5;const u=[...f.querySelectorAll('.fdu,.fdnb>span')].pop().getBoundingClientRect(),r={frei:f.getBoundingClientRect().bottom<=a.getBoundingClientRect().top,ganz:u.bottom<=a.getBoundingClientRect().top};return r;});
+k=await fd();ok('Volk wählen: „Starten“ verdeckt nichts, letzte Zeile ganz erreichbar',k.frei&&k.ganz,k);await foto('start_volk_unten');await X();await tipp('#stBack');
 await tipp('#stMoreBtn');await foto('start_mehr');await tipp('#stHelpBtn');k=await kleid();ok('Startmenü, Mehr: Hilfe im dunklen Kleid',dunkel(k),k);await X();await tipp('#stMoreBack');
 
 // ---------- Partie ----------
