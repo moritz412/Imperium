@@ -1,0 +1,1 @@
+[{"n": "hoch-sturm", "c": "BILD=neu node -r ./cloud.js speicher_mess.js hoch sturm"}, {"n": "hoch-besuch", "c": "BILD=neu node -r ./cloud.js speicher_mess.js hoch besuch"}, {"n": "hoch-burg", "c": "BILD=neu node -r ./cloud.js speicher_mess.js hoch burg"}, {"n": "besuch", "c": "node -r ./cloud.js stadtbesuch_t.js"}]
