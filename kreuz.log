@@ -1,0 +1,26 @@
+{"knapp":true,"pr":1.75,"bild":{"hdr":true,"ao":true,"ms":0,"stufe":0,"look":"natürlich-kontrastreich","w":2089,"h":1459},"stufe":{"n":"Hoch","umw":1,"nahR":70,"pr":2,"schatten":2048,"grasN":16000,"grasF":9000,"baum":1,"busch":1,"staub":520,"figS":2,"blob":0,"f0":20,"f1":70,"fmax":90}}
+[["Schwertknechte","M2_knecht",0],["Lanzenknechte","M2_sergeant",0],["Speersergeanten","M2_sergeant",0],["Hellebardiere","M2_hellebarde",0],["Armbrustschützen","M2_armbrust",0],["Templer","M2_templer",0],["Lehnsreiter","M2_ritter",0],["Schwertkämpfer","M3_ar_schwert",1],["Stadtmiliz I","M3_ar_speer",1],["Stadtmiliz II","M3_ar_speer",1],["Ghazi-Krieger","M3_ar_schwert",1],["Bogenschützen","M3_ar_bogen",1],["Mamluken","M3_mamluk",1],["Mongolische Bogenreiter","M3_st_bogen",1],["Leibwache des Königs","M2_ritter",0],["Leibwache des Sultans","M3_ar_reiter",1]]
+Bild s_stand_25
+Bild s_stand_45
+Bild s_stand_70
+Bild s_stand_110
+Bild s_gegen_25
+Bild s_gegen_45
+Marsch {"x":43.83059996808884,"z":-48.16385867603538,"f":-0.14982309949271808,"v":2.9790799154337746,"k":false,"n":40}
+Bild s_marsch_25
+Bild s_marsch_45
+Bild s_marsch_70
+Bild s_marsch_110
+Flimmern Marsch 45 m: mittlere Spanne der Helligkeit (0-255) 11.31 · Bildpunkte mit Spanne über 40: 3.55 %
+Flimmern Marsch 95 m: mittlere Spanne der Helligkeit (0-255) 9.07 · Bildpunkte mit Spanne über 40: 2.38 %
+Kampf {"x":38.33760690689087,"z":8.45480397939682,"f":7.650253768340747,"v":0,"k":true,"n":40}
+(kein Bild: page.screenshot: Timeout 400000ms exceeded.)
+Bild s_kampf_25
+Bild s_kampf_45
+Bild s_kampf_70
+Bild s_kampf_110
+Flimmern Kampf 45 m: mittlere Spanne der Helligkeit (0-255) 10.17 · Bildpunkte mit Spanne über 40: 3.44 %
+Flimmern Kampf 95 m: mittlere Spanne der Helligkeit (0-255) 9.02 · Bildpunkte mit Spanne über 40: 3.08 %
+ein Bild 45 m, alle Durchgänge {"dreiecke":1123347,"aufrufe":245}
+Fehler []
+ENDE 0 nach 1161 s
