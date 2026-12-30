@@ -1,0 +1,16 @@
+SCHRITT openDiplo page.evaluate: Error: fehlt
+    at eval (eval at evaluate (:290:30), <anonymous>:1:74)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<
+SCHRITT openCourt page.evaluate: Error: fehlt
+    at eval (eval at evaluate (:290:30), <anonymous>:1:74)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<
+BILDER 64
+{"t":27365,"ort":"","neu":false,"look3":"","alt":[],"mo":false,"hell":[]}
+{"t":47179,"ort":"Fenster zu","neu":false,"look3":"all","alt":[],"mo":false,"hell":[]}
+{"t":142861,"ort":"laden","neu":true,"look3":"not all","alt":[],"mo":false,"hell":[]}
+{"t":159414,"ort":"Startmenü","neu":false,"look3":"all","alt":[],"mo":false,"hell":[]}
+PASS kein altes oder helles Menü sichtbar  []
+PASS keine Seitenfehler  []
+ENDE 0 nach 175 s

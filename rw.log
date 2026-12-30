@@ -1,0 +1,12 @@
+PASS Start: Menü ohne Kartenanzeige  {"S":"null","FREI":false,"start":true,"ruhm":false,"frei":false,"top":false,"sheet":false,"hint":false,"LST":false,"drueber":["gl","mapVig","vig","labels","toast","blabels"]}
+BLATT rueck {"S":"da","FREI":true,"start":true,"ruhm":true,"frei":false,"top":false,"sheet":false,"hint":false,"LST":true,"drueber":["gl","mapVig","vig","labels","top","rail","thSel","modeBtn","toast","blabels","lst","ruhm"]}
+PASS rueck: gleich nach dem Rückweg  {"S":"null","FREI":false,"start":true,"ruhm":false,"frei":false,"top":false,"sheet":false,"hint":false,"LST":false,"drueber":["gl","mapVig","vig","labels","toast","blabels"]}
+PASS rueck: sechs Sekunden später  {"S":"null","FREI":false,"start":true,"ruhm":false,"frei":false,"top":false,"sheet":false,"hint":false,"LST":false,"drueber":["gl","mapVig","vig","labels","toast","blabels"]}
+PASS rueck: Tippen ohne Fehler  []
+BLATT ende {"S":"da","FREI":true,"start":true,"ruhm":true,"frei":false,"top":false,"sheet":false,"hint":false,"LST":true,"drueber":["gl","mapVig","vig","labels","top","rail","thSel","modeBtn","toast","blabels","lst","ruhm"]}
+PASS ende: gleich nach dem Rückweg  {"S":"null","FREI":false,"start":true,"ruhm":false,"frei":false,"top":false,"sheet":false,"hint":false,"LST":false,"drueber":["gl","mapVig","vig","labels","toast","blabels"]}
+PASS ende: sechs Sekunden später  {"S":"null","FREI":false,"start":true,"ruhm":false,"frei":false,"top":false,"sheet":false,"hint":false,"LST":false,"drueber":["gl","mapVig","vig","labels","toast","blabels"]}
+PASS ende: Tippen ohne Fehler  []
+PASS keine Seitenfehler  []
+RUHMWEG 8/8
+ENDE 0 nach 233 s
