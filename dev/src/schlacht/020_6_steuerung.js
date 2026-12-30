@@ -5,13 +5,19 @@ let az=PI,el=GEL&&GEL.mauer&&GEL.mauer.seite===1?.2:.4,dist=95;const ziel=new TH
 if(WA&&WA.seite===1){el=.43;dist=GROSSE?138:112;ziel.z=-12-GRV;}else if(GROSSE){dist=125;ziel.z=GRV-34;}   // Sturm als Angreifer (23.12.): Mauer, Tor und Gerät gleich im Blick
 /* Startblick beim Stadtsturm: Abstand und Ziel so, dass das eigene Fußvolk über den Truppenkarten liegt und Tor samt Mauer unter der Kopfleiste bleiben. */
 function sturmBlick(){
-  if(!WA||BU||WA.seite!==1||ZIT&&ZIT.an)return;
-  const q=WA.L.filter(q=>!q.k).sort((a,b)=>Math.abs(a.x)-Math.abs(b.x))[0],E=U.filter(u=>!u.side&&!u.art&&u.state!=='wartet');if(!q||!E.length)return;
+  if(ZIT&&ZIT.an)return;if(!WA||WA.seite!==1){heerBlick();return;}
+  const q=WA.L.filter(q=>!q.k).sort((a,b)=>Math.abs(a.x)-Math.abs(b.x))[0],E=U.filter(u=>!u.side&&!u.art&&u.state!=='wartet'&&!(BU&&u.gen));if(!q||!E.length)return;
   const v=new THREE.Vector3(),bild=(x,z,y)=>v.set(x,H(x,z)+y,z).project(camera),oben=1-380/innerHeight,unten=-(1-400/innerHeight),
     hinten=()=>E.every(u=>bild(u.cx,u.cz,0).y>=unten);
   az=PI;el=.52;ziel.x=0;
   for(let d=GROSSE?138:112;d<=252;d+=7){dist=d;let a=-140,b=60;for(let i=0;i<14;i++){ziel.z=(a+b)/2;camSetzen();if(hinten())a=ziel.z;else b=ziel.z;}
     ziel.z=a;camSetzen();if(bild(q.x,q.z,13).y<=oben&&E.every(u=>Math.abs(bild(u.cx,u.cz,0).x)<.9))break;}
+}
+/* Startblick sonst (Feld, Verteidigung): so weit zurück, dass auch die Flügel im Bild stehen (30.12.: die Reiterei stand links außerhalb) */
+function heerBlick(){
+  if(WA||HINT||HUNS)return;const E=U.filter(u=>!u.side&&!u.art&&u.state!=='wartet'),v=new THREE.Vector3();if(!E.length)return;
+  for(const d0=dist;dist<d0+48;dist+=4){camSetzen();if(E.every(u=>{v.set(u.cx,H(u.cx,u.cz),u.cz).project(camera);return Math.abs(v.x)<.94&&v.y>-(1-300/innerHeight);}))break;}
+  camSetzen();
 }
 function camSetzen(){
   if(typeof BESUCH!=='undefined'&&BESUCH&&BESUCH.an){BESUCH.kamera();return;}

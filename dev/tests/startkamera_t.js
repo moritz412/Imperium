@@ -1,0 +1,8 @@
+// Zeigt die Startkamera beim Sturm das eigene Heer? (Moritz 28.12.) node -r ./cloud.js startkamera_t.js; Bilder /tmp/bild_sk_<n>.png
+const {chromium}=require('playwright');const PORT=process.env.PORT||8772;let f=0;
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1194,height:834}});p.setDefaultTimeout(200000);p.on('pageerror',e=>{f++;console.log('FEHLER',e.message);});await p.route(/fonts\.g/,r=>r.abort());
+for(const[n,q]of Object.entries({sturm:'gel=plain&klima=gemaessigt&mauer=2,2,stein,0,sturm&ring=3&orte=1&saat=5',mauer0:'gel=plain&mauer=2,2,stein,0&saat=7',abwehr:'gel=plain&mauer=2,2,stein,1&saat=5',feld:'gel=plain&saat=5',burg:'gel=plain&klima=gemaessigt&saat=3&burg=2&art=hoehenburg&bsaat=3'})){
+ await p.goto(`http://localhost:${PORT}/dev/proto/schlacht_spiel.html?g=mittel&${q}`);await p.waitForFunction(()=>window.SCHLACHT&&SCHLACHT.phase==='aufstellung');await p.waitForTimeout(2500);
+ const r=await p.evaluate(()=>{const S=SCHLACHT,L=S.units.filter(u=>u.side===0&&u.state!=='wartet').map(u=>{const[x,y]=S.bildPos(u.cx,u.cz);return{n:u.name,x:Math.round(x),y:Math.round(y),da:x>20&&x<innerWidth-20&&y>50&&y<innerHeight-170};});return{n:L.length,da:L.filter(q=>q.da).length,L:L.map(q=>[q.n,q.x,q.y,q.da?1:0])};});
+ const gut=r.da>=r.n*.75;if(!gut)f++;console.log((gut?'PASS ':'FAIL ')+n+' eigene Truppen im Bild '+r.da+'/'+r.n,JSON.stringify(r));await p.screenshot({path:`/tmp/bild_sk_${n}.png`,timeout:120000});}
+await b.close();console.log('FEHLER '+f);process.exit(f?1:0);})().catch(e=>{console.log('ABBRUCH',e.message.slice(0,400));process.exit(1);});

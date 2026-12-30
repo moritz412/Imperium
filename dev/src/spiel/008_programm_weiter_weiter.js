@@ -190,6 +190,7 @@ PKREG.pk_n2=(
   'kr_vorzeichen_bruch_n1 kr_vorzeichen_konf_n1 kr_vorzeichen_pest_m1 kr_vorzeichen_sturm_a1 kr_vorzeichen_sturm_m1 kr_vorzeichen_sturm_n1 ruhm_ansi_x1 ruhm_azcapotzalco_x1 ruhm_gaillard_x1 ruhm_gaugamela_x1 ruhm_handan_x1 ruhm_hastings_x1 ruhm_konstantinopel_x1 ruhm_nagashino_x1 ruhm_panipat_x1 ruhm_saragossa_x1 ruhm_syrakus_x1 ruhm_talas_x1 ruhm_tondibi_x1 ruhm_waterloo_x1 '+
   'ruhm_wien_x1 ').trim().split(' ');
 // v503 (30.12.): Hof- und Ereignisbilder je Kulturraum (Pakete img/pk_ku_<raum>.json, geladen erst bei Bedarf); Ereignis:Zeiten
+// v504 (30.12.): Startkamera: Beim Angriff auf Burgen steht das eigene Fussvolk mit dem Tor im Bild, in Feldschlachten auch die Fluegel
 const KU_LISTE={afrika:'erbstreit:amn gelehrte:amn haendler:amn heirat:n krank:amn thron:amn',
   china:'erbstreit:n gelehrte:mn haendler:mn heirat:n krank:mn thron:mn',
   indien:'erbstreit:mn gelehrte:mn haendler:mn heirat:mn krank:mn thron:mn',
