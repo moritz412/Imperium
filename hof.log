@@ -1,0 +1,143 @@
+  oben am Hof-Knopf: loading  loading
+  TIPP [data-lt="hof"] verdeckt
+FAIL Hof öffnet den Saal (Ämter)  "karte"
+FAIL Vier Seiten: Ämter, Familie, Stände, Glaube
+FAIL Drei Bewerber, die Frage nennt die Aufgabe
+FAIL Drei verschiedene Gesichter
+  TIPP #szene [data-hap] fehlt
+FAIL Amt: ernennen  [{"n":0,"g":20000},{"n":0,"g":20000}]
+  TIPP #szene [data-hfire] fehlt
+PASS Amt: entlassen
+PASS Hofhaltung: Auswahl
+PASS Hofhaltung ändern
+PASS Reichsfest steht zur Wahl
+PASS Lieber nicht → Saal
+PASS ✕ aus dem Hof → Karte
+PASS Familie
+PASS Erziehung wählen
+PASS Familie → Stammbaum
+PASS Stammbaum → Person
+PASS Person: zum Erben bestimmen
+PASS Person: Heer führen, Auswahl
+PASS Kind führt ein Heer
+PASS Kind wird Statthalter
+PASS Person: verheiraten, Auswahl
+PASS Kind heiratet
+PASS ✕ → Stammbaum
+PASS Kind verloben
+PASS Verlobung lösen
+PASS ✕ ✕ → Familie
+PASS Familie → Hausgesetz
+PASS Hausgesetz ändern
+PASS ✕ → Familie (Gesetz)
+PASS Ehe stiften: Auswahl
+PASS Herrscher heiratet
+PASS Erben adoptieren
+PASS Stände
+PASS Stand beschenken
+PASS Zugeständnis
+PASS Stände → Völker im Reich
+PASS ✕ → Stände
+PASS Glaube
+PASS Umgang mit Andersgläubigen ändern
+PASS Glaubenskarte
+PASS Reich: „Statthalter“ in der Leiste
+PASS → Liste der Regionen
+PASS Regeln für Statthalter
+PASS Abfall ein/aus
+PASS Berichtsabstand wählen
+PASS Liste → Region
+PASS Statthalter ernennen
+PASS Auftrag ändern
+PASS Anteil der Kasse ändern
+PASS Statthalter beschenken
+PASS Statthalter ehren
+PASS Statthalter befördern
+PASS Statthalter abberufen
+PASS ✕ → Liste
+PASS Region: Karte „Statthalter ernennen“
+PASS Region → Statthalter
+PASS ✕ zurück zur Region
+PASS Heer-Tafel zeigt Feldherrn mit Erfahrung
+PASS Tafel: zum anderen Feldherrn wechseln
+PASS Diplomatie: „Geheimes“
+PASS → Geheime Aufträge
+PASS ✕ → Diplomatiekarte
+PASS Vorschläge des Rats als Karten
+PASS Rat: Später
+FAIL Rat: Nie mehr
+FAIL Rat: Annehmen
+PASS Lage → Rat-Einstellungen
+PASS Einstellungen: Rat-Umfang und Stimmen
+PASS Stimmen abschalten
+PASS openHof('hof') → neue Seite
+PASS openHof('fam') → neue Seite
+PASS openHof('pol') → neue Seite
+PASS openHof('kir') → neue Seite
+PASS openHof('gov') → neue Seite
+PASS openHof('rat') → neue Seite
+PASS openRat() → Lage
+PASS In Geschichten bleibt das alte Fenster
+PASS rom amt: Schrift ≥ 14 px
+PASS rom amt: lesbar (hell, Schatten oder Fläche)
+PASS rom fam: Schrift ≥ 14 px
+FAIL rom fam: lesbar (hell, Schatten oder Fläche)  ["ohne Schatten: Fulvia","ohne Schatten: Gemahlin","ohne Schatten: Servius","ohne Schatten: erbt den Thron"]
+PASS rom staende: Schrift ≥ 14 px
+PASS rom staende: lesbar (hell, Schatten oder Fläche)
+PASS rom glaube: Schrift ≥ 14 px
+FAIL rom glaube: lesbar (hell, Schatten oder Fläche)  ["ohne Schatten: Wie gehst du mit Andersgläubig"]
+PASS rom statthalter: Schrift ≥ 14 px
+PASS rom statthalter: lesbar (hell, Schatten oder Fläche)
+PASS rom lage: Schrift ≥ 14 px
+FAIL rom lage: lesbar (hell, Schatten oder Fläche)  ["ohne Schatten: Die Runde kannst du jederzeit ","ohne Schatten: Wie oft der Rat sich meldet"]
+PASS china amt: Schrift ≥ 14 px
+PASS china amt: lesbar (hell, Schatten oder Fläche)
+PASS china fam: Schrift ≥ 14 px
+FAIL china fam: lesbar (hell, Schatten oder Fläche)  ["ohne Schatten: Ying Ruolan","ohne Schatten: Gemahlin","ohne Schatten: Ying Yuzhen","ohne Schatten: erbt den Thron"]
+PASS china staende: Schrift ≥ 14 px
+PASS china staende: lesbar (hell, Schatten oder Fläche)
+PASS china glaube: Schrift ≥ 14 px
+FAIL china glaube: lesbar (hell, Schatten oder Fläche)  ["ohne Schatten: Wie gehst du mit Andersgläubig"]
+PASS china statthalter: Schrift ≥ 14 px
+PASS china statthalter: lesbar (hell, Schatten oder Fläche)
+PASS china lage: Schrift ≥ 14 px
+FAIL china lage: lesbar (hell, Schatten oder Fläche)  ["ohne Schatten: Die Runde kannst du jederzeit ","ohne Schatten: Wie oft der Rat sich meldet"]
+PASS japan amt: Schrift ≥ 14 px
+PASS japan amt: lesbar (hell, Schatten oder Fläche)
+PASS japan fam: Schrift ≥ 14 px
+FAIL japan fam: lesbar (hell, Schatten oder Fläche)  ["ohne Schatten: Fujiwara Kiku","ohne Schatten: Gemahlin","ohne Schatten: Fujiwara Kane","ohne Schatten: erbt den Thron"]
+PASS japan staende: Schrift ≥ 14 px
+PASS japan staende: lesbar (hell, Schatten oder Fläche)
+PASS japan glaube: Schrift ≥ 14 px
+FAIL japan glaube: lesbar (hell, Schatten oder Fläche)  ["ohne Schatten: Wie gehst du mit Andersgläubig"]
+PASS japan statthalter: Schrift ≥ 14 px
+PASS japan statthalter: lesbar (hell, Schatten oder Fläche)
+PASS japan lage: Schrift ≥ 14 px
+FAIL japan lage: lesbar (hell, Schatten oder Fläche)  ["ohne Schatten: Die Runde kannst du jederzeit ","ohne Schatten: Wie oft der Rat sich meldet"]
+PASS osmanen amt: Schrift ≥ 14 px
+PASS osmanen amt: lesbar (hell, Schatten oder Fläche)
+PASS osmanen fam: Schrift ≥ 14 px
+FAIL osmanen fam: lesbar (hell, Schatten oder Fläche)  ["ohne Schatten: Süleyman","ohne Schatten: Gemahl","ohne Schatten: Hürrem","ohne Schatten: Tochter, 6"]
+PASS osmanen staende: Schrift ≥ 14 px
+PASS osmanen staende: lesbar (hell, Schatten oder Fläche)
+PASS osmanen glaube: Schrift ≥ 14 px
+FAIL osmanen glaube: lesbar (hell, Schatten oder Fläche)  ["ohne Schatten: Wie gehst du mit Andersgläubig"]
+PASS osmanen statthalter: Schrift ≥ 14 px
+PASS osmanen statthalter: lesbar (hell, Schatten oder Fläche)
+PASS osmanen lage: Schrift ≥ 14 px
+FAIL osmanen lage: lesbar (hell, Schatten oder Fläche)  ["ohne Schatten: Die Runde kannst du jederzeit ","ohne Schatten: Wie oft der Rat sich meldet"]
+PASS neuzeit amt: Schrift ≥ 14 px
+PASS neuzeit amt: lesbar (hell, Schatten oder Fläche)
+PASS neuzeit fam: Schrift ≥ 14 px
+FAIL neuzeit fam: lesbar (hell, Schatten oder Fläche)  ["ohne Schatten: Victoria","ohne Schatten: Gemahlin","ohne Schatten: Charlotte","ohne Schatten: Tochter, 15"]
+PASS neuzeit staende: Schrift ≥ 14 px
+PASS neuzeit staende: lesbar (hell, Schatten oder Fläche)
+PASS neuzeit glaube: Schrift ≥ 14 px
+FAIL neuzeit glaube: lesbar (hell, Schatten oder Fläche)  ["ohne Schatten: Wie gehst du mit Andersgläubig"]
+PASS neuzeit statthalter: Schrift ≥ 14 px
+PASS neuzeit statthalter: lesbar (hell, Schatten oder Fläche)
+PASS neuzeit lage: Schrift ≥ 14 px
+FAIL neuzeit lage: lesbar (hell, Schatten oder Fläche)  ["ohne Schatten: Die Runde kannst du jederzeit ","ohne Schatten: Wie oft der Rat sich meldet"]
+FAIL Keine Skriptfehler  ["Cannot set properties of undefined (setting 'undefined')"]
+114/137
+ENDE 1 nach 1295 s
