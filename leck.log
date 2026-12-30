@@ -1,0 +1,23 @@
+nach 1 401 MB, lebende Schlachten 1
+nach 2 464 MB, lebende Schlachten 2
+30.0 MB 13x [1]:(GC roots) > [10]:(Global handles) > 2 / blink::ScriptStateProtectingContext::context_:system / NativeContext / > script_context_table:system / ScriptContextTa > [3]:system / Context / scope > renderer:ws > renderLists:Object > get:get > context:system / Context / scope
+30.0 MB 13x [1]:(GC roots) > [10]:(Global handles) > 2 / blink::ScriptStateProtectingContext::context_:system / NativeContext / > script_context_table:system / ScriptContextTa > [7]:system / Context / scope > TIPP:Object > sApi:Object > get gefechte:get gefechte > context:system / Context / scope
+11.1 MB 7x [1]:(GC roots) > [10]:(Global handles) > 2 / blink::ScriptStateProtectingContext::context_:system / NativeContext / > script_context_table:system / ScriptContextTa > [3]:system / Context / scope > AUDIO:Object > ac:ac > context:system / Context / scope > TRK:Object
+8.9 MB 1x [1]:(GC roots) > [10]:(Global handles) > 2 / blink::ScriptStateProtectingContext::context_:system / NativeContext / > script_context_table:system / ScriptContextTa > [3]:system / Context / scope > WORLDS:Array > [0]:Object > aux:Object > d:Uint8Array
+8.9 MB 1x [1]:(GC roots) > [10]:(Global handles) > 2 / blink::ScriptStateProtectingContext::context_:system / NativeContext / > script_context_table:system / ScriptContextTa > [3]:system / Context / scope > TMAT:Jn > uniforms:Object > pid:Object > value:ii
+8.0 MB 1x [1]:(GC roots) > [10]:(Global handles) > 2 / blink::ScriptStateProtectingContext::context_:system / NativeContext / > global_object:Window [JSGlobalObject]  > hnEv2:hnEv2 > shared:system / SharedFunctionI > script:system / Script / http:/ > source:
+'use strict';
+// ------ > 2 / backing_store:system / ExternalStringD
+4.4 MB 1x [1]:(GC roots) > [10]:(Global handles) > 2 / blink::ScriptStateProtectingContext::context_:system / NativeContext / > script_context_table:system / ScriptContextTa > [3]:system / Context / scope > WORLDS:Array > [0]:Object > PIDR:Uint16Array > buffer:ArrayBuffer
+4.4 MB 1x [1]:(GC roots) > [10]:(Global handles) > 2 / blink::ScriptStateProtectingContext::context_:system / NativeContext / > script_context_table:system / ScriptContextTa > [3]:system / Context / scope > WORLDS:Array > [0]:Object > LANDR:Int16Array > buffer:ArrayBuffer
+3.6 MB 1x [1]:(GC roots) > [10]:(Global handles) > 2 / blink::ScriptStateProtectingContext::context_:system / NativeContext / > global_object:Window [JSGlobalObject]  > schlachtKern:schlachtKern > shared:system / SharedFunctionI > script:system / Script / http:/ > source:
+//ESCH-KERN-BEGIN
+/* == > 2 / backing_store:system / ExternalStringD
+2.7 MB 1x [1]:(GC roots) > [10]:(Global handles) > 2 / blink::ScriptStateProtectingContext::context_:system / NativeContext / > script_context_table:system / ScriptContextTa > [3]:system / Context / scope > WJ:Object > [4]:Promise > reactions_or_result:{"v":2,"turn":121,"year" > 1 / backing_store:system / ExternalStringD
+2.6 MB 1x [1]:(GC roots) > [10]:(Global handles) > 2 / blink::ScriptStateProtectingContext::context_:system / NativeContext / > script_context_table:system / ScriptContextTa > [3]:system / Context / scope > VEGBB:Object > tex:bt > image:<img src="data:image/web > [7]:blink::EventTargetData
+2.6 MB 1x [1]:(GC roots) > [10]:(Global handles) > 2 / blink::ScriptStateProtectingContext::context_:system / NativeContext / > script_context_table:system / ScriptContextTa > [3]:system / Context / scope > WORLDS:Array > [0]:Object > LF:Float32Array > buffer:ArrayBuffer
+2.6 MB 1x [1]:(GC roots) > [10]:(Global handles) > 2 / blink::ScriptStateProtectingContext::context_:system / NativeContext / > script_context_table:system / ScriptContextTa > [3]:system / Context / scope > WORLDS:Array > [0]:Object > LFW:Float32Array > buffer:ArrayBuffer
+2.6 MB 1x [1]:(GC roots) > [10]:(Global handles) > 2 / blink::ScriptStateProtectingContext::context_:system / NativeContext / > script_context_table:system / ScriptContextTa > [3]:system / Context / scope > WORLDS:Array > [0]:Object > MG:Float32Array > buffer:ArrayBuffer
+2.6 MB 1x [1]:(GC roots) > [10]:(Global handles) > 2 / blink::ScriptStateProtectingContext::context_:system / NativeContext / > script_context_table:system / ScriptContextTa > [3]:system / Context / scope > WORLDS:Array > [0]:Object > FG:Float32Array > buffer:ArrayBuffer
+2.6 MB 1x [1]:(GC roots) > [10]:(Global handles) > 2 / blink::ScriptStateProtectingContext::context_:system / NativeContext / > script_context_table:system / ScriptContextTa > [3]:system / Context / scope > WORLDS:Array > [0]:Object > HG:Float32Array > buffer:ArrayBuffer
+ENDE 0 nach 143 s
