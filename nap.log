@@ -1,0 +1,9 @@
+{"knapp":true,"pr":1.75,"bild":{"hdr":true,"ao":true,"ms":0,"stufe":0,"look":"natürlich-kontrastreich","w":2089,"h":1459},"stufe":{"n":"Hoch","umw":1,"nahR":70,"pr":2,"schatten":2048,"grasN":16000,"grasF":9000,"baum":1,"busch":1,"staub":520,"figS":2,"blob":0,"f0":20,"f1":70,"fmax":90}}
+[["Linieninfanterie I","N2_linie",0],["Linieninfanterie II","N2_linie",0],["Linieninfanterie III","N2_linie",0],["Linieninfanterie IV","N2_linie",0],["Füsiliere I","N2_linie",0],["Füsiliere II","N2_linie",0],["Sturminfanterie","N2_grenadier",0],["Linienkavallerie I","N2_reiter",0],["Linienkavallerie II","N2_reiter",0],["Feldartillerie","G4_mann",0],["Linieninfanterie I","N2_linie",1],["Linieninfanterie II","N2_linie",1],["Linieninfanterie III","N2_linie",1],["Linieninfanterie IV","N2_linie",1],["Füsiliere I","N2_linie",1],["Füsiliere II","N2_linie",1],["Sturminfanterie","N2_grenadier",1],["Linienkavallerie I","N2_reiter",1],["Linienkavallerie II","N2_reiter",1],["Feldartillerie","G4_mann",1]]
+Bild h95
+Bild h55
+Bild h30
+Bild h18
+[["0,0,0,0,0,0,0,0,0,0,0,0",4,7935],["0,0,0,0,0,0,0,0,0,0,0,0",4,7660],["0,0,0,0,0,0,0,0,0,0,0,0",4,7334],["0,0,0,0,0,0,0,0,0,0,0,0",4,9338],["0,0,0,0,0,0,0,0,0,0,0,0",4,9167],["0,0,0,0,0,0,0,0,0,0,0,0",4,8627],["0,0,0,0,0,0,0,0,0,0,0,0",4,9407],["0,0,0,0,0,0,0,0,0,0,0,0",4,7613],["0,0,0",1,7780],["0,0,0,0,0,0,0,0,0,0,0,0",4,7103],["0,0,0,0,0,0,0,0,0,0,0,0",4,7794],["0,0,0,0,12,7,11,9,0,0,0,0",4,7050],["0,0,0,0,0,0,0,0,0,0,0,0",4,6939],["0,0,0,0,0,0,0,0,0,0,0,0",4,7137],["0,0,0,0,0,0,0,0,0,0,0,0",4,6967],["0,0,0,0,1,0,0,0,0,0,0,0",4,6959]] Dreiecke/Aufrufe letztes Bild {"d":1,"c":1,"g":{"geometries":178,"textures":96}}
+Fehler []
+ENDE 0 nach 108 s
