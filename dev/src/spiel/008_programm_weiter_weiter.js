@@ -195,7 +195,11 @@ PKREG.pk_n2=(
 // v506 (30.12.): Neue Sprecher: alle 712 Saetze von Erzaehler und Beratern neu gesprochen
 // v507 (30.12.): 271 weitere Ereignisbilder je Kulturraum: Eroberung, Ernte, Feldherren, Aufstand, Seuche, Soeldner, Ueberfall, Brand, Triumph und mehr
 // v508 (30.12.): Geschichten: Hof, Wirtschaft und Diplomatie wieder lesbar (neues Kleid auch dort). Schlacht: Elefanten nicht mehr schwarzblau, Figuren im Schatten heller, aus Spielhoehe besser zu erkennen
-const KU_LISTE={afrika:'erbstreit:amn gelehrte:amn haendler:amn heirat:n krank:amn thron:amn',
+// v509 (30.12.): 128 neue Ereignisbilder fuer Korea, Suedostasien und Nordamerika
+const KU_LISTE={korea:'conq:amn denker:amn erbstreit:amn ernte:amn feldherr:amn feuer:amn gelehrte:amn haendler:amn heirat:an krank:amn lost:amn revolt:amn seuche:amn soeldner:an thron:an triumph:amn ueberfall:amn unrest:an',
+  sea:'conq:amn denker:amn erbstreit:amn ernte:amn feldherr:amn feuer:amn gelehrte:amn haendler:amn heirat:a krank:amn lost:amn revolt:amn seuche:amn thron:am triumph:amn ueberfall:amn unrest:amn',
+  na:'conq:m erbstreit:am ernte:amn feuer:am haendler:am heirat:m krank:mn lost:amn revolt:am seuche:am soeldner:am triumph:amn ueberfall:amn unrest:am',
+  afrika:'erbstreit:amn gelehrte:amn haendler:amn heirat:n krank:amn thron:amn',
   china:'erbstreit:n gelehrte:mn haendler:mn heirat:n krank:mn thron:mn',
   indien:'erbstreit:mn gelehrte:mn haendler:mn heirat:mn krank:mn thron:mn',
   japan:'erbstreit:amn gelehrte:am haendler:amn heirat:mn krank:amn thron:amn',
@@ -239,7 +243,7 @@ function eraOf(e){return e<=1?'a':e===2?'m':'n';}
 // v466: Bilder mit grob falscher Zeit (Fachwerk und Barock in der Antike, Flugzeug am Himmel) ruhen, bis der PC Ersatz gemalt hat. Nach dem Einbau der neuen Bilder hier austragen.
 const BILD_AUS=new Set([]);
 // Diese Ereignisse haben je Kulturraum und Zeit eigene Bilder; solange sie nicht geladen sind, gilt das allgemeine
-const KUL_REG={cn:'china',in:'indien',jp:'japan',af:'afrika',stp:'steppe',or:'orient',meso:'meso',and:'meso'};
+const KUL_REG={cn:'china',in:'indien',jp:'japan',af:'afrika',stp:'steppe',or:'orient',meso:'meso',and:'meso',ko:'korea',sea:'sea',na:'na'};
 function kulRaum(f,z){const c=facCul(f),r=c==='indigen'||c==='steppe'?techRegion(f):TREG_CUL[c]||'eu';
   if(r==='eu')return['keltisch','germanisch','nordisch','britisch','slawisch'].includes(c)&&(z==='a'||c==='nordisch')?'nord':null;
   if(r==='meso'&&z==='n'||r==='and'&&z!=='n')return null;   // Pyramiden nur in Mesoamerika, Andendorf nur in den Anden
