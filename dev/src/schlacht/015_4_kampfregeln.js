@@ -366,7 +366,7 @@ function fernZiel(u){   // Ziel-Einheit u.fZ : befohlene, sonst nächste in Reic
   let bw=R;
   for(const v of U){if(v.side===u.side||gone(v)||v.sn<=0||v.vers)continue;
     if(BU&&u.art&&u.side===WA.seite&&!v.art&&SW.sicher(v.cx,v.cz))continue;   // die Geschütze der Burg lassen, wer hinter der Linie „Schussweite der Burg“ steht
-    const d=Math.hypot(v.mx-u.mx,v.mz-u.mz)/(1+Math.max(-.12,Math.min(.25,(u.hoehe-v.hoehe)*.02))),w=KIS[u.side]&&v.ant?d*(formW(v).ziel||1):d;if(d<R&&w<bw){const g=sicht(u,v);if(g){if(!gr)gr=g;continue;}bw=w;u.fZ=v.i;}}   // von oben weiter (22.12.)
+    const d=Math.hypot(v.mx-u.mx,v.mz-u.mz)/(1+Math.max(-.12,Math.min(.25,(u.hoehe-v.hoehe)*.02))),w=(KIS[u.side]&&v.ant?d*(formW(v).ziel||1):d)*(BU&&u.side===WA.seite&&v.fuellt>schlachtZ-.5?.6:1);if(d<R&&w<bw){const g=sicht(u,v);if(g){if(!gr)gr=g;continue;}bw=w;u.fZ=v.i;}}   // von oben weiter (22.12.)
   sperre(u,u.fZ<0&&!u.wZ?gr:'');
 }
 function artSchuetze(u,i){   // Geschütz: nur der erste lebende, nicht fliehende Mann der Bedienung schießt
@@ -511,8 +511,8 @@ function geschossAufprall(q){
   }
   const j=best,Ud=U[sUnit[j]],Kd=Ud.def;
   if(WA&&F.typ!=='kanone'&&F.typ!=='brocken'&&(GER.schirm(Ud,j,gSX[q]-sX[j],gSZ[q]-sZ[j],!k&&gFp[q])||SZ&&SZ.faengt(Ud,j,gSX[q]-sX[j],gSZ[q]-sZ[j]))){G.abgewehrt++;ereignis('abgewehrt',sX[j],sZ[j]);return;}   // Schirme des Fülltrupps, Setzschilde
-  if(WA&&Ud.wA&&!Ud.wA.k&&!Ud.hasDest&&Ud.gr&&Ud.gr.art==='ram'&&!WA.nz&&F.typ!=='kanone'&&Math.random()<.45){G.abgewehrt++;ereignis('abgewehrt',sX[j],sZ[j]);return;}   // Schutzdach des Rammbocks vor dem Tor
-  if(WA&&Ud.wehr&&F.typ!=='kanone'&&Math.random()<(BU?.66:WA.fest.wall==='wehrgang'?.76:.5)){G.abgewehrt++;ereignis('abgewehrt',sX[j],sZ[j]);return;}   // Zinnen decken
+  if(WA&&Ud.wA&&!Ud.wA.k&&(BU||!Ud.hasDest)&&Ud.gr&&Ud.gr.art==='ram'&&!WA.nz&&F.typ!=='kanone'&&Math.random()<.45){G.abgewehrt++;ereignis('abgewehrt',sX[j],sZ[j]);return;}   // Schutzdach des Rammbocks vor dem Tor
+  if(WA&&Ud.wehr&&F.typ!=='kanone'&&Math.random()<(BU?(Ud.beschuss>0?.82:.66):WA.fest.wall==='wehrgang'?.76:.5)){G.abgewehrt++;ereignis('abgewehrt',sX[j],sZ[j]);return;}   // Zinnen decken; an der Burg duckt sich, wer unter Beschuss steht
   const von=Math.abs(wrap(Math.atan2(gSX[q]-sX[j],gSZ[q]-sZ[j])-sR[j]));
   const FD=formW(Ud);
   if(Kd.schild>0&&von<SCHILD_WINKEL&&sSt[j]!==S_FLIEH&&sAct[j]!==A_TREFFER&&Math.random()<Math.min(.9,Kd.schild+(F.typ==='kanone'||F.typ==='brocken'?0:FD.schild||0))*(F.schildW||1)*(1-.3*Math.min(2,sSpk[j]))){   // Schild fängt es ab
