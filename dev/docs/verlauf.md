@@ -974,3 +974,7 @@ Tests: front_t 9, ui2 20, integ 24, sturm 7, form 24, loesen 6, ueberzahl 4. Ech
 - Tontaube V1.1 läuft auf Windows: zusätzlich `triton-windows`, Referenzstimmen als WAV (kein ffmpeg da), `AudioSegment.from_file` mit Vorgabe `wav`. Rund 5 bis 9 s je Satz samt Gegenhören.
 - Kartenmusik Fassung 1 (38 Stücke) hat in etwa 18 Stücken Löcher bis 27 s. `musik2.py` misst die Stille je Teil und würfelt neu.
 - Aufträge: 63_stimmen (712 Sätze) → 64_a_musik2 (38) → 64_bild_kultur (408) → 65_bild_kultur2 (576, `nacht3b/mach2.py`).
+
+## v501 (30.12., nachts): Befunde aus der Alcázar-Schlacht
+Höhenburg: Boden des Grabens gilt in der Sonnenkarte jetzt als Boden (vorher schwarze Zacken), mehr Himmelslicht, Fels unter vorspringenden Türmen. Pferdeabstand im Handgemenge breiter (`PF_PP` .85, `PF_MAX` 3.5, vier Durchgänge): überlappende Paare in umstellten Haufen 15,3 → 1,4 %; nur Darstellung, Kampfverlauf gleich (`be_gleich_t.js`). Mehrkosten der vier Durchgänge nicht gemessen.
+Tests im Zweig: smoke 4, integ 24, sturm 7, form 24, burg 19, ueberzahl. Echtes iPad nicht getestet. Helle Flecken am Grabenrand nicht nachstellbar.

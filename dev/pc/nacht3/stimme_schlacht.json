@@ -1,0 +1,730 @@
+[
+{
+"id": "v_adj_beginn_1",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Die Reihen stehen, Herr. Wir warten auf dein Zeichen.",
+"alarm": 1
+},
+{
+"id": "v_adj_beginn_2",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Das Heer ist bereit.",
+"alarm": 1
+},
+{
+"id": "v_adj_beginn_3",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Der Feind rückt an. Deine Befehle?",
+"alarm": 1
+},
+{
+"id": "v_adj_flanke_1",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Sie kommen von der Seite! Achtet auf die Flanke!",
+"alarm": 1
+},
+{
+"id": "v_adj_flanke_2",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Unsere Flanke liegt offen!",
+"alarm": 1
+},
+{
+"id": "v_adj_flanke_3",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Reiter an der Flanke!",
+"alarm": 1
+},
+{
+"id": "v_adj_flanke_wir_1",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Wir sind in ihrer Flanke!",
+"alarm": 1
+},
+{
+"id": "v_adj_flanke_wir_2",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Wir fallen ihnen in den Rücken!",
+"alarm": 1
+},
+{
+"id": "v_adj_flanke_wir_3",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Jetzt haben wir sie von der Seite.",
+"alarm": 1
+},
+{
+"id": "v_adj_wankt_1",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Die Männer wanken! Sie brauchen dich.",
+"alarm": 1
+},
+{
+"id": "v_adj_wankt_2",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Die Reihe hält nicht mehr lange.",
+"alarm": 1
+},
+{
+"id": "v_adj_wankt_3",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Sie verlieren den Mut, Herr.",
+"alarm": 1
+},
+{
+"id": "v_adj_flieht_1",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Eine unserer Einheiten flieht!",
+"alarm": 1
+},
+{
+"id": "v_adj_flieht_2",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Sie laufen davon! Sammelt sie!",
+"alarm": 1
+},
+{
+"id": "v_adj_flieht_3",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Die Reihe ist gebrochen!",
+"alarm": 1
+},
+{
+"id": "v_adj_feind_flieht_1",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Der Feind flieht!",
+"alarm": 1
+},
+{
+"id": "v_adj_feind_flieht_2",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Sie brechen! Setzt nach!",
+"alarm": 1
+},
+{
+"id": "v_adj_feind_flieht_3",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Seht, sie werfen die Schilde weg!",
+"alarm": 1
+},
+{
+"id": "v_adj_general_tot_1",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Der Feldherr ist gefallen!",
+"alarm": 1
+},
+{
+"id": "v_adj_general_tot_2",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Unser General! Er ist gefallen!",
+"alarm": 1
+},
+{
+"id": "v_adj_feind_general_tot_1",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Ihr Feldherr ist tot!",
+"alarm": 1
+},
+{
+"id": "v_adj_feind_general_tot_2",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Der feindliche General ist gefallen. Jetzt wanken sie!",
+"alarm": 1
+},
+{
+"id": "v_adj_verst_1",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Verstärkung! Unsere Männer sind da!",
+"alarm": 1
+},
+{
+"id": "v_adj_verst_2",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Dort, am Rand des Feldes: Das sind unsere!",
+"alarm": 1
+},
+{
+"id": "v_adj_feind_verst_1",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Noch mehr von ihnen. Der Feind bekommt Verstärkung.",
+"alarm": 1
+},
+{
+"id": "v_adj_feind_verst_2",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Neue Banner am Horizont. Es sind nicht unsere.",
+"alarm": 1
+},
+{
+"id": "v_adj_leer_1",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Die Köcher sind leer, Herr.",
+"alarm": 1
+},
+{
+"id": "v_adj_leer_2",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Wir haben nichts mehr zu schießen!",
+"alarm": 1
+},
+{
+"id": "v_adj_tor_offen_1",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Das Tor ist offen! Hinein!",
+"alarm": 1
+},
+{
+"id": "v_adj_tor_offen_2",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Das Tor ist gebrochen!",
+"alarm": 1
+},
+{
+"id": "v_adj_tor_weg_1",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Das Tor ist gefallen! Schließt die Lücke!",
+"alarm": 1
+},
+{
+"id": "v_adj_tor_weg_2",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Sie sind durch das Tor!",
+"alarm": 1
+},
+{
+"id": "v_adj_mauer_offen_1",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Die Mauer stürzt ein! Vorwärts!",
+"alarm": 1
+},
+{
+"id": "v_adj_mauer_offen_2",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Eine Bresche! Dort hinein!",
+"alarm": 1
+},
+{
+"id": "v_adj_mauer_weg_1",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Die Mauer ist gebrochen! Haltet die Bresche!",
+"alarm": 1
+},
+{
+"id": "v_adj_leiter_wir_1",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Die Leitern stehen! Hinauf!",
+"alarm": 1
+},
+{
+"id": "v_adj_leiter_wir_2",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Die ersten sind auf der Mauer!",
+"alarm": 1
+},
+{
+"id": "v_adj_leiter_feind_1",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Leitern an der Mauer! Stoßt sie um!",
+"alarm": 1
+},
+{
+"id": "v_adj_leiter_feind_2",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Sie klettern herauf!",
+"alarm": 1
+},
+{
+"id": "v_adj_turm_wir_1",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Der Turm steht an der Mauer!",
+"alarm": 1
+},
+{
+"id": "v_adj_turm_feind_1",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Ein Belagerungsturm! Macht euch bereit!",
+"alarm": 1
+},
+{
+"id": "v_adj_platz_wir_1",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Der Marktplatz gehört uns. Haltet ihn!",
+"alarm": 1
+},
+{
+"id": "v_adj_platz_feind_1",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Sie stehen auf dem Marktplatz! Werft sie hinaus!",
+"alarm": 1
+},
+{
+"id": "v_adj_hinterhalt_1",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Ein Hinterhalt! Sie kommen aus dem Wald!",
+"alarm": 1
+},
+{
+"id": "v_adj_hinterhalt_2",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Überfall! Zu den Waffen!",
+"alarm": 1
+},
+{
+"id": "v_adj_hinterhalt_wir_1",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Jetzt! Aus dem Wald!",
+"alarm": 1
+},
+{
+"id": "v_adj_hinterhalt_wir_2",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Sie ahnen nichts. Schlagt zu!",
+"alarm": 1
+},
+{
+"id": "v_adj_elefant_1",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Die Elefanten gehen durch!",
+"alarm": 1
+},
+{
+"id": "v_adj_elefant_2",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Die Tiere sind außer sich! Geht ihnen aus dem Weg!",
+"alarm": 1
+},
+{
+"id": "v_adj_vorteil_1",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Wir gewinnen die Oberhand.",
+"alarm": 1
+},
+{
+"id": "v_adj_vorteil_2",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Sie werden müde. Haltet den Druck.",
+"alarm": 1
+},
+{
+"id": "v_adj_nachteil_1",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Es steht nicht gut, Herr.",
+"alarm": 1
+},
+{
+"id": "v_adj_nachteil_2",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Wir verlieren zu viele Männer.",
+"alarm": 1
+},
+{
+"id": "v_adj_sieg_1",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Der Sieg ist unser!",
+"alarm": 1
+},
+{
+"id": "v_adj_sieg_2",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Das Feld gehört uns, Herr.",
+"alarm": 1
+},
+{
+"id": "v_adj_sieg_3",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Es ist vorbei. Wir haben gesiegt.",
+"alarm": 1
+},
+{
+"id": "v_adj_niederlage_1",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Die Schlacht ist verloren. Rettet, wen ihr retten könnt.",
+"alarm": 1
+},
+{
+"id": "v_adj_niederlage_2",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Wir sind geschlagen, Herr.",
+"alarm": 1
+},
+{
+"id": "v_adj_sturm_beginn_1",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Dort ist die Mauer. Leitern nach vorn!",
+"alarm": 1
+},
+{
+"id": "v_adj_sturm_beginn_2",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Die Stadt liegt vor uns. Gib das Zeichen.",
+"alarm": 1
+},
+{
+"id": "v_adj_wacht_beginn_1",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Sie kommen. Alle Mann auf die Mauer!",
+"alarm": 1
+},
+{
+"id": "v_adj_wacht_beginn_2",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Haltet das Tor, was auch geschieht.",
+"alarm": 1
+},
+{
+"id": "v_rede_allg_1",
+"paket": "schlacht",
+"rolle": "kanzler",
+"text": "Männer! Ihr seid weit marschiert für diesen Tag. Seht nach links, seht nach rechts. Der Mann neben euch hält euren Schild. Haltet ihr den seinen. Dann hält uns nichts auf.",
+"alarm": 0
+},
+{
+"id": "v_rede_allg_2",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Ich verspreche euch keinen leichten Tag. Ich verspreche euch nur, dass ich dort stehe, wo ihr steht.",
+"alarm": 0
+},
+{
+"id": "v_rede_allg_3",
+"paket": "schlacht",
+"rolle": "erzaehler",
+"text": "Sie sind Männer wie wir. Sie frieren, sie haben Hunger, und sie haben Angst. Der Unterschied ist: Wir gehen vorwärts.",
+"alarm": 0
+},
+{
+"id": "v_rede_allg_4",
+"paket": "schlacht",
+"rolle": "statthalter",
+"text": "Hört ihr sie dort drüben brüllen? Wer Angst hat, brüllt laut. Wir gehen schweigend, bis wir ihre Gesichter sehen.",
+"alarm": 0
+},
+{
+"id": "v_rede_minder_1",
+"paket": "schlacht",
+"rolle": "kanzler",
+"text": "Sie sind mehr als wir. Gut. Dann findet jeder von euch einen Gegner. Bleibt eng beieinander, und sie werden an uns zerbrechen.",
+"alarm": 0
+},
+{
+"id": "v_rede_minder_2",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Zählt sie nicht. Zählt eure Brüder. Solange die Reihe steht, steht auch unser Name.",
+"alarm": 0
+},
+{
+"id": "v_rede_mehr_1",
+"paket": "schlacht",
+"rolle": "erzaehler",
+"text": "Wir sind stärker, und sie wissen es. Lasst ihnen keine Zeit, Mut zu fassen.",
+"alarm": 0
+},
+{
+"id": "v_rede_mehr_2",
+"paket": "schlacht",
+"rolle": "statthalter",
+"text": "Heute entscheidet nicht der Mut allein. Haltet die Ordnung, und der Tag gehört uns.",
+"alarm": 0
+},
+{
+"id": "v_rede_sturm_1",
+"paket": "schlacht",
+"rolle": "kanzler",
+"text": "Hinter dieser Mauer liegen Brot, Wein und ein Dach. Davor liegt nur Schlamm. Ich weiß, wo ich heute Nacht schlafen will.",
+"alarm": 0
+},
+{
+"id": "v_rede_sturm_2",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Mauern sind aus Stein. Die Männer darauf sind es nicht. Leitern nach vorn!",
+"alarm": 0
+},
+{
+"id": "v_rede_wacht_1",
+"paket": "schlacht",
+"rolle": "erzaehler",
+"text": "Hinter uns liegen unsere Häuser. Es gibt keinen Ort, an den wir zurückweichen könnten. Also weichen wir nicht.",
+"alarm": 0
+},
+{
+"id": "v_rede_wacht_2",
+"paket": "schlacht",
+"rolle": "statthalter",
+"text": "Sie wollen durch dieses Tor. Heute Abend sollen sie wissen, was es kostet.",
+"alarm": 0
+},
+{
+"id": "v_rede_heimat_1",
+"paket": "schlacht",
+"rolle": "kanzler",
+"text": "Das ist unsere Erde. Unsere Väter haben sie bestellt, und unsere Kinder sollen es auch tun. Kein Schritt zurück!",
+"alarm": 0
+},
+{
+"id": "v_rede_nacht_1",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Der Schnee macht uns alle gleich langsam. Aber wir haben den längeren Atem. Vorwärts, dann wird euch warm.",
+"alarm": 0
+},
+{
+"id": "v_de_los_1",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Jawohl, Herr!",
+"alarm": 1
+},
+{
+"id": "v_de_los_2",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Vorwärts, marsch!",
+"alarm": 1
+},
+{
+"id": "v_de_los_3",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Wir rücken vor!",
+"alarm": 1
+},
+{
+"id": "v_de_an_1",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Angriff!",
+"alarm": 1
+},
+{
+"id": "v_de_an_2",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Drauf und dran!",
+"alarm": 1
+},
+{
+"id": "v_de_an_3",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Schlagt sie nieder!",
+"alarm": 1
+},
+{
+"id": "v_de_halt_1",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Halt! Schilde hoch!",
+"alarm": 1
+},
+{
+"id": "v_de_halt_2",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Reihen schließen!",
+"alarm": 1
+},
+{
+"id": "v_de_halt_3",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Stellung halten!",
+"alarm": 1
+},
+{
+"id": "v_de_ruf_1",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Für unser Land!",
+"alarm": 1
+},
+{
+"id": "v_de_ruf_2",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Zum Sieg!",
+"alarm": 1
+},
+{
+"id": "v_de_ruf_3",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Keiner weicht!",
+"alarm": 1
+},
+{
+"id": "v_de_flucht_1",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Zurück! Alles zurück!",
+"alarm": 1
+},
+{
+"id": "v_de_flucht_2",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Rette sich, wer kann!",
+"alarm": 1
+},
+{
+"id": "v_no_los_1",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Fram! Fram!",
+"alarm": 1
+},
+{
+"id": "v_no_los_2",
+"paket": "schlacht",
+"rolle": "erzaehler",
+"text": "Já, herra!",
+"alarm": 1
+},
+{
+"id": "v_no_los_3",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Göngum!",
+"alarm": 1
+},
+{
+"id": "v_no_an_1",
+"paket": "schlacht",
+"rolle": "erzaehler",
+"text": "Höggvið thá!",
+"alarm": 1
+},
+{
+"id": "v_no_an_2",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Til vápna!",
+"alarm": 1
+},
+{
+"id": "v_no_an_3",
+"paket": "schlacht",
+"rolle": "erzaehler",
+"text": "Fram, drengir!",
+"alarm": 1
+},
+{
+"id": "v_no_halt_1",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Skjaldborg!",
+"alarm": 1
+},
+{
+"id": "v_no_halt_2",
+"paket": "schlacht",
+"rolle": "erzaehler",
+"text": "Standið!",
+"alarm": 1
+},
+{
+"id": "v_no_halt_3",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Haldið!",
+"alarm": 1
+},
+{
+"id": "v_no_ruf_1",
+"paket": "schlacht",
+"rolle": "erzaehler",
+"text": "Odin! Odin!",
+"alarm": 1
+},
+{
+"id": "v_no_ruf_2",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Thor hjálpi oss!",
+"alarm": 1
+},
+{
+"id": "v_no_ruf_3",
+"paket": "schlacht",
+"rolle": "erzaehler",
+"text": "Sigur!",
+"alarm": 1
+},
+{
+"id": "v_no_flucht_1",
+"paket": "schlacht",
+"rolle": "marschall",
+"text": "Flýið!",
+"alarm": 1
+},
+{
+"id": "v_no_flucht_2",
+"paket": "schlacht",
+"rolle": "erzaehler",
+"text": "Til skipanna!",
+"alarm": 1
+}
+]
