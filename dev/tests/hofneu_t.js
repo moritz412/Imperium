@@ -34,9 +34,9 @@ ok('Vier Seiten: Ämter, Familie, Stände, Glaube',await js(()=>[...document.que
 ok('Drei Bewerber, die Frage nennt die Aufgabe',await js(()=>document.querySelectorAll('#szene .hk').length===3&&/\?$/.test(document.querySelector('#szene .hfq h2').textContent)));
 ok('Drei verschiedene Gesichter',await js(()=>new Set([...document.querySelectorAll('#szene .hk img')].map(i=>i.src)).size===3));await foto('rom_amt');
 const amt=()=>js(()=>({n:Object.keys(hofOf(S.player)).length,g:S.fac[S.player].gold}));
-let A=await amt();await tipp('#szene [data-hap]',1500);let B=await amt();ok('Amt: ernennen',B.n===A.n+1&&B.g<A.g,[A,B]);
+let A=await amt();await tipp('#szene [data-hap]',1500);let B=await amt();ok('Amt: ernennen',B.n===A.n+1&&B.g<A.g,[A,B]);await foto('rom_amt_besetzt');
 await js(()=>{const t=document.getElementById('toast');t.textContent='';t.classList.add('out');});await tipp('#szene [data-hfire]',1500);if(await js(()=>!!document.querySelector('#szene .hzv')))await wahl(0);if(await js(()=>!document.getElementById('modal').hidden))await tipp('#dialog .actions .primary, #dialog .actions button',1500);ok('Amt: entlassen',(await amt()).n===A.n);
-await hof();await tipp('#szene [data-hof="haltung"]');await ist('Hofhaltung: Auswahl',/wahl/);await wahl(1);
+await hof();await tipp('#szene [data-hof="haltung"]');await ist('Hofhaltung: Auswahl',/wahl/);await foto('rom_wahl_haltung');await wahl(1);
 ok('Hofhaltung ändern',await js(()=>hofhStufe(S.player)!==undefined));await hof();await tipp('#szene [data-hof="haltung"]');ok('Reichsfest steht zur Wahl',await js(()=>/Reichsfest/.test(document.querySelector('#szene .hzv').textContent)));await tipp('#szene .hzv [data-nein]');await ist('Lieber nicht → Saal',/\bhsz$/);
 await X();await ist('✕ aus dem Hof → Karte',/^karte$/);
 
@@ -61,7 +61,7 @@ await tipp(`#szene [data-u="bet:${j}"]`);const bet=await js(()=>!!document.query
 await X();await X();await ist('✕ ✕ → Familie',/hz-fam/);
 await tipp('#szene [data-hz="gesetz"]',1500);await ist('Familie → Hausgesetz',/lwsz/);await foto('rom_gesetz');
 const l0=await js(()=>lawOf(S.player));await tipp('#szene [data-u^="law:"]',1500);ok('Hausgesetz ändern',await js(()=>lawOf(S.player))!==l0);await X();await ist('✕ → Familie (Gesetz)',/hz-fam/);
-await js(()=>{dynOf(S.player).ruler.sp=null;dynOf(S.player).ruler.age=30;});await hof('fam');await tipp('#szene [data-hz="ehe"]');await ist('Ehe stiften: Auswahl',/wahl/);await wahl(0);ok('Herrscher heiratet',await js(()=>!!dynOf(S.player).ruler.sp));
+await js(()=>{dynOf(S.player).ruler.sp=null;dynOf(S.player).ruler.age=30;});await hof('fam');await tipp('#szene [data-hz="ehe"]');await ist('Ehe stiften: Auswahl',/wahl/);await foto('rom_wahl_ehe');await wahl(0);ok('Herrscher heiratet',await js(()=>!!dynOf(S.player).ruler.sp));
 await js(()=>{const D=dynOf(S.player);D.kids=[];D.ruler.sp=Object.assign(D.ruler.sp,{age:50});D.ruler.age=55;});await hof('fam');if(await tipp('#szene [data-hz="adopt"]')){await wahl(0);ok('Erben adoptieren',await js(()=>dynOf(S.player).kids.length>0));}else ok('Erben adoptieren',false,await wo());
 
 await js(()=>{const D=dynOf(S.player);D.kids=[];D.ruler.sp=null;D.ruler.age=55;});await hof('fam');ok('Unverheiratet ohne Erben: Ehe und Adoption',await js(()=>!!document.querySelector('#szene [data-hz="ehe"]')&&(!adoptCands(S.player).length||!!document.querySelector('#szene [data-hz="adopt"]'))));
@@ -82,7 +82,7 @@ await js(()=>{const me=S.player;for(const r in govsOf(me))delete S.fac[me].gov[r
 ok('Reich: „Statthalter“ in der Leiste',await tipp('#szene [data-ro2="gouv"]',1500));await ist('→ Liste der Regionen',/gvlist/);await foto('rom_statthalter_liste');
 await tipp('#szene [data-gv="regeln"]');await ist('Regeln für Statthalter',/wahl/);const ab=await js(()=>hofOpt().abfall);await wahl(0);ok('Abfall ein/aus',await js(()=>hofOpt().abfall)!==ab);await wahl(1);ok('Berichtsabstand wählen',await js(()=>hofOpt().rep===3||hofOpt().rep===5));await tipp('#szene .hzv [data-nein]');
 await tipp('#szene [data-gv^="reg:"]',1500);await ist('Liste → Region',/gvsz(?!.*gvlist)/);await foto('rom_statthalter_neu');
-await tipp('#szene [data-gv^="neu:"]',1500);const G=()=>js(()=>{const G=govOf(S.player,GVZ.reg);return G&&{d:G.dir,b:G.bud,l:G.loy,s:G.s,g:G.giftT,h:G.honT};});ok('Statthalter ernennen',!!await G());await foto('rom_statthalter');
+await tipp('#szene [data-gv^="neu:"]',1500);const G=()=>js(()=>{const G=govOf(S.player,GVZ.reg);return G&&{d:G.dir,b:G.bud,l:G.loy,s:G.s,g:G.giftT,h:G.honT};});ok('Statthalter ernennen',!!await G());await foto('rom_statthalter_amt');
 await tipp('#szene [data-gv^="dir:"]:not(.an)');ok('Auftrag ändern',(await G()).d!=='grow');await tipp('#szene [data-gv^="pot:"]:not(.an)');ok('Anteil der Kasse ändern',!!(await G()).b);
 await tipp('#szene [data-gv="act:gift"]');ok('Statthalter beschenken',(await G()).g===40);await tipp('#szene [data-gv="act:honor"]');ok('Statthalter ehren',(await G()).h===40);
 const s0=(await G()).s;if(s0<3){await tipp('#szene [data-gv="act:promo"]');ok('Statthalter befördern',(await G()).s===s0+1);}

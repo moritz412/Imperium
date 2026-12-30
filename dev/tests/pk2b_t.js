@@ -36,7 +36,7 @@ ok('Feldherr: Triumph kostet Gold, Treue +30, Gefahr weg',f1c.dg===f1c.cost&&f1c
 const h1=await p.evaluate(()=>{const me=S.player,cap=capitalOf(me),own=provsOf(me),far=own.filter(pi=>!isCapProv(pi)&&!S.armies.some(x=>x.p===pi)).sort((a,b)=>Math.hypot(PROV_DEF[b].lon-PROV_DEF[cap].lon,PROV_DEF[b].lat-PROV_DEF[cap].lat)-Math.hypot(PROV_DEF[a].lon-PROV_DEF[cap].lon,PROV_DEF[a].lat-PROV_DEF[cap].lat))[1];
   const a=createArmy(me,far,['spear','spear','sword','missile','cav','cav'],1);const G=genOf(a);G.dd={w:6,d:1,c:1};fameRefresh(a);G.amb=55;G.loy=40;window._bid=a.id;try{dynOf(me);}catch(e){}
   const line=genHtml(a,true);fhOpen(a.id);const t=document.querySelector('#dialog').innerText;
-  return{hon:G.hon,dyn:!!S.fac[me].dyn,btn:['fhg','fhl','fhh','fhe'].map(k=>line.includes('data-pk2="'+k+':')),gift:/Geschenk/.test(t),lg:/Landgut verleihen/.test(t),home:/Heimholen/.test(t),ein:/Einheirat/.test(t)&&/Thronanwärter/.test(t)};});
+  return{hon:G.hon,dyn:!!S.fac[me].dyn,btn:['fhg','fhl','fhh','fhe'].map(k=>line.includes('data-pk2="'+k+':')),gift:/Beschenken/.test(t),lg:/Landgut verleihen/.test(t),home:/Heimholen/.test(t),ein:/Einheirat/.test(t)&&/Thronanwärter/.test(t)};});
 await p.waitForTimeout(700);await p.screenshot({path:D+'feldherr_neu.jpg',quality:72});
 ok('Feldherr: vier neue Wege im Fenster und an der Heereskarte',h1.gift&&h1.lg&&h1.home&&h1.ein&&h1.btn.every(Boolean),JSON.stringify(h1));
 const h2=await p.evaluate(()=>{closeModal();const me=S.player,a=getArmy(window._bid),G=a.gen,g0=S.fac[me].gold,l0=G.loy,c=fhGiftCost(a);fhAct('fhg',a.id);const r={dg:g0-S.fac[me].gold,c,dl:Math.round(G.loy-l0),gcd:G.gcd-S.turn};

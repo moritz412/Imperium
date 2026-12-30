@@ -157,7 +157,7 @@ function fhHomeGo(a){const cap=capitalOf(S.player);if(cap==null||!a)return;a.fz=
   toast(a.p===cap?`${a.name} steht in der Hauptstadt.`:`${a.name} kehrt heim nach ${PROV_DEF[cap].name}${t!=null?`, Ankunft ${turnsTxt(t)}`:''}.`);}
 // Knöpfe an der Heereskarte
 function fhActs(a){const G=a.gen,me=S.player,gold=S.fac[me].gold,gc=fhGiftCost(a),gcd=Math.max(0,(G.gcd||0)-S.turn),cap=capitalOf(me),b=[];
-  b.push(`<button class="btn" data-pk2="fhg:${a.id}"${gcd||gold<gc?' disabled':''}>Geschenk<small>${gcd?`in ${gcd} R.`:`${gc} Gold · Treue +10`}</small></button>`);
+  b.push(`<button class="btn" data-pk2="fhg:${a.id}"${gcd||gold<gc?' disabled':''}>Beschenken<small>${gcd?`in ${gcd} ${gcd===1?'Runde':'Runden'}`:`${gc} Gold · Treue +10`}</small></button>`);
   if(G.lg!=null&&lgOk(G.lg,a))b.push(`<span class="pk2tag">Landgut ${esc(PROV_DEF[G.lg].name)}</span>`);else b.push(`<button class="btn" data-pk2="fhl:${a.id}">Landgut<small>Treue-Ziel +15</small></button>`);
   if(cap!=null&&!fhHome(a))b.push(`<button class="btn" data-pk2="fhh:${a.id}"${a.st==='belagern'||a.boat?' disabled':''}>Heimholen<small>Treue ×2</small></button>`);else if(cap!=null)b.push(`<span class="pk2tag">daheim · Treue ×2</span>`);
   if(G.ein!=null)b.push(`<span class="pk2tag warn">Thronanwärter</span>`);else if(S.fac[me].dyn&&!G.fam)b.push(`<button class="btn" data-pk2="fhe:${a.id}">Einheirat<small>${fhEinCost(a)} Gold</small></button>`);

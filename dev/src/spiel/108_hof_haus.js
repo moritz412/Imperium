@@ -9,7 +9,7 @@ const stLeute=D=>[D.ruler,...dynPool(D)];
 function stKarte(f,D,M,p,h){const R=D.ruler,tags=[];if(h&&h.id===p.id)tags.push('Erbe');if(p.job)tags.push(p.job.k==='gen'?'Feldherr':p.job.k==='amb'?'Botschafter':'Statthalter');if(p.sp&&p.spOf==null&&p!==R)tags.push('verheiratet');if(p.bet)tags.push('verlobt');if(p.bl&&FACTIONS[p.bl])tags.push('fremdes Blut');
   return`<button class="stp1${p===R?' ruler':''}${h&&h.id===p.id?' erbe':''}" data-u="person:${p.id}"><i>${hzPort(f,p)}</i><span><b>${esc(p.n)}</b><small>${esc(p===R?(p.sex==='f'?'Herrscherin':'Herrscher'):relOf(D,p,M))}, ${Math.floor(p.age)}</small>${tags.length?`<em>${tags.join(', ')}</em>`:''}</span></button>`;}
 // Häuser, Geiseln, Anwärter, Heiratsbande: Wortlaut wie im alten Familienblatt
-function stHaeuser(f){let out='';try{const d=document.createElement('div');d.innerHTML=famHtml(f);for(const h of d.querySelectorAll('h3')){if(!/Häuser und Höfe|Heiratsallianzen/.test(h.textContent))continue;let t=`<h2>${h.textContent}</h2>`,n=h.nextElementSibling;while(n&&n.tagName==='P'){t+=`<p>${n.innerHTML.replace('(Hof → Familie)','')}</p>`;n=n.nextElementSibling;}out+=`<section class="hfbox">${t}</section>`;}}catch(e){console.warn('Häuser',e);}return out;}
+function stHaeuser(f){let out='';try{const d=document.createElement('div');d.innerHTML=famHtml(f);for(const h of d.querySelectorAll('h3')){if(!/Häuser und Höfe|Heiratsallianzen/.test(h.textContent))continue;let t=`<h2>${h.textContent}</h2>`,n=h.nextElementSibling;while(n&&n.tagName==='P'){t+=`<p>${n.innerHTML.replace(' (Hof → Familie)','')}</p>`;n=n.nextElementSibling;}out+=`<section class="hfbox">${t}</section>`;}}catch(e){console.warn('Häuser',e);}return out;}
 function stammHtml(){const f=S.player,D=dynOf(f),R=D.ruler,h=dynHeir(f),M=dynAll(D),L=LAWS[lawOf(f)],ppl=stLeute(D),rows={};
   for(const p of ppl){const g=Math.max(-2,Math.min(3,dynGenOf(D,p,M)??0));(rows[g]=rows[g]||[]).push(p);}
   const ahnen=(D.dead||[]).filter(x=>{const g=dynGenOf(D,x,M);return g!=null&&g<=1&&(x.id===R.pa||ppl.some(p=>p.pa===x.id));});
@@ -17,7 +17,7 @@ function stammHtml(){const f=S.player,D=dynOf(f),R=D.ruler,h=dynHeir(f),M=dynAll
   if(D.pret)s+=`<section class="hfbox"><p class="warnt">Gegenkönig ${esc(D.pret.n)} hält ${D.pret.ps.filter(pi=>S.prov[pi].owner!==f).map(pi=>esc(PROV_DEF[pi].name)).join(', ')||'keinen Ort mehr'}. Erobere sie zurück, um den Thronstreit zu beenden.</p></section>`;
   const fr=[];if(ahnen.length)fr.push(`<p><b>Ahnen:</b> ${ahnen.map(a=>esc(a.n)).join(', ')}</p>`);if(D.past&&D.past.length)fr.push(`<p><b>Frühere Herrscher:</b> ${D.past.slice(-6).map(a=>`${esc(a.n)} (${a.r} Runden)`).join(', ')}</p>`);if((D.out||[]).length)fr.push(`<p><b>In fremden Häusern:</b> ${D.out.slice(-5).map(o=>`${esc(o.n)} bei ${esc(o.to)}${FACTIONS[o.g]?' ('+esc(FACTIONS[o.g].name)+')':''}`).join(', ')}</p>`);
   if(fr.length)s+=`<section class="hfbox">${fr.join('')}</section>`;
-  return`${hofGrund(heroImg('ev_thron',1,true))}${hofKopfzeile(`Stammbaum der ${esc(D.house)}`,`Hausgesetz: ${esc(L.n)}. ${esc(L.d)}${D.regent&&D.rg?` Regentschaft: ${esc(D.rg.k==='kanzler'?'der Kanzler':D.rg.n)}.`:''}`)}<div class="hfroll">${s}${stHaeuser(f)}</div>`;}
+  return`${hofGrund(heroImg('ev_thron',1,true))}${hofKopfzeile(`Stammbaum der ${esc(D.house)}`,`Hausgesetz: ${esc(L.n)}. ${esc(L.d.replace(/\.?$/,'.'))}${D.regent&&D.rg?` Regentschaft: ${esc(D.rg.k==='kanzler'?'der Kanzler':D.rg.n)}.`:''}`)}<div class="hfroll">${s}${stHaeuser(f)}</div>`;}
 function szStamm(){closeModal();hofUnter('stamm','stsm',stammHtml(),szStamm);}
 
 // ---------- Eine Person ----------
@@ -69,21 +69,21 @@ function gesetzHtml(){const f=S.player,F=S.fac[f],cu=lawCust(f),jetzt=lawOf(f),w
 function szGesetz(){closeModal();hofUnter('gesetz','lwsz',gesetzHtml(),szGesetz);}
 
 // ---------- Völker im Reich ----------
-function voelkerHtml(){const f=S.player;let h='';try{h=rkHtml(f)+(vmOn()?vmHtml(f).replace(rkHtml(f),''):'');}catch(e){console.warn('Völker',e);}
-  return`${hofGrund(heroImg('ev_ring',0,true)||hofSaalBild())}${hofKopfzeile('Wer lebt in deinem Reich?',vmOn()?'Zufriedene Völker stellen eigene Krieger. Verärgerte sagen sich los.':'Die Völker deines Reichs nach Orten.')}<div class="hfroll vmroll">${h}</div>`;}
+function voelkerHtml(){const f=S.player;let h='';try{h=rkHtml(f)+(vmOn()?vmHtml(f).replace(rkHtml(f),''):'');h=h.replace(/(\d+) · (\d+) %/g,(x,n,p)=>`${govOrte(+n)}, ${p} %`);}catch(e){console.warn('Völker',e);}
+  return`${hofGrund(heroImg('ev_ring',0,true)||hofSaalBild())}${hofKopfzeile('Wer lebt in deinem Reich?',vmOn()?`Ab ${VM_MIN} Orten schickt ein fremdes Volk Gesandte. Zufriedene stellen Krieger, verärgerte sagen sich los.`:'Die Völker deines Reichs nach Orten.')}<div class="hfroll vmroll">${h}</div>`;}
 function szVoelker(c){closeModal();const top=SZ.auf&&SZ.el.classList.contains('vksz')?SZ.el.querySelector('.hfroll').scrollTop:0;if(vmOn()&&!PKST.pk_p2)pkLoad('pk_p2').then(()=>{if(SZ.auf&&SZ.el.classList.contains('vksz'))szVoelker();}).catch(()=>{});
   hofUnter('voelker','vksz',voelkerHtml(),()=>szVoelker());const r=SZ.el.querySelector('.hfroll');r.scrollTop=top;if(c){const x=SZ.el.querySelector('#vm_'+c);if(x)r.scrollTop+=x.getBoundingClientRect().top-r.getBoundingClientRect().top;}}
 {const _o=vmOpen;vmOpen=function(c){if(!hofNeu())return _o.apply(this,arguments);szVoelker(c);};}
 
 // ---------- Kirche, Orden, heilige Stätten: je Sache eine gemalte Karte ----------
-const KI_BILD=[[/Kreuz|Kirche|Papst|Bann/,'ev_predigt'],[/Orden/,'ev_heerfolge'],[/Stätte/,'ev_glaubensbund'],[/Krieg|Dschihad/,'ev_aufruf'],[/Lehen|Satrapien/,'ev_ernte'],[/Bekehrung/,'ev_predigt']];
+const KI_BILD=[[/Kreuz|Kirche|Papst|Bann/,'ev_predigt'],[/Orden/,'ev_heerfolge'],[/Stätte/,'ev_glaubenswelle'],[/Krieg|Dschihad/,'ev_aufruf'],[/Lehen|Satrapien/,'ev_ernte'],[/Bekehrung/,'ev_predigt']];
 function kircheHtml(){const f=S.player,d=document.createElement('div');
   try{const conv=provsOf(f).filter(pi=>convInfo(pi)).sort((a,b)=>(S.prov[b].rp||0)-(S.prov[a].rp||0));
     d.innerHTML=kirHtml(f)+headHtml(f)+hwHtml(f)+holyListHtml(f)+(conv.length?`<h3>Bekehrung</h3><ul class="log">${conv.slice(0,8).map(pi=>{const c=convInfo(pi),P=S.prov[pi];return`<li>${esc(PROV_DEF[pi].name)}: ${esc(relName(P.rel))}, ${Math.round(P.rp||0)} %, noch etwa ${c.left} Runden${P.b.temple?'':', kein Tempel'}</li>`;}).join('')}${conv.length>8?`<li>und ${conv.length-8} weitere</li>`:''}</ul>`:'');}catch(e){console.warn('Kirche',e);}
   const K=[];let k=null;for(const n of[...d.childNodes]){if(n.nodeType===1&&n.tagName==='H3'){k={t:n.textContent.replace(/^\W+/u,''),el:[]};K.push(k);}else if(k)k.el.push(n);else if(n.nodeType===1&&n.textContent.trim()){k={t:'Glaube im Reich',el:[n]};K.push(k);}}
   const karte=(x,i)=>{const box=document.createElement('div');x.el.forEach(n=>box.appendChild(n));for(const m of box.querySelectorAll('.vimg,.sysimg,img.sys'))m.remove();
     const lang=[...box.querySelectorAll(':scope>p.note')].filter(p=>p.textContent.length>110);if(lang.length){const det=document.createElement('details');det.innerHTML='<summary>Wie das geht</summary>';lang.forEach(p=>det.appendChild(p));box.appendChild(det);}
-    const b=KI_BILD.find(q=>q[0].test(x.t)),u=heroImg(b?b[1]:'ev_glaubensbund',x.t,true);return`<section class="hfbox kik"><header style="background-image:url('${u}')"><h2>${esc(x.t)}</h2></header><div>${box.innerHTML}</div></section>`;};
+    const b=KI_BILD.find(q=>q[0].test(x.t)),u=heroImg(b?b[1]:'ev_glaubenswelle',x.t,true);return`<section class="hfbox kik"><header style="background-image:url('${u}')"><h2>${esc(x.t)}</h2></header><div>${box.innerHTML}</div></section>`;};
   return`${hofGrund(heroImg('ev_glaubensbund',0,true)||hofSaalBild())}${hofKopfzeile('Glaube und heilige Orte',esc(relName(facRel(f))))}<div class="hfroll kiroll">${K.map(karte).join('')||'<section class="hfbox"><p>Für deinen Glauben gibt es hier gerade nichts zu tun.</p></section>'}</div>`;}
 function szKirche(){const top=SZ.auf&&SZ.el.classList.contains('kisz')?SZ.el.querySelector('.hfroll').scrollTop:0;closeModal();hofUnter('kirche','kisz',kircheHtml(),szKirche);SZ.el.querySelector('.hfroll').scrollTop=top;}
 
