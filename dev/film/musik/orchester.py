@@ -22,7 +22,7 @@ class Instr:
     def __init__(s,ordner,dyn=None,off=None):
         s.N={}
         for p in sorted(glob.glob(os.path.join(ORCH,ordner,'*.wav'))):
-            q=re.search(r'_([A-G]#?)(-?\d)_v(\d+)',p) or re.search(r'_([A-G]#?)(-?\d)_([fp])',p)
+            q=re.search(r'_([A-G]#?)(-?\d)_v(\d+)',p) or re.search(r'_([A-G]#?)(-?\d)_m?([fp])',p)
             if not q: continue
             v={'f':9,'p':1}.get(q[3]) or int(q[3]);m=12*(int(q[2])+1+off)+PC[q[1]] if off is not None else grund(p,PC[q[1]])
             s.N.setdefault(m,{}).setdefault(v,[]).append(p)
