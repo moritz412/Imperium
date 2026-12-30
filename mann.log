@@ -1,0 +1,5 @@
+FAIL hoehe2 Naht: Höhenunterschied < 0,05 m, keine Lücke  {"n":18206,"gross":4.095,"luecke":0,"wo":[68.7,-30.1],"netze":3}
+[["Speermiliz I","M2_sergeant",0],["Huskarle I","M1_huskarl",0],["Hellebardiere I","M2_hellebarde",0],["Speersergeanten","M2_sergeant",0],["Huskarle II","M1_huskarl",0],["Hellebardiere II","M2_hellebarde",0],["Speermiliz II","M2_sergeant",0],["Armbrustschützen I","M2_armbrust",0],["Armbrustschützen II","M2_armbrust",0],["Gefolge des Grafen","M2_ritter",0],["Speersergeanten","M2_sergeant",1],["Huskarle","M1_huskarl",1],["Speermiliz","M2_sergeant",1],["Hellebardiere","M2_hellebarde",1],["Armbrustschützen","M2_armbrust",1],["Burgmannen","M1_huskarl",1],["Torsionsgeschütze","G0_mann",0],["Torsionsgeschütze","G0_mann",1]]
+Zahlen hoehe2 hof {"d":1137731,"c":164,"geo":202,"tex":81}
+PASS Keine Seitenfehler  []
+ENDE 1 nach 387 s

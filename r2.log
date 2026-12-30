@@ -1,0 +1,7 @@
+FAIL ring2 Naht: Höhenunterschied < 0,05 m, keine Lücke  {"n":20726,"gross":2.52,"luecke":0,"wo":[24,81.7],"netze":3}
+Zahlen ring2 uebergang {"d":895033,"c":198,"geo":151,"tex":82}
+Zahlen ring2 feld {"d":1493318,"c":258,"geo":151,"tex":82}
+Zahlen ring2 klumpen {"d":853538,"c":177,"geo":156,"tex":82}
+Zahlen ring2 fels {"d":1198858,"c":232,"geo":156,"tex":83}
+PASS Keine Seitenfehler  []
+ENDE 1 nach 147 s

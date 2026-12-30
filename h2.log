@@ -1,0 +1,17 @@
+FAIL hoehe2 Naht: Höhenunterschied < 0,05 m, keine Lücke  {"n":18206,"gross":4.095,"luecke":0,"wo":[68.7,-30.1],"netze":3}
+Zahlen hoehe2 uebergang {"d":916739,"c":210,"geo":153,"tex":81}
+Zahlen hoehe2 feld {"d":1474671,"c":267,"geo":153,"tex":81}
+Zahlen hoehe2 blide {"d":864770,"c":188,"geo":153,"tex":81}
+Zahlen hoehe2 klumpen {"d":862058,"c":172,"geo":160,"tex":81}
+Zahlen hoehe2 drinnen {"d":1126979,"c":218,"geo":160,"tex":81}
+Zahlen hoehe2 naht {"d":915744,"c":175,"geo":165,"tex":81}
+Zahlen hoehe2 fels {"d":1142124,"c":224,"geo":165,"tex":82}
+Zahlen hoehe2 kante {"d":1445281,"c":257,"geo":165,"tex":82}
+Zahlen hoehe2 hof {"d":1108646,"c":161,"geo":177,"tex":82}
+Zahlen hoehe2 brueckel {"d":941242,"c":143,"geo":178,"tex":82}
+Zahlen hoehe2 brueckeo {"d":939937,"c":138,"geo":178,"tex":82}
+Zahlen hoehe2 brueckew {"d":787892,"c":125,"geo":178,"tex":82}
+Zahlen hoehe2 fussl {"d":862728,"c":150,"geo":178,"tex":82}
+Zahlen hoehe2 fussr {"d":926442,"c":152,"geo":178,"tex":82}
+PASS Keine Seitenfehler  []
+ENDE 1 nach 478 s
