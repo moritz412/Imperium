@@ -6,6 +6,7 @@
 > **Ableger Städte Roms:** eigener Backlog in `dev/staedte/BACKLOG.md`.
 
 ## Wartet auf Moritz
+- **Erobern nach Epochen** (Konzept `docs/konzept_eroberung_epochen.md`, 30.12.): Entscheidungen angenommen (30.12.). Etappe 0 (Messbasis) läuft in `wt/mess`. Nichts eingebaut.
 - **Probeviertel noch einmal ansehen**: Das Punktmuster beim Überblenden ist weg. Bitte Seite neu laden und auf iPad und iPhone einmal messen: https://claude.ai/artifact/9VL8wL8jtrRh9xABTP6da1
 - Spielprotokoll nach einer Schlacht schicken: Einstellungen, Grafik, Spielprotokoll, Kopieren. Zeigt Bildrate, Ruckler und Abstürze auf deinen Geräten.
 - Seeschlacht ausprobieren: Steuerung und Tempo in der Freien Schlacht prüfen, bevor sie fest in die Kampagne kommt.
@@ -15,6 +16,9 @@
 - **Neue Stadtseite in der Kampagne**: Schritt 1 des Baukonzepts: Stände mit Stimmung und Wunsch, größtes Problem in einem Satz, Vorschau vor dem Bau. Regeln bleiben gleich. Freigegeben am 27.12.
 
 ## Als Nächstes
+- **Feldlager zum Kämpfen (freigegeben 30.12.)**: Bisher nur Bild. Künftig Wall und Tore als Hindernis, brennbare Zelte, Gerät zum Verteidigen. Verschiedene Typen je Kultur und Epoche. Bausteine so bauen, dass sie auch in der Feldschlacht dienen (Moritz: „recyceln, um es auf dem freien Feld auch zu nutzen“).
+- **Ausfall der Besatzung (freigegeben 30.12.)**: Auf dem Feldlager aufbauend. Höchstens einer je Belagerung, Wahrscheinlichkeit aus Garnison, Vorräten, Fortschritt des Geräts, Lager und Spähern. Unbemerkt: nur Meldung mit Verlusten. Bemerkt: selbst schlagen (kurze Nachtschlacht im Lager) oder berechnen. Als Verteidiger selbst befehlbar.
+- **Unterminieren (freigegeben 30.12., nach Lager und Ausfall)**: Arbeit über mehrere Runden, zu Schlachtbeginn stürzt ein Mauerstück ein. Graben in den Runden davor teilweise füllen.
 - **Mauern, Tore und Türme in der neuen Bauweise**: Passend zu den neuen Häusern, mit echten Maßen.
 - Boden der Stadt lebendiger: Pflaster, Rinnen, Schmutz, Marktstände und Karren aus dem Probeviertel in die umkämpfte Stadt übernehmen.
 - Neue Häuser auch für Antike und Neuzeit: Hofhaus, Mietshaus und Tempel, später Bürgerhaus und verputzte Reihen.
@@ -110,6 +114,7 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
   2. Reiter werden unterwegs abgefangen: `kampfTick` (015) wertet jeden Feind unter 6 m als Kontakt, auch wenn er nicht das Ziel ist.
   3. Schützen halten gegen Speerträger viel zu lange stand, Drücken dauert allgemein zu lange (Moralwerte MV_* in 014).
   4. Wetter in der Freien Schlacht: normal → Schnee → normal lässt den Schnee liegen (098_freie_schlacht, `freiGel`).
+- **v511 (erledigt):** Figuren-Probe uebernommen (Audit dev/docs/audit_figuren.md)
 - **v510 (erledigt):** UI Etappe 1 erledigt (rueckweg_t.js 91). Naechste: Etappe 2 Hof und Familie.
 - **v509 (erledigt):** Ereignisbilder auch fuer Korea, Suedostasien, Nordamerika (128).
 - **v508 (erledigt):** UI-Gesamtkonzept freigegeben (dev/docs/konzept_ui_gesamt.md): ein Design fuer alle Kulturen, sieben Etappen; Etappe 1 laeuft.
