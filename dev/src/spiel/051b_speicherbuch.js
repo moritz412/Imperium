@@ -2,7 +2,7 @@
    Gerechnet (Breite × Höhe × Bytes je Bildpunkt, ein Drittel dazu mit Verkleinerungen), nicht vom Gerät gemessen: Safari verrät den echten Wert nicht. Prüfwerkzeug: dev/tests/speicher_mess.js ---- */
 const GBUCH=(()=>{const S={b:0,z:0,p:0},M=new Map(),MB=1048576;let gl=null,un=0,ub=0,max=0;
   const BY={0x8058:4,0x8C43:4,0x881A:8,0x8814:16,0x81A5:2,0x81A6:4,0x88F0:5,0x8229:1,0x8D48:1},FM={0x1909:1,0x1906:1,0x1903:1,0x190A:2,0x84F9:5},
-    bp=(i,f,t)=>BY[i]||(t===0x1406?16:t===0x140B?8:FM[f]||4),schirm=()=>{if(!gl)return 0;const a=gl.getContextAttributes();return gl.drawingBufferWidth*gl.drawingBufferHeight*(a&&a.antialias?40:9);},
+    bp=(i,f,t)=>BY[i]||(t===0x1406?16:t===0x140B?8:FM[f]||4),schirm=()=>{if(!gl)return 0;const a=gl.getContextAttributes();return gl.drawingBufferWidth*gl.drawingBufferHeight*(a&&a.antialias?40:a&&!a.depth?4:9);},
     summe=()=>S.b+S.z+S.p+schirm(),
     setz=(o,art,k,b,n)=>{if(!o)return;let e=M.get(o);if(!e)M.set(o,e={art,b:0,l:{},mip:0,n:''});if(n)e.n=n;if(e.art!==art){S[e.art]-=e.b;e.b=0;e.art=art;}e.l[k]=b;rechne(e);},
     rechne=e=>{let s=0;for(const k in e.l)if(!e.mip||k[0]==='0')s+=e.l[k];if(e.mip)s*=4/3;S[e.art]+=s-e.b;e.b=s;const v=summe();if(v>max)max=v;};

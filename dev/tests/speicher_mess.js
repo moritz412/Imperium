@@ -9,7 +9,7 @@ const [,,G='niedrig',SZ='menue']=process.argv,PORT=process.env.PORT||8772,BILD=p
 const MIME={'.json':'application/json','.mp3':'audio/mpeg','.webp':'image/webp','.html':'text/html; charset=utf-8'};
 function haken(){
   const P=WebGL2RenderingContext.prototype,M=new Map(),akt={},MB=1048576,S={textur:0,ziel:0,puffer:0},max={v:0};let glC=null,letzte=null,up={},neu_={},prog=0,bilder=0,n0=performance.now();{const z=()=>{bilder++;requestAnimationFrame(z);};requestAnimationFrame(z);}
-  const summe=()=>S.textur+S.ziel+S.puffer+haupt(),haupt=()=>{if(!glC)return 0;const a=glC.getContextAttributes&&glC.getContextAttributes();return glC.drawingBufferWidth*glC.drawingBufferHeight*(a&&a.antialias?4*4+4*5+4:4+5);};   // Bildschirmpuffer: 4 Proben Farbe und Tiefe+Stempel, dazu das aufgelöste Bild
+  const summe=()=>S.textur+S.ziel+S.puffer+haupt(),haupt=()=>{if(!glC)return 0;const a=glC.getContextAttributes&&glC.getContextAttributes();return glC.drawingBufferWidth*glC.drawingBufferHeight*(a&&a.antialias?4*4+4*5+4:a&&!a.depth?4:4+5);};   // Bildschirmpuffer: 4 Proben Farbe und Tiefe+Stempel, dazu das aufgelöste Bild
   const INT={0x8058:4,0x8C43:4,0x881A:8,0x8814:16,0x81A5:2,0x81A6:4,0x88F0:5,0x8CAC:4,0x8CAD:5,0x8229:1,0x822B:2,0x822D:2,0x822E:4,0x8051:4,0x8C41:4,0x8D62:2,0x8056:2,0x8057:2,0x84F9:5,0x8D48:1,0x88F9:5};
   const FM={0x1908:4,0x1907:4,0x1909:1,0x1906:1,0x1903:1,0x190A:2,0x1902:4,0x84F9:5},bpp=(i,f,t)=>INT[i]||(t===0x1406?4*(FM[f]||4):t===0x140B||t===0x8D61?2*(FM[f]||4):FM[f]||FM[i]||4);
   const kette=()=>{const L=String(new Error().stack).split('\n').slice(3).map(z=>(/at (?:new )?([\w$.]+) /.exec(z)||[,''])[1]).filter(z=>z&&!/^(Object|Array|C2|o\.<computed>|Map|Function)/.test(z));return[...new Set(L)].slice(0,3).join('<')||'?';};
