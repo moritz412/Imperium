@@ -1,0 +1,13 @@
+PAKETE iPad-Kennung A6_keltisch,A6_speer,A6_plaenkler,A6_reiter,A1_eques,A1_hastatus,A1_triarius,A1_veles,P_pferd,F_kelt,F_rom,N2_linie,N2_grenadier,N2_reiter,G4_mann,F_nap {"textur":211.6,"ziel":9,"puffer":12.6}
+TEXTUREN MB [[5.3,23],[24,1],[1.3,17],[6.7,2],[6.3,1],[5.5,1],[5.4,1],[2.9,1],[2.1,1],[1.9,1],[0.3,6],[0.8,2],[0.7,1],[0.2,2]]
+vor dem Entzug []
+HOCHLADEN in 20 s {"256x216 f6409":7} Bilder gezeichnet 114 Schlachtzeit 62
+nach dem Entzug ["log THREE.WebGLRenderer: Context Lost."]
+nach der Rueckgabe ["log THREE.WebGLRenderer: Context Restored.","error THREE.WebGLState: TypeError: Failed to execute 'texImage2D' on 'WebGL2RenderingContext': Overload resolution failed.\n    at WebGL2RenderingContext.<anonymous> (<anonymous","warning [.WebGL-0x13ec003b7200] GL_INVALID_OPERATION: glGenerateMipmap: Texture format does not support mipmap generation."] [1,18,18]
+PAKETE PC A6_keltisch,A6_speer,A6_plaenkler,A6_reiter,A1_eques,A1_hastatus,A1_triarius,A1_veles,P_pferd,F_kelt,F_rom,N2_linie,N2_grenadier,N2_reiter,G4_mann,F_nap {"textur":280.9,"ziel":9,"puffer":16.3}
+TEXTUREN MB [[5.3,33],[1.3,22],[24,1],[6.7,2],[6.3,1],[5.5,1],[5.4,1],[4.7,1],[4.1,1],[2.9,1],[2.1,1],[1.9,1],[0.3,6],[0.8,2]]
+vor dem Entzug []
+HOCHLADEN in 20 s {"256x216 f6409":8} Bilder gezeichnet 119 Schlachtzeit 62
+nach dem Entzug ["log THREE.WebGLRenderer: Context Lost."]
+nach der Rueckgabe ["log THREE.WebGLRenderer: Context Restored."] [1]
+ENDE 0 nach 143 s
