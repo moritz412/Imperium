@@ -46,9 +46,9 @@ const BAD=/undefined|NaN|\[object|null|–|—/;
     const z=S.scen;S.scen={id:'hannibal',flags:{}};o.scen=krAn()===false;const t0=JSON.stringify([S.krise,S.chainQ]);krRunde();keRunde();o.scen2=JSON.stringify([S.krise,S.chainQ])===t0;S.scen=z;S.mp={humans:['rom']};o.mp=krAn()===false;S.mp=null;
     // Epochenwende mitten im Vorzeichen: kein Rest
     if(!S.krise){S.krEp=null;S.epochTurn=S.turn-10;krRunde();}const da=!!S.krise;S.epoch=1;S.krise&&(S.krise.st='vor');krRunde();o.wende=[da,!S.krise];S.epoch=0;
-    // Uhr
-    S.krise=null;S.krEp=null;S.epochTurn=S.turn-10;S.fac.rom.gold=900;krRunde();UHR.g={};UHR.t=null;const x=uhrPunkt(todoItems().filter(x=>x.k==='krise'));o.uhr=x&&x.k;o.wort=UHR_W.krise[1];o.err=T.err.slice(0,3);o.k=S.krise&&S.krise.a;return o;});
-  ok('Schalter aus: kein Kapitel, keine Kette, keine Anzeige',s.aus);ok('Alte Spielstände laufen weiter und bekommen ein Kapitel',s.alt0&&s.alt&&!s.err.length,s);ok('Laufendes Kapitel übersteht Speichern und Laden',s.laden);ok('Geschichten und Mehrspieler unverändert',s.scen&&s.scen2&&s.mp);ok('Epochenwende im Vorzeichen lässt nichts zurück',s.wende[1],s.wende);ok('Stundenglas zeigt „Krise naht“',s.uhr==='krise'&&s.wort==='Krise naht',s);
+    // Lage (seit 30.12. statt Stundenglas)
+    S.krise=null;S.krEp=null;S.epochTurn=S.turn-10;S.fac.rom.gold=900;krRunde();o.uhr=lageListe().some(x=>x.k==='krise');o.err=T.err.slice(0,3);o.k=S.krise&&S.krise.a;return o;});
+  ok('Schalter aus: kein Kapitel, keine Kette, keine Anzeige',s.aus);ok('Alte Spielstände laufen weiter und bekommen ein Kapitel',s.alt0&&s.alt&&!s.err.length,s);ok('Laufendes Kapitel übersteht Speichern und Laden',s.laden);ok('Geschichten und Mehrspieler unverändert',s.scen&&s.scen2&&s.mp);ok('Epochenwende im Vorzeichen lässt nichts zurück',s.wende[1],s.wende);ok('Die Lage nennt die nahende Krise',s.uhr,s);
   // Bilder: echte Fenster
   await p.evaluate(async()=>{showModal=ECHT.showModal;showEvent=ECHT.showEvent;ECHT_ZU();krOpen();});await p.waitForTimeout(2500);await p.screenshot({path:'/tmp/bild_krise_vor.png'});
   const m=await p.evaluate(()=>{const b=document.querySelector('#dialog [data-krv]:not([disabled])'),g=S.fac.rom.gold;if(!b)return null;const pr=krPreis(b.dataset.krv);b.click();return[g-S.fac.rom.gold===pr,S.krise.v.length,document.querySelectorAll('#dialog .krda').length];});ok('Vorbereitung antippen: Gold abgezogen, Karte zeigt „vorbereitet“',m&&m[0]&&m[1]===1&&m[2]===1,m);await p.waitForTimeout(800);await p.screenshot({path:'/tmp/bild_krise_vor2.png'});

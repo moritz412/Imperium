@@ -7,7 +7,7 @@ body.kp .lkopf{top:6px;gap:8px}body.kp .lkopf .crest{width:30px;height:36px}body
 body.kp #lst .lgold{top:2px;right:calc(var(--r) + 92px);gap:5px;font-size:18px;min-height:40px}body.kp .lgold img{width:26px;height:26px}body.kp #lst .lgold small{font-size:13px}
 body.kp .lorte{right:var(--r);top:2px;gap:2px}body.kp #lst .lorte button{width:84px;height:45px;font-size:12.5px}body.kp .lorte img{width:28px;height:28px;margin:1px auto 1px}body.kp .lorte .lpkt{right:22px;width:11px;height:11px}
 body.kp #lst .luhr{width:84px;font-size:12px;line-height:1.05}body.kp .luhr i{width:56px;height:56px;margin:0 auto 3px;border-width:4px}body.kp .luhr i img{height:40px}
-body.kp #lst .lwart{right:calc(var(--r) - 2px);bottom:calc(var(--b) + 52px);min-width:40px;height:40px}body.kp .lwart b{min-width:24px;height:24px;font-size:14px;line-height:24px;border-radius:12px}
+body.kp #lst .lwart{top:46px;height:40px;font-size:14px;padding:0 12px 0 6px;gap:6px}body.kp .lwart b{min-width:24px;height:24px;font-size:14px;line-height:24px;border-radius:12px}
 body.kp .lunten{left:var(--l);right:calc(var(--r) + 88px);height:88px;gap:8px}
 body.kp #lst .lbild{width:66px;height:66px;border-width:3px;box-shadow:0 0 0 2px #1a130a,0 8px 20px #000c}body.kp #lst .lbild .crest{width:34px;height:42px}
 body.kp .lname{gap:8px;margin:0 0 3px 4px}body.kp #lst .lname h2{font-size:17px}body.kp .lname span{font-size:13px}
@@ -21,7 +21,7 @@ body.kp .ltab header{height:auto;min-height:40px;margin:0 0 4px 4px;gap:8px;flex
 body.kp .lkart,body.kp #lst .lkart.gw{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))!important;grid-auto-rows:minmax(92px,auto);gap:6px;flex:1;min-height:0;overflow-y:auto;align-content:start;touch-action:pan-y;-webkit-overflow-scrolling:touch}
 body.kp #lst .lk{grid-template-columns:54px minmax(0,1fr);gap:8px;padding:6px 8px;touch-action:pan-y}body.kp .lk .lkb{height:58px}body.kp .lk .lkb.dk{width:48px;height:72px;border-radius:22px 22px 4px 4px}body.kp #lst .lk h3,body.kp #lst .lk h3.lnm{font-size:14px}body.kp .lk p{font-size:12.5px}body.kp .lk b,body.kp #lst .lk b i{font-size:12.5px}
 body.kp .lprof{width:auto;height:auto;display:grid;grid-template-columns:minmax(120px,180px) 1fr;padding:0}body.kp .lprof .lpt{padding:10px 10px 8px 2px;gap:6px}body.kp #lst .lprof h2{font-size:19px}body.kp .lprof .lpt>p,body.kp .lgab p{font-size:13px}body.kp #lst .lgab h3{font-size:14px}body.kp .lgab{touch-action:pan-y}body.kp #lst .lpt footer button{font-size:14px;line-height:40px}
-body.kp .lfad{top:48px;max-width:min(290px,42vw)}body.kp .lfad i{width:38px;height:38px}body.kp .lfad svg{width:22px;height:22px}body.kp #lst .lfad>button:first-child{grid-template-columns:38px 1fr;gap:8px;padding:3px 8px 3px 3px}body.kp .lfad b{font-size:14px}body.kp .lfad small{font-size:12px}
+body.kp .lfad{top:92px;max-width:min(290px,42vw)}body.kp .lfad i{width:38px;height:38px}body.kp .lfad svg{width:22px;height:22px}body.kp #lst .lfad>button:first-child{grid-template-columns:38px 1fr;gap:8px;padding:3px 8px 3px 3px}body.kp .lfad b{font-size:14px}body.kp .lfad small{font-size:12px}
 body.kp:has(#modal:not([hidden])) #lst{display:none}body.kp #dialog .rtabs button,body.kp #dialog .inhalt button{min-height:40px!important}body.kp #dialog .evhero{height:96px}body.kp #dialog .actions{position:static}
 body.kp.neu #thSel{top:2px!important}body.kp.neu #thSel button{font-size:14px!important;line-height:40px!important;padding:0 7px!important}
 body.kp.neu #northBtn{right:calc(max(8px,var(--sar)) + 92px)!important;top:46px!important}

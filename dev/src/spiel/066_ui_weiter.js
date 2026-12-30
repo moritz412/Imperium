@@ -90,9 +90,10 @@ function showModal(html,buttons){try{const rb=document.getElementById('ratSay');
   let xFn=null,xCut=false;const vis=(buttons||[]).map((b,i)=>[b,i]).filter(([b])=>{if(b&&b.keep!==true&&!b.cancel&&/^(Schließen|Fertig)$/.test(b.label||'')){xCut=true;if(b.fn)xFn=b.fn;return false;}return true;});
   d.innerHTML='<button class="dlgx" aria-label="Schließen">✕</button>'+html+(vis.length?`<div class="actions">${vis.map(([b,i])=>`<button class="btn ${b.cls||''}" data-i="${i}">${esc(b.label)}</button>`).join('')}</div>`:'');
   $('#modal').hidden=false;
+  if(!$('#start').hidden)for(const b of d.querySelectorAll('.actions button'))if(b.textContent==='Zurück')b.style.display='none';   // im Startmenü kein zweites Zurück neben ✕
   d.querySelectorAll('.actions [data-i]').forEach(el=>el.addEventListener('click',()=>{const b=buttons[+el.dataset.i];if(b.keep!==true)closeModal();if(b.fn)b.fn();}));
   const first=d.querySelector('.actions .btn.primary')||d.querySelector('.actions .btn');if(first)first.focus({preventScroll:true});
-  d.querySelector('.dlgx').addEventListener('click',()=>{if(d.querySelector('.dlgback')){closeModal();if(xFn){try{xFn();}catch(e){}if(!$('#modal').hidden)closeModal();}try{navFresh();}catch(e){}return;}const bs=[...d.querySelectorAll('.actions [data-i]')],cn=bs.find(b=>buttons[+b.dataset.i]&&buttons[+b.dataset.i].cancel);if(cn){cn.click();return;}
+  d.querySelector('.dlgx').addEventListener('click',()=>{const bk=d.querySelector('.dlgback');if(bk){if(rueckAn()){bk.click();return;}closeModal();if(xFn){try{xFn();}catch(e){}if(!$('#modal').hidden)closeModal();}try{navFresh();}catch(e){}return;}const bs=[...d.querySelectorAll('.actions [data-i]')],cn=bs.find(b=>buttons[+b.dataset.i]&&buttons[+b.dataset.i].cancel);if(cn){cn.click();return;}
     if(xCut){closeModal();if(xFn)xFn();return;}
     const pick=bs.find(b=>/Schließen|Weiter|Verstanden|Abbrechen|Zurück|Nicht angreifen|Berechnen|Ablehnen|Fernbleiben|Nichts unternehmen|Später/.test(b.textContent))||bs.find(b=>b.classList.contains('primary'));if(pick)pick.click();else closeModal();});
 }

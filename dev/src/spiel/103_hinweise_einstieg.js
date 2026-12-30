@@ -9,7 +9,7 @@ function tippMerk(){if(!TIPP.M){let m=null;try{m=JSON.parse(localStorage.getItem
 function tippSpeichern(){try{localStorage.setItem('imperium.tipps',JSON.stringify(TIPP.M));}catch(e){}}
 const tippDarf=(k,neu)=>!hintsOff()&&!tippMerk().g[k]&&(!!neu||!tippMerk().erf);
 // Stellen, auf die ein Hinweis zeigt: Knopf (CSS-Auswahl), Ort, Heer oder Punkt in der Schlacht
-const tOrt=pi=>({pi}),tHeer=a=>({heer:a.id,pi:a.p}),tKnopf=s=>({s}),T_UHR='#lst .luhr',tDip='#lst [data-lt="dipl"]',tHof='#lst [data-lt="hof"]',tReich='#lst [data-lt="reich"]',tGold='#lst .lgold';
+const tOrt=pi=>({pi}),tHeer=a=>({heer:a.id,pi:a.p}),tKnopf=s=>({s}),T_LAGE='#lst .lwart',T_UHR='#lst .luhr',tDip='#lst [data-lt="dipl"]',tHof='#lst [data-lt="hof"]',tReich='#lst [data-lt="reich"]',tGold='#lst .lgold';
 const tStadt=pi=>PROV_DEF[pi].city||PROV_DEF[pi].name;
 function tAngriff(){const me=S.player;let krieg=null;for(const a of S.armies){if(a.f!==me||a.boat||a.mp<=0||!a.units.length)continue;
     for(const n of ADJ[a.p]){const o=S.prov[n].owner;if(o===me||!isAct(n)||isSeaLink(a.p,n))continue;if(o==='frei')return{a,t:'Heer antippen, dann Nachbarort: Freie Orte bringen früh Steuern und Rekruten.'};if(!krieg&&atWar(me,o))krieg={a,t:'Feind nebenan: Greif mit dem Heer an, bevor er sich sammelt.'};}}return krieg;}
@@ -18,13 +18,13 @@ const tTodo=k=>todoItems().some(x=>x.k===k);
 const tErst=f=>provsOf(S.player).find(f);
 // Reihenfolge = Vorrang. ok() liefert null oder {t,z,ico}
 const TIPPS=[
-  {k:'krise',neu:1,ok:()=>(S.invW&&S.invW.tgt===S.player||S.stm)&&tTodo('inv')&&{t:'Eine Krise naht: Rüste jetzt, sonst trifft sie dich unvorbereitet.',z:tKnopf(T_UHR),ico:'unruhe'}},
+  {k:'krise',neu:1,ok:()=>(S.invW&&S.invW.tgt===S.player||S.stm)&&tTodo('inv')&&{t:'Eine Krise naht: Rüste jetzt, sonst trifft sie dich unvorbereitet.',z:tKnopf(T_LAGE),ico:'unruhe'}},
   {k:'ziel',neu:1,ok:()=>rivals(S.player).some(f=>atWar(S.player,f)&&kzOk(S.player,f))&&{t:'Kriegsziel erreicht: Biete Frieden an, bevor der Krieg dich auszehrt.',z:tKnopf(tDip),ico:'export'}},
   {k:'belagern',ok:()=>{const a=S.armies.find(a=>a.f===S.player&&a.st==='belagern');return a&&{t:'Belagerung: Warte auf Leitern und Rammbock, sofortiges Stürmen kostet Männer.',z:tHeer(a),ico:'heer'};}},
   {k:'schon',ok:()=>{const g=dif().grace;return S.turn>=g-3&&S.turn<g&&rivals(S.player).some(x=>x!=='horde'&&atWar(S.player,x))&&{t:'Die Schonfrist endet bald: Sichere die Grenze, sonst wirst du überrannt.',z:tKnopf(tDip),ico:'unruhe'};}},
   {k:'res',ok:()=>!S.fac[S.player].res&&{t:'Wähle eine Forschung: Sie bringt neue Truppen, Bauten und Waren.',z:tKnopf('#lst [data-lt="forsch"],#resBtn'),ico:'forschung'}},
   {k:'viertel',neu:1,ok:()=>{const pi=tViertel();if(pi!=null)return{t:`${tStadt(pi)} hat Platz: Ein Viertel gibt der Stadt ihre Stärke.`,z:tOrt(pi),ico:'bau'};}},
-  {k:'bauplatz',ok:()=>!vqAn()&&tTodo('slots')&&{t:'Freier Bauplatz: Bauten bringen Gold, Ordnung oder bessere Truppen.',z:tKnopf(T_UHR),ico:'bau'}},
+  {k:'bauplatz',ok:()=>!vqAn()&&tTodo('slots')&&{t:'Freier Bauplatz: Bauten bringen Gold, Ordnung oder bessere Truppen.',z:tKnopf(T_LAGE),ico:'bau'}},
   {k:'angriff',ok:()=>{const x=tAngriff();return x&&{t:x.t,z:tHeer(x.a),ico:'heer'};}},
   {k:'ambi',neu:1,ok:()=>AMBI.an()&&!!AMBI.offen()&&{t:'Wähle eine Ambition: Wer sie erfüllt, trägt ihren Titel für immer.',z:tKnopf(tReich),ico:'reich'}},
   {k:'ware',ok:()=>{const x=todoItems().find(x=>x.k==='need');return x&&{t:'Deinen Siedlungen fehlt Ware: Ohne sie wachsen sie kaum.',z:tKnopf(tGold),ico:'export'};}},
@@ -45,7 +45,7 @@ const TIPPS=[
   {k:'altepetl',ok:()=>provsOf(S.player).some(pi=>S.prov[pi].alt)&&{t:'Altepetl zahlen Tribut: Zu hohe Forderungen treiben sie zum Abfall.',z:tKnopf(tReich),ico:'reich'}},
   {k:'mita',ok:()=>amkInkaOn(S.player)&&{t:'Die Mitʼa verbilligt Bauten und verlängert die Reichsstraße. Ruf sie aus.',z:tKnopf(tReich),ico:'reich'}},
   {k:'rat6',ok:()=>amkRatOn(S.player)&&{t:'Ruf den Rat ein: Einigkeit des Bundes stärkt Verteidigung und Ordnung.',z:tKnopf(tReich),ico:'reich'}},
-  {k:'druck',ok:()=>S.turn>=2&&{t:'Halte einen Knopf gedrückt: Er erklärt sich, ohne auszulösen.',z:tKnopf(T_UHR),ico:'menu'}},
+  {k:'druck',ok:()=>S.turn>=2&&{t:'Halte einen Knopf gedrückt: Er erklärt sich, ohne auszulösen.',z:tKnopf(tGold),ico:'menu'}},
 ];
 // Schlacht: liest nur die Test-Schnittstelle des Kerns (ESCH.api)
 const sEig=(A,s)=>A.units.filter(u=>u.side===s&&u.np&&u.state!=='wartet');
