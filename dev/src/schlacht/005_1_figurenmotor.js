@@ -79,6 +79,15 @@ function bewegung(d,b64){if(d.block)BLOCK=d.block;   // b2_*.json -> Animations-
     // Blender (x,y,z) -> three (x,z,-y): M'=C M C^T
     F[e]=R[r];F[e+1]=R[r+6];F[e+2]=-R[r+3];F[e+4]=R[r+2];F[e+5]=R[r+8];F[e+6]=-R[r+5];F[e+8]=-R[r+1];F[e+9]=-R[r+7];F[e+10]=R[r+4];F[e+12]=t[0];F[e+13]=t[2];F[e+14]=-t[1];F[e+15]=1;}
   return{w:nb*4,h:d.h,f:F};}
+function geometrie(s,b64,schatten,von){
+  if(s.billig&&grafikName==='niedrig')s=s.billig;   // Stufe niedrig: Nahfigur mit den alten Kosten
+  const g=new THREE.BufferGeometry(),q=new Uint16Array(b64(s.pos)),p=new Float32Array(s.n*3),n3=new Int8Array(b64(s.nrm)),n4=new Int8Array(s.n*4);
+  for(let i=0;i<s.n;i++)for(let k=0;k<3;k++){p[i*3+k]=q[i*3+k]/65535*s.sp[k]+s.lo[k];n4[i*4+k]=n3[i*3+k];}
+  g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('normal',new THREE.BufferAttribute(n4,4,true));
+    const si=new Uint8Array(b64(s.si)),sw=new Uint8Array(b64(s.sw)),I=new Uint16Array(b64(s.idx)),uv=new Uint16Array(b64(s.uv));if(von&&FERN_NEU)erbe(s,von,b64,p,I,n4);if(DUENN_AN&&!schatten)g.userData.duenn=duenn(s,p,I,n4,uv,si,sw);
+  g.setAttribute('uv',new THREE.BufferAttribute(uv,2,true));g.setAttribute('aBone',new THREE.BufferAttribute(si,4));g.setAttribute('aWeight',new THREE.BufferAttribute(sw,4,true));
+  {const v=s.vg?new Uint8Array(b64(s.vg)):new Uint8Array(s.n),mi=s.mk?new Uint8Array(b64(s.mk)):null,w=new Uint8Array(s.n*4);let m=0;for(let i=0;i<s.n;i++){w[i*4]=v[i]||255;if(w[i*4]<255)m|=v[i];if(mi)for(let k=0;k<3;k++)w[i*4+1+k]=mi[i*3+k];}g.setAttribute('aVG',new THREE.BufferAttribute(w,4));g.userData.looks=m;}   // Looks je Ecke (24.12.)
+  g.setIndex(new THREE.BufferAttribute(I,1));g.userData.tris=s.tris;return g;}
 /* Normalen der gröberen Stufen (30.12.): Beim Verkleinern (figur2/backen2.py, dez) wurden Vorder- und Rückseite dünner Teile am Rand verschweißt und die Normalen daraus gemittelt:
    Ab 20 m Entfernung zeigten auf Schilden, Röcken und Helmrändern viele Ecken nach hinten – Streifen, Flecken, flache Farbe. Hier erbt jede Ecke die Normale der feinen Stufe
    an derselben Texturstelle. Einmal beim Laden, gleiche Dreiecke, kein Speicher. */
@@ -90,15 +99,6 @@ function erbe(s,von,b64,P,I,n4){
   for(let i=0;i<s.n;i++){const x=u[i*2],y=u[i*2+1],a=x>>9,b=y>>9,o=i*4,l=Math.hypot(A[i*3],A[i*3+1],A[i*3+2])||1,ax=A[i*3]/l,ay=A[i*3+1]/l,az=A[i*3+2]/l;let g=-1,d=1600*1600;
     for(let q=Math.max(0,b-3);q<=Math.min(G-1,b+3);q++)for(let p=Math.max(0,a-3);p<=Math.min(G-1,a+3);p++)for(let j=K[q*G+p];j>=0;j=X[j]){const e=(U[j*2]-x)**2+(U[j*2+1]-y)**2;if(e<d&&N3[j*3]*ax+N3[j*3+1]*ay+N3[j*3+2]*az>82){d=e;g=j*3;}}
     if(g>=0){n4[o]=N3[g];n4[o+1]=N3[g+1];n4[o+2]=N3[g+2];}else{n4[o]=Math.round(ax*127);n4[o+1]=Math.round(ay*127);n4[o+2]=Math.round(az*127);}}}
-function geometrie(s,b64,schatten,von){
-  if(s.billig&&grafikName==='niedrig')s=s.billig;   // Stufe niedrig: Nahfigur mit den alten Kosten
-  const g=new THREE.BufferGeometry(),q=new Uint16Array(b64(s.pos)),p=new Float32Array(s.n*3),n3=new Int8Array(b64(s.nrm)),n4=new Int8Array(s.n*4);
-  for(let i=0;i<s.n;i++)for(let k=0;k<3;k++){p[i*3+k]=q[i*3+k]/65535*s.sp[k]+s.lo[k];n4[i*4+k]=n3[i*3+k];}
-  g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('normal',new THREE.BufferAttribute(n4,4,true));
-    const si=new Uint8Array(b64(s.si)),sw=new Uint8Array(b64(s.sw)),I=new Uint16Array(b64(s.idx)),uv=new Uint16Array(b64(s.uv));if(von&&FERN_NEU)erbe(s,von,b64,p,I,n4);if(DUENN_AN&&!schatten)g.userData.duenn=duenn(s,p,I,n4,uv,si,sw);
-  g.setAttribute('uv',new THREE.BufferAttribute(uv,2,true));g.setAttribute('aBone',new THREE.BufferAttribute(si,4));g.setAttribute('aWeight',new THREE.BufferAttribute(sw,4,true));
-  {const v=s.vg?new Uint8Array(b64(s.vg)):new Uint8Array(s.n),mi=s.mk?new Uint8Array(b64(s.mk)):null,w=new Uint8Array(s.n*4);let m=0;for(let i=0;i<s.n;i++){w[i*4]=v[i]||255;if(w[i*4]<255)m|=v[i];if(mi)for(let k=0;k<3;k++)w[i*4+1+k]=mi[i*3+k];}g.setAttribute('aVG',new THREE.BufferAttribute(w,4));g.userData.looks=m;}   // Looks je Ecke (24.12.)
-  g.setIndex(new THREE.BufferAttribute(I,1));g.userData.tris=s.tris;return g;}
 /* Dünne Teile (30.12.): Speerschaft, Klinge, Bogen und Gewehrlauf sind aus Spielhöhe schmaler als ein Bildpunkt und zerfielen auf dem iPad (dort keine Mehrfachproben) in Striche;
    in der mittleren und fernen Stufe waren Schäfte zudem nur ein flaches Blatt aus zwei Dreiecken und von der Kante gesehen gar nicht da.
    Hier einmal beim Laden gesucht: lange, schmale Stücke, die starr an einem Knochen hängen. Kennung in den freien Knochenplätzen (Gewicht 0), kein neues Attribut, kein Speicher:

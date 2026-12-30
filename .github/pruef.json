@@ -1,0 +1,1 @@
+[{"n": "smoke", "c": "node -r ./cloud.js smoke.js"}, {"n": "integ", "c": "node -r ./cloud.js eschlacht_integ_t.js"}, {"n": "heil", "c": "node -r ./cloud.js figurheil_t.js wechsel"}, {"n": "kurz", "c": "KURZ=1 node -r ./cloud.js figur5_bild.js z2 strategie karthago ipad"}]
