@@ -193,6 +193,7 @@ PKREG.pk_n2=(
 // v504 (30.12.): Startkamera: Beim Angriff auf Burgen steht das eigene Fussvolk mit dem Tor im Bild, in Feldschlachten auch die Fluegel
 // v505 (30.12.): Kartenmusik: Griechen, Orient, Japan, Neuzeit und Kelten neu komponiert
 // v506 (30.12.): Neue Sprecher: alle 712 Saetze von Erzaehler und Beratern neu gesprochen
+// v507 (30.12.): 271 weitere Ereignisbilder je Kulturraum: Eroberung, Ernte, Feldherren, Aufstand, Seuche, Soeldner, Ueberfall, Brand, Triumph und mehr
 const KU_LISTE={afrika:'erbstreit:amn gelehrte:amn haendler:amn heirat:n krank:amn thron:amn',
   china:'erbstreit:n gelehrte:mn haendler:mn heirat:n krank:mn thron:mn',
   indien:'erbstreit:mn gelehrte:mn haendler:mn heirat:mn krank:mn thron:mn',
@@ -201,7 +202,16 @@ const KU_LISTE={afrika:'erbstreit:amn gelehrte:amn haendler:amn heirat:n krank:a
   nord:'erbstreit:amn gelehrte:amn haendler:amn heirat:am krank:amn thron:amn',
   orient:'erbstreit:amn gelehrte:amn haendler:amn krank:amn thron:amn',
   steppe:'erbstreit:amn gelehrte:amn haendler:mn heirat:amn krank:mn thron:amn'};
-for(const r in KU_LISTE)PKREG['pk_ku_'+r]=KU_LISTE[r].split(' ').flatMap(x=>{const[e,z]=x.split(':');return[...z].map(q=>`ev_${e}_${r}_${q}1`);});
+// v507: zweites Paket je Raum (Kriegs-, Land- und Volksereignisse; Auswahl dev/pc/wahl65.py)
+const KV_LISTE={afrika:'conq:amn ernte:amn feldherr:amn lost:amn revolt:amn seuche:amn soeldner:amn ueberfall:amn unrest:amn denker:amn feuer:amn triumph:amn heirat:am',
+  china:'conq:amn ernte:amn feldherr:amn lost:amn revolt:amn seuche:amn soeldner:an ueberfall:amn unrest:amn denker:amn feuer:amn triumph:amn erbstreit:m heirat:m',
+  indien:'conq:amn ernte:amn feldherr:amn lost:amn revolt:amn seuche:amn soeldner:amn ueberfall:amn unrest:amn denker:amn feuer:amn triumph:amn',
+  japan:'conq:amn ernte:amn feldherr:amn lost:amn revolt:amn seuche:am soeldner:mn ueberfall:am unrest:am denker:amn feuer:amn triumph:amn gelehrte:n heirat:a',
+  meso:'conq:amn ernte:mn lost:mn seuche:mn soeldner:n unrest:amn denker:n feuer:amn triumph:amn gelehrte:n heirat:a',
+  nord:'conq:amn ernte:amn feldherr:amn lost:amn revolt:amn seuche:amn soeldner:amn ueberfall:am unrest:am denker:amn feuer:amn triumph:amn heirat:n',
+  orient:'conq:amn ernte:amn feldherr:amn lost:amn revolt:amn seuche:amn soeldner:amn ueberfall:amn unrest:amn denker:amn feuer:amn triumph:amn heirat:amn',
+  steppe:'conq:mn ernte:mn feldherr:amn lost:amn revolt:mn seuche:mn soeldner:amn ueberfall:n unrest:mn denker:amn feuer:amn triumph:amn krank:a'};
+for(const[q,L]of[['pk_ku_',KU_LISTE],['pk_kv_',KV_LISTE]])for(const r in L)PKREG[q+r]=L[r].split(' ').flatMap(x=>{const[e,z]=x.split(':');return[...z].map(q=>`ev_${e}_${r}_${q}1`);});
 const PKOF={},PKU={},PKST={};for(const p in PKREG)for(const n of PKREG[p])PKOF[n]=p;
 try{Object.assign(IMGLIB,{"ev_gegenkoenig":["a1","m1","n1"],"ev_grenzmark":["a1","m1","n1"],"ev_putsch":["m1","n1"],"ev_statthalterkrone":["a1","m1","n1"],"ev_triumph":["a1","m1","n1"],"ev_zeitenwende":["x1"],"vm_aegyptisch":["x1"],"vm_afrikanisch":["x1"],"vm_arabisch":["x1"],"vm_berber":["x1"],"vm_britisch":["x1"],"vm_chinesisch":["x1"],"vm_germanisch":["x1"],"vm_griechisch":["x1"],"vm_iberisch":["x1"],"vm_indisch":["x1"],"vm_kaukasisch":["x1"],"vm_keltisch":["x1"],"vm_latein":["x1"],"vm_nordisch":["x1"],"vm_persisch":["x1"],"vm_punisch":["x1"],"vm_semitisch":["x1"],"vm_slawisch":["x1"],"vm_steppe":["x1"],"vm_thrakisch":["x1"]});}catch(e){}
 Object.assign(IMGLIB,{ev_glaubensbund:['x1'],ev_glaubenswelle:['x1'],ev_hausgesetz:['x1'],ev_soeldner_meuterei:['x1'],ev_westfalen:['x1'],war_feldzug:['x1'],war_soeldner:['a1','m1','n1'],war_musterung:['a1','m1','n1'],war_triumph:['a1','m1','n1'],war_frieden:['a1','m1','n1'],war_tross:['x1']});
@@ -234,7 +244,7 @@ function kulRaum(f,z){const c=facCul(f),r=c==='indigen'||c==='steppe'?techRegion
   if(r==='meso'&&z==='n'||r==='and'&&z!=='n')return null;   // Pyramiden nur in Mesoamerika, Andendorf nur in den Anden
   if(z==='a'&&(c==='aegyptisch'||c==='berber')||z!=='a'&&c==='habescha')return null;
   return KUL_REG[r]||null;}
-function kulKey(key){try{if(!/^ev_(heirat|thron|erbstreit|gelehrte|haendler|krank)$/.test(key))return key;const z=eraOf(ep()),g=kulRaum(S.player,z),n=g&&`${key}_${g}_${z}1`;if(n&&PKOF[n]&&pkUrl(n))return`${key}_${g}`;}catch(e){}return key;}
+function kulKey(key){try{if(!/^ev_[a-z]+$/.test(key))return key;const z=eraOf(ep()),g=kulRaum(S.player,z),n=g&&`${key}_${g}_${z}1`;if(n&&PKOF[n]&&pkUrl(n))return`${key}_${g}`;}catch(e){}return key;}
 // Hofseite in der Antike: Szene aus dem eigenen Kulturraum; ohne passende das bisherige Bild
 const HOF_SZENE={orient:1,med:2,nord:3,indien:4};
 function hofBg(alt){try{const c=facCul(S.player),i=eraOf(ep())==='a'&&c!=='aegyptisch'&&c!=='berber'&&HOF_SZENE[CUL_GRP[c]],n=`hof_szene_a${i}`;if(i&&PKOF[n])return pkUrl(n)||alt;}catch(e){}return alt;}
