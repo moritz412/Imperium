@@ -1,0 +1,5 @@
+Ziel Dobrudscha
+SZENE verst2 ABGEBROCHEN page.waitForFunction: Timeout 600000ms exceeded.
+    at da (/home/runner/work/Imperium/Imperium/dev/tests/speicher_mess.js:66:17)
+    at /home/runner/work/Imperium/Imperium/dev/tests/speicher_mess.js:74:162
+ENDE 0 nach 715 s

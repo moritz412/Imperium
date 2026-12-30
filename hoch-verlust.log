@@ -1,0 +1,11 @@
+
+SZENE Karte Epoche 0 | hoch | Summe 323.5 | Höchststand 323.5 | Texturen 95.7 (Figuren 0, Bewegung 0) | Ziele 155.7 | Schirm 34.2 | Puffer 37.9 | 2D-Flächen 41.6 (313) | Uploads 1063× 34.7 MB in 104.4 s | 296 MB JS, lebende Schlachten 0 von 0
+  Posten: 76 Tiefe 4 Proben 2388×1668 · 60.8 Farbe 4 Proben 2388×1668 · 37.9 Puffer (alle) (957×) · 34.2 Bildschirmpuffer 2388×1668 · 26.5  im.onload 3072×1696 · 19 Tiefe 2388×1668 · 17.7 Data buildWorld 1602×1451 (2×) · 15.2  2388×1668 · 11.8 Canvas buildWorld 1602×1451 · 5.3 boden_luft.webp 1024×1024 · 5.3 berge.webp 1024×1024 · 2.7 Canvas stadtBoden<stadtBodenMesh<dioAttach 512×512 (2×) · 2.6  ? 320×320 (5×) · 2.1  ? 640×320 (2×)
+  Uploads: 26.7 Puffer (1033×) · 2 Canvas stadtBoden<stadtBodenMesh<dioAttach 512×512 (2×) · 2  ? 320×320 (5×) · 1.6  ? 640×320 (2×) · 1.6 Canvas bild<pool<frame 256×320 (5×) · 0.3 Canvas stadtBoden<stadtBodenMesh<dioAttach 128×128 (4×) · 0.1 Data ? 4936×6 (1×) · 0.1 Data ? 4668×6 (1×) · 0.1 Data ? 3461×6 (1×) · 0.1 Data ? 3364×6 (1×) · 0.1 Data ? 3325×6 (1×) · 0.1 Data ? 3271×6 (1×) · 0.1 Data ? 2932×6 (1×) · 0.1 Data softTex 64×64 (4×) · 2538 KB je Bild (14 Bilder)
+  2D: 14.8 SH.onload 192×192 (105×) · 8.9 buildWorld 1602×1451 · 5 updateBanner 96×148 (93×) · 3.9 updateFlag 128×86 (93×) · 3 stadtBoden<stadtBodenMesh<dioAttach 512×512 (3×) · 1.6 buildWorld 571×750 · 1.6 bild<pool<frame 256×320 (5×)
+  Neu angelegt: Puffer 293× · Data ? 7× ·  ? 7× · Canvas bild<pool<frame 5× · Data softTex 4× · Canvas stadtBoden<stadtBodenMesh<dioAttach 6× · Programme 23
+Ziel Kampanien
+SZENE verlust ABGEBROCHEN page.waitForFunction: Timeout 600000ms exceeded.
+    at da (/home/runner/work/Imperium/Imperium/dev/tests/speicher_mess.js:66:17)
+    at /home/runner/work/Imperium/Imperium/dev/tests/speicher_mess.js:80:84
+ENDE 0 nach 822 s
