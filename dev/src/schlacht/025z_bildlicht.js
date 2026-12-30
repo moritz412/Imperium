@@ -91,12 +91,13 @@ void main(){vec3 c=texture2D(t,vU).rgb;if(!(dot(c,vec3(1.))<1.e4))c=vec3(.05);  
     if(p.dt){R.depthTexture=new window.THREE.DepthTexture(w,h);R.depthTexture.format=THREE.DepthStencilFormat;R.depthTexture.type=THREE.UnsignedInt248Type;R.depthTexture.minFilter=R.depthTexture.magFilter=THREE.NearestFilter;}return R;};
   const weg=()=>{for(const x of[A,B,C,D,E1,E2,G])if(x){if(x.depthTexture)x.depthTexture.dispose();x.dispose();}A=B=C=D=E1=E2=G=null;W=0;},pass=(m,z)=>{q.material=m;renderer.setRenderTarget(z);renderer.render(sc,cam);},v=new THREE.Vector3(),vv=new THREE.Vector3(),vz=new THREE.Vector2();
   let aoK=1,strK=1;   // iPad und Handy: Raumverschattung und Strahlen blenden aus, ohne ein Ziel neu anzulegen oder ein Programm zu übersetzen
+  const eigen=typeof msSchlank==='function'&&!!R0,schlank=x=>{if(eigen&&x.isWebGLMultisampleRenderTarget){renderer.setRenderTarget(x);msSchlank(x);}},fertig=x=>{if(eigen&&x.isWebGLMultisampleRenderTarget)msFertig(x);};   // 051: ohne zweite Tiefe
   const aoAn=()=>hdr&&grafikName==='hoch'&&sp<1&&BQ.get('ao')!=='0';
   function ziele(g){
     weg();W=g.x;H_=g.y;const px=W*H_,aoN=aoAn();
     // Kantenglättung: auf iPad/Handy ab 2 Mio. Bildpunkten keine Mehrfachproben im Gleitkommaziel (Speicher), dafür Glättung im Schlussbild
     ms=hdr?(KNAPP&&px>2e6?0:KNAPP?2:px>4e6?2:4):(KNAPP?2:4);
-    A=rt(W,H_,{szene:true,tiefe:true,ms,f:hdr,dt:aoN});const w=Math.max(8,W>>2),h=Math.max(8,H_>>2);B=rt(w,h);C=rt(w,h);D=rt(w,h);
+    A=rt(W,H_,{szene:true,tiefe:true,ms,f:hdr,dt:aoN});if(!aoN)schlank(A);const w=Math.max(8,W>>2),h=Math.max(8,H_>>2);B=rt(w,h);C=rt(w,h);D=rt(w,h);
     if(aoN){E1=rt(Math.max(8,W>>1),Math.max(8,H_>>1));E2=rt(E1.width,E1.height);}
     mHell.defines=hdr?{HDR:1}:{};if(NACHT)mHell.defines.NACHT=1;mHell.needsUpdate=true;mHdr.defines={};if(aoN)mHdr.defines.AO=1;if(aoN&&BQ.get('ao')==='zeig')mHdr.defines.ZEIG=1;if(hdr&&ms===0)mHdr.defines.FXAA=1;mHdr.needsUpdate=true;
   }
@@ -106,10 +107,10 @@ void main(){vec3 c=texture2D(t,vU).rgb;if(!(dot(c,vec3(1.))<1.e4))c=vec3(.05);  
     if(farbe)u.ab.value.set(1.0,.34,.26);else u.ab.value.set(1.5,.42,.62);
   }
   const zeichne=()=>{F2.UDUENN.value=(hdr&&an&&ms===0&&!tot?.72:.5)*2*Math.tan(camera.fov*Math.PI/360)/renderer.getDrawingBufferSize(vz).y;if(!an||tot||!gl2){UNB.value=0;if(!OHNE||!gl2){renderer.render(scene,camera);return;}
-      const g=renderer.getDrawingBufferSize(vz);if(!G||G.width!==g.x||G.height!==g.y){weg();G=rt(g.x,g.y,{szene:true,tiefe:true,ms:4});}
-      renderer.setRenderTarget(G);renderer.render(scene,camera);mKopie.uniforms.t.value=G.texture;const sa=renderer.shadowMap.autoUpdate;renderer.shadowMap.autoUpdate=false;pass(mKopie,null);renderer.shadowMap.autoUpdate=sa;return;}
+      const g=renderer.getDrawingBufferSize(vz);if(!G||G.width!==g.x||G.height!==g.y){weg();G=rt(g.x,g.y,{szene:true,tiefe:true,ms:4});schlank(G);}
+      renderer.setRenderTarget(G);renderer.render(scene,camera);fertig(G);mKopie.uniforms.t.value=G.texture;const sa=renderer.shadowMap.autoUpdate;renderer.shadowMap.autoUpdate=false;pass(mKopie,null);renderer.shadowMap.autoUpdate=sa;return;}
     const g=renderer.getDrawingBufferSize(new THREE.Vector2());if(g.x!==W||g.y!==H_||!A)ziele(g);
-    const ac=renderer.autoClear;UNB.value=1;renderer.setRenderTarget(A);renderer.render(scene,camera);const sa=renderer.shadowMap.autoUpdate;renderer.shadowMap.autoUpdate=false;
+    const ac=renderer.autoClear;UNB.value=1;renderer.setRenderTarget(A);renderer.render(scene,camera);if(!A.depthTexture)fertig(A);const sa=renderer.shadowMap.autoUpdate;renderer.shadowMap.autoUpdate=false;
     if(hdr&&!geprueft){geprueft=true;const x=renderer.getContext(),e=x.checkFramebufferStatus(x.FRAMEBUFFER);if(e!==x.FRAMEBUFFER_COMPLETE){console.warn('HDR nicht möglich',e);renderer.setRenderTarget(null);renderer.shadowMap.autoUpdate=sa;hdrSetzen(false);weg();return;}}
     if(KNAPP&&hdr){if(sp>0&&aoK>0)aoK=Math.max(0,aoK-.04);if(sp>1&&strK>0)strK=Math.max(0,strK-.04);}
     if(E1&&(KNAPP?aoK>0:aoAn())){const P=camera.projectionMatrix.elements,U=mAO.uniforms;U.d.value=A.depthTexture;U.pr.value.set(camera.near,camera.far,1/P[0],1/P[5]);U.res.value.set(W,H_);U.px.value.set(1/E1.width,1/E1.height);U.sk.value=P[5]*.5*E1.height;pass(mAO,E1);

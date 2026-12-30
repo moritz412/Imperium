@@ -55,6 +55,8 @@ function vegChunks(list){const g=new Map();for(const p of list){const k=Math.flo
   return[...g.values()].map(a=>a.map(p=>[hash(p[0]*17.3,p[1]*9.1),p]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]));}
 function vegBounds(geo,a){let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9,y=0;for(const p of a){if(p[0]<x0)x0=p[0];if(p[0]>x1)x1=p[0];if(p[1]<z0)z0=p[1];if(p[1]>z1)z1=p[1];y+=p[2];}
   const g=geo.clone(),c=new THREE.Vector3((x0+x1)/2,y/a.length,(z0+z1)/2),r=Math.hypot(x1-x0,z1-z0)/2+0.4;g.boundingSphere=new THREE.Sphere(c,r);return{g,c,r};}
+/* Baumkacheln außerhalb des Bildes gar nicht erst zeichnen (31.12.). Three.js r128 schaltet die Sichtprüfung bei Vielfachnetzen von selbst ab. Kugel mit Höhenunterschied der Kachel und Zugabe für Kronen und Schatten. */
+function vegSicht(im,B,a){let u=1e9,o=-1e9;for(const p of a){if(p[2]<u)u=p[2];if(p[2]>o)o=p[2];}const k=new THREE.Sphere(B.c.clone(),Math.hypot(B.r,Math.max(o-B.c.y,B.c.y-u))+.8);for(const x of[im,...im.children]){x.geometry.boundingSphere=k;x.frustumCulled=true;}}
 let vegCk='';
 function lodTrees(){const k=Math.round(CAM.tx)+'|'+Math.round(CAM.tz)+'|'+Math.round(CAM.d*2);if(k===vegCk)return;vegCk=k;
   const R=CAM.d*2.7,dens=CAM.d<13?1:CAM.d<24?0.6:0.35;
@@ -99,7 +101,7 @@ function lodTrees(){const k=Math.round(CAM.tx)+'|'+Math.round(CAM.tz)+'|'+Math.r
     im.setMatrixAt(0,new THREE.Matrix4().makeScale(0,0,0));
     list.forEach((p,i)=>{const s0=(0.75+hash(p[0]*7,p[1]*5)*0.6)*(p[4]||1)*(rot?1:0.74),sy=s0*(0.85+hash(p[1],p[0])*0.4);q.setFromAxisAngle(Y,rot?hash(p[0]*3,p[1]*11)*6.28:hash(p[0],p[1]*7)*6.28);
       const m=new THREE.Matrix4().compose(new THREE.Vector3(p[0],p[2]-0.012,p[1]),q,new THREE.Vector3(s0,sy,s0*(rot?0.8+hash(p[1]*3,p[0])*0.5:1)));mats.push(m);im.setMatrixAt(i,m);tintFn(c,p);im.setColorAt(i,c);});
-    if(im.instanceColor)im.instanceColor.needsUpdate=true;scene.add(im);TREES.push({im,list,mats,c:B.c,r:B.r,small:!!rot});}};
+    if(im.instanceColor)im.instanceColor.needsUpdate=true;vegSicht(im,B,list);scene.add(im);TREES.push({im,list,mats,c:B.c,r:B.r,small:!!rot});}};
   const tint=(c,p)=>{const v=0.8+hash(p[0],p[1]*3)*0.38,hh=hash(p[0]*13,p[1]);c.setRGB(v*(0.94+0.14*hh),v,v*(0.92+0.08*(1-hh)));};
   mk(pts.filter(p=>p[3]&&!p[5]),conG,tint);mk(pts.filter(p=>!p[3]&&!p[5]),broadG,tint,false,matB);
   // Klima-Bäume: zunächst prozedural, nach dem Laden der Pflanzen-Modelle wird die Geometrie getauscht
@@ -224,7 +226,7 @@ function vegBBMesh(all){// all: [x,z,h,nadel,scale], Art in p.art
       uvA.set([v[0],v[1],v[2],v[3]],i*4);kA.set([v[4],!neu&&hash(p[1]*3.3,p[0]*1.7)<0.5?1:0,(art==='fels'?0.62:art==='fels'?0.62:neu?1.14:0.88)+hash(p[0]*2.1,p[1]*9.7)*0.22,(VEGBB.SEA[art]||0)+(schneeLand(p[0],p[1])?2:0)],i*4);aA[i]=neu?Math.max(v[5],0.002):0;
       m.makeScale(H,H,H);m.setPosition(p[0],p[2]-(art==='fels'?H*.2:0.006),p[1]);Hs[i]=H;ids[i]=pidAt(p[0],p[1]);im.setMatrixAt(i,m);});
     g.setAttribute('aUV',new THREE.InstancedBufferAttribute(uvA,4));g.setAttribute('aK',new THREE.InstancedBufferAttribute(kA,4));g.setAttribute('aA',new THREE.InstancedBufferAttribute(aA,1));
-    im.onBeforeRender=vegHeer;{const sg=new THREE.InstancedBufferGeometry(),f=new THREE.PlaneGeometry(2,2).rotateX(-Math.PI/2);sg.index=f.index;sg.setAttribute('position',f.attributes.position);sg.setAttribute('aK',g.attributes.aK);sg.setAttribute('aA',g.attributes.aA);const sh=new THREE.InstancedMesh(sg,VEGSH(),1);sh.instanceMatrix=im.instanceMatrix;sh.count=L.length;sh.frustumCulled=false;sh.renderOrder=3.6;sh.onBeforeRender=vegHeer;im.add(sh);}scene.add(im);TREES.push({im,list:L,mats,H:Hs,id:ids,c:B.c,r:B.r+0.3,bb:true});n+=L.length;}
+    im.onBeforeRender=vegHeer;{const sg=new THREE.InstancedBufferGeometry(),f=new THREE.PlaneGeometry(2,2).rotateX(-Math.PI/2);sg.index=f.index;sg.setAttribute('position',f.attributes.position);sg.setAttribute('aK',g.attributes.aK);sg.setAttribute('aA',g.attributes.aA);const sh=new THREE.InstancedMesh(sg,VEGSH(),1);sh.instanceMatrix=im.instanceMatrix;sh.count=L.length;sh.frustumCulled=false;sh.renderOrder=3.6;sh.onBeforeRender=vegHeer;im.add(sh);}vegSicht(im,B,L);scene.add(im);TREES.push({im,list:L,mats,H:Hs,id:ids,c:B.c,r:B.r+0.3,bb:true});n+=L.length;}
   return n;}
 // Waldboden und Schlagschatten in die Bodenkarte malen (einmalig): dunkler Unterwuchs unter Hainen, Schatten nach Osten (Sonne von Westen)
 function vegGround(all){for(const Wd of WORLDS){if(!Wd.texc)continue;const g=Wd.texc.getContext('2d'),kx=Wd.texc.width/Wd.MW,kz=Wd.texc.height/Wd.MH;let n=0;
