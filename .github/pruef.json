@@ -1,0 +1,1 @@
+[{"n": "h2", "c": "ART=hoehe STUFE=2 node -r ./cloud.js burgbild_t.js h2"}, {"n": "r2", "c": "ART=ring STUFE=2 BLICKE=uebergang,feld,klumpen,fels node -r ./cloud.js burgbild_t.js r2"}, {"n": "mann", "c": "MANN=1 BLICKE=hof node -r ./cloud.js burgbild_t.js m"}]
