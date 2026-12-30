@@ -188,7 +188,14 @@ ok(t);};i.onerror=()=>no(new Error(pfad+k));i.src=pfad+'_'+k+'.webp';});
   return Promise.all(['a','n','r'].map(lade)).then(([a,n,r])=>({a,n,r,block}));}
 /* 29.12. (Moritz, iPad: helle Punkte auf Armen, gescheckte Beine): Die Kantenglättung rechnet an Dreieckskanten die Texturstelle über den Rand hinaus und traf das Nachbarstück im Atlas. centroid bleibt im Dreieck */
 const CENT=(()=>{try{return renderer.capabilities.isWebGL2;}catch(e){return false;}})()?'centroid varying vec2 vUc;':'';
-function material(o){   // o: {tex,anim,gr,zeit,pal,palN}
+/* 30.12. Neuzeit (Moritz: »wie Spielzeugsoldaten«): Röcke gedeckt wie Indigo und Krapp, Hosen und Riemen gebrochenes Leinen und Leder, Tschakos und Mützen dunkel. Nur Farbe je Bildpunkt; Messing, Haut und Haar bleiben */
+const NZ_GLSL=`{float t=smoothstep(.2,.4,mk)*(1.0-smoothstep(.70,.80,mk)),ly=dot(bc,vec3(.3,.59,.11)),sa=max(bc.r,max(bc.g,bc.b))-min(bc.r,min(bc.g,bc.b)),a=fract(vGr*7.9+.13),b=fract(vGr*17.3+.41);
+float hell=smoothstep(.16,.42,ly),w=(1.0-smoothstep(.1,.25,mk))*smoothstep(.13,.30,ly)*(1.0-smoothstep(.12,.30,sa))*(1.0-step(.3,tr.b));
+vec3 rock=mix(bc,ly*vec3(.90,1.0,1.10),.16+.22*a)*mix(.58+.22*b,.70+.16*b,hell)*mix(vec3(1.0),vec3(1.0,.95,.84),hell);bc=mix(bc,rock,t);
+bc=mix(bc,ly*mix(vec3(.68,.60,.45),vec3(.50,.40,.26),a*a)*(.82+.30*b),w);
+float kopf=(1.0-smoothstep(.16,.22,abs(vRu.x)))*(1.0-smoothstep(.20,.28,abs(vRu.z)));
+bc=mix(bc,vec3(.024,.021,.018)*(.8+.6*b),kopf*smoothstep(1.775,1.79,vRu.y)*w);bc*=1.0-.55*kopf*t*smoothstep(1.66,1.70,vRu.y);}`;
+function material(o){   // o: {tex,anim,gr,zeit,pal,palN,nz}
   const U={uTime:o.zeit,uAnimTex:o.anim,uTexSize:o.gr,uPal:o.pal,tA:{value:o.tex.a},tN:{value:o.tex.n},tR:{value:o.tex.r},uZeile:{value:(o.tex.block||0)*BLOCK},uLooks:{value:o.zivil?1:0},uDuenn:UDUENN,tG:GEW,tW:WERK,uGewAn:{value:grafikName==='niedrig'?0:1}};const R=o.rue||null;if(R){U.uRue={value:new THREE.Vector4(R[0],R[1],R[2],R[3])};U.uRueO={value:R[4]};}
   const m=new THREE.MeshStandardMaterial({side:THREE.DoubleSide,roughness:1,metalness:0});if(SONNE_AN)m.defines.SONK_V='max(0.0,sonW.y-SONFUSS)';   // Sonnenkarte je Ecke: der Schatten steigt am Mann hoch
   m.onBeforeCompile=sh=>{
@@ -241,6 +248,7 @@ bc=mix(bc,vec3(.105,.076,.048)*(.7+.6*fl),sl);
 float bl=smoothstep(.50,.60,texture2D(tR,vU2*2.3+vGr*5.1).r*.5+fl*.5)*smoothstep(.45,.75,vGr+vSm.y*.35)*vSm.y*smoothstep(.35,.8,vSm.x);{float zb=smoothstep(.70-.17*vZei,.80-.16*vZei,texture2D(tR,vU2*3.7+vGr*3.3).r*.42+texture2D(tN,vU2*1.9+vGr*6.1).g*.22+fl*.36)*smoothstep(.12,.45,vZei)*smoothstep(.15,.7,vSm.x);bl=max(bl*.6,zb);bc=mix(bc,bc*vec3(.66,.60,.54),vZei*.35*(1.0-.6*gKopf));}if(gKopf*bl>.01)bl*=mix(1.0,.75*smoothstep(.60,.74,nz1(vRu*41.0+vGr*23.0)),gKopf);   // 25.12.: je mehr Treffer ein Mann gab und nahm, desto gezeichneter
 ${OPT.blut===false||o.zivil?'bl=0.0;':''}bc=mix(bc,mix(vec3(.13,.012,.009),vec3(.045,.008,.006),fl),bl*.66);tr.g=mix(tr.g,min(tr.g,.5),bl);tr.b*=1.0-max(bl,sl)*.8;}
 ${bildAn('truppen')?'{float fz=smoothstep(16.0,55.0,length(vViewPosition)),ly=dot(bc,vec3(.3,.59,.11));bc=mix(bc,max(vec3(0.0),mix(vec3(ly),bc,'+(FERN_NEU?'(1.0+.18*smoothstep(.70,.80,mk))':'1.22')+'))*('+(GKL==='wueste'?FERN_NEU?'.86':'.66':FERN_NEU?'1.06':'.98')+'+.14*smoothstep(.2,.4,mk))+vec3(.006,.005,.004),fz);}':''}   // 29.12.: aus Spielhöhe hellere, sattere Stoffe und Schilde
+${o.nz&&FERN_NEU?NZ_GLSL:''}
 diffuseColor.rgb=bc;gGlut=step(tr.g,.07)*step(tr.b,.2);`)   // selbstleuchtend: nur die Flamme an der Lunte (Rauheit 0 im Paket)
     .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*gGlut*1.8;')
     .replace('#include <roughnessmap_fragment>','float roughnessFactor=clamp(tr.g,.12,1.0);')
@@ -266,7 +274,7 @@ reflectedLight.directSpecular+=directionalLights[0].color*(diffuseColor.rgb*.55+
 }`:''}`)
     .replace('#include <dithering_fragment>','#include <dithering_fragment>\nif(!(dot(gl_FragColor.rgb,vec3(1.0))<1.0e4))gl_FragColor.rgb=diffuseColor.rgb*.3;'+(bildAn('truppen')?'\ngl_FragColor.a=.75;':''));   // Kennung Figur: die Raumverschattung dunkelt nur den Boden dazwischen
   };
-  m.customProgramCacheKey=()=>'f2i'+(o.ele?'e':'')+o.palN+(o.mensch?'m':'t')+(o.glatt?'g':'')+(o.zivil?'z':'')+(R?'r':'')+(GKL==='wueste'?'w':'');m.userData.U=U;
+  m.customProgramCacheKey=()=>'f2i'+(o.ele?'e':'')+o.palN+(o.mensch?'m':'t')+(o.glatt?'g':'')+(o.zivil?'z':'')+(R?'r':'')+(o.nz?'n':'')+(GKL==='wueste'?'w':'');m.userData.U=U;
   const d=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking});
   d.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>'+SKIN).replace('#include <begin_vertex>',SKMAT+'\nvec3 transformed=(skM*vec4(position,1.0)).xyz;'+SPREIZ);};
   d.customProgramCacheKey=()=>'f2d';m.userData.depth=d;return m;}
@@ -283,7 +291,7 @@ const RUE=(()=>{const R={},K=(n,u,o)=>n.split(' ').forEach(i=>{R[i]=[1,.016,0,u,
   'A1_hastatus A3_iberisch M2_pike M2_hellebarde N1_reiter N1_as_musket N1_landsknecht N1_rodela N1_fluegelhusar N2_kuerass O1_ashigaru'.split(' ').forEach(i=>{R[i]=[4,.016,0,1.0,1.5];});
   return R;})();
 function kitBauen(i,pk,id){
-  const v2=true,mo={tex:pk.tex,anim:pk.bew.tex,gr:pk.bew.gr,zeit:{value:0},pal:UPAL,palN:UPAL.value.length,mensch:!/^(P_|K_|E_)/.test(id),ele:id==='E_elefant'},mat=F2.material(mo),im=[];
+  const v2=true,mo={tex:pk.tex,anim:pk.bew.tex,gr:pk.bew.gr,zeit:{value:0},pal:UPAL,palN:UPAL.value.length,mensch:!/^(P_|K_|E_)/.test(id),ele:id==='E_elefant',nz:/^(N\d_|F_nz|F_nap|G[34]_)/.test(id)},mat=F2.material(mo),im=[];
   const matN=mo.mensch?F2.material(Object.assign({rue:RUE[id]||[0,.02,.02,9,0]},mo)):mat;   // eigenes Programm nur fuer die nahe Stufe (Ruestungsrelief); Zeit und Farben gemeinsam
   let looks=1;
   for(const stufe of [0,1,2,'schatten']){

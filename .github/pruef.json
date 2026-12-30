@@ -1,0 +1,1 @@
+[{"n": "nap", "c": "node -r ./cloud.js s2_bild.js napoleon"}, {"n": "kar", "c": "node -r ./cloud.js s2_bild.js karthago gemaessigt vor"}, {"n": "kre", "c": "node -r ./cloud.js s2_bild.js kreuzzug gemaessigt vor"}, {"n": "welt", "c": "node -r ./cloud.js s2_bild.js weltreiche gemaessigt vor"}, {"n": "wue", "c": "node -r ./cloud.js s2_bild.js karthago wueste vor"}]
