@@ -1,0 +1,16 @@
+SCHRIFT true,true,true
+INFO ereignisse 56
+INFO ev_25 "seuche"
+MESS ev_25 {"art":"modal.vbild","titel":["Seuche","41.7px","Alegreya",56,293],"zu":null,"zurueck":false,"woerter":36,"hoehe":[834,834],"groessen":{"17":2,"22":2,"41.7":1,"19.5":1,"16.5":2},"fam":{"Alegreya Sans":5,"Alegreya":3},"klein":[],"kleinN":0,"abg":[],"tippKlein":[],"tippKleinN":0,"knopf":{"ohne randlos r9 Alegreya Sans 15":"2× Quarantäne verhängen Bevölkerung −"}}
+INFO ev_26 "ernte"
+MESS ev_26 {"art":"modal.vbild","titel":["Reiche Ernte","41.7px","Alegreya",56,293],"zu":null,"zurueck":false,"woerter":31,"hoehe":[834,834],"groessen":{"17":2,"22":2,"41.7":1,"19.5":1,"16.5":2},"fam":{"Alegreya Sans":5,"Alegreya":3},"klein":[],"kleinN":0,"abg":[],"tippKlein":[],"tippKleinN":0,"knopf":{"ohne randlos r9 Alegreya Sans 15":"2× Vorräte verkaufen +90 Gold"}}
+INFO ev_27 "aufruhr"
+MESS ev_27 {"art":"modal.vbild","titel":["Aufruhr","41.7px","Alegreya",56,293],"zu":null,"zurueck":false,"woerter":35,"hoehe":[834,834],"groessen":{"17":2,"22":2,"41.7":1,"19.5":1,"16.5":2},"fam":{"Alegreya Sans":5,"Alegreya":3},"klein":[],"kleinN":0,"abg":[],"tippKlein":[],"tippKleinN":0,"knopf":{"ohne randlos r9 Alegreya Sans 15":"2× Zugeständnisse machen Ordnung +1 f"}}
+INFO ev_28 "gelehrte"
+MESS ev_28 {"art":"modal.vbild","titel":["Alte Schriften","41.7px","Alegreya",56,293],"zu":null,"zurueck":false,"woerter":28,"hoehe":[834,834],"groessen":{"17":2,"22":2,"41.7":1,"19.5":1,"16.5":2},"fam":{"Alegreya Sans":5,"Alegreya":3},"klein":[],"kleinN":0,"abg":[],"tippKlein":[],"tippKleinN":0,"knopf":{"ohne randlos r9 Alegreya Sans 15":"2× Schriften studieren Die laufende F"}}
+INFO ev_29 "haendler"
+MESS ev_29 {"art":"modal.vbild","titel":["Händler aus der Ferne","41.7px","Alegreya",56,280],"zu":null,"zurueck":false,"woerter":35,"hoehe":[834,834],"groessen":{"17":2,"22":2,"41.7":1,"19.5":1,"16.5":2},"fam":{"Alegreya Sans":5,"Alegreya":3},"klein":[],"kleinN":0,"abg":[],"tippKlein":[],"tippKleinN":0,"knopf":{"ohne randlos r9 Alegreya Sans 15":"2× Den Markt bezahlen Steuern +10 % f"}}
+INFO ev_32 "heirat"
+MESS ev_32 {"art":"modal.vbild","titel":["Heiratsangebot aus Syrakus","41.7px","Alegreya",56,280],"zu":null,"zurueck":false,"woerter":33,"hoehe":[834,834],"groessen":{"17":2,"22":2,"41.7":1,"19.5":1,"16.5":2},"fam":{"Alegreya Sans":5,"Alegreya":3},"klein":[],"kleinN":0,"abg":[],"tippKlein":[],"tippKleinN":0,"knopf":{"ohne randlos r9 Alegreya Sans 15":"2× Mitgift zahlen und annehmen Bezieh"}}
+FEHLER []
+ENDE 0 nach 139 s
