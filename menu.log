@@ -1,0 +1,80 @@
+PASS handy: Startmenü Einstellungen/Hilfe/Volk zuerst  {"set":true,"help":true,"n":"32 Geschichten und 5 Bonus-Geschichten, mit Kapiteln, Zielen und Rang","order":true}
+PASS handy: Start → Einstellungen
+FAIL handy: Kopfleiste 7 Bereiche sichtbar, nicht verdeckt  #navReich:verdeckt loading #navDip:verdeckt loading #navEco:verdeckt loading #navHof:verdeckt loading #navLog:verdeckt loading #resBtn:verdeckt loading #menuBtn:verdeckt loading
+FAIL handy: Reich mit 3 Reitern + ?  []
+FAIL handy: Reich → reg
+FAIL handy: Reich → ziel
+FAIL handy: Kurzhilfe klappt auf
+PASS handy: ✕ schließt
+FAIL handy: Diplomatie mit 3 Reitern
+FAIL handy: Reich antippen → Diplomatie mit ‹ Zurück
+FAIL handy: ‹ Zurück → Diplomatie-Übersicht
+FAIL handy: Verträge
+FAIL handy: Karte der Reiche
+FAIL handy: Wirtschaft 4 Reiter
+FAIL handy: alle Wirtschafts-Unterreiter erreichbar  fin:- over:- chain:- cit:- prov:- trade:- trans:-
+FAIL handy: Steuersatz unter Haushalt
+FAIL handy: Hof 6 Reiter
+FAIL handy: alle Hof-Reiter erreichbar (inkl. Rat, Glaube)  hof:- gov:- pol:- fam:- gen:- ag:- kir:- rat:-
+FAIL handy: Rat-Einstellung im Hof
+FAIL handy: Forschung 5 Reiter
+FAIL handy: Forschungsreiter mit Inhalt  mil:0 eco:0 cul:0 kul:0 rep:0
+PASS handy: Chronik 4 Reiter  Protokoll*|Buch des Reiches|Geschichten|Erfolge
+FAIL handy: Buch des Reiches
+FAIL handy: Geschichten  Protokoll*|Buch des Reiches|Geschichten|Erfolge
+FAIL handy: Erfolge
+PASS handy: Rückblick aus Chronik, mit Zurück  Rom: Kleines Herrschaftsgebiet
+FAIL handy: Menü gruppiert, ≤10 Einträge
+FAIL handy: Menüeinträge öffnen Fenster mit Zurück  mSave:zu | mLoad:zu | mExp:zu | mImp:zu | mHelp:zu | mLic:zu | mSet:zu
+FAIL handy: Einstellungen 4 Reiter (Ton, Grafik, Oberfläche, Offline)  ton:undefined gfx:undefined ui:undefined off:undefined
+FAIL handy: Oberfläche: Kulturstil, Hinweise, Rat
+FAIL handy: Berater-Stimmen unter Ton
+PASS handy: keine geführte Einführung mehr
+FAIL handy: Neues Spiel fragt nach
+FAIL handy: Gold → Wirtschaft
+FAIL handy: Wappen → Reich
+FAIL handy: Rat im Hof ohne Doppeltitel
+PASS handy: kein Fußknopf „Schließen“
+FAIL handy: alle Knöpfe direkt antippbar (nicht verdeckt)  #navReich<loading@loading #navDip<gl@gl #navEco<gl@gl #navHof<szg wsl wab@szene #resBtn<szm@szene #navLog<szc@szene #menuBtn<IMG@lst #menuBtn<szene@szene #menuBtn<szene@szene #menuBtn<szene@szene #menuBtn<szene@szene #menuBtn<szene@szene #menuBtn<szene@szene #menuBtn<szene@szene #menuBtn<szene@szene
+PASS handy: keine Seiten-/Konsolenfehler
+PASS ipad: Startmenü Einstellungen/Hilfe/Volk zuerst  {"set":true,"help":true,"n":"32 Geschichten und 5 Bonus-Geschichten, mit Kapiteln, Zielen und Rang","order":true}
+PASS ipad: Start → Einstellungen
+FAIL ipad: Kopfleiste 7 Bereiche sichtbar, nicht verdeckt  #navReich:verdeckt loading #navDip:verdeckt loading #navEco:verdeckt loading #navHof:verdeckt loading #navLog:verdeckt loading #resBtn:verdeckt loading #menuBtn:verdeckt loading
+FAIL ipad: Reich mit 3 Reitern + ?  []
+FAIL ipad: Reich → reg
+FAIL ipad: Reich → ziel
+FAIL ipad: Kurzhilfe klappt auf
+PASS ipad: ✕ schließt
+FAIL ipad: Diplomatie mit 3 Reitern
+FAIL ipad: Reich antippen → Diplomatie mit ‹ Zurück
+FAIL ipad: ‹ Zurück → Diplomatie-Übersicht
+FAIL ipad: Verträge
+FAIL ipad: Karte der Reiche
+FAIL ipad: Wirtschaft 4 Reiter
+FAIL ipad: alle Wirtschafts-Unterreiter erreichbar  fin:- over:- chain:- cit:- prov:- trade:- trans:-
+FAIL ipad: Steuersatz unter Haushalt
+FAIL ipad: Hof 6 Reiter
+FAIL ipad: alle Hof-Reiter erreichbar (inkl. Rat, Glaube)  hof:- gov:- pol:- fam:- gen:- ag:- kir:- rat:-
+FAIL ipad: Rat-Einstellung im Hof
+FAIL ipad: Forschung 5 Reiter
+FAIL ipad: Forschungsreiter mit Inhalt  mil:0 eco:0 cul:0 kul:0 rep:0
+PASS ipad: Chronik 4 Reiter  Protokoll*|Buch des Reiches|Geschichten|Erfolge
+FAIL ipad: Buch des Reiches
+FAIL ipad: Geschichten  Protokoll*|Buch des Reiches|Geschichten|Erfolge
+FAIL ipad: Erfolge
+PASS ipad: Rückblick aus Chronik, mit Zurück  Rom: Kleines Herrschaftsgebiet
+FAIL ipad: Menü gruppiert, ≤10 Einträge
+FAIL ipad: Menüeinträge öffnen Fenster mit Zurück  mSave:zu | mLoad:zu | mExp:zu | mImp:zu | mHelp:zu | mLic:zu | mSet:zu
+FAIL ipad: Einstellungen 4 Reiter (Ton, Grafik, Oberfläche, Offline)  ton:undefined gfx:undefined ui:undefined off:undefined
+FAIL ipad: Oberfläche: Kulturstil, Hinweise, Rat
+FAIL ipad: Berater-Stimmen unter Ton
+PASS ipad: keine geführte Einführung mehr
+FAIL ipad: Neues Spiel fragt nach
+FAIL ipad: Gold → Wirtschaft
+FAIL ipad: Wappen → Reich
+FAIL ipad: Rat im Hof ohne Doppeltitel
+PASS ipad: kein Fußknopf „Schließen“
+FAIL ipad: alle Knöpfe direkt antippbar (nicht verdeckt)  #navReich<loading@loading #navDip<gl@gl #navEco<gl@gl #navHof<B@szene #resBtn<stuhl@szene #navLog<DIV@szene #menuBtn<BUTTON@lst #menuBtn<szene@szene #menuBtn<szene@szene #menuBtn<szene@szene #menuBtn<szene@szene #menuBtn<szene@szene #menuBtn<szene@szene #menuBtn<szene@szene #menuBtn<szene@szene #men
+PASS ipad: keine Seiten-/Konsolenfehler
+MENU 16/78
+ENDE 0 nach 302 s
