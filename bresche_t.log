@@ -1,0 +1,13 @@
+PASS Epoche 3: Geschütze stehen in der Schanze  {"k":14,"x":-88,"z":-48,"bt":2}
+PASS Epoche 3: Bresche wächst in Stufen  {"st":[0,1,2,3],"offen":78,"rest":9,"phase":"schlacht"}
+PASS Epoche 3: Fußvolk geht durch die Bresche  42.67010385163309
+PASS Epoche 4: Geschütze stehen in der Schanze  {"k":14,"x":-88,"z":-48,"bt":2}
+PASS Epoche 4: Bresche wächst in Stufen  {"st":[0,1,2,3],"offen":74,"rest":9,"phase":"schlacht"}
+PASS Epoche 4: Fußvolk geht durch die Bresche  41.984413339358916
+PASS Bastion ist fest: niemand steht darin  [80.40106183832341,-39.369559114629574]
+PASS Kampagne: Stadt in Epoche 3 sturmreif  {"ep":3,"g":true,"st":true,"eq":{"lad":true,"ram":false,"tow":false,"bat":true}}
+FAIL Kampagne: Belagerungsbatterie steht bereit  [["Belagerungsbatterie",-76,-72]]
+PASS Sturm endet  {"ph":"ende","erg":"niederlage","v":360,"o":[{"x":32.77417575947027,"art":"bresche"},{"x":-15.470790419124354,"art":"bresche"},{"x":0.2756790347473989,"art":"tor"},{"x":-40.7789174221751,"art":"tor"},{"x":62.38676159559761,"art":"tor"}]}
+PASS keine Fehler  []
+10/11
+ENDE 1 nach 115 s

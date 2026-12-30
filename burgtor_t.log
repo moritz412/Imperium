@@ -1,0 +1,8 @@
+PASS hoehe Stufe 1: Toröffnung frei [[0,8,9]]
+PASS ring Stufe 1: Toröffnung frei [[0,8,9]]
+PASS castello Stufe 1: Toröffnung frei [[0,8,9]]
+PASS hoehe Stufe 2: Toröffnung frei [[0,8,9],[1,8,9],[2,7,9]]
+PASS ring Stufe 2: Toröffnung frei [[0,8,9],[1,8,9]]
+PASS castello Stufe 2: Toröffnung frei [[0,8,9],[1,8,9]]
+FEHLER 0
+ENDE 0 nach 118 s

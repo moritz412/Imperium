@@ -1,0 +1,14 @@
+SCHLACHT {"art":"ring","saat":1,"sieg":false,"t":492,"ph":"ende","hof":0,"von":1,"Th":{},"fin":null,"bad":0,"n":72235,"n_":[298,178],"g_":[149,98],"offen":[false],"leiter":[true],"sek":11}
+SCHLACHT {"art":"ring","saat":2,"sieg":false,"t":545,"ph":"ende","hof":0,"von":1,"Th":{},"fin":null,"bad":0,"n":73893,"n_":[298,178],"g_":[149,105],"offen":[false],"leiter":[true],"sek":11}
+SCHLACHT {"art":"ring","saat":3,"sieg":false,"t":573,"ph":"ende","hof":0,"von":1,"Th":{},"fin":null,"bad":0,"n":77125,"n_":[298,178],"g_":[146,106],"offen":[false],"leiter":[true],"sek":11}
+SCHLACHT {"art":"ring","saat":4,"sieg":false,"t":743,"ph":"ende","hof":0,"von":1,"Th":{},"fin":null,"bad":0,"n":98904,"n_":[298,178],"g_":[143,96],"offen":[false],"leiter":[true],"sek":11}
+SCHLACHT {"art":"ring","saat":5,"sieg":false,"t":407,"ph":"ende","hof":0,"von":1,"Th":{},"fin":null,"bad":0,"n":55626,"n_":[298,178],"g_":[125,79],"offen":[false],"leiter":[true],"sek":8}
+SCHLACHT {"art":"ring","saat":6,"sieg":false,"t":1006,"ph":"ende","hof":0,"von":1,"Th":{},"fin":null,"bad":0,"n":113037,"n_":[298,178],"g_":[143,120],"offen":[false],"leiter":[true],"sek":11}
+SCHLACHT {"art":"ring","saat":7,"sieg":false,"t":504,"ph":"ende","hof":0,"von":1,"Th":{},"fin":null,"bad":0,"n":66643,"n_":[298,178],"g_":[140,101],"offen":[false],"leiter":[true],"sek":9}
+SCHLACHT {"art":"ring","saat":8,"sieg":false,"t":431,"ph":"ende","hof":0,"von":1,"Th":{},"fin":null,"bad":0,"n":57016,"n_":[298,178],"g_":[159,110],"offen":[false],"leiter":[true],"sek":9}
+SCHLACHT {"art":"ring","saat":9,"sieg":false,"t":524,"ph":"ende","hof":0,"von":1,"Th":{},"fin":null,"bad":0,"n":69626,"n_":[298,178],"g_":[170,111],"offen":[false],"leiter":[true],"sek":9}
+SCHLACHT {"art":"ring","saat":10,"sieg":false,"t":646,"ph":"ende","hof":0,"von":1,"Th":{},"fin":null,"bad":0,"n":84054,"n_":[298,178],"g_":[179,115],"offen":[false],"leiter":[true],"sek":10}
+SCHLACHT {"art":"ring","saat":11,"sieg":false,"t":779,"ph":"ende","hof":0,"von":1,"Th":{},"fin":null,"bad":0,"n":101506,"n_":[298,178],"g_":[179,93],"offen":[true],"leiter":[true],"sek":11}
+SCHLACHT {"art":"ring","saat":12,"sieg":false,"t":593,"ph":"ende","hof":0,"von":1,"Th":{},"fin":null,"bad":0,"n":78179,"n_":[298,178],"g_":[141,101],"offen":[false],"leiter":[true],"sek":10}
+MESS {"art":"ring","stufe":1,"n":12,"siege":0,"anteil":0,"median":559,"von":407,"bis":1006,"haengt":0,"inMauer":0,"fehler":[]}
+ENDE 0 nach 228 s
