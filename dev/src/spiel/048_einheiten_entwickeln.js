@@ -314,7 +314,7 @@ const PIC=(()=>{
   function bkeys(k,e0){if(B_BILD[k])k=B_BILD[k](e0!=null?e0:ep());const L=[];try{const ks=bCtxPlayer();for(const q of ks)L.push(k+'_'+q);for(const q of ks)for(const r of(BCUL_FB[q]||[]))L.push(k+'_'+r);}catch(e){}for(let x=e0!=null?e0:ep();x>=1;x--)L.push('b_'+k+'_e'+x);L.push(k);return L;}
   return{figur:(f,r)=>!!figBild(f,r,'',null),bld,unit,pkUnits,ukey,bkeys};
 })();
-const trenn=s=>s.replace(/([a-zäöüß]{4})(schützen|kämpfer|reiter|krieger|träger|schleuderer|wagen|infanterie|garde|jäger|elefanten|bogenschützen|pura)/g,'$1\u00AD$2').replace(/([a-zäöüß]{4})(schützen|kämpfer|reiter|krieger|träger|schleuderer|wagen|infanterie|garde|jäger|elefanten|bogenschützen|pura)/g,'$1\u00AD$2');   // Trennstellen für schmale Karten
+const trenn=s=>s.replace(/([a-zäöüß]{4})(schützen|kämpfer|reiter|krieger|träger|schleuderer|wagen|infanterie|garde|jäger|elefanten|bogenschützen|pura|legion)/g,'$1\u00AD$2').replace(/([a-zäöüß]{4})(schützen|kämpfer|reiter|krieger|träger|schleuderer|wagen|infanterie|garde|jäger|elefanten|bogenschützen|pura|legion)/g,'$1\u00AD$2');   // Trennstellen für schmale Karten
 function bImgP(P,k,cls){return bImg(k,cls,bOld(P,k)?P.bep[k]:null);}
 function bImg(k,cls,e){const u=PIC.bld(k,e);return u?`<img class="${cls||'bimg'}" src="${u}" alt="" loading="lazy">`:'';}
 function uImg(f,role,e,name,elite,cls){const u=PIC.unit(f,role,e,name,elite);return u?`<img class="${cls||'uimg'}" src="${u}" alt="">`:'';}
