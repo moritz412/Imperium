@@ -1,0 +1,18 @@
+    Start {"f":"rom","ep":2,"n":4,"rel":"christ"}
+    go {"e":3,"pend":{"nr":"evang","old":"christ"},"relAfter":"christ","html1":false,"prov1":false,"waveModal":false,"relNow":"christ","h2":"","cap":"evang","mods":[]}
+PASS Epoche 3 erreicht
+PASS Staatsglaube wartet auf Wahl (kein Automatikwechsel)  {"nr":"evang","old":"christ"} christ
+FAIL Abschnitt „Glaube im neuen Zeitalter“ mit Provinzen
+FAIL Wahlfenster erscheint
+FAIL Folgen: Staatsglaube neu + Ordnung −1/4  []
+    keep {"e":3,"pend":{"nr":"evang","old":"christ"},"relAfter":"christ","html1":false,"prov1":false,"waveModal":false,"relNow":"christ","h2":"","cap":"evang","mods":[]}
+FAIL Bleiben: Staatsglaube + Hauptstadt alt, Ordnung −1/8  {"e":3,"pend":{"nr":"evang","old":"christ"},"relAfter":"christ","html1":false,"prov1":false,"waveModal":false,"relNow":"christ","h2":"","cap":"evang","mods":[]}
+    frieden {"early":false,"set":61,"seen":1,"gap0":["Konfessionsstreit",-8],"riv0":"Konfessionsstreit","gap1":["Konfessionen im Frieden",-2],"riv1":false,"drel":6,"mem":"[{\"k\":\"Religionsfrieden\",\"v\":6,\"t\":61}]","other":"samniten","oth":"christ","order":true,"twice":1}
+PASS Religionsfrieden nicht zu früh
+PASS Religionsfrieden nach 40 Runden, einmal
+PASS Konfessionsstreit endet maßvoll (−8 → −2)  [["Konfessionsstreit",-8],["Konfessionen im Frieden",-2]]
+PASS Unterzeichnen: Beziehung +6 (Reiche mit Eintrag), Ordnung  Reiche 6
+PASS Alter Spielstand lädt und läuft  ok
+PASS Keine Seiten-/Konsolenfehler
+GLAUBE2 8/12
+ENDE 0 nach 77 s

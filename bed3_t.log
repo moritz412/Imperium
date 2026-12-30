@@ -1,0 +1,14 @@
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.evaluate: ReferenceError: HD is not defined
+    at eval (eval at evaluate (:290:30), <anonymous>:1:101)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at tick (/home/runner/work/Imperium/Imperium/dev/tests/bed3_t.js:13:20)
+    at run (/home/runner/work/Imperium/Imperium/dev/tests/bed3_t.js:19:22)
+    at async /home/runner/work/Imperium/Imperium/dev/tests/bed3_t.js:57:3
+
+Node.js v22.23.5
+ENDE 1 nach 40 s

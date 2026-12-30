@@ -1,0 +1,15 @@
+PASS Aufbau: Heer in eigener Provinz  {"id":1,"cost":60}
+PASS Tross-Knopf sichtbar  {"x":0,"y":0,"dis":false}
+FAIL Lange drücken: Karte sichtbar mit „3 statt 2“
+PASS Lange drücken: Tross NICHT gekauft, Gold unverändert  {"g0":3000,"g":3000,"tr":false}
+PASS Tipp schließt die Karte, löst den Knopf nicht aus  {"g":3000,"tr":false,"card":null}
+FAIL Kurzer Tipp kauft den Tross weiterhin  {"g":3000,"tr":false,"erwartet":2940}
+/home/runner/work/Imperium/Imperium/dev/tests/help_t.js:33
+bx=await box('[data-act="trDrop"]');await p.mouse.click(bx.x,bx.y,{button:'right'});await w(300);let a5=await st();
+                                                           ^
+
+TypeError: Cannot read properties of null (reading 'x')
+    at /home/runner/work/Imperium/Imperium/dev/tests/help_t.js:33:60
+
+Node.js v22.23.5
+ENDE 1 nach 95 s

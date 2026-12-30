@@ -1,0 +1,16 @@
+{"bg":0,"btot":false,"btxt":[],"bsum":0,"net":20,"ggrp":0,"proc":true,"proch":"🪵 Ware besorgen: Holz","og":4,"kir":[],"fam":0,"tkey":0,"rel":-43,"x":"karthago","pend":true,"mood":"Droht mit Krieg · noch 2 Runden","still":true,"war":true,"gone":true,"dipMood":false,"cancel":true}
+FAIL Haushalt in Gruppen  gruppen 0
+FAIL Gruppensumme = Bilanz  0 vs 20
+FAIL Waren gruppiert  gruppen 0
+PASS Ware besorgen mit Empfehlung
+PASS Ordnung in Gruppen  gruppen 4
+PASS Glaube Rom Ep.0 ohne Kirche/Ritterorden  []
+FAIL Heiratsallianzen unter Familie
+FAIL Schlüsseltechniken markiert  n 0
+PASS Kriegsdrohung vorgemerkt, Stimmung „Droht“
+PASS Krieg erst bei Fälligkeit
+PASS Drohung fällt weg bei Nichtangriffspakt
+FAIL Stimmung im Diplomatiefenster
+PASS Keine Fehler
+SYS 7/13
+ENDE 0 nach 94 s
