@@ -71,7 +71,7 @@ Danach (Moritz' Idee, erst nach Truppen und Film, vorher kurz beschreiben): Verh
 5. Feuerpfeile als Befehl für Schützen: gegen Dächer, Rammböcke, Belagerungstürme (gefragt am 28.12., Vorschlag, noch nicht freigegeben).
 6. Formationen mit Wirkung (`dev/docs/formationen_werte.md`), nach dem Einbau der Bewegung.
 
-7. Aus Moritz' Alcázar-Schlacht (28.12.): erledigt mit v477. Offen: Steinkeile unter Ecktürmen, helle Flecken am Grabenrand, Höhenburg sehr dunkel (Cloud), Pferde im Kessel ineinander, Diplomatie-Ausschnitt Seleukiden.
+7. Aus Moritz' Alcázar-Schlacht (28.12.): erledigt mit v477. 30.12. im Zweig ag4-befund behoben: Fels unter den Türmen der Höhenburg, schwarze Zacken am Graben, Höhenburg heller, Pferde im Haufen, Tür am Stall (Gaugamela); Cloud-Bilder, echtes iPad nicht getestet. Offen: Diplomatie-Ausschnitt Seleukiden, helle Flecken am Alcázar-Graben nicht sicher nachgestellt.
 8. Eigene Skills für das Projekt (Vorschlag nach Recherche, wartet auf Moritz): Prüfung, Bewegung, Grafik iPad.
 
 ## Aus dem Chat wiedergefunden (28.12., Moritz: in den Backlog)
