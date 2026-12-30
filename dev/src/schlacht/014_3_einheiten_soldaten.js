@@ -155,6 +155,7 @@ function einheitenAnlegen(){
   if(BU){sWY.fill(0);BU.aufMauer();}
   else if(WA){sWY.fill(0);const F=U.filter(u=>u.fern&&wehrGeht(u)&&!u.ank);F.forEach((u,k)=>{const q=RI?WA.L.filter(o=>wehrFrei(o,u)&&Math.min(...[...RI.tor].map(i=>Math.abs(dS(o.s,i*RI.seg))))<RI.seg*1.5).sort((a,b)=>Math.abs(a.s)-Math.abs(b.s))[k<2?0:0]:WA.L[3+[1,-1,2,-2,3,-3][k]||0];if(k<6&&q&&!q.offen)wehrAuf(u,q,true);});}
   reserveWaehlen();
+  if(SZ)SZ.neu();if(GER)GER.neu();
 }
 function reserveWaehlen(){   // Feldschlacht: letzte Fußeinheit der KI (bei mindestens 4) bleibt Reserve, bis die Linie wankt oder 130 s um sind (28.12., vorher nur „Sehr schwer“ und 40 s; gemessen höchstens ein kleiner Vorteil). Nicht auf „Leicht“
   const alt=!!(WA||HINT||PK);if(alt?!BD||!BD.reserve:BD&&BD.n==='Leicht')return;   // Sturm, Hinterhalt und Siedlung wie bisher

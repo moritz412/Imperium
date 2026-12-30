@@ -30,7 +30,7 @@ function planArt(o){
     if(x>GX+3.5&&Math.abs(z)<=P.sporn(x)-3){const f=lerp(YA,fe,st01(22,75,x-GX))+n*.5*klemm((x-GX-14)/10,0,1);h=Math.max(h,lerp(Math.min(h,f),f,st01(GX+3.5,GX+6.6,x)));}
     return h;};
   P.hoehe=(x,z)=>{let h=P.rohhoehe(x,z);
-    for(const r of P.rampen){const[d,t]=strecke(x,z,r.von,r.nach),w=r.breite/2,rd=r.damm?4.5:.9;if(d<w+rd&&t>0&&t<1){let k=d<w?1:1-(d-w)/rd;if(r.damm){k=k*k*(3-2*k);if(h>lerp(r.von[2],r.nach[2],t))continue;}h+=(lerp(r.von[2],r.nach[2],t)-h)*k;}}
+    for(const r of P.rampen){if(r.damm&&!P.mitDamm)continue;const[d,t]=strecke(x,z,r.von,r.nach),w=r.breite/2,rd=r.damm?4.5:.9;if(d<w+rd&&t>0&&t<1){let k=d<w?1:1-(d-w)/rd;if(r.damm){k=k*k*(3-2*k);if(h>lerp(r.von[2],r.nach[2],t))continue;}h+=(lerp(r.von[2],r.nach[2],t)-h)*k;}}
     return h;};
   /* Treppen auf die Wehrgänge, Laufwege */
   for(const[rid,kante,f0]of A.treppen){const l=lage(rid,kante,.5),m=l.m,L=l.L,ux=(m.nach[0]-m.von[0])/L,uz=(m.nach[1]-m.von[1])/L,nx=-l.nx,nz=-l.nz,v=m.dicke/2+.62,lauf=Math.min(L*.75,(m.oben-l.rg.boden)*1.35),s0=L*f0,pt=(s,y)=>[+(m.von[0]+ux*s+nx*v).toFixed(2),y,+(m.von[1]+uz*s+nz*v).toFixed(2)];
@@ -171,7 +171,7 @@ function gelaende(P,G){
     let weg=0,h=0,pf=0;
     if(x>P.graben.x+5&&x<200&&z>-30&&z<115)for(let q=1;q<bt.length;q++){const d=strecke(x,z,[bt[q-1][0],bt[q-1][2]],[bt[q][0],bt[q][2]])[0];weg=Math.max(weg,klemm((2.6-d)/1.2,0,1));}
     if(x>-62&&x<55&&Math.abs(z)<34)for(const H of hof){const d=abstand(x,z,H.umriss);if(d<1){const v=fb(x*.14,z*.14,91);if(H.id==='kernhof')pf=Math.max(pf,klemm((v-.25)*4,0,1));else h=Math.max(h,klemm((v-.33)*3.2,0,1)*(H.id==='zwinger'?.7:1));}}
-    for(const r of rp){const d=strecke(x,z,r.von,r.nach)[0],k=klemm((r.breite/2+.4-d),0,1);if(r.mauer)pf=Math.max(pf,k);else if(r.damm)weg=Math.max(weg,k*klemm(1.5-Math.abs(z-r.von[1])*.12,0,1));else weg=Math.max(weg,k);}
+    for(const r of rp){const d=strecke(x,z,r.von,r.nach)[0],k=klemm((r.breite/2+.4-d),0,1);if(r.mauer)pf=Math.max(pf,k);else if(!r.damm)weg=Math.max(weg,k);}
     if(kl&&x>P.graben.x+6)weg=Math.max(weg,klemm(1.05-Math.abs(z-bt[bt.length-1][2])*.012,0,1)*klemm((x-P.graben.x-5.5)/2,0,1));
     a[n*3]=weg;a[n*3+1]=h;a[n*3+2]=pf;
     if(i<nx-1&&k<nz-1)I.push(n,n+nx,n+1,n+1,n+nx,n+nx+1);}

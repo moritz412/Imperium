@@ -88,7 +88,7 @@ function plan(o={}){
   P.hoehe=(x,z)=>{let h=P.rohhoehe(x,z);
     let best=9,by=0;for(let i=1;i<pfad.length;i++){const a=pfad[i-1],b=pfad[i],[d,t]=strecke(x,z,[a[0],a[2]],[b[0],b[2]]);if(d<best){best=d;by=lerp(a[1],b[1],t);}}
     if(best<6&&x>GX+6.2){const k=best<2.2?1:1-(best-2.2)/3.8;h+=(by-h)*k*k*(3-2*k);}
-    for(const r of P.rampen){const[d,t]=strecke(x,z,r.von,r.nach),w=r.breite/2,rd=r.damm?4.5:.9;if(d<w+rd&&t>0&&t<1){let k=d<w?1:1-(d-w)/rd;if(r.damm){k=k*k*(3-2*k);if(h>lerp(r.von[2],r.nach[2],t))continue;}h+=(lerp(r.von[2],r.nach[2],t)-h)*k;}}
+    for(const r of P.rampen){if(r.damm&&!P.mitDamm)continue;const[d,t]=strecke(x,z,r.von,r.nach),w=r.breite/2,rd=r.damm?4.5:.9;if(d<w+rd&&t>0&&t<1){let k=d<w?1:1-(d-w)/rd;if(r.damm){k=k*k*(3-2*k);if(h>lerp(r.von[2],r.nach[2],t))continue;}h+=(lerp(r.von[2],r.nach[2],t)-h)*k;}}
     return h;};
 
   /* ---- Türme ---- */
@@ -171,7 +171,7 @@ function planArt(o){
     if(x>GX+3.5&&Math.abs(z)<=P.sporn(x)-3){const f=lerp(YA,fe,st01(22,75,x-GX))+n*.5*klemm((x-GX-14)/10,0,1);h=Math.max(h,lerp(Math.min(h,f),f,st01(GX+3.5,GX+6.6,x)));}
     return h;};
   P.hoehe=(x,z)=>{let h=P.rohhoehe(x,z);
-    for(const r of P.rampen){const[d,t]=strecke(x,z,r.von,r.nach),w=r.breite/2,rd=r.damm?4.5:.9;if(d<w+rd&&t>0&&t<1){let k=d<w?1:1-(d-w)/rd;if(r.damm){k=k*k*(3-2*k);if(h>lerp(r.von[2],r.nach[2],t))continue;}h+=(lerp(r.von[2],r.nach[2],t)-h)*k;}}
+    for(const r of P.rampen){if(r.damm&&!P.mitDamm)continue;const[d,t]=strecke(x,z,r.von,r.nach),w=r.breite/2,rd=r.damm?4.5:.9;if(d<w+rd&&t>0&&t<1){let k=d<w?1:1-(d-w)/rd;if(r.damm){k=k*k*(3-2*k);if(h>lerp(r.von[2],r.nach[2],t))continue;}h+=(lerp(r.von[2],r.nach[2],t)-h)*k;}}
     return h;};
   /* Treppen auf die Wehrgänge, Laufwege */
   for(const[rid,kante,f0]of A.treppen){const l=lage(rid,kante,.5),m=l.m,L=l.L,ux=(m.nach[0]-m.von[0])/L,uz=(m.nach[1]-m.von[1])/L,nx=-l.nx,nz=-l.nz,v=m.dicke/2+.62,lauf=Math.min(L*.75,(m.oben-l.rg.boden)*1.35),s0=L*f0,pt=(s,y)=>[+(m.von[0]+ux*s+nx*v).toFixed(2),y,+(m.von[1]+uz*s+nz*v).toFixed(2)];
@@ -311,7 +311,7 @@ function gelaende(P,G){
     let weg=0,h=0,pf=0;
     if(x>P.graben.x+5&&x<200&&z>-30&&z<115)for(let q=1;q<bt.length;q++){const d=strecke(x,z,[bt[q-1][0],bt[q-1][2]],[bt[q][0],bt[q][2]])[0];weg=Math.max(weg,klemm((2.6-d)/1.2,0,1));}
     if(x>-62&&x<55&&Math.abs(z)<34)for(const H of hof){const d=abstand(x,z,H.umriss);if(d<1){const v=fb(x*.14,z*.14,91);if(H.id==='kernhof')pf=Math.max(pf,klemm((v-.25)*4,0,1));else h=Math.max(h,klemm((v-.33)*3.2,0,1)*(H.id==='zwinger'?.7:1));}}
-    for(const r of rp){const d=strecke(x,z,r.von,r.nach)[0],k=klemm((r.breite/2+.4-d),0,1);if(r.mauer)pf=Math.max(pf,k);else if(r.damm)weg=Math.max(weg,k*klemm(1.5-Math.abs(z-r.von[1])*.12,0,1));else weg=Math.max(weg,k);}
+    for(const r of rp){const d=strecke(x,z,r.von,r.nach)[0],k=klemm((r.breite/2+.4-d),0,1);if(r.mauer)pf=Math.max(pf,k);else if(!r.damm)weg=Math.max(weg,k);}
     if(kl&&x>P.graben.x+6)weg=Math.max(weg,klemm(1.05-Math.abs(z-bt[bt.length-1][2])*.012,0,1)*klemm((x-P.graben.x-5.5)/2,0,1));
     a[n*3]=weg;a[n*3+1]=h;a[n*3+2]=pf;
     if(i<nx-1&&k<nz-1)I.push(n,n+nx,n+1,n+1,n+nx,n+nx+1);}
@@ -707,7 +707,7 @@ function burgbau(P,G,opt){
   if(opt.schlacht){const Sg=opt.schlacht;Sg.zu=P.tore.map((g,i)=>gruppe(410+i,()=>wo(g.x,g.boden,g.z,g.ry,()=>{fluegel(g,0);for(const y of[1.1,2.1])kasten('holz',-g.breite/2+.1,y,g.t/2-1.35,g.breite/2-.1,y+.2,g.t/2-1.2,mal(HOLZ,.7));})));
     Sg.auf=P.tore.map((g,i)=>{const m=gruppe(420+i,()=>wo(g.x,g.boden,g.z,g.ry,()=>{fluegel(g,1.35);for(let k=0;k<5;k++)rein(new THREE.Matrix4().makeRotationY(R(0,3)).setPosition(R(-1.2,1.2),.06,R(-g.t/2,g.t/2-1)),()=>kasten('holz',-.7,0,-.12,.7,.07,.12,mal(ALT,.8)));}));m.visible=false;return m;});
     /* Leitern an den Sturmstellen: je drei, oben an der Brustwehr angelehnt */
-    Sg.leitern=P.sturm.map((q,i)=>{const m=gruppe(430+i,()=>{const n=q.n,tx=-n[1],tz=n[0],fuss=q.hb+1.75,kopf=q.hb+.12;for(const l of[-2.5,0,2.5]){const a=[q.x+n[0]*fuss+tx*l,0,q.z+n[1]*fuss+tz*l];a[1]=hz(a[0],a[2])-.1;const b=[q.x+n[0]*kopf+tx*l,q.oben+1.35,q.z+n[1]*kopf+tz*l],H=b[1]-a[1];for(const s of[-.27,.27])balken3([a[0]+tx*s,a[1],a[2]+tz*s],[b[0]+tx*s,b[1],b[2]+tz*s],.09,HOLZ);for(let y=.35;y<H-.2;y+=.32){const t=y/H,c=[lerp(a[0],b[0],t),a[1]+y,lerp(a[2],b[2],t)];balken3([c[0]-tx*.3,c[1],c[2]-tz*.3],[c[0]+tx*.3,c[1],c[2]+tz*.3],.055,mal(HOLZ,1.1));}}});m.visible=false;return m;});
+    Sg.leitern=P.sturm.map((q,i)=>{const m=gruppe(430+i,()=>{const n=q.n,tx=-n[1],tz=n[0],fuss=q.hb+1.75,kopf=q.hb+.12;for(const l of[-2.5,0,2.5]){const a=[q.x+n[0]*fuss+tx*l,0,q.z+n[1]*fuss+tz*l];P.mitDamm=true;a[1]=hz(a[0],a[2])-.1;P.mitDamm=false;const b=[q.x+n[0]*kopf+tx*l,q.oben+1.35,q.z+n[1]*kopf+tz*l],H=b[1]-a[1];for(const s of[-.27,.27])balken3([a[0]+tx*s,a[1],a[2]+tz*s],[b[0]+tx*s,b[1],b[2]+tz*s],.09,HOLZ);for(let y=.35;y<H-.2;y+=.32){const t=y/H,c=[lerp(a[0],b[0],t),a[1]+y,lerp(a[2],b[2],t)];balken3([c[0]-tx*.3,c[1],c[2]-tz*.3],[c[0]+tx*.3,c[1],c[2]+tz*.3],.055,mal(HOLZ,1.1));}}});m.visible=false;return m;});
     /* Breite Holztreppe vom Wehrgang in den Hof */
     gruppe(440,()=>{for(const q of P.sturm){const n=q.n,tx=-n[1],tz=n[0],H=q.oben-q.boden,N=Math.round(H/.24),w=3.0,at=(d,l,y)=>[q.x-n[0]*d+tx*l,y,q.z-n[1]*d+tz*l],d0=q.hb+.5;
       for(let i=0;i<N;i++){const y=q.oben-(i+1)*H/N,d=d0+(i+.5)*q.lauf/N,a=at(d,-w,y-.05),b=at(d,w,y-.05);wo((a[0]+b[0])/2,a[1],(a[2]+b[2])/2,Math.atan2(n[0],n[1]),()=>kasten('holz',-w,-.03,-q.lauf/N*.62,w,.05,q.lauf/N*.62,mal(ALT,W.zw(1.0,1.35))));}

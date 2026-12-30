@@ -39,7 +39,7 @@ const ORTE=(function(){
   function wechsel(o,s){
     o.bes=s;o.akt=true;o.uhr=0;o.wZ=schlachtZ;farbe(o);zaehler.orte=(zaehler.orte||0)+1;ereignis('horn',o.x,o.z);
     for(const u of U){if(!aktiv(u))continue;if(u.side===s)u.morale=Math.min(u.def.mor,u.morale+MORAL);else u.morale-=MORAL;}
-    if(o.typ==='torhaus'&&s===att&&o.tor&&!o.tor.offen&&!(ZIT&&ZIT.an)){const q=o.tor;q.offen=true;q.hp=0;q.leiter=false;for(let i=WA.o.length-1;i>=0;i--)if(WA.o[i].q===q)WA.o.splice(i,1);WA.o.push({q,x:q.x,s:qs(q),hw:2.9,art:'tor'});if(WA.neu)WA.neu(q);}   // Tor von innen geöffnet: wie wandOffen, aber ohne Brand und ohne filmischen Moment (nicht mehr Momente als heute)
+    if(o.typ==='torhaus'&&s===att&&o.tor&&!o.tor.offen&&!(ZIT&&ZIT.an)){const q=o.tor;q.offen=q.innen=true;q.hp=0;q.leiter=false;for(let i=WA.o.length-1;i>=0;i--)if(WA.o[i].q===q)WA.o.splice(i,1);WA.o.push({q,x:q.x,s:qs(q),hw:2.9,art:'tor'});if(WA.neu)WA.neu(q);}   // Tor von innen geöffnet: wie wandOffen, aber ohne Brand und ohne filmischen Moment (nicht mehr Momente als heute)
     const n=fehlt();hinweis(s===0?o.name+' genommen: '+NUTZ[o.typ]+'.'+(att===0?n?' Noch '+n+(n>1?' Orte':' Ort')+' und der Markt.':' Jetzt den Markt!':''):ART[o.typ][1]+' ist verloren!');
   }
   function nutzen(o,dt,fremd){   // Vorteil nur für die Seite, die den Ort in dieser Schlacht erobert oder zurückerobert hat (Moritz 27.12.): am Anfang wirkt nichts
@@ -223,7 +223,7 @@ function markerUpdate(t){
       if(ag){ringSetzen(u.auraR,sX[u.genId],sZ[u.genId],0,AURA_R,AURA_R,.35);u.auraR.material.opacity=.3+.1*Math.sin(t*.004);}}
   });
   const S=sel>=0?U[sel]:null,wipp=Math.sin(t*.008)*.35;
-  destPfeil.visible=false;ZM.frame(t);VORM.frame(t);MP.frame();
+  destPfeil.visible=false;ZM.frame(t);VORM.frame(t);MP.frame();if(SBILD)SBILD.frame();
   const Z=S&&!gone(S)?(S.atkT>=0?U[S.atkT]:(S.fBef>=0?U[S.fBef]:null)):null;
   if(Z&&!gone(Z)&&phase==='schlacht'){zielPfeil.visible=true;zielPfeil.position.set(Z.cx,H(Z.cx,Z.cz)+9.5+wipp,Z.cz);}
   else zielPfeil.visible=false;

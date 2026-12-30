@@ -170,7 +170,7 @@ function plan(o={}){
   P.hoehe=(x,z)=>{let h=P.rohhoehe(x,z);
     let best=9,by=0;for(let i=1;i<pfad.length;i++){const a=pfad[i-1],b=pfad[i],[d,t]=strecke(x,z,[a[0],a[2]],[b[0],b[2]]);if(d<best){best=d;by=lerp(a[1],b[1],t);}}
     if(best<6&&x>GX+6.2){const k=best<2.2?1:1-(best-2.2)/3.8;h+=(by-h)*k*k*(3-2*k);}
-    for(const r of P.rampen){const[d,t]=strecke(x,z,r.von,r.nach),w=r.breite/2,rd=r.damm?4.5:.9;if(d<w+rd&&t>0&&t<1){let k=d<w?1:1-(d-w)/rd;if(r.damm){k=k*k*(3-2*k);if(h>lerp(r.von[2],r.nach[2],t))continue;}h+=(lerp(r.von[2],r.nach[2],t)-h)*k;}}
+    for(const r of P.rampen){if(r.damm&&!P.mitDamm)continue;const[d,t]=strecke(x,z,r.von,r.nach),w=r.breite/2,rd=r.damm?4.5:.9;if(d<w+rd&&t>0&&t<1){let k=d<w?1:1-(d-w)/rd;if(r.damm){k=k*k*(3-2*k);if(h>lerp(r.von[2],r.nach[2],t))continue;}h+=(lerp(r.von[2],r.nach[2],t)-h)*k;}}
     return h;};
 
   /* ---- Türme ---- */

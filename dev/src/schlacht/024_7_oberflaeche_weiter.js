@@ -65,7 +65,7 @@ function uiBauen(){
       d.querySelector('.n').textContent=u.name;
       karten.push({i,d,ring:d.querySelector('.ring'),num:d.querySelector('.ring i'),zi:d.querySelector('.zst use'),zt:d.querySelector('.zst span'),
         bar:d.querySelector('.zbar i'),gz:d.querySelector('.gz'),gu:d.querySelector('.gz use'),sn:d.querySelector('.stz b'),mu:d.querySelector('.mud i'),mk:d.querySelector('.mk')});
-      langDruck(d,()=>{const jt=performance.now(),dp=KTIPP.i===i&&jt-KTIPP.t<380;KTIPP.i=i;KTIPP.t=jt;if(dp){KTIPP.t=0;infoId=-1;select(i);kameraHin(U[i]);return;}if(innerHeight<=500&&sel===i&&infoId!==i){infoId=i;return;}if(infoId>=0&&innerHeight<=500)infoId=-1;select(i);},()=>select(i,true));   // Handy: das kleine i fehlt dort, zweites Antippen der gewählten Karte zeigt die Einzelheiten
+      langDruck(d,()=>{const jt=performance.now(),dp=KTIPP.i===i&&jt-KTIPP.t<380;KTIPP.i=i;KTIPP.t=jt;if(dp){KTIPP.t=0;infoId=-1;select(i);kameraHin(U[i]);return;}if(innerHeight<=500&&sel===i&&infoId!==i){infoId=i;return;}if(infoId>=0&&innerHeight<=500)infoId=-1;select(sel===i&&selM.size===1&&innerHeight>500?-1:i);},()=>select(i,true));   // Handy: das kleine i fehlt dort, zweites Antippen der gewählten Karte zeigt die Einzelheiten
       langDruck(d.querySelector('.gz'),()=>gruppeWaehlen(U[i].grp,i),()=>select(i,true));   // Zeichen: immer die ganze Gruppe
       {const ib=d.querySelector('.info');const auf=ev=>{ev.stopPropagation();ev.preventDefault();infoId=infoId===i?-1:i;};
        ib.addEventListener('pointerdown',ev=>ev.stopPropagation());ib.addEventListener('pointerup',auf);ib.addEventListener('click',ev=>{ev.stopPropagation();ev.preventDefault();});}
