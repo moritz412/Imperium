@@ -8,6 +8,14 @@ const blobMesh=(function(){
   m.frustumCulled=false;m.count=0;m.renderOrder=2;scene.add(m);return m;
 })();
 
+/* gemeinsamer Schatten einer geschlossenen Truppe: weiches Rechteck, 32×32 (4 KB) */
+const TRUPP_N=64,truppMesh=(function(){const D=32,d=new Uint8Array(D*D*4);for(let y=0;y<D;y++)for(let x=0;x<D;x++){const q=Math.pow(Math.pow(Math.abs(x-15.5)/16,4)+Math.pow(Math.abs(y-15.5)/16,4),.25),a=Math.max(0,Math.min(1,(1-q)/.55));d[(y*D+x)*4+3]=Math.round(a*a*(3-2*a)*255);}
+  const t=new THREE.DataTexture(d,D,D,THREE.RGBAFormat,THREE.UnsignedByteType);t.minFilter=t.magFilter=THREE.LinearFilter;t.needsUpdate=true;TEXS.push(t);
+  const g=new THREE.PlaneGeometry(1,1);g.rotateX(-PI/2);
+  const m=new THREE.InstancedMesh(g,new THREE.MeshBasicMaterial({map:t,color:0x140d06,transparent:true,opacity:.34,depthWrite:false,toneMapped:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}),TRUPP_N);
+  m.frustumCulled=false;m.count=0;m.visible=false;m.renderOrder=1.9;scene.add(m);return m;
+})();
+
 /* ---- Teilchen (27.12.): Staub, Rauch, Pulverdampf, Funken, Brocken, Blut. Jedes Teilchen bekommt beim Entstehen Start, Geschwindigkeit, Startzeit,
    Lebensdauer, Größe und Art; Bewegung, Wachsen, Ausblenden, Wind und Licht rechnet der Shader. Zwei Ringpuffer (Wolken / Kleines), je ein Zeichenaufruf,
    hochgeladen wird nur, was neu ist. Weicher Übergang zum Boden aus der gemerkten Bodenhöhe, ohne Tiefendurchlauf.
