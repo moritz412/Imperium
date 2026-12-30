@@ -1,0 +1,6 @@
+S Fuesiliere 1 {"sym":"speer","fern":null,"reich":null,"speer":true,"fo":"linie","np":40,"vorher":"salve","gezuendet":true,"tote30s":3,"schuesse":40,"nachher":"salve","verbraucht":true,"liste":["salve"],"atk":8,"def":9.4,"mor":65,"hp":3}
+S Fuesiliere 2 {"sym":"speer","fern":null,"reich":null,"speer":true,"fo":"linie","np":40,"vorher":"salve","gezuendet":true,"tote30s":3,"schuesse":40,"nachher":"salve","verbraucht":true,"liste":["salve"],"atk":8,"def":9.4,"mor":65,"hp":3}
+S Fuesiliere 3 {"sym":"speer","fern":null,"reich":null,"speer":true,"fo":"linie","np":40,"vorher":"salve","gezuendet":true,"tote30s":3,"schuesse":40,"nachher":"salve","verbraucht":true,"liste":["salve"],"atk":8,"def":9.4,"mor":65,"hp":3}
+ABBRUCH page.evaluate: Target page, context or browser has been closed
+    at /home/runner/work/Imperium/Imperium/dev/tests/ny.js:8:19
+ENDE 124 nach 2400 s
