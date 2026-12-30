@@ -387,7 +387,8 @@ function abbau(){   // Szene, Geometrien, Texturen, Ton, Zuhörer freigeben; gem
   try{if(FERNRT)FERNRT.dispose();}catch(e){}
   for(const m of GMATS)try{m.dispose();}catch(e){}
   for(const k in FAHNTEX)FAHNTEX[k].dispose();for(const g of FAHNGEOS)g.dispose();
-  for(const x of TEXS)try{x.dispose();}catch(e){}
+  for(const x of TEXS)try{x.dispose();x.onUpdate=null;x.image=null;x.mipmaps=[];}catch(e){}   // Bilddaten loslassen: Wer die Schlacht noch irgendwo festhält, hielt sonst je Schlacht rund 60 MB im Hauptspeicher
+  TEXS.length=0;KIT.length=0;for(const k in BEW)delete BEW[k];
   try{if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null;}}catch(e){}
   try{scene.clear();}catch(e){}
   THREE.ShaderChunk.fog_fragment=FOG0[0];THREE.ShaderChunk.fog_pars_fragment=FOG0[1];THREE.ShaderChunk.fog_vertex=FOG0[2];THREE.ShaderChunk.fog_pars_vertex=FOG0[3];THREE.ShaderChunk.common=COM0;THREE.ShaderChunk.shadowmap_pars_fragment=SCH0;[THREE.ShaderChunk.lights_fragment_begin,THREE.ShaderChunk.shadowmask_pars_fragment,THREE.ShaderChunk.aomap_fragment]=LFB0;for(const k of['lambert','phong','physical']){delete THREE.ShaderLib[k].uniforms.uSonK;delete THREE.ShaderLib[k].uniforms.uSonP;}try{NACHB.weg();SPIEGEL.weg();SONNE.weg();}catch(e){}

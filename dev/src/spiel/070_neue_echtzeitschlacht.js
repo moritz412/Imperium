@@ -176,7 +176,7 @@ function eschStart(args){
   }).catch(err=>{LS.weg();console.warn('Echtzeitschlacht nicht gestartet, alte Schlacht',err);if(ESCH&&ESCH.api===api)eschAbbruch(args);});
 }
 function eschAbbau(){   // Szene und Oberfläche der neuen Schlacht abbauen, Kampagne wiederherstellen
-  const E=ESCH;ESCH=null;
+  const E=ESCH;ESCH=null;try{TIPP.sApi=TIPP.men=null;}catch(e){}
   try{if(E&&E.api)E.api.abbau();}catch(e){console.warn('Abbau',e);}
   BATTLE=null;CV=CAM;
   const r=$('#esch');r.hidden=true;r.textContent='';r.removeAttribute('style');
