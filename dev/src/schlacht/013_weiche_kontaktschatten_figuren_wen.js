@@ -255,14 +255,19 @@ function landFahne(pid,farbe,gold){const L=LANDFAHNE[pid],key='L'+pid+farbe+(gol
   const t=new THREE.CanvasTexture(cv);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return FAHNTEX[key]=t;}
 function fahnenStoff(tex,hoch){
   const m=new THREE.MeshLambertMaterial({map:tex,alphaTest:.5,side:THREE.DoubleSide});
-  m.onBeforeCompile=sh=>{sh.uniforms.uWT=UWT;
-    sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nuniform float uWT;')
-    .replace('#include <begin_vertex>',hoch?`#include <begin_vertex>
+  m.onBeforeCompile=sh=>{sh.uniforms.uWT=UWT;sh.uniforms.uKam=ULU.uKam;   // cameraPosition bleibt bei Lambert in r128 leer
+    /* 30.12.: aus 70–110 m kaum zu erkennen – das Tuch wächst mit dem Abstand (ab 35 m, höchstens um 45 %), bleibt am Mast bzw. Querholz hängen und leuchtet im Gegenlicht etwas nach */
+    sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nuniform float uWT;uniform vec3 uKam;')
+    .replace('#include <begin_vertex>',`#include <begin_vertex>
+float gr=1.0+.45*smoothstep(35.0,95.0,length(uKam-modelMatrix[3].xyz));`+(hoch?`
 float fk=.5-position.y/1.65;
-transformed.z+=(sin(position.y*2.6+uWT*2.6)*.12+sin(position.x*4.0+uWT*1.7)*.05+.10)*fk;`:`#include <begin_vertex>
+transformed.z+=(sin(position.y*2.6+uWT*2.6)*.12+sin(position.x*4.0+uWT*1.7)*.05+.10)*fk;
+transformed.x*=min(gr,1.2);transformed.y=.51-(.51-transformed.y)*gr;`:`
 float fk=(position.x+.975)/1.95;
-transformed.z+=(sin(position.x*3.4-uWT*6.0)*.16+sin(position.y*4.0+uWT*3.3)*.06)*fk;
-transformed.y-=fk*fk*.12;`);};
-  m.customProgramCacheKey=()=>'fahne2'+(hoch?1:0);GMATS.push(m);return m;
+transformed.z+=(sin(position.x*3.4-uWT*6.0)*.16+sin(position.y*4.0+uWT*3.3)*.06)*fk*gr;
+transformed.y-=fk*fk*.12;
+transformed.x=(transformed.x+.75)*gr-.75;transformed.y=.5-(.5-transformed.y)*gr;`));
+    sh.fragmentShader=sh.fragmentShader.replace('#include <emissivemap_fragment>',NACHT?'#include <emissivemap_fragment>':'#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*.16;');};
+  m.customProgramCacheKey=()=>'fahne4'+(hoch?1:0);GMATS.push(m);return m;
 }
 
