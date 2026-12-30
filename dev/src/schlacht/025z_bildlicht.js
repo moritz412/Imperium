@@ -90,6 +90,7 @@ void main(){vec3 c=texture2D(t,vU).rgb;if(!(dot(c,vec3(1.))<1.e4))c=vec3(.05);  
   const rt=(w,h,p)=>{p=p||{};const o={minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat,type:p.f?THREE.HalfFloatType:THREE.UnsignedByteType,depthBuffer:!!p.tiefe,stencilBuffer:!!p.tiefe/* Tiefe+Stempel: sonst 16 Bit (r128), Streifen auf Trittspuren */,encoding:p.szene?THREE.sRGBEncoding:THREE.LinearEncoding},R=p.ms&&gl2?new THREE.WebGLMultisampleRenderTarget(w,h,o):new THREE.WebGLRenderTarget(w,h,o);if(R.samples)R.samples=p.ms;
     if(p.dt){R.depthTexture=new window.THREE.DepthTexture(w,h);R.depthTexture.format=THREE.DepthStencilFormat;R.depthTexture.type=THREE.UnsignedInt248Type;R.depthTexture.minFilter=R.depthTexture.magFilter=THREE.NearestFilter;}return R;};
   const weg=()=>{for(const x of[A,B,C,D,E1,E2,G])if(x){if(x.depthTexture)x.depthTexture.dispose();x.dispose();}A=B=C=D=E1=E2=G=null;W=0;},pass=(m,z)=>{q.material=m;renderer.setRenderTarget(z);renderer.render(sc,cam);},v=new THREE.Vector3(),vv=new THREE.Vector3(),vz=new THREE.Vector2();
+  let aoK=1,strK=1;   // iPad und Handy: Raumverschattung und Strahlen blenden aus, ohne ein Ziel neu anzulegen oder ein Programm zu übersetzen
   const aoAn=()=>hdr&&grafikName==='hoch'&&sp<1&&BQ.get('ao')!=='0';
   function ziele(g){
     weg();W=g.x;H_=g.y;const px=W*H_,aoN=aoAn();
@@ -110,19 +111,22 @@ void main(){vec3 c=texture2D(t,vU).rgb;if(!(dot(c,vec3(1.))<1.e4))c=vec3(.05);  
     const g=renderer.getDrawingBufferSize(new THREE.Vector2());if(g.x!==W||g.y!==H_||!A)ziele(g);
     const ac=renderer.autoClear;UNB.value=1;renderer.setRenderTarget(A);renderer.render(scene,camera);const sa=renderer.shadowMap.autoUpdate;renderer.shadowMap.autoUpdate=false;
     if(hdr&&!geprueft){geprueft=true;const x=renderer.getContext(),e=x.checkFramebufferStatus(x.FRAMEBUFFER);if(e!==x.FRAMEBUFFER_COMPLETE){console.warn('HDR nicht möglich',e);renderer.setRenderTarget(null);renderer.shadowMap.autoUpdate=sa;hdrSetzen(false);weg();return;}}
-    if(E1&&aoAn()){const P=camera.projectionMatrix.elements,U=mAO.uniforms;U.d.value=A.depthTexture;U.pr.value.set(camera.near,camera.far,1/P[0],1/P[5]);U.res.value.set(W,H_);U.px.value.set(1/E1.width,1/E1.height);U.sk.value=P[5]*.5*E1.height;pass(mAO,E1);
+    if(KNAPP&&hdr){if(sp>0&&aoK>0)aoK=Math.max(0,aoK-.04);if(sp>1&&strK>0)strK=Math.max(0,strK-.04);}
+    if(E1&&(KNAPP?aoK>0:aoAn())){const P=camera.projectionMatrix.elements,U=mAO.uniforms;U.d.value=A.depthTexture;U.pr.value.set(camera.near,camera.far,1/P[0],1/P[5]);U.res.value.set(W,H_);U.px.value.set(1/E1.width,1/E1.height);U.sk.value=P[5]*.5*E1.height;pass(mAO,E1);
       mAOw.uniforms.t.value=E1.texture;mAOw.uniforms.d.value.set(1/E1.width,0);pass(mAOw,E2);mAOw.uniforms.t.value=E2.texture;mAOw.uniforms.d.value.set(0,1/E1.height);pass(mAOw,E1);}
     mHell.uniforms.t.value=A.texture;mHell.uniforms.p.value.set(1/W,1/H_);pass(mHell,B);
-    let k=0;const ziel_=hdr?mHdr:mEnd;if(!NACHT&&DECK<.5&&sp<2){v.copy(camera.position).addScaledVector(SD,1000).project(camera);const vor=camera.getWorldDirection(vv).dot(SD);if(vor>.05&&Math.abs(v.x)<2.4&&v.y<3){mStrahl.uniforms.t.value=B.texture;mStrahl.uniforms.s.value.set(v.x*.5+.5,v.y*.5+.5);ziel_.uniforms.m.value.copy(mStrahl.uniforms.s.value);pass(mStrahl,D);k=Math.min(1,(vor-.05)*2.2)*(HINT?1.1:TAGZ===1?.75:1.0);}}
-    for(const n of NACHT?[1,2.4,5]:sp>1?[1.6]:[1,2.4]){mWeich.uniforms.t.value=B.texture;mWeich.uniforms.d.value.set(n/B.width,0);pass(mWeich,C);mWeich.uniforms.t.value=C.texture;mWeich.uniforms.d.value.set(0,n/B.height);pass(mWeich,B);}
+    let k=0;const ziel_=hdr?mHdr:mEnd;if(!NACHT&&DECK<.5&&(KNAPP&&hdr?strK>0:sp<2)){v.copy(camera.position).addScaledVector(SD,1000).project(camera);const vor=camera.getWorldDirection(vv).dot(SD);if(vor>.05&&Math.abs(v.x)<2.4&&v.y<3){mStrahl.uniforms.t.value=B.texture;mStrahl.uniforms.s.value.set(v.x*.5+.5,v.y*.5+.5);ziel_.uniforms.m.value.copy(mStrahl.uniforms.s.value);pass(mStrahl,D);k=Math.min(1,(vor-.05)*2.2)*(HINT?1.1:TAGZ===1?.75:1.0)*strK;}}
+    for(const n of NACHT?[1,2.4,5]:sp>1&&!(KNAPP&&hdr)?[1.6]:[1,2.4]){mWeich.uniforms.t.value=B.texture;mWeich.uniforms.d.value.set(n/B.width,0);pass(mWeich,C);mWeich.uniforms.t.value=C.texture;mWeich.uniforms.d.value.set(0,n/B.height);pass(mWeich,B);}
     const E=ziel_.uniforms;E.t.value=A.texture;E.b.value=B.texture;E.s.value=D.texture;E.k.value=OPT.besuch?k*.3:k;
-    if(hdr){stimmungSetzen(E);E.f.value.copy(SUNC).lerp(new window.THREE.Color(1,.82,.55),.4);E.g.value=NACHT?2.2:OPT.besuch?.55:.9;E.a.value=E1?E1.texture:null;E.ao.value=OPT.besuch?.85:1;E.px.value.set(1/W,1/H_);}
+    if(hdr){stimmungSetzen(E);E.f.value.copy(SUNC).lerp(new window.THREE.Color(1,.82,.55),.4);E.g.value=NACHT?2.2:OPT.besuch?.55:.9;E.a.value=E1?E1.texture:null;E.ao.value=(OPT.besuch?.85:1)*aoK;E.px.value.set(1/W,1/H_);}
     else{E.f.value.setRGB(1,.80,.52);E.g.value=NACHT?2.6:OPT.besuch?.65:1.15;}
     renderer.setRenderTarget(null);pass(ziel_,null);renderer.shadowMap.autoUpdate=sa;};
   return{zeichne,
     setze(x){stufeN=grafikName;an=x&&!tot;hdrSetzen(an&&hdrKann());weg();},
     aus(){if(fest)return;   // zu wenig Bilder: erst die Raumverschattung, dann Strahlen und zweites Weichzeichnen, dann das ganze Nachbild
+      if(KNAPP&&hdr){if(sp<2)sp=sp===0&&aoAn()?1:2;return;}   // 30.12.: nie mitten im Kampf auf den alten Lichtweg. Das übersetzte alle Programme neu (Stillstand) und änderte das Licht sichtbar
       if(hdr&&sp===0&&aoAn()){sp=1;weg();return;}if(hdr&&sp<2){sp=2;weg();return;}tot=true;an=false;hdrSetzen(false);weg();},
-    zwang(x){fest=true;tot=false;sp=0;an=x!==false;hdrSetzen(an&&hdrKann());weg();},
-    get an(){return an&&!tot;},get info(){return{hdr,ao:!!E1,ms,stufe:sp,look:LOOK.n,w:W,h:H_};},
+    vorab(n){if(fest||!hdr||tot)return;sp=n;aoK=n>0?0:1;strK=n>1?0:1;weg();},   // Entscheidung vor der Schlacht (026b), noch unter dem Ladeschirm
+    zwang(x){fest=true;tot=false;sp=0;aoK=strK=1;an=x!==false;hdrSetzen(an&&hdrKann());weg();},
+    get an(){return an&&!tot;},get mehr(){return an&&!tot&&!(KNAPP&&hdr&&sp>1);},get info(){return{hdr,ao:!!E1,ms,stufe:sp,look:LOOK.n,w:W,h:H_};},
     weg(){weg();geo.dispose();for(const m of[mKopie,mHell,mWeich,mStrahl,mEnd,mHdr,mAO,mAOw])m.dispose();THREE.ShaderChunk.tonemapping_pars_fragment=TP0;}};})();
