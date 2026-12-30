@@ -1,0 +1,1 @@
+[{"n": "ww", "c": "SCHRIFT=1 node -r ./cloud.js weltwahl_t.js"}, {"n": "smoke", "c": "node -r ./cloud.js smoke.js"}, {"n": "kamp", "c": "node -r ./cloud.js kampagnen_t.js"}, {"n": "titel", "c": "node -r ./cloud.js titel_t.js"}]
