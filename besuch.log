@@ -1,0 +1,19 @@
+PLAN klein {"v":1,"ort":"Roma","saat":11,"kultur":"rom","epoche":0,"groesse":1,"festung":{"stufe":0,"art":"stein"},"viertel":{"markt":{"w":null,"s":0},"handwerk":{"w":null,"s":0},"heer":{"w":null,"s":1},"geist":{"w":null,"s":1}},"wahrzeichen":[],"schaeden":{},"stimmung":"ruhe","jahreszeit":"sommer","wetter":"regen"}
+PLAN gross {"v":1,"ort":"Roma","saat":11,"kultur":"rom","epoche":0,"groesse":3,"festung":{"stufe":3,"art":"stein"},"viertel":{"markt":{"w":"volk","s":3},"handwerk":{"w":"waffen","s":2},"heer":{"w":"fuss","s":3},"geist":{"w":"glaube","s":3}},"wahrzeichen":["amphi","aquae"],"schaeden":{},"stimmung":"ruhe","jahreszeit":"sommer","wetter":"regen"}
+PASS Stadtplan liest nur (Spielstand unverändert)
+PASS gleicher Stand -> gleicher Plan
+PASS zwei Spielstände -> zwei verschiedene Pläne
+PASS nur Rom in der Antike unterstützt
+PASS Zustände aus dem Spielstand: Hunger, Bau, Fest  ["hunger",true,"fest"]
+SPEICHER vor {"geo":205,"tex":33,"prog":35,"heapMB":254,"enc":3000,"tm":0,"bel":1,"sh":false}
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.waitForFunction: Timeout 900000ms exceeded.
+    at /home/runner/work/Imperium/Imperium/dev/tests/stadtbesuch_t.js:50:13 {
+  name: 'TimeoutError'
+}
+
+Node.js v22.23.5
+ENDE 1 nach 1076 s

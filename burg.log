@@ -1,0 +1,4 @@
+ABBRUCH page.waitForFunction: Timeout 240000ms exceeded.
+    at seite (/home/runner/work/Imperium/Imperium/dev/tests/burg_t.js:4:320)
+    at async /home/runner/work/Imperium/Imperium/dev/tests/burg_t.js:9:8
+ENDE 1 nach 248 s
