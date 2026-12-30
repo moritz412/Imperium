@@ -1,0 +1,234 @@
+PASS 37 Kampagnen vorhanden  37
+PASS caesar: Start, Verweise, Bilder  []
+PASS caesar: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":70,"heimat":0}
+PASS caesar: Bauziele nach heutigen Regeln möglich  []
+PASS caesar: Aufgabenkette (12 Schritte) bis zum Sieg  "win"
+PASS caesar: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":12,"hauptstadtWeg":null}
+PASS caesar: keine Fehler in Konsole und Texten  []
+PASS republik: Start, Verweise, Bilder  []
+PASS republik: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":8,"heimat":0}
+PASS republik: Bauziele nach heutigen Regeln möglich  []
+PASS republik: Aufgabenkette (13 Schritte) bis zum Sieg  "win"
+PASS republik: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":3,"hauptstadtWeg":null}
+PASS republik: keine Fehler in Konsole und Texten  []
+PASS hannibal: Start, Verweise, Bilder  []
+PASS hannibal: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":51,"heimat":0}
+PASS hannibal: Bauziele nach heutigen Regeln möglich  []
+PASS hannibal: Aufgabenkette (10 Schritte) bis zum Sieg  "win"
+PASS hannibal: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":9,"hauptstadtWeg":null}
+PASS hannibal: keine Fehler in Konsole und Texten  []
+PASS karl: Start, Verweise, Bilder  []
+PASS karl: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":169,"heimat":0}
+PASS karl: Bauziele nach heutigen Regeln möglich  []
+PASS karl: Aufgabenkette (12 Schritte) bis zum Sieg  "win"
+PASS karl: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":17,"hauptstadtWeg":null}
+PASS karl: keine Fehler in Konsole und Texten  []
+PASS wikinger: Start, Verweise, Bilder  []
+PASS wikinger: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":-17,"heimat":0}
+PASS wikinger: Bauziele nach heutigen Regeln möglich  []
+PASS wikinger: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS wikinger: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":3,"hauptstadtWeg":null}
+PASS wikinger: keine Fehler in Konsole und Texten  []
+PASS kleopatra: Start, Verweise, Bilder  []
+PASS kleopatra: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":77,"heimat":0}
+PASS kleopatra: Bauziele nach heutigen Regeln möglich  []
+PASS kleopatra: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS kleopatra: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":6,"hauptstadtWeg":null}
+PASS kleopatra: keine Fehler in Konsole und Texten  []
+PASS kaleb: Start, Verweise, Bilder  []
+PASS kaleb: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":71,"heimat":0}
+PASS kaleb: Bauziele nach heutigen Regeln möglich  []
+PASS kaleb: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS kaleb: 20 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":20,"res":null,"why":"","provs":8,"hauptstadtWeg":null}
+PASS kaleb: Hauptstadt hält 20 Runden ohne Handeln  null
+PASS kaleb: keine Fehler in Konsole und Texten  []
+PASS augustus: Start, Verweise, Bilder  []
+PASS augustus: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":97,"heimat":0}
+PASS augustus: Bauziele nach heutigen Regeln möglich  []
+PASS augustus: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS augustus: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":22,"hauptstadtWeg":null}
+PASS augustus: keine Fehler in Konsole und Texten  []
+PASS cuauhtemoc: Start, Verweise, Bilder  []
+PASS cuauhtemoc: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":60,"heimat":0}
+PASS cuauhtemoc: Bauziele nach heutigen Regeln möglich  []
+PASS cuauhtemoc: Aufgabenkette (7 Schritte) bis zum Sieg  "win"
+PASS cuauhtemoc: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":2,"hauptstadtWeg":null}
+PASS cuauhtemoc: keine Fehler in Konsole und Texten  []
+PASS hundert: Start, Verweise, Bilder  []
+PASS hundert: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":217,"heimat":0}
+PASS hundert: Bauziele nach heutigen Regeln möglich  []
+PASS hundert: Aufgabenkette (7 Schritte) bis zum Sieg  "win"
+PASS hundert: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":25,"hauptstadtWeg":null}
+PASS hundert: keine Fehler in Konsole und Texten  []
+PASS harun: Start, Verweise, Bilder  []
+PASS harun: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":184,"heimat":0}
+PASS harun: Bauziele nach heutigen Regeln möglich  []
+PASS harun: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS harun: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":34,"hauptstadtWeg":null}
+PASS harun: keine Fehler in Konsole und Texten  []
+PASS saladin: Start, Verweise, Bilder  []
+PASS saladin: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":39,"heimat":0}
+PASS saladin: Bauziele nach heutigen Regeln möglich  []
+PASS saladin: Aufgabenkette (10 Schritte) bis zum Sieg  "win"
+PASS saladin: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":6,"hauptstadtWeg":null}
+PASS saladin: keine Fehler in Konsole und Texten  []
+PASS mongolen: Start, Verweise, Bilder  []
+PASS mongolen: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":0,"heimat":118}
+PASS mongolen: Bauziele nach heutigen Regeln möglich  []
+PASS mongolen: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS mongolen: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":6,"hauptstadtWeg":null}
+PASS mongolen: keine Fehler in Konsole und Texten  []
+PASS mansa: Start, Verweise, Bilder  []
+PASS mansa: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":96,"heimat":0}
+PASS mansa: Bauziele nach heutigen Regeln möglich  []
+PASS mansa: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS mansa: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":7,"hauptstadtWeg":null}
+PASS mansa: keine Fehler in Konsole und Texten  []
+PASS venedig: Start, Verweise, Bilder  []
+PASS venedig: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":0,"heimat":54}
+PASS venedig: Bauziele nach heutigen Regeln möglich  []
+PASS venedig: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS venedig: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":3,"hauptstadtWeg":null}
+PASS venedig: keine Fehler in Konsole und Texten  []
+PASS suleiman: Start, Verweise, Bilder  []
+PASS suleiman: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":628,"heimat":0}
+PASS suleiman: Bauziele nach heutigen Regeln möglich  []
+PASS suleiman: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS suleiman: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":40,"hauptstadtWeg":null}
+PASS suleiman: keine Fehler in Konsole und Texten  []
+PASS napoleon: Start, Verweise, Bilder  []
+PASS napoleon: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":172,"heimat":0}
+PASS napoleon: Bauziele nach heutigen Regeln möglich  []
+PASS napoleon: Aufgabenkette (10 Schritte) bis zum Sieg  "win"
+PASS napoleon: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":33,"hauptstadtWeg":null}
+PASS napoleon: keine Fehler in Konsole und Texten  []
+PASS kastilien: Start, Verweise, Bilder  []
+PASS kastilien: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":132,"heimat":0}
+PASS kastilien: Bauziele nach heutigen Regeln möglich  []
+PASS kastilien: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS kastilien: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":11,"hauptstadtWeg":null}
+PASS kastilien: keine Fehler in Konsole und Texten  []
+PASS portugal: Start, Verweise, Bilder  []
+PASS portugal: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":0,"heimat":68}
+PASS portugal: Bauziele nach heutigen Regeln möglich  []
+PASS portugal: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS portugal: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":4,"hauptstadtWeg":null}
+PASS portugal: keine Fehler in Konsole und Texten  []
+PASS ostindien: Start, Verweise, Bilder  []
+PASS ostindien: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":0,"heimat":82}
+PASS ostindien: Bauziele nach heutigen Regeln möglich  []
+PASS ostindien: Aufgabenkette (10 Schritte) bis zum Sieg  "win"
+PASS ostindien: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":3,"hauptstadtWeg":null}
+PASS ostindien: keine Fehler in Konsole und Texten  []
+PASS akbar: Start, Verweise, Bilder  []
+PASS akbar: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":48,"heimat":0}
+PASS akbar: Bauziele nach heutigen Regeln möglich  []
+PASS akbar: Aufgabenkette (10 Schritte) bis zum Sieg  "win"
+PASS akbar: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":5,"hauptstadtWeg":null}
+PASS akbar: keine Fehler in Konsole und Texten  []
+PASS pachacutec: Start, Verweise, Bilder  []
+PASS pachacutec: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":59,"heimat":0}
+PASS pachacutec: Bauziele nach heutigen Regeln möglich  []
+PASS pachacutec: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS pachacutec: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":1,"hauptstadtWeg":null}
+PASS pachacutec: keine Fehler in Konsole und Texten  []
+PASS usa: Start, Verweise, Bilder  []
+PASS usa: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":79,"heimat":0}
+PASS usa: Bauziele nach heutigen Regeln möglich  []
+PASS usa: Aufgabenkette (10 Schritte) bis zum Sieg  "win"
+PASS usa: 20 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":20,"res":null,"why":"","provs":1,"hauptstadtWeg":null}
+PASS usa: Hauptstadt hält 20 Runden ohne Handeln  null
+PASS usa: keine Fehler in Konsole und Texten  []
+PASS nuernberg: Start, Verweise, Bilder  []
+PASS nuernberg: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":0,"heimat":44}
+PASS nuernberg: Bauziele nach heutigen Regeln möglich  []
+PASS nuernberg: Aufgabenkette (11 Schritte) bis zum Sieg  "win"
+PASS nuernberg: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":1,"hauptstadtWeg":null}
+PASS nuernberg: keine Fehler in Konsole und Texten  []
+PASS berlin: Start, Verweise, Bilder  []
+PASS berlin: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":1,"heimat":63}
+PASS berlin: Bauziele nach heutigen Regeln möglich  []
+PASS berlin: Aufgabenkette (11 Schritte) bis zum Sieg  "win"
+PASS berlin: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":3,"hauptstadtWeg":null}
+PASS berlin: keine Fehler in Konsole und Texten  []
+PASS nobunaga: Start, Verweise, Bilder  []
+PASS nobunaga: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":0,"heimat":55}
+PASS nobunaga: Bauziele nach heutigen Regeln möglich  []
+PASS nobunaga: Aufgabenkette (12 Schritte) bis zum Sieg  "win"
+PASS nobunaga: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":1,"hauptstadtWeg":null}
+PASS nobunaga: keine Fehler in Konsole und Texten  []
+PASS temujin: Start, Verweise, Bilder  []
+PASS temujin: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":0,"heimat":134}
+PASS temujin: Bauziele nach heutigen Regeln möglich  []
+PASS temujin: Aufgabenkette (10 Schritte) bis zum Sieg  "win"
+PASS temujin: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":1,"hauptstadtWeg":null}
+PASS temujin: keine Fehler in Konsole und Texten  []
+PASS dreibund: Start, Verweise, Bilder  []
+PASS dreibund: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":36,"heimat":0}
+PASS dreibund: Bauziele nach heutigen Regeln möglich  []
+PASS dreibund: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS dreibund: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":1,"hauptstadtWeg":null}
+PASS dreibund: keine Fehler in Konsole und Texten  []
+PASS atahualpa: Start, Verweise, Bilder  []
+PASS atahualpa: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":0,"heimat":34}
+PASS atahualpa: Bauziele nach heutigen Regeln möglich  []
+PASS atahualpa: Aufgabenkette (11 Schritte) bis zum Sieg  "win"
+PASS atahualpa: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":1,"hauptstadtWeg":null}
+PASS atahualpa: keine Fehler in Konsole und Texten  []
+PASS yisunsin: Start, Verweise, Bilder  []
+PASS yisunsin: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":1,"heimat":0}
+PASS yisunsin: Bauziele nach heutigen Regeln möglich  []
+PASS yisunsin: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS yisunsin: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":3,"hauptstadtWeg":null}
+PASS yisunsin: keine Fehler in Konsole und Texten  []
+PASS kublai: Start, Verweise, Bilder  []
+PASS kublai: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":93,"heimat":0}
+PASS kublai: Bauziele nach heutigen Regeln möglich  []
+PASS kublai: Aufgabenkette (11 Schritte) bis zum Sieg  "win"
+PASS kublai: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":12,"hauptstadtWeg":null}
+PASS kublai: keine Fehler in Konsole und Texten  []
+PASS zhenghe: Start, Verweise, Bilder  []
+PASS zhenghe: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":261,"heimat":0}
+PASS zhenghe: Bauziele nach heutigen Regeln möglich  []
+PASS zhenghe: Aufgabenkette (10 Schritte) bis zum Sieg  "win"
+PASS zhenghe: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":16,"hauptstadtWeg":null}
+PASS zhenghe: keine Fehler in Konsole und Texten  []
+PASS naresuan: Start, Verweise, Bilder  []
+PASS naresuan: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":0,"heimat":50}
+PASS naresuan: Bauziele nach heutigen Regeln möglich  []
+PASS naresuan: Aufgabenkette (8 Schritte) bis zum Sieg  "win"
+PASS naresuan: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":1,"hauptstadtWeg":null}
+PASS naresuan: keine Fehler in Konsole und Texten  []
+PASS haudenosaunee: Start, Verweise, Bilder  []
+PASS haudenosaunee: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":0,"heimat":26}
+PASS haudenosaunee: Bauziele nach heutigen Regeln möglich  []
+PASS haudenosaunee: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS haudenosaunee: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":1,"hauptstadtWeg":null}
+PASS haudenosaunee: keine Fehler in Konsole und Texten  []
+PASS tzitzi: Start, Verweise, Bilder  []
+PASS tzitzi: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":-4,"heimat":0}
+PASS tzitzi: Bauziele nach heutigen Regeln möglich  []
+PASS tzitzi: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS tzitzi: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":1,"hauptstadtWeg":null}
+PASS tzitzi: keine Fehler in Konsole und Texten  []
+PASS amanirenas: Start, Verweise, Bilder  []
+PASS amanirenas: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":0,"heimat":27}
+PASS amanirenas: Bauziele nach heutigen Regeln möglich  []
+PASS amanirenas: Aufgabenkette (9 Schritte) bis zum Sieg  "win"
+PASS amanirenas: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":3,"hauptstadtWeg":null}
+PASS amanirenas: keine Fehler in Konsole und Texten  []
+PASS askia: Start, Verweise, Bilder  []
+PASS askia: Sold-Bilanz zu Beginn nicht tief im Minus  {"bilanz":0,"heimat":81}
+PASS askia: Bauziele nach heutigen Regeln möglich  []
+PASS askia: Aufgabenkette (8 Schritte) bis zum Sieg  "win"
+PASS askia: 8 Runden ohne Handeln, in den ersten 8 nicht verloren  {"r":8,"res":null,"why":"","provs":1,"hauptstadtWeg":null}
+PASS askia: keine Fehler in Konsole und Texten  []
+PASS Jede Kampagne hat mindestens zwei zusätzliche Entscheidungen, Orte der Heeresziele gültig  {"o":[],"ohne":[]}
+PASS Schonfrist: nur fremde Mächte, nur 20 Runden, nur USA und Kaleb  {"schon":[true,false],"nach":false,"fremd":false,"voll":134,"soll":134,"log":true,"w":[134,67,7,0,0]}
+PASS Heimat-Sold läuft nach dem Sieg in 20 Runden aus, mit Meldung  {"schon":[true,false],"nach":false,"fremd":false,"voll":134,"soll":134,"log":true,"w":[134,67,7,0,0]}
+PASS Entscheidung mit Kosten: ohne Gold nichts, mit Gold Heer, nur einmal  {"arm":true,"heer":true,"gold":400,"einmal":true,"moschee":true,"islam":"islam","fakt":3,"bund":[0,1]}
+PASS Mansa Musa: Lehmmoschee in Niani baubar, Glaube passt zur Pilgerfahrt  [true,"islam"]
+PASS Portugal: drei Faktoreien möglich  3
+Dauer 204 s
+231/231
+ENDE 0 nach 205 s
