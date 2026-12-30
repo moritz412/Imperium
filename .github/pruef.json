@@ -1,0 +1,1 @@
+[{"n": "burg", "c": "NUR='^(vorn|seite|hinten|graben|graben2|rand2_8|turm_kt_nw|turm_zt_no)$' node -r ./cloud.js be_burg_bild.js nach hoehe"}]
