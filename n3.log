@@ -1,0 +1,13 @@
+PASS hoehe2 Naht: Höhenunterschied < 0,05 m, keine Lücke  {"n":18206,"gross":0,"luecke":0,"wo":[-79.3,-48.7],"netze":4}
+Zahlen hoehe2 uebergang {"d":0,"c":0,"geo":143,"tex":70}
+Stufen hoehe2 uebergang 0/0/611
+Zahlen hoehe2 feld {"d":761666,"c":171,"geo":143,"tex":70}
+Stufen hoehe2 feld 0/0/623
+Zahlen hoehe2 klumpen {"d":711600,"c":159,"geo":143,"tex":70}
+Stufen hoehe2 klumpen 0/0/622
+Zahlen hoehe2 drinnen {"d":744085,"c":173,"geo":143,"tex":70}
+Stufen hoehe2 drinnen 0/0/623
+Zahlen hoehe2 hof {"d":692838,"c":158,"geo":143,"tex":70}
+Stufen hoehe2 hof 0/0/623
+PASS Keine Seitenfehler  []
+ENDE 0 nach 97 s
