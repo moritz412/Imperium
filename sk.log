@@ -1,0 +1,7 @@
+PASS sturm eigene Truppen im Bild 6/6 {"n":6,"da":6,"L":[["Krieger I",683,572,1],["Miliz",477,578,1],["Krieger II",271,578,1],["Schwertkämpfer",890,570,1],["Plänkler",578,634,1],["Adlige Reiter",65,578,1]]}
+PASS mauer0 eigene Truppen im Bild 6/6 {"n":6,"da":6,"L":[["Krieger I",684,451,1],["Miliz",474,425,1],["Krieger II",263,404,1],["Schwertkämpfer",892,466,1],["Plänkler",578,451,1],["Adlige Reiter",53,412,1]]}
+PASS abwehr eigene Truppen im Bild 6/6 {"n":6,"da":6,"L":[["Krieger I",684,436,1],["Miliz",475,438,1],["Krieger II",264,429,1],["Schwertkämpfer",894,442,1],["Plänkler",578,458,1],["Adlige Reiter",54,422,1]]}
+PASS feld eigene Truppen im Bild 6/6 {"n":6,"da":6,"L":[["Krieger I",684,455,1],["Miliz",475,458,1],["Krieger II",266,449,1],["Schwertkämpfer",892,461,1],["Plänkler",578,497,1],["Adlige Reiter",55,443,1]]}
+PASS burg eigene Truppen im Bild 9/11 {"n":11,"da":9,"L":[["Speermiliz I",903,524,1],["Huskarle I",699,527,1],["Hellebardiere I",495,533,1],["Speersergeanten",292,533,1],["Huskarle II",950,628,1],["Hellebardiere II",715,629,1],["Speermiliz II",480,634,1],["Armbrustschützen I",793,442,1],["Armbrustschützen II",402,447,1],["Gefolge des Grafen",597,787,0],["Torsionsgeschütze",-692,798,0]]}
+FEHLER 0
+ENDE 0 nach 224 s
