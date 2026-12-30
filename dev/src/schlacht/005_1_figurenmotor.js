@@ -34,10 +34,10 @@ const F2=(()=>{
 const SKIN=`
 attribute vec4 aBone;attribute vec4 aWeight;attribute vec4 aAnim;attribute vec4 aAnimAlt;attribute vec4 aLoop;attribute vec4 aVG;
 uniform float uTime;uniform highp sampler2D uAnimTex;uniform vec2 uTexSize;uniform float uZeile;uniform float uLooks;uniform float uDuenn;attribute vec4 aTon;
-vec4 bTex(float bone,float row,float k){return texture2D(uAnimTex,vec2((bone*4.0+k+0.5)/uTexSize.x,(row+0.5)/uTexSize.y));}
+vec4 bTex(float bone,float row,float k){return texture2D(uAnimTex,vec2((bone*3.0+k+0.5)/uTexSize.x,(row+0.5)/uTexSize.y));}
 mat4 bMat(float bone,float r0,float r1,float fr){
-  return mat4(mix(bTex(bone,r0,0.0),bTex(bone,r1,0.0),fr),mix(bTex(bone,r0,1.0),bTex(bone,r1,1.0),fr),
-              mix(bTex(bone,r0,2.0),bTex(bone,r1,2.0),fr),mix(bTex(bone,r0,3.0),bTex(bone,r1,3.0),fr));}
+  vec4 a=mix(bTex(bone,r0,0.0),bTex(bone,r1,0.0),fr),b=mix(bTex(bone,r0,1.0),bTex(bone,r1,1.0),fr),c=mix(bTex(bone,r0,2.0),bTex(bone,r1,2.0),fr);
+  return mat4(a.x,b.x,c.x,0.0,a.y,b.y,c.y,0.0,a.z,b.z,c.z,0.0,a.w,b.w,c.w,1.0);}   // drei Zeilen je Knochen, die vierte ist immer 0 0 0 1
 mat4 skinClip(vec4 an,float lp){
   float fLen=an.y;float fT=max(uTime-an.z,0.0)*an.w*30.0;float fA;float fB;
   if(lp>0.5){fT=mod(fT,fLen);fA=floor(fT);fB=mod(fA+1.0,fLen);}
@@ -67,19 +67,25 @@ float rk=smoothstep(0.0,0.5,hw)*smoothstep(1.0,0.45,position.y),ph=6.2832*fract(
 if(aLoop.w>0.5){float sx=mod(aLoop.w,256.0)/200.0-0.635,sz=floor(aLoop.w/256.0)/200.0-0.635,hh=max(transformed.y-0.45,0.0);transformed.x+=sx*hh;transformed.z+=sz*hh;transformed.y-=length(vec2(sx,sz))*0.15*clamp(transformed.y,0.0,1.0);}`;   // Treffer (aLoop.w): Oberkörper gibt nach, die Unterschenkel bleiben stehen
 
 const DUENN_AN=BQ.get('duenn')!=='0',UDUENN={value:0};   // halbe Mindestbreite je Meter Entfernung, je Bild gesetzt (025z)
+/* iPad und Handy: Nach dem Hochladen wird die Kopie im Hauptspeicher frei (nach einem Grafikverlust wird die Seite ohnehin neu geladen) */
+function loslassen(t){if(KNAPP)t.onUpdate=()=>{const b=t.image;t.onUpdate=null;if(b&&b.getContext)b.width=b.height=0;t.image={width:1,height:1,depth:1};};return t;}
 let BLOCK=0;const GEW={value:null},WERK={value:null};   // Zeilen je Haltungsblock (b2_zivil); Webstruktur fuer Stoff in der Naehe (pc/figur2/gewebe.py, Vorlage KI-erzeugt mit Gemini)
-function bewegung(d,b64){if(d.block)BLOCK=d.block;   // b2_*.json -> Animations-Textur (4 Spalten je Knochen, three-Achsen) wie bisher
-  const nb=d.bones.length,Q=new Int16Array(b64(d.q)),H=new Float32Array(b64(d.hip)),FR=d.frei?new Float32Array(b64(d.frei)):null,nf=FR?d.bones.filter(b=>b.p===-2).length:0,F=new Float32Array(d.h*nb*16),R=new Float32Array(nb*9),X=new Float32Array(nb*3),J=d.j;
+/* Bewegungstextur; „niedrig“ und „mittel“ in halber Genauigkeit (halber Speicher, höchstens rund 1 mm Abweichung), „hoch“ unverändert genau */
+function bewegungsTextur(A){const halb=BILD_STUFE==='niedrig'||BILD_STUFE==='mittel';let D=A.f;
+  if(halb){const I=new Int32Array(D.buffer,D.byteOffset,D.length);D=new Uint16Array(I.length);for(let i=0;i<I.length;i++){const x=I[i],e=(x>>>23&255)-112;D[i]=x>>>16&32768|(e<=0?0:Math.min(31743,(e<<10|x>>>13&1023)+(x>>>12&1)));}}
+  const t=new THREE.DataTexture(D,A.w,A.h,THREE.RGBAFormat,halb?THREE.HalfFloatType:THREE.FloatType);t.minFilter=t.magFilter=THREE.NearestFilter;t.generateMipmaps=false;t.flipY=false;t.needsUpdate=true;return loslassen(t);}
+function bewegung(d,b64){if(d.block)BLOCK=d.block;   // b2_*.json -> Animations-Textur (3 Zeilen je Knochen, three-Achsen) wie bisher
+  const nb=d.bones.length,Q=new Int16Array(b64(d.q)),H=new Float32Array(b64(d.hip)),FR=d.frei?new Float32Array(b64(d.frei)):null,nf=FR?d.bones.filter(b=>b.p===-2).length:0,F=new Float32Array(d.h*nb*12),R=new Float32Array(nb*9),X=new Float32Array(nb*3),J=d.j;
   for(let f=0;f<d.h;f++)for(let i=0;i<nb;i++){
     const o=(f*nb+i)*4,x=Q[o]/32767,y=Q[o+1]/32767,z=Q[o+2]/32767,w=Q[o+3]/32767,r=i*9,p=d.bones[i].p,j=J[i];
     R[r]=1-2*(y*y+z*z);R[r+1]=2*(x*y-z*w);R[r+2]=2*(x*z+y*w);R[r+3]=2*(x*y+z*w);R[r+4]=1-2*(x*x+z*z);R[r+5]=2*(y*z-x*w);R[r+6]=2*(x*z-y*w);R[r+7]=2*(y*z+x*w);R[r+8]=1-2*(x*x+y*y);
     if(p===-2)for(let k=0;k<3;k++)X[i*3+k]=FR[(f*nf+i-nb+nf)*3+k];   // Zusatzknochen (Muskete, Sehne, Pfeil): eigene Lage je Bild
     else if(p<0)for(let k=0;k<3;k++)X[i*3+k]=H[f*3+k];
     else{const a=j[0]-J[p][0],b=j[1]-J[p][1],c=j[2]-J[p][2],s=p*9;for(let k=0;k<3;k++)X[i*3+k]=X[p*3+k]+R[s+k*3]*a+R[s+k*3+1]*b+R[s+k*3+2]*c;}
-    const t=[0,1,2].map(k=>X[i*3+k]-R[r+k*3]*j[0]-R[r+k*3+1]*j[1]-R[r+k*3+2]*j[2]),e=(f*nb+i)*16;
+    const t=[0,1,2].map(k=>X[i*3+k]-R[r+k*3]*j[0]-R[r+k*3+1]*j[1]-R[r+k*3+2]*j[2]),e=(f*nb+i)*12;
     // Blender (x,y,z) -> three (x,z,-y): M'=C M C^T
-    F[e]=R[r];F[e+1]=R[r+6];F[e+2]=-R[r+3];F[e+4]=R[r+2];F[e+5]=R[r+8];F[e+6]=-R[r+5];F[e+8]=-R[r+1];F[e+9]=-R[r+7];F[e+10]=R[r+4];F[e+12]=t[0];F[e+13]=t[2];F[e+14]=-t[1];F[e+15]=1;}
-  return{w:nb*4,h:d.h,f:F};}
+    F[e]=R[r];F[e+1]=R[r+2];F[e+2]=-R[r+1];F[e+3]=t[0];F[e+4]=R[r+6];F[e+5]=R[r+8];F[e+6]=-R[r+7];F[e+7]=t[2];F[e+8]=-R[r+3];F[e+9]=-R[r+5];F[e+10]=R[r+4];F[e+11]=-t[1];}
+  return{w:nb*3,h:d.h,f:F};}
 function geometrie(s,b64,schatten,von){
   if(s.billig&&grafikName==='niedrig')s=s.billig;   // Stufe niedrig: Nahfigur mit den alten Kosten
   const g=new THREE.BufferGeometry(),q=new Uint16Array(b64(s.pos)),p=new Float32Array(s.n*3),n3=new Int8Array(b64(s.nrm)),n4=new Int8Array(s.n*4);
@@ -271,7 +277,7 @@ reflectedLight.directSpecular+=directionalLights[0].color*(diffuseColor.rgb*.55+
   const d=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking});
   d.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>'+SKIN).replace('#include <begin_vertex>',SKMAT+'\nvec3 transformed=(skM*vec4(position,1.0)).xyz;'+SPREIZ);};
   d.customProgramCacheKey=()=>'f2d';m.userData.depth=d;return m;}
-return{leer,bewegung,geometrie,texturen,material,UDUENN};})();
+return{leer,bewegung,bewegungsTextur,loslassen,geometrie,texturen,material,UDUENN};})();
 const WAG_LENKER={kelt:'G2_mann',sichel:'G5_mann',cn:'G6_mann',ind:'G5_mann',kyr:'G0_mann'};   // Lenker des Streitwagens
 const BEW={};   // Kampfart -> {clips, tex, gr}
 let PFK=-1,EFK=-1;     // Kit-Index des Pferdes (Paket P_pferd) / des Elefanten (Paket E_elefant)

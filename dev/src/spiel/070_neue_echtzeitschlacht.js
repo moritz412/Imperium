@@ -204,7 +204,7 @@ function eschGenSchicksal(B,fh){
 }
 function eschEnde(r){
   const E=ESCH;if(!E||E.fertig)return;E.fertig=true;eschFeldherr=r.feldherr||null;
-  if(E.args.frei){eschAbbau();E.args.frei.ende(r);return;}
+  if(E.args.frei){eschAbbau();try{GSTUFE.sauber();}catch(e){}E.args.frei.ende(r);return;}
   const B=E.B,P=S.prov[B.ti],rz=!!r.rueckzug,winSide=(!rz&&r.sieg)?0:1,attWin=winSide===B.attSide;
   let gar=0,milN=0,best=null;const rk0=(u,add)=>rankOf({xp:(u.xp||0)-add})<rankOf(u)?u:null;   // Rang gestiegen?
   for(const e of r.einheiten){
@@ -221,7 +221,7 @@ function eschEnde(r){
   try{const b=r.burg&&r.burg.ergebnis;if(b&&attWin){const c=PROV_DEF[B.ti].city||PROV_DEF[B.ti].name;if(b.wahl==='feuer')P.ms=Math.max(P.ms||0,.8);
     addLog({abzug:`Die Besatzung von ${c} durfte frei abziehen.`,feuer:`Der Bergfried von ${c} ist ausgebrannt. Die Burg muss instand gesetzt werden.`,sturm:`Der Bergfried von ${c} wurde gestürmt, die letzte Besatzung ist gefangen.`,leer:`Der Bergfried von ${c} stand leer.`}[b.wahl]||`Die Burg ${c} ist gefallen.`,true,winSide===0?'good':'bad');}}catch(e){console.warn('Burg',e);}
   try{LOGB.schlacht(E.args,r);}catch(e){console.warn('Schlachtprotokoll',e);}
-  eschAbbau();try{schlachtHeim(E.args);}catch(e){}
+  eschAbbau();try{GSTUFE.sauber();}catch(e){}try{schlachtHeim(E.args);}catch(e){}
   if(E.args.lager){const L=E.args.lager;try{eschGenSchicksal(B,eschFeldherr);}catch(er){}const res=reliefBattle(E.args.a,B.ti,{win:attWin,am:L.m0[0],dm:L.m0[1]});removeEmpty();if(res)res.feldherr=eschFeldherr;refreshOwnership();refresh();B.done(res);return;}
   if(E.args.hinter){const{x,e,m0,uns}=E.args.hinter,gut=winSide===0;try{eschGenSchicksal(B,eschFeldherr);}catch(er){}const v=ambushFolge(x,e,uns?!gut:gut,m0[0],m0[1]);removeEmpty();refreshOwnership();refresh();
     if(uns){showModal(`${heroHtml(gut?'battle_win':'battle_lose',S.turn,true)}<h2>${gut?'Der Hinterhalt ist zerschlagen':'Die Straße gehört ihnen'}</h2><p>${gut?`Sie hatten eine Kolonne erwartet. ${esc(genOf(e).n)} hat ihnen eine Schlacht gegeben.`:'Zwischen den Hängen war kein Platz zum Fliehen. Wenige kommen zurück.'}</p><div class="stats"><div><span>Eigene Verluste</span><b>${zahl(v.le)}</b></div><div><span>Verluste des Feindes</span><b>${zahl(v.lx)}</b></div></div>`,[{label:'Weiter',cls:'primary',fn:()=>B.done()}]);return;}

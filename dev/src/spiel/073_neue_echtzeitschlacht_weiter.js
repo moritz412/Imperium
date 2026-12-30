@@ -372,11 +372,11 @@ function renderFacGrid0(){
    Jetzt wird gesichert, die Grafikstufe eine Stufe gesenkt und nach einem Tipp genau dort weitergespielt; aus einer Schlacht heraus beim Stand davor. */
 const GWEG='imperium.weiter';
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();if(document.getElementById('grafikWeg'))return;try{LOGB.verlust('Gerät hat den Grafikspeicher genommen');}catch(x){}renderer.render=()=>{};   // nichts mehr zeichnen: Three.js lüde sonst nach der Rückkehr alles neu hoch, obwohl gleich neu geladen wird (daher die Zeile „texImage2D“ in alten Protokollen)
-  let k=null,inS=false;
-  try{inS=!!ESCH;if(FREI||!S||S.mp)k=null;else if(inS)k=readSave(KEY_BATTLE)?KEY_BATTLE:KEY_AUTO;else{if(!busy)save(KEY_AUTO);k=KEY_AUTO;}if(k)sessionStorage.setItem(GWEG,k);}catch(x){}
-  let runter=false;try{if(GFX.q==='hoch'||GFX.q==='mittel'){GFX.q=GFX.q==='hoch'?'mittel':'leicht';GFX.v=2;gfxSave();runter=true;}}catch(x){}
+  let k=null,inS=false,frei=false;
+  try{inS=!!ESCH;if(FREI)frei=freiMerken();if(FREI||!S||S.mp)k=null;else if(inS)k=readSave(KEY_BATTLE)?KEY_BATTLE:KEY_AUTO;else{if(!busy)save(KEY_AUTO);k=KEY_AUTO;}if(k)sessionStorage.setItem(GWEG,k);}catch(x){}
+  let stufe='';try{stufe=GSTUFE.sturz();}catch(x){}
   const d=document.createElement('div');d.id='grafikWeg';d.style.cssText='position:fixed;inset:0;z-index:100000;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center;background:#14100cf2;color:#f2e6cc;font:500 19px/1.4 "Alegreya Sans",sans-serif';
-  d.innerHTML=`<h2 style="margin:0;font:700 34px/1.1 Alegreya,serif;color:#ffe6ae">Die Grafik wurde angehalten</h2><p style="margin:0;max-width:460px">Das Gerät brauchte den Speicher.${k?inS?' Du kannst direkt vor der Schlacht weiterspielen.':' Dein Spiel ist gesichert.':''}${runter?' Die Grafik läuft jetzt eine Stufe sparsamer.':''}</p><button style="margin-top:8px;padding:15px 38px;border:0;border-radius:10px;font:700 22px/1 Alegreya,serif;color:#241708;background:linear-gradient(#f3d694,#b98a3f)">Weiterspielen</button>`;
+  d.innerHTML=`<h2 style="margin:0;font:700 34px/1.1 Alegreya,serif;color:#ffe6ae">Die Grafik wurde angehalten</h2><p style="margin:0;max-width:460px">Das Gerät brauchte den Speicher.${k?inS?' Du kannst direkt vor der Schlacht weiterspielen.':' Dein Spiel ist gesichert.':frei?' Der Aufbau deiner Freien Schlacht ist gemerkt.':''}</p><p style="margin:0;max-width:460px">${stufe}</p><button style="margin-top:8px;padding:15px 38px;border:0;border-radius:10px;font:700 22px/1 Alegreya,serif;color:#241708;background:linear-gradient(#f3d694,#b98a3f)">Weiterspielen</button>`;
   d.querySelector('button').onclick=()=>location.reload();document.body.appendChild(d);});
 function grafikWeiter(){try{const k=sessionStorage.getItem(GWEG);if(!k)return null;sessionStorage.removeItem(GWEG);const s=readSave(k);return s&&!s.over?s:null;}catch(e){return null;}}
 function showStart(){try{applyUiTheme(true);}catch(e){}
@@ -406,7 +406,7 @@ $('#loading').hidden=true;
 requestAnimationFrame(frame);
 function boot(data){
   const s=data&&data.save?parseSave(data.save):null;
-  if(s)loadGame(s);else{showStart();const gw=grafikWeiter();if(gw){const los=()=>setTimeout(()=>{try{loadGame(gw);}catch(e){console.warn('Weiter',e);}},60);if(document.readyState==='complete')los();else addEventListener('load',los,{once:true});}}
+  if(s)loadGame(s);else{showStart();const gw=grafikWeiter(),fr=!gw&&sessionStorage.getItem(GWEG+'.frei');if(!gw&&!fr)setTimeout(()=>{try{GSTUFE.frage();}catch(e){}},2500);if(gw||fr){const los=()=>setTimeout(()=>{try{if(gw)loadGame(gw);else freiWeiter();}catch(e){console.warn('Weiter',e);}},60);if(document.readyState==='complete')los();else addEventListener('load',los,{once:true});}}
 }
 try{window.claude?.hot?.snapshot?.(()=>({save:S?JSON.parse(JSON.stringify(S)):null}));}catch(e){}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
