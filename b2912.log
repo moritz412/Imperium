@@ -1,0 +1,106 @@
+PASS start_6  Startmenü, Zufall aus start_1..9
+PASS start_7  Startmenü, Zufall aus start_1..9
+PASS start_8  Startmenü, Zufall aus start_1..9
+PASS start_9  Startmenü, Zufall aus start_1..9
+PASS 98 Schlüssel in PKREG, alle dekodierbar
+     fam_zwist_a1: Familienereignis „zwist“
+     fam_enkel_a1: Familienereignis „enkel“
+     fam_exil_a1: Diplomatie/Hof-Rat (sysImg)
+     fam_fremdheirat_a1: Familienereignis „fremdheirat“
+     fam_lehen_a1: Familienereignis „lehen“
+     fam_onkelmacht_a1: Familienereignis „onkelmacht“
+     fam_personalunion_a1: Diplomatie/Hof-Rat (sysImg)
+     fam_regentschaft_a1: Familienereignis „regentschaft“
+     fam_tochterhilfe_a1: Familienereignis „tochterhilfe“
+     ev_erbstreit_china_a1: heroImg('ev_erbstreit') in der Antike, Kultur chinesisch
+     ev_erbstreit_indien_a1: heroImg('ev_erbstreit') in der Antike, Kultur indisch
+     ev_gelehrte_china_a1: heroImg('ev_gelehrte') in der Antike, Kultur chinesisch
+     ev_gelehrte_indien_a1: heroImg('ev_gelehrte') in der Antike, Kultur indisch
+     ev_haendler_china_a1: heroImg('ev_haendler') in der Antike, Kultur chinesisch
+     ev_haendler_indien_a1: heroImg('ev_haendler') in der Antike, Kultur indisch
+     ev_heirat_china_a1: heroImg('ev_heirat') in der Antike, Kultur chinesisch
+     ev_heirat_indien_a1: heroImg('ev_heirat') in der Antike, Kultur indisch
+     ev_krank_china_a1: heroImg('ev_krank') in der Antike, Kultur chinesisch
+     ev_krank_indien_a1: heroImg('ev_krank') in der Antike, Kultur indisch
+     ev_thron_china_a1: heroImg('ev_thron') in der Antike, Kultur chinesisch
+     ev_thron_indien_a1: heroImg('ev_thron') in der Antike, Kultur indisch
+     hof_szene_a1: Hof, Ämter (persisch)
+     hof_szene_a2: Hof, Ämter (griechisch)
+     hof_szene_a3: Hof, Ämter (keltisch)
+     hof_szene_a4: Hof, Ämter (indisch)
+     ke_brunnen_x1: Kette „salz“, erstes Glied
+     ke_buch_m1: Kette „buch“, erstes Glied
+     ke_buch_n1: Kette „buch“, erstes Glied
+     ke_geisel_a1: Kette „geisel“, erstes Glied
+     ke_geisel_m1: Kette „geisel“, erstes Glied
+     ke_geldwechsler_m1: Kette „bank“, erstes Glied
+     ke_geldwechsler_n1: Kette „bank“, erstes Glied
+     ke_kanal_a1: Kette „kanal“, erstes Glied
+     ke_kanal_m1: Kette „kanal“, erstes Glied
+     ke_kanal_n1: Kette „kanal“, erstes Glied
+     ke_ketten_a1: Kette „rebell“, erstes Glied
+     ke_ketten_m1: Kette „rebell“, erstes Glied
+     ke_ketten_n1: Kette „rebell“, erstes Glied
+     ke_urkunde_a1: Kette „eid“, erstes Glied
+     ke_urkunde_m1: Kette „eid“, erstes Glied
+     ke_urkunde_n1: Kette „eid“, erstes Glied
+     ke_vier_alte_a1: Kette „stadt“, erstes Glied
+     ke_vier_alte_m1: Kette „stadt“, erstes Glied
+     ke_vier_alte_n1: Kette „stadt“, erstes Glied
+     ke_vorzimmer_a1: Kette „gesandt“, erstes Glied
+     ke_vorzimmer_m1: Kette „gesandt“, erstes Glied
+     ke_vorzimmer_n1: Kette „gesandt“, erstes Glied
+     ke_weber_n1: Kette „weber“, erstes Glied
+     amb_wahl_a1: Ambition wählen, Hintergrund
+     amb_wahl_n1: Ambition wählen, Hintergrund
+     amb_wertung_a1: Wertungsblatt
+     amb_bauen_a1: Ambition „Ein Zeitalter des Bauens“
+     amb_bauen_m1: Ambition „Ein Zeitalter des Bauens“
+     amb_bauen_n1: Ambition „Ein Zeitalter des Bauens“
+     amb_grenze_a1: Ambition „Keinen Fußbreit“
+     amb_grenze_m1: Ambition „Keinen Fußbreit“
+     amb_grenze_n1: Ambition „Keinen Fußbreit“
+     amb_haefen_a1: Ambition „Häfen an jeder Küste“
+     amb_haefen_m1: Ambition „Häfen an jeder Küste“
+     amb_haefen_n1: Ambition „Häfen an jeder Küste“
+     amb_wahl_m1: Ambition wählen, Hintergrund
+     amb_werke_a1: Ambition „Werke für die Ewigkeit“
+     amb_werke_m1: Ambition „Werke für die Ewigkeit“
+     amb_werke_n1: Ambition „Werke für die Ewigkeit“
+     amb_wertung_m1: Wertungsblatt
+     amb_wertung_n1: Wertungsblatt
+     kr_koalition_n1: Krise koal, Vorzeichen; Krise koal
+     kr_nach_gut_a1: Krise, Nachspiel
+     kr_nach_gut_m1: Krise, Nachspiel
+     kr_nach_gut_n1: Krise, Nachspiel
+     kr_nach_schlecht_a1: Krise, Nachspiel
+     kr_nach_schlecht_m1: Krise, Nachspiel
+     kr_nach_schlecht_n1: Krise, Nachspiel
+     kr_vorzeichen_bruch_a1: Krise bruch, Vorzeichen
+     kr_vorzeichen_bruch_m1: Krise bruch, Vorzeichen
+     kr_vorzeichen_bruch_n1: Krise bruch, Vorzeichen
+     kr_vorzeichen_konf_n1: Krise konf, Vorzeichen
+     kr_vorzeichen_pest_m1: Krise pest, Vorzeichen
+     kr_vorzeichen_sturm_a1: Krise sturm, Vorzeichen
+     kr_vorzeichen_sturm_m1: Krise sturm, Vorzeichen
+     kr_vorzeichen_sturm_n1: Krise sturm, Vorzeichen
+     ruhm_ansi_x1: Berühmte Schlachten „Ansi“
+     ruhm_azcapotzalco_x1: Berühmte Schlachten „Azcapotzalco“
+     ruhm_gaillard_x1: Berühmte Schlachten „Château Gaillard“
+     ruhm_gaugamela_x1: Berühmte Schlachten „Gaugamela“
+     ruhm_handan_x1: Berühmte Schlachten „Handan“
+     ruhm_hastings_x1: Berühmte Schlachten „Hastings“
+     ruhm_konstantinopel_x1: Berühmte Schlachten „Konstantinopel“
+     ruhm_nagashino_x1: Berühmte Schlachten „Nagashino“
+     ruhm_panipat_x1: Berühmte Schlachten „Panipat“
+     ruhm_saragossa_x1: Berühmte Schlachten „Saragossa“
+     ruhm_syrakus_x1: Berühmte Schlachten „Syrakus“
+     ruhm_talas_x1: Berühmte Schlachten „Am Talas“
+     ruhm_tondibi_x1: Berühmte Schlachten „Tondibi“
+     ruhm_waterloo_x1: Berühmte Schlachten „Waterloo“
+     ruhm_wien_x1: Berühmte Schlachten „Wien“
+PASS jeder neue Schlüssel hat eine Stelle  ohne Stelle: fam_geisel_a1 fam_verlobung_a1
+PASS Rückfälle  {"hof":true,"china":true}
+PASS Keine Seitenfehler
+BILDER OK
+ENDE 0 nach 184 s
