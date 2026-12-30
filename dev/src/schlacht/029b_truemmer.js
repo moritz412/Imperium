@@ -39,7 +39,7 @@ const TRM=(()=>{
     for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const a=Q[j*(nu+1)+i],b=Q[j*(nu+1)+i+1],c=Q[(j+1)*(nu+1)+i],d=Q[(j+1)*(nu+1)+i+1];for(const t of[[a,c,b],[b,c,d]]){if(t.some(q=>!q))continue;_a.set(t[1][0]-t[0][0],t[1][1]-t[0][1],t[1][2]-t[0][2]);_b.set(t[2][0]-t[0][0],t[2][1]-t[0][1],t[2][2]-t[0][2]);_a.cross(_b).normalize();if(_a.y<0)_a.negate();_c.set(farbe).multiplyScalar(zw(.8,1.12));for(const q of t){B.P.push(q[0],q[1],q[2]);B.N.push(_a.x,_a.y,_a.z);B.C.push(_c.r,_c.g,_c.b);}}}
     return netz(B,false);}
   /* Risse: dunkle, gezackte Spalten auf der Außenseite; pt(l,y)->Weltpunkt auf der Mauerfläche */
-  function risse(pt,hw,yu,yo,stufe,seed){saat(seed);const B=neu();for(let k=0;k<(stufe>1?6:3);k++){let l=zw(-hw*.8,hw*.8),y=yo-zw(.1,1);for(let s=0;s<7&&y>yu+.4;s++){const l2=l+zw(-.45,.45),y2=y-zw(.35,.9);stab(B,pt(l,y),pt(l2,y2),stufe>1?.085:.05,0x2a241c,1);l=l2;y=y2;}}
+  function risse(pt,hw,yu,yo,stufe,seed){saat(seed);const B=neu();for(let k=0;k<(stufe>1?6:3);k++){let l=zw(-hw*.8,hw*.8),y=yo-zw(.1,1);for(let s=0;s<7&&y>yu+.4;s++){const l2=l+zw(-.45,.45),y2=y-zw(.35,.9);stab(B,pt(l,y),pt(l2,y2),stufe>1?.06:.035,0x4a4136,1);l=l2;y=y2;}}
     if(stufe>1)for(let k=0;k<16;k++){const q=pt(zw(-hw*.45,hw*.45),yo-zw(1.2,3.4));brocken(B,q[0],q[1],q[2],zw(.14,.34),0x4a4136);}
     return netz(B,false);}
   /* Faschinen, Erdkörbe und Balken; nach Höhe sortiert, damit die Füllung sichtbar von unten wächst. P: [x,y,z,dreh,art] */

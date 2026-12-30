@@ -37,24 +37,27 @@ var BRE=BU?(()=>{
   /* ================= Bild ================= */
   let gruppe=null;const G=()=>{if(!gruppe){gruppe=new THREE.Group();scene.add(gruppe);}return gruppe;};
   const welt=(x,z)=>BU.toW(x,z),wp=(L,d,l,y)=>{const p=pkt(L,d,l),w=welt(p[0],p[1]);return[w[0],y==null?H(w[0],w[1]):y,w[1]];};
-  const gemerkt=new Map();   // Netz -> Urzustand der Ecken
-  const kerben=()=>{for(const[m,U0]of gemerkt){const p=m.geometry.attributes.position,a=m.geometry.attributes.aU;for(let i=0;i<p.count;i++){p.setY(i,U0.y[i]);if(a)a.setY(i,U0.v[i]);}}
-    for(const e of o.br){if(!e.stufe)continue;const m=BU.R.meshes[P.ringe.findIndex(r=>r.id===BU.WERTE.RF[e.q.ring])];if(!m)continue;const p=m.geometry.attributes.position,a=m.geometry.attributes.aU;
-      let U0=gemerkt.get(m);if(!U0){U0={y:new Float32Array(p.count),v:new Float32Array(p.count),k:0};for(let i=0;i<p.count;i++){U0.y[i]=p.getY(i);if(a)U0.v[i]=a.getY(i);}
-        for(let i=0;a&&i+2<p.count;i+=3){const j=[i,i+1,i+2],u=j.find(x=>j.some(y=>Math.abs(p.getY(x)-p.getY(y))>1&&Math.abs(p.getX(x)-p.getX(y))<.05&&Math.abs(p.getZ(x)-p.getZ(y))<.05));if(u==null)continue;const v=j.find(y=>y!==u&&Math.abs(p.getY(u)-p.getY(y))>1);U0.k=(a.getY(u)-a.getY(v))/(p.getY(u)-p.getY(v));break;}gemerkt.set(m,U0);}
-      const{L,hb,q}=e,oben=q.oben-Y0,yi=e.yi-Y0,hw=e.hw,rau=l=>{const s=Math.sin(Math.floor(l/.8+40)*12.9898+e.i*7.1)*43758.5453;return s-Math.floor(s);};
-      for(let i=0;i<p.count;i++){const dx=p.getX(i)-L.x,dz=p.getZ(i)-L.z,d=dx*L.n[0]+dz*L.n[1],l=dx*L.t[0]+dz*L.t[1],al=Math.abs(l);if(Math.abs(d)>hb+1.5||al>hw+1.3)continue;
-        const rand=Math.max(0,(al-hw*.55)/(hw*.45+1.3));let cap;
-        if(e.stufe===1)cap=oben-.05+(rau(l)*.9-.25)+rand*rand*1.6;
-        else if(e.stufe===2){const t=Math.max(0,1-al/(hw+.6));cap=oben+.4-(oben-yi)*.5*Math.sqrt(t)+(rau(l)-.5)*1.1;}
-        else cap=yi+.55+rau(l)*.7+Math.pow(rand,2.2)*(oben-yi);
-        const y=U0.y[i];if(y>cap){p.setY(i,cap);if(a)a.setY(i,U0.v[i]+(cap-y)*U0.k);}}}
-    for(const[m]of gemerkt){m.geometry.attributes.position.needsUpdate=true;if(m.geometry.attributes.aU)m.geometry.attributes.aU.needsUpdate=true;m.geometry.computeBoundingSphere();}};
+  const heil=new Map();   // Netz -> heile Fassung
+  /* Zinnen weg, Ausbruch, Bresche: Die Mauerflächen am Abschnitt werden fein zerlegt und auf eine zackige Oberkante heruntergesetzt (das Netz hat dort sonst keine Ecken) */
+  const kerben=()=>{for(const[m,g0]of heil)if(m.geometry!==g0){m.geometry.dispose();m.geometry=g0;}
+    const je=new Map();for(const e of o.br){if(!e.stufe)continue;const m=BU.R.meshes[P.ringe.findIndex(r=>r.id===BU.WERTE.RF[e.q.ring])];if(!m)continue;(je.get(m)||je.set(m,[]).get(m)).push(e);}
+    for(const[m,E]of je){if(!heil.has(m))heil.set(m,m.geometry);m.geometry=kerbe(heil.get(m),E);}};
+  function kerbe(g0,E){const g=g0.index?g0.toNonIndexed():g0,N=Object.keys(g.attributes),A=N.map(k=>g.attributes[k]),W_=A.reduce((s,a)=>s+a.itemSize,0),ip=N.indexOf('position'),iv=N.indexOf('aU'),ab_=A.map((a,i)=>A.slice(0,i).reduce((s,x)=>s+x.itemSize,0));
+    const ecke=i=>{const v=new Array(W_);A.forEach((a,k)=>{for(let c=0;c<a.itemSize;c++)v[ab_[k]+c]=a.array[i*a.itemSize+c];});return v;},px=ab_[ip],pv=iv<0?-1:ab_[iv]+1,Z=N.map(()=>[]);
+    let vk=0;for(let i=0;pv>=0&&!vk&&i+2<g.attributes.position.count;i+=3){const t=[ecke(i),ecke(i+1),ecke(i+2)];for(const[a,b]of[[0,1],[1,2],[2,0]]){const u=t[a],v=t[b],dy=u[px+1]-v[px+1];if(Math.abs(dy)>1&&Math.abs(u[px]-v[px])<.05&&Math.abs(u[px+2]-v[px+2])<.05){vk=(u[pv]-v[pv])/dy;break;}}}   // Texturhöhe je Meter Mauer
+    const rau=(e,l)=>{const s=Math.sin(Math.floor(l/.75+40)*12.9898+e.i*7.1)*43758.5453;return s-Math.floor(s);};
+    const kappe=(e,l)=>{const q=e.q,oben=q.oben-Y0,yi=e.yi-Y0,hw=e.hw,al=Math.abs(l),rand=Math.max(0,(al-hw*.55)/(hw*.45+1.3));
+      if(e.stufe===1)return oben-.35+(rau(e,l)*1.1-.55)+rand*rand*2;if(e.stufe===2){const t=Math.max(0,1-al/(hw+.6));return oben+.4-(oben-yi)*.55*Math.sqrt(t)+(rau(e,l)-.5)*1.3;}return yi+.55+rau(e,l)*.8+Math.pow(rand,2.2)*(oben-yi);};
+    const lk=(e,v)=>{const dx=v[px]-e.L.x,dz=v[px+2]-e.L.z;return[dx*e.L.n[0]+dz*e.L.n[1],dx*e.L.t[0]+dz*e.L.t[1]];};
+    const gib=(t,e)=>{for(const v of t){const w=v.slice();if(e){const[d,l]=lk(e,w);if(Math.abs(d)<=e.hb+1.5&&Math.abs(l)<=e.hw+1.3){const cap=kappe(e,l),y=w[px+1];if(y>cap){w[px+1]=cap;if(pv>=0)w[pv]+=(cap-y)*vk;}}}A.forEach((a,k)=>{for(let c=0;c<a.itemSize;c++)Z[k].push(w[ab_[k]+c]);});}};
+    const teile=(t,e,tief)=>{const L=t.map(v=>lk(e,v)[1]);let b=0,bd=0;for(let k=0;k<3;k++){const d=Math.abs(L[k]-L[(k+1)%3]);if(d>bd){bd=d;b=k;}}if(bd<=.5||tief>9){gib(t,e);return;}const a=t[b],c=t[(b+1)%3],r=t[(b+2)%3],h=a.map((x,i)=>(x+c[i])/2);teile([a,h,r],e,tief+1);teile([h,c,r],e,tief+1);};
+    for(let i=0;i+2<g.attributes.position.count;i+=3){const t=[ecke(i),ecke(i+1),ecke(i+2)];const e=E.find(e=>{const q=t.map(v=>lk(e,v)),d=q.map(p=>p[0]),l=q.map(p=>p[1]);return Math.max(...d)>=-e.hb-1.5&&Math.min(...d)<=e.hb+1.5&&Math.max(...l)>=-e.hw-1.3&&Math.min(...l)<=e.hw+1.3;});if(e)teile(t,e,0);else gib(t,null);}
+    const n=new THREE.BufferGeometry();N.forEach((k,i)=>n.setAttribute(k,new THREE.BufferAttribute(new A[i].array.constructor(Z[i]),A[i].itemSize,A[i].normalized)));n.computeBoundingSphere();if(g!==g0)g.dispose();return n;}
   const weg=m=>{if(m){G().remove(m);m.geometry.dispose();}};
   function truemmer(e){weg(e.m1);weg(e.m2);e.m1=e.m2=null;if(!e.stufe)return;const{L,hb,hw,q}=e,P_=[],seed=e.i*97+e.stufe;let s=seed+5;const zf=()=>(s=(s*16807)%2147483647)/2147483647;
     const lege=(d,l,r,heb)=>{const w=wp(L,d,l);P_.push([w[0],w[1]+(heb||0)+r*.25,w[2],r]);};
     if(e.stufe<3){for(let k=0;k<(e.stufe===1?18:42);k++)lege(hb+.3+zf()*zf()*3.2,(zf()-.5)*hw*1.7,.14+zf()*zf()*.45);
-      e.m2=TRM.risse((l,y)=>wp(L,hb+.09,l,y),hw,e.yi+.3,q.oben-(e.stufe===2?2.1:.1),e.stufe,seed);G().add(e.m2);}
+      e.m2=TRM.risse((l,y)=>wp(L,hb+.09,l,y),hw,e.yi+.3,e.stufe===1?q.oben-1.1:q.oben-(q.oben-e.yi)*.55-.4,e.stufe,seed);G().add(e.m2);}
     else{for(let k=0;k<170;k++){const d=-e.B+.4+zf()*(e.A+e.B-1),l=(zf()-.5)*2*(hw+.7),rand=Math.abs(l)>hw*.6;lege(d,l,(rand?.3:.14)+zf()*zf()*(rand?.75:.42),-.05);}
       for(let k=0;k<22;k++)lege((zf()-.5)*(hb*2+2),(k%2?1:-1)*(hw+.1+zf()*.6),.45+zf()*.55,zf()*.8);   // Blöcke an den Bruchkanten
       const nu=12,nv=26;e.m2=TRM.decke(nu,nv,(u,v)=>{const l=(u-.5)*2*(hw+1.2),d=-e.B+v*(e.A+e.B),p=pkt(L,d,l),w=welt(p[0],p[1]),y=H(w[0],w[1]);return y-h0(p[0],p[1])>.12||Math.abs(d)<hb+.5?[w[0],y+.06,w[1]]:null;},seed,0x8d8373);G().add(e.m2);}
@@ -67,6 +70,6 @@ var BRE=BU?(()=>{
     const st=Math.min(3,Math.floor(g.f*3+.001));if(st!==g.st_){g.st_=st;weg(g.m2);g.m2=null;if(st){g.m2=TRM.decke(10,22,(u,v)=>{const l=(u-.5)*2*(g.hw-.3+(st<3?0:.5)),d=g.hb+.2+v*(g.kante-g.hb+.6),p=pkt(g.L,d,l),w=welt(p[0],p[1]),lo=h0(p[0],p[1]),hi=g.yAt(d);return hi-lo<.3?null:[w[0],lo+(hi-lo)*(st/3)*.97-(st<3?.3:.02),w[1]];},g.k+st*7,0x6a573c);G().add(g.m2);}}}
   o.bild=()=>{let neu=false;for(const e of o.br){const q=e.q,s=e.offen?3:q.hp<q.max*.34?2:q.hp<q.max*.67?1:0;if(s!==e.stufe){e.stufe=s;truemmer(e);neu=true;}else if(s&&!e.m1&&!e.m2)truemmer(e);}
     if(neu)kerben();for(const g of o.gr){const k=Math.round(g.f*60);if(k!==g.k_){g.k_=k;fuellBild(g);}}};
-  o.bildReset=()=>{for(const e of o.br){weg(e.m1);weg(e.m2);e.m1=e.m2=null;}for(const g of o.gr){weg(g.m1);weg(g.m2);g.m1=g.m2=null;g.k_=0;g.st_=0;}if(gemerkt.size)kerben();};
+  o.bildReset=()=>{for(const e of o.br){weg(e.m1);weg(e.m2);e.m1=e.m2=null;}for(const g of o.gr){weg(g.m1);weg(g.m2);g.m1=g.m2=null;g.k_=0;g.st_=0;}if(heil.size)kerben();};
   o.pkt=pkt;o.h0=h0;o.init();
   return o;})():null;
