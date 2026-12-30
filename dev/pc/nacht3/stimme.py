@@ -28,7 +28,7 @@ from faster_whisper import WhisperModel
 W=WhisperModel("medium",device="cpu",compute_type="int8",download_root=os.path.join(B,"hf","hub"))
 O=os.path.join(J,"mp3");os.makedirs(O,exist_ok=True);G={};gp=os.path.join(J,"guete.json")
 if os.path.exists(gp): G=json.load(open(gp,encoding="utf-8"))
-L=json.load(open(os.path.join(H,"stimme.json"),encoding="utf-8"));probe="probe" in sys.argv
+L=json.load(open(os.path.join(H,next((q for q in sys.argv[1:] if q.endswith(".json")),"stimme.json")),encoding="utf-8"));probe="probe" in sys.argv
 if probe:
     R={}
     for x in sorted(L,key=lambda x:-x.get("alarm",0)): R.setdefault(x["rolle"],[]).append(x)
@@ -56,9 +56,9 @@ for n,x in enumerate(L,1):
             txt=e.read().decode()[:300] if hasattr(e,"read") else repr(e)[:300];print("FEHLER",x["id"],txt,flush=True);time.sleep(3)
             if D.poll() is not None: sys.exit("Dienst abgestuerzt")
             continue
-        q=difflib.SequenceMatcher(None,"".join(norm(x["text"])),"".join(norm(h))).ratio();tempo=len(x["text"])/max(.3,len(y)/sr);s=q-(.06 if not 9<tempo<21 else 0)
+        q=difflib.SequenceMatcher(None,autojunk=False,a="".join(norm(x["text"])),b="".join(norm(h))).ratio();tempo=len(x["text"])/max(.3,len(y)/sr);s=q-(.06 if not 9<tempo<21 else 0)
         if best is None or s>best[0]: best=(s,y,sr,h,v,q,tempo)
         if s>.955: break
-    if best: d=ablegen(best[1],best[2],os.path.join(O,x["id"]+".mp3"));G[x["id"]]=dict(q=round(best[5],3),v=best[4],s=d,tempo=round(best[6],1),gehoert=best[3].strip()[:400]);neu+=1
+    if best: d=ablegen(best[1],best[2],os.path.join(O,x["id"]+".mp3"));G[x["id"]]=dict(q=round(best[5],3),v=best[4],s=d,tempo=round(best[6],1),gehoert=best[3].strip()[:2000]);neu+=1
     if n%5==0 or probe: json.dump(G,open(gp,"w",encoding="utf-8"),ensure_ascii=False);print(f"{n}/{len(L)} {x['id']} {G.get(x['id'],{}).get('q')} {(time.time()-t0)/max(1,neu):.1f} s je Zeile",flush=True)
 json.dump(G,open(gp,"w",encoding="utf-8"),ensure_ascii=False);print("STIMMEN FERTIG",len(G),"schlecht:",[k for k,g in G.items() if g["q"]<.9][:60],flush=True)
