@@ -170,6 +170,7 @@ float mk=tn.b;vec3 tf=mk>.75?vTon2:vTon;float gl=dot(bc,vec3(.3,.59,.11));tf=mix
 ${o.zivil?'tf=mix(tf,vec3(.46,.36,.24),.22);   // Einwohner: gedeckte Faerbung, nie fast schwarz':''}
 float hlt=smoothstep(.2,.4,mk)*smoothstep(.22,.62,dot(tf,vec3(.3,.59,.11)));   // helle Volksfarben: Flecken im Stoff weicher (kein Dalmatiner)
 bc=mix(bc,tf*mix(1.0,.86,hlt)*pow(mix(vec3(gl),bc,.25)*2.35,vec3(mix(1.35,.42,hlt))),smoothstep(.2,.4,mk));bc*=.88+.24*vGr;
+${o.ele?'{float un=1.0-smoothstep(.1,.25,mk),lu=dot(bc,vec3(.3,.59,.11)),gr=un*(1.0-smoothstep(.05,.22,abs(bc.r-bc.b)))*(1.0-smoothstep(.10,.30,lu));bc=mix(bc,vec3(1.12,1.0,.86)*(lu*1.75+.012),gr);}':''}   // 30.12.: Elefantenhaut war fast schwarz und blau – warmes, staubiges Grau
 ${o.zivil?ZIV_GLSL:`{float nf=1.0-smoothstep(14.0,34.0,length(vViewPosition)),lu=dot(bc,vec3(.3,.59,.11)),rg=bc.r/max(bc.g,.004),gb=bc.g/max(bc.b,.004),un=1.0-smoothstep(.1,.25,mk);   // 26.12.: jeder Mann eigene Haut, eigenes Haar, eigener Faltenwurf – gegen den Puppenlook
 gHaut=un*smoothstep(1.35,1.6,rg)*smoothstep(1.12,1.2,gb)*(1.0-smoothstep(1.85,2.5,gb))*smoothstep(.02,.10,lu)*(1.0-step(.5,tr.b));
 float hb=0.0,g2=fract(vGr*5.37+.21),g3=fract(vGr*11.9+.6);
@@ -192,7 +193,7 @@ ${o.zivil?'sl*=.3;':''}
 bc=mix(bc,vec3(.105,.076,.048)*(.7+.6*fl),sl);
 float bl=smoothstep(.50,.60,texture2D(tR,vU2*2.3+vGr*5.1).r*.5+fl*.5)*smoothstep(.45,.75,vGr+vSm.y*.35)*vSm.y*smoothstep(.35,.8,vSm.x);{float zb=smoothstep(.70-.17*vZei,.80-.16*vZei,texture2D(tR,vU2*3.7+vGr*3.3).r*.42+texture2D(tN,vU2*1.9+vGr*6.1).g*.22+fl*.36)*smoothstep(.12,.45,vZei)*smoothstep(.15,.7,vSm.x);bl=max(bl*.6,zb);bc=mix(bc,bc*vec3(.66,.60,.54),vZei*.35*(1.0-.6*gKopf));}if(gKopf*bl>.01)bl*=mix(1.0,.75*smoothstep(.60,.74,nz1(vRu*41.0+vGr*23.0)),gKopf);   // 25.12.: je mehr Treffer ein Mann gab und nahm, desto gezeichneter
 ${OPT.blut===false||o.zivil?'bl=0.0;':''}bc=mix(bc,mix(vec3(.13,.012,.009),vec3(.045,.008,.006),fl),bl*.66);tr.g=mix(tr.g,min(tr.g,.5),bl);tr.b*=1.0-max(bl,sl)*.8;}
-${bildAn('truppen')?'{float fz=smoothstep(16.0,55.0,length(vViewPosition)),ly=dot(bc,vec3(.3,.59,.11));bc=mix(bc,max(vec3(0.0),mix(vec3(ly),bc,1.22))*('+(GKL==='wueste'?'.66':'.80')+'+.14*smoothstep(.2,.4,mk))+vec3(.006,.005,.004),fz);}':''}   // 29.12.: aus Spielhöhe hellere, sattere Stoffe und Schilde
+${bildAn('truppen')?'{float fz=smoothstep(16.0,55.0,length(vViewPosition)),ly=dot(bc,vec3(.3,.59,.11));bc=mix(bc,max(vec3(0.0),mix(vec3(ly),bc,1.22))*('+(GKL==='wueste'?'.66':'.98')+'+.14*smoothstep(.2,.4,mk))+vec3(.006,.005,.004),fz);}':''}   // 29.12.: aus Spielhöhe hellere, sattere Stoffe und Schilde
 diffuseColor.rgb=bc;gGlut=step(tr.g,.07)*step(tr.b,.2);`)   // selbstleuchtend: nur die Flamme an der Lunte (Rauheit 0 im Paket)
     .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*gGlut*1.8;')
     .replace('#include <roughnessmap_fragment>','float roughnessFactor=clamp(tr.g,.12,1.0);')
@@ -202,7 +203,7 @@ vec3 T=-(q0*s1.t-q1*s0.t)*sd,B=-(-q0*s1.s+q1*s0.s)*sd;vec2 mn=(tn.xy*2.0-1.0)*(1
 if(lt>1e-20&&lb>1e-20)normal=normalize(T*inversesqrt(lt)*mn.x+B*inversesqrt(lb)*mn.y+normal*mz);
 if(gRel>0.0){vec3 r1=cross(q1,normal),r2=cross(normal,q0);float dt=dot(q0,r1);if(abs(dt)>1e-12)normal=normalize(abs(dt)*normal-sign(dt)*(gRx*r1+gRy*r2));}
 if(gStoff>.01){float hx=dFdx(gFalt)*.030,hy=dFdy(gFalt)*.030;vec3 r1=cross(q1,normal),r2=cross(normal,q0);float dt=dot(q0,r1);if(abs(dt)>1e-12)normal=normalize(abs(dt)*normal-sign(dt)*(hx*r1+hy*r2));}}`)
-    .replace('#include <aomap_fragment>',`float fw=smoothstep(12.0,80.0,length(vViewPosition)),ao=mix(mix(tr.r,.52+.48*tr.r,gKopf),1.0,fw*.6);reflectedLight.indirectDiffuse*=ao*(${GKL==='schnee'||GKL==='wueste'?'1.6+2.2':HINT?'1.12+.25':'1.3+1.5'}*fw);   // in der Ferne mehr Himmelslicht, sonst werden Truppen im Gegenlicht zu schwarzen Flecken (25.12.)
+    .replace('#include <aomap_fragment>',`float fw=smoothstep(12.0,80.0,length(vViewPosition)),ao=mix(mix(tr.r,.52+.48*tr.r,gKopf),1.0,fw*.6);reflectedLight.indirectDiffuse*=ao*(${GKL==='schnee'||GKL==='wueste'?'1.6+2.2':HINT?'1.12+.25':'1.3+1.5'}*fw)*mix(vec3(1.38,1.30,1.18),vec3(1.0),fw);   // in der Ferne mehr Himmelslicht, sonst werden Truppen im Gegenlicht zu schwarzen Flecken (25.12.)
 reflectedLight.indirectDiffuse*=mix(vec3(1.0),vec3(1.36,1.15,1.04),gHaut)*(1.0+.25*gKopf);reflectedLight.indirectDiffuse+=diffuseColor.rgb*vec3(.09,.056,.038)*gHaut;   // 28.12.: Haut im Schatten bleibt lesbar und warm (Streulicht in der Haut)
 reflectedLight.directDiffuse*=mix(.55,1.0,ao);reflectedLight.directSpecular*=ao;
 {vec3 V=normalize(vViewPosition);vec3 rw=inverseTransformDirection(reflect(-V,normal),viewMatrix);float h=rw.y;vec3 sky=mix(vec3(.66,.67,.68),vec3(.37,.42,.49),clamp(h*1.3,0.,1.))${NACHT?'*vec3(.10,.12,.19)':''};vec3 env=mix(vec3(.16,.14,.09)${NACHT?'*.15':''},sky,smoothstep(-.18-.4*roughnessFactor,.12+.4*roughnessFactor,h));
@@ -216,7 +217,7 @@ reflectedLight.directSpecular+=directionalLights[0].color*(diffuseColor.rgb*.55+
 }`:''}`)
     .replace('#include <dithering_fragment>','#include <dithering_fragment>\nif(!(dot(gl_FragColor.rgb,vec3(1.0))<1.0e4))gl_FragColor.rgb=diffuseColor.rgb*.3;'+(bildAn('truppen')?'\ngl_FragColor.a=.75;':''));   // Kennung Figur: die Raumverschattung dunkelt nur den Boden dazwischen
   };
-  m.customProgramCacheKey=()=>'f2h'+o.palN+(o.mensch?'m':'t')+(o.glatt?'g':'')+(o.zivil?'z':'')+(R?'r':'')+(GKL==='wueste'?'w':'');m.userData.U=U;
+  m.customProgramCacheKey=()=>'f2i'+(o.ele?'e':'')+o.palN+(o.mensch?'m':'t')+(o.glatt?'g':'')+(o.zivil?'z':'')+(R?'r':'')+(GKL==='wueste'?'w':'');m.userData.U=U;
   const d=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking});
   d.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>'+SKIN).replace('#include <begin_vertex>',SKMAT+'\nvec3 transformed=(skM*vec4(position,1.0)).xyz;'+SPREIZ);};
   d.customProgramCacheKey=()=>'f2d';m.userData.depth=d;return m;}
@@ -233,7 +234,7 @@ const RUE=(()=>{const R={},K=(n,u,o)=>n.split(' ').forEach(i=>{R[i]=[1,.016,0,u,
   'A1_hastatus A3_iberisch M2_pike M2_hellebarde N1_reiter N1_as_musket N1_landsknecht N1_rodela N1_fluegelhusar N2_kuerass O1_ashigaru'.split(' ').forEach(i=>{R[i]=[4,.016,0,1.0,1.5];});
   return R;})();
 function kitBauen(i,pk,id){
-  const v2=true,mo={tex:pk.tex,anim:pk.bew.tex,gr:pk.bew.gr,zeit:{value:0},pal:UPAL,palN:UPAL.value.length,mensch:!/^(P_|K_|E_)/.test(id)},mat=F2.material(mo),im=[];
+  const v2=true,mo={tex:pk.tex,anim:pk.bew.tex,gr:pk.bew.gr,zeit:{value:0},pal:UPAL,palN:UPAL.value.length,mensch:!/^(P_|K_|E_)/.test(id),ele:id==='E_elefant'},mat=F2.material(mo),im=[];
   const matN=mo.mensch?F2.material(Object.assign({rue:RUE[id]||[0,.02,.02,9,0]},mo)):mat;   // eigenes Programm nur fuer die nahe Stufe (Ruestungsrelief); Zeit und Farben gemeinsam
   let looks=1;
   for(const stufe of [0,1,2,'schatten']){
