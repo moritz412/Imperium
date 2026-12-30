@@ -1,0 +1,19 @@
+FAIL ipad: höchstens 3 Punkte + „Alle anzeigen“  {"cmp":false,"shown":0,"more":false,"tdAll":false,"sorted":true,"first":"rat:t1","lab":false,"n":8}
+PASS ipad: nach Priorität sortiert (dringender Kanzler-Vorschlag oben)  {"first":"rat:t1","ks":["rat:t1:84","army:55","res:50","rat:t2:49.2","slots:25","gov:24","hof:20","epfoc:12"]}
+FAIL ipad: Rat-Vorschlag mit Porträt im Kanal
+FAIL ipad: Karte zum Vorschlag sichtbar, im Bild, Annehmen frei und ≥44 px  {"vis":false}
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.tap: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('#jwOk')
+
+    at run (/home/runner/work/Imperium/Imperium/dev/tests/jw_t.js:36:68)
+    at async /home/runner/work/Imperium/Imperium/dev/tests/jw_t.js:64:3 {
+  name: 'TimeoutError'
+}
+
+Node.js v22.23.5
+ENDE 1 nach 92 s

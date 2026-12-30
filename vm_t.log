@@ -1,0 +1,15 @@
+PASS Aufbau  53 Provinzen
+PASS Fraktionen ab 6 Provinzen  {"fc":"latein","cnt":{"keltisch":25,"thrakisch":5,"germanisch":10,"slawisch":1},"L":["keltisch","germanisch"],"z":[49.9,49.9]}
+PASS Wunsch erscheint, Jetzt wichtig  {"w":"frieden","td":["Die Kelten bitten: Kein Krieg gegen Stammverwandte"]}
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.evaluate: TypeError: Failed to execute 'getComputedStyle' on 'Window': parameter 1 is not of type 'Element'.
+    at eval (eval at evaluate (:290:30), <anonymous>:1:171)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /home/runner/work/Imperium/Imperium/dev/tests/vm_t.js:32:18
+
+Node.js v22.23.5
+ENDE 1 nach 68 s

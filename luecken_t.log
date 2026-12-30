@@ -1,0 +1,18 @@
+PASS pk_lk: 200, 55 Bilder, Schlüssel = PKREG, alle in PKOF  {"st":200,"n":55,"reg":55,"same":true,"size":1744702,"man":1744702,"inOf":true}
+PASS pk_lb: 200, 11 Bilder (v209: + b_burh_x1), Schlüssel = PKREG, alle in PKOF  {"st":200,"n":11,"reg":11,"same":true,"size":562347,"man":562347,"inOf":true}
+PASS Größen = OFF_MAN (beide Pakete)  [1744702,1744702,562347,562347]
+FAIL OFF_VER ab v206
+PASS Jede neue id in IMGLIB/PKOF (25×m1/n1, 5×x1, 5 Gebäude, 3 Artillerie, 2 UI)  []
+PASS Beide Pakete geladen, alle 65 Bilder als Blob-URL  []
+PASS heroImg: Mittelalter → _m1, Neuzeit (Ep 3/4) → _n1, Antike → _x1 (25 Kulturen × 4 Seeds)  []
+PASS PIC.bld: Salpetersiederei, Pulvermühle, Geschützgießerei, Stelenfeld, Börse → neue Bilder  {"salpeterei":true,"pulvermuehle":true,"giesserei":true,"stelen":true,"boerse":true}
+FAIL PIC.unit Artillerie Ep 0–2: Bild statt gezeichnetem Platzhalter (webp), Namen Ep 1/2 vorhanden  {"0":{"nm":"","pre":"data:image/png;","post":"data:image/png;"},"1":{"nm":"Katapulte","pre":"data:image/webp","post":"data:image/webp"},"2":{"nm":"Bliden","pre":"data:image/webp","post":"data:image/webp"},"3":{"nm":"Kanonen","pre":"data:image/webp","post":"data:image/webp"}}
+FAIL Wirtschaft › Waren: Reiter-Bild und Banner = ui_waren  {"chipW":false,"banW":false,"chipM":true,"banM":true,"banTok":true}
+PASS Wirtschaft › Märkte und Wege: Reiter-Bild und Banner = ui_maerkte; Transport behält Verkehrsbild  {"chipW":false,"banW":false,"chipM":true,"banM":true,"banTok":true}
+FAIL Reiter-Bilder der Wirtschaft laden alle  []
+Völker-Kacheln: {"on":true,"n":2} {"n":0,"m1":0}
+FAIL Hof › Völker im Mittelalter: Kacheln zeigen _m1-Fassungen  {"n":0,"m1":0}
+FAIL keine 404 bei img/  ["404 http://localhost:8772/img/ev_haendler_m1.webp"]
+PASS keine Konsolenfehler  []
+9/15
+ENDE 1 nach 88 s
