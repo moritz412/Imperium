@@ -400,6 +400,7 @@ const RUL_TRAITS={
 // v499 (29.12.): Schlacht nach dem iPad-Test: bedraengte und eingekesselte Trupps brechen schneller, freie Seite und Ruecken werden umgangen, Reiterkeil sichtbar, Stand vor jeder Schlacht (drei), Kampagnenmeldungen in der Schlacht weg, Kinomomente laenger mit Satz, Schlachtbericht im Spielprotokoll
 // v500 (30.12.): Schlacht: Knopf Front schliessen (Seite an Seite, gedeckte Flanken), gewaehlte Trupps marschieren dicht nebeneinander, Wartende stehen verschieden, Verstaerkung kommt auch als elfte Truppe, wenn Platz ist
 // v501 (30.12.): Schlacht: Hoehenburg heller und ohne schwarze Zacken am Graben, Fels unter den Tuermen, Pferde im dichten Kampf stehen nicht mehr ineinander
+// v502 (30.12.): Kartenmusik: Rom, Mittelalter und China neu komponiert (Thema des Trailers, echte Instrumente), laengere Stuecke, hoechstens zwei entpackt im Speicher
   verwalter:{n:'Guter Verwalter',d:'Steuern +6 %',fx:{tax:0.06}},
   bauherr:{n:'Bauherr',d:'Baukosten −8 %',fx:{build:-0.08}},
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},

@@ -5,7 +5,7 @@ const AUDIO=(()=>{
   let ac=null,out,musBus,sfxBus,rev,nb=null,theme=null,want='map',bus=null,nextT=0,step=0,amb=[],crowdG=null,clashAcc=0,intensity=0,mel=62;
   const last={};
   const mtof=m=>440*Math.pow(2,(m-69)/12);
-  // Komponierte Stücke (MusicGen, audio/m_<paket>.json): nach Region/Kultur und Epoche, prozedurale Musik als Rückfall
+  // Komponierte Stücke (audio/m_<paket>.json; rom_ant, eu_ma, china aus dev/film/musik/karte.py, übrige MusicGen; entpackt bleiben höchstens zwei im Speicher): nach Region/Kultur und Epoche, prozedurale Musik als Rückfall
   const TRK={id:null,src:null,g:null,buf:{},bad:{},pk:{},want:null,wt:0};
   const TRK_PK={rom_ant:'eu',gri_ant:'eu',kelt:'eu',byz_ma:'eu',eu_ma:'eu',eu_nz:'eu',eu_nap:'eu',orient_ma:'or',osman:'or',afrika:'or',habescha:'or',indien:'or',china:'as',japan:'as',suedost:'as',steppe:'as',meso:'as',anden:'as',nordam:'as',schlacht_ant:'sl',schlacht_ma:'sl',schlacht_nz:'sl'};
   function trkRoh(id){const pk=TRK_PK[id];if(!pk)return Promise.resolve(null);return(TRK.pk[pk]||(TRK.pk[pk]=fetch('audio/m_'+pk+'.json').then(r=>r.ok?r.json():null).catch(()=>null))).then(d=>{if(!d||!d[id])return null;const b=atob(d[id]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer;});}   // für die neue Schlacht (eigener Kontext)
@@ -13,7 +13,7 @@ const AUDIO=(()=>{
   function trkLoad(id){if(!ac||TRK.buf[id]||TRK.bad[id]||TRK.buf[id]===0)return;const pk=TRK_PK[id];if(!pk){TRK.bad[id]=1;return;}TRK.buf[id]=0;
     (TRK.pk[pk]||(TRK.pk[pk]=fetch('audio/m_'+pk+'.json').then(r=>r.ok?r.json():null).catch(()=>null))).then(d=>{
       if(!d||!d[id]){TRK.bad[id]=1;delete TRK.buf[id];return;}const b=atob(d[id]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
-      const ok=x=>{TRK.buf[id]=x;},no=()=>{TRK.bad[id]=1;delete TRK.buf[id];};try{const pr=ac.decodeAudioData(u.buffer,ok,no);if(pr&&pr.catch)pr.catch(no);}catch(e){no();}});}
+      const ok=x=>{for(const k in TRK.buf)if(TRK.buf[k]&&k!==TRK.id&&k!==id)delete TRK.buf[k];TRK.buf[id]=x;},no=()=>{TRK.bad[id]=1;delete TRK.buf[id];};try{const pr=ac.decodeAudioData(u.buffer,ok,no);if(pr&&pr.catch)pr.catch(no);}catch(e){no();}});}
   function trkStop(fade){if(!TRK.src)return;const t=ac.currentTime,g=TRK.g,s=TRK.src;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+(fade||2.5));setTimeout(()=>{try{s.stop();}catch(e){}try{g.disconnect();}catch(e){}},(fade||2.5)*1000+200);TRK.src=null;TRK.g=null;TRK.id=null;}
   function trkPlay(id){const b=TRK.buf[id];if(!b)return;trkStop(2.5);const t=ac.currentTime,s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.loop=true;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.9,t+2.5);s.connect(g);g.connect(musBus);try{s.start(t);}catch(e){return;}TRK.src=s;TRK.g=g;TRK.id=id;}
   function trkWant(){const now=performance.now();if(want==='battle'){try{const e=ep();return e<=1?'schlacht_ant':e===2?'schlacht_ma':'schlacht_nz';}catch(e){return'schlacht_ant';}}

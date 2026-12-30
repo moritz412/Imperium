@@ -978,3 +978,5 @@ Tests: front_t 9, ui2 20, integ 24, sturm 7, form 24, loesen 6, ueberzahl 4. Ech
 ## v501 (30.12., nachts): Befunde aus der Alcázar-Schlacht
 Höhenburg: Boden des Grabens gilt in der Sonnenkarte jetzt als Boden (vorher schwarze Zacken), mehr Himmelslicht, Fels unter vorspringenden Türmen. Pferdeabstand im Handgemenge breiter (`PF_PP` .85, `PF_MAX` 3.5, vier Durchgänge): überlappende Paare in umstellten Haufen 15,3 → 1,4 %; nur Darstellung, Kampfverlauf gleich (`be_gleich_t.js`). Mehrkosten der vier Durchgänge nicht gemessen.
 Tests im Zweig: smoke 4, integ 24, sturm 7, form 24, burg 19, ueberzahl. Echtes iPad nicht getestet. Helle Flecken am Grabenrand nicht nachstellbar.
+
+- **v502 (30.12.):** Kartenmusik für Rom, europäisches Mittelalter und China komponiert statt KI (`dev/film/musik/karte.py`, Einbau `einbau.py`), 1:44 bis 2:25 min je Stück, Lautheit an die übrigen angeglichen; entpackt bleiben höchstens zwei Stücke. smoke 4 PASS, mus_t 3 PASS. Echtes iPad nicht getestet. Zweite Gruppe (`karte2.py`: Griechen, Orient, Japan, Neuzeit, Kelten) liegt als Hörprobe bei Moritz, noch nicht im Spiel.

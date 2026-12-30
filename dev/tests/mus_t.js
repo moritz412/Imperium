@@ -31,7 +31,8 @@ await p.evaluate(()=>{AUDIO.init();AUDIO.set('music',true);});
 let st=null;for(let i=0;i<40;i++){await p.waitForTimeout(500);st=await p.evaluate(()=>({run:AUDIO.running(),...AUDIO.track()}));if(st.id)break;}
 console.log('Wiedergabe Karte',JSON.stringify(st));
 await p.evaluate(()=>AUDIO.setTheme('battle'));for(let i=0;i<40;i++){await p.waitForTimeout(500);st=await p.evaluate(()=>AUDIO.track());if(st.id&&/schlacht/.test(st.id))break;}
-console.log('Wiedergabe Schlacht',JSON.stringify(st));
+console.log('Wiedergabe Schlacht',JSON.stringify(st));console.log((st.loaded.length<=2?'PASS ':'FAIL ')+'höchstens zwei Stücke entpackt',st.loaded.length);console.log((/schlacht/.test(st.id||'')?'PASS ':'FAIL ')+'Wechsel des Stücks');
+await p.evaluate(()=>AUDIO.setTheme('map'));for(let i=0;i<40;i++){await p.waitForTimeout(500);st=await p.evaluate(()=>AUDIO.track());if(st.id==='rom_ant')break;}console.log((st.id==='rom_ant'?'PASS ':'FAIL ')+'zurück zur Karte lädt neu',JSON.stringify(st));
 await p.evaluate(()=>{AUDIO.setTheme('map');AUDIO.set('mtrack',false);});await p.waitForTimeout(3500);console.log('Stil Klassisch',JSON.stringify(await p.evaluate(()=>AUDIO.track())));
 await p.evaluate(()=>{AUDIO.set('mtrack',true);});
 console.log('errs',errs);await b.close();})();
