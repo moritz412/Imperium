@@ -1,0 +1,82 @@
+PASS E0 reich
+PASS E0 region
+PASS E0 ziele
+PASS E0 bedroh
+PASS E0 erzfeind
+PASS E0 dip
+PASS E0 vertr
+PASS E0 audienz
+PASS E0 aemter
+PASS E0 statth
+PASS E0 staende
+PASS E0 familie
+FAIL E0 feldh {"err":"peZeile is not defined","o":[],"n":0,"t":0}
+PASS E0 geheim
+PASS E0 glaube
+PASS E0 rat
+PASS E0 forsch
+PASS E0 chronik
+PASS E0 gesch
+PASS E0 erfolge
+PASS E0 menu
+PASS E0 mehr
+PASS E0 hilfe
+PASS E0 ton
+PASS E0 grafik
+PASS E0 speichern
+PASS E0 rolle
+FAIL E0 stadt {"err":"nbMauer is not defined","o":[],"n":0,"t":0.1000000000349246}
+PASS E0 ausheben
+PASS E0 bauen
+FAIL E0 heer {"err":"peZeile is not defined","o":[],"n":0,"t":0}
+FAIL E0 fremd {"err":"nbMauer is not defined","o":[],"n":0,"t":0}
+PASS E0 w_schatz
+PASS E0 w_haus
+PASS E0 w_waren
+PASS E0 w_prov
+PASS E0 w_handel
+PASS E0 w_markt
+FAIL E0 keine Fehler ["Unexpected token ')'"]
+INFO Umfärber höchstens 39 ms (Cloud)
+PASS E4 reich
+PASS E4 region
+PASS E4 ziele
+FAIL E4 bedroh {"err":"","o":[["2.7","H3.","Kapitel deines Reichs"],["2.7","H3.","Siegbedingungen"],["2.7","H3.","Laufende Ereignisse"],["2.7","H3.","Kapitel und Kontinente dieser "]],"n":4,"t":6.900000000023283}
+PASS E4 erzfeind
+PASS E4 dip
+PASS E4 vertr
+PASS E4 audienz
+PASS E4 aemter
+PASS E4 statth
+PASS E4 staende
+PASS E4 familie
+FAIL E4 feldh {"err":"peZeile is not defined","o":[],"n":0,"t":0}
+PASS E4 geheim
+PASS E4 glaube
+PASS E4 rat
+PASS E4 forsch
+PASS E4 chronik
+PASS E4 gesch
+PASS E4 erfolge
+PASS E4 menu
+PASS E4 mehr
+PASS E4 hilfe
+PASS E4 ton
+PASS E4 grafik
+PASS E4 speichern
+PASS E4 rolle
+FAIL E4 stadt {"err":"nbMauer is not defined","o":[],"n":0,"t":0.09999999997671694}
+PASS E4 ausheben
+PASS E4 bauen
+FAIL E4 heer {"err":"peZeile is not defined","o":[],"n":0,"t":0.09999999997671694}
+FAIL E4 fremd {"err":"nbMauer is not defined","o":[],"n":0,"t":0.1000000000349246}
+PASS E4 w_schatz
+PASS E4 w_haus
+PASS E4 w_waren
+PASS E4 w_prov
+PASS E4 w_handel
+PASS E4 w_markt
+FAIL E4 keine Fehler ["Unexpected token ')'"]
+INFO Umfärber höchstens 51 ms (Cloud)
+67/78
+ENDE 0 nach 277 s

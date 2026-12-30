@@ -1,0 +1,6 @@
+FAIL Spiel rom 2 Runden + Fenster  endTurn STB is not defined
+PASS Spiel qin 2 Runden + Fenster  ok T1
+PASS Startwelt Epoche 2 + 1 Runde  ok 922
+FAIL Keine Seiten-/Konsolenfehler  PAGE Unexpected token ')'
+SMOKE 2/4 in 60 s
+ENDE 0 nach 63 s
