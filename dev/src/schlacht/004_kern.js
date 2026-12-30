@@ -255,6 +255,7 @@ function schlachtEinheit(e){
   if(reit&&fern&&!wagen)f.push(fern.typ==='pfeil'?'Pfeile vom Pferd'+(B.skirm?': weicht früh aus':''):'Wurfspeere vom Pferd: weicht früh aus');
   if(werte.ans>=1.6&&!reit)f.push('Wuchtiger Ansturm');
   if(spd>1.05)f.push('Schnell');else if(spd<.95)f.push('Langsam');
+  werte.sym=waffenSym(ue,pid,pak,rolle,reit,art,geraet)||werte.sym;
   const mann=e.mann!=null?e.mann|0:Math.round(R0.men*(M.men||1));
   const bild=e.bildUrl?{typ:'url',url:e.bildUrl}:e.kultur==='indigen'&&!(P.sheet>=0)?{typ:'wappen'}:P.sheet>=0?{typ:'sheet',sheet:P.sheet}:art&&D.profile[ue<3?'torsion':'feldkan'].sheet>=0?{typ:'sheet',sheet:D.profile[ue<3?'torsion':'feldkan'].sheet}:{typ:'ui',key:'u_e'+ue+'_'+rolle};
   return{id:pid,name:P.n+(tier?' (Veteranen)':''),rolle,epoche:ep,ausruestungEpoche:ue,kit:P.kit,paket:pak,paketGenau:genau,reittier:ele?'E_elefant':kamel?'K_kamel':null,

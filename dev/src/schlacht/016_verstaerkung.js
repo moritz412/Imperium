@@ -91,6 +91,7 @@ function faehigListe(u){if(fpKann(u))return['feuerpfeil'];let L=FAEH[u.def.pakId
   if(u.def.reit&&!u.fern&&!u.wagen&&!u.def.wagen&&!L.includes('keil'))L=L.concat('keil');return u.def.ele||u.def.art?[]:L.filter(n=>n==='keil'?u.def.reit||u.ant&&u.gat==='wild':!u.def.reit&&!(n==='salve'&&u.fern));}
 function salveZiel(u){let b=-1,bd=PULVER_PAK[u.def.pakId]?54:30;for(const v of U){if(v.side===u.side||gone(v)||v.sn<=0||v.vers)continue;const d=Math.hypot(v.mx-u.mx,v.mz-u.mz);if(d<bd){bd=d;b=v.i;}}return b;}
 function salveBereit(u){return phase==='schlacht'&&!u.salveVerbr&&u.salveT<=0&&!u.engaged&&!u.fern&&!gone(u)&&u.state!=='flieht'&&u.fa!=='schildkroete'&&salveZiel(u)>=0;}
+function salveGrund(u){return u.salveT>0?'wirft':u.salveVerbr?'verbraucht':u.engaged?'im Nahkampf':salveZiel(u)<0?'kein Ziel':'';}
 function faehigWahl(u){const L=faehigListe(u);if(!L.length)return null;if(L.includes('salve')&&salveBereit(u))return'salve';return L.find(n=>n!=='salve')||'salve';}
 function faehigFk(u){u.fk=u.fa==='schildkroete'?.62:u.fa==='schildwall'?FORM_K.eng:u.eng?FORM_K.eng:FORM_K.locker;}
 function faehigAnwenden(u,n){
