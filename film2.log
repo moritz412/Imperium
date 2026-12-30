@@ -1,0 +1,19 @@
+{"knapp":false,"pr":2,"bild":{"hdr":true,"ao":true,"ms":4,"stufe":0,"look":"natürlich-kontrastreich","w":2388,"h":1668},"stufe":{"n":"Hoch","umw":1,"nahR":70,"pr":2,"schatten":2048,"grasN":16000,"grasF":9000,"baum":1,"busch":1,"staub":520,"figS":2,"blob":0,"f0":20,"f1":70,"fmax":90}}
+[["Linieninfanterie I","N2_linie",0],["Linieninfanterie II","N2_linie",0],["Linieninfanterie III","N2_linie",0],["Linieninfanterie IV","N2_linie",0],["Füsiliere I","N2_linie",0],["Füsiliere II","N2_linie",0],["Sturminfanterie","N2_grenadier",0],["Linienkavallerie I","N2_reiter",0],["Linienkavallerie II","N2_reiter",0],["Feldartillerie","G4_mann",0],["Linieninfanterie I","N2_linie",1],["Linieninfanterie II","N2_linie",1],["Linieninfanterie III","N2_linie",1],["Linieninfanterie IV","N2_linie",1],["Füsiliere I","N2_linie",1],["Füsiliere II","N2_linie",1],["Sturminfanterie","N2_grenadier",1],["Linienkavallerie I","N2_reiter",1],["Linienkavallerie II","N2_reiter",1],["Feldartillerie","G4_mann",1]]
+Bild N2_linie_gehen
+Bild N2_linie_laufen
+Bild N2_linie_bogen
+Bild N2_linie_laden
+ABBRUCH page.evaluate: TypeError: Cannot read properties of undefined (reading 'len')
+    at o.an (eval at window.__f (http://localhost:8772/dev/proto/schlacht_spiel.html?g=hoch&klima=gemaessigt&gel=plain&saat=5:4700:31), <anonymous>:1:154)
+    at baueInstanzen (eval at window.__f (http://localhost:8772/dev/proto/schlacht_spiel.html?g=hoch&klima=gemaessigt&gel=plain&saat=5:4700:31), <anonymous>:2:37)
+    at schleife (http://localhost:8772/dev/proto/schlacht_spiel.html?g=hoch&klima=gemaessigt&gel=plain&saat=5:10195:3)
+    at <anonymous>:4:179
+    at Array.forEach (<anonymous>)
+    at window.__schritt (<anonymous>:4:168)
+    at eval (eval at evaluate (:290:30), <anonymous>:1:11)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at schritt (/home/runner/work/Imperium/Imperium/dev/tests/figur5_bild.js:13:64)
+    at bild (/home/runner/work/Impe
+ENDE 1 nach 91 s

@@ -1,0 +1,9 @@
+{"knapp":true,"pr":1.75,"bild":{"hdr":true,"ao":true,"ms":0,"stufe":0,"look":"natürlich-kontrastreich","w":2089,"h":1459},"stufe":{"n":"Hoch","umw":1,"nahR":70,"pr":2,"schatten":2048,"grasN":16000,"grasF":9000,"baum":1,"busch":1,"staub":520,"figS":2,"blob":0,"f0":20,"f1":70,"fmax":90}}
+[["Hastati I","A1_hastatus",0],["Hastati (Veteranen) I","A1_hastatus",0],["Hastati II","A1_hastatus",0],["Hastati (Veteranen) II","A1_hastatus",0],["Triarii I","A1_triarius",0],["Triarii II","A1_triarius",0],["Velites","A1_veles",0],["Equites I","A1_eques",0],["Equites II","A1_eques",0],["Schwertkämpfer I","A6_keltisch",1],["Libysche Speerträger I","A2_libysch",1],["Iberische Scutarii","A3_iberisch",1],["Libysche Speerträger II","A2_libysch",1],["Schwertkämpfer II","A6_keltisch",1],["Balearische Schleuderer","A4_balearisch",1],["Kriegselefanten","A2_numidisch",1],["Numidische Reiter","A2_numidisch",1],["Adlige Reiter","A6_reiter",1],["Leibwache des Konsuls","A1_eques",0],["Leibwache des Feldherrn der Punier","A2_numidisch",1]]
+Bild h95
+Bild h55
+Bild h30
+Bild h18
+[["0,0,0,0,0,0,0,0,0,0,0,0",4,7935],["0,0,0,0,0,0,0,0,0,0,0,0",4,7660],["0,0,0,0,0,0,0,0,0,0,0,0",4,7334],["0,0,0,0,0,0,0,0,0,0,0,0",4,9338],["0,0,0,0,4,2,3,2,1,3,1,4",4,9167],["0,0,0,0,16,11,11,8,0,0,0,0",4,8627],["0,0,0,0,12,7,11,9,0,0,0,0",4,9407],["0,0,0,0,0,0,0,0,0,0,0,0",4,7613],["0,11,9",1,7780],["0,0,0,0,0,0,0,0,0,0,0,0",4,7103],["0,0,0,0,1,0,1,0,0,0,0,0",4,7794],["0,0,0,0,0,0,0,0,0,0,0,0",4,9575],["0,0,0,0,0,0,0,0,0,0,0,0",4,8416],["0,0,0,0,0,0,0,0,0,0,0,0",4,7213],["0,0,0,0,0,0,0,0,0,0,0,0",4,7893],["0,0,0",1,7872],["0,0,0,0,0,0,0,0,0,0,0,0",4,8034]] Dreiecke/Aufrufe letztes Bild {"d":1,"c":1,"g":{"geometries":182,"textures":104}}
+Fehler []
+ENDE 0 nach 92 s
