@@ -1,6 +1,7 @@
 /* Burg in der Schlacht, Teil 3: Aussehen, Tore, Leitern, Rammbock */
 if(BU)BU.bild=()=>{const Sg={},t0=performance.now(),G0=new THREE.Group();scene.add(G0);BU.gruppe=G0;BU.P.matFeld=matGel;const R=BURG.bauen(G0,BU.P,{schlacht:Sg,figuren:false}),g=R.gruppe;g.rotation.y=BU.s*PI/2;g.position.set(0,BU.Y0,BU.s*BU.Zo);G0.updateMatrixWorld(true);
   G0.traverse(m=>{if(m.isMesh){m.matrixAutoUpdate=false;if(!m.userData.ohneBacken)m.layers.enable(2);for(const q of[].concat(m.material))if(!GMATS.includes(q))GMATS.push(q);}});TEXS.push(...HAUS.stapel);
+  BU.naht(G0);
   const W=HAUS.werk,HO=W.lin('#7d6247'),AL=W.lin('#6a5a48');W.start(77,0);{const M4=(rx,ry,rz,x,y,z)=>new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(rx,ry,rz)).setPosition(x,y,z);   // Rammbock unter einem Schutzdach
     W.rein(M4(PI/2,0,0,0,1.15,-2.3),()=>W.rohr('holz',.2,.22,4.9,10,AL));W.rein(M4(PI/2,0,0,0,1.15,2.45),()=>W.rohr('glas',.24,.17,.4,10,[1.7,1.6,1.5]));
     for(const s of[-1,1]){W.kasten('holz',s*1.05-.09,.35,-2,s*1.05+.09,.6,2,HO);for(const z of[-1.8,0,1.8])W.kasten('holz',s*1.05-.08,.5,z-.08,s*1.05+.08,1.9,z+.08,HO);for(const z of[-1.3,1.3])W.rad(s*1.3,.45,z,.45,PI/2);

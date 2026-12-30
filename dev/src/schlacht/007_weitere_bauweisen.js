@@ -47,7 +47,7 @@ const ART={};
 function felsBoden(P,fels,GX,YA){return(x,z,fe,n,sa)=>{let h=lerp(YA-27+fb(x*.018,z*.018,sa)*5-1.2,fe,st01(95,240,Math.hypot(x+4,z)));
   const hang=(d,y)=>{if(d<=0)return y;const e=Math.max(0,d+(fb(x*.11,z*.11,sa+3)-.5)*6*Math.min(1,d/2.5)-.9),K=7+fb(x*.05,z*.05,sa+5)*9;let q=y-(Math.min(e,K/2.5)*2.5+Math.max(0,e-K/2.5)*.64);if(e>0)q+=(fb(x*.23,z*.23,sa+9)-.5)*3.4*Math.min(1,e/3)+(fb(x*.7,z*.7,sa+11)-.5)*.9*Math.min(1,e);return Math.min(y,q);};
   for(const[U,y]of fels){const d=abstand(x,z,U);if(d<=0){h=Math.max(h,y);continue;}if(y-d*.6>h-6)h=Math.max(h,hang(d,y));}
-  {const t=x-(GX-8),d=t<0?Math.hypot(t,Math.max(0,Math.abs(z)-17)):Math.abs(z)-P.sporn(x);h=Math.max(h,hang(d*.9,lerp(YA,fe,st01(22,75,x-GX))));}
+  {const t=x-(GX-8),d=t<0?Math.hypot(t,Math.max(0,Math.abs(z)-17)):Math.abs(z)-P.sporn(x);h=Math.max(h,hang(d*.9,lerp(YA,fe,st01(22,75,x-GX))));h=boeschung(x,z,h,GX,P.sporn,lerp(YA,fe,st01(22,75,x-GX)));}
   {const m=GX+(fb(z*.09,3,sa+21)-.5)*3*klemm((Math.abs(z)-10)/10,0,1),q=Math.abs(x-m)-3.5,c=YA-9+Math.max(0,q)*3.3+(fb(x*.4,z*.4,sa+23)-.5)*1.1;if(c<h)h=c;}
   return h;};}
 /* Iberischer Alcázar: Burgbezirk und höherer Palasthof, Stampflehm mit Quaderecken, Knicktor in einem Mauerrücksprung, davor ein achteckiger Albarrana-Turm mit Brücke zur Mauer */
@@ -140,7 +140,8 @@ function gelaendeMat(){const T=texturen();HAUS.werk.mat;const m=new THREE.MeshSt
       #endif
       vWp=wp.xyz;vWn=normalize(wn);`);
     s.fragmentShader='precision highp sampler2DArray;uniform mat3 normalMatrix;uniform sampler2DArray tH;uniform sampler2D tF;uniform sampler2D tN;uniform sampler2D tG;uniform sampler2D tE;varying vec3 vM;varying vec3 vWp;varying vec3 vWn;vec3 gNorm;float hz(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*4375.5);}float nz(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hz(i),hz(i+vec2(1,0)),f.x),mix(hz(i+vec2(0,1)),hz(i+vec2(1,1)),f.x),f.y);}\n'+s.fragmentShader
-      .replace('#include <map_fragment>',`{vec3 n=normalize(vWn),w=pow(abs(n),vec3(4.));w/=w.x+w.y+w.z;
+      .replace('#include <map_fragment>',`{vec3 n=normalize(vWn),fg=normalize(cross(dFdx(vWp),dFdy(vWp)));if(dot(fg,n)<0.)fg=-fg;   // Projektion nach der wirklichen Fläche: sonst schmieren Steilwände in Schlieren
+        vec3 w=pow(abs(normalize(mix(n,fg,.7))),vec3(4.));w/=w.x+w.y+w.z;
         vec4 f=texture2D(tF,vWp.zy/9.)*w.x+texture2D(tF,vWp.xz/9.)*w.y+texture2D(tF,vWp.xy/9.)*w.z;
         vec4 f2=texture2D(tF,vWp.zy/37.+.3)*w.x+texture2D(tF,vWp.xz/37.+.3)*w.y+texture2D(tF,vWp.xy/37.+.3)*w.z;
         f.rgb*=.76+.6*f2.a;
@@ -152,6 +153,9 @@ function gelaendeMat(){const T=texturen();HAUS.werk.mat;const m=new THREE.MeshSt
         /* Tal: Felder und Wiesen */
         float tal=1.-smoothstep(3.,9.,vWp.y);vec2 fz=floor((vWp.xz+vec2(nz(vWp.xz*.02),nz(vWp.xz*.02+5.))*30.)/vec2(46.,31.));float ff=hz(fz);
         g.rgb=mix(g.rgb,g.rgb*(ff<.25?vec3(1.55,1.3,.85):ff<.45?vec3(1.2,1.0,.8):ff<.7?vec3(.86,.96,.9):vec3(1.04,1.03,.95)),tal);
+        /* Fels: Bankfugen und feines Korn auch im Schatten und aus Spielhöhe (30.12.) */
+        if(fw>.01){vec4 f4=texture2D(tF,vWp.zy/3.7+.21)*w.x+texture2D(tF,vWp.xz/3.7+.21)*w.y+texture2D(tF,vWp.xy/3.7+.21)*w.z;float mitte=1.-smoothstep(90.,200.,length(vViewPosition));
+          float bank=nz(vec2(vWp.y*.85+nz(vWp.xz*.11)*2.6,(vWp.x+vWp.z)*.06));f.rgb*=mix(1.,.62+.95*f4.a,mitte)*(.82+.36*bank);}
         vec4 c=mix(g,f,fw);float hk=max(vM.x,vM.y);float ek=smoothstep(.25,.75,hk+(n2-.5)*.7)*(1.-fw*.6);
         c=mix(c,e,ek);
         if(vM.z>.01){vec3 pf=texture(tH,vec3(vWp.xz/3.2,4.)).rgb;c=mix(c,vec4(pf*1.05,dot(pf,vec3(.9))),smoothstep(.3,.7,vM.z+(n2-.5)*.6)*(1.-fw));}
@@ -161,7 +165,7 @@ function gelaendeMat(){const T=texturen();HAUS.werk.mat;const m=new THREE.MeshSt
          vec2 a2=texture2D(tN,vWp.zy/2.7+.6).xy*2.-1.,b2=texture2D(tN,vWp.xz/2.7+.6).xy*2.-1.,d2=texture2D(tN,vWp.xy/2.7+.6).xy*2.-1.;
          a+=a2*.45;b+=b2*.45;d+=d2*.45;gNorm=normalize(n+(vec3(0.,a.y,a.x)*w.x+vec3(b.x,0.,b.y)*w.y+vec3(d.x,d.y,0.)*w.z)*mix(.15,.62,fw));}}`)
       .replace('#include <normal_fragment_maps>',`normal=normalize(normalMatrix*gNorm);`);};
-  m.customProgramCacheKey=()=>'burggel6';return m;}
+  m.customProgramCacheKey=()=>'burggel7';return m;}
 
 function gelaende(P,G){
   const achse=(a,b,c,d,fein,grob)=>{const X=[a];while(X[X.length-1]<d-.01){const x=X[X.length-1],s=x<b?Math.min(grob,Math.max(fein,(b-x)*.14)):x<c?fein:Math.min(grob,Math.max(fein,(x-c)*.14));X.push(Math.min(d,x+s));}return X;};
@@ -178,18 +182,18 @@ function gelaende(P,G){
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('aM',new THREE.BufferAttribute(a,3));g.setIndex(I);g.computeVertexNormals();
   /* Schlacht: nur Fels, Graben und Höfe tragen das Burgmaterial, der Rest den Boden des Schlachtfelds. So gibt es keinen eckigen Rand. */
   let mt=gelaendeMat();if(P.matFeld){const A=[],F=[];for(let i=0;i<I.length;i+=3){const x=(p[I[i]*3]+p[I[i+1]*3]+p[I[i+2]*3])/3,z=(p[I[i]*3+2]+p[I[i+1]*3+2]+p[I[i+2]*3+2])/3,rn=fb(x*.16,z*.16,77)*9;
-      (P.aussen?Math.min(p[I[i]*3+1],p[I[i+1]*3+1],p[I[i+2]*3+1])<P.YA-.35||abstand(x,z,P.aussen)<2.4+rn*.15:Math.min(x-X[0],z-Z[0],Z[nz-1]-z)>3+rn&&(x<P.graben.x+5.5+rn*.45||x<P.graben.x+12&&Math.min(p[I[i]*3+1],p[I[i+1]*3+1],p[I[i+2]*3+1])<P.YA-.35))?A.push(I[i],I[i+1],I[i+2]):F.push(I[i],I[i+1],I[i+2]);}
+      (P.aussen?Math.min(p[I[i]*3+1],p[I[i+1]*3+1],p[I[i+2]*3+1])<P.YA-.35||abstand(x,z,P.aussen)<2.4+rn*.15:Math.min(x-X[0],z-Z[0],Z[nz-1]-z)>3+rn&&(x<P.graben.x+5.5+rn*.45||x<P.graben.x+12&&(p[I[i]*3+1]+p[I[i+1]*3+1]+p[I[i+2]*3+1])/3<P.YA-2.5))?A.push(I[i],I[i+1],I[i+2]):F.push(I[i],I[i+1],I[i+2]);}
     /* eigene Netze: das Feldmaterial wirft keinen Schatten auf sich selbst (sonst schwarze Flecken auf ebenem Boden). Beide gelten in der Sonnenkarte als Boden, auch bei der
        Höhenburg (30.12.): sonst war der Graben dort, wo das Schlachtfeld ein Loch hat, in schwarzen Zacken gezeichnet */
     g.setIndex(A);const h=new THREE.BufferGeometry();for(const k in g.attributes)h.setAttribute(k,g.attributes[k]);h.setIndex(F);const q=new THREE.Mesh(h,P.matFeld);q.receiveShadow=true;q.userData.ohneBacken=true;q.userData.sonne='boden';G.add(q);}
   const m=new THREE.Mesh(g,mt);m.receiveShadow=m.castShadow=true;if(P.art||P.matFeld){m.userData.ohneBacken=true;m.userData.sonne='boden';/* Sonnenkarte: als Boden, im Loch des Schlachtfelds wäre er sonst schwarz */}G.add(m);return m;}
 
 /* ---- Felsblöcke und Geröll an den Hängen ---- */
-function felsen(P,G){if(P.wasser!=null)return;const geo=new THREE.IcosahedronGeometry(1,1),q=geo.attributes.position;for(let i=0;i<q.count;i++){const x=q.getX(i),y=q.getY(i),z=q.getZ(i),k=.62+.75*ht(Math.round(x*9),Math.round(y*9)+31*Math.round(z*9),7);q.setXYZ(i,x*k,y*k*.8,z*k);}geo.computeVertexNormals();{const nn=geo.attributes.normal,v=new THREE.Vector3(),a=new THREE.Vector3();for(let i=0;i<q.count;i++){v.fromBufferAttribute(q,i).normalize();a.fromBufferAttribute(nn,i).addScaledVector(v,1.4).normalize();nn.setXYZ(i,a.x,a.y,a.z);}}
+function felsen(P,G){if(P.wasser!=null)return;const geo=new THREE.IcosahedronGeometry(1,1),q=geo.attributes.position;for(let i=0;i<q.count;i++){const x=q.getX(i),y=q.getY(i),z=q.getZ(i),k=.8+.4*ht(Math.round(x*9),Math.round(y*9)+31*Math.round(z*9),7);q.setXYZ(i,x*k,y*k*.8,z*k);}geo.computeVertexNormals();{const nn=geo.attributes.normal,v=new THREE.Vector3(),a=new THREE.Vector3();for(let i=0;i<q.count;i++){v.fromBufferAttribute(q,i).normalize();a.fromBufferAttribute(nn,i).addScaledVector(v,1.4).normalize();nn.setXYZ(i,a.x,a.y,a.z);}}
   const R=zufall(P.saat+400),L=[],M=new THREE.Matrix4(),Q=new THREE.Quaternion(),E=new THREE.Euler();let v=0;
   while(L.length<(P.kasten?200:520)&&v++<9000){const nah=v%4!==0,x=nah?R(-72,P.graben.x+12):R(-110,P.graben.x+90),z=nah?R(-48,50):R(-90,95),h=P.hoehe(x,z),gx=P.hoehe(x+1,z)-h,gz=P.hoehe(x,z+1)-h,st=Math.hypot(gx,gz);
     if(st<.55||h<3||P.kasten&&(x<P.kasten[0]+4||x>P.graben.x+6||z<P.kasten[2]+4||z>P.kasten[3]-4||P.rampen.some(q=>strecke(x,z,q.von,q.nach)[0]<q.breite/2+2)))continue;if(P.hoefe.some(H=>abstand(x,z,H.umriss)<1.6))continue;if(P.wege[0].punkte.some((a,i,A)=>i&&strecke(x,z,[A[i-1][0],A[i-1][2]],[a[0],a[2]])[0]<4))continue;if(Math.abs(z-P.bruecke.von[2])<3.5&&Math.abs(x-P.graben.x)<9)continue;
-    const s=R(.35,1)*R(.6,2.4);E.set(R(-.4,.4),R(0,6.3),R(-.4,.4));M.compose(new THREE.Vector3(x,h-s*.25,z),Q.setFromEuler(E),new THREE.Vector3(s,s*R(.7,1.5),s*R(.7,1.3)));L.push(M.clone());}
+    const s=R(.35,1)*R(.6,2.4);E.set(R(-.4,.4),R(0,6.3),R(-.4,.4));M.compose(new THREE.Vector3(x,h-s*.42,z),Q.setFromEuler(E),new THREE.Vector3(s,s*R(.7,1.5),s*R(.7,1.3)));L.push(M.clone());}
   const m=new THREE.InstancedMesh(geo,gelaendeMat(),L.length);L.forEach((x,i)=>m.setMatrixAt(i,x));m.castShadow=m.receiveShadow=true;m.frustumCulled=false;G.add(m);}
 
 /* ---- Wasser: eine dunkle, leicht gekräuselte Fläche auf Grabenhöhe (nur Flachland-Burgen) ---- */
