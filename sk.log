@@ -1,0 +1,5 @@
+ABBRUCH page.evaluate: ReferenceError: camera is not defined
+    at eval (eval at evaluate (:290:30), <anonymous>:1:36)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+ENDE 1 nach 33 s
