@@ -70,9 +70,10 @@ const ok=(n,c,i='')=>console.log((c?'PASS ':'FAIL ')+n+(i!==''?'  '+JSON.stringi
   const karte=async i=>{const c=await p.evaluate(i=>{const d=document.querySelectorAll('#karten .karte')[SCHLACHT.units.filter(u=>u.side===0).findIndex(u=>u.i===i)];if(!d)return null;const r=d.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height*.6];},i);await tipp(c[0],c[1]);};
   const ziel=async k=>{const c=await p.evaluate(k=>{const e=SCHLACHT._zz.liste().find(e=>k?e.a===k:true);if(!e)return null;const r=e.el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2,e.an];},k);if(!c)return null;await tipp(c[0],c[1]);return c;};
   await warte();const nah=await p.evaluate(()=>SCHLACHT.units.filter(u=>u.side===0&&!u.fern&&!u.art&&!u.gen&&!u.def.reit).map(u=>u.i)),[A,C]=nah;
-  const s0=await Z(),arten=[...new Set(s0.g.map(g=>g.art))];ok('Zeichen für Rammbock, Leitern, Faschinen sichtbar',['ram','lad','fasch'].every(a=>s0.z.some(e=>e.art===a)),s0.z.map(e=>e.art));
+  const s0=await Z();ok('Zeichen für Rammbock, Leitern, Faschinen sichtbar',['ram','lad','fasch'].every(a=>s0.z.some(e=>e.art===a)),s0.z.map(e=>e.art));
   const kameraZiel=()=>p.evaluate(()=>{const S=SCHLACHT,q=S._wa.L.find(q=>!q.k&&q.ring===0);window._kam=window._kam||S._kam();S.kamera(Math.atan2(-q.nx,-q.nz),.62,75,q.x-q.nx*8,q.z-q.nz*8);}),kameraHeer=()=>p.evaluate(()=>{if(window._kam)SCHLACHT.kamera(..._kam);});
-  for(const art of arten){const g=s0.g.find(g=>g.art===art),zk=art==='ram'?'ram':art==='lad'?'leiter':'fasch';
+  for(const art of['ram','fasch','lad']){const g=s0.g.find(g=>g.art===art),zk=art==='ram'?'ram':art==='lad'?'leiter':'fasch';
+   if(art==='lad')await p.evaluate(()=>SCHLACHT._bre.fuellen(SCHLACHT._bre.gr[0]));   // Leitern gibt es dort erst am gefüllten Graben
    await karte(A);await karte(A);await geraet(g.id);let s=await Z();ok(`${art}: antippen wählt (leuchtet)`,s.frei===g.id&&s.z.find(e=>e.id===g.id).st==='an',s.frei);
    await geraet(g.id);s=await Z();ok(`${art}: noch einmal antippen wählt ab`,!s.frei&&s.z.find(e=>e.id===g.id).st==='frei',s.frei);
    const g2=s.g.find(x=>x.id!==g.id);await geraet(g.id);await geraet(g2.id);s=await Z();ok(`${art}: Tipp auf anderes Gerät wechselt`,s.frei===g2.id,s.frei);await geraet(g2.id);
