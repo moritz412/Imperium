@@ -84,7 +84,7 @@ function kircheHtml(){const f=S.player,d=document.createElement('div');
   const karte=(x,i)=>{const box=document.createElement('div');x.el.forEach(n=>box.appendChild(n));for(const m of box.querySelectorAll('.vimg,.sysimg,img.sys'))m.remove();
     const lang=[...box.querySelectorAll(':scope>p.note')].filter(p=>p.textContent.length>110);if(lang.length){const det=document.createElement('details');det.innerHTML='<summary>Wie das geht</summary>';lang.forEach(p=>det.appendChild(p));box.appendChild(det);}
     const b=KI_BILD.find(q=>q[0].test(x.t)),u=heroImg(b?b[1]:'ev_glaubenswelle',x.t,true);return`<section class="hfbox kik"><header style="background-image:url('${u}')"><h2>${esc(x.t)}</h2></header><div>${box.innerHTML}</div></section>`;};
-  return`${hofGrund(heroImg('ev_glaubensbund',0,true)||hofSaalBild())}${hofKopfzeile('Glaube und heilige Orte',esc(relName(facRel(f))))}<div class="hfroll kiroll">${K.map(karte).join('')||'<section class="hfbox"><p>Für deinen Glauben gibt es hier gerade nichts zu tun.</p></section>'}</div>`;}
+  return`${hofGrund(heroImg('ev_glaubensbund',0,true)||hofSaalBild())}${hofKopfzeile('Glaube und heilige Orte',facRel(f)?esc(relName(facRel(f))):'')}<div class="hfroll kiroll">${K.map(karte).join('')||'<section class="hfbox"><p>Für deinen Glauben gibt es hier gerade nichts zu tun.</p></section>'}</div>`;}
 function szKirche(){const top=SZ.auf&&SZ.el.classList.contains('kisz')?SZ.el.querySelector('.hfroll').scrollTop:0;closeModal();hofUnter('kirche','kisz',kircheHtml(),szKirche);SZ.el.querySelector('.hfroll').scrollTop=top;}
 
 // ---------- Tipps auf den Unterseiten ----------

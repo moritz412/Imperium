@@ -40,7 +40,7 @@ const h1=await p.evaluate(()=>{const me=S.player,cap=capitalOf(me),own=provsOf(m
 await p.waitForTimeout(700);await p.screenshot({path:D+'feldherr_neu.jpg',quality:72});
 ok('Feldherr: vier neue Wege im Fenster und an der Heereskarte',h1.gift&&h1.lg&&h1.home&&h1.ein&&h1.btn.every(Boolean),JSON.stringify(h1));
 const h2=await p.evaluate(()=>{closeModal();const me=S.player,a=getArmy(window._bid),G=a.gen,g0=S.fac[me].gold,l0=G.loy,c=fhGiftCost(a);fhAct('fhg',a.id);const r={dg:g0-S.fac[me].gold,c,dl:Math.round(G.loy-l0),gcd:G.gcd-S.turn};
-  const g1=S.fac[me].gold;fhAct('fhg',a.id);r.again=g1-S.fac[me].gold;fhOpen(a.id);const b=[...document.querySelectorAll('#dialog .pk2opt')].find(x=>/^Geschenk/.test(x.querySelector('b').textContent));r.dis=b&&b.disabled;r.why=b&&b.innerText.slice(-30);closeModal();return r;});
+  const g1=S.fac[me].gold;fhAct('fhg',a.id);r.again=g1-S.fac[me].gold;fhOpen(a.id);const b=[...document.querySelectorAll('#dialog .pk2opt')].find(x=>/^Beschenken/.test(x.querySelector('b').textContent));r.dis=b&&b.disabled;r.why=b&&b.innerText.slice(-30);closeModal();return r;});
 ok('Geschenk: kostet Gold, Treue +10, 4 Runden Abklingzeit',h2.dg===h2.c&&h2.dl===10&&h2.gcd===4&&h2.again===0&&h2.dis,JSON.stringify(h2));
 const h3=await p.evaluate(()=>{const me=S.player,a=getArmy(window._bid),G=a.gen,t0=fhTgt(a);const pi=lgPick(a),inc0=Math.round(provIncome(pi)*10)/10,ti0=income(me).tax!=null?income(me).tax:null;fhAct('fhl',a.id);
   const r={pi,name:PROV_DEF[pi].name,inc0,inc1:provIncome(pi),lg:G.lg===pi,dt:Math.round(fhTgt(a)-t0),html:/Landgut von/.test(lgHtml(pi))};const am=G.amb;fhRound();r.da=Math.round((G.amb-am)*10)/10;

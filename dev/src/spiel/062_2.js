@@ -104,7 +104,7 @@ function fhEv(a){const G=fhMig(a.gen),me=S.player,t=genTitle(G,me),reg=fhRegion(
     govsOf(me)[reg]={n:o.n,s:(o.lvl||1)>=4?3:2,t:'streng',face:o.face||0,dir:'grow',auto:true,since:S.turn,loy:Math.min(100,Math.max(45,o.loy+20)),amb:Math.round(o.amb||40),xp:0,pot:0,bud:'norm'};fhNewGen(g,o);return`${o.n} wird Statthalter von ${REG[reg].name}.`;}});
   opts.push({label:'Gewähren lassen',quiet:true,desc:()=>dang?`Kostet nichts. Bleibt seine Treue unter 30, putscht er in ${n||1} ${n===1?'Runde':'Runden'} mit ${Math.round(fhPutschP()*100)} % Chance und nimmt sein Heer und das Land ringsum mit`:'Kostet nichts. Treue und Ehrgeiz entwickeln sich weiter',fx:()=>null});
   return{id:'pk2feld',img:dang?(ep()<=1?'hist_rubikon':'ev_putsch'):'ev_feldherr',eb:dang?'Putsch droht':'Feldherr',title:()=>dang?`${G.n} greift nach der Macht`:`${G.n}: Ruhm und Ehrgeiz`,
-    text:()=>`${G.n}${t?`, „${t}“,`:''} führt ${a.name} mit ${a.units.length} Einheiten in ${PROV_DEF[a.p].name}. Die Soldaten jubeln ihm zu, nicht dir. Treue ${Math.round(G.loy)}, Ehrgeiz ${Math.round(G.amb||0)}.${dang?` Er sammelt Getreue um sich: In ${n||1} ${n===1?'Runde':'Runden'} könnte er nach der Krone greifen.`:''}${tri?'':' Ein Triumph ist erst wieder in einigen Runden möglich.'}`,opts};}
+    text:()=>`${G.n}${t?`, „${t}“,`:''} führt ${a.name} mit ${a.units.length} ${a.units.length===1?'Einheit':'Einheiten'} in ${PROV_DEF[a.p].name}. Die Soldaten jubeln ihm zu, nicht dir. Treue ${Math.round(G.loy)}, Ehrgeiz ${Math.round(G.amb||0)}.${dang?` Er sammelt Getreue um sich: In ${n||1} ${n===1?'Runde':'Runden'} könnte er nach der Krone greifen.`:''}${tri?'':' Ein Triumph ist erst wieder in einigen Runden möglich.'}`,opts};}
 function fhOpen(aid){const a=getArmy(+aid);if(!fhOk(a)){toast('Dieses Heer gibt es nicht mehr.');return;}if(a.gen.pw!=null)try{RATV.say('rat_marschall_putsch_ehre',{cd:8});}catch(e){}// v198
   pk2Choice(fhEv(a),{pi:a.p});}
 // Entscheidung aus eigenem Antrieb (Knopf): wie ein Ereignis, aber mit ✕ und ohne Chronik-Eintrag für „Gewähren lassen“
@@ -121,7 +121,7 @@ function fhPutsch(a){const me=S.player,G=a.gen,room=pk2Room();
   addLog(`${G.n} überschreitet den Rubikon: Mit ${a.name} ruft er sich zum Herrscher aus. ${ps.map(pi=>PROV_DEF[pi].name).join(', ')} ${ps.length>1?'folgen':'folgt'} ihm.`,true,'bad');
   try{chronAdd('lost',`Putsch: ${G.n} ruft sich zum Herrscher aus`);}catch(e){}pk2Queue({k:'sec',sl});try{syncTokens();}catch(e){}}
 function fhLine(a){if(!pk2F()||!fhOk(a)||!(a.gen.hon>=1))return'';const G=fhMig(a.gen),d=G.pw!=null,risk=d?'Putsch droht':G.loy<30?'gefährlich':G.loy<45?'unruhig':'treu';
-  return`<div class="pk2line${d?' bad':''}"><span>Treue</span>${govBar(G.loy)}<b class="num">${Math.round(G.loy)}</b><span>Ehrgeiz</span>${govBar(G.amb||0,'#c99146')}<b class="num">${Math.round(G.amb||0)}</b><em>${risk}</em><button class="btn" data-pk2="fh:${a.id}">Ehrgeiz</button>${fhActs(a)}${loyWhy(G.loy,fhTgtParts(a))}</div>`;}
+  return`<div class="pk2line${d?' bad':''}"><span>Treue</span>${govBar(G.loy)}<b class="num">${Math.round(G.loy)}</b><span>Ehrgeiz</span>${govBar(G.amb||0,'#c99146')}<b class="num">${Math.round(G.amb||0)}</b><em>${risk}</em><button class="btn" data-pk2="fh:${a.id}">Weitere Schritte</button>${fhActs(a)}${loyWhy(G.loy,fhTgtParts(a))}</div>`;}
 {const _g=genHtml;genHtml=function(a,full){const h=_g(a,full);try{return h+fhLine(a);}catch(e){return h;}};}
 
 /* --- A2: Feldherren bei Laune halten (Geschenk, Landgut, Einheirat, Heimholen) --- */
@@ -139,7 +139,7 @@ function lgPick(a){const me=S.player,cap=capitalOf(me),p0=PROV_DEF[a.p];return p
 {const _p=provIncome;provIncome=function(pi){const P=S.prov[pi];if(P&&P.lgA!=null&&P.owner===S.player&&lgOk(pi))return 0;return _p(pi);};}
 {const _t=fhTgt;fhTgt=function(a){let t=_t(a);try{if(a.gen.lg!=null&&lgOk(a.gen.lg,a))t+=15;}catch(e){}return t;};}
 function fhCareOpts(a){const G=a.gen,me=S.player,id=a.id,cap=capitalOf(me),gcd=Math.max(0,(G.gcd||0)-S.turn),out=[];
-  out.push({label:'Geschenk',cost:()=>fhGiftCost(a),dis:()=>gcd?`Wieder in ${gcd} ${gcd===1?'Runde':'Runden'}`:'',desc:()=>'Gold und Ehrengaben aus deiner Hand: Treue +10. Wieder möglich nach 4 Runden',
+  out.push({label:'Beschenken',cost:()=>fhGiftCost(a),dis:()=>gcd?`Wieder in ${gcd} ${gcd===1?'Runde':'Runden'}`:'',desc:()=>'Gold und Ehrengaben aus deiner Hand: Treue +10. Wieder möglich nach 4 Runden',
     fx:()=>{const g=getArmy(id);if(!g||!g.gen)return null;g.gen.loy=Math.min(100,g.gen.loy+10);g.gen.gcd=S.turn+4;return`${g.gen.n} nimmt dein Geschenk dankbar an (Treue +10).`;}});
   if(G.lg!=null&&lgOk(G.lg,a))out.push({label:`Landgut ${PROV_DEF[G.lg].name}`,dis:()=>'Gehört ihm schon',desc:()=>'Er bezieht die Steuern dieser Provinz: Treue-Ziel +15, Ehrgeiz −0,3 je Runde',fx:()=>null});
   else{const pi=lgPick(a);if(pi!=null){const inc=Math.round(provIncome(pi)*10)/10;out.push({label:`Landgut verleihen: ${PROV_DEF[pi].name}`,desc:()=>`Er erhält die Steuern von ${PROV_DEF[pi].name} (jetzt ${fmtNum(inc)} Gold je Runde), solange er dient. Treue-Ziel dauerhaft +15, Ehrgeiz −0,3 je Runde. Fällt zurück, wenn er stirbt, abgelöst wird oder die Provinz verloren geht`,

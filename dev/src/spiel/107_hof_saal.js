@@ -35,6 +35,7 @@ const HSZ={o:null};
 const HOF_FRAGE={kanzler:'Wer soll deine Steuern eintreiben?',marschall:'Wer soll deine Heere im Angriff schulen?',gelehrter:'Wer soll deine Gelehrten führen?',baumeister:'Wer soll für dich bauen?',diplomat:'Wer soll für dich bei den Reichen sprechen?',heermeister:'Wer soll dir ein weiteres Heer ermöglichen?',statthalter:'Wer soll im ganzen Reich für Ordnung sorgen?'};
 const HOF_BOGEN=[80,38,10,0,10,38,80];
 const hofAmtZeile=m=>`${MIN_TRAITS[m.t].n}. Gehalt ${minSalary(m)} je Runde.${m.t==='ehrgeizig'?' Geht manchmal.':''}`;
+const hofRatZahl=m=>m.ok||m.no?` Ratschläge: ${m.ok||0} angenommen, ${m.no||0} abgelehnt.`:'';
 function hofhKnopf(f){if(!kapAn())return'';const F=S.fac[f],v=hofhStufe(f),w=F.festT!=null?FEST_CD-(S.turn-F.festT):0,c=festPreis(f);
   return`<button class="hfh" data-hof="haltung">Hofhaltung ${esc(HOFH[v].n.toLowerCase())}<small>${w>0?`Reichsfest in ${w} Runden`:F.gold<c?`Reichsfest kostet ${zahl(c)} Gold`:'Reichsfest möglich'}</small></button>`;}
 function hszHtml(){const f=S.player,F=S.fac[f],H=hofOf(f),R=facRank(f);if(!HSZ.o||!OKEYS.includes(HSZ.o))HSZ.o=OKEYS.find(o=>!H[o]&&OFFICES[o].rank<=R)||OKEYS.find(o=>!(OFFICES[o].rank>R))||OKEYS[0];
@@ -43,7 +44,7 @@ function hszHtml(){const f=S.player,F=S.fac[f],H=hofOf(f),R=facRank(f);if(!HSZ.o
   let frage,satz;
   if(zu){frage=`${esc(offName(o,f))} gibt es ab dem Rang ${esc(rankName(f,O.rank))}.`;const w=O.d(1).replace(/\s*\([^)]*\)/,'');satz=`<p>Schon der Geringste im Amt bringt: ${esc(w)}.</p>`;}
   else if(m){const rat=RAT_O.includes(o);if(rat)minMigrate(m);frage=`${esc(m.n)} ist dein ${esc(offName(o,f))}.`;
-    satz=`<p><b>${esc(O.d(minEff(m)).replace(/\s*\([^)]*\)/,''))}</b> · ${hofAmtZeile(m)}${rat?` ${m.age} Jahre${TR2[m.tr2]?', '+TR2[m.tr2].n:''}, Treue ${Math.round(m.loy)}, Erfahrung ${Math.round(m.xp)}. Ratschläge: ${m.ok||0} angenommen, ${m.no||0} abgelehnt.`:''}</p>${peZeile(m)}<button class="hfl" data-hfire="${o}">Entlassen</button>`;}
+    satz=`<p><b>${esc(O.d(minEff(m)).replace(/\s*\([^)]*\)/,''))}</b> · ${hofAmtZeile(m)}${rat?` ${m.age} Jahre${TR2[m.tr2]?', '+TR2[m.tr2].n:''}, Treue ${Math.round(m.loy)}.${hofRatZahl(m)}`:''}</p>${peZeile(m)}<button class="hfl" data-hfire="${o}">Entlassen</button>`;}
   else{frage=HOF_FRAGE[o]||`Wer soll ${esc(offName(o,f))} werden?`;satz=C.length?'':'<p>Bald bewerben sich neue Kandidaten.</p>';}
   return`${hofGrund(hofSaalBild())}${hofKopfzeile('Dein Hof',`Gehälter: ${zahl(hofCost(f))} Gold je Runde`)}${hofNav('hof')}${hofhKnopf(f)}${sitze}
    <div class="hfq"><h2>${frage}</h2>${satz}</div>
