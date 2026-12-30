@@ -10,7 +10,7 @@ function rwJetzt(){
     if(k==='mnsz')return{art:'sz',key:k,auf:openMenu};if(k==='hfsz')return{art:'sz',key:k,auf:openHelp};if(k==='wsz')return{art:'sz',key:k,auf:szEco};
     if(k==='dsz')return{art:'sz',key:k,auf:szDipWand};if(c==='karte dkarte'){const f=DSZ.f;return{art:'sz',key:'dk',auf:()=>szDip(f)};}
     if(c==='karte'){const r=RSZ.reg;return{art:'sz',key:'karte:'+(r||''),auf:()=>szReich(r)};}
-    if(k==='hsz')return{art:'sz',key:'hof',auf:szHof};if(k==='hz2'){const t=(/hz-(\w+)/.exec(c)||[])[1];return{art:'sz',key:'hof',auf:t==='ag'?()=>openHof('ag'):()=>szHof2(t)};}
+    if(k==='hsz')return{art:'sz',key:'hof',auf:szHof};if(k==='hfu')return{art:'sz',key:'hfu:'+HOFU.key,auf:HOFU.auf};if(k==='hz2'){const t=(/hz-(\w+)/.exec(c)||[])[1];return{art:'sz',key:'hof',auf:t==='ag'?()=>openHof('ag'):()=>szHof2(t),...(t==='ag'?{key:'geheim'}:{})};}
     if(k==='vsz'){const f=VSZ.f;return{art:'sz',key:'vsz',auf:()=>openDiplomacy(f)};}
     if(k==='stsz'&&!/rosz|gvsz/.test(c)){const pi=STZ.pi;return{art:'sz',key:k,auf:()=>szStadt(pi)};}
     if(k==='fsz')return{art:'sz',key:k,auf:()=>openResearch()};if(k==='lgsz')return{art:'sz',key:k,auf:szLage};

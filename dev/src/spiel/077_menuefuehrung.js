@@ -66,7 +66,8 @@ function openSettings(tab){if(typeof tab==='string')SET_TAB=tab;if(!AREAS.set.t.
     showModal(`<h2>Oberfläche</h2><div class="plqs">
     ${pl('reich','Kulturstil','Farben und Rahmen passend zur Kultur deines Volkes.',`<label class="sw"><span>An</span><input type="checkbox" id="uiTheme"${uiThemeOn()?' checked':''}></label>`)}
     ${pl('hilfe','Hinweise','Kurz erklärt, wenn etwas zum ersten Mal wichtig wird.',`<label class="sw"><span>An</span><input type="checkbox" id="uiHints"${hintsOff()?'':' checked'}></label>`)}
-    ${S&&!S.mp?pl('hof','Rat: Vorschläge','Wie oft deine Berater sich melden.',`<div class="seg" id="uiRat">${RAT_MODES.map(([k,n])=>`<button data-ratm="${k}" class="${hofOpt().rat===k?'on':''}">${n}</button>`).join('')}</div>`):''}</div>`,[]);
+    ${S&&!S.mp?pl('hof','Rat: Vorschläge','Wie oft deine Berater sich melden.',`<div class="seg" id="uiRat">${RAT_MODES.map(([k,n])=>`<button data-ratm="${k}" class="${hofOpt().rat===k?'on':''}">${n}</button>`).join('')}</div>`)+pl('hof','Rat: Stimmen','Ob deine Berater sprechen.',`<div class="seg" id="uiRatV">${[['aus','Aus'],['dring','Nur Dringendes'],['alle','Alles']].map(([k,n])=>`<button data-ratv="${k}" class="${RATV.cfg.on===k?'on':''}">${n}</button>`).join('')}</div>`):''}</div>`,[]);
+    document.querySelectorAll('#uiRatV [data-ratv]').forEach(b=>b.onclick=()=>{RATV.set('on',b.dataset.ratv);AUDIO.sfx('click');openSettings('ui');});
     $('#uiTheme').onchange=e=>{try{localStorage.setItem('imperium.uitheme',e.target.checked?'1':'0');}catch(x){}applyUiTheme();};
     $('#uiHints').onchange=e=>{try{localStorage.setItem('imperium.hints',e.target.checked?'on':'off');}catch(x){}};
     document.querySelectorAll('#uiRat [data-ratm]').forEach(b=>b.onclick=()=>{hofOpt().rat=b.dataset.ratm;if(b.dataset.ratm==='aus'&&S.rat)S.rat.L=[];else{try{ratRound(S.player);}catch(e){}}AUDIO.sfx('click');try{renderTodo();}catch(e){}openSettings('ui');});}
