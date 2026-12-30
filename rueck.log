@@ -1,0 +1,13 @@
+FAIL Startmenü: Einstellungen im dunklen Kleid  {"neu":true,"look3":"","schrift":"Alegreya","farbe":"rgb(243, 234, 214)"}
+PASS ✕ führt ins Startmenü
+FAIL Startmenü: Laden im dunklen Kleid  {"neu":true,"look3":"all","schrift":"Cinzel","farbe":"rgb(42, 33, 25)"}
+PASS ✕ führt ins Startmenü (Laden)
+ABBRUCH page.waitForFunction: ReferenceError: WW is not defined
+    at eval (eval at predicate (eval at evaluate (:290:30)), <anonymous>:1:15)
+    at predicate (eval at evaluate (:290:30), <anonymous>:7:23)
+    at next (eval at evaluate (:290:30), <anonymous>:29:29)
+    at eval (eval at evaluate (:290:30), <anonymous>:42:9)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /home/runner/work/Imperium/Imperium/dev/tests/rueckweg_t.js:26:47
+ENDE 1 nach 129 s
