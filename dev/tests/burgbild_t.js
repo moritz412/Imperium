@@ -4,7 +4,7 @@
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path');const M=process.argv[2]||'n',PORT=process.argv[3]||process.env.PORT||'8772';
 const ARTEN=(process.env.ART||'hoehe').split(','),STUFEN=(process.env.STUFE||'2').split(',').map(Number),NUR=process.env.BLICKE?process.env.BLICKE.split(','):null,DPR=+(process.env.DPR||2);
 /* [Name, Punkt bx (ab Graben GX) und bz, Blickwinkel gegen das äußere Tor, Höhenwinkel, Abstand] */
-const BLICKE=[['uebergang',-4,0,.55,.62,95],['feld',10,0,0,.5,230],['blide',-14,0,.05,.85,100],['klumpen',-2,2,-.85,.72,62],['drinnen',-30,0,.95,.5,150],['naht',16,-10,.9,.6,60],['fels',-20,-30,1.7,.32,80],['kante',60,-55,.5,.55,120],['hof',-8,0,.25,.34,11]];
+const BLICKE=[['uebergang',-4,0,.55,.62,95],['feld',10,0,0,.5,230],['blide',-14,0,.05,.85,100],['klumpen',-2,2,-.85,.72,62],['drinnen',-30,0,.95,.5,150],['naht',16,-10,.9,.6,60],['fels',-20,-30,1.7,.32,80],['kante',60,-55,.5,.55,120],['hof',-8,0,.25,.34,11],['brueckel',2,7,.35,.75,34],['brueckeo',0,0,1.35,.6,34],['brueckew',0,0,-1.35,.6,34],['fussl',-14,-22,.55,.75,48],['fussr',-14,22,-.55,.75,48]];
 let fehler=0;const ok=(n,c,i='')=>{if(!c)fehler++;console.log((c?'PASS ':'FAIL ')+n+(i!==''?'  '+JSON.stringify(i):''));};
 (async()=>{const b=await chromium.launch(),errs=[];
 for(const art of ARTEN)for(const stufe of STUFEN){const c=await b.newContext({viewport:{width:1194,height:834},deviceScaleFactor:DPR}),p=await c.newPage();p.setDefaultTimeout(900000);p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(/WebGLProgram|shader error/i.test(m.text()))errs.push('SHADER '+m.text().slice(0,900));});await p.route(/fonts\.g/,r=>r.abort());

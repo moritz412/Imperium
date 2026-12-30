@@ -182,7 +182,7 @@ function gelaende(P,G){
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('aM',new THREE.BufferAttribute(a,3));g.setIndex(I);g.computeVertexNormals();
   /* Schlacht: nur Fels, Graben und Höfe tragen das Burgmaterial, der Rest den Boden des Schlachtfelds. So gibt es keinen eckigen Rand. */
   let mt=gelaendeMat();if(P.matFeld){const A=[],F=[];for(let i=0;i<I.length;i+=3){const x=(p[I[i]*3]+p[I[i+1]*3]+p[I[i+2]*3])/3,z=(p[I[i]*3+2]+p[I[i+1]*3+2]+p[I[i+2]*3+2])/3,rn=fb(x*.16,z*.16,77)*9;
-      (P.aussen?Math.min(p[I[i]*3+1],p[I[i+1]*3+1],p[I[i+2]*3+1])<P.YA-.35||abstand(x,z,P.aussen)<2.4+rn*.15:Math.min(x-X[0],z-Z[0],Z[nz-1]-z)>3+rn&&(x<P.graben.x+5.5+rn*.45||x<P.graben.x+12&&Math.min(p[I[i]*3+1],p[I[i+1]*3+1],p[I[i+2]*3+1])<P.YA-.35))?A.push(I[i],I[i+1],I[i+2]):F.push(I[i],I[i+1],I[i+2]);}
+      (P.aussen?Math.min(p[I[i]*3+1],p[I[i+1]*3+1],p[I[i+2]*3+1])<P.YA-.35||abstand(x,z,P.aussen)<2.4+rn*.15:Math.min(x-X[0],z-Z[0],Z[nz-1]-z)>3+rn&&(x<P.graben.x+5.5+rn*.45||x<P.graben.x+12&&(p[I[i]*3+1]+p[I[i+1]*3+1]+p[I[i+2]*3+1])/3<P.YA-2.5))?A.push(I[i],I[i+1],I[i+2]):F.push(I[i],I[i+1],I[i+2]);}
     /* eigene Netze: das Feldmaterial wirft keinen Schatten auf sich selbst (sonst schwarze Flecken auf ebenem Boden). Beide gelten in der Sonnenkarte als Boden, auch bei der
        Höhenburg (30.12.): sonst war der Graben dort, wo das Schlachtfeld ein Loch hat, in schwarzen Zacken gezeichnet */
     g.setIndex(A);const h=new THREE.BufferGeometry();for(const k in g.attributes)h.setAttribute(k,g.attributes[k]);h.setIndex(F);const q=new THREE.Mesh(h,P.matFeld);q.receiveShadow=true;q.userData.ohneBacken=true;q.userData.sonne='boden';G.add(q);}
