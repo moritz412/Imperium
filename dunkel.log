@@ -1,0 +1,24 @@
+{"knapp":true,"pr":1.75,"bild":{"hdr":true,"ao":true,"ms":0,"stufe":0,"look":"natürlich-kontrastreich","w":2089,"h":1459},"stufe":{"n":"Hoch","umw":1,"nahR":70,"pr":2,"schatten":2048,"grasN":16000,"grasF":9000,"baum":1,"busch":1,"staub":520,"figS":2,"blob":0,"f0":20,"f1":70,"fmax":90}}
+[["Hastati I","A1_hastatus",0],["Hastati (Veteranen) I","A1_hastatus",0],["Hastati II","A1_hastatus",0],["Hastati (Veteranen) II","A1_hastatus",0],["Triarii I","A1_triarius",0],["Triarii II","A1_triarius",0],["Velites","A1_veles",0],["Equites I","A1_eques",0],["Equites II","A1_eques",0],["Schwertkämpfer I","A6_keltisch",1],["Libysche Speerträger I","A2_libysch",1],["Iberische Scutarii","A3_iberisch",1],["Libysche Speerträger II","A2_libysch",1],["Schwertkämpfer II","A6_keltisch",1],["Balearische Schleuderer","A4_balearisch",1],["Kriegselefanten","A2_numidisch",1],["Numidische Reiter","A2_numidisch",1],["Adlige Reiter","A6_reiter",1],["Leibwache des Konsuls","A1_eques",0],["Leibwache des Feldherrn der Punier","A2_numidisch",1]]
+Bild s_stand_25
+Bild s_stand_45
+Bild s_stand_70
+Bild s_stand_110
+Marsch {"x":45.265328295898364,"z":-48.45625823510763,"f":0.022980554530045015,"v":2.9111621913486756,"k":false,"n":40}
+Bild s_marsch_25
+Bild s_marsch_45
+Bild s_marsch_70
+Bild s_marsch_110
+Flimmern Marsch 45 m: mittlere Spanne der Helligkeit (0-255) 13.69 · Bildpunkte mit Spanne über 40: 3.94 %
+Flimmern Marsch 95 m: mittlere Spanne der Helligkeit (0-255) 12.6 · Bildpunkte mit Spanne über 40: 3.97 %
+Kampf {"x":48.6756311416626,"z":20.003839921951293,"f":0.04337924917855306,"v":0,"k":true,"n":40}
+(kein Bild: page.screenshot: Timeout 400000ms exceeded.)
+Bild s_kampf_25
+Bild s_kampf_45
+Bild s_kampf_70
+Bild s_kampf_110
+Flimmern Kampf 45 m: mittlere Spanne der Helligkeit (0-255) 12.93 · Bildpunkte mit Spanne über 40: 4.27 %
+Flimmern Kampf 95 m: mittlere Spanne der Helligkeit (0-255) 11.81 · Bildpunkte mit Spanne über 40: 3.31 %
+ein Bild 45 m, alle Durchgänge {"dreiecke":1102042,"aufrufe":296}
+Fehler []
+ENDE 0 nach 932 s
