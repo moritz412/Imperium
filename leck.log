@@ -1,0 +1,14 @@
+nach 1 404 MB, lebende Schlachten 1
+nach 2 467 MB, lebende Schlachten 2
+nach 3 530 MB, lebende Schlachten 3
+8.9 MB 1x WORLDS:Array > [0]:Object > aux:Object > d:Uint8Array > buffer:ArrayBuffer > backing_store:system / JSArrayBu
+8.9 MB 1x TMAT:Jn > uniforms:Object > pid:Object > value:ii > image:Object > data:Uint8Array > buffer:ArrayBuffer > backing_store:system / JSArrayBu
+8.0 MB 1x shared:system / SharedFun > script:system / Script /  > source:
+'use strict';
+//  > 2 / backing_store:system / ExternalS
+6.6 MB 5x [5]:AudioBuffer > [3]:blink::HeapVectorB > [1]:Float32Array > buffer:ArrayBuffer > backing_store:system / JSArrayBu
+5.4 MB 1x renderer:ws > renderLists:Object > get:get > context:system / Context / > e:system / ContextCe > [0]:WeakMap > table: > 8 / part of key (Ts @10847927) -> value (Array @11203217) pair in WeakMap (table @8833951):Array > [0]:Object > opaque:Array > [1]:Object > material:Ho > onBeforeCompile: > context:system / Context / > TEXS:Array > [86]:ii > image:Object
+5.4 MB 1x renderer:ws > renderLists:Object > get:get > context:system / Context / > e:system / ContextCe > [0]:WeakMap > table: > 1 / part of key (Ts @10455463) -> value (Array @11204897) pair in WeakMap (table @8833951):Array > [0]:Object > opaque:Array > [1]:Object > material:Ho > onBeforeCompile: > context:system / Context / > TEXS:Array > [86]:ii > image:Object
+5.4 MB 1x TIPP:Object > sApi:Object > get gefechte:get gefechte > context:system / Context / > TEXS:Array > [86]:ii > image:Object > data:Float32Array > buffer:ArrayBuffer > backing_store:system / JSArrayBu
+4.7 MB 1x renderer:ws > renderLists:Object > get:get > context:system / Context / > e:system / ContextCe > [0]:WeakMap > table: > 8 / part of key (Ts @10847927) -> value (Array @11203217) pair in WeakMap (table @8833951):Array > [0]:Object > opaque:Array > [1]:Object > material:Ho > onBeforeCompile: > context:system / Context / > TEXS:Array > [38]:ii > image:Object
+ENDE 0 nach 144 s
