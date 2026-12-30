@@ -77,7 +77,7 @@ def suedostasien():   # Pelog (D Es F A B): verzahnte Schlagfiguren (Harfe hoch)
         if k%2==0: s.hand(k,[(0,1.)],.38,.55)
         if T>=2 and T<9: s.hand(k,[(1.5,.5),(2,.7),(3.5,.5)],.20,1.1)
         if 3<=T<9: s.flaeche(k,a,.11,ein=1.)
-    return stueck(66,47,'D5 P1 P2 D5','P1 P1 P2 P3','P1 P3 P2 D5','P2 D5 P2 P3 P3 P1 P2 D5',g,[(4,A,FL,.36,0,.1),(12,A,OB,.30,0,-.1),(12,A,FL,.18,0,.2),(20,B,FL,.36,0,.1),(20,B,VCS,.22,-12,-.3,.2),(28,A,FL,.34,0,.1),(28,A,SOL,.20,0,-.2,.14)])
+    return stueck(66,47,'D5 P1 P2 D5','P1 P1 P2 P3','P1 P1 P2 D5','P2 D5 P2 P3 P1 P1 P2 D5',g,[(4,A,FL,.36,0,.1),(12,A,OB,.30,0,-.1),(12,A,FL,.18,0,.2),(20,B,FL,.36,0,.1),(20,B,VCS,.22,-12,-.3,.2),(28,A,FL,.34,0,.1),(28,A,SOL,.20,0,-.2,.14)])
 def steppe():   # Pferdekopfgeige (Cello), Galopp, liegende Quinte
     A=N('62:2 65:1 67:1 | 69:3 67:1 | 65:1 67:1 65:1 62:1 | 60:4 | 62:2 65:1 67:1 | 69:2 72:2 | 69:1 67:1 65:1 60:1 | 62:4');B=N('74:3 72:1 | 69:2 72:2 | 74:1 72:1 69:1 67:1 | 69:4 | 72:2 69:1 67:1 | 65:2 67:2 | 69:1 67:1 65:1 60:1 | 62:4')
     def g(s,k,a,T):
@@ -101,7 +101,7 @@ def anden():   # Panfloeten zu zweit, Charango (gezupft), Huayno-Schritt
     def g(s,k,a,T):
         s.zupf(k,a,.62 if T in RAND else .46,(0,1,1.5,2,3,3.5));s.harfe(k,a,.24,(0,None,2,3,1,None,2,3))
         if T>=1 and T<9: s.hand(k,[(0,1.),(1,.5),(1.5,.5),(2,.9),(3,.5),(3.5,.5)],.22 if T<4 else .30,.85)
-    return stueck(88,50,'Am C F Am','Am G C Am','Am C G Am','Am C C Am C Dm C Am',g,[(4,A,FL,.40,0,.15),(12,A,FL,.36,0,.2),(12,Z2(A),FL,.28,0,-.2),(20,B,FL,.38,0,.15),(20,Z2(B),KL,.24,0,-.2),(28,A,FL,.36,0,.2),(28,Z2(A),FL,.28,0,-.2),(28,A,SOL,.18,0,0,.1)])
+    return stueck(88,50,'Am C F Am','Am G C Am','Am C G Am','Am C C Am C Am C Am',g,[(4,A,FL,.40,0,.15),(12,A,FL,.36,0,.2),(12,Z2(A),FL,.28,0,-.2),(20,B,FL,.38,0,.15),(20,Z2(B),KL,.24,0,-.2),(28,A,FL,.36,0,.2),(28,Z2(A),FL,.28,0,-.2),(28,A,SOL,.18,0,0,.1)])
 def nordamerika():   # Holzfloete allein ueber ruhigem Trommelschlag, viel Raum
     A=N('69:3 72:1 | 74:2 72:1 69:1 | 67:1 69:1 65:2 | 62:3 -:1 | 69:2 74:2 | 77:1.5 74:.5 72:2 | 69:1 67:1 65:1 60:1 | 62:3 -:1');B=N('77:3 74:1 | 72:2 74:2 | 69:1 72:1 69:1 67:1 | 69:3 -:1 | 74:3 72:1 | 69:2 67:2 | 65:1 67:1 65:1 60:1 | 62:3 -:1')
     def g(s,k,a,T):
