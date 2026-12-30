@@ -1,0 +1,17 @@
+    setup {"me":"rom","r":"pantheon","same":["syrakus","makedonien","athen","odrysen","etrusker","tarent","sparta","pergamon","bithynien","pontus"],"other":["karthago","massilia","arverner"],"allRel":["syrakus:pantheon","karthago:baal","massilia:druiden","arverner:druiden","epirus:druiden","makedonien:pantheon","athen:pantheon","odrysen:pantheon","keltiberer:druiden","etrusker:pantheon","tarent:pantheon","sparta:pantheon"]}
+    res {"otherBlocked":true,"evalOk":true,"btn":false,"isGB":true,"ladder":"Glaubensbund","part":true,"trt":true,"ask":{"ok":true,"t":"Syrakus schickt 80 Gold Hilfe.","gold":80,"xpaid":80},"askCd":true,"refuse":{"ok":false,"drel":-8},"e2":"karthago","prop":true,"modal":true,"helped":80,"afterLoad":true,"faithEnd":true,"reform":true,"warEnd":true,"m2":"etrusker","line":true,"lineSig":"rom|0|0,6,w,true;0,19,w,true;0,2,g,true;19,25,w,false","oldOk":4}
+PASS Fremder Glaube ausgeschlossen
+FAIL Knopf + Abschluss + Leiter + Beziehung +6  false true Glaubensbund true
+PASS Vertragsliste zeigt Glaubensbund
+PASS Hilferuf: Gold kommt  {"ok":true,"t":"Syrakus schickt 80 Gold Hilfe.","gold":80,"xpaid":80}
+PASS Hilferuf: Abklingzeit
+PASS Ablehnung kostet Beziehung  {"ok":false,"drel":-8}
+PASS KI-Partner angegriffen → Bitte an Spieler, Gold geschickt  true true 80
+PASS Speichern/Laden
+PASS Glaubenswechsel beendet Bund
+PASS Krieg beendet Bund
+PASS Goldene Linie auf der Diplomatie-Karte  rom|0|0,6,w,true;0,19,w,true;0,2,g,true;19,25,w,false
+PASS Alter Spielstand ohne gb: 3 Runden  4
+PASS Keine Fehler
+GBUND 12/13
+ENDE 0 nach 63 s
