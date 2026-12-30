@@ -1,0 +1,21 @@
+PASS Welt 1510 als Frankreich  ["belger","frankreich_nz",3,"christ"]
+PASS Glaube 1510 stimmt  {"kirchenstaat":"christ","venedig":"christ","songhai":"islam","irland_l":"christ","habsburg":"christ","schweiz":"christ","walachei":"ortho","fundsch":"islam","medri_bahri":"tewahedo","mali":"islam","aragon":"christ","florenz":"christ","ungarn":"christ","aethiopien":"tewahedo","mamluken":"islam","safawiden":"islam","georgien_kgr":"ortho","krimkhanat":"islam","moskau_gf":"ortho","deutschorden":"chri
+PASS Reformation breitet sich aus  [["deutschorden","daenemark","schottland","kursachsen","england","schweden","brandenburg"],36]
+PASS Bild zum Glaubenskrieg geladen
+PASS Glaubenskrieg beginnt mit zwei Lagern  ["Aragón:christ","Königreich England:evang","Fürsten des Reiches:christ","Habsburgermonarchie:christ","Polen-Litauen:christ","Irland:christ","Dänemark:evang","Königreich Schottland:evang","Deutscher Orden:evang","Kursachsen:evang"]
+PASS Spieler entscheidet selbst  ["Zur Katholischen Liga – Die Seite deines Glaubens. Freunde in diesem Lager, Angriff +8 % gegen das andere. Krieg mit Königreich England","Zur Protestantischen Union – Gegen den eigenen Glauben, aus Staatsräson: Ordnung −1 für 10 Runden. Freunde in diesem Lager, Angriff +8 % gegen das andere. Krieg mit Aragón","Neutral bleiben – Kaufleute und Flüchtlinge kommen zu dir: Steuern +5 % für 12 Runden.
+PASS Beitritt wirkt auf Beziehung und Kriegsgrund  "<h3>Der große Glaubenskrieg</h3><div class=\"siegebox\"><b>Katholische Liga</b>: Aragón, Fürsten des Reiches, Habsburgermonarchie, Polen-Litauen, Irland, Königreich Frankreich · 0 Eroberungen<br><b>Protestantische Union</b>: Königreich England, Dänemark, Königreich Schottland, Deutscher Orden, Kursachsen · 0 Eroberungen<small>Du kämpfst für die Katholische Liga: Angriff +8 % gegen das andere Lage
+PASS Seitenwechsel gegen Gold  ["christ","evang",750]
+PASS Friedenskongress beendet den Krieg  {"t":"Monatelang streiten die Gesandten, wer zuerst durch welche Tür gehen darf. Dann unterschreiben sie doch. Die Protestantische Union diktiert, was sie erkämpft hat. Jeder Herrscher bestimmt künftig den Glauben seines Landes. Man weiß, was du beigetragen hast: 2 eroberte Länder.","L":["Aragón soll zahlen","Freie Glaubenswahl für alle Untertanen","Ein neues Gleichgewicht der Mächte","Nicht unter
+PASS Papst mit Charakter und Konklave  {"n":"Clemens","z":"prunk","html":"<p class=\"note\"><b>Papst Clemens</b>, prunkliebend. Er baut und feiert: Der Zehnt bringt mehr Gunst, über manches sieht er hinweg.</p>","kir":true,"opt":["Urban, streitbar","Paul, streng","Leo, prunkliebend","Dich heraushalten"],"neu":"Urban","weg":null}
+PASS alle Begegnungen laufen ohne Fehler  []
+PASS Handel zwischen Glaubensgegnern möglich und nähert an  [["Glaubensfeinde",-10],["Kaufleute beider Seiten",2]]
+PASS Waffenruhe zum Fest  [true,false]
+PASS 34 Runden Religion ohne Festhängen, nicht zu viele Fenster  {"ev":6,"seen":{"gl_juden":1,"gl_haendler":1,"gl_konf":1,"gl_konklave":1,"gl_zusammen":1,"gl_seite":1},"konf":[111,0],"turn":125,"ep":91}
+PASS Osmanen und Safawiden: Zweige, Kriegsgrund, Handel  {"t":"Wer durfte dem Propheten nachfolgen? Die Frage ist Jahrhunderte alt, und Herrscher haben sie immer wieder für ihre eigenen Zwecke gestellt. Drüben, bei Safawiden, folgt man dem schiitischen Weg, in deinem Reich dem sunnitischen. An der Grenze wird gerade gestritten, ob das wichtig ist.","p0":[["Sunniten und Schiiten",-3]],"cb":true,"tr":true,"h":[true,false]}
+PASS Glaube 1792 stimmt  ["evang","islam"]
+PASS Glaube 922 stimmt  ["cordoba:islam","fatimiden:islam","ostfranken:christ"]
+PASS Kreuzzug gewonnen: Wer herrscht wie?  {"foe":"buganda","Q":["kzland"],"geg":{"x":"buganda","f":"belger","pi":44,"at":65},"t":"Wem gehört Jerusalem?","opt":["Offene Tore für alle Pilger: Christen, Muslime und Juden dürfen kommen: Unruhe −3, Steuern +4 % für 12 Runden. Die Nachbarn beruhigen sich, manche Bischöfe toben","Burgen bauen, Ritter ansiedeln: Garnison +5, Gunst der Kirche +10. Unruhe +2, und die Nachbarn rüsten","Die Stadt plü
+PASS keine Seitenfehler  []
+19/19
+ENDE 0 nach 76 s

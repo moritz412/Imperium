@@ -1,0 +1,10 @@
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+browser.newContext: viewport.width: expected integer, got float NaN
+    at async b.newContext (/home/runner/work/Imperium/Imperium/dev/tests/cloud.js:10:41)
+    at async /home/runner/work/Imperium/Imperium/dev/tests/rev3_t.js:7:12
+
+Node.js v22.23.5
+ENDE 1 nach 1 s

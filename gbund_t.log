@@ -1,0 +1,20 @@
+node:fs:561
+    getValidatedPath(path),
+    ^
+
+TypeError [ERR_INVALID_ARG_TYPE]: The "path" argument must be of type string or an instance of Buffer or URL. Received undefined
+    at Object.openSync (node:fs:561:5)
+    at Object.readFileSync (node:fs:444:35)
+    at /home/runner/work/Imperium/Imperium/dev/tests/gbund_t.js:9:86
+    at RouteHandler._handleInternal (/home/runner/work/Imperium/Imperium/dev/tests/node_modules/playwright-core/lib/client/network.js:695:7)
+    at RouteHandler._handleImpl (/home/runner/work/Imperium/Imperium/dev/tests/node_modules/playwright-core/lib/client/network.js:662:25)
+    at /home/runner/work/Imperium/Imperium/dev/tests/node_modules/playwright-core/lib/client/network.js:656:55
+    at AsyncLocalStorage.run (node:internal/async_local_storage/async_hooks:91:14)
+    at Zone.run (/home/runner/work/Imperium/Imperium/dev/tests/node_modules/playwright-core/lib/server/utils/zones.js:42:36)
+    at NodeZone.run (/home/runner/work/Imperium/Imperium/dev/tests/node_modules/playwright-core/lib/server/utils/nodePlatform.js:57:23)
+    at RouteHandler.handle (/home/runner/work/Imperium/Imperium/dev/tests/node_modules/playwright-core/lib/client/network.js:656:34) {
+  code: 'ERR_INVALID_ARG_TYPE'
+}
+
+Node.js v22.23.5
+ENDE 1 nach 2 s

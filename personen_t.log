@@ -1,0 +1,35 @@
+PASS Höchstens sechs: 2 Feldherren, 2 Ämter, 1 Statthalter, 1 Familie  {"gen":2,"off":2,"gov":1,"fam":1}
+PASS Jeder hat Wunsch und Makel als kurzen Satz  ["Will Rache an Samniten. Jähzornig: Ordnung −0,5 in Roma.","Sucht eine Heirat. Eitel: kostet 3 Gold je Runde.","Will einen Bau, der bleibt. Grausam: Ordnung −1 in Roma.","Will einen höheren Rang. Verschuldet: kostet 3 Gold je Runde.","Will einen Bau, der bleibt. Geizig: Ordnung −0,5 in Roma.","Will Rache an Samniten. Jähzornig: Ordnung −0,5 in Roma."]
+PASS Satz steht auf den Porträtkarten, Auswahl bleibt  [true,true,true,true]
+PASS Speichern und Laden behält Personen, Wünsche, Makel  {"laden":true,"alt":6,"err":[]}
+PASS Alter Spielstand ohne Daten läuft und bekommt Personen  {"laden":true,"alt":6,"err":[]}
+PASS Tod in der Schlacht: ein Satz im Buch  ["Legat Spurius Fabius ist in der Schlacht gefallen."]
+PASS Tod durch Alter: erst Vorwarnung, dann ein Satz im Buch  {"schlacht":["Legat Spurius Fabius ist in der Schlacht gefallen."],"warn":true,"alter":["Quästor Decimus Claudius ist alt geworden und gestorben."],"n":6}
+PASS Alle Antworten je Rolle, Wunsch und Makel: Text, Folge, Wirkung  [126,[]]
+PASS gen: zweimal vertröstet = Rivale (angekündigt), Bruch erst nach 3 Runden mit Satz im Buch  {"warn":true,"riv":true,"vor":"In 3 Runden geht er und nimmt eine Einheit mit.","bleibt":true,"weg":true,"buch":["Legat Sextus Cornelius hat sich im Zorn von dir losgesagt."]}
+PASS off: zweimal vertröstet = Rivale (angekündigt), Bruch erst nach 3 Runden mit Satz im Buch  {"warn":true,"riv":true,"vor":"In 3 Runden verlässt er den Hof, 60 Gold fehlen danach.","bleibt":true,"weg":true,"buch":["Quästor Gnaeus Iunius hat sich im Zorn von dir losgesagt."]}
+PASS gov: zweimal vertröstet = Rivale (angekündigt), Bruch erst nach 3 Runden mit Satz im Buch  {"warn":true,"riv":true,"vor":"In 3 Runden legt er sein Amt nieder, Unruhe +1 in Mittelitalien.","bleibt":true,"weg":true,"buch":["Prokonsul Aulus Domitius hat sich im Zorn von dir losgesagt."]}
+PASS fam: zweimal vertröstet = Rivale (angekündigt), Bruch erst nach 3 Runden mit Satz im Buch  {"warn":true,"riv":true,"vor":"In 3 Runden verlässt er den Hof im Zorn und kann nach einem Thronwechsel nach der Krone greifen.","bleibt":true,"weg":true,"buch":["Sohn des Hauses Appius hat sich im Zorn von dir losgesagt."]}
+PASS Treu und lange im Dienst: Ehrung beendet den Weg mit Satz im Buch  {"gen":{"warn":true,"riv":true,"vor":"In 3 Runden geht er und nimmt eine Einheit mit.","bleibt":true,"weg":true,"buch":["Legat Sextus Cornelius hat sich im Zorn von dir losgesagt."]},"off":{"warn":true,"riv":true,"vor":"In 3 Runden verlässt er den Hof, 60 Gold fehlen danach.","bleibt":true,"weg":true,"buch":["Quästor Gnaeus Iunius hat sich im Zorn von dir losgesagt."]},"gov":{"warn":true,"riv":true,"vor":"In 3 Runden legt er sein Amt nieder, Unruhe +1 in Mittelitalien.","bleibt":true,"weg":true,"buch":["Prokonsul Aulus Domitius hat sich im Zorn von dir losgesagt."]},"fam":{"warn":true,"riv":true,"vor":"In 3 Runden verlässt er den Hof im Zorn und kann nach einem Thronwechsel nach der Krone greifen.","bleibt":true,"weg":true,"buch":["Sohn des Hauses Appius hat sich im Zorn von dir losgesagt."]},"ehrSz":"ehr_rom","ehr":["Legat Sextus Cornelius wird in Ehren verabschiedet."],"neuerFeldherr":
+PASS Ehrgeiz eines ausgewählten Feldherrn: nur bei freiem Takt, ein Fenster statt zwei, drei Antworten  {"gesperrt":true,"frei":{"pw":true,"fenster":0,"sz":"put1"},"opts":3,"eb":"Legat · Quintus Calpurnius","n":1,"nach":{"pw":null,"st":"treu"}}
+PASS Kleine sichtbare Wirkung in der Stadt; Schalter, Mehrspieler, Geschichten ohne Personen; KI unberührt  {"bleibt":true,"teil":false,"aus":["",false],"wirk":-1.5,"mp":false,"sc":false,"ki":false}
+PASS Mindestens 30 Szenen, alle in passenden Welten erzeugbar, Texte sauber  [51,49,[]]
+PASS Jede Kultur und Epoche hat zu jedem Wunsch und Makel eine Szene  [24,[]]
+PASS Jedes Szenenbild ist vorhanden  []
+INFO Kulturen 0:med 0:nord 1:med 1:orient 1:china 1:nord 1:steppe 1:afrika 1:japan 2:med 2:orient 2:nord 2:japan 2:steppe 3:steppe 3:nord 3:orient 3:med 3:china 4:steppe 4:nord 4:china 4:med 4:orient
+PASS Takt, Antwort erfüllen: höchstens eine Entscheidung je 10 Runden, Personen und Ketten zusammen  {"runden":120,"pe":6,"ke":6,"min":10,"max":6,"verschieden":11,"folge":"23:trunk_ant:2:e:0:treu 43:trunk1:1:e:0:treu 63:eitel_bild:5:e:0:treu 83:trunk_ant:12:e:0:treu 93:heir_bue:16:e:0:treu 113:schuld1:15:e:0:treu","rival":0,"buch":["schlacht","alter","alter","alter","alter","alter"],"err":[]}
+PASS Takt, Antwort vertrösten: höchstens eine Entscheidung je 10 Runden, Personen und Ketten zusammen  {"runden":120,"pe":6,"ke":6,"min":10,"max":6,"verschieden":12,"folge":"23:heir_adel:3:v:1: 43:trunk_ant:3:v:2:rival 63:zorn1:5:v:1: 83:heir1:5:v:2:rival 103:riv_brief:5:v:2:rival 123:ruhe_gov:19:v:1:","rival":1,"buch":["alter","alter"],"err":[]}
+PASS Takt, Antwort vertrösten: höchstens eine Entscheidung je 10 Runden, Personen und Ketten zusammen  {"runden":120,"pe":6,"ke":6,"min":10,"max":6,"verschieden":11,"folge":"23:ruhe_gov:5:v:1: 43:geiz1:5:v:2:rival 63:riv1:5:v:2:rival 83:trunk_ant:10:v:1: 103:riv_brief:5:v:2:rival 123:riv1:5:v:2:rival","rival":3,"buch":["alter","alter"],"err":[]}
+PASS Takt, Antwort ablehnen: höchstens eine Entscheidung je 10 Runden, Personen und Ketten zusammen  {"runden":120,"pe":6,"ke":5,"min":10,"max":6,"verschieden":10,"folge":"23:zorn1:4:a:0: 43:trunk_ant:5:a:0: 63:heir_adel:12:a:0: 83:trunk1:11:a:0: 103:trunk1:19:a:0: 123:amt_neu:20:a:0:","rival":0,"buch":["alter","alter","alter","alter","alter","alter"],"err":[]}
+PASS Vertrösten führt zur Rivalen-Szene (zwei Läufe zusammen)  4
+PASS Szene kom_vet 1180x820: Porträt und drei Antworten sichtbar  {"n":3,"unten":735,"h":820,"scroll":0,"kopf":true,"quer":0}
+PASS Szene kom_vet 844x390: Porträt und drei Antworten sichtbar  {"n":3,"unten":304,"h":390,"scroll":0,"kopf":true,"quer":0}
+PASS Szene heir_adel 1180x820: Porträt und drei Antworten sichtbar  {"n":3,"unten":745,"h":820,"scroll":0,"kopf":true,"quer":0}
+PASS Szene heir_adel 844x390: Porträt und drei Antworten sichtbar  {"n":3,"unten":313,"h":390,"scroll":0,"kopf":true,"quer":0}
+PASS Szene amt_oa 1180x820: Porträt und drei Antworten sichtbar  {"n":3,"unten":735,"h":820,"scroll":0,"kopf":true,"quer":0}
+PASS Szene amt_oa 844x390: Porträt und drei Antworten sichtbar  {"n":3,"unten":304,"h":390,"scroll":0,"kopf":true,"quer":0}
+PASS Szene schuld_gov 1180x820: Porträt und drei Antworten sichtbar  {"n":3,"unten":759,"h":820,"scroll":0,"kopf":true,"quer":0}
+PASS Szene schuld_gov 844x390: Porträt und drei Antworten sichtbar  {"n":3,"unten":304,"h":390,"scroll":0,"kopf":true,"quer":0}
+PASS keine Fehler  []
+32/32
+ENDE 0 nach 497 s
