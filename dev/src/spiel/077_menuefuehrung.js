@@ -7,7 +7,7 @@ const AREAS={
 };
 const AREA_HELP={
   reich:{ueb:'Dein Reich auf einen Blick: Einnahmen, Rang und Titel, Erzfeind, Zeichen der Zeit und Reformen. Den Steuersatz stellst du unter Wirtschaft → Haushalt ein.',
-    reg:'Hältst du alle Provinzen einer Region, steigen dort Steuern und Ordnung. Der Balken zeigt, wie viel dir schon gehört. Statthalter für Regionen ernennst du unter Hof → Ämter → Statthalter.',
+    reg:'Hältst du alle Provinzen einer Region, steigen dort Steuern und Ordnung. Der Balken zeigt, wie viel dir schon gehört. Statthalter für Regionen ernennst du unter Reich → Statthalter.',
     ziel:'Hier stehen die Siegbedingungen dieser Partie und die gewählten Erweiterungen. In Geschichten zählen zusätzlich die Ziele der Geschichte.'},
   dip:{reiche:'Alle bekannten Reiche nach Kontinent. Antippen öffnet die Diplomatie: Krieg, Frieden, Bündnis, Handel, Glaubensbund, Heirat und Geschenke. Kundschafter decken unbekanntes Land in der Nähe auf.',
     vertr:'Alle laufenden Abkommen mit Restlaufzeit: Bündnisse, Nichtangriffspakte, Handel, Tribut, Gesandte und Lieferaufträge. Antippen öffnet das Reich.',

@@ -41,7 +41,7 @@ function vmVarHere(k,pi){if(!S||VM_TA0(S.player,k))return true;const c=vmVarCul(
 function vmRound(){if(!vmOn())return;const me=S.player,fc=facCul(me),k=pk1F(),A=vmS(),own=provsOf(me),cnt={};
   for(const pi of own){const c=S.prov[pi].cul;if(c&&c!==fc&&CULT[c])cnt[c]=(cnt[c]||0)+1;}
   for(const c in A){const V=A[c];const n=cnt[c]||0;if(c===fc||n<VM_KEEP){if(!V.off){V.off=S.turn;V.w=null;V.wish=null;}}else if(V.off&&n>=VM_MIN){V.off=0;}}
-  for(const c in cnt)if(cnt[c]>=VM_MIN&&!A[c]){A[c]={z:50,t:S.turn,pol:'none',nw:S.turn+2,cd:0,d:[]};addLog(`Die ${vmName(c)} in deinem Reich (${cnt[c]} Provinzen) schicken Gesandte an deinen Hof. Unter Hof › Stände und Völker siehst du, was sie wollen.`,true,'info');try{chronAdd('hist',`Die ${vmName(c)} schicken Gesandte an den Hof`);}catch(e){}}
+  for(const c in cnt)if(cnt[c]>=VM_MIN&&!A[c]){A[c]={z:50,t:S.turn,pol:'none',nw:S.turn+2,cd:0,d:[]};addLog(`Die ${vmName(c)} in deinem Reich (${cnt[c]} Provinzen) schicken Gesandte an deinen Hof. Unter Hof › Stände › Völker im Reich siehst du, was sie wollen.`,true,'info');try{chronAdd('hist',`Die ${vmName(c)} schicken Gesandte an den Hof`);}catch(e){}}
   const tr=S.fac[me].taxRate||'normal',r0=facRel(me),tol=tolOf(me);
   for(const c in A){const V=A[c];if(V.off)continue;const ps=vmProvs(c),n=Math.max(1,ps.length),D=[];const add=(v,w)=>{if(Math.abs(v)<0.05)return;D.push([w,Math.round(v*10)/10]);};
     add((45-V.z)*0.02,V.z>45?'Gewohnheit':'Zeit heilt');
