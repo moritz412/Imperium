@@ -288,7 +288,7 @@ function wjGet(e){const w=WORLDS_IDX&&WORLDS_IDX[e];if(!w)return Promise.reject(
 // Startgebiet als echte kleine Karte (Besitzraster wie in der Diplomatie, als Bild eingebettet – unabhängig von Fenstergröße/Zeitpunkt)
 function fdMap(f){try{const own=provsOf(f);if(!own.length)return'';const cv=document.createElement('canvas');cv.width=720;cv.height=440;
     const foc=own.slice();for(const i of own)for(const n of ADJ[i])if(PCENTER[n].th===PCENTER[i].th&&!foc.includes(n))foc.push(n);
-    const F=terrFrame(foc,cv.width,cv.height),col=o=>o==='frei'||!FACTIONS[o]?'#6f604b':FACTIONS[o].color;
+    const F=terrFrame(foc,cv.width,cv.height),col=o=>o==='frei'||!FACTIONS[o]?'#6f604b':(S.fac[o]&&PEOPLE[S.fac[o].people]||FACTIONS[o]).color;
     const ctx=terrRaster(cv,F,()=>true,col,f,o=>o!==f),cap=capitalOf(f);
     if(cap!=null){const px=(CAP[cap].x-F.x0)/F.w*cv.width,py=(CAP[cap].z-F.z0)/F.h*cv.height,t=PROV_DEF[cap].city||PROV_DEF[cap].name;
       ctx.beginPath();ctx.arc(px,py,8,0,Math.PI*2);ctx.fillStyle='#f2cb82';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#141210';ctx.stroke();
