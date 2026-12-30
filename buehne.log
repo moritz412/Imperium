@@ -1,0 +1,8 @@
+SCHRIFT true,true,true
+MESS rom_a {"art":"karte","titel":null,"zu":null,"zurueck":false,"woerter":0,"hoehe":[834,834],"groessen":{},"fam":{},"klein":[],"kleinN":0,"abg":[],"tippKlein":[],"tippKleinN":0,"knopf":{}}
+MESS rom_b {"art":"karte","titel":null,"zu":null,"zurueck":false,"woerter":0,"hoehe":[834,834],"groessen":{},"fam":{},"klein":[],"kleinN":0,"abg":[],"tippKlein":[],"tippKleinN":0,"knopf":{}}
+MESS rom_c {"art":"karte","titel":null,"zu":null,"zurueck":false,"woerter":0,"hoehe":[834,834],"groessen":{},"fam":{},"klein":[],"kleinN":0,"abg":[],"tippKlein":[],"tippKleinN":0,"knopf":{}}
+MESS reate_a {"art":"karte","titel":null,"zu":null,"zurueck":false,"woerter":0,"hoehe":[834,834],"groessen":{},"fam":{},"klein":[],"kleinN":0,"abg":[],"tippKlein":[],"tippKleinN":0,"knopf":{}}
+MESS reate_b {"art":"karte","titel":null,"zu":null,"zurueck":false,"woerter":0,"hoehe":[834,834],"groessen":{},"fam":{},"klein":[],"kleinN":0,"abg":[],"tippKlein":[],"tippKleinN":0,"knopf":{}}
+FEHLER []
+ENDE 0 nach 241 s
