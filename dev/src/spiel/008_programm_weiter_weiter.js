@@ -196,6 +196,7 @@ PKREG.pk_n2=(
 // v507 (30.12.): 271 weitere Ereignisbilder je Kulturraum: Eroberung, Ernte, Feldherren, Aufstand, Seuche, Soeldner, Ueberfall, Brand, Triumph und mehr
 // v508 (30.12.): Geschichten: Hof, Wirtschaft und Diplomatie wieder lesbar (neues Kleid auch dort). Schlacht: Elefanten nicht mehr schwarzblau, Figuren im Schatten heller, aus Spielhoehe besser zu erkennen
 // v509 (30.12.): 128 neue Ereignisbilder fuer Korea, Suedostasien und Nordamerika
+// v510 (30.12.): Oberflaeche Etappe 1: X geht eine Ebene zurueck, Runde beenden beendet immer, alles Offene in einer Liste, Startmenue im selben Stil, Friedenssperre vorher sichtbar. 32 weitere Ereignisbilder
 const KU_LISTE={korea:'conq:amn denker:amn erbstreit:amn ernte:amn feldherr:amn feuer:amn gelehrte:amn haendler:amn heirat:amn krank:amn lost:amn revolt:amn seuche:amn soeldner:amn thron:amn triumph:amn ueberfall:amn unrest:amn',
   sea:'conq:amn denker:amn erbstreit:amn ernte:amn feldherr:amn feuer:amn gelehrte:amn haendler:amn heirat:amn krank:amn lost:amn revolt:amn seuche:amn soeldner:amn thron:amn triumph:amn ueberfall:amn unrest:amn',
   na:'conq:amn denker:amn erbstreit:amn ernte:amn feldherr:amn feuer:amn gelehrte:amn haendler:amn heirat:mn krank:mn lost:amn revolt:amn seuche:amn soeldner:amn thron:amn triumph:amn ueberfall:amn unrest:amn',
