@@ -6,6 +6,7 @@
 - 100 Partien: je Startepoche 20 (Saaten 1–20), eine Epoche lang (bis zum Epochenwechsel; Napoleon 45 Runden).
 - 8 lange Läufe ab Antike (Saaten 1–8), 170 Runden, alle fünf Epochen.
 - Alle Reiche vom Computer, Schwierigkeit Normal, ohne Bild, `Math.random` je Saat gesät. GitHub-Runner.
+- Gleiche Saat ergibt nicht immer denselben Verlauf: Antike Saat 1 war über 10 Runden dreimal gleich, Frühe Neuzeit Saat 1 wich zwischen Runde 10 und 15 ab (Ursache nicht geprüft, vermutlich Zeitgeber, die zwischen den Runden Zufall verbrauchen). Alt gegen neu daher über viele Partien vergleichen, nicht Partie für Partie.
 - Test `dev/tests/erobern_mess.js`, Auswertung `dev/tests/erobern_ausw.js`.
 - Zellen: Median über die Partien (kleinster–größter Wert). Anteile: Orte durch alle aktiven Orte, freie zählen mit.
 
