@@ -1,0 +1,1 @@
+[{"n": "napo", "c": "node -r ./cloud.js napo_mess.js 1-20"}, {"n": "alt", "c": "EP=0,1,2 NUR=e node -r ./cloud.js balance_mess.js duell 1-2"}, {"n": "altf", "c": "EP=0,1,2 node -r ./cloud.js balance_mess.js feld 1-3"}]
