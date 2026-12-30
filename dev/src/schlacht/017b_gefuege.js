@@ -33,6 +33,16 @@ const gfClip=(K,...L)=>{for(const n of L)if(K.clip[n])return K.clip[n];return K.
 const gfAktiv=u=>u.linie&&!u.fern&&u.engaged&&!u.wehr&&!gone(u)&&u.state!=='flieht'&&Math.hypot(u.mx-camera.position.x,u.mz-camera.position.z,camera.position.y-u.hoehe)<GF_WEIT;
 /* Wie weit stehen die Vordersten auseinander (Mitte zu Mitte)? Vor gesenkten Sarissen hält der Gegner an den Spitzen */
 const gfAbstand=(u,v)=>{const s=u.def.sar||v.def.sar;return s?2.9:u.def.speer||v.def.speer?1.4:1.34;};
+/* 30.12. Geschlossene Truppe (nur Bild, nur Stufe Hoch): in geordneter Aufstellung und im Marsch stehen Glieder und Rotten ruhiger und etwas enger.
+   Nur gOX/gOZ/gRo; Plätze, Treffer und Reichweiten bleiben. Nicht bei losen und wilden Truppen, an Mauern, im Handgemenge oder auf der Flucht */
+const GESCHL=GFAN&&new URLSearchParams(location.search).get('glieder')!=='alt';
+const geschlossen=u=>STUFE.figS>1&&!WA&&!BU&&!u.engaged&&!u.wehr&&!u.leicht&&!u.ele&&!u.wagen&&!u.art&&u.gat!=='wild'&&u.state!=='flieht'&&u.state!=='wartet'&&!gone(u);
+function gliederBild(i,dt){   // gefolgt von gfFolge: Ziel ist der ruhige Platz statt des zufälligen
+  const u=U[sUnit[i]];let tx=sOX[i],tz=sOZ[i],tr=sR[i];
+  if(GESCHL&&sSt[i]===S_FORM&&geschlossen(u)&&!u.def.reit){
+    const s=sSlot[i],ex=-((s%u.br-(u.br-1)/2)*u.abx*u.fk*.06+sJX[i]*.75),ez=-(((u.tief-1)/2-(s/u.br|0))*u.abz*u.fk*.06+sJZ[i]*.75),c=Math.cos(u.f),sn=Math.sin(u.f);
+    tx+=ex*c+ez*sn;tz+=ez*c-ex*sn;tr-=sJR[i]*.7;}
+  const k=Math.max(0,1-dt*3.5);gOX[i]=tx+(gOX[i]-tx)*k;gOZ[i]=tz+(gOZ[i]-tz)*k;gRo[i]=tr+wrap(gRo[i]-tr)*k*k;}
 function gefuegeBild(){   // je gezeichnetem Bild einmal, vor den Instanzen
   if(!GFAN)return;const d0=spielzeit-gfZ;gfZ=spielzeit;if(d0===0)return;gfBild=gfBild%60000+1;
   const neu=d0<0||d0>.6,dt=Math.min(.12,d0);
@@ -43,7 +53,7 @@ function gefuegeBild(){   // je gezeichnetem Bild einmal, vor den Instanzen
   if(PF_AN)gfPferde(dt);
   for(let i=0;i<NA;i++){if(sSt[i]===S_WEG||sRt[i]||gBild[i]===gfBild)continue;
     if(neu||sSt[i]>=S_STIRBT){if(neu&&sSt[i]<S_STIRBT){gOX[i]=sOX[i];gOZ[i]=sOZ[i];}gRo[i]=neu?sR[i]:sR[i]+wrap(gRo[i]-sR[i])*Math.max(0,1-dt*3);}
-    else{const k=Math.max(0,1-dt*3.5);gOX[i]=sOX[i]+(gOX[i]-sOX[i])*k;gOZ[i]=sOZ[i]+(gOZ[i]-sOZ[i])*k;gRo[i]=sR[i]+wrap(gRo[i]-sR[i])*k*k;}
+    else gliederBild(i,dt);
     gGe[i]=0;gVF[i]=gVS[i]=0;gfFolge(i);}
 }
 /* Niemand steht im andern: gezeichnete Männer, die näher als GF_NAH sind, weichen ein Stück auseinander (nur Bild) */
