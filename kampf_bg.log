@@ -1,0 +1,40 @@
+PASS hoehe/2: Breschenziele vorhanden  3
+PASS hoehe/2 Hof 1: geschlossen kommt niemand durch  {"ring":1,"zu":[1,-0.8,19.4],"auf":[2,-4.7,0],"fels":[0,1200],"schutt":2.5,"innen":-1}
+PASS hoehe/2 Hof 1: durch die Bresche begehbar, niemand in Mauer oder Fels  {"ring":1,"zu":[1,-0.8,19.4],"auf":[2,-4.7,0],"fels":[0,1200],"schutt":2.5,"innen":-1}
+PASS hoehe/2 Hof 1: geschlossen kommt niemand durch  {"ring":1,"zu":[1,-8.4,-38.5],"auf":[2,-0.4,-0.3],"fels":[0,1200],"schutt":1.2,"innen":-0.75}
+PASS hoehe/2 Hof 1: durch die Bresche begehbar, niemand in Mauer oder Fels  {"ring":1,"zu":[1,-8.4,-38.5],"auf":[2,-0.4,-0.3],"fels":[0,1200],"schutt":1.2,"innen":-0.75}
+PASS hoehe/1: Breschenziele vorhanden  1
+PASS hoehe/1 Hof 0: geschlossen kommt niemand durch  {"ring":0,"zu":[0,7.1,-7.3],"auf":[1,-5.3,0],"fels":[0,720],"schutt":9.5,"innen":-1.6}
+PASS hoehe/1 Hof 0: durch die Bresche begehbar, niemand in Mauer oder Fels  {"ring":0,"zu":[0,7.1,-7.3],"auf":[1,-5.3,0],"fels":[0,720],"schutt":9.5,"innen":-1.6}
+PASS hoehe/1 Hof 0: geschlossen kommt niemand durch  {"ring":0,"zu":[0,7.1,-7.3],"auf":[1,-5.2,0],"fels":[0,720],"schutt":9.5,"innen":-1.6}
+PASS hoehe/1 Hof 0: durch die Bresche begehbar, niemand in Mauer oder Fels  {"ring":0,"zu":[0,7.1,-7.3],"auf":[1,-5.2,0],"fels":[0,720],"schutt":9.5,"innen":-1.6}
+PASS ring/2: Breschenziele vorhanden  8
+PASS ring/2 Hof 0: geschlossen kommt niemand durch  {"ring":0,"zu":[0,6.8,-10.6],"auf":[1,-4.8,0],"fels":[0,1200],"schutt":5.2,"innen":-1.1}
+PASS ring/2 Hof 0: durch die Bresche begehbar, niemand in Mauer oder Fels  {"ring":0,"zu":[0,6.8,-10.6],"auf":[1,-4.8,0],"fels":[0,1200],"schutt":5.2,"innen":-1.1}
+PASS ring/2 Hof 1: geschlossen kommt niemand durch  {"ring":1,"zu":[1,-22.3,43.3],"auf":[2,-5.9,-1.9],"fels":[0,1200],"schutt":2.4,"innen":-2.35}
+PASS ring/2 Hof 1: durch die Bresche begehbar, niemand in Mauer oder Fels  {"ring":1,"zu":[1,-22.3,43.3],"auf":[2,-5.9,-1.9],"fels":[0,1200],"schutt":2.4,"innen":-2.35}
+PASS ring/1: Breschenziele vorhanden  1
+PASS ring/1 Hof 0: geschlossen kommt niemand durch  {"ring":0,"zu":[0,7.9,13.1],"auf":[1,-6,0],"fels":[0,800],"schutt":5.7,"innen":-2.35}
+PASS ring/1 Hof 0: durch die Bresche begehbar, niemand in Mauer oder Fels  {"ring":0,"zu":[0,7.9,13.1],"auf":[1,-6,0],"fels":[0,800],"schutt":5.7,"innen":-2.35}
+PASS ring/1 Hof 0: geschlossen kommt niemand durch  {"ring":0,"zu":[0,7.9,13.1],"auf":[1,-6.1,0],"fels":[0,800],"schutt":5.7,"innen":-2.35}
+PASS ring/1 Hof 0: durch die Bresche begehbar, niemand in Mauer oder Fels  {"ring":0,"zu":[0,7.9,13.1],"auf":[1,-6.1,0],"fels":[0,800],"schutt":5.7,"innen":-2.35}
+PASS castello/2: Breschenziele vorhanden  3
+PASS castello/2 Hof 0: geschlossen kommt niemand durch  {"ring":0,"zu":[0,9.7,-4.9],"auf":[1,-4.8,0],"fels":[0,1200],"schutt":0.9,"innen":-1.2}
+PASS castello/2 Hof 0: durch die Bresche begehbar, niemand in Mauer oder Fels  {"ring":0,"zu":[0,9.7,-4.9],"auf":[1,-4.8,0],"fels":[0,1200],"schutt":0.9,"innen":-1.2}
+PASS castello/2 Hof 1: geschlossen kommt niemand durch  {"ring":1,"zu":[1,5.4,9.4],"auf":[2,-5,0],"fels":[0,1200],"schutt":2.5,"innen":-1.3}
+PASS castello/2 Hof 1: durch die Bresche begehbar, niemand in Mauer oder Fels  {"ring":1,"zu":[1,5.4,9.4],"auf":[2,-5,0],"fels":[0,1200],"schutt":2.5,"innen":-1.3}
+PASS castello/1: keine Bresche angeboten (Mauer steht über dem tiefen Felsgraben)  0
+PASS hoehe: Sturmstelle mit Graben
+PASS hoehe: ohne Füllen kommt niemand über den Graben  {"vorher":[6.7,-8.9],"befehl":true,"T":{"0":1,"1":12,"2":24,"3":36},"mann":40,"fuellzeit":35,"leiter":true,"nachher":[3.2,0],"kante":16,"fels":[0,120]}
+PASS hoehe: in drei Stufen gefüllt, 30 bis 45 s Arbeit  {"0":1,"1":12,"2":24,"3":36}
+PASS hoehe: danach Leitern und über den Graben  {"vorher":[6.7,-8.9],"befehl":true,"T":{"0":1,"1":12,"2":24,"3":36},"mann":40,"fuellzeit":35,"leiter":true,"nachher":[3.2,0],"kante":16,"fels":[0,120]}
+PASS ring: Sturmstelle mit Graben
+PASS ring: ohne Füllen kommt niemand über den Graben  {"vorher":[4.5,22.3],"befehl":true,"T":{"0":1,"1":12,"2":24,"3":36},"mann":40,"fuellzeit":35,"leiter":true,"nachher":[3.9,0],"kante":16.5,"fels":[0,120]}
+PASS ring: in drei Stufen gefüllt, 30 bis 45 s Arbeit  {"0":1,"1":12,"2":24,"3":36}
+PASS ring: danach Leitern und über den Graben  {"vorher":[4.5,22.3],"befehl":true,"T":{"0":1,"1":12,"2":24,"3":36},"mann":40,"fuellzeit":35,"leiter":true,"nachher":[3.9,0],"kante":16.5,"fels":[0,120]}
+PASS castello: Sturmstelle mit Graben
+PASS castello: ohne Füllen kommt niemand über den Graben  {"vorher":[-8.8,26.2],"befehl":true,"T":{"0":1,"1":12,"2":24,"3":36},"mann":40,"fuellzeit":35,"leiter":true,"nachher":[3.2,0],"kante":31.3,"fels":[0,120]}
+PASS castello: in drei Stufen gefüllt, 30 bis 45 s Arbeit  {"0":1,"1":12,"2":24,"3":36}
+PASS castello: danach Leitern und über den Graben  {"vorher":[-8.8,26.2],"befehl":true,"T":{"0":1,"1":12,"2":24,"3":36},"mann":40,"fuellzeit":35,"leiter":true,"nachher":[3.2,0],"kante":31.3,"fels":[0,120]}
+PASS Keine Seitenfehler  []
+ENDE 0 nach 171 s
