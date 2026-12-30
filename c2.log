@@ -1,0 +1,9 @@
+PASS castello2 Naht: Höhenunterschied < 0,05 m, keine Lücke  {"n":18926,"gross":0,"luecke":0,"wo":[-31.5,-62],"netze":4}
+Zahlen castello2 uebergang {"d":0,"c":0,"geo":152,"tex":79}
+Zahlen castello2 feld {"d":1797327,"c":297,"geo":157,"tex":79}
+Zahlen castello2 blide {"d":1354519,"c":247,"geo":157,"tex":81}
+Zahlen castello2 klumpen {"d":1290703,"c":245,"geo":157,"tex":81}
+Zahlen castello2 drinnen {"d":1456881,"c":260,"geo":157,"tex":81}
+Zahlen castello2 fels {"d":1399951,"c":261,"geo":157,"tex":81}
+PASS Keine Seitenfehler  []
+ENDE 0 nach 236 s

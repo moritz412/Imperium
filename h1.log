@@ -1,0 +1,9 @@
+PASS hoehe1 Naht: Höhenunterschied < 0,05 m, keine Lücke  {"n":15518,"gross":0,"luecke":0,"wo":[32.4,-48.7],"netze":4}
+Zahlen hoehe1 uebergang {"d":836811,"c":184,"geo":150,"tex":81}
+Zahlen hoehe1 feld {"d":1271647,"c":237,"geo":150,"tex":81}
+Zahlen hoehe1 klumpen {"d":765280,"c":166,"geo":156,"tex":81}
+Zahlen hoehe1 naht {"d":916983,"c":154,"geo":156,"tex":81}
+Zahlen hoehe1 fels {"d":1144651,"c":213,"geo":156,"tex":82}
+Zahlen hoehe1 kante {"d":1225010,"c":230,"geo":156,"tex":82}
+PASS Keine Seitenfehler  []
+ENDE 0 nach 335 s

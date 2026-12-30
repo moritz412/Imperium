@@ -1,0 +1,11 @@
+PASS ring2 Naht: Höhenunterschied < 0,05 m, keine Lücke  {"n":20726,"gross":0.018,"luecke":0,"wo":[-32.1,-84],"netze":4}
+Zahlen ring2 uebergang {"d":906167,"c":199,"geo":152,"tex":82}
+Zahlen ring2 feld {"d":1503988,"c":255,"geo":152,"tex":82}
+Zahlen ring2 blide {"d":819401,"c":189,"geo":152,"tex":82}
+Zahlen ring2 klumpen {"d":865209,"c":178,"geo":157,"tex":82}
+Zahlen ring2 drinnen {"d":1150827,"c":212,"geo":157,"tex":82}
+Zahlen ring2 fels {"d":1213428,"c":226,"geo":157,"tex":83}
+Zahlen ring2 fussl {"d":898178,"c":159,"geo":167,"tex":83}
+Zahlen ring2 fussr {"d":810289,"c":154,"geo":167,"tex":83}
+PASS Keine Seitenfehler  []
+ENDE 0 nach 349 s
