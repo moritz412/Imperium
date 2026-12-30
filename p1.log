@@ -1,0 +1,11 @@
+PFERDE neu umstellt Paare überlappend: Pferd-Pferd 13.5 %, Pferd-Mann 0.9 %, Richtungswechsel 2.6 % (46631), Rest [[20,20,20,20,0,40],[20,20,20,20,0,40],[20,20,20,20,0,40],[20,20,20,20,0,40]]
+PFERDE neu kessel Paare überlappend: Pferd-Pferd 1.3 %, Pferd-Mann 3.2 %, Richtungswechsel 4.4 % (5632), Rest [[0,20,40,40,40,40],[0,20,40,40,40,40],[0,20,40,40,40,40],[0,20,40,40,40,40]]
+PFERDE neu reiter Paare überlappend: Pferd-Pferd 6.1 %, Pferd-Mann 0 %, Richtungswechsel 1.6 % (37207), Rest [[17,20,20,18],[20,20,18,20],[20,20,20,19],[20,20,19,15]]
+PFERDE pmax=3.5 umstellt Paare überlappend: Pferd-Pferd 15.2 %, Pferd-Mann 0.7 %, Richtungswechsel 2.6 % (46818), Rest [[20,20,20,20,0,40],[20,20,20,20,0,40],[20,20,20,20,0,40],[20,20,20,20,0,40]]
+PFERDE pmax=3.5 kessel Paare überlappend: Pferd-Pferd 0.9 %, Pferd-Mann 3.3 %, Richtungswechsel 4 % (5383), Rest [[0,20,40,40,40,40],[0,20,40,40,40,40],[0,20,40,40,40,40],[0,20,40,40,40,40]]
+PFERDE pmax=3.5 reiter Paare überlappend: Pferd-Pferd 7.6 %, Pferd-Mann 0 %, Richtungswechsel 1.5 % (40468), Rest [[20,20,20,18],[20,20,20,20],[20,20,18,20],[20,20,18,18]]
+PFERDE pit=3 umstellt Paare überlappend: Pferd-Pferd 9.1 %, Pferd-Mann 0.4 %, Richtungswechsel 2.3 % (48378), Rest [[20,20,20,20,3,40],[20,20,20,20,0,40],[20,20,20,20,0,40],[20,20,20,20,0,40]]
+PFERDE pit=3 kessel Paare überlappend: Pferd-Pferd 0.2 %, Pferd-Mann 1.3 %, Richtungswechsel 3.8 % (4957), Rest [[0,20,40,40,40,40],[0,20,40,40,38,40],[0,20,40,40,40,40],[0,20,40,40,40,40]]
+PFERDE pit=3 reiter Paare überlappend: Pferd-Pferd 5.5 %, Pferd-Mann 0 %, Richtungswechsel 1.4 % (41016), Rest [[20,20,16,20],[20,20,20,20],[20,20,19,20],[20,20,19,19]]
+PASS keine Seitenfehler  []
+ENDE 0 nach 98 s
