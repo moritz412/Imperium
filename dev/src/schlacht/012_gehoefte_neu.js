@@ -276,9 +276,11 @@ p.xz+=uWind*(gust*.10+.12)*tip*tip*sc*(1.0-korn*.3);
 if(korn>.5){   // Halmbüschel: beide Karten zur Kamera gedreht und nebeneinander (keine Kreuze)
 float steilk=smoothstep(.30,.68,bl.y/length(bl));
 float kb=abs(position.x)<.01?1.0:0.0;vec2 vor=normalize(uKam.xz-wp+vec2(1e-4)),re=vec2(-vor.y,vor.x);
-float br=(.42+aSeed.w*.24)*(1.0+tr*.4)*step(.02,keep);
+float nd=smoothstep(.04,.6,tr),rd=smoothstep(.62,.99,texture2D(uBest,(wp-uSplO)*uSplK).r);   // 30.12.: getretene Halme knicken schräg und werden schmal (breit und flach: waagrechte Striche); am Feldrand niedriger
+float br=(.42+aSeed.w*.24)*(1.0-nd*.55)*step(.02,keep)*step(nd*.6,r1);
 p.xz=re*((uv.x-.5)*br+(kb*2.0-1.0)*.27*(.6+r2))+vor*(kb*.16-.08);
-p.y=position.y*(1.10+aSeed.w*.40)*(.9+horst*.2)*mix(1.0,.55,steilk)*(1.0-smoothstep(.04,.72,tr)*.84)*step(.02,keep)*(tr>.96?0.0:1.0);
+p.y=position.y*(1.10+aSeed.w*.40)*(.9+horst*.2)*mix(1.0,.55,steilk)*(1.0-nd*.62)*mix(.56+.40*r2*r2,1.0,rd)*step(.02,keep)*step(nd*.6,r1)*(tr>.96?0.0:1.0);
+p.xz+=re*(r2-.5)*1.3*nd*tip*step(.02,br);
 p.xz+=uWind*(gust*.09+.08)*tip*tip+re*(r1-.5)*.3*tip;
 vh=position.y;}
 vec3 transformed=vec3(wp.x,hgt(wp),wp.y)+p;
@@ -294,7 +296,7 @@ ${WET==='schnee'&&GKL!=='schnee'?'vGC=mix(vGC,vec3(.60,.65,.73),vGK>.5?.25:.62);
       .replace('#include <map_fragment>',`vec4 gt=texture2D(uAtlas,vGU),kt=texture2D(uKorn,vGU);
 diffuseColor=vGK>1.5?vec4(vGC*(kt.r*1.95)*mix(vec3(.92,.90,.86),vec3(1.36,1.08,.64),kt.g),kt.a):vec4(vGK>.5?pow(gt.rgb,vec3(2.2))*vGC:vGC*mix(vec3(1.0),clamp(gt.rgb/vec3(.5,.51,.45),.40,1.6),min(1.0,.35+vGH*1.5))*mix(.72,1.16,smoothstep(0.0,.55,vGH)),gt.a);`);
   };
-  mat.customProgramCacheKey=()=>'gras13'+WET+KORN_DA;GMATS.push(mat);
+  mat.customProgramCacheKey=()=>'gras14'+WET+KORN_DA;GMATS.push(mat);
   const m=new THREE.Mesh(ig,mat);m.frustumCulled=false;scene.add(m);GRAS.push({m,uni,max:n});return m;
 }
 grasSchicht(Math.round(16000*KV.gras),24,.36,.43);  // nah, dicht (Wadenhöhe 0,25–0,4 m)
