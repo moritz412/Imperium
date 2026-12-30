@@ -1,0 +1,1 @@
+[{"n": "start", "c": "node -r ./cloud.js ux_bild.js start"}, {"n": "karte", "c": "node -r ./cloud.js ux_bild.js karte"}, {"n": "fenster", "c": "node -r ./cloud.js ux_bild.js fenster"}, {"n": "wege", "c": "node -r ./cloud.js ux_bild.js wege"}, {"n": "schlacht", "c": "node -r ./cloud.js ux_bild.js schlacht"}]
