@@ -52,9 +52,10 @@ async function gefecht(p,f){
     let sieg=null;if(f.art==='feld')sieg=S.phase==='schlacht'?null:S.ergebnis==='sieg'?0:1;else{const a=weg(U[0]),b=weg(U[1]);sieg=b&&!a?0:a&&!b?1:null;}
     return{sieg,t:Math.round(S.schlachtZeit),tot:[sum(0,'gef'),sum(1,'gef')],np:[sum(0,'np'),sum(1,'np')],mus:_TOTE[0],kan:_TOTE[1],karree:_karree,schuss:S.geschosse.gesamt};},f),30000,f.k+' Ergebnis');
 }
-async function arbeiter(b){let p=null;
+const PRO_SEITE=+(process.env.PRO_SEITE||6);
+async function arbeiter(b){let p=null,zahl=0;
   while(Q.length&&Date.now()-T0<BUDGET){const f=Q.shift();
-    try{if(!p)p=await seite(b);const r=await gefecht(p,f);r.k=f.k;r.saat=f.saat;ERG.push(r);console.log('R '+JSON.stringify(r));}
+    try{if(zahl>=PRO_SEITE&&p){await frist(p.close(),10000,'Schliessen').catch(()=>0);p=null;}if(!p){p=await seite(b);zahl=0;}zahl++;const r=await gefecht(p,f);r.k=f.k;r.saat=f.saat;ERG.push(r);console.log('R '+JSON.stringify(r));}
     catch(e){console.log('FEHLER',f.k,f.saat,String(e.message).slice(0,200));if(p)await frist(p.close(),10000,'Schliessen').catch(()=>0);p=null;if(!f.zweit){f.zweit=1;Q.push(f);}}
   }}
 function tabelle(){const M=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0,P=x=>Math.round(x*100);
