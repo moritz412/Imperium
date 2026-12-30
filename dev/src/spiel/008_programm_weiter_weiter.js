@@ -198,6 +198,7 @@ PKREG.pk_n2=(
 // v509 (30.12.): 128 neue Ereignisbilder fuer Korea, Suedostasien und Nordamerika
 // v510 (30.12.): Oberflaeche Etappe 1: X geht eine Ebene zurueck, Runde beenden beendet immer, alles Offene in einer Liste, Startmenue im selben Stil, Friedenssperre vorher sichtbar. 32 weitere Ereignisbilder
 // v511 (30.12.): Truppen aus Spielhoehe: Flecken auf Schilden und Roecken behoben, Speere und Laeufe zerfallen nicht mehr in Striche, Licht von oben, sauberere Kanten
+// v512 (30.12.): Reich auf der Karte waehlen: Weltkarte je Epoche statt Wappenliste, Weltgegenden, Regeln in einem Fenster; eigener Kontinent spielt immer mit
 const KU_LISTE={korea:'conq:amn denker:amn erbstreit:amn ernte:amn feldherr:amn feuer:amn gelehrte:amn haendler:amn heirat:amn krank:amn lost:amn revolt:amn seuche:amn soeldner:amn thron:amn triumph:amn ueberfall:amn unrest:amn',
   sea:'conq:amn denker:amn erbstreit:amn ernte:amn feldherr:amn feuer:amn gelehrte:amn haendler:amn heirat:amn krank:amn lost:amn revolt:amn seuche:amn soeldner:amn thron:amn triumph:amn ueberfall:amn unrest:amn',
   na:'conq:amn denker:amn erbstreit:amn ernte:amn feldherr:amn feuer:amn gelehrte:amn haendler:amn heirat:mn krank:mn lost:amn revolt:amn seuche:amn soeldner:amn thron:amn triumph:amn ueberfall:amn unrest:amn',
