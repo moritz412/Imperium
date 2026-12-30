@@ -1,0 +1,20 @@
+SCHRITT openDiplo page.evaluate: Error: fehlt
+    at eval (eval at evaluate (:290:30), <anonymous>:1:74)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<
+SCHRITT openCourt page.evaluate: Error: fehlt
+    at eval (eval at evaluate (:290:30), <anonymous>:1:74)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<
+BILDER 61
+{"t":22258,"ort":"","neu":false,"look3":"","alt":[],"mo":false,"hell":[]}
+{"t":33423,"ort":"Fenster zu","neu":false,"look3":"all","alt":[],"mo":false,"hell":[]}
+{"t":52329,"ort":"Heer wählen","neu":false,"look3":"all","alt":[],"mo":false,"hell":["#hint 267x56"]}
+{"t":55716,"ort":"Abwahl","neu":false,"look3":"all","alt":[],"mo":false,"hell":[]}
+{"t":113522,"ort":"Runde 0","neu":true,"look3":"not all","alt":[],"mo":true,"hell":[]}
+{"t":123787,"ort":"Runde 1","neu":false,"look3":"all","alt":[],"mo":false,"hell":[]}
+{"t":139932,"ort":"laden","neu":true,"look3":"not all","alt":[],"mo":false,"hell":[]}
+{"t":158963,"ort":"Startmenü","neu":false,"look3":"all","alt":[],"mo":false,"hell":[]}
+FAIL kein altes oder helles Menü sichtbar  [{"t":52329,"ort":"Heer wählen","neu":false,"look3":"all","alt":[],"mo":false,"hell":["#hint 267x56"]}]
+PASS keine Seitenfehler  []
+ENDE 1 nach 167 s
