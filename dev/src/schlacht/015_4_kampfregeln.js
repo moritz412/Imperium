@@ -201,7 +201,7 @@ function trefferWirkung(i,j){
   const dmg=sDmg[i]*formK(UD,FD,zF?1:0,'dmg')*(UA.gen?L_GEN:1)*(UD.state==='flieht'&&UA.linie?L_JAGD:UD.state==='flieht'||UD.kessel?1+Math.min(1,.05*(schlachtZ-UD.kesZ)/ZK):UA.ele||UD.ele?1:UA.linie&&UD.linie?(UD.flank<=1&&!zF&&UD.lochT<=0?L_WUNDE:L_SEITE)*(UD.leicht&&!UA.leicht?LEICHT_WUNDE:1):UA.reit&&UD.reit?L_RR:UD.reit?L_GEGEN:L_REITER)*(fm>1.6?1.35:fm>1?1.15:1)*(FLU&&imFurt(sX[j],sZ[j])?1.25:1)*(WA&&!BU&&sSide[j]!==WA.seite&&Math.abs(wandD(sZ[j],sX[j])-3)<9&&WA.o.length?.62:1);   // Sturm: an der Mauer kämpfen beide auf engem Raum, der Angreifer mit Schild voran;   // Furt: Abwehr ×0,8
   sHP[j]-=dmg;zaehler.treffer++;stoss(j,sX[j]-sX[i],sZ[j]-sZ[i],sDmg[i]<.9?.1:.16);sZei[j]=Math.min(1,sZei[j]+.3);sZei[i]=Math.min(1,sZei[i]+.12);sFat[j]=Math.min(1,sFat[j]+.01*WFATK);
   if(sHP[j]>0)ereignis(sDmg[i]<.9?'schildstoss':U[sUnit[i]].def.speer?'speer':'treffer',sX[j],sZ[j]);
-  if(Math.random()<.18)staub(sX[j],sZ[j],1,.9,.3);
+  if(Math.random()<.18)staub(sX[j],sZ[j],1,.9,.3,true);
   {const ex=sX[j]-sX[i],ez=sZ[j]-sZ[i],el=Math.hypot(ex,ez)+1e-6;spritzer(sX[j]+gfX(j),sZ[j]+gfY(j),ex/el,ez/el,3+(Math.random()*4|0));if(Math.random()<.55)blutFleck(sX[j]+gfX(j)+ex/el*.4,sZ[j]+gfY(j)+ez/el*.4,.55);}
   if(fm>1)UD.morale-=.4*(fm-1);
   if(sHP[j]<=0){sterbe(j,i,fm);return;}
@@ -238,7 +238,7 @@ function sterbeDir(j,dx,dz,ua,fm){   // (dx,dz) zeigt vom Gefallenen zum Angreif
     blutFleck(sX[j]+(Math.random()-.5)*1.2,sZ[j]+(Math.random()-.5)*1.2,1.6);
   }
   slotFrei(u,j);u.strength--;u.gef++;gefallen[u.side]++;zaehler.kills++;if(ua&&ua!==u)ua.kills=(ua.kills||0)+1;   // Abschüsse je Einheit (31.10., R7: Erfahrung in der Kampagne)
-  staub(sX[j],sZ[j],2,1.3,.4);
+  staub(sX[j],sZ[j],2,1.3,.4,true);
   if(!sRt[j]){const K=KIT[sKit[j]];let c=null;if(K)for(const n in K.clip)if(K.clip[n].row===sAn[j*12]){c=n;break;}
     const o0=LACHE[c]||[0,von_vorn?-.6:.6],o=[o0[0]+(Math.random()<.5?-.28:.28),o0[1]],ro=sR[j]+(hash2(j,53)-.5)*.85,sn=Math.sin(ro),cs=Math.cos(ro);blutFleck(sX[j]+gfX(j)+cs*o[0]+sn*o[1]*1.15+sVX[j]*.3,sZ[j]+gfY(j)-sn*o[0]+cs*o[1]*1.15+sVZ[j]*.3,1.45);}   // Lache unter Rumpf und Kopf (Endlage aus fallen.py), schaut unter dem Mann hervor
   u.morale-=(u.linie?MV_TOT*40/Math.max(20,u.np):!WA&&u.reit&&!u.ele&&!u.wagen?MV_REIT*20/Math.max(10,u.np):.6)*fm*u.mkt;   // je Gefallenem; Linienkampf (22.12.): weniger, aber schwerer wiegende Verluste
@@ -296,7 +296,7 @@ function aufprall(i,f){
     if(sAct[f]===A_SCHLAG)sCool[f]=.3;
     sAct[f]=A_TREFFER;sActT[f]=Math.max(dur,umw?1.3:.5);sFace[f]=i;sKX[f]=sKZ[f]=0;sVX[f]+=nx*kb;sVZ[f]+=nz*kb;if(umw)wurfBild(f,1.5);
   }
-  staub(sX[f],sZ[f],4,1.9,.5);if(Math.random()<.5)schwaden(sX[f],sZ[f],3.4,.5);if(w>1)erde(sX[f],H(sX[f],sZ[f])+.2,sZ[f],3,.5);
+  staub(sX[f],sZ[f],4,1.9,.5,true);if(Math.random()<.5)schwaden(sX[f],sZ[f],3.4,.5,true);if(w>1)erde(sX[f],H(sX[f],sZ[f])+.2,sZ[f],3,.5);
   {   // Umstehende werden zur Seite gestoßen
     const cx=((sX[f]-GX0)/ZELLE)|0,cz=((sZ[f]-GZ0)/ZELLE)|0,side=sSide[i];
     for(let gz=Math.max(0,cz-1);gz<=Math.min(GH-1,cz+1);gz++)for(let gx=Math.max(0,cx-1);gx<=Math.min(GW-1,cx+1);gx++)

@@ -161,11 +161,11 @@ function staubEmission(dt){
     let rate=0;
     if(u.state==='flieht')rate=5;else if(u.curSpeed>2.2)rate=6;else if(u.kaempfend>0)rate=Math.min(8,u.kaempfend*.42);else if(u.curSpeed>.5&&WET!=='regen'&&WET!=='schnee')rate=2.4;
     if(rate<=0){u.dAcc=0;continue;}
-    if(WET!=='regen'&&WET!=='schnee'&&(u.sAcc=(u.sAcc||Math.random())+dt*Math.min(1.5,Math.max(.7,pf))*(u.reit&&u.curSpeed>2.2?2.2:u.kaempfend>0?Math.min(1.8,.4+u.kaempfend*.08):u.curSpeed>2.2?1:.4))>=1){u.sAcc=0;for(let tr=0;tr<4;tr++){const id=u.i*PRO+((Math.random()*u.np)|0);if(sSt[id]<=S_FLIEH){schwaden(sX[id],sZ[id],u.reit?4.4:3.5,u.reit?.62:.56);if(u.reit&&u.curSpeed>2.2){const h=sR[id];schwaden(sX[id]-Math.sin(h)*4,sZ[id]-Math.cos(h)*4,3.4,.42);}break;}}}
+    if(WET!=='regen'&&WET!=='schnee'&&(u.sAcc=(u.sAcc||Math.random())+dt*Math.min(1.5,Math.max(.7,pf))*(u.reit&&u.curSpeed>2.2?2.2:u.kaempfend>0?Math.min(1.8,.4+u.kaempfend*.08):u.curSpeed>2.2?1:.4))>=1){u.sAcc=0;for(let tr=0;tr<4;tr++){const id=u.i*PRO+((Math.random()*u.np)|0);if(sSt[id]<=S_FLIEH){const ng=u.kaempfend>0&&u.state!=='flieht',zr=ng?2.4:0,hx=Math.sin(u.f)*zr,hz=Math.cos(u.f)*zr;schwaden(sX[id]-hx,sZ[id]-hz,u.reit?4.4:3.5,u.reit?.62:.56,ng);if(u.reit&&u.curSpeed>2.2){const h=sR[id];schwaden(sX[id]-Math.sin(h)*4,sZ[id]-Math.cos(h)*4,3.4,.42);}break;}}}
     u.dAcc+=rate*pf*dt*(T_NASS?.6:T_MENGE);
     while(u.dAcc>=1){
       u.dAcc-=1;
-      for(let tr=0;tr<4;tr++){const id=u.i*PRO+((Math.random()*u.np)|0);if(sSt[id]<=S_FLIEH){const h=sR[id],w=u.curSpeed>2.2?(u.reit?1.8:.7):0;staub(sX[id]-Math.sin(h)*w,sZ[id]-Math.cos(h)*w,1,u.kaempfend>0?1.3:u.curSpeed>2.2?1.6:1.1,u.kaempfend>0||u.curSpeed>2.2?.34:.2);break;}}
+      for(let tr=0;tr<4;tr++){const id=u.i*PRO+((Math.random()*u.np)|0);if(sSt[id]<=S_FLIEH){const h=sR[id],w=u.curSpeed>2.2?(u.reit?1.8:.7):0;const ng=u.kaempfend>0&&u.state!=='flieht',zr=ng?1.3:0;staub(sX[id]-Math.sin(h)*w-Math.sin(u.f)*zr,sZ[id]-Math.cos(h)*w-Math.cos(u.f)*zr,1,u.kaempfend>0?1.3:u.curSpeed>2.2?1.6:1.1,u.kaempfend>0||u.curSpeed>2.2?.34:.2,ng);break;}}
     }
   }
 }
