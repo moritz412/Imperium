@@ -1,0 +1,25 @@
+{"knapp":true,"pr":1.75,"bild":{"hdr":true,"ao":true,"ms":0,"stufe":0,"look":"natürlich-kontrastreich","w":2089,"h":1459},"stufe":{"n":"Hoch","umw":1,"nahR":70,"pr":2,"schatten":2048,"grasN":16000,"grasF":9000,"baum":1,"busch":1,"staub":520,"figS":2,"blob":0,"f0":20,"f1":70,"fmax":90}}
+[["Linieninfanterie I","N2_linie",0],["Linieninfanterie II","N2_linie",0],["Linieninfanterie III","N2_linie",0],["Linieninfanterie IV","N2_linie",0],["Füsiliere I","N2_linie",0],["Füsiliere II","N2_linie",0],["Sturminfanterie","N2_grenadier",0],["Linienkavallerie I","N2_reiter",0],["Linienkavallerie II","N2_reiter",0],["Feldartillerie","G4_mann",0],["Linieninfanterie I","N2_linie",1],["Linieninfanterie II","N2_linie",1],["Linieninfanterie III","N2_linie",1],["Linieninfanterie IV","N2_linie",1],["Füsiliere I","N2_linie",1],["Füsiliere II","N2_linie",1],["Sturminfanterie","N2_grenadier",1],["Linienkavallerie I","N2_reiter",1],["Linienkavallerie II","N2_reiter",1],["Feldartillerie","G4_mann",1]]
+Bild s_stand_25
+Bild s_stand_45
+Bild s_stand_70
+Bild s_stand_110
+Bild s_gegen_25
+Bild s_gegen_45
+Marsch {"x":-36.76848533239677,"z":-61.28157804389763,"f":-0.12403762167844194,"v":2.707647316275182,"k":false,"n":40}
+Bild s_marsch_25
+Bild s_marsch_45
+Bild s_marsch_70
+Bild s_marsch_110
+Flimmern Marsch 45 m: mittlere Spanne der Helligkeit (0-255) 13.9 · Bildpunkte mit Spanne über 40: 5.67 %
+Flimmern Marsch 95 m: mittlere Spanne der Helligkeit (0-255) 13.25 · Bildpunkte mit Spanne über 40: 5.98 %
+Kampf {"x":-44.42814450386243,"z":24.96813588264661,"f":-0.13456614842632772,"v":0,"k":true,"n":39}
+Bild s_kampf_25
+Bild s_kampf_45
+Bild s_kampf_70
+Bild s_kampf_110
+Flimmern Kampf 45 m: mittlere Spanne der Helligkeit (0-255) 17.76 · Bildpunkte mit Spanne über 40: 9.71 %
+Flimmern Kampf 95 m: mittlere Spanne der Helligkeit (0-255) 17.07 · Bildpunkte mit Spanne über 40: 8.06 %
+ein Bild 45 m, alle Durchgänge {"dreiecke":961174,"aufrufe":176}
+Fehler []
+ENDE 0 nach 688 s
