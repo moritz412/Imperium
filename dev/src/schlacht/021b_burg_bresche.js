@@ -15,11 +15,12 @@ var BRE=BU?(()=>{
   const hoeher=(L,d0,d1,hw,yAt)=>{for(let j=0;j<HH;j++)for(let i=0;i<HW;i++){const dx=KA[0]+i-L.x,dz=KA[2]+j-L.z,d=dx*L.n[0]+dz*L.n[1],l=Math.abs(dx*L.t[0]+dz*L.t[1]);if(d<d0||d>d1||l>hw+1.4)continue;const q=j*HW+i,y=yAt(d),k=l<=hw?1:1-(l-hw)/1.4;if(y>HF[q])HF[q]+=(y-HF[q])*k;}};
   /* ---- welche Abschnitte taugen zur Bresche, wo liegt der Graben ---- */
   o.init=()=>{if(o.bereit)return;o.bereit=true;
-    for(const q of WA.L){if(!q.wehr)continue;const L=lage(q),hb=q.hb,hw=Math.min(3.3,q.lg/2-.4),yi=q.yI;if(hw<2)continue;
+    for(const q of WA.L){if(!q.wehr)continue;const L=lage(q),hb=q.hb,hw=Math.min(3.3,q.lg/2-.4),yi=q.yI;if(hw<2)continue;   // 36 m nur, wenn der äußere Ring sonst keine Stelle hätte (Schutt über den breiten Graben)
       let A=0;for(let d=hb+.6;d<=hb+22;d+=.5){const p=pkt(L,d);if(fest(p[0],p[1],.3))break;if(h0(p[0],p[1])<yi-13)break;if([-1.6,0,1.6].every(l=>{const a=pkt(L,d,l);return mz(a[0],a[1])===1;})){A=d;break;}}
       if(!A)continue;const pa=pkt(L,A+2),ya=h0(pa[0],pa[1]);if(yi-ya>4.2||ya-yi>3.5||mz(pa[0],pa[1])!==1)continue;
       let B=0;for(let d=hb+.6;d<=hb+5;d+=.5){if([-1.4,0,1.4].every(l=>{const a=pkt(L,-d,l);return mz(a[0],a[1])===1;})){B=d;break;}}
       if(!B||[0,1,2,3,4].some(k=>{const a=pkt(L,-hb-(B-hb)*k/4);return fest(a[0],a[1],.2);}))continue;
+      const zz=d=>{const p=pkt(L,d),w=BU.toW(p[0],p[1]);return BU.zone(w[0],w[1]);};if(zz(A+1.5)!==q.ring||zz(-B-1)!==q.ring+1)continue;   // davor liegt der Hof davor, dahinter wirklich der nächste
       const e={q,L,hw,hb,A:A+2.5,B:Math.max(B+1.5,hb+3.2),i:o.br.length,yi,ya,offen:false,stufe:0};o.br.push(e);q.br=e;BU.br[e.i]=false;
       zellen(L,-e.B,e.A,hw-.25,(c,x,z)=>{if(!M[c]&&!fest(x,z,.3))M[c]=50+e.i;});}
     for(const q of WA.L){if(!q.stelle)continue;const L=lage(q),s=q.stelle,r=P.rampen.find(r=>r.damm&&Math.hypot(r.nach[0]-s.x,r.nach[1]-s.z)<s.hb+1.5);if(!r)continue;
