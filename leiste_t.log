@@ -1,0 +1,12 @@
+PASS Neuer Rahmen an, alter weg  {"top":false,"rail":false,"sheet":false,"lst":true}
+PASS Heer: Symbole mit Namen, gleich groß, nichts ragt hinaus  {"t":["Marschieren","Eilmarsch","Ausheben","Lagern","Hinterhalt"],"w":[86],"u":0,"frei":true,"rei":2}
+PASS Marschieren, Lagern, Feldherr, weitere Befehle  {"m":"move","m2":"army","st":"fest","pr":"Manius Aemilius","alt":true,"zurueck":true}
+PASS Rom: Leiste öffnet die Stadtseite, sechs gleich breite Kacheln, ein Tipp baut  {"auf":true,"n":6,"h":[175],"bau":true,"b":true}
+PASS Ausheben  {"n":8,"plus":1}
+PASS Fremde Stadt: Diplomatie, Geheimes  {"t":["Angreifen","Diplomatie","Geheimes","Heer"],"d":true}
+PASS Alle Orte öffnen, Chronik im Menü  [["forsch",true,false],["reich",true,false],["dipl",true,false],["hof",true,false],["gold",true,false],["menue",true,false],true]
+ABBRUCH page.evaluate: TypeError: Cannot read properties of null (reading 'click')
+    at eval (eval at evaluate (:290:30), <anonymous>:1:485)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+ENDE 1 nach 35 s

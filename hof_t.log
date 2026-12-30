@@ -1,0 +1,10 @@
+FAIL Alle Unterseiten als Szene, nichts ragt heraus  {"fam":[true,0,19],"gen":[false,0,0],"pol":[true,0,12],"gov":[false,0,3],"ag":[true,0,5],"kir":[true,0,9]}
+PASS Beschenken wirkt  [[3000,55],[2940,67]]
+PASS Erziehung wählbar
+PASS Ehe: Auswahl erscheint
+PASS Ehe geschlossen
+ABBRUCH page.evaluate: ReferenceError: gehAktiv is not defined
+    at eval (eval at evaluate (:290:30), <anonymous>:1:22)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+ENDE 1 nach 34 s
