@@ -1,0 +1,8 @@
+// Zeigt die Startkamera beim Sturm das eigene Heer? (Moritz 28.12.) node -r ./cloud.js startkamera_t.js; Bilder /tmp/bild_sk_<n>.png
+const {chromium}=require('playwright');const PORT=process.env.PORT||8772;let f=0;
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1194,height:834}});p.setDefaultTimeout(200000);p.on('pageerror',e=>{f++;console.log('FEHLER',e.message);});await p.route(/fonts\.g/,r=>r.abort());
+for(const[n,q]of Object.entries({sturm:'gel=plain&klima=gemaessigt&mauer=2,2,stein,0,sturm&ring=3&orte=1&saat=5',mauer0:'gel=plain&mauer=2,2,stein,0&saat=7',abwehr:'gel=plain&mauer=2,2,stein,1&saat=5',feld:'gel=plain&saat=5'})){
+ await p.goto(`http://localhost:${PORT}/dev/proto/schlacht_spiel.html?g=mittel&${q}`);await p.waitForFunction(()=>window.SCHLACHT&&SCHLACHT.phase==='aufstellung');await p.waitForTimeout(2500);
+ const r=await p.evaluate(()=>{const V=new THREE.Vector3(),c=camera;c.updateMatrixWorld();const L=U.filter(u=>u.side===0&&u.state!=='wartet').map(u=>{V.set(u.cx,H(u.cx,u.cz)+1,u.cz).project(c);const x=(V.x+1)/2*innerWidth,y=(1-V.y)/2*innerHeight;return{x:Math.round(x),y:Math.round(y),da:V.z<1&&x>20&&x<innerWidth-20&&y>60&&y<innerHeight-170};});return{n:L.length,da:L.filter(q=>q.da).length,L:L.map(q=>[q.x,q.y]),ang:typeof WA!=='undefined'&&WA?angr():null,kam:SCHLACHT.kamera?0:1};});
+ const gut=r.da>=r.n*.75;if(!gut)f++;console.log((gut?'PASS ':'FAIL ')+n+' eigene Truppen im Bild '+r.da+'/'+r.n,JSON.stringify(r));await p.screenshot({path:`/tmp/bild_sk_${n}.png`,timeout:120000});}
+await b.close();console.log('FEHLER '+f);process.exit(f?1:0);})().catch(e=>{console.log('ABBRUCH',e.message.slice(0,400));process.exit(1);});
