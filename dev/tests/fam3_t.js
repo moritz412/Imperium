@@ -11,12 +11,12 @@ await p.goto(`http://localhost:${PORT}/imperium.html`,{timeout:300000});await p.
 const R=[];const ok=(n,c,i='')=>{R.push(!!c);console.log((c?'PASS ':'FAIL ')+n+(i?'  '+i:''));};
 await p.evaluate(()=>{window.showEvent=(E,ctx,next)=>{try{E.opts[0].fx(S.player,ctx);}catch(e){}next&&next();};window.picMsg=()=>{};});
 const a=await p.evaluate(()=>{newGame('rom');loadGame(S);closeModal();const f=S.player,D=dynOf(f);S.fac[f].gold=2000;D.regent=0;D.pret=null;
-  const law0=lawOf(f),opts=lawOpts(f);openHof('fam');const box=!!document.querySelector('[onclick="lawOpen()"]');const txt=(document.querySelector('#dialog')||document.body).innerText.includes('Hausgesetz');
-  lawOpen();const rows=document.querySelectorAll('[data-lawset]').length;return{law0,opts,box,txt,rows,cust:lawCust(f)};});
+  const law0=lawOf(f),opts=lawOpts(f);openHof('fam');const box=!!document.querySelector('#szene [data-hz="gesetz"]');const txt=SZ.el.innerText.includes('Hausgesetz');
+  lawOpen();const rows=document.querySelectorAll('#szene [data-u^="law:"]').length;return{law0,opts,box,txt,rows,cust:lawCust(f)};});
 ok('Anzeige im Familienreiter + Auswahl',a.box&&a.txt&&a.rows===a.opts.length&&a.rows>0,JSON.stringify(a));
 await p.screenshot({path:__dirname+'/fam3_wahl.jpg',quality:70});
 const b1=await p.evaluate(()=>{const f=S.player,D=dynOf(f),F=S.fac[f],P=polOf(f);const g0=F.gold,a0=P.adel,k=lawOpts(f).find(x=>x!==lawCust(f))||lawOpts(f)[0],c=lawCost(f,k);
-  document.querySelector(`[data-lawset="${k}"]`).click();const m=S.mods.filter(x=>x.f===f&&x.label==='Neues Hausgesetz');
+  document.querySelector(`#szene [data-u="law:${k}"]`).click();const m=S.mods.filter(x=>x.f===f&&x.label==='Neues Hausgesetz');
   return{k,law:lawOf(f),dg:g0-F.gold,cg:c.gold,da:Math.round((P.adel-a0)*10)/10,ca:c.adel,mod:m.length?m[0].v:0,co:c.order,set:D.lawSet,T:D.lawT===S.turn};});
 ok('Wechsel mit Kosten (Gold, Adel, Ordnung)',b1.law===b1.k&&b1.dg===b1.cg&&b1.da===b1.ca&&b1.mod===b1.co&&b1.T,JSON.stringify(b1));
 const c1=await p.evaluate(()=>{const f=S.player;const w=lawWhy(f);const r=lawSet(f,lawOpts(f)[0]);return{w,r};});

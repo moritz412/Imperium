@@ -35,7 +35,7 @@ ok('Drei Bewerber, die Frage nennt die Aufgabe',await js(()=>document.querySelec
 ok('Drei verschiedene Gesichter',await js(()=>new Set([...document.querySelectorAll('#szene .hk img')].map(i=>i.src)).size===3));await foto('rom_amt');
 const amt=()=>js(()=>({n:Object.keys(hofOf(S.player)).length,g:S.fac[S.player].gold}));
 let A=await amt();await tipp('#szene [data-hap]',1500);let B=await amt();ok('Amt: ernennen',B.n===A.n+1&&B.g<A.g,[A,B]);
-await tipp('#szene [data-hfire]',1500);if(await js(()=>!!document.querySelector('#szene .hzv')))await wahl(0);if(await js(()=>!document.getElementById('modal').hidden))await tipp('#dialog .actions .primary, #dialog .actions button',1500);ok('Amt: entlassen',(await amt()).n===A.n);
+await js(()=>{const t=document.getElementById('toast');t.textContent='';t.classList.add('out');});await tipp('#szene [data-hfire]',1500);if(await js(()=>!!document.querySelector('#szene .hzv')))await wahl(0);if(await js(()=>!document.getElementById('modal').hidden))await tipp('#dialog .actions .primary, #dialog .actions button',1500);ok('Amt: entlassen',(await amt()).n===A.n);
 await hof();await tipp('#szene [data-hof="haltung"]');await ist('Hofhaltung: Auswahl',/wahl/);await wahl(1);
 ok('Hofhaltung ändern',await js(()=>hofhStufe(S.player)!==undefined));await hof();await tipp('#szene [data-hof="haltung"]');ok('Reichsfest steht zur Wahl',await js(()=>/Reichsfest/.test(document.querySelector('#szene .hzv').textContent)));await tipp('#szene .hzv [data-nein]');await ist('Lieber nicht → Saal',/\bhsz$/);
 await X();await ist('✕ aus dem Hof → Karte',/^karte$/);
