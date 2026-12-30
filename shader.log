@@ -1,0 +1,23 @@
+PASS hoch nebel
+PASS hoch klar
+PASS hoch regen
+PASS hoch schnee
+PASS hoch hitze
+PASS mittel nebel
+PASS mittel klar
+PASS mittel regen
+PASS mittel schnee
+PASS mittel hitze
+FAIL niedrig nebel  29× THREE.WebGLProgram: shader error:  0 35715 false gl.getProgramInfoLog Vertex shader is not compiled. THREE.WebGLShader: gl.getShaderInfoLog() vertex
+ERROR: 0:150: '0.025' : syntax error1: #version 300 es
+2: #define attribute in
+3: #define varying out
+4: #define texture2D texture
+5: precision highp float;
+6: precision highp int;
+
+PASS niedrig klar
+PASS niedrig regen
+PASS niedrig schnee
+PASS niedrig hitze
+ENDE 1 nach 492 s
