@@ -1,0 +1,1 @@
+[{"n": "niedrig-ff", "c": "BILD=neu node -r ./cloud.js speicher_mess.js niedrig verst4,verst4,verst4"}, {"n": "integ", "c": "node -r ./cloud.js eschlacht_integ_t.js"}]
