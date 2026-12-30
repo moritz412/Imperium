@@ -194,6 +194,7 @@ PKREG.pk_n2=(
 // v505 (30.12.): Kartenmusik: Griechen, Orient, Japan, Neuzeit und Kelten neu komponiert
 // v506 (30.12.): Neue Sprecher: alle 712 Saetze von Erzaehler und Beratern neu gesprochen
 // v507 (30.12.): 271 weitere Ereignisbilder je Kulturraum: Eroberung, Ernte, Feldherren, Aufstand, Seuche, Soeldner, Ueberfall, Brand, Triumph und mehr
+// v508 (30.12.): Geschichten: Hof, Wirtschaft und Diplomatie wieder lesbar (neues Kleid auch dort). Schlacht: Elefanten nicht mehr schwarzblau, Figuren im Schatten heller, aus Spielhoehe besser zu erkennen
 const KU_LISTE={afrika:'erbstreit:amn gelehrte:amn haendler:amn heirat:n krank:amn thron:amn',
   china:'erbstreit:n gelehrte:mn haendler:mn heirat:n krank:mn thron:mn',
   indien:'erbstreit:mn gelehrte:mn haendler:mn heirat:mn krank:mn thron:mn',
