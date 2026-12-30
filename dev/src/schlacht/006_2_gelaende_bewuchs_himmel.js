@@ -183,6 +183,8 @@ function plan(o={}){
     turm('zt_so','Flankenturm Süd',zw[5][0],zw[5][1],{form:'rund',r:3.3,boden:YZ,hoehe:+(6+R(-.4,.8)).toFixed(1),dach:'zinnen'});
     turm('zt_no','Flankenturm Nord',zw[7][0],zw[7][1],{form:'rund',r:3.1,boden:YZ,hoehe:+(5.5+R(-.4,.8)).toFixed(1),dach:'zinnen'});
   }
+  /* Fels auch unter den vorspringenden Türmen (30.12.), sonst liefen ihre Fundamente als Keile in die Tiefe */
+  if(SL){for(const t of P.tuerme){if(t.id==='bergfried')continue;const r=(t.r||t.b/2)+.7;P.fels.push({umriss:[[t.x-r,t.z-r],[t.x+r,t.z-r],[t.x+r,t.z+r],[t.x-r,t.z+r]],y:t.boden-1.2});}P.fels.sort((a,b)=>a.y-b.y);}
   /* ---- Bauten: x,z Mitte; b entlang der lokalen x-Achse, t quer; ry Drehung; Front = lokal +z ---- */
   const bau=(id,name,art,x,z,b,t,ry,boden,d={})=>P.bauten.push({id,name,art,x,z,b,t,ry:+ry.toFixed(4),boden,...d});
   const Q=Math.PI/2;
