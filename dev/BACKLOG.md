@@ -6,6 +6,7 @@
 > **Ableger Städte Roms:** eigener Backlog in `dev/staedte/BACKLOG.md`.
 
 ## Wartet auf Moritz
+- **Erobern nach Epochen** (Konzept `docs/konzept_eroberung_epochen.md`, 30.12.): fünf Entscheidungen in Abschnitt 17. Danach Etappe 0 (Messbasis). Nichts eingebaut.
 - **Probeviertel noch einmal ansehen**: Das Punktmuster beim Überblenden ist weg. Bitte Seite neu laden und auf iPad und iPhone einmal messen: https://claude.ai/artifact/9VL8wL8jtrRh9xABTP6da1
 - Spielprotokoll nach einer Schlacht schicken: Einstellungen, Grafik, Spielprotokoll, Kopieren. Zeigt Bildrate, Ruckler und Abstürze auf deinen Geräten.
 - Seeschlacht ausprobieren: Steuerung und Tempo in der Freien Schlacht prüfen, bevor sie fest in die Kampagne kommt.
@@ -15,6 +16,9 @@
 - **Neue Stadtseite in der Kampagne**: Schritt 1 des Baukonzepts: Stände mit Stimmung und Wunsch, größtes Problem in einem Satz, Vorschau vor dem Bau. Regeln bleiben gleich. Freigegeben am 27.12.
 
 ## Als Nächstes
+- **Feldlager zum Kämpfen (freigegeben 30.12.)**: Bisher nur Bild. Künftig Wall und Tore als Hindernis, brennbare Zelte, Gerät zum Verteidigen. Verschiedene Typen je Kultur und Epoche. Bausteine so bauen, dass sie auch in der Feldschlacht dienen (Moritz: „recyceln, um es auf dem freien Feld auch zu nutzen“).
+- **Ausfall der Besatzung (freigegeben 30.12.)**: Auf dem Feldlager aufbauend. Höchstens einer je Belagerung, Wahrscheinlichkeit aus Garnison, Vorräten, Fortschritt des Geräts, Lager und Spähern. Unbemerkt: nur Meldung mit Verlusten. Bemerkt: selbst schlagen (kurze Nachtschlacht im Lager) oder berechnen. Als Verteidiger selbst befehlbar.
+- **Unterminieren (freigegeben 30.12., nach Lager und Ausfall)**: Arbeit über mehrere Runden, zu Schlachtbeginn stürzt ein Mauerstück ein. Graben in den Runden davor teilweise füllen.
 - **Mauern, Tore und Türme in der neuen Bauweise**: Passend zu den neuen Häusern, mit echten Maßen.
 - Boden der Stadt lebendiger: Pflaster, Rinnen, Schmutz, Marktstände und Karren aus dem Probeviertel in die umkämpfte Stadt übernehmen.
 - Neue Häuser auch für Antike und Neuzeit: Hofhaus, Mietshaus und Tempel, später Bürgerhaus und verputzte Reihen.
