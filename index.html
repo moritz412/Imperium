@@ -4065,7 +4065,8 @@ function pruefen(P){const aus=[];const pruef=(name,x,z,b,t,ry,boden)=>{let lo=1e
 
 /* ================= AUSSEHEN ================= */
 /* Steinfarben je Bauweise; schicht = Muster der Wandflächen im Stadtmaterial (2.375 Stampflehm, 2.4375 Backstein), band = dunkle Steinlagen */
-const FARBEN={castello:{stein:[.76,.69,.57],hell:[.88,.81,.68],quader:[.86,.55,.40],band:[.62,.52,.41],putz:'#cbbd9e',schicht:2.25,dach:.42,schiefer:[1.0,.66,.50]},ring:{stein:[.95,.95,.91],hell:[1.05,1.03,.95],quader:[1.05,1.02,.94],band:[.66,.64,.60],schicht:2.25}};
+const FARBEN={donjon:{stein:[.98,.95,.86],hell:[1.12,1.07,.95],quader:[1.14,1.09,.96],putz:'#d8cdb2',schicht:2.25},
+  castello:{stein:[.76,.69,.57],hell:[.88,.81,.68],quader:[.86,.55,.40],band:[.62,.52,.41],putz:'#cbbd9e',schicht:2.25,dach:.42,schiefer:[1.0,.66,.50]},ring:{stein:[.95,.95,.91],hell:[1.05,1.03,.95],quader:[1.05,1.02,.94],band:[.66,.64,.60],schicht:2.25}};
 let TEX=null;
 function texturen(){if(TEX)return TEX;const mach=(fn,N=256)=>{const D=new Uint8Array(N*N*4);for(let y=0;y<N;y++)for(let x=0;x<N;x++){const c=fn(x/N,y/N);for(let k=0;k<4;k++)D[(y*N+x)*4+k]=klemm(c[k]*255,0,255);}const T=new THREE.DataTexture(D,N,N,THREE.RGBAFormat);T.wrapS=T.wrapT=THREE.RepeatWrapping;T.minFilter=THREE.LinearMipmapLinearFilter;T.magFilter=THREE.LinearFilter;T.generateMipmaps=true;T.anisotropy=8;T.needsUpdate=true;return T;};
   const H=THREE.MathUtils,pv=(u,v,p,q,s)=>{const X=Math.floor(u*p),Y=Math.floor(v*q);let f=u*p-X,g=v*q-Y;f=f*f*(3-2*f);g=g*g*(3-2*g);const m=(a,b)=>ht(((a%p)+p)%p,((b%q)+q)%q,s);return lerp(lerp(m(X,Y),m(X+1,Y),f),lerp(m(X,Y+1),m(X+1,Y+1),f),g);},pf=(u,v,p,q,s,o=4)=>{let r=0,a=.5,k=0;for(let i=0;i<o;i++){r+=a*pv(u,v,p<<i,q<<i,s+i);k+=a;a*=.5;}return r/k;};
@@ -4187,6 +4188,32 @@ function wald(P,G){const R=zufall(P.saat+90),L=[[],[],[],[]],bt=P.wege[0].punkte
   const M=new THREE.Matrix4(),Q=new THREE.Quaternion(),E=new THREE.Vector3(0,1,0),C=new THREE.Color();
   L.forEach((A,art)=>{if(!A.length)return;const m=new THREE.InstancedMesh(baumGeo(art,art*13+3),mat,A.length);A.forEach(([x,y,z,H,w,br,f],i)=>{M.compose(new THREE.Vector3(x,y,z),Q.setFromAxisAngle(E,w),new THREE.Vector3(H*br,H,H*br));m.setMatrixAt(i,M);C.setRGB(.62+f*.34,.66+f*.2,.62+(1-f)*.2);if(art===2)C.multiplyScalar(.8);m.setColorAt(i,C);});m.castShadow=m.receiveShadow=true;m.customDepthMaterial=tief;m.frustumCulled=false;G.add(m);});}
 
+/* Französische Burg mit Donjon nach Loches (31.12., Maße: dev/docs/bauplaene/burgen_europa.md, Abschnitt 3): rechteckiger Wohnturm, 37 m hoch, mit Strebepfeilern und Vorbau,
+   enge Mantelmauer (Chemise) um den Turm, außen ein Ring mit runden, schiefergedeckten Flankentürmen auf dem Fels. Beide Höfe liegen gleich hoch */
+ART.donjon=({P,R,j,stufe,YA})=>{
+  const YH=39.2,voll=stufe===2,GX=voll?42:2;
+  const innen=j([[-62,-21],[-14,-23],[-9,0],[-14,23],[-62,21]],.5),aussen=j([[-74,-18],[-50,-37],[8,-37],[30,-25],[33,-1],[31,33],[12,42],[-45,39],[-74,20]],.7);
+  const ringe=[{id:'kern',name:'Donjonhof',boden:YH,pts:innen,wand:[7,2.2,'schild']}];
+  if(voll)ringe.unshift({id:'aussen',name:'Unterer Hof',boden:YH,pts:aussen,wand:[7.4,2.4,'mauer']});
+  const tore=[{id:'tor2',name:'Tor der Mantelmauer',ring:'kern',kante:2,z0:10,b:9,t:6,boden:YH,hoch:12.5,dach:'zinnen',zugbruecke:!voll}];
+  if(voll)tore.unshift({id:'tor1',name:'Torbau',ring:'aussen',kante:4,z0:12,b:9,t:6,boden:YH,hoch:12.5,dach:'zinnen',zugbruecke:true});
+  const sturm=voll?[{ring:'aussen',kante:3,z0:-15,damm:1,steil:.65},{ring:'kern',kante:1,z0:-11,steil:.6}]:[{ring:'kern',kante:1,z0:-11,damm:1,steil:.6}];
+  const tuerme=[{id:'bergfried',name:'Donjon',form:'donjon',x:-49,z:0,b:14,t:25,boden:YH,hoehe:+(36.5+R(-1,1)).toFixed(1),eingang:4},
+    {id:'vorbau',name:'Vorbau',form:'eck',x:-37.6,z:-7.6,b:8.8,t:9.8,boden:YH,hoehe:+(24.5+R(-.6,.6)).toFixed(1),dach:'zinnen'}];
+  const rund=(id,p,r,h)=>tuerme.push({id,name:'Flankenturm',form:'rund',x:+p[0].toFixed(2),z:+p[1].toFixed(2),r,boden:YH,hoehe:+(h+R(-.5,.7)).toFixed(1),dach:'kegel'});
+  if(voll){rund('at_no',aussen[3],4.6,14.5);rund('at_so',aussen[5],4.6,14.5);rund('at_n',aussen[2],4,13);rund('at_s',aussen[6],4,13);rund('at_nw',aussen[1],4.2,13);rund('at_sw',aussen[7],4.2,13);rund('at_w1',aussen[0],3.8,12);rund('at_w2',aussen[8],3.8,12);
+    const T=q=>[lerp(aussen[4][0],aussen[5][0],(q-aussen[4][1])/(aussen[5][1]-aussen[4][1]))+.6,q];rund('to_n',T(4),3.5,14);rund('to_s',T(20),3.5,14);}
+  const bauten=[{id:'brunnen',name:'Brunnen',art:'brunnen',x:-26,z:13,b:2.6,t:2.6,boden:YH}];
+  if(voll)bauten.push({id:'saal',name:'Saalbau',art:'palas',x:-12,z:-30.2,b:24,t:8,ry:0,boden:YH,traufe:6.5},{id:'stall',name:'Stall',art:'stall',x:-2,z:36.4,b:15,t:5.5,ry:Math.PI,boden:YH,traufe:3},{id:'kapelle',name:'Kapelle',art:'kapelle',x:-29,z:32,b:10,t:6.5,ry:Math.PI,boden:YH,traufe:5.6});
+  const hoefe=[{id:'kernhof',name:'Donjonhof',ring:'kern',boden:YH,umriss:innen}];if(voll)hoefe.push({id:'zwinger',name:'Unterer Hof',ring:'aussen',boden:YH,umriss:aussen});
+  const turm={n:'Donjon',kurz:'Donjon',im:'im Donjon',der:'Der Donjon',den:'den Donjon'},kern={post:[[-18,3],[-20,-12]],hinten:[-31,14],mitte:[-22,0]};
+  const fuehrung=voll?{name:['Unterer Hof','Donjonhof'],den:['den unteren Hof','den Donjonhof'],nom:['Der untere Hof','Der Donjonhof'],post:[[[19,8],[19,-12]],kern.post],hinten:[[0,25],kern.hinten],mitte:[[11,0],kern.mitte],warte:[null,[[18,13],[18,-13]]],turm}
+    :{name:['Donjonhof'],den:['den Donjonhof'],nom:['Der Donjonhof'],post:[kern.post],hinten:[kern.hinten],mitte:[kern.mitte],warte:[null],turm};
+  const fl=voll?tuerme.filter(t=>t.id==='at_no'||t.id==='to_n'):[];
+  return{GX,ringe,tore,sturm,rampen:[],tuerme,bauten,hoefe,fuehrung,kasten:[-90,GX+13,-58,62],boden:felsBoden(P,voll?[[innen,YH],[aussen,YH]]:[[innen,YH]],GX,YA),
+    /* Flankenfeuer: die beiden runden Türme neben der Sturmstelle beschießen den Mauerfuß und den unteren Hof */
+    kniff:voll?{art:'flanke',hof:0,takt:10,reich:28,tuerme:fl.map(t=>[t.x,t.z,t.hoehe])}:null,
+    treppen:voll?[['kern',0,.12],['kern',3,.12],['aussen',2,.3],['aussen',5,.3]]:[['kern',0,.12],['kern',3,.12]]};};
 /* ================= BAUWERKE (mit den HAUS-Bauteilen) ================= */
 function burgbau(P,G,opt){
   const W=HAUS.werk,{q4,kasten,balken,rohr,wo,rein,kugel,lin,mal}=W,R=zufall(P.saat+7),hz=P.hoehe;
@@ -4355,6 +4382,21 @@ function burgbau(P,G,opt){
           wand(w,h,oe,'stein',STEIN,0);q4('stein',[-.4,u,.4],[w+.4,u,.4],[w,0,0],[0,0,0],W.UV('stein',w,-u),mal(STEIN,.82));kasten('stein',-.05,4.3,-.02,w+.05,4.55,.1,QUADER,'h');});
       quader(b,d,0,h-.3);kasten('holz',-b/2+.4,h-.08,-d/2+.4,b/2-.4,h,d/2-.4,ALT,'u');zinnenkranz(b+.1,d+.1,h);});
     if(t.ecken)for(const[a,c]of[[1,1],[1,-1],[-1,1],[-1,-1]])rundturm({x:t.x+a*b/2,z:t.z+c*d/2,r:1.7,ecken:9,boden:t.boden,hoehe:h+2.2,dach:'zinnen'});else for(const s of[-1,1])rundturm({x:t.x+b/2-.6,z:t.z+s*d*.36,r:2.9,boden:t.boden,hoehe:h+2.6,dach:'zinnen'});}
+  /* Donjon: glatter Wohnturm mit halbrund wirkenden Strebepfeilern (Kern und Vorlage), Stockwerke nur an den kleinen Rundbogenfenstern ablesbar */
+  function donjon(t){const b=t.b,d=t.t,h=t.hoehe;let lo=t.boden;for(const a of[-1,0,1])for(const c of[-1,0,1])lo=Math.min(lo,hz(t.x+a*b/2,t.z+c*d/2));
+    wo(t.x,t.boden,t.z,0,()=>{const u=lo-t.boden-.8;seiten(b,d,(i,w)=>{const n=w>20?5:3,g=w/(n-1),oe=[],hp=h*.86;
+        for(let k=0;k<n-1;k++){const m=(k+.5)*g;if(i===1&&k===2)oe.push({x:m-.8,y:t.eingang,b:1.6,h:2.9,art:'tuer',tief:.7});else oe.push(SCHARTE(m,5,1.2));
+          for(const[y,q]of[[12,.8],[19,1],[26,1]])oe.push({x:m-q/2,y:y+.5*ht(k,i,14),b:q,h:q*2.1,art:'fen'});}
+        wand(w,h,oe,'stein',STEIN,0);q4('stein',[-.7,u,.7],[w+.7,u,.7],[w,0,0],[0,0,0],W.UV('stein',w,-u),mal(STEIN,.82));
+        for(let k=0;k<n;k++){const x=k*g,e=k===0||k===n-1?1.5:.95,x0=Math.max(-.02,x-e),x1=Math.min(w+.02,x+e);
+          kasten('stein',x0,u,-.02,x1,hp,.55,mal(STEIN,1.03),'u');if(k&&k<n-1)kasten('stein',x-.5,u,.5,x+.5,hp-1.4,1.0,mal(STEIN,1.06),'u');
+          q4('stein',[x0,hp,.55],[x1,hp,.55],[x1,hp+1.3,0],[x0,hp+1.3,0],W.UV('stein',x1-x0,1.4),QUADER);}
+        for(const y of[10.6,17.6,24.6])kasten('stein',0,y,-.02,w,y+.22,.12,QUADER,'h');});
+      quader(b,d,hp_(h),h-.3);kasten('holz',-b/2+.4,h-.08,-d/2+.4,b/2-.4,h,d/2-.4,ALT,'u');zinnenkranz(b+.1,d+.1,h);
+      /* Holztreppe zum Hocheingang */
+      const z=-(2.5/4-.5)*d;for(let i=0,n=20;i<n;i++)kasten('holz',b/2+.6,t.eingang*(i+1)/n-.1,z+1+(n-i)*.27,b/2+1.9,t.eingang*(i+1)/n,z+1.3+(n-i)*.27,mal(HOLZ,.9+.2*ht(i,2,5)));
+      kasten('holz',b/2,t.eingang-.12,z-1.1,b/2+1.9,t.eingang,z+1.3,HOLZ);for(const[x,q]of[[1.75,-1],[1.75,1.1],[.7,-1],[.7,1.1]])kasten('holz',b/2+x-.1,-.4,z+q-.1,b/2+x+.1,t.eingang,z+q+.1,HOLZ);});}
+  const hp_=h=>h*.86+1.2;
   /* Wassergräben und Uferbefestigung der weiteren Bauweisen */
   function rand_(){const g=P.bogen;if(!g)return;const L=g.nach[0]-g.von[0],b=g.breite/2,y=g.y,z=g.von[1];
     decke([[g.von[0],y,z-b],[g.nach[0],y,z-b],[g.nach[0],y,z+b],[g.von[0],y,z+b]],QUADER);
@@ -4504,7 +4546,7 @@ function burgbau(P,G,opt){
   /* ================= Zusammenbau in wenigen Netzen ================= */
   P.ringe.forEach((rg,ri)=>gruppe(100+ri,()=>{const M=rg.mauern;M.forEach((m,i)=>{const vor=M.find(q=>q!==m&&q.nach[0]===m.von[0]&&q.nach[1]===m.von[1]),nach=M.find(q=>q!==m&&q.von[0]===m.nach[0]&&q.von[1]===m.nach[1]);mauer(rg,m,vor,nach);});for(const t of P.treppen)if(t.mauer.startsWith(rg.id+'_'))treppe(t);}));
   gruppe(200,()=>{for(const t of P.tuerme)if(t.id!=='bergfried')(t.form==='rund'?rundturm:eckturm)(t);if(P.art)rand_();});
-  gruppe(210,()=>(P.tuerme[0].form==='torhalle'?torhalle:eckturm)(P.tuerme[0]));
+  gruppe(210,()=>({torhalle,donjon}[P.tuerme[0].form]||eckturm)(P.tuerme[0]));
   gruppe(220,()=>{for(const g of P.tore)torhaus(g);bruecke();rampenmauern();});
   P.bauten.forEach((g,i)=>gruppe(300+i,()=>wo(g.x,g.boden,g.z,g.ry,()=>BAU[g.art](g))));
   /* Die Bauten zu zwei Netzen verschmelzen spart Zeichenaufrufe */
@@ -4548,7 +4590,7 @@ return{plan,pruefen,bauen,texturen,hoehe:(x,z)=>(LETZT||plan()).hoehe(x,z)};})()
    Alles rechnet in Burgmetern (bx zur Angriffsseite, bz quer); toB/toW drehen in die Schlacht. Einhängepunkte: überall „BU“.
    ==================================================================================================== */
 const BU=GEL&&GEL.burg&&!GEL.hinterhalt?(()=>{
-  const B=typeof GEL.burg==='object'?GEL.burg:{stufe:+GEL.burg},stufe=B.stufe===1?1:2,art=['ring','castello'].includes(B.art)?B.art:'hoehe';
+  const B=typeof GEL.burg==='object'?GEL.burg:{stufe:+GEL.burg},stufe=B.stufe===1?1:2,art=['ring','castello','donjon'].includes(B.art)?B.art:'hoehe';
   GEL.mauer=Object.assign({stufe:2,schaden:0,seite:1},GEL.mauer||{},{sturm:true,ring:true,grad:1,ep:2,art:'stein',stil:undefined,orte:false,fest:{},seite:B.seite!=null?(B.seite?1:0):GEL.mauer&&GEL.mauer.seite===0?0:1,schaden:B.schaden!=null?B.schaden:GEL.mauer&&+GEL.mauer.schaden||0});
   const s=GEL.mauer.seite===0?-1:1,YA=art!=='hoehe'||stufe===2?38:45.5,Y0=.6-YA;let cur=.6;
   const P=BURG.plan({saat:B.saat!=null?B.saat:1+GSAAT%97,stufe,art,schlacht:true,feld:()=>cur-Y0}),GX=P.graben.x,Zo=10+GX,KA=P.kasten=P.kasten0||[-76,GX+13,-52,56];
@@ -6515,9 +6557,9 @@ function fwTeile(){
    Wall, Schanze und Palisadensockel sind EIN Netz: Die Strecken werden zu Zügen verkettet, Ecken auf Gehrung,
    jeder Punkt liegt auf dem Gelände, freie Enden laufen rund in den Boden aus. Die Krone ist unregelmäßig.
    ==================================================================================================== */
-/* Querschnitt von außen nach innen: [z, Höhe, Boden]; Boden 0 = Soden, 1 = frische Erde, 2 = Grabensohle, 3 = Auslauf ins Gelände, 4 = Gras, 5 = Flechtwerk/Holz */
+/* Querschnitt von außen nach innen: [z, Höhe, Boden]; Boden 0 = Soden, 1 = frische Erde, 2 = Grabensohle, 3 = Auslauf ins Gelände, 4 = Gras, 5 = Flechtwerk/Holz, 6 = Stufe aus liegenden Stämmen */
 const ERDPROFIL={
-  wall:[[5.7,-.08,3],[5.1,.28,1],[4.5,.58,1],[4.0,.42,1],[3.4,.03,2],[2.9,.02,2],[2.35,.3,1],[1.95,.34,4],[1.5,1.25,0],[1.1,1.62,0],[.7,1.72,1],[-.2,1.66,1],[-.75,1.45,4],[-1.35,.85,4],[-2.0,.34,4],[-2.7,-.08,3]],
+  wall:[[5.7,-.08,3],[5.1,.28,1],[4.5,.58,1],[4.0,.42,1],[3.4,.03,2],[2.9,.02,2],[2.35,.3,1],[1.95,.34,4],[1.5,1.25,0],[1.1,1.62,0],[.7,1.72,1],[-.15,1.68,1],[-.95,1.62,1],[-1.1,1.12,6],[-1.75,1.06,1],[-1.9,.56,6],[-2.5,.5,1],[-2.65,.05,6],[-3.4,-.08,3]],   // innen drei Stufen zum Wehrgang, vorher eine glatte Böschung (Moritz: „grünes Band“)
   schanz:[[5.6,-.08,3],[5.0,.3,1],[4.4,.66,1],[3.9,.46,1],[3.25,.02,2],[2.75,.02,2],[2.25,.34,1],[1.9,.38,4],[1.35,1.3,0],[.8,1.62,0],[.25,1.66,1],[-.4,1.52,1],[-.55,1.05,5],[-.8,.55,5],[-1.45,.52,1],[-2.3,-.08,3]],
   palisade:[[3.7,-.08,3],[3.1,.3,1],[2.6,.4,1],[2.15,.04,2],[1.7,.03,2],[1.2,.2,1],[.6,.52,4],[.1,.56,1],[-.5,.45,1],[-1.0,.18,1],[-1.7,-.08,3]]};
 const erdRausch=(x,z)=>Math.sin(x*.83+z*.37)*.5+Math.sin(x*.29-z*1.31+2.1)*.3+Math.sin(x*2.17+z*1.93)*.2;
@@ -6538,6 +6580,7 @@ float en(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(eh(i)
 if(m<.5){float r=floor(vE.y/.36+en(vec2(vE.x*.9,0.))*.35),u=vE.x/.82+eh(vec2(r,3.))*.9,fy=fract(vE.y/.36+en(vec2(vE.x*.9,0.))*.35),fx=fract(u);
 float fuge=max(1.-smoothstep(.0,.22,fy),1.-smoothstep(.0,.1,fx));k*=(1.-.5*fuge)*(.76+.48*eh(vec2(floor(u),r)));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.26,.16,.075),smoothstep(.45,.8,n2)*.55+fuge*.35);}
 else if(m<2.5){k*=1.-.35*smoothstep(.62,.8,n3);diffuseColor.rgb+=vec3(.08,.07,.055)*smoothstep(.83,.9,en(vEW.xz*5.5+31.));}
+else if(m>5.5){float w=vE.x/2.6+floor(vE.y/.24)*.37,f=fract(vE.y/.24),st=eh(vec2(floor(w),floor(vE.y/.24)));k=(.62+.5*sin(f*3.14159))*(.8+.35*st)*(.9+.2*n3)*(1.-.45*(1.-smoothstep(.0,.03,fract(w))));}
 else if(m>4.5){float w=sin(vE.x*11.+sin(vE.y*26.)*1.4);k*=.8+.3*smoothstep(-.3,.6,w)*step(.25,fract(vE.y*7.));}
 else if(m>3.5){diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.16,.11,.05),smoothstep(.52,.75,n2*.6+n1*.4));}
 diffuseColor.rgb*=k;}`);};
@@ -6547,7 +6590,7 @@ diffuseColor.rgb*=k;}`);};
     const SEGE=W.seg.filter(s=>ERDPROFIL[s.t]);if(!SEGE.length)return;
     if(!mat)material();
     const boden=lin(GKL==='wueste'?0x987e56:GKL==='steppe'?0x7c6a42:GKL==='schnee'?0xa8aaac:0x6e643a),gras=lin(GKL==='wueste'?0x857548:GKL==='steppe'?0x716838:GKL==='schnee'?0xa8acae:0x596230);
-    const FARBE=[lin(GKL==='wueste'?0xa08a5c:GKL==='schnee'?0x8e9088:0x55522a),lin(0x765633),lin(0x3f2c19),boden,gras,lin(0x5c4630)];
+    const FARBE=[lin(GKL==='wueste'?0xa08a5c:GKL==='schnee'?0x8e9088:0x55522a),lin(0x765633),lin(0x3f2c19),boden,gras,lin(0x5c4630),lin(0x6b5136)];
     const P=[],C=[],E=[],I=[],VOR=[],NACH=[];
     const key=(t,x,z)=>t+':'+Math.round(x*4)+':'+Math.round(z*4);
     const nach=new Map(),vor=new Map();for(const s of SEGE){nach.set(key(s.t,s.ax,s.az),s);vor.set(key(s.t,s.bx,s.bz),s);}
@@ -6586,7 +6629,7 @@ diffuseColor.rgb*=k;}`);};
             const hh=hoch>0?hoch*f:hoch;
             VOR.push(i?basis+(i-1)*M+j:basis+j);NACH.push(basis+Math.min(n,i+1)*M+j);
             P.push(x,H(x,y_)+hh+(f<.02&&hh>0?-.05:0)-.02,y_);
-            let c=FARBE[m];if(m===1&&r2>.45)c=FARBE[4];if(tot>.1){const q=Math.min(1,tot*1.6),e=FARBE[5];c=[c[0]+(e[0]-c[0])*q,c[1]+(e[1]-c[1])*q,c[2]+(e[2]-c[2])*q];}if(f<.55&&m!==2){const q=1-f/.55;c=[c[0]+(boden[0]-c[0])*q,c[1]+(boden[1]-c[1])*q,c[2]+(boden[2]-c[2])*q];}
+            let c=FARBE[m];if(m===1&&r2>.45&&z>0)c=FARBE[4];if(tot>.1){const q=Math.min(1,tot*1.6),e=FARBE[5];c=[c[0]+(e[0]-c[0])*q,c[1]+(e[1]-c[1])*q,c[2]+(e[2]-c[2])*q];}if(f<.55&&m!==2){const q=1-f/.55;c=[c[0]+(boden[0]-c[0])*q,c[1]+(boden[1]-c[1])*q,c[2]+(boden[2]-c[2])*q];}
             C.push(c[0],c[1],c[2]);E.push(lauf+u,0,tot>.3?1:m);}
           /* Bogenlänge quer, für die Sodenlagen */
           let v=0;const o=basis*3+i*M*3;for(let j=M-2;j>=0;j--){v+=Math.hypot(P[o+j*3]-P[o+j*3+3],P[o+j*3+1]-P[o+j*3+4],P[o+j*3+2]-P[o+j*3+5]);E[(basis+i*M+j)*3+1]=v;}
@@ -7231,7 +7274,7 @@ if(!LICHT_ALT){
   if(HINT){L.he*=2.6;L.si*=.84;}else if(LWALD>.5)L.he*=1.35;   // unter dichtem Laub kommt mehr Himmelslicht an: Truppen im Waldschatten bleiben lesbar (25.12.)
   const STADT=GEL&&GEL.mauer?((GEL.mauer.ep|0)>=2?2:1):0;   // 2: dunkle Stadt (Fachwerk, Schiefer, enge Gassen) braucht mehr Aufhellung und weniger Härte, 1: helle Putzstadt eher weniger Belichtung
   if(STADT===2)set({he:L.he*1.15,bel:L.bel*1.07,k:L.k-.03});else if(STADT===1)set({bel:L.bel*.96,k:L.k+.02});
-  if(GEL&&GEL.burg&&!['ring','castello'].includes(GEL.burg.art))set({he:L.he*1.5,si:L.si*.94,k:Math.max(.1,L.k-.1)});   // Höhenburg aus grauem Bruchstein auf grauem Fels (30.12.): mehr Himmelslicht in den Schatten, weniger Härte
+  if(GEL&&GEL.burg&&!['ring','castello','donjon'].includes(GEL.burg.art))set({he:L.he*1.5,si:L.si*.94,k:Math.max(.1,L.k-.1)});   // Höhenburg aus grauem Bruchstein auf grauem Fels (30.12.): mehr Himmelslicht in den Schatten, weniger Härte
   sun.color.setRGB(L.sc[0],L.sc[1],L.sc[2]);sun.intensity=L.si;renderer.toneMappingExposure=L.bel;
   // antike Stadt mit Fotooberflächen: Sonne als klares Streiflicht, mehr und kühleres Himmelslicht in den Schatten, flachere Tonwertkurve
   if(!NACHT&&DECK<.5&&GEL&&GEL.mauer&&(GEL.mauer.ep|0)<=1&&FOTO.aktiv){set({si:L.si*1.16,he:L.he*1.4,bel:L.bel*1.04,k:L.k*.45,sh:[.92,.98,1.09],hi:mix3(L.hi,[1.02,1,.97],.6)});sun.color.setRGB(L.sc[0],L.sc[1],L.sc[2]);sun.intensity=L.si;renderer.toneMappingExposure=L.bel;sun.color.lerp(new THREE.Color(1,1,1),.18);}
@@ -10693,7 +10736,7 @@ function schritt(dt){
    Araber, Mamluken, Osmanen, Kosaken, Normannen bei Hastings), weichen, locken Verfolger aus der Ordnung und wenden. Wer verfolgt, ist eine Weile anfällig
    (u.finteK, über kesselK in Angriff und Abwehr). Disziplinierte fallen seltener darauf herein, jeder Versuch macht die nächsten unglaubwürdiger.
    Zustand: u.finte={t,L} beim Flüchtenden, u.finteZ/u.finteBy beim Verfolger. Im Sturm, in Geschichten und im Mehrspieler aus (GEL.finteAus). */
-const FINTE_MAX=2,FINTE_PAUSE=45,FINTE_SEITE=4,FINTE_K=.6,FINTE_DAUER=12;
+const FINTE_MAX=2,FINTE_PAUSE=45,FINTE_SEITE=4,FINTE_K=.5,FINTE_DAUER=12,FINTE_NACH=10,FINTE_WEG=40,FINTE_SCHOCK=12;
 let FINTE={n:[0,0],bild:false,hereingefallen:0,versuche:0,t:0};
 function finteNeu(){FINTE={n:[0,0],bild:false,hereingefallen:0,versuche:0,t:0};}
 function finteVolk(e){const st=String(e.stamm||''),k=e.kultur||'',p=e.paket||'',ep=e.epoche|0;
@@ -10719,7 +10762,7 @@ function finteStart(u){
   const e=finteFeind(u),px=u.engaged?u.mx:u.cx,pz=u.engaged?u.mz:u.cz;
   let ax=px-e.mx,az=pz-e.mz;const l=Math.hypot(ax,az)||1;ax/=l;az/=l;
   const vor=FINTE.n[u.side]++;u.finteN=(u.finteN||0)+1;u.finteAb=schlachtZ+FINTE_PAUSE*ZK;FINTE.versuche++;
-  befehl(u.i,px+ax*55,pz+az*55,true);if(u.engaged)u.sperre=4;
+  befehl(u.i,px+ax*FINTE_WEG,pz+az*FINTE_WEG,true);if(u.engaged)u.sperre=4;
   u.loesen=true;u.sammelT=9;u.finte={t:0,uhr:0,vor,nah:new Set(),L:[]};
   ereignis('horn',u.mx,u.mz);return true;}
 /* wie wahrscheinlich v hinterherläuft */
@@ -10735,39 +10778,47 @@ function finteP(v,u,vor){
   if(v.finteMal)p*=.35;
   return p*Math.pow(.65,vor);}
 function finteLock(v,u){
-  v.finteZ=schlachtZ+FINTE_DAUER*ZK;v.finteBy=u.i;v.finteMal=(v.finteMal||0)+1;v.finteK=FINTE_K;FINTE.hereingefallen++;
+  v.finteZ=schlachtZ+FINTE_DAUER*ZK;v.finteBy=u.i;v.finteMal=(v.finteMal||0)+1;v.finteK=FINTE_K;v.finteTrf=false;FINTE.hereingefallen++;
   if(v.fa){v.fa=null;v.faT=0;formStand(v);}v.eng=false;faehigFk(v);v.muede=Math.min(1,v.muede+.15);v.zielF=v.festF=null;
   if(v.engaged)v.sperre=1;
   auftrag(v,u.i,true);ereignis('kriegsgeschrei',v.mx,v.mz);
   hinweis(v.side===0?v.name+' verfolgt und verliert die Ordnung!':v.name+' fällt auf die Scheinflucht herein.');}
+/* Beim Computer greifen freie Nachbarn den herausgelockten Verfolger mit an */
+function finteNutzen(u,v){if(!KIS[u.side])return;let n=0;for(const w of U)if(n<2&&w!==u&&w.side===u.side&&!gone(w)&&w.state!=='flieht'&&w.state!=='wartet'&&!w.engaged&&!w.finte&&!w.gen&&!w.art&&!(w.fern&&w.mun>0)&&Math.hypot(w.mx-v.mx,w.mz-v.mz)<40){auftrag(w,v.i,true);n++;}}
 function finteWende(u){
   const F=u.finte;u.finte=null;u.loesen=false;u.sperre=0;
   let T=null,bd=1e9;for(const v of F.L){if(gone(v)||v.state==='flieht')continue;const d=Math.hypot(v.mx-u.mx,v.mz-u.mz);if(d<bd){bd=d;T=v;}}
   if(!T){halt(u);return;}
-  u.f=Math.atan2(T.mx-u.mx,T.mz-u.mz);u.morale=Math.min(u.def.mor+8,u.morale+8);u.finteK=1.2;u.finteZ=schlachtZ+8*ZK;u.finteBy=-1;
-  for(const v of F.L)v.morale-=8;
+  u.f=Math.atan2(T.mx-u.mx,T.mz-u.mz);u.morale=Math.min(u.def.mor+8,u.morale+8);u.finteK=1.35;u.finteZ=schlachtZ+8*ZK;u.finteBy=-1;
+  /* Die Unordnung der Verfolger zählt ab dem Kehrtmachen neu, sonst ist sie fast vorbei, wenn die Reiter zuschlagen (31.12.) */
+  for(const v of F.L){v.morale-=8;if(!gone(v)&&v.state!=='flieht'){v.finteK=FINTE_K;v.finteZ=schlachtZ+FINTE_NACH*ZK;v.finteBy=-1;finteNutzen(u,v);}}
   if(u.fern&&u.mun>0)halt(u);else{auftrag(u,T.i,true);u.runT=.7;}
   ereignis('anfeuern',u.mx,u.mz);hinweis(u.side===0?u.name+' macht kehrt!':u.name+' macht plötzlich kehrt!');}
 function finteTakt(dt){
   if((FINTE.t+=dt)<.25)return;const d=FINTE.t;FINTE.t=0;
   for(const u of U){
     if(u.finteZ&&schlachtZ>=u.finteZ){u.finteZ=0;u.finteK=1;u.finteBy=-1;}
+    /* Zusammenprall mit einem auseinandergezogenen Verfolger: Schreck, und die Unordnung hält jetzt erst recht (einmal je Verfolger) */
+    if(u.finteK<1&&!u.finteTrf&&u.engaged&&u.foeU>=0&&U[u.foeU]&&U[u.foeU].finteK>1){u.finteTrf=true;u.morale-=FINTE_SCHOCK;u.finteZ=schlachtZ+FINTE_NACH*ZK;U[u.foeU].finteZ=u.finteZ;}
     const F=u.finte;if(!F)continue;
     if(gone(u)||u.state==='flieht'||!u.loesen){u.finte=null;continue;}   // ein neuer Befehl bricht die List ab
     F.t+=d/ZK;
     for(const v of U){if(v.side===u.side||F.nah.has(v.i))continue;if(Math.hypot(v.mx-u.mx,v.mz-u.mz)>(F.t<1?30:40))continue;F.nah.add(v.i);
       if(Math.random()<finteP(v,u,F.vor)){F.L.push(v);finteLock(v,u);finteBanner(u);}}
     u.sammelT=9;
-    if(F.t>=7||F.t>=3&&!u.hasDest||!F.L.length&&F.t>=4)finteWende(u);
+    if(F.t>=5||F.t>=3&&!u.hasDest||!F.L.length&&F.t>=4)finteWende(u);
   }
 }
 /* Computer: Verfolger rennen dem Fliehenden nach (in ki, vor allem anderen); eigene Reiter der passenden Völker setzen die List gelegentlich ein */
 function finteKI(u){
   if(u.finte)return true;
   if(u.finteZ>schlachtZ&&u.finteBy>=0){const T=U[u.finteBy];if(!gone(T)&&T.state!=='flieht'&&!u.engaged){auftrag(u,T.i,true);return true;}return false;}
-  if(!KIS[u.side]||Math.random()>.035||FINTE.n[u.side]>=3||u.strength<u.np*.45||!finteKann(u)||finteGrund(u))return false;
+  if(!KIS[u.side]||Math.random()>.035||FINTE.n[u.side]>=2||u.strength<u.np*.45||!finteKann(u)||finteGrund(u))return false;
   const e=finteFeind(u);if(!e||e.art||e.def.reit&&e.fern)return false;
   if(!u.fern&&speerT(e)&&Math.random()<.7)return false;   // gegen Speere lohnt das Kehrtmachen selten
+  /* Nur, wo die List mehr bringt als der Angriff: nicht gegen einen schon gebundenen Feind (dort lohnt die Flanke) und nicht aus einem Gefecht, das die Reiter gewinnen */
+  if(e.engaged&&e.foeU!==u.i)return false;
+  if(u.engaged&&(u.strength/u.np>e.strength/e.np-.05))return false;
   if(!u.engaged&&(e.fern&&e.mun>0||Math.hypot(e.mx-u.mx,e.mz-u.mz)>32))return false;
   return finteStart(u);}
 /* ---------- Bild und Knopf ---------- */
@@ -12250,7 +12301,11 @@ if(BU){(()=>{
       if(r.verst)p=Whint[n-1];else if(r.tag==='gen'||r.werte.reit||r.werte.art||r.werte.ele)p=[Whint[n-1][0]+(i%2?5:-5)*0,Whint[n-1][1]];else if(fern){const k=Math.min(n-1,1);p=Wmit[k];f++;}else{const k=Math.min(n-1,i>>1),j=i-k*2;p=j<2?Wpost[k][j]:Whint[n-1];i++;}
       r.x=p[0];r.z=p[1];}
     for(const r of ROSTER){if(r.s===vert||r.verst||r.wandOk)continue;r.wandOk=1;const b=BU.toB(r.x,r.z),mx=BU.P.sporn(BU.GX+80)-12,bz=Math.max(-mx,Math.min(mx,b[1])),tief=Math.max(0,Math.min(84,b[0]-BU.GX)-40),x=Math.min(BU.GX+170,SW.linie(bz)+(r.werte.fern&&!r.werte.art?7:12)+tief*.5),q=w(x,bz);r.x=q[0];r.z=q[1];}};   // hinter der Schussweite der Burg
-  BU.aufMauer=()=>{S.n0=0;for(const u of U)if(u.side===vert)S.n0+=u.np;const F=U.filter(u=>u.fern&&wehrGeht(u)&&!u.ank);for(const u of F){const q=mauerFuer(u);if(q)wehrAuf(u,q,true);}SW.neu();for(const u of U)if(u.side===vert&&u.wehr==null){const k=Wpost.findIndex(L=>L.some(p=>Math.hypot(p[0]-u.cx,p[1]-u.cz)<1));u.hofZ=k<0?n-1:k;}};
+  BU.aufMauer=()=>{S.n0=0;for(const u of U)if(u.side===vert)S.n0+=u.np;const F=U.filter(u=>u.fern&&wehrGeht(u)&&!u.ank);
+    /* Am Alcázar und an der Donjon-Burg ist der Weg vom inneren Hof zum Graben zu weit: Der erste Schützentrupp steht von Anfang an auf der Mauer darüber (31.12.) */
+    const gr=BU.P.kniff&&BU.P.kniff.art!=='kreuz'&&BRE&&BRE.gr.find(g=>g.k===0),wache=()=>{const d=q=>Math.hypot(q.x-gr.q.x,q.z-gr.q.z);return WA.L.filter(q=>q.wehr&&!q.nurBr&&q.ring===0&&d(q)<24&&wehrFrei(q,F[0])).sort((a,b)=>d(a)-d(b))[0];};
+    for(const u of F){const q=gr&&u===F[0]&&wache()||mauerFuer(u);if(q)wehrAuf(u,q,true);}
+    SW.neu();for(const u of U)if(u.side===vert&&u.wehr==null){const k=Wpost.findIndex(L=>L.some(p=>Math.hypot(p[0]-u.cx,p[1]-u.cz)<1));u.hofZ=k<0?n-1:k;}};
   const mauerFuer=u=>{const r0=Math.min(n-1,n===1||BU.P.kniff&&BU.P.kniff.art==='kreuz'?S.hof:S.hof+1);return WA.L.filter(q=>q.wehr&&!q.nurBr&&q.ring>=r0&&wehrFrei(q,u)).sort((a,b)=>(a.ring-b.ring)*3+b.wert-a.wert)[0]||null;};
   BU.aufWehr=(q,u)=>q.wehr&&!q.nurBr&&q.ring>=S.hof;
   /* ---- Kniff der Bauweise ---- */
@@ -12260,11 +12315,13 @@ if(BU){(()=>{
     if(KN.art==='albarrana'){if(S.stumm||k!==KN.hof)return;const f=KT[0];
       if(U.some(u=>u.side===att&&boden_(u)&&Math.hypot(u.mx-f.x,u.mz-f.q.z)<10.5)){if((S.alt=(S.alt||0)+dt)>=8){S.stumm=true;ereignis('horn',f.x,f.q.z);hinweis(att===0?'Der Albarrana-Turm schweigt: Sein Zugang ist genommen.':'Der Albarrana-Turm ist abgeschnitten!');}return;}
       if((S.kt-=dt)>0)return;S.kt=KN.takt;turmFeuer(f,A.concat(U.filter(u=>u.side===att&&boden_(u)&&zoneU(u)===0)),KN.reich);return;}
+    if(KN.art==='flanke'){if(k!==KN.hof||(S.kt-=dt)>0)return;S.kt=KN.takt/2;S.kj=(S.kj|0)+1;turmFeuer(KT[S.kj%KT.length],A.concat(U.filter(u=>u.side===att&&boden_(u)&&zoneU(u)===0)),KN.reich);return;}
     if(KN.art==='kreuz'){if(k!==KN.hof||!A.length||(S.kt-=dt)>0)return;S.kt=KN.takt;S.kj=(S.kj|0)+1;turmFeuer(KT[S.kj%KT.length],A,48);}}
   /* ---- Uhr des Hofs, Bergfried ---- */
   BU.tick=dt=>{
     marke();if(PK.fertig)return;
     if(S.fin){finTick(dt);return;}
+    {const t=tor(S.hof);if(t.hp!==S.torHp){S.torHp=t.hp;stillT=0;WA.kT=0;}}   // wer das Tor rammt, gibt nicht auf (31.12.: der Computer brach den Sturm sonst nach drei Minuten ohne Gefallene ab)
     const k=S.hof,A=imHof(att,k),D=imHof(vert,k);S.a=PK.a=A.length;S.d=PK.d=D.length;
     if(k===n-1){for(const u of D)if(u.morale<u.def.mor)u.morale=Math.min(u.def.mor,u.morale+MUT*dt);   // Bergfried: Mut und Pfeile, solange der Kernhof umkämpft ist
       if(A.length&&(S.turmZ-=dt)<=0){S.turmZ=TURM_T;const u0=U.find(u=>u.side===vert&&aktiv(u));let b=null,bd=TURM_R;for(const v of A){const d=Math.hypot(v.mx-TW.x,v.mz-TW.q.z);if(d<bd){bd=d;b=v;}}if(u0&&b){const q0=gHead[0];turmSchuss(TW,ECHT_FERN.pfeil,u0,b);gS[q0]=vert;}}}
@@ -12275,7 +12332,7 @@ if(BU){(()=>{
     PK.uhr=S.uhr;PK.besetzt=S.uhr>0;marke();
   };
   const mut=s=>{for(const u of U){if(!aktiv(u))continue;if(u.side===s)u.morale=Math.min(u.def.mor,u.morale+3);else u.morale-=3;}};
-  function genommen(k){S.uhr=0;S.zur=0;zaehler.orte=(zaehler.orte||0)+1;ereignis('horn',PK.x,PK.z);mut(att);
+  function genommen(k){S.uhr=0;S.zur=0;stillT=0;WA.kT=0;zaehler.orte=(zaehler.orte||0)+1;ereignis('horn',PK.x,PK.z);mut(att);
     if(k===n-1){finale();return;}
     S.hof=BU.front=k+1;BU.neuNetz();for(const u of U){if(u.wehr&&u.wehr.ring===k)wehrAb(u);if(u.side===vert&&(u.hofZ||0)<=k)u.hofZ=k+1;if(u.side===att)u.wA=null;}
     hinweis(att===0?NAME[k]+' genommen. Jetzt '+DEN[k+1]+'!':NOM[k]+' ist verloren! Haltet '+DEN[k+1]+'.');marke();}
@@ -12618,7 +12675,7 @@ var BRE=BU?(()=>{
   o.oeffne=q=>{const e=q.br;if(!e||e.offen)return;e.offen=true;BU.br[e.i]=true;const{L,hb,A,B,yi}=e,yc=yi+.9,pa=pkt(L,A),ya=h0(pa[0],pa[1]);
     hoeher(L,-B,A,e.hw,d=>d>hb+.3?yc+(ya-yc)*Math.min(1,(d-hb-.3)/(A-hb-.3)):d>-hb-.3?yc:yc+(yi-yc)*Math.min(1,(-hb-.3-d)/(B-hb-.3)));
     BU.zugang[q.ring].push({a:pkt(L,A-.8),i:pkt(L,-B+.6),e});BU.neuNetz();};
-  o.fuellen=g=>{if(g.voll)return;g.voll=true;g.f=1;BU.voll_[g.k]=true;hoeher(g.L,g.hb-.4,g.lang+.5,g.hw,g.yAt);BU.neuNetz();};
+  o.fuellen=g=>{if(g.voll)return;stillT=0;WA.kT=0;g.voll=true;g.f=1;BU.voll_[g.k]=true;hoeher(g.L,g.hb-.4,g.lang+.5,g.hw,g.yAt);BU.neuNetz();};
   o.offene=k=>o.br.filter(e=>e.offen&&(k==null||e.q.ring===k));
   /* ================= Bild ================= */
   let gruppe=null;const G=()=>{if(!gruppe){gruppe=new THREE.Group();scene.add(gruppe);}return gruppe;};
@@ -12779,11 +12836,11 @@ var SW=BU?(()=>{
     if(R){for(const q of WA.L)if(q.wehr&&q.ring===0&&!q.nurBr||q.wehr&&q.ring===1&&BU.P.kniff&&BU.P.kniff.art==='kreuz'){const b=BU.toB(q.x,q.z);L.push([b[0]+1,b[1],R]);}
       if(!L.length)for(const q of WA.L)if(q.wehr){const b=BU.toB(q.x,q.z);L.push([b[0]+1,b[1],R]);}
       for(const u of U)if(u.side===vert&&u.fern&&u.wehr){const b=BU.toB(u.cx,u.cz);L.push([b[0]+1,b[1],u.def.fern.reich]);}}
-    const K=BU.P.kniff;if(K&&K.art==='albarrana')for(const t of K.tuerme)L.push([t[0],t[1],K.reich]);
+    const K=BU.P.kniff;if(K&&K.reich)for(const t of K.tuerme)L.push([t[0],t[1],K.reich]);
     return Q=L;};
   const o={neu(){Q=null;linie_=null;stand=-1;},
     /* vorderste sichere Burgtiefe bei Querlage bz */
-    linie(bz){let x=BU.GX+12;for(const[sx,sz,r]of quellen()){const d=r+4-0,dz=bz-sz;if(Math.abs(dz)<d)x=Math.max(x,sx+Math.sqrt(d*d-dz*dz));}return Math.min(x,BU.GX+172);},
+    linie(bz){let x=BU.GX+12;for(const[sx,sz,r]of quellen()){const d=r+5,dz=bz-sz;if(Math.abs(dz)<d)x=Math.max(x,sx+Math.sqrt(d*d-dz*dz));}return Math.min(x,BU.GX+172);},
     sicher(x,z){const b=BU.toB(x,z);return b[0]>=o.linie(b[1])-.5;},
     /* Band am Boden, nur in der Aufstellung */
     bild(){const an=phase==='aufstellung';if(netz){netz.visible=an;}if(tafel)tafel.hidden=!an;if(!an||stand===0)return;stand=0;
@@ -19481,6 +19538,7 @@ PKREG.pk_n2=(
 // v530 (30.12.): Orts- und Personennamen je Epoche und Volk, Meere beherrschen, Fluesse als Handelsstrassen, Geistesblitze in der Forschung, Gemaelde je Kulturraum
 // v531 (30.12.): Hof: hoechstens sechs Leute mit Wunsch und Gedaechtnis statt Posten, Geschichten mit Folgen, Offiziere rufen in der Schlacht
 // v532 (30.12.): Schlacht: Feldlager nach historischen Vorlagen, Waelle brechen sichtbar in Stufen, Wachtuerme besetzbar, Kampf in der Enge, Besatzung geht ueber Treppen auf die Mauer, Stadtbresche mit Schutt
+// v533 (31.12.): Burg mit Donjon fuer Frankreich, Burgund und Normannen, Schuetzen am Alcazar-Graben, Scheinflucht mit Wirkung, Stufen am roemischen Wall, Republiken waehlen ihr Oberhaupt, Computer bricht einen laufenden Sturm nicht mehr ab
 // v531 (30.12.): Hof: hoechstens sechs Leute mit Wunsch und Gedaechtnis statt Posten, Geschichten mit Folgen, Offiziere rufen in der Schlacht
 // v531 (30.12.): Schlacht: Offiziere rufen bei wichtigen Anlaessen (Reiter von links, Haltet stand, In die Bresche)
 // v531 (30.12.): Schlacht: Offiziere rufen bei wichtigen Anlaessen (Reiter von links, Haltet stand, In die Bresche)
@@ -27436,7 +27494,9 @@ function surSync(f,D){const c=facCul(f);if(!['japanisch','chinesisch','koreanisc
   const sur=asiaSur(f,c);if(!sur)return;const K=new Set([...(CUL_HOUSES[c]||[]),...(HOUSE_XTRA[c]||[]),...(HAUS[facPid(f)]||[]).flat().filter(h=>h&&!/ /.test(h))].map(h=>String(h).split(/\s+/).pop()));['Kusunoki','Taira','Minamoto','Toyotomi','Oda','Ashikaga','Hōjō','Takeda','Uesugi','Date','Shimazu','Mōri','Sanada','Tokugawa','Zhao','Zhu','Wang','Li','Liu','Yi','Kim','Park','Trần','Lê','Nguyễn'].forEach(x=>K.add(x));
   const L=[...(D.kids||[]),...(D.kin||[])];if(!S.scen&&D.ruler)L.push(D.ruler);
   for(const p of L){if(!p||!p.n||p.from)continue;const t=String(p.n).split(' ');if(t.length>=2&&K.has(t[0])&&t[0]!==sur){t[0]=sur;p.n=t.join(' ');}}}
-(function(){const o=dynOf;dynOf=function(f){const D=o(f);try{if(D&&D._sur!==D.house){D._sur=D.house;surSync(f,D);}}catch(e){}return D;};})();
+(function(){const o=dynOf;dynOf=function(f){const D=o(f);try{if(D&&D._sur!==D.house){D._sur=D.house;surSync(f,D);
+  /* Wechselt das Haus, kann der neue Familienname der der Gemahlin sein: Wer eingeheiratet hat, behält einen anderen */
+  if(!S.scen)for(const p of[D.ruler,...(D.kids||[]),...(D.kin||[])])if(p&&p.sp&&!p.sp.from)einheirat(p.sp,f);}}catch(e){}return D;};})();
 // In Geschichten keine Namen aus der laufenden Geschichte (Gegner, Feldherren, Held) für Familienmitglieder
 let SCEN_NM=null;function scenNameBad(n){try{if(!S||!S.scen||!n)return false;if(!SCEN_NM||SCEN_NM.id!==S.scen.id)SCEN_NM={id:S.scen.id,t:JSON.stringify(SCEN[S.scen.id]||{})};const g=String(n).split(' ').pop();return SCEN_NM.t.includes(n)||(g.length>3&&SCEN_NM.t.includes(g));}catch(e){return false;}}
 function cGiven(f,sex,e){for(let k=0;k<12;k++){const n=cGiven0(f,sex,e);if(!scenNameBad(n)||k===11)return n;}}
@@ -27550,9 +27610,16 @@ function dynRound(f){const D=dynOf(f);if(!D)return;const me=f===S.player,dy=AGE_
   // Ehepartner kann sterben
   if(R.sp&&Math.random()<deathRisk(R.sp)*0.7){if(me)addLog(`${R.sp.n}, Gemahl${R.sp.sex==='f'?'in':''} des Herrschers, ist gestorben.`,true,'bad');R.sp=null;}
   // KI heiratet aus dem eigenen Adel
-  if(!me&&!R.sp&&R.age>=16&&R.age<50&&Math.random()<0.2){R.sp=orName(newPerson(R.sex==='m'?'f':'m',Math.max(16,R.age-6)),f);if(Math.random()<0.4){const g=rnd1x(rivals(f).filter(x=>x!=='horde'&&alive(x)&&!isHumanP(x)&&!atWar(f,x)&&relation(x,f)>=20)||[]);if(g){R.sp.from=g;const d=dip(f,g);d.wed=S.turn;d.rel+=15;}}}
+  if(!me&&!R.sp&&R.age>=16&&R.age<50&&Math.random()<0.2){R.sp=einheirat(orName(newPerson(R.sex==='m'?'f':'m',Math.max(16,R.age-6)),f),f);if(Math.random()<0.4){const g=rnd1x(rivals(f).filter(x=>x!=='horde'&&alive(x)&&!isHumanP(x)&&!atWar(f,x)&&relation(x,f)>=20)||[]);if(g){R.sp.from=g;const d=dip(f,g);d.wed=S.turn;d.rel+=15;}}}
   if(D.regent){D.regent=0;const h=R;if(h.age<16)D.regent=1;else if(me)addLog(`${R.n} ist volljährig und regiert nun selbst. Die Regentschaft endet.`,true,'good');}}
-function succeed(f,why){if(!S.fac[f]||!S.fac[f].alive)return;const D=dynOf(f),me=f===S.player,old=D.ruler;let h=dynHeir(f);const nm=FACTIONS[f].name;
+// Republik: Die Versammlung wählt das neue Oberhaupt, am ehesten den bekanntesten Feldherrn. Keine Krise, nur kurze Unruhe
+function repWahl(f,D,old,me){const da=new Set([old,old.sp,...(D.kids||[]),...(D.kin||[])].filter(Boolean).map(p=>p.n)),
+    G=S.armies.filter(a=>a.f===f&&a.gen&&a.gen.n&&!a.hero&&!da.has(a.gen.n)).sort((a,b)=>(b.gen.lvl||1)-(a.gen.lvl||1))[0],r=newPerson('m',34+Math.floor(Math.random()*18)),n=G&&Math.random()<.6?G.gen.n:cFull(f);
+  if(n)r.n=n;else orName(r,f);adultTraits(r);D.ruler=r;D.since=S.turn;D.heir=null;D.kids=[];D.kin=[];const h=String(r.n).split(' ').pop();if(h!==r.n&&D.house!=='Nationalkonvent')D.house=h;
+  addMod(f,'order',-1,3,'Wahl eines neuen Oberhaupts');
+  if(me){addLog(`${old.n} ist gestorben. Die Versammlung wählt ${r.n} zum neuen Oberhaupt der Republik. Ordnung −1 für 3 Runden.`,true,'info');try{chronAdd('ruler',`${r.n} wird nach dem Tod von ${bnN(old)} zum Oberhaupt gewählt`);}catch(e){}}
+  else if(knows(f))addLog(`${FACTIONS[f].name}: Die Versammlung wählt ${r.n} zum neuen Oberhaupt.`,false);}
+function succeed(f,why){if(!S.fac[f]||!S.fac[f].alive)return;const D=dynOf(f),me=f===S.player,old=D.ruler;if(istRep(f)){repWahl(f,D,old,me);return;}let h=dynHeir(f);const nm=FACTIONS[f].name;
   if(!h&&!(D.kin&&D.kin.length)){try{const cl=heirClaim(f);if(cl){if(inheritOk(cl,f)&&Math.random()<0.5){inheritRealm(cl,f);return;}addClaim(cl,f);}}catch(e){console.warn('Erbfall',e);}}
   // übrige Kinder des alten Herrschers werden Verwandte der Seitenlinie
   const sib=()=>{for(const k of D.kids)if(!h||k.id!==h.id){k.rel=k.sex==='m'?'Bruder':'Schwester';D.kin.push(k);}};
@@ -30310,7 +30377,7 @@ const DYN_EV=[
   {id:'krank',title:()=>'Der Herrscher erkrankt',text:()=>{const R=dynOf(S.player).ruler;return`${R.n} liegt mit hohem Fieber darnieder. Die Ärzte sind uneins, der Hof flüstert schon über die Nachfolge.`;},ctx:f=>{const R=dynOf(f).ruler;return R.age>=45&&!R.ill?{}:null;},opts:[
     {label:'Die besten Ärzte holen',cost:()=>Math.round(90*G()),desc:()=>'Der Herrscher erholt sich wahrscheinlich',fx:f=>{const R=dynOf(f).ruler;R.ill=S.turn;if(Math.random()<0.15)R.tr=[...new Set([...R.tr,'kraenklich'])];}},
     {label:'Für ihn beten lassen',desc:()=>'Ordnung +1 für 4 Runden, aber 25 % Gefahr, dass er kränklich bleibt',fx:f=>{const R=dynOf(f).ruler;R.ill=S.turn;addMod(f,'order',1,4,'Gebete für den Herrscher');if(Math.random()<0.25)R.tr=[...new Set([...R.tr,'kraenklich'])];}}]},
-  {id:'erbstreit',title:()=>'Streit unter den Erben',text:()=>{const D=dynOf(S.player),k=D.kids.filter(x=>x.age>=16);return`${k[0].n} und ${k[1].n} streiten offen darum, wer den Thron erben soll. Der Adel ergreift Partei.`;},ctx:f=>dynOf(f).kids.filter(x=>x.age>=16).length>=2?{}:null,opts:[
+  {id:'erbstreit',title:()=>'Streit unter den Erben',text:()=>{const D=dynOf(S.player),k=D.kids.filter(x=>x.age>=16);return`${k[0].n} und ${k[1].n} streiten offen darum, wer den Thron erben soll. Der Adel ergreift Partei.`;},ctx:f=>!istRep(f)&&dynOf(f).kids.filter(x=>x.age>=16).length>=2?{}:null,opts:[
     {label:'Den Ältesten bestätigen',desc:()=>'Ordnung +1 für 5 Runden',fx:f=>{const D=dynOf(f);const k=[...D.kids].sort((a,b)=>b.age-a.age)[0];D.heir=k.id;addMod(f,'order',1,5,'Klare Thronfolge');}},
     {label:'Den Fähigsten wählen',desc:()=>'Der Erbe mit den meisten guten Eigenschaften, Ordnung −1 für 4 Runden',fx:f=>{const D=dynOf(f);const sc=k=>k.tr.filter(t=>!RUL_TRAITS[t].neg).length-k.tr.filter(t=>RUL_TRAITS[t].neg).length;const k=D.kids.filter(x=>x.age>=16).sort((a,b)=>sc(b)-sc(a))[0];D.heir=k.id;addMod(f,'order',-1,4,'Übergangener Erbe');}}]},
   {id:'brautwerbung',title:()=>'Eine Brautwerbung',text:c=>`Gesandte aus ${FACTIONS[c.g].name} bitten um die Hand eines Kindes deines Hauses. Eine Verbindung würde beide Häuser einen.`,ctx:f=>{const D=dynOf(f);if(!D.kids.some(k=>k.age>=16&&!k.sp))return null;const L=marryTargets(f).filter(g=>relation(g,f)>=0&&inContact(f,g));return L.length?{g:rnd1(L)}:null;},opts:[
@@ -30320,7 +30387,7 @@ const DYN_EV=[
     {label:'Ins Feldlager',desc:()=>'Wird sicher kriegerisch',fx:f=>{const h=dynHeir(f);h.tal=1;dynOf(f).edu='krieg';h.tr=['kriegerisch'];}},
     {label:'An die Akademie',cost:()=>Math.round(40*G()),desc:()=>'Wird sicher weise',fx:f=>{const h=dynHeir(f);h.tal=1;dynOf(f).edu='gel';h.tr=['weise'];}},
     {label:'In die Kanzlei',desc:()=>'Wird sicher ein guter Verwalter',fx:f=>{const h=dynHeir(f);h.tal=1;dynOf(f).edu='verw';h.tr=['verwalter'];}}]},
-  {id:'thronwarnung',title:()=>'Sorge um die Thronfolge',text:()=>`Der Herrscher altert, doch kein Erbe ist bestimmt. Der Kanzler drängt: Ohne Nachfolger droht nach seinem Tod ein Machtkampf.`,ctx:f=>{const D=dynOf(f);return D.ruler.age>=55&&!dynHeir(f)&&!(D.warnT>S.turn-12)?(D.warnT=S.turn,{}):null;},opts:[
+  {id:'thronwarnung',title:()=>'Sorge um die Thronfolge',text:()=>`Der Herrscher altert, doch kein Erbe ist bestimmt. Der Kanzler drängt: Ohne Nachfolger droht nach seinem Tod ein Machtkampf.`,ctx:f=>{const D=dynOf(f);return!istRep(f)&&D.ruler.age>=55&&!dynHeir(f)&&!(D.warnT>S.turn-12)?(D.warnT=S.turn,{}):null;},opts:[
     {label:'Später darum kümmern',desc:()=>'Unter Hof → Familie kannst du heiraten oder adoptieren',fx:()=>{}}]}];
 /* ===================== FAMILIE & DYNASTIEN PHASE 1 (Moritz 20.10.) =====================
    Echte Abstammung (pa = Eltern-ID), Enkel, Geschwister, Neffen, Ahnen mit Beinamen, Hausgesetze, Regentschaft mit Person,
@@ -30330,8 +30397,12 @@ const LAWS={
   sal:{n:'Salisches Recht',d:'Nur Männer erben; über Töchter entsteht kein Anspruch',fem:0},
   sen:{n:'Seniorat',d:'Der älteste Mann des Hauses erbt, Brüder vor Söhnen',fem:0},
   best:{n:'Bestimmung durch den Herrscher',d:'Der Herrscher wählt unter seinen Söhnen; ohne Wahl erbt der fähigste',fem:0},
-  wahl:{n:'Wahl',d:'Die Großen des Reiches wählen den fähigsten erwachsenen Mann des Hauses',fem:0}};
-function lawFor(f){try{const e=ep(),c=facCul(f),cap=capitalOf(f),d=cap!=null?PROV_DEF[cap]:null;
+  wahl:{n:'Wahl',d:'Die Großen des Reiches wählen den fähigsten erwachsenen Mann des Hauses',fem:0},
+  rep:{n:'Republik',d:'Niemand erbt. Stirbt das Oberhaupt, wählt die Versammlung einen Nachfolger, meist einen bekannten Feldherrn',fem:0}};
+// Republiken der Zeit Napoleons (Kampagnen haben eigene Regeln); ruft sich jemand zum Kaiser aus, gilt wieder die Erbfolge
+const REP_PID=new Set(['frankrep','usa','haiti','mexiko','zentralamerika','grosskolumbien','peru','chile','argentinien']);
+function istRep(f){try{const F=S&&S.fac[f];return!!F&&!S.scen&&!F.emp&&ep()===4&&REP_PID.has(facPid(f));}catch(e){return false;}}
+function lawFor(f){if(istRep(f))return'rep';try{const e=ep(),c=facCul(f),cap=capitalOf(f),d=cap!=null?PROV_DEF[cap]:null;
   if(/inka|tawantin/.test(f))return'best';if(/aztek|mexik|tenochtit|texcoc|tlacop|tlaxcal|maya|tarask/.test(f))return'wahl';
   if(c==='indigen'&&d&&d.lon<-60){if(/inka|tawantin|cusco|chimu|anden/.test(f))return'best';if(d.lat>8&&d.lat<26)return'wahl';return'prim';}
   if(/^hrr/.test(f)||(f==='polen'&&e>=3))return'wahl';
@@ -30340,7 +30411,7 @@ function lawFor(f){try{const e=ep(),c=facCul(f),cap=capitalOf(f),d=cap!=null?PRO
   if(['chinesisch','japanisch','koreanisch','indisch','persisch','arabisch'].includes(c))return'best';
   if(c==='latein'&&e===0)return'best';
   return'prim';}catch(x){return'prim';}}
-function lawOf(f){const D=S.fac[f]&&S.fac[f].dyn;if(!D)return'prim';if(!D.law||!LAWS[D.law])D.law=lawFor(f);return D.law;}
+function lawOf(f){const D=S.fac[f]&&S.fac[f].dyn;if(!D)return'prim';if(istRep(f))return'rep';if(!D.law||D.law==='rep'||!LAWS[D.law])D.law=lawFor(f);return D.law;}
 const BYN={weise:['der Weise','die Weise'],gerecht:['der Gerechte','die Gerechte'],kriegerisch:['der Kühne','die Kühne'],verwalter:['der Sparsame','die Sparsame'],bauherr:['der Baumeister','die Bauherrin'],volksnah:['der Gütige','die Gütige'],kaufmann:['der Reiche','die Reiche'],prunk:['der Prächtige','die Prächtige'],grausam:['der Grausame','die Grausame'],traege:['der Faule','die Träge'],kraenklich:['der Kranke','die Kränkliche']};
 function bynameOf(p,reign){if(!p)return'';const w=p.sex==='f'?1:0,pos=dynPos(p);if(reign>=40&&pos>=2)return w?'die Große':'der Große';if(p.age>=74)return w?'die Alte':'der Alte';if(reign<=2&&p.age<40)return w?'die Glücklose':'der Glücklose';
   const t=(p.tr||[]).slice().sort((a,b)=>(RUL_TRAITS[b]&&RUL_TRAITS[b].neg?1:0)-(RUL_TRAITS[a]&&RUL_TRAITS[a].neg?1:0));const neg=t.filter(x=>RUL_TRAITS[x]&&RUL_TRAITS[x].neg),use=neg.length>=2?neg[0]:(t.find(x=>RUL_TRAITS[x]&&!RUL_TRAITS[x].neg)||neg[0]);return use&&BYN[use]?BYN[use][w]:'';}
@@ -30489,7 +30560,7 @@ function dynThin(f,D,cap){const R=D.ruler,M=dynAll(D),pool=dynPool(D);if(1+pool.
 function bloodOf(f,g){const D=S.fac[f]&&S.fac[f].dyn;if(!D)return[];return[D.ruler,...dynPool(D)].filter(p=>p&&p.bl===g);}
 function weakSucc(g){const G=S.fac[g]&&S.fac[g].dyn;if(!G)return false;const h=dynHeir(g);if(G.regent)return true;if(!h)return!(G.kin||[]).some(k=>k.sex==='m'&&k.age>=16);return false;}
 {const _cb=cbOf;cbOf=function(f,x){const o=_cb(f,x);try{if(x&&S.fac[x]&&S.fac[x].dyn&&!o.some(c=>c.k==='erbe')&&lawOf(x)!=='sal'&&weakSucc(x)){const b=bloodOf(f,x)[0];if(b)o.push({k:'blut',n:'Erbanspruch aus Blut',d:`${b.n} ist über die Mutter mit dem ${hausN(S.fac[x].dyn.house)} verwandt, und dessen Thronfolge ist unsicher.`});}}catch(e){}return o;};}
-{const _hc=heirClaim;heirClaim=function(g){try{if(lawOf(g)!=='sal'){let best=null,bv=-999;for(const x of PLAYABLE){if(x===g||x==='horde'||!alive(x))continue;if(!bloodOf(x,g).length)continue;const v=relation(g,x)+50;if(v>bv){bv=v;best=x;}}if(best)return best;}}catch(e){}return _hc(g);};}
+{const _hc=heirClaim;heirClaim=function(g){if(istRep(g))return null;try{if(lawOf(g)!=='sal'){let best=null,bv=-999;for(const x of PLAYABLE){if(x===g||x==='horde'||!alive(x))continue;if(!bloodOf(x,g).length)continue;const v=relation(g,x)+50;if(v>bv){bv=v;best=x;}}if(best)return best;}}catch(e){}return _hc(g);};}
 // Fremde Häuser in der Diplomatie (nur bei Kontakt)
 function kinSentences(me,g){const D=dynOf(me),G=dynOf(g),gR=G.ruler,R=D.ruler,out=[],GM=dynAll(G),DM=dynAll(D);
   if(gR.sp&&gR.sp.from===me)out.push(`${gR.sp.n}, ${gR.sex==='m'?'Gemahlin':'Gemahl'} von ${gR.n}, stammt aus deinem Haus${gR.sp.rk?` (${gR.sp.rk})`:''}.`);
@@ -30589,7 +30660,7 @@ Object.assign(LAWS,{
   if(/inka|tawantin|huascar/.test(f))return'panaca';
   if((c==='keltisch'||/irland|schott|pikt|gael|dalriada|alba|eire/.test(f))&&e<=2)return'tan';
   if(c==='britisch'&&e<=1)return'tan';}catch(x){}return _lf(f);};}
-{const _dh=dynHeir;dynHeir=function(f){const D=dynOf(f);if(!D)return null;if(D.pu)return null;const law=lawOf(f),R=D.ruler;
+{const _dh=dynHeir;dynHeir=function(f){const D=dynOf(f);if(!D)return null;if(D.pu||istRep(f))return null;const law=lawOf(f),R=D.ruler;
   if(law==='tan'){const C=[...(D.kids||[]),...(D.kin||[])].filter(k=>k.sex==='m'&&k.age>=16&&k.age<=65&&k.spOf==null);const des=C.find(k=>k.id===D.heir);if(des)return des;
     const b=C.sort((a,c)=>dynPos(c)-dynPos(a)||((c.pa===R.id)-(a.pa===R.id))||c.age-a.age)[0];return b||_dh(f);}
   if(law==='osman'||law==='panaca'){const sons=(D.kids||[]).filter(k=>k.sex==='m'),des=sons.find(k=>k.id===D.heir);if(des)return des;
@@ -30620,7 +30691,7 @@ function ambRound(f,D){for(const p of dynPool(D)){const j=p.job;if(!j||j.k!=='am
 function puLord(g){const G=S.fac[g]&&S.fac[g].dyn;return G&&G.pu&&alive(G.pu.lord)?G.pu.lord:null;}
 function puOf(x){return rivals(x).filter(g=>{const G=S.fac[g]&&S.fac[g].dyn;return G&&G.pu&&G.pu.lord===x;});}
 function puCount(){let n=0;for(const g of PLAYABLE){const G=S.fac[g]&&S.fac[g].dyn;if(G&&G.pu&&alive(g))n++;}return n;}
-function puOk(x,g){if(!x||!g||x===g||S.scen||isHumanP(g)||x==='horde'||g==='horde'||!alive(x)||!alive(g))return false;
+function puOk(x,g){if(!x||!g||x===g||istRep(x)||istRep(g)||S.scen||isHumanP(g)||x==='horde'||g==='horde'||!alive(x)||!alive(g))return false;
   if(atWar(x,g)||relation(g,x)<30||!inContact(x,g))return false;
   if(puOf(x).length||puLord(x)||lordOf(g)||lordOf(x)===g||vassalsOf(g).length||puCount()>=2)return false;
   if(S.puT&&S.puT[x]!=null&&S.turn-S.puT[x]<40)return false;
@@ -30771,10 +30842,10 @@ function lawOpts(f){const cur=lawOf(f),cu=lawCust(f),e=ep(),c=facCul(f),set=new 
   if(set.has('sal')&&(c==='indigen'||['chinesisch','japanisch','koreanisch','indisch','persisch','arabisch','steppe','suedostasiatisch'].includes(c)||e<1))set.delete('sal');
   if(set.has('best')&&cu!=='best'&&cu!=='panaca'&&cu!=='osman'&&e>=2)set.delete('best');
   if(set.has('sen')&&cu==='prim'&&e>=3)set.delete('sen');
-  set.delete(cur);return[...set].filter(k=>LAWS[k]);}
+  if(cur==='rep')return[];set.delete(cur);return[...set].filter(k=>LAWS[k]);}
 function lawCost(f,k){const back=k===lawCust(f);return{gold:back?80+20*ep():150+40*ep(),adel:back?-5:-12,order:back?0:-1,ot:6,back};}
 function lawWhy(f){const D=dynOf(f);if(!D)return'Kein Herrscherhaus';if(S.scen&&S.scen.id==='haudenosaunee')return'Bei den Haudenosaunee wählen die Clanmütter.';
-  if(D.pu)return'Das Reich ist in Personalunion gebunden.';if(D.regent)return'Während einer Regentschaft kann das Hausgesetz nicht geändert werden.';
+  if(istRep(f))return'In einer Republik gibt es keine Erbfolge.';if(D.pu)return'Das Reich ist in Personalunion gebunden.';if(D.regent)return'Während einer Regentschaft kann das Hausgesetz nicht geändert werden.';
   if(D.pret)return'Erst muss der Thronstreit beendet sein.';const cd=(D.lawT==null?-999:D.lawT)+LAW_CD-S.turn;if(cd>0)return`Erst in ${cd} Runden wieder möglich.`;return'';}
 function lawBoxHtml(f){try{if(f!==S.player)return'';const D=dynOf(f);if(!D)return'';const L=LAWS[lawOf(f)],cu=lawCust(f),why=lawWhy(f),opts=lawOpts(f);
   return`<div class="famline"><span>Hausgesetz</span><b>${esc(L.n)}${lawOf(f)===cu?' <small class="muted">(Brauch)</small>':' <small class="muted">(geändert)</small>'}</b></div>`+
@@ -31259,11 +31330,11 @@ EVENTS.push(
 // Thronwechsel: eine kompakte Meldung (Tod und Thronbesteigung) mit beiden Bildern. Folgt ein Thronstreit, trägt dieser die Nachricht.
 {const _s=succeed;succeed=function(f,why){const D0=S.fac[f]&&S.fac[f].dyn,old=D0?D0.ruler:null;_s(f,why);
   try{if(f!==S.player||!old)return;const D=S.fac[f].dyn;if(!D||D.ruler===old)return;const m=S.thronMsg&&S.thronMsg.t>=S.turn-1?S.thronMsg:null;
-    S.thronMsg={t:S.turn,o:m?m.o:old.n,oa:m?m.oa:old.age,n:D.ruler.n,a:D.ruler.age,h:D.house,rg:!!D.regent};}catch(e){}};}
+    S.thronMsg={t:S.turn,o:m?m.o:old.n,oa:m?m.oa:old.age,n:D.ruler.n,a:D.ruler.age,h:D.house,rg:!!D.regent,rep:istRep(f)};}catch(e){}};}
 function thronMsgShow(m,then){const sd=S.turn,u1=heroImg('ruler_death',sd,false),u2=heroImg('ruler_new',sd,false);
   const pic=u1||u2?`<div class="ephero evhero" style="display:flex;gap:4px;background:none;box-shadow:none">${[u1,u2].filter(Boolean).map(u=>`<div style="flex:1;border-radius:12px;background:url('${u}') center/cover"></div>`).join('')}</div>`:heroHtml('ev_thron',sd,true);
-  const t=`${m.o} ist im Alter von ${m.oa} Jahren gestorben. `+(m.rg?`${m.n} ist erst ${m.a} Jahre alt. Bis zur Volljährigkeit führt ein Regent die Geschäfte.`:`${m.n} (${m.a} Jahre) aus dem ${hausN(m.h)} besteigt den Thron. Der Hof trauert und huldigt zugleich.`);
-  showModal(`${pic}<p class="eyebrow" style="margin:0 0 6px">Herrscherhaus</p><h2>${esc(m.n)} besteigt den Thron</h2><p class="sub">${fmtYear(S.year)}</p><p>${esc(t)}</p>`,[{label:'Weiter',cls:'primary',fn:then}]);AUDIO.sfx('horn');}
+  const t=`${m.o} ist im Alter von ${m.oa} Jahren gestorben. `+(m.rep?`Die Versammlung hat ${m.n} (${m.a} Jahre) zum neuen Oberhaupt der Republik gewählt.`:m.rg?`${m.n} ist erst ${m.a} Jahre alt. Bis zur Volljährigkeit führt ein Regent die Geschäfte.`:`${m.n} (${m.a} Jahre) aus dem ${hausN(m.h)} besteigt den Thron. Der Hof trauert und huldigt zugleich.`);
+  showModal(`${pic}<p class="eyebrow" style="margin:0 0 6px">${m.rep?'Republik':'Herrscherhaus'}</p><h2>${esc(m.n)} ${m.rep?'führt jetzt die Republik':'besteigt den Thron'}</h2><p class="sub">${fmtYear(S.year)}</p><p>${esc(t)}</p>`,[{label:'Weiter',cls:'primary',fn:then}]);AUDIO.sfx('horn');}
 {const _e=runEvents;runEvents=function(done){const m=S.thronMsg;S.thronMsg=null;if(!m||!alive(S.player)||m.t<S.turn-2)return _e(done);
   if(S.dynQ){S.dynQ.old=m.o;return _e(done);}thronMsgShow(m,()=>_e(done));};}
 // Volksfest: Bild nach dem Ausrichten (höchstens alle 6 Runden), nur wo das Bild zum Fest passt
@@ -37216,6 +37287,7 @@ const TITLE_FEM={Fürst:'Fürstin',Herzog:'Herzogin',König:'Königin',Kaiser:'K
 function titleSet(f){const e=ep(),cu=facCul(f),pid=facPid(f),F=S&&S.fac[f],rel=(()=>{try{return facRel(f);}catch(x){return null;}})(),isl=rel==='islam',emp=EMP_PID.has(pid)||!!(F&&F.emp);
   const T=(n,r)=>({n,r});const EUR=['Fürstentum','Herzogtum','Königreich','Großreich'];
   if(S&&S.scen&&f===S.player){const q={tzitzi:['Irecha','Reich der Purépecha'],amanirenas:['Kandake','Königreich Kusch'],askia:['Askia','Reich Songhai']}[S.scen.id];if(q)return T([q[0],q[0],q[0],q[0]],[q[1],q[1],q[1],q[1]]);}
+  if(istRep(f))return pid==='frankrep'?T(['Bürgerrepräsentant','Direktor','Erster Konsul','Erster Konsul'],['Republik','Republik','Große Republik','Große Republik']):T(['Präsident','Präsident','Präsident','Präsident'],['Republik','Republik','Große Republik','Große Republik']);
   // Neue Welt
   if(cu==='indigen'){{const _a=amkTitle(f,pid);if(_a)return T(_a[0],_a[1]);}if(['azteken'].includes(pid))return T(['Tecuhtli','Tlatoani','Tlatoani','Huey Tlatoani'],['Altepetl','Stadtstaat','Königreich','Dreibund']);
     if(pid==='maya')return T(['Batab','Ajaw','Ajaw',"K'uhul Ajaw"],['Batabil','Stadtstaat','Königreich','Großreich']);
@@ -38600,7 +38672,7 @@ function renderSheet(){
     if(!RG&&unrest.length)html+=`<p class="note" style="color:var(--danger)">Unruhe in ${unrest.map(pi=>esc(PROV_DEF[pi].name)).join(', ')}.</p>`;
     if(hordeActive()){const F=S.fac.horde,left=F.hz?F.hz.dur-(S.turn-F.hz.t0):0;html+=`<p class="note crisisline">🔥 ${esc(FACTIONS.horde.name)} ziehen über das Land: ${provsOf('horde').length} Orte, ${S.armies.filter(a=>a.f==='horde').length} Heere. Der Heerzug zerfällt in etwa ${Math.max(1,left)} Runden.</p>`;}
     if(rmOn()&&rmFl().rm_kon){html+=`<div class="dynline"><span>Konsul ${esc(RM_KON[rmFl().rm_kon.i].n)}</span><small>Neuwahl in ${Math.max(0,rmFl().rm_next-S.turn)} Runden</small></div>`;}
-    else{const D=dynOf(S.player),R=D.ruler,hh=dynHeir(S.player);html+=`<button class="dynline" data-act="fam"><span>👑 ${esc(R.n)} (${R.age})${D.regent?' · Regentschaft':''}</span><small class="${hh?'':'badc'}">${hh?'Erbe: '+esc(hh.n)+' ('+hh.age+')':'Kein Erbe'}</small></button>`;}
+    else{const D=dynOf(S.player),R=D.ruler,hh=dynHeir(S.player);html+=`<button class="dynline" data-act="fam"><span>👑 ${esc(R.n)} (${R.age})${D.regent?' · Regentschaft':''}</span><small class="${hh||istRep(S.player)?'':'badc'}">${hh?'Erbe: '+esc(hh.n)+' ('+hh.age+')':istRep(S.player)?'Republik':'Kein Erbe'}</small></button>`;}
     html+=scenHtml()+storyHtml();html+=missionsHtml();
     html+=`<h3>Deine Heere · ${ready.length} bereit</h3><div class="list">${mine.map(a=>armyRow(a)).join('')||'<p class="note">Keine Heere. Hebe in einem eigenen Ort Truppen aus.</p>'}</div>`;
     {const E=S.fac[S.player].eco;if(E&&(E.foodR<1||(E.civN>0&&E.civR<0.9)))html+=`<p class="note" style="color:var(--bronze-hi)">${E.foodR<1?`Nahrung nur ${Math.round(E.foodR*100)} %. `:''}${E.civN>0&&E.civR<0.75?'Siedlungen unterversorgt. ':''}Details unter Wirtschaft.</p>`;}
@@ -40301,10 +40373,11 @@ function eschGewollt(){try{if(/[?&]eschlacht=1(&|$)/.test(location.search))retur
 const BURG_KAMPAGNE=true;
 function burgGeht(ti,gel,E,att){if(!BURG_KAMPAGNE||ep()!==2||!gel||!gel.mauer||!gel.mauer.sturm||gel.mauer.stil||gel.mauer.art!=='stein'||pKind(ti)!=='burg'||isCapP(ti))return false;const d=E.filter(e=>e.s===(att?1:0)&&!e.verst);
   return d.length>0&&d.length<=7&&d.filter(e=>e.rolle==='cav'&&e.tag!=='gen').length<=2&&!d.some(e=>e.rolle==='art'||e.rolle==='ele');}
-/* Bauweise der Burg nach Verteidiger und Lage: Italien und Iberien Alcázar, die Britischen Inseln Ringburg, sonst deutsche Höhenburg */
+/* Bauweise der Burg nach Verteidiger und Lage: Italien und Iberien Alcázar, die Britischen Inseln Ringburg, Frankreich Donjon, sonst deutsche Höhenburg */
 function burgArt(ti){const f=S.prov[ti].owner,p=String(f==='frei'?'':facPid(f)),d=PROV_DEF[ti];
   if(/^(kastilien|aragon|portugal|granada|venedig|toskana|genua|neapel|kirchenstaat)/.test(p))return'castello';
-  if(/^(england|schottland)/.test(p))return'ring';
+  if(/^(england|schottland|angelsachsen)/.test(p))return'ring';
+  if(/^(frankreich|frankenreich|burgund|nordleute|normandie|bretagne)/.test(p)||f==='frei'&&d.lon>-5&&d.lon<6.5&&d.lat>43.2&&d.lat<=50.3)return'donjon';
   if(f==='frei'&&d.lon>-10&&d.lon<19&&d.lat<44.5&&d.lat>36)return'castello';
   if(f==='frei'&&d.lon>-11&&d.lon<2&&d.lat>50)return'ring';
   return'hoehe';}
@@ -44756,11 +44829,11 @@ const hzKn=(d,t,o={})=>`<button class="${o.leise?'stl':'szc'}" data-hz="${d}"${o
 const HZS={
  fam(f){const D=dynOf(f),R=D.ruler,h=dynHeir(f),K=[...D.kids].sort((a,b)=>b.age-a.age),V=(D.kin||[]).slice().sort((a,b)=>b.age-a.age),je=innerWidth<=1100?7:8;let L=[{k:R.id,p:R,s:R.sex==='m'?'herrscht':'herrscht',c:'#ffdf9a'}];if(R.sp)L.push({k:'sp',p:R.sp,s:R.sp.sex==='m'?'Gemahl':'Gemahlin'});
    for(const k of K)L.push({k:k.id,p:k,s:h&&h.id===k.id?'erbt den Thron':`${k.sex==='m'?'Sohn':'Tochter'}, ${k.age}`,c:h&&h.id===k.id?'#a5cf80':''});for(const k of V)L.push({k:k.id,p:k,s:`${k.rel||'Verwandt'}, ${k.age}`});L=L.slice(0,je);
-   if(!L.some(x=>x.k===HZ.fam))HZ.fam=R.id;const x=L.find(q=>q.k===HZ.fam),p=x.p,tr=hzTr(p.tr||[],RUL_TRAITS),job=dynJobTxt(f,p),istR=p===R,kind=D.kids.includes(p),C=!h||h.age<16&&R.age>=50?adoptCands(f):[];
-   const un=h?`${h.n} erbt einmal den Thron.`:D.kin.length?`Kein Kind. ${D.kin[0].n} aus der Seitenlinie würde erben.`:'Kein Erbe. Stirbt der Herrscher, droht eine Thronfolgekrise.';
+   if(!L.some(x=>x.k===HZ.fam))HZ.fam=R.id;const x=L.find(q=>q.k===HZ.fam),p=x.p,tr=hzTr(p.tr||[],RUL_TRAITS),job=dynJobTxt(f,p),istR=p===R,kind=D.kids.includes(p),C=!istRep(f)&&(!h||h.age<16&&R.age>=50)?adoptCands(f):[];
+   const rep=istRep(f),un=rep?'Republik: Niemand erbt. Nach dem Tod des Oberhaupts wählt die Versammlung.':h?`${h.n} erbt einmal den Thron.`:D.kin.length?`Kein Kind. ${D.kin[0].n} aus der Seitenlinie würde erben.`:'Kein Erbe. Stirbt der Herrscher, droht eine Thronfolgekrise.';
    let akt='';if(istR){akt=`<div class="hzw"><span>Erziehung der Kinder</span>${Object.entries(EDU).map(([k,E])=>`<button data-hz="edu:${k}" class="${D.edu===k?'an':''}">${esc(E.n)}</button>`).join('')}</div>${!R.sp&&R.age>=16?hzKn('ehe','Ehe stiften'):''}${C.length?hzKn('adopt','Erben adoptieren'):''}`;}
-   else if(x.k==='sp')akt=p.from&&FACTIONS[p.from]?`<p class="szm">Stammt aus ${esc(FACTIONS[p.from].name)}.</p>`:'<p class="szm">Aus dem eigenen Adel.</p>';else akt=`${kind&&!(h&&h.id===p.id)?hzKn('erbe:'+p.id,'Zum Erben machen'):''}${p.age>=16?hzKn('dyn:'+p.id,'Amt, Heer oder Heirat',{leise:kind&&!(h&&h.id===p.id)}):p.age>=6&&!p.sp&&!p.bet?hzKn('dyn:'+p.id,'Verloben',{leise:1}):'<p class="szm">Ab 16 Jahren kann das Kind ein Amt oder ein Heer übernehmen.</p>'}`;
-   return hzRahmen('fam',`${esc(hausN(D.house))}`,esc(un),familienBild(),hzReihe(L.map(q=>({k:q.k,b:hzPort(f,q.p),n:q.p.n,s:q.s,c:q.c})),HZ.fam)+`<section class="szg stu hzu"><div><h2>${esc(p.n)}</h2><p class="szm">${istR?`${R.sex==='m'?'Herrscher':'Herrscherin'}, ${Math.floor(R.age)} Jahre alt, regiert seit ${Math.max(0,S.turn-D.since)} Runden`:`${esc(x.s)}${job?', '+esc(job):''}`}</p>${peZeile(p)}${tr?`<ul class="hzt">${tr}</ul>`:'<p class="szm" style="margin-top:12px!important">Noch keine besonderen Eigenschaften.</p>'}</div><div class="hza">${akt}${hzKn('dyn:'+p.id,'Alles über '+esc(typeof peKurz==='function'?peKurz(p.n):p.n.split(' ')[0]),{leise:1})}</div></section><footer class="hzf">${hzKn('stamm','Stammbaum und Häuser',{leise:1})}${hzKn('gesetz','Hausgesetz: '+esc(LAWS[lawOf(f)].n),{leise:1})}</footer>`);},
+   else if(x.k==='sp')akt=p.from&&FACTIONS[p.from]?`<p class="szm">Stammt aus ${esc(FACTIONS[p.from].name)}.</p>`:'<p class="szm">Aus dem eigenen Adel.</p>';else akt=`${kind&&!rep&&!(h&&h.id===p.id)?hzKn('erbe:'+p.id,'Zum Erben machen'):''}${p.age>=16?hzKn('dyn:'+p.id,'Amt, Heer oder Heirat',{leise:kind&&!(h&&h.id===p.id)}):p.age>=6&&!p.sp&&!p.bet?hzKn('dyn:'+p.id,'Verloben',{leise:1}):'<p class="szm">Ab 16 Jahren kann das Kind ein Amt oder ein Heer übernehmen.</p>'}`;
+   return hzRahmen('fam',`${esc(hausN(D.house))}`,esc(un),familienBild(),hzReihe(L.map(q=>({k:q.k,b:hzPort(f,q.p),n:q.p.n,s:q.s,c:q.c})),HZ.fam)+`<section class="szg stu hzu"><div><h2>${esc(p.n)}</h2><p class="szm">${istR?`${rep?'Oberhaupt der Republik':R.sex==='m'?'Herrscher':'Herrscherin'}, ${Math.floor(R.age)} Jahre alt, regiert seit ${Math.max(0,S.turn-D.since)} Runden`:`${esc(x.s)}${job?', '+esc(job):''}`}</p>${peZeile(p)}${tr?`<ul class="hzt">${tr}</ul>`:'<p class="szm" style="margin-top:12px!important">Noch keine besonderen Eigenschaften.</p>'}</div><div class="hza">${akt}${hzKn('dyn:'+p.id,'Alles über '+esc(typeof peKurz==='function'?peKurz(p.n):p.n.split(' ')[0]),{leise:1})}</div></section><footer class="hzf">${hzKn('stamm','Stammbaum und Häuser',{leise:1})}${hzKn('gesetz',(rep?'Staatsform: ':'Hausgesetz: ')+esc(LAWS[lawOf(f)].n),{leise:1})}</footer>`);},
  pol(f){const P=polOf(f),c=polGiftCost(),ring=(v,k)=>`<svg class="hzk" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="#1a130b" stroke="#4a3a25" stroke-width="9"/><circle cx="60" cy="60" r="52" fill="none" stroke="${v>=70?'#8fb866':v<30?'#c0593c':'#d0a052'}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(v/100*326.7).toFixed(1)} 327" transform="rotate(-90 60 60)"/></svg><b class="hzi">${SIEG(k)}</b>`,vo=Object.keys(S.vm||{}).filter(k=>{try{return vmOf(k);}catch(e){return false;}}).length;
    const ST=PKEYS.map(p=>polState(P[p])),un=ST.includes('bad')?`Unzufrieden: ${PKEYS.filter(p=>polState(P[p])==='bad').map(p=>POL[p].n).join(', ')}`:ST.every(x=>x==='good')?'Alle Stände stehen hinter dir.':'Niemand rebelliert, niemand jubelt.',re=S.fac[f].rechte?` Verbriefte Rechte der Städte: ${S.fac[f].rechte}.`:'';
    return hzRahmen('pol','Wie stehen die Stände zu dir?',un+re,heroImg('ev_ring',0,true)||heroImg('ev_thron',2,true),`<div class="hzd">${PKEYS.map(p=>{const Q=POL[p],v=P[p],st=polState(v),cd=(P.cd[p]||0)>S.turn,K=POL_CONC[p];return`<section class="szg"><div class="hzo">${ring(v,{adel:'krieg',klerus:'gb',buerger:'trade'}[p]||'vas')}</div><h2>${esc(Q.n)}</h2><p style="color:${st==='good'?'#a5cf80':st==='bad'?'#e58a62':'#e9c277'}">${st==='good'?esc(Q.gd):st==='bad'?esc(Q.bd):'wartet ab'}</p><p class="szm"><b>Mag</b> ${esc(Q.likes)}</p><p class="szm"><b>Hasst</b> ${esc(Q.hates)}</p>${(P.d[p]||[]).length?`<p class="szm hzl1"><b>Zuletzt</b> ${P.d[p].slice(0,2).map(([w,x])=>`${esc(w)} ${fmtNum(x)}`).join(', ')}</p>`:''}<div>${cd?`<p class="szm">Wieder ansprechbar in ${P.cd[p]-S.turn} Runden</p>`:hzKn('gift:'+p,`Beschenken · ${c} Gold`,{zu:S.fac[f].gold<c})+hzKn('conc:'+p,esc(K.n),{leise:1})+`<small>${esc(K.d)}</small>`}</div></section>`;}).join('')}</div><footer class="hzf">${stOk(f)?(()=>{const w=S.fac[f].stT!=null?S.fac[f].stT+ST_CD-S.turn:0;return hzKn('tag',w>0?`Ständetag wieder in ${w} Runden`:'Ständetag einberufen',{leise:1,zu:w>0});})():''}${hzKn('voelker',vo?`Völker im Reich (${vo})`:'Völker im Reich',{leise:1})}</footer>`);},
@@ -45732,7 +45805,7 @@ function freiHeer(f){const T=freiTruppen(f).filter(x=>!(x.v&&VARIANTS[x.v].max))
 #frei .fss{display:flex;align-items:center;gap:20px;margin-top:14px}#frei .fss button{width:56px;height:56px;border-radius:50%;border:2px solid #8a6a38;text-align:center;font:400 34px/50px Alegreya,serif;color:#e9c277}#frei .fss b{font:700 40px/1 Alegreya,serif;min-width:52px;text-align:center}
 @media(max-width:760px){#frei .fh{grid-template-columns:1fr}#frei .fart{grid-template-columns:repeat(2,minmax(0,1fr))}#frei h1{font-size:28px}}`;document.head.appendChild(st);}
 const FR_GER={lad:'Leitern',ram:'Rammbock',tow:'Belagerungsturm'};
-const FR_BURG={1:'Kleine Burg',2:'Volle Burg'},FR_BAUW={hoehe:'Höhenburg',ring:'Ringburg',castello:'Alcázar'},FR_ROLLE={0:'Stürmen',1:'Halten'};
+const FR_BURG={1:'Kleine Burg',2:'Volle Burg'},FR_BAUW={hoehe:'Höhenburg',ring:'Ringburg',castello:'Alcázar',donjon:'Donjon'},FR_ROLLE={0:'Stürmen',1:'Halten'};
 const FRW={burg:1,bauw:'hoehe',bh:0,ger:{lad:true,ram:true,tow:false},e:0,art:'feld',land:'heimat',wet:'klar',nacht:false,fest:1,ort:0,v:[null,null],h:[[],[]],s:[4,4],wahl:null,txt:''};
 function freiEl(){let e=$('#frei');if(!e){e=document.createElement('div');e.id='frei';e.hidden=true;document.body.appendChild(e);e.addEventListener('click',freiKlick);}return e;}
 async function freiWelt(e){if(FRW.laedt)return;FRW.laedt=1;try{await freiWelt2(e);}finally{FRW.laedt=0;}}
@@ -47059,7 +47132,7 @@ const TIPPS=[
   {k:'glaube',ok:()=>facRel(S.player)&&provsOf(S.player).some(pi=>S.prov[pi].rel&&S.prov[pi].rel!==facRel(S.player))&&{t:'Fremder Glaube im Land: Lege im Hof fest, wie du ihn behandelst.',z:tKnopf(tHof),ico:'hof'}},
   {k:'kirche',ok:()=>kirOn(S.player)&&{t:'Die Kirche beobachtet dich: Ihre Gunst bringt Ordnung, ein Bann schadet.',z:tKnopf(tHof),ico:'hof'}},
   {k:'dip',ok:()=>rivals(S.player).some(x=>x!=='horde'&&atWar(S.player,x))&&{t:'Reiche vergessen nichts: Krieg ohne Grund schadet deinem Ruf lange.',z:tKnopf(tDip),ico:'export'}},
-  {k:'erbe',ok:()=>{const D=dynOf(S.player);return D&&D.ruler&&D.ruler.age>=50&&{t:'Dein Herrscher altert: Bestimme im Hof einen Erben gegen Thronstreit.',z:tKnopf(tHof),ico:'hof'};}},
+  {k:'erbe',ok:()=>{const D=dynOf(S.player);return D&&D.ruler&&D.ruler.age>=50&&!istRep(S.player)&&{t:'Dein Herrscher altert: Bestimme im Hof einen Erben gegen Thronstreit.',z:tKnopf(tHof),ico:'hof'};}},
   {k:'mandat',ok:()=>mandOn(S.player)&&{t:'Mandat des Himmels: Ordnung stärkt es, Unruhe und Hunger schwächen es.',z:tKnopf(tReich),ico:'reich'}},
   {k:'daimyo',ok:()=>shoOn(S.player)&&{t:'Daimyō halten deine Orte: Ferne und unruhige werden leicht untreu.',z:tKnopf(tReich),ico:'reich'}},
   {k:'seuche',ok:()=>{const W=weltW();return!!(W.ep&&W.ep.fac&&W.ep.fac[S.player])&&{t:'Seuche im Land: Quarantäne und Hospitäler bremsen ihren Weg.',z:tKnopf(T_UHR),ico:'unruhe'};}},
@@ -47508,7 +47581,7 @@ function personHtml(){const f=S.player,D=dynOf(f),M=dynAll(D),R=D.ruler,p=PSZ.id
     +row('Blut',p.bl&&FACTIONS[p.bl]?`Möglicher Anspruch auf ${esc(FACTIONS[p.bl].name)}`:'')+row('Amt',job?esc(job):'')+row('Haltung',p.loyal?'Treu ergeben':p.groll?'<b class="neg">Verbittert, fühlt sich übergangen</b>':'')
     +(p===R?row('Regiert',`Seit ${Math.max(0,S.turn-D.since)} Runden. Sterberisiko je Runde ${Math.round(deathRisk(R)*100)<1?'unter 1':Math.round(deathRisk(R)*100)} %`):'');
   const L=[];
-  if(p.pa===R.id&&!erbe){const ok=law==='prim'||(law!=='sen'&&law!=='wahl'&&p.sex==='m');L.push(ok?['erbe','Zum Erben bestimmen','']:['','',law==='sen'||law==='wahl'?'Unter diesem Hausgesetz bestimmt nicht der Herrscher den Erben.':'Unter diesem Hausgesetz erben Töchter nicht.']);}
+  if(p.pa===R.id&&!erbe&&!istRep(f)){const ok=law==='prim'||(law!=='sen'&&law!=='wahl'&&p.sex==='m');L.push(ok?['erbe','Zum Erben bestimmen','']:['','',law==='sen'||law==='wahl'?'Unter diesem Hausgesetz bestimmt nicht der Herrscher den Erben.':'Unter diesem Hausgesetz erben Töchter nicht.']);}
   if(p!==R&&p.age>=16&&p.spOf==null){if(p.sex==='m')L.push(['gen','Ein Heer führen lassen','']);L.push(['gov','Als Statthalter einsetzen','']);if(!p.sp&&!p.bet)L.push(['wed','Verheiraten','']);}
   if(p.age>=6&&p.age<16&&!p.sp&&!p.bet&&p.spOf==null)L.push(['bet',`Verloben · ${zahl(betCost())} Gold`,'']);
   if(p.bet)L.push(['unbet','Verlobung lösen','Beziehung −20']);
@@ -47540,7 +47613,7 @@ function psKlick(k,id){const f=S.player,D=dynOf(f),p=id===D.ruler.id?D.ruler:dyn
 // ---------- Hausgesetz ----------
 function gesetzHtml(){const f=S.player,F=S.fac[f],cu=lawCust(f),jetzt=lawOf(f),why=lawWhy(f);
   const karte=(k,an)=>{const L=LAWS[k],c=an?null:lawCost(f,k);return`<div class="hfbox lwkt${an?' an':''}"><h2>${esc(L.n)}</h2><em>${an?'Gilt jetzt':k===cu?'Brauch des Reiches':'Gegen den Brauch'}</em><p>${esc(L.d)}</p>${an?'':`<p class="hkm">Adel ${fmtNum(c.adel)}${c.order?`, Ordnung ${fmtNum(c.order)} für ${c.ot} Runden`:''}</p><button class="hkt" data-u="law:${k}"${why||F.gold<c.gold?' disabled':''}>Einführen · ${zahl(c.gold)} Gold</button>${!why&&F.gold<c.gold?`<p class="hkm warnt">Dir fehlen ${zahl(Math.ceil(c.gold-F.gold))} Gold.</p>`:''}`}</div>`;};
-  return`${hofGrund(heroImg('ev_hausgesetz',S.turn,true))}${hofKopfzeile('Wer soll nach dir herrschen?',why?esc(why):`Ein neues Gesetz gilt ab der nächsten Thronfolge. Danach ist ${LAW_CD} Runden keine Änderung möglich.`)}<div class="lwr">${karte(jetzt,true)}${lawOpts(f).map(k=>karte(k,false)).join('')}</div>`;}
+  return`${hofGrund(heroImg('ev_hausgesetz',S.turn,true))}${hofKopfzeile(istRep(f)?'Wer führt nach dir die Republik?':'Wer soll nach dir herrschen?',why?esc(why):`Ein neues Gesetz gilt ab der nächsten Thronfolge. Danach ist ${LAW_CD} Runden keine Änderung möglich.`)}<div class="lwr">${karte(jetzt,true)}${lawOpts(f).map(k=>karte(k,false)).join('')}</div>`;}
 function szGesetz(){closeModal();hofUnter('gesetz','lwsz',gesetzHtml(),szGesetz);}
 
 // ---------- Völker im Reich ----------
@@ -48236,7 +48309,7 @@ const minName=()=>ep()>=3?'Pulvermine':'Stollen';
 const minHolz=ti=>ep()<=1&&!((S.prov[ti].b.walls||0)>1)&&/kelt|german|nord|slaw|thrak|brit/.test(facCul(S.prov[ti].owner)||'');
 /* '' = geht, sonst der Grund; null = hier gibt es nichts zu untergraben */
 function minGrund(ti){if(!ausAn()||(S.prov[ti].b.walls||0)<1||minHolz(ti))return null;
-  if(pter(ti)==='mountain'||pKind(ti)==='burg'&&burgArt(ti)==='hoehe')return'Fels unter der Mauer';
+  if(pter(ti)==='mountain'||pKind(ti)==='burg'&&['hoehe','donjon'].includes(burgArt(ti)))return'Fels unter der Mauer';
   if(festVon(ti).graben==='wasser')return'Der Wassergraben läuft in den Stollen';return'';}
 function minStart(ti,f){const s=S.sieges[ti],F=S.fac[f],k=minKosten();if(!s||s.mine||s.gegen||minGrund(ti)!==''||F.gold<k)return false;F.gold-=k;if(btAn(s))btNorm(s);
   const n=(S.prov[ti].b.walls||0)>=3?4:3;s.mine={t:n,n,turn:S.turn,k,ok:0,gesehen:0};if(btAn(s))btStart(s,'mine');return true;}

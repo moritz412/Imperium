@@ -14,7 +14,7 @@ var SW=BU?(()=>{
     return Q=L;};
   const o={neu(){Q=null;linie_=null;stand=-1;},
     /* vorderste sichere Burgtiefe bei Querlage bz */
-    linie(bz){let x=BU.GX+12;for(const[sx,sz,r]of quellen()){const d=r+6,dz=bz-sz;if(Math.abs(dz)<d)x=Math.max(x,sx+Math.sqrt(d*d-dz*dz));}return Math.min(x,BU.GX+172);},
+    linie(bz){let x=BU.GX+12;for(const[sx,sz,r]of quellen()){const d=r+5,dz=bz-sz;if(Math.abs(dz)<d)x=Math.max(x,sx+Math.sqrt(d*d-dz*dz));}return Math.min(x,BU.GX+172);},
     sicher(x,z){const b=BU.toB(x,z);return b[0]>=o.linie(b[1])-.5;},
     /* Band am Boden, nur in der Aufstellung */
     bild(){const an=phase==='aufstellung';if(netz){netz.visible=an;}if(tafel)tafel.hidden=!an;if(!an||stand===0)return;stand=0;
