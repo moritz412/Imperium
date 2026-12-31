@@ -1,0 +1,11 @@
+[{"i":0,"n":"Krieger I","fern":false,"reit":false,"art":false,"f":["keil"]},{"i":1,"n":"Miliz","fern":false,"reit":false,"art":false,"f":["schildwall"]},{"i":2,"n":"Krieger II","fern":false,"reit":false,"art":false,"f":["keil"]},{"i":3,"n":"Schwertkämpfer","fern":false,"reit":false,"art":false,"f":["schildwall"]},{"i":4,"n":"Plänkler","fern":true,"reit":false,"art":false,"f":[]},{"i":5,"n":"Adlige Reiter","fern":false,"reit":true,"art":false,"f":["keil"]}]
+PASS Nahkampfreiter haben den Keil  [["Adlige Reiter",["keil"]]]
+PASS Aufstellung: Truppe steht sofort am neuen Platz  {"a":[-10.028258919715881,-63.39733533859253],"s":[60,-60],"m":[59.97831671224126,-60.020080077013894],"d":0.029552909516869414}
+PASS Aufstellung hinter der Stadt möglich  [1.010531650165659e-14,142,0.022985424866793468,142.0229865095346]
+PASS Rammbock, Leitern und Schützen vorher zugeteilt  {"tor":true,"leiter":true,"fern":true,"art":null,"p":[["Krieger I",-119,60,true],["Miliz",-106,112,true],["Plänkler",-114,118,true]]}
+PASS Rammbock höchstens 0,8 m/s, Leiterträger höchstens 1,15 m/s  [[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42]]
+PASS Schützen holen keine Leitern  {"wA":false,"mun":178,"schiess":true,"atk":-1}
+ZEITEN Tor/Leiter ab Beginn (s) {"v":[[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42]],"tor":55,"leiter":null,"schuetze":{"wA":false,"mun":178,"schiess":true,"atk":-1},"torhp":[0,144],"st":["flieht",14,"kampf",39]}
+PASS keine Fehler  []
+7/7
+ENDE 0 nach 88 s
