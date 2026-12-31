@@ -1,0 +1,8 @@
+PASS Antike Rom Stufe 1: Bresche in drei Stufen, begehbar, in der Mitte Füße auf dem Schutt, danach heil  {"wo":[[2.5,-7.5,-2612.7],[1.5,-7.5,-2612.72],[2.7,-7.4,-2612.69],[3,-7,-2612.65],[2.3,-7,-2612.66]],"st":[[1,12857],[2,15040],[3,21970]],"fuss":{"N":3694,"tief":289,"hoch":1184,"NM":864,"mitte":5,"hoechst":1.5},"drin":true,"phase":"schlacht","heil":0}
+PASS Mittelalter Stufe 2: Bresche in drei Stufen, begehbar, in der Mitte Füße auf dem Schutt, danach heil  {"wo":[],"st":[[1,7232],[2,9976],[3,17191]],"fuss":{"N":3204,"tief":172,"hoch":78,"NM":1438,"mitte":0,"hoechst":1.5},"drin":true,"phase":"schlacht","heil":0}
+PASS Mittelalter Stufe 3: Bresche in drei Stufen, begehbar, in der Mitte Füße auf dem Schutt, danach heil  {"wo":[[-3.2,-4.1,0.78],[3.1,4.1,0.47]],"st":[[1,7841],[2,10275],[3,17897]],"fuss":{"N":3051,"tief":193,"hoch":66,"NM":1466,"mitte":2,"hoechst":1.5},"drin":true,"phase":"schlacht","heil":0}
+PASS China Mittelalter Stufe 2: Bresche in drei Stufen, begehbar, in der Mitte Füße auf dem Schutt, danach heil  {"wo":[[3.2,-7.3,-2612.64],[2.8,-4,0.61],[-3.1,-4,0.81],[2.8,-3.9,0.54]],"st":[[1,12985],[2,15115],[3,22048]],"fuss":{"N":3440,"tief":226,"hoch":1136,"NM":846,"mitte":4,"hoechst":1.5},"drin":true,"phase":"schlacht","heil":0}
+FAIL Neuzeit: Bresche in drei Stufen, begehbar, in der Mitte Füße auf dem Schutt, danach heil  {"wo":[[2.2,-7.5,-0.7],[1,-7.3,-0.45],[3,-7.2,-0.54],[0.7,-7.4,-0.45],[-2.9,-4.1,0.47],[-3.1,-4.1,0.46]],"st":[[1,8945],[2,9172],[3,18740]],"fuss":{"N":1589,"tief":383,"hoch":145,"NM":563,"mitte":6,"hoechst":1.5},"drin":false,"phase":"schlacht","heil":0}
+FEHLER []
+4/5
+ENDE 1 nach 607 s
