@@ -1,0 +1,93 @@
+{
+ "jobs": [
+  {
+   "id": "ctl",
+   "model": "asr",
+   "items": []
+  },
+  {
+   "id": "vrau",
+   "model": "qwen_vd",
+   "items": [
+    {
+     "k": "ref",
+     "call": "rau",
+     "text": "Schilde hoch! Haltet stand!",
+     "desc": "A burly male military commander in his forties with a very deep, rough, gravelly bass voice barking a sharp, urgent battle command at maximum volume. Low pitched chest voice, explosive, punchy, outdoors over heavy noise, war film.",
+     "seeds": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vjung",
+   "model": "qwen_vd",
+   "items": [
+    {
+     "k": "ref",
+     "call": "jung",
+     "text": "Schilde hoch! Haltet stand!",
+     "desc": "A young man, a male officer in his twenties, with a strong, clear baritone voice barking a sharp, urgent battle command at maximum volume. Masculine chest voice, explosive, punchy, outdoors over heavy noise, war film.",
+     "seeds": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114
+     ]
+    }
+   ]
+  },
+  {
+   "id": "valt",
+   "model": "qwen_vd",
+   "items": [
+    {
+     "k": "ref",
+     "call": "alt",
+     "text": "Schilde hoch! Haltet stand!",
+     "desc": "An old male military commander around sixty with a deep, weathered, husky voice barking a sharp, urgent battle command at maximum volume. Low pitched, explosive, punchy, outdoors over heavy noise, war film.",
+     "seeds": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114
+     ]
+    }
+   ]
+  }
+ ]
+}
