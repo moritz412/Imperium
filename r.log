@@ -1,0 +1,8 @@
+FAIL Antike Rom Stufe 1: Bresche in drei Stufen, begehbar, Füße auf dem Schutt, danach heil  {"st":[null,null,[3,18112]],"fuss":{"N":1848,"tief":235,"hoch":90,"hoechst":1.5},"drin":true,"heil":0}
+FAIL Mittelalter Stufe 2: Bresche in drei Stufen, begehbar, Füße auf dem Schutt, danach heil  {"st":[null,null,[3,13565]],"fuss":{"N":1462,"tief":187,"hoch":31,"hoechst":1.5},"drin":false,"heil":0}
+FAIL Mittelalter Stufe 3: Bresche in drei Stufen, begehbar, Füße auf dem Schutt, danach heil  {"st":[null,null,[3,14191]],"fuss":{"N":1407,"tief":218,"hoch":66,"hoechst":1.5},"drin":false,"heil":0}
+FAIL China Mittelalter Stufe 2: Bresche in drei Stufen, begehbar, Füße auf dem Schutt, danach heil  {"st":[null,null,[3,18364]],"fuss":{"N":2004,"tief":256,"hoch":27,"hoechst":1.5},"drin":true,"heil":0}
+FAIL Neuzeit: Bresche in drei Stufen, begehbar, Füße auf dem Schutt, danach heil  {"st":[null,null,[3,15083]],"fuss":{"N":1248,"tief":181,"hoch":10,"hoechst":1.5},"drin":false,"heil":0}
+FEHLER []
+0/5
+ENDE 1 nach 131 s
