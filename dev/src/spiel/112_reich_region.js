@@ -6,7 +6,7 @@ const rgBild=(a,pi)=>bild3(LAND[a].k?LAND[a].bi:(pi!=null&&landKeys(pi,a)[0])||L
 function rgStatthalter(reg){const f=S.player,G=govOf(f,reg),eigen=regOwn(f,reg).length;if(G)govMigrate(G);
   if(!eigen)return'';const K=G?govKopfM(G):null;if(K)hofKoepfe([],[K]);
   return`<aside class="rgg"><i>${G?hofImg(K):hofStuhl()}</i><h2>${G?esc(G.n):'Kein Statthalter'}</h2>
-   <p>${G?`${esc(GOV_TR[G.t].n)}. Treue ${Math.round(G.loy)}, ${Math.round(G.pot||0)} Gold in der Kasse.`:'Er hält Ordnung, führt die Kasse der Provinz und berichtet dir.'}</p>
+   <p>${G?`${esc(GOV_TR[G.t].n)}. ${peTw(`Treue ${Math.round(G.loy)}`,`Er ${peWorte(G.loy)}`)}, ${Math.round(G.pot||0)} Gold in der Kasse.`:'Er hält Ordnung, führt die Kasse der Provinz und berichtet dir.'}</p>
    ${G&&G.warn!=null?`<p class="warnt">Abfall droht in ${Math.max(0,G.warn-S.turn)} ${G.warn-S.turn===1?'Runde':'Runden'}.</p>`:''}
    <button class="${G?'hfl rgq':'hkt'}" data-rg="gov">${G?'Auftrag und Kasse':'Statthalter ernennen'}</button>${eroProvKnopf(reg)}</aside>`;}
 function rgWahl(reg){const X=landVon(reg),U=umland(reg),kasse=landKasse(reg),gold=S.fac[S.player].gold;

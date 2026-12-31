@@ -36,7 +36,7 @@ const FADEN=[
  {t:'Baue deine Kaserne aus',w:'Auf der zweiten Stufe werden aus dem Aufgebot richtige Soldaten.',i:'prov',ok:f=>provsOf(f).some(i=>(S.prov[i].b.barracks||0)>=2),go:()=>{const f=S.player,i=provsOf(f).find(i=>(S.prov[i].b.barracks||0)===1&&canBuild(f,i,'barracks').ok)||provsOf(f).find(i=>S.prov[i].b.barracks>0)||capitalOf(f);szStadt(i,'barracks');}},
  {t:'Bilde dein Aufgebot aus',w:'Führe ein Heer in den Ort mit der Kaserne und tippe auf „Ausbilden“.',i:'nap',ok:f=>{const A=S.armies.filter(a=>a.f===f);return A.some(a=>a.units.filter(u=>!istAufg(u)&&u.r!=='missile'&&u.r!=='art').length>=2);},go:()=>{const a=S.armies.filter(a=>a.f===S.player&&!a.boat).sort((x,y)=>aufgReif(y).length-aufgReif(x).length||y.units.length-x.units.length)[0];if(a){selectArmy(a.id);focusProv(a.p,7);}}},
  {t:'Schließ einen Vertrag',w:'Handel bringt jede Runde Gold, ein Pakt hält dir den Rücken frei.',i:'trade',ok:f=>rivals(f).some(x=>{const d=dip(f,x);return d.trade||d.st==='ally'||d.nap>S.turn;}),go:()=>szDip()},
- {t:'Besetze ein Amt am Hof',w:'Ein guter Mann macht das ganze Reich stärker.',i:'hos',ok:f=>Object.keys(S.fac[f].hof||{}).length>0,go:()=>openHof()},
+ {t:'Besetze ein Amt am Hof',w:'Ein guter Mann macht das ganze Reich stärker.',i:'hos',ok:f=>Object.keys(S.fac[f].hof||{}).length>0,go:()=>openHof('amt')},
  {t:'Vereine deine Heimatprovinz',w:'Wer eine ganze Provinz hält, bekommt mehr Steuern und Ordnung.',i:'karte',ok:f=>{const c=capitalOf(f),r=PROV_DEF[S.fd.c!=null?S.fd.c:c].reg,P=REG[r]?REG[r].provs.filter(isAct):[];return P.length>0&&P.every(i=>S.prov[i].owner===f);},go:()=>openOverview()}
 ];
 // Mit jeder neuen Epoche beginnt ein kurzer Faden: die alte Welt anpassen, dann das, was diese Zeit ausmacht (v313)

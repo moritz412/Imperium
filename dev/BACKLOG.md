@@ -32,6 +32,8 @@
 - **Napoleon-Schlacht, Zweig `napoleon`** (fertig bis auf Zusammenführen). Offen gegenüber C6 (`napo_mess.js`, je rund 20 Läufe): Reiter von vorn gegen Füsiliere 15 %, gegen Linie 60 % (Ziel 25–40); in die Flanke 100 % bzw. 40 % (75–90; im Testfall dreht sich die Linie zu den Reitern); Reiter gegen Karree 15 % (höchstens 10); Geschütz gegen Karree 1,4-fach (1,5–2); 9 gegen 9 rund 220 s (240–360); Todesanteil Geschütze 33 % (20–30), Nahkampf 21–24 % (25–35). Nicht gebaut: Kolonne im Sturm, Kartätsche, eigene Haubitze, Schanzen, Hinweis bei anrückenden Reitern.
 - **Neue Stadtseite in der Kampagne**: Schritt 1 des Baukonzepts: Stände mit Stimmung und Wunsch, größtes Problem in einem Satz, Vorschau vor dem Bau. Regeln bleiben gleich. Freigegeben am 27.12.
 
+- **Personen statt Posten, Zweig `personen`** (31.12., nicht auf main, nicht veröffentlicht): Hof zeigt vorn höchstens sechs Leute, Ämter dahinter; Geschichten mit Wiederkehr, Vorzeichen, Würdigung, Treue in Worten. Teile 101, 101b, 101c, 107c, Paket `pk_person`, Konzept und Messung `docs/konzept_personen.md`. Offen: `ev_person_bruch_n1` neu malen (Zylinder wirkt komisch, nicht eingebaut), `ev_person_wunsch_indien_m1` fehlt (Ersatz Orient), Hilfetexte beim langen Tippen (065) nennen noch Treuezahlen, echtes iPad nicht getestet.
+
 ## Als Nächstes
 - **Feldlager zum Kämpfen (freigegeben 30.12.)**: Bisher nur Bild. Künftig Wall und Tore als Hindernis, brennbare Zelte, Gerät zum Verteidigen. Verschiedene Typen je Kultur und Epoche. Bausteine so bauen, dass sie auch in der Feldschlacht dienen (Moritz: „recyceln, um es auf dem freien Feld auch zu nutzen“). **Gebaut auf Zweig `feldlager` (31.12.), noch nicht auf main.**
 - **Ausfall der Besatzung und Unterminieren (31.12., Zweig `ausfall`, noch nicht auf main und nicht veröffentlicht)**: gebaut und auf GitHub geprüft (`ausfall_t.js`, `minen_t.js`), Teile 011d/011e und 119/120. Gräben vor den Feldwällen weicher. Offen: Test auf dem echten iPad, Feinschliff der Verlusthöhe in der Nachtschlacht, Burg und Pulvermine nicht eigens als Schlacht geprüft.
@@ -127,6 +129,9 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
   2. Reiter werden unterwegs abgefangen: `kampfTick` (015) wertet jeden Feind unter 6 m als Kontakt, auch wenn er nicht das Ziel ist.
   3. Schützen halten gegen Speerträger viel zu lange stand, Drücken dauert allgemein zu lange (Moralwerte MV_* in 014).
   4. Wetter in der Freien Schlacht: normal → Schnee → normal lässt den Schnee liegen (098_freie_schlacht, `freiGel`).
+- **v531 (erledigt):** Schlachtstimmen eingebaut (rufe_t)
+- **v531 (erledigt):** x
+- **v531 (erledigt):** x
 - **v530 (erledigt):** Namen, Seegebiete, Fluesse, Geistesblitze (namen_welt_t, seegebiet_t, fluss_t, blitz_forsch_t)
 - **v530 (erledigt):** x
 - **v529 (erledigt):** Truppenrollen und Kessel (truppenrollen_t, kesselschlag_t)

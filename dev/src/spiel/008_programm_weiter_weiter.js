@@ -218,6 +218,9 @@ PKREG.pk_n2=(
 // v528 (30.12.): Belagerung: Uebergabe aushandeln, doppelter Ring, Scheinflucht, Bautrupps, Gemaelde. Erobern nach Epochen: mit der Hauptstadt faellt die Provinz, besetztes Land, Frieden mit ganzen Provinzen
 // v529 (30.12.): Schlacht: Truppenrollen je Epoche abgeglichen, Geschuetze brechen im Nahkampf, eingekesselte Truppen fallen schnell, Truppenfenster zeigt stark und schwach gegen
 // v530 (30.12.): Orts- und Personennamen je Epoche und Volk, Meere beherrschen, Fluesse als Handelsstrassen, Geistesblitze in der Forschung, Gemaelde je Kulturraum
+// v531 (30.12.): Schlacht: Offiziere rufen bei wichtigen Anlaessen (Reiter von links, Haltet stand, In die Bresche)
+// v531 (30.12.): Schlacht: Offiziere rufen bei wichtigen Anlaessen (Reiter von links, Haltet stand, In die Bresche)
+// v531 (30.12.): Schlacht: Offiziere rufen bei wichtigen Anlaessen (Reiter von links, Haltet stand, In die Bresche)
 // v530 (30.12.): Orts- und Personennamen je Epoche und Volk, Meere beherrschen, Fluesse als Handelsstrassen, Geistesblitze in der Forschung
 // v529 (30.12.): Schlacht: Truppenrollen je Epoche abgeglichen, Geschuetze brechen im Nahkampf, eingekesselte Truppen fallen schnell, Truppenfenster zeigt stark und schwach gegen
 // v528 (30.12.): Belagerung: Uebergabe aushandeln, doppelter Ring, Scheinflucht, Bautrupps, Gemaelde. Erobern nach Epochen: mit der Hauptstadt faellt die Provinz, besetztes Land, Frieden mit ganzen Provinzen

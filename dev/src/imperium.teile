@@ -73,6 +73,7 @@ schlacht/023_daten_symb.js
 schlacht/024_7_oberflaeche_weiter.js
 schlacht/024b_feldwerk_ui.js
 schlacht/025_7b_ton.js
+schlacht/025w_rufe.js
 schlacht/025x_schattenfest.js
 schlacht/025y_eckschatten.js
 schlacht/025z_bildlicht.js
@@ -209,6 +210,8 @@ spiel/098_freie_schlacht.js
 spiel/099_festung_ringsum_belagerungsgeraet_.js
 spiel/100_ereignisketten_gedaechtnis.js
 spiel/101_personen_statt_posten.js
+spiel/101b_personen_wesen.js
+spiel/101c_personen_geschichten.js
 spiel/102_handy_quer.js
 spiel/103_hinweise_einstieg.js
 spiel/104_stadt_besuch.js
@@ -216,6 +219,7 @@ spiel/105_rueckweg.js
 spiel/106_lage.js
 spiel/107_hof_saal.js
 spiel/107b_hof_portraets.js
+spiel/107c_hof_leute.js
 spiel/108_hof_haus.js
 spiel/109_hof_stil.js
 spiel/110_weltwahl.js
