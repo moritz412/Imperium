@@ -1,0 +1,7 @@
+ABBRUCH page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL
+Call log:
+  - navigating to "http://localhost:a/dev/proto/schlacht_spiel.html?g=niedrig&gel=plain&klima=gemaessigt&saat=2&burg=2&art=hoehe&bsaat=2", waiting until "load"
+
+    at seite (/home/runner/work/Imperium/Imperium/dev/tests/burgkampf_t.js:7:11)
+    at async /home/runner/work/Imperium/Imperium/dev/tests/burgkampf_t.js:17:99
+ENDE 1 nach 1 s
