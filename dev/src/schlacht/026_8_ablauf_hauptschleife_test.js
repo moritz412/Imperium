@@ -4,11 +4,12 @@
 function festText(){const f=WA.fest,L=[f.graben&&{graben:'Graben',wasser:'Wassergraben',pfahl:'Pfahlreihen'}[f.graben],f.turm&&{schuetzen:'Schützentürme',geschuetz:'Geschütztürme',feuer:'Feuertöpfe'}[f.turm],f.tor&&{doppel:'Doppeltor',torburg:'Torburg',ausfall:'Ausfallpforte'}[f.tor],f.innen==='zitadelle'&&'Zitadelle'].filter(Boolean);return(L.length?'Vor dir: '+L.join(', ')+'. ':'')+(RI&&phase==='aufstellung'?(RI.tor.size>1?RI.tor.size+' Tore führen hinein. ':'')+'Du darfst rings um die Stadt Stellung nehmen. ':'');}
 function start(){
   if(phase!=='aufstellung')return false;
-  SPERR_SAGT={};phase='schlacht';FE_AUF=false;pausiert=false;stillT=0;tickAcc=0;kiAcc=.5;TON.start();if(NACHT)for(const u of U)if(u.side!==NACHT.von)u.morale=Math.max(30,u.morale-10);
+  SPERR_SAGT={};phase='schlacht';FE_AUF=false;pausiert=false;stillT=0;tickAcc=0;kiAcc=.5;TON.start();if(NACHT&&!NACHT.wach)for(const u of U)if(u.side!==NACHT.von)u.morale=Math.max(30,u.morale-10);
   if(WA)for(const u of U)if(u.vorQ){const q=u.vorQ;u.vorQ=null;sturmBefehl(u.i,q);}
   for(const u of U)if(u.side===0&&u.stance==='angreifen')u.aiT=0;
   if(HUNS)hunsStart();else if(HINT){lauerStart();uiAktualisieren();return true;}
   if(BU)hinweis(angr()===0?'Tippe auf das Tor oder die Sturmstelle daneben. Dann nimm Hof für Hof.':'Haltet Hof für Hof. Wer schwach wird, zieht sich in den nächsten Hof zurück.');
+  else if(FWK&&FWK.geraet)hinweis(ausfallText());
   else if(WA)hinweis(angr()===0?festText()+(WA.BT.length&&U.some(u=>u.side===0&&u.art)?'Deine Batterie schießt die Bresche: tippe sie an, dann die Mauer. ':'Tippe auf Tor oder Mauer. ')+'Dann den Marktplatz '+PK.zeit+' s halten.':(RI?'Tippe eine Einheit an, dann die Mauer: Sie steigt hinauf. ':'')+'Kein Feind darf den Marktplatz halten.');
   else if(PK)hinweis(PK.seite===1?'Nimm die Siedlung ein: halte den Kreis '+PK.zeit+' s allein.':'Verteidige die Siedlung: kein Feind darf allein im Kreis stehen.');
   else try{const n=+(localStorage.getItem('schlachtFront')||0);if(n<3){localStorage.setItem('schlachtFront',n+1);hinweis('Truppen wählen, kurz halten und eine Linie ziehen: So stellst du deine Front auf.');}}catch(e){}
