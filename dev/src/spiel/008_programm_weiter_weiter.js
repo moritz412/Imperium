@@ -155,7 +155,7 @@ function orderParts(pi){
   if(P.bes&&eroBes(pi))parts.push(['Fremde Besatzung',-1]);
   if(regionHeld(f,PROV_DEF[pi].reg))parts.push(['Provinz vereint',1]);
   parts.push(...titleOrderParts(f,pi));
-  {const E=S.fac[f].eco;if(E&&typeof zsAn==='function'&&zsAn(pi)){parts.push(...zsParts(pi));if(E.iso&&E.iso.includes(pi))parts.push(['Abgeschnitten',-1]);}else if(E){const fr=E.isoFr&&E.isoFr[pi]!=null?E.isoFr[pi]:E.foodR;if(fr<0.8&&!noHunger(pi))parts.push(['Hunger',-2]);if(E.iso&&E.iso.includes(pi))parts.push(['Abgeschnitten',-1]);{const h=shInit(P),su=P.sup;if(su){if(h.c>0.1){if(su.c>=0.9)parts.push([tierName(1)+' versorgt',1]);else if(su.c<0.5)parts.push([tierName(1)+' unzufrieden',-1]);}if(h.n>0.05){if(su.n>=0.9)parts.push([tierName(2)+' versorgt',1]);else if(su.n<0.5)parts.push([tierName(2)+' unzufrieden',-2]);}}}}}
+  {const E=S.fac[f].eco;if(E&&typeof zsAn==='function'&&zsAn(pi)){parts.push(...zsParts(pi));if(E.iso&&E.iso.includes(pi))parts.push(['Abgeschnitten',-1]);}else if(E){const fr=E.isoFr&&E.isoFr[pi]!=null?E.isoFr[pi]:E.foodR;if(fr<0.8&&!noHunger(pi))parts.push(['Hunger',-2]);if(E.iso&&E.iso.includes(pi))parts.push(['Abgeschnitten',-1]);{const h=shInit(P),su=P.sup;if(su){if(h.c>0.1){if(su.c>=0.9)parts.push([tierName(1)+' versorgt',1]);else if(su.c<0.5)parts.push([tierName(1)+' unzufrieden',-1]);}if(h.n>0.05&&(f!==S.player||lvlOf(pi)>=4)){if(su.n>=0.9)parts.push([tierName(2)+' versorgt',1]);else if(su.n<0.5)parts.push([tierName(2)+' unzufrieden',-2]);}}}}}
   const gn=(S.fac[f].gains||[]).filter(t=>S.turn-t<10).length;if(gn>2)parts.push(['Überdehnung',-Math.min(4,(gn-2)*0.5)]);
   try{parts.push(...weltOrder(pi));}catch(e){}
   try{parts.push(...amkOrderParts(pi,f));}catch(e){}
@@ -208,6 +208,10 @@ PKREG.pk_n2=(
 // v518 (30.12.): Reich, Lage und Gold: offene Dinge links mit Bild, Region mit Statthalter und Land auf einer Seite, Ziele und Schatzkammer als Schauplatz, eine Seite je Ware, Stadtseiten gleich aufgebaut
 // v519 (30.12.): Napoleon-Schlacht: Zeichen nach Waffe, alle Musketen feuern, Feuer halten und Salve so oft du willst, Bajonettsturm, Karree gegen Reiter, neue Balance
 // v520 (30.12.): Heerestafel mit Teilen und Tauschen, Haus und Ruf am Verhandlungstisch, neue Oberflaeche auch in allen 37 Geschichten
+// v521 (30.12.): Feldlager zum Kaempfen in sieben Arten je Kultur und Epoche, Schanzen fuer den Verteidiger in der Aufstellung, Einfrieren beim Aufstellen behoben
+// v522 (30.12.): Provinzen auf der Karte: feste Hauptstaedte mit Wappen, klare Grenzen je Epoche, einheitlich Provinz und Ort; elf neue Kartenstuecke fuer Byzanz, Napoleon, Osmanen, Afrika, Aethiopien, Indien, Suedostasien, Steppe und Amerika
+// v523 (30.12.): Gemalte Portraets fuer Frauen und Kinder am Hof, passend zu 22 Kulturen und Zeiten; eigene Stadtansichten fuer Asien, Orient, Afrika, Amerika und die Steppe
+// v524 (30.12.): Belagerung: naechtlicher Ausfall der Besatzung mit Schlacht im Lager, Mauern unterminieren und Gegenmine, Reisigdamm vor dem Tor
 const KU_LISTE={korea:'conq:amn denker:amn erbstreit:amn ernte:amn feldherr:amn feuer:amn gelehrte:amn haendler:amn heirat:amn krank:amn lost:amn revolt:amn seuche:amn soeldner:amn thron:amn triumph:amn ueberfall:amn unrest:amn',
   sea:'conq:amn denker:amn erbstreit:amn ernte:amn feldherr:amn feuer:amn gelehrte:amn haendler:amn heirat:amn krank:amn lost:amn revolt:amn seuche:amn soeldner:amn thron:amn triumph:amn ueberfall:amn unrest:amn',
   na:'conq:amn denker:amn erbstreit:amn ernte:amn feldherr:amn feuer:amn gelehrte:amn haendler:amn heirat:mn krank:mn lost:amn revolt:amn seuche:amn soeldner:amn thron:amn triumph:amn ueberfall:amn unrest:amn',

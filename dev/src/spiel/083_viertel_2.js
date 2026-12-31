@@ -54,18 +54,22 @@ function vqTempo(pi,l){return vqAn()&&vtAn(pi)?VQ_TEMPO[l]:1;}
 function vqLangsam(pi){const P=S.prov[pi],b=P.sup&&P.sup.by;return vqAn()&&vtAn(pi)&&!!b&&(b.food==null||b.food>=.9)&&!siegeAt(pi);}
 // Was ein Viertel braucht, höchstens zwei Dinge je Stufe. Ab Stufe II wandert der Bedarf mit der Epoche. t Text, ok erfüllt, weg wie man es löst, g Waren (holt der Handel, siehe vqWaren)
 const VQ_KOL=['zucker','kaffee','tabak','gewuerz'];
+// Zweiter Weg, wo weder Boden noch Umland helfen (Messung 31.12., befund_wirtschaft.md): Eine andere Stadt mit Handwerk „Waffen“ ab Stufe II beliefert das Reich mit Werkzeug, Waffen und Pulver;
+// Kolonialwaren bringt auch ein Handelspartner, zu dem der Weg übers Meer führt
+const vqWaffenstadt=pi=>provsOf(S.prov[pi].owner).some(i=>{if(i===pi||!vtAn(i)||siegeAt(i))return false;const x=vqVon(i).handwerk;return!!x&&x.w==='waffen'&&x.s>=2;});
+const vqSeehandel=pi=>{const f=S.prov[pi].owner;return!blockaded(pi)&&rivals(f).some(x=>{const d=dip(f,x);return d.trade&&d.st!=='war'&&routeInfo(f,x).sea;});};
 function vqBraucht(pi,q,st,w){const P=S.prov[pi],f=P.owner,F=S.fac[f],e=ep(),reg=PROV_DEF[pi].reg,st0=F.store||{},E=F.eco||{},pr=E.prod||{},hat=(g,n)=>(st0[g]||0)>=n||(pr[g]||0)>0,food=!P.sup||!P.sup.by||P.sup.by.food==null?1:P.sup.by.food,L=[],U=umland(reg).length>0,land=a=>landWirk(pi,a)>0;
-  const weg=(n,a)=>`${n} einhandeln${a&&U?` oder das Umland zu ${landName(a)} machen`:''}`,W=(t,g,a,n,o)=>L.push({t,ok:g.some(x=>hat(x,1))||!!a&&land(a)||!!o,weg:weg(n||t,a),g}),nahrung=v=>L.push({t:'Genug Nahrung',ok:food>=v||land('korn'),weg:weg('Getreide','korn')});
+  const weg=(n,a,z)=>`${n} einhandeln${a&&U?` oder das Umland zu ${landName(a)} machen`:z||''}`,ZW=' oder eine andere Stadt auf Waffen ausrichten',W=(t,g,a,n,o,z)=>L.push({t,ok:g.some(x=>hat(x,1))||!!a&&land(a)||!!o&&o(pi),weg:weg(n||t,a,z),g}),kol=()=>W('Kolonialwaren',VQ_KOL,'handel',null,vqSeehandel,' oder Handel übers Meer treiben'),wz=()=>W('Werkzeug',['werkzeug'],'werk',null,vqWaffenstadt,ZW),pul=()=>W('Schießpulver',['pulver'],'grenz',null,vqWaffenstadt,ZW),nahrung=v=>L.push({t:'Genug Nahrung',ok:food>=v||land('korn'),weg:weg('Getreide','korn')});
   if(q==='markt'){const str=(P.b[roadKey(pi)]||0)>0||(P.b.port||0)>0||land('handel');
     if(st<2||!e||!str)L.push({t:'Straße oder Hafen',ok:str,weg:`Der Ausbau des Marktes baut die Straße mit${U?`, oder das Umland wird ${landName('handel')}`:''}`});
-    else if(w==='volk'&&e<4){if(facRel(f)==='islam')W('Honig oder Kaffee',['honig','kaffee','wein','bier','met'],'korn','Honig oder Kaffee');else W('Wein, Bier oder Met',['wein','bier','met'],'korn','Wein oder Bier');}else if(e<3)W('Salz',['salz'],'handel');else W('Kolonialwaren',VQ_KOL,'handel');
+    else if(w==='volk'&&e<4){if(facRel(f)==='islam')W('Honig oder Kaffee',['honig','kaffee','wein','bier','met'],'korn','Honig oder Kaffee');else W('Wein, Bier oder Met',['wein','bier','met'],'korn','Wein oder Bier');}else if(e<3)W('Salz',['salz'],'handel');else kol();
     if(st>=2&&w==='fern')L.push({t:'Ein Handelspartner und freie Wege',ok:rivals(f).some(x=>{const d=dip(f,x);return d.trade&&d.st!=='war';})&&!blockaded(pi),weg:'Handelsvertrag schließen oder die Blockade brechen'});
     if(st>=2&&w==='volk')nahrung(.75);}
   else if(q==='handwerk'){const R=['holz','erz','wolle','stein','edel','salz'],roh=()=>{let ok=R.some(g=>(st0[g]||0)>=2)||land('werk');if(!ok)try{const B=regionBalance(reg).prod;ok=R.some(g=>(B[g]||0)>0);}catch(e){ok=true;}L.push({t:'Rohstoffe',ok,weg:weg('Holz oder Stein','werk'),g:['holz','stein']});};
-    if(st<2)roh();else if(w==='waffen'){if(e<3)roh();else if(e===3)W('Metall',['metall'],'werk');else W('Kohle',['kohle'],'werk');if(e<2)W('Werkzeug',['werkzeug'],'werk');else if(e===2)W('Metall',['metall'],'werk');else if(e===3)W('Schießpulver',['pulver'],'grenz');else W('Eisen oder Metall',['eisen','metall'],'werk');}
-    else{if(e<3)roh();else if(e===3)W('Wolle',['wolle'],'werk');else W('Kohle',['kohle'],'werk');W('Werkzeug',['werkzeug'],'werk');}}
+    if(st<2)roh();else if(w==='waffen'){if(e<3)roh();else if(e===3)W('Metall',['metall'],'werk');else W('Kohle',['kohle'],'werk');if(e<2)wz();else if(e===2)W('Metall',['metall'],'werk');else if(e===3)pul();else W('Eisen oder Metall',['eisen','metall'],'werk');}
+    else{if(e<3)roh();else if(e===3)W('Wolle',['wolle'],'werk');else W('Kohle',['kohle'],'werk');wz();}}
   else if(q==='heer'){if(st>=2&&e===4)W('Tuch für Uniformen',['tuch'],'werk','Tuch');else nahrung(.5);
-    if(st>=2){if(w==='reit'){if(!noHorse(f,'cav'))L.push({t:'Pferde',ok:hat('pferde',1)||feat(pi).pasture>=2,weg:'Pferde einhandeln',g:['pferde']});}else if(e>=3)W('Schießpulver',['pulver'],'grenz');else{W('Waffen',['waffen'],'grenz');L[L.length-1].weg='Waffen einhandeln oder ein Handwerksviertel auf Waffen ausrichten';}}}
+    if(st>=2){if(w==='reit'){if(!noHorse(f,'cav'))L.push({t:'Pferde',ok:hat('pferde',1)||feat(pi).pasture>=2,weg:'Pferde einhandeln',g:['pferde']});}else if(e>=3)pul();else W('Waffen',['waffen'],'grenz',null,vqWaffenstadt,ZW);}}
   else{if(st>=2){if(w==='glaube'&&e===1)W('Honig und Wachs',['honig'],'kult','Honig');else if(w==='glaube'&&e>1)W('Glas oder Weihrauch',['glas','weihrauch'],'kult');else if(w==='wissen'&&e>=3)W('Papier',['papier'],'kult');else W('Schreibstoff',['schreib'],'kult');}
     if(st>=3)W('Luxuswaren',['schmuck','wein','weihrauch','purpur','seide','bernstein','gewuerz','glas'],null);}
   return L;}

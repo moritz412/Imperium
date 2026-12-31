@@ -5,7 +5,7 @@ const AUDIO=(()=>{
   let ac=null,out,musBus,sfxBus,rev,nb=null,theme=null,want='map',bus=null,nextT=0,step=0,amb=[],crowdG=null,clashAcc=0,intensity=0,mel=62;
   const last={};
   const mtof=m=>440*Math.pow(2,(m-69)/12);
-  // Komponierte Stücke (audio/m_<paket>.json; rom_ant, eu_ma, china, gri_ant, orient_ma, japan, eu_nz, kelt komponiert mit dev/film/musik/karte*.py, übrige MusicGen; entpackt bleiben höchstens zwei im Speicher): nach Region/Kultur und Epoche, prozedurale Musik als Rückfall
+  // Komponierte Stücke (audio/m_<paket>.json; alle Kartenstücke komponiert mit dev/film/musik/karte*.py, Schlachtstücke MusicGen; entpackt bleiben höchstens zwei im Speicher): nach Region/Kultur und Epoche, prozedurale Musik als Rückfall
   const TRK={id:null,src:null,g:null,buf:{},bad:{},pk:{},want:null,wt:0};
   const TRK_PK={rom_ant:'eu',gri_ant:'eu',kelt:'eu',byz_ma:'eu',eu_ma:'eu',eu_nz:'eu',eu_nap:'eu',orient_ma:'or',osman:'or',afrika:'or',habescha:'or',indien:'or',china:'as',japan:'as',suedost:'as',steppe:'as',meso:'as',anden:'as',nordam:'as',schlacht_ant:'sl',schlacht_ma:'sl',schlacht_nz:'sl'};
   function trkRoh(id){const pk=TRK_PK[id];if(!pk)return Promise.resolve(null);return(TRK.pk[pk]||(TRK.pk[pk]=fetch('audio/m_'+pk+'.json').then(r=>r.ok?r.json():null).catch(()=>null))).then(d=>{if(!d||!d[id])return null;const b=atob(d[id]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer;});}   // für die neue Schlacht (eigener Kontext)

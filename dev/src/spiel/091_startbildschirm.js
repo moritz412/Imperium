@@ -38,7 +38,7 @@ const FIGUR={frau:'<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="10
 function hzMann(f,p){const D=dynOf(f);if(p===D.ruler)return rulerPort(f,p,'');let u='';try{u=rulerPk(f)||'';}catch(e){}
   const hat=new Set([u||hofKopf(D.ruler).u]),pool=hofKopfPool();for(const m of dynPool(D)){if(m.sex!=='m'||m.age<14)continue;let k=hofKopf(m);if(hat.has(k.u)){const n=pool.find(n=>!hat.has(hofBildUrl(n)));if(n){m.kp=n;k=hofKopf(m);}}hat.add(k.u);if(m===p)break;}
   return hofImg(p);}
-const hzPort=(f,p)=>p.age!=null&&p.age<14?FIGUR.kind:p.sex==='m'?(f===S.player?hzMann(f,p):rulerPort(f,p,'')):FIGUR.frau;
+let hzPort=(f,p)=>p.age!=null&&p.age<14?FIGUR.kind:p.sex==='m'?(f===S.player?hzMann(f,p):rulerPort(f,p,'')):FIGUR.frau;
 const hzTr=(L,T)=>L.map(t=>T[t]).filter(Boolean).map(t=>`<li class="${t.neg?'n':''}"><b>${esc(t.n)}</b> ${esc(t.d||'')}</li>`).join('');
 function hzRahmen(t,titel,unter,bild,innen){return`<div class="szbg hfbg" style="background-image:url('${bild}')"></div><div class="szv hfv"></div>${hofKopfzeile(titel,unter)}${HZ_T.some(x=>x[0]===t)?hofNav(t):''}${innen}`;}
 const hzReihe=(L,sel)=>`<div class="hsr hzr">${L.map(x=>`<button class="hsp${x.k===sel?' an':''}${x.leer?' leer':''}" data-hzs="${esc(String(x.k))}"><i>${x.b}</i><b>${esc(x.n)}</b><small${x.c?` style="color:${x.c}"`:''}>${esc(x.s)}</small></button>`).join('')}</div>`;

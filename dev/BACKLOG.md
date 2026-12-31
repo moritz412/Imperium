@@ -23,13 +23,13 @@
 - **Reihenfolge:** Bauweisen Frankreich und England als Nächstes; Seeschlacht nach Erobern und Belagerung; Trailer erst, wenn die Grafik weiter ist; Mehrspieler-Oberfläche später. Fertige Pakete weiter ohne Rückfrage veröffentlichen, sobald die Tests grün sind.
 
 ## Gerade in Arbeit
+- **Wirtschaft und Unruhe, Zweig `wirtschaft`** (fertig, noch nicht auf main): Befund und Änderungen in `dev/docs/befund_wirtschaft.md`. Offen für Moritz: Soll Vernachlässigung ab dem Hochmittelalter mehr kosten?
 - **Napoleon-Schlacht, Zweig `napoleon`** (fertig bis auf Zusammenführen). Offen gegenüber C6 (`napo_mess.js`, je rund 20 Läufe): Reiter von vorn gegen Füsiliere 15 %, gegen Linie 60 % (Ziel 25–40); in die Flanke 100 % bzw. 40 % (75–90; im Testfall dreht sich die Linie zu den Reitern); Reiter gegen Karree 15 % (höchstens 10); Geschütz gegen Karree 1,4-fach (1,5–2); 9 gegen 9 rund 220 s (240–360); Todesanteil Geschütze 33 % (20–30), Nahkampf 21–24 % (25–35). Nicht gebaut: Kolonne im Sturm, Kartätsche, eigene Haubitze, Schanzen, Hinweis bei anrückenden Reitern.
 - **Neue Stadtseite in der Kampagne**: Schritt 1 des Baukonzepts: Stände mit Stimmung und Wunsch, größtes Problem in einem Satz, Vorschau vor dem Bau. Regeln bleiben gleich. Freigegeben am 27.12.
 
 ## Als Nächstes
 - **Feldlager zum Kämpfen (freigegeben 30.12.)**: Bisher nur Bild. Künftig Wall und Tore als Hindernis, brennbare Zelte, Gerät zum Verteidigen. Verschiedene Typen je Kultur und Epoche. Bausteine so bauen, dass sie auch in der Feldschlacht dienen (Moritz: „recyceln, um es auf dem freien Feld auch zu nutzen“). **Gebaut auf Zweig `feldlager` (31.12.), noch nicht auf main.**
-- **Ausfall der Besatzung (freigegeben 30.12.)**: Auf dem Feldlager aufbauend. Höchstens einer je Belagerung, Wahrscheinlichkeit aus Garnison, Vorräten, Fortschritt des Geräts, Lager und Spähern. Unbemerkt: nur Meldung mit Verlusten. Bemerkt: selbst schlagen (kurze Nachtschlacht im Lager) oder berechnen. Als Verteidiger selbst befehlbar.
-- **Unterminieren (freigegeben 30.12., nach Lager und Ausfall)**: Arbeit über mehrere Runden, zu Schlachtbeginn stürzt ein Mauerstück ein. Graben in den Runden davor teilweise füllen.
+- **Ausfall der Besatzung und Unterminieren (31.12., Zweig `ausfall`, noch nicht auf main und nicht veröffentlicht)**: gebaut und auf GitHub geprüft (`ausfall_t.js`, `minen_t.js`), Teile 011d/011e und 119/120. Gräben vor den Feldwällen weicher. Offen: Test auf dem echten iPad, Feinschliff der Verlusthöhe in der Nachtschlacht, Burg und Pulvermine nicht eigens als Schlacht geprüft.
 - **Mauern, Tore und Türme in der neuen Bauweise**: Passend zu den neuen Häusern, mit echten Maßen.
 - Boden der Stadt lebendiger: Pflaster, Rinnen, Schmutz, Marktstände und Karren aus dem Probeviertel in die umkämpfte Stadt übernehmen.
 - Neue Häuser auch für Antike und Neuzeit: Hofhaus, Mietshaus und Tempel, später Bürgerhaus und verputzte Reihen.
@@ -125,6 +125,10 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
   2. Reiter werden unterwegs abgefangen: `kampfTick` (015) wertet jeden Feind unter 6 m als Kontakt, auch wenn er nicht das Ziel ist.
   3. Schützen halten gegen Speerträger viel zu lange stand, Drücken dauert allgemein zu lange (Moralwerte MV_* in 014).
   4. Wetter in der Freien Schlacht: normal → Schnee → normal lässt den Schnee liegen (098_freie_schlacht, `freiGel`).
+- **v524 (erledigt):** Ausfall der Besatzung und Unterminieren (ausfall_t, minen_t)
+- **v523 (erledigt):** Portraets fuer Frauen und Kinder, Stadtansichten je Kultur (portraet_t)
+- **v522 (erledigt):** Erobern Etappe 1 und 2 (provinz_t), elf Kartenstuecke
+- **v521 (erledigt):** Feldlager und Feldbefestigung (feldlager_t)
 - **v520 (erledigt):** UI-Etappe 4 Heer, Tisch und Geschichten (heerneu_t)
 - **v519 (erledigt):** Napoleon-Schlacht Pakete 2 bis 4 (karree_t, feuer_t, waffen_t)
 - **v518 (erledigt):** UI-Etappe 3 Reich, Lage und Gold (reichneu_t)
