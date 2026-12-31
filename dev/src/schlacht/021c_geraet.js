@@ -50,7 +50,7 @@ var GER=WA?(()=>{
     if(u.engaged||u.hasDest&&u.curSpeed>.5&&-BU.bd>g.kante+u.rz+5||Math.abs(BU.bl)>16||-BU.bd>g.kante+u.rz+7)return;
     u.fuellt=schlachtZ;
     if(!g.schirme){g.schirme=[];for(let k=0;k<SCHIRM_N;k++){const l=(k-(SCHIRM_N-1)/2)*1.85;g.schirme.push({x:qx(q,-(g.kante+.5),l),z:qz(q,-(g.kante+.5),l),hp:SCHIRM_HP});}}
-    const T=Math.max(30,Math.min(45,FUELL_S*40/Math.max(12,u.strength)));g.f=Math.min(1,g.f+dt/T);
+    const T=Math.max(30,Math.min(45,FUELL_S*40/Math.max(12,u.strength)))*Math.max(1,Math.min(1.15,g.kante/25));g.f=Math.min(1,g.f+dt/T);   // ein breiter Graben (Alcázar) braucht länger
     if(Math.random()<dt*9){const id=u.occ[(Math.random()*u.np)|0];if(id>=0&&sSt[id]===S_FORM&&sAct[id]===A_NIX&&!sMov[id]){const d=setClip(id,C.speerwurf,sJit[id],true);sAct[id]=A_REAKT;sActT[id]=d;sFace[id]=-1;sKX[id]=sKZ[id]=0;if(Math.random()<.4){const x=qx(q,-(g.kante-1),(Math.random()-.5)*6),z=qz(q,-(g.kante-1),(Math.random()-.5)*6);staub(x,z,1,.9,.3);ereignis('schild_dumpf',x,z);}}}
     const st=Math.floor(g.f*3+.001);
     if(st>g.stufe){g.stufe=st;ereignis(st<3?'leiter':'horn',qx(q,-g.kante*.5),qz(q,-g.kante*.5));
