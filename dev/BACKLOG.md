@@ -254,8 +254,8 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
 Erledigt heute: Ausfall, Unterminieren, Übergabe, doppelter Ring, Scheinflucht, Bautrupps, Erobern nach Epochen, Truppenrollen, Kessel, Namen je Epoche, Meere, Flüsse, Geistesblitze, Personen am Hof, Bilder je Kulturraum, Lageroptik, Wachtürme, Mauerkampf und Enge, Schlachtrufe, Ladeschirm.
 Offen, nach Wichtigkeit:
 - Rückmeldungen vom iPad zuerst.
-- Azteken und Nordamerika brauchen bessere Gemälde.
+- Gemälde Azteken: mit v537 sieben neue (Mittelalter). Noch alt und unpassend (Römer, Bärtige, Schafe): Azteken/Inka Neuzeit (`*_meso_n1`) und Nordamerika (`*_na_*` bis auf den Hoftag). Rezept im Verlauf unter v537, geht auch ohne PC.
 - bautrupps_t hängt vom Zufall ab (schlachtton_t mit v537 behoben).
-- Danach: Seeschlacht (Schlachtoberfläche mit v537 angeglichen).
+- Seeschlacht: Steuerung und Oberfläche mit v537 überarbeitet, Rückmeldung vom iPad abwarten.
 Arbeitsweise (Moritz 31.12.: „wieder super ineffizient“): höchstens zwei Agenten, kleine Schritte, Messreihen nur bei Balance.
 Mit v536 erledigt (31.12. abends): Alcázar-Graben, Scheinflucht mit Wirkung, Stufen am römischen Wall, Republik wählt ihr Oberhaupt, chinesische Gemahlin, Burg mit Donjon für Nord- und Westfrankreich, sonst Kegeldächer (England hat die Ringburg, jetzt auch die Angelsachsen).

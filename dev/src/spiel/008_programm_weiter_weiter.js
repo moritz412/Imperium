@@ -225,7 +225,7 @@ PKREG.pk_n2=(
 // v535 (30.12.): Voelkerwanderung im Reich und Balance der Truppen
 // v535 (30.12.): Voelkerwanderung im Reich: Titel, Namen, Aemter, Haeuser, Kapitel und Ablauf des Wechsels
 // v536 (31.12.): Burg mit Donjon fuer Frankreich, Burgund und Normannen, Schuetzen am Alcazar-Graben, Scheinflucht mit Wirkung, Stufen am roemischen Wall, Republiken waehlen ihr Oberhaupt, Computer bricht einen laufenden Sturm nicht mehr ab
-// v537 (31.12.): Schlachtoberflaeche: Mut statt Moral, Umschalter zeigen den geltenden Zustand, Ziel als Satz; Kampfmusik laedt auch bei schnellem Gefecht vollstaendig
+// v537 (31.12.): Schlachtoberflaeche: Mut statt Moral, Umschalter zeigen den geltenden Zustand, Ziel als Satz; Kampfmusik laedt auch bei schnellem Gefecht vollstaendig; Seeschlacht mit Schiffskarten und Kurslinie, Schiffe kreisen nicht mehr um ihr Ziel; sieben neue Gemaelde fuer die Azteken, eines fuer die Irokesen
 // v531 (30.12.): Hof: hoechstens sechs Leute mit Wunsch und Gedaechtnis statt Posten, Geschichten mit Folgen, Offiziere rufen in der Schlacht
 // v531 (30.12.): Schlacht: Offiziere rufen bei wichtigen Anlaessen (Reiter von links, Haltet stand, In die Bresche)
 // v531 (30.12.): Schlacht: Offiziere rufen bei wichtigen Anlaessen (Reiter von links, Haltet stand, In die Bresche)
