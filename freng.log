@@ -1,0 +1,31 @@
+PASS Hauswahl: Frankreich und England bekommen eigene Häuser, ohne Volk bleibt es beim Alten  ["rom","sued","fr","en"]
+PASS Grundrisse (Trefferflächen) gleich wie ohne Volk  [113,113,113]
+FAIL fr: niemand steckt in Häusern  [0,473]
+PASS fr: Weg von jedem Tor zum Markt frei  [3,3]
+PASS fr: Zeichenaufrufe höchstens wie antike Stadt  {"fr":281,"antik":351,"ohne":303}
+PASS fr: Grafikspeicher (gerechnet) höchstens wie antike Stadt oder höchstens 5 MB über der bisherigen Mittelalterstadt  {"fr":390.4,"antik":369.7,"ohne":385.6}
+FAIL en: niemand steckt in Häusern  [0,473]
+PASS en: Weg von jedem Tor zum Markt frei  [3,3]
+FAIL en: Zeichenaufrufe höchstens wie antike Stadt  {"en":369,"antik":351,"ohne":303}
+PASS en: Grafikspeicher (gerechnet) höchstens wie antike Stadt oder höchstens 5 MB über der bisherigen Mittelalterstadt  {"en":385.6,"antik":369.7,"ohne":385.6}
+FAIL Burg fr: eigene Türme  {"ohne":{"volk":null,"tuerme":6,"kegel":0,"bad":0,"n":570,"mess":{"auf":238,"mb":317.2}},"fr":{"volk":"fr","tuerme":12,"kegel":0,"bad":0,"n":570,"mess":{"auf":314,"mb":319.7}}}
+PASS Burg fr: niemand steckt in Mauer oder Fels  [0,570]
+PASS Burg fr: Grafikspeicher höchstens 5 MB mehr  [317.2,319.7,"Aufrufe",238,314]
+PASS Burg en: eigene Türme  {"ohne":{"volk":null,"tuerme":17,"kegel":0,"bad":0,"n":570,"mess":{"auf":235,"mb":318.5}},"en":{"volk":"en","tuerme":21,"kegel":0,"bad":0,"n":570,"mess":{"auf":307,"mb":318.1}}}
+PASS Burg en: niemand steckt in Mauer oder Fels  [0,570]
+PASS Burg en: Grafikspeicher höchstens 5 MB mehr  [318.5,318.1,"Aufrufe",235,307]
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.waitForFunction: TypeError: Cannot read properties of null (reading 'hidden')
+    at eval (eval at predicate (eval at evaluate (:290:30)), <anonymous>:1:39)
+    at predicate (eval at evaluate (:290:30), <anonymous>:7:23)
+    at next (eval at evaluate (:290:30), <anonymous>:29:29)
+    at eval (eval at evaluate (:290:30), <anonymous>:42:9)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /home/runner/work/Imperium/Imperium/dev/tests/freng_t.js:36:201
+
+Node.js v22.23.5
+ENDE 1 nach 210 s
