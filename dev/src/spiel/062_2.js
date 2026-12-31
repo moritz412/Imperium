@@ -64,7 +64,7 @@ function pk2SecEv(sl){const X=S.fac[sl]&&S.fac[sl].pk2,R=pk2S().R[sl];if(!X||!al
       {label:'Zurückholen',desc:()=>'Krieg. Zurückeroberte Orte beruhigen sich sofort. Ist das Reich besiegt: Ordnung +2 für 6 Runden',fx:()=>{if(R)R.re=1;return null;}}]};}
 function pk2Queue(x){pk2S().q.push(x);}
 {const _e=runEvents;runEvents=function(done){_e(()=>pk2RunQ(done));};}
-function pk2RunQ(done){const R=S&&S.pk2;if(!R||!R.q||!R.q.length||!alive(S.player)||S.mp){done();return;}const x=R.q.shift();let E=null,c={};
+function pk2RunQ(done){const R=S&&S.pk2;if(!R||!R.q||!R.q.length||!alive(S.player)||S.mp||!evFrei(0,1)){done();return;}const x=R.q.shift();let E=null,c={};
   try{if(x.k==='sec'){E=pk2SecEv(x.sl);const p=provsOf(x.sl)[0];if(p!=null)c.pi=p;}else if(x.k==='feld'){const a=getArmy(x.aid);if(a&&a.f===S.player&&a.gen&&a.gen.pw!=null){E=fhEv(a);E.opts=E.opts.filter(o=>!o.dis||!o.dis());c.pi=a.p;}}}catch(e){console.warn('Paket 2 Ereignis',e);}
   if(!E){pk2RunQ(done);return;}showEvent(E,c,()=>pk2RunQ(done));}
 
