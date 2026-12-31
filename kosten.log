@@ -1,0 +1,14 @@
+KOSTEN Epoche 0 fern alt {"netze":359,"texturen":88,"programme":38,"aufrufe":1,"dreiecke":1}
+KOSTEN Epoche 0 nah  alt {"netze":374,"texturen":88,"programme":39,"aufrufe":1,"dreiecke":1}
+KOSTEN Epoche 0 fern neu {"netze":359,"texturen":89,"programme":38,"aufrufe":1,"dreiecke":1}
+KOSTEN Epoche 0 nah  neu {"netze":374,"texturen":89,"programme":39,"aufrufe":1,"dreiecke":1}
+KOSTEN Epoche 2 fern alt {"netze":401,"texturen":108,"programme":43,"aufrufe":1,"dreiecke":1}
+KOSTEN Epoche 2 nah  alt {"netze":416,"texturen":116,"programme":43,"aufrufe":1,"dreiecke":1}
+KOSTEN Epoche 2 fern neu {"netze":387,"texturen":108,"programme":43,"aufrufe":1,"dreiecke":1}
+KOSTEN Epoche 2 nah  neu {"netze":402,"texturen":116,"programme":43,"aufrufe":1,"dreiecke":1}
+KOSTEN Epoche 4 fern alt {"netze":406,"texturen":98,"programme":45,"aufrufe":1,"dreiecke":1}
+KOSTEN Epoche 4 nah  alt {"netze":426,"texturen":98,"programme":45,"aufrufe":1,"dreiecke":1}
+KOSTEN Epoche 4 fern neu {"netze":402,"texturen":98,"programme":45,"aufrufe":1,"dreiecke":1}
+KOSTEN Epoche 4 nah  neu {"netze":414,"texturen":98,"programme":45,"aufrufe":1,"dreiecke":1}
+Fehler: keine
+ENDE 0 nach 1081 s
