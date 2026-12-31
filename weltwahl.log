@@ -1,0 +1,17 @@
+PASS Antike: Karte mit Reichen  {"an":true,"wahl":null,"geg":"eur","n":16,"marken":10}
+PASS Epoche 1 geladen  {"an":true,"wahl":null,"geg":"eur","n":44,"marken":22}
+PASS Epoche 2 geladen  {"an":true,"wahl":null,"geg":"eur","n":62,"marken":31}
+PASS Epoche 3 geladen  {"an":true,"wahl":null,"geg":"eur","n":80,"marken":23}
+PASS Epoche 4 geladen  {"an":true,"wahl":null,"geg":"eur","n":74,"marken":20}
+PASS Alle 62 Reiche des Mittelalters mit einem Tipp erreichbar  []
+PASS Europa zeigt keine ostasiatischen Reiche  ["Byzantinisches Reich","Abbasiden","Königreich Frankreich","Emirat von Córdoba","Ostfrankenreich","Bulgarisches Reich","Fatimiden","Kiewer Rus","Königreich Italien","Angelsachsen","Chasaren","Svear","Petschenegen","Asturien-León","Ungarn","Wikinger","Kirchenstaat","Polanen","Königreich Kroatien","Balten","Irische Königreiche","Dänemark","Sultanat Marokko","Wolgabulgarien","Königreich Schottland",
+PASS Tipp mit der Maus wählt den Heian-Hof  {"an":true,"wahl":"heian","geg":"oas","n":62,"marken":22}
+PASS Tipp wählt Frankreich  {"an":true,"wahl":"belger","geg":"eur","n":62,"marken":32}
+PASS Ziehen verschiebt die Karte, Wahl bleibt  [16,8.967213114754099]
+PASS Regeln: Schwierigkeit gesetzt
+PASS Tippflächen mindestens 44 px
+PASS Zurück schließt die Karte  {"an":false,"wahl":null,"geg":"eur","n":62,"marken":22}
+PASS Heian-Hof startet mit seinem Land, obwohl Ostasien abgewählt war  {"n":8,"c":{"oas":true,"am":false},"wahl":{"oas":false,"am":false}}
+PASS keine Fehler auf der Seite  []
+ALLE PASS
+ENDE 0 nach 339 s
