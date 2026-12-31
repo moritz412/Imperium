@@ -1,0 +1,1 @@
+[{"n": "a1", "c": "SATZ=volk EP=1 N=8 AB=1 node -r ./cloud.js rollen_mess.js"}, {"n": "a2", "c": "SATZ=volk EP=1 N=8 AB=9 node -r ./cloud.js rollen_mess.js"}, {"n": "b1", "c": "TAUSCH=tmp_b.json SATZ=volk EP=1 N=8 AB=1 node -r ./cloud.js rollen_mess.js"}, {"n": "b2", "c": "TAUSCH=tmp_b.json SATZ=volk EP=1 N=8 AB=9 node -r ./cloud.js rollen_mess.js"}]
