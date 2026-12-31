@@ -125,6 +125,7 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
   2. Reiter werden unterwegs abgefangen: `kampfTick` (015) wertet jeden Feind unter 6 m als Kontakt, auch wenn er nicht das Ziel ist.
   3. Schützen halten gegen Speerträger viel zu lange stand, Drücken dauert allgemein zu lange (Moralwerte MV_* in 014).
   4. Wetter in der Freien Schlacht: normal → Schnee → normal lässt den Schnee liegen (098_freie_schlacht, `freiGel`).
+- **v525 (erledigt):** Unruhe und Bedarfe gemessen und abgeglichen (staende_t, viertel_t)
 - **v524 (erledigt):** Ausfall der Besatzung und Unterminieren (ausfall_t, minen_t)
 - **v523 (erledigt):** Portraets fuer Frauen und Kinder, Stadtansichten je Kultur (portraet_t)
 - **v522 (erledigt):** Erobern Etappe 1 und 2 (provinz_t), elf Kartenstuecke
@@ -215,3 +216,13 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
 - Entscheidungen Moritz: `docs/entscheidungen_2712.md`.
 - In `imperium.html` unveröffentlicht: Stadtseite mit Ständen und größtem Problem (`staende`, `stadtProblem`, `.sts`, `.stpr`). Syntax geprüft, im Bild noch nicht.
 - iPad Pro Probeviertel: im Schnitt 72, an schweren Stellen 48 Bilder je Sekunde. Dächer zu einheitlich, Kirche zu grob, Schattenseiten zu dunkel.
+
+## Rückmeldung Moritz 31.12., 10:45 bis 10:57
+- Zu jeder Veröffentlichung Bilder schicken.
+- Ortsnamen je Epoche, Personennamen je Kultur: Agent, Zweig `namen`.
+- Lager, Wagenburg, Schanzen nach historischen Vorlagen: Agent, Zweig `optik`.
+- Bautrupps statt fester Reihenfolge, Ausfall-Seite verständlich mit Blick von der Mauer: Agent, Zweig `kriegsideen`.
+- Kämpfe auf der Mauer und in engen Gängen gesondert prüfen, mit Bildern von nahem.
+- Ereignisbilder je Epoche und Kulturraum (Europa, Arabien, Ostasien, Indien, Amerika) für alle Ereignisse, nicht nur Belagerung.
+- Ladeschirm: überall schwarz mit goldenem Schriftzug und roter Münze, keine alten Ladebilder mehr.
+- Schlachtstimmen: XTTS abgelehnt („wie Vorleser“), filmreife Probe mit anderem Programm in Arbeit.
