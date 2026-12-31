@@ -77,7 +77,7 @@ aksum|1|Haus des Ezana,Haus des Kaleb
 aksum|2|Aksumiten,Zagwe
 hephthaliten|1|Kidariten,Alchon
 liang_n|1|Juqu,Duan,Lü
-yan_h|1|Murong,Feng,Gao
+yan_h|1|Feng,Murong,Gao
 qin_h|1|Yao,Fu
 nwei|1|Tuoba,Yuwen,Dugu
 jin_s|1|Sima,Huan,Xie,Liu
@@ -180,7 +180,7 @@ champa_k|3|Vijaya,Panduranga
 srivijaya|1|Haus des Jayanasa,Śailendra
 srivijaya|2|Śailendra,Mauli
 liao|2|Yelü,Xiao
-heian|2|Fujiwara,Taira,Minamoto,Tachibana
+heian|2|Yamato
 emishi|2|Abe,Kiyohara,Isawa
 khmer|2|Haus des Jayavarman,Mahidharapura
 khmer|3|Varman,Haus des Ponhea Yat

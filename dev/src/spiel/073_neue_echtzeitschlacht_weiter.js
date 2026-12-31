@@ -272,7 +272,7 @@ function cleanStart(f,o){o=o||{};if(!S||f==null)return;
     try{if(o.port!==false&&portEarly(pi)&&BUILDINGS.port.need(feat(pi))&&!(P.b.port>0)&&slotsUsed(pi)<slotsOf(pi)){P.b.port=1;(P.bep||(P.bep={})).port=ep();}}catch(e){}}
 }
 function prepWorld(e,f,txt){const s=parseSave(txt);if(!s)return false;
-    S=s;S.player=f;S.capQ=[];S.props=[];S.bookShow=null;S.epochNews=null;for(const x in S.fac)if(S.fac[x])S.fac[x].epPend=null;S.won=false;S.over=false;S.scen=null;S.story={};S.miss=[];S.nem=null;S.finH=[];S.log=[];S.leg=null;S.rv=null;S.mp=null;S.diff=startDiff;S.epGo=false;S.epReady=false;S.wonE={};S.worldStart=e;contsStart();try{houseFix();}catch(er){}
+    S=s;S.player=f;S.capQ=[];S.props=[];S.bookShow=null;S.epochNews=null;for(const x in S.fac)if(S.fac[x])S.fac[x].epPend=null;S.won=false;S.over=false;S.scen=null;S.story={};S.miss=[];S.nem=null;S.finH=[];S.log=[];S.leg=null;S.rv=null;S.mp=null;S.diff=startDiff;S.epGo=false;S.epReady=false;S.wonE={};S.worldStart=e;contsStart();try{houseFix();weltNamen();applyEpochNames();}catch(er){console.warn('Namen Startwelt',er);}
     const F=S.fac[f];F.gold=Math.max(Math.round(F.gold||0),Math.round(400*EPOCH_COST[e]));
     F.met={};S.known=PROV_DEF.map(()=>false);{const t0=S.turn;S.turn=1;discover();S.turn=t0;}S.startN=provsOf(f).length;cleanStart(f);weltGlaube(e);return true;}
 function finishWorld(e,f){try{legacyInit();}catch(er){console.warn('Vermächtnis',er);}try{grantCulTechs();}catch(er){console.warn('Kulturwissen',er);}
@@ -337,11 +337,11 @@ function fdHtml(f,e,wn){const pid=facPid(f),FA=FACTIONS[f],P=PEOPLE[pid]||{},own
   <div>${mech.length?`<h3>Besonderheiten</h3><ul class="fdmech">${mech.map(([t,d])=>`<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ul>`:''}
   <h3>Heer</h3><div class="fdunits">${units}</div>${sp?`<h3>Eigene Truppen</h3><div class="fdunits">${sp}</div>`:''}
   ${nb.length?`<h3>Nachbarn</h3><div class="fdnb">${nb.slice(0,8).map(x=>`<span><span class="crest" style="${cst(x)}"></span>${esc(NF(x))}<small>${provsOf(x).length}</small></span>`).join('')}</div>`:''}</div></div></div>`;}
-function fdPrep(e,f){return e===0?Promise.resolve(()=>{newGame(f);contsStart();aufgStart();return true;}):wjGet(e).then(t=>()=>prepWorld(e,f,t));}
+function fdPrep(e,f){return e===0?Promise.resolve(()=>{newGame(f);applyEpochNames();contsStart();aufgStart();return true;}):wjGet(e).then(t=>()=>prepWorld(e,f,t));}
 function openFacDetail(e,f,wn){AUDIO.sfx&&AUDIO.sfx('click');
   showModal(`<p class="eyebrow">Wähle dein Volk</p><h2>${esc(wn||(FACTIONS[f]&&FACTIONS[f].name)||'')}</h2><p class="note">Die Lage wird erkundet …</p>`,[{label:'Zurück'}]);
   fdPrep(e,f).then(run=>{if($('#modal').hidden)return;const S0=S,C0=COFF;let html=null,PV=null,CV=null;
-    let TK='';try{if(run()){PV=S;CV=COFF;html=fdHtml(f,e,wn);try{TK=uiThemeOn()?uiThemeKey():'';}catch(x){}}}catch(er){console.warn('Volk-Details',er);}finally{S=S0;COFF=C0;try{refreshAdj();}catch(x){}}
+    let TK='';try{if(run()){PV=S;CV=COFF;html=fdHtml(f,e,wn);try{TK=uiThemeOn()?uiThemeKey():'';}catch(x){}}}catch(er){console.warn('Volk-Details',er);}finally{S=S0;COFF=C0;try{refreshAdj();applyEpochNames();scenNames();}catch(x){}}
     if(!PV){toast('Diese Welt passt nicht zur Spielversion.');closeModal();return;}
     showModal(html||`<h2>${esc(wn||FACTIONS[f].name)}</h2><p class="note">Details sind gerade nicht verfügbar.</p>`,[{label:'Zurück'},{label:'Starten',cls:'primary',fn:()=>fdStart(e,f,PV,CV)}]);
     $('#dialog').classList.add('wide');if(TK)$('#dialog').dataset.theme=TK;}).catch(er=>{console.warn(er);toast('Die Welt konnte nicht geladen werden.');closeModal();});}

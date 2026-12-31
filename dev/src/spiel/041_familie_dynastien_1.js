@@ -61,7 +61,7 @@ function dynMig(f,D){D.v=2;try{const R=D.ruler;D.dead=D.dead||[];D.out=D.out||[]
     if(k.sp&&k.sp.id==null)k.sp={id:(S.dynId=(S.dynId||100)+1),n:k.sp.n,sex:k.sex==='m'?'f':'m',age:Math.max(16,k.age-2),from:k.sp.from||null,e:ep()};}
   // Spieler: ein verheiratetes Geschwister mit Kind, damit der Stammbaum Zweige hat
   if(f===S.player&&!S.scen&&!(D.kin||[]).some(k=>k.pa===R.pa&&k.age>=20)){const s=orName(newPerson(Math.random()<0.6?'m':'f',Math.max(20,R.age-4-Math.floor(Math.random()*6))),f);adultTraits(s);s.pa=R.pa;
-    s.sp={id:(S.dynId=(S.dynId||100)+1),n:orName(newPerson(s.sex==='m'?'f':'m',s.age-2),f).n,sex:s.sex==='m'?'f':'m',age:s.age-2,from:null,e:ep()};D.kin=D.kin||[];D.kin.push(s);
+    s.sp={id:(S.dynId=(S.dynId||100)+1),n:einheirat(orName(newPerson(s.sex==='m'?'f':'m',s.age-2),f),f).n,sex:s.sex==='m'?'f':'m',age:s.age-2,from:null,e:ep()};D.kin=D.kin||[];D.kin.push(s);
     if(s.age>=24){const c=dynNewKid(f,s);c.age=Math.min(14,s.age-20+Math.floor(Math.random()*4));if(c.age>=16)adultTraits(c);D.kin.push(c);}}
   // Hausnamen eindeutig halten: zwei Reiche teilen sich kein Haus
   try{const used=new Set();for(const x in S.fac){if(x!==f&&S.fac[x]&&S.fac[x].alive&&S.fac[x].dyn&&S.fac[x].dyn.house)used.add(S.fac[x].dyn.house);}if(used.has(D.house)&&!(hausListe(f)||[]).includes(D.house))D.house=neuesHaus(f,D.house,h=>!used.has(h));}catch(x){}
@@ -113,7 +113,7 @@ function dynWedPair(f,k,g,q){const D=dynOf(f),G=dynOf(g),M=dynAll(G),rkQ=q===G.r
   if(out){const rk=relOf(D,k);dynRemove(D,k);if(k.job)dynFreeJob(f,k);k.from=f;k.rk=rk;k.hs=D.house;q.sp=k;D.out=D.out||[];D.out.push({id:k.id,n:k.n,g,to:q.n,tr:rkQ,t:S.turn});if(D.out.length>12)D.out.shift();}
   else{if(q!==G.ruler){dynRemove(G,q);if(q.job)dynFreeJob(g,q);}const sp=q;sp.from=g;sp.rk=rkQ;sp.rn=G.ruler.n;sp.hs=G.house;k.sp=sp;}
   return out;}
-function dynWed(f,k,g,free){if(g==null){const sp=orName(newPerson(k.sex==='m'?'f':'m',Math.max(16,k.age-2+Math.floor(Math.random()*4))),f);sp.from=null;k.sp=sp;return null;}
+function dynWed(f,k,g,free){if(g==null){const sp=orName(newPerson(k.sex==='m'?'f':'m',Math.max(16,k.age-2+Math.floor(Math.random()*4))),f);einheirat(sp,f);sp.from=null;k.sp=sp;return null;}
   const q=dynTakePartner(g,k.sex==='m'?'f':'m',k.age,k===dynOf(f).ruler);if(!q)return null;if(!free)S.fac[f].gold-=marryCost();const out=dynWedPair(f,k,g,q);relAdd(f,g,WED_REL,'Heirat');dip(f,g).wed=S.turn;
   if(f===S.player){const G=dynOf(g);addLog(out?`${k.n} heiratet ${q.n} (${q===G.ruler?rankName(g):relOf(G,q)}) und zieht an den Hof von ${FACTIONS[g].name}. Beziehung +${WED_REL}, die Häuser sind verschwägert.`:`${k.n} heiratet ${q.n} aus dem ${hausN(G.house)} (${FACTIONS[g].name}). Beziehung +${WED_REL}, die Häuser sind verschwägert.`,true,'good');try{chronAdd('hist',`Hochzeit: ${k.n} und ${q.n} aus ${FACTIONS[g].name}`);}catch(e){}}
   return q;}
@@ -172,7 +172,7 @@ function kinSentences(me,g){const D=dynOf(me),G=dynOf(g),gR=G.ruler,R=D.ruler,ou
   for(const q of dynPool(G))if(q.sp&&q.sp.from===me)out.push(`${q.sp.n} aus deinem Haus ist mit ${q.n} (${relOf(G,q,GM)} von ${gR.n}) verheiratet.`);
   if(R.sp&&R.sp.from===g)out.push(`${R.sex==='m'?'Deine Gemahlin':'Dein Gemahl'} ${R.sp.n} stammt aus dem ${hausN(G.house)}${R.sp.rk?` (${R.sp.rk}${R.sp.rn?' von '+R.sp.rn:''})`:''}.`);
   for(const p of dynPool(D))if(p.sp&&p.sp.from===g)out.push(`${p.n} (${relOf(D,p,DM)}) ist mit ${p.sp.n} aus dem ${hausN(G.house)} verheiratet.`);
-  const bl=bloodOf(me,g);if(bl.length)out.push(`${bl.slice(0,2).map(p=>p.n).join(' und ')} ${bl.length>1?'tragen':'trägt'} das Blut der ${G.house}.`);
+  const bl=bloodOf(me,g);if(bl.length)out.push(`${bl.slice(0,2).map(p=>p.n).join(' und ')} ${bl.length>1?'tragen':'trägt'} das Blut aus dem ${hausN(G.house)}.`);
   const gb=bloodOf(g,me);if(gb.length)out.push(`${gb.slice(0,2).map(p=>p.n).join(' und ')} am Hof von ${FACTIONS[g].name} ${gb.length>1?'tragen':'trägt'} das Blut deines Hauses.`);
   for(const p of[R,...dynPool(D)])if(p.bet&&p.bet.g===g)out.push(`${p.n} ist mit ${p.bet.n} verlobt.`);
   return out;}

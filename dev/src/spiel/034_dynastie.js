@@ -17,7 +17,7 @@ function dynMakeGov(f,p,reg){if(!p||p.age<16||!REG[reg])return false;dynFreeJob(
   if(f===S.player)addLog(`${p.n} aus dem ${hausN(dynOf(f).house)} wird Statthalter von ${REG[reg].name}.`,true,'good');return true;}
 // Kinder verheiraten: mit einem anderen Reich (Beziehung, Verschwägerung für Erbansprüche) oder im eigenen Adel
 function kidWedOk(f,k,g){if(!k||k.age<16||k.sp||k.bet||k.spOf!=null)return{ok:false,why:'Nicht möglich'};if(g==null)return{ok:true};const d=dip(f,g);if((d.wed||-99)+12>S.turn)return{ok:false,why:'Erst kürzlich verschwägert'};if(relation(g,f)<0)return{ok:false,why:'Lehnt ab (Beziehung zu schlecht)'};if(S.fac[f].gold<marryCost())return{ok:false,why:'Zu wenig Gold'};return{ok:true};}
-function kidWed(f,k,g){if(!kidWedOk(f,k,g).ok)return false;const sp=newPerson(k.sex==='m'?'f':'m',Math.max(16,k.age-2+Math.floor(Math.random()*4)));orName(sp,g==null?f:g);
+function kidWed(f,k,g){if(!kidWedOk(f,k,g).ok)return false;const sp=newPerson(k.sex==='m'?'f':'m',Math.max(16,k.age-2+Math.floor(Math.random()*4)));orName(sp,g==null?f:g);if(g==null)einheirat(sp,f);
   if(g==null){k.sp={n:sp.n,from:null};addMod(f,'order',1,4,'Hochzeit im Herrscherhaus');if(f===S.player)addLog(`${k.n} heiratet ${sp.n} aus dem eigenen Adel. Ordnung +1 für 4 Runden.`,true,'good');return true;}
   S.fac[f].gold-=marryCost();k.sp={n:sp.n,from:g};const d=dip(f,g);relAdd(f,g,WED_REL,'Heirat');d.wed=S.turn;
   if(f===S.player){addLog(`${k.n} heiratet ${sp.n} aus dem ${hausN(dynOf(g).house)} (${FACTIONS[g].name}). Beziehung +${WED_REL}, die Häuser sind verschwägert.`,true,'good');try{chronAdd('hist',`Hochzeit: ${k.n} und ${sp.n} aus ${FACTIONS[g].name}`);}catch(e){}}return true;}

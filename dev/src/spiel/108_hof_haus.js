@@ -17,7 +17,7 @@ function stammHtml(){const f=S.player,D=dynOf(f),R=D.ruler,h=dynHeir(f),M=dynAll
   if(D.pret)s+=`<section class="hfbox"><p class="warnt">Gegenkönig ${esc(D.pret.n)} hält ${D.pret.ps.filter(pi=>S.prov[pi].owner!==f).map(pi=>esc(PROV_DEF[pi].name)).join(', ')||'keinen Ort mehr'}. Erobere sie zurück, um den Thronstreit zu beenden.</p></section>`;
   const fr=[];if(ahnen.length)fr.push(`<p><b>Ahnen:</b> ${ahnen.map(a=>esc(a.n)).join(', ')}</p>`);if(D.past&&D.past.length)fr.push(`<p><b>Frühere Herrscher:</b> ${D.past.slice(-6).map(a=>`${esc(a.n)} (${a.r} Runden)`).join(', ')}</p>`);if((D.out||[]).length)fr.push(`<p><b>In fremden Häusern:</b> ${D.out.slice(-5).map(o=>`${esc(o.n)} bei ${esc(o.to)}${FACTIONS[o.g]?' ('+esc(FACTIONS[o.g].name)+')':''}`).join(', ')}</p>`);
   if(fr.length)s+=`<section class="hfbox">${fr.join('')}</section>`;
-  return`${hofGrund(heroImg('ev_thron',1,true))}${hofKopfzeile(`Stammbaum der ${esc(D.house)}`,`Hausgesetz: ${esc(L.n)}. ${esc(L.d.replace(/\.?$/,'.'))}${D.regent&&D.rg?` Regentschaft: ${esc(D.rg.k==='kanzler'?'der Kanzler':D.rg.n)}.`:''}`)}<div class="hfroll">${s}${stHaeuser(f)}</div>`;}
+  return`${hofGrund(familienBild())}${hofKopfzeile(`Stammbaum: ${esc(hausN(D.house))}`,`Hausgesetz: ${esc(L.n)}. ${esc(L.d.replace(/\.?$/,'.'))}${D.regent&&D.rg?` Regentschaft: ${esc(D.rg.k==='kanzler'?'der Kanzler':D.rg.n)}.`:''}`)}<div class="hfroll">${s}${stHaeuser(f)}</div>`;}
 function szStamm(){closeModal();hofUnter('stamm','stsm',stammHtml(),szStamm);}
 
 // ---------- Eine Person ----------
@@ -44,7 +44,7 @@ function personHtml(){const f=S.player,D=dynOf(f),M=dynAll(D),R=D.ruler,p=PSZ.id
     if(!p.job)L.push(['amb','Als Botschafter entsenden','']);else if(p.job.k==='amb')L.push(['ambx','Botschafter zurückrufen','']);}
   let haupt=true;const akt=L.map(([k,n,s])=>{if(!k)return`<small>${s}</small>`;const c=haupt&&k!=='unbet'&&k!=='fam'?'hkt':'hfl';if(c==='hkt')haupt=false;return`<button class="${c}${k==='unbet'?' hart':''}" data-u="${k}:${p.id}">${n}</button>${s?`<small>${s}</small>`:''}`;}).join('');
   const treue=gunst?`${Math.round(loyOf(p))}, ${esc(loyTxt(Math.round(loyOf(p))))}${p.kenner&&FACTIONS[p.kenner]?`. Kennt den Hof von ${esc(FACTIONS[p.kenner].name)}`:''}`:'';
-  return`${hofGrund(heroImg('ev_thron',1,true))}${hofKopfzeile(esc(p.n),`${esc(p===R?(p.sex==='f'?'Herrscherin':'Herrscher'):relOf(D,p,M))}, ${Math.floor(p.age)} Jahre, ${esc(hausN(D.house))}${erbe?'. <b>Erbt den Thron.</b>':''}`)}
+  return`${hofGrund(familienBild())}${hofKopfzeile(esc(p.n),`${esc(p===R?(p.sex==='f'?'Herrscherin':'Herrscher'):relOf(D,p,M))}, ${Math.floor(p.age)} Jahre, ${esc(hausN(D.house))}${erbe?'. <b>Erbt den Thron.</b>':''}`)}
    <i class="psb">${hzPort(f,p)}</i><section class="hfbox psf">${fakten}${row('Treue',treue)}</section><div class="gva">${akt}</div>`;}
 function szPerson(id){const D=dynOf(S.player);if(id!==D.ruler.id&&!dynPool(D).some(x=>x.id===id)){szHof2('fam');return;}PSZ.id=id;closeModal();hofUnter('person:'+id,'pssz',personHtml(),()=>szPerson(id));}
 // Aufträge an eine Person: dieselben Auswahlen wie früher, als Tafel über der Seite

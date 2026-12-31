@@ -51,3 +51,20 @@ for(const k of['caesar_p','octavian','senat_rom'])VN[k]=[CUL_NAMES.latein[0]];VN
 const BILD_CUL={massilia:'griechisch',syrakus:'griechisch',tarent:'griechisch',seleukiden:'griechisch',numider:'berber',keltiberer:['keltisch'],lusitaner:['keltisch'],gepiden:'germanisch',boier:['keltisch'],
   cordoba:'arabisch',granada:'arabisch',almohaden:'berber',almoraviden:'berber',tunis:'berber',fatimiden:'arabisch',seldschuken:'persisch',osmanen:'arabisch',ungarn:[,,'slawisch','germanisch','germanisch'],oesterreich:'germanisch',serbien_f:'thrakisch'};
 function bildCul(f){let c=null;try{c=facCul(f);const B=!fremdCul(f)&&BILD_CUL[facPid(f)];if(B)c=typeof B==='string'?B:(B[clamp(ep(),0,4)]||c);}catch(e){}return c;}
+/* ===================== Personen der Startwelten (31.12.) =====================
+   Familien und Feldherren in saves/w1–w4 wurden vor den Namen je Volk (v367) gespeichert: „Hannibal der Magonide“ führte 922 die Fatimiden, „Attila Noyan“ die Ungarn.
+   Beim Start einer Welt bekommt jeder, dessen Name nicht in den Vorrat seines Volkes passt, einen passenden. Die historischen Herrscher bleiben, laufende Spielstände auch. */
+function namenVorrat(f,e){e=e==null?ep():e;const c=facCul(f),v=vnPool(f,e);if(v)return v;let k=c==='japanisch'?(e<=1?'jp0':'jp2'):c==='chinesisch'?(e<=1?'cn0':'cn2'):c==='koreanisch'?'kr':null;if(c==='suedostasiatisch'){k=asiaSub(f);if(k==='ml'&&e<=2)k='ml0';}
+  if(k)return k==='th'&&e<=2?{m:ASN_L.th.m.concat(ASN_L.th0.m),f:ASN_L.th.f}:ASN_L[k];const P=cpool(f,e);if(!satrapOf(f)&&!habOf(f))return P;
+  const h=habOf(f),q=P||{m:[],f:[]};return{m:(h?HAB_M:OR_M)[e].concat(q.m),f:(h?HAB_F:OR_F)[e].concat(q.f)};}
+function namePasst(n,L){n=String(n||'');return L.some(x=>n===x||n.endsWith(' '+x)||n.startsWith(x+' ')||n.includes(' '+x+' '));}
+// Wer in China, Korea, Vietnam und bei japanischen Fürsten einheiratet, bringt den eigenen Familiennamen mit, nicht den des Herrscherhauses
+function einheirat(p,f){try{const c=facCul(f),e=ep(),s=vnPool(f,e)?'':asiaSur(f,c);if(!s||!p||!String(p.n).startsWith(s+' '))return p;
+  const k=c==='chinesisch'?'cn'+e:c==='koreanisch'?(e<=1?'kr0':e===2?'kr2':'kr3'):c==='japanisch'?(e>=2?'jp'+e:null):'vn',KG={Gim:'Kim',Bak:'Park'},g=x=>KG[x]||x,L=k&&ASS[k].filter(x=>g(x)!==g(s));   // Gim = Kim, Bak = Park
+  if(L&&L.length)p.n=rnd1x(L)+p.n.slice(s.length);}catch(x){console.warn('Namen Einheirat',x);}return p;}
+function weltNamen(){for(const f in S.fac){const F=S.fac[f];if(f==='horde'||!F||!F.alive)continue;let V=null;try{V=namenVorrat(f);}catch(e){}if(!V||!V.m.length||!V.f.length)continue;
+    const D=F.dyn,da=new Set(),c=facCul(f),sur=D&&['chinesisch','koreanisch','japanisch','suedostasiatisch'].includes(c)&&!vnPool(f)?asiaSur(f,c):'';
+    const neu=(p,sx,ein)=>{if(!p||p.from&&p.from!==f)return;const gut=namePasst(p.n,sx==='f'?V.f:V.m)&&!da.has(p.n)&&(!sur||(ein?!p.n.startsWith(sur+' '):p.n.startsWith(sur+' ')));
+      for(let k=0;!gut&&k<8;k++){const q=orName({sex:sx,e:ep(),n:''},f);if(ein)einheirat(q,f);p.n=q.n;if(!da.has(p.n))break;}da.add(p.n);};
+    if(D&&D.ruler){da.add(D.ruler.n);const g=x=>x.sex==='f'?'m':'f';if(D.ruler.sp)neu(D.ruler.sp,D.ruler.sp.sex||g(D.ruler),true);for(const p of[...(D.kids||[]),...(D.kin||[])]){neu(p,p.sex);if(p.sp)neu(p.sp,p.sp.sex||g(p),true);}for(const p of D.dead||[])neu(p,p.sex||'m');}
+    for(const a of S.armies)if(a.f===f&&a.gen&&!a.gen.leg&&!a.hero&&!namePasst(a.gen.n,V.m)){const n=cFull(f);if(n)a.gen.n=n;}}}

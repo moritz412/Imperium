@@ -24,6 +24,8 @@ const hofStuhl=()=>`<img class="stuhl" src="${pkUrl('ui_hof')||'img/ui_hof.webp'
 const hofGrund=u=>`<div class="szbg hfbg" style="background-image:url('${u}')"></div><div class="szv hfv"></div>`;
 const hofNav=t=>`<nav class="fsze hzn">${HZ_T.map(([k,n])=>`<button data-hzt="${k}" class="${k===t?'an':''}">${n}</button>`).join('')}</nav>`;
 const hofKopfzeile=(titel,unter)=>`<div class="fszk hfk"><div><h1>${titel}</h1>${unter?`<p>${unter}</p>`:''}</div></div>`;
+// Familie und Stammbaum: Thronsaal des eigenen Kulturraums; wo es für diese Zeit keinen gibt (Mexiko um 1500), der Hofsaal statt eines Pariser Salons
+function familienBild(){let q=false;try{q=facCul(S.player)==='indigen'&&!kulRaum(S.player,eraOf(ep()));}catch(e){}return q?hofSaalBild():heroImg('ev_thron',1,true);}
 const hofSaalBild=()=>hofBg(weltBg(heroImg('ev_thron',0,true)));
 
 /* Ein Bewerber: groß, Wirkung groß, Preis im Knopf */
