@@ -1,0 +1,14 @@
+OK   ?art=1: je Seite eine Artillerie-Einheit  [{"s":0,"g":4,"np":12,"reich":220,"walk":0.48,"pak":"G2_mann"},{"s":1,"g":4,"np":12,"reich":220,"walk":0.48,"pak":"G0_mann"}]
+FAIL Werte: 4 Geschütze, 12 Mann, Reichweite ~220 m, Tempo 0,6
+FAIL Geschütze sichtbar (Vorlage: 2 Einheiten x 4)  sichtbar=0
+OK   2 Geschütze, Ziel in 150-200 m  {"guns":2,"np":6,"d":180,"sicht":0,"npZ":40,"mun":8}
+SCHÜSSE {"t":[3.78,7.53,20.2,23.95],"g":{"gesamt":4,"fliegend":1,"treffer":1,"abgewehrt":0,"verfehlt":2,"speere":4,"steine":0},"ft":1,"zl":39,"mor":62,"art":4}
+OK   Schüsse abgegeben  n=4
+OK   Treffer auf das Ziel in 150-200 m  Fern-Treffer=1, Ziel-Stärke=39/6
+OK   Nachladezeit: je Geschütz mindestens ~8 s (3 Schüsse zweier Geschütze >= 7,5 s)  kleinster Abstand=16.42
+OK   nach Flucht: Geschütze aufgegeben und unbewegt  [{"x":-4,"z":-140,"tot":true},{"x":4,"z":-140,"tot":true}]
+FAIL aufgegebene Geschütze bleiben sichtbar
+FAIL 4 Geschütze sichtbar  {"sicht":0,"guns":4,"g":4}
+OK   keine Seitenfehler
+FEHLGESCHLAGEN: Werte: 4 Geschütze, 12 Mann, Reichweite ~220 m, Tempo 0,6; Geschütze sichtbar (Vorlage: 2 Einheiten x 4); aufgegebene Geschütze bleiben sichtbar; 4 Geschütze sichtbar
+ENDE 1 nach 232 s

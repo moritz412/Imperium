@@ -1,0 +1,17 @@
+PASS Füsiliere feuern von selbst  [148,5,["salve"]]
+PASS Garde feuern von selbst  [136,8,["salve"]]
+PASS Grenadiere feuern von selbst  [149,1,["salve"]]
+PASS Dragoner feuern von selbst  [122,1,["keil"]]
+PASS Linieninfanterie feuern von selbst  [107,10,["salve"]]
+PASS Knopf: Feuer halten
+PASS gehalten fällt kein eigener Schuss  [40,640]
+PASS Knopf zeigt Salve!  "Salve! alle geladen"
+PASS Salve: fast alle schießen zugleich  [40,40]
+PASS Salve erschüttert  [65,18]
+PASS danach Feuer frei
+FAIL zweite Salve nach dem Nachladen  [0,40]
+PASS Antike: Salve einmal, kein Dauerfeuer  [true,false]
+PASS Computer gibt eine Salve  [1,1,null]
+PASS keine Seitenfehler  []
+FEHLER 1
+ENDE 1 nach 38 s

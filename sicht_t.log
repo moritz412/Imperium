@@ -1,0 +1,11 @@
+PASS Muskete: eigene Reihe sperrt, Grund steht an der Einheit  {"schuss":0,"tote":0,"wald":0,"abprall":0,"s":"reihe","txt":"keine Sicht","hin":["Truppen wählen, kurz halten und eine Linie ziehen: So stellst du deine Front auf.","Musketiere ohne freie Sicht: eigene Reihe davor. Stellt sie in eine Lücke, vor die Reihe oder auf eine Anhöhe."]}
+PASS Einmaliger Hinweis erklärt den Grund  ["Truppen wählen, kurz halten und eine Linie ziehen: So stellst du deine Front auf.","Musketiere ohne freie Sicht: eigene Reihe davor. Stellt sie in eine Lücke, vor die Reihe oder auf eine Anhöhe."]
+PASS Spieler: keine selbsttätige Bewegung
+PASS Bogen: schießt über die eigene Reihe  {"schuss":64,"tote":0,"wald":0,"abprall":0,"s":"reihe","txt":"schießt · 596","hin":["Truppen wählen, kurz halten und eine Linie ziehen: So stellst du deine Front auf."]}
+FAIL Kanone: eigene Reihe sperrt, Grund steht an der Einheit  {"schuss":56,"tote":7,"wald":0,"abprall":0,"s":"reihe","txt":"keine Sicht","hin":["Truppen wählen, kurz halten und eine Linie ziehen: So stellst du deine Front auf.","Feldartillerie ohne freie Sicht: eigene Reihe davor. Stellt sie in eine Lücke, vor die Reihe oder auf eine Anhöhe."]}
+PASS Blide: schießt über die eigene Reihe  {"schuss":2,"tote":6,"wald":0,"abprall":0,"s":"reihe","txt":"bereit · 25","hin":["Pause"]}
+PASS Computer: verdecktes Geschütz sucht sich eine Stellung und feuert  {"schuss":3,"tote":0,"wald":0,"abprall":0,"weg":30}
+PASS Trockener Boden: Kugeln prallen ab  {"schuss":12,"tote":19,"wald":0,"abprall":22}
+ABBRUCH page.evaluate: Target page, context or browser has been closed
+    at /home/runner/work/Imperium/Imperium/dev/tests/sicht_t.js:23:229
+ENDE 124 nach 2400 s
