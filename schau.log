@@ -1,0 +1,27 @@
+rom2 [{"n":"Schwertknechte","p":"M2_knecht","x":-34,"z":30,"f":0,"atk":11.4,"def":10.3,"mor":63,"np":40,"fern":null},{"n":"Lanzenknechte","p":"M2_sergeant","x":-17,"z":30,"f":0,"atk":8.3,"def":9.7,"mor":66,"np":40,"fern":null},{"n":"Fußschützen","p":"M2_langbogen","x":0,"z":30,"f":0,"atk":6.2,"def":6.2,"mor":56,"np":40,"fern":110},{"n":"Lehnsreiter","p":"M2_ritter","x":17,"z":30,"f":0,"atk":12.4,"def":9.3,"mor":71,"np":20,"fern":null},{"n":"Kettenhemdkrieger","p":"R1_comitat","x":34,"z":30,"f":0,"atk":9.6,"def":8.7,"mor":58,"np":40,"fern":null}]
+Bild rom2_hoch
+Bild rom2_schraeg
+Bild rom2_nah
+Bild rom2_nah2
+byz2 [{"n":"Thematen-Fußvolk","p":"M3_thematen","x":-34,"z":30,"f":0,"atk":10.5,"def":9.5,"mor":60,"np":40,"fern":null},{"n":"Skutatoi","p":"M3_skutatos","x":-17,"z":30,"f":0,"atk":7.6,"def":8.9,"mor":63,"np":40,"fern":null},{"n":"Toxotai","p":"M3_toxotes","x":0,"z":30,"f":0,"atk":5.7,"def":5.7,"mor":54,"np":40,"fern":110},{"n":"Kataphrakten","p":"M3_kataphrakt","x":17,"z":30,"f":0,"atk":11.6,"def":11.7,"mor":68,"np":20,"fern":null},{"n":"Warägergarde","p":"M1_huskarl","x":34,"z":30,"f":0,"atk":14.6,"def":10.6,"mor":83,"np":40,"fern":null}]
+Bild byz2_hoch
+Bild byz2_schraeg
+Bild byz2_nah
+Bild byz2_nah2
+arab2 [{"n":"Schwertkämpfer","p":"M3_ar_schwert","x":-34,"z":30,"f":0,"atk":11.7,"def":10.6,"mor":64,"np":40,"fern":null},{"n":"Stadtmiliz","p":"M3_ar_speer","x":-17,"z":30,"f":0,"atk":8.5,"def":10,"mor":67,"np":40,"fern":null},{"n":"Bogenschützen","p":"M3_ar_bogen","x":0,"z":30,"f":0,"atk":6.4,"def":6.4,"mor":57,"np":40,"fern":110},{"n":"Faris-Reiter","p":"M3_ar_reiter","x":17,"z":30,"f":0,"atk":12.5,"def":9.4,"mor":71,"np":20,"fern":null},{"n":"Ghulam-Reiter","p":"M3_ar_reiter","x":34,"z":30,"f":0,"atk":11.7,"def":8.8,"mor":69,"np":20,"fern":null}]
+Bild arab2_hoch
+Bild arab2_schraeg
+Bild arab2_nah
+Bild arab2_nah2
+west2 [{"n":"Schwertknechte","p":"M2_knecht","x":-34,"z":30,"f":0,"atk":12.3,"def":11.2,"mor":66,"np":40,"fern":null},{"n":"Lanzenknechte","p":"M2_sergeant","x":-17,"z":30,"f":0,"atk":7.2,"def":8.5,"mor":62,"np":40,"fern":null},{"n":"Fußschützen","p":"M2_langbogen","x":0,"z":30,"f":0,"atk":5.6,"def":5.6,"mor":53,"np":40,"fern":110},{"n":"Lehnsreiter","p":"M2_ritter","x":17,"z":30,"f":0,"atk":12,"def":9,"mor":70,"np":20,"fern":null},{"n":"Steppenreiter","p":"M3_st_lanze","x":34,"z":30,"f":0,"atk":11.4,"def":8.5,"mor":68,"np":20,"fern":null}]
+Bild west2_hoch
+Bild west2_schraeg
+Bild west2_nah
+Bild west2_nah2
+papst2 [{"n":"Schwertknechte","p":"M2_knecht","x":-34,"z":30,"f":0,"atk":11,"def":10,"mor":62,"np":40,"fern":null},{"n":"Lanzenknechte","p":"M2_sergeant","x":-17,"z":30,"f":0,"atk":8,"def":9.4,"mor":65,"np":40,"fern":null},{"n":"Fußschützen","p":"M2_langbogen","x":0,"z":30,"f":0,"atk":6,"def":6,"mor":55,"np":40,"fern":110},{"n":"Lehnsreiter","p":"M2_ritter","x":17,"z":30,"f":0,"atk":12,"def":9,"mor":70,"np":20,"fern":null},{"n":"Huskarle","p":"M1_huskarl","x":34,"z":30,"f":0,"atk":13.8,"def":10.4,"mor":62,"np":40,"fern":null}]
+Bild papst2_hoch
+Bild papst2_schraeg
+Bild papst2_nah
+Bild papst2_nah2
+Fehler 0
+ENDE 0 nach 511 s

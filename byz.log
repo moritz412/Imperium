@@ -1,0 +1,686 @@
+[75] Völkerwanderung {"ep":1,"runde":34,"wahl":["rom","ostrom","hellenen"],"volk":"Oströmisches Reich","orte":26}
+[97] Vor dem Wechsel {"runde":65,"jahr":834,"herr":"Verina 51","haus":"Haus des Justinian","orte":37,"titel":"Augusta im Osten","aemter":"Praefectus Praetorio, Magister Militum, Quaestor Sacri Palatii, Curator Operum, Magister Officiorum, Comes Rei Militaris, Praefectus Urbi"}
+[174] Bild a weit
+[194] Bild a nah
+[214] Bild a hof
+[228] Bild a fam
+[248] Bild a amt
+[263] Bild a stadt
+[284] Bild a ort
+[302] Bild a heer
+[317] Bild a reg
+[350]   [wechsel 1] Das Zeitalter der Völkerwanderung endet Die Zeit der Eroberer Grenzsteine wanderten, und fremde Könige lernten das Knien. 13 große Städte 26 → 37 Orte 19 Künste erforscht Die neue Zeit beginnt Unter den Mächten der Welt 9. von 28 1. Franken 35 Orte 2. Armenien 27 Orte 3. Vandalen 28 Orte 9. Oströmisches Reich 37 Orte ✕
+      » Die neue Zeit beginnt | ✕
+[369]   [wechsel 2] 900 n. Chr. · 53 Jahre später Mittelalter Burgen, Lehen und die Kirche prägen die Zeit. Krone und Lehen Es drohen Thronstreit, untreue Lehnsleute und Gegenkönige. Was jetzt hilft Jede größere Siedlung wählt: Burg oder Stadt. 6 Runden Schonfrist 18 Einheiten und 37 Bauten aus alter Zeit. Umrüsten kostet jetzt die Hälfte. Ein neuer Herrscher Basileios aus dem Haus der Makedonen folgt auf Verina. In Ämtern, Provinzen und Heeren stehen Nachfolger. Wohin entwickelt sich dein Volk? Oströmisches Reich Das alte Reich besteht weiter, unter seinem Kaiser. Name und Farbe bleiben. Byzantinisches Reich Erbe Roms im Osten. Kirchenstaat Rom als Sitz des Papstes, mächtig durch Glauben und Bündnisse. Alles, 
+      » Oströmisches Reich Das alte Reich besteht weiter,  | Byzantinisches Reich Erbe Roms im Osten. | Kirchenstaat Rom als Sitz des Papstes, mächtig dur | Alles, was sich geändert hat | ✕
+[384]   [wechsel 3] Epochenwechsel · Entscheidung Wem gehört das Land? Große Herren, Bischöfe und Städte fordern ihren Anteil an der Macht. Auf wen stützt sich die Krone? Was bleibt Vermächtnis Meister der Belagerung · Angriff +3 % dauerhaft Vermächtnis Blüte der Kultur · Ordnung +0,5 dauerhaft Vermächtnis Eroberer · Angriff +5 % dauerhaft Den Adel stärken Angriff +10 %, Ordnung −0,5 für 40 Runden Mit der Kirche gehen Ordnung +1, Forschung −5 % für 40 Runden Die Städte fördern Steuern +10 %, Garnison −10 % für 40 Runden
+      » ✕ | Den Adel stärken Angriff +10 %, Ordnung −0,5 für 4 | Mit der Kirche gehen Ordnung +1, Forschung −5 % fü | Die Städte fördern Steuern +10 %, Garnison −10 % f
+[399]   [wechsel 4] Epochenwechsel · Reform Eine Reform für das Byzantinische Reich Jede Zeit verlangt eine neue Ordnung. Wähle eine Reform; sie wirkt bis zum Ende des Spiels. Die anderen kannst du später im Reich für 900 Gold nachholen. Soldatengüter Ordnung +0,5, dauerhaft Buch des Eparchen Steuern +6 %, dauerhaft Garde der Tagmata Angriff +6 %, dauerhaft
+      » ✕ | Soldatengüter Ordnung +0,5, dauerhaft | Buch des Eparchen Steuern +6 %, dauerhaft | Garde der Tagmata Angriff +6 %, dauerhaft
+[425] Nach dem Wechsel {
+ "ep": 2,
+ "jahr": 900,
+ "volk": "Byzantinisches Reich",
+ "titel": "Basileus der Rhomäer",
+ "staat": "Kaiserreich, in Themen geteilt",
+ "herr": "Basileios 31",
+ "haus": "Haus der Lakapenen",
+ "fam": [
+  "Anna 10",
+  "Helena 5"
+ ],
+ "hof": [
+  "Domestikos der Scholen Nikephoros Laskaris",
+  "Protasekretis Ioannes Palaiologos",
+  "Baumeister Michael Kurkuas",
+  "Parakoimomenos Alexios Bryennios",
+  "Logothet des Dromos Romanos Skleros",
+  "Logothet der Staatskasse Nikephoros Kurkuas"
+ ],
+ "hofN": 6,
+ "hofV": 6,
+ "gov": [
+  "Konstantinos Kurkuas",
+  "Romanos Skleros",
+  "Theodoros Palaiologos"
+ ],
+ "govAlt": 0,
+ "passt": true,
+ "altHaus": [],
+ "kapitel": "Die Rhomäer – Sie nennen sich Rhomäer, Römer, und beten auf Griechisch. In Konstantinopel hält der Basileus Hof mit Gold, Seide und Zeremoniell. Bauern in den Themen bestellen ihr Land und ziehen dafür in den Krieg. An den Grenzen warten Bulgaren, Araber und bald neue Reiter aus dem Osten.",
+ "ki": [
+  "Graf von Sizilien Walter, Haus Hauteville",
+  "Kalif der Fatimiden Sitt al-Mulk, Haus der Kalbiten",
+  "König von Frankreich und Deutschland Guillaume, Haus der Kapetinger",
+  "Zar von Balkan Asen, Haus Schischman",
+  "König von Aragón Hug, Haus Cardona",
+  "Fürst der Langobarden Arichis, Haus des Atto",
+  "Knez von Süditalien Vukan, Haus der Nemanjiden",
+  "Kalif der Abbasiden Ubaidallah, Haus der Abbasiden",
+  "Fürst von Mesopotamien Iwane, Haus der Bagratiden",
+  "Beg von Wolgabulgarien Mumin, Haus des Almysch",
+  "Knjas von Litauen Švitrigaila, Haus der Gediminiden",
+  "Scheich der Almohaden Abd al-Haqq, Haus der Meriniden",
+  "Herzog des Nordfrankreichs Louis, Haus der Bosoniden",
+  "Königin der Angelsachsen Eadgifu, Haus Godwinson"
+ ]
+}
+[425] PASS Epoche 2 erreicht
+[425] PASS Fenster beim Wechsel ohne Zufallsereignisse: 3 bis 5  4 von 4
+[425] PASS Herrscher bleibt Kaiser  Basileus der Rhomäer
+[425] PASS Herrschername der Zeit  Basileios 31, Haus der Lakapenen
+[425] PASS Hofämter bleiben besetzt  ["Domestikos der Scholen Nikephoros Laskaris","Protasekretis Ioannes Palaiologos","Baumeister Michael Kurkuas","Parakoimomenos Alexios Bryennios","Logothet des Dromos Romanos Skleros","Logothet der Staatskasse Nikephoros Kurkuas"]
+[425] PASS Statthalter sind Nachfolger  ["Konstantinos Kurkuas","Romanos Skleros","Theodoros Palaiologos"]
+[425] PASS Kein Computerreich mit Haus der Antike  []
+[425] PASS Gesichter und Namen der Zeit: rom   Sergius Conti, Gregor Tebaldi, Johannes Pierleoni, Georg Crescenzi, Stephan von Palestrina, Romanus Annibaldi, Petrus von Tusculum, Stephan vom Aventin
+[425] PASS Gesichter und Namen der Zeit: westrom   Gregor von Tusculum, Demetrius Conti, Adrian Corsi, Adrian Annibaldi, Johannes Tebaldi, Stephan Savelli, Georg Frangipani, Leo Crescenzi
+[425] PASS Gesichter und Namen der Zeit: ostrom   Alexios Kantakuzenos, Manuel Palaiologos, Andronikos Dukas, Alexios Palaiologos, Theodoros Maniakes, Manuel Argyros, Alexios Laskaris, Bardas Maniakes
+[425] PASS Gesichter und Namen der Zeit: byzanz   Alexios Skleros, Michael Laskaris, Konstantinos Skleros, Manuel Palaiologos, Alexios Dukas, Isaak Kurkuas, Leon Komnenos, Nikephoros Phokas
+[425] PASS Gesichter und Namen der Zeit: kirchenstaat   Benedikt Savelli, Theophylakt Annibaldi, Johannes Conti, Benedikt Conti, Oddone Conti, Annibaldo Conti, Gregor Pierleoni, Annibaldo Annibaldi
+[425] PASS Gesichter und Namen der Zeit: sizilien_kgr   Maio von Molise, Wilhelm von Ajello, Wilhelm von Hauteville, Simon von Acerra, Robert von Molise, Manfred von Acerra, Simon von Ajello, Manfred von Hauteville
+[425] PASS Gesichter und Namen der Zeit: langobarden   Landulf von Friaul, Atenulf von Benevent, Pandulf von Spoleto, Grimoald von Friaul, Grimoald von Friaul, Desiderius von Spoleto, Radelchis von Salerno, Waimar von Benevent
+[425] PASS Gesichter und Namen der Zeit: italien   Hugo von Canossa, Manfred von Ivrea, Berengar von Friaul, Guido von Spoleto, Guido von Canossa, Lothar von Turin, Hugo von Turin, Guido von Tuszien
+[425] PASS Rom und Byzanz behalten den Kaiser, auch klein  Kaiser des Römischen Reichs / Kaiserreich
+[425] PASS Eigene Kapitel für Rom, Byzanz, Kirchenstaat, Sizilien  ["Das Reich, das nicht unterging","Das Reich, das nicht unterging","Die Rhomäer","Die Rhomäer","Das Erbe des Petrus","Drei Sprachen, ein Hof","Die Zeit der Burgen: Langobarden","Die Zeit der Burgen: Königreich Italien"]
+[425] PASS Herrscher hat Familie  ["Anna 10","Helena 5"]
+[425] TAFEL rom {
+ "kultur": "griechisch",
+ "bild": "griechisch",
+ "titel": [
+  "Kaiser des Römischen Reichs / Kaiserreich",
+  "Kaiser des Römischen Reichs / Kaiserreich",
+  "Kaiser des Römischen Reichs / Kaiserreich",
+  "Kaiser des Römischen Reichs / Kaiserreich"
+ ],
+ "staat": "Kaiserreich",
+ "amt": "Arcarius, Magister Militum, Protoscriniar, Magister Operum, Legat, Comes Stabuli, Vestararius, Dux",
+ "namen": "Sergius Conti, Gregor Tebaldi, Johannes Pierleoni, Georg Crescenzi, Stephan von Palestrina, Romanus Annibaldi, Petrus von Tusculum, Stephan vom Aventin",
+ "herr": "Julian, Markian, Valentin, Johannes, Theodor, Markian",
+ "frau": "Rogata, Stefania, Emilia, Rogata, Tullia",
+ "haus": [
+  "Haus des Theophylakt",
+  "Tusculum",
+  "Crescentier",
+  "Frangipani"
+ ],
+ "truppen": "Skutatoi, Thematen-Fußvolk, Toxotai, Thematische Reiter",
+ "gesicht": [
+  "vm_griechisch_m1",
+  "gp_e1_1",
+  "vm_latein_x1",
+  "vm_kaukasisch_m1"
+ ],
+ "hof": [
+  "vm_griechisch_m1",
+  "gp_e1_1",
+  "vm_kaukasisch_m1",
+  "vm_latein_x1",
+  "hof_berater_orient",
+  "vm_iberisch_x1",
+  "gp_e2_0",
+  "gp_e2_1",
+  "vm_nordisch_m1",
+  "vm_thrakisch_x1"
+ ],
+ "portraet": "byz",
+ "kapitel": "Das Reich, das nicht unterging",
+ "kapiteltext": "Tausend Jahre nach Caesar regiert in Rom noch immer ein Kaiser. Ihm gehorchen 37 Orte. Ringsum bauen Fürsten Burgen auf jeden Hügel und nennen sich Könige. Sie "
+}
+[425] TAFEL westrom {
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "Kaiser im Westen / Kaiserreich",
+  "Kaiser im Westen / Kaiserreich",
+  "Kaiser im Westen / Kaiserreich",
+  "Kaiser im Westen / Kaiserreich"
+ ],
+ "staat": "Kaiserreich",
+ "amt": "Arcarius, Magister Militum, Protoscriniar, Magister Operum, Legat, Comes Stabuli, Vestararius, Dux",
+ "namen": "Gregor von Tusculum, Demetrius Conti, Adrian Corsi, Adrian Annibaldi, Johannes Tebaldi, Stephan Savelli, Georg Frangipani, Leo Crescenzi",
+ "herr": "Julian, Theodor, Julian, Romanus, Theodor, Leo",
+ "frau": "Theodoranda, Rogata, Marozia, Marozia, Emilia",
+ "haus": [
+  "Haus des Theophylakt",
+  "Tusculum",
+  "Crescentier",
+  "Frangipani"
+ ],
+ "truppen": "Stadtmiliz, Scholares, Bogenmiliz, Caballarii",
+ "gesicht": [
+  "vm_nordisch_m1",
+  "gp_e2_1",
+  "vm_latein_x1",
+  "gp_e2_0"
+ ],
+ "hof": [
+  "gp_e2_0",
+  "gp_e2_1",
+  "vm_latein_x1",
+  "vm_nordisch_m1",
+  "vm_iberisch_x1",
+  "hof_berater_orient",
+  "vm_griechisch_m1",
+  "vm_kaukasisch_m1",
+  "hof_berater_rom",
+  "vm_thrakisch_x1"
+ ],
+ "portraet": "mittel",
+ "kapitel": "Das Reich, das nicht unterging",
+ "kapiteltext": "Tausend Jahre nach Caesar regiert in Rom noch immer ein Kaiser. Ihm gehorchen 37 Orte. Ringsum bauen Fürsten Burgen auf jeden Hügel und nennen sich Könige. Sie "
+}
+[425] TAFEL ostrom {
+ "kultur": "griechisch",
+ "bild": "griechisch",
+ "titel": [
+  "Basileus der Rhomäer / Kaiserreich",
+  "Basileus der Rhomäer / Kaiserreich",
+  "Basileus der Rhomäer / Kaiserreich",
+  "Basileus der Rhomäer / Kaiserreich"
+ ],
+ "staat": "Kaiserreich, in Themen geteilt",
+ "amt": "Logothet der Staatskasse, Domestikos der Scholen, Protasekretis, Baumeister, Logothet des Dromos, Stratopedarch, Parakoimomenos, Strategos",
+ "namen": "Alexios Kantakuzenos, Manuel Palaiologos, Andronikos Dukas, Alexios Palaiologos, Theodoros Maniakes, Manuel Argyros, Alexios Laskaris, Bardas Maniakes",
+ "herr": "Manuel, Isaak, Bardas, Basileios, Basileios, Nikephoros",
+ "frau": "Theophano, Theodora, Theodora, Zoe, Theophano",
+ "haus": [
+  "Lakapenen",
+  "Makedonen",
+  "Dukas",
+  "Komnenen",
+  "Angeloi"
+ ],
+ "truppen": "Skutatoi, Thematen-Fußvolk, Toxotai, Kataphrakten",
+ "gesicht": [
+  "gp_e1_1",
+  "vm_kaukasisch_m1",
+  "vm_latein_x1",
+  "vm_griechisch_m1"
+ ],
+ "hof": [
+  "vm_griechisch_m1",
+  "gp_e1_1",
+  "vm_kaukasisch_m1",
+  "vm_latein_x1",
+  "hof_berater_orient",
+  "vm_iberisch_x1",
+  "gp_e2_0",
+  "gp_e2_1",
+  "vm_nordisch_m1",
+  "vm_thrakisch_x1"
+ ],
+ "portraet": "byz",
+ "kapitel": "Die Rhomäer",
+ "kapiteltext": "Sie nennen sich Rhomäer, Römer, und beten auf Griechisch. In Konstantinopel hält der Basileus Hof mit Gold, Seide und Zeremoniell. Bauern in den Themen bestelle"
+}
+[425] TAFEL byzanz {
+ "kultur": "griechisch",
+ "bild": "griechisch",
+ "titel": [
+  "Basileus der Rhomäer / Kaiserreich",
+  "Basileus der Rhomäer / Kaiserreich",
+  "Basileus der Rhomäer / Kaiserreich",
+  "Basileus der Rhomäer / Kaiserreich"
+ ],
+ "staat": "Kaiserreich, in Themen geteilt",
+ "amt": "Logothet der Staatskasse, Domestikos der Scholen, Protasekretis, Baumeister, Logothet des Dromos, Stratopedarch, Parakoimomenos, Strategos",
+ "namen": "Alexios Skleros, Michael Laskaris, Konstantinos Skleros, Manuel Palaiologos, Alexios Dukas, Isaak Kurkuas, Leon Komnenos, Nikephoros Phokas",
+ "herr": "Nikephoros, Romanos, Bardas, Theodoros, Isaak, Alexios",
+ "frau": "Helena, Theophano, Maria, Anna, Helena",
+ "haus": [
+  "Lakapenen",
+  "Makedonen",
+  "Dukas",
+  "Komnenen",
+  "Angeloi"
+ ],
+ "truppen": "Skutatoi, Thematen-Fußvolk, Toxotai, Kataphrakten",
+ "gesicht": [
+  "gp_e1_1",
+  "vm_kaukasisch_m1",
+  "vm_griechisch_m1",
+  "vm_latein_x1"
+ ],
+ "hof": [
+  "vm_griechisch_m1",
+  "gp_e1_1",
+  "vm_kaukasisch_m1",
+  "vm_latein_x1",
+  "hof_berater_orient",
+  "vm_iberisch_x1",
+  "gp_e2_0",
+  "gp_e2_1",
+  "vm_nordisch_m1",
+  "vm_thrakisch_x1"
+ ],
+ "portraet": "byz",
+ "kapitel": "Die Rhomäer",
+ "kapiteltext": "Sie nennen sich Rhomäer, Römer, und beten auf Griechisch. In Konstantinopel hält der Basileus Hof mit Gold, Seide und Zeremoniell. Bauern in den Themen bestelle"
+}
+[425] TAFEL kirchenstaat {
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "Patricius der Römer / Patrimonium Petri",
+  "Patricius der Römer / Patrimonium Petri",
+  "Princeps der Römer / Fürstentum",
+  "Princeps der Römer / Fürstentum"
+ ],
+ "staat": "Patrimonium Petri",
+ "amt": "Arcarius, Bannerträger der Kirche, Protoscriniar, Baumeister, Legat, Magister Militum, Vestararius, Rektor",
+ "namen": "Benedikt Savelli, Theophylakt Annibaldi, Johannes Conti, Benedikt Conti, Oddone Conti, Annibaldo Conti, Gregor Pierleoni, Annibaldo Annibaldi",
+ "herr": "Teobaldo, Leo, Oddone, Teobaldo, Oddone, Alberich",
+ "frau": "Theodora, Theodora, Marozia, Stefania, Tullia",
+ "haus": [
+  "Tusculum",
+  "Crescentier",
+  "Pierleoni",
+  "Conti"
+ ],
+ "truppen": "Lanzenknechte, Schwertknechte, Fußschützen, Lehnsreiter",
+ "gesicht": [
+  "vm_latein_x1",
+  "gp_e2_0",
+  "gp_e2_1",
+  "vm_nordisch_m1"
+ ],
+ "hof": [
+  "gp_e2_0",
+  "gp_e2_1",
+  "vm_latein_x1",
+  "vm_nordisch_m1",
+  "vm_iberisch_x1",
+  "hof_berater_orient",
+  "vm_griechisch_m1",
+  "vm_kaukasisch_m1",
+  "hof_berater_rom",
+  "vm_thrakisch_x1"
+ ],
+ "portraet": "mittel",
+ "kapitel": "Das Erbe des Petrus",
+ "kapiteltext": "Der Kaiser ist fort, geblieben ist der Papst. In Rom streiten die Adelsfamilien um jeden Turm und um den Stuhl Petri dazu. Wer die Stadt führt, schützt den Paps"
+}
+[425] TAFEL sizilien_kgr {
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "Graf von Sizilien / Grafschaft",
+  "Herzog des Westlichen Kleinasiens / Herzogtum",
+  "König von Griechenland / Königreich",
+  "König von Griechenland / Königreich"
+ ],
+ "staat": "Lehnsstaat",
+ "amt": "Kanzler, Marschall, Hofkaplan, Baumeister, Gesandter, Ammiratus, Großjustitiar, Justitiar",
+ "namen": "Maio von Molise, Wilhelm von Ajello, Wilhelm von Hauteville, Simon von Acerra, Robert von Molise, Manfred von Acerra, Simon von Ajello, Manfred von Hauteville",
+ "herr": "Simon, Walter, Manfred, Matthäus, Wilhelm, Manfred",
+ "frau": "Elvira, Konstanze, Elvira, Sibylla, Elvira",
+ "haus": [
+  "Hauteville",
+  "Staufer",
+  "Anjou",
+  "Barcelona"
+ ],
+ "truppen": "Lanzenknechte, Schwertknechte, Fußschützen, Lehnsreiter",
+ "gesicht": [
+  "gp_e2_0",
+  "vm_nordisch_m1",
+  "gp_e2_1",
+  "vm_latein_x1"
+ ],
+ "hof": [
+  "gp_e2_0",
+  "gp_e2_1",
+  "vm_latein_x1",
+  "vm_nordisch_m1",
+  "vm_iberisch_x1",
+  "hof_berater_orient",
+  "vm_griechisch_m1",
+  "vm_kaukasisch_m1",
+  "hof_berater_rom",
+  "vm_thrakisch_x1"
+ ],
+ "portraet": "mittel",
+ "kapitel": "Drei Sprachen, ein Hof",
+ "kapiteltext": "Am Hof in Rom schreiben die Kanzlisten Latein, Griechisch und Arabisch. Normannische Ritter, griechische Beamte und arabische Baumeister dienen demselben Herrn."
+}
+[425] TAFEL langobarden {
+ "kultur": "germanisch",
+ "bild": "germanisch",
+ "titel": [
+  "Fürst der Langobarden / Fürstentum",
+  "Herzog des Westlichen Kleinasiens / Herzogtum",
+  "König von Griechenland / Königreich",
+  "König von Griechenland / Königreich"
+ ],
+ "staat": "Lehnsstaat",
+ "amt": "Kanzler, Marschall, Hofkaplan, Baumeister, Gesandter, Bannerherr, Seneschall, Graf",
+ "namen": "Landulf von Friaul, Atenulf von Benevent, Pandulf von Spoleto, Grimoald von Friaul, Grimoald von Friaul, Desiderius von Spoleto, Radelchis von Salerno, Waimar von Benevent",
+ "herr": "Sikard, Arichis, Waimar, Desiderius, Sikard, Arichis",
+ "frau": "Ansa, Gaitelgrima, Adelperga, Gemma, Sikelgaita",
+ "haus": [
+  "Landulfiden",
+  "Haus des Arichis",
+  "Haus des Atto"
+ ],
+ "truppen": "Lanzenknechte, Schwertknechte, Fußschützen, Lehnsreiter",
+ "gesicht": [
+  "gp_e2_1",
+  "gp_e2_0",
+  "vm_nordisch_m1"
+ ],
+ "hof": [
+  "gp_e2_0",
+  "gp_e2_1",
+  "vm_nordisch_m1",
+  "vm_keltisch_m1",
+  "vm_iberisch_x1",
+  "hof_berater_orient",
+  "vm_nordisch_x1",
+  "vm_germanisch_x1",
+  "vm_kaukasisch_m1"
+ ],
+ "portraet": "mittel",
+ "kapitel": "Die Zeit der Burgen: Langobarden",
+ "kapiteltext": "Die Zeit verlangt viel von den Langobarden. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann."
+}
+[425] TAFEL italien {
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "König von Italien / Königreich",
+  "König von Italien / Königreich",
+  "König von Griechenland / Königreich",
+  "König von Griechenland / Großreich"
+ ],
+ "staat": "Lehnsstaat",
+ "amt": "Kanzler, Marschall, Hofkaplan, Baumeister, Gesandter, Bannerherr, Seneschall, Graf",
+ "namen": "Hugo von Canossa, Manfred von Ivrea, Berengar von Friaul, Guido von Spoleto, Guido von Canossa, Lothar von Turin, Hugo von Turin, Guido von Tuszien",
+ "herr": "Boso, Adalbert, Adalbert, Lambert, Otbert, Guido",
+ "frau": "Ermengard, Willa, Adelheid, Bertha, Adelheid",
+ "haus": [
+  "Unruochinger",
+  "Anskarier",
+  "Widonen",
+  "Bosoniden"
+ ],
+ "truppen": "Lanzenknechte, Schwertknechte, Fußschützen, Lehnsreiter",
+ "gesicht": [
+  "gp_e2_0",
+  "vm_nordisch_m1",
+  "gp_e2_1",
+  "vm_latein_x1"
+ ],
+ "hof": [
+  "gp_e2_0",
+  "gp_e2_1",
+  "vm_latein_x1",
+  "vm_nordisch_m1",
+  "vm_iberisch_x1",
+  "hof_berater_orient",
+  "vm_griechisch_m1",
+  "vm_kaukasisch_m1",
+  "hof_berater_rom",
+  "vm_thrakisch_x1"
+ ],
+ "portraet": "mittel",
+ "kapitel": "Die Zeit der Burgen: Königreich Italien",
+ "kapiteltext": "Die Zeit verlangt viel vom Königreich Italien. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kan"
+}
+[463] Bild b weit
+[503] Bild b nah
+[523] Bild b hof
+[543] Bild b fam
+[562] Bild b amt
+[581] Bild b stadt
+[600] Bild b ort
+[616] Bild b heer
+[631] Bild b reg
+[639]   [runde2 1] ✕ Die Nordmänner Kunde aus der Ferne Drachenboote tauchen an den Küsten auf. Klöster brennen, Städte zahlen Tribut oder fallen. Auf der Karte siehst du, wo der Sturm steht. Tippe ihn an, wenn du dich vorbereiten willst. Weiter
+      » ✕ | Weiter
+[654]   [runde2 2] Krise der Epoche, Nachspiel Der Bürgerkrieg: überstanden 917 n. Chr. Der Aufstand ist beigelegt. Man grüßt sich wieder, aber man setzt sich nicht an denselben Tisch. Was bleibt: Ruf +2. Aufbauen Unruhe −2 und Bevölkerung +4 % in Halikarnassos, Smyrna und Sardes, Ordnung +0,5 für 12 Runden · 138 Gold Die Kasse schonen Steuern +6 % für 10 Runden, Ordnung −1 für 6 Runden
+      » Aufbauen Unruhe −2 und Bevölkerung +4 % in Halikar | Die Kasse schonen Steuern +6 % für 10 Runden, Ordn
+[679]   [runde2 3] Krise der Epoche, Nachspiel Der Sturm der Hunnen: „Schild der Völker“ 917 n. Chr. Der Heerzug ist an deiner Grenze zerbrochen. Die Nachbarn fragen, wie du das gemacht hast. Was bleibt: Ordnung +0,5 auf Dauer. Ruf +6. Den Nachbarn die Hand reichen Beziehung +10 zu allen Nachbarn im Frieden, Kultur +40 Die Stunde nutzen Angriff +10 % für 14 Runden, Beziehung −6 zu allen Nachbarn
+      » Den Nachbarn die Hand reichen Beziehung +10 zu all | Die Stunde nutzen Angriff +10 % für 14 Runden, Bez
+[696]   Runde 2 Entscheidungen 2 Fenster 3 wartet {"kr":0,"dip":1,"mig":5,"welt":2,"props":4,"ket":0}
+[702]   [runde3 1] Was soll diese Zeit bringen? Eine Ambition für das Zeitalter des Mittelalters. Gelingt sie, bleibt der Titel für immer. Häfen an jeder Küste Besitze 11 Häfen. Schutzherr der Seestädte Steuern +3 %, dauerhaft Das soll es sein Städte wachsen lassen Lass deine Orte zusammen 16 Stufen wachsen (Dorf, Stadt, Großstadt). Städtefürst Wachstum +5 %, dauerhaft Das soll es sein Keinen Fußbreit Verliere 21 Runden lang keinen Ort. Geht einer verloren, beginnt die Zählung neu. Schild des Reiches Garnisonen +5 %, dauerhaft Das soll es sein Ohne Ambition weiter ✕
+      » Das soll es sein | Das soll es sein | Das soll es sein | Ohne Ambition weiter | ✕
+[718]   Runde 3 Entscheidungen 1 Fenster 1 wartet {"kr":0,"dip":1,"mig":0,"welt":2,"props":4,"ket":0}
+[724]   [runde4 1] ✕ ERZFEIND Bulgarisches Reich Zar von Balkan · Asen, 44 Jahre Dein Erzfeind: Bulgarisches Reich. Das Bulgarische Reich steigt rasch auf und sieht in dir das größte Hindernis. Asen wird dir keinen Frieden gönnen. Seine Lage findest du unter Reich bei den Mächten. Erzfeind ansehen Weiter
+      » ✕ | Erzfeind ansehen | Weiter
+[743]   [runde4 2] Koalition Koalition gegen das Byzantinische Reich 951 n. Chr. Serbien, Bulgarisches Reich, Georgien, Fatimiden, Abbasiden, Litauen fürchten deine Macht und schließen sich zusammen. Bedrohung 45: Größe des Reichs 10, Eroberungen der letzten 30 Runden 31, Übermacht in der Gegend 4. Greifst du ein Mitglied an, stehen ihm alle anderen bei. Die Koalition löst sich auf, wenn deine Bedrohung länger unter 22 liegt, spätestens nach 40 Runden. Die Übersicht findest du oben in der Hinweisleiste. Verstanden Einzelne Mitglieder lassen sich in der Diplomatie mit Gold herauslösen.
+      » Verstanden Einzelne Mitglieder lassen sich in der 
+[757]   [runde4 3] Zwischen den Religionen Ein Schutzbrief 951 n. Chr. Nach einer schlechten Ernte sucht die Straße Schuldige, und wie so oft zeigt sie auf die jüdische Gemeinde von Rom. Ihr Vorsteher, Arzt und Kaufmann, bittet dich um einen Brief mit deinem Siegel. „Es ist nicht viel, Herr. Nur, dass wir morgen noch hier wohnen.“ Schutzbrief und Wachen vor die Häuser Ärzte, Gelehrte und Händler bleiben: Forschung +6 % und Steuern +3 % für 15 Runden. Die Aufgehetzten murren (Ordnung −1 für 4 Runden) · 75 Gold Die Hetzer vor Gericht Ordnung +1 für 12 Runden. Das Bürgertum schätzt klare Verhältnisse, einige Prediger nicht Wegsehen Ein Unrecht mit Folgen: Viele fliehen. Forschung −8 % und Steuern −5 % für 15 Rund
+      » Schutzbrief und Wachen vor die Häuser Ärzte, Geleh | Die Hetzer vor Gericht Ordnung +1 für 12 Runden. D | Wegsehen Ein Unrecht mit Folgen: Viele fliehen. Fo
+[771]   Runde 4 Entscheidungen 2 Fenster 3 wartet {"kr":0,"dip":0,"mig":0,"welt":2,"props":4,"ket":0}
+[777]   [runde5 1] ✕ ERZFEIND Bulgarisches Reich Zar von Balkan · Asen, 46 Jahre Zar Asen erklärt dir den Krieg. Das Bulgarische Reich hat lange gerüstet. Rechne mit Feldzügen gegen deine Grenzorte. Asen: „Wer sich uns in den Weg stellt, wird fallen.“ Erzfeind ansehen Weiter
+      » ✕ | Erzfeind ansehen | Weiter
+[793]   [runde5 2] Zwischen den Religionen Zwei Gebete in Athen 968 n. Chr. In Athen beten die meisten anders als du (Orthodoxe Kirche). Bisher ging es gut, weil niemand genau hinsah. Nun wollen beide Seiten etwas Schriftliches. Eigene Richter, eigene Feiertage Unruhe dort −3, Steuern +3 % für 12 Runden. Die eigene Geistlichkeit fühlt sich zurückgesetzt Duldung gegen eine Abgabe 225 Gold. Man zahlt und bleibt Ein Recht für alle, meines Ordnung +1 im Reich für 10 Runden, Unruhe dort +2
+      » Eigene Richter, eigene Feiertage Unruhe dort −3, S | Duldung gegen eine Abgabe 225 Gold. Man zahlt und  | Ein Recht für alle, meines Ordnung +1 im Reich für
+[809]   [runde5 3] Isaak Calpurnius, Sohn von Manius Calpurnius Ein neuer Name Einer steht am Tor 968 n. Chr. Am Tor steht Isaak Calpurnius, der Sohn von Manius Calpurnius, der dir lange gedient hat. Er trägt den Mantel des Vaters, der ihm zu groß ist, und bittet um eine Aufgabe. Ihn in Dienst nehmen Isaak Calpurnius übernimmt Legio III. Er ist jung und will dir etwas beweisen. Ihm Geld und guten Rat mitgeben Man wird davon erzählen: Ruf +3. · 60 Gold Das Tor bleibt zu Er geht. Irgendwohin.
+      » Ihn in Dienst nehmen Isaak Calpurnius übernimmt Le | Ihm Geld und guten Rat mitgeben Man wird davon erz | Das Tor bleibt zu Er geht. Irgendwohin.
+[825]   Runde 5 Entscheidungen 2 Fenster 3 wartet {"kr":0,"dip":0,"mig":0,"welt":1,"props":4,"ket":0}
+[832]   [runde6 1] Zwischen den Religionen Zwei Gebete in Konstantinopel 985 n. Chr. In Konstantinopel beten die meisten anders als du (Orthodoxe Kirche). Bisher ging es gut, weil niemand genau hinsah. Nun wollen beide Seiten etwas Schriftliches. Eigene Richter, eigene Feiertage Unruhe dort −3, Steuern +3 % für 12 Runden. Die eigene Geistlichkeit fühlt sich zurückgesetzt Duldung gegen eine Abgabe 225 Gold. Man zahlt und bleibt Ein Recht für alle, meines Ordnung +1 im Reich für 10 Runden, Unruhe dort +2
+      » Eigene Richter, eigene Feiertage Unruhe dort −3, S | Duldung gegen eine Abgabe 225 Gold. Man zahlt und  | Ein Recht für alle, meines Ordnung +1 im Reich für
+[844]   [runde6 2] Weltgeschehen · Seuche Pest in Anatolikon 985 n. Chr. · Anatolikon Die Krankheit, die in Konya ausbrach, hat dein Reich erreicht. Sie springt von Ort zu Ort und mit den Schiffen von Hafen zu Hafen. Wo die gelbe Fahne weht, sterben die Menschen, und die Steuern bleiben aus. Grenzen und Häfen schließen Quarantäne für 8 Runden: Die Seuche breitet sich in deinem Reich kaum noch aus. Steuern −5 % für 6 Runden · 63 Gold Ärzte und Spitäler bezahlen 10 Runden lang sterben in deinen Orten nur halb so viele Menschen · 88 Gold Beten und abwarten Ordnung +1 für 4 Runden, sonst keine Wirkung
+      » Grenzen und Häfen schließen Quarantäne für 8 Runde | Ärzte und Spitäler bezahlen 10 Runden lang sterben | Beten und abwarten Ordnung +1 für 4 Runden, sonst 
+[864]   Runde 6 Entscheidungen 2 Fenster 2 wartet {"kr":0,"dip":0,"mig":0,"welt":0,"props":4,"ket":0}
+[871]   [runde7 1] ✕ Die Nordmänner 1002 n. Chr. Drachenboote tauchen an den Küsten auf. Klöster brennen, Städte zahlen Tribut oder fallen. Wikinger halten Westnorwegen, Viken, Trøndelag. Sie greifen jede Runde an. Der Heerzug zerfällt nach einiger Zeit von selbst. Befestigte Heere und Mauern halten ihn am besten auf. Zeigen Weiter
+      » ✕ | Zeigen | Weiter
+[884]   [runde7 2] ✕ ERZFEIND Bulgarisches Reich Zar von Balkan · Asen, 50 Jahre Feldzug: Krum sammelt 6 Einheiten in Walachei. Ziel ist vermutlich Thrakien (Stärke 131 gegen deine Verteidigung 47). Verstärke den Ort oder greif zuerst an. Zeigen Erzfeind ansehen Weiter
+      » ✕ | Zeigen | Erzfeind ansehen | Weiter
+[896]   [runde7 3] Historisches Ereignis Aufruf zum Kreuzzug 1002 n. Chr. Der Papst ruft die Fürsten der Christenheit zum Kreuzzug gegen die Fatimiden. Ziel ist Tunis. Wer das Kreuz nimmt, kämpft 16 Runden lang mit dem Segen der Kirche. Das Kreuz nehmen Gunst der Kirche +10, Angriff gegen die Fatimiden +15 %, Kriegsgrund. Bei Erfolg: Gunst +25, 375 Gold, Ordnung +2 · 188 Gold Ablehnen Gunst der Kirche −10
+      » Das Kreuz nehmen Gunst der Kirche +10, Angriff geg | Ablehnen Gunst der Kirche −10
+[908]   [runde7 4] ✕ Eine Gesandtschaft Wolgabulgarien · Beziehung −1 Wolgabulgarien schlägt ein Handelsabkommen vor. Beide Reiche verdienen jede Runde Gold. Lage 5 Orte entfernt · Hauptstadt Itil Größe 8 Orte · deutlich schwächer Kriege Fatimiden, Zagwe Bündnisse Georgien, Almohaden Handel kein Abkommen Ein Bündnis kann dich in den Krieg gegen die Fatimiden, Zagwe ziehen. Auf Karte zeigen Verhandeln Ablehnen Annehmen
+      » ✕ | Auf Karte zeigen | Verhandeln | Ablehnen | Annehmen
+[925]   Runde 7 Entscheidungen 2 Fenster 4 wartet {"kr":0,"dip":0,"mig":0,"welt":0,"props":1,"ket":0}
+[925] PASS Runden nach dem Wechsel: höchstens zwei Entscheidungsfenster  [2,1,2,2,2,2]
+[961]    65 Die Zeitenwende naht. Alle Provinzen deines Reichs sind gefestigt: Statthalter oder Ordnung ab 2.
+[961]    65 Die Gesandten der Romanen reisen enttäuscht ab: Ihr Wunsch (Ein Amt am Hof) blieb ohne Antwort.
+[961]    65 Berichte der Statthalter: 3 Provinzen, 0 Bauprojekte seit dem letzten Bericht.
+[961]    66 Verina starb ohne Erben. Nach Machtkämpfen setzt sich Basileios aus dem Haus der Makedonen durch. Thronfolgekrise: Ordnung −3 für 8 Runden, Unruhe in Orten.
+[961]    66 Das Haus von Bithynien ist mit dem erloschenen Herrscherhaus der Vandalen verschwägert und erhebt Anspruch auf den Thron (Kriegsgrund für 30 Runden).
+[961]    66 Das Haus der Etrusker ist mit dem erloschenen Herrscherhaus der Mauren verschwägert und erhebt Anspruch auf den Thron (Kriegsgrund für 30 Runden).
+[961]    66 Das Haus der Mauren ist mit dem erloschenen Herrscherhaus der Etrusker verschwägert und erhebt Anspruch auf den Thron (Kriegsgrund für 30 Runden).
+[961]    66 Erbfall: Das Herrscherhaus von Bithynien ist erloschen. Vandalen erben das ganze Reich (7 Orte).
+[961]    66 Das Haus der Vandalen ist mit dem erloschenen Herrscherhaus von Pontus verschwägert und erhebt Anspruch auf den Thron (Kriegsgrund für 30 Runden).
+[961]    66 Erbfall: Das Herrscherhaus von Goguryeo ist erloschen. Die Nördliche Wei erbt das ganze Reich (4 Orte).
+[961]    66 Die Kiewer Rus betritt die Bühne der Geschichte.
+[961]    66 Wikinger betreten die Bühne der Geschichte.
+[961]    66 Ghana betritt die Bühne der Geschichte.
+[961]    66 Seldschuken betreten die Bühne der Geschichte.
+[961]    66 Das Kilwa-Sultanat betritt die Bühne der Geschichte.
+[961]    66 Groß-Simbabwe betritt die Bühne der Geschichte.
+[961]    66 Buganda betritt die Bühne der Geschichte.
+[961]    66 Die Song-Dynastie betritt die Bühne der Geschichte.
+[961]    66 Die Liao-Dynastie betritt die Bühne der Geschichte.
+[961]    66 Die Westlichen Xia betreten die Bühne der Geschichte.
+[961]    66 Goryeo betritt die Bühne der Geschichte.
+[961]    66 Der Heian-Hof betritt die Bühne der Geschichte.
+[961]    66 Das Khmer-Reich betritt die Bühne der Geschichte.
+[961]    66 Đại Việt betritt die Bühne der Geschichte.
+[961]    66 Pagan betritt die Bühne der Geschichte.
+[961]    66 Baekje ist untergegangen.
+[961]    66 Eine neue Epoche beginnt: Mittelalter.
+[961]    66 Ostafrika ist jetzt auf der Karte. Über Land führt kein Weg hin: Schiffe fahren vom Horn von Afrika (Zeila) nach Mogadischu, ab der Frühen Neuzeit auch über den Ozean von Oman und Hormus.
+[961]    66 Ein neues Zeitalter: In dieser Zeit drohen vor allem Thronstreit, untreue Lehnsleute und Gegenkönige. Statthalter fallen eher ab, und nach einem Thronwechsel steht öfter ein Gegenkönig auf. Statthalter aus der Familie und abgekaufte Ansprüche schützen die K
+[961]    66 Erster Kontakt mit den Wikingern.
+[961]    66 Dein Volk wird zum Byzantinischen Reich.
+[961]    66 Mit dem Byzantinischen Reich kommt ein neues Herrscherhaus auf den Thron: Haus der Lakapenen.
+[961]    66 Wem gehört das Land?: Den Adel stärken.
+[961]    66 Reform: Soldatengüter.
+[961]    66 Georgien verhängt ein Embargo gegen das Byzantinische Reich.
+[961]    66 Angelsachsen gelingt als erstem Reich der Durchbruch „Universitäten“.
+[961]    66 Kaufleute erzählen von brennenden Dörfern. Die Nordmänner: Noch ist es weit weg.
+[961]    66 Litauen tritt der Koalition gegen das Byzantinische Reich bei.
+[961]    66 ⚠ Fatimiden fordern Nordsardinien zurück. Groll 65 (Rückeroberung, Schlechte Beziehung, Furcht vor deiner Macht). Ohne Zugeständnis droht Krieg.
+[961]    66 Eine neue Zeit: Die Viertel in Rom, Rieti, Bojano und anderen Orten sind veraltet. 8 Runden wirken sie noch voll.
+[961]    67 Erster Kontakt mit der Kiewer Rus.
+[961]    67 Der Bürgerkrieg: überstanden: Aufbauen.
+[961]    67 Der Sturm der Hunnen: „Schild der Völker“: Den Nachbarn die Hand reichen.
+[961]    67 Geburt im Herrscherhaus: ein Sohn, Romanos.
+[961]    67 Bologna kann zur Stadt aufsteigen.
+[961]    68 ⚠ Das Bulgarische Reich zieht Heere an der Grenze zusammen. Nächste Runde bricht der Erzfeind den Frieden.
+[961]    68 Anna aus dem Haus der Lakapenen ist volljährig: Kriegerisch.
+[961]    68 Die Nordmänner: Flüchtlinge stehen vor deinen Grenzposten. Sie bringen nichts mit außer Angst.
+[961]    68 Auftrag erfüllt: Schatz von 30300 Gold. Steuern +10 % für 10 Runden.
+[961]    69 Koalition gegen das Byzantinische Reich: Verstanden.
+[961]    69 Ein Schutzbrief: Schutzbrief und Wachen vor die Häuser.
+[961]    69 Wikinger sind untergegangen.
+[961]    69 Das Bulgarische Reich erklärt dem Byzantinischen Reich den Krieg.
+[961]    69 Auftrag erfüllt: Schatz von 31300 Gold. Steuern +10 % für 10 Runden.
+[961]    70 Das Bulgarische Reich beansprucht Rus.
+[961]    70 Zwei Gebete in Athen: Eigene Richter, eigene Feiertage.
+[961]    70 Einer steht am Tor: Ihn in Dienst nehmen.
+[961]    70 Flotte II (Bulgarisches Reich) blockiert den Hafen von Mark Tuszien.
+[961]    70 Das Bulgarische Reich plündert Thessalien: Steuern und Wachstum sinken, ein Teil des Volkes flieht. 7 Runden verwüstet, danach langsame Erholung.
+[961]    70 ⚑ Ein Aufsteiger: Georgien unter Iwane wächst rasch (+6 Orte in 15 Runden). Iwane: „Wer sich uns in den Weg stellt, wird fallen.“
+[961]    70 Berichte der Statthalter: 3 Provinzen, 0 Bauprojekte seit dem letzten Bericht.
+[961]    71 Zwei Gebete in Konstantinopel: Eigene Richter, eigene Feiertage.
+[961]    71 Pest in Anatolikon: Grenzen und Häfen schließen.
+[961]    71 Der Papst ruft zum Kreuzzug gegen die Fatimiden. Ziel ist Tunis.
+[961]    71 Helena aus dem Haus der Lakapenen ist volljährig: Weise.
+[961]    71 Florenz kann zur Großstadt aufsteigen.
+[961]    71 Das Bulgarische Reich plündert Thessalien: Steuern und Wachstum sinken, ein Teil des Volkes flieht. 3 Runden verwüstet, danach langsame Erholung.
+[961]    71 Die Nordmänner: Wikinger fallen in Westnorwegen, Viken, Trøndelag ein.
+[961]    71 Auftrag verfallen: Neuer Handelspartner.
+[961]    72 ⚠ Das Bulgarische Reich sammelt sich vor Larissa. Ein Angriff steht bevor.
+[961]    72 Erster Kontakt mit den Wikingern.
+[961]    72 Aufruf zum Kreuzzug: Das Kreuz nehmen.
+[961]    72 Wolgabulgarien und Byzantinisches Reich schließen ein Handelsabkommen.
+[961]    72 Capitanata ergibt sich nach 3 Runden Belagerung dem Byzantinischen Reich.
+[961]    72 Das Bulgarische Reich erobert Thessalien vom Byzantinischen Reich.
+[961]    72 Beroë: Die Verteidiger sind geschlagen, doch die Stadt hält stand. Die Belagerung beginnt. Sturm erst nach 1 Runden Belagerung.
+[961]    72 Das Bulgarische Reich schlägt die Verteidiger von Thrakien. Die Stadt hält noch, die Belagerung beginnt.
+[961]    72 Spoleto kann zur Großstadt aufsteigen.
+[961]    72 Lucera kann zur Großstadt aufsteigen.
+[961]    72 Bonifacio kann zur Großstadt aufsteigen.
+[961]    72 Georgien gelingt als erstem Reich der Durchbruch „Städtebünde“.
+[961]    72 ⚠ Litauen fordert Emilia zurück. Groll 62 (Rückeroberung, Heilige Stätte, Anderer Glaube). Ohne Zugeständnis droht Krieg.
+[961]    72 Pest ist abgeklungen. 36 Orte waren betroffen.
+[961]    73 Wolgabulgarien bietet einen Lieferauftrag an: 5 Geschirr für 44 Gold.
+[961]    73 Abbasiden rufen zum Dschihad gegen Zagwe auf: In Kairo leben Glaubensbrüder unter fremder Herrschaft.
+[961]    73 Geburt im Herrscherhaus: ein Sohn, Georgios.
+[961]    73 Nordsardinien hat die Kultur der Griechen angenommen.
+[961]    73 Das Bulgarische Reich beherrscht das Ionische Meer.
+[961]    74 Vorzeichen: Der Streit um die Krone. Am unruhigsten ist es in Abydos, Pergamon, Konstantinopel und Nikaia. Noch etwa 8 Runden.
+[961]    74 Thessalien ergibt sich nach 3 Runden Belagerung dem Byzantinischen Reich.
+[961]    74 Herbst: Jahrmärkte in 1 Stadt. Steuern +10 % und Ordnung +1 in dieser Runde.
+[961]    74 ⚠ Die Koalition gegen dich rüstet zum Krieg: Serbien, Bulgarisches Reich, Georgien, Fatimiden, Abbasiden, Litauen marschieren in 2 Runden los. Gold für einzelne Mitglieder, ein Kongress oder ein starkes Heer an der Grenze helfen.
+[961]    74 ⚠ Das Bulgarische Reich fordert Thessalien zurück. Groll 62 (Rückeroberung, Lange Grenze, Schlechte Beziehung). Ohne Zugeständnis droht Krieg.
+[961]    74 Rom: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[961]    74 Rieti: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[961]    74 Bojano: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[961]    74 Neapel: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[961]    74 Bologna: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[961]    74 Terranova: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[961]    74 Bonifacio: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[961]    74 Smyrna: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[961]    74 Pergamon: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[961]    74 Athen: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[961]    74 Thessaloniki: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[961]    75 Das Bulgarische Reich beansprucht Pontische Steppe.
+[961]    75 Đại Việt ist untergegangen.
+[961]    75 Überfall auf die Handelsroute nach Wolgabulgarien (Unruhe am Weg, feindliche Heere): Diese Runde gehen Handelsgewinn und Importe auf dieser Route verloren.
+[961]    75 Romanos aus dem Haus der Lakapenen ist volljährig: Gerecht.
+[961]    75 Pergamon kann zur Stadt aufsteigen.
+[961]    75 Römisches Tuszien hat die Kultur der Griechen angenommen.
+[961]    75 Auftrag verfallen: Heerlager I in Troas.
+[961]    75 Berichte der Statthalter: 3 Provinzen, 0 Bauprojekte seit dem letzten Bericht.
+[961]    76 Den Bauern in Prilep fehlt Nahrung. In 2 Runden werden sie unzufrieden.
+[961]    76 Ioannes Kurkuas (Legio I) gilt jetzt als „Städtebezwinger“: Feindliche Garnisonen zählen 20 % weniger.
+[961]    76 Benevent ergibt sich nach 3 Runden Belagerung dem Byzantinischen Reich.
+[961]    76 Benevent kann zur Großstadt aufsteigen.
+[961]    76 Neue Bauweise: 2 Gebäude (Waffenhof) sind nach dem Vorbild der Nachbarn modernisiert.
+[961]    76 Korsika hat die Kultur der Griechen angenommen.
+[961]    76 Serbien erklärt dem Byzantinischen Reich den Krieg.
+[961]    76 Das Bulgarische Reich erklärt dem Byzantinischen Reich den Krieg.
+[961]    76 Georgien erklärt dem Byzantinischen Reich den Krieg.
+[961]    76 Fatimiden erklären dem Byzantinischen Reich den Krieg.
+[961]    76 Abbasiden erklären dem Byzantinischen Reich den Krieg.
+[961]    76 Litauen erklärt dem Byzantinischen Reich den Krieg.
+[961]    76 Die Koalition zieht in den Krieg: Serbien, Bulgarisches Reich, Georgien, Fatimiden, Abbasiden, Litauen gegen das Byzantinische Reich.
+[961]    76 Auftrag erfüllt: 18 Bürgerorte. +150 Gold, Ordnung +1 für 10 Runden.
+[961]    77 Dscha'far herrscht nun über die Fatimiden. Der Hof gilt als vorsichtig, nicht mehr als händlerisch.
+[961]    77 Flotte I (Bulgarisches Reich) blockiert den Hafen von Capitanata.
+[961]    77 Flotte I (Abbasiden) blockiert den Hafen von Benevent.
+[961]    77 Wolgabulgarien bietet einen Lieferauftrag an: 6 Geschirr für 48 Gold.
+[961]    77 Neue Bauweise: 3 Gebäude (Kathedrale) sind nach dem Vorbild der Nachbarn modernisiert.
+[961]    77 Molise hat die Kultur der Griechen angenommen.
+[961]    77 ⚠ Serbien fordert Mark Tuszien zurück. Groll 83 (Rückeroberung, Schlechte Beziehung, Furcht vor deiner Macht). Ohne Zugeständnis droht Krieg.
+[961]    77 Auftrag erfüllt: Schatz von 35200 Gold. Steuern +10 % für 10 Runden.
+[961]    78 Ioannes Kurkuas (Legio I) erwirbt sich Ruhm und trägt nun den Ehrentitel „Bewährter Heerführer“. Kampfkraft des Heeres +2 %.
+[961]    78 Ioannes Kurkuas (Legio I) steigt auf Stufe 4 und gilt nun als „Gewaltmärsche“.
+[961]    78 Apulien ergibt sich nach 3 Runden Belagerung dem Byzantinischen Reich.
+[961]    78 Du bist jetzt Herr von Süditalien: Steuern +8 % und Ordnung +0,5 in der Provinz.
+[961]    78 Min ist untergegangen.
+[961]    78 Herbst: Jahrmärkte in 2 Städten. Steuern +10 % und Ordnung +1 in dieser Runde.
+[961]    78 Trani kann zur Großstadt aufsteigen.
+[961]    78 Emilia hat die Kultur der Griechen angenommen.
+[961]    78 Die Gesandten der Italiener reisen enttäuscht ab: Ihr Wunsch (Steuernachlass) blieb ohne Antwort.
+[961]    78 ⚠ Die Italiener wollen sich lossagen: In 4 Runden fallen ihre Orte ab, wenn ihre Zufriedenheit nicht über +30 steigt. Ein Wunsch gewähren oder ihre Identität achten hilft.
+[961]    79 Der Streit um die Krone: noch etwa 3 Runden. Noch ist nichts vorbereitet.
+[961]    79 Papst Clemens ist gestorben. Sein Nachfolger heißt Bonifatius.
+[961]    79 Athen kann zur Großstadt aufsteigen.
+[961]    80 Basilikata ergibt sich nach 3 Runden Belagerung dem Byzantinischen Reich.
+[961]    80 Überfall auf die Handelsroute nach Wolgabulgarien (feindliche Heere): Diese Runde gehen Handelsgewinn und Importe auf dieser Route verloren.
+[961]    80 Neue Bauweise: 2 Gebäude (Waffenhof) sind nach dem Vorbild der Nachbarn modernisiert.
+[961]    80 Kampanien hat die Kultur der Griechen angenommen.
+[961]    80 Berichte der Statthalter: 3 Provinzen, 0 Bauprojekte seit dem letzten Bericht.
+[961]    81 Georgios aus dem Haus der Lakapenen ist volljährig: Gerecht.
+[961]    81 Potenza ist jetzt eine Stadt.
+[961]    81 Neue Bauweise: 2 Gebäude (Kathedrale) sind nach dem Vorbild der Nachbarn modernisiert.
+[961]    81 ⚠ Fatimiden fordern Korsika zurück. Groll 71 (Rückeroberung, Schlechte Beziehung, Anderer Glaube). Ohne Zugeständnis droht Krieg.
+[961]    81 Auftrag erfüllt: Plattenpanzer erforschen. Forschung +15 % für 10 Runden.
+[961]    82 Gegenkönig Manuel erklärt dem Byzantinischen Reich den Krieg.
+[961]    82 Das Bulgarische Reich beansprucht Wolga und Ural.
+[961]    82 Das Bulgarische Reich erhebt sich zum Königreich Rus.
+[961]    82 Der Streit um die Krone: Abydos, Pergamon, Konstantinopel, Nikaia und Sardes folgen Manuel.
+[961]    82 Auch Fatimiden zerbricht an den Rändern: Kutaissi, Tiflis und Tmutarakan folgen Badr.
+[961]    82 Mysien ergibt sich nach 3 Runden Belagerung dem Byzantinischen Reich.
+[961]    82 Herbst: Jahrmärkte in 2 Städten. Steuern +10 % und Ordnung +1 in dieser Runde.
+[961]    82 Georgien gelingt als erstem Reich der Durchbruch „Renaissance“.
+[961]    82 Die Koalition gegen das Byzantinische Reich löst sich auf. Nach langen Jahren gehen die Partner wieder eigene Wege.
+[961]    82 Die Fürsten der Italiener zögern noch. Ihr Groll bleibt.
+[961]    83 Wolgabulgarien ist untergegangen.
+[961]    83 Auftrag erfüllt: Schatz von 40400 Gold. Steuern +10 % für 10 Runden.
+[961]    84 Kurultai am Onon: Temüdschin wird zum Dschingis Khan ausgerufen. Die Mongolen vereinen die Steppe.
+[961]    84 Lydien ergibt sich nach 3 Runden Belagerung dem Byzantinischen Reich.
+[961]    85 Nikephoros Kurkuas (Logothet der Staatskasse) wird alt und kränkelt.
+[961]    85 Wikinger sind untergegangen.
+[961]    85 Basileios ist gestorben. Romanos besteigt den Thron des Byzantinischen Reichs.
+[961]    85 Neapel kann zur Großstadt aufsteigen.
+[961]    85 Die Mongolen: Mongolen fallen in Jaik, Itil, Wolgasteppe, Kaspische Steppe ein.
+[961]    85 Auftrag verfallen: Neuer Handelspartner.
+[961]    85 Große Flut in Genua (Königreich Frankreich).
+[961]    85 Berichte der Statthalter: 3 Provinzen, 0 Bauprojekte seit dem letzten Bericht.
+[961]    86 Ioannes Kurkuas (Legio I) erwirbt sich Ruhm und trägt nun den Ehrentitel „Held des Reiches“. Kampfkraft des Heeres +4 %.
+[961]    86 Opsikion ergibt sich nach 3 Runden Belagerung dem Byzantinischen Reich.
+[961]    86 Herbst: Jahrmärkte in 2 Städten. Steuern +10 % und Ordnung +1 in dieser Runde.
+[961]    86 Terranova kann zur Großstadt aufsteigen.
+[961]    87 Adelasia herrscht nun über das Königreich Sizilien. Der Hof gilt als bündnisfreudig, nicht mehr als misstrauisch.
+[961]    87 Maisur herrscht nun über die Fatimiden. Der Hof gilt als friedliebend, nicht mehr als vorsichtig.
+[961]    87 Birutė herrscht nun über Litauen. Der Hof gilt als friedliebend, nicht mehr als händlerisch.
+[961]    87 Den Bürgern in Nikaia fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[961]    87 Der Kreuzzug gegen die Fatimiden endet ohne Sieg.
+[961]    87 Dschihad siegreich: Abbasiden halten Kairo.
+[961]    87 ⚠ Litauen fordert Emilia zurück. Groll 66 (Rückeroberung, Anderer Glaube, Furcht vor deiner Macht). Ohne Zugeständnis droht Krieg.
+[961]    88 Ioannes Kurkuas (Legio I) steigt auf Stufe 5, legt die Schwäche „Trinker“ ab.
+[961]    88 Troas ergibt sich nach 3 Runden Belagerung dem Byzantinischen Reich.
+[961]    88 Der Papst belegt Angelsachsen mit dem Kirchenbann. Katholische Reiche dürfen es ohne Rufverlust angreifen.
+[961]    89 Gaucher herrscht nun über das Königreich Frankreich. Der Hof gilt als händlerisch, nicht mehr als opportunistisch.
+[961]    89 Den Bürgern in Abydos fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[961]    89 Nikaia: Die Bürger sind unzufrieden, es fehlt Nachschub.
+[961]    89 Das Bulgarische Reich verliert den Anspruch auf Wolga und Ural.
+[961]    89 Die Tang-Dynastie ist untergegangen.
+[961]    89 ⚠ Das Bulgarische Reich fordert Thessalien zurück. Groll 100 (Rückeroberung, Lange Grenze, Schlechte Beziehung). Ohne Zugeständnis droht Krieg.
+[961] PASS Rom lebt nach 20 Runden  40
+[961] PASS Meldungen ohne undefined
+[961] PASS Reichsnamen gebeugt  []
+[962] PASS Spielstand lädt in Epoche 2  {"t":90,"titel":"Basileus der Rhomäer"}
+[1006] Bild c weit
+[1030] Bild c stadt
+[1053] Bild c ort
+[1070] Bild c reg
+[1071] PASS Keine Warnungen  []
+[1071] 24 von 24 bestanden
+ENDE 0 nach 1075 s
