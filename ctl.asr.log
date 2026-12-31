@@ -1,0 +1,8 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/430 [00:00<?, ?it/s]Loading weights: 100%|██████████| 430/430 [00:00<00:00, 7213.71it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 14296.87it/s]
+/tmp/w/lib/python3.12/site-packages/torch/nn/functional.py:6960: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+ctl_leit_s55.flac Schilde hoch! 355 mann 1.0 weib 0.0 aehnl 1.0
+ctl_leit_tief.flac Süden, hoch! 305 mann 1.0 weib 0.0 aehnl 0.93
+ctl_weiblich_r1.flac Haltet Stand! Keiner weicht zurück! 437 mann 0.35 weib 0.64 aehnl 0.71

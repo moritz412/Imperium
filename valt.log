@@ -1,0 +1,35 @@
+[0;93m2026-12-31 13:05:47.469523583 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+ 
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files:  25%|██▌       | 1/4 [00:00<00:00,  6.50it/s]Fetching 4 files: 100%|██████████| 4/4 [00:04<00:00,  1.16s/it]Fetching 4 files: 100%|██████████| 4/4 [00:04<00:00,  1.16s/it]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+valt_ref_s101 1.92 s Audio in 12 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+valt_ref_s102 1.92 s Audio in 12 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+valt_ref_s103 2.48 s Audio in 16 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+valt_ref_s104 1.92 s Audio in 12 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+valt_ref_s105 2.32 s Audio in 15 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+valt_ref_s106 1.92 s Audio in 12 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+valt_ref_s107 2.08 s Audio in 13 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+valt_ref_s108 1.92 s Audio in 12 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+valt_ref_s109 1.68 s Audio in 11 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+valt_ref_s110 2.0 s Audio in 13 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+valt_ref_s111 1.92 s Audio in 12 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+valt_ref_s112 2.64 s Audio in 17 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+valt_ref_s113 2.32 s Audio in 15 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+valt_ref_s114 2.4 s Audio in 15 s

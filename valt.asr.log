@@ -1,0 +1,19 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/430 [00:00<?, ?it/s]Loading weights: 100%|██████████| 430/430 [00:00<00:00, 4970.35it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 16536.26it/s]
+/tmp/w/lib/python3.12/site-packages/torch/nn/functional.py:6960: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+valt_ref_s101.flac Schilde hoch! Haltet Stand! 297 mann 1.0 weib 0.0 aehnl 0.79
+valt_ref_s102.flac Schiene hoch! Haltet Stand! 279 mann 1.0 weib 0.0 aehnl 0.65
+valt_ref_s103.flac Schilder hoch! Haltet Stand! 214 mann 1.0 weib 0.0 aehnl 0.67
+valt_ref_s104.flac Schilde hoch! Haltet Stand! 232 mann 1.0 weib 0.0 aehnl 0.82
+valt_ref_s105.flac Schilde hoch! Haltet Stand! 261 mann 1.0 weib 0.0 aehnl 0.77
+valt_ref_s106.flac Schilde hoch! Haltet Stand! 333 mann 1.0 weib 0.0 aehnl 0.63
+valt_ref_s107.flac Schilde hoch! Haltet Stand! 352 mann 1.0 weib 0.0 aehnl 0.84
+valt_ref_s108.flac Schilder hoch! Haltet Stand! 301 mann 1.0 weib 0.0 aehnl 0.81
+valt_ref_s109.flac Schilde hoch! Haltet Stand! 281 mann 1.0 weib 0.0 aehnl 0.74
+valt_ref_s110.flac Schilde hoch! Haltet Stand! 325 mann 1.0 weib 0.0 aehnl 0.58
+valt_ref_s111.flac Schilder hoch! Haltet Stand! 309 mann 1.0 weib 0.0 aehnl 0.66
+valt_ref_s112.flac Schilde hoch! Haltet Stand! 282 mann 1.0 weib 0.0 aehnl 0.8
+valt_ref_s113.flac Schilde hoch, haltet stand! 239 mann 1.0 weib 0.0 aehnl 0.56
+valt_ref_s114.flac Schilde hoch! Haltet Stand! 342 mann 1.0 weib 0.0 aehnl 0.81
