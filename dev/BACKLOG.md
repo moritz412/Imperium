@@ -120,7 +120,7 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
 - Besondere Orte: Flut, abziehendes Lager, Vorhof als Falle: Ideen aus der Recherche zu Südostasien, der Steppe und China.
 
 ## Zuletzt erledigt
-- **v533 (erledigt):** Donjon-Burg (burgarten_t, burgkampf_t, burgtor_t), Alcázar-Graben, Scheinflucht (scheinflucht_t), Wall innen, Republik und Gemahlin (republik_t). Offen: im Jurtenlager hängt manchmal ein Trupp Plänkler (2 von 8 Läufen, schon vor v533, `feldlager_t`)
+- **v534 (erledigt):** Donjon-Burg (burgarten_t, burgkampf_t, burgtor_t), Alcázar-Graben, Scheinflucht (scheinflucht_t), Wall innen, Republik und Gemahlin (republik_t). Offen: im Jurtenlager hängt manchmal ein Trupp Plänkler (2 von 8 Läufen, schon vor v534, `feldlager_t`)
 - **GEPLANT, eigenes Projekt nach der Grafikrunde (Moritz 29.12.): Three.js von r128 auf den aktuellen Stand.** Zuerst nur WebGL2, WebGPU erst danach (Safari ab iPadOS 26).
   Nutzen: gepflegter Code, einheitliche Farb- und Lichtberechnung, Weg zu WebGPU; schöner wird das Bild davon allein nicht. Risiken laut Migrationsliste: Farbverwaltung (r152), Lichtstärken (r155),
   klassische Skriptdatei entfällt (r161), Schatten (r182); im Quelltext 57 Nennungen von `ShaderMaterial`, 48 von `onBeforeCompile`. In eigenem Zweig, mit Bildvergleich vorher/nachher, Städte Roms und Limes getrennt.
@@ -130,6 +130,7 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
   2. Reiter werden unterwegs abgefangen: `kampfTick` (015) wertet jeden Feind unter 6 m als Kontakt, auch wenn er nicht das Ziel ist.
   3. Schützen halten gegen Speerträger viel zu lange stand, Drücken dauert allgemein zu lange (Moralwerte MV_* in 014).
   4. Wetter in der Freien Schlacht: normal → Schnee → normal lässt den Schnee liegen (098_freie_schlacht, `freiGel`).
+- **v533 (erledigt):** Grossmaechte, Thronfolge in Republiken
 - **v532 (erledigt):** Lageroptik, Tuerme, Mauerkampf und Enge (enge_t, lager_wand_t, turm_t)
 - **v531 (erledigt):** Schlachtstimmen eingebaut (rufe_t)
 - **v531 (erledigt):** x
@@ -250,9 +251,8 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
 Erledigt heute: Ausfall, Unterminieren, Übergabe, doppelter Ring, Scheinflucht, Bautrupps, Erobern nach Epochen, Truppenrollen, Kessel, Namen je Epoche, Meere, Flüsse, Geistesblitze, Personen am Hof, Bilder je Kulturraum, Lageroptik, Wachtürme, Mauerkampf und Enge, Schlachtrufe, Ladeschirm.
 Offen, nach Wichtigkeit:
 - Rückmeldungen vom iPad zuerst.
-- Großreiche bleiben mit 7 bis 17 % kleiner als das Ziel (20 bis 35 %). Am 31.12. abends nicht angefasst: Die Hebel aus `docs/erobern_hebel.md` sind ausgereizt. Moritz fragen, ob das Ziel sinken oder die Regel stärker eingreifen soll.
 - Azteken und Nordamerika brauchen bessere Gemälde.
 - schlachtton_t 10 von 12, bautrupps_t hängt vom Zufall ab.
 - Danach: Schlachtoberfläche an die neuen Menüs angleichen, Seeschlacht.
 Arbeitsweise (Moritz 31.12.: „wieder super ineffizient“): höchstens zwei Agenten, kleine Schritte, Messreihen nur bei Balance.
-Mit v533 erledigt (31.12. abends): Alcázar-Graben, Scheinflucht mit Wirkung, Stufen am römischen Wall, Republik wählt ihr Oberhaupt, chinesische Gemahlin, Burg mit Donjon für Frankreich (England hat die Ringburg, jetzt auch die Angelsachsen).
+Mit v534 erledigt (31.12. abends): Alcázar-Graben, Scheinflucht mit Wirkung, Stufen am römischen Wall, Republik wählt ihr Oberhaupt, chinesische Gemahlin, Burg mit Donjon für Frankreich (England hat die Ringburg, jetzt auch die Angelsachsen).
