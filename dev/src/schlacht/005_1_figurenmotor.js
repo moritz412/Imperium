@@ -70,8 +70,8 @@ const DUENN_AN=BQ.get('duenn')!=='0',UDUENN={value:0};   // halbe Mindestbreite 
 /* iPad und Handy: Nach dem Hochladen wird die Kopie im Hauptspeicher frei (nach einem Grafikverlust wird die Seite ohnehin neu geladen) */
 function loslassen(t){if(KNAPP)t.onUpdate=()=>{const b=t.image;t.onUpdate=null;if(b&&b.getContext)b.width=b.height=0;t.image={width:1,height:1,depth:1};};return t;}
 let BLOCK=0;const GEW={value:null},WERK={value:null};   // Zeilen je Haltungsblock (b2_zivil); Webstruktur fuer Stoff in der Naehe (pc/figur2/gewebe.py, Vorlage KI-erzeugt mit Gemini)
-/* Bewegungstextur; „niedrig“ und „mittel“ in halber Genauigkeit (halber Speicher, höchstens rund 1 mm Abweichung), „hoch“ unverändert genau */
-function bewegungsTextur(A){const halb=BILD_STUFE==='niedrig'||BILD_STUFE==='mittel';let D=A.f;
+/* Bewegungstextur; „niedrig“ in halber Genauigkeit (halber Speicher, höchstens rund 1 mm Abweichung), „mittel“ und „hoch“ unverändert genau */
+function bewegungsTextur(A){const halb=BILD_STUFE==='niedrig';let D=A.f;
   if(halb){const I=new Int32Array(D.buffer,D.byteOffset,D.length);D=new Uint16Array(I.length);for(let i=0;i<I.length;i++){const x=I[i],e=(x>>>23&255)-112;D[i]=x>>>16&32768|(e<=0?0:Math.min(31743,(e<<10|x>>>13&1023)+(x>>>12&1)));}}
   const t=new THREE.DataTexture(D,A.w,A.h,THREE.RGBAFormat,halb?THREE.HalfFloatType:THREE.FloatType);t.minFilter=t.magFilter=THREE.NearestFilter;t.generateMipmaps=false;t.flipY=false;t.needsUpdate=true;return loslassen(t);}
 function bewegung(d,b64){if(d.block)BLOCK=d.block;   // b2_*.json -> Animations-Textur (3 Zeilen je Knochen, three-Achsen) wie bisher

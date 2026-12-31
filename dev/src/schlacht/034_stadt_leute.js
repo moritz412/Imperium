@@ -17,7 +17,7 @@ async function laden(){
   const d=await(await holFest(basis+'b2_zivil.json')).json(),A=F2.bewegung(d,b64);
   const tx=F2.bewegungsTextur(A);
   clips={};for(const c of d.clips)clips[c.n]=c;const anim={value:tx},gr={value:new THREE.Vector2(A.w,A.h)};
-  netze=[];for(const id of KITS){const[pk,tex]=await Promise.all([holFest(basis+'f2_'+id+'.json').then(r=>{if(!r.ok)throw new Error('Figur fehlt: '+id);return r.json();}),F2.texturen(basis+'f2_'+id,HANDY||KNAPP&&BILD_STUFE!=='hoch'&&BILD_STUFE!==''?.5:1)]);TEXS.push(tex.a,tex.n,tex.r);
+  netze=[];for(const id of KITS){const[pk,tex]=await Promise.all([holFest(basis+'f2_'+id+'.json').then(r=>{if(!r.ok)throw new Error('Figur fehlt: '+id);return r.json();}),F2.texturen(basis+'f2_'+id,HANDY||KNAPP&&BILD_STUFE==='niedrig'?.5:1)]);TEXS.push(tex.a,tex.n,tex.r);
     const mat=F2.material({tex,anim,gr,zeit:ZEIT,pal:PAL,palN:FARBEN.length,mensch:true,zivil:true,glatt:id==='Z_frau'||id==='Z_matrone'});GMATS.push(mat,mat.userData.depth);
     netze.push([0,1,2].map(st=>{const g=F2.geometrie(pk.stufen[st],b64);for(const k of['aAnim','aAnimAlt','aLoop','aTon']){g.setAttribute(k,new THREE.InstancedBufferAttribute(new Float32Array(CAP*4),4));g.attributes[k].setUsage(THREE.DynamicDrawUsage);}
       const m=new THREE.InstancedMesh(g,mat,CAP);m.frustumCulled=false;m.count=0;m.customDepthMaterial=mat.userData.depth;m.castShadow=st<1;m.receiveShadow=false;m.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(CAP*3).fill(1),3);m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);m.layers.enable(2);scene.add(m);return m;}));}
