@@ -32,8 +32,8 @@ function frame(t){
   try{KF.zeichnen(t);}catch(e){}
   {const c0=performance.now();KNB.zeichne(scene,camera,true);try{FPSMON.tick(performance.now(),performance.now()-c0);}catch(e){}}
   try{placeRealmLabels();}catch(e){}
-  const showNames=CAM.d<15;
-  PLAB.forEach((el,i)=>{if(!isAct(i)||!isKnown(i)||(!showNames&&!PROV_DEF[i].cap)){el.style.visibility='hidden';return;}const c=CAP[i];placeEl(el,c.x,c.hd+(PROV_DEF[i].cap?0.75:0.6),c.z);});
+  const showNames=CAM.d<KARTE_FERN;
+  PLAB.forEach((el,i)=>{const m=PMARK[i]|0;if(!isAct(i)||!isKnown(i)||(!showNames&&!m)){el.style.visibility='hidden';return;}el.classList.toggle('nur',!showNames&&m===1);const c=CAP[i];placeEl(el,c.x,c.hd+(m===2?0.75:0.6),c.z);});
   for(const T of TOWNL){if(!showNames||CAM.d>11||PCENTER[T.pi].th!==CAM.th){T.el.style.visibility='hidden';continue;}placeEl(T.el,T.x,T.y,T.z);}
   placeChips();
   for(const t2 of FLT.values()){if(!t2.g.visible)continue;const p=t2.g.position;placeEl(t2.chip,p.x,p.y+0.75,p.z);}

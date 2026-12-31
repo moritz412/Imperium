@@ -132,6 +132,7 @@ function syncRealmLabels(){if(!S||typeof labelsEl==='undefined')return;try{syncH
   if(MAPMODE==='reg'){for(const K of KLIST){const ps=K.r.flatMap(r=>REG[r].provs).filter(i=>isAct(i)&&isKnown(i));if(ps.length>=3&&K.r.length>1){const h=S.titles&&S.titles.k[K.id];parts.push({kind:'k',ps,text:kName(K),f:h||null});}}
     for(const R of REGION_LIST){const ps=R.provs.filter(i=>isAct(i)&&isKnown(i));if(ps.length)parts.push({kind:'r',ps,text:R.name,f:S.titles&&S.titles.r[R.id]||null});}}
   else for(const f of PLAYABLE){if(f==='horde'||!alive(f)||!knows(f))continue;const cs=realmComps(f).sort((a,b)=>b.length-a.length);cs.forEach((c,k)=>{if(c.length<(k===0?1:3))return;parts.push({kind:'f',ps:c,text:FACTIONS[f].name,f,nem:f===nf,me:f===S.player,sub:MAPMODE==='dip'&&f!==S.player&&typeof attOf==='function'?(atWar(S.player,f)?'Krieg':isAlly(S.player,f)?'Bündnis':attOf(f).n)+(dip(S.player,f).trade?' · Handel':''):null});});}
+  if(MAPMODE!=='reg')try{provNamen(parts);}catch(e){console.warn('Provinznamen',e);}
   const sig=MAPMODE+'|'+parts.map(p=>p.kind+p.text+(p.f||'')+p.ps.length+':'+p.ps[0]+(p.nem?'!':'')+(p.sub||'')).join('|');if(sig===rlabSig)return;rlabSig=sig;
   RLAB.forEach(l=>l.el.remove());RLAB.length=0;
   for(const p of parts){const g=labelGeom(p.ps),el=document.createElement('div');el.className='rlabel '+p.kind+(p.nem?' nem':'')+(p.me?' me':'');
@@ -139,14 +140,14 @@ function syncRealmLabels(){if(!S||typeof labelsEl==='undefined')return;try{syncH
     RLAB.push({...g,el,kind:p.kind,th:PCENTER[p.ps[0]].th,n:p.text.length+(p.nem?2:0)});}}
 const RLV1=new THREE.Vector3(),RLV2=new THREE.Vector3();
 function placeRealmLabels(){try{placeHolyMarks();placeHanMarks();}catch(e){}if(!RLAB.length)return;const d=CAM.d,fade=clamp((d-4.2)/3.5,0,1),W=innerWidth,H=innerHeight;
-  for(const l of RLAB){let vis=l.th===CAM.th&&(l.kind==='r'?d>2.5&&d<18:fade>0.02);
+  for(const l of RLAB){let vis=l.th===CAM.th&&(l.kind==='p'?d>=KARTE_FERN:l.kind==='r'?d>2.5&&d<18:fade>0.02);
     if(vis){const ax=l.ux*l.L*0.5,az=l.uz*l.L*0.5;RLV1.set(l.x-ax,0.25,l.z-az).project(camera);RLV2.set(l.x+ax,0.25,l.z+az).project(camera);
       if(RLV1.z>1||RLV2.z>1)vis=false;else{
         const x1=(RLV1.x+1)/2*W,y1=(1-RLV1.y)/2*H,x2=(RLV2.x+1)/2*W,y2=(1-RLV2.y)/2*H,len=Math.hypot(x2-x1,y2-y1);
         let an=Math.atan2(y2-y1,x2-x1);if(an>Math.PI/2)an-=Math.PI;if(an<-Math.PI/2)an+=Math.PI;an=clamp(an,-0.38,0.38);
-        const mn=l.kind==='r'?10:12,mxs=l.kind==='f'?44:l.kind==='k'?46:24,fs0=len/(l.n*0.98),fs=clamp(fs0,mn,mxs),cx=(x1+x2)/2,cy=(y1+y2)/2;
+        const mn=l.kind==='r'?10:l.kind==='p'?9.5:12,mxs=l.kind==='f'?44:l.kind==='k'?46:l.kind==='p'?17:24,fs0=len/(l.n*0.98),fs=clamp(fs0,mn,mxs),cx=(x1+x2)/2,cy=(y1+y2)/2;
         if(fs0<mn*0.55||cx<-300||cx>W+300||cy<-120||cy>H+120)vis=false;
-        else{l.el.style.fontSize=fs.toFixed(1)+'px';l.el.style.opacity=(l.kind==='r'?0.9:l.kind==='k'?0.9:0.82*fade).toFixed(2);l.el.style.transform=`translate(${cx.toFixed(1)}px,${cy.toFixed(1)}px) translate(-50%,-50%) rotate(${an.toFixed(3)}rad)`;}}}
+        else{l.el.style.fontSize=fs.toFixed(1)+'px';l.el.style.opacity=(l.kind==='r'||l.kind==='p'?0.9:l.kind==='k'?0.9:0.82*fade).toFixed(2);l.el.style.transform=`translate(${cx.toFixed(1)}px,${cy.toFixed(1)}px) translate(-50%,-50%) rotate(${an.toFixed(3)}rad)`;}}}
     l.el.style.visibility=vis?'visible':'hidden';}}
 function nemCardHtml(){const f=nemF();if(!f)return'';const d=dip(S.player,f),C=S.nem.camp;
   return`<div class="nemcard"><span class="crest" style="${cst(f)}"></span><div><span class="eyebrow">Erzfeind</span><b>${esc(FACTIONS[f].name)}</b><small>${esc(mainTitle(f))} · ${d.st==='war'?`<span style="color:var(--danger)">Krieg</span>${C?` · Feldzug von ${esc(C.g)} gegen ${esc(PROV_DEF[C.t].name)}`:''}`:`Frieden · Kriegsgefahr ${Math.round(Math.min(12,S.nem.ten||0)/12*100)} %`}</small></div><button class="btn" data-nemopen>Ansehen</button></div>`;}
