@@ -255,7 +255,7 @@ Erledigt heute: Ausfall, Unterminieren, Übergabe, doppelter Ring, Scheinflucht,
 Offen, nach Wichtigkeit:
 - Rückmeldungen vom iPad zuerst.
 - Azteken und Nordamerika brauchen bessere Gemälde.
-- schlachtton_t 10 von 12, bautrupps_t hängt vom Zufall ab.
-- Danach: Schlachtoberfläche an die neuen Menüs angleichen, Seeschlacht.
+- bautrupps_t hängt vom Zufall ab (schlachtton_t mit v537 behoben).
+- Danach: Seeschlacht (Schlachtoberfläche mit v537 angeglichen).
 Arbeitsweise (Moritz 31.12.: „wieder super ineffizient“): höchstens zwei Agenten, kleine Schritte, Messreihen nur bei Balance.
 Mit v536 erledigt (31.12. abends): Alcázar-Graben, Scheinflucht mit Wirkung, Stufen am römischen Wall, Republik wählt ihr Oberhaupt, chinesische Gemahlin, Burg mit Donjon für Nord- und Westfrankreich, sonst Kegeldächer (England hat die Ringburg, jetzt auch die Angelsachsen).

@@ -59,11 +59,11 @@ function uiBauen(){
     bn.appendChild(b);BN[i]={el:b,bar:b.querySelector('.bb i'),vis:false,tf:'',op:-1,em:b.querySelector('em'),gz:b.querySelector('.gz'),gu:b.querySelector('.gz use'),zx:0,zy:0,ox:0,oy:0};
     if(u.side===0){
       const d=document.createElement('div');d.className='karte';
-      d.innerHTML=bildHTML(K,0)+'<button class="info" aria-label="Einzelheiten"><span>i</span></button><div class="ring"><i></i></div><div class="mk">✓</div><div class="gz"><svg viewBox="0 0 32 32"><use href="#gz0"/></svg></div><div class="zst"><svg><use href="#zs-steht"/></svg><span></span></div>'
+      d.innerHTML=bildHTML(K,0)+'<button class="info" aria-label="Einzelheiten"><span>i</span></button><div class="ring" role="img"><svg viewBox="0 0 32 32"><path d="M10 27V5m0 1c5-3 8 3 14 0v11c-6 3-9-3-14 0"/></svg></div><div class="mk">✓</div><div class="gz"><svg viewBox="0 0 32 32"><use href="#gz0"/></svg></div><div class="zst"><svg><use href="#zs-steht"/></svg><span></span></div>'
         +'<div class="band"><div class="n"></div><div class="stz"><div class="zbar"><i></i></div><b></b></div><div class="mud"><i></i></div></div>';
       kb.appendChild(d);
       d.querySelector('.n').textContent=u.name;
-      karten.push({i,d,ring:d.querySelector('.ring'),num:d.querySelector('.ring i'),zi:d.querySelector('.zst use'),zt:d.querySelector('.zst span'),
+      karten.push({i,d,ring:d.querySelector('.ring'),zi:d.querySelector('.zst use'),zt:d.querySelector('.zst span'),
         bar:d.querySelector('.zbar i'),gz:d.querySelector('.gz'),gu:d.querySelector('.gz use'),sn:d.querySelector('.stz b'),mu:d.querySelector('.mud i'),mk:d.querySelector('.mk')});
       langDruck(d,()=>{const jt=performance.now(),dp=KTIPP.i===i&&jt-KTIPP.t<380;KTIPP.i=i;KTIPP.t=jt;if(dp){KTIPP.t=0;infoId=-1;select(i);kameraHin(U[i]);return;}if(innerHeight<=500&&sel===i&&infoId!==i){infoId=i;return;}if(infoId>=0&&innerHeight<=500)infoId=-1;select(sel===i&&selM.size===1&&innerHeight>500?-1:i);},()=>select(i,true));   // Handy: das kleine i fehlt dort, zweites Antippen der gewählten Karte zeigt die Einzelheiten
       langDruck(d.querySelector('.gz'),()=>gruppeWaehlen(U[i].grp,i),()=>select(i,true));   // Zeichen: immer die ganze Gruppe
@@ -127,12 +127,12 @@ function fensterBauen(u){
   const gear=(E.waffen||E.ruestung||E.tier||E.rang)?'Waffen: '+STUFE_NAME[E.waffen]+' · Rüstung: '+STUFE_NAME[E.ruestung]+(E.rang?' · Rang: '+E.rangName:'')+(E.tier?' · aufgewertet (Stärke ×1,2)':''):'Waffen und Rüstung: einfach';
   e.innerHTML='<button class="x" aria-label="Schließen">×</button>'+bildHTML(K,u.side)+'<div class="w"><h3></h3><div class="sub"></div>'
     +'<div class="zl"><span>Mannschaft</span><b data-k="m"></b></div><div class="zl"><span>Angriff</span><b data-k="a"></b></div>'
-    +'<div class="zl"><span>Abwehr</span><b data-k="d"></b></div><div class="zl"><span>Moral</span><b data-k="o"></b></div><div class="zl"><span>Ausdauer</span><b data-k="f"></b></div>'
+    +'<div class="zl"><span>Abwehr</span><b data-k="d"></b></div><div class="zl"><span>Mut</span><b data-k="o"></b></div><div class="zl"><span>Ausdauer</span><b data-k="f"></b></div>'
     +'<div class="zl"><span>Tempo</span><b data-k="t"></b></div><div class="zl"><span>'+(K.fern||K.muske?'Reichweite':'Kampf')+'</span><b data-k="r"></b></div></div>'
     +'<p class="bs rs"></p><p class="fa"></p><p class="sub" style="flex-basis:100%;margin:0"></p><p class="bs"></p><p class="bs fw"></p><p class="bs fh"></p><p class="vl"></p>';
   e.querySelector('h3').textContent=u.name;
   e.querySelector('.w .sub').textContent='Kampagnenstärke '+fmt(E.str)+' · '+E.mann+' Mann';
-  e.querySelector('.fa').textContent=(u.gen?'Feldherr: '+u.gname+' · Aura '+AURA_R+' m (Moral hält besser, Sammeln, Anfeuern). ':'')+(E.faehigkeiten.length?E.faehigkeiten.join(' · ')+'. ':'')+gear;
+  e.querySelector('.fa').textContent=(u.gen?'Feldherr: '+u.gname+' · Aura '+AURA_R+' m (Mut hält besser, Sammeln, Anfeuern). ':'')+(E.faehigkeiten.length?E.faehigkeiten.join(' · ')+'. ':'')+gear;
   e.querySelector('p.sub').textContent='';
   e.querySelector('p.bs').textContent=(E.beschreibung||'')+(SZ&&SZ.kann(u)?' Setzschilde: Im Sturm führen sie Pavesen mit, die im Stand die meisten Pfeile von vorn abfangen.':'');
   formZeilen(u);
@@ -162,7 +162,7 @@ function hinweisLeeren(){clearTimeout(hinweisTm);HW.L.length=0;HW.j=HW.z=null;$(
 /* Gesten-Hilfe: Bit 1 wählen, 2 Ziel, 4 drehen; nur echte Finger zählen. OPT.hilfen===false schaltet sie ganz ab. */
 let HILFE=0;try{HILFE=+(localStorage.getItem('schlachtGesten')||0)||0;}catch(e){}
 function hilfeGetan(b){if(!window.event||(HILFE&b)===b)return;HILFE|=b;try{localStorage.setItem('schlachtGesten',HILFE);}catch(e){}hilfeZeigen();}
-function hilfeZeigen(){const e=$('hgesten'),an=phase==='aufstellung'&&OPT.hilfen!==false&&(HILFE&7)!==7&&$('lade').style.display==='none';klasse(e,'an',an);if(an)for(let k=0;k<3;k++)klasse(e.children[k],'weg',!!(HILFE&1<<k));}
+function hilfeZeigen(){const e=$('hgesten'),an=phase==='aufstellung'&&OPT.hilfen!==false&&(HILFE&7)!==7&&$('lade').style.display==='none'&&!$('ordn').classList.contains('an');/* erst die Ordnung, dann die Gesten */klasse(e,'an',an);if(an)for(let k=0;k<3;k++)klasse(e.children[k],'weg',!!(HILFE&1<<k));}
 /* Feindreihe: in der Schlacht eingeklappt */
 let FE_AUF=false;
 function feindeKlappen(auf){if(FE_AUF===auf)return;FE_AUF=auf;FLA.t=-1e9;uiAktualisieren();}
@@ -178,7 +178,9 @@ SYMB.feuerpfeil='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www
  SYMB.musk_salve=zk('M10 46h52M10 74h52M10 102h52M62 46l12-10M64 46h22M62 46l12 10M62 74l12-10M64 74h30M62 74l12 10M62 102l12-10M64 102h22M62 102l12 10');}   // drei Läufe feuern zugleich
 const tempoTxt=v=>v===.5?'½':fmt(v);
 function btnText(id,b,s){const e=$(id);txt(e.querySelector('b'),b);txt(e.querySelector('small'),s);}
-function btnZwei(id,A,B,k,s){const e=$(id),b=e.querySelector('b');if(b._z!==A+B){b._z=A+B;b._k=-1;b.className='zwei';b.innerHTML='<em></em><em></em>';b.children[0].textContent=A;b.children[1].textContent=B;}if(b._k!==k){b._k=k;b.children[0].classList.toggle('an',!k);b.children[1].classList.toggle('an',!!k);}txt(e.querySelector('small'),s);}   // Umschalter: beide Zustände stehen da, der geltende leuchtet (Moritz 28.12.: „läuft er oder rennt er?“)
+/* Ziel in einem Satz statt „Siedlung: 0/60 s“ (konzept_ui_gesamt 10 A) */
+function punktSatz(o,z){const ich=PK.seite===1,r=Math.ceil(z-PK.uhr),d=z===60?'eine Minute':z+' Sekunden';return PK.uhr>0?(ich?'Halte '+o+': noch '+r+' s':'Der Feind hält '+o+': noch '+r+' s'):ich?'Halte '+o+' '+d:'Lass keinen Feind an '+o;}
+function btnZwei(id,A,B,k,s){const e=$(id),b=e.querySelector('b');if(b._z!==A+B){b._z=A+B;b._k=-1;b.className='zwei';b.innerHTML='<em></em><em></em>';b.children[0].textContent=A;b.children[1].textContent=B;}if(b._k!==k){b._k=k;b.children[0].classList.toggle('an',!k);b.children[1].classList.toggle('an',!!k);}txt(e.querySelector('small'),s);}   // Umschalter: nur der geltende Zustand steht da, das Bild zeigt ihn mit (31.12., vorher beide)
 function btnBild(id,k){const e=$(id).querySelector('img');if(e&&e._k!==k){e._k=k;e.src=SYMB[k]||'';}}
 function btnMarke(id,t){const e=$(id).querySelector('i');if(e._m!==t){e._m=t;e.setAttribute('data-m',t);}}   // kleine Bronze-Marke am Symbol (Sekunden, Tempo)
 /* Namen ganz zeigen: erst kleiner setzen, nur notfalls an der Wortfuge trennen – nie abschneiden */
@@ -220,7 +222,7 @@ function uiAktualisieren(){
     hrefSet(k.zi,zs[0]);
     {const t=zs[1],still=t==='bereit',mun=/^(?:bereit|schießt) · (\d+)$/.exec(t);txt(k.zt,mun?mun[1]:t);klasse(k.zt,'wort',!mun);klasse(k.d.querySelector('.zst'),'still',still);klasse(k.d.querySelector('.zst'),'not',u.state==='flieht'||u.kessel);}   // „bereit“ ist der Normalfall und braucht kein Wort
     wid(k.mu,Math.min(1,u.muede*1.6)*100);{const ms=u.muede>.45?2:u.muede>.22?1:0;if(k.ms!==ms){k.ms=ms;k.mu.style.background=['#c9a24a','#d97a2b','#c0392b'][ms];k.d.title=['','müde','erschöpft'][ms];}}
-    if(k.m!==Math.round(m)){k.m=Math.round(m);k.ring.style.setProperty('--m',m);k.ring.style.setProperty('--mc',moralFarbe(u.morale));k.num.textContent=k.m;}
+    if(k.m!==Math.round(m)){k.m=Math.round(m);k.ring.style.setProperty('--m',m);k.ring.style.setProperty('--mc',moralFarbe(u.morale));k.ring.setAttribute('aria-label','Mut '+k.m);}
   }
   // Feindliste
   for(const f of feinde){
@@ -239,7 +241,7 @@ function uiAktualisieren(){
      if(u.state==='flieht')continue;const w=m*(.4+.6*Math.max(0,u.morale)/u.def.mor);if(u.side===0)p0+=w;else p1+=w;}
    if(BU&&BU.stand.finale&&BU.imTurm){if(WA.seite===0){m0+=BU.imTurm();p0+=BU.imTurm();}else{m1+=BU.imTurm();p1+=BU.imTurm();}}   // Die letzte Besatzung im Turm zählt mit (Moritz' Bild 28.12.: „0“, obwohl 21 Mann den Turm hielten)
    txt($('kR'),String(m0));txt($('kK'),String(m1));wid($('kBar'),p0+p1>0?p0/(p0+p1)*100:50);
-   if(PK){$('kPkt').style.display='block';if(BU)txt($('kPktT'),BU.leiste());else if(ZIT&&ZIT.an)txt($('kPktT'),ZIT.leiste());else txt($('kPktT'),(WA?'Marktplatz: ':'Siedlung: ')+Math.floor(PK.uhr)+'/'+PK.zeit+' s');wid($('kPktB'),PK.uhr/PK.zeit*100);}
+   if(PK){$('kPkt').style.display='block';if(BU)txt($('kPktT'),BU.leiste());else if(ZIT&&ZIT.an)txt($('kPktT'),ZIT.leiste());else txt($('kPktT'),punktSatz(WA?'den Marktplatz':'die Siedlung',PK.zeit));wid($('kPktB'),PK.uhr/PK.zeit*100);}
    if(BU)BU.knopf();if(ZIT)ZIT.knopf();
    txt($('kZeit'),fmtZeit(schlachtZ));txt($('kTempo'),pausiert?'Pause':[WET!=='klar'?WET[0].toUpperCase()+WET.slice(1):'',tempoV!==1?tempoTxt(tempoV)+'× Tempo':''].filter(Boolean).join(' · '));}
   // Einheitenfenster
@@ -273,7 +275,7 @@ function uiAktualisieren(){
   {const fk=phase==='schlacht'&&finteKann(hz);$('bFinte').hidden=!fk;if(fk){const g=finteGrund(hz);SYMB.finte=FINTE_SYMB;btnText('bFinte','Scheinflucht',g||'weichen und wenden');btnBild('bFinte','finte');$('bFinte').style.opacity=g?.55:1;}}
   {const gu=phase==='schlacht'?genU(0):null;$('bSammeln').hidden=$('bAnfeuern').hidden=!gu;
    if(gu){const cs=Math.ceil(FK[0].s-schlachtZ),ca=Math.ceil(FK[0].a-schlachtZ);
-     btnText('bSammeln','Sammeln',cs>0?'noch '+cs+' s':'Fliehende kehren um');btnText('bAnfeuern','Anfeuern',ca>0?'noch '+ca+' s':'Moral und Angriff');btnMarke('bSammeln',cs>0?String(cs):'');btnMarke('bAnfeuern',ca>0?String(ca):'');
+     btnText('bSammeln','Sammeln',cs>0?'noch '+cs+' s':'Fliehende kehren um');btnText('bAnfeuern','Anfeuern',ca>0?'noch '+ca+' s':'Mut und Angriff');btnMarke('bSammeln',cs>0?String(cs):'');btnMarke('bAnfeuern',ca>0?String(ca):'');
      $('bSammeln').style.opacity=cs>0?.55:1;$('bAnfeuern').style.opacity=ca>0?.55:1;}}
   $('bHalt').style.opacity=$('bForm').style.opacity=hz?1:.55;
   {const wn=hz&&phase==='schlacht'?faehigWahl(hz):null,nk=!!(wn&&wn!=='salve'&&hz.ant&&hz.engaged),we=!!(hz&&hz.faT>0),fg=wn==='feuerpfeil'?fpGrund():'',ein=!!(hz&&(wn==='feuerpfeil'?hz.fp:hz.fa===wn));$('bFaeh').hidden=!wn;$('bFaeh').style.opacity=nk||fg||wn==='salve'&&salveGrund(hz)?.55:1;
