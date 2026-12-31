@@ -1,0 +1,6 @@
+E4 rom 2 kuemmern: 45 Runden, Orte 6->10, Ordnung H3:11.4 O2:14.6 N5:10.4, Aufstände 0, Steuern 409->1026, Gold 21168, 104 s, 1591 ms/Runde
+E4 rom 2 geld: 45 Runden, Orte 6->10, Ordnung H3:8.5 O2:6.7 N5:9.4, Aufstände 0, Steuern 407->965, Gold 20890, 95 s, 1512 ms/Runde
+   ! Kartenfigur N1_langerkerl
+E4 rom 2 wenig: 45 Runden, Orte 6->8, Ordnung H4:3.9 O1:4.1 N3:6.9, Aufstände 0, Steuern 407->475, Gold 17201, 95 s, 1531 ms/Runde
+fertig /tmp/bild_wirt_e4_rom_2.jpg 300 s
+ENDE 0 nach 300 s
