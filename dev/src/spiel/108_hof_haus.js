@@ -44,7 +44,7 @@ function personHtml(){const f=S.player,D=dynOf(f),M=dynAll(D),R=D.ruler,p=PSZ.id
     if(!p.job)L.push(['amb','Als Botschafter entsenden','']);else if(p.job.k==='amb')L.push(['ambx','Botschafter zurückrufen','']);}
   let haupt=true;const akt=L.map(([k,n,s])=>{if(!k)return`<small>${s}</small>`;const c=haupt&&k!=='unbet'&&k!=='fam'?'hkt':'hfl';if(c==='hkt')haupt=false;return`<button class="${c}${k==='unbet'?' hart':''}" data-u="${k}:${p.id}">${n}</button>${s?`<small>${s}</small>`:''}`;}).join('');
   const treue=gunst?`${peAn()?'':`${Math.round(loyOf(p))}, `}${esc(loyTxt(Math.round(loyOf(p))))}${p.kenner&&FACTIONS[p.kenner]?`. Kennt den Hof von ${esc(FACTIONS[p.kenner].name)}`:''}`:'';
-  return`${hofGrund(familienBild())}${hofKopfzeile(esc(p.n),`${esc(p===R?(p.sex==='f'?'Herrscherin':'Herrscher'):relOf(D,p,M))}, ${Math.floor(p.age)} Jahre, ${esc(hausN(D.house))}${erbe?'. <b>Erbt den Thron.</b>':''}`)}
+  return`${hofGrund(familienBild())}${hofKopfzeile(esc(p.n),`${esc(p===R?(p.sex==='f'?'Herrscherin':'Herrscher'):relOf(D,p,M))}, ${Math.floor(p.age)} Jahre, ${esc(hausN(D.house))}${erbe?ratWahl(f)?'. <b>Hat gute Aussichten auf die Nachfolge.</b>':'. <b>Erbt den Thron.</b>':''}`)}
    <i class="psb">${hzPort(f,p)}</i><section class="hfbox psf">${fakten}${row('Treue',treue)}</section><div class="gva">${akt}</div>`;}
 function szPerson(id){const D=dynOf(S.player);if(id!==D.ruler.id&&!dynPool(D).some(x=>x.id===id)){szHof2('fam');return;}PSZ.id=id;closeModal();hofUnter('person:'+id,'pssz',personHtml(),()=>szPerson(id));}
 // Aufträge an eine Person: dieselben Auswahlen wie früher, als Tafel über der Seite
