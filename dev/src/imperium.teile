@@ -38,6 +38,7 @@ schlacht/011_laub_gras_atlas.js
 schlacht/011b_feldwerk.js
 schlacht/011c_lager_bild.js
 schlacht/011d_ausfall.js
+schlacht/011e_mine.js
 schlacht/012_gehoefte_neu.js
 schlacht/012b_kornfeld.js
 schlacht/013_weiche_kontaktschatten_figuren_wen.js
@@ -212,4 +213,5 @@ spiel/116_neu_geschichten.js
 spiel/117_heer_tafel.js
 spiel/118_haus_ruf.js
 spiel/119_ausfall.js
+spiel/120_minen.js
 seite/020_geruest.html
