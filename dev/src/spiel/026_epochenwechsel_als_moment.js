@@ -42,7 +42,7 @@ const REFORMS={
  4:[{id:'konskr',n:'Konskription',d:'Angriff +8 %',fx:{atk:0.08}},{id:'gesetz',n:'Bürgerliches Gesetzbuch',d:'Ordnung +1',fx:{order:1}},{id:'praefekt',n:'Präfekturen',d:'Steuern +6 %',fx:{tax:0.06}}]};
 const refCost=()=>Math.round(700*EPOCH_COST[ep()]/50)*50;
 function refOf(f){const F=S.fac[f];return F.ref||(F.ref={});}
-function takeReform(f,e,id){const R=(REFORMS[e]||[]).find(r=>r.id===id);if(!R)return false;const T=refOf(f);T[e]=T[e]||[];if(T[e].includes(id))return false;T[e].push(id);epFx(f,R.fx,EP_PERM,'Reform: '+R.n);return true;}
+function takeReform(f,e,id){const R=(REFORMS[e]||[]).find(r=>r.id===id);if(!R)return false;const T=refOf(f);T[e]=T[e]||[];if(T[e].includes(id))return false;T[e].push(id);epFx(f,R.fx,EP_PERM,'Reform: '+refName(R,f));return true;}
 // Was der Kapiteltext je Epoche sagt
 const EP_INTRO={
  1:['Völker sind in Bewegung: Grenzen zu halten ist jetzt wichtiger als Prunk.','Kornspeicher puffern schlechte Ernten, Grenzbefestigungen bremsen Plünderer.','Antike Bauten wirken schwächer, bis du sie umbaust.'],
@@ -73,8 +73,8 @@ function epochChoices(done){const f=S.player,F=S.fac[f],P=F&&F.epPend;if(!P||!al
   const legH=(P.leg||[]).map(id=>LEGACY.find(x=>x.id===id)||LEG_FALLBACK).map(x=>`<li><span>Vermächtnis</span><span><b>${esc(x.n)}</b> · ${esc(x.d)}</span></li>`).join('');
   const reform=()=>{if(!R){done();return;}showModal(`<div class="ephero" style="background-image:url('img/ep_${e}.webp')"></div><p class="eyebrow" style="margin:0 0 6px">Epochenwechsel · Reform</p><h2>Eine Reform für ${esc(FACTIONS[f].name)}</h2>
     <p>Jede Zeit verlangt eine neue Ordnung. Wähle eine Reform; sie wirkt bis zum Ende des Spiels. Die anderen kannst du später im Reich für ${refCost()} Gold nachholen.</p>
-    <div class="list" style="margin-top:12px">${R.map(r=>`<button class="rcard evopt" data-ref="${r.id}"><b>${esc(r.n)}</b><small>${esc(r.d)}, dauerhaft</small></button>`).join('')}</div>`,[]);noX();
-    document.querySelectorAll('[data-ref]').forEach(b=>b.onclick=()=>{takeReform(f,e,b.dataset.ref);const r=R.find(x=>x.id===b.dataset.ref);addLog(`Reform: ${r.n}.`,true,'good');try{chronAdd('hist',`Reform: ${r.n}`);}catch(er){}AUDIO.sfx('tech');closeModal();refresh();done();});};
+    <div class="list" style="margin-top:12px">${R.map(r=>`<button class="rcard evopt" data-ref="${r.id}"><b>${esc(refName(r,f))}</b><small>${esc(r.d)}, dauerhaft</small></button>`).join('')}</div>`,[]);noX();
+    document.querySelectorAll('[data-ref]').forEach(b=>b.onclick=()=>{takeReform(f,e,b.dataset.ref);const r=R.find(x=>x.id===b.dataset.ref);addLog(`Reform: ${refName(r,f)}.`,true,'good');try{chronAdd('hist',`Reform: ${refName(r,f)}`);}catch(er){}AUDIO.sfx('tech');closeModal();refresh();done();});};
   if(!T){reform();return;}
   showModal(`<div class="ephero" style="background-image:url('img/ep_${e}.webp')"></div><p class="eyebrow" style="margin:0 0 6px">Epochenwechsel · Entscheidung</p><h2>${esc(T.t)}</h2><p>${esc(T.txt)}</p>
     ${legH?`<h3>Was bleibt</h3><ul class="log">${legH}</ul>`:''}
@@ -82,7 +82,7 @@ function epochChoices(done){const f=S.player,F=S.fac[f],P=F&&F.epPend;if(!P||!al
   AUDIO.sfx('horn');
   document.querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>{const o=T.opts[+b.dataset.tr];epFx(f,o.fx,40,T.t);epFx(f,o.fx2,20,T.t);addLog(`${T.t}: ${o.l}.`,true,'info');try{chronAdd('hist',`${T.t}: ${o.l}`);}catch(er){}closeModal();refreshOwnership();refresh();reform();});}
 function reformsHtml(){const f=S.player,T=refOf(f),es=Object.keys(REFORMS).map(Number).filter(e=>e<=ep());if(!es.length)return'';const c=refCost(),g=S.fac[f].gold;
-  return`<h3>Reformen</h3><div class="list">${es.map(e=>REFORMS[e].map(r=>{const has=(T[e]||[]).includes(r.id);return`<button class="rcard" data-refnach="${e}:${r.id}"${has||g<c?' disabled':''}><b>${esc(r.n)} <span class="muted">${esc(EPOCHS[e].name)}</span></b><small>${esc(r.d)}, dauerhaft · ${has?'eingeführt':`Nachholen für ${c} Gold`}</small></button>`;}).join('')).join('')}</div>`;}
+  return`<h3>Reformen</h3><div class="list">${es.map(e=>REFORMS[e].map(r=>{const has=(T[e]||[]).includes(r.id);return`<button class="rcard" data-refnach="${e}:${r.id}"${has||g<c?' disabled':''}><b>${esc(refName(r,f))} <span class="muted">${esc(EPOCHS[e].name)}</span></b><small>${esc(r.d)}, dauerhaft · ${has?'eingeführt':`Nachholen für ${c} Gold`}</small></button>`;}).join('')).join('')}</div>`;}
 
 function showEpochNews(done){const los=()=>showEpochNews0(()=>faithWaveChoice(()=>epochChoices(done)));if(S.epochNews&&wertungZuerst(los))return;los();}
 // Glaube im neuen Zeitalter: welche eigenen Provinzen die Welle erfasst hat
@@ -95,7 +95,7 @@ function faithNewsHtml(n){try{const F=n&&n.faith;if(!F)return'';const L=F.L||[],
 function faithWaveChoice(done){const f=S.player,F=S.fac[f],W=F&&F.relWave;if(!W||!alive(f)){if(F)F.relWave=null;done();return;}F.relWave=null;
   if(!W.old||facRel(f)===W.nr){done();return;}
   const nn=relName(W.nr),on=relName(W.old),pc=Math.round((W.sh||0.5)*100),cap=W.c!=null&&PROV_DEF[W.c]?PROV_DEF[W.c].name:'deiner Hauptstadt';
-  showModal(`${heroOr(spaetKoepfe(f,ep())?'ev_glaubensbund':'ev_glaubenswelle',null,S.turn)}<p class="eyebrow" style="margin:0 0 6px">Epochenwechsel · Glaube</p><h2>${esc(nn)} erfasst dein Reich</h2>
+  showModal(`${heroOr(ep()<=2&&spaetKoepfe(f,ep())?'ev_glaubensbund':'ev_glaubenswelle',null,S.turn)}<p class="eyebrow" style="margin:0 0 6px">Epochenwechsel · Glaube</p><h2>${esc(nn)} erfasst dein Reich</h2>
     <p>Die Glaubenswelle des neuen Zeitalters hat ${esc(cap)} und ${pc} % deiner Orte erfasst. Dort gilt jetzt: ${esc(nn)}. Dein Staatsglaube ist bisher: ${esc(on)}.</p>
     <div class="list" style="margin-top:12px">
       <button class="rcard evopt" data-wave="go"><b>Dem neuen Glauben folgen</b><small>Staatsglaube wird ${esc(nn)}. Ordnung −1 für 4 Runden, während sich Kirche und Hof umstellen.</small></button>

@@ -61,11 +61,12 @@ function kName(K){K=typeof K==='string'?KINGDOM[K]:K;if(K.id.startsWith('k_'))re
 const RANK_N=[['Fürst','Fürstin'],['Herzog','Herzogin'],['König','Königin'],['Kaiser','Kaiserin']],RANK_REALM=['Fürstentum','Herzogtum','Königreich','Kaiserreich'],RANK_ICO=['◇','◆','♛','♚'];
 // Herrschertitel und Reichsformen je Kulturkreis und Epoche (vier Rangstufen). „Kaiser“ in Europa nur für Rom-, Byzanz- und Reichsnachfolger
 const EMP_PID=new Set(['westrom','ostrom','byzanz','rhomaeer','hrr','habsburg','oesterreich','frankreich_kaiser','russland']);
-const TITLE_FEM={Augustus:'Augusta',Fürst:'Fürstin',Herzog:'Herzogin',König:'Königin',Kaiser:'Kaiserin',Großkönig:'Großkönigin',Großfürst:'Großfürstin',Zar:'Zarin',Basileus:'Basilissa',Imperator:'Imperatrix',Sultan:'Sultanin',Khan:'Khatun',Khagan:'Khatun',Großkhan:'Khatun',Qore:'Kandake',Pharao:'Pharaonin',Signore:'Signora',Hochkönig:'Hochkönigin',Emir:'Emira',Despot:'Despotin',Woiwode:'Woiwodin',Großherzog:'Großherzogin',Markgraf:'Markgräfin',Kurfürst:'Kurfürstin',Graf:'Gräfin',Negus:'Nigist','Negus Nagast':'Negiste Negestat',Raja:'Rani',Maharaja:'Maharani',Wang:'Yeowang',Daimyō:'Onna-Daimyō',Vua:'Nữ vương','Hoàng đế':'Nữ hoàng đế'};
+const TITLE_FEM={Augustus:'Augusta',Patricius:'Patricia',Knjas:'Knjaginja',Marzban:'Marzbanin',Archon:'Archontin',Fürst:'Fürstin',Herzog:'Herzogin',König:'Königin',Kaiser:'Kaiserin',Großkönig:'Großkönigin',Großfürst:'Großfürstin',Zar:'Zarin',Basileus:'Basilissa',Imperator:'Imperatrix',Sultan:'Sultanin',Khan:'Khatun',Khagan:'Khatun',Großkhan:'Khatun',Qore:'Kandake',Pharao:'Pharaonin',Signore:'Signora',Hochkönig:'Hochkönigin',Emir:'Emira',Despot:'Despotin',Woiwode:'Woiwodin',Großherzog:'Großherzogin',Markgraf:'Markgräfin',Kurfürst:'Kurfürstin',Graf:'Gräfin',Negus:'Nigist','Negus Nagast':'Negiste Negestat',Raja:'Rani',Maharaja:'Maharani',Wang:'Yeowang',Daimyō:'Onna-Daimyō',Vua:'Nữ vương','Hoàng đế':'Nữ hoàng đế'};
 function titleSet(f){const e=ep(),cu=facCul(f),pid=facPid(f),F=S&&S.fac[f],rel=(()=>{try{return facRel(f);}catch(x){return null;}})(),isl=rel==='islam',emp=EMP_PID.has(pid)||!!(F&&F.emp);
   const T=(n,r)=>({n,r});const EUR=['Fürstentum','Herzogtum','Königreich','Großreich'];
   if(S&&S.scen&&f===S.player){const q={tzitzi:['Irecha','Reich der Purépecha'],amanirenas:['Kandake','Königreich Kusch'],askia:['Askia','Reich Songhai']}[S.scen.id];if(q)return T([q[0],q[0],q[0],q[0]],[q[1],q[1],q[1],q[1]]);}
   if(kaiserE1(f))return T(['Augustus','Augustus','Augustus','Augustus'],['Kaiserreich','Kaiserreich','Kaiserreich','Imperium']);
+  {const m=maTitel(f);if(m)return T(m[0],m[1]);}
   // Neue Welt
   if(cu==='indigen'){{const _a=amkTitle(f,pid);if(_a)return T(_a[0],_a[1]);}if(['azteken'].includes(pid))return T(['Tecuhtli','Tlatoani','Tlatoani','Huey Tlatoani'],['Altepetl','Stadtstaat','Königreich','Dreibund']);
     if(pid==='maya')return T(['Batab','Ajaw','Ajaw',"K'uhul Ajaw"],['Batabil','Stadtstaat','Königreich','Großreich']);
@@ -119,7 +120,7 @@ function titleSet(f){const e=ep(),cu=facCul(f),pid=facPid(f),F=S&&S.fac[f],rel=(
     if(e>=3)return T(['Mirza','Beg','Khan','Khan'],['Ulus','Beglik','Khanat','Großkhanat']);
     return T(['Beg','Khan','Khagan','Großkhan'],['Ulus','Khanat','Khaganat','Großkhanat']);}
   // Orient
-  if(pid==='sassaniden'&&e===1&&spFrei())return T(['Schahanschah','Schahanschah','Schahanschah','Schahanschah'],['Reich der Arier','Reich der Arier','Reich der Arier','Reich der Arier']);
+  if(pid==='sassaniden'&&e>=1&&spFrei())return T(['Schahanschah','Schahanschah','Schahanschah','Schahanschah'],['Reich der Arier','Reich der Arier','Reich der Arier','Reich der Arier']);
   if(['sassaniden','parther','safawiden','perser'].includes(pid)){if(e<=1)return T(['Marzban','König','Schah','Schahanschah'],['Marzbanat','Königreich','Schahreich','Reich der Arier']);return T(['Khan','Beglerbeg','Schah','Schahanschah'],['Khanat','Beglerbegtum','Schahreich','Großreich']);}
   if(pid==='bulgaren')return T(['Bojar','Knjas','Zar','Zar'],['Bojarengut','Fürstentum','Zarentum','Zarentum']);
   if(e===0&&pid==='seleukiden')return T(['Strategos','Satrap','Basileus','Basileus Megas'],['Strategie','Satrapie','Königreich','Großreich']);
@@ -164,7 +165,7 @@ function titleSet(f){const e=ep(),cu=facCul(f),pid=facPid(f),F=S&&S.fac[f],rel=(
   if(cu==='iberisch'&&e===0)return T(['Häuptling','Fürst','König','Großkönig'],['Stammesgebiet','Fürstentum','Königreich','Großreich']);
   // Europa allgemein ab der Völkerwanderung
   return T(['Fürst','Herzog','König',emp?'Kaiser':'König'],['Fürstentum','Herzogtum','Königreich',emp?'Kaiserreich':'Großreich']);}
-function realmName(f,r){try{return titleSet(f).r[r==null?facRank(f):r];}catch(e){return RANK_REALM[r==null?0:r];}}
+function realmName(f,r){try{const k=r==null?facRank(f):r,N=maTitel(f)?null:namTitel(f);return N&&k<N.r&&N.w?N.w:titleSet(f).r[k];}catch(e){return RANK_REALM[r==null?0:r];}}
 
 const RANK_FX=[{acap:0,txt:'Grundrang'},{acap:1,txt:'+1 Heer gleichzeitig im Feld'},{acap:2,txt:'+2 Heere gleichzeitig im Feld, neues Amt: Diplomat'},{acap:4,txt:'+4 Heere gleichzeitig im Feld, neues Amt: Heermeister, Steuern +5 %'}];
 function regActive(R){return R.provs.filter(isAct);}
@@ -173,8 +174,8 @@ function kNeed(K){return Math.max(1,Math.ceil(kRegs(K).length*0.51));}
 function titlesOf(f){const T=S&&S.titles;if(!T)return{r:[],k:[]};return{r:Object.keys(T.r).filter(k=>T.r[k]===f),k:Object.keys(T.k).filter(k=>T.k[k]===f)};}
 function calcRank(f){const t=titlesOf(f);return t.k.length>=2||(t.k.length>=1&&t.r.length>=6)?3:t.k.length>=1?2:t.r.length>=1?1:0;}
 function facRank(f){if(!S||!S.titles)return 0;if(!S.rk)S.rk={};if(S.rk[f]==null)S.rk[f]=calcRank(f);return S.rk[f];}
-function rankName(f,r){const D=S.fac[f]&&S.fac[f].dyn,fem=!!(D&&D.ruler&&D.ruler.sex==='f'),k=r==null?facRank(f):r;try{const t=titleSet(f).n[k];return fem?(TITLE_FEM[t]||t):t;}catch(e){return RANK_N[k][fem?1:0];}}
-function mainTitle(f){if(kaiserE1(f))return`${rankName(f)} ${facPid(f)==='rom'?'des Römischen Reichs':facPid(f)==='westrom'?'im Westen':'im Osten'}`;const t=titlesOf(f),r=facRank(f);
+function rankName(f,r){const D=S.fac[f]&&S.fac[f].dyn,fem=!!(D&&D.ruler&&D.ruler.sex==='f'),k=r==null?facRank(f):r;try{const N=maTitel(f)?null:namTitel(f),t=N&&k<N.r?N.t:titleSet(f).n[k];return fem?(TITLE_FEM[t]||t):t;}catch(e){return RANK_N[k][fem?1:0];}}
+function mainTitle(f){if(kaiserMa(f))return`${rankName(f)} ${KAISER_MA[facPid(f)]}`;if(ep()===2&&spFrei()&&facPid(f)==='kirchenstaat')return`${rankName(f)} der Römer`;{const N=maTitel(f)?null:namTitel(f);if(N&&facRank(f)<N.r)return`${rankName(f)} ${N.g}`;}if(kaiserE1(f))return`${rankName(f)} ${facPid(f)==='rom'?'des Römischen Reichs':facPid(f)==='westrom'?'im Westen':'im Osten'}`;const t=titlesOf(f),r=facRank(f);
   if(r>=2){const ks=t.k.map(x=>KINGDOM[x]).sort((a,b)=>b.r.length-a.r.length);return r===3?`${rankName(f)} von ${ks.map(kName).slice(0,2).join(' und ')}`:`${rankName(f)} ${dessen(kName(ks[0]))}`;}
   if(r===1){const R=t.r.map(x=>REG[x]).sort((a,b)=>b.provs.length-a.provs.length)[0];return`${rankName(f)} ${dessen(R.name)}`;}
   return`${rankName(f)} ${dessen(FACTIONS[f].name)}`;}
