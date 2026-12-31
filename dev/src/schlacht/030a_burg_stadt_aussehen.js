@@ -427,12 +427,13 @@ ${NACHT?"{vec3 z=floor(vNw/vec3(2.6,2.7,2.6)+.37);float h=fract(sin(dot(z,vec3(1
     for(const m of KRN.netze)scene.add(m);GMATS.push(KRN.mat);window._kram=[KRN.dreiecke,Math.round(performance.now()-_t0)];}
   /* Mittelalter: Fachwerk, Byzanz, Süden oder Orient je nach Kultur der Verteidiger (bekannt erst mit der Aufstellung) */
   if(NEUH&&NEUH.length&&!ANTIK&&!CNA){let bauIst;HANTIK=roster=>{const n={},s=GEL.mauer.seite?1:0;for(const r of roster||[])if(r.s===s&&r.kultur)n[r.kultur]=(n[r.kultur]||0)+(r.tag==='gen'?3:1);
-      const q=new URLSearchParams(location.search).get('bau'),bau=q?(q==='nord'?null:q):STADTBAU.mixWahl({kultur:Object.keys(n).sort((a,b)=>n[b]-n[a])[0],orient:ori,klima:GKL}),O={zeit:UWT,brand:BRF,nacht:NACHT,schnee,nass:nassW,himmel:LICHT_ALT?null:UHIM,boden:boden(0)},_t0=performance.now();
+      const V=ori?null:volkBau(),q=new URLSearchParams(location.search).get('bau'),bau=V||(q?(q==='nord'?null:q):STADTBAU.mixWahl({kultur:Object.keys(n).sort((a,b)=>n[b]-n[a])[0],orient:ori,klima:GKL})),O={zeit:UWT,brand:BRF,nacht:NACHT,schnee,nass:nassW,himmel:LICHT_ALT?null:UHIM,boden:boden(0)},_t0=performance.now();
       if(HSTADT){if(bau===bauIst)return;for(const o of HSTADT.meshes)scene.remove(o);HSTADT.weg();}bauIst=bau;
-      for(const h of NEUH)if(h.kirche)h.c=bau?STADTBAU.mixPutz(bau,0):[1,1,1];
-      if(bau)for(const h of NEUH)if(h.pi>=0){h.c=STADTBAU.mixPutz(bau,h.pi);h.r=Math.max(.55,h.r);}
+      const PZ=V?i=>VOLKBAU.putz(V,i):i=>STADTBAU.mixPutz(bau,i);
+      for(const h of NEUH)if(h.kirche)h.c=V?[1,1,1]:bau?PZ(0):[1,1,1];
+      if(bau)for(const h of NEUH)if(h.pi>=0){h.c=PZ(h.pi);h.r=Math.max(.55,h.r);}
       else for(const h of NEUH)if(h.pi>=0){h.c=HPUTZ[h.pi];if(h.r0!=null)h.r=h.r0;}
-      HSTADT=bau?STADTBAU.mix(NEUH,O,bau):HAUS.stadt(NEUH,O);HSTADT.det=HANDY?.7:1;HSTADT.bau=bau;window._hz=Math.round(performance.now()-_t0);for(const o of HSTADT.meshes)scene.add(o);GMATS.push(...HSTADT.mat);TEXS.push(...HAUS.stapel);KRAMB();};
+      HSTADT=V?VOLKBAU.stadt(NEUH,O,V,2):bau?STADTBAU.mix(NEUH,O,bau):HAUS.stadt(NEUH,O);HSTADT.det=HANDY?.7:1;HSTADT.bau=bau;window._hz=Math.round(performance.now()-_t0);for(const o of HSTADT.meshes)scene.add(o);GMATS.push(...HSTADT.mat);TEXS.push(...HAUS.stapel);KRAMB();};
     for(const h of NEUH)h.r0=h.r;}
   if(CNA&&NEUH.length)HANTIK=()=>HANCN.beginn(NEUH,{zeit:UWT,brand:BRF,nacht:NACHT,schnee,nass:nassW,himmel:LICHT_ALT?null:UHIM,boden:boden(0)},KRAMB);
   /* Antike: Bauweise nach Kultur der Verteidiger, erst mit der Aufstellung bekannt */
