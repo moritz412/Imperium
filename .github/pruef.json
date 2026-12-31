@@ -1,0 +1,1 @@
+[{"n": "karte", "c": "node -r ./cloud.js epoche1_karte_t.js"}, {"n": "karte_alt", "c": "HTML=$PWD/zz_535.html PRE=alt node -r ./cloud.js epoche1_karte_t.js"}]

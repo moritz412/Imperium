@@ -227,7 +227,7 @@ function peRunde(){if(!peAn()||quietStart()||S.turn<PE_START-3)return;const P=pe
 // Vor den Ereignissen der Runde: Ereignisketten teilen sich den Takt mit den Personen
 function peVor(){if(!peAn())return;const P=peS();let offen=peFrei();const Q=(S.chainQ||[]).filter(c=>c.f===S.player&&/^ke_/.test(c.id)&&c.at<=S.turn);
   for(const c of Q){const H=HIST.find(x=>x.id===c.id);if(!H||H.gilt&&!H.gilt(c.c||{}))continue;if(offen&&!(P.q&&((P.pz||0)<2||/^put/.test(P.q.sz)))){offen=false;peTakt('ke');}else c.at=S.turn+1;}}
-function peZeig(done){if(!peAn()){done();return;}const P=peS();if(!P.q||!peFrei()){done();return;}const x=P.q;P.q=null;const p=x.ohne?null:peFinde(x.id),gz=PE_G.find(z=>z.id===x.sz),sz=gz||PE_SZ.find(z=>z.id===x.sz);
+function peZeig(done){if(!peAn()){done();return;}const P=peS();if(!P.q||!peFrei()||!evFrei()){done();return;}evZahl();const x=P.q;P.q=null;const p=x.ohne?null:peFinde(x.id),gz=PE_G.find(z=>z.id===x.sz),sz=gz||PE_SZ.find(z=>z.id===x.sz);
   if(!p&&!x.ohne||!sz||sz.k==='p'&&p.obj.pw==null||quietStart()){done();return;}
   peTakt('pe');P.used[sz.id]=S.turn;if(p){p.obj.pe.z=S.turn;if(!gz)p.obj.pe.k++;}if(!gz||x.neu)P.nw=(P.nw||0)+1;
   const E=gz?peGEreignis(gz,p,x.c||{}):peEreignis(p,sz);if(E.tl){P.ts=P.ts||{};for(const k in P.ts)if(S.turn-P.ts[k]>45)delete P.ts[k];for(const q of E.tl)P.ts[peHex(q)]=S.turn;}showEvent(E,{},done);peDialog(p,E,x.c);}
