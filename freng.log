@@ -1,0 +1,33 @@
+PASS Hauswahl: Frankreich und England bekommen eigene Häuser, ohne Volk bleibt es beim Alten  ["rom","sued","fr","en"]
+PASS Grundrisse (Trefferflächen) gleich wie ohne Volk  [113,113,113]
+PASS fr: niemand steckt in Häusern  [0,473]
+PASS fr: Weg von jedem Tor zum Markt frei  [3,3]
+PASS fr: Zeichenaufrufe höchstens wie die größere der bisherigen Städte (antik, Mittelalter)  {"fr":138,"antik":136,"ohne":141}
+PASS fr: Grafikspeicher (gerechnet) höchstens wie antike Stadt oder höchstens 5 MB über der bisherigen Mittelalterstadt  {"fr":414.7,"antik":393.9,"ohne":409.8}
+PASS en: niemand steckt in Häusern  [0,473]
+PASS en: Weg von jedem Tor zum Markt frei  [3,3]
+PASS en: Zeichenaufrufe höchstens wie die größere der bisherigen Städte (antik, Mittelalter)  {"en":137,"antik":136,"ohne":141}
+PASS en: Grafikspeicher (gerechnet) höchstens wie antike Stadt oder höchstens 5 MB über der bisherigen Mittelalterstadt  {"en":409.8,"antik":393.9,"ohne":409.8}
+PASS Epoche 3 fr: eigene Häuser, Grundrisse gleich  ["fr",null]
+PASS Epoche 3 fr: niemand in Häusern, Wege vom Tor zum Markt frei  [0,473,3,3]
+PASS Epoche 3 fr: höchstens 5 MB mehr (Aufrufe, MB, Dreiecke)  {"ohne":[112,373.8,538000],"fr":[121,376.8,494270]}
+PASS Epoche 3 en: eigene Häuser, Grundrisse gleich  ["en",null]
+PASS Epoche 3 en: niemand in Häusern, Wege vom Tor zum Markt frei  [0,473,3,3]
+PASS Epoche 3 en: höchstens 5 MB mehr (Aufrufe, MB, Dreiecke)  {"ohne":[112,373.8,538000],"en":[121,377.7,500240]}
+PASS Epoche 4 fr: eigene Häuser, Grundrisse gleich  ["fr",null]
+PASS Epoche 4 fr: niemand in Häusern, Wege vom Tor zum Markt frei  [0,473,3,3]
+PASS Epoche 4 fr: höchstens 5 MB mehr (Aufrufe, MB, Dreiecke)  {"ohne":[112,374.1,539532],"fr":[122,377.2,491304]}
+PASS Epoche 4 en: eigene Häuser, Grundrisse gleich  ["en",null]
+PASS Epoche 4 en: niemand in Häusern, Wege vom Tor zum Markt frei  [0,473,3,3]
+PASS Epoche 4 en: höchstens 5 MB mehr (Aufrufe, MB, Dreiecke)  {"ohne":[112,374.1,539532],"en":[122,376.3,493296]}
+PASS Burg fr: eigene Türme  {"ohne":{"volk":null,"tuerme":6,"kegel":2,"bad":0,"n":570,"mess":{"auf":150,"mb":341.2}},"fr":{"volk":"fr","tuerme":12,"kegel":11,"bad":0,"n":570,"mess":{"auf":150,"mb":343.7}}}
+PASS Burg fr: niemand steckt in Mauer oder Fels  [0,570]
+PASS Burg fr: Grafikspeicher höchstens 5 MB mehr  [341.2,343.7,"Aufrufe",150,150]
+PASS Burg en: eigene Türme  {"ohne":{"volk":null,"tuerme":17,"kegel":0,"bad":0,"n":570,"mess":{"auf":173,"mb":342.5}},"en":{"volk":"en","tuerme":21,"kegel":0,"bad":0,"n":570,"mess":{"auf":173,"mb":342.1}}}
+PASS Burg en: niemand steckt in Mauer oder Fels  [0,570]
+PASS Burg en: Grafikspeicher höchstens 5 MB mehr  [342.5,342.1,"Aufrufe",173,173]
+PASS Kampagne: Volk ab dem Mittelalter, nicht in der Antike  {"m":{"fr":"fr","bu":"fr","en":"en"},"a":{},"n":{"fr":"fr","bu":"fr","en":"en"}}
+NICHT GEPRÜFT  Bilder je Sekunde, echtes iPad
+PASS Keine Seitenfehler  []
+FRENG 30/30
+ENDE 0 nach 691 s
