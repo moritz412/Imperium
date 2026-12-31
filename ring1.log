@@ -1,0 +1,6 @@
+SCHLACHT {"art":"ring","saat":1,"sieg":true,"t":707,"ph":"ende","hof":1,"von":2,"Th":{"1":132,"s1":[358,126]},"fin":"sturm","bad":0,"n":122147,"n_":[378,225],"g_":[128,178],"offen":[true,true],"leiter":[false,true],"sek":23}
+SCHLACHT {"art":"ring","saat":2,"sieg":true,"t":617,"ph":"ende","hof":1,"von":2,"Th":{"1":124,"s1":[370,116]},"fin":"abzug","bad":0,"n":120393,"n_":[378,225],"g_":[69,161],"offen":[true,true],"leiter":[false,false],"sek":20}
+SCHLACHT {"art":"ring","saat":3,"sieg":false,"t":860,"ph":"ende","hof":1,"von":2,"Th":{"1":346,"s1":[284,120]},"fin":null,"bad":0,"n":156921,"n_":[378,225],"g_":[139,153],"offen":[true,true],"leiter":[false,true],"sek":25}
+SCHLACHT {"art":"ring","saat":4,"sieg":true,"t":776,"ph":"ende","hof":1,"von":2,"Th":{"1":162,"s1":[360,124]},"fin":"sturm","bad":0,"n":120388,"n_":[378,225],"g_":[169,185],"offen":[true,true],"leiter":[true,true],"sek":21}
+MESS {"art":"ring","stufe":2,"n":4,"siege":3,"anteil":75,"median":741.5,"von":617,"bis":860,"haengt":0,"inMauer":0,"fehler":[]}
+ENDE 0 nach 151 s
