@@ -1,7 +1,8 @@
 /* ================= BAUWERKE (mit den HAUS-Bauteilen) ================= */
+const VOLKFARBE={fr:{stein:[1.16,1.09,.92],hell:[1.22,1.15,1.0],quader:[1.28,1.2,1.02],schiefer:[.24,.50,.82],dach:1.12},en:{stein:[.82,.82,.80],hell:[1.0,.98,.94],quader:[1.04,1.01,.95],schiefer:[.34,.50,.66]}};
 function burgbau(P,G,opt){
   const W=HAUS.werk,{q4,kasten,balken,rohr,wo,rein,kugel,lin,mal}=W,R=zufall(P.saat+7),hz=P.hoehe;
-  const F_=(P.art&&FARBEN[P.art])||{},STEIN=F_.stein||[1.02,.97,.85],HELL=F_.hell||[1.12,1.06,.92],QUADER=F_.quader||[1.2,1.13,.98],PUTZ=lin(F_.putz||'#d9cfb8'),DN=F_.dach||1,HOLZ=lin('#7d6247'),ALT=lin('#6a5a48'),SCHIEFER=F_.schiefer||[.48,.72,1.02],ZIEGEL=[.90,.80,.74],ALTZIEGEL=[.66,.66,.64],BRAUN=[.76,.64,.56],STROH=[.95,.90,.78];
+  const FR=P.volk==='fr',F_=(P.volk&&VOLKFARBE[P.volk])||(P.art&&FARBEN[P.art])||{},STEIN=F_.stein||[1.02,.97,.85],HELL=F_.hell||[1.12,1.06,.92],QUADER=F_.quader||[1.2,1.13,.98],PUTZ=lin(F_.putz||'#d9cfb8'),DN=F_.dach||1,HOLZ=lin('#7d6247'),ALT=lin('#6a5a48'),SCHIEFER=F_.schiefer||[.48,.72,1.02],ZIEGEL=[.90,.80,.74],ALTZIEGEL=[.66,.66,.64],BRAUN=[.76,.64,.56],STROH=[.95,.90,.78];
   const meshes=[];
   /* Flickwerk auf Ziegel (Schicht 3) und Stroh (9): Felder aus alten, bemoosten und neu gedeckten Stücken */
   const wetter=g=>{const p=g.attributes.position,u=g.attributes.aU,c=g.attributes.color,A=c.array;for(let i=0;i<p.count;i+=6){const L=u.getZ(i);if(L!==3&&L!==9)continue;const x=(p.getX(i)+p.getX(i+2))/2,y=(p.getY(i)+p.getY(i+2))/2,z=(p.getZ(i)+p.getZ(i+2))/2,
@@ -153,19 +154,20 @@ function burgbau(P,G,opt){
       if(mit)wo(m[0],t.boden,m[1],ry,()=>wo(-L/2,0,0,0,()=>wand(L,t.hoehe,[.45,.74].map(f=>SCHARTE(L/2,t.hoehe*f,1.1)),'stein',STEIN,t.hoehe*.3)));
       else steinflaeche(a,b,ys,ys,y1,y1,n,i*L);
       decke([[a[0],y1-.02,a[1]],[b[0],y1-.02,b[1]],[t.x,y1-.02,t.z],[t.x,y1-.02,t.z]],mal(STEIN,.8));
-      wo(m[0],y1,m[1],ry,()=>{kasten('stein',-L/2,-.25,-.1,L/2,0,.14,mal(QUADER,.9),'h');
+      const vor=FR&&t.dach==='kegel'?.42:0;if(vor)wo(m[0],y1,m[1],ry,()=>{for(const q of[-L/4,L/4]){kasten('stein',q-.13,-.66,-.08,q+.13,-.25,vor,mal(QUADER,.82),'h');kasten('stein',q-.13,-1.05,-.08,q+.13,-.66,vor*.5,mal(QUADER,.75),'h');}kasten('glas',-L/2,-.2,.12,L/2,-.17,vor,[.25,.22,.2],'o');kasten('stein',-L/2-.08,-.25,0,L/2+.08,0,vor+.06,QUADER,'h');});
+      wo(m[0]+n[0]*vor,y1,m[1]+n[1]*vor,ry,()=>{kasten('stein',-L/2,-.25,-.1,L/2,0,.14,mal(QUADER,.9),'h');
         if(t.dach==='kegel'){if(i%2){for(const q of[-1,1]){kasten('stein',Math.min(q*L/2,q*.14),0,-.5,Math.max(q*L/2,q*.14),1.1,0,STEIN,'u');kasten('stein',Math.min(q*.14,q*.05),0,-.5,Math.max(q*.14,q*.05),1.1,-.15,mal(STEIN,.6),'u');}kasten('stein',-.14,0,-.15,.14,.25,0,STEIN,'u');kasten('stein',-.14,.95,-.5,.14,1.1,0,STEIN,'u');}else kasten('stein',-L/2,0,-.5,L/2,1.1,0,STEIN,'u');}
         else{kasten('stein',-L/2,0,-.45,L/2,1,0,STEIN,'u');kasten('stein',-.42,1,-.45,.42,1.86,0,mal(STEIN,1.05),'u');kasten('stein',-.47,1.86,-.5,.47,1.96,.05,QUADER,'u');}});
-      if(t.dach==='kegel'){const S=[t.x,y1+1.1+t.r*1.75,t.z],p=pt(i,1.13),q=pt(i+1,1.13),ym=y1+1.05,v=pt(i,.82),w=pt(i+1,.82),h=ym+t.r*.45;
+      if(t.dach==='kegel'){const K_=FR?1.13+.45/t.r:1.13,S=[t.x,y1+1.1+t.r*(FR?2.35:1.75),t.z],p=pt(i,K_),q=pt(i+1,K_),ym=y1+1.05,v=pt(i,.82),w=pt(i+1,.82),h=ym+t.r*.45;
         dachfeld([v[0],h,v[1]],[w[0],h,w[1]],[q[0],ym,q[1]],[p[0],ym,p[1]],SCHIEFER,i*1.3);dachfeld(S,S,[w[0],h,w[1]],[v[0],h,v[1]],SCHIEFER,i*1.3);}}
-    if(t.dach==='kegel'){kasten('glas',t.x-.04,y1+1+t.r*1.75,t.z-.04,t.x+.04,y1+2.4+t.r*1.75,t.z+.04,[2,1.9,1.6]);kugel('putz',t.x,y1+1.5+t.r*1.75,t.z,.18,lin('#8a7440'));}}
+    if(t.dach==='kegel'){const hs=t.r*(FR?2.35:1.75);kasten('glas',t.x-.04,y1+1+hs,t.z-.04,t.x+.04,y1+2.4+hs,t.z+.04,[2,1.9,1.6]);kugel('putz',t.x,y1+1.5+hs,t.z,.18,lin('#8a7440'));}}
   /* Großes Torhaus als letzte Zuflucht (Ringburg): breiter Saalbau, zwei halbrunde Türme zum Hof */
   function torhalle(t){const b=t.b,d=t.t,h=t.hoehe;let lo=t.boden;for(const a of[-1,0,1])for(const c of[-1,0,1])lo=Math.min(lo,hz(t.x+a*b/2,t.z+c*d/2));
     wo(t.x,t.boden,t.z,0,()=>{const u=lo-t.boden-.8;seiten(b,d,(i,w)=>{const oe=[];if(i===1){oe.push({x:w/2-1.1,y:.1,b:2.2,h:3.4,art:'tuer',tief:.9});for(const x of[2.2,5.2,w-5.9,w-2.9])oe.push({x,y:5.2,b:.7,h:2.2,art:'fen'},{x,y:h-3.6,b:.7,h:1.7,art:'fen'});}
           else{for(let x=2;x<w-2;x+=3.4)oe.push(SCHARTE(x,4.5,1.2),{x,y:h-3.6,b:.65,h:1.4,art:'fen'});}
           wand(w,h,oe,'stein',STEIN,0);q4('stein',[-.4,u,.4],[w+.4,u,.4],[w,0,0],[0,0,0],W.UV('stein',w,-u),mal(STEIN,.82));kasten('stein',-.05,4.3,-.02,w+.05,4.55,.1,QUADER,'h');});
       quader(b,d,0,h-.3);kasten('holz',-b/2+.4,h-.08,-d/2+.4,b/2-.4,h,d/2-.4,ALT,'u');zinnenkranz(b+.1,d+.1,h);});
-    if(t.ecken)for(const[a,c]of[[1,1],[1,-1],[-1,1],[-1,-1]])rundturm({x:t.x+a*b/2,z:t.z+c*d/2,r:1.7,ecken:9,boden:t.boden,hoehe:h+2.2,dach:'zinnen'});else for(const s of[-1,1])rundturm({x:t.x+b/2-.6,z:t.z+s*d*.36,r:2.9,boden:t.boden,hoehe:h+2.6,dach:'zinnen'});}
+    if(t.ecken)for(const[a,c]of[[1,1],[1,-1],[-1,1],[-1,-1]])rundturm({x:t.x+a*(b/2-(P.volk?.8:0)),z:t.z+c*(d/2-(P.volk?.8:0)),r:1.7,ecken:9,boden:t.boden,hoehe:h+2.2,dach:'zinnen'});else for(const s of[-1,1])rundturm({x:t.x+b/2-.6,z:t.z+s*d*.36,r:2.9,boden:t.boden,hoehe:h+2.6,dach:'zinnen'});}
   /* Wassergräben und Uferbefestigung der weiteren Bauweisen */
   function rand_(){const g=P.bogen;if(!g)return;const L=g.nach[0]-g.von[0],b=g.breite/2,y=g.y,z=g.von[1];
     decke([[g.von[0],y,z-b],[g.nach[0],y,z-b],[g.nach[0],y,z+b],[g.von[0],y,z+b]],QUADER);
@@ -181,6 +183,8 @@ function burgbau(P,G,opt){
           wand(sw,H,[{x:x0,y:0,b:w,h,art:'gang',tief:.001},SCHARTE((x0*.45)+.11,H*.62,1.1),SCHARTE((sw-x0*.45-.2)+.11,H*.62,1.1),{x:sw/2-.4,y:H-2.5,b:.8,h:1.1,art:'fen'}],'stein',STEIN);}
         else wand(sw,H,[SCHARTE((sw/2-.1)+.11,H*.55,1.1),{x:sw/2-.35,y:H-2.4,b:.7,h:1,art:'fen'}],'stein',STEIN);});
       quader(b,t,0,H-.3);kasten('stein',-b/2-.16,H-.22,-t/2-.16,b/2+.16,H+.05,t/2+.16,QUADER);if(g.dach==='zinnen')zinnenkranz(b+.1,t+.1,H+.05);else walm(0,H+.05,0,b,t,Math.min(b,t)*.62,g.id==='tor3'?SCHIEFER:g.id==='tor2'?ALTZIEGEL:ZIEGEL);
+      if(FR){/* Pechnasen über dem Tor und Kettenarme der Zugbrücke */for(let x=-b/2+.4;x<b/2-.3;x+=.95){kasten('stein',x-.16,H-1.15,t/2,x+.16,H-.25,t/2+.5,mal(QUADER,.82),'h');}kasten('stein',-b/2,H-.25,t/2,b/2,H+1.0,t/2+.55,STEIN);
+        if(g.zugbruecke)for(const s of[-1,1]){balken3([s*(r-.25),h+1.5,t/2-.3],[s*(r-.25),h+2.1,t/2+3.1],.24,HOLZ);balken3([s*(r-.25),h+2.05,t/2+3.0],[s*(r-.25),.3,t/2+3.3],.07,[1.3,1.2,1.1],'glas');}}
       /* Fundament unter der Durchfahrt und Boden */
       for(const s of[-1,1])q4('stein',[-s*r,u,s*t/2],[s*r,u,s*t/2],[s*r,.02,s*t/2],[-s*r,.02,s*t/2],W.UV('stein',w,-u),mal(STEIN,.85));
       decke([[-r,.03,-t/2],[r,.03,-t/2],[r,.03,t/2],[-r,.03,t/2]],[.75,.70,.62],'pflaster');

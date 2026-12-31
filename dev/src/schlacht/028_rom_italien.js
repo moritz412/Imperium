@@ -186,8 +186,8 @@ const WEHR=(()=>{
 function bauen(o){const K=HAUS.kit;K.material();const{h,Hb}=o,q4=K.q4,kasten=K.kasten,wo=K.wo,rein=K.rein;
   let sd=(o.saat|0)%2147483646+1;const z=()=>{sd=(sd*16807)%2147483647;return sd/2147483647;},zw=(a,b)=>a+(b-a)*z(),wahl=a=>a[Math.floor(z()*a.length)%a.length];K.saat((o.saat|0)%99991+7);
   const mal=(c,f)=>[c[0]*f,c[1]*f,c[2]*f],lin=s=>{const c=new THREE.Color(s).convertSRGBToLinear();return[c.r,c.g,c.b];};
-  const ST=o.sand?[.98,.82,.58]:[.80,.755,.66],QU=o.sand?[.66,.53,.36]:[.36,.33,.27],FU=o.sand?[.70,.55,.36]:[.56,.50,.40],QP=[QU[0]*.47,QU[1]*.46,QU[2]*.44],HZ=lin('#8a7258'),HZD=lin('#4e3f30'),EI=[.035,.033,.032],DU=[.025,.022,.02];
-  const DACH=[[1.02,.86,.76],[.90,.78,.72],[1.08,.94,.82],[.78,.68,.64],[.56,.58,.64],[.96,.80,.68]];
+  const fr=o.volk==='fr',en=o.volk==='en',ST=o.sand?[.98,.82,.58]:fr?[.93,.86,.70]:en?[.69,.69,.66]:[.80,.755,.66],QU=o.sand?[.66,.53,.36]:[.36,.33,.27],FU=o.sand?[.70,.55,.36]:[.56,.50,.40],QP=[QU[0]*.47,QU[1]*.46,QU[2]*.44],HZ=lin('#8a7258'),HZD=lin('#4e3f30'),EI=[.035,.033,.032],DU=[.025,.022,.02];
+  const SL=[.25,.50,.80],DACH=fr?[SL,[.29,.54,.82],SL,[.22,.45,.74],SL,[.31,.56,.84]]:en?[[.62,.66,.70],[.56,.60,.66],[1,.82,.72],[.66,.68,.68],[.56,.58,.64],[.90,.74,.66]]:[[1.02,.86,.76],[.90,.78,.72],[1.08,.94,.82],[.78,.68,.64],[.56,.58,.64],[.96,.80,.68]];
   /* feine Streuung entlang der Mauer: unten dunkler und grünlich, unter Gesims Schatten, Wasserfahnen */
   const rau=(a,b)=>{const X=Math.floor(a),Y=Math.floor(b);let f=a-X,g=b-Y;f=f*f*(3-2*f);g=g*g*(3-2*g);const n=(i,j)=>{const v=Math.sin(i*127.1+j*311.7)*43758.5453;return v-Math.floor(v);};return(n(X,Y)*(1-f)+n(X+1,Y)*f)*(1-g)+(n(X,Y+1)*(1-f)+n(X+1,Y+1)*f)*g;};
   const ton=(s,y)=>{let k=.80+.30*rau(s*.23,y*.31)+.14*rau(s*1.1+9,y*.8);if(y<1.6)k*=.80+.125*Math.max(0,y);if(y>h-1.5&&y<h-.3)k*=1-.14*(y-h+1.5);if(y>2)k*=1-.30*Math.max(0,rau(s*1.7,.5)-.62)*2*Math.max(0,(y-2)/(h-2));return k;};
@@ -404,10 +404,10 @@ function bauen(o){const K=HAUS.kit;K.material();const{h,Hb}=o,q4=K.q4,kasten=K.k
   const NC=Math.min(5,Math.max(1,Math.round(n/5))),BL=[...Array(NC)].map(()=>[]),TEILE={},meshes=[],mat=K.mat(o.Z),
     dirty=new Set(),CH=[];
   SK.forEach((q,i)=>{const c=Math.min(NC-1,i*NC/n|0);BL[c].push([q,i]);});
-  const TY=['rund','walm','schale','okt','sattel','holz','rund2','eck','okt2','walm'];
+  const TY=fr?['rund','rund','okt','rund','rund','schale','rund']:en?['rund2','okt2','rund2','eck','rund2','okt2','schale']:['rund','walm','schale','okt','sattel','holz','rund2','eck','okt2','walm'];
   const turm=q=>{const c=C(q,0),a=Math.atan2(c[2],c[3]),ty=TY[tn%TY.length],k=++tn,v=(k*.618)%1,tint=.84+.30*((k*.377)%1),warm=.95+.11*((k*.73)%1),r=2.6+1.25*v,th=h+2.1+3.6*((k*.445)%1),fahne=k%3===0,schiefer=DACH[4];
-    wo(c[0],q.y,c[1],a,()=>{if(ty==='rund')rund(.9,r,th,{kragen:k%2,steil:1.15+.35*v},true,tint,fahne,warm);else if(ty==='rund2')rund(.9,r+.2,th-1.2,{kragen:true,steil:0},false,tint,false,warm);
-      else if(ty==='okt'||ty==='okt2')rund(.9,r+.25,th-(ty==='okt'?0:.8),{n:8,kragen:ty==='okt2',steil:ty==='okt'?1.45:.85,tc:ty==='okt'?schiefer:null},true,tint,fahne,warm);
+    wo(c[0],q.y,c[1],a,()=>{if(ty==='rund')rund(.9,r,th,{kragen:fr||k%2,steil:fr?1.75+.3*v:1.15+.35*v,tc:fr?DACH[k%6]:null},true,tint,fahne,warm);else if(ty==='rund2')rund(.9,r+.2,th-1.2,{kragen:true,steil:0},false,tint,false,warm);
+      else if(en&&ty==='okt2')rund(.9,r+.25,th-.8,{n:8,kragen:true,steil:0},false,tint,false,warm);else if(ty==='okt'||ty==='okt2')rund(.9,r+.25,th-(ty==='okt'?0:.8),{n:8,kragen:ty==='okt2',steil:ty==='okt'?1.45:.85,tc:ty==='okt'?schiefer:null},true,tint,fahne,warm);
       else if(ty==='schale')schale(.9,r+.2,th-.8,tint);else if(ty==='walm')eckig(.9,5.2+1.6*v,5.2+1.2*((k*.29)%1),th,'walm',tint,fahne,warm);else if(ty==='sattel')eckig(.9,5.0+1.1*v,5.4+1.4*((k*.71)%1),th-.6,'sattel',tint,fahne,warm);
       else if(ty==='holz')eckig(.9,5.0+.8*v,5.0+.6*v,th-1.8,'walm',tint,false,warm,1);else eckig(.9,5.8+v,5.6,th-.4,'zinnen',tint,false,warm);});};
   let tore=0;
@@ -417,8 +417,8 @@ function bauen(o){const K=HAUS.kit;K.material();const{h,Hb}=o,q4=K.q4,kasten=K.k
         marke('fest','a',()=>{for(const[a0,b0]of[[0,m-3.4],[m+3.4,q.L]]){mauer(q,a0,b0);zinnen(q,a0,b0);}
           wo(c[0],q.y,c[1],a,()=>{torbau(haupt,tore);
             const e=tore%2?-1:1;
-            for(const s of[-1,1]){wo(s*6.6,0,0,0,()=>{if(haupt)rund(.95,s*e>0?3.5:3.25,h+(s*e>0?5.0:4.0),{kragen:s*e>0,steil:s*e>0?1.2:1.55,n:s*e>0?20:8},true,s>0?.98:1.05,s*e>0);else eckig(.8,5.6,5.6+(s>0?.6:0),h+(s>0?3.6:2.7),s*e>0?'walm':'sattel',s>0?.95:1.06,false);});
-              const bz=haupt?(s*e>0?.95+3.5:.95+3.25)+.02:.8+(5.6+(s>0?.6:0))/2+.19;banner(s*6.6,h+.4,bz,1.5,3.2);}});tore++;});
+            for(const s of[-1,1]){wo(s*6.6,0,0,0,()=>{if(fr)rund(.95,haupt?3.45:3.1,h+(haupt?4.2:3.2),{kragen:true,steil:1.85,n:18,tc:SL},true,s>0?.98:1.04,s>0);else if(en)rund(.95,haupt?3.5:3.2,h+(haupt?3.9:3.0),{kragen:true,steil:0,n:18},false,s>0?.98:1.04,false);else if(haupt)rund(.95,s*e>0?3.5:3.25,h+(s*e>0?5.0:4.0),{kragen:s*e>0,steil:s*e>0?1.2:1.55,n:s*e>0?20:8},true,s>0?.98:1.05,s*e>0);else eckig(.8,5.6,5.6+(s>0?.6:0),h+(s>0?3.6:2.7),s*e>0?'walm':'sattel',s>0?.95:1.06,false);});
+              const bz=fr?.95+(haupt?3.45:3.1)+.57:en?.95+(haupt?3.5:3.2)+.57:haupt?(s*e>0?.95+3.5:.95+3.25)+.02:.8+(5.6+(s>0?.6:0))/2+.19;banner(s*6.6,h+.4,bz,1.5,3.2);}});tore++;});
         marke(key,'zu',()=>wo(c[0],q.y,c[1],a,torZu));marke(key,'auf',()=>wo(c[0],q.y,c[1],a,torAuf));
         continue;}
       const Lq=q.L,br=q.key!=null,ziel=br?q.key:'fest',hurdeHier=o.gang?i%2===0:i%4===1,gangHier=o.gang?i%2===1:i%5===3;
