@@ -35,6 +35,10 @@ function sturmProbe(u){
   if((u.ein.epoche|0)<STURM.ab||u.def.reit||u.art||u.atkT<0||u.engaged||u.sturmT>schlachtZ||phase!=='schlacht'||WA||!feuerwaffe(u))return;
   const T=U[u.atkT];if(!T||gone(T)||T.state==='flieht'||T.def.reit||T.art||T.ele||Math.hypot(T.mx-u.mx,T.mz-u.mz)>STURM.nah)return;
   u.sturmT=schlachtZ+STURM.pause*ZK;
+  /* Stürmen beide aufeinander, entscheidet EIN Wurf. Zwei Proben nacheinander trafen immer zuerst die Truppe mit dem kleineren Index (Seite 0), die dann auch die zweite verlor und ohne einen Toten floh. */
+  if(T.atkT===u.i&&!T.engaged&&!T.def.reit&&!T.art&&(T.ein.epoche|0)>=STURM.ab&&!(T.sturmT>schlachtZ)&&feuerwaffe(T)){
+    T.sturmT=u.sturmT;const p=Math.pow(sturmKraft(u),STURM.hart),q=Math.pow(sturmKraft(T),STURM.hart),[s,v]=Math.random()<p/(p+q)?[u,T]:[T,u];
+    v.morale=Math.max(FLIEH_MORAL+3,v.morale-STURM.stock);zaehler.sturmStockt=(zaehler.sturmStockt||0)+1;if(!v.side)hinweis(v.name+': Der Sturm stockt, '+s.name+' hält die Nerven.');return;}
   const flanke=Math.abs(wrap(Math.atan2(u.mx-T.mx,u.mz-T.mz)-T.f))>1.2,a=Math.pow(sturmKraft(u),STURM.hart),b=Math.pow(sturmKraft(T)*(flanke?STURM.art.flanke:T.morale>T.def.mor*.75?STURM.ruhig:1),STURM.hart);   // eine unerschütterte Front steht fester
   if(Math.random()<Math.min(STURM.hoechst,a/(a+b))){T.morale=Math.max(0,T.morale-STURM.bruch);zaehler.sturmBruch=(zaehler.sturmBruch||0)+1;ereignis('kriegsgeschrei',u.mx,u.mz);if(!u.side)hinweis(T.name+' weicht vor dem Bajonett.');}
   else{u.morale=Math.max(FLIEH_MORAL+3,u.morale-STURM.stock);zaehler.sturmStockt=(zaehler.sturmStockt||0)+1;if(!u.side)hinweis(u.name+': Der Sturm stockt im Feuer.');}

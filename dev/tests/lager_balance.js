@@ -15,7 +15,7 @@ function heer(e){const[volk,kultur]=VOLK[e],L=[['sword',-36,60],['sword',-12,60]
   for(const d of[1,0]){   // beide Seiten verteidigen abwechselnd: so hebt sich ein Vorteil der Spielerseite oder der Computerseite auf
    const q=art==='lager'?`&lager=${d},,${w}`:art==='werk'?`&fw=${d}`:'';
    const lade=async()=>{
-   await p.goto(`http://localhost:${PORT}/dev/proto/schlacht_spiel.html?g=niedrig&gel=plain&klima=gemaessigt&saat=5${q}`,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>window.SCHLACHT&&SCHLACHT.phase==='aufstellung',null,{polling:500});
+   await p.goto(`http://localhost:${PORT}/dev/proto/schlacht_spiel.html?g=niedrig&gel=plain&klima=gemaessigt&saat=${process.env.KARTE||5}${q}`,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>window.SCHLACHT&&SCHLACHT.phase==='aufstellung',null,{polling:500});
    await p.evaluate(()=>{window.requestAnimationFrame=()=>0;});await p.waitForTimeout(1500);   // ohne Zeichnen rechnet die Schlacht viel schneller
    };await lade();
    for(let k=0;k<Math.ceil(N/2);k++){
