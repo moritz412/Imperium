@@ -121,7 +121,7 @@ lis(cv,'wheel',e=>{dist*=1+Math.sign(e.deltaY)*.1;camSetzen();e.preventDefault()
 lis(document,'touchmove',e=>{if(!(e.target.closest&&e.target.closest('#tonkarte,#fenster,#ende,#ordn')))e.preventDefault();},{passive:false});
 
 function setzSofort(u){   // 27.12. (Moritz): In der Aufstellung steht die Truppe sofort am neuen Platz, niemand läuft
-  if(u.wehr||u.state==='wartet')return;let x=0,z=0,n=0;for(let s=0;s<PRO;s++){const id=u.occ[s];if(id<0||id==null)continue;slotPos(u,s,id);sX[id]=_tx;sZ[id]=_tz;sR[id]=u.f;sVX[id]=sVZ[id]=0;sWY[id]=0;x+=_tx;z+=_tz;n++;}
+  if(u.wehr||u.state==='wartet')return;let x=0,z=0,n=0;for(let s=0;s<PRO;s++){const id=u.occ[s];if(id<0||id==null)continue;slotPos(u,s,id);sX[id]=_tx;sZ[id]=_tz;sR[id]=u.f;sVX[id]=sVZ[id]=0;sWY[id]=0;if(WA)gangSetzen(id,null);x+=_tx;z+=_tz;n++;}
   if(n){u.mx=x/n;u.mz=z/n;}u.stX=u.cx;u.stZ=u.cz;u.startX=u.cx;u.startZ=u.cz;u.hoehe=H(u.cx,u.cz);}
 function vorStellen(u,q,k){   // vor der Schlacht: Einheit mit Rammbock, Leitern oder Geschütz gleich vor ihren Abschnitt setzen; mit „Beginnen“ geht sie los
   if(BU&&q.wehr?!(u.art&&q.br&&!q.br.offen&&q.ring===BU.front):BU&&!BU.darf(u,q))return false;
@@ -271,10 +271,11 @@ const angr=()=>1-WA.seite;
 const sWY=new Float32Array(N);   // Höhe auf der Mauer je Figur
 function wehrFrei(q,u){return q.k&&(!BU||BU.aufWehr(q,u))&&!q.bas&&!q.offen&&!U.some(v=>v!==u&&!gone(v)&&(v.wehr===q||v.wehrZ===q));}
 function wehrGeht(u){return u.side===WA.seite&&(u.fern||!KIS[u.side]&&!u.gen)&&!u.def.reit&&!u.art&&!u.ele;}
-function wehrAuf(u,q,sofort){u.wehr=q;u.wehrZ=null;u.hasDest=false;u.atkT=-1;u.cx=qx(q,.55);u.cz=qz(q,.55);u.f=qf(q);if(sofort)for(let s=0;s<PRO;s++){const id=u.occ[s];if(id<0)continue;slotPos(u,s,id);sX[id]=_tx;sZ[id]=_tz;sR[id]=u.f;sWY[id]=BU?q.oben-H(_tx,_tz):WA.h;}}
+function wehrAuf(u,q,sofort){u.wehr=q;u.wehrZ=null;u.hasDest=false;u.atkT=-1;u.cx=qx(q,.55);u.cz=qz(q,.55);u.f=qf(q);if(sofort)for(let s=0;s<PRO;s++){const id=u.occ[s];if(id<0)continue;slotPos(u,s,id);sX[id]=_tx;sZ[id]=_tz;sR[id]=u.f;sWY[id]=BU?q.oben-H(_tx,_tz):WA.h;gangSetzen(id,q);}}
 function wehrAb(u){if(!u.wehr)return;const q=u.wehr;u.wehr=null;u.cx=qx(q,WA.b+3);u.cz=qz(q,WA.b+3);}
 function wehrBefehl(i,q){const u=U[i];if(!u||gone(u)||u.state==='flieht'||!wehrGeht(u))return false;if(!wehrFrei(q,u)){if(u.side===0&&!KIS[0])hinweis(q.k?(q.offen?'Dieser Abschnitt ist zerstört.':'Dort steht schon jemand.'):'Über dem Tor ist kein Platz.');return false;}
-  if(u.wehr===q)return true;befehl(i,qx(q,WA.b+5),qz(q,WA.b+5),true);u.wehrZ=q;return true;}
+  if(u.wehr===q)return true;if(ENGE_AN&&u.wehr&&gangOben(u.wehr,q)){u.wehr=q;u.wehrZ=null;u.atkT=-1;u.fBef=-1;return true;}   // Nachbarabschnitt: oben entlang
+  befehl(i,qx(q,WA.b+5),qz(q,WA.b+5),true);u.wehrZ=q;return true;}
 function sturmBefehl(i,q){   // Einheit gegen Abschnitt q: Geschütze beschießen, Fußvolk rammt das Tor oder legt Leitern an
   const u=U[i];if(!u||gone(u)||u.state==='flieht'||u.side!==angr()||q.offen||q.bas)return false;
   if(u.art){if(BU&&(q.stelle||q.wehr&&(!q.br||q.br.offen||q.ring!==BU.front))){if(u.side===0&&!KIS[0])hinweis(q.stelle?'Geschütze brechen Tore und Mauerstücke, nicht diese Stelle.':'Dort lässt sich keine Bresche schlagen.');return false;}u.wQ=false;u.wA=null;u.wZ=q;u.fBef=-1;u.atkT=-1;u.hasDest=false;

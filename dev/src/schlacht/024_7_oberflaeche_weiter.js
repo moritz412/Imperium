@@ -345,6 +345,7 @@ function bannerSchritt(){
     }
     b.op1=op;b.x=x;b.y=y;b.s=s;b.n=0;b.eng=false;b.u=u;if(op>0)MK.push(b);
   }
+  if(WA)EZ.frame(W,Hh);
   if(WA||BU)gedraenge(sk);
   markenOrdnen();const jz=performance.now(),gl=1-Math.exp(-(jz-(ORT.t||0))/150);ORT.t=jz;   // gleitet unabhängig von der Bildrate
   for(const b of BN){if(!b)continue;

@@ -88,7 +88,7 @@ function beginEngage(u){
   let arm=0;
   for(let s=0;s<PRO;s++){const id=u.occ[s];if(id<0||sSt[id]!==S_FORM)continue;
     sSt[id]=S_KAMPF;sDelay[id]=Math.random()*.3;sRet[id]=Math.random()*.2;sPX[id]=NOGOAL;
-    if(u.reit){const v=Math.hypot(sVX[id],sVZ[id]);sScheu[id]=0;sCh[id]=v>(u.ele?3.8:6)*T_WEG?1:0;sImp[id]=v;sRush[id]=0;sChT[id]=3.5;sCT[id]=-1;if(sCh[id]){sDelay[id]=0;arm++;}}}
+    if(u.reit){const v=Math.hypot(sVX[id],sVZ[id]);sScheu[id]=0;sCh[id]=v>(u.ele?3.8:6)*T_WEG&&(u.ele||!WA||!engDrin(u))?1:0;sImp[id]=v;sRush[id]=0;sChT[id]=3.5;sCT[id]=-1;if(sCh[id]){sDelay[id]=0;arm++;}}}
   if(u.reit){u.chF=(u.atkT>=0&&!gone(U[u.atkT]))?u.atkT:(foe?foe.i:-1);}
   if(arm>3&&!u.ele&&Math.random()<.5)ereignis('wiehern',u.mx,u.mz);
 }
@@ -111,7 +111,7 @@ function suche(i){   // Gegner für Soldat i; setzt sFoe oder das Drängel-Ziel 
     for(let gz=h0;gz<=h1;gz++)for(let gx=g0;gx<=g1;gx++){
       for(let j=cHead[gz*GW+gx];j>=0;j=sNext[j]){
         if(sSide[j]===side||sSt[j]>S_FLIEH)continue;
-        const dx=sX[j]-sX[i],dz=sZ[j]-sZ[i],d2=dx*dx+dz*dz;if(d2>R2||WA&&wandTrennt(sX[i],sZ[i],sX[j],sZ[j])||FWK&&FWK.aktiv&&FWK.trennt(sX[i],sZ[i],sX[j],sZ[j]))continue;
+        const dx=sX[j]-sX[i],dz=sZ[j]-sZ[i],d2=dx*dx+dz*dz;if(d2>R2||WA&&(gangTrennt(i,j)||wandTrennt(sX[i],sZ[i],sX[j],sZ[j]))||FWK&&FWK.aktiv&&FWK.trennt(sX[i],sZ[i],sX[j],sZ[j]))continue;
         if(d2<nd){nd=d2;near=j;}
         if(sNAtt[j]>=(sRad[j]>1?6:U[sUnit[j]].zu&&sRt[j]?UMR.reiter.an:MAXANG))continue;
         const sc=d2+(sDu[j]>=0&&sDu[j]!==i?14:0)+sNAtt[j]*6+(sSt[j]===S_FLIEH?40:0);
@@ -158,7 +158,7 @@ function reaktion(i){
   const eI=enge(i),eJ=enge(j),UD=U[sUnit[j]];UA.gedr+=(eI-UA.gedr)*.04;UD.gedr+=(eJ-UD.gedr)*.04;
   const FA=formW(UA),FD=formW(UD),zD=FD.zone?formZone(sX[i],sZ[i],UD):ang<1.15?0:1,zA=FA.zone?formZone(sX[j],sZ[j],UA):0;
   const atkF=formK(UA,FA,zA,'atk')*(A.reit&&!D.reit&&!zD?formK(UD,FD,0,'reiter'):1)*(FA.umfass&&UD.flank>1&&zD?FA.umfass:1)*(FA.gegenFront&&FD.zone&&!zD?FA.gegenFront:1)*(FA.duenn?(UD.tief<=3||UD.fa==='schildwall'?FA.duenn:UD.tief>=5||D.speer?FA.tief:1):1);
-  const atkE=A.atk*brF*atkF*(1-ENG_ATK*eI)*(UA.anfT>0?1.2:1)*(1-.4*sFat[i])*ansF*(1+hang)*reitM*(UA.fa==='keil'&&UA.charge>0?1.25:1)*kesselK(UA),defE=D.def*brD*pikeF*(D.reit?1.1:1)*(1-.4*sFat[j])*formK(UD,FD,zD?1:0,'def')*(zD===2&&FD.rueck||1)*kesselK(UD),du=sDu[i]===j,ratio=du?Math.pow(atkE/defE,1.4):atkE/defE;
+  const atkE=A.atk*brF*atkF*(1-ENG_ATK*eI)*(UA.anfT>0?1.2:1)*(1-.4*sFat[i])*ansF*(1+hang)*reitM*(UA.fa==='keil'&&UA.charge>0?1.25:1)*kesselK(UA)*(WA?engPaar(UA,UD):1),defE=D.def*brD*pikeF*(D.reit?1.1:1)*(1-.4*sFat[j])*formK(UD,FD,zD?1:0,'def')*(zD===2&&FD.rueck||1)*kesselK(UD),du=sDu[i]===j,ratio=du?Math.pow(atkE/defE,1.4):atkE/defE;
   if(sRad[j]>1){sOut[i]=Math.random()<Math.min(.5,.28/ratio)?0:3;return;}   // Elefant: keine Parade, Hiebe prallen teils ab
   const fliehend=sSt[j]===S_FLIEH,steif=sAct[j]===A_TREFFER,busy=sAct[j]===A_SCHLAG;
   const offen=FD.starr&&zD>0;   // Sarissen lassen sich nicht zur Seite richten
@@ -226,7 +226,7 @@ const LACHE={sterben_hinten:[0,-.85],sterben_vorn:[0,.85],sterben_knie:[-.45,.25
 function sterbeDir(j,dx,dz,ua,fm){   // (dx,dz) zeigt vom Gefallenen zum Angreifer / Schützen; ua = Einheit des Angreifers
   const u=U[sUnit[j]];ereignis('tod',sX[j],sZ[j]);ereignis('koerperfall',sX[j],sZ[j],.55+Math.random()*.35);
   const von_vorn=(Math.sin(sR[j])*dx+Math.cos(sR[j])*dz)>=0;   // Schlag von vorn -> fällt nach hinten
-  sDeath[j]=von_vorn?1:0;sFall[j]=0;
+  sDeath[j]=von_vorn?1:0;sFall[j]=0;if(WA)gangSturz(j);
   if(WA&&WA.o.length&&!sRt[j]){const wh=wandHoehe(sX[j],sZ[j]);if(wh>.05){let lt;if(BU){const e=BU.bei(sX[j],sZ[j],.3);lt=!!e&&e.q.leiter&&!e.q.offen&&BU.bd<-e.q.hb+.2&&!U[sUnit[j]].wehr;}else{const o=wandBei(sX[j],.6,false,sZ[j]);lt=!!o&&o.art==='leiter'&&wandD(sZ[j],sX[j])<-WA.b+.3&&!U[sUnit[j]].wehr;}   // 28.12.: am Fuß und auf der Leiter nicht in halber Höhe liegen bleiben
       if(!lt&&(BU||wandD(sZ[j],sX[j])>-WA.b-.3||wh<1.6))sWY[j]=Math.max(sWY[j],wh);else sFall[j]=wh;}}   // auf Wehrgang, Rampe und Bresche liegen bleiben, von der Leiter herunterfallen
   sSt[j]=S_STIRBT;sAct[j]=0;sFoe[j]=-1;sZei[j]=Math.max(.75,sZei[j]);fundLegen(j,u);
@@ -626,7 +626,7 @@ function nachsetzen(s,dt){
   return false;
 }
 function kampfTick(dt){
-  if(WA&&phase==='schlacht'){sturmTick(dt);minenTakt(dt);}
+  if(WA&&phase==='schlacht'){sturmTick(dt);minenTakt(dt);engeTick(dt);}
   if(FWK&&phase==='schlacht')FWK.takt(dt);
   versteckTick(dt);if(WA&&phase==='schlacht')fpSturm(dt);
   // --- Einheitswerte, Nähe
@@ -659,7 +659,7 @@ function kampfTick(dt){
       for(let j=cHead[gz*GW+gx];j>=0;j=sNext[j]){
         if(sSide[j]===side||sSt[j]>S_FLIEH)continue;
         const dx=sX[j]-sX[i],dz=sZ[j]-sZ[i];
-        if(dx*dx+dz*dz<KONT_R2){if(WA&&wandTrennt(sX[i],sZ[i],sX[j],sZ[j])||FWK&&FWK.aktiv&&FWK.trennt(sX[i],sZ[i],sX[j],sZ[j]))continue;const v=U[sUnit[j]],d2=dx*dx+dz*dz;if(laesst(u,v,d2))continue;u.kontakt=true;if(v.state!=='flieht'&&v.sperre<=0&&!laesst(v,u,d2)&&!((v.loesen||v.abzug)&&v.hasDest))v.kontakt=true;break found;}
+        if(dx*dx+dz*dz<KONT_R2){if(WA&&(gangTrennt(i,j)||wandTrennt(sX[i],sZ[i],sX[j],sZ[j]))||FWK&&FWK.aktiv&&FWK.trennt(sX[i],sZ[i],sX[j],sZ[j]))continue;const v=U[sUnit[j]],d2=dx*dx+dz*dz;if(laesst(u,v,d2))continue;u.kontakt=true;if(v.state!=='flieht'&&v.sperre<=0&&!laesst(v,u,d2)&&!((v.loesen||v.abzug)&&v.hasDest))v.kontakt=true;break found;}
       }
     }
   }
@@ -681,7 +681,7 @@ function kampfTick(dt){
     const j=sFoe[i];if(j<0)continue;
     if(sSt[i]!==S_KAMPF||sSt[j]>S_FLIEH){sFoe[i]=-1;continue;}
     const dx=sX[j]-sX[i],dz=sZ[j]-sZ[i];
-    if(dx*dx+dz*dz>196||WA&&wandTrennt(sX[i],sZ[i],sX[j],sZ[j])||FWK&&FWK.aktiv&&FWK.trennt(sX[i],sZ[i],sX[j],sZ[j])){sFoe[i]=-1;continue;}
+    if(dx*dx+dz*dz>196||WA&&(gangTrennt(i,j)||wandTrennt(sX[i],sZ[i],sX[j],sZ[j]))||FWK&&FWK.aktiv&&FWK.trennt(sX[i],sZ[i],sX[j],sZ[j])){sFoe[i]=-1;continue;}
     /* 28.12. (Moritz: 200 Mann stehen um 7 Schützen, keiner fällt): Bei wenigen Übrigen, Eingekesselten und Fliehenden gibt ein Angreifer, der im Gedränge nicht herankommt, das Ziel frei. Sonst sperrten zwei Ferne die Männer, die direkt daneben stehen (MAXANG). */
     {const Ud=U[sUnit[j]],r=U[sUnit[i]].def.rg+.9+(sRad[j]>1?1.3:0);if((Ud.kessel||Ud.state==='flieht'||Ud.strength<=REST_MANN)&&dx*dx+dz*dz>r*r&&!sAct[i]){if((sWart[i]+=dt)>WART_FREI){sWart[i]=0;sFoe[i]=-1;sRet[i]=.7+Math.random()*.6;continue;}}else sWart[i]=0;}
     sNAtt[j]++;sAtt[j]=i;
@@ -726,7 +726,7 @@ function kampfTick(dt){
     const dx=sX[f]-sX[i],dz=sZ[f]-sZ[i],d2=dx*dx+dz*dz,K=u.def,rg=K.rg+(sRad[f]>1?1.3:0);   // Elefanten sind groß: Schlagweite wächst
     if(u.linie&&u.pauseT>0)continue;
     const rgL=u.linie&&K.speer?rg+Math.min(3,gliedVon(i))*(K.sar?1.15:.55)+(K.sar?.5:0):rg;   // Speere der hinteren Glieder reichen nach vorn, Sarissen aus drei Gliedern
-    if(sCool[i]<=0&&d2<rgL*rgL){startSwing(i,f);continue;}
+    if(sCool[i]<=0&&d2<rgL*rgL&&(!WA||engGlied(u,i))){startSwing(i,f);continue;}
     if(!u.linie&&u.pr>.12&&sBackT[i]<=0&&d2<4){   // unterlegene Seite weicht Schritt für Schritt zurück
       sBackT[i]=(1.6+Math.random()*2.4)/(.6+u.pr*1.5);rueckweichen(i,f);
     }
@@ -745,13 +745,13 @@ function kampfTick(dt){
     if(u.foeU<0){for(let k=0;k<NU;k++)if(U[k].cnt[u.i]>best){best=U[k].cnt[u.i];u.foeU=k;}}
     u.pr=0;u.flank=1;
     for(let k=0;k<NU;k++)if(U[k].cnt[u.i]>(WA?2:u.reit&&U[k].reit?1:4)&&!gone(U[k])&&!(formW(U[k]).starr&&(U[k].flank>1||flankF(U[k],u)>1))){const f=flankF(u,U[k]);if(f>u.flank)u.flank=f;}
-    if(u.qU===u.i||u.fa==='karree')u.flank=1;formFlanke(u,dt);   // Ring: keine Flanke
+    if(u.qU===u.i||u.fa==='karree')u.flank=1;if(WA&&engDrin(u)&&u.flank<=1.5)u.flank=1;formFlanke(u,dt);   // Ring: keine Flanke
     let nG=0;for(let k=0;k<NU;k++)if(U[k].side!==u.side&&!gone(U[k])&&(U[k].cnt[u.i]>2||U[k].atkT===u.i&&U[k].engaged&&U[k].foeU===u.i))nG++;u.nG=nG;   // so viele Einheiten setzen ihr zu
     if(u.engaged){const P=u.prot||(u.prot={a:schlachtZ,k:0,f:0,g:0,n:0,m:u.morale});P.k+=dt;if(u.flank>1)P.f+=dt;if(u.gedr>.3)P.g+=dt;if(nG>P.n)P.n=nG;}   // Schlachtbericht
     if(u.state==='flieht')continue;
     if(u.engaged&&u.foeU>=0){
       const F=U[u.foeU];
-      const Su=(u.nF+.25*(u.strength-u.nF))*(.4+u.morale/166.7),Sf=(F.nF+.25*(F.strength-F.nF))*(.4+F.morale/166.7);
+      const mk=WA&&(engDrin(u)||engDrin(F))?.06:.25,Su=(u.nF+mk*(u.strength-u.nF))*(.4+u.morale/166.7),Sf=(F.nF+mk*(F.strength-F.nF))*(.4+F.morale/166.7);
       u.pr=Sf>Su?Math.min(1,(Sf-Su)/Math.max(Sf,1)):0;
       const dH=u.hoehe-F.hoehe;u.pr*=dH>2?.85:dH<-2?1.12:1;   // Hügelkuppe: wer oben steht, wankt weniger (Sicht/Moral)
       if(u.pr>1)u.pr=1;

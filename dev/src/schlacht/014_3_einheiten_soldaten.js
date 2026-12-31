@@ -160,6 +160,7 @@ function einheitenAnlegen(){   // am Ende: Lagernde hinter dem Wall antreten las
     if(traegerFuer(r)){const gs=np>=BREIT+7?BREIT+(u.gen?5:6):Math.min(np-1,(np>>1)+1);if(traegerSetzen(u,i*PRO+gs)){initClip(u.traeger,C.stehen_bereit);}}
     if(u.gen){const gs=np>=BREIT+5?BREIT+4:np>>1,id=i*PRO+gs;u.genId=id;u.genAlive=true;sHP[id]=K.hp*GEN_HP;u.genHP0=sHP[id];sGen[id]=1;}   // Feldherr: zweite Reihe, dreifaches Leben
   });
+  if(WA)sGa.fill(0);
   if(BU){sWY.fill(0);BU.aufMauer();}
   else if(WA){sWY.fill(0);const F=U.filter(u=>u.fern&&wehrGeht(u)&&!u.ank);F.forEach((u,k)=>{const q=RI?WA.L.filter(o=>wehrFrei(o,u)&&Math.min(...[...RI.tor].map(i=>Math.abs(dS(o.s,i*RI.seg))))<RI.seg*1.5).sort((a,b)=>Math.abs(a.s)-Math.abs(b.s))[k<2?0:0]:WA.L[3+[1,-1,2,-2,3,-3][k]||0];if(k<6&&q&&!q.offen)wehrAuf(u,q,true);});}
   if(WA)sappeNeu();
@@ -201,6 +202,7 @@ const ART_ABST=8;   // Abstand der Geschütze (m)
 function slotPos(u,s,id){   // Weltposition des Platzes s -> _tx,_tz ; lockert sich beim Marsch (u.loose 0..1)
   if(u.art){const p=artPlatz(u,s),cs=Math.cos(u.f),sn=Math.sin(u.f),lx=p[0]+sJX[id]*.3,lz=p[1]+sJZ[id]*.3;_tx=u.cx+lx*cs+lz*sn;_tz=u.cz-lx*sn+lz*cs;return;}   // Geschützmannschaft: Richtschütze, Wischer/Kurbler, Träger
   if(!sPl[id]&&imKarreeBilden(u)){karreeOrt(u,s);const cs=Math.cos(u.f),sn=Math.sin(u.f),lx=_kx+sJX[id]*.2,lz=_kz+sJZ[id]*.2;_tx=u.cx+lx*cs+lz*sn;_tz=u.cz-lx*sn+lz*cs;return;}
+  if(ENGE_AN&&u.wehr){gangPlatz(u,s,id);return;}
   if(WA&&u.wehr){const n=Math.max(1,Math.ceil(u.np/2)),c=s%n,rw=(s/n)|0,ab=Math.min(.86,(u.wehr.lg||14.5)/n);{const l=(c-(n-1)/2)*ab+(rw?.2:0)+sJX[id]*.3,d=.05+rw*.85;_tx=qx(u.wehr,d,l);_tz=qz(u.wehr,d,l);}return;}
   const br=u.br,col=s%br,row=(s/br)|0,L=u.loose;
   if(u.fa==='keil'&&u.reit&&!u.engaged){   // Reiterkeil: einer an der Spitze, jede Reihe einer mehr (29.12.: vorher änderten sich nur die Werte, zu sehen war nichts)

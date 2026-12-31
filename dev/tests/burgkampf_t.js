@@ -11,7 +11,7 @@ const ok=(n,c,i='')=>console.log((c?'PASS ':'FAIL ')+n+(i!==''?'  '+JSON.stringi
    /* alles andere weg; zwei Einheiten der Burg bleiben weit abseits am Leben, sonst beginnt das Finale */nurLassen(L){const a=H.at();let n=0;S.units.forEach((u,i)=>{if(L.includes(i))return;if(u.side!==a&&!u.art&&!u.fern&&n<2){const w=S._bu.toW(150,n++?-70:-90);S.versetzen(i,w[0],w[1]);return;}H.weg(i);});S.rechne(.1,1/20);},zahl(i){return Math.max(0,S.units[i].strength);},
    bur(i){const u=S.units[i];return S._bu.toB(u.cx,u.cz);},setz(i,bx,bz){const w=S._bu.toW(bx,bz);S.versetzen(i,w[0],w[1]);},befehl(i,bx,bz){const w=S._bu.toW(bx,bz);S.befehl(i,w[0],w[1],true);},
    /* Lage zu einem Abschnitt: d>0 außen */lage(i,L){const b=H.bur(i);return[(b[0]-L.x)*L.n[0]+(b[1]-L.z)*L.n[1],(b[0]-L.x)*L.t[0]+(b[1]-L.z)*L.t[1]];},
-   imFels(){const a=H.at();let n=0,bad=0;for(const u of S.units)if(!u.wehr)for(const id of u.occ){if(id<0)continue;const q=S.soldat(id);if(q.st>2)continue;n++;if(S._bu.frei(u.side===a?1:2,q.x,q.z)<-.3)bad++;}return[bad,n];}};});
+   imFels(){const a=H.at();let n=0,bad=0;for(const u of S.units)if(!u.wehr)for(const id of u.occ){if(id<0)continue;const q=S.soldat(id);if(q.st>2||S._em&&S._em.f.sGa[id]>1)continue;n++;if(S._bu.frei(u.side===a?1:2,q.x,q.z)<-.3)bad++;}return[bad,n];}};});
 
  /* ---- Breschen: erst dicht, dann begehbar ---- */
  if(TEILE.includes('b'))for(const art of['hoehe','ring','castello'])for(const st of[2,1]){const p=await seite(art,st);await hilfen(p);
