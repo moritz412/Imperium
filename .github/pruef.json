@@ -1,0 +1,1 @@
+[{"n": "voll1", "c": "node -r ./cloud.js zz_p.js"}, {"n": "voll2", "c": "node -r ./cloud.js zz_p.js"}, {"n": "takt_hof", "c": "node -r ./cloud.js zz_p.js takt,bild,hof"}, {"n": "saat_neu", "c": "node -r ./cloud.js zz_q.js takt"}, {"n": "saat_alt", "c": "cp zz_535.html ../imperium.html; node -r ./cloud.js zz_q.js takt"}]
