@@ -1,0 +1,15 @@
+PASS Mittelalter Stufe 3 bresche: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[31.5,48.5,53.5],"an":[112,143,148],"weg":67,"steht":0,"inWand":0,"inein":0,"br":[10,10,10],"end":[0,0,0],"markt":[0,67]}
+PASS Mittelalter Stufe 3 bresche: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[30.5,47,54],"an":[133,161,214.5],"weg":67,"steht":0,"inWand":0,"inein":0,"br":[10,10,10],"end":[0,0,0],"markt":[0,67]}
+PASS Mittelalter Stufe 3 bresche: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[32,49.5,55.5],"an":[147.5,150.5,165.5],"weg":67,"steht":0,"inWand":0,"inein":0,"br":[10,10,10],"end":[0,0,0],"markt":[0,67]}
+PASS Mittelalter Stufe 3 bresche: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[32,46.5,55],"an":[138.5,140.5,161.5],"weg":67,"steht":0,"inWand":0,"inein":0,"br":[10,10,10],"end":[0,0,0],"markt":[0,67]}
+PASS Mittelalter Stufe 3 bresche: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[30.5,48,55],"an":[122,138.5,146],"weg":67,"steht":0,"inWand":0,"inein":0,"br":[10,10,10],"end":[0,0,0],"markt":[0,67]}
+PASS Mittelalter Stufe 3 bresche: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[32,49.5,58],"an":[132,136,146.5],"weg":67,"steht":0.5,"inWand":0,"inein":0,"br":[10,10,10],"end":[0,0,0],"markt":[0,67]}
+PASS Mittelalter Stufe 3 bresche: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[31,47.5,55.5],"an":[123,139,145],"weg":67,"steht":0,"inWand":0,"inein":0,"br":[10,10,10],"end":[0,0,0],"markt":[0,67]}
+PASS Mittelalter Stufe 3 bresche: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[32.5,48.5,55.5],"an":[140.5,148.5,154],"weg":67,"steht":0,"inWand":0,"inein":0,"br":[10,10,10],"end":[0,0,0],"markt":[0,67]}
+PASS Mittelalter Stufe 3 bresche: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[31,50.5,57],"an":[129,147.5,155],"weg":67,"steht":0.5,"inWand":0,"inein":0,"br":[10,10,10],"end":[0,0,0],"markt":[0,67]}
+PASS Mittelalter Stufe 3 bresche: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[31.5,48.5,54.5],"an":[121,130.5,136],"weg":67,"steht":1.5,"inWand":0,"inein":0,"br":[10,10,10],"end":[0,0,0],"markt":[0,67]}
+PASS Mittelalter Stufe 3 bresche: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[31,48.5,55],"an":[106.5,201,240],"weg":67,"steht":0.5,"inWand":0,"inein":0,"br":[10,10,10],"end":[0,0,0],"markt":[0,67]}
+PASS Mittelalter Stufe 3 bresche: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[33,46.5,55],"an":[134.5,151.5,154.5],"weg":67,"steht":0,"inWand":0,"inein":0,"br":[10,10,10],"end":[0,0,0],"markt":[0,67]}
+FEHLER []
+12/12
+ENDE 0 nach 220 s
