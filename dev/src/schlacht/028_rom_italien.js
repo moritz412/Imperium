@@ -154,11 +154,13 @@ function bauweise(kultur,orient){const k=kultur||'';if(/kelt|german|brit|nord|sl
 function ein(bau,i,fn,p,w,d){const o={wand:'putz',putz:[1,1,1],holz:HOLZ[i%4],farbe:FARBE[(i*3+1)%4],dach:DACH[(i*3)%4],sockel:SOCKEL[(bau==='rom'?[1,0,3,2,4,1,3,5,2,1,4,3,0,2,4]:[4,2,4,1,4,2,4,3])[i%(bau==='rom'?15:8)]],farbig:bau==='ost'};
   const G=[];for(let q=0;q<3;q++){DET=q;K.DET=q;K.sd=900+i*7919;K.leer();K.W=q<2?1+i*.7:0;fn(o,p,w,d);const m=K.netz();G.push(m.geometry);}DET=0;K.DET=0;K.W=0;return G;}
 /* Eigene Musterhäuser für HAUS.stadt. L-Einträge: Haus {x,y,z,ry,b,t,h,c}, Bauwerk {kirche:1,art:'tempel'|'tempel2'|'halle',bw,bd,…} */
-function stadt(L,Z,bau){bilder(bau);const art={};
+function stadt(L,Z,bau,spaet){bilder(bau);const art={},BT=spaet?spaetBauten(bau):BAUTEN[bau];let vf=-1;
   return fernSchatten(HAUS.stadt(L,Z,{bau(mu){K.material();
       KAT[bau].forEach(([name,w,d,g,fn,p],i)=>mu.push({name,w,d,g,G:ein(bau,i,(o,p)=>fn(w,d,o,p),p,w,d)}));
-      let j=40;for(const a in BAUTEN[bau]){const[name,w,d,fn,p]=BAUTEN[bau][a];if(!L.some(h=>h.art===a))continue;art[a]=mu.length;mu.push({name,w,d,g:9,k:1,G:ein(bau,j++,(o,p)=>{o.sockel=SOCKEL[1];fn===pfosten?fn(w,d,o,p):fn(o,p);},p,w,d)});}},
+      let j=40;if(BT.verfallen){vf=mu.length;BT.verfallen.forEach(([v,fn])=>mu.push({name:'verfallen',w:6.2,d:6,g:8,G:ein(bau,60+v,fn,{v},6.2,6)}));}
+      for(const a in BT){if(a==='verfallen'||!L.some(h=>h.art===a))continue;const[name,w,d,fn,p]=BT[a];art[a]=mu.length;mu.push({name,w,d,g:9,k:1,G:ein(bau,j++,(o,p)=>{o.sockel=SOCKEL[1];fn===pfosten?fn(w,d,o,p):fn(o,p);},p,w,d)});}},
     wahl(h,i,mu){if(h.kirche){const k=art[h.art]!=null?art[h.art]:Object.values(art)[0],m=mu[k];h.s=Math.max(.45,Math.min(1.3,Math.min(h.bw/m.w,h.bd/m.d)));return k;}
+      if(vf>=0&&ht(i,31,7)<.11){h.yk=1;return vf+(i&1);}   // Spätantike: jedes neunte Haus steht leer
       if(h.mod!=null)return h.mod;   // Ansichtsseite: bestimmtes Muster
       if(h.liste){let best=h.liste[0],bw=1e9;for(const k of h.liste){const m=mu[k],e=Math.abs(Math.log(m.w/h.b))+Math.abs(Math.log(m.d/h.t))*.6+ht(i,k,5)*.55;if(e<bw){bw=e;best=k;}}h.yk=h.yk0||1.1;return best;}   // Besuchsstadt: Häuser passend zum Viertel
       /* Zeilenhäuser höher als der Platzwert, damit die Stadt gegen die Mauer besteht; nur das Bild, Grundflächen bleiben */
