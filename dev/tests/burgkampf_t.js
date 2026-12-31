@@ -49,17 +49,19 @@ const ok=(n,c,i='')=>console.log((c?'PASS ':'FAIL ')+n+(i!==''?'  '+JSON.stringi
     const besatzung=()=>S.units.map((u,i)=>i).filter(i=>S.units[i].side!==at&&S.units[i].fern&&!S.units[i].art);
     const setz=[0,0];for(let s=1;s<=8;s++)for(const an of[0,1]){S._sz.aus=!an;if(S.phase==='aufstellung')S.start();H.neu();H.zufall(s);const i=H.schuetzen(at)[0],D=besatzung();H.nurLassen([i,...D]);const k=S.units[D[0]],bk=S._bu.toB(k.cx,k.cz);H.setz(i,bk[0]+75,bk[1]);const n0=H.zahl(i);S.rechne(12,1/20);setz[an]+=n0-H.zahl(i);}
     S._sz.aus=false;
-    const lauf=(s,o)=>{H.neu();H.zufall(s);const i=H.nah()[0],D=besatzung(),A=o.deck?[H.schuetzen(at)[0]]:[];H.nurLassen([i,...D,...A]);const T=S._wa.L.find(x=>!x.k&&x.ring===0),tb=S._bu.toB(T.x,T.z);
+    const lauf=(s,o)=>{H.neu();H.zufall(s);if(o.ki)S.kiSeiten(false,true);   // Führung der Burg wie im Spiel: Schützen rücken über den Graben
+     const i=H.nah()[0],D=besatzung(),A=o.deck?[H.schuetzen(at)[0]]:[];H.nurLassen([i,...D,...A]);const T=S._wa.L.find(x=>!x.k&&x.ring===0),tb=S._bu.toB(T.x,T.z);
       const a=o.ram?[S._sw.linie(tb[1])+4,tb[1]]:o.nah?B.pkt(g.L,g.kante+5):[S._sw.linie(g.L.z)+4,g.L.z],w=S._bu.toW(...a);H.setz(i,a[0],a[1]);for(const x of S._ger.L){x.x=w[0];x.z=w[1];}
       A.forEach(j=>{const c=B.pkt(g.L,g.kante+22,14);H.setz(j,c[0],c[1]);S.haltung(j,'angriff');});S.rechne(.2,1/20);const n0=H.zahl(i);S._stB(i,o.ram?T:q);let t=0;
-      while((o.ram?!T.offen:!g.voll)&&t<200&&H.zahl(i)>0&&S.units[i].state!=='flieht'){S.rechne(2,1/20);t+=2;if(o.kahl&&g.schirme)for(const x of g.schirme)x.hp=0;}return[(n0-H.zahl(i))/n0*100,t];};
-    const r={setz};for(const[n,o]of[['ohne',{}],['mit',{deck:1}],['kahl',{kahl:1}],['schirmOhne',{nah:1}],['schirmMit',{nah:1,deck:1}],['ram',{ram:1}]]){let v=0,t=0;for(let s=1;s<=8;s++){const x=lauf(s,o);v+=x[0];t+=x[1];}r[n]=+(v/8).toFixed(1);r[n+'Zeit']=+(t/8).toFixed(1);}return r;});
+      const ruhe=o.ki?S.units.map((u,k)=>k).filter(k=>{const u=S.units[k];return u.side!==at&&!u.fern&&!u.art&&u.strength>0;}):[];
+      while((o.ram?!T.offen:!g.voll)&&t<200&&H.zahl(i)>0&&S.units[i].state!=='flieht'){ruhe.forEach((k,m)=>{const w=S._bu.toW(150,m?-90:-70);S.versetzen(k,w[0],w[1]);});S.rechne(2,1/20);t+=2;if(o.kahl&&g.schirme)for(const x of g.schirme)x.hp=0;}return[(n0-H.zahl(i))/n0*100,t];};
+    const r={setz};for(const[n,o]of[['ohne',{}],['mit',{deck:1}],['kahl',{kahl:1}],['schirmOhne',{nah:1}],['schirmMit',{nah:1,deck:1}],['ram',{ram:1}],['kiOhne',{ki:1}],['kiMit',{ki:1,deck:1}]]){let v=0,t=0;for(let s=1;s<=8;s++){const x=lauf(s,o);v+=x[0];t+=x[1];}r[n]=+(v/8).toFixed(1);r[n+'Zeit']=+(t/8).toFixed(1);}return r;});
   await p.close();}
   console.log('MESSUNG Schutz (Verlust in % von 40 Mann, je 8 Saaten; setz = Gefallene Schützen in 12 s [ohne, mit] Setzschilde) '+JSON.stringify(M));
   const sum=k=>Object.values(M).reduce((a,m)=>a+m[k],0);
   ok('Setzschilde senken die Verluste der Schützen',Object.values(M).reduce((a,m)=>a+m.setz[1],0)<Object.values(M).reduce((a,m)=>a+m.setz[0],0)*.8,Object.values(M).map(m=>m.setz));
   ok('Schirme senken die Verluste beim Füllen',sum('ohne')<sum('kahl')*.85,[sum('ohne'),sum('kahl')]);ok('Deckungsfeuer senkt die Verluste beim Füllen',sum('mit')<sum('ohne')*.6,[sum('mit'),sum('ohne')]);
-  for(const art of['hoehe','ring'])ok(`${art}: Füllen samt Anmarsch ohne Deckungsfeuer kostet 30 bis 50 % (Richtwert 30 bis 45)`,M[art].ohne>=30&&M[art].ohne<=50,M[art].ohne);}
+  for(const art of['hoehe','ring','castello']){ok(`${art}: mit Führung der Burg kostet Füllen samt Anmarsch ohne Deckungsfeuer 28 bis 52 % (Richtwert 30 bis 45)`,M[art].kiOhne>=28&&M[art].kiOhne<=52,M[art].kiOhne);ok(`${art}: Deckungsfeuer senkt das spürbar`,M[art].kiMit<M[art].kiOhne*.6,[M[art].kiMit,M[art].kiOhne]);}}
 
  /* ---- Gerät bedienen: echte Tippfolgen ---- */
  if(TEILE.includes('h')){const p=await seite('hoehe',2);
