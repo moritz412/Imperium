@@ -1,0 +1,67 @@
+# Hörprobe: erzeugt Sprachclips auf dem Läufer. Liste in jobs.json, Ergebnis im Zweig pruef-ergebnis/<name>
+name: Stimme
+on:
+  push:
+    branches: ['pruef/stimme*']
+permissions:
+  contents: write
+jobs:
+  liste:
+    runs-on: ubuntu-24.04
+    outputs:
+      m: ${{ steps.a.outputs.m }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: a
+        run: echo "m=$(jq -c '[.jobs[]|{id,model}]' jobs.json)" >> "$GITHUB_OUTPUT"
+  gen:
+    needs: liste
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        t: ${{ fromJSON(needs.liste.outputs.m) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ matrix.t.model == 'chatterbox' && '3.11' || '3.12' }}" }
+      - name: platz
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo fallocate -l 16G /swap2 && sudo chmod 600 /swap2 && sudo mkswap /swap2 && sudo swapon /swap2 || true
+          sudo apt-get update -qq && sudo apt-get install -y -qq sox libsox-dev portaudio19-dev ffmpeg >/dev/null
+          df -h /; free -g; lscpu | grep -E 'Model name|^CPU\(s\)'
+      - name: pakete
+        run: |
+          C=https://download.pytorch.org/whl/cpu
+          case "${{ matrix.t.model }}" in
+            qwen*) pip install -q torch torchaudio --index-url $C && pip install -q qwen-tts soundfile ;;
+            chatterbox) pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url $C && pip install -q chatterbox-tts "setuptools<75" soundfile ;;
+            fish) git clone -q --depth 1 https://github.com/fishaudio/fish-speech /tmp/fs && pip install -q torch==2.8.0 torchaudio==2.8.0 --index-url $C && pip install -q -e /tmp/fs torchcodec==0.7 soundfile ;;
+            asr) : ;;
+          esac
+      - name: erzeugen
+        if: matrix.t.model != 'asr'
+        env: { JOB: "${{ matrix.t.id }}" }
+        run: |
+          mkdir -p out; python gen.py "$JOB" 2>&1 | tee out/$JOB.log || true
+      - name: whisper
+        if: always()
+        env: { JOB: "${{ matrix.t.id }}" }
+        run: |
+          mkdir -p out; python -m venv /tmp/w && /tmp/w/bin/pip install -q faster-whisper && /tmp/w/bin/python hoer.py "$JOB" 2>&1 | tail -30 | tee out/$JOB.asr.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "erg-${{ matrix.t.id }}", path: out, retention-days: 2 }
+  sammeln:
+    needs: gen
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: erg, merge-multiple: true }
+      - run: |
+          mkdir -p erg; cd erg; git init -q; git config user.name pruefung; git config user.email pruefung@users.noreply.github.com
+          git checkout -q -b e; echo "$GITHUB_SHA" > SHA; git add -A; git commit -qm "Ergebnis"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "HEAD:refs/heads/pruef-ergebnis/${GITHUB_REF_NAME#pruef/}"

@@ -1,0 +1,421 @@
+{
+ "jobs": [
+  {
+   "id": "q1",
+   "model": "qwen_vd",
+   "items": [
+    {
+     "k": "r1a",
+     "call": "r1",
+     "text": "Haltet stand! Keiner weicht zurück!",
+     "desc": "A battle-hardened male army officer in his forties with a deep, rough, gravelly voice, bellowing an order at the absolute top of his lungs across a roaring battlefield. Full-throated shout from the chest, strained and hoarse, clipped hard consonants, fierce and commanding. A live war film performance, never a narrator or news reader.",
+     "seeds": [
+      31,
+      32,
+      33,
+      34
+     ]
+    },
+    {
+     "k": "r1b",
+     "call": "r1",
+     "text": "Haltet stand! Keiner weicht zurück!",
+     "desc": "Gruff veteran sergeant screaming at his men in the middle of combat. Extremely loud, raspy, voice almost tearing, desperate determination, spit and fury.",
+     "seeds": [
+      41,
+      42,
+      43,
+      44
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "model": "qwen_vd",
+   "items": [
+    {
+     "k": "r2a",
+     "call": "r2",
+     "text": "Schilde hoch!",
+     "desc": "A male military commander with a powerful, deep voice barking a sharp, urgent battle command at maximum volume. Very short, explosive, punchy, outdoors over heavy noise, war film.",
+     "seeds": [
+      31,
+      32,
+      33,
+      34
+     ]
+    },
+    {
+     "k": "r2b",
+     "call": "r2",
+     "text": "Schilde hoch!",
+     "desc": "A young, strong male officer yelling a warning command as arrows are incoming. High tension, extremely loud shout, stretched vowel on the last word, hoarse.",
+     "seeds": [
+      41,
+      42,
+      43,
+      44
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "model": "qwen_vd",
+   "items": [
+    {
+     "k": "r3a",
+     "call": "r3",
+     "text": "Vorwärts, Männer! Vorwärts!",
+     "desc": "A charismatic warlord in his fifties with a huge chest voice, roaring to his soldiers as he leads the charge. Drawn-out shouted vowels, wild, furious and rousing, epic historical film.",
+     "seeds": [
+      31,
+      32,
+      33,
+      34
+     ]
+    },
+    {
+     "k": "r3b",
+     "call": "r3",
+     "text": "Vorwärts, Männer! Vorwärts!",
+     "desc": "A man running into battle, yelling at full force over thundering hooves, breathless and aggressive, rough throat, rising intensity on the second Vorwärts.",
+     "seeds": [
+      41,
+      42,
+      43,
+      44
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "model": "qwen_vd",
+   "items": [
+    {
+     "k": "r4a",
+     "call": "r4",
+     "text": "Reiter! Reiter von links!",
+     "desc": "A young male soldier in sheer panic screaming a warning at the top of his voice, high pitched, breathless, voice cracking with fear, war film.",
+     "seeds": [
+      31,
+      32,
+      33,
+      34
+     ]
+    },
+    {
+     "k": "r4b",
+     "call": "r4",
+     "text": "Reiter! Reiter von links!",
+     "desc": "Terrified male lookout shrieking an alarm, very loud and fast, the second word even higher and more urgent than the first, gasping.",
+     "seeds": [
+      41,
+      42,
+      43,
+      44
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "model": "qwen_vd",
+   "items": [
+    {
+     "k": "r5a",
+     "call": "r5",
+     "text": "Zurück! Lauft!",
+     "desc": "A desperate, terrified man in his thirties screaming while running for his life, hoarse, voice breaking, panting, war film.",
+     "seeds": [
+      31,
+      32,
+      33,
+      34
+     ]
+    },
+    {
+     "k": "r5b",
+     "call": "r5",
+     "text": "Zurück! Lauft!",
+     "desc": "An officer who has lost the battle, screaming for retreat with raw, cracking voice, extremely loud, frantic and horrified.",
+     "seeds": [
+      41,
+      42,
+      43,
+      44
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "model": "qwen_vd",
+   "items": [
+    {
+     "k": "r6a",
+     "call": "r6",
+     "text": "Seht sie euch an, Männer. Heute zeigen wir ihnen, wer wir sind!",
+     "desc": "An older general with a deep, warm, rough voice giving a speech before battle. He begins quietly, low and intense, almost a growl, then builds up and ends in a thunderous roaring shout. Cinematic, slow, weighty pauses, epic film actor.",
+     "seeds": [
+      31,
+      32,
+      33,
+      34
+     ]
+    },
+    {
+     "k": "r6b",
+     "call": "r6",
+     "text": "Seht sie euch an, Männer. Heute zeigen wir ihnen, wer wir sind!",
+     "desc": "A grizzled field marshal. First sentence hushed, grim and close; second sentence explodes into a passionate, full-voiced battle cry to thousands of men.",
+     "seeds": [
+      41,
+      42,
+      43,
+      44
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "model": "qwen_vd",
+   "items": [
+    {
+     "k": "r7a",
+     "call": "r7",
+     "text": "Sieg! Der Sieg ist unser!",
+     "desc": "An exhausted, battle-weary soldier shouting in triumph, hoarse from hours of fighting, out of breath, overwhelmed with relief and joy, voice cracking, war film.",
+     "seeds": [
+      31,
+      32,
+      33,
+      34
+     ]
+    },
+    {
+     "k": "r7b",
+     "call": "r7",
+     "text": "Sieg! Der Sieg ist unser!",
+     "desc": "A wounded warrior raising his sword, first a breathless rough shout of Sieg, then a proud, ragged, jubilant cry. Emotional, loud, raspy.",
+     "seeds": [
+      41,
+      42,
+      43,
+      44
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "model": "qwen_vd",
+   "items": [
+    {
+     "k": "r8a",
+     "call": "r8",
+     "text": "Aaaaaah! Raaaaaah!",
+     "desc": "A male warrior letting out a long, wordless, savage war cry at full lung power while charging. Raw, guttural, animalistic, hoarse scream.",
+     "seeds": [
+      31,
+      32,
+      33,
+      34
+     ]
+    },
+    {
+     "k": "r8b",
+     "call": "r8",
+     "text": "Aaaaaah! Raaaaaah!",
+     "desc": "A huge brute roaring like a beast, deep guttural battle roar with no words, extremely loud and aggressive.",
+     "seeds": [
+      41,
+      42,
+      43,
+      44
+     ]
+    }
+   ]
+  },
+  {
+   "id": "asr1",
+   "model": "asr",
+   "items": []
+  },
+  {
+   "id": "f1",
+   "model": "fish",
+   "items": [
+    {
+     "k": "r1",
+     "call": "r1",
+     "text": "[shouting] Haltet stand! [shouting] Keiner weicht zurück!",
+     "seeds": [
+      1,
+      2
+     ]
+    },
+    {
+     "k": "r2",
+     "call": "r2",
+     "text": "[shouting] Schilde hoch!",
+     "seeds": [
+      1,
+      2
+     ]
+    },
+    {
+     "k": "r3",
+     "call": "r3",
+     "text": "[shouting] Vorwärts, Männer! [screaming] Vorwärts!",
+     "seeds": [
+      1,
+      2
+     ]
+    },
+    {
+     "k": "r4",
+     "call": "r4",
+     "text": "[panicked] [shouting] Reiter! [screaming] Reiter von links!",
+     "seeds": [
+      1,
+      2
+     ]
+    },
+    {
+     "k": "r5",
+     "call": "r5",
+     "text": "[panicked] [screaming] Zurück! Lauft!",
+     "seeds": [
+      1,
+      2
+     ]
+    },
+    {
+     "k": "r6",
+     "call": "r6",
+     "text": "[low voice] Seht sie euch an, Männer. [shouting] Heute zeigen wir ihnen, wer wir sind!",
+     "seeds": [
+      1,
+      2
+     ]
+    },
+    {
+     "k": "r7",
+     "call": "r7",
+     "text": "[exhausted] [panting] Sieg! [shouting] Der Sieg ist unser!",
+     "seeds": [
+      1,
+      2
+     ]
+    },
+    {
+     "k": "r8",
+     "call": "r8",
+     "text": "[screaming] Aaaaaah! Raaaaaah!",
+     "seeds": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "model": "chatterbox",
+   "items": [
+    {
+     "k": "r1",
+     "call": "r1",
+     "text": "Haltet stand! Keiner weicht zurück!",
+     "seeds": [
+      1,
+      2
+     ],
+     "ex": 0.9,
+     "cfg": 0.3
+    },
+    {
+     "k": "r2",
+     "call": "r2",
+     "text": "Schilde hoch!",
+     "seeds": [
+      1,
+      2
+     ],
+     "ex": 0.9,
+     "cfg": 0.3
+    },
+    {
+     "k": "r3",
+     "call": "r3",
+     "text": "Vorwärts, Männer! Vorwärts!",
+     "seeds": [
+      1,
+      2
+     ],
+     "ex": 0.9,
+     "cfg": 0.3
+    },
+    {
+     "k": "r4",
+     "call": "r4",
+     "text": "Reiter! Reiter von links!",
+     "seeds": [
+      1,
+      2
+     ],
+     "ex": 0.9,
+     "cfg": 0.3
+    },
+    {
+     "k": "r5",
+     "call": "r5",
+     "text": "Zurück! Lauft!",
+     "seeds": [
+      1,
+      2
+     ],
+     "ex": 0.9,
+     "cfg": 0.3
+    },
+    {
+     "k": "r6",
+     "call": "r6",
+     "text": "Seht sie euch an, Männer. Heute zeigen wir ihnen, wer wir sind!",
+     "seeds": [
+      1,
+      2
+     ],
+     "ex": 0.9,
+     "cfg": 0.3
+    },
+    {
+     "k": "r7",
+     "call": "r7",
+     "text": "Sieg! Der Sieg ist unser!",
+     "seeds": [
+      1,
+      2
+     ],
+     "ex": 0.9,
+     "cfg": 0.3
+    },
+    {
+     "k": "r8",
+     "call": "r8",
+     "text": "Aaaaaah! Raaaaaah!",
+     "seeds": [
+      1,
+      2
+     ],
+     "ex": 0.9,
+     "cfg": 0.3
+    }
+   ]
+  }
+ ]
+}
