@@ -19,7 +19,7 @@ const DEV=ST==='vor'?process.env.VOR_DIR:path.join(__dirname,'..'),BL=(process.e
  await p.evaluate(()=>window.__f&&window.__f('tonAn=false'));
  await p.addStyleTag({content:'body *{visibility:hidden!important} canvas{visibility:visible!important}'+(RUHM?' #start{display:none!important}':'')});
  const ev=(s,...a)=>p.evaluate(([A,s,a])=>new Function('S','a',s)(eval(A),a),[API,s,a]),schritt=(n,ms=1)=>p.evaluate(v=>window.__schritt(v[0],v[1]),[n,ms]);
- const bild=async(n,d,o)=>{if(!BL.includes(n))return;await ev('S.kamera(...a)',o.f+.7,.78,d,o.x,o.z);await schritt(3);await p.screenshot({path:`/tmp/bild_s2_${G}_${ST}_${n}.jpg`,type:'jpeg',quality:92,timeout:400000});console.log(ST,n,'ok');};
+ const bild=async(n,d,o)=>{if(!BL.includes(n))return;const nan=await p.evaluate(()=>window.__f&&window.__f("(()=>{const z=a=>{let n=0;for(let i=0;i<NA;i++)if(!Number.isFinite(a[i]))n++;return n;};const e=U.find(u=>!Number.isFinite(u.cx+u.cz+u.f));return{NA,sX:z(sX),gOX:z(gOX),gRo:z(gRo),sR:z(sR),dt:spielzeit,cam:camera.position.toArray().map(Math.round),u:e&&{n:e.name,fo:e.fo,fk:e.fk,cx:e.cx,f:e.f}}})()"));console.log(n,'Lage',JSON.stringify(nan));await ev('S.kamera(...a)',o.f+.7,.78,d,o.x,o.z);await schritt(3);await p.screenshot({path:`/tmp/bild_s2_${G}_${ST}_${n}.jpg`,type:'jpeg',quality:92,timeout:400000});console.log(ST,n,'ok');};
  const U=await ev('return S.units.map(u=>({i:u.i,s:u.side,x:u.cx,z:u.cz,f:u.f,reit:!!u.reit,fern:!!u.fern}))');
  const u=U.find(e=>e.s===0&&!e.fern&&!e.reit)||U[0],g=U.filter(e=>e.s===1&&!e.fern&&!e.reit).sort((a,b)=>Math.hypot(a.x-u.x,a.z-u.z)-Math.hypot(b.x-u.x,b.z-u.z))[0];
  const ort=()=>ev('const u=S.units[a[0]];return{x:u.engaged&&u.sn>0?u.mx:u.cx,z:u.engaged&&u.sn>0?u.mz:u.cz,f:u.f,k:u.engaged}',u.i);

@@ -231,7 +231,7 @@ ${o.zivil?'tf=mix(tf,vec3(.46,.36,.24),.22);   // Einwohner: gedeckte Faerbung, 
 float hlt=smoothstep(.2,.4,mk)*smoothstep(.22,.62,dot(tf,vec3(.3,.59,.11)));   // helle Volksfarben: Flecken im Stoff weicher (kein Dalmatiner)
 bc=mix(bc,tf*mix(1.0,.86,hlt)*pow(mix(vec3(gl),bc,.25)*2.35,vec3(mix(1.35,.42,hlt))),smoothstep(.2,.4,mk));bc*=.88+.24*vGr;
 ${FERN_NEU&&!o.zivil?`{float fz=smoothstep(14.0,45.0,length(vViewPosition)),st=smoothstep(.2,.4,mk)*(1.0-smoothstep(.70,.80,mk)),a=fract(vGr*13.7+.31),b=fract(vGr*29.3+.77),ly=dot(bc,vec3(.3,.59,.11)),sa=max(bc.r,max(bc.g,bc.b))-min(bc.r,min(bc.g,bc.b));
-bc=mix(bc,mix(bc,ly*vec3(1.16,1.0,.78),.10+.30*a)*(.74+.42*b),fz*st);   // verschossene, verschieden alte Tücher statt einer Farbe für alle
+bc=mix(bc,mix(bc,ly*vec3(1.16,1.0,.78),${o.nz?'.04+.10*a)*(.72+.24*b)':'.10+.30*a)*(.74+.42*b)'},fz*st);   // verschossene, verschieden alte Tücher statt einer Farbe für alle
 bc*=mix(vec3(1.0),mix(vec3(.80,.73,.60),vec3(.54,.46,.35),a),fz*(1.0-smoothstep(.1,.25,mk))*smoothstep(.22,.45,ly)*(1.0-smoothstep(.10,.30,sa))*(1.0-step(.3,tr.b)));   // Leinen und Leder nie reinweiß
 ${o.nz?'':'bc=mix(bc,ly*vec3(1.05,.98,1.0),fz*.55*smoothstep(.02,.12,bc.b-max(bc.r,bc.g)));'}}`:''}   // grelles Blau gedeckter (Neuzeit: Uniformblau bleibt)
 ${o.ele?'{float un=1.0-smoothstep(.1,.25,mk),lu=dot(bc,vec3(.3,.59,.11)),gr=un*(1.0-smoothstep(.05,.22,abs(bc.r-bc.b)))*(1.0-smoothstep(.10,.30,lu));bc=mix(bc,vec3(1.12,1.0,.86)*(lu*1.02+.010),gr);}':''}   // 30.12.: Elefantenhaut war fast schwarz und blau – warmes, staubiges Grau
