@@ -1,0 +1,6 @@
+ERG frei:0 n=24 angreifer_siegt=6 abgewiesen=18 offen=0 quote=25% (Verteidiger Seite1: 4/12, Seite0: 2/12) seite0_siegt=14 rest_angr=10 rest_vert=25 sek=278 stuecke=0 breschen=0 rechenzeit=158s
+ERG frei:1 n=24 angreifer_siegt=11 abgewiesen=13 offen=0 quote=46% (Verteidiger Seite1: 7/12, Seite0: 4/12) seite0_siegt=15 rest_angr=13 rest_vert=15 sek=262 stuecke=0 breschen=0 rechenzeit=143s
+ERG frei:2 n=24 angreifer_siegt=11 abgewiesen=13 offen=0 quote=46% (Verteidiger Seite1: 8/12, Seite0: 3/12) seite0_siegt=17 rest_angr=13 rest_vert=14 sek=250 stuecke=0 breschen=0 rechenzeit=139s
+ERG frei:3 n=24 angreifer_siegt=11 abgewiesen=13 offen=0 quote=46% (Verteidiger Seite1: 0/12, Seite0: 11/12) seite0_siegt=1 rest_angr=19 rest_vert=25 sek=208 stuecke=0 breschen=0 rechenzeit=145s
+ERG frei:4 n=24 angreifer_siegt=11 abgewiesen=13 offen=0 quote=46% (Verteidiger Seite1: 1/12, Seite0: 10/12) seite0_siegt=3 rest_angr=19 rest_vert=20 sek=228 stuecke=0 breschen=0 rechenzeit=147s
+ENDE 0 nach 741 s
