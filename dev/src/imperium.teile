@@ -130,6 +130,7 @@ spiel/047_nachgeschichte_schlacht.js
 spiel/048_einheiten_entwickeln.js
 spiel/049_bewegung.js
 spiel/050_ki.js
+spiel/050b_ki_erobern.js
 spiel/051_render.js
 spiel/051b_speicherbuch.js
 spiel/052_daten_berg_p.js
@@ -174,9 +175,12 @@ spiel/080_oberflaeche.js
 spiel/081_hauptorte_land.js
 spiel/081b_provinzen.js
 spiel/081c_provinzkarte.js
+spiel/081d_eroberung.js
+spiel/081e_provinzfrieden.js
 spiel/082_stadtviertel.js
 spiel/083_viertel_2.js
 spiel/084_schauplaetze.js
+spiel/081f_eroberung_ui.js
 spiel/085_rahmen_leiste.js
 spiel/086_daten_lsym.js
 spiel/087_rahmen_leiste_weiter.js

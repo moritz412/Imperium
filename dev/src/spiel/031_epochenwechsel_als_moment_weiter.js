@@ -42,7 +42,7 @@ function groundAt(x,z){return Math.max(0.02,heightAt(x,z));}
 
 /* ===================== STATE ===================== */
 function newGame(player){COFF=null;
-  S={v:2,turn:1,year:-300,epoch:0,epochTurn:1,wonE:{},player,won:false,over:false,fac:{},prov:PROV_DEF.map(p=>({owner:p.ep>0?'frei':p.owner,gar:p.owner==='frei'?Math.round(p.gar*1.35):p.gar,rec:2,act:!(p.ep>0)})),armies:[],nextId:1,log:[]};
+  S={v:2,turn:1,year:-300,epoch:0,epochTurn:1,wonE:{},player,won:false,over:false,fac:{},prov:PROV_DEF.map(p=>({owner:p.ep>0?'frei':p.owner,gar:p.owner==='frei'?Math.round(p.gar*1.35):p.gar,rec:2,act:!(p.ep>0)})),armies:[],nextId:1,log:[],ero:eroNeu()};
   const owners=new Set(PROV_DEF.map(p=>p.owner));
   for(const f of Object.keys(FACTIONS)){const st=owners.has(f);S.fac[f]={gold:f==='frei'?0:startSlots().includes(f)?320:180,alive:st,born:st,count:0,people:SLOT_PEOPLE[f],gains:[]};}
   S.addons=Object.assign({},ADDON_SEL);migrate(S);seedBuildings();initDiplomacy();S.diff=startDiff;S.bdiff=startBDiff;initFaith(S,true);

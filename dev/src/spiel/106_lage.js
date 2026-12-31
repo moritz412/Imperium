@@ -3,7 +3,7 @@
 function lageListe(){const L=ratAlles();try{hinweisFrisch(L);}catch(e){}return L;}   // hinweisFrisch merkt nur, seit wann etwas offen ist
 const LAGE_FOLGE={army:'Ohne Befehl bleiben sie, wo sie sind.',need:'Das bremst Wachstum und Steuern.',slots:'',built:'',lvlup:''};
 const LAGE_BILD={res:'forschung',ag:'agent',need:'export'};
-function lageFolge(x){if(x.rat)return(x.rat.why||[]).join(' · ');
+function lageFolge(x){if(x.fo)return x.fo;if(x.rat)return(x.rat.why||[]).join(' · ');
   if(x.k==='contract'){const e=(S.contracts||[]).filter(c=>c.to===S.player&&c.st==='offer').map(c=>c.exp-S.turn);if(e.length){const n=Math.max(0,Math.min(...e));return n?`Das erste Angebot verfällt in ${n+1} Runden.`:'Das erste Angebot verfällt mit dieser Runde.';}}
   if(x.k==='army')return x.n===1?'Ohne Befehl bleibt es, wo es ist.':LAGE_FOLGE.army;
   return LAGE_FOLGE[x.k]!=null?LAGE_FOLGE[x.k]:RAT_SUB[x.k]||'';}

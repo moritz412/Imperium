@@ -50,7 +50,7 @@ function aiFaction(f){
   }
   try{aiLevies(f,atw);}catch(e){console.warn('KI-Aufgebot',e);}
   try{aiRelief(f);}catch(e){console.warn('Entsatz',e);}
-  let trek=0,trD=null;
+  let trek=0,trD=null;const not=kiNot(f),notD=not.length?bfsDist(f,not):null;let hilfe=0;   // eigene Provinzhauptstadt belagert: höchstens zwei Heere rücken hin
   for(const a of S.armies.filter(a=>a.f===f)){
     if(a.st==='sammeln')a.st=null;
     if(!S.armies.includes(a)||a.mp<=0)continue;
@@ -66,7 +66,7 @@ function aiFaction(f){
       if(o==='frei'&&(S.fac[f].gains||[]).filter(t=>S.turn-t<10).length>=frL.st)continue;if(stopP&&isHumanP(o))continue;
       const ratio=att/Math.max(1,provDefense(n,f,true))/(riverX(a.p,n)?1.2:1);
       if(ratio<(o==='frei'?1.6:Math.max(1.1,(isHumanP(o)?dif().need:1.3)+wesSum(f,'need')))*(siegeAt(n)&&siegeAt(n).aid===a.id?0.8:1)*(shaken(a)?1.3:1))continue;
-      const v=ratio+PROV_DEF[n].tax/25+(o!=='frei'?0.3:0)+Math.random()*0.3+(S.crusade&&S.crusade.mem[f]&&S.crusade.ti===n?1:0)+([...ADJ[n]].some(q=>{const w=S.prov[q].owner;return w!==f&&w!=='frei'&&isAlly(f,w)&&atWar(w,o);})?0.3:0);
+      const v=ratio+PROV_DEF[n].tax/25+(o!=='frei'?0.3:0)+Math.random()*0.3+(S.crusade&&S.crusade.mem[f]&&S.crusade.ti===n?1:0)+([...ADJ[n]].some(q=>{const w=S.prov[q].owner;return w!==f&&w!=='frei'&&isAlly(f,w)&&atWar(w,o);})?0.3:0)+kiZiel(f,n);
       if(v>bv){bv=v;best=n;}
     }
     if(best!=null&&(!homeNeed||bv>2.4)){
@@ -74,13 +74,14 @@ function aiFaction(f){
       battleLog(resolveAttack(a,best));continue;
     }
     if(a.st==='belagern'&&siegeAt(a.sieg))continue;
-    if(!homeNeed&&Math.random()<0.3){let sg=null,sv=0;for(const n of ADJ[a.p]){const o=S.prov[n].owner;if(o===f||!atWar(f,o)||raidPact(f,o)||(isHumanP(o)&&shielded()))continue;if(stopP&&isHumanP(o))continue;if(f==='rom'&&o===S.player&&hnNoLand(n))continue;if(hnNoIt(f,o,n))continue;if(o==='frei'&&((S.fac[f].gains||[]).filter(t=>S.turn-t<10).length>=frL.sg||S.armies.some(x=>x.f===f&&x.st==='belagern'&&S.prov[x.sieg]&&S.prov[x.sieg].owner==='frei')))continue;if(!canSiege(a,n).ok)continue;const r=att/Math.max(1,provDefense(n,f,true));if(r<0.75)continue;const v=r+PROV_DEF[n].tax/20;if(v>sv){sv=v;sg=n;}}if(sg!=null){startSiege(a,sg);continue;}}
+    if(!homeNeed&&Math.random()<0.3){let sg=null,sv=0;for(const n of ADJ[a.p]){const o=S.prov[n].owner;if(o===f||!atWar(f,o)||raidPact(f,o)||(isHumanP(o)&&shielded()))continue;if(stopP&&isHumanP(o))continue;if(f==='rom'&&o===S.player&&hnNoLand(n))continue;if(hnNoIt(f,o,n))continue;if(o==='frei'&&((S.fac[f].gains||[]).filter(t=>S.turn-t<10).length>=frL.sg||S.armies.some(x=>x.f===f&&x.st==='belagern'&&S.prov[x.sieg]&&S.prov[x.sieg].owner==='frei')))continue;if(!canSiege(a,n).ok)continue;const r=att/Math.max(1,provDefense(n,f,true));if(r<0.75)continue;const v=r+PROV_DEF[n].tax/20+kiZiel(f,n);if(v>sv){sv=v;sg=n;}}if(sg!=null){startSiege(a,sg);continue;}}
     if(!homeNeed&&a.mp>=maxMP(a)&&Math.random()<0.25&&raidTarget(a)!=null&&!S.armies.some(x=>x.f===f&&x.st==='pluendern')){setStance(a,'pluendern');continue;}
     if(!homeNeed&&aiSammeln(f,a))continue;
     if(homeNeed){if(a.mp>=maxMP(a)&&!a.st)setStance(a,pter(a.p)!=='plain'&&Math.random()<0.5?'hinter':'fest');continue;}
     let rf=null,rv=0;
     for(const n of ADJ[a.p])if(S.prov[n].owner===f&&!armiesAt(n).some(x=>x.f===f)){const t=threat(n,f)-provDefense(n);if(t>rv){rv=t;rf=n;}}
     if(rf!=null){a.p=rf;a.mp=0;continue;}
+    if(notD&&hilfe<2&&notD[a.p]<6&&notD[a.p]>0){let nb=null,nd=notD[a.p];for(const n of ADJ[a.p])if(S.prov[n].owner===f&&notD[n]<nd&&notD[n]>0){nd=notD[n];nb=n;}if(nb!=null){a.p=nb;a.pos=null;a.mp=0;hilfe++;continue;}if(notD[a.p]===1){hilfe++;continue;}}
     const tg=provsOf(f).filter(pi=>[...ADJ[pi]].some(hostile));
     if(tg.length&&!tg.includes(a.p)){
       const d=bfsDist(f,tg);let nb=null,nd=d[a.p];
@@ -156,7 +157,7 @@ function newRound(){try{if(season()===0||!S.harv)harvRoll();fairRound();}catch(e
     }else P.rebel=0;
     if(P.unrest>0)P.unrest=Math.max(0,P.unrest-((hasTech(f,'citizenship')?1.2:0.75)+techBonus(f,'unrest'))*(lagerOn(i)?2:1));
   }finally{S.player=_pp;}});
-  siegeRound();try{diffRound();}catch(e){console.warn('Wandel',e);}try{ambushRound();}catch(e){console.warn('Hinterhalt',e);}raidRound();attritionRound();faithRound();fleetRound();for(const f of PLAYABLE)if(alive(f))if(isHumanP(f))asP(f,()=>{try{gaRunde(f);}catch(e){console.warn('Geheimauftrag',e);}});crisisRound();coalitionRound();try{pk1Round();}catch(e){console.warn('Gegner',e);}missionRound();try{epSysRound();}catch(e){console.warn('Epochensystem',e);}try{ringRound();bundRound();scenRound();}catch(e){console.warn('Geschichte',e);}try{lagerRound();}catch(e){console.warn('Winterlager',e);}try{wikRound();}catch(e){console.warn('Alfred-Drehbuch',e);}try{hnRound();}catch(e){console.warn('Hannibal-Drehbuch',e);}try{feat2Round();feat3Round();}catch(e){console.warn('Funktionen',e);}histRound();for(const f of PLAYABLE)if(alive(f))try{polRound(f);}catch(e){console.warn('Politik',e);}
+  siegeRound();try{eroRunde();}catch(e){console.warn('Eroberung',e);}try{diffRound();}catch(e){console.warn('Wandel',e);}try{ambushRound();}catch(e){console.warn('Hinterhalt',e);}raidRound();attritionRound();faithRound();fleetRound();for(const f of PLAYABLE)if(alive(f))if(isHumanP(f))asP(f,()=>{try{gaRunde(f);}catch(e){console.warn('Geheimauftrag',e);}});crisisRound();coalitionRound();try{pk1Round();}catch(e){console.warn('Gegner',e);}missionRound();try{epSysRound();}catch(e){console.warn('Epochensystem',e);}try{ringRound();bundRound();scenRound();}catch(e){console.warn('Geschichte',e);}try{lagerRound();}catch(e){console.warn('Winterlager',e);}try{wikRound();}catch(e){console.warn('Alfred-Drehbuch',e);}try{hnRound();}catch(e){console.warn('Hannibal-Drehbuch',e);}try{feat2Round();feat3Round();}catch(e){console.warn('Funktionen',e);}histRound();for(const f of PLAYABLE)if(alive(f))try{polRound(f);}catch(e){console.warn('Politik',e);}
   try{weltRound();}catch(e){console.warn('Weltgeschehen',e);}
   checkElimination();
   S.armies.forEach(a=>{a.mp=a.hnPass?0:maxMP(a);const P=S.prov[a.p],drill=P.owner===a.f&&P.b.barracks>=3;if(a.hnPass)return;/* im Pass keine Erholung */for(const u of a.units){const mx=unitStat(a.f,u.r,u.v).men,b0=u.men;if(u.men<mx)u.men=Math.min(mx,Math.round(u.men+mx*0.08));if(u.men>b0&&u.men>0)u.xp=Math.round((u.xp||0)*b0/u.men);if((truAn(a.f)&&P.owner===a.f?truLv(a.f,a.p,u.r)>=3:drill)&&(u.xp||0)<300)u.xp=(u.xp||0)+15;}});
