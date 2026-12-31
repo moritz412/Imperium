@@ -1,0 +1,8 @@
+PASS Schirm steht ab der ersten Sekunde der Schlacht  [{"ti":"Etrurien","ac":"running"},[24878,true,"laedt",1,true,"laden",""]]
+PASS keine schwarze Abblende
+PASS Schirm geht erst nach vollem Balken  [48450,true,"laedt weg",1,true,"aufstellung","100%"]
+FAIL „Alle“ wählt das ganze Heer  {"alle":9,"n":10,"t":"Auswahl aufheben","lauf":true}
+PASS „Laufen“ schaltbar  {"v":true,"t":"TypeError: A.ton is not a function"}
+PASS keine Fehler  []
+5/6
+ENDE 0 nach 107 s
