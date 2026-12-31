@@ -1,5 +1,5 @@
 /* ===================== Der Hof als Saal (30.12., UI-Konzept Etappe 2) =====================
-   Vier Seiten: Ämter, Familie, Stände, Glaube. Die Statthalter wohnen im Reich, die Feldherren am Heer,
+   Vier Seiten: Leute (107c, dahinter die Ämter), Familie, Stände, Glaube. Die Statthalter wohnen im Reich, die Feldherren am Heer,
    Geheimes bei der Diplomatie. Im freien Spiel gibt es das alte Hof- und Rat-Fenster nicht mehr;
    Seit Etappe 4 gilt das auch in den Geschichten; nur der Mehrspieler behält die alten Fenster. Spielregeln ändern sich nicht.
    Alle Farben und Schriften sind benannte Werte: eine spätere Kulturfassung tauscht nur diese. */
@@ -22,7 +22,7 @@ const hofStuhl=()=>`<img class="stuhl" src="${pkUrl('ui_hof')||'img/ui_hof.webp'
 
 // ---------- gemeinsamer Rahmen ----------
 const hofGrund=u=>`<div class="szbg hfbg" style="background-image:url('${u}')"></div><div class="szv hfv"></div>`;
-const hofNav=t=>`<nav class="fsze hzn">${HZ_T.map(([k,n])=>`<button data-hzt="${k}" class="${k===t?'an':''}">${n}</button>`).join('')}</nav>`;
+const hofNav=t=>`<nav class="fsze hzn">${HZ_T.map(([k,n])=>`<button data-hzt="${k}" class="${k===t?'an':''}">${k==='hof'&&leuteAn()?'Leute':n}</button>`).join('')}</nav>`;
 const hofKopfzeile=(titel,unter)=>`<div class="fszk hfk"><div><h1>${titel}</h1>${unter?`<p>${unter}</p>`:''}</div></div>`;
 const hofSaalBild=()=>hofBg(weltBg(heroImg('ev_thron',0,true)));
 
@@ -44,9 +44,9 @@ function hszHtml(){const f=S.player,F=S.fac[f],H=hofOf(f),R=facRank(f);if(!HSZ.o
   let frage,satz;
   if(zu){frage=`${esc(offName(o,f))} gibt es ab dem Rang ${esc(rankName(f,O.rank))}.`;const w=O.d(1).replace(/\s*\([^)]*\)/,'');satz=`<p>Schon der Geringste im Amt bringt: ${esc(w)}.</p>`;}
   else if(m){const rat=RAT_O.includes(o);if(rat)minMigrate(m);frage=`${esc(m.n)} ist dein ${esc(offName(o,f))}.`;
-    satz=`<p><b>${esc(O.d(minEff(m)).replace(/\s*\([^)]*\)/,''))}</b> · ${hofAmtZeile(m)}${rat?` ${m.age} Jahre${TR2[m.tr2]?', '+TR2[m.tr2].n:''}, Treue ${Math.round(m.loy)}.${hofRatZahl(m)}`:''}</p>${peZeile(m)}<button class="hfl" data-hfire="${o}">Entlassen</button>`;}
+    satz=`<p><b>${esc(O.d(minEff(m)).replace(/\s*\([^)]*\)/,''))}</b> · ${hofAmtZeile(m)}${rat?` ${m.age} Jahre${TR2[m.tr2]?', '+TR2[m.tr2].n:''}, ${peAn()?peWorte(m.loy):`Treue ${Math.round(m.loy)}`}.${hofRatZahl(m)}`:''}</p>${peZeile(m)}<button class="hfl" data-hfire="${o}">Entlassen</button>`;}
   else{frage=HOF_FRAGE[o]||`Wer soll ${esc(offName(o,f))} werden?`;satz=C.length?'':'<p>Bald bewerben sich neue Kandidaten.</p>';}
-  return`${hofGrund(hofSaalBild())}${hofKopfzeile('Dein Hof',`Gehälter: ${zahl(hofCost(f))} Gold je Runde`)}${hofNav('hof')}${hofhKnopf(f)}${sitze}
+  return`${hofGrund(hofSaalBild())}${hofKopfzeile(leuteAn()?'Ämter':'Dein Hof',`Gehälter: ${zahl(hofCost(f))} Gold je Runde`)}${hofNav('hof')}${hofhKnopf(f)}${sitze}
    <div class="hfq"><h2>${frage}</h2>${satz}</div>
    <div class="hkr">${C.map((c,i)=>{const k=appointCost(c);return hofBewerber(c,hofWirkung(O.d(minEff(c))),hofAmtZeile(c),c.t==='korrupt'||c.t==='ehrgeizig',`${m?'Ersetzen':'Ernennen'} · ${zahl(k)} Gold`,`data-hap="${i}"`,k-F.gold);}).join('')}</div>`;}
 function szHof(){closeModal();SZ.zeigen('hsz',hszHtml(),()=>refresh());}
@@ -72,19 +72,19 @@ function gvzHtml(){const f=S.player,reg=GVZ.reg,G=govOf(f,reg),own=regOwn(f,reg)
   const wahl=(t,sub,O,an,k,lab)=>`<div class="gvw"><span>${t}</span><div>${Object.keys(O).map(x=>`<button data-gv="${k}:${x}" class="${an===x?'an':''}">${esc(O[x].n)}${lab?lab(O[x]):''}</button>`).join('')}</div><small>${sub}</small></div>`;
   return`${hofGrund(govBild(reg))}${hofKopfzeile(`${name} unter ${esc(G.n)}`,`${govOrte(own.length)}, Gehalt ${Math.round(3*G.s*EPOCH_INC[ep()])} Gold je Runde`)}
    <div class="gvl"><i>${hofImg(govKopfM(G))}</i><div><h2>${esc(GOV_TR[G.t].n)}</h2><p>${esc(GOV_TR[G.t].d)}</p><p>Stufe ${G.s} von 3${G.fam?', aus deiner Familie':''}${(G.ret||[]).length?`. Gefolge: ${G.ret.map(k=>`${esc(GOV_RET[k].n)} (${esc(GOV_RET[k].d)})`).join(', ')}`:''}</p>${peZeile(G)}</div></div>
-   <section class="hfbox gvm">${G.warn!=null?`<p class="warnt"><b>Abfall droht in ${Math.max(0,G.warn-S.turn)} ${G.warn-S.turn===1?'Runde':'Runden'}.</b> Treue über 25 oder ein Heer in der Provinz verhindern ihn.</p>`:''}
-     <div class="gvb"><span>Treue</span><i><u style="width:${Math.round(G.loy)}%;background:${G.loy<35?'var(--ui-krieg)':'var(--ui-bronze)'}"></u></i><b>${Math.round(G.loy)}</b></div><p class="hkm">${esc(govLoyTxt(G.loy))}${G.loy<40?`, zweigt ${Math.round((.05+.1*(40-G.loy)/40)*100)} % der Steuern ab`:''}</p>${loyWhy(G.loy,G.tgtL)}
+   <section class="hfbox gvm">${G.warn!=null?`<p class="warnt"><b>Abfall droht in ${Math.max(0,G.warn-S.turn)} ${G.warn-S.turn===1?'Runde':'Runden'}.</b> ${peAn()?'Ein Geschenk':'Treue über 25'} oder ein Heer in der Provinz ${peAn()?'verhindert':'verhindern'} ihn.</p>`:''}
+     ${peAn()?`<h2>${esc(G.n)} ${peWorte(G.loy)}.</h2>${G.loy<40?`<p class="hkm">Ein Teil der Steuern kommt nicht bei dir an.</p>`:''}`:`<div class="gvb"><span>Treue</span><i><u style="width:${Math.round(G.loy)}%;background:${G.loy<35?'var(--ui-krieg)':'var(--ui-bronze)'}"></u></i><b>${Math.round(G.loy)}</b></div><p class="hkm">${esc(govLoyTxt(G.loy))}${G.loy<40?`, zweigt ${Math.round((.05+.1*(40-G.loy)/40)*100)} % der Steuern ab`:''}</p>${loyWhy(G.loy,G.tgtL)}`}
      <div class="gvb"><span>Erfahrung</span><i><u style="width:${Math.round(xpN?G.xp/xpN*100:100)}%"></u></i><b>${Math.round(G.xp)}</b></div>
      ${wahl('Er kümmert sich um',esc(D.d),GOV_DIR,G.dir,'dir')}
      ${wahl(`Provinzkasse: ${Math.round(G.pot||0)} von ${govPotCap(f,reg,G)} Gold, +${Math.round(govPotIn(f,reg,G))} je Runde`,'Anteil der Steuern, der in seine Kasse fließt.',GOV_POT,G.bud,'pot',o=>` ${Math.round(o.p*100)} %`)}
      <p class="hkm">${G.rep&&G.rep.b.length?'Zuletzt gebaut: '+esc(G.rep.b.slice(-2).join(', ')):''}</p></section>
-   <div class="gva"><button class="hkt" data-gv="act:gift"${gold>=gc&&gW<=0?'':' disabled'}>Beschenken · ${zahl(gc)} Gold</button><small>${gW>0?`Wieder in ${gW} Runden`:'Treue +20'}</small>
-     <button class="hfl" data-gv="act:honor"${hW>0?' disabled':''}>Ehren</button><small>${hW>0?`Wieder in ${hW} Runden`:'Treue +12'}</small>
+   <div class="gva"><button class="hkt" data-gv="act:gift"${gold>=gc&&gW<=0?'':' disabled'}>Beschenken · ${zahl(gc)} Gold</button><small>${gW>0?`Wieder in ${gW} Runden`:peAn()?'Er merkt es sich':'Treue +20'}</small>
+     <button class="hfl" data-gv="act:honor"${hW>0?' disabled':''}>Ehren</button><small>${hW>0?`Wieder in ${hW} Runden`:peAn()?'Kostet nichts':'Treue +12'}</small>
      <button class="hfl" data-gv="act:promo"${gold>=pc&&G.s<3?'':' disabled'}>Befördern · ${zahl(pc)} Gold</button><small>${G.s>=3?'Höchste Stufe':''}</small>
      <button class="hfl hart" data-gv="ab">Abberufen</button></div>`;}
 function szGov(reg){if(!reg||!REG[reg]||!regOwn(S.player,reg).length){szGovListe();return;}GVZ.reg=reg;closeModal();hofUnter('gov:'+reg,'gvsz',gvzHtml(),()=>szGov(reg));}
 function govListeHtml(){const f=S.player,GS=govsOf(f),L=govRegionen(f),mit=L.filter(r=>GS[r]),R=S.govRep;hofKoepfe([],mit.map(r=>govKopfM(GS[r])));
-  const karte=r=>{const G=GS[r]&&govMigrate(GS[r]);return`<button class="gvka${G&&G.warn!=null?' warnt':''}" data-gv="reg:${r}"><i>${G?hofImg(govKopfM(G)):hofStuhl()}</i><span><b>${esc(REG[r].name)}</b><small>${G?`${esc(G.n)}, Treue ${Math.round(G.loy)}`:'Platz frei'}</small>${G&&G.warn!=null?'<small class="warnt">Droht abzufallen</small>':`<small>${govOrte(regOwn(f,r).length)}</small>`}</span></button>`;};
+  const karte=r=>{const G=GS[r]&&govMigrate(GS[r]);return`<button class="gvka${G&&G.warn!=null?' warnt':''}" data-gv="reg:${r}"><i>${G?hofImg(govKopfM(G)):hofStuhl()}</i><span><b>${esc(REG[r].name)}</b><small>${G?peAn()?`${esc(G.n)} ${peWorte(G.loy)}`:`${esc(G.n)}, Treue ${Math.round(G.loy)}`:'Platz frei'}</small>${G&&G.warn!=null?'<small class="warnt">Droht abzufallen</small>':`<small>${govOrte(regOwn(f,r).length)}</small>`}</span></button>`;};
   return`${hofGrund(hofSaalBild())}${hofKopfzeile('Wer verwaltet deine Provinzen?',`${mit.length} von ${L.length} ${L.length===1?'Provinz':'Provinzen'} mit Statthalter`)}<button class="hfh" data-gv="regeln">Regeln für Statthalter</button>
    <div class="gvgr">${L.sort((a,b)=>!!GS[a]-!!GS[b]).map(karte).join('')}${R&&R.L.length?`<div class="gvr"><h2>Letzter Bericht, Runde ${R.t}</h2>${R.L.map(govRepLine).join('')}</div>`:''}</div>`;}
 function szGovListe(){closeModal();hofUnter('govl','gvsz gvlist',govListeHtml(),szGovListe);}
@@ -106,6 +106,6 @@ function zeigeFeldherr(id){const a=id!=null&&getArmy(id)||hofHeere(S.player)[0];
 
 // ---------- Wege: alles, was früher ins alte Hof-Fenster führte ----------
 {const _h=openHof;openHof=function(tab){if(!hofNeu())return _h.apply(this,arguments);const t=typeof tab==='string'?tab:'hof';
-  try{if(t==='hof'){HOF_TAB='hof';szHof();}else if(t==='fam'||t==='pol'||t==='kir'){HOF_TAB=t;szHof2(t);}else if(t==='gov')szGovListe();else if(t==='gen')zeigeFeldherr();else if(t==='ag'){closeModal();gaHof();}else if(t==='rat')szLage();else szHof();}
+  try{if(t==='hof'&&leuteAn())szLeute();else if(t==='hof'||t==='amt'){HOF_TAB='hof';szHof();}else if(t==='fam'||t==='pol'||t==='kir'){HOF_TAB=t;szHof2(t);}else if(t==='gov')szGovListe();else if(t==='gen')zeigeFeldherr();else if(t==='ag'){closeModal();gaHof();}else if(t==='rat')szLage();else szHof();}
   catch(e){console.warn('Hof',t,e);SZ.weg();SZ_ALT=true;try{return _h.apply(this,arguments);}finally{SZ_ALT=false;}}};}
 {const _r=openRat;openRat=function(){if(!hofNeu())return _r.apply(this,arguments);szLage();};}

@@ -32,7 +32,7 @@ function addRetinue(a,k,pay){const G=genOf(a);if(pay){const c=canRetinue(a,k);if
 function retinueOnWin(a){const G=genOf(a);if(!G||(G.ret||[]).length>=3||Math.random()>0.2)return;const c=Object.keys(RETINUE).filter(k=>!(G.ret||[]).includes(k));if(c.length)addRetinue(a,c[Math.floor(Math.random()*c.length)],false);}
 function govRet(f,reg,k){const G=govOf(f,reg);return!!(G&&G.ret&&G.ret.includes(k));}
 const DEEDS=[{k:'w',n:'Siege',t:'sieggewohnt',at:4},{k:'d',n:'Abwehrerfolge',t:'bollwerk',at:3},{k:'c',n:'eroberte Städte',t:'staedte',at:3},{k:'p',n:'Plünderzüge',t:'pluenderer',at:3},{k:'l',n:'Niederlagen',t:'glucklos',at:3},{k:'r',n:'Rückzüge',t:'zauderer',at:3}];
-function genDeed(a,k){if(!a||!a.units)return;const G=genOf(a);if(!G)return;const D=G.dd||(G.dd={});D[k]=(D[k]||0)+1;if(k==='w'||k==='c'||k==='fz')okMark(G);
+function genDeed(a,k){if(!a||!a.units)return;const G=genOf(a);if(!G)return;const D=G.dd||(G.dd={});D[k]=(D[k]||0)+1;if(k==='w'||k==='c'||k==='fz')okMark(G);peTatMerk(a,k);
   for(const x of DEEDS){if(x.k!==k||D[k]<x.at||G.tr.includes(x.t))continue;if(k==='l'&&(D.w||0)+(D.d||0)>D.l)continue;G.tr.push(x.t);deedLog(a,x.t);}
   if((D.w||0)+(D.d||0)>=6&&!D.l&&!G.tr.includes('unbesiegt')){G.tr.push('unbesiegt');deedLog(a,'unbesiegt');}}
 function deedLog(a,t){const T=GEN_TRAITS[t],G=genOf(a);if(isHumanP(a.f))addLog(`${G.n} (${a.name}) gilt jetzt als „${T.n}“: ${T.d}.`,true,T.neg?'bad':'good',a.f);}

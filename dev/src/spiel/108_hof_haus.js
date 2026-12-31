@@ -40,10 +40,10 @@ function personHtml(){const f=S.player,D=dynOf(f),M=dynAll(D),R=D.ruler,p=PSZ.id
   if(p===R)L.push(['fam','Ehe, Erziehung und Erbe','Auf der Seite Familie']);else if(p.age<6)L.push(['','','Ab 6 Jahren kann das Kind verlobt werden, ab 16 ein Amt übernehmen.']);
   // Gunst und Botschaft (früher unten im alten Personenblatt)
   const gunst=p!==R&&p.age>=16&&p.spOf==null;
-  if(gunst){const gc=giftCost(),cd=(p.giftT||-99)+10-S.turn;L.push(cd>0?['','',`Ehrengeschenk wieder in ${cd} Runden.`]:S.fac[f].gold<gc?['','',`Ein Ehrengeschenk kostet ${zahl(gc)} Gold.`]:['gunst',`Ehrengeschenk · ${zahl(gc)} Gold`,'Treue +15']);
+  if(gunst){const gc=giftCost(),cd=(p.giftT||-99)+10-S.turn;L.push(cd>0?['','',`Ehrengeschenk wieder in ${cd} Runden.`]:S.fac[f].gold<gc?['','',`Ein Ehrengeschenk kostet ${zahl(gc)} Gold.`]:['gunst',`Ehrengeschenk · ${zahl(gc)} Gold`,peAn()?'':'Treue +15']);
     if(!p.job)L.push(['amb','Als Botschafter entsenden','']);else if(p.job.k==='amb')L.push(['ambx','Botschafter zurückrufen','']);}
   let haupt=true;const akt=L.map(([k,n,s])=>{if(!k)return`<small>${s}</small>`;const c=haupt&&k!=='unbet'&&k!=='fam'?'hkt':'hfl';if(c==='hkt')haupt=false;return`<button class="${c}${k==='unbet'?' hart':''}" data-u="${k}:${p.id}">${n}</button>${s?`<small>${s}</small>`:''}`;}).join('');
-  const treue=gunst?`${Math.round(loyOf(p))}, ${esc(loyTxt(Math.round(loyOf(p))))}${p.kenner&&FACTIONS[p.kenner]?`. Kennt den Hof von ${esc(FACTIONS[p.kenner].name)}`:''}`:'';
+  const treue=gunst?`${peAn()?'':`${Math.round(loyOf(p))}, `}${esc(loyTxt(Math.round(loyOf(p))))}${p.kenner&&FACTIONS[p.kenner]?`. Kennt den Hof von ${esc(FACTIONS[p.kenner].name)}`:''}`:'';
   return`${hofGrund(heroImg('ev_thron',1,true))}${hofKopfzeile(esc(p.n),`${esc(p===R?(p.sex==='f'?'Herrscherin':'Herrscher'):relOf(D,p,M))}, ${Math.floor(p.age)} Jahre, Haus der ${esc(D.house)}${erbe?'. <b>Erbt den Thron.</b>':''}`)}
    <i class="psb">${hzPort(f,p)}</i><section class="hfbox psf">${fakten}${row('Treue',treue)}</section><div class="gva">${akt}</div>`;}
 function szPerson(id){const D=dynOf(S.player);if(id!==D.ruler.id&&!dynPool(D).some(x=>x.id===id)){szHof2('fam');return;}PSZ.id=id;closeModal();hofUnter('person:'+id,'pssz',personHtml(),()=>szPerson(id));}
