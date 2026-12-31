@@ -1,0 +1,6 @@
+FAIL byz: Mauer in der richtigen Bauweise  [{"kultur":"griechisch","sturm":true,"ort":"Bithynien"},null]
+FAIL arab: Mauer in der richtigen Bauweise  [{"kultur":"semitisch","sturm":true,"ort":"Syrien"},null]
+FAIL deutsch: Mauer in der richtigen Bauweise  [{"kultur":"germanisch","sturm":true,"ort":"Chatten"},null]
+PASS Keine Fehler
+1 von 4 bestanden in 153 s
+ENDE 1 nach 154 s

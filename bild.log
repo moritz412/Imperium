@@ -1,0 +1,16 @@
+byz2 {"x":-119.2758748808573,"z":54.33569053773077,"nx":0.9965846044441274,"nz":0.08257800061119354}
+Bild byz2_fern
+Bild byz2_mauer
+Bild byz2_tor
+Bild byz2_innen
+Bild byz2_kosten
+KOSTEN byz2 {"bilder":0,"aufrufe":324,"dreiecke":1037455,"netze":355,"texturen":83,"eckenMB":69.9}
+arab2 {"x":-93.12634331996355,"z":64.37119516033161,"nx":0.9856291238315369,"nz":0.16892374094566043}
+Bild arab2_fern
+Bild arab2_mauer
+Bild arab2_tor
+Bild arab2_innen
+Bild arab2_kosten
+KOSTEN arab2 {"bilder":0,"aufrufe":303,"dreiecke":777751,"netze":344,"texturen":81,"eckenMB":56.7}
+Fehler 0
+ENDE 0 nach 264 s
