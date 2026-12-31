@@ -1,0 +1,5 @@
+mit  {"n":48,"siege":23,"verlA":16.5,"verlB":16.2,"anteil":52.3}
+ohne {"n":48,"siege":18,"verlA":18.4,"verlB":15.4,"anteil":55.2}
+PASS england Epoche 2: Verlustanteil mit Kniff höchstens 5 Punkte anders  {"mit":{"n":48,"siege":23,"verlA":16.5,"verlB":16.2,"anteil":52.3},"ohne":{"n":48,"siege":18,"verlA":18.4,"verlB":15.4,"anteil":55.2}}
+KNIFF 1/1
+ENDE 0 nach 364 s
