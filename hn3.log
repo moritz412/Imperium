@@ -1,0 +1,282 @@
+INFO Lauf 1 Start  {"turn":1,"t0":1,"year":-219,"gold":320,"net":51,"men":790,"units":10}
+Runde | Jahr | Schritt | Gold (Bilanz) | Männer/Einheiten @Ort | Gunst Kelten | Provinzen | Aktion
+R 1 | 219 v | S0 | 391 (+72) | 675/10E @edetaner | G- K- | 9P | Sagunt → edetaner
+R 2 | 219 v | S0 | 461 (+78) | 725/10E @edetaner | G- K- | 9P | Belagerung edetaner 1/3
+R 3 | 219 v | S0 | 478 (+71) | 770/10E @edetaner | G- K- | 9P | Belagerung edetaner 2/3
+R 4 | 218 v | S1 | 863 (+81) | 772/10E @edetaner | G- K- | 10P | Sturm edetaner berechnen (Besitz: karthago)
+R 5 | 218 v | S1 | 953 (+89) | 789/10E @ilerkavonen | G- K- | 11P | Ebro/Pyrenäen → ilerkavonen
+R 6 | 218 v | S1 | 1063 (+158) | 789/10E @ilergeten | G- K- | 12P | Ebro/Pyrenäen → ilergeten
+R 7 | 218 v | S2 | 1443 (+132) | 708/10E @vasconen | G- K- | 13P | Ebro/Pyrenäen → vasconen
+R 8 | 217 v | S2 | 1562 (+141) | 735/10E @tolosa | G- K- | 14P | Rhone → tolosa
+R 9 | 217 v | S2 | 1274 (+99) | 698/10E @arverner | G- K- | 13P | Rhone → arverner
+R10 | 217 v | S2 | 1375 (+108) | 750/10E @arverner | G- K- | 12P | Belagerung arverner 1/2
+R11 | 217 v | S2 | 1475 (+70) | 785/10E @arverner | G- K- | 11P | Sturm arverner berechnen (Besitz: karthago)
+R12 | 216 v | S2 | 1378 (+32) | 790/10E @arverner | G- K- | 11P | Rhone → arverner
+R13 | 216 v | S2 | 1411 (+15) | 790/10E @allobroger | G- K- | 8P | Rhone → allobroger
+R14 | 216 v | S3 | 1629 (+63) | 790/10E @allobroger | G- K- | 9P | Sturm allobroger nichts (Besitz: frei)
+R15 | 216 v | S3 | 1702 (+49) | 790/10E @allobroger | G- K- | 9P | Pass → allobroger
+R16 | 215 v | S3 | 1751 (+52) | 790/10E @allobroger | G- K- | 9P | Pass → allobroger
+R17 | 215 v | S3 | 1803 (+54) | 790/10E @allobroger | G- K- | 9P | Pass → allobroger
+R18 | 215 v | S3 | 1860 (+97) | 790/10E @allobroger | G- K- | 9P | Pass → allobroger
+R19 | 215 v | S3 | 1957 (+78) | 790/10E @allobroger | G- K- | 9P | Pass → allobroger
+R20 | 214 v | S3 | 1950 (+85) | 790/10E @allobroger | G- K- | 9P | Pass → allobroger
+R21 | 214 v | S3 | 2036 (+86) | 790/10E @allobroger | G- K- | 9P | Pass → allobroger
+R22 | 214 v | S3 | 2125 (+118) | 790/10E @allobroger | G- K- | 9P | Pass → allobroger
+R23 | 214 v | S3 | 2237 (+84) | 790/10E @allobroger | G- K- | 9P | Pass → allobroger
+R24 | 213 v | S3 | 2427 (+114) | 790/10E @allobroger | G- K- | 9P | Pass → allobroger
+R25 | 213 v | S3 | 2503 (+115) | 790/10E @allobroger | G- K- | 9P | Pass → allobroger
+R26 | 213 v | S3 | 2481 (+145) | 790/10E @allobroger | G- K- | 9P | Pass → allobroger
+R27 | 213 v | S3 | 2620 (+106) | 790/10E @allobroger | G- K- | 9P | Pass → allobroger
+R28 | 212 v | S3 | 2684 (+63) | 790/10E @allobroger | G- K- | 9P | Pass → allobroger
+R29 | 212 v | S3 | 2748 (+60) | 790/10E @allobroger | G- K- | 9P | Pass → allobroger
+R30 | 212 v | S3 | 2745 (+93) | 790/10E @allobroger | G- K- | 9P | Pass → allobroger
+R31 | 212 v | S3 | 2838 (+60) | 790/10E @allobroger | G- K- | 9P | Pass → allobroger
+R32 | 211 v | S3 | 2898 (+92) | 790/10E @allobroger | G- K- | 9P | Pass → allobroger
+R33 | 211 v | S3 | 2984 (+86) | 790/10E @allobroger | G- K- | 9P | Pass → allobroger
+R34 | 211 v | S3 | 2996 (+103) | 790/10E @allobroger | G- K- | 8P | Pass → allobroger
+R35 | 211 v | S3 | 3020 (+23) | 790/10E @allobroger | G- K- | 7P | Pass → allobroger
+R36 | 210 v | S3 | 3009 (+18) | 790/10E @allobroger | G- K- | 6P | Pass → allobroger
+R37 | 210 v | S3 | 3013 (+5) | 790/10E @allobroger | G- K- | 4P | Pass → allobroger
+R38 | 210 v | S3 | 2954 (-7) | 790/10E @allobroger | G- K- | 3P | Pass → allobroger
+R39 | 210 v | S3 | 2794 (-52) | 790/10E @allobroger | G- K- | 3P | Pass → allobroger
+R40 | 209 v | S3 | 2602 (-65) | 790/10E @allobroger | G- K- | 3P | Pass → allobroger
+R41 | 209 v | S3 | 2416 (-40) | 790/10E @allobroger | G- K- | 3P | Pass → allobroger
+R42 | 209 v | S3 | 2371 (-15) | 790/10E @allobroger | G- K- | 3P | Pass → allobroger
+R43 | 209 v | S3 | 2357 (-44) | 790/10E @allobroger | G- K- | 3P | Pass → allobroger
+R44 | 208 v | S3 | 2252 (-43) | 790/10E @allobroger | G- K- | 3P | Pass → allobroger
+R45 | 208 v | S3 | 2212 (-40) | 790/10E @allobroger | G- K- | 3P | Pass → allobroger
+R46 | 208 v | S3 | 2151 (-8) | 790/10E @allobroger | G- K- | 3P | Pass → allobroger
+R47 | 208 v | S3 | 2142 (-39) | 790/10E @allobroger | G- K- | 3P | Pass → allobroger
+R48 | 207 v | S3 | 2103 (-39) | 790/10E @allobroger | G- K- | 3P | Pass → allobroger
+R49 | 207 v | S3 | 2069 (-35) | 790/10E @allobroger | G- K- | 3P | Pass → allobroger
+R50 | 207 v | S3 | 2035 (-4) | 790/10E @allobroger | G- K- | 3P | Pass → allobroger
+R51 | 207 v | S3 | 1844 (-28) | 790/10E @allobroger | G- K- | 3P | Pass → allobroger
+R52 | 206 v | S3 | 1816 (-28) | 790/10E @allobroger | G- K- | 3P | Pass → allobroger
+R53 | 206 v | S3 | 1784 (-32) | 790/10E @allobroger | G- K- | 3P | Pass → allobroger
+R54 | 206 v | S3 | 1814 (-6) | 790/10E @allobroger | G- K- | 3P | Pass → allobroger
+R55 | 206 v | S3 | 1687 (-33) | 790/10E @allobroger | G- K- | 3P | Pass → allobroger
+R56 | 205 v | S3 | 1649 (+20) | 790/10E @salasser | G- K- | 3P | Pass → allobroger
+R57 | 205 v | S3 | 1625 (+0) | 783/10E @salasser PASS | G- K- | 3P | Pass → salasser
+R58 | 205 v | S3 | 1622 (+5) | 636/10E @salasser PASS | G- K- | 3P | im Pass
+R59 | 205 v | S3 | 1604 (-2) | 470/10E @salasser PASS | G- K- | 3P | im Pass
+R60 | 204 v | S4 | 1776 (-9) | 459/10E @taurini | G- K35 | 3P | im Pass
+R61 | 204 v | S4 | 1732 (-19) | 452/10E @insubrien | G- K35 | 3P | Kelten → insubrien
+R62 | 204 v | S4 | 1689 (-2) | 461/10E @cenomanen | G- K35 | 2P | Kelten → cenomanen
+R63 | 204 v | S4 | 1669 (-6) | 537/10E @cenomanen | G- K65 | 3P | Sturm cenomanen nichts (Besitz: rom)
+R64 | 203 v | S4 | 1645 (-1) | 654/10E @insubrien | G- K65 | 3P | Kelten → cenomanen
+R65 | 203 v | S4 | 1620 (-3) | 718/10E @insubrien | G- K65 | 3P | Kelten → insubrien
+R66 | 203 v | S4 | 1621 (+10) | 777/10E @taurini | G- K60 | 3P | Kelten → taurini
+R67 | 203 v | S4 | 1607 (+2) | 120/1E @insubrien | G- K55 | 3P | Kelten → insubrien
+R68 | 202 v | S4 | 1608 (+1) | 120/1E @taurini | G- K50 | 3P | Kelten → insubrien
+R69 | 202 v | S4 | 1586 (+1) | 120/1E @insubrien | G- K45 | 3P | Kelten → taurini
+R70 | 202 v | S4 | 1610 (+24) | 120/1E @insubrien | G- K40 | 2P | Kelten → insubrien
+R71 | 202 v | S4 | 1558 (+7) | 120/1E @taurini | G- K35 | 2P | Kelten → taurini
+R72 | 201 v | S4 | 1572 (+14) | 120/1E @insubrien | G- K30 | 1P | Kelten → taurini
+INFO Lauf 1: Schritt -> erste Runde  {"0":1,"1":4,"2":7,"3":14,"4":60}
+INFO Lauf 1: Sagunt gefallen in Runde / Ankunft Poebene / Cannae  {"sagunt":4,"ankunft":{"t":60,"men":327,"men0":700,"pct":47,"ele":3,"ele0":3,"r":"kurz","dur":3,"to":14,"kamp":""},"can_start":null,"can_ende":null}
+ok-kein-Befund Lauf 1: Sagunt nicht vor Runde 3  {"runde":4}
+BEFUND Lauf 1: Ankunft Poebene Runde 9–12 mit 40–60 % der Männer  {"t":60,"men":327,"men0":700,"pct":47,"ele":3,"ele0":3,"r":"kurz","dur":3,"to":14,"kamp":""}
+INFO Lauf 1: Jahr je 8 Runden  [[1,-219],[9,-217],[17,-215],[25,-213],[33,-211],[41,-209],[49,-207],[57,-205],[65,-203]]
+ok-kein-Befund Lauf 1: Gold nach 10 Runden > 0  {"gold":1375,"net":108}
+INFO Lauf 1: mittlere Bilanz in Italien (Schritte 4–8), Minimum Gold  {"bilanz":1,"n":13,"minGold":391}
+ok-kein-Befund Lauf 1: Bilanz in Italien dauerhaft negativ (Gold fällt unter 0)  {"minGold":391,"avg":1}
+BEFUND Lauf 1: Pingpong (Provinz > 2 Besitzerwechsel im Lauf)  [["tolosa",[[8,"frei","karthago"],[10,"karthago","frei"],[15,"frei","arverner"]]],["allobroger",[[14,"frei","karthago"],[62,"karthago","frei"],[68,"frei","massilia"]]],["vasconen",[[6,"frei","keltiberer"],[7,"keltiberer","karthago"],[11,"karthago","keltiberer"]]],["treverer",[[14,"frei","boier"],[16,"boier","frei"],[26,"frei","boier"],[28,"boier","belger"],[46,"belger","arverner"],[48,"arverner","belger"]]],["tarraco",[[23,"frei","arverner"],[49,"arverner","frei"],[60,"frei","keltiberer"]]],["mandubier",[[16,"frei","boier"],[25,"boier","belger"],[50,"belger","arverner"]]]]
+INFO Lauf 1: Besitzwechsel je Provinz (alle)  [["ligurien",1],["taurini",2],["insubrien",2],["cenomanen",2],["aemilia",1],["venetien",1],["karthago",1],["byzacena",1],["numidien",1],["gaetulien",2],["emporia",2],["kyrenaika",1],["marmarika",2],["phazania",1],["narbo",2],["tolosa",3],["allobroger",3],["seealpen",1],["vasconen",3],["arverner",2],["bituriger",1],["haeduer",2],["sequaner",2],["aquitanien",1],["santonen",1],["piktonen",2],["armorika",1],["carnuten",1],["parisier",1],["nervier",2],["treverer",6],["atrebaten",1],["kaleter",2],["lexovier",1],["tarraco",3],["ilergeten",2],["edetaner",2],["contestaner",2],["carpetaner",1],["turdetaner",1],["gades",1],["oretaner",1],["malaka",1],["vettonen",1],["gallaecia",1],["asturer",1],["kantabrer",1],["vaccaeer",1],["bracarer",1],["mandubier",3],["lingonen",5],["bellovaker",1],["ambianer",1],["eburonen",4],["osismer",1],["salasser",1],["segusiner",3],["vocontier",4],["ilerkavonen",2]]
+BEFUND Lauf 1: Fenster ohne Knopf (blockiert)  [{"r":5,"h2":"Dertosa ist gefallen","t":"✕ Eroberung Dertosa ist gefallen Ilerkavonen · 218 v. Chr. Was geschieht mit der Stadt? Besetzen Die Stadt bleibt, wie sie ist. Unruhe wie gewohnt. Plündern · +"},{"r":6,"h2":"Ilerda ist gefallen","t":"✕ Eroberung Ilerda ist gefallen Ilergeten · 218 v. Chr. Was geschieht mit der Stadt? Besetzen Die Stadt bleibt, wie sie ist. Unruhe wie gewohnt. Plündern · +70 "},{"r":8,"h2":"Lapurdum ist gefallen","t":"✕ Eroberung Lapurdum ist gefallen Vasconen · 217 v. Chr. Was geschieht mit der Stadt? Besetzen Die Stadt bleibt, wie sie ist. Unruhe wie gewohnt. Plündern · +56"}]
+INFO Lauf 1: Ende  {"runden":72,"letzterSchritt":4,"scen":{"over":false,"turn":72}}
+INFO Lauf 1: Runden je Schritt  [[0,3],[1,3],[2,7],[3,46],[4,13]]
+BEFUND Lauf 1: Schritt dauert > 25 Runden (Stillstand)  [[3,46]]
+Ereignisfenster (Runde | Jahr | Kopfzeile | Titel | Optionen | Wahl):
+  R0 | 219 v. Chr. |  | Sieg bei Saguntum | 1 | Weiter (Standard)
+  R1 | 219 v. Chr. |  | Bericht | 1 | Weiter (Standard)
+  R1 | 219 v. Chr. | Geschichte · Der Beginn 🔊 Vor | Hannibal: Über die Alpen | 1 | Weiter (erste Option)
+  R1 | 219 v. Chr. | Akt I · Sagunt | Sagunt ist eingeschlossen | 1 | Weiter (erste Option)
+  R2 |  | Erzfeind | Römische Republik | 2 | Weiter (Standard)
+  R2 | 219 v. Chr. |  | Bericht | 1 | Weiter (Standard)
+  R3 |  | Erzfeind | Römische Republik | 3 | Weiter (Standard)
+  R3 | 219 v. Chr. |  | Bericht | 1 | Weiter (Standard)
+  R3 | 219 v. Chr. | Ereignis | Seuche | 2 | Quarantäne verhängen (erste Option)
+  R3 | 219 v. Chr. |  | Sieg bei Saguntum | 1 | Weiter (Standard)
+  R4 | 218 v. Chr. |  | Bericht | 1 | Weiter (Standard)
+  R4 | 218 v. Chr. | Geschichte · Schritt 2 von 10  | Akt I · Über Ebro und Pyrenäen | 1 | Weiter (erste Option)
+  R4 | 218 v. Chr. |  | Sieg bei Dertosa | 1 | Weiter (Standard)
+  R5 | 218 v. Chr. |  | Bericht | 1 | Weiter (Standard)
+  R5 | 218 v. Chr. |  | Sieg bei Ilerda | 1 | Weiter (Standard)
+  R6 |  |  | Aufstieg: König von Hispanien | 1 | Weiter (Standard)
+  R6 | 218 v. Chr. |  | Bericht | 1 | Weiter (Standard)
+  R6 | 218 v. Chr. | Ereignis | Alte Schriften | 2 | Schriften studieren (erste Option)
+  R6 |  |  | Eine Gesandtschaft | 4 | Annehmen (Standard)
+  R6 | 218 v. Chr. | Akt I · Über die Pyrenäen | Wer bleibt in Hispanien? | 3 | Alle ziehen mit (alle)
+  R6 | 218 v. Chr. |  | Sieg bei Lapurdum | 1 | Weiter (Standard)
+  R7 | 218 v. Chr. |  | Bericht | 1 | Weiter (Standard)
+  R7 | 218 v. Chr. | Geschichte · Schritt 3 von 10  | Akt I · Die Rhone | 1 | Weiter (erste Option)
+  R7 | 218 v. Chr. |  | Sieg bei Tolosa | 1 | Weiter (Standard)
+  R8 | 217 v. Chr. |  | Bericht | 1 | Weiter (Standard)
+  R8 | 217 v. Chr. |  | Sieg bei Gergovia | 1 | Weiter (Standard)
+  R9 | 217 v. Chr. | Meldung · Aufruhr | Unruhen in Tolosa | 3 | Weiter (Standard)
+  R9 | 217 v. Chr. | Meldung · Verlust | Ilerda ist gefallen | 2 | Weiter (Standard)
+  R9 | 217 v. Chr. |  | Bericht | 1 | Weiter (Standard)
+  R9 | 217 v. Chr. | Akt I · Rom im Rücken | Ilerda fällt an Rom | 1 | Weiter (erste Option)
+  R10 | 217 v. Chr. | Meldung · Belagerung | Saguntum wird belagert | 2 | Weiter (Standard)
+  R10 | 217 v. Chr. | Meldung · Belagerung | Lapurdum wird belagert | 2 | Weiter (Standard)
+  R10 | 217 v. Chr. | Meldung · Aufstand | Tolosa hat sich erhoben | 2 | Weiter (Standard)
+  R10 | 217 v. Chr. | Meldung · Aufruhr | Unruhen in Lapurdum | 3 | Weiter (Standard)
+  R10 | 217 v. Chr. |  | Bericht | 1 | Weiter (Standard)
+  R10 | 217 v. Chr. |  | Sieg bei Gergovia | 1 | Weiter (Standard)
+  R11 |  |  |  | 2 | Weiter (Standard)
+  R11 |  |  |  | 2 | Weiter (Standard)
+  R11 |  |  |  | 1 | Weiter (Standard)
+  R11 |  |  |  | 1 | Weiter (Standard)
+  R11 |  |  |  | 4 | Frieden auf dem bisherigen Sta (erste Option)
+  R11 |  |  |  | 2 | Flöße bauen (erste Option)
+  R12 |  |  |  | 3 | Weiter (Standard)
+  R12 |  |  |  | 3 | Weiter (Standard)
+  R12 |  |  |  | 2 | Anwerben (erste Option)
+  R12 |  |  |  | 5 | Belagern (Standard)
+  R13 |  |  |  | 2 | Weiter (Standard)
+  R13 |  |  |  | 2 | Weiter (Standard)
+  R13 |  |  |  | 2 | Weiter (Standard)
+  R13 |  |  |  | 1 | Weiter (Standard)
+  R13 |  |  |  | 4 | Annehmen (Standard)
+  R13 |  |  |  | 4 | Berechnen (Standard)
+  R13 |  |  |  | 1 | Weiter (Standard)
+  R14 |  |  |  | 1 | Weiter (Standard)
+  R14 |  |  |  | 1 | Weiter (erste Option)
+  R14 |  |  |  | 4 | Annehmen (Standard)
+  R14 |  |  |  | 3 | Der kurze, steile Weg (erste Option)
+  R14 |  |  |  | 2 | Nicht angreifen (Standard)
+  R15 |  |  |  | 2 | Nicht angreifen (Standard)
+  R16 |  |  |  | 2 | Nicht angreifen (Standard)
+  R17 |  |  |  | 2 | Nicht angreifen (Standard)
+  R18 |  |  |  | 2 | Nicht angreifen (Standard)
+  R19 |  |  |  | 2 | Nicht angreifen (Standard)
+  R20 |  |  |  | 2 | Die besten Ärzte holen (erste Option)
+  R20 |  |  |  | 2 | Nicht angreifen (Standard)
+  R21 |  |  |  | 2 | Nicht angreifen (Standard)
+  R22 |  |  |  | 2 | Nicht angreifen (Standard)
+  R23 |  |  |  | 3 | Nicht angreifen (Standard)
+  R24 |  |  |  | 2 | Vorräte verkaufen (erste Option)
+  R24 |  |  |  | 3 | Nicht angreifen (Standard)
+  R25 |  |  |  | 2 | Weiter (Standard)
+  R25 |  |  |  | 2 | Fördern (erste Option)
+  R25 |  |  |  | 3 | Nicht angreifen (Standard)
+  R26 |  |  |  | 2 | Anwerben (erste Option)
+  R26 |  |  |  | 4 | Annehmen (Standard)
+  R26 |  |  |  | 3 | Nicht angreifen (Standard)
+  R27 |  |  |  | 3 | Weiter (Standard)
+  R27 |  |  |  | 2 | Schriften studieren (erste Option)
+  R27 |  |  |  | 3 | Nicht angreifen (Standard)
+  R28 |  |  |  | 3 | Nicht angreifen (Standard)
+  R29 |  |  |  | 3 | Zu den Waffen (Standard)
+  R29 |  |  |  | 3 | Nicht angreifen (Standard)
+  R30 |  |  |  | 2 | Quarantäne verhängen (erste Option)
+  R30 |  |  |  | 4 | Annehmen (Standard)
+  R30 |  |  |  | 3 | Nicht angreifen (Standard)
+  R31 |  |  |  | 3 | Nicht angreifen (Standard)
+  R32 |  |  |  | 2 | Weiter (Standard)
+  R32 |  |  |  | 4 | Annehmen (Standard)
+  R32 |  |  |  | 3 | Nicht angreifen (Standard)
+  R33 |  |  |  | 3 | Nicht angreifen (Standard)
+  R33 |  |  |  | 3 | Berechnen (Standard)
+  R33 |  |  |  | 1 | Weiter (Standard)
+  R34 |  |  |  | 2 | Weiter (Standard)
+  R34 |  |  |  | 1 | Weiter (Standard)
+  R34 |  |  |  | 3 | Nicht angreifen (Standard)
+  R35 |  |  |  | 2 | Weiter (Standard)
+  R35 |  |  |  | 1 | Weiter (Standard)
+  R35 |  |  |  | 4 | Frieden auf dem bisherigen Sta (erste Option)
+  R35 |  |  |  | 3 | Nicht angreifen (Standard)
+  R35 |  |  |  | 3 | Berechnen (Standard)
+  R35 |  |  |  | 1 | Weiter (Standard)
+  R36 |  |  |  | 3 | Weiter (Standard)
+  R36 |  |  |  | 2 | Weiter (Standard)
+  R36 |  |  |  | 2 | Weiter (Standard)
+  R36 |  |  |  | 1 | Weiter (Standard)
+  R36 |  |  |  | 3 | Nicht angreifen (Standard)
+  R37 |  |  |  | 1 | Weiter (Standard)
+  R37 |  |  |  | 2 | Weiter (Standard)
+  R37 |  |  |  | 2 | Weiter (Standard)
+  R37 |  |  |  | 1 | Weiter (Standard)
+  R37 |  |  |  | 2 | Den Ältesten bestätigen (erste Option)
+  R37 |  |  |  | 3 | Nicht angreifen (Standard)
+  R38 |  |  |  | 2 | Weiter (Standard)
+  R38 |  |  |  | 1 | Weiter (Standard)
+  R38 |  |  |  | 4 | Annehmen (Standard)
+  R38 |  |  |  | 3 | Nicht angreifen (Standard)
+  R39 |  |  |  | 3 | Großzügig spenden (erste Option)
+  R39 |  |  |  | 4 | Annehmen (Standard)
+  R39 |  |  |  | 3 | Nicht angreifen (Standard)
+  R40 |  |  |  | 2 | Anwerben (erste Option)
+  R40 |  |  |  | 3 | Nicht angreifen (Standard)
+  R41 |  |  |  | 2 | Den Markt bezahlen (erste Option)
+  R41 |  |  |  | 4 | Annehmen (Standard)
+  R41 |  |  |  | 3 | Nicht angreifen (Standard)
+  R42 |  |  |  | 3 | Nicht angreifen (Standard)
+  R43 |  |  |  | 3 | Nicht angreifen (Standard)
+  R44 |  |  |  | 2 | Fördern (erste Option)
+  R44 |  |  |  | 3 | Nicht angreifen (Standard)
+  R45 |  |  |  | 3 | Nicht angreifen (Standard)
+  R46 |  |  |  | 4 | Annehmen (Standard)
+  R46 |  |  |  | 3 | Nicht angreifen (Standard)
+  R47 |  |  |  | 3 | Nicht angreifen (Standard)
+  R48 |  |  |  | 3 | Nicht angreifen (Standard)
+  R49 |  |  |  | 3 | Nicht angreifen (Standard)
+  R50 |  |  |  | 3 | Nicht angreifen (Standard)
+  R51 |  |  |  | 2 | Den Markt bezahlen (erste Option)
+  R51 |  |  |  | 3 | Nicht angreifen (Standard)
+  R52 |  |  |  | 2 | Weiter (Standard)
+  R52 |  |  |  | 3 | Nicht angreifen (Standard)
+  R53 |  |  |  | 2 | Weiter (Standard)
+  R53 |  |  |  | 3 | Nicht angreifen (Standard)
+  R54 |  |  |  | 3 | Weiter (Standard)
+  R54 |  |  |  | 2 | Vorräte verkaufen (erste Option)
+  R54 |  |  |  | 3 | Nicht angreifen (Standard)
+  R55 |  |  |  | 2 | Zugeständnisse machen (erste Option)
+  R55 |  |  |  | 4 | Annehmen (Standard)
+  R57 |  |  |  | 2 | Weiter (Standard)
+  R57 |  |  |  | 2 | Feuer und Essig (erste Option)
+  R58 |  |  |  | 2 | Mit Seilen bergen (erste Option)
+  R59 |  |  |  | 1 | Weiter (erste Option)
+  R59 |  |  |  | 2 | Tragtiere schlachten (erste Option)
+  R60 |  |  |  | 1 | Weiter (erste Option)
+  R60 |  |  |  | 1 | Weiter (erste Option)
+  R61 |  |  |  | 3 | Weiter (Standard)
+  R61 |  |  |  | 5 | Belagern (Standard)
+  R62 |  |  |  | 2 | Weiter (Standard)
+  R62 |  |  |  | 1 | Weiter (Standard)
+  R62 |  |  |  | 4 | Frieden auf dem bisherigen Sta (erste Option)
+  R62 |  |  |  | 3 | Berechnen (Standard)
+  R62 |  |  |  | 1 | Weiter (Standard)
+  R63 |  |  |  | 3 | Weiter (Standard)
+  R63 |  |  |  | 1 | Weiter (Standard)
+  R63 |  |  |  | 2 | Fördern (erste Option)
+  R67 |  |  |  | 2 | Zusammenführen (Standard)
+  R68 |  |  |  | 3 | Zu den Waffen (Standard)
+  R69 |  |  |  | 2 | Berechnen (Standard)
+  R69 |  |  |  | 1 | Weiter (Standard)
+  R70 |  |  |  | 2 | Weiter (Standard)
+  R70 |  |  |  | 1 | Weiter (Standard)
+  R70 |  |  |  | 4 | Annehmen (Standard)
+  R71 |  |  |  | 2 | Befördern (erste Option)
+  R72 |  |  |  | 2 | Weiter (Standard)
+  R72 |  |  |  | 1 | Weiter (Standard)
+ok-kein-Befund Lauf 1: Warnungen aus Hannibal-Bausteinen  []
+INFO Abkürzungstest (Rom-Tor, Seeweg, Sagunt sofort)  {"romGate":{"gate":true,"shown":true,"t":""},"sea":["apulien:gesperrt","kampanien:gesperrt","etrurien:gesperrt","lukanien:gesperrt"],"sagRunde":8,"siege":null,"krieg":true,"krT":1,"kelt":["insubrien:frei","aemilia:rom","cenomanen:rom","taurini:frei"],"step":1,"ev":["","","","","","","","","","","","","","","",""]}
+ok-kein-Befund Abkürzung: Sagunt vor Runde 3 gefallen  8
+PASS Abkürzung: Seeweg nach Italien gesperrt (außer nach Akt IV)  ["apulien:gesperrt","kampanien:gesperrt","etrurien:gesperrt","lukanien:gesperrt"]
+PASS Abkürzung: Angriff auf Rom in Akt I fragt zurück (Tor mit Fenster)  {"gate":true,"shown":true,"t":""}
+INFO Stillstand passiv (30 Runden, Spieler tut nichts): Haushalt alle 5 Runden  [{"r":5,"gold":634,"net":76,"men":790,"provs":9,"war":false,"step":0,"y":-218},{"r":10,"gold":645,"net":136,"men":790,"provs":9,"war":false,"step":0,"y":-217},{"r":15,"gold":1077,"net":84,"men":790,"provs":9,"war":true,"step":0,"y":-216},{"r":20,"gold":1447,"net":88,"men":790,"provs":9,"war":true,"step":0,"y":-214},{"r":25,"gold":1745,"net":83,"men":790,"provs":9,"war":true,"step":0,"y":-213},{"r":30,"gold":1937,"net":79,"men":790,"provs":8,"war":true,"step":0,"y":-212}]
+INFO Stillstand passiv: Besitzwechsel, Ereignisse, Ende  {"flip":[["ligurien",["2>frei>rom","8>rom>frei","12>frei>rom"]],["taurini",["13>frei>rom"]],["insubrien",["30>frei>arverner"]],["cenomanen",["3>frei>rom"]],["aemilia",["1>frei>rom"]],["venetien",["16>frei>illyrer","17>illyrer>rom"]],["gaetulien",["9>frei>numider"]],["marmarika",["1>frei>ptolemaeer"]],["phazania",["24>frei>ptolemaeer"]],["narbo",["3>frei>massilia","9>massilia>arverner"]],["tolosa",["30>frei>keltiberer"]],["allobroger",["8>frei>massilia","10>massilia>arverner"]],["seealpen",["16>frei>massilia","27>massilia>arverner"]],["vasconen",["16>frei>keltiberer"]],["haeduer",["18>frei>arverner"]],["sequaner",["19>frei>arverner"]],["parisier",["14>frei>belger"]],["treverer",["4>frei>belger"]],["kaleter",["22>frei>belger"]],["tarraco",["26>frei>keltiberer"]],["ilergeten",["20>frei>keltiberer"]],["gades",["29>karthago>numider"]],["vettonen",["12>frei>lusitaner"]],["gallaecia",["9>frei>lusitaner"]],["asturer",["11>frei>lusitaner"]],["kantabrer",["15>frei>keltiberer"]],["vaccaeer",["10>frei>keltiberer"]],["bracarer",["1>frei>lusitaner"]],["mandubier",["12>frei>belger"]],["lingonen",["11>frei>belger"]],["bellovaker",["21>frei>belger"]],["ambianer",["24>frei>belger"]],["eburonen",["1>frei>belger"]],["salasser",["3>frei>arverner"]],["segusiner",["2>frei>arverner"]],["vocontier",["1>frei>arverner","5>arverner>massilia","8>massilia>arverner","23>arverner>massilia","25>massilia>arverner"]],["ilerkavonen",["25>frei>keltiberer"]]],"ev":["R1 ","R1 ","R2 ","R5 ","R8 ","R8 ","R10 ","R11 ","R12 ","R14 ","R16 ","R16 ","R17 ","R18 ","R20 ","R21 ","R22 ","R23 ","R23 ","R24 ","R24 ","R26 ","R27 ","R27 ","R29 ","R29 "],"over":false,"turn":30,"landung":16}
+ok-kein-Befund Passiv: Hauptstadt Karthago nach 30 Runden noch eigen (Rom-Landung gesperrt)  "karthago"
+BEFUND Passiv: Provinz wechselt > 2-mal den Besitzer in 30 Runden  [["ligurien",["2>frei>rom","8>rom>frei","12>frei>rom"]],["vocontier",["1>frei>arverner","5>arverner>massilia","8>massilia>arverner","23>arverner>massilia","25>massilia>arverner"]]]
+ok-kein-Befund Passiv: Gold nach 10 Runden <= 0  {"r":10,"gold":645,"net":136,"men":790,"provs":9,"war":false,"step":0,"y":-217}
+INFO Korrekturen v238  {"noLand0":true,"noLandSpain":false,"noLand8":false,"rhone":false,"rhoneBtns":2,"rhoneText":"","pass":[2,2],"ruler":["Hannibal Barkas","Hannibal Barkas"],"rout":{"wins":18,"alive":8,"fell":10,"moved":8,"still":0}}
+PASS Rom landet nicht in Karthagos Heimat vor Akt IV (hnNoLand), in Hispanien weiter möglich, ab Akt IV frei  [true,false,false]
+FAIL Rhone-Fenster auch beim Zug nach Allobroger (Umweg über Arverner nicht mehr möglich)  [false,2]
+PASS Pass-Ziel 2 von 2 sofort nach der Ankunft in der Poebene (nicht erst eine Runde später)  [2,2]
+PASS Herrscher von Karthago stirbt in der Hannibal-Geschichte nicht (60 Runden mit Alter 95)  ["Hannibal Barkas","Hannibal Barkas"]
+PASS Held ohne eigene Nachbarprovinz: geschlagenes Heer flieht in eine Nachbarprovinz ohne Feindheer (oder fällt, nie still gelöscht)  {"wins":18,"alive":8,"fell":10,"moved":8,"still":0}
+PASS Alter Spielstand (ohne hn_-Flags, Runde 4) lädt und läuft 3 Runden ohne Fehler  {"ok":3,"turn":7,"hero":true,"scen":"hannibal","warn":[],"step":0}
+PASS Keine Seiten-/Konsolenfehler im ganzen Test  []
+FEHLER 1
+ENDE 0 nach 285 s
