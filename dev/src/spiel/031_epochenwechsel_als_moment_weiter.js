@@ -42,7 +42,7 @@ function groundAt(x,z){return Math.max(0.02,heightAt(x,z));}
 
 /* ===================== STATE ===================== */
 function newGame(player){COFF=null;
-  S={v:2,turn:1,year:-300,epoch:0,epochTurn:1,wonE:{},player,won:false,over:false,fac:{},prov:PROV_DEF.map(p=>({owner:p.ep>0?'frei':p.owner,gar:p.owner==='frei'?Math.round(p.gar*1.35):p.gar,rec:2,act:!(p.ep>0)})),armies:[],nextId:1,log:[]};
+  S={v:2,turn:1,year:-300,epoch:0,epochTurn:1,wonE:{},player,won:false,over:false,fac:{},prov:PROV_DEF.map(p=>({owner:p.ep>0?'frei':p.owner,gar:p.owner==='frei'?Math.round(p.gar*1.35):p.gar,rec:2,act:!(p.ep>0)})),armies:[],nextId:1,log:[],ero:eroNeu()};
   const owners=new Set(PROV_DEF.map(p=>p.owner));
   for(const f of Object.keys(FACTIONS)){const st=owners.has(f);S.fac[f]={gold:f==='frei'?0:startSlots().includes(f)?320:180,alive:st,born:st,count:0,people:SLOT_PEOPLE[f],gains:[]};}
   S.addons=Object.assign({},ADDON_SEL);migrate(S);seedBuildings();initDiplomacy();S.diff=startDiff;S.bdiff=startBDiff;initFaith(S,true);
@@ -149,7 +149,7 @@ function compBar(a){const n={inf:0,mis:0,cav:0,art:0};let t=0;for(const u of a.u
   return'<b class="cmp">'+Object.keys(n).filter(k=>n[k]>0).map(k=>`<u style="flex:${n[k]};background:${COMP_COL[k]}"></u>`).join('')+'</b>';}
 function armyMen(a){return a.units.reduce((s,u)=>s+u.men,0);}
 function fortMul(pi,attF){const P=S.prov[pi],w=Math.max(0,(P.b.walls||0)-(pKind(pi)==='stadt'&&!isCapProv(pi)?1:0));return 1.25*(1+0.3*w)*(PROV_DEF[pi].cap?1.2:1)*(attF&&w>0&&!siegeAt(pi)?1.3:1);}
-function provDefense(pi,attF,vis){const g=attF&&attF!==S.prov[pi].owner?gwLv(pi):0;return provDefense0(pi,attF,vis)*(g>=3?1.3:g>=2?1.15:1)*(attF&&attF!==S.prov[pi].owner&&lagerOn(pi)?2:1);}
+function provDefense(pi,attF,vis){const g=attF&&attF!==S.prov[pi].owner?gwLv(pi):0;return provDefense0(pi,attF,vis)*kiHalt(pi,attF)*(g>=3?1.3:g>=2?1.15:1)*(attF&&attF!==S.prov[pi].owner&&lagerOn(pi)?2:1);}
 function provDefense0(pi,attF,vis){return S.prov[pi].gar*EPOCH_STR[ep()]*fortMul(pi,attF)*(attF&&hasTech(attF,'siege')?0.75:1)*siegeMul(pi)+armiesAt(pi).filter(a=>!a.hnPass&&(a.f===S.prov[pi].owner||isAlly(a.f,S.prov[pi].owner)&&(!attF||atWar(a.f,attF)))).reduce((s,a)=>s+(vis&&a.st==='hinter'?0:armyPower(a)*stanceDef(a)),0);}
 // Verwaltungslast: ab 16 Provinzen kostet jede weitere 0,8 % der Steuern, höchstens 20 % (gilt für alle Reiche)
 const ADM_FREE=15,ADM_PER=0.008,ADM_MAX=0.2;

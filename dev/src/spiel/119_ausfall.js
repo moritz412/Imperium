@@ -15,12 +15,12 @@ function ausGeraet(ti){const s=S.sieges&&S.sieges[ti];if(!s)return[];let L;
 function ausWache(ti,a){let p=.45+.12*Math.min(2,a.units.filter(u=>u.r==='cav'&&u.men>0).length);   // Reiter sind die Späher
   if(ausLager(a))p+=.1;if(genOf(a).tr.some(t=>t==='taktiker'||t==='vorsichtig'))p+=.15;if(festVon(ti).tor==='ausfall')p-=.15;return clamp(p,.2,.9);}
 /* Wahrscheinlichkeit je Runde für den Computer: Garnison, Vorräte, Gerät, Pforte, Lager */
-function ausLust(ti){const s=S.sieges[ti],a=getArmy(s.aid),P=S.prov[ti];if(!a||s.aus||s.t<2||P.gar<6)return 0;
+function ausLust(ti){const s=S.sieges[ti],a=getArmy(s.aid),P=S.prov[ti];if(!a||s.aus||s.t<2||P.gar<4)return 0;
   const g=ausMann(ti)/Math.max(1,armyMen(a));if(g<.06)return 0;
   let p=.07*(.4+1.2*Math.min(1,P.gar/Math.max(1,garMax(ti))));
   const lang=festVon(ti).innen==='speicher'?2:0;if(s.t>=4+lang)p+=.05;if(s.t>=6+lang)p+=.04;   // die Vorräte gehen zur Neige
   p+=Math.min(.1,.03*ausGeraet(ti).filter(k=>k!=='vorrat').length);
-  if(festVon(ti).tor==='ausfall')p+=.07;if(ausLager(a))p-=.02;if(g>.5)p+=.05;if(g<.12)p-=.04;return clamp(p*.6,0,.25);}   // gemessen: gut jede dritte bis zweite lange Belagerung
+  if(festVon(ti).tor==='ausfall')p+=.07;if(ausLager(a))p-=.02;if(P.gar<12)p+=.1;/* kleine Besatzung: jetzt oder nie */if(g>.5)p+=.05;if(g<.12)p-=.04;return clamp(p*.75,0,.25);}   // gemessen über viele Städte: rund jede dritte Belagerung
 /* Verluste anwenden; frac = Anteil der Belagerer, mann = gefallene Verteidiger */
 function ausVerluste(ti,a,frac,mann,weg){const s=S.sieges&&S.sieges[ti],P=S.prov[ti],m0=armyMen(a);
   for(const k of weg){if(k==='vorrat'){frac+=.04;continue;}if(!s)continue;if(s.plan){if(s.bau[k])s.bau[k]=0;}else(s.verz=s.verz||{})[k]=S.turn+2;}
@@ -85,22 +85,32 @@ let ausWart=0;
 function ausZeigen(){ausWart=0;if(!S||!S.ausQ||!S.ausQ.length||S.over)return;
   if(!$('#modal').hidden||BATTLE||ESCH||busy){ausWart=setTimeout(ausZeigen,700);return;}
   const q=S.ausQ.shift(),ti=q.ti,a=getArmy(q.aid);
-  if(q.mine){mineFrage(ti);return;}
+  if(q.mine){mineFrage(ti);return;}if(q.ueb){uebFrage(q);return;}if(q.dring){dringMeldung(ti);return;}
   if(q.bericht){const b=q.bericht;ausBericht(ti,a,'bel',b.gut,b.titel,b.satz,b.weg,b.v);return;}
   const s=siegeAt(ti);if(!a||!s||s.aid!==q.aid){ausZeigen();return;}
   const rechne=()=>{const r=ausRechne(ti,a,true);ausBericht(ti,a,'bel',!r.gut,r.gut?'Sie sind durchgebrochen':'Der Ausfall ist abgewehrt',r.weg.length?'Verbrannt ist:':'Alles Gerät steht noch.',r.weg,r.v);};
-  showModal(`${heroHtml('siege',S.turn+'_aus'+ti,true)}<h2>Ausfall aus ${esc(ausOrt(ti))}!</h2><p>${zahl(ausMann(ti))} Mann kommen durch die Nacht. Eure Wachen haben sie gesehen.</p><div class="ausg">${ausGeraet(ti).map(ausKarte).join('')}</div>`,
+  showModal(`${belKopf('ausfall_wehr',S.turn+'_aus'+ti)}<h2>Ausfall aus ${esc(ausOrt(ti))}!</h2><p>${zahl(ausMann(ti))} Mann kommen durch die Nacht. Eure Wachen haben sie gesehen.</p><div class="ausg">${ausGeraet(ti).map(ausKarte).join('')}</div>`,
     [{label:'Berechnen',fn:rechne},{label:'Selbst führen',cls:'primary',fn:()=>ausSchlacht(ti,a,false,true)}]);}
 function ausMelden(){if(!ausWart&&S&&S.ausQ&&S.ausQ.length)ausWart=setTimeout(ausZeigen,400);}
 {const _r=refresh;refresh=function(){const r=_r.apply(this,arguments);try{ausMelden();}catch(e){}return r;};}
 {const _a=afterAction;afterAction=function(){const r=_a.apply(this,arguments);try{ausMelden();}catch(e){}return r;};}
-/* ---------- Der Spieler in der belagerten Stadt ---------- */
+/* ---------- Bilder (Paket pk_belag3 und was später dazukommt) ----------
+   Erst der Kulturraum des Spielers, dann die Zeit: eigenes Bild des Raums, sonst das Bild Orient/Indien/Ostasien (für alle Zeiten), sonst Europa je Epoche. */
+function belBild(motiv){try{const c=facCul(S.player),z=ep()>=4?'nap':eraOf(ep())+'1',e1=eraOf(ep())+'1',raum=kulRaum(S.player,eraOf(ep())),
+    reg=raum&&raum!=='nord'?c==='indigen'&&techRegion(S.player)==='and'?'and':raum:null,
+    grp={orient:'orient',afrika:'orient',steppe:'orient',indien:'indien',china:'ostasien',japan:'ostasien',korea:'ostasien',sea:'ostasien'}[reg];
+  return[reg&&`ev_${motiv}_${reg}_${e1}`,grp&&`ev_${motiv}_${grp}_${e1}`,grp&&`ev_${motiv}_${grp}_m1`,`ev_${motiv}_${z}`,`ev_${motiv}_${e1}`].find(n=>n&&PKOF[n])||null;}catch(e){return null;}}
+/* Kopfbild einer Seite; solange das Paket lädt, steht das Ersatzbild da und wird nachgetauscht (data-sys) */
+function belKopf(motiv,seed,ersatz){const n=belBild(motiv);if(!n)return heroHtml(ersatz||'siege',seed,true);const u=pkUrl(n);if(u)return`<div class="ephero evhero" style="background-image:url('${u}')"></div>`;
+  const h=heroHtml(ersatz||'siege',seed,true);return h.replace('<div ',`<div data-sys="${n}" `);}
+setTimeout(()=>{try{pkLoad('pk_belag3');}catch(e){}},9000);
 function ausKann(pi){const s=ausAn()&&S.prov[pi].owner===S.player&&siegeAt(pi);return!!(s&&!s.aus&&S.prov[pi].gar>=6);}
 function ausBefehl(pi){if(!ausKann(pi))return;const a=getArmy(S.sieges[pi].aid);
   const los=selbst=>{const merk=Math.random()<ausWache(pi,a);if(selbst){ausSchlacht(pi,a,true,merk);return;}
     const r=ausRechne(pi,a,merk);ausBericht(pi,a,'def',r.gut,!merk?'Überrascht!':r.gut?'Das Feuer brennt':'Der Ausfall ist gescheitert',!merk?'Im Lager hat niemand etwas bemerkt.':r.gut?'Die Wachen waren wach, aber nicht schnell genug.':'Die Wachen standen bereit.',r.weg,r.v);};
   const B=[{label:'Abbrechen',cancel:true,fn:()=>{}},{label:'Berechnen',fn:()=>los(false)}];if(lagerSelbst(a,pi))B.push({label:'Selbst führen',cls:'primary',fn:()=>los(true)});
-  showModal(`${heroHtml('siege',S.turn+'_aus'+pi,true)}<h2>Ausfall befehlen</h2><p>${zahl(ausMann(pi))} Mann gehen nachts gegen das Lager. Nur einmal in dieser Belagerung.</p><div class="ausg">${ausGeraet(pi).map(ausKarte).join('')}</div>`,B);}
+  const G=ausGeraet(pi),nurKorn=G.every(k=>k==='vorrat');
+  showModal(`${belKopf(belBild('ausfallblick')?'ausfallblick':'ausfall',S.turn+'_aus'+pi)}<h2>Ausfall befehlen</h2><p><b>${nurKorn?'Im Lager vor der Stadt liegen ihre Vorräte. Verbrennt sie!':'Das steht im Lager vor der Stadt. Verbrennt es!'}</b></p><p>${zahl(ausMann(pi))} Mann gehen nachts hinüber, nur einmal in dieser Belagerung.</p><div class="ausg">${ausGeraet(pi).map(ausKarte).join('')}</div>`,B);}
 {const _o=lOrt;lOrt=function(pi){let h=_o.apply(this,arguments);try{if(ausKann(pi))h=h.replace('<div class="lsym">','<div class="lsym">'+lSym('gewalt','Ausfall','ausfall',{an:true}));}catch(e){console.warn('Ausfall',e);}return h;};}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lt="ausfall"]');if(!b||UI.sel==null)return;e.stopPropagation();e.preventDefault();AUDIO.sfx('click');ausBefehl(UI.sel);},true);
 {const st=document.createElement('style');st.textContent=`.ausg{display:flex;justify-content:center;gap:12px;margin:12px 0}.ausg figure{margin:0;width:128px;text-align:center}.ausg i{display:block;height:100px;background:center/contain no-repeat}.ausg figcaption{font-size:15px}`;document.head.appendChild(st);}

@@ -5,17 +5,18 @@
 // gegen den Spieler wirken (Groll, Aufsteiger, Erzfeind, Verlustgrenze, Paket 2), laufen dadurch nicht.
 // Ausgabe: je 5 Runden eine Zeile JSON, je Partie eine Zeile „ende“; gepackt nach AUS (Standard /tmp/bild_em_<e>_<saaten>.jpg = gzip, damit pruef.yml sie einsammelt).
 // VAR=<Variante>: Regelvarianten aus erobern_hebel.js (nur im Test).
+// ERO=0: alte Regel (Ort für Ort). KI='{"ziel":0}': Schalter aus KI_ERO (050b) übersteuern. DIAG=1: Zähler, warum große Reiche nicht wachsen (erobern_diag.js).
 // Umgebung: HTML=<Datei>, PORT, AUS=<Datei>, BUDGET=<Sekunden, danach keine neue Partie>.
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),zlib=require('zlib');
 const E=+process.argv[2]||0,SA=String(process.argv[3]||'1'),MODUS=process.argv[4]||'epoche',MAXR=+process.argv[5]||(MODUS==='lang'?150:45);
 const SAATEN=SA.includes('-')?(([a,b])=>Array.from({length:b-a+1},(_,i)=>a+i))(SA.split('-').map(Number)):SA.split(',').map(Number);
 const VAR=process.env.VAR||'';
-const PORT=process.env.PORT||8772,F=process.env.HTML||path.join(__dirname,'../imperium.html'),AUS=process.env.AUS||`/tmp/bild_em_${MODUS}_e${E}_${SA.replace(/,/g,'_')}${VAR?'_'+VAR:''}.jpg`;
+const PORT=process.env.PORT||8772,F=process.env.HTML||path.join(__dirname,'../imperium.html'),AUS=process.env.AUS||`/tmp/bild_em_${MODUS}_e${E}_${SA.replace(/,/g,'_')}${VAR?'_'+VAR:''}${process.env.NAME2||''}.jpg`;
 const BUDGET=(+process.env.BUDGET||2100)*1000,T0=Date.now(),ZEILEN=[];
 const sichern=()=>fs.writeFileSync(AUS,zlib.gzipSync(ZEILEN.join('\n')+'\n'));
 
 // ---------- läuft in der Seite ----------
-async function aufbau([E,saat]){
+async function aufbau([E,saat,ERO]){
   window.showEvent=()=>{};window.picMsg=()=>{};window.toast=()=>{};window.showModal=()=>{};window.save=()=>true;window.cloudSave=()=>{};window.loadKit=()=>{};window.mapGate=()=>{};
   window.requestAnimationFrame=()=>0;
   FACTIONS.niemand=Object.assign({},FACTIONS.rom,{name:'Niemand'});
@@ -27,7 +28,7 @@ async function aufbau([E,saat]){
     S.fac.niemand={gold:0,alive:false,born:false,count:0,people:'rom',gains:[],tech:{},res:null,saved:{},met:{},taxRate:'normal'};
     contsStart();try{houseFix();}catch(e){}S.known=PROV_DEF.map(()=>false);weltGlaube(E);try{legacyInit();}catch(e){console.warn('Vermächtnis',e);}try{grantCulTechs();}catch(e){console.warn('Kulturwissen',e);}}
   if(!S.fac.niemand)S.fac.niemand={gold:0,alive:false,born:false,count:0,people:'rom',gains:[],tech:{},met:{}};
-  S.diff=1;
+  S.diff=1;if(typeof eroNeu==='function'){if(ERO)S.ero=eroNeu();else delete S.ero;}
   const M=window.M={r:0,ev:[],own:S.prov.map(P=>P.owner),att:{},belag:{},hat:{},err:[],haupt:null,hauptEp:-1,ende:null,frieden:0};
   const realm=o=>o&&o!=='frei'&&o!=='horde';
   const aktiv=i=>isAct(i);
@@ -86,7 +87,9 @@ function runde(){
         let z=1;Math.random=()=>{z=z+0x6D2B79F5>>>0;let t=Math.imul(z^z>>>15,1|z);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};window.__saat=q=>{z=q>>>0;};});
       await p.route(/fonts\.g/,r=>r.abort());await p.route(/\/imperium\.html$/,r=>r.fulfill({body:fs.readFileSync(F),contentType:'text/html; charset=utf-8'}));
       await p.goto(`http://localhost:${PORT}/imperium.html`,{timeout:600000});await p.waitForFunction(()=>document.getElementById('loading').hidden,null,{timeout:600000,polling:500});
-      const A=await p.evaluate(aufbau,[E,saat]),kopf={start:E,saat,modus:MODUS,var:VAR||undefined};
+      const A=await p.evaluate(aufbau,[E,saat,process.env.ERO!=='0']),kopf={start:E,saat,modus:MODUS,var:VAR||undefined};
+      if(process.env.KI)await p.evaluate(k=>Object.assign(KI_ERO,k),JSON.parse(process.env.KI));
+      if(process.env.DIAG)await p.evaluate(require('./erobern_diag.js'));
       if(VAR)await p.evaluate(require('./erobern_hebel.js'),VAR);
       ZEILEN.push(JSON.stringify({art:'start',...kopf,haupt:A.haupt,regionen:A.regionen,regAlle:A.regAlle,orteAlle:A.orteAlle,ziel:A.ziel,dif:A.dif,...A.stand}));
       let evAb=0,ms=[],anfang=A.stand,letzter=A.stand,grund='Höchstzahl';const epEnden=[];
@@ -98,10 +101,10 @@ function runde(){
           ZEILEN.push(JSON.stringify({art:'z',...kopf,...x.st,wechsel:x.wechsel?1:0,ms:Math.round(m.reduce((s,v)=>s+v,0)/m.length),ev:ev.map(e=>e.h?[e.r,e.p,e.v,e.a,e.k,e.h]:[e.r,e.p,e.v,e.a,e.k])}));}
         if(schluss)break;
       }
-      const Z=await p.evaluate(()=>({att:M.att,H:window.H||null,belag:M.belag,hat:M.hat,err:M.err.slice(0,30),nerr:M.err.length}));
+      const Z=await p.evaluate(()=>({att:M.att,H:window.H||null,ero:S.ero&&S.ero.st||null,bes:S.ero?S.prov.filter((P,i)=>eroBes(i)).length:0,belag:M.belag,hat:M.hat,err:M.err.slice(0,30),nerr:M.err.length}));
       const s=ms.slice().sort((a,b)=>a-b),erst={};
-      ZEILEN.push(JSON.stringify({art:'ende',...kopf,runden:ms.length,grund,anfang,schluss:letzter,epEnden,ms:{med:s[s.length>>1],mittel:Math.round(s.reduce((a,v)=>a+v,0)/s.length),max:s[s.length-1]},att:Z.att,belag:Z.belag,hat:Z.hat,fehler:Z.err,nfehler:Z.nerr,H:Z.H,meldungen:[...warn.values()].sort((a,b)=>b[0]-a[0]).slice(0,20),sek:Math.round((Date.now()-P0)/1000)}));
-      console.log(`E${E} Saat ${saat}: ${ms.length} Runden (${grund}), größtes ${letzter.top&&letzter.top.f} ${letzter.top&&letzter.top.orte} Orte ${letzter.top&&letzter.top.anteil} %, Reiche ${anfang.leben}->${letzter.leben}, ms med ${s[s.length>>1]}, ${Math.round((Date.now()-P0)/1000)} s, Fehler ${Z.nerr}, Meldungsarten ${warn.size}`);
+      ZEILEN.push(JSON.stringify({art:'ende',...kopf,runden:ms.length,grund,anfang,schluss:letzter,epEnden,ms:{med:s[s.length>>1],mittel:Math.round(s.reduce((a,v)=>a+v,0)/s.length),max:s[s.length-1]},att:Z.att,belag:Z.belag,hat:Z.hat,fehler:Z.err,nfehler:Z.nerr,H:Z.H,ero:Z.ero,bes:Z.bes,meldungen:[...warn.values()].sort((a,b)=>b[0]-a[0]).slice(0,20),sek:Math.round((Date.now()-P0)/1000)}));
+      console.log(`E${E} Saat ${saat}: ${ms.length} Runden (${grund}), größtes ${letzter.top&&letzter.top.f} ${letzter.top&&letzter.top.orte} Orte ${letzter.top&&letzter.top.anteil} %, Reiche ${anfang.leben}->${letzter.leben}, ms med ${s[s.length>>1]}, ${Math.round((Date.now()-P0)/1000)} s, Fehler ${Z.nerr}, Meldungsarten ${warn.size}, Top5 ${letzter.reiche.slice(0,5).map(x=>x[1]).join('/')}, Regel ${JSON.stringify(Z.ero)}`);if(Z.H)console.log('   H',JSON.stringify(Z.H));
       for(const[n,t]of[...warn.values()].slice(0,5))console.log('   ',n+'x',t.slice(0,200));
       for(const t of Z.err.slice(0,5))console.log('    FEHLER',t.slice(0,200));
     }catch(e){console.log(`ABBRUCH E${E} Saat ${saat}:`,e.message.slice(0,400));}

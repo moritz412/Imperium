@@ -272,7 +272,7 @@ function cleanStart(f,o){o=o||{};if(!S||f==null)return;
     try{if(o.port!==false&&portEarly(pi)&&BUILDINGS.port.need(feat(pi))&&!(P.b.port>0)&&slotsUsed(pi)<slotsOf(pi)){P.b.port=1;(P.bep||(P.bep={})).port=ep();}}catch(e){}}
 }
 function prepWorld(e,f,txt){const s=parseSave(txt);if(!s)return false;
-    S=s;S.player=f;S.capQ=[];S.props=[];S.bookShow=null;S.epochNews=null;for(const x in S.fac)if(S.fac[x])S.fac[x].epPend=null;S.won=false;S.over=false;S.scen=null;S.story={};S.miss=[];S.nem=null;S.finH=[];S.log=[];S.leg=null;S.rv=null;S.mp=null;S.diff=startDiff;S.epGo=false;S.epReady=false;S.wonE={};S.worldStart=e;contsStart();try{houseFix();}catch(er){}
+    S=s;S.player=f;S.capQ=[];S.props=[];S.bookShow=null;S.epochNews=null;for(const x in S.fac)if(S.fac[x])S.fac[x].epPend=null;S.won=false;S.over=false;S.scen=null;S.story={};S.miss=[];S.nem=null;S.finH=[];S.log=[];S.leg=null;S.rv=null;S.mp=null;S.diff=startDiff;S.epGo=false;S.epReady=false;S.wonE={};S.worldStart=e;S.ero=eroNeu();contsStart();try{houseFix();}catch(er){}
     const F=S.fac[f];F.gold=Math.max(Math.round(F.gold||0),Math.round(400*EPOCH_COST[e]));
     F.met={};S.known=PROV_DEF.map(()=>false);{const t0=S.turn;S.turn=1;discover();S.turn=t0;}S.startN=provsOf(f).length;cleanStart(f);weltGlaube(e);return true;}
 function finishWorld(e,f){try{legacyInit();}catch(er){console.warn('Vermächtnis',er);}try{grantCulTechs();}catch(er){console.warn('Kulturwissen',er);}

@@ -460,7 +460,8 @@ _wz:(a,b,c,d,p)=>{let x=c,z=d;if(WA&&wandZiel(a,b,c,d,true)){x=_fx;z=_fz;}const 
     return{n,mix:n?m/n:0,ab:n?ab/n:0};},
   durchritt(){let n=0;const D=this._d||(this._d=new Map());let g=0;for(let i=0;i<NA;i++){if(sSt[i]!==S_FORM&&sSt[i]!==S_KAMPF)continue;const u=U[sUnit[i]];if(!u.reit||u.ele)continue;g++;for(const v of U){const key=i*100+v.i;if(v===u||gone(v)||v.state==='flieht'||v.state==='wartet'||u.atkT===v.i||u.foeU===v.i||u.engaged||v.side===u.side&&v.curSpeed>1&&!v.engaged){D.delete(key);continue;}const e=v.engaged&&v.sn>0,dx=sX[i]-(e?v.mx:v.cx),dz=sZ[i]-(e?v.mz:v.cz),c=Math.cos(v.f),q=Math.sin(v.f),a=dx*c-dz*q,b=dx*q+dz*c,rin=Math.abs(a)<v.rx+1&&Math.abs(b)<v.rz+1.5;if(!rin){D.delete(key);continue;}const s=b>v.rz*.5?1:b<-v.rz*.5?-1:0,w=D.get(key);if(!w){if(s)D.set(key,{s});}else if(s&&s!==w.s){n++;w.s=s;}}}return[n,g];},   // nur Tests: Reiter unterwegs, die quer durch einen fremden Block geritten sind
   get feldwerk(){return FWK;},_sim(s){const n=Math.ceil(s/.05);for(let k=0;k<n&&(phase==='schlacht'||phase==='ende');k++)schritt(.05);return schlachtZ;},_fwPlatz(a,x,z,s){return fwPlatz(a,x,z,s);},   // nur Tests (feldlager_t.js)
-  kiSeiten(a,b){KIS[0]=!!a;KIS[1]=!!b;},   // nur für Tests: true = Computer-Führung, false = Haltung/Befehle (Spielerseite)
+  kiSeiten(a,b){KIS[0]=!!a;KIS[1]=!!b;},
+  finte(){return{versuche:FINTE.versuche,hereingefallen:FINTE.hereingefallen};},finteAus(a){GEL.finteAus=!!a;},finteKann(i){return finteKann(U[i]);},finteP(v,u,n){return finteP(U[v],U[u],n);},finte_(i){return finteStart(U[i]);},waehle(L){selM.clear();for(const i of L)selM.add(i);sel=L[0];uiAktualisieren();},   // Scheinflucht: nur Tests   // nur für Tests: true = Computer-Führung, false = Haltung/Befehle (Spielerseite)
 
   einheit(d){return schlachtEinheit(d);},gefecht(n){return gefechtWaehlen(n);},get gefechte(){return GEFECHTE.map(g=>g.id);},get aktuellesGefecht(){return GEFECHT.id;},
   get pakete(){return Object.keys(GELADEN);},
