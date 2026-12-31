@@ -1,0 +1,11 @@
+PASS Mittelalter Stufe 3 bresche: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[31.5,49,55.5],"an":[128,138.5,144.5],"weg":67,"steht":0,"inWand":0,"inein":0,"br":[10,10,10],"sn":[40,40,40],"end":[0,0,0],"markt":[0,67]}
+PASS Mittelalter Stufe 3 bresche: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[32.5,49,55],"an":[128.5,134.5,141.5],"weg":67,"steht":0,"inWand":0,"inein":0,"br":[10,10,10],"sn":[40,40,40],"end":[0,0,0],"markt":[0,67]}
+PASS Mittelalter Stufe 3 bresche: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[32.5,50,55.5],"an":[124.5,160.5,163.5],"weg":67,"steht":4.5,"inWand":0,"inein":0,"br":[10,10,10],"sn":[40,40,40],"end":[0,0,0],"markt":[0,67]}
+PASS Mittelalter Stufe 3 bresche: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[32.5,49.5,55.5],"an":[150,155,160.5],"weg":67,"steht":0,"inWand":0,"inein":0,"br":[10,10,10],"sn":[40,40,40],"end":[0,0,0],"markt":[0,67]}
+PASS Mittelalter Stufe 3 bresche: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[32,47.5,55],"an":[119.5,133.5,141],"weg":67,"steht":0,"inWand":0,"inein":0,"br":[10,10,10],"sn":[40,40,40],"end":[0,0,0],"markt":[0,67]}
+PASS Mittelalter Stufe 3 bresche: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[32,48.5,56],"an":[133,141.5,147.5],"weg":67,"steht":1,"inWand":0,"inein":0,"br":[10,10,10],"sn":[40,40,40],"end":[0,0,0],"markt":[0,67]}
+PASS Mittelalter Stufe 3 bresche: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[30.5,49.5,54],"an":[104.5,133,140.5],"weg":67,"steht":0,"inWand":0,"inein":0,"br":[10,10,10],"sn":[40,40,40],"end":[0,0,0],"markt":[0,67]}
+PASS Mittelalter Stufe 3 bresche: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[31.5,48,54],"an":[123.5,130.5,139],"weg":67,"steht":0,"inWand":0,"inein":0,"br":[10,10,10],"sn":[40,40,40],"end":[0,0,0],"markt":[0,67]}
+FEHLER []
+8/8
+ENDE 0 nach 126 s
