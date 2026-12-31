@@ -1,0 +1,1 @@
+[{"n": "w", "c": "TEIL=wand node -r ./cloud.js lager_wand_t.js"}, {"n": "t", "c": "TEIL=turm node -r ./cloud.js lager_wand_t.js"}, {"n": "s", "c": "TEIL=bild node -r ./cloud.js lager_wand_t.js"}, {"n": "f", "c": "node -r ./cloud.js feldlager_t.js"}]

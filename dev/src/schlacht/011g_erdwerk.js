@@ -60,8 +60,8 @@ diffuseColor.rgb*=k;}`);};
           let f=1,br=1;
           if(!pre){const t=Math.max(0,Math.min(1,(u+A.V)/(A.T+A.V)));f*=Math.sin(t*PI/2);br*=.35+.65*Math.sin(t*PI/2);}
           if(!fol){const t=Math.max(0,Math.min(1,(s.lg+B.V-u)/(B.T+B.V)));f*=Math.sin(t*PI/2);br*=.35+.65*Math.sin(t*PI/2);}
-          let tot=s.tot?1:0;
-          if(s.tot){if(pre&&!pre.tot)tot=Math.min(tot,u/1.6);if(fol&&!fol.tot)tot=Math.min(tot,(s.lg-u)/1.6);tot=Math.max(0,tot);f*=1-.72*tot;}
+          let tot=s.tot?1:[0,.14,.34,.55][s.stufe|0];
+          if(tot){if(pre&&!pre.tot)tot=Math.min(tot,u/1.6);if(fol&&!fol.tot)tot=Math.min(tot,(s.lg-u)/1.6);tot=Math.max(0,tot);f*=1-.72*tot;}   // wird niedergetreten, Stufe um Stufe
           for(let j=0;j<M;j++){let[z,h,m]=prof[j];
             const wx=cx-s.uz*z,wz=cz+s.ux*z,r=erdRausch(wx,wz),r2=erdRausch(wz*1.7+9,wx*1.7);
             const hoch=h>.25?h*(1+(h>1?.14:.1)*r+.06*r2):h;
@@ -84,7 +84,7 @@ diffuseColor.rgb*=k;}`);};
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(PP,3));g.setAttribute('color',new THREE.BufferAttribute(CC,3,true));g.setAttribute('aE',new THREE.BufferAttribute(EE,3));g.computeVertexNormals();
     mesh=new THREE.Mesh(g,mat);mesh.castShadow=mesh.receiveShadow=true;mesh.frustumCulled=false;scene.add(mesh);
   }
-  return{bauen,weg(){if(mesh){scene.remove(mesh);mesh.geometry.dispose();mesh=null;}if(mat){mat.dispose();mat=null;}lagerWegeWeg();},stand:()=>mesh?mesh.geometry.attributes.position.count/3:0};
+  return{bauen,weg(){if(mesh){scene.remove(mesh);mesh.geometry.dispose();mesh=null;}if(mat){mat.dispose();mat=null;}lagerWegeWeg();werkZeichenWeg();},stand:()=>mesh?mesh.geometry.attributes.position.count/3:0};
 }
 /* Welches Bauteil steht an dieser Stelle einer Strecke */
 function fwVariante(s,i){
