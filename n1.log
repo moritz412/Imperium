@@ -1,0 +1,82 @@
+R {"sieg":0,"t":58,"tot":[9,8],"np":[40,33],"mus":16,"kan":0,"karree":null,"schuss":113,"k":"spear_missile","saat":1}
+R {"sieg":0,"t":43,"tot":[10,7],"np":[40,33],"mus":17,"kan":0,"karree":null,"schuss":120,"k":"spear_missile","saat":2}
+R {"sieg":0,"t":47,"tot":[5,0],"np":[40,33],"mus":5,"kan":0,"karree":null,"schuss":36,"k":"sword_missile","saat":2}
+R {"sieg":1,"t":30,"tot":[7,0],"np":[40,33],"mus":7,"kan":0,"karree":null,"schuss":34,"k":"sword_missile","saat":1}
+R {"sieg":0,"t":55,"tot":[5,8],"np":[40,33],"mus":12,"kan":0,"karree":null,"schuss":114,"k":"spear_missile","saat":3}
+R {"sieg":0,"t":51,"tot":[0,2],"np":[40,40],"mus":2,"kan":0,"karree":null,"schuss":40,"k":"spear_sword","saat":1}
+R {"sieg":0,"t":49,"tot":[5,1],"np":[40,33],"mus":5,"kan":0,"karree":null,"schuss":33,"k":"sword_missile","saat":3}
+R {"sieg":0,"t":51,"tot":[0,2],"np":[40,40],"mus":2,"kan":0,"karree":null,"schuss":40,"k":"spear_sword","saat":3}
+R {"sieg":0,"t":34,"tot":[5,0],"np":[40,33],"mus":5,"kan":0,"karree":null,"schuss":33,"k":"sword_missile","saat":4}
+FEHLER spear_sword 2 Zeit überschritten: spear_sword Aufbau
+FEHLER spear_missile 4 Zeit überschritten: spear_missile Aufbau
+FEHLER spear_sword 4 Zeit überschritten: spear_sword Aufbau
+R {"sieg":1,"t":41,"tot":[6,4],"np":[40,33],"mus":10,"kan":0,"karree":null,"schuss":108,"k":"spear_missile","saat":5}
+R {"sieg":0,"t":39,"tot":[5,8],"np":[40,33],"mus":13,"kan":0,"karree":null,"schuss":113,"k":"spear_missile","saat":6}
+R {"sieg":0,"t":51,"tot":[6,0],"np":[40,33],"mus":6,"kan":0,"karree":null,"schuss":35,"k":"sword_missile","saat":6}
+R {"sieg":0,"t":34,"tot":[3,0],"np":[40,33],"mus":3,"kan":0,"karree":null,"schuss":35,"k":"sword_missile","saat":5}
+R {"sieg":0,"t":43,"tot":[8,8],"np":[40,33],"mus":16,"kan":0,"karree":null,"schuss":119,"k":"spear_missile","saat":7}
+R {"sieg":1,"t":30,"tot":[7,0],"np":[40,33],"mus":7,"kan":0,"karree":null,"schuss":34,"k":"sword_missile","saat":7}
+R {"sieg":0,"t":39,"tot":[0,2],"np":[40,40],"mus":2,"kan":0,"karree":null,"schuss":40,"k":"spear_sword","saat":5}
+R {"sieg":0,"t":42,"tot":[5,5],"np":[40,33],"mus":10,"kan":0,"karree":null,"schuss":107,"k":"spear_missile","saat":8}
+R {"sieg":0,"t":34,"tot":[2,0],"np":[40,33],"mus":2,"kan":0,"karree":null,"schuss":34,"k":"sword_missile","saat":8}
+FEHLER spear_sword 6 Zeit überschritten: spear_sword Aufbau
+FEHLER spear_sword 7 Zeit überschritten: spear_sword Aufbau
+FEHLER spear_sword 8 Zeit überschritten: spear_sword Aufbau
+R {"sieg":1,"t":44,"tot":[8,5],"np":[40,33],"mus":13,"kan":0,"karree":null,"schuss":129,"k":"spear_missile","saat":9}
+R {"sieg":0,"t":44,"tot":[5,8],"np":[40,33],"mus":13,"kan":0,"karree":null,"schuss":124,"k":"spear_missile","saat":10}
+R {"sieg":0,"t":39,"tot":[6,1],"np":[40,33],"mus":6,"kan":0,"karree":null,"schuss":33,"k":"sword_missile","saat":10}
+R {"sieg":0,"t":34,"tot":[2,0],"np":[40,33],"mus":2,"kan":0,"karree":null,"schuss":35,"k":"sword_missile","saat":9}
+R {"sieg":0,"t":39,"tot":[3,5],"np":[40,33],"mus":8,"kan":0,"karree":null,"schuss":88,"k":"spear_missile","saat":11}
+R {"sieg":0,"t":51,"tot":[0,4],"np":[40,40],"mus":4,"kan":0,"karree":null,"schuss":40,"k":"spear_sword","saat":9}
+R {"sieg":0,"t":34,"tot":[4,0],"np":[40,33],"mus":4,"kan":0,"karree":null,"schuss":36,"k":"sword_missile","saat":11}
+R {"sieg":0,"t":51,"tot":[0,2],"np":[40,40],"mus":2,"kan":0,"karree":null,"schuss":41,"k":"spear_sword","saat":11}
+R {"sieg":1,"t":30,"tot":[4,0],"np":[40,33],"mus":4,"kan":0,"karree":null,"schuss":34,"k":"sword_missile","saat":12}
+FEHLER spear_sword 10 Zeit überschritten: spear_sword Aufbau
+FEHLER spear_missile 12 Zeit überschritten: spear_missile Aufbau
+FEHLER spear_sword 12 Zeit überschritten: spear_sword Aufbau
+R {"sieg":0,"t":63,"tot":[12,8],"np":[40,33],"mus":20,"kan":0,"karree":null,"schuss":158,"k":"spear_missile","saat":13}
+R {"sieg":1,"t":66,"tot":[4,8],"np":[40,33],"mus":12,"kan":0,"karree":null,"schuss":158,"k":"spear_missile","saat":14}
+R {"sieg":1,"t":30,"tot":[7,0],"np":[40,33],"mus":7,"kan":0,"karree":null,"schuss":33,"k":"sword_missile","saat":14}
+R {"sieg":0,"t":50,"tot":[0,5],"np":[40,40],"mus":5,"kan":0,"karree":null,"schuss":40,"k":"spear_sword","saat":13}
+R {"sieg":0,"t":48,"tot":[7,5],"np":[40,33],"mus":12,"kan":0,"karree":null,"schuss":124,"k":"spear_missile","saat":15}
+R {"sieg":0,"t":34,"tot":[4,0],"np":[40,33],"mus":4,"kan":0,"karree":null,"schuss":35,"k":"sword_missile","saat":15}
+R {"sieg":1,"t":30,"tot":[6,0],"np":[40,33],"mus":6,"kan":0,"karree":null,"schuss":33,"k":"sword_missile","saat":13}
+R {"sieg":0,"t":58,"tot":[10,8],"np":[40,33],"mus":18,"kan":0,"karree":null,"schuss":113,"k":"spear_missile","saat":16}
+R {"sieg":1,"t":30,"tot":[5,0],"np":[40,33],"mus":5,"kan":0,"karree":null,"schuss":38,"k":"sword_missile","saat":16}
+FEHLER spear_sword 14 Zeit überschritten: spear_sword Aufbau
+FEHLER spear_sword 15 Zeit überschritten: spear_sword Aufbau
+FEHLER spear_sword 16 Zeit überschritten: spear_sword Aufbau
+R {"sieg":0,"t":77,"tot":[6,6],"np":[40,33],"mus":12,"kan":0,"karree":null,"schuss":169,"k":"spear_missile","saat":17}
+R {"sieg":0,"t":68,"tot":[14,8],"np":[40,33],"mus":21,"kan":0,"karree":null,"schuss":128,"k":"spear_missile","saat":18}
+R {"sieg":1,"t":30,"tot":[5,0],"np":[40,33],"mus":5,"kan":0,"karree":null,"schuss":37,"k":"sword_missile","saat":18}
+R {"sieg":0,"t":43,"tot":[6,1],"np":[40,33],"mus":6,"kan":0,"karree":null,"schuss":33,"k":"sword_missile","saat":17}
+R {"sieg":0,"t":84,"tot":[12,10],"np":[40,33],"mus":21,"kan":0,"karree":null,"schuss":132,"k":"spear_missile","saat":19}
+R {"sieg":1,"t":30,"tot":[7,0],"np":[40,33],"mus":7,"kan":0,"karree":null,"schuss":33,"k":"sword_missile","saat":19}
+R {"sieg":0,"t":51,"tot":[0,2],"np":[40,40],"mus":2,"kan":0,"karree":null,"schuss":40,"k":"spear_sword","saat":17}
+R {"sieg":0,"t":55,"tot":[8,7],"np":[40,33],"mus":15,"kan":0,"karree":null,"schuss":134,"k":"spear_missile","saat":20}
+R {"sieg":0,"t":38,"tot":[6,0],"np":[40,33],"mus":6,"kan":0,"karree":null,"schuss":36,"k":"sword_missile","saat":20}
+FEHLER spear_sword 18 Zeit überschritten: spear_sword Aufbau
+FEHLER spear_sword 19 Zeit überschritten: spear_sword Aufbau
+FEHLER spear_sword 20 Zeit überschritten: spear_sword Aufbau
+R {"sieg":0,"t":50,"tot":[0,6],"np":[40,40],"mus":6,"kan":0,"karree":null,"schuss":40,"k":"spear_sword","saat":2}
+R {"sieg":0,"t":58,"tot":[0,1],"np":[40,40],"mus":1,"kan":0,"karree":null,"schuss":40,"k":"spear_sword","saat":6}
+R {"sieg":0,"t":51,"tot":[0,3],"np":[40,40],"mus":3,"kan":0,"karree":null,"schuss":40,"k":"spear_sword","saat":7}
+R {"sieg":0,"t":53,"tot":[11,11],"np":[40,33],"mus":22,"kan":0,"karree":null,"schuss":131,"k":"spear_missile","saat":4}
+R {"sieg":1,"t":38,"tot":[0,5],"np":[40,40],"mus":5,"kan":0,"karree":null,"schuss":40,"k":"spear_sword","saat":10}
+R {"sieg":1,"t":45,"tot":[8,5],"np":[40,33],"mus":13,"kan":0,"karree":null,"schuss":121,"k":"spear_missile","saat":12}
+R {"sieg":0,"t":50,"tot":[0,3],"np":[40,40],"mus":3,"kan":0,"karree":null,"schuss":40,"k":"spear_sword","saat":4}
+R {"sieg":0,"t":49,"tot":[0,6],"np":[40,40],"mus":6,"kan":0,"karree":null,"schuss":40,"k":"spear_sword","saat":14}
+R {"sieg":0,"t":39,"tot":[0,2],"np":[40,40],"mus":2,"kan":0,"karree":null,"schuss":40,"k":"spear_sword","saat":15}
+FEHLER spear_sword 8 Zeit überschritten: spear_sword Aufbau
+FEHLER spear_sword 12 Zeit überschritten: spear_sword Aufbau
+FEHLER spear_sword 16 Zeit überschritten: spear_sword Aufbau
+R {"sieg":0,"t":50,"tot":[0,3],"np":[40,40],"mus":3,"kan":0,"karree":null,"schuss":40,"k":"spear_sword","saat":18}
+R {"sieg":0,"t":51,"tot":[0,3],"np":[40,40],"mus":3,"kan":0,"karree":null,"schuss":40,"k":"spear_sword","saat":19}
+R {"sieg":0,"t":62,"tot":[0,3],"np":[40,40],"mus":3,"kan":0,"karree":null,"schuss":40,"k":"spear_sword","saat":20}
+
+FALL                 n  Sieg0% Sieg1%  Dauer  TotVerl% TotSieg%  Muskete/Kanone/Nahkampf %  ToteZiel
+spear_missile        20     80     20     53       21       20  99/0/1                    7.1
+sword_missile        20     60     40     36        6        7  97/0/3                    0.1
+spear_sword          17     94      6     50        7        1  100/0/0                   3.2
+FERTIG 57 offen 0 nach 830 s
+ENDE 0 nach 831 s
