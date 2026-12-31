@@ -15,7 +15,7 @@ const R=[],ok=(n,c,i)=>{R.push(!!c);console.log((c?'PASS ':'FAIL ')+n+(i===undef
  ok('Nach dem Tod wird gewählt, kein Kind folgt, keine Krise',r.neu!==r.alt&&r.neu!==r.kind&&!r.krise&&!r.pret&&r.msg&&r.alter>=34,[r.alt,r.neu,r.kind]);
  ok('Titel ohne König; nach der Kaiserkrönung gilt wieder die Erbfolge',!/König/.test(r.titel)&&!r.kaiser[0]&&r.kaiser[1]!=='Republik'&&r.zurueck==='rep',[r.titel,r.kaiser]);
  r=await p.evaluate(()=>{const o=[];for(const f in S.fac)if(f!=='horde'&&S.fac[f].alive)if(istRep(f))o.push(facPid(f)+': '+mainTitle(f));return o;});ok('Andere Republiken',r.length>0,r);
- await p.evaluate(()=>{try{szHof2('fam');}catch(e){openHof('fam');}});await p.waitForTimeout(2500);await p.screenshot({path:'/tmp/bild_republik.png'});
+ await p.waitForTimeout(2000);await p.evaluate(()=>{closeModal();try{szHof2('fam');}catch(e){openHof('fam');}});await p.waitForTimeout(2500);await p.screenshot({path:'/tmp/bild_republik.png'});
  const t=await p.evaluate(()=>document.body.innerText);ok('Familienseite spricht von der Republik, nicht vom Thron',/Republik: Niemand erbt/.test(t)&&!/droht eine Thronfolgekrise/.test(t));
  for(const[e,f]of[[2,'song'],[3,'ming']]){await welt(e,f);
   r=await p.evaluate(()=>{const f=S.player,bad=[];let n=0;for(let k=0;k<60;k++){const D=dynOf(f);D.house=k%2?rnd1x(CUL_HOUSES.chinesisch):neuesHaus(f,D.house);if(!D.ruler.sp)marry(f);dynOf(f);const s=asiaSur(f,'chinesisch'),q=dynOf(f).ruler.sp;if(!q||!s)continue;n++;if(q.n.startsWith(s+' '))bad.push([D.house,q.n]);}return{n,bad};}).catch(e=>({f:e.message.slice(0,300)}));
