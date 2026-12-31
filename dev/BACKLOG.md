@@ -131,6 +131,7 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
 - **v531 (erledigt):** Schlachtstimmen eingebaut (rufe_t)
 - **v531 (erledigt):** x
 - **v531 (erledigt):** x
+- **v531 (erledigt):** Personen statt Posten (personen_t), Schlachtstimmen (rufe_t)
 - **v530 (erledigt):** Namen, Seegebiete, Fluesse, Geistesblitze (namen_welt_t, seegebiet_t, fluss_t, blitz_forsch_t)
 - **v530 (erledigt):** x
 - **v529 (erledigt):** Truppenrollen und Kessel (truppenrollen_t, kesselschlag_t)
