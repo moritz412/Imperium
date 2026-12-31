@@ -150,10 +150,10 @@ function chainPush(f,nx,c){if(!nx)return;S.chainQ=S.chainQ||[];const q={id:nx[0]
 function quietStart(){return!!S&&S.wsT!=null&&S.turn-S.wsT<2;}
 function runEvents(done){
   if(HINTER_Q.length&&!S.mp){hinterAngebot(()=>runEvents(done));return;}
-  if(S.naQ&&S.naQ.length&&alive(S.player)){naZeigen(()=>runEvents(done));return;}
+  if(S.naQ&&S.naQ.length&&alive(S.player)&&evFrei()){naZeigen(()=>runEvents(done));return;}
   const q=[],e=ep(),qs=quietStart();
   for(const H of (S.scen||qs?[]:HIST)){
-    if(H.chain||H.ep!==e||S.events[H.id]||S.turn-S.epochTurn<H.after)continue;
+    if(H.chain||H.ep!==e||S.events[H.id]||S.turn-S.epochTurn<H.after||!evFrei(q.length))continue;
     S.events[H.id]=true;
     for(const f of PLAYABLE){if(!alive(f)||isHumanP(f)||!histOk(H,f))continue;const o=histAiPick(H,f);if(o.cost)S.fac[f].gold-=o.cost();o.fx(f,{});chainPush(f,o.nx);}
     if(alive(S.player)&&histOk(H,S.player))q.push({E:H,ctx:{}});
@@ -161,18 +161,18 @@ function runEvents(done){
   }
   if(!qs){try{const x=relPeaceCheck();if(x&&alive(S.player))q.push(x);}catch(e){console.warn('Religionsfrieden',e);}}
   // Söldner-Meuterei: einmal mit Bild melden (Einzelheiten stehen im Protokoll)
-  if(S.sldMut&&alive(S.player)){const M=S.sldMut;S.sldMut=null;const pts=[M.d?`${M.d} ziehen ab`:'',M.p?`${M.p} plündern`:'',M.x?`${M.x} laufen zum Feind über`:''].filter(Boolean).join(', ');
+  if(S.sldMut&&alive(S.player)&&evFrei(q.length)){const M=S.sldMut;S.sldMut=null;const pts=[M.d?`${M.d} ziehen ab`:'',M.p?`${M.p} plündern`:'',M.x?`${M.x} laufen zum Feind über`:''].filter(Boolean).join(', ');
     q.push({E:{id:'sld_meuterei',img:'ev_soeldner_meuterei',eb:'Söldner',title:()=>'Die Söldner meutern',text:()=>`Die Kasse ist leer, der Sold bleibt aus. ${M.n} Söldnereinheiten verlassen das Heer: ${pts}. Söldner kämpfen nur, solange bezahlt wird.`,
       opts:[{label:'Verstanden',desc:()=>'Söldner nur halten, wenn die Kasse den doppelten Sold trägt',fx:()=>{}}]},ctx:{}});}
-  if(S.chainQ&&S.chainQ.length){const due=S.chainQ.filter(c=>c.at<=S.turn);S.chainQ=S.chainQ.filter(c=>c.at>S.turn);for(const c of due){const H=HIST.find(x=>x.id===c.id);if(!H||!alive(c.f)||H.gilt&&!H.gilt(c.c||{}))continue;
+  if(S.chainQ&&S.chainQ.length){let pl=q.length;const due=S.chainQ.filter(c=>c.at<=S.turn&&(c.f!==S.player||evFrei(pl++)));S.chainQ=S.chainQ.filter(c=>!due.includes(c));for(const c of due){const H=HIST.find(x=>x.id===c.id);if(!H||!alive(c.f)||H.gilt&&!H.gilt(c.c||{}))continue;
     if(c.f===S.player)q.push({E:H,ctx:c.c||{}});else if(!isHumanP(c.f)){const o=histAiPick(H,c.f);if(o.cost)S.fac[c.f].gold-=o.cost();o.fx(c.f,{});chainPush(c.f,o.nx);}}}
   if(S.mp&&S.mp.histQ&&S.mp.histQ[S.player]){for(const id of S.mp.histQ[S.player]){const H=HIST.find(x=>x.id===id);if(H)q.push({E:H,ctx:{}});}delete S.mp.histQ[S.player];}
-  if(alive(S.player)){try{q.push(...scenEvents());storyRound();q.push(...stEvents(S.player));q.push(...migEvents(S.player));q.push(...relEvents(S.player));try{q.push(...shoEvents(S.player));}catch(e){}}catch(e){console.warn('Geschichte',e);}if(!(qs&&S.turn===S.wsT))try{q.push(...dipEvents(S.player));}catch(e){console.warn('Diplomatie',e);}}
-  if(S.kirQ&&S.kirQ.length&&alive(S.player)){for(const x of S.kirQ.splice(0)){const E=KIR_EV[x.k];if(E&&(!E.ok||E.ok()))q.push({E,ctx:{}});}}
-  if(alive(S.player)&&!qs)try{q.push(...glEvents());}catch(e){console.warn('Religion',e);}
-  if(alive(S.player)&&!qs){try{q.push(...weltEvents());}catch(e){console.warn('Weltgeschehen',e);}}
-  if(S.polQ&&POL_EV[S.polQ]&&alive(S.player)){q.push({E:POL_EV[S.polQ],ctx:{}});S.polQ=null;}
-  else if(S.turn>=3&&!qs&&alive(S.player)&&!(FT_AN&&q.length)&&Math.random()<0.33){
+  if(alive(S.player)){try{q.push(...scenEvents());storyRound();q.push(...evTeil((stState(S.player)||{}).q,q.length,()=>stEvents(S.player)));q.push(...evTeil(S.fac[S.player].migQ,q.length,()=>migEvents(S.player)));q.push(...evTeil(null,q.length,()=>relEvents(S.player)));try{if(evFrei(q.length))q.push(...shoEvents(S.player));}catch(e){}}catch(e){console.warn('Geschichte',e);}if(!(qs&&S.turn===S.wsT))try{q.push(...evTeil(S.dipQ,q.length,()=>dipEvents(S.player)));}catch(e){console.warn('Diplomatie',e);}}
+  if(S.kirQ&&S.kirQ.length&&alive(S.player)&&evFrei(q.length)){for(const x of S.kirQ.splice(0,nachWechsel(12)?1:S.kirQ.length)){const E=KIR_EV[x.k];if(E&&(!E.ok||E.ok()))q.push({E,ctx:{}});}}
+  if(alive(S.player)&&!qs)try{q.push(...evTeil(S.glQ,q.length,()=>glEvents()));}catch(e){console.warn('Religion',e);}
+  if(alive(S.player)&&!qs){try{q.push(...evTeil(S.welt&&S.welt.Q,q.length,()=>weltEvents()));}catch(e){console.warn('Weltgeschehen',e);}}
+  if(S.polQ&&POL_EV[S.polQ]&&alive(S.player)&&evFrei(q.length)){q.push({E:POL_EV[S.polQ],ctx:{}});S.polQ=null;}
+  else if(S.turn>=3&&!qs&&alive(S.player)&&evFrei(q.length)&&!(FT_AN&&q.length)&&Math.random()<0.33){
     const c=EVENTS.concat(DYN_EV).filter(E=>!(S.evLast[E.id]>S.turn-(E.id&&DYN_EV.includes(E)?14:10))).map(E=>{let ctx=null;try{ctx=E.ctx(S.player);}catch(e){}return{E,ctx};}).filter(x=>x.ctx);
     if(c.length){const x=rnd1(c);S.evLast[x.E.id]=S.turn;q.push(x);}
   }
@@ -321,6 +321,7 @@ function playCine0(o,done){try{if(CINE)CINE.end();}catch(e){}
   else auto();}
 }
 function showEvent(E,ctx,next){
+  if(!E._cd)evZahl();
   if(E.cine&&!E._cd){E._cd=1;return playCine(E.cine,()=>showEvent(E,ctx,next));}
   const f=S.player,opts0=E.opts,opts=opts0.some(o=>!o.cost||S.fac[f].gold>=o.cost())?opts0:[...opts0,{label:'Nichts unternehmen',desc:()=>'Dafür fehlt gerade das Gold.',fx:()=>{}}];
   showModal(`${heroHtml(evKey(E)||E.img||((E.hist?'hist_':'ev_')+E.id),S.turn+'_'+(ctx.pi!=null?ctx.pi:''),!!E.img)}<p class="eyebrow" style="margin:0 0 6px;display:flex;align-items:center;gap:10px">${E.eb||(E.hist?'Historisches Ereignis':'Ereignis')}${E.vo&&NARR.can()?`<button class="iconbtn narrbtn" id="narrBtn" type="button" aria-label="Vorlesen">🔊 Vorlesen</button><label class="narrauto"><input type="checkbox" id="narrAuto"${NARR.cfg.auto?' checked':''}> automatisch</label>`:''}</p><h2>${esc(E.title(ctx))}</h2><p class="sub">${fmtYear(S.year)}${ctx.pi!=null?' · '+esc(PROV_DEF[ctx.pi].name):''}</p><p>${esc(E.text(ctx))}</p>
