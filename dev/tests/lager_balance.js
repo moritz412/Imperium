@@ -20,6 +20,7 @@ function heer(e){const[volk,kultur]=VOLK[e],L=[['sword',-36,60],['sword',-12,60]
       if(stk){for(const x of W.stuecke.slice())W.stueckWeg(x);[-34,0,34].forEach((x,i)=>S._fwPlatz(stk[i],x,d?30:-30,d));}
       S.start();S._sim(1200);const v=[0,1].map(s=>{const L=S.units.filter(u=>u.side===s);return 100*L.reduce((n,u)=>n+u.strength,0)/L.reduce((n,u)=>n+u.np,0);});
       return{e:S.ergebnis,z:S._sim(0),rest:v,st:W?W.stuecke.length:0,br:W?W.stand().breschen:0};},[heer(ep),art==='werk'?WERK[ep]:null,d]);
+    if(process.env.EINZELN)console.log(`  ${eintrag} d=${d} ${k} ${r.e} sek=${Math.round(r.z)} rest=${Math.round(r.rest[1-d])}/${Math.round(r.rest[d])} br=${r.br} t=${Math.round((Date.now()-t0)/1000)}`);
     R.push({d,sieg:r.e===(d?'sieg':'niederlage'),ab:r.e===(d?'niederlage':'sieg'),a:r.rest[1-d],v:r.rest[d],z:r.z,st:r.st,br:r.br,e0:r.e==='sieg'});}}
   const n=R.length,zahl=f=>R.filter(f).length,m=k=>Math.round(R.reduce((a,r)=>a+k(r),0)/n);
   console.log(`ERG ${eintrag} n=${n} angreifer_siegt=${zahl(r=>r.sieg)} abgewiesen=${zahl(r=>r.ab)} offen=${n-zahl(r=>r.sieg)-zahl(r=>r.ab)} quote=${Math.round(100*zahl(r=>r.sieg)/n)}% (Verteidiger Seite1: ${zahl(r=>r.d===1&&r.sieg)}/${n/2}, Seite0: ${zahl(r=>r.d===0&&r.sieg)}/${n/2}) seite0_siegt=${zahl(r=>r.e0)} rest_angr=${m(r=>r.a)} rest_vert=${m(r=>r.v)} sek=${m(r=>r.z)} stuecke=${m(r=>r.st)} breschen=${m(r=>r.br)} rechenzeit=${Math.round((Date.now()-t0)/1000)}s`);}
