@@ -125,7 +125,8 @@ function lagerBauen(g){
   /* Seite a–b mit Torlücke (Breite br) bei Anteil u */
   function mitTor(t,a,b,u=.5,br=8,tor='tor'){const lg=Math.hypot(b[0]-a[0],b[1]-a[1]),q=(v)=>[a[0]+(b[0]-a[0])*v,a[1]+(b[1]-a[1])*v],h=br/2/lg;linie(t,a,q(u-h));linie(t,q(u+h),b);if(tor)linie(tor,q(u-h),q(u+h));return[q(u-h),q(u+h),q(u)];}
   const deko=(k,x,d,ry=0,sc=1,col)=>{const[wx,wz]=P(x,d);if(W.nass(wx,wz))return null;const e=B.setze(k,wx,wz,ry+(s>0?0:PI),sc,col);e.c0=e.c.clone();B.deko.push(e);return e;};
-  const zelt=(k,x,d,r,ry=0,col)=>{const e=deko(k,x,d,ry+(rn()-.5)*(typ==='castrum'?.08:.55),typ==='castrum'?.96+rn()*.08:.84+rn()*.3,col!=null?col:[0xffffff,0xece4d4,0xd2c6b2,0xfaf3e4,0xbdb3a2][rn()*5|0]);if(!e)return;const[wx,wz]=P(x,d);W.item(wx,wz,r,1,seite,{zelt:true,inst:[e]});hindAdd(wx,wz,r*.66);const h=HIND[HIND.length-1];if(h&&h.x===wx)h.allein=true;};
+  let hell=null;
+  const zelt=(k,x,d,r,ry=0,col)=>{if(hell&&col==null&&k!=='feldrot')col=hell[rn()*3|0];const e=deko(k,x,d,ry+(rn()-.5)*(typ==='castrum'?.08:.55),typ==='castrum'?.96+rn()*.08:.84+rn()*.3,col!=null?col:[0xffffff,0xece4d4,0xd2c6b2,0xfaf3e4,0xbdb3a2][rn()*5|0]);if(!e)return;const[wx,wz]=P(x,d);W.item(wx,wz,r,1,seite,{zelt:true,inst:[e]});hindAdd(wx,wz,r*.66);const h=HIND[HIND.length-1];if(h&&h.x===wx)h.allein=true;};
   const banner=(x,d)=>{const[wx,wz]=P(x,d);if(W.nass(wx,wz))return;const e=B.setze('banner',wx,wz,s>0?0:PI,1,farbe);e.c0=e.c.clone();B.deko.push(e);};
   const turm=(x,d)=>{const e=deko('turm',x,d);if(e)turmNeu(W,e,P(0,D/2),seite);};
   /* je drei Zelte eine Rotte, dazwischen eine Lagergasse; hie und da fehlt eines */
@@ -135,7 +136,10 @@ function lagerBauen(g){
   if(typ==='castrum'){
     const Q=[[-w,5],[-w+5,0],[w-5,0],[w,5],[w,D-5],[w-5,D],[-w+5,D],[-w,D-5]];
     linie('wall',Q[0],Q[1]);mitTor('wall',Q[1],Q[2]);linie('wall',Q[2],Q[3]);mitTor('wall',Q[3],Q[4]);linie('wall',Q[4],Q[5]);mitTor('wall',Q[5],Q[6]);linie('wall',Q[6],Q[7]);mitTor('wall',Q[7],Q[0]);
-    reihen('zleder',D-20,3,6,6.2,1.9,9);feld('feldrot',3.6);for(const x of[-7,7]){banner(x,3);banner(x,D-4);}
+    if((g&&g.einheiten||[]).some(e=>(e.epoche|0)===1)){   // spätrömisch: Zelte aus hellem Leinen, vorn die runden Zelte der Foederaten, Trosswagen an den Flanken
+      hell=[0xffffff,0xf4ead6,0xfff6e4];reihen('zrund',D-20,1,8.6,6,2.2,9);reihen('pavillon',D-13,2,7.4,6.6,2.1,9);for(const x of[-w+7,w-7])for(let k=0;k<4;k++)deko('karren',x+(rn()-.5)*3,8+k*5.5,PI/2+(rn()-.5)*.5);
+    }else reihen('zleder',D-20,3,6,6.2,1.9,9);
+    feld('feldrot',3.6);for(const x of[-7,7]){banner(x,3);banner(x,D-4);}
   }else if(typ==='wagenburg'){
     const N=16,Q=[];for(let i=0;i<N;i++){const a=(i+.5)/N*TAU,c=Math.cos(a),sn=Math.sin(a);Q.push([Math.sign(c)*Math.pow(Math.abs(c),.55)*w,D/2+Math.sign(sn)*Math.pow(Math.abs(sn),.55)*D/2]);}
     for(let i=0;i<N;i++){const a=Q[i],b=Q[(i+1)%N];if(Math.abs((a[0]+b[0])/2)<6)mitTor('wagen',a,b,.5,8);else linie('wagen',a,b);}
