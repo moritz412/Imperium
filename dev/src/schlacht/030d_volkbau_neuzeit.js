@@ -60,11 +60,11 @@ function muster(volk,ep){const P=VOLKBAU.werkzeug(),{SCHIEFER:S,ZIEGEL:Z,STROH,B
     gruen=lin('#46604a'),grau=lin('#8b929a'),blau=lin('#4a6076'),rot=lin('#6e2f28'),schwarz=lin('#20231f');
   if(volk==='fr'&&ep===3)return[
     [5.0,5.4,0,()=>VOLKBAU.fachhaus('fr',5,5.4,{ge:0,eg:2.5,dach:S[1],quer:true,steil:1.45})],
-    [5.2,6.4,1,sh(5.2,6.4,{ge:1,dach:S[0],steil:1.6,hoch:1.85,ab:1.6})],[7.0,6.6,1,sh(7,6.6,{ge:1,dach:S[2],steil:1.55,walm:1,hoch:1.85,ab:1.7,col:[.98,.90,.72]})],[5.2,6.4,1,fh(5.2,6.4,{ge:1,dach:Z[1],steil:1.7,vor:.28,stein:1})],
+    [5.2,6.4,1,sh(5.2,6.4,{ge:1,dach:S[0],steil:1.6,hoch:1.85,ab:1.6})],[7.0,6.6,1,sh(7,6.6,{ge:1,dach:Z[0],steil:1.55,walm:1,hoch:1.85,ab:1.7,col:[.98,.90,.72]})],[5.2,6.4,1,fh(5.2,6.4,{ge:1,dach:Z[1],steil:1.7,vor:.28,stein:1})],
     [5.4,6.6,2,sh(5.4,6.6,{ge:2,dach:S[3],steil:1.65,hoch:1.95,ab:1.6,laden:gruen})],[7.2,6.8,2,sh(7.2,6.8,{ge:2,dach:S[0],steil:1.5,hoch:1.95,ab:1.7})],[6.4,6.8,2,sh(6.4,6.8,{ge:2,dach:S[1],steil:1.6,walm:1,hoch:1.9,col:[1.02,.95,.80]})],[5.0,6.4,2,fh(5,6.4,{ge:2,dach:S[2],steil:1.8,vor:.24,stein:1})]];
   if(volk==='fr')return[
     [5.0,5.4,0,sh(5,5.4,{ge:0,dach:S[1],steil:1.1,hoch:1.1,laden:gruen})],
-    [5.2,6.4,1,ma(5.2,6.4,{ge:1,dach:S[0],tuer:HOLZ.fr,laden:grau})],[6.8,6.6,1,ma(6.8,6.6,{ge:1,dach:S[2],tuer:gruen,laden:null})],[5.8,6.4,1,sh(5.8,6.4,{ge:1,dach:S[3],steil:1.45,hoch:1.85,ab:1.6,laden:blau})],
+    [5.2,6.4,1,ma(5.2,6.4,{ge:1,dach:S[0],tuer:HOLZ.fr,laden:grau})],[6.8,6.6,1,ma(6.8,6.6,{ge:1,dach:Z[2],tuer:gruen,laden:null})],[5.8,6.4,1,sh(5.8,6.4,{ge:1,dach:S[3],steil:1.45,hoch:1.85,ab:1.6,laden:blau})],
     [5.4,6.6,2,ma(5.4,6.6,{ge:2,dach:S[3],tuer:blau,laden:gruen})],[7.0,6.8,2,ma(7,6.8,{ge:2,dach:S[0],tuer:HOLZ.fr,balkon:1,laden:null})],[6.4,6.8,2,ma(6.4,6.8,{ge:2,dach:S[1],tuer:rot,laden:grau})],[8.0,6.8,2,ma(8,6.8,{ge:2,dach:S[2],tuer:gruen,balkon:1,laden:blau})]];
   if(ep===3)return[
     [5.2,5.0,0,()=>VOLKBAU.fachhaus('en',5.2,5,{ge:0,eg:2.3,dach:STROH,stroh:1,quer:true,steil:1.25})],
