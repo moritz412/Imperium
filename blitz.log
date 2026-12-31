@@ -1,0 +1,14 @@
+BILDER 60
+{"t":25271,"ort":"","neu":false,"look3":"","alt":[],"mo":false,"hell":[]}
+{"t":45849,"ort":"neues Spiel","neu":true,"look3":"not all","alt":[],"mo":false,"hell":[]}
+{"t":95468,"ort":"openSettings","neu":true,"look3":"not all","alt":[],"mo":true,"hell":[]}
+{"t":100220,"ort":"openLoad zu","neu":true,"look3":"not all","alt":[],"mo":false,"hell":[]}
+{"t":102411,"ort":"Runde 0","neu":true,"look3":"not all","alt":[],"mo":true,"hell":[]}
+{"t":111611,"ort":"Rundenfenster zu 0","neu":true,"look3":"not all","alt":[],"mo":false,"hell":[]}
+{"t":113378,"ort":"Runde 1","neu":true,"look3":"not all","alt":[],"mo":true,"hell":[]}
+{"t":123417,"ort":"Rundenfenster zu 1","neu":true,"look3":"not all","alt":[],"mo":false,"hell":[]}
+{"t":145122,"ort":"Startmenü","neu":false,"look3":"all","alt":[],"mo":false,"hell":[]}
+PASS neue Leiste war im Spiel an  ""
+PASS kein altes oder helles Menü sichtbar  []
+PASS keine Seitenfehler  []
+ENDE 0 nach 150 s
