@@ -190,7 +190,7 @@ const STADTWAND=(function(){
       continue;}
     if(BR.has(i)){const f=BR.get(i),n=8,ru=stein.map(v=>v*.72);for(let k=0;k<n;k++){const e=Math.abs(k-(n-1)/2)/((n-1)/2),hh=h*(f+(1-f)*Math.pow(e,1.7))*(.88+zf()*.2);quader(-L/2+(k+.5)*L/n,-2,0,L/n+.02,hh,holz?1:2.8,holz?15:12,holz?15:12,holz?15:12,holz?holzf:ru,holz?0:0);}
       ort(mx,y,mz,ry);truemmer(L*.8,2.2);continue;}
-    if(holz){quader(0,-2,0,L,h*.45,4.6,3,3,3,lin(112,108,72));quader(0,h*.4,.5,L,h+1.2,.7,15,15,15,holzf,6);quader(0,h*.4,-1.2,L,h*.62,2.6,15,15,15,holzf,8);}
+    if(holz){quader(0,-2,0,L,h*.45,4.6,3,3,3,lin(112,108,72));quader(0,h*.4,.5,L,h+1.2,.7,15,15,15,holzf,6);quader(0,h-.28,-1.2,L,h,2.7,15,15,15,holzf,8);for(const u of[-.38,-.13,.13,.38]){quader(u*L,h*.4,-2.3,.28,h-.28,.28,15,15,15,holzf);quader(u*L,h-.55,-1.2,.24,h-.28,2.5,15,15,15,holzf);}}   // 31.12.: der Steg liegt auf der Höhe, auf der die Männer stehen (vorher 2 m tiefer)
     else if(nz&&WA){   // v372: geböschte Ziegelmauer mit Steinband, darauf Erdwall mit Schießscharten und Geschützen
       vier([-L/2,-2,3.5],[L/2,-2,3.5],[L/2,h-.5,2.35],[-L/2,h-.5,2.35],12,zieg,[0,0,2.1,1]);quader(0,h-.55,.3,L,h-.15,4.5,12,12,12,band,4);quader(0,-2,-.6,L,h-.3,4.2,12,12,11,zieg,8,gruen);
       const sch=[-5.6,0,5.6];for(let k=0;k<4;k++){const a=k?sch[k-1]+.8:-L/2,b=k<3?sch[k]-.8:L/2;vier([a,h-.15,2.45],[b,h-.15,2.45],[b,h+1.15,1.75],[a,h+1.15,1.75],16,erde,[.1,.1,.6,.4]);vier([a,h+1.15,1.75],[b,h+1.15,1.75],[b,h+1.2,.75],[a,h+1.2,.75],11,gruen);vier([b,h-.3,.7],[a,h-.3,.7],[a,h+1.2,.75],[b,h+1.2,.75],15,holzf,[0,0,.8,.5]);
@@ -235,7 +235,7 @@ const STADTWAND=(function(){
       const T=nz?2.4:1.4;
       /* Profil von außen unten über die Krone nach innen unten: [Abstand nach außen, Höhe, Kachel, Farbe] der Fläche, die hier beginnt */
       const PR=nz?[[3.4,-2,12,zieg],[2.35,h-.55,12,band],[2.62,h-.5,12,band],[2.62,h-.15,12,band],[2.35,h-.15,16,erde],[1.7,h+1.15,11,gruen],[.75,h+1.2,15,holzf],[.7,h-.3,16,erde],[-2.1,h-.3,12,band],[-2.1,h-.1,12,mt],[-2.5,h-.1,12,mt],[-2.6,-2]]
-        :holz?[[1,-2,15,holzf],[1,h,15,holzf],[.5,h,15,holzf],[.5,h-.4,15,holzf],[-1.2,h-.4,15,holzf],[-1.2,-2]]:[[T+.25,-2,12,stein],[T,h-.4,12,stein],[T+.22,h-.35,12,stein],[T+.22,h,13,stein],[-T,h,12,stein],[-T,-2]];
+        :holz?[[1,-2,15,holzf],[1,h,15,holzf],[.5,h,15,holzf],[.5,h-.02,15,holzf],[-1.6,h-.02,15,holzf],[-1.6,-2]]:[[T+.25,-2,12,stein],[T,h-.4,12,stein],[T+.22,h-.35,12,stein],[T+.22,h,13,stein],[-T,h,12,stein],[-T,-2]];
       const nAus=L.map(q=>[-q.nx,-q.nz]),geh=i=>{const a=nAus[(i+n-1)%n],b=nAus[i],d=Math.max(.3,1+a[0]*b[0]+a[1]*b[1]);return[(a[0]+b[0])/d,(a[1]+b[1])/d];};
       L.forEach((q,i)=>{const M0=geh(i),M1=geh((i+1)%n),o=nAus[i],xl=[Math.cos(q.f),-Math.sin(q.f)],um=q.tx*xl[0]+q.tz*xl[1]<0;
         /* Punkt: s in Metern entlang der Kante (0..len), d nach außen; an den Enden folgt er der Gehrung */

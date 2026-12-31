@@ -94,7 +94,7 @@ function bewegen(dt){
   for(const u of U){
     if(gone(u))continue;
     if(u.runT>0)u.runT-=dt;
-    if(WA&&u.wehrZ&&u.state!=='flieht'){if(!wehrFrei(u.wehrZ,u))u.wehrZ=null;else if(!u.engaged&&Math.hypot(u.cx-qx(u.wehrZ,WA.b+5),u.cz-qz(u.wehrZ,WA.b+5))<2.5)wehrAuf(u,u.wehrZ,false);}
+    if(WA&&u.wehrZ&&u.state!=='flieht'){if(!wehrFrei(u.wehrZ,u))u.wehrZ=null;else if(!u.engaged&&(Math.hypot(u.cx-qx(u.wehrZ,WA.b+5),u.cz-qz(u.wehrZ,WA.b+5))<2.5||ENGE_AN&&!u.hasDest&&Math.hypot(u.cx-u.wehrZ.x,u.cz-u.wehrZ.z)<16))wehrAuf(u,u.wehrZ,false);}
     if(WA&&u.wehr){if(u.state==='flieht'||u.wehr.offen)wehrAb(u);else{u.cx=qx(u.wehr,.55);u.cz=qz(u.wehr,.55);u.f=qf(u.wehr);u.hasDest=false;u.curSpeed=0;u.loose=0;u.stX=u.cx;u.stZ=u.cz;u.hoehe=BU?u.wehr.oben:H(u.cx,u.cz)+WA.h;if(phase!=='ende')u.state=u.engaged?'kampf':'steht';continue;}}
     if(u.def.sar&&(u.sarT-=dt)<=0){u.sarT=.3;const e=naechster(u,false);u.feindD=e?Math.hypot(e.cx-u.cx,e.cz-u.cz):999;}   // Abstand zum nächsten Feind (Pike gesenkt unter 40 m)
     if(u.trumT>0)u.trumT-=dt;
@@ -125,12 +125,13 @@ function bewegen(dt){
       let dx=u.destX-u.cx,dz=u.destZ-u.cz,d=Math.hypot(dx,dz)||1e-3;   // nie 0: sonst NaN, wenn Einheit und Ziel aufeinanderstehen
       if(d<.6&&u.atkT<0)u.hasDest=false;
       else{
+        gasseKurz=!!WA&&engHaken(u,dt);
         if(WA&&wandZiel(u.cx,u.cz,u.destX,u.destZ,BU?BU.v(u):u.reit||u.ele||!!u.art||u.side===WA.seite)){dx=_fx-u.cx;dz=_fz-u.cz;d=Math.hypot(dx,dz)||1e-3;if(d<.8&&u.atkT<0&&(BU?BU.zu:!WA.o.length))u.hasDest=false;}   // Mauer dazwischen: über Tor, Bresche oder Leiter
         else if(FLU&&furtZiel(u.cx,u.cz,u.destX,u.destZ)){dx=_fx-u.cx;dz=_fz-u.cz;d=Math.hypot(dx,dz)||1e-3;}   // Fluss dazwischen: über die Furt
         else if(FWK&&FWK.aktiv&&FWK.weg(u)){dx=FWK.x-u.cx;dz=FWK.z-u.cz;d=Math.hypot(dx,dz)||1e-3;}   // Wall oder Wagen dazwischen: durchs Tor, die Bresche, sonst davor und einreißen
         else if(!u.ele&&!u.art&&!WA&&d>10&&phase==='schlacht'&&truppenWeg(u)){dx=_wx-u.cx;dz=_wz-u.cz;d=Math.hypot(dx,dz)||1e-3;}   // Truppen im Weg: außen herum
         else if(HC.length&&d>8&&wegpunkt(u)){dx=_wx-u.cx;dz=_wz-u.cz;d=Math.hypot(dx,dz)||1e-3;}   // Hindernis im Weg: erst zum Zwischenpunkt
-        u.stX=u.cx+dx;u.stZ=u.cz+dz;
+        gasseKurz=false;u.stX=u.cx+dx;u.stZ=u.cz+dz;
         u.stau=vordermann(u,dx/d,dz/d);
         const h=Math.atan2(dx,dz),df=wrap(h-u.f);
         u.f+=Math.max(-2.5*dt,Math.min(2.5*dt,df));
@@ -320,10 +321,10 @@ function figuren(dt){
       if(u.ele){sTT[i]-=dt;if(sTT[i]<=0){sTT[i]=.3;elefTrampel(i,3.4,1.2,.6,false);}}
     }
     else if(st===S_KAMPF&&u.linie){   // Linienkampf: an der Leine um den eigenen Platz
-      const f=sFoe[i],gl=Math.min(3,gliedVon(i)),pl=sPl[i],wk=!pl&&wankt(u,i),um=sUm[i]!==0&&sSlot[i]>=u.br*2&&u.nahE>=0;if(pl)umPlatzRing(u,i);else if(um)umWeg(u,i);else slotPos(u,sSlot[i],i);
+      const f=sFoe[i],gl=Math.min(3,gliedVon(i)),pl=sPl[i],wk=!pl&&wankt(u,i),um=sUm[i]!==0&&sSlot[i]>=u.br*2&&u.nahE>=0;if(pl)umPlatzRing(u,i);else if(um)umWeg(u,i);else slotPos(u,sSlot[i],i);if(WA)gangZiel(u,i);
       if(wk){_tx-=Math.sin(u.f)*2.4;_tz-=Math.cos(u.f)*2.4;}
-      if(BU&&!u.wehr)BU.platz(u,BU.v(u));
-      if(FLU&&furtZiel(sX[i],sZ[i],_tx,_tz)||WA&&!u.wehr&&wandZiel(sX[i],sZ[i],_tx,_tz,BU?BU.v(u):reit===1||sSide[i]===WA.seite)){_tx=_fx;_tz=_fz;}
+      if(BU&&gangAmBoden(u,i)&&!u.wehr)BU.platz(u,BU.v(u));
+      if(FLU&&furtZiel(sX[i],sZ[i],_tx,_tz)||WA&&gangAmBoden(u,i)&&wandZiel(sX[i],sZ[i],_tx,_tz,BU?BU.v(u):reit===1||sSide[i]===WA.seite)){_tx=_fx;_tz=_fz;}
       if(FWK&&FWK.aktiv)FWK.platz(u,i,FWK.klasse(u));
       let gx=_tx,gz=_tz;hf=true;face=u.f+sJR[i]*.6+(f<0?umblick(i)*(gl?1:.5):0);if(u.fa==='karree')face=u.f+karreeBlick(u,sSlot[i]);if(pl)face=ringBlick(u,i)+(f<0?umblick(i)*.4:0);if(wk)face=u.f+PI*(.65+sJR[i]*3);   // Wankende sehen sich nach hinten um
       if(f>=0){
@@ -355,11 +356,11 @@ function figuren(dt){
       }else{hf=true;face=u.qR>=0?Math.atan2(U[u.qR].cx-sX[i],U[u.qR].cz-sZ[i]):u.f;}
     }
     else{   // Formation: Platz ansteuern
-      if(sPl[i])umPlatzRing(u,i);else slotPos(u,sSlot[i],i);
+      if(sPl[i])umPlatzRing(u,i);else slotPos(u,sSlot[i],i);if(WA)gangZiel(u,i);
       if(sWild[i]&&u.linie&&sSlot[i]<u.br*2&&u.hasDest&&u.run&&u.feindD<30){_tx+=Math.sin(u.f)*sWild[i];_tz+=Math.cos(u.f)*sWild[i];}   // Stammeskrieger preschen einzeln vor
       if(wankt(u,i)){_tx-=Math.sin(u.f)*2.4;_tz-=Math.cos(u.f)*2.4;}
-      if(BU&&!u.wehr)BU.platz(u,BU.v(u));
-      if(FLU&&furtZiel(sX[i],sZ[i],_tx,_tz)||WA&&!u.wehr&&wandZiel(sX[i],sZ[i],_tx,_tz,BU?BU.v(u):reit===1||sSide[i]===WA.seite)){_tx=_fx;_tz=_fz;}   // Fluss zwischen Soldat und Platz: über die Furt
+      if(BU&&gangAmBoden(u,i)&&!u.wehr)BU.platz(u,BU.v(u));
+      if(FLU&&furtZiel(sX[i],sZ[i],_tx,_tz)||WA&&gangAmBoden(u,i)&&wandZiel(sX[i],sZ[i],_tx,_tz,BU?BU.v(u):reit===1||sSide[i]===WA.seite)){_tx=_fx;_tz=_fz;}   // Fluss zwischen Soldat und Platz: über die Furt
       if(FWK&&FWK.aktiv)FWK.platz(u,i,FWK.klasse(u));
       const dx=_tx-sX[i],dz=_tz-sZ[i],d=Math.sqrt(dx*dx+dz*dz)+1e-6;
       if(sMov[i]){if(d<.12)sMov[i]=0;else if(d<.6&&u.fern&&!u.engaged&&!u.hasDest&&tritt(i,d,dt))sMov[i]=0;/* kommt nicht näher: stehen bleiben statt auf der Stelle zu treten */}else if(d>(u.fa==='schildkroete'?.16:.45)){sMov[i]=1;sDelay[i]=u.fa==='schildkroete'?0:Math.random()*.4;}
@@ -405,7 +406,7 @@ function figuren(dt){
         if(st===S_FORM&&(u.fa==='schildkroete'||u.fa==='schildwall'&&sSlot[i]<u.br&&phase==='schlacht')&&K.schild>0&&!K.sar){   // Schilddach, Front und Flanken
           const c=sSlot[i]%u.br,w=(sSlot[i]/u.br)|0;setClip(i,w===0?C.testudo_vorn:c===0?C.testudo_rechts:c===u.br-1||sSlot[i]===u.np-1?C.testudo_links:C.testudo_dach,Math.max(.02,Math.min(1.2,sp/((KIT[sKit[i]].cl[C.gehen].speed||K.walk)*GROSS(i)))));
         }else{
-        if(WA&&WA.o.length&&!reit&&!u.wehr&&leiterT(sX[i],sZ[i])>=0)setClip(i,C.klettern,2.1);
+        if(WA&&!reit&&(WA.o.length&&!u.wehr&&leiterT(sX[i],sZ[i])>=0||gangKlettert(i)))setClip(i,C.klettern,2.1);
         else if(u.art&&st===S_FORM&&u.hasDest&&sSlot[i]%u.art.crew<2&&u.art.geraet&&sp>.25&&sp<2.4)setClip(i,C.schieben,Math.max(.5,Math.min(1.5,sp/((KIT[sKit[i]].cl[C.schieben].speed||1.2)*GROSS(i)))));else{
         const cur=sCur[i],laeuft=cur===C.gehen||cur===C.laufen||cur===C.gehen_b||cur===C.laufen_b||cur===C.gehen_sarissa||cur===C.gehen_sarissa_hoch||cur===C.sturm||cur===C.sturm_b||cur===C.vorgehen;
         // Kampf: kein Trippeln – erst ab deutlichem Tempo Gehschritte, und Gehen/Stehen wechseln nicht schneller als alle 0,6 s
@@ -442,6 +443,7 @@ function figuren(dt){
     let ft=sFat[i];
     if(slope>.04&&sp>.3)ft+=Math.min(.02,slope*.05)*dt*WFATK*T_WEG;   // Anstieg kostet Kraft
     if(sp>2.7*T_WEG)ft+=.012*WFATK*dt*T_WEG;else if(sp>.3)ft+=.002*WFATK*dt*T_WEG;else if(st===S_KAMPF)ft+=(u.linie&&(u.pauseT>0||sSlot[i]>=u.br*2)?-.010*dt:.0025*WFATK*dt)/ZK;else if(st===S_FORM)ft-=.012*dt/ZK;
+    if(WA&&st===S_KAMPF)ft+=engMuede(u,i,dt);
     sFat[i]=ft<0?0:ft>1?1:ft;
     // Abstand halten (Raster-Hash, nur Nachbarzellen)
     {
@@ -467,10 +469,11 @@ function figuren(dt){
           if(d2<rr*rr){const d=Math.sqrt(d2)||1e-3,nx=dx/d,nz=dz/d;sX[i]=L[k]+nx*rr;sZ[i]=L[k+1]+nz*rr;const vn=sVX[i]*nx+sVZ[i]*nz;if(vn<0){sVX[i]-=vn*nx;sVZ[i]-=vn*nz;
             const f=st===S_KAMPF?sFoe[i]:-1,gx=st===S_FLIEH?Math.sin(sFA[i]):(f>=0?sX[f]:u.stX)-sX[i],gz=st===S_FLIEH?Math.cos(sFA[i]):(f>=0?sZ[f]:u.stZ)-sZ[i],tg=(gx*-nz+gz*nx)>=0?1:-1;   // nicht frontal drücken: seitlich am Hindernis entlanggleiten, auf der Seite des Ziels
             const vt=st===S_FLIEH?3.6:1.8;sX[i]+=-nz*tg*vt*dt;sZ[i]+=nx*tg*vt*dt;}}}}}
-    if(WA){const zy=BU?u.wehr?(BU.lok(u.wehr,sX[i],sZ[i]),Math.abs(BU.bd)<3.4&&Math.abs(BU.bl)<u.wehr.lg/2+2?u.wehr.oben-H(sX[i],sZ[i]):0):0:u.wehr&&Math.abs(wandD(sZ[i],sX[i]))<3.2?WA.h:0;if(sWY[i]!==zy)sWY[i]+=(zy-sWY[i])*Math.min(1,dt*(zy?3.5:5));if(u.wehr&&!BU){const d=wandD(sZ[i],sX[i]),z_=d<-.55?-.55:d>1.35&&sWY[i]>WA.h*.6?1.35:null;if(z_!=null){if(RI){RI.pos(_wgs,z_);sX[i]=_wgx;sZ[i]=_wgz;}else sZ[i]=wandZ(z_);}}}
-    if(BU){if(WA.o.length&&!u.wehr&&!reit){const e=BU.bei(sX[i],sZ[i],.3);if(e&&BU.bd>-e.q.hb-2.6&&BU.bd<-e.q.hb-.1){const z=(BU.bl<-1.25?-2.5:BU.bl>1.25?2.5:0)-BU.bl,q=z*Math.min(1,dt*2.5);sX[i]+=e.q.tx*q;sZ[i]+=e.q.tz*q;}}}
-    else if(WA&&WA.o.length&&!u.wehr&&!reit){const d=wandD(sZ[i],sX[i]),s_=RI?_wgs:sX[i];if(d>-WA.b-2.4&&d<-WA.b+.3){const o=wandBei(sX[i],.3,false,sZ[i]);if(o&&o.art==='leiter'&&!o.turm){const k=dS(s_,o.s),z=(k<-1.25?-2.5:k>1.25?2.5:0)-k,q=z*Math.min(1,dt*2.5);if(RI){sX[i]+=o.q.tx*q;sZ[i]+=o.q.tz*q;}else sX[i]+=q;}}}   // unten an einer Leiter anstellen
-    if(WA&&!u.wehr&&wandPush(sX[i],sZ[i],sRad[i]*.6,BU?BU.v(u):reit===1)){if(st===S_FLIEH&&wandInnen(sZ[i],sX[i])&&(RI?Math.random()<.03:Math.abs(sX[i])>WA.xs-2||wandD(sZ[i])>WA.t-2)){soldatWeg(i);continue;}   // Flüchtende verschwinden in den Gassen
+    const oben=ENGE_AN&&gangSchritt(u,i,st,dt);   // Wehrgang und Aufgang (017e)
+    if(WA&&!ENGE_AN){const zy=BU?u.wehr?(BU.lok(u.wehr,sX[i],sZ[i]),Math.abs(BU.bd)<3.4&&Math.abs(BU.bl)<u.wehr.lg/2+2?u.wehr.oben-H(sX[i],sZ[i]):0):0:u.wehr&&Math.abs(wandD(sZ[i],sX[i]))<3.2?WA.h:0;if(sWY[i]!==zy)sWY[i]+=(zy-sWY[i])*Math.min(1,dt*(zy?3.5:5));if(u.wehr&&!BU){const d=wandD(sZ[i],sX[i]),z_=d<-.55?-.55:d>1.35&&sWY[i]>WA.h*.6?1.35:null;if(z_!=null){if(RI){RI.pos(_wgs,z_);sX[i]=_wgx;sZ[i]=_wgz;}else sZ[i]=wandZ(z_);}}}
+    if(BU){if(WA.o.length&&!u.wehr&&!oben&&!reit){const e=BU.bei(sX[i],sZ[i],.3);if(e&&BU.bd>-e.q.hb-2.6&&BU.bd<-e.q.hb-.1){const z=(BU.bl<-1.25?-2.5:BU.bl>1.25?2.5:0)-BU.bl,q=z*Math.min(1,dt*2.5);sX[i]+=e.q.tx*q;sZ[i]+=e.q.tz*q;}}}
+    else if(WA&&WA.o.length&&!u.wehr&&!oben&&!reit){const d=wandD(sZ[i],sX[i]),s_=RI?_wgs:sX[i];if(d>-WA.b-2.4&&d<-WA.b+.3){const o=wandBei(sX[i],.3,false,sZ[i]);if(o&&o.art==='leiter'&&!o.turm){const k=dS(s_,o.s),z=(k<-1.25?-2.5:k>1.25?2.5:0)-k,q=z*Math.min(1,dt*2.5);if(RI){sX[i]+=o.q.tx*q;sZ[i]+=o.q.tz*q;}else sX[i]+=q;}}}   // unten an einer Leiter anstellen
+    if(WA&&!oben&&(ENGE_AN||!u.wehr)&&wandPush(sX[i],sZ[i],sRad[i]*.6,BU?BU.v(u):reit===1)){if(st===S_FLIEH&&wandInnen(sZ[i],sX[i])&&(RI?Math.random()<.03:Math.abs(sX[i])>WA.xs-2||wandD(sZ[i])>WA.t-2)){soldatWeg(i);continue;}   // Flüchtende verschwinden in den Gassen
       sX[i]=_hx;if(_hz!==sZ[i]){sZ[i]=_hz;sVZ[i]=0;}}
     // Feldwerk: nicht hindurch (Fliehende klettern hinüber); Pferde brechen sich an Pfählen und Spanischen Reitern
     if(FWK&&FWK.aktiv&&st!==S_FLIEH){const s=FWK.schieb(sX[i],sZ[i],ox0,oz0,sRad[i]*.5,FWK.klasse(u),u.side);if(s){sX[i]=FWK.x;sZ[i]=FWK.z;sVX[i]*=.5;sVZ[i]*=.5;

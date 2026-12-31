@@ -118,7 +118,7 @@ const ZIT=ZIT_AN&&RI&&RI.zp&&PK?(()=>{
   const leer=()=>{S={an:false,wahl:null,frage:false,warte:0,besatzung:0,ergeben:0,genommen:false,gar:new Set()};};leer();
   const summe=(sd,f)=>U.reduce((n,u)=>n+(u.side===sd&&aktiv(u)&&(!f||f(u))?u.strength:0),0);
   function setze(u,x,z,f){u.cx=u.mx=u.startX=x;u.cz=u.mz=u.startZ=z;u.f=f;u.hasDest=false;u.destX=x;u.destZ=z;u.aiT=0;
-    for(let s=0;s<PRO;s++){const id=u.occ[s];if(id<0||sSt[id]>S_FLIEH)continue;sSt[id]=S_FORM;slotPos(u,s,id);sX[id]=_tx;sZ[id]=_tz;sR[id]=f+sJR[id];sWY[id]=0;sVX[id]=sVZ[id]=0;sKX[id]=sKZ[id]=0;sMov[id]=0;sFoe[id]=-1;sAct[id]=A_NIX;sDelay[id]=Math.random()*.4;}}
+    for(let s=0;s<PRO;s++){const id=u.occ[s];if(id<0||sSt[id]>S_FLIEH)continue;sSt[id]=S_FORM;slotPos(u,s,id);sX[id]=_tx;sZ[id]=_tz;sR[id]=f+sJR[id];sWY[id]=0;gangSetzen(id,null);sVX[id]=sVZ[id]=0;sKX[id]=sKZ[id]=0;sMov[id]=0;sFoe[id]=-1;sAct[id]=A_NIX;sDelay[id]=Math.random()*.4;}}
   function frei(u){u.wA=u.wZ=u.wehrZ=null;u.wehr=null;u.atkT=-1;u.fBef=-1;u.zielF=u.festF=null;u.rueck=u.zurueck=u.loesen=u.bajo=u.reserve=false;u.engaged=false;u.zugS=null;u.sperrT=0;}
   function raus_(u,st){frei(u);u.strength=0;for(let q=0;q<PRO;q++){const id=u.i*PRO+q;if(sSt[id]<=S_FLIEH)sSt[id]=S_WEG;}u.occ.fill(-1);u.state='geflohen';}
   function beginne(){

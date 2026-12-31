@@ -23,15 +23,20 @@ const MP=(()=>{let box=null;const K=new Map(),_p=new THREE.Vector3();
   const knopf=q=>{let b=K.get(q);if(b)return b;b=document.createElement('button');b.className='mplatz';b.type='button';b.setAttribute('aria-label','Auf diesen Mauerabschnitt');b.innerHTML=BILD;
     b.addEventListener('pointerdown',e=>e.stopPropagation());b.addEventListener('pointerup',e=>{e.stopPropagation();mauerAuf(q,selListe());});box.appendChild(b);K.set(q,b);return b;};
   /* Aufgänge: eine Treppe je Abschnitt, in einem Netz; an einer Bresche verschwindet sie */
-  let T=null;function treppen(){T={m:null,R:[]};if(BU||WA.nz||GEL.mauer.offen||!renderer.capabilities.isWebGL2)return;const k=HAUS.kit,h=WA.h,holz=WA.art==='holz'||!!WA.holz,mat=holz?'holz':'stein';if(!(h>2))return;
-    try{k.material();k.beginn();const n=Math.max(6,Math.round(h/.34)),lauf=Math.min(.42,9.5/n),D=WA.b+.85;
+  let T=null;function treppen(){T={m:null,R:[]};if(!ENGE_AN&&(BU||WA.nz)||GEL.mauer.offen||!renderer.capabilities.isWebGL2)return;if(BU){leitern();return;}const k=HAUS.kit,h=WA.h,holz=WA.art==='holz'||!!WA.holz,mat=holz?'holz':'stein';if(!(h>2))return;
+    try{k.material();k.beginn();const n=Math.max(6,Math.round(h/.34)),lauf=Math.min(.42,9.5/n),D=(WA.nz?2.7:WA.b)+.85;
       for(const q of WA.L){if(!q.k||q.bas)continue;const a=k.zahl(),re=q.k%2?1:-1,x=qx(q,D),z=qz(q,D),y=Math.min(H(x,z),H(qx(q,D,4),qz(q,D,4)),H(qx(q,D,-4),qz(q,D,-4)));
         const A=RI?RI.pos(q.s-RI.seg*.3,D).slice():[0,0],B=RI?RI.pos(q.s+RI.seg*.3,D).slice():[1,0];let ry=Math.atan2(-(B[1]-A[1]),B[0]-A[0]);if(Math.cos(ry-qf(q))<0)ry+=PI;   // Sehne der Mauer, nicht die Ecknormale
         k.wo(x,y,z,ry,()=>{for(let i=0;i<n;i++){const u=re*(i+.5-n/2)*lauf,o=(i+1)*h/n,c=holz?[.62,.5,.38]:[.64+.09*((i*7%5)/5),.62+.09*((i*7%5)/5),.57+.09*((i*7%5)/5)];
           if(holz)k.kasten(mat,u-lauf/2-.03,o-.12,-.7,u+lauf/2+.03,o,.75,c);else k.kasten(mat,u-lauf/2,i?-.5:-.6,-.8,u+lauf/2,o,.9,c);}
+          {const u=re*(n/2-1.1)*lauf,c=holz?[.6,.48,.36]:[.62,.6,.55];if(ENGE_AN)k.kasten(mat,u-1.1*lauf-.35,h-.14,.7,u+1.1*lauf+.35,h+.01,1.75,c);}   // Tritt hinüber zum Gang
           if(holz)for(const s of[-.72,.72])for(let i=2;i<n;i+=4){const u=re*(i+.5-n/2)*lauf;k.kasten(mat,u-.08,-.5,s-.08,u+.08,(i+1)*h/n,s+.08,[.5,.4,.3]);}});
         T.R.push({q,a,b:k.zahl(),weg:false});}
       const m=k.netz();m.castShadow=m.receiveShadow=true;scene.add(m);T.m=m;}catch(e){console.warn('Aufgänge',e);}}
+  /* Burg: je Abschnitt eine Leiter an der Hofseite, dieselben Maße wie der Weg der Männer (aufgang in 017e) */
+  function leitern(){const k=HAUS.kit;try{k.material();k.beginn();for(const q of WA.L){if(!q.wehr||q.nurBr)continue;const A=aufgang(q),a=k.zahl(),y=H(A.fx,A.fz),h=A.y-y;if(h<1)continue;const lg=Math.hypot(h+.9,1.5*(h+.9)/h),c=[.62,.5,.38];
+        k.wo(A.fx,y,A.fz,qf(q),()=>k.rein(new THREE.Matrix4().makeRotationX(Math.atan2(1.5,h)),()=>{for(const s of[-.3,.3])k.kasten('holz',s-.045,-.2,-.05,s+.045,lg,.05,c);for(let i=.25;i<lg-.1;i+=.3)k.kasten('holz',-.3,i-.025,-.03,.3,i+.025,.03,[.7,.57,.43]);}));T.R.push({q,a,b:k.zahl(),weg:false});}
+      const m=k.netz();m.castShadow=m.receiveShadow=true;scene.add(m);T.m=m;}catch(e){console.warn('Leitern',e);}}
   function bruch(){if(T&&T.m)for(const r of T.R)if(r.q.offen!==r.weg){r.weg=!!r.q.offen;const p=T.m.geometry.attributes.position;if(!r.y)r.y=Array.from({length:r.b-r.a},(_,i)=>p.getY(r.a+i));for(let i=r.a;i<r.b;i++)p.setY(i,r.weg?-90:r.y[i-r.a]);p.needsUpdate=true;}}
   let tk=0;
   return{frame(){if(!WA||REG)return;ZZ.frame();if(!T)treppen();if((tk++&31)===0)bruch();
