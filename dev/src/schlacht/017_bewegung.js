@@ -403,7 +403,7 @@ function figuren(dt){
       pferdClip(i,sp,u);if(!u.wagen)reiterTakt(i,sp);
     }else if(act===A_NIX&&!sJub[i]){
       eigenleben(i,u,st,sp,dt);
-      if(FWK&&st!==S_FLIEH&&sp<.35&&schlachtZ-FWK.AT[i]<1.3&&FWK.tY[i]<1){sGest[i]=0;setClip(i,i%3===0?C.draengen:i&1?C.ueberkopf:C.schlag_c,.75+((i*17)%10)/22);}   // Männer am Werk: hacken, stemmen, reißen
+      if(false&&sp<.35&&schlachtZ-FWK.AT[i]<1.3&&FWK.tY[i]<1){sGest[i]=0;setClip(i,i%3===0?C.draengen:i&1?C.ueberkopf:C.schlag_c,.75+((i*17)%10)/22);}   // Männer am Werk: hacken, stemmen, reißen
       else if(sGest[i]>0){}   // laufende Regung nicht ueberschreiben
       else if(st===S_FLIEH){
         if(sDelay[i]>0)setClip(i,C.kampf_bereit,sJit[i]);else setClip(i,C.fliehen,Math.max(.55,Math.min(1.7,sp/((KIT[sKit[i]].cl[C.fliehen].speed||K.run*.9)*GROSS(i)))));
