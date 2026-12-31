@@ -53,7 +53,7 @@ function kesselTick(u,dt){
   if(kesselZu(u)){u.kesT=0;return;}
   if((u.kesT+=dt)>4*ZK){u.kessel=false;if(u.morale<FLIEH_MORAL&&u.strength>0)floh(u);}
 }
-const kesselK=u=>(u.kessel?Math.max(KESSEL_MIN,.9-.015*(schlachtZ-u.kesZ)/ZK):1)*(u.umfK||1);
+const kesselK=u=>(u.kessel?Math.max(KESSEL_MIN,.9-.015*(schlachtZ-u.kesZ)/ZK):1)*(u.umfK||1)*(u.finteK||1);
 function floh(u){
   if(u.state==='flieht'||gone(u))return;
   if(u.fluchtZ==null)u.fluchtZ=schlachtZ;ereignis('horn',u.mx,u.mz);ereignis('flucht',u.mx,u.mz);u.state='flieht';u.atkT=-1;u.hasDest=false;u.stance='halten';u.engaged=false;u.kT=0;
