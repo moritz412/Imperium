@@ -1,0 +1,55 @@
+R {"sieg":0,"t":9,"tot":[1,0],"np":[40,40],"mus":1,"kan":0,"karree":null,"schuss":18,"k":"gren_wankt","saat":1}
+R {"sieg":0,"t":9,"tot":[0,0],"np":[40,40],"mus":0,"kan":0,"karree":null,"schuss":23,"k":"gren_wankt","saat":2}
+R {"sieg":1,"t":44,"tot":[4,0],"np":[40,40],"mus":2,"kan":0,"karree":null,"schuss":32,"k":"gren_frisch","saat":2}
+R {"sieg":0,"t":9,"tot":[1,0],"np":[40,40],"mus":1,"kan":0,"karree":null,"schuss":19,"k":"gren_wankt","saat":3}
+R {"sieg":1,"t":43,"tot":[6,2],"np":[40,40],"mus":3,"kan":0,"karree":null,"schuss":35,"k":"gren_frisch","saat":3}
+R {"sieg":1,"t":53,"tot":[4,3],"np":[40,40],"mus":1,"kan":0,"karree":null,"schuss":36,"k":"gren_frisch","saat":4}
+R {"sieg":0,"t":46,"tot":[6,2],"np":[40,40],"mus":6,"kan":0,"karree":null,"schuss":37,"k":"gren_frisch","saat":1}
+R {"sieg":0,"t":9,"tot":[0,0],"np":[40,40],"mus":0,"kan":0,"karree":null,"schuss":14,"k":"gren_wankt","saat":5}
+R {"sieg":1,"t":11,"tot":[5,0],"np":[40,40],"mus":5,"kan":0,"karree":null,"schuss":35,"k":"gren_frisch","saat":6}
+FEHLER gren_wankt 4 Zeit überschritten: gren_wankt Aufbau
+FEHLER gren_frisch 5 Zeit überschritten: gren_frisch Aufbau
+FEHLER gren_wankt 6 Zeit überschritten: gren_wankt Aufbau
+R {"sieg":0,"t":9,"tot":[1,0],"np":[40,40],"mus":1,"kan":0,"karree":null,"schuss":21,"k":"gren_wankt","saat":7}
+R {"sieg":0,"t":9,"tot":[1,0],"np":[40,40],"mus":1,"kan":0,"karree":null,"schuss":12,"k":"gren_wankt","saat":8}
+R {"sieg":0,"t":43,"tot":[3,3],"np":[40,40],"mus":3,"kan":0,"karree":null,"schuss":37,"k":"gren_frisch","saat":7}
+R {"sieg":0,"t":9,"tot":[0,0],"np":[40,40],"mus":0,"kan":0,"karree":null,"schuss":22,"k":"gren_wankt","saat":9}
+R {"sieg":1,"t":43,"tot":[5,2],"np":[40,40],"mus":3,"kan":0,"karree":null,"schuss":38,"k":"gren_frisch","saat":10}
+R {"sieg":1,"t":100,"tot":[2,7],"np":[40,40],"mus":0,"kan":0,"karree":null,"schuss":39,"k":"gren_frisch","saat":9}
+R {"sieg":0,"t":44,"tot":[3,3],"np":[40,40],"mus":2,"kan":0,"karree":null,"schuss":33,"k":"gren_frisch","saat":8}
+R {"sieg":0,"t":9,"tot":[0,0],"np":[40,40],"mus":0,"kan":0,"karree":null,"schuss":23,"k":"gren_wankt","saat":11}
+R {"sieg":0,"t":39,"tot":[3,3],"np":[40,40],"mus":3,"kan":0,"karree":null,"schuss":34,"k":"gren_frisch","saat":12}
+FEHLER gren_wankt 10 Zeit überschritten: gren_wankt Aufbau
+FEHLER gren_frisch 11 Zeit überschritten: gren_frisch Aufbau
+FEHLER gren_wankt 12 Zeit überschritten: gren_wankt Aufbau
+R {"sieg":0,"t":13,"tot":[3,0],"np":[40,40],"mus":3,"kan":0,"karree":null,"schuss":30,"k":"gren_frisch","saat":13}
+R {"sieg":0,"t":9,"tot":[2,0],"np":[40,40],"mus":2,"kan":0,"karree":null,"schuss":26,"k":"gren_wankt","saat":14}
+R {"sieg":1,"t":81,"tot":[4,5],"np":[40,40],"mus":1,"kan":0,"karree":null,"schuss":32,"k":"gren_frisch","saat":15}
+R {"sieg":0,"t":9,"tot":[0,0],"np":[40,40],"mus":0,"kan":0,"karree":null,"schuss":19,"k":"gren_wankt","saat":13}
+R {"sieg":0,"t":31,"tot":[0,3],"np":[40,40],"mus":0,"kan":0,"karree":null,"schuss":40,"k":"gren_frisch","saat":16}
+R {"sieg":0,"t":9,"tot":[0,0],"np":[40,40],"mus":0,"kan":0,"karree":null,"schuss":22,"k":"gren_wankt","saat":16}
+R {"sieg":1,"t":59,"tot":[4,2],"np":[40,40],"mus":2,"kan":0,"karree":null,"schuss":39,"k":"gren_frisch","saat":14}
+R {"sieg":0,"t":9,"tot":[2,0],"np":[40,40],"mus":2,"kan":0,"karree":null,"schuss":21,"k":"gren_wankt","saat":17}
+R {"sieg":1,"t":51,"tot":[3,0],"np":[40,40],"mus":2,"kan":0,"karree":null,"schuss":39,"k":"gren_frisch","saat":18}
+FEHLER gren_wankt 15 Zeit überschritten: gren_wankt Aufbau
+FEHLER gren_frisch 17 Zeit überschritten: gren_frisch Aufbau
+FEHLER gren_wankt 18 Zeit überschritten: gren_wankt Aufbau
+R {"sieg":1,"t":31,"tot":[4,1],"np":[40,40],"mus":4,"kan":0,"karree":null,"schuss":38,"k":"gren_frisch","saat":19}
+R {"sieg":0,"t":9,"tot":[0,0],"np":[40,40],"mus":0,"kan":0,"karree":null,"schuss":18,"k":"gren_wankt","saat":20}
+R {"sieg":0,"t":9,"tot":[1,0],"np":[40,40],"mus":1,"kan":0,"karree":null,"schuss":15,"k":"gren_wankt","saat":4}
+R {"sieg":0,"t":9,"tot":[0,0],"np":[40,40],"mus":0,"kan":0,"karree":null,"schuss":21,"k":"gren_wankt","saat":19}
+R {"sieg":0,"t":9,"tot":[1,0],"np":[40,40],"mus":1,"kan":0,"karree":null,"schuss":19,"k":"gren_wankt","saat":6}
+R {"sieg":0,"t":9,"tot":[1,0],"np":[40,40],"mus":1,"kan":0,"karree":null,"schuss":20,"k":"gren_wankt","saat":10}
+R {"sieg":1,"t":69,"tot":[2,3],"np":[40,40],"mus":1,"kan":0,"karree":null,"schuss":33,"k":"gren_frisch","saat":20}
+R {"sieg":0,"t":9,"tot":[1,0],"np":[40,40],"mus":1,"kan":0,"karree":null,"schuss":25,"k":"gren_wankt","saat":12}
+R {"sieg":0,"t":8,"tot":[2,0],"np":[40,40],"mus":2,"kan":0,"karree":null,"schuss":20,"k":"gren_wankt","saat":15}
+FEHLER gren_frisch 5 Zeit überschritten: gren_frisch Aufbau
+FEHLER gren_frisch 11 Zeit überschritten: gren_frisch Aufbau
+FEHLER gren_frisch 17 Zeit überschritten: gren_frisch Aufbau
+R {"sieg":0,"t":9,"tot":[2,0],"np":[40,40],"mus":2,"kan":0,"karree":null,"schuss":17,"k":"gren_wankt","saat":18}
+
+FALL                 n  Sieg0% Sieg1%  Dauer  TotVerl% TotSieg%  Muskete/Kanone/Nahkampf %  ToteZiel
+gren_frisch          17     35     65     47        8        6  41/0/59                   2.3
+gren_wankt           20    100      0      9        0        2  100/0/0                   0.0
+FERTIG 37 offen 0 nach 504 s
+ENDE 0 nach 507 s

@@ -1,0 +1,55 @@
+R {"sieg":0,"t":69,"tot":[8,6],"np":[33,33],"mus":13,"kan":0,"karree":null,"schuss":131,"k":"linie","saat":2}
+R {"sieg":1,"t":40,"tot":[8,8],"np":[40,40],"mus":16,"kan":0,"karree":null,"schuss":133,"k":"fuesilier","saat":2}
+R {"sieg":0,"t":28,"tot":[5,3],"np":[33,33],"mus":8,"kan":0,"karree":null,"schuss":68,"k":"linie","saat":3}
+R {"sieg":0,"t":38,"tot":[3,7],"np":[33,33],"mus":10,"kan":0,"karree":null,"schuss":114,"k":"linie","saat":1}
+R {"sieg":1,"t":58,"tot":[9,9],"np":[40,40],"mus":18,"kan":0,"karree":null,"schuss":186,"k":"fuesilier","saat":1}
+R {"sieg":1,"t":38,"tot":[8,6],"np":[33,33],"mus":11,"kan":0,"karree":null,"schuss":106,"k":"linie","saat":4}
+R {"sieg":1,"t":40,"tot":[9,5],"np":[40,40],"mus":14,"kan":0,"karree":null,"schuss":139,"k":"fuesilier","saat":4}
+R {"sieg":0,"t":38,"tot":[4,8],"np":[33,33],"mus":12,"kan":0,"karree":null,"schuss":114,"k":"linie","saat":5}
+R {"sieg":1,"t":58,"tot":[12,5],"np":[40,40],"mus":17,"kan":0,"karree":null,"schuss":185,"k":"fuesilier","saat":5}
+FEHLER fuesilier 3 Zeit überschritten: fuesilier Aufbau
+FEHLER linie 6 Zeit überschritten: linie Aufbau
+FEHLER fuesilier 6 Zeit überschritten: fuesilier Aufbau
+R {"sieg":0,"t":38,"tot":[3,8],"np":[33,33],"mus":11,"kan":0,"karree":null,"schuss":106,"k":"linie","saat":7}
+R {"sieg":0,"t":42,"tot":[8,13],"np":[40,40],"mus":21,"kan":0,"karree":null,"schuss":139,"k":"fuesilier","saat":8}
+R {"sieg":0,"t":31,"tot":[2,4],"np":[33,33],"mus":6,"kan":0,"karree":null,"schuss":79,"k":"linie","saat":9}
+R {"sieg":0,"t":84,"tot":[6,10],"np":[33,33],"mus":16,"kan":0,"karree":null,"schuss":216,"k":"linie","saat":8}
+R {"sieg":0,"t":58,"tot":[4,9],"np":[33,33],"mus":13,"kan":0,"karree":null,"schuss":161,"k":"linie","saat":10}
+R {"sieg":1,"t":86,"tot":[13,8],"np":[40,40],"mus":21,"kan":0,"karree":null,"schuss":270,"k":"fuesilier","saat":7}
+R {"sieg":1,"t":81,"tot":[9,10],"np":[40,40],"mus":19,"kan":0,"karree":null,"schuss":252,"k":"fuesilier","saat":10}
+R {"sieg":0,"t":107,"tot":[6,14],"np":[33,33],"mus":19,"kan":0,"karree":null,"schuss":224,"k":"linie","saat":11}
+R {"sieg":1,"t":53,"tot":[7,4],"np":[33,33],"mus":11,"kan":0,"karree":null,"schuss":129,"k":"linie","saat":12}
+FEHLER fuesilier 9 Zeit überschritten: fuesilier Aufbau
+FEHLER fuesilier 11 Zeit überschritten: fuesilier Aufbau
+FEHLER fuesilier 12 Zeit überschritten: fuesilier Aufbau
+R {"sieg":0,"t":107,"tot":[9,12],"np":[33,33],"mus":17,"kan":0,"karree":null,"schuss":222,"k":"linie","saat":13}
+R {"sieg":1,"t":54,"tot":[9,9],"np":[40,40],"mus":18,"kan":0,"karree":null,"schuss":170,"k":"fuesilier","saat":14}
+R {"sieg":0,"t":82,"tot":[10,11],"np":[33,33],"mus":21,"kan":0,"karree":null,"schuss":207,"k":"linie","saat":15}
+R {"sieg":0,"t":107,"tot":[8,14],"np":[33,33],"mus":22,"kan":0,"karree":null,"schuss":255,"k":"linie","saat":14}
+R {"sieg":1,"t":109,"tot":[13,10],"np":[40,40],"mus":23,"kan":0,"karree":null,"schuss":313,"k":"fuesilier","saat":13}
+R {"sieg":1,"t":45,"tot":[7,5],"np":[33,33],"mus":12,"kan":0,"karree":null,"schuss":108,"k":"linie","saat":16}
+R {"sieg":1,"t":51,"tot":[8,6],"np":[40,40],"mus":13,"kan":0,"karree":null,"schuss":158,"k":"fuesilier","saat":16}
+R {"sieg":0,"t":61,"tot":[6,10],"np":[33,33],"mus":16,"kan":0,"karree":null,"schuss":162,"k":"linie","saat":17}
+R {"sieg":0,"t":61,"tot":[8,10],"np":[40,40],"mus":18,"kan":0,"karree":null,"schuss":205,"k":"fuesilier","saat":17}
+FEHLER fuesilier 15 Zeit überschritten: fuesilier Aufbau
+FEHLER linie 18 Zeit überschritten: linie Aufbau
+FEHLER fuesilier 18 Zeit überschritten: fuesilier Aufbau
+R {"sieg":0,"t":73,"tot":[10,8],"np":[33,33],"mus":13,"kan":0,"karree":null,"schuss":116,"k":"linie","saat":19}
+R {"sieg":0,"t":57,"tot":[8,12],"np":[40,40],"mus":20,"kan":0,"karree":null,"schuss":189,"k":"fuesilier","saat":20}
+R {"sieg":0,"t":55,"tot":[4,9],"np":[40,40],"mus":13,"kan":0,"karree":null,"schuss":180,"k":"fuesilier","saat":3}
+R {"sieg":0,"t":55,"tot":[6,5],"np":[33,33],"mus":8,"kan":0,"karree":null,"schuss":88,"k":"linie","saat":20}
+R {"sieg":1,"t":57,"tot":[10,3],"np":[40,40],"mus":13,"kan":0,"karree":null,"schuss":179,"k":"fuesilier","saat":19}
+R {"sieg":1,"t":63,"tot":[11,7],"np":[40,40],"mus":18,"kan":0,"karree":null,"schuss":202,"k":"fuesilier","saat":6}
+R {"sieg":1,"t":62,"tot":[11,10],"np":[40,40],"mus":21,"kan":0,"karree":null,"schuss":201,"k":"fuesilier","saat":9}
+R {"sieg":0,"t":76,"tot":[10,13],"np":[40,40],"mus":23,"kan":0,"karree":null,"schuss":220,"k":"fuesilier","saat":11}
+R {"sieg":0,"t":57,"tot":[7,9],"np":[40,40],"mus":16,"kan":0,"karree":null,"schuss":181,"k":"fuesilier","saat":12}
+FEHLER linie 6 Zeit überschritten: linie Aufbau
+FEHLER fuesilier 15 Zeit überschritten: fuesilier Aufbau
+FEHLER linie 18 Zeit überschritten: linie Aufbau
+R {"sieg":0,"t":85,"tot":[11,10],"np":[40,40],"mus":21,"kan":0,"karree":null,"schuss":249,"k":"fuesilier","saat":18}
+
+FALL                 n  Sieg0% Sieg1%  Dauer  TotVerl% TotSieg%  Muskete/Kanone/Nahkampf %  ToteZiel
+linie                18     83     17     62       25       18  93/0/7                    8.0
+fuesilier            19     37     63     63       26       19  100/0/0                   8.7
+FERTIG 37 offen 0 nach 497 s
+ENDE 0 nach 498 s

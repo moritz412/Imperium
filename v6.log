@@ -1,0 +1,28 @@
+R {"sieg":1,"t":171,"tot":[76,66],"np":[304,304],"mus":25,"kan":57,"karree":null,"schuss":703,"k":"napoleon","saat":1}
+R {"sieg":1,"t":179,"tot":[88,76],"np":[304,304],"mus":43,"kan":52,"karree":null,"schuss":815,"k":"napoleon","saat":2}
+R {"sieg":1,"t":195,"tot":[80,65],"np":[304,304],"mus":28,"kan":52,"karree":null,"schuss":740,"k":"napoleon","saat":3}
+R {"sieg":0,"t":171,"tot":[44,101],"np":[304,304],"mus":23,"kan":49,"karree":null,"schuss":664,"k":"napoleon","saat":4}
+R {"sieg":0,"t":207,"tot":[109,118],"np":[304,304],"mus":37,"kan":111,"karree":null,"schuss":843,"k":"napoleon","saat":5}
+R {"sieg":0,"t":179,"tot":[62,91],"np":[304,304],"mus":36,"kan":52,"karree":null,"schuss":771,"k":"napoleon","saat":6}
+R {"sieg":0,"t":171,"tot":[83,95],"np":[304,304],"mus":25,"kan":32,"karree":null,"schuss":780,"k":"napoleon","saat":7}
+R {"sieg":0,"t":211,"tot":[69,108],"np":[304,304],"mus":44,"kan":60,"karree":null,"schuss":971,"k":"napoleon","saat":8}
+R {"sieg":1,"t":171,"tot":[73,68],"np":[304,304],"mus":38,"kan":54,"karree":null,"schuss":830,"k":"napoleon","saat":9}
+FEHLER napoleon 10 Zeit überschritten: napoleon Aufbau
+FEHLER napoleon 11 Zeit überschritten: napoleon Aufbau
+FEHLER napoleon 12 Zeit überschritten: napoleon Aufbau
+R {"sieg":0,"t":293,"tot":[71,101],"np":[304,304],"mus":29,"kan":42,"karree":null,"schuss":758,"k":"napoleon","saat":14}
+R {"sieg":1,"t":171,"tot":[84,64],"np":[304,304],"mus":16,"kan":58,"karree":null,"schuss":735,"k":"napoleon","saat":15}
+R {"sieg":1,"t":214,"tot":[100,97],"np":[304,304],"mus":35,"kan":74,"karree":null,"schuss":817,"k":"napoleon","saat":16}
+R {"sieg":1,"t":171,"tot":[73,64],"np":[304,304],"mus":38,"kan":58,"karree":null,"schuss":692,"k":"napoleon","saat":13}
+R {"sieg":1,"t":460,"tot":[100,97],"np":[304,304],"mus":30,"kan":63,"karree":null,"schuss":828,"k":"napoleon","saat":17}
+R {"sieg":1,"t":171,"tot":[90,64],"np":[304,304],"mus":24,"kan":79,"karree":null,"schuss":733,"k":"napoleon","saat":19}
+R {"sieg":0,"t":229,"tot":[61,120],"np":[304,304],"mus":38,"kan":68,"karree":null,"schuss":791,"k":"napoleon","saat":18}
+R {"sieg":1,"t":209,"tot":[78,86],"np":[304,304],"mus":23,"kan":70,"karree":null,"schuss":726,"k":"napoleon","saat":20}
+R {"sieg":0,"t":196,"tot":[71,134],"np":[304,304],"mus":24,"kan":52,"karree":null,"schuss":855,"k":"napoleon","saat":10}
+FEHLER napoleon 11 Zeit überschritten: napoleon Aufbau
+FEHLER napoleon 12 Zeit überschritten: napoleon Aufbau
+
+FALL                 n  Sieg0% Sieg1%  Dauer  TotVerl% TotSieg%  Muskete/Kanone/Nahkampf %  ToteZiel
+napoleon             18     44     56    209       31       24  18/36/46                  89.7
+FERTIG 18 offen 0 nach 331 s
+ENDE 0 nach 332 s
