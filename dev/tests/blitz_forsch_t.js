@@ -15,6 +15,6 @@ const s=await js(()=>{const L=document.querySelector('.blzl');if(!L)return null;
 ok('Leiste zeigt zwei bis drei Wege zum nächsten Blitz, nichts überdeckt',s&&s.k.length>=2&&s.k.length<=3&&s.unten<=1&&!s.raus&&s.k.every(x=>x.h>=44)&&s.m===1,s);
 await p.locator('.blzl button').first().click();await warte(500);await js(()=>{FSZ.id='roads';SZ.zeigen('fsz',fszHtml());});await warte(700);ok('Querverbindung steht beim Thema',await js(()=>/würde es 15 % leichter machen/.test(document.querySelector('.fszd').innerText)));await foto('blz_quer');await js(()=>SZ.weg());
 // Moment
-await js(()=>{const F=S.fac.rom;F.eur={};F.blz={};S.momQ=[];S.ausQ=[];S.turn=30;blzEreignis('rom','seesieg');for(const c of['see'])0;F.tech.writing=true;blzEreignis('rom','win');blzRunde('rom');});await p.waitForSelector('#blz',{timeout:20000});await foto('blz_moment',1600);ok('Moment mit Bild und Thema',await js(()=>/leichter zu erforschen/.test(document.getElementById('blz').innerText)));
+await js(()=>{const F=S.fac.rom;F.eur={};F.blz={};S.momQ=[];S.ausQ=[];S.turn=30;blzEreignis('rom','seesieg');for(const c of['see'])0;F.tech.writing=true;blzEreignis('rom','win');blzRunde('rom');});await p.waitForSelector('#blz',{timeout:20000});ok('Moment mit Bild und Thema',await js(()=>/leichter zu erforschen/.test(document.getElementById('blz').innerText)));await foto('blz_moment',1300);
 await js(()=>new Promise(r=>setTimeout(r,8000)));ok('Er vergeht von selbst',await js(()=>!document.getElementById('blz')));
 await T.ende('BLITZ');})();
