@@ -1,0 +1,30 @@
+PASS Rom sieht Ostasien am Anfang nicht  {"T":["Alte Welt"],"vers":true}
+PASS Tipp ins Land: Heer lagert dort, kein Angriffsfenster, keine Belagerung  {"lab":"➜ Hier lagern","lab2":"⚔ Stadt angreifen","da":true,"inl":true,"offen":false,"o":"etrusker","pos":true,"sieg":0}
+PASS Aus dem Lager lässt sich die Stadt in der nächsten Runde angreifen  {"da":true,"zu":true,"t":"✕Angriff auf EtrurienLegio I gegen EtruskerEin Sieg vertreib","k":["Im Lager bleiben","Schlacht schlagen","Bei Nacht angreifen","Berechnen"]}
+PASS Rückweg ins eigene Land geht  {"p":true,"offen":false}
+PASS Tipp auf die Stadt: Angriff wie bisher, dazu „Nur einrücken“  {"t":"✕Angriff auf EtrurienLegio I gegen Etrus","p":true,"k":["Nur einrücken","Schlacht schlagen","Bei Nacht angreifen","Berechnen"]}
+PASS Der Feind greift ein Lager an, wenn er stark genug ist  {"ein":true,"o":"etrusker","n0":360,"n1":102,"da":false,"inl":null}
+PASS Weites Ziel im Feindesland: Marsch über mehrere Runden  {"z":3,"n1":2,"g":3,"st":[2,3],"da":true,"inl":3}
+PASS Friede: Heer verlässt das Lager  {"weg":true,"inl":null,"w":false}
+PASS Spielstand ladbar
+PASS Roma bleibt Marktflecken, Aufstieg ohne Burg-oder-Stadt-Sperre, Auftrag mit Text  {"v":[2,1],"n":[2,2],"geh":"string","auf":{"ok":true,"c":{"l":4,"goods":{"stein":40,"werkzeug":15},"gold":300,"total":772}}}
+PASS keine Fehler  []
+11/11
+MESSUNG {"spielerBelagert":{"belagerungen":60,"ausfaelle":26,"anteil":0.43,"bemerkt":14,"ausfallErfolg":18,"geraetVerbrannt":18,"belagererVerlustSchnitt":0.05,"garnisonVerlustMannSchnitt":24.923,"rundeSchnitt":3.769},"computerBelagert":{"belagerungen":60,"ausfaelle":18,"anteil":0.3,"bemerkt":9,"ausfallErfolg":17,"geraetVerbrannt":17,"belagererVerlustSchnitt":0.059,"garnisonVerlustMannSchnitt":20,"rundeSchnitt":3.444}}
+PASS spielerBelagert: Ausfall in etwa jeder dritten bis zweiten langen Belagerung  0.43
+PASS computerBelagert: Ausfall in etwa jeder dritten bis zweiten langen Belagerung  0.3
+PASS alter Spielstand: Belagerung ohne neue Felder geht weiter, danach kein zweiter Ausfall  {"alt":{"lust":0.1512,"geraet":["tow","ram","lad"]},"weg":["tow"],"v":{"feind":54,"eigen":12},"nach":0,"verz":{"tow":3},"lad":true,"fa":"ausfall","gleich":true,"sonst":true,"gar":19,"json":48}
+PASS Ausfallpforte: in der Runde des Ausfalls zählt ihr Abzug nicht zusätzlich  {"fa":"ausfall","gleich":true,"sonst":true}
+PASS Frage an den Belagerer: Berechnen oder Selbst führen
+PASS aus_halten: Lager mit Gerät vor dem Wall  {"seite":0,"geraet":["tow","ram","lad"],"netze":3,"ein":[[0,"w",-120,20],[0,"w",-120,20],[0,"",-99,33],[0,"",-110,40],[0,"w",-120,40],[0,"w",-120,33],[0,"w",-120,40],[0,"w",-120,40],[0,"w",-120,33],[0,"",-121,20],[1,"",-38,42],[1,"",-38,42]]}
+SCHLACHT aus_halten {"sek":76,"phase":"ende","brennt":[],"erg":"sieg","verl":[[0,"Equites I",20,20,0,0],[0,"Equites II",20,20,0,0],[0,"Velites I",33,33,0,8],[0,"Hastati I",40,37,0,5],[0,"Triarii I",40,40,0,0],[0,"Velites II",33,33,0,0],[0,"Triarii II",40,40,0,0],[0,"Hastati II",40,40,0,0],[0,"Velites III",33,33,0,0],[0,"Leibwache des Manius Sempronius",20,20,0,0],[1,"Garnison I",42,36,0,2],[1,"Garnison II",42,35,0,1]]}
+PASS aus_halten: Schlacht endet mit Bericht  "✕ Der Ausfall ist abgewehrt Alles Gerät steht noch. EIGENE VERLUSTE 9 VERLUSTE DES FEINDES 36 Weiter"
+PASS Knopf „Ausfall“ in der belagerten Stadt
+PASS aus_fallen: Lager mit Gerät vor dem Wall  {"seite":1,"geraet":["tow","ram","lad"],"netze":3,"ein":[[0,"",38,37],[0,"",38,37],[0,"",38,37],[1,"w",120,20],[1,"",110,40],[1,"",98,33],[1,"",110,40],[1,"w",120,40],[1,"w",120,33],[1,"w",120,40],[1,"w",120,40],[1,"",121,20]]}
+SCHLACHT aus_fallen {"sek":139,"phase":"ende","brennt":["tow","ram"],"erg":"niederlage","verl":[[0,"Garnison I",37,31,0,2],[0,"Garnison II",37,37,0,1],[0,"Garnison III",37,33,0,2],[1,"Hetairoi",20,20,0,0],[1,"Hypaspisten I",40,37,0,4],[1,"Kretische Bogenschützen I",33,33,0,1],[1,"Hypaspisten II",40,38,0,4],[1,"Phalangiten I",40,40,0,0],[1,"Kretische Bogenschützen II",33,33,0,1],[1,"Phalangiten II",40,40,0,0],[1,"Hypaspisten III",40,40,0,0],[1,"Leibwache des Alexandros der Makedone",20,20,0,0]]}
+PASS aus_fallen: Schlacht endet mit Bericht  "✕ Das Feuer brennt Verbrannt ist: Belagerungsturm Rammbock EIGENE VERLUSTE 36 VERLUSTE DES FEINDES 15 Weiter"
+PASS danach kein zweiter Ausfall
+PASS Berechnen zeigt den Bericht  "✕ Überrascht! Im Lager hat niemand etwas bemerkt. Sturmleitern EIGENE VERLUSTE 36 VERLUSTE DES FEINDES 50 Weiter"
+FAIL keine Fehler  ["Echtzeitschlacht ReferenceError: prof is not defined\n    at Object.bauen (http://localhost:8772/imperium.html?eschlacht=1:6566:14)\n    at netze (http://localhost:8772/imperium.html?eschlacht=1:6166:9)\n    at Object.frame (http://localhost:8772/imperium.html?eschlacht=1:6199:9)\n    at staubSchritt (h","Echtzeitschlacht ReferenceError: prof is not defined\n    at Object.bauen (http://localhost:8772/imperium.html?eschlacht=1:6566:14)\n    at netze (http://localhost:8772/imperium.html?eschlacht=1:6166:9)\n    at Object.frame (http://localhost:8772/imperium.html?eschlacht=1:6199:9)\n    at staubSchritt (h"]
+12/13
+ENDE 1 nach 290 s

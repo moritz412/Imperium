@@ -1,0 +1,15 @@
+Stufe holz 1 {"stufe":1,"tot":false,"hp":98}
+Stufe holz 2 {"stufe":2,"tot":false,"hp":69}
+Stufe holz 3 {"stufe":3,"tot":false,"hp":37}
+Stufe holz 4 {"stufe":4,"tot":true,"hp":0}
+Stufe wall 1 {"stufe":1,"tot":false,"hp":156}
+Stufe wall 2 {"stufe":2,"tot":false,"hp":98}
+Stufe wall 3 {"stufe":3,"tot":false,"hp":48}
+Stufe wall 4 {"stufe":4,"tot":true,"hp":0}
+Stufe wagen 1 {"stufe":1,"tot":false,"hp":143}
+Stufe wagen 2 {"stufe":2,"tot":false,"hp":91}
+Stufe wagen 3 {"stufe":3,"tot":false,"hp":34}
+Stufe wagen 4 {"stufe":4,"tot":true,"hp":0}
+FAIL keine Fehler  ["prof is not defined","prof is not defined","prof is not defined","prof is not defined","prof is not defined"]
+0/1
+ENDE 1 nach 153 s

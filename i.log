@@ -1,0 +1,11 @@
+castrum {"inst":248,"netze":23,"dreiecke":29154,"flammen":0}
+schanze {"inst":251,"netze":21,"dreiecke":42957,"flammen":0}
+palisade {"inst":167,"netze":24,"dreiecke":28179,"flammen":0}
+Fehler 2718 [
+  'prof is not defined',
+  'prof is not defined',
+  'prof is not defined',
+  'prof is not defined',
+  'prof is not defined'
+]
+ENDE 0 nach 150 s
