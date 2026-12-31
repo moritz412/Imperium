@@ -1,0 +1,1 @@
+[{"n": "rueckweg", "c": "node -r ./cloud.js rueckweg_t.js"}, {"n": "staedte", "c": "node -r ./cloud.js staedte_t.js"}, {"n": "wahrz", "c": "node -r ./cloud.js wahrzeichen_t.js"}, {"n": "land", "c": "node -r ./cloud.js land_t.js"}, {"n": "krise", "c": "node -r ./cloud.js krise_t.js"}, {"n": "personen", "c": "node -r ./cloud.js personen_t.js"}]
