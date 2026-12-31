@@ -129,6 +129,7 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
   2. Reiter werden unterwegs abgefangen: `kampfTick` (015) wertet jeden Feind unter 6 m als Kontakt, auch wenn er nicht das Ziel ist.
   3. Schützen halten gegen Speerträger viel zu lange stand, Drücken dauert allgemein zu lange (Moralwerte MV_* in 014).
   4. Wetter in der Freien Schlacht: normal → Schnee → normal lässt den Schnee liegen (098_freie_schlacht, `freiGel`).
+- **v537 (erledigt):** Karte Voelkerwanderung, Bresche, Lagerwall
 - **v536 (erledigt):** Schwachstellen Belagerung
 - **v535 (erledigt):** Voelkerwanderung im Reich, erster Teil
 - **v535 (erledigt):** Voelkerwanderung im Reich und Balance
