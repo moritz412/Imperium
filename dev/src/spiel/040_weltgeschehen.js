@@ -563,7 +563,7 @@ function culturePerTurn(f){
   return Math.round(c*10)/10;
 }
 function victoryHtml(){
-  const f=S.player,n=provsOf(f).length,a=activeCount(),dom=Math.round(n/a*100),last=ep()===EPOCHS.length-1,g=S.fac[f].gold,c=Math.floor(S.culture[f]||0);
+  const f=S.player,n=eroZaehlt(f),a=activeCount(),dom=Math.round(n/a*100),last=ep()===EPOCHS.length-1,g=S.fac[f].gold,c=Math.floor(S.culture[f]||0);
   const bar=(l,v,max,note)=>`<div class="vrow"><div class="vlab"><b>${l}</b><span>${note}</span></div><span class="pbar"><i style="width:${clamp(v/max*100,0,100)}%"></i></span></div>`;
   return`<h3>Siegbedingungen</h3>`+bar('Herrschaft',n,winTarget(),`${n} von ${winTarget()} Orte${last?'':' · gilt im Napoleonischen Zeitalter'}`)
     +bar('Kultur',c,VIC_CULT,`${c.toLocaleString('de-DE')} von ${VIC_CULT.toLocaleString('de-DE')} · +${culturePerTurn(f).toLocaleString('de-DE')} pro Runde`)
@@ -573,7 +573,7 @@ function modsHtml(){const ms=S.mods.filter(m=>m.f===S.player);return ms.length?`
 function checkVictory(){if(scenOn())return;
   if(S.victory)return false;const f=S.player;let type=null,txt='';
   const others=PLAYABLE.filter(x=>x!==f&&alive(x)).length;
-  if((ep()===EPOCHS.length-1&&provsOf(f).length>=winTarget())||(S.turn>10&&others===0)){type='Herrschaft';txt=`${FACTIONS[f].name} beherrscht ${(()=>{const g=CUL_GRP[facCul(f)];return g==='amerika'?'die Neue Welt':g==='orient'?'den Orient und das Mittelmeer':g==='afrika'?'Afrika und das Mittelmeer':g==='indien'?'Indien und den Westen Asiens':g==='steppe'?'die Steppe und ihre Nachbarn':'Europa';})()}.`;}
+  if((ep()===EPOCHS.length-1&&eroZaehlt(f)>=winTarget())||(S.turn>10&&others===0)){type='Herrschaft';txt=`${FACTIONS[f].name} beherrscht ${(()=>{const g=CUL_GRP[facCul(f)];return g==='amerika'?'die Neue Welt':g==='orient'?'den Orient und das Mittelmeer':g==='afrika'?'Afrika und das Mittelmeer':g==='indien'?'Indien und den Westen Asiens':g==='steppe'?'die Steppe und ihre Nachbarn':'Europa';})()}.`;}
   else if((S.culture[f]||0)>=VIC_CULT){type='Kultur';txt=`${FACTIONS[f].name} prägt Kunst, Wissen und Glauben eines ganzen Kontinents.`;}
   if(!type)return false;
   S.victory=type;save(KEY_AUTO);AUDIO.sfx('win');try{achGrant('v_'+type);achWin();}catch(e){}

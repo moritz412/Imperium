@@ -18,6 +18,7 @@ const tTodo=k=>todoItems().some(x=>x.k===k);
 const tErst=f=>provsOf(S.player).find(f);
 // Reihenfolge = Vorrang. ok() liefert null oder {t,z,ico}
 const TIPPS=[
+  {k:'provinz',neu:1,ok:()=>eroAn()&&ep()>=1&&rivals(S.player).some(f=>f!=='horde'&&atWar(S.player,f))&&{t:'Das Land folgt seiner Hauptstadt: Fällt sie, ergeben sich viele Orte.',z:tKnopf(tReich),ico:'heer'}},
   {k:'krise',neu:1,ok:()=>(S.invW&&S.invW.tgt===S.player||S.stm)&&tTodo('inv')&&{t:'Eine Krise naht: Rüste jetzt, sonst trifft sie dich unvorbereitet.',z:tKnopf(T_LAGE),ico:'unruhe'}},
   {k:'ziel',neu:1,ok:()=>rivals(S.player).some(f=>atWar(S.player,f)&&kzOk(S.player,f))&&{t:'Kriegsziel erreicht: Biete Frieden an, bevor der Krieg dich auszehrt.',z:tKnopf(tDip),ico:'export'}},
   {k:'belagern',ok:()=>{const a=S.armies.find(a=>a.f===S.player&&a.st==='belagern');return a&&{t:'Belagerung: Warte auf Leitern und Rammbock, sofortiges Stürmen kostet Männer.',z:tHeer(a),ico:'heer'};}},

@@ -1,6 +1,6 @@
 # Erobern nach Epochen: vom Ort zur Provinz zum Weltreich
 
-30\. Dez. 2026 · Idee von Moritz · Stand: Konzept, nichts davon ist eingebaut
+30\. Dez. 2026 · Idee von Moritz · Stand 31.12.: Etappen 1 bis 3 und Teile von 4 und 5 gebaut (Zweig `erobern3`), Zahlen im Backlog
 
 ## 1. Worum es geht
 

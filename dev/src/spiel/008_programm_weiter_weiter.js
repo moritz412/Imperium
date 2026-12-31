@@ -71,10 +71,10 @@ function gwLv(pi){return(S.prov[pi].b&&S.prov[pi].b.grenzwall)||0;}
 function slotsOf(pi){if(!S)return 3;return(pKind(pi)==='burg'?1:0)+1+lvlOf(pi)+(PROV_DEF[pi].cap?1:0)+(S.prov[pi].sp||0);}
 function demolish(f,pi,k){const P=S.prov[pi];if(P.owner!==f||!(P.b[k]>0)||(P.build&&P.build.k===k))return false;P.b[k]=0;if(P.bep)delete P.bep[k];if(f===S.player)addLog(`${PROV_DEF[pi].name}: ${bName(k)} abgerissen, der Platz ist frei.`,true,'info');return true;}
 function slotsUsed(pi){const P=S.prov[pi],nb=B=>B&&!P.b[B.k]&&BUILDINGS[B.k].kind!=='b'&&!BUILDINGS[B.k].free?1:0;return BKEYS.filter(k=>P.b[k]>0&&!BUILDINGS[k].free).length+nb(P.build)+nb(P.build2);}
-function garMax(pi){return Math.round((pKind(pi)==='burg'?1.5:1)*(fiefOn(pi)?1.5:1)*(ordenSeat(pi)?1.3:1)*(pSway(pi)==='hafenf'?1.25:1)*PROV_DEF[pi].gar*(S.prov[pi].owner==='frei'?1.35:1)*(S.prov[pi].owner!=='frei'&&capitalOf(S.prov[pi].owner)===pi?1.5:1)*(1+0.4*bLv(S.prov[pi],'walls')+0.15*burhLv(pi)+techBonus(S.prov[pi].owner,'gar')));}
-function recMax(pi){return(pSway(pi)==='mark'?1:0)+2+[0,1,2,4][S.prov[pi].b.barracks];}
+function garMax(pi){return Math.round((S.ero&&eroMarktlos(pi)?ERO_MARKT:1)*(pKind(pi)==='burg'?1.5:1)*(fiefOn(pi)?1.5:1)*(ordenSeat(pi)?1.3:1)*(pSway(pi)==='hafenf'?1.25:1)*PROV_DEF[pi].gar*(S.prov[pi].owner==='frei'?1.35:1)*(S.prov[pi].owner!=='frei'&&capitalOf(S.prov[pi].owner)===pi?1.5:1)*(1+0.4*bLv(S.prov[pi],'walls')+0.15*burhLv(pi)+techBonus(S.prov[pi].owner,'gar')));}
+function recMax(pi){return S.prov[pi].bes&&eroBes(pi)?0:(pSway(pi)==='mark'?1:0)+2+[0,1,2,4][S.prov[pi].b.barracks];}
 function noHorse(f,role){if(f==null||!S.fac||!S.fac[f]||facCul(f)!=='indigen'||ep()>3)return false;if(role==='cav'){try{if(amkHorseOn(f))return false;}catch(e){}}if(role!=='art'&&ep()===3&&facPid(f)==='mapuche')return false;return true;}
-function canRecruit(f,pi,role,v){if((role==='cav'||role==='art')&&noHorse(f,role))return false;const V=v&&VARIANTS[v];if(seltenVoll(f,v))return false;if(V&&S.prov[pi].b.barracks<(V.bar||1))return false;if(role==='art')return S.prov[pi].b.barracks>=2;return role!=='cav'||S.prov[pi].b.barracks>0;}
+function canRecruit(f,pi,role,v){if(S.prov[pi].bes&&eroBes(pi))return false;if((role==='cav'||role==='art')&&noHorse(f,role))return false;const V=v&&VARIANTS[v];if(seltenVoll(f,v))return false;if(V&&S.prov[pi].b.barracks<(V.bar||1))return false;if(role==='art')return S.prov[pi].b.barracks>=2;return role!=='cav'||S.prov[pi].b.barracks>0;}
 // Rüstung (25.12.): Truppen kosteten in jeder Epoche gleich viel, große Reiche konnten 1792 aus einer Rundeneinnahme 36 Einheiten zahlen. Preis steigt je Epoche und mit der Reichsgröße (ab 12 Provinzen), Sold schwächer. Geschichten bleiben unverändert
 const RUEST_P=[1,1.1,1.3,1.75,2],RUEST_S=[1,1,1.15,1.35,1.55];
 function ruest(f,sold){if(!S||S.scen||!S.fac[f])return 1;const g=Math.min(.75,.015*Math.max(0,provsOf(f).length-12));return sold?RUEST_S[ep()]*(1+g*.7):RUEST_P[ep()]*(1+g);}
@@ -152,6 +152,7 @@ function orderParts(pi){
   const n=verwN(f),cp=adminCap(f);if(n>cp)parts.push(['Über der Verwaltungsgrenze',-Math.min(4+Math.max(0,ep()-2),Math.round((n-cp)*3)/10)]);{const ao=armyOver(f);if(ao)parts.push(['Zu viele Heere im Feld',-Math.min(3,ao*0.5)]);}
   {const go=govOrd(pi);if(go)parts.push(['Statthalter der Provinz',go]);}
   {const h=holyCount(f);if(h)parts.push(['Heilige Stätten',Math.min(2,h)]);}
+  if(P.bes&&eroBes(pi))parts.push(['Fremde Besatzung',-1]);
   if(regionHeld(f,PROV_DEF[pi].reg))parts.push(['Provinz vereint',1]);
   parts.push(...titleOrderParts(f,pi));
   {const E=S.fac[f].eco;if(E&&typeof zsAn==='function'&&zsAn(pi)){parts.push(...zsParts(pi));if(E.iso&&E.iso.includes(pi))parts.push(['Abgeschnitten',-1]);}else if(E){const fr=E.isoFr&&E.isoFr[pi]!=null?E.isoFr[pi]:E.foodR;if(fr<0.8&&!noHunger(pi))parts.push(['Hunger',-2]);if(E.iso&&E.iso.includes(pi))parts.push(['Abgeschnitten',-1]);{const h=shInit(P),su=P.sup;if(su){if(h.c>0.1){if(su.c>=0.9)parts.push([tierName(1)+' versorgt',1]);else if(su.c<0.5)parts.push([tierName(1)+' unzufrieden',-1]);}if(h.n>0.05&&(f!==S.player||lvlOf(pi)>=4)){if(su.n>=0.9)parts.push([tierName(2)+' versorgt',1]);else if(su.n<0.5)parts.push([tierName(2)+' unzufrieden',-2]);}}}}}
@@ -213,6 +214,8 @@ PKREG.pk_n2=(
 // v524 (30.12.): Belagerung: naechtlicher Ausfall der Besatzung mit Schlacht im Lager, Mauern unterminieren und Gegenmine, Reisigdamm vor dem Tor
 // v525 (30.12.): Wirtschaft: Adel stellt erst in Grossstaedten Ansprueche, Waffenstadt versorgt das ganze Reich mit Werkzeug und Pulver, Stadtseite nennt ein Mittel das wirklich hilft
 // v526 (30.12.): Ladeschirm: schwarz mit goldenem Schriftzug und gluehender Muenze
+// v527 (30.12.): Stadtseite sagt wo der Aufstieg kommt und warum er noch nicht geht, grosse Staedte der Antike beginnen als Stadt, neue Stadtansichten und Kinderportraets
+// v528 (30.12.): Belagerung: Uebergabe aushandeln, doppelter Ring, Scheinflucht, Bautrupps, Gemaelde. Erobern nach Epochen: mit der Hauptstadt faellt die Provinz, besetztes Land, Frieden mit ganzen Provinzen
 const KU_LISTE={korea:'conq:amn denker:amn erbstreit:amn ernte:amn feldherr:amn feuer:amn gelehrte:amn haendler:amn heirat:amn krank:amn lost:amn revolt:amn seuche:amn soeldner:amn thron:amn triumph:amn ueberfall:amn unrest:amn',
   sea:'conq:amn denker:amn erbstreit:amn ernte:amn feldherr:amn feuer:amn gelehrte:amn haendler:amn heirat:amn krank:amn lost:amn revolt:amn seuche:amn soeldner:amn thron:amn triumph:amn ueberfall:amn unrest:amn',
   na:'conq:amn denker:amn erbstreit:amn ernte:amn feldherr:amn feuer:amn gelehrte:amn haendler:amn heirat:mn krank:mn lost:amn revolt:amn seuche:amn soeldner:amn thron:amn triumph:amn ueberfall:amn unrest:amn',
@@ -234,6 +237,8 @@ const KV_LISTE={afrika:'conq:amn ernte:amn feldherr:amn lost:amn revolt:amn seuc
   orient:'conq:amn ernte:amn feldherr:amn lost:amn revolt:amn seuche:amn soeldner:amn ueberfall:amn unrest:amn denker:amn feuer:amn triumph:amn heirat:amn',
   steppe:'conq:mn ernte:mn feldherr:amn lost:amn revolt:mn seuche:mn soeldner:amn ueberfall:n unrest:mn denker:amn feuer:amn triumph:amn krank:a'};
 for(const[q,L]of[['pk_ku_',KU_LISTE],['pk_kv_',KV_LISTE]])for(const r in L)PKREG[q+r]=L[r].split(' ').flatMap(x=>{const[e,z]=x.split(':');return[...z].map(q=>`ev_${e}_${r}_${q}1`);});
+// 31.12.: gemalte Seiten zu Belagerung und Reiterlist (belBild in 119)
+PKREG.pk_belag3=['ausfall','ausfall_wehr','mine','mine_einsturz','uebergabe','uebergabe_rat','doppelring','scheinflucht'].flatMap(m=>['a1','m1','n1','nap','orient_m1','ostasien_m1','indien_m1'].filter(s=>m!=='scheinflucht'||s!=='nap').map(s=>`ev_${m}_${s}`));
 const PKOF={},PKU={},PKST={};for(const p in PKREG)for(const n of PKREG[p])PKOF[n]=p;
 try{Object.assign(IMGLIB,{"ev_gegenkoenig":["a1","m1","n1"],"ev_grenzmark":["a1","m1","n1"],"ev_putsch":["m1","n1"],"ev_statthalterkrone":["a1","m1","n1"],"ev_triumph":["a1","m1","n1"],"ev_zeitenwende":["x1"],"vm_aegyptisch":["x1"],"vm_afrikanisch":["x1"],"vm_arabisch":["x1"],"vm_berber":["x1"],"vm_britisch":["x1"],"vm_chinesisch":["x1"],"vm_germanisch":["x1"],"vm_griechisch":["x1"],"vm_iberisch":["x1"],"vm_indisch":["x1"],"vm_kaukasisch":["x1"],"vm_keltisch":["x1"],"vm_latein":["x1"],"vm_nordisch":["x1"],"vm_persisch":["x1"],"vm_punisch":["x1"],"vm_semitisch":["x1"],"vm_slawisch":["x1"],"vm_steppe":["x1"],"vm_thrakisch":["x1"]});}catch(e){}
 Object.assign(IMGLIB,{ev_glaubensbund:['x1'],ev_glaubenswelle:['x1'],ev_hausgesetz:['x1'],ev_soeldner_meuterei:['x1'],ev_westfalen:['x1'],war_feldzug:['x1'],war_soeldner:['a1','m1','n1'],war_musterung:['a1','m1','n1'],war_triumph:['a1','m1','n1'],war_frieden:['a1','m1','n1'],war_tross:['x1']});

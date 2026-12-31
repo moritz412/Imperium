@@ -194,6 +194,7 @@ function integrateVassal(lord,v){const d=dip(lord,v);
 const BUND_MAX=()=>2+Math.floor(ep()/2),bundZahl=f=>rivals(f).filter(x=>{const d=dip(f,x);return d.st==='ally'&&!d.vas;}).length;// KI-Reiche: wenige feste Bündnisse statt Blöcke aus allen
 // Frieden zwischen KI-Reichen hat einen Preis (v284): Der Verlierer beugt sich, tritt Land ab oder zahlt; ohne klaren Sieger bleibt es beim Handschlag
 function kiFrieden(f,e){const ws=warScore(f,e),W=ws>=0?f:e,L=ws>=0?e:f,s=Math.abs(ws),d=dip(f,e),kennt=knows(W)||knows(L);
+  if(s>=20&&eroAn()&&eroKiFriede(W,L,s,kennt))return;
   if(s>=20){const ratio=warPower(W)/Math.max(1,warPower(L)),n=provsOf(L).length;
     if(s>=35&&ratio>=1.8&&n<=6&&n<provsOf(W).length&&!lordOf(L)&&!lordOf(W)&&!vassalsOf(L).length&&Math.random()<(wesHat(L,'stolz')?.3:.65)){makePeace(W,L);makeVassal(W,L);if(kennt)addLog(`${FACTIONS[L].name} verliert den Krieg und schwört ${FACTIONS[W].name} die Treue.`,false,'info');return;}
     const pi=s>=30&&n>=3?cedeCands(W,L).sort((a,b)=>(S.prov[b].flipFrom===W)-(S.prov[a].flipFrom===W))[0]:null;
@@ -209,7 +210,7 @@ function aiVassals(f){try{kiAbfall(f);}catch(e){console.warn('Abfall',e);}
     if(d.st==='war'||d.vas||!sharesBorder(f,g))continue;
     if(warPower(f)/Math.max(1,warPower(g))>=3&&Math.random()<0.05){makeVassal(f,g);break;}
   }
-  if(!isHumanP(f))for(const v of vassalsOf(f)){const d=dip(f,v);if(S.scen||S.mp?S.turn-d.vasT>=15&&Math.random()<0.12:S.turn-d.vasT>=30&&provsOf(v).length<=2&&relation(f,v)>=25&&Math.random()<0.03)integrateVassal(f,v);}
+  if(!isHumanP(f))for(const v of vassalsOf(f)){const d=dip(f,v);if(S.scen||S.mp?S.turn-d.vasT>=15&&Math.random()<0.12:S.turn-d.vasT>=30&&provsOf(v).length<=2&&relation(f,v)>=25&&Math.random()<0.03||!S.scen&&!S.mp&&S.turn-d.vasT>=12&&provsOf(v).length<=4&&!isHumanP(v)&&Math.random()<kiE('vasall')&&kiGross(f))integrateVassal(f,v);}
 }
 // KI-Bewertung eines Angebots von p an ai
 function aiEval(ai,p,type,o={}){
@@ -219,7 +220,7 @@ function aiEval(ai,p,type,o={}){
   const d=dip(ai,p),rel=relation(ai,p),ratio=warPower(p)/Math.max(1,warPower(ai));
   if(type==='peace'){
     if(d.warT<2)return{ok:false,why:'Der Krieg hat gerade erst begonnen.'};
-    let sc=rel/20+Math.min(4,d.warT/3)+(ratio-1)*3+(o.gold||0)/80+(o.pay||0)/8-(o.get||0)/6-(o.cede!=null?1.6+0.5*lvlOf(o.cede):0)+(o.give!=null?2.2+0.6*lvlOf(o.give):0)+Math.min(3.5,1.2*((d.won&&d.won[ai])||0))+(o.cong?1.5:0)+Math.max(0,wwOf(ai)-30)/20-warScore(ai,p)/30+wesFrieden(ai,p,o)+(KZ_AN&&d.zg?(kzOk(ai,p)?1.4:0)+(kzOk(p,ai)?1.4:0):0);
+    let sc=rel/20+Math.min(4,d.warT/3)+(ratio-1)*3+(o.gold||0)/80+(o.pay||0)/8-(o.get||0)/6-(o.cede!=null?1.6+0.5*lvlOf(o.cede):0)-(o.prv?eroPreis(o.prv,ai,p):0)+(o.gprv?eroGabe(o.gprv,p):0)+(o.give!=null?2.2+0.6*lvlOf(o.give):0)+Math.min(3.5,1.2*((d.won&&d.won[ai])||0))+(o.cong?1.5:0)+Math.max(0,wwOf(ai)-30)/20-warScore(ai,p)/30+wesFrieden(ai,p,o)+(KZ_AN&&d.zg?(kzOk(ai,p)?1.4:0)+(kzOk(p,ai)?1.4:0):0);
     return sc>1?{ok:true,m:sc-1}:{ok:false,m:sc-1,why:warScore(ai,p)>=20?`${FACTIONS[ai].name} liegt im Krieg vorn (Kriegsstand ${warScore(ai,p)}) und verlangt mehr.`:ratio<0.9?`${FACTIONS[ai].name} glaubt, den Krieg zu gewinnen.`:`${FACTIONS[ai].name} will mehr für den Frieden.`};
   }
   if(type==='ally'){
@@ -287,21 +288,21 @@ function aiDiplomacy(f){if(f==='horde')return;try{warPendRound(f);}catch(er){con
   aiVassals(f);try{aiDemand(f);}catch(e){console.warn('Forderung',e);}
   const myP=warPower(f),wars=rivals(f).filter(x=>atWar(f,x));
   for(const e of wars){
-    const d=dip(f,e);if(d.warT<4)continue;
+    const d=dip(f,e);if(d.warT<4)continue;if(kiFern(f,e,d)){makePeace(f,e);continue;}
     const losing=myP<warPower(e)*0.8;
-    const sated=(((d.won&&d.won[f])||0)>=2||KZ_AN&&kzOk(f,e))&&d.warT>=4,wF=clamp(1+wesSum(f,'fr'),.4,1.7);
+    const sated=(kiSatt(f,e,(d.won&&d.won[f])||0)||KZ_AN&&kzOk(f,e))&&d.warT>=4,wF=clamp(1+wesSum(f,'fr'),.4,1.7);
     const tired=wwOf(f)>=60&&Math.random()<0.35*wF;if(!(losing||tired||(sated&&Math.random()<0.4*wF)||(d.warT>15&&Math.random()<0.2*wF)))continue;
     if(isHumanP(e)&&!metBy(e,f)){d.st='peace';d.warT=0;d.truce=6;continue;}
-    if(isHumanP(e)){if(S.turn-d.prop>=5&&!(e===S.player&&rmKeinFriede(f))){d.prop=S.turn;const wsc=warScore(f,e),g=(losing||wsc<=-30)?Math.min(150+Math.max(0,-wsc),Math.floor(S.fac[f].gold*(wsc<=-50?0.45:0.3))):0;S.props.push({from:f,to:e,type:'peace',gold:g});}}
-    else if(!isHumanP(f)&&!S.mp&&!S.scen)kiFrieden(f,e);else if(aiEval(e,f,'peace').ok)makePeace(f,e);
+    if(isHumanP(e)){if(S.turn-d.prop>=5&&!(e===S.player&&rmKeinFriede(f))){d.prop=S.turn;const wsc=warScore(f,e),g=(losing||wsc<=-30)?Math.min(150+Math.max(0,-wsc),Math.floor(S.fac[f].gold*(wsc<=-50?0.45:0.3))):0;S.props.push({from:f,to:e,type:'peace',gold:g,prv:wsc<=-ERO_KLAR?eroAngebot(e,f):undefined});}}
+    else if(!isHumanP(f)&&!S.mp&&!S.scen){if(!kiHart(f,e))kiFrieden(f,e);}else if(aiEval(e,f,'peace').ok)makePeace(f,e);
   }
-  if(wars.length<2&&S.turn>=4&&wwOf(f)<50){// kriegsmüde Reiche fangen keinen neuen Krieg an
+  if(kiKriegFrei(f,wars)&&S.turn>=4&&wwOf(f)<kiMuede(f)){// kriegsmüde Reiche fangen keinen neuen Krieg an
     for(const e of rivals(f)){
       const d=dip(f,e);if(d.st!=='peace'||d.truce>0||!sharesBorder(f,e))continue;
-      if(isHumanP(e)&&S.turn<8)continue;
+      if(isHumanP(e)&&(S.turn<8||wars.length>=2))continue;
       if(d.nap>S.turn)continue;
       if(relation(f,e)>=15)continue;
-      const sc=warMood(f,e,myP);if(sc>1.8&&Math.random()<0.12*wesMul(f,'ch')){if(e===S.player&&!S.mp&&sc-grollWar(f,e,cbOf(f,e).length>0)<=1.8){if(S.turn-(S.grollWarT??-99)<6||pk1Busy(f)||pk1Cap())continue;S.grollWarT=S.turn;}if(isHumanP(e)&&!S.mp&&warWarnDelay()>0){if(!warPendOf(f,e))warThreat(f,e);}else declareWar(f,e);break;}
+      const sc=warMood(f,e,myP)+kiLust(f,e);if(sc>1.8&&Math.random()<0.12*wesMul(f,'ch')*(kiLust(f,e)?kiE('mut')||1:1)){if(e===S.player&&!S.mp&&sc-grollWar(f,e,cbOf(f,e).length>0)<=1.8){if(S.turn-(S.grollWarT??-99)<6||pk1Busy(f)||pk1Cap())continue;S.grollWarT=S.turn;}if(isHumanP(e)&&!S.mp&&warWarnDelay()>0){if(!warPendOf(f,e))warThreat(f,e);}else declareWar(f,e);break;}
     }
   }
   let gbTry=false;
@@ -358,7 +359,7 @@ function showProposals(done){
   if(p.type==='dem'){showDemand(p,done);return;}
   if(p.type==='gbhelp'){showGbHelp(p,done);return;}
   if(p.type==='dane'){showDane(p,done);return;}
-  const txt=p.type==='peace'?`${F.name} bietet Frieden an${p.gold?` und zahlt ${p.gold} Gold`:''}. Danach gilt 10 Runden Waffenstillstand.`:p.type==='ally'?`${F.name} schlägt ein Bündnis vor. Verbündete verteidigen sich gegenseitig.`:p.type==='nap'?`${F.name} schlägt einen Nichtangriffspakt für 20 Runden vor.`:p.type==='gb'?`${F.name} schlägt einen Glaubensbund vor (${relName(facRel(p.from))}). Beziehung +6. Wird einer von euch angegriffen, kann er den anderen um Goldhilfe bitten.`:`${F.name} schlägt ein Handelsabkommen vor. Beide Reiche verdienen jede Runde Gold.`;
+  const txt=p.type==='peace'?`${F.name} bietet Frieden an${p.gold?` und zahlt ${p.gold} Gold`:''}${p.prv?`. Dafür erhältst du ${p.prv.map(r=>REG[r].name).join(' und ')}`:''}. Danach gilt 10 Runden Waffenstillstand.`:p.type==='ally'?`${F.name} schlägt ein Bündnis vor. Verbündete verteidigen sich gegenseitig.`:p.type==='nap'?`${F.name} schlägt einen Nichtangriffspakt für 20 Runden vor.`:p.type==='gb'?`${F.name} schlägt einen Glaubensbund vor (${relName(facRel(p.from))}). Beziehung +6. Wird einer von euch angegriffen, kann er den anderen um Goldhilfe bitten.`:`${F.name} schlägt ein Handelsabkommen vor. Beide Reiche verdienen jede Runde Gold.`;
   if((p.type==='peace'&&d.st!=='war')||(p.type==='ally'&&d.st!=='peace')||(p.type==='nap'&&(d.st==='war'||d.nap>S.turn))||(p.type==='gb'&&!gbCan(p.from,me).ok)||(p.type==='trade'&&(d.trade||d.st==='war'||tradeCount(me)>=tradeSlots(me)||tradeCount(p.from)>=tradeSlots(p.from)))){showProposals(done);return;}
   revealFaction(p.from);
   showModal(`${p.type==='gb'?heroOr('ev_glaubensbund','dip_buendnis',S.turn+'_'+p.from):heroHtml({peace:'dip_frieden',ally:'dip_buendnis',nap:'dip_buendnis',trade:'dip_handel'}[p.type]||'dip_buendnis',S.turn+'_'+p.from,false)}<h2>${hum?`Angebot von ${esc(F.name)}`:`Eine Gesandtschaft`}</h2><p class="sub">${hum?'Mitspieler · ':esc(F.name)+' · '}Beziehung ${fmtNum(relation(p.from,me))}</p><p>${esc(txt)}</p>${propContext(p.from)}`,[
@@ -366,7 +367,7 @@ function showProposals(done){
     ...(hum||S.mp?[]:[{label:'Verhandeln',fn:()=>{tischVon(p);showProposals(done);}}]),
     {label:'Ablehnen',fn:()=>{relAdd(p.from,me,-5,'Angebot abgelehnt');if(hum)addLog(`${FACTIONS[me].name} lehnt dein Angebot ab (${{peace:'Frieden',ally:'Bündnis',trade:'Handel',nap:'Nichtangriffspakt',gb:'Glaubensbund'}[p.type]}).`,true,'bad',p.from);showProposals(done);}},
     {label:'Annehmen',cls:'primary',fn:()=>{
-      if(p.type==='peace')makePeace(p.from,me,p.gold?{gold:{from:p.from,to:me,amt:Math.min(p.gold,S.fac[p.from].gold)}}:null);
+      if(p.type==='peace')makePeace(p.from,me,p.gold?{gold:{from:p.from,to:me,amt:Math.min(p.gold,S.fac[p.from].gold)}}:null),p.prv&&eroAbtreten(p.from,me,p.prv);
       else if(p.type==='ally')makeAlliance(p.from,me);else if(p.type==='gb')makeGB(p.from,me);else if(p.type==='nap'){d.nap=S.turn+20;d.rel+=5;addLog(`Nichtangriffspakt zwischen ${F.name} und ${FACTIONS[me].name} für 20 Runden.`,true,'good');}else setTrade(p.from,me,true);
       AUDIO.sfx('tech');refreshOwnership();refresh();showProposals(done);}}]);
 }

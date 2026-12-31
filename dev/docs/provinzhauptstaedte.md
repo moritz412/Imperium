@@ -2,7 +2,7 @@
 
 31\. Dez. 2026 · zu `konzept_eroberung_epochen.md`, Etappe 1 · Daten: `dev/src/spiel/081b_provinzen.js` (`PROV_SITZ`, `provSitz`, `provHaupt`)
 
-Die Auswahl ist aus dem Gedächtnis getroffen, nicht gegen Quellen geprüft. Die Spalte „Zweifel“ nennt die strittigen Fälle.
+Die Auswahl ist aus dem Gedächtnis getroffen. Die Spalte „Zweifel“ nennt die strittigen Fälle; fünf davon wurden am 31.12. nachgesehen (Abschnitt „Nachgesehen“), die übrigen nicht.
 Stand des Spiels: 77 Provinzen, 519 Orte (das Konzept nennt 91 und 560).
 
 ## Wie der Sitz gilt
@@ -38,7 +38,7 @@ Die Namen sind die Ortsnamen der Epoche. „–“ = Provinz noch ohne Orte.
 | Pannonien und Alpen | Carnuntum | Vindobona | Buda | Wien | Wien | Carnuntum, später Wien; im Mittelalter Buda | Völkerwanderung: kein klarer Ort |
 | Südgallien | Narbo | Tolosa | Toulouse | Lyon | Lyon | Narbo (Gallia Narbonensis), Toulouse (Westgoten), Lyon | Antike: Massalia |
 | Mittelgallien | Bibracte | Burdigala | Bordeaux | Bordeaux | Bordeaux | Bibracte und Augustodunum, dann Bordeaux (Aquitanien) | Antike und Völkerwanderung mehrere Kandidaten |
-| Nordgallien | Titelberg | Lutetia | Paris | Paris | Paris | Trier in der Antike, ab den Franken Paris | Antike: Reims |
+| Nordgallien | Durocortorum | Lutetia | Paris | Paris | Paris | Reims, Hauptstadt der Remer und der Gallia Belgica; ab den Franken Paris |  |
 | Osthispanien | Tarraco | Toletum | Toledo | Madrid | Madrid | Tarraco (Hauptstadt der Tarraconensis), dann Toledo und Madrid | Mittelalter: Barcelona |
 | Südhispanien | Gades | Hispalis | Córdoba | Sevilla | Sevilla | Gades; westgotisch Sevilla; Córdoba im Kalifat; Sevilla | Antike: Corduba |
 | Westhispanien | Scallabis | Bracara | Lissabon | Lissabon | Lissabon | Olisipo; Bracara als Sitz der Sueben; Lissabon | Antike: eher Emerita, fehlt |
@@ -96,3 +96,15 @@ Die Namen sind die Ortsnamen der Epoche. „–“ = Provinz noch ohne Orte.
 | Dsungarei und Turfan | – | Gaochang | Qocho | Turfan | Ürümqi | Turfan; um 1800 Ürümqi |  |
 | Festland-Südostasien | Vyadhapura | Vyadhapura | Yasodharapura | Ayutthaya | Bangkok | Angkor und die Vorgänger, dann Ayutthaya und Bangkok | Völkerwanderung: Champa |
 | Inselwelt Südostasiens | – | Palembang | Medang | Malakka | Batavia | Palembang (Srivijaya), Trowulan (Majapahit), Malakka, Batavia |  |
+
+## Nachgesehen (31.12.)
+
+Gelesen wurde je ein Artikel der englischen Wikipedia, keine Fachliteratur.
+
+| Provinz | Frage | Ergebnis | Folge | Quelle |
+| --- | --- | --- | --- | --- |
+| Nordgallien, Antike | Titelberg oder Reims | Durocortorum war Vorort der Remer und wurde unter Augustus Hauptstadt der Gallia Belgica | geändert auf Reims (`remer`) | [Durocortorum](https://en.wikipedia.org/wiki/Durocortorum) |
+| Südhispanien, Antike | Gades oder Corduba | Corduba war Hauptstadt der Hispania Ulterior (197 bis 19 v. Chr.) | bleibt Gades: Der Ort heißt im Spiel in der Antike Castulo, Corduba erst ab dem Mittelalter | [Hispania Ulterior](https://en.wikipedia.org/wiki/Hispania_Ulterior) |
+| Anatolien, Frühe Neuzeit | Konya oder Ankara | Sitz der Provinz Anatolien war zuerst Ankara, ab dem späten 15. Jh. Kütahya | bleibt Konya: Ankara war da nicht mehr Sitz | [Anatolia Eyalet](https://en.wikipedia.org/wiki/Anatolia_Eyalet) |
+| Hellas, Frühe Neuzeit und Napoleon | Korinth, Athen | Korinth war erster Sitz der osmanischen Morea (ab 1458–1460), danach mehrere Wechsel, ab 1786 Tripolitza | Korinth bestätigt; Tripolitza fehlt als Ort, Athen bleibt | [Morea Eyalet](https://en.wikipedia.org/wiki/Morea_Eyalet) |
+| Illyrien, Frühe Neuzeit und Napoleon | Skopje oder Sarajevo | Sitz Bosniens wechselte zwischen Sarajevo, Banja Luka und Travnik | bleibt Skopje: Keiner der drei ist im Spiel ein Ort | [Bosnia Eyalet](https://en.wikipedia.org/wiki/Bosnia_Eyalet) |

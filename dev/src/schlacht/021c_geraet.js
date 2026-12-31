@@ -14,7 +14,8 @@ var GER=WA?(()=>{
     if(BU){const bz0=BU.P.bruecke.nach[2];park=(dz,vor)=>{const bz=bz0+dz;return BU.toW(SW.linie(bz)+(vor||2),bz);};}
     else{const P=RI?-40:-52;park=s=>RI?RI.pos(s,P).slice():[s,wandZ(P)];}
     if(WA.ram&&!WA.nz){const p=park(0);leg('ram',p[0],p[1]);}
-    if(WA.lad){const n=BU?Math.max(1,BU.WERTE.ST.filter(Boolean).length):4;for(let k=0;k<n;k++){const p=BU?park((k?-1:1)*(12+k*2),3):park(17+k*11);leg('lad',p[0],p[1]);}}
+    if(WA.lad){const nl=GEL.mauer&&GEL.mauer.geraet&&GEL.mauer.geraet.nlad||0,st=BU&&Math.max(1,BU.WERTE.ST.filter(Boolean).length),n=BU?(nl?Math.min(st,nl):st):nl||4;   // nlad: so viele Leitern wurden gebaut
+      for(let k=0;k<n;k++){const p=BU?park((k?-1:1)*(12+k*2),3):park(n>4?14+k*8:17+k*11);leg('lad',p[0],p[1]);}}
     if(WA.tow){const p=BU?park(0):park(-24);leg('tow',p[0],p[1]);}
     if(BRE&&BRE.gr.length)for(let k=0;k<2;k++){const g=BRE.gr[0],bz=g.L.z+(k?9:-9);const w=BU.toW(SW.linie(bz)+4,bz);leg('fasch',w[0],w[1]);}
   };

@@ -506,7 +506,7 @@ function schritt(dt){
     schlachtZ+=dt;
     tickAcc+=dt;
     while(tickAcc>=TICK){tickAcc-=TICK;kampfTick(TICK);}
-    verstTick();punktTick(dt);
+    verstTick();punktTick(dt);finteTakt(dt);
     kiAcc+=dt;
     if(kiAcc>=.5){kiAcc=0;if(LAU&&LAU.an)lauerTick();for(const u of U){if(LAU&&(LAU.an||u.side===1&&schlachtZ<LAU.bis))continue;if(u.side===1&&KI_IV>.5){u.kiW+=.5;if(u.kiW<KI_IV-1e-6)continue;u.kiW=0;}ki(u);}}
     if(schlachtZ>90*ZK&&(aufT_+=dt)>4){aufT_=0;for(const s of[0,1]){if(!KIS[s]||REG&&!REG.kino||WA&&s!==angr()||U.some(u=>u.side===s&&u.state==='wartet'))continue;let m=0,n=0,g=0;for(const u of U){if(u.side===s){n+=u.np;if(!gone(u)&&u.state!=='flieht')m+=u.strength;}else if(!gone(u)&&u.state!=='flieht')g+=u.strength;}
