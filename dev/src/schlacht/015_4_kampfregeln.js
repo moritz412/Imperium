@@ -692,7 +692,7 @@ function kampfTick(dt){
     if(sCool[i]>0)sCool[i]-=dt;
     sRet[i]-=dt;sBackT[i]-=dt;
     const act=sAct[i];
-    if((u.fern||u.muske)&&(!u.art||artSchuetze(u,i)))u.munS+=sAmmo[i];   // Geschütz: nur der Vorrat des Richtschützen ist wirklich verschießbar (31.12.)
+    if((u.fern||u.muske)&&(!u.art||(u.ein.epoche|0)<3||artSchuetze(u,i)))u.munS+=sAmmo[i];   // Pulvergeschütz: nur der Vorrat des Richtschützen ist wirklich verschießbar (31.12.; ältere Geschütze wie bisher, Epochen 0–2 bleiben unverändert)
     if(act===A_WURF){
       sAT[i]+=dt;
       if(sPh[i]===0&&sAT[i]>=sHitT[i]){sPh[i]=1;abwurf(i);}
