@@ -187,8 +187,8 @@ function doEpoch(){
   try{if(!S.mp){const B=chronBook();B.story=!!(S.story&&S.story[S.player]&&S.story[S.player].done);try{const o=bkOwnSnap();if(o)B.own=o;}catch(e){}S.books=S.books||[];S.books.push(B);S.bookShow=B;S.chronStart=null;S.chronStart=null;}}catch(e){console.warn('Chronik',e);}
   for(const P of S.prov){if(!P.b)continue;P.bep=P.bep||{};for(const k in BNAMES)if((P.b[k]||0)>0&&P.bep[k]==null)P.bep[k]=ep();}
   const e=ep()+1,y0=S.year;S.epoch=e;S.epochTurn=S.turn;S.epGrace=null;S.year=EPOCHS[e].year;try{if(!S.mp){S.chronStart=chronSnap();chronAdd('epoch',`Beginn des Zeitalters ${EPOCHS[e].name}`);}}catch(er){}
-  try{dynJump(S.year-y0);}catch(er){console.warn('Generationen',er);}
-  dissolveHorde();const news={e,provs:[],spawned:[],changes:[],choice:null};
+  try{generationenNeu(S.year-y0);dynJump(S.year-y0);}catch(er){console.warn('Generationen',er);}
+  dissolveHorde();const news={e,jahre:Math.round(S.year-y0),provs:[],spawned:[],changes:[],choice:null};
   if(S.known)REGION_LIST.forEach(R=>{if(R.provs.some(i=>S.prov[i].owner===S.player))R.provs.forEach(i=>S.known[i]=true);});
   PROV_DEF.forEach((d,i)=>{if(d.ep===e&&!(COFF&&COFF[i])){const P=S.prov[i];Object.assign(P,{act:true,owner:'frei',gar:d.gar,rec:2,pop:1,unrest:0,build:null,rebel:0});P.b={farm:1,market:d.tax>=24?1:0,barracks:0,temple:0,walls:d.gar>=14?1:0};for(const k of [...BKEYS,...EKEYS])if(P.b[k]==null)P.b[k]=0;if(P.spec==null)P.spec=1;news.provs.push(i);}});
   refreshAdj();
@@ -223,7 +223,7 @@ function doEpoch(){
     const opts=successorOptions(f,RESV);if(!opts.length)continue;if(!isHumanP(f)&&AM_KEEP.has(S.fac[f].people))continue;if(isHumanP(f))opts.forEach(o=>RESV.add(o));
     const old=FACTIONS[f].name,oldP=S.fac[f].people;
     if(isHumanP(f)){(news.chBy=news.chBy||{})[f]={choice:opts.slice(),keep:oldP};news.changes.push([old,f]);if(f===S.player){news.choice=opts.slice();news.keep=oldP;}continue;}
-    S.fac[f].people=opts[0];applyPeople(f);S.fac[f].was=old;
+    S.fac[f].people=opts[0];applyPeople(f);S.fac[f].was=old;if(spFrei())try{neuesVolkHof(f);}catch(er){console.warn('Neues Haus',er);}
     news.changes.push([old,f]);
     if(f!==S.player)addLog(`${old} wird zu ${FACTIONS[f].name}.`,false,'info');
   }

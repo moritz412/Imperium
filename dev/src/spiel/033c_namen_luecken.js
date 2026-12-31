@@ -54,7 +54,7 @@ function bildCul(f){let c=null;try{c=facCul(f);const B=!fremdCul(f)&&BILD_CUL[fa
 /* ===================== Personen der Startwelten (31.12.) =====================
    Familien und Feldherren in saves/w1–w4 wurden vor den Namen je Volk (v367) gespeichert: „Hannibal der Magonide“ führte 922 die Fatimiden, „Attila Noyan“ die Ungarn.
    Beim Start einer Welt bekommt jeder, dessen Name nicht in den Vorrat seines Volkes passt, einen passenden. Die historischen Herrscher bleiben, laufende Spielstände auch. */
-function namenVorrat(f,e){e=e==null?ep():e;const c=facCul(f),v=vnPool(f,e);if(v)return v;let k=c==='japanisch'?(e<=1?'jp0':'jp2'):c==='chinesisch'?(e<=1?'cn0':'cn2'):c==='koreanisch'?'kr':null;if(c==='suedostasiatisch'){k=asiaSub(f);if(k==='ml'&&e<=2)k='ml0';}
+function namenVorrat(f,e){e=e==null?ep():e;const c=facCul(f),v=vnPool(f,e);if(v)return v.k?Object.assign({},v,{m:[...new Set(v.m.concat(v.k))]}):v;let k=c==='japanisch'?(e<=1?'jp0':'jp2'):c==='chinesisch'?(e<=1?'cn0':'cn2'):c==='koreanisch'?'kr':null;if(c==='suedostasiatisch'){k=asiaSub(f);if(k==='ml'&&e<=2)k='ml0';}
   if(k)return k==='th'&&e<=2?{m:ASN_L.th.m.concat(ASN_L.th0.m),f:ASN_L.th.f}:ASN_L[k];const P=cpool(f,e);if(!satrapOf(f)&&!habOf(f))return P;
   const h=habOf(f),q=P||{m:[],f:[]};return{m:(h?HAB_M:OR_M)[e].concat(q.m),f:(h?HAB_F:OR_F)[e].concat(q.f)};}
 function namePasst(n,L){n=String(n||'');return L.some(x=>n===x||n.endsWith(' '+x)||n.startsWith(x+' ')||n.includes(' '+x+' '));}
