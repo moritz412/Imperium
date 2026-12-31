@@ -1,0 +1,46 @@
+PASS Antike: sofort offen=V mauer=V burg=V  hA offenV mauerV burgV heerV drittD
+PASS Antike: Fristen offen=bleibt mauer=bleibt burg=bleibt  {}
+PASS Antike: Heer hält den Ort, Ort des Dritten unberührt
+PASS Völkerwanderung: sofort offen=V mauer=V burg=V  hA offenV mauerV burgV heerV drittD
+PASS Völkerwanderung: Fristen offen=2 mauer=bleibt burg=bleibt  {"offen":2}
+PASS Völkerwanderung: Heer hält den Ort, Ort des Dritten unberührt
+PASS Mittelalter: sofort offen=A mauer=V burg=V  hA offenA mauerV burgV heerV drittD
+PASS Mittelalter: Fristen offen=0 mauer=6 burg=bleibt  {"offen":1,"mauer":6}
+PASS Mittelalter: Heer hält den Ort, Ort des Dritten unberührt
+PASS Mittelalter: Mitgefallenes ist besetzt
+PASS Frühe Neuzeit: sofort offen=A mauer=A burg=V  hA offenA mauerA burgV heerV drittD
+PASS Frühe Neuzeit: Fristen offen=0 mauer=0 burg=4  {"offen":1,"mauer":1,"burg":4}
+PASS Frühe Neuzeit: Heer hält den Ort, Ort des Dritten unberührt
+PASS Frühe Neuzeit: Mitgefallenes ist besetzt
+PASS Napoleon: sofort offen=A mauer=A burg=V  hA offenA mauerA burgV heerV drittD
+PASS Napoleon: Fristen offen=0 mauer=0 burg=2  {"offen":1,"mauer":1,"burg":2}
+PASS Napoleon: Heer hält den Ort, Ort des Dritten unberührt
+PASS Napoleon: Mitgefallenes ist besetzt
+PASS Antike: Ohne Markt weniger Steuern und kleinere Garnison, auf Zeit  [11.704,8.9376,9,6,false]
+PASS Entsatz: Ein Heer in der Festung hält die Frist auf, zieht es ab, ergibt sie sich  {"halt":true,"dann":true}
+PASS Kernland (Epoche 1): nur die Stadt selbst fällt, auch später nichts  hA offenV mauerV burgV heerV drittD
+PASS Kernland (Epoche 2): nur die Stadt selbst fällt, auch später nichts  hA offenV mauerV burgV heerV drittD
+PASS Kernland (Epoche 3): nur die Stadt selbst fällt, auch später nichts  hA offenV mauerV burgV heerV drittD
+PASS Kernland (Epoche 4): nur die Stadt selbst fällt, auch später nichts  hA offenV mauerV burgV heerV drittD
+PASS Besetzt: 40 % Steuern, keine Aushebung, Unmut, zählt nicht für den Sieg  {"st":0.4192,"v":17.024,"re":false,"rec":0,"ord":true,"sieg":9,"s":5,"dauer":6,"erwartet":6,"danach":true,"orte":"9"}
+PASS Eingliedern läuft von selbst und endet wie angezeigt  [6,6]
+PASS Ohne Statthalter nur eine Provinz zugleich, Reihenfolge wählbar  {"pl":1,"a":true,"b":false,"a2":false,"b2":true}
+PASS Befreiung: Mit der Hauptstadt kehrt alles ohne Strafe heim  {"vor":{"h":"A","offen":"A","mauer":"A","burg":"V","heer":"V","dritt":"D"},"nach":{"h":"V","offen":"V","mauer":"V","burg":"V","heer":"V","dritt":"D"},"bes":0,"un":0,"frist":0}
+PASS Nach dem Frieden: Festung bleibt beim alten Herrn, keine Befreiung mehr  {"f":0,"b":true,"offen":"V"}
+PASS Aufstand im besetzten Land: Der Ort kehrt zum alten Herrn zurück
+PASS Freie offene Orte schließen sich bei Hauptstadt und Mehrheit an, sonst nicht  {"m":false,"frei":8,"nf":8}
+PASS Frieden: Provinz, deren Hauptstadt du hältst, nie das Kernland, höchstens zwei  {"hat":[["gallien_nord",true,2]],"kern":false,"max":0,"ohne":0,"klar":1}
+PASS Ohne ihre Hauptstadt nur nach klarem Sieg  {"hat":[["gallien_nord",true,2]],"kern":false,"max":0,"ohne":0,"klar":1}
+PASS Verhandlungstisch: Provinz als Bedingung, Vertrag überträgt alle Orte und macht sie sicher  {"A":["gold","trib","prv:gallien_nord","vas"],"v":4.6,"zeile":true,"st":"peace","wer":{"h":"A","offen":"A","mauer":"A","burg":"A","heer":"A","dritt":"D"},"bes":0}
+PASS Napoleon: Fall der Reichshauptstadt bringt ein Angebot, keinen erzwungenen Frieden, höchstens zwei Provinzen  {"krieg":true,"q":{"n":1,"gold":200}}
+PASS Computerreiche schließen Frieden mit ganzer Provinz  [true,"peace",{"h":"A","offen":"A","mauer":"A","burg":"A","heer":"A","dritt":"D"}]
+PASS Ein Fenster für die ganze Provinz  {"n":3,"q":0,"t":"✕\nNordgallien folgt seiner Hauptstadt\nFallen mit\nBrest\nOrléans\nNemetocenna\nRouen\nNoviomagus\nBratuspantium\nSamarobriva\nAtuatuca\nVorgium\nHalten aus\n4\nReims\nBrüssel\n\nWas geschieht mit der Provinz? Dein Wort gilt für alle Orte, die in Nordgallien noch fallen.\n\nBesetzen\nBesetztes Land zahlt 40 % der Steuern. In 5 Runden ist es eingegliedert.\nPlündern · +765 Gold\nViel Gold. Ein Viertel der Menschen flie"}
+PASS Plündern gilt für die ganze Provinz, der nächste Ort fragt nicht noch einmal  {"gold":794,"u":3,"einzeln":97,"zu":true}
+PASS Lage: belagerte Provinzhauptstadt mit Folge, Festung mit Runden  {"t":["Paris wird belagert","Mit der Stadt fallen 9 Orte. Sturm in 1 Runde möglich."],"f":["Reims hält aus","Ergibt sich in 4 Runden. Ein Heer im Ort hält ihn."],"rom":true,"orte":5}
+PASS Alter Spielstand: alte Regel, nichts fällt mit  {"laden":true,"alt":{"h":"A","offen":"V","mauer":"V","burg":"V","heer":"V","dritt":"D"},"alt3":{"h":"A","offen":"V","mauer":"V","burg":"V","heer":"V","dritt":"D"},"kz":2,"sz":false,"szp":null,"mp":false,"neu":true}
+PASS Geschichten und Mehrspieler ohne neue Regel, neue Partie mit
+PASS Speichern und Laden behält Fristen und besetztes Land
+PASS Zwölf Runden mit Computerreichen ohne Fehler  [{"t":13,"st":{"faelle":2,"mit":0,"vertrag":1}},[]]
+PASS Keine Seiten- oder Konsolenfehler
+EROBERN 44/44
+ENDE 0 nach 88 s

@@ -1,0 +1,47 @@
+   west 25 latium etrurien arretium hirpinien kampanien lukanien bruttium ligurien messana lilybaeum sardinien_s sardinien_n korsika karthago byzacena numidien mauretanien massalia narbo seealpen tarraco edetaner contestaner malaka ilerkavonen
+   adria 12 picenum samnium apulien aemilia venetien illyrien taulantier dalmatien liburnien japoden ariminum daunien
+   ion 9 tarent syrakus emporia phazania aetolien lakonien messenien epirus chaonien
+   ost 8 kyrenaika marmarika alexandria pelusion zypern syrien pamphylien kilikien
+   atl 22 atlas aquitanien santonen armorika turdetaner gades lusitanien konier gallaecia asturer kantabrer bracarer silurer laigin connacht ulaid mumu kanaren senegambia sierra osismer hebriden
+   rot 13 sinai thebais beja aksum adulis yathrib hedschas jemen asir hegra nadschran keren dahlak
+   aeg 13 ionien mysien troas karien lykien attika boeotien thessalien achaia kreta makedonien chalkidike abdera
+   schw 13 bithynien paphlagonien pontus trapezus kolchis maeoten byzantion dobrudscha bastarnen chersonesos bosporus olbia roxolanen
+   kasp 7 albania_k gilan hyrkanien astrachan derbent schirwan nogaier
+   nord 17 nervier kaleter lexovier cantium trinovanten belgae_b dumnonier dobunner icener briganten votadiner kaledonier nordkaledonien friesen chauken vestland orkney
+   osts 18 angeln kimbern rugier gutonen aestier kuren liven esten fennen skane gautar ostgauten svear viken smaland nordalbingien seeland gotland
+   pers 4 hasa oman hormus siraf
+   aden 5 hadramaut zeila majerteen aden dhofar
+   kar 12 tenochtitlan veracruz yucatan texas kuba hispaniola jamaika puertorico florida louisiana cartagena caracas
+   pazo 16 oaxaca michoacan zacatecas guatemala nikaragua panama sonora kalifornien kolumbien quito cusco lima cajamarca collao santiago araukanien
+   nwat 10 neufundland akadien quebec montreal irokesen neuengland newyork pennsylvanien virginia carolina
+   swat 10 guayana buenosaires banda pernambuco bahia rio saopaulo minas maranhao para
+   arab 9 sindh gujarat surat konkan goa malabar mysore madurai ceylon
+   beng 4 kalkutta orissa masulipatnam koromandel
+   indo 10 mogadischu lamu malindi mombasa sansibar kilwa mosambik sofala boina menabe
+   gelb 8 zhili shandong jiangnan liaodong pjongan hanseong gongju jeolla
+   ostc 3 zhejiang fujian formosa
+   sued 7 lingnan daiviet champa angkor ayutthaya brunei luzon
+   jap 8 mandschurei hamgyong gyeongju hakata chugoku kinai hokuriku ezo
+   jpaz 5 satsuma shikoku owari kanto mutsu
+   anda 3 pagan pegu aceh
+   java 5 malakka srivijaya majapahit sunda molukken
+   ohne Meer: karelien trondelag haelsingland susiana persis assuan mokran kanem futa bornu huronen ohio illinois bengalen maravi buganda ruanda imerina betsileo selenge · Rechenzeit 75 ms (Testrechner)
+PASS Fast jeder Küstenort liegt an einem Meer, jedes Meer hat Orte  {"ohne":["karelien","trondelag","haelsingland","susiana","persis","assuan","mokran","kanem","futa","bornu","huronen","ohio","illinois","bengalen","maravi","buganda","ruanda","imerina","betsileo","selenge"],"leer":[]}
+PASS Bekannte Häfen richtig  ["latium:west","karthago:west","athen fehlt","alexandria:ost","byzantion:schw"]
+PASS Stärkste Flotte beherrscht das Meer nach zwei Runden  {"br":2,"r1":null,"r2":"rom","zoll":6,"netto":14.299999999999997,"tax":48.3,"mom":["herr"],"m":1,"blz":[["meer",2]]}
+PASS Zoll kommt an, höchstens 5 % der Steuern oder 6 Gold  6
+PASS Gemälde zur neuen Herrschaft
+PASS Feinde setzen nicht über, wir schon, im Frieden alle  {"n":7,"friede":"","feind":true,"eigen":"frei","selbst":false,"gefahrMit":0}
+PASS Hafensperre nur auf Befehl und im Krieg, höchstens zwei bei sechs Schiffen  {"ort":"lilybaeum","vor":false,"ein0":20,"nach":true,"ein1":12,"sperren":1,"friede":false,"auf":false}
+PASS Streife fährt von selbst ins Gebiet  {"w":[true,"ion"],"da":"ion","f0":true,"kampf":true,"str":true,"aus":true}
+PASS Sie stellt schwächere Feinde und bleibt auf Streife  {"w":[true,"ion"],"da":"ion","f0":true,"kampf":true,"str":true,"aus":true}
+PASS Eigener Kurs beendet die Streife
+PASS Leiste der Flotte zeigt „Streife“  ["Streife","Segeln","Erkunden","Hafen Latium"]
+PASS Seite mit höchstens sechs Meeren, nichts abgeschnitten  {"n":5,"t":"Westliches Mittelmeer Dein Meer Du hältst es Hier liegt sie schon Ionisches Meer Karthago Ohne eigenen Hafen bleibt es fremd eine Runde entfernt Ägäis Makedonien Ohne eigenen Hafen bleibt es fremd 3 Runden entfernt Adria Kein Herr Ohne eigenen Hafen bleibt es fremd 3 Runden entfernt Östliches Mittelmeer Ptolemäerreich Ohne eigenen Hafen bleibt es fremd 3 Runden entfernt","raus":0}
+PASS Antippen schickt die Flotte los
+PASS Schimmer kostet höchstens einen Zeichenaufruf  {"ohne":283,"mit":285}
+PASS Alter Spielstand läuft weiter
+PASS In Geschichten ohne Seegebiete
+PASS Keine Seitenfehler, keine Warnungen  
+SEEGEBIET 17/17
+ENDE 0 nach 281 s
