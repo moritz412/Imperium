@@ -32,7 +32,7 @@ function aiFaction(f){
   const atw=rivals(f).some(x=>atWar(f,x));
   let units=S.armies.filter(a=>a.f===f).reduce((s,a)=>s+a.units.length,0);
   const cap=Math.round((atw?6+own.length*2.5:4+own.length*1.5)*(dif().army||1)*(1+0.2*riseStr(f)))+Math.min(16,Math.floor(F.gold/(1500*EPOCH_COST[ep()]))*4);
-  for(let k=0,kn=kiMasse(f,atw);k<kn&&units<cap;k++){
+  for(let k=0;k<6&&units<cap;k++){
     const pool=warFront.length?warFront:border.length?border:own;
     const cands=pool.filter(pi=>S.prov[pi].rec>0);
     if(!cands.length)break;
