@@ -59,9 +59,18 @@ const PE_VERH=[
 function peVerhalten(p){const n=peNaehe(p),L=PE_VERH[n].filter(x=>!x[1]||x[1].split(' ').includes(p.rolle)),x=L[peHex(p.n+n)%L.length];return peFuell(p,x[0]);}
 // Worte für alle anderen (Statthalter, Verwandte, Räte ohne eigene Geschichte)
 const peWorte=v=>v>=75?'steht fest zu dir':v>=55?'ist zuverlässig':v>=40?'tut seine Pflicht':v>=25?'ist unzufrieden':'hört nicht mehr auf dich';
+// In fremden Fenstern: Zahl für Geschichten und Mehrspieler, Worte im freien Spiel
+const peTw=(zahl,wort)=>peAn()?wort:zahl;
 // ---------- Platzhalter ----------
-function peFuell(p,s,c){const f=S.player,o=p?p.obj:null,q=o?o.pe:null,pi=c&&c.pi!=null?c.pi:p?peOrt(p):null,x=c&&c.x||q&&q.x;c=c||{};
-  const h=c.erbe!=null?null:dynHeir(f);let t=String(s).replace(/\{tat\}/g,()=>c.tat!=null?c.tat:p?peTat(p):'').replace(/\{(\w+)\}/g,(m,k)=>k==='n'?(c.n||p&&p.n||''):k==='m'?(c.m||''):k==='kn'?(c.kn||''):k==='herr'?peHerr():k==='ort'?(pi!=null?keDo(pi):'deiner Stadt'):k==='x'?(x&&FACTIONS[x]?FACTIONS[x].name:'dem Feind'):
+// Reiche im dritten Fall: „mit den Samniten“, „dem Osmanischen Reich“, „der Ming-Dynastie“, „Karthago“
+const PE_VOLK=/^(Samniten|Arverner|Odrysen|Keltiberer|Etrusker|Illyrer|Dakier|Numider|Lusitaner|Belger|Boier|Germanen|Briten|Westgoten|Ostgoten|Wikinger|Gallier|Seldschuken|Azteken|Muisca|Mapuche|Purépecha|Komantschen|Inka|Marathen|Xiongnu|Rouran|Mongolen|Jurchen|Hunnen|Sachsen|Garamanten|Mauren|Langobarden|Alanen|Gepiden|Wenden|Sueben|Thüringer|Balten|Sassaniden|Nordleute|Dänen|Vandalen|Franken|Alemannen|Burgunder|Hephthaliten|Polanen|Nordmänner|Svear|Angelsachsen|Fatimiden|Chasaren|Petschenegen|Karmaten|Abbasiden|Zaiditen|Samaniden|Mamluken|Safawiden|Usbeken|Radschputen|Tuareg|Uesugi|Hosokawa|Imagawa|Uiguren von .*|Fürsten des .*|Scherifen von .*|Niederlande|Vereinigte Staaten|(Irische|Arabische|Freie) .*|.*(Stadtstaaten|-Sultanate|-Reiche)|(Nördliche|Östliche|Westliche|Südliche|Spätere) .*|Abtrünnige)$/;
+function peReich(x){let n=x&&FACTIONS[x]?FACTIONS[x].name:null;if(!n)return'dem Feind';const beug=s=>s.replace(/^((?:[A-ZÄÖÜ][a-zäöüß]+(?:es|er|e) )+)(?=[A-ZÄÖÜĐÂ])/,m=>m.replace(/(es|er|e) /g,'en '));
+  if(PE_VOLK.test(n)){n=beug(n);return'den '+(/(er|te|männer|lande|eiche|anate|Reiche|Königreiche|leute)$/.test(n)&&!/ von | des /.test(n)?n+'n':n.replace(/Stämme$/,'Stämmen').replace(/Völker$/,'Völkern'));}
+  if(/(Dynastie|Kompanie|monarchie|schaft|Walachei| Republik|Kiewer Rus)$|^(Republik|Regentschaft) /.test(n))return'der '+(/^Kiewer/.test(n)?n:beug(n));
+  if(/( Reich|-Reich|(Ptolemäer|Seleukiden|Mogul|franken)reich|staat|bund|-Hof|Shogunat|Orden|-Sultanat|-Khanat)$|^(Königreich|Vizekönigreich|Herzogtum|Großfürstentum|Großherzogtum|Sultanat|Emirat|Reich) /.test(n))return'dem '+beug(n);return n;}
+const peKurz=n=>String(n||'').replace(/ (aus|von|vom|zu|van) .*$/,'');
+function peFuell(p,s,c,kurz){let nn=kurz?1:0,nm=kurz?1:0;const f=S.player,o=p?p.obj:null,q=o?o.pe:null,pi=c&&c.pi!=null?c.pi:p?peOrt(p):null,x=c&&c.x||q&&q.x;c=c||{};
+  const h=c.erbe!=null?null:dynHeir(f);let t=String(s).replace(/\{tat\}/g,()=>c.tat!=null?c.tat:p?peTat(p):'').replace(/\{(\w+)\}/g,(m,k)=>k==='n'?(x0=>nn++?peKurz(x0):x0)(c.n||p&&p.n||''):k==='m'?(nm++?peKurz(c.m):c.m||''):k==='kn'?(c.kn||''):k==='herr'?peHerr():k==='ort'?(pi!=null?keDo(pi):'deiner Stadt'):k==='x'?peReich(x):k==='xn'?(x&&FACTIONS[x]?FACTIONS[x].name:'Feind'):
     k==='reg'?(c.reg&&REG[c.reg]?REG[c.reg].name:'die Provinz'):k==='heer'?(c.heer||'ein Heer'):k==='erbe'?(c.erbe||h&&h.n||'der Erbe'):k==='verw'?(c.verw||'Verwandter'):k==='g'?(c.g||''):k==='tafel'?peWort('tafel'):k==='feier'?peWort('feier'):k==='lehre'?peWort('lehre'):m);
   if(o||c.sex)t=peV(o||{sex:c.sex},t);return t.replace(/ {2,}/g,' ').replace(/ ([.,])/g,'$1').trim();}
 // ---------- Gutes und Schlechtes ----------
