@@ -46,7 +46,7 @@ if(await js(()=>!!document.querySelector('[data-lt="mehr:ort"]'))){await tipp('[
 // ---------- Haus und Ruf ----------
 await js(()=>{for(const f of PLAYABLE)if(alive(f))S.fac[f].met=Object.assign(S.fac[f].met||{},{rom:1});S.fac.rom.met=Object.assign(S.fac.rom.met||{},{etrusker:1,massilia:1});const d=dip('rom','etrusker');d.st='peace';openDiplomacy('etrusker');});await warte(1200);
 await tipp('#szene [data-vk="mehr"]');r=await js(()=>({k:!!document.querySelector('#szene .hausk'),m:document.getElementById('modal').hidden,n:document.querySelectorAll('.hausk section').length}));ok('Haus und Ruf klappt im Tisch auf',r.k&&r.m&&r.n>=4,r);await foto('haus_ruf');
-await tipp('.hausk [data-nein]');ok('Zurück am Tisch',(await wo())==='vsz'&&!(await js(()=>!!document.querySelector('.hausk'))));await X();
+await X();ok('✕ führt aus Haus und Ruf zurück an den Tisch',(await wo())==='vsz'&&!(await js(()=>!!document.querySelector('.hausk'))));await X();
 
 // ---------- alle Geschichten ----------
 const all=await js(()=>Object.keys(SCEN)),ids=process.env.IDS?process.env.IDS.split(','):all;ok('37 Geschichten vorhanden',all.length===37,all.length);
