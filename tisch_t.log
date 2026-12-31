@@ -1,0 +1,14 @@
+PASS Tisch bei jedem Reich, alte Einzelknöpfe und Vorschau weg  {"n":25,"f":[],"alt":0,"dpv":0}
+PASS Gold lässt sich dazulegen und erhöhen  100
+PASS Geschenk: Gold weg, Beziehung steigt  [[3000,47],[2900,64],"Ein Geschenk. Das vergesse ich nicht."]
+PASS Pakt bei guter Beziehung angenommen  [20,"Abgemacht. Setzt die Siegel darunter."]
+PASS Gefühl: mehr Gold hebt die Waage und die Miene  [[-2,"Er schüttelt den Kopf. Da fehlt noch einiges."],[1,"Er beugt sich vor. Das gefällt ihm."],[2,"Seine Berater nicken schon."]]
+PASS Gegenangebot statt bloßer Absage  {"geg":"100 Gold, mehr nicht.","g":{},"w":{"gold":100},"ged":2}
+PASS Einverstanden setzt das Gegenangebot um  [20,"Abgemacht. Setzt die Siegel darunter."]
+PASS Nach drei Absagen ist Schluss  {"n":[2,1,0,0,0],"zu":true,"st":"peace"}
+PASS Unterwerfung als Friedensbedingung nach klarem Sieg  {"a":["gold","trib","vas"],"w":{"v":3.75781667190179,"geb":0,"nimm":0,"schw":null}}
+PASS Besiegter wird Vasall  [["ally","samniten"],"Ich beuge das Knie. Vergiss nicht, wer es beugen musste."]
+PASS Angebot der KI kommt auf den Tisch  [["Auf Karte zeigen","Verhandeln","Ablehnen","Annehmen"],[1,"tarent",["trade"],true]]
+PASS keine Fehler  []
+12/12
+ENDE 0 nach 28 s
