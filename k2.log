@@ -1,0 +1,9 @@
+PASS Knopf Karree sichtbar  "Karree\ngegen Reiter"
+PASS nach dem Aufbau ein Viereck  {"linie":[11.8,4],"karree":[8.2,7.7]}
+PASS schwere Reiter brechen das Karree nicht  [4,0]
+PASS Computer bildet das Karree gegen nahe Reiter
+PASS Computer löst es wieder auf  {"fa":null,"b":12.7,"t":9.4,"n":40,"np":40,"mor":65,"state":"marsch"}
+PASS kein Karree für Antike, Reiter, Geschütze  [false,false,false]
+PASS keine Seitenfehler  []
+ALLES OK
+ENDE 0 nach 50 s
