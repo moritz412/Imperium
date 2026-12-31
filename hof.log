@@ -1,0 +1,14 @@
+FAIL Hof rom: höchstens sechs Leute, verschiedene Gesichter, nichts überlappt, keine Treuezahl  {"kl":"hsz lesz","n":6,"versch":5,"leer":0,"ue":0,"namen":359,"lea":404,"raus":false,"proz":false,"schlecht":false,"nav":"Leute,Familie,Stände,Glaube"}
+FAIL Hof mittelalter: höchstens sechs Leute, verschiedene Gesichter, nichts überlappt, keine Treuezahl  {"kl":"hsz lesz","n":6,"versch":5,"leer":0,"ue":0,"namen":359,"lea":404,"raus":false,"proz":false,"schlecht":false,"nav":"Leute,Familie,Stände,Glaube"}
+FAIL Hof china: höchstens sechs Leute, verschiedene Gesichter, nichts überlappt, keine Treuezahl  {"kl":"hsz lesz","n":6,"versch":5,"leer":0,"ue":0,"namen":377,"lea":404,"raus":false,"proz":false,"schlecht":false,"nav":"Leute,Familie,Stände,Glaube"}
+FAIL Hof osmanen: höchstens sechs Leute, verschiedene Gesichter, nichts überlappt, keine Treuezahl  {"kl":"hsz lesz","n":6,"versch":5,"leer":0,"ue":0,"namen":359,"lea":404,"raus":false,"proz":false,"schlecht":false,"nav":"Leute,Familie,Stände,Glaube"}
+FAIL Hof napoleon: höchstens sechs Leute, verschiedene Gesichter, nichts überlappt, keine Treuezahl  {"kl":"hsz lesz","n":6,"versch":5,"leer":0,"ue":0,"namen":359,"lea":404,"raus":false,"proz":false,"schlecht":false,"nav":"Leute,Familie,Stände,Glaube"}
+PASS Vom Menschen zu Amt, Provinz, Heer, Familie; ✕ aus den Ämtern zurück zu den Leuten  {"aemter":"hsz","zurueck":"hsz lesz","off":"hsz","offok":true,"gov":"hfu gvsz","govok":true,"fam":"hfu pssz","famok":true,"gen":"karte","genok":true}
+PASS Geschichte provinz_rom: Bild, Gesicht, drei Antworten im Bild  {"n":3,"unten":777,"h":834,"kopf":true,"bild":"url(\"blob:http://localhost:8772/0ab25623"}
+PASS Geschichte streit_china: Bild, Gesicht, drei Antworten im Bild  {"n":3,"unten":784,"h":834,"kopf":true,"bild":"url(\"blob:http://localhost:8772/72aa26c2"}
+PASS Geschichte bruder_napoleon: Bild, Gesicht, drei Antworten im Bild  {"n":3,"unten":752,"h":834,"kopf":true,"bild":"url(\"blob:http://localhost:8772/31faa04a"}
+PASS Geschichte bruch_rom: Bild, Gesicht, drei Antworten im Bild  {"n":3,"unten":752,"h":834,"kopf":true,"bild":"url(\"blob:http://localhost:8772/4891e094"}
+PASS Geschichte tor_mittelalter: Bild, Gesicht, drei Antworten im Bild  {"n":3,"unten":739,"h":834,"kopf":true,"bild":"url(\"blob:http://localhost:8772/bdad86d5"}
+PASS keine Fehler  []
+7/12
+ENDE 1 nach 154 s

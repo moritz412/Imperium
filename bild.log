@@ -1,0 +1,11 @@
+PASS Szene kom_vet 1180x820: Porträt und drei Antworten sichtbar  {"n":3,"unten":735,"h":820,"scroll":0,"kopf":true,"quer":0}
+PASS Szene kom_vet 844x390: Porträt und drei Antworten sichtbar  {"n":3,"unten":304,"h":390,"scroll":0,"kopf":true,"quer":0}
+PASS Szene heir_adel 1180x820: Porträt und drei Antworten sichtbar  {"n":3,"unten":745,"h":820,"scroll":0,"kopf":true,"quer":0}
+PASS Szene heir_adel 844x390: Porträt und drei Antworten sichtbar  {"n":3,"unten":313,"h":390,"scroll":0,"kopf":true,"quer":0}
+PASS Szene amt_oa 1180x820: Porträt und drei Antworten sichtbar  {"n":3,"unten":721,"h":820,"scroll":0,"kopf":true,"quer":0}
+PASS Szene amt_oa 844x390: Porträt und drei Antworten sichtbar  {"n":3,"unten":304,"h":390,"scroll":0,"kopf":true,"quer":0}
+PASS Szene schuld_gov 1180x820: Porträt und drei Antworten sichtbar  {"n":3,"unten":745,"h":820,"scroll":0,"kopf":true,"quer":0}
+PASS Szene schuld_gov 844x390: Porträt und drei Antworten sichtbar  {"n":3,"unten":304,"h":390,"scroll":0,"kopf":true,"quer":0}
+PASS keine Fehler  []
+9/9
+ENDE 0 nach 199 s
