@@ -1,0 +1,9 @@
+ost1 {"x":-119.2758748808573,"z":54.33569053773077,"nx":0.9965846044441274,"nz":0.08257800061119354}
+Bild ost1_fern
+Bild ost1_mauer
+Bild ost1_tor
+Bild ost1_innen
+Bild ost1_kosten
+KOSTEN ost1 {"bilder":0,"aufrufe":0,"dreiecke":0,"netze":369,"texturen":83,"eckenMB":64.7}
+Fehler 0
+ENDE 0 nach 200 s

@@ -1,0 +1,9 @@
+pers1 {"x":-93.12634331996355,"z":64.37119516033161,"nx":0.9856291238315369,"nz":0.16892374094566043}
+Bild pers1_fern
+Bild pers1_mauer
+Bild pers1_tor
+Bild pers1_innen
+Bild pers1_kosten
+KOSTEN pers1 {"bilder":0,"aufrufe":293,"dreiecke":706069,"netze":364,"texturen":81,"eckenMB":50.6}
+Fehler 0
+ENDE 0 nach 124 s

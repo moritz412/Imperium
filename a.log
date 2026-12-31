@@ -1,0 +1,9 @@
+rom1 {"x":-93.12634331996355,"z":64.37119516033161,"nx":0.9856291238315369,"nz":0.16892374094566043}
+Bild rom1_fern
+Bild rom1_mauer
+Bild rom1_tor
+Bild rom1_innen
+Bild rom1_kosten
+KOSTEN rom1 {"bilder":0,"aufrufe":291,"dreiecke":793485,"netze":364,"texturen":83,"eckenMB":58.5}
+Fehler 0
+ENDE 0 nach 115 s
