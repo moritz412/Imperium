@@ -1,0 +1,1 @@
+[{"n": "s", "c": "node -r ./cloud.js smoke.js"}, {"n": "f", "c": "TYPEN=castrum,palisade node -r ./cloud.js feldlager_t.js"}]
