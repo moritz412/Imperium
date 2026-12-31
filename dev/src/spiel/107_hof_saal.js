@@ -13,9 +13,9 @@ function hofKopfPool(){const e=clamp(ep(),0,4),c=bildCul(S.player),eu=KOPF_EU.ha
   P.push('hof_statthalter_'+HOF_KULT(),'hof_berater_'+HOF_KULT());
   return P.filter(n=>n.startsWith('gp_')||PKOF[n]);}
 const hofBildUrl=n=>pkUrl(n)||(PKOF[n]?kopfWart(n):`img/${n}.webp`);
-const hofKopf=m=>{if(m.kp){const[n,q]=m.kp.split('|');return{u:hofBildUrl(n),q:!!q};}return kopfUrl(m.f||S.player,m.n||m.name,m.face,clamp(m.e==null?ep():m.e,0,4));};
+const hofKopf=m=>{if(m.kp&&!spaetKpOk(m.kp))delete m.kp;if(m.kp){const[n,q]=m.kp.split('|');return{u:hofBildUrl(n),q:!!q};}return kopfUrl(m.f||S.player,m.n||m.name,m.face,clamp(m.e==null?ep():m.e,0,4));};
 // Wer am selben Tisch steht wie ein anderer mit gleichem Bild, bekommt ein anderes (nur Darstellung, bleibt am Menschen haften)
-function hofKoepfe(fest,neu){const hat=new Set(fest.filter(Boolean).map(m=>hofKopf(m).u)),pool=hofKopfPool().concat(spaetKoepfe(S.player,ep())?['vm_griechisch_x1','gp_e0_0','gp_e0_1']:leErsatz());   // gespiegelt ist kein neues Gesicht
+function hofKoepfe(fest,neu){const hat=new Set(fest.filter(Boolean).map(m=>hofKopf(m).u)),pool=hofKopfPool().concat(leErsatz());   // gespiegelt ist kein neues Gesicht
   for(const m of neu){let k=hofKopf(m);if(hat.has(k.u)){const n=pool.find(n=>!hat.has(hofBildUrl(n)));if(n){m.kp=n;k=hofKopf(m);}}hat.add(k.u);}}
 const hofImg=(m,cls)=>{const k=hofKopf(m);return`<img class="${cls||''}${k.q?' flip':''}" src="${k.u}" alt="">`;};
 const hofStuhl=()=>`<img class="stuhl" src="${pkUrl('ui_hof')||'img/ui_hof.webp'}" alt="">`;

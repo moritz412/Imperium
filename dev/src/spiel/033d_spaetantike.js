@@ -67,3 +67,7 @@ function staatsformE1(f){if(kaiserE1(f))return'Kaiserreich unter dem Augustus';c
 // ---------- Gesichter: Hofbeamter in Purpurseide, Bart, spätrömischer Helm statt des Mannes mit Pelz und langem Haar (der bleibt den Germanen) ----------
 const SP_KOPF=['vm_griechisch_m1','vm_latein_x1','gp_e1_1'];
 function spaetKoepfe(f,e){return e===1&&spFrei()&&['latein','griechisch'].includes(bildCul(f))?SP_KOPF:null;}
+// Wenn mehr Leute am Tisch stehen als Gesichter da sind; alles, was hier steht, trägt Kleidung vor 700
+const SP_ERSATZ=['hof_statthalter_rom','hof_berater_rom','vm_griechisch_x1','gp_e0_0','gp_e0_1'];
+// In laufenden Spielständen haften noch Köpfe mit Barett (hof_…_eu_ma) an den Leuten
+const spaetKpOk=kp=>!spaetKoepfe(S.player,ep())||SP_KOPF.includes(kp.split('|')[0])||SP_ERSATZ.includes(kp.split('|')[0]);
