@@ -1,7 +1,7 @@
 // node -r ./cloud.js lager_balance.js [port] – gleich starke, gespiegelte Heere, Computer gegen Computer, ohne Zeichnen.
 // SATZ=lager:castrum,frei:0,werk:0 (lager = Seite 1 im Lager des Typs · frei = offenes Feld der Epoche · werk = dasselbe mit drei Stücken Feldbefestigung für Seite 1)
 // N=Schlachten je Eintrag. Angreifer ist Seite 0. Zeigt je Eintrag, wie oft er gewinnt. Reine Messung, keine PASS/FAIL-Schwellen.
-const {chromium}=require('playwright');const PORT=process.argv[2]||process.env.PORT||'8772',N=+(process.env.N||12);
+const {chromium}=require('playwright');const PORT=process.argv[2]||process.env.PORT||'8772',N=+(process.env.N||12);   // N je Eintrag, je zur Hälfte mit jeder Seite als Verteidiger;
 const SATZ=(process.env.SATZ||'lager:castrum').split(',').filter(Boolean);
 const EP={castrum:0,wagenburg:1,palisade:2,jurten:2,asien:2,schanze:3,redoute:4};
 const VOLK=[['rom','latein'],['frankreich','latein'],['frankreich','latein'],['spanien','iberisch'],['frankreich_nz','latein']];
@@ -15,6 +15,7 @@ function heer(e){const[volk,kultur]=VOLK[e],L=[['sword',-36,60],['sword',-12,60]
   for(const d of[1,0]){   // beide Seiten verteidigen abwechselnd: so hebt sich ein Vorteil der Spielerseite oder der Computerseite auf
    const q=art==='lager'?`&lager=${d},,${w}`:art==='werk'?`&fw=${d}`:'';
    await p.goto(`http://localhost:${PORT}/dev/proto/schlacht_spiel.html?g=niedrig&gel=plain&klima=gemaessigt&saat=5${q}`,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>window.SCHLACHT&&SCHLACHT.phase==='aufstellung',null,{polling:500});
+   await p.evaluate(()=>{window.requestAnimationFrame=()=>0;});await p.waitForTimeout(1500);   // ohne Zeichnen rechnet die Schlacht viel schneller
    for(let k=0;k<Math.ceil(N/2);k++){
     const r=await p.evaluate(async([g,stk,d])=>{const S=SCHLACHT;if(!await S.gefecht(g))return{fehler:1};S.kiSeiten(true,true);const W=S.feldwerk;
       if(stk){for(const x of W.stuecke.slice())W.stueckWeg(x);[-34,0,34].forEach((x,i)=>S._fwPlatz(stk[i],x,d?30:-30,d));}
