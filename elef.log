@@ -1,0 +1,46 @@
+ROSTER
+0 s0 Hastati I:A1_hastatus
+1 s0 Hastati (Veteranen) I:A1_hastatus
+2 s0 Hastati II:A1_hastatus
+3 s0 Hastati (Veteranen) II:A1_hastatus
+4 s0 Triarii I:A1_triarius
+5 s0 Triarii II:A1_triarius
+6 s0 Velites:A1_veles
+7 s0 Equites I:A1_eques [reit 20]
+8 s0 Equites II:A1_eques [reit 20]
+9 s1 Schwertkämpfer I:A6_keltisch
+10 s1 Libysche Speerträger I:A2_libysch
+11 s1 Iberische Scutarii:A3_iberisch
+12 s1 Libysche Speerträger II:A2_libysch
+13 s1 Schwertkämpfer II:A6_keltisch
+14 s1 Balearische Schleuderer:A4_balearisch
+15 s1 Kriegselefanten:A2_numidisch [Elefant 10 Tiere, Reittier E_elefant, hp 13.5, Tempo 1.4/4.4]
+16 s1 Numidische Reiter:A2_numidisch [reit 20]
+17 s1 Adlige Reiter:A6_reiter [reit 20]
+18 s0 Leibwache des Konsuls:A1_eques [reit 20]
+19 s1 Leibwache des Feldherrn der Punier:A2_numidisch [reit 20]
+Pakete ["A6_keltisch","A6_speer","A6_plaenkler","A6_reiter","A1_eques","A1_hastatus","A1_triarius","A1_veles","P_pferd","F_kelt","F_rom","A2_libysch","A3_iberisch","A4_balearisch","A2_numidisch","E_elefant","F_hell"]
+UMWELT Karthago {"balliste":{"n":0,"sichtbar":0},"fels_gross":{"n":3,"sichtbar":2},"fels_mittel":{"n":6,"sichtbar":5},"fels_klein":{"n":20,"sichtbar":15},"fels_platte":{"n":3,"sichtbar":2},"haus_mittelmeer":{"n":1,"sichtbar":1},"rundhaus_kelt":{"n":0,"sichtbar":0},"flechtzaun":{"n":4,"sichtbar":4},"steinmauer":{"n":7,"sichtbar":7},"heuhaufen":{"n":2,"sichtbar":2},"schuppen":{"n":1,"sichtbar":1}} Hindernisse 22
+Gebäudemitte a_karthago 155 16 Teile {"balliste":{"n":0,"sichtbar":0},"fels_gross":{"n":3,"sichtbar":2},"fels_mittel":{"n":6,"sichtbar":5},"fels_klein":{"n":20,"sichtbar":15},"fels_platte":{"n":3,"sichtbar":2},"haus_mittelmeer":{"n":1,"sichtbar":1},"rundhaus_kelt":{"n":0,"sichtbar":0},"flechtzaun":{"n":4,"sichtbar":4},"steinmauer":{"n":7,"sichtbar":7},"heuhaufen":{"n":2,"sichtbar":2},"schuppen":{"n":1,"sichtbar":1}}
+VERLAUF (alle 4 s)
+{"z":{"ansturm":0,"elefAnsturm":0,"elefUmg":0,"stampfen":0,"panik":0,"panikTote":0,"panikEigene":0,"panikFeinde":0,"furcht":0,"kills":0,"fern":0},"ele":[{"i":15,"st":"steht","n":10,"mor":72,"x":16,"zz":46,"v":0,"eng":false,"pan":0,"scheu":false}],"schnell":null,"pan":null,"zeit":0,"phase":"schlacht","gef":[0,0]}
+{"z":{"ansturm":0,"elefAnsturm":0,"elefUmg":0,"stampfen":0,"panik":0,"panikTote":0,"panikEigene":0,"panikFeinde":0,"furcht":0,"kills":0,"fern":0},"ele":[{"i":15,"st":"lauf","n":10,"mor":72,"x":16,"zz":44,"v":4.5,"eng":false,"pan":0,"scheu":false}],"schnell":null,"pan":null,"zeit":0,"phase":"schlacht","gef":[0,0]}
+{"z":{"ansturm":0,"elefAnsturm":0,"elefUmg":0,"stampfen":0,"panik":0,"panikTote":0,"panikEigene":0,"panikFeinde":0,"furcht":0,"kills":0,"fern":0},"ele":[{"i":15,"st":"lauf","n":10,"mor":72,"x":16,"zz":44,"v":4.5,"eng":false,"pan":0,"scheu":false}],"schnell":null,"pan":null,"zeit":0,"phase":"schlacht","gef":[0,0]}
+{"z":{"ansturm":0,"elefAnsturm":0,"elefUmg":0,"stampfen":0,"panik":0,"panikTote":0,"panikEigene":0,"panikFeinde":0,"furcht":0,"kills":0,"fern":0},"ele":[{"i":15,"st":"lauf","n":10,"mor":72,"x":15,"zz":42,"v":3.7,"eng":false,"pan":0,"scheu":false}],"schnell":null,"pan":null,"zeit":1,"phase":"schlacht","gef":[0,0]}
+{"z":{"ansturm":0,"elefAnsturm":0,"elefUmg":0,"stampfen":0,"panik":0,"panikTote":0,"panikEigene":0,"panikFeinde":0,"furcht":0,"kills":0,"fern":0},"ele":[{"i":15,"st":"lauf","n":10,"mor":72,"x":15,"zz":40,"v":2.5,"eng":false,"pan":0,"scheu":false}],"schnell":null,"pan":null,"zeit":2,"phase":"schlacht","gef":[0,0]}
+{"z":{"ansturm":0,"elefAnsturm":0,"elefUmg":0,"stampfen":0,"panik":0,"panikTote":0,"panikEigene":0,"panikFeinde":0,"furcht":0,"kills":0,"fern":0},"ele":[{"i":15,"st":"lauf","n":10,"mor":72,"x":15,"zz":39,"v":1.7,"eng":false,"pan":0,"scheu":false}],"schnell":null,"pan":null,"zeit":2,"phase":"schlacht","gef":[0,0]}
+{"z":{"ansturm":0,"elefAnsturm":0,"elefUmg":0,"stampfen":0,"panik":0,"panikTote":0,"panikEigene":0,"panikFeinde":0,"furcht":0,"kills":0,"fern":0},"ele":[{"i":15,"st":"lauf","n":10,"mor":72,"x":15,"zz":38,"v":1.3,"eng":false,"pan":0,"scheu":false}],"schnell":null,"pan":null,"zeit":2,"phase":"schlacht","gef":[0,0]}
+{"z":{"ansturm":0,"elefAnsturm":0,"elefUmg":0,"stampfen":0,"panik":0,"panikTote":0,"panikEigene":0,"panikFeinde":0,"furcht":0,"kills":0,"fern":3},"ele":[{"i":15,"st":"lauf","n":10,"mor":72,"x":14,"zz":37,"v":1.4,"eng":false,"pan":0,"scheu":false}],"schnell":null,"pan":null,"zeit":3,"phase":"schlacht","gef":[0,0]}
+{"z":{"ansturm":0,"elefAnsturm":0,"elefUmg":0,"stampfen":0,"panik":0,"panikTote":0,"panikEigene":0,"panikFeinde":0,"furcht":0,"kills":0,"fern":4},"ele":[{"i":15,"st":"lauf","n":10,"mor":72,"x":14,"zz":36,"v":1.8,"eng":false,"pan":0,"scheu":false}],"schnell":null,"pan":null,"zeit":4,"phase":"schlacht","gef":[0,0]}
+{"z":{"ansturm":0,"elefAnsturm":0,"elefUmg":0,"stampfen":0,"panik":0,"panikTote":0,"panikEigene":0,"panikFeinde":0,"furcht":0,"kills":0,"fern":4},"ele":[{"i":15,"st":"lauf","n":10,"mor":72,"x":14,"zz":35,"v":2.2,"eng":false,"pan":0,"scheu":false}],"schnell":{"i":900,"x":23.506187438964844,"z":36.92586898803711,"v":4.274057822842256,"clip":"ansturm"},"pan":null,"zeit":4,"phase":"schlacht","gef":[0,0]}
+{"z":{"ansturm":0,"elefAnsturm":0,"elefUmg":0,"stampfen":0,"panik":0,"panikTote":0,"panikEigene":0,"panikFeinde":0,"furcht":0,"kills":0,"fern":9},"ele":[{"i":15,"st":"lauf","n":10,"mor":72,"x":13,"zz":33,"v":3.5,"eng":false,"pan":0,"scheu":false}],"schnell":{"i":900,"x":22.6552734375,"z":31.73924446105957,"v":5.823687733816071,"clip":"ansturm"},"pan":null,"zeit":6,"phase":"schlacht","gef":[0,0]}
+KENNZAHLEN {"elefAnsturm":0,"ansturmGesamt":0,"umgeworfenDurchElefanten":0,"stampfen":0,"panikFaelle":0,"panikTote":0,"eigeneOpferPanik":0,"feindOpferPanik":0,"furchtSchock":0,"kills":0,"fernTreffer":9}
+natürliche Panik: Bilder mit Panik-Tier in 0 Messpunkten (je 1 s)
+Verluste je Seite (gefallen Rom/Karthago) [0,0]
+Hastati I:40/40 steht m62 | Hastati (Veteranen) I:40/40 steht m72 | Hastati II:40/40 steht m62 | Hastati (Veteranen) II:40/40 steht m62 | Triarii I:40/40 steht m65 | Triarii II:40/40 steht m65 | Velites:33/33 steht m55 | Equites I:20/20 steht m70 | Equites II:20/20 steht m70 | Schwertkämpfer I:40/40 marsch m64 | Libysche Speerträger I:40/40 marsch m73 | Iberische Scutarii:40/40 marsch m62 | Libysche Speerträger II:40/40 marsch m73 | Schwertkämpfer II:40/40 steht m64 | Balearische Schleuderer:33/33 steht m55 | Kriegselefanten:10/10 lauf m72 | Numidische Reiter:20/20 lauf m70 | Adlige Reiter:20/20 lauf m70 | Leibwache des Konsuls:20/20 steht m70 | Leibwache des Feldherrn der Punier:20/20 steht m70
+B/s (Software-Rendering, kein iPad) [0.3,0.5,0.1,0.1,0.3,0.1,0.1,0.2,0.2,0.2,0.3,0.3,0.6,0.2,0.4,0.1,0.6,0.2,0.2,0.2,0.2,0.1,0.2,0.2,0.2,0.2,0.4,0.2,0.3,0.1,0.5,0.2,0.1]
+ABBRUCH page.goto: Timeout 180000ms exceeded.
+Call log:
+  - navigating to "http://localhost:8772/dev/proto/schlacht_spiel.html?g=mittel", waiting until "load"
+
+ENDE 1 nach 423 s
