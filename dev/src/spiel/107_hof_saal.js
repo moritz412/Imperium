@@ -66,17 +66,17 @@ const govKopfM=G=>({f:S.player,n:G.n+(G.kz||''),face:G.face,e:G.e==null?ep():G.e
 const govOrte=n=>`${n} ${n===1?'Ort':'Orte'}`;
 function gvzHtml(){const f=S.player,reg=GVZ.reg,G=govOf(f,reg),own=regOwn(f,reg),name=esc(REG[reg].name),gold=S.fac[f].gold;
   if(!G){const L=govCands(f,reg),K=L.map(x=>govKopfM(x));hofKoepfe(Object.values(govsOf(f)).map(govKopfM),K);
-    return`${hofGrund(govBild(reg))}${hofKopfzeile(`Wer soll ${name} regieren?`,`${govOrte(own.length)}. Ein Statthalter hält Ordnung, führt die Kasse der Region und berichtet dir.`)}
+    return`${hofGrund(govBild(reg))}${hofKopfzeile(`Wer soll ${name} regieren?`,`${govOrte(own.length)}. Ein Statthalter hält Ordnung, führt die Kasse der Provinz und berichtet dir.`)}
      <div class="hkr hoch">${L.slice(0,3).map((x,i)=>hofBewerber(Object.assign({},K[i],{n:x.n}),['',GOV_TR[x.t].n],esc(GOV_TR[x.t].d)+`<br>Stufe ${x.s} von 3`,false,`Ernennen · ${zahl(govCost(x))} Gold`,`data-gv="neu:${i}"`,govCost(x)-gold)).join('')}</div>`;}
   govMigrate(G);const gc=govGiftCost(G),pc=govPromoCost(G),gW=(G.giftT||-99)+6-S.turn,hW=(G.honT||-99)+12-S.turn,D=GOV_DIR[G.dir]||GOV_DIR.grow,xpN=[30,80,150].find(x=>x>G.xp);
   const wahl=(t,sub,O,an,k,lab)=>`<div class="gvw"><span>${t}</span><div>${Object.keys(O).map(x=>`<button data-gv="${k}:${x}" class="${an===x?'an':''}">${esc(O[x].n)}${lab?lab(O[x]):''}</button>`).join('')}</div><small>${sub}</small></div>`;
   return`${hofGrund(govBild(reg))}${hofKopfzeile(`${name} unter ${esc(G.n)}`,`${govOrte(own.length)}, Gehalt ${Math.round(3*G.s*EPOCH_INC[ep()])} Gold je Runde`)}
    <div class="gvl"><i>${hofImg(govKopfM(G))}</i><div><h2>${esc(GOV_TR[G.t].n)}</h2><p>${esc(GOV_TR[G.t].d)}</p><p>Stufe ${G.s} von 3${G.fam?', aus deiner Familie':''}${(G.ret||[]).length?`. Gefolge: ${G.ret.map(k=>`${esc(GOV_RET[k].n)} (${esc(GOV_RET[k].d)})`).join(', ')}`:''}</p>${peZeile(G)}</div></div>
-   <section class="hfbox gvm">${G.warn!=null?`<p class="warnt"><b>Abfall droht in ${Math.max(0,G.warn-S.turn)} ${G.warn-S.turn===1?'Runde':'Runden'}.</b> Treue über 25 oder ein Heer in der Region verhindern ihn.</p>`:''}
+   <section class="hfbox gvm">${G.warn!=null?`<p class="warnt"><b>Abfall droht in ${Math.max(0,G.warn-S.turn)} ${G.warn-S.turn===1?'Runde':'Runden'}.</b> Treue über 25 oder ein Heer in der Provinz verhindern ihn.</p>`:''}
      <div class="gvb"><span>Treue</span><i><u style="width:${Math.round(G.loy)}%;background:${G.loy<35?'var(--ui-krieg)':'var(--ui-bronze)'}"></u></i><b>${Math.round(G.loy)}</b></div><p class="hkm">${esc(govLoyTxt(G.loy))}${G.loy<40?`, zweigt ${Math.round((.05+.1*(40-G.loy)/40)*100)} % der Steuern ab`:''}</p>${loyWhy(G.loy,G.tgtL)}
      <div class="gvb"><span>Erfahrung</span><i><u style="width:${Math.round(xpN?G.xp/xpN*100:100)}%"></u></i><b>${Math.round(G.xp)}</b></div>
      ${wahl('Er kümmert sich um',esc(D.d),GOV_DIR,G.dir,'dir')}
-     ${wahl(`Regionskasse: ${Math.round(G.pot||0)} von ${govPotCap(f,reg,G)} Gold, +${Math.round(govPotIn(f,reg,G))} je Runde`,'Anteil der Steuern, der in seine Kasse fließt.',GOV_POT,G.bud,'pot',o=>` ${Math.round(o.p*100)} %`)}
+     ${wahl(`Provinzkasse: ${Math.round(G.pot||0)} von ${govPotCap(f,reg,G)} Gold, +${Math.round(govPotIn(f,reg,G))} je Runde`,'Anteil der Steuern, der in seine Kasse fließt.',GOV_POT,G.bud,'pot',o=>` ${Math.round(o.p*100)} %`)}
      <p class="hkm">${G.rep&&G.rep.b.length?'Zuletzt gebaut: '+esc(G.rep.b.slice(-2).join(', ')):''}</p></section>
    <div class="gva"><button class="hkt" data-gv="act:gift"${gold>=gc&&gW<=0?'':' disabled'}>Beschenken · ${zahl(gc)} Gold</button><small>${gW>0?`Wieder in ${gW} Runden`:'Treue +20'}</small>
      <button class="hfl" data-gv="act:honor"${hW>0?' disabled':''}>Ehren</button><small>${hW>0?`Wieder in ${hW} Runden`:'Treue +12'}</small>
@@ -85,7 +85,7 @@ function gvzHtml(){const f=S.player,reg=GVZ.reg,G=govOf(f,reg),own=regOwn(f,reg)
 function szGov(reg){if(!reg||!REG[reg]||!regOwn(S.player,reg).length){szGovListe();return;}GVZ.reg=reg;closeModal();hofUnter('gov:'+reg,'gvsz',gvzHtml(),()=>szGov(reg));}
 function govListeHtml(){const f=S.player,GS=govsOf(f),L=govRegionen(f),mit=L.filter(r=>GS[r]),R=S.govRep;hofKoepfe([],mit.map(r=>govKopfM(GS[r])));
   const karte=r=>{const G=GS[r]&&govMigrate(GS[r]);return`<button class="gvka${G&&G.warn!=null?' warnt':''}" data-gv="reg:${r}"><i>${G?hofImg(govKopfM(G)):hofStuhl()}</i><span><b>${esc(REG[r].name)}</b><small>${G?`${esc(G.n)}, Treue ${Math.round(G.loy)}`:'Platz frei'}</small>${G&&G.warn!=null?'<small class="warnt">Droht abzufallen</small>':`<small>${govOrte(regOwn(f,r).length)}</small>`}</span></button>`;};
-  return`${hofGrund(hofSaalBild())}${hofKopfzeile('Wer verwaltet deine Regionen?',`${mit.length} von ${L.length} ${L.length===1?'Region':'Regionen'} mit Statthalter`)}<button class="hfh" data-gv="regeln">Regeln für Statthalter</button>
+  return`${hofGrund(hofSaalBild())}${hofKopfzeile('Wer verwaltet deine Provinzen?',`${mit.length} von ${L.length} ${L.length===1?'Provinz':'Provinzen'} mit Statthalter`)}<button class="hfh" data-gv="regeln">Regeln für Statthalter</button>
    <div class="gvgr">${L.sort((a,b)=>!!GS[a]-!!GS[b]).map(karte).join('')}${R&&R.L.length?`<div class="gvr"><h2>Letzter Bericht, Runde ${R.t}</h2>${R.L.map(govRepLine).join('')}</div>`:''}</div>`;}
 function szGovListe(){closeModal();hofUnter('govl','gvsz gvlist',govListeHtml(),szGovListe);}
 function govRegeln(){const O=hofOpt(),neu=()=>{szGovListe();govRegeln();};
@@ -97,7 +97,7 @@ function gvKlick(D){const f=S.player,reg=GVZ.reg,neu=()=>{renderTop();szGov(GVZ.
   const G=govOf(f,reg);if(!G)return;
   if(k==='dir'){G.dir=x;G.auto=x!=='hold';neu();}else if(k==='pot'){G.bud=x;neu();}
   else if(k==='act'){if(govAct(f,reg,x)){AUDIO.sfx('coin');refresh();}neu();}
-  else if(k==='ab')hzWahl('Statthalter abberufen?',[{n:'Abberufen',s:`${G.n} verlässt ${REG[reg].name}. Unruhe in der Region +1, die anderen Statthalter verlieren etwas Treue.`,b:`<i class="vic">${SIEG('krieg')}</i>`,fn:()=>{if(govAct(f,reg,'off')){refresh();}neu();}}]);}
+  else if(k==='ab')hzWahl('Statthalter abberufen?',[{n:'Abberufen',s:`${G.n} verlässt ${REG[reg].name}. Unruhe in der Provinz +1, die anderen Statthalter verlieren etwas Treue.`,b:`<i class="vic">${SIEG('krieg')}</i>`,fn:()=>{if(govAct(f,reg,'off')){refresh();}neu();}}]);}
 
 // ---------- Feldherren: die Tafel am Heer ----------
 const hofHeere=f=>S.armies.filter(a=>a.f===f&&a.units.length&&a.levy==null).sort((a,b)=>genOf(b).lvl-genOf(a).lvl||genOf(b).xp-genOf(a).xp);

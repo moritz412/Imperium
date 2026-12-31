@@ -194,7 +194,7 @@ dynTreeHtml=function(f){const D=dynOf(f),R=D.ruler,h=dynHeir(f),M=dynAll(D),L=LA
       L2.sort((a,b)=>(b[0]===R)-(a[0]===R)||b[0].age-a[0].age);return`<div class="dt2g">${lab?`<small>${lab}</small>`:''}<div>${L2.map(([p,dd])=>card(p,dd)).join('')}</div></div>`;}).join('')}</div></div>`;}
   s+=`</div>`;
   if((D.out||[]).length)s+=`<p class="note">In fremden Häusern: ${D.out.slice(-5).map(o=>`${esc(o.n)} → ${esc(o.to)}${FACTIONS[o.g]?' ('+esc(FACTIONS[o.g].name)+')':''}`).join(' · ')}</p>`;
-  if(D.pret)s+=`<p class="dmsg no">Gegenkönig ${esc(D.pret.n)} hält ${D.pret.ps.filter(pi=>S.prov[pi].owner!==f).map(pi=>esc(PROV_DEF[pi].name)).join(', ')||'keine Provinz mehr'}. Erobere sie zurück, um den Thronstreit zu beenden.</p>`;
+  if(D.pret)s+=`<p class="dmsg no">Gegenkönig ${esc(D.pret.n)} hält ${D.pret.ps.filter(pi=>S.prov[pi].owner!==f).map(pi=>esc(PROV_DEF[pi].name)).join(', ')||'keinen Ort mehr'}. Erobere sie zurück, um den Thronstreit zu beenden.</p>`;
   s+=`<p class="note">Tippe auf eine Person für Einzelheiten und Aufträge. ⚭ verheiratet, 💍 verlobt, ◆ trägt das Blut eines anderen Hauses, ⚔ Feldherr, ⚖ Statthalter, ✉ Botschafter. Wer ein Amt hat, greift seltener nach der Krone.</p>`;return s;};
 function dynSheet(f,id){const D=dynOf(f),M=dynAll(D),p=id===D.ruler.id?D.ruler:dynPool(D).find(x=>x.id===id);if(!p){openHof('fam');return;}const R=D.ruler,h=dynHeir(f),law=lawOf(f);
   const par=p.pa!=null?M.get(p.pa):null,kids=dynPool(D).filter(x=>x.pa===p.id),job=dynJobTxt(f,p);
@@ -224,12 +224,12 @@ function dynBind2(f){const d=$('#dialog');if(!d)return;
 {const _b=dynBind;dynBind=function(f){_b(f);try{dynBind2(f);}catch(e){console.warn('Stammbaum',e);}};}
 // Neue Familienereignisse
 DYN_EV.push(
-  {id:'lehen',title:()=>'Ein Sohn fordert ein Lehen',text:c=>{const k=dynFind(S.player,c.id);return`${k?k.n:'Der Zweitgeborene'} ist erwachsen und will nicht länger nur bei Hof warten. Er verlangt eine eigene Region, die er verwalten darf, wie es seinem Rang entspricht.`;},
+  {id:'lehen',title:()=>'Ein Sohn fordert ein Lehen',text:c=>{const k=dynFind(S.player,c.id);return`${k?k.n:'Der Zweitgeborene'} ist erwachsen und will nicht länger nur bei Hof warten. Er verlangt eine eigene Provinz, die er verwalten darf, wie es seinem Rang entspricht.`;},
     ctx:f=>{const D=dynOf(f),h=dynHeir(f);if(S.scen||dynRegs(f).length<2)return null;const k=D.kids.find(x=>x.sex==='m'&&x.age>=18&&!x.job&&!x.groll&&!x.loyal&&!(h&&h.id===x.id));return k?{id:k.id}:null;},opts:[
-    {label:'Eine Region als Apanage geben',desc:()=>'Er wird Statthalter einer Region und bleibt treu',fx:(f,c)=>{const k=dynFind(f,c.id);if(!k)return;const R=dynRegs(f).filter(r=>{const G=govOf(f,r);return!(G&&G.fam);});if(R.length)dynMakeGov(f,k,R[R.length-1]);k.loyal=1;}},
+    {label:'Eine Provinz als Apanage geben',desc:()=>'Er wird Statthalter einer Provinz und bleibt treu',fx:(f,c)=>{const k=dynFind(f,c.id);if(!k)return;const R=dynRegs(f).filter(r=>{const G=govOf(f,r);return!(G&&G.fam);});if(R.length)dynMakeGov(f,k,R[R.length-1]);k.loyal=1;}},
     {label:'Mit Gold abfinden',cost:()=>Math.round(80*G()),desc:()=>'Er bekommt Einkünfte statt Land und bleibt treu',fx:(f,c)=>{const k=dynFind(f,c.id);if(k)k.loyal=1;}},
     {label:'Ablehnen',desc:()=>'Er fühlt sich übergangen. Nach einem Thronwechsel könnte er nach der Krone greifen',fx:(f,c)=>{const k=dynFind(f,c.id);if(k)k.groll=1;}}]},
-  {id:'zwist',title:()=>'Zwei Söhne sind zerstritten',text:c=>`${c.a} und ${c.b} gehen sich bei Hof aus dem Weg. Ihre Anhänger tragen den Streit bis in die Provinzen. Der Herrscher muss ein Machtwort sprechen.`,
+  {id:'zwist',title:()=>'Zwei Söhne sind zerstritten',text:c=>`${c.a} und ${c.b} gehen sich bei Hof aus dem Weg. Ihre Anhänger tragen den Streit bis in die Städte. Der Herrscher muss ein Machtwort sprechen.`,
     ctx:f=>{const D=dynOf(f);if(S.scen)return null;const L=D.kids.filter(x=>x.sex==='m'&&x.age>=16).sort((a,b)=>b.age-a.age);return L.length>=2&&!L[1].groll?{a:L[0].n,b:L[1].n,ia:L[0].id,ib:L[1].id}:null;},opts:[
     {label:'Den Erben stützen',desc:()=>'Ordnung +1 für 4 Runden, der andere fühlt sich übergangen',fx:(f,c)=>{const D=dynOf(f),h=dynHeir(f),o=dynFind(f,h&&h.id===c.ia?c.ib:c.ia);addMod(f,'order',1,4,'Klare Thronfolge');if(o)o.groll=1;}},
     {label:'Beide versöhnen',cost:()=>Math.round(60*G()),desc:()=>'Ein Fest und Geschenke: Ordnung +1 für 3 Runden, kein Groll',fx:(f,c)=>{addMod(f,'order',1,3,'Versöhnung im Herrscherhaus');for(const id of[c.ia,c.ib]){const k=dynFind(f,id);if(k)k.groll=0;}}},

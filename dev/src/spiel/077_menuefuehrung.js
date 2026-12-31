@@ -1,13 +1,13 @@
 /* ===================== Menüführung: Bereiche, Reiter, Kurzhilfe, Zurück ===================== */
 const AREAS={
-  reich:{n:'Reich',t:[['ueb','Überblick'],['reg','Regionen'],['ziel','Ziele']],go:k=>openOverview(k)},
+  reich:{n:'Reich',t:[['ueb','Überblick'],['reg','Provinzen'],['ziel','Ziele']],go:k=>openOverview(k)},
   dip:{n:'Diplomatie',t:[['reiche','Reiche'],['vertr','Verträge'],['karte','Karte']],go:k=>openDipHub(k)},
   chron:{n:'Chronik',t:[['log','Protokoll'],['buch','Buch des Reiches'],['gesch','Geschichten'],['erf','Erfolge']],go:k=>openChronicle(k)},
   set:{n:'Einstellungen',t:[['ton','Ton'],['gfx','Grafik'],['ui','Oberfläche'],['off','Offline']],img:{ton:'ton',gfx:'unruhe',ui:'karte',off:'speichern'},go:k=>openSettings(k)}
 };
 const AREA_HELP={
   reich:{ueb:'Dein Reich auf einen Blick: Einnahmen, Rang und Titel, Erzfeind, Zeichen der Zeit und Reformen. Den Steuersatz stellst du unter Wirtschaft → Haushalt ein.',
-    reg:'Hältst du alle Provinzen einer Region, steigen dort Steuern und Ordnung. Der Balken zeigt, wie viel dir schon gehört. Statthalter für Regionen ernennst du unter Reich → Statthalter.',
+    reg:'Hältst du alle Orte einer Provinz, steigen dort Steuern und Ordnung. Der Balken zeigt, wie viel dir schon gehört. Statthalter für Provinzen ernennst du unter Reich → Statthalter.',
     ziel:'Hier stehen die Siegbedingungen dieser Partie und die gewählten Erweiterungen. In Geschichten zählen zusätzlich die Ziele der Geschichte.'},
   dip:{reiche:'Alle bekannten Reiche nach Kontinent. Antippen öffnet die Diplomatie: Krieg, Frieden, Bündnis, Handel, Glaubensbund, Heirat und Geschenke. Kundschafter decken unbekanntes Land in der Nähe auf.',
     vertr:'Alle laufenden Abkommen mit Restlaufzeit: Bündnisse, Nichtangriffspakte, Handel, Tribut, Gesandte und Lieferaufträge. Antippen öffnet das Reich.',
@@ -16,12 +16,12 @@ const AREA_HELP={
     over:'Nahrung, Versorgung der Siedlungen und alle Waren mit Lager, Erzeugung und Verbrauch. „Woher?“ zeigt die Quellen, „Beschaffen“ sucht Lieferanten.',
     chain:'Welche Ware aus welchen Rohstoffen entsteht und wo es in der Kette hakt.',
     cit:'Städte und ihre Versorgung. Gut versorgte Siedlungen wachsen und zahlen mehr.',
-    prov:'Alle Provinzen mit Erträgen im Vergleich. Antippen springt zur Provinz.',
+    prov:'Alle Orte mit Erträgen im Vergleich. Antippen springt zum Ort.',
     trade:'Verkaufserlöse, Handelsrouten, Lieferaufträge und Marktpreise. Neue Handelsabkommen schließt du in der Diplomatie.',
     trans:'Wie gut Waren durchs Reich kommen. Straßen und Häfen senken den Transportverlust.',
     komp:'Handelskompanien für Übersee: Gewinne, Risiken und Ausbau.'},
   hof:{hof:'Ämter bringen dauerhafte Boni. Ernennen kostet einmalig Gold, danach ein Gehalt. Neue Kandidaten bewerben sich alle acht Runden.',
-    gov:'Statthalter verwalten ganze Regionen und berichten alle paar Runden. Achte auf ihre Treue.',
+    gov:'Statthalter verwalten ganze Provinzen und berichten alle paar Runden. Achte auf ihre Treue.',
     pol:'Die Stände deines Reichs mit ihrer Stimmung. Geschenke und Zugeständnisse halten sie zufrieden.',
     fam:'Dein Herrscherhaus: Erbe, Erziehung, Heirat, Adoption und das Hausgesetz. Der Stammbaum zeigt Verwandte, auch in anderen Häusern.',
     gen:'Alle Feldherren mit Stufe und Eigenschaften. Antippen springt zum Heer.',
@@ -42,7 +42,7 @@ const AREA_HELP={
     ui:'Kulturstil der Oberfläche, Hinweise und wie oft der Rat Vorschläge macht.',off:'Spiel und Bilder für unterwegs auf dem Gerät speichern.'}
 };
 // Kurzhilfe: Die meisten Fenster erklären sich jetzt über Bilder und Karten. Wo eine Regel nicht sichtbar ist, steht eine kurze Legende offen da; nur die Forschung behält ihr „?“.
-const AREA_LEG={reich:{reg:[['Hauptorte','gestaltest du selbst'],['Land','baust du je Region als Ganzes aus, Straßen inbegriffen'],['Vereint','ganze Region: mehr Steuern und Ordnung']],},
+const AREA_LEG={reich:{reg:[['Hauptorte','gestaltest du selbst'],['Land','baust du je Provinz als Ganzes aus, Straßen inbegriffen'],['Vereint','ganze Provinz: mehr Steuern und Ordnung']],},
   hof:{rat:[['Annehmen','führt den Vorschlag aus'],['Später','legt ihn zur Seite'],['Offenes','zählt die kleine Zahl am Stundenglas']]}};
 function helpInject(area,key){try{const d=$('#dialog');if(area!=='res'){const L=(AREA_LEG[area]||{})[key];if(!L||d.querySelector('.qleg'))return;const after=d.querySelector('.subtabs')||d.querySelector('.areatabs')||d.querySelector('h2');if(!after)return;
     const p=document.createElement('p');p.className='qleg';p.innerHTML=L.map(([a,b])=>`<span><b>${esc(a)}</b> ${esc(b)}</span>`).join('');after.after(p);return;}
@@ -75,7 +75,7 @@ function openSettings(tab){if(typeof tab==='string')SET_TAB=tab;if(!AREAS.set.t.
 // ---------- Zurück: kleine Fenster-Historie ----------
 let NAVSTK=[],NAV_CUR=null,NAV_LAST=null,NAV_LT=0,NAV_BACKING=false,NAV_TAB=false,NAV_DEPTH=0,AREA_CUR=null;
 const AREA_OF={openAudio:['set','ton'],openGfx:['set','gfx'],openOffline:['set','off'],openPwaOffline:['set','off'],openChronik:['chron','gesch'],openAch:['chron','erf'],openReichBook:['chron','buch']};
-const NAV_LAB={openOverview:'Reich',openDipHub:'Diplomatie',openDiplomacy:'Diplomatie',openEconomy:'Wirtschaft',openHof:'Hof',openRat:'Hof',openResearch:'Forschung',openChronicle:'Chronik',openChronik:'Geschichten',openAch:'Erfolge',openReview:'Rückblick',openThreats:'Bedrohungen',openNemesis:'Erzfeind',openRegion:'Region',openMenu:'Menü',openMenuMore:'Mehr',openSettings:'Einstellungen',openAudio:'Einstellungen',openGfx:'Einstellungen',openOffline:'Einstellungen',openHelp:'Hilfe',openLicenses:'Lizenzen',openSaveSlots:'Speichern',openLoad:'Laden',openExport:'Export',openImport:'Import',openReichBook:'Chronik',openMP:'Mehrspieler'};
+const NAV_LAB={openOverview:'Reich',openDipHub:'Diplomatie',openDiplomacy:'Diplomatie',openEconomy:'Wirtschaft',openHof:'Hof',openRat:'Hof',openResearch:'Forschung',openChronicle:'Chronik',openChronik:'Geschichten',openAch:'Erfolge',openReview:'Rückblick',openThreats:'Bedrohungen',openNemesis:'Erzfeind',openRegion:'Provinz',openMenu:'Menü',openMenuMore:'Mehr',openSettings:'Einstellungen',openAudio:'Einstellungen',openGfx:'Einstellungen',openOffline:'Einstellungen',openHelp:'Hilfe',openLicenses:'Lizenzen',openSaveSlots:'Speichern',openLoad:'Laden',openExport:'Export',openImport:'Import',openReichBook:'Chronik',openMP:'Mehrspieler'};
 function navFresh(){NAVSTK=[];NAV_CUR=null;NAV_LAST=null;AREA_CUR=null;}
 {const _cm=closeModal;closeModal=function(){if(NAV_CUR){NAV_LAST=NAV_CUR;NAV_LT=performance.now();}NAV_CUR=null;return _cm.apply(this,arguments);};}
 function navBackBtn(){const d=$('#dialog');if(!d||d.querySelector('.dlgback')||!NAVSTK.length)return;const top=NAVSTK[NAVSTK.length-1];

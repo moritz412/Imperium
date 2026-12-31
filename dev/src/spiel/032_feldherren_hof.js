@@ -10,7 +10,7 @@ const GEN_TRAITS={
   ausbilder:{n:'Ausbilder',d:'Erfahrung der Truppen +50 %',fx:{xp:0.5}},
   taktiker:{n:'Taktiker',d:'Angriff +5 %, Verteidigung +5 %',fx:{atk:0.05,def:0.05}},
   zoegerlich:{n:'Zögerlich',d:'Bewegung −10 %',fx:{mp:-0.1},neg:1},
-  grausam:{n:'Grausam',d:'Plündert eroberte Provinzen: Gold, aber mehr Unruhe',fx:{cruel:1},neg:1},
+  grausam:{n:'Grausam',d:'Plündert eroberte Orte: Gold, aber mehr Unruhe',fx:{cruel:1},neg:1},
   trinker:{n:'Trinker',d:'Moral −6',fx:{mor:-6},neg:1},
   ungestuem:{n:'Ungestüm',d:'Angriff +8 %, Verteidigung −8 %',fx:{atk:0.08,def:-0.08},neg:1},
   sieggewohnt:{n:'Sieggewohnt',d:'Angriff +8 %, Moral +5',fx:{atk:0.08,mor:5},earned:1},
@@ -25,7 +25,7 @@ const GEN_TRAITS={
 // Gefolge: bis zu drei Begleiter je Feldherr, zwei je Statthalter
 const RETINUE={quartier:{n:'Quartiermeister',d:'Abnutzung −50 %',fx:{attr:-0.5}},feldscher:{n:'Feldscher',d:'Verluste in Schlachten −15 %',fx:{loss:-0.15}},kundschafter:{n:'Kundschafter',d:'Bewegung +10 %',fx:{mp:0.1}},
   ingenieur:{n:'Belagerungsmeister',d:'Belagerung eine Runde kürzer',fx:{sr:1}},bannertraeger:{n:'Bannerträger',d:'Moral +6',fx:{mor:6}},zahlmeister:{n:'Zahlmeister',d:'Sold −10 %',fx:{upk:-0.1}},chronist:{n:'Chronist',d:'Erfahrung des Feldherrn +30 %',fx:{gxp:0.3}}};
-const GOV_RET={steuer:{n:'Steuereintreiber',d:'Steuern in der Region +5 %'},baumeister:{n:'Baumeister',d:'Bauen in der Region 10 % günstiger'},richter:{n:'Richter',d:'Ordnung in der Region +0,5'}};
+const GOV_RET={steuer:{n:'Steuereintreiber',d:'Steuern in der Provinz +5 %'},baumeister:{n:'Baumeister',d:'Bauen in der Provinz 10 % günstiger'},richter:{n:'Richter',d:'Ordnung in der Provinz +0,5'}};
 function retCost(){return Math.round(80*EPOCH_COST[ep()]);}
 function canRetinue(a,k){const G=genOf(a),P=S.prov[a.p];if((G.ret||[]).length>=3)return{ok:false,why:'Gefolge voll (3)'};if((G.ret||[]).includes(k))return{ok:false,why:'Schon im Gefolge'};if(P.owner!==a.f||lvlOf(a.p)<3)return{ok:false,why:'Nur in einer eigenen Stadt'};if(S.fac[a.f].gold<retCost())return{ok:false,why:'Zu wenig Gold'};return{ok:true};}
 function addRetinue(a,k,pay){const G=genOf(a);if(pay){const c=canRetinue(a,k);if(!c.ok)return false;S.fac[a.f].gold-=retCost();}G.ret=G.ret||[];if(G.ret.length>=3||G.ret.includes(k))return false;G.ret.push(k);if(isHumanP(a.f))addLog(`${G.n} nimmt einen ${RETINUE[k].n} ins Gefolge: ${RETINUE[k].d}.`,true,'good',a.f);return true;}
@@ -73,7 +73,7 @@ const OFFICES={
   baumeister:{n:'Baumeister',d:s=>`Baukosten −${6*s} %`,k:'build',v:s=>-0.06*s,ico:'🏛️'},
   diplomat:{n:'Diplomat',d:s=>`Beziehung aller Reiche zu dir +${4*s}`,k:'dipl',v:s=>4*s,ico:'🕊️',rank:2},
   heermeister:{n:'Heermeister',d:s=>`+${s>=3?2:1} Heer gleichzeitig im Feld`,k:'acap',v:s=>s>=3?2:1,ico:'🛡️',rank:3},
-  statthalter:{n:'Reichsverweser',d:s=>`Ordnung +${(0.5*s).toLocaleString('de-DE')} in allen Provinzen (Hofamt; die Statthalter der Regionen ernennst du je Region)`,k:'ordm',v:s=>0.5*s,ico:'⚖️'},
+  statthalter:{n:'Reichsverweser',d:s=>`Ordnung +${(0.5*s).toLocaleString('de-DE')} in allen Orten (Hofamt; die Statthalter der Provinzen ernennst du je Provinz)`,k:'ordm',v:s=>0.5*s,ico:'⚖️'},
 };
 const OKEYS=Object.keys(OFFICES);
 // Amtstitel je Kultur (sonst die deutschen Grundtitel)
@@ -115,7 +115,7 @@ function aiHof(f){const F=S.fac[f];hofOf(f);if(F.gold<250)return;for(const o of 
 // Jedes Reich hat ein Herrscherhaus: Herrscher, Ehepartner, Kinder, Erbe. Eigenschaften des Herrschers wirken reichsweit.
 const RUL_TRAITS={
   weise:{n:'Weise',d:'Forschung +10 %',fx:{rp:0.1}},
-  gerecht:{n:'Gerecht',d:'Ordnung +1 in allen Provinzen',fx:{ordm:1}},
+  gerecht:{n:'Gerecht',d:'Ordnung +1 in allen Orten',fx:{ordm:1}},
   kriegerisch:{n:'Kriegerisch',d:'Angriff aller Heere +5 %',fx:{atk:0.05}},
 // v221 (30.10.): Neue Schlacht: Feldherr (Aura, Sammeln, Anfeuern; gefallen = 50 % tot, sonst schwer verwundet), Elefanten abgeschwächt, Elefantenlaute.
 // v222 (31.10.): Neue Schlacht: Gleichgewicht (Speer-Reichweite, keine Doppelzaehlung, kein Seitenvorteil), Wege um Hindernisse, Phalanx mit gesenkter Sarissa, Musik nach Volk, Feldherr-/Anfeuern-/Fluchtlaute; Schlachtdateien in der Offline-Liste (OFF_VER v216)
@@ -407,7 +407,7 @@ const RUL_TRAITS={
   volksnah:{n:'Volksnah',d:'Wachstum +0,3 %',fx:{grow:0.003}},
   kaufmann:{n:'Kaufmännisch',d:'+3 Gold je Handelspartner',fx:{trade:3}},
   prunk:{n:'Prunksüchtig',d:'Steuern −5 %',fx:{tax:-0.05},neg:1},
-  grausam:{n:'Grausam',d:'Ordnung −1 in allen Provinzen',fx:{ordm:-1},neg:1},
+  grausam:{n:'Grausam',d:'Ordnung −1 in allen Orten',fx:{ordm:-1},neg:1},
   traege:{n:'Träge',d:'Forschung −5 %',fx:{rp:-0.05},neg:1},
   kraenklich:{n:'Kränklich',d:'Stirbt eher',fx:{},neg:1},
 };

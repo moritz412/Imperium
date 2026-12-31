@@ -106,8 +106,8 @@ function eschStart(args){
   const{a,ti,playerAttacker,done}=args;
   if(!args.frei&&!args.gesichert&&schlachtSichern(ti)){args.gesichert=1;toast('Vor der Schlacht gespeichert');}
   const HI=args.hinter||null,LG=args.lager||null,ctx=HI?{a,defArmies:[HI.e],attRe:[],defRe:[],res:{}}:LG?{a,ti,defArmies:LG.foes,attRe:[],defRe:[],res:{}}:startAttackCtx(a,ti),P=S.prov[ti];
-  const atk=a.units.map(u=>({ref:u,f:a.f,ga:a})),def=[];
-  for(const d of ctx.defArmies)for(const u of d.units)def.push({ref:u,f:d.f,ga:d});
+  const AF=args.ausfall,atk=AF?AF.atk:a.units.map(u=>({ref:u,f:a.f,ga:a})),def=AF?AF.def:[];
+  for(const d of AF?[]:ctx.defArmies)for(const u of d.units)def.push({ref:u,f:d.f,ga:d});
   if(LG){LG.m0=[armyMen(a),LG.foes.reduce((s,x)=>s+armyMen(x),0)];if(LG.sally)atk.splice(Math.min(atk.length,8),0,{mil:true,ti,f:P.owner,ga:a,men:Math.max(20,Math.min(120,Math.round(P.gar*7))),mw:0});}   // Ausfall der Garnison
   if(P.gar>0&&!HI&&!LG){const n=clamp(Math.ceil(P.gar/7),1,3);for(let i=0;i<n;i++)def.push({mil:true,ti,f:P.owner,ga:ctx.defArmies[0]||null,men:Math.max(20,Math.min(150,Math.round(120*(P.gar/n)/7))),mw:P.b.walls||0});}
   const reA=[],reD=[];for(const x of ctx.attRe)for(const u of x.units)reA.push({ref:u,f:x.f,ga:x});for(const x of ctx.defRe)for(const u of x.units)reD.push({ref:u,f:x.f,ga:x});
@@ -121,15 +121,16 @@ function eschStart(args){
     if(gaMain){const f=gaMain.f,m=eschMult(f,gaMain,'cav'),h=noHorse(f,'cav'),gn=(gaMain.gen&&gaMain.gen.n)||'Feldherr';   // Feldherr: Leibwache als Reiter (Fußtruppe bei Völkern ohne Pferd), Werte ×1,8 bis zur Kappe; Aura aus den Eigenschaften (genFx mor)
       out.push({s:seite,volk:f,...eschVolk(f),kultur:facCul(f)||'latein',rolle:h?'sword':'cav',epoche:ep(),mann:60,name:'Leibwache des '+gn,bildUrl:eschBild(f,{r:h?'sword':'cav',ep:ep()}),feldherr:gn,aura:1+Math.max(0,m.mor)/50,tag:'gen',minFig:8,mult:{atk:1.8*m.atk,def:1.8*m.def,mor:m.mor}});}
     eschAufstellen(out,seite);
+    for(const d of out){const sp=tags[d.tag];if(sp&&sp.spaet){d.verst={t:sp.spaet,rand:'hinten'};d.x=0;d.z=seite===0?-120:120;}}
     if(args.nacht&&seite===(playerAttacker?0:1)&&vis.length>4&&Math.random()<.6){const L=out.filter(d=>d.tag!=='gen'&&!d.mil),d=L[Math.floor(Math.random()*L.length)];if(d){d.verst={t:32+Math.random()*28,rand:Math.random()<.5?'links':'rechts'};d.x=0;d.z=seite===0?-120:120;if(seite===0)toast(`${d.name} haben in der Dunkelheit den Weg verloren und kommen später.`);}}   // Risiko der Nacht
     ver.forEach((sp,k)=>{const d=eschDesc(sp,seite);d.tag=tags.length;tags.push(sp);d.verst={t:60+20*k,rand:['links','rechts','hinten'][k%3]};d.x=0;d.z=seite===0?-120:120;out.push(d);});   // Ankunft ab 60 s, alle 20 s eine (Regeln im Kern: verstTick)
     const hG=[...new Set(hilf.map(x=>x.ga))];hilf.forEach(sp=>{const g=hG.indexOf(sp.ga),d=eschDesc(sp,seite);d.tag=tags.length;tags.push(sp);d.verst={t:38+26*g,rand:reRand(sp.ga,a,ti,playerAttacker,seite),grp:seite+'_'+g,heer:sp.ga.name||''};d.x=0;d.z=seite===0?-120:120;out.push(d);});
     return out;
   };
-  const einheiten=bau(mine,0,playerAttacker?a:ctx.defArmies[0]).concat(bau(foe,1,playerAttacker?ctx.defArmies[0]:a));
+  const einheiten=bau(mine,0,AF?playerAttacker?null:a:playerAttacker?a:ctx.defArmies[0]).concat(bau(foe,1,AF?playerAttacker?a:null:playerAttacker?ctx.defArmies[0]:a));
   if(HI)(HI.uns?hinterStellenUns:hinterStellen)(einheiten);
   if(args.frei&&args.frei.extra)args.frei.extra(einheiten);   // Berühmte Schlachten: Entsatz und Batterie aus dem Datensatz
-  const pf=S.player,ef=HI?(HI.uns?HI.x.f:HI.e.f):LG?(playerAttacker?LG.foes[0].f:a.f):playerAttacker?P.owner:a.f;
+  const pf=S.player,ef=AF?(playerAttacker?a.f:P.owner):HI?(HI.uns?HI.x.f:HI.e.f):LG?(playerAttacker?LG.foes[0].f:a.f):playerAttacker?P.owner:a.f;
   const hex=f=>{try{return parseInt(String(FACTIONS[f].color).replace('#',''),16);}catch(e){return null;}};
   let c0=hex(pf),c1=hex(ef);
   if(c0!=null&&c1!=null){const d=Math.hypot(((c0>>16)&255)-((c1>>16)&255),((c0>>8)&255)-((c1>>8)&255),(c0&255)-(c1&255));if(d<70)c1=null;}   // zu ähnlich: Gegner in der Standardfarbe
@@ -154,9 +155,10 @@ function eschStart(args){
     if(HI){gel.hinterhalt=HI.uns?2:1;if(HI.uns)gel.gewarnt=HI.gw?1:0;gel.kueste=false;gel.dorf=undefined;if(gel.klima==='wueste')gel.klima='steppe';}
     if(LG&&!LG.offen){gel.lager={seite:playerAttacker?1:0,ring:!!LG.bel};gel.kueste=false;}
     if(!HI&&!LG&&hatMauer(ti))gel.mauer={form:ti*7+3,plan:stil0==='ostasien_cn'||ep()===0&&(cul0==='latein'&&PROV_DEF[ti].id!=='latium'||/griech|hellen/.test(cul0)&&ti%2===0),fest:festVon(ti),stil:stil0==='nordam'?undefined:stil0,seite:playerAttacker?1:0,stufe:Math.max(1,P.b.walls||0),ep:ep(),art:stil0==='nordam'||ep()<=1&&!(P.b.walls>1)&&/kelt|german|nord|slaw|thrak|brit/.test(cul0)?'holz':OST_C.includes(cul0)?'orient':'stein',schaden:Math.max((()=>{const z=S.sieges&&S.sieges[ti];return z?Math.min(1,.12+(z.t||0)*.2):0;})(),Math.min(.6,dvSev(ti)*.6),nbMauer(ti))};
-    if(gel.mauer&&P.gar>0&&stormOk(a.f,ti,a)){const e=siegeEq(a.f,ti);gel.mauer.sturm=true;gel.mauer.toroffen=gaTor(ti,a.f)==='offen'?1:0;gel.mauer.ring=ringGeht(gel.mauer);gel.mauer.grad=festGrad(ti,gel.mauer);gel.mauer.geraet={lad:e.lad,ram:e.ram||e.tow,tow:e.tow,bat:e.bat&&!gel.mauer.stil};
+    if(gel.mauer&&P.gar>0&&stormOk(a.f,ti,a)){const e=siegeEq(a.f,ti);gel.mauer.sturm=true;gel.mauer.toroffen=gaTor(ti,a.f)==='offen'?1:0;gel.mauer.ring=ringGeht(gel.mauer);minGel(gel.mauer,ti);gel.mauer.grad=festGrad(ti,gel.mauer);gel.mauer.geraet={lad:e.lad,ram:e.ram||e.tow,tow:e.tow,bat:e.bat&&!gel.mauer.stil};
       if(gel.mauer.geraet.bat&&gel.mauer.art!=='holz'){const f=a.f,sd=playerAttacker?0:1;einheiten.push({s:sd,volk:f,...eschVolk(f),kultur:facCul(f)||'latein',rolle:'art',variante:'kanone',epoche:ep(),mann:40,name:'Belagerungsbatterie',tag:'batterie',minFig:8,x:sd?88:-88,z:sd?48:-48,mult:{atk:1,def:1,mor:10}});}}   // v372: die schweren Geschütze der Belagerung, gehören nicht zum Heer   // Belagerung und Verwüstung sieht man der Stadt an
     if(args.nacht)gel.nacht={von:playerAttacker?0:1};
+    if(AF&&gel.lager){gel.lager.geraet=AF.geraet;gel.lager.wach=AF.wach;gel.nacht={von:playerAttacker?0:1,wach:AF.wach};}
     gel.wetter=wetterVon(ti);if(args.frei)freiGel(gel,args.frei,ti,playerAttacker);if(args.frei&&gel.mauer&&gel.mauer.sturm)gel.mauer.orte=1;if(!args.frei&&!HI&&!LG&&burgGeht(ti,gel,einheiten,playerAttacker)){gel.burg=burgAus(ti,gel,einheiten,playerAttacker);gel.typ='plain';gel.form=undefined;gel.kueste=false;if(gel.klima==='wueste')gel.klima='mittelmeer';}   // dasselbe Wetter, das die Karte zeigt
     if(ty!=='mountain'&&!HI&&!args.frei){   // Fluss wie in der alten Schlacht: Provinz am Fluss (RIVER_PTS nahe der Hauptstadt / Angriff über einen Fluss), sonst 10 % Zufall
       const cap=CAP[ti],nearR=(cap&&RIVER_PTS.some(q=>Math.hypot(q[0]-cap.x,q[1]-cap.z)<0.9))||!!(ctx&&ctx.res&&ctx.res.river);
@@ -164,7 +166,7 @@ function eschStart(args){
     }
   }catch(e){gel=undefined;}
   if(!HI&&!LG&&!(gel&&(gel.burg||gel.mauer&&gel.mauer.sturm)))for(const d of einheiten)if(!d.verst)d.z+=d.s?20:-20;   // 28.12.: Feldschlacht mit mehr Abstand (Schlachtdauer, Raum für Reserven)
-  const api=schlachtKern({root,renderer,canvas,extern:true,hilfen:!hintsOff(),tipp:(k,u)=>k==='sicht'?tippSicht(u):k==='flanke'&&tippFlanke(u),regie:GFX.film!==false&&!REDUCED,musik:eschMusik(),assets:'proto/',img:'img/',grafik:gq,bdiff:bdiffNow(),tempo:stempo?'zuegig':'ruhig',limit:gel&&gel.mauer&&gel.mauer.sturm?(gel.mauer.gross|0)*150+780:900,punkt:(HI||LG||hatMauer(ti)||!P.owner)?undefined:{seite:playerAttacker?1:0},gelaende:gel,zeitSieg:playerAttacker?'niederlage':'sieg',
+  const api=schlachtKern({root,renderer,canvas,extern:true,hilfen:!hintsOff(),tipp:(k,u)=>k==='sicht'?tippSicht(u):k==='flanke'&&tippFlanke(u),regie:GFX.film!==false&&!REDUCED,musik:eschMusik(),assets:'proto/',img:'img/',grafik:gq,bdiff:bdiffNow(),tempo:stempo?'zuegig':'ruhig',limit:AF?270:gel&&gel.mauer&&gel.mauer.sturm?(gel.mauer.gross|0)*150+780:900,punkt:(HI||LG||hatMauer(ti)||!P.owner)?undefined:{seite:playerAttacker?1:0},gelaende:gel,zeitSieg:playerAttacker?'niederlage':'sieg',
     farben:[c0!=null?c0:0xb02a22,c1!=null?c1:0x7a3fa0],fps:!!GFX.fps,log:(a,b)=>LOGB.ort(a,b),ton:{ac:(()=>{try{return AUDIO.ac();}catch(e){return null;}})(),anfang:()=>{if(ESCH&&ESCH.B===B)AUDIO.hush(true);},an:!!(au.sfx||au.music),m:Math.round((au.mv==null?0.6:au.mv)*100),g:Math.round((au.sv==null?0.8:au.sv)*100)},
     onEnde:r=>setTimeout(()=>eschEnde(r),0)});
   ESCH.api=api;

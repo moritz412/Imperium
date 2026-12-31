@@ -18,16 +18,16 @@ EVENTS.push(
   // --- Glaube ---
   {id:'x_konzil',img:'ev_gelehrte',eb:'Glaube',title:()=>'Ein Konzil wird einberufen',text:()=>'Bischöfe und Gelehrte streiten über die rechte Lehre. Sie bitten den Herrscher, ein Konzil einzuberufen und den Streit zu entscheiden. Was dort beschlossen wird, gilt in allen Kirchen des Reiches.',
    ctx:f=>ep()>=1&&ep()<=3&&['christ','ortho','tewahedo'].includes(facRel(f))&&provsOf(f).length>=4&&xAgo(f,'konzil')>=40?{}:null,opts:[
-    {label:'Ein strenges Bekenntnis beschließen',cost:()=>Math.round(60*G()),desc:()=>`Ordnung +1 für 10 Runden. In Provinzen fremden Glaubens Bekehrung +25 %, dort Unruhe +1${kirOn(S.player)?'. Kirchengunst +8':''}`,
+    {label:'Ein strenges Bekenntnis beschließen',cost:()=>Math.round(60*G()),desc:()=>`Ordnung +1 für 10 Runden. In Orten fremden Glaubens Bekehrung +25 %, dort Unruhe +1${kirOn(S.player)?'. Kirchengunst +8':''}`,
      fx:f=>{xMark(f,'konzil');addMod(f,'order',1,10,'Konzil');for(const pi of xForeign(f)){const P=S.prov[pi];P.rp=Math.min(99,(P.rp||0)+25);xUnrest(pi,1,'Strenge Lehre');}xPiety(f,8);try{if(polOn(f)){const P=polOf(f);P.klerus=Math.min(100,P.klerus+5);}}catch(e){}}},
-    {label:'Milde Beschlüsse fassen',cost:()=>Math.round(60*G()),desc:()=>`Ordnung +1 für 10 Runden, Unruhe −1 in Provinzen fremden Glaubens${kirOn(S.player)?'. Kirchengunst −4':''}`,
+    {label:'Milde Beschlüsse fassen',cost:()=>Math.round(60*G()),desc:()=>`Ordnung +1 für 10 Runden, Unruhe −1 in Orten fremden Glaubens${kirOn(S.player)?'. Kirchengunst −4':''}`,
      fx:f=>{xMark(f,'konzil');addMod(f,'order',1,10,'Konzil');for(const pi of xForeign(f))xUnrest(pi,-1);xPiety(f,-4);}},
     {label:'Kein Konzil einberufen',desc:()=>'Der Streit schwelt weiter: Ordnung −1 für 5 Runden',fx:f=>{xMark(f,'konzil');addMod(f,'order',-1,5,'Lehrstreit');}}]},
-  {id:'x_mission',img:'ev_gelehrte',eb:'Glaube',title:()=>'Wanderprediger',text:c=>`Prediger deines Glaubens wollen in die ${c.n} Provinzen ziehen, in denen noch anderes geglaubt wird. Sie bitten um Geleit und um Geld für Kapellen. Manche Statthalter fürchten Streit mit den Einheimischen.`,
+  {id:'x_mission',img:'ev_gelehrte',eb:'Glaube',title:()=>'Wanderprediger',text:c=>`Prediger deines Glaubens wollen in die ${c.n} Orte ziehen, in denen noch anderes geglaubt wird. Sie bitten um Geleit und um Geld für Kapellen. Manche Statthalter fürchten Streit mit den Einheimischen.`,
    ctx:f=>{if(ep()<1||!['christ','ortho','evang','islam','buddh','tewahedo'].includes(facRel(f))||xAgo(f,'mission')<25)return null;const L=xForeign(f);return L.length>=2?{n:L.length}:null;},opts:[
-    {label:'Die Missionare fördern',cost:()=>Math.round(50*G()),desc:()=>'In bis zu 3 Provinzen fremden Glaubens Bekehrung +40 %, dort Unruhe +1',fx:f=>{xMark(f,'mission');for(const pi of xForeign(f).slice(0,3)){const P=S.prov[pi];P.rp=Math.min(99,(P.rp||0)+40);xUnrest(pi,1,'Missionare');}}},
-    {label:'Nur friedlich predigen lassen',desc:()=>'In bis zu 3 Provinzen fremden Glaubens Bekehrung +15 %',fx:f=>{xMark(f,'mission');for(const pi of xForeign(f).slice(0,3)){const P=S.prov[pi];P.rp=Math.min(99,(P.rp||0)+15);}}},
-    {label:'Die Missionare zurückhalten',desc:()=>'Unruhe −1 in allen Provinzen fremden Glaubens',fx:f=>{xMark(f,'mission');for(const pi of xForeign(f))xUnrest(pi,-1);}}]},
+    {label:'Die Missionare fördern',cost:()=>Math.round(50*G()),desc:()=>'In bis zu 3 Orten fremden Glaubens Bekehrung +40 %, dort Unruhe +1',fx:f=>{xMark(f,'mission');for(const pi of xForeign(f).slice(0,3)){const P=S.prov[pi];P.rp=Math.min(99,(P.rp||0)+40);xUnrest(pi,1,'Missionare');}}},
+    {label:'Nur friedlich predigen lassen',desc:()=>'In bis zu 3 Orten fremden Glaubens Bekehrung +15 %',fx:f=>{xMark(f,'mission');for(const pi of xForeign(f).slice(0,3)){const P=S.prov[pi];P.rp=Math.min(99,(P.rp||0)+15);}}},
+    {label:'Die Missionare zurückhalten',desc:()=>'Unruhe −1 in allen Orten fremden Glaubens',fx:f=>{xMark(f,'mission');for(const pi of xForeign(f))xUnrest(pi,-1);}}]},
   {id:'x_schisma',img:'ev_gelehrte',eb:'Glaube',hist:true,title:()=>'Das große Schisma',text:()=>'Der Papst in Rom und der Patriarch von Konstantinopel haben einander gebannt. Die Christenheit zerbricht in eine lateinische und eine griechische Kirche. Beide Seiten erwarten, dass du dich zu ihnen bekennst.',
    ctx:f=>{const r=facRel(f);if(ep()!==2||S.year<1040||S.year>1250||!['christ','ortho'].includes(r)||!xOnce(f,'schisma'))return null;const o=r==='christ'?'ortho':'christ';return rivals(f).some(x=>facRel(x)===o&&knows(x))?{r}:null;},opts:[
     {label:'Rom die Treue halten',desc:c=>`Beziehung zu katholischen Reichen +10, zu orthodoxen −10${c.r==='ortho'?'. Dein Klerus ist empört: Ordnung −1 für 8 Runden':kirOn(S.player)?'. Kirchengunst +10':''}`,
@@ -57,7 +57,7 @@ EVENTS.push(
   // --- Japan, Korea ---
   {id:'x_sekigahara',img:'battle_win',hist:true,title:()=>'Sekigahara (1600)',text:()=>'Die Daimyō haben sich in zwei Lager gespalten, die Ostarmee und die Westarmee. Im Herbst 1600 stehen sich bei Sekigahara im Nebel Zehntausende gegenüber. Wer hier siegt, beherrscht Japan für Generationen. Manche Fürsten des Westens warten noch ab, auf welche Seite sie sich schlagen.',
    ctx:f=>shoOn(f)&&ep()===3&&S.year>=1600&&xOnce(f,'seki')&&jpProvs(f).length>=3?{}:null,opts:[
-    {label:'Die Entscheidungsschlacht schlagen',desc:()=>'Angriff +10 % für 10 Runden, Treue der Daimyō +20, in zwei Provinzen Unruhe +2',
+    {label:'Die Entscheidungsschlacht schlagen',desc:()=>'Angriff +10 % für 10 Runden, Treue der Daimyō +20, in zwei Orten Unruhe +2',
      fx:f=>{xMark(f,'seki');addMod(f,'atk',0.1,10,'Sieg bei Sekigahara');const c=capitalOf(f),L=provsOf(f).filter(pi=>pi!==c);for(const pi of L){const P=S.prov[pi];P.dl=Math.min(100,(P.dl==null?60:P.dl)+20);}for(let i=0;i<Math.min(2,L.length);i++)xUnrest(rnd1x(L),2,'Sekigahara');}},
     {label:'Die Westdaimyō kaufen',cost:()=>Math.round(150*G()),desc:()=>'Treue der Daimyō +12, Ordnung +1 für 10 Runden',
      fx:f=>{xMark(f,'seki');for(const pi of provsOf(f)){const P=S.prov[pi];P.dl=Math.min(100,(P.dl==null?60:P.dl)+12);}addMod(f,'order',1,10,'Daimyō gewonnen');}}]},

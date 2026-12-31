@@ -20,9 +20,9 @@ const basis=(f,fn)=>Object.fromEntries(own(f).map(i=>[i,fn(i)])),zuwachs=(f,B,fn
 const DEF={
  land:{cat:'krieg',n:'Neues Land',img:'ev_conq',i:'vas',b:['atk',.03],t:['Mehrer der Grenzen','Landnehmer','Mehrer des Reiches','Herr neuer Lande','Neuordner der Karte'],
   neu:(f,c)=>{const k=grenz((4+c.n*.35)*c.q,3,28);return{z:k,u:'Orte dazu',txt:`Halte am Ende ${k} Orte mehr als heute (${c.n+k}).`,x:c.n};},val:(f,a)=>Math.max(0,own(f).length-a.x)},
- region:{cat:'krieg',n:'Eine Region vereinen',img:'ev_triumph',i:'karte',b:['order',.3],t:['Hegemon','Heerkönig','Herzog','Landesherr','Protektor'],
+ region:{cat:'krieg',n:'Eine Provinz vereinen',img:'ev_triumph',i:'karte',b:['order',.3],t:['Hegemon','Heerkönig','Herzog','Landesherr','Protektor'],
   neu:(f,c)=>{const L=REGION_LIST.map(R=>{const P=R.provs.filter(isAct),h=P.filter(i=>S.prov[i].owner===f).length;return{R,P,h,m:P.length-h};}).filter(x=>x.P.length>=3&&x.h>=1&&x.m>=2&&x.m<=Math.max(3,Math.round(2+c.n*.15))).sort((a,b)=>a.m-b.m||b.h-a.h);
-   const x=L[0];return x?{z:x.P.length,s:x.h,u:'Orten der Region',txt:`Halte alle ${x.P.length} Orte der Region ${x.R.name}.`,x:x.R.id,zu:` von ${x.R.name}`}:null;},val:(f,a)=>REG[a.x].provs.filter(i=>isAct(i)&&S.prov[i].owner===f).length},
+   const x=L[0];return x?{z:x.P.length,s:x.h,u:'Orten der Provinz',txt:`Halte alle ${x.P.length} Orte der Provinz ${x.R.name}.`,x:x.R.id,zu:` von ${x.R.name}`}:null;},val:(f,a)=>REG[a.x].provs.filter(i=>isAct(i)&&S.prov[i].owner===f).length},
  burg:{cat:'krieg',n:'Feste Städte bezwingen',img:'siege',i:'krieg',b:['atk',.03],t:['Städtebezwinger','Burgenbrecher','Bezwinger der Burgen','Meister der Bastionen','Festungsbezwinger'],
   neu:(f,c)=>{const k=grenz((2+c.n/15)*c.q,2,5);return{z:k,u:'Städten',txt:`Nimm ${k} Städte durch Belagerung.`,x:stv(f,'siege')};},val:(f,a)=>stv(f,'siege')-a.x},
  sieg:{cat:'krieg',n:'Ruhm im Feld',img:'battle_win',i:'krieg',b:['atk',.03],t:['Sieger im Feld','Heerkönig','Schlachtenlenker','Feldherrnfürst','Marschall der Siege'],

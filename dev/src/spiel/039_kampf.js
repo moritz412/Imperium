@@ -128,7 +128,7 @@ const POL_EV={
   adel:{id:'verschwoerung',title:()=>'Verschwörung des Adels',text:()=>'Unzufriedene Fürsten treffen sich heimlich. Man munkelt von einem anderen Herrscher und von Burgen, die ihre Tore nicht mehr öffnen.',opts:[
     {label:'Die Fürsten kaufen',cost:()=>Math.round(140*G()),desc:()=>'Adel +18',fx:f=>{polOf(f).adel+=18;}},
     {label:'Hart durchgreifen',desc:()=>'Die Verschwörung endet. Adel −8, Ordnung −1 für 5 Runden',fx:f=>{polOf(f).adel=Math.max(0,polOf(f).adel-8);addMod(f,'order',-1,5,'Säuberung');}},
-    {label:'Abwarten',desc:()=>'Eine Grenzprovinz kann sich erheben',fx:f=>{const L=provsOf(f).filter(pi=>!PROV_DEF[pi].cap&&[...ADJ[pi]].some(q=>S.prov[q].owner!==f));if(L.length&&Math.random()<0.6){const pi=rnd1(L);S.prov[pi].unrest=Math.min(8,(S.prov[pi].unrest||0)+4);S.prov[pi].uw='Aufruhr';S.prov[pi].rebel=Math.max(S.prov[pi].rebel||0,1);return`${PROV_DEF[pi].name} erhebt sich!`;}return'Diesmal bleibt es ruhig.';}}]},
+    {label:'Abwarten',desc:()=>'Ein Grenzort kann sich erheben',fx:f=>{const L=provsOf(f).filter(pi=>!PROV_DEF[pi].cap&&[...ADJ[pi]].some(q=>S.prov[q].owner!==f));if(L.length&&Math.random()<0.6){const pi=rnd1(L);S.prov[pi].unrest=Math.min(8,(S.prov[pi].unrest||0)+4);S.prov[pi].uw='Aufruhr';S.prov[pi].rebel=Math.max(S.prov[pi].rebel||0,1);return`${PROV_DEF[pi].name} erhebt sich!`;}return'Diesmal bleibt es ruhig.';}}]},
   klerus:{id:'predigt',title:()=>'Hetzpredigten',text:()=>'Von den Kanzeln wird gegen den Herrscher gepredigt. Die Gläubigen hören zu.',opts:[
     {label:'Großzügig spenden',cost:()=>Math.round(110*G()),desc:()=>'Klerus +18',fx:f=>{polOf(f).klerus+=18;}},
     {label:'Prediger verbannen',desc:()=>'Klerus −6, Ordnung −1 für 4 Runden',fx:f=>{polOf(f).klerus=Math.max(0,polOf(f).klerus-6);addMod(f,'order',-1,4,'Verbannte Prediger');}},
@@ -147,7 +147,7 @@ function polHtml(f){const P=polOf(f),c=polGiftCost();let h=`<p class="note">Drei
 const rnd1=a=>a[Math.floor(Math.random()*a.length)];
 function addMod(f,k,v,t,label){S.mods.push({f,k,v,t,label});}
 function capMoveCost(){return Math.round(400*EPOCH_COST[ep()]);}
-function canMoveCap(f,pi){const P=S.prov[pi],F=S.fac[f];if(P.owner!==f)return{ok:false,why:'Nicht deine Provinz'};if(capitalOf(f)===pi)return{ok:false,why:'Ist schon Hauptstadt'};
+function canMoveCap(f,pi){const P=S.prov[pi],F=S.fac[f];if(P.owner!==f)return{ok:false,why:'Nicht dein Ort'};if(capitalOf(f)===pi)return{ok:false,why:'Ist schon Hauptstadt'};
   if(lvlOf(pi)<3)return{ok:false,why:'Braucht mindestens eine Stadt'};if(siegeAt(pi))return{ok:false,why:'Wird belagert'};if((P.unrest||0)>=3)return{ok:false,why:'Zu viel Unruhe'};
   if(F.capT!=null&&S.turn-F.capT<20)return{ok:false,why:`Erst in ${20-(S.turn-F.capT)} Runden wieder möglich`};if(F.gold<capMoveCost())return{ok:false,why:'Zu wenig Gold'};return{ok:true};}
 function moveCap(f,pi){if(!canMoveCap(f,pi).ok)return false;const F=S.fac[f],old=capitalOf(f);F.gold-=capMoveCost();F.capP=pi;F.capT=S.turn;if(old!=null)S.prov[old].unrest=Math.min(6,(S.prov[old].unrest||0)+1);if(old!=null)S.prov[old].uw='Hauptstadt verlegt';addMod(f,'order',-1,3,'Hauptstadtverlegung');

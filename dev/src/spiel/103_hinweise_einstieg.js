@@ -39,7 +39,7 @@ const TIPPS=[
   {k:'dip',ok:()=>rivals(S.player).some(x=>x!=='horde'&&atWar(S.player,x))&&{t:'Reiche vergessen nichts: Krieg ohne Grund schadet deinem Ruf lange.',z:tKnopf(tDip),ico:'export'}},
   {k:'erbe',ok:()=>{const D=dynOf(S.player);return D&&D.ruler&&D.ruler.age>=50&&{t:'Dein Herrscher altert: Bestimme im Hof einen Erben gegen Thronstreit.',z:tKnopf(tHof),ico:'hof'};}},
   {k:'mandat',ok:()=>mandOn(S.player)&&{t:'Mandat des Himmels: Ordnung stärkt es, Unruhe und Hunger schwächen es.',z:tKnopf(tReich),ico:'reich'}},
-  {k:'daimyo',ok:()=>shoOn(S.player)&&{t:'Daimyō halten deine Provinzen: Ferne und unruhige werden leicht untreu.',z:tKnopf(tReich),ico:'reich'}},
+  {k:'daimyo',ok:()=>shoOn(S.player)&&{t:'Daimyō halten deine Orte: Ferne und unruhige werden leicht untreu.',z:tKnopf(tReich),ico:'reich'}},
   {k:'seuche',ok:()=>{const W=weltW();return!!(W.ep&&W.ep.fac&&W.ep.fac[S.player])&&{t:'Seuche im Land: Quarantäne und Hospitäler bremsen ihren Weg.',z:tKnopf(T_UHR),ico:'unruhe'};}},
   {k:'pocken',ok:()=>(amkPoxIn(S.player)||amkEpNW()&&(amkInd(S.player)||provsOf(S.player).some(amkAm)))&&{t:'Fremdes Fieber naht: Absondern bremst es, Berge und Wälder schützen.',z:tKnopf(T_UHR),ico:'unruhe'}},
   {k:'altepetl',ok:()=>provsOf(S.player).some(pi=>S.prov[pi].alt)&&{t:'Altepetl zahlen Tribut: Zu hohe Forderungen treiben sie zum Abfall.',z:tKnopf(tReich),ico:'reich'}},

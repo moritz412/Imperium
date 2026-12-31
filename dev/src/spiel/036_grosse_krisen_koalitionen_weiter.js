@@ -108,7 +108,7 @@ function openReview(back){if(!S)return;const R=revOf();revSnap();const me=S.play
   const N=R.sn.length;
   showModal(`<p class="eyebrow" style="margin:0 0 6px">Rückblick</p><h2>${esc(F.name)}: ${esc(T[0])}</h2><p class="sub">${head} · ${s0?fmtYear(s0.y):''} bis ${fmtYear(S.year)} · ${S.turn} Runden · Wertung ${sc.toLocaleString('de-DE')} Punkte</p><p>${esc(T[1])}</p>
   <div class="revmap"><canvas id="revCv" aria-label="Karte im Zeitraffer"></canvas><div class="revctl"><button class="btn" id="revPlay">▶ Abspielen</button><input type="range" id="revSl" min="0" max="${Math.max(0,N-1)}" value="${Math.max(0,N-1)}"><b id="revY"></b></div></div>
-  <div class="stats">${box('Provinzen',`${n0} → ${n}`)}${box('Größte Ausdehnung',R.maxP||n)}${box('Siege',st('win'))}${box('Eroberungen',st('conq'))}${box('Abwehrerfolge',st('defwin'))}${box('Kultur',Math.round(S.culture[me]||0).toLocaleString('de-DE'))}</div>
+  <div class="stats">${box('Orte',`${n0} → ${n}`)}${box('Größte Ausdehnung',R.maxP||n)}${box('Siege',st('win'))}${box('Eroberungen',st('conq'))}${box('Abwehrerfolge',st('defwin'))}${box('Kultur',Math.round(S.culture[me]||0).toLocaleString('de-DE'))}</div>
   ${bat?`<h3>Größte Schlachten</h3><ul class="log">${bat}</ul>`:''}${rul?`<h3>Herrscher</h3><ul class="log">${rul}</ul>`:''}${evH?`<h3>Wichtigste Ereignisse</h3><ul class="log">${evH}</ul>`:''}${(()=>{try{return chronicleHtml();}catch(e){return'';}})()}`,
   [{label:'Erfolge',fn:()=>openAch(()=>openReview(back))},{label:'Schließen',cls:'primary',fn:typeof back==='function'?back:null}]);$('#dialog').classList.add('wide');
   const cv=$('#revCv'),sl=$('#revSl'),yl=$('#revY');let tm=null;const show=k=>{try{revDraw(cv,k);yl.textContent=fmtYear(R.sn[k].y);}catch(e){console.warn('Rückblick',e);}};show(N-1);
@@ -118,17 +118,17 @@ function openReview(back){if(!S)return;const R=revOf();revSnap();const me=S.play
 const ACH_KEY='imperium.ach.v1',ACH_BIG=2500;
 const ACH=[
   ['erstsieg','Feuertaufe','Gewinne deine erste Schlacht.','⚔','krieg'],['sieg25','Feldherr','Gewinne 25 Schlachten in einer Partie.','⚔','krieg'],['sieg100','Kriegsherr','Gewinne 100 Schlachten in einer Partie.','⚔','krieg'],
-  ['erob20','Eroberer','Erobere 20 Provinzen in einer Partie.','🏴','krieg'],['belag10','Mauerbrecher','Gewinne 10 Belagerungen in einer Partie.','🏰','krieg'],['abwehr10','Bollwerk','Wehre 10 Angriffe ab.','🛡','krieg'],
+  ['erob20','Eroberer','Erobere 20 Orte in einer Partie.','🏴','krieg'],['belag10','Mauerbrecher','Gewinne 10 Belagerungen in einer Partie.','🏰','krieg'],['abwehr10','Bollwerk','Wehre 10 Angriffe ab.','🛡','krieg'],
   ['grossschlacht','Feld der Tausende','Gewinne eine Schlacht, an der mehr als '+ACH_BIG.toLocaleString('de-DE')+' Mann beteiligt sind.','⚔','krieg'],['david','David gegen Goliath','Gewinne eine Schlacht gegen eine mindestens doppelt so starke Streitmacht.','✦','krieg'],
-  ['prov10','Regionalmacht','Herrsche über 10 Provinzen.','🗺','reich'],['prov25','Großmacht','Herrsche über 25 Provinzen.','🗺','reich'],['prov50','Großreich','Herrsche über 50 Provinzen.','🗺','reich'],['prov100','Weltreich','Herrsche über 100 Provinzen.','🌍','reich'],
-  ['anteil30','Vorherrschaft','Halte ein Drittel aller Provinzen der Karte.','👑','reich'],['aufstieg','Vom Stadtstaat zum Reich','Beginne mit höchstens zwei Provinzen und herrsche später über 20.','↗','reich'],['phoenix','Phönix','Sinke auf eine einzige Provinz und herrsche danach wieder über 10.','🔥','reich'],
-  ['gold5k','Volle Truhen','Besitze 5.000 Gold auf einmal.','💰','wirtschaft'],['gold20k','Krösus','Besitze 20.000 Gold auf einmal.','💰','wirtschaft'],['handel5','Handelsnetz','Unterhalte 5 Handelsverträge zugleich.','⚖','wirtschaft'],['hafen10','Herr der Meere','Besitze 10 Provinzen mit ausgebautem Hafen.','⚓','wirtschaft'],
-  ['kultur1','Mäzen','Sammle 200 Kultur.','🎭','kultur'],['kultur2','Leuchtturm der Bildung','Sammle 1.000 Kultur.','🎭','kultur'],['wunder','Bauherr der Welt','Besitze ein vollendetes Weltwunder.','🏛','kultur'],['pax','Pax','Bleibe 30 Runden ohne Krieg, mit mindestens 10 Provinzen.','🕊','kultur'],
+  ['prov10','Regionalmacht','Herrsche über 10 Orte.','🗺','reich'],['prov25','Großmacht','Herrsche über 25 Orte.','🗺','reich'],['prov50','Großreich','Herrsche über 50 Orte.','🗺','reich'],['prov100','Weltreich','Herrsche über 100 Orte.','🌍','reich'],
+  ['anteil30','Vorherrschaft','Halte ein Drittel aller Orte der Karte.','👑','reich'],['aufstieg','Vom Stadtstaat zum Reich','Beginne mit höchstens zwei Orten und herrsche später über 20.','↗','reich'],['phoenix','Phönix','Sinke auf einen einzigen Ort und herrsche danach wieder über 10.','🔥','reich'],
+  ['gold5k','Volle Truhen','Besitze 5.000 Gold auf einmal.','💰','wirtschaft'],['gold20k','Krösus','Besitze 20.000 Gold auf einmal.','💰','wirtschaft'],['handel5','Handelsnetz','Unterhalte 5 Handelsverträge zugleich.','⚖','wirtschaft'],['hafen10','Herr der Meere','Besitze 10 Orte mit ausgebautem Hafen.','⚓','wirtschaft'],
+  ['kultur1','Mäzen','Sammle 200 Kultur.','🎭','kultur'],['kultur2','Leuchtturm der Bildung','Sammle 1.000 Kultur.','🎭','kultur'],['wunder','Bauherr der Welt','Besitze ein vollendetes Weltwunder.','🏛','kultur'],['pax','Pax','Bleibe 30 Runden ohne Krieg, mit mindestens 10 Orten.','🕊','kultur'],
   ['ep1','Durch die Zeiten I','Führe dein Reich ins zweite Zeitalter.','⏳','zeit'],['ep2','Durch die Zeiten II','Führe dein Reich ins dritte Zeitalter.','⏳','zeit'],['ep3','Durch die Zeiten III','Führe dein Reich ins vierte Zeitalter.','⏳','zeit'],['ep4','Durch die Zeiten IV','Führe dein Reich ins letzte Zeitalter.','⏳','zeit'],['r200','Langer Atem','Spiele 200 Runden in einer Partie.','⏳','zeit'],
   ['dyn5','Dynastie','Erlebe fünf Herrscher in einer Partie.','👑','zeit'],['regent40','Langer Thron','Ein Herrscher regiert 40 Runden.','👑','zeit'],
   ['v_Herrschaft','Sieg durch Herrschaft','Erringe den Herrschaftssieg im Endlosspiel.','🏆','sieg'],['v_Kultur','Sieg durch Kultur','Erringe den Kultursieg im Endlosspiel.','🏆','sieg'],
   ['story1','Erste Geschichte','Gewinne eine Geschichte.','📜','sieg'],['story_gold3','Goldene Feder','Gewinne drei Geschichten mit Gold.','📜','sieg'],['story_alle','Chronist aller Zeiten','Gewinne alle Geschichten (ohne Bonus-Geschichten).','📜','sieg'],
-  ['ohnepferd','Ohne Ross und Reiter','Gewinne als Volk der Neuen Welt 10 Schlachten.','🪶','volk'],['steppe15','Herr der Steppe','Herrsche als Steppenvolk über 15 Provinzen.','🐎','volk'],['nomade','Wanderer zwischen den Welten','Gewinne Partien mit Völkern aus drei verschiedenen Kulturen.','🧭','volk']];
+  ['ohnepferd','Ohne Ross und Reiter','Gewinne als Volk der Neuen Welt 10 Schlachten.','🪶','volk'],['steppe15','Herr der Steppe','Herrsche als Steppenvolk über 15 Orte.','🐎','volk'],['nomade','Wanderer zwischen den Welten','Gewinne Partien mit Völkern aus drei verschiedenen Kulturen.','🧭','volk']];
 const ACH_GRP={krieg:'Krieg',reich:'Reich',wirtschaft:'Wirtschaft',kultur:'Kultur und Frieden',zeit:'Zeit und Dynastie',sieg:'Siege und Geschichten',volk:'Völker'};
 function achGet(){try{const o=JSON.parse(localStorage.getItem(ACH_KEY)||'{}');return o&&typeof o==='object'?o:{};}catch(e){return{};}}
 function achPut(o){try{localStorage.setItem(ACH_KEY,JSON.stringify(o));}catch(e){}}
@@ -191,7 +191,7 @@ function bkDrawMap(cv,own){try{if(!cv||!own||typeof pidAt!=='function')return;co
   const F=terrFrame(foc,cv.width,cv.height);terrRaster(cv,F,()=>true,o=>o===1?'#9c2f22':'#d9c69c',null,null,id=>set.has(id)?1:0);}catch(e){console.warn('Buchkarte',e);}}
 function bookHtml(B){const ico=BK_ICO;const st=(l,v)=>`<div><span>${l}</span><b>${v}</b></div>`;
   return`<div class="ephero evhero" style="background-image:url('img/ep_${clamp(B.e,0,4)}.webp')"></div><p class="eyebrow" style="margin:0 0 6px">Das Buch des Reiches · neues Kapitel</p><h2>${esc(FACTIONS[S.player].name)} im Zeitalter ${esc(B.name)}</h2><p class="sub">${fmtYear(B.from)} bis ${fmtYear(B.to)} · Runde ${B.turns[0]} bis ${B.turns[1]}</p>
-  <div class="stats">${st('Provinzen',`${B.prov[0]} → ${B.prov[1]}`)}${st('Bevölkerung',`${fmtNum(B.pop[0]).replace('+','')} → ${fmtNum(B.pop[1]).replace('+','')}`)}${st('Siege',B.wins)}${st('Eroberungen',B.conq)}${st('Abwehrerfolge',B.defw)}${st('Kultur',fmtNum(B.cul))}</div>${B.own?bkMapHtml(B.own,0,false):''}
+  <div class="stats">${st('Orte',`${B.prov[0]} → ${B.prov[1]}`)}${st('Bevölkerung',`${fmtNum(B.pop[0]).replace('+','')} → ${fmtNum(B.pop[1]).replace('+','')}`)}${st('Siege',B.wins)}${st('Eroberungen',B.conq)}${st('Abwehrerfolge',B.defw)}${st('Kultur',fmtNum(B.cul))}</div>${B.own?bkMapHtml(B.own,0,false):''}
   ${B.deeds.length?`<h3>Denkwürdige Taten</h3><ul class="log">${(B.deeds.length>16?B.deeds.slice().sort((a,b)=>(BK_W[b.k]||1)-(BK_W[a.k]||1)||a.t-b.t).slice(0,16).sort((a,b)=>a.t-b.t):B.deeds).map(d=>`<li><span class="muted">${fmtYear(d.y)}</span> ${ico[d.k]||'·'} ${esc(d.txt)}</li>`).join('')}</ul>`:'<p class="note">Eine stille Epoche ohne große Taten.</p>'}`;}
 function showBookNews(done){const B=S.bookShow;if(!B){done();return;}S.bookShow=null;showModal(bookHtml(B)+chronicleHtml(),[{label:'Im Buch lesen',fn:()=>openReichBook('last',done)},{label:'Weiter',cls:'primary',fn:done}]);$('#dialog').classList.add('wide');if(B.own)bkDrawMap(document.querySelector('#dialog canvas[data-bkmap]'),B.own);}
 function openBooks(){openChronicle('buch');}
@@ -238,7 +238,7 @@ function bkParas(L){const out=[];for(let i=0;i<L.length;){const d=L[i];let j=i;w
 // Kapitel → Abschnitte je Herrscher
 function bkSections(B){const D=(B.deeds||[]).slice().sort((a,b)=>a.t-b.t),out=[];for(const d of D){const r=d.r||'';let s=out[out.length-1];if(!s||s.r!==r){s={r,L:[]};out.push(s);}s.L.push(d);}return out;}
 function bkIntro(B,cur){const nm=esc(FACTIONS[S.player].name),p0=B.prov[0],p1=B.prov[1];
-  let t=`Als das Zeitalter ${esc(B.name)} anbrach, gebot ${nm} über ${p0} ${p0===1?'Provinz':'Provinzen'}. ${cur?'Bis heute':'Als es endete'} ${p1===1?'war es noch eine':'waren es '+p1}.`;
+  let t=`Als das Zeitalter ${esc(B.name)} anbrach, gebot ${nm} über ${p0} ${p0===1?'Ort':'Orte'}. ${cur?'Bis heute':'Als es endete'} ${p1===1?'war es noch eine':'waren es '+p1}.`;
   const bits=[];if(B.wins)bits.push(`${B.wins} ${B.wins===1?'Sieg':'Siege'} im Feld`);if(B.conq)bits.push(`${B.conq} ${B.conq===1?'Eroberung':'Eroberungen'}`);if(B.defw)bits.push(`${B.defw} abgewehrte Angriffe`);
   if(bits.length)t+=` Die Register nennen ${bits.join(', ').replace(/, ([^,]*)$/,' und $1')}.`;else t+=' Es war eine stille Zeit, arm an Schlachten.';return t;}
 // Seiten (je Seite HTML); auf schmalen Bildschirmen einzeln, sonst als Doppelseite
@@ -257,14 +257,14 @@ function bkPages(){const f=S.player,F=FACTIONS[f],P=[],toc=[];let house='';try{h
         P.push(pic(bkImg(im,B.e),`${fmtYear(im.y)} · ${String(im.txt||'').replace(/[.\s]+$/,'')}`));
         P.push(`${i===0?`<p class="bkey">${esc(B.name)}</p><h3 class="bkruler">${s.r?esc(s.r):'Aus den Annalen'}</h3><p class="bksub">${fmtYear(s.L[0].y)}${s.L.length>1?' bis '+fmtYear(s.L[s.L.length-1].y):''}</p>`:`<h3 class="bkruler">${s.r?esc(s.r):'Aus den Annalen'} <small>(Fortsetzung)</small></h3>`}${part.map((x,j)=>`<p class="bktxt"><span class="bkyr">${BK_ICO[x.k]||'·'} ${fmtYear(x.y)}</span>${i===0&&j===0?ini(x.txt):esc(x.txt)}</p>`).join('')}`);}}
     const st=(l,v)=>`<div><span>${l}</span><b>${v}</b></div>`;
-    P.push(`<p class="bkey">Aus den Registern des Kanzlers</p><h3>${esc(B.name)}</h3><div class="stats">${st('Provinzen',`${B.prov[0]} → ${B.prov[1]}`)}${st('Bevölkerung',`${fmtNum(B.pop[0]).replace('+','')} → ${fmtNum(B.pop[1]).replace('+','')}`)}${st('Siege',B.wins)}${st('Eroberungen',B.conq)}${st('Abwehrerfolge',B.defw)}${st('Kultur',fmtNum(B.cul))}</div>`);
+    P.push(`<p class="bkey">Aus den Registern des Kanzlers</p><h3>${esc(B.name)}</h3><div class="stats">${st('Orte',`${B.prov[0]} → ${B.prov[1]}`)}${st('Bevölkerung',`${fmtNum(B.pop[0]).replace('+','')} → ${fmtNum(B.pop[1]).replace('+','')}`)}${st('Siege',B.wins)}${st('Eroberungen',B.conq)}${st('Abwehrerfolge',B.defw)}${st('Kultur',fmtNum(B.cul))}</div>`);
     if(P.length%2===1)P.push(`<div class="bkorn">❦</div>`);});
   // Nachwort am Ende der Partie
   const end=S.over||S.victory||(S.scen&&S.scen.over);
   if(end){const all=books,p0=all.length?all[0].prov[0]:0,p1=provsOf(f).length,w=all.reduce((s,B)=>s+(B.wins||0),0),c=all.reduce((s,B)=>s+(B.conq||0),0);let rul=0;try{rul=new Set(all.flatMap(B=>(B.deeds||[]).map(d=>d.r).filter(Boolean))).size;}catch(e){}
-    const how=S.over?'Das Reich ist untergegangen. Seine letzten Provinzen fielen an Fremde, und mit ihnen schließt dieses Buch.':S.victory?`Am Ende stand ein Sieg: ${esc(S.victory)}. Die Welt kannte keinen Namen, der heller strahlte.`:S.scen&&S.scen.res==='win'?'Die Geschichte, für die dieses Buch begonnen wurde, hat sich erfüllt.':'Die Geschichte nahm ein anderes Ende, als ihre Helden gehofft hatten.';
+    const how=S.over?'Das Reich ist untergegangen. Seine letzten Orte fielen an Fremde, und mit ihnen schließt dieses Buch.':S.victory?`Am Ende stand ein Sieg: ${esc(S.victory)}. Die Welt kannte keinen Namen, der heller strahlte.`:S.scen&&S.scen.res==='win'?'Die Geschichte, für die dieses Buch begonnen wurde, hat sich erfüllt.':'Die Geschichte nahm ein anderes Ende, als ihre Helden gehofft hatten.';
     P.push(pic(`img/ep_${clamp(ep(),0,4)}.webp`,fmtYear(S.year)));
-    P.push(`<p class="bkey">Nachwort</p><h2>Was bleibt</h2><p class="bktxt">${ini(`Von ${p0} ${p0===1?'Provinz':'Provinzen'} zu ${p1}: So maß sich das Reich über ${all.length} ${all.length===1?'Zeitalter':'Zeitalter'}.${rul?` ${rul} ${rul===1?'Herrscher prägte':'Herrscher prägten'} diese Seiten.`:''} Die Register zählen ${w} Siege und ${c} Eroberungen.`)}</p><p class="bktxt">${how}</p>${chronicleHtml()}`);
+    P.push(`<p class="bkey">Nachwort</p><h2>Was bleibt</h2><p class="bktxt">${ini(`Von ${p0} ${p0===1?'Ort':'Orte'} zu ${p1}: So maß sich das Reich über ${all.length} ${all.length===1?'Zeitalter':'Zeitalter'}.${rul?` ${rul} ${rul===1?'Herrscher prägte':'Herrscher prägten'} diese Seiten.`:''} Die Register zählen ${w} Siege und ${c} Eroberungen.`)}</p><p class="bktxt">${how}</p>${chronicleHtml()}`);
     if(P.length%2===1)P.push(`<div class="bkorn">❦</div>`);}
   P[tocAt]=`<p class="bkey">Inhalt</p><h3>Kapitel</h3><div class="bktoc">${toc.map(([B,pg],i)=>`<button class="bktocl" data-bkgo="${pg}"><span>${i+1}. ${esc(B.name)}${B.cur?' (Entwurf)':''}</span><span class="muted">${fmtYear(B.from)}</span></button>`).join('')}${end?`<button class="bktocl" data-bkgo="${P.length-2}"><span>Nachwort</span><span></span></button>`:''}</div>`;
   return{P,toc,maps};}
@@ -288,14 +288,14 @@ function chronicleHtml(){const Hh=S.hist||[];if(Hh.length<2)return'';const last=
   const top=Object.keys(last).filter(f=>f!==S.player).sort((a,b)=>last[b]-last[a]).slice(0,5);if(last[S.player])top.unshift(S.player);
   const W=520,Hh2=170,pl=34,pr=110,pt=10,pb=24,t0=Hh[0][0],t1=Hh[Hh.length-1][0],mx=Math.max(4,...Hh.map(h=>Math.max(0,...top.map(f=>h[1][f]||0))));
   const X=t=>pl+(t-t0)/Math.max(1,t1-t0)*(W-pl-pr),Y=v=>pt+(1-v/mx)*(Hh2-pt-pb);
-  let s=`<svg viewBox="0 0 ${W} ${Hh2}" class="chron" role="img" aria-label="Provinzen je Reich über die Zeit">`;
+  let s=`<svg viewBox="0 0 ${W} ${Hh2}" class="chron" role="img" aria-label="Orte je Reich über die Zeit">`;
   for(const v of[0,Math.round(mx/2),mx])s+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" class="gl"/><text x="${pl-6}" y="${Y(v)+4}" text-anchor="end" class="ax">${v}</text>`;
   s+=`<text x="${pl}" y="${Hh2-6}" class="ax">Runde ${t0}</text><text x="${W-pr}" y="${Hh2-6}" text-anchor="end" class="ax">Runde ${t1}</text>`;
   const ends=[];for(const f of top){const pts=Hh.filter(h=>h[1][f]!=null).map(h=>`${X(h[0]).toFixed(1)},${Y(h[1][f]).toFixed(1)}`);if(pts.length<1)continue;
-    s+=`<polyline points="${pts.join(' ')}" fill="none" stroke="${FACTIONS[f].color}" stroke-width="${f===S.player?3:2}" stroke-linejoin="round" stroke-linecap="round"><title>${esc(FACTIONS[f].name)}: ${last[f]} Provinzen</title></polyline>`;ends.push({f,y:Y(last[f]||0)});}
+    s+=`<polyline points="${pts.join(' ')}" fill="none" stroke="${FACTIONS[f].color}" stroke-width="${f===S.player?3:2}" stroke-linejoin="round" stroke-linecap="round"><title>${esc(FACTIONS[f].name)}: ${last[f]} Orte</title></polyline>`;ends.push({f,y:Y(last[f]||0)});}
   ends.sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<13)ends[i].y=ends[i-1].y+13;
   for(const e of ends)s+=`<text x="${W-pr+6}" y="${e.y+4}" class="lb${e.f===S.player?' me':''}">${esc(FACTIONS[e.f].name.length>16?FACTIONS[e.f].name.slice(0,15)+'…':FACTIONS[e.f].name)} ${last[e.f]}</text>`;
   s+='</svg>';
-  return`<h3>Chronik · Provinzen je Reich</h3>${s}<div class="chleg">${top.map(f=>`<span><i style="background:${FACTIONS[f].color}"></i>${esc(FACTIONS[f].name)}</span>`).join('')}</div>`;}
+  return`<h3>Chronik · Orte je Reich</h3>${s}<div class="chleg">${top.map(f=>`<span><i style="background:${FACTIONS[f].color}"></i>${esc(FACTIONS[f].name)}</span>`).join('')}</div>`;}
 
 

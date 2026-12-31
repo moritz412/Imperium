@@ -8,7 +8,7 @@ function zlKaesten(html){const d=document.createElement('div');d.innerHTML=html;
 function zlKapitel(){const d=document.createElement('div');d.innerHTML=zlTr(victoryHtml);for(const h of[...d.querySelectorAll('h3')]){const t=h.textContent;if(t==='Siegbedingungen'){let n=h.nextElementSibling;while(n&&n.matches('.vrow,p.note')){const w=n.nextElementSibling;n.remove();n=w;}h.remove();}else if(t==='Ambition dieser Zeit'||t==='Errungene Titel'){h.nextElementSibling?.remove();h.remove();}}return d.innerHTML;}
 function zlZiel(i,t,v,max,unter){return`<section class="zlz"><i class="vic">${SIEG(i)}</i><div><h2>${t}</h2><b>${zahl(v)} <small>von ${zahl(max)}</small></b><span class="zlb"><u style="width:${Math.round(clamp(v/max*100,0,100))}%"></u></span><p>${unter}</p></div></section>`;}
 function zlSeite(){const f=S.player,n=provsOf(f).length,last=ep()===EPOCHS.length-1,c=Math.floor(S.culture[f]||0),amb=zlTr(()=>AMBI.an()?amZiele():'');
-  const rest=zlKaesten(zlKapitel()+zlTr(modsHtml)+((S.hist||[]).length>=6?zlTr(chronicleHtml).replace('Chronik · Provinzen je Reich','Dein Weg'):'')+zlTr(partieInfoHtml));
+  const rest=zlKaesten(zlKapitel()+zlTr(modsHtml)+((S.hist||[]).length>=6?zlTr(chronicleHtml).replace('Chronik · Orte je Reich','Dein Weg'):'')+zlTr(partieInfoHtml));
   return`<div class="zlzz">${zlZiel('prov','Herrschaft',n,winTarget(),`Orte unter deiner Hand.${last?'':' Zählt im Napoleonischen Zeitalter.'}`)}${zlZiel('gb','Kultur',c,VIC_CULT,`+${zahl(culturePerTurn(f))} je Runde`)}</div>
    ${S.victory?`<section class="hfbox"><h2>Sieg errungen: ${esc(S.victory)}</h2></section>`:''}${amb?zlKaesten(amb):''}${rest}`;}
 function zlZeit(){const L=[nemCardHtml,riserCardHtml,epSysHtml,reformsHtml,titlesHtml,oasHtml,amkHtml].map(fn=>zlTr(fn)).filter(Boolean);

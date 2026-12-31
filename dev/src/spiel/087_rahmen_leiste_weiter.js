@@ -109,14 +109,33 @@ function staende(pi){const P=S.prov[pi],f=P.owner,h=shInit(P),su=P.sup||{c:1,n:1
   if(h.c>.1||l>=2){const q=wun(2,3),v=su.c==null?1:su.c;L.push({k:'buerger',n:'Bürger',m:v>=.9?2:v<.5?0:1,w:q?`${kn(q)} fehlt`:N.some(x=>x.lvl<=3)?'Gut versorgt':'Wenige, ohne Ansprüche',q});}
   if(h.n>.05||l>=4){const q=wun(4,5),v=l>=4?(su.n==null?1:su.n):1;L.push({k:'adel',n:'Adel',m:v>=.9?2:v<.5?0:1,w:q?`${kn(q)} fehlt`:l>=4?v>=.9?'Standesgemäß versorgt':v<.5?'Kaum versorgt':'Knapp versorgt':'Noch ohne Ansprüche',q});}
   return L;}
+// Abhilfe bei Unruhe: nur was hier jetzt geht und bezahlbar ist, das Wirksamste zum genannten Grund zuerst (gemessen: dev/docs/befund_wirtschaft.md). z führt dorthin (stzWeg)
+function ordRat(pi,l){const P=S.prov[pi],f=S.player,F=S.fac[f],reg=PROV_DEF[pi].reg,V=vqAn()&&vtAn(pi),geht=c=>!c.why&&!c.fertig&&!!c.gold,ohne=r=>!govOf(f,r);
+  const M={fest:()=>!festOn(P)&&!(P.festCd>S.turn)&&F.gold>=festCost(pi)&&provOrder(pi)<3&&[`${FEST_N[ep()]}: Ordnung +3 für 4 Runden`,'mehr'],
+   heer:()=>!S.armies.some(a=>a.f===f&&a.p===pi&&a.units.length)&&['Truppen in die Stadt legen','heer'],
+   steuer:()=>F.taxRate!=='low'&&['Steuern senken','steuer'],
+   statth:()=>{const r=ohne(reg)?reg:/Verwaltungsgrenze/.test(l)?[...new Set(provsOf(f).map(i=>PROV_DEF[i].reg))].find(ohne):null;return r&&F.gold>=Math.min(...govCands(f,r).map(govCost))&&['Einen Statthalter ernennen','gov:'+r];},
+   glaube:()=>P.rel&&P.rel!==facRel(f)&&tolOf(f)!==2&&canTol(f)&&['Den fremden Glauben dulden','hof:kir'],
+   land:()=>{if(!landAn()||!umland(reg).length)return;const X=landVon(reg),N=X&&(X.bau||X.a!=='kult')?null:X?landAngebot(reg):landPlan(reg,'kult',1);return N&&F.gold>=N.gold-landKasse(reg)&&[`Das Umland zu ${landName('kult')} machen`,'land:'+reg];},
+   geist:()=>{if(V){const g=vqVon(pi).geist,m=vqVon(pi).markt;if((!g||g.w!=='wissen')&&geht(vqSchritt(pi,'geist','glaube')))return['Das Viertel Geist beruhigt auf Dauer','stk:geist'];return m&&m.w!=='fern'&&geht(vqSchritt(pi,'markt','volk'))&&['Ein Volksmarkt beruhigt auf Dauer','stk:markt'];}
+     const k=['temple','kloster','theater','wirtshaus','festplatz'].find(k=>bVis(f,k)&&canBuild(f,pi,k).ok);return k&&[`${bName(k)} beruhigt auf Dauer`,P.b[k]>0?'stk:'+k:'stk:frei'];}};
+  const W=/Steuersatz/.test(l)?['steuer']:/Verwaltungsgrenze/.test(l)?['statth','geist','fest','heer']:/Glaube|Glauben/.test(l)?['glaube','geist','heer','fest']:/Unruhe|Überdehnung|Krieg|Überfall|Verwüst/.test(l)?['heer','fest','geist']:/Entfernung|Hof|Fremde Kultur/.test(l)?['statth','geist','heer','fest']:S.mods.some(m=>m.f===f&&m.k==='order'&&(m.label||'Ereignis')===l)||/Missernte|Hungersnot/.test(l)?['fest','heer','geist']:['geist','statth','land','heer','fest'];
+  for(const k of new Set(W.concat('geist','heer','fest','statth','steuer'))){let r=null;try{r=M[k]();}catch(e){}if(r)return{l:r[0],z:r[1]};}
+  return P.festCd>S.turn&&!festOn(P)?{l:`${FEST_N[ep()]} geht wieder in ${fszR(P.festCd-S.turn)}`,z:''}:{l:'Mehr lässt sich gerade nicht tun, es legt sich mit der Zeit',z:''};}
+// Abhilfe bei fehlender Ware N (ohne N: Nahrung): das Handwerk der Stadt, wenn seine nächste Stufe sie deckt, sonst die Seite der Ware mit Erzeugern und Händlern
+function wareRat(pi,N){if(!N)return{l:'Gutshof bauen oder Getreide kaufen',z:'ware:getreide'};const f=S.player,g=N.g.filter(x=>!GOODS[x].ep||GOODS[x].ep<=ep()),hat=x=>rivals(f).some(y=>S.fac[y].eco&&knows(y)&&(S.fac[y].eco.prod[x]||0)-(S.fac[y].eco.use[x]||0)>=.3),z='ware:'+(g.find(hat)||g[0]||N.g[0]);
+  if(vqAn()&&vtAn(pi)&&!['fern','kolonial','porzellan'].includes(N.id)){const x=vqVon(pi).handwerk,n=N.lvl-1;if((x?vqWirk(pi,x):0)<n){const c=vqSchritt(pi,'handwerk',x&&x.w||'gueter');if(c.st===n&&!c.why&&!c.fertig)return{l:`Handwerk ${RST_N[n]} versorgt die Stadt`,z:'stk:handwerk'};}}
+  return{l:'Herstellen oder einhandeln',z};}
 function stadtProblem(pi){const P=S.prov[pi],f=P.owner,by=P.sup&&P.sup.by||{},o=provOrder(pi),St=staende(pi);let neg=[];try{neg=orderParts(pi).filter(q=>q[1]<=-.5&&q[0]!=='Grundwert'&&!/^Gewöhnung/.test(q[0])).sort((a,b)=>a[1]-b[1]);}catch(e){}
-  const rat=l=>{const g=ordGroupOf(pi,l);return/Hunger/.test(l)?'Gutshof oder Mühle bauen, Kornland erschließen oder Getreide kaufen':/Entfernung|Hof/.test(l)?'Einen Statthalter einsetzen oder Tempel und Theater bauen':/Steuersatz/.test(l)?'Steuern senken':/Unruhe|Überdehnung/.test(l)?'Truppen in die Stadt legen, es legt sich mit der Zeit':/unzufrieden|Ansprüche/.test(l)?'Fehlende Waren herstellen oder einhandeln':g==='Krieg und Sicherheit'?'Truppen in die Stadt legen oder Frieden schließen':g==='Glaube und Kultur'?'Tempel bauen oder den Glauben angleichen':g==='Wohlstand und Versorgung'?`Waren beschaffen oder ${FEST_N[ep()]} geben`:'Statthalter einsetzen, Ordnungsbauten errichten';};
+  // Der Rat gilt dem Grund; fehlt den Ständen etwas, führt er zur Ware. Vorübergehende Gründe nennen ihre Dauer
+  const rat=l=>{if(/Hunger$/.test(l))return wareRat(pi,null);if(/unzufrieden/.test(l)){const N=zsBedarf(pi,l.startsWith(tierName(2))?'a':'c');if(N)return wareRat(pi,N);}return ordRat(pi,l);},
+   grund=l=>{const t=Math.max(0,...S.mods.filter(m=>m.f===f&&m.k==='order'&&m.label===l).map(m=>m.t));return t?`${l}, noch ${fszR(t)}`:l;};
   try{if(siegeAt(pi))return{t:'Die Stadt wird belagert.',l:'Schick ein Heer zum Entsatz',c:0};}catch(e){}
-  if(o<0&&neg.length)return{t:`Die Stadt murrt. Größter Grund: ${neg[0][0]}.`,l:rat(neg[0][0]),c:0};
-  if(by.food!=null&&by.food<.8)return{t:'Es fehlt Nahrung.',l:'Gutshof oder Mühle bauen, Kornland erschließen oder Getreide kaufen',c:0};
-  const q=St.map(x=>x.q).filter(Boolean).sort((a,b)=>by[a.id]-by[b.id])[0];if(q&&by[q.id]<.5)return{t:`${q.lvl>=4?'Dem Adel':'Den Bürgern'} fehlt ${String(q.n).split(' (')[0]}.`,l:vtAn(pi)&&vqAn()?'Handwerk ausbauen oder die Ware einhandeln':`${q.b} bauen oder einhandeln`,c:1};
-  if(o<2&&neg.length)return{t:`Die Stadt ist unruhig. Größter Grund: ${neg[0][0]}.`,l:rat(neg[0][0]),c:1};
-  if(q)return{t:`${q.lvl>=4?'Dem Adel':'Den Bürgern'} fehlt etwas ${String(q.n).split(' (')[0]}.`,l:vtAn(pi)&&vqAn()?'Handwerk ausbauen oder die Ware einhandeln':`${q.b} bauen oder einhandeln`,c:1};
+  if(o<0&&neg.length)return{t:`Die Stadt murrt. Größter Grund: ${grund(neg[0][0])}.`,...rat(neg[0][0]),c:0};
+  if(by.food!=null&&by.food<.8)return{t:'Es fehlt Nahrung.',...wareRat(pi,null),c:0};
+  const q=St.map(x=>x.q).filter(Boolean).sort((a,b)=>by[a.id]-by[b.id])[0];if(q&&by[q.id]<.5)return{t:`${q.lvl>=4?'Dem Adel':'Den Bürgern'} fehlt ${String(q.n).split(' (')[0]}.`,...wareRat(pi,q),c:1};
+  if(o<2&&neg.length)return{t:`Die Stadt ist unruhig. Größter Grund: ${grund(neg[0][0])}.`,...rat(neg[0][0]),c:1};
+  if(q)return{t:`${q.lvl>=4?'Dem Adel':'Den Bürgern'} fehlt etwas ${String(q.n).split(' (')[0]}.`,...wareRat(pi,q),c:1};
   if(nbMauer(pi)&&hatMauer(pi)&&!siegeAt(pi))return{t:nbMauer(pi)>=.75?'In der Mauer klafft eine Bresche.':'Die Mauern sind beschädigt.',l:`Ausgebessert in ${nbFrist(pi)} ${nbFrist(pi)===1?'Runde':'Runden'}`,c:1};
   if(vqAn()&&vtAn(pi)){const T=viertelStand(pi),m=T.viertel.filter(x=>x.fehlt.length).sort((a,b)=>b.mangel-a.mangel)[0];if(m)return{t:`${m.titel}: ${m.fehlt[0]} fehlt.`,l:m.hilft[0],c:1};const a=T.viertel.filter(x=>x.veraltet&&!x.bau).sort((a,b)=>a.kraft-b.kraft||a.frist-b.frist)[0];if(a)return{t:a.kraft<1?`${a.titel} ist veraltet und wirkt nur zu ${Math.round(a.kraft*100)} %.`:`${a.titel} ist veraltet und wirkt noch ${fszR(a.frist)} voll.`,l:a.kraft<1?'Erneuern bringt die Kraft zurück':'Erneuern hält die Kraft',c:1};if(!T.viertel.some(x=>x.bau)&&T.stufen<T.max&&!(P.gr>=100&&!P.up&&lvlOf(pi)<5))return{t:'Platz für ein Viertel ist frei.',l:'',c:1};}
   if(!P.up&&lvlOf(pi)<5&&(P.gr||0)>=100)return{t:`${PROV_DEF[pi].city} kann ${LVLN[lvlOf(pi)+1]} werden.`,l:'',c:2};

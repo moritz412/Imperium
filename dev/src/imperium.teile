@@ -37,6 +37,8 @@ schlacht/010b_burg_naht.js
 schlacht/011_laub_gras_atlas.js
 schlacht/011b_feldwerk.js
 schlacht/011c_lager_bild.js
+schlacht/011d_ausfall.js
+schlacht/011e_mine.js
 schlacht/012_gehoefte_neu.js
 schlacht/012b_kornfeld.js
 schlacht/013_weiche_kontaktschatten_figuren_wen.js
@@ -173,6 +175,8 @@ stil/009_oberflaeche_zeichnung_statt_materi.css
 seite/018_geruest.html
 spiel/080_oberflaeche.js
 spiel/081_hauptorte_land.js
+spiel/081b_provinzen.js
+spiel/081c_provinzkarte.js
 spiel/082_stadtviertel.js
 spiel/083_viertel_2.js
 spiel/084_schauplaetze.js
@@ -200,6 +204,7 @@ spiel/104_stadt_besuch.js
 spiel/105_rueckweg.js
 spiel/106_lage.js
 spiel/107_hof_saal.js
+spiel/107b_hof_portraets.js
 spiel/108_hof_haus.js
 spiel/109_hof_stil.js
 spiel/110_weltwahl.js
@@ -211,4 +216,6 @@ spiel/115_ware.js
 spiel/116_neu_geschichten.js
 spiel/117_heer_tafel.js
 spiel/118_haus_ruf.js
+spiel/119_ausfall.js
+spiel/120_minen.js
 seite/020_geruest.html
