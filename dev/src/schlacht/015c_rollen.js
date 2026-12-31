@@ -9,7 +9,7 @@ const ROLLE={art:{reiter:8,fuss:2.5,weit:18,flucht:.3},   // Mutverlust je Sekun
   zaeh:[.93,.72,.8,.86,1]};   // Mutverlust je Epoche im Feld: gleicht aus, dass Rollen schneller brechen (Dauer und Tote der Schlacht wie zuvor)
 const rolleZaeh=u=>WA||u.art?1:ROLLE.zaeh[u.ein.epoche|0];
 /* 0 = leichte Reiter, 1 = schwere (aus der Kampagnenstärke der Reiterart) */
-const rossWucht=u=>{if(u.wucht==null){const V=u.ein.variante&&KAMP.VARIANTS[u.ein.variante];u.wucht=Math.max(0,Math.min(1,((V&&V.m.str||1)-.9)/.45));}return u.wucht;};
+const rossWucht=u=>{if(u.wucht==null){const V=KAMP.VARIANTS[u.ein.id];u.wucht=Math.max(0,Math.min(1,((V&&V.m.str||1)-.9)/.45));}return u.wucht;};
 const reiter=u=>u.def.reit&&!u.ele&&!u.wagen;
 const schwertT=u=>!u.def.reit&&!u.art&&!u.fern&&!u.def.speer;
 const speerT=u=>!u.def.reit&&!u.art&&u.def.speer;
