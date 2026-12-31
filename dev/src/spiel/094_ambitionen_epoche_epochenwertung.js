@@ -132,6 +132,9 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#di
 {const _n=newRound;newRound=function(){const r=_n.apply(this,arguments);try{if(AMBI.an()){AMBI.pruefen(true);AMBI.anbieten();}}catch(e){console.warn('Ambitionen',e);}return r;};}
 {const _d=doEpoch;doEpoch=function(){let W=null;try{if(AMBI.an()){AMBI.pruefen(true);W=amSammeln();}}catch(e){console.warn('Wertung',e);}const r=_d.apply(this,arguments);
   try{if(W){const A=AMBI.st(),B=(S.books||[])[S.books.length-1]||{};Object.assign(W,{siege:B.wins||0,bel:B.sieges||0,abw:B.defw||0,p0:B.prov?B.prov[0]:W.p,kap:S.kapNeu?{k:S.kapNeu.k}:null});A.wert=W;A.act=null;A.offen=null;}}catch(e){console.warn('Wertung',e);}return r;};}
+// Die Wertung der alten Zeit steht vor dem Bild der neuen (vorher kam sie nach Volk und Glauben)
+function wertungZuerst(los){let W=null;try{if(AMBI.an()){const A=AMBI.st();if(A.wert&&A.wert.neu===ep()){W=A.wert;if(SZ.ok())A.wert=null;}}}catch(e){console.warn('Wertung',e);}
+  if(!W||!SZ.ok())return false;S.kapNeu=null;try{closeModal();zeigWertung(W,los);return true;}catch(e){console.warn('Wertungsblatt',e);return false;}}
 {const _e=epochChoices;epochChoices=function(done){let W=null;try{if(AMBI.an()){const A=AMBI.st();if(A.wert&&A.wert.neu===ep())W=A.wert;A.wert=null;}}catch(e){console.warn('Wertung',e);}
   const wahl=()=>{try{if(AMBI.an()){AMBI.anbieten();}if(AMBI.an()&&AMBI.offen()&&!S.ambi.offen.gezeigt){zeigWahl(done);return;}}catch(e){console.warn('Ambitionen',e);}done();};
   if(!W||!SZ.ok()){return _e.call(this,wahl);}

@@ -1,0 +1,1 @@
+[{"n": "neu", "c": "node -r ./cloud.js epoche1_t.js"}, {"n": "alt", "c": "HTML=$PWD/zz_alt.html PRE=alt node -r ./cloud.js epoche1_t.js"}, {"n": "smoke", "c": "node -r ./cloud.js smoke.js"}, {"n": "hofneu", "c": "node -r ./cloud.js hofneu_t.js"}, {"n": "namen", "c": "node -r ./cloud.js namen_welt_t.js"}]
