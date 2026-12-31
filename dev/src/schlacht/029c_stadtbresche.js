@@ -31,15 +31,17 @@ const SBR=WA&&!BU&&!WA.holz&&new URLSearchParams(location.search).get('bresche')
     const rand=w=>1+.10*Math.sin(w*3+r0)+.07*Math.sin(w*7+r0*2);   // unregelmäßiger Umriss
     for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){const u=i/nu*2-1,v=j/nv*2-1,w=Math.atan2(v,u),k=rand(w),l=u*(HW+1.7)*(Math.abs(v)>.3?(1+.22*Math.abs(v)*k)*(1-.9*Math.pow(Math.max(0,Math.abs(v)-.5),1.6)):1),d=Math.max(v<0?-8.4:0,Math.min(v>0&&GRT?6.4:9.4,v*8.2*k*(1-.16*u*u))),aus=Math.max(Math.abs(u)>.92&&Math.abs(d)>2?1:0,Math.min(1,Math.max(0,(Math.abs(v)-.72)/.28))),p=wp(q,d,l);
       p[1]+=hoch(d,l)+(1-aus)*zw(-.02,.14)+.04-aus*(GRT&&d>0?.3:.45)+(Math.abs(l)>4.7&&Math.abs(d)<3.4?zw(.1,.5):0);Q.push(p);}
-    B.lag=5;TRM.gitter(B,Q,nu,nv,(i,j)=>{const r=Math.max(Math.abs(i/nu*2-1),Math.abs(j/nv*2-1));return zw(.62,.95)*(r>.7?1-(r-.7)*1.25:1);});   // zum Rand dunkler, dort geht der Staub in den Boden über
+    B.lag=5;const c0=B.C.length;TRM.gitter(B,Q,nu,nv,(i,j)=>{const r=Math.max(Math.abs(i/nu*2-1),Math.abs(j/nv*2-1));return zw(.66,.86)*(r>.7?1-(r-.7)*1.25:1);});for(let k=c0;k<B.C.length;k+=3){B.C[k+1]*=1.1;B.C[k+2]*=1.3;}   // grauer Mörtelschutt statt Sand   // zum Rand dunkler, dort geht der Staub in den Boden über
     B.lag=0;
     const lege=(d,l,r,hell,heb,kipp)=>{const p=wp(q,d,l);TRM.klotz(B,p[0],p[1]+hoch(d,l)+(heb||0)+r*.2,p[2],r*zw(1.2,1.9),r*zw(.7,1.05),r*zw(.85,1.35),hell,kipp);};
     for(let k=0;k<330;k++){const d=(zf()+zf()-1)*7.4,l=(zf()-.5)*2*(HW+1.2),weit=Math.abs(l)>HW*.68;lege(d,l,.1+Math.pow(zf(),2)*(weit?.42:.12),zw(.72,1.15),weit?-.05:-.09);}
     for(let k=0;k<340;k++){const p=k%3?[(zf()+zf()-1)*7,(zf()-.5)*2*(HW+1.6)]:[(k%2?1:-1)*zw(5,GRT?6.6:9),(zf()-.5)*2*(HW+2)],w=wp(q,p[0],p[1]);TRM.klotz(B,w[0],w[1]+hoch(p[0],p[1])+.03,w[2],zw(.07,.2),zw(.05,.12),zw(.07,.18),zw(.65,1.05));}
+    /* Bruchsteine in Mauerfarbe dicht über den ganzen Kegel, in der Mitte klein genug zum Hinübersteigen */
+    for(let k=0;k<520;k++){const d=(zf()-.5)*(GRT?11.5:14),l=(zf()-.5)*2*(HW+1)*(1-Math.abs(d)/22),g=.17+Math.pow(zf(),2)*(Math.abs(l)>2.6?.34:.17);lege(d,l,g,zw(.62,1.2),.02,.55);}
     for(let k=0;k<34;k++){const sn=k%2?1:-1;lege((zf()-.5)*7,sn*(HW*.86+zf()*1.5),.34+zf()*.42,zw(.85,1.15),zf()*.55,.35);}   // große Quader an den Bruchkanten
     for(let k=0;k<13;k++)lege(3.2+zf()*5.6,(zf()-.5)*2*(HW+1.8),.36+zf()*.36,zw(.85,1.12),-.08,.3);   // weit hinausgerollte Blöcke
     /* Mauerbrocken: noch vermörtelte Lagen, schräg im Schutt */
-    for(let k=0;k<4;k++){const sn=k%2?1:-1,d=zw(-3.6,4.4),l=sn*zw(4.3,5.4),p=wp(q,d,l),y=p[1]+hoch(d,l)+.25,f=zw(0,3),c=Math.cos(f),s=Math.sin(f);for(let a=0;a<3;a++)for(let b=0;b<2;b++)TRM.klotz(B,p[0]+c*(a-1)*.55,y+b*.34+(a-1)*.13,p[2]+s*(a-1)*.55,.52,.31,.5,zw(.9,1.12),.07);}}
+    for(let k=0;k<9;k++){const sn=k%2?1:-1,d=k<6?zw(-3.6,4.4):(k%2?1:-1)*zw(3.6,6),l=sn*(k<6?zw(3.9,5.4):zw(.6,3.6)),p=wp(q,d,l),y=p[1]+hoch(d,l)+.25,f=zw(0,3),c=Math.cos(f),s=Math.sin(f);for(let a=0;a<3;a++)for(let b=0;b<2;b++)TRM.klotz(B,p[0]+c*(a-1)*.55,y+b*.34+(a-1)*.13,p[2]+s*(a-1)*.55,.52,.31,.5,zw(.9,1.12),.07);}}
   /* gebrochene Balken vom Wehrgang und vom Innengerüst, helle Bruchenden */
   function balken(W,e){const zw=TRM.zw,q=e.q;for(let k=0;k<22;k++){const d=zw(-5.6,5.4),l=zw(-1,1)*(HW+1),lg=zw(1.3,3.4),p=wp(q,d,l),ry=zw(0,3.14),rx=zw(-.42,.42),y=p[1]+hoch(d,l)+.16+Math.abs(Math.sin(rx))*lg*.32,st=zw(.15,.24);if(Math.abs(l)<3.3+lg*.3)continue;
       TRM.kasten(W,p[0],y,p[2],st,st*zw(.8,1.1),lg,k%3?0x57422d:0x6b4f34,rx,ry,zw(-.3,.3));
