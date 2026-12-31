@@ -1,0 +1,1 @@
+[{"n": "sb", "c": "node -r ./cloud.js stadt_t.js"}, {"n": "en", "c": "TEILE=w node -r ./cloud.js enge_t.js"}, {"n": "ep", "c": "EPOCHEN=1 node -r ./cloud.js eschlacht_epoche_t.js"}]
