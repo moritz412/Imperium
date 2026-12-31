@@ -1,0 +1,1368 @@
+{
+ "jobs": [
+  {
+   "id": "L0",
+   "model": "qwen_base",
+   "items": [
+    {
+     "k": "schilde-L0",
+     "call": "schilde",
+     "voice": "L0",
+     "text": "Schilde hoch!",
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "ref": "ref/L0.flac",
+     "ref_text": "Schilde hoch!"
+    },
+    {
+     "k": "schilde-L1",
+     "call": "schilde",
+     "voice": "L1",
+     "text": "Schilde hoch!",
+     "seeds": [
+      11,
+      12,
+      13,
+      14
+     ],
+     "ref": "ref/L1.flac",
+     "ref_text": "Schilde hoch!"
+    },
+    {
+     "k": "schilde-L2",
+     "call": "schilde",
+     "voice": "L2",
+     "text": "Schilde hoch!",
+     "seeds": [
+      31,
+      32,
+      33,
+      34
+     ],
+     "ref": "ref/L2.flac",
+     "ref_text": "Schilde hoch!"
+    },
+    {
+     "k": "brechen-L0",
+     "call": "brechen",
+     "voice": "L0",
+     "text": "Sie brechen! Sie brechen!",
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "ref": "ref/L0.flac",
+     "ref_text": "Schilde hoch!"
+    },
+    {
+     "k": "brechen-L1",
+     "call": "brechen",
+     "voice": "L1",
+     "text": "Sie brechen! Sie brechen!",
+     "seeds": [
+      11,
+      12,
+      13,
+      14
+     ],
+     "ref": "ref/L1.flac",
+     "ref_text": "Schilde hoch!"
+    },
+    {
+     "k": "brechen-L2",
+     "call": "brechen",
+     "voice": "L2",
+     "text": "Sie brechen! Sie brechen!",
+     "seeds": [
+      31,
+      32,
+      33,
+      34
+     ],
+     "ref": "ref/L2.flac",
+     "ref_text": "Schilde hoch!"
+    }
+   ]
+  },
+  {
+   "id": "L1",
+   "model": "qwen_base",
+   "items": [
+    {
+     "k": "stand-L0",
+     "call": "stand",
+     "voice": "L0",
+     "text": "Haltet stand!",
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "ref": "ref/L0.flac",
+     "ref_text": "Schilde hoch!"
+    },
+    {
+     "k": "stand-L1",
+     "call": "stand",
+     "voice": "L1",
+     "text": "Haltet stand!",
+     "seeds": [
+      11,
+      12,
+      13,
+      14
+     ],
+     "ref": "ref/L1.flac",
+     "ref_text": "Schilde hoch!"
+    },
+    {
+     "k": "stand-L2",
+     "call": "stand",
+     "voice": "L2",
+     "text": "Haltet stand!",
+     "seeds": [
+      31,
+      32,
+      33,
+      34
+     ],
+     "ref": "ref/L2.flac",
+     "ref_text": "Schilde hoch!"
+    },
+    {
+     "k": "zurueck-L0",
+     "call": "zurueck",
+     "voice": "L0",
+     "text": "Zurück! Zurück!",
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "ref": "ref/L0.flac",
+     "ref_text": "Schilde hoch!"
+    },
+    {
+     "k": "zurueck-L1",
+     "call": "zurueck",
+     "voice": "L1",
+     "text": "Zurück! Zurück!",
+     "seeds": [
+      11,
+      12,
+      13,
+      14
+     ],
+     "ref": "ref/L1.flac",
+     "ref_text": "Schilde hoch!"
+    },
+    {
+     "k": "zurueck-L2",
+     "call": "zurueck",
+     "voice": "L2",
+     "text": "Zurück! Zurück!",
+     "seeds": [
+      31,
+      32,
+      33,
+      34
+     ],
+     "ref": "ref/L2.flac",
+     "ref_text": "Schilde hoch!"
+    }
+   ]
+  },
+  {
+   "id": "L2",
+   "model": "qwen_base",
+   "items": [
+    {
+     "k": "weicht-L0",
+     "call": "weicht",
+     "voice": "L0",
+     "text": "Keiner weicht zurück!",
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "ref": "ref/L0.flac",
+     "ref_text": "Schilde hoch!"
+    },
+    {
+     "k": "weicht-L1",
+     "call": "weicht",
+     "voice": "L1",
+     "text": "Keiner weicht zurück!",
+     "seeds": [
+      11,
+      12,
+      13,
+      14
+     ],
+     "ref": "ref/L1.flac",
+     "ref_text": "Schilde hoch!"
+    },
+    {
+     "k": "weicht-L2",
+     "call": "weicht",
+     "voice": "L2",
+     "text": "Keiner weicht zurück!",
+     "seeds": [
+      31,
+      32,
+      33,
+      34
+     ],
+     "ref": "ref/L2.flac",
+     "ref_text": "Schilde hoch!"
+    },
+    {
+     "k": "tor-L0",
+     "call": "tor",
+     "voice": "L0",
+     "text": "Das Tor ist offen!",
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "ref": "ref/L0.flac",
+     "ref_text": "Schilde hoch!"
+    },
+    {
+     "k": "tor-L1",
+     "call": "tor",
+     "voice": "L1",
+     "text": "Das Tor ist offen!",
+     "seeds": [
+      11,
+      12,
+      13,
+      14
+     ],
+     "ref": "ref/L1.flac",
+     "ref_text": "Schilde hoch!"
+    },
+    {
+     "k": "tor-L2",
+     "call": "tor",
+     "voice": "L2",
+     "text": "Das Tor ist offen!",
+     "seeds": [
+      31,
+      32,
+      33,
+      34
+     ],
+     "ref": "ref/L2.flac",
+     "ref_text": "Schilde hoch!"
+    }
+   ]
+  },
+  {
+   "id": "L3",
+   "model": "qwen_base",
+   "items": [
+    {
+     "k": "vor-L0",
+     "call": "vor",
+     "voice": "L0",
+     "text": "Vorwärts! Vorwärts!",
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "ref": "ref/L0.flac",
+     "ref_text": "Schilde hoch!"
+    },
+    {
+     "k": "vor-L1",
+     "call": "vor",
+     "voice": "L1",
+     "text": "Vorwärts! Vorwärts!",
+     "seeds": [
+      11,
+      12,
+      13,
+      14
+     ],
+     "ref": "ref/L1.flac",
+     "ref_text": "Schilde hoch!"
+    },
+    {
+     "k": "vor-L2",
+     "call": "vor",
+     "voice": "L2",
+     "text": "Vorwärts! Vorwärts!",
+     "seeds": [
+      31,
+      32,
+      33,
+      34
+     ],
+     "ref": "ref/L2.flac",
+     "ref_text": "Schilde hoch!"
+    },
+    {
+     "k": "bresche-L0",
+     "call": "bresche",
+     "voice": "L0",
+     "text": "In die Bresche!",
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "ref": "ref/L0.flac",
+     "ref_text": "Schilde hoch!"
+    },
+    {
+     "k": "bresche-L1",
+     "call": "bresche",
+     "voice": "L1",
+     "text": "In die Bresche!",
+     "seeds": [
+      11,
+      12,
+      13,
+      14
+     ],
+     "ref": "ref/L1.flac",
+     "ref_text": "Schilde hoch!"
+    },
+    {
+     "k": "bresche-L2",
+     "call": "bresche",
+     "voice": "L2",
+     "text": "In die Bresche!",
+     "seeds": [
+      31,
+      32,
+      33,
+      34
+     ],
+     "ref": "ref/L2.flac",
+     "ref_text": "Schilde hoch!"
+    }
+   ]
+  },
+  {
+   "id": "L4",
+   "model": "qwen_base",
+   "items": [
+    {
+     "k": "angriff-L0",
+     "call": "angriff",
+     "voice": "L0",
+     "text": "Angriff!",
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "ref": "ref/L0.flac",
+     "ref_text": "Schilde hoch!"
+    },
+    {
+     "k": "angriff-L1",
+     "call": "angriff",
+     "voice": "L1",
+     "text": "Angriff!",
+     "seeds": [
+      11,
+      12,
+      13,
+      14
+     ],
+     "ref": "ref/L1.flac",
+     "ref_text": "Schilde hoch!"
+    },
+    {
+     "k": "angriff-L2",
+     "call": "angriff",
+     "voice": "L2",
+     "text": "Angriff!",
+     "seeds": [
+      31,
+      32,
+      33,
+      34
+     ],
+     "ref": "ref/L2.flac",
+     "ref_text": "Schilde hoch!"
+    },
+    {
+     "k": "sieg-L0",
+     "call": "sieg",
+     "voice": "L0",
+     "text": "Sieg! Sieg!",
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "ref": "ref/L0.flac",
+     "ref_text": "Schilde hoch!"
+    },
+    {
+     "k": "sieg-L1",
+     "call": "sieg",
+     "voice": "L1",
+     "text": "Sieg! Sieg!",
+     "seeds": [
+      11,
+      12,
+      13,
+      14
+     ],
+     "ref": "ref/L1.flac",
+     "ref_text": "Schilde hoch!"
+    },
+    {
+     "k": "sieg-L2",
+     "call": "sieg",
+     "voice": "L2",
+     "text": "Sieg! Sieg!",
+     "seeds": [
+      31,
+      32,
+      33,
+      34
+     ],
+     "ref": "ref/L2.flac",
+     "ref_text": "Schilde hoch!"
+    }
+   ]
+  },
+  {
+   "id": "L5",
+   "model": "qwen_base",
+   "items": [
+    {
+     "k": "links-L0",
+     "call": "links",
+     "voice": "L0",
+     "text": "Reiter von links!",
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "ref": "ref/L0.flac",
+     "ref_text": "Schilde hoch!"
+    },
+    {
+     "k": "links-L1",
+     "call": "links",
+     "voice": "L1",
+     "text": "Reiter von links!",
+     "seeds": [
+      11,
+      12,
+      13,
+      14
+     ],
+     "ref": "ref/L1.flac",
+     "ref_text": "Schilde hoch!"
+    },
+    {
+     "k": "links-L2",
+     "call": "links",
+     "voice": "L2",
+     "text": "Reiter von links!",
+     "seeds": [
+      31,
+      32,
+      33,
+      34
+     ],
+     "ref": "ref/L2.flac",
+     "ref_text": "Schilde hoch!"
+    },
+    {
+     "k": "feldherr1-L0",
+     "call": "feldherr1",
+     "voice": "L0",
+     "text": "Seht sie euch an, Männer. Heute zeigen wir ihnen, wer wir sind!",
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "ref": "ref/L0.flac",
+     "ref_text": "Schilde hoch!"
+    },
+    {
+     "k": "feldherr1-L1",
+     "call": "feldherr1",
+     "voice": "L1",
+     "text": "Seht sie euch an, Männer. Heute zeigen wir ihnen, wer wir sind!",
+     "seeds": [
+      11,
+      12,
+      13,
+      14
+     ],
+     "ref": "ref/L1.flac",
+     "ref_text": "Schilde hoch!"
+    },
+    {
+     "k": "feldherr1-L2",
+     "call": "feldherr1",
+     "voice": "L2",
+     "text": "Seht sie euch an, Männer. Heute zeigen wir ihnen, wer wir sind!",
+     "seeds": [
+      31,
+      32,
+      33,
+      34
+     ],
+     "ref": "ref/L2.flac",
+     "ref_text": "Schilde hoch!"
+    }
+   ]
+  },
+  {
+   "id": "L6",
+   "model": "qwen_base",
+   "items": [
+    {
+     "k": "rechts-L0",
+     "call": "rechts",
+     "voice": "L0",
+     "text": "Reiter von rechts!",
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "ref": "ref/L0.flac",
+     "ref_text": "Schilde hoch!"
+    },
+    {
+     "k": "rechts-L1",
+     "call": "rechts",
+     "voice": "L1",
+     "text": "Reiter von rechts!",
+     "seeds": [
+      11,
+      12,
+      13,
+      14
+     ],
+     "ref": "ref/L1.flac",
+     "ref_text": "Schilde hoch!"
+    },
+    {
+     "k": "rechts-L2",
+     "call": "rechts",
+     "voice": "L2",
+     "text": "Reiter von rechts!",
+     "seeds": [
+      31,
+      32,
+      33,
+      34
+     ],
+     "ref": "ref/L2.flac",
+     "ref_text": "Schilde hoch!"
+    },
+    {
+     "k": "feldherr2-L0",
+     "call": "feldherr2",
+     "voice": "L0",
+     "text": "Viele von uns haben Angst. Doch heute weicht keiner von euch!",
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "ref": "ref/L0.flac",
+     "ref_text": "Schilde hoch!"
+    },
+    {
+     "k": "feldherr2-L1",
+     "call": "feldherr2",
+     "voice": "L1",
+     "text": "Viele von uns haben Angst. Doch heute weicht keiner von euch!",
+     "seeds": [
+      11,
+      12,
+      13,
+      14
+     ],
+     "ref": "ref/L1.flac",
+     "ref_text": "Schilde hoch!"
+    },
+    {
+     "k": "feldherr2-L2",
+     "call": "feldherr2",
+     "voice": "L2",
+     "text": "Viele von uns haben Angst. Doch heute weicht keiner von euch!",
+     "seeds": [
+      31,
+      32,
+      33,
+      34
+     ],
+     "ref": "ref/L2.flac",
+     "ref_text": "Schilde hoch!"
+    }
+   ]
+  },
+  {
+   "id": "L7",
+   "model": "qwen_base",
+   "items": [
+    {
+     "k": "pfeile-L0",
+     "call": "pfeile",
+     "voice": "L0",
+     "text": "Pfeile! Deckung!",
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "ref": "ref/L0.flac",
+     "ref_text": "Schilde hoch!"
+    },
+    {
+     "k": "pfeile-L1",
+     "call": "pfeile",
+     "voice": "L1",
+     "text": "Pfeile! Deckung!",
+     "seeds": [
+      11,
+      12,
+      13,
+      14
+     ],
+     "ref": "ref/L1.flac",
+     "ref_text": "Schilde hoch!"
+    },
+    {
+     "k": "pfeile-L2",
+     "call": "pfeile",
+     "voice": "L2",
+     "text": "Pfeile! Deckung!",
+     "seeds": [
+      31,
+      32,
+      33,
+      34
+     ],
+     "ref": "ref/L2.flac",
+     "ref_text": "Schilde hoch!"
+    },
+    {
+     "k": "gebruell-L0",
+     "call": "gebruell",
+     "voice": "L0",
+     "text": "Raaaaaaaaah!",
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "ref": "ref/L0.flac",
+     "ref_text": "Schilde hoch!"
+    },
+    {
+     "k": "gebruell-L1",
+     "call": "gebruell",
+     "voice": "L1",
+     "text": "Raaaaaaaaah!",
+     "seeds": [
+      11,
+      12,
+      13,
+      14
+     ],
+     "ref": "ref/L1.flac",
+     "ref_text": "Schilde hoch!"
+    },
+    {
+     "k": "gebruell-L2",
+     "call": "gebruell",
+     "voice": "L2",
+     "text": "Raaaaaaaaah!",
+     "seeds": [
+      31,
+      32,
+      33,
+      34
+     ],
+     "ref": "ref/L2.flac",
+     "ref_text": "Schilde hoch!"
+    }
+   ]
+  },
+  {
+   "id": "rau0",
+   "model": "qwen_base",
+   "items": [
+    {
+     "k": "schilde-rau",
+     "call": "schilde",
+     "voice": "rau",
+     "text": "Schilde hoch!",
+     "seeds": [
+      21,
+      22,
+      23
+     ],
+     "ref": "ref/rau.flac",
+     "ref_text": "Schilde hoch! Haltet stand!"
+    },
+    {
+     "k": "weicht-rau",
+     "call": "weicht",
+     "voice": "rau",
+     "text": "Keiner weicht zurück!",
+     "seeds": [
+      21,
+      22,
+      23
+     ],
+     "ref": "ref/rau.flac",
+     "ref_text": "Schilde hoch! Haltet stand!"
+    },
+    {
+     "k": "angriff-rau",
+     "call": "angriff",
+     "voice": "rau",
+     "text": "Angriff!",
+     "seeds": [
+      21,
+      22,
+      23
+     ],
+     "ref": "ref/rau.flac",
+     "ref_text": "Schilde hoch! Haltet stand!"
+    },
+    {
+     "k": "rechts-rau",
+     "call": "rechts",
+     "voice": "rau",
+     "text": "Reiter von rechts!",
+     "seeds": [
+      21,
+      22,
+      23
+     ],
+     "ref": "ref/rau.flac",
+     "ref_text": "Schilde hoch! Haltet stand!"
+    },
+    {
+     "k": "brechen-rau",
+     "call": "brechen",
+     "voice": "rau",
+     "text": "Sie brechen! Sie brechen!",
+     "seeds": [
+      21,
+      22,
+      23
+     ],
+     "ref": "ref/rau.flac",
+     "ref_text": "Schilde hoch! Haltet stand!"
+    },
+    {
+     "k": "tor-rau",
+     "call": "tor",
+     "voice": "rau",
+     "text": "Das Tor ist offen!",
+     "seeds": [
+      21,
+      22,
+      23
+     ],
+     "ref": "ref/rau.flac",
+     "ref_text": "Schilde hoch! Haltet stand!"
+    },
+    {
+     "k": "sieg-rau",
+     "call": "sieg",
+     "voice": "rau",
+     "text": "Sieg! Sieg!",
+     "seeds": [
+      21,
+      22,
+      23
+     ],
+     "ref": "ref/rau.flac",
+     "ref_text": "Schilde hoch! Haltet stand!"
+    },
+    {
+     "k": "feldherr2-rau",
+     "call": "feldherr2",
+     "voice": "rau",
+     "text": "Viele von uns haben Angst. Doch heute weicht keiner von euch!",
+     "seeds": [
+      21,
+      22,
+      23
+     ],
+     "ref": "ref/rau.flac",
+     "ref_text": "Schilde hoch! Haltet stand!"
+    }
+   ]
+  },
+  {
+   "id": "rau1",
+   "model": "qwen_base",
+   "items": [
+    {
+     "k": "stand-rau",
+     "call": "stand",
+     "voice": "rau",
+     "text": "Haltet stand!",
+     "seeds": [
+      21,
+      22,
+      23
+     ],
+     "ref": "ref/rau.flac",
+     "ref_text": "Schilde hoch! Haltet stand!"
+    },
+    {
+     "k": "vor-rau",
+     "call": "vor",
+     "voice": "rau",
+     "text": "Vorwärts! Vorwärts!",
+     "seeds": [
+      21,
+      22,
+      23
+     ],
+     "ref": "ref/rau.flac",
+     "ref_text": "Schilde hoch! Haltet stand!"
+    },
+    {
+     "k": "links-rau",
+     "call": "links",
+     "voice": "rau",
+     "text": "Reiter von links!",
+     "seeds": [
+      21,
+      22,
+      23
+     ],
+     "ref": "ref/rau.flac",
+     "ref_text": "Schilde hoch! Haltet stand!"
+    },
+    {
+     "k": "pfeile-rau",
+     "call": "pfeile",
+     "voice": "rau",
+     "text": "Pfeile! Deckung!",
+     "seeds": [
+      21,
+      22,
+      23
+     ],
+     "ref": "ref/rau.flac",
+     "ref_text": "Schilde hoch! Haltet stand!"
+    },
+    {
+     "k": "zurueck-rau",
+     "call": "zurueck",
+     "voice": "rau",
+     "text": "Zurück! Zurück!",
+     "seeds": [
+      21,
+      22,
+      23
+     ],
+     "ref": "ref/rau.flac",
+     "ref_text": "Schilde hoch! Haltet stand!"
+    },
+    {
+     "k": "bresche-rau",
+     "call": "bresche",
+     "voice": "rau",
+     "text": "In die Bresche!",
+     "seeds": [
+      21,
+      22,
+      23
+     ],
+     "ref": "ref/rau.flac",
+     "ref_text": "Schilde hoch! Haltet stand!"
+    },
+    {
+     "k": "feldherr1-rau",
+     "call": "feldherr1",
+     "voice": "rau",
+     "text": "Seht sie euch an, Männer. Heute zeigen wir ihnen, wer wir sind!",
+     "seeds": [
+      21,
+      22,
+      23
+     ],
+     "ref": "ref/rau.flac",
+     "ref_text": "Schilde hoch! Haltet stand!"
+    },
+    {
+     "k": "gebruell-rau",
+     "call": "gebruell",
+     "voice": "rau",
+     "text": "Raaaaaaaaah!",
+     "seeds": [
+      21,
+      22,
+      23
+     ],
+     "ref": "ref/rau.flac",
+     "ref_text": "Schilde hoch! Haltet stand!"
+    }
+   ]
+  },
+  {
+   "id": "jung0",
+   "model": "qwen_base",
+   "items": [
+    {
+     "k": "schilde-jung",
+     "call": "schilde",
+     "voice": "jung",
+     "text": "Schilde hoch!",
+     "seeds": [
+      21,
+      22,
+      23
+     ],
+     "ref": "ref/jung.flac",
+     "ref_text": "Schilde hoch! Haltet stand!"
+    },
+    {
+     "k": "weicht-jung",
+     "call": "weicht",
+     "voice": "jung",
+     "text": "Keiner weicht zurück!",
+     "seeds": [
+      21,
+      22,
+      23
+     ],
+     "ref": "ref/jung.flac",
+     "ref_text": "Schilde hoch! Haltet stand!"
+    },
+    {
+     "k": "angriff-jung",
+     "call": "angriff",
+     "voice": "jung",
+     "text": "Angriff!",
+     "seeds": [
+      21,
+      22,
+      23
+     ],
+     "ref": "ref/jung.flac",
+     "ref_text": "Schilde hoch! Haltet stand!"
+    },
+    {
+     "k": "rechts-jung",
+     "call": "rechts",
+     "voice": "jung",
+     "text": "Reiter von rechts!",
+     "seeds": [
+      21,
+      22,
+      23
+     ],
+     "ref": "ref/jung.flac",
+     "ref_text": "Schilde hoch! Haltet stand!"
+    },
+    {
+     "k": "brechen-jung",
+     "call": "brechen",
+     "voice": "jung",
+     "text": "Sie brechen! Sie brechen!",
+     "seeds": [
+      21,
+      22,
+      23
+     ],
+     "ref": "ref/jung.flac",
+     "ref_text": "Schilde hoch! Haltet stand!"
+    },
+    {
+     "k": "tor-jung",
+     "call": "tor",
+     "voice": "jung",
+     "text": "Das Tor ist offen!",
+     "seeds": [
+      21,
+      22,
+      23
+     ],
+     "ref": "ref/jung.flac",
+     "ref_text": "Schilde hoch! Haltet stand!"
+    },
+    {
+     "k": "sieg-jung",
+     "call": "sieg",
+     "voice": "jung",
+     "text": "Sieg! Sieg!",
+     "seeds": [
+      21,
+      22,
+      23
+     ],
+     "ref": "ref/jung.flac",
+     "ref_text": "Schilde hoch! Haltet stand!"
+    },
+    {
+     "k": "feldherr2-jung",
+     "call": "feldherr2",
+     "voice": "jung",
+     "text": "Viele von uns haben Angst. Doch heute weicht keiner von euch!",
+     "seeds": [
+      21,
+      22,
+      23
+     ],
+     "ref": "ref/jung.flac",
+     "ref_text": "Schilde hoch! Haltet stand!"
+    }
+   ]
+  },
+  {
+   "id": "jung1",
+   "model": "qwen_base",
+   "items": [
+    {
+     "k": "stand-jung",
+     "call": "stand",
+     "voice": "jung",
+     "text": "Haltet stand!",
+     "seeds": [
+      21,
+      22,
+      23
+     ],
+     "ref": "ref/jung.flac",
+     "ref_text": "Schilde hoch! Haltet stand!"
+    },
+    {
+     "k": "vor-jung",
+     "call": "vor",
+     "voice": "jung",
+     "text": "Vorwärts! Vorwärts!",
+     "seeds": [
+      21,
+      22,
+      23
+     ],
+     "ref": "ref/jung.flac",
+     "ref_text": "Schilde hoch! Haltet stand!"
+    },
+    {
+     "k": "links-jung",
+     "call": "links",
+     "voice": "jung",
+     "text": "Reiter von links!",
+     "seeds": [
+      21,
+      22,
+      23
+     ],
+     "ref": "ref/jung.flac",
+     "ref_text": "Schilde hoch! Haltet stand!"
+    },
+    {
+     "k": "pfeile-jung",
+     "call": "pfeile",
+     "voice": "jung",
+     "text": "Pfeile! Deckung!",
+     "seeds": [
+      21,
+      22,
+      23
+     ],
+     "ref": "ref/jung.flac",
+     "ref_text": "Schilde hoch! Haltet stand!"
+    },
+    {
+     "k": "zurueck-jung",
+     "call": "zurueck",
+     "voice": "jung",
+     "text": "Zurück! Zurück!",
+     "seeds": [
+      21,
+      22,
+      23
+     ],
+     "ref": "ref/jung.flac",
+     "ref_text": "Schilde hoch! Haltet stand!"
+    },
+    {
+     "k": "bresche-jung",
+     "call": "bresche",
+     "voice": "jung",
+     "text": "In die Bresche!",
+     "seeds": [
+      21,
+      22,
+      23
+     ],
+     "ref": "ref/jung.flac",
+     "ref_text": "Schilde hoch! Haltet stand!"
+    },
+    {
+     "k": "feldherr1-jung",
+     "call": "feldherr1",
+     "voice": "jung",
+     "text": "Seht sie euch an, Männer. Heute zeigen wir ihnen, wer wir sind!",
+     "seeds": [
+      21,
+      22,
+      23
+     ],
+     "ref": "ref/jung.flac",
+     "ref_text": "Schilde hoch! Haltet stand!"
+    },
+    {
+     "k": "gebruell-jung",
+     "call": "gebruell",
+     "voice": "jung",
+     "text": "Raaaaaaaaah!",
+     "seeds": [
+      21,
+      22,
+      23
+     ],
+     "ref": "ref/jung.flac",
+     "ref_text": "Schilde hoch! Haltet stand!"
+    }
+   ]
+  },
+  {
+   "id": "alt0",
+   "model": "qwen_base",
+   "items": [
+    {
+     "k": "schilde-alt",
+     "call": "schilde",
+     "voice": "alt",
+     "text": "Schilde hoch!",
+     "seeds": [
+      21,
+      22,
+      23
+     ],
+     "ref": "ref/alt.flac",
+     "ref_text": "Schilde hoch! Haltet stand!"
+    },
+    {
+     "k": "weicht-alt",
+     "call": "weicht",
+     "voice": "alt",
+     "text": "Keiner weicht zurück!",
+     "seeds": [
+      21,
+      22,
+      23
+     ],
+     "ref": "ref/alt.flac",
+     "ref_text": "Schilde hoch! Haltet stand!"
+    },
+    {
+     "k": "angriff-alt",
+     "call": "angriff",
+     "voice": "alt",
+     "text": "Angriff!",
+     "seeds": [
+      21,
+      22,
+      23
+     ],
+     "ref": "ref/alt.flac",
+     "ref_text": "Schilde hoch! Haltet stand!"
+    },
+    {
+     "k": "rechts-alt",
+     "call": "rechts",
+     "voice": "alt",
+     "text": "Reiter von rechts!",
+     "seeds": [
+      21,
+      22,
+      23
+     ],
+     "ref": "ref/alt.flac",
+     "ref_text": "Schilde hoch! Haltet stand!"
+    },
+    {
+     "k": "brechen-alt",
+     "call": "brechen",
+     "voice": "alt",
+     "text": "Sie brechen! Sie brechen!",
+     "seeds": [
+      21,
+      22,
+      23
+     ],
+     "ref": "ref/alt.flac",
+     "ref_text": "Schilde hoch! Haltet stand!"
+    },
+    {
+     "k": "tor-alt",
+     "call": "tor",
+     "voice": "alt",
+     "text": "Das Tor ist offen!",
+     "seeds": [
+      21,
+      22,
+      23
+     ],
+     "ref": "ref/alt.flac",
+     "ref_text": "Schilde hoch! Haltet stand!"
+    },
+    {
+     "k": "sieg-alt",
+     "call": "sieg",
+     "voice": "alt",
+     "text": "Sieg! Sieg!",
+     "seeds": [
+      21,
+      22,
+      23
+     ],
+     "ref": "ref/alt.flac",
+     "ref_text": "Schilde hoch! Haltet stand!"
+    },
+    {
+     "k": "feldherr2-alt",
+     "call": "feldherr2",
+     "voice": "alt",
+     "text": "Viele von uns haben Angst. Doch heute weicht keiner von euch!",
+     "seeds": [
+      21,
+      22,
+      23
+     ],
+     "ref": "ref/alt.flac",
+     "ref_text": "Schilde hoch! Haltet stand!"
+    }
+   ]
+  },
+  {
+   "id": "alt1",
+   "model": "qwen_base",
+   "items": [
+    {
+     "k": "stand-alt",
+     "call": "stand",
+     "voice": "alt",
+     "text": "Haltet stand!",
+     "seeds": [
+      21,
+      22,
+      23
+     ],
+     "ref": "ref/alt.flac",
+     "ref_text": "Schilde hoch! Haltet stand!"
+    },
+    {
+     "k": "vor-alt",
+     "call": "vor",
+     "voice": "alt",
+     "text": "Vorwärts! Vorwärts!",
+     "seeds": [
+      21,
+      22,
+      23
+     ],
+     "ref": "ref/alt.flac",
+     "ref_text": "Schilde hoch! Haltet stand!"
+    },
+    {
+     "k": "links-alt",
+     "call": "links",
+     "voice": "alt",
+     "text": "Reiter von links!",
+     "seeds": [
+      21,
+      22,
+      23
+     ],
+     "ref": "ref/alt.flac",
+     "ref_text": "Schilde hoch! Haltet stand!"
+    },
+    {
+     "k": "pfeile-alt",
+     "call": "pfeile",
+     "voice": "alt",
+     "text": "Pfeile! Deckung!",
+     "seeds": [
+      21,
+      22,
+      23
+     ],
+     "ref": "ref/alt.flac",
+     "ref_text": "Schilde hoch! Haltet stand!"
+    },
+    {
+     "k": "zurueck-alt",
+     "call": "zurueck",
+     "voice": "alt",
+     "text": "Zurück! Zurück!",
+     "seeds": [
+      21,
+      22,
+      23
+     ],
+     "ref": "ref/alt.flac",
+     "ref_text": "Schilde hoch! Haltet stand!"
+    },
+    {
+     "k": "bresche-alt",
+     "call": "bresche",
+     "voice": "alt",
+     "text": "In die Bresche!",
+     "seeds": [
+      21,
+      22,
+      23
+     ],
+     "ref": "ref/alt.flac",
+     "ref_text": "Schilde hoch! Haltet stand!"
+    },
+    {
+     "k": "feldherr1-alt",
+     "call": "feldherr1",
+     "voice": "alt",
+     "text": "Seht sie euch an, Männer. Heute zeigen wir ihnen, wer wir sind!",
+     "seeds": [
+      21,
+      22,
+      23
+     ],
+     "ref": "ref/alt.flac",
+     "ref_text": "Schilde hoch! Haltet stand!"
+    },
+    {
+     "k": "gebruell-alt",
+     "call": "gebruell",
+     "voice": "alt",
+     "text": "Raaaaaaaaah!",
+     "seeds": [
+      21,
+      22,
+      23
+     ],
+     "ref": "ref/alt.flac",
+     "ref_text": "Schilde hoch! Haltet stand!"
+    }
+   ]
+  }
+ ]
+}
