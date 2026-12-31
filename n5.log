@@ -1,0 +1,29 @@
+R {"sieg":1,"t":276,"tot":[93,118],"np":[318,318],"mus":55,"kan":62,"karree":null,"schuss":897,"k":"feld9","saat":2}
+R {"sieg":0,"t":196,"tot":[61,103],"np":[318,318],"mus":54,"kan":40,"karree":null,"schuss":1002,"k":"feld9","saat":1}
+R {"sieg":1,"t":207,"tot":[95,85],"np":[318,318],"mus":84,"kan":52,"karree":null,"schuss":1240,"k":"feld9","saat":4}
+R {"sieg":0,"t":211,"tot":[60,87],"np":[318,318],"mus":53,"kan":49,"karree":null,"schuss":1159,"k":"feld9","saat":5}
+R {"sieg":0,"t":292,"tot":[91,113],"np":[318,318],"mus":97,"kan":80,"karree":null,"schuss":1374,"k":"feld9","saat":6}
+R {"sieg":1,"t":182,"tot":[87,79],"np":[318,318],"mus":50,"kan":68,"karree":null,"schuss":958,"k":"feld9","saat":7}
+R {"sieg":1,"t":191,"tot":[103,77],"np":[318,318],"mus":43,"kan":67,"karree":null,"schuss":943,"k":"feld9","saat":3}
+R {"sieg":1,"t":410,"tot":[93,79],"np":[318,318],"mus":60,"kan":49,"karree":null,"schuss":1171,"k":"feld9","saat":10}
+R {"sieg":0,"t":229,"tot":[46,135],"np":[318,318],"mus":51,"kan":37,"karree":null,"schuss":1065,"k":"feld9","saat":11}
+FEHLER feld9 8 Zeit überschritten: feld9 Aufbau
+FEHLER feld9 9 Zeit überschritten: feld9 Aufbau
+FEHLER feld9 12 Zeit überschritten: feld9 Aufbau
+R {"sieg":0,"t":211,"tot":[58,88],"np":[318,318],"mus":52,"kan":48,"karree":null,"schuss":1033,"k":"feld9","saat":13}
+R {"sieg":1,"t":187,"tot":[80,66],"np":[318,318],"mus":68,"kan":44,"karree":null,"schuss":1073,"k":"feld9","saat":14}
+R {"sieg":1,"t":199,"tot":[81,65],"np":[318,318],"mus":55,"kan":44,"karree":null,"schuss":929,"k":"feld9","saat":16}
+R {"sieg":1,"t":378,"tot":[106,81],"np":[318,318],"mus":65,"kan":36,"karree":null,"schuss":1087,"k":"feld9","saat":17}
+R {"sieg":1,"t":396,"tot":[126,99],"np":[318,318],"mus":77,"kan":72,"karree":null,"schuss":1176,"k":"feld9","saat":18}
+R {"sieg":0,"t":254,"tot":[99,130],"np":[318,318],"mus":111,"kan":63,"karree":null,"schuss":1398,"k":"feld9","saat":19}
+R {"sieg":1,"t":252,"tot":[100,107],"np":[318,318],"mus":69,"kan":87,"karree":null,"schuss":1178,"k":"feld9","saat":15}
+R {"sieg":0,"t":209,"tot":[84,86],"np":[318,318],"mus":78,"kan":37,"karree":null,"schuss":1146,"k":"feld9","saat":9}
+R {"sieg":0,"t":257,"tot":[95,105],"np":[318,318],"mus":104,"kan":65,"karree":null,"schuss":1685,"k":"feld9","saat":12}
+FEHLER feld9 20 Zeit überschritten: feld9 Aufbau
+FEHLER feld9 8 Zeit überschritten: feld9 Aufbau
+R {"sieg":1,"t":252,"tot":[113,83],"np":[318,318],"mus":88,"kan":52,"karree":null,"schuss":1244,"k":"feld9","saat":20}
+
+FALL                 n  Sieg0% Sieg1%  Dauer  TotVerl% TotSieg%  Muskete/Kanone/Nahkampf %  ToteZiel
+feld9                19     42     58    252       32       25  38/30/32                  94.0
+FERTIG 19 offen 0 nach 320 s
+ENDE 0 nach 320 s

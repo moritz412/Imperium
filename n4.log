@@ -1,0 +1,90 @@
+R {"sieg":1,"t":43,"tot":[0,0],"np":[20,40],"mus":0,"kan":0,"karree":true,"schuss":10,"k":"reiter_karree","saat":1}
+R {"sieg":null,"t":90,"tot":[0,11],"np":[9,80],"mus":0,"kan":11,"karree":true,"schuss":9,"k":"kanone_karree","saat":1}
+R {"sieg":1,"t":35,"tot":[1,2],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":22,"k":"reiter_flanke_linie","saat":2}
+R {"sieg":1,"t":42,"tot":[1,0],"np":[20,40],"mus":0,"kan":0,"karree":true,"schuss":10,"k":"reiter_karree","saat":2}
+R {"sieg":null,"t":90,"tot":[0,17],"np":[9,80],"mus":0,"kan":17,"karree":null,"schuss":8,"k":"kanone_linie","saat":2}
+R {"sieg":null,"t":90,"tot":[0,18],"np":[9,80],"mus":0,"kan":18,"karree":true,"schuss":8,"k":"kanone_karree","saat":2}
+R {"sieg":null,"t":90,"tot":[0,14],"np":[9,80],"mus":0,"kan":14,"karree":null,"schuss":9,"k":"kanone_linie","saat":1}
+R {"sieg":0,"t":33,"tot":[0,3],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":27,"k":"reiter_flanke_linie","saat":1}
+R {"sieg":1,"t":43,"tot":[0,0],"np":[20,40],"mus":0,"kan":0,"karree":true,"schuss":10,"k":"reiter_karree","saat":3}
+R {"sieg":null,"t":90,"tot":[0,35],"np":[9,80],"mus":0,"kan":12,"karree":null,"schuss":9,"k":"kanone_linie","saat":3}
+R {"sieg":null,"t":90,"tot":[0,14],"np":[9,80],"mus":0,"kan":14,"karree":true,"schuss":9,"k":"kanone_karree","saat":3}
+R {"sieg":0,"t":32,"tot":[0,0],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":26,"k":"reiter_flanke_linie","saat":4}
+R {"sieg":1,"t":43,"tot":[0,0],"np":[20,40],"mus":0,"kan":0,"karree":true,"schuss":10,"k":"reiter_karree","saat":4}
+R {"sieg":null,"t":90,"tot":[0,34],"np":[9,80],"mus":0,"kan":3,"karree":null,"schuss":9,"k":"kanone_linie","saat":4}
+R {"sieg":null,"t":90,"tot":[0,17],"np":[9,80],"mus":0,"kan":17,"karree":true,"schuss":9,"k":"kanone_karree","saat":4}
+R {"sieg":1,"t":44,"tot":[0,0],"np":[20,40],"mus":0,"kan":0,"karree":true,"schuss":10,"k":"reiter_karree","saat":5}
+R {"sieg":1,"t":37,"tot":[0,1],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":21,"k":"reiter_flanke_linie","saat":5}
+R {"sieg":null,"t":90,"tot":[0,18],"np":[9,80],"mus":0,"kan":18,"karree":true,"schuss":9,"k":"kanone_karree","saat":5}
+R {"sieg":1,"t":39,"tot":[0,1],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":19,"k":"reiter_flanke_linie","saat":3}
+R {"sieg":1,"t":43,"tot":[0,0],"np":[20,40],"mus":0,"kan":0,"karree":true,"schuss":10,"k":"reiter_karree","saat":6}
+R {"sieg":null,"t":90,"tot":[0,12],"np":[9,80],"mus":0,"kan":12,"karree":null,"schuss":9,"k":"kanone_linie","saat":6}
+R {"sieg":null,"t":90,"tot":[0,16],"np":[9,80],"mus":0,"kan":16,"karree":true,"schuss":9,"k":"kanone_karree","saat":6}
+R {"sieg":1,"t":37,"tot":[0,2],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":22,"k":"reiter_flanke_linie","saat":7}
+R {"sieg":1,"t":40,"tot":[0,1],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":21,"k":"reiter_flanke_linie","saat":6}
+R {"sieg":null,"t":90,"tot":[0,11],"np":[9,80],"mus":0,"kan":11,"karree":null,"schuss":9,"k":"kanone_linie","saat":7}
+R {"sieg":null,"t":90,"tot":[0,23],"np":[9,80],"mus":0,"kan":23,"karree":true,"schuss":9,"k":"kanone_karree","saat":7}
+R {"sieg":0,"t":28,"tot":[0,5],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":19,"k":"reiter_flanke_linie","saat":8}
+R {"sieg":1,"t":43,"tot":[0,0],"np":[20,40],"mus":0,"kan":0,"karree":true,"schuss":10,"k":"reiter_karree","saat":8}
+R {"sieg":null,"t":90,"tot":[0,9],"np":[9,80],"mus":0,"kan":9,"karree":null,"schuss":9,"k":"kanone_linie","saat":8}
+R {"sieg":null,"t":90,"tot":[0,9],"np":[9,80],"mus":0,"kan":9,"karree":null,"schuss":9,"k":"kanone_linie","saat":5}
+R {"sieg":1,"t":38,"tot":[0,2],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":22,"k":"reiter_flanke_linie","saat":9}
+R {"sieg":1,"t":43,"tot":[0,0],"np":[20,40],"mus":0,"kan":0,"karree":true,"schuss":10,"k":"reiter_karree","saat":9}
+R {"sieg":null,"t":90,"tot":[0,36],"np":[9,80],"mus":0,"kan":14,"karree":null,"schuss":9,"k":"kanone_linie","saat":9}
+R {"sieg":null,"t":90,"tot":[0,22],"np":[9,80],"mus":0,"kan":22,"karree":true,"schuss":9,"k":"kanone_karree","saat":9}
+R {"sieg":0,"t":34,"tot":[0,2],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":25,"k":"reiter_flanke_linie","saat":10}
+R {"sieg":0,"t":25,"tot":[0,6],"np":[20,40],"mus":0,"kan":0,"karree":true,"schuss":10,"k":"reiter_karree","saat":10}
+R {"sieg":null,"t":90,"tot":[0,14],"np":[9,80],"mus":0,"kan":12,"karree":null,"schuss":9,"k":"kanone_linie","saat":10}
+R {"sieg":null,"t":90,"tot":[0,12],"np":[9,80],"mus":0,"kan":12,"karree":true,"schuss":9,"k":"kanone_karree","saat":10}
+R {"sieg":0,"t":24,"tot":[0,3],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":24,"k":"reiter_flanke_linie","saat":11}
+R {"sieg":1,"t":44,"tot":[0,0],"np":[20,40],"mus":0,"kan":0,"karree":true,"schuss":10,"k":"reiter_karree","saat":11}
+R {"sieg":null,"t":90,"tot":[0,10],"np":[9,80],"mus":0,"kan":10,"karree":null,"schuss":9,"k":"kanone_linie","saat":11}
+R {"sieg":null,"t":90,"tot":[0,9],"np":[9,80],"mus":0,"kan":9,"karree":true,"schuss":9,"k":"kanone_karree","saat":8}
+R {"sieg":1,"t":40,"tot":[0,2],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":23,"k":"reiter_flanke_linie","saat":12}
+R {"sieg":1,"t":43,"tot":[0,0],"np":[20,40],"mus":0,"kan":0,"karree":true,"schuss":10,"k":"reiter_karree","saat":12}
+R {"sieg":null,"t":90,"tot":[0,14],"np":[9,80],"mus":0,"kan":14,"karree":null,"schuss":9,"k":"kanone_linie","saat":12}
+R {"sieg":null,"t":90,"tot":[0,11],"np":[9,80],"mus":0,"kan":11,"karree":true,"schuss":9,"k":"kanone_karree","saat":12}
+R {"sieg":0,"t":48,"tot":[0,3],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":21,"k":"reiter_flanke_linie","saat":13}
+R {"sieg":1,"t":44,"tot":[0,0],"np":[20,40],"mus":0,"kan":0,"karree":true,"schuss":10,"k":"reiter_karree","saat":13}
+R {"sieg":null,"t":90,"tot":[0,16],"np":[9,80],"mus":0,"kan":16,"karree":null,"schuss":9,"k":"kanone_linie","saat":13}
+R {"sieg":null,"t":90,"tot":[0,19],"np":[9,80],"mus":0,"kan":19,"karree":true,"schuss":9,"k":"kanone_karree","saat":13}
+R {"sieg":0,"t":25,"tot":[0,6],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":19,"k":"reiter_flanke_linie","saat":14}
+R {"sieg":1,"t":44,"tot":[0,0],"np":[20,40],"mus":0,"kan":0,"karree":true,"schuss":10,"k":"reiter_karree","saat":14}
+R {"sieg":null,"t":90,"tot":[0,13],"np":[9,80],"mus":0,"kan":13,"karree":null,"schuss":8,"k":"kanone_linie","saat":14}
+R {"sieg":null,"t":90,"tot":[0,11],"np":[9,80],"mus":0,"kan":11,"karree":true,"schuss":8,"k":"kanone_karree","saat":11}
+R {"sieg":1,"t":40,"tot":[0,2],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":23,"k":"reiter_flanke_linie","saat":15}
+R {"sieg":1,"t":44,"tot":[0,0],"np":[20,40],"mus":0,"kan":0,"karree":true,"schuss":10,"k":"reiter_karree","saat":15}
+R {"sieg":null,"t":90,"tot":[0,17],"np":[9,80],"mus":0,"kan":14,"karree":null,"schuss":9,"k":"kanone_linie","saat":15}
+R {"sieg":null,"t":90,"tot":[0,13],"np":[9,80],"mus":0,"kan":13,"karree":true,"schuss":9,"k":"kanone_karree","saat":15}
+R {"sieg":0,"t":27,"tot":[0,5],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":25,"k":"reiter_flanke_linie","saat":16}
+FEHLER reiter_karree 7 Zeit überschritten: reiter_karree Aufbau
+R {"sieg":null,"t":90,"tot":[0,14],"np":[9,80],"mus":0,"kan":14,"karree":true,"schuss":9,"k":"kanone_karree","saat":14}
+R {"sieg":1,"t":44,"tot":[0,0],"np":[20,40],"mus":0,"kan":0,"karree":true,"schuss":10,"k":"reiter_karree","saat":16}
+R {"sieg":null,"t":90,"tot":[0,18],"np":[9,80],"mus":0,"kan":18,"karree":true,"schuss":9,"k":"kanone_karree","saat":16}
+R {"sieg":1,"t":37,"tot":[0,1],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":21,"k":"reiter_flanke_linie","saat":17}
+R {"sieg":1,"t":43,"tot":[0,0],"np":[20,40],"mus":0,"kan":0,"karree":true,"schuss":10,"k":"reiter_karree","saat":17}
+R {"sieg":null,"t":90,"tot":[0,13],"np":[9,80],"mus":0,"kan":13,"karree":true,"schuss":9,"k":"kanone_karree","saat":17}
+R {"sieg":null,"t":90,"tot":[0,6],"np":[9,80],"mus":0,"kan":6,"karree":null,"schuss":9,"k":"kanone_linie","saat":17}
+R {"sieg":0,"t":26,"tot":[0,2],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":21,"k":"reiter_flanke_linie","saat":18}
+R {"sieg":1,"t":44,"tot":[0,0],"np":[20,40],"mus":0,"kan":0,"karree":true,"schuss":10,"k":"reiter_karree","saat":18}
+R {"sieg":null,"t":90,"tot":[0,18],"np":[9,80],"mus":0,"kan":18,"karree":true,"schuss":9,"k":"kanone_karree","saat":18}
+R {"sieg":null,"t":90,"tot":[0,28],"np":[9,80],"mus":0,"kan":11,"karree":null,"schuss":9,"k":"kanone_linie","saat":18}
+R {"sieg":null,"t":90,"tot":[0,10],"np":[9,80],"mus":0,"kan":10,"karree":null,"schuss":9,"k":"kanone_linie","saat":16}
+R {"sieg":null,"t":90,"tot":[0,33],"np":[9,80],"mus":0,"kan":11,"karree":null,"schuss":8,"k":"kanone_linie","saat":19}
+R {"sieg":null,"t":90,"tot":[0,20],"np":[9,80],"mus":0,"kan":20,"karree":true,"schuss":8,"k":"kanone_karree","saat":19}
+R {"sieg":1,"t":47,"tot":[0,0],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":24,"k":"reiter_flanke_linie","saat":20}
+R {"sieg":1,"t":41,"tot":[1,0],"np":[20,40],"mus":0,"kan":0,"karree":true,"schuss":10,"k":"reiter_karree","saat":20}
+R {"sieg":null,"t":90,"tot":[0,30],"np":[9,80],"mus":0,"kan":13,"karree":null,"schuss":9,"k":"kanone_linie","saat":20}
+R {"sieg":1,"t":43,"tot":[0,0],"np":[20,40],"mus":0,"kan":0,"karree":true,"schuss":10,"k":"reiter_karree","saat":19}
+R {"sieg":1,"t":44,"tot":[0,0],"np":[20,40],"mus":0,"kan":0,"karree":true,"schuss":10,"k":"reiter_karree","saat":7}
+R {"sieg":null,"t":90,"tot":[0,22],"np":[9,80],"mus":0,"kan":22,"karree":true,"schuss":8,"k":"kanone_karree","saat":20}
+FEHLER reiter_flanke_linie 19 Zeit überschritten: reiter_flanke_linie Aufbau
+R {"sieg":1,"t":41,"tot":[0,2],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":21,"k":"reiter_flanke_linie","saat":19}
+
+FALL                 n  Sieg0% Sieg1%  Dauer  TotVerl% TotSieg%  Muskete/Kanone/Nahkampf %  ToteZiel
+reiter_flanke_linie  20     45     55     35        5        2  0/0/100                   2.3
+reiter_karree        20      5     95     42        1        0  0/0/100                   0.3
+kanone_linie         20      0      0     90        0        0  0/63/37                   18.4
+kanone_karree        20      0      0     90        0        0  0/100/0                   15.9
+FERTIG 80 offen 0 nach 270 s
+ENDE 0 nach 272 s

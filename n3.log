@@ -1,0 +1,82 @@
+R {"sieg":0,"t":12,"tot":[0,9],"np":[20,40],"mus":0,"kan":0,"karree":null,"schuss":0,"k":"reiter_flanke","saat":1}
+R {"sieg":1,"t":36,"tot":[0,0],"np":[20,40],"mus":0,"kan":0,"karree":null,"schuss":34,"k":"reiter_front","saat":2}
+R {"sieg":1,"t":38,"tot":[0,0],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":25,"k":"reiter_front_linie","saat":2}
+R {"sieg":0,"t":27,"tot":[1,2],"np":[20,33],"mus":1,"kan":0,"karree":null,"schuss":24,"k":"reiter_front_linie","saat":1}
+R {"sieg":1,"t":38,"tot":[0,2],"np":[20,40],"mus":0,"kan":0,"karree":null,"schuss":32,"k":"reiter_front","saat":1}
+R {"sieg":0,"t":25,"tot":[0,1],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":24,"k":"reiter_front_linie","saat":3}
+R {"sieg":1,"t":36,"tot":[0,0],"np":[20,40],"mus":0,"kan":0,"karree":null,"schuss":28,"k":"reiter_front","saat":3}
+R {"sieg":0,"t":12,"tot":[0,9],"np":[20,40],"mus":0,"kan":0,"karree":null,"schuss":0,"k":"reiter_flanke","saat":3}
+R {"sieg":1,"t":37,"tot":[0,1],"np":[20,40],"mus":0,"kan":0,"karree":null,"schuss":25,"k":"reiter_front","saat":4}
+FEHLER reiter_flanke 2 Zeit überschritten: reiter_flanke Aufbau
+FEHLER reiter_front_linie 4 Zeit überschritten: reiter_front_linie Aufbau
+FEHLER reiter_flanke 4 Zeit überschritten: reiter_flanke Aufbau
+R {"sieg":1,"t":35,"tot":[1,2],"np":[20,40],"mus":1,"kan":0,"karree":null,"schuss":33,"k":"reiter_front","saat":5}
+R {"sieg":1,"t":39,"tot":[0,1],"np":[20,40],"mus":0,"kan":0,"karree":null,"schuss":30,"k":"reiter_front","saat":6}
+R {"sieg":0,"t":24,"tot":[0,4],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":23,"k":"reiter_front_linie","saat":6}
+R {"sieg":0,"t":23,"tot":[0,3],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":22,"k":"reiter_front_linie","saat":5}
+R {"sieg":1,"t":38,"tot":[0,5],"np":[20,40],"mus":0,"kan":0,"karree":null,"schuss":30,"k":"reiter_front","saat":7}
+R {"sieg":0,"t":13,"tot":[0,4],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":21,"k":"reiter_front_linie","saat":7}
+R {"sieg":0,"t":12,"tot":[0,10],"np":[20,40],"mus":0,"kan":0,"karree":null,"schuss":0,"k":"reiter_flanke","saat":5}
+R {"sieg":1,"t":39,"tot":[0,0],"np":[20,40],"mus":0,"kan":0,"karree":null,"schuss":27,"k":"reiter_front","saat":8}
+R {"sieg":1,"t":48,"tot":[0,0],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":23,"k":"reiter_front_linie","saat":8}
+FEHLER reiter_flanke 6 Zeit überschritten: reiter_flanke Aufbau
+FEHLER reiter_flanke 7 Zeit überschritten: reiter_flanke Aufbau
+FEHLER reiter_flanke 8 Zeit überschritten: reiter_flanke Aufbau
+R {"sieg":1,"t":38,"tot":[0,1],"np":[20,40],"mus":0,"kan":0,"karree":null,"schuss":31,"k":"reiter_front","saat":9}
+R {"sieg":1,"t":36,"tot":[0,0],"np":[20,40],"mus":0,"kan":0,"karree":null,"schuss":31,"k":"reiter_front","saat":10}
+R {"sieg":0,"t":24,"tot":[0,5],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":20,"k":"reiter_front_linie","saat":10}
+R {"sieg":0,"t":12,"tot":[0,7],"np":[20,40],"mus":0,"kan":0,"karree":null,"schuss":0,"k":"reiter_flanke","saat":9}
+R {"sieg":0,"t":32,"tot":[0,3],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":21,"k":"reiter_front_linie","saat":9}
+R {"sieg":1,"t":34,"tot":[0,2],"np":[20,40],"mus":0,"kan":0,"karree":null,"schuss":30,"k":"reiter_front","saat":11}
+R {"sieg":0,"t":13,"tot":[0,7],"np":[20,40],"mus":0,"kan":0,"karree":null,"schuss":0,"k":"reiter_flanke","saat":11}
+R {"sieg":0,"t":20,"tot":[0,2],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":20,"k":"reiter_front_linie","saat":11}
+R {"sieg":1,"t":38,"tot":[0,2],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":22,"k":"reiter_front_linie","saat":12}
+FEHLER reiter_flanke 10 Zeit überschritten: reiter_flanke Aufbau
+FEHLER reiter_front 12 Zeit überschritten: reiter_front Aufbau
+FEHLER reiter_flanke 12 Zeit überschritten: reiter_flanke Aufbau
+R {"sieg":1,"t":38,"tot":[0,2],"np":[20,40],"mus":0,"kan":0,"karree":null,"schuss":31,"k":"reiter_front","saat":13}
+R {"sieg":1,"t":40,"tot":[0,1],"np":[20,40],"mus":0,"kan":0,"karree":null,"schuss":32,"k":"reiter_front","saat":14}
+R {"sieg":1,"t":42,"tot":[0,1],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":28,"k":"reiter_front_linie","saat":14}
+R {"sieg":0,"t":30,"tot":[0,2],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":25,"k":"reiter_front_linie","saat":13}
+R {"sieg":1,"t":38,"tot":[0,1],"np":[20,40],"mus":0,"kan":0,"karree":null,"schuss":30,"k":"reiter_front","saat":15}
+R {"sieg":0,"t":45,"tot":[0,3],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":21,"k":"reiter_front_linie","saat":15}
+R {"sieg":0,"t":12,"tot":[0,7],"np":[20,40],"mus":0,"kan":0,"karree":null,"schuss":0,"k":"reiter_flanke","saat":13}
+R {"sieg":0,"t":37,"tot":[0,2],"np":[20,40],"mus":0,"kan":0,"karree":null,"schuss":28,"k":"reiter_front","saat":16}
+R {"sieg":1,"t":40,"tot":[0,1],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":23,"k":"reiter_front_linie","saat":16}
+FEHLER reiter_flanke 14 Zeit überschritten: reiter_flanke Aufbau
+FEHLER reiter_flanke 15 Zeit überschritten: reiter_flanke Aufbau
+FEHLER reiter_flanke 16 Zeit überschritten: reiter_flanke Aufbau
+R {"sieg":1,"t":43,"tot":[0,1],"np":[20,40],"mus":0,"kan":0,"karree":null,"schuss":31,"k":"reiter_front","saat":17}
+R {"sieg":0,"t":32,"tot":[0,2],"np":[20,40],"mus":0,"kan":0,"karree":null,"schuss":33,"k":"reiter_front","saat":18}
+R {"sieg":1,"t":36,"tot":[0,1],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":19,"k":"reiter_front_linie","saat":18}
+R {"sieg":0,"t":37,"tot":[0,4],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":23,"k":"reiter_front_linie","saat":17}
+R {"sieg":1,"t":40,"tot":[0,1],"np":[20,40],"mus":0,"kan":0,"karree":null,"schuss":30,"k":"reiter_front","saat":19}
+R {"sieg":1,"t":37,"tot":[1,4],"np":[20,33],"mus":1,"kan":0,"karree":null,"schuss":26,"k":"reiter_front_linie","saat":19}
+R {"sieg":0,"t":12,"tot":[0,8],"np":[20,40],"mus":0,"kan":0,"karree":null,"schuss":0,"k":"reiter_flanke","saat":17}
+R {"sieg":0,"t":22,"tot":[0,5],"np":[20,40],"mus":0,"kan":0,"karree":null,"schuss":25,"k":"reiter_front","saat":20}
+R {"sieg":0,"t":27,"tot":[0,3],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":21,"k":"reiter_front_linie","saat":20}
+FEHLER reiter_flanke 18 Zeit überschritten: reiter_flanke Aufbau
+FEHLER reiter_flanke 19 Zeit überschritten: reiter_flanke Aufbau
+FEHLER reiter_flanke 20 Zeit überschritten: reiter_flanke Aufbau
+R {"sieg":0,"t":12,"tot":[0,11],"np":[20,40],"mus":0,"kan":0,"karree":null,"schuss":0,"k":"reiter_flanke","saat":2}
+R {"sieg":0,"t":12,"tot":[0,6],"np":[20,40],"mus":0,"kan":0,"karree":null,"schuss":0,"k":"reiter_flanke","saat":6}
+R {"sieg":0,"t":12,"tot":[0,6],"np":[20,40],"mus":0,"kan":0,"karree":null,"schuss":0,"k":"reiter_flanke","saat":7}
+R {"sieg":0,"t":53,"tot":[0,4],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":24,"k":"reiter_front_linie","saat":4}
+R {"sieg":0,"t":12,"tot":[0,8],"np":[20,40],"mus":0,"kan":0,"karree":null,"schuss":0,"k":"reiter_flanke","saat":10}
+R {"sieg":1,"t":39,"tot":[0,1],"np":[20,40],"mus":0,"kan":0,"karree":null,"schuss":30,"k":"reiter_front","saat":12}
+R {"sieg":0,"t":12,"tot":[0,7],"np":[20,40],"mus":0,"kan":0,"karree":null,"schuss":0,"k":"reiter_flanke","saat":4}
+R {"sieg":0,"t":12,"tot":[0,8],"np":[20,40],"mus":0,"kan":0,"karree":null,"schuss":0,"k":"reiter_flanke","saat":14}
+R {"sieg":0,"t":12,"tot":[0,9],"np":[20,40],"mus":0,"kan":0,"karree":null,"schuss":0,"k":"reiter_flanke","saat":15}
+FEHLER reiter_flanke 8 Zeit überschritten: reiter_flanke Aufbau
+FEHLER reiter_flanke 12 Zeit überschritten: reiter_flanke Aufbau
+FEHLER reiter_flanke 16 Zeit überschritten: reiter_flanke Aufbau
+R {"sieg":0,"t":13,"tot":[0,8],"np":[20,40],"mus":0,"kan":0,"karree":null,"schuss":0,"k":"reiter_flanke","saat":18}
+R {"sieg":0,"t":13,"tot":[0,8],"np":[20,40],"mus":0,"kan":0,"karree":null,"schuss":0,"k":"reiter_flanke","saat":19}
+R {"sieg":0,"t":12,"tot":[0,7],"np":[20,40],"mus":0,"kan":0,"karree":null,"schuss":0,"k":"reiter_flanke","saat":20}
+
+FALL                 n  Sieg0% Sieg1%  Dauer  TotVerl% TotSieg%  Muskete/Kanone/Nahkampf %  ToteZiel
+reiter_front         20     15     85     37        1        3  3/0/97                    1.5
+reiter_front_linie   20     65     35     33        6        2  4/0/96                    2.5
+reiter_flanke        17    100      0     12       20        0  0/0/100                   7.9
+FERTIG 57 offen 0 nach 769 s
+ENDE 0 nach 769 s
