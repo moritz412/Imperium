@@ -1,0 +1,3 @@
+ERG frei:1 n=24 angreifer_siegt=12 abgewiesen=12 offen=0 quote=50% (Verteidiger Seite1: 11/12, Seite0: 1/12) seite0_siegt=22 rest_angr=16 rest_vert=15 sek=258 stuecke=0 breschen=0 rechenzeit=119s
+ERG werk:1 n=24 angreifer_siegt=8 abgewiesen=16 offen=0 quote=33% (Verteidiger Seite1: 4/12, Seite0: 4/12) seite0_siegt=12 rest_angr=11 rest_vert=23 sek=270 stuecke=3 breschen=1 rechenzeit=157s
+ENDE 0 nach 286 s
