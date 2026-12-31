@@ -19,11 +19,11 @@ const R=[];const ok=(n,c,i='')=>{R.push(!!c);console.log((c?'PASS ':'FAIL ')+n+(
    return{auto:lauf(9,6),klein:lauf(3,4),leitern:lauf(14,2,(s,pi)=>{s.ls=3;s.tr=['lad','lad','lad','lad'];}),ruht:lauf(9,2,s=>{btZahl(s);s.tr=[null,null,null,null];})};});
  console.log('MESSUNG '+JSON.stringify(r));
  /* der Turm kommt je nach Graben der zufälligen Stadt später, bei Wassergraben nie */
- ok('ohne Zutun entstehen Leitern und Rammbock',r.auto.L[1].nlad===4&&r.auto.L[1].ram&&(r.auto.graben==='wasser'||r.auto.L[5].tow),r.auto);
+ ok('ohne Zutun entstehen Leitern und Rammbock',r.auto.L[1].nlad===4&&r.auto.L[1].ram&&(r.auto.graben==='wasser'||r.auto.L.some(x=>x.tow)),r.auto);
  ok('ein Trupp ist langsamer',r.klein.L[0].nlad===2&&!r.klein.L[1].ram,r.klein);
  ok('drei Leiterbündel ergeben sechs Leitern',r.leitern.L[0].nlad===6,r.leitern);
  ok('ruhende Trupps bauen nichts',r.ruht.L[1].lad===0,r.ruht);
- r=await p.evaluate(()=>{const{s,pi}=__bel(9,2);minStart(pi,'rom');dringStart(pi,'rom');const tr=btTrupps(s).slice(),m=s.mine&&s.mine.t,d=s.dring&&s.dring.t;S.turn++;siegeRound();S.ausQ=[];const a={tr,m,d,m2:s.mine?s.mine.t:null,d2:s.dring.t};
+ r=await p.evaluate(()=>{const{s,pi}=__bel(9,2);minStart(pi,'rom');dringStart(pi,'rom');const tr=btTrupps(s).slice(),m=s.mine&&s.mine.t,d=s.dring&&s.dring.t;const R0=Math.random;Math.random=()=>.99;S.turn++;siegeRound();Math.random=R0;S.ausQ=[];const a={tr,m,d,m2:s.mine?s.mine.t:null,d2:s.dring.t};
    s.tr=s.tr.map(()=>null);S.turn++;siegeRound();S.ausQ=[];a.m3=s.mine?s.mine.t:null;a.d3=s.dring.t;
    const alt=__bel(9,2);delete alt.s.w2;alt.s.bau={lad:1,ram:1};const e=siegeEq('rom',alt.pi);a.altLad=alt.s.bau.lad;a.altRam=!!e.ram===(SGER.ram.r(festVon(alt.pi))===1);
    const sz=__bel(9,2);S.scen={id:'x'};a.sz=btAn(sz.s);S.scen=null;return a;});
