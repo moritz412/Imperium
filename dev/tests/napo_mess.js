@@ -38,7 +38,7 @@ async function gefecht(p,f){
     const ok=await S.gefecht(f.g||{id:f.k+f.saat,n:'Messung',seiten:['A','B'],text:'',umgebung:'keine',einheiten:f.e});if(!ok)throw new Error('Gefecht nicht geladen');
     const feldF=f.art==='feld',frei=f.art==='frei';S.kiSeiten(feldF||frei,feldF||frei);S.units.forEach(u=>S.haltung(u.i,feldF||frei?'angreifen':'halten'));_saat(h*3+f.saat*7919);S.start();
     const z=S.units[1];if(f.wankt)z.morale=f.wankt;if(f.quer){z.f+=Math.PI/2;z.festF=z.f;}
-    window._karree=f.karree?S.faehigkeit(1,'karree'):null;window._TOTE=[0,0];window._t0=0;window._bef=0;},f),90000,f.k+' Aufbau');
+    window._karree=null;if(f.karree){const u=S.units[1];u.faZ='karree';u.faT=.1;_karree=true;}window._TOTE=[0,0];window._t0=0;window._bef=0;},f),90000,f.k+' Aufbau');
   let fertig=false,runden=0;
   while(!fertig){if(++runden>80)throw new Error('zu viele Runden');fertig=await frist(p.evaluate(f=>{const S=SCHLACHT,t0=performance.now(),max=f.art==='schuss'?90:f.art==='feld'?900:420;
       const weg=u=>u.state==='flieht'||u.state==='geflohen'||u.state==='aufgerieben'||u.strength<=0;
