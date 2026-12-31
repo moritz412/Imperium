@@ -1,0 +1,23 @@
+ABBRUCH E0 aegypten 1 kuemmern: page.evaluate: TypeError: Cannot read properties of undefined (reading 'met')
+    at discover (http://localhost:8772/imperium.html:31596:21)
+    at discover (http://localhost:8772/imperium.html:42084:51)
+    at newGame (http://localhost:8772/imperium.html:25367:378)
+    at newGame (http://localhost:8772/imperium.html:42093:49)
+    at aufbau (eval at evaluate (:290:30), <anonymous>:4:12)
+    at Uti
+ABBRUCH E0 aegypten 2 kuemmern: page.evaluate: TypeError: Cannot read properties of undefined (reading 'met')
+    at discover (http://localhost:8772/imperium.html:31596:21)
+    at discover (http://localhost:8772/imperium.html:42084:51)
+    at newGame (http://localhost:8772/imperium.html:25367:378)
+    at newGame (http://localhost:8772/imperium.html:42093:49)
+    at aufbau (eval at evaluate (:290:30), <anonymous>:4:12)
+    at Uti
+ABBRUCH E0 aegypten 3 kuemmern: page.evaluate: TypeError: Cannot read properties of undefined (reading 'met')
+    at discover (http://localhost:8772/imperium.html:31596:21)
+    at discover (http://localhost:8772/imperium.html:42084:51)
+    at newGame (http://localhost:8772/imperium.html:25367:378)
+    at newGame (http://localhost:8772/imperium.html:42093:49)
+    at aufbau (eval at evaluate (:290:30), <anonymous>:4:12)
+    at Uti
+fertig /tmp/bild_wirt_e0_aegypten_1-3.jpg 94 s
+ENDE 0 nach 95 s

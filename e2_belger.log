@@ -1,0 +1,7 @@
+E2 belger 1 kuemmern: 32 Runden, Orte 21->23, Ordnung H4:12.4 O1:15.8 N18:12.8, Aufstände 0, Steuern 773->1400, Gold 11046, 81 s, 1317 ms/Runde
+   ! Kartenfigur M3_naphtha
+E2 belger 2 kuemmern: 32 Runden, Orte 21->21, Ordnung H4:14.1 O1:17.1 N16:15.0, Aufstände 0, Steuern 772->1427, Gold 12769, 79 s, 1239 ms/Runde
+E2 belger 3 kuemmern: 32 Runden, Orte 21->21, Ordnung H4:13.6 O1:15.8 N16:13.6, Aufstände 0, Steuern 774->1371, Gold 11562, 77 s, 1179 ms/Runde
+   ! Kartenfigur M3_naphtha
+fertig /tmp/bild_wirt_e2_belger_1-3.jpg 243 s
+ENDE 0 nach 243 s
