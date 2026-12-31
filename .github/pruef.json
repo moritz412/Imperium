@@ -1,0 +1,1 @@
+[{"n": "hn", "c": "env HN_LAUFE=0 HN_SKIP=ABK,PASSIV,ALT node -r ./cloud.js hn_kampagne_t.js"}]
