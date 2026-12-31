@@ -1,0 +1,23 @@
+s35 Lage {"NA":1380,"sX":0,"gOX":0,"gRo":0,"sR":0,"dt":3.9199999999999955,"cam":[0,57,-170]}
+nach s35 ok
+s60 Lage {"NA":1380,"sX":0,"gOX":0,"gRo":0,"sR":0,"dt":3.922999999999995,"cam":[-36,28,-41]}
+nach s60 ok
+s100 Lage {"NA":1380,"sX":0,"gOX":0,"gRo":0,"sR":0,"dt":3.925999999999995,"cam":[-25,46,-27]}
+nach s100 ok
+k35 Lage {"NA":1380,"sX":0,"gOX":0,"gRo":0,"sR":0,"dt":36.07900000000014,"cam":[-6,74,-6]}
+nach k35 ok
+k60 Lage {"NA":1380,"sX":0,"gOX":0,"gRo":0,"sR":0,"dt":36.082000000000136,"cam":[-38,24,21]}
+nach k60 ok
+nach Fehler []
+s35 Lage {"NA":1380,"sX":0,"gOX":0,"gRo":0,"sR":0,"dt":3.2999999999999963,"cam":[0,57,-170]}
+vor s35 ok
+s60 Lage {"NA":1380,"sX":0,"gOX":0,"gRo":0,"sR":0,"dt":3.5499999999999954,"cam":[-36,28,-41]}
+vor s60 ok
+s100 Lage {"NA":1380,"sX":561,"gOX":228,"gRo":201,"sR":201,"dt":2.146399999999989,"cam":[-25,46,-27],"u":{"n":"Kaiserliche Garde","fo":"kolonne","fk":1,"cx":null,"f":null}}
+vor s100 ok
+k35 Lage {"NA":1380,"sX":581,"gOX":428,"gRo":441,"sR":441,"dt":122.84939999999548,"cam":[-6,74,-6],"u":{"n":"Füsiliere I","fo":"linie","fk":1,"cx":null,"f":null}}
+vor k35 ok
+k60 Lage {"NA":1380,"sX":581,"gOX":428,"gRo":441,"sR":441,"dt":122.8523999999955,"cam":[null,null,null],"u":{"n":"Füsiliere I","fo":"linie","fk":1,"cx":null,"f":null}}
+vor k60 ok
+vor Fehler []
+ENDE 0 nach 668 s

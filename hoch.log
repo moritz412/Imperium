@@ -1,0 +1,15 @@
+s35 Lage {"NA":1200,"sX":0,"gOX":0,"gRo":0,"sR":0,"dt":3.8032999999999992,"cam":[0,79,-199]}
+nach s35 ok
+s60 Lage {"NA":1200,"sX":0,"gOX":0,"gRo":0,"sR":0,"dt":3.806299999999999,"cam":[-20,35,-53]}
+nach s60 ok
+k35 Lage {"NA":1200,"sX":0,"gOX":0,"gRo":0,"sR":0,"dt":43.42049999999971,"cam":[-67,8,-10]}
+nach k35 ok
+nach Fehler []
+s35 Lage {"NA":1200,"sX":0,"gOX":0,"gRo":0,"sR":0,"dt":3.8031999999999933,"cam":[0,79,-199]}
+vor s35 ok
+s60 Lage {"NA":1200,"sX":0,"gOX":0,"gRo":0,"sR":0,"dt":3.806199999999993,"cam":[-20,35,-53]}
+vor s60 ok
+k35 Lage {"NA":1200,"sX":0,"gOX":0,"gRo":0,"sR":0,"dt":44.20919999999968,"cam":[-9,52,-39]}
+vor k35 ok
+vor Fehler []
+ENDE 0 nach 750 s
