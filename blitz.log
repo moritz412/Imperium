@@ -1,0 +1,21 @@
+PASS 60 Bedingungen zählbar, 20 Querverbindungen zwischen verschiedenen Bereichen  {"F":[],"Q":[],"n":60,"q":20,"sy":[]}
+PASS Abgewehrter Angriff beflügelt Festung oder Heer, 40 % leichter  {"start":[],"q":["defwin"],"id":["drill"],"cat":"mil","preis":[14,8],"zuFrueh":1,"dann":1,"ohneAnlass":0}
+FAIL Mindestens sechs Runden Abstand, ohne Anlass keiner  {"start":[],"q":["defwin"],"id":["drill"],"cat":"mil","preis":[14,8],"zuFrueh":1,"dann":1,"ohneAnlass":0}
+   Anlässe ohne offenes Thema je Epoche (Rom am Anfang): {"0":["seesieg","cavwin","conq"],"1":["seesieg","cavwin"],"2":["seesieg","cavwin"],"3":["cavwin"],"4":["cavwin"]}
+PASS Gelehrte einer gefallenen Bibliotheksstadt fliehen zu genau einem Reich  {"wer":["numider"]}
+PASS Querverbindung macht 15 % leichter  [29,24]
+PASS Leiste zeigt zwei bis drei Wege zum nächsten Blitz, nichts überdeckt  {"k":[{"t":"Zwei Schlachten gewonnen 1 von 2 · Exerzieren","h":66},{"t":"Gold oder Silber im Reich Münzprägung","h":66},{"t":"Eine Stadt nach Belagerung nehmen Opus caementicium","h":66}],"unten":-10,"raus":false,"m":1}
+PASS Querverbindung steht beim Thema
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.evaluate: TypeError: Cannot read properties of null (reading 'innerText')
+    at eval (eval at evaluate (:290:30), <anonymous>:1:65)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at js (/home/runner/work/Imperium/Imperium/dev/tests/seefluss_lib.js:10:21)
+    at /home/runner/work/Imperium/Imperium/dev/tests/blitz_forsch_t.js:18:313
+
+Node.js v22.23.5
+ENDE 1 nach 125 s

@@ -1,0 +1,50 @@
+   Nil 7 alwa meroe dongola faras assuan thebais memphis
+   Donau 7 suebi vindeliker pannonien aquincum moesien getien dobrudscha
+   Rhein 3 helvetier ubier sugambrer
+   Rhône 5 salasser helvetier allobroger vocontier massalia
+   Po 6 taurini ligurien insubrien cenomanen aemilia venetien
+   Loire 3 arverner bituriger carnuten
+   Seine 4 mandubier parisier bellovaker kaleter
+   Elbe 4 boier hermionen langobarden_g nordalbingien
+   Weichsel 3 kotiner veneter_w gutonen
+   Dnjepr 4 smolensk neurer skythen olbia
+   Don 1 woronesch
+   Wolga 5 waldai rostow wolgabulgaren sarmaten astrachan
+   Euphrat 6 melitene kommagene osroene dura samarra babylonien
+   Tigris 3 assyrien samarra babylonien
+   Ebro 3 kantabrer keltiberien ilerkavonen
+   Tajo 2 carpetaner lusitanien
+   Niger 4 mali_k timbuktu gao nupe
+   Amudarja 1 choresm
+   Indus 2 multan sindh
+   Ganges 3 awadh bihar bengalen
+   Mississippi 2 illinois louisiana
+   Amazonas 1 amazonas
+   Paraná 1 buenosaires
+   Gelber Fluss 3 amdo henan shandong
+   Jangtse 2 hubei jiangnan
+   Mekong 2 yunnan lanxang
+   Irrawaddy 2 pagan pegu
+   Perlfluss 1 lingnan
+   Amur 0 
+   Rechenzeit 0 ms (Testrechner)
+FAIL Jeder Strom hat mindestens zwei Orte  ["Don","Amudarja","Amazonas","Paraná","Perlfluss","Amur"]
+PASS Kein Strom verschlingt das Umland (höchstens 16 Orte)  []
+PASS Orte am Nil handeln miteinander  {"f":"ptolemaeer","n":2,"lage":{"fi":0,"n":1,"zu":null},"mul":1.016,"zu":{"fi":0,"n":0,"zu":241},"zuMul":1,"satz":"Krieg bei Theben sperrt den Nil","auf":1,"paar":["thebais","memphis"],"marsch":{"ab":33,"auf":51,"land":[60,60]},"nach":true,"kette":1,"herr":null}
+PASS Ein Kriegsgegner am Ufer sperrt den Strom, Frieden öffnet ihn  Krieg bei Theben sperrt den Nil
+PASS Flussab schneller als flussauf und an Land  {"ab":33,"auf":51,"land":[60,60]}
+FAIL Nachschub und Versorgungskette am Strom, Herr des Nils erkannt  {"f":"ptolemaeer","n":2,"lage":{"fi":0,"n":1,"zu":null},"mul":1.016,"zu":{"fi":0,"n":0,"zu":241},"zuMul":1,"satz":"Krieg bei Theben sperrt den Nil","auf":1,"paar":["thebais","memphis"],"marsch":{"ab":33,"auf":51,"land":[60,60]},"nach":true,"kette":1,"herr":null}
+PASS Epoche 0: Flusshandel macht insgesamt höchstens 5 % aus  {"alle":0.7,"spitze":[["massilia",6.4],["boier",4.8],["seleukiden",2.2],["arverner",2.1]],"ms":18}
+PASS Epoche 1: Flusshandel macht insgesamt höchstens 5 % aus  {"alle":0.9,"spitze":[["ptolemaeer",6.4],["boier",6.4],["massilia",3.6],["germanen",3.2]],"ms":40}
+PASS Epoche 2: Flusshandel macht insgesamt höchstens 5 % aus  {"alle":1.1,"spitze":[["samniten",6.4],["aulac",6.4],["massilia",4.8],["etrusker",4.2]],"ms":34}
+PASS Epoche 3: Flusshandel macht insgesamt höchstens 5 % aus  {"alle":0.9,"spitze":[["arverner",6.4],["makedonien",5.8],["germanen",4.8],["odrysen",3.4]],"ms":81}
+PASS Epoche 4: Flusshandel macht insgesamt höchstens 5 % aus  {"alle":0.8,"spitze":[["samniten",6.4],["tarent",6.4],["zimbabwe",6.4],["etrusker",4.8]],"ms":71}
+PASS Kähne fahren auf dem Po  {"n":48,"da":13,"s":[[874,1090,26],[50,140,7],[140,402,7]]}
+PASS Sie bewegen sich und bleiben auf dem gezeichneten Fluss  {"weg":0.013567705811923214,"ab":0.016688855419833722}
+PASS Kähne kosten höchstens einen Zeichenaufruf je Durchgang  {"ohne":1,"mit":1}
+PASS Stadtseite nennt den Strom in einem Satz  Kähne auf dem Po handeln mit 5 Orten, ++0,6 Gold
+PASS Moment, wenn der Strom dir gehört
+FAIL Keine Seitenfehler, keine Warnungen  warning Kähne ReferenceError: KAHN is not defined
+    at frame (http://localhost:8772/imperium.html?probe=0:35531:214)
+FLUSS 14/17
+ENDE 1 nach 473 s
