@@ -1,0 +1,40 @@
+PASS Schlüssel der Tabelle gibt es
+PASS Jeder Ort und jede Provinz hat je Epoche einen Namen
+PASS Keine Landschaft doppelt je Epoche und Kontinent
+PASS Namen kurz genug für die Karte
+PASS Ab dem Mittelalter keine antiken Namen ohne Grund
+PASS Beispiele von Moritz
+PASS Epoche 4: Karte, Provinzen und Königreiche zeigen die Namen dieser Epoche
+PASS Epoche 2: Karte, Provinzen und Königreiche zeigen die Namen dieser Epoche
+PASS Epoche 1: Karte, Provinzen und Königreiche zeigen die Namen dieser Epoche
+PASS Epoche 3: Karte, Provinzen und Königreiche zeigen die Namen dieser Epoche
+PASS Epoche 0: Karte, Provinzen und Königreiche zeigen die Namen dieser Epoche
+PASS Istanbul, in russischer Hand Konstantinopel, danach wieder Istanbul
+PASS Alter Spielstand lädt, alte Meldungen finden den Ort
+PASS Geschichten behalten ihre festen Namen
+PASS Kein Name steht zugleich bei Männern und Frauen eines Volkes
+PASS Häuser gehören zu echten Völkern, Form stimmt
+PASS Epoche 0: 34 Völker, 1367 Personen (davon 7 aus der Startwelt), Name passt zu Volk, Epoche und Geschlecht
+PASS Epoche 0: 34 Völker, 1367 Personen (davon 7 aus der Startwelt), Porträt passt zu Geschlecht, Alter und Kultur
+PASS Epoche 0: 34 Völker, 1367 Personen (davon 7 aus der Startwelt), Haus aus dem eigenen Volk
+FAIL Epoche 1: 44 Völker, 1952 Personen (davon 192 aus der Startwelt), Name passt zu Volk, Epoche und Geschlecht  ["westrom Startwelt Familie Olybrius","westrom Startwelt Familie Majorian","westrom Startwelt Familie Constantius","westrom Startwelt Ehe Theodosius","westrom m Romulus","westrom m Constans","westrom m Theodosius","westrom m Romulus","westrom m Olybrius","westrom m Anthemius","westrom m Iovinus","westrom m Gratian","westrom m Olybrius","westrom m Avitus","westrom m Severus","westrom m Majorian","ostrom Startwelt Familie Leon","ostrom m Arkadios","ostrom m Markian","ostrom m Justin","ostrom m Markian","ostrom m Arkadios","ostrom m Leon","ostrom m Theodosios","ostrom m Theodosios","ostrom m Tiberios","ostrom m Theodosios","ostrom m Arkadios","ostrom m Leon"]
+FAIL Epoche 1: 44 Völker, 1952 Personen (davon 192 aus der Startwelt), Porträt passt zu Geschlecht, Alter und Kultur  ["westrom f45 pt_byz_frau_a (latein)","westrom f8 pt_byz_tochter_b (latein)","westrom f9 pt_byz_tochter_a (latein)","westrom f47 pt_byz_frau_a (latein)","westrom Mann %3E%3C/svg%3E#vm_griechisch_m1 (latein)","westrom Mann %3E%3C/svg%3E#vm_griechisch_m1 (latein)","westrom Mann %3E%3C/svg%3E#vm_griechisch_m1 (latein)","westrom Mann %3E%3C/svg%3E#vm_griechisch_m1 (latein)","westrom Mann %3E%3C/svg%3E#vm_griechisch_m1 (latein)","westrom Mann %3E%3C/svg%3E#vm_griechisch_m1 (latein)","westrom Mann %3E%3C/svg%3E#vm_griechisch_m1 (latein)","westrom f20 pt_byz_frau_a (latein)","westrom f20 pt_byz_frau_a (latein)","westrom f20 pt_byz_frau_a (latein)","westrom m6 pt_byz_sohn_a (latein)","westrom f6 pt_byz_tochter_b (latein)","westrom m11 pt_byz_sohn_a (latein)","westrom f11 pt_byz_tochter_b (latein)","westrom f25 pt_byz_frau_a (latein)","westrom f55 pt_byz_dame_a (latein)","westrom m6 pt_byz_sohn_a (latein)","westrom f6 pt_byz_tochter_a (latein)","westrom m11 pt_byz_sohn_a (latein)","westrom f11 pt_byz_tochter_b (latein)","westrom f25 pt_byz_frau_a (latein)","westrom f55 pt_byz_dame_b (latein)","ostrom Mann 12'/%3E%3C/svg%3E#vm_latein_x1 (griechisch)","ostrom Mann 12'/%3E%3C/svg%3E#vm_latein_x1 (griechisch)","ostrom Mann 12'/%3E%3C/svg%3E#vm_latein_x1 (griechisch)","ostrom Mann 12'/%3E%3C/svg%3E#vm_latein_x1 (griechisch)"]
+PASS Epoche 1: 44 Völker, 1952 Personen (davon 192 aus der Startwelt), Haus aus dem eigenen Volk
+FAIL Epoche 1: weitere 7 mögliche Völker, 292 Personen  [["westrom Startwelt Familie Olybrius","westrom Startwelt Familie Majorian","westrom Startwelt Familie Constantius","westrom Startwelt Ehe Theodosius","westrom m Anthemius","westrom m Olybrius","westrom m Honorius","westrom m Olybrius","westrom m Severus","westrom m Olybrius","westrom m Gratian","westrom m Honorius","westrom m Gratian","westrom m Valentinian","westrom m Constans","westrom m Gratian","westrom m Gratian"],["westrom f35 pt_byz_frau_a (latein)","westrom f4 pt_byz_tochter_b (latein)","westrom f8 pt_byz_tochter_a (latein)","westrom f20 pt_byz_frau_b (latein)","westrom f20 pt_byz_frau_b (latein)","westrom f20 pt_byz_frau_a (latein)","westrom m6 pt_byz_sohn_a (latein)","westrom f6 pt_byz_tochter_a (latein)","westrom m11 pt_byz_sohn_a (latein)","westrom f11 pt_byz_tochter_a (latein)","westrom f25 pt_byz_frau_b (latein)","westrom f55 pt_byz_dame_b (latein)","westrom m6 pt_byz_sohn_b (latein)","westrom f6 pt_byz_tochter_a (latein)","westrom m11 pt_byz_sohn_b (latein)","westrom f11 pt_byz_tochter_b (latein)","westrom f25 pt_byz_frau_b (latein)","westrom f55 pt_byz_dame_a (latein)","westrom m6 pt_byz_sohn_b (latein)"],[]]
+PASS Epoche 2: 62 Völker, 2756 Personen (davon 276 aus der Startwelt), Name passt zu Volk, Epoche und Geschlecht
+PASS Epoche 2: 62 Völker, 2756 Personen (davon 276 aus der Startwelt), Porträt passt zu Geschlecht, Alter und Kultur
+PASS Epoche 2: 62 Völker, 2756 Personen (davon 276 aus der Startwelt), Haus aus dem eigenen Volk
+PASS Epoche 2: weitere 24 mögliche Völker, 969 Personen
+PASS Epoche 3: 80 Völker, 3536 Personen (davon 336 aus der Startwelt), Name passt zu Volk, Epoche und Geschlecht
+PASS Epoche 3: 80 Völker, 3536 Personen (davon 336 aus der Startwelt), Porträt passt zu Geschlecht, Alter und Kultur
+PASS Epoche 3: 80 Völker, 3536 Personen (davon 336 aus der Startwelt), Haus aus dem eigenen Volk
+PASS Epoche 3: weitere 22 mögliche Völker, 889 Personen
+PASS Epoche 4: 74 Völker, 3310 Personen (davon 350 aus der Startwelt), Name passt zu Volk, Epoche und Geschlecht
+PASS Epoche 4: 74 Völker, 3310 Personen (davon 350 aus der Startwelt), Porträt passt zu Geschlecht, Alter und Kultur
+PASS Epoche 4: 74 Völker, 3310 Personen (davon 350 aus der Startwelt), Haus aus dem eigenen Volk
+PASS Epoche 4: weitere 22 mögliche Völker, 890 Personen
+PASS Mindestens 40 Personen je Volk geprüft
+PASS China: neues Haus und Familienname des Kaisers gehören zusammen
+PASS Keine Fehler auf der Seite
+NAMEN 35/38
+ENDE 1 nach 91 s
