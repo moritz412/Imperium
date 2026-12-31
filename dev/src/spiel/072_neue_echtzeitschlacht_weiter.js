@@ -205,7 +205,7 @@ function procureHtml(g){const f=S.player,F=S.fac[f],G=GOODS[g],st=F.store||{},E=
   h+=`<p class="note">Ein Liefervertrag läuft, bis du ihn kündigst. Geliefert wird jede Runde über den Weg zwischen den Hauptstädten, so viel er trägt. Mit Handelsabkommen ist die Ware 10 % billiger und der Weg trägt doppelt so viel. Wer drei Runden nichts liefern kann, beendet den Vertrag.</p>`;
   const nk=needKeys(g).filter(k=>BUILDINGS[k]&&!(BUILDINGS[k].ep>ep()));
   h+=`<div class="row" style="margin-top:8px"><button class="btn" data-gsrc2="${g}">Selbst herstellen: woher?</button>${nk.length?`<small class="muted" style="align-self:center">${nk.slice(0,2).map(k=>esc(bName(k))).join(' oder ')}</small>`:''}</div>`;return h;}
-function openProcure(g,back){showModal(procureHtml(g),[{label:'Zur Wirtschaft',fn:()=>openEconomy()},{label:'Schließen',cls:'primary'}]);const d=$('#dialog');d.classList.add('wide');
+function openProcure(g,back){if(hofNeu()&&GOODS[g]){szWare(g);return;}showModal(procureHtml(g),[{label:'Zur Wirtschaft',fn:()=>openEconomy()},{label:'Schließen',cls:'primary'}]);const d=$('#dialog');d.classList.add('wide');
   d.querySelectorAll('[data-impgo]').forEach(b=>b.onclick=()=>{const[x,a]=b.dataset.impgo.split('|');if(startImp(S.player,x,g,+a)){AUDIO.sfx('coin');toast(`Liefervertrag mit ${FACTIONS[x].name}`);try{ratDone('procure',g);}catch(e){}renderTop();}openProcure(g);});
   d.querySelectorAll('[data-impstop]').forEach(b=>b.onclick=()=>{stopImp(+b.dataset.impstop);AUDIO.sfx('click');openProcure(g);});
   d.querySelectorAll('[data-gsrc2]').forEach(b=>b.onclick=()=>openGoodSrc(b.dataset.gsrc2));d.querySelectorAll('[data-procdip]').forEach(b=>b.onclick=()=>openDiplomacy(b.dataset.procdip));}
