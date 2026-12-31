@@ -1,0 +1,199 @@
+Antike {"runde":33,"jahr":336,"herr":"Aulus 38","haus":"Aemilier","orte":16,"titel":"Konsul von Süditalien","aemter":"Quästor, Legat, Hofgelehrter, Architekt, Diplomat, Heermeister, Prokonsul"}
+Nach dem Wechsel {
+ "ep": 1,
+ "jahr": 400,
+ "volk": "Rom",
+ "titel": "Herzog von Süditalien",
+ "staat": "Stammesreich",
+ "herr": "Publius 32",
+ "haus": "Haus der Konstantiner",
+ "fam": [],
+ "hof": [],
+ "hofN": 0,
+ "hofV": 5,
+ "gov": [
+  "Manius Domitius",
+  "Titus Caecilius",
+  "Lucius Fabius"
+ ],
+ "govAlt": 3,
+ "passt": true,
+ "altHaus": [
+  "Vandalen: Agathokleer",
+  "Mauren: Hannoniden",
+  "Burgunder: Haus des Euxenos",
+  "Franken: Haus des Luernios",
+  "Oströmisches Reich: Antipatriden",
+  "Armenien: Odrysen",
+  "Sassaniden: Haus des Achaios",
+  "Gepiden: Haus des Dromichaites",
+  "Sueben: Massyler",
+  "Alemannen: Suessionen",
+  "Thüringer: Haus des Britomaris",
+  "Aksum: Aksumiten",
+  "Spätere Qin: Bai",
+  "Lâm Ấp: Triệu"
+ ],
+ "kapitel": "In stürmischen Zeiten: Rom – Die Zeit verlangt viel von Rom. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "ki": [
+  "Fürst von Vandalen Decimus, Haus der Agathokleer",
+  "Aguellid von Africa Hanno, Haus der Hannoniden",
+  "Königin von Gallien Aristoxene, Haus des Euxenos",
+  "Herzog von Osthispanien Chlodwig, Haus des Luernios",
+  "Despot von Makedonien und Thrakien Leonnatos, Haus der Antipatriden",
+  "Archon von Hellenische Liga Perikles, Haus der Alkmaioniden",
+  "Nakharar von Armenien Rhoigos, Haus der Odrysen",
+  "Fürst von Keltiberer Olyndikos, Haus der Areväker",
+  "Herzog von Illyrien und Epirus Servius, Haus des Nikon",
+  "Despot von Hellas Agis, Haus der Eurypontiden",
+  "Dux von Africa Petosiris, Haus der Ptolemäer",
+  "König von Mesopotamien Hormizd, Haus des Achaios",
+  "Despot von Westliches Kleinasien Lysimachos, Haus der Attaliden",
+  "Herzog von Dakien und Moesien Lazar, Haus des Dromichaites"
+ ]
+}
+PASS Epoche 1 erreicht
+PASS Fenster beim Wechsel höchstens 6  0
+FAIL Herrscher ist Augustus  Herzog von Süditalien
+PASS Herrschername spätrömisch  Publius 32, Haus der Konstantiner
+FAIL Hofämter bleiben besetzt  []
+FAIL Statthalter sind Nachfolger  ["Manius Domitius","Titus Caecilius","Lucius Fabius"]
+FAIL Kein Computerreich mit Haus der Antike  ["Vandalen: Agathokleer","Mauren: Hannoniden","Burgunder: Haus des Euxenos","Franken: Haus des Luernios","Oströmisches Reich: Antipatriden","Armenien: Odrysen","Sassaniden: Haus des Achaios","Gepiden: Haus des Dromichaites","Sueben: Massyler","Alemannen: Suessionen","Thüringer: Haus des Britomaris","Aksum: Aksumiten","Spätere Qin: Bai","Lâm Ấp: Triệu"]
+   33 Bovianum kann zur Stadt aufsteigen.
+   33 Auftrag verfallen: Neuer Handelspartner.
+   34 Aulus starb ohne Erben. Nach Machtkämpfen setzt sich Publius aus dem Haus der Konstantiner durch. Thronfolgekrise: Ordnung −3 für 8 Runden, Unruhe in Orten.
+   34 Das Haus von Numider ist mit dem erloschenen Herrscherhaus von Karthago verschwägert und erhebt Anspruch auf den Thron (Kriegsgrund für 30 Runden).
+   34 Erbfall: Das Herrscherhaus von Tarent ist erloschen. Leotychidas aus dem Haus der Eurypontiden erbt die Krone. Tarent bleibt ein eigenes Reich, ist aber in Personalunion mit Sparta verbunden.
+   34 Mit dem Thronwechsel in Sparta zerbricht die Personalunion: Tarent hat wieder einen eigenen Herrscher aus dem Haus des Nikon.
+   34 Das Haus von Makedonien ist mit dem erloschenen Herrscherhaus von Pergamon verschwägert und erhebt Anspruch auf den Thron (Kriegsgrund für 30 Runden).
+   34 Erbfall: Das Herrscherhaus von Illyrer ist erloschen. Dakier erbt das ganze Reich (6 Orte).
+   34 Erbfall: Das Herrscherhaus von Qi ist erloschen. Qin erbt das ganze Reich (2 Orte).
+   34 Kimbern und Teutonen: Der Heerzug zerfällt. Die Länder fallen an die freien Völker zurück.
+   34 Germanen betreten die Bühne der Geschichte.
+   34 Briten betreten die Bühne der Geschichte.
+   34 Westgoten betreten die Bühne der Geschichte.
+   34 Arabische Stämme betreten die Bühne der Geschichte.
+   34 Nördliche Wei betreten die Bühne der Geschichte.
+   34 Östliche Jin betreten die Bühne der Geschichte.
+   34 Rouran betreten die Bühne der Geschichte.
+   34 Goguryeo betreten die Bühne der Geschichte.
+   34 Baekje betreten die Bühne der Geschichte.
+   34 Silla betreten die Bühne der Geschichte.
+   34 Yamato betreten die Bühne der Geschichte.
+   34 Srivijaya betreten die Bühne der Geschichte.
+   34 Eine neue Epoche beginnt: Völkerwanderung.
+   34 Ein neues Zeitalter: In dieser Zeit drohen vor allem wandernde Völker, Föderaten und Invasionen. Die Völker in deinem Reich reagieren stärker auf Gunst und Kränkung. Wanderzüge bitten öfter um Land, als Föderaten oder Grenzmark. Heerzüge fallen größer ein.
+   34 Auftrag erfüllt: Kimbern und Teutonen zurückschlagen. +400 Gold, Angriff +10 % für 10 Runden.
+   34 Mauren verliert den Anspruch auf Mauretanien.
+   34 Mauren verliert die Krone von Africa.
+   34 Kaufleute erzählen von brennenden Dörfern. Der Sturm der Hunnen: Noch ist es weit weg.
+   34 Eine neue Zeit: Die Viertel in Roma, Bovianum, Capua und anderen Orten sind veraltet. 8 Runden wirken sie noch voll.
+   35 Vorzeichen: Die Völker am Grenzfluss. Sie werden Canusium, Potentia und Bononia heimsuchen, Ort für Ort. Noch etwa 8 Runden.
+   35 Hellenische Liga ist untergegangen.
+   35 Xiongnu ist untergegangen.
+   35 Das Haus von Alemannen ist mit dem erloschenen Herrscherhaus von Sueben verschwägert und erhebt Anspruch auf den Thron (Kriegsgrund für 30 Runden).
+   35 ⚠ Tarent fordert Hirpinien zurück. Groll 63 (Rückeroberung, Heilige Stätte, Landsleute). Ohne Zugeständnis droht Krieg.
+   35 Berichte der Statthalter: 3 Provinzen, 0 Bauprojekte seit dem letzten Bericht.
+   36 Salento ergibt sich nach 36 Runden Belagerung Rom.
+   36 ⚠ Mauren droht mit Krieg: Ohne Zugeständnis erklärt Mauren in 2 Runden den Krieg. Grund: Heilige Stätte, Schlechte Beziehung, Anderer Glaube.
+   36 Tarentum: wird Stadt.
+   36 Aulus Tullius verlässt den Hof, um eigene Pläne zu verfolgen. Das Amt Hofgelehrter ist frei.
+   36 Das Haus von Tarent ist mit dem erloschenen Herrscherhaus von Lusitaner verschwägert und erhebt Anspruch auf den Thron (Kriegsgrund für 30 Runden).
+   36 Das Haus von Sueben ist mit dem erloschenen Herrscherhaus von Alemannen verschwägert und erhebt Anspruch auf den Thron (Kriegsgrund für 30 Runden).
+   36 Koalition gegen Ptolemäerreich: Sassaniden, Sueben, Mauren, Lusitaner, Armenien schließen sich gegen das übermächtige Reich zusammen.
+   37 Der Sturm der Hunnen: Flüchtlinge stehen vor deinen Grenzposten. Sie bringen nichts mit außer Angst.
+   38 Neuepirus ergibt sich nach 38 Runden Belagerung Rom.
+   38 Mauren erklärt Rom den Krieg.
+   38 Sueben erklärt Rom den Krieg.
+   38 Lusitaner erklärt Rom den Krieg.
+   38 Spätere Qin ist untergegangen.
+   38 Dyrrhachion kann zur Stadt aufsteigen.
+   38 ⚑ Ein Aufsteiger: Sparta unter Agis wächst rasch (+4 Orte in 15 Runden). Agis: „Wer sich uns in den Weg stellt, wird fallen.“
+   38 Eine neue Zeit: Die Viertel in Dyrrhachion sind veraltet. 8 Runden wirken sie noch voll.
+   39 ⚠ Vandalen droht mit Krieg: Ohne Zugeständnis erklärt Vandalen in 2 Runden den Krieg. Grund: Rückeroberung, Heilige Stätte, Anderer Glaube.
+   39 Erbfall: Das Herrscherhaus von Oströmisches Reich ist erloschen. Lysimachos aus dem Haus der Attaliden erbt die Krone. Oströmisches Reich bleibt ein eigenes Reich, ist aber in Personalunion mit Pergamon verbunden.
+   40 Die Völker am Grenzfluss: noch etwa 3 Runden. Noch ist nichts vorbereitet.
+   40 Lucius Claudius (Legio I) gilt jetzt als „Städtebezwinger“: Feindliche Garnisonen zählen 20 % weniger.
+   40 Altepirus ergibt sich nach 40 Runden Belagerung Rom.
+   40 Das Haus von Tarent ist mit dem erloschenen Herrscherhaus von Sparta verschwägert und erhebt Anspruch auf den Thron (Kriegsgrund für 30 Runden).
+   40 Der Sturm der Hunnen: Hunnen fallen in Wolgasteppe, Alanen, Kaspische Steppe, Oberer Don ein.
+   40 Eine neue Zeit: Die Viertel in Phoinike sind veraltet. 8 Runden wirken sie noch voll.
+   40 Berichte der Statthalter: 3 Provinzen, 0 Bauprojekte seit dem letzten Bericht.
+   41 Vandalen erklärt Rom den Krieg.
+   41 Silla ist untergegangen.
+   41 Auftrag verfallen: Legionslager II in Nordsardinien.
+   42 Lucius Claudius (Legio I) erwirbt sich Ruhm und trägt nun den Ehrentitel „Bewährter Heerführer“. Kampfkraft des Heeres +2 %.
+   42 Lucius Claudius (Legio I) steigt auf Stufe 4 und gilt nun als „Tapfer“.
+   42 Bruttium ergibt sich nach 42 Runden Belagerung Rom.
+   42 Chu ist untergegangen.
+   42 Consentia kann zur Stadt aufsteigen.
+   42 Das Haus von Sueben ist mit dem erloschenen Herrscherhaus von Mauren verschwägert und erhebt Anspruch auf den Thron (Kriegsgrund für 30 Runden).
+   42 Das Haus von Alemannen ist mit dem erloschenen Herrscherhaus von Burgunder verschwägert und erhebt Anspruch auf den Thron (Kriegsgrund für 30 Runden).
+   42 Neue Bauweise: Heerlager in Tuszien ist nach dem Vorbild der Nachbarn modernisiert.
+   42 Auftrag erfüllt: Süditalien vereinen. +250 Gold, Ordnung +1 für 10 Runden.
+   43 Die Nachbarn trifft es auch: Syrakus (Vandalen), Wargla (Mauren), Serdica (Oströmisches Reich).
+   43 Mauren verhängt ein Embargo gegen Rom.
+   43 Neue Bauweise: Tempel in Tuszien ist nach dem Vorbild der Nachbarn modernisiert.
+   43 ⚠ Vandalen fordert Lukanien zurück. Groll 60 (Rückeroberung, Heilige Stätte, Anderer Glaube). Ohne Zugeständnis droht Krieg.
+   44 Germanische Kriegerscharen plündern Canusium: Bevölkerung −8 %, Unruhe +1,5, −50 Gold. Es fehlten Mauern oder ein Heer.
+   44 Nordsizilien ergibt sich nach 44 Runden Belagerung Rom.
+   44 Messana kann zur Stadt aufsteigen.
+   44 Ariminum kann zur Stadt aufsteigen.
+   44 Neue Bauweise: Heerlager in Salento ist nach dem Vorbild der Nachbarn modernisiert.
+   44 Auftrag erfüllt: Schildwall erforschen. Forschung +15 % für 10 Runden.
+   45 Germanische Kriegerscharen plündern Potentia: Bevölkerung −8 %, Unruhe +1,5, −50 Gold. Es fehlten Mauern oder ein Heer.
+   45 Lâm Ấp ist untergegangen.
+   45 Erbfall: Das Herrscherhaus von Lusitaner ist erloschen. Tarent erbt das ganze Reich (2 Orte).
+   45 Pergamon garantiert die Unabhängigkeit von Vandalen.
+   45 Berichte der Statthalter: 3 Provinzen, 0 Bauprojekte seit dem letzten Bericht.
+   46 Germanische Kriegerscharen plündern Bononia: Bevölkerung −8 %, Unruhe +1,5, −50 Gold. Es fehlten Mauern oder ein Heer.
+   46 Brixia ergibt sich nach 46 Runden Belagerung Rom.
+   46 ⚠ Oströmisches Reich droht mit Krieg: Ohne Zugeständnis erklärt Oströmisches Reich in 2 Runden den Krieg. Grund: Heilige Stätte, Anderer Glaube, Furcht vor deiner Macht.
+   46 Brixia wächst zum Marktflecken.
+   46 Brixia ist jetzt ein Marktflecken.
+   47 Germanische Kriegerscharen plündern Canusium: Bevölkerung −8 %, Unruhe +1,5, −50 Gold. Es fehlten Mauern oder ein Heer.
+   47 Das Haus von Tarent ist mit dem erloschenen Herrscherhaus von Sparta verschwägert und erhebt Anspruch auf den Thron (Kriegsgrund für 30 Runden).
+   47 ⚠ Gepiden beansprucht eine heilige Stätte in deinem Reich. Groll 60 (Heilige Stätte, Landsleute, Anderer Glaube). Ohne Zugeständnis droht Krieg.
+   47 Auftrag erfüllt: Kettenhemd erforschen. Forschung +15 % für 10 Runden.
+   47 Stämme von Dardanien plündern Höfe in Neuepirus. Steuern dort diese Runde halbiert. Ein Heer vor Ort schreckt sie ab.
+   48 Germanische Kriegerscharen plündern Potentia: Bevölkerung −8 %, Unruhe +1,5, −50 Gold. Es fehlten Mauern oder ein Heer.
+   48 Dein Ruf sinkt (Die Völker am Grenzfluss): jetzt 48 von 100.
+   48 Die Völker am Grenzfluss ist vorüber: schwer gezeichnet.
+   48 Rätien ergibt sich nach 48 Runden Belagerung Rom.
+   48 Oströmisches Reich erklärt Rom den Krieg.
+   48 Armenien ist untergegangen.
+   48 Briten ist untergegangen.
+   48 Capua kann zur Stadt aufsteigen.
+   48 Potentia kann zur Stadt aufsteigen.
+   48 Augusta Vindelicum wächst zum Marktflecken.
+   48 Das Haus von Sparta ist mit dem erloschenen Herrscherhaus von Tarent verschwägert und erhebt Anspruch auf den Thron (Kriegsgrund für 30 Runden).
+   48 Augusta Vindelicum ist jetzt ein Marktflecken.
+   48 Auftrag erfüllt: Schatz von 11400 Gold. Steuern +10 % für 10 Runden.
+   48 Legio I zieht über den Pass in Rätien: 5 % Verluste.
+   48 Fieberseuche ist abgeklungen. 36 Orte waren betroffen.
+   49 Livia herrscht nun über Tarent. Der Hof gilt als misstrauisch, nicht mehr als vorsichtig.
+   49 ⚠ Burgunder droht mit Krieg: Ohne Zugeständnis erklärt Burgunder in 2 Runden den Krieg.
+   49 Auftrag erfüllt: Steigbügel erforschen. Forschung +15 % für 10 Runden.
+   50 Perikles herrscht nun über Oströmisches Reich. Der Hof gilt als friedliebend, nicht mehr als misstrauisch.
+   50 Perikles herrscht nun über Pergamon. Der Hof gilt als vertragstreu, nicht mehr als friedliebend.
+   50 Transpadanien ergibt sich nach 50 Runden Belagerung Rom.
+   50 Publius starb ohne Erben. Nach Machtkämpfen setzt sich Lucius aus dem Haus der Symmachier durch. Thronfolgekrise: Ordnung −3 für 8 Runden, Unruhe in Orten.
+   50 Olbia kann zur Stadt aufsteigen.
+   50 Franken garantiert die Unabhängigkeit von Tarent.
+   50 ⚠ Tarent fordert Hirpinien zurück. Groll 73 (Rückeroberung, Heilige Stätte, Anderer Glaube). Ohne Zugeständnis droht Krieg.
+   50 Berichte der Statthalter: 3 Provinzen, 0 Bauprojekte seit dem letzten Bericht.
+   51 Burgunder erklärt Rom den Krieg.
+   51 Koalition gegen Sassaniden: Oströmisches Reich, Ptolemäerreich, Pergamon, Gepiden, Arabische Stämme schließen sich gegen das übermächtige Reich zusammen.
+   51 ⚠ Sparta fordert Neuepirus zurück. Groll 60 (Rückeroberung, Heilige Stätte, Anderer Glaube). Ohne Zugeständnis droht Krieg.
+   52 Lucius Claudius (Legio I) erwirbt sich Ruhm und trägt nun den Ehrentitel „Held des Reiches“. Kampfkraft des Heeres +4 %.
+   52 Lucius Claudius (Legio I) steigt auf Stufe 5.
+   52 Helvetien ergibt sich nach 52 Runden Belagerung Rom.
+   52 Legio I zieht über den Pass in Helvetien: 5 % Verluste.
+   53 Auftrag erfüllt: Schatz von 14950 Gold. Steuern +10 % für 10 Runden.
+PASS Rom lebt nach 20 Runden  25
+PASS Meldungen ohne undefined
+PASS Kein Durchbruch aus späterer Zeit
+PASS Spielstand lädt in Epoche 1  {"t":54,"titel":"Herzog von Süditalien"}
+PASS Keine Warnungen  []
+8 von 12 bestanden
+ENDE 1 nach 274 s
