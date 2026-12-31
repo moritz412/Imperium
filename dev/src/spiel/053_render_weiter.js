@@ -340,7 +340,7 @@ function buildRivers(){const water=[],aS=[],aL=[],aB=[],aF=[];RIVLINES=[];const 
         const wv=alle.map((_,i)=>(0.007+0.022*Math.pow(Math.min(1,i/(nL-1)),0.8))*(1+(M.length?1.5*sstep(nL-9,nL+2,i)+2.2*F[i]:0)));
         const mk=(scale,col,lift)=>{const s=strip(V.map(v=>v.clone().setY(v.y+lift)),V.map(()=>col),1);for(let i=0;i<n;i++){const w=wv[i]*scale,P0=V[i],ax=s.pos[i*6]-P0.x,az=s.pos[i*6+2]-P0.z;s.pos[i*6]=P0.x+ax*w;s.pos[i*6+2]=P0.z+az*w;s.pos[i*6+3]=P0.x-ax*w;s.pos[i*6+5]=P0.z-az*w;for(const q of[0,3]){const h=heightAt(s.pos[i*6+q],s.pos[i*6+q+2]);s.pos[i*6+q+1]=Math.max(s.pos[i*6+q+1],h+.012+lift);}}return s;};
         water.push(mk(RIV_B,cW,0.002));{let l=0;for(let i=0;i<n;i++){if(i)l+=Math.hypot(V[i].x-V[i-1].x,V[i].z-V[i-1].z);aS.push(1,-1);aL.push(l,l);aB.push(wv[i],wv[i]);aF.push(F[i],F[i]);}}
-        const R=V.slice(0,nL);let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const v of R){x0=Math.min(x0,v.x);x1=Math.max(x1,v.x);z0=Math.min(z0,v.z);z1=Math.max(z1,v.z);}RIVLINES.push({p:R,w:wv.slice(0,nL),x0,x1,z0,z1});}run=[];};
+        const R=V.slice(0,nL);let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const v of R){x0=Math.min(x0,v.x);x1=Math.max(x1,v.x);z0=Math.min(z0,v.z);z1=Math.max(z1,v.z);}RIVLINES.push({r:RIVERS_DEF.indexOf(rv),p:R,w:wv.slice(0,nL),x0,x1,z0,z1});}run=[];};
     for(const p of pts){const id=pidAt(p[0],p[1]);if(id===SEA||(id<NOPB&&!isKnown(id))){flush();continue;}run.push(p);}flush();}
   if(water.length){mergeStrips(water,RIVMAT,RIVG);const G=RIVG.children[RIVG.children.length-1].geometry;for(const[a,L]of[['aS',aS],['aL',aL],['aB',aB],['aF',aF]])G.setAttribute(a,new THREE.Float32BufferAttribute(L,1));}try{riverBridges();}catch(e){console.warn('Brücken',e);}needRender=3;}
 let ROADSIG='',RIV_KN=-2;

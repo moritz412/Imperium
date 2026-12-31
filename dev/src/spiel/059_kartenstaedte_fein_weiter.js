@@ -27,11 +27,12 @@ function frame(t){
   lastCk=ck;if(needRender>0)needRender--;lodCities();lodTrees();if(KIT_ON&&KIT[ep()])rebuildKit();
   {const fs=CAM.d>9?1.8:CAM.d>6?1.35:1;for(const t2 of TOK.values()){t2.flag.rotation.y=Math.sin(t*0.003+t2.seed)*0.25;if(t2.flag.scale.x!==fs)t2.flag.scale.set(fs,fs,1);}}
   for(const t2 of FLT.values()){const p=t2.g.position;p.y=clamp(heightAt(p.x,p.z)-0.01,0,0.5)+Math.sin(t*0.0015+t2.seed)*0.012;}
-  TU.uSea.value=season();try{seasonLight();TAG.frame(t);}catch(e){}try{BAUKRAN.frame(t);}catch(e){if(!window.__bkErr){window.__bkErr=1;console.warn('Baustellen',e);}}try{fleetAnim(t);}catch(e){}updateShips(t);try{if(!AMB.g.parent)scene.add(AMB.g);AMB.frame(t);}catch(e){}try{DORF.frame();}catch(e){if(!window.__dfErr){window.__dfErr=1;console.warn('Dörfer',e);}}try{KWET.frame(t);}catch(e){if(!window.__kwErr){window.__kwErr=1;console.warn('Kartenwetter',e);}}try{if(!LIFE.g.parent)scene.add(LIFE.g);LIFE.frame(t);}catch(e){if(!window.__lifeErr){window.__lifeErr=1;console.warn('Kartenleben',e);}}try{MAPWX.frame(t);}catch(e){}
+  TU.uSea.value=season();try{seasonLight();TAG.frame(t);}catch(e){}try{BAUKRAN.frame(t);}catch(e){if(!window.__bkErr){window.__bkErr=1;console.warn('Baustellen',e);}}try{fleetAnim(t);}catch(e){}updateShips(t);try{if(typeof KAHN!=='undefined')KAHN.frame(t);}catch(e){if(!window.__knErr){window.__knErr=1;console.warn('Kähne',e);}}try{if(!AMB.g.parent)scene.add(AMB.g);AMB.frame(t);}catch(e){}try{DORF.frame();}catch(e){if(!window.__dfErr){window.__dfErr=1;console.warn('Dörfer',e);}}try{KWET.frame(t);}catch(e){if(!window.__kwErr){window.__kwErr=1;console.warn('Kartenwetter',e);}}try{if(!LIFE.g.parent)scene.add(LIFE.g);LIFE.frame(t);}catch(e){if(!window.__lifeErr){window.__lifeErr=1;console.warn('Kartenleben',e);}}try{MAPWX.frame(t);}catch(e){}
   {const fd=CAM.d;TMAT.uniforms.time.value=t/1000;TMAT.uniforms.fogNear.value=scene.fog.near=fd*1.3;TMAT.uniforms.fogFar.value=scene.fog.far=fd*3.3;}
   try{KF.zeichnen(t);}catch(e){}
   {const c0=performance.now();KNB.zeichne(scene,camera,true);try{FPSMON.tick(performance.now(),performance.now()-c0);}catch(e){}}
   try{placeRealmLabels();}catch(e){}
+  try{meerFrame();}catch(e){}
   const showNames=CAM.d<KARTE_FERN;
   PLAB.forEach((el,i)=>{const m=PMARK[i]|0;if(!isAct(i)||!isKnown(i)||(!showNames&&!m)){el.style.visibility='hidden';return;}el.classList.toggle('nur',!showNames&&m===1);const c=CAP[i];placeEl(el,c.x,c.hd+(m===2?0.75:0.6),c.z);});
   for(const T of TOWNL){if(!showNames||CAM.d>11||PCENTER[T.pi].th!==CAM.th){T.el.style.visibility='hidden';continue;}placeEl(T.el,T.x,T.y,T.z);}

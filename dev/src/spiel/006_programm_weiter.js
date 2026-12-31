@@ -222,31 +222,32 @@ TECHS.forEach(t=>{if(t.wahl&&t.gate){const g=TECHS.find(x=>x.id===t.gate);if(g)g
 // Spätere Epochen nutzen die Werte (fx) aller Technologien mit fx; Basis-Antike-Techs haben eigene Logik
 
 // ---------- Forschung: Geistesblitze (Taten verbilligen Technologien) und historische Durchbrüche ----------
-function stat(f,k,n){const F=S.fac[f];if(!F)return;F.st=F.st||{};F.st[k]=(F.st[k]||0)+(n||1);}
+function stat(f,k,n){const F=S.fac[f];if(!F)return;try{blzEreignis(f,k);}catch(e){}F.st=F.st||{};F.st[k]=(F.st[k]||0)+(n||1);}
 const stv=(f,k)=>(S.fac[f].st&&S.fac[f].st[k])||0;
 const nB=(f,k,l)=>provsOf(f).filter(pi=>(k==='strasse'?roadLv(pi):(S.prov[pi].b[k]||0))>=(l||1)).length;
 const nU=(f,r)=>S.armies.filter(a=>a.f===f).reduce((s,a)=>s+a.units.filter(u=>!r||u.r===r).length,0);
 const nTP=f=>rivals(f).filter(x=>dip(f,x).trade&&dip(f,x).st!=='war').length;
 const EUR={
- drill:['Zwei Schlachten gewonnen',f=>stv(f,'win')>=2],iron:['Eine eigene Mine',f=>nB(f,'mine')>=1],horses:['Ein Sieg mit Reiterei',f=>stv(f,'cavwin')>=1],siege:['Eine Stadt durch Belagerung genommen',f=>stv(f,'siege')>=1],
- coinage:['Gold oder Silber im Reich',f=>provsOf(f).some(pi=>feat(pi).dep.some(d=>DEPOSITS[d].g==='edel'))],irrigation:['Gutshof II an einem Fluss',f=>provsOf(f).some(pi=>feat(pi).river&&S.prov[pi].b.farm>=2)],
- trade:['Drei Märkte',f=>nB(f,'market')>=3],roads:['Drei Straßenstationen',f=>nB(f,'strasse')>=3],writing:['Eine Bibliothek',f=>nB(f,'library')>=1],law:['Acht Orte',f=>provsOf(f).length>=8],
- architecture:['Drei Tempel',f=>nB(f,'temple')>=3],citizenship:['Fünf Eroberungen',f=>stv(f,'conq')>=5],
- schildwall:['Zwei Angriffe abgewehrt',f=>stv(f,'defwin')>=2],kettenhemd:['Zwei Waffenschmieden',f=>nB(f,'smith')>=2],steigbuegel:['Zwei Siege mit Reiterei',f=>stv(f,'cavwin')>=2],kastelle:['Mauern in drei Orten',f=>nB(f,'walls')>=3],
- muehle:['Zwei Mühlen',f=>nB(f,'mill')>=2],kloster:['Ein Kloster',f=>nB(f,'kloster')>=1],fernhandel:['Zwei Handelspartner',f=>nTP(f)>=2],muenzreform:['1500 Gold im Schatz',f=>S.fac[f].gold>=1500],
- mission:['Vier Tempel',f=>nB(f,'temple')>=4],kodex:['Zehn Orte',f=>provsOf(f).length>=10],skriptorium:['Eine Schreibstube',f=>nB(f,'scriptorium')>=1],gewoelbe:['Mauern II',f=>nB(f,'walls',2)>=1],
- lehnswesen:['Zwölf Orte',f=>provsOf(f).length>=12],plattenpanzer:['Drei Waffenschmieden',f=>nB(f,'smith')>=3],armbrust:['Sechs Schützeneinheiten',f=>nU(f,'missile')>=6],burgen:['Zwei Belagerungen gewonnen',f=>stv(f,'siege')>=2],
- dreifelder:['Drei Gutshöfe III',f=>nB(f,'farm',3)>=3],zuenfte:['Ein Zunfthaus',f=>nB(f,'zunfthaus')>=1],staedtebuende:['Drei Handelspartner',f=>nTP(f)>=3],messen:['Zwei Märkte III',f=>nB(f,'market',3)>=2],
- universitaet:['Zwei Bibliotheken II',f=>nB(f,'library',2)>=2],kathedralen:['Zwei Tempel III',f=>nB(f,'temple',3)>=2],lehnsrecht:['Zwei Statthalter',f=>Object.values(S.fac[f].gov||{}).filter(Boolean).length>=2],gotik:['Eine Ziegelei',f=>nB(f,'ziegelei')>=1],
- pulver:['Zwei Geschützeinheiten',f=>nU(f,'art')>=2],bastionen:['Zwei Mauern III',f=>nB(f,'walls',3)>=2],pikemuskete:['Sechs Schlachten gewonnen',f=>stv(f,'win')>=6],stehendesheer:['30 Einheiten unter Waffen',f=>nU(f)>=30],
- banken:['Eine Bank',f=>nB(f,'bank')>=1],kolonialhandel:['Vier Häfen',f=>nB(f,'port')>=4],merkantilismus:['Eine Manufaktur',f=>nB(f,'manufaktur')>=1],agrarreform:['40 Bevölkerung',f=>provsOf(f).reduce((s,pi)=>s+S.prov[pi].pop,0)>=40],
- buchdruck:['Eine Druckerei',f=>nB(f,'druckerei')>=1],konfession:['Acht Tempel',f=>nB(f,'temple')>=8],absolutismus:['25 Orte',f=>provsOf(f).length>=25],barock:['Drei Tempel III',f=>nB(f,'temple',3)>=3],
- levee:['40 Einheiten unter Waffen',f=>nU(f)>=40],divisionen:['15 Schlachten gewonnen',f=>stv(f,'win')>=15],feldartillerie:['Vier Geschützeinheiten',f=>nU(f,'art')>=4],festungsguertel:['Vier Mauern III',f=>nB(f,'walls',3)>=4],
- dampf:['Eine Kohlenzeche',f=>nB(f,'zeche')>=1],fabriken:['Eine Fabrik',f=>nB(f,'fabrik')>=1],kanaele:['Vier Straßenstationen III',f=>nB(f,'strasse',3)>=4],fruchtwechsel:['Sechs Gutshöfe III',f=>nB(f,'farm',3)>=6],
- aufklaerung:['Zwei Bibliotheken III',f=>nB(f,'library',3)>=2],codecivil:['30 Orte',f=>provsOf(f).length>=30],nation:['20 Eroberungen',f=>stv(f,'conq')>=20],klassizismus:['Zwei Hospitäler',f=>nB(f,'hospital')>=2]};
+ drill:['Zwei Schlachten gewonnen',f=>stv(f,'win'),2],iron:['Eine eigene Mine',f=>nB(f,'mine'),1],horses:['Ein Sieg mit Reiterei',f=>stv(f,'cavwin'),1],siege:['Eine Stadt durch Belagerung genommen',f=>stv(f,'siege'),1],
+ coinage:['Gold oder Silber im Reich',f=>+provsOf(f).some(pi=>feat(pi).dep.some(d=>DEPOSITS[d].g==='edel')),1],irrigation:['Gutshof II an einem Fluss',f=>+provsOf(f).some(pi=>feat(pi).river&&S.prov[pi].b.farm>=2),1],
+ trade:['Drei Märkte',f=>nB(f,'market'),3],roads:['Drei Straßenstationen',f=>nB(f,'strasse'),3],writing:['Eine Bibliothek',f=>nB(f,'library'),1],law:['Acht Orte',f=>provsOf(f).length,8],
+ architecture:['Drei Tempel',f=>nB(f,'temple'),3],citizenship:['Fünf Eroberungen',f=>stv(f,'conq'),5],
+ schildwall:['Zwei Angriffe abgewehrt',f=>stv(f,'defwin'),2],kettenhemd:['Zwei Waffenschmieden',f=>nB(f,'smith'),2],steigbuegel:['Zwei Siege mit Reiterei',f=>stv(f,'cavwin'),2],kastelle:['Mauern in drei Orten',f=>nB(f,'walls'),3],
+ muehle:['Zwei Mühlen',f=>nB(f,'mill'),2],kloster:['Ein Kloster',f=>nB(f,'kloster'),1],fernhandel:['Zwei Handelspartner',f=>nTP(f),2],muenzreform:['1500 Gold im Schatz',f=>S.fac[f].gold,1500],
+ mission:['Vier Tempel',f=>nB(f,'temple'),4],kodex:['Zehn Orte',f=>provsOf(f).length,10],skriptorium:['Eine Schreibstube',f=>nB(f,'scriptorium'),1],gewoelbe:['Mauern II',f=>nB(f,'walls',2),1],
+ lehnswesen:['Zwölf Orte',f=>provsOf(f).length,12],plattenpanzer:['Drei Waffenschmieden',f=>nB(f,'smith'),3],armbrust:['Sechs Schützeneinheiten',f=>nU(f,'missile'),6],burgen:['Zwei Belagerungen gewonnen',f=>stv(f,'siege'),2],
+ dreifelder:['Drei Gutshöfe III',f=>nB(f,'farm',3),3],zuenfte:['Ein Zunfthaus',f=>nB(f,'zunfthaus'),1],staedtebuende:['Drei Handelspartner',f=>nTP(f),3],messen:['Zwei Märkte III',f=>nB(f,'market',3),2],
+ universitaet:['Zwei Bibliotheken II',f=>nB(f,'library',2),2],kathedralen:['Zwei Tempel III',f=>nB(f,'temple',3),2],lehnsrecht:['Zwei Statthalter',f=>Object.values(S.fac[f].gov||{}).filter(Boolean).length,2],gotik:['Eine Ziegelei',f=>nB(f,'ziegelei'),1],
+ pulver:['Zwei Geschützeinheiten',f=>nU(f,'art'),2],bastionen:['Zwei Mauern III',f=>nB(f,'walls',3),2],pikemuskete:['Sechs Schlachten gewonnen',f=>stv(f,'win'),6],stehendesheer:['30 Einheiten unter Waffen',f=>nU(f),30],
+ banken:['Eine Bank',f=>nB(f,'bank'),1],kolonialhandel:['Vier Häfen',f=>nB(f,'port'),4],merkantilismus:['Eine Manufaktur',f=>nB(f,'manufaktur'),1],agrarreform:['40 Bevölkerung',f=>provsOf(f).reduce((s,pi)=>s+S.prov[pi].pop,0),40],
+ buchdruck:['Eine Druckerei',f=>nB(f,'druckerei'),1],konfession:['Acht Tempel',f=>nB(f,'temple'),8],absolutismus:['25 Orte',f=>provsOf(f).length,25],barock:['Drei Tempel III',f=>nB(f,'temple',3),3],
+ levee:['40 Einheiten unter Waffen',f=>nU(f),40],divisionen:['15 Schlachten gewonnen',f=>stv(f,'win'),15],feldartillerie:['Vier Geschützeinheiten',f=>nU(f,'art'),4],festungsguertel:['Vier Mauern III',f=>nB(f,'walls',3),4],
+ dampf:['Eine Kohlenzeche',f=>nB(f,'zeche'),1],fabriken:['Eine Fabrik',f=>nB(f,'fabrik'),1],kanaele:['Vier Straßenstationen III',f=>nB(f,'strasse',3),4],fruchtwechsel:['Sechs Gutshöfe III',f=>nB(f,'farm',3),6],
+ aufklaerung:['Zwei Bibliotheken III',f=>nB(f,'library',3),2],codecivil:['30 Orte',f=>provsOf(f).length,30],nation:['20 Eroberungen',f=>stv(f,'conq'),20],klassizismus:['Zwei Hospitäler',f=>nB(f,'hospital'),2]};
 function tCost(f,t){const F=S.fac[f];let m=1;try{m=techMult(f,t);}catch(e){}return Math.round(t.cost*(F&&F.eur&&F.eur[t.id]?0.6-techBonus(f,'eur'):1)*m);}
-function eurekaRound(f){const F=S.fac[f];F.eur=F.eur||{};for(const id in EUR){if(F.eur[id]||hasTech(f,id))continue;const t=TECH_BY[id];if(!t||(t.ep||0)>ep())continue;let ok=false;try{ok=EUR[id][1](f);}catch(e){}
-  if(ok){F.eur[id]=S.turn;if(f===S.player)addLog(`Geistesblitz: ${EUR[id][0]}. ${t.name} kostet 40 % weniger Forschung.`,true,'good');}}}
+function eurDa(f,id){try{return EUR[id][1](f)>=EUR[id][2];}catch(e){return false;}}
+function eurekaRound(f){if(blzAn()){blzRunde(f);return;}const F=S.fac[f];F.eur=F.eur||{};for(const id in EUR){if(F.eur[id]||hasTech(f,id))continue;const t=TECH_BY[id];if(!t||(t.ep||0)>ep())continue;
+  if(eurDa(f,id)){F.eur[id]=S.turn;if(f===S.player)addLog(`Geistesblitz: ${EUR[id][0]}. ${t.name} kostet 40 % weniger Forschung.`,true,'good');}}}
 // Historische Durchbrüche: wer eine Technik als erstes Reich erforscht, erhält einen bleibenden Vorteil
 const BRK={
  writing:{y:'um 290 v. Chr.',n:'Bibliothek von Alexandria',d:'Gelehrte aus aller Welt sammeln das Wissen ihrer Zeit.',fx:{rp:0.1}},
@@ -368,7 +369,7 @@ function techDiff(f,t){if(!S||!S.fac[f]||t.reg)return{d:0,n:0,who:[]};let d=0;co
   who.sort((a,b)=>b[2]-a[2]);return{d:Math.min(TDIFF_CAP,d+Math.min(0.06,c)),n:who.length,who};}
 function techCheap(f,t){let c=0;for(const u of CUL_TECHS)if(u.cheap&&u.cheap[t.id]&&hasTech(f,u.id))c=Math.max(c,u.cheap[t.id]);return c;}
 // Gesamtfaktor auf die Forschungskosten (ohne Geistesblitz)
-function techMult(f,t){if(!S||!S.fac[f]||t.rep)return 1;const L=techLean(f,t.cat),D=techDiff(f,t).d,C=techCheap(f,t);return Math.max(0.4,(1/(1+L))*(1-D)*(1-C));}
+function techMult(f,t){if(!S||!S.fac[f]||t.rep)return 1;const L=techLean(f,t.cat),D=techDiff(f,t).d,C=techCheap(f,t);return Math.max(0.4,(1/(1+L))*(1-D)*(1-C)*(1-qvRabatt(f,t)));}
 // Alte Welt-Techniken, die Völker Amerikas vor dem Kontakt nicht kennen können
 const NW_BLOCK=new Set(['bombarden','kuerassiere','grenadiere','haubitzen','ritterorden','kataphrakten','elefanten']);
 function techCulOk(f,t){if(t.reg){const r=techRegion(f);if(t.reg!==r)return false;let c='';try{c=facCul(f);}catch(e){}
