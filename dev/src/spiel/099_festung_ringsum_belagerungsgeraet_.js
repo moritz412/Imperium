@@ -221,7 +221,7 @@ function krOpen(fertig){const K=S&&S.krise;if(!K){toast('Im Reich ist es ruhig.'
    [...(pi!=null?[{label:'Auf der Karte zeigen',fn:()=>{try{focusProv(pi,9);}catch(e){}fertig&&fertig();}}]:[]),{label:fertig?'Weiter':'Schließen',cls:'primary',fn:()=>fertig&&fertig()}]);
   document.querySelectorAll('#dialog [data-krv]').forEach(b=>b.onclick=()=>{if(b.disabled)return;if(krVorbereiten(b.dataset.krv))AUDIO.sfx('horn');try{refresh();}catch(e){}krOpen(fertig);});}
 function krAusE(K){const A=KR[K.a],E=A.E&&A.E(K);if(!E)return null;return Object.assign({id:'krise_aus',img:krBild(K),eb:'Krise der Epoche, Ausbruch',title:()=>A.t(K)},E);}
-function krRunQ(done){const Q=S&&S.krQ;if(!Q||!Q.length||!krAn()){done();return;}const x=Q.shift(),w=()=>krRunQ(done);let E=null;try{if(x.k==='vor'){if(S.krise&&S.krise.st==='vor'){AUDIO.sfx('horn');krOpen(w);return;}}else if(x.k==='aus'){if(S.krise&&S.krise.st==='aus')E=krAusE(S.krise);}else if(x.K)E=krNachE(x.K);}catch(e){console.warn('Krise',e);}
+function krRunQ(done){const Q=S&&S.krQ;if(!Q||!Q.length||!krAn()||!evFrei(0,1)){done();return;}const x=Q.shift(),w=()=>krRunQ(done);let E=null;try{if(x.k==='vor'){if(S.krise&&S.krise.st==='vor'){AUDIO.sfx('horn');evZahl();krOpen(w);return;}}else if(x.k==='aus'){if(S.krise&&S.krise.st==='aus')E=krAusE(S.krise);}else if(x.K)E=krNachE(x.K);}catch(e){console.warn('Krise',e);}
   if(!E){w();return;}showEvent(E,{},w);}
 {const _n=newRound;newRound=function(){const r=_n.apply(this,arguments);try{krRunde();}catch(e){console.warn('Krise',e);}return r;};
  const _e=runEvents;runEvents=function(done){_e(()=>krRunQ(done));};
