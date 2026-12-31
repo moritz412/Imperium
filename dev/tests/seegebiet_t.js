@@ -27,7 +27,7 @@ await p.locator('#lst .lsym button',{hasText:'Streife'}).click();await warte(120
 await p.locator('.mrk button').first().click();await warte(1500);ok('Antippen schickt die Flotte los',await js(()=>!!S.fleets.find(x=>x.f==='rom').str&&!SZ.auf));
 await p.evaluate(()=>{UI.fleet=S.fleets.find(x=>x.f==='rom').id;szMeer(UI.fleet);});await foto('see_wahl_an',1200);await js(()=>SZ.weg());
 // Karte: Kosten und Bilder
-await js(()=>{S.see.h={};meerSync();});await blick(14,39.5,15);const k0=await kosten();await js(()=>{S.see.h={west:{f:'rom',t:1},ion:{f:'karthago',t:1},aeg:{f:'makedonien',t:1},ost:{f:'ptolemaeer',t:1}};refresh();});await warte(1500);const k1=await kosten();ok('Schimmer kostet höchstens einen Zeichenaufruf',k1.aufrufe-k0.aufrufe<=2,{ohne:k0.aufrufe,mit:k1.aufrufe});
+await js(()=>{S.see.h={};meerSync();});await blick(14,39.5,15);const k0=await kosten();await js(()=>{S.see.h={west:{f:'rom',t:1},ion:{f:'karthago',t:1},aeg:{f:'makedonien',t:1},ost:{f:'ptolemaeer',t:1}};refresh();});await warte(1500);const k1=await kosten();ok('Schimmer kostet höchstens zwei Zeichenaufrufe',k1.aufrufe-k0.aufrufe<=2,{ohne:k0.aufrufe,mit:k1.aufrufe});
 await foto('see_karte_fern');await blick(12,40.5,9);await foto('see_karte_nah');await blick(16,38,22);await foto('see_karte_weit');
 // Alte Stände, Geschichten
 const a=await js(()=>{const o={};const t=JSON.parse(JSON.stringify(S));delete t.see;delete t.momQ;delete t.flu;loadGame(t);closeModal();o.f0=income(S.player).see;endTurn();return o;});await warte(9000);ok('Alter Spielstand läuft weiter',a.f0===0&&await js(()=>!!S.see&&!busy));
