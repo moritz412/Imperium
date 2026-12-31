@@ -1,0 +1,9 @@
+PASS v534 Stände erzeugt  1
+PASS v534 vor: lädt unverändert, läuft 14 Runden weiter  {"t0":31,"t1":45,"ep0":0,"ep1":1,"gleich":true,"herr":"Antonia","haus":"Fabier","titel":"Augustus des Römischen Reichs","amt":"Magister Militum","alt":[],"err":[],"nan":false,"orte":2}
+PASS v534 vor: keine Warnungen  []
+PASS v534 e1a: lädt unverändert, läuft 12 Runden weiter  {"t0":32,"t1":44,"ep0":1,"ep1":1,"gleich":true,"herr":"Aurelia","haus":"Symmachier","titel":"Augustus des Römischen Reichs","amt":"Magister Militum","alt":[],"err":[],"nan":false,"orte":2}
+PASS v534 e1a: keine Warnungen  []
+PASS v534 e1b: lädt unverändert, läuft 12 Runden weiter  {"t0":40,"t1":52,"ep0":1,"ep1":1,"gleich":true,"herr":"Aurelia","haus":"Symmachier","titel":"Augustus des Römischen Reichs","amt":"Magister Militum","alt":[],"err":[],"nan":false,"orte":2}
+PASS v534 e1b: keine Warnungen  []
+ENDE Fehler 0
+ENDE 0 nach 230 s
