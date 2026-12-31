@@ -1,0 +1,12 @@
+E3 osmanen 1 kuemmern: 45 Runden, Orte 40->43, Ordnung H8:11.4 O1:15.1 N34:8.8, Aufstände 0, Steuern 2367->3885, Gold 26319, 92 s, 1430 ms/Runde
+   ! Kartenfigur M2_almogavar
+   ! Kartenfigur M2_plattenreiter
+E3 rom 1 kuemmern: 45 Runden, Orte 6->10, Ordnung H3:10.8 O1:9.6 N6:9.8, Aufstände 0, Steuern 320->908, Gold 14276, 87 s, 1324 ms/Runde
+E3 samniten 1 kuemmern: 45 Runden, Orte 6->10, Ordnung H4:10.5 O2:10.6 N4:8.1, Aufstände 0, Steuern 256->746, Gold 7268, 85 s, 1275 ms/Runde
+E3 tarent 1 kuemmern: 45 Runden, Orte 8->9, Ordnung H4:10.8 O2:12.0 N3:7.8, Aufstände 0, Steuern 241->555, Gold 910, 87 s, 1323 ms/Runde
+E3 osmanen 2 kuemmern: 45 Runden, Orte 40->38, Ordnung H8:9.9  N30:7.4, Aufstände 0, Steuern 2366->3396, Gold 24071, 89 s, 1355 ms/Runde
+E3 rom 2 kuemmern: 45 Runden, Orte 6->10, Ordnung H3:10.1 O1:8.9 N6:8.5, Aufstände 0, Steuern 320->859, Gold 12545, 90 s, 1354 ms/Runde
+E3 samniten 2 kuemmern: 45 Runden, Orte 6->10, Ordnung H5:7.0 O3:8.4 N2:6.4, Aufstände 0, Steuern 256->598, Gold 1163, 91 s, 1357 ms/Runde
+E3 tarent 2 kuemmern: 45 Runden, Orte 8->7, Ordnung H5:11.4 O2:14.3 , Aufstände 0, Steuern 241->405, Gold 778, 97 s, 1459 ms/Runde
+fertig /tmp/bild_wirt_e3_osmanen_rom_samniten_tarent_1-2.jpg 724 s
+ENDE 0 nach 725 s
