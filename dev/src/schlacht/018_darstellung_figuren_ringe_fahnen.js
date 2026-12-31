@@ -6,6 +6,21 @@ let sSat=new Float32Array(0),sPfK=new Float32Array(0),sPfW=new Float32Array(0);
 const lookVon=(i,K)=>{if(K.mann)return sSlot[i]%3;const h=hash2(i,131);return h<.34?0:h<.58?1%K.looks:h<.80?2%K.looks:3%K.looks;};
 let _li=0,SPREIZT=0;   // 2 = Elefantenführer (Beine gespreizt)
 const sStoss=new Float32Array(N*3).fill(-9);   // Treffer nach Schlagrichtung: Richtung x, z und Zeitpunkt (nur Bild, keine Regel)
+/* 30.12. gemeinsamer weicher Schatten unter einer geschlossenen Truppe (ein Aufruf, je Einheit 2 Dreiecke, nur Stufe Hoch) */
+function truppSchatten(){
+  let n=0;const M=truppMesh.instanceMatrix.array;
+  if(STUFE.figS>1)for(const u of U){
+    if(!geschlossen(u)||u.vers&&u.side===1)continue;
+    const c=Math.cos(u.f),sn=Math.sin(u.f);let z=0,a=0,b=0,aa=0,bb=0;
+    for(let s=0;s<PRO;s++){const i=u.occ[s];if(i<0||sSt[i]!==S_FORM)continue;const x=sX[i]+gOX[i]-u.cx,y=sZ[i]+gOZ[i]-u.cz,q=x*c-y*sn,l=x*sn+y*c;z++;a+=q;b+=l;aa+=q*q;bb+=l*l;}
+    if(z<8||n>=TRUPP_N)continue;a/=z;b/=z;
+    const hb=Math.sqrt(Math.max(0,aa/z-a*a))*1.75+1.1,ht=Math.sqrt(Math.max(0,bb/z-b*b))*1.75+1.1;if(hb>16||ht>16)continue;   // auseinandergezogen: kein gemeinsamer Schatten
+    const x=u.cx+a*c+b*sn+BLV[0]*1.5,y=u.cz-a*sn+b*c+BLV[1]*1.5,h=H(x,y),
+      /* an die Neigung legen */ sx=(H(x+c*hb,y-sn*hb)-H(x-c*hb,y+sn*hb))/2,sz=(H(x+sn*ht,y+c*ht)-H(x-sn*ht,y-c*ht))/2,o=n++*16;
+    M[o]=2*c*hb;M[o+1]=2*sx;M[o+2]=-2*sn*hb;M[o+3]=0;M[o+4]=0;M[o+5]=1;M[o+6]=0;M[o+7]=0;M[o+8]=2*sn*ht;M[o+9]=2*sz;M[o+10]=2*c*ht;M[o+11]=0;M[o+12]=x;M[o+13]=h+.09;M[o+14]=y;M[o+15]=1;
+  }
+  truppMesh.count=n;truppMesh.visible=n>0;if(n)truppMesh.instanceMatrix.needsUpdate=true;
+}
 function stoss(j,dx,dz,k){const d=Math.hypot(dx,dz)+1e-6;sStoss[j*3]=dx/d*k;sStoss[j*3+1]=dz/d*k;sStoss[j*3+2]=spielzeit;}
 function stossPaket(i,rot){const t=(spielzeit-sStoss[i*3+2])/.45;if(!(t>=0&&t<1))return 0;const e=(t<.25?Math.sin(t*2*PI):(1-(t-.25)/.75)**2)*1.25,x=sStoss[i*3]*e,z=sStoss[i*3+1]*e,c=Math.cos(rot),s=Math.sin(rot),   // vom Schlag weg, in die Achsen der Figur gedreht
   q=v=>Math.max(1,Math.min(255,Math.round((v+.635)*200)));return q(x*c-z*s)+256*q(x*s+z*c);}
@@ -72,7 +87,7 @@ function baueInstanzen(){
         if(!ue.ele){let hieb=0;const sc=sCur[i];if(sc===C.stoss_reiter||sc===C.schlag_reiter){const c=sAn[w+1],t=(spielzeit-sAn[w+2])*sAn[w+3]*30/c;if(t>0&&t<1)hieb=Math.sin(Math.PI*t);}   // der Reiter legt sich in den Hieb
           const a=-Math.max(0,Math.min(1,(v_-2.5)/6))*(sCh[i]===1?.24:.17)+.07*h2*ru-.24*hieb,pn=p+a,hb=.94*gr;px+=sn*hb*(Math.sin(pn)-Math.sin(p));pz+=cs*hb*(Math.sin(pn)-Math.sin(p));py-=hb*(Math.cos(pn)-Math.cos(p));p=pn;}}   // im schnellen Lauf vorgelehnt, Drehpunkt ist die Hüfte
       SPREIZT=ue.ele&&sSt[i]<S_STIRBT?2:0;instSchreiben(K,l,rr,sGen[i]?gr*1.1:gr,px,py,pz,sAn,i*12,sSt[i]>=S_STIRBT?0:p);if(K.sch&&schat&&(schat>1||la===0))instSchreiben(K,-1,rr,sGen[i]?gr*1.1:gr,px,py,pz,sAn,i*12,sSt[i]>=S_STIRBT?0:p);SPREIZT=0;
-    }else if(BLI_M||BLI_W){let px=sX[i]+gOX[i],pz=sZ[i]+gOZ[i],p=sSt[i]<S_STIRBT?sNg[i]*(GFAN&&gMo[i]?.4:1):0,py=GFAN?gy+gWH[i]:gy,ro=gRo[i];{const ue=U[sUnit[i]];if(sSt[i]===S_FORM&&!ue.fa&&!ue.art&&ue.feindD>40){const ru=Math.max(0,1-(Math.abs(sVX[i])+Math.abs(sVZ[i]))*2.5)*Math.min(1,(ue.feindD-40)/25);ro+=(hash2(i,37)-.5)*.75*ru*ru;}} /* in Ruhe schaut nicht jeder stur geradeaus */if(sSt[i]>=S_STIRBT)ro+=(hash2(i,53)-.5)*.85*Math.max(0,Math.min(1,(spielzeit-sAn[i*12+2])*1.4));   // 28.12.: Gefallene liegen nicht alle in dieselbe Richtung
+    }else if(BLI_M||BLI_W){let px=sX[i]+gOX[i],pz=sZ[i]+gOZ[i],p=sSt[i]<S_STIRBT?sNg[i]*(GFAN&&gMo[i]?.4:1):0,py=GFAN?gy+gWH[i]:gy,ro=gRo[i];{const ue=U[sUnit[i]];if(sSt[i]===S_FORM&&!ue.fa&&!ue.art&&ue.feindD>40){const ru=Math.max(0,1-(Math.abs(sVX[i])+Math.abs(sVZ[i]))*2.5)*Math.min(1,(ue.feindD-40)/25);ro+=(hash2(i,37)-.5)*(GESCHL&&geschlossen(ue)?.22:.75)*ru*ru;}} /* in Ruhe schaut nicht jeder stur geradeaus */if(sSt[i]>=S_STIRBT)ro+=(hash2(i,53)-.5)*.85*Math.max(0,Math.min(1,(spielzeit-sAn[i*12+2])*1.4));   // 28.12.: Gefallene liegen nicht alle in dieselbe Richtung
       if(WA&&sSt[i]>=S_STIRBT&&(sFall[i]||sWY[i]>WA.h*.8)){const t=Math.min(1,(spielzeit-sAn[i*12+2])*1.7);if(sFall[i])py+=sFall[i]*(1-t*t);if(!BU){   // 28.12., nur Bild: wer von der Leiter fällt, landet vor der Mauer (nicht in ihr); wer auf dem Wehrgang stirbt, liegt längs darauf statt über die Kante
         const d=wandD(pz,px),s_=RI?_wgs:px,zd=sFall[i]?(d>-WA.b-1.2&&d<WA.b?-WA.b-1.2-((i*7)%5)*.22:d):Math.abs(d)<WA.b+.6?Math.max(-WA.b+.55,Math.min(WA.b-.55,d)):d,k=Math.min(1,t*1.6);
         if(!sFall[i]&&Math.abs(d)<WA.b+.6){const a=(RI?qf(wandAbschnitt(px,pz)):0)+PI/2+(i&1)*PI,dw=Math.atan2(Math.sin(a-ro),Math.cos(a-ro));ro+=dw*k;}
@@ -90,6 +105,7 @@ function baueInstanzen(){
       BM[q+12]=sX[i]+gOX[i]+BLV[0];BM[q+13]=gy+.07;BM[q+14]=sZ[i]+gOZ[i]+BLV[1];BM[q+15]=1;
     }
   }
+  truppSchatten();
   BLI_M=BLI_W=true;WAGEN.fertig();blobMesh.count=nb;blobMesh.instanceMatrix.needsUpdate=true;
   // nur den belegten Teil der Instanzpuffer hochladen (vorher alle Plätze je Bild)
   const hoch=(m,n,farbe)=>{const g=m.geometry.attributes;m.count=n;m.visible=n>0;if(!n)return;

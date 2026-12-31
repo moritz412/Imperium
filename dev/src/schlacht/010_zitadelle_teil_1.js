@@ -376,7 +376,7 @@ const cloudTex=(function(){
 const UCS={value:.3},ULU={uCloud:{value:cloudTex},uCS:UCS,uWT:UWT,uKam:{value:camera.position}};   // uKam: Three.js r128 setzt cameraPosition bei Lambert-Materialien nicht (blieb 0,0,0)
 const WSDECL='uniform sampler2D uCloud;uniform float uCS;uniform vec3 uKam;\nfloat wsch(vec2 p,float t){return 1.0-uCS*smoothstep(.35,.75,texture2D(uCloud,p*.0021+t*vec2(.0024,.0009)).g);}\n'
   // großflächige Farbflecken (zwei Maßstäbe, glattes Rauschen): Gelände und Gras bekommen dieselben
-  +'vec3 makroAus(vec4 a,vec4 b){return (1.0+(a.r-.5)*.35+(b.r-.5)*.5)*mix(vec3(1.0),vec3('+(GKL==='schnee'?'.93,.95,1.0':'1.12,1.02,.8')+'),smoothstep(.2,.8,b.g));}\n'
+  +'vec3 makroAus(vec4 a,vec4 b){return (1.0+(a.r-.5)*.35+(b.r-.5)*.5)*mix(vec3(1.0),vec3('+(GKL==='schnee'?'.93,.95,1.0':bildAn('farbe')&&GKL!=='wueste'?'1.06,1.005,.87':'1.12,1.02,.8')+'),smoothstep(.2,.8,b.g));}\n'
   +'vec3 makro(vec2 p){return makroAus(texture2D(uCloud,p*.027+vec2(.37,.11)),texture2D(uCloud,p*.0061+vec2(.61,.27)));}\n';
 const DUNST=(y)=>`#include <fog_fragment>
 gl_FragColor.rgb=mix(gl_FragColor.rgb,fogColor,.3*smoothstep(70.,480.,fogDepth)*(1.0-smoothstep(-1.,8.,${y})));`;
@@ -462,13 +462,14 @@ if(uWLk>0.){vec4 p1=texture2D(uWL,w*.083),p2=texture2D(uWL,mat2(.8,.6,-.6,.8)*w*
   cf*=1.+(p1.r-.5)*1.15*(1.-fk*.35)+(p2.r-.5)*.95+(p3.r-.5)*.55;
   cf*=1.+(clamp(e1*1.5+e2*1.6,-.24,.26)+strich*.12)*nk;cf*=1.+clamp((h3-texture2D(uCloud,w*.011+normalize(uSo.xz)*.05).r)*2.2,-.17,.22)*(1.-smoothstep(220.,420.,dd));
   c=mix(c,cf,uWLk*.88);}
+{float ly=dot(c,vec3(.3,.59,.11)),lm=dot(mix(uC0,uC1,.45),vec3(.3,.59,.11));c*=mix(1.0,clamp(lm/max(ly,.004),.6,1.6),.26);c=mix(c,vec3(dot(c,vec3(.3,.59,.11))),.15);}   // 30.12.: harte gelbgrüne Flecken und Sättigung zurück – der Blick soll auf die Truppen fallen
 }`:
 `c=mix(c,uC1*vec3(1.22,1.14,.86),smoothstep(.54,.72,mD.r*.6+mA.r*.4+(tH.g-.4)*.25)*.6);
 c=mix(c,uC0*vec3(.66,.72,.62),smoothstep(.55,.73,(1.0-mD.r)*.55+mA.g*.2+tG.g*.3)*${GKL==='wueste'&&bildAn('boden')?'.14':'.45'});`}
 float kfur=0.;vec2 kfell=vec2(0.);
 float tritt=(1.0-smoothstep(.5,1.25,length(w/vec2(130.,85.))))*smoothstep(.50,.68,mD.r*.45+mA.r*.45+(tH.r-.5)*.5+.04);
 c=mix(c,uC3*(1.12+(tE.r-.5)*.5+(hG*.5+tH.r-.5)*lk),tritt*${GKL==='wueste'&&bildAn('boden')?'.30':'.72'}*(1.0-sp.b));
-c*=mix(vec3(1.0),vec3(1.3,1.08,.68),smoothstep(.45,.95,tG.g)*.55*lk);
+c*=mix(vec3(1.0),vec3(1.3,1.08,.68),smoothstep(.45,.95,tG.g)*${GRUEN&&bildAn('farbe')?'.34':'.55'}*lk);
 c*=1.0+hG*${GRUEN?'mix(1.25,.70,uWLk)':'1.25'}*lk;
 ${LACKER>0?`if(au>.01){vec2 q=vec2(dot(w,uFR),dot(w,vec2(-uFR.y,uFR.x)))+(mB.rg-.5)*16.+(mA.gr-.5)*5.;q.y+=30.*floor(q.x/86.);vec2 fz=floor(q/vec2(86.,120.)),fr=abs(fract(q/vec2(86.,120.))-.5);
   float hh=fract(sin(dot(fz,vec2(12.9898,78.233)))*43758.5453);
