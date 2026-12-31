@@ -136,7 +136,7 @@ const STADTWAND=(function(){
   if(SPAET)MB=spaetMauer({vier,quader,holzf,lin,zf,pers:ori,ost:/griech/.test(GEL.kultur||''),stein:ori?lin(212,168,118):lin(196,182,156)});
   const FE=W.fest||{},h=(nz?5.4:holz?4.8:7)+W.stufe*.9+(FE.wall==='hoch'?1.8:0),seg=17,scha=Math.max(0,Math.min(1,+W.schaden||0)),BR=new Map(),FEUER=[],HAEUS=[];   // schaden 0–1 nach Dauer der Belagerung: Breschen, rußige Mauern, brennende Häuser
   if(scha>.15&&!WA)for(let k=0;k<1+Math.round(scha*3);k++){const i=(zf()<.5?-1:1)*(2+(zf()*8|0));BR.set(i,.25+zf()*.35);}
-  const zieg=volkBau()==='en'?lin(158,92,70):volkBau()==='fr'?lin(196,180,150):W.ep>=4?lin(172,132,104):lin(186,164,134),band=lin(204,196,174),erde=lin(142,126,90);
+  const zieg=volkBau()==='en'?lin(156,102,82):volkBau()==='fr'?lin(196,180,150):W.ep>=4?lin(172,132,104):lin(186,164,134),band=lin(204,196,174),erde=lin(142,126,90);
   const rohr=(x,y,z)=>{const c=lin(62,60,56);for(let k=0;k<6;k++){const a=k/6*TAU,b=(k+1)/6*TAU,r0=.3,r1=.2;vier([x+Math.cos(a)*r0,y+Math.sin(a)*r0,z-1.3],[x+Math.cos(b)*r0,y+Math.sin(b)*r0,z-1.3],[x+Math.cos(b)*r1,y+Math.sin(b)*r1+.08,z+1.9],[x+Math.cos(a)*r1,y+Math.sin(a)*r1+.08,z+1.9],12,c);}for(const u of[-1,1])quader(x+u*.55,y-.65,z-.5,.16,y+.35,1.5,15,15,15,holzf);};
   const ortRel=(x,z,r)=>{const c=Math.cos(r),q=Math.sin(r),X=ORT.x+x*ORT.c+z*ORT.s,Z=ORT.z-x*ORT.s+z*ORT.c,C1=ORT.c*c-ORT.s*q,S1=ORT.s*c+ORT.c*q;ORT.x=X;ORT.z=Z;ORT.c=C1;ORT.s=S1;};
   const korb=(x,z,y,r,hh)=>{rundum(x,z,9,[[r,y-.4],[r*1.06,y+hh*.5],[r*.96,y+hh]],15,lin(250,222,170),1);rundum(x,z,9,[[r*.96,y+hh],[r*.6,y+hh+.22],[0,y+hh+.28]],16,erde,1);};   // Schanzkorb
@@ -145,9 +145,16 @@ const STADTWAND=(function(){
       for(let j=0;j<n;j++){const p0=m_(a0,b0,j/n),p1=m_(a0,b0,(j+1)/n),q0=m_(a,b,j/n),q1=m_(a,b,(j+1)/n);vier([p0[0],-3,p0[1]],[p1[0],-3,p1[1]],[q1[0],HB-.5,q1[1]],[q0[0],HB-.5,q0[1]],12,zieg.map(v=>v*(.94+zf()*.1)),null);
         vier([q0[0]*1.012,HB-.55,q0[1]+.14],[q1[0]*1.012,HB-.55,q1[1]+.14],[q1[0]*1.012,HB-.1,q1[1]+.14],[q0[0]*1.012,HB-.1,q0[1]+.14],12,band);
         const i0=inn(q0,1),i1=inn(q1,1),k0=inn(q0,2.2),k1=inn(q1,2.2),sp=j>0&&j<n-1||n===2;vier([q0[0],HB-.1,q0[1]],[q1[0],HB-.1,q1[1]],[i1[0],HB+1.5,i1[1]],[i0[0],HB+1.5,i0[1]],16,erde.map(v=>v*(.95+zf()*.1)));vier([i0[0],HB+1.5,i0[1]],[i1[0],HB+1.5,i1[1]],[k1[0],HB+1.3,k1[1]],[k0[0],HB+1.3,k0[1]],11,gruen);vier([k1[0],HB-.2,k1[1]],[k0[0],HB-.2,k0[1]],[k0[0],HB+1.3,k0[1]],[k1[0],HB+1.3,k1[1]],15,holzf);}}
-    for(let k=0;k<4;k++){const a=inn(F[k],2),b=inn(F[k+1],2);vier([a[0],HB-.15,a[1]],[b[0],HB-.15,b[1]],[0,HB-.15,2],[0,HB-.15,2],11,lin(150,134,98));}
+    for(let k=0;k<4;k++){const a=inn(F[k],2),b=inn(F[k+1],2);vier([a[0],HB-.15,a[1]],[b[0],HB-.15,b[1]],[0,HB-.15,2],[0,HB-.15,2],11,volkBau()==='fr'?gruen:lin(150,134,98));}
+    if(volkBau())volkWerk(volkBau(),HB-.2);
     for(const[x_,z_,r_]of[[-7.4,16.6,-.72],[7.4,16.6,.72],[-3.6,20,-.72],[3.6,20,.72],[-12.6,6,-1.5],[12.6,6,1.5]]){const O=Object.assign({},ORT);ortRel(x_,z_,r_);rohr(0,HB+1.05,.4);Object.assign(ORT,O);}
     rundum(0,25.4,8,[[.2,HB-2.4],[1.15,HB-.3],[1.15,HB+2.5],[1.4,HB+2.55],[0,HB+4]],12,band,1);};
+  /* Auf der Bastion (31.12.), dort steht niemand, Trefferflächen bleiben. fr: Wachhaus mit Schieferdach nach Vaubans Art; en: ab 1800 runder Küstenturm aus Backstein mit Geschütz, davor niedriges Rondell mit drei Schalen (Tudorforts) */
+  const volkWerk=(v,y)=>{const kr=(x,z,r,y0,y1)=>{rundum(x,z,14,[[r*1.08,y0],[r,y1],[r+.3,y1+.1],[r+.3,y1+.45],[r,y1+.5]],12,zieg,3);rundum(x,z,14,[[r+.34,y1+.1],[r+.34,y1+.45]],12,band,0);rundum(x,z,14,[[r,y1+.5],[r-.5,y1+1.3],[r-1,y1+1.3],[r-1,y1+.6],[0,y1+.6]],12,zieg,3);};
+    if(v==='fr'){const sch=lin(98,108,124);quader(0,y,9,8.4,y+3,5,12,12,11,band,4);walmdach(0,y+3,9,8.4,5,2.6,10,sch);for(const x of[-2.6,0,2.6])quader(x,y,11.52,.9,y+1.9,.08,15,15,15,holzf);for(const x of[-2.2,2.2])quader(x,y+3.4,9,.7,y+6,.7,12,12,12,zieg);
+      rundum(0,25.4,8,[[1.55,y+2.75],[0,y+5.6]],10,sch,2);}
+    else if(W.ep>=4){kr(0,9.5,4.6,y,y+5);rohr(0,y+6.7,11.2);quader(0,y,14.02,1.1,y+2,.3,15,15,15,holzf);for(const x of[-2.4,2.4])quader(x,y+2.8,13.3,.6,y+3.8,.4,15,15,15,holzf);}
+    else{kr(0,9.5,4,y,y+3.6);for(const[x,z]of[[-3.6,12],[3.6,12],[0,5.2]])kr(x,z,2.4,y,y+1.7);}};
   const truemmer=(b,zt)=>{for(let k=0;k<16;k++){const q=.6+zf()*1.5,x=(zf()-.5)*b,z=zt+(zf()-.2)*5;quader(x,-.6,z,q,q*.55*(1.3-Math.abs(x)/b),q*(.7+zf()*.5),12,12,12,stein.map(v=>v*(.6+zf()*.35)));}};
   // Belagerungsschanzen der Angreifer: zwei Batterien mit Schanzkörben, dazu Laufgräben im Zickzack zur Festung
   const oben_=(a,b,c,d,z,col)=>(b[2]-a[2])*(d[0]-a[0])-(b[0]-a[0])*(d[2]-a[2])>0?vier(a,b,c,d,z,col):vier(d,c,b,a,z,col);
