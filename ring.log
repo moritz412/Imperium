@@ -1,0 +1,21 @@
+PASS Karte im Gerätebau, Gold bezahlt, in derselben Runde zurücknehmbar, nach 3 Runden geschlossen  {"karte":true,"k":150,"a":true,"zahlt":150,"ab":true,"zur":1000,"L":["2","1","0!"],"mul":1.45,"alt":1.3,"ohne":1,"sz":false,"altK":false,"altOn":true}
+PASS in Geschichten keine Karte; alter Spielstand mit Ring läuft weiter  {"karte":true,"k":150,"a":true,"zahlt":150,"ab":true,"zur":1000,"L":["2","1","0!"],"mul":1.45,"alt":1.3,"ohne":1,"sz":false,"altK":false,"altOn":true}
+MESSUNG {"ohne":{"n":120,"ausfaelle":0.49,"rundenBisFall":8.33,"gefallen":120},"mit":{"n":120,"ausfaelle":0.23,"rundenBisFall":6,"gefallen":120},"computer":{"n":120,"gebaut":0.08,"fertig":0.08}}
+PASS doppelter Ring: kürzere Vorräte, weniger Ausfälle  {"ohne":{"n":120,"ausfaelle":0.49,"rundenBisFall":8.33,"gefallen":120},"mit":{"n":120,"ausfaelle":0.23,"rundenBisFall":6,"gefallen":120},"computer":{"n":120,"gebaut":0.08,"fertig":0.08}}
+PASS Computer nutzt ihn maßvoll  {"n":120,"gebaut":0.08,"fertig":0.08}
+PASS Karte antippen baut
+LAGER antike {"typ":"castrum","segs":116,"schanz":12,"pfaehle":16,"reiter":0,"vorn":28,"ein":0,"stand":{"inst":191,"netze":17,"dreiecke":39953,"flammen":18}}
+PASS antike: zweites Werk vor der Front, keine Garnison im Entsatzheer  {"typ":"castrum","segs":116,"schanz":12,"pfaehle":16,"reiter":0,"vorn":28,"ein":0,"stand":{"inst":191,"netze":17,"dreiecke":39953,"flammen":18}}
+SCHLACHT antike {"sek":384,"phase":"ende","erg":"sieg","breschen":0}
+PASS antike: Schlacht läuft zu Ende  {"sek":384,"phase":"ende","erg":"sieg","breschen":0}
+LAGER antike_einfach {"typ":"castrum","segs":80,"schanz":0,"pfaehle":0,"reiter":0,"vorn":0,"ein":0,"stand":{"inst":141,"netze":13,"dreiecke":31693,"flammen":18}}
+PASS antike_einfach: nur ein Lager, keine Garnison im Entsatzheer  {"typ":"castrum","segs":80,"schanz":0,"pfaehle":0,"reiter":0,"vorn":0,"ein":0,"stand":{"inst":141,"netze":13,"dreiecke":31693,"flammen":18}}
+SCHLACHT antike_einfach {"sek":328,"phase":"ende","erg":"sieg","breschen":0}
+PASS antike_einfach: Schlacht läuft zu Ende  {"sek":328,"phase":"ende","erg":"sieg","breschen":0}
+LAGER neuzeit {"typ":"schanze","segs":82,"schanz":48,"pfaehle":10,"reiter":12,"vorn":28,"ein":0,"stand":{"inst":209,"netze":17,"dreiecke":34271,"flammen":18}}
+PASS neuzeit: zweites Werk vor der Front, keine Garnison im Entsatzheer  {"typ":"schanze","segs":82,"schanz":48,"pfaehle":10,"reiter":12,"vorn":28,"ein":0,"stand":{"inst":209,"netze":17,"dreiecke":34271,"flammen":18}}
+SCHLACHT neuzeit {"sek":738,"phase":"ende","erg":"sieg","breschen":3}
+PASS neuzeit: Schlacht läuft zu Ende  {"sek":738,"phase":"ende","erg":"sieg","breschen":3}
+PASS keine Fehler  []
+12/12
+ENDE 0 nach 270 s
