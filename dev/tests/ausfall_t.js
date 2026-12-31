@@ -5,28 +5,29 @@ const R=[];const ok=(n,c,i='')=>{R.push(!!c);console.log((c?'PASS ':'FAIL ')+n+(
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1194,height:834}});p.setDefaultTimeout(400000);const errs=[];
  p.on('pageerror',e=>errs.push(e.message.slice(0,300)));p.on('console',m=>{const t=m.text();if(/^Ausfall/.test(t))errs.push(t);if(m.type()==='error'&&!/Failed to load|404/.test(t))errs.push(t.slice(0,300));});
  const F=path.join(__dirname,'../imperium.html'),PROTO=path.join(__dirname,'../proto');
+ await p.addInitScript(()=>{let a=20261231;Math.random=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};});   // feste Saat: sonst hing der Anteil an der Startwelt (0,18 bis 0,43)
  await p.addInitScript(()=>{try{localStorage.setItem('imperium.gfx',JSON.stringify({q:'leicht'}));}catch(e){}});await p.route(/cdnjs/,x=>x.fulfill({body:fs.readFileSync(path.join(__dirname,'node_modules/three/build/three.min.js')),contentType:'application/javascript'}));
  await p.route(/fonts\.g/,x=>x.abort());await p.route(/imperium\.html/,x=>x.fulfill({body:fs.readFileSync(F),contentType:'text/html; charset=utf-8'}));
  await p.route(/\/proto\//,x=>{const f=path.join(PROTO,decodeURIComponent(new URL(x.request().url()).pathname.replace(/^.*\/proto\//,'')));x.fulfill(fs.existsSync(f)?{body:fs.readFileSync(f),contentType:{'.json':'application/json','.webp':'image/webp','.mp3':'audio/mpeg'}[path.extname(f)]||'application/javascript'}:{status:404,body:''});});
  await p.goto(`http://localhost:${PORT}/imperium.html?eschlacht=1`);await p.waitForFunction(()=>document.getElementById('loading').hidden,null,{timeout:300000});
  /* Belagerer (ich oder ein Computer) vor eine Stadt eines anderen Reichs stellen */
  await p.evaluate(()=>{window.showEvent=()=>{};window.picMsg=()=>{};document.querySelector('#start').hidden=true;newGame('rom');loadGame(S);closeModal();
-  window.__paar=ich=>{const a=S.armies.find(x=>x.f==='rom'),pi=S.prov.findIndex((P,j)=>isAct(j)&&P.owner!=='rom'&&P.owner!=='frei'&&P.owner!=='horde'),o=S.prov[pi].owner;
+  window.__paar=(ich,k)=>{const a=S.armies.find(x=>x.f==='rom'),L=S.prov.map((P,j)=>j).filter(j=>isAct(j)&&!['rom','frei','horde'].includes(S.prov[j].owner)),pi=L[((k||0)*7)%L.length],o=S.prov[pi].owner;
     let g=a;if(!ich){g=S.armies.find(x=>x.f!=='rom'&&x.f!==o&&x.units.length);{const d=dip(g.f,o);d.st='war';d.truce=0;}}else{const d=dip('rom',o);d.st='war';d.truce=0;}
     S.armies=S.armies.filter(x=>x===g||x===a||x.p!==pi);g.p=pi;g.inl=pi;g.st=null;g.boat=false;return{g,pi,o};};
   window.__heer=(g,n,cav)=>{g.units=[];for(let i=0;i<n;i++)g.units.push(newUnit(g.f,i<cav?'cav':i%3===2?'missile':i%2?'sword':'spear'));};});
  /* ---- Messung: 60 Belagerungen, je 7 Runden ---- */
- const mess=await p.evaluate(()=>{const out={};for(const ich of[true,false]){const M={n:0,aus:0,bemerkt:0,gut:0,geraet:0,feind:[],eigen:[],runde:[],unbemerkt:{feind:[]}};
-    for(let k=0;k<60;k++){S.sieges={};S.ausQ=[];S.capQ=[];PROV_DEF;const{g,pi}=__paar(ich);if(!atWar(g.f,S.prov[pi].owner))throw new Error('kein Krieg');__heer(g,8,k%3);const P=S.prov[pi];P.b.walls=1+k%3;P.gar=Math.max(8,Math.round(garMax(pi)*(.5+.5*(k%5)/4)));
+ const mess=await p.evaluate(()=>{const out={},snap=JSON.stringify(S);for(const ich of[true,false]){const M={n:0,aus:0,bemerkt:0,gut:0,geraet:0,feind:[],eigen:[],runde:[],unbemerkt:{feind:[]}};
+    for(let k=0;k<180;k++){S=JSON.parse(snap);S.sieges={};S.ausQ=[];S.capQ=[];const{g,pi}=__paar(ich,k);if(!atWar(g.f,S.prov[pi].owner))throw new Error('kein Krieg');__heer(g,8,k%3);const P=S.prov[pi];P.b.walls=1+k%3;P.gar=Math.max(8,Math.round(garMax(pi)*(.5+.5*(k%5)/4)));
       g.mp=1;S.sieges[pi]={f:g.f,aid:g.id,t:0};g.st='belagern';g.sieg=pi;if(ich){S.sieges[pi].plan=sgListe(pi).slice();S.sieges[pi].bau={};}
       const zr=window.__alt||(window.__alt=ausRechne);ausRechne=(ti,a,merk)=>{const m0=armyMen(a),r=zr(ti,a,merk);M.aus++;M.bemerkt+=merk?1:0;M.gut+=r.gut?1:0;M.geraet+=r.weg.length;M.feind.push(r.v.feind/m0);M.eigen.push(r.v.eigen);M.runde.push(S.sieges[ti]?S.sieges[ti].t:0);return r;};
       M.n++;for(let r=0;r<7;r++){siegeRound();if(!S.sieges[pi])break;for(const q of S.ausQ.splice(0))if(!q.bericht)ausRechne(pi,g,true);}
       ausRechne=zr;}
     const med=L=>L.length?+(L.reduce((s,x)=>s+x,0)/L.length).toFixed(3):0;
     out[ich?'spielerBelagert':'computerBelagert']={belagerungen:M.n,ausfaelle:M.aus,anteil:+(M.aus/M.n).toFixed(2),bemerkt:M.bemerkt,ausfallErfolg:M.gut,geraetVerbrannt:M.geraet,belagererVerlustSchnitt:med(M.feind),garnisonVerlustMannSchnitt:med(M.eigen),rundeSchnitt:med(M.runde)};}
-   return out;});
+   S=JSON.parse(snap);return out;});
  console.log('MESSUNG '+JSON.stringify(mess));
- for(const k in mess)ok(`${k}: Ausfall in etwa jeder dritten bis zweiten langen Belagerung`,mess[k].anteil>=.25&&mess[k].anteil<=.6,mess[k].anteil);
+ for(const k in mess)ok(`${k}: Ausfall in etwa jeder dritten Belagerung (180, viele Städte)`,mess[k].anteil>=.22&&mess[k].anteil<=.48,mess[k].anteil);
  /* ---- Regeln ---- */
  let r=await p.evaluate(()=>{S.sieges={};S.ausQ=[];const{g,pi}=__paar(true);__heer(g,8,1);const P=S.prov[pi];P.b.walls=2;P.gar=20;
    S.sieges[pi]={f:g.f,aid:g.id,t:3};g.st='belagern';g.sieg=pi;const alt={lust:ausLust(pi),geraet:ausGeraet(pi)};   // alter Spielstand: kein plan, kein aus
