@@ -89,6 +89,7 @@ function zustand(u){   // -> [Zeichen, Text]
   if(u.state==='aufgerieben')return['zs-kampf','aufgerieben'];
   if(u.state==='flieht')return['zs-flucht','flieht!'];
   if(u.kessel)return['zs-kampf','im Kessel'];   // eingekesselt; kurz für die schmale Karte
+  if(u.finte)return['zs-flucht','weicht zum Schein'];
   if(u.loesen)return['zs-flucht',u.hasDest?'löst sich':'sammelt sich'];
   if(u.salveT>0)return['zs-schuss',PULVER_PAK[u.def.pakId]?'Salve':'Wurfsalve'];
   if(u.halten)return['zs-steht','hält Feuer'];
@@ -128,13 +129,14 @@ function fensterBauen(u){
     +'<div class="zl"><span>Mannschaft</span><b data-k="m"></b></div><div class="zl"><span>Angriff</span><b data-k="a"></b></div>'
     +'<div class="zl"><span>Abwehr</span><b data-k="d"></b></div><div class="zl"><span>Moral</span><b data-k="o"></b></div><div class="zl"><span>Ausdauer</span><b data-k="f"></b></div>'
     +'<div class="zl"><span>Tempo</span><b data-k="t"></b></div><div class="zl"><span>'+(K.fern||K.muske?'Reichweite':'Kampf')+'</span><b data-k="r"></b></div></div>'
-    +'<p class="fa"></p><p class="sub" style="flex-basis:100%;margin:0"></p><p class="bs"></p><p class="bs fw"></p><p class="bs fh"></p><p class="vl"></p>';
+    +'<p class="bs rs"></p><p class="fa"></p><p class="sub" style="flex-basis:100%;margin:0"></p><p class="bs"></p><p class="bs fw"></p><p class="bs fh"></p><p class="vl"></p>';
   e.querySelector('h3').textContent=u.name;
   e.querySelector('.w .sub').textContent='Kampagnenstärke '+fmt(E.str)+' · '+E.mann+' Mann';
   e.querySelector('.fa').textContent=(u.gen?'Feldherr: '+u.gname+' · Aura '+AURA_R+' m (Moral hält besser, Sammeln, Anfeuern). ':'')+(E.faehigkeiten.length?E.faehigkeiten.join(' · ')+'. ':'')+gear;
   e.querySelector('p.sub').textContent='';
   e.querySelector('p.bs').textContent=(E.beschreibung||'')+(SZ&&SZ.kann(u)?' Setzschilde: Im Sturm führen sie Pavesen mit, die im Stand die meisten Pfeile von vorn abfangen.':'');
   formZeilen(u);
+  {const r=rolleText(u),p=e.querySelector('p.rs');p.hidden=!r;p.innerHTML=r?'<b>Stark gegen</b> '+r[0]+'<br><b>Schwach gegen</b> '+r[1]:'';}
   e.querySelector('p.fh').textContent=faehigListe(u).map(n=>n==='schildwall'&&(u.def.sar||!u.ant&&u.def.speer)?'Speerwall: Spitzen nach vorn gesenkt; die Einheit läuft nicht.':n==='salve'&&feuerwaffe(u)?'Feuer halten lädt alle Gewehre; die Salve entlädt sie auf einmal und erschüttert aus der Nähe. Beliebig oft.':FAEH_TEXT[n]).join(' ');
   e.querySelector('.vl').textContent=E.paketGenau?'':'Für diese Einheit gibt es noch keine eigenen Figuren.';
   fw={m:e.querySelector('[data-k=m]'),a:e.querySelector('[data-k=a]'),d:e.querySelector('[data-k=d]'),o:e.querySelector('[data-k=o]'),f:e.querySelector('[data-k=f]'),t:e.querySelector('[data-k=t]'),r:e.querySelector('[data-k=r]')};
@@ -268,6 +270,7 @@ function uiAktualisieren(){
   {const fm=(phase==='aufstellung'||phase==='schlacht')&&frontMoeglich();$('bFront').hidden=!fm;if(fm){btnText('bFront','Front','schließen');btnBild('bFront','front');}}
   $('bPlaenk').hidden=!(hz&&hz.fern&&!hz.art);
   $('bLoesen').hidden=!(hz&&hz.def.reit&&!hz.def.ele&&phase==='schlacht');
+  {const fk=phase==='schlacht'&&finteKann(hz);$('bFinte').hidden=!fk;if(fk){const g=finteGrund(hz);SYMB.finte=FINTE_SYMB;btnText('bFinte','Scheinflucht',g||'weichen und wenden');btnBild('bFinte','finte');$('bFinte').style.opacity=g?.55:1;}}
   {const gu=phase==='schlacht'?genU(0):null;$('bSammeln').hidden=$('bAnfeuern').hidden=!gu;
    if(gu){const cs=Math.ceil(FK[0].s-schlachtZ),ca=Math.ceil(FK[0].a-schlachtZ);
      btnText('bSammeln','Sammeln',cs>0?'noch '+cs+' s':'Fliehende kehren um');btnText('bAnfeuern','Anfeuern',ca>0?'noch '+ca+' s':'Moral und Angriff');btnMarke('bSammeln',cs>0?String(cs):'');btnMarke('bAnfeuern',ca>0?String(ca):'');
@@ -443,6 +446,7 @@ $('bSammeln').onclick=()=>{sammeln(0);uiAktualisieren();};
 $('bAnfeuern').onclick=()=>{anfeuern(0);uiAktualisieren();};
 $('bLoesen').onclick=()=>{for(const u of selListe())if(u.def.reit&&phase==='schlacht')loesen(u);uiAktualisieren();};
 $('bPlaenk').onclick=()=>{const L=selListe();if(!L.length)return;const s=!L[0].plaenk;for(const u of L)if(u.fern)u.plaenk=s;uiAktualisieren();};
+$('bFinte').onclick=()=>{let n=0,g='';for(const u of selListe())if(finteKann(u)){if(finteStart(u))n++;else g=finteGrund(u);}if(!n&&g)hinweis('Scheinflucht: '+g);uiAktualisieren();};
 $('bRicht').onclick=()=>{if(!selListe().length)return;RICHT=!RICHT;if(RICHT)hinweis('Tippe dorthin, wohin sie schauen sollen');uiAktualisieren();};
 $('bKarree').onclick=()=>{let an=null;for(const u of selListe()){if(!karreeKann(u))continue;if(an===null)an=!imKarreeBilden(u);karreeSchalten(u,an);}uiAktualisieren();};
 $('bForm').onclick=()=>{const L=selListe();if(!L.length)return;const e=!L[0].eng;for(const u of L){u.eng=e;faehigFk(u);}uiAktualisieren();};
@@ -451,6 +455,6 @@ $('bPause').onclick=()=>{pausiert=!pausiert;uiAktualisieren();};
 $('bBlick').onclick=()=>blickWechsel();
 $('bTempo').onclick=()=>{const T=[.5,1,2,4];tempoV=T[(T.indexOf(tempoV)+1)%T.length]||1;hinweis('Tempo '+tempoTxt(tempoV)+'×'+(tempoV<1?' – halb so schnell':tempoV===1?' – gewöhnlich':' – schneller')+'  (½ · 1 · 2 · 4)');uiAktualisieren();};
 $('bGrafik').onclick=()=>setGrafik(GRAFIK_ORDNUNG[(GRAFIK_ORDNUNG.indexOf(grafikName)+1)%3]);
-for(const id of['bOrdnung','bBegin','bAlle','bGruppe','bFront','bLauf','bHalt','bPlaenk','bLoesen','bForm','bRicht','bFaeh','bSammeln','bAnfeuern','bPause','bTempo','bBlick','bGrafik','bTon','bRueck'])$(id).addEventListener('pointerdown',e=>e.stopPropagation());
+for(const id of['bOrdnung','bBegin','bAlle','bGruppe','bFront','bLauf','bHalt','bPlaenk','bLoesen','bFinte','bForm','bRicht','bFaeh','bSammeln','bAnfeuern','bPause','bTempo','bBlick','bGrafik','bTon','bRueck'])$(id).addEventListener('pointerdown',e=>e.stopPropagation());
 
 

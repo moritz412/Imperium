@@ -48,11 +48,14 @@ schlacht/013_weiche_kontaktschatten_figuren_wen.js
 schlacht/014_3_einheiten_soldaten.js
 schlacht/015_4_kampfregeln.js
 schlacht/015b_kinomoment.js
+schlacht/015c_rollen.js
+schlacht/015d_umringt.js
 schlacht/016_verstaerkung.js
 schlacht/016b_feuerpfeile.js
 schlacht/016c_feuer.js
 schlacht/016d_karree.js
 schlacht/017_bewegung.js
+schlacht/017e_scheinflucht.js
 schlacht/017b_gefuege.js
 schlacht/017c_umstellt.js
 schlacht/017d_gedraenge.js
@@ -135,6 +138,7 @@ spiel/047_nachgeschichte_schlacht.js
 spiel/048_einheiten_entwickeln.js
 spiel/049_bewegung.js
 spiel/050_ki.js
+spiel/050b_ki_erobern.js
 spiel/051_render.js
 spiel/051b_speicherbuch.js
 spiel/052_daten_berg_p.js
@@ -179,9 +183,12 @@ spiel/080_oberflaeche.js
 spiel/081_hauptorte_land.js
 spiel/081b_provinzen.js
 spiel/081c_provinzkarte.js
+spiel/081d_eroberung.js
+spiel/081e_provinzfrieden.js
 spiel/082_stadtviertel.js
 spiel/083_viertel_2.js
 spiel/084_schauplaetze.js
+spiel/081f_eroberung_ui.js
 spiel/085_rahmen_leiste.js
 spiel/086_daten_lsym.js
 spiel/087_rahmen_leiste_weiter.js
@@ -220,4 +227,7 @@ spiel/117_heer_tafel.js
 spiel/118_haus_ruf.js
 spiel/119_ausfall.js
 spiel/120_minen.js
+spiel/121_uebergabe.js
+spiel/122_doppelring.js
+spiel/123_bautrupps.js
 seite/020_geruest.html

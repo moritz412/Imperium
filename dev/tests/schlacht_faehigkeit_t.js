@@ -123,7 +123,7 @@ const check = (n, c, info) => { (c ? ok : fail).push(n); console.log((c ? 'OK   
 
   // ---------- Bedienung: Knopf, Karte, Fenster ----------
   await aufbau([[7, 0, 0, 0]]);
-  await p.evaluate(() => { SCHLACHT.start(); SCHLACHT.pause(true); SCHLACHT.waehle(7); });
+  await p.evaluate(() => { SCHLACHT.start(); SCHLACHT.pause(true); SCHLACHT.waehle([7]); });
   await p.waitForTimeout(500);
   const ui0 = await p.evaluate(() => ({ b: document.querySelector('#bFaeh').innerText.replace(/\s+/g, ' '), op: getComputedStyle(document.querySelector('#bFaeh')).opacity }));
   await p.click('#bFaeh'); await p.waitForTimeout(300);
@@ -136,7 +136,7 @@ const check = (n, c, info) => { (c ? ok : fail).push(n); console.log((c ? 'OK   
   check('Knopf „Fähigkeit“ zeigt Keil, schaltet ein', /Keil/.test(ui0.b) && ui1.fa === 'keil' && /Keil · an/.test(ui1.b), ui0.b + ' -> ' + ui1.b);
   check('Zustand „Keil“ auf der Einheitenkarte', /Keil/.test(ui1.zst), ui1.zst);
   check('Einheitenfenster: Abwehr ×0,85 und Erklärung', /\(Keil\)/.test(fw.d || '') && /Keil/.test(fw.fh || ''), (fw.d || '') + ' / ' + (fw.fh || '').slice(0, 40));
-  await aufbau([[11, 0, 0, Math.PI]]); await p.evaluate(() => { SCHLACHT.start(); SCHLACHT.waehle(6); });
+  await aufbau([[11, 0, 0, Math.PI]]); await p.evaluate(() => { SCHLACHT.start(); SCHLACHT.waehle([6]); });
   await p.waitForTimeout(300);
   const ui2 = await p.evaluate(() => ({ b: document.querySelector('#bFaeh').innerText.replace(/\s+/g, ' '), op: getComputedStyle(document.querySelector('#bFaeh')).opacity }));
   check('Kein Fähigkeits-Knopf ohne Fähigkeit (Velites)', /keine/.test(ui2.b) && await p.evaluate(() => document.querySelector('#bFaeh').hidden), ui2.b);

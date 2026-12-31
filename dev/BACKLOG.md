@@ -23,6 +23,8 @@
 - **Reihenfolge:** Bauweisen Frankreich und England als Nächstes; Seeschlacht nach Erobern und Belagerung; Trailer erst, wenn die Grafik weiter ist; Mehrspieler-Oberfläche später. Fertige Pakete weiter ohne Rückfrage veröffentlichen, sobald die Tests grün sind.
 
 ## Gerade in Arbeit
+- **Erobern nach Provinzen, Zweig `erobern3`** (31.12., nicht auf main): Mitfallen je Epoche, besetzt und eingegliedert, Befreiung, ein Fenster je Provinz, Provinzfrieden, Karte, KI. Gilt nur für neue freie Partien (`S.ero`). Schalter der KI: `KI_ERO` in `050b_ki_erobern.js`, dort stehen auch die Befunde.
+  Größtes Reich, Median am Epochenende, alt → neu (je 10 Partien): Antike 5,7 → 6,8 %, Völkerwanderung 18,2 → 17,1, Mittelalter 10,1 → 12,2, Frühe Neuzeit 10 → 12,3, Napoleon 11,9 → 15,4. **Ziel 20 bis 35 % verfehlt.** Offen: Sieg in Provinzen, Weltreich, Startwelten neu rechnen, Test auf dem iPad.
 - **Wirtschaft und Unruhe, Zweig `wirtschaft`** (fertig, noch nicht auf main): Befund und Änderungen in `dev/docs/befund_wirtschaft.md`. Offen für Moritz: Soll Vernachlässigung ab dem Hochmittelalter mehr kosten?
 - **Napoleon-Schlacht, Zweig `napoleon`** (fertig bis auf Zusammenführen). Offen gegenüber C6 (`napo_mess.js`, je rund 20 Läufe): Reiter von vorn gegen Füsiliere 15 %, gegen Linie 60 % (Ziel 25–40); in die Flanke 100 % bzw. 40 % (75–90; im Testfall dreht sich die Linie zu den Reitern); Reiter gegen Karree 15 % (höchstens 10); Geschütz gegen Karree 1,4-fach (1,5–2); 9 gegen 9 rund 220 s (240–360); Todesanteil Geschütze 33 % (20–30), Nahkampf 21–24 % (25–35). Nicht gebaut: Kolonne im Sturm, Kartätsche, eigene Haubitze, Schanzen, Hinweis bei anrückenden Reitern.
 - **Neue Stadtseite in der Kampagne**: Schritt 1 des Baukonzepts: Stände mit Stimmung und Wunsch, größtes Problem in einem Satz, Vorschau vor dem Bau. Regeln bleiben gleich. Freigegeben am 27.12.
@@ -125,6 +127,11 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
   2. Reiter werden unterwegs abgefangen: `kampfTick` (015) wertet jeden Feind unter 6 m als Kontakt, auch wenn er nicht das Ziel ist.
   3. Schützen halten gegen Speerträger viel zu lange stand, Drücken dauert allgemein zu lange (Moralwerte MV_* in 014).
   4. Wetter in der Freien Schlacht: normal → Schnee → normal lässt den Schnee liegen (098_freie_schlacht, `freiGel`).
+- **v528 (erledigt):** Erobern Etappe 3 bis 5, Kriegsideen (erobern_t, uebergabe_t, ring_t, scheinflucht_t, bautrupps_t)
+- **v528 (erledigt):** x
+- **v527 (erledigt):** Aufstieg der Orte (aufstieg_t)
+- **v526 (erledigt):** Ladeschirm schwarz
+- **v525 (erledigt):** Unruhe und Bedarfe gemessen und abgeglichen (staende_t, viertel_t)
 - **v524 (erledigt):** Ausfall der Besatzung und Unterminieren (ausfall_t, minen_t)
 - **v523 (erledigt):** Portraets fuer Frauen und Kinder, Stadtansichten je Kultur (portraet_t)
 - **v522 (erledigt):** Erobern Etappe 1 und 2 (provinz_t), elf Kartenstuecke
@@ -215,3 +222,13 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
 - Entscheidungen Moritz: `docs/entscheidungen_2712.md`.
 - In `imperium.html` unveröffentlicht: Stadtseite mit Ständen und größtem Problem (`staende`, `stadtProblem`, `.sts`, `.stpr`). Syntax geprüft, im Bild noch nicht.
 - iPad Pro Probeviertel: im Schnitt 72, an schweren Stellen 48 Bilder je Sekunde. Dächer zu einheitlich, Kirche zu grob, Schattenseiten zu dunkel.
+
+## Rückmeldung Moritz 31.12., 10:45 bis 10:57
+- Zu jeder Veröffentlichung Bilder schicken.
+- Ortsnamen je Epoche, Personennamen je Kultur: Agent, Zweig `namen`.
+- Lager, Wagenburg, Schanzen nach historischen Vorlagen: Agent, Zweig `optik`.
+- Bautrupps statt fester Reihenfolge, Ausfall-Seite verständlich mit Blick von der Mauer: Agent, Zweig `kriegsideen`.
+- Kämpfe auf der Mauer und in engen Gängen gesondert prüfen, mit Bildern von nahem.
+- Ereignisbilder je Epoche und Kulturraum (Europa, Arabien, Ostasien, Indien, Amerika) für alle Ereignisse, nicht nur Belagerung.
+- Ladeschirm: überall schwarz mit goldenem Schriftzug und roter Münze, keine alten Ladebilder mehr.
+- Schlachtstimmen: XTTS abgelehnt („wie Vorleser“), filmreife Probe mit anderem Programm in Arbeit.

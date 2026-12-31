@@ -75,7 +75,7 @@ function besuchKnopf(pi){if(!stadtUnterstuetzt(pi))return;const h=SZ.el.querySel
   const b=document.createElement('button');b.className='besk';b.textContent='Besuchen';b.onclick=e=>{e.stopPropagation();stadtBesuch(pi);};SZ.el.appendChild(b);}
 {const _z=SZ.zeigen;SZ.zeigen=function(cls){const r=_z.apply(this,arguments);try{if(cls&&/^stsz( stvq)?$/.test(cls)){besuchKnopf(STZ.pi);vrZeigen(STZ.pi);}}catch(e){console.warn('Stadtbild',e);}return r;};}
 {const st=document.createElement('style');st.textContent=`
-#szene .besk{position:absolute;right:var(--r);top:78px;z-index:5;min-width:148px;height:48px;padding:0 22px;border-radius:8px;border:1px solid #e8c98a;background:linear-gradient(#c79a4c,#8f6728);color:#1c1408;font:700 19px/46px Alegreya,serif;text-align:center;box-shadow:inset 0 1px 0 #ffe9b8aa,0 6px 18px #0008}
+#szene .besk{position:absolute;right:var(--r);top:96px;z-index:5;min-width:148px;height:48px;padding:0 22px;border-radius:8px;border:1px solid #e8c98a;background:linear-gradient(#c79a4c,#8f6728);color:#1c1408;font:700 19px/46px Alegreya,serif;text-align:center;box-shadow:inset 0 1px 0 #ffe9b8aa,0 6px 18px #0008}
 #szene .besk:active{filter:brightness(.88)}
 .vrbild{position:absolute;inset:0;pointer-events:none;overflow:hidden}.vrbild>i{position:absolute;inset:0;background:center/cover;opacity:0;transition:opacity .5s ease}
 #szene.stvq.vrt .szv{background:linear-gradient(90deg,#0d0a07d0 0,#0d0a0788 30%,#0d0a0700 58%),linear-gradient(#0d0a0766 0,#0d0a0700 22%,#0d0a0700 38%,#0d0a07b8 50%,#0d0a07e6 66%,#0d0a07 100%)!important}

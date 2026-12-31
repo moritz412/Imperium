@@ -4,7 +4,7 @@
    Linie: von vorn wehrt das Bajonett (bei allen Musketentruppen gleich) einen Teil des Ansturms ab, von der Seite bricht sie ein.
    ==================================================================================================== */
 const KARREE={t:5,glied:1.35,abstand:1.3,halt:.97,scheu:.55,mut:3,kugel:2.9};
-const BAJONETT={halt:{speer:.08,sonst:.82},front:{speer:.24,sonst:.12},einbruch:{speer:.2,sonst:.62}};   // halt: Füsiliere (Rolle Speer) reichen ohnehin aus den hinteren Gliedern, so hält jede Linie von vorn etwa gleich
+const BAJONETT={halt:{speer:.08,sonst:.95},front:{speer:.24,sonst:.09},einbruch:{speer:.2,sonst:.95}};   // halt: Füsiliere (Rolle Speer) reichen ohnehin aus den hinteren Gliedern, so hält jede Linie von vorn etwa gleich
 FORM.karree={n:'Karree',vorn:{def:1.2,ross:.3,reiter:.6},flanke:{def:1.2,ross:.3,reiter:.6},fern:1.35,tempo:.35,steht:true,stark:'Reiter von allen Seiten',schwach:'Geschütze und Salven'};
 FAEH_NAME.karree='Karree';
 const bajonett=u=>(u.ein.epoche|0)>=4&&!u.def.reit&&!u.art&&!!feuerwaffe(u);

@@ -167,7 +167,8 @@ const LVL_RATE=[0,9,7,4.8,3.8,0];   // 25.12.: Metropolen kamen in 90 Runden nie
 const LVL_SH=[null,{c:0,n:0},{c:0.2,n:0},{c:0.35,n:0.05},{c:0.45,n:0.1},{c:0.5,n:0.15}];
 const BLVL={boerse:4,weisheit:4,garten:2,werkschmied:2,theater:3,aquaedukt:3,kloster:2,zunfthaus:3,hospital:3,bank:4,druckerei:3,manufaktur:3,fabrik:4,market:2,barracks:2,schiess:2,stall:2,werkst:3,weaver:2,toepferei:2,mill:2,brauerei:2,smelter:2,port:2,temple:3,scriptorium:3,walls:3,smith:2,lagerhaus:3,tischlerei:3,library:3,kontor:4,goldschmied:4};
 BLVL.giesserei=3;
-function lvlOf(pi){const P=S.prov[pi];if(P.lvl==null){const d=PROV_DEF[pi],t=P.tier||0;P.lvl=Math.max(d.cap?(P.owner&&P.owner!=='frei'&&provsOf(P.owner).length>=5?3:2):d.tax>=24?2:1,t===2?4:t===1?3:1,(P.b&&P.b.market>=2)?3:(P.b&&P.b.market)?2:1);P.gr=25;P.bad=0;}return P.lvl;}
+const GROSS_ANTIKE=['latium','karthago','syrakus','attika','alexandria'];   // 31.12.: um 300 v. Chr. längst Städte, keine Marktflecken
+function lvlOf(pi){const P=S.prov[pi];if(P.lvl==null){const d=PROV_DEF[pi],t=P.tier||0;P.lvl=Math.max(d.cap?(P.owner&&P.owner!=='frei'&&provsOf(P.owner).length>=5?3:2):d.tax>=24?2:1,t===2?4:t===1?3:1,(P.b&&P.b.market>=2)?3:(P.b&&P.b.market)?2:1);if(P.lvl<3&&GROSS_ANTIKE.includes(d.id)&&!S.scen&&!S.mp&&ep()===0&&S.turn<=1)P.lvl=3;P.gr=25;P.bad=0;}return P.lvl;}
 function lvlUpCost(f,pi){const l=lvlOf(pi)+1,R=LVL_UP[l];if(!R)return null;const goods={};for(const g in R)if(g!=='gold')goods[g]=R[g];if(ep()>=2&&l>=3)goods.ziegel=10*(l-2);if(ep()>=4&&l>=4)goods.eisen=8*(l-3);
   return{l,goods,gold:Math.round((R.gold||0)*EPOCH_COST[ep()]),total:Math.round((R.gold||0)*EPOCH_COST[ep()])+goodsCost(f,goods)};}
 // Freies Spiel: Burg oder Stadt folgt der Aufgabe des Orts, niemand muss es eigens wählen

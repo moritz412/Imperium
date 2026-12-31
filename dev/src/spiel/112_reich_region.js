@@ -8,7 +8,7 @@ function rgStatthalter(reg){const f=S.player,G=govOf(f,reg),eigen=regOwn(f,reg).
   return`<aside class="rgg"><i>${G?hofImg(K):hofStuhl()}</i><h2>${G?esc(G.n):'Kein Statthalter'}</h2>
    <p>${G?`${esc(GOV_TR[G.t].n)}. Treue ${Math.round(G.loy)}, ${Math.round(G.pot||0)} Gold in der Kasse.`:'Er hält Ordnung, führt die Kasse der Provinz und berichtet dir.'}</p>
    ${G&&G.warn!=null?`<p class="warnt">Abfall droht in ${Math.max(0,G.warn-S.turn)} ${G.warn-S.turn===1?'Runde':'Runden'}.</p>`:''}
-   <button class="${G?'hfl rgq':'hkt'}" data-rg="gov">${G?'Auftrag und Kasse':'Statthalter ernennen'}</button></aside>`;}
+   <button class="${G?'hfl rgq':'hkt'}" data-rg="gov">${G?'Auftrag und Kasse':'Statthalter ernennen'}</button>${eroProvKnopf(reg)}</aside>`;}
 function rgWahl(reg){const X=landVon(reg),U=umland(reg),kasse=landKasse(reg),gold=S.fac[S.player].gold;
   const K=Object.keys(LAND).map(a=>({a,g:landGrund(reg,a),P:landPlan(reg,a,1)})).sort((x,y)=>y.g[0]-x.g[0]);
   return`<div class="rgt"><h2>Was soll aus dem Land um ${hauptorte(reg).map(i=>esc(PROV_DEF[i].city)).join(' und ')} werden?</h2><p>Gilt für ${U.length} ${U.length===1?'Ort':'Orte'} auf einmal, Straßen inbegriffen.${kasse?` Die Provinzkasse gibt ${zahl(kasse)} Gold dazu.`:''}${X?' Vorhandene Gebäude bleiben stehen, neue Bestimmung beginnt wieder bei Stufe I.':''}</p></div>
@@ -28,7 +28,7 @@ function rgOrte(reg){const f=S.player,L=REG[reg].provs.filter(isAct),H=new Set(l
     const h=H.has(i),k=Object.keys(P.b).filter(x=>BUILDINGS[x]&&P.b[x]>0).sort((a,b)=>(a==='farm')-(b==='farm')||P.b[b]-P.b[a])[0]||'farm',weg=h&&!isCapProv(i)&&!P.rb&&n>2&&H.size>1;
     const was=vtAn(i)?vtKurz(i):P.rb?`${rolleName(P.rb.r)}, im Ausbau`:rolleVon(i)?`${rolleName(rolleVon(i))} ${RST_N[Math.max(1,rolleStufe(i,rolleVon(i)))]}`:'';
     return`<div class="rgp${h?' haupt':''}"><button data-rg="stadt:${i}"><i>${bild3(k)}</i><b>${esc(D.city)}</b><small>${isCapProv(i)?'Hauptstadt':!landAn()?esc(LVLN[lvlOf(i)]):h?'Hauptort':'Nebenort'}${was?`, ${esc(was)}`:''}</small></button>${!landAn()?'':h?weg?`<button class="rgu" data-land="um" data-pi="${i}">Dem Umland überlassen</button>`:'':`<button class="rgu" data-land="haupt" data-pi="${i}">Zum Hauptort machen</button>`}</div>`;}).join('')}</div>`;}
-function rgHtml(reg){const n=landEig(reg).length,g=REG[reg].provs.filter(isAct).length,st=n?rszLage2(reg):'';
+function rgHtml(reg){const n=landEig(reg).length,g=REG[reg].provs.filter(isAct).length,st=eroProvSatz(reg)||(n?rszLage2(reg):'');
   return`${hofGrund(govBild(reg))}${hofKopfzeile(esc(REG[reg].name),`${n} von ${g} ${g===1?'Ort':'Orten'} ${n===1?'ist':'sind'} dein${n===g?', die Provinz ist vereint':''}${st?'. '+esc(st):''}`)}
    ${rgStatthalter(reg)}<section class="rgm${regOwn(S.player,reg).length?'':' breit'}">${rgMitte(reg)}</section>${rgOrte(reg)}`;}
 // Das Drängendste der Region in einem Satz, wie auf der Karte „Reich“
@@ -36,7 +36,7 @@ function rszLage2(reg){const alt=RSZ.l;try{for(const l of['ord','mil','sup']){RS
 function szRegion(reg,wahl){if(!reg||!REG[reg])return;if(SZ.auf&&SZ.el.classList.contains('karte'))SZ.weg();closeModal();const gleich=SZ.auf&&SZ.el.classList.contains('rgsz')&&RGN.reg===reg,x=gleich&&SZ.el.querySelector('.rgo')?.scrollLeft;RGN.reg=reg;RGN.wahl=!!wahl;
   hofUnter('region:'+reg,'rgsz',rgHtml(reg),()=>szRegion(reg));if(x)SZ.el.querySelector('.rgo').scrollLeft=x;}
 SZ.el.addEventListener('click',e=>{if(!SZ.el.classList.contains('rgsz'))return;const b=e.target.closest('[data-rg]');if(!b||b.disabled)return;const[k,x]=b.dataset.rg.split(':'),reg=RGN.reg;AUDIO.sfx('click');
-  if(k==='gov')szGov(reg);else if(k==='aendern')szRegion(reg,true);else if(k==='zurueck')szRegion(reg);
+  if(k==='gov')szGov(reg);else if(k==='erst'){eroZuerst(S.player,reg);szRegion(reg);}else if(k==='aendern')szRegion(reg,true);else if(k==='zurueck')szRegion(reg);
   else if(k==='nimm'){const P=landPlan(reg,x,1);AUDIO.sfx(landStart(reg,P)?'build':'error');renderTop();refresh();szRegion(reg);}
   else if(k==='stadt')szStadt(+x);else if(k==='auf'){SZ.weg();RW=[];selProv(+x);focusProv(+x,8);}});
 {const st=document.createElement('style');st.textContent=`

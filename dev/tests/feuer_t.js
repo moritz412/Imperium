@@ -13,7 +13,7 @@ const E=(s,rolle,x,z,o)=>Object.assign({s,volk:'rom',kultur:'latein',rolle,epoch
  await auf([E(0,'spear',0,-20),E(1,'spear',0,20,{epoche:0})]);   // Gegner ohne Gewehre: nichts stört das Laden
  ok('Knopf: Feuer halten',await p.evaluate(()=>SCHLACHT.faehigkeit(0,'salve'))&&(await lage()).u[0].halten===true);
  let a=await lage();await lauf(32);let c=await lage();ok('gehalten fällt kein eigener Schuss',c.u[0].mun===c.u[0].n*16,[c.u[0].n,c.u[0].mun]);
- await p.evaluate(()=>{SCHLACHT.waehle(0);});await p.waitForTimeout(600);await p.screenshot({path:'/tmp/bild_salve.png'});
+ await p.evaluate(()=>{SCHLACHT.waehle([0]);});await p.waitForTimeout(600);await p.screenshot({path:'/tmp/bild_salve.png'});
  const knopf=await p.evaluate(()=>document.querySelector('#bFaeh').innerText.replace(/\s+/g,' '));ok('Knopf zeigt Salve!',/Salve!/.test(knopf),knopf);
  a=await lage();await p.evaluate(()=>SCHLACHT.faehigkeit(0,'salve'));const sofort=await lage();await p.evaluate(()=>{window._fest=1;SCHLACHT.units[1].morale=SCHLACHT.units[1].def.mor;});await lauf(2);c=await lage();   // Mut des Ziels halten, sonst flieht es und die zweite Salve hat kein Ziel
  ok('Salve: fast alle schießen zugleich',a.u[0].mun-c.u[0].mun>=a.u[0].n*.8,[a.u[0].mun-c.u[0].mun,a.u[0].n]);ok('Salve erschüttert',a.u[1].mor-sofort.u[1].mor>=4,[a.u[1].mor,sofort.u[1].mor]);ok('danach Feuer frei',c.u[0].halten===false);

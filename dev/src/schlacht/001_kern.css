@@ -184,6 +184,7 @@
 #esch #fenster .x{position:absolute;right:0;top:0;width:44px;height:44px;border:0;background:none;color:var(--gold);font-size:22px;line-height:1}
 #esch #fenster .sub{font-size:13px;color:var(--mut);margin:0 0 4px}
 #esch #fenster .fa{color:var(--gold)}
+#esch #fenster .rs{color:#eadfc6}#esch #fenster .rs b{color:var(--gold);font-weight:600}
 #esch #fenster .vl{color:#d9a63a}
 #esch #gefechte{position:fixed;display:none;width:310px;max-height:calc(100vh - 24px);overflow-y:auto;touch-action:pan-y;padding:12px 14px;background:var(--holz);border:1px solid #e8c98a2e;border-radius:10px;box-shadow:0 14px 40px #000b;z-index:6}
 #esch #gefechte.an{display:block}
