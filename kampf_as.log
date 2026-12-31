@@ -1,0 +1,18 @@
+PASS hoehe: vor „Beginnen“ schießt niemand, alle hinter der Schussweite  {"still":true,"unsicher":[],"verlust":0,"phase":"schlacht"}
+PASS hoehe: in den ersten 20 s ohne Befehl keine Verluste  0
+PASS ring: vor „Beginnen“ schießt niemand, alle hinter der Schussweite  {"still":true,"unsicher":[],"verlust":0,"phase":"schlacht"}
+PASS ring: in den ersten 20 s ohne Befehl keine Verluste  0
+PASS castello: vor „Beginnen“ schießt niemand, alle hinter der Schussweite  {"still":true,"unsicher":[],"verlust":0,"phase":"schlacht"}
+PASS castello: in den ersten 20 s ohne Befehl keine Verluste  0
+MESSUNG Schutz (Verlust in % von 40 Mann, je 8 Saaten; setz = Gefallene Schützen in 12 s [ohne, mit] Setzschilde) {"hoehe":{"setz":[50,7],"ohne":44.4,"ohneZeit":98,"mit":18.8,"mitZeit":94.3,"kahl":71.3,"kahlZeit":98,"schirmOhne":14.7,"schirmOhneZeit":39,"schirmMit":7.5,"schirmMitZeit":38,"ram":41.3,"ramZeit":122.5,"kiOhne":41.9,"kiOhneZeit":97.8,"kiMit":15.6,"kiMitZeit":93.8},"ring":{"setz":[56,20],"ohne":48.4,"ohneZeit":101.5,"mit":21.9,"mitZeit":98.3,"kahl":65.9,"kahlZeit":101.5,"schirmOhne":17.8,"schirmOhneZeit":39.8,"schirmMit":8.4,"schirmMitZeit":38.5,"ram":32.2,"ramZeit":125,"kiOhne":45.6,"kiOhneZeit":102,"kiMit":19.1,"kiMitZeit":98},"castello":{"setz":[40,19],"ohne":9.1,"ohneZeit":90,"mit":11.9,"mitZeit":91,"kahl":27.8,"kahlZeit":93.5,"schirmOhne":25.6,"schirmOhneZeit":46.3,"schirmMit":25,"schirmMitZeit":46.3,"ram":33.8,"ramZeit":131.3,"kiOhne":31.6,"kiOhneZeit":95,"kiMit":13.4,"kiMitZeit":92}}
+PASS Setzschilde senken die Verluste der Schützen  [[50,7],[56,20],[40,19]]
+PASS Schirme senken die Verluste beim Füllen  [101.89999999999999,165]
+PASS Deckungsfeuer senkt die Verluste beim Füllen  [52.6,101.89999999999999]
+PASS hoehe: mit Führung der Burg kostet Füllen samt Anmarsch ohne Deckungsfeuer 28 bis 52 % (Richtwert 30 bis 45)  41.9
+PASS hoehe: Deckungsfeuer senkt das spürbar, schützt aber nicht ganz (Ziel 12 bis 20 %)  [15.6,41.9]
+PASS ring: mit Führung der Burg kostet Füllen samt Anmarsch ohne Deckungsfeuer 28 bis 52 % (Richtwert 30 bis 45)  45.6
+PASS ring: Deckungsfeuer senkt das spürbar, schützt aber nicht ganz (Ziel 12 bis 20 %)  [19.1,45.6]
+PASS castello: mit Führung der Burg kostet Füllen samt Anmarsch ohne Deckungsfeuer 28 bis 52 % (Richtwert 30 bis 45)  31.6
+PASS castello: Deckungsfeuer senkt das spürbar, schützt aber nicht ganz (Ziel 12 bis 20 %)  [13.4,31.6]
+PASS Keine Seitenfehler  []
+ENDE 0 nach 160 s
