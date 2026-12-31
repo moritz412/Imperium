@@ -27,8 +27,8 @@
 - Es spielt sich anders: Wanderzüge auf der Karte, Hunnen, „Völker am Grenzfluss“, Forderungen der Nachbarn. Das Einkommen wächst trotzdem weiter.
 
 ## Funde für andere (nicht geändert)
-- **Karte:** Farbe und Licht der Karte sind in beiden Epochen gleich; der braune Ton auf Vergleichsbildern ist der Herbst. Neu sind die Bauten der Städte, Namen und Wanderzüge. Nicht geändert, weil ein Grauschleier schon einmal zurückgenommen wurde (v309).
+- **Karte (behoben):** Bis v535 nutzten Antike und Völkerwanderung denselben Stadtbausatz. Jetzt: Mauer mit Ziegelbändern und runden Türmen, Basilika, Tempel und Arena als Ruine, leere Viertel, Langhäuser statt Rundhütten, dazu Aquädukte, Höfe und Meilensteine im Land (`128_spaetantike_karte.js`, Kennzeichen `s` in `KST.kx`). Test `epoche1_karte_t.js`. Aus der weiten Ansicht kaum zu sehen.
 - **Stadtansicht:** Hintergrund ist dasselbe Gemälde der römischen Stadt wie in der Antike. `st_byz` zeigt ein Minarett und taugt für 400 n. Chr. nicht.
-- **Runde danach:** In Runde 2 kommen weiter viele Fenster (Hunnen, Grenzfluss, Nachspiel, Gesandte).
+- **Runde danach (behoben):** `evFrei` in 033d, acht Runden lang höchstens zwei Entscheidungen, danach vier Runden drei. Wartendes bleibt in seiner Schlange im Spielstand; Frieden, Krisen und Putsch gehen vor.
 - **Fehlende Gemälde:** Rom um 400 (Basilika, Aurelianische Mauer, leere Viertel), 1600×900; Taufe oder Predigt in früher Basilika, 1600×900; zwei bis drei spätrömische Männer (Chlamys mit Fibel, Diadem), 300×400.
 - **Truppen (zweiter Agent):** Rom stellt „Speerträger“, „Kettenhemdkrieger“, „Bogenschützen“, „Panzerreiter“. Passend wären Limitanei, Comitatenses, Sagittarii, Clibanarii (oder Equites Cataphractarii).
