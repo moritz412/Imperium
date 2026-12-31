@@ -1,0 +1,17 @@
+/* ===================== Volksnamen in der Mehrzahl (31.12.) =====================
+   „Vandalen erklärt Rom den Krieg“, „Fürst von Franken“: Die Texte sind für Ländernamen gebaut. Ab der Völkerwanderung heißen viele Reiche nach ihrem Volk.
+   mzText richtet Meldungen der Chronik, dessen() liefert „der Franken“ oder „von Rom“. Mehrdeutiges (Sachsen, Preußen, Polen, Schweden) gilt als Land. */
+const MZ_N=new Set(('Vandalen,Burgunder,Franken,Gepiden,Balten,Sueben,Mauren,Illyrer,Wenden,Numider,Lusitaner,Alemannen,Thüringer,Germanen,Briten,Angelsachsen,Altsachsen,Westgoten,Ostgoten,Goten,Hunnen,Langobarden,Slawen,Bulgaren,Awaren,Pikten,Iren,Sassaniden,Parther,'
+ +'Arabische Stämme,Gallier,Arverner,Belger,Boier,Samniten,Etrusker,Dakier,Odrysen,Keltiberer,Skythen,Sarmaten,Kimbern und Teutonen,Wikinger,Azteken,Inka,Maya,Osmanen,Seldschuken,Almohaden,Almoraviden,Fatimiden,Abbasiden,Safawiden,Mongolen,Rhomäer,Alanen,Heruler,'
+ +'Rouran,Xiongnu,Chasaren,Petschenegen,Kumanen,Marathen,Komantschen,Irokesen,Mapuche,Muisca,Purépecha,Magyaren,Normannen').split(','));
+const MZ_V={ist:'sind',wird:'werden',hat:'haben',fordert:'fordern',droht:'drohen',erklärt:'erklären',erobert:'erobern',sammelt:'sammeln',erbt:'erben',zahlt:'zahlen',verweigert:'verweigern',schickt:'schicken',bietet:'bieten',greift:'greifen',nimmt:'nehmen',kündigt:'kündigen',tritt:'treten',plündert:'plündern',besetzt:'besetzen',verlässt:'verlassen',verliert:'verlieren',gewinnt:'gewinnen',überfällt:'überfallen',belagert:'belagern',schließt:'schließen',bricht:'brechen',gründet:'gründen',baut:'bauen',verlangt:'verlangen',beansprucht:'beanspruchen',steht:'stehen',lehnt:'lehnen',wehrt:'wehren',zieht:'ziehen',gilt:'gelten',unterwirft:'unterwerfen',bittet:'bitten',erhält:'erhalten',führt:'führen',wächst:'wachsen'};
+const MZ_G='Hof|Reich|Herrscherhaus|Haus|Thron|Rat|Truppen|Heer|Schiffe|Banner|Herrscher|Fürst|Bund|Sieg|Thronanwärter|Hauptstadt|Gesandte|Land|Grenze|Seite|Gebiet';
+const mzBeug=(n,dat)=>{n=n.replace(/^Arabische /,'Arabischen ');return dat&&!/(n|a|u|i|e)$/.test(n)?n+'n':dat&&/Stämme$/.test(n)?n+'n':n;};
+// „der Franken“, „des Oströmischen Reichs“, „der Hellenischen Liga“, sonst „von Rom“
+const dessen=n=>{if(MZ_N.has(n))return'der '+mzBeug(n);let m=/^([A-ZÄÖÜ][a-zäöüß]+)e[sr] ([A-ZÄÖÜ][a-zäöüß]+)$/.exec(n);if(m)return`des ${m[1]}en ${m[2]}${/[sxz]$/.test(m[2])?'':'s'}`;m=/^([A-ZÄÖÜ][a-zäöüß]+)e ([A-ZÄÖÜ][a-zäöüß]+)$/.exec(n);return m?`der ${m[1]}en ${m[2]}`:'von '+n;};
+let MZ_S='',MZ_R=null;
+function mzText(t){if(!S||S.scen)return t;const L=PLAYABLE.filter(f=>S.fac[f]&&(S.fac[f].alive||S.fac[f].born)&&FACTIONS[f]&&MZ_N.has(FACTIONS[f].name)).map(f=>FACTIONS[f].name);if(!L.length)return t;
+  const s=[...new Set(L)].sort((a,b)=>b.length-a.length).join('|');if(s!==MZ_S){MZ_S=s;const V=Object.keys(MZ_V).join('|');MZ_R=[new RegExp(`(^|[.:!] |⚠ |Ohne Zugeständnis )(${s}) (${V})(?![a-zäöüß])`,'g'),new RegExp(`erklärt (${s}) (?=in )`,'g'),new RegExp(`(${MZ_G}) von (${s})(?![a-zäöüß])`,'g'),new RegExp(`(^|[ (])(von|bei|mit|zu) (${s})(?![a-zäöüß])`,'g'),new RegExp(`(^|[ (])(über|gegen) (${s})(?![a-zäöüß])`,'g')];}
+  if(!L.some(n=>t.includes(n)))return t;
+  return t.replace(MZ_R[0],(m,a,n,v)=>`${a}${n} ${MZ_V[v]}`).replace(MZ_R[1],'erklären $1 ').replace(MZ_R[2],(m,g,n)=>`${g} der ${mzBeug(n)}`).replace(MZ_R[3],(m,a,p,n)=>`${a}${p} den ${mzBeug(n,1)}`).replace(MZ_R[4],(m,a,p,n)=>`${a}${p} die ${mzBeug(n)}`);}
+const mzSatz=(f,v)=>{const n=FACTIONS[f].name;return`${n} ${MZ_N.has(n)?MZ_V[v]:v}`;};
