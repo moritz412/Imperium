@@ -22,11 +22,11 @@
 - **Schlachttempo, wörtlich:** „Passt nur einzelenemtruppennwie Artillerie halten zu lange gegen Reiterei durch da stimmt das Schere Stein Papier Prinzip noch nicht.“ Auftrag: Rollen aller Truppen je Epoche messen und abgleichen, Geschützmannschaften brechen im Nahkampf schnell.
 - **Reihenfolge:** Bauweisen Frankreich und England als Nächstes; Seeschlacht nach Erobern und Belagerung; Trailer erst, wenn die Grafik weiter ist; Mehrspieler-Oberfläche später. Fertige Pakete weiter ohne Rückfrage veröffentlichen, sobald die Tests grün sind.
 
-## Gerade in Arbeit (Stand 31.12., 23:00, online v537)
-- **Mittelalter-Prüfung für Rom** (Zweig `mareich`): Titel, Namen, Ämter, Porträts, Kapitel, Truppenbalance, Karte und Schlacht wie bei der Völkerwanderung.
-- **Frankreich und England, Neuzeit und Napoleon** (Zweig `freng`), danach ein bis zwei Kniffe im Kampf.
-- Schlachtoberfläche, Seeschlacht und Donjon-Burg für Frankreich sind mit v538 fertig, nicht noch einmal bauen.
-- Fehlende Gemälde: Rom um 400 mit Basilika und Aurelianischer Mauer, Taufe in früher Basilika, zwei bis drei Männer mit Chlamys und Diadem.
+## Gerade in Arbeit (Stand 1.1., 00:30, online v538)
+- **Nur eine Sitzung veröffentlicht.** Vor jeder Veröffentlichung `git ls-remote origin` prüfen: Der Zweig `claude/project-thread-xb91pl` einer zweiten Sitzung ist mit v538 vollständig enthalten.
+- **Mittelalter-Prüfung für Rom und Byzanz** (Zweig `mareich`): Titel, Namen, Ämter, Gesichter, Kapitel, Mauern, Truppenbalance.
+- **Kniffe im Kampf für Frankreich und England** (Zweig `freng`, `004d_volkkniffe.js`): Pfähle der Langbogenschützen, Zugfeuer, Ordonnanz, Angriffskolonne.
+- Danach: Prüfung des Wechsels in die Frühe Neuzeit nach demselben Muster, Italien und Iberien.
 
 ## Online, aber mit offenen Punkten
 - **Völkerwanderung (v534, v535)**: doppelte Landmauer Konstantinopels, germanische Holzstadt gleicht der keltischen, Wirtschaftskrise fehlt. Befunde `docs/befund_epoche1.md`, `docs/befund_epoche1_schlacht.md`.
@@ -35,7 +35,7 @@
 - **Personen statt Posten (v531)**: `ev_person_bruch_n1` neu malen.
 - **Wirtschaft (v525)**: Soll Vernachlässigung ab dem Hochmittelalter mehr kosten? (Moritz)
 - **Napoleon-Schlacht**: Reiter von vorn gegen Linie 60 % (Ziel 25 bis 40), Schlacht mit 220 s etwas kurz (240 bis 360).
-- **Frankreich und England (v534)**: Mittelalter fertig; Neuzeit, Napoleon und Kniffe im Kampf als Nächstes.
+- **Frankreich und England (v534)**: Mittelalter (v534), Neuzeit und Napoleon (v538) fertig; keine eigenen Küstenforts und Ravelins.
 - **Fehlende Gemälde Völkerwanderung (PC)**: Rom um 400 mit Basilika und Aurelianischer Mauer, Taufe in früher Basilika, zwei bis drei Männer mit Chlamys und Diadem.
 - **Bresche und Lagerwall (v537)**: gerade Kante links am Mauerfuß, fleckige Steine, Aufgang wirkt wie Sandfleck. Höhenburg und Ringburg dauern Computer gegen Computer teils über 900 s. Scheinflucht bringt kaum Vorteil.
 - **personen_t**: Hofteil allein grün (12 von 12), nach den anderen Teilen im selben Lauf bricht er ab; Rivalen-Szene hängt vom Zufall ab.
