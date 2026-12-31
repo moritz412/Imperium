@@ -80,7 +80,7 @@ const festKost=pi=>Math.round(150*EPOCH_COST[ep()]*(hasTech(S.player,'architectu
 function festStart(pi,o,w){const P=S.prov[pi],F=S.fac[S.player],k=festKost(pi),fe=festVon(pi);if(P.owner!==S.player||P.feb||fe[o]===w||festGeht(pi,o,w)||F.gold<k||siegeAt(pi)||!fe[o]&&Object.keys(fe).length>=festPl(pi))return false;F.gold-=k;P.feb={o,w,t:3,t0:3,k,turn:S.turn};addLog(`${PROV_DEF[pi].city}: ${festName(o,w)} wird gebaut.`,true,'info');return true;}
 function festAb(pi){const P=S.prov[pi],B=P.feb;if(!B)return;S.fac[S.player].gold+=B.turn===S.turn?B.k:Math.round(B.k*.5);P.feb=null;}
 function festRunde(){if(!festAn())return;S.prov.forEach((P,pi)=>{const B=P.feb;if(B){if(P.owner!==S.player)P.feb=null;else if(!siegeAt(pi)&&--B.t<=0){P.feb=null;(P.fe=P.fe||{})[B.o]=B.w;addLog(`${PROV_DEF[pi].city}: ${festName(B.o,B.w)} fertig.`,true,'good');}}});
-  for(const k in S.sieges||{}){const ti=+k,s=siegeAt(ti);if(!s||festVon(ti).tor!=='ausfall')continue;const a=getArmy(s.aid);if(a)for(const u of a.units)u.men=Math.max(1,Math.round(u.men*.95));}}
+  for(const k in S.sieges||{}){const ti=+k,s=siegeAt(ti);if(!s||festVon(ti).tor!=='ausfall'||s.ausT===S.turn)continue;const a=getArmy(s.aid);if(a)for(const u of a.units)u.men=Math.max(1,Math.round(u.men*.95));}}
 {const _e=epSysRound;epSysRound=function(){const r=_e.apply(this,arguments);try{festRunde();}catch(e){console.warn('Festung',e);}return r;};}
 {const _g=garMax;garMax=function(pi){const v=_g(pi);if(!festAn())return v;const i=festVon(pi).innen;return i==='zeughaus'?Math.round(v*1.25):v;};}
 {const _f=fortMul;fortMul=function(pi){return _f.apply(this,arguments)*(1+.06*festCode(pi).length);};}
