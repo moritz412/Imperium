@@ -132,10 +132,8 @@ const OAS_EP_CITY={
  aceh:[null,null,"Lamuri","Kutaraja","Kutaraja"],majapahit:[null,"Kanjuruhan","Medang","Trowulan","Surabaya"],sunda:[null,"Tarumanagara","Sunda Kelapa","Banten","Batavia"],
  brunei:[null,null,"Po-ni","Brunei","Brunei"],luzon:[null,null,"Tondo","Maynila","Manila"]};
 Object.assign(EP_CITY,OAS_EP_CITY);
-// Städtenamen wandeln sich mit den Epochen. Heißt die Provinz wie ihre Stadt, wandert der Provinzname mit.
+// Städtenamen je Epoche; Landschaften, Provinzen und die Namensfunktion: 016b_ortsnamen.js
 function epCity(id,e){const L=EP_CITY[id];if(!L)return null;let n=null;for(let k=0;k<=e&&k<L.length;k++)if(L[k])n=L[k];return n;}
-function applyEpochNames(){if(typeof S==='undefined'||!S)return;const e=ep();try{LOCIDX=null;}catch(x){}PROV_DEF.forEach((d,i)=>{if(d.city0==null){d.city0=d.city;d.name0=d.name;}const n=epCity(d.id,e)||d.city0;d.city=n;d.name=d.name0===d.city0?n:d.name0;
-  try{const el=PLAB[i];if(el&&el.childNodes[1]&&el.childNodes[1].nodeType===3&&el.childNodes[1].textContent!==d.name)el.childNodes[1].textContent=d.name;}catch(x){}});}
 function applyEpochLook(){needRender=3;try{syncTowns();}catch(e){console.warn('Siedlungen',e);}try{document.body.dataset.ep=ep();if(!document.getElementById('mapVig')){const v=document.createElement('div');v.id='mapVig';const gl=document.getElementById('gl');(gl&&gl.parentNode?gl.parentNode:document.body).insertBefore(v,gl?gl.nextSibling:null);}}catch(e){}ROADSIG='x';try{syncRoads();}catch(e){}try{applyEpochNames();}catch(e){console.warn('Namen',e);}try{scenNames();}catch(e){}
   const E=EPOCHS[ep()].look,haze=new THREE.Color(E.bg).lerp(new THREE.Color('#c2d4de'),0.8);
   scene.background.copy(haze);scene.fog.color.copy(haze);TMAT.uniforms.fogCol.value.copy(haze);

@@ -56,7 +56,7 @@ const KINGDOM={},KREG={};
 KGDEF.forEach(([id,n,rs])=>{const r=rs.filter(x=>REG[x]);if(!r.length)return;KINGDOM[id]={id,n,r};r.forEach(x=>KREG[x]=id);});
 REGION_LIST.forEach(R=>{if(!KREG[R.id]){KINGDOM['k_'+R.id]={id:'k_'+R.id,n:R.name,r:[R.id]};KREG[R.id]='k_'+R.id;}});
 const KLIST=Object.values(KINGDOM);
-function kName(K){K=typeof K==='string'?KINGDOM[K]:K;return Array.isArray(K.n)?K.n[ep()]:K.n;}
+function kName(K){K=typeof K==='string'?KINGDOM[K]:K;if(K.id.startsWith('k_'))return REG[K.r[0]].name;return Array.isArray(K.n)?K.n[ep()]:K.n;}
 const RANK_N=[['Fürst','Fürstin'],['Herzog','Herzogin'],['König','Königin'],['Kaiser','Kaiserin']],RANK_REALM=['Fürstentum','Herzogtum','Königreich','Kaiserreich'],RANK_ICO=['◇','◆','♛','♚'];
 // Herrschertitel und Reichsformen je Kulturkreis und Epoche (vier Rangstufen). „Kaiser“ in Europa nur für Rom-, Byzanz- und Reichsnachfolger
 const EMP_PID=new Set(['westrom','ostrom','byzanz','rhomaeer','hrr','habsburg','oesterreich','frankreich_kaiser','russland']);

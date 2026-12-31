@@ -13,8 +13,8 @@ function scenChoice2(act){const Z=S.scen,f=S.player;if(!Z)return;try{scenChoice3
 
 /* ===================== ZWEITE SIEDLUNGEN: neue Städte beim Epochenwechsel ===================== */
 // Je Provinz höchstens eine zweite Stadt: entweder eine Neugründung oder die alte Stadt, wenn die Hauptstadt der Provinz eine neue ist.
-const TOWNS={ubier:[1,'Aachen'],insubrien:[1,'Pavia'],byzacena:[1,'Kairouan'],venetien:[2,'Padua'],volubilis:[2,'Fes'],arretium:[2,'Florenz'],pannonien:[2,'Pressburg'],hedschas:[2,'Dschidda'],
-  carpetaner:[3,'Toledo'],svear:[3,'Uppsala'],semnonen:[3,'Brandenburg'],friesen:[3,'Utrecht'],langobarden_g:[3,'Lübeck'],ilmen:[4,'Nowgorod'],olbia:[4,'Otschakow']};
+const TOWNS={ubier:[1,'Aachen'],insubrien:[1,'Pavia'],byzacena:[2,'Sousse'],venetien:[2,'Padua'],volubilis:[2,'Meknes'],arretium:[2,'Arezzo'],pannonien:[2,'Pressburg'],hedschas:[2,'Dschidda'],
+  carpetaner:[3,'Toledo'],svear:[3,'Uppsala'],semnonen:[3,'Brandenburg'],friesen:[3,'Utrecht'],nordalbingien:[2,'Lübeck'],ilmen:[4,'Nowgorod'],olbia:[4,'Otschakow']};
 function townOf(pi){const d=PROV_DEF[pi],T=d&&TOWNS[d.id];return T&&S&&ep()>=T[0]&&isAct(pi)?T[1]:null;}
 const TOWNG=new THREE.Group(),TOWNL=[];let TOWNSIG='';
 function townGeo(seed){const P=[],wall='#cdbb9a',roof='#8a5a3c',dk='#5a4a3a';let s=seed;const r=()=>{s=(s*9301+49297)%233280;return s/233280;};

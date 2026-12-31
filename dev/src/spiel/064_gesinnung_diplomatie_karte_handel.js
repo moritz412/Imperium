@@ -70,6 +70,7 @@ let LOCIDX=null;
 function locIndex(){if(LOCIDX)return LOCIDX;const L=[];PROV_DEF.forEach((d,i)=>{L.push([d.name,i]);if(d.city&&d.city!==d.name)L.push([d.city,i]);});L.sort((a,b)=>b[0].length-a[0].length);return LOCIDX=L;}
 function logLoc(t){if(!t)return null;for(const[n,i]of locIndex())if(n.length>=4&&t.includes(n)&&isAct(i)&&isKnown(i))return i;
   for(const R of REGION_LIST)if(t.includes(R.name)){const i=R.provs.find(j=>isAct(j)&&isKnown(j));if(i!=null)return i;}
+  for(const[n,i]of ortAlt())if(n.length>=4&&t.includes(n)&&isAct(i)&&isKnown(i))return i;
   if(typeof KLIST!=='undefined')for(const K of KLIST){const n=kName(K);if(n&&n.length>=4&&t.includes(n)){const i=K.r.flatMap(r=>REG[r].provs).find(j=>isAct(j)&&isKnown(j));if(i!=null)return i;}}
   for(const f of PLAYABLE){if(!S.fac[f]||!alive(f))continue;const nm=FACTIONS[f].name;if(nm&&nm.length>=4&&t.includes(nm)){const c=capitalOf(f);if(c!=null&&isKnown(c))return c;}}return null;}
 function logLi(e,strong){const loc=logLoc(e.t);return`<li class="${strong?e.k:''}"><span>${fmtYear(e.y)}</span>${strong?`<b>${esc(e.t)}</b>`:esc(e.t)}${loc!=null?`<button class="jump" data-jump="${loc}" aria-label="Auf der Karte zeigen" title="${esc(PROV_DEF[loc].name)} zeigen">📍</button>`:''}</li>`;}
