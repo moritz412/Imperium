@@ -1,0 +1,5 @@
+mit  {"n":48,"siege":24,"verlA":17.9,"verlB":16.7,"anteil":50.5}
+ohne {"n":48,"siege":25,"verlA":16.4,"verlB":17.2,"anteil":49.6}
+PASS frankreich Epoche 2: Verlustanteil mit Kniff höchstens 5 Punkte anders  {"mit":{"n":48,"siege":24,"verlA":17.9,"verlB":16.7,"anteil":50.5},"ohne":{"n":48,"siege":25,"verlA":16.4,"verlB":17.2,"anteil":49.6}}
+KNIFF 1/1
+ENDE 0 nach 292 s
