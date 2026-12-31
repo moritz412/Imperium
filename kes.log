@@ -1,0 +1,7 @@
+PASS Umstellt, Mut gebrochen: kämpft weiter (Seite 0)  {"kes":6,"txt":"im Kessel","state":"kampf","moral":0}
+PASS Umstellt (Seite 1) genauso  {"kes":6,"txt":"im Kessel","state":"kampf","moral":0}
+PASS Ein Gegner, Weg frei: flieht  {"kes":0,"txt":"","state":"flieht","fl":7}
+PASS Fluss im Rücken: kein Fluchtweg  {"f":2.1058006809911816,"w":{"kes":6,"txt":"im Kessel","state":"kampf","moral":0}}
+PASS keine Fehler  []
+5/5
+ENDE 0 nach 65 s
