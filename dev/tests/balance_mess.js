@@ -44,6 +44,7 @@ async function arbeiter(b){let p=null,zahl=0;const zu=async()=>{if(p)await frist
  while(Q.length&&Date.now()-T0<BUDGET){const f=Q.shift();const t0=Date.now();
   try{if(zahl>=PRO_SEITE)await zu();if(!p)p=await frist(seite(b),270000,'Laden');zahl++;await frist(p.evaluate(async f=>{let h=7;for(const c of f.k)h=h*31+c.charCodeAt(0)|0;_saat(h+f.saat*1009+(f.ep||0)*77);const S=SCHLACHT;if(S.phase==='schlacht')S.neu();
     const ok=await S.gefecht(f.g||{id:f.k+f.saat,n:'Messung',seiten:['A','B'],text:'',umgebung:'keine',einheiten:f.e});if(!ok)throw new Error('Gefecht nicht geladen');
+    if(f.fest){await new Promise(r=>setTimeout(r,3000));_saat(h*5+f.saat*31+(f.ep||0));S.neu();}   // Aufstellung neu und am Stück: beim Laden verbrauchen Nebenläufe Zufallszahlen
     S.kiSeiten(!!f.ki[0],!!f.ki[1]);if(f.ki[0])S.units.forEach(u=>S.haltung(u.i,'angreifen'));/* Seite 0 steht sonst auf „halten“ und setzt nicht nach */if(f.halt)S.units.forEach(u=>S.haltung(u.i,'halten'));if(f.halt1)S.units.forEach(u=>u.side&&S.haltung(u.i,'halten'));_saat(h*3+f.saat*7919+(f.ep||0)*77);S.start();
     if(f.flucht)S.units[0].morale=0;
     window.DG=window._DG?{}:0;window._m={fest:f.fest?h*13+f.saat*101+(f.ep||0):0,schritt:0,lk:0,la:null,z0:-1,t0:0,k0:null,U:S.units.map(()=>({w:null,f:null,ge:0,g0:0,nf:0,kes:0})),wl:[],gk:0,wn:0,nm:0};},f),90000,'Aufbau');

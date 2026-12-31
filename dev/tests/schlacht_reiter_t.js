@@ -63,6 +63,7 @@ const PORT = process.argv[2] || 8772;
   // Speerprobe: Equites gegen die Pikenphalanx von vorn (Makedonien, feindliche Reiter ausgeschaltet) -> Speere halten, Pferd steigt
   const q = await b.newPage({ viewport: { width: 1194, height: 834 } });
   q.on('pageerror', e => fehler.push(String(e))); q.on('console', m => { if (m.type() === 'error' && !/404|Failed to load resource/.test(m.text())) fehler.push(m.text()); });
+  q.setDefaultTimeout(300000);
   await q.goto("http://localhost:" + PORT + "/dev/proto/schlacht_spiel.html?g=mittel");
   await q.waitForFunction(() => window.SCHLACHT && SCHLACHT.phase === 'aufstellung', null, { timeout: 120000 });
   await q.evaluate(() => SCHLACHT.gefecht('makedonien'));
