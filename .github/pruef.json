@@ -1,0 +1,1 @@
+[{"n": "w4", "c": "TEILE=w node -r ./cloud.js enge_t.js"}, {"n": "w5", "c": "TEILE=w node -r ./cloud.js enge_t.js"}, {"n": "f1", "c": "TYPEN=asien node -r ./cloud.js feldlager_t.js"}, {"n": "f3", "c": "TYPEN=asien node -r ./cloud.js feldlager_t.js"}]
