@@ -214,7 +214,7 @@ function titlesHtml(){const f=S.player,r=facRank(f),t=titlesOf(f),cap=armyCap(f)
   if(rows.length)h+=`<div class="reglist">${rows.slice(0,6).map(x=>x.html).join('')}</div><details class="mehr"><summary>So steigst du auf</summary><p class="note">Zahl = gehaltene Herzogtümer von den nötigen für die Krone. Ein Herzogtum erhältst du ab 60 % der Orte einer Provinz.</p>`;
   h+=`${rows.length?'':'<details class="mehr"><summary>So steigst du auf</summary>'}<p class="note"><b>Aufstieg:</b> ${rankName(f,1)}: eine Provinz zu 60 % halten → +1 Heer. ${rankName(f,2)}: Mehrheit der Herzogtümer eines Königreichs → +2 Heere, Amt Diplomat. ${rankName(f,3)}: zwei Kronen (oder eine Krone und sechs Herzogtümer) → +4 Heere, Amt Heermeister, Steuern +5 %. Dazu kommt je sechs Orte ein weiteres Heer.</p></details>`;
   return h;}
-function showRankNews(cb){const N=S.rankNews;if(!N){cb&&cb();return;}S.rankNews=null;const f=S.player,up=N.to>N.from;
+function showRankNews(cb){const N=S.rankNews;if(!N||nachWechsel(1)){cb&&cb();return;}S.rankNews=null;const f=S.player,up=N.to>N.from;
   showModal(`<div class="rankup ${up?'up':'down'}"><span class="rkcrown big">${RANK_ICO[N.to]}</span><h2>${up?'Aufstieg':'Abstieg'}: ${esc(mainTitle(f))}</h2>
     <p>${up?`Dein Reich gilt nun als ${realmName(f,N.to)}.`:`Dein Reich gilt nur noch als ${realmName(f,N.to)}.`}</p><p class="note">${RANK_FX[N.to].txt}. Heere im Feld: ${armyCount(f)} von ${armyCap(f)}.</p></div>`,
     [{label:'Weiter',cls:'primary',fn:()=>cb&&cb()}]);AUDIO.sfx(up?'win':'lose');}

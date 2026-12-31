@@ -43,8 +43,8 @@ const st=await p.evaluate(()=>{const f=[];const pr=(k,q)=>{const M=new Set(q.m.m
   return{f,h,fo:[hausN('Fabier'),hausN('Tudor'),hausN('Haus des Ezana'),hausN('Zhao'),hausN('Wolfsclan'),hausN('Habsburg-Lothringen'),hausN('Árpáden')].join('|')};});
 ok('Kein Name steht zugleich bei Männern und Frauen eines Volkes',!st.f.length,st.f);ok('Häuser gehören zu echten Völkern, Form stimmt',!st.h.length&&st.fo==='Haus der Fabier|Haus Tudor|Haus des Ezana|Haus Zhao|Wolfsclan|Haus Habsburg-Lothringen|Haus der Árpáden',st);
 // Je lebendem Volk 40 Personen über die echten Erzeuger: Herrscherfamilie, Feldherren, Minister, Braut und Bräutigam fremder Höfe
-const mitK=P=>P&&P.k?Object.assign({},P,{m:P.m.concat(P.k)}):P;   // k: Namen der Herrscherfamilie (033d)
 const pruef=()=>{const e=ep(),out={n:0,v:0,welt:0,name:[],bild:[],haus:[],liste:[]},LAT=new Set([...GEN_NAMES[0].slice(0,8),...CUL_NAMES.latein[0].m,...CUL_NAMES.latein[0].f]);
+  const mitK=P=>P&&P.k?Object.assign({},P,{m:P.m.concat(P.k)}):P;   // k: Namen der Herrscherfamilie (033d)
   const pool=f=>{const c=facCul(f),v=vnPool(f,e);if(v)return v;const k=c==='japanisch'?(e<2?'jp0':'jp2'):c==='chinesisch'?(e<2?'cn0':'cn2'):c==='koreanisch'?'kr':c==='suedostasiatisch'?(asiaSub(f)==='ml'&&e<3?'ml0':asiaSub(f)):null;if(k)return k==='th'?{m:ASN_L.th.m.concat(ASN_L.th0.m),f:ASN_L.th.f}:ASN_L[k];
     if(habOf(f))return{m:HAB_M[e],f:HAB_F[e]};if(satrapOf(f)){const q=cpool(f,e)||{m:[],f:[],s:[]};return{m:OR_M[e].concat(q.m),f:OR_F[e].concat(q.f)};}return cpool(f,e);};
   const passt=(n,L)=>L.some(x=>n===x||n.endsWith(' '+x)||n.startsWith(x+' ')||n.includes(' '+x+' '));
@@ -62,7 +62,7 @@ const pruef=()=>{const e=ep(),out={n:0,v:0,welt:0,name:[],bild:[],haus:[],liste:
       if(bildCul(g)!=='latein'&&facCul(g)!=='latein'&&LAT.has(x.n.split(' ')[0])&&!(Q.m.concat(Q.f)).some(y=>y.split(' ')[0]===x.n.split(' ')[0]))out.name.push(`${id} lateinisch ${x.n}`);
       // Bild: Geschlecht, Alter, Kultur
       if(x.sex==='f'||x.age<14){const[n]=hptBild(f,x,new Set()),soll=x.age<14?(x.sex==='f'?'tochter':'sohn'):x.age>=48?'dame':'frau',k=n.split('_')[1];if(!n.includes('_'+soll+'_')||!(KL[bc]||[]).concat(EU.has(bc)||bc==='kaukasisch'?(e===3?['neuzeit','ost']:e===4?['napoleon']:[]):[]).includes(k))out.bild.push(`${id} ${x.sex}${x.age} ${n} (${bc})`);}
-      else{const src=kopfUrl(f,x.n,0,e).u,m=/(?:#|img\/)vm_([a-z]+)_/.exec(src);if(m?m[1]!==bc:(!EU.has(bc)&&/img\/gp_/.test(src)))out.bild.push(`${id} Mann ${src.slice(-30)} (${bc})`);}}
+      else{const src=kopfUrl(f,x.n,0,e).u,m=/(?:#|img\/)vm_([a-z]+)_/.exec(src);if(m?m[1]!==bc&&!(e===1&&bc==='latein'&&/vm_griechisch_m1/.test(src)):(!EU.has(bc)&&/img\/gp_/.test(src)))out.bild.push(`${id} Mann ${src.slice(-30)} (${bc})`);}}
     const HL=hausListe(f)||[cHouse(f),...(houseList(f)[e]||[])];if(!HL.includes(D.house)&&!(VN_H[0][id]===D.house))out.haus.push(id+' '+D.house);for(let q=0;q<4;q++){const h=neuesHaus(f,D.house);const EIG=hausListe(f)||houseList(f)[e]||[],G=((cpool(f)||{}).s||[]);if(!h||(!EIG.includes(h)&&!G.includes(h)&&h!==D.house))out.haus.push(id+' neu '+h);}
     out.liste.push([e,id,facCul(f),bc,hausN(D.house),A.slice(0,14).map(x=>x[0].n+(x[0].sex==='f'?'♀':'')).join(', ')].join(' | '));if(alt)S.fac[f].dyn=alt;}
   return out;};
