@@ -114,6 +114,7 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
   2. Reiter werden unterwegs abgefangen: `kampfTick` (015) wertet jeden Feind unter 6 m als Kontakt, auch wenn er nicht das Ziel ist.
   3. Schützen halten gegen Speerträger viel zu lange stand, Drücken dauert allgemein zu lange (Moralwerte MV_* in 014).
   4. Wetter in der Freien Schlacht: normal → Schnee → normal lässt den Schnee liegen (098_freie_schlacht, `freiGel`).
+- **v515 (erledigt):** UI-Etappe 2 Hof und Familie (107-109, hofneu_t)
 - **v514 (erledigt):** Speicherhaushalt iPad (speicher_ipad.md, speicher_mess, umschalt_mess)
 - **v513 (erledigt):** Weisses Schlachtfeld, Startmenue, Menueblitzer behoben (shader_t, ruhmweg_t, blitz_t)
 - **UI Etappe 2 (fertig auf Zweig `ui-etappe2`, nicht in main, nicht veroeffentlicht):** Hof als Saal mit vier Seiten, Unterseiten als Schauplaetze (107-109, hofneu_t.js). Offen: Portraets fuer Frauen und Kinder (FLUX), ev_glaubensbund hat Fahnen mit Hammer und Sichel (hier nur abgeschnitten, neu malen), Struktur-Waechter ueber der Grenze (schon auf main), aeltere Tests mit FAIL auch auf main. Naechste: Etappe 3.

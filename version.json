@@ -1,5 +1,5 @@
 {
-"version": "v295b-08f0461d1f",
+"version": "v296b-a97bbedc9f",
 "files": {
 "img/u_sheet2.webp": "95903d71f5ead29b",
 "img/boden_luft.webp": "52fb55c803c4020b",
@@ -18,7 +18,7 @@
 "img/pk_tk.json": "52efa51b1f46a1c0",
 "img/pk_p2.json": "73042cbd68eede1c",
 "img/pk_glaube.json": "cb5891808b045380",
-"img/pk_neu.json": "13ac98599f9cca25",
+"img/pk_neu.json": "6d7a4275b1122ae9",
 "img/pk_vg.json": "89ee5d07676bcdba",
 "audio/m_as.json": "d4be66492f1d00fd",
 "audio/m_eu.json": "931cc3ee4fc2f860",
@@ -1295,6 +1295,6 @@
 "proto/tex/wiese_luft.webp": "df72ada97ea33372",
 "proto/tex/ziegelmauer.webp": "bc69625ff5668b70",
 "proto/tex/ziegelmauer_n.webp": "b7686b8dbe2badee",
-"index.html": "69d3e51802922f71"
+"index.html": "c08a2814685a79fb"
 }
 }
