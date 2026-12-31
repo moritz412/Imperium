@@ -1,0 +1,18 @@
+PARTIE 4 osmanen Runden 60 Entscheidungen 5 höchstens je 10 Runden 1 Leute 6 Nachrichten 1 Abschiede schlacht,weg,alter Brüche [] Wiederholt [] Ordnung ohne/mit 7.13 7.05 Steuern -0.04% Orte mit/ohne 84 76 Fehler []
+   122 Der zweite Platz: Beim Empfang stand Berke vorn bei dir. Ruga, dein Vetter, stand weiter hinten, und trotzdem gingen am Ende mehr Gäste zu ihm. Er hat sie nicht gerufen. Er hat sie auch nicht weggeschickt.
+   132 Das Land, das er nahm: Bleda Beg hat Sewastopol genommen und ist seitdem kaum fortgeritten. Er spricht dort Recht, kennt die Ältesten beim Namen und lässt die Dächer flicken. Heute bittet er dich um Pontische Steppe. Nicht um Gold, nicht um einen Titel. Um das Land.
+   152 Zusammen unterwegs: Du hast Ruga eine Aufgabe gegeben, als er nur der Zweite war. Heute bittet er dich, Berke für eine Weile mitzunehmen. „Er soll sehen, was ein Befehl kostet“, sagt er.
+   162 Der Herr von Pontische Steppe: Du hast Bleda Beg einst Pontische Steppe gegeben. Die Wege dort sind sicher und die Speicher voll. Bei Festen nennt man zuerst seinen Namen, dann deinen. Nun lädt er dich ein, selbst nachzusehen.
+PARTIE 4 slawen Runden 60 Entscheidungen 6 höchstens je 10 Runden 1 Leute 6 Nachrichten 2 Abschiede ehre,alter Brüche [] Wiederholt [] Ordnung ohne/mit 8.70 8.77 Steuern 0.06% Orte mit/ohne 52 47 Fehler []
+   122 Der zweite Platz: Beim Empfang stand Józef vorn bei dir. Alexander, dein Neffe, stand weiter hinten, und trotzdem gingen am Ende mehr Gäste zu ihm. Er hat sie nicht gerufen. Er hat sie auch nicht weggeschickt.
+   132 Das verteilte Korn: In Baltikum und Finnland war dein Speicher voll, und die Dörfer waren leer. Dmitri Kutusow hat ihn geöffnet und alles verteilt. In deinem Namen, sagt er. Die Leute nennen seinen.
+   152 Die Pfähle am Weg: Matwei Uschakow hat in Sankt Petersburg ohne Urteil strafen lassen, zur Abschreckung, wie er sagt. Seit 29 Runden dient er dir als Feldmarschall. Er will, dass du es im Nachhinein billigst.
+   162 Ein Haus auf dem Land: Er hat dir 2 Städte erobert. Du hast ihm eine Aufgabe gegeben, als andere nur seinen Namen sahen. Alexander träumt von Obstbäumen und ruhigen Morgen. Er bittet um seinen Abschied in Ehren.
+PARTIE 4 belger Runden 60 Entscheidungen 6 höchstens je 10 Runden 1 Leute 6 Nachrichten 2 Abschiede ehre,weg Brüche [] Wiederholt [] Ordnung ohne/mit 8.79 8.70 Steuern -0.04% Orte mit/ohne 38 32 Fehler []
+PARTIE 4 zhao Runden 60 Entscheidungen 6 höchstens je 10 Runden 1 Leute 6 Nachrichten 1 Abschiede - Brüche [] Wiederholt [] Ordnung ohne/mit 10.36 10.26 Steuern -0.04% Orte mit/ohne 28 28 Fehler []
+PARTIE 4 briten Runden 60 Entscheidungen 6 höchstens je 10 Runden 1 Leute 6 Nachrichten 1 Abschiede weg Brüche [] Wiederholt [] Ordnung ohne/mit 8.84 8.79 Steuern -0.04% Orte mit/ohne 30 33 Fehler []
+PARTIE 4 iberer Runden 60 Entscheidungen 5 höchstens je 10 Runden 1 Leute 6 Nachrichten 1 Abschiede weg,alter Brüche [] Wiederholt [] Ordnung ohne/mit 9.97 9.90 Steuern 0.00% Orte mit/ohne 26 19 Fehler []
+SUMME Epoche 4 {"je10":0.94,"max10":1,"minAbstand":10,"leute":6,"nachrichtenJePartie":1.3,"abschiede":10,"brueche":0,"ohneZweiZeichen":0,"wiederholt":0,"ordnungOhne":8.96,"ordnungUnterschied":-0.051,"steuernProzent":-0.02,"verglOrdnung":[[7.05,6.89],[8.77,9.19],[8.7,10.05],[10.26,10.22],[8.79,9.59],[9.9,10.14]],"verglSteuern":[[5476,4966],[1876,1674],[2440,2096],[2850,2726],[1407,1623],[1613,1424]]}
+ARTEN ke_buch_1 3, pe_bruder 2, pe_prov 2, ke_gesandt_1 2, pe_grau1 2, pe_ehr_land 2, pe_lehrer 2, ke_weber_1 2, pe_streit 2, pe_streit_b 2, pe_haus 2, pe_bruder_a 1, pe_prov_a 1, pe_korn 1, ke_buch_2a 1, pe_lehrer_f3 1, pe_heir_bue 1, ke_weber_2b 1, pe_kom_sp 1, pe_amt_oa 1, ke_buch_2b 1, pe_grau_gen 1
+FEHLER []
+ENDE 0 nach 1105 s

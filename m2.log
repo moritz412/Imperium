@@ -1,0 +1,18 @@
+PARTIE 2 bithynien Runden 60 Entscheidungen 5 höchstens je 10 Runden 1 Leute 6 Nachrichten 1 Abschiede alter Brüche [] Wiederholt [] Ordnung ohne/mit 9.40 9.47 Steuern 0.06% Orte mit/ohne 45 69 Fehler []
+   62 Der Rat des Alten: Alexios Phokas hat dich als Kind lesen gelehrt. Heute wartet er, bis alle gegangen sind. „Im Krieg mit dem Bulgarischen Reich gewinnst du vielleicht ein Stück Land“, sagt er. „Zähl vorher, wen du dafür begräbst.“
+   72 Das Land, das er nahm: Manuel Laskaris hat Pelusion genommen und ist seitdem kaum fortgeritten. Er spricht dort Recht, kennt die Ältesten beim Namen und lässt die Dächer flicken. Heute bittet er dich um Ägypten. Nicht um Gold, nicht um einen Titel. Um das Land.
+   92 Ein ruhiger Morgen: Mit dem Bulgarischen Reich ist Ruhe, seit du auf Alexios Phokas gehört hast. Heute bringt er einen jungen Mann mit, kaum zwanzig. „Den hättest du sonst nie kennengelernt“, sagt er.
+   102 Das Standbild: Er hat dir eine Stadt erobert. Georgios Kurkuas hat bereits einen Bildhauer bestellt. Fehlt nur deine Erlaubnis, das Werk in Kassandreia aufzustellen, und das Geld dafür.
+PARTIE 2 buganda Runden 60 Entscheidungen 6 höchstens je 10 Runden 1 Leute 6 Nachrichten 2 Abschiede weg,alter Brüche [] Wiederholt [] Ordnung ohne/mit 8.78 8.85 Steuern 0.06% Orte mit/ohne 49 51 Fehler []
+   62 Wer zu dir durchkommt: Wer dich sprechen will, fragt inzwischen zuerst Schadschar ad-Durr, deine Base. Sie hört zu, sortiert aus und irrt sich selten. Deine Räte nennen das Anmaßung. Die Bittsteller nennen es Glück.
+   72 Das Land, das er nahm: Ahmad az-Zahiri hat Isfahan genommen und ist seitdem kaum fortgeritten. Er spricht dort Recht, kennt die Ältesten beim Namen und lässt die Dächer flicken. Heute bittet er dich um Persien. Nicht um Gold, nicht um einen Titel. Um das Land.
+   92 Verlassene Höfe: Harun ibn al-Furat zählt auf, wie viele Höfe um Kyrene leer stehen. Seit 30 Runden hält er Africa für dich. Ohne Wachen, sagt er, ziehen die Nächsten auch.
+   102 Wem gehört Isfahan?: Am Feuer fragt ein Soldat, wem Isfahan eigentlich gehört. Einer lacht, die anderen sehen zu Ahmad az-Zahiri hinüber. Er hat das Gerücht nicht gestreut. Er hat es auch nicht verboten.
+PARTIE 2 belger Runden 60 Entscheidungen 5 höchstens je 10 Runden 1 Leute 6 Nachrichten 1 Abschiede alter,alter,alter Brüche [] Wiederholt [] Ordnung ohne/mit 8.82 8.74 Steuern -0.07% Orte mit/ohne 29 35 Fehler []
+PARTIE 2 sparta Runden 60 Entscheidungen 6 höchstens je 10 Runden 1 Leute 6 Nachrichten 2 Abschiede ehre,weg,schlacht Brüche [] Wiederholt [] Ordnung ohne/mit 10.77 10.65 Steuern -0.02% Orte mit/ohne 34 33 Fehler []
+PARTIE 2 germanen Runden 60 Entscheidungen 6 höchstens je 10 Runden 1 Leute 6 Nachrichten 3 Abschiede alter Brüche [] Wiederholt [] Ordnung ohne/mit 7.67 7.71 Steuern 0.10% Orte mit/ohne 24 18 Fehler []
+PARTIE 2 dakier Runden 60 Entscheidungen 6 höchstens je 10 Runden 1 Leute 6 Nachrichten 1 Abschiede schlacht,alter Brüche [] Wiederholt [] Ordnung ohne/mit 8.09 7.91 Steuern -0.03% Orte mit/ohne 8 17 Fehler []
+SUMME Epoche 2 {"je10":0.94,"max10":1,"minAbstand":10,"leute":6,"nachrichtenJePartie":1.7,"abschiede":12,"brueche":0,"ohneZweiZeichen":0,"wiederholt":0,"ordnungOhne":8.92,"ordnungUnterschied":-0.032,"steuernProzent":0.03,"verglOrdnung":[[9.47,8.3],[8.85,9.95],[8.74,7.89],[10.65,9.1],[7.71,7.59],[7.91,8.85]],"verglSteuern":[[1862,2172],[2113,2124],[1054,1158],[1044,1001],[563,478],[350,484]]}
+ARTEN pe_prov 5, pe_lehrer 3, ke_bank_1 3, pe_waise 3, pe_haus 2, pe_ruhe_gov 2, ke_buch_1 2, pe_bruder 2, ke_gesandt_1 2, pe_lehrer_f1 1, pe_eitel_bild 1, pe_prov_c 1, pe_eitel_lied 1, pe_schueler 1, ke_bank_2b 1, pe_korn 1, ke_gesandt_2c 1, pe_prov_a 1, pe_ehr_land 1
+FEHLER []
+ENDE 0 nach 618 s

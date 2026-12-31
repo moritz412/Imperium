@@ -1,0 +1,8 @@
+PASS Takt, Antwort erfüllen: höchstens eine Entscheidung je 10 Runden, Personen und Ketten zusammen  {"runden":120,"pe":8,"ke":2,"min":10,"max":6,"verschieden":9,"folge":"43:amt_rom:4:e:0:treu 83:ehr_land:8:e:0:treu 113:amt_mit:18:e:0:treu","rival":0,"buch":["ehre","alter","alter","alter","ehre","alter","alter"],"err":[]}
+PASS Takt, Antwort vertrösten: höchstens eine Entscheidung je 10 Runden, Personen und Ketten zusammen  {"runden":120,"pe":8,"ke":3,"min":10,"max":6,"verschieden":9,"folge":"53:ruhe1:13:v:1: 83:eitel_bild:13:v:2:rival","rival":0,"buch":["alter","alter","alter","alter","alter"],"err":[]}
+PASS Takt, Antwort vertrösten: höchstens eine Entscheidung je 10 Runden, Personen und Ketten zusammen  {"runden":120,"pe":8,"ke":3,"min":10,"max":6,"verschieden":10,"folge":"53:amt_mit:5:v:1: 83:zorn1:5:v:2:rival 103:riv_brief:5:v:2:rival","rival":1,"buch":["alter","alter","verrat","alter"],"err":[]}
+PASS Takt, Antwort ablehnen: höchstens eine Entscheidung je 10 Runden, Personen und Ketten zusammen  {"runden":120,"pe":8,"ke":4,"min":10,"max":6,"verschieden":11,"folge":"53:heir_adel:5:a:0:","rival":0,"buch":["alter","alter","alter","alter"],"err":[]}
+PASS Vertrösten führt zur Rivalen-Szene (zwei Läufe zusammen)  1
+PASS keine Fehler  []
+6/6
+ENDE 0 nach 202 s
