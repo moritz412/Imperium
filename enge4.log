@@ -1,0 +1,9 @@
+PASS Antike Rom Stufe 1 bresche: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[39.5,54.5,60],"an":[84,106,112.5],"weg":62,"steht":0,"inWand":0,"inein":0,"br":[10,10,10],"markt":[0,60]}
+PASS Antike Rom Stufe 1 tor: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[19.5,30.5,40],"an":[47,57.5,67],"weg":52,"steht":0,"inWand":0,"inein":0,"br":[10,10,10],"markt":[0,60]}
+PASS Mittelalter Stufe 2 bresche: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[30,46.5,52.5],"an":[137,144.5,155],"weg":65,"steht":0,"inWand":0,"inein":0,"br":[10,10,10],"markt":[0,66]}
+PASS Mittelalter Stufe 2 tor: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[20,31,41],"an":[52.5,65,75.5],"weg":58,"steht":0,"inWand":0,"inein":0,"br":[10,10,10],"markt":[0,66]}
+PASS Mittelalter Stufe 3 bresche: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[32,48,54.5],"an":[157.5,150,156.5],"weg":67,"steht":0,"inWand":0,"inein":0,"br":[10,10,10],"markt":[0,67]}
+PASS Mittelalter Stufe 3 tor: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[20.5,31,41],"an":[55,68,77],"weg":59,"steht":0,"inWand":0,"inein":0,"br":[10,10,10],"markt":[0,67]}
+FEHLER []
+6/6
+ENDE 0 nach 112 s
