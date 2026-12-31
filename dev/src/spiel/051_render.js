@@ -349,8 +349,8 @@ const TF=STIMMUNG+`uniform sampler2D map,pid,pal,det,aux,bod,luft,berg;uniform f
               c2=mix(c2,p.rgb*(0.55+0.6*g)+0.04,0.32*gl);c2=mix(c2,p.rgb*1.22+0.07,0.97*bd);c2=mix(c2,mix(vec3(0.05,0.04,0.03),p.rgb*0.3,0.3),0.92*ln);
             }else{vec4 rp=regAt(own),rq=regAt(nb);
               if(abs(rp.r-rq.r)>0.002){float kd=abs(rp.g-rq.g)>0.002?1.0:0.0;   // Provinzgrenze (im Spiel „Provinz“ = REGION_LIST)
-                if(uEp>0.5){float w=clamp((2.0+0.8*kd)*fwidth(dd),0.12,0.42+0.16*kd),ln=1.0-smoothstep(w-aa,w+aa,dd),hl=(1.0-smoothstep(2.0-aa,2.0+aa,dd))*(1.0-ln);
-                  c2=mix(c2,vec3(0.09,0.075,0.055),(0.76+0.12*kd)*ln);c2=mix(c2,c2*1.14+0.05,0.34*hl);}
+                if(uEp>0.5){float w=clamp((2.7+0.9*kd)*fwidth(dd),0.18,0.58+0.16*kd),ln=1.0-smoothstep(w-aa,w+aa,dd),r=clamp(w+2.6*fwidth(dd),w+0.2,2.2),hl=(1.0-smoothstep(r-aa,r+aa,dd))*(1.0-ln);
+                  c2=mix(c2,vec3(0.90,0.83,0.64),0.50*hl);c2=mix(c2,vec3(0.085,0.065,0.045),(0.88+0.08*kd)*ln);}   // dunkler Kern, heller Saum: auf Wald und Feld lesbar
                 else{float w=clamp((0.9+0.6*kd)*fwidth(dd),0.05,0.22+0.14*kd),ln=1.0-smoothstep(w-aa,w+aa,dd);c2=mix(c2,vec3(0.14,0.12,0.09),(0.28+0.18*kd)*ln);}}
               else if(uEp>0.5){float wf2=clamp(0.8*fwidth(dd),0.03,0.20),ln=1.0-smoothstep(wf2*0.5,wf2+aa*0.6,dd);c2=mix(c2,vec3(0.16,0.14,0.10),0.20*ln);}   // Ortsgrenze tritt zurück
               else{float wf2=clamp(1.7*fwidth(dd),0.07,0.34),ln=1.0-smoothstep(wf2-aa,wf2+aa,dd),hl=(1.0-smoothstep(1.6-aa,1.6+aa,dd))*(1.0-ln);
