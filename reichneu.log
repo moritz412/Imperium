@@ -1,0 +1,62 @@
+PASS Lage links: bis zu drei Karten, Zahl der übrigen stimmt
+PASS Lage links: alle Knöpfe im Bild, treffbar, ab 44 px
+PASS „weitere“ öffnet die ganze Lage
+PASS ✕ → Karte
+PASS Bei Auswahl nur die kleine Marke
+PASS Reich öffnet die Karte
+PASS Karte: Statthalter und Ziele, keine Regionsliste, keine Mächte; „Ordnung“ statt „Stimmung“
+PASS Region antippen → eine Seite
+PASS Region: Statthalter, fünf Bestimmungen und die Orte auf einer Seite
+PASS Region, Wahl: alle Knöpfe im Bild, treffbar, ab 44 px
+PASS Region → Statthalter ernennen
+PASS ✕ → Region
+PASS Bestimmung gewählt, Ausbau läuft, Gold bezahlt
+PASS Seite bleibt
+PASS Region, Ausbau: alle Knöpfe im Bild, treffbar, ab 44 px
+PASS Ausbau abbrechen
+PASS Zum Hauptort machen auf der Seite
+PASS Seite bleibt
+PASS Region, Bestimmung: alle Knöpfe im Bild, treffbar, ab 44 px
+PASS Anders bestimmen zeigt die Wahl
+PASS Lieber nicht → Stand
+PASS ✕ → Karte Reich
+PASS Kartenansicht sauber
+PASS ✕ → Spielkarte
+PASS Kartenfarben zurück
+FAIL Hauptort: alle Knöpfe im Bild, treffbar, ab 44 px  {"tot":[],"raus":[],"klein":["Anlegen · 155 Gold · 3 Runden 240x42"],"eng":[]}
+PASS Nebenort: alle Knöpfe im Bild, treffbar, ab 44 px
+PASS Gleiche Plätze für Zustand, Bauten, Aufgabenzeile, Auswahlfeld
+PASS Auf beiden Seiten Aufgabe und Marke
+PASS Marke am Nebenort führt zum Hauptort
+PASS Ziele als Schauplatz
+PASS Zwei Siegziele mit Stand
+PASS Ziele: alle Knöpfe im Bild, treffbar, ab 44 px
+PASS Diese Zeit
+PASS Diese Zeit: alle Knöpfe im Bild, treffbar, ab 44 px
+PASS ✕ → Ziele
+PASS ✕ → Karte Reich
+PASS Gold → Schatzkammer
+PASS Zwei Seiten: Schatzkammer, Handel
+PASS Schatzkammer: alle Knöpfe im Bild, treffbar, ab 44 px
+PASS Anleihe fragt nach
+PASS Anleihe aufgenommen
+PASS zurück in der Schatzkammer
+PASS Münze abwerten fragt nach
+PASS Abbrechen → Schatzkammer
+PASS Alle Posten
+PASS Posten: alle Knöpfe im Bild, treffbar, ab 44 px
+PASS ✕ → Schatzkammer
+PASS Handel
+PASS Handel: alle Knöpfe im Bild, treffbar, ab 44 px
+PASS ✕ → Schatzkammer
+PASS Eine Seite je Ware
+PASS Drei Wege nebeneinander
+PASS Ware: alle Knöpfe im Bild, treffbar, ab 44 px
+PASS Liefervertrag auf der Warenseite
+PASS Kündigen
+PASS „Besorgen“ führt auf dieselbe Seite
+PASS Ware antippen
+PASS ✕ → Schatzkammer
+PASS Keine Skriptfehler
+REICHNEU 59/60
+ENDE 0 nach 350 s
