@@ -1,0 +1,36 @@
+R {"sieg":"A","s0":0,"t":155,"bruch":9,"nah":8.8,"erst":"B","va":0.095,"vb":0.144,"satz":"volk","ep":2,"k":"byzanz-abbasiden","saat":2}
+R {"sieg":"A","s0":1,"t":231,"bruch":19,"nah":9.4,"erst":"B","va":0.095,"vb":0.225,"satz":"volk","ep":2,"k":"byzanz-abbasiden","saat":3}
+R {"sieg":"A","s0":0,"t":311,"bruch":20,"nah":10.5,"erst":"B","va":0.269,"vb":0.297,"satz":"volk","ep":2,"k":"byzanz-abbasiden","saat":4}
+R {"sieg":"A","s0":1,"t":249,"bruch":28,"nah":20.9,"erst":"B","va":0.108,"vb":0.268,"satz":"volk","ep":2,"k":"byzanz-abbasiden","saat":1}
+R {"sieg":"A","s0":1,"t":197,"bruch":37,"nah":36.8,"erst":"B","va":0.049,"vb":0.288,"satz":"volk","ep":2,"k":"byzanz-abbasiden","saat":5}
+R {"sieg":"A","s0":1,"t":190,"bruch":23,"nah":13.2,"erst":"B","va":0.17,"vb":0.157,"satz":"volk","ep":2,"k":"byzanz-abbasiden","saat":7}
+R {"sieg":"A","s0":0,"t":315,"bruch":17,"nah":9.9,"erst":"B","va":0.262,"vb":0.225,"satz":"volk","ep":2,"k":"byzanz-abbasiden","saat":6}
+R {"sieg":"A","s0":0,"t":240,"bruch":45,"nah":36.8,"erst":"B","va":0.131,"vb":0.199,"satz":"volk","ep":2,"k":"byzanz-abbasiden","saat":8}
+R {"sieg":"A","s0":1,"t":202,"bruch":27,"nah":20.9,"erst":"B","va":0.098,"vb":0.163,"satz":"volk","ep":2,"k":"byzanz-abbasiden","saat":9}
+R {"sieg":"A","s0":0,"t":213,"bruch":28,"nah":19.8,"erst":"B","va":0.102,"vb":0.186,"satz":"volk","ep":2,"k":"byzanz-abbasiden","saat":10}
+R {"sieg":"A","s0":1,"t":258,"bruch":43,"nah":34.1,"erst":"B","va":0.193,"vb":0.147,"satz":"volk","ep":2,"k":"byzanz-abbasiden","saat":11}
+R {"sieg":"B","s0":1,"t":235,"bruch":17,"nah":9.4,"erst":"B","va":0.177,"vb":0.154,"satz":"volk","ep":2,"k":"byzanz-abbasiden","saat":12}
+R {"sieg":"A","s0":1,"t":219,"bruch":21,"nah":14.9,"erst":"B","va":0.118,"vb":0.258,"satz":"volk","ep":2,"k":"byzanz-abbasiden","saat":13}
+R {"sieg":"A","s0":1,"t":153,"bruch":31,"nah":22,"erst":"B","va":0.072,"vb":0.206,"satz":"volk","ep":2,"k":"byzanz-abbasiden","saat":15}
+R {"sieg":"A","s0":0,"t":200,"bruch":32,"nah":26.4,"erst":"B","va":0.082,"vb":0.176,"satz":"volk","ep":2,"k":"byzanz-abbasiden","saat":14}
+R {"sieg":"A","s0":1,"t":164,"bruch":29,"nah":19.3,"erst":"B","va":0.069,"vb":0.215,"satz":"volk","ep":2,"k":"byzanz-seldschuken","saat":1}
+R {"sieg":"A","s0":0,"t":167,"bruch":29,"nah":21.5,"erst":"B","va":0.075,"vb":0.154,"satz":"volk","ep":2,"k":"byzanz-abbasiden","saat":16}
+R {"sieg":"A","s0":0,"t":165,"bruch":18,"nah":18.2,"erst":"A","va":0.128,"vb":0.23,"satz":"volk","ep":2,"k":"byzanz-seldschuken","saat":2}
+R {"sieg":"B","s0":0,"t":300,"bruch":19,"nah":19.3,"erst":"A","va":0.279,"vb":0.172,"satz":"volk","ep":2,"k":"byzanz-seldschuken","saat":3}
+R {"sieg":"B","s0":1,"t":270,"bruch":14,"nah":13.8,"erst":"A","va":0.269,"vb":0.177,"satz":"volk","ep":2,"k":"byzanz-seldschuken","saat":4}
+R {"sieg":"A","s0":1,"t":154,"bruch":23,"nah":22.6,"erst":"A","va":0.095,"vb":0.215,"satz":"volk","ep":2,"k":"byzanz-seldschuken","saat":5}
+R {"sieg":"A","s0":0,"t":183,"bruch":18,"nah":18.2,"erst":"A","va":0.072,"vb":0.196,"satz":"volk","ep":2,"k":"byzanz-seldschuken","saat":6}
+R {"sieg":"A","s0":1,"t":197,"bruch":19,"nah":19.3,"erst":"A","va":0.216,"vb":0.182,"satz":"volk","ep":2,"k":"byzanz-seldschuken","saat":7}
+R {"sieg":"B","s0":1,"t":174,"bruch":21,"nah":21.5,"erst":"B","va":0.23,"vb":0.091,"satz":"volk","ep":2,"k":"byzanz-seldschuken","saat":8}
+R {"sieg":"A","s0":1,"t":169,"bruch":20,"nah":19.8,"erst":"B","va":0.095,"vb":0.191,"satz":"volk","ep":2,"k":"byzanz-seldschuken","saat":9}
+R {"sieg":"B","s0":1,"t":281,"bruch":15,"nah":14.9,"erst":"A","va":0.262,"vb":0.201,"satz":"volk","ep":2,"k":"byzanz-seldschuken","saat":10}
+R {"sieg":"B","s0":0,"t":274,"bruch":30,"nah":20.9,"erst":"A","va":0.413,"vb":0.22,"satz":"volk","ep":2,"k":"byzanz-seldschuken","saat":11}
+R {"sieg":"A","s0":0,"t":152,"bruch":15,"nah":14.9,"erst":"A","va":0.039,"vb":0.096,"satz":"volk","ep":2,"k":"byzanz-seldschuken","saat":12}
+R {"sieg":"B","s0":0,"t":169,"bruch":18,"nah":17.6,"erst":"A","va":0.302,"vb":0.067,"satz":"volk","ep":2,"k":"byzanz-seldschuken","saat":13}
+R {"sieg":"B","s0":0,"t":270,"bruch":20,"nah":17.1,"erst":"B","va":0.239,"vb":0.211,"satz":"volk","ep":2,"k":"byzanz-seldschuken","saat":15}
+R {"sieg":"A","s0":0,"t":163,"bruch":18,"nah":18.2,"erst":"B","va":0.056,"vb":0.182,"satz":"volk","ep":2,"k":"byzanz-seldschuken","saat":16}
+R {"sieg":"A","s0":0,"t":185,"bruch":17,"nah":17.1,"erst":"B","va":0.108,"vb":0.191,"satz":"volk","ep":2,"k":"byzanz-seldschuken","saat":14}
+ERG volk e2 byzanz-abbasiden n=16 A=94% B=6% offen=0 Seite0=9 Seite1=7 Dauer=221s Bruch=27s TotA=13% TotB=20% Nah=19.7s
+ERG volk e2 byzanz-seldschuken n=16 A=56% B=44% offen=0 Seite0=7 Seite1=9 Dauer=204s Bruch=20s TotA=18% TotB=18% Nah=18.3s
+FERTIG 32 offen 0 nach 102 s
+ENDE 0 nach 102 s
