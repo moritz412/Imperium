@@ -1,0 +1,9 @@
+PASS Epoche 1 freigegeben  {"g":true,"g3":false,"eps":["sword:1","spear:1","missile:1","cav:1","art:1","sword:0"]}
+[{"s":0,"n":"Onager","p":"G0_mann","a":3.15,"fig":12},{"s":0,"n":"Comitatenses","p":"R1_comitat","a":11.55,"fig":40},{"s":0,"n":"Limitanei","p":"R1_speer","a":8.4,"fig":40},{"s":0,"n":"Sagittarii","p":"M3_toxotes","a":6.3,"fig":33},{"s":0,"n":"Catafractarii","p":"M3_kataphrakt","a":12.6,"fig":20},{"s":0,"n":"Hastati","p":"A1_hastatus","a":10.04,"fig":40},{"s":0,"n":"Leibwache des Gnaeus Claudius","p":"M3_kataphrakt","a":19.2,"fig":20},{"s":0,"n":"Triarii","p":"A1_triarius","a":8.03,"fig":40},{"s":1,"n":"Miliz","p":"A1_triarius","a":7.3,"fig":40},{"s":1,"n":"Schützen","p":"A1_veles","a":5.48,"fig":33},{"s":1,"n":"Garnison I","p":"R1_speer","a":7.14,"fig":31},{"s":1,"n":"Garnison II","p":"R1_speer","a":7.14,"fig":31},{"s":1,"n":"Leibwache des Aulus Sempronius","p":"M3_kataphrakt","a":19.2,"fig":20}]
+FAIL Epoche 1: eigene Seite mit Figuren der Zeit  G0_mann R1_comitat R1_speer M3_toxotes M3_kataphrakt A1_hastatus M3_kataphrakt A1_triarius
+FAIL Epoche 1: alte Hastati schwächer als Schwertkämpfer der Zeit  10.04 < 3.15
+PASS Epoche 1: 30 s Schlacht ohne Fehler
+PASS Epoche 1: Abbau
+PASS keine Seitenfehler
+4/6 177 s
+ENDE 1 nach 180 s

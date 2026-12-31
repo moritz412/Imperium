@@ -1,0 +1,17 @@
+goten [{"n":"Kettenhemdkrieger","p":"M1_krieger","x":-34,"z":30,"f":0,"atk":11.6,"def":10.5,"mor":64,"np":40,"fern":null},{"n":"Speerträger","p":"M1_heerbann","x":-17,"z":30,"f":0,"atk":8.4,"def":9.9,"mor":67,"np":40,"fern":null},{"n":"Bogenschützen","p":"M1_bogen","x":0,"z":30,"f":0,"atk":6.3,"def":6.3,"mor":56,"np":40,"fern":110},{"n":"Panzerreiter","p":"M1_panzerreiter","x":17,"z":30,"f":0,"atk":12.6,"def":9.5,"mor":72,"np":20,"fern":null},{"n":"Foederaten","p":"M1_huskarl","x":34,"z":30,"f":0,"atk":13,"def":10.3,"mor":64,"np":40,"fern":null}]
+Bild goten_hoch
+Bild goten_schraeg
+Bild goten_nah
+Bild goten_nah2
+franken [{"n":"Kettenhemdkrieger","p":"M1_franke","x":-34,"z":30,"f":0,"atk":14.3,"def":13,"mor":71,"np":40,"fern":null},{"n":"Sächsische Krieger","p":"M1_krieger","x":-17,"z":30,"f":0,"atk":15.7,"def":12.4,"mor":71,"np":40,"fern":null},{"n":"Schildwall","p":"M1_heerbann","x":0,"z":30,"f":0,"atk":9.8,"def":15.6,"mor":75,"np":40,"fern":null},{"n":"Heerbann","p":"M1_heerbann","x":17,"z":30,"f":0,"atk":9.3,"def":10.9,"mor":75,"np":40,"fern":null},{"n":"Scara","p":"M1_panzerreiter","x":34,"z":30,"f":0,"atk":16.6,"def":14.3,"mor":81,"np":20,"fern":null}]
+Bild franken_hoch
+Bild franken_schraeg
+Bild franken_nah
+Bild franken_nah2
+kelten [{"n":"Kettenhemdkrieger","p":"M1_krieger","x":-34,"z":30,"f":0,"atk":10.9,"def":9.9,"mor":62,"np":40,"fern":null},{"n":"Speerträger","p":"M1_heerbann","x":-17,"z":30,"f":0,"atk":7.9,"def":9.3,"mor":65,"np":40,"fern":null},{"n":"Bogenschützen","p":"M1_bogen","x":0,"z":30,"f":0,"atk":5.9,"def":5.9,"mor":55,"np":40,"fern":110},{"n":"Panzerreiter","p":"M1_panzerreiter","x":17,"z":30,"f":0,"atk":11.9,"def":8.9,"mor":70,"np":20,"fern":null},{"n":"Soldurii","p":"A6_adlig","x":34,"z":30,"f":0,"atk":12.8,"def":10.6,"mor":90,"np":40,"fern":null}]
+Bild kelten_hoch
+Bild kelten_schraeg
+Bild kelten_nah
+Bild kelten_nah2
+Fehler 0
+ENDE 0 nach 301 s

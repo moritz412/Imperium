@@ -1,0 +1,17 @@
+rom0 [{"n":"Hastati","p":"A1_hastatus","x":-34,"z":30,"f":0,"atk":11.4,"def":10.3,"mor":62,"np":40,"fern":null},{"n":"Triarii","p":"A1_triarius","x":-17,"z":30,"f":0,"atk":8,"def":9.4,"mor":65,"np":40,"fern":null},{"n":"Velites","p":"A1_veles","x":0,"z":30,"f":0,"atk":6,"def":6,"mor":55,"np":40,"fern":48},{"n":"Equites","p":"A1_eques","x":17,"z":30,"f":0,"atk":12,"def":9,"mor":70,"np":20,"fern":null},{"n":"Berufslegion","p":"A1_legion","x":34,"z":30,"f":0,"atk":12,"def":12,"mor":62,"np":40,"fern":null}]
+Bild rom0_hoch
+Bild rom0_schraeg
+Bild rom0_nah
+Bild rom0_nah2
+rom1 [{"n":"Kettenhemdkrieger","p":"R1_comitat","x":-34,"z":30,"f":0,"atk":11.6,"def":10.5,"mor":64,"np":40,"fern":null},{"n":"Speerträger","p":"R1_speer","x":-17,"z":30,"f":0,"atk":8.4,"def":9.9,"mor":67,"np":40,"fern":null},{"n":"Bogenschützen","p":"M3_toxotes","x":0,"z":30,"f":0,"atk":6.3,"def":6.3,"mor":56,"np":40,"fern":110},{"n":"Panzerreiter","p":"M3_kataphrakt","x":17,"z":30,"f":0,"atk":12.6,"def":9.5,"mor":72,"np":20,"fern":null},{"n":"Berufslegion","p":"R1_comitat","x":34,"z":30,"f":0,"atk":12.5,"def":12.5,"mor":64,"np":40,"fern":null}]
+Bild rom1_hoch
+Bild rom1_schraeg
+Bild rom1_nah
+Bild rom1_nah2
+ostrom [{"n":"Thematen-Fußvolk","p":"R1_comitat","x":-34,"z":30,"f":0,"atk":11.6,"def":10.5,"mor":64,"np":40,"fern":null},{"n":"Skutatoi","p":"R1_speer","x":-17,"z":30,"f":0,"atk":8.4,"def":9.9,"mor":67,"np":40,"fern":null},{"n":"Toxotai","p":"M3_toxotes","x":0,"z":30,"f":0,"atk":6.3,"def":6.3,"mor":56,"np":40,"fern":110},{"n":"Thematische Reiter","p":"M3_kataphrakt","x":17,"z":30,"f":0,"atk":12.6,"def":9.5,"mor":72,"np":20,"fern":null},{"n":"Kataphrakten","p":"M3_kataphrakt","x":34,"z":30,"f":0,"atk":12.8,"def":13,"mor":72,"np":20,"fern":null}]
+Bild ostrom_hoch
+Bild ostrom_schraeg
+Bild ostrom_nah
+Bild ostrom_nah2
+Fehler 0
+ENDE 0 nach 324 s
