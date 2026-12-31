@@ -376,9 +376,9 @@ function figuren(dt){
       dvx=Math.sin(sR[i])*l*k;dvz=Math.cos(sR[i])*l*k;
     }
     // Feldwerk: Fliehende suchen Tor oder Bresche; wer auf einen Turm soll, geht zur Leiter
-    if(FWK&&FWK.aktiv){if(st===S_FLIEH){if(sDelay[i]<=0&&(dvx||dvz)&&FWK.flucht(i,u,dvx,dvz,dt)){if(FWK.x===null){soldatWeg(i);continue;}dvx=FWK.x;dvz=FWK.z;face=Math.atan2(dvx,dvz);hf=true;}}
+    if(FWK&&FWK.aktiv){if(st===S_FLIEH){if(false&&sDelay[i]<=0&&(dvx||dvz)&&FWK.flucht(i,u,dvx,dvz,dt)){if(FWK.x===null){soldatWeg(i);continue;}dvx=FWK.x;dvz=FWK.z;face=Math.atan2(dvx,dvz);hf=true;}}
       else if(u.turm&&turmGang(FWK,i,u)){dvx=FWK.x;dvz=FWK.z;if(dvx||dvz){face=Math.atan2(dvx,dvz);hf=true;}}
-      else if(schlachtZ-FWK.AT[i]<1.3&&!reit&&sFoe[i]<0&&sp2(dvx,dvz)<.2){face=FWK.AF[i];hf=true;}}
+      else if(false&&schlachtZ-FWK.AT[i]<1.3&&!reit&&sFoe[i]<0&&sp2(dvx,dvz)<.2){face=FWK.AF[i];hf=true;}}
     // Gelände: bergauf langsamer und müder, bergab etwas schneller, Wald bremst
     let slope=0;
     if(dvx!==0||dvz!==0){
@@ -403,7 +403,7 @@ function figuren(dt){
       pferdClip(i,sp,u);if(!u.wagen)reiterTakt(i,sp);
     }else if(act===A_NIX&&!sJub[i]){
       eigenleben(i,u,st,sp,dt);
-      if(FWK&&st!==S_FLIEH&&sp<.35&&schlachtZ-FWK.AT[i]<1.3&&FWK.tY[i]<1){sGest[i]=0;setClip(i,i%3===0?C.draengen:i&1?C.ueberkopf:C.schlag_c,.75+((i*17)%10)/22);}   // Männer am Werk: hacken, stemmen, reißen
+      if(false&&sp<.35&&schlachtZ-FWK.AT[i]<1.3&&FWK.tY[i]<1){sGest[i]=0;setClip(i,i%3===0?C.draengen:i&1?C.ueberkopf:C.schlag_c,.75+((i*17)%10)/22);}   // Männer am Werk: hacken, stemmen, reißen
       else if(sGest[i]>0){}   // laufende Regung nicht ueberschreiben
       else if(st===S_FLIEH){
         if(sDelay[i]>0)setClip(i,C.kampf_bereit,sJit[i]);else setClip(i,C.fliehen,Math.max(.55,Math.min(1.7,sp/((KIT[sKit[i]].cl[C.fliehen].speed||K.run*.9)*GROSS(i)))));
@@ -495,7 +495,7 @@ function figuren(dt){
       if(sX[i]<-FELD_X+1.5)sX[i]=-FELD_X+1.5;else if(sX[i]>FELD_X-1.5)sX[i]=FELD_X-1.5;
       if(sZ[i]<-FELD_Z+1.5)sZ[i]=-FELD_Z+1.5;else if(sZ[i]>FELD_Z-1.5)sZ[i]=FELD_Z-1.5;
     }
-    if(FWK){if(FWK.aktiv&&FWK.quer(ox0,oz0,sX[i],sZ[i],FWK.klasse(u),u.side)){sX[i]=ox0;sZ[i]=oz0;sVX[i]=sVZ[i]=0;}   // letzte Sicherung an Ecken und im Gedränge
+    if(FWK){if(false&&FWK.quer(ox0,oz0,sX[i],sZ[i],FWK.klasse(u),u.side)){sX[i]=ox0;sZ[i]=oz0;sVX[i]=sVZ[i]=0;}   // letzte Sicherung an Ecken und im Gedränge
       if(u.turm||FWK.tY[i]>0)turmOben(FWK,i,u,dt);}
     u.ax+=sX[i];u.az+=sZ[i];u.an++;
   }
