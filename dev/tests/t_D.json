@@ -1,0 +1,1 @@
+[["const BAJONETT={halt:{speer:.08,sonst:.82},front:{speer:.24,sonst:.09},einbruch:{speer:.2,sonst:.72}};", "const BAJONETT={halt:{speer:.08,sonst:0.95},front:{speer:.24,sonst:0.09},einbruch:{speer:.2,sonst:0.6}};"]]

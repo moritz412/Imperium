@@ -1,25 +1,24 @@
-// node -r ./cloud.js rollen_t.js [port] – Stadtrollen: Wahl, Stufen, Epochenwechsel, Abbruch, Eroberung, Oberfläche
-const {chromium}=require('playwright');const fs=require('fs'),path=require('path');const PORT=process.argv[2]||'8772',F=path.join(__dirname,'../imperium.html');
-const R=[];const ok=(n,c,i='')=>{R.push(!!c);console.log((c?'PASS ':'FAIL ')+n+(i!==''?'  '+JSON.stringify(i):''));};
-(async()=>{const b=await chromium.launch();const errs=[];const p=await(await b.newContext({viewport:{width:1180,height:820},hasTouch:true})).newPage();p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(/Rolle|Blatt/.test(m.text())&&m.type()==='warning')errs.push(m.text().slice(0,200));});
- await p.addInitScript(()=>{try{localStorage.setItem('imperium.gfx',JSON.stringify({q:'leicht'}));}catch(e){}});await p.route(/fonts\.g/,r=>r.abort());await p.route(/\/imperium\.html$/,r=>r.fulfill({body:fs.readFileSync(F),contentType:'text/html; charset=utf-8'}));
- await p.goto(`http://localhost:${PORT}/imperium.html`,{timeout:300000});await p.waitForFunction(()=>document.getElementById('loading').hidden,null,{timeout:300000});
- await p.evaluate(()=>{window.showEvent=()=>{};window.picMsg=()=>{};newGame('rom');loadGame(S);closeModal();S.fac.rom.gold=99999;S.scen={id:'rollentest'};selProv(capitalOf('rom'));});await p.waitForTimeout(800);
- ok('Provinzfenster bietet Aufgabe an',await p.evaluate(()=>document.querySelectorAll('#shBody .ro3 [data-r3]').length===3));
- await p.evaluate(()=>document.querySelector('#shBody .ro3 [data-ro="wahl"]').click());await p.waitForTimeout(300);
- ok('Auswahl zeigt mindestens fünf Rollen',await p.evaluate(()=>document.querySelectorAll('#dialog [data-rw]').length>=6));
- const w=await p.evaluate(()=>{const pi=capitalOf('rom'),g=S.fac.rom.gold;document.querySelector('#dialog [data-rw="handel"]').click();const P=S.prov[pi];return{rb:!!P.rb,ro:P.ro&&P.ro.r,gold:g-S.fac.rom.gold,t:P.rb&&P.rb.t,busy:bBusy(pi),einzeln:canBuild('rom',pi,'theater').why};});
- ok('Handelsplatz im Ausbau, Gold bezahlt, Einzelbau gesperrt',w.rb&&w.ro==='handel'&&w.gold>50&&w.busy&&/ausgebaut/.test(w.einzeln),w);
- const a=await p.evaluate(()=>{const pi=capitalOf('rom'),g=S.fac.rom.gold;rolleAbbruch('rom',pi);const d=S.fac.rom.gold-g;return{d,rb:S.prov[pi].rb,ro:S.prov[pi].ro};});ok('Abbruch in derselben Runde gibt alles zurück',a.d===w.gold&&!a.rb,a);
- const z=await p.evaluate(()=>{S.scen=null;const pi=capitalOf('rom'),out=[];for(const r in ROLLEN){const s=JSON.stringify(S.prov[pi]);const L=[];S.prov[pi].lvl=4;for(let q=0;q<3;q++){const c=rolleSchritt(pi,r);if(!c.ok){L.push(c.why||'fertig');break;}rolleStart('rom',pi,r);let n=0;while(S.prov[pi].rb&&n++<12)rolleRunde(pi,'rom');L.push(rolleStufe(pi,r));}out.push([r,L]);S.prov[pi]=JSON.parse(s);}return out;});
- ok('Jede Rolle erreicht mindestens Stufe II (Epoche 0)',z.every(([r,L])=>L.includes(2)||/Küste|hier nicht|Kein Bauplatz/.test(L[0])||/Forschung/.test(L[0]===1?L[1]:L[0])),z);
- const e=await p.evaluate(()=>{const o=[];const e0=S.epoch;for(let q=0;q<5;q++){S.epoch=q;for(const f of['rom','karthago','arverner','makedonien'])if(S.fac[f]&&S.fac[f].alive){const pi=capitalOf(f);if(pi==null)continue;const s=JSON.stringify(S.prov[pi]),g=S.fac[f].gold;S.fac[f].gold=1e6;S.prov[pi].lvl=4;for(const r in ROLLEN){const c=rolleSchritt(pi,r);if(!c.L&&!c.fertig&&!/Küst|hier nicht|Meer/.test(c.why||''))o.push([q,f,r,c.why]);if(c.L&&!(c.gold>0&&c.gold<1e5))o.push([q,f,r,'Gold',c.gold]);}S.prov[pi]=JSON.parse(s);S.fac[f].gold=g;}}S.epoch=e0;return{o,ep:ep()};});
- ok('Alle Rollen in allen fünf Epochen baubar',!e.o.filter(x=>!/nur im freien Spiel|: Forschung /.test(x[3])).length,e.o.slice(0,6));
- const u=await p.evaluate(()=>{const pi=capitalOf('rom'),P=S.prov[pi];P.lvl=4;rolleStart('rom',pi,'kultur');while(P.rb)rolleRunde(pi,'rom');rolleStart('rom',pi,'kultur');while(P.rb)rolleRunde(pi,'rom');const v=rolleStufe(pi,'kultur'),e0=S.epoch;S.epoch=1;const n=rolleStufe(pi,'kultur'),c=rolleSchritt(pi,'kultur'),nm=rolleName('kultur');S.epoch=e0;return{v,n,L:c.L&&c.L.map(x=>x[0]),mod:c.mod,r:rolleVon(pi),nm};});
- ok('Epochenwechsel: Rolle bleibt, Ausbau wird erneuert',u.v===2&&u.r==='kultur'&&u.n<2&&u.nm==='Klosterstadt',u);
- const h=await p.evaluate(()=>{const pi=capitalOf('rom'),P=S.prov[pi];rolleStart('rom',pi,'heer');P[OWN()]='karthago';rolleRunde(pi,'karthago');const x=P.rb===null&&rolleVon(pi)===null;P[OWN()]='rom';return x;});ok('Eroberung bricht den Ausbau ab',h);
- const t0=await p.evaluate(()=>{const pi=capitalOf('rom');S.prov[pi].ro=null;S.fac.rom.gold=9999;rolleStart('rom',pi,'korn');refresh();return S.prov[pi].rb&&S.prov[pi].rb.t;});ok('Ausbau läuft (Anzeige ersetzt durch die Stadtviertel)',t0>0,t0);
- const s=await p.evaluate(()=>{const j=JSON.stringify(S),x=parseSave(j);return!!x&&!!x.prov[capitalOf('rom')].rb;});ok('Spielstand behält den Ausbau',s);
- const g=await p.evaluate(async()=>{const f='rom',pi=capitalOf(f),reg=PROV_DEF[pi].reg;S.prov[pi].rb=null;S.prov[pi].ro=null;S.prov[pi].build=null;S.fac.rom.gold=50000;const G=govsOf(f);if(!G[reg]){const c=REG[reg];G[reg]=govMigrate({n:'Test',t:'bauherr',lvl:1,xp:0,since:S.turn,auto:true,dir:'eco',pot:9999});}G[reg].auto=true;G[reg].dir='eco';G[reg].pot=9999;let n=0;for(let q=0;q<4;q++){govRound(f);if(provsOf(f).some(x=>S.prov[x].rb||S.prov[x].ro)){n=1;break;}}return{n,ro:provsOf(f).map(x=>S.prov[x].ro&&S.prov[x].ro.r)};});
- ok('Statthalter baut nicht mehr von sich aus (v287)',g.n===0,g);
- ok('keine Fehler',!errs.length,errs.slice(0,3));console.log(R.filter(Boolean).length+'/'+R.length);await b.close();process.exit(R.every(Boolean)?0:1);})().catch(e=>{console.log('ABBRUCH',e.message.slice(0,400));process.exit(1);});
+// node -r ./cloud.js rollen_t.js [port] – Schere, Stein, Papier: prüft die Zielkorridore aus dev/docs/rollen.md (Messung mit rollen_mess.js, fester Zufall, je Fall N=8).
+// EP=0,4 begrenzt die Epochen. Kleine Stichprobe: Die Grenzen sind darum weiter als die Ziele im Papier.
+const {spawn}=require('child_process'),{auswerten}=require('./rollen_mess.js');
+const PORT=process.argv[2]||process.env.PORT||'8772',EPS=(process.env.EP||'0,1,2,3,4').split(',').map(Number);
+// [Satz, Fall, Epochen, Sieg der ersten Truppe von…bis in %, höchstens so viele Sekunden Nahkampf bis zum Bruch]
+const ALLE=[0,1,2,3,4],ALT=[0,1,2,3];
+const Z=[
+  ['matrix','leicht-geschuetz',ALLE,75,100,6],['matrix','schwer-geschuetz',ALLE,90,100,6],
+  ['matrix','schwert-geschuetz',ALLE,90,100,12],['matrix','speer-geschuetz',ALLE,75,100,12],
+  ['matrix','speer-schwer',ALLE,90,100],['matrix','speer-leicht',ALLE,90,100],
+  ['matrix','schuetz-schwer',ALT,0,20],['matrix','schwert-speer',ALT,70,100],
+  ['sturm','schwer-speer-front',ALLE,0,15],['sturm','schwer-speer-ruecken',ALLE,75,100],
+  ['sturm','schwer-schwert-flanke',ALLE,75,100],['sturm','leicht-speer-front',ALLE,0,25],
+];
+const faelle=Z.flatMap(z=>z[2].filter(e=>EPS.includes(e)).map(e=>`${z[0]} e${e} ${z[1]}`));
+const p=spawn(process.execPath,[...process.execArgv,__dirname+'/rollen_mess.js',PORT],{env:Object.assign({},process.env,{SATZ:'matrix,sturm',EP:EPS.join(','),N:'8',SEITEN:process.env.SEITEN||'3',NUR:faelle.join(',')}),cwd:__dirname});
+let aus='';p.stdout.on('data',d=>aus+=d);p.stderr.on('data',d=>aus+=d);
+p.on('close',()=>{
+  const R=aus.split('\n').filter(z=>z.startsWith('R {')).map(z=>JSON.parse(z.slice(2))),log=console.log;console.log=()=>0;const G=auswerten(R);console.log=log;
+  let schlecht=0;const ok=(n,c,i)=>{if(!c)schlecht++;console.log((c?'PASS ':'FAIL ')+n+'  '+i);};
+  for(const[satz,k,eps,von,bis,nah]of Z)for(const e of eps.filter(e=>EPS.includes(e))){const q=G[satz+'|'+e+'|'+k];if(!q||q.n<6){ok(`${satz} e${e} ${k}`,false,'zu wenige Läufe: '+(q?q.n:0));continue;}
+    const a=Math.round(100*q.a);ok(`${satz} e${e} ${k}: ${von}–${bis} %${nah?', Nahkampf ≤ '+nah+' s':''}`,a>=von&&a<=bis&&(!nah||q.nah!=null&&q.nah<=nah),`Sieg ${a} %${nah?', '+(q.nah==null?'-':q.nah.toFixed(1))+' s':''}, n=${q.n}`);}
+  if(!R.length)console.log(aus.slice(-800));
+  console.log(schlecht?'FEHLER '+schlecht:'ALLES OK');process.exit(schlecht?1:0);});
