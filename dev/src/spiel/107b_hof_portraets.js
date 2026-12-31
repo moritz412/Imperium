@@ -6,7 +6,7 @@ for(const p in HPT_REG){PKREG[p]=HPT_REG[p];for(const n of HPT_REG[p])PKOF[n]=p;
 // Kultur und Epoche → Kleidung. Reihen: Antike, Völkerwanderung, Mittelalter, Frühe Neuzeit, Napoleon
 const HPT_KUL=(()=>{const eu=(a,b,c='mittel')=>[a,b,c,'neuzeit','napoleon'],g=k=>[k,k,k,k,k];return{latein:eu('rom','rom'),griechisch:eu('griech','byz','byz'),thrakisch:eu('griech','byz','byz'),keltisch:eu('kelt','kelt'),britisch:eu('kelt','german'),germanisch:eu('german','german'),nordisch:eu('german','nord','nord'),slawisch:eu('german','ost','ost'),iberisch:eu('rom','rom'),kaukasisch:['griech','byz','ost','ost','napoleon'],
   punisch:g('orient'),semitisch:g('orient'),arabisch:g('orient'),persisch:g('orient'),berber:g('orient'),aegyptisch:['aegypt','aegypt','orient','orient','orient'],afrikanisch:g('afrika'),habescha:g('aethiop'),indisch:g('indien'),chinesisch:g('china'),japanisch:g('japan'),koreanisch:g('korea'),suedostasiatisch:g('sea'),steppe:g('steppe'),indigen:g('meso')};})();
-function hptKultur(f){const e=clamp(ep(),0,4);let c=null;try{c=facCul(f);}catch(x){}if(c==='indigen'){try{const d=PROV_DEF[capitalOf(f)];if(d&&d.lat<8)return'anden';}catch(x){}}
+function hptKultur(f){const e=clamp(ep(),0,4);const c=bildCul(f);if(c==='indigen'){try{const d=PROV_DEF[capitalOf(f)];if(d&&d.lat<8)return'anden';}catch(x){}}
   return(HPT_KUL[c]||HPT_KUL.latein)[e];}
 function hptBild(f,p,schon){const k=hptKultur(f),t=p.age!=null&&p.age<14?(p.sex==='f'?'tochter':'sohn'):p.age>=48?'dame':'frau',A=HPT_REG['pk_pt_'+k].filter(n=>n.includes('_'+t+'_'));let h=7;for(const c of String(p.n||'')+(p.id||''))h=(h*31+c.charCodeAt(0))>>>0;
   const V=A.flatMap(n=>[[n,0],[n,1]]);let i=h%V.length;for(let j=0;j<V.length&&schon.has(V[i][0]);j++)i=(i+1)%V.length;return V[i];}

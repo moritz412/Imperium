@@ -11,16 +11,16 @@ function dynFreeJob(f,p){const j=p&&p.job;if(!j)return;if(j.k==='gov'){const GS=
 function dynGenArmies(f){return S.armies.filter(a=>a.f===f&&a.units.length&&a.levy==null&&!(a.gen&&a.gen.leg));}
 function dynMakeGen(f,p,aid){const a=getArmy(aid);if(!a||a.f!==f||!p||p.age<16)return false;dynFreeJob(f,p);for(const q of[...dynOf(f).kids,...(dynOf(f).kin||[])])if(q!==p&&q.job&&q.job.k==='gen'&&q.job.aid===aid)delete q.job;
   const t=(p.tr||[]).find(x=>DYN_GT[x]);a.gen={n:p.n,lvl:2,xp:GEN_LV[1]||0,tr:[DYN_GT[t]||'beliebt'],e:ep(),face:p.face||0,fam:p.id};p.job={k:'gen',aid};
-  if(f===S.player)addLog(`${p.n} aus dem Haus der ${dynOf(f).house} übernimmt den Befehl über ${a.name}.`,true,'good');return true;}
+  if(f===S.player)addLog(`${p.n} aus dem ${hausN(dynOf(f).house)} übernimmt den Befehl über ${a.name}.`,true,'good');return true;}
 function dynMakeGov(f,p,reg){if(!p||p.age<16||!REG[reg])return false;dynFreeJob(f,p);const GS=govsOf(f);for(const q of[...dynOf(f).kids,...(dynOf(f).kin||[])])if(q!==p&&q.job&&q.job.k==='gov'&&q.job.reg===reg)delete q.job;
   const t=(p.tr||[]).find(x=>DYN_GV[x]);GS[reg]={n:p.n,s:dynPos(p)>=2?3:2,t:DYN_GV[t]||'streng',face:p.face||0,dir:'grow',auto:true,since:S.turn,fam:p.id};p.job={k:'gov',reg};
-  if(f===S.player)addLog(`${p.n} aus dem Haus der ${dynOf(f).house} wird Statthalter von ${REG[reg].name}.`,true,'good');return true;}
+  if(f===S.player)addLog(`${p.n} aus dem ${hausN(dynOf(f).house)} wird Statthalter von ${REG[reg].name}.`,true,'good');return true;}
 // Kinder verheiraten: mit einem anderen Reich (Beziehung, Verschwägerung für Erbansprüche) oder im eigenen Adel
 function kidWedOk(f,k,g){if(!k||k.age<16||k.sp||k.bet||k.spOf!=null)return{ok:false,why:'Nicht möglich'};if(g==null)return{ok:true};const d=dip(f,g);if((d.wed||-99)+12>S.turn)return{ok:false,why:'Erst kürzlich verschwägert'};if(relation(g,f)<0)return{ok:false,why:'Lehnt ab (Beziehung zu schlecht)'};if(S.fac[f].gold<marryCost())return{ok:false,why:'Zu wenig Gold'};return{ok:true};}
 function kidWed(f,k,g){if(!kidWedOk(f,k,g).ok)return false;const sp=newPerson(k.sex==='m'?'f':'m',Math.max(16,k.age-2+Math.floor(Math.random()*4)));orName(sp,g==null?f:g);
   if(g==null){k.sp={n:sp.n,from:null};addMod(f,'order',1,4,'Hochzeit im Herrscherhaus');if(f===S.player)addLog(`${k.n} heiratet ${sp.n} aus dem eigenen Adel. Ordnung +1 für 4 Runden.`,true,'good');return true;}
   S.fac[f].gold-=marryCost();k.sp={n:sp.n,from:g};const d=dip(f,g);relAdd(f,g,WED_REL,'Heirat');d.wed=S.turn;
-  if(f===S.player){addLog(`${k.n} heiratet ${sp.n} aus dem Haus der ${dynOf(g).house} (${FACTIONS[g].name}). Beziehung +${WED_REL}, die Häuser sind verschwägert.`,true,'good');try{chronAdd('hist',`Hochzeit: ${k.n} und ${sp.n} aus ${FACTIONS[g].name}`);}catch(e){}}return true;}
+  if(f===S.player){addLog(`${k.n} heiratet ${sp.n} aus dem ${hausN(dynOf(g).house)} (${FACTIONS[g].name}). Beziehung +${WED_REL}, die Häuser sind verschwägert.`,true,'good');try{chronAdd('hist',`Hochzeit: ${k.n} und ${sp.n} aus ${FACTIONS[g].name}`);}catch(e){}}return true;}
 // Thronstreit: Ein fähiger Verwandter erhebt nach einem Thronwechsel Anspruch
 function dynRival(f){const D=dynOf(f),R=D.ruler,weak=!!D.regent||dynPos(R)<=0;const L=(D.kin||[]).filter(k=>k.sex==='m'&&k.age>=18&&k.age<=62&&!k.loyal&&dynPos(k)>=1&&dynPos(k)>dynPos(R)).sort((a,b)=>dynPos(b)-dynPos(a));
   if(!L.length)return null;const k=L[0];let p=weak?0.35:0.1;if(k.job)p*=0.5;return{k,p};}
@@ -68,7 +68,7 @@ function dynTreeHtml(f){const D=dynOf(f),R=D.ruler,h=dynHeir(f);
   const card=(p,role)=>{const job=dynJobTxt(f,p),sp=p.sp?`<small class="dtsp">⚭ ${esc(p.sp.n||'')}${p.sp.from&&FACTIONS[p.sp.from]?' · '+esc(FACTIONS[p.sp.from].name):p.sp.n?' · eigener Adel':''}</small>`:'';
     const acts=p.age>=16?`<span class="dtacts">${p.sex==='m'?`<button class="btn" data-dynjob="gen" data-p="${p.id}">Feldherr</button>`:''}<button class="btn" data-dynjob="gov" data-p="${p.id}">Als Statthalter einsetzen</button>${role==='kid'&&!p.sp?`<button class="btn" data-dynwed="${p.id}">Verheiraten</button>`:''}</span>`:'';
     return`<div class="dtp${h&&h.id===p.id?' heir':''}"><b>${h&&h.id===p.id?'👑 ':''}${esc(p.n)} <small>${sx(p)} ${p.age}</small></b>${p.rel&&role==='kin'?`<small>${esc(p.rel)}</small>`:''}${tr(p)}${sp}${job?`<small class="dtjob">${esc(job)}</small>`:''}${p.loyal?'<small class="okc">treu ergeben</small>':''}${acts}</div>`;};
-  let s=`<h3>Stammbaum · Haus der ${esc(D.house)}</h3><div class="dyntree">`;
+  let s=`<h3>Stammbaum · ${esc(hausN(D.house))}</h3><div class="dyntree">`;
   if(D.past&&D.past.length)s+=`<div class="dtanc">${D.past.slice(-6).map(a=>`<span class="dtc"><b>${esc(a.n)}</b><small>${a.r} Runden${a.h&&a.h!==D.house?' · '+esc(a.h):''}</small></span>`).join('<span class="dtar">›</span>')}<span class="dtar">›</span></div>`;
   s+=`<div class="dtcore"><div class="dtp ruler"><b>${esc(R.n)} <small>${sx(R)} ${R.age}</small></b><small>${R.sex==='m'?'Herrscher':'Herrscherin'}${D.regent?' · Regentschaft':''}</small>${tr(R)}</div><span class="dtx">⚭</span><div class="dtp${R.sp?'':' empty'}">${R.sp?`<b>${esc(R.sp.n)} <small>${R.sp.age!=null?R.sp.age:''}</small></b><small>${R.sp.from&&FACTIONS[R.sp.from]?'aus '+esc(FACTIONS[R.sp.from].name):'eigener Adel'}</small>`:'<small>unverheiratet</small>'}</div></div>`;
   if(D.kids.length)s+=`<div class="dtv"></div><div class="dtkids">${[...D.kids].sort((a,b)=>b.age-a.age).map(k=>card(k,'kid')).join('')}</div>`;

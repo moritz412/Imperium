@@ -64,7 +64,7 @@ function dynMig(f,D){D.v=2;try{const R=D.ruler;D.dead=D.dead||[];D.out=D.out||[]
     s.sp={id:(S.dynId=(S.dynId||100)+1),n:orName(newPerson(s.sex==='m'?'f':'m',s.age-2),f).n,sex:s.sex==='m'?'f':'m',age:s.age-2,from:null,e:ep()};D.kin=D.kin||[];D.kin.push(s);
     if(s.age>=24){const c=dynNewKid(f,s);c.age=Math.min(14,s.age-20+Math.floor(Math.random()*4));if(c.age>=16)adultTraits(c);D.kin.push(c);}}
   // Hausnamen eindeutig halten: zwei Reiche teilen sich kein Haus
-  try{const used=new Set();for(const x in S.fac){if(x!==f&&S.fac[x]&&S.fac[x].alive&&S.fac[x].dyn&&S.fac[x].dyn.house)used.add(S.fac[x].dyn.house);}if(used.has(D.house)){let L=[];try{L=houseList(f)[ep()]||[];}catch(x){}L=L.filter(h=>!used.has(h)&&h!==D.house);if(!L.length&&!housePool(f))L=(HOUSES[ep()]||[]).filter(h=>!used.has(h)&&!HOUSE_FREMD.has(h));if(L.length)D.house=rnd1x(L);}}catch(x){}
+  try{const used=new Set();for(const x in S.fac){if(x!==f&&S.fac[x]&&S.fac[x].alive&&S.fac[x].dyn&&S.fac[x].dyn.house)used.add(S.fac[x].dyn.house);}if(used.has(D.house)&&!(hausListe(f)||[]).includes(D.house))D.house=neuesHaus(f,D.house,h=>!used.has(h));}catch(x){}
   D.law=D.law||lawFor(f);dynNorm(f,D);}catch(e){console.warn('Familie Migration',e);}}
 // Kinder des Herrschers in D.kids, alle übrigen Lebenden in D.kin; Beschriftungen auffrischen
 function dynNorm(f,D){D=D||dynOf(f);const R=D.ruler,seen=new Set([R.id]),pool=[];for(const p of dynPool(D)){if(!p||seen.has(p.id))continue;seen.add(p.id);pool.push(p);}
@@ -115,7 +115,7 @@ function dynWedPair(f,k,g,q){const D=dynOf(f),G=dynOf(g),M=dynAll(G),rkQ=q===G.r
   return out;}
 function dynWed(f,k,g,free){if(g==null){const sp=orName(newPerson(k.sex==='m'?'f':'m',Math.max(16,k.age-2+Math.floor(Math.random()*4))),f);sp.from=null;k.sp=sp;return null;}
   const q=dynTakePartner(g,k.sex==='m'?'f':'m',k.age,k===dynOf(f).ruler);if(!q)return null;if(!free)S.fac[f].gold-=marryCost();const out=dynWedPair(f,k,g,q);relAdd(f,g,WED_REL,'Heirat');dip(f,g).wed=S.turn;
-  if(f===S.player){const G=dynOf(g);addLog(out?`${k.n} heiratet ${q.n} (${q===G.ruler?rankName(g):relOf(G,q)}) und zieht an den Hof von ${FACTIONS[g].name}. Beziehung +${WED_REL}, die Häuser sind verschwägert.`:`${k.n} heiratet ${q.n} aus dem Haus der ${G.house} (${FACTIONS[g].name}). Beziehung +${WED_REL}, die Häuser sind verschwägert.`,true,'good');try{chronAdd('hist',`Hochzeit: ${k.n} und ${q.n} aus ${FACTIONS[g].name}`);}catch(e){}}
+  if(f===S.player){const G=dynOf(g);addLog(out?`${k.n} heiratet ${q.n} (${q===G.ruler?rankName(g):relOf(G,q)}) und zieht an den Hof von ${FACTIONS[g].name}. Beziehung +${WED_REL}, die Häuser sind verschwägert.`:`${k.n} heiratet ${q.n} aus dem ${hausN(G.house)} (${FACTIONS[g].name}). Beziehung +${WED_REL}, die Häuser sind verschwägert.`,true,'good');try{chronAdd('hist',`Hochzeit: ${k.n} und ${q.n} aus ${FACTIONS[g].name}`);}catch(e){}}
   return q;}
 kidWed=function(f,k,g){if(!kidWedOk(f,k,g).ok)return false;if(g==null){dynWed(f,k,null);addMod(f,'order',1,4,'Hochzeit im Herrscherhaus');if(f===S.player)addLog(`${k.n} heiratet ${k.sp.n} aus dem eigenen Adel. Ordnung +1 für 4 Runden.`,true,'good');return true;}
   return!!dynWed(f,k,g);};
@@ -126,7 +126,7 @@ function dynBetroth(f,p,g){if(!dynBetOk(f,p,g).ok)return false;const G=dynOf(g),
   let q=dynPool(G).filter(x=>x.sex===sex&&!x.sp&&!x.bet&&x.age>=Math.max(2,p.age-5)&&x.age<=p.age+6).sort((a,b)=>Math.abs(a.age-p.age)-Math.abs(b.age-p.age))[0];
   if(!q){q=orName(newPerson(sex,Math.max(3,p.age-1+Math.floor(Math.random()*3))),g);q.pa=G.ruler.id;G.kids=G.kids||[];G.kids.push(q);}
   S.fac[f].gold-=betCost();p.bet={g,id:q.id,n:q.n,t:S.turn};q.bet={g:f,id:p.id,n:p.n,t:S.turn};relAdd(f,g,10,'Verlobung');
-  if(f===S.player){addLog(`${p.n} wird mit ${q.n} aus dem Haus der ${G.house} (${FACTIONS[g].name}) verlobt. Beziehung +10, die Hochzeit folgt mit 16 Jahren.`,true,'good');try{chronAdd('hist',`Verlobung: ${p.n} und ${q.n} aus ${FACTIONS[g].name}`);}catch(e){}}return true;}
+  if(f===S.player){addLog(`${p.n} wird mit ${q.n} aus dem ${hausN(G.house)} (${FACTIONS[g].name}) verlobt. Beziehung +10, die Hochzeit folgt mit 16 Jahren.`,true,'good');try{chronAdd('hist',`Verlobung: ${p.n} und ${q.n} aus ${FACTIONS[g].name}`);}catch(e){}}return true;}
 function dynUnbet(f,p,silent){const b=p&&p.bet;if(!b)return;const G=S.fac[b.g]&&S.fac[b.g].dyn;if(G){const q=dynPool(G).find(x=>x.id===b.id)||(G.ruler.id===b.id?G.ruler:null);if(q)q.bet=null;}p.bet=null;if(!silent){relAdd(f,b.g,-20,'Gelöste Verlobung');if(f===S.player)addLog(`Die Verlobung von ${p.n} mit ${b.n} ist gelöst. Beziehung zu ${FACTIONS[b.g].name} −20.`,true,'bad');}}
 // Rundenablauf: Ehepartner altern, Kinder der verheirateten Familienmitglieder, Todesfälle, Hochzeiten der Verlobten, Ausdünnen
 function dynRound3(f){const F=S.fac[f];if(!F||!F.dyn||!F.alive)return;const D=F.dyn,me=f===S.player,R=D.ruler,dy=AGE_TURN(),cap=me?24:10;
@@ -140,7 +140,7 @@ function dynRound3(f){const F=S.fac[f];if(!F||!F.dyn||!F.alive)return;const D=F.
   // Geburten in den Zweigen (Enkel, Neffen); bei der KI sparsam
   const n0=1+dynPool(D).length;if(n0<cap){for(const p of dynPool(D)){if(!p.sp||p.spOf!=null)continue;const fa=p.sex==='m'?p:p.sp,mo=p.sex==='f'?p:p.sp;if(!mo||mo.age==null||mo.age<18||mo.age>42||fa.age>60)continue;
     if(!me&&p.pa!==R.id)continue;const nk=dynPool(D).filter(x=>x.pa===p.id).length;if(nk>=4)continue;if(Math.random()>=(me?0.08:0.03))continue;if(1+dynPool(D).length>=cap)break;
-    const c=dynNewKid(f,p);D.kin.push(c);if(me){addLog(`Geburt im Haus der ${D.house}: ${p.n} (${relOf(D,p)}) bekommt ${c.sex==='m'?'einen Sohn':'eine Tochter'}, ${c.n}.`,true,'good');if(p.pa===R.id&&!D.enkT){D.enkQ=c.id;}}}}
+    const c=dynNewKid(f,p);D.kin.push(c);if(me){addLog(`Geburt im ${hausN(D.house)}: ${p.n} (${relOf(D,p)}) bekommt ${c.sex==='m'?'einen Sohn':'eine Tochter'}, ${c.n}.`,true,'good');if(p.pa===R.id&&!D.enkT){D.enkQ=c.id;}}}}
   // Hochzeit der Verlobten mit 16
   for(const p of[...dynPool(D),R]){const b=p.bet;if(!b||p.age<16)continue;const G=S.fac[b.g]&&S.fac[b.g].alive&&S.fac[b.g].dyn;const q=G?([G.ruler,...dynPool(G)].find(x=>x&&x.id===b.id)):null;
     if(!q||q.sp){p.bet=null;if(me)addLog(`Die Verlobung von ${p.n} ist erloschen: ${b.n} ist nicht mehr frei.`,true,'info');continue;}
@@ -164,14 +164,14 @@ function dynThin(f,D,cap){const R=D.ruler,M=dynAll(D),pool=dynPool(D);if(1+pool.
 // Blutrecht: Kinder einer Ehe mit einem fremden Haus tragen einen Anspruch auf dessen Thron
 function bloodOf(f,g){const D=S.fac[f]&&S.fac[f].dyn;if(!D)return[];return[D.ruler,...dynPool(D)].filter(p=>p&&p.bl===g);}
 function weakSucc(g){const G=S.fac[g]&&S.fac[g].dyn;if(!G)return false;const h=dynHeir(g);if(G.regent)return true;if(!h)return!(G.kin||[]).some(k=>k.sex==='m'&&k.age>=16);return false;}
-{const _cb=cbOf;cbOf=function(f,x){const o=_cb(f,x);try{if(x&&S.fac[x]&&S.fac[x].dyn&&!o.some(c=>c.k==='erbe')&&lawOf(x)!=='sal'&&weakSucc(x)){const b=bloodOf(f,x)[0];if(b)o.push({k:'blut',n:'Erbanspruch aus Blut',d:`${b.n} ist über die Mutter mit dem Haus der ${S.fac[x].dyn.house} verwandt, und dessen Thronfolge ist unsicher.`});}}catch(e){}return o;};}
+{const _cb=cbOf;cbOf=function(f,x){const o=_cb(f,x);try{if(x&&S.fac[x]&&S.fac[x].dyn&&!o.some(c=>c.k==='erbe')&&lawOf(x)!=='sal'&&weakSucc(x)){const b=bloodOf(f,x)[0];if(b)o.push({k:'blut',n:'Erbanspruch aus Blut',d:`${b.n} ist über die Mutter mit dem ${hausN(S.fac[x].dyn.house)} verwandt, und dessen Thronfolge ist unsicher.`});}}catch(e){}return o;};}
 {const _hc=heirClaim;heirClaim=function(g){try{if(lawOf(g)!=='sal'){let best=null,bv=-999;for(const x of PLAYABLE){if(x===g||x==='horde'||!alive(x))continue;if(!bloodOf(x,g).length)continue;const v=relation(g,x)+50;if(v>bv){bv=v;best=x;}}if(best)return best;}}catch(e){}return _hc(g);};}
 // Fremde Häuser in der Diplomatie (nur bei Kontakt)
 function kinSentences(me,g){const D=dynOf(me),G=dynOf(g),gR=G.ruler,R=D.ruler,out=[],GM=dynAll(G),DM=dynAll(D);
   if(gR.sp&&gR.sp.from===me)out.push(`${gR.sp.n}, ${gR.sex==='m'?'Gemahlin':'Gemahl'} von ${gR.n}, stammt aus deinem Haus${gR.sp.rk?` (${gR.sp.rk})`:''}.`);
   for(const q of dynPool(G))if(q.sp&&q.sp.from===me)out.push(`${q.sp.n} aus deinem Haus ist mit ${q.n} (${relOf(G,q,GM)} von ${gR.n}) verheiratet.`);
-  if(R.sp&&R.sp.from===g)out.push(`${R.sex==='m'?'Deine Gemahlin':'Dein Gemahl'} ${R.sp.n} stammt aus dem Haus der ${G.house}${R.sp.rk?` (${R.sp.rk}${R.sp.rn?' von '+R.sp.rn:''})`:''}.`);
-  for(const p of dynPool(D))if(p.sp&&p.sp.from===g)out.push(`${p.n} (${relOf(D,p,DM)}) ist mit ${p.sp.n} aus dem Haus der ${G.house} verheiratet.`);
+  if(R.sp&&R.sp.from===g)out.push(`${R.sex==='m'?'Deine Gemahlin':'Dein Gemahl'} ${R.sp.n} stammt aus dem ${hausN(G.house)}${R.sp.rk?` (${R.sp.rk}${R.sp.rn?' von '+R.sp.rn:''})`:''}.`);
+  for(const p of dynPool(D))if(p.sp&&p.sp.from===g)out.push(`${p.n} (${relOf(D,p,DM)}) ist mit ${p.sp.n} aus dem ${hausN(G.house)} verheiratet.`);
   const bl=bloodOf(me,g);if(bl.length)out.push(`${bl.slice(0,2).map(p=>p.n).join(' und ')} ${bl.length>1?'tragen':'trägt'} das Blut der ${G.house}.`);
   const gb=bloodOf(g,me);if(gb.length)out.push(`${gb.slice(0,2).map(p=>p.n).join(' und ')} am Hof von ${FACTIONS[g].name} ${gb.length>1?'tragen':'trägt'} das Blut deines Hauses.`);
   for(const p of[R,...dynPool(D)])if(p.bet&&p.bet.g===g)out.push(`${p.n} ist mit ${p.bet.n} verlobt.`);
@@ -179,7 +179,7 @@ function kinSentences(me,g){const D=dynOf(me),G=dynOf(g),gR=G.ruler,R=D.ruler,ou
 function dipHouseHtml(g){try{const me=S.player;if(!g||g===me||!S.fac[g]||!S.fac[g].alive||g==='horde'||!inContact(me,g))return'';const G=dynOf(g);if(!G)return'';const R=G.ruler,h=dynHeir(g),L=LAWS[lawOf(g)],nk=(G.kids||[]).length;
   const sp=R.sp?`${esc(R.sp.n)} (${R.sp.age!=null?R.sp.age+', ':''}${R.sp.from&&FACTIONS[R.sp.from]?'aus '+esc(FACTIONS[R.sp.from].name):'eigener Adel'})`:'unverheiratet';
   const ks=kinSentences(me,g);
-  return`<div class="dphouse"><p class="note"><b>Haus der ${esc(G.house)}</b> · ${esc(rankName(g))} ${esc(R.n)}, ${R.age} Jahre${(R.tr||[]).length?' · '+R.tr.map(t=>RUL_TRAITS[t]?RUL_TRAITS[t].n:'').join(', '):''}${G.regent&&G.rg?` · Regentschaft: ${esc(G.rg.k==='kanzler'?'der Kanzler':G.rg.n)}`:''}<br>Ehe: ${sp} · Erbe: ${h?`${esc(h.n)} (${h.age}${h.age<16?', minderjährig':''})`:'<span class="badc">ungewiss</span>'} · ${nk} Kind${nk===1?'':'er'} · Hausgesetz: ${esc(L.n)}</p>${ks.length?`<p class="note okc" style="margin-top:-4px">${ks.map(esc).join(' ')}</p>`:''}</div>`;}catch(e){console.warn('Haus in der Diplomatie',e);return'';}}
+  return`<div class="dphouse"><p class="note"><b>${esc(hausN(G.house))}</b> · ${esc(rankName(g))} ${esc(R.n)}, ${R.age} Jahre${(R.tr||[]).length?' · '+R.tr.map(t=>RUL_TRAITS[t]?RUL_TRAITS[t].n:'').join(', '):''}${G.regent&&G.rg?` · Regentschaft: ${esc(G.rg.k==='kanzler'?'der Kanzler':G.rg.n)}`:''}<br>Ehe: ${sp} · Erbe: ${h?`${esc(h.n)} (${h.age}${h.age<16?', minderjährig':''})`:'<span class="badc">ungewiss</span>'} · ${nk} Kind${nk===1?'':'er'} · Hausgesetz: ${esc(L.n)}</p>${ks.length?`<p class="note okc" style="margin-top:-4px">${ks.map(esc).join(' ')}</p>`:''}</div>`;}catch(e){console.warn('Haus in der Diplomatie',e);return'';}}
 // Stammbaum nach Generationen (waagrecht scrollbar) und Personenblatt
 const GEN_LAB={'-2':'Großeltern','-1':'Eltern','0':'Herrscher','1':'Kinder','2':'Enkel','3':'Urenkel'};
 dynTreeHtml=function(f){const D=dynOf(f),R=D.ruler,h=dynHeir(f),M=dynAll(D),L=LAWS[lawOf(f)];
@@ -188,7 +188,7 @@ dynTreeHtml=function(f){const D=dynOf(f),R=D.ruler,h=dynHeir(f),M=dynAll(D),L=LA
   const ic=p=>`${p.job?(p.job.k==='gen'?' ⚔':p.job.k==='amb'?' ✉':' ⚖'):''}${p.bet?' 💍':''}${p.sp&&p.spOf==null?' ⚭':''}${p.bl&&FACTIONS[p.bl]?' ◆':''}`;
   const card=(p,dd)=>{if(dd)return`<span class="dt2c dead"><b>† ${esc(p.n)}</b><small>${esc(p.bn||'')}${p.bn?' · ':''}${p.sex==='f'?'Ahnin':'Ahn'}</small></span>`;
     const isR=p===R,isH=h&&h.id===p.id;return`<button class="dt2c${isR?' ruler':''}${isH?' heir':''}" data-dynp="${p.id}"><b>${isR||isH?'👑 ':''}${esc(p.n)}</b><small>${esc(isR?(p.sex==='f'?'Herrscherin':'Herrscher'):relOf(D,p,M))} · ${p.age}${ic(p)}</small></button>`;};
-  let s=`<h3>Stammbaum · Haus der ${esc(D.house)}</h3><p class="note" style="margin:0 0 6px">Hausgesetz: <b>${esc(L.n)}</b> – ${esc(L.d)} <span class="muted">(vereinfacht)</span>${D.regent&&D.rg?` · Regentschaft: <b>${esc(D.rg.k==='kanzler'?'der Kanzler':D.rg.n)}</b>`:''}</p><div class="dt2">`;
+  let s=`<h3>Stammbaum · ${esc(hausN(D.house))}</h3><p class="note" style="margin:0 0 6px">Hausgesetz: <b>${esc(L.n)}</b> – ${esc(L.d)} <span class="muted">(vereinfacht)</span>${D.regent&&D.rg?` · Regentschaft: <b>${esc(D.rg.k==='kanzler'?'der Kanzler':D.rg.n)}</b>`:''}</p><div class="dt2">`;
   for(const g of Object.keys(rows).map(Number).sort((a,b)=>a-b)){const grp=new Map();for(const[p,dd]of rows[g]){const k=g<=0?(p.pa===R.pa||p===R||p.spOf!=null?'#':dd&&g<0?'†':p.pa):p.pa;if(!grp.has(k))grp.set(k,[]);grp.get(k).push([p,dd]);}
     s+=`<div class="dt2row"><span class="dt2lab">${GEN_LAB[g]||''}</span><div class="dt2sc">${[...grp.entries()].map(([k,L2])=>{const par=M.get(k);const lab=g>0&&par?`${g===1&&k===R.id?'':'von '}${g===1&&k===R.id?'':esc(par.n)}`:'';
       L2.sort((a,b)=>(b[0]===R)-(a[0]===R)||b[0].age-a[0].age);return`<div class="dt2g">${lab?`<small>${lab}</small>`:''}<div>${L2.map(([p,dd])=>card(p,dd)).join('')}</div></div>`;}).join('')}</div></div>`;}
@@ -199,7 +199,7 @@ dynTreeHtml=function(f){const D=dynOf(f),R=D.ruler,h=dynHeir(f),M=dynAll(D),L=LA
 function dynSheet(f,id){const D=dynOf(f),M=dynAll(D),p=id===D.ruler.id?D.ruler:dynPool(D).find(x=>x.id===id);if(!p){openHof('fam');return;}const R=D.ruler,h=dynHeir(f),law=lawOf(f);
   const par=p.pa!=null?M.get(p.pa):null,kids=dynPool(D).filter(x=>x.pa===p.id),job=dynJobTxt(f,p);
   const row=(a,b)=>b?`<div class="dpl"><span>${a}</span><b>${b}</b></div>`:'';
-  let s=`<h2>${p===R||h&&h.id===p.id?'👑 ':''}${esc(p.n)}</h2><p class="sub">${esc(p===R?(p.sex==='f'?'Herrscherin':'Herrscher'):relOf(D,p,M))} · ${p.age} Jahre · Haus der ${esc(D.house)}</p><div class="dpsheet">`;
+  let s=`<h2>${p===R||h&&h.id===p.id?'👑 ':''}${esc(p.n)}</h2><p class="sub">${esc(p===R?(p.sex==='f'?'Herrscherin':'Herrscher'):relOf(D,p,M))} · ${p.age} Jahre · ${esc(hausN(D.house))}</p><div class="dpsheet">`;
   s+=row('Eigenschaften',(p.tr||[]).length?p.tr.map(t=>RUL_TRAITS[t]?`${esc(RUL_TRAITS[t].n)} <small class="muted">(${esc(RUL_TRAITS[t].d)})</small>`:'').join(', '):p.age<16?'noch ein Kind':'keine besonderen');
   s+=row('Eltern',par?`${esc(bnN(par))}${par.dead?' †':''}`:p.spOf!=null?`Witwe von ${esc(bnN(M.get(p.spOf)||{n:'?'}))}`:'');
   s+=row('Ehe',p.sp?`${esc(p.sp.n)}${p.sp.age!=null?', '+p.sp.age:''} · ${p.sp.from&&FACTIONS[p.sp.from]?'aus '+esc(FACTIONS[p.sp.from].name)+(p.sp.rk?' ('+esc(p.sp.rk)+')':''):'eigener Adel'}`:(p.age>=16?'unverheiratet':''));
@@ -219,7 +219,7 @@ function dynBind2(f){const d=$('#dialog');if(!d)return;
   d.querySelectorAll('[data-dynheir]').forEach(b=>b.onclick=()=>{const D=dynOf(f);D.heir=+b.dataset.dynheir;AUDIO.sfx('click');const h=dynHeir(f);toast(h?`${h.n} ist nun Erbe`:'Erbe bestimmt');openHof('fam');});
   d.querySelectorAll('[data-dynunbet]').forEach(b=>b.onclick=()=>{const D=dynOf(f),p=[D.ruler,...dynPool(D)].find(x=>x.id===+b.dataset.dynunbet);if(p)dynUnbet(f,p);AUDIO.sfx('click');renderTop();openHof('fam');});
   d.querySelectorAll('[data-dynbet]').forEach(b=>b.onclick=()=>{const D=dynOf(f),p=[D.ruler,...dynPool(D)].find(x=>x.id===+b.dataset.dynbet);if(!p)return;AUDIO.sfx('click');
-    const rows=marryTargets(f).map(g=>{const c=dynBetOk(f,p,g);return{g,b:esc(FACTIONS[g].name),s:c.ok?`Haus der ${esc(dynOf(g).house)} · ${betCost()} Gold · Beziehung +10, bei der Hochzeit +15`:esc(c.why),dis:!c.ok};});
+    const rows=marryTargets(f).map(g=>{const c=dynBetOk(f,p,g);return{g,b:esc(FACTIONS[g].name),s:c.ok?`${esc(hausN(dynOf(g).house))} · ${betCost()} Gold · Beziehung +10, bei der Hochzeit +15`:esc(c.why),dis:!c.ok};});
     dynPick(`${p.n} verloben`,rows,r=>dynBetroth(f,p,r.g));});}
 {const _b=dynBind;dynBind=function(f){_b(f);try{dynBind2(f);}catch(e){console.warn('Stammbaum',e);}};}
 // Neue Familienereignisse
@@ -234,12 +234,12 @@ DYN_EV.push(
     {label:'Den Erben stützen',desc:()=>'Ordnung +1 für 4 Runden, der andere fühlt sich übergangen',fx:(f,c)=>{const D=dynOf(f),h=dynHeir(f),o=dynFind(f,h&&h.id===c.ia?c.ib:c.ia);addMod(f,'order',1,4,'Klare Thronfolge');if(o)o.groll=1;}},
     {label:'Beide versöhnen',cost:()=>Math.round(60*G()),desc:()=>'Ein Fest und Geschenke: Ordnung +1 für 3 Runden, kein Groll',fx:(f,c)=>{addMod(f,'order',1,3,'Versöhnung im Herrscherhaus');for(const id of[c.ia,c.ib]){const k=dynFind(f,id);if(k)k.groll=0;}}},
     {label:'Den Jüngeren ins Feld schicken',desc:()=>'Er führt dein größtes Heer und hat anderes zu tun',fx:(f,c)=>{const k=dynFind(f,c.ib),A=dynGenArmies(f).sort((a,b)=>b.units.length-a.units.length)[0];if(k&&A)dynMakeGen(f,k,A.id);else if(k)k.groll=1;}}]},
-  {id:'fremdheirat',title:()=>'Eine Heirat in die Fremde',text:c=>`${c.n} hat bei einem Gesandtenbesuch Gefallen an einer Verbindung mit dem Haus der ${c.h} aus ${FACTIONS[c.g].name} gefunden. Sie bittet um deine Zustimmung.`,
+  {id:'fremdheirat',title:()=>'Eine Heirat in die Fremde',text:c=>`${c.n} hat bei einem Gesandtenbesuch Gefallen an einer Verbindung mit dem ${hausN(c.h)} aus ${FACTIONS[c.g].name} gefunden. Sie bittet um deine Zustimmung.`,
     ctx:f=>{const D=dynOf(f);const p=dynPool(D).find(x=>x.sex==='f'&&x.age>=16&&x.age<=34&&!x.sp&&!x.bet&&!x.job&&x.spOf==null);if(!p)return null;const L=marryTargets(f).filter(g=>relation(g,f)>=-10);if(!L.length)return null;const g=rnd1(L);return{id:p.id,n:p.n,g,h:dynOf(g).house};},opts:[
     {label:'Zustimmen',desc:c=>`Sie zieht an den Hof von ${FACTIONS[c.g].name}. Beziehung +${WED_REL}, ohne Kosten`,fx:(f,c)=>{const p=dynFind(f,c.id);if(p&&alive(c.g))dynWed(f,p,c.g,true);}},
     {label:'Im eigenen Adel verheiraten',desc:()=>'Ordnung +1 für 3 Runden',fx:(f,c)=>{const p=dynFind(f,c.id);if(p){dynWed(f,p,null);addMod(f,'order',1,3,'Hochzeit im Herrscherhaus');}}},
     {label:'Ablehnen',desc:()=>'Nichts geschieht',fx:()=>{}}]},
-  {id:'enkel',title:()=>'Der erste Enkel',text:c=>`Im Haus der ${dynOf(S.player).house} ist der erste Enkel des Herrschers geboren: ${c.n}. Der Hof erwartet eine Feier.`,
+  {id:'enkel',title:()=>'Der erste Enkel',text:c=>`Im ${hausN(dynOf(S.player).house)} ist der erste Enkel des Herrschers geboren: ${c.n}. Der Hof erwartet eine Feier.`,
     ctx:f=>{const D=dynOf(f);if(D.enkT||D.enkQ==null)return null;const k=dynPool(D).find(x=>x.id===D.enkQ);if(!k){D.enkQ=null;return null;}D.enkT=S.turn;return{n:k.n};},opts:[
     {label:'Ein großes Fest',cost:()=>Math.round(50*G()),desc:()=>'Ordnung +2 für 4 Runden',fx:f=>addMod(f,'order',2,4,'Fest für den Enkel')},
     {label:'Im kleinen Kreis feiern',desc:()=>'Ordnung +1 für 2 Runden',fx:f=>addMod(f,'order',1,2,'Geburt eines Enkels')}]},

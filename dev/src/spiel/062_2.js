@@ -151,7 +151,7 @@ function fhCareOpts(a){const G=a.gen,me=S.player,id=a.id,cap=capitalOf(me),gcd=M
     fx:()=>{const g=getArmy(id);if(!g||!g.gen)return null;fhEinDo(g);return`${g.gen.n} heiratet in dein Haus ein.`;}});
   return out;}
 function fhEinDo(g){const G=g.gen,me=S.player;G.fam='ein';G.ein=S.turn;G.loy=Math.min(100,G.loy+25);G.amb=Math.max(0,(G.amb||0)-25);G.pw=null;G.pcd=S.turn+10;
-  let h='';try{h=dynOf(me).house||'';}catch(e){}addLog(`${G.n} heiratet in ${h?'das Haus der '+h:'dein Haus'} ein. Er ist dir treu ergeben, gilt aber nun als möglicher Thronanwärter.`,true,'info');try{chronAdd('hist',`${G.n} heiratet ins Herrscherhaus ein`);}catch(e){}}
+  let h='';try{h=dynOf(me).house||'';}catch(e){}addLog(`${G.n} heiratet in ${h?'das '+hausN(h):'dein Haus'} ein. Er ist dir treu ergeben, gilt aber nun als möglicher Thronanwärter.`,true,'info');try{chronAdd('hist',`${G.n} heiratet ins Herrscherhaus ein`);}catch(e){}}
 function fhHomeGo(a){const cap=capitalOf(S.player);if(cap==null||!a)return;a.fz=null;a.goal=cap;a.goalPt=null;let t=null;
   try{const R=reachMap(a,30),L=R.get(cap);if(!L){a.goal=null;toast('Kein Weg zur Hauptstadt.');return;}t=L.t;if(a.mp>0&&walkPath(a,R,cap))AUDIO.sfx('march');if(a.p===cap){a.goal=null;a.pos=null;}}catch(e){console.warn('Heimholen',e);}
   toast(a.p===cap?`${a.name} steht in der Hauptstadt.`:`${a.name} kehrt heim nach ${PROV_DEF[cap].name}${t!=null?`, Ankunft ${turnsTxt(t)}`:''}.`);}
@@ -169,7 +169,7 @@ function fhAct(k,aid){const a=getArmy(aid);if(!fhOk(a)){toast('Dieses Heer gibt 
   else if(k==='fhe'){fhEinOpen(a);return;}
   try{refresh();}catch(e){}}
 function fhEinOpen(a){const G=a.gen,me=S.player,c=fhEinCost(a);let h='';try{h=dynOf(me).house||'';}catch(e){}
-  showModal(`${heroHtml('ev_heirat',S.turn+'_'+a.id,true)}<p class="eyebrow">Herrscherhaus · Scheideweg</p><h2>${esc(G.n)} heiratet ein</h2><p>Eine Tochter ${h?'aus dem Haus der '+esc(h):'deines Hauses'} wird ihm angetraut. Aus dem gefährlichen Feldherrn wird ein Mann der Familie.</p>
+  showModal(`${heroHtml('ev_heirat',S.turn+'_'+a.id,true)}<p class="eyebrow">Herrscherhaus · Scheideweg</p><h2>${esc(G.n)} heiratet ein</h2><p>Eine Tochter ${h?'aus dem '+esc(hausN(h)):'deines Hauses'} wird ihm angetraut. Aus dem gefährlichen Feldherrn wird ein Mann der Familie.</p>
   <p class="note"><b>Bringt:</b> Treue +25 und dauerhaft hoch (Ziel +20), Ehrgeiz −25. Er putscht nicht mehr.<br><b>Kostet:</b> ${c} Gold. Er wird Thronanwärter: Solange er ein Heer führt, wird ein Thronstreit nach einem Herrscherwechsel wahrscheinlicher (×1,25 und +5 Prozentpunkte), und ein Gegenkönig nimmt einen Ort mehr mit. Das lässt sich nicht rückgängig machen.</p>`,
   [{label:'Abbrechen'},{label:`Einheiraten · ${c} Gold`,cls:'primary',fn:()=>{const g=getArmy(a.id);if(!g||!g.gen||S.fac[me].gold<c)return;S.fac[me].gold-=c;fhEinDo(g);try{refresh();}catch(e){}}}]);
   if(S.fac[me].gold<c){const b=[...document.querySelectorAll('#dialog .actions .btn')].pop();if(b){b.disabled=true;b.textContent='Zu wenig Gold';}}}

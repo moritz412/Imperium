@@ -322,7 +322,7 @@ function fdHtml(f,e,wn){const pid=facPid(f),FA=FACTIONS[f],P=PEOPLE[pid]||{},own
   let cul=null,rel=null;try{cul=facCul(f);}catch(x){}try{rel=facRel(f);}catch(x){}
   const culN=cul&&CULT[cul]?CULT[cul].n[Math.min(4,e)]:(cul||'–'),relN=rel&&RELIG[rel]?RELIG[rel].n:(rel||'–');
   const name=wn||FA.name,desc=(e===0?FA.desc:P.desc)||FA.desc||'',cont=cap!=null?THEATERS[PCENTER[cap].th].name:'';
-  let rul='';try{const D=dynOf(f),R=D.ruler;rul=`<div class="fdrul">${rulerPort(f,R,'fdport')}<div><small class="eyebrow">Herrscher</small><b>${esc(rankName(f))} ${esc(R.n)}</b><span>Haus ${esc(D.house)} · ${R.age} Jahre</span>${R.tr&&R.tr.length?`<span class="fdtr">${R.tr.map(t=>RUL_TRAITS[t]?`<i title="${esc(RUL_TRAITS[t].d)}">${esc(RUL_TRAITS[t].n)}</i>`:'').join('')}</span>`:''}</div></div>`;}catch(x){}
+  let rul='';try{const D=dynOf(f),R=D.ruler;rul=`<div class="fdrul">${rulerPort(f,R,'fdport')}<div><small class="eyebrow">Herrscher</small><b>${esc(rankName(f))} ${esc(R.n)}</b><span>${esc(hausN(D.house))} · ${R.age} Jahre</span>${R.tr&&R.tr.length?`<span class="fdtr">${R.tr.map(t=>RUL_TRAITS[t]?`<i title="${esc(RUL_TRAITS[t].d)}">${esc(RUL_TRAITS[t].n)}</i>`:'').join('')}</span>`:''}</div></div>`;}catch(x){}
   const nb=rivals(f).filter(x=>x!=='horde'&&sharesBorder(f,x)).sort((a,b)=>provsOf(b).length-provsOf(a).length);
   const dl=e===0?(FAC_DIFF[f]||2):own.length>=20?1:own.length>=7?2:3,strong=nb.find(x=>provsOf(x).length>own.length);
   const why=`${own.length} ${own.length===1?'Ort':'Orte'}, ${nb.length} ${nb.length===1?'Nachbarreich':'Nachbarreiche'}${strong?`, stärker als du: ${NF(strong)}`:''}.`;
