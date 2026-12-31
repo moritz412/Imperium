@@ -36,7 +36,7 @@ diffuseColor.rgb*=k;}`);};
     if(!mat)material();
     const boden=lin(GKL==='wueste'?0x987e56:GKL==='steppe'?0x7c6a42:GKL==='schnee'?0xa8aaac:0x6e643a),gras=lin(GKL==='wueste'?0x857548:GKL==='steppe'?0x716838:GKL==='schnee'?0xa8acae:0x596230);
     const FARBE=[lin(GKL==='wueste'?0xa08a5c:GKL==='schnee'?0x8e9088:0x55522a),lin(0x765633),lin(0x3f2c19),boden,gras,lin(0x5c4630)];
-    const P=[],C=[],E=[],I=[],VOR=[],NACH=[];
+    const P=[],C=[],E=[],I=[];
     const key=(t,x,z)=>t+':'+Math.round(x*4)+':'+Math.round(z*4);
     const nach=new Map(),vor=new Map();for(const s of SEGE){nach.set(key(s.t,s.ax,s.az),s);vor.set(key(s.t,s.bx,s.bz),s);}
     const anschluss=(x,z)=>W.seg.some(q=>!ERDPROFIL[q.t]&&(q.t==='tor'||q.t==='reiter')&&(Math.hypot(q.ax-x,q.az-z)<.6||Math.hypot(q.bx-x,q.bz-z)<.6));
@@ -60,38 +60,31 @@ diffuseColor.rgb*=k;}`);};
           let f=1,br=1;
           if(!pre){const t=Math.max(0,Math.min(1,(u+A.V)/(A.T+A.V)));f*=Math.sin(t*PI/2);br*=.35+.65*Math.sin(t*PI/2);}
           if(!fol){const t=Math.max(0,Math.min(1,(s.lg+B.V-u)/(B.T+B.V)));f*=Math.sin(t*PI/2);br*=.35+.65*Math.sin(t*PI/2);}
-          /* niedergetreten Stufe um Stufe; an der Naht zweier beschädigter Stücke der Mittelwert, neben einem heilen der heile Wert */
-          const stand=q=>q.tot?1:[0,.14,.34,.55][q.stufe|0],mein=stand(s),naht=o=>{const q=stand(o);return q&&mein?(q+mein)/2:Math.min(q,mein);};
-          let tot=mein;if(pre&&u<1.8)tot+=(naht(pre)-mein)*(1-Math.max(0,u)/1.8);if(fol&&s.lg-u<1.8)tot+=(naht(fol)-mein)*(1-Math.max(0,s.lg-u)/1.8);
-          f*=1-.72*tot;
+          let tot=s.tot?1:0;
+          if(s.tot){if(pre&&!pre.tot)tot=Math.min(tot,u/1.6);if(fol&&!fol.tot)tot=Math.min(tot,(s.lg-u)/1.6);tot=Math.max(0,tot);f*=1-.72*tot;}
           for(let j=0;j<M;j++){let[z,h,m]=prof[j];
             const wx=cx-s.uz*z,wz=cz+s.ux*z,r=erdRausch(wx,wz),r2=erdRausch(wz*1.7+9,wx*1.7);
-            const hoch=h>.25?h*(1+(h>1?.13:.06)*r+.03*r2):h;
+            const hoch=h>.25?h*(1+(h>1?.14:.1)*r+.06*r2):h;
             let zz=(z+(m===3?.55*r2:.14*r2))*br;
             let x=cx-s.uz*zz,y_=cz+s.ux*zz;
             for(const[e,vz]of[[E0,1],[E1,-1]]){if(!e)continue;const d=(x-e.x)*e.mx+(y_-e.z)*e.mz,am=vz>0?i===0:i===n;
               if(am||d*vz<0){const q=s.ux*e.mx+s.uz*e.mz;x-=s.ux*d/q;y_-=s.uz*d/q;}}
             const hh=hoch>0?hoch*f:hoch;
-            VOR.push(i?basis+(i-1)*M+j:basis+j);NACH.push(basis+Math.min(n,i+1)*M+j);
             P.push(x,H(x,y_)+hh+(f<.02&&hh>0?-.05:0)-.02,y_);
-            let c=FARBE[m];if(m===1&&r2>.45)c=FARBE[4];if(tot>.1){const q=Math.min(1,tot*1.6),e=FARBE[5];c=[c[0]+(e[0]-c[0])*q,c[1]+(e[1]-c[1])*q,c[2]+(e[2]-c[2])*q];}if(f<.55&&m!==2){const q=1-f/.55;c=[c[0]+(boden[0]-c[0])*q,c[1]+(boden[1]-c[1])*q,c[2]+(boden[2]-c[2])*q];}
-            C.push(c[0],c[1],c[2]);E.push(lauf+u,0,tot>.3?1:m);}
+            let c=FARBE[m];if(m===1&&r2>.45)c=FARBE[4];if(tot>.3)c=[c[0]*.7+.02,c[1]*.62,c[2]*.55];if(f<.55&&m!==2){const q=1-f/.55;c=[c[0]+(boden[0]-c[0])*q,c[1]+(boden[1]-c[1])*q,c[2]+(boden[2]-c[2])*q];}
+            C.push(c[0],c[1],c[2]);E.push(lauf+u,0,m);}
           /* Bogenlänge quer, für die Sodenlagen */
           let v=0;const o=basis*3+i*M*3;for(let j=M-2;j>=0;j--){v+=Math.hypot(P[o+j*3]-P[o+j*3+3],P[o+j*3+1]-P[o+j*3+4],P[o+j*3+2]-P[o+j*3+5]);E[(basis+i*M+j)*3+1]=v;}
           if(i&&!W.nass(cx,cz))for(let j=0;j<M-1;j++){const a=basis+(i-1)*M+j,b=basis+i*M+j;I.push(a,b+1,a+1,a,b,b+1);}}
         lauf+=s.lg;}
     }
     /* getrennte Ecken je Fläche: harte Sodenkanten und ein Material je Band */
-    const n=I.length,PP=new Float32Array(n*3),CC=new Uint8Array(n*3),EE=new Float32Array(n*3),NN=new Float32Array(n*3),va=new THREE.Vector3(),vb=new THREE.Vector3();
-    // Normalen: längs weich, quer mit Kanten je Band (sonst zerfällt die Krone in Dreiecke)
-    
-    for(let i=0;i<n;i++){const o=I[i]*3,q=I[i-i%6+2]*3;for(let k=0;k<3;k++){PP[i*3+k]=P[o+k];CC[i*3+k]=Math.min(255,Math.round(C[o+k]*255));}EE[i*3]=E[o];EE[i*3+1]=E[o+1];EE[i*3+2]=E[q+2];
-      const v=I[i],t=i%6,quer=t===1||t===2||t===5?v-1:v,w0=quer,w1=quer+1;
-      va.set(P[NACH[v]*3]-P[VOR[v]*3],P[NACH[v]*3+1]-P[VOR[v]*3+1],P[NACH[v]*3+2]-P[VOR[v]*3+2]);vb.set(P[w1*3]-P[w0*3],P[w1*3+1]-P[w0*3+1],P[w1*3+2]-P[w0*3+2]);va.cross(vb).normalize();NN[i*3]=va.x;NN[i*3+1]=va.y;NN[i*3+2]=va.z;}
-    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(PP,3));g.setAttribute('color',new THREE.BufferAttribute(CC,3,true));g.setAttribute('aE',new THREE.BufferAttribute(EE,3));g.setAttribute('normal',new THREE.BufferAttribute(NN,3));
+    const n=I.length,PP=new Float32Array(n*3),CC=new Uint8Array(n*3),EE=new Float32Array(n*3);
+    for(let i=0;i<n;i++){const o=I[i]*3,q=I[i-i%6+2]*3;for(let k=0;k<3;k++){PP[i*3+k]=P[o+k];CC[i*3+k]=Math.min(255,Math.round(C[o+k]*255));}EE[i*3]=E[o];EE[i*3+1]=E[o+1];EE[i*3+2]=E[q+2];}
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(PP,3));g.setAttribute('color',new THREE.BufferAttribute(CC,3,true));g.setAttribute('aE',new THREE.BufferAttribute(EE,3));g.computeVertexNormals();
     mesh=new THREE.Mesh(g,mat);mesh.castShadow=mesh.receiveShadow=true;mesh.frustumCulled=false;scene.add(mesh);
   }
-  return{bauen,weg(){if(mesh){scene.remove(mesh);mesh.geometry.dispose();mesh=null;}if(mat){mat.dispose();mat=null;}lagerWegeWeg();werkZeichenWeg();},stand:()=>mesh?mesh.geometry.attributes.position.count/3:0};
+  return{bauen,weg(){if(mesh){scene.remove(mesh);mesh.geometry.dispose();mesh=null;}if(mat){mat.dispose();mat=null;}lagerWegeWeg();},stand:()=>mesh?mesh.geometry.attributes.position.count/3:0};
 }
 /* Welches Bauteil steht an dieser Stelle einer Strecke */
 function fwVariante(s,i){
