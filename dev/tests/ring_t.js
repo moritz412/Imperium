@@ -20,7 +20,7 @@ const R=[];const ok=(n,c,i='')=>{R.push(!!c);console.log((c?'PASS ':'FAIL ')+n+(
  let r=await p.evaluate(()=>{const snap=window.__snap=JSON.stringify(S),neu=()=>{S=JSON.parse(snap);S.sieges={};S.ausQ=[];};neu();const{g,pi}=__paar(true);__heer(g,8,1);S.fac.rom.gold=1000;g.st='belagern';g.sieg=pi;g.mp=1;S.sieges[pi]={f:g.f,aid:g.id,t:1,plan:[],bau:{}};
    const karte=/data-dring/.test(sgKarten(pi)),k=dringKosten(),a=dringStart(pi,'rom'),zahlt=1000-S.fac.rom.gold,ab=dringAb(pi),zur=S.fac.rom.gold;dringStart(pi,'rom');const L=[];S.prov[pi].gar=60;for(let i=0;i<3;i++){S.turn++;dringRunde();L.push(S.sieges[pi].dring.t+(S.sieges[pi].doppel?'!':''));}
    const d=S.sieges[pi],mul=ringMul(d),alt=ringMul({ringT:0}),ohne=ringMul({});neu();S.scen={id:'x'};S.sieges[pi]={f:g.f,aid:g.id,t:1,plan:[],bau:{}};const sz=/data-dring/.test(sgKarten(pi));
-   neu();S.sieges[pi]={f:'rom',aid:g.id,t:3,ringT:0};const altK=/data-dring/.test(sgKarten(pi)),altOn=ringOn(S.sieges[pi])&&!dringOn(pi);neu();return{karte,k,a,zahlt,ab,zur,L,mul,alt,ohne,sz,altK,altOn};});
+   neu();S.sieges[pi]={f:'rom',aid:g.id,t:3,ringT:0,plan:[],bau:{}};const altK=/data-dring/.test(sgKarten(pi)),altOn=ringOn(S.sieges[pi])&&!dringOn(pi);neu();return{karte,k,a,zahlt,ab,zur,L,mul,alt,ohne,sz,altK,altOn};});
  ok('Karte im Gerätebau, Gold bezahlt, in derselben Runde zurücknehmbar, nach 3 Runden geschlossen',r.karte&&r.a&&r.zahlt===r.k&&r.ab&&r.zur===1000&&r.L.join()==='2,1,0!'&&r.mul>r.alt&&r.alt>r.ohne,r);
  ok('in Geschichten keine Karte; alter Spielstand mit Ring läuft weiter',!r.sz&&!r.altK&&r.altOn,r);
  r=await p.evaluate(()=>{const snap=__snap,R0=Math.random;const out={};

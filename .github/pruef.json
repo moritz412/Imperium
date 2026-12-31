@@ -1,0 +1,1 @@
+[{"n": "finte", "c": "node -r ./cloud.js scheinflucht_t.js"}, {"n": "ring", "c": "node -r ./cloud.js ring_t.js"}]
