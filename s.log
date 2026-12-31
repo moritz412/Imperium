@@ -1,0 +1,15 @@
+Stufe holz 1 {"stufe":1,"tot":false,"hp":125}
+Stufe holz 2 {"stufe":2,"tot":false,"hp":73}
+Stufe holz 3 {"stufe":3,"tot":false,"hp":28}
+Stufe holz 4 {"stufe":4,"tot":true,"hp":0}
+Stufe wall 1 {"stufe":1,"tot":false,"hp":157}
+Stufe wall 2 {"stufe":2,"tot":false,"hp":106}
+Stufe wall 3 {"stufe":3,"tot":false,"hp":48}
+Stufe wall 4 {"stufe":4,"tot":true,"hp":0}
+Stufe wagen 1 {"stufe":1,"tot":false,"hp":141}
+Stufe wagen 2 {"stufe":2,"tot":false,"hp":91}
+Stufe wagen 3 {"stufe":3,"tot":false,"hp":42}
+Stufe wagen 4 {"stufe":4,"tot":true,"hp":0}
+PASS keine Fehler  []
+1/1
+ENDE 0 nach 315 s

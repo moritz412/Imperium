@@ -1,0 +1,10 @@
+PASS castrum: niemand geht durch ein heiles Werk  {"durch":0,"mann":415253,"fl":113148,"bsp":null,"tor":0,"stand":{"seite":1,"typ":"castrum","breschen":13,"zelte":7,"stuecke":0},"phase":"ende","sek":90}
+PASS wagenburg: niemand geht durch ein heiles Werk  {"durch":0,"mann":332623,"fl":58462,"bsp":null,"tor":0,"stand":{"seite":1,"typ":"wagenburg","breschen":11,"zelte":0,"stuecke":0},"phase":"ende","sek":69}
+PASS palisade: niemand geht durch ein heiles Werk  {"durch":0,"mann":218572,"fl":10261,"bsp":null,"tor":0,"stand":{"seite":1,"typ":"palisade","breschen":13,"zelte":0,"stuecke":0},"phase":"ende","sek":45}
+PASS jurten: niemand geht durch ein heiles Werk  {"durch":0,"mann":215000,"fl":19887,"bsp":null,"tor":0,"stand":{"seite":1,"typ":"jurten","breschen":3,"zelte":4,"stuecke":0},"phase":"ende","sek":45}
+PASS schanze: niemand geht durch ein heiles Werk  {"durch":0,"mann":219151,"fl":29263,"bsp":null,"tor":0,"stand":{"seite":1,"typ":"schanze","breschen":1,"zelte":4,"stuecke":0},"phase":"ende","sek":45}
+PASS redoute: niemand geht durch ein heiles Werk  {"durch":0,"mann":216422,"fl":20444,"bsp":null,"tor":0,"stand":{"seite":1,"typ":"redoute","breschen":0,"zelte":5,"stuecke":0},"phase":"ende","sek":45}
+PASS asien: niemand geht durch ein heiles Werk  {"durch":0,"mann":218290,"fl":17154,"bsp":null,"tor":0,"stand":{"seite":1,"typ":"asien","breschen":13,"zelte":0,"stuecke":0},"phase":"ende","sek":45}
+PASS keine Fehler  []
+8/8
+ENDE 0 nach 233 s

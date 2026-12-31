@@ -1,0 +1,8 @@
+PASS Palisadenlager hat Türme  {"i":4,"n":4,"x":-5.6,"z":-92.4}
+PASS Tipp auf den Turm: Schützen oben  {"u":4,"i":4,"mann":6,"oben":6,"q":[597,349.1522515801399]}
+PASS Computer besetzt Türme von selbst  {"vor":1,"oben":6,"name":"Velites","x":5.5999999999999925,"z":92.4,"k":1}
+PASS Turm bricht in Stufen, Männer herunter  {"s1":"turm_s1","s2":"turm_s2","tot":true,"u":null,"ids":6}
+PASS Turm brennt  {"an":1,"tot":true,"hp":-5}
+PASS keine Fehler  []
+6/6
+ENDE 0 nach 126 s
