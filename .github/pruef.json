@@ -1,0 +1,1 @@
+[{"n": "c", "c": "N=54 SATZ=lager:castrum node -r ./cloud.js lager_balance.js"}, {"n": "p", "c": "N=54 SATZ=lager:palisade node -r ./cloud.js lager_balance.js"}]
