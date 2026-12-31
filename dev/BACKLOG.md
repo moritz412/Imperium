@@ -244,3 +244,15 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
 - Ereignisbilder je Epoche und Kulturraum (Europa, Arabien, Ostasien, Indien, Amerika) für alle Ereignisse, nicht nur Belagerung.
 - Ladeschirm: überall schwarz mit goldenem Schriftzug und roter Münze, keine alten Ladebilder mehr.
 - Schlachtstimmen: XTTS abgelehnt („wie Vorleser“), filmreife Probe mit anderem Programm in Arbeit.
+
+## Stand 31.12., 16:30 (v532)
+Erledigt heute: Ausfall, Unterminieren, Übergabe, doppelter Ring, Scheinflucht, Bautrupps, Erobern nach Epochen, Truppenrollen, Kessel, Namen je Epoche, Meere, Flüsse, Geistesblitze, Personen am Hof, Bilder je Kulturraum, Lageroptik, Wachtürme, Mauerkampf und Enge, Schlachtrufe, Ladeschirm.
+Offen, nach Wichtigkeit:
+- Rückmeldungen vom iPad zuerst.
+- Alcázar: Grabenfüllen kostet zu wenig (12 bis 17 %), Angreifer gewinnt selten.
+- Scheinflucht bringt keinen Vorteil. Großreiche bleiben mit 7 bis 17 % kleiner als das Ziel.
+- Innenseite des römischen Walls wirkt wie ein grünes Band.
+- Republik (Frankreich 1792) kennt keine Thronfolge. Einzelne chinesische Gemahlin trägt den Namen des Herrscherhauses. Azteken und Nordamerika brauchen bessere Gemälde.
+- schlachtton_t 10 von 12, scheinflucht_t und bautrupps_t hängen vom Zufall ab.
+- Danach: Bauweisen Frankreich und England, Schlachtoberfläche an die neuen Menüs angleichen, Seeschlacht.
+Arbeitsweise (Moritz 31.12.: „wieder super ineffizient“): höchstens zwei Agenten, kleine Schritte, Messreihen nur bei Balance.
