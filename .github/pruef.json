@@ -1,0 +1,1 @@
+[{"n": "v1", "c": "SATZ=volk EP=1 N=8 AB=1 node -r ./cloud.js rollen_mess.js"}, {"n": "v2", "c": "SATZ=volk EP=1 N=8 AB=9 node -r ./cloud.js rollen_mess.js"}, {"n": "st", "c": "node -r ./cloud.js sturm_t.js"}, {"n": "en", "c": "node -r ./cloud.js enge_t.js"}, {"n": "ka", "c": "node -r ./cloud.js kampagnen_t.js"}, {"n": "sb", "c": "node -r ./cloud.js stadt_t.js"}]
