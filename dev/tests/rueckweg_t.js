@@ -50,7 +50,9 @@ ok('Haus und Ruf: kein „Zurück“ neben ✕',await p.evaluate(()=>![...docume
 await X();await ist('✕ → Tisch',/^vsz/);await X();await ist('✕ → Diplomatiekarte (Tisch)',/dkarte/);await X();await ist('✕ → Karte',/^karte$/);
 
 // ---------- 4. Friedenssperre ----------
-await p.evaluate(()=>{declareWar(S.player,'etrusker');refresh();});await zurKarte();await tipp('[data-lt="dipl"]',3000);await tipp('[data-dk=etrusker]',1200);await tipp('[data-dgo]',2000);
+await p.evaluate(()=>{declareWar(S.player,'etrusker');refresh();});await zurKarte();await tipp('[data-lt="dipl"]',3000);await tipp('[data-dk=etrusker]',1200);
+if(!await p.evaluate(()=>!!document.querySelector('[data-dgo]')))await tipp('[data-dk=etrusker]',2500);   // bei langsamer Grafik wandert das Schild noch, während getippt wird
+await tipp('[data-dgo]',2000);
 const tisch=()=>p.evaluate(()=>{const b=document.querySelector('#szene [data-tio]'),t=document.querySelector('#szene .vgf p');return{zu:!!b&&b.disabled,text:t?t.textContent:'',warT:dip(S.player,'etrusker').warT,versuch:(dip(S.player,'etrusker').tried||{}).peace};});
 let T=await tisch();ok('Kriegsbeginn: „Vorschlagen“ ist zu, Grund mit Rundenzahl',T.zu&&/gerade erst begonnen.*2 Runden/.test(T.text),T);await foto('tisch_sperre');
 await tipp('#szene [data-tio]');T=await tisch();ok('Tippen kostet keinen Versuch',T.versuch===undefined,T);

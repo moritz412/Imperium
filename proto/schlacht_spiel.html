@@ -130,7 +130,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 #esch .plak i[data-m]:not([data-m=""])::after{content:attr(data-m);position:absolute;right:-6px;top:-2px;min-width:24px;height:22px;padding:0 5px;border-radius:11px;background:var(--gold);color:#1c1408;font:700 13.5px/22px var(--f1);text-shadow:none}
 #esch .plak span{display:block;max-width:100%}
 #esch .plak b{font:inherit;display:block;white-space:nowrap}
-#esch .plak b.zwei em{display:block;font-style:normal;opacity:.45;font-size:.88em;line-height:1.15}#esch .plak b.zwei em.an{opacity:1;color:#ffdf9a;font-size:1em}@media (max-height:500px){#esch .plak b.zwei em:not(.an){display:none}}
+#esch .plak b.zwei em{display:none;font-style:normal}#esch .plak b.zwei em.an{display:block}
 #esch .plak small{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;opacity:0;white-space:nowrap}
 #esch .plak:active i{transform:scale(.93)}
 #esch .plak:focus-visible i{outline:2px solid #ffdf9a;outline-offset:3px}
@@ -162,7 +162,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 #esch .karte .mud i{display:block;height:100%;width:0;background:#c9a24a}
 #esch .karte .ring{position:absolute;right:-3px;top:2px;z-index:3}
 #esch .ring{width:30px;height:30px;border-radius:50%;flex:none;background:conic-gradient(var(--mc,#7bbf5a) calc(var(--m,100)*1%),#000a 0);display:grid;place-items:center;box-shadow:0 2px 5px #000c}
-#esch .ring i{width:23px;height:23px;border-radius:50%;background:#15110b;display:grid;place-items:center;font:700 12px/1 var(--f1);font-style:normal;font-variant-numeric:lining-nums;color:var(--ink);text-shadow:none}
+#esch .ring svg{width:23px;height:23px;padding:4px;border-radius:50%;background:#15110b;fill:none;stroke:var(--mc,#7bbf5a);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 #esch .karte .info{position:absolute;left:-6px;top:-4px;width:40px;height:40px;z-index:3;border:0;background:none;padding:7px;display:flex;align-items:flex-start;justify-content:flex-start}
 #esch .karte .info span{width:22px;height:22px;border-radius:50%;background:#15110bd9;border:1px solid var(--bronze);color:var(--gold);font:italic 700 14px/20px var(--f1);text-align:center;text-shadow:none}
 #esch .karte .zst{position:absolute;left:3px;right:3px;top:calc(var(--kh,108px) - 37px);z-index:3;display:flex;justify-content:center;align-items:center;gap:3px;font:700 12px/1.2 var(--f2);white-space:nowrap;pointer-events:none}
@@ -2272,7 +2272,8 @@ function pruefen(P){const aus=[];const pruef=(name,x,z,b,t,ry,boden)=>{let lo=1e
 
 /* ================= AUSSEHEN ================= */
 /* Steinfarben je Bauweise; schicht = Muster der Wandflächen im Stadtmaterial (2.375 Stampflehm, 2.4375 Backstein), band = dunkle Steinlagen */
-const FARBEN={castello:{stein:[.76,.69,.57],hell:[.88,.81,.68],quader:[.86,.55,.40],band:[.62,.52,.41],putz:'#cbbd9e',schicht:2.25,dach:.42,schiefer:[1.0,.66,.50]},ring:{stein:[.95,.95,.91],hell:[1.05,1.03,.95],quader:[1.05,1.02,.94],band:[.66,.64,.60],schicht:2.25}};
+const FARBEN={donjon:{stein:[.98,.95,.86],hell:[1.12,1.07,.95],quader:[1.14,1.09,.96],putz:'#d8cdb2',schicht:2.25},
+  castello:{stein:[.76,.69,.57],hell:[.88,.81,.68],quader:[.86,.55,.40],band:[.62,.52,.41],putz:'#cbbd9e',schicht:2.25,dach:.42,schiefer:[1.0,.66,.50]},ring:{stein:[.95,.95,.91],hell:[1.05,1.03,.95],quader:[1.05,1.02,.94],band:[.66,.64,.60],schicht:2.25}};
 let TEX=null;
 function texturen(){if(TEX)return TEX;const mach=(fn,N=256)=>{const D=new Uint8Array(N*N*4);for(let y=0;y<N;y++)for(let x=0;x<N;x++){const c=fn(x/N,y/N);for(let k=0;k<4;k++)D[(y*N+x)*4+k]=klemm(c[k]*255,0,255);}const T=new THREE.DataTexture(D,N,N,THREE.RGBAFormat);T.wrapS=T.wrapT=THREE.RepeatWrapping;T.minFilter=THREE.LinearMipmapLinearFilter;T.magFilter=THREE.LinearFilter;T.generateMipmaps=true;T.anisotropy=8;T.needsUpdate=true;return T;};
   const H=THREE.MathUtils,pv=(u,v,p,q,s)=>{const X=Math.floor(u*p),Y=Math.floor(v*q);let f=u*p-X,g=v*q-Y;f=f*f*(3-2*f);g=g*g*(3-2*g);const m=(a,b)=>ht(((a%p)+p)%p,((b%q)+q)%q,s);return lerp(lerp(m(X,Y),m(X+1,Y),f),lerp(m(X,Y+1),m(X+1,Y+1),f),g);},pf=(u,v,p,q,s,o=4)=>{let r=0,a=.5,k=0;for(let i=0;i<o;i++){r+=a*pv(u,v,p<<i,q<<i,s+i);k+=a;a*=.5;}return r/k;};
@@ -2394,6 +2395,32 @@ function wald(P,G){const R=zufall(P.saat+90),L=[[],[],[],[]],bt=P.wege[0].punkte
   const M=new THREE.Matrix4(),Q=new THREE.Quaternion(),E=new THREE.Vector3(0,1,0),C=new THREE.Color();
   L.forEach((A,art)=>{if(!A.length)return;const m=new THREE.InstancedMesh(baumGeo(art,art*13+3),mat,A.length);A.forEach(([x,y,z,H,w,br,f],i)=>{M.compose(new THREE.Vector3(x,y,z),Q.setFromAxisAngle(E,w),new THREE.Vector3(H*br,H,H*br));m.setMatrixAt(i,M);C.setRGB(.62+f*.34,.66+f*.2,.62+(1-f)*.2);if(art===2)C.multiplyScalar(.8);m.setColorAt(i,C);});m.castShadow=m.receiveShadow=true;m.customDepthMaterial=tief;m.frustumCulled=false;G.add(m);});}
 
+/* Französische Burg mit Donjon nach Loches (31.12., Maße: dev/docs/bauplaene/burgen_europa.md, Abschnitt 3): rechteckiger Wohnturm, 37 m hoch, mit Strebepfeilern und Vorbau,
+   enge Mantelmauer (Chemise) um den Turm, außen ein Ring mit runden, schiefergedeckten Flankentürmen auf dem Fels. Beide Höfe liegen gleich hoch */
+ART.donjon=({P,R,j,stufe,YA})=>{
+  const YH=39.2,voll=stufe===2,GX=voll?42:2;
+  const innen=j([[-62,-21],[-14,-23],[-9,0],[-14,23],[-62,21]],.5),aussen=j([[-74,-18],[-50,-37],[8,-37],[30,-25],[33,-1],[31,33],[12,42],[-45,39],[-74,20]],.7);
+  const ringe=[{id:'kern',name:'Donjonhof',boden:YH,pts:innen,wand:[7,2.2,'schild']}];
+  if(voll)ringe.unshift({id:'aussen',name:'Unterer Hof',boden:YH,pts:aussen,wand:[7.4,2.4,'mauer']});
+  const tore=[{id:'tor2',name:'Tor der Mantelmauer',ring:'kern',kante:2,z0:10,b:9,t:6,boden:YH,hoch:12.5,dach:'zinnen',zugbruecke:!voll}];
+  if(voll)tore.unshift({id:'tor1',name:'Torbau',ring:'aussen',kante:4,z0:12,b:9,t:6,boden:YH,hoch:12.5,dach:'zinnen',zugbruecke:true});
+  const sturm=voll?[{ring:'aussen',kante:3,z0:-15,damm:1,steil:.65},{ring:'kern',kante:1,z0:-11,steil:.6}]:[{ring:'kern',kante:1,z0:-11,damm:1,steil:.6}];
+  const tuerme=[{id:'bergfried',name:'Donjon',form:'donjon',x:-49,z:0,b:14,t:25,boden:YH,hoehe:+(36.5+R(-1,1)).toFixed(1),eingang:4},
+    {id:'vorbau',name:'Vorbau',form:'eck',x:-37.6,z:-7.6,b:8.8,t:9.8,boden:YH,hoehe:+(24.5+R(-.6,.6)).toFixed(1),dach:'zinnen'}];
+  const rund=(id,p,r,h)=>tuerme.push({id,name:'Flankenturm',form:'rund',x:+p[0].toFixed(2),z:+p[1].toFixed(2),r,boden:YH,hoehe:+(h+R(-.5,.7)).toFixed(1),dach:'kegel'});
+  if(voll){rund('at_no',aussen[3],4.6,14.5);rund('at_so',aussen[5],4.6,14.5);rund('at_n',aussen[2],4,13);rund('at_s',aussen[6],4,13);rund('at_nw',aussen[1],4.2,13);rund('at_sw',aussen[7],4.2,13);rund('at_w1',aussen[0],3.8,12);rund('at_w2',aussen[8],3.8,12);
+    const T=q=>[lerp(aussen[4][0],aussen[5][0],(q-aussen[4][1])/(aussen[5][1]-aussen[4][1]))+.6,q];rund('to_n',T(4),3.5,14);rund('to_s',T(20),3.5,14);}
+  const bauten=[{id:'brunnen',name:'Brunnen',art:'brunnen',x:-26,z:13,b:2.6,t:2.6,boden:YH}];
+  if(voll)bauten.push({id:'saal',name:'Saalbau',art:'palas',x:-12,z:-30.2,b:24,t:8,ry:0,boden:YH,traufe:6.5},{id:'stall',name:'Stall',art:'stall',x:-2,z:36.4,b:15,t:5.5,ry:Math.PI,boden:YH,traufe:3},{id:'kapelle',name:'Kapelle',art:'kapelle',x:-29,z:32,b:10,t:6.5,ry:Math.PI,boden:YH,traufe:5.6});
+  const hoefe=[{id:'kernhof',name:'Donjonhof',ring:'kern',boden:YH,umriss:innen}];if(voll)hoefe.push({id:'zwinger',name:'Unterer Hof',ring:'aussen',boden:YH,umriss:aussen});
+  const turm={n:'Donjon',kurz:'Donjon',im:'im Donjon',der:'Der Donjon',den:'den Donjon'},kern={post:[[-18,3],[-20,-12]],hinten:[-31,14],mitte:[-22,0]};
+  const fuehrung=voll?{name:['Unterer Hof','Donjonhof'],den:['den unteren Hof','den Donjonhof'],nom:['Der untere Hof','Der Donjonhof'],post:[[[19,8],[19,-12]],kern.post],hinten:[[0,25],kern.hinten],mitte:[[11,0],kern.mitte],warte:[null,[[18,13],[18,-13]]],turm}
+    :{name:['Donjonhof'],den:['den Donjonhof'],nom:['Der Donjonhof'],post:[kern.post],hinten:[kern.hinten],mitte:[kern.mitte],warte:[null],turm};
+  const fl=voll?tuerme.filter(t=>t.id==='at_no'||t.id==='to_n'):[];
+  return{GX,ringe,tore,sturm,rampen:[],tuerme,bauten,hoefe,fuehrung,kasten:[-90,GX+13,-58,62],boden:felsBoden(P,voll?[[innen,YH],[aussen,YH]]:[[innen,YH]],GX,YA),
+    /* Flankenfeuer: die beiden runden Türme neben der Sturmstelle beschießen den Mauerfuß und den unteren Hof */
+    kniff:voll?{art:'flanke',hof:0,takt:10,reich:28,tuerme:fl.map(t=>[t.x,t.z,t.hoehe])}:null,
+    treppen:voll?[['kern',0,.12],['kern',3,.12],['aussen',2,.3],['aussen',5,.3]]:[['kern',0,.12],['kern',3,.12]]};};
 /* ================= BAUWERKE (mit den HAUS-Bauteilen) ================= */
 const VOLKFARBE={fr:{stein:[1.16,1.09,.92],hell:[1.22,1.15,1.0],quader:[1.28,1.2,1.02],schiefer:[.24,.50,.82],dach:1.12},en:{stein:[.82,.82,.80],hell:[1.0,.98,.94],quader:[1.04,1.01,.95],schiefer:[.34,.50,.66]}};
 function burgbau(P,G,opt){
@@ -2564,6 +2591,21 @@ function burgbau(P,G,opt){
           wand(w,h,oe,'stein',STEIN,0);q4('stein',[-.4,u,.4],[w+.4,u,.4],[w,0,0],[0,0,0],W.UV('stein',w,-u),mal(STEIN,.82));kasten('stein',-.05,4.3,-.02,w+.05,4.55,.1,QUADER,'h');});
       quader(b,d,0,h-.3);kasten('holz',-b/2+.4,h-.08,-d/2+.4,b/2-.4,h,d/2-.4,ALT,'u');zinnenkranz(b+.1,d+.1,h);});
     if(t.ecken)for(const[a,c]of[[1,1],[1,-1],[-1,1],[-1,-1]])rundturm({x:t.x+a*(b/2-(P.volk?.8:0)),z:t.z+c*(d/2-(P.volk?.8:0)),r:1.7,ecken:9,boden:t.boden,hoehe:h+2.2,dach:'zinnen'});else for(const s of[-1,1])rundturm({x:t.x+b/2-.6,z:t.z+s*d*.36,r:2.9,boden:t.boden,hoehe:h+2.6,dach:'zinnen'});}
+  /* Donjon: glatter Wohnturm mit halbrund wirkenden Strebepfeilern (Kern und Vorlage), Stockwerke nur an den kleinen Rundbogenfenstern ablesbar */
+  function donjon(t){const b=t.b,d=t.t,h=t.hoehe;let lo=t.boden;for(const a of[-1,0,1])for(const c of[-1,0,1])lo=Math.min(lo,hz(t.x+a*b/2,t.z+c*d/2));
+    wo(t.x,t.boden,t.z,0,()=>{const u=lo-t.boden-.8;seiten(b,d,(i,w)=>{const n=w>20?5:3,g=w/(n-1),oe=[],hp=h*.86;
+        for(let k=0;k<n-1;k++){const m=(k+.5)*g;if(i===1&&k===2)oe.push({x:m-.8,y:t.eingang,b:1.6,h:2.9,art:'tuer',tief:.7});else oe.push(SCHARTE(m,5,1.2));
+          for(const[y,q]of[[12,.8],[19,1],[26,1]])oe.push({x:m-q/2,y:y+.5*ht(k,i,14),b:q,h:q*2.1,art:'fen'});}
+        wand(w,h,oe,'stein',STEIN,0);q4('stein',[-.7,u,.7],[w+.7,u,.7],[w,0,0],[0,0,0],W.UV('stein',w,-u),mal(STEIN,.82));
+        for(let k=0;k<n;k++){const x=k*g,e=k===0||k===n-1?1.5:.95,x0=Math.max(-.02,x-e),x1=Math.min(w+.02,x+e);
+          kasten('stein',x0,u,-.02,x1,hp,.55,mal(STEIN,1.03),'u');if(k&&k<n-1)kasten('stein',x-.5,u,.5,x+.5,hp-1.4,1.0,mal(STEIN,1.06),'u');
+          q4('stein',[x0,hp,.55],[x1,hp,.55],[x1,hp+1.3,0],[x0,hp+1.3,0],W.UV('stein',x1-x0,1.4),QUADER);}
+        for(const y of[10.6,17.6,24.6])kasten('stein',0,y,-.02,w,y+.22,.12,QUADER,'h');});
+      quader(b,d,hp_(h),h-.3);kasten('holz',-b/2+.4,h-.08,-d/2+.4,b/2-.4,h,d/2-.4,ALT,'u');zinnenkranz(b+.1,d+.1,h);
+      /* Holztreppe zum Hocheingang */
+      const z=-(2.5/4-.5)*d;for(let i=0,n=20;i<n;i++)kasten('holz',b/2+.6,t.eingang*(i+1)/n-.1,z+1+(n-i)*.27,b/2+1.9,t.eingang*(i+1)/n,z+1.3+(n-i)*.27,mal(HOLZ,.9+.2*ht(i,2,5)));
+      kasten('holz',b/2,t.eingang-.12,z-1.1,b/2+1.9,t.eingang,z+1.3,HOLZ);for(const[x,q]of[[1.75,-1],[1.75,1.1],[.7,-1],[.7,1.1]])kasten('holz',b/2+x-.1,-.4,z+q-.1,b/2+x+.1,t.eingang,z+q+.1,HOLZ);});}
+  const hp_=h=>h*.86+1.2;
   /* Wassergräben und Uferbefestigung der weiteren Bauweisen */
   function rand_(){const g=P.bogen;if(!g)return;const L=g.nach[0]-g.von[0],b=g.breite/2,y=g.y,z=g.von[1];
     decke([[g.von[0],y,z-b],[g.nach[0],y,z-b],[g.nach[0],y,z+b],[g.von[0],y,z+b]],QUADER);
@@ -2715,7 +2757,7 @@ function burgbau(P,G,opt){
   /* ================= Zusammenbau in wenigen Netzen ================= */
   P.ringe.forEach((rg,ri)=>gruppe(100+ri,()=>{const M=rg.mauern;M.forEach((m,i)=>{const vor=M.find(q=>q!==m&&q.nach[0]===m.von[0]&&q.nach[1]===m.von[1]),nach=M.find(q=>q!==m&&q.von[0]===m.nach[0]&&q.von[1]===m.nach[1]);mauer(rg,m,vor,nach);});for(const t of P.treppen)if(t.mauer.startsWith(rg.id+'_'))treppe(t);}));
   gruppe(200,()=>{for(const t of P.tuerme)if(t.id!=='bergfried')(t.form==='rund'?rundturm:eckturm)(t);if(P.art)rand_();});
-  gruppe(210,()=>(P.tuerme[0].form==='torhalle'?torhalle:eckturm)(P.tuerme[0]));
+  gruppe(210,()=>({torhalle,donjon}[P.tuerme[0].form]||eckturm)(P.tuerme[0]));
   gruppe(220,()=>{for(const g of P.tore)torhaus(g);bruecke();rampenmauern();});
   P.bauten.forEach((g,i)=>gruppe(300+i,()=>wo(g.x,g.boden,g.z,g.ry,()=>BAU[g.art](g))));
   /* Die Bauten zu zwei Netzen verschmelzen spart Zeichenaufrufe */
@@ -2759,7 +2801,7 @@ return{plan,pruefen,bauen,texturen,hoehe:(x,z)=>(LETZT||plan()).hoehe(x,z)};})()
    Alles rechnet in Burgmetern (bx zur Angriffsseite, bz quer); toB/toW drehen in die Schlacht. Einhängepunkte: überall „BU“.
    ==================================================================================================== */
 const BU=GEL&&GEL.burg&&!GEL.hinterhalt?(()=>{
-  const B=typeof GEL.burg==='object'?GEL.burg:{stufe:+GEL.burg},stufe=B.stufe===1?1:2,art=['ring','castello'].includes(B.art)?B.art:'hoehe';
+  const B=typeof GEL.burg==='object'?GEL.burg:{stufe:+GEL.burg},stufe=B.stufe===1?1:2,art=['ring','castello','donjon'].includes(B.art)?B.art:'hoehe';
   GEL.mauer=Object.assign({stufe:2,schaden:0,seite:1},GEL.mauer||{},{sturm:true,ring:true,grad:1,ep:2,art:'stein',stil:undefined,orte:false,fest:{},seite:B.seite!=null?(B.seite?1:0):GEL.mauer&&GEL.mauer.seite===0?0:1,schaden:B.schaden!=null?B.schaden:GEL.mauer&&+GEL.mauer.schaden||0});
   const s=GEL.mauer.seite===0?-1:1,YA=art!=='hoehe'||stufe===2?38:45.5,Y0=.6-YA;let cur=.6;
   const P=BURG.plan({volk:volkBau(),saat:B.saat!=null?B.saat:1+GSAAT%97,stufe,art,schlacht:true,feld:()=>cur-Y0}),GX=P.graben.x,Zo=10+GX,KA=P.kasten=P.kasten0||[-76,GX+13,-52,56];
@@ -5453,7 +5495,7 @@ if(!LICHT_ALT){
   if(HINT){L.he*=2.6;L.si*=.84;}else if(LWALD>.5)L.he*=1.35;   // unter dichtem Laub kommt mehr Himmelslicht an: Truppen im Waldschatten bleiben lesbar (25.12.)
   const STADT=GEL&&GEL.mauer?((GEL.mauer.ep|0)>=2?2:1):0;   // 2: dunkle Stadt (Fachwerk, Schiefer, enge Gassen) braucht mehr Aufhellung und weniger Härte, 1: helle Putzstadt eher weniger Belichtung
   if(STADT===2)set({he:L.he*1.15,bel:L.bel*1.07,k:L.k-.03});else if(STADT===1)set({bel:L.bel*.96,k:L.k+.02});
-  if(GEL&&GEL.burg&&!['ring','castello'].includes(GEL.burg.art))set({he:L.he*1.5,si:L.si*.94,k:Math.max(.1,L.k-.1)});   // Höhenburg aus grauem Bruchstein auf grauem Fels (30.12.): mehr Himmelslicht in den Schatten, weniger Härte
+  if(GEL&&GEL.burg&&!['ring','castello','donjon'].includes(GEL.burg.art))set({he:L.he*1.5,si:L.si*.94,k:Math.max(.1,L.k-.1)});   // Höhenburg aus grauem Bruchstein auf grauem Fels (30.12.): mehr Himmelslicht in den Schatten, weniger Härte
   sun.color.setRGB(L.sc[0],L.sc[1],L.sc[2]);sun.intensity=L.si;renderer.toneMappingExposure=L.bel;
   // antike Stadt mit Fotooberflächen: Sonne als klares Streiflicht, mehr und kühleres Himmelslicht in den Schatten, flachere Tonwertkurve
   if(!NACHT&&DECK<.5&&GEL&&GEL.mauer&&(GEL.mauer.ep|0)<=1&&FOTO.aktiv){set({si:L.si*1.16,he:L.he*1.4,bel:L.bel*1.04,k:L.k*.45,sh:[.92,.98,1.09],hi:mix3(L.hi,[1.02,1,.97],.6)});sun.color.setRGB(L.sc[0],L.sc[1],L.sc[2]);sun.intensity=L.si;renderer.toneMappingExposure=L.bel;sun.color.lerp(new THREE.Color(1,1,1),.18);}
@@ -10001,7 +10043,7 @@ const ZIT=ZIT_AN&&RI&&RI.zp&&PK?(()=>{
     stadtFaellt(){if(S.an){S.genommen=true;return false;}return beginne();},
     ankunft:sd=>S.an?F.W((Math.random()-.5)*10,F.E/F.k+16):null,
     schild:ich=>['Zitadelle '+(ich?'einnehmen':'halten'),PK.uhr>0?'noch '+Math.ceil(T_HOF-PK.uhr)+' s'+(PK.a&&PK.d?', umkämpft':''):ich?(WA.o.length?T_HOF+' s ohne Feind im Hof stehen':'Tor aufbrechen oder eine Bresche schießen'):'Kein Feind darf '+T_HOF+' s allein im Hof stehen'],
-    leiste:()=>'Zitadelle: '+Math.floor(PK.uhr)+'/'+T_HOF+' s',
+    leiste:()=>punktSatz('die Zitadelle',T_HOF),
     endText:sieg=>{const h=S.wahl==='halten';return att===0?(sieg?(h?'Die Stadt ist dein. Die Zitadelle wird ausgehungert.':'Stadt und Zitadelle sind dein.'):'Dein Heer ist an der Zitadelle gescheitert.'):(sieg?'Die Zitadelle hat standgehalten.':h?'Die Stadt ist gefallen. Die Zitadelle hält noch aus.':'Stadt und Zitadelle sind gefallen.');},
     daten(sieg){if(!S.an)return undefined;const angr=att===0?sieg:!sieg,h=S.wahl==='halten';return{wahl:h?'halten':'sturm',genommen:angr&&!h,besatzung:h?summe(vert,u=>S.gar.has(u.i)):0,ergeben:S.ergeben};}};
 })():null;
@@ -10540,11 +10582,13 @@ if(BU){(()=>{
     if(KN.art==='albarrana'){if(S.stumm||k!==KN.hof)return;const f=KT[0];
       if(U.some(u=>u.side===att&&boden_(u)&&Math.hypot(u.mx-f.x,u.mz-f.q.z)<10.5)){if((S.alt=(S.alt||0)+dt)>=8){S.stumm=true;ereignis('horn',f.x,f.q.z);hinweis(att===0?'Der Albarrana-Turm schweigt: Sein Zugang ist genommen.':'Der Albarrana-Turm ist abgeschnitten!');}return;}
       if((S.kt-=dt)>0)return;S.kt=KN.takt;turmFeuer(f,A.concat(U.filter(u=>u.side===att&&boden_(u)&&zoneU(u)===0)),KN.reich);return;}
+    if(KN.art==='flanke'){if(k!==KN.hof||(S.kt-=dt)>0)return;S.kt=KN.takt/2;S.kj=(S.kj|0)+1;turmFeuer(KT[S.kj%KT.length],A.concat(U.filter(u=>u.side===att&&boden_(u)&&zoneU(u)===0)),KN.reich);return;}
     if(KN.art==='kreuz'){if(k!==KN.hof||!A.length||(S.kt-=dt)>0)return;S.kt=KN.takt;S.kj=(S.kj|0)+1;turmFeuer(KT[S.kj%KT.length],A,48);}}
   /* ---- Uhr des Hofs, Bergfried ---- */
   BU.tick=dt=>{
     marke();if(PK.fertig)return;
     if(S.fin){finTick(dt);return;}
+    {const t=tor(S.hof);if(t.hp!==S.torHp){S.torHp=t.hp;stillT=0;WA.kT=0;}}   // wer das Tor rammt, gibt nicht auf (31.12.: der Computer brach den Sturm sonst nach drei Minuten ohne Gefallene ab)
     for(const u of U){if(u.side!==vert||u.state!=='flieht'||!zoneU(u)){u.abgT=0;continue;}if((u.abgT=(u.abgT||0)+dt)>ERGEBEN)ergeben(u);}
     const k=S.hof,A=imHof(att,k),D=imHof(vert,k);S.a=PK.a=A.length;S.d=PK.d=D.length;
     if(k===n-1){for(const u of D)if(u.morale<u.def.mor)u.morale=Math.min(u.def.mor,u.morale+MUT*dt);   // Bergfried: Mut und Pfeile, solange der Kernhof umkämpft ist
@@ -10559,7 +10603,7 @@ if(BU){(()=>{
   const raus=(u,k)=>{u.gefangen=(u.gefangen||0)+k;u.wehr=null;u.strength=0;for(let q=0;q<PRO;q++){const id=u.i*PRO+q;if(sSt[id]<=S_FLIEH)sSt[id]=S_WEG;}u.occ.fill(-1);u.state='geflohen';u.engaged=false;u.atkT=-1;u.hasDest=false;};
   const ergeben=u=>{raus(u,u.strength);if(att===0)hinweis(u.name+' legen die Waffen nieder.');};
   const mut=s=>{for(const u of U){if(!aktiv(u))continue;if(u.side===s)u.morale=Math.min(u.def.mor,u.morale+3);else u.morale-=3;}};
-  function genommen(k){S.uhr=0;S.zur=0;zaehler.orte=(zaehler.orte||0)+1;ereignis('horn',PK.x,PK.z);mut(att);
+  function genommen(k){S.uhr=0;S.zur=0;stillT=0;WA.kT=0;zaehler.orte=(zaehler.orte||0)+1;ereignis('horn',PK.x,PK.z);mut(att);
     if(k===n-1){finale();return;}
     S.hof=BU.front=k+1;BU.neuNetz();for(const u of U){if(u.wehr&&u.wehr.ring===k)wehrAb(u);if(u.side===vert&&(u.hofZ||0)<=k)u.hofZ=k+1;if(u.side===att)u.wA=null;}
     hinweis(att===0?NAME[k]+' genommen. Jetzt '+DEN[k+1]+'!':NOM[k]+' ist verloren! Haltet '+DEN[k+1]+'.');marke();}
@@ -10597,7 +10641,7 @@ if(BU){(()=>{
   BU.imTurm=()=>S.fin?S.turm||0:0;
   BU.schild=ich=>{const k=Math.min(S.hof,n-1),F=S.fin;if(F)return[TN.kurz,F.ph==='feuer'||F.ph==='sturm'?'noch '+Math.ceil(F.dauer-F.t)+' s':'Die letzten '+S.turm+' Mann'];
     const q=stelle(k),auf=BU.offen[k]||BU.leiter[k];return[NAME[k]+(ich?' einnehmen':' halten'),S.uhr>0?'noch '+Math.ceil(T_HOF-S.uhr)+' s'+(S.a&&S.d?', umkämpft':''):ich?(auf?T_HOF+' s ohne Feind im Hof stehen':q&&WA.lad?(q.graben&&!q.graben.voll?'Tor aufbrechen oder Graben füllen, dann Leitern':'Tor aufbrechen oder Leitern anlegen'):'Erst das Tor aufbrechen'):'Kein Feind darf '+T_HOF+' s allein im Hof stehen'];};
-  BU.leiste=()=>{const F=S.fin;return F?TN.kurz+(F.dauer?': '+Math.floor(F.t)+'/'+F.dauer+' s':''):NAME[Math.min(S.hof,n-1)]+': '+Math.floor(S.uhr)+'/'+T_HOF+' s';};
+  BU.leiste=()=>{const F=S.fin;return F?TN.kurz+(F.dauer?': noch '+Math.max(0,Math.ceil(F.dauer-F.t))+' s':''):NAME[Math.min(S.hof,n-1)]+(S.uhr>0?': noch '+Math.ceil(T_HOF-S.uhr)+' s':'');};
   BU.endText=sieg=>{const e=S.erg,z=[];if(!e)return sieg?(att===0?'Die Burg ist dein.':'Die Burg hat standgehalten.'):(att===0?'Dein Heer ist an der Burg gescheitert.':'Die Burg ist gefallen.');z.push(sieg?'Die Burg ist dein.':'Die Burg ist gefallen.');z.push(e.wahl==='leer'?TN.der+' stand leer.':e.wahl==='abzug'?e.turm+' Mann zogen frei ab.':e.wahl==='feuer'?TN.der+' brannte aus, '+e.gefangen+' Mann gefangen.':TN.der+' wurde gestürmt, '+e.gefangen+' Mann gefangen.');return z.join(' ');};
   /* ---- Tafel ---- */
   let tf=null;const txtG=()=>{const g=gruende();return[['Mut',g[0]],['Vorräte',g[1]],['Entsatz',g[2]]];};
@@ -10915,7 +10959,7 @@ var BRE=BU?(()=>{
   o.oeffne=q=>{const e=q.br;if(!e||e.offen)return;e.offen=true;BU.br[e.i]=true;const{L,hb,A,B,yi}=e,yc=yi+.9,pa=pkt(L,A),ya=h0(pa[0],pa[1]);
     hoeher(L,-B,A,e.hw,d=>d>hb+.3?yc+(ya-yc)*Math.min(1,(d-hb-.3)/(A-hb-.3)):d>-hb-.3?yc:yc+(yi-yc)*Math.min(1,(-hb-.3-d)/(B-hb-.3)));
     BU.zugang[q.ring].push({a:pkt(L,A-.8),i:pkt(L,-B+.6),e});BU.neuNetz();};
-  o.fuellen=g=>{if(g.voll)return;g.voll=true;g.f=1;BU.voll_[g.k]=true;hoeher(g.L,g.hb-.4,g.lang+.5,g.hw,g.yAt);BU.neuNetz();};
+  o.fuellen=g=>{if(g.voll)return;stillT=0;WA.kT=0;g.voll=true;g.f=1;BU.voll_[g.k]=true;hoeher(g.L,g.hb-.4,g.lang+.5,g.hw,g.yAt);BU.neuNetz();};
   o.offene=k=>o.br.filter(e=>e.offen&&(k==null||e.q.ring===k));
   /* ================= Bild ================= */
   let gruppe=null;const G=()=>{if(!gruppe){gruppe=new THREE.Group();scene.add(gruppe);}return gruppe;};
@@ -11076,11 +11120,11 @@ var SW=BU?(()=>{
     if(R){for(const q of WA.L)if(q.wehr&&q.ring===0&&!q.nurBr||q.wehr&&q.ring===1&&BU.P.kniff&&BU.P.kniff.art==='kreuz'){const b=BU.toB(q.x,q.z);L.push([b[0]+1,b[1],R]);}
       if(!L.length)for(const q of WA.L)if(q.wehr){const b=BU.toB(q.x,q.z);L.push([b[0]+1,b[1],R]);}
       for(const u of U)if(u.side===vert&&u.fern&&u.wehr){const b=BU.toB(u.cx,u.cz);L.push([b[0]+1,b[1],u.def.fern.reich]);}}
-    const K=BU.P.kniff;if(K&&K.art==='albarrana')for(const t of K.tuerme)L.push([t[0],t[1],K.reich]);
+    const K=BU.P.kniff;if(K&&K.reich)for(const t of K.tuerme)L.push([t[0],t[1],K.reich]);
     return Q=L;};
   const o={neu(){Q=null;linie_=null;stand=-1;},
     /* vorderste sichere Burgtiefe bei Querlage bz */
-    linie(bz){let x=BU.GX+12;for(const[sx,sz,r]of quellen()){const d=r+4-0,dz=bz-sz;if(Math.abs(dz)<d)x=Math.max(x,sx+Math.sqrt(d*d-dz*dz));}return Math.min(x,BU.GX+172);},
+    linie(bz){let x=BU.GX+12;for(const[sx,sz,r]of quellen()){const d=r+5,dz=bz-sz;if(Math.abs(dz)<d)x=Math.max(x,sx+Math.sqrt(d*d-dz*dz));}return Math.min(x,BU.GX+172);},
     sicher(x,z){const b=BU.toB(x,z);return b[0]>=o.linie(b[1])-.5;},
     /* Band am Boden, nur in der Aufstellung */
     bild(){const an=phase==='aufstellung';if(netz){netz.visible=an;}if(tafel)tafel.hidden=!an;if(!an||stand===0)return;stand=0;
@@ -11210,11 +11254,11 @@ function uiBauen(){
     bn.appendChild(b);BN[i]={el:b,bar:b.querySelector('.bb i'),vis:false,tf:'',op:-1,em:b.querySelector('em'),gz:b.querySelector('.gz'),gu:b.querySelector('.gz use'),zx:0,zy:0,ox:0,oy:0};
     if(u.side===0){
       const d=document.createElement('div');d.className='karte';
-      d.innerHTML=bildHTML(K,0)+'<button class="info" aria-label="Einzelheiten"><span>i</span></button><div class="ring"><i></i></div><div class="mk">✓</div><div class="gz"><svg viewBox="0 0 32 32"><use href="#gz0"/></svg></div><div class="zst"><svg><use href="#zs-steht"/></svg><span></span></div>'
+      d.innerHTML=bildHTML(K,0)+'<button class="info" aria-label="Einzelheiten"><span>i</span></button><div class="ring" role="img"><svg viewBox="0 0 32 32"><path d="M10 27V5m0 1c5-3 8 3 14 0v11c-6 3-9-3-14 0"/></svg></div><div class="mk">✓</div><div class="gz"><svg viewBox="0 0 32 32"><use href="#gz0"/></svg></div><div class="zst"><svg><use href="#zs-steht"/></svg><span></span></div>'
         +'<div class="band"><div class="n"></div><div class="stz"><div class="zbar"><i></i></div><b></b></div><div class="mud"><i></i></div></div>';
       kb.appendChild(d);
       d.querySelector('.n').textContent=u.name;
-      karten.push({i,d,ring:d.querySelector('.ring'),num:d.querySelector('.ring i'),zi:d.querySelector('.zst use'),zt:d.querySelector('.zst span'),
+      karten.push({i,d,ring:d.querySelector('.ring'),zi:d.querySelector('.zst use'),zt:d.querySelector('.zst span'),
         bar:d.querySelector('.zbar i'),gz:d.querySelector('.gz'),gu:d.querySelector('.gz use'),sn:d.querySelector('.stz b'),mu:d.querySelector('.mud i'),mk:d.querySelector('.mk')});
       langDruck(d,()=>{const jt=performance.now(),dp=KTIPP.i===i&&jt-KTIPP.t<380;KTIPP.i=i;KTIPP.t=jt;if(dp){KTIPP.t=0;infoId=-1;select(i);kameraHin(U[i]);return;}if(innerHeight<=500&&sel===i&&infoId!==i){infoId=i;return;}if(infoId>=0&&innerHeight<=500)infoId=-1;select(sel===i&&selM.size===1&&innerHeight>500?-1:i);},()=>select(i,true));   // Handy: das kleine i fehlt dort, zweites Antippen der gewählten Karte zeigt die Einzelheiten
       langDruck(d.querySelector('.gz'),()=>gruppeWaehlen(U[i].grp,i),()=>select(i,true));   // Zeichen: immer die ganze Gruppe
@@ -11278,12 +11322,12 @@ function fensterBauen(u){
   const gear=(E.waffen||E.ruestung||E.tier||E.rang)?'Waffen: '+STUFE_NAME[E.waffen]+' · Rüstung: '+STUFE_NAME[E.ruestung]+(E.rang?' · Rang: '+E.rangName:'')+(E.tier?' · aufgewertet (Stärke ×1,2)':''):'Waffen und Rüstung: einfach';
   e.innerHTML='<button class="x" aria-label="Schließen">×</button>'+bildHTML(K,u.side)+'<div class="w"><h3></h3><div class="sub"></div>'
     +'<div class="zl"><span>Mannschaft</span><b data-k="m"></b></div><div class="zl"><span>Angriff</span><b data-k="a"></b></div>'
-    +'<div class="zl"><span>Abwehr</span><b data-k="d"></b></div><div class="zl"><span>Moral</span><b data-k="o"></b></div><div class="zl"><span>Ausdauer</span><b data-k="f"></b></div>'
+    +'<div class="zl"><span>Abwehr</span><b data-k="d"></b></div><div class="zl"><span>Mut</span><b data-k="o"></b></div><div class="zl"><span>Ausdauer</span><b data-k="f"></b></div>'
     +'<div class="zl"><span>Tempo</span><b data-k="t"></b></div><div class="zl"><span>'+(K.fern||K.muske?'Reichweite':'Kampf')+'</span><b data-k="r"></b></div></div>'
     +'<p class="bs rs"></p><p class="fa"></p><p class="sub" style="flex-basis:100%;margin:0"></p><p class="bs"></p><p class="bs fw"></p><p class="bs fh"></p><p class="vl"></p>';
   e.querySelector('h3').textContent=u.name;
   e.querySelector('.w .sub').textContent='Kampagnenstärke '+fmt(E.str)+' · '+E.mann+' Mann';
-  e.querySelector('.fa').textContent=(u.gen?'Feldherr: '+u.gname+' · Aura '+AURA_R+' m (Moral hält besser, Sammeln, Anfeuern). ':'')+(E.faehigkeiten.length?E.faehigkeiten.join(' · ')+'. ':'')+gear;
+  e.querySelector('.fa').textContent=(u.gen?'Feldherr: '+u.gname+' · Aura '+AURA_R+' m (Mut hält besser, Sammeln, Anfeuern). ':'')+(E.faehigkeiten.length?E.faehigkeiten.join(' · ')+'. ':'')+gear;
   e.querySelector('p.sub').textContent='';
   e.querySelector('p.bs').textContent=(E.beschreibung||'')+(SZ&&SZ.kann(u)?' Setzschilde: Im Sturm führen sie Pavesen mit, die im Stand die meisten Pfeile von vorn abfangen.':'');
   formZeilen(u);
@@ -11313,7 +11357,7 @@ function hinweisLeeren(){clearTimeout(hinweisTm);HW.L.length=0;HW.j=HW.z=null;$(
 /* Gesten-Hilfe: Bit 1 wählen, 2 Ziel, 4 drehen; nur echte Finger zählen. OPT.hilfen===false schaltet sie ganz ab. */
 let HILFE=0;try{HILFE=+(localStorage.getItem('schlachtGesten')||0)||0;}catch(e){}
 function hilfeGetan(b){if(!window.event||(HILFE&b)===b)return;HILFE|=b;try{localStorage.setItem('schlachtGesten',HILFE);}catch(e){}hilfeZeigen();}
-function hilfeZeigen(){const e=$('hgesten'),an=phase==='aufstellung'&&OPT.hilfen!==false&&(HILFE&7)!==7&&$('lade').style.display==='none';klasse(e,'an',an);if(an)for(let k=0;k<3;k++)klasse(e.children[k],'weg',!!(HILFE&1<<k));}
+function hilfeZeigen(){const e=$('hgesten'),an=phase==='aufstellung'&&OPT.hilfen!==false&&(HILFE&7)!==7&&$('lade').style.display==='none'&&!$('ordn').classList.contains('an');/* erst die Ordnung, dann die Gesten */klasse(e,'an',an);if(an)for(let k=0;k<3;k++)klasse(e.children[k],'weg',!!(HILFE&1<<k));}
 /* Feindreihe: in der Schlacht eingeklappt */
 let FE_AUF=false;
 function feindeKlappen(auf){if(FE_AUF===auf)return;FE_AUF=auf;FLA.t=-1e9;uiAktualisieren();}
@@ -11329,7 +11373,9 @@ SYMB.feuerpfeil='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www
  SYMB.musk_salve=zk('M10 46h52M10 74h52M10 102h52M62 46l12-10M64 46h22M62 46l12 10M62 74l12-10M64 74h30M62 74l12 10M62 102l12-10M64 102h22M62 102l12 10');}   // drei Läufe feuern zugleich
 const tempoTxt=v=>v===.5?'½':fmt(v);
 function btnText(id,b,s){const e=$(id);txt(e.querySelector('b'),b);txt(e.querySelector('small'),s);}
-function btnZwei(id,A,B,k,s){const e=$(id),b=e.querySelector('b');if(b._z!==A+B){b._z=A+B;b._k=-1;b.className='zwei';b.innerHTML='<em></em><em></em>';b.children[0].textContent=A;b.children[1].textContent=B;}if(b._k!==k){b._k=k;b.children[0].classList.toggle('an',!k);b.children[1].classList.toggle('an',!!k);}txt(e.querySelector('small'),s);}   // Umschalter: beide Zustände stehen da, der geltende leuchtet (Moritz 28.12.: „läuft er oder rennt er?“)
+/* Ziel in einem Satz statt „Siedlung: 0/60 s“ (konzept_ui_gesamt 10 A) */
+function punktSatz(o,z){const ich=PK.seite===1,r=Math.ceil(z-PK.uhr),d=z===60?'eine Minute':z+' Sekunden';return PK.uhr>0?(ich?'Halte '+o+': noch '+r+' s':'Der Feind hält '+o+': noch '+r+' s'):ich?'Halte '+o+' '+d:'Lass keinen Feind an '+o;}
+function btnZwei(id,A,B,k,s){const e=$(id),b=e.querySelector('b');if(b._z!==A+B){b._z=A+B;b._k=-1;b.className='zwei';b.innerHTML='<em></em><em></em>';b.children[0].textContent=A;b.children[1].textContent=B;}if(b._k!==k){b._k=k;b.children[0].classList.toggle('an',!k);b.children[1].classList.toggle('an',!!k);}txt(e.querySelector('small'),s);}   // Umschalter: nur der geltende Zustand steht da, das Bild zeigt ihn mit (31.12., vorher beide)
 function btnBild(id,k){const e=$(id).querySelector('img');if(e&&e._k!==k){e._k=k;e.src=SYMB[k]||'';}}
 function btnMarke(id,t){const e=$(id).querySelector('i');if(e._m!==t){e._m=t;e.setAttribute('data-m',t);}}   // kleine Bronze-Marke am Symbol (Sekunden, Tempo)
 /* Namen ganz zeigen: erst kleiner setzen, nur notfalls an der Wortfuge trennen – nie abschneiden */
@@ -11371,7 +11417,7 @@ function uiAktualisieren(){
     hrefSet(k.zi,zs[0]);
     {const t=zs[1],still=t==='bereit',mun=/^(?:bereit|schießt) · (\d+)$/.exec(t);txt(k.zt,mun?mun[1]:t);klasse(k.zt,'wort',!mun);klasse(k.d.querySelector('.zst'),'still',still);klasse(k.d.querySelector('.zst'),'not',u.state==='flieht'||u.kessel);}   // „bereit“ ist der Normalfall und braucht kein Wort
     wid(k.mu,Math.min(1,u.muede*1.6)*100);{const ms=u.muede>.45?2:u.muede>.22?1:0;if(k.ms!==ms){k.ms=ms;k.mu.style.background=['#c9a24a','#d97a2b','#c0392b'][ms];k.d.title=['','müde','erschöpft'][ms];}}
-    if(k.m!==Math.round(m)){k.m=Math.round(m);k.ring.style.setProperty('--m',m);k.ring.style.setProperty('--mc',moralFarbe(u.morale));k.num.textContent=k.m;}
+    if(k.m!==Math.round(m)){k.m=Math.round(m);k.ring.style.setProperty('--m',m);k.ring.style.setProperty('--mc',moralFarbe(u.morale));k.ring.setAttribute('aria-label','Mut '+k.m);}
   }
   // Feindliste
   for(const f of feinde){
@@ -11390,7 +11436,7 @@ function uiAktualisieren(){
      if(u.state==='flieht')continue;const w=m*(.4+.6*Math.max(0,u.morale)/u.def.mor);if(u.side===0)p0+=w;else p1+=w;}
    if(BU&&BU.stand.finale&&BU.imTurm){if(WA.seite===0){m0+=BU.imTurm();p0+=BU.imTurm();}else{m1+=BU.imTurm();p1+=BU.imTurm();}}   // Die letzte Besatzung im Turm zählt mit (Moritz' Bild 28.12.: „0“, obwohl 21 Mann den Turm hielten)
    txt($('kR'),String(m0));txt($('kK'),String(m1));wid($('kBar'),p0+p1>0?p0/(p0+p1)*100:50);
-   if(PK){$('kPkt').style.display='block';if(BU)txt($('kPktT'),BU.leiste());else if(ZIT&&ZIT.an)txt($('kPktT'),ZIT.leiste());else txt($('kPktT'),(WA?'Marktplatz: ':'Siedlung: ')+Math.floor(PK.uhr)+'/'+PK.zeit+' s');wid($('kPktB'),PK.uhr/PK.zeit*100);}
+   if(PK){$('kPkt').style.display='block';if(BU)txt($('kPktT'),BU.leiste());else if(ZIT&&ZIT.an)txt($('kPktT'),ZIT.leiste());else txt($('kPktT'),punktSatz(WA?'den Marktplatz':'die Siedlung',PK.zeit));wid($('kPktB'),PK.uhr/PK.zeit*100);}
    if(BU)BU.knopf();if(ZIT)ZIT.knopf();
    txt($('kZeit'),fmtZeit(schlachtZ));txt($('kTempo'),pausiert?'Pause':[WET!=='klar'?WET[0].toUpperCase()+WET.slice(1):'',tempoV!==1?tempoTxt(tempoV)+'× Tempo':''].filter(Boolean).join(' · '));}
   // Einheitenfenster
@@ -11424,7 +11470,7 @@ function uiAktualisieren(){
   {const fk=phase==='schlacht'&&finteKann(hz);$('bFinte').hidden=!fk;if(fk){const g=finteGrund(hz);SYMB.finte=FINTE_SYMB;btnText('bFinte','Scheinflucht',g||'weichen und wenden');btnBild('bFinte','finte');$('bFinte').style.opacity=g?.55:1;}}
   {const gu=phase==='schlacht'?genU(0):null;$('bSammeln').hidden=$('bAnfeuern').hidden=!gu;
    if(gu){const cs=Math.ceil(FK[0].s-schlachtZ),ca=Math.ceil(FK[0].a-schlachtZ);
-     btnText('bSammeln','Sammeln',cs>0?'noch '+cs+' s':'Fliehende kehren um');btnText('bAnfeuern','Anfeuern',ca>0?'noch '+ca+' s':'Moral und Angriff');btnMarke('bSammeln',cs>0?String(cs):'');btnMarke('bAnfeuern',ca>0?String(ca):'');
+     btnText('bSammeln','Sammeln',cs>0?'noch '+cs+' s':'Fliehende kehren um');btnText('bAnfeuern','Anfeuern',ca>0?'noch '+ca+' s':'Mut und Angriff');btnMarke('bSammeln',cs>0?String(cs):'');btnMarke('bAnfeuern',ca>0?String(ca):'');
      $('bSammeln').style.opacity=cs>0?.55:1;$('bAnfeuern').style.opacity=ca>0?.55:1;}}
   $('bHalt').style.opacity=$('bForm').style.opacity=hz?1:.55;
   {const wn=hz&&phase==='schlacht'?faehigWahl(hz):null,nk=!!(wn&&wn!=='salve'&&hz.ant&&hz.engaged),we=!!(hz&&hz.faT>0),fg=wn==='feuerpfeil'?fpGrund():'',ein=!!(hz&&(wn==='feuerpfeil'?hz.fp:hz.fa===wn));$('bFaeh').hidden=!wn;$('bFaeh').style.opacity=nk||fg||wn==='salve'&&salveGrund(hz)?.55:1;
@@ -11790,7 +11836,9 @@ const TON=(()=>{
   lis(document,'visibilitychange',()=>{if(ctx&&!document.hidden&&ctx.state!=='running'&&ctx.state!=='closed'){try{ctx.resume().catch(()=>{});}catch(e){}}});
 
   /* ---- Laden: nacheinander, alles in try/catch, Puffer einmal dekodiert ---- */
-  async function lade(){
+  let nochmal=false;
+  async function lade(wieder){
+    if(laedt&&wieder)nochmal=true;   // Kampfbeginn, während noch geladen wird: danach gleich weiter, sonst blieben kampf_5/6 aus
     if(laedt||!ctx||!figFertig||abgebaut)return;laedt=true;
     try{
       let i=0,nR=nM;const arbeiter=async()=>{while(i<LISTE.length){const it=LISTE[i++];   // vier Dateien gleichzeitig, Reihenfolge = Wichtigkeit
@@ -11801,7 +11849,7 @@ const TON=(()=>{
           try{
             let ab;if(it.lad){ab=await it.lad();if(!ab)continue;}else{const r=await fetch(DIR+name+'.mp3');if(!r.ok)continue;ab=await r.arrayBuffer();}
             const b=await new Promise((ok,no)=>{try{const p=ctx.decodeAudioData(ab,ok,no);if(p&&p.catch)p.catch(no);}catch(e){no(e);}});
-            if(abgebaut)break;
+            if(abgebaut||it.frei)break;
             if(it.id){MB[it.id]=b;nM++;}else{(SB[it.art]||(SB[it.art]=[])).push(b);nS++;}
             it.ok=true;break;
           }catch(e){}
@@ -11810,7 +11858,7 @@ const TON=(()=>{
       }};
       await Promise.all([0,1,2,3].map(arbeiter));
     }catch(e){}
-    laedt=false;
+    laedt=false;if(nochmal){nochmal=false;lade();}
   }
 
   /* ---- Einzelgeräusche im Raum ---- */
@@ -11994,7 +12042,7 @@ const TON=(()=>{
     else if(cur&&ctx.currentTime>cur.t0+cur.dur-FADE-.2)neuWaehlen(false);
     else if(!cur)neuWaehlen(false);
     {   // mehr Kampfstuecke: im Gefecht Ruhe und Aufmarsch freigeben, dafuer kampf_5/6 nachladen, auch in Kampagnenschlachten (Speicher bleibt bei MAXM)
-      if(zust==='kampf'&&!nachM){nachM=true;for(const it of LISTE)if(it.ok&&it.id&&MB[it.id]&&/^ruhe|^aufmarsch/.test(it.id)&&!(cur&&cur.id===it.id)){delete MB[it.id];it.ok=false;it.frei=true;nM--;}lade();}
+      if((zust==='kampf'||zust==='hoehepunkt')&&!nachM){nachM=true;for(const it of LISTE)if(it.id&&/^ruhe|^aufmarsch/.test(it.id)&&!(cur&&cur.id===it.id)){it.frei=true;if(it.ok&&MB[it.id]){delete MB[it.id];it.ok=false;nM--;}}lade(true);}
       else if(phase==='aufstellung'&&nachM){nachM=false;for(const it of LISTE)it.frei=false;}}
     wellen(t);teppiche();hufe();nahschicht();
     if(phase==='schlacht'&&!pausiert){if(KLB.donner&&t>donT){if(donT)ereignis('donner',ziel.x,ziel.z);donT=t+22000+Math.random()*30000;}
@@ -14502,12 +14550,97 @@ function grosse(volk){const{STEIN,SCHIEFER,ZIEGEL,SOCKEL}=werkzeug();
     speicher:[8.8,13.4,()=>volk==='fr'?steinhaus(8.2,12.8,{ge:1,walm:1,dach:ZIEGEL[1],steil:1.3,ab:3.2,hoch:1.1,fb:.6}):steinhaus(8.2,12.8,{ge:1,m:'ziegel',col:[.86,.56,.46],walm:1,dach:ZIEGEL[3],steil:1.0,ab:3.2,hoch:1.1,fb:.6,zuege:3})]};}
 
 /* ---- Stadt: Musterhäuser als Instanzen (HAUS.stadt) ---- */
-function stadt(L,Z,volk,ep){werkzeug();const neu=ep>=3&&typeof VOLKNZ!=='undefined',M=neu?VOLKNZ.muster(volk,ep):muster(volk),G=neu?VOLKNZ.grosse(volk,ep):grosse(volk);
+function stadt(L,Z,volk,ep){const neu=ep>=3&&typeof VOLKNZ!=='undefined';if(neu)HAUS.kit.NS=256;werkzeug();const M=neu?VOLKNZ.muster(volk,ep):muster(volk),G=neu?VOLKNZ.grosse(volk,ep):grosse(volk);
   const drei=(fn,seed)=>{const g=[];for(let q=0;q<3;q++){K.DET=q;K.sd=seed;K.beginn();K.saat(seed);K.DET=q;fn();g.push(K.netz().geometry);}K.DET=0;return g;};
-  const S=HAUS.stadt(L,Z,{bau(mu){M.forEach(([w,d,g,fn],i)=>mu.push({w,d,g,G:drei(fn,1300+i*7919)}));let j=30;for(const a in G){if(!L.some(h=>h.art===a))continue;const[w,d,fn]=G[a];mu.push({art:a,w,d,g:9,G:drei(fn,1300+j++*7919),k:!neu});}},
+  /* Neuzeit und Napoleon: sechs statt acht Muster, große Bauten ohne eigene Nahstufe, Bilder in halber Auflösung wie HAUSNZ: höchstens 5 MB mehr als ohne Volk */
+  const S=HAUS.stadt(L,Z,{bau(mu){(neu?M.filter((m,i)=>i!==2&&i!==6):M).forEach(([w,d,g,fn],i)=>mu.push({w,d,g,G:drei(fn,1300+i*7919)}));let j=30;for(const a in G){if(!L.some(h=>h.art===a))continue;const[w,d,fn]=G[a];const T=drei(fn,1300+j++*7919);if(neu)T[0]=T[1];mu.push({art:a,w,d,g:9,G:T,k:!neu});}},
     wahl(h,i,mu){if(h.kirche){const k=mu.findIndex(m=>m.art===(h.art||'kirche'));if(k>=0)return k;}const g=h.h>7.2?2:h.h>4.9?1:0;let best=0,bw=1e9;mu.forEach((m,k)=>{if(m.g!==g)return;const e=Math.abs(Math.log(m.w/h.b))+Math.abs(Math.log(m.d/h.t))*.6+K.ht(i,k,5)*.55;if(e<bw){bw=e;best=k;}});return best;}});
   return S;}
 return{stadt,putz,werkzeug,gerippe,fachhaus,steinhaus,kathedrale,englischeKirche,kapelle,markthalle,marktkreuz,lanzette};})();
+/* ====================================================================================================
+   Frankreich und England in Früher Neuzeit (ep 3) und zur Zeit Napoleons (ep 4), 31.12.
+   Häuser auf denselben Grundflächen wie HAUSNZ (NZL), große Bauten auf denen der Wahrzeichen (NZG). Werkzeug und Mittelalter: 030c.
+   Frankreich: Kalkstein mit hohen Fenstern und steilem Schiefer, später Mansarden über Putzfassaden. England: Backstein mit Schornsteingruppen, später georgianische Reihenhäuser.
+   ==================================================================================================== */
+const VOLKNZ=(()=>{
+/* Kegelstumpf eines Daches: Rechteck w0×d0 in Höhe y0 zu w1×d1 in y1 */
+function stumpf(w0,d0,y0,w1,d1,y1,col){const{K}=VOLKBAU.werkzeug(),{q4,mal}=K,e=(w,d,y)=>[[-w/2,y,d/2],[w/2,y,d/2],[w/2,y,-d/2],[-w/2,y,-d/2]],a=e(w0,d0,y0),b=e(w1,d1,y1);
+  for(let i=0;i<4;i++){const j=(i+1)%4,l=Math.hypot(a[j][0]-a[i][0],a[j][2]-a[i][2]),h=Math.hypot(b[i][0]-a[i][0],b[i][1]-a[i][1],b[i][2]-a[i][2]);q4('ziegel',a[i],a[j],b[j],b[i],[[0,0],[l/2.1,0],[l/2.1,h/1.14],[0,h/1.14]],mal(col,[1,.94,.9,.96][i]),[.88,.88,1.04,1.04]);}}
+/* Französisches Stadthaus mit Mansarde: Putz über Steinsockel, hohe Fenster mit Läden, Gaubenreihe */
+function mansarde(w,d,o){const P=VOLKBAU.werkzeug(),{K,W1,STEIN,HELL,EISEN,f,seiten,sockel,tuer,fen,reihe,walm,kamin,gaube}=P,{kasten,mal}=K,det=K.DET,ge=o.ge,eg=3.1,og=2.8,H=eg+og*ge;sockel(w,d,.4);
+  seiten(w,d,(i,L)=>{f('stein',0,0,L,eg,0,mal(STEIN,1.04),[.75,.75,1,1]);f('putz',0,eg,L,H,0,W1,[.95,.95,.8,.8]);kasten('stein',-.06,eg-.1,0,L+.06,eg+.14,.12,HELL,'h');kasten('stein',-.1,H-.14,0,L+.1,H+.12,.26,HELL,'h');
+    if(det<2){for(const e of[0,L])for(let y=eg+.2;y<H-.4;y+=.6)kasten('stein',e?e-.42:-.03,y,0,e?e+.03:.42,y+.44,.04,HELL,'h');}
+    for(let g=0;g<ge;g++)if(i!==2||det<2)reihe(L,eg+og*g+.4,.85,1.85,1.75,'schiebe',o.laden);
+    if(i===0){const n=Math.max(1,Math.floor((L-.7)/1.75)),gw=L/n;tuer(gw*.5-.6,1.2,2.6,o.tuer,HELL);for(let k=1;k<n;k++)fen(gw*(k+.5)-.5,.75,1.0,1.7,'bogen');
+      if(o.balkon&&det<2){kasten('stein',.5,eg+.14,0,L-.5,eg+.3,.55,HELL,'h');for(let x=.55;x<L-.45;x+=det?.9:.28)kasten('holz',x,eg+.3,.47,x+.05,eg+1.15,.52,EISEN,'u');kasten('holz',.52,eg+1.12,.46,L-.52,eg+1.2,.54,EISEN);}}
+    else if(i!==2)reihe(L,.95,.8,1.3,2.4,'schiebe');});
+  const dc=o.dach,mh=2.25;stumpf(w+.34,d+.34,H+.1,w-1.3,d-1.3,H+mh,dc);walm(w-1.3,d-1.3,H+mh,1.1,mal(dc,1.12),'ziegel',.1);if(det<2)stumpf(w-1.14,d-1.14,H+mh-.06,w-1.3,d-1.3,H+mh+.08,mal(dc,.6));
+  if(det<2)for(const s of[1,-1]){const n=Math.max(1,Math.floor((w-1.4)/1.8));for(let k=0;k<n;k++){const x=-(w-1.4)/2+(k+.5)*(w-1.4)/n;K.wo(0,0,0,s>0?0:Math.PI,()=>gaube(x,H+.3,d/2-.02,.95,1.3,dc,'stein',HELL));}}
+  for(const s of[-1,1])kamin(s*(w/2-.55),-d*.14,H,H+mh+1.7,3,mal(STEIN,.96),'stein');}
+/* Georgianisches Reihenhaus: glatte Backstein- oder Putzfront, weißer Sockel, Schiebefenster im strengen Raster, Attika, flaches Schieferdach */
+function georgian(w,d,o){const P=VOLKBAU.werkzeug(),{K,W1,HELL,WEISS,EISEN,BACK,f,seiten,sockel,tuer,reihe,walm,kamin}=P,{kasten,mal,q4}=K,det=K.DET,ge=o.ge,eg=3.1,og=2.75,H=eg+og*ge,stuck=!!o.stuck,m=stuck?'putz':'ziegel',c=stuck?W1:o.col||BACK;sockel(w,d,.3);
+  seiten(w,d,(i,L)=>{f('putz',0,0,L,eg,0,[1.1,1.1,1.06],[.8,.8,1,1]);f(m,0,eg,L,H+.75,0,c,[1,1,.94,.94]);kasten('stein',-.05,eg-.08,0,L+.05,eg+.1,.1,HELL,'h');kasten('stein',-.08,H-.05,0,L+.08,H+.14,.16,HELL,'h');kasten('stein',-.05,H+.7,-.25,L+.05,H+.86,.08,HELL,'u');
+    const n=Math.max(1,Math.floor((L-.5)/1.55));for(let g=0;g<ge;g++)if(i!==2||det<2)reihe(L,eg+og*g+(g===0?.45:.55),.88,g===0?1.75:g===ge-1&&ge>1?1.2:1.6,1.55,'schiebe');
+    if(i===0){const gw=L/n;tuer(gw*.5-.55,1.1,2.35,o.tuer,WEISS);if(det<2){const cx=gw*.5,R=.55;for(let k=0;k<6;k++){const a=Math.PI*k/6,b=Math.PI*(k+1)/6,p=w_=>[cx-Math.cos(w_)*R,2.55+Math.sin(w_)*R*.75,.05];q4('glas',[cx,2.55,.05],[cx,2.55,.05],p(b),p(a),[[0,0],[0,0],[1,1],[0,1]],[.7,.75,.8]);q4('putz',p(a),p(b),[cx-Math.cos(b)*(R+.14),2.55+Math.sin(b)*(R+.14)*.78,.06],[cx-Math.cos(a)*(R+.14),2.55+Math.sin(a)*(R+.14)*.78,.06],[[0,0],[.2,0],[.2,.1],[0,.1]],[1.2,1.2,1.15]);}}
+      for(let k=1;k<n;k++)P.fen(gw*(k+.5)-.46,.8,.92,1.65,'schiebe');
+      if(det<2){for(let x=.1;x<L-.05;x+=det?.7:.24)if(x>gw)kasten('holz',x,-.1,.75,x+.045,1.0,.795,EISEN,'u');kasten('holz',gw,.92,.74,L-.05,.99,.81,EISEN);}}
+    else if(i!==2)reihe(L,.8,.85,1.5,2.2,'schiebe');});
+  walm(w-.3,d-.3,H+.3,1.5,o.dach,'ziegel',0);for(const s of[-1,1])kamin(s*(w/2-.34),-d*.1,H,H+2.6,o.zuege||4,o.col||BACK,'ziegel');}
+/* Backsteinhaus der Tudor- und Stuartzeit: Giebel zur Gasse, Steingewände, hohe Schornsteingruppen */
+function tudor(w,d,o){const P=VOLKBAU.werkzeug(),{K,HELL,BACK,STEIN,f,seiten,sockel,tuer,fen,reihe,dach,giebel,kamin}=P,{wo,kasten,mal}=K,det=K.DET,ge=o.ge,eg=2.9,og=2.6,H=eg+og*ge,c=o.col||BACK;sockel(w,d,.4);
+  seiten(w,d,(i,L)=>{f('ziegel',0,0,L,H,0,c,[.75,.75,1,1]);if(det<2){for(let g=0;g<ge;g++)kasten('stein',-.05,eg+og*g-.1,0,L+.05,eg+og*g+.08,.1,HELL,'h');for(const e of[0,L])for(let y=.1,n=0;y<H-.3;y+=.55,n++){const b=n%2?.5:.3;kasten('stein',e?e-b:-.04,y,0,e?e+.04:b,y+.42,.05,HELL,'h');}}
+    for(let g=0;g<ge;g++)if(i!==2||det<2)reihe(L,eg+og*g+.6,i===0?1.25:.9,1.35,i===0?1.9:2.3,'kreuz');
+    if(i===0){tuer(L*.14,1.1,2.3,P.HOLZ.en,HELL);fen(L*.55,.9,Math.min(1.7,L*.34),1.45,'kreuz');}else if(i!==2)reihe(L,1.0,.8,1.2,2.8,'kreuz');});
+  const st=o.steil||1.25;let Hh=dach(w,d,H,st,o.dach,false,false,.12);giebel(w,d,H,Hh,'ziegel',c,false,0,(L,h)=>{if(det<2){P.f('glas',L/2-.45,h*.18,L/2+.45,h*.18+.9,.02,[.5,.55,.6]);kasten('stein',L/2-.55,h*.18-.12,0,L/2+.55,h*.18,.1,HELL,'h');kasten('stein',L/2-.55,h*.18+.9,0,L/2+.55,h*.18+1.04,.1,HELL,'h');
+      for(let k=0;k<7;k++){const a=k/7,y=h*a,x=L/2*a;for(const X of[x,L-x-.34])kasten('stein',X,y-.04,-.1,X+.34,y+h/7+.1,.07,mal(HELL,.95),'h');}}});
+  for(const s of[-1,1])kamin(s*(w/2-.15),-d*(s>0?.18:.3),0,H+Hh+1.0,s>0?3:2,mal(c,.94),'ziegel');}
+/* ---- Große Bauten: Grundfläche wie das Wahrzeichen, Mauer oder Zaun am Rand, damit nichts Unsichtbares sperrt ---- */
+function hofmauer(w,d,m,c,h,tor=4){const{K,HELL}=VOLKBAU.werkzeug(),{kasten,mal}=K;const s=(x0,z0,x1,z1)=>{kasten(m,x0,-.4,z0,x1,h,z1,c,'u');kasten('stein',x0-.06,h,z0-.06,x1+.06,h+.14,z1+.06,HELL,'u');};
+  s(-w/2,-d/2,w/2,-d/2+.4);s(-w/2,-d/2+.4,-w/2+.4,d/2);s(w/2-.4,-d/2+.4,w/2,d/2);s(-w/2+.4,d/2-.4,-tor/2,d/2);s(tor/2,d/2-.4,w/2-.4,d/2);
+  for(const x of[-tor/2,tor/2]){kasten('stein',x-.4,-.4,d/2-.6,x+.4,h+1.1,d/2+.2,HELL,'u');if(K.DET<2)kasten('stein',x-.25,h+1.1,d/2-.45,x+.25,h+1.5,d/2+.05,mal(HELL,.95),'u');}}
+/* Kirche mit Kirchhof 25 × 42: Kathedrale bzw. englische Kirche aus 030c, größer */
+function kirchhof(volk){const{K,STEIN,BACK}=VOLKBAU.werkzeug(),{wo,rein,kasten,mal}=K;hofmauer(25,42,'stein',mal(STEIN,.85),1.3,6);
+  rein(new THREE.Matrix4().makeScale(1.32,1.25,1.22),()=>(volk==='fr'?VOLKBAU.kathedrale:VOLKBAU.englischeKirche)());
+  if(K.DET<2)for(let i=0;i<16;i++){const s=i<8?-1:1,x=s*(10.4+(i%3)*.5),zz=-16+(i%8)*3.6;kasten('stein',x-.25,-.1,zz-.08,x+.25,.6+(i%4)*.1,zz+.08,mal(STEIN,.75),'u');}}
+/* Palais 34 × 22: Ehrenhof mit zwei Flügeln, Mittelbau mit Giebel. fr Stein und Mansarde, en Backstein mit Steingliederung */
+function palais(volk,ep){const P=VOLKBAU.werkzeug(),{K,STEIN,HELL,SCHIEFER,BACK,tri,f}=P,{wo,kasten,mal}=K,fr=volk==='fr';
+  hofmauer(34,22,fr?'stein':'ziegel',fr?mal(STEIN,.95):BACK,1.9,5);
+  const haupt=(w,d,ge)=>fr?mansarde(w,d,{ge,dach:SCHIEFER[0],tuer:P.HOLZ.fr,balkon:ge>1}):ep===3?tudor(w,d,{ge,dach:P.ZIEGEL[3],steil:1.0}):georgian(w,d,{ge,dach:SCHIEFER[1],tuer:P.HOLZ.en});
+  wo(0,0,-5.5,0,()=>haupt(19,9,2));for(const s of[-1,1])wo(s*12.8,0,-1,0,()=>haupt(6.4,17,1));
+  wo(0,0,-.95,0,()=>{for(const x of[-3,-1,1,3]){kasten('stein',x-.24,0,-.1,x+.24,5.7,.45,HELL,'u');kasten('stein',x-.34,5.5,-.2,x+.34,5.8,.55,HELL);}kasten('stein',-3.6,5.8,-.3,3.6,6.4,.6,HELL);tri('stein',[-3.6,6.4,.55],[3.6,6.4,.55],[0,8.4,.55],HELL);});}
+/* Gasthof 12 × 17: Vorderhaus, Hofdurchfahrt, Stall hinten */
+function gasthof(volk,ep){const P=VOLKBAU.werkzeug(),{K,SCHIEFER,ZIEGEL,STEIN,BACK,HOLZ}=P,{wo,kasten,mal}=K;hofmauer(12,17,volk==='fr'?'stein':'ziegel',volk==='fr'?mal(STEIN,.9):BACK,2.2,3.4);
+  wo(0,0,-4.5,0,()=>volk==='fr'?VOLKBAU.steinhaus(11,7.6,{ge:1,dach:SCHIEFER[2],steil:1.5,laden:P.EISEN}):ep===3?VOLKBAU.fachhaus('en',11,7.4,{ge:1,dach:ZIEGEL[0],quer:true,steil:1.15,vor:.3,vier:1,kamine:2}):georgian(11,7.6,{ge:1,stuck:1,dach:SCHIEFER[0],tuer:HOLZ.en}));
+  wo(-3.6,0,3,0,()=>VOLKBAU.fachhaus(volk,4,8,{ge:0,dach:ZIEGEL[1],steil:1.0,kamine:0}));
+  wo(3.2,2.6,8.6,0,()=>{kasten('holz',-.05,0,0,.05,1.6,.1,HOLZ[volk],'u');kasten('holz',-.9,.9,0,0,1.0,.1,HOLZ[volk]);kasten('holz',-.9,0,.02,-.2,.85,.08,[.55,.2,.14]);});}
+/* ---- Muster: [w, d, Klasse nach Höhe, bauen] ---- */
+function muster(volk,ep){const P=VOLKBAU.werkzeug(),{SCHIEFER:S,ZIEGEL:Z,STROH,BACK,BACK2,STEIN,HOLZ,EISEN,STEINDACH}=P,{lin,mal}=VOLKBAU.werkzeug().K,
+    fh=(w,d,o)=>()=>VOLKBAU.fachhaus(volk,w,d,o),sh=(w,d,o)=>()=>VOLKBAU.steinhaus(w,d,o),ma=(w,d,o)=>()=>mansarde(w,d,o),ge=(w,d,o)=>()=>georgian(w,d,o),tu=(w,d,o)=>()=>tudor(w,d,o),
+    gruen=lin('#46604a'),grau=lin('#8b929a'),blau=lin('#4a6076'),rot=lin('#6e2f28'),schwarz=lin('#20231f');
+  if(volk==='fr'&&ep===3)return[
+    [5.0,5.4,0,()=>VOLKBAU.fachhaus('fr',5,5.4,{ge:0,eg:2.5,dach:S[1],quer:true,steil:1.45})],
+    [5.2,6.4,1,sh(5.2,6.4,{ge:1,dach:S[0],steil:1.6,hoch:1.85,ab:1.6})],[7.0,6.6,1,sh(7,6.6,{ge:1,dach:Z[0],steil:1.55,walm:1,hoch:1.85,ab:1.7,col:[.98,.90,.72]})],[5.2,6.4,1,fh(5.2,6.4,{ge:1,dach:Z[1],steil:1.7,vor:.28,stein:1})],
+    [5.4,6.6,2,sh(5.4,6.6,{ge:2,dach:S[3],steil:1.65,hoch:1.95,ab:1.6,laden:gruen})],[7.2,6.8,2,sh(7.2,6.8,{ge:2,dach:S[0],steil:1.5,hoch:1.95,ab:1.7})],[6.4,6.8,2,sh(6.4,6.8,{ge:2,dach:S[1],steil:1.6,walm:1,hoch:1.9,col:[1.02,.95,.80]})],[5.0,6.4,2,fh(5,6.4,{ge:2,dach:S[2],steil:1.8,vor:.24,stein:1})]];
+  if(volk==='fr')return[
+    [5.0,5.4,0,sh(5,5.4,{ge:0,dach:S[1],steil:1.1,hoch:1.1,laden:gruen})],
+    [5.2,6.4,1,ma(5.2,6.4,{ge:1,dach:S[0],tuer:HOLZ.fr,laden:grau})],[6.8,6.6,1,ma(6.8,6.6,{ge:1,dach:Z[2],tuer:gruen,laden:null})],[5.8,6.4,1,sh(5.8,6.4,{ge:1,dach:Z[2],steil:1.45,hoch:1.85,ab:1.6,laden:blau})],
+    [5.4,6.6,2,ma(5.4,6.6,{ge:2,dach:S[3],tuer:blau,laden:gruen})],[7.0,6.8,2,ma(7,6.8,{ge:2,dach:S[0],tuer:HOLZ.fr,balkon:1,laden:null})],[6.4,6.8,2,ma(6.4,6.8,{ge:2,dach:S[1],tuer:rot,laden:grau})],[8.0,6.8,2,ma(8,6.8,{ge:2,dach:S[2],tuer:gruen,balkon:1,laden:blau})]];
+  if(ep===3)return[
+    [5.2,5.0,0,()=>VOLKBAU.fachhaus('en',5.2,5,{ge:0,eg:2.3,dach:STROH,stroh:1,quer:true,steil:1.25})],
+    [5.2,6.4,1,tu(5.2,6.4,{ge:1,dach:Z[0],steil:1.3})],[6.8,6.6,1,tu(6.8,6.6,{ge:1,dach:Z[2],steil:1.05,col:[.84,.52,.44]})],[5.2,6.4,1,fh(5.2,6.4,{ge:1,dach:Z[1],steil:1.3,vor:.34,vier:1,kamine:2})],
+    [5.6,6.6,2,tu(5.6,6.6,{ge:2,dach:Z[3],steil:1.25})],[7.4,6.8,2,tu(7.4,6.8,{ge:2,dach:Z[0],steil:.95,col:[1.0,.68,.52]})],[6.6,6.8,2,sh(6.6,6.8,{ge:2,m:'ziegel',col:BACK,dach:Z[2],steil:1.1,hoch:1.45,zuege:4})],[5.4,6.6,2,fh(5.4,6.6,{ge:2,dach:Z[1],steil:1.35,vor:.3,vier:1,kamine:2})]];
+  return[
+    [5.2,5.0,0,()=>VOLKBAU.fachhaus('en',5.2,5,{ge:0,eg:2.3,dach:STROH,stroh:1,quer:true,steil:1.2})],
+    [5.2,6.4,1,ge(5.2,6.4,{ge:1,dach:S[0],tuer:schwarz})],[6.8,6.6,1,ge(6.8,6.6,{ge:1,dach:S[1],tuer:rot,col:[1.0,.72,.54]})],[6.0,6.4,1,ge(6,6.4,{ge:1,stuck:1,dach:S[3],tuer:gruen})],
+    [5.4,6.6,2,ge(5.4,6.6,{ge:2,dach:S[2],tuer:blau})],[7.2,6.8,2,ge(7.2,6.8,{ge:2,dach:S[0],tuer:schwarz,col:[.84,.54,.46]})],[6.6,6.8,2,ge(6.6,6.8,{ge:2,stuck:1,dach:S[1],tuer:schwarz})],[8.0,6.8,2,ge(8,6.8,{ge:2,dach:S[3],tuer:rot,col:[1.05,.80,.58]})]];}
+function grosse(volk,ep){VOLKBAU.werkzeug();
+  return{kirche:[25,42,()=>kirchhof(volk)],palais:[34,22,()=>palais(volk,ep)],speicher:[10.6,14.2,()=>VOLKBAU.markthalle(volk)],wirtshaus:[12,17,()=>gasthof(volk,ep)],
+    kapelle:[9,15,()=>{const{K,STEIN}=VOLKBAU.werkzeug();hofmauer(9,15,'stein',K.mal(STEIN,.85),1.0,3);VOLKBAU.kapelle(volk);}]};}
+/* Stadt der Neuzeit: NZL (Häuser) und NZG (Wahrzeichen) in dieselbe Liste wie beim Mittelalter */
+function neuzeit(NZL,NZG,Z,volk,ep){const L=NZL.map((h,i)=>({x:h.x,y:h.y,z:h.z,ry:h.ry,b:h.b,t:h.t,h:h.h,r:.75,c:h.brand?[.12,.11,.10]:VOLKBAU.putz(volk,(i*5+3)%8)}));
+  for(const g of NZG)L.push({kirche:1,art:g.art,x:g.x,y:g.y,z:g.z,ry:g.ry,b:g.w,t:g.d,h:20,r:.8,yk:Math.max(.8,Math.min(1.25,Math.min(g.w/({kirche:25,palais:34,kapelle:9,speicher:10.6,wirtshaus:12})[g.art],g.d/({kirche:42,palais:22,kapelle:15,speicher:14.2,wirtshaus:17})[g.art]))),c:[1,1,1]});
+  return VOLKBAU.stadt(L,Z,volk,ep);}
+return{muster,grosse,neuzeit,mansarde,georgian,tudor,stumpf};})();
 /* Burg in der Schlacht, Teil 3: Aussehen, Tore, Leitern, Rammbock */
 if(BU)BU.bild=()=>{const Sg={},t0=performance.now(),G0=new THREE.Group();scene.add(G0);BU.gruppe=G0;BU.P.matFeld=matGel;const R=BURG.bauen(G0,BU.P,{schlacht:Sg,figuren:false}),g=R.gruppe;g.rotation.y=BU.s*PI/2;g.position.set(0,BU.Y0,BU.s*BU.Zo);G0.updateMatrixWorld(true);
   G0.traverse(m=>{if(m.isMesh){m.matrixAutoUpdate=false;if(!m.userData.ohneBacken)m.layers.enable(2);for(const q of[].concat(m.material))if(!GMATS.includes(q))GMATS.push(q);}});TEXS.push(...HAUS.stapel);
@@ -14646,7 +14779,7 @@ const STADTWAND=(function(){
   if(SPAET)MB=spaetMauer({vier,quader,holzf,lin,zf,pers:ori,ost:/griech/.test(GEL.kultur||''),stein:ori?lin(212,168,118):lin(196,182,156)});
   const FE=W.fest||{},h=(nz?5.4:holz?4.8:7)+W.stufe*.9+(FE.wall==='hoch'?1.8:0),seg=17,scha=Math.max(0,Math.min(1,+W.schaden||0)),BR=new Map(),FEUER=[],HAEUS=[];   // schaden 0–1 nach Dauer der Belagerung: Breschen, rußige Mauern, brennende Häuser
   if(scha>.15&&!WA)for(let k=0;k<1+Math.round(scha*3);k++){const i=(zf()<.5?-1:1)*(2+(zf()*8|0));BR.set(i,.25+zf()*.35);}
-  const zieg=W.ep>=4?lin(172,132,104):lin(186,164,134),band=lin(204,196,174),erde=lin(142,126,90);
+  const zieg=volkBau()==='en'?lin(156,102,82):volkBau()==='fr'?lin(196,180,150):W.ep>=4?lin(172,132,104):lin(186,164,134),band=lin(204,196,174),erde=lin(142,126,90);
   const rohr=(x,y,z)=>{const c=lin(62,60,56);for(let k=0;k<6;k++){const a=k/6*TAU,b=(k+1)/6*TAU,r0=.3,r1=.2;vier([x+Math.cos(a)*r0,y+Math.sin(a)*r0,z-1.3],[x+Math.cos(b)*r0,y+Math.sin(b)*r0,z-1.3],[x+Math.cos(b)*r1,y+Math.sin(b)*r1+.08,z+1.9],[x+Math.cos(a)*r1,y+Math.sin(a)*r1+.08,z+1.9],12,c);}for(const u of[-1,1])quader(x+u*.55,y-.65,z-.5,.16,y+.35,1.5,15,15,15,holzf);};
   const ortRel=(x,z,r)=>{const c=Math.cos(r),q=Math.sin(r),X=ORT.x+x*ORT.c+z*ORT.s,Z=ORT.z-x*ORT.s+z*ORT.c,C1=ORT.c*c-ORT.s*q,S1=ORT.s*c+ORT.c*q;ORT.x=X;ORT.z=Z;ORT.c=C1;ORT.s=S1;};
   const korb=(x,z,y,r,hh)=>{rundum(x,z,9,[[r,y-.4],[r*1.06,y+hh*.5],[r*.96,y+hh]],15,lin(250,222,170),1);rundum(x,z,9,[[r*.96,y+hh],[r*.6,y+hh+.22],[0,y+hh+.28]],16,erde,1);};   // Schanzkorb
@@ -14655,9 +14788,16 @@ const STADTWAND=(function(){
       for(let j=0;j<n;j++){const p0=m_(a0,b0,j/n),p1=m_(a0,b0,(j+1)/n),q0=m_(a,b,j/n),q1=m_(a,b,(j+1)/n);vier([p0[0],-3,p0[1]],[p1[0],-3,p1[1]],[q1[0],HB-.5,q1[1]],[q0[0],HB-.5,q0[1]],12,zieg.map(v=>v*(.94+zf()*.1)),null);
         vier([q0[0]*1.012,HB-.55,q0[1]+.14],[q1[0]*1.012,HB-.55,q1[1]+.14],[q1[0]*1.012,HB-.1,q1[1]+.14],[q0[0]*1.012,HB-.1,q0[1]+.14],12,band);
         const i0=inn(q0,1),i1=inn(q1,1),k0=inn(q0,2.2),k1=inn(q1,2.2),sp=j>0&&j<n-1||n===2;vier([q0[0],HB-.1,q0[1]],[q1[0],HB-.1,q1[1]],[i1[0],HB+1.5,i1[1]],[i0[0],HB+1.5,i0[1]],16,erde.map(v=>v*(.95+zf()*.1)));vier([i0[0],HB+1.5,i0[1]],[i1[0],HB+1.5,i1[1]],[k1[0],HB+1.3,k1[1]],[k0[0],HB+1.3,k0[1]],11,gruen);vier([k1[0],HB-.2,k1[1]],[k0[0],HB-.2,k0[1]],[k0[0],HB+1.3,k0[1]],[k1[0],HB+1.3,k1[1]],15,holzf);}}
-    for(let k=0;k<4;k++){const a=inn(F[k],2),b=inn(F[k+1],2);vier([a[0],HB-.15,a[1]],[b[0],HB-.15,b[1]],[0,HB-.15,2],[0,HB-.15,2],11,lin(150,134,98));}
+    for(let k=0;k<4;k++){const a=inn(F[k],2),b=inn(F[k+1],2);vier([a[0],HB-.15,a[1]],[b[0],HB-.15,b[1]],[0,HB-.15,2],[0,HB-.15,2],11,volkBau()==='fr'?gruen:lin(150,134,98));}
+    if(volkBau())volkWerk(volkBau(),HB-.2);
     for(const[x_,z_,r_]of[[-7.4,16.6,-.72],[7.4,16.6,.72],[-3.6,20,-.72],[3.6,20,.72],[-12.6,6,-1.5],[12.6,6,1.5]]){const O=Object.assign({},ORT);ortRel(x_,z_,r_);rohr(0,HB+1.05,.4);Object.assign(ORT,O);}
     rundum(0,25.4,8,[[.2,HB-2.4],[1.15,HB-.3],[1.15,HB+2.5],[1.4,HB+2.55],[0,HB+4]],12,band,1);};
+  /* Auf der Bastion (31.12.), dort steht niemand, Trefferflächen bleiben. fr: Wachhaus mit Schieferdach nach Vaubans Art; en: ab 1800 runder Küstenturm aus Backstein mit Geschütz, davor niedriges Rondell mit drei Schalen (Tudorforts) */
+  const volkWerk=(v,y)=>{const kr=(x,z,r,y0,y1)=>{rundum(x,z,14,[[r*1.08,y0],[r,y1],[r+.3,y1+.1],[r+.3,y1+.45],[r,y1+.5]],12,zieg,3);rundum(x,z,14,[[r+.34,y1+.1],[r+.34,y1+.45]],12,band,0);rundum(x,z,14,[[r,y1+.5],[r-.5,y1+1.3],[r-1,y1+1.3],[r-1,y1+.6],[0,y1+.6]],12,zieg,3);};
+    if(v==='fr'){const sch=lin(98,108,124);quader(0,y,9,8.4,y+3,5,12,12,11,band,4);walmdach(0,y+3,9,8.4,5,2.6,10,sch);for(const x of[-2.6,0,2.6])quader(x,y,11.52,.9,y+1.9,.08,15,15,15,holzf);for(const x of[-2.2,2.2])quader(x,y+3.4,9,.7,y+6,.7,12,12,12,zieg);
+      rundum(0,25.4,8,[[1.55,y+2.75],[0,y+5.6]],10,sch,2);}
+    else if(W.ep>=4){kr(0,9.5,4.6,y,y+5);rohr(0,y+6.7,11.2);quader(0,y,14.02,1.1,y+2,.3,15,15,15,holzf);for(const x of[-2.4,2.4])quader(x,y+2.8,13.3,.6,y+3.8,.4,15,15,15,holzf);}
+    else{kr(0,9.5,4,y,y+3.6);for(const[x,z]of[[-3.6,12],[3.6,12],[0,5.2]])kr(x,z,2.4,y,y+1.7);}};
   const truemmer=(b,zt)=>{for(let k=0;k<16;k++){const q=.6+zf()*1.5,x=(zf()-.5)*b,z=zt+(zf()-.2)*5;quader(x,-.6,z,q,q*.55*(1.3-Math.abs(x)/b),q*(.7+zf()*.5),12,12,12,stein.map(v=>v*(.6+zf()*.35)));}};
   // Belagerungsschanzen der Angreifer: zwei Batterien mit Schanzkörben, dazu Laufgräben im Zickzack zur Festung
   const oben_=(a,b,c,d,z,col)=>(b[2]-a[2])*(d[0]-a[0])-(b[0]-a[0])*(d[2]-a[2])>0?vier(a,b,c,d,z,col):vier(d,c,b,a,z,col);
@@ -14688,7 +14828,7 @@ const STADTWAND=(function(){
   for(let ii=0;ii<(NW?0:RI?RI.n:30);ii++){const q_=RI?WA.L[ii]:null,i=RI?q_.k:ii-15,an=P.length,A0=RI?RI.pos(q_.s-RI.seg/2,0):null,A1=RI?RI.pos(q_.s+RI.seg/2,0):null,x=RI?A0[0]:i*seg-(WA?seg/2:0),z=RI?A0[1]:lz(x),x1=RI?A1[0]:x+seg,z1=RI?A1[1]:lz(x1),mx=RI?q_.x:(x+x1)/2,mz=RI?q_.z:(z+z1)/2,y=RI?H(mx,mz):boden(mx),L=Math.hypot(x1-x,z1-z)+(RI?1.3:.5),ry=RI?q_.f:vorn-Math.atan2(z1-z,x1-x);ort(mx,y,mz,ry);
     if(i===0){   // Tor: zwei Türme, Torbogen, Flügel, Zugang
       for(const u of[-1,1]){if(MB){MB.flanke(u*6.2,h);}else if(holz){quader(u*5.8,-2,0,5,h+3.4,5.4,15,15,15,holzf,5);satteldach(u*5.8,h+3.4,0,5,5.4,2.6,11,dach[0],15,holzf);}
-        else if(nz){quader(u*7.6,-2,0,7,h-.2,5,12,12,11,zieg,8,gruen);quader(u*7.6,h-.6,.1,7.2,h-.15,5.3,12,12,12,band,4);quader(u*4.9,-2,1,3,h+1.1,5.2,12,12,12,band,2.2);for(const e of[3.95,5.75])rundum(u*e,3.75,9,[[.52,-2],[.5,.4],[.42,.6],[.38,h-.3],[.56,h]],12,band,1);}
+        else if(nz){if(W.ep===3&&volkBau()==='en'){rundum(u*7.6,0,14,[[4.1,-2],[3.7,h-.5],[4.0,h-.3],[4.0,h+.3],[2.6,h+1.0],[0,h+1.2]],12,zieg,3);rundum(u*7.6,0,14,[[4.05,h-.6],[4.05,h-.3]],12,band,0);}quader(u*7.6,-2,0,7,h-.2,5,12,12,11,zieg,8,gruen);quader(u*7.6,h-.6,.1,7.2,h-.15,5.3,12,12,12,band,4);quader(u*4.9,-2,1,3,h+1.1,5.2,12,12,12,band,2.2);for(const e of[3.95,5.75])rundum(u*e,3.75,9,[[.52,-2],[.5,.4],[.42,.6],[.38,h-.3],[.56,h]],12,band,1);}
         else if(eck){quader(u*6.2,-2,.6,6.4,h+(osa?1.5:4.4),7,13,13,12,stein,8);if(osa){if(jap)halle(u*6.2,h+1.5,.6,5.6,5.6,1,3,4,putz[0],dach[0]);}else if(ame){quader(u*6.2,h+4.4,.6,7,h+5.1,7.6,12,12,12,stein);}else if(ant)walmdach(u*6.2,h+4.4,.6,6.4,7,2,8,dach[0]);else for(const s of[-1,1])zinnen(u*6.2-3.2,u*6.2+3.2,h+4.4,.6+s*3.2,stein);}
         else{rundum(u*6.2,.8,14,[[4,-2],[3.7,h+4.2],[4.2,h+4.8],[4.2,h+6]],13,stein,3);rundum(u*6.2,.8,14,[[4.7,h+5.8],[0,h+12.5]],10,wahl([schiefer,dach[0]]),2);}}
       const bo=h-.6;if(holz)quader(0,4.9,0,6.8,h+1.4,3.4,15,15,15,holzf,5);else quader(0,4.9,0,6.4,h+1.4,3.4,12,12,12,stein,6);{const a0=P.length;vier([-3,-1,.9],[3,-1,.9],[3,5,.9],[-3,5,.9],14,lin(210,190,160));vier([3,-1,.4],[-3,-1,.4],[-3,5,.4],[3,5,.4],14,lin(190,170,140));TEILE.tor=[a0,P.length];if(RI)TEILE['tor'+q_.id]=TEILE.tor;}if(MB)MB.durchfahrt();else{for(const u of[-1,1])quader(u*3,-2,1.4,.8,5.2,1.6,12,12,12,stein);quader(0,4.6,1.4,6.8,5.5,1.7,12,12,12,stein);}
@@ -14930,7 +15070,9 @@ const STADTWAND=(function(){
 ${NACHT?"{vec3 z=floor(vNw/vec3(2.6,2.7,2.6)+.37);float h=fract(sin(dot(z,vec3(12.9898,78.233,37.719)))*43758.5453),l=dot(texture2D(map,vUv).rgb,vec3(1.));totalEmissiveRadiance+=vec3(1.,.34,.07)*step(.66,h)*smoothstep(.255,.285,l)*(1.-smoothstep(.36,.44,l))*(.55+.75*fract(h*31.));}":''}`);};m.material.customProgramCacheKey=()=>'stadt3'+(NACHT?1:0)+(schnee?1:0)+(nassW?1:0);
   if(MB&&MB.blick)MB.blick(m);
   const BOX4=RI&&RI.box&&RI.box.map(b=>({x:b.x,z:b.z,c:b.c,s:b.s,hb:b.hb,ht:b.ht,ry:Math.atan2(b.s,b.c)}));
-  if(NZL&&NZL.length){const N=HAUSNZ.bauen(NZL,NZG,{RI,s:WA.s,yb:H(0,wandZ(40))+.03,box:BOX4,saat:GSAAT*31+W.ep,Z:{zeit:UWT,brand:BRF,nacht:NACHT,schnee,nass:nassW,himmel:LICHT_ALT?null:UHIM,boden:boden(0)}});
+  const VNZ=NZL&&NZL.length?volkBau():null;
+  if(VNZ){HSTADT=VOLKNZ.neuzeit(NZL,NZG,{zeit:UWT,brand:BRF,nacht:NACHT,schnee,nass:nassW,himmel:LICHT_ALT?null:UHIM,boden:boden(0)},VNZ,W.ep);HSTADT.det=HANDY?.7:1;HSTADT.bau=VNZ;for(const o of HSTADT.meshes)scene.add(o);GMATS.push(...HSTADT.mat);TEXS.push(...HAUS.stapel);}
+  else if(NZL&&NZL.length){const N=HAUSNZ.bauen(NZL,NZG,{RI,s:WA.s,yb:H(0,wandZ(40))+.03,box:BOX4,saat:GSAAT*31+W.ep,Z:{zeit:UWT,brand:BRF,nacht:NACHT,schnee,nass:nassW,himmel:LICHT_ALT?null:UHIM,boden:boden(0)}});
     N.netz.layers.enable(2);scene.add(N.netz);scene.add(N.schatten);GMATS.push(N.mat);TEXS.push(...HAUS.stapel);}
   if(HNEU&&!ori&&!(new URLSearchParams(location.search).get('boden')==='alt')){const M=HAUSNZ.boden({RI,s:WA.s,H,box:BOX4||[],ant:W.ep===0,gross:!!GROSSE,HX:HX-2,HZ:HZ-2,saat:GSAAT*17+5});M.layers.enable(2);scene.add(M);GMATS.push(M.material);window._nzb=M.userData.boden;}
   let KRN=null;function KRAMB(){   // Höfe, Marktstände, Gärten und Vorstadt: zwei feste Netze, ein Material

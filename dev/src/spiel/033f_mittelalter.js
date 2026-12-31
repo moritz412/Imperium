@@ -51,9 +51,9 @@ const maSaal=()=>byzMa(S.player)?'img/ev_thron_a1.webp':null;
 // Bildpakete früh holen, sonst zeigt das erste Öffnen von Stadt und Hof das Ersatzbild
 function maVorladen(){if(!spFrei()||!S||ep()!==2)return;setTimeout(()=>{try{const c=capitalOf(S.player);if(c!=null)stzBild(c);maSaal();}catch(e){}},1500);}
 // ---------- Nach einem Sprung von Jahrzehnten hat der neue Herrscher Frau und Kinder, sonst erlischt sein Haus mit ihm ----------
-function familieNach(f){const D=S.fac[f]&&S.fac[f].dyn;if(!D||D.pu||!D.ruler||D.kids.length||D.ruler.age<22)return;const r=D.ruler,da=new Set([r.n].concat(D.kin.map(k=>k.n))),nam=p=>{p.e=ep();for(let i=0;i<8;i++){orName(p,f);if(!da.has(p.n))break;}da.add(p.n);return p;};
+function familieNach(f){const D=S.fac[f]&&S.fac[f].dyn;if(!D||D.pu||istRep(f)||!D.ruler||D.kids.length||D.ruler.age<22)return;const r=D.ruler,da=new Set([r.n].concat(D.kin.map(k=>k.n))),nam=p=>{p.e=ep();for(let i=0;i<8;i++){orName(p,f);if(!da.has(p.n))break;}da.add(p.n);return p;};
   if(r.age>58)r.age=50+Math.floor(Math.random()*9);
-  if(!r.sp){const sp=nam(newPerson(r.sex==='m'?'f':'m',clamp(r.age-6,18,44)));sp.from=null;r.sp=sp;}
+  if(!r.sp){const sp=nam(newPerson(r.sex==='m'?'f':'m',clamp(r.age-6,18,44)));sp.from=null;r.sp=einheirat(sp,f)||sp;}
   const alt=Math.max(2,Math.min(r.age-20,24));for(let i=0;i<2;i++){const k=nam(newPerson(i?(Math.random()<.5?'f':'m'):(Math.random()<.75?'m':'f'),Math.max(1,Math.round(alt*(i?.45:.9)))));if(k.age>=16)adultTraits(k);D.kids.push(k);}}
 function familienNach(jahre){if(!spFrei()||jahre<40)return;for(const f of PLAYABLE)if(f!=='horde'&&S.fac[f]&&S.fac[f].alive)try{familieNach(f);}catch(e){console.warn('Familie',e);}}
 // Laufende Spielstände: Bewerber mit falschen Namen neu ausrufen, Namen von Hof und Haus des Spielers bleiben. Einmal je Spielstand

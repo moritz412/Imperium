@@ -183,7 +183,7 @@ const ZIT=ZIT_AN&&RI&&RI.zp&&PK?(()=>{
     stadtFaellt(){if(S.an){S.genommen=true;return false;}return beginne();},
     ankunft:sd=>S.an?F.W((Math.random()-.5)*10,F.E/F.k+16):null,
     schild:ich=>['Zitadelle '+(ich?'einnehmen':'halten'),PK.uhr>0?'noch '+Math.ceil(T_HOF-PK.uhr)+' s'+(PK.a&&PK.d?', umkämpft':''):ich?(WA.o.length?T_HOF+' s ohne Feind im Hof stehen':'Tor aufbrechen oder eine Bresche schießen'):'Kein Feind darf '+T_HOF+' s allein im Hof stehen'],
-    leiste:()=>'Zitadelle: '+Math.floor(PK.uhr)+'/'+T_HOF+' s',
+    leiste:()=>punktSatz('die Zitadelle',T_HOF),
     endText:sieg=>{const h=S.wahl==='halten';return att===0?(sieg?(h?'Die Stadt ist dein. Die Zitadelle wird ausgehungert.':'Stadt und Zitadelle sind dein.'):'Dein Heer ist an der Zitadelle gescheitert.'):(sieg?'Die Zitadelle hat standgehalten.':h?'Die Stadt ist gefallen. Die Zitadelle hält noch aus.':'Stadt und Zitadelle sind gefallen.');},
     daten(sieg){if(!S.an)return undefined;const angr=att===0?sieg:!sieg,h=S.wahl==='halten';return{wahl:h?'halten':'sturm',genommen:angr&&!h,besatzung:h?summe(vert,u=>S.gar.has(u.i)):0,ergeben:S.ergeben};}};
 })():null;

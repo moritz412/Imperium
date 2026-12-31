@@ -117,7 +117,7 @@
 #esch .plak i[data-m]:not([data-m=""])::after{content:attr(data-m);position:absolute;right:-6px;top:-2px;min-width:24px;height:22px;padding:0 5px;border-radius:11px;background:var(--gold);color:#1c1408;font:700 13.5px/22px var(--f1);text-shadow:none}
 #esch .plak span{display:block;max-width:100%}
 #esch .plak b{font:inherit;display:block;white-space:nowrap}
-#esch .plak b.zwei em{display:block;font-style:normal;opacity:.45;font-size:.88em;line-height:1.15}#esch .plak b.zwei em.an{opacity:1;color:#ffdf9a;font-size:1em}@media (max-height:500px){#esch .plak b.zwei em:not(.an){display:none}}
+#esch .plak b.zwei em{display:none;font-style:normal}#esch .plak b.zwei em.an{display:block}
 #esch .plak small{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;opacity:0;white-space:nowrap}
 #esch .plak:active i{transform:scale(.93)}
 #esch .plak:focus-visible i{outline:2px solid #ffdf9a;outline-offset:3px}
@@ -149,7 +149,7 @@
 #esch .karte .mud i{display:block;height:100%;width:0;background:#c9a24a}
 #esch .karte .ring{position:absolute;right:-3px;top:2px;z-index:3}
 #esch .ring{width:30px;height:30px;border-radius:50%;flex:none;background:conic-gradient(var(--mc,#7bbf5a) calc(var(--m,100)*1%),#000a 0);display:grid;place-items:center;box-shadow:0 2px 5px #000c}
-#esch .ring i{width:23px;height:23px;border-radius:50%;background:#15110b;display:grid;place-items:center;font:700 12px/1 var(--f1);font-style:normal;font-variant-numeric:lining-nums;color:var(--ink);text-shadow:none}
+#esch .ring svg{width:23px;height:23px;padding:4px;border-radius:50%;background:#15110b;fill:none;stroke:var(--mc,#7bbf5a);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 #esch .karte .info{position:absolute;left:-6px;top:-4px;width:40px;height:40px;z-index:3;border:0;background:none;padding:7px;display:flex;align-items:flex-start;justify-content:flex-start}
 #esch .karte .info span{width:22px;height:22px;border-radius:50%;background:#15110bd9;border:1px solid var(--bronze);color:var(--gold);font:italic 700 14px/20px var(--f1);text-align:center;text-shadow:none}
 #esch .karte .zst{position:absolute;left:3px;right:3px;top:calc(var(--kh,108px) - 37px);z-index:3;display:flex;justify-content:center;align-items:center;gap:3px;font:700 12px/1.2 var(--f2);white-space:nowrap;pointer-events:none}

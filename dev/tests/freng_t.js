@@ -1,4 +1,4 @@
-// node -r ./cloud.js freng_t.js [port] – Frankreich/England im Mittelalter: Haus- und Burgwahl, niemand in Mauern, Weg vom Tor zum Markt, Zeichenaufrufe und gerechneter Grafikspeicher gegen die antike Stadt.
+// node -r ./cloud.js freng_t.js [port] – Frankreich/England (Mittelalter, Neuzeit, Napoleon): Haus- und Burgwahl, niemand in Mauern, Weg vom Tor zum Markt, Zeichenaufrufe und gerechneter Grafikspeicher gegen die antike Stadt.
 // Häuser/Straßen/Wege der umkämpften Stadt im Einzelnen: stadt_t.js M - schlacht_spiel "&bau=fr" bzw. "&bau=en".
 const {chromium}=require('playwright');const PORT=process.argv[2]||process.env.PORT||'8772';const R=[];const ok=(n,c,i='')=>{R.push(!!c);console.log((c?'PASS ':'FAIL ')+n+(i!==''?'  '+JSON.stringify(i):''));};
 const INIT=()=>{const G=WebGL2RenderingContext.prototype,C=window._z={a:0,t:0,ma:0,mt:0,buf:0,tex:0,rb:0,mBuf:0,mTex:0,mRb:0},wr=(n,f)=>{const o=G[n];G[n]=function(...a){f.call(this,a);return o.apply(this,a);};};
@@ -26,6 +26,14 @@ const INIT=()=>{const G=WebGL2RenderingContext.prototype,C=window._z={a:0,t:0,ma
  for(const n of['fr','en']){const o=M[n];ok(n+': niemand steckt in Häusern',o.drin===0&&o.leute>400,[o.drin,o.leute]);ok(n+': Weg von jedem Tor zum Markt frei',o.tore>0&&o.wege===o.tore,[o.wege,o.tore]);
   ok(n+': Zeichenaufrufe höchstens wie die größere der bisherigen Städte (antik, Mittelalter)',o.mess.auf<=Math.max(M.antik.mess.auf,M.ohne.mess.auf),{[n]:o.mess.auf,antik:M.antik.mess.auf,ohne:M.ohne.mess.auf});
   ok(n+': Grafikspeicher (gerechnet) höchstens wie antike Stadt oder höchstens 5 MB über der bisherigen Mittelalterstadt',o.mess.mb<=M.antik.mess.mb||o.mess.mb<=M.ohne.mess.mb+5,{[n]:o.mess.mb,antik:M.antik.mess.mb,ohne:M.ohne.mess.mb});}
+ // 1b) Neuzeit und Napoleon: dieselben Prüfungen, Aufwand gegen dieselbe Stadt ohne Volk
+ for(const ep of[3,4]){const N={};for(const v of['ohne','fr','en']){const p=await seite(`&mauer=2,${ep},stein,0,sturm&ring=3${v==='ohne'?'':'&bau='+v}`);
+   const o=await p.evaluate(()=>{const S=SCHLACHT,RI=S._ri,H=S._szene.HSTADT;const o={bau:H&&H.bau||null,box:JSON.stringify(RI.box.map(h=>[h.x,h.z,h.hb,h.ht].map(q=>+q.toFixed(1)))),tri:S._info().tri};let drin=0,n=0;for(const u of S.units)if(!u.wehr)for(const id of u.occ){if(id<0)continue;const s=S.soldat(id);if(s.st>2)continue;n++;if(RI.haus(s.x,s.z,0)>.6)drin++;}o.drin=drin;o.leute=n;
+     const T=[...RI.tor].map(i=>RI.pos(i*RI.seg,5).slice());const lauf=a=>{let x=a[0],z=a[1],k=0;while(k++<2500){if(Math.hypot(RI.cx-x,RI.cz-z)<4)return true;const w=S._wz(x,z,RI.cx,RI.cz,1);x=w[0];z=w[1];if(RI.haus(x,z,.1)>.6)return false;}return false;};o.tore=T.length;o.wege=T.filter(lauf).length;return o;});
+   o.mess=await messen(p);o.mess.tri=await p.evaluate(()=>SCHLACHT._info().tri);N[v]=o;await p.close();}
+  for(const v of['fr','en']){const o=N[v],z={ohne:[N.ohne.mess.auf,N.ohne.mess.mb,N.ohne.mess.tri],[v]:[o.mess.auf,o.mess.mb,o.mess.tri]};
+   ok(`Epoche ${ep} ${v}: eigene Häuser, Grundrisse gleich`,o.bau===v&&N.ohne.bau!==v&&o.box===N.ohne.box,[o.bau,N.ohne.bau]);ok(`Epoche ${ep} ${v}: niemand in Häusern, Wege vom Tor zum Markt frei`,o.drin===0&&o.leute>300&&o.tore>0&&o.wege===o.tore,[o.drin,o.leute,o.wege,o.tore]);
+   ok(`Epoche ${ep} ${v}: höchstens 5 MB mehr (Aufrufe, MB, Dreiecke)`,o.mess.mb<=N.ohne.mess.mb+5,z);}}
  // 2) Burgen
  for(const[art,v]of[['hoehe','fr'],['ring','en']]){const W={};for(const n of['ohne',v]){const p=await seite(`&burg=2&bsaat=3&art=${art}${n==='ohne'?'':'&bau='+n}`);
    const o=await p.evaluate(()=>{const S=SCHLACHT,o=S._bu,P=o.P;let bad=0,n=0;const at=S.units.find(u=>u.wehr)?S.units.find(u=>u.wehr).side^1:0;for(const u of S.units)if(!u.wehr)for(const id of u.occ){if(id<0)continue;const q=S.soldat(id);if(q.st>2)continue;n++;if(o.frei(u.side===at?1:2,q.x,q.z)<-.3)bad++;}
@@ -35,6 +43,6 @@ const INIT=()=>{const G=WebGL2RenderingContext.prototype,C=window._z={a:0,t:0,ma
  // 3) Wahl in der Kampagne
  {const p=await b.newPage();p.setDefaultTimeout(400000);p.on('pageerror',e=>errs.push(e.message));await p.route(/fonts\.g/,r=>r.abort());await p.route(/\/imperium\.html$/,r=>r.fulfill({path:require('path').join(__dirname,'..','imperium.html'),contentType:'text/html; charset=utf-8'}));await p.goto(`http://localhost:${PORT}/imperium.html`,{timeout:400000});await p.waitForFunction(()=>window.volkBauVon&&window.facPid,null,{polling:1000});
   const w=await p.evaluate(()=>{const s0=S,f=e=>{S={epoch:e,fac:{}};return{fr:volkBauVon('frankreich',0),bu:volkBauVon('burgund',0),en:volkBauVon('england',0),rom:volkBauVon('rom',0)};};const m=f(2),a=f(0),n=f(3);S=s0;return{m,a,n};});
-  ok('Kampagne: Volk nur im Mittelalter',w.m.fr==='fr'&&w.m.bu==='fr'&&w.m.en==='en'&&!w.m.rom&&!w.a.fr&&!w.n.en,w);await p.close();}
- console.log('NICHT GEPRÜFT  Bilder je Sekunde, echtes iPad, Neuzeit und Napoleon (noch nicht gebaut)');
+  ok('Kampagne: Volk ab dem Mittelalter, nicht in der Antike',w.m.fr==='fr'&&w.m.bu==='fr'&&w.m.en==='en'&&!w.m.rom&&!w.a.fr&&w.n.en==='en',w);await p.close();}
+ console.log('NICHT GEPRÜFT  Bilder je Sekunde, echtes iPad');
  ok('Keine Seitenfehler',errs.length===0,errs.slice(0,3));await b.close();console.log(`FRENG ${R.filter(Boolean).length}/${R.length}`);process.exit(R.every(Boolean)?0:1);})();

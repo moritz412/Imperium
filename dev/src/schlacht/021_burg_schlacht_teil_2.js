@@ -40,11 +40,13 @@ if(BU){(()=>{
     if(KN.art==='albarrana'){if(S.stumm||k!==KN.hof)return;const f=KT[0];
       if(U.some(u=>u.side===att&&boden_(u)&&Math.hypot(u.mx-f.x,u.mz-f.q.z)<10.5)){if((S.alt=(S.alt||0)+dt)>=8){S.stumm=true;ereignis('horn',f.x,f.q.z);hinweis(att===0?'Der Albarrana-Turm schweigt: Sein Zugang ist genommen.':'Der Albarrana-Turm ist abgeschnitten!');}return;}
       if((S.kt-=dt)>0)return;S.kt=KN.takt;turmFeuer(f,A.concat(U.filter(u=>u.side===att&&boden_(u)&&zoneU(u)===0)),KN.reich);return;}
+    if(KN.art==='flanke'){if(k!==KN.hof||(S.kt-=dt)>0)return;S.kt=KN.takt/2;S.kj=(S.kj|0)+1;turmFeuer(KT[S.kj%KT.length],A.concat(U.filter(u=>u.side===att&&boden_(u)&&zoneU(u)===0)),KN.reich);return;}
     if(KN.art==='kreuz'){if(k!==KN.hof||!A.length||(S.kt-=dt)>0)return;S.kt=KN.takt;S.kj=(S.kj|0)+1;turmFeuer(KT[S.kj%KT.length],A,48);}}
   /* ---- Uhr des Hofs, Bergfried ---- */
   BU.tick=dt=>{
     marke();if(PK.fertig)return;
     if(S.fin){finTick(dt);return;}
+    {const t=tor(S.hof);if(t.hp!==S.torHp){S.torHp=t.hp;stillT=0;WA.kT=0;}}   // wer das Tor rammt, gibt nicht auf (31.12.: der Computer brach den Sturm sonst nach drei Minuten ohne Gefallene ab)
     for(const u of U){if(u.side!==vert||u.state!=='flieht'||!zoneU(u)){u.abgT=0;continue;}if((u.abgT=(u.abgT||0)+dt)>ERGEBEN)ergeben(u);}
     const k=S.hof,A=imHof(att,k),D=imHof(vert,k);S.a=PK.a=A.length;S.d=PK.d=D.length;
     if(k===n-1){for(const u of D)if(u.morale<u.def.mor)u.morale=Math.min(u.def.mor,u.morale+MUT*dt);   // Bergfried: Mut und Pfeile, solange der Kernhof umkämpft ist
@@ -59,7 +61,7 @@ if(BU){(()=>{
   const raus=(u,k)=>{u.gefangen=(u.gefangen||0)+k;u.wehr=null;u.strength=0;for(let q=0;q<PRO;q++){const id=u.i*PRO+q;if(sSt[id]<=S_FLIEH)sSt[id]=S_WEG;}u.occ.fill(-1);u.state='geflohen';u.engaged=false;u.atkT=-1;u.hasDest=false;};
   const ergeben=u=>{raus(u,u.strength);if(att===0)hinweis(u.name+' legen die Waffen nieder.');};
   const mut=s=>{for(const u of U){if(!aktiv(u))continue;if(u.side===s)u.morale=Math.min(u.def.mor,u.morale+3);else u.morale-=3;}};
-  function genommen(k){S.uhr=0;S.zur=0;zaehler.orte=(zaehler.orte||0)+1;ereignis('horn',PK.x,PK.z);mut(att);
+  function genommen(k){S.uhr=0;S.zur=0;stillT=0;WA.kT=0;zaehler.orte=(zaehler.orte||0)+1;ereignis('horn',PK.x,PK.z);mut(att);
     if(k===n-1){finale();return;}
     S.hof=BU.front=k+1;BU.neuNetz();for(const u of U){if(u.wehr&&u.wehr.ring===k)wehrAb(u);if(u.side===vert&&(u.hofZ||0)<=k)u.hofZ=k+1;if(u.side===att)u.wA=null;}
     hinweis(att===0?NAME[k]+' genommen. Jetzt '+DEN[k+1]+'!':NOM[k]+' ist verloren! Haltet '+DEN[k+1]+'.');marke();}
@@ -97,7 +99,7 @@ if(BU){(()=>{
   BU.imTurm=()=>S.fin?S.turm||0:0;
   BU.schild=ich=>{const k=Math.min(S.hof,n-1),F=S.fin;if(F)return[TN.kurz,F.ph==='feuer'||F.ph==='sturm'?'noch '+Math.ceil(F.dauer-F.t)+' s':'Die letzten '+S.turm+' Mann'];
     const q=stelle(k),auf=BU.offen[k]||BU.leiter[k];return[NAME[k]+(ich?' einnehmen':' halten'),S.uhr>0?'noch '+Math.ceil(T_HOF-S.uhr)+' s'+(S.a&&S.d?', umkämpft':''):ich?(auf?T_HOF+' s ohne Feind im Hof stehen':q&&WA.lad?(q.graben&&!q.graben.voll?'Tor aufbrechen oder Graben füllen, dann Leitern':'Tor aufbrechen oder Leitern anlegen'):'Erst das Tor aufbrechen'):'Kein Feind darf '+T_HOF+' s allein im Hof stehen'];};
-  BU.leiste=()=>{const F=S.fin;return F?TN.kurz+(F.dauer?': '+Math.floor(F.t)+'/'+F.dauer+' s':''):NAME[Math.min(S.hof,n-1)]+': '+Math.floor(S.uhr)+'/'+T_HOF+' s';};
+  BU.leiste=()=>{const F=S.fin;return F?TN.kurz+(F.dauer?': noch '+Math.max(0,Math.ceil(F.dauer-F.t))+' s':''):NAME[Math.min(S.hof,n-1)]+(S.uhr>0?': noch '+Math.ceil(T_HOF-S.uhr)+' s':'');};
   BU.endText=sieg=>{const e=S.erg,z=[];if(!e)return sieg?(att===0?'Die Burg ist dein.':'Die Burg hat standgehalten.'):(att===0?'Dein Heer ist an der Burg gescheitert.':'Die Burg ist gefallen.');z.push(sieg?'Die Burg ist dein.':'Die Burg ist gefallen.');z.push(e.wahl==='leer'?TN.der+' stand leer.':e.wahl==='abzug'?e.turm+' Mann zogen frei ab.':e.wahl==='feuer'?TN.der+' brannte aus, '+e.gefangen+' Mann gefangen.':TN.der+' wurde gestürmt, '+e.gefangen+' Mann gefangen.');return z.join(' ');};
   /* ---- Tafel ---- */
   let tf=null;const txtG=()=>{const g=gruende();return[['Mut',g[0]],['Vorräte',g[1]],['Entsatz',g[2]]];};

@@ -190,9 +190,10 @@ function grosse(volk){const{STEIN,SCHIEFER,ZIEGEL,SOCKEL}=werkzeug();
     speicher:[8.8,13.4,()=>volk==='fr'?steinhaus(8.2,12.8,{ge:1,walm:1,dach:ZIEGEL[1],steil:1.3,ab:3.2,hoch:1.1,fb:.6}):steinhaus(8.2,12.8,{ge:1,m:'ziegel',col:[.86,.56,.46],walm:1,dach:ZIEGEL[3],steil:1.0,ab:3.2,hoch:1.1,fb:.6,zuege:3})]};}
 
 /* ---- Stadt: Musterhäuser als Instanzen (HAUS.stadt) ---- */
-function stadt(L,Z,volk,ep){werkzeug();const neu=ep>=3&&typeof VOLKNZ!=='undefined',M=neu?VOLKNZ.muster(volk,ep):muster(volk),G=neu?VOLKNZ.grosse(volk,ep):grosse(volk);
+function stadt(L,Z,volk,ep){const neu=ep>=3&&typeof VOLKNZ!=='undefined';if(neu)HAUS.kit.NS=256;werkzeug();const M=neu?VOLKNZ.muster(volk,ep):muster(volk),G=neu?VOLKNZ.grosse(volk,ep):grosse(volk);
   const drei=(fn,seed)=>{const g=[];for(let q=0;q<3;q++){K.DET=q;K.sd=seed;K.beginn();K.saat(seed);K.DET=q;fn();g.push(K.netz().geometry);}K.DET=0;return g;};
-  const S=HAUS.stadt(L,Z,{bau(mu){M.forEach(([w,d,g,fn],i)=>mu.push({w,d,g,G:drei(fn,1300+i*7919)}));let j=30;for(const a in G){if(!L.some(h=>h.art===a))continue;const[w,d,fn]=G[a];mu.push({art:a,w,d,g:9,G:drei(fn,1300+j++*7919),k:!neu});}},
+  /* Neuzeit und Napoleon: sechs statt acht Muster, große Bauten ohne eigene Nahstufe, Bilder in halber Auflösung wie HAUSNZ: höchstens 5 MB mehr als ohne Volk */
+  const S=HAUS.stadt(L,Z,{bau(mu){(neu?M.filter((m,i)=>i!==2&&i!==6):M).forEach(([w,d,g,fn],i)=>mu.push({w,d,g,G:drei(fn,1300+i*7919)}));let j=30;for(const a in G){if(!L.some(h=>h.art===a))continue;const[w,d,fn]=G[a];const T=drei(fn,1300+j++*7919);if(neu)T[0]=T[1];mu.push({art:a,w,d,g:9,G:T,k:!neu});}},
     wahl(h,i,mu){if(h.kirche){const k=mu.findIndex(m=>m.art===(h.art||'kirche'));if(k>=0)return k;}const g=h.h>7.2?2:h.h>4.9?1:0;let best=0,bw=1e9;mu.forEach((m,k)=>{if(m.g!==g)return;const e=Math.abs(Math.log(m.w/h.b))+Math.abs(Math.log(m.d/h.t))*.6+K.ht(i,k,5)*.55;if(e<bw){bw=e;best=k;}});return best;}});
   return S;}
 return{stadt,putz,werkzeug,gerippe,fachhaus,steinhaus,kathedrale,englischeKirche,kapelle,markthalle,marktkreuz,lanzette};})();

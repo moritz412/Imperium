@@ -11,7 +11,7 @@ Object.assign(LAWS,{
   if(/inka|tawantin|huascar/.test(f))return'panaca';
   if((c==='keltisch'||/irland|schott|pikt|gael|dalriada|alba|eire/.test(f))&&e<=2)return'tan';
   if(c==='britisch'&&e<=1)return'tan';}catch(x){}return _lf(f);};}
-{const _dh=dynHeir;dynHeir=function(f){const D=dynOf(f);if(!D)return null;if(D.pu)return null;const law=lawOf(f),R=D.ruler;
+{const _dh=dynHeir;dynHeir=function(f){const D=dynOf(f);if(!D)return null;if(D.pu||istRep(f))return null;const law=lawOf(f),R=D.ruler;
   if(law==='tan'){const C=[...(D.kids||[]),...(D.kin||[])].filter(k=>k.sex==='m'&&k.age>=16&&k.age<=65&&k.spOf==null);const des=C.find(k=>k.id===D.heir);if(des)return des;
     const b=C.sort((a,c)=>dynPos(c)-dynPos(a)||((c.pa===R.id)-(a.pa===R.id))||c.age-a.age)[0];return b||_dh(f);}
   if(law==='osman'||law==='panaca'){const sons=(D.kids||[]).filter(k=>k.sex==='m'),des=sons.find(k=>k.id===D.heir);if(des)return des;
@@ -42,7 +42,7 @@ function ambRound(f,D){for(const p of dynPool(D)){const j=p.job;if(!j||j.k!=='am
 function puLord(g){const G=S.fac[g]&&S.fac[g].dyn;return G&&G.pu&&alive(G.pu.lord)?G.pu.lord:null;}
 function puOf(x){return rivals(x).filter(g=>{const G=S.fac[g]&&S.fac[g].dyn;return G&&G.pu&&G.pu.lord===x;});}
 function puCount(){let n=0;for(const g of PLAYABLE){const G=S.fac[g]&&S.fac[g].dyn;if(G&&G.pu&&alive(g))n++;}return n;}
-function puOk(x,g){if(!x||!g||x===g||S.scen||isHumanP(g)||x==='horde'||g==='horde'||!alive(x)||!alive(g))return false;
+function puOk(x,g){if(!x||!g||x===g||istRep(x)||istRep(g)||S.scen||isHumanP(g)||x==='horde'||g==='horde'||!alive(x)||!alive(g))return false;
   if(atWar(x,g)||relation(g,x)<30||!inContact(x,g))return false;
   if(puOf(x).length||puLord(x)||lordOf(g)||lordOf(x)===g||vassalsOf(g).length||puCount()>=2)return false;
   if(S.puT&&S.puT[x]!=null&&S.turn-S.puT[x]<40)return false;
@@ -193,10 +193,10 @@ function lawOpts(f){const cur=lawOf(f),cu=lawCust(f),e=ep(),c=facCul(f),set=new 
   if(set.has('sal')&&(c==='indigen'||['chinesisch','japanisch','koreanisch','indisch','persisch','arabisch','steppe','suedostasiatisch'].includes(c)||e<1))set.delete('sal');
   if(set.has('best')&&cu!=='best'&&cu!=='panaca'&&cu!=='osman'&&e>=2)set.delete('best');
   if(set.has('sen')&&cu==='prim'&&e>=3)set.delete('sen');
-  set.delete(cur);return[...set].filter(k=>LAWS[k]);}
+  if(cur==='rep')return[];set.delete(cur);return[...set].filter(k=>LAWS[k]);}
 function lawCost(f,k){const back=k===lawCust(f);return{gold:back?80+20*ep():150+40*ep(),adel:back?-5:-12,order:back?0:-1,ot:6,back};}
 function lawWhy(f){const D=dynOf(f);if(!D)return'Kein Herrscherhaus';if(S.scen&&S.scen.id==='haudenosaunee')return'Bei den Haudenosaunee wählen die Clanmütter.';
-  if(D.pu)return'Das Reich ist in Personalunion gebunden.';if(D.regent)return'Während einer Regentschaft kann das Hausgesetz nicht geändert werden.';
+  if(istRep(f))return'In einer Republik gibt es keine Erbfolge.';if(D.pu)return'Das Reich ist in Personalunion gebunden.';if(D.regent)return'Während einer Regentschaft kann das Hausgesetz nicht geändert werden.';
   if(D.pret)return'Erst muss der Thronstreit beendet sein.';const cd=(D.lawT==null?-999:D.lawT)+LAW_CD-S.turn;if(cd>0)return`Erst in ${cd} Runden wieder möglich.`;return'';}
 function lawBoxHtml(f){try{if(f!==S.player)return'';const D=dynOf(f);if(!D)return'';const L=LAWS[lawOf(f)],cu=lawCust(f),why=lawWhy(f),opts=lawOpts(f);
   return`<div class="famline"><span>Hausgesetz</span><b>${esc(L.n)}${lawOf(f)===cu?' <small class="muted">(Brauch)</small>':' <small class="muted">(geändert)</small>'}</b></div>`+
