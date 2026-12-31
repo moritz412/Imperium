@@ -3,7 +3,7 @@
    Araber, Mamluken, Osmanen, Kosaken, Normannen bei Hastings), weichen, locken Verfolger aus der Ordnung und wenden. Wer verfolgt, ist eine Weile anfällig
    (u.finteK, über kesselK in Angriff und Abwehr). Disziplinierte fallen seltener darauf herein, jeder Versuch macht die nächsten unglaubwürdiger.
    Zustand: u.finte={t,L} beim Flüchtenden, u.finteZ/u.finteBy beim Verfolger. Im Sturm, in Geschichten und im Mehrspieler aus (GEL.finteAus). */
-const FINTE_MAX=2,FINTE_PAUSE=45,FINTE_SEITE=4,FINTE_K=.6,FINTE_DAUER=12,FINTE_NACH=9;
+const FINTE_MAX=2,FINTE_PAUSE=45,FINTE_SEITE=4,FINTE_K=.45,FINTE_DAUER=12,FINTE_NACH=10;
 let FINTE={n:[0,0],bild:false,hereingefallen:0,versuche:0,t:0};
 function finteNeu(){FINTE={n:[0,0],bild:false,hereingefallen:0,versuche:0,t:0};}
 function finteVolk(e){const st=String(e.stamm||''),k=e.kultur||'',p=e.paket||'',ep=e.epoche|0;
@@ -56,7 +56,7 @@ function finteWende(u){
   let T=null,bd=1e9;for(const v of F.L){if(gone(v)||v.state==='flieht'||!u.fern&&speerT(v))continue;const d=Math.hypot(v.mx-u.mx,v.mz-u.mz);if(d<bd){bd=d;T=v;}}
   if(!T){const e=U[F.e];u.morale=Math.min(u.def.mor,u.morale+3);if(!F.L.length&&e&&!gone(e)&&e.state!=='flieht'&&!speerT(e)&&!u.fern){auftrag(u,e.i,true);return;}halt(u);return;}   // keiner kam: gleich wieder heran
   u.f=Math.atan2(T.mx-u.mx,T.mz-u.mz);u.morale=Math.min(u.def.mor+8,u.morale+8);u.finteK=1.2;u.finteZ=schlachtZ+8*ZK;u.finteBy=-1;
-  for(const v of F.L){v.morale-=10;v.finteZ=Math.max(v.finteZ||0,schlachtZ+FINTE_NACH*ZK);}
+  for(const v of F.L){v.morale-=16;v.finteZ=Math.max(v.finteZ||0,schlachtZ+FINTE_NACH*ZK);}
   if(u.fern&&u.mun>0)halt(u);else{auftrag(u,T.i,true);u.runT=.7;}
   ereignis('anfeuern',u.mx,u.mz);hinweis(u.side===0?u.name+' macht kehrt!':u.name+' macht plötzlich kehrt!');}
 function finteTakt(dt){
