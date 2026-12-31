@@ -19,7 +19,8 @@
 //   hart  Aussicht je Runde, dass eine Großmacht einem deutlich schwächeren Nachbarn den Frieden verweigert · muede  Kriegsmüdigkeit, bis zu der sie noch neue Kriege beginnt (sonst 50)
 // Fünfter Befund: Mehr Angriff brachte mehr Eroberungen und ebenso viele Verluste (Napoleon: 154 gewonnen, 108 verloren je Partie). Sechs Heere decken keine 70 Orte.
 //   halt  so viel besser verteidigt eine Großmacht ihre Orte gegen andere Computerreiche (Wachen an der Grenze). Gegen dich gilt es nicht
-const KI_ERO={halt:.3,ziel:1,wehr:1,front:3,zug:2,satt:4,koal:45,stark:.4,heer:.5,frei:2,verw:6,macht:4,fern:.35,vasall:.1,mut:3,hart:.6,muede:65};
+//   masse  so viele Einheiten hebt eine Großmacht im Krieg höchstens je Runde aus (sonst 6)
+const KI_ERO={halt:.6,masse:12,ziel:1,wehr:1,front:3,zug:2,satt:4,koal:45,stark:.4,heer:.5,frei:2,verw:6,macht:4,fern:.35,vasall:.1,mut:3,hart:.6,muede:65};
 const kiE=k=>eroAn()?KI_ERO[k]||0:0;
 // Wert eines Angriffsziels: Provinzhauptstädte zählen, was mitfällt; Befreiung lohnt am meisten
 function kiZiel(f,ti){if(!kiE('ziel'))return 0;const o=S.prov[ti].owner;if(o==='frei'){const r=PROV_DEF[ti].reg;return ep()>=2&&eroHaupt(r)===ti?.3:0;}const X=eroPlan(ti,f);if(!X)return 0;
@@ -37,6 +38,7 @@ const kiEinh=f=>S.armies.reduce((s,a)=>s+(a.f===f?a.units.length:0),0);
 function kiRuecklage(f){const k=kiE('heer');return k&&kiGross(f)&&kiEinh(f)<6+provsOf(f).length*1.8&&rivals(f).some(x=>x!=='horde'&&atWar(f,x)&&sharesBorder(f,x))?S.fac[f].gold*k:0;}
 function kiHart(f,e){const k=kiE('hart');if(!k||isHumanP(f)||isHumanP(e))return false;const W=kiLust(f,e)?f:kiLust(e,f)?e:null;return!!W&&wwOf(W)<kiE('muede')&&Math.random()<k;}
 const kiHalt=(pi,att)=>att&&att!=='horde'&&!isHumanP(att)&&kiE('halt')&&S.prov[pi].owner!==att&&kiGross(S.prov[pi].owner)?1+kiE('halt'):1;
+const kiMasse=(f,krieg)=>krieg&&kiE('masse')&&kiGross(f)?kiE('masse'):6;
 const kiMuede=f=>kiE('muede')&&kiGross(f)?kiE('muede'):50;
 const kiFern=(f,e,d)=>!isHumanP(f)&&!isHumanP(e)&&d.warT>=6&&Math.random()<kiE('fern')&&!sharesBorder(f,e);
 const eroVerw=()=>eroAn()?KI_ERO.verw*ep():0;
