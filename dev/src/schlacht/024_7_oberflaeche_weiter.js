@@ -129,13 +129,14 @@ function fensterBauen(u){
     +'<div class="zl"><span>Mannschaft</span><b data-k="m"></b></div><div class="zl"><span>Angriff</span><b data-k="a"></b></div>'
     +'<div class="zl"><span>Abwehr</span><b data-k="d"></b></div><div class="zl"><span>Moral</span><b data-k="o"></b></div><div class="zl"><span>Ausdauer</span><b data-k="f"></b></div>'
     +'<div class="zl"><span>Tempo</span><b data-k="t"></b></div><div class="zl"><span>'+(K.fern||K.muske?'Reichweite':'Kampf')+'</span><b data-k="r"></b></div></div>'
-    +'<p class="fa"></p><p class="sub" style="flex-basis:100%;margin:0"></p><p class="bs"></p><p class="bs fw"></p><p class="bs fh"></p><p class="vl"></p>';
+    +'<p class="bs rs"></p><p class="fa"></p><p class="sub" style="flex-basis:100%;margin:0"></p><p class="bs"></p><p class="bs fw"></p><p class="bs fh"></p><p class="vl"></p>';
   e.querySelector('h3').textContent=u.name;
   e.querySelector('.w .sub').textContent='Kampagnenstärke '+fmt(E.str)+' · '+E.mann+' Mann';
   e.querySelector('.fa').textContent=(u.gen?'Feldherr: '+u.gname+' · Aura '+AURA_R+' m (Moral hält besser, Sammeln, Anfeuern). ':'')+(E.faehigkeiten.length?E.faehigkeiten.join(' · ')+'. ':'')+gear;
   e.querySelector('p.sub').textContent='';
   e.querySelector('p.bs').textContent=(E.beschreibung||'')+(SZ&&SZ.kann(u)?' Setzschilde: Im Sturm führen sie Pavesen mit, die im Stand die meisten Pfeile von vorn abfangen.':'');
   formZeilen(u);
+  {const r=rolleText(u),p=e.querySelector('p.rs');p.hidden=!r;p.innerHTML=r?'<b>Stark gegen</b> '+r[0]+'<br><b>Schwach gegen</b> '+r[1]:'';}
   e.querySelector('p.fh').textContent=faehigListe(u).map(n=>n==='schildwall'&&(u.def.sar||!u.ant&&u.def.speer)?'Speerwall: Spitzen nach vorn gesenkt; die Einheit läuft nicht.':n==='salve'&&feuerwaffe(u)?'Feuer halten lädt alle Gewehre; die Salve entlädt sie auf einmal und erschüttert aus der Nähe. Beliebig oft.':FAEH_TEXT[n]).join(' ');
   e.querySelector('.vl').textContent=E.paketGenau?'':'Für diese Einheit gibt es noch keine eigenen Figuren.';
   fw={m:e.querySelector('[data-k=m]'),a:e.querySelector('[data-k=a]'),d:e.querySelector('[data-k=d]'),o:e.querySelector('[data-k=o]'),f:e.querySelector('[data-k=f]'),t:e.querySelector('[data-k=t]'),r:e.querySelector('[data-k=r]')};
