@@ -15,12 +15,12 @@ function ausGeraet(ti){const s=S.sieges&&S.sieges[ti];if(!s)return[];let L;
 function ausWache(ti,a){let p=.45+.12*Math.min(2,a.units.filter(u=>u.r==='cav'&&u.men>0).length);   // Reiter sind die Späher
   if(ausLager(a))p+=.1;if(genOf(a).tr.some(t=>t==='taktiker'||t==='vorsichtig'))p+=.15;if(festVon(ti).tor==='ausfall')p-=.15;return clamp(p,.2,.9);}
 /* Wahrscheinlichkeit je Runde für den Computer: Garnison, Vorräte, Gerät, Pforte, Lager */
-function ausLust(ti){const s=S.sieges[ti],a=getArmy(s.aid),P=S.prov[ti];if(!a||s.aus||s.t<2||P.gar<6)return 0;
+function ausLust(ti){const s=S.sieges[ti],a=getArmy(s.aid),P=S.prov[ti];if(!a||s.aus||s.t<2||P.gar<4)return 0;
   const g=ausMann(ti)/Math.max(1,armyMen(a));if(g<.06)return 0;
   let p=.07*(.4+1.2*Math.min(1,P.gar/Math.max(1,garMax(ti))));
   const lang=festVon(ti).innen==='speicher'?2:0;if(s.t>=4+lang)p+=.05;if(s.t>=6+lang)p+=.04;   // die Vorräte gehen zur Neige
   p+=Math.min(.1,.03*ausGeraet(ti).filter(k=>k!=='vorrat').length);
-  if(festVon(ti).tor==='ausfall')p+=.07;if(ausLager(a))p-=.02;if(g>.5)p+=.05;if(g<.12)p-=.04;return clamp(p*.6,0,.25);}   // gemessen: gut jede dritte bis zweite lange Belagerung
+  if(festVon(ti).tor==='ausfall')p+=.07;if(ausLager(a))p-=.02;if(P.gar<12)p+=.1;/* kleine Besatzung: jetzt oder nie */if(g>.5)p+=.05;if(g<.12)p-=.04;return clamp(p*.75,0,.25);}   // gemessen über viele Städte: rund jede dritte Belagerung
 /* Verluste anwenden; frac = Anteil der Belagerer, mann = gefallene Verteidiger */
 function ausVerluste(ti,a,frac,mann,weg){const s=S.sieges&&S.sieges[ti],P=S.prov[ti],m0=armyMen(a);
   for(const k of weg){if(k==='vorrat'){frac+=.04;continue;}if(!s)continue;if(s.plan){if(s.bau[k])s.bau[k]=0;}else(s.verz=s.verz||{})[k]=S.turn+2;}
@@ -85,7 +85,7 @@ let ausWart=0;
 function ausZeigen(){ausWart=0;if(!S||!S.ausQ||!S.ausQ.length||S.over)return;
   if(!$('#modal').hidden||BATTLE||ESCH||busy){ausWart=setTimeout(ausZeigen,700);return;}
   const q=S.ausQ.shift(),ti=q.ti,a=getArmy(q.aid);
-  if(q.mine){mineFrage(ti);return;}if(q.ueb){uebFrage(q);return;}
+  if(q.mine){mineFrage(ti);return;}if(q.ueb){uebFrage(q);return;}if(q.dring){dringMeldung(ti);return;}
   if(q.bericht){const b=q.bericht;ausBericht(ti,a,'bel',b.gut,b.titel,b.satz,b.weg,b.v);return;}
   const s=siegeAt(ti);if(!a||!s||s.aid!==q.aid){ausZeigen();return;}
   const rechne=()=>{const r=ausRechne(ti,a,true);ausBericht(ti,a,'bel',!r.gut,r.gut?'Sie sind durchgebrochen':'Der Ausfall ist abgewehrt',r.weg.length?'Verbrannt ist:':'Alles Gerät steht noch.',r.weg,r.v);};
