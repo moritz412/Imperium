@@ -1,0 +1,7 @@
+E1 seleukiden 1 kuemmern: 32 Runden, Orte 24->26, Ordnung H7:10.8 O1:10.8 N18:10.4, Aufstände 0, Steuern 652->1644, Gold 13201, 42 s, 389 ms/Runde
+   ! Kartenfigur M3_naphtha
+E1 seleukiden 2 kuemmern: 32 Runden, Orte 24->27, Ordnung H6:10.0  N21:10.0, Aufstände 0, Steuern 646->1752, Gold 13157, 38 s, 439 ms/Runde
+E1 seleukiden 3 kuemmern: 32 Runden, Orte 24->27, Ordnung H6:11.0 O1:10.8 N20:10.6, Aufstände 0, Steuern 652->1750, Gold 15592, 37 s, 436 ms/Runde
+   ! Kartenfigur M3_naphtha
+fertig /tmp/bild_wirt_e1_seleukiden_1-3.jpg 123 s
+ENDE 0 nach 123 s
