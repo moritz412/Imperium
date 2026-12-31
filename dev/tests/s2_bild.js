@@ -6,7 +6,7 @@ const DEV=ST==='vor'?process.env.VOR_DIR:path.join(__dirname,'..'),BL=(process.e
  await p.addInitScript(q=>{Object.defineProperty(navigator,'maxTouchPoints',{get:()=>5});Object.defineProperty(navigator,'userAgent',{get:()=>'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15'});
   try{localStorage.setItem('imperium.gfx',JSON.stringify({q,v:2,film:false}));localStorage.setItem('schlachtGrafik',q);}catch(e){}
   let s=4711;Math.random=()=>(s=(s*16807)%2147483647)/2147483647;const w=[],echt=window.requestAnimationFrame.bind(window);let t=0;window.__man=false;
-  window.requestAnimationFrame=f=>window.__man?(w.push(f),w.length):echt(f);window.__schritt=(n,ms)=>{if(!t)t=performance.now();for(let i=0;i<n;i++){t+=ms;w.splice(0).forEach(f=>f(t));}};},Q);
+  window.requestAnimationFrame=f=>window.__man?(w.push(f),w.length):echt(f);window.__schritt=(n,ms)=>{for(let i=0;i<n;i++){t=Math.max(t,performance.now())+ms;w.splice(0).forEach(f=>f(t));}};},Q);
  const html=f=>r=>{const a='let spielzeit=0;';const h=fs.readFileSync(path.join(DEV,f),'utf8');r.fulfill({body:h.replace(a,a+'window.__f=s=>eval(s);'),contentType:'text/html; charset=utf-8'});};
  await p.route(/schlacht_spiel\.html/,html('proto/schlacht_spiel.html'));await p.route(/\/imperium\.html/,html('imperium.html'));
  let API='SCHLACHT';
