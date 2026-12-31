@@ -20,6 +20,10 @@ for(const f of['openMenu','openResearch','openHof','openOverview','openSettings'
 for(let i=0;i<3;i++){await s('Runde '+i,()=>{document.querySelector('#endBtn,#lst [data-lt="ende"]').click();},9000);await s('Rundenfenster zu '+i,()=>{closeModal();},1500);}
 await s('laden',()=>{const j=JSON.parse(JSON.stringify(S));loadGame(j);},6000);await s('Fenster zu 2',()=>closeModal());
 await s('Startmenü',()=>showStart(),3000);
+// Geschichten (Etappe 4): auch dort darf nichts Altes aufblitzen
+for(const id of['republik','hannibal','haudenosaunee']){await s(id+' Start',id=>{startScenario(id);storyRound();},7000,id);await s(id+' Fenster zu',()=>closeModal());await s(id+' Stadt wählen',()=>{const c=capitalOf(S.player)??provsOf(S.player)[0];selProv(c);});await s(id+' Heer wählen',()=>{const a=S.armies.find(a=>a.f===S.player);selectArmy(a.id);});await s(id+' Tafel',()=>szHeer(UI.army));await s(id+' Tafel zu',()=>SZ.weg(),1200);
+ for(const f of['szGesch','openHof','openOverview','openDipHub','openEconomy','openMenu','openResearch'])await s(id+' '+f,f=>{(0,eval)(f)();},1800,f),await s(id+' '+f+' zu',()=>{closeModal();SZ.weg();},900);
+ await s(id+' Runde',()=>{document.querySelector('#lst .luhr').click();},9000);await s(id+' Rundenfenster zu',()=>{closeModal();},1500);}
 const L=await p.evaluate(()=>({L:__B.L,f:__B.f}));console.log('BILDER',L.f);for(const x of L.L)console.log(JSON.stringify(x));
 ok('neue Leiste war im Spiel an',L.L.some(x=>x.neu&&!x.mo));const da=L.L.filter(x=>x.ort&&(x.alt.length||x.hell.length));ok('kein altes oder helles Menü sichtbar',!da.length,da.slice(0,12));ok('keine Seitenfehler',!err.length,err.slice(0,4));
 await b.close();process.exit(R.every(Boolean)?0:1);})().catch(e=>{console.log('ABBRUCH',(e.stack||e.message).slice(0,500));process.exit(1);});

@@ -1,7 +1,7 @@
 /* ===================== Der Hof als Saal (30.12., UI-Konzept Etappe 2) =====================
    Vier Seiten: Ämter, Familie, Stände, Glaube. Die Statthalter wohnen im Reich, die Feldherren am Heer,
    Geheimes bei der Diplomatie. Im freien Spiel gibt es das alte Hof- und Rat-Fenster nicht mehr;
-   Geschichten und Mehrspieler behalten es bis Etappe 4. Spielregeln ändern sich nicht.
+   Seit Etappe 4 gilt das auch in den Geschichten; nur der Mehrspieler behält die alten Fenster. Spielregeln ändern sich nicht.
    Alle Farben und Schriften sind benannte Werte: eine spätere Kulturfassung tauscht nur diese. */
 const hofNeu=()=>lstAn()&&!SZ_ALT;
 
