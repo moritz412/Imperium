@@ -167,7 +167,6 @@ function tippen(px,py){
   if(WA&&angr()===0&&(phase==='schlacht'||phase==='aufstellung')&&ramAn(px,py)){const g=GER.L.find(g=>g.art==='ram');if(g){GER.tipp(g);return;}}   // Tipp auf den Rammbock meint den Rammbock, nicht die Mauer dahinter (Moritz 28.12.)
   if(WA&&phase==='schlacht'&&sel>=0&&angr()===0&&!gone(U[sel])){const q=wandAn(px,py);if(q&&!q.offen){const w=einheitBei(qx(q,-5),qz(q,-5),9,0);if(!(w&&!selM.has(w.i)&&w.wA!==q)&&sturmAuf(q))return;}}
   if(WA&&phase==='aufstellung'&&sel>=0&&angr()===0){const q=wandAn(px,py);if(q&&!q.bas){vorAuf(q);return;}}
-  if(turmTipp(px,py))return;
   const zg=(phase==='aufstellung'||phase==='schlacht')&&zeichenBei(px,py);if(zg){gruppeWaehlen(zg.grp);return;}   // Tipp auf das Gruppenzeichen an der Standarte: ganze Gruppe
   const u=einheitBei(_g.x,_g.z,7);
   if(phase==='aufstellung'){
