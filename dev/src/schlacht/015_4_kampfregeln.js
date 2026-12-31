@@ -151,7 +151,7 @@ function reaktion(i){
   if(sRt[j]&&(sCh[j]===1||sRush[j]>0)){sOut[i]=Math.random()<.5?0:3;return;}   // anstürmender Reiter: keine Abwehrbewegung, wird nicht aufgehalten (Treffer wirken weiter)
   const dh=H(sX[i],sZ[i])-H(sX[j],sZ[j]);                       // Höhenunterschied Angreifer − Verteidiger
   const nei=dh/Math.max(.8,Math.hypot(sX[i]-sX[j],sZ[i]-sZ[j])),hang=Math.max(-.18,Math.min(.22,nei*.75));   // Neigung zählt (22.12.): bergab bis +22 %, bergauf bis −18 %
-  const ansF=UA.charge>0?1+(A.ans*(formW(UA).ansturm||1)*(UA.vkA||1)-1)*.7*WANST*(1+(nei>0?Math.min(.35,nei*1.2):0)):1;   // Ansturm bergab wuchtiger
+  const ansF=UA.charge>0?1+(A.ans*(formW(UA).ansturm||1)-1)*.7*WANST*(1+(nei>0?Math.min(.35,nei*1.2):0)):1;   // Ansturm bergab wuchtiger
   const ang=sUm[i]?0:Math.abs(wrap(Math.atan2(sX[i]-sX[j],sZ[i]-sZ[j])-sR[j]));
   const brF=A.brecher&&D.pike?1.6:1,brD=D.brecher&&A.pike?1.5:1,pikeF=(D.pike&&!A.brecher&&UA.charge>0&&ang<1.15)?1.5:1;   // Zweihänder brechen Pikenreihen auf      // Pike: Abwehr gegen Ansturm von vorn ×1,5
   const reitM=(A.reit&&!(UA.charge>0))?.8:1;   // Reiter im Nahkampf ohne Schwung: schwächer
@@ -765,7 +765,7 @@ function kampfTick(dt){
       if(!WA&&u.nG>1)u.morale-=MV_ZAHL*Math.min(5,u.nG-1)*dt/ZK;   // von mehreren Einheiten zugleich bedrängt
       if(!WA&&u.reit&&!u.ele&&!F.reit){u.kaT=(u.kaT||0)+dt;u.morale-=MV_REITLANG*Math.min(1,u.kaT/(20*ZK))*dt/ZK;}   // Reiter leben vom Stoß, nicht vom Stehen
       if(u.fern&&!u.bajo&&!F.fern&&!WA&&(u.ein.epoche|0)<4)u.morale-=MV_SCHUETZ*(F.reit?1.5:1)*dt/ZK;   // 29.12.: Schützen mit Messer und Kurzschwert halten einer Nahkampftruppe nicht stand
-    }else if(!u.engaged){if(u.kaT>0)u.kaT=Math.max(0,u.kaT-dt*1.5);u.morale=Math.min(u.def.mor,u.morale+(u.beschuss>0&&!WA?.3:1.2)*dt/ZK);}   // unter Beschuss fasst sich kaum jemand
+    }else if(!u.engaged){if(u.kaT>0)u.kaT=Math.max(0,u.kaT-dt*1.5);u.morale=Math.min(u.def.mor,u.morale+(u.beschuss>0&&!WA?.3:1.2)*(u.vkR||1)*dt/ZK);}   // unter Beschuss fasst sich kaum jemand
     if(u.engaged&&u.foeU>=0)u.morale-=rolleMut(u,U[u.foeU],dt);
     if(u.druck)u.morale-=u.druck*dt;   // nur für Tests: gleichmäßiger Moralverlust je Sekunde
     const mH=mutHoch(u),mL=FWK?FWK.mut(u):1,zR=rolleZaeh(u);if(u.aura>0||u.zaeh<1||mH>1||mL<1||zR!==1){const d=u.morale-u.m0;if(d<0)u.morale=u.m0+d*(1-.35*u.aura)*u.zaeh*mH*mL*zR;   // Aura: Moralverlust ×0,65 (bei Stärke 1), Erholung schneller
