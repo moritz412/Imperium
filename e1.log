@@ -1,0 +1,216 @@
+EINHEIT {
+ "hastati": {
+  "name": "Hastati",
+  "str": 9.6,
+  "q": 1.067,
+  "figuren": 40,
+  "paket": "A1_hastatus",
+  "genau": true,
+  "bild": {
+   "typ": "ui",
+   "key": "u_e0_sword"
+  },
+  "atk": 11.36,
+  "def": 10.33,
+  "mor": 62,
+  "walk": 1.35,
+  "run": 3.8,
+  "ans": 1.1,
+  "fern": null
+ },
+ "libyer": {
+  "name": "Libysche Speerträger",
+  "str": 8,
+  "q": 1.143,
+  "figuren": 40,
+  "paket": "A2_libysch",
+  "genau": true,
+  "bild": {
+   "typ": "sheet",
+   "sheet": 53
+  },
+  "atk": 7.98,
+  "def": 10.78,
+  "mor": 73,
+  "walk": 1.3,
+  "run": 3.6,
+  "ans": 1,
+  "fern": null
+ },
+ "libyerSpear": {
+  "name": "Libysche Speerträger",
+  "str": 8,
+  "q": 1.143,
+  "figuren": 40,
+  "paket": "A2_libysch",
+  "genau": true,
+  "bild": {
+   "typ": "sheet",
+   "sheet": 53
+  },
+  "atk": 7.98,
+  "def": 10.78,
+  "mor": 73,
+  "walk": 1.3,
+  "run": 3.6,
+  "ans": 1,
+  "fern": null
+ },
+ "hastatiBest": {
+  "name": "Hastati (Veteranen)",
+  "str": 11.5,
+  "q": 1.278,
+  "figuren": 40,
+  "paket": "A1_hastatus",
+  "genau": true,
+  "bild": {
+   "typ": "ui",
+   "key": "u_e0_sword"
+  },
+  "atk": 14.77,
+  "def": 14.42,
+  "mor": 72,
+  "walk": 1.35,
+  "run": 3.8,
+  "ans": 1.1,
+  "fern": null
+ },
+ "velites": {
+  "name": "Velites",
+  "str": 5.5,
+  "q": 1,
+  "figuren": 33,
+  "paket": "A1_veles",
+  "genau": true,
+  "bild": {
+   "typ": "ui",
+   "key": "u_e0_missile"
+  },
+  "atk": 6,
+  "def": 6,
+  "mor": 55,
+  "walk": 1.4,
+  "run": 4,
+  "ans": 0.8,
+  "fern": {
+   "reich": 48,
+   "schaden": 2.2,
+   "vorrat": 7
+  }
+ },
+ "balear": {
+  "name": "Balearische Schleuderer",
+  "str": 6.1,
+  "q": 1.109,
+  "figuren": 33,
+  "paket": "A4_balearisch",
+  "genau": true,
+  "bild": {
+   "typ": "sheet",
+   "sheet": 54
+  },
+  "atk": 6.32,
+  "def": 6.32,
+  "mor": 55,
+  "walk": 1.4,
+  "run": 4,
+  "ans": 0.8,
+  "fern": {
+   "reich": 84,
+   "schaden": 0.92,
+   "vorrat": 25
+  }
+ },
+ "phalanx": {
+  "name": "Pikenphalanx",
+  "str": 8.8,
+  "q": 1.257,
+  "figuren": 40,
+  "paket": "A7_phalangit",
+  "genau": true,
+  "bild": {
+   "typ": "sheet",
+   "sheet": 2
+  },
+  "atk": 7.32,
+  "def": 12.91,
+  "mor": 65,
+  "walk": 1.1,
+  "run": 3.06,
+  "ans": 1,
+  "fern": null
+ },
+ "alt": {
+  "name": "Schwertknechte",
+  "str": 13.1,
+  "q": 1.004,
+  "figuren": 40,
+  "paket": "M2_knecht",
+  "genau": true,
+  "bild": {
+   "typ": "ui",
+   "key": "u_e2_sword"
+  },
+  "atk": 11.02,
+  "def": 10.02,
+  "mor": 62,
+  "walk": 1.35,
+  "run": 3.8,
+  "ans": 1.1,
+  "fern": null
+ },
+ "altVeraltet": {
+  "name": "Hastati",
+  "str": 9,
+  "q": 0.69,
+  "figuren": 40,
+  "paket": "A1_hastatus",
+  "genau": true,
+  "bild": {
+   "typ": "ui",
+   "key": "u_e0_sword"
+  },
+  "atk": 9.14,
+  "def": 8.3,
+  "mor": 62,
+  "walk": 1.35,
+  "run": 3.8,
+  "ans": 1.1,
+  "fern": null
+ }
+}
+GEFECHT hinterhalt {"erg":"niederlage","gef":[43,54],"zeit":273,"tot":[13,35,0,36,0,0,0,0,0,39,32,33,35,38]} real 72 s
+{"s":0,"n":"Krieger I","np":40,"str":9,"atk":11.9,"def":10.8,"mor":64.5,"walk":1.08,"run":3.04,"ans":1.1,"fern":null,"pak":"A6_keltisch"}
+{"s":0,"n":"Miliz","np":40,"str":7,"atk":8.4,"def":9.9,"mor":66.6,"walk":1.04,"run":2.88,"ans":1,"fern":null,"pak":"A6_speer"}
+{"s":0,"n":"Krieger II","np":40,"str":9,"atk":11.9,"def":10.8,"mor":64.5,"walk":1.08,"run":3.04,"ans":1.1,"fern":null,"pak":"A6_keltisch"}
+{"s":0,"n":"Schwertkämpfer","np":40,"str":9,"atk":11.9,"def":10.8,"mor":64.5,"walk":1.08,"run":3.04,"ans":1.1,"fern":null,"pak":"A6_keltisch"}
+{"s":0,"n":"Plänkler","np":33,"str":5.5,"atk":6,"def":6,"mor":55,"walk":1.12,"run":3.2,"ans":0.8,"fern":[48,2.2,7],"pak":"A6_plaenkler"}
+{"s":0,"n":"Adlige Reiter","np":20,"str":11,"atk":12,"def":9,"mor":70,"walk":1.6,"run":6.4,"ans":1.8,"fern":null,"pak":"A6_reiter"}
+{"s":1,"n":"Equites","np":20,"str":11,"atk":12,"def":9,"mor":70,"walk":1.6,"run":6.4,"ans":1.8,"fern":null,"pak":"A1_eques"}
+{"s":1,"n":"Hastati I","np":40,"str":9.6,"atk":11.4,"def":10.3,"mor":62,"walk":1.08,"run":3.04,"ans":1.1,"fern":null,"pak":"A1_hastatus"}
+{"s":1,"n":"Hastati II","np":40,"str":9.6,"atk":11.4,"def":10.3,"mor":62,"walk":1.08,"run":3.04,"ans":1.1,"fern":null,"pak":"A1_hastatus"}
+{"s":1,"n":"Triarii I","np":40,"str":7,"atk":8,"def":9.4,"mor":65,"walk":1.04,"run":2.88,"ans":1,"fern":null,"pak":"A1_triarius"}
+{"s":1,"n":"Hastati III","np":40,"str":9.6,"atk":11.4,"def":10.3,"mor":62,"walk":1.08,"run":3.04,"ans":1.1,"fern":null,"pak":"A1_hastatus"}
+{"s":1,"n":"Velites","np":33,"str":5.5,"atk":6,"def":6,"mor":55,"walk":1.12,"run":3.2,"ans":0.8,"fern":[48,2.2,7],"pak":"A1_veles"}
+{"s":1,"n":"Hastati IV","np":40,"str":9.6,"atk":11.4,"def":10.3,"mor":62,"walk":1.08,"run":3.04,"ans":1.1,"fern":null,"pak":"A1_hastatus"}
+{"s":1,"n":"Triarii II","np":40,"str":7,"atk":8,"def":9.4,"mor":65,"walk":1.04,"run":2.88,"ans":1,"fern":null,"pak":"A1_triarius"}
+ABBRUCH page.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('#bGefecht')
+    - locator resolved to <button hidden="" class="plak" id="bGefecht">…</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is not visible
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is not visible
+    - retrying click action
+      - waiting 100ms
+    9 × waiting for element to be visible, enabled and stable
+      - element is not visible
+    - retrying click action
+      - waiting 500ms
+    - waiting for element to be visible, enabled and stable
+
+ENDE 1 nach 135 s
