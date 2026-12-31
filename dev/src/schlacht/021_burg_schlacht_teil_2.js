@@ -135,7 +135,7 @@ if(BU){(()=>{
       if(Q&&WA.lad&&!amQ&&(amT?i===0:i===1)&&!u.reit){sturmBefehl(u.i,Q);return true;}
       const p=warte(k,Math.max(0,i-(amT?0:1)-(Q&&WA.lad&&!amQ?1:0)));ziel(u,p[0],p[1],false,4);return true;}
     /* Verteidiger */
-    if(u.fern&&u.mun>0&&!u.reit&&!u.art){const g=BRE&&BRE.gr.find(g=>!g.voll&&g.k>=k&&(g.f>0||U.some(v=>v.side===att&&v.wA===g.q&&!v.wQ&&aktiv(v))));   // rückt ein Fülltrupp an oder wird gefüllt, gehen Schützen auf die Mauer darüber (31.12.: vorher kamen sie zu spät)
+    if(u.fern&&u.mun>0&&!u.reit&&!u.art){const g=BRE&&BRE.gr.find(g=>g.f>0&&!g.voll&&g.k>=k);   // wird dort der Graben gefüllt, rücken Schützen auf die Mauer darüber
       if(g&&u.wehr&&!u.wehrZ&&!u.engaged&&u.umz!==g&&Math.hypot(u.cx-g.q.x,u.cz-g.q.z)>15&&U.filter(v=>v.side===vert&&v.umz===g&&aktiv(v)).length<2){const d=q=>Math.hypot(q.x-g.q.x,q.z-g.q.z),q=WA.L.filter(q=>q.wehr&&!q.nurBr&&q.ring>=k&&d(q)<24&&wehrFrei(q,u)).sort((a,b)=>d(a)-d(b))[0];if(q){u.umz=g;wehrBefehl(u.i,q);return true;}}
       if(u.wehr||u.wehrZ||u.engaged)return true;const q=mauerFuer(u);if(q){wehrBefehl(u.i,q);return true;}const p=Whint[Math.min(n-1,k+1)];ziel(u,p[0],p[1],true);return true;}
     if(u.art)return true;if(u.wehr)wehrAb(u);if(u.engaged)return true;if(u.hofZ==null||u.hofZ<k)u.hofZ=u.hofZ==null?n-1:k;
