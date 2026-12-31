@@ -1,0 +1,18 @@
+MESSUNG {"spielerBelagert":{"belagerungen":60,"ausfaelle":26,"anteil":0.43,"bemerkt":16,"ausfallErfolg":18,"geraetVerbrannt":18,"belagererVerlustSchnitt":0.048,"garnisonVerlustMannSchnitt":27.231,"rundeSchnitt":3.962},"computerBelagert":{"belagerungen":60,"ausfaelle":21,"anteil":0.35,"bemerkt":16,"ausfallErfolg":14,"geraetVerbrannt":14,"belagererVerlustSchnitt":0.044,"garnisonVerlustMannSchnitt":23.429,"rundeSchnitt":3.667}}
+PASS spielerBelagert: Ausfall in etwa jeder dritten bis zweiten langen Belagerung  0.43
+PASS computerBelagert: Ausfall in etwa jeder dritten bis zweiten langen Belagerung  0.35
+PASS alter Spielstand: Belagerung ohne neue Felder geht weiter, danach kein zweiter Ausfall  {"alt":{"lust":0.1512,"geraet":["tow","ram","lad"]},"weg":["tow"],"v":{"feind":57,"eigen":12},"nach":0,"verz":{"tow":3},"lad":true,"fa":"ausfall","gleich":true,"sonst":true,"gar":19,"json":48}
+PASS Ausfallpforte: in der Runde des Ausfalls zählt ihr Abzug nicht zusätzlich  {"fa":"ausfall","gleich":true,"sonst":true}
+PASS Frage an den Belagerer: Berechnen oder Selbst führen
+PASS aus_halten: Lager mit Gerät vor dem Wall  {"seite":0,"geraet":["tow","ram","lad"],"netze":3,"ein":[[0,"w",-120,20],[0,"w",-120,20],[0,"",-99,33],[0,"",-110,40],[0,"w",-120,40],[0,"w",-120,33],[0,"w",-120,40],[0,"w",-120,40],[0,"w",-120,33],[0,"",-121,20],[1,"",-38,42],[1,"",-38,42]]}
+SCHLACHT aus_halten {"sek":73,"phase":"ende","brennt":[],"erg":"sieg","verl":[[0,"Equites I",20,20,0,0],[0,"Equites II",20,20,0,0],[0,"Velites I",33,33,0,4],[0,"Hastati I",40,40,0,1],[0,"Triarii I",40,40,0,0],[0,"Velites II",33,33,0,0],[0,"Triarii II",40,40,0,0],[0,"Hastati II",40,40,0,0],[0,"Velites III",33,33,0,0],[0,"Leibwache des Aulus Sempronius",20,20,0,3],[1,"Garnison I",42,41,0,0],[1,"Garnison II",42,35,0,0]]}
+PASS aus_halten: Schlacht endet mit Bericht  "✕ Der Ausfall ist abgewehrt Alles Gerät steht noch. EIGENE VERLUSTE 0 VERLUSTE DES FEINDES 24 Weiter"
+PASS Knopf „Ausfall“ in der belagerten Stadt
+PASS aus_fallen: Lager mit Gerät vor dem Wall  {"seite":1,"geraet":["tow","ram","lad"],"netze":3,"ein":[[0,"",38,37],[0,"",38,37],[0,"",38,37],[1,"w",120,20],[1,"",110,40],[1,"",99,33],[1,"",110,40],[1,"w",120,40],[1,"w",120,33],[1,"w",120,40],[1,"w",120,40],[1,"",121,20]]}
+SCHLACHT aus_fallen {"sek":147,"phase":"ende","brennt":["tow","ram"],"erg":"niederlage","verl":[[0,"Garnison I",37,34,0,2],[0,"Garnison II",37,30,0,1],[0,"Garnison III",37,30,0,4],[1,"Hetairoi",20,20,0,0],[1,"Hypaspisten I",40,37,0,4],[1,"Kretische Bogenschützen I",33,33,0,1],[1,"Hypaspisten II",40,36,0,3],[1,"Phalangiten I",40,40,0,0],[1,"Kretische Bogenschützen II",33,33,0,0],[1,"Phalangiten II",40,40,0,0],[1,"Hypaspisten III",40,40,0,0],[1,"Leibwache des Krateros von Pella",20,20,0,9]]}
+PASS aus_fallen: Schlacht endet mit Bericht  "✕ Das Feuer brennt Verbrannt ist: Belagerungsturm Rammbock EIGENE VERLUSTE 48 VERLUSTE DES FEINDES 21 Weiter"
+PASS danach kein zweiter Ausfall
+PASS Berechnen zeigt den Bericht  "✕ Das Feuer brennt Die Wachen waren wach, aber nicht schnell genug. Sturmleitern EIGENE VERLUSTE 72 VERLUSTE DES FEINDES 43 Weiter"
+PASS keine Fehler  []
+13/13
+ENDE 0 nach 331 s
