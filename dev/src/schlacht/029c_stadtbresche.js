@@ -37,7 +37,7 @@ const SBR=WA&&!BU&&!WA.holz&&new URLSearchParams(location.search).get('bresche')
     for(let k=0;k<330;k++){const d=(zf()+zf()-1)*7.4,l=(zf()-.5)*2*(HW+1.2),weit=Math.abs(l)>HW*.68;lege(d,l,.1+Math.pow(zf(),2)*(weit?.42:.12),zw(.72,1.15),weit?-.05:-.09);}
     for(let k=0;k<340;k++){const p=k%3?[(zf()+zf()-1)*7,(zf()-.5)*2*(HW+1.6)]:[(k%2?1:-1)*zw(5,GRT?6.6:9),(zf()-.5)*2*(HW+2)],w=wp(q,p[0],p[1]);TRM.klotz(B,w[0],w[1]+hoch(p[0],p[1])+.03,w[2],zw(.07,.2),zw(.05,.12),zw(.07,.18),zw(.65,1.05));}
     /* Bruchsteine in Mauerfarbe dicht über den ganzen Kegel, in der Mitte klein genug zum Hinübersteigen */
-    for(let k=0;k<520;k++){const d=(zf()-.5)*(GRT?11.5:14),l=(zf()-.5)*2*(HW+1)*(1-Math.abs(d)/22),g=.17+Math.pow(zf(),2)*(Math.abs(l)>2.6?.34:.17);lege(d,l,g,zw(.62,1.2),.02,.55);}
+    for(let k=0;k<420;k++){const d=(zf()-.5)*(GRT?11.5:14),l=(zf()-.5)*2*(HW+1)*(1-Math.abs(d)/22),g=.17+Math.pow(zf(),2)*(Math.abs(l)>2.6?.34:.17);lege(d,l,g,zw(.62,1.2),.02,.55);}
     for(let k=0;k<34;k++){const sn=k%2?1:-1;lege((zf()-.5)*7,sn*(HW*.86+zf()*1.5),.34+zf()*.42,zw(.85,1.15),zf()*.55,.35);}   // große Quader an den Bruchkanten
     for(let k=0;k<13;k++)lege(3.2+zf()*5.6,(zf()-.5)*2*(HW+1.8),.36+zf()*.36,zw(.85,1.12),-.08,.3);   // weit hinausgerollte Blöcke
     /* Mauerbrocken: noch vermörtelte Lagen, schräg im Schutt */

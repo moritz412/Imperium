@@ -119,7 +119,6 @@ function ereignis(typ,x,z,verz){evZ[typ]=(evZ[typ]||0)+1;if(tonAn&&!(TON_ANTEIL[
 
 function einheitenAnlegen(){   // am Ende: Lagernde hinter dem Wall antreten lassen
   LAU=null;if(REG)regieAus();kinoNeu();finteNeu();
-  spielzeit=tickN=tickAcc=kiAcc=aufT_=umrT_=umT_=engUhr=0;   // jede Schlacht beginnt mit denselben Zählern: gleiche Saat, gleicher Verlauf (31.12.)
   verstLetzt[0]=verstLetzt[1]=-99;HALT[0]=HALT[1]=false;U.length=0;cHead.fill(-1);sCell.fill(-1);sSt.fill(S_WEG);sGen.fill(0);genTonSetzen();FK[0].s=FK[0].a=FK[1].s=FK[1].a=0;
   TRITT.leer();for(const k in zaehler)zaehler[k]=0;for(const k in G)G[k]=0;for(const k in evZ)evZ[k]=0;gA.fill(0);sAmmo.fill(0);fpLeer();
   NU=ROSTER.length;NA=NU*PRO;nachS=0;
