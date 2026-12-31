@@ -344,7 +344,7 @@ function attritionOf(a){const d=PROV_DEF[a.p],P=S.prov[a.p],F=feat(a.p),why=[];l
   if(a.st==='gewalt'){r+=0.03;why.push('Gewaltmarsch');}
   if(a.st==='belagern'){r+=0.02;why.push('Seuchen im Lager');}
   try{r=amkAttr(a,r);}catch(e){}
-  if(a.f==='horde')r*=0.5;
+  if(a.f==='horde')r*=0.5;if(r>0&&a.st!=='gewalt'&&fluNachschub(a))r*=0.5;
   if(r>0&&a.units&&genFx(a,'attr')){r*=1+genFx(a,'attr');}
   return{r,why};}
 function attritionRound(){const rep=[];for(const a of S.armies){const{r,why}=attritionOf(a);if(r<=0)continue;let lost=0;

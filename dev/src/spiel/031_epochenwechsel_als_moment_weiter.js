@@ -166,8 +166,8 @@ function income(f){
   const trade=tradeIncome(f),trib=tributeNet(f),sale=(S.fac[f].eco&&S.fac[f].eco.sale)||0,buy=(S.fac[f].eco&&S.fac[f].eco.buy)||0,loan=S.fac[f].loan?S.fac[f].loan.pay:0;
   const ez=isHumanP(f)&&!(S&&S.mp)?Math.round(tax*((dif().pl||1)-1)):0;// Leicht: +15 % Steuern für den Spieler
   const mono=monoIncome(f),priv=privIncome(f),post=postIncome(f),cred=lendIncome(f),aus=S.fac[f].expAlt||0,ein=S.fac[f].impPaid||0,kir=kirCost(f,tax),comp=compIncome(f),gk=goldCaravan(f),fx=featIncome(f),hort=hortCost(f,tax);
-  const stz=scenSold(f,upk);
-  return{tax,adm,upk,stz,hof,trade,trib,sale,buy,aus,ein,loan,ez,mono,priv,post,cred,kir,comp,gk,fx,hort,net:aus-ein+stz+fx+gk+comp-hort-kir+cred+post+mono+priv+tax-adm+ez-upk-hof+trade+trib+sale-buy-loan};
+  const stz=scenSold(f,upk),see=meerZoll(f,tax);
+  return{see,tax,adm,upk,stz,hof,trade,trib,sale,buy,aus,ein,loan,ez,mono,priv,post,cred,kir,comp,gk,fx,hort,net:see+aus-ein+stz+fx+gk+comp-hort-kir+cred+post+mono+priv+tax-adm+ez-upk-hof+trade+trib+sale-buy-loan};
 }
 // Haushalt gebündelt: 6 Gruppen mit Summe, Einzelposten aufklappbar (Rechnung unverändert)
 // Haushaltsgruppen (für Schatzkammer und Einzelposten)
@@ -179,7 +179,7 @@ function budgetGroups(f,I){const fm=v=>Math.round(v).toLocaleString('de-DE');
   let hc=0,fu=0,tu=0;try{hc=hofCost(f);fu=fleetUpk(f);tu=trossUpk(f);}catch(e){}
   const G=[
    ['💰','Steuern und Verwaltung',[['Steuern',I.tax-al],['Altepetl-Tribut (Kakao, Mäntel, Federn)',al],['Bonus Schwierigkeit „Leicht“ (+15 % Steuern)',I.ez],['Verwaltungslast ('+provsOf(f).length+' Orte: ab '+(ADM_FREE+1)+' kostet jede weitere 0,8 % der Steuern, höchstens '+Math.round(admMax(f)*100)+' %; jetzt '+Math.round(admRate(f)*1000)/10+' %)',-I.adm],['Sold aus Heimat und Hausschatz (Geschichte)',I.stz],['Verwahrung des Schatzes (5 % über '+fm(hortCap())+', 12 % über '+fm(2*hortCap())+', 20 % über '+fm(4*hortCap())+' Gold, höchstens '+Math.round(HORT_MAX*100)+' % der Steuern)',-I.hort]]],
-   ['⚖','Handel und Waren',[['Handelsverträge',I.trade],['Ausfuhr an Handelspartner',I.aus],['Einfuhr von Handelspartnern',-I.ein],['Verkauf vom Markt (volle Lager)',I.sale],['Monopolrente',I.mono],['Handelsposten',I.post],['Kompanie und Dividenden',I.comp],['Goldkarawanen',I.gk],['Faktoreien und Seehandel',I.fx],['Zunftabgaben',I.priv],['Getreidekauf',-I.buy]]],
+   ['⚖','Handel und Waren',[['Handelsverträge',I.trade],['Ausfuhr an Handelspartner',I.aus],['Einfuhr von Handelspartnern',-I.ein],['Verkauf vom Markt (volle Lager)',I.sale],['Monopolrente',I.mono],['Handelsposten',I.post],['Kompanie und Dividenden',I.comp],['Goldkarawanen',I.gk],['Faktoreien und Seehandel',I.fx],['Zoll beherrschter Meere',I.see],['Zunftabgaben',I.priv],['Getreidekauf',-I.buy]]],
    ['🏺','Tribut und Vasallen',[['Tribut aus Verträgen',T.dip||0],['Vasallenabgaben',T.vas||0],['Tributgesandtschaften (Gegengeschenke)',T.tri||0]]],
    ['⚔','Heer (Sold)',armyRows.length?armyRows:[['Sold der Heere',-I.upk]]],
    ['👑','Hof, Flotte und Kirche',[['Ämter und Statthalter',-hc],['Flotte',-fu],['Tross',-tu],['Kirche und Orden',-I.kir]]],

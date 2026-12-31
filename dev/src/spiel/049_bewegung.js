@@ -16,10 +16,10 @@ function riverXraw(i,j){if(i==null||j==null||i===j)return false;if(!RIVX){RIVX=n
     for(let a=0;a<PROV_DEF.length;a++){if(!ADJ[a]||!CAP[a])continue;for(const b of ADJ[a]){if(b<=a||isSeaLink(a,b)||!CAP[b])continue;const A=CAP[a],B=CAP[b];
       if(R.some(P=>P.some((p,k)=>k>0&&segX(A.x,A.z,B.x,B.z,P[k-1][0],P[k-1][1],p[0],p[1]))))RIVX.add(a*4096+b);}}}
   return RIVX.has(Math.min(i,j)*4096+Math.max(i,j));}
-function riverCost(i,j){return Math.min(roadLv(i),roadLv(j))>=2?8:25;}
+function riverCost(i,j){return Math.min(roadLv(i),roadLv(j))>=2?8:fluBreit(i,j)?32:25;}
 function riverDef(a,ti){return!!(a&&a.p!=null&&a.p!==ti&&!a._land&&ADJ[a.p]&&ADJ[a.p].has(ti)&&!isSeaLink(a.p,ti)&&riverX(a.p,ti));}
 function stepCost(a,i,j){if(isSeaLink(i,j)&&seaBlocked(a.f,i,j))return 9999;if(isSeaLink(i,j))return OCEAN_SET.has(Math.min(i,j)+'-'+Math.max(i,j))?OCEAN_COST:SEA_COST;let c=TER[pter(j)].c;try{if(a.rz&&raidKind(a.f)==='see'&&feat(i).river&&feat(j).river)c*=0.5;}catch(e){}// v201: Wikinger fahren auf Raubzug mit den Langschiffen flussaufwärts – ohne Hafen und Flotte, halbe Marschkosten
-  if(S.prov[i].owner===a.f&&S.prov[j].owner===a.f){if(hasTech(a.f,'roads'))c*=0.7;c=Math.round(c*(1-[0,0.15,0.3,0.4][Math.min(roadLv(i),roadLv(j))]));}if(riverX(i,j))c+=riverCost(i,j);try{c=amkStep(a,i,j,c);}catch(e){}return c;}
+  if(S.prov[i].owner===a.f&&S.prov[j].owner===a.f){if(hasTech(a.f,'roads'))c*=0.7;c=Math.round(c*(1-[0,0.15,0.3,0.4][Math.min(roadLv(i),roadLv(j))]));}if(riverX(i,j))c+=riverCost(i,j);c=fluSchritt(i,j,c);try{c=amkStep(a,i,j,c);}catch(e){}return c;}
 function hasAcc(f,o){return o!==f&&o!=='frei'&&o!=='horde'&&!!S.dip[dkey(f,o)]&&dip(f,o).acc>S.turn&&!atWar(f,o);}
 function passOk(f,j){const o=S.prov[j].owner;return o===f||(o!=='frei'&&o!=='horde'&&(isAlly(f,o)||hasAcc(f,o)));}
 function isNeutralFor(f,j){const o=S.prov[j].owner;return o!==f&&o!=='frei'&&o!=='horde'&&!isAlly(f,o)&&!atWar(f,o)&&!hasAcc(f,o);}

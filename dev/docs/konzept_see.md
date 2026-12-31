@@ -27,3 +27,6 @@ Grundsatz: ergänzen, nicht ersetzen. Kein zusätzliches Klein-Klein, keine Auto
 - **Renaissance (`?ep=3`, `RE`, `renner()`):** „Vor Lepanto“, Venedig gegen Osmanen. Fünf Buggeschütze nur nach vorn (`bugsalve`, 24 s laden), Musketen, dann Entern. KI gegen KI 4 zu 2 für Venedig. Test `see3_t`.
 - **Ostasien (`?ep=5`, `OA`):** „Vor Hansando“, Panokseon und zwei Schildkrötenschiffe (`u.geo`) gegen Atakebune. Breitseiten je Seite (`flanke`), Korea lädt 15 s, Japan 30 s und entert stärker. KI gegen KI 4 zu 1 für Korea, Dauer 4 bis 6 min. Test `see5_t`.
 - **Schnittstelle zur Kampagne vorbereitet (24.12.):** `window.SEE_AUFTRAG` (Ort, Schiffe mit Namen, Mannschaft, Rumpf, Mut; 1 bis 10 je Seite), Ergebnis per `postMessage`. Noch nicht an die Karte angeschlossen, wartet auf Moritz’ Urteil. Test `see_auftrag_t`.
+
+## Seegebiete im freien Spiel (31.12.2026, Zweig `seefluss`)
+27 Meere (`MEERE` in 124). Herr wird, wer dort einen Hafen und zwei Runden lang die stärkste Flotte hat (2 bis 4 Schiffe nach Zahl der Häfen). Wirkung: Zoll bis 5 % der Steuern, eigene Überfahrten frei, die der Kriegsgegner zu, weniger Überfälle auf Handelswege. Befehl „Streife“ (`fl.str`), auf Wunsch mit Hafensperre. Die KI schickt müßige Flotten ab zwei Schiffen auf Streife.
