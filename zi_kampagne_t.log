@@ -1,0 +1,10 @@
+PASS Sturm: kein Merker
+PASS nicht erobert: kein Merker
+PASS Halten: Merker und Meldung
+PASS Stadtseite nennt die Zitadelle: Sie ergibt sich in 3 Runden
+PASS nach zwei Runden noch eingeschlossen
+PASS nach drei Runden gefallen
+PASS Besitzerwechsel löscht den Merker
+PASS Rundenwechsel zählt mit (siegeRound)
+PASS keine Seitenfehler
+ENDE 0 nach 37 s
