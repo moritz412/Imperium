@@ -1,0 +1,4 @@
+ERG frei:0 n=24 angreifer_siegt=13 abgewiesen=11 offen=0 quote=54% (Verteidiger Seite1: 7/12, Seite0: 6/12) seite0_siegt=13 rest_angr=21 rest_vert=18 sek=247 stuecke=0 breschen=0 rechenzeit=88s
+ERG frei:3 n=24 angreifer_siegt=13 abgewiesen=11 offen=0 quote=54% (Verteidiger Seite1: 8/12, Seite0: 5/12) seite0_siegt=15 rest_angr=15 rest_vert=16 sek=194 stuecke=0 breschen=0 rechenzeit=82s
+ERG frei:4 n=24 angreifer_siegt=14 abgewiesen=10 offen=0 quote=58% (Verteidiger Seite1: 6/12, Seite0: 8/12) seite0_siegt=10 rest_angr=19 rest_vert=14 sek=233 stuecke=0 breschen=0 rechenzeit=82s
+ENDE 0 nach 253 s
