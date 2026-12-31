@@ -27,15 +27,15 @@ const TRM=(()=>{
     const L=(je[2.25]&&(!je[2]||je[2.25][3]>je[2][3]))?2.25:2,e=je[L]||[1,.95,.85,1];st={mat:m.material,L,tint:[e[0]/e[3],e[1]/e[3],e[2]/e[3]]};STOFF.set(m,st);return st;}
   /* Netz im Mauerstoff: B.C ist die Helligkeit je Ecke, die Bilder liegen im Maßstab der Mauer. Schicht 5 = Erde (Mörtelstaub, Füllboden) */
   function mauerNetz(B,st,schatten){const n=B.P.length/3,U=new Float32Array(n*3),C=new Float32Array(n*3);
-    for(let i=0;i<n;i++){const x=B.P[i*3],y=B.P[i*3+1],z=B.P[i*3+2],f=i-i%3,ax=Math.abs(B.N[f*3]),ay=Math.abs(B.N[f*3+1]),az=Math.abs(B.N[f*3+2]),erd=B.L[i]===5,s=erd?3:2.1;
+    for(let i=0;i<n;i++){const x=B.P[i*3],y=B.P[i*3+1],z=B.P[i*3+2],f=i-i%3,ax=Math.abs(B.N[f*3]),ay=Math.abs(B.N[f*3+1]),az=Math.abs(B.N[f*3+2]),erd=B.L[i]===5,s=erd?3:B.L[i]===6?8.5:2.1;   // 6: Bruchstein, ein Block zeigt kaum Fugen
       U[i*3]=(ay>.7?x:ax>az?z:x)/s;U[i*3+1]=(ay>.7?z:y)/s;U[i*3+2]=erd?5:st.L;for(let k=0;k<3;k++)C[i*3+k]=B.C[i*3+k]*st.tint[k];}
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(B.P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(B.N,3));g.setAttribute('aU',new THREE.BufferAttribute(U,3));g.setAttribute('color',new THREE.BufferAttribute(C,3));g.computeBoundingSphere();
     const m=new THREE.Mesh(g,st.mat);m.castShadow=schatten!==false;m.receiveShadow=true;m.userData.sonne=0;return m;}
   /* behauener oder gebrochener Stein: Quader mit verzogenen Ecken */
   const KF=[[0,1,3,2],[5,4,6,7],[4,0,2,6],[1,5,7,3],[2,3,7,6],[4,5,1,0]];
-  function klotz(B,x,y,z,sx,sy,sz,hell,kipp){const k=kipp==null?.5:kipp,q=new THREE.Quaternion().setFromEuler(_e.set(zw(-k,k),zw(0,6.28),zw(-k,k),'YXZ')),o=new THREE.Vector3(x,y,z),V=[];
-    for(let i=0;i<8;i++)V.push(new THREE.Vector3(((i&1)-.5)*sx*zw(.72,1.18),(((i>>1)&1)-.5)*sy*zw(.72,1.18),(((i>>2)&1)-.5)*sz*zw(.72,1.18)).applyQuaternion(q).add(o));
-    for(const f of KF)for(const t of[[f[0],f[2],f[1]],[f[0],f[3],f[2]]]){const v=t.map(i=>V[i]);_a.subVectors(v[1],v[0]);_b.subVectors(v[2],v[0]);_a.cross(_b).normalize();for(const p of v){B.P.push(p.x,p.y,p.z);B.N.push(_a.x,_a.y,_a.z);B.C.push(hell,hell,hell);B.L.push(B.lag);}}}
+  function klotz(B,x,y,z,sx,sy,sz,hell,kipp){const k=kipp==null?.5:kipp,[a0,a1]=B.lag===6?[.92,1.08]:[.72,1.18],q=new THREE.Quaternion().setFromEuler(_e.set(zw(-k,k),zw(0,6.28),zw(-k,k),'YXZ')),o=new THREE.Vector3(x,y,z),V=[];
+    for(let i=0;i<8;i++)V.push(new THREE.Vector3(((i&1)-.5)*sx*zw(a0,a1),(((i>>1)&1)-.5)*sy*zw(a0,a1),(((i>>2)&1)-.5)*sz*zw(a0,a1)).applyQuaternion(q).add(o));
+    for(const f of KF)for(const t of[[f[0],f[2],f[1]],[f[0],f[3],f[2]]]){const v=t.map(i=>V[i]);if(B.lag===6){_a.subVectors(V[f[2]],V[f[0]]);_b.subVectors(V[f[1]],V[f[3]]);}else{_a.subVectors(v[1],v[0]);_b.subVectors(v[2],v[0]);}_a.cross(_b).normalize();/* Bruchstein: eine Fläche je Seite, kein Knick wie gefaltetes Papier */for(const p of v){B.P.push(p.x,p.y,p.z);B.N.push(_a.x,_a.y,_a.z);B.C.push(hell,hell,hell);B.L.push(B.lag);}}}
   /* weiche Fläche aus einem Punktgitter (Zeile j, Spalte i); null = Loch. hell(i,j) je Ecke */
   function gitter(B,Q,nu,nv,hell){const N=Q.map(()=>new THREE.Vector3()),T=[];
     for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const a=j*(nu+1)+i,b=a+1,c=a+nu+1,d=c+1;for(const t of[[a,c,b],[b,c,d]]){if(t.some(k=>!Q[k]))continue;const[p,q,r]=t.map(k=>Q[k]);_a.set(q[0]-p[0],q[1]-p[1],q[2]-p[2]);_b.set(r[0]-p[0],r[1]-p[1],r[2]-p[2]);_a.cross(_b);if(_a.y<0){_a.negate();t.reverse();}for(const k of t)N[k].add(_a);T.push(t);}}

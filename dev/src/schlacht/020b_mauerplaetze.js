@@ -32,7 +32,14 @@ const MP=(()=>{let box=null;const K=new Map(),_p=new THREE.Vector3();
           {const u=re*(n/2-1.1)*lauf,c=holz?[.6,.48,.36]:[.62,.6,.55];if(ENGE_AN)k.kasten(mat,u-1.1*lauf-.35,h-.14,.7,u+1.1*lauf+.35,h+.01,1.75,c);}   // Tritt hinüber zum Gang
           if(holz)for(const s of[-.72,.72])for(let i=2;i<n;i+=4){const u=re*(i+.5-n/2)*lauf;k.kasten(mat,u-.08,-.5,s-.08,u+.08,(i+1)*h/n,s+.08,[.5,.4,.3]);}});
         T.R.push({q,a,b:k.zahl(),weg:false});}
-      const m=k.netz();m.castShadow=m.receiveShadow=true;scene.add(m);T.m=m;}catch(e){console.warn('Aufgänge',e);}}
+      const m=k.netz();if(!holz&&WA.stein)wieMauer(m,WA.stein);m.castShadow=m.receiveShadow=true;scene.add(m);T.m=m;}catch(e){console.warn('Aufgänge',e);}}
+  /* Stein-Aufgänge: Atlas, Farbe und Steinmaß (8,6 m je Kachel) wie die Stadtmauer; jedes Dreieck bleibt ohne Verzerrung in der Kachel, unterhalb ihrer Regenspuren */
+  function wieMauer(m,S){const g=m.geometry.index?m.geometry.toNonIndexed():m.geometry,P=g.attributes.position.array,n=P.length/3,U=new Float32Array(n*2),C=new Float32Array(n*3),N=new Float32Array(n*3),M=8.6,a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3();
+    for(let f=0;f<n;f+=3){a.set(P[f*3+3]-P[f*3],P[f*3+4]-P[f*3+1],P[f*3+5]-P[f*3+2]);b.set(P[f*3+6]-P[f*3],P[f*3+7]-P[f*3+1],P[f*3+8]-P[f*3+2]);c.crossVectors(a,b).normalize();
+      const oben=Math.abs(c.y)>.7,q=Math.hypot(c.x,c.z)||1,uv=[0,1,2].map(i=>{const x=P[(f+i)*3],y=P[(f+i)*3+1],z=P[(f+i)*3+2];return oben?[x/M,z/M]:[(x*c.z-z*c.x)/q/M,y/M];});
+      for(const[k,max]of[[0,1],[1,.62]]){const lo=Math.min(...uv.map(v=>v[k])),hi=Math.max(...uv.map(v=>v[k])),weite=hi-lo,ab=Math.min(Math.max(0,max-weite),((lo%max)+max)%max);for(const v of uv)v[k]=v[k]-lo+ab;}
+      for(let i=0;i<3;i++){const v=f+i;U[v*2]=.25*Math.min(1,uv[i][0]);U[v*2+1]=.25*Math.min(1,uv[i][1]);C.set([S.farbe[0]*.86,S.farbe[1]*.85,S.farbe[2]*.83],v*3);N.set([c.x,c.y,c.z],v*3);}}
+    for(const k of Object.keys(g.attributes))if(k!=='position')g.deleteAttribute(k);g.setAttribute('uv',new THREE.BufferAttribute(U,2));g.setAttribute('color',new THREE.BufferAttribute(C,3));g.setAttribute('normal',new THREE.BufferAttribute(N,3));m.geometry=g;m.material=S.mat;}
   /* Burg: je Abschnitt eine Leiter an der Hofseite, dieselben Maße wie der Weg der Männer (aufgang in 017e) */
   function leitern(){const k=HAUS.kit;try{k.material();k.beginn();for(const q of WA.L){if(!q.wehr||q.nurBr)continue;const A=aufgang(q),a=k.zahl(),y=H(A.fx,A.fz),h=A.y-y;if(h<1)continue;const lg=Math.hypot(h+.9,1.5*(h+.9)/h),c=[.62,.5,.38];
         k.wo(A.fx,y,A.fz,qf(q),()=>k.rein(new THREE.Matrix4().makeRotationX(Math.atan2(1.5,h)),()=>{for(const m of[-.42,.42])for(const s of[-.26,.26])k.kasten('holz',m+s-.045,-.2,-.05,m+s+.045,lg,.05,c);for(const m of[-.42,.42])for(let i=.25;i<lg-.1;i+=.3)k.kasten('holz',m-.26,i-.025,-.03,m+.26,i+.025,.03,[.7,.57,.43]);}));T.R.push({q,a,b:k.zahl(),weg:false});}
