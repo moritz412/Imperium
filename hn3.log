@@ -1,0 +1,149 @@
+INFO Lauf 1 Start  {"turn":1,"t0":1,"year":-219,"gold":320,"net":62,"men":790,"units":10}
+Runde | Jahr | Schritt | Gold (Bilanz) | Männer/Einheiten @Ort | Gunst Kelten | Provinzen | Aktion
+R 1 | 219 v | S0 | 402 (+83) | 661/10E @edetaner | G- K- | 9P | Sagunt → edetaner
+R 2 | 219 v | S0 | 443 (+87) | 711/10E @edetaner | G- K- | 9P | Belagerung edetaner 1/2
+R 3 | 219 v | S1 | 863 (+108) | 740/10E @edetaner | G- K- | 10P | Sturm edetaner berechnen (Besitz: karthago)
+R 4 | 218 v | S1 | 980 (+114) | 776/10E @ilerkavonen | G- K- | 11P | Ebro/Pyrenäen → ilerkavonen
+R 5 | 218 v | S1 | 1112 (+126) | 787/10E @ilergeten | G- K- | 12P | Ebro/Pyrenäen → ilergeten
+R 6 | 218 v | S2 | 1645 (+174) | 752/10E @vasconen | G- K- | 13P | Ebro/Pyrenäen → vasconen
+R 7 | 218 v | S2 | 1808 (+155) | 784/10E @tolosa | G- K- | 14P | Rhone → tolosa
+R 8 | 217 v | S2 | 1951 (+137) | 722/10E @arverner | G- K- | 12P | Rhone → arverner
+R 9 | 217 v | S2 | 1722 (+142) | 769/10E @arverner | G- K- | 12P | Sturm arverner berechnen (Besitz: karthago)
+R10 | 217 v | S2 | 1787 (+149) | 790/10E @arverner | G- K- | 11P | Rhone → arverner
+R11 | 217 v | S2 | 1803 (+109) | 790/10E @allobroger | G- K- | 10P | Rhone → allobroger
+R12 | 216 v | S3 | 2095 (+94) | 790/10E @allobroger | G- K- | 11P | Sturm allobroger nichts (Besitz: frei)
+R13 | 216 v | S3 | 2220 (+121) | 674/10E @salasser PASS | G- K- | 9P | Pass → salasser
+R14 | 216 v | S3 | 2343 (+132) | 503/10E @salasser PASS | G- K- | 9P | im Pass
+R15 | 216 v | S4 | 2670 (+148) | 396/10E @insubrien | G- K35 | 10P | im Pass
+R16 | 215 v | S4 | 2806 (+134) | 251/9E @insubrien | G- K35 | 10P | Kelten → insubrien
+R17 | 215 v | S4 | 2786 (+179) | 199/7E @insubrien | G- K35 | 10P | rekr1; Kelten → insubrien
+R18 | 215 v | S4 | 2800 (+194) | 560/9E @insubrien | G- K65 | 10P | rekr2; Kelten → insubrien
+R19 | 215 v | S4 | 2877 (+121) | 189/6E @raetien | G- K65 | 8P | rekr1; Kelten → insubrien
+R20 | 214 v | S4 | 3000 (+121) | 232/6E @raetien | G- K80 | 8P | Kelten → raetien
+R21 | 214 v | S4 | 3089 (+145) | 20/1E @raetien | G- K80 | 7P | Kelten → raetien
+R22 | 214 v | S4 | 3240 (+150) | 25/1E @raetien | G- K95 | 7P | Kelten → raetien
+R23 | 214 v | S4 | 3294 (+133) | 149/2E @raetien | G- K95 | 7P | Kelten → raetien
+R24 | 213 v | S4 | 3375 (+129) | 213/3E @raetien | G- K95 | 7P | Kelten → raetien
+R25 | 213 v | S4 | 3506 (+126) | 217/3E @raetien | G- K90 | 7P | Kelten → raetien
+R26 | 213 v | S4 | 3565 (+132) | 221/3E @raetien | G- K85 | 7P | Kelten → raetien
+R27 | 213 v | S4 | 3691 (+114) | 224/3E @raetien | G- K80 | 7P | Kelten → raetien
+R28 | 212 v | S4 | 3778 (+122) | 348/4E @raetien | G- K75 | 7P | Kelten → raetien
+R29 | 212 v | S4 | 3897 (+118) | 352/4E @suebi | G- K70 | 7P | Kelten → raetien
+R30 | 212 v | S4 | 4016 (+124) | 356/4E @suebi | G- K65 | 7P | Kelten → suebi
+R31 | 212 v | S4 | 4133 (+111) | 358/4E @suebi | G- K60 | 7P | Kelten → suebi
+R32 | 211 v | S4 | 4218 (+85) | 360/4E @suebi | G- K55 | 7P | Kelten → suebi
+R33 | 211 v | S4 | 4301 (+82) | 360/4E @suebi | G- K50 | 7P | Kelten → suebi
+R34 | 211 v | S4 | 4514 (+126) | 182/4E @suebi | G- K45 | 7P | Kelten → suebi
+R35 | 211 v | S4 | 4560 (+152) | 202/4E @suebi | G- K40 | 7P | Kelten → suebi
+R36 | 210 v | S4 | 4630 (+173) | 0/0E @- | G- K35 | 6P | Kelten → suebi
+R37 | 210 v | S4 | 4778 (+148) | 0/0E @- | G- K35 | 6P | Heer des Helden fehlt; Over=false 
+ABBRUCH: Heer des Helden fehlt; Over=false 
+INFO Lauf 1: Schritt -> erste Runde  {"0":1,"1":3,"2":6,"3":12,"4":15}
+INFO Lauf 1: Sagunt gefallen in Runde / Ankunft Poebene / Cannae  {"sagunt":3,"ankunft":{"t":15,"men":316,"men0":688,"pct":46,"ele":3,"ele0":3,"r":"kurz","dur":2,"to":15,"kamp":"In Insubrien schlägt das Heer die Verteidiger und setzt sich fest. Insubrische Krieger kämpften an deiner Seite."},"can_start":null,"can_ende":null}
+ok-kein-Befund Lauf 1: Sagunt nicht vor Runde 3  {"runde":3}
+BEFUND Lauf 1: Ankunft Poebene Runde 9–12 mit 40–60 % der Männer  {"t":15,"men":316,"men0":688,"pct":46,"ele":3,"ele0":3,"r":"kurz","dur":2,"to":15,"kamp":"In Insubrien schlägt das Heer die Verteidiger und setzt sich fest. Insubrische Krieger kämpften an deiner Seite."}
+INFO Lauf 1: Jahr je 8 Runden  [[1,-219],[9,-217],[17,-215],[25,-213],[33,-211]]
+ok-kein-Befund Lauf 1: Gold nach 10 Runden > 0  {"gold":1787,"net":149}
+INFO Lauf 1: mittlere Bilanz in Italien (Schritte 4–8), Minimum Gold  {"bilanz":133,"n":23,"minGold":402}
+ok-kein-Befund Lauf 1: Bilanz in Italien dauerhaft negativ (Gold fällt unter 0)  {"minGold":402,"avg":133}
+BEFUND Lauf 1: Pingpong (Provinz > 2 Besitzerwechsel im Lauf)  [["ligurien",[[2,"frei","rom"],[4,"rom","frei"],[13,"frei","rom"],[35,"rom","frei"]]],["insubrien",[[15,"frei","karthago"],[19,"karthago","rom"],[35,"rom","frei"]]],["narbo",[[4,"frei","massilia"],[23,"massilia","keltiberer"],[30,"keltiberer","massilia"]]],["tolosa",[[7,"frei","karthago"],[9,"karthago","frei"],[10,"frei","massilia"],[21,"massilia","keltiberer"],[27,"keltiberer","arverner"]]],["vasconen",[[6,"frei","karthago"],[8,"karthago","frei"],[17,"frei","keltiberer"],[30,"keltiberer","rom"]]],["vocontier",[[1,"frei","arverner"],[25,"arverner","keltiberer"],[28,"keltiberer","massilia"]]]]
+INFO Lauf 1: Besitzwechsel je Provinz (alle)  [["ligurien",4],["taurini",1],["insubrien",3],["cenomanen",2],["aemilia",1],["venetien",1],["gaetulien",1],["emporia",1],["kyrenaika",1],["marmarika",2],["phazania",2],["narbo",3],["tolosa",5],["allobroger",2],["seealpen",1],["vasconen",4],["arverner",2],["haeduer",1],["sequaner",1],["aquitanien",2],["santonen",1],["piktonen",1],["treverer",2],["tarraco",1],["ilergeten",2],["edetaner",2],["contestaner",2],["carpetaner",1],["belli",1],["vettonen",1],["gallaecia",1],["asturer",1],["kantabrer",2],["vaccaeer",2],["bracarer",1],["mandubier",1],["lingonen",2],["eburonen",1],["salasser",1],["segusiner",2],["vocontier",3],["ilerkavonen",2]]
+BEFUND Lauf 1: Fenster ohne Knopf (blockiert)  [{"r":3,"h2":"Saguntum ist gefallen","t":"✕ Eroberung Saguntum ist gefallen Edetaner · 219 v. Chr. Was geschieht mit der Stadt? Besetzen Die Stadt bleibt, wie sie ist. Unruhe wie gewohnt. Plündern · +84"},{"r":4,"h2":"Dertosa ist gefallen","t":"✕ Eroberung Dertosa ist gefallen Ilerkavonen · 218 v. Chr. Was geschieht mit der Stadt? Besetzen Die Stadt bleibt, wie sie ist. Unruhe wie gewohnt. Plündern · +"},{"r":5,"h2":"Ilerda ist gefallen","t":"✕ Eroberung Ilerda ist gefallen Ilergeten · 218 v. Chr. Was geschieht mit der Stadt? Besetzen Die Stadt bleibt, wie sie ist. Unruhe wie gewohnt. Plündern · +70 "}]
+INFO Lauf 1: Ende  {"runden":37,"letzterSchritt":4,"scen":{"over":true,"res":"lose","why":"Hannibal Barkas ist gefallen.","turn":37}}
+INFO Lauf 1: Runden je Schritt  [[0,2],[1,3],[2,6],[3,3],[4,23]]
+ok-kein-Befund Lauf 1: Schritt dauert > 25 Runden (Stillstand)  []
+Ereignisfenster (Runde | Jahr | Kopfzeile | Titel | Optionen | Wahl):
+  R0 | 219 v. Chr. |  | Sieg bei Saguntum | 1 | Weiter (Standard)
+  R1 | 219 v. Chr. | Geschichte · Der Beginn 🔊 Vor | Hannibal: Über die Alpen | 1 | Weiter (erste Option)
+  R1 | 219 v. Chr. | Akt I · Sagunt | Sagunt ist eingeschlossen | 1 | Weiter (erste Option)
+  R2 |  | Erzfeind | Römische Republik | 2 | Weiter (Standard)
+  R2 | 219 v. Chr. | Ereignis | Heiratsangebot aus Lusitaner | 2 | Mitgift zahlen und annehmen (erste Option)
+  R2 | 219 v. Chr. |  | Sieg bei Saguntum | 1 | Weiter (Standard)
+  R3 |  | Erzfeind | Römische Republik | 3 | Weiter (Standard)
+  R3 | 219 v. Chr. | Geschichte · Schritt 2 von 10  | Akt I · Über Ebro und Pyrenäen | 1 | Weiter (erste Option)
+  R3 | 219 v. Chr. |  | Sieg bei Dertosa | 1 | Weiter (Standard)
+  R4 |  |  | Eine Gesandtschaft | 4 | Annehmen (Standard)
+  R4 | 218 v. Chr. |  | Sieg bei Ilerda | 1 | Weiter (Standard)
+  R5 |  |  | Aufstieg: Königin von Hispanien | 1 | Weiter (Standard)
+  R5 |  |  | Eine Gesandtschaft | 4 | Annehmen (Standard)
+  R5 | 218 v. Chr. | Akt I · Über die Pyrenäen | Wer bleibt in Hispanien? | 3 | Alle ziehen mit (alle)
+  R5 | 218 v. Chr. |  | Sieg bei Lapurdum | 1 | Weiter (Standard)
+  R6 | 218 v. Chr. | Geschichte · Schritt 3 von 10  | Akt I · Die Rhone | 1 | Weiter (erste Option)
+  R6 |  |  | Eine Gesandtschaft | 4 | Annehmen (Standard)
+  R6 | 218 v. Chr. |  | Sieg bei Tolosa | 1 | Weiter (Standard)
+  R7 | 218 v. Chr. |  | Sieg bei Gergovia | 1 | Weiter (Standard)
+  R8 | 217 v. Chr. | Meldung · Verlust | Ilerda ist gefallen | 2 | Weiter (Standard)
+  R8 | 217 v. Chr. | Akt I · Rom im Rücken | Ilerda fällt an Rom | 1 | Weiter (erste Option)
+  R8 | 217 v. Chr. |  | Sieg bei Gergovia | 1 | Weiter (Standard)
+  R9 |  |  |  | 2 | Wiederaufbau bezahlen (erste Option)
+  R9 |  |  |  | 2 | Flöße bauen (erste Option)
+  R10 |  |  |  | 2 | Weiter (Standard)
+  R10 |  |  |  | 2 | Schutzgeld zahlen (erste Option)
+  R10 |  |  |  | 5 | Belagern (Standard)
+  R11 |  |  |  | 2 | Weiter (Standard)
+  R11 |  |  |  | 2 | Befördern (erste Option)
+  R11 |  |  |  | 3 | Berechnen (Standard)
+  R11 |  |  |  | 1 | Weiter (Standard)
+  R12 |  |  |  | 3 | Weiter (Standard)
+  R12 |  |  |  | 1 | Weiter (erste Option)
+  R12 |  |  |  | 4 | Annehmen (Standard)
+  R12 |  |  |  | 3 | Der kurze, steile Weg (erste Option)
+  R12 |  |  |  | 5 | Belagern (Standard)
+  R13 |  |  |  | 2 | Weiter (Standard)
+  R13 |  |  |  | 2 | Ihm vertrauen (erste Option)
+  R14 |  |  |  | 1 | Weiter (erste Option)
+  R14 |  |  |  | 4 | Annehmen (Standard)
+  R15 |  |  |  | 1 | Weiter (erste Option)
+  R15 |  |  |  | 1 | Weiter (erste Option)
+  R15 |  |  |  | 3 | Berechnen (Standard)
+  R15 |  |  |  | 1 | Weiter (Standard)
+  R17 |  |  |  | 2 | Den Markt bezahlen (erste Option)
+  R18 |  |  |  | 2 | Schriften studieren (erste Option)
+  R19 |  |  |  | 2 | Weiter (Standard)
+  R19 |  |  |  | 2 | Weiter (Standard)
+  R21 |  |  |  | 2 | Weiter (Standard)
+  R21 |  |  |  | 4 | Annehmen (Standard)
+  R23 |  |  |  | 2 | Die besten Ärzte holen (erste Option)
+  R24 |  |  |  | 2 | Zugeständnisse machen (erste Option)
+  R25 |  |  |  | 3 | Ins Feldlager (erste Option)
+  R26 |  |  |  | 2 | Wiederaufbau bezahlen (erste Option)
+  R26 |  |  |  | 4 | Annehmen (Standard)
+  R28 |  |  |  | 2 | Fördern (erste Option)
+  R29 |  |  |  | 3 | Frieden auf dem bisherigen Sta (erste Option)
+  R29 |  |  |  | 2 | Nicht angreifen (Standard)
+  R30 |  |  |  | 2 | Beitreten (erste Option)
+  R30 |  |  |  | 2 | Nicht angreifen (Standard)
+  R31 |  |  |  | 4 | Annehmen (Standard)
+  R31 |  |  |  | 2 | Nicht angreifen (Standard)
+  R32 |  |  |  | 2 | Weiter (Standard)
+  R32 |  |  |  | 2 | Schriften studieren (erste Option)
+  R32 |  |  |  | 2 | Nicht angreifen (Standard)
+  R34 |  |  |  | 3 | Weiter (Standard)
+  R34 |  |  |  | 4 | Annehmen (Standard)
+  R35 |  |  |  | 3 | Großzügig spenden (erste Option)
+  R35 |  |  |  | 2 | Nicht angreifen (Standard)
+  R35 |  |  |  | 3 | Berechnen (Standard)
+  R35 |  |  |  | 1 | Weiter (Standard)
+  R36 |  |  |  | 2 | Weiter (Standard)
+  R36 |  |  |  | 2 | Quarantäne verhängen (erste Option)
+  R37 |  |  |  | 4 | Das Buch des Reiches (erste Option)
+ok-kein-Befund Lauf 1: Warnungen aus Hannibal-Bausteinen  []
+INFO Abkürzungstest (Rom-Tor, Seeweg, Sagunt sofort)  {"romGate":{"gate":true,"shown":true,"t":""},"sea":["apulien:gesperrt","kampanien:gesperrt","etrurien:gesperrt","lukanien:gesperrt"],"sagRunde":8,"siege":null,"krieg":true,"krT":1,"kelt":["insubrien:rom","aemilia:rom","cenomanen:frei","taurini:frei"],"step":1,"ev":["","","","","","","","","",""]}
+ok-kein-Befund Abkürzung: Sagunt vor Runde 3 gefallen  8
+PASS Abkürzung: Seeweg nach Italien gesperrt (außer nach Akt IV)  ["apulien:gesperrt","kampanien:gesperrt","etrurien:gesperrt","lukanien:gesperrt"]
+PASS Abkürzung: Angriff auf Rom in Akt I fragt zurück (Tor mit Fenster)  {"gate":true,"shown":true,"t":""}
+INFO Stillstand passiv (30 Runden, Spieler tut nichts): Haushalt alle 5 Runden  [{"r":5,"gold":628,"net":92,"men":790,"provs":9,"war":false,"step":0,"y":-218},{"r":10,"gold":674,"net":104,"men":790,"provs":9,"war":true,"step":0,"y":-217},{"r":15,"gold":962,"net":70,"men":790,"provs":9,"war":true,"step":0,"y":-216},{"r":20,"gold":1366,"net":81,"men":790,"provs":9,"war":true,"step":0,"y":-214},{"r":25,"gold":1765,"net":63,"men":790,"provs":9,"war":true,"step":0,"y":-213},{"r":30,"gold":2361,"net":157,"men":790,"provs":9,"war":false,"step":0,"y":-212}]
+INFO Stillstand passiv: Besitzwechsel, Ereignisse, Ende  {"flip":[["ligurien",["2>frei>rom"]],["taurini",["11>frei>arverner","23>arverner>rom"]],["insubrien",["30>frei>arverner"]],["cenomanen",["3>frei>rom"]],["aemilia",["1>frei>rom"]],["venetien",["12>frei>rom"]],["gaetulien",["23>frei>numider"]],["marmarika",["1>frei>ptolemaeer"]],["phazania",["3>frei>ptolemaeer"]],["narbo",["8>frei>massilia","17>massilia>arverner"]],["tolosa",["27>frei>lusitaner"]],["allobroger",["14>frei>arverner"]],["seealpen",["12>frei>arverner"]],["vasconen",["11>frei>keltiberer","22>keltiberer>massilia","25>massilia>lusitaner"]],["aquitanien",["12>frei>keltiberer"]],["santonen",["26>frei>keltiberer"]],["armorika",["27>frei>keltiberer"]],["treverer",["2>frei>belger"]],["tarraco",["9>frei>massilia","11>massilia>frei","19>frei>massilia","20>massilia>arverner"]],["ilergeten",["21>frei>massilia","22>massilia>arverner","25>arverner>massilia","29>massilia>lusitaner"]],["belli",["13>keltiberer>massilia","26>massilia>lusitaner"]],["vettonen",["1>frei>lusitaner"]],["gallaecia",["5>frei>lusitaner"]],["asturer",["11>frei>lusitaner"]],["kantabrer",["15>frei>lusitaner"]],["vaccaeer",["13>frei>lusitaner"]],["bracarer",["3>frei>lusitaner"]],["lingonen",["1>frei>belger"]],["eburonen",["11>frei>belger"]],["salasser",["3>frei>arverner"]],["segusiner",["2>frei>arverner"]],["vocontier",["1>frei>arverner"]],["ilerkavonen",["10>frei>massilia","24>massilia>arverner"]]],"ev":["R1 ","R2 ","R3 ","R10 ","R10 ","R12 ","R12 ","R13 ","R13 ","R14 ","R16 ","R16 ","R20 ","R21 ","R26 ","R27 ","R30 ","R30 "],"over":false,"turn":30,"landung":16}
+ok-kein-Befund Passiv: Hauptstadt Karthago nach 30 Runden noch eigen (Rom-Landung gesperrt)  "karthago"
+BEFUND Passiv: Provinz wechselt > 2-mal den Besitzer in 30 Runden  [["vasconen",["11>frei>keltiberer","22>keltiberer>massilia","25>massilia>lusitaner"]],["tarraco",["9>frei>massilia","11>massilia>frei","19>frei>massilia","20>massilia>arverner"]],["ilergeten",["21>frei>massilia","22>massilia>arverner","25>arverner>massilia","29>massilia>lusitaner"]]]
+ok-kein-Befund Passiv: Gold nach 10 Runden <= 0  {"r":10,"gold":674,"net":104,"men":790,"provs":9,"war":true,"step":0,"y":-217}
+INFO Korrekturen v238  {"noLand0":true,"noLandSpain":false,"noLand8":false,"rhone":false,"rhoneBtns":2,"dbg":{"mp":85,"p":"arverner","ele":3,"da":true,"rh":null,"an":true,"busy":false,"pass":false,"boot":false,"neu":true,"szene":false,"modal":true,"text":"","toast":"Runde 31 · 212 v. Chr. · gespeichert"},"pass":[2,2],"ruler":["Hannibal Barkas","Hannibal Barkas"],"rout":{"wins":18,"alive":10,"fell":8,"moved":10,"still":0}}
+PASS Rom landet nicht in Karthagos Heimat vor Akt IV (hnNoLand), in Hispanien weiter möglich, ab Akt IV frei  [true,false,false]
+FAIL Rhone-Fenster auch beim Zug nach Allobroger (Umweg über Arverner nicht mehr möglich)  [false,2]
+PASS Pass-Ziel 2 von 2 sofort nach der Ankunft in der Poebene (nicht erst eine Runde später)  [2,2]
+PASS Herrscher von Karthago stirbt in der Hannibal-Geschichte nicht (60 Runden mit Alter 95)  ["Hannibal Barkas","Hannibal Barkas"]
+PASS Held ohne eigene Nachbarprovinz: geschlagenes Heer flieht in eine Nachbarprovinz ohne Feindheer (oder fällt, nie still gelöscht)  {"wins":18,"alive":10,"fell":8,"moved":10,"still":0}
+PASS Alter Spielstand (ohne hn_-Flags, Runde 4) lädt und läuft 3 Runden ohne Fehler  {"ok":3,"turn":7,"hero":true,"scen":"hannibal","warn":[],"step":0}
+PASS Keine Seiten-/Konsolenfehler im ganzen Test  []
+FEHLER 1
+ENDE 0 nach 174 s
