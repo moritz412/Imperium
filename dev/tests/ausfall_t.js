@@ -13,7 +13,7 @@ const R=[];const ok=(n,c,i='')=>{R.push(!!c);console.log((c?'PASS ':'FAIL ')+n+(
  await p.evaluate(()=>{window.showEvent=()=>{};window.picMsg=()=>{};document.querySelector('#start').hidden=true;newGame('rom');loadGame(S);closeModal();
   window.__paar=ich=>{const a=S.armies.find(x=>x.f==='rom'),pi=S.prov.findIndex((P,j)=>isAct(j)&&P.owner!=='rom'&&P.owner!=='frei'&&P.owner!=='horde'),o=S.prov[pi].owner;
     let g=a;if(!ich){g=S.armies.find(x=>x.f!=='rom'&&x.f!==o&&x.units.length);{const d=dip(g.f,o);d.st='war';d.truce=0;}}else{const d=dip('rom',o);d.st='war';d.truce=0;}
-    S.armies=S.armies.filter(x=>x===g||x.p!==pi);g.p=pi;g.inl=pi;g.st=null;g.boat=false;return{g,pi,o};};
+    S.armies=S.armies.filter(x=>x===g||x===a||x.p!==pi);g.p=pi;g.inl=pi;g.st=null;g.boat=false;return{g,pi,o};};
   window.__heer=(g,n,cav)=>{g.units=[];for(let i=0;i<n;i++)g.units.push(newUnit(g.f,i<cav?'cav':i%3===2?'missile':i%2?'sword':'spear'));};});
  /* ---- Messung: 60 Belagerungen, je 7 Runden ---- */
  const mess=await p.evaluate(()=>{const out={};for(const ich of[true,false]){const M={n:0,aus:0,bemerkt:0,gut:0,geraet:0,feind:[],eigen:[],runde:[],unbemerkt:{feind:[]}};
@@ -56,7 +56,7 @@ const R=[];const ok=(n,c,i='')=>{R.push(!!c);console.log((c?'PASS ':'FAIL ')+n+(
  await p.evaluate(()=>[...document.querySelectorAll('#dialog button')].find(x=>/Selbst/.test(x.textContent)).click());await schlacht('aus_halten');
  /* ich bin belagert und befehle den Ausfall */
  await p.evaluate(()=>{closeModal();S.sieges={};S.ausQ=[];const a=S.armies.find(x=>x.f==='rom'),pi=a.p,g=S.armies.find(x=>x.f!=='rom'&&x.units.length);S.prov[pi].owner='rom';{const d=dip(g.f,'rom');d.st='war';d.truce=0;}
-   S.armies=S.armies.filter(x=>x===g||x.p!==pi);__heer(g,8,1);g.p=pi;g.inl=pi;g.st='belagern';g.sieg=pi;S.sieges[pi]={f:g.f,aid:g.id,t:4};const P=S.prov[pi];P.b.walls=2;P.gar=40;UI.mode='prov';UI.sel=pi;UI.army=null;refresh();window.__pi=pi;});
+   S.armies=S.armies.filter(x=>x===g||x===a||x.p!==pi);__heer(g,8,1);g.p=pi;g.inl=pi;g.st='belagern';g.sieg=pi;S.sieges[pi]={f:g.f,aid:g.id,t:4};const P=S.prov[pi];P.b.walls=2;P.gar=40;UI.mode='prov';UI.sel=pi;UI.army=null;refresh();window.__pi=pi;});
  await p.waitForTimeout(2500);const kn=await p.$('[data-lt="ausfall"]');await bild('aus_knopf');ok('Knopf „Ausfall“ in der belagerten Stadt',!!kn);
  await p.evaluate(()=>ausBefehl(__pi));await p.waitForTimeout(2000);await bild('aus_befehl');
  await p.evaluate(()=>[...document.querySelectorAll('#dialog button')].find(x=>/Selbst/.test(x.textContent)).click());const e2=await schlacht('aus_fallen');
