@@ -1,0 +1,47 @@
+PASS castrum lädt, Verteidiger im Lager  {"typ":"castrum","segs":76,"items":40,"bild":{"inst":248,"netze":23,"dreiecke":29154,"flammen":18},"drin":8,"n":8}
+PASS castrum: niemand geht durch ein heiles Werk
+PASS castrum: keine Truppe hängt  []
+PASS castrum: Sturm kommt zum Kampf  {"verl":[213,19],"stand":{"seite":1,"typ":"castrum","breschen":4,"zelte":0,"stuecke":0},"phase":"ende","sek":339,"erg":"niederlage"}
+PASS wagenburg lädt, Verteidiger im Lager  {"typ":"wagenburg","segs":64,"items":79,"bild":{"inst":133,"netze":22,"dreiecke":73613,"flammen":18},"drin":8,"n":8}
+PASS wagenburg: niemand geht durch ein heiles Werk
+PASS wagenburg: keine Truppe hängt  []
+PASS wagenburg: Sturm kommt zum Kampf  {"verl":[145,12],"stand":{"seite":1,"typ":"wagenburg","breschen":4,"zelte":0,"stuecke":0},"phase":"ende","sek":336,"erg":"niederlage"}
+PASS palisade lädt, Verteidiger im Lager  {"typ":"palisade","segs":74,"items":105,"bild":{"inst":167,"netze":24,"dreiecke":28179,"flammen":18},"drin":8,"n":8}
+PASS palisade: niemand geht durch ein heiles Werk
+PASS palisade: keine Truppe hängt  []
+PASS palisade: Sturm kommt zum Kampf  {"verl":[145,28],"stand":{"seite":1,"typ":"palisade","breschen":5,"zelte":0,"stuecke":0},"phase":"ende","sek":316,"erg":"niederlage"}
+PASS jurten lädt, Verteidiger im Lager  {"typ":"jurten","segs":28,"items":50,"bild":{"inst":104,"netze":22,"dreiecke":41103,"flammen":18},"drin":8,"n":8}
+PASS jurten: niemand geht durch ein heiles Werk
+PASS jurten: keine Truppe hängt  []
+PASS jurten: Sturm kommt zum Kampf  {"verl":[181,82],"stand":{"seite":1,"typ":"jurten","breschen":4,"zelte":0,"stuecke":0},"phase":"ende","sek":370,"erg":"niederlage"}
+PASS schanze lädt, Verteidiger im Lager  {"typ":"schanze","segs":44,"items":45,"bild":{"inst":251,"netze":21,"dreiecke":42957,"flammen":18},"drin":8,"n":8}
+PASS schanze: niemand geht durch ein heiles Werk
+PASS schanze: keine Truppe hängt  []
+PASS schanze: Sturm kommt zum Kampf  {"verl":[133,119],"stand":{"seite":1,"typ":"schanze","breschen":3,"zelte":0,"stuecke":0},"phase":"ende","sek":333,"erg":"niederlage"}
+PASS redoute lädt, Verteidiger im Lager  {"typ":"redoute","segs":33,"items":51,"bild":{"inst":198,"netze":22,"dreiecke":32318,"flammen":18},"drin":8,"n":8}
+PASS redoute: niemand geht durch ein heiles Werk
+PASS redoute: keine Truppe hängt  []
+PASS redoute: Sturm kommt zum Kampf  {"verl":[179,85],"stand":{"seite":1,"typ":"redoute","breschen":3,"zelte":0,"stuecke":0},"phase":"ende","sek":391,"erg":"niederlage"}
+PASS asien lädt, Verteidiger im Lager  {"typ":"asien","segs":76,"items":110,"bild":{"inst":176,"netze":22,"dreiecke":29543,"flammen":18},"drin":8,"n":8}
+PASS asien: niemand geht durch ein heiles Werk
+PASS asien: keine Truppe hängt  []
+PASS asien: Sturm kommt zum Kampf  {"verl":[194,53],"stand":{"seite":1,"typ":"asien","breschen":5,"zelte":0,"stuecke":0},"phase":"ende","sek":366,"erg":"niederlage"}
+PASS Wall hält auf, durch Tor oder Bresche ans Ziel  {"durch":0,"bsp":null,"vor":0.1,"heil":0,"breschen":3,"ende":13.5,"rest":0.5,"a":0,"d":7}
+PASS Tor lässt die eigene Seite durch und bleibt heil  {"durch":0,"rest":0.6,"breschen":0}
+PASS Reiter nur durch Lücken, nicht über den Wall  {"durch":0,"bsp":null,"rest":17.5,"z":4.2}
+PASS Zelte fangen Feuer  {"an":3,"zelte":15}
+PASS Zelte brennen nieder  {"seite":1,"typ":"wagenburg","breschen":0,"zelte":4,"stuecke":0}
+PASS Angreifer im Lager legen Feuer  {"st":4}
+PASS Verteidiger sieht „Schanzen“
+PASS Auswahl in einer Spalte  3
+PASS Drei Stücke gesetzt  3
+PASS Ein viertes geht nicht
+PASS Antippen nimmt zurück  2
+PASS Feldschlacht mit Befestigung läuft, niemand geht hindurch  {"durch":0,"stand":{"seite":0,"typ":null,"breschen":0,"zelte":0,"stuecke":2},"verl":[155,237],"knopf":true}
+PASS Computer als Verteidiger setzt ein bis zwei Stücke  {"n":[["pfaehle",1],["verhau",1]],"knopf":true}
+PASS Alle neun Stücke bauen  9
+Kampagnenschlacht geladen nach 64 s
+PASS Lagerschlacht aus der Kampagne hat ein echtes Lager  {"typ":"castrum","segs":80,"bild":{"inst":257,"netze":23,"dreiecke":30205,"flammen":18}}
+PASS keine Fehler  []
+44/44
+ENDE 0 nach 910 s

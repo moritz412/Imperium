@@ -1,0 +1,14 @@
+PASS Palisadenlager hat Türme  {"i":4,"n":4,"x":-5.6,"z":-92.4}
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.evaluate: TypeError: L is not iterable
+    at Object.waehle (http://localhost:8772/dev/proto/schlacht_spiel.html?g=mittel&gel=plain&klima=gemaessigt&saat=5&lager=0,,palisade:15714:267)
+    at eval (eval at evaluate (:290:30), <anonymous>:1:66)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /home/runner/work/Imperium/Imperium/dev/tests/lager_wand_t.js:32:13
+
+Node.js v22.23.5
+ENDE 1 nach 20 s
