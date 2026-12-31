@@ -2,7 +2,7 @@
 const {chromium}=require('playwright');const PORT=process.env.PORT||8772;
 const [art='stadt',ep='2',volks='fr,en']=process.argv.slice(2);
 (async()=>{const b=await chromium.launch();for(const v of volks.split(',')){const p=await b.newPage({viewport:{width:1194,height:834}});p.setDefaultTimeout(400000);p.on('pageerror',e=>console.log('FEHLER',v,e.message));await p.route(/fonts\.g/,r=>r.abort());
-  const q=art==='burg'?`gel=plain&klima=gemaessigt&saat=3&burg=2&bsaat=3&art=${v==='en'?'ring':'hoehe'}`:`gel=plain&klima=gemaessigt&mauer=${ep},2,stein,0,sturm&ring=3&orte=1&saat=5`;
+  const q=art==='burg'?`gel=plain&klima=gemaessigt&saat=3&burg=2&bsaat=3&art=${v==='en'?'ring':'hoehe'}`:`gel=plain&klima=gemaessigt&mauer=2,${ep},stein,0,sturm&ring=3&orte=1&saat=5`;
   await p.goto(`http://localhost:${PORT}/dev/proto/schlacht_spiel.html?g=mittel&${q}&bau=${v}`);await p.waitForFunction(()=>window.SCHLACHT&&SCHLACHT.phase==='aufstellung');await p.waitForTimeout(3000);
   await p.addStyleTag({content:'#esch>*:not(canvas),#banner,#oben,#karten,#ordn,#spalte,button{visibility:hidden!important}canvas{visibility:visible!important}'});
   const views=art==='burg'?[['hoch',.5,.62,170,.6],['schraeg',.9,.36,105,.5],['nah',.35,.3,48,0]]:[['hoch',.5,.85,235,-1],['schraeg',.9,.55,120,.85],['nah',.3,.5,52,.8],['tor',.4,.24,48,0]];
