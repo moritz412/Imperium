@@ -12,7 +12,8 @@ function eroAbtretbar(f,x,schon,gabe){schon=schon||[];if(schon.length>=ERO_FRIED
 function eroPreis(L,von,an){return L.reduce((s,r)=>{const O=eroOrte(r).filter(i=>S.prov[i].owner===von);return s+(S.prov[eroHaupt(r)].owner===an?.6+.4*O.length:1.6+.6*O.length);},0);}
 function eroGabe(L,von){return L.reduce((s,r)=>s+eroOrte(r).filter(i=>S.prov[i].owner===von).reduce((q,i)=>q+1.2+.4*lvlOf(i),0),0);}
 function eroAbtreten(von,an,L){const kern=eroKern(von);let n=0;for(const reg of L.slice(0,ERO_FRIEDE_MAX)){if(reg===kern)continue;const O=eroOrte(reg).filter(i=>S.prov[i].owner===von);if(!O.length)continue;
-    for(const i of O){for(const a of S.armies)if(a.p===i&&a.f===von&&!a.boat){const w=bfsNah(i,j=>S.prov[j].owner===von&&!O.includes(j));if(w!=null){a.p=w;a.pos=null;a.st=null;a.sieg=null;}}transferProv(von,an,i);delete S.prov[i].bes;n++;}
+    for(const i of O){for(const a of S.armies)if(a.p===i&&a.f===von&&!a.boat){const w=bfsNah(i,j=>S.prov[j].owner===von&&!O.includes(j));if(w!=null){a.p=w;a.pos=null;a.st=null;a.sieg=null;}}transferProv(von,an,i);n++;}
+    for(const i of eroOrte(reg))if(S.prov[i].owner===an&&S.prov[i].bes){delete S.prov[i].bes;S.prov[i].unrest=Math.min(S.prov[i].unrest||0,1.5);}delete S.ero.g[an+'|'+reg];   // der Vertrag macht die ganze Provinz sofort zu eigenem Land
     const G=S.fac[an];G.gains=G.gains.slice(0,Math.max(0,G.gains.length-O.length+1));   // ein Vertrag zählt für die Überdehnung einmal
     eroStat('vertrag',1);addLog(`${FACTIONS[von].name} tritt ${REG[reg].name} an ${FACTIONS[an].name} ab (${eroZahl(O.length)}).`,von===S.player||an===S.player,an===S.player?'good':von===S.player?'bad':'info');}
   try{refreshOwnership();}catch(e){}return n;}

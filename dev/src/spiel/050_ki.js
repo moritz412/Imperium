@@ -25,7 +25,7 @@ function aiFaction(f){
   const F=S.fac[f];if(!F.alive)return;if(f==='horde'){aiHorde(f);return;}try{aiLandingPass(f);}catch(e){console.warn('Landung',e);}try{aiFleets(f);}catch(e){console.warn('Flotte',e);}
   mergeArmies(f);
   aiEconomy(f);try{aiSpend(f);}catch(e){console.warn('KI-Ausgaben',e);}
-  const own=provsOf(f),frL=S.scen?{st:3,sg:2}:riseStr(f)?{st:riseStr(f)>=1?5:4,sg:3}:{st:own.length>=6?4:3,sg:2},stopP=pk1Stop(f);
+  const own=provsOf(f),frL=S.scen?{st:3,sg:2}:riseStr(f)?{st:riseStr(f)>=1?5:4,sg:3}:kiE('frei')&&kiGross(f)?{st:4+kiE('frei'),sg:3}:{st:own.length>=6?4:3,sg:2},stopP=pk1Stop(f);
   const hostile=n=>{const o=S.prov[n].owner;return o!==f&&atWar(f,o);};
   const warFront=own.filter(pi=>[...ADJ[pi]].some(n=>hostile(n)&&S.prov[n].owner!=='frei'));
   const border=own.filter(pi=>[...ADJ[pi]].some(hostile));
@@ -82,11 +82,12 @@ function aiFaction(f){
     for(const n of ADJ[a.p])if(S.prov[n].owner===f&&!armiesAt(n).some(x=>x.f===f)){const t=threat(n,f)-provDefense(n);if(t>rv){rv=t;rf=n;}}
     if(rf!=null){a.p=rf;a.mp=0;continue;}
     if(notD&&hilfe<2&&notD[a.p]<6&&notD[a.p]>0){let nb=null,nd=notD[a.p];for(const n of ADJ[a.p])if(S.prov[n].owner===f&&notD[n]<nd&&notD[n]>0){nd=notD[n];nb=n;}if(nb!=null){a.p=nb;a.pos=null;a.mp=0;hilfe++;continue;}if(notD[a.p]===1){hilfe++;continue;}}
-    const tg=provsOf(f).filter(pi=>[...ADJ[pi]].some(hostile));
+    const zugN=kiE('zug'),wf=zugN&&ep()>0&&warFront.length&&!homeNeed?provsOf(f).filter(pi=>[...ADJ[pi]].some(n=>hostile(n)&&S.prov[n].owner!=='frei')):null,wd=wf&&wf.length?bfsDist(f,wf):null;
+    const tg=wd&&wd[a.p]<Infinity?wf:provsOf(f).filter(pi=>[...ADJ[pi]].some(hostile));
     if(tg.length&&!tg.includes(a.p)){
       const d=bfsDist(f,tg);let nb=null,nd=d[a.p];
       for(const n of ADJ[a.p])if(S.prov[n].owner===f&&d[n]<nd){nd=d[n];nb=n;}
-      if(nb!=null){a.p=nb;a.mp=0;}
+      if(nb!=null){a.p=nb;a.mp=0;for(let k=1;k<zugN&&nd>0;k++){let n2=null;for(const n of ADJ[a.p])if(S.prov[n].owner===f&&!isSeaLink(a.p,n)&&d[n]<nd){nd=d[n];n2=n;}if(n2==null)break;a.p=n2;}}
     }
     else if(!tg.length&&atw&&trek<1&&a.units.length>=4&&!homeNeed&&!(isHumanP(S.prov[a.p].owner))){
       trD=trD||bfsTrek(f);let nb=null,nd=trD[a.p];

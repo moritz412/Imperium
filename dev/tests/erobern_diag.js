@@ -4,6 +4,7 @@ module.exports=function(){
   const top=()=>PLAYABLE.filter(f=>f!=='horde'&&alive(f)).sort((a,b)=>provsOf(b).length-provsOf(a).length).slice(0,5);
   const zu=(o,k,n=1)=>o[k]=(o[k]||0)+n;let T=[],R0=-1;
   const _a=aiFaction;aiFaction=function(f){if(S.turn!==R0){R0=S.turn;T=top();H.runden++;if(S.coal&&T.includes(S.coal.t))H.koal++;}
+    if(f===T[0]&&S.turn%5===0){const A=S.armies.filter(a=>a.f===f),I=income(f);(H.top=H.top||[]).push([S.turn,f,provsOf(f).length,'Heere',A.length+'/'+armyCap(f),'Einh',A.reduce((s,a)=>s+a.units.length,0),'Deckel',Math.round(6+provsOf(f).length*2.5),'Gold',Math.round(S.fac[f].gold),'netto',Math.round(I.net),'Steuer',Math.round(I.tax),'Sold',Math.round(I.upk),'Preis',recruitCost(f,capitalOf(f),'sword'),'Kraft',Math.round(facPower(f)),'Feinde',rivals(f).filter(x=>x!=='horde'&&atWar(f,x)).map(x=>x+':'+Math.round(facPower(x))+(sharesBorder(f,x)?'g':'')).join(' ')].join(' '));}
     if(T.includes(f)){const A=S.armies.filter(a=>a.f===f&&!a.boat),W=rivals(f).filter(x=>x!=='horde'&&atWar(f,x));H.heere+=A.length;H.einh+=A.reduce((s,a)=>s+a.units.length,0);if(W.length)H.krieg++;H.kriege+=W.length;H.ww+=wwOf(f);H.gold+=S.fac[f].gold/EPOCH_COST[ep()];const O=provsOf(f);H.ordnung+=O.filter(i=>provOrder(i)<0).length/O.length;
       for(const a of A){const p=armyPower(a),hT=threat(a.p,f);let g='';
         if(a.st==='belagern')g='belagert';else if(a.mp<=0)g='ohneZug';else if(a.hold>=S.turn)g='haelt';
