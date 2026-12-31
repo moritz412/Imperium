@@ -63,7 +63,7 @@ const peFrisch=()=>{PE_C=null;if(S&&S.pe)S.pe.r=(S.pe.r||0)+1;};
  const _g=genFx;genFx=function(a,k){let v=_g.apply(this,arguments);if(k==='mor'&&PE_AN&&a&&a.gen&&a.gen.pe&&!a.gen.pe.ende&&S&&a.f===S.player&&S.pe&&S.pe.L&&S.pe.L[a.gen.pe.id])v+=peKlein({rolle:'gen',obj:a.gen}).mor;return v;};
  const _h=hofCost;hofCost=function(f){const v=_h.apply(this,arguments);return PE_AN&&S&&S.pe&&f===S.player?v+peCache().gold:v;};}
 // Kurzer Satz auf der Porträtkarte, dort wo der Mensch schon steht
-function peWill(p){const q=p.obj.pe;return({amt:'Will einen höheren Rang',kommando:p.rolle==='gen'?'Will ein größeres Kommando':'Will ein eigenes Kommando',rache:`Will Rache an ${q.x&&FACTIONS[q.x]?FACTIONS[q.x].name:'einem alten Feind'}`,bau:'Will einen Bau, der bleibt',heirat:'Sucht eine Heirat',ruhe:'Will Ruhe an der Grenze'})[q.w];}
+function peWill(p){const q=p.obj.pe;return({amt:'Will einen höheren Rang',kommando:p.rolle==='gen'?'Will ein größeres Kommando':'Will ein eigenes Kommando',rache:`Will Rache an ${q.x&&FACTIONS[q.x]?peReich(q.x):'einem alten Feind'}`,bau:'Will einen Bau, der bleibt',heirat:'Sucht eine Heirat',ruhe:'Will Ruhe an der Grenze'})[q.w];}
 function peZeile(o){try{if(!peAn()||!o||!o.pe||o.pe.ende||!S.pe||!S.pe.L||!S.pe.L[o.pe.id])return'';const p=peListe().find(x=>x.obj===o);if(!p)return'';const q=o.pe,w=peMakelAn(q)?peWirkTxt(p):'';
 const n=peNaehe(p);return`<span class="pez${n<2?' riv':''}">${esc(peWill(p))}. ${peEigen(q)}${w?` (${esc(w)})`:''}. <b>${PE_NAH[n]}</b></span>`;}catch(e){console.warn('Personen',e);return'';}}
 // ---------- Was er getan hat ---------- (jede Szene nimmt darauf Bezug)
@@ -97,7 +97,7 @@ Z('kom_vet','w','kommando','Die alten Kameraden','Vor deinem Tor warten Männer,
 Z('kom_ste','w','kommando','Ein eigener Flügel','{n} zeichnet drei Striche in die Asche: Mitte, linker Flügel, rechter Flügel. {tat} Den rechten will {er} führen.','Ihm den Flügel geben',{g:['steppe','orient']});
 Z('kom_sp','w','kommando','Die neue Waffe','{tat} {n} hat die neuen Regimenter beim Üben gesehen und will nicht mit dem alten Haufen ins nächste Feld.','Ihm frische Truppen geben',{ep:[3,4],ro:['gen']});
 /* Rache */
-Z('rach1','w','rache','Eine offene Rechnung','{n} spricht den Namen {x} aus, als hätte er einen Geschmack. {tat} {Er} verlangt, dass du {ihm} freie Hand gegen diesen Feind versprichst.','Vergeltung zusagen');
+Z('rach1','w','rache','Eine offene Rechnung','{n} spricht den Namen {xn} aus, als hätte er einen Geschmack. {tat} {Er} verlangt, dass du {ihm} freie Hand gegen diesen Feind versprichst.','Vergeltung zusagen');
 Z('rach2','w','rache','Der Bruder','An der Grenze zu {x} ist einer aus dem Haus von {n} erschlagen worden. {tat} {Er} will keine Entschädigung, {er} will eine Antwort.','Ihm die Antwort versprechen',{ep:[0,2]});
 Z('rach3','w','rache','Die Denkschrift','{n} legt zwanzig Seiten über die Schwächen von {x} vor. {tat} Auf der letzten steht, was {er} von dir erwartet: Härte.','Den harten Kurs beschließen',{ep:[3,4]});
 /* Bau */
@@ -198,9 +198,9 @@ const peFrei=()=>S.turn-peS().t>=PE_ABSTAND;
 function peTakt(art){const P=peS();P.pz=art==='ke'?0:(P.pz||0)+1;P.t=S.turn;P.last=art;P.hist=P.hist.concat([S.turn]).slice(-60);}
 // Wer ist dran? Putsch vor Rivale vor Ehrung, sonst wer am längsten wartet: abwechselnd Wunsch und Makel
 function pePlan(){const P=peS();if(P.q&&(P.q.ohne||peFinde(P.q.id)))return;P.q=null;if(S.turn<PE_START||!peFrei())return;// erst planen, wenn der Takt frei ist: sonst käme der Vertröstete nie zum Zug
-  const L=peListe().filter(p=>!(p.obj.pe.ab)&&p.obj.pe.nx<=S.turn&&!(p.rolle==='gen'&&p.obj.pw!=null)),ernst=L.some(p=>p.obj.pe.st==='rival'),ehrt=L.some(p=>p.obj.pe.st==='treu'&&(S.turn-p.obj.pe.seit>=30||p.obj.pe.a>=58));
-  // Verbitterte zuerst, dann was wiederkehrt, dann neue Geschichten; jede dritte Entscheidung bleibt ein Wunsch
-  const g=ernst?null:peGWahl()||(!ehrt&&(P.nw||0)%3!==2||!L.length?peGNeu():null);if(g){P.q={id:g.p?g.p.obj.pe.id:null,sz:g.z.id,c:g.c,ohne:g.p?0:1,neu:g.z.folge?0:1};return;}if(!L.length)return;
+  const L=peListe().filter(p=>!(p.obj.pe.ab)&&p.obj.pe.nx<=S.turn&&!(p.rolle==='gen'&&p.obj.pw!=null)),ernst=L.some(p=>p.obj.pe.st==='rival'),wart=L.some(p=>p.obj.pe.vt),ehrt=L.some(p=>p.obj.pe.st==='treu'&&(S.turn-p.obj.pe.seit>=30||p.obj.pe.a>=58));
+  // Verbitterte zuerst, dann was wiederkehrt, dann wer schon einmal wartet, dann neue Geschichten; jede dritte Entscheidung bleibt ein Wunsch
+  const g=ernst?null:peGWahl()||(!ehrt&&!wart&&(P.nw||0)%3!==2||!L.length?peGNeu():null);if(g){P.q={id:g.p?g.p.obj.pe.id:null,sz:g.z.id,c:g.c,ohne:g.p?0:1,neu:g.z.folge?0:1};return;}if(!L.length)return;
   const rang=p=>{const q=p.obj.pe;return q.st==='rival'?0:q.st==='treu'&&(S.turn-q.seit>=30||q.a>=58)?1:q.vt?1.5:2;};L.sort((a,b)=>rang(a)-rang(b)||(a.obj.pe.z||0)-(b.obj.pe.z||0)||peHex(a.n+S.turn)-peHex(b.n+S.turn));
   for(const p of L){const q=p.obj.pe,r=rang(p);let sz=null;if(r===0)sz=peSzene(p,'r');else if(r===1)sz=peSzene(p,'e');
     if(!sz){if(q.w==='rache'&&!(q.x&&alive(q.x)&&provsOf(q.x).length))Object.assign(q,peWunsch(p,'rache'));const K=q.k%2&&peMakelAn(q)?['m','w']:['w','m'];for(const k of K){if(k==='m'&&!peMakelAn(q))continue;sz=peSzene(p,k,k==='w'?q.w:q.m);if(sz)break;}}
@@ -228,9 +228,10 @@ function peZeig(done){if(!peAn()){done();return;}const P=peS();if(!P.q||!peFrei(
   peTakt('pe');P.used[sz.id]=S.turn;if(p){p.obj.pe.z=S.turn;if(!gz)p.obj.pe.k++;}if(!gz||x.neu)P.nw=(P.nw||0)+1;
   const E=gz?peGEreignis(gz,p,x.c||{}):peEreignis(p,sz);if(E.tl){P.ts=P.ts||{};for(const k in P.ts)if(S.turn-P.ts[k]>45)delete P.ts[k];for(const q of E.tl)P.ts[peHex(q)]=S.turn;}showEvent(E,{},done);peDialog(p,E,x.c);}
 // Gemälde des Kulturraums und Porträt ins Bild der Szene
-function peDialog(p,E,c){const d=$('#dialog');if(!d)return;d.classList.add('pedlg');const b=document.querySelector('#dialog .ephero, #modal .ephero');
+function peDialog(p,E,c){const d=$('#dialog');if(!d||p&&!p.obj.pe)return;d.classList.add('pedlg');const b=document.querySelector('#dialog .ephero, #modal .ephero');
   if(b&&E&&E.pb){const n=['wunsch','bruch'].includes(E.pb)?peGemalt(E.pb):null,u=n&&pkUrl(n);if(u)b.style.backgroundImage=`url('${u}')`;else if(n)b.dataset.sys=n;}
   const bild=p?peGesicht(p):hofImg({f:S.player,n:c&&c.kn||'',face:1,e:ep()}),w=document.createElement('div');w.className='pekopf';w.innerHTML=`${bild}${p?`<p><b>${esc(peHerkunft(p))}.</b> ${esc(peEigen(p.obj.pe))}. ${esc(peVerhalten(p))}</p>`:c&&c.n?`<p><b>${esc(c.kn)}</b>, Sohn von ${esc(c.n)}</p>`:''}`;
+  if(b&&$('#modal').classList.contains('vbild')){b.after(w);return;}   // großer Schirm: das Gemälde füllt alles, der Mensch steht über dem Text
   if(b){const h=document.createElement('div');h.className='pebild';b.before(h);h.append(b,w);}else d.prepend(w);}
 const peGesicht=p=>p.rolle==='gen'?genPortrait(p.ort,''):p.rolle==='gov'?hofImg(govKopfM(p.obj)):p.rolle==='fam'?hzPort(S.player,p.obj):minPort(p.obj,'');
 function peAufgerieben(a){if(a&&!a.units.length&&S.pe&&S.pe.L&&a.f===S.player&&a.gen&&a.gen.pe&&S.pe.L[a.gen.pe.id])S.pe.L[a.gen.pe.id].fe=1;}
@@ -250,4 +251,5 @@ function peAufgerieben(a){if(a&&!a.units.length&&S.pe&&S.pe.L&&a.f===S.player&&a
  const st=document.createElement('style');st.textContent=`.pez{display:block;font:italic 500 14.5px/1.3 Alegreya,serif;color:#d9c493;margin-top:3px}.pez b{font-style:normal;color:#a5cf80}.pez.riv b{color:#e58a62}
 #dialog.pedlg{max-width:680px}.pebild{position:relative;margin-bottom:8px}.pebild .ephero{margin-bottom:0!important}.pekopf{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;gap:12px;padding:24px 10px 8px;background:linear-gradient(transparent,#0d0a07e8 70%)}.pekopf img{width:84px;height:106px;border-radius:8px;border:2px solid #b08a48;box-shadow:0 4px 14px #000a;flex:none;background:#211a12}.pekopf p{margin:0!important;font-size:15.5px;line-height:1.3;color:#f0e3c4;text-shadow:0 1px 4px #000}.pekopf b{color:#ffdf9a}
 .hzu .pez{font-size:17px;margin-top:10px}
+#modal.vbild #dialog.pedlg>.pekopf{position:static;background:none;padding:0;margin:0 0 12px!important;align-items:center;gap:16px}#modal.vbild .pekopf img{width:104px;height:130px}#modal.vbild .pekopf p{font-size:17px;line-height:1.35}
 @media (max-height:560px) and (orientation:landscape){#dialog.pedlg{display:grid;grid-template-columns:168px minmax(0,1fr);grid-auto-rows:min-content;column-gap:12px;align-content:start;width:min(800px,96vw)!important;max-width:96vw!important;max-height:98vh!important;padding:10px!important}#dialog.pedlg>*{grid-column:2;margin:0!important;min-width:0}#dialog.pedlg .pebild{grid-column:1;grid-row:1/span 4;align-self:stretch;min-height:140px}#dialog.pedlg .pebild .ephero{position:absolute;inset:0;height:auto!important;min-height:0!important;margin:0!important;border-radius:10px}#dialog.pedlg .pekopf{top:0;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;padding:6px;text-align:center;border-radius:10px}#dialog.pedlg .pekopf img{width:60px;height:72px}#dialog.pedlg .pekopf p{font-size:12.5px}#dialog.pedlg h2{font-size:18px;line-height:1.15;margin:0 0 3px!important}#dialog.pedlg p.eyebrow{font-size:11.5px;letter-spacing:.04em}#dialog.pedlg .sub{display:none}#dialog.pedlg>p{font-size:14px;line-height:1.25}#dialog.pedlg .list{grid-column:1/-1;margin-top:8px!important;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#dialog.pedlg .rcard{margin:0;padding:6px 8px;min-height:44px}#dialog.pedlg .rcard b{font-size:14.5px}#dialog.pedlg .rcard small{font-size:12px;line-height:1.2}}`;document.head.appendChild(st);}
