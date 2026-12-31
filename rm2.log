@@ -1,0 +1,47 @@
+INFO Start  {"ev":[],"ruhm":15,"step":0,"cand":["umbrien","picenum"],"bar":"  Die Republik   noch 110 Runden  · Ruhm 15 · Bundesgenossen 0  Legion ausheben (50 Ruhm)   "}
+PASS Bundesgenossen möglich  ["umbrien","picenum"]
+R1 298 v | S1 | 366 G | Ruhm 9 | 4P 1B | gehalten 0 |  0 | 7+7 | Bund umbrien; rekr
+R2 298 v | S1 | 85 G | Ruhm 20 | 4P 1B | gehalten 0 |  0 | 8+7+2 | rekr; Angriff samnium 2.08 berechnen; Angriff samnium 1.12 berechnen
+R3 298 v | S1 | 63 G | Ruhm 31 | 4P 1B | gehalten 0 |  0 | 8+7+2 | Angriff samnium 1.63 berechnen
+R4 297 v | S2 | 258 G | Ruhm 74 | 6P 1B | gehalten 0 |  0 | 8+7+2 | Sturm samnium berechnen; Angriff hirpinien 2.52 nichts [| Meldung: 🏆 Erfolg: Feuertaufe| samniten war mp72 kampanien]
+R5 297 v | S3 | 0 G | Ruhm 82 | 7P 2B | gehalten 1 | lauf 0 | 9+7+4 | Bund apulien; Straße true; rekr
+R6 297 v | S3 | 0 G | Ruhm 82 | 7P 2B | gehalten 1 | lauf 1 | 10+5+4 | warte 0.63; warte 0.66
+R7 297 v | S3 | 16 G | Ruhm 82 | 7P 2B | gehalten 1 | lauf 1 | 10+5+4 | warte 0.82; warte 0.66; warte 0.66
+R8 296 v | S3 | 11 G | Ruhm 82 | 7P 2B | gehalten 1 | lauf 1 | 10+5+4 | warte 0.75; warte 0.61; warte 0.60
+R9 296 v | S3 | 8 G | Ruhm 77 | 7P 2B | gehalten 1 | lauf 1 | 10+5+5 | warte 0.81; warte 0.67; warte 0.66
+R10 296 v | S4 | 300 G | Ruhm 107 | 7P 2B | gehalten 1 | won 2 | 9+5+5 | warte 0.88; warte 0.73; warte 0.75
+R11 282 v | S5 | 667 G | Ruhm 145 | 7P 2B | gehalten 1 | won 2 | 10+5+5 | rekr; Angriff picenum 1.29 nichts [| Meldung: Ganz Rom feiert.| samniten war mp85 samnium]; Angriff picenum 1.06 nichts [| Meldung: Ganz Rom feiert.| samniten war mp85 samnium]; Angriff picenum 1.09 nichts [| Meldung: Ganz Rom feiert.| samniten war mp85 samnium]
+R12 281 v | S6 | 101 G | Ruhm 100 | 7P 2B | gehalten 1 | won 0% | 10+8+5+3 | Legion; rekr; rekr; rekr; rekr
+R13 281 v | S6 | 73 G | Ruhm 95 | 7P 2B | gehalten 1 | won 0% | 10+10+3+4 | 
+R14 281 v | S6 | 36 G | Ruhm 105 | 7P 2B | gehalten 1 | won 41% | 10+10+3+4 | 
+R15 281 v | S7 | 359 G | Ruhm 144 | 8P 2B | gehalten 1 | won 100% | 10+7 | 
+R16 280 v | S7 | 139 G | Ruhm 94 | 8P 2B | gehalten 1 | won 100% | 10+9+2 | Legion; rekr; rekr
+R17 280 v | S7 | 245 G | Ruhm 104 | 8P 2B | gehalten 2 | won 100% | 10+9+3 | 
+R18 280 v | S7 | 194 G | Ruhm 104 | 8P 2B | gehalten 2 | won 100% | 10+10+3 | rekr
+R19 280 v | S7 | 111 G | Ruhm 104 | 8P 2B | gehalten 2 | won 100% | 10+10+4 | rekr
+R20 279 v | S7 | 92 G | Ruhm 104 | 8P 2B | gehalten 2 | won 100% | 10+10+4 | 
+R21 279 v | S7 | 110 G | Ruhm 99 | 8P 2B | gehalten 2 | won 100%lauf | 10+10+5 | 
+R22 279 v | S8 | 437 G | Ruhm 114 | 8P 2B | gehalten 2 | won 100%won | 10+10+5 | 
+R23 279 v | S8 | 123 G | Ruhm 130 | 8P 2B | gehalten 2 | won 100%won | 10+10+8 | rekr; rekr; rekr; Angriff tarent 1.53 nichts [| Meldung: Curius wartet auf gute Zeichen.| tarent war mp85 daunien]
+R24 278 v | S8 | 167 G | Ruhm 91 | 8P 2B | gehalten 2 | won 100%won | 10+10+8+2 | Legion; Angriff tarent 2.83 nichts [| Meldung: Ganz Rom feiert.| tarent war mp72 daunien]
+R25 278 v | S8 | 198 G | Ruhm 125 | 9P 2B | gehalten 3 | won 100%won | 10+10+9+2 | rekr; Sturm tarent nichts [| Meldung: Runde 25 · 278 v. Chr. · gespeichert| tarent war mp85 tarent]; Angriff tarent 5.24 nichts [| Meldung: Runde 25 · 278 v. Chr. · gespeichert| tarent war mp85 daunien]
+R26 264 v | S9 | 403 G | Ruhm 130 | 9P 2B | gehalten 3 | won 100%won | 10+10+10+3 | rekr; kein Weg (lukanien:tarent,bruttium:tarent); kein Weg (lukanien:tarent,bruttium:tarent); kein Weg (lukanien:tarent,bruttium:tarent)
+R27 264 v | S9 | 523 G | Ruhm 148 | 11P 3B | gehalten 3 | won 100%won | 10+10+6+5 | Bund lukanien; rekr; Angriff bruttium 17.58 nichts [| Meldung: Syrakus steht zu Rom.| frei peace mp0 bruttium]; Angriff bruttium 9.98 nichts [| Meldung: Syrakus steht zu Rom.| frei peace mp10 lukanien]; Angriff bruttium 15.19 nichts [| Meldung: Syrakus steht zu Rom.| frei peace mp10 lukanien]
+R28 263 v | S10 | 362 G | Ruhm 88 | 12P 4B | gehalten 3 | won 100%won | 10+10+6+9 | Bund messana; Legion; rekr; kein Weg (); kein Weg (); kein Weg ()
+R29 263 v | S11 | 310 G | Ruhm 69 | 13P 5B | gehalten 3 | won 100%won | 10+10+8+9 | Bund picenum; Schiff
+R30 263 v | S12 | 1039 G | Ruhm 51 | 14P 6B | gehalten 3 | won 100%won | 10+10+10+9 | Bund ariminum; rekr; Seeschlacht true
+R31 263 v | S12 | 972 G | Ruhm 51 | 14P 6B | gehalten 3 | won 100%won | 10+10+10+10 | rekr
+R32 262 v | S12 | 1042 G | Ruhm 78 | 14P 6B | gehalten 3 | won 100%won | 10+10+10+10 | Angriff lilybaeum 7.48 nichts [| Meldung: Runde 32 · 263 v. Chr. · gespeichert| karthago war mp72 messana]; Angriff lilybaeum 6.08 nichts [| Meldung: Runde 32 · 263 v. Chr. · gespeichert| karthago war mp72 messana]
+R33 262 v | S12 | 1240 G | Ruhm 99 | 14P 6B | gehalten 4 | won 100%won | 10+10+10+10+2 | Angriff lilybaeum 9.51 nichts [| Meldung: Ganz Rom feiert.| karthago war mp85 messana]
+R34 262 v | S12 | 1045 G | Ruhm 121 | 14P 6B | gehalten 4 | won 100%won | 10+10+10+10+5 | rekr; rekr; rekr; Angriff lilybaeum 10.93 nichts [| Meldung: Ganz Rom feiert.| karthago war mp85 messana]; Angriff lilybaeum 9.32 nichts [| Meldung: Ganz Rom feiert.| karthago war mp85 messana]
+R35 262 v | S12 | 895 G | Ruhm 100 | 15P 6B | gehalten 4 | won 100%won | 10+9+4+10+10 | Legion; rekr; rekr; rekr; Sturm lilybaeum nichts [| Meldung: Runde 35 · 262 v. Chr. · gespeichert| karthago war mp85 lilybaeum]; Angriff lilybaeum 2.29 nichts [| Meldung: Runde 35 · 262 v. Chr. · gespeichert| karthago war mp85 messana]; Angriff lilybaeum 2.11 nichts [| Meldung: Runde 35 · 262 v. Chr. · gespeichert| karthago war mp85 messana]
+R36 261 v | S99 | 1241 G | Ruhm 100 | 15P 6B | gehalten 4 | won 100%won | 10+10+5+10+10 | rekr; rekr; kein Weg (); kein Weg (); kein Weg ()
+FAIL Konsulwahlen fanden statt  1
+PASS Sentinum erreicht  {"r":36,"y":-261,"st":99,"g":1241,"ruhm":100,"pr":15,"b":6,"ok":4,"sen":"won","sb":"100%won","u":"10+10+5+10+10","res":"win","rank":"Silber"}
+PASS Geschichte gewonnen  99
+INFO Ereignisse  ["Die Republik: Der Krieg um Italien","Wer wird Konsul?","Akt I · In die Berge","Sieg bei Bovianum","Niederlage bei Bovianum","Karthago","Söldner","Der Herrscher erkrankt",""]
+INFO Warnungen  []
+INFO Ende  {"r":36,"y":-261,"st":99,"g":1241,"ruhm":100,"pr":15,"b":6,"ok":4,"sen":"won","sb":"100%won","u":"10+10+5+10+10","res":"win","rank":"Silber"}
+PASS keine Fehler  []
+4/5
+ENDE 1 nach 190 s
