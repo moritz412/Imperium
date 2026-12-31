@@ -20,7 +20,8 @@ function burgGeht(ti,gel,E,att){if(!BURG_KAMPAGNE||ep()!==2||!gel||!gel.mauer||!
 /* Bauweise der Stadt und Burg für Frankreich und England (31.12.): nach dem Volk des Verteidigers, freie Orte nach der Lage. Ab dem Mittelalter. */
 function volkBauVon(f,ti){if(ep()<2)return;const p=String(f==='frei'?'':facPid(f));
   if(/^(frankreich|burgund|normann)/.test(p))return'fr';if(/^(england|grossbritannien|wessex|angelsachsen)/.test(p))return'en';
-  if(f==='frei'){const d=PROV_DEF[ti];if(d.lat>50&&d.lat<56&&d.lon>-6&&d.lon<2)return'en';if(d.lat>43&&d.lat<=50&&d.lon>-5&&d.lon<6.5)return'fr';}}
+  const sued=ep()===2;if(sued&&/^(granada|cordoba|almohaden|almoraviden)/.test(p))return'al';if(sued&&/^(kastilien|aragon|portugal|leon|navarra|spanien)/.test(p))return'es';if(sued&&/^(venedig|toskana|florenz|genua|pisa|mailand|neapel|kirchenstaat|sizilien|italien|sardinien)/.test(p))return'it';
+  if(f==='frei'){const d=PROV_DEF[ti];if(d.lat>50&&d.lat<56&&d.lon>-6&&d.lon<2)return'en';if(d.lat>43&&d.lat<=50&&d.lon>-5&&d.lon<6.5)return'fr';if(sued&&d.lat>36&&d.lat<43.9&&d.lon>-10&&d.lon<3.4)return'es';if(sued&&d.lat>36.5&&d.lat<46.8&&d.lon>7&&d.lon<18.6&&!(d.lat<44&&d.lon>15.8&&d.lat>42))return'it';}}
 function burgArt(ti){const f=S.prov[ti].owner,p=String(f==='frei'?'':facPid(f)),d=PROV_DEF[ti];
   if(/^(kastilien|aragon|portugal|granada|venedig|toskana|genua|neapel|kirchenstaat)/.test(p))return'castello';
   if(/^(england|schottland|angelsachsen)/.test(p))return'ring';

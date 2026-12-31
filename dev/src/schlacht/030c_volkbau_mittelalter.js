@@ -1,14 +1,14 @@
 /* ====================================================================================================
    Frankreich und England, Stadthäuser (31.12.). Musterhäuser für HAUS.stadt aus denselben Bildern wie das Fachwerk, kein neues Bild.
-   Welches Volk baut, sagt volkBau(): GEL.volkbau ('fr'|'en', setzt die Kampagne) oder ?bau=fr|en auf der Testseite.
+   Welches Volk baut, sagt volkBau(): GEL.volkbau ('fr'|'en'|'it'|'es'|'al', setzt die Kampagne; Süden: 030e) oder ?bau=… auf der Testseite.
    VOLKBAU.stadt(L,Z,volk,ep): L wie beim Fachwerk, Haus {x,y,z,ry,b,t,h,r,brand}, großer Bau {kirche:1,art,s}. Grundflächen bleiben.
    Haus lokal: Mitte des Grundrisses, Front nach +z. Neuzeit und Napoleon: 030d_volkbau_neuzeit.js.
    ==================================================================================================== */
-function volkBau(){const q=new URLSearchParams(location.search).get('bau');if(q==='fr'||q==='en')return q;if(q)return null;const v=GEL&&GEL.volkbau;return v==='fr'||v==='en'?v:null;}
+function volkBau(){const C=/^(fr|en|it|es|al)$/,q=new URLSearchParams(location.search).get('bau');if(C.test(q))return q;if(q)return null;const v=GEL&&GEL.volkbau;return C.test(v)?v:null;}
 const VOLKBAU=(()=>{
 let K,P=null;
 const PUTZ={fr:['#d8c9a6','#cdb78c','#e0d5ba','#c4a982','#d6c3a0','#bfae8e','#ded0ae','#c9b59a'],en:['#e9e6da','#dedacb','#e4dccb','#d8d8ce','#ece7d6','#d6cfbd','#e2ddd0','#cfc9b8']};
-const putz=(v,i)=>{const c=new THREE.Color(PUTZ[v][((i%8)+8)%8]).convertSRGBToLinear();return[c.r*1.12,c.g*1.12,c.b*1.12];};
+const putz=(v,i)=>{if(!PUTZ[v])return VOLKSUED.putz(v,i);const c=new THREE.Color(PUTZ[v][((i%8)+8)%8]).convertSRGBToLinear();return[c.r*1.12,c.g*1.12,c.b*1.12];};
 /* ---- Werkzeug ---- */
 function werkzeug(){if(P)return P;K=HAUS.kit;K.material();const{q4,kasten,rohr,wo,rein,mal,lin,UV,UVP,zw,z}=K;
   const W1=[1,1,1],DU=[.30,.31,.34],STEIN=[.90,.83,.68],SOCKEL=[.66,.61,.51],HELL=[1.08,1.02,.86],BACK=[.93,.60,.50],BACK2=[.80,.50,.43];
@@ -190,7 +190,7 @@ function grosse(volk){const{STEIN,SCHIEFER,ZIEGEL,SOCKEL}=werkzeug();
     speicher:[8.8,13.4,()=>volk==='fr'?steinhaus(8.2,12.8,{ge:1,walm:1,dach:ZIEGEL[1],steil:1.3,ab:3.2,hoch:1.1,fb:.6}):steinhaus(8.2,12.8,{ge:1,m:'ziegel',col:[.86,.56,.46],walm:1,dach:ZIEGEL[3],steil:1.0,ab:3.2,hoch:1.1,fb:.6,zuege:3})]};}
 
 /* ---- Stadt: Musterhäuser als Instanzen (HAUS.stadt) ---- */
-function stadt(L,Z,volk,ep){const neu=ep>=3&&typeof VOLKNZ!=='undefined';if(neu)HAUS.kit.NS=256;werkzeug();const M=neu?VOLKNZ.muster(volk,ep):muster(volk),G=neu?VOLKNZ.grosse(volk,ep):grosse(volk);
+function stadt(L,Z,volk,ep){const neu=ep>=3&&typeof VOLKNZ!=='undefined';if(neu)HAUS.kit.NS=256;werkzeug();const SU=/^(it|es|al)$/.test(volk),M=SU?VOLKSUED.muster(volk):neu?VOLKNZ.muster(volk,ep):muster(volk),G=SU?VOLKSUED.grosse(volk):neu?VOLKNZ.grosse(volk,ep):grosse(volk);
   const drei=(fn,seed)=>{const g=[];for(let q=0;q<3;q++){K.DET=q;K.sd=seed;K.beginn();K.saat(seed);K.DET=q;fn();g.push(K.netz().geometry);}K.DET=0;return g;};
   /* Neuzeit und Napoleon: sechs statt acht Muster, große Bauten ohne eigene Nahstufe, Bilder in halber Auflösung wie HAUSNZ: höchstens 5 MB mehr als ohne Volk */
   const S=HAUS.stadt(L,Z,{bau(mu){(neu?M.filter((m,i)=>i!==2&&i!==6):M).forEach(([w,d,g,fn],i)=>mu.push({w,d,g,G:drei(fn,1300+i*7919)}));let j=30;for(const a in G){if(!L.some(h=>h.art===a))continue;const[w,d,fn]=G[a];const T=drei(fn,1300+j++*7919);if(neu)T[0]=T[1];mu.push({art:a,w,d,g:9,G:T,k:!neu});}},
