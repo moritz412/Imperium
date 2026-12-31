@@ -409,7 +409,7 @@ matGel.defines={SONK_BODEN:''};
 const GRUEN=bildAn('boden')&&GKL!=='schnee'&&GKL!=='wueste';
 /* Wiese aus der Luft (30.12.): Fotoaufnahmen (Poly Haven, CC0) statt gerechnetem Rauschen. Rot: Helligkeit, Grün: Anteil Grün gegen Stroh, Blau: Erde. Fehlt das Bild, bleibt der gerechnete Boden. */
 const WLU={uWL:{value:TG},uWLk:{value:0}};
-if(GRUEN){const i=new Image();i.onload=()=>{const t=new THREE.Texture(i);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=ANISO;t.needsUpdate=true;TEXS.push(t);WLU.uWL.value=t;WLU.uWLk.value=BQ.get('wl')==='0'?0:1;};i.src=AS+'tex/wiese_luft.webp';}
+if(GRUEN){const i=new Image();i.onload=()=>{i.onload=null;const t=new THREE.Texture(i);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=ANISO;t.needsUpdate=true;TEXS.push(t);WLU.uWL.value=t;WLU.uWLk.value=BQ.get('wl')==='0'?0:1;};i.src=AS+'tex/wiese_luft.webp';}
 matGel.onBeforeCompile=sh=>{
   Object.assign(sh.uniforms,GU,ULU,KORNU,GRUEN?WLU:{},{uSo:{value:SD},uTE:{value:TE},uTR:{value:TR},uTP:{value:TP}});
   if(BU)sh.uniforms.uFels={value:BURG.texturen().fels};

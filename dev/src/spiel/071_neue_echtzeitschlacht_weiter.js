@@ -314,7 +314,7 @@ function battleFrame(dt){TU.uSea.value=BATTLE&&BATTLE.season!=null?BATTLE.season
     if(u.ring.visible){u.ring.material=B.sel.has(u)?BMAT.sel:BMAT.tgt;u.ring.position.set(u.x,gh(u.x,u.z)+0.15,u.z);const r=Math.max(u.hw,u.hd)+0.6;u.ring.scale.set(r,1,r);}
   }
   if(B.markT>0){B.markT-=dt;BMAT.mark.opacity=clamp(B.markT,0,1)*0.9;if(B.markT<=0)B.marker.visible=false;}
-  applyCam();{const c0=performance.now();renderer.render(B.scene,camera);try{FPSMON.tick(performance.now(),performance.now()-c0);}catch(e){}}
+  applyCam();{const c0=performance.now();KNB.zeichne(B.scene,camera);try{FPSMON.tick(performance.now(),performance.now()-c0);}catch(e){}}
   for(const u of B.units){if(!active(u)){u.chip.style.visibility='hidden';continue;}placeEl(u.chip,u.x,gh(u.x,u.z)+3.5,u.z);}
   B.uiT-=dt;if(B.uiT<=0)updateBUI();
 }
