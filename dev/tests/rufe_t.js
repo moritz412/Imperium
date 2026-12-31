@@ -1,0 +1,12 @@
+// node -r ./cloud.js rufe_t.js : Rufe der Offiziere kommen selten, nur bei Anlass, und alle Dateien sind da. Prüft Auslösen, nicht den Klang.
+const {chromium}=require('playwright'),fs=require('fs'),path=require('path');const PORT=process.env.PORT||8772;let bad=0;const ok=(n,c,i)=>{if(!c)bad++;console.log((c?'PASS ':'FAIL ')+n+(i!=null?'  '+JSON.stringify(i):''));};
+(async()=>{const N=['rede','rede2','schilde','pfeile','links','rechts','stand','weicht','vor','angriff','tor','bresche','brechen','zurueck','sieg','gebruell'],D=path.join(__dirname,'../proto/ton');
+ const f=N.flatMap(n=>[1,2].map(k=>path.join(D,`s_rf_${n}_${k}.mp3`)));ok('32 Rufdateien vorhanden',f.every(x=>fs.existsSync(x)),Math.round(f.reduce((s,x)=>s+fs.statSync(x).size,0)/1024)+' KB');
+ const b=await chromium.launch(),p=await b.newPage({viewport:{width:1194,height:834}});p.setDefaultTimeout(400000);const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,200)));
+ await p.goto(`http://localhost:${PORT}/dev/proto/schlacht_spiel.html?g=niedrig&gel=plain&klima=gemaessigt&saat=5`,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>window.SCHLACHT&&SCHLACHT.phase==='aufstellung',null,{polling:500});
+ const r=await p.evaluate(async()=>{const S=SCHLACHT,P=performance.now.bind(performance);let off=0;performance.now=()=>P()+off;const out=[];
+  for(const ep of[0,1,4]){if(S.phase!=='aufstellung')S.neu();const L=[];for(const s of[0,1]){const z=s?70:-70,f=(rolle,dx,dz)=>L.push({s,volk:'rom',kultur:'latein',rolle,epoche:ep,x:dx,z:z+(s?dz:-dz)});f('sword',-40,0);f('spear',-14,0);f('sword',14,0);f('spear',40,0);f('missile',-20,-16);f('missile',20,-16);f('cav',-75,0);f('cav',75,0);}
+   await S.gefecht({id:'r'+ep,n:'R',seiten:['A','B'],text:'',umgebung:'keine',einheiten:L});S.kiSeiten(true,true);S.start();let t=0,max=0,v=0;const zeit=[];while(S.phase==='schlacht'&&t<300){S.rechne(1,1/20);t++;off+=1000;const n=Object.values(S.rufe()).reduce((a,b)=>a+b,0);if(n>v)zeit.push(t);max=Math.max(max,n-v);v=n;}
+   out.push({ep,sek:t,rufe:S.rufe(),zahl:v,max,zeit});}return out;});
+ for(const x of r){ok(`Epoche ${x.ep}: Rufe kommen, aber selten (höchstens einer je 4 s, im Mittel höchstens einer je 10 s)`,x.zahl>=2&&x.max<=1&&x.zahl<=x.sek/10+2,x);}
+ ok('Napoleon: kein „Schilde hoch“',!r[2].rufe.schilde&&!r[2].rufe.pfeile);ok('keine Fehler',!errs.length,errs.slice(0,3));await b.close();process.exit(bad?1:0);})().catch(e=>{console.log('ABBRUCH',e.message.slice(0,500));process.exit(1);});

@@ -37,7 +37,7 @@ function verstAnkunft(u,k=0,n=1){
 }
 function ende(was){
   sPanK.fill(0);sTr.fill(0);sTw.fill(0);
-  phase='ende';ergebnis=was;gA.fill(0);G.fliegend=0;if(was==='sieg')ereignis('sieg_jubel',ziel.x,ziel.z);
+  phase='ende';ergebnis=was;gA.fill(0);G.fliegend=0;if(was==='sieg'){ereignis('sieg_jubel',ziel.x,ziel.z);ereignis('rf_sieg',ziel.x,ziel.z);}
   const gew=was==='sieg'?0:1;
   for(let i=0;i<NA;i++){
     const st=sSt[i];if(st!==S_FORM&&st!==S_KAMPF)continue;
