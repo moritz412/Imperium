@@ -28,10 +28,12 @@ function aufgang(q){
     const ex=Math.cos(ry),ez=-Math.sin(ry),nx=-Math.sin(ry),nz=-Math.cos(ry),x=qx(q,D),z=qz(q,D),w=re*n/2*lauf;
     Object.assign(A,{D,n,lauf,re,ry,x,z,fx:x-ex*(w+re*.5),fz:z-ez*(w+re*.5),kx:x+ex*(w-re*.4),kz:z+ez*(w-re*.4)});A.ox=A.kx-nx*(D-.95);A.oz=A.kz-nz*(D-.95);A.y=null;}
   A.L=Math.hypot(A.kx-A.fx,A.kz-A.fz);if(A.leiter)A.L=Math.max(A.L,A.y-H(A.fx,A.fz));A.G=A.L+Math.hypot(A.ox-A.kx,A.oz-A.kz);A.frei=0;return q._auf=A;}
+const gangSpur=(A,i)=>(i&1?1:-1)*(A.leiter?.42:.36);   // je zwei nebeneinander
 const gangHoch=(q,x,z)=>BU?q.oben-H(x,z):WA.h;   // Höhe des Gangs über dem Gelände bei x,z
-function gangOrt(A,t){   // Punkt auf dem Aufgang nach t Metern -> _ga = x, z, Höhe über Gelände
+function gangOrt(A,t,sp){   // Punkt auf dem Aufgang nach t Metern -> _ga = x, z, Höhe über Gelände
   const s=Math.min(1,t/A.L),w=t>A.L?(t-A.L)/Math.max(.01,A.G-A.L):0,x=t>A.L?A.kx+(A.ox-A.kx)*w:A.fx+(A.kx-A.fx)*s,z=t>A.L?A.kz+(A.oz-A.kz)*w:A.fz+(A.kz-A.fz)*s,u=H(A.fx,A.fz),o=A.y!=null?A.y:H(A.ox,A.oz)+WA.h;
-  _ga[0]=x;_ga[1]=z;_ga[2]=Math.max(0,u+(o-u)*s-H(x,z));}
+  const l=sp?sp/(Math.hypot(A.kx-A.fx,A.kz-A.fz)||1):0,X=x-(A.kz-A.fz)*l,Z=z+(A.kx-A.fx)*l;   // sp: linke oder rechte Spur
+  _ga[0]=X;_ga[1]=Z;_ga[2]=Math.max(0,u+(o-u)*s-H(X,Z));}
 /* Burg: Nachbarabschnitte desselben Rings hängen am Eck oder durch einen Turm zusammen. Gibt den Punkt, an dem sich beide Mauerlinien treffen (auf einer Linie: die Mitte dazwischen) */
 function burgEck(a,b){if(!a||!b||!a.wehr||!b.wehr||a.ring!==b.ring||a.offen||b.offen)return null;const M=a._eck||(a._eck=new Map());if(M.has(b))return M.get(b);
   const dx=b.x-a.x,dz=b.z-a.z,D=a.tx*b.tz-a.tz*b.tx;let P=null;if(Math.hypot(dx,dz)<34){if(Math.abs(D)<.12){if(Math.abs(dx*a.nx+dz*a.nz)<1.5)P=[(a.x+b.x)/2,(a.z+b.z)/2];}else{const t=(dx*b.tz-dz*b.tx)/D,x=a.x+a.tx*t,z=a.z+a.tz*t;if(Math.hypot(x-a.x,z-a.z)<24&&Math.hypot(x-b.x,z-b.z)<24)P=[x,z];}}
@@ -52,12 +54,12 @@ function gangSchritt(u,i,st,dt){   // Höhe und Weg auf Treppe und Gang. true = 
   let a=sGa[i];if(!a){if(sWY[i])sWY[i]=sWY[i]<.02?0:sWY[i]*Math.max(0,1-dt*5);return false;}
   let q=WA.L[sGq[i]];
   if(a===GA_UNTEN){if(sWY[i])sWY[i]*=Math.max(0,1-dt*5);if(!u.wehr||st===S_FLIEH){sGa[i]=0;return false;}
-    const A=aufgang(u.wehr);if(Math.hypot(sX[i]-A.fx,sZ[i]-A.fz)>1.7||A.frei>spielzeit&&A.frei<spielzeit+3)return false;A.frei=spielzeit+(A.leiter?.62:.42);sGa[i]=GA_AUF;sGq[i]=WA.L.indexOf(u.wehr);sGt[i]=0;return true;}
+    const A=aufgang(u.wehr);if(Math.hypot(sX[i]-A.fx,sZ[i]-A.fz)>1.7||A.frei>spielzeit&&A.frei<spielzeit+3)return false;A.frei=spielzeit+(A.leiter?.31:.24);sGa[i]=GA_AUF;sGq[i]=WA.L.indexOf(u.wehr);sGt[i]=0;return true;}
   if(q.k&&q.offen){sGa[i]=0;return false;}   // Bresche: wer noch lebt, liegt im Schutt
   if(a===GA_OBEN){
     if(!gangBleibt(u,q)||st===S_FLIEH){const s=gangSeg(q);if(!s){sGa[i]=0;return false;}const A=aufgang(s),dx=A.ox-sX[i],dz=A.oz-sZ[i],d=Math.hypot(dx,dz);
       if(st===S_FLIEH&&d>.1){const v=Math.min(3.2*dt,d);sX[i]+=dx/d*v-sVX[i]*dt;sZ[i]+=dz/d*v-sVZ[i]*dt;}
-      if(d<1.6&&!(A.frei>spielzeit&&A.frei<spielzeit+3)){A.frei=spielzeit+(st===S_FLIEH?.25:A.leiter?.62:.42);sGa[i]=GA_AB;sGq[i]=WA.L.indexOf(s);sGt[i]=A.G;return true;}}
+      if(d<1.6&&!(A.frei>spielzeit&&A.frei<spielzeit+3)){A.frei=spielzeit+(st===S_FLIEH?.18:A.leiter?.31:.24);sGa[i]=GA_AB;sGq[i]=WA.L.indexOf(s);sGt[i]=A.G;return true;}}
     if(BU&&u.wehr&&u.wehr!==q&&gangBleibt(u,q)){const P=burgEck(q,u.wehr);if(Math.hypot(P[0]-sX[i],P[1]-sZ[i])<1.4){q=u.wehr;sGq[i]=WA.L.indexOf(q);}}   // am Eck: ab hier gilt der neue Abschnitt
     else if(BU){BU.lok(q,sX[i],sZ[i]);const d=Math.max(-q.hb+.55,Math.min(q.hb+.45,BU.bd)),m=q.lg/2,l=Math.abs(BU.bl)>m+1?BU.bl:Math.max(-m,Math.min(m,BU.bl));if(d!==BU.bd||l!==BU.bl){sX[i]=qx(q,d,l);sZ[i]=qz(q,d,l);}}
     else{const d=wandD(sZ[i],sX[i]),e=d<(WA.holz?-.05:-.55)?(WA.holz?-.05:-.55):d>1.35?1.35:null;if(e!=null){if(RI){RI.pos(_wgs,e);sX[i]=_wgx;sZ[i]=_wgz;}else sZ[i]=wandZ(e);}if(u.wehr!==q){const p=wandAbschnitt(sX[i],sZ[i]);if(p!==q)sGq[i]=WA.L.indexOf(p);}}
@@ -65,9 +67,9 @@ function gangSchritt(u,i,st,dt){   // Höhe und Weg auf Treppe und Gang. true = 
   /* auf der Treppe: er folgt dem Aufgang, nicht den Kräften des Gedränges */
   if(a===GA_AUF&&(!u.wehr||st===S_FLIEH))a=sGa[i]=GA_AB;else if(a===GA_AB&&u.wehr===q&&st!==S_FLIEH)a=sGa[i]=GA_AUF;
   const A=aufgang(q),r=a===GA_AUF?1:-1,v=(A.leiter&&sGt[i]<A.L?1.15:1.45)*(st===S_FLIEH?1.6:1)*sJit[i];sGt[i]+=r*v*dt;
-  if(sGt[i]>=A.G){sGa[i]=GA_OBEN;sX[i]=A.ox;sZ[i]=A.oz;sWY[i]=gangHoch(q,A.ox,A.oz);return true;}
+  if(sGt[i]>=A.G){sGa[i]=GA_OBEN;sWY[i]=gangHoch(q,sX[i],sZ[i]);return true;}
   if(sGt[i]<=0){sGa[i]=0;sWY[i]=0;return false;}
-  gangOrt(A,sGt[i]);const k=Math.min(1,dt*9);sX[i]+=(_ga[0]-sX[i])*k;sZ[i]+=(_ga[1]-sZ[i])*k;sWY[i]=_ga[2];
+  gangOrt(A,sGt[i],gangSpur(A,i));const k=Math.min(1,dt*9);sX[i]+=(_ga[0]-sX[i])*k;sZ[i]+=(_ga[1]-sZ[i])*k;sWY[i]=_ga[2];
   const s=sGt[i]<A.L,wx=s?A.kx-A.fx:A.ox-A.kx,wz=s?A.kz-A.fz:A.oz-A.kz,l=Math.hypot(wx,wz)||1;sVX[i]=wx/l*r*v;sVZ[i]=wz/l*r*v;sR[i]+=wrap(Math.atan2(wx,wz)+(r<0&&!A.leiter?PI:0)-sR[i])*Math.min(1,dt*8);return true;}
 const gangKlettert=i=>ENGE_AN&&sGa[i]>GA_OBEN&&BU&&sGt[i]<aufgang(WA.L[sGq[i]]).L;
 const gangSturz=j=>{if(ENGE_AN&&sGa[j]>GA_OBEN){sFall[j]=sWY[j];sWY[j]=0;}sGa[j]=0;};   // auf der Treppe getroffen: er fällt hinunter
@@ -113,7 +115,7 @@ function engeTick(dt){
 const wehrSturm=u=>!!u.wA||!BU&&wandD(u.mz,u.mx)<WA.b;   // vor der Mauer werfen schon die Regeln in sturmTick
 function engNach(u){   // das zweite Glied holt sich Frische aus dem dritten
   for(let c=0;c<u.br;c++){const a=u.occ[u.br+c],b=2*u.br+c<PRO?u.occ[2*u.br+c]:-1;if(a<0||b==null||b<0||a===u.genId||b===u.genId||a===u.traeger||b===u.traeger||sFat[a]<sFat[b]+.04)continue;u.occ[u.br+c]=b;u.occ[2*u.br+c]=a;sSlot[b]=u.br+c;sSlot[a]=2*u.br+c;sFoe[a]=sFoe[b]=-1;}}
-const engMuede=(u,i,dt)=>engDrin(u)&&!u.reit&&u.linie?(sSlot[i]<u.br?.0045:sSlot[i]>=u.br*2?-.006:0)*dt/ZK:0;   // vorn ermüdet man schneller, hinten schöpft man Atem
+const engMuede=(u,i,dt)=>engDrin(u)&&!u.reit&&u.linie?(sSlot[i]<u.br?.0022:sSlot[i]>=u.br*2?-.006:0)*dt/ZK:0;   // vorn ermüdet man schneller, hinten schöpft man Atem
 
 /* Hängt der Anker an einer Hausecke (gleiche Stelle, freier Weg gemeldet), geht die Truppe kurz von Feld zu Feld statt in langen Geraden */
 let gasseKurz=false;

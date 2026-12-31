@@ -35,7 +35,7 @@ const MP=(()=>{let box=null;const K=new Map(),_p=new THREE.Vector3();
       const m=k.netz();m.castShadow=m.receiveShadow=true;scene.add(m);T.m=m;}catch(e){console.warn('Aufgänge',e);}}
   /* Burg: je Abschnitt eine Leiter an der Hofseite, dieselben Maße wie der Weg der Männer (aufgang in 017e) */
   function leitern(){const k=HAUS.kit;try{k.material();k.beginn();for(const q of WA.L){if(!q.wehr||q.nurBr)continue;const A=aufgang(q),a=k.zahl(),y=H(A.fx,A.fz),h=A.y-y;if(h<1)continue;const lg=Math.hypot(h+.9,1.5*(h+.9)/h),c=[.62,.5,.38];
-        k.wo(A.fx,y,A.fz,qf(q),()=>k.rein(new THREE.Matrix4().makeRotationX(Math.atan2(1.5,h)),()=>{for(const s of[-.3,.3])k.kasten('holz',s-.045,-.2,-.05,s+.045,lg,.05,c);for(let i=.25;i<lg-.1;i+=.3)k.kasten('holz',-.3,i-.025,-.03,.3,i+.025,.03,[.7,.57,.43]);}));T.R.push({q,a,b:k.zahl(),weg:false});}
+        k.wo(A.fx,y,A.fz,qf(q),()=>k.rein(new THREE.Matrix4().makeRotationX(Math.atan2(1.5,h)),()=>{for(const m of[-.42,.42])for(const s of[-.26,.26])k.kasten('holz',m+s-.045,-.2,-.05,m+s+.045,lg,.05,c);for(const m of[-.42,.42])for(let i=.25;i<lg-.1;i+=.3)k.kasten('holz',m-.26,i-.025,-.03,m+.26,i+.025,.03,[.7,.57,.43]);}));T.R.push({q,a,b:k.zahl(),weg:false});}
       const m=k.netz();m.castShadow=m.receiveShadow=true;scene.add(m);T.m=m;}catch(e){console.warn('Leitern',e);}}
   function bruch(){if(T&&T.m)for(const r of T.R)if(r.q.offen!==r.weg){r.weg=!!r.q.offen;const p=T.m.geometry.attributes.position;if(!r.y)r.y=Array.from({length:r.b-r.a},(_,i)=>p.getY(r.a+i));for(let i=r.a;i<r.b;i++)p.setY(i,r.weg?-90:r.y[i-r.a]);p.needsUpdate=true;}}
   let tk=0;
