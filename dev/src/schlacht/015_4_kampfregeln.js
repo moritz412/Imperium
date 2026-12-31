@@ -405,7 +405,7 @@ function artSchuss(u,i,in_){   // Gerät und Helfer wissen vorher, wann der Schu
 function abwurf(i){   // Geschoss startet: ballistische Bahn, Streuung wächst mit der Entfernung
   const u=U[sUnit[i]],F=feuerArt(u);if(!F||sAmmo[i]<=0)return;
   sAmmo[i]--;
-  const k=F.typ==='stein'||F.typ==='brocken'?1:0,q=k*GN+gHead[k];gHead[k]=(gHead[k]+1)%GN;gNa[q]=F.naft?1:0;gFT[q]=F;if(!k)gFp[q]=F.feuer?1:0;gSk[q]=F.naft?1.15:F.typ==='brocken'?u.art&&u.art.geraet==='blide'?4.2:2.6:F.typ==='pfeil'?.55:F.typ==='bolzen'?1.6:F.typ==='kugel'?.001:F.typ==='kanone'?.12:1;
+  const k=F.typ==='stein'||F.typ==='brocken'?1:0,q=k*GN+gHead[k];gHead[k]=(gHead[k]+1)%GN;gNa[q]=F.naft?1:0;gFT[q]=F;if(!k)gFp[q]=F.feuer?1:0;gSk[q]=F.naft?1.15:F.typ==='brocken'?u.art&&u.art.geraet==='blide'?4.2:2.6:F.typ==='pfeil'?.55:F.typ==='bolzen'?1.6:F.typ==='kugel'?.001:F.typ==='kanone'?.12:F.axt?.52:1;
   if(gA[q]===1)G.fliegend--;
   const aq=u.art&&u.art.geraet&&u.gun&&u.gun[(sSlot[i]/u.art.crew)|0],am=aq&&ARTG.mund(u.art.geraet),fx=Math.sin(aq?u.f:sR[i]),fz=Math.cos(aq?u.f:sR[i]),ox=aq?aq.x+fx*am[0]:sX[i]+fx*.35,oz=aq?aq.z+fz*am[0]:sZ[i]+fz*.35,oy=aq?H(aq.x,aq.z)+am[1]:H(sX[i],sZ[i])+(WA?sWY[i]:0)+1.65+(sRt[i]?.75:0);
   const d=Math.hypot(sAX[i]-ox,sAZ[i]-oz),blei=F.typ==='kugel'||F.typ==='kanone',T=Math.max(blei?.08:.35,fpFlug(d,F));if(!k)gGl[q]=0;if(blei){pulver(ox,oy,oz,fx,fz,F.typ==='kanone');if(FEU&&F.typ==='kugel')FEU.zuend(ox+fx*3,oz+fz*3,.0006);}   // glimmende Pfropfen

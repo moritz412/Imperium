@@ -132,6 +132,8 @@ const STADTWAND=(function(){
   const vorn=HV>0?0:PI;   // Drehung, mit der lokales +z zum Schlachtfeld schaut
   // --- Mauer
   if(CNW)MB=HANCN.mauerbau({vier,quader,holzf,stein});
+  const SPAET=W.ep===1&&!stil&&!holz;   // Spätantike: eigene Mauern und Bauten (030c)
+  if(SPAET)MB=spaetMauer({vier,quader,holzf,lin,zf,pers:ori,ost:/griech/.test(GEL.kultur||''),stein:ori?lin(212,168,118):lin(196,182,156)});
   const FE=W.fest||{},h=(nz?5.4:holz?4.8:7)+W.stufe*.9+(FE.wall==='hoch'?1.8:0),seg=17,scha=Math.max(0,Math.min(1,+W.schaden||0)),BR=new Map(),FEUER=[],HAEUS=[];   // schaden 0–1 nach Dauer der Belagerung: Breschen, rußige Mauern, brennende Häuser
   if(scha>.15&&!WA)for(let k=0;k<1+Math.round(scha*3);k++){const i=(zf()<.5?-1:1)*(2+(zf()*8|0));BR.set(i,.25+zf()*.35);}
   const zieg=W.ep>=4?lin(172,132,104):lin(186,164,134),band=lin(204,196,174),erde=lin(142,126,90);
@@ -169,7 +171,7 @@ const STADTWAND=(function(){
     for(let ii=0;ii<(RI?RI.n:30);ii++){const q=RI?WA.L[ii]:null,i=RI?q.k:ii-15,A=RI?RI.pos(q.s-RI.seg/2,0).slice():[i*seg-seg/2,wandZ(0)],B=RI?RI.pos(q.s+RI.seg/2,0).slice():[i*seg+seg/2,wandZ(0)],e={A,B};
       if(i===0){e.tor=RI?q.id:0;e.schluessel=RI?'tor'+q.id:'tor';}else{if(RI||Math.abs(i)<=3)e.key=i;if(RI?RI.turmAn(q):i%3===0||FE.turm&&i!==1&&Math.abs(i)<5){e.turm=true;e.turmNr=tn++;}}sek.push(e);}
     const c0=((OPT.farben||[0xb02a22,0x7a3fa0])[W.seite?1:0])|0,fc=new THREE.Color(c0).convertSRGBToLinear(),gr=(fc.r+fc.g+fc.b)/3;
-    const N=WEHR.bauen({sek,zu:!!RI,innen:RI?[RI.cx,RI.cz]:null,eigenBresche:!!SBR,aus:-dz,h,saat:(((GEL.saat|0)*131+(RI&&GEL.mauer.form!=null?GEL.mauer.form|0:GSAAT|0)*17+4242)>>>0)%2000000,sand:ori,gang:FE.wall==='wehrgang',farbe:[fc.r*.75+gr*.2,fc.g*.75+gr*.2,fc.b*.75+gr*.2],Hb:(x,z)=>H(x,z),
+    const N=WEHR.bauen({volk:ori?null:volkBau(),sek,zu:!!RI,innen:RI?[RI.cx,RI.cz]:null,eigenBresche:!!SBR,aus:-dz,h,saat:(((GEL.saat|0)*131+(RI&&GEL.mauer.form!=null?GEL.mauer.form|0:GSAAT|0)*17+4242)>>>0)%2000000,sand:ori,gang:FE.wall==='wehrgang',farbe:[fc.r*.75+gr*.2,fc.g*.75+gr*.2,fc.b*.75+gr*.2],Hb:(x,z)=>H(x,z),
       Z:{zeit:UWT,brand:BRF,nacht:NACHT,schnee:WET==='schnee'||GKL==='schnee',nass:WET==='regen',boden:boden(0)}});
     for(const o of N.meshes){o.layers.enable(2);scene.add(o);}GMATS.push(N.mat);TEXS.push(...HAUS.stapel);Object.assign(TEILE,N.TEILE);window._wehrMs=Math.round(performance.now()-t0);return N;})();
   const MAUER0=[P.length,Nn.length,Cc.length,Uv.length];
@@ -229,7 +231,7 @@ const STADTWAND=(function(){
   const zitBau=()=>{const F=ZP,ring=zitRing(F,RI),L=ring.abschnitte(holz,100,90),mt=nz?zieg:stein,y=H(F.X,F.Z),n=F.P.length,gb=atan2_(F.fx,F.fz),k=F.k;
     if(NEUW){const t0=performance.now(),sek=[];let tn=0;L.forEach((q,i)=>{const e={A:q.a.slice(),B:q.b.slice()};if(q.id===0){e.tor=0;e.schluessel='tor0';}else e.key=q.k;if(F.T[i]){e.turm=true;e.turmNr=tn++;}sek.push(e);});
       const c0=((OPT.farben||[0xb02a22,0x7a3fa0])[W.seite?1:0])|0,fc=new THREE.Color(c0).convertSRGBToLinear(),gr=(fc.r+fc.g+fc.b)/3;
-      const N=WEHR.bauen({sek,zu:true,innen:[F.X,F.Z],aus:-dz,h,saat:(((GEL.saat|0)*131+9173)>>>0)%2000000,sand:ori,gang:false,farbe:[fc.r*.75+gr*.2,fc.g*.75+gr*.2,fc.b*.75+gr*.2],Hb:(x,z)=>H(x,z),Z:{zeit:UWT,brand:BRF,nacht:NACHT,schnee:WET==='schnee'||GKL==='schnee',nass:WET==='regen',boden:boden(0)}});
+      const N=WEHR.bauen({volk:ori?null:volkBau(),sek,zu:true,innen:[F.X,F.Z],aus:-dz,h,saat:(((GEL.saat|0)*131+9173)>>>0)%2000000,sand:ori,gang:false,farbe:[fc.r*.75+gr*.2,fc.g*.75+gr*.2,fc.b*.75+gr*.2],Hb:(x,z)=>H(x,z),Z:{zeit:UWT,brand:BRF,nacht:NACHT,schnee:WET==='schnee'||GKL==='schnee',nass:WET==='regen',boden:boden(0)}});
       for(const o of N.meshes){o.layers.enable(2);scene.add(o);}GMATS.push(N.mat);Object.assign(ZT,N.TEILE);window._zitMs=Math.round(performance.now()-t0);}
     else{
       const T=nz?2.4:1.4;
@@ -292,7 +294,7 @@ const STADTWAND=(function(){
   let lmV=0;const lm=(x,t,rb,rt)=>{if(RI){const o=lmR(rb,rt);ORTE_LM.push(o);return o;}if(lmV&&sv){const ax=Math.abs(x);x=x*(.86+vz()*.42)+(ax<20?(vz()-.5)*30:0);t+=(vz()-.3)*20;if(WA&&t<40)t=40;if(!holz&&ax>30&&ax<70&&LM.length&&Math.abs(Math.abs(LM[0][0])-Math.abs(x))<30)x*=1.1;}if(WA)t+=66;const z=t;LM.push([x,z,rb,rt]);return[x,lz(x)+dz*t,boden(x)+hang(t)];},setz=(o,d)=>{ort(o[0],o[2],o[1],RI?o[4]:vorn+(d||0));if(RI)ORT.k=o[3];},sg=zf()<.5?-1:1;
   zitadelle();lmV=1;
   /* Bebauungsplan (27.12.): eine große Kirche (bzw. Tempel) nie am Markt, ab Grad 3 eine kleine dazu; Rathaus und Zunfthaus am Markt, Speicher an der Mauergasse; dann geschlossene Straßenfronten, Hinterhäuser, Höfe */
-  let PLANA=null;if(NEUH){const G=RI.G,y=boden(0);let gr=CNA?HANCN.plan(G,GROSSE):ANTIK?[{art:'tempel',w:12.6,d:19.6,ort:'kirche'},{art:'halle',w:20,d:6.6,ort:G>1?'markt':'rand'},...(G>2?[{art:'theater',w:23.5,d:20,ort:'rand'}]:[]),...(G>2?[{art:'tempel2',w:8.2,d:13.2,ort:'kirche'}]:[])]
+  let PLANA=null;if(NEUH){const G=RI.G,y=boden(0);let gr=CNA?HANCN.plan(G,GROSSE):ANTIK?[{art:'tempel',w:12.6,d:19.6,ort:'kirche'},{art:'halle',w:20,d:6.6,ort:G>1?'markt':'rand'},...(G>2?[W.ep===1?{art:'halle',w:20,d:6.6,ort:'rand'}:{art:'theater',w:23.5,d:20,ort:'rand'}]:[]),...(G>2?[{art:'tempel2',w:8.2,d:13.2,ort:'kirche'}]:[])]
       :[{art:'kirche',s:G>2?.92:.8,w:(G>2?.92:.8)*13.4,d:(G>2?.92:.8)*31.2,ort:'kirche'},{art:'speicher',w:8.8,d:13.4,ort:'rand'},...(G>2?[{art:'kapelle',w:8,d:14,ort:'kirche'}]:[]),{art:'rathaus',w:10.6,d:14.2,ort:'markt'},...(G>1?[{art:'zunft',w:9,d:10.6,ort:'markt',fern:1}]:[]),...(GROSSE?[{art:'speicher',w:8.8,d:13.4,ort:'rand'},{art:'zunft',w:9,d:10.6,ort:'markt',fern:1}]:[]),...(GROSSE>1?[{art:'kapelle',w:8,d:14,ort:'kirche'},{art:'speicher',w:8.8,d:13.4,ort:'rand'}]:[])];
     if(ANTIK&&GROSSE)gr.push({art:'halle',w:20,d:6.6,ort:'kirche'},{art:'tempel2',w:8.2,d:13.2,ort:'kirche'});
     if(OPT.stadtplan&&ANTIK)gr=STADTVIERTEL.bauplaetze({RI,s:WA.s,plan:OPT.stadtplan,gross:GROSSE});   // Besuchsstadt: Bauplätze nach Vierteln
@@ -393,7 +395,7 @@ const STADTWAND=(function(){
     for(let k=0;k<5;k++){const a=k/5*TAU+vz();ort(x+Math.cos(a)*r*.72,boden(x)+hang(t),lz(x)+dz*t+Math.sin(a)*r*.6,vz()*3);if(PALM)rundum(0,0,5,[[.4,-2],[.25,8]],15,holzf),rundum(0,0,7,[[.3,7.4],[3,6.6],[2.2,8.4],[0,9.2]],11,lin(84,104,58),1);else baum(ant||ori&&!ind);}}
   // Denkmal bzw. Brunnen am hinteren Rand des Platzes (25.12.)
   if(WA&&!holz&&FE.innen!=='zitadelle'&&(CNW||!(NEUH&&!ANTIK))){if(RI){const T=[...RI.stra].sort((a,b)=>a-b),a=(T[0]+T[1])/2,q=Math.min(RI.PR+.5,RI.mr(a)-3.4);ort(RI.cx+Math.sin(a)*q,boden(0),RI.cz-WA.s*Math.cos(a)*q,vorn);ORT.k=.8;}else ort(0,boden(0),wandZ(86),vorn);const c1=lin(214,204,184),br=lin(92,104,82);
-    if(MB){MB.brunnen();}
+    if(MB&&MB.brunnen){MB.brunnen();}
     else if(ori||osa||afr||ame){rundum(0,0,8,[[4.6,-.6],[4.6,.32],[3.9,.34],[3.9,1.15],[3.5,1.18],[3.45,.8]],12,c1,2);rundum(0,0,8,[[3.46,.82],[0,.86]],12,lin(86,120,128));rundum(0,0,8,[[.55,.4],[.42,2.1],[1.5,2.5],[1.55,2.75],[.3,2.7],[.22,3.7],[0,4.0]],12,c1,2);}
     else{for(let k=0;k<3;k++)quader(0,k?k*.42:-.6,0,7.2-k*1.3,(k+1)*.42,7.2-k*1.3,12,12,12,c1,3);quader(0,1.26,0,2.7,3.7,2.7,12,12,12,c1,3);quader(0,3.7,0,3.2,4.1,3.2,12,12,12,c1);
       if(W.ep>=3)rundum(0,0,4,[[1.15,4.1],[.78,13.2],[0,14.4]],12,c1,3);else{rundum(0,0,12,[[1.05,4.1],[.86,4.5],[.7,11.7],[.9,12.1],[.9,12.4],[0,12.42]],12,c1,3);rundum(0,0,7,[[.5,12.4],[.42,13.2],[.55,14.1],[.24,14.5],[.27,14.85],[0,15.1]],12,br,1);rundum(.62,.1,5,[[.12,13.7],[.09,15.4],[0,15.5]],12,br,1);}}}
@@ -415,7 +417,7 @@ const STADTWAND=(function(){
       .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
 {vec3 gl=vec3(0.);for(int i=0;i<12;i++){float a=smoothstep(0.,14.,uTb-uBrf[i].w);if(a<=0.)continue;vec3 v=uBrf[i].xyz-vNw;float d2=dot(v,v);gl+=vec3(1.,.40,.11)*a*(.86+.14*sin(uTb*9.+float(i)*2.))*(.35+.65*max(0.,dot(normalize(v),vNn)))/(1.+d2*.022);}totalEmissiveRadiance+=diffuseColor.rgb*(gl*${NACHT?'1.9':'.75'}+vec3(${NACHT?'.0':'.055,.058,.066'})); }
 ${NACHT?"{vec3 z=floor(vNw/vec3(2.6,2.7,2.6)+.37);float h=fract(sin(dot(z,vec3(12.9898,78.233,37.719)))*43758.5453),l=dot(texture2D(map,vUv).rgb,vec3(1.));totalEmissiveRadiance+=vec3(1.,.34,.07)*step(.66,h)*smoothstep(.255,.285,l)*(1.-smoothstep(.36,.44,l))*(.55+.75*fract(h*31.));}":''}`);};m.material.customProgramCacheKey=()=>'stadt3'+(NACHT?1:0)+(schnee?1:0)+(nassW?1:0);
-  if(MB)MB.blick(m);
+  if(MB&&MB.blick)MB.blick(m);
   const BOX4=RI&&RI.box&&RI.box.map(b=>({x:b.x,z:b.z,c:b.c,s:b.s,hb:b.hb,ht:b.ht,ry:Math.atan2(b.s,b.c)}));
   if(NZL&&NZL.length){const N=HAUSNZ.bauen(NZL,NZG,{RI,s:WA.s,yb:H(0,wandZ(40))+.03,box:BOX4,saat:GSAAT*31+W.ep,Z:{zeit:UWT,brand:BRF,nacht:NACHT,schnee,nass:nassW,himmel:LICHT_ALT?null:UHIM,boden:boden(0)}});
     N.netz.layers.enable(2);scene.add(N.netz);scene.add(N.schatten);GMATS.push(N.mat);TEXS.push(...HAUS.stapel);}
@@ -427,21 +429,22 @@ ${NACHT?"{vec3 z=floor(vNw/vec3(2.6,2.7,2.6)+.37);float h=fract(sin(dot(z,vec3(1
     for(const m of KRN.netze)scene.add(m);GMATS.push(KRN.mat);window._kram=[KRN.dreiecke,Math.round(performance.now()-_t0)];}
   /* Mittelalter: Fachwerk, Byzanz, Süden oder Orient je nach Kultur der Verteidiger (bekannt erst mit der Aufstellung) */
   if(NEUH&&NEUH.length&&!ANTIK&&!CNA){let bauIst;HANTIK=roster=>{const n={},s=GEL.mauer.seite?1:0;for(const r of roster||[])if(r.s===s&&r.kultur)n[r.kultur]=(n[r.kultur]||0)+(r.tag==='gen'?3:1);
-      const q=new URLSearchParams(location.search).get('bau'),bau=q?(q==='nord'?null:q):STADTBAU.mixWahl({kultur:Object.keys(n).sort((a,b)=>n[b]-n[a])[0],orient:ori,klima:GKL}),O={zeit:UWT,brand:BRF,nacht:NACHT,schnee,nass:nassW,himmel:LICHT_ALT?null:UHIM,boden:boden(0)},_t0=performance.now();
+      const V=ori?null:volkBau(),q=new URLSearchParams(location.search).get('bau'),bau=V||(q?(q==='nord'?null:q):STADTBAU.mixWahl({kultur:Object.keys(n).sort((a,b)=>n[b]-n[a])[0],orient:ori,klima:GKL})),O={zeit:UWT,brand:BRF,nacht:NACHT,schnee,nass:nassW,himmel:LICHT_ALT?null:UHIM,boden:boden(0)},_t0=performance.now();
       if(HSTADT){if(bau===bauIst)return;for(const o of HSTADT.meshes)scene.remove(o);HSTADT.weg();}bauIst=bau;
-      for(const h of NEUH)if(h.kirche)h.c=bau?STADTBAU.mixPutz(bau,0):[1,1,1];
-      if(bau)for(const h of NEUH)if(h.pi>=0){h.c=STADTBAU.mixPutz(bau,h.pi);h.r=Math.max(.55,h.r);}
+      const PZ=V?i=>VOLKBAU.putz(V,i):i=>STADTBAU.mixPutz(bau,i);
+      for(const h of NEUH)if(h.kirche)h.c=V?[1,1,1]:bau?PZ(0):[1,1,1];
+      if(bau)for(const h of NEUH)if(h.pi>=0){h.c=PZ(h.pi);h.r=Math.max(.55,h.r);}
       else for(const h of NEUH)if(h.pi>=0){h.c=HPUTZ[h.pi];if(h.r0!=null)h.r=h.r0;}
-      HSTADT=bau?STADTBAU.mix(NEUH,O,bau):HAUS.stadt(NEUH,O);HSTADT.det=HANDY?.7:1;HSTADT.bau=bau;window._hz=Math.round(performance.now()-_t0);for(const o of HSTADT.meshes)scene.add(o);GMATS.push(...HSTADT.mat);TEXS.push(...HAUS.stapel);KRAMB();};
+      HSTADT=V?VOLKBAU.stadt(NEUH,O,V,2):bau?STADTBAU.mix(NEUH,O,bau):HAUS.stadt(NEUH,O);HSTADT.det=HANDY?.7:1;HSTADT.bau=bau;window._hz=Math.round(performance.now()-_t0);for(const o of HSTADT.meshes)scene.add(o);GMATS.push(...HSTADT.mat);TEXS.push(...HAUS.stapel);KRAMB();};
     for(const h of NEUH)h.r0=h.r;}
   if(CNA&&NEUH.length)HANTIK=()=>HANCN.beginn(NEUH,{zeit:UWT,brand:BRF,nacht:NACHT,schnee,nass:nassW,himmel:LICHT_ALT?null:UHIM,boden:boden(0)},KRAMB);
   /* Antike: Bauweise nach Kultur der Verteidiger, erst mit der Aufstellung bekannt */
   if(ANTIK&&NEUH.length)HANTIK=roster=>{if(HSTADT){for(const o of HSTADT.meshes)scene.remove(o);HSTADT.weg();HSTADT=null;}
     const n={},s=GEL.mauer.seite?1:0;for(const r of roster)if(r.s===s&&r.kultur)n[r.kultur]=(n[r.kultur]||0)+(r.tag==='gen'?3:1);
     const kultur=Object.keys(n).sort((a,b)=>n[b]-n[a])[0],bau=new URLSearchParams(location.search).get('bau')||HAUSAN.bauweise(kultur,ori),_t0=performance.now();
-    for(const h of NEUH)if(h.pi>=0)h.c=HAUSAN.putz(bau,h.pi);
+    const spaet=SPAET&&bau!=='kelt'&&!OPT.stadtplan;for(const h of NEUH)if(h.pi>=0){h.c=HAUSAN.putz(bau,h.pi);if(spaet){const g=(h.c[0]+h.c[1]+h.c[2])/3;h.c=h.c.map((v,i)=>(g+(v-g)*.55)*[.86,.83,.78][i]);h.h=Math.min(h.h,8.4)*.82;}}   // Spätantike: verwitterter Putz, niedrigere Häuser
     if(OPT.stadtplan)STADTVIERTEL.einrichten({offen:!!GEL.mauer.offen,NEUH,PLANA,RI,WA,GROSSE,plan:OPT.stadtplan,y:boden(0),H,scene,bau,boxen:BOX});
-    HSTADT=HAUSAN.stadt(NEUH,{zeit:UWT,brand:BRF,nacht:NACHT,schnee,nass:nassW,himmel:LICHT_ALT?null:UHIM,boden:boden(0)},bau);HSTADT.det=HANDY?.7:1;HSTADT.bau=bau;window._hz=Math.round(performance.now()-_t0);for(const o of HSTADT.meshes)scene.add(o);GMATS.push(...HSTADT.mat);TEXS.push(...HAUS.stapel);KRAMB();};
+    HSTADT=HAUSAN.stadt(NEUH,{zeit:UWT,brand:BRF,nacht:NACHT,schnee,nass:nassW,himmel:LICHT_ALT?null:UHIM,boden:boden(0)},bau,spaet);HSTADT.det=HANDY?.7:1;HSTADT.bau=bau;window._hz=Math.round(performance.now()-_t0);for(const o of HSTADT.meshes)scene.add(o);GMATS.push(...HSTADT.mat);TEXS.push(...HAUS.stapel);KRAMB();};
   const brfSetzen=K=>{K.filter(q=>q[5]<1e5).slice(-12).forEach((q,i)=>BRF[i].set(q[0],q[1]+q[4]+2.5,q[2],q[5]));};m.userData.hang0=HANG0;
   // Trefferpunkt auf der Feldseite der Mauer für verirrte Kanonenkugeln
   const PFBAU=()=>{const N=512,K=14,c=[],h=new Float32Array(N*N),a=new Uint8Array(N*N*4),nm=new Uint8Array(N*N*4),la=holz||CNW?.25:1;for(let k=0;k<K*K;k++)c.push([(k%K+.5+(zf()-.5)*.78)/K*N,((k/K|0)+.5+(zf()-.5)*.78)/K*N,zf(),zf()]);
