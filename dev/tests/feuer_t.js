@@ -15,8 +15,8 @@ const E=(s,rolle,x,z,o)=>Object.assign({s,volk:'rom',kultur:'latein',rolle,epoch
  let a=await lage();await lauf(32);let c=await lage();ok('gehalten fällt kein eigener Schuss',c.u[0].mun===c.u[0].n*16,[c.u[0].n,c.u[0].mun]);
  await p.evaluate(()=>{SCHLACHT.waehle(0);});await p.waitForTimeout(600);await p.screenshot({path:'/tmp/bild_salve.png'});
  const knopf=await p.evaluate(()=>document.querySelector('#bFaeh').innerText.replace(/\s+/g,' '));ok('Knopf zeigt Salve!',/Salve!/.test(knopf),knopf);
- a=await lage();await p.evaluate(()=>SCHLACHT.faehigkeit(0,'salve'));await lauf(2);c=await lage();
- ok('Salve: fast alle schießen zugleich',a.u[0].mun-c.u[0].mun>=a.u[0].n*.8,[a.u[0].mun-c.u[0].mun,a.u[0].n]);ok('Salve erschüttert',a.u[1].mor-c.u[1].mor>=4,[a.u[1].mor,c.u[1].mor]);ok('danach Feuer frei',c.u[0].halten===false);
+ a=await lage();await p.evaluate(()=>SCHLACHT.faehigkeit(0,'salve'));const sofort=await lage();await p.evaluate(()=>{window._fest=1;SCHLACHT.units[1].morale=SCHLACHT.units[1].def.mor;});await lauf(2);c=await lage();   // Mut des Ziels halten, sonst flieht es und die zweite Salve hat kein Ziel
+ ok('Salve: fast alle schießen zugleich',a.u[0].mun-c.u[0].mun>=a.u[0].n*.8,[a.u[0].mun-c.u[0].mun,a.u[0].n]);ok('Salve erschüttert',a.u[1].mor-sofort.u[1].mor>=4,[a.u[1].mor,sofort.u[1].mor]);ok('danach Feuer frei',c.u[0].halten===false);
  await p.evaluate(()=>{window._fest=1;SCHLACHT.units[1].morale=SCHLACHT.units[1].def.mor;return SCHLACHT.faehigkeit(0,'salve');});await lauf(32);a=await lage();await p.evaluate(()=>SCHLACHT.faehigkeit(0,'salve'));await lauf(2);c=await lage();
  ok('zweite Salve nach dem Nachladen',a.u[0].mun-c.u[0].mun>=a.u[0].n*.7,[a.u[0].mun-c.u[0].mun,a.u[0].n]);
  // 3 Antike: Pilum-Salve bleibt einmal je Schlacht, keine Musketenregeln

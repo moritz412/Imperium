@@ -4,7 +4,7 @@
    Sturm mit dem Bajonett: kurz vor dem Zusammenprall zeigt sich, wer die Nerven behält.
    ==================================================================================================== */
 const SALVE={dauer:1.6,schaden:1.25,weit:70,mut:[[25,15],[40,10],[1e9,4]],ross:1.7};   // mut: [bis Meter, Schock]
-const STURM={ab:4,nah:22,pause:45,bruch:30,stock:30,ruhig:1.65,hart:3,hoechst:.78,art:{N2_grenadier:1.2,garde:1.2,schuetze:.7,flanke:.6}};
+const STURM={ab:4,nah:22,pause:45,bruch:30,stock:30,ruhig:1.58,hart:3,hoechst:.72,art:{N2_grenadier:1.2,garde:1.2,schuetze:.7,flanke:.6}};
 const feuerwaffe=u=>u.muske||(u.fern&&u.fern.typ==='kugel'&&!u.art&&(u.ein.epoche|0)>=3?u.fern:null);
 const feuerArt=u=>u.salveT>0&&u.salveW?u.salveW:u.def.fern||u.def.muske||(u.salveT>0?salveF(u):null);
 const engerBogen=u=>!!u.muske||u.fo==='linie';   // die Linie feuert nur nach vorn (etwa 70 Grad je Seite); Plänkler und Reiter frei
