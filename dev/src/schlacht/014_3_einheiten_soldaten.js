@@ -194,7 +194,7 @@ function traegerFahne(u,t){   // Feldzeichen an die Hände des Trägers; true = 
   const o=id*12,ln=gAn[o+1];let f=(spielzeit-gAn[o+2])*gAn[o+3]*30;f=gAn[o+8]>.5?((f%ln)+ln)%ln:Math.max(0,Math.min(ln-1,f));const q=(gAn[o]+Math.min(ln-1,f|0))*6,gr=.91+((id*7919)%101)/101*.14;
   if(u.fpX==null){u.fpX=new Float32Array(6);for(let k=0;k<6;k++)u.fpX[k]=B[q+k];}else for(let k=0;k<6;k++)u.fpX[k]+=(B[q+k]-u.fpX[k])*.4;   // weich über Clipwechsel
   const F=u.fpX;_fy.setFromAxisAngle(OBEN,gRo[id]);_fg.set(F[0]*gr,F[1]*gr,F[2]*gr).applyQuaternion(_fy);_fa.set(F[3],F[4],F[5]).normalize().applyQuaternion(_fy);
-  const gy=H(sX[id],sZ[id])+(WA?Math.max(sWY[id],wandHoehe(sX[id],sZ[id]))+(GRT?grabenY(sX[id],sZ[id]):0):0),L=.98;
+  const gy=H(sX[id],sZ[id])+(WA?Math.max(sWY[id],wandHoehe(sX[id],sZ[id]))+(GRT?grabenY(sX[id],sZ[id]):0):0)+(FWK?FWK.tY[id]:0),L=.98;
   u.flag.quaternion.setFromUnitVectors(OBEN,_fa).multiply(_fy);u.flag.position.set(sX[id]+gOX[id]+_fg.x-_fa.x*L,gy+_fg.y-_fa.y*L,sZ[id]+gOZ[id]+_fg.z-_fa.z*L);return true;
 }
 let _tx=0,_tz=0;

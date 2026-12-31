@@ -161,6 +161,7 @@ function bewegen(dt){
     u.state=moving?(u.run?'lauf':'marsch'):'steht';
   }
 }
+const sp2=(x,z)=>x*x+z*z;
 function ansturmZiel(i){   // nächster Gegner bis 10 m vor dem Reiter (Winkel zählt mit)
   const side=sSide[i],cx=((sX[i]-GX0)/ZELLE)|0,cz=((sZ[i]-GZ0)/ZELLE)|0,fx=Math.sin(sR[i]),fz=Math.cos(sR[i]);
   let best=-1,bs=1e9;
@@ -375,6 +376,10 @@ function figuren(dt){
       const l=Math.sqrt(dvx*dvx+dvz*dvz),e=Math.abs(wrap(Math.atan2(dvx,dvz)-sR[i])),k=sCh[i]===1?1:e<.35?1:e>1.5?0:(1.5-e)/1.15;   // Ansturm: Tempo bleibt, gelenkt wird über die Drehrate
       dvx=Math.sin(sR[i])*l*k;dvz=Math.cos(sR[i])*l*k;
     }
+    // Feldwerk: Fliehende suchen Tor oder Bresche; wer auf einen Turm soll, geht zur Leiter
+    if(FWK&&FWK.aktiv){if(st===S_FLIEH){if(sDelay[i]<=0&&(dvx||dvz)&&FWK.flucht(i,u,dvx,dvz,dt)){if(FWK.x===null){soldatWeg(i);continue;}dvx=FWK.x;dvz=FWK.z;face=Math.atan2(dvx,dvz);hf=true;}}
+      else if(u.turm&&turmGang(FWK,i,u)){dvx=FWK.x;dvz=FWK.z;if(dvx||dvz){face=Math.atan2(dvx,dvz);hf=true;}}
+      else if(schlachtZ-FWK.AT[i]<1.3&&!reit&&sFoe[i]<0&&sp2(dvx,dvz)<.2){face=FWK.AF[i];hf=true;}}
     // Gelände: bergauf langsamer und müder, bergab etwas schneller, Wald bremst
     let slope=0;
     if(dvx!==0||dvz!==0){
@@ -399,7 +404,8 @@ function figuren(dt){
       pferdClip(i,sp,u);if(!u.wagen)reiterTakt(i,sp);
     }else if(act===A_NIX&&!sJub[i]){
       eigenleben(i,u,st,sp,dt);
-      if(sGest[i]>0){}   // laufende Regung nicht ueberschreiben
+      if(FWK&&st!==S_FLIEH&&sp<.35&&schlachtZ-FWK.AT[i]<1.3&&FWK.tY[i]<1){sGest[i]=0;setClip(i,i%3===0?C.draengen:i&1?C.ueberkopf:C.schlag_c,.75+((i*17)%10)/22);}   // Männer am Werk: hacken, stemmen, reißen
+      else if(sGest[i]>0){}   // laufende Regung nicht ueberschreiben
       else if(st===S_FLIEH){
         if(sDelay[i]>0)setClip(i,C.kampf_bereit,sJit[i]);else setClip(i,C.fliehen,Math.max(.55,Math.min(1.7,sp/((KIT[sKit[i]].cl[C.fliehen].speed||K.run*.9)*GROSS(i)))));
       }else{
@@ -475,8 +481,8 @@ function figuren(dt){
     else if(WA&&WA.o.length&&!u.wehr&&!oben&&!reit){const d=wandD(sZ[i],sX[i]),s_=RI?_wgs:sX[i];if(d>-WA.b-2.4&&d<-WA.b+.3){const o=wandBei(sX[i],.3,false,sZ[i]);if(o&&o.art==='leiter'&&!o.turm){const k=dS(s_,o.s),z=(k<-1.25?-2.5:k>1.25?2.5:0)-k,q=z*Math.min(1,dt*2.5);if(RI){sX[i]+=o.q.tx*q;sZ[i]+=o.q.tz*q;}else sX[i]+=q;}}}   // unten an einer Leiter anstellen
     if(WA&&!oben&&(ENGE_AN||!u.wehr)&&wandPush(sX[i],sZ[i],sRad[i]*.6,BU?BU.v(u):reit===1)){if(st===S_FLIEH&&wandInnen(sZ[i],sX[i])&&(RI?Math.random()<.03:Math.abs(sX[i])>WA.xs-2||wandD(sZ[i])>WA.t-2)){soldatWeg(i);continue;}   // Flüchtende verschwinden in den Gassen
       sX[i]=_hx;if(_hz!==sZ[i]){sZ[i]=_hz;sVZ[i]=0;}}
-    // Feldwerk: nicht hindurch (Fliehende klettern hinüber); Pferde brechen sich an Pfählen und Spanischen Reitern
-    if(FWK&&FWK.aktiv&&st!==S_FLIEH){const s=FWK.schieb(sX[i],sZ[i],ox0,oz0,sRad[i]*.5,FWK.klasse(u),u.side);if(s){sX[i]=FWK.x;sZ[i]=FWK.z;sVX[i]*=.5;sVZ[i]*=.5;
+    // Feldwerk: nie hindurch, auch nicht fliehend; Pferde brechen sich an Pfählen und Spanischen Reitern
+    if(FWK&&FWK.aktiv){const s=FWK.schieb(sX[i],sZ[i],ox0,oz0,sRad[i]*.5,FWK.klasse(u),u.side);if(s){sX[i]=FWK.x;sZ[i]=FWK.z;sVX[i]*=.5;sVZ[i]*=.5;
       if(reit&&sp>3.5&&(s.t==='pfaehle'||s.t==='reiter')){sHP[i]-=.8;if(sCh[i]===1)sCh[i]=2;sRush[i]=0;if(sHP[i]<=0){sterbeDir(i,-sVX[i],-sVZ[i],u,1);continue;}if(pT[i]<=0)pferdZuck(i,P_STEIG,1.1);}
       else if(sCh[i]===1)sCh[i]=2;}}
     // Fluss: Tiefwasser außerhalb der Furten ist nicht begehbar; am Ufer entlang zur nächsten Furt gleiten
@@ -492,6 +498,8 @@ function figuren(dt){
       if(sX[i]<-FELD_X+1.5)sX[i]=-FELD_X+1.5;else if(sX[i]>FELD_X-1.5)sX[i]=FELD_X-1.5;
       if(sZ[i]<-FELD_Z+1.5)sZ[i]=-FELD_Z+1.5;else if(sZ[i]>FELD_Z-1.5)sZ[i]=FELD_Z-1.5;
     }
+    if(FWK){if(FWK.aktiv&&FWK.quer(ox0,oz0,sX[i],sZ[i],FWK.klasse(u),u.side)){sX[i]=ox0;sZ[i]=oz0;sVX[i]=sVZ[i]=0;}   // letzte Sicherung an Ecken und im Gedränge
+      if(u.turm||FWK.tY[i]>0)turmOben(FWK,i,u,dt);}
     u.ax+=sX[i];u.az+=sZ[i];u.an++;
   }
   for(let k=0;k<NU;k++){const u=U[k];if(u.an>0){u.mx=u.ax/u.an;u.mz=u.az/u.an;u.sn=u.an;}else u.sn=0;}
