@@ -1,0 +1,1 @@
+[{"n": "o1", "c": "OHNE_TURM=1 N=48 SATZ=lager:asien node -r ./cloud.js lager_balance.js"}, {"n": "o2", "c": "OHNE_TURM=1 N=48 SATZ=lager:asien node -r ./cloud.js lager_balance.js"}, {"n": "a", "c": "N=48 SATZ=lager:asien node -r ./cloud.js lager_balance.js"}]
