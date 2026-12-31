@@ -237,7 +237,7 @@ function peDialog(p,E,c){const d=$('#dialog');if(!d||p&&!p.obj.pe)return;d.class
   const bild=p?peGesicht(p):hofImg({f:S.player,n:c&&c.kn||'',face:1,e:ep()}),w=document.createElement('div');w.className='pekopf';w.innerHTML=`${bild}${p?`<p>${E&&E.tl&&E.tl.some(x=>x.includes(peHerkunft(p).slice(4)))?'':`<b>${esc(peHerkunft(p))}.</b> `}<span>${esc(peEigen(p.obj.pe))}. ${esc(peVerhalten(p))}</span></p>`:c&&c.n?`<p><b>${esc(c.kn)}</b>, Sohn von ${esc(c.n)}</p>`:''}`;
   if(b&&$('#modal').classList.contains('vbild')){b.after(w);return;}   // großer Schirm: das Gemälde füllt alles, der Mensch steht über dem Text
   if(b){const h=document.createElement('div');h.className='pebild';b.before(h);h.append(b,w);}else d.prepend(w);}
-const peGesicht=p=>p.rolle==='gen'?genPortrait(p.ort,''):p.rolle==='gov'?hofImg(govKopfM(p.obj)):p.rolle==='fam'?hzPort(S.player,p.obj):minPort(p.obj,'');
+const peGesicht=p=>p.obj.pe.kp?hofImg({kp:p.obj.pe.kp}):p.rolle==='gen'?genPortrait(p.ort,''):p.rolle==='gov'?hofImg(govKopfM(p.obj)):p.rolle==='fam'?hzPort(S.player,p.obj):minPort(p.obj,'');
 function peAufgerieben(a){if(a&&!a.units.length&&S.pe&&S.pe.L&&a.f===S.player&&a.gen&&a.gen.pe&&S.pe.L[a.gen.pe.id])S.pe.L[a.gen.pe.id].fe=1;}
 {const _al=applyLoss;applyLoss=function(a){const r=_al.apply(this,arguments);try{peAufgerieben(a);}catch(e){}return r;};
  const _ca=concludeAttack;concludeAttack=function(ctx){const r=_ca.apply(this,arguments);try{peAufgerieben(ctx.a);for(const d of ctx.defArmies)peAufgerieben(d);}catch(e){}return r;};

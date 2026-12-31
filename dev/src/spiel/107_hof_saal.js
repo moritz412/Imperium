@@ -15,7 +15,7 @@ function hofKopfPool(){const e=clamp(ep(),0,4),c=facCul(S.player),eu=KOPF_EU.has
 const hofBildUrl=n=>pkUrl(n)||(PKOF[n]?kopfWart(n):`img/${n}.webp`);
 const hofKopf=m=>{if(m.kp){const[n,q]=m.kp.split('|');return{u:hofBildUrl(n),q:!!q};}return kopfUrl(m.f||S.player,m.n||m.name,m.face,clamp(m.e==null?ep():m.e,0,4));};
 // Wer am selben Tisch steht wie ein anderer mit gleichem Bild, bekommt ein anderes (nur Darstellung, bleibt am Menschen haften)
-function hofKoepfe(fest,neu){const hat=new Set(fest.filter(Boolean).map(m=>hofKopf(m).u)),pool=hofKopfPool();   // gespiegelt ist kein neues Gesicht
+function hofKoepfe(fest,neu){const hat=new Set(fest.filter(Boolean).map(m=>hofKopf(m).u)),pool=hofKopfPool().concat(leErsatz());   // gespiegelt ist kein neues Gesicht
   for(const m of neu){let k=hofKopf(m);if(hat.has(k.u)){const n=pool.find(n=>!hat.has(hofBildUrl(n)));if(n){m.kp=n;k=hofKopf(m);}}hat.add(k.u);}}
 const hofImg=(m,cls)=>{const k=hofKopf(m);return`<img class="${cls||''}${k.q?' flip':''}" src="${k.u}" alt="">`;};
 const hofStuhl=()=>`<img class="stuhl" src="${pkUrl('ui_hof')||'img/ui_hof.webp'}" alt="">`;
@@ -39,7 +39,7 @@ const hofRatZahl=m=>m.ok||m.no?` Ratschläge: ${m.ok||0} angenommen, ${m.no||0} 
 function hofhKnopf(f){if(!kapAn())return'';const F=S.fac[f],v=hofhStufe(f),w=F.festT!=null?FEST_CD-(S.turn-F.festT):0,c=festPreis(f);
   return`<button class="hfh" data-hof="haltung">Hofhaltung ${esc(HOFH[v].n.toLowerCase())}<small>${w>0?`Reichsfest in ${w} Runden`:F.gold<c?`Reichsfest kostet ${zahl(c)} Gold`:'Reichsfest möglich'}</small></button>`;}
 function hszHtml(){const f=S.player,F=S.fac[f],H=hofOf(f),R=facRank(f);if(!HSZ.o||!OKEYS.includes(HSZ.o))HSZ.o=OKEYS.find(o=>!H[o]&&OFFICES[o].rank<=R)||OKEYS.find(o=>!(OFFICES[o].rank>R))||OKEYS[0];
-  const o=HSZ.o,O=OFFICES[o],m=H[o],zu=O.rank>R,C=zu?[]:(F.cand[o]||[]).slice(0,3);hofKoepfe(Object.values(H),C);
+  const o=HSZ.o,O=OFFICES[o],m=H[o],zu=O.rank>R,C=zu?[]:(F.cand[o]||[]).slice(0,3);hofKoepfe([],OKEYS.map(k=>H[k]).filter(Boolean).concat(C));
   const sitze=OKEYS.map((k,i)=>{const x=H[k],z=OFFICES[k].rank>R;return`<button class="hfp${k===o?' an':''}${z?' zu':''}${x?'':' leer'}" data-ho="${k}" style="left:${(9.4+i*13.53).toFixed(2)}%;--y:${HOF_BOGEN[i]||0}"><i>${x?hofImg(x):hofStuhl()}</i><b>${esc(offName(k,f))}</b><small>${x?esc(x.n):z?'ab höherem Rang':'Platz frei'}</small></button>`;}).join('');
   let frage,satz;
   if(zu){frage=`${esc(offName(o,f))} gibt es ab dem Rang ${esc(rankName(f,O.rank))}.`;const w=O.d(1).replace(/\s*\([^)]*\)/,'');satz=`<p>Schon der Geringste im Amt bringt: ${esc(w)}.</p>`;}
