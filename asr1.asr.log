@@ -1,0 +1,12 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Traceback (most recent call last):
+  File "/home/runner/work/Imperium/Imperium/hoer.py", line 11, in <module>
+    x, sr = sf.read(f, dtype='float32'); x = resample_poly(np.pad(x, sr // 2), 16000, sr).astype('float32')
+                                                           ^^^^^^^^^^^^^^^^^^
+  File "/tmp/w/lib/python3.12/site-packages/numpy/lib/_arraypad_impl.py", line 874, in pad
+    padded, original_area_slice = _pad_simple(array, pad_width)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/w/lib/python3.12/site-packages/numpy/lib/_arraypad_impl.py", line 115, in _pad_simple
+    padded = np.empty(new_shape, dtype=array.dtype, order=order)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 34.6 GiB for an array with shape (193440, 48002) and data type float32
