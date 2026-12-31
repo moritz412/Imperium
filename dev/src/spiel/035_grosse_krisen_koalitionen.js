@@ -232,7 +232,7 @@ const GEN_VO={intro_kern:'Die Zeit verlangt viel von deinem Reich. Die Ratgeber 
   k2:'Nachbarn, die nicht wachsen, werden geschluckt. Dein Reich soll neue Orte gewinnen.',
   k3:'Händler bringen Gold und Neuigkeiten. Ein großer Markt in der Hauptstadt macht das Reich reich.',
   ende:'Dein Reich hat die Prüfungen dieser Zeit bestanden. Nun entscheidet der Herrscher, was von dieser Zeit bleiben soll.'};
-const genVk=(C,s,k)=>k==='intro'?['gen_intro_'+(C.steps[0]&&C.steps[0].g&&C.steps[0].g.region?'kern':'mauern')]:k==='ende'?['gen_ende']:['gen_k'+(s.i+1)];
+const genVk=(C,s,k)=>C.stumm?[]:k==='intro'?['gen_intro_'+(C.steps[0]&&C.steps[0].g&&C.steps[0].g.region?'kern':'mauern')]:k==='ende'?['gen_ende']:['gen_k'+(s.i+1)];
 function stGeneric(f){const e=ep(),V=FACTIONS[f].name,c=capitalOf(f),C=c!=null?(PROV_DEF[c].city||PROV_DEF[c].name):'die Hauptstadt',own=provsOf(f);
   const R=c!=null?REG[PROV_DEF[c].reg]:null,Ra=R?R.provs.filter(isAct):[],held=Ra.filter(i=>S.prov[i].owner===f).length;
   const s1=R&&held<Ra.length&&Ra.length<=9&&held*3>=Ra.length?{t:`Das Kernland ${R.name}`,txt:`${V} herrscht über einen Teil von ${R.name}. Das ganze Land soll einer Krone gehorchen.`,g:{region:R.id},rew:{gold:220,order:1}}
@@ -242,7 +242,7 @@ function stGeneric(f){const e=ep(),V=FACTIONS[f].name,c=capitalOf(f),C=c!=null?(
     {t:'Ein wachsendes Reich',txt:`Nachbarn, die nicht wachsen, werden geschluckt. ${V} soll neue Orte gewinnen.`,g:{up:own.length>=12?2:3},rew:{gold:250,atk:0.1}},
     {t:`Der Markt von ${C}`,txt:`Händler bringen Gold und Neuigkeiten. Ein großer Markt in ${C} macht das Reich reich.`,g:{build:['market',mk,'cap']},rew:{tax:0.1,gold:150}}],
     end:{t:`Das Vermächtnis von ${V}`,txt:`${V} hat die Prüfungen dieser Zeit bestanden. Der Herrscher entscheidet, was bleiben soll.`,opts:ST_END}};}
-function stChapter(f){if(S.scen&&f===S.player&&SCEN[S.scen.id])return SCEN[S.scen.id].chapter;const pid=stPid(f),e=ep(),D=STORY[pid];return(D&&D[e])||stGeneric(f);}
+function stChapter(f){if(S.scen&&f===S.player&&SCEN[S.scen.id])return SCEN[S.scen.id].chapter;const pid=stPid(f),e=ep(),D=STORY[pid];if(kaiserE1(f)&&pid!=='ostrom')return romKapitel(f);return(D&&D[e])||stGeneric(f);}
 function stResolve(f,g){const o=JSON.parse(JSON.stringify(g));
   if(o.build&&o.build[2]==='cap'){const c=capitalOf(f);o.build[2]=c!=null?PROV_DEF[c].id:null;}
   if(o.up!=null){o.provs=provsOf(f).length+o.up;delete o.up;}
