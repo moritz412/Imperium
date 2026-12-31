@@ -1,0 +1,6 @@
+SCHLACHT {"art":"hoehe","saat":1,"sieg":true,"t":936,"ph":"ende","hof":2,"von":3,"Th":{"1":174,"2":480,"s1":[336,132],"s2":[218,60]},"fin":"sturm","bad":0,"n":149249,"n_":[378,225],"g_":[188,184],"offen":[true,true,true],"leiter":[false,false,false],"sek":18}
+SCHLACHT {"art":"hoehe","saat":2,"sieg":true,"t":901,"ph":"ende","hof":2,"von":3,"Th":{"1":152,"2":394,"s1":[326,133],"s2":[227,63]},"fin":"sturm","bad":0,"n":141132,"n_":[378,225],"g_":[153,164],"offen":[true,true,true],"leiter":[false,false,false],"sek":17}
+SCHLACHT {"art":"hoehe","saat":3,"sieg":true,"t":897,"ph":"ende","hof":2,"von":3,"Th":{"1":154,"2":470,"s1":[342,127],"s2":[230,65]},"fin":"sturm","bad":0,"n":141557,"n_":[378,225],"g_":[181,191],"offen":[true,true,true],"leiter":[false,false,false],"sek":17}
+SCHLACHT {"art":"hoehe","saat":4,"sieg":true,"t":764,"ph":"ende","hof":2,"von":3,"Th":{"1":174,"2":296,"s1":[341,133],"s2":[333,62]},"fin":"sturm","bad":0,"n":145160,"n_":[378,225],"g_":[139,171],"offen":[true,true,true],"leiter":[false,false,false],"sek":16}
+MESS {"art":"hoehe","stufe":2,"n":4,"siege":4,"anteil":100,"median":899,"von":764,"bis":936,"haengt":0,"inMauer":0,"fehler":[]}
+ENDE 0 nach 126 s
