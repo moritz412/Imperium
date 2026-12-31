@@ -1,0 +1,13 @@
+PASS Koalition bildet sich gegen großes Reich  {"th":148,"coal":{"t":"karthago","m":["makedonien","odrysen","etrusker","tarent","sparta"]},"dq":["invite"]}
+PASS Koalition steht angegriffenem Mitglied bei  [["makedonien",true],["odrysen",true],["etrusker",true],["tarent",true],["sparta",true]]
+PASS Koalition löst sich bei geringer Bedrohung auf  {"coal":false,"th":2,"d":{"coalF":1,"coalE":1,"coalW":0,"cong":0,"congP":0,"gar":0,"garW":0}}
+PASS Garantiemacht tritt in den Krieg ein  {"s":"samniten","g":"karthago","a":"massilia","war":true,"det":2,"rel":["Krieg ohne Grund","Garantie erfüllt","Sonstiges","Gemeinsamer Feind","Schutzmacht","Alte Götter"]}
+PASS Spieler-Garantie erzeugt Bündnisfall-Ereignis  {"m":{"ok":true,"t":"Syrakus steht nun unter deinem Schutz."},"s":"syrakus","a":"massilia","ev":["gar_call"],"gar":true}
+PASS Friedenskongress wird ausgelöst  {"foes":["samniten","etrusker"],"ev":["kongress"]}
+PASS Kongress-Option ausführbar  {"t":["Frieden auf dem bisherigen Stand | ✓ Samniten · ✓ Etrusker","Frieden mit Gold erkaufen | ✓ Samniten (75 Gold) · ✓ Etrusker (68 Gold) · 143 Gold","Den Kongress verlassen | Der Krieg geht weiter. Beziehung zu Seleukidenreich −10."],"war":{},"peace":2,"done":1}
+PASS Hinweis „Koalition gegen dich“  {"m":["karthago"],"it":["coal","epoch","army","res","slots","gov","ag","hof"]}
+PASS Mitglied herauslösen  {"t":"Aus der Koalition herauslösen147 Gold · danach 10 Runden Nichtangriffspakt","left":1}
+PASS Alter Spielstand ohne neue Felder  ok
+PASS 20 Runden ohne Fehler  {"E":[],"E2":[],"turn":86}
+errs []
+ENDE 0 nach 83 s
