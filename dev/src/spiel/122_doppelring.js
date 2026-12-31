@@ -3,13 +3,12 @@
    im Mittelalter und Schanzlinien in der Neuzeit. s.dring={t,n,turn,k}, fertig: s.doppel=1 und s.ringT (der alte Ring: Hunger und +30 % wirken mit).
    Im freien Spiel ersetzt er den alten kostenlosen Ring, in Geschichten und Mehrspieler bleibt alles wie bisher. Alte Spielstände mit s.ringT laufen weiter. */
 const dringName=()=>ep()>=3?'Schanzlinien':'Doppelter Ring';
-const dringBildN=()=>IMGLIB.ev_doppelring?'ev_doppelring':IMGLIB.ev_ring?'ev_ring':'siege';
 const dringKosten=()=>Math.round(150*EPOCH_COST[ep()]/10)*10;
 const dringOn=ti=>!!(S.sieges&&S.sieges[ti]&&S.sieges[ti].doppel);
 const ringMul=s=>s&&s.doppel?1.45:ringOn(s)?1.3:1;   // so viel stärker sind die Belagerer gegen ein Entsatzheer
 function dringGrund(ti){const s=S.sieges[ti],a=getArmy(s.aid);return!a||a.units.length<4?'Zu wenig Männer für zwei Wälle':'';}
-function dringStart(ti,f){const s=S.sieges[ti],F=S.fac[f],k=dringKosten();if(!s||s.dring||s.ringT!=null||dringGrund(ti)||F.gold<k)return false;F.gold-=k;s.dring={t:3,n:3,turn:S.turn,k};if(btAn(s))btGib(s,ti,'dring');return true;}
-function dringAb(ti){const s=S.sieges[ti];if(!s||!s.dring||s.doppel||s.dring.turn!==S.turn)return false;S.fac[s.f].gold+=s.dring.k;s.dring=null;return true;}
+function dringStart(ti,f){const s=S.sieges[ti],F=S.fac[f],k=dringKosten();if(!s||s.dring||s.ringT!=null||dringGrund(ti)||F.gold<k)return false;F.gold-=k;if(btAn(s))btNorm(s);s.dring={t:3,n:3,turn:S.turn,k};if(btAn(s))btStart(s,'dring');return true;}
+function dringAb(ti){const s=S.sieges[ti];if(!s||!s.dring||s.doppel||s.dring.turn!==S.turn)return false;S.fac[s.f].gold+=s.dring.k;s.dring=null;btLos(s,'dring');return true;}
 function dringRunde(){for(const key of Object.keys(S.sieges||{})){const ti=+key,s=siegeAt(ti);if(!s)continue;const a=getArmy(s.aid),ich=s.f===S.player,meine=S.prov[ti].owner===S.player;
     if(!s.dring){   // der Computer schanzt maßvoll, eher wenn ein Entsatzheer in der Nähe steht
       if(!isHumanP(s.f)&&s.ringT==null&&s.t>=1&&s.t<=2&&S.fac[s.f].gold>=dringKosten()+100&&Math.random()<(uebEntsatz(ti,a)?.35:.1))dringStart(ti,s.f);continue;}
@@ -17,7 +16,7 @@ function dringRunde(){for(const key of Object.keys(S.sieges||{})){const ti=+key,
       if(ich){addLog(`Vor ${ausOrt(ti)}: ${dringName()} geschlossen.`,true,'good');(S.ausQ=S.ausQ||[]).push({ti,dring:1});}
       else if(meine)addLog(`${ausOrt(ti)}: Die Belagerer haben ihren Ring mit zwei Wällen geschlossen.`,true,'bad');}}}
 function dringMeldung(ti){if(!dringOn(ti)){ausZeigen();return;}
-  showModal(`${heroHtml(dringBildN(),S.turn+'_d'+ti,true)}<h2>${dringName()} um ${esc(ausOrt(ti))}</h2><p>Kein Korn kommt mehr hinein. Ein Entsatzheer muss erst über deine Wälle.</p>`,[{label:'Weiter',cls:'primary',fn:()=>refresh()}]);}
+  showModal(`${belKopf('doppelring',S.turn+'_d'+ti)}<h2>${dringName()} um ${esc(ausOrt(ti))}</h2><p>Kein Korn kommt mehr hinein. Ein Entsatzheer muss erst über deine Wälle.</p>`,[{label:'Weiter',cls:'primary',fn:()=>refresh()}]);}
 {const _r=siegeRound;siegeRound=function(){const r=_r.apply(this,arguments);try{if(ausAn())dringRunde();}catch(e){console.warn('Doppelring',e);}return r;};}
 {const _l=ausLust;ausLust=function(ti){return _l(ti)*(dringOn(ti)?.4:1);};}
 {const _w=ausWache;ausWache=function(ti,a){return Math.min(.92,_w(ti,a)+(dringOn(ti)?.2:0));};}

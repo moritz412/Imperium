@@ -6,7 +6,7 @@
 function btAn(s){return!!(s&&s.plan&&ausAn());}
 function btZahl(s){const a=getArmy(s.aid);return clamp(1+Math.floor((a?armyMen(a):0)/400),1,3)+(hasTech(s.f,'siege')||techBonus(s.f,'storm')>0?1:0);}
 function btNorm(s){if(s.w2)return s;const B=s.bau||(s.bau={});s.w2=1;for(const k of['ram','tow','bat','fuell'])if(B[k])B[k]*=2;if(B.lad)B.lad=2;
-  if(s.mine&&!s.mine.ok)btGib(s,null,'mine');if(s.dring&&!s.doppel)btGib(s,null,'dring');return s;}
+  if(s.mine&&!s.mine.ok)btStart(s,'mine');if(s.dring&&!s.doppel)btStart(s,'dring');return s;}
 function btTrupps(s){btNorm(s);const n=btZahl(s),T=s.tr||(s.tr=[]);while(T.length<n)T.push('');return T.slice(0,n);}
 const btSoll=s=>s.ls||2;
 const btBedarf=(ti,k)=>k==='lad'?1:2*SGER[k].r(festVon(ti));
@@ -28,6 +28,9 @@ function btRunden(s,k,rest){const v=btTempo(s,k);return v?Math.ceil(rest/v):0;}
 /* einen Trupp dorthin schicken: erst ruhende, dann freie, dann von dort, wo die meisten stehen. false = alle sind schon da */
 function btGib(s,ti,k){const n=btZahl(s),T=s.tr||(s.tr=[]);while(T.length<n)T.push('');const L=T.slice(0,n);let i=L.indexOf(null);if(i<0)i=L.indexOf('');
   if(i<0){const z=x=>L.filter(y=>y===x).length;let m=0;L.forEach((x,j)=>{if(x!==k&&z(x)>m){m=z(x);i=j;}});}if(i<0)return false;T[i]=k;return true;}
+/* Stollen oder Ring begonnen: genau ein Trupp geht hin; abgebrochen: er arbeitet wieder von selbst */
+function btStart(s,k){if(!(s.tr||[]).includes(k))btGib(s,null,k);}
+function btLos(s,k){if(s.tr)s.tr=s.tr.map(x=>x===k?'':x);}
 /* ---------- Anzeige ---------- */
 const BT_SYMB='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><defs><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0d494"/><stop offset=".55" stop-color="#b98a45"/><stop offset="1" stop-color="#6d4a1f"/></linearGradient></defs><g fill="url(#b)" stroke="url(#b)"><circle cx="21" cy="9" r="6" stroke="none"/><path d="M13 18h15l4 12-5 2-3-6v8l5 13h-7l-3-10-4 10H8l5-14z" stroke="none"/><path d="M39 7L26 38" stroke-width="3" fill="none"/><path d="M24 35l7 3-3 8q-7 0-7-6z" stroke="none"/></g></svg>');
 const btName=(s,k)=>k===null?'ruht':!k?'frei':k==='mine'?minName():k==='dring'?dringName():SGER[k].n;

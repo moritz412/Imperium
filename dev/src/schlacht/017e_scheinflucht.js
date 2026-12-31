@@ -80,10 +80,11 @@ function finteKI(u){
   if(!u.engaged&&(e.fern&&e.mun>0||Math.hypot(e.mx-u.mx,e.mz-u.mz)>32))return false;
   return finteStart(u);}
 /* ---------- Bild und Knopf ---------- */
-const finteBildN=()=>typeof IMGLIB!=='undefined'&&IMGLIB.ev_scheinflucht?'ev_scheinflucht':'ev_ueberfall';
+// im Spiel das gemalte Bild des eigenen Kulturraums (belBild, 119), sonst das Überfallbild
+const finteBildN=()=>typeof belBild==='function'&&belBild('scheinflucht')||'ev_ueberfall';
 function finteBanner(u){
   if(FINTE.bild||typeof heroImg!=='function'||typeof document==='undefined')return;FINTE.bild=true;
-  let url=null;try{url=heroImg(finteBildN(),u.i,false);}catch(e){}if(!url)return;
+  let url=null;try{const n=finteBildN();url=/_[a-z0-9]+$/.test(n)&&typeof pkUrl==='function'&&pkUrl(n)||heroImg('ev_ueberfall',u.i,false);}catch(e){}if(!url)return;
   const b=document.createElement('div');b.className='finteb';b.innerHTML=`<i style="background-image:url('${url}')"></i><b>Scheinflucht</b>`;
   b.style.cssText='position:fixed;left:50%;top:64px;transform:translateX(-50%);width:300px;border:2px solid #8a6b3c;border-radius:6px;overflow:hidden;background:#1c140c;color:#f3e6c8;text-align:center;pointer-events:none;z-index:60';
   b.firstChild.style.cssText='display:block;height:130px;background:50% 40%/cover no-repeat';b.lastChild.style.cssText='display:block;font:600 20px/1.6 var(--f-display),serif';

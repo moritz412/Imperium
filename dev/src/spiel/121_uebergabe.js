@@ -7,8 +7,8 @@ const UEB={abzug:{n:'Freier Abzug mit Waffen',ab:.42,ico:'leute',ruf:3,ruhe:1.5,
   tribut:{n:'Schonung gegen Tribut',ab:.52,ico:'gold',ruf:2,ruhe:1,k:'Die Stadt zahlt und wird nicht angerührt. Die Besatzung legt die Waffen ab und bleibt.'},
   ohne:{n:'Abzug ohne Waffen',ab:.62,ico:'sperre',ruf:1,ruhe:2.5,k:'Die Waffen bleiben zurück. Nur die Hälfte der Besatzung kommt an.'}};
 const UEB_FOLGE=40;let UEB_LAUF=0;
-const uebBildN=()=>IMGLIB.ev_uebergabe?'ev_uebergabe':'siege';   // eigenes Bild hängt sich ein, sobald es in IMGLIB steht
-const uebKopf=ti=>heroHtml(uebBildN(),S.turn+'_u'+ti,true);
+// Bilder: im Rat wird verhandelt (uebergabe_rat), am offenen Tor vollzogen (uebergabe)
+const uebKopf=(ti,offen)=>belKopf(offen?'uebergabe':'uebergabe_rat',S.turn+'_u'+ti);
 const uebBrach=f=>{const w=S.fac[f]&&S.fac[f].wortbruch;return w!=null&&S.turn-w<UEB_FOLGE?1-(S.turn-w)/UEB_FOLGE:0;};
 const uebMiss=f=>{const b=uebBrach(f);return b?.12+.3*b:0;};   // um so viel schlechter muss es der Stadt gehen, bis sie einem Wortbrüchigen die Tore öffnet
 function uebBresche(ti,s){if(minFertig(ti))return 1;const e=siegeEq(s.f,ti);return e.bat||e.tow?.7:e.ram?.5:e.lad&&(S.prov[ti].b.walls||0)<2?.3:0;}
@@ -48,9 +48,9 @@ function uebBericht(e){const ich=e.f===S.player,ort=esc(ausOrt(e.ti));refresh();
   const t=e.bruch?'Wort gebrochen':ich?`${ort} öffnet die Tore`:`${ort} ist übergeben`;
   const satz=e.bruch?(ich?'Kaum waren die Tore offen, fielen deine Männer über die Abziehenden her. Jede Stadt wird davon hören.':'Kaum waren die Tore offen, fielen sie über die Abziehenden her.'):UEB[e.k].k;
   const st=[ich&&e.gold?`<div><span>Gold</span><b>+${zahl(e.gold)}</b></div>`:'',!e.bruch&&e.heim!=null?`<div><span>Heimgekehrt nach ${esc(ausOrt(e.heim))}</span><b>${zahl(e.mann*12)}</b></div>`:'',ich?`<div><span>Ruf</span><b>${e.ruf>0?'+':''}${e.ruf}</b></div>`:''].join('');
-  showModal(`${uebKopf(e.ti)}<h2>${t}</h2><p>${satz}</p><div class="stats">${st}</div>`,[{label:'Weiter',cls:'primary',fn:()=>refresh()}]);}
+  showModal(`${uebKopf(e.ti,true)}<h2>${t}</h2><p>${satz}</p><div class="stats">${st}</div>`,[{label:'Weiter',cls:'primary',fn:()=>refresh()}]);}
 /* der Spieler als Belagerer, die Bedingung ist vereinbart: halten oder brechen */
-function uebWort(ti,k){showModal(`${uebKopf(ti)}<h2>Die Tore gehen auf</h2><p>Du hast dein Wort gegeben: ${UEB[k].n}.</p><div class="uebw">${uebKarte(k,uebZahlen(k,ti,true))}<div class="uebk rot">${uebIco('bruch')}<b>Wort brechen</b><small>Plündern, die Besatzung gefangen nehmen.</small><em>Ruf −12 · ${UEB_FOLGE} Runden lang traut dir kaum eine Stadt</em></div></div>`,
+function uebWort(ti,k){showModal(`${uebKopf(ti,true)}<h2>Die Tore gehen auf</h2><p>Du hast dein Wort gegeben: ${UEB[k].n}.</p><div class="uebw">${uebKarte(k,uebZahlen(k,ti,true))}<div class="uebk rot">${uebIco('bruch')}<b>Wort brechen</b><small>Plündern, die Besatzung gefangen nehmen.</small><em>Ruf −12 · ${UEB_FOLGE} Runden lang traut dir kaum eine Stadt</em></div></div>`,
   [{label:'Wort brechen',cls:'danger',fn:()=>{const e=uebergeben(ti,k,true);AUDIO.sfx('coin');if(e)uebBericht(e);}},{label:'Wort halten',cls:'primary',fn:()=>{const e=uebergeben(ti,k,false);AUDIO.sfx('win');if(e)uebBericht(e);}}]);}
 /* Frage aus der Warteschlange: der Computer bietet an (von:'stadt') oder fordert (von:'heer') */
 function uebFrage(q){const ti=q.ti,s=ausAn()&&siegeAt(ti);if(!s||s.aid!==q.aid){ausZeigen();return;}

@@ -9,9 +9,9 @@ const minHolz=ti=>ep()<=1&&!((S.prov[ti].b.walls||0)>1)&&/kelt|german|nord|slaw|
 function minGrund(ti){if(!ausAn()||(S.prov[ti].b.walls||0)<1||minHolz(ti))return null;
   if(pter(ti)==='mountain'||pKind(ti)==='burg'&&burgArt(ti)==='hoehe')return'Fels unter der Mauer';
   if(festVon(ti).graben==='wasser')return'Der Wassergraben läuft in den Stollen';return'';}
-function minStart(ti,f){const s=S.sieges[ti],F=S.fac[f],k=minKosten();if(!s||s.mine||s.gegen||minGrund(ti)!==''||F.gold<k)return false;F.gold-=k;
-  const n=(S.prov[ti].b.walls||0)>=3?4:3;s.mine={t:n,n,turn:S.turn,k,ok:0,gesehen:0};if(btAn(s))btGib(s,ti,'mine');return true;}
-function minAb(ti){const s=S.sieges[ti];if(!s||!s.mine||s.mine.turn!==S.turn||s.mine.gesehen)return false;S.fac[s.f].gold+=s.mine.k;s.mine=null;return true;}
+function minStart(ti,f){const s=S.sieges[ti],F=S.fac[f],k=minKosten();if(!s||s.mine||s.gegen||minGrund(ti)!==''||F.gold<k)return false;F.gold-=k;if(btAn(s))btNorm(s);
+  const n=(S.prov[ti].b.walls||0)>=3?4:3;s.mine={t:n,n,turn:S.turn,k,ok:0,gesehen:0};if(btAn(s))btStart(s,'mine');return true;}
+function minAb(ti){const s=S.sieges[ti];if(!s||!s.mine||s.mine.turn!==S.turn||s.mine.gesehen)return false;S.fac[s.f].gold+=s.mine.k;s.mine=null;btLos(s,'mine');return true;}
 const minFertig=ti=>{const s=S.sieges&&S.sieges[ti];return!!(s&&s.mine&&s.mine.ok);};
 /* wie weit der Graben gefüllt ist, 0..1 */
 function fuellStand(ti){const s=S.sieges&&S.sieges[ti],g=ausAn()&&festVon(ti).graben;if(!s||g!=='graben'&&g!=='wasser')return 0;
@@ -26,16 +26,17 @@ function minRunde(){for(const k of Object.keys(S.sieges||{})){const ti=+k,s=sieg
     if(!M.gesehen&&M.turn!==S.turn&&Math.random()<(meine?.45:.25)){M.gesehen=1;
       if(meine){(S.ausQ=S.ausQ||[]).push({ti,mine:1});}
       else{const r=gegenGraben(ti,P.owner,.65);if(r&&ich){addLog(`Vor ${ort}: Der Verteidiger hat gegengegraben. Der ${minName()==='Stollen'?'Stollen ist eingestürzt':'Gang zur Pulvermine ist verschüttet'}.`,true,'bad');continue;}if(r)continue;}}
-    if(!M.ok&&M.turn!==S.turn&&(M.t-=btTempo(s,'mine'))<=0){M.ok=1;if(ich)addLog(`Vor ${ort}: ${ep()>=3?'Die Pulvermine liegt':'Der Stollen reicht'} unter der Mauer. Beim Sturm stürzt ein Stück ein.`,true,'good');}}}
+    if(!M.ok&&M.turn!==S.turn&&(M.t-=btTempo(s,'mine'))<=0){M.ok=1;if(ich)(S.ausQ=S.ausQ||[]).push({ti,mine:2});if(ich)addLog(`Vor ${ort}: ${ep()>=3?'Die Pulvermine liegt':'Der Stollen reicht'} unter der Mauer. Beim Sturm stürzt ein Stück ein.`,true,'good');}}}
 {const _r=siegeRound;siegeRound=function(){const r=_r.apply(this,arguments);try{if(ausAn())minRunde();}catch(e){console.warn('Mine',e);}return r;};}
 {const _m=siegeMul;siegeMul=function(ti){let v=_m.apply(this,arguments);try{if(minFertig(ti))v*=.82;v*=1-.1*fuellStand(ti);}catch(e){}return v;};}
 /* in die Echtzeitschlacht: der Damm ist breiter, die Mine zündet (und ist damit verbraucht) */
 function minGel(m,ti){const s=S.sieges&&S.sieges[ti];if(!s||!ausAn())return;m.fuell=fuellStand(ti);if(s.mine&&s.mine.ok){m.mine=1;s.mine=null;s.gegen=1;}}
-function mineFrage(ti){const s=siegeAt(ti);if(!s||!s.mine||S.prov[ti].owner!==S.player){ausZeigen();return;}
+function mineFrage(ti){const s=siegeAt(ti);if(s&&s.mine&&s.mine.ok&&s.f===S.player&&S.prov[ti].owner!==S.player){showModal(`${belKopf('mine_einsturz',S.turn+'_me'+ti)}<h2>${ep()>=3?'Die Pulvermine liegt':'Der Stollen reicht unter die Mauer'}</h2><p>Beim Sturm auf ${esc(ausOrt(ti))} stürzt ein Stück Mauer ein.</p>`,[{label:'Weiter',cls:'primary',fn:()=>refresh()}]);return;}
+  if(!s||!s.mine||S.prov[ti].owner!==S.player){ausZeigen();return;}
   const k=Math.round(minKosten()/2),kann=S.fac[S.player].gold>=k,B=[{label:'Abwarten',cancel:true,fn:()=>refresh()}];
   if(kann)B.push({label:`Gegenmine graben · ${k} Gold`,cls:'primary',fn:()=>{const r=gegenGraben(ti,S.player,.75);AUDIO.sfx(r?'build':'error');
-    showModal(`${heroHtml('siege',S.turn+'_m'+ti,true)}<h2>${r?'Ihr Gang ist eingestürzt':'Am Feind vorbeigegraben'}</h2><p>${r?'Eure Leute sind in ihren Gang durchgebrochen. Die Mauer steht fest.':'Unter der Mauer wird weiter gegraben.'}</p>`,[{label:'Weiter',cls:'primary',fn:()=>refresh()}]);}});
-  showModal(`${heroHtml('siege',S.turn+'_m'+ti,true)}<h2>Sie graben unter deiner Mauer</h2><p>In ${esc(ausOrt(ti))} zittert das Wasser in den Schalen.${kann?'':` Für eine Gegenmine fehlt das Gold (${k}).`}</p>`,B);}
+    showModal(`${belKopf('mine',S.turn+'_m'+ti)}<h2>${r?'Ihr Gang ist eingestürzt':'Am Feind vorbeigegraben'}</h2><p>${r?'Eure Leute sind in ihren Gang durchgebrochen. Die Mauer steht fest.':'Unter der Mauer wird weiter gegraben.'}</p>`,[{label:'Weiter',cls:'primary',fn:()=>refresh()}]);}});
+  showModal(`${belKopf('mine',S.turn+'_m'+ti)}<h2>Sie graben unter deiner Mauer</h2><p>In ${esc(ausOrt(ti))} zittert das Wasser in den Schalen.${kann?'':` Für eine Gegenmine fehlt das Gold (${k}).`}</p>`,B);}
 /* ---------- Bilder und Karten im Gerätebau ---------- */
 function sgModell(art){const g=new THREE.Group(),M=c=>new THREE.MeshLambertMaterial({color:c}),add=(geo,c,x,y,z,rx,ry,rz)=>{const q=new THREE.Mesh(geo,M(c));q.position.set(x,y,z);q.rotation.set(rx||0,ry||0,rz||0);g.add(q);return q;},K=(b,h,t,x,y,z,c,rz)=>add(new THREE.BoxGeometry(b,h,t),c,x,y,z,0,0,rz);
   const bund=(x,y,z)=>{add(new THREE.CylinderGeometry(.24,.24,1.7,9),0x7a5d36,x,y,z,Math.PI/2);for(const d of[-.5,.5])add(new THREE.CylinderGeometry(.255,.255,.09,9),0x3d2b1b,x,y,z+d,Math.PI/2);};

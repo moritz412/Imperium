@@ -89,22 +89,28 @@ function ausZeigen(){ausWart=0;if(!S||!S.ausQ||!S.ausQ.length||S.over)return;
   if(q.bericht){const b=q.bericht;ausBericht(ti,a,'bel',b.gut,b.titel,b.satz,b.weg,b.v);return;}
   const s=siegeAt(ti);if(!a||!s||s.aid!==q.aid){ausZeigen();return;}
   const rechne=()=>{const r=ausRechne(ti,a,true);ausBericht(ti,a,'bel',!r.gut,r.gut?'Sie sind durchgebrochen':'Der Ausfall ist abgewehrt',r.weg.length?'Verbrannt ist:':'Alles Gerät steht noch.',r.weg,r.v);};
-  showModal(`${heroHtml('siege',S.turn+'_aus'+ti,true)}<h2>Ausfall aus ${esc(ausOrt(ti))}!</h2><p>${zahl(ausMann(ti))} Mann kommen durch die Nacht. Eure Wachen haben sie gesehen.</p><div class="ausg">${ausGeraet(ti).map(ausKarte).join('')}</div>`,
+  showModal(`${belKopf('ausfall_wehr',S.turn+'_aus'+ti)}<h2>Ausfall aus ${esc(ausOrt(ti))}!</h2><p>${zahl(ausMann(ti))} Mann kommen durch die Nacht. Eure Wachen haben sie gesehen.</p><div class="ausg">${ausGeraet(ti).map(ausKarte).join('')}</div>`,
     [{label:'Berechnen',fn:rechne},{label:'Selbst führen',cls:'primary',fn:()=>ausSchlacht(ti,a,false,true)}]);}
 function ausMelden(){if(!ausWart&&S&&S.ausQ&&S.ausQ.length)ausWart=setTimeout(ausZeigen,400);}
 {const _r=refresh;refresh=function(){const r=_r.apply(this,arguments);try{ausMelden();}catch(e){}return r;};}
 {const _a=afterAction;afterAction=function(){const r=_a.apply(this,arguments);try{ausMelden();}catch(e){}return r;};}
-/* ---------- Der Spieler in der belagerten Stadt ---------- */
-/* Bild der Befehlsseite: Blick von der eigenen Mauer auf das Lager, je Kulturraum und Epoche (ev_ausfall_{eu,or,cn,in,am}_{a1,m1,n1}); bis die Bilder da sind das Belagerungsbild */
-function ausBildN(ti){const c=facCul(S.prov[ti].owner),g=CUL_GRP[c],r=g==='orient'||g==='afrika'?'or':g==='indien'?'in':g==='ostasien'||g==='japan'||g==='suedost'?'cn':g==='amerika'||c==='indigen'?'am':g==='steppe'?(PROV_DEF[ti].lon>90?'cn':'or'):'eu',era=eraOf(ep());
-  return[`ev_ausfall_${r}`,'ev_ausfall'].find(k=>(IMGLIB[k]||[]).some(v=>v[0]===era||v[0]==='x'))||'siege';}
+/* ---------- Bilder (Paket pk_belag3 und was später dazukommt) ----------
+   Erst der Kulturraum des Spielers, dann die Zeit: eigenes Bild des Raums, sonst das Bild Orient/Indien/Ostasien (für alle Zeiten), sonst Europa je Epoche. */
+function belBild(motiv){try{const c=facCul(S.player),z=ep()>=4?'nap':eraOf(ep())+'1',e1=eraOf(ep())+'1',raum=kulRaum(S.player,eraOf(ep())),
+    reg=raum&&raum!=='nord'?c==='indigen'&&techRegion(S.player)==='and'?'and':raum:null,
+    grp={orient:'orient',afrika:'orient',steppe:'orient',indien:'indien',china:'ostasien',japan:'ostasien',korea:'ostasien',sea:'ostasien'}[reg];
+  return[reg&&`ev_${motiv}_${reg}_${e1}`,grp&&`ev_${motiv}_${grp}_${e1}`,grp&&`ev_${motiv}_${grp}_m1`,`ev_${motiv}_${z}`,`ev_${motiv}_${e1}`].find(n=>n&&PKOF[n])||null;}catch(e){return null;}}
+/* Kopfbild einer Seite; solange das Paket lädt, steht das Ersatzbild da und wird nachgetauscht (data-sys) */
+function belKopf(motiv,seed,ersatz){const n=belBild(motiv);if(!n)return heroHtml(ersatz||'siege',seed,true);const u=pkUrl(n);if(u)return`<div class="ephero evhero" style="background-image:url('${u}')"></div>`;
+  const h=heroHtml(ersatz||'siege',seed,true);return h.replace('<div ',`<div data-sys="${n}" `);}
+setTimeout(()=>{try{pkLoad('pk_belag3');}catch(e){}},9000);
 function ausKann(pi){const s=ausAn()&&S.prov[pi].owner===S.player&&siegeAt(pi);return!!(s&&!s.aus&&S.prov[pi].gar>=6);}
 function ausBefehl(pi){if(!ausKann(pi))return;const a=getArmy(S.sieges[pi].aid);
   const los=selbst=>{const merk=Math.random()<ausWache(pi,a);if(selbst){ausSchlacht(pi,a,true,merk);return;}
     const r=ausRechne(pi,a,merk);ausBericht(pi,a,'def',r.gut,!merk?'Überrascht!':r.gut?'Das Feuer brennt':'Der Ausfall ist gescheitert',!merk?'Im Lager hat niemand etwas bemerkt.':r.gut?'Die Wachen waren wach, aber nicht schnell genug.':'Die Wachen standen bereit.',r.weg,r.v);};
   const B=[{label:'Abbrechen',cancel:true,fn:()=>{}},{label:'Berechnen',fn:()=>los(false)}];if(lagerSelbst(a,pi))B.push({label:'Selbst führen',cls:'primary',fn:()=>los(true)});
   const G=ausGeraet(pi),nurKorn=G.every(k=>k==='vorrat');
-  showModal(`${heroHtml(ausBildN(pi),S.turn+'_aus'+pi,true)}<h2>Ausfall befehlen</h2><p><b>${nurKorn?'Im Lager vor der Stadt liegen ihre Vorräte. Verbrennt sie!':'Das steht im Lager vor der Stadt. Verbrennt es!'}</b></p><p>${zahl(ausMann(pi))} Mann gehen nachts hinüber, nur einmal in dieser Belagerung.</p><div class="ausg">${ausGeraet(pi).map(ausKarte).join('')}</div>`,B);}
+  showModal(`${belKopf(belBild('ausfallblick')?'ausfallblick':'ausfall',S.turn+'_aus'+pi)}<h2>Ausfall befehlen</h2><p><b>${nurKorn?'Im Lager vor der Stadt liegen ihre Vorräte. Verbrennt sie!':'Das steht im Lager vor der Stadt. Verbrennt es!'}</b></p><p>${zahl(ausMann(pi))} Mann gehen nachts hinüber, nur einmal in dieser Belagerung.</p><div class="ausg">${ausGeraet(pi).map(ausKarte).join('')}</div>`,B);}
 {const _o=lOrt;lOrt=function(pi){let h=_o.apply(this,arguments);try{if(ausKann(pi))h=h.replace('<div class="lsym">','<div class="lsym">'+lSym('gewalt','Ausfall','ausfall',{an:true}));}catch(e){console.warn('Ausfall',e);}return h;};}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lt="ausfall"]');if(!b||UI.sel==null)return;e.stopPropagation();e.preventDefault();AUDIO.sfx('click');ausBefehl(UI.sel);},true);
 {const st=document.createElement('style');st.textContent=`.ausg{display:flex;justify-content:center;gap:12px;margin:12px 0}.ausg figure{margin:0;width:128px;text-align:center}.ausg i{display:block;height:100px;background:center/contain no-repeat}.ausg figcaption{font-size:15px}`;document.head.appendChild(st);}

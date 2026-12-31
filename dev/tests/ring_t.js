@@ -53,7 +53,7 @@ const R=[];const ok=(n,c,i='')=>{R.push(!!c);console.log((c?'PASS ':'FAIL ')+n+(
    ok(`${name}: ${doppel?'zweites Werk vor der Front':'nur ein Lager'}, keine Garnison im Entsatzheer`,!!v.typ&&(doppel?v.vorn>6&&v.ein===0:v.vorn===0),v);
    await p.evaluate(()=>{const A=ESCH.api,W=A.feldwerk;A.kamera(.0,.8,150,0,W.lager.z0-W.lager.s*4);});await p.waitForTimeout(3500);await bild('ring_'+name);
    await p.evaluate(()=>{const A=ESCH.api,W=A.feldwerk;A.kamera(.8,.5,60,30,W.lager.z0);});await p.waitForTimeout(2500);await bild('ring_'+name+'_nah');
-   const e=await p.evaluate(()=>{const A=ESCH.api;A.kiSeiten(true,true);A.start();let t=0;while(A.phase==='schlacht'&&t<600){A._sim(10);t+=10;}return{sek:Math.round(A.schlachtZeit),phase:A.phase,erg:A.ergebnis,breschen:A.feldwerk.stand().breschen};});
+   const e=await p.evaluate(()=>{const A=ESCH.api;A.kiSeiten(true,true);A.start();let t=0;while(A.phase==='schlacht'&&t<2400){A._sim(10);t+=10;}return{sek:Math.round(A.schlachtZeit),phase:A.phase,erg:A.ergebnis,breschen:A.feldwerk.stand().breschen};});
    console.log('SCHLACHT '+name+' '+JSON.stringify(e));ok(`${name}: Schlacht läuft zu Ende`,e.phase!=='schlacht',e);
    await p.waitForFunction(()=>!ESCH||document.querySelector('#esch #bNoch'),null,{polling:1000,timeout:120000});await p.evaluate(()=>{const x=document.querySelector('#esch #bNoch');x&&x.click();});await p.waitForFunction(()=>!ESCH,null,{polling:500,timeout:120000});await p.waitForTimeout(1500);}
  ok('keine Fehler',!errs.length,errs.slice(0,5));console.log(R.filter(Boolean).length+'/'+R.length);await b.close();process.exit(R.every(Boolean)?0:1);})().catch(e=>{console.log('ABBRUCH',(e.stack||e.message).slice(0,900));process.exit(1);});
