@@ -65,6 +65,7 @@ function turmSekunde(W){
 function turmKI(W,u){   // nur ein Turm gleich neben dem Posten: der Trupp verlässt seine Stellung nicht, die Lagerführung entscheidet weiter
   if(u.turm)return false;
   if(!W.tuerme.length||u.side!==W.seite||!turmKann(u))return false;
+  if(W.tuerme.filter(q=>q.u!=null).length>=2)return false;   // höchstens zwei Türme: mit allen wäre das Heerlager kaum zu nehmen (31.12.)
   let T=null,bd=TURM_NAH;for(const q of W.tuerme){if(q.tot||q.u!=null||q.item.st)continue;const d=Math.hypot(q.x-u.cx,q.z-u.cz);if(d<bd){bd=d;T=q;}}
   if(T)turmBesetzen(W,u,T,false,true);return false;
 }
