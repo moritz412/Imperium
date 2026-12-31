@@ -128,6 +128,7 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
   3. Schützen halten gegen Speerträger viel zu lange stand, Drücken dauert allgemein zu lange (Moralwerte MV_* in 014).
   4. Wetter in der Freien Schlacht: normal → Schnee → normal lässt den Schnee liegen (098_freie_schlacht, `freiGel`).
 - **v528 (erledigt):** Erobern Etappe 3 bis 5, Kriegsideen (erobern_t, uebergabe_t, ring_t, scheinflucht_t, bautrupps_t)
+- **v528 (erledigt):** x
 - **v527 (erledigt):** Aufstieg der Orte (aufstieg_t)
 - **v526 (erledigt):** Ladeschirm schwarz
 - **v525 (erledigt):** Unruhe und Bedarfe gemessen und abgeglichen (staende_t, viertel_t)
