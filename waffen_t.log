@@ -1,0 +1,19 @@
+PASS Zeichen spear/Grundtruppe = muskete  ["muskete","N2_linie",640,null]
+PASS Zeichen missile/Grundtruppe = muskete  ["muskete","N2_linie",528,null]
+PASS Zeichen sword/grenad = bajonett  ["bajonett","N2_grenadier",640,null]
+PASS Zeichen spear/garde = lorbeer  ["lorbeer","N2_grenadier",640,null]
+PASS Zeichen missile/jaeger = buechse  ["buechse","N2_jaeger",528,null]
+PASS Zeichen missile/voltig = buechse  ["buechse","N2_jaeger",528,null]
+PASS Zeichen cav/dragoner = karabiner  ["karabiner","N1_reiter",200,null]
+PASS Zeichen cav/kuerass = kuerass  ["kuerass","N2_kuerass",0,null]
+PASS Zeichen cav/husar = saebel  ["saebel","N2_husar",0,null]
+PASS Zeichen cav/ulan = lanze  ["lanze","N2_reiter",0,null]
+PASS Zeichen cav/Grundtruppe = saebel  ["saebel","N2_reiter",0,null]
+PASS Zeichen art/feldkan = kanone  ["kanone","G4_mann",48,48]
+PASS Zeichen art/haubitze = haubitze  ["haubitze","G4_mann",48,48]
+PASS Antike und Mittelalter unverändert  ["speer","bogen"]
+PASS Geschütze: Anzeige = Geschütze x Vorrat  [["kanone","G4_mann",48,48],["haubitze","G4_mann",48,48]]
+PASS alle Zeichen sind vorhanden
+PASS keine Seitenfehler  []
+ALLES OK
+ENDE 0 nach 40 s
