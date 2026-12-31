@@ -71,3 +71,5 @@ function spaetKoepfe(f,e){return e===1&&spFrei()&&['latein','griechisch'].includ
 const SP_ERSATZ=['hof_statthalter_rom','hof_berater_rom','vm_griechisch_x1','gp_e0_0','gp_e0_1'];
 // In laufenden Spielständen haften noch Köpfe mit Barett (hof_…_eu_ma) an den Leuten
 const spaetKpOk=kp=>!spaetKoepfe(S.player,ep())||SP_KOPF.includes(kp.split('|')[0])||SP_ERSATZ.includes(kp.split('|')[0]);
+// Direkt nach dem Wechsel gibt es genug zu lesen: Rang wartet eine Runde, die Vorstellung des Erzfeinds zwei (Kriege und Feldzüge nicht)
+const nachWechsel=n=>spFrei()&&!S.mp&&ep()>0&&S.epochTurn>1&&S.turn-S.epochTurn<=n;
