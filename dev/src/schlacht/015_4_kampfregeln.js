@@ -111,7 +111,7 @@ function suche(i){   // Gegner für Soldat i; setzt sFoe oder das Drängel-Ziel 
     for(let gz=h0;gz<=h1;gz++)for(let gx=g0;gx<=g1;gx++){
       for(let j=cHead[gz*GW+gx];j>=0;j=sNext[j]){
         if(sSide[j]===side||sSt[j]>S_FLIEH)continue;
-        const dx=sX[j]-sX[i],dz=sZ[j]-sZ[i],d2=dx*dx+dz*dz;if(d2>R2||WA&&wandTrennt(sX[i],sZ[i],sX[j],sZ[j]))continue;
+        const dx=sX[j]-sX[i],dz=sZ[j]-sZ[i],d2=dx*dx+dz*dz;if(d2>R2||WA&&wandTrennt(sX[i],sZ[i],sX[j],sZ[j])||FWK&&FWK.aktiv&&FWK.trennt(sX[i],sZ[i],sX[j],sZ[j]))continue;
         if(d2<nd){nd=d2;near=j;}
         if(sNAtt[j]>=(sRad[j]>1?6:MAXANG))continue;
         const sc=d2+(sDu[j]>=0&&sDu[j]!==i?14:0)+sNAtt[j]*6+(sSt[j]===S_FLIEH?40:0);
@@ -195,6 +195,7 @@ function wirkung(i){
 }
 function trefferWirkung(i,j){
   const UA=U[sUnit[i]],UD=U[sUnit[j]];
+  if(FWK&&FWK.aktiv&&Math.random()<Math.max(FWK.parade(sX[j],sZ[j],sX[i],sZ[i]),FWK.heim(sX[j],sZ[j],UD.side))){zaehler.parade++;return;}   // Hieb über Wall oder Wagen hinweg
   const ang=sUm[i]?0:Math.abs(wrap(Math.atan2(sX[i]-sX[j],sZ[i]-sZ[j])-sR[j]));   // Umfassende zählen wie von vorn, bis Formationen Wirkung bekommen (Stufe 2)
   const FD=formW(UD),zF=FD.zone?formZone(sX[i],sZ[i],UD):0;if(zF)formFlankeSagen(UD);
   const fm=Math.max(UD.lochT>0&&((sSlot[j]%UD.br)*BFN/UD.br|0)===UD.lochS?1.5:1,ang<1.15?1:ang<2.4?1.5:2,zF?zF===2?2:1.5:1);   // im Durchbruch trifft es wie aus der Flanke
@@ -331,6 +332,7 @@ function sichtStrahl(u,ax,az,v){
     if(ya+(yb-ya)*Math.min(1,t/l)<H(w.mx,w.mz)+(w.reit?2.9:2.1))return'reihe';}
   const n=Math.min(48,Math.ceil(l/5));for(let k=1;k<n;k++){const t=k/n;if(H(ax+dx*t,az+dz*t)>ya+(yb-ya)*t+.5)return'huegel';}
   if(FEU&&FEU.L.length>3&&FEU.rauch(ax,az,dx,dz,l))return'rauch';
+  if(FWK&&FWK.aktiv&&FWK.sichtSperre(ax,az,bx,bz))return'mauer';
   for(let k=0;k<HS.length;k+=4){const ex=HS[k]-ax,ez=HS[k+1]-az,t=(ex*dx+ez*dz)/l;if(t<1||t>l-1||Math.abs(ex*dz-ez*dx)/l>HS[k+2])continue;if(ya+(yb-ya)*t/l<H(HS[k],HS[k+1])+HS[k+3])return'haus';}
   if(WA&&!u.wehr&&!v.wehr){if(BU)return BU.trennt(ax,az,bx,bz)?'mauer':'';
     let d0=wandD(az,ax);for(let k=1;k<=n;k++){const t=k/n,x=ax+dx*t,z=az+dz*t,d=wandD(z,x);   // Seitenwechsel der Mauer: frei nur durch Tor oder Bresche
@@ -488,6 +490,7 @@ function geschossAufprall(q){
   const tx=gTX[q],tz=gTZ[q],side=gS[q],k=q>=GN?1:0,u0=U[gUq[q]],F=gFT[q]||u0.def.fern||u0.def.muske||salveF(u0);
   gA[q]=0;G.fliegend--;gFT[q]=null;
   if(gNa[q])brandFleck(tx,tz);
+  if(FWK&&FWK.aktiv){if(gNa[q])FWK.hitze(tx,tz,.6);if(F.typ==='kanone'||F.typ==='brocken'){FWK.schaden(tx,tz,F.typ==='kanone'?70:55);FWK.hitze(tx,tz,.12);}}
   if(!k&&gFp[q])fpAufprall(tx,tz,side,u0);
   if(BU&&u0.art&&!F.roll&&side!==WA.seite){const a=u0.wZ;   // Burg: Geschütze treffen nur den befohlenen Abschnitt, nie die Sturmstelle
     if(a&&!a.stelle&&!a.offen&&Math.hypot(tx-a.x,tz-a.z)<Math.max(6,(a.lg||0)/2+1)){for(const v of U)if(v.wehr&&v.side!==side&&Math.hypot(v.cx-tx,v.cz-tz)<10)v.beschuss=Math.max(v.beschuss,3);mauerTreffer(tx,tz);wandSchaden(a,F.typ==='kanone'?8.5:F.typ==='brocken'?4.4:3.4);G.treffer++;ereignis('aufprall',tx,tz);return;}}
@@ -516,6 +519,7 @@ function geschossAufprall(q){
     return;
   }
   const j=best,Ud=U[sUnit[j]],Kd=Ud.def;
+  if(FWK&&FWK.aktiv&&Math.random()<FWK.deckung(sX[j],sZ[j],gSX[q],gSZ[q])*(F.typ==='kanone'||F.typ==='brocken'?.45:1)){G.abgewehrt++;ereignis('abgewehrt',sX[j],sZ[j]);return;}   // Feldwerk deckt
   if(WA&&F.typ!=='kanone'&&F.typ!=='brocken'&&(GER.schirm(Ud,j,gSX[q]-sX[j],gSZ[q]-sZ[j],!k&&gFp[q])||SZ&&SZ.faengt(Ud,j,gSX[q]-sX[j],gSZ[q]-sZ[j]))){G.abgewehrt++;ereignis('abgewehrt',sX[j],sZ[j]);return;}   // Schirme des Fülltrupps, Setzschilde
   if(WA&&Ud.wA&&!Ud.wA.k&&(BU||!Ud.hasDest)&&Ud.gr&&Ud.gr.art==='ram'&&!WA.nz&&F.typ!=='kanone'&&Math.random()<.45){G.abgewehrt++;ereignis('abgewehrt',sX[j],sZ[j]);return;}   // Schutzdach des Rammbocks vor dem Tor
   if(WA&&Ud.wehr&&F.typ!=='kanone'&&Math.random()<(BU?(Ud.beschuss>0?.82:.66):WA.fest.wall==='wehrgang'?.76:.5)){G.abgewehrt++;ereignis('abgewehrt',sX[j],sZ[j]);return;}   // Zinnen decken; an der Burg duckt sich, wer unter Beschuss steht
@@ -623,6 +627,7 @@ function nachsetzen(s,dt){
 }
 function kampfTick(dt){
   if(WA&&phase==='schlacht')sturmTick(dt);
+  if(FWK&&phase==='schlacht')FWK.takt(dt);
   versteckTick(dt);if(WA&&phase==='schlacht')fpSturm(dt);
   // --- Einheitswerte, Nähe
   for(const u of U){u.kontakt=false;u.nahF=false;u.nF=0;u.fatS=0;u.nL=0;u.kaempfend=0;u.cnt.fill(0);u.munS=0;u.scheu=0;if(u.fp||u.fpB>0||u.fpS>0)fpTick(u,dt);
@@ -654,7 +659,7 @@ function kampfTick(dt){
       for(let j=cHead[gz*GW+gx];j>=0;j=sNext[j]){
         if(sSide[j]===side||sSt[j]>S_FLIEH)continue;
         const dx=sX[j]-sX[i],dz=sZ[j]-sZ[i];
-        if(dx*dx+dz*dz<KONT_R2){if(WA&&wandTrennt(sX[i],sZ[i],sX[j],sZ[j]))continue;const v=U[sUnit[j]],d2=dx*dx+dz*dz;if(laesst(u,v,d2))continue;u.kontakt=true;if(v.state!=='flieht'&&v.sperre<=0&&!laesst(v,u,d2)&&!((v.loesen||v.abzug)&&v.hasDest))v.kontakt=true;break found;}
+        if(dx*dx+dz*dz<KONT_R2){if(WA&&wandTrennt(sX[i],sZ[i],sX[j],sZ[j])||FWK&&FWK.aktiv&&FWK.trennt(sX[i],sZ[i],sX[j],sZ[j]))continue;const v=U[sUnit[j]],d2=dx*dx+dz*dz;if(laesst(u,v,d2))continue;u.kontakt=true;if(v.state!=='flieht'&&v.sperre<=0&&!laesst(v,u,d2)&&!((v.loesen||v.abzug)&&v.hasDest))v.kontakt=true;break found;}
       }
     }
   }
@@ -676,7 +681,7 @@ function kampfTick(dt){
     const j=sFoe[i];if(j<0)continue;
     if(sSt[i]!==S_KAMPF||sSt[j]>S_FLIEH){sFoe[i]=-1;continue;}
     const dx=sX[j]-sX[i],dz=sZ[j]-sZ[i];
-    if(dx*dx+dz*dz>196||WA&&wandTrennt(sX[i],sZ[i],sX[j],sZ[j])){sFoe[i]=-1;continue;}
+    if(dx*dx+dz*dz>196||WA&&wandTrennt(sX[i],sZ[i],sX[j],sZ[j])||FWK&&FWK.aktiv&&FWK.trennt(sX[i],sZ[i],sX[j],sZ[j])){sFoe[i]=-1;continue;}
     /* 28.12. (Moritz: 200 Mann stehen um 7 Schützen, keiner fällt): Bei wenigen Übrigen, Eingekesselten und Fliehenden gibt ein Angreifer, der im Gedränge nicht herankommt, das Ziel frei. Sonst sperrten zwei Ferne die Männer, die direkt daneben stehen (MAXANG). */
     {const Ud=U[sUnit[j]],r=U[sUnit[i]].def.rg+.9+(sRad[j]>1?1.3:0);if((Ud.kessel||Ud.state==='flieht'||Ud.strength<=REST_MANN)&&dx*dx+dz*dz>r*r&&!sAct[i]){if((sWart[i]+=dt)>WART_FREI){sWart[i]=0;sFoe[i]=-1;sRet[i]=.7+Math.random()*.6;continue;}}else sWart[i]=0;}
     sNAtt[j]++;sAtt[j]=i;
@@ -759,7 +764,7 @@ function kampfTick(dt){
       if(u.fern&&!u.bajo&&!F.fern&&!WA&&(u.ein.epoche|0)<4)u.morale-=MV_SCHUETZ*(F.reit?1.5:1)*dt/ZK;   // 29.12.: Schützen mit Messer und Kurzschwert halten einer Nahkampftruppe nicht stand
     }else if(!u.engaged){if(u.kaT>0)u.kaT=Math.max(0,u.kaT-dt*1.5);u.morale=Math.min(u.def.mor,u.morale+(u.beschuss>0&&!WA?.3:1.2)*dt/ZK);}   // unter Beschuss fasst sich kaum jemand
     if(u.druck)u.morale-=u.druck*dt;   // nur für Tests: gleichmäßiger Moralverlust je Sekunde
-    const mH=mutHoch(u);if(u.aura>0||u.zaeh<1||mH>1){const d=u.morale-u.m0;if(d<0)u.morale=u.m0+d*(1-.35*u.aura)*u.zaeh*mH;   // Aura: Moralverlust ×0,65 (bei Stärke 1), Erholung schneller
+    const mH=mutHoch(u),mL=FWK?FWK.mut(u):1;if(u.aura>0||u.zaeh<1||mH>1||mL<1){const d=u.morale-u.m0;if(d<0)u.morale=u.m0+d*(1-.35*u.aura)*u.zaeh*mH*mL;   // Aura: Moralverlust ×0,65 (bei Stärke 1), Erholung schneller
       if(!u.engaged)u.morale=Math.min(u.def.mor,u.morale+.9*u.aura*dt/ZK);}
     if(u.festT>0){u.festT-=dt;if(u.morale<FLIEH_MORAL+2)u.morale=FLIEH_MORAL+2;}   // frisch gesammelt: kurz standfest
     if(u.anfT>0){u.anfT-=dt;if(u.anfT<0)u.anfT=0;}   // Anfeuern: Angriff ×1,2 (in reaktion), solange anfT läuft

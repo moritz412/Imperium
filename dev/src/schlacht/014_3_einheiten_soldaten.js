@@ -117,7 +117,7 @@ let tonAn=true;
 const TON_ANTEIL={tod:.25,treffer:.6,wiehern:.6,pferd_tod:.35};   // 30.10. Moritz: viel zu viele Schreie -> nur ein Teil der Treffer/Tode wird hörbar
 function ereignis(typ,x,z,verz){evZ[typ]=(evZ[typ]||0)+1;if(tonAn&&!(TON_ANTEIL[typ]&&Math.random()>TON_ANTEIL[typ]))TON.ereignis(typ,x,z,verz);}
 
-function einheitenAnlegen(){
+function einheitenAnlegen(){   // am Ende: Lagernde hinter dem Wall antreten lassen
   LAU=null;if(REG)regieAus();kinoNeu();
   verstLetzt[0]=verstLetzt[1]=-99;HALT[0]=HALT[1]=false;U.length=0;cHead.fill(-1);sCell.fill(-1);sSt.fill(S_WEG);sGen.fill(0);genTonSetzen();FK[0].s=FK[0].a=FK[1].s=FK[1].a=0;
   TRITT.leer();for(const k in zaehler)zaehler[k]=0;for(const k in G)G[k]=0;for(const k in evZ)evZ[k]=0;gA.fill(0);sAmmo.fill(0);fpLeer();
@@ -162,6 +162,7 @@ function einheitenAnlegen(){
   });
   if(BU){sWY.fill(0);BU.aufMauer();}
   else if(WA){sWY.fill(0);const F=U.filter(u=>u.fern&&wehrGeht(u)&&!u.ank);F.forEach((u,k)=>{const q=RI?WA.L.filter(o=>wehrFrei(o,u)&&Math.min(...[...RI.tor].map(i=>Math.abs(dS(o.s,i*RI.seg))))<RI.seg*1.5).sort((a,b)=>Math.abs(a.s)-Math.abs(b.s))[k<2?0:0]:WA.L[3+[1,-1,2,-2,3,-3][k]||0];if(k<6&&q&&!q.offen)wehrAuf(u,q,true);});}
+  if(FWK){for(const u of U){u.fwF=u.fwM=u.post=null;u.fwZ=-9;u.fwPost2=false;}lagerAufstellen();fwKiSetzen();FWK.neuAnfang();}
   reserveWaehlen();
   if(SZ)SZ.neu();if(GER)GER.neu();
 }

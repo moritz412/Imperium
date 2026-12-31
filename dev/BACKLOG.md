@@ -6,18 +6,28 @@
 > **Ableger Städte Roms:** eigener Backlog in `dev/staedte/BACKLOG.md`.
 
 ## Wartet auf Moritz
-- **Erobern nach Epochen** (Konzept `docs/konzept_eroberung_epochen.md`, 30.12.): Entscheidungen angenommen (30.12.). Etappe 0 (Messbasis) läuft in `wt/mess`. Nichts eingebaut.
+- **Erobern nach Epochen** (Konzept `docs/konzept_eroberung_epochen.md`, 30.12.): Etappe 0 gemessen, Etappe 1 und 2 in Arbeit (Zweig `erobern1`), Hebel siehe `docs/erobern_hebel.md`.
 - **Probeviertel noch einmal ansehen**: Das Punktmuster beim Überblenden ist weg. Bitte Seite neu laden und auf iPad und iPhone einmal messen: https://claude.ai/artifact/9VL8wL8jtrRh9xABTP6da1
 - Spielprotokoll nach einer Schlacht schicken: Einstellungen, Grafik, Spielprotokoll, Kopieren. Zeigt Bildrate, Ruckler und Abstürze auf deinen Geräten.
 - Seeschlacht ausprobieren: Steuerung und Tempo in der Freien Schlacht prüfen, bevor sie fest in die Kampagne kommt.
 - Schwierigkeit beim Sturm auf eine volle Festung beurteilen: In Computerläufen hält die Stadt fast immer. Ist das zu schwer?
+
+## Entscheidungen von Moritz am 31.12. (per Auswahl)
+- **Erobern:** Mitfallen mit geschütztem Kernland bauen: ja. Frieden mit ganzer Provinz: ja. Ursache kleiner Computerreiche untersuchen und behutsam ändern, Ziel wenige starke Gegner: ja.
+- **Kriegsideen nach Ausfall und Unterminieren:** Scheinflucht, Übergabe aushandeln, doppelter Belagerungsring (Tross nicht gewählt).
+- **Personen statt Posten:** ja (höchstens sechs Leute, höchstens eine Entscheidung alle zehn Runden).
+- **Kampagne:** Seegebiete beherrschen, Flüsse als Straßen, Forschung mit Geistesblitzen.
+- **Elf Kartenstücke:** ins Spiel einbauen (vorher `python3 dev/film/musik/karte3.py /tmp/karte`).
+- **Viertel und Wirtschaft, wörtlich:** „Es ist ok wenn die Aspekte sinnvoll greifen also muss ich zb noch in der Lage sein wirksam etwas gegen Unzufriedenheit zu machen und ich muss die wirtschaftlichen bedarfe erfüllen können. Das muss aber vllt grundsätzlich im balancing berücksichtigt werden.“ Auftrag: messen, ob der Spieler Unzufriedenheit wirksam beheben und Bedarfe decken kann, dann abgleichen.
+- **Schlachttempo, wörtlich:** „Passt nur einzelenemtruppennwie Artillerie halten zu lange gegen Reiterei durch da stimmt das Schere Stein Papier Prinzip noch nicht.“ Auftrag: Rollen aller Truppen je Epoche messen und abgleichen, Geschützmannschaften brechen im Nahkampf schnell.
+- **Reihenfolge:** Bauweisen Frankreich und England als Nächstes; Seeschlacht nach Erobern und Belagerung; Trailer erst, wenn die Grafik weiter ist; Mehrspieler-Oberfläche später. Fertige Pakete weiter ohne Rückfrage veröffentlichen, sobald die Tests grün sind.
 
 ## Gerade in Arbeit
 - **Napoleon-Schlacht, Zweig `napoleon`** (fertig bis auf Zusammenführen). Offen gegenüber C6 (`napo_mess.js`, je rund 20 Läufe): Reiter von vorn gegen Füsiliere 15 %, gegen Linie 60 % (Ziel 25–40); in die Flanke 100 % bzw. 40 % (75–90; im Testfall dreht sich die Linie zu den Reitern); Reiter gegen Karree 15 % (höchstens 10); Geschütz gegen Karree 1,4-fach (1,5–2); 9 gegen 9 rund 220 s (240–360); Todesanteil Geschütze 33 % (20–30), Nahkampf 21–24 % (25–35). Nicht gebaut: Kolonne im Sturm, Kartätsche, eigene Haubitze, Schanzen, Hinweis bei anrückenden Reitern.
 - **Neue Stadtseite in der Kampagne**: Schritt 1 des Baukonzepts: Stände mit Stimmung und Wunsch, größtes Problem in einem Satz, Vorschau vor dem Bau. Regeln bleiben gleich. Freigegeben am 27.12.
 
 ## Als Nächstes
-- **Feldlager zum Kämpfen (freigegeben 30.12.)**: Bisher nur Bild. Künftig Wall und Tore als Hindernis, brennbare Zelte, Gerät zum Verteidigen. Verschiedene Typen je Kultur und Epoche. Bausteine so bauen, dass sie auch in der Feldschlacht dienen (Moritz: „recyceln, um es auf dem freien Feld auch zu nutzen“).
+- **Feldlager zum Kämpfen (freigegeben 30.12.)**: Bisher nur Bild. Künftig Wall und Tore als Hindernis, brennbare Zelte, Gerät zum Verteidigen. Verschiedene Typen je Kultur und Epoche. Bausteine so bauen, dass sie auch in der Feldschlacht dienen (Moritz: „recyceln, um es auf dem freien Feld auch zu nutzen“). **Gebaut auf Zweig `feldlager` (31.12.), noch nicht auf main.**
 - **Ausfall der Besatzung (freigegeben 30.12.)**: Auf dem Feldlager aufbauend. Höchstens einer je Belagerung, Wahrscheinlichkeit aus Garnison, Vorräten, Fortschritt des Geräts, Lager und Spähern. Unbemerkt: nur Meldung mit Verlusten. Bemerkt: selbst schlagen (kurze Nachtschlacht im Lager) oder berechnen. Als Verteidiger selbst befehlbar.
 - **Unterminieren (freigegeben 30.12., nach Lager und Ausfall)**: Arbeit über mehrere Runden, zu Schlachtbeginn stürzt ein Mauerstück ein. Graben in den Runden davor teilweise füllen.
 - **Mauern, Tore und Türme in der neuen Bauweise**: Passend zu den neuen Häusern, mit echten Maßen.

@@ -367,12 +367,13 @@ function feldherrInfo(g){   // lebt: nicht gefallen (auch geflohen); verwundet: 
   return{name:g.gname,lebt:!!g.genAlive,verwundet:!!(g.genAlive&&(g.genWund||(g.genId>=0&&sHP[g.genId]<g.genHP0*.6)))};
 }
 function ergebnisDaten(rz){   // Ergebnis für das Hauptspiel: je Einheit Start-Figuren, Rest, Geflohene, Gefallene
-  return{sieg:ergebnis==='sieg',rueckzug:!!rz,zeit:Math.round(schlachtZ),seiten:SEITE.slice(),orte:ORTE?ORTE.stand.orte.map(o=>({typ:o.typ,bes:o.bes})):undefined,burg:BU?BU.stand:undefined,zitadelle:ZIT?ZIT.daten(ergebnis==='sieg'):undefined,
+  return{sieg:ergebnis==='sieg',rueckzug:!!rz,zeit:Math.round(schlachtZ),seiten:SEITE.slice(),lager:FWK?FWK.stand():undefined,orte:ORTE?ORTE.stand.orte.map(o=>({typ:o.typ,bes:o.bes})):undefined,burg:BU?BU.stand:undefined,zitadelle:ZIT?ZIT.daten(ergebnis==='sieg'):undefined,
     feldherr:[0,1].map(sd=>{const g=U.find(u=>u.gen&&u.side===sd);return g?feldherrInfo(g):null;}),   // je Seite: {name, lebt, verwundet} (null: kein Feldherr)
     einheiten:U.map(u=>{const z=ZIT&&ZIT.S().wahl==='halten'&&ZIT.S().gar.has(u.i);return{tag:u.ein.tag,mil:!!u.ein.mil,seite:u.side,name:u.name,np:u.np,rest:z?0:u.strength,geflohen:z?0:u.fled,zit:z?u.strength:undefined,gefallen:u.gef,kills:u.kills||0,mut:Math.round(u.prot?u.prot.m:u.morale),mutE:Math.max(0,Math.round(u.morale)),kontakt:u.prot?u.prot.a:null,kampf:u.prot?u.prot.k:null,flanke:u.prot?u.prot.f:null,gedraenge:u.prot?u.prot.g:null,gegner:u.prot?u.prot.n:0,flucht:u.fluchtZ==null?null:u.fluchtZ,verst:u.ank?(u.ank.da?u.ank.zeit:-1):undefined,gefangen:u.gefangen||undefined};})};
 }
 function abbau(){   // Szene, Geometrien, Texturen, Ton, Zuhörer freigeben; gemeinsamen Renderer zurücksetzen
   if(abbauT)return;abbauT=true;phase='aus';
+  if(FWK){try{FWK.bild.weg();}catch(e){}FWK=null;}
   for(const f of ZL.splice(0))try{f();}catch(e){}
   clearTimeout(hinweisTm);
   try{SCHFEST.weg();}catch(e){}
@@ -458,6 +459,7 @@ _wz:(a,b,c,d,p)=>{let x=c,z=d;if(WA&&wandZiel(a,b,c,d,true)){x=_fx;z=_fz;}const 
       const fx=Math.sin(u.f),fz=Math.cos(u.f);let hit=0;for(let j=0;j<NA&&!hit;j++){if(sSide[j]===sSide[i]||sSt[j]!==S_KAMPF)continue;const dx=sX[j]-sX[i],dz=sZ[j]-sZ[i],l=Math.hypot(dx,dz);if(l<3.5&&(dx*fx+dz*fz)/(l+1e-6)<-.35)hit=1;}m+=hit;}
     return{n,mix:n?m/n:0,ab:n?ab/n:0};},
   durchritt(){let n=0;const D=this._d||(this._d=new Map());let g=0;for(let i=0;i<NA;i++){if(sSt[i]!==S_FORM&&sSt[i]!==S_KAMPF)continue;const u=U[sUnit[i]];if(!u.reit||u.ele)continue;g++;for(const v of U){const key=i*100+v.i;if(v===u||gone(v)||v.state==='flieht'||v.state==='wartet'||u.atkT===v.i||u.foeU===v.i||u.engaged||v.side===u.side&&v.curSpeed>1&&!v.engaged){D.delete(key);continue;}const e=v.engaged&&v.sn>0,dx=sX[i]-(e?v.mx:v.cx),dz=sZ[i]-(e?v.mz:v.cz),c=Math.cos(v.f),q=Math.sin(v.f),a=dx*c-dz*q,b=dx*q+dz*c,rin=Math.abs(a)<v.rx+1&&Math.abs(b)<v.rz+1.5;if(!rin){D.delete(key);continue;}const s=b>v.rz*.5?1:b<-v.rz*.5?-1:0,w=D.get(key);if(!w){if(s)D.set(key,{s});}else if(s&&s!==w.s){n++;w.s=s;}}}return[n,g];},   // nur Tests: Reiter unterwegs, die quer durch einen fremden Block geritten sind
+  get feldwerk(){return FWK;},_sim(s){const n=Math.ceil(s/.05);for(let k=0;k<n&&(phase==='schlacht'||phase==='ende');k++)schritt(.05);return schlachtZ;},_fwPlatz(a,x,z,s){return fwPlatz(a,x,z,s);},   // nur Tests (feldlager_t.js)
   kiSeiten(a,b){KIS[0]=!!a;KIS[1]=!!b;},   // nur für Tests: true = Computer-Führung, false = Haltung/Befehle (Spielerseite)
 
   einheit(d){return schlachtEinheit(d);},gefecht(n){return gefechtWaehlen(n);},get gefechte(){return GEFECHTE.map(g=>g.id);},get aktuellesGefecht(){return GEFECHT.id;},
