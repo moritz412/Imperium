@@ -190,7 +190,7 @@ function lagerBauen(g){
   if(seite==null)return;
   FWK=feldwerkNeu();FWK.seite=seite;FWK.bild=fwBild(FWK);
   if(!L)return;
-  const W=FWK,B=W.bild,typ=L.typ&&LAGER_NAME[L.typ]?L.typ:lagerTyp(g,seite),s=seite?1:-1,rn=mulberry(4177+(GSAAT|0));
+  const W=FWK,B=W.bild,spaet=Math.max(0,...(g&&g.einheiten||[]).map(e=>e.epoche|0))>=3,t0=L.typ&&LAGER_NAME[L.typ]?L.typ:lagerTyp(g,seite),typ=L.doppel&&/jurten|wagenburg|redoute/.test(t0)?(spaet?'schanze':'palisade'):t0,s=seite?1:-1,rn=mulberry(4177+(GSAAT|0));
   const n=(g&&g.einheiten||[]).filter(e=>(e.s?1:0)===seite&&!e.verst).length,HW=Math.max(50,Math.min(74,34+n*2.4)),D=54,z0=s*(FELD_Z-60);
   const P=(x,d)=>[x,z0+s*d],farbe=(OPT.farben||[0xb02a22,0x7a3fa0])[seite];
   W.lager={typ,n:LAGER_NAME[typ],HW,D,z0,s,P};W.lage={x0:-HW,x1:HW,z0:Math.min(z0,z0+s*D),z1:Math.max(z0,z0+s*D)};W.zu=typ!=='jurten'&&typ!=='redoute';
@@ -247,6 +247,11 @@ function lagerBauen(g){
     for(const q of[t0,t1])turm(q[0]+(q[0]<0?-1.6:1.6),q[1]+2.4);for(const q of[h0,h1])turm(q[0]+(q[0]<0?-1.6:1.6),q[1]-2.4);
     reihen('zfirst',D-14,2,7,7,2.2,9);reihen('zrund',D-22,1,8,0,2.2,12);feld('rundgross',3.4);
   }
+  if(L.doppel){   // doppelter Ring (122): vor der Front ein zweites Werk mit drei Gassen; Fußvolk kommt langsam hinüber, Reiter nur durch die Gassen
+    const A=[[-w-2,-9],[-31,-13],[-25,-13],[-6,-13],[6,-13],[25,-13],[31,-13],[w+2,-9]];
+    for(let i=0;i<8;i+=2)linie('schanz',A[i],A[i+1]);linie('pfaehle',[-w-2,-9],[-w-5,9]);linie('pfaehle',[w+2,-9],[w+5,9]);
+    for(const[x0,x1]of[[-22,-9],[9,22]])linie(spaet?'reiter':'pfaehle',[x0,-7],[x1,-7]);for(const q of[-1,1])linie('verhau',[q*(w-14),-16],[q*w,-13]);
+    if(!spaet)for(const x of[-28,28])turm(x,-7);}
   /* Lagerleben: Pferdeleinen an den Flanken, Vorräte und Feuer sparsam */
   if(typ!=='wagenburg')for(const q of[-1,1])leine(q*(w-3.6),D-13);
   for(const q of[-1,1]){deko('saecke',q*(w*.34+rn()*3),D-2.6-rn(),rn()*TAU);deko('saecke',q*(w*.66),D-24.5,rn()*TAU);}
@@ -255,8 +260,8 @@ function lagerBauen(g){
   ausfallLager(W,L,P,seite);
   W.ordnen();
   /* im Lager liegt kein Acker: Feldfarbe und Furchen weg, darunter kommt der ausgetretene Boden */
-  {const Q=feldTex.image.data;for(let j=0;j<SPZ;j++){const pz=-HZ+(j+.5)/SPZ*2*HZ;if((pz-z0)*s<-9||(pz-z0)*s>D+7)continue;for(let i=0;i<SPX;i++){const px=-HX+(i+.5)/SPX*2*HX;if(Math.abs(px)<HW+7)Q[(j*SPX+i)*4+3]=0;}}feldTex.needsUpdate=true;}
-  umHide(0,0,0,(px,pz)=>Math.abs(px)<HW+6&&(pz-z0)*s>-9&&(pz-z0)*s<D+8);for(let x=-HW+4;x<HW;x+=9)for(let d=4;d<D;d+=10)umPaint(x,z0+s*d,7);
+  {const Q=feldTex.image.data;for(let j=0;j<SPZ;j++){const pz=-HZ+(j+.5)/SPZ*2*HZ;if((pz-z0)*s<(L.doppel?-19:-9)||(pz-z0)*s>D+7)continue;for(let i=0;i<SPX;i++){const px=-HX+(i+.5)/SPX*2*HX;if(Math.abs(px)<HW+7)Q[(j*SPX+i)*4+3]=0;}}feldTex.needsUpdate=true;}
+  umHide(0,0,0,(px,pz)=>Math.abs(px)<HW+6&&(pz-z0)*s>(L.doppel?-19:-9)&&(pz-z0)*s<D+8);for(let x=-HW+4;x<HW;x+=9)for(let d=4;d<D;d+=10)umPaint(x,z0+s*d,7);
 }
 /* Verteidiger im Lager antreten lassen: Geschütze und Schützen vorn, Fußvolk dahinter, Reiter in der Mitte hinten */
 function lagerAufstellen(){
