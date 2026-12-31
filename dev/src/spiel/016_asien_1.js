@@ -186,7 +186,7 @@ function successorOptions(f,resv){
 function doEpoch(){
   try{if(!S.mp){const B=chronBook();B.story=!!(S.story&&S.story[S.player]&&S.story[S.player].done);try{const o=bkOwnSnap();if(o)B.own=o;}catch(e){}S.books=S.books||[];S.books.push(B);S.bookShow=B;S.chronStart=null;S.chronStart=null;}}catch(e){console.warn('Chronik',e);}
   for(const P of S.prov){if(!P.b)continue;P.bep=P.bep||{};for(const k in BNAMES)if((P.b[k]||0)>0&&P.bep[k]==null)P.bep[k]=ep();}
-  const e=ep()+1,y0=S.year;S.epoch=e;S.epochTurn=S.turn;S.epGrace=null;S.year=EPOCHS[e].year;try{if(!S.mp){S.chronStart=chronSnap();chronAdd('epoch',`Beginn des Zeitalters ${EPOCHS[e].name}`);}}catch(er){}
+  const e=ep()+1,y0=S.year;S.epoch=e;S.epochTurn=S.turn;S.wechselT=S.turn;S.epGrace=null;S.year=EPOCHS[e].year;try{if(!S.mp){S.chronStart=chronSnap();chronAdd('epoch',`Beginn des Zeitalters ${EPOCHS[e].name}`);}}catch(er){}
   try{generationenNeu(S.year-y0);dynJump(S.year-y0);}catch(er){console.warn('Generationen',er);}
   dissolveHorde();const news={e,jahre:Math.round(S.year-y0),provs:[],spawned:[],changes:[],choice:null};
   if(S.known)REGION_LIST.forEach(R=>{if(R.provs.some(i=>S.prov[i].owner===S.player))R.provs.forEach(i=>S.known[i]=true);});

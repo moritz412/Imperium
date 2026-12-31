@@ -58,7 +58,7 @@ function dynRound2(f){const F=S.fac[f];if(!F||!F.dyn)return;const D=F.dyn,me=f==
 // Einhängen: Thronwechsel, Rundenablauf, Ereignisse, Hofdialog
 {const _s=succeed;succeed=function(f,why){const D0=S.fac[f]&&S.fac[f].dyn,old=D0?D0.ruler:null,since0=D0?D0.since:0,house0=D0?D0.house:null;_s(f,why);try{dynAfter(f,old,since0,house0,why);}catch(e){console.warn('Thronfolge',e);}};}
 {const _r=dynRound;dynRound=function(f){_r(f);try{dynRound2(f);}catch(e){console.warn('Dynastie 2',e);}};}
-{const _e=runEvents;runEvents=function(done){_e(()=>{const c=S.dynQ;S.dynQ=null;if(c&&alive(S.player)&&dynFind(S.player,c.id))showEvent(THRON_EV,c,done);else done();});};}
+{const _e=runEvents;runEvents=function(done){_e(()=>{if(S.dynQ&&!evFrei())return done();const c=S.dynQ;S.dynQ=null;if(c&&alive(S.player)&&dynFind(S.player,c.id))showEvent(THRON_EV,c,done);else done();});};}
 {const _f=famHtml;famHtml=function(f){let t='';try{t=dynTreeHtml(f);}catch(e){console.warn('Stammbaum',e);}return t+_f(f);};}
 {const _o=openHof;openHof=function(tab){_o(tab);try{if(HOF_TAB==='fam')dynBind(S.player);}catch(e){console.warn('Stammbaum',e);}};}
 // Stammbaum: Ahnenreihe, Herrscherpaar, Kinder mit Ehen und Ämtern, Seitenlinie
