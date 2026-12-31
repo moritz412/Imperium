@@ -2,18 +2,19 @@
    Kniffe der Völker Frankreich und England (31.12.). Klein, von selbst, ohne neue Knöpfe. Gemessen: tests/kniff_t.js.
    en ab dem Mittelalter: Langbogenschützen der verteidigenden Seite rammen Pfähle vor sich ein (Azincourt 1415: angespitzte Pfähle vor den Schützen).
    en in Neuzeit und Napoleonzeit: Feuer in Zügen, die stehende Linie lädt etwas schneller nach (Marlboroughs Zugfeuer, Blenheim 1704; Halbinselkrieg).
-   fr im Mittelalter: Ordonnanzkompanien (1445, stehende, geschulte schwere Reiterei), etwas wuchtigerer Ansturm.
+   fr im Mittelalter: Ordonnanzkompanien (1445, stehende, besoldete Reiterei), sammelt sich abseits des Kampfes schneller wieder.
+   (Ein wuchtigerer Ansturm war gemessen ein Nachteil: die Reiter blieben tief im Feind stecken.)
    fr zur Zeit Napoleons: die Linie geht im Sturmschritt in Kolonne vor und entwickelt sich im Stehen wieder zur Linie.
    Das Volk steht in ein.stamm (Kampagne) oder ein.volk. window._kniffAus schaltet alles ab (nur zum Messen).
    ==================================================================================================== */
-const VK_ZUG=.92,VK_ORD=1.06;
+const VK_ZUG=.92,VK_ORD=1.3;
 FORM.vkolonne={n:'Angriffskolonne',ansturm:1.1,vorn:{def:1.04},flanke:{def:.93},fern:1.08,stark:'Sturm mit dem Bajonett',schwach:'Feuer'};
 function vkVolk(e){const s=String(e&&(e.stamm||e.volk)||'').split(' ')[0];return /^(frankreich|frankrep|burgund|normann)/.test(s)?'fr':/^(england|grossbritannien|wessex)/.test(s)?'en':'';}
 /* einmal je Truppe: welcher Kniff gilt */
 function vkArt(u){
-  const v=window._kniffAus?'':vkVolk(u.ein),ep=u.ein.epoche|0;u.vkA=1;u.vkN=1;
+  const v=window._kniffAus?'':vkVolk(u.ein),ep=u.ein.epoche|0;u.vkR=1;u.vkN=1;
   if(v==='en'&&ep>=3&&PULVER_PAK[u.def.pakId])return'zug';
-  if(v==='fr'&&ep===2&&u.reit&&!u.fern&&!u.ele){u.vkA=VK_ORD;return'ordonnanz';}
+  if(v==='fr'&&ep===2&&u.reit&&!u.fern&&!u.ele){u.vkR=VK_ORD;return'ordonnanz';}
   if(v==='fr'&&ep>=4&&u.fo==='linie'&&!u.reit)return'kolonne';
   return'';}
 /* jedes Bild aus formTick */

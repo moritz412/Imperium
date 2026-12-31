@@ -1,0 +1,1 @@
+[{"n": "sl", "c": "SATZ=matrix EP=2 N=64 SEITEN=3 'NUR=matrix e2 speer-leicht' node -r ./cloud.js rollen_mess.js | node -e 'const L=require(\"fs\").readFileSync(0,\"utf8\").split(\"\\n\").filter(z=>z.startsWith(\"R {\")).map(z=>JSON.parse(z.slice(2)));console.log(\"ERG\",L.length,L.filter(r=>r.sieg===\"A\").length)'"}]
