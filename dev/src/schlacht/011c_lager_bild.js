@@ -19,6 +19,9 @@ const LAGER_NAME={castrum:'Marschlager',wagenburg:'Wagenburg',palisade:'Feldlage
 /* ---- Instanzen, Flammen, Tore ---- */
 function fwBild(W){
   let TE=null,meshes=[],INST=[],DEKO=[],mF=null,mT=null,flamme=null,dreckig=true,uhr=0,tor=[],zustand=new Map(),wolke=0,feuerNeu=true;
+  let netzNeu=false;
+  /* gebrochen: Holz liegt als Trümmer am Boden (Variante _s3), Wagen kippt um */
+  function gefallen(s,e){if(e.fest)return;if(s.t==='wagen')e.m0.copy(e.mw||(e.mw=e.m0.clone())).multiply(_m.makeTranslation(0,.1,.3)).multiply(_m2.makeRotationX(1.25));e.m.copy(e.m0);if(e.c.r>.6)e.c.setScalar(.75);}
   const M4=()=>new THREE.Matrix4(),_q=new THREE.Quaternion(),_y=new THREE.Vector3(0,1,0),_v=new THREE.Vector3(),_s=new THREE.Vector3(),_m=M4(),_m2=M4();
   const FEST=[];   // Lagerfeuer: x, y, z
   const ERD=erdwerk(W);let erdNeu=false;
@@ -31,12 +34,13 @@ function fwBild(W){
   function setze(k,x,z,ry,sc=1,farbe,y){const m=M4().compose(_v.set(x,y!=null?y:H(x,z)-.04,z),_q.setFromAxisAngle(_y,ry),_s.set(sc,sc,sc)),e={k,m,m0:m.clone(),c:new THREE.Color(1,1,1),m3:[],x,z};if(farbe!=null)e.c.set(farbe).convertSRGBToLinear();INST.push(e);return e;}
   function strecke(s){   // Module längs einer Strecke, dem Gelände nach geneigt
     const L=[],nx=-s.uz,nz=s.ux;
-    if(s.t==='tor'){for(const[x,z,ux,uz]of[[s.ax,s.az,s.ux,s.uz],[s.bx,s.bz,-s.ux,-s.uz]]){const e=setze('tor',x,z,Math.atan2(-uz,ux),1);const q=s.lg/2/3.9;e.tor={x,z,ry:Math.atan2(-uz,ux),q,dreh:(-uz*-nz+ux*0)>=0?1:-1,auf:0,s,aus:[nx,nz],u:[ux,uz]};e.tor.dreh=(uz*nx-ux*nz)>0?-1:1;torBild(e);L.push(e);tor.push(e);}s.inst=L;return;}
+    if(s.t==='tor'){for(const[x,z,ux,uz]of[[s.ax,s.az,s.ux,s.uz],[s.bx,s.bz,-s.ux,-s.uz]]){const e=setze('tor',x,z,Math.atan2(-uz,ux),1);const q=s.lg/2/3.9;e.tor={x,z,ry:Math.atan2(-uz,ux),q,dreh:(-uz*-nz+ux*0)>=0?1:-1,auf:0,s,aus:[nx,nz],u:[ux,uz]};e.tor.dreh=(uz*nx-ux*nz)>0?-1:1;torBild(e);L.push(e);tor.push(e);}for(const e of L)e.k0=e.k;s.inst=L;stufeBild(s);return;}
     const n=Math.max(1,Math.round(s.lg/4)),l=s.lg/n;
     for(let i=0;i<n;i++){const x0=s.ax+s.ux*l*i,z0=s.az+s.uz*l*i,x1=x0+s.ux*l,z1=z0+s.uz*l,y0=H(x0,z0),y1=H(x1,z1);if(W.nass((x0+x1)/2,(z0+z1)/2))continue;
       const k=fwVariante(s,i),e=setze(k,(x0+x1)/2,(z0+z1)/2,0);
       e.m.set((x1-x0)/4,0,nx,(x0+x1)/2, (y1-y0)/4,1,0,(y0+y1)/2-.05, (z1-z0)/4,0,nz,(z0+z1)/2, 0,0,0,1);e.m0.copy(e.m);L.push(e);}
-    s.inst=L;}
+    for(const e of L)e.k0=e.k;s.inst=L;stufeBild(s);}
+  function stufeBild(s){const n=s.stufe|0;for(const e of s.inst||[])e.k=n&&TE[e.k0+'_s'+Math.min(3,n)]?e.k0+'_s'+Math.min(3,n):e.k0;}
   function torBild(e){const t=e.tor,y=H(t.x,t.z)-.04;e.m.compose(_v.set(t.x,y,t.z),_q.setFromAxisAngle(_y,t.ry+t.dreh*t.auf*1.5),_s.set(t.q,1,1));if(t.s.tot)e.m.multiply(_m.makeRotationX(t.dreh*1.45));e.m0.copy(e.m);}
   function netze(){
     for(const m of meshes){scene.remove(m);m.dispose&&m.dispose();}meshes=[];
@@ -63,9 +67,10 @@ void main(){float v=vU.y,n=n2(vec2(vU.x*4.+vS*23.,v*3.-uT*2.8-vS*9.))*.65+n2(vec
     feuer(x,z){const y=H(x,z);FEST.push(x,y+.12,z);LAGER.pos.push(x,y+1.4,z);const e=setze('feuerstelle',x,z,x);e.fest=true;DEKO.push(e);feuerNeu=true;},
     neu(){dreckig=true;},
     weg(){ERD.weg();for(const m of meshes){scene.remove(m);m.dispose&&m.dispose();}meshes=[];if(flamme){scene.remove(flamme);flamme.geometry.dispose();flamme.material.dispose();flamme=null;}if(mF){mF.dispose();mT.dispose();mF=mT=null;}if(TE){for(const k in TE)for(const g of[TE[k].F,TE[k].T])g&&g.dispose();TE=null;}},
-    bruch(s,feuer){erdNeu=true;for(const e of s.inst||[]){e.c.setScalar(feuer?.22:.62);
-        if(e.tor){e.tor.auf=0;torBild(e);}else if(s.t==='wagen'){e.m.copy(e.m0).multiply(_m.makeTranslation(0,.1,.3)).multiply(_m2.makeRotationX(1.25));}
-        else{e.m.copy(e.m0).multiply(_m.makeScale(1,s.t==='wall'?.45:.2,1));}schreibe(e);}feuerNeu=true;},
+    bruch(s,feuer){erdNeu=netzNeu=true;stufeBild(s);for(const e of s.inst||[]){if(feuer)e.c.setScalar(.22);if(e.tor){e.tor.auf=0;torBild(e);}else{gefallen(s,e);}}
+      if(s.t==='wagen'){const x=(s.ax+s.bx)/2,z=(s.az+s.bz)/2;(s.schutt=s.schutt||setze('truemmer',x,z,Math.atan2(-s.uz,s.ux))).fest=true;}feuerNeu=true;},
+    stufe(s){netzNeu=true;stufeBild(s);if(!s.tot)erdNeu=true;},
+    netze(){netzNeu=true;},
     brand(o){feuerNeu=true;for(const e of o.inst||(o.seg&&o.seg.inst)||[]){e.c.multiplyScalar(.55);schreibe(e);}},
     asche(o){feuerNeu=true;if(o.zelt)for(const e of o.inst||[]){e.c.setScalar(.13);e.m.copy(e.m0).multiply(_m.makeScale(1.1,.22,1.1));schreibe(e);}},
     stand:()=>({inst:INST.length,netze:meshes.length,dreiecke:meshes.reduce((a,m)=>a+m.count*m.geometry.attributes.position.count/3,0),flammen:flamme?flamme.geometry.instanceCount:0}),
@@ -73,14 +78,19 @@ void main(){float v=vU.y,n=n2(vec2(vU.x*4.+vS*23.,v*3.-uT*2.8-vS*9.))*.65+n2(vec
       if(dreckig){if(!TE){TE=fwTeile();material();}INST.length=0;tor.length=0;for(const e of DEKO){e.m.copy(e.m0);if(e.c0)e.c.copy(e.c0);INST.push(e);}
         for(const s of W.seg)strecke(s);
         fwEcken(W,setze);
-        for(const s of W.seg)if(s.tot)for(const e of s.inst){e.c.setScalar(.6);if(!e.tor)e.m.multiply(_m.makeScale(1,.25,1));}
+        for(const s of W.seg){s.schutt=null;if(s.tot)for(const e of s.inst)if(!e.tor)gefallen(s,e);}
+        for(const q of W.tuerme)INST.push(q.e);
         netze();feuerNeu=true;
         if(KORNR.frei){const C=W.lager,S=W.seg;KORNR.frei((x,z)=>{if(C&&Math.abs(x)<C.HW+7&&(z-C.z0)*C.s>-9&&(z-C.z0)*C.s<C.D+7)return true;for(const s of S)if(W.dist(s,x,z)<5.5)return true;return false;});}}
+      if(netzNeu&&TE){netzNeu=false;netze();}
       if(erdNeu){erdNeu=false;ERD.bauen();}
+      werkZeichen(W);
       if(feuerNeu)flammenSetzen();
-      if((uhr+=dt)>.12){const d=uhr;uhr=0;
+      if((uhr+=dt)>.09){const d=uhr;uhr=0;
+        for(const s of W.seg){const w=!s.tot&&schlachtZ-s.hit<1.6&&phase==='schlacht';if(!w&&!s.wackelt)continue;s.wackelt=w;   // wer geschlagen wird, bebt
+          for(const e of s.inst||[]){if(e.tor)continue;e.m.copy(e.m0);if(w)e.m.multiply(_m.makeRotationX(Math.sin(spielzeit*26+e.x)*.012*(1+s.stufe)));schreibe(e);}}
         for(const e of tor){const t=e.tor;if(t.s.tot)continue;let nah=false;const mx=(t.s.ax+t.s.bx)/2,mz=(t.s.az+t.s.bz)/2;
-          for(const u of U)if(u.side===t.s.seite&&!gone(u)&&u.state!=='wartet'&&Math.abs(u.mx-mx)<u.rx+6&&Math.abs(u.mz-mz)<u.rz+7&&(u.curSpeed>.3||phase!=='schlacht'&&false)){nah=true;break;}
+          for(let i=0;i<NA&&phase==='schlacht';i++)if(sSide[i]===t.s.seite&&sSt[i]<=S_FLIEH&&Math.abs(sX[i]-mx)<5.5&&Math.abs(sZ[i]-mz)<5.5){nah=true;break;}   // offen, solange eigene Männer hindurchgehen
           const z=nah?1:0;if(Math.abs(t.auf-z)>.01){t.auf+=Math.max(-d*1.6,Math.min(d*1.6,z-t.auf));torBild(e);schreibe(e);}}
         if((wolke+=d)>.45){wolke=0;for(const it of W.items)if(it.st===1&&Math.random()<.6){const x=it.x+Math.random()-.5,z=it.z+Math.random()-.5;tlWolke(x,H(x,z)+2.6,z,WIND.x*.6,1.6+Math.random(),WIND.y*.6,4+Math.random()*3,1.6+Math.random(),.55,1);}}}
       if(LAGER.pos.length)lagerRauch(dt);}
@@ -117,7 +127,7 @@ function lagerBauen(g){
   const deko=(k,x,d,ry=0,sc=1,col)=>{const[wx,wz]=P(x,d);if(W.nass(wx,wz))return null;const e=B.setze(k,wx,wz,ry+(s>0?0:PI),sc,col);e.c0=e.c.clone();B.deko.push(e);return e;};
   const zelt=(k,x,d,r,ry=0,col)=>{const e=deko(k,x,d,ry+(rn()-.5)*(typ==='castrum'?.08:.55),typ==='castrum'?.96+rn()*.08:.84+rn()*.3,col!=null?col:[0xffffff,0xece4d4,0xd2c6b2,0xfaf3e4,0xbdb3a2][rn()*5|0]);if(!e)return;const[wx,wz]=P(x,d);W.item(wx,wz,r,1,seite,{zelt:true,inst:[e]});hindAdd(wx,wz,r*.66);const h=HIND[HIND.length-1];if(h&&h.x===wx)h.allein=true;};
   const banner=(x,d)=>{const[wx,wz]=P(x,d);if(W.nass(wx,wz))return;const e=B.setze('banner',wx,wz,s>0?0:PI,1,farbe);e.c0=e.c.clone();B.deko.push(e);};
-  const turm=(x,d)=>deko('turm',x,d);
+  const turm=(x,d)=>{const e=deko('turm',x,d);if(e)turmNeu(W,e,P(0,D/2),seite);};
   /* je drei Zelte eine Rotte, dazwischen eine Lagergasse; hie und da fehlt eines */
   const reihen=(k,d0,nr,dx,dd,r,aus=6)=>{for(let j=0;j<nr;j++)for(const q of[-1,1]){let i=0;for(let x=aus+rn()*.8;x<HW-8;x+=dx+(++i%3?0:2.4))if(rn()>(typ==='castrum'?.02:.11))zelt(k,q*(x+(rn()-.5)*(typ==='castrum'?.2:.9)),d0+j*dd+(typ==='castrum'?0:(rn()-.5)*1.5+(x>HW*.55?q*.7:0)),r);}};
   const leine=(x,d)=>{const e=deko('leine',x,d,PI/2*(x<0?1:-1));if(!e)return;const[wx,wz]=P(x,d);for(let z=-3;z<=3;z+=2)hindAdd(wx+(x<0?.9:-.9),wz+z,1.1);};
