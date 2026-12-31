@@ -1,0 +1,18 @@
+stand {"i":8,"k":0} von 8
+{"saat":5,"grad":2,"voll":0,"orte":"","kv":"angr+","lade":11212,"rech":9003,"e":"sieg","t":516,"gef":[91,64],"np":[213,293],"auf":"lt","uhr":0,"ver":0,"wz":[]}
+{"saat":5,"grad":2,"voll":0,"orte":"","kv":"angr++","lade":11212,"rech":4393,"e":"sieg","t":265,"gef":[51,72],"np":[213,293],"auf":"tllll","uhr":0,"ver":0,"wz":[]}
+{"saat":5,"grad":2,"voll":0,"orte":"k1","kv":"angr+","lade":9251,"rech":7672,"e":"sieg","t":337,"gef":[90,80],"np":[213,293],"auf":"ltl","uhr":4,"ver":3,"wz":[[6,0,"k1"]]}
+{"saat":5,"grad":2,"voll":0,"orte":"k1","kv":"angr++","lade":9251,"rech":3039,"e":"sieg","t":251,"gef":[47,64],"np":[213,293],"auf":"ltlll","uhr":0,"ver":3,"wz":[[6,0,"k1"]]}
+{"saat":6,"grad":2,"voll":0,"orte":"","kv":"angr+","lade":9140,"rech":8775,"e":"sieg","t":293,"gef":[71,81],"np":[213,293],"auf":"ltl","uhr":0,"ver":0,"wz":[]}
+{"saat":6,"grad":2,"voll":0,"orte":"","kv":"angr++","lade":9140,"rech":2697,"e":"sieg","t":213,"gef":[46,64],"np":[213,293],"auf":"ltll","uhr":0,"ver":0,"wz":[]}
+{"saat":6,"grad":2,"voll":0,"orte":"k1","kv":"angr+","lade":9501,"rech":7435,"e":"sieg","t":276,"gef":[65,66],"np":[213,293],"auf":"tll","uhr":0,"ver":3,"wz":[[6,0,"k1"]]}
+{"saat":6,"grad":2,"voll":0,"orte":"k1","kv":"angr++","lade":9501,"rech":2547,"e":"sieg","t":187,"gef":[34,66],"np":[213,293],"auf":"lt","uhr":0,"ver":3,"wz":[[6,0,"k1"]]}
+{"saat":7,"grad":2,"voll":0,"orte":"","kv":"angr+","lade":9302,"rech":9006,"e":"niederlage","t":573,"gef":[111,74],"np":[213,293],"auf":"ltll","uhr":0,"ver":0,"wz":[]}
+{"saat":7,"grad":2,"voll":0,"orte":"","kv":"angr++","lade":9302,"rech":3796,"e":"sieg","t":417,"gef":[85,64],"np":[213,293],"auf":"ltl","uhr":0,"ver":0,"wz":[]}
+{"saat":7,"grad":2,"voll":0,"orte":"k1","kv":"angr+","lade":9299,"rech":8931,"e":"niederlage","t":480,"gef":[102,79],"np":[213,293],"auf":"ltltl","uhr":9,"ver":3,"wz":[[6,0,"k1"]]}
+{"saat":7,"grad":2,"voll":0,"orte":"k0","kv":"angr++","lade":9299,"rech":4181,"e":"sieg","t":435,"gef":[57,79],"np":[213,293],"auf":"ltll","uhr":45,"ver":3,"wz":[[6,0,"k1"],[354,1,"k0!"]]}
+{"saat":8,"grad":2,"voll":0,"orte":"","kv":"angr+","lade":9452,"rech":8365,"e":"niederlage","t":460,"gef":[120,60],"np":[213,293],"auf":"ltll","uhr":0,"ver":0,"wz":[]}
+{"saat":8,"grad":2,"voll":0,"orte":"","kv":"angr++","lade":9452,"rech":2830,"e":"sieg","t":240,"gef":[48,61],"np":[213,293],"auf":"ltlll","uhr":0,"ver":0,"wz":[]}
+{"saat":8,"grad":2,"voll":0,"orte":"k0","kv":"angr+","lade":9377,"rech":8267,"e":"sieg","t":395,"gef":[60,64],"np":[213,293],"auf":"ltll","uhr":45,"ver":3,"wz":[[6,0,"k1"],[329,1,"k0!"]]}
+{"saat":8,"grad":2,"voll":0,"orte":"k1","kv":"angr++","lade":9377,"rech":2799,"e":"sieg","t":248,"gef":[55,72],"np":[213,293],"auf":"ltll","uhr":0,"ver":3,"wz":[[6,0,"k1"]]}
+ENDE 0 nach 178 s
