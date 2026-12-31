@@ -217,6 +217,7 @@ PKREG.pk_n2=(
 // v527 (30.12.): Stadtseite sagt wo der Aufstieg kommt und warum er noch nicht geht, grosse Staedte der Antike beginnen als Stadt, neue Stadtansichten und Kinderportraets
 // v528 (30.12.): Belagerung: Uebergabe aushandeln, doppelter Ring, Scheinflucht, Bautrupps, Gemaelde. Erobern nach Epochen: mit der Hauptstadt faellt die Provinz, besetztes Land, Frieden mit ganzen Provinzen
 // v529 (30.12.): Schlacht: Truppenrollen je Epoche abgeglichen, Geschuetze brechen im Nahkampf, eingekesselte Truppen fallen schnell, Truppenfenster zeigt stark und schwach gegen
+// v530 (30.12.): Orts- und Personennamen je Epoche und Volk, Meere beherrschen, Fluesse als Handelsstrassen, Geistesblitze in der Forschung
 // v529 (30.12.): Schlacht: Truppenrollen je Epoche abgeglichen, Geschuetze brechen im Nahkampf, eingekesselte Truppen fallen schnell, Truppenfenster zeigt stark und schwach gegen
 // v528 (30.12.): Belagerung: Uebergabe aushandeln, doppelter Ring, Scheinflucht, Bautrupps, Gemaelde. Erobern nach Epochen: mit der Hauptstadt faellt die Provinz, besetztes Land, Frieden mit ganzen Provinzen
 const KU_LISTE={korea:'conq:amn denker:amn erbstreit:amn ernte:amn feldherr:amn feuer:amn gelehrte:amn haendler:amn heirat:amn krank:amn lost:amn revolt:amn seuche:amn soeldner:amn thron:amn triumph:amn ueberfall:amn unrest:amn',

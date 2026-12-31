@@ -168,7 +168,7 @@ const MEERMAT=()=>new THREE.ShaderMaterial({transparent:true,depthWrite:false,po
   vertexShader:'varying vec2 vU;varying vec3 vW;varying float vD;void main(){vU=uv;vec4 w=modelMatrix*vec4(position,1.0);vW=w.xyz;vec4 m=viewMatrix*w;vD=-m.z;gl_Position=projectionMatrix*m;}',
   fragmentShader:`uniform sampler2D map,bod;uniform float time,uK,fogNear,fogFar;varying vec2 vU;varying vec3 vW;varying float vD;
 void main(){vec4 c=texture2D(map,vU);if(c.a<0.02)discard;vec2 p=vW.xz;float a=texture2D(bod,p*vec2(0.05,0.11)+vec2(time*0.004,time*0.003)).r,b=texture2D(bod,p.yx*vec2(0.09,0.04)-vec2(time*0.005,0.0)).g;
- float da=smoothstep(0.0,0.40,c.a),r=clamp((c.a-0.45)/0.55,0.0,1.0),gl=smoothstep(0.35,0.95,a*0.6+b*0.55);float al=da*(0.15+0.05*gl+(0.30+0.10*gl)*r*r);al*=uK*(1.0-0.8*smoothstep(fogNear,fogFar,vD));
+ float da=smoothstep(0.0,0.40,c.a),r=clamp((c.a-0.45)/0.55,0.0,1.0),gl=smoothstep(0.35,0.95,a*0.6+b*0.55);float al=da*(0.035+0.03*gl+(0.34+0.10*gl)*r*r*r);al*=uK*(1.0-0.8*smoothstep(fogNear,fogFar,vD));
  gl_FragColor=vec4(mix(c.rgb,vec3(1.0,0.95,0.80),0.10+0.16*gl*r),al);}`});
 function meerSchimmer(W){let X=MEERSCH.get(W);if(X)return X;const M=meerKarte(W),N=M.N,D=new Uint8Array(N.gw*N.gh*4),T=new THREE.DataTexture(D,N.gw,N.gh,THREE.RGBAFormat);T.magFilter=T.minFilter=THREE.LinearFilter;T.generateMipmaps=false;
   // Uferzellen, die das Fahrtenraster auslässt, gehören zum Meer daneben (sonst bliebe ein dunkler Saum)
