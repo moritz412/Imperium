@@ -69,7 +69,7 @@ var SBILD=WA?(()=>{
     if(!an){if(box)box.hidden=true;return;}if(!box){box=document.createElement('div');box.id='gzeichen';WURZ.appendChild(box);}box.hidden=false;const w=innerWidth,h=innerHeight,da=new Set(),belegt=[];
     for(const g of GER.L){if(!GER.da(g))continue;const u=g.u&&!g.holt?g.u:null,x=u?u.mx:g.x,z=u?u.mz:g.z;_p.set(x,H(x,z)+(u?4.5:3.4),z).project(camera);if(_p.z>1)continue;
       let sx=(_p.x+1)/2*w+(u?46:0),sy=(1-_p.y)/2*h;if(sx<112||sx>w-112||sy>h-(h<500?120:205)||sy<20)continue;sy=Math.max(sy,zzOben()+26);
-      for(let k=0;k<6&&belegt.some(p=>Math.hypot(p[0]-sx,p[1]-sy)<54);k++)sx+=56;belegt.push([sx,sy]);
+      for(let k=0;k<6&&belegt.some(p=>Math.abs(p[0]-sx)<76&&Math.abs(p[1]-sy)<68);k++)sx+=78;belegt.push([sx,sy]);   // auch die Beschriftungen dürfen sich nicht überdecken
       const b=knopf(g),st=GER.lit(g)?'an':g.u?'fuehrt':'frei';if(b._st!==st){b._st=st;b.classList.toggle('an',st==='an');b.classList.toggle('fuehrt',st==='fuehrt');b.setAttribute('aria-label',NAME[g.art]+(st==='an'?', gewählt':st==='fuehrt'?', wird geführt':', frei'));}
       const t=NAME[g.art]+(g.holt?' holen':'');if(b._t!==t)b.lastChild.textContent=b._t=t;b.style.transform='translate('+(sx-26).toFixed(1)+'px,'+(sy-26).toFixed(1)+'px)';b.hidden=false;da.add(g);}
     for(const[g,b]of K){if(!GER.L.includes(g)){b.remove();K.delete(g);}else if(!da.has(g))b.hidden=true;}};

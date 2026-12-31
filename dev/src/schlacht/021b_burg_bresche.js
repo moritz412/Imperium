@@ -43,40 +43,70 @@ var BRE=BU?(()=>{
   const kerben=()=>{for(const[m,g0]of heil)if(m.geometry!==g0){m.geometry.dispose();m.geometry=g0;}
     const je=new Map();for(const e of o.br){if(!e.stufe)continue;const m=BU.R.meshes[P.ringe.findIndex(r=>r.id===BU.WERTE.RF[e.q.ring])];if(!m)continue;(je.get(m)||je.set(m,[]).get(m)).push(e);}
     for(const[m,E]of je){if(!heil.has(m))heil.set(m,m.geometry);m.geometry=kerbe(heil.get(m),E);}};
+  const rau=(e,l)=>{const h=i=>{const s=Math.sin((i+40)*12.9898+e.i*7.1)*43758.5453;return s-Math.floor(s);},x=l/.75,i=Math.floor(x),f=x-i;return h(i)+(h(i+1)-h(i))*f*f*(3-2*f);};
+  /* Oberkante der beschädigten Mauer an der Stelle l (Netzhöhe ohne Y0) */
+  const kappe=(e,l)=>{const q=e.q,oben=q.oben-Y0,yi=e.yi-Y0,hw=e.hw,al=Math.abs(l),rand=Math.max(0,(al-hw*.55)/(hw*.45+1.3));
+    if(e.stufe===1)return oben-.35+(rau(e,l)*1.1-.55)+rand*rand*2;if(e.stufe===2){const t=Math.max(0,1-al/(hw+.6));return oben+.4-(oben-yi)*.55*Math.sqrt(t)+(rau(e,l)-.5)*1.3;}return yi+.55+rau(e,l)*.8+Math.pow(rand,2.2)*(oben-yi);};
   function kerbe(g0,E){const g=g0.index?g0.toNonIndexed():g0,N=Object.keys(g.attributes),A=N.map(k=>g.attributes[k]),W_=A.reduce((s,a)=>s+a.itemSize,0),ip=N.indexOf('position'),iv=N.indexOf('aU'),ab_=A.map((a,i)=>A.slice(0,i).reduce((s,x)=>s+x.itemSize,0));
     const ecke=i=>{const v=new Array(W_);A.forEach((a,k)=>{for(let c=0;c<a.itemSize;c++)v[ab_[k]+c]=a.array[i*a.itemSize+c];});return v;},px=ab_[ip],pv=iv<0?-1:ab_[iv]+1,Z=N.map(()=>[]);
     let vk=0;for(let i=0;pv>=0&&!vk&&i+2<g.attributes.position.count;i+=3){const t=[ecke(i),ecke(i+1),ecke(i+2)];for(const[a,b]of[[0,1],[1,2],[2,0]]){const u=t[a],v=t[b],dy=u[px+1]-v[px+1];if(Math.abs(dy)>1&&Math.abs(u[px]-v[px])<.05&&Math.abs(u[px+2]-v[px+2])<.05){vk=(u[pv]-v[pv])/dy;break;}}}   // Texturhöhe je Meter Mauer
-    const rau=(e,l)=>{const s=Math.sin(Math.floor(l/.75+40)*12.9898+e.i*7.1)*43758.5453;return s-Math.floor(s);};
-    const kappe=(e,l)=>{const q=e.q,oben=q.oben-Y0,yi=e.yi-Y0,hw=e.hw,al=Math.abs(l),rand=Math.max(0,(al-hw*.55)/(hw*.45+1.3));
-      if(e.stufe===1)return oben-.35+(rau(e,l)*1.1-.55)+rand*rand*2;if(e.stufe===2){const t=Math.max(0,1-al/(hw+.6));return oben+.4-(oben-yi)*.55*Math.sqrt(t)+(rau(e,l)-.5)*1.3;}return yi+.55+rau(e,l)*.8+Math.pow(rand,2.2)*(oben-yi);};
     const lk=(e,v)=>{const dx=v[px]-e.L.x,dz=v[px+2]-e.L.z;return[dx*e.L.n[0]+dz*e.L.n[1],dx*e.L.t[0]+dz*e.L.t[1]];};
-    const gib=(t,e)=>{for(const v of t){const w=v.slice();if(e){const[d,l]=lk(e,w);if(Math.abs(d)<=e.hb+1.5&&Math.abs(l)<=e.hw+1.3){const cap=kappe(e,l),y=w[px+1];if(y>cap){w[px+1]=cap;if(pv>=0)w[pv]+=(cap-y)*vk;}}}A.forEach((a,k)=>{for(let c=0;c<a.itemSize;c++)Z[k].push(w[ab_[k]+c]);});}};
+    const deck=(t,e)=>{const[a,b,c]=t,ux=b[px]-a[px],uy=b[px+1]-a[px+1],uz=b[px+2]-a[px+2],vx=c[px]-a[px],vy=c[px+1]-a[px+1],vz=c[px+2]-a[px+2],ny=uz*vx-ux*vz,l=Math.hypot(uy*vz-uz*vy,ny,ux*vy-uy*vx);
+      return Math.abs(ny)>.8*l&&t.some(v=>{const[d,q]=lk(e,v);return Math.abs(d)<=e.hb+1.5&&Math.abs(q)<=e.hw+1.3&&v[px+1]>kappe(e,q)+.02;});};
+    const gib=(t,e)=>{if(e&&deck(t,e))return;for(const v of t){const w=v.slice();if(e){const[d,l]=lk(e,w);if(Math.abs(d)<=e.hb+1.5&&Math.abs(l)<=e.hw+1.3){const cap=kappe(e,l),y=w[px+1];if(y>cap){w[px+1]=cap;if(pv>=0)w[pv]+=(cap-y)*vk;}}}A.forEach((a,k)=>{for(let c=0;c<a.itemSize;c++)Z[k].push(w[ab_[k]+c]);});}};
     const teile=(t,e,tief)=>{const L=t.map(v=>lk(e,v)[1]);let b=0,bd=0;for(let k=0;k<3;k++){const d=Math.abs(L[k]-L[(k+1)%3]);if(d>bd){bd=d;b=k;}}if(bd<=.5||tief>9){gib(t,e);return;}const a=t[b],c=t[(b+1)%3],r=t[(b+2)%3],h=a.map((x,i)=>(x+c[i])/2);teile([a,h,r],e,tief+1);teile([h,c,r],e,tief+1);};
     for(let i=0;i+2<g.attributes.position.count;i+=3){const t=[ecke(i),ecke(i+1),ecke(i+2)];const e=E.find(e=>{const q=t.map(v=>lk(e,v)),d=q.map(p=>p[0]),l=q.map(p=>p[1]);return Math.max(...d)>=-e.hb-1.5&&Math.min(...d)<=e.hb+1.5&&Math.max(...l)>=-e.hw-1.3&&Math.min(...l)<=e.hw+1.3;});if(e)teile(t,e,0);else gib(t,null);}
     const n=new THREE.BufferGeometry();N.forEach((k,i)=>n.setAttribute(k,new THREE.BufferAttribute(new A[i].array.constructor(Z[i]),A[i].itemSize,A[i].normalized)));n.computeBoundingSphere();if(g!==g0)g.dispose();return n;}
   const weg=m=>{if(m){G().remove(m);m.geometry.dispose();}};
-  function truemmer(e){weg(e.m1);weg(e.m2);e.m1=e.m2=null;if(!e.stufe)return;const{L,hb,hw,q}=e,P_=[],seed=e.i*97+e.stufe;let s=seed+5;const zf=()=>(s=(s*16807)%2147483647)/2147483647;
-    const lege=(d,l,r,heb)=>{const w=wp(L,d,l);P_.push([w[0],w[1]+(heb||0)+r*.25,w[2],r]);};
-    if(e.stufe<3){for(let k=0;k<(e.stufe===1?18:42);k++)lege(hb+.3+zf()*zf()*3.2,(zf()-.5)*hw*1.7,.14+zf()*zf()*.45);
-      e.m2=TRM.risse((l,y)=>wp(L,hb+.09,l,y),hw,e.yi+.3,e.stufe===1?q.oben-1.1:q.oben-(q.oben-e.yi)*.55-.4,e.stufe,seed);G().add(e.m2);}
-    else{for(let k=0;k<170;k++){const d=-e.B+.4+zf()*(e.A+e.B-1),l=(zf()-.5)*2*(hw+.7),rand=Math.abs(l)>hw*.6;lege(d,l,(rand?.3:.14)+zf()*zf()*(rand?.75:.42),-.05);}
-      for(let k=0;k<22;k++)lege((zf()-.5)*(hb*2+2),(k%2?1:-1)*(hw+.1+zf()*.6),.45+zf()*.55,zf()*.8);   // Blöcke an den Bruchkanten
-      const nu=12,nv=26;e.m2=TRM.decke(nu,nv,(u,v)=>{const l=(u-.5)*2*(hw+1.2),d=-e.B+v*(e.A+e.B),p=pkt(L,d,l),w=welt(p[0],p[1]),y=H(w[0],w[1]);return y-h0(p[0],p[1])>.12||Math.abs(d)<hb+.5?[w[0],y+.06,w[1]]:null;},seed,0x8d8373);G().add(e.m2);}
-    e.m1=TRM.schutt(P_,seed);G().add(e.m1);}
+  const stoffVon=e=>{const m=BU.R.meshes[P.ringe.findIndex(r=>r.id===BU.WERTE.RF[e.q.ring])];return m?TRM.wandstoff(m):null;};
+  /* Füllmauerwerk auf der gebrochenen Krone: man sieht zwei Schalen aus Quadern und dazwischen den dunklen Kern aus Bruchstein, so dick wie die Mauer */
+  function krone(B,e){const q=e.q,L=e.L,hb=e.hb,zf=TRM.zf,zw=TRM.zw,oben=q.oben,u0=e.ya-.8,lg=Math.min(e.hw+1.3,q.lg/2),N=Math.ceil(lg*2/.22),R=5,Q=[];
+    const aus=y=>{const t=Math.max(0,Math.min(1,(y-u0)/(oben+1-u0)));return Math.min(.9,(oben-u0)*.06)*(1-t)*(1-t);};   // Anlauf der Außenschale
+    const zeile=[];for(let i=0;i<=N;i++){const l=-lg+i*lg*2/N,y=kappe(e,l)+Y0;zeile.push(y<oben+.96?{l,y,d0:y<oben+.05?-hb:hb-.5,d1:hb+aus(y)}:null);}
+    for(let j=0;j<=R;j++)for(let i=0;i<=N;i++){const z=zeile[i];if(!z){Q.push(null);continue;}const rand=j===0||j===R,d=z.d0+(z.d1-z.d0)*[0,.16,.38,.62,.84,1][j],w=wp(L,d,z.l+(rand?0:zw(-.07,.07)),z.y+(rand?0:zw(-.2,.05)));Q.push(w);}
+    TRM.gitter(B,Q,N,R,(i,j)=>j===0||j===R?.95:zw(.42,.66));
+    for(let i=0;i<=N;i++){const z=zeile[i];if(!z)continue;const br=z.d1-z.d0;
+      for(let k=0;k<3;k++){const w=wp(L,z.d0+br*zw(.2,.8),z.l+zw(-.14,.14),z.y+zw(-.13,.03));TRM.klotz(B,w[0],w[1],w[2],zw(.1,.26),zw(.07,.16),zw(.1,.24),zw(.55,.95));}
+      if(i%2)for(const d of[z.d0+.12,z.d1-.12]){if(zf()<.18)continue;const w=wp(L,d,z.l,z.y+zw(-.08,.04));TRM.klotz(B,w[0],w[1],w[2],zw(.3,.46),zw(.15,.24),zw(.22,.3),zw(.95,1.15),.12);}}}
+  function truemmer(e){weg(e.m1);weg(e.m2);weg(e.m3);e.m1=e.m2=e.m3=null;if(!e.stufe)return;const{L,hb,hw,q}=e,seed=e.i*97+e.stufe,st=stoffVon(e);if(!st)return;TRM.saat(seed+5);const zf=TRM.zf,zw=TRM.zw,B=TRM.neu();
+    const lege=(d,l,r,hell,heb)=>{const w=wp(L,d,l),y=w[1]+(heb||0)+r*.22;if(zf()<.62)TRM.klotz(B,w[0],y,w[2],r*zw(1.2,1.9),r*zw(.6,1),r*zw(.8,1.3),hell);else TRM.brocken(B,w[0],y,w[2],r*.8,0xffffff);};
+    krone(B,e);
+    if(e.stufe<3){for(let k=0;k<(e.stufe===1?22:60);k++){const r=.06+Math.pow(zf(),3)*.34;lege(hb+.5+zf()*zf()*3,(zf()-.5)*hw*1.7,r,zw(.75,1.1));}
+      const aus=y=>{const u0=e.ya-.8,t=Math.max(0,Math.min(1,(y-u0)/(q.oben+1-u0)));return Math.min(.9,(q.oben-u0)*.06)*(1-t)*(1-t);},fl=(l,y)=>wp(L,hb+aus(y)+.03,l,y),yo=e.stufe===1?q.oben-1:q.oben-(q.oben-e.yi)*.55-.3;
+      e.m2=TRM.fugen(fl,hw,e.yi+.3,yo,e.stufe,seed);G().add(e.m2);e.m3=TRM.abplatz(fl,hw,e.yi+.3,yo,e.stufe===1?2:5,seed+9,st);G().add(e.m3);}
+    else{const tief=d=>Math.max(0,1-Math.abs(d)/(hb+3));
+      for(let k=0;k<230;k++){const d=-e.B+.4+zf()*(e.A+e.B-1),l=(zf()-.5)*2*(hw+.7),rand=Math.abs(l)>hw*.6,r=.07+Math.pow(zf(),rand?2:3)*(rand?.5:.36)*(.55+tief(d)*.6);lege(d,l,r,zw(.72,1.12),-.06);}
+      for(let k=0;k<300;k++){const d=-e.B+zf()*(e.A+e.B),l=(zf()-.5)*2*(hw+1),w=wp(L,d,l);TRM.klotz(B,w[0],w[1]+.04,w[2],zw(.05,.15),zw(.03,.08),zw(.05,.13),zw(.6,1));}
+      for(let k=0;k<20;k++){const sn=k%2?1:-1;lege((zf()-.5)*(hb*2+2.4),sn*(hw+.05+zf()*.6),.25+zf()*.35,zw(.85,1.15),zf()*.7);}   // Blöcke an den Bruchkanten
+      const nu=14,nv=34,Q=[];for(let j=0;j<=nv;j++){const br=(hw+1.2)*zw(.66,1.05),mitte=zw(-.3,.3);for(let i=0;i<=nu;i++){const t=(i/nu-.5)*2,l=mitte+t*br+zw(-.15,.15),d=-e.B+j/nv*(e.A+e.B)+(j%nv?0:zw(-.7,.7)),p=pkt(L,d,l),w=welt(p[0],p[1]),y=H(w[0],w[1]);Q.push(y-h0(p[0],p[1])>.12||Math.abs(d)<hb+.5?[w[0],y+.05+zw(-.04,.14)-(Math.abs(t)>.95?.2:0),w[1]]:null);}}   // ausgefranster Rand
+      for(let k=0;k<70;k++){const sn=k%2?1:-1,l=sn*hw*zw(.62,1.05),d=(zf()-.5)*(hb*2+3);lege(d,l,.12+zf()*zf()*.3,zw(.75,1.12),Math.pow(Math.abs(l)/hw,3)*zf()*.55);}   // an den Flanken türmt sich der Schutt
+      B.lag=5;TRM.gitter(B,Q,nu,nv,()=>zw(1.55,2.05));B.lag=0;}   // Schuttkegel mit Mörtelstaub
+    e.m1=TRM.mauerNetz(B,st);G().add(e.m1);}
   /* Die Füllung ist ein Damm mit Böschung, keine Kiste: die Flanken laufen 1 zu 2 aus und sind mit Faschinenlagen belegt */
   const BOESCH=.5,sohle=g=>{let y=g.y0;for(let d=g.hb;d<g.kante;d+=.5){const p=pkt(g.L,d);y=Math.min(y,h0(p[0],p[1]));}return y;};   // tiefster Punkt des Grabens: von dort wächst die Füllung waagrecht
-  function fuellBild(g){if(!g.f){weg(g.m1);weg(g.m2);g.m1=g.m2=null;g.st_=0;return;}
-    if(!g.m1){const P_=[];let s=g.k*31+17;const zf=()=>(s=(s*16807)%2147483647)/2147483647,N=260,a0=welt(g.L.x,g.L.z),a1=welt(g.L.x+g.L.n[0],g.L.z+g.L.n[1]),ryw=Math.atan2(a1[0]-a0[0],a1[1]-a0[1]),tal=sohle(g);
-      const lege=(d,l,h,ry,art)=>{const p=pkt(g.L,d,l),w=welt(p[0],p[1]);P_.push([w[0],h,w[1],ry,art,h-g.yAt(d)]);};   // letzter Wert: Höhe unter der Krone (Reihenfolge des Wachsens)
-      for(let k=0;k<N;k++){const d=g.hb+.5+zf()*(g.kante-g.hb-.3),l=(zf()-.5)*2*(g.hw-.5),p=pkt(g.L,d,l),lo=h0(p[0],p[1]),u=Math.min(1,(k+zf()*18)/(N*.96)),y=tal+(g.yAt(d)-tal)*u;if(g.yAt(d)-lo<.5||y<lo-.2)continue;lege(d,l,y+.05,ryw+(zf()-.5)*.7,zf()<.72?0:zf()<.6?1:2);}
-      for(const sn of[-1,1])for(let tief=.45;tief<12;tief+=.85)for(let d=g.hb+1+(tief%1.7>.85?1:0);d<g.kante;d+=2){const l=sn*(g.hw-.25+tief*BOESCH+(zf()-.5)*.3),p=pkt(g.L,d,l),y=g.yAt(d)-tief;if(y<h0(p[0],p[1])+.1)continue;lege(d+(zf()-.5)*.5,l,y,ryw+Math.PI/2+(zf()-.5)*.35,0);}
+  /* so weit darf die Füllung quer reichen: die Brücke daneben bleibt frei */
+  const BR=BU.P.bruecke,quer=(g,d,l)=>{if(!BR)return l;const a=[BR.von[0]-g.L.x,BR.von[2]-g.L.z],b=[BR.nach[0]-g.L.x,BR.nach[2]-g.L.z],da=a[0]*g.L.n[0]+a[1]*g.L.n[1],db=b[0]*g.L.n[0]+b[1]*g.L.n[1],la=a[0]*g.L.t[0]+a[1]*g.L.t[1],lb=b[0]*g.L.t[0]+b[1]*g.L.t[1];
+    if(d<Math.min(da,db)-1.5||d>Math.max(da,db)+1.5||Math.abs(db-da)<.5)return l;const lm=la+(lb-la)*Math.max(0,Math.min(1,(d-da)/(db-da))),ab=BR.breite/2+1;if(Math.abs(lm)>14)return l;return lm<0?Math.max(l,lm+ab):Math.min(l,lm-ab);};
+  function fuellBild(g){if(!g.f){weg(g.m1);weg(g.m2);weg(g.m3);g.m1=g.m2=g.m3=null;g.st_=0;return;}
+    if(!g.m1){const P_=[];let s=g.k*31+17;const zf=()=>(s=(s*16807)%2147483647)/2147483647,N=230,a0=welt(g.L.x,g.L.z),a1=welt(g.L.x+g.L.n[0],g.L.z+g.L.n[1]),ryw=Math.atan2(a1[0]-a0[0],a1[1]-a0[1]),tal=sohle(g);
+      const lege=(d,l,h,ry,art)=>{const p=pkt(g.L,d,quer(g,d,l)),w=welt(p[0],p[1]);P_.push([w[0],h,w[1],ry,art,h-g.yAt(d)]);};   // letzter Wert: Höhe unter der Krone (Reihenfolge des Wachsens)
+      for(let k=0;k<N;k++){const d=g.hb+.6+zf()*(g.kante-g.hb-.6),l=(zf()-.5)*2*(g.hw-.7),p=pkt(g.L,d,l),lo=h0(p[0],p[1]),u=Math.min(1,(k+zf()*18)/(N*.96)),y=tal+(g.yAt(d)-tal)*u;if(g.yAt(d)-lo<.5||y<lo-.2)continue;lege(d,l,y-.04,ryw+(zf()-.5)*.7,zf()<.86?0:zf()<.6?1:2);}
+      for(const sn of[-1,1])for(let tief=.45;tief<12;tief+=.75)for(let d=g.hb+1+(tief%1.5>.75?1:0);d<g.kante;d+=1.9){const l=sn*(g.hw-.35+tief*BOESCH+(zf()-.5)*.25),p=pkt(g.L,d,quer(g,d,l)),y=g.yAt(d)-tief;if(y<h0(p[0],p[1])+.1)continue;lege(d+(zf()-.5)*.5,l,y,ryw+Math.PI/2+(zf()-.5)*.35,0);}
       P_.sort((a,b)=>a[5]-b[5]);g.m1=TRM.fuellung(P_,g.k*5+3);G().add(g.m1);}
     const e=g.m1.userData.ende,n=Math.max(1,Math.min(e.length,Math.ceil(e.length*Math.max(.04,g.f))));g.m1.geometry.setDrawRange(0,e[n-1]);
-    const st=Math.min(3,Math.floor(g.f*3+.001));if(st!==g.st_){g.st_=st;weg(g.m2);g.m2=null;if(st){const rau=(a,b)=>Math.sin(a*17.3+b*29.7),tal=sohle(g);
-      g.m2=TRM.decke(10,22,(u,v)=>{const rand=u===0||u===1,l=(u-.5)*2*(g.hw-.3+(st<3?0:.5))+(rand?rau(u,v*7)*.35:0),d=g.hb+.2+v*(g.kante-g.hb+.6),p=pkt(g.L,d,l),w=welt(p[0],p[1]),lo=h0(p[0],p[1]),hi=g.yAt(d);return hi-lo<.5?null:[w[0],tal+(hi-tal)*(st/3)-(st<3?.3:.05)+(st<3?.35:.12)*rau(u*3,v*11),w[1]];},g.k+st*7,0x5d4a31,
-        q=>{const b=BU.toB(q[0],q[2]),l=(b[0]-g.L.x)*g.L.t[0]+(b[1]-g.L.z)*g.L.t[1],d=(b[0]-g.L.x)*g.L.n[0]+(b[1]-g.L.z)*g.L.n[1],aus=Math.max(0,q[1]-h0(b[0],b[1]))*BOESCH,p=pkt(g.L,d,l+(l<0?-aus:aus)),w=welt(p[0],p[1]);return[w[0],Math.min(h0(p[0],p[1])-.2,aus?1e9:q[1]),w[1]];});G().add(g.m2);}}}
+    const st=Math.min(3,Math.floor(g.f*3+.001));if(st!==g.st_){g.st_=st;weg(g.m2);weg(g.m3);g.m2=g.m3=null;const stoff=st&&BU.R.meshes[0]?TRM.wandstoff(BU.R.meshes[0]):null;if(stoff){TRM.saat(g.k*7+st);const tal=sohle(g),zw=TRM.zw,
+      B=TRM.neu(),R=TRM.neu(),nv=30,nu=22,Q=[],oben=[];
+      /* Querschnitt je Zeile: Fuß, Böschung, gewölbte Krone, Böschung, Fuß – eine weiche Haut statt Deckel und Wände */
+      for(let j=0;j<=nv;j++){const d=g.hb+.2+j/nv*(g.kante-g.hb+.6),top=tal+(g.yAt(d)-tal)*(st/3)-(st<3?.25:.1),leer=g.yAt(d)-h0(...pkt(g.L,d))<.5,hw=g.hw-.45;
+        for(let i=0;i<=nu;i++){if(leer){Q.push(null);continue;}const u=i/nu,sn=u<.5?-1:1;let l,y;
+          if(i<4||i>nu-4){const k=(i<4?i:nu-i)/4,fuss=Math.max(0,top-h0(...pkt(g.L,d,quer(g,d,sn*(hw+2)))))*BOESCH;l=quer(g,d,sn*(hw+.35+fuss*(1-k)));const p=pkt(g.L,d,l),lo=h0(p[0],p[1])-.2;y=k?Math.max(lo,lo+(top-.25-lo)*k):lo;}
+          else{const t=(i-4)/(nu-8)*2-1;l=quer(g,d,t*hw);y=top-.16*t*t;}
+          const p=pkt(g.L,d,l+zw(-.08,.08)),w=welt(p[0],p[1]),v=[w[0],y+zw(-.06,.09),w[1]];Q.push(v);if(i>=4&&i<=nu-4&&y>h0(p[0],p[1])-.1)oben.push(v);}}
+      B.lag=5;TRM.gitter(B,Q,nu,nv,()=>zw(.8,1.12));g.m2=TRM.mauerNetz(B,stoff,false);G().add(g.m2);
+      for(let k=0;k<oben.length;k+=1)if(k%2===0){const v=oben[k];TRM.reisig(R,v[0]+zw(-.2,.2),v[1]+.03,v[2]+zw(-.2,.2),zw(.5,1.2));}
+      g.m3=TRM.netz(R,false);G().add(g.m3);}}}
   o.bild=()=>{let neu=false;for(const e of o.br){const q=e.q,s=e.offen?3:q.hp<q.max*.34?2:q.hp<q.max*.67?1:0;if(s!==e.stufe){e.stufe=s;truemmer(e);neu=true;}else if(s&&!e.m1&&!e.m2)truemmer(e);}
     if(neu)kerben();for(const g of o.gr){const k=Math.round(g.f*60);if(k!==g.k_){g.k_=k;fuellBild(g);}}};
-  o.bildReset=()=>{for(const e of o.br){weg(e.m1);weg(e.m2);e.m1=e.m2=null;}for(const g of o.gr){weg(g.m1);weg(g.m2);g.m1=g.m2=null;g.k_=0;g.st_=0;}if(heil.size)kerben();};
+  o.bildReset=()=>{for(const e of o.br){weg(e.m1);weg(e.m2);weg(e.m3);e.m1=e.m2=e.m3=null;}for(const g of o.gr){weg(g.m1);weg(g.m2);weg(g.m3);g.m1=g.m2=g.m3=null;g.k_=0;g.st_=0;}if(heil.size)kerben();};
   o.pkt=pkt;o.h0=h0;o.init();
   return o;})():null;
