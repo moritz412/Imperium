@@ -7,9 +7,9 @@ function auswerten(R){
   const G=new Map();for(const r of R){const k=r.satz+'|'+r.ep+'|'+r.k;(G.get(k)||G.set(k,[]).get(k)).push(r);}
   const M=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0,P=x=>Math.round(100*x),out={};
   for(const[k,L]of[...G].sort()){const[satz,ep,name]=k.split('|'),n=L.length,a=L.filter(r=>r.sieg==='A').length,b=L.filter(r=>r.sieg==='B').length,s0=L.filter(r=>r.s0===1).length,s1=L.filter(r=>r.s0===0).length;
-    const br=L.filter(r=>r.bruch!=null);
-    out[k]={satz,ep:+ep,name,n,a:a/n,b:b/n,s0:s0/n,s1:s1/n,t:M(L.map(r=>r.t)),bruch:br.length?M(br.map(r=>r.bruch)):null,va:M(L.map(r=>r.va)),vb:M(L.map(r=>r.vb))};
-    console.log(`ERG ${satz} e${ep} ${name} n=${n} A=${P(a/n)}% B=${P(b/n)}% offen=${n-a-b} Seite0=${s0} Seite1=${s1} Dauer=${Math.round(out[k].t)}s Bruch=${out[k].bruch==null?'-':Math.round(out[k].bruch)+'s'} TotA=${P(out[k].va)}% TotB=${P(out[k].vb)}%`);}
+    const br=L.filter(r=>r.bruch!=null),nh=L.filter(r=>r.nah!=null);
+    out[k]={satz,ep:+ep,name,n,a:a/n,b:b/n,s0:s0/n,s1:s1/n,t:M(L.map(r=>r.t)),bruch:br.length?M(br.map(r=>r.bruch)):null,nah:nh.length?M(nh.map(r=>r.nah)):null,va:M(L.map(r=>r.va)),vb:M(L.map(r=>r.vb))};
+    console.log(`ERG ${satz} e${ep} ${name} n=${n} A=${P(a/n)}% B=${P(b/n)}% offen=${n-a-b} Seite0=${s0} Seite1=${s1} Dauer=${Math.round(out[k].t)}s Bruch=${out[k].bruch==null?'-':Math.round(out[k].bruch)+'s'} TotA=${P(out[k].va)}% TotB=${P(out[k].vb)}% Nah=${out[k].nah==null?'-':out[k].nah.toFixed(1)+'s'}`);}
   return out;
 }
 module.exports={auswerten};
@@ -61,7 +61,7 @@ function bauen(f){
   const tausch=f.saat&1?0:1;   // gerade Saat: A steht auf Seite 1
   if(f.heer)return{e:heer(f.ep),sa:tausch};
   const sa=tausch,sb=1-tausch,v=FLIP?-1:1,z=s=>(s?1:-1)*v;
-  if(f.sturm)return{sa,e:[einheit(f.a,f.ep,0,0,-55*v),einheit(f.b,f.ep,1,0,8*v)].map((u,i)=>Object.assign(u,{s:i?sb:sa}))};
+  if(f.sturm)return{sa,e:[einheit(f.a,f.ep,sa,0,55*z(sa)),einheit(f.b,f.ep,sb,0,-8*z(sa))]};   // Blickrichtung hängt an der Seite: A steht auf seiner Seite, B davor
   const A=einheit(f.a,f.ep,sa,0,32*z(sa)),B=einheit(f.b,f.ep,sb,0,32*z(sb));return{sa,e:sa?[B,A]:[A,B]};
 }
 async function gefecht(p,f){
@@ -72,7 +72,7 @@ async function gefecht(p,f){
     if(f.sturm){S.kiSeiten(false,false);U.forEach(u=>S.haltung(u.i,'halten'));}else{S.kiSeiten(true,true);U.forEach(u=>S.haltung(u.i,'angreifen'));}
     _saat(s*3+f.saat*7919);S.start();
     if(f.sturm){const z=U[ib];if(f.w==='flanke')z.f+=Math.PI/2;else if(f.w==='ruecken')z.f+=Math.PI;z.festF=z.f;if(f.karree){z.faZ='karree';z.faT=.1;}}
-    window._m={ia,ib,sa,bef:f.karree?8:.1,bruch:null,va:null,vb:null};},[f,e,sa]),120000,'Aufbau');
+    window._m={ia,ib,sa,bef:f.karree?8:.1,bruch:null,k1:null,nah:null};},[f,e,sa]),120000,'Aufbau');
   const max=f.heer?900:f.sturm?150:450;
   let fertig=false,runden=0;
   while(!fertig){if(++runden>150)throw new Error('zu viele Runden');fertig=await frist(p.evaluate(([f,max])=>{const S=SCHLACHT,M=_m,U=S.units,t0=performance.now();
@@ -82,14 +82,15 @@ async function gefecht(p,f){
         if(f.sturm&&S.schlachtZeit>=M.bef){M.bef=S.schlachtZeit+4;const a=U[M.ia];if(!weg(a)&&!a.engaged)S.angriff(M.ia,M.ib);}
         S.rechne(.5,1/20);
         if(M.k0==null&&U.some(u=>u.engaged||u.gef>0))M.k0=S.schlachtZeit;
-        if(M.bruch==null&&U.some(weg)){M.bruch=S.schlachtZeit-(M.k0||0);M.erst=U.find(weg).side===M.sa?'A':'B';}
+        if(M.k1==null&&U.some(u=>u.engaged))M.k1=S.schlachtZeit;
+        if(M.bruch==null&&U.some(weg)){M.nah=M.k1==null?null:S.schlachtZeit-M.k1;M.bruch=S.schlachtZeit-(M.k0||0);M.erst=U.find(weg).side===M.sa?'A':'B';}
         if(f.sturm&&(weg(U[0])||weg(U[1]))){return true;}}
       return S.phase!=='schlacht'||S.schlachtZeit>=max;},[f,max]),120000,'Lauf');}
   return await frist(p.evaluate(f=>{const S=SCHLACHT,M=_m,U=S.units;
     const weg=u=>u.state==='flieht'||u.state==='geflohen'||u.state==='aufgerieben'||u.strength<=0;
     let w=null;if(f.sturm){const a=weg(U[M.ia]),b=weg(U[M.ib]);w=b&&!a?M.sa:a&&!b?1-M.sa:null;}else if(S.phase!=='schlacht')w=S.ergebnis==='sieg'?0:1;
     const q=sd=>{let g=0,n=0;for(const u of U)if((u.side===M.sa)===(sd===0)){g+=u.gef;n+=u.np;}return +(g/n).toFixed(3);};
-    return{sieg:w==null?null:w===M.sa?'A':'B',s0:w==null?null:w===0?1:0,t:Math.round(S.schlachtZeit-(M.k0||0)),bruch:M.bruch==null?null:Math.round(M.bruch),erst:M.erst,va:q(0),vb:q(1)};},f),30000,'Ergebnis');
+    return{sieg:w==null?null:w===M.sa?'A':'B',s0:w==null?null:w===0?1:0,t:Math.round(S.schlachtZeit-(M.k0||0)),bruch:M.bruch==null?null:Math.round(M.bruch),nah:M.nah==null?null:+M.nah.toFixed(1),erst:M.erst,va:q(0),vb:q(1)};},f),30000,'Ergebnis');
 }
 async function arbeiter(b){let p=null,zahl=0;const zu=async()=>{if(p)await frist(p.close(),10000,'Schliessen').catch(()=>0);p=null;zahl=0;};
   while(Q.length&&Date.now()-T0<BUDGET){const f=Q.shift();

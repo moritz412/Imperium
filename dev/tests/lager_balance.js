@@ -20,7 +20,8 @@ function heer(e){const[volk,kultur]=VOLK[e],L=[['sword',-36,60],['sword',-12,60]
    };await lade();
    for(let k=0;k<Math.ceil(N/2);k++){
     if(await p.evaluate(()=>SCHLACHT.phase==='schlacht'))await lade();   // Zeit abgelaufen ohne Entscheidung: neu laden
-    const r=await p.evaluate(async([g,stk,d])=>{const S=SCHLACHT;if(!await S.gefecht(g))return{fehler:1};S.kiSeiten(true,true);const W=S.feldwerk;
+    const r=await p.evaluate(async([g,stk,d])=>{const S=SCHLACHT;if(!await S.gefecht(g))return{fehler:1};S.kiSeiten(true,true);S.units.forEach(u=>S.haltung(u.i,'angreifen'));const W=S.feldwerk;   // sonst steht Seite 0 auf „halten“, setzt nicht nach und die Messung ist einseitig (31.12.)
+     
       if(stk){for(const x of W.stuecke.slice())W.stueckWeg(x);[-34,0,34].forEach((x,i)=>S._fwPlatz(stk[i],x,d?30:-30,d));}
       S.start();S._sim(1200);const v=[0,1].map(s=>{const L=S.units.filter(u=>u.side===s);return 100*L.reduce((n,u)=>n+u.strength,0)/L.reduce((n,u)=>n+u.np,0);});
       return{e:S.ergebnis,z:S._sim(0),rest:v,st:W?W.stuecke.length:0,br:W?W.stand().breschen:0};},[heer(ep),art==='werk'?WERK[ep]:null,d]);
