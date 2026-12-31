@@ -1,0 +1,11 @@
+PASS Forschung: ganze Epoche sichtbar, alle Felder gleich groß  {"auf":true,"n":27,"H":[104],"I":[55],"fehlt":[],"modal":true}
+PASS Nichts ragt hinaus, Wahl startet die Forschung und schließt  {"u":0,"t":"Schrift","res":"writing","zu":true}
+PASS Alle fünf Epochen vollständig, Vertiefen erreichbar  [[0,27,27,3,3],[1,24,24,4,3],[2,26,26,4,3],[3,24,24,4,3],[4,21,21,4,3]]
+PASS Reich: Kartenblick, Region als eigene Seite, Karte dabei zurückgestellt  {"a":"ord","k":1,"b":"sup","g":true,"m":true,"kl":false,"zu":true}
+PASS Ziele als Schauplatz, Karten führen weiter, „Regionen“ ist die Karte  {"n":4,"z":true,"w":true,"neu":true}
+oben rechts BUTTON#. < IMG#. < BUTTON#.lgold < CANVAS#gl. < BODY#.l2 lneu neu szkarte < HTML#.stda
+ABBRUCH page.evaluate: TypeError: Cannot read properties of null (reading 'click')
+    at eval (eval at evaluate (:290:30), <anonymous>:1:941)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+ENDE 1 nach 34 s
