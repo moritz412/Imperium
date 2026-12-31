@@ -54,6 +54,7 @@ const R=[];const ok=(n,c,i='')=>{R.push(!!c);console.log((c?'PASS ':'FAIL ')+n+(
   const n=await p.evaluate(()=>{const A=ESCH.api;A._sim(9);return{offen:A.sturm.q.filter(q=>q.offen).map(q=>q.id),a:A.units.reduce((n,u)=>n+u.strength,0),z:Math.round(A.schlachtZeit)};});
   await p.waitForTimeout(2500);await bild(name+'_bresche');
   await p.evaluate(()=>{const A=ESCH.api,T=A.sturm.q.find(q=>q.id===0);A.kamera(Math.PI,.8,85,T.x,T.z);});await p.waitForTimeout(3500);await bild(name+'_nah');
+  if(await p.evaluate(()=>{const A=ESCH.api,q=A.sturm.q.find(q=>q.offen&&q.id!==0);if(!q)return false;A.kamera(Math.PI+.35,.62,34,q.x,q.z);return true;})){await p.waitForTimeout(3000);await bild(name+'_bresche_nah');}
   if(fuell)ok('Mine: nach wenigen Sekunden klafft eine Bresche neben dem Tor',r.vor===0&&n.offen.length===1&&n.offen[0]!==0,{vor:r.vor,nach:n,tote:r.a-n.a});else ok('Ohne Mine bleibt die Mauer heil',n.offen.length===0,n);
   await p.evaluate(()=>{eschAbbau();closeModal();});await p.waitForTimeout(1500);}
  ok('keine Fehler',!errs.length,errs.slice(0,5));console.log(R.filter(Boolean).length+'/'+R.length);await b.close();process.exit(R.every(Boolean)?0:1);})().catch(e=>{console.log('ABBRUCH',(e.stack||e.message).slice(0,900));process.exit(1);});
