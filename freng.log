@@ -1,0 +1,30 @@
+PASS Hauswahl: Frankreich und England bekommen eigene Häuser, ohne Volk bleibt es beim Alten  ["rom","sued","fr","en"]
+PASS Grundrisse (Trefferflächen) gleich wie ohne Volk  [113,113,113]
+PASS fr: niemand steckt in Häusern  [0,473]
+PASS fr: Weg von jedem Tor zum Markt frei  [3,3]
+PASS fr: Zeichenaufrufe höchstens wie die größere der bisherigen Städte (antik, Mittelalter)  {"fr":138,"antik":136,"ohne":141}
+PASS fr: Grafikspeicher (gerechnet) höchstens wie antike Stadt oder höchstens 5 MB über der bisherigen Mittelalterstadt  {"fr":414.4,"antik":393.7,"ohne":409.6}
+PASS en: niemand steckt in Häusern  [0,473]
+PASS en: Weg von jedem Tor zum Markt frei  [3,3]
+PASS en: Zeichenaufrufe höchstens wie die größere der bisherigen Städte (antik, Mittelalter)  {"en":137,"antik":136,"ohne":141}
+PASS en: Grafikspeicher (gerechnet) höchstens wie antike Stadt oder höchstens 5 MB über der bisherigen Mittelalterstadt  {"en":409.6,"antik":393.7,"ohne":409.6}
+PASS Burg fr: eigene Türme  {"ohne":{"volk":null,"tuerme":6,"kegel":2,"bad":0,"n":570,"mess":{"auf":150,"mb":341.2}},"fr":{"volk":"fr","tuerme":12,"kegel":11,"bad":0,"n":570,"mess":{"auf":150,"mb":343.7}}}
+PASS Burg fr: niemand steckt in Mauer oder Fels  [0,570]
+PASS Burg fr: Grafikspeicher höchstens 5 MB mehr  [341.2,343.7,"Aufrufe",150,150]
+PASS Burg en: eigene Türme  {"ohne":{"volk":null,"tuerme":17,"kegel":0,"bad":0,"n":570,"mess":{"auf":173,"mb":342.5}},"en":{"volk":"en","tuerme":21,"kegel":0,"bad":0,"n":570,"mess":{"auf":173,"mb":342.1}}}
+PASS Burg en: niemand steckt in Mauer oder Fels  [0,570]
+PASS Burg en: Grafikspeicher höchstens 5 MB mehr  [342.5,342.1,"Aufrufe",173,173]
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.evaluate: ReferenceError: p is not defined
+    at volkBauVon (http://localhost:8772/imperium.html:40499:43)
+    at f (eval at evaluate (:290:30), <anonymous>:1:52)
+    at eval (eval at evaluate (:290:30), <anonymous>:1:168)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /home/runner/work/Imperium/Imperium/dev/tests/freng_t.js:37:19
+
+Node.js v22.23.5
+ENDE 1 nach 601 s
