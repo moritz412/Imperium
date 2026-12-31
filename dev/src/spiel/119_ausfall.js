@@ -85,7 +85,7 @@ let ausWart=0;
 function ausZeigen(){ausWart=0;if(!S||!S.ausQ||!S.ausQ.length||S.over)return;
   if(!$('#modal').hidden||BATTLE||ESCH||busy){ausWart=setTimeout(ausZeigen,700);return;}
   const q=S.ausQ.shift(),ti=q.ti,a=getArmy(q.aid);
-  if(q.mine){mineFrage(ti);return;}
+  if(q.mine){mineFrage(ti);return;}if(q.ueb){uebFrage(q);return;}
   if(q.bericht){const b=q.bericht;ausBericht(ti,a,'bel',b.gut,b.titel,b.satz,b.weg,b.v);return;}
   const s=siegeAt(ti);if(!a||!s||s.aid!==q.aid){ausZeigen();return;}
   const rechne=()=>{const r=ausRechne(ti,a,true);ausBericht(ti,a,'bel',!r.gut,r.gut?'Sie sind durchgebrochen':'Der Ausfall ist abgewehrt',r.weg.length?'Verbrannt ist:':'Alles Gerät steht noch.',r.weg,r.v);};
