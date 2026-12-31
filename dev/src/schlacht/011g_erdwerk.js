@@ -4,12 +4,12 @@
    jeder Punkt liegt auf dem Gelände, freie Enden laufen rund in den Boden aus. Die Krone ist unregelmäßig.
    ==================================================================================================== */
 /* Querschnitt von außen nach innen: [z, Höhe, Boden]; Boden 0 = Soden, 1 = frische Erde, 2 = Grabensohle, 3 = Auslauf ins Gelände, 4 = Gras, 5 = Flechtwerk/Holz, 6 = Bohlen; vierter Wert: andere Farbe.
-   Der Wall ist innen ein agger (31.12.): Brustwehr aus Soden, Laufweg aus Bohlen, zwei Stufen aus Soden mit Bohlenkante, Erde statt Rasen; alle paar Schritt eine ausgetretene Rampe. */
+   Der Wall ist innen ein agger (31.12.): Brustwehr aus Soden, festgetretener Laufweg, geschlossene Erdböschung mit einer Sodenlage, Erde statt Rasen; hier und da ein ausgetretener Aufgang. (Bohlen und Stufen warfen ein Gräten-Muster.) */
 const ERDPROFIL={
-  wall:[[5.7,-.08,3],[5.1,.28,1],[4.5,.58,1],[4.0,.42,1],[3.4,.03,2],[2.9,.02,2],[2.35,.3,1],[1.95,.34,4],[1.5,1.25,0],[1.1,1.62,0],[.7,1.72,1],[.05,1.7,1],[-.14,1.14,.25,6],[-1.02,1.1,6],[-1.1,.99,5],[-1.16,.73,.25,6],[-1.66,.69,1,7],[-1.72,.6,5],[-1.78,.34,.25,6],[-2.3,.3,1,7],[-2.4,-.0,.25,6],[-3.0,-.08,3]],
+  wall:[[5.7,-.08,3],[5.1,.28,1],[4.5,.58,1],[4.0,.42,1],[3.4,.03,2],[2.9,.02,2],[2.35,.3,1],[1.95,.34,4],[1.5,1.25,0],[1.1,1.62,0],[.7,1.72,1],[.05,1.7,1],[-.14,1.14,.25,6],[-1.0,1.12,1.4,7],[-1.5,.83,1.4,6],[-1.55,.62,.25,6],[-2.2,.4,1.4,6],[-2.25,.2,.25,6],[-3.1,-.08,3]],
   schanz:[[5.6,-.08,3],[5.0,.3,1],[4.4,.66,1],[3.9,.46,1],[3.25,.02,2],[2.75,.02,2],[2.25,.34,1],[1.9,.38,4],[1.35,1.3,0],[.8,1.62,0],[.25,1.66,1],[-.4,1.52,1],[-.55,1.05,5],[-.8,.55,5],[-1.45,.52,1],[-2.3,-.08,3]],
   palisade:[[3.7,-.08,3],[3.1,.3,1],[2.6,.4,1],[2.15,.04,2],[1.7,.03,2],[1.2,.2,1],[.6,.52,4],[.1,.56,1],[-.5,.45,1],[-1.0,.18,1],[-1.7,-.08,3]]};
-const AGGER_TAKT=9.5,AGGER_BREIT=2.8,AGGER_AB=-1.02,AGGER_FUSS=-3.0;   // Rampen: Abstand, Breite, Beginn und Fuß quer
+const AGGER_TAKT=19,AGGER_BREIT=3.2,AGGER_AB=-1.0,AGGER_FUSS=-3.1;   // Rampen: Abstand, Breite, Beginn und Fuß quer
 const erdRausch=(x,z)=>Math.sin(x*.83+z*.37)*.5+Math.sin(x*.29-z*1.31+2.1)*.3+Math.sin(x*2.17+z*1.93)*.2;
 function erdwerk(W){
   let mesh=null,mat=null;
@@ -27,7 +27,7 @@ float en(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(eh(i)
 {float m=vE.z,n1=en(vEW.xz*.55),n2=en(vEW.xz*2.6+vEW.y*3.1),n3=en(vEW.xz*9.+vEW.y*7.);float k=.74+.28*n1+.2*n2+.14*n3;
 if(m<.5){float r=floor(vE.y/.36+en(vec2(vE.x*.9,0.))*.35),u=vE.x/.82+eh(vec2(r,3.))*.9,fy=fract(vE.y/.36+en(vec2(vE.x*.9,0.))*.35),fx=fract(u);
 float in_=step(.1,m),fuge=max(1.-smoothstep(.0,.22,fy),(1.-smoothstep(.0,.1,fx))*(1.-.6*in_));k*=(1.-(.5-.12*in_)*fuge)*(.76+(.48-.26*in_)*eh(vec2(floor(u),r)));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.26,.16,.075),smoothstep(.45,.8,n2)*.55+fuge*.35);}
-else if(m<2.5){k*=1.-.35*smoothstep(.62,.8,n3);diffuseColor.rgb+=vec3(.08,.07,.055)*smoothstep(.83,.9,en(vEW.xz*5.5+31.));}
+else if(m<2.5){float st=step(m,1.2)+step(1.6,m);k*=1.-(.12+.23*st)*smoothstep(.62,.8,n3);diffuseColor.rgb+=vec3(.08,.07,.055)*st*smoothstep(.83,.9,en(vEW.xz*5.5+31.));if(st<.5){k=mix(.95,k,.8);k*=1.-.22*smoothstep(.66,.8,en(vEW.xz*4.3+vEW.y*5.));diffuseColor.rgb+=vec3(.05,.04,.025)*smoothstep(.74,.84,en(vEW.xz*7.+17.));}}
 else if(m>5.5){float b=vE.x/.34+en(vec2(vE.y*3.,0.))*.08,f=fract(b);k*=(.78+.4*eh(vec2(floor(b),7.)))*(1.-.55*(1.-smoothstep(.0,.16,f)));k*=.92+.16*en(vec2(vE.x*2.,vE.y*22.));}
 else if(m>4.5){float w=sin(vE.x*11.+sin(vE.y*26.)*1.4);k*=.8+.3*smoothstep(-.3,.6,w)*step(.25,fract(vE.y*7.));}
 else if(m>3.5){diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.16,.11,.05),smoothstep(.52,.75,n2*.6+n1*.4));}
@@ -38,7 +38,7 @@ diffuseColor.rgb*=k;}`);};
     const SEGE=W.seg.filter(s=>ERDPROFIL[s.t]);if(!SEGE.length)return;
     if(!mat)material();
     const boden=lin(GKL==='wueste'?0x987e56:GKL==='steppe'?0x7c6a42:GKL==='schnee'?0xa8aaac:0x6e643a),gras=lin(GKL==='wueste'?0x857548:GKL==='steppe'?0x716838:GKL==='schnee'?0xa8acae:0x596230);
-    const FARBE=[lin(GKL==='wueste'?0xa08a5c:GKL==='schnee'?0x8e9088:0x55522a),lin(0x765633),lin(0x3f2c19),boden,gras,lin(0x5c4630),lin(0x6b4a29),lin(0x76532f),lin(0x8c6a42),lin(0xa8855a)];   // 6 Soden innen, 7 festgetretene Erde, 8 Rampe
+    const FARBE=[lin(GKL==='wueste'?0xa08a5c:GKL==='schnee'?0x8e9088:0x55522a),lin(0x765633),lin(0x3f2c19),boden,gras,lin(0x5c4630),lin(0x6b4a29),lin(0x7e5c37),lin(0x8a683f),lin(0xa5834f)];   // 6 Soden innen, 7 festgetretene Erde, 8 Rampe
     const P=[],C=[],E=[],I=[],VOR=[],NACH=[];
     const key=(t,x,z)=>t+':'+Math.round(x*4)+':'+Math.round(z*4);
     const nach=new Map(),vor=new Map();for(const s of SEGE){nach.set(key(s.t,s.ax,s.az),s);vor.set(key(s.t,s.bx,s.bz),s);}
@@ -70,10 +70,10 @@ diffuseColor.rgb*=k;}`);};
           /* ausgetretener Aufgang: hier ist aus den Stufen eine Erdrampe geworden */
           const rampe=prof===ERDPROFIL.wall&&u>.6&&u<s.lg-.6&&((lauf+u+4)%AGGER_TAKT)<AGGER_BREIT;
           for(let j=0;j<M;j++){let[z,h,m,fc]=prof[j];const innen=prof===ERDPROFIL.wall&&z<0;
-            if(rampe&&z<AGGER_AB){h=Math.max(-.08,1.1*(1-(AGGER_AB-z)/(AGGER_AB-AGGER_FUSS-.3)));m=1;const q=Math.abs(((lauf+u+4)%AGGER_TAKT)/AGGER_BREIT-.5);fc=q<.27?8:7;}   // in der Mitte hell ausgetreten
+            if(rampe&&z<AGGER_AB){h=Math.max(-.08,1.1*(1-(AGGER_AB-z)/(AGGER_AB-AGGER_FUSS-.3)));m=1.4;const q=Math.abs(((lauf+u+4)%AGGER_TAKT)/AGGER_BREIT-.5);fc=q<.3?9:8;z=AGGER_AB+(z-AGGER_AB)*1.65;}   // in der Mitte hell ausgetreten
             const wx=cx-s.uz*z,wz=cz+s.ux*z,r=erdRausch(wx,wz),r2=erdRausch(wz*1.7+9,wx*1.7);
-            const hoch=h>.25?h*(1+(innen?.015:h>1?.13:.06)*r+(innen?.02:.03)*r2):h;
-            let zz=(z+(m===3?.55*r2:.14*r2))*br;
+            const hoch=h>.25?h*(1+(innen?.006:h>1?.13:.06)*r+(innen?.006:.03)*r2):h;
+            let zz=(z+(m===3?.55*r2:(innen?.04:.14)*r2))*br;
             let x=cx-s.uz*zz,y_=cz+s.ux*zz;
             for(const[e,vz]of[[E0,1],[E1,-1]]){if(!e)continue;const d=(x-e.x)*e.mx+(y_-e.z)*e.mz,am=vz>0?i===0:i===n;
               if(am||d*vz<0){const q=s.ux*e.mx+s.uz*e.mz;x-=s.ux*d/q;y_-=s.uz*d/q;}}
@@ -95,7 +95,7 @@ diffuseColor.rgb*=k;}`);};
       const v=I[i],t=i%6,quer=t===1||t===2||t===5?v-1:v,w0=quer,w1=quer+1;
       va.set(P[NACH[v]*3]-P[VOR[v]*3],P[NACH[v]*3+1]-P[VOR[v]*3+1],P[NACH[v]*3+2]-P[VOR[v]*3+2]);vb.set(P[w1*3]-P[w0*3],P[w1*3+1]-P[w0*3+1],P[w1*3+2]-P[w0*3+2]);va.cross(vb).normalize();NN[i*3]=va.x;NN[i*3+1]=va.y;NN[i*3+2]=va.z;}
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(PP,3));g.setAttribute('color',new THREE.BufferAttribute(CC,3,true));g.setAttribute('aE',new THREE.BufferAttribute(EE,3));g.setAttribute('normal',new THREE.BufferAttribute(NN,3));
-    mesh=new THREE.Mesh(g,mat);mesh.castShadow=mesh.receiveShadow=true;mesh.frustumCulled=false;scene.add(mesh);
+    mesh=new THREE.Mesh(g,mat);mesh.castShadow=true;mesh.receiveShadow=false;/* die Schatten der Pfähle legten ein Gitter über die Böschung */mesh.frustumCulled=false;scene.add(mesh);
   }
   return{bauen,weg(){if(mesh){scene.remove(mesh);mesh.geometry.dispose();mesh=null;}if(mat){mat.dispose();mat=null;}lagerWegeWeg();werkZeichenWeg();},stand:()=>mesh?mesh.geometry.attributes.position.count/3:0};
 }
