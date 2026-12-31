@@ -13,11 +13,11 @@ else (async()=>{const b=await chromium.launch(),errs=[];const p=await b.newPage(
   const lauf=(volk,ep,fw)=>p.evaluate(async([volk,ep,fw])=>{const S=SCHLACHT;window._FW={seite:fw};if(S.phase==='schlacht')S.neu();
     const E=(rolle,x,z,s,v)=>({s,volk:v,kultur:'latein',rolle,epoche:ep,x:s?-x:x,z:s?z:-z,mann:80});const e=[];for(const s of[0,1]){const v=s?'rom':volk;e.push(E('spear',-20,60,s,v),E('missile',0,48,s,v),E('missile',26,48,s,v),E('cav',60,60,s,v),E('sword',20,62,s,v));}
     if(!await S.gefecht({id:'k'+volk+ep+fw+Math.random(),n:'Kniff',seiten:['A','B'],text:'',umgebung:'keine',einheiten:e}))return null;S.kiSeiten(false,false);S.start();S.rechne(.5,1/20);
-    const U=S.units,f=x=>U.filter(u=>u.side===x);return{fremd:f(1).filter(u=>u.vk&&vk0(u)).length,a:f(0).map(u=>[u.def.pakId,u.vk||'',u.fo,u.vkA,u.vkN]),st:S.feldwerk?S.feldwerk.stuecke.map(q=>q.art+'/'+q.seite):null};function vk0(u){return u.vk!=='';}},[volk,ep,fw]);
+    const U=S.units,f=x=>U.filter(u=>u.side===x);return{fremd:f(1).filter(u=>u.vk&&vk0(u)).length,a:f(0).map(u=>[u.def.pakId,u.vk||'',u.fo,u.vkR,u.vkN]),st:S.feldwerk?S.feldwerk.stuecke.map(q=>q.art+'/'+q.seite):null};function vk0(u){return u.vk!=='';}},[volk,ep,fw]);
   const arten=o=>o.a.map(q=>q[1]).filter(Boolean);
   let o=await lauf('england',2,0);ok('England Mittelalter: vor den Langbogenschützen stehen Pfähle, sonst kein Kniff',o&&o.a.some(q=>q[0]==='M2_langbogen')&&!arten(o).length&&o.st&&o.st.filter(q=>q==='pfaehle/0').length>=1&&o.st.every(q=>q==='pfaehle/0'),o);
   o=await lauf('england',2,1);ok('England Mittelalter ohne Verteidigerrolle: keine Pfähle',o&&o.st&&!o.st.length,o&&o.st);
-  o=await lauf('frankreich',2,0);ok('Frankreich Mittelalter: Reiter mit Ordonnanz (Ansturm 1,06)',o&&o.a.some(q=>q[1]==='ordonnanz'&&q[3]===1.06)&&arten(o).every(a=>a==='ordonnanz')&&!o.fremd,o&&o.a);
+  o=await lauf('frankreich',2,0);ok('Frankreich Mittelalter: Reiter mit Ordonnanz (sammeln sich 1,3-fach)',o&&o.a.some(q=>q[1]==='ordonnanz'&&q[3]===1.3)&&arten(o).every(a=>a==='ordonnanz')&&!o.fremd,o&&o.a);
   o=await lauf('england',4,0);ok('England Napoleon: stehende Linie lädt schneller (0,92)',o&&o.a.some(q=>q[1]==='zug'&&q[4]===.92)&&!o.fremd,o&&o.a);
   o=await lauf('frankreich',4,0);ok('Frankreich Napoleon: Linie mit Kolonnenkniff',o&&o.a.some(q=>q[1]==='kolonne'&&q[2]==='linie')&&!o.fremd,o&&o.a);
   const w=await p.evaluate(()=>{const S=SCHLACHT,u=S.units.find(u=>u.side===0&&u.vk==='kolonne');S.haltung(u.i,'angreifen');S.angriff(u.i,S.units.findIndex(v=>v.side===1));let kol=false;for(let i=0;i<40&&!kol;i++){S.rechne(.25,1/20);kol=u.fo==='vkolonne';}return{kol,run:!!u.run};});ok('Frankreich Napoleon: im Sturmschritt Kolonne',w.kol,w);
