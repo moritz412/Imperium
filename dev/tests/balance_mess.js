@@ -44,12 +44,11 @@ async function arbeiter(b){let p=null,zahl=0;const zu=async()=>{if(p)await frist
  while(Q.length&&Date.now()-T0<BUDGET){const f=Q.shift();const t0=Date.now();
   try{if(zahl>=PRO_SEITE)await zu();if(!p)p=await frist(seite(b),270000,'Laden');zahl++;await frist(p.evaluate(async f=>{let h=7;for(const c of f.k)h=h*31+c.charCodeAt(0)|0;_saat(h+f.saat*1009+(f.ep||0)*77);const S=SCHLACHT;if(S.phase==='schlacht')S.neu();
     const ok=await S.gefecht(f.g||{id:f.k+f.saat,n:'Messung',seiten:['A','B'],text:'',umgebung:'keine',einheiten:f.e});if(!ok)throw new Error('Gefecht nicht geladen');
-    if(f.fest){await new Promise(r=>setTimeout(r,3000));_saat(h*5+f.saat*31+(f.ep||0));S.neu();}   // Aufstellung neu und am Stück: beim Laden verbrauchen Nebenläufe Zufallszahlen
-    S.kiSeiten(!!f.ki[0],!!f.ki[1]);if(f.ki[0])S.units.forEach(u=>S.haltung(u.i,'angreifen'));/* Seite 0 steht sonst auf „halten“ und setzt nicht nach */if(f.halt)S.units.forEach(u=>S.haltung(u.i,'halten'));if(f.halt1)S.units.forEach(u=>u.side&&S.haltung(u.i,'halten'));_saat(h*3+f.saat*7919+(f.ep||0)*77);S.start();
-    if(f.flucht)S.units[0].morale=0;
+    if(f.fest){await new Promise(r=>setTimeout(r,3000));}   // Aufstellung neu und am Stück: beim Laden verbrauchen Nebenläufe Zufallszahlen
+    S.kiSeiten(!!f.ki[0],!!f.ki[1]);if(f.ki[0])S.units.forEach(u=>S.haltung(u.i,'angreifen'));/* Seite 0 steht sonst auf „halten“ und setzt nicht nach */if(f.halt)S.units.forEach(u=>S.haltung(u.i,'halten'));if(f.halt1)S.units.forEach(u=>u.side&&S.haltung(u.i,'halten'));const los=()=>{_saat(h*3+f.saat*7919+(f.ep||0)*77);S.start();if(f.flucht)S.units[0].morale=0;};if(f.fest)window._los=()=>{_saat(h*5+f.saat*31+(f.ep||0));S.neu();S.kiSeiten(!!f.ki[0],!!f.ki[1]);if(f.ki[0])S.units.forEach(u=>S.haltung(u.i,'angreifen'));if(f.halt)S.units.forEach(u=>S.haltung(u.i,'halten'));if(f.halt1)S.units.forEach(u=>u.side&&S.haltung(u.i,'halten'));los();};else los();
     window.DG=window._DG?{}:0;window._m={fest:f.fest?h*13+f.saat*101+(f.ep||0):0,schritt:0,lk:0,la:null,z0:-1,t0:0,k0:null,U:S.units.map(()=>({w:null,f:null,ge:0,g0:0,nf:0,kes:0})),wl:[],gk:0,wn:0,nm:0};},f),90000,'Aufbau');
-   let fertig=false,runden=0;while(!fertig){if(++runden>200)throw new Error('zu viele Runden');fertig=await frist(p.evaluate(f=>{const S=SCHLACHT,M=_m,t0=performance.now(),dt=f.wucht?.05:.5;
-     while(S.phase==='schlacht'&&S.schlachtZeit<f.max&&performance.now()-t0<9000){
+   let fertig=false,runden=0;while(!fertig){if(++runden>200)throw new Error('zu viele Runden');fertig=await frist(p.evaluate(f=>{const S=SCHLACHT,M=_m,t0=performance.now(),dt=f.wucht?.05:.5;if(window._los){_los();_los=null;}
+     while(S.phase==='schlacht'&&S.schlachtZeit<f.max&&performance.now()-t0<(f.fest?3e5:9000)){
       const v=f.wucht?[S.geschosse.wucht||0,S.units[1].gef]:0;if(M.fest)_saat(M.fest+(++M.schritt)*2654435761);S.rechne(dt,1/20);const t=S.schlachtZeit;
       {const z=S.zaehler.schlaege+S.geschosse.gesamt+S.zaehler.ansturm+S.zaehler.kills;if(M.k0!=null){if(z!==M.z0||M.la==null){M.la=t;M.z0=z;M.sn=0;}else{M.lk=Math.max(M.lk,t-M.la);if(t-M.la>30&&!M.sn){M.sn=1;(M.pause=M.pause||[]).push([Math.round(t),S.units.filter(u=>u.strength>0&&u.state!=='geflohen').map(u=>[u.side,u.def.sym,u.strength,u.state,Math.round(u.cx),Math.round(u.cz),+!!u.hasDest,+!!u.engaged])]);}}}}   // längste Lücke ohne Hieb, Schuss oder Tod nach der ersten Fühlung
       if(f.wucht&&(S.geschosse.wucht||0)===v[0]+1&&S.units[1].strength+S.units[1].gef-v[1]>=S.units[1].np*.6&&S.units[1].state!=='flieht')M.wl.push(S.units[1].gef-v[1]);
@@ -58,7 +57,7 @@ async function arbeiter(b){let p=null,zahl=0;const zu=async()=>{if(p)await frist
        const fl=u.state==='flieht'||u.state==='geflohen';if(fl&&q.f==null){q.f=t;q.g0=u.gef;q.s0=u.strength;q.nf++;}else if(!fl&&q.f!=null){q.ge+=u.gef-q.g0;q.f=null;}if(q.f!=null&&q.ff==null)q.ff=q.f;});
       if((f.flucht&&['geflohen','aufgerieben'].includes(S.units[0].state)))return true;
       if(f.k.startsWith('kessel')||f.k.includes('gegen 2'))if(['flieht','geflohen','aufgerieben'].includes(S.units[0].state)&&(['geflohen','aufgerieben'].includes(S.units[0].state)))return true;}
-     return S.phase!=='schlacht'||S.schlachtZeit>=f.max;},f),90000,'Lauf');}
+     return S.phase!=='schlacht'||S.schlachtZeit>=f.max;},f),f.fest?4e5:90000,'Lauf');}
    const r=await frist(p.evaluate(f=>{const S=SCHLACHT,M=_m,z=S.zaehler,G=S.geschosse,s=[0,1].map(sd=>{const U=S.units.filter(u=>u.side===sd),g=k=>U.reduce((a,u)=>a+(typeof k==='function'?k(u):u[k]),0);
       return[g('np'),g('gef'),g('fled'),g('strength'),g(u=>{const q=M.U[u.i];return q.ge+(q.f!=null?u.gef-q.g0:0);}),g(u=>M.U[u.i].nf>0?1:0),g(u=>u.state==='aufgerieben'||u.strength<=0&&u.gef>=u.np*.9?1:0)];});
      const art={};for(const u of S.units){const k=u.gen?'gen':u.def.reit?'reit':u.art?'art':u.fern?'fern':'fuss',q=art[k]=art[k]||[0,0,0];q[0]+=u.np;q[1]+=u.gef;q[2]+=u.kills||0;}const kills=[0,0,0];for(const u of S.units)kills[u.art?2:u.fern?1:0]+=u.kills||0;const wk=M.U.map(q=>q.w).filter(x=>x!=null),ff=M.U.map(q=>q.ff).filter(x=>x!=null);
