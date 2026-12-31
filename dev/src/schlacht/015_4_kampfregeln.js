@@ -195,7 +195,7 @@ function wirkung(i){
 }
 function trefferWirkung(i,j){
   const UA=U[sUnit[i]],UD=U[sUnit[j]];
-  if(FWK&&FWK.aktiv&&Math.random()<FWK.parade(sX[j],sZ[j],sX[i],sZ[i])){zaehler.parade++;return;}   // Hieb über Wall oder Wagen hinweg
+  if(FWK&&FWK.aktiv&&Math.random()<Math.max(FWK.parade(sX[j],sZ[j],sX[i],sZ[i]),FWK.heim(sX[j],sZ[j],UD.side))){zaehler.parade++;return;}   // Hieb über Wall oder Wagen hinweg
   const ang=sUm[i]?0:Math.abs(wrap(Math.atan2(sX[i]-sX[j],sZ[i]-sZ[j])-sR[j]));   // Umfassende zählen wie von vorn, bis Formationen Wirkung bekommen (Stufe 2)
   const FD=formW(UD),zF=FD.zone?formZone(sX[i],sZ[i],UD):0;if(zF)formFlankeSagen(UD);
   const fm=Math.max(UD.lochT>0&&((sSlot[j]%UD.br)*BFN/UD.br|0)===UD.lochS?1.5:1,ang<1.15?1:ang<2.4?1.5:2,zF?zF===2?2:1.5:1);   // im Durchbruch trifft es wie aus der Flanke

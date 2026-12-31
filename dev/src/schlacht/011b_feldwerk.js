@@ -12,6 +12,7 @@ const FWART={   // hp: Mann-Sekunden bis zur Bresche · deck: Geschosse abgefang
   schanz:{tempo:.4,deck:.55,parade:.35,brand:0},korb:{tempo:.6,hp:140,deck:.55,parade:.25,brand:0},reiter:{tempo:.5,hp:60,deck:0,parade:.1,brand:.2},
   pfaehle:{tempo:.5,hp:70,deck:0,parade:.15,brand:.3},verhau:{tempo:.35,hp:100,deck:.3,parade:.2,brand:.9}};
 let FWK=null;
+const HEIM=.15;
 function feldwerkNeu(){
   const SEG=[],ITEMS=[],RAST=new Map(),NX=FELD_X+5,NZ=FELD_Z+5,NC=NX*NZ,ZS=new Int16Array(NC),FELDER=new Map(),HEAP=[],HK=[];
   let ver=1,nFeld=0,uhr=0,torU=0,ansage={},brennt=0,verbrannt=0,breschen=0;
@@ -42,6 +43,8 @@ function feldwerkNeu(){
     for(const s of L)if(!s.tot&&s.A[was]>w&&schnitt(s,x,z,x+dx*k,z+dz*k))w=s.A[was];return w;}
   W.deckung=(x,z,sx,sz)=>hinter(x,z,sx,sz,'deck');
   W.parade=(x,z,ax,az)=>hinter(x,z,ax,az,'parade');
+  /* Heimvorteil (31.12., gemessen mit lager_balance): wer sein eigenes Lager hält, kennt Gassen und Deckung und wehrt mehr Hiebe ab. Redoute und Fleschen brauchen das nicht. */
+  W.heim=(x,z,side)=>{const L=W.lage;return W.lager&&side===W.seite&&W.lager.typ!=='redoute'&&x>L.x0-3&&x<L.x1+3&&z>L.z0-3&&z<L.z1+3?HEIM:0;};
   W.tempo=(x,z)=>{const L=RAST.get(rc(x,z));if(!L)return 1;let t=1;for(const s of L)if(!s.tot&&s.A.tempo<t&&dist(s,x,z)<1.5)t=s.A.tempo;return t;};
   /* Mann aus dem Werk schieben; ox,oz = Ort vor diesem Bild (bestimmt die Seite) -> FWK.x, FWK.z, Rückgabe: das Werk oder null */
   W.schieb=(x,z,ox,oz,r,kl,seite)=>{const L=RAST.get(rc(x,z));W.x=x;W.z=z;if(!L)return null;let hit=null;const m=.4+r;
