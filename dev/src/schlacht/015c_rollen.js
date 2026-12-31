@@ -3,9 +3,9 @@
    Wer wen schlägt, steht in dev/docs/rollen.md; gemessen mit dev/tests/rollen_mess.js, geprüft mit rollen_t.js.
    Nur Feldschlacht: Im Sturm auf Stadt und Burg (WA) gilt alles wie bisher.
    ==================================================================================================== */
-const ROLLE={art:{reiter:8,fuss:2.5,weit:18},   // Mutverlust je Sekunde der Kanoniere ohne Deckung im Nahkampf; Deckung: eigenes Fußvolk so nah (m)
-  schuetz:{reiter:3},speer:{schwert:1.6,hieb:1.5,stich:.75},ross:{hieb:.8,mut:1.2,stoss:.3,schuetz:.35},
-  reiter:{hieb:.8,mut:5},ele:{speer:4,schwert:3,treffer:.6},fern:{mut:.2}};
+const ROLLE={art:{reiter:8,fuss:2.5,weit:18,flucht:.3},   // Mutverlust je Sekunde der Kanoniere ohne Deckung im Nahkampf; Deckung: eigenes Fußvolk so nah (m); flucht: so wenig steckt ihre Flucht die Nachbarn an
+  schuetz:{reiter:5},speer:{schwert:.7,hieb:1.35,stich:.8,flanke:.35},ross:{hieb:1.1,mut:1.2,stoss:.8,schuetz:.8},
+  reiter:{hieb:1,mut:5},ele:{speer:6,schwert:3,treffer:2},fern:{mut:.4}};
 /* 0 = leichte Reiter, 1 = schwere (aus der Kampagnenstärke der Reiterart) */
 const rossWucht=u=>{if(u.wucht==null){const V=u.ein.variante&&KAMP.VARIANTS[u.ein.variante];u.wucht=Math.max(0,Math.min(1,((V&&V.m.str||1)-.9)/.45));}return u.wucht;};
 const reiter=u=>u.def.reit&&!u.ele&&!u.wagen;
@@ -42,8 +42,9 @@ function rolleHieb(a,d){
   return 1;
 }
 /* zusätzlicher Mutverlust je Aufprall eines Reiters (w = Wucht dieses Anpralls) */
-function rolleStoss(a,d,w){
+function rolleStoss(a,d,w,vorn){
   if(WA||!reiter(a)||(a.ein.epoche|0)>=4||d.fa==='karree')return 0;
+  if(speerT(d))return vorn?0:ROLLE.speer.flanke*w;
   return(schwertT(d)?ROLLE.ross.stoss*rossWucht(a):schuetzT(d)?ROLLE.ross.schuetz*(.5+rossWucht(a)):0)*w;
 }
 /* zusätzlicher Mutverlust je Treffer aus der Ferne: offenes Schwert- und Speerfußvolk zermürbt, Elefanten werden unruhig */

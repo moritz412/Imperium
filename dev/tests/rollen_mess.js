@@ -44,7 +44,7 @@ for(const ep of EPS){
   if(SAETZE.includes('spiegel'))for(const a of['schwert','speer','schuetz','schwer'])lauf('spiegel',ep,a+'-'+a,{a,b:a});
   if(SAETZE.includes('feld'))lauf('feld',ep,'heer',{heer:1});
   /* Sturm: A greift an, B steht (haltung halten). front/flanke/ruecken = Richtung, aus der B getroffen wird; karree: B steht im Karree (Epoche 4) */
-  if(SAETZE.includes('sturm'))for(const a of['schwer','leicht'])for(const b of['schwert','speer','schuetz','geschuetz','elite'])for(const w of['front','flanke','ruecken'])if(w==='front'||b==='speer'||b==='schwert'){lauf('sturm',ep,`${a}-${b}-${w}`,{a,b,w,sturm:1});if(w==='front'&&ep===4&&b==='speer')lauf('sturm',ep,`${a}-${b}-karree`,{a,b,w,sturm:1,karree:1});}
+  if(SAETZE.includes('sturm'))for(const a of['schwer','leicht'])for(const b of['schwert','speer','schuetz','geschuetz','elite'])for(const w of['front','flanke','ruecken'])if(w==='front'||b==='speer'||b==='schwert'||b==='schuetz'&&ep===4){lauf('sturm',ep,`${a}-${b}-${w}`,{a,b,w,sturm:1});if(w==='front'&&ep===4&&b==='speer')lauf('sturm',ep,`${a}-${b}-karree`,{a,b,w,sturm:1,karree:1});}
 }
 const Q=L.filter(f=>!NUR.length||NUR.some(n=>(f.satz+' e'+f.ep+' '+f.k).includes(n)));
 /* Spiegelheer: Punktspiegelung (x,z) -> (-x,-z), damit beide Seiten von ihren Leuten aus dasselbe Bild sehen */
