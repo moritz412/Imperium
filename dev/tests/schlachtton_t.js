@@ -40,6 +40,7 @@ const MIME = { '.json': 'application/json', '.mp3': 'audio/mpeg', '.webp': 'imag
     const t = await p.evaluate(() => ESCH.api.ton);
     ok(v + ' Epoche ' + e + ': Stück geladen und läuft', t.kontext === 'running' && !!t.stueck && (!marsch || (t.musikPuffer.includes(marsch) && !/rom|karthago|hellen|kelt/.test(t.musikPuffer.filter(x => x !== marsch).join()))), t.stueck + ' · ' + t.musikPuffer.join(' '));
     if (v === 'china') {   // Kampagnenschlacht: im Gefecht müssen alle drei Kampfstücke geladen sein (v499, vorher lief immer nur eines)
+      await p.evaluate(() => ESCH.api.kiSeiten && ESCH.api.kiSeiten(true, true));   /* ohne Befehle steht das Heer des Spielers, es käme nie zum Kampf und damit nie zur Kampfmusik */
       let q = null; for (let i = 0; i < 40; i++) { q = await p.evaluate(() => { try { ESCH.api.rechne && ESCH.api.rechne(6); } catch (e) {} return ESCH.api.ton.musikPuffer; }); if (q.includes('kampf_5') && q.includes('kampf_6')) break; await p.waitForTimeout(1500); }
       ok('Kampagne: drei Kampfstücke im Gefecht', q.includes('kampf_4') && q.includes('kampf_5') && q.includes('kampf_6'), q.join(' ')); }
     await p.evaluate(() => { eschAbbau(); if (window.__co) { capitalOf = window.__co; window.__co = null; } });
