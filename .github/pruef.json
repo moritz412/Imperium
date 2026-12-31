@@ -1,0 +1,1 @@
+[{"n": "a", "c": "TYPEN=castrum,wagenburg NUR=x node -r ./cloud.js feldlager_t.js"}, {"n": "b", "c": "TYPEN=palisade,jurten NUR=x node -r ./cloud.js feldlager_t.js"}, {"n": "c", "c": "TYPEN=schanze,redoute NUR=x node -r ./cloud.js feldlager_t.js"}, {"n": "d", "c": "TYPEN=asien NUR=x node -r ./cloud.js feldlager_t.js"}]
