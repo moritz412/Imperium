@@ -1,0 +1,19 @@
+Aufbau ms 13226 ohne
+ohne {"aufrufeJeBild":304,"dreieckeJeBild":1781451}
+OK   ohne Festungsteil keine Zitadelle
+Aufbau ms 10686 zitadelle
+mit {"aufrufeJeBild":310,"dreieckeJeBild":1834047} wehr ms [ undefined, undefined ]
+OK   Zitadelle steht von Anfang an ({"X":0,"Z":114,"k":0.94,"f":[0,-1]})
+OK   Stadtfall beginnt den zweiten Abschnitt
+OK   Schild steht, Schlacht angehalten
+Schild: Zitadelle | Die Stadt ist dein. 92 Mann halten die Zitadelle. | Stürmen | 30 s allein im Hof: alles gehört dir | Stadt halten, Zitadelle aushungern | Keine weiteren Verluste, sie fällt nach wenigen Runden
+Besatzung 92 ergeben 212 Mauerstücke 21
+OK   Zitadelle noch geschlossen
+OK   Stürmen läuft weiter
+Sturm Ende {"e":"sieg","t":413,"wahl":"halten","genommen":false,"offen":["bresche"],"d":{"wahl":"halten","genommen":false,"besatzung":22,"ergeben":212}}
+OK   Sturm endet mit Ergebnis und Zitadellen-Daten
+OK   Neustart setzt zurück (29 Abschnitte)
+OK   Halten: Sieg, Zitadelle belagert {"wahl":"halten","genommen":false,"besatzung":92,"ergeben":212}
+OK   Computer entscheidet selbst: sturm
+ALLES OK
+ENDE 0 nach 218 s
