@@ -51,6 +51,7 @@
 - Zufriedenheit nach Ständen: Schritt 3 des Baukonzepts: Mangel wirkt langsam und mit Vorwarnung.
 - Baukonzept für alle Völker und die KI: Schritte 4 und 5, danach Ruf und Erbe der Städte.
 - Frankreich und England, dann Italien und Iberien, dann Osten und Norden: Eigene Bauweisen und eigene Kniffe im Kampf. Baupläne sind fertig.
+  - Frankreich/England (31.12., Zweig freng, nicht veröffentlicht): Städte und Burgen im Mittelalter gebaut (030c, ?bau=fr|en, Test freng_t.js). Offen: Neuzeit und Napoleon (ungeprüfter Anfang im lokalen Zweig freng-neuzeit-wip), Kampf-Kniffe.
 - Japan mit eigenem Belagerungsspiel: Steinsockel erklettern, Knicktore, Hauptturm.
 - China, Korea, Arabien, Persien, Indien, Afrika, Südostasien, Amerika: Baupläne liegen vor, viele Maße geschätzt. Vor dem Bauen je Gegend nachprüfen.
 - Städte auf der Karte feiner: Näher am neuen Schlachtbild, auch in den späteren Epochen.
@@ -129,6 +130,9 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
   2. Reiter werden unterwegs abgefangen: `kampfTick` (015) wertet jeden Feind unter 6 m als Kontakt, auch wenn er nicht das Ziel ist.
   3. Schützen halten gegen Speerträger viel zu lange stand, Drücken dauert allgemein zu lange (Moralwerte MV_* in 014).
   4. Wetter in der Freien Schlacht: normal → Schnee → normal lässt den Schnee liegen (098_freie_schlacht, `freiGel`).
+- **v535 (erledigt):** Voelkerwanderung im Reich, erster Teil
+- **v534 (erledigt):** Voelkerwanderung in der Schlacht, Frankreich und England im Mittelalter (freng_t)
+- **v533 (erledigt):** Grossmaechte, Thronfolge in Republiken
 - **v532 (erledigt):** Lageroptik, Tuerme, Mauerkampf und Enge (enge_t, lager_wand_t, turm_t)
 - **v531 (erledigt):** Schlachtstimmen eingebaut (rufe_t)
 - **v531 (erledigt):** x

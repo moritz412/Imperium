@@ -84,7 +84,7 @@ function epochChoices(done){const f=S.player,F=S.fac[f],P=F&&F.epPend;if(!P||!al
 function reformsHtml(){const f=S.player,T=refOf(f),es=Object.keys(REFORMS).map(Number).filter(e=>e<=ep());if(!es.length)return'';const c=refCost(),g=S.fac[f].gold;
   return`<h3>Reformen</h3><div class="list">${es.map(e=>REFORMS[e].map(r=>{const has=(T[e]||[]).includes(r.id);return`<button class="rcard" data-refnach="${e}:${r.id}"${has||g<c?' disabled':''}><b>${esc(r.n)} <span class="muted">${esc(EPOCHS[e].name)}</span></b><small>${esc(r.d)}, dauerhaft · ${has?'eingeführt':`Nachholen für ${c} Gold`}</small></button>`;}).join('')).join('')}</div>`;}
 
-function showEpochNews(done){showEpochNews0(()=>faithWaveChoice(()=>epochChoices(done)));}
+function showEpochNews(done){const los=()=>showEpochNews0(()=>faithWaveChoice(()=>epochChoices(done)));if(S.epochNews&&wertungZuerst(los))return;los();}
 // Glaube im neuen Zeitalter: welche eigenen Provinzen die Welle erfasst hat
 function faithNewsHtml(n){try{const F=n&&n.faith;if(!F)return'';const L=F.L||[],me=S.player;
   if(!L.length&&!F.wave)return`<h3>Glaube im neuen Zeitalter</h3><p class="note">Die Glaubenswellen dieser Zeit lassen dein Reich unberührt. Staatsglaube: ${esc(relName(facRel(me)))}.</p>`;
@@ -95,7 +95,7 @@ function faithNewsHtml(n){try{const F=n&&n.faith;if(!F)return'';const L=F.L||[],
 function faithWaveChoice(done){const f=S.player,F=S.fac[f],W=F&&F.relWave;if(!W||!alive(f)){if(F)F.relWave=null;done();return;}F.relWave=null;
   if(!W.old||facRel(f)===W.nr){done();return;}
   const nn=relName(W.nr),on=relName(W.old),pc=Math.round((W.sh||0.5)*100),cap=W.c!=null&&PROV_DEF[W.c]?PROV_DEF[W.c].name:'deiner Hauptstadt';
-  showModal(`${heroOr('ev_glaubenswelle',null,S.turn)}<p class="eyebrow" style="margin:0 0 6px">Epochenwechsel · Glaube</p><h2>${esc(nn)} erfasst dein Reich</h2>
+  showModal(`${heroOr(spaetKoepfe(f,ep())?'ev_glaubensbund':'ev_glaubenswelle',null,S.turn)}<p class="eyebrow" style="margin:0 0 6px">Epochenwechsel · Glaube</p><h2>${esc(nn)} erfasst dein Reich</h2>
     <p>Die Glaubenswelle des neuen Zeitalters hat ${esc(cap)} und ${pc} % deiner Orte erfasst. Dort gilt jetzt: ${esc(nn)}. Dein Staatsglaube ist bisher: ${esc(on)}.</p>
     <div class="list" style="margin-top:12px">
       <button class="rcard evopt" data-wave="go"><b>Dem neuen Glauben folgen</b><small>Staatsglaube wird ${esc(nn)}. Ordnung −1 für 4 Runden, während sich Kirche und Hof umstellen.</small></button>
@@ -116,7 +116,7 @@ function showEpochNews0(done){
   const E=EPOCHS[n.e],me=S.player;
   const names=n.provs.map(i=>PROV_DEF[i].name);
   const units=rolesNow().map(r=>unitStat(me,r).name).join(', ');
-  const body=`<div class="ephero" style="background-image:url('img/ep_${n.e}.webp')"></div><h2>${esc(E.name)}</h2><p class="sub">${fmtYear(S.year)} · Jahrhunderte sind vergangen</p>
+  const body=`<div class="ephero" style="background-image:url('img/ep_${n.e}.webp')"></div><h2>${esc(E.name)}</h2><p class="sub">${fmtYear(S.year)}${n.jahre>=20?` · ${n.jahre} Jahre sind vergangen`:''}</p>
   ${EP_INTRO[n.e]?`<div class="epintro"><p><b>Neu:</b> ${esc(EP_INTRO[n.e][0])}</p><p><b>Hilft dir:</b> ${esc(EP_INTRO[n.e][1])}</p><p><b>Achtung:</b> ${esc(EP_INTRO[n.e][2])}</p><p><b>Staatsform:</b> ${esc(staatsform(me))}, Verwaltung bis ${adminCap(me)} Orte ohne Abzug.</p></div>`:''}${(()=>{try{return epFocusHtml();}catch(e){return'';}})()}
   ${(()=>{let ob=0;for(const pi of provsOf(me))for(const k in S.prov[pi].b)if(bOld(S.prov[pi],k))ob++;let ou=0;try{ou=S.armies.filter(a=>a.f===me).reduce((s,a)=>s+a.units.filter(u=>uStat(me,u).old).length,0);}catch(e){}const L=[];if(ou)L.push(`${ou} veraltete Einheiten modernisieren (halber Preis)`);if(ob)L.push(`${ob} alte Bauten umbauen`);L.push('Die neue Geschichte deines Volkes beginnt');return`<h3>Für die Schonfrist</h3><ul class="eptodo">${L.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`;})()}
   ${n.thr?`<h3>Herrscherhaus</h3><p>${esc(n.thr.o)} ist im Alter von ${n.thr.oa} Jahren gestorben. ${n.thr.rg?`${esc(n.thr.n)} ist erst ${n.thr.a} Jahre alt, ein Regent führt die Geschäfte.`:`${esc(n.thr.n)} (${n.thr.a} Jahre) aus dem ${esc(hausN(n.thr.h))} besteigt den Thron.`}</p>`:''}

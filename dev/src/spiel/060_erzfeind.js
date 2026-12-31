@@ -82,7 +82,7 @@ function nemNewsHtml(n,f){const nm=esc(FACTIONS[f].name),R=dynOf(f).ruler;
     case'cap':return`<li class="good"><b>Du hast ${esc(PROV_DEF[n.t].name)} erobert.</b> Ein schwerer Schlag für ${nm}.</li>`;
     case'triumph':return`<li class="good"><b>Triumph! ${esc(FACTIONS[n.f].name)} ist besiegt.</b> Beute und Jubel: Gold und Ordnung +2 für 10 Runden.</li>`;}
   return'';}
-function showNemNews(cb){const N=S&&S.nem;const done=()=>showRankNews(cb);if(!N||!N.news||!N.news.length){done();return;}
+function showNemNews(cb){const N=S&&S.nem;const done=()=>showRankNews(cb);if(nachWechsel(2)&&N&&N.news&&N.news.every(n=>n.k==='intro')){done();return;}if(!N||!N.news||!N.news.length){done();return;}
   // Nach einem sauberen Start kommt zuerst die Geschichte, der Erzfeind stellt sich eine Runde später vor
   if(S.wsT!=null&&S.turn-S.wsT<=1&&N.news.every(n=>n.k==='intro')){done();return;}
   const f=N.f,list=N.news.splice(0),camp=list.find(n=>n.k==='camp');if(!f||!FACTIONS[f]){done();return;}

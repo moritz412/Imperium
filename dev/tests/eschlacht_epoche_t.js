@@ -38,9 +38,10 @@ const MIME = { '.json': 'application/json', '.mp3': 'audio/mpeg', '.webp': 'imag
     await p.waitForFunction(() => ESCH && ESCH.api && ESCH.api.phase === 'aufstellung', null, { timeout: 300000 });
     const u = await p.evaluate(() => ESCH.api.units.map(u => ({ s: u.side, n: u.name, p: u.def.pakId, a: +u.def.atk.toFixed(2), fig: u.np })));
     console.log(JSON.stringify(u));
-    ok('Epoche ' + e + ': eigene Seite mit Figuren der Zeit', u.filter(x => !x.s && !/^M|^N|^O|^S/.test(x.p)).every(x => /^(Hastati|Triarii)/.test(x.n)), u.filter(x => !x.s).map(x => x.p).join(' '));
+    ok('Epoche ' + e + ': eigene Seite mit Figuren der Zeit', u.filter(x => !x.s && !/^[MNOSRG]/.test(x.p)).every(x => /^(Hastati|Triarii)/.test(x.n)), u.filter(x => !x.s).map(x => x.p).join(' '));
+    const neu = Math.max(...u.filter(x => !x.s && !/^(Hastati|Triarii)/.test(x.n) && /comitat|knecht|grenadier/.test(x.p)).map(x => x.a));   // Schwertfußvolk der Zeit (die Geschütze stehen vorn in der Liste)
     const at = n => (u.find(x => !x.s && x.n.startsWith(n)) || {}).a;
-    ok('Epoche ' + e + ': alte Hastati schwächer als Schwertkämpfer der Zeit', at('Hastati') < u[0].a, at('Hastati') + ' < ' + u[0].a);
+    ok('Epoche ' + e + ': alte Hastati schwächer als Schwertkämpfer der Zeit', at('Hastati') < neu, at('Hastati') + ' < ' + neu);
     await p.screenshot({ path: 'shot/eschlacht_epoche' + e + '.png' }).catch(() => {});
     await p.evaluate(() => { ESCH.api.start(); ESCH.api.tempo(4); });
     await p.waitForFunction(() => ESCH.api.zeit > 30, null, { timeout: 300000 });

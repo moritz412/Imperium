@@ -191,7 +191,7 @@ function budgetGroupsHtml(f,I){const fm=v=>Math.round(v).toLocaleString('de-DE')
   for(const[ic,n,rows]of G){const R=rows.filter(r=>Math.round(r[1]));const v=gsum[n]!=null?gsum[n]:R.reduce((s,r)=>s+r[1],0);if(!R.length&&!Math.round(v))continue;
     h+=`<details class="bgrp"><summary><span>${ic} ${n}</span><b style="color:${col(v)}">${sg(v)}</b></summary>${R.map(r=>`<div class="brow"><span>${esc(r[0])}</span><span style="color:${col(r[1])}">${sg(r[1])}</span></div>`).join('')}</details>`;}
   return h+`<div class="bgrp btot"><span><b>Bilanz</b></span><b style="color:${col(I.net)}">${sg(I.net)}</b></div></div><p class="note">Tippe auf eine Gruppe für die einzelnen Posten.</p>`;}
-function addLog(text,p,k,w){S.logN=(S.logN||0)+1;const e={y:S.year,t:text,p:!!p,k:k||'info',n:S.logN};if(p)e.w=w||S.player;S.log.push(e);if(p&&e.w===S.player)try{ratVoiceLog(text,k);}catch(er){}const cap=S.mp?260:120;if(S.log.length>cap)S.log.splice(0,S.log.length-cap);}
+function addLog(text,p,k,w){S.logN=(S.logN||0)+1;const e={y:S.year,t:mzText(text),p:!!p,k:k||'info',n:S.logN};if(p)e.w=w||S.player;S.log.push(e);if(p&&e.w===S.player)try{ratVoiceLog(text,k);}catch(er){}const cap=S.mp?260:120;if(S.log.length>cap)S.log.splice(0,S.log.length-cap);}
 let REKR=null;   // v415: das Heer, dessen Feldherr gerade aushebt
 function recruit(f,pi,role,v){
   if(!S.armies.some(x=>x.f===f&&x.p===pi&&x.units.length<armyMax(f))&&!canNewArmy(f))return null;

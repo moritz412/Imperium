@@ -1,6 +1,6 @@
 // Ein abgefallenes Volk (Völkermosaik, pk2.c0) nimmt Namen und Häuser seiner Kultur, nicht die des Mutterreichs
 function fremdCul(f){const F=S&&S.fac[f];return!!(F&&F.culO&&F.pk2&&F.pk2.c0);}
-function vnPool(f,e){const L=VN[facPid(f)];if(!L||fremdCul(f))return null;e=e==null?ep():e;return L.find(x=>e>=x.e[0]&&e<=x.e[1])||null;}
+function vnPool(f,e){const L=VN[facPid(f)];if(!L||fremdCul(f))return null;e=e==null?ep():e;return L.find(x=>e>=x.e[0]&&e<=x.e[1]&&!(x.frei&&S&&S.scen))||null;}
 // Ostasien, Suedostasien: Heerfuehrer und Beamte mit eigenem Familiennamen (nicht dem des Herrscherhauses) statt beruehmter Personen aus anderen Jahrhunderten
 const ASS={cn0:'Meng,Wang,Bai,Li,Tian,Zhao,Wei,Gongsun,Sima,Zhang,Guo,Pang,Yue,Ying',cn1:'Wang,Xie,Huan,Yin,Cui,Lu,Yuan,Liu,Shen,Tan,Zhu,Xiahou',cn2:'Zhao,Li,Yang,Wang,Han,Zhang,Liu,Cao,Pan,Di,Shi,Chen,Guo,Meng',cn3:'Wang,Yang,Li,Yu,Xu,Zhang,Liu,Chen,Hu,Qi,Shen,Ma,Tang,Lin',cn4:'Zhang,Yue,Yang,Sun,Lin,Chen,Fuca,Niohuru,Guwalgiya,Li,Zeng,Luo,Wang,Liu',
  jp0:'Soga no,Mononobe no,Ōtomo no,Kose no,Ki no,Abe no,Nakatomi no,Hata no',jp2:'Taira no,Minamoto no,Fujiwara no,Tachibana no,Sakanoue no,Ki no,Abe no,Sugawara no',jp3:'Honda,Sakai,Naoe,Yamagata,Baba,Shibata,Kakizaki,Sue,Naitō,Miyoshi,Hosokawa,Matsuda,Asahina,Amago',jp4:'Matsudaira,Ii,Sakai,Honda,Mizuno,Abe,Kuroda,Hotta,Saigō,Ōkubo,Katsura,Murata,Tanuma,Inoue',
@@ -43,7 +43,7 @@ function surSync(f,D){const c=facCul(f);if(!['japanisch','chinesisch','koreanisc
 // In Geschichten keine Namen aus der laufenden Geschichte (Gegner, Feldherren, Held) für Familienmitglieder
 let SCEN_NM=null;function scenNameBad(n){try{if(!S||!S.scen||!n)return false;if(!SCEN_NM||SCEN_NM.id!==S.scen.id)SCEN_NM={id:S.scen.id,t:JSON.stringify(SCEN[S.scen.id]||{})};const g=String(n).split(' ').pop();return SCEN_NM.t.includes(n)||(g.length>3&&SCEN_NM.t.includes(g));}catch(e){return false;}}
 function cGiven(f,sex,e){for(let k=0;k<12;k++){const n=cGiven0(f,sex,e);if(!scenNameBad(n)||k===11)return n;}}
-function cGiven0(f,sex,e){if(!vnPool(f,e)){const c=facCul(f),X=(c==='japanisch'||c==='chinesisch'||c==='koreanisch'||c==='suedostasiatisch')?asiaName(f,c,sex,e):null;if(X)return X;}const P=cpool(f,e);if(!P)return null;return rnd1x(sex==='f'?P.f:P.m);}
+function cGiven0(f,sex,e){if(!vnPool(f,e)){const c=facCul(f),X=(c==='japanisch'||c==='chinesisch'||c==='koreanisch'||c==='suedostasiatisch')?asiaName(f,c,sex,e):null;if(X)return X;}const P=cpool(f,e);if(!P)return null;return rnd1x(sex==='f'?P.f:P.k||P.m);}
 // v220 (30.10.): Neue Schlacht: Kriegselefanten mit Treiber (Trampeln, Furcht, Panik), Umgebung (Felsen, Gehöft, Rundhäuser) als Hindernisse.
 // keine zwei gleichen Namen im Reich, kein General mit dem Namen des Herrschers
 function nmDoppelt(f,n){try{const F=S.fac[f],v=n.split(' ')[0];if(F.dyn&&F.dyn.ruler&&F.dyn.ruler.n.split(' ')[0]===v)return true;if(S.armies.some(a=>a.f===f&&a.gen&&(a.gen.n===n||a.gen.n.split(' ')[0]===v&&Math.random()<.7)))return true;return Object.values(F.hof||{}).some(m=>m&&m.n===n);}catch(e){return false;}}
@@ -130,7 +130,7 @@ function dynOf(f){const F=S.fac[f];if(!F)return null;if(!F.dyn){const r=newPerso
     const nk=f===S.player?1+Math.floor(Math.random()*2):Math.floor(Math.random()*3);for(let i=0;i<nk;i++){const k=newPerson(Math.random()<0.5?'m':'f',2+Math.floor(Math.random()*14));if(k.age>=16)adultTraits(k);D.kids.push(k);}}
   D.kin=[];for(let i=0,n=1+Math.floor(Math.random()*2);i<n;i++){const k=newPerson(Math.random()<0.7?'m':'f',Math.max(18,r.age-8+Math.floor(Math.random()*12)));adultTraits(k);k.rel=rnd1x(['Bruder','Vetter','Neffe']);if(k.sex==='f')k.rel=rnd1x(['Schwester','Base','Nichte']);D.kin.push(k);}
   {const h=cHouse(f);if((satrapOf(f)||habOf(f))&&!hausListe(f)&&!(VN_H[ep()]||{})[facPid(f)])D.house=rnd1x(houseList(f)[ep()]);else if(h)D.house=h;}{const used=new Set();[r,r.sp,...D.kids,...D.kin].forEach(p=>{if(!p)return;for(let t=0;t<4;t++){orName(p,f);if(p===r.sp)einheirat(p,f);if(!used.has(p.n))break;}used.add(p.n);});}
-  {const q=ep()===0&&!S.scen&&S.turn<=1&&VN_R[facPid(f)];if(q){r.n=q[0];r.sex='m';r.age=q[1];r.face=r.face||0;D.kids=D.kids.filter(k=>k.age<q[1]-16);if(r.sp&&r.sp.sex==='m'){r.sp.sex='f';orName(r.sp,f);}}}
+  {const q=ep()===0&&!S.scen&&S.turn<=1&&VN_R[facPid(f)];if(q){r.n=q[0];r.sex='m';r.age=q[1];r.face=r.face||0;D.kids=D.kids.filter(k=>k.age<q[1]-16);if(r.sp&&r.sp.sex==='m'){r.sp.sex='f';orName(r.sp,f);einheirat(r.sp,f);}}}
   F.dyn=D;}if(!F.dyn.kin){const r=F.dyn.ruler,k=orName(newPerson('m',Math.max(18,r.age-6)),f);adultTraits(k);k.rel=rnd1x(['Bruder','Vetter','Neffe']);F.dyn.kin=[k];}return F.dyn;}
 function dynHeir(f){const D=dynOf(f);if(!D)return null;let h=D.kids.find(k=>k.id===D.heir);if(!h){const ks=[...D.kids].sort((a,b)=>b.age-a.age);h=ks[0]||null;}return h;}
 function rulerSum(f,k){if(!S||!S.fac[f]||!S.fac[f].dyn)return 0;const D=S.fac[f].dyn;let s=0;for(const t of D.ruler.tr){const T=RUL_TRAITS[t];if(T&&T.fx[k])s+=T.fx[k];}if(D.regent){const q=D.rg&&D.rg.k;if(k==='tax')s-=q==='mutter'?0.05:q==='kanzler'?0:0.1;if(k==='atk'&&q==='onkel')s+=0.05;}return s;}
@@ -164,8 +164,8 @@ function succeed(f,why){if(!S.fac[f]||!S.fac[f].alive)return;const D=dynOf(f),me
   if(h){D.kids=D.kids.filter(k=>k.id!==h.id);sib();D.kids=[];D.heir=null;
     // Geschwister bleiben am Hof (ältere Kinder des alten Herrschers)
     D.ruler=h;D.since=S.turn;
-    if(me)try{chronAdd('ruler',h.age<16?`${bnN(old)} stirbt; der junge ${h.n} erbt den Thron, ein Regent führt die Geschäfte`:`${bnN(old)} stirbt; ${h.n} besteigt den Thron`);}catch(e){}
-    if(h.age<16){D.regent=1;addMod(f,'order',-1,4,'Regentschaft');if(me)addLog(`${old.n} ist gestorben. ${h.n} (${h.age} Jahre) erbt den Thron; bis zur Volljährigkeit führt ein Regent die Geschäfte (Steuern −10 %).`,true,'bad');}
+    if(me)try{chronAdd('ruler',h.age<16?`${bnN(old)} stirbt; der junge ${h.n} folgt nach, ein Regent führt die Geschäfte`:`${bnN(old)} stirbt; ${h.n} ${ratWahl(f)?'wird gewählt':'besteigt den Thron'}`);}catch(e){}
+    if(h.age<16){D.regent=1;addMod(f,'order',-1,4,'Regentschaft');if(me)addLog(`${old.n} ist gestorben. ${h.n} (${h.age} Jahre) folgt nach; bis zur Volljährigkeit führt ein Regent die Geschäfte (Steuern −10 %).`,true,'bad');}
     else{addMod(f,'order',-1,3,'Thronwechsel');if(me)addLog(`${old.n} ist gestorben. ${h.n} besteigt den Thron von ${nm}.`,true,'bad');}
   }else if(!me&&Math.random()<0.7){const r=orName(newPerson(Math.random()<0.85?'m':'f',28+Math.floor(Math.random()*16)),f);adultTraits(r);D.ruler=r;D.since=S.turn;D.heir=null;addMod(f,'order',-1,3,'Thronwechsel');
   }else{

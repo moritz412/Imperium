@@ -84,7 +84,7 @@ function endTurn(){try{if(KIT_ON&&S&&ep()<4&&S.epochTurn!=null&&S.turn>=S.epochT
 }
 
 // Dialoge
-function showModal(html,buttons){try{const rb=document.getElementById('ratSay');if(rb)rb.hidden=true;}catch(e){}
+function showModal(html,buttons){try{html=mzText(html);}catch(e){}try{const rb=document.getElementById('ratSay');if(rb)rb.hidden=true;}catch(e){}
   const d=$('#dialog');d.classList.remove('wide','bookdlg');
   // Schließen nur noch über ✕ oben rechts: reine Schließen-Knöpfe fallen weg, ihre Aktion übernimmt das ✕
   let xFn=null,xCut=false;const vis=(buttons||[]).map((b,i)=>[b,i]).filter(([b])=>{if(b&&b.keep!==true&&!b.cancel&&/^(Schließen|Fertig)$/.test(b.label||'')){xCut=true;if(b.fn)xFn=b.fn;return false;}return true;});

@@ -61,10 +61,11 @@ function kName(K){K=typeof K==='string'?KINGDOM[K]:K;if(K.id.startsWith('k_'))re
 const RANK_N=[['Fürst','Fürstin'],['Herzog','Herzogin'],['König','Königin'],['Kaiser','Kaiserin']],RANK_REALM=['Fürstentum','Herzogtum','Königreich','Kaiserreich'],RANK_ICO=['◇','◆','♛','♚'];
 // Herrschertitel und Reichsformen je Kulturkreis und Epoche (vier Rangstufen). „Kaiser“ in Europa nur für Rom-, Byzanz- und Reichsnachfolger
 const EMP_PID=new Set(['westrom','ostrom','byzanz','rhomaeer','hrr','habsburg','oesterreich','frankreich_kaiser','russland']);
-const TITLE_FEM={Fürst:'Fürstin',Herzog:'Herzogin',König:'Königin',Kaiser:'Kaiserin',Großkönig:'Großkönigin',Großfürst:'Großfürstin',Zar:'Zarin',Basileus:'Basilissa',Imperator:'Imperatrix',Sultan:'Sultanin',Khan:'Khatun',Khagan:'Khatun',Großkhan:'Khatun',Qore:'Kandake',Pharao:'Pharaonin',Signore:'Signora',Hochkönig:'Hochkönigin',Emir:'Emira',Despot:'Despotin',Woiwode:'Woiwodin',Großherzog:'Großherzogin',Markgraf:'Markgräfin',Kurfürst:'Kurfürstin',Graf:'Gräfin',Negus:'Nigist','Negus Nagast':'Negiste Negestat',Raja:'Rani',Maharaja:'Maharani',Wang:'Yeowang',Daimyō:'Onna-Daimyō',Vua:'Nữ vương','Hoàng đế':'Nữ hoàng đế'};
+const TITLE_FEM={Augustus:'Augusta',Fürst:'Fürstin',Herzog:'Herzogin',König:'Königin',Kaiser:'Kaiserin',Großkönig:'Großkönigin',Großfürst:'Großfürstin',Zar:'Zarin',Basileus:'Basilissa',Imperator:'Imperatrix',Sultan:'Sultanin',Khan:'Khatun',Khagan:'Khatun',Großkhan:'Khatun',Qore:'Kandake',Pharao:'Pharaonin',Signore:'Signora',Hochkönig:'Hochkönigin',Emir:'Emira',Despot:'Despotin',Woiwode:'Woiwodin',Großherzog:'Großherzogin',Markgraf:'Markgräfin',Kurfürst:'Kurfürstin',Graf:'Gräfin',Negus:'Nigist','Negus Nagast':'Negiste Negestat',Raja:'Rani',Maharaja:'Maharani',Wang:'Yeowang',Daimyō:'Onna-Daimyō',Vua:'Nữ vương','Hoàng đế':'Nữ hoàng đế'};
 function titleSet(f){const e=ep(),cu=facCul(f),pid=facPid(f),F=S&&S.fac[f],rel=(()=>{try{return facRel(f);}catch(x){return null;}})(),isl=rel==='islam',emp=EMP_PID.has(pid)||!!(F&&F.emp);
   const T=(n,r)=>({n,r});const EUR=['Fürstentum','Herzogtum','Königreich','Großreich'];
   if(S&&S.scen&&f===S.player){const q={tzitzi:['Irecha','Reich der Purépecha'],amanirenas:['Kandake','Königreich Kusch'],askia:['Askia','Reich Songhai']}[S.scen.id];if(q)return T([q[0],q[0],q[0],q[0]],[q[1],q[1],q[1],q[1]]);}
+  if(kaiserE1(f))return T(['Augustus','Augustus','Augustus','Augustus'],['Kaiserreich','Kaiserreich','Kaiserreich','Imperium']);
   // Neue Welt
   if(cu==='indigen'){{const _a=amkTitle(f,pid);if(_a)return T(_a[0],_a[1]);}if(['azteken'].includes(pid))return T(['Tecuhtli','Tlatoani','Tlatoani','Huey Tlatoani'],['Altepetl','Stadtstaat','Königreich','Dreibund']);
     if(pid==='maya')return T(['Batab','Ajaw','Ajaw',"K'uhul Ajaw"],['Batabil','Stadtstaat','Königreich','Großreich']);
@@ -104,6 +105,7 @@ function titleSet(f){const e=ep(),cu=facCul(f),pid=facPid(f),F=S&&S.fac[f],rel=(
     if(e<=1||pid==='heian'||pid==='yamato')return T(['Uji-Oberhaupt','Ōkimi','Tennō','Tennō'],['Uji-Land','Kuni','Kaiserhof','Kaiserreich']);
     if(S&&(S.shogun===f&&F&&F.shogun||(['shogunat','tokugawa'].includes(pid)&&(!S.shogun||S.shogun===f))))return T(['Shōgun','Shōgun','Shōgun','Shōgun'],['Shogunat','Shogunat','Shogunat','Shogunat']);
     return T(['Kokujin','Daimyō','Daimyō','Shōgun'],['Herrschaft','Han','Daimyat','Shogunat']);}
+  if(cu==='koreanisch'&&e===1&&spFrei())return T(['Wang','Wang','Wang','Taewang'],['Königreich','Königreich','Königreich','Großkönigreich']);
   if(cu==='koreanisch')return T(['Hojok','Wang','Wang','Wang'],['Herrschaft','Königreich','Königreich','Großkönigreich']);
   if(cu==='suedostasiatisch'){if(['aulac','daiviet','tayson','nguyen'].includes(pid))return T(['Hầu','Vương','Vua','Hoàng đế'],['Lehen','Fürstentum','Königreich','Kaiserreich']);
     if((isl&&e>=2)||['malakka_s','aceh_s','demak','brunei_s','johor'].includes(pid))return T(['Sultan','Sultan','Sultan','Sultan'],['Sultanat','Sultanat','Sultanat','Großsultanat']);
@@ -117,6 +119,7 @@ function titleSet(f){const e=ep(),cu=facCul(f),pid=facPid(f),F=S&&S.fac[f],rel=(
     if(e>=3)return T(['Mirza','Beg','Khan','Khan'],['Ulus','Beglik','Khanat','Großkhanat']);
     return T(['Beg','Khan','Khagan','Großkhan'],['Ulus','Khanat','Khaganat','Großkhanat']);}
   // Orient
+  if(pid==='sassaniden'&&e===1&&spFrei())return T(['Schahanschah','Schahanschah','Schahanschah','Schahanschah'],['Reich der Arier','Reich der Arier','Reich der Arier','Reich der Arier']);
   if(['sassaniden','parther','safawiden','perser'].includes(pid)){if(e<=1)return T(['Marzban','König','Schah','Schahanschah'],['Marzbanat','Königreich','Schahreich','Reich der Arier']);return T(['Khan','Beglerbeg','Schah','Schahanschah'],['Khanat','Beglerbegtum','Schahreich','Großreich']);}
   if(pid==='bulgaren')return T(['Bojar','Knjas','Zar','Zar'],['Bojarengut','Fürstentum','Zarentum','Zarentum']);
   if(e===0&&pid==='seleukiden')return T(['Strategos','Satrap','Basileus','Basileus Megas'],['Strategie','Satrapie','Königreich','Großreich']);
@@ -171,10 +174,10 @@ function titlesOf(f){const T=S&&S.titles;if(!T)return{r:[],k:[]};return{r:Object
 function calcRank(f){const t=titlesOf(f);return t.k.length>=2||(t.k.length>=1&&t.r.length>=6)?3:t.k.length>=1?2:t.r.length>=1?1:0;}
 function facRank(f){if(!S||!S.titles)return 0;if(!S.rk)S.rk={};if(S.rk[f]==null)S.rk[f]=calcRank(f);return S.rk[f];}
 function rankName(f,r){const D=S.fac[f]&&S.fac[f].dyn,fem=!!(D&&D.ruler&&D.ruler.sex==='f'),k=r==null?facRank(f):r;try{const t=titleSet(f).n[k];return fem?(TITLE_FEM[t]||t):t;}catch(e){return RANK_N[k][fem?1:0];}}
-function mainTitle(f){const t=titlesOf(f),r=facRank(f);
-  if(r>=2){const ks=t.k.map(x=>KINGDOM[x]).sort((a,b)=>b.r.length-a.r.length);return r===3?`${rankName(f)} von ${ks.map(kName).slice(0,2).join(' und ')}`:`${rankName(f)} von ${kName(ks[0])}`;}
-  if(r===1){const R=t.r.map(x=>REG[x]).sort((a,b)=>b.provs.length-a.provs.length)[0];return`${rankName(f)} von ${R.name}`;}
-  return`${rankName(f)} von ${FACTIONS[f].name}`;}
+function mainTitle(f){if(kaiserE1(f))return`${rankName(f)} ${facPid(f)==='rom'?'des Römischen Reichs':facPid(f)==='westrom'?'im Westen':'im Osten'}`;const t=titlesOf(f),r=facRank(f);
+  if(r>=2){const ks=t.k.map(x=>KINGDOM[x]).sort((a,b)=>b.r.length-a.r.length);return r===3?`${rankName(f)} von ${ks.map(kName).slice(0,2).join(' und ')}`:`${rankName(f)} ${dessen(kName(ks[0]))}`;}
+  if(r===1){const R=t.r.map(x=>REG[x]).sort((a,b)=>b.provs.length-a.provs.length)[0];return`${rankName(f)} ${dessen(R.name)}`;}
+  return`${rankName(f)} ${dessen(FACTIONS[f].name)}`;}
 function armyCount(f){return S.armies.filter(a=>a.f===f&&a.units.length).length;}
 function armyCap(f){return 4+RANK_FX[facRank(f)].acap+Math.floor(provsOf(f).length/6)+minSum(f,'acap');}
 function canNewArmy(f){return isHumanP(f)||armyCount(f)<armyCap(f);}
@@ -211,7 +214,7 @@ function titlesHtml(){const f=S.player,r=facRank(f),t=titlesOf(f),cap=armyCap(f)
   if(rows.length)h+=`<div class="reglist">${rows.slice(0,6).map(x=>x.html).join('')}</div><details class="mehr"><summary>So steigst du auf</summary><p class="note">Zahl = gehaltene Herzogtümer von den nötigen für die Krone. Ein Herzogtum erhältst du ab 60 % der Orte einer Provinz.</p>`;
   h+=`${rows.length?'':'<details class="mehr"><summary>So steigst du auf</summary>'}<p class="note"><b>Aufstieg:</b> ${rankName(f,1)}: eine Provinz zu 60 % halten → +1 Heer. ${rankName(f,2)}: Mehrheit der Herzogtümer eines Königreichs → +2 Heere, Amt Diplomat. ${rankName(f,3)}: zwei Kronen (oder eine Krone und sechs Herzogtümer) → +4 Heere, Amt Heermeister, Steuern +5 %. Dazu kommt je sechs Orte ein weiteres Heer.</p></details>`;
   return h;}
-function showRankNews(cb){const N=S.rankNews;if(!N){cb&&cb();return;}S.rankNews=null;const f=S.player,up=N.to>N.from;
+function showRankNews(cb){const N=S.rankNews;if(!N||nachWechsel(1)){cb&&cb();return;}S.rankNews=null;const f=S.player,up=N.to>N.from;
   showModal(`<div class="rankup ${up?'up':'down'}"><span class="rkcrown big">${RANK_ICO[N.to]}</span><h2>${up?'Aufstieg':'Abstieg'}: ${esc(mainTitle(f))}</h2>
     <p>${up?`Dein Reich gilt nun als ${realmName(f,N.to)}.`:`Dein Reich gilt nur noch als ${realmName(f,N.to)}.`}</p><p class="note">${RANK_FX[N.to].txt}. Heere im Feld: ${armyCount(f)} von ${armyCap(f)}.</p></div>`,
     [{label:'Weiter',cls:'primary',fn:()=>cb&&cb()}]);AUDIO.sfx(up?'win':'lose');}
