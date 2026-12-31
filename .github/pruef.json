@@ -1,0 +1,1 @@
+[{"n": "m1", "c": "SATZ=volk EP=2 N=32 PAARE=rom2-rom2alt,byzanz-byzalt node -r ./cloud.js rollen_mess.js"}, {"n": "m2", "c": "SATZ=volk EP=2 N=32 PAARE=rom2-ungarn node -r ./cloud.js rollen_mess.js"}, {"n": "m3", "c": "EP=1 SATZ=volk EP=2 N=32 PAARE=rom-westgoten node -r ./cloud.js rollen_mess.js"}]
