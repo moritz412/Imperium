@@ -1,0 +1,15 @@
+PASS Epoche 1 freigegeben  {"g":true,"g3":false,"eps":["sword:1","spear:1","missile:1","cav:1","art:1","sword:0"]}
+[{"s":0,"n":"Onager","p":"G0_mann","a":3.15,"fig":12},{"s":0,"n":"Comitatenses","p":"R1_comitat","a":11.55,"fig":40},{"s":0,"n":"Limitanei","p":"R1_speer","a":8.4,"fig":40},{"s":0,"n":"Sagittarii","p":"M3_toxotes","a":6.3,"fig":33},{"s":0,"n":"Catafractarii","p":"M3_kataphrakt","a":12.6,"fig":20},{"s":0,"n":"Hastati","p":"A1_hastatus","a":10.04,"fig":40},{"s":0,"n":"Leibwache des Appius Aemilius","p":"M3_kataphrakt","a":19.2,"fig":20},{"s":0,"n":"Triarii","p":"A1_triarius","a":7.3,"fig":40},{"s":1,"n":"Miliz","p":"A1_triarius","a":8.03,"fig":40},{"s":1,"n":"Schützen","p":"A1_veles","a":6.02,"fig":33},{"s":1,"n":"Garnison I","p":"R1_speer","a":7.14,"fig":31},{"s":1,"n":"Garnison II","p":"R1_speer","a":7.14,"fig":31},{"s":1,"n":"Leibwache des Servius Claudius","p":"M3_kataphrakt","a":19.2,"fig":20}]
+PASS Epoche 1: eigene Seite mit Figuren der Zeit  G0_mann R1_comitat R1_speer M3_toxotes M3_kataphrakt A1_hastatus M3_kataphrakt A1_triarius
+PASS Epoche 1: alte Hastati schwächer als Schwertkämpfer der Zeit  10.04 < 11.55
+PASS Epoche 1: 30 s Schlacht ohne Fehler
+PASS Epoche 1: Abbau
+PASS Epoche 2 freigegeben  {"g":true,"g3":false,"eps":["sword:2","spear:2","missile:2","cav:2","art:2","sword:0"]}
+[{"s":0,"n":"Bliden","p":"G2_mann","a":3,"fig":12},{"s":0,"n":"Schwertknechte","p":"M2_knecht","a":11.02,"fig":40},{"s":0,"n":"Lanzenknechte","p":"M2_sergeant","a":8.02,"fig":40},{"s":0,"n":"Fußschützen","p":"M2_langbogen","a":6.01,"fig":33},{"s":0,"n":"Lehnsreiter","p":"M2_ritter","a":12.02,"fig":20},{"s":0,"n":"Hastati","p":"A1_hastatus","a":9.14,"fig":40},{"s":0,"n":"Leibwache des Andrea Orsini","p":"M2_ritter","a":19.2,"fig":20},{"s":0,"n":"Triarii","p":"A1_triarius","a":6.64,"fig":40},{"s":1,"n":"Miliz","p":"A1_triarius","a":7.84,"fig":40},{"s":1,"n":"Schützen","p":"A1_veles","a":5.88,"fig":33},{"s":1,"n":"Garnison I","p":"M2_sergeant","a":6.82,"fig":31},{"s":1,"n":"Garnison II","p":"M2_sergeant","a":6.82,"fig":31},{"s":1,"n":"Leibwache des Marco Dandolo","p":"M2_ritter","a":19.2,"fig":20}]
+PASS Epoche 2: eigene Seite mit Figuren der Zeit  G2_mann M2_knecht M2_sergeant M2_langbogen M2_ritter A1_hastatus M2_ritter A1_triarius
+PASS Epoche 2: alte Hastati schwächer als Schwertkämpfer der Zeit  9.14 < 11.02
+PASS Epoche 2: 30 s Schlacht ohne Fehler
+PASS Epoche 2: Abbau
+PASS keine Seitenfehler
+11/11 279 s
+ENDE 0 nach 281 s
