@@ -64,7 +64,7 @@ function einheirat(p,f){try{const c=facCul(f),e=ep(),s=vnPool(f,e)?'':asiaSur(f,
   if(L&&L.length)p.n=rnd1x(L)+p.n.slice(s.length);}catch(x){console.warn('Namen Einheirat',x);}return p;}
 function weltNamen(){for(const f in S.fac){const F=S.fac[f];if(f==='horde'||!F||!F.alive)continue;let V=null;try{V=namenVorrat(f);}catch(e){}if(!V||!V.m.length||!V.f.length)continue;
     const D=F.dyn,da=new Set(),c=facCul(f),sur=D&&['chinesisch','koreanisch','japanisch','suedostasiatisch'].includes(c)&&!vnPool(f)?asiaSur(f,c):'';
-    const neu=(p,sx,ein)=>{if(!p||p.from&&p.from!==f)return;const gut=namePasst(p.n,sx==='f'?V.f:V.m)&&!da.has(p.n)&&(!sur||(ein?!p.n.startsWith(sur+' '):p.n.startsWith(sur+' ')));
+    const neu=(p,sx,ein)=>{if(!p||p.from&&p.from!==f)return;const gut=(sur||c!=='japanisch'||vnPool(f)||!/ /.test(p.n))&&namePasst(p.n,sx==='f'?V.f:V.m)&&!da.has(p.n)&&(!sur||(ein?!p.n.startsWith(sur+' '):p.n.startsWith(sur+' ')));
       for(let k=0;!gut&&k<8;k++){const q=orName({sex:sx,e:ep(),n:''},f);if(ein)einheirat(q,f);p.n=q.n;if(!da.has(p.n))break;}da.add(p.n);};
     if(D&&D.ruler){da.add(D.ruler.n);const g=x=>x.sex==='f'?'m':'f';if(D.ruler.sp)neu(D.ruler.sp,D.ruler.sp.sex||g(D.ruler),true);for(const p of[...(D.kids||[]),...(D.kin||[])]){neu(p,p.sex);if(p.sp)neu(p.sp,p.sp.sex||g(p),true);}for(const p of D.dead||[])neu(p,p.sex||'m');}
     for(const a of S.armies)if(a.f===f&&a.gen&&!a.gen.leg&&!a.hero&&!namePasst(a.gen.n,V.m)){const n=cFull(f);if(n)a.gen.n=n;}}}

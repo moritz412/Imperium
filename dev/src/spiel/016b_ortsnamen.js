@@ -351,7 +351,7 @@ rio;;3 Rio de Janeiro`;
 const REG_T=`inseln;2 Sizilien und Sardinien
 africa;2 Ifriqiya,3 Tunis und Tripolis
 maur;2 Maghreb,3 Marokko und Algier
-levante;0 Syrien und Phönikien,3 Levante
+levante;0 Syrien und Phönikien,2 Syrien,3 Levante
 kleinasien;3 Westanatolien
 anatolien;0 Östliches Kleinasien,2 Anatolien
 hellas;2 Griechenland
