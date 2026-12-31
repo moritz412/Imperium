@@ -29,7 +29,7 @@ const TYPEN=(process.env.TYPEN||'castrum,wagenburg,palisade,jurten,schanze,redou
     return{i:u.i,n:W.tuerme.length,x:W.tuerme[0].x,z:W.tuerme[0].z};});
   ok('Palisadenlager hat Türme',r.n>=2,r);
   await p.evaluate(([x,z])=>SCHLACHT.kamera(0,.75,60,x,z),[r.x,r.z]);await p.waitForTimeout(2500);
-  r=await p.evaluate(i=>{const S=SCHLACHT,W=S.feldwerk,T=W.tuerme[0],U=S._figuren.U;S.waehle(i);const q=S.bildPos(T.x,T.z,5.2);S._tippen(q[0],q[1]);
+  r=await p.evaluate(i=>{const S=SCHLACHT,W=S.feldwerk,T=W.tuerme[0],U=S._figuren.U;S.waehle([i]);const q=S.bildPos(T.x,T.z,5.2);S._tippen(q[0],q[1]);
     return{u:T.u,i,mann:T.m.length,oben:T.m.filter(id=>W.tY[id]>3).length,q};},r.i);
   ok('Tipp auf den Turm: Schützen oben',r.u===r.i&&r.oben>=4,r);await bild('turm_besetzt',null);
   /* Schlacht: Computer besetzt von selbst, Männer klettern sichtbar, Turm fällt */
