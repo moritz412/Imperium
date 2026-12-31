@@ -1,0 +1,110 @@
+PASS Geladen, Spielobjekt vorhanden
+PASS Startseite: 4 Regionen, Kampanien wählbar, Cremona gegründet  {"st":{"offen":true,"orte":4},"gesperrt":true,"zu":true}
+PASS Landstraße beim Start, Hütte ohne Straße abgelehnt  38 Felder, Hier fehlt eine Straße vor der Tür
+PASS 11 Gebäude gebaut
+PASS Belegtes Feld wird abgelehnt  Hier steht schon etwas
+PASS Wald wird abgelehnt  Hier steht Wald
+PASS Hütte per Ziehen: erst Bauplan (drehbar), dann ✓ baut  87 → Plan 87 → 88 {"t":"huette","x":17,"z":26,"dreh":1,"eigen":true,"gueltig":true}
+PASS Rückgängig nimmt den Bau zurück und erstattet die Baustoffe  {"n0":88,"n1":89,"n2":88,"kost":12,"erst":true}
+  Verlauf (Monat/Einwohner/Brot/Getreide/Ziegel/Stimmung): 3/15/19/100/7/70  6/30/23/91/11/73  9/40/25/114/2/77  12/40/25/105/8/81  15/42/25/96/4/82  18/43/24/87/0/83  21/50/22/110/6/83  24/55/19/101/2/83
+PASS Einwohner wachsen  Einwohner 55
+PASS Brotkette liefert  Brot max 25
+PASS Ziegelkette liefert
+PASS Senatsaufträge schreiten fort  Auftrag 3, Casas 3
+PASS Keine Hungersnot am Ende
+PASS Gebäudefenster zeigt Kette
+PASS Tippen auf leeres Feld schließt Fenster
+PASS Spielstand gespeichert (Jahreszeitwechsel)  89 Gebäude
+PASS Straße per Ziehen gelegt  75 → 79
+PASS Straße per Ziehen entfernt  79 → 74
+PASS Gebäudemodelle geladen
+PASS Betrieb ohne Häuser in Laufweite bekommt keine Arbeiter  Keine Häuser in Laufweite
+PASS Arbeiter kommen aus Häusern (Laufwege)  7 Betriebe mit Herkunft
+PASS Läufer sind unterwegs  27 Figuren
+PASS Umland: 61 Hex-Felder, Stadt in der Mitte, Feldinfo, zurück zur Stadt  {"um1":{"n":61,"modus":"region","titel":"Cremona","leiste":"none"},"um2":"Weide","um3":"stadt"}
+PASS Umland: vermessen (2 Monate), dann Betrieb; zu weit/zu früh abgelehnt  {"typ":"acker","zuWeit":false,"v":true,"zuFrueh":false,"nachVerm":"vermessen","b":true,"stand":"betrieb"}
+PASS Feldweg: ohne Weg kein Ertrag, mit Weg verbunden und Ertrag  {"typ":"acker","vorher":false,"w":true,"nachher":true,"ohne":0,"mit":6}
+PASS Umland per Knopf: vermessen lassen, dann bauen  Die Landvermesser sind bei der Arbeit (0 von 2 Monaten). | Gehöft arbeitet, aber kein Weg zur Stadt
+PASS Karren fährt für den verbundenen Betrieb  1 Karren
+PASS Padus: Anleger verbinden per Boot, Fischer liefert, Fisch in der Kopfleiste  {"a1":true,"b1":true,"f1":true,"vorB":false,"nachB":true,"fischVerb":true,"boote":4,"fang":2.7,"gegessen":2.5,"satt":true,"kopf":true}
+PASS Placentia: Handel erst mit Verbindung, Preise nach Angebot und Nachfrage  {"pWaren":11,"zu":false,"zuGrund":"Noch kein Weg nach Placentia","offen":true,"v":true,"plus":17,"billiger":true,"k":true,"mehrZiegel":10,"teurer":true,"erholt":true,"gunstA":58,"mA":true,"gunstB":30,"mB":true,"ui":{"n":22,"frei":true,"titel":"Placentia","klick":true}}
+PASS Abgaben an Rom am Ende des Herbstes, Gunst steigt/sinkt  {"a":58,"b":30}
+PASS Räuber plündern ferne Betriebe, Wachturm schützt  {"fern":"-2,0","aue":"-3,2","raub":"raeuber","mR":true,"turm":true,"nass":"hochwasser","mH":true,"trocken":true,"mG1":true,"korn":75,"kornK":100,"mG2":true,"ui":{"knopf":true,"turm":true,"zeile":true}}
+PASS Hochwasser im Frühling, Deich schützt
+PASS Gallier rauben, Kastell schlägt sie zurück  {"korn":75,"mitKastell":100}
+PASS Wachturm per Knopf gebaut  {"knopf":true,"turm":true,"zeile":true}
+PASS Forschung: Ziel, Schule bringt Wissen, Fruchtwechsel: Feld trägt 40 statt 32  {"schreinVor":"Erst erforschen: Schreine","villaVor":"Erst erforschen: Fruchtwechsel","ep2":"Erst in der Späten Republik","w0":1,"schule":true,"wahl":true,"w1":4,"fertig":true,"bonus":40,"schreinNach":true,"verm":1,"holzK":1,"villa":true,"karten":26,"offen":true,"ziel":"ziegelbrand","zeile":"Forschung: Ziegelbrand (99 %)","zu":true}
+PASS Erfindungen: Schrein, Landvermessung, Bauhütte (größerer Bautrupp), Villa rustica
+PASS Forschungsseite: 26 Karten (drei Epochen), Ziel per Antippen, Anzeige im Auftrag
+PASS Sklaven: kaufen, Quartier voll, arbeiten nur auf Feldern/Werkstätten  {"k1":5,"k2":true,"voll":"Das Quartier ist voll","bei":["holzfaeller","muehle"],"nurErlaubt":true,"hunger":true,"frei":true,"furcht":true,"ins":true,"kopf":true}
+PASS Sklaven: Hunger, Freilassung mit Steuer, Furcht bei vielen Sklaven
+PASS Insula: volle Casa mit Schrein wird aufgestockt  true
+PASS Feuer: Brand bricht aus, greift über, brennt ab  {"m1":true,"brennt":true,"weg":true,"ueber":2,"wache":true,"vorW":1,"nah":true,"geloescht":true,"springt":true,"insulaGefaehrlicher":true,"legende":5,"knopf":true}
+PASS Feuerwache löscht den Brand, Meldung antippbar (springt zum Haus)  {"m1":true,"brennt":true,"weg":true,"ueber":2,"wache":true,"vorW":1,"nah":true,"geloescht":true,"springt":true,"insulaGefaehrlicher":true,"legende":5,"knopf":true}
+PASS Brandgefahr Insula höher, Ansicht Feuer
+PASS Stadterweiterung: Senat gibt Land im Osten frei, Landstraße verlängert  {"vor":"Dieses Land hat der Senat noch nicht freigegeben","zuFrueh":"Es fehlt: Stadtrang Dorf (40 Einwohner)","frei":true,"s0":0,"g1":52,"s1":12,"nach":true,"zwei":true,"g2":64,"drei":"Die Stadt hat ihre größte Ausdehnung erreicht"}
+PASS Ring 4: Steinbruch und Erz, Mantua nur über Land, Handel  {"mWaren":{"holz":{"basis":3,"normal":100},"getreide":{"basis":2.5,"normal":90},"fisch":{"basis":2,"normal":120},"ziegel":{"basis":3.5,"normal":80},"stein":{"basis":3,"normal":60},"erz":{"basis":4,"normal":40},"werkzeug":{"basis":6,"normal":50},"wein":{"basis":6.5,"normal":30},"tuch":{"basis":7.5,"normal":40},"garum":{"basis":11,"normal":40},"sigillata":{"basis":9,"normal":30}},"stein":true,"erz":true,"zu":false,"offen":true,"plOffen":false,"v":true,"kf":true,"gs":true,"fr":24,"friedlich":true,"schmiede":true,"werkzeug":2,"ui":{"titel":"Mantua","knoepfe":30,"geschenk":true}}
+PASS Gallier: Geschenke bringen Frieden, Schmiede macht Werkzeug
+PASS Fenster Mantua und Insubrer-Dorf  {"titel":"Mantua","knoepfe":30,"geschenk":true}
+PASS Späte Republik: Übergang mit Rang, Erfindungen und Gunst  {"block":true,"knopfAus":true,"vorher":"Es fehlt: Stadtrang Kolonie (300 Einwohner)","domusVor":"Erst in der Späten Republik","wechsel":true,"wein":true,"tempel":"Erst erforschen: Tempelbau","berg":true,"kelter":true,"domus":true,"eq":2,"dst":"[] st83 wtrue","weinWeg":true,"archiv":true}
+PASS Weinberg, Kelter, Domus mit Equites, Archiv senkt Aufschlag
+PASS Unterhalt: Lohn wird bezahlt, ohne Geld steht der Markt still  {"summe":8,"bezahlt":8,"marktOk":true,"marktStill":true}
+PASS Späte Republik: Ölmühle, Weberei, Garum, Tempel, Theater gebaut; Olivenhain, Schäferei  {"gebaut":["oelmuehle","weberei","garumsiederei","tempel","theater"],"oliven":true,"schafe":true,"lux":1.5,"tuch":true,"gunst":2,"tempelArbeit":true,"theaterArbeit":true}
+PASS Öl und Garum als Luxus, Tuch versorgt, Tempel bringt Gunst
+PASS Händler fahren nach Mantua und Placentia  {"n":2,"mantua":true,"placentia":true}
+PASS Ereignisse: Konsul will Getreide (fest), Trebia, Zufall  {"heer":"heer","w":true,"gunst":8,"korn":20,"trebia":"trebia","zufall":"ludi","text":"−20 Getreide · Gunst Roms +8","fenster":true,"knoepfe":3,"titel":"Niederlage an der Trebia","bild":true,"zu":true}
+PASS Feste: Cerealia, Ludi Romani, Saturnalien jedes Jahr, nicht doppelt  cerealia,ludi,saturnalia,cerealia,-
+PASS Ereignisfenster mit Bild, 3 Wahlmöglichkeiten, schließt nach der Wahl
+PASS Seuche: Ausbruch, Ansteckung, Tote; Latrine senkt die Gefahr; Ansicht Gesundheit  {"krank":true,"angesteckt":2,"weniger":true,"lat":true,"senkt":true,"legende":5,"knopf":true}
+PASS Basilika: ab Kleinstadt, 8 Monate Baustelle, Eröffnung, nur einmal  {"zuKlein":"Erst ab Stadtrang Kleinstadt","bau0":8,"zweite":"Cremona hat schon eine Basilika","fertig":true,"eroeffnung":true,"tafel":["dorf","casa","kasse","handel","erfindung","kleinstadt","insula","umland","basilika"],"steine":16}
+PASS Erster Tempel wird mit einer Weihe eröffnet  {"ev":"eroeffnung_tempel","n":4,"ok":true}
+PASS Inschriften des Forums: Erfolge werden eingetragen, Tafel im Menü
+PASS Senatsaufträge führen weiter ins Umland  {"vor":9,"nach":10,"text":"Umland: Lass drei Felder vermessen und baue ein Gehöft (Knopf „Umland“)."}
+PASS Feuer: Nachbarn löschen auch ohne Wache mit Eimerketten  {"aus":true,"text":true}
+PASS Alter Spielstand aus Stufe 1 läuft weiter (Waren, Drehung ergänzt)  {"fehler":[],"monat":33,"familie":true,"fisch":true,"dreh":true,"kapitel":8}
+PASS Hilfe in 8 Kapiteln (mit Regionen, ohne Familie)
+PASS Thermen: erst mit Aquädukt, heizen mit Holz, Nähe senkt Seuchengefahr, kalt ohne Holz  {"vor":"Erst erforschen: Aquädukt","geheizt":true,"nah":true,"seuche":true,"kalt":true}
+PASS Vicus: Dorf wächst um die Villa rustica  {"vicus":true,"text":true,"ton":true}
+PASS Chronik: Jahreswerte, Kurven, letzte Meldungen  {"c":2,"t":29,"kurven":3,"zeilen":29}
+PASS Rat des Verwalters: Vorräte, Holz  {"hunger":"Die Vorräte sind aufgebraucht. Baue Getreidefelder oder Gehöfte – oder kaufe Getreide in Placentia.","holz":"Holz wird knapp. Baue einen weiteren Holzfäller am Waldrand oder ein Holzfällerlager im Umland.","anzeige":"Rat des Verwalters: 2 Betriebe stehen ohne Arbeiter. Baue Hütten in höchstens 16 Feldern Entfernung."}
+PASS Wetter: Schnee im Winter, klar im Sommer, Schalter im Menü  {"winter":true,"sommer":false,"knopf":true}
+PASS Bauzeit: Hütte erst Baustelle, Straße sofort, Abbruch gibt alles zurück  {"imBau":true,"strasseSofort":true,"fertig":true,"markt":2,"tempel":4,"basilika":8,"zurueck":true}
+PASS Stadtmauer: Ring schützt alle Häuser, Lücke nicht, Tor auf der Straße, Gallier verschonen die Stadt  {"vor":0,"nach":1,"loch":0,"tor":true,"ersetzt":true,"maske":true,"haelt":true,"knopf":true}
+PASS Geschichte: Vorwarnung, Belagerung nach Vorbereitung (gut/schlecht), Via Postumia  {"warn":true,"schlecht":true,"gut":true,"via":true,"viaAn":true,"praef":true,"kulisse":true,"gText":"Hamilkar und die Gallier stürmen gegen Cremona – vergeblich."}
+PASS Präfekt bei Gunst 0, Geschichte als Kulisse ohne Folgen
+PASS Bodenwert: Garten hebt, Ziegelei senkt; Läden versorgen wie ein Markt; Ansicht Lage  {"v0":2.5,"v1":4.2,"v2":2.6,"g":true,"z":true,"laden":true,"legende":4}
+PASS Ruf der Stadt, Lieferverträge (Lieferung, Kündigung), Stadtbuch-Kapitel  {"frueh":"Erst ab der Kleinstadt","ruf":true,"zweimal":"Der Ruf der Stadt steht schon fest","bonus":true,"vt":true,"geliefert":true,"gekuendigt":true,"buch":true}
+PASS Zensus alle fünf Jahre: Bilanz mit drei Urteilen, Seite und Chronik  {"meld":true,"z":true,"seite":3,"offen":true,"inChronik":true,"zu":true}
+PASS Alter Spielstand wird ergänzt und läuft weiter  {"ok":true,"stand":5,"land":true,"wolle":true,"weg":true,"lauf":true,"kaputt":true}
+PASS Spielstände: drei Plätze, speichern und laden  {"plaetze":3,"text":"Dorf · Winter · 216 v. Chr. · 77 Einwohner","zurueck":true,"zu":true}
+PASS Texte nennen die gewählte Stadt (Platzhalter je Region)  {"lu":"Zehn Jahre Luceria","ruf":"Kornkammer Apuliens","po":"Zehn Jahre Cremona","rest":null}
+PASS Regionen: Puteoli am Meer, Luceria trocken, Florentia mit Stein, eigene Zeitleisten je Region  {"po":{"w":182,"wald":389},"k":{"stadt":"Puteoli","jahr":-194,"fisch":30,"partner":"Neapolis","w":438},"a":{"stadt":"Luceria","weide":18,"wald":174,"duerre":true},"e":{"stadt":"Florentia","jahr":-59,"stein":4,"eigeneGeschichte":true,"piraten":true,"cannae":true},"zurueck":true,"poWeide":8,"poStein":2}
+PASS Handelsfenster Placentia mit Knöpfen  {"n":22,"frei":true,"titel":"Placentia","klick":true}
+PASS Stadtrang Dorf ab 40 Einwohnern  {"r":1,"kopf":"Dorf · Winter · 216 v. Chr."}
+PASS Ton läuft, Musik geladen, Schalter im Menü  {"tz":{"laeuft":true,"musik":true,"an":true},"tonAus":{"z":false,"k":"Ton: aus"}}
+PASS Ansicht Wasser zeigt Brunnenbereich  173 Felder
+PASS Ansicht Stimmung zeigt Marktstraßen und Häuser  94 Straßenfelder, 6 Häuser
+PASS Ansicht Arbeit färbt Betriebe  15 Gebäude
+PASS Ansicht wieder aus
+PASS Warenstapel vor den Speichern  {"sp":1,"n":4}
+PASS Klangkulisse folgt Jahreszeit und Einwohnern (Werte, Klang selbst nicht gehört)  {"js":3,"einwohner":77,"baustellen":0,"js2":0,"ein":78}
+PASS Kaiserzeit: Übergang mit Basilika, Erfindungen, Gunst; Pax; Amphitheater mit Beton schneller  {"vor":true,"ok":true,"ep":3,"pax":true,"bau":7,"macellum":true,"sperre":"Erst in der Kaiserzeit"}
+PASS Aquädukt sichtbar, sobald erforscht  {"vor":false,"da":true,"weg":true,"brunnen":true}
+PASS Stadtkasse: Denare antippen zeigt Einnahmen und Ausgaben  {"offen":true,"steuern":true,"saldo":true,"zu":true,"k":{"steuern":30.96348813721112,"handel":0,"verwaltung":0,"unterhalt":10}}
+PASS Großes Ziel: Ehrentitel „Splendidissima“ mit Festseite  {"vor":0,"titel":true,"meld":true,"seite":true,"alle":true}
+PASS Brunnen bauen meldet, wie viele Häuser neu versorgt werden  ["Brunnen: versorgt kein neues Haus – hier gibt es schon einen."]
+PASS Hafen nur in Puteoli und am Wasser, Seehandel mit Alexandria  {"po":"Gibt es nur in Puteoli","trocken":"Ein Hafen gehört ans Wasser","nass":[11,29,"Hier fehlt eine Straße vor der Tür"],"zu":false,"auf":true,"billig":true,"verkauf":true}
+PASS Regionen: Töpferei nur in Florentia, apulische Wolle +50 %, Beton in Puteoli halb so teuer  {"po":"Gibt es nur in Florentia","wolle":1.5,"et":"Hier steht Wald","preis":9,"beton":150,"betonK":75}
+PASS Bauleiste lässt sich waagerecht verschieben (iPad: Karten erlauben pan-x)  {"ta":"pan-x","breit":true,"scroll":true}
+PASS Warenfenster: Herkunft, Verbraucher, Sprung zum Betrieb, Bilanz  {"titel":true,"her":true,"feld":true,"weg":true,"offen":true,"delta":true}
+PASS Arbeiter von Hand verteilen: begrenzen, stilllegen, − und + im Fenster  {"begrenzt":true,"still":true,"ui":true,"zurueck":true}
+PASS Lager als Orte: Speicher für Waren, Kornspeicher für Nahrung; ohne Lager stapelt sich die Ware am Betrieb  {"liegt":true,"kasseGleich":true,"abgeholt":true,"alt":true,"ohneKorn":true,"typ":true}
+PASS Winter: Brennholz wird verbraucht, ohne Holz frieren die Menschen; Kampanien milder  {"kalt":true,"verbrannt":true,"wv":true,"mild":true}
+PASS Felder im Jahreslauf: säen, wachsen, ernten im Herbst; ungeerntet verdirbt  {"stand":"gesaet,gesaet,gesaet,gruen,gruen,reif,reif,reif,brach,brach,brach,gesaet","gesaet":1,"verdorben":true,"herbstPlus":true}
+PASS Hinterhof: Garten/Hühner/Weberei/Laube, bindet einen Arbeiter, Knopf im Hausfenster  {"ok":true,"bindet":true,"laube":true,"ui":true}
+PASS Speiseplan: mehr verschiedene Speisen heben die Stimmung, Anzeige im Hausfenster  {"mehr":true,"ui":true,"n":5}
+PASS Ochsenstall: Felder in der Nähe werden schneller gepflügt  {"ohne":0.5,"mit":1}
+PASS Thermopolium: schenkt Wein aus, Nachbarschaft zufriedener, ab Später Republik  {"mehr":true,"trinkt":true,"sperre":true}
+PASS Keine Seiten-/Konsolenfehler
+STAEDTE 107/107
+ENDE 0 nach 32 s

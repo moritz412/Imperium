@@ -1,0 +1,6 @@
+PASS Antike zeigt keine späten Bauten  ["akropolis","pyramiden","pharos","aquaedukt","zikkurat","artemision","karnak","persepolis","stonehenge","kothon"]
+PASS 1300 stehen Hagia Sophia, Notre-Dame, Tower und Alhambra, Kothon ist fort  ["akropolis","pyramiden","pharos","aquaedukt","zikkurat","karnak","persepolis","stonehenge","hagia","notredame","tower","felsendom","alhambra","hadrianswall"]
+PASS Alle Wahrzeichen lassen sich bauen  [28,[]]
+FAIL keine Fehler  ["ruinenNah is not defined","ruinenNah is not defined"]
+3/4
+ENDE 1 nach 38 s

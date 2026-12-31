@@ -1,0 +1,13 @@
+PASS Kleines Reich: alles bleibt wie bisher  {"o":[["it_mitte",2,0]],"rolle":true}
+PASS 40 Provinzen: Hinweise je Region statt je Provinz  {"n":40,"reg":8,"haupt":8,"T":["Städte können ausgebaut werden 8","Provinzen ohne Bestimmung 6"]}
+PASS Nichts wird ohne Auftrag gebaut, auch nicht vom Statthalter
+PASS Fünf Bestimmungen zur Wahl  {"x":"kleinasien","u":8,"n":5,"t":"Westanatolien9 von 9 Orten sind dein, die Provinz ist vereint\n   Test\n   Bauherr. Er ist zuverlässig, 1029 Gold in der Kasse.\n   \n   Auftrag und KasseWas soll aus dem Land um Izmir werden?Gilt für 8 Orte auf einmal, Straßen inbegriffen. Die Provinzkasse gibt 1.029 Gold dazu.\n   HandelslandMärkte an jeder Straße. Mehr Steuern in der ganzen Provinz.6 von 8 an Fluss oder Meer0 Gold5 RundenGewerbeland"}
+PASS Ein Auftrag baut das ganze Land samt Straßen Stück für Stück  {"t":5,"k":5,"st":1,"zahlt":0,"kasse":415,"s0":2,"mitte":[4,5,6,7,8],"farm":true}
+PASS Stufe II und III  {"o":[["stufe",2,3285,8],["stufe",3,5675,8],"nichts"],"st":3}
+PASS Bestimmungen wirken  {"a":67.5,"b":75.6,"o":true,"g":41,"g0":30}
+PASS Umland zeigt einen Knopf, jeder Ort kann Hauptort werden  {"t":"Kornland IIIHauptorte wachsen um 6 % je Runde schneller. Gehört zum Umland von Izmir.Zum Hauptort machen","h":[true,2,true]}
+PASS Neue Epoche: ein Auftrag erneuert das ganze Land  {"o":{"art":"zeit","n":7,"mod":26,"gold":3730},"alt":0}
+PASS Spielstand behält das Land
+PASS keine Fehler  []
+11/11
+ENDE 0 nach 44 s
