@@ -1,0 +1,26 @@
+  frei:0 d=1 0 niederlage sek=286 rest=0/24 br=0 t=23
+  frei:0 d=1 1 sieg sek=261 rest=41/0 br=0 t=28
+  frei:0 d=1 2 sieg sek=310 rest=12/0 br=0 t=31
+  frei:0 d=1 3 sieg sek=218 rest=67/3 br=0 t=35
+  frei:0 d=1 4 sieg sek=517 rest=12/0 br=0 t=39
+  frei:0 d=1 5 sieg sek=259 rest=40/0 br=0 t=42
+  frei:0 d=1 6 sieg sek=226 rest=52/0 br=0 t=46
+  frei:0 d=1 7 sieg sek=250 rest=54/3 br=0 t=49
+  frei:0 d=1 8 sieg sek=287 rest=40/0 br=0 t=53
+  frei:0 d=1 9 sieg sek=304 rest=38/0 br=0 t=56
+  frei:0 d=1 10 niederlage sek=325 rest=0/25 br=0 t=60
+  frei:0 d=1 11 sieg sek=240 rest=41/0 br=0 t=63
+  frei:0 d=0 0 sieg sek=320 rest=1/56 br=0 t=82
+  frei:0 d=0 1 sieg sek=230 rest=0/55 br=0 t=87
+  frei:0 d=0 2 sieg sek=356 rest=0/29 br=0 t=90
+  frei:0 d=0 3 niederlage sek=275 rest=15/0 br=0 t=94
+  frei:0 d=0 4 sieg sek=254 rest=0/39 br=0 t=97
+  frei:0 d=0 5 sieg sek=237 rest=0/69 br=0 t=101
+  frei:0 d=0 6 sieg sek=250 rest=0/66 br=0 t=104
+  frei:0 d=0 7 sieg sek=347 rest=0/14 br=0 t=108
+  frei:0 d=0 8 sieg sek=284 rest=0/37 br=0 t=111
+  frei:0 d=0 9 sieg sek=296 rest=0/12 br=0 t=114
+  frei:0 d=0 10 sieg sek=339 rest=1/27 br=0 t=118
+  frei:0 d=0 11 sieg sek=350 rest=0/14 br=0 t=121
+ERG frei:0 n=24 angreifer_siegt=11 abgewiesen=13 offen=0 quote=46% (Verteidiger Seite1: 10/12, Seite0: 1/12) seite0_siegt=21 rest_angr=17 rest_vert=20 sek=292 stuecke=0 breschen=0 rechenzeit=121s
+ENDE 0 nach 123 s

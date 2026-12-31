@@ -1,0 +1,26 @@
+  frei:4 d=1 0 niederlage sek=175 rest=0/42 br=0 t=18
+  frei:4 d=1 1 niederlage sek=178 rest=1/40 br=0 t=21
+  frei:4 d=1 2 niederlage sek=167 rest=0/65 br=0 t=23
+  frei:4 d=1 3 niederlage sek=191 rest=0/64 br=0 t=25
+  frei:4 d=1 4 niederlage sek=175 rest=0/46 br=0 t=28
+  frei:4 d=1 5 niederlage sek=208 rest=0/36 br=0 t=30
+  frei:4 d=1 6 niederlage sek=174 rest=0/33 br=0 t=32
+  frei:4 d=1 7 niederlage sek=210 rest=0/82 br=0 t=34
+  frei:4 d=1 8 niederlage sek=167 rest=0/45 br=0 t=36
+  frei:4 d=1 9 niederlage sek=171 rest=0/52 br=0 t=38
+  frei:4 d=1 10 niederlage sek=220 rest=0/35 br=0 t=41
+  frei:4 d=1 11 niederlage sek=170 rest=0/57 br=0 t=43
+  frei:4 d=0 0 niederlage sek=212 rest=68/0 br=0 t=57
+  frei:4 d=0 1 niederlage sek=181 rest=81/3 br=0 t=61
+  frei:4 d=0 2 niederlage sek=252 rest=52/0 br=0 t=64
+  frei:4 d=0 3 sieg sek=284 rest=0/39 br=0 t=67
+  frei:4 d=0 4 sieg sek=252 rest=1/31 br=0 t=69
+  frei:4 d=0 5 niederlage sek=223 rest=24/4 br=0 t=71
+  frei:4 d=0 6 niederlage sek=171 rest=68/0 br=0 t=74
+  frei:4 d=0 7 niederlage sek=211 rest=26/0 br=0 t=76
+  frei:4 d=0 8 niederlage sek=199 rest=33/0 br=0 t=78
+  frei:4 d=0 9 sieg sek=199 rest=2/27 br=0 t=80
+  frei:4 d=0 10 sieg sek=218 rest=1/35 br=0 t=82
+  frei:4 d=0 11 niederlage sek=180 rest=42/0 br=0 t=84
+ERG frei:4 n=24 angreifer_siegt=8 abgewiesen=16 offen=0 quote=33% (Verteidiger Seite1: 0/12, Seite0: 8/12) seite0_siegt=4 rest_angr=17 rest_vert=31 sek=199 stuecke=0 breschen=0 rechenzeit=84s
+ENDE 0 nach 85 s
