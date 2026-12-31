@@ -37,7 +37,7 @@ function rolleMut(u,F,dt){
 /* Faktor auf den Schaden eines Hiebs von a auf d */
 function rolleHieb(a,d){
   if(WA||a.ele||d.ele||d.fa==='karree')return 1;
-  if(reiter(a)&&gelockt(d))return 1.4;   // Verfolger in Unordnung: die gewendeten Reiter treffen ungedeckte Männer
+  if(reiter(a)&&gelockt(d))return 1.7;   // Verfolger in Unordnung: die gewendeten Reiter treffen ungedeckte Männer
   const alt=(a.ein.epoche|0)<4;
   if(alt&&schwertT(a)&&speerT(d)&&d.flank<=1)return d.def.pike?1+(ROLLE.speer.hieb-1)*.6:ROLLE.speer.hieb;
   if(alt&&speerT(a)&&schwertT(d))return ROLLE.speer.stich;

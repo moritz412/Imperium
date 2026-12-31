@@ -75,8 +75,9 @@ function finteTakt(dt){
 function finteKI(u){
   if(u.finte)return true;
   if(u.finteZ>schlachtZ&&u.finteBy>=0){const T=U[u.finteBy];if(!gone(T)&&T.state!=='flieht'&&!u.engaged){auftrag(u,T.i,true);return true;}return false;}
-  if(!KIS[u.side]||Math.random()>.05||FINTE.n[u.side]>=3||u.strength<u.np*.45||!finteKann(u)||finteGrund(u))return false;
+  if(!KIS[u.side]||Math.random()>.035||FINTE.n[u.side]>=3||u.strength<u.np*.45||!finteKann(u)||finteGrund(u))return false;
   const e=finteFeind(u);if(!e||e.art||e.def.reit&&e.fern)return false;
+  if(!u.fern&&speerT(e)&&Math.random()<.7)return false;   // gegen Speere lohnt das Kehrtmachen selten
   if(!u.engaged&&(e.fern&&e.mun>0||Math.hypot(e.mx-u.mx,e.mz-u.mz)>32))return false;
   return finteStart(u);}
 /* ---------- Bild und Knopf ---------- */
