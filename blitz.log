@@ -1,0 +1,17 @@
+BILDER 212
+{"t":26414,"ort":"","neu":false,"look3":"","alt":[],"mo":false,"hell":[]}
+{"t":40305,"ort":"neues Spiel","neu":true,"look3":"not all","alt":[],"mo":false,"hell":[]}
+{"t":92142,"ort":"openSettings","neu":true,"look3":"not all","alt":[],"mo":true,"hell":[]}
+{"t":96066,"ort":"openLoad zu","neu":true,"look3":"not all","alt":[],"mo":false,"hell":[]}
+{"t":97939,"ort":"Runde 0","neu":true,"look3":"not all","alt":[],"mo":true,"hell":[]}
+{"t":106874,"ort":"Rundenfenster zu 0","neu":true,"look3":"not all","alt":[],"mo":false,"hell":[]}
+{"t":140061,"ort":"Startmenü","neu":false,"look3":"all","alt":[],"mo":false,"hell":[]}
+{"t":210348,"ort":"republik Runde","neu":true,"look3":"not all","alt":[],"mo":true,"hell":[]}
+{"t":228614,"ort":"hannibal Stadt wählen","neu":false,"look3":"all","alt":[],"mo":false,"hell":[]}
+{"t":306383,"ort":"hannibal Runde","neu":true,"look3":"not all","alt":[],"mo":true,"hell":[]}
+{"t":316758,"ort":"hannibal Rundenfenster zu","neu":false,"look3":"all","alt":[],"mo":false,"hell":[]}
+{"t":379612,"ort":"haudenosaunee Runde","neu":true,"look3":"not all","alt":[],"mo":true,"hell":[]}
+PASS neue Leiste war im Spiel an  ""
+PASS kein altes oder helles Menü sichtbar  []
+PASS keine Seitenfehler  []
+ENDE 0 nach 396 s
