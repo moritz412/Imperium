@@ -4,6 +4,7 @@
    hart = hält alle auf, Fußvolk reißt es nieder (Bresche); Tore lassen nur die eigene Seite durch. weich = Fußvolk kommt langsam hinüber, Reiter, Elefanten und Geschütze gar nicht.
    Wege: Raster von 2 m, Feld der Wegkosten je Ziel (Einheit und einzelner Mann). Fliehende klettern überall hinüber, damit niemand hängen bleibt.
    Brand: Zelte, Wagen und Holz fangen durch Feuerpfeile, Feuertöpfe, Geschütze oder Angreifer im Lager.
+   Niemand geht durch ein heiles Werk: auch Fliehende nicht (flucht: eigenes Wegefeld zum Feldrand durch Tore und Breschen). Werke brechen in Stufen (s.stufe 0–3, dann tot).
    Für später (Ausfall, Nachtschlacht im Lager): GEL.lager={seite,typ?,ring?} zusammen mit GEL.nacht genügt; FWK.lage gibt das Rechteck, FWK.stand() Breschen und verbrannte Zelte.
    ==================================================================================================== */
 const FWART={   // hp: Mann-Sekunden bis zur Bresche · deck: Geschosse abgefangen · parade: Hiebe über das Werk hinweg abgewehrt · brand: Entzündbarkeit
@@ -16,7 +17,8 @@ const HEIM=.15,MUT=.35;
 function feldwerkNeu(){
   const SEG=[],ITEMS=[],RAST=new Map(),NX=FELD_X+5,NZ=FELD_Z+5,NC=NX*NZ,ZS=new Int16Array(NC),FELDER=new Map(),HEAP=[],HK=[];
   let ver=1,nFeld=0,uhr=0,torU=0,ansage={},brennt=0,verbrannt=0,breschen=0;
-  const W={seg:SEG,items:ITEMS,lager:null,seite:null,lage:null,stuecke:[],aktiv:false,offen:false};
+  const W={seg:SEG,items:ITEMS,lager:null,seite:null,lage:null,stuecke:[],aktiv:false,offen:false,AT:new Float32Array(N).fill(-9),AF:new Float32Array(N),tY:new Float32Array(N),tuerme:[]};
+  const FL=new Map(),haengt=new Float32Array(N);
   const rc=(x,z)=>((x+FELD_X+32)>>3)*512+((z+FELD_Z+32)>>3);
   /* ---- Strecken ---- */
   function seg(t,ax,az,bx,bz,seite,extra){const A=FWART[t],s=Object.assign({i:SEG.length,t,A,ax,az,bx,bz,seite,hp:A.hp||0,tot:false,stueck:null},extra);s.lg=Math.hypot(bx-ax,bz-az)||.1;s.ux=(bx-ax)/s.lg;s.uz=(bz-az)/s.lg;SEG.push(s);return s;}
@@ -27,7 +29,7 @@ function feldwerkNeu(){
       for(let x=(x0+FELD_X+32)>>3;x<=(x1+FELD_X+32)>>3;x++)for(let z=(z0+FELD_Z+32)>>3;z<=(z1+FELD_Z+32)>>3;z++){const k=x*512+z;let L=RAST.get(k);if(!L)RAST.set(k,L=[]);L.push(s);}
       for(let j=Math.max(0,zj(z0));j<=Math.min(NZ-1,zj(z1));j++)for(let i=Math.max(0,zi(x0));i<=Math.min(NX-1,zi(x1));i++){
         if(dist(s,wx(i),wz(j))>1.35)continue;const c=j*NX+i,o=ZS[c]<0?null:SEG[ZS[c]];if(!o||o.A.tor||(!o.A.hart&&s.A.hart&&!s.A.tor))ZS[c]=s.i;}}
-    FELDER.clear();}
+    FELDER.clear();FL.clear();}
   const zi=x=>((x+FELD_X+5)*.5)|0,zj=z=>((z+FELD_Z+5)*.5)|0,wx=i=>i*2-FELD_X-4,wz=j=>j*2-FELD_Z-4;
   function dist(s,x,z){const t=Math.max(0,Math.min(s.lg,(x-s.ax)*s.ux+(z-s.az)*s.uz));return Math.hypot(x-s.ax-s.ux*t,z-s.az-s.uz*t);}
   const sperrt=(s,kl,seite)=>!s.tot&&(s.A.hart?!(s.A.tor&&seite===s.seite):kl===1);
@@ -92,11 +94,31 @@ function feldwerkNeu(){
     if(!quer(sX[i],sZ[i],_tx,_tz,kl,u.side))return;
     const F=feld(u.cx,u.cz,kl,u.side)||u.fwM;if(!F)return;u.fwM=F;let c=Math.max(0,Math.min(NZ-1,zj(sZ[i])))*NX+Math.max(0,Math.min(NX-1,zi(sX[i])));
     for(let k=0;k<3;k++)c=ab(F,c);_tx=wx(c%NX);_tz=wz((c/NX)|0);u.fwZ=schlachtZ;};
+  /* Flucht: nur durch Tor oder Bresche hinaus. Ein Feld je Seite und Klasse vom ganzen Feldrand her; Werke sind hier nie zu überrennen. */
+  function fluchtFeld(kl,seite){
+    const key=kl*2+seite;let F=FL.get(key);if(F&&F.ver===ver)return F;
+    F={ver,D:F?F.D:new Uint16Array(NC)};FL.set(key,F);const D=F.D;D.fill(65535);HEAP.length=HK.length=0;
+    const zu=c=>{const k=ZS[c];return k>=0&&sperrt(SEG[k],kl,seite);},rand=c=>{if(!zu(c)){D[c]=0;hPush(0,c);}};
+    for(let i=1;i<NX-1;i++){rand(NX+i);rand((NZ-2)*NX+i);}for(let j=2;j<NZ-2;j++){rand(j*NX+1);rand(j*NX+NX-2);}
+    while(HEAP.length){const v=HK[0],c=hPop();if(v>D[c])continue;const i=c%NX,j=(c/NX)|0;
+      for(const[a,b,f]of NB){const i2=i+a,j2=j+b;if(i2<1||j2<1||i2>NX-2||j2>NZ-2)continue;const c2=c+b*NX+a;if(zu(c2)||a&&b&&(zu(c+a)||zu(c+b*NX)))continue;const w=v+10*f|0;if(w<D[c2]){D[c2]=w;hPush(w,c2);}}}
+    return F;}
+  /* Fliehender Mann i mit Wunschrichtung vx,vz: liegt ein Werk im Weg, folgt er dem Feld (-> W.x,W.z). false = freie Bahn. Wer keinen Ausweg hat, gibt nach 8 s auf (W.x=null). */
+  W.flucht=(i,u,vx,vz,dt)=>{const x=sX[i],z=sZ[i],l=Math.hypot(vx,vz)||1,kl=klasse(u);
+    let nah=false;for(const s of SEG)if(sperrt(s,kl,u.side)&&dist(s,x,z)<22){nah=true;break;}
+    if(!nah||!quer(x,z,x+vx/l*18,z+vz/l*18,kl,u.side)){haengt[i]=0;return false;}
+    const F=fluchtFeld(kl,u.side);let c=Math.max(1,Math.min(NZ-2,zj(z)))*NX+Math.max(1,Math.min(NX-2,zi(x)));
+    if(F.D[c]===65535){let b=-1;for(const[a,b_]of NB){const c2=c+b_*NX+a;if(c2>=0&&c2<NC&&F.D[c2]!==65535&&!quer(x,z,wx(c2%NX),wz((c2/NX)|0),kl,u.side)){b=c2;break;}}
+      if(b<0){W.x=(haengt[i]+=dt)>8?null:0;W.z=0;return true;}c=b;}
+    for(let k=0;k<3;k++){const n=ab(F,c);if(n===c||quer(x,z,wx(n%NX),wz((n/NX)|0),kl,u.side)&&k)break;c=n;}
+    haengt[i]=0;const dx=wx(c%NX)-x,dz=wz((c/NX)|0)-z,d=Math.hypot(dx,dz)||1;W.x=dx/d*l;W.z=dz/d*l;return true;};
   /* ---- Schaden und Brand ---- */
-  function bruch(s,feuer){if(s.tot)return;s.tot=true;s.hp=0;ver++;breschen++;W.offen=true;W.bild.bruch(s,feuer);
+  const stufeVon=s=>{const q=s.hp/s.A.hp;return q<.3?3:q<.55?2:q<.82?1:0;};
+  function werkStufe(s){s.hit=schlachtZ;const n=stufeVon(s);if(n!==s.stufe){s.stufe=n;W.bild.stufe(s);const x=(s.ax+s.bx)/2,z=(s.az+s.bz)/2;staub(x,z,4,1.2,.4);ereignis('schild_dumpf',x,z);}}
+  function bruch(s,feuer){if(s.tot)return;s.tot=true;s.stufe=4;s.hp=0;ver++;breschen++;W.offen=true;W.bild.bruch(s,feuer);
     const x=(s.ax+s.bx)/2,z=(s.az+s.bz)/2;staub(x,z,8,1.6,.5);erde(x,H(x,z)+.5,z,8,.8);ereignis('aufprall',x,z);
     if(W.lager&&!ansage[s.A.tor?'tor':'br']){ansage[s.A.tor?'tor':'br']=1;hinweis(s.seite===0?(s.A.tor?'Ein Lagertor ist aufgebrochen!':'Eine Bresche im Lager!'):(s.A.tor?'Das Tor des Lagers ist offen!':'Eine Bresche im feindlichen Lager!'));}}
-  W.schaden=(x,z,n)=>{for(const s of SEG)if(!s.tot&&s.hp>0&&dist(s,x,z)<2.4){s.hp-=n;if(s.hp<=0)bruch(s);}};
+  W.schaden=(x,z,n)=>{for(const s of SEG)if(!s.tot&&s.hp>0&&dist(s,x,z)<2.4){s.hp-=n;if(s.hp<=0)bruch(s);else werkStufe(s);}turmSchaden(W,x,z,n);};
   function zuenden(o){if(o.st||(o.seg&&o.seg.tot))return false;o.st=1;o.t=0;o.d=24+Math.random()*14;brennt++;W.bild.brand(o);
     if(!ansage.feuer){ansage.feuer=1;ereignis('kriegsgeschrei',o.x,o.z);hinweis(W.lager?(o.seite===0?'Unser Lager brennt!':'Das feindliche Lager brennt!'):'Die Befestigung brennt!');}return true;}
   W.hitze=(x,z,p)=>{const n=NASS||WET==='schnee'?.25:1;for(const o of ITEMS)if(!o.st&&Math.hypot(o.x-x,o.z-z)<o.r+1.3&&Math.random()<p*o.brand*n)zuenden(o);};
@@ -107,17 +129,19 @@ function feldwerkNeu(){
     for(let i=0;i<NA;i++){if(sSt[i]>S_KAMPF)continue;const u=U[sUnit[i]];if(u.state==='flieht'||u.state==='wartet')continue;
       const L=RAST.get(rc(sX[i],sZ[i]));if(!L)continue;
       const will=u.engaged||schlachtZ-u.fwZ<3;if(!will)continue;
-      for(const s of L){if(s.tot||!(s.hp>0)||s.seite===u.side||dist(s,sX[i],sZ[i])>2.1)continue;NAH.set(s,(NAH.get(s)||0)+(u.ele?4:klasse(u)?.3:1));break;}}
+      for(const s of L){if(s.tot||!(s.hp>0)||s.seite===u.side||dist(s,sX[i],sZ[i])>2.1)continue;NAH.set(s,(NAH.get(s)||0)+(u.ele?4:klasse(u)?.3:1));
+        {const t=Math.max(0,Math.min(s.lg,(sX[i]-s.ax)*s.ux+(sZ[i]-s.az)*s.uz));W.AT[i]=schlachtZ;W.AF[i]=Math.atan2(s.ax+s.ux*t-sX[i],s.az+s.uz*t-sZ[i]);}break;}}
+    turmSekunde(W);
     for(const[s,n]of NAH){s.hp-=Math.min(14,n);if(Math.random()<.5){const q=Math.random(),x=s.ax+s.ux*s.lg*q,z=s.az+s.uz*s.lg*q;staub(x,z,2,.8,.35);if(Math.random()<.4)ereignis('schild_dumpf',x,z);}
       if(!ansage.axt&&W.lager&&n>3){ansage.axt=1;hinweis(s.seite===0?'Der Feind reißt am Lagerzaun!':'Eure Männer reißen die Befestigung ein.');}
-      if(s.hp<=0)bruch(s);}
+      if(s.hp<=0)bruch(s);else werkStufe(s);}
     // Brand
     const nass=NASS||WET==='schnee'?.3:1;
     for(const o of ITEMS){
       if(o.st===1){o.t++;if(o.seg&&!o.seg.tot){o.seg.hp-=o.seg.hp>0?7:0;}
         if(o.t>3&&o.t<o.d-6)for(const p of ITEMS)if(!p.st&&Math.hypot(p.x-o.x,p.z-o.z)<o.r+p.r+4){const w=((p.x-o.x)*WIND.x+(p.z-o.z)*WIND.y)>0?1.8:.6;if(Math.random()<.022*w*p.brand*nass)zuenden(p);}
         if(o.t>=o.d){o.st=2;brennt--;if(o.zelt)verbrannt++;if(o.seg)bruch(o.seg,true);W.bild.asche(o);}}
-      else if(!o.st&&(o.zelt||o.geraet)){let n=0;for(let i=0;i<NA&&n<8;i++)if(sSt[i]<=S_KAMPF&&sSide[i]!==o.seite&&Math.abs(sX[i]-o.x)<o.r+2.2&&Math.abs(sZ[i]-o.z)<o.r+2.2&&U[sUnit[i]].state!=='flieht')n++;   // Angreifer im Lager legen Feuer
+      else if(!o.st&&(o.zelt||o.geraet||o.turm)){let n=0;for(let i=0;i<NA&&n<8;i++)if(sSt[i]<=S_KAMPF&&sSide[i]!==o.seite&&Math.abs(sX[i]-o.x)<o.r+2.2&&Math.abs(sZ[i]-o.z)<o.r+2.2&&U[sUnit[i]].state!=='flieht')n++;   // Angreifer im Lager legen Feuer
         if(n){o.fackel+=n;if(o.fackel>(o.geraet?150:30)/nass)zuenden(o);}}}
     if(brennt){for(let i=0;i<NA;i++){if(sSt[i]>S_FLIEH)continue;const x=sX[i],z=sZ[i];for(const o of ITEMS)if(o.st===1&&o.t>2&&Math.abs(x-o.x)<o.r+1&&Math.abs(z-o.z)<o.r+1){const u=U[sUnit[i]];u.morale-=.06;if(Math.random()<.25){sHP[i]-=.25;if(sHP[i]<=0)sterbeDir(i,WIND.x,WIND.y,u,1);}break;}}}
     const stufe=verbrannt>=10?2:verbrannt>=4?1:0;
@@ -125,7 +149,7 @@ function feldwerkNeu(){
   }
   W.takt=dt=>{nFeld=0;if(!W.aktiv&&!ITEMS.length)return;if((uhr+=dt)>=1){uhr-=1;sekunde();}};
   W.stand=()=>({seite:W.seite,typ:W.lager&&W.lager.typ,breschen,zelte:verbrannt,stuecke:W.stuecke.length});
-  W.neuAnfang=()=>{ansage={};brennt=verbrannt=breschen=0;uhr=0;W.offen=false;for(const s of SEG){s.tot=false;s.hp=s.A.hp||0;}for(const o of ITEMS){o.st=0;o.t=0;o.fackel=0;}for(const u of U){u.fwF=u.fwM=null;u.fwZ=-9;}ver++;W.bild&&W.bild.neu();};
+  W.neuAnfang=()=>{W.AT.fill(-9);haengt.fill(0);turmNeuAnfang(W);ansage={};brennt=verbrannt=breschen=0;uhr=0;W.offen=false;for(const s of SEG){s.tot=false;s.stufe=0;s.hit=-9;s.hp=s.A.hp||0;}for(const o of ITEMS){o.st=0;o.t=0;o.fackel=0;}for(const u of U){u.fwF=u.fwM=null;u.fwZ=-9;}ver++;W.bild&&W.bild.neu();};
   /* ---- Feldbefestigung setzen (024b) ---- */
   W.stueckNeu=(art,x,z,seite,strecken)=>{const P={art,x,z,seite,segs:[]},f=seite===0?1:-1;
     for(const[t,a,b,c,d]of strecken){const s=seg(t,x+a*f,z+b*f,x+c*f,z+d*f,seite);s.stueck=P;P.segs.push(s);if(s.A.brand>=.3)P.item=W.item(x+(a+c)/2*f,z+(b+d)/2*f,Math.min(3.5,s.lg/2),s.A.brand,seite,{seg:s});}
@@ -135,6 +159,7 @@ function feldwerkNeu(){
   /* ---- Computer-Führung: true = Einheit ist damit beschäftigt ---- */
   W.ki=u=>{
     if(!KIS[u.side]||gone(u)||u.state==='flieht'||u.engaged||(u.gen&&u.genAlive))return false;
+    if(turmKI(W,u))return true;
     const L=W.lage;
     if(W.geraet){const r=ausfallKI(W,u);if(r!=null)return r;}
     if(!W.lager){   // freies Feld: Wer an seiner Befestigung steht, läuft dem Feind nicht gleich entgegen
