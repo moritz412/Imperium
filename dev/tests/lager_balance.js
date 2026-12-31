@@ -14,9 +14,12 @@ function heer(e){const[volk,kultur]=VOLK[e],L=[['sword',-36,60],['sword',-12,60]
  for(const eintrag of SATZ){const[art,w]=eintrag.split(':'),ep=art==='lager'?EP[w]:+w,R=[],t0=Date.now();
   for(const d of[1,0]){   // beide Seiten verteidigen abwechselnd: so hebt sich ein Vorteil der Spielerseite oder der Computerseite auf
    const q=art==='lager'?`&lager=${d},,${w}`:art==='werk'?`&fw=${d}`:'';
+   const lade=async()=>{
    await p.goto(`http://localhost:${PORT}/dev/proto/schlacht_spiel.html?g=niedrig&gel=plain&klima=gemaessigt&saat=5${q}`,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>window.SCHLACHT&&SCHLACHT.phase==='aufstellung',null,{polling:500});
    await p.evaluate(()=>{window.requestAnimationFrame=()=>0;});await p.waitForTimeout(1500);   // ohne Zeichnen rechnet die Schlacht viel schneller
+   };await lade();
    for(let k=0;k<Math.ceil(N/2);k++){
+    if(await p.evaluate(()=>SCHLACHT.phase==='schlacht'))await lade();   // Zeit abgelaufen ohne Entscheidung: neu laden
     const r=await p.evaluate(async([g,stk,d])=>{const S=SCHLACHT;if(!await S.gefecht(g))return{fehler:1};S.kiSeiten(true,true);const W=S.feldwerk;
       if(stk){for(const x of W.stuecke.slice())W.stueckWeg(x);[-34,0,34].forEach((x,i)=>S._fwPlatz(stk[i],x,d?30:-30,d));}
       S.start();S._sim(1200);const v=[0,1].map(s=>{const L=S.units.filter(u=>u.side===s);return 100*L.reduce((n,u)=>n+u.strength,0)/L.reduce((n,u)=>n+u.np,0);});
