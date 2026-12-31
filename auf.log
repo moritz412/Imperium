@@ -1,0 +1,5 @@
+PASS Rom, Karthago, Syrakus, Athen, Alexandria beginnen als Stadt  {"latium":3,"karthago":3,"syrakus":3,"attika":3,"alexandria":3,"samnium":2}
+PASS Kopf bei 95: lesbar, nicht vom Knopf „Besuchen“ überdeckt  {"t":"Wächst zur Stadt: 95 von 100\nBei 100 baust du den Ort hier aus","a":[837,22,1084,70],"b":[1006,96,1154,144],"k":null,"ueber":false}
+PASS Kopf bei 100: lesbar, nicht vom Knopf „Besuchen“ überdeckt  {"t":"Stadt werden · 264 Gold","a":[865,22,1084,70],"b":[1006,96,1154,144],"k":true,"ueber":false}
+PASS Kopf bei arm: lesbar, nicht vom Knopf „Besuchen“ überdeckt  {"t":"Stadt werden · 264 Gold\nZu wenig Gold","a":[865,22,1084,86],"b":[1006,96,1154,144],"k":false,"ueber":false}
+ENDE 0 nach 85 s
