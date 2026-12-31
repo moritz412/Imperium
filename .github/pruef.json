@@ -1,0 +1,1 @@
+[{"n": "umneu", "c": "node -r ./cloud.js umschalt_mess.js ../imperium.html hoch neu"}, {"n": "umalt", "c": "node -r ./cloud.js umschalt_mess.js alt_main.html hoch alt"}, {"n": "feld", "c": "BILD=neu node -r ./cloud.js speicher_mess.js hoch feld0,feld4,feld2"}, {"n": "sturmh", "c": "node -r ./cloud.js speicher_mess.js hoch sturm"}]
