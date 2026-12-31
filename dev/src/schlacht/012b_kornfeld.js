@@ -95,7 +95,13 @@ float welle=sin(dot(w,vec2(.8,.6))*.34-uWT*1.7+texture2D(uCloud,w*.019).r*7.)*si
   };
   mat.customProgramCacheKey=()=>'kornfeld6'+WET;GMATS.push(mat);
   const m=new THREE.Mesh(g,mat);m.frustumCulled=false;m.receiveShadow=true;scene.add(m);KORNR.m=m;KORNR.n=n/3;
-  KORNR.h=(x,z)=>wert(x,z)>.5;
+  KORNR.h=(x,z)=>wert(x,z)>.5&&!(KORNR.weg&&KORNR.weg(x,z));
   const B=KBEST.image.data,A=new Uint8Array(KTW*KTH);for(let j=0;j<KTH;j++)for(let i=0;i<KTW;i++)A[j*KTW+i]=wert((i+.5)/KTW*2*HX-HX,(j+.5)/KTH*2*HZ-HZ)>.6?1:0;
   /* 30.12.: zum Rand hin abgestuft (155 = Rand … 255 = innen): die Büschel werden dort niedriger, keine Kulissenkante */
-  for(let j=0;j<KTH;j++)for(let i=0;i<KTW;i++){let s=0;for(let y=-2;y<=2;y++)for(let x=-2;x<=2;x++)s+=A[Math.max(0,Math.min(KTH-1,j+y))*KTW+Math.max(0,Math.min(KTW-1,i+x))];B[j*KTW+i]=A[j*KTW+i]?155+Math.round(100*Math.max(0,Math.min(1,(s/25-.45)*1.9))):0;}KBEST.needsUpdate=true;})();
+  for(let j=0;j<KTH;j++)for(let i=0;i<KTW;i++){let s=0;for(let y=-2;y<=2;y++)for(let x=-2;x<=2;x++)s+=A[Math.max(0,Math.min(KTH-1,j+y))*KTW+Math.max(0,Math.min(KTW-1,i+x))];B[j*KTW+i]=A[j*KTW+i]?155+Math.round(100*Math.max(0,Math.min(1,(s/25-.45)*1.9))):0;}KBEST.needsUpdate=true;
+  /* Lager und Feldwerke (011c): dort steht kein Korn. weg(x,z) wählt die Stellen, null stellt alles wieder her */
+  const B0=B.slice(),idx=new THREE.BufferAttribute(new Uint32Array(n),1);
+  KORNR.frei=weg=>{KORNR.weg=weg;const I=idx.array;let c=0;
+    for(let k=0;k<n;k+=3){const x=(pos[k*3]+pos[k*3+3]+pos[k*3+6])/3,z=(pos[k*3+2]+pos[k*3+5]+pos[k*3+8])/3;if(weg&&weg(x,z))continue;I[c++]=k;I[c++]=k+1;I[c++]=k+2;}
+    if(!g.index)g.setIndex(idx);idx.needsUpdate=true;g.setDrawRange(0,c);
+    for(let j=0;j<KTH;j++)for(let i=0;i<KTW;i++){const o=j*KTW+i;B[o]=B0[o]&&!(weg&&weg((i+.5)/KTW*2*HX-HX,(j+.5)/KTH*2*HZ-HZ))?B0[o]:0;}KBEST.needsUpdate=true;};})();

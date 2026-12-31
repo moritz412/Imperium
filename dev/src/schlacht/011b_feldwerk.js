@@ -34,7 +34,7 @@ function feldwerkNeu(){
     const t=((s.ax-ax)*ez-(s.az-az)*ex)/n,u=((s.ax-ax)*dz-(s.az-az)*dx)/n;return t>=0&&t<=1&&u>=-.02&&u<=1.02;}
   function nahe(ax,az,bx,bz){return Math.abs(bx-ax)<12&&Math.abs(bz-az)<12?RAST.get(rc((ax+bx)/2,(az+bz)/2)):SEG;}
   function quer(ax,az,bx,bz,kl,seite){const L=nahe(ax,az,bx,bz);if(!L)return null;for(const s of L)if(sperrt(s,kl,seite)&&schnitt(s,ax,az,bx,bz))return s;return null;}
-  W.quer=quer;
+  W.quer=quer;W.dist=dist;
   W.trennt=(ax,az,bx,bz)=>{const dx=bx-ax,dz=bz-az;if(dx*dx+dz*dz<6.8)return false;const L=nahe(ax,az,bx,bz);if(!L)return false;for(const s of L)if(!s.tot&&s.A.hart&&schnitt(s,ax,az,bx,bz))return true;return false;};
   W.sichtSperre=(ax,az,bx,bz)=>{const l=Math.hypot(bx-ax,bz-az)||1;for(const s of SEG)if(!s.tot&&s.A.hoch&&dist(s,ax,az)>6&&dist(s,bx,bz)>6&&schnitt(s,ax,az,bx,bz))return true;return false;};
   function hinter(x,z,fx,fz,was){   // bestes Werk dicht vor dem Mann in Richtung des Angreifers

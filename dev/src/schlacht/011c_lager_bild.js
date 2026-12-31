@@ -30,10 +30,15 @@ function fwTeile(){
     for(let i=0;i<n;i++){const s=ton(k,.14);if(r1>.02)quad(m,p(a,r0,i),p(a,r0,i+1),p(b,r1,i+1),p(b,r1,i),s);else tri(m,p(a,r0,i),p(a,r0,i+1),B,s);}};
   const pfahl=(x,z,h,r,k,y0=-.2,nx=0,nz=0)=>{const t=[x+nx*.82,y0+(h-y0)*.82,z+nz*.82];stab([x,y0,z],t,r,r*.88,k,4);stab(t,[x+nx,h+.06,z+nz],r*.88,.01,holzH,4);};
   const neu=name=>{F=M();T=M();C[name]={F,T};};
-  const profil=(P,w)=>{for(let i=0;i<6;i++){const a=-2+i*4/6,b=a+4/6,j=x=>Math.sin(x*2.3+w)*.07*(Math.abs(x)<1.9);for(let k=0;k<P.length-1;k++){const c=ton(P[k][2],.14);quad(F,[a,P[k][1],P[k][0]+j(a)],[b,P[k][1],P[k][0]+j(b)],[b,P[k+1][1],P[k+1][0]+j(b)],[a,P[k+1][1],P[k+1][0]+j(a)],c);}}
-    for(const x of[-2,2])for(let k=1;k<P.length-2;k++)tri(F,[x,0,P[k][0]],[x,P[k][1],P[k][0]],[x,P[k+1][1],P[k+1][0]],erde);};
-  neu('wall');profil([[2.7,.02,erde],[2.3,.07,dr],[1.4,.07,erde],[1.0,.2,gras],[.45,.75,gras],[-.25,.8,erdeH],[-1.0,.02,erdeH]],1);
-  for(let x=-1.85;x<2;x+=.31)pfahl(x+(rn()-.5)*.05,.1,1.85+rn()*.2,.085,ton(holz,.25),.5);stab([-2,1.35,-.04],[2,1.35,-.04],.05,.05,holzD);
+  const gras2=lin3(0x666f3c),graben=lin3(0x3d2e1d),sohle=lin3(0x2f2315),schatten=lin3(0x57432b);
+  /* Erdwerk quer zur Strecke, P = [z, Höhe, Farbe] von außen nach innen; Gras wird als versetzte Soden in zwei Tönen gelegt */
+  const profil=(P,w)=>{const N=6,j=(x,z)=>Math.sin(x*2.3+w+z)*.09*(Math.abs(x)<1.9);
+    for(let i=0;i<N;i++){const a=-2+i*4/N,b=a+4/N;for(let k=0;k<P.length-1;k++){const soden=P[k][2]===gras,R=soden?3:1;
+      for(let r=0;r<R;r++){const q=t=>[P[k][0]+(P[k+1][0]-P[k][0])*t,P[k][1]+(P[k+1][1]-P[k][1])*t],u=q(r/R),v=q((r+1)/R),c=ton(soden?((i+r+k)&1?gras2:gras):P[k][2],soden?.16:.2);
+        quad(F,[a,u[1],u[0]+j(a,u[0])],[b,u[1],u[0]+j(b,u[0])],[b,v[1],v[0]+j(b,v[0])],[a,v[1],v[0]+j(a,v[0])],c);}}}
+    for(const x of[-2,2])for(let k=0;k<P.length-1;k++){const c=ton(schatten,.08),[z0,y0]=P[k],[z1,y1]=P[k+1];quad(F,[x,-.2,z0],[x,y0,z0],[x,y1,z1],[x,-.2,z1],c);}};
+  neu('wall');profil([[5.0,-.05,erde],[4.5,.42,gras],[3.9,.07,graben],[3.2,.05,sohle],[2.5,.08,graben],[1.35,1.3,gras],[.55,1.55,erdeH],[-.55,1.5,erde],[-1.1,.9,gras],[-1.9,-.05,erde]],1);
+  for(let x=-1.85;x<2;x+=.31)pfahl(x+(rn()-.5)*.05,.05,2.75+rn()*.2,.095,ton(holz,.25),1.3);stab([-2,2.25,-.1],[2,2.25,-.1],.06,.06,holzD);
   neu('palisade');for(let x=-1.85;x<2;x+=.3)pfahl(x+(rn()-.5)*.05,(rn()-.5)*.08,2.2+rn()*.3,.145,ton(holz,.25));for(const h of[.6,1.6])stab([-2,h,-.2],[2,h,-.2],.06,.06,holzD);
   stab([-1.2,.1,-.85],[-1.2,1.5,-.2],.07,.06,holzD);stab([1.3,.1,-.85],[1.3,1.5,-.2],.07,.06,holzD);
   neu('zaun');for(let x=-1.9;x<2;x+=.23)pfahl(x+(rn()-.5)*.04,(rn()-.5)*.05,2.05+rn()*.3,.055,ton(bambus,.3));for(const h of[.5,1.25,1.85])stab([-2,h,.08],[2,h,.08],.045,.045,ton(bambus,.2));
@@ -45,12 +50,12 @@ function fwTeile(){
     kasten(-2,-1.7,.1,1.7,.3,.45,ton(holz,.2));   // Bohle schließt die Lücke zum Nachbarn
     if(plane)for(let i=0;i<5;i++){const a=i/5*PI,b=(i+1)/5*PI,p=(x,w)=>[x,1.7+Math.sin(w)*.75,Math.cos(w)*.66];quad(T,p(-1.6,a),p(1.6,a),p(1.6,b),p(-1.6,b),ton(lin3(0xc6b694),.06));for(const x of[-1.6,1.6])tri(T,[x,1.7,0],p(x,a),p(x,b),lin3(0xa89878));}}
   neu('tor');for(let x=0;x<3.9;x+=.36)kasten(x,x+.33,.12,2.15+(rn()-.5)*.1,-.07,.07,ton(holz,.2));for(const h of[.45,1.7])kasten(.02,3.9,h,h+.2,-.14,-.07,holzD);stab([.1,.55,-.12],[3.8,1.75,-.12],.07,.07,holzD);stab([0,-.2,0],[0,2.7,0],.17,.15,holzD,6);
-  neu('schanz');profil([[2.6,.02,erde],[2.2,.07,dr],[1.3,.07,erde],[.7,.55,gras],[.2,.85,erdeH],[-.3,.82,erdeH],[-1.2,.02,erdeH]],4);
-  for(let x=-1.6;x<2;x+=.8)stab([x-.38,.86,-.02+(rn()-.5)*.1],[x+.38,.86,(rn()-.5)*.1],.11,.11,ton(holzD,.2),5);
+  neu('schanz');profil([[5.0,-.05,erde],[4.5,.48,gras],[3.9,.08,graben],[3.0,.05,sohle],[2.2,.1,graben],[1.0,1.25,gras],[.35,1.4,erdeH],[-.45,1.35,erdeH],[-1.0,.8,gras],[-1.9,-.05,erde]],4);
+  for(let x=-1.6;x<2;x+=.8)stab([x-.38,1.45,.15+(rn()-.5)*.1],[x+.38,1.45,.15+(rn()-.5)*.1],.13,.13,ton(holzD,.2),5);
   neu('korb');for(let i=0;i<4;i++){const x=-1.5+i,h=1.15+rn()*.15,n=8;for(let k=0;k<n;k++){const a=k/n*TAU,b=(k+1)/n*TAU;for(let j=0;j<4;j++){const p=(w,y)=>[x+Math.cos(w)*.46,y,Math.sin(w)*.46];quad(F,p(a,j*h/4),p(b,j*h/4),p(b,(j+1)*h/4),p(a,(j+1)*h/4),ton((j+k)%2?lin3(0xb0945f):lin3(0x8c7048),.12));}
       tri(F,[x+Math.cos(a)*.46,h-.02,Math.sin(a)*.46],[x+Math.cos(b)*.46,h-.02,Math.sin(b)*.46],[x,h+.3,0],ton(erdeH,.15));stab([x+Math.cos(a)*.47,0,Math.sin(a)*.47],[x+Math.cos(a)*.47,h+.08,Math.sin(a)*.47],.018,.015,holzH,3);}}
   neu('reiter');stab([-1.95,.72,0],[1.95,.72,0],.11,.11,ton(holz,.1),6);for(let x=-1.7;x<1.9;x+=.48){const s=Math.round(x/.48)&1?1:-1;for(const q of[-1,1]){const a=[x,.02,q*.72*1],b=[x+s*.05,1.42,-q*.72];stab(a,[x,.72,0],.012,.05,holzH,3);stab([x,.72,0],b,.05,.012,holzH,3);}}
-  neu('pfaehle');for(let r=0;r<2;r++)for(let x=-1.8+r*.3;x<2;x+=.62){stab([x+(rn()-.5)*.1,-.15,-.35+r*.55],[x+(rn()-.5)*.15,1.15+rn()*.3,.55+r*.55],.085,.012,ton(r?holz:holzH,.2),4);}
+  neu('pfaehle');for(let r=0;r<2;r++)for(let x=-1.8+r*.3;x<2;x+=.62){stab([x+(rn()-.5)*.1,-.15,-.45+r*.7],[x+(rn()-.5)*.15,1.4+rn()*.3,.65+r*.7],.14,.02,ton(r?holzD:holz,.2),4);}
   neu('verhau');for(let i=0;i<9;i++){const x=-1.7+i*.43,z=(rn()-.5)*.7,e=[x+(rn()-.5)*1.2,.55+rn()*.7,z+.9+rn()*.5];stab([x,.12,z-.9],e,.14,.04,ton(holzD,.3),5);
     for(let k=0;k<4;k++){const t=.3+rn()*.7,p=[x+(e[0]-x)*t,.12+(e[1]-.12)*t,z-.9+(e[2]-z+.9)*t],q=[p[0]+(rn()-.5)*.9,p[1]+rn()*.55,p[2]+(rn()-.3)*.7];stab(p,q,.04,.008,holz,3);
       if(k<3){const g=ton(lin3(0x4d5a2a),.3);tri(F,[q[0]-.22,q[1],q[2]],[q[0]+.22,q[1]+.05,q[2]+.1],[q[0],q[1]+.3,q[2]-.1],g);}}}
@@ -58,15 +63,17 @@ function fwTeile(){
   const naht=(a,b,c,d,k,n)=>{for(let i=0;i<n;i++){const u=i/n,v=(i+1)/n,l=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t,p[2]+(q[2]-p[2])*t];quad(T,l(a,b,u),l(a,b,v),l(d,c,v),l(d,c,u),ton(k,.09));}};
   const first=(name,b,l,h,wh,k)=>{neu(name);for(const s of[-1,1]){naht([s*b/2,wh,-l/2],[s*b/2,wh,l/2],[0,h,l/2],[0,h,-l/2],k,5);if(wh)naht([s*(b/2+.04),0,-l/2],[s*(b/2+.04),0,l/2],[s*b/2,wh,l/2],[s*b/2,wh,-l/2],[k[0]*.8,k[1]*.8,k[2]*.8],5);}
     for(const s of[-1,1]){const z=s*l/2,g=[k[0]*.82,k[1]*.82,k[2]*.82];tri(T,[-b/2,wh,z],[b/2,wh,z],[0,h,z],g);if(wh)quad(T,[-b/2,0,z],[b/2,0,z],[b/2,wh,z],[-b/2,wh,z],g);}
+    for(const s of[-1,1])for(let f=0;f<2;f++){const t=.15+rn()*.55,z=(rn()-.5)*l*.7,q=(t,z)=>[s*((b/2)*(1-t)+.025),wh+(h-wh)*t+.015,z];quad(T,q(t,z),q(t,z+.55),q(t+.22,z+.55),q(t+.22,z),ton([k[0]*.7,k[1]*.66,k[2]*.6],.1));}
+    for(const s of[-1,1])quad(T,[s*(b/2+.07),0,-l/2],[s*(b/2+.07),0,l/2],[s*(b/2+.02),Math.max(.16,wh*.4),l/2],[s*(b/2+.02),Math.max(.16,wh*.4),-l/2],[k[0]*.55,k[1]*.5,k[2]*.42]);
     tri(T,[-b*.2,0,-l/2-.03],[b*.2,0,-l/2-.03],[0,h*.78,-l/2-.03],dunkel);stab([0,h,-l/2-.25],[0,h,l/2+.25],.045,.045,holz);stab([0,0,-l/2-.05],[0,h+.25,-l/2-.05],.05,.04,holz);
     for(const s of[-1,1])for(const u of[-.4,.4])stab([s*b*.5,wh+.05,u*l],[s*(b/2+.8),.02,u*l*1.15],.015,.015,holzH,3);};
-  first('zleder',3.2,3.4,2.1,.55,lin3(0x8d6c46));first('zkeil',2.6,3.4,1.9,0,lin3(0xd8d2c0));first('zfirst',3.4,4.2,2.3,.7,lin3(0xc6b898));
+  first('zleder',3.2,3.4,2.1,.55,lin3(0x8d6c46));first('zkeil',2.6,3.4,1.9,0,lin3(0xa2987f));first('zfirst',3.4,4.2,2.3,.7,lin3(0x9d8f70));
   const rund=(name,R,wh,h,k,band,dach)=>{neu(name);const n=10;for(let i=0;i<n;i++){const a=i/n*TAU,b=(i+1)/n*TAU,p=(w,r,y)=>[Math.cos(w)*r,y,Math.sin(w)*r],c=ton(band&&i%2?band:k,.07);
       quad(T,p(a,R,0),p(b,R,0),p(b,R,wh),p(a,R,wh),c);if(dach){const m=wh+(h-wh)*.7;quad(T,p(a,R*1.03,wh),p(b,R*1.03,wh),p(b,R*.6,m),p(a,R*.6,m),ton(dach,.07));tri(T,p(a,R*.6,m),p(b,R*.6,m),[0,h,0],ton(dach,.07));quad(F,p(a,R*1.04,wh-.1),p(b,R*1.04,wh-.1),p(b,R*1.04,wh+.08),p(a,R*1.04,wh+.08),holzD);}
       else tri(T,p(a,R*1.14,wh),p(b,R*1.14,wh),[0,h,0],[c[0]*.9,c[1]*.9,c[2]*.9]);}
     quad(T,[-.45,0,-R*1.01],[.45,0,-R*1.01],[.45,wh*.95,-R*1.01],[-.45,wh*.95,-R*1.01],dunkel);stab([0,h-.1,0],[0,h+.75,0],.04,.03,holz);};
-  rund('zrund',2.1,1.5,3.5,lin3(0xcbbd9e),lin3(0x8a5a40));rund('jurte',2.6,1.55,3.0,lin3(0xc9c0ac),null,lin3(0xb4a991));rund('jurtegross',4.4,2.0,4.4,lin3(0xe0d8c4),null,lin3(0xc9bea2));
-  rund('rundgross',3.9,2.4,5.6,lin3(0xd8ceb4),lin3(0x8e3b2a));first('feldrot',6,7,3.9,1.4,lin3(0x93402c));first('feldweiss',5.4,6.4,3.5,1.2,lin3(0xe4dfd0));
+  rund('zrund',2.1,1.5,3.5,lin3(0xa3957a),lin3(0x8a5a40));rund('jurte',2.6,1.55,3.0,lin3(0x9f9580),null,lin3(0x897e68));rund('jurtegross',4.4,2.0,4.4,lin3(0xada28a),null,lin3(0x978b72));
+  rund('rundgross',3.9,2.4,5.6,lin3(0xab9f84),lin3(0x8e3b2a));first('feldrot',6,7,3.9,1.4,lin3(0x93402c));first('feldweiss',5.4,6.4,3.5,1.2,lin3(0xaca38d));
   for(const gross of[false,true]){neu(gross?'pavgross':'pavillon');const b=gross?3:1.7,h=gross?2.4:1.8,k=lin3(gross?0x9a3226:0xbfae86),d=lin3(gross?0x3f4a44:0x59604e);
     for(const[x0,z0,x1,z1]of[[-1,1,1,1],[1,1,1,-1],[-1,-1,-1,1]])naht([x0*b,0,z0*b],[x1*b,0,z1*b],[x1*b,h,z1*b],[x0*b,h,z0*b],k,4);
     for(const x of[-1,1])quad(T,[x*b,0,-b],[x*b*.4,0,-b],[x*b*.4,h,-b],[x*b,h,-b],k);
@@ -83,6 +90,13 @@ function fwTeile(){
   neu('waffen');for(let k=0;k<6;k++){const a=k/6*TAU;stab([Math.cos(a)*.55,0,Math.sin(a)*.55],[-Math.cos(a)*.1,2.25,-Math.sin(a)*.1],.025,.022,holzH,3);stab([-Math.cos(a)*.1,2.25,-Math.sin(a)*.1],[-Math.cos(a)*.15,2.55,-Math.sin(a)*.15],.04,.005,eisen,3);}
   neu('holz');for(let r=0;r<3;r++)for(let k=0;k<5-r;k++)stab([-.8,.14+r*.23,(k-(4-r)/2)*.29],[.8,.14+r*.23,(k-(4-r)/2)*.29],.13,.13,ton(k%2?holz:holzH,.15),5);
   for(const x of[1.4,2.1]){stab([x,0,.2],[x,.45,.2],.3,.37,holz,8);stab([x,.45,.2],[x,.9,.2],.37,.3,holzH,8);}
+  neu('leine');{for(const x of[-4,0,4])stab([x,-.2,0],[x,1.25,0],.09,.07,holzD,5);stab([-4,1.1,0],[4,1.1,0],.025,.025,holzH,3);
+    for(const[x,c]of[[-3.1,0x5a3d26],[-1.3,0x33251a],[1.2,0x7a5636],[3.0,0x4a3624]]){const k=lin3(c),m=lin3(0x1c1410),dx=(rn()-.5)*.3;
+      stab([x,1.0,.55],[x+dx,1.02,2.05],.34,.31,k,6);stab([x,1.1,.7],[x,1.55,.1],.19,.12,k,5);stab([x,1.55,.1],[x,1.3,-.35],.13,.07,k,5);stab([x,1.62,.2],[x,1.2,.85],.05,.03,m,3);stab([x+dx,1.15,2.1],[x+dx*1.6,.5,2.35],.08,.02,m,3);
+      for(const u of[-.2,.2])for(const z of[.75,1.9])stab([x+u+dx*(z-.55)/1.5,.9,z],[x+u*1.05+dx*(z-.55)/1.5,0,z+(rn()-.5)*.25],.085,.05,k,4);}
+    for(const x of[-2.4,2.2])stab([x,.1,-.6],[x+1,.12,-.55],.3,.22,ton(lin3(0xa8904e),.1),6);}
+  neu('saecke');for(const[x,z,r]of[[0,0,.34],[.62,.12,.3],[.3,.55,.32],[.3,.18,.27]]){const y=x===.3&&z===.18?.45:0,k=ton(lin3(0x8d7a56),.18);stab([x,y,z],[x,y+.38,z],r*.8,r,k,6);stab([x,y+.38,z],[x+.05,y+.68,z],r,.06,k,6);}
+  kasten(-1.2,-.5,0,.55,-.2,.45,ton(holz,.2));
   neu('feuerstelle');for(let i=0;i<7;i++){const a=i/7*TAU,x=Math.cos(a)*.7,z=Math.sin(a)*.7;kasten(x-.16,x+.16,0,.2,z-.16,z+.16,ton(stein,.2));}kasten(-.5,.5,.04,.18,-.09,.09,dunkel);kasten(-.09,.09,.06,.2,-.5,.5,dunkel);
   const geo=m=>{if(!m.P.length)return null;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(m.P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(m.N,3));g.setAttribute('color',new THREE.Float32BufferAttribute(m.C,3));return g;};
   for(const k in C)C[k]={F:geo(C[k].F),T:geo(C[k].T)};
@@ -144,7 +158,8 @@ void main(){float v=vU.y,n=n2(vec2(vU.x*4.+vS*23.,v*3.-uT*2.8-vS*9.))*.65+n2(vec
       if(dreckig){if(!TE){TE=fwTeile();material();}INST.length=0;tor.length=0;for(const e of DEKO){e.m.copy(e.m0);if(e.c0)e.c.copy(e.c0);INST.push(e);}
         for(const s of W.seg)strecke(s);
         for(const s of W.seg)if(s.tot)for(const e of s.inst){e.c.setScalar(.6);if(!e.tor)e.m.multiply(_m.makeScale(1,.25,1));}
-        netze();feuerNeu=true;}
+        netze();feuerNeu=true;
+        if(KORNR.frei){const C=W.lager,S=W.seg;KORNR.frei((x,z)=>{if(C&&Math.abs(x)<C.HW+7&&(z-C.z0)*C.s>-9&&(z-C.z0)*C.s<C.D+7)return true;for(const s of S)if(W.dist(s,x,z)<5.5)return true;return false;});}}
       if(feuerNeu)flammenSetzen();
       if((uhr+=dt)>.12){const d=uhr;uhr=0;
         for(const e of tor){const t=e.tor;if(t.s.tot)continue;let nah=false;const mx=(t.s.ax+t.s.bx)/2,mz=(t.s.az+t.s.bz)/2;
@@ -183,10 +198,12 @@ function lagerBauen(g){
   /* Seite a–b mit Torlücke (Breite br) bei Anteil u */
   function mitTor(t,a,b,u=.5,br=8,tor='tor'){const lg=Math.hypot(b[0]-a[0],b[1]-a[1]),q=(v)=>[a[0]+(b[0]-a[0])*v,a[1]+(b[1]-a[1])*v],h=br/2/lg;linie(t,a,q(u-h));linie(t,q(u+h),b);if(tor)linie(tor,q(u-h),q(u+h));return[q(u-h),q(u+h),q(u)];}
   const deko=(k,x,d,ry=0,sc=1,col)=>{const[wx,wz]=P(x,d);if(W.nass(wx,wz))return null;const e=B.setze(k,wx,wz,ry+(s>0?0:PI),sc,col);e.c0=e.c.clone();B.deko.push(e);return e;};
-  const zelt=(k,x,d,r,ry=0,col)=>{const e=deko(k,x,d,ry+(rn()-.5)*.16,.94+rn()*.12,col);if(!e)return;const[wx,wz]=P(x,d);W.item(wx,wz,r,1,seite,{zelt:true,inst:[e]});hindAdd(wx,wz,r*.66);const h=HIND[HIND.length-1];if(h&&h.x===wx)h.allein=true;};
+  const zelt=(k,x,d,r,ry=0,col)=>{const e=deko(k,x,d,ry+(rn()-.5)*.55,.84+rn()*.3,col!=null?col:[0xffffff,0xece4d4,0xd2c6b2,0xfaf3e4,0xbdb3a2][rn()*5|0]);if(!e)return;const[wx,wz]=P(x,d);W.item(wx,wz,r,1,seite,{zelt:true,inst:[e]});hindAdd(wx,wz,r*.66);const h=HIND[HIND.length-1];if(h&&h.x===wx)h.allein=true;};
   const banner=(x,d)=>{const[wx,wz]=P(x,d);if(W.nass(wx,wz))return;const e=B.setze('banner',wx,wz,s>0?0:PI,1,farbe);e.c0=e.c.clone();B.deko.push(e);};
   const turm=(x,d)=>deko('turm',x,d);
-  const reihen=(k,d0,nr,dx,dd,r,aus=6)=>{for(let j=0;j<nr;j++)for(let x=aus;x<HW-5;x+=dx)for(const q of[-1,1])zelt(k,q*(x+(rn()-.5)*.4),d0+j*dd,r);};
+  /* je drei Zelte eine Rotte, dazwischen eine Lagergasse; hie und da fehlt eines */
+  const reihen=(k,d0,nr,dx,dd,r,aus=6)=>{for(let j=0;j<nr;j++)for(const q of[-1,1]){let i=0;for(let x=aus+rn()*.8;x<HW-8;x+=dx+(++i%3?0:2.4))if(rn()>.11)zelt(k,q*(x+(rn()-.5)*.9),d0+j*dd+(rn()-.5)*1.5+(x>HW*.55?q*.7:0),r);}};
+  const leine=(x,d)=>{const e=deko('leine',x,d,PI/2*(x<0?1:-1));if(!e)return;const[wx,wz]=P(x,d);for(let z=-3;z<=3;z+=2)hindAdd(wx+(x<0?.9:-.9),wz+z,1.1);};
   const w=HW,feld=(k,r)=>{zelt(k,0,D-11,r);banner(-r-2,D-14);banner(r+2,D-14);};
   if(typ==='castrum'){
     const Q=[[-w,5],[-w+5,0],[w-5,0],[w,5],[w,D-5],[w-5,D],[-w+5,D],[-w,D-5]];
@@ -224,10 +241,14 @@ function lagerBauen(g){
     for(const q of[t0,t1])turm(q[0]+(q[0]<0?-1.6:1.6),q[1]+2.4);for(const q of[h0,h1])turm(q[0]+(q[0]<0?-1.6:1.6),q[1]-2.4);
     reihen('zfirst',D-14,2,7,7,2.2,9);reihen('zrund',D-22,1,8,0,2.2,12);feld('rundgross',3.4);
   }
-  /* Lagerleben */
+  /* Lagerleben: Pferdeleinen an den Flanken, Vorräte und Feuer sparsam */
+  if(typ!=='wagenburg')for(const q of[-1,1])leine(q*(w-3.6),D-13);
+  for(const q of[-1,1]){deko('saecke',q*(w*.34+rn()*3),D-2.6-rn(),rn()*TAU);deko('saecke',q*(w*.66),D-24.5,rn()*TAU);}
   for(const q of[-1,1]){for(const[x,d]of[[w*.3,D-24],[w*.72,D-24],[w*.5,D-3]]){const[wx,wz]=P(q*x,d);if(!W.nass(wx,wz))B.feuer(wx,wz);}
     deko('waffen',q*5,D-22);deko('holz',q*(w*.5),D-25,q);deko('waffen',q*(w-9),D-23);}
   W.ordnen();
+  /* im Lager liegt kein Acker: Feldfarbe und Furchen weg, darunter kommt der ausgetretene Boden */
+  {const Q=feldTex.image.data;for(let j=0;j<SPZ;j++){const pz=-HZ+(j+.5)/SPZ*2*HZ;if((pz-z0)*s<-9||(pz-z0)*s>D+7)continue;for(let i=0;i<SPX;i++){const px=-HX+(i+.5)/SPX*2*HX;if(Math.abs(px)<HW+7)Q[(j*SPX+i)*4+3]=0;}}feldTex.needsUpdate=true;}
   umHide(0,0,0,(px,pz)=>Math.abs(px)<HW+6&&(pz-z0)*s>-9&&(pz-z0)*s<D+8);for(let x=-HW+4;x<HW;x+=9)for(let d=4;d<D;d+=10)umPaint(x,z0+s*d,7);
 }
 /* Verteidiger im Lager antreten lassen: Geschütze und Schützen vorn, Fußvolk dahinter, Reiter in der Mitte hinten */
