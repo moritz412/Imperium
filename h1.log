@@ -1,0 +1,10 @@
+SCHLACHT {"art":"hoehe","saat":1,"sieg":true,"t":1079,"ph":"ende","hof":2,"von":3,"Th":{"1":152,"2":732,"s1":[348,112],"s2":[189,36]},"fin":"sturm","bad":0,"n":170110,"n_":[378,225],"g_":[122,173],"offen":[true,true,true],"leiter":[false,false,false],"sek":26}
+SCHLACHT {"art":"hoehe","saat":2,"sieg":true,"t":986,"ph":"ende","hof":2,"von":3,"Th":{"1":136,"2":484,"s1":[352,135],"s2":[232,57]},"fin":"sturm","bad":0,"n":155857,"n_":[378,225],"g_":[105,156],"offen":[true,true,true],"leiter":[false,false,false],"sek":23}
+SCHLACHT {"art":"hoehe","saat":3,"sieg":false,"t":880,"ph":"ende","hof":2,"von":3,"Th":{"1":152,"2":356,"s1":[343,131],"s2":[277,74]},"fin":null,"bad":0,"n":158051,"n_":[378,225],"g_":[79,169],"offen":[true,true,true],"leiter":[false,false,false],"sek":23}
+SCHLACHT {"art":"hoehe","saat":4,"sieg":false,"t":1276,"ph":"ende","hof":2,"von":3,"Th":{"1":156,"2":548,"s1":[338,123],"s2":[275,61]},"fin":null,"bad":0,"n":225639,"n_":[378,225],"g_":[83,156],"offen":[true,true,true],"leiter":[false,false,false],"sek":31}
+SCHLACHT {"art":"hoehe","saat":5,"sieg":false,"t":1002,"ph":"ende","hof":2,"von":3,"Th":{"1":152,"2":400,"s1":[348,127],"s2":[286,59]},"fin":null,"bad":0,"n":181734,"n_":[378,225],"g_":[82,150],"offen":[true,true,true],"leiter":[false,false,false],"sek":27}
+SCHLACHT {"art":"hoehe","saat":6,"sieg":false,"t":495,"ph":"ende","hof":2,"von":3,"Th":{"1":152,"2":316,"s1":[343,137],"s2":[317,73]},"fin":null,"bad":0,"n":113526,"n_":[378,225],"g_":[48,113],"offen":[true,true,false],"leiter":[false,false,false],"sek":18}
+SCHLACHT {"art":"hoehe","saat":7,"sieg":false,"t":346,"ph":"ende","hof":1,"von":3,"Th":{"1":136,"s1":[349,137]},"fin":null,"bad":0,"n":87223,"n_":[378,225],"g_":[29,88],"offen":[true,false,false],"leiter":[false,false,false],"sek":15}
+SCHLACHT {"art":"hoehe","saat":8,"sieg":false,"t":808,"ph":"ende","hof":1,"von":3,"Th":{"1":140,"s1":[345,112]},"fin":null,"bad":0,"n":150465,"n_":[378,225],"g_":[83,145],"offen":[true,true,false],"leiter":[false,false,false],"sek":22}
+MESS {"art":"hoehe","stufe":2,"n":8,"siege":2,"anteil":25,"median":933,"von":346,"bis":1276,"haengt":0,"inMauer":0,"fehler":[]}
+ENDE 0 nach 312 s
