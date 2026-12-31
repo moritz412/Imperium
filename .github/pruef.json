@@ -1,0 +1,1 @@
+[{"n": "hn1", "c": "node -r ./cloud.js hn_kampagne_t.js"}, {"n": "hn2", "c": "node -r ./cloud.js hn_kampagne_t.js"}, {"n": "hn3", "c": "node -r ./cloud.js hn_kampagne_t.js"}, {"n": "rm1", "c": "node -r ./cloud.js rm_kampagne_t.js"}, {"n": "rm2", "c": "node -r ./cloud.js rm_kampagne_t.js"}, {"n": "rm3", "c": "node -r ./cloud.js rm_kampagne_t.js"}]
