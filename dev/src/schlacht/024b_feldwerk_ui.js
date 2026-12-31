@@ -34,7 +34,7 @@ function fwTipp(x,z){   // Tipp aufs Feld in der Aufstellung; true = verbraucht
   uiAktualisieren();return true;}
 function fwMenue(){
   const e=$('gefechte'),ep=fwEpoche(0),voll=FWK.stuecke.length>=FW_MAX;
-  e.innerHTML='<h3>Befestigen · '+FWK.stuecke.length+' von '+FW_MAX+'</h3>'+FW_ZEIT[ep].map(a=>{const A=FW_STUECK[a];return'<button class="gf fwgf" data-a="'+a+'"'+(voll?' style="opacity:.5"':'')+'><img alt="" width="64" height="46" style="float:left;margin:0 10px 0 0" src="'+fwBildchen(a)+'"><b>'+A.n+'</b><small>'+A.d+'</small></button>';}).join('')+
+  e.innerHTML='<h3>Befestigen · '+FWK.stuecke.length+' von '+FW_MAX+'</h3>'+FW_ZEIT[ep].map(a=>{const A=FW_STUECK[a];return'<button class="gf fwgf" data-a="'+a+'"'+' style="display:flex;gap:10px;align-items:center;text-align:left'+(voll?';opacity:.5':'')+'"><img alt="" width="64" height="46" style="flex:none" src="'+fwBildchen(a)+'"><span><b>'+A.n+'</b><small style="display:block">'+A.d+'</small></span></button>';}).join('')+
     (FWK.stuecke.length?'<button class="gf fwgf" data-a="weg"><b>Zurücknehmen</b><small>Danach ein gesetztes Stück antippen.</small></button>':'');
   e.classList.add('an');const b=$('bSchanz').getBoundingClientRect(),h=e.offsetHeight,w=e.offsetWidth;e.style.left=Math.max(8,b.left-w-10)+'px';e.style.top=Math.max(8,Math.min(innerHeight-h-8,b.top))+'px';
   e.querySelectorAll('.fwgf').forEach(k=>{k.addEventListener('pointerdown',ev=>ev.stopPropagation());k.onclick=()=>{gefechteZu();const a=k.dataset.a;
