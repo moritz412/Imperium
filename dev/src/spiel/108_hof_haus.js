@@ -17,7 +17,7 @@ function stammHtml(){const f=S.player,D=dynOf(f),R=D.ruler,h=dynHeir(f),M=dynAll
   if(D.pret)s+=`<section class="hfbox"><p class="warnt">Gegenkönig ${esc(D.pret.n)} hält ${D.pret.ps.filter(pi=>S.prov[pi].owner!==f).map(pi=>esc(PROV_DEF[pi].name)).join(', ')||'keinen Ort mehr'}. Erobere sie zurück, um den Thronstreit zu beenden.</p></section>`;
   const fr=[];if(ahnen.length)fr.push(`<p><b>Ahnen:</b> ${ahnen.map(a=>esc(a.n)).join(', ')}</p>`);if(D.past&&D.past.length)fr.push(`<p><b>Frühere Herrscher:</b> ${D.past.slice(-6).map(a=>`${esc(a.n)} (${a.r} Runden)`).join(', ')}</p>`);if((D.out||[]).length)fr.push(`<p><b>In fremden Häusern:</b> ${D.out.slice(-5).map(o=>`${esc(o.n)} bei ${esc(o.to)}${FACTIONS[o.g]?' ('+esc(FACTIONS[o.g].name)+')':''}`).join(', ')}</p>`);
   if(fr.length)s+=`<section class="hfbox">${fr.join('')}</section>`;
-  return`${hofGrund(heroImg('ev_thron',1,true))}${hofKopfzeile(`Stammbaum der ${esc(D.house)}`,`Hausgesetz: ${esc(L.n)}. ${esc(L.d.replace(/\.?$/,'.'))}${D.regent&&D.rg?` Regentschaft: ${esc(D.rg.k==='kanzler'?'der Kanzler':D.rg.n)}.`:''}`)}<div class="hfroll">${s}${stHaeuser(f)}</div>`;}
+  return`${hofGrund(familienBild())}${hofKopfzeile(`Stammbaum: ${esc(hausN(D.house))}`,`Hausgesetz: ${esc(L.n)}. ${esc(L.d.replace(/\.?$/,'.'))}${D.regent&&D.rg?` Regentschaft: ${esc(D.rg.k==='kanzler'?'der Kanzler':D.rg.n)}.`:''}`)}<div class="hfroll">${s}${stHaeuser(f)}</div>`;}
 function szStamm(){closeModal();hofUnter('stamm','stsm',stammHtml(),szStamm);}
 
 // ---------- Eine Person ----------
@@ -44,7 +44,7 @@ function personHtml(){const f=S.player,D=dynOf(f),M=dynAll(D),R=D.ruler,p=PSZ.id
     if(!p.job)L.push(['amb','Als Botschafter entsenden','']);else if(p.job.k==='amb')L.push(['ambx','Botschafter zurückrufen','']);}
   let haupt=true;const akt=L.map(([k,n,s])=>{if(!k)return`<small>${s}</small>`;const c=haupt&&k!=='unbet'&&k!=='fam'?'hkt':'hfl';if(c==='hkt')haupt=false;return`<button class="${c}${k==='unbet'?' hart':''}" data-u="${k}:${p.id}">${n}</button>${s?`<small>${s}</small>`:''}`;}).join('');
   const treue=gunst?`${Math.round(loyOf(p))}, ${esc(loyTxt(Math.round(loyOf(p))))}${p.kenner&&FACTIONS[p.kenner]?`. Kennt den Hof von ${esc(FACTIONS[p.kenner].name)}`:''}`:'';
-  return`${hofGrund(heroImg('ev_thron',1,true))}${hofKopfzeile(esc(p.n),`${esc(p===R?(p.sex==='f'?'Herrscherin':'Herrscher'):relOf(D,p,M))}, ${Math.floor(p.age)} Jahre, Haus der ${esc(D.house)}${erbe?'. <b>Erbt den Thron.</b>':''}`)}
+  return`${hofGrund(familienBild())}${hofKopfzeile(esc(p.n),`${esc(p===R?(p.sex==='f'?'Herrscherin':'Herrscher'):relOf(D,p,M))}, ${Math.floor(p.age)} Jahre, ${esc(hausN(D.house))}${erbe?'. <b>Erbt den Thron.</b>':''}`)}
    <i class="psb">${hzPort(f,p)}</i><section class="hfbox psf">${fakten}${row('Treue',treue)}</section><div class="gva">${akt}</div>`;}
 function szPerson(id){const D=dynOf(S.player);if(id!==D.ruler.id&&!dynPool(D).some(x=>x.id===id)){szHof2('fam');return;}PSZ.id=id;closeModal();hofUnter('person:'+id,'pssz',personHtml(),()=>szPerson(id));}
 // Aufträge an eine Person: dieselben Auswahlen wie früher, als Tafel über der Seite
@@ -53,7 +53,7 @@ function psWahl(f,p,k){const neu=()=>{renderTop();szPerson(p.id);},wahl=(t,rows,
   else if(k==='gov')wahl(`${p.n} als Statthalter`,dynRegs(f).map(r=>{const G=govOf(f,r),n=regOwn(f,r).length;return{r,n:REG[r].name,s:`${govOrte(n)}, ${G?'bisher '+G.n:'noch ohne Statthalter'}`,b:ic('brief')};}),x=>dynMakeGov(f,p,x.r));
   else if(k==='wed'){const own=kidWedOk(f,p,null);wahl(`${p.n} verheiraten`,[{g:null,n:'Eigener Adel',s:'Kostenlos, 4 Runden mehr Ordnung',b:wap(null),zu:!own.ok}].concat(marryTargets(f).map(g=>{const c=kidWedOk(f,p,g);return{g,n:FACTIONS[g].name,s:c.ok?`${marryCost()} Gold, Beziehung +${WED_REL}, die Häuser sind verschwägert`:c.why,b:wap(g),zu:!c.ok};})),r=>kidWed(f,p,r.g));}
   else if(k==='amb')wahl(`${p.n} als Botschafter`,rivals(f).filter(g=>g!=='horde'&&knows(g)&&inContact(f,g)&&!atWar(f,g)).map(g=>{const c=ambOk(f,p,g);return{g,n:FACTIONS[g].name,s:c.ok?`Beziehung +1 je Runde bis +${p.kenner===g?30:20}${p.kenner===g?' (kennt diesen Hof: doppelt)':''}, genaue Kenntnis des fremden Hauses`:c.why,b:wap(g),zu:!c.ok};}),r=>{p.job={k:'amb',g:r.g};loyAdd(p,5);addLog(`${p.n} geht als Botschafter an den Hof von ${FACTIONS[r.g].name}.`,true,'good');});
-  else if(k==='bet')wahl(`${p.n} verloben`,marryTargets(f).map(g=>{const c=dynBetOk(f,p,g);return{g,n:FACTIONS[g].name,s:c.ok?`Haus der ${dynOf(g).house}, ${betCost()} Gold, Beziehung +10, bei der Hochzeit +15`:c.why,b:wap(g),zu:!c.ok};}),r=>dynBetroth(f,p,r.g));}
+  else if(k==='bet')wahl(`${p.n} verloben`,marryTargets(f).map(g=>{const c=dynBetOk(f,p,g);return{g,n:FACTIONS[g].name,s:c.ok?`${hausN(dynOf(g).house)}, ${betCost()} Gold, Beziehung +10, bei der Hochzeit +15`:c.why,b:wap(g),zu:!c.ok};}),r=>dynBetroth(f,p,r.g));}
 function psKlick(k,id){const f=S.player,D=dynOf(f),p=id===D.ruler.id?D.ruler:dynPool(D).find(x=>x.id===id);if(!p)return;
   if(k==='person'){szPerson(id);return;}if(k==='fam'){HZ.fam=D.ruler.id;szHof2('fam');return;}
   if(k==='erbe'){D.heir=id;const h=dynHeir(f);toast(h?`${h.n} ist nun Erbe`:'Erbe bestimmt');szPerson(id);}

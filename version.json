@@ -1,5 +1,5 @@
 {
-"version": "v310b-98b50f7165",
+"version": "v314b-5932be645a",
 "files": {
 "img/u_sheet2.webp": "95903d71f5ead29b",
 "img/boden_luft.webp": "52fb55c803c4020b",
@@ -237,17 +237,17 @@
 "img/vr_rom_markt_3bo.webp": "4b30dd2721f9fd01",
 "img/pk_n1.json": "5982ac02258941fc",
 "img/pk_n2.json": "c912183613e11497",
-"img/pk_ku_afrika.json": "abb585e115845db9",
-"img/pk_ku_china.json": "68af03c408b43c17",
-"img/pk_ku_indien.json": "e907a0d934dd7105",
-"img/pk_ku_japan.json": "23aef8b75d945d29",
-"img/pk_ku_meso.json": "88e5d0006cf76552",
+"img/pk_ku_afrika.json": "8afc8ecb1d6ddd1f",
+"img/pk_ku_china.json": "29b685383bb09d57",
+"img/pk_ku_indien.json": "bdf88d36fed80641",
+"img/pk_ku_japan.json": "95475259c87adeb6",
+"img/pk_ku_meso.json": "1764952ecf93cf43",
 "img/pk_ku_nord.json": "46a006868e88c308",
-"img/pk_ku_orient.json": "479352bdf1627c4a",
-"img/pk_ku_steppe.json": "3e7bcbccda33982f",
-"img/pk_ku_korea.json": "cf1435c2b66201a9",
-"img/pk_ku_sea.json": "8cc711b0977dee1f",
-"img/pk_ku_na.json": "fb47a9527b4c7376",
+"img/pk_ku_orient.json": "04e3e100a8250d60",
+"img/pk_ku_steppe.json": "5ef0764cf8dbf857",
+"img/pk_ku_korea.json": "2261ed88276edd2a",
+"img/pk_ku_sea.json": "4c038023cbcd6e6c",
+"img/pk_ku_na.json": "133ffded481a0fb3",
 "img/pk_kv_afrika.json": "59cc8b20ad5c4857",
 "img/pk_kv_china.json": "f23eb990710ca10f",
 "img/pk_kv_indien.json": "0b063c1bce1eca22",
@@ -261,6 +261,8 @@
 "img/start_8.webp": "c8b07985727424ec",
 "img/start_9.webp": "631036abc4aff605",
 "img/pk_belag3.json": "fd1fa8d1b46465f1",
+"img/pk_see.json": "5c6460e0f7837e02",
+"img/pk_ku_eu.json": "cc177ac7fb12dbb0",
 "proto/einheiten_kampagne.json": "c6988fcf71c05448",
 "proto/figuren/b2_armbrust.json": "3af46fd11250fcfd",
 "proto/figuren/b2_bogen.json": "f1e68f79abd3b730",
@@ -1332,6 +1334,6 @@
 "proto/tex/wiese_luft.webp": "df72ada97ea33372",
 "proto/tex/ziegelmauer.webp": "bc69625ff5668b70",
 "proto/tex/ziegelmauer_n.webp": "b7686b8dbe2badee",
-"index.html": "83eb688788ffc81c"
+"index.html": "1c8f66a40ae82fbb"
 }
 }

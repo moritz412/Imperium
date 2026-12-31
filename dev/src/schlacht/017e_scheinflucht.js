@@ -3,7 +3,7 @@
    Araber, Mamluken, Osmanen, Kosaken, Normannen bei Hastings), weichen, locken Verfolger aus der Ordnung und wenden. Wer verfolgt, ist eine Weile anfällig
    (u.finteK, über kesselK in Angriff und Abwehr). Disziplinierte fallen seltener darauf herein, jeder Versuch macht die nächsten unglaubwürdiger.
    Zustand: u.finte={t,L} beim Flüchtenden, u.finteZ/u.finteBy beim Verfolger. Im Sturm, in Geschichten und im Mehrspieler aus (GEL.finteAus). */
-const FINTE_MAX=2,FINTE_PAUSE=45,FINTE_SEITE=4,FINTE_K=.74,FINTE_DAUER=12;
+const FINTE_MAX=2,FINTE_PAUSE=45,FINTE_SEITE=4,FINTE_K=.6,FINTE_DAUER=12;
 let FINTE={n:[0,0],bild:false,hereingefallen:0,versuche:0,t:0};
 function finteNeu(){FINTE={n:[0,0],bild:false,hereingefallen:0,versuche:0,t:0};}
 function finteVolk(e){const st=String(e.stamm||''),k=e.kultur||'',p=e.paket||'',ep=e.epoche|0;
@@ -75,8 +75,9 @@ function finteTakt(dt){
 function finteKI(u){
   if(u.finte)return true;
   if(u.finteZ>schlachtZ&&u.finteBy>=0){const T=U[u.finteBy];if(!gone(T)&&T.state!=='flieht'&&!u.engaged){auftrag(u,T.i,true);return true;}return false;}
-  if(!KIS[u.side]||Math.random()>.05||FINTE.n[u.side]>=3||u.strength<u.np*.45||!finteKann(u)||finteGrund(u))return false;
+  if(!KIS[u.side]||Math.random()>.035||FINTE.n[u.side]>=3||u.strength<u.np*.45||!finteKann(u)||finteGrund(u))return false;
   const e=finteFeind(u);if(!e||e.art||e.def.reit&&e.fern)return false;
+  if(!u.fern&&speerT(e)&&Math.random()<.7)return false;   // gegen Speere lohnt das Kehrtmachen selten
   if(!u.engaged&&(e.fern&&e.mun>0||Math.hypot(e.mx-u.mx,e.mz-u.mz)>32))return false;
   return finteStart(u);}
 /* ---------- Bild und Knopf ---------- */

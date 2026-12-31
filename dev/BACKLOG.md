@@ -24,6 +24,8 @@
 - **Reihenfolge:** Bauweisen Frankreich und England als Nächstes; Seeschlacht nach Erobern und Belagerung; Trailer erst, wenn die Grafik weiter ist; Mehrspieler-Oberfläche später. Fertige Pakete weiter ohne Rückfrage veröffentlichen, sobald die Tests grün sind.
 
 ## Gerade in Arbeit
+- **Seegebiete, Flüsse, Geistesblitze, Zweig `seefluss`** (31.12., gebaut und auf GitHub geprüft, nicht auf main): Teile 124 bis 126, Bilder `img/pk_see.json`, Tests `seegebiet_t`, `fluss_t`, `blitz_forsch_t`. Nur freies Spiel.
+  Offen: echtes iPad, Zoll und Hafensperre in einer von Hand gespielten Partie, Forschung ab der Frühen Neuzeit (alle Themen vor Epochenende bekannt), eigenes Seebild für die Antike, Glasfenster im antiken Geistesblitz-Bild.
 - **Erobern nach Provinzen, Zweig `erobern3`** (31.12., nicht auf main): Mitfallen je Epoche, besetzt und eingegliedert, Befreiung, ein Fenster je Provinz, Provinzfrieden, Karte, KI. Gilt nur für neue freie Partien (`S.ero`). Schalter der KI: `KI_ERO` in `050b_ki_erobern.js`, dort stehen auch die Befunde.
   Größtes Reich, Median am Epochenende, alt → neu (je 10 Partien): Antike 5,7 → 6,8 %, Völkerwanderung 18,2 → 17,1, Mittelalter 10,1 → 12,2, Frühe Neuzeit 10 → 12,3, Napoleon 11,9 → 15,4. **Ziel 20 bis 35 % verfehlt.** Offen: Sieg in Provinzen, Weltreich, Startwelten neu rechnen, Test auf dem iPad.
 - **Wirtschaft und Unruhe, Zweig `wirtschaft`** (fertig, noch nicht auf main): Befund und Änderungen in `dev/docs/befund_wirtschaft.md`. Offen für Moritz: Soll Vernachlässigung ab dem Hochmittelalter mehr kosten?
@@ -112,10 +114,7 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
 - **Schlachten im Hauptmenü ausbauen**: Freie Schlacht gibt es schon. Dazu könnten kommen: berühmte Schlachten, eine Belagerungsreihe, Aufgaben mit Medaillen, gespeicherte eigene Aufstellungen.
 - Geführter Einstieg: Kurzer erster Weg durch das Spiel. Noch nicht freigegeben.
 
-- Seegebiete statt Einzelfahrten: Wer ein Meer beherrscht, kassiert Handel und sperrt Überfahrten.
-- Flüsse als Straßen und Grenzen: Schiffbare Flüsse beschleunigen Handel und Nachschub.
 - Spätspiel: Ambitionen, Epochenwertung, Reichsteilung: Drittes Paket des Spätspiels.
-- Forschung mit Querverbindungen und Geistesblitzen: Noch nicht freigegeben.
 - Besondere Orte: Flut, abziehendes Lager, Vorhof als Falle: Ideen aus der Recherche zu Südostasien, der Steppe und China.
 
 ## Zuletzt erledigt
@@ -128,6 +127,10 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
   2. Reiter werden unterwegs abgefangen: `kampfTick` (015) wertet jeden Feind unter 6 m als Kontakt, auch wenn er nicht das Ziel ist.
   3. Schützen halten gegen Speerträger viel zu lange stand, Drücken dauert allgemein zu lange (Moralwerte MV_* in 014).
   4. Wetter in der Freien Schlacht: normal → Schnee → normal lässt den Schnee liegen (098_freie_schlacht, `freiGel`).
+- **v530 (erledigt):** Namen, Seegebiete, Fluesse, Geistesblitze (namen_welt_t, seegebiet_t, fluss_t, blitz_forsch_t)
+- **v530 (erledigt):** x
+- **v529 (erledigt):** Truppenrollen und Kessel (truppenrollen_t, kesselschlag_t)
+- **v529 (erledigt):** x
 - **v528 (erledigt):** Erobern Etappe 3 bis 5, Kriegsideen (erobern_t, uebergabe_t, ring_t, scheinflucht_t, bautrupps_t)
 - **v528 (erledigt):** x
 - **v527 (erledigt):** Aufstieg der Orte (aufstieg_t)

@@ -72,9 +72,9 @@ function fleetsAt(pi){return(S.fleets||[]).filter(x=>x.p===pi);}
 
 function fleetPower(fl){return fl.n*SHIP_T[clamp(fl.e,0,4)].p*(0.4+0.6*fl.hp/100);}
 // Häfen: nur Provinzen mit Hafengebäude; blockiert, wenn eine feindliche Flotte nahe am Hafen liegt
-function blockaded(pi){const P=S.prov[pi];if(!P||!(P.b&&P.b.port>0))return false;const o=P.owner,h=fleetSeaPos(pi);return(S.fleets||[]).some(x=>x.f!==o&&atWar(x.f,o)&&Math.hypot((x.x??h.x+9)-h.x,(x.z??h.z+9)-h.z)<BLOCK_R);}
-function blockerOf(pi){const P=S.prov[pi],h=fleetSeaPos(pi);return(S.fleets||[]).find(x=>x.f!==P.owner&&atWar(x.f,P.owner)&&Math.hypot(x.x-h.x,x.z-h.z)<BLOCK_R)||null;}
-function seaBlocked(f,i,j){if(!S.fleets||!S.fleets.length)return false;let en=0,me=0;const A=fleetSeaPos(i),B=fleetSeaPos(j);for(const x of S.fleets){if(x.x==null)continue;const d=Math.min(Math.hypot(x.x-A.x,x.z-A.z),Math.hypot(x.x-B.x,x.z-B.z));if(d>1.6)continue;if(x.f===f)me+=fleetPower(x);else if(atWar(f,x.f))en+=fleetPower(x);}return en>0&&en>me;}
+function blockaded(pi){const P=S.prov[pi];if(!P||!(P.b&&P.b.port>0))return false;const o=P.owner,h=fleetSeaPos(pi);return(S.fleets||[]).some(x=>x.f!==o&&atWar(x.f,o)&&Math.hypot((x.x??h.x+9)-h.x,(x.z??h.z+9)-h.z)<BLOCK_R)||!!meerSperre(pi);}
+function blockerOf(pi){const P=S.prov[pi],h=fleetSeaPos(pi);return(S.fleets||[]).find(x=>x.f!==P.owner&&atWar(x.f,P.owner)&&Math.hypot(x.x-h.x,x.z-h.z)<BLOCK_R)||meerSperre(pi);}
+function seaBlocked(f,i,j){if(!S.fleets||!S.fleets.length)return false;{const mf=meerFahrt(f,i,j);if(mf)return mf==='zu';}let en=0,me=0;const A=fleetSeaPos(i),B=fleetSeaPos(j);for(const x of S.fleets){if(x.x==null)continue;const d=Math.min(Math.hypot(x.x-A.x,x.z-A.z),Math.hypot(x.x-B.x,x.z-B.z));if(d>1.6)continue;if(x.f===f)me+=fleetPower(x);else if(atWar(f,x.f))en+=fleetPower(x);}return en>0&&en>me;}
 function fleetName(f){const F=S.fac[f];F.fcount=(F.fcount||0)+1;return`Flotte ${roman(F.fcount)}`;}
 function shipCost(f){return Math.round(SHIP_T[ep()].c*EPOCH_COST[ep()]);}
 function portFleet(f,pi){const h=fleetSeaPos(pi);return(S.fleets||[]).find(x=>x.f===f&&x.x!=null&&Math.hypot(x.x-h.x,x.z-h.z)<0.8)||null;}
@@ -91,18 +91,18 @@ function navalBattle(A,D,erg){const pa=fleetPower(A)*rnd(0.85,1.15),pd=fleetPowe
   if(erg){const an=A.n,dn=D.n;A.n=Math.min(FLEET_MAX,erg.a[0]+(win?erg.gen:0));D.n=Math.min(FLEET_MAX,erg.d[0]+(win?0:erg.gen));if(win&&A.n<1)A.n=1;if(!win&&D.n<1)D.n=1;A.hp=clamp(Math.round(erg.a[1]),15,100);D.hp=clamp(Math.round(erg.d[1]),15,100);res.aLost=Math.max(0,an-erg.a[0]);res.dLost=Math.max(0,dn-erg.d[0]);res.gen=erg.gen;res.selbst=true;}
   else{W.n=Math.max(1,W.n-wl);W.hp=Math.max(20,W.hp-Math.round(15+25*r));L.n-=ll;L.hp=Math.max(15,L.hp-40);res.aLost=win?wl:ll;res.dLost=win?ll:wl;}
   if(L.n<=0){killFleet(L);res.sunk=true;}else{const h=homePort(L);if(h!=null){const p=fleetSeaPos(h);setFleetPos(L,p.x,p.z);L.mp=0;}else{killFleet(L);res.sunk=true;}}
-  W.mp=0;const pl=A.f===S.player||D.f===S.player;addLog(`Seeschlacht bei ${PROV_DEF[res.p].name}: ${FACTIONS[W.f].name} siegt über ${FACTIONS[L.f].name}${res.sunk?', die feindliche Flotte ist vernichtet':''}.`,pl,pl?(W.f===S.player?'good':'bad'):'info');return res;}
+  W.mp=0;try{blzEreignis(W.f,'seesieg');}catch(e){}const pl=A.f===S.player||D.f===S.player;addLog(`Seeschlacht bei ${PROV_DEF[res.p].name}: ${FACTIONS[W.f].name} siegt über ${FACTIONS[L.f].name}${res.sunk?', die feindliche Flotte ist vernichtet':''}.`,pl,pl?(W.f===S.player?'good':'bad'):'info');return res;}
 function fleetReveal(fl,pts){if(fl.f!==S.player||!S.known)return 0;let n=0;const W=worldAt(fl.x,fl.z);for(const i of coastList(W)){if(S.known[i]||!isAct(i))continue;const h=fleetSeaPos(i);if(pts.some(q=>Math.hypot(q.x-h.x,q.z-h.z)<3.2)){S.known[i]=true;n++;}}if(n){try{applyKnown();refreshOwnership();}catch(e){}}return n;}
 function fleetExplore(fl){if(fl.mp<=0)return 0;const R=fl.mp*1.5;fl.mp=0;if(fl.f!==S.player||!S.known)return 0;let n=0;const W=worldAt(fl.x,fl.z);for(const i of coastList(W)){if(S.known[i]||!isAct(i))continue;const h=fleetSeaPos(i);if(Math.hypot(h.x-fl.x,h.z-fl.z)<R&&waterLine({x:fl.x,z:fl.z},h,12)>0.7){S.known[i]=true;n++;}}if(n){try{applyKnown();refreshOwnership();}catch(e){}}return n;}
 // Bewegung: Pfad bis zur Reichweite; feindliche Flotten am Weg stoppen die Fahrt (Gefecht, wenn gewollt oder angegriffen)
 function enemyFleetNear(fl,x,z,R){let best=null,bd=R;for(const o of S.fleets||[]){if(o===fl||o.f===fl.f||!atWar(fl.f,o.f)||o.x==null)continue;const d=Math.hypot(o.x-x,o.z-z);if(d<bd){bd=d;best=o;}}return best;}
-function moveFleetTo(fl,x,z,opt){opt=opt||{};fleetInit(fl);if(fl.mp<=0.05)return null;const path=seaPathXZ(fl.x,fl.z,x,z,opt.full?fl.mp*6:Math.max(fl.mp*6,30));if(!path)return null;
+function moveFleetTo(fl,x,z,opt){opt=opt||{};fleetInit(fl);if(fl.str&&!opt.str&&fl.f===S.player)fl.str=null;/* eigener Kurs beendet die Streife */if(fl.mp<=0.05)return null;const path=seaPathXZ(fl.x,fl.z,x,z,opt.full?fl.mp*6:Math.max(fl.mp*6,30));if(!path)return null;
   const reach=Math.min(fl.mp,path.cost);let stop=reach,foe=null;
   for(let d=0.15;d<=reach;d+=0.15){const q=pathAt(path.pts,d),e=enemyFleetNear(fl,q.x,q.z,ENGAGE_R);if(e&&!(d<0.5&&Math.hypot(e.x-fl.x,e.z-fl.z)<ENGAGE_R)){stop=d;foe=e;break;}}
   const trail=pathCut(path.pts,stop),end=trail[trail.length-1];fl.anim=trail;setFleetPos(fl,end.x,end.z);fl.mp=Math.max(0,fl.mp-stop);
   fl.goal=(!foe&&path.cost>reach+0.05&&fl.f===S.player)?{x,z}:null;try{fleetReveal(fl,trail);}catch(e){}
   if(foe)return opt.wahl&&seeGeht()?{moved:true,see:foe}:navalBattle(fl,foe);
-  for(let pi=0;pi<S.prov.length;pi++){if(!blockaded(pi))continue;const b=blockerOf(pi);if(b===fl&&(S.prov[pi].owner===S.player||fl.f===S.player)&&fl.blk!==pi){fl.blk=pi;addLog(`${fl.name} (${FACTIONS[fl.f].name}) blockiert den Hafen von ${PROV_DEF[pi].name}.`,true,fl.f===S.player?'good':'bad');}}
+  for(let pi=0;pi<S.prov.length;pi++){if(!blockaded(pi)||meerSperre(pi))continue;const b=blockerOf(pi);if(b===fl&&(S.prov[pi].owner===S.player||fl.f===S.player)&&fl.blk!==pi){fl.blk=pi;addLog(`${fl.name} (${FACTIONS[fl.f].name}) blockiert den Hafen von ${PROV_DEF[pi].name}.`,true,fl.f===S.player?'good':'bad');}}
   return{moved:true,arrived:!fl.goal};}
 function oceanRoutesFor(fl){const o=[];if(!TRANS[ep()].ocean||fl.p==null)return o;const th=PCENTER[fl.p].th;
   for(const[a,b]of OCEAN_ROUTES)for(const[p,q]of[[PI[a],PI[b]],[PI[b],PI[a]]]){if(PCENTER[p].th!==th||!isAct(p)||!isAct(q))continue;const hh=fleetSeaPos(p);o.push({p,q,d:Math.hypot(hh.x-fl.x,hh.z-fl.z)});}
@@ -140,7 +140,7 @@ function fleetRound(){for(const fl of S.fleets||[]){fleetInit(fl);const h=homePo
 // ---- KI: wenige Flotten, gezielte Einsätze ----
 function aiFleets(f){if(f==='horde')return;const F=S.fac[f],own=provsOf(f),ports=own.filter(pi=>S.prov[pi].b.port>0&&!blockaded(pi));if(!ports.length)return;
   const enemies=rivals(f).filter(x=>atWar(f,x)&&x!=='horde');const mine=(S.fleets||[]).filter(x=>x.f===f),ships=mine.reduce((s,x)=>s+x.n,0);
-  const navalFoe=enemies.some(x=>provsOf(x).some(pi=>S.prov[pi].b.port>0));const want=navalFoe?Math.min(5,1+Math.floor(ports.length/2)):Math.min(2,ports.length);
+  const navalFoe=enemies.some(x=>provsOf(x).some(pi=>S.prov[pi].b.port>0));const want=navalFoe?Math.min(5,1+Math.floor(ports.length/2)):Math.min(meerAn()&&ports.length>=5?3:2,ports.length);
   {const pi=ports.slice().sort((a,b)=>threat(b,f)-threat(a,f))[0],sc=canBuildShip(f,pi).cost||Math.round(200*G());if(ships<want&&F.gold>Math.max(sc*(ep()<=1?1.6:2.5),ep()<=1?0:600)&&Math.random()<0.5)buildShip(f,pi);}
   for(const fl of mine){if(!S.fleets.includes(fl)||fl.cargo&&fl.cargo.length)continue;const o=mine.find(x=>x!==fl&&S.fleets.includes(x)&&!(x.cargo&&x.cargo.length)&&x.x!=null&&Math.hypot(x.x-fl.x,x.z-fl.z)<0.8);if(o){o.hp=Math.round((o.hp*o.n+fl.hp*fl.n)/(o.n+fl.n));o.n+=fl.n;S.fleets.splice(S.fleets.indexOf(fl),1);}}
   const taken=new Set();for(const fl of mine.filter(x=>S.fleets.includes(x))){fleetInit(fl);for(let pi=0;pi<S.prov.length;pi++)if(blockerOf(pi)===fl)taken.add(pi);}
@@ -151,7 +151,7 @@ function aiFleets(f){if(f==='horde')return;const F=S.fac[f],own=provsOf(f),ports
     for(let j=0;j<S.prov.length;j++){const P=S.prov[j];if(!(P.b.port>0)||P.owner===f||P.owner==='frei'||!atWar(f,P.owner)||taken.has(j))continue;if(isHumanP(P.owner)&&(S.turn<dif().grace||!siegeAt(j)&&Math.random()<0.6))continue;
       const h=fleetSeaPos(j),d=Math.hypot(h.x-fl.x,h.z-fl.z);if(d>R*2)continue;const def=(S.fleets||[]).filter(o=>o.f===P.owner&&o.x!=null&&Math.hypot(o.x-h.x,o.z-h.z)<2).reduce((s,o)=>s+fleetPower(o),0);if(def>fleetPower(fl)*0.8)continue;
       const v=1+PROV_DEF[j].tax/15+(siegeAt(j)?2.5:0)-d*0.04+Math.random()*0.4;if(v>bv){bv=v;best=j;bx=h.x;bz=h.z;}}
-    if(best!=null&&bv>1){if(typeof best==='number')taken.add(best);const r=moveFleetTo(fl,bx,bz);fl.goal=null;}}}
+    if(best!=null&&bv>1){if(typeof best==='number')taken.add(best);const r=moveFleetTo(fl,bx,bz);fl.goal=null;}else meerKi(f,fl);}}
 // Flotten auf der Karte
 const FLT=new Map(),FLEETPOS={};
 function fleetSeaPos(pi){if(FLEETPOS[pi])return FLEETPOS[pi];const c=CAP[pi];let best=null;
@@ -216,7 +216,7 @@ function syncFleets(){if(!S)return;fleetsInit();const live=new Set((S.fleets||[]
     const vis=isKnown(fl.p)&&(PCENTER[fl.p].th===CAM.th);t.g.visible=vis;t.chip.style.display=vis?'':'none';const nv=Math.min(3,Math.ceil(fl.n/4));t.ships.forEach((m,i)=>m.visible=Math.floor(i/2)<nv);
     const mine=fl.f===S.player,sel=UI.fleet===fl.id;t.ring.visible=sel;const cu=(fl.cargo||[]).length;
     t.chip.className='achip fchip'+(sel?' sel':mine&&fl.mp>0.3&&!S.over?' ready':'');t.chip.innerHTML=`<i style="${cst(fl.f)}"></i><span class="num">⚓${fl.n}</span>${cu?`<em class="stc">⚔${cu}</em>`:''}`;}
-  try{syncPorts();}catch(e){console.warn('Häfen',e);}needRender=3;}
+  try{syncPorts();}catch(e){console.warn('Häfen',e);}try{meerSync();}catch(e){console.warn('Meere',e);}needRender=3;}
 // Fahrt sichtbar animieren
 function fleetAnim(t){let on=false;for(const[,k]of FLT){if(!k.path)continue;const dur=Math.min(1600,300+k.plen*120),u=Math.min(1,(t-k.pt0)/dur),d=k.plen*(1-(1-u)*(1-u));const q=pathAt(k.path,d),q2=pathAt(k.path,Math.min(k.plen,d+0.05));k.g.position.set(q.x,clamp(heightAt(q.x,q.z)-0.01,0,0.5),q.z);if(Math.hypot(q2.x-q.x,q2.z-q.z)>1e-4)k.g.rotation.y=Math.atan2(-(q2.z-q.z),q2.x-q.x)-0.6+Math.PI/2;if(u>=1){k.path=null;k.g.position.set(k.tx,k.ty||0,k.tz);}on=true;}if(on)needRender=Math.max(needRender,2);}
 // Vorschau des Kurses
@@ -257,10 +257,10 @@ function fleetSailTap(fl,x,z,foe){if(!fl||fl.f!==S.player)return;
   const turns=path.cost<=fl.mp?0:Math.ceil((path.cost-fl.mp)/fleetRange(fl));toast(`${foe?'Angriff auf '+foe.name+' · ':''}Strecke ${path.cost.toFixed(1)} · ${turns?`Ankunft in ${turns} ${turns===1?'Runde':'Runden'}`:'diese Runde'} · nochmal tippen zum Segeln`);}
 function fleetSheetHtml(){const fl=(S.fleets||[]).find(x=>x.id===UI.fleet);if(!fl)return null;fleetInit(fl);const mine=fl.f===S.player,T=SHIP_T[clamp(fl.e,0,4)],P=S.prov[fl.p],hp=homePort(fl),inPort=hp!=null&&Math.hypot(fleetSeaPos(hp).x-fl.x,fleetSeaPos(hp).z-fl.z)<0.9;
   const blk=[];for(let pi=0;pi<S.prov.length;pi++)if(blockerOf(pi)===fl)blk.push(pi);
-  const st=inPort?'Im eigenen Hafen, wird repariert':blk.length?`Blockiert den Hafen von ${blk.map(i=>esc(PROV_DEF[i].name)).join(', ')}`:'Auf See';
+  const st=meerFlZeile(fl)?meerFlZeile(fl):inPort?'Im eigenen Hafen, wird repariert':blk.length?`Blockiert den Hafen von ${blk.map(i=>esc(PROV_DEF[i].name)).join(', ')}`:'Auf See';
   let h=`<div class="ptitle"><span class="crest" style="${cst(fl.f)}"></span><div><h2>${esc(fl.name)}</h2><p>${esc(FACTIONS[fl.f].name)} · vor ${esc(PROV_DEF[fl.p].name)} · Stärke ${Math.round(fleetPower(fl))}</p></div></div>
     <div class="stats"><div><span>Schiffe</span><b>${fl.n} ${T.n}</b></div><div><span>Zustand</span><b>${fl.hp} %</b></div><div><span>Reichweite</span><b>${fl.mp.toFixed(1)}/${fleetRange(fl).toFixed(0)}</b></div></div><p class="note" style="margin:-4px 0 10px">${st}. Platz für ${fl.n*SHIP_CAP} Einheiten. Sold ${Math.round(fl.n*2*EPOCH_INC[ep()])} je Runde.${fl.goal?' Unterwegs zu einem Ziel.':''}</p>`;
-  if(!mine)return h;
+  if(!mine)return h;h+=meerFlKnopf(fl);
   if(hp!=null&&inPort){const c=canBuildShip(S.player,hp);h+=`<div class="row"><button class="btn${c.ok?' primary':''}" data-act="ship" data-p="${hp}"${c.ok?'':' disabled'}>Schiff bauen · ${shipCost(S.player)} Gold</button></div>${c.ok?'':`<p class="note" style="margin:4px 0 0">${c.why}</p>`}`;}
   h+=`<div class="row" style="margin-top:8px"><button class="btn primary" data-act="fsail"${fl.mp>0.05?'':' disabled'}>⛵ Segeln: Ziel auf dem Meer antippen</button>${fl.mp>0.05?'<button class="btn" data-act="fexplore">Erkunden</button>':''}</div>
     <p class="note" style="margin:4px 0 8px">Grün = diese Runde erreichbar, gelb = spätere Runden. Eine Flotte nahe an einem feindlichen Hafen blockiert ihn: halbe Steuern, kein Seehandel, und eine Belagerung hungert die Stadt schneller aus.</p>`;

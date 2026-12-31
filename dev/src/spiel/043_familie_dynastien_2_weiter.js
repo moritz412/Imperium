@@ -121,7 +121,7 @@ EVENTS.push(
     S.thronMsg={t:S.turn,o:m?m.o:old.n,oa:m?m.oa:old.age,n:D.ruler.n,a:D.ruler.age,h:D.house,rg:!!D.regent};}catch(e){}};}
 function thronMsgShow(m,then){const sd=S.turn,u1=heroImg('ruler_death',sd,false),u2=heroImg('ruler_new',sd,false);
   const pic=u1||u2?`<div class="ephero evhero" style="display:flex;gap:4px;background:none;box-shadow:none">${[u1,u2].filter(Boolean).map(u=>`<div style="flex:1;border-radius:12px;background:url('${u}') center/cover"></div>`).join('')}</div>`:heroHtml('ev_thron',sd,true);
-  const t=`${m.o} ist im Alter von ${m.oa} Jahren gestorben. `+(m.rg?`${m.n} ist erst ${m.a} Jahre alt. Bis zur Volljährigkeit führt ein Regent die Geschäfte.`:`${m.n} (${m.a} Jahre) aus dem Haus der ${m.h} besteigt den Thron. Der Hof trauert und huldigt zugleich.`);
+  const t=`${m.o} ist im Alter von ${m.oa} Jahren gestorben. `+(m.rg?`${m.n} ist erst ${m.a} Jahre alt. Bis zur Volljährigkeit führt ein Regent die Geschäfte.`:`${m.n} (${m.a} Jahre) aus dem ${hausN(m.h)} besteigt den Thron. Der Hof trauert und huldigt zugleich.`);
   showModal(`${pic}<p class="eyebrow" style="margin:0 0 6px">Herrscherhaus</p><h2>${esc(m.n)} besteigt den Thron</h2><p class="sub">${fmtYear(S.year)}</p><p>${esc(t)}</p>`,[{label:'Weiter',cls:'primary',fn:then}]);AUDIO.sfx('horn');}
 {const _e=runEvents;runEvents=function(done){const m=S.thronMsg;S.thronMsg=null;if(!m||!alive(S.player)||m.t<S.turn-2)return _e(done);
   if(S.dynQ){S.dynQ.old=m.o;return _e(done);}thronMsgShow(m,()=>_e(done));};}

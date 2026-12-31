@@ -153,7 +153,7 @@ function ewZeigen(n,body,done){EW_AKT={n,body,done};const me=S.player,X=epFoc(),
   if(X.n)P.push([bild(X.img),X.n,`Es drohen ${X.t}.`]);
   if(I[1])P.push([bild('ev_talent'),'Was jetzt hilft',I[1]]);
   if(ou||ob)P.push([bild('ev_feldherr'),`${EPOCH_SHIELD} Runden Schonfrist`,`${[ou?`${ou} ${ou===1?'Einheit':'Einheiten'}`:'',ob?`${ob} ${ob===1?'Bau':'Bauten'}`:''].filter(Boolean).join(' und ')} aus alter Zeit. Umrüsten kostet jetzt die Hälfte.`]);
-  if(n.thr)P.push([bild('ev_thron'),n.thr.rg?'Ein Kind auf dem Thron':'Ein neuer Herrscher',n.thr.rg?`${n.thr.n} ist ${n.thr.a} Jahre alt, ein Regent führt die Geschäfte.`:`${n.thr.n} aus dem Haus der ${n.thr.h} folgt auf ${n.thr.o}.`]);
+  if(n.thr)P.push([bild('ev_thron'),n.thr.rg?'Ein Kind auf dem Thron':'Ein neuer Herrscher',n.thr.rg?`${n.thr.n} ist ${n.thr.a} Jahre alt, ein Regent führt die Geschäfte.`:`${n.thr.n} aus dem ${hausN(n.thr.h)} folgt auf ${n.thr.o}.`]);
   const ch=n.changes&&n.changes.find(c=>c[1]===me),V=n.choice?[...(n.keep&&PEOPLE[n.keep]?[n.keep]:[]),...n.choice.filter(x=>x!==n.keep)]:[];
   const html=`<div class="szbg" style="background-image:url('img/ep_${n.e}.webp')"></div><div class="szv ewv"></div><section class="ewl"><p class="eww">${fmtYear(S.year)}</p><h1>${esc(EPOCHS[n.e].name)}</h1>${I[0]?`<p class="ews">${esc(I[0])}</p>`:''}${ch&&ch[0]!==FACTIONS[me].name?`<p class="ews">${esc(ch[0])} wird zu ${esc(FACTIONS[me].name)}.</p>`:''}
   <ul class="ewp">${P.map(x=>`<li><i style="background-image:url('${x[0]()}')"></i><span><b>${esc(x[1])}</b><small>${esc(x[2])}</small></span></li>`).join('')}</ul>

@@ -10,6 +10,7 @@ const ROLLE={art:{reiter:8,fuss:2.5,weit:18,flucht:.3},   // Mutverlust je Sekun
 const rolleZaeh=u=>WA||u.art?1:ROLLE.zaeh[u.ein.epoche|0];
 /* 0 = leichte Reiter, 1 = schwere (aus der Kampagnenstärke der Reiterart) */
 const rossWucht=u=>{if(u.wucht==null){const V=KAMP.VARIANTS[u.ein.id];u.wucht=Math.max(0,Math.min(1,((V&&V.m.str||1)-.9)/.45));}return u.wucht;};
+const gelockt=u=>u.finteZ>schlachtZ&&u.finteBy>=0;
 const reiter=u=>u.def.reit&&!u.ele&&!u.wagen;
 const schwertT=u=>!u.def.reit&&!u.art&&!u.fern&&!u.def.speer;
 const speerT=u=>!u.def.reit&&!u.art&&u.def.speer;
@@ -36,6 +37,7 @@ function rolleMut(u,F,dt){
 /* Faktor auf den Schaden eines Hiebs von a auf d */
 function rolleHieb(a,d){
   if(WA||a.ele||d.ele||d.fa==='karree')return 1;
+  if(reiter(a)&&gelockt(d))return 1.7;   // Verfolger in Unordnung: die gewendeten Reiter treffen ungedeckte Männer
   const alt=(a.ein.epoche|0)<4;
   if(alt&&schwertT(a)&&speerT(d)&&d.flank<=1)return d.def.pike?1+(ROLLE.speer.hieb-1)*.6:ROLLE.speer.hieb;
   if(alt&&speerT(a)&&schwertT(d))return ROLLE.speer.stich;
@@ -46,7 +48,7 @@ function rolleHieb(a,d){
 /* zusätzlicher Mutverlust je Aufprall eines Reiters (w = Wucht dieses Anpralls) */
 function rolleStoss(a,d,w,vorn){
   if(WA||!reiter(a)||(a.ein.epoche|0)>=4||d.fa==='karree')return 0;
-  if(speerT(d))return vorn?0:ROLLE.speer.flanke*w;
+  if(speerT(d))return vorn&&!gelockt(d)?0:ROLLE.speer.flanke*w;
   return(schwertT(d)?ROLLE.ross.stoss*rossWucht(a):schuetzT(d)?ROLLE.ross.schuetz*(.5+rossWucht(a)):0)*w;
 }
 /* zusätzlicher Mutverlust je Treffer aus der Ferne: offenes Schwert- und Speerfußvolk zermürbt, Elefanten werden unruhig */

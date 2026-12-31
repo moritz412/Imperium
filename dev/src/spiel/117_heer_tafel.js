@@ -64,7 +64,7 @@ const flAn=()=>(UI.mode==='fleet'||UI.mode==='fsail')&&(S.fleets||[]).find(x=>x.
 const FL_SIEG={fsail:'weiter',fexplore:'karte',ship:'ware',focean:'weiter',fport:'trade',fattack:'bruch',land:'acc'};
 function lFlotte(fl){const mine=fl.f===S.player,T=SHIP_T[clamp(fl.e,0,4)];FL_L=mine?blattKnoepfe($('#shBody'),/^(prov|army|fleet)$/):[];
   const an=FL_L.filter(x=>x.act==='land'),sonst=FL_L.filter(x=>x.act!=='land');
-  const k=(ico,n,d,zu)=>`<button class="ls${zu?' zu':''}" data-lt="${d}"${zu?` data-lz="${esc(zu)}"`:''}><i>${SIEG(ico)}</i>${esc(n)}</button>`;
+  const k=(ico,n,d,zu)=>`<button class="ls${zu?' zu':''}" data-lt="${d}"${zu?` data-lz="${esc(zu)}"`:''}><i>${ico==='streife'?MEER_SYMB:SIEG(ico)}</i>${esc(n)}</button>`;
   const kurz={fsail:'Segeln',ship:'Schiff bauen',fexplore:'Erkunden'};
   return`<div class="lbild"><span class="crest" style="${cst(fl.f)}"></span></div><div class="lmitte"><div class="lname"><h2>${esc(fl.name)}</h2><span>${UI.mode==='fsail'?'Tippe auf dem Meer auf das Ziel':`${fl.n} ${esc(T.n)}, Zustand ${fl.hp} %`}</span></div><div class="lsym">${sonst.slice(0,5).map(x=>k(FL_SIEG[x.act]||'brief',kurz[x.act]||x.n.split(':')[0].split(' · ')[0],'fl:'+FL_L.indexOf(x),x.zu?x.sub||'Geht gerade nicht':'')).join('')}${an.length?k('acc','Anlanden','mehr:flotte'):''}${sonst.length>5?k('brief','Mehr','mehr:flotte'):''}</div></div><div class="lreihe"></div>`;}
 
