@@ -1,0 +1,358 @@
+{
+ "jobs": [
+  {
+   "id": "f2",
+   "model": "fish",
+   "items": [
+    {
+     "k": "r1",
+     "call": "r1",
+     "text": "[shouting] Haltet stand! [shouting] Keiner weicht zurück!",
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "ref": "ref/r3.flac",
+     "ref_text": "Vorwärts, Männer! Vorwärts!",
+     "von": "q3_r3b_s41"
+    },
+    {
+     "k": "r3",
+     "call": "r3",
+     "text": "[shouting] Vorwärts, Männer! [screaming] Vorwärts!",
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "ref": "ref/r1.flac",
+     "ref_text": "Haltet stand! Keiner weicht zurück!",
+     "von": "q1_r1b_s21"
+    },
+    {
+     "k": "r4",
+     "call": "r4",
+     "text": "[panicked] [shouting] Reiter! [screaming] Reiter von links!",
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "ref": "ref/r1.flac",
+     "ref_text": "Haltet stand! Keiner weicht zurück!",
+     "von": "q1_r1b_s21"
+    },
+    {
+     "k": "r2",
+     "call": "r2",
+     "text": "[shouting] Schilde hoch!",
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "ref": "ref/r1.flac",
+     "ref_text": "Haltet stand! Keiner weicht zurück!",
+     "von": "q1_r1b_s21"
+    },
+    {
+     "k": "r5",
+     "call": "r5",
+     "text": "[panicked] [screaming] Zurück! Lauft!",
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "ref": "ref/r4.flac",
+     "ref_text": "Reiter! Reiter von links!",
+     "von": "q4_r4b_s43"
+    },
+    {
+     "k": "r7",
+     "call": "r7",
+     "text": "[exhausted] [panting] Sieg! [shouting] Der Sieg ist unser!",
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "ref": "ref/r1.flac",
+     "ref_text": "Haltet stand! Keiner weicht zurück!",
+     "von": "q1_r1b_s21"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "model": "chatterbox",
+   "items": [
+    {
+     "k": "r1",
+     "call": "r1",
+     "text": "Haltet stand! Keiner weicht zurück!",
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "ref": "ref/r3.flac",
+     "ref_text": "Vorwärts, Männer! Vorwärts!",
+     "von": "q3_r3b_s41",
+     "ex": 0.8,
+     "cfg": 0.4
+    },
+    {
+     "k": "r3",
+     "call": "r3",
+     "text": "Vorwärts, Männer! Vorwärts!",
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "ref": "ref/r1.flac",
+     "ref_text": "Haltet stand! Keiner weicht zurück!",
+     "von": "q1_r1b_s21",
+     "ex": 0.8,
+     "cfg": 0.4
+    },
+    {
+     "k": "r4",
+     "call": "r4",
+     "text": "Reiter! Reiter von links!",
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "ref": "ref/r1.flac",
+     "ref_text": "Haltet stand! Keiner weicht zurück!",
+     "von": "q1_r1b_s21",
+     "ex": 0.8,
+     "cfg": 0.4
+    },
+    {
+     "k": "r2",
+     "call": "r2",
+     "text": "Schilde hoch!",
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "ref": "ref/r1.flac",
+     "ref_text": "Haltet stand! Keiner weicht zurück!",
+     "von": "q1_r1b_s21",
+     "ex": 0.8,
+     "cfg": 0.4
+    },
+    {
+     "k": "r5",
+     "call": "r5",
+     "text": "Zurück! Lauft!",
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "ref": "ref/r4.flac",
+     "ref_text": "Reiter! Reiter von links!",
+     "von": "q4_r4b_s43",
+     "ex": 0.8,
+     "cfg": 0.4
+    },
+    {
+     "k": "r7",
+     "call": "r7",
+     "text": "Sieg! Der Sieg ist unser!",
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "ref": "ref/r1.flac",
+     "ref_text": "Haltet stand! Keiner weicht zurück!",
+     "von": "q1_r1b_s21",
+     "ex": 0.8,
+     "cfg": 0.4
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "model": "qwen_base",
+   "items": [
+    {
+     "k": "r1",
+     "call": "r1",
+     "text": "Haltet stand! Keiner weicht zurück!",
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "ref": "ref/r3.flac",
+     "ref_text": "Vorwärts, Männer! Vorwärts!",
+     "von": "q3_r3b_s41"
+    },
+    {
+     "k": "r3",
+     "call": "r3",
+     "text": "Vorwärts, Männer! Vorwärts!",
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "ref": "ref/r1.flac",
+     "ref_text": "Haltet stand! Keiner weicht zurück!",
+     "von": "q1_r1b_s21"
+    },
+    {
+     "k": "r4",
+     "call": "r4",
+     "text": "Reiter! Reiter von links!",
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "ref": "ref/r1.flac",
+     "ref_text": "Haltet stand! Keiner weicht zurück!",
+     "von": "q1_r1b_s21"
+    },
+    {
+     "k": "r2",
+     "call": "r2",
+     "text": "Schilde hoch!",
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "ref": "ref/r1.flac",
+     "ref_text": "Haltet stand! Keiner weicht zurück!",
+     "von": "q1_r1b_s21"
+    },
+    {
+     "k": "r5",
+     "call": "r5",
+     "text": "Zurück! Lauft!",
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "ref": "ref/r4.flac",
+     "ref_text": "Reiter! Reiter von links!",
+     "von": "q4_r4b_s43"
+    },
+    {
+     "k": "r7",
+     "call": "r7",
+     "text": "Sieg! Der Sieg ist unser!",
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "ref": "ref/r1.flac",
+     "ref_text": "Haltet stand! Keiner weicht zurück!",
+     "von": "q1_r1b_s21"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "model": "qwen_vd",
+   "items": [
+    {
+     "k": "r2c",
+     "call": "r2",
+     "text": "Schilde! Hoch!",
+     "desc": "A male military commander with a powerful, deep voice barking a sharp, urgent battle command at maximum volume. Very short, explosive, punchy, outdoors over heavy noise, war film.",
+     "seeds": [
+      51,
+      52,
+      53,
+      54,
+      55,
+      56
+     ]
+    },
+    {
+     "k": "r2d",
+     "call": "r2",
+     "text": "Die Schilde hoch!",
+     "desc": "A young, strong male officer yelling a warning command as arrows are incoming. High tension, extremely loud shout, stretched vowel on the last word, hoarse.",
+     "seeds": [
+      61,
+      62,
+      63,
+      64,
+      65,
+      66
+     ]
+    },
+    {
+     "k": "r2e",
+     "call": "r2",
+     "text": "Schilde hoooch!",
+     "desc": "A male military commander with a powerful, deep voice barking a sharp, urgent battle command at maximum volume. Very short, explosive, punchy, outdoors over heavy noise, war film.",
+     "seeds": [
+      71,
+      72,
+      73,
+      74,
+      75,
+      76
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "model": "qwen_vd",
+   "items": [
+    {
+     "k": "r8c",
+     "call": "r8",
+     "text": "Uaaaaaaaah!",
+     "desc": "A male warrior letting out a long, wordless, savage war cry at full lung power while charging. Raw, guttural, animalistic, hoarse scream.",
+     "seeds": [
+      61,
+      62,
+      63,
+      64
+     ]
+    },
+    {
+     "k": "r8d",
+     "call": "r8",
+     "text": "Raaaaaaah! Hraaaah!",
+     "desc": "A huge brute roaring like a beast, deep guttural battle roar with no words, extremely loud and aggressive.",
+     "seeds": [
+      71,
+      72,
+      73,
+      74
+     ]
+    },
+    {
+     "k": "r8e",
+     "call": "r8",
+     "text": "Jaaaaaaaa!",
+     "desc": "A male warrior letting out a long, wordless, savage war cry at full lung power while charging. Raw, guttural, animalistic, hoarse scream.",
+     "seeds": [
+      81,
+      82,
+      83,
+      84
+     ]
+    }
+   ]
+  }
+ ]
+}
