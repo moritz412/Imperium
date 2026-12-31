@@ -1,0 +1,1 @@
+[{"n": "enge", "c": "node -r ./cloud.js enge_t.js"}, {"n": "burg", "c": "node -r ./cloud.js burg_t.js"}, {"n": "lager", "c": "TYPEN=castrum node -r ./cloud.js feldlager_t.js"}, {"n": "sturm", "c": "node -r ./cloud.js sturm_t.js"}, {"n": "smoke", "c": "node -r ./cloud.js smoke.js ../imperium.html 8772"}]
