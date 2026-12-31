@@ -1,0 +1,10 @@
+SCHLACHT {"art":"ring","saat":17,"sieg":false,"t":1302,"ph":"schlacht","hof":1,"von":2,"Th":{"1":172,"s1":[336,107]},"fin":null,"bad":0,"n":220225,"n_":[378,225],"g_":[69,151],"offen":[true,true],"leiter":[false,false],"sek":33}
+SCHLACHT {"art":"ring","saat":18,"sieg":true,"t":717,"ph":"ende","hof":1,"von":2,"Th":{"1":166,"s1":[320,112]},"fin":"sturm","bad":0,"n":123037,"n_":[378,225],"g_":[113,151],"offen":[true,true],"leiter":[false,false],"sek":20}
+SCHLACHT {"art":"ring","saat":19,"sieg":true,"t":859,"ph":"ende","hof":1,"von":2,"Th":{"1":170,"s1":[316,110]},"fin":"sturm","bad":0,"n":155482,"n_":[378,225],"g_":[108,173],"offen":[true,true],"leiter":[false,true],"sek":24}
+SCHLACHT {"art":"ring","saat":20,"sieg":true,"t":754,"ph":"ende","hof":1,"von":2,"Th":{"1":172,"s1":[317,111]},"fin":"sturm","bad":0,"n":132521,"n_":[378,225],"g_":[114,162],"offen":[true,true],"leiter":[false,false],"sek":22}
+SCHLACHT {"art":"ring","saat":21,"sieg":true,"t":675,"ph":"ende","hof":1,"von":2,"Th":{"1":212,"s1":[313,104]},"fin":"sturm","bad":0,"n":122388,"n_":[378,225],"g_":[130,141],"offen":[true,true],"leiter":[false,false],"sek":21}
+SCHLACHT {"art":"ring","saat":22,"sieg":true,"t":687,"ph":"ende","hof":1,"von":2,"Th":{"1":192,"s1":[334,110]},"fin":"sturm","bad":0,"n":132544,"n_":[378,225],"g_":[114,144],"offen":[true,true],"leiter":[false,false],"sek":22}
+SCHLACHT {"art":"ring","saat":23,"sieg":true,"t":640,"ph":"ende","hof":1,"von":2,"Th":{"1":172,"s1":[319,111]},"fin":"sturm","bad":0,"n":123977,"n_":[378,225],"g_":[108,146],"offen":[true,true],"leiter":[false,false],"sek":21}
+SCHLACHT {"art":"ring","saat":24,"sieg":true,"t":736,"ph":"ende","hof":1,"von":2,"Th":{"1":172,"s1":[316,111]},"fin":"sturm","bad":0,"n":130212,"n_":[378,225],"g_":[121,156],"offen":[true,true],"leiter":[false,false],"sek":22}
+MESS {"art":"ring","stufe":2,"n":8,"siege":7,"anteil":88,"median":726.5,"von":640,"bis":1302,"haengt":1,"inMauer":0,"fehler":[]}
+ENDE 0 nach 319 s

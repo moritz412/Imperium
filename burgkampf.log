@@ -1,0 +1,12 @@
+MESSUNG Schutz (Verlust in % von 40 Mann, je 8 Saaten; setz = Gefallene Schützen in 12 s [ohne, mit] Setzschilde) {"hoehe":{"setz":[51,14],"ohne":40.6,"ohneZeit":97.3,"mit":18.8,"mitZeit":94.5,"kahl":71.3,"kahlZeit":97.8,"schirmOhne":17.5,"schirmOhneZeit":39.8,"schirmMit":12.5,"schirmMitZeit":38.8,"ram":50,"ramZeit":130.8,"kiOhne":37.5,"kiOhneZeit":97.3,"kiMit":24.1,"kiMitZeit":95.5},"ring":{"setz":[61,13],"ohne":47.5,"ohneZeit":101.8,"mit":18.8,"mitZeit":97,"kahl":70,"kahlZeit":101.5,"schirmOhne":16.9,"schirmOhneZeit":39.5,"schirmMit":7.8,"schirmMitZeit":38.8,"ram":31.6,"ramZeit":124.3,"kiOhne":40.9,"kiOhneZeit":101.8,"kiMit":18.4,"kiMitZeit":97},"castello":{"setz":[35,11],"ohne":15.3,"ohneZeit":91.8,"mit":11.3,"mitZeit":90.8,"kahl":31.3,"kahlZeit":93,"schirmOhne":25.9,"schirmOhneZeit":46.5,"schirmMit":27.8,"schirmMitZeit":46.5,"ram":34.7,"ramZeit":131.8,"kiOhne":13.1,"kiOhneZeit":90,"kiMit":6.9,"kiMitZeit":90}}
+PASS Setzschilde senken die Verluste der Schützen  [[51,14],[61,13],[35,11]]
+PASS Schirme senken die Verluste beim Füllen  [103.39999999999999,172.60000000000002]
+PASS Deckungsfeuer senkt die Verluste beim Füllen  [48.900000000000006,103.39999999999999]
+PASS hoehe: mit Führung der Burg kostet Füllen samt Anmarsch ohne Deckungsfeuer 28 bis 52 % (Richtwert 30 bis 45)  37.5
+FAIL hoehe: Deckungsfeuer senkt das spürbar, schützt aber nicht ganz (Ziel 12 bis 20 %)  [24.1,37.5]
+PASS ring: mit Führung der Burg kostet Füllen samt Anmarsch ohne Deckungsfeuer 28 bis 52 % (Richtwert 30 bis 45)  40.9
+PASS ring: Deckungsfeuer senkt das spürbar, schützt aber nicht ganz (Ziel 12 bis 20 %)  [18.4,40.9]
+FAIL castello: mit Führung der Burg kostet Füllen samt Anmarsch ohne Deckungsfeuer 28 bis 52 % (Richtwert 30 bis 45)  13.1
+FAIL castello: Deckungsfeuer senkt das spürbar, schützt aber nicht ganz (Ziel 12 bis 20 %)  [6.9,13.1]
+PASS Keine Seitenfehler  []
+ENDE 0 nach 143 s

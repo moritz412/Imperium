@@ -1,0 +1,23 @@
+PASS Antike Rom Stufe 1: auf jedem Mauerabschnitt stehen alle auf dem Gang  {"n":23,"mann":759,"schwebt":0,"imStein":0,"blick":0,"arg":[]}
+PASS Mittelalter Stufe 2: auf jedem Mauerabschnitt stehen alle auf dem Gang  {"n":23,"mann":759,"schwebt":0,"imStein":0,"blick":0,"arg":[]}
+PASS Mittelalter Stufe 3: auf jedem Mauerabschnitt stehen alle auf dem Gang  {"n":24,"mann":792,"schwebt":0,"imStein":0,"blick":0,"arg":[]}
+PASS China Mittelalter Stufe 2: auf jedem Mauerabschnitt stehen alle auf dem Gang  {"n":25,"mann":825,"schwebt":0,"imStein":4,"blick":0,"arg":[[6,0,2,-0.6,0],[-11,0,1,-0.6,0],[4,0,1,-0.6,0]]}
+PASS Holz Stufe 1: auf jedem Mauerabschnitt stehen alle auf dem Gang  {"n":18,"mann":594,"schwebt":0,"imStein":0,"blick":0,"arg":[]}
+PASS Höhenburg: auf jedem Mauerabschnitt stehen alle auf dem Gang  {"n":11,"mann":363,"schwebt":0,"imStein":0,"blick":0,"arg":[]}
+PASS Ringburg: auf jedem Mauerabschnitt stehen alle auf dem Gang  {"n":14,"mann":462,"schwebt":0,"imStein":0,"blick":0,"arg":[]}
+PASS Alcázar: auf jedem Mauerabschnitt stehen alle auf dem Gang  {"n":8,"mann":264,"schwebt":0,"imStein":0,"blick":1,"arg":[]}
+PASS Mittelalter Stufe 2: Wechsel, Abstieg und Aufstieg gelingen  {"weg":33,"gab":true,"hinueber":{"t":20,"luft":0},"da":true,"stand":{"n":33,"schwebt":0,"imStein":0,"blick":0,"min":-0.02,"max":-0.02},"herunter":{"t":16.3,"luft":0},"unten":[true,8],"wieder":true,"hinauf":{"t":20,"luft":0},"oben":true,"bresche":{"t":8,"luft":6},"brTote":6,"brOben":false,"haengt":0}
+PASS Mittelalter Stufe 2: niemand gleitet durch Mauer oder Luft (höchstens 2 % der Zeit)  [{"t":20,"luft":0},{"t":16.3,"luft":0},{"t":20,"luft":0}]
+PASS Mittelalter Stufe 2: nach der Bresche hängt niemand in der Luft  [0,6,{"t":8,"luft":6}]
+PASS Antike Rom Stufe 1: Wechsel, Abstieg und Aufstieg gelingen  {"weg":33,"gab":true,"hinueber":{"t":20,"luft":0},"da":true,"stand":{"n":33,"schwebt":0,"imStein":0,"blick":6,"min":-0.01,"max":0},"herunter":{"t":16.8,"luft":0},"unten":[true,9],"wieder":true,"hinauf":{"t":23.3,"luft":0},"oben":true,"bresche":{"t":8,"luft":6.1},"brTote":9,"brOben":false,"haengt":0}
+PASS Antike Rom Stufe 1: niemand gleitet durch Mauer oder Luft (höchstens 2 % der Zeit)  [{"t":20,"luft":0},{"t":16.8,"luft":0},{"t":23.3,"luft":0}]
+PASS Antike Rom Stufe 1: nach der Bresche hängt niemand in der Luft  [0,9,{"t":8,"luft":6.1}]
+PASS Höhenburg: Wechsel, Abstieg und Aufstieg gelingen  {"weg":25,"gab":true,"hinueber":{"t":45,"luft":0},"da":true,"stand":{"n":32,"schwebt":1,"imStein":0,"blick":6,"min":-0.02,"max":7.07},"herunter":{"t":16.5,"luft":0.1},"unten":[true,1],"wieder":true,"hinauf":{"t":21.5,"luft":0},"oben":true}
+PASS Höhenburg: niemand gleitet durch Mauer oder Luft (höchstens 2 % der Zeit)  [{"t":45,"luft":0},{"t":16.5,"luft":0.1},{"t":21.5,"luft":0}]
+PASS Ringburg: Wechsel, Abstieg und Aufstieg gelingen  {"weg":19,"gab":true,"hinueber":{"t":14.3,"luft":0},"da":true,"stand":{"n":33,"schwebt":0,"imStein":0,"blick":0,"min":-0.02,"max":0},"herunter":{"t":15.8,"luft":0},"unten":[true,4],"wieder":true,"hinauf":{"t":16.3,"luft":0},"oben":true}
+PASS Ringburg: niemand gleitet durch Mauer oder Luft (höchstens 2 % der Zeit)  [{"t":14.3,"luft":0},{"t":15.8,"luft":0},{"t":16.3,"luft":0}]
+PASS Alcázar: Wechsel, Abstieg und Aufstieg gelingen  {"weg":21,"gab":true,"hinueber":{"t":17.3,"luft":0},"da":true,"stand":{"n":33,"schwebt":0,"imStein":0,"blick":0,"min":0,"max":0},"herunter":{"t":19,"luft":2.4},"unten":[true,1],"wieder":true,"hinauf":{"t":23.8,"luft":0.7},"oben":true}
+FAIL Alcázar: niemand gleitet durch Mauer oder Luft (höchstens 2 % der Zeit)  [{"t":17.3,"luft":0},{"t":19,"luft":2.4},{"t":23.8,"luft":0.7}]
+FEHLER []
+19/20
+ENDE 1 nach 241 s

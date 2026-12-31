@@ -1,0 +1,10 @@
+SCHLACHT {"art":"ring","saat":17,"sieg":true,"t":720,"ph":"ende","hof":1,"von":2,"Th":{"1":162,"s1":[347,138]},"fin":"sturm","bad":0,"n":127346,"n_":[378,225],"g_":[152,171],"offen":[true,true],"leiter":[false,false],"sek":21}
+SCHLACHT {"art":"ring","saat":18,"sieg":true,"t":746,"ph":"ende","hof":1,"von":2,"Th":{"1":166,"s1":[323,137]},"fin":"sturm","bad":0,"n":125772,"n_":[378,225],"g_":[147,175],"offen":[true,true],"leiter":[false,false],"sek":20}
+SCHLACHT {"art":"ring","saat":19,"sieg":true,"t":716,"ph":"ende","hof":1,"von":2,"Th":{"1":176,"s1":[336,117]},"fin":"sturm","bad":0,"n":133977,"n_":[378,225],"g_":[121,176],"offen":[true,true],"leiter":[false,false],"sek":21}
+SCHLACHT {"art":"ring","saat":20,"sieg":true,"t":809,"ph":"ende","hof":1,"von":2,"Th":{"1":164,"s1":[320,131]},"fin":"sturm","bad":0,"n":127529,"n_":[378,225],"g_":[127,181],"offen":[true,true],"leiter":[false,false],"sek":21}
+SCHLACHT {"art":"ring","saat":21,"sieg":false,"t":666,"ph":"ende","hof":1,"von":2,"Th":{"1":172,"s1":[324,130]},"fin":null,"bad":0,"n":124685,"n_":[378,225],"g_":[100,164],"offen":[true,true],"leiter":[false,false],"sek":22}
+SCHLACHT {"art":"ring","saat":22,"sieg":true,"t":633,"ph":"ende","hof":1,"von":2,"Th":{"1":170,"s1":[325,126]},"fin":"sturm","bad":0,"n":115843,"n_":[378,225],"g_":[146,181],"offen":[true,true],"leiter":[false,false],"sek":20}
+SCHLACHT {"art":"ring","saat":23,"sieg":false,"t":751,"ph":"ende","hof":1,"von":2,"Th":{"1":166,"s1":[322,112]},"fin":null,"bad":0,"n":130239,"n_":[378,225],"g_":[123,159],"offen":[true,true],"leiter":[false,false],"sek":21}
+SCHLACHT {"art":"ring","saat":24,"sieg":false,"t":751,"ph":"ende","hof":1,"von":2,"Th":{"1":186,"s1":[334,139]},"fin":null,"bad":0,"n":142101,"n_":[378,225],"g_":[125,154],"offen":[true,true],"leiter":[false,false],"sek":22}
+MESS {"art":"ring","stufe":2,"n":8,"siege":5,"anteil":63,"median":733,"von":633,"bis":809,"haengt":0,"inMauer":0,"fehler":[]}
+ENDE 0 nach 300 s
