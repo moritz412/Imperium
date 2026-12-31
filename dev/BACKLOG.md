@@ -115,6 +115,7 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
   2. Reiter werden unterwegs abgefangen: `kampfTick` (015) wertet jeden Feind unter 6 m als Kontakt, auch wenn er nicht das Ziel ist.
   3. Schützen halten gegen Speerträger viel zu lange stand, Drücken dauert allgemein zu lange (Moralwerte MV_* in 014).
   4. Wetter in der Freien Schlacht: normal → Schnee → normal lässt den Schnee liegen (098_freie_schlacht, `freiGel`).
+- **v519 (erledigt):** Napoleon-Schlacht Pakete 2 bis 4 (karree_t, feuer_t, waffen_t)
 - **v518 (erledigt):** UI-Etappe 3 Reich, Lage und Gold (reichneu_t)
 - **v517 (erledigt):** Burgkampf und Burg-Grafik nach Moritz Testbelagerung
 - **v516 (erledigt):** Einheiten-Grafik Stufe 2
