@@ -81,7 +81,7 @@ const ECHT_PAKET={M3_naphtha:{schild:0},A1_praetorianer:{schild:.62},A7_silbersc
   M4_af_speer:{schild:.5},M4_af_schwert:{schild:.5},M4_af_bogen:{schild:0,bloss:true},M4_af_reiter:{schild:.4},S1_in_speer:{schild:.5,bloss:true},S1_in_schwert:{schild:.45},S1_in_bogen:{schild:0,bloss:true},S1_in_reiter:{schild:.35},M2_pike:{schild:0},M2_hellebarde:{schild:0},
   U1_az_schwert:{schild:.5},U1_az_speer:{schild:.5},U1_az_wurf:{schild:.3,bloss:true},U1_in_keule:{schild:.45},U1_in_speer:{schild:.45},U1_in_schleuder:{schild:0},U1_pl_bogen:{schild:0,bloss:true},U1_pl_keule:{schild:.4,bloss:true},U1_pl_speer:{schild:.4,bloss:true},U1_pl_reiter:{schild:.2,bloss:true},U1_pl_muskete:{schild:0,bloss:true},   // Völker Amerikas (22.12.)
   // Völker außerhalb Roms (26.12.)
-  M1_krieger:{schild:.5},M1_franke:{schild:.5},R1_comitat:{schild:.62},R1_speer:{schild:.6},S2_so_schwert:{schild:.55,bloss:true},S2_so_speer:{schild:.55,bloss:true},S2_so_bogen:{schild:0,bloss:true},S2_so_reiter:{schild:.3,bloss:true},O1_kr_speer:{schild:.4},O1_kr_schwert:{schild:.4},O1_kr_bogen:{schild:0},
+  M1_krieger:{schild:.5},M1_franke:{schild:.7},R1_comitat:{schild:.62},R1_speer:{schild:.6},S2_so_schwert:{schild:.55,bloss:true},S2_so_speer:{schild:.55,bloss:true},S2_so_bogen:{schild:0,bloss:true},S2_so_reiter:{schild:.3,bloss:true},O1_kr_speer:{schild:.4},O1_kr_schwert:{schild:.4},O1_kr_bogen:{schild:0},
   // Sondertruppen mit eigener Figur (26.12.)
   A7_machimoi:{schild:.5},A2_beduine:{schild:.3},M4_tuareg:{schild:.5},A9_skythe:{schild:0},M3_mamluk:{schild:.4},N1_sipahi:{schild:.4},N1_kizil:{schild:.35},N2_bey:{schild:0},N1_kosak:{schild:0},S1_mansab:{schild:.4},N2_sepoy:{schild:0},O1_kr_hwarang:{schild:.4},O1_jp_sohei:{schild:0},S2_viet:{schild:.5},S2_kris:{schild:.4,bloss:true},U1_az_jaguar:{schild:.5},U1_az_adler:{schild:.5},N2_hochland:{schild:0},N1_karolin:{schild:0},N2_kontin:{schild:0},N2_guerilla:{schild:0},
   O1_qing_speer:{schild:.45},O1_qing_schwert:{schild:.45},O1_qing_reiter:{schild:0},N1_strelitze:{schild:0},N1_fluegelhusar:{schild:0},N2_nizam:{schild:0},
@@ -101,7 +101,7 @@ const FAEH_TEXT={
   schildwall:'Schildwall: die Einheit steht Schild an Schild und läuft nicht.',
   salve:'Salve: einmal je Schlacht Speer, Wurfpfeile, Wurfaxt oder Muskete auf die nächste Einheit (Speer 32 m, Axt 27 m, Muskete 55 m, nicht im Nahkampf).'};
 const SALVE_F={typ:'speer',schildW:.9,reich:32,nachl:[.6,1.8],vorrat:1,schaden:1.3,moral:.4,clip:'speerwurf',wurfT:.55,v:24,weich:0,rueck:0};
-const SALVE_A=Object.assign({},SALVE_F,{reich:27,schaden:1.6,moral:1.1,schildW:.55,v:21,axt:1});   // Franziska (Prokop, Goten II 25): kurz vor dem Zusammenstoß geworfen, zerschlägt Schilde
+const SALVE_A=Object.assign({},SALVE_F,{reich:27,schaden:2.3,moral:2,schildW:.55,v:21,axt:1});   // Franziska (Prokop, Goten II 25): kurz vor dem Zusammenstoß geworfen, zerschlägt Schilde
 const SALVE_K={typ:'kugel',reich:58,nachl:[.4,1.4],vorrat:1,schaden:2.4,moral:.9,clip:'bogen',wurfT:.735,v:190,weich:0,rueck:0,streu:1.1,schildW:.12},salveF=u=>PULVER_PAK[u.def.pakId]?SALVE_K:u.def.pakId==='M1_franke'?SALVE_A:SALVE_F;   // SALVE_K: Musketen unter Ausrüstung der Frühen Neuzeit
 const ECHT_RANG=[{n:'Rekruten',b:0,m:0},{n:'Erprobt',b:.05,m:5},{n:'Veteranen',b:.1,m:10},{n:'Elite',b:.15,m:15},{n:'Legendär',b:.2,m:25}];   // wie RANKS der Kampagne
 const STUFE_NAME=['einfach','verbessert','beste'];
@@ -186,6 +186,10 @@ const ABGLEICH={voltig:.85,jaeger:1.07,A7_hoplit:.9,A6_keltisch:1.08,A6_speer:1.
   M3_ar_speer:1.06,M3_ar_schwert:1.06,M3_ar_bogen:1.06,M3_ar_reiter:1.04,janits:1.13,
   U1_az_schwert:.85,U1_az_speer:.85,U1_az_wurf:.85,jaguar:.85,O1_jp_tachi:1.08,samurai:1.08,teppo:1.08,O1_ashigaru:1.08,O1_jp_reiter:1.08,N1_fluegelhusar:1.15};
 const ABGLEICH_LEBEN={voltig:.85,U1_az_schwert:.92,U1_az_speer:.92,U1_az_wurf:.92,jaguar:.92};
+/* Völkerwanderung (31.12.): Abgleich je Volk statt je Figur, wenn Zeit und Ausrüstung Epoche 1 sind. Messung: rollen_mess.js SATZ=volk, dev/docs/befund_epoche1_schlacht.md */
+const ABGLEICH_SPAET=[[/^frank/,1.3],[/^alemann/,1.22],[/^vandal/,.84],[/gote|gepid/,1.05],[/hunn/,.89]],
+  ABGLEICH_SPAET_K={latein:1.05,griechisch:1.05,persisch:.88,chinesisch:.9,steppe:.89,keltisch:.99,britisch:.99};
+function abgleichSpaet(e){const s=String(e.stamm||e.volk||'');for(const[r,k]of ABGLEICH_SPAET)if(r.test(s))return k;return ABGLEICH_SPAET_K[e.kultur||'']||null;}
 function schlachtEinheit(e){
   const D=KAMP;if(!D)throw new Error('Kampagnendaten nicht geladen');
   const ep=e.epoche|0,ue=e.ausruestungEpoche==null?ep:Math.min(ep,e.ausruestungEpoche|0);
@@ -245,7 +249,10 @@ function schlachtEinheit(e){
     walk:G.walk*spd,run:ele?Math.min(G.run*spd,5.5):G.run*spd,ans:G.ans*(B.chg||1),pike:B.pike||0,skirm:B.skirm?1:(rolle==='missile'?1:0),
     schild:PK.schild,bloss:!!PK.bloss,speer:rolle==='spear',sar:rolle==='spear'&&!ele&&SARISSA[pak]===1,sym:ele?'elefant':reit?G.sym:fern?(fern.typ==='stein'?'schleuder':fern.typ==='pfeil'||fern.typ==='kugel'?'bogen':'wurfspeer'):G.sym,fern,art:art?{guns:artN,crew:3,kan:/kanone|haubitze|bombarde/.test(geraet||''),geraet}:null,pakId:pak,
     reit,ele,wagen,kamel,brecher:!!B.brecher,pferd:P.pferd||null,fell:P.fell||null,gross:P.gross||1,lanze:reit&&!ele&&!wagen&&pak!=='A2_numidisch'&&pak!=='N2_husar'&&pak!=='N2_kuerass'&&pak!=='N2_graureiter'&&!FERN_PAKET[pak],rg:ele?3.0:reit?2.1:rolle==='spear'?(B.pike?1.9:1.7):1.6,reach:ele?2.4:reit?1.7:rolle==='spear'?(B.pike?1.35:1.2):1.1};   // Speerlänge: nur wenig weiter als das Schwert (war 2,0/1,45; schon 0,1 m mehr Schlagweite entschied Paargefechte)   // reit = Reiter (Pferd + Reiter je Figur) · lanze = Ansturm mit gesenkter Lanze · rg Schlagweite · reach Standabstand
-  {const k=ABGLEICH[e.variante]||ABGLEICH[pak]||1;if(k!==1){werte.atk*=k;werte.def*=k;werte.mor*=e.variante==='voltig'?k:1+(k-1)*.5;if(fern&&werte.fern)werte.fern.schaden*=k;werte.hp*=ABGLEICH_LEBEN[e.variante]||ABGLEICH_LEBEN[pak]||1;}}
+  if(pak==='M1_franke')werte.ans*=1.35;else if(pak==='M1_krieger')werte.ans*=1.15;   // stürmischer Anlauf der Stammeskrieger
+  if(ep===1&&ue===0)werte.mor-=3;   // 31.12.: wer die alte Ausrüstung trägt, traut sich in der neuen Zeit weniger zu
+  if(ue<ep&&werte.fern)werte.fern.schaden*=D.EPOCH_STR[ue]/D.EPOCH_STR[ep];   // 31.12.: alte Fernwaffen trafen wie neue, nur Nahkampfwerte sanken
+  {const k=(ep===1&&ue===1&&!ABGLEICH[e.variante]&&abgleichSpaet(e))||ABGLEICH[e.variante]||ABGLEICH[pak]||1;if(k!==1){werte.atk*=k;werte.def*=k;werte.mor*=e.variante==='voltig'?k:1+(k-1)*.5;if(fern&&werte.fern)werte.fern.schaden*=k;werte.hp*=ABGLEICH_LEBEN[e.variante]||ABGLEICH_LEBEN[pak]||1;}}
   const f=[];
   if(art){f.push(ue>=3?'Geschütze: größte Reichweite, lange Nachladezeit, die Vollkugel reißt ganze Reihen':'Geschütze: größte Reichweite, lange Nachladezeit, durchschlagender Bolzen');f.push('Sehr langsam; die Bedienung wehrt sich im Nahkampf kaum');}
   else if(fern)f.push(fern.typ==='stein'?'Schleuderer: große Reichweite':fern.typ==='pfeil'?'Bogenschützen: größte Reichweite':fern.typ==='kugel'?'Musketen: schwere Treffer, langsam zu laden, Schilde helfen kaum':'Wurfspeere: kurze Reichweite');
