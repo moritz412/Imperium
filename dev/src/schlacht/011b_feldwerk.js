@@ -12,7 +12,7 @@ const FWART={   // hp: Mann-Sekunden bis zur Bresche · deck: Geschosse abgefang
   schanz:{tempo:.4,deck:.55,parade:.35,brand:0},korb:{tempo:.6,hp:140,deck:.55,parade:.25,brand:0},reiter:{tempo:.5,hp:60,deck:0,parade:.1,brand:.2},
   pfaehle:{tempo:.5,hp:70,deck:0,parade:.15,brand:.3},verhau:{tempo:.35,hp:100,deck:.3,parade:.2,brand:.9}};
 let FWK=null;
-const HEIM=.15,MUT=.55;
+const HEIM=.15,MUT=.35;
 function feldwerkNeu(){
   const SEG=[],ITEMS=[],RAST=new Map(),NX=FELD_X+5,NZ=FELD_Z+5,NC=NX*NZ,ZS=new Int16Array(NC),FELDER=new Map(),HEAP=[],HK=[];
   let ver=1,nFeld=0,uhr=0,torU=0,ansage={},brennt=0,verbrannt=0,breschen=0;
