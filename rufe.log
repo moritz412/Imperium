@@ -1,0 +1,7 @@
+PASS 32 Rufdateien vorhanden  "516 KB"
+PASS Epoche 0: Rufe kommen, aber selten (höchstens einer je 4 s, im Mittel höchstens einer je 10 s)  {"ep":0,"sek":300,"rufe":{"rede":1,"stand":3,"zurueck":2,"pfeile":2,"links":2,"rechts":2,"gebruell":1,"brechen":1,"weicht":1},"zahl":15,"max":1,"zeit":[1,59,77,96,112,128,144,161,181,215,231,247,263,283,299]}
+PASS Epoche 1: Rufe kommen, aber selten (höchstens einer je 4 s, im Mittel höchstens einer je 10 s)  {"ep":1,"sek":291,"rufe":{"rede2":1,"schilde":2,"pfeile":2,"rechts":1,"stand":2,"links":1,"vor":1,"brechen":1,"weicht":2},"zahl":13,"max":1,"zeit":[1,17,33,58,80,96,112,131,162,187,211,227,281]}
+PASS Epoche 4: Rufe kommen, aber selten (höchstens einer je 4 s, im Mittel höchstens einer je 10 s)  {"ep":4,"sek":252,"rufe":{"rede":1,"links":1,"rechts":1,"angriff":1,"zurueck":2,"brechen":1,"stand":1},"zahl":8,"max":1,"zeit":[1,54,70,104,123,156,172,207]}
+PASS Napoleon: kein „Schilde hoch“
+PASS keine Fehler  []
+ENDE 0 nach 33 s
