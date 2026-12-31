@@ -42,15 +42,16 @@ const TRM=(()=>{
     for(const n of N)n.normalize();
     for(const t of T)for(const k of t){const p=Q[k],h=hell(k%(nu+1),k/(nu+1)|0);B.P.push(p[0],p[1],p[2]);B.N.push(N[k].x,N[k].y,N[k].z);B.C.push(h,h,h);B.L.push(B.lag);}}
   /* Reisigbündel (Faschine): rund, Ruten stehen an den Enden heraus, zwei dunkle Weidenbänder. Achse in Richtung (ex,ey,ez), Länge l, Dicke r */
-  const BUND=new THREE.CylinderGeometry(1,1,1,9,1).toNonIndexed(),BAND=new THREE.CylinderGeometry(1,1,1,9,1,true).toNonIndexed(),RUTE=new THREE.CylinderGeometry(.6,1,1,3,1,true).toNonIndexed(),_y=new THREE.Vector3(0,1,0),_d=new THREE.Vector3();
+  const BUND=new THREE.CylinderGeometry(1,1,1,6,1).toNonIndexed(),BAND=new THREE.CylinderGeometry(1,1,1,6,1,true).toNonIndexed(),RUTE=new THREE.CylinderGeometry(.6,1,1,3,1,true).toNonIndexed(),_y=new THREE.Vector3(0,1,0),_d=new THREE.Vector3();
   const walze=(B,g,cx,cy,cz,d,l,r,farbe,h,glatt)=>form(B,g,_m.compose(new THREE.Vector3(cx,cy,cz),new THREE.Quaternion().setFromUnitVectors(_y,d),new THREE.Vector3(r,l,r)),farbe,h,glatt);
   function faschine(B,x,y,z,ex,ey,ez,l,r){const d=_d.set(ex,ey,ez).normalize().clone(),h=zw(.8,1.15),a=d.z,c=-d.x,w=Math.hypot(a,c)||1,qx_=a/w,qz_=c/w;
     walze(B,BUND,x,y,z,d,l,r*.76,[0x46331d,0x523c24,0x3b2c19][(zf()*3)|0],h,true);
     for(const t of[-.29,.29])walze(B,BAND,x+d.x*l*t,y+d.y*l*t,z+d.z*l*t,d,.07,r*.93,0x2f2316,1,true);
-    for(let k=0;k<17;k++){const w_=k/17*6.28+zf()*.4,rr=r*zw(.7,1),ox=qx_*Math.cos(w_)*rr,oy=Math.sin(w_)*rr,oz=qz_*Math.cos(w_)*rr,v=zw(-.14,.14),ll=l*zw(.8,1.28);
-      walze(B,RUTE,x+ox+d.x*v,y+oy+d.y*v,z+oz+d.z*v,_d.set(d.x+zw(-.07,.07),d.y+zw(-.07,.07),d.z+zw(-.07,.07)).normalize(),ll,zw(.022,.042),zf()<.3?0x9a7a4c:zf()<.6?0x7a5c36:0x57422a,zw(.85,1.15));}}
+    for(let k=0;k<9;k++){const w_=k/9*6.28+zf()*.6,rr=r*zw(.7,1),ox=qx_*Math.cos(w_)*rr,oy=Math.sin(w_)*rr,oz=qz_*Math.cos(w_)*rr,v=zw(-.14,.14),ll=l*zw(.8,1.28);
+      walze(B,RUTE,x+ox+d.x*v,y+oy+d.y*v,z+oz+d.z*v,_d.set(d.x+zw(-.07,.07),d.y+zw(-.07,.07),d.z+zw(-.07,.07)).normalize(),ll,zw(.03,.05),zf()<.3?0x9a7a4c:zf()<.6?0x7a5c36:0x57422a,zw(.85,1.15));}}
   /* loses Reisig: dünne krumme Zweige */
-  function reisig(B,x,y,z,l){const w=zw(0,6.28),kx=Math.cos(w)*l/2,kz=Math.sin(w)*l/2,m=[x+zw(-.12,.12),y+zw(.04,.13),z+zw(-.12,.12)],f=zf()<.4?0x8a6d43:0x54402a;stab(B,[x-kx,y,z-kz],m,.02,f);stab(B,m,[x+kx,y+zw(-.02,.08),z+kz],.014,f);}
+  function reisig(B,x,y,z,l){const w=zw(0,6.28),kx=Math.cos(w)*l/2,kz=Math.sin(w)*l/2,m=[x+zw(-.12,.12),y+zw(.04,.13),z+zw(-.12,.12)],f=zf()<.4?0x8a6d43:0x54402a;zweig(B,[x-kx,y,z-kz],m,.028,f);zweig(B,m,[x+kx,y+zw(-.02,.08),z+kz],.02,f);}
+  function zweig(B,a,b,r,f){const d=_d.set(b[0]-a[0],b[1]-a[1],b[2]-a[2]),l=d.length()||1e-3;walze(B,RUTE,(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2,d.divideScalar(l),l,r,f,zw(.85,1.12));}
   /* Tor zerschlagen: Stümpfe in den Angeln, gesplitterte Bohlen in der Durchfahrt, Fallgatter verbogen und heruntergebrochen. Örtlich: x quer, z nach außen */
   function tor(w,hoch,seed){saat(seed||3);const B=neu(),r=w/2,h=Math.max(2.4,hoch||3.4);
     for(const s of[-1,1]){const n=6,br=(r-.08)/n;for(let i=0;i<n;i++){const x=s*(r-.06-(i+.5)*br),rest=Math.max(.15,h*(.62-i*.11)*zw(.55,1.15));if(i>3&&zf()<.55)continue;

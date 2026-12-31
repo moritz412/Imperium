@@ -87,13 +87,16 @@ var BRE=BU?(()=>{
   /* so weit darf die Füllung quer reichen: die Brücke daneben bleibt frei */
   const BR=BU.P.bruecke,quer=(g,d,l)=>{if(!BR)return l;const a=[BR.von[0]-g.L.x,BR.von[2]-g.L.z],b=[BR.nach[0]-g.L.x,BR.nach[2]-g.L.z],da=a[0]*g.L.n[0]+a[1]*g.L.n[1],db=b[0]*g.L.n[0]+b[1]*g.L.n[1],la=a[0]*g.L.t[0]+a[1]*g.L.t[1],lb=b[0]*g.L.t[0]+b[1]*g.L.t[1];
     if(d<Math.min(da,db)-1.5||d>Math.max(da,db)+1.5||Math.abs(db-da)<.5)return l;const lm=la+(lb-la)*Math.max(0,Math.min(1,(d-da)/(db-da))),ab=BR.breite/2+1;if(Math.abs(lm)>14)return l;return lm<0?Math.max(l,lm+ab):Math.min(l,lm-ab);};
-  function fuellBild(g){if(!g.f){weg(g.m1);weg(g.m2);weg(g.m3);g.m1=g.m2=g.m3=null;g.st_=0;return;}
-    if(!g.m1){const P_=[];let s=g.k*31+17;const zf=()=>(s=(s*16807)%2147483647)/2147483647,N=230,a0=welt(g.L.x,g.L.z),a1=welt(g.L.x+g.L.n[0],g.L.z+g.L.n[1]),ryw=Math.atan2(a1[0]-a0[0],a1[1]-a0[1]),tal=sohle(g);
-      const lege=(d,l,h,ry,art)=>{const p=pkt(g.L,d,quer(g,d,l)),w=welt(p[0],p[1]);P_.push([w[0],h,w[1],ry,art,h-g.yAt(d)]);};   // letzter Wert: Höhe unter der Krone (Reihenfolge des Wachsens)
-      for(let k=0;k<N;k++){const d=g.hb+.6+zf()*(g.kante-g.hb-.6),l=(zf()-.5)*2*(g.hw-.7),p=pkt(g.L,d,l),lo=h0(p[0],p[1]),u=Math.min(1,(k+zf()*18)/(N*.96)),y=tal+(g.yAt(d)-tal)*u;if(g.yAt(d)-lo<.5||y<lo-.2)continue;lege(d,l,y-.04,ryw+(zf()-.5)*.7,zf()<.86?0:zf()<.6?1:2);}
-      for(const sn of[-1,1])for(let tief=.45;tief<12;tief+=.75)for(let d=g.hb+1+(tief%1.5>.75?1:0);d<g.kante;d+=1.9){const l=sn*(g.hw-.35+tief*BOESCH+(zf()-.5)*.25),p=pkt(g.L,d,quer(g,d,l)),y=g.yAt(d)-tief;if(y<h0(p[0],p[1])+.1)continue;lege(d+(zf()-.5)*.5,l,y,ryw+Math.PI/2+(zf()-.5)*.35,0);}
-      P_.sort((a,b)=>a[5]-b[5]);g.m1=TRM.fuellung(P_,g.k*5+3);G().add(g.m1);}
-    const e=g.m1.userData.ende,n=Math.max(1,Math.min(e.length,Math.ceil(e.length*Math.max(.04,g.f))));g.m1.geometry.setDrawRange(0,e[n-1]);
+  function fuellBild(g){if(!g.f){weg(g.m1);weg(g.m2);weg(g.m3);weg(g.m4);g.m1=g.m2=g.m3=g.m4=null;g.st_=0;return;}
+    /* wenig Dreiecke fürs iPad: nur was man sieht. Kern (m1): was unter der Erddecke liegt, wird nicht mehr gezeichnet; Flanken (m4): nur die oberen Lagen */
+    if(!g.m1){const K=[],F=[];let s=g.k*31+17;const zf=()=>(s=(s*16807)%2147483647)/2147483647,N=150,a0=welt(g.L.x,g.L.z),a1=welt(g.L.x+g.L.n[0],g.L.z+g.L.n[1]),ryw=Math.atan2(a1[0]-a0[0],a1[1]-a0[1]),tal=sohle(g);
+      const lege=(P_,d,l,h,ry,art)=>{const p=pkt(g.L,d,quer(g,d,l)),w=welt(p[0],p[1]);P_.push([w[0],h,w[1],ry,art,h-g.yAt(d)]);};   // letzter Wert: Höhe unter der Krone (Reihenfolge des Wachsens)
+      for(let k=0;k<N;k++){const d=g.hb+.6+zf()*(g.kante-g.hb-.6),l=(zf()-.5)*2*(g.hw-.7),p=pkt(g.L,d,l),lo=h0(p[0],p[1]),u=k>=N-28?1:Math.min(1,(k+zf()*18)/(N-28)),y=tal+(g.yAt(d)-tal)*u;if(g.yAt(d)-lo<.5||y<lo-.2)continue;lege(K,d,l,y-.04,ryw+(zf()-.5)*.7,zf()<.86?0:zf()<.6?1:2);}
+      for(const sn of[-1,1])for(let tief=.45;tief<5;tief+=1.05)for(let d=g.hb+1+(tief%2.1>1.05?1.2:0);d<g.kante;d+=2.5){const l=sn*(g.hw-.35+tief*BOESCH+(zf()-.5)*.25),p=pkt(g.L,d,quer(g,d,l)),y=g.yAt(d)-tief;if(y<h0(p[0],p[1])+.1)continue;lege(F,d+(zf()-.5)*.5,l,y,ryw+Math.PI/2+(zf()-.5)*.35,0);}
+      for(const L of[K,F])L.sort((a,b)=>a[5]-b[5]);g.tal=tal;g.ys=K.map(p=>p[1]);g.m1=TRM.fuellung(K,g.k*5+3);G().add(g.m1);g.m4=TRM.fuellung(F,g.k*5+4);G().add(g.m4);}
+    const bis=(m,f)=>{const e=m.userData.ende,n=Math.max(1,Math.min(e.length,Math.ceil(e.length*f)));return[n,e];},anteil=Math.max(.04,g.f),stufe=Math.min(3,Math.floor(g.f*3+.001));
+    {const[n,e]=bis(g.m1,anteil),decke=g.tal+(g.y0-g.tal)*(stufe/3)-.45;let k=0;if(stufe)while(k<n-1&&g.ys[k]<decke)k++;const ab=k?e[k-1]:0;g.m1.geometry.setDrawRange(ab,e[n-1]-ab);}
+    {const[n,e]=bis(g.m4,anteil);g.m4.geometry.setDrawRange(0,e[n-1]);}
     const st=Math.min(3,Math.floor(g.f*3+.001));if(st!==g.st_){g.st_=st;weg(g.m2);weg(g.m3);g.m2=g.m3=null;const stoff=st&&BU.R.meshes[0]?TRM.wandstoff(BU.R.meshes[0]):null;if(stoff){TRM.saat(g.k*7+st);const tal=sohle(g),zw=TRM.zw,
       B=TRM.neu(),R=TRM.neu(),nv=30,nu=22,Q=[],oben=[];
       /* Querschnitt je Zeile: Fuß, Böschung, gewölbte Krone, Böschung, Fuß – eine weiche Haut statt Deckel und Wände */
@@ -103,10 +106,10 @@ var BRE=BU?(()=>{
           else{const t=(i-4)/(nu-8)*2-1;l=quer(g,d,t*hw);y=top-.16*t*t;}
           const p=pkt(g.L,d,l+zw(-.08,.08)),w=welt(p[0],p[1]),v=[w[0],y+zw(-.06,.09),w[1]];Q.push(v);if(i>=4&&i<=nu-4&&y>h0(p[0],p[1])-.1)oben.push(v);}}
       B.lag=5;TRM.gitter(B,Q,nu,nv,()=>zw(.8,1.12));g.m2=TRM.mauerNetz(B,stoff,false);G().add(g.m2);
-      for(let k=0;k<oben.length;k+=1)if(k%2===0){const v=oben[k];TRM.reisig(R,v[0]+zw(-.2,.2),v[1]+.03,v[2]+zw(-.2,.2),zw(.5,1.2));}
+      for(let k=0;k<oben.length;k+=2){const v=oben[k];TRM.reisig(R,v[0]+zw(-.2,.2),v[1]+.03,v[2]+zw(-.2,.2),zw(.5,1.2));}
       g.m3=TRM.netz(R,false);G().add(g.m3);}}}
   o.bild=()=>{let neu=false;for(const e of o.br){const q=e.q,s=e.offen?3:q.hp<q.max*.34?2:q.hp<q.max*.67?1:0;if(s!==e.stufe){e.stufe=s;truemmer(e);neu=true;}else if(s&&!e.m1&&!e.m2)truemmer(e);}
     if(neu)kerben();for(const g of o.gr){const k=Math.round(g.f*60);if(k!==g.k_){g.k_=k;fuellBild(g);}}};
-  o.bildReset=()=>{for(const e of o.br){weg(e.m1);weg(e.m2);weg(e.m3);e.m1=e.m2=e.m3=null;}for(const g of o.gr){weg(g.m1);weg(g.m2);weg(g.m3);g.m1=g.m2=g.m3=null;g.k_=0;g.st_=0;}if(heil.size)kerben();};
+  o.bildReset=()=>{for(const e of o.br){weg(e.m1);weg(e.m2);weg(e.m3);e.m1=e.m2=e.m3=null;}for(const g of o.gr){weg(g.m1);weg(g.m2);weg(g.m3);weg(g.m4);g.m1=g.m2=g.m3=g.m4=null;g.k_=0;g.st_=0;}if(heil.size)kerben();};
   o.pkt=pkt;o.h0=h0;o.init();
   return o;})():null;
