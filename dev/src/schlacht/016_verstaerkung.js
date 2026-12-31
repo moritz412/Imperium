@@ -329,7 +329,7 @@ const KIS=[false,true];   // welche Seite die Computer-Führung hat (Seite 0 = S
 const NZ_BAJO=300*ZK;   // ab dann gehen Musketiere ohne freie Sicht im Sturm mit dem Bajonett durch einen offenen Weg (sturmKI)
 function ki(u){
   if(WA&&u.fern&&KIS[u.side])fpKI(u);
-  if(NACHT&&u.side!==NACHT.von&&KIS[u.side]&&schlachtZ<18*ZK&&!u.engaged&&!(u.gen))return;   // überrascht: die Reihen stehen erst nach einer Weile
+  if(NACHT&&!NACHT.wach&&u.side!==NACHT.von&&KIS[u.side]&&schlachtZ<18*ZK&&!u.engaged&&!(u.gen))return;   // überrascht: die Reihen stehen erst nach einer Weile
   if(ZIT&&ZIT.ki(u))return;
   if(FWK&&FWK.aktiv&&FWK.ki(u))return;
   if(ORTE&&!(ZIT&&ZIT.an)&&ORTE.ki(u))return;

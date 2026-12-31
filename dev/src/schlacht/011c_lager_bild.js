@@ -31,11 +31,17 @@ function fwTeile(){
   const pfahl=(x,z,h,r,k,y0=-.2,nx=0,nz=0)=>{const t=[x+nx*.82,y0+(h-y0)*.82,z+nz*.82];stab([x,y0,z],t,r,r*.88,k,4);stab(t,[x+nx,h+.06,z+nz],r*.88,.01,holzH,4);};
   const neu=name=>{F=M();T=M();C[name]={F,T};};
   const gras2=lin3(0x666f3c),graben=lin3(0x3d2e1d),sohle=lin3(0x2f2315),schatten=lin3(0x57432b);
-  /* Erdwerk quer zur Strecke, P = [z, Höhe, Farbe] von außen nach innen; Gras wird als versetzte Soden in zwei Tönen gelegt */
-  const profil=(P,w)=>{const N=6,j=(x,z)=>Math.sin(x*2.3+w+z)*.09*(Math.abs(x)<1.9);
-    for(let i=0;i<N;i++){const a=-2+i*4/N,b=a+4/N;for(let k=0;k<P.length-1;k++){const soden=P[k][2]===gras,R=soden?3:1;
-      for(let r=0;r<R;r++){const q=t=>[P[k][0]+(P[k+1][0]-P[k][0])*t,P[k][1]+(P[k+1][1]-P[k][1])*t],u=q(r/R),v=q((r+1)/R),c=ton(soden?((i+r+k)&1?gras2:gras):P[k][2],soden?.16:.2);
-        quad(F,[a,u[1],u[0]+j(a,u[0])],[b,u[1],u[0]+j(b,u[0])],[b,v[1],v[0]+j(b,v[0])],[a,v[1],v[0]+j(a,v[0])],c);}}}
+  /* Erdwerk quer zur Strecke, P = [z, Höhe, Farbe] von außen nach innen. 31.12.: erdige Farben mit weichem Übergang je Punkt statt harter Streifen,
+     der Graben nicht mehr fast schwarz, keine grelle Kante, außen läuft die Erde fransig in den Boden aus. */
+  const boden=lin3(GKL==='wueste'?0x8a7250:GKL==='steppe'?0x716640:GKL==='schnee'?0x9a9ea0:0x53542f);
+  const misch=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+  const weich=new Map([[graben,lin3(0x5d4a30)],[sohle,lin3(0x55442c)],[erdeH,lin3(0x776544)]]);
+  const profil=(P,w)=>{const N=6,Q=[[P[0][0]+1.1,-.06,boden],[P[0][0],P[0][1]+.02,misch(boden,P[0][2],.55)],...P.slice(1,-1),[P[P.length-1][0],P[P.length-1][1],misch(boden,P[P.length-1][2],.5)],[P[P.length-1][0]-.8,-.06,boden]],n=Q.length;
+    const ende=x=>Math.abs(x)<1.9,j=(x,z)=>ende(x)?Math.sin(x*2.3+w+z)*.09:0,frans=(x,k)=>k===0&&ende(x)?Math.sin(x*1.9+w)*.2:0;
+    const vz=(x,k)=>[x,Q[k][1],Q[k][0]+j(x,Q[k][0])+frans(x,k)];
+    const fb=(x,k)=>{let c=weich.get(Q[k][2])||Q[k][2];if(c===gras&&ende(x))c=misch(gras,gras2,.5+.5*Math.sin(x*4.7+k*2.9+w));c=misch(c,boden,.35);const h=1+(ende(x)?.05*Math.sin(x*7.3+k*4.1+w):0);return[c[0]*h,c[1]*h,c[2]*h];};
+    const ecke=(a,b,c)=>{_a.set(c[0][0]-b[0][0],c[0][1]-b[0][1],c[0][2]-b[0][2]);_b.set(a[0][0]-b[0][0],a[0][1]-b[0][1],a[0][2]-b[0][2]);_n.crossVectors(_a,_b).normalize();for(const[q,k]of[a,b,c]){F.P.push(q[0],q[1],q[2]);F.N.push(_n.x,_n.y,_n.z);F.C.push(k[0],k[1],k[2]);}};
+    for(let i=0;i<N;i++){const a=-2+i*4/N,b=a+4/N;for(let k=0;k<n-1;k++){const A=[vz(a,k),fb(a,k)],B=[vz(b,k),fb(b,k)],C_=[vz(b,k+1),fb(b,k+1)],D=[vz(a,k+1),fb(a,k+1)];ecke(A,B,C_);ecke(A,C_,D);}}
     for(const x of[-2,2])for(let k=0;k<P.length-1;k++){const c=ton(schatten,.08),[z0,y0]=P[k],[z1,y1]=P[k+1];quad(F,[x,-.2,z0],[x,y0,z0],[x,y1,z1],[x,-.2,z1],c);}};
   neu('wall');profil([[5.0,-.05,erde],[4.5,.42,gras],[3.9,.07,graben],[3.2,.05,sohle],[2.5,.08,graben],[1.35,1.3,gras],[.55,1.55,erdeH],[-.55,1.5,erde],[-1.1,.9,gras],[-1.9,-.05,erde]],1);
   for(let x=-1.85;x<2;x+=.31)pfahl(x+(rn()-.5)*.05,.05,2.75+rn()*.2,.095,ton(holz,.25),1.3);stab([-2,2.25,-.1],[2,2.25,-.1],.06,.06,holzD);
@@ -246,6 +252,7 @@ function lagerBauen(g){
   for(const q of[-1,1]){deko('saecke',q*(w*.34+rn()*3),D-2.6-rn(),rn()*TAU);deko('saecke',q*(w*.66),D-24.5,rn()*TAU);}
   for(const q of[-1,1]){for(const[x,d]of[[w*.3,D-24],[w*.72,D-24],[w*.5,D-3]]){const[wx,wz]=P(q*x,d);if(!W.nass(wx,wz))B.feuer(wx,wz);}
     deko('waffen',q*5,D-22);deko('holz',q*(w*.5),D-25,q);deko('waffen',q*(w-9),D-23);}
+  ausfallLager(W,L,P,seite);
   W.ordnen();
   /* im Lager liegt kein Acker: Feldfarbe und Furchen weg, darunter kommt der ausgetretene Boden */
   {const Q=feldTex.image.data;for(let j=0;j<SPZ;j++){const pz=-HZ+(j+.5)/SPZ*2*HZ;if((pz-z0)*s<-9||(pz-z0)*s>D+7)continue;for(let i=0;i<SPX;i++){const px=-HX+(i+.5)/SPX*2*HX;if(Math.abs(px)<HW+7)Q[(j*SPX+i)*4+3]=0;}}feldTex.needsUpdate=true;}

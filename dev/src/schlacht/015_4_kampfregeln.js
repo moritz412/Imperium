@@ -626,7 +626,7 @@ function nachsetzen(s,dt){
   return false;
 }
 function kampfTick(dt){
-  if(WA&&phase==='schlacht')sturmTick(dt);
+  if(WA&&phase==='schlacht'){sturmTick(dt);minenTakt(dt);}
   if(FWK&&phase==='schlacht')FWK.takt(dt);
   versteckTick(dt);if(WA&&phase==='schlacht')fpSturm(dt);
   // --- Einheitswerte, Nähe

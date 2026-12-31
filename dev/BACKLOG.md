@@ -28,8 +28,7 @@
 
 ## Als Nächstes
 - **Feldlager zum Kämpfen (freigegeben 30.12.)**: Bisher nur Bild. Künftig Wall und Tore als Hindernis, brennbare Zelte, Gerät zum Verteidigen. Verschiedene Typen je Kultur und Epoche. Bausteine so bauen, dass sie auch in der Feldschlacht dienen (Moritz: „recyceln, um es auf dem freien Feld auch zu nutzen“). **Gebaut auf Zweig `feldlager` (31.12.), noch nicht auf main.**
-- **Ausfall der Besatzung (freigegeben 30.12.)**: Auf dem Feldlager aufbauend. Höchstens einer je Belagerung, Wahrscheinlichkeit aus Garnison, Vorräten, Fortschritt des Geräts, Lager und Spähern. Unbemerkt: nur Meldung mit Verlusten. Bemerkt: selbst schlagen (kurze Nachtschlacht im Lager) oder berechnen. Als Verteidiger selbst befehlbar.
-- **Unterminieren (freigegeben 30.12., nach Lager und Ausfall)**: Arbeit über mehrere Runden, zu Schlachtbeginn stürzt ein Mauerstück ein. Graben in den Runden davor teilweise füllen.
+- **Ausfall der Besatzung und Unterminieren (31.12., Zweig `ausfall`, noch nicht auf main und nicht veröffentlicht)**: gebaut und auf GitHub geprüft (`ausfall_t.js`, `minen_t.js`), Teile 011d/011e und 119/120. Gräben vor den Feldwällen weicher. Offen: Test auf dem echten iPad, Feinschliff der Verlusthöhe in der Nachtschlacht, Burg und Pulvermine nicht eigens als Schlacht geprüft.
 - **Mauern, Tore und Türme in der neuen Bauweise**: Passend zu den neuen Häusern, mit echten Maßen.
 - Boden der Stadt lebendiger: Pflaster, Rinnen, Schmutz, Marktstände und Karren aus dem Probeviertel in die umkämpfte Stadt übernehmen.
 - Neue Häuser auch für Antike und Neuzeit: Hofhaus, Mietshaus und Tempel, später Bürgerhaus und verputzte Reihen.
