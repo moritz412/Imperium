@@ -3,7 +3,7 @@
 const ringOn=s=>!!(s&&s.ringT!=null&&S.turn>=s.ringT);
 function ringBuild(a){const s=siegeAt(a.sieg);if(!s||s.ringT!=null)return false;s.ringT=S.turn+2;if(a.f===S.player)addLog(`${a.name} baut einen Belagerungsring um ${PROV_DEF[a.sieg].name}. Fertig in 2 Runden.`,true,'info');return true;}
 function ringRound(){if(!S.sieges)return;for(const k of Object.keys(S.sieges)){const s=S.sieges[k];if(!s)continue;const a=getArmy(s.aid);if(!a)continue;
-  if(s.ringT==null&&!isHumanP(a.f)&&Math.random()<0.25)ringBuild(a);
+  if(s.ringT==null&&!ausAn()&&!isHumanP(a.f)&&Math.random()<0.25)ringBuild(a);
   if(ringOn(s)){const P=S.prov[+k];P.gar=Math.max(0,Math.round(P.gar*0.85));if(s.t>=6&&!armiesAt(+k).some(x=>x.f===P.owner))try{captureBySiege(a,+k);}catch(e){}}}}
 // Brücke schlagen: hebt den Flussnachteil zwischen zwei Provinzen für 10 Runden auf
 const bKey=(i,j)=>i<j?i+'-'+j:j+'-'+i;
