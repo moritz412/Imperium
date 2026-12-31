@@ -12,7 +12,7 @@ const TYPEN=(process.env.TYPEN||'castrum,wagenburg,hussiten,palisade,jurten,scha
   if(t==='stuecke'||t==='hang'){
    await lade(t==='hang'?'&gel=rough&saat=4&fw=0':'&gel=plain&saat=5&fw=0');await stellen();
    await bild(t+'_a',[0,.75,86,0,-30]);await bild(t+'_b',[.6,.48,36,20,-40]);await bild(t+'_c',[-.9,.4,30,-50,-18]);continue;}
-  await lade(`&gel=plain&saat=5&lager=1,,${t==='hussiten'?'wagenburg':t}`);
+  const art=t.replace('nebel_','');await lade(`&gel=plain&saat=5&lager=1,,${art==='hussiten'?'wagenburg':art}${art!==t?'&wetter=nebel':''}`);
   if(t==='hussiten')await p.evaluate(()=>{const S=SCHLACHT;for(const u of S._figuren.U)if(u.side===1&&u.ein)u.ein.epoche=2;S.feldwerk.bild.neu();});
   const L=await p.evaluate(()=>SCHLACHT.feldwerk.lage);
   await bild(t+'_a',[0,.72,118,0,(L.z0+L.z1)/2]);
