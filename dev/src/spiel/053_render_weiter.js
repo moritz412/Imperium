@@ -222,7 +222,7 @@ CAP.forEach(c=>{c.hd=Math.max(0.02,heightAt(c.x,c.z));});
 const TMAT=WORLDS[0].mat;
 
 const FCOL={};for(const f in FACTIONS)FCOL[f]=new THREE.Color(FACTIONS[f].color);
-const MAPMODES={pol:'Politik',reg:'Regionen',res:'Fruchtbarkeit',cit:'Siedlungen',sup:'Versorgung',kul:'Kultur',rel:'Glaube',net:'Transport',ter:'Gelände',eco:'Wohlstand',ord:'Ordnung',dip:'Diplomatie',mil:'Militär',han:'Handel',tec:'Wissen'};
+const MAPMODES={pol:'Politik',reg:'Provinzen',res:'Fruchtbarkeit',cit:'Siedlungen',sup:'Versorgung',kul:'Kultur',rel:'Glaube',net:'Transport',ter:'Gelände',eco:'Wohlstand',ord:'Ordnung',dip:'Diplomatie',mil:'Militär',han:'Handel',tec:'Wissen'};
 let MAPMODE='pol';try{const m=localStorage.getItem('imperium.mapmode');if(m&&MAPMODES[m]&&m!=='tec')MAPMODE=m;}catch(e){}
 const TERCOL={plain:new THREE.Color('#b7d07a'),rough:new THREE.Color('#5f7a3a'),mountain:new THREE.Color('#8d8478')};
 const heatCol=v=>new THREE.Color().setHSL(0.33*clamp(v,0,1),0.62,0.48);
@@ -360,7 +360,7 @@ function syncFlow(){const fsig=S&&MAPMODE==='net'?(supplyNet(S.player),SN_CACHE.
     list.push(strip(pts,pts.map(()=>c),sea?0.014:0.026));}
   mergeStrips(list,FLOWMAT,FLOWG);needRender=3;}
 // ---------- Kartenansichten (Phase 1): 10 Ansichten in 3 Gruppen, Varianten, farbenblindfreundliche Skala Blau→Gold→Rot ----------
-const MAPVIEWS=[{g:'Reich',L:[['pol','🏳','Politik'],['reg','🗺','Regionen'],['dip','🤝','Diplomatie'],['mil','⚔','Militär',['mil','ter']]]},
+const MAPVIEWS=[{g:'Reich',L:[['pol','🏳','Politik'],['reg','🗺','Provinzen'],['dip','🤝','Diplomatie'],['mil','⚔','Militär',['mil','ter']]]},
   {g:'Wirtschaft',L:[['eco','💰','Wohlstand',['eco','cit']],['han','⚖','Handel'],['sup','🌾','Versorgung',['sup','net','res']]]},
   {g:'Land und Leute',L:[['ord','🛡','Ordnung'],['rel','✦','Glaube'],['kul','🏛','Kultur']]}];
 const MAPVAR_N={mil:'Bedrohung',ter:'Gelände',eco:'Steuern',cit:'Siedlungen',sup:'Versorgung',net:'Transport',res:'Fruchtbarkeit'};
@@ -423,17 +423,17 @@ const V=new Map(own.map((p,k)=>[p,vals[k]]));
 }
 function legendItems(){const me=S.player,f1=x=>(Math.round(x*10)/10).toLocaleString('de-DE');
   switch(MAPMODE){
-  case'eco':{const X=MAPX.eco||{lo:0,hi:0},t=p=>Math.round(X.lo+(X.hi-X.lo)*p);return{note:'Steuern je Runde, verglichen mit deinen eigenen Provinzen',L:[[vHex(1),`hoch · ab ${t(0.67)} Gold`],[vHex(0.5),'mittel'],[vHex(0),`niedrig · unter ${t(0.34)} Gold`]]};}
+  case'eco':{const X=MAPX.eco||{lo:0,hi:0},t=p=>Math.round(X.lo+(X.hi-X.lo)*p);return{note:'Steuern je Runde, verglichen mit deinen eigenen Orten',L:[[vHex(1),`hoch · ab ${t(0.67)} Gold`],[vHex(0.5),'mittel'],[vHex(0),`niedrig · unter ${t(0.34)} Gold`]]};}
   case'ord':return{L:[[vHex(1),`ruhig · ab ${fmtNum(0.67*8-3)}`],[vHex(0.5),'angespannt'],[vHex(0),`Unruhe · unter ${fmtNum(0.34*8-3)}`]]};
   case'mil':return{note:'Feindliche Heere bis 2 Schritte entfernt gegen Garnison und eigene Heere',L:[[vHex(1),'sicher · Feind höchstens halb so stark'],[vHex(0.5),'bedroht · etwa gleich stark'],[vHex(0),'gefährdet · Feind stärker'],['#7d1f16','Kriegsgegner'],['#5b84bf','Verbündete']]};
   case'han':{const mx=(MAPX.han||{}).mx||1;return{note:'Wert der Rohstoffe zu heutigen Preisen · ⚖ = dein Händler',L:[[vHex(1),`reich · ab ${Math.round(mx*0.67)} Gold`],[vHex(0.5),'mittel'],[vHex(0),`wenig · unter ${Math.round(mx*0.34)} Gold`],['#8f8676','keine Rohstoffe']]};}
   case'net':return{L:[[vHex(1),'angebunden · Verlust bis 20 %'],[vHex(0.5),'Transportverlust'],[vHex(0),'über 40 % Verlust oder abgeschnitten']]};
   case'sup':return{L:[[vHex(1),'versorgt, wächst · ab 75 %'],[vHex(0.5),'knapp'],[vHex(0),'Mangel, schrumpft · unter 55 %']]};
   case'res':return{L:[[vHex(1),`fruchtbar · ab ${f1(1+0.67*4)}`],[vHex(0.5),'mittel'],[vHex(0),`karg · unter ${f1(1+0.34*4)}, Nahrung muss herein`]]};
-  case'ter':return{note:'Bewegungskosten pro Provinz, ein Heer hat 100',L:[['#b7d07a',`Ebene · ${TER.plain.c}`],['#5f7a3a',`Wald und Hügel · ${TER.rough.c}`],['#8d8478',`Gebirge · ${TER.mountain.c}`],['#e8dcc0',`Seeweg · ${SEA_COST}`,-1]]};
+  case'ter':return{note:'Bewegungskosten pro Ort, ein Heer hat 100',L:[['#b7d07a',`Ebene · ${TER.plain.c}`],['#5f7a3a',`Wald und Hügel · ${TER.rough.c}`],['#8d8478',`Gebirge · ${TER.mountain.c}`],['#e8dcc0',`Seeweg · ${SEA_COST}`,-1]]};
   case'cit':return{L:[1,2,3,4,5].map(l=>[CITCOL[l],LVLN[l]])};
-  case'kul':case'rel':{const L=(MAPX.keys||[]).map(k=>MAPMODE==='kul'?[CULT[k].c,CULT[k].n[ep()]]:[RELIG[k].c,relName(k)]);if(MAPMODE==='rel')L.push(['#f2e2b0','✦ Heilige Stätte (Name, darunter ihr Glaube)',-1],['#8f8676','Prozent: Bekehrung in deinen Provinzen',-1]);return{L};}
-  case'reg':return{L:[['#c9a86a','Region = Herzogtum: ab 60 % der Provinzen gehört dir der Titel',-1],['#e4b86c','Große Schrift = Königreich: Mehrheit seiner Herzogtümer bringt die Krone',-1],['#8f8676','Ganz gehaltene Region: +'+Math.round(REG_TAX*100)+' % Steuern, +1 Ordnung',-1]]};
+  case'kul':case'rel':{const L=(MAPX.keys||[]).map(k=>MAPMODE==='kul'?[CULT[k].c,CULT[k].n[ep()]]:[RELIG[k].c,relName(k)]);if(MAPMODE==='rel')L.push(['#f2e2b0','✦ Heilige Stätte (Name, darunter ihr Glaube)',-1],['#8f8676','Prozent: Bekehrung in deinen Orten',-1]);return{L};}
+  case'reg':return{L:[['#c9a86a','Provinz = Herzogtum: ab 60 % der Orte gehört dir der Titel',-1],['#e4b86c','Große Schrift = Königreich: Mehrheit seiner Herzogtümer bringt die Krone',-1],['#8f8676','Ganz gehaltene Provinz: +'+Math.round(REG_TAX*100)+' % Steuern, +1 Ordnung',-1]]};
   case'dip':{const v=dipViewer();if(v===me)return{note:'Haltung der Reiche zu dir · Tippe ein fremdes Reich an: dann siehst du die Welt aus seiner Sicht',L:DIPLEG2};
     const L=DIPLEG2.map(x=>x.slice());L[0][1]=FACTIONS[v].name;return{view:v,note:'Haltung der Reiche zu '+FACTIONS[v].name+' · Linien: Bündnisse (blau), Glaubensbünde (gold) und Kriege (rot)',L};}
   case'tec':{const t=MAPX.tec&&MAPX.tec.t;if(!t)return{note:'Wähle im Forschungsfenster ein Ziel, dann zeigt die Karte, wer es schon kennt.',L:[TECLEG[4]]};
@@ -444,7 +444,7 @@ function renderLegend(){
   const V=MAPVIEW_OF[MAPMODE]||[MAPMODE,'',MAPMODES[MAPMODE]],vars=V[3];
   el.hidden=false;el.innerHTML=`<button class="lclose" data-mv="pol" title="Zurück zur Politik-Karte" aria-label="Ansicht schließen">✕</button><b>${V[1]} ${esc(V[2])}</b>`+(I.view?`<div class="lview">Sicht: <b>${esc(FACTIONS[I.view].name)}</b><button data-dipme="1">Deine Sicht</button></div>`:'')+(vars?`<div class="lvar">${vars.map(m=>`<button data-mv="${m}" class="${m===MAPMODE?'on':''}">${esc(MAPVAR_N[m]||MAPMODES[m])}</button>`).join('')}</div>`:'')+(I.note?`<small>${esc(I.note)}</small>`:'')
     +I.L.map(([c,t,k],j)=>{const idx=k===-1?-1:j,on=LEGHL===idx&&idx>=0;return idx>=0?`<button class="lent${on?' on':''}" data-lh="${idx}"><i style="background:${c}"></i>${t}</button>`:`<span><i style="background:${c}"></i>${t}</span>`;}).join('')
-    +`<small class="lhint">Antippen hebt hervor · Provinz antippen oder halten zeigt Werte</small>`;}
+    +`<small class="lhint">Antippen hebt hervor · Ort antippen oder halten zeigt Werte</small>`;}
 var MAPDIMK=1;const VEGDIM={value:1};
 function applyMapDim(){const k=S&&MAPMODE!=='pol'?0.5:1;if(k===MAPDIMK&&applyMapDim.done)return;applyMapDim.done=1;MAPDIMK=k;try{sun.intensity=MAPDIMK;if(MAPHEMI)MAPHEMI.intensity=(season()===3?0.84:0.78)*MAPDIMK;VEGDIM.value=MAPDIMK===1?1:0.55;for(const id in DIO.mat)DIO.mat[id].emissiveIntensity=MAPDIMK;}catch(e){}needRender=3;}
 function setMapMode(m,quiet){if(!MAPMODES[m])m='pol';const was=MAPMODE;MAPMODE=m;if(was!==m)LEGHL=null;if(m!=='dip')DIPVIEW=null;if(REGHL!=null){REGHL=null;const rb=$('#regBar');if(rb)rb.hidden=true;}try{if(m!=='tec')localStorage.setItem('imperium.mapmode',m);}catch(e){}
@@ -475,15 +475,15 @@ function mapViewKey(n){const v=MAPVIEW_LIST[(n+9)%10];if(!v)return;const vars=v[
 // Werte der Ansicht für eine Provinz (Antippen/Halten)
 function viewInfo(i){if(!S||MAPMODE==='pol'||i==null||i>=NOPB||!isAct(i)||!isKnown(i))return'';const P=S.prov[i],me=S.player,mine=P.owner===me,sp=t=>`<span>${t}</span>`,f1=x=>fmtNum(x),f0=x=>(Math.round(x*10)/10).toLocaleString('de-DE');let h='';
   try{switch(MAPMODE){
-  case'eco':if(!mine)return sp('Nur eigene Provinzen werden verglichen');{const own=provsOf(me).map(p=>[p,provIncome(p)]).sort((a,b)=>b[1]-a[1]),r=own.findIndex(x=>x[0]===i)+1;h=sp(`<b>${Math.round(provIncome(i))} Gold</b> Steuern je Runde · Rang ${r} von ${own.length}`)+sp(`${LVLN[lvlOf(i)]} · Ordnung ${f1(provOrder(i))}`);}break;
+  case'eco':if(!mine)return sp('Nur eigene Orte werden verglichen');{const own=provsOf(me).map(p=>[p,provIncome(p)]).sort((a,b)=>b[1]-a[1]),r=own.findIndex(x=>x[0]===i)+1;h=sp(`<b>${Math.round(provIncome(i))} Gold</b> Steuern je Runde · Rang ${r} von ${own.length}`)+sp(`${LVLN[lvlOf(i)]} · Ordnung ${f1(provOrder(i))}`);}break;
   case'cit':h=sp(`<b>${LVLN[lvlOf(i)]}</b>`)+(P.sup?sp(`Versorgung ${Math.round(P.sup.s*100)} %`):'');break;
   case'ord':{const L=orderParts(i).filter(p=>p[1]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,3);h=sp(`<b>Ordnung ${f1(provOrder(i))}</b>`)+L.map(p=>sp(`${esc(p[0])} ${p[1]>0?'+':''}${f1(p[1])}`)).join('');}break;
   case'mil':{if(mine){MAPX.mil=MAPX.mil||milCalc();const m=milV(i),E=(MAPX.mil.src.get(i)||[]);h=sp(`<b>${m.t?(m.r<=0.5?'sicher':m.r<=1.5?'bedroht':'gefährdet'):'keine Feinde in Reichweite'}</b>`)+sp(`Verteidigung ${Math.round(m.d)} (Garnison ${P.gar})`)+(m.t?sp(`Feindliche Stärke ${Math.round(m.t)} · ${E.length} ${E.length===1?'Heer':'Heere'} bis 2 Schritte`):'');}
     else{const ar=armiesAt(i);h=sp(`<b>${esc(FACTIONS[P.owner].name)}</b>${atWar(me,P.owner)?' · Krieg':''}`)+sp(`Garnison ${P.gar}`)+(ar.length?sp(`${ar.length} ${ar.length===1?'Heer':'Heere'}, Stärke ${Math.round(ar.reduce((s,a)=>s+armyPower(a),0))}`):'');}}break;
   case'han':{const D=feat(i).dep;h=D.length?sp(`<b>${D.map(d=>{const G=GOODS[DEPOSITS[d].g];return G?G.i+' '+G.n:DEPOSITS[d].n;}).join(', ')}</b>`)+sp(`Wert ${Math.round(hanVal(i))} Gold zu heutigen Preisen`):sp('<b>Keine Rohstoffe</b>');
 }break;
-  case'sup':h=P.sup&&mine?sp(`<b>Versorgung ${Math.round(P.sup.s*100)} %</b>`)+Object.entries(P.sup.by||{}).filter(([k,v])=>v<0.75).sort((a,b)=>a[1]-b[1]).slice(0,3).map(([k,v])=>{const N=k==='food'?{n:'Nahrung'}:LVL_ALL.find(x=>x.id===k);return sp(`${esc(N?N.n:k)} ${Math.round(v*100)} %`);}).join(''):sp('Nur eigene Provinzen');break;
-  case'net':if(mine){const N=supplyNet(me);h=N.iso.has(i)?sp('<b>Abgeschnitten</b> vom Reich'):sp(`<b>Transportverlust ${Math.round((1-transLoss(me,N.dist[i]))*100)} %</b>`)+sp(`${N.dist[i]} Schritte zur Hauptstadt`);}else h=sp('Nur eigene Provinzen');break;
+  case'sup':h=P.sup&&mine?sp(`<b>Versorgung ${Math.round(P.sup.s*100)} %</b>`)+Object.entries(P.sup.by||{}).filter(([k,v])=>v<0.75).sort((a,b)=>a[1]-b[1]).slice(0,3).map(([k,v])=>{const N=k==='food'?{n:'Nahrung'}:LVL_ALL.find(x=>x.id===k);return sp(`${esc(N?N.n:k)} ${Math.round(v*100)} %`);}).join(''):sp('Nur eigene Orte');break;
+  case'net':if(mine){const N=supplyNet(me);h=N.iso.has(i)?sp('<b>Abgeschnitten</b> vom Reich'):sp(`<b>Transportverlust ${Math.round((1-transLoss(me,N.dist[i]))*100)} %</b>`)+sp(`${N.dist[i]} Schritte zur Hauptstadt`);}else h=sp('Nur eigene Orte');break;
   case'res':h=sp(`<b>Fruchtbarkeit ${f0(feat(i).fert)}</b>`);break;
   case'ter':h=sp(`<b>${TER[pter(i)].n}</b> · Bewegung ${TER[pter(i)].c}`);break;
   case'kul':h=sp(`<b>${esc(CULT[P.cul]?CULT[P.cul].n[ep()]:'–')}</b>`)+(mine&&P.cp!=null&&P.cul!==facCul(me)?sp(`Angleichung ${Math.round(P.cp||0)} %`):'');break;

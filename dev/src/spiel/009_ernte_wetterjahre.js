@@ -9,12 +9,12 @@ function harvRoll(){S.harv=S.harv||{};const clim=Math.random();S.clim=clim<0.15?
 function harvOf(pi){return S&&S.harv&&S.harv[PROV_DEF[pi].reg]!=null?S.harv[PROV_DEF[pi].reg]:2;}
 function harvMul(pi){const H=HARV[harvOf(pi)];if(H.m>=1)return H.m;const k=S.prov[pi].b.kornspeicher||0;return 1-(1-H.m)*(1-0.3*k);}
 // ===== Messen und Jahrmärkte =====
-// Messe: in Provinzen mit Markt II, 3 Runden Steuern +30 % hier und +10 % in eigenen Nachbarprovinzen, Ordnung +1. Jahrmarkt: jeden Herbst automatisch, Steuern +10 %, Ordnung +1 in versorgten Provinzen mit Markt.
+// Messe: in Provinzen mit Markt II, 3 Runden Steuern +30 % hier und +10 % in eigenen Nachbarorten, Ordnung +1. Jahrmarkt: jeden Herbst automatisch, Steuern +10 %, Ordnung +1 in versorgten Provinzen mit Markt.
 function messeCost(pi){return Math.round((40+PROV_DEF[pi].tax*4)*EPOCH_INC[ep()]);}
 function messeOn(P){return P.messe!=null&&P.messe>=S.turn;}
 function messeNear(pi){const o=S.prov[pi].owner;return[...ADJ[pi]].some(q=>S.prov[q].owner===o&&messeOn(S.prov[q]));}
-function canMesse(f,pi){const P=S.prov[pi];if(P.owner!==f)return{ok:false,why:'Nicht deine Provinz'};if((P.b.market||0)<2)return{ok:false,why:'Braucht Markt II'};if(messeOn(P))return{ok:false,why:'Läuft bereits'};if(P.messeCd>S.turn)return{ok:false,why:`Wieder in ${P.messeCd-S.turn} Runden`};if(S.fac[f].gold<messeCost(pi))return{ok:false,why:'Zu wenig Gold'};return{ok:true,cost:messeCost(pi)};}
-function holdMesse(f,pi){const c=canMesse(f,pi);if(!c.ok)return false;const P=S.prov[pi];S.fac[f].gold-=c.cost;P.messe=S.turn+2;P.messeCd=S.turn+10;if(f===S.player)addLog(`Messe in ${PROV_DEF[pi].city}: Händler aus allen Richtungen. Steuern +30 % hier und +10 % in den Nachbarprovinzen für 3 Runden.`,true,'good');return true;}
+function canMesse(f,pi){const P=S.prov[pi];if(P.owner!==f)return{ok:false,why:'Nicht dein Ort'};if((P.b.market||0)<2)return{ok:false,why:'Braucht Markt II'};if(messeOn(P))return{ok:false,why:'Läuft bereits'};if(P.messeCd>S.turn)return{ok:false,why:`Wieder in ${P.messeCd-S.turn} Runden`};if(S.fac[f].gold<messeCost(pi))return{ok:false,why:'Zu wenig Gold'};return{ok:true,cost:messeCost(pi)};}
+function holdMesse(f,pi){const c=canMesse(f,pi);if(!c.ok)return false;const P=S.prov[pi];S.fac[f].gold-=c.cost;P.messe=S.turn+2;P.messeCd=S.turn+10;if(f===S.player)addLog(`Messe in ${PROV_DEF[pi].city}: Händler aus allen Richtungen. Steuern +30 % hier und +10 % in den Nachbarorten für 3 Runden.`,true,'good');return true;}
 
 function fairRound(){if(season()!==2)return;let n=0;for(let pi=0;pi<S.prov.length;pi++){const P=S.prov[pi];if(P.owner==='frei'||!(P.b.market>0))continue;if(P.sup&&P.sup.s<0.75)continue;P.jm=S.turn;if(P.owner===S.player)n++;}
   if(n)addLog(`Herbst: Jahrmärkte in ${n} ${n===1?'Stadt':'Städten'}. Steuern +10 % und Ordnung +1 in dieser Runde.`,true,'good');
@@ -32,7 +32,7 @@ function ordGroupOf(pi,l){const P=S.prov[pi];let fl=[];try{fl=faithParts(pi).map
   if(fl.includes(l)||(P.b.temple&&l.startsWith(bNameP(P,'temple')))||/Kirche|Bann|Klerus|Heilige|Kloster|Glaube|Mission|Patriarch|Kalif|Abuna|Gunst/.test(l))return'Glaube und Kultur';
   if(/Krieg|Truppen|Garnison|Heere|Unruhe|Überdehnung|Eroberung|Aufstand|Belager/.test(l))return'Krieg und Sicherheit';
   if(/Hunger|versorgt|unzufrieden|Messe|Jahrmarkt|Theater|Missernte|Abgeschnitten|Fest|Pfalz|Wirtshaus|Schenke|Steuersatz|Ansprüche|Zunft/.test(l)||/Festplatz|Arena|Spiele/.test(l))return'Wohlstand und Versorgung';
-  if(/Grundwert|Entfernung|Verwaltung|Statthalter|Hofamt|Herrscher|Gesetz|Lehns|Satrap|Region|titel|Residenz|Umbau|Gewöhnung/.test(l))return'Verwaltung';
+  if(/Grundwert|Entfernung|Verwaltung|Statthalter|Hofamt|Herrscher|Gesetz|Lehns|Satrap|Provinz|titel|Residenz|Umbau|Gewöhnung/.test(l))return'Verwaltung';
   return'Besonderes';}
 function ordGroupsHtml(pi,parts){const G={},small=[],ORDR=['Verwaltung','Wohlstand und Versorgung','Glaube und Kultur','Krieg und Sicherheit','Besonderes'];
   for(const[l,v]of parts){if(!v)continue;if(Math.abs(v)<0.5){small.push([l,v]);continue;}const g=ordGroupOf(pi,l);(G[g]=G[g]||[]).push([l,v]);}
@@ -51,9 +51,9 @@ function taxParts(pi){const d=PROV_DEF[pi],P=S.prov[pi],f=P.owner;if(f==='frei')
   {const sh=shInit(P);if(sh.c||sh.n){const su=P.sup||{c:1,n:1};mul('Versorgung der Stände',1+0.6*sh.c*clamp(su.c,0,1)+1.6*sh.n*clamp(su.n,0,1)-(sh.c>0.1&&su.c<0.5?0.08:0));}}
   {const k=pKind(pi),s=pSway(pi);if(k==='stadt')mul('Stadt',1.15);if(s==='handel'||s==='hafen')mul(s==='handel'?'Handelsplatz':'Hafen',1.1);if(s==='handel')add('Handelsplatz',4*I);}
   if(messeOn(P))mul('Messe',1.3);else if(messeNear(pi))mul('Messe in der Nähe',1.1);if(P.jm===S.turn)mul('Jahrmarkt',1.1);
-  if(regionHeld(f,d.reg))mul('Region vereint',1+REG_TAX);mul('Titel',titleTaxMul(f,pi));{const G=govOf(f,d.reg);if(G&&G.t==='gierig')mul('Gieriger Statthalter',0.9);if(G&&(G.ret||[]).includes('steuer'))mul('Gefolge des Statthalters',1.05);}
+  if(regionHeld(f,d.reg))mul('Provinz vereint',1+REG_TAX);mul('Titel',titleTaxMul(f,pi));{const G=govOf(f,d.reg);if(G&&G.t==='gierig')mul('Gieriger Statthalter',0.9);if(G&&(G.ret||[]).includes('steuer'))mul('Gefolge des Statthalters',1.05);}
   if(P.raid!=null&&S.turn-P.raid<=1&&!(P.dv&&P.dv.a>0))mul('Überfall',0.5);if(dvSev(pi)>0)mul('Verwüstung',dvTaxMul(pi));if(lnOf(pi))mul('Landnahme',lnEco(pi));if(siegeAt(pi))mul('Belagerung',0.5);if(P.b.port>0&&blockaded(pi)&&pSway(pi)!=='hafenf')mul('Blockade',0.6);
-  {const o=provOrder(pi);mul('Ordnung',o<0?Math.max(0.25,1+0.12*o):1+ordTaxBonus(o));}{const a=adminLoss(f);if(a>0)mul(`Über der Verwaltungsgrenze (${adminCap(f)} Provinzen)`,1-a);}
+  {const o=provOrder(pi);mul('Ordnung',o<0?Math.max(0.25,1+0.12*o):1+ordTaxBonus(o));}{const a=adminLoss(f);if(a>0)mul(`Über der Verwaltungsgrenze (${adminCap(f)} Orte)`,1-a);}
   {let t=provIncome0(pi);const k=1.15*(d.tax+2*(P.b.farm||0))*SATT_K;if(t>k+1){const voll=k+(t-k)/SATT_F;mul('Gesättigte Märkte',t/voll);}}
   try{mul('Nil',nilMul(pi));}catch(e){}if(integOf(pi)!=null)mul('Noch nicht eingegliedert',0.5);if(townOf(pi))mul('Burg oder Stadtrecht',1.1);if(P.kb!=null&&P.kb>=S.turn)mul('Gnadenerweis',1.1);
   if(P.b.garten>0)mul('Persischer Garten',1+0.04*P.b.garten);if(P.b.boerse>0&&addonOn('wi'))mul('Börse',1+0.1*P.b.boerse);if(P.b.stelen>0)mul('Stelenfeld',1+0.03*P.b.stelen);if(P.b.felskirche>=3)add('Felsenkirche',4*I);if(P.b.karawanserei>0)add('Karawanserei',3*P.b.karawanserei*I);
@@ -114,7 +114,7 @@ function seedBuildings(){S.prov.forEach((P,i)=>{const d=PROV_DEF[i];P.b.farm=1;i
 function frontierOf(f){return provsOf(f).filter(pi=>[...ADJ[pi]].some(n=>S.prov[n].owner!==f));}
 const BIN={pulvermuehle:['salpeter','holz'],giesserei:['metall','holz'],werkschmied:['metall','holz'],metsiederei:['honig'],glashuette:['holz','stein'],hochofen:['erz','kohle'],porzellanm:['stein','kohle'],papiermuehle:['holz'],ziegelei:['holz'],mill:['getreide'],weaver:['wolle'],smelter:['erz'],smith:['metall'],brauerei:['getreide'],toepferei:['holz'],tischlerei:['holz'],goldschmied:['edel'],scriptorium:['wolle'],manufaktur:['wolle'],druckerei:['papier']};
 // Provinz-Profile ab dem Mittelalter: Statthalter bauen nach Schwerpunkt
-const PROFILES={auto:{n:'Wie Region',d:'Folgt dem Auftrag des Statthalters der Region.',b:{}},
+const PROFILES={auto:{n:'Wie Provinz',d:'Folgt dem Auftrag des Statthalters der Provinz.',b:{}},
  handel:{n:'Handelsstadt',d:'Markt, Kontor, Lagerhaus, Straßen, später Bank und Börse.',b:{market:2.2,kontor:2,lagerhaus:1.2,strasse:1,karawanserei:1,port:0.8,bank:1.6,boerse:1.6}},
  korn:{n:'Kornkammer',d:'Gutshof, Kornspeicher, Mühle und Lagerhaus.',b:{farm:2.5,kornspeicher:2,mill:1.6,lagerhaus:1}},
  grenz:{n:'Grenzfestung',d:'Mauern, Kaserne, Grenzbefestigung.',b:{walls:2.5,barracks:2,grenzwall:2,strasse:0.6}},
@@ -124,8 +124,8 @@ const PROFILES={auto:{n:'Wie Region',d:'Folgt dem Auftrag des Statthalters der R
 const PROF_KEYS=Object.keys(PROFILES);
 function profBonus(pi,key){const P=S.prov[pi],pr=P&&P.prof&&PROFILES[P.prof];if(!pr||ep()<2)return 0;if(pr.b[key])return pr.b[key];if(P.prof==='gewerbe'&&BUILDINGS[key]&&BUILDINGS[key].kind==='b')return 1.2;return 0;}
 function profHtml(pi){const P=S.prov[pi];if(P.owner!==S.player||ep()<2)return'';const cur=P.prof||'auto',G=govOf(S.player,PROV_DEF[pi].reg),D=G&&(GOV_DIR[G.dir]||GOV_DIR.grow);
-  const reg=G?`Auftrag der Region: <b>${esc(D.n)}</b>`:'Kein Statthalter in der Region',sum=cur==='auto'?`Schwerpunkt: wie Region${G?' ('+esc(D.n)+')':''}`:`Schwerpunkt: ${esc(PROFILES[cur].n)} <small>(weicht von der Region ab)</small>`;
-  return`<details class="profdet"${cur!=='auto'?' open':''}><summary>${sum}</summary><p class="note">${reg}. Diese Stadt folgt ihm. Nur wenn sie etwas Besonderes werden soll, hier ein eigenes Profil wählen${landAn()?'.':'; der Statthalter baut dann zusätzlich danach.'}</p><div class="seg wrap">${PROF_KEYS.map(k=>`<button data-act="prof" data-p="${k}" class="${cur===k?'on':''}">${k==='auto'?'Wie Region':PROFILES[k].n}</button>`).join('')}</div><p class="note">${cur==='auto'?'':esc(PROFILES[cur].d)+' '}${G&&G.auto?'':'Ohne Statthalter mit Bauauftrag ist es nur eine Empfehlung.'}</p></details>`;}
+  const reg=G?`Auftrag der Provinz: <b>${esc(D.n)}</b>`:'Kein Statthalter in der Provinz',sum=cur==='auto'?`Schwerpunkt: wie Provinz${G?' ('+esc(D.n)+')':''}`:`Schwerpunkt: ${esc(PROFILES[cur].n)} <small>(weicht von der Provinz ab)</small>`;
+  return`<details class="profdet"${cur!=='auto'?' open':''}><summary>${sum}</summary><p class="note">${reg}. Diese Stadt folgt ihm. Nur wenn sie etwas Besonderes werden soll, hier ein eigenes Profil wählen${landAn()?'.':'; der Statthalter baut dann zusätzlich danach.'}</p><div class="seg wrap">${PROF_KEYS.map(k=>`<button data-act="prof" data-p="${k}" class="${cur===k?'on':''}">${k==='auto'?'Wie Provinz':PROFILES[k].n}</button>`).join('')}</div><p class="note">${cur==='auto'?'':esc(PROFILES[cur].d)+' '}${G&&G.auto?'':'Ohne Statthalter mit Bauauftrag ist es nur eine Empfehlung.'}</p></details>`;}
 const GUNB={giesserei:1,pulvermuehle:2,salpeterei:2};// Rüstungsbetriebe begrenzen (Messung 20.10.)
 function buildScore(f,pi,key,fr){const F=S.fac[f];const sc0=buildScore0(f,pi,key,fr,F)+profBonus(pi,key);let pen=0;if(key==='barracks'&&S.prov[pi].b.barracks===1&&!isHumanP(f)&&rolesNow().includes('art')&&!provsOf(f).some(q=>S.prov[q].b.barracks>=2||(S.prov[q].build&&S.prov[q].build.k==='barracks')))pen-=1.5;// KI: eine Kaserne II für Artillerie
 const E=F.eco,st=F.store||{};

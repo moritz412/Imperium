@@ -110,7 +110,7 @@ const BODTEX=(()=>{const D=512,n=D*D,h=new Float32Array(n),w=new Float32Array(n)
   const d=new Uint8Array(n*4),cl=v=>v<0?0:v>255?255:v;for(let y=0;y<D;y++){const u=((y+D-1)%D)*D,o=((y+1)%D)*D,c=y*D;for(let x=0;x<D;x++){const i=c+x,l=(x+D-1)%D,q=(x+1)%D;d[i*4]=cl(128+h[i]*150);d[i*4+1]=cl(128+w[i]*170);d[i*4+2]=cl(128+(h[c+l]-h[c+q])*170);d[i*4+3]=cl(128+(h[u+x]-h[o+x])*170);}}
   const t=new THREE.DataTexture(d,D,D,THREE.RGBAFormat);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=4;t.needsUpdate=true;return t;})();
 const detTex=new THREE.DataTexture(DET,128,128,THREE.RGBAFormat);detTex.wrapS=detTex.wrapT=THREE.RepeatWrapping;detTex.magFilter=THREE.LinearFilter;detTex.minFilter=THREE.LinearFilter;detTex.needsUpdate=true;
-const SEASONS=[{n:'Frühling',ico:'🌱',d:'Siedlungen wachsen schneller'},{n:'Sommer',ico:'☀',d:'Hitze in Schlachten im Süden häufiger'},{n:'Herbst',ico:'🍂',d:'Ernte: Getreide +20 %'},{n:'Winter',ico:'❄',d:'Getreide −15 %, Heere bewegen sich langsamer, im Norden Verluste außerhalb eigener Provinzen'}];
+const SEASONS=[{n:'Frühling',ico:'🌱',d:'Siedlungen wachsen schneller'},{n:'Sommer',ico:'☀',d:'Hitze in Schlachten im Süden häufiger'},{n:'Herbst',ico:'🍂',d:'Ernte: Getreide +20 %'},{n:'Winter',ico:'❄',d:'Getreide −15 %, Heere bewegen sich langsamer, im Norden Verluste außerhalb eigener Orte'}];
 function season(){return S?((S.turn||0)%4+4)%4:1;}
 const TU={uSunC:{value:new THREE.Color(1.0,0.89,0.72)},uAmbC:{value:new THREE.Color(1,1,1)},uSea:{value:1},uWet:{value:Array.from({length:8},()=>new THREE.Vector4(0,0,0,0))},det:{value:detTex},bod:{value:BODTEX},luft:{value:BODTEX},uLuft:{value:0},berg:{value:BODTEX},uBerg:{value:0},pal:{value:palTex},fogCol:{value:new THREE.Color('#5d707a')},fogNear:{value:20},fogFar:{value:50},time:{value:0},tint:{value:new THREE.Color('#c9a86a')},tintA:{value:0},sunDir:{value:SUN.clone()},uEp:{value:0}};
 new THREE.TextureLoader().load('img/boden_luft.webp',t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;t.minFilter=THREE.LinearMipmapLinearFilter;TU.luft.value=t;TU.uLuft.value=1;needRender=3;},undefined,()=>{});
@@ -350,7 +350,7 @@ const TF=STIMMUNG+`uniform sampler2D map,pid,pal,det,aux,bod,luft,berg;uniform f
             }else{vec4 rp=regAt(own),rq=regAt(nb);
               if(abs(rp.r-rq.r)>0.002){float kd=abs(rp.g-rq.g)>0.002?1.0:0.0,w=clamp((1.1+0.7*kd)*fwidth(dd),0.08,0.30+0.16*kd),ln=1.0-smoothstep(w-aa,w+aa,dd),hl=(1.0-smoothstep(1.8-aa,1.8+aa,dd))*(1.0-ln);
                 c2=mix(c2,vec3(0.11,0.095,0.075),(0.42+0.18*kd)*ln);c2=mix(c2,c2*1.1+0.03,0.18*hl);}
-              else{float wf2=clamp(1.1*fwidth(dd),0.04,0.30),ln=1.0-smoothstep(wf2*0.5,wf2+aa*0.6,dd);c2=mix(c2,vec3(0.16,0.14,0.10),0.34*ln);}}   // Grenze zwischen Provinzen einer Region: feine Linie
+              else{float wf2=clamp(1.1*fwidth(dd),0.04,0.30),ln=1.0-smoothstep(wf2*0.5,wf2+aa*0.6,dd);c2=mix(c2,vec3(0.16,0.14,0.10),0.34*ln);}}   // Grenze zwischen Provinzen einer Provinz: feine Linie
 
           }
         }

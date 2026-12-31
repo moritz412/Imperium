@@ -139,7 +139,7 @@ function hnEv(id,m){
     const tx={abgewehrt:m.hanno?`Gnaeus und Publius Scipio landen bei Emporion mit fünf Einheiten. Doch Hanno steht bereit und wirft sie ins Meer zurück. Hispanien bleibt karthagisch, und Hannibals Rücken ist gesichert.`:`Gnaeus und Publius Scipio landen bei Emporion mit fünf Einheiten, aber die Garnison von ${nm} hält stand und wirft sie zurück.`,
       gefallen:`Gnaeus und Publius Scipio landen bei Emporion mit fünf Einheiten. Niemand hält sie auf, und ${nm} fällt an Rom. Hannibals Rücken ist offen, seine Nachschubwege führen nun durch umkämpftes Land.`,
       belagert:`Gnaeus und Publius Scipio landen bei Emporion mit fünf Einheiten, schlagen die Verteidiger und schließen ${nm} ein. Entsatz oder Fall: Die Stadt hält nur eine Weile.`}[o];
-    return{E:{id:'hn_landung',img:hnImg('landung'),eb:'Akt I · Rom im Rücken',title:()=>T,text:()=>tx,opts:[{label:'Weiter',desc:()=>o==='abgewehrt'?'Hispanien bleibt in karthagischer Hand.':'Hole die Provinz zurück oder sichere, was dir bleibt.',fx:()=>null}]},ctx:{}};}
+    return{E:{id:'hn_landung',img:hnImg('landung'),eb:'Akt I · Rom im Rücken',title:()=>T,text:()=>tx,opts:[{label:'Weiter',desc:()=>o==='abgewehrt'?'Hispanien bleibt in karthagischer Hand.':'Hole den Ort zurück oder sichere, was dir bleibt.',fx:()=>null}]},ctx:{}};}
   return null;}
 
 /* ---- Elefanten in der berechneten Schlacht (allgemein, maßvoll) ---- */

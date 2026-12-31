@@ -59,8 +59,8 @@ function privsOf(f){const F=S.fac[f];return F.priv||(F.priv={});}
 function privMax(f){return 1+Math.floor(provsOf(f).length/10);}
 function privCount(f){return Object.values(privsOf(f)).reduce((s,o)=>s+Object.keys(o).length,0);}
 function hasPriv(f,reg,k){const P=privsOf(f);return!!(P[reg]&&P[reg][k]);}
-function setPriv(f,reg,k,on){const P=privsOf(f);if(on){if(privCount(f)>=privMax(f))return false;P[reg]=P[reg]||{};P[reg][k]=true;if(f===S.player)addLog(`Zunftprivileg für ${bName(k)} in ${REG[reg].name}: Erzeugung +25 %, Abgabe +3 Gold, Ordnung −0,5 in der Region.`,true,'good');return true;}
-  if(P[reg]){delete P[reg][k];if(!Object.keys(P[reg]).length)delete P[reg];}S.fac[f].privRev=S.turn+5;S.fac[f].privRevReg=reg;if(f===S.player)addLog(`Zunftprivileg in ${REG[reg].name} entzogen. Die Zunft murrt: Ordnung −1 in der Region für 5 Runden.`,true,'bad');return true;}
+function setPriv(f,reg,k,on){const P=privsOf(f);if(on){if(privCount(f)>=privMax(f))return false;P[reg]=P[reg]||{};P[reg][k]=true;if(f===S.player)addLog(`Zunftprivileg für ${bName(k)} in ${REG[reg].name}: Erzeugung +25 %, Abgabe +3 Gold, Ordnung −0,5 in der Provinz.`,true,'good');return true;}
+  if(P[reg]){delete P[reg][k];if(!Object.keys(P[reg]).length)delete P[reg];}S.fac[f].privRev=S.turn+5;S.fac[f].privRevReg=reg;if(f===S.player)addLog(`Zunftprivileg in ${REG[reg].name} entzogen. Die Zunft murrt: Ordnung −1 in der Provinz für 5 Runden.`,true,'bad');return true;}
 function privIncome(f){return Math.round(privCount(f)*3*EPOCH_INC[ep()]);}
 function aiPriv(f){if(f==='horde'||Math.random()>0.1||S.fac[f].gold<500||privCount(f)>=privMax(f))return;const C=S.fac[f].cen||{};for(const r in C)for(const k in C[r]){if(!hasPriv(f,r,k)){setPriv(f,r,k,true);return;}}}
 // ===== Handelswege im Feld =====
@@ -155,7 +155,7 @@ function kirAtt(a,ti){let m=hwAtt(a,ti);const P=S.prov[ti],C=S.crusade;if(C&&C.m
   if(ordenOn(a.f)&&P.rel&&!['christ','ortho','evang','tewahedo'].includes(P.rel))m*=1.1;return m;}
 // Inquisition: bekehrt eine andersgläubige Provinz schneller, kostet Ruhe und Menschen
 function inqCost(){return Math.round(80*G());}
-function canInq(f,pi){const P=S.prov[pi];if(!kirOn(f))return{ok:false,why:'Nur für katholische Reiche ab dem Mittelalter'};if(P.owner!==f)return{ok:false,why:'Nicht deine Provinz'};if(KATH(P.rel))return{ok:false,why:'Schon katholisch'};
+function canInq(f,pi){const P=S.prov[pi];if(!kirOn(f))return{ok:false,why:'Nur für katholische Reiche ab dem Mittelalter'};if(P.owner!==f)return{ok:false,why:'Nicht dein Ort'};if(KATH(P.rel))return{ok:false,why:'Schon katholisch'};
   if((P.inq||-99)+6>S.turn)return{ok:false,why:'Gerade erst durchgeführt'};if(pietyOf(f)<25)return{ok:false,why:'Braucht Gunst der Kirche 25'};if(S.fac[f].gold<inqCost())return{ok:false,why:'Zu wenig Gold'};return{ok:true};}
 function inquisition(f,pi){if(!canInq(f,pi).ok)return false;const P=S.prov[pi];S.fac[f].gold-=inqCost();P.inq=S.turn;P.rp=(P.rp||0)+50;P.unrest=Math.min(8,(P.unrest||0)+2);P.uw='Inquisition';P.pop=Math.max(0.4,P.pop*0.95);S.fac[f].piety=Math.min(100,pietyOf(f)+4);
   if(polOn(f)){const Q=polOf(f);Q.klerus=Math.min(100,Q.klerus+5);Q.buerger=Math.max(0,Q.buerger-3);}
@@ -169,7 +169,7 @@ function ordenOn(f){const O=S&&S.fac[f]&&S.fac[f].orden;return!!(O&&S.prov[O.pi]
 function ordenSeat(pi){const o=S&&S.prov[pi]&&S.prov[pi].owner;return!!(o&&o!=='frei'&&ordenOn(o)&&S.fac[o].orden.pi===pi);}
 function ordenUpk(f){return ordenOn(f)?Math.round(10*EPOCH_INC[ep()]):0;}
 function ordenOk(f,pi){if(ep()!==2&&ep()!==3)return{ok:false,why:'Nur im Mittelalter und in der Frühen Neuzeit'};if(!['christ','ortho'].includes(facRel(f)))return{ok:false,why:'Nur für christliche Reiche'};if(ordenOn(f))return{ok:false,why:'Dein Reich hat schon einen Orden'};
-  const P=S.prov[pi];if(P.owner!==f)return{ok:false,why:'Nicht deine Provinz'};if(pKind(pi)!=='burg')return{ok:false,why:'Braucht eine Burg'};if(S.fac[f].gold<ordenCost())return{ok:false,why:'Zu wenig Gold'};return{ok:true};}
+  const P=S.prov[pi];if(P.owner!==f)return{ok:false,why:'Nicht dein Ort'};if(pKind(pi)!=='burg')return{ok:false,why:'Braucht eine Burg'};if(S.fac[f].gold<ordenCost())return{ok:false,why:'Zu wenig Gold'};return{ok:true};}
 function foundOrden(f,pi){if(!ordenOk(f,pi).ok)return false;const used=new Set(PLAYABLE.map(x=>S.fac[x]&&S.fac[x].orden&&S.fac[x].orden.n).filter(Boolean));const n=ORDEN_N.find(x=>!used.has(x))||'Ritterorden';
   S.fac[f].gold-=ordenCost();S.fac[f].orden={pi,n,t:S.turn};S.prov[pi].gar=Math.min(garMax(pi),S.prov[pi].gar+3);
   addLog(`${FACTIONS[f].name} gründet den ${n} mit Sitz in ${PROV_DEF[pi].city}.`,f===S.player||knows(f),f===S.player?'good':'info');if(f===S.player)try{chronAdd('hist',`Gründung des ${n} in ${PROV_DEF[pi].city}`);}catch(e){}return true;}
@@ -179,17 +179,17 @@ function satrapOf(f){return!!(S&&f&&f!=='frei'&&addonOn('ar')&&['persisch','arab
 function fiefOn(pi){const P=S&&S.prov[pi];return!!(P&&P.fief&&ep()<=3&&(ep()>=1||satrapOf(P.owner)));}
 function fiefsOf(f){return provsOf(f).filter(pi=>S.prov[pi].fief);}
 function fiefMax(f){return Math.max(1,Math.floor(provsOf(f).length/4));}
-function canFief(f,pi){const P=S.prov[pi];if(P.owner!==f)return{ok:false,why:'Nicht deine Provinz'};if((ep()<1&&!satrapOf(f))||ep()>3)return{ok:false,why:'Lehen gibt es von der Völkerwanderung bis zur Frühen Neuzeit'};if(isCapProv(pi))return{ok:false,why:'Nicht die Hauptstadt'};if(P.fief)return{ok:false,why:'Ist schon ein Lehen'};
-  if(fiefsOf(f).length>=fiefMax(f))return{ok:false,why:`Höchstens ${fiefMax(f)} Lehen (ein Viertel deiner Provinzen)`};return{ok:true};}
+function canFief(f,pi){const P=S.prov[pi];if(P.owner!==f)return{ok:false,why:'Nicht dein Ort'};if((ep()<1&&!satrapOf(f))||ep()>3)return{ok:false,why:'Lehen gibt es von der Völkerwanderung bis zur Frühen Neuzeit'};if(isCapProv(pi))return{ok:false,why:'Nicht die Hauptstadt'};if(P.fief)return{ok:false,why:'Ist schon ein Lehen'};
+  if(fiefsOf(f).length>=fiefMax(f))return{ok:false,why:`Höchstens ${fiefMax(f)} Lehen (ein Viertel deiner Orte)`};return{ok:true};}
 function giveFief(f,pi){if(!canFief(f,pi).ok)return false;const P=S.prov[pi],n=cGiven(f,'m')||GEN_NAMES[ep()][Math.floor(Math.random()*20)];P.fief={n,t:S.turn};P.gar=Math.min(garMax(pi),Math.round(P.gar*1.3)+1);if(polOn(f))polOf(f).adel=Math.min(100,polOf(f).adel+6);
   if(f===S.player)addLog(`${PROV_DEF[pi].name} wird Lehen von ${n}. Steuern dort −40 %, Garnison +50 %, Ordnung +1.`,true,'info');return true;}
 function satrapHtml(pi){const P=S.prov[pi];if(P.fief)return`<div class="row"><button class="btn" data-act="unfief">Satrap ${esc(P.fief.n)} absetzen</button></div><p class="note" style="margin:2px 0 0">Satrapie: Steuern −35 %, Garnison +50 %, Ordnung +1, keine Unruhe wegen fremder Kultur. Absetzen: Unruhe +2.</p>`;
-  const c=canFief(S.player,pi);return`<div class="row"><button class="btn" data-act="fief"${c.ok?'':' disabled'}>Als Satrapie einrichten</button></div><p class="note" style="margin:2px 0 0">${c.ok?'Ein Satrap verwaltet die Provinz halb selbständig: Steuern −35 %, Garnison +50 %, Ordnung +1, fremde Kultur stört nicht mehr.':esc(c.why)}</p>`;}
+  const c=canFief(S.player,pi);return`<div class="row"><button class="btn" data-act="fief"${c.ok?'':' disabled'}>Als Satrapie einrichten</button></div><p class="note" style="margin:2px 0 0">${c.ok?'Ein Satrap verwaltet den Ort halb selbständig: Steuern −35 %, Garnison +50 %, Ordnung +1, fremde Kultur stört nicht mehr.':esc(c.why)}</p>`;}
 function revokeFief(f,pi){const P=S.prov[pi];if(P.owner!==f||!P.fief)return false;const n=P.fief.n;P.fief=null;P.unrest=Math.min(8,(P.unrest||0)+2);P.uw='Lehen entzogen';if(polOn(f))polOf(f).adel=Math.max(0,polOf(f).adel-10);if(f===S.player)addLog(`${n} verliert das Lehen ${PROV_DEF[pi].name}. Unruhe +2, der Adel ist verärgert.`,true,'bad');return true;}
 function fiefRound(f){if(!polOn(f))return;const Q=polOf(f);if(Q.adel>20)return;for(const pi of fiefsOf(f)){if(Math.random()<0.04){const P=S.prov[pi];P.unrest=Math.min(8,(P.unrest||0)+2);P.uw='Unzufriedener Lehnsherr';addLog(`${P.fief.n}, Lehnsmann in ${PROV_DEF[pi].name}, verweigert die Gefolgschaft. Unruhe +2.`,true,'bad');}}}
 function fiefHtml(pi){if(!S||S.prov[pi].owner!==S.player||(ep()<1&&!satrapOf(S.player))||ep()>3||isCapProv(pi))return'';const P=S.prov[pi];if(satrapOf(S.player))return satrapHtml(pi);
   if(P.fief)return`<div class="row"><button class="btn" data-act="unfief">Lehen von ${esc(P.fief.n)} einziehen</button></div><p class="note" style="margin:2px 0 0">Lehen: Steuern −40 %, Garnison +50 %, Ordnung +1, der Adel ist zufriedener. Einziehen: Unruhe +2, Adel −10.</p>`;
-  const c=canFief(S.player,pi);return`<div class="row"><button class="btn" data-act="fief"${c.ok?'':' disabled'}>Als Lehen vergeben</button></div><p class="note" style="margin:2px 0 0">${c.ok?'Ein Adliger verwaltet die Provinz: Steuern −40 %, Garnison +50 %, Ordnung +1, Adel +6 und stetig zufriedener.':esc(c.why)}</p>`;}
+  const c=canFief(S.player,pi);return`<div class="row"><button class="btn" data-act="fief"${c.ok?'':' disabled'}>Als Lehen vergeben</button></div><p class="note" style="margin:2px 0 0">${c.ok?'Ein Adliger verwaltet den Ort: Steuern −40 %, Garnison +50 %, Ordnung +1, Adel +6 und stetig zufriedener.':esc(c.why)}</p>`;}
 // Münzverschlechterung: schnelles Gold jetzt, Teuerung danach
 function debaseOk(f){const F=S.fac[f];if((F.debT!=null?F.debT:-99)+15>S.turn)return{ok:false,why:`Erst in ${F.debT+15-S.turn} Runden wieder`};return{ok:true};}
 function debaseInfo(f){const F=S.fac[f],n=(F.debT!=null&&S.turn-F.debT<=40?(F.debN||0):0)+1;return{gold:Math.round(income(f).tax*2),cut:Math.min(20,5*(1+n)),n};}
@@ -207,7 +207,7 @@ function inheritRealm(x,g){const n=provsOf(g).length;for(const pi of provsOf(g))
   for(const a of S.armies)if(a.f===g){a.f=x;a.st=null;a.sieg=null;a.camp=null;a.goal=null;a.fz=null;}for(const fl of S.fleets||[])if(fl.f===g)fl.f=x;
   if(S.sieges)for(const k of Object.keys(S.sieges))if(S.sieges[k].f===g)delete S.sieges[k];
   S.fac[x].gold+=Math.max(0,S.fac[g].gold);S.fac[g].gold=0;S.fac[g].alive=false;try{S.fac[g].dyn.ruler.age=30;}catch(e){}faithReset();
-  addLog(`Erbfall: Das Herrscherhaus von ${FACTIONS[g].name} ist erloschen. ${FACTIONS[x].name} erbt das ganze Reich (${n} Provinzen).`,true,x===S.player?'good':'info');if(x===S.player)try{chronAdd('conq',`${FACTIONS[g].name} durch Erbfall gewonnen`);}catch(e){}}
+  addLog(`Erbfall: Das Herrscherhaus von ${FACTIONS[g].name} ist erloschen. ${FACTIONS[x].name} erbt das ganze Reich (${n} Orte).`,true,x===S.player?'good':'info');if(x===S.player)try{chronAdd('conq',`${FACTIONS[g].name} durch Erbfall gewonnen`);}catch(e){}}
 function claimRound(){for(const f of PLAYABLE){const F=S.fac[f];if(!F||!F.claims)continue;for(const g in F.claims)if(F.claims[g]<=S.turn||!alive(g))delete F.claims[g];}}
 // KI-Landungen gegen den Spieler: selten, nach der Schonfrist, nur gegen Provinzen ohne Spielerheer
 function landVsHumanOk(f,x){return isHumanP(x)&&!shielded()&&(S.diff==null||S.diff>=1)&&S.turn-(S.landP!=null?S.landP:-99)>=12;}

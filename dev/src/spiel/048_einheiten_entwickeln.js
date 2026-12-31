@@ -53,7 +53,7 @@ function armoryHtml(a){if(!a||a.f!==S.player||a.boat)return'';const f=a.f;let wa
   if(!wantS&&!wantB)return'';let R;try{R=reachMap(a,6);}catch(e){R=new Map();}const L=[];
   for(const pi of provsOf(f)){const P=S.prov[pi],s=P.b.smith||0,bk=truAn(f)?truMax(pi):P.b.barracks||0,ok=(wantS&&s>=1)||(wantB&&bk>=wantB);if(!ok)continue;const r=pi===a.p?{t:0}:R.get(pi);if(!r)continue;
     L.push({pi,t:r.t,txt:[s?`Waffenschmiede ${roman(s)}`:'',bk>=2?(truAn(f)?TRU_K.filter(k=>P.b[k]>=2).map(k=>`${bName(k)} ${roman(P.b[k])}`).join(' · '):`Kaserne ${roman(bk)}`):''].filter(Boolean).join(' · ')});}
-  L.sort((x,y)=>x.t-y.t);if(!L.length)return`<p class="note" style="margin:2px 0 8px">⚒ Aufrüsten: Keine eigene Provinz mit Waffenschmiede oder Truppengebäude II in Reichweite.</p>`;
+  L.sort((x,y)=>x.t-y.t);if(!L.length)return`<p class="note" style="margin:2px 0 8px">⚒ Aufrüsten: Kein eigener Ort mit Waffenschmiede oder Truppengebäude II in Reichweite.</p>`;
   return`<div class="armory"><b>⚒ Aufrüsten möglich</b>${L.slice(0,4).map(x=>x.pi===a.p?`<span class="arm-here">hier: ${x.txt}</span>`:`<button class="btn sm" data-act="armGo" data-p="${x.pi}">${esc(PROV_DEF[x.pi].name)} · ${x.txt} · ${turnsTxt(x.t)}</button>`).join('')}</div>`;}
 function unitCardHtml(a,u,i,mine){
   const st=uStat(a.f,u),rk=st.rank,R=RANKS[rk],nx=RANKS[rk+1],pct=nx?Math.round(((u.xp||0)-R.xp)/(nx.xp-R.xp)*100):100,e=Math.min(u.ep==null?ep():u.ep,ep());

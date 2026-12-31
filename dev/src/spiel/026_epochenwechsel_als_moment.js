@@ -89,17 +89,17 @@ function showEpochNews(done){showEpochNews0(()=>faithWaveChoice(()=>epochChoices
 function faithNewsHtml(n){try{const F=n&&n.faith;if(!F)return'';const L=F.L||[],me=S.player;
   if(!L.length&&!F.wave)return`<h3>Glaube im neuen Zeitalter</h3><p class="note">Die Glaubenswellen dieser Zeit lassen dein Reich unberührt. Staatsglaube: ${esc(relName(facRel(me)))}.</p>`;
   const by={};for(const[pi,o,r]of L)(by[r]=by[r]||[]).push(pi);
-  const rows=Object.keys(by).map(r=>{const ps=by[r];return`<li><span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${RELIG[r]?RELIG[r].c:'#888'};margin-right:5px"></i>${esc(relName(r))}</span>${ps.length} ${ps.length===1?'Provinz':'Provinzen'}: ${ps.slice(0,6).map(pi=>esc(PROV_DEF[pi].name)).join(', ')}${ps.length>6?' und weitere':''}</li>`;}).join('');
+  const rows=Object.keys(by).map(r=>{const ps=by[r];return`<li><span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${RELIG[r]?RELIG[r].c:'#888'};margin-right:5px"></i>${esc(relName(r))}</span>${ps.length} ${ps.length===1?'Ort':'Orte'}: ${ps.slice(0,6).map(pi=>esc(PROV_DEF[pi].name)).join(', ')}${ps.length>6?' und weitere':''}</li>`;}).join('');
   return`<h3>Glaube im neuen Zeitalter</h3><ul class="log">${rows}</ul>${F.wave?`<p class="note">Auch deine Hauptstadt ist erfasst. Gleich entscheidest du, ob dein Reich dem neuen Glauben folgt.</p>`:''}`;}catch(e){return'';}}
 // Wahl: der Welle folgen oder beim bisherigen Staatsglauben bleiben (nur der Spieler, die KI folgt wie bisher der Mehrheit)
 function faithWaveChoice(done){const f=S.player,F=S.fac[f],W=F&&F.relWave;if(!W||!alive(f)){if(F)F.relWave=null;done();return;}F.relWave=null;
   if(!W.old||facRel(f)===W.nr){done();return;}
   const nn=relName(W.nr),on=relName(W.old),pc=Math.round((W.sh||0.5)*100),cap=W.c!=null&&PROV_DEF[W.c]?PROV_DEF[W.c].name:'deiner Hauptstadt';
   showModal(`${heroOr('ev_glaubenswelle',null,S.turn)}<p class="eyebrow" style="margin:0 0 6px">Epochenwechsel · Glaube</p><h2>${esc(nn)} erfasst dein Reich</h2>
-    <p>Die Glaubenswelle des neuen Zeitalters hat ${esc(cap)} und ${pc} % deiner Provinzen erfasst. Dort gilt jetzt: ${esc(nn)}. Dein Staatsglaube ist bisher: ${esc(on)}.</p>
+    <p>Die Glaubenswelle des neuen Zeitalters hat ${esc(cap)} und ${pc} % deiner Orte erfasst. Dort gilt jetzt: ${esc(nn)}. Dein Staatsglaube ist bisher: ${esc(on)}.</p>
     <div class="list" style="margin-top:12px">
       <button class="rcard evopt" data-wave="go"><b>Dem neuen Glauben folgen</b><small>Staatsglaube wird ${esc(nn)}. Ordnung −1 für 4 Runden, während sich Kirche und Hof umstellen.</small></button>
-      <button class="rcard evopt" data-wave="keep"><b>Beim bisherigen Glauben bleiben</b><small>Staatsglaube bleibt ${esc(on)}, die Hauptstadt kehrt zu ihm zurück. Ordnung −1 für 8 Runden durch den Glaubensstreit. Die übrigen Provinzen bleiben beim neuen Glauben.</small></button>
+      <button class="rcard evopt" data-wave="keep"><b>Beim bisherigen Glauben bleiben</b><small>Staatsglaube bleibt ${esc(on)}, die Hauptstadt kehrt zu ihm zurück. Ordnung −1 für 8 Runden durch den Glaubensstreit. Die übrigen Orte bleiben beim neuen Glauben.</small></button>
     </div>`,[]);noX();
   document.querySelectorAll('[data-wave]').forEach(b=>b.onclick=()=>{
     if(b.dataset.wave==='go'){setStateRel(f,W.nr,'Glaubenswelle');addMod(f,'order',-1,4,'Glaubenswechsel');}
@@ -117,7 +117,7 @@ function showEpochNews0(done){
   const names=n.provs.map(i=>PROV_DEF[i].name);
   const units=rolesNow().map(r=>unitStat(me,r).name).join(', ');
   const body=`<div class="ephero" style="background-image:url('img/ep_${n.e}.webp')"></div><h2>${esc(E.name)}</h2><p class="sub">${fmtYear(S.year)} · Jahrhunderte sind vergangen</p>
-  ${EP_INTRO[n.e]?`<div class="epintro"><p><b>Neu:</b> ${esc(EP_INTRO[n.e][0])}</p><p><b>Hilft dir:</b> ${esc(EP_INTRO[n.e][1])}</p><p><b>Achtung:</b> ${esc(EP_INTRO[n.e][2])}</p><p><b>Staatsform:</b> ${esc(staatsform(me))}, Verwaltung bis ${adminCap(me)} Provinzen ohne Abzug.</p></div>`:''}${(()=>{try{return epFocusHtml();}catch(e){return'';}})()}
+  ${EP_INTRO[n.e]?`<div class="epintro"><p><b>Neu:</b> ${esc(EP_INTRO[n.e][0])}</p><p><b>Hilft dir:</b> ${esc(EP_INTRO[n.e][1])}</p><p><b>Achtung:</b> ${esc(EP_INTRO[n.e][2])}</p><p><b>Staatsform:</b> ${esc(staatsform(me))}, Verwaltung bis ${adminCap(me)} Orte ohne Abzug.</p></div>`:''}${(()=>{try{return epFocusHtml();}catch(e){return'';}})()}
   ${(()=>{let ob=0;for(const pi of provsOf(me))for(const k in S.prov[pi].b)if(bOld(S.prov[pi],k))ob++;let ou=0;try{ou=S.armies.filter(a=>a.f===me).reduce((s,a)=>s+a.units.filter(u=>uStat(me,u).old).length,0);}catch(e){}const L=[];if(ou)L.push(`${ou} veraltete Einheiten modernisieren (halber Preis)`);if(ob)L.push(`${ob} alte Bauten umbauen`);L.push('Die neue Geschichte deines Volkes beginnt');return`<h3>Für die Schonfrist</h3><ul class="eptodo">${L.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`;})()}
   ${n.thr?`<h3>Herrscherhaus</h3><p>${esc(n.thr.o)} ist im Alter von ${n.thr.oa} Jahren gestorben. ${n.thr.rg?`${esc(n.thr.n)} ist erst ${n.thr.a} Jahre alt, ein Regent führt die Geschäfte.`:`${esc(n.thr.n)} (${n.thr.a} Jahre) aus dem Haus der ${esc(n.thr.h)} besteigt den Thron.`}</p>`:''}
   ${faithNewsHtml(n)}
@@ -125,13 +125,13 @@ function showEpochNews0(done){
   ${n.mine&&n.mine.length?`<details class="epfold"><summary>Meldungen dieser Runde (${n.mine.length})</summary><ul class="log">${n.mine.map(e=>logLi(e,true)).join('')}</ul></details>`:''}
   <details class="epfold"><summary>Alles, was sich geändert hat</summary>
   <ul class="log">
-  ${names.length?`<li><span>Neues Land</span>${names.length} Provinzen: ${[...new Set(n.provs.map(i=>REG[PROV_DEF[i].reg].name))].map(esc).join(', ')}</li>`:''}
+  ${names.length?`<li><span>Neues Land</span>${names.length} Orte: ${[...new Set(n.provs.map(i=>REG[PROV_DEF[i].reg].name))].map(esc).join(', ')}</li>`:''}
   ${n.fallen&&n.fallen.length?`<li><span>Untergegangen</span>${n.fallen.map(esc).join(', ')}</li>`:''}
   ${n.spawned.length?`<li><span>Neue Mächte</span>${n.spawned.map(f=>esc(FACTIONS[f].name)).join(', ')}</li>`:''}
   ${n.colonies?`<li><span>Übersee</span>${n.colonies.map(([f,i])=>esc(FACTIONS[f].name)+' in '+esc(PROV_DEF[i].name)).join(', ')}</li>`:''}
   ${THEATERS.filter(T=>T.ep===n.e).length?`<li><span>Neue Welt</span>${THEATERS.filter(T=>T.ep===n.e).map(T=>esc(T.name)).join(' und ')} sind über Seewege erreichbar. Oben in der Mitte wechselst du den Schauplatz.</li>`:''}
   ${n.changes.filter(c=>c[1]!==me).length?`<li><span>Wandel</span>${n.changes.filter(c=>c[1]!==me).map(([o,f])=>`${esc(o)} → ${esc(FACTIONS[f].name)}`).join(', ')}</li>`:''}
-  <li><span>Dein Reich</span>Alle ${provsOf(me).length} Provinzen, Heere und Gebäude bleiben erhalten. Schonfrist: ${EPOCH_SHIELD} Runden lang greift dich niemand an, und Modernisieren kostet die Hälfte. Rüste in dieser Zeit deine veralteten Einheiten auf, die neuen Mächte kämpfen mit Truppen der neuen Epoche.</li>
+  <li><span>Dein Reich</span>Alle ${provsOf(me).length} Orte, Heere und Gebäude bleiben erhalten. Schonfrist: ${EPOCH_SHIELD} Runden lang greift dich niemand an, und Modernisieren kostet die Hälfte. Rüste in dieser Zeit deine veralteten Einheiten auf, die neuen Mächte kämpfen mit Truppen der neuen Epoche.</li>
   ${(()=>{const ch=Object.keys(BNAMES).filter(k=>BNAMES[k][n.e]!==BNAMES[k][n.e-1]);return ch.length?`<li><span>Gebäude</span>Gleiche Gebäude, neue Form: ${ch.map(k=>esc(BNAMES[k][n.e-1])+' → '+esc(BNAMES[k][n.e])).join(', ')}. Alte Bauten wirken schwächer, bis du sie umbaust.</li>`:'';})()}
   <li><span>Truppen</span>${esc(units)}</li>
   <li><span>Forschung</span>${TECHS.filter(t=>t.ep===n.e).length} neue Technologien</li></ul></details>`;

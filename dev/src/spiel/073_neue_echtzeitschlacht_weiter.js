@@ -175,7 +175,7 @@ function mpMenuHtml(){if(!S||!S.mp)return'';return`<div class="mpmenu"><b>Mehrsp
 // Test-Spielstände (liegen als Dateien neben der Seite)
 let TESTSAVES=null;
 function loadTestIndex(){return TESTSAVES?Promise.resolve(TESTSAVES):fetch('saves/index.json').then(r=>r.ok?r.json():[]).then(j=>(TESTSAVES=Array.isArray(j)?j:[])).catch(()=>(TESTSAVES=[]));}
-function testSavesHtml(list){return`<div class="tsgrid">${list.map((m,i)=>`<button class="tscard" data-ts="${i}"><b>${esc(m.epoch)}</b><span>${esc(m.faction)}</span><small>Runde ${m.turn} · ${esc(m.year)} · ${m.provs} Provinzen</small></button>`).join('')}</div>`;}
+function testSavesHtml(list){return`<div class="tsgrid">${list.map((m,i)=>`<button class="tscard" data-ts="${i}"><b>${esc(m.epoch)}</b><span>${esc(m.faction)}</span><small>Runde ${m.turn} · ${esc(m.year)} · ${m.provs} Orte</small></button>`).join('')}</div>`;}
 function bindTestSaves(root,list){root.querySelectorAll('[data-ts]').forEach(b=>b.onclick=()=>{AUDIO.sfx('click');loadTestSave(list[+b.dataset.ts]);});}
 function renderTestSaves(){loadTestIndex().then(list=>{const el=$('#testSaves');if(!el)return;if(!list.length||!devOn()){el.hidden=true;return;}el.hidden=false;el.innerHTML=`<details class="tsfold"><summary style="cursor:pointer;opacity:.6;font-size:13px;padding:10px 0">Test-Spielstände (für Tests)</summary>${testSavesHtml(list)}</details>`;bindTestSaves(el,list);});}
 function openTestSaves(){loadTestIndex().then(list=>{if(!list.length){toast('Keine Test-Spielstände gefunden.');return;}showModal(`<h2>Test-Spielstände</h2><p class="sub">Ein fester Stand je Epoche. Dein aktuelles Spiel wird dabei ersetzt.</p>${testSavesHtml(list)}`,[{label:'Abbrechen'}]);bindTestSaves($('#dialog'),list);});}
@@ -251,7 +251,7 @@ function renderEpochSeg(){try{renderContSeg();}catch(e){}const el=$('#epSeg');if
     el.querySelectorAll('[data-sep]').forEach(b=>b.onclick=()=>{START_EP=+b.dataset.sep;try{localStorage.setItem('imperium.startEp',START_EP);}catch(e){}AUDIO.sfx&&AUDIO.sfx('click');renderEpochSeg();});
     const note=$('#epNote'),G=$('#facGrid');if(!START_EP){note.hidden=true;if(G.dataset.world){delete G.dataset.world;renderFacGrid0();}return;}
     const w=W[START_EP];note.hidden=false;note.textContent=`${fmtYear(w.year)}: ${['','Rom ist geteilt, und die Völker sind schon im Land.','Das Karlsreich ist zerfallen. Magyaren, Nordmänner und Sarazenen suchen sich ihren Teil.','Kaiser, Könige und Sultane rüsten mit Pulver. Hinter dem Ozean liegt eine neue Welt.','In Paris gibt es keinen König mehr. Die anderen Könige marschieren.'][START_EP]} ${w.facs.length} Reiche stehen zur Wahl.`;
-    G.dataset.world=START_EP;G.innerHTML=w.facs.map((x,i)=>{const dl=x.p>=20?1:x.p>=7?2:3;return`<button class="faccard" data-wf="${x.f}" style="--fc:${esc(x.c||'#c99146')};--i:${Math.min(i,24)}"><span class="crest" style="--c:${esc(x.c||'#888')};--hb:${x.pid?HER.url(x.pid,x.c||'#888'):'none'}"></span><span class="fc"><span class="fch"><b>${esc(x.n)}</b><span class="pips d${dl}" title="Schwierigkeit">${['','Leicht','Mittel','Schwer'][dl]}<i></i><i></i><i></i></span></span><small>${x.p} ${x.p===1?'Provinz':'Provinzen'}</small></span></button>`;}).join('');
+    G.dataset.world=START_EP;G.innerHTML=w.facs.map((x,i)=>{const dl=x.p>=20?1:x.p>=7?2:3;return`<button class="faccard" data-wf="${x.f}" style="--fc:${esc(x.c||'#c99146')};--i:${Math.min(i,24)}"><span class="crest" style="--c:${esc(x.c||'#888')};--hb:${x.pid?HER.url(x.pid,x.c||'#888'):'none'}"></span><span class="fc"><span class="fch"><b>${esc(x.n)}</b><span class="pips d${dl}" title="Schwierigkeit">${['','Leicht','Mittel','Schwer'][dl]}<i></i><i></i><i></i></span></span><small>${x.p} ${x.p===1?'Ort':'Orte'}</small></span></button>`;}).join('');
     G.querySelectorAll('[data-wf]').forEach(b=>b.onclick=()=>{const x=w.facs.find(y=>y.f===b.dataset.wf);openFacDetail(START_EP,b.dataset.wf,x&&x.n);});});}
 
 // Sauberer Start (Geschichten und spätere Startepochen): keine Altlasten des simulierten Vorgängers, keine Epochenwechsel-Meldungen
@@ -277,7 +277,7 @@ function prepWorld(e,f,txt){const s=parseSave(txt);if(!s)return false;
     F.met={};S.known=PROV_DEF.map(()=>false);{const t0=S.turn;S.turn=1;discover();S.turn=t0;}S.startN=provsOf(f).length;cleanStart(f);weltGlaube(e);return true;}
 function finishWorld(e,f){try{legacyInit();}catch(er){console.warn('Vermächtnis',er);}try{grantCulTechs();}catch(er){console.warn('Kulturwissen',er);}
     addLog(`${FACTIONS[f].name}: ${fmtYear(S.year)}. Deine Geschichte beginnt mitten in ${EPOCHS[e].gen}.`,true,'info');
-    save(KEY_AUTO);loadGame(S);try{const c=capitalOf(f)??provsOf(f)[0];const P=c!=null&&CAP[c];if(P){CAM.tx=P.x;CAM.tz=P.z+0.4;CAM.d=Math.min(CAM.d||9,9);camTween=null;clampCam();applyCam();}}catch(er){}toast(`Ziel: ${winTarget()} Provinzen halten`);
+    save(KEY_AUTO);loadGame(S);try{const c=capitalOf(f)??provsOf(f)[0];const P=c!=null&&CAP[c];if(P){CAM.tx=P.x;CAM.tz=P.z+0.4;CAM.d=Math.min(CAM.d||9,9);camTween=null;clampCam();applyCam();}}catch(er){}toast(`Ziel: ${winTarget()} Orte halten`);
     // Wie bei den Geschichten: Das erste Kapitel kommt sofort, nicht erst nach der ersten Runde
     setTimeout(()=>{try{if(S&&S.player===f){storyRound();runEvents(()=>refresh());}}catch(er){console.warn(er);}},900);}
 function startWorld(e,f){const w=WORLDS_IDX&&WORLDS_IDX[e];if(!w)return;try{if(KIT_ON)loadKit(e);}catch(er){}toast('Die Welt wird vorbereitet …');
@@ -310,7 +310,7 @@ function fdSpecials(f,e){let cul=null;try{cul=facCul(f);}catch(x){}const pid=fac
 function fdMech(f,e,cul,pid){const M=[],add=(t,d)=>M.push([t,d]);
   const FA=FACTIONS[f],P=PEOPLE[pid]||{};const perk=(e===0&&FA.perk)||P.perk;if(perk)add('Volksbonus',perk);
   try{if(mandOn(f))add('Mandat des Himmels','Gute Herrschaft stärkt das Mandat: mehr Ordnung und Steuern. Schwindet es, drohen Aufstände und ein Dynastiewechsel. Kleinere Nachbarn können Tributstaaten werden.');}catch(x){}
-  if(cul==='japanisch')add(e>=2?'Shogunat':'Japanische Inseln',e>=2?'Daimyō verwalten die Provinzen, ihre Treue sinkt mit der Entfernung zur Hauptstadt. Mit dem Ruf des Tennō kannst du Shōgun werden.':'Ab dem Mittelalter herrscht das Shogunat mit Daimyō-Treue und Sankin-kōtai.');
+  if(cul==='japanisch')add(e>=2?'Shogunat':'Japanische Inseln',e>=2?'Daimyō verwalten die Orte, ihre Treue sinkt mit der Entfernung zur Hauptstadt. Mit dem Ruf des Tennō kannst du Shōgun werden.':'Ab dem Mittelalter herrscht das Shogunat mit Daimyō-Treue und Sankin-kōtai.');
   if(pid==='azteken')add('Altepetl-Tribut','Unterworfene Stadtstaaten zahlen Tribut, statt voll zum Reich zu gehören. Zu harter Tribut lässt sie abfallen.');
   if(pid==='inka')add('Mitʼa und Qhapaq Ñan','Der Arbeitsdienst senkt Baukosten und baut die Reichsstraße durch die Anden aus.');
   if(pid==='haudeno')add('Rat der Haudenosaunee','Einigkeit im Bund bringt Verteidigung und Ordnung; der Rat beschließt Frieden, Aufnahme und Krieg.');
@@ -325,7 +325,7 @@ function fdHtml(f,e,wn){const pid=facPid(f),FA=FACTIONS[f],P=PEOPLE[pid]||{},own
   let rul='';try{const D=dynOf(f),R=D.ruler;rul=`<div class="fdrul">${rulerPort(f,R,'fdport')}<div><small class="eyebrow">Herrscher</small><b>${esc(rankName(f))} ${esc(R.n)}</b><span>Haus ${esc(D.house)} · ${R.age} Jahre</span>${R.tr&&R.tr.length?`<span class="fdtr">${R.tr.map(t=>RUL_TRAITS[t]?`<i title="${esc(RUL_TRAITS[t].d)}">${esc(RUL_TRAITS[t].n)}</i>`:'').join('')}</span>`:''}</div></div>`;}catch(x){}
   const nb=rivals(f).filter(x=>x!=='horde'&&sharesBorder(f,x)).sort((a,b)=>provsOf(b).length-provsOf(a).length);
   const dl=e===0?(FAC_DIFF[f]||2):own.length>=20?1:own.length>=7?2:3,strong=nb.find(x=>provsOf(x).length>own.length);
-  const why=`${own.length} ${own.length===1?'Provinz':'Provinzen'}, ${nb.length} ${nb.length===1?'Nachbarreich':'Nachbarreiche'}${strong?`, stärker als du: ${NF(strong)}`:''}.`;
+  const why=`${own.length} ${own.length===1?'Ort':'Orte'}, ${nb.length} ${nb.length===1?'Nachbarreich':'Nachbarreiche'}${strong?`, stärker als du: ${NF(strong)}`:''}.`;
   const roles=['spear','sword','missile','cav'].concat(e>=3?['art']:[]).filter(r=>!((r==='cav'||r==='art')&&noHorse(f,r)));
   const units=roles.map(r=>{const n=unitName(f,r,e);return`<div class="fdu">${uImg(f,r,e,n,false,'fduimg')}<span>${esc(n)}</span><small>${FD_ROLE[r]}</small></div>`;}).join('');
   const sp=fdSpecials(f,e).map(k=>{const V=VARIANTS[k];return`<div class="fdu sp">${uImg(f,V.role,e,V.n,false,'fduimg')}<span>${esc(V.n)}</span><small>${esc(V.d||FD_ROLE[V.role])}${V.tech?' · nach Forschung':''}</small></div>`;}).join('');
@@ -348,7 +348,7 @@ function openFacDetail(e,f,wn){AUDIO.sfx&&AUDIO.sfx('click');
 // Die Geschichte des Volkes beginnt mit dem Spiel, nicht erst nach der ersten Runde (Spieltest 23.12.): warten, bis Ladeschirm, Einführung und Fenster zu sind
 function geschichteVorab(f){const t0=S.turn,G=S;let n=0;const w=()=>{if(S!==G||S.player!==f||S.turn!==t0||S.scen||S.mp||n++>600)return;const l=$('#loading');if(l&&!l.hidden||!$('#modal').hidden||SZ.auf||busy){setTimeout(w,500);return;}try{storyRound();runEvents(()=>refresh());}catch(er){console.warn('Geschichte',er);}};setTimeout(w,900);}
 function fdStart(e,f,PV,CV){AUDIO.sfx&&AUDIO.sfx('click');S=PV;COFF=CV;try{refreshAdj();}catch(x){}
-  if(e===0){try{legacyInit();}catch(er){console.warn('Vermächtnis',er);}save(KEY_AUTO);loadGame(S);toast(`Ziel: ${winTarget()} Provinzen halten`);geschichteVorab(f);}
+  if(e===0){try{legacyInit();}catch(er){console.warn('Vermächtnis',er);}save(KEY_AUTO);loadGame(S);toast(`Ziel: ${winTarget()} Orte halten`);geschichteVorab(f);}
   else finishWorld(e,f);}
 
 // Kulturstil der Oberfläche: richtet sich nach der Kultur der Hauptstadt des Spielers (Startmenü bleibt neutral)

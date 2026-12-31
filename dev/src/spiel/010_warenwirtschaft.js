@@ -96,7 +96,7 @@ function canColonize(f,pi){
     link=ports.some(o=>PCENTER[o].th===th)||OCEAN_ROUTES.some(([a,b])=>{const A=PI[a],B=PI[b];return own.includes(A)&&PCENTER[B].th===th||own.includes(B)&&PCENTER[A].th===th;});
     // Afrika/Arabien über jeden Hafen – aber nicht von Ostasien aus (Đại Việt gründete sonst Kolonien in Senegambien)
     if(!link&&th===0)link=own.some(o=>S.prov[o].b.port>0&&PCENTER[o].th!==4);}
-  if(!link)return{ok:false,why:'Braucht einen eigenen Hafen mit Seeweg dorthin oder eine Nachbarprovinz'};
+  if(!link)return{ok:false,why:'Braucht einen eigenen Hafen mit Seeweg dorthin oder ein Nachbarort'};
   const cost=colonyCost();if(S.fac[f].gold<cost)return{ok:false,why:'Zu wenig Gold',cost};
   return{ok:true,cost};
 }
@@ -172,7 +172,7 @@ function lvlUpCost(f,pi){const l=lvlOf(pi)+1,R=LVL_UP[l];if(!R)return null;const
   return{l,goods,gold:Math.round((R.gold||0)*EPOCH_COST[ep()]),total:Math.round((R.gold||0)*EPOCH_COST[ep()])+goodsCost(f,goods)};}
 // Freies Spiel: Burg oder Stadt folgt der Aufgabe des Orts, niemand muss es eigens wählen
 function artFolgt(f,pi){try{const P=S.prov[pi];if(truAn(f)&&!pKind(pi)&&!isCapProv(pi)){const r=rolleVon(pi);P.kind=r==='festung'||r==='heer'?'burg':'stadt';}}catch(e){}}
-function canLvlUp(f,pi){const P=S.prov[pi];if(P.owner!==f)return{ok:false,why:'Nicht deine Provinz'};const l=lvlOf(pi);if(l>=5)return{ok:false,why:'Höchste Stufe'};if(l>=4&&pKind(pi)==='burg')return{ok:false,why:'Eine Burg wächst höchstens zur Großstadt'};if(l>=3&&!pKind(pi)&&!isCapProv(pi)&&!truAn(f))return{ok:false,why:'Erst Burg oder Stadt wählen'};if(P.up)return{ok:false,why:'Aufstieg läuft'};
+function canLvlUp(f,pi){const P=S.prov[pi];if(P.owner!==f)return{ok:false,why:'Nicht dein Ort'};const l=lvlOf(pi);if(l>=5)return{ok:false,why:'Höchste Stufe'};if(l>=4&&pKind(pi)==='burg')return{ok:false,why:'Eine Burg wächst höchstens zur Großstadt'};if(l>=3&&!pKind(pi)&&!isCapProv(pi)&&!truAn(f))return{ok:false,why:'Erst Burg oder Stadt wählen'};if(P.up)return{ok:false,why:'Aufstieg läuft'};
   if((P.gr||0)<100)return{ok:false,why:`Wachstum ${Math.round(P.gr||0)} von 100`};const c=lvlUpCost(f,pi);if(S.fac[f].gold<c.total)return{ok:false,why:'Zu wenig Gold',c};return{ok:true,c};}
 function startLvlUp(f,pi){const k=canLvlUp(f,pi);if(!k.ok)return false;S.fac[f].gold-=k.c.total;takeGoods(f,k.c.goods);if(k.c.l>=3)artFolgt(f,pi);S.prov[pi].up={t:2,l:k.c.l};
   if(f===S.player)addLog(`${PROV_DEF[pi].city||PROV_DEF[pi].name}: Ausbau ${LVL_ZU[k.c.l]||'zur'} ${LVLN[k.c.l]} beginnt (2 Runden).`,true,'info');return true;}
@@ -230,13 +230,13 @@ function importGoods(f){const F=S.fac[f],E=F.eco;if(!E)return;const st=F.store||
 function goodSrcHtml(g){const f=S.player,F=S.fac[f],G=GOODS[g],own=provsOf(f),PP={};for(const pi of own)PP[pi]=provProd(pi);
   const fm=v=>(Math.round(v*10)/10).toLocaleString('de-DE');let h=`<h2>${G.i} ${G.n}: woher?</h2><p class="sub">Lager ${fm((F.store||{})[g]||0)} · Preis ${fm(priceOf(g))}</p>`;{const kn=kontNamen(f,g);if(kn)h+=`<p class="note">In Übersee lagern: ${kn}. ${KONT.fern.has(g)?'':'Übers Meer kommt davon nur, was der Heimat fehlt.'}</p>`;}
   const prod=own.filter(pi=>(PP[pi][g]||0)>0.05).sort((a,b)=>PP[b][g]-PP[a][g]);
-  h+=`<h3>Eigene Erzeugung</h3>`+(prod.length?`<div class="pchips">${prod.slice(0,10).map(provChip).join('')}</div>`:'<p class="note">Keine deiner Provinzen erzeugt diese Ware.</p>');
+  h+=`<h3>Eigene Erzeugung</h3>`+(prod.length?`<div class="pchips">${prod.slice(0,10).map(provChip).join('')}</div>`:'<p class="note">Keiner deiner Orte erzeugt diese Ware.</p>');
   const deps=Object.keys(DEPOSITS).filter(k=>DEPOSITS[k].g===g),C=ECO_CHAINS.find(c=>c.out===g),opts=[];
   if(deps.length&&!G.fern){for(const pi of own){const fe=feat(pi);if(fe.dep.some(dp=>deps.includes(dp))&&!(S.prov[pi].b.mine>0))opts.push(`<button class="pchip" data-ebuild="${pi}">⛏ Mine in ${esc(PROV_DEF[pi].name)}</button>`);}}
   if(C){const bl=own.filter(pi=>(S.prov[pi].b[C.b]||0)>0);opts.push(`<span class="muted">${esc(bName(C.b))}${C.ins.length?` aus ${C.ins.map(x=>GOODS[x].n).join(' und ')}`:''}: ${bl.length?`${bl.length} vorhanden`:'noch keiner'}</span>`);}
-  if(g==='holz')opts.push('<span class="muted">Holzfäller in Waldprovinzen</span>');if(g==='stein')opts.push('<span class="muted">Steinbruch in Hügel- und Gebirgsprovinzen</span>');if(g==='wolle')opts.push('<span class="muted">Schäferei auf Weideland</span>');
+  if(g==='holz')opts.push('<span class="muted">Holzfäller in Waldorten</span>');if(g==='stein')opts.push('<span class="muted">Steinbruch in Hügel- und Gebirgsorten</span>');if(g==='wolle')opts.push('<span class="muted">Schäferei auf Weideland</span>');
   if(G.fern){const src=PROV_DEF.map((d,i)=>i).filter(i=>feat(i).dep.some(dp=>deps.includes(dp)));
-    h+=`<h3>Herkunft</h3><p class="note" style="margin:0 0 6px">Fernware: wächst nur hier. Ein Markt in der Provinz steigert die Ernte.</p><div class="pchips">${src.map(i=>{const k=isKnown(i)&&isAct(i),o=S.prov[i].owner;return`<span class="pchip">${k?`<span class="crest" style="${cst(o)}"></span>${esc(PROV_DEF[i].name)} · ${esc(o==='frei'?'freies Volk':FACTIONS[o].name)}`:`${esc(PROV_DEF[i].name)} · ${isAct(i)?'unerforscht':'noch nicht erreichbar'}`}</span>`;}).join('')}</div>`;}
+    h+=`<h3>Herkunft</h3><p class="note" style="margin:0 0 6px">Fernware: wächst nur hier. Ein Markt im Ort steigert die Ernte.</p><div class="pchips">${src.map(i=>{const k=isKnown(i)&&isAct(i),o=S.prov[i].owner;return`<span class="pchip">${k?`<span class="crest" style="${cst(o)}"></span>${esc(PROV_DEF[i].name)} · ${esc(o==='frei'?'freies Volk':FACTIONS[o].name)}`:`${esc(PROV_DEF[i].name)} · ${isAct(i)?'unerforscht':'noch nicht erreichbar'}`}</span>`;}).join('')}</div>`;}
   h+=`<h3>Selbst herstellen</h3>`+(opts.length?`<div class="pchips">${opts.join('')}</div>`:'<p class="note">Diese Ware wächst nur auf passendem Land, das du noch nicht besitzt.</p>');
   const imp=F.imp&&F.imp[g];h+=`<h3>Einfuhr über Handel</h3>`;
   if(imp)h+=`<p class="note okc">Diese Runde ${fm(imp.amt)} von ${imp.from.map(x=>esc(FACTIONS[x].name)).join(', ')}.</p>`;
@@ -261,9 +261,9 @@ function autoCover(N,pi){const e=ep();if(e>=4&&N&&N.lvl===4&&(N.id==='moebel'||N
 // Kornspeicher schützen ab der Völkerwanderung eine Provinz vor Hunger
 const noHunger=pi=>ep()>=1&&(S.prov[pi].b.kornspeicher||0)>0;
 const AUTO_TXT=['Noch nichts. In der Antike kommen alle Waren aus eigenen Betrieben und aus dem Handel.',
- 'Provinzen mit Kornspeicher hungern nicht. Neue Provinzen starten mit einem Gutshof.',
- 'Kleidung und Geschirr kommen über Markt II oder ein Lagerhaus. Kornspeicher schützen vor Hunger, neue Provinzen starten mit einem Gutshof.',
- 'Dazu Getränke und Werkzeug über ein Lagerhaus oder Markt III. Neue Provinzen starten mit Gutshof, Markt und Straßenstation.',
+ 'Orte mit Kornspeicher hungern nicht. Neue Orte starten mit einem Gutshof.',
+ 'Kleidung und Geschirr kommen über Markt II oder ein Lagerhaus. Kornspeicher schützen vor Hunger, neue Orte starten mit einem Gutshof.',
+ 'Dazu Getränke und Werkzeug über ein Lagerhaus oder Markt III. Neue Orte starten mit Gutshof, Markt und Straßenstation.',
  'Kleidung, Geschirr, Getränke und Werkzeug über Markt I oder Lagerhaus, Möbel und Glas über Markt II oder Lagerhaus. Von Hand bleiben Schmuck, Bücher, Kolonial- und Fernwaren.'];
 // Startausstattung: Neu gewonnene Provinzen beginnen in späteren Epochen nicht leer
 function epochKit(pi){const P=S.prov[pi],e=ep();if(e<1||!P||P.owner==='frei')return;const put=(k,lv)=>{if((P.b[k]||0)>=lv)return;if(!(P.b[k]>0)&&!BUILDINGS[k].free&&slotsUsed(pi)>=slotsOf(pi))return;P.b[k]=lv;};

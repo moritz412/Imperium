@@ -16,7 +16,7 @@ function openCityView(pi){if(CITYV)closeCityView(true);CITYV={pi,cam:{tx:CAM.tx,
   el.hidden=false;document.body.classList.add('cityopen');renderCityPanel();AUDIO.sfx('click');}
 function closeCityView(quiet){if(!CITYV)return;const o=CITYV.cam;CITYV=null;const el=$('#cityPanel');if(el)el.hidden=true;document.body.classList.remove('cityopen');CAM.yaw=o.yaw;camTween={tx:o.tx,tz:o.tz,d:o.d};if(typeof updateNorth==='function')updateNorth();needRender=3;}
 function renderCityPanel(){if(!CITYV)return;const pi=CITYV.pi,P=S.prov[pi],d=PROV_DEF[pi],own=P.owner===S.player,el=$('#cityPanel');if(!el)return;
-  const t=P.tier||0,ord=provOrder(pi),tierN=['Siedlung','Stadt','Provinzzentrum','Hauptstadt'][(CITY[pi].tier||1)-1];
+  const t=P.tier||0,ord=provOrder(pi),tierN=['Siedlung','Stadt','Große Stadt','Hauptstadt'][(CITY[pi].tier||1)-1];
   const card=(k,isB)=>{const D=isB?BUILDINGS[k]:BUILDINGS[k],lv=P.b[k];const c=own&&lv<3?canBuild(S.player,pi,k):null;
     return`<div class="cvcard">${bImg(k)}<b>${esc(D.name)} <span class="lvl">${roman(lv)}</span></b><small>${esc((D.fx&&D.fx[lv-1])||'')}</small>${c?`<button class="btn sm${c.ok?' primary':''}" data-cv="up" data-k="${k}"${c.ok?'':' disabled'} title="${esc(c.why||'')}">${c.ok?`Ausbau ${roman(lv+1)} · ${c.cost}`:'Ausbau '+roman(lv+1)}</button>`:''}</div>`;};
   const bl=BKEYS.filter(k=>P.b[k]>0),el2=EKEYS.filter(k=>P.b[k]>0),free=slotsOf(pi)-slotsUsed(pi);
@@ -55,17 +55,17 @@ function renderSheet(){
   if(m==='idle'||UI.sel==null&&m!=='army'&&m!=='move'){
     const mine=S.armies.filter(a=>a.f===S.player),ready=mine.filter(a=>a.mp>0);
     const RG=typeof ratGross==='function'&&ratGross();if(RG){title='Rat';html='<div id="ratK"></div>';}
-    else html=`<p class="note" style="margin-top:0">Tippe auf eine Provinz oder ein Heer. Ziehen verschiebt die Karte, zwei Finger zoomen.</p>`;
+    else html=`<p class="note" style="margin-top:0">Tippe auf einen Ort oder ein Heer. Ziehen verschiebt die Karte, zwei Finger zoomen.</p>`;
     if(!RG&&!S.fac[S.player].res)html+=`<p class="note" style="color:var(--bronze-hi)">Keine Forschung gewählt. Tippe oben auf „Forschung“.</p>`;
     const unrest=provsOf(S.player).filter(pi=>provOrder(pi)<0);
     if(!RG&&unrest.length)html+=`<p class="note" style="color:var(--danger)">Unruhe in ${unrest.map(pi=>esc(PROV_DEF[pi].name)).join(', ')}.</p>`;
-    if(hordeActive()){const F=S.fac.horde,left=F.hz?F.hz.dur-(S.turn-F.hz.t0):0;html+=`<p class="note crisisline">🔥 ${esc(FACTIONS.horde.name)} ziehen über das Land: ${provsOf('horde').length} Provinzen, ${S.armies.filter(a=>a.f==='horde').length} Heere. Der Heerzug zerfällt in etwa ${Math.max(1,left)} Runden.</p>`;}
+    if(hordeActive()){const F=S.fac.horde,left=F.hz?F.hz.dur-(S.turn-F.hz.t0):0;html+=`<p class="note crisisline">🔥 ${esc(FACTIONS.horde.name)} ziehen über das Land: ${provsOf('horde').length} Orte, ${S.armies.filter(a=>a.f==='horde').length} Heere. Der Heerzug zerfällt in etwa ${Math.max(1,left)} Runden.</p>`;}
     if(rmOn()&&rmFl().rm_kon){html+=`<div class="dynline"><span>Konsul ${esc(RM_KON[rmFl().rm_kon.i].n)}</span><small>Neuwahl in ${Math.max(0,rmFl().rm_next-S.turn)} Runden</small></div>`;}
     else{const D=dynOf(S.player),R=D.ruler,hh=dynHeir(S.player);html+=`<button class="dynline" data-act="fam"><span>👑 ${esc(R.n)} (${R.age})${D.regent?' · Regentschaft':''}</span><small class="${hh?'':'badc'}">${hh?'Erbe: '+esc(hh.n)+' ('+hh.age+')':'Kein Erbe'}</small></button>`;}
     html+=scenHtml()+storyHtml();html+=missionsHtml();
-    html+=`<h3>Deine Heere · ${ready.length} bereit</h3><div class="list">${mine.map(a=>armyRow(a)).join('')||'<p class="note">Keine Heere. Hebe in einer eigenen Provinz Truppen aus.</p>'}</div>`;
+    html+=`<h3>Deine Heere · ${ready.length} bereit</h3><div class="list">${mine.map(a=>armyRow(a)).join('')||'<p class="note">Keine Heere. Hebe in einem eigenen Ort Truppen aus.</p>'}</div>`;
     {const E=S.fac[S.player].eco;if(E&&(E.foodR<1||(E.civN>0&&E.civR<0.9)))html+=`<p class="note" style="color:var(--bronze-hi)">${E.foodR<1?`Nahrung nur ${Math.round(E.foodR*100)} %. `:''}${E.civN>0&&E.civR<0.75?'Siedlungen unterversorgt. ':''}Details unter Wirtschaft.</p>`;}
-    html+=`<p class="note">Ziel: ${winTarget()} von ${activeCount()} Provinzen halten. Du besitzt ${provsOf(S.player).length}.</p>`;
+    html+=`<p class="note">Ziel: ${winTarget()} von ${activeCount()} Orte halten. Du besitzt ${provsOf(S.player).length}.</p>`;
   }else if(m==='embark'||m==='fsail'){UI.mode=m==='fsail'?'fsail':'fleet';const fh=fleetSheetHtml();if(fh==null){UI.mode='idle';UI.fleet=null;return renderSheet();}const fl=S.fleets.find(x=>x.id===UI.fleet);title=fl.name+(m==='fsail'?' · Segeln':'');html=fh;
   }else if(m==='fleet'){const fh=fleetSheetHtml();if(fh==null){UI.mode='idle';UI.fleet=null;return renderSheet();}const fl=S.fleets.find(x=>x.id===UI.fleet);title=fl.name;html=fh;
   }else if(m==='prov'){
@@ -80,16 +80,16 @@ function renderSheet(){
     {const sv=dvSev(pi);if(sv>0){const D=P.dv,rec=!(D.a>0);html+=`<div class="siegebox">🔥 ${rec?'Erholt sich von der Verwüstung':'Verwüstet'} · noch ${rec?D.r:D.a} ${(rec?D.r:D.a)===1?'Runde':'Runden'}<small>${rec?'Die Wirkung klingt Runde um Runde ab.':'Danach folgen '+(D.r0||RZ_REC)+' Runden Erholung.'} Steuern −${Math.round((1-dvTaxMul(pi))*100)} %, Wachstum −${Math.round((1-dvGrow(pi))*100)} %, neue Plünderung bringt nur ${Math.round((1-0.85*sv)*100)} % der Beute.</small></div>`;}}
     {const R=REG[d.reg],mine=R.provs.filter(i=>S.prov[i].owner===S.player).length,full=regionHeld(S.player,d.reg);
      html+=rmBundHtml(pi)+integHtml(pi)+defectHtml(pi)+kbHtml(pi)+feat3ProvHtml(pi)+tierHtml(pi)+kindHtml(pi)+capMoveHtml(pi)+fiefHtml(pi)+inqHtml(pi)+lnHtml(pi);
-     html+=`<button class="regline${full?' full':''}${REGHL===d.reg?' on':''}" data-act="region"><span>Region</span><b>${esc(R.name)}</b><em>${mine}/${R.provs.length}</em><i class="regshow">${REGHL===d.reg?'Ausblenden':'Zeigen'}</i></button>`+(full?'<p class="note" style="margin:4px 0 0;color:var(--good)">Vereint: Steuern +'+Math.round(REG_TAX*100)+' %, Ordnung +1 in allen Provinzen der Region.</p>':'');}
-    if(own)html+=`<button class="dynline" data-act="regview"><span>🗺 Regionsansicht: ${esc(REG[d.reg].name)}</span><small>Alle Siedlungen, Bauen, Bauschlange</small></button>`;
+     html+=`<button class="regline${full?' full':''}${REGHL===d.reg?' on':''}" data-act="region"><span>Provinz</span><b>${esc(R.name)}</b><em>${mine}/${R.provs.length}</em><i class="regshow">${REGHL===d.reg?'Ausblenden':'Zeigen'}</i></button>`+(full?'<p class="note" style="margin:4px 0 0;color:var(--good)">Vereint: Steuern +'+Math.round(REG_TAX*100)+' %, Ordnung +1 in allen Orten der Provinz.</p>':'');}
+    if(own)html+=`<button class="dynline" data-act="regview"><span>🗺 Provinzansicht: ${esc(REG[d.reg].name)}</span><small>Alle Siedlungen, Bauen, Bauschlange</small></button>`;
     html+=`<button class="dynline" data-act="cityview"><span>🏛 Stadtansicht: ${esc(d.city)}</span><small>Gebäude, Betriebe, Ausbau</small></button>`;
     if(own)html+=`<div class="row"><button class="btn primary" data-act="recruit"${P.rec>0?'':' disabled'}><img class="uico bico" src="img/ui_ausheben.webp" alt="" draggable="false">Ausheben (${P.rec})</button>${bBusy(pi)?'':`<button class="btn" data-act="buildmenu"><img class="uico bico" src="img/ui_bauen.webp" alt="" draggable="false">Bauen${P.build?' (2. Bauplatz)':''}</button>`}${P.build?`<button class="btn" data-act="cancelbuild"><img class="uico bico" src="img/ui_bauen.webp" alt="" draggable="false">Bau abbrechen · ${esc(bName(P.build.k))}</button>`:''}${P.build2?`<button class="btn" data-act="cancelbuild2">Bau abbrechen · ${esc(bName(P.build2.k))}</button>`:''}${P.b.port>0?`<button class="btn" data-act="ship" data-p="${pi}"${canBuildShip(S.player,pi).ok?'':' disabled'}>Schiff · ${shipCost(S.player)}</button>`:''}</div>${P.b.port>0&&blockaded(pi)?'<p class="note" style="color:var(--danger);margin:4px 0 0">Der Hafen ist von einer feindlichen Flotte blockiert.</p>':''}`;
     else{
       if(free&&FI){html+=`<p class="note" style="margin:6px 0">${FI.d}</p>`;if(LG)html+=`<p class="note" style="margin:0 0 6px"><b>${esc(LG.name)}</b> · ${LG.mem.length} Mitglieder: ${LG.mem.map(i=>esc(PROV_DEF[i].name)).join(', ')}. Wer ein Mitglied erobert, macht sich den ganzen Bund zum Feind: Garnisonen der anderen +30 %, 12 Runden keine Verträge.${leagueAngry(S.player,pi)?' <span class="badc">Der Bund ist dir gerade feindlich gesinnt.</span>':''}</p>`;const pc=canProtect(S.player,pi);
         if(P.prot&&P.prot.f===S.player)html+=`<p class="note" style="color:var(--good)">Unter deinem Schutz seit ${S.turn-P.prot.since} Runden · Anschluss in ${Math.max(0,10-(S.turn-P.prot.since))} Runden · ${protCost(pi)} Gold je Runde.</p><div class="row"><button class="btn" data-act="protoff">Schutzvertrag kündigen</button></div>`;
-        else if(FI.type!=='holy'&&pc.ok)html+=`<button class="angb" data-act="prot"><b>Schutzvertrag</b><i>${protCost(pi)} Gold je Runde</i><small>Nach 10 Runden gehört die Provinz friedlich dir</small></button>`;
+        else if(FI.type!=='holy'&&pc.ok)html+=`<button class="angb" data-act="prot"><b>Schutzvertrag</b><i>${protCost(pi)} Gold je Runde</i><small>Nach 10 Runden gehört der Ort friedlich dir</small></button>`;
         if(FI.type==='tribe'){const ha=canHireAux(S.player,pi);if(ha.ok||ha.why)html+=`<button class="angb" data-act="aux"${ha.ok?'':' disabled'}><b>Hilfstruppen</b><i>${auxCost(pi)} Gold</i><small>${ha.ok?'Ein neues Heer steht sofort nebenan bereit':ha.why}</small></button>`;}}
-      if(free&&ep()>=3){const c=canColonize(S.player,pi);if(c.ok||/Gold|Hafen/.test(c.why))html+=`<div class="row"><button class="btn${c.ok?' primary':''}" data-act="colonize"${c.ok?'':' disabled'}>Kolonie gründen · ${colonyCost()} Gold</button></div>${c.ok?'<p class="note" style="margin:2px 0 0">Die Provinz gehört dir sofort, mit kleiner Garnison, wenig Bevölkerung und Unruhe 2.</p>':`<p class="note" style="margin:4px 0 0">${c.why}</p>`}`;}
+      if(free&&ep()>=3){const c=canColonize(S.player,pi);if(c.ok||/Gold|Hafen/.test(c.why))html+=`<div class="row"><button class="btn${c.ok?' primary':''}" data-act="colonize"${c.ok?'':' disabled'}>Kolonie gründen · ${colonyCost()} Gold</button></div>${c.ok?'<p class="note" style="margin:2px 0 0">Der Ort gehört dir sofort, mit kleiner Garnison, wenig Bevölkerung und Unruhe 2.</p>':`<p class="note" style="margin:4px 0 0">${c.why}</p>`}`;}
       if(!free){const pc=canPost(S.player,pi);if(pc.ok||/Gold|Posten/.test(pc.why||''))html+=`<div class="row"><button class="btn${pc.ok?' primary':''}" data-act="post"${pc.ok?'':' disabled'}>⚖ Handelsposten gründen · ${postCost()} Gold</button></div><p class="note" style="margin:2px 0 0">${pc.ok?`+${postInc()} Gold je Runde, die Handelsroute trägt 30 % mehr. Geht bei Krieg verloren.`:esc(pc.why)}</p>`;else if(postsOf(S.player).some(x=>x.pi===pi))html+=`<p class="note okc">⚖ Dein Handelsposten: +${postInc()} Gold je Runde.</p>`;}
       if(!free)html+=`<div class="dipline"><span>${dipBadge(P.owner)} Beziehung ${fmtNum(relation(P.owner,S.player))}</span><button class="btn" data-act="dip">Diplomatie</button></div>`;
       const atk=S.armies.filter(a=>a.f===S.player&&a.mp>0&&reachMap(a,0).get(pi)?.t===0);
@@ -99,17 +99,17 @@ function renderSheet(){
     html+=faithHtml(pi);
     html+=featHtml(pi)+netHtml(pi);
     html+=buildingsHtml(pi)+specHtml(pi)+profHtml(pi);try{html+=amkProvHtml(pi);}catch(e){console.warn('Amerika',e);}
-    if(own&&(P.b.market||0)>=2){const c=canMesse(S.player,pi),on=messeOn(P);html+=`<div class="row"><button class="btn${c.ok?' primary':''}" data-act="messe"${c.ok?'':' disabled'}>🎪 Messe ausrichten · ${messeCost(pi)} Gold</button></div><p class="note" style="margin:2px 0 0">${on?`Messe läuft noch ${P.messe-S.turn+1} ${P.messe-S.turn===0?'Runde':'Runden'}.`:c.ok?'3 Runden: Steuern +30 % hier, +10 % in eigenen Nachbarprovinzen, Ordnung +1.':esc(c.why)}</p>`;}
+    if(own&&(P.b.market||0)>=2){const c=canMesse(S.player,pi),on=messeOn(P);html+=`<div class="row"><button class="btn${c.ok?' primary':''}" data-act="messe"${c.ok?'':' disabled'}>🎪 Messe ausrichten · ${messeCost(pi)} Gold</button></div><p class="note" style="margin:2px 0 0">${on?`Messe läuft noch ${P.messe-S.turn+1} ${P.messe-S.turn===0?'Runde':'Runden'}.`:c.ok?'3 Runden: Steuern +30 % hier, +10 % in eigenen Nachbarorten, Ordnung +1.':esc(c.why)}</p>`;}
     if(own&&(ord<3||festOn(P)||P.festCd>S.turn)){const fc=festCost(pi),on=festOn(P),cd=P.festCd>S.turn&&!on;html+=`<div class="row"><button class="btn${ord<0&&!on&&!cd?' primary':''}" data-act="fest"${on||cd||S.fac[S.player].gold<fc?' disabled':''}>${FEST_N[ep()]} · ${fc} Gold</button></div><p class="note" style="margin:2px 0 0">${on?`Läuft noch ${P.fest-S.turn+1} ${P.fest-S.turn===0?'Runde':'Runden'}: Ordnung +3.`:cd?`Wieder möglich in ${P.festCd-S.turn} Runden.`:'Ordnung +3 für 4 Runden, danach 4 Runden Pause.'}</p>`;}
     if(own){const parts=orderParts(pi),pos=parts.filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]),neg=parts.filter(x=>x[1]<0).sort((a,b)=>a[1]-b[1]);let tp=[];try{tp=taxParts(pi);}catch(e){}
       html+=`<details class="brk" data-fold="ordbrk"${FOLD.has('ordbrk')?' open':''}><summary>Ordnung im Detail · ${fmtNum(ord)}</summary>${ordGroupsHtml(pi,parts)}<p class="note">${ord<0?' Unter 0 sinken Steuern und Bevölkerung. Ab −4 droht ohne Truppen ein Aufstand.':ord>5?` Hohe Ordnung: Steuern +${Math.round(ordTaxBonus(ord)*100)} % (höchstens +10 % ab Ordnung 10).`:' Ab Ordnung 5 steigen die Steuern leicht.'} Steuerboni aus Forschung und Reformen: ${Math.round((techBonus(S.player,'tax')+(hasTech(S.player,'coinage')?0.1:0))*100)} %, davon wirksam ${Math.round(taxBonusEff(S.player)*100)} % (Grenze in dieser Epoche ${Math.round(TAX_CAP[ep()]*100)} %, abnehmender Ertrag).</p></details><details class="brk" data-fold="taxbrk"${FOLD.has('taxbrk')?' open':''}><summary>Steuern im Detail · ${provIncome(pi).toLocaleString('de-DE')} Gold</summary><ul class="brkl">${tp.map(([l,v])=>`<li><span>${esc(l)}</span><b>${esc(v)}</b></li>`).join('')}</ul></details>`;}
     {const fs=fleetsAt(pi);if(fs.length)html+=`<h3>Flotten vor der Küste</h3><div class="list">${fs.map(x=>`<button class="arow" data-act="fleet" data-id="${x.id}"><span class="crest" style="${cst(x.f)}"></span><span class="nm"><b>${esc(x.name)}</b><small>${x.n} ${SHIP_T[clamp(x.e,0,4)].n} · Zustand ${x.hp} %</small></span><span class="pw num">${Math.round(fleetPower(x))}</span></button>`).join('')}</div>`;}
     if(own)try{html+=musterHtml(pi);}catch(e){console.warn('Musterung',e);}
-    html+=`<h3>Heere in der Provinz</h3><div class="list">${armiesAt(pi).map(a=>armyRow(a)).join('')||'<p class="note" style="margin:0">Keine Heere stationiert.</p>'}</div>`;
+    html+=`<h3>Heere im Ort</h3><div class="list">${armiesAt(pi).map(a=>armyRow(a)).join('')||'<p class="note" style="margin:0">Keine Heere stationiert.</p>'}</div>`;
     html+=`<p class="note">Grenzt an: ${[...ADJ[pi]].map(n=>esc(PROV_DEF[n].name)).join(', ')}</p>`;
   }else if(m==='recruit'){
     const pi=UI.sel,P=S.prov[pi],gold0=S.fac[S.player].gold,capBlock=!S.armies.some(x=>x.f===S.player&&x.p===pi&&x.units.length<armyMax(S.player))&&!canNewArmy(S.player),gold=capBlock?-1:gold0;title='Ausheben · '+PROV_DEF[pi].name;
-    html=`<p class="note" style="margin-top:0">Gold: <b class="num">${gold0}</b> · noch ${P.rec} Aushebungen in dieser Runde. Heere im Feld ${armyCount(S.player)} von ${armyCap(S.player)}. Neue Heere marschieren ab der nächsten Runde.</p>${!S.armies.some(x=>x.f===S.player&&x.p===pi&&x.units.length<armyMax(S.player))&&armyCount(S.player)>=armyCap(S.player)?`<p class="dmsg">Über der Heeresgrenze: Ein weiteres Heer ist erlaubt, aber jedes Heer über der Grenze erhöht den Sold aller Heere um 15 % und senkt die Ordnung in allen Provinzen um 0,5 (höchstens 3). Höherer Rang und mehr Provinzen heben die Grenze.</p>`:''}<div class="list" style="margin-top:10px">`;
+    html=`<p class="note" style="margin-top:0">Gold: <b class="num">${gold0}</b> · noch ${P.rec} Aushebungen in dieser Runde. Heere im Feld ${armyCount(S.player)} von ${armyCap(S.player)}. Neue Heere marschieren ab der nächsten Runde.</p>${!S.armies.some(x=>x.f===S.player&&x.p===pi&&x.units.length<armyMax(S.player))&&armyCount(S.player)>=armyCap(S.player)?`<p class="dmsg">Über der Heeresgrenze: Ein weiteres Heer ist erlaubt, aber jedes Heer über der Grenze erhöht den Sold aller Heere um 15 % und senkt die Ordnung in allen Orten um 0,5 (höchstens 3). Höherer Rang und mehr Orte heben die Grenze.</p>`:''}<div class="list" style="margin-top:10px">`;
     for(const r of rolesNow()){
       const st=unitStat(S.player,r),cost=recruitCost(S.player,pi,r),can=canRecruit(S.player,pi,r),ok=can&&gold>=cost&&P.rec>0;
       html+=`<div class="rcard pic">${uImg(S.player,r,ep(),st.name,false)}<b>${esc(st.name)}</b><small>${st.label} · Stärke ${st.str} · ${st.men} Mann · Sold ${st.upk}/Runde<span class="gts">${goodsTag(S.player,recGoods(S.player,r))}</span>${can?'':truAn(S.player)?' · '+esc(truFehlt(S.player,pi,r)):noHorse(S.player,r)?(r==='cav'?' · In diesem Land gibt es keine Pferde':' · Geschütze sind hier unbekannt'):r==='art'?' · Benötigt Kaserne II':' · Benötigt Kaserne'}</small>${!can&&truKnopf(pi,r)||`<button class="btn${ok?' primary':''}" data-act="buy" data-role="${r}"${ok?'':' disabled'}>${cost} Gold</button>`}${(()=>{const n=Math.min(P.rec,Math.floor(Math.max(0,gold)/Math.max(1,cost)));return ok&&n>=2?`<button class="btn" data-act="buyn" data-role="${r}" data-n="${n}" title="So viele Einheiten dieser Art auf einmal ausheben, wie Rekruten und Gold reichen">Alle ${n} · ${n*cost} Gold</button>`:'';})()}</div>`;
@@ -139,7 +139,7 @@ function renderSheet(){
      let miss=()=>0;try{const Bl=regionBalance(PROV_DEF[pi].reg);miss=g=>(Bl.dem[g]||0)-(Bl.prod[g]||0);}catch(e){}
      const goesE=k=>{const c=canBuild(S.player,pi,k);return (S.prov[pi].b[k]||0)>0||c.ok||/Gold/.test(c.why||'');};
      const okA=ok.filter(goesE).sort((a,b)=>miss(BUILDINGS[b].g)-miss(BUILDINGS[a].g)),rec=okA.filter(k=>miss(BUILDINGS[k].g)>0&&!(S.prov[pi].b[k]>0)).slice(0,3),rest=okA.filter(k=>!rec.includes(k)),okB=ok.filter(k=>!goesE(k));
-     html+=`</div><h3>Betriebe · ${betrUsed(pi)}/${betrSlots(pi)} Plätze</h3><div class="list">`+(rec.length?`<p class="note" style="margin:0">★ Empfohlen – diese Waren fehlen in der Region:</p>`+rec.map(k=>bcard(k).replace('<div class="rcard','<div class="rcard brec')).join(''):'')+rest.map(bcard).join('')
+     html+=`</div><h3>Betriebe · ${betrUsed(pi)}/${betrSlots(pi)} Plätze</h3><div class="list">`+(rec.length?`<p class="note" style="margin:0">★ Empfohlen – diese Waren fehlen in der Provinz:</p>`+rec.map(k=>bcard(k).replace('<div class="rcard','<div class="rcard brec')).join(''):'')+rest.map(bcard).join('')
        +(okB.length?`<details class="bmore"><summary>Weitere Betriebe (${okB.length}) · derzeit nicht möglich</summary>${okB.map(bcard).join('')}</details>`:'')+(no.length?`<p class="note">Hier nicht möglich: ${no.map(k=>bName(k)).join(', ')}.</p>`:'');}
     html+=`</div>${wondersHtml()}<div class="row" style="margin-top:12px"><button class="btn" data-act="back">Zurück</button></div>`;
   }else if(m==='split'||m==='xfer'){
@@ -174,15 +174,15 @@ function renderSheet(){
           cmd+=`<div class="mvcard"><b>${foreign?'Angriff auf':'Marsch nach'} ${isKnown(pv)?esc(PROV_DEF[pv].name):'unerforschtes Land'}</b><small>${TER[pter(pv)].n} · Ankunft ${turnsTxt(L.t)}${via?' · über '+via:''}${foreign&&L.t>0?' · das Heer zieht bis an die Grenze':''}</small>${neu.length?`<small class="badc">Durch neutrales Gebiet von ${neu.map(o=>esc(FACTIONS[o].name)).join(', ')}: Beziehung −4, jede Runde dort −2.</small>`:''}${unk?'<small>Unerforschtes Land wird beim Einmarsch aufgedeckt.</small>':''}</div>`;
           cmd+=`<div class="row" style="margin-top:10px"><button class="btn primary" data-act="go">${foreign&&L.t===0?'Angreifen':L.t===0?'Marschieren':'Marschziel setzen'}</button><button class="btn" data-act="unpreview">Anderes Ziel</button></div>`;
         }
-      }else if(m==='move')cmd+=`${ratGross()?'':'<p class="note" style="margin:8px 0 0">Ziel auf der Karte antippen. Am Ziel erscheint ein Knopf zum Bestätigen.</p>'}<div class="row" style="margin-top:8px"><button class="btn" data-act="cancelMove">Fertig</button>${a.goal!=null?'<button class="btn" data-act="clearGoal">Ziel löschen</button>':''}<button class="btn" data-act="prov">Provinz</button></div>`;
-      else cmd+=`<div class="row" style="margin-top:12px"><button class="btn primary" data-act="move"${a.mp>0&&!S.over?'':' disabled'}>${a.mp>0?'Marschieren':'Bewegung verbraucht'}</button>${a.goal!=null?'<button class="btn" data-act="clearGoal">Ziel löschen</button>':''}<button class="btn" data-act="prov">Provinz</button></div>`;
+      }else if(m==='move')cmd+=`${ratGross()?'':'<p class="note" style="margin:8px 0 0">Ziel auf der Karte antippen. Am Ziel erscheint ein Knopf zum Bestätigen.</p>'}<div class="row" style="margin-top:8px"><button class="btn" data-act="cancelMove">Fertig</button>${a.goal!=null?'<button class="btn" data-act="clearGoal">Ziel löschen</button>':''}<button class="btn" data-act="prov">Ort</button></div>`;
+      else cmd+=`<div class="row" style="margin-top:12px"><button class="btn primary" data-act="move"${a.mp>0&&!S.over?'':' disabled'}>${a.mp>0?'Marschieren':'Bewegung verbraucht'}</button>${a.goal!=null?'<button class="btn" data-act="clearGoal">Ziel löschen</button>':''}<button class="btn" data-act="prov">Ort</button></div>`;
       if(m!=='move'){const others=S.armies.filter(x=>x.f===a.f&&x.p===a.p&&x.id!==a.id);
         {const rr=canRetreatManual(a);if(rr.ok||/Rückzugsweg/.test(rr.why))html+=`<div class="row" style="margin-top:8px"><button class="btn" data-act="retreat"${rr.ok?'':' disabled'} title="${esc(rr.why||'')}">↩ Rückzug${rr.ok?'':' · '+esc(rr.why)}</button></div>`;}
         {if(a.boat){const fl=(S.fleets||[]).find(x=>x.id===a.boat);html+=`<p class="note" style="margin:8px 0 0">⚓ An Bord von <b>${fl?esc(fl.name):'einer Flotte'}</b>. Ausladen über die Flotte.</p>${fl?`<div class="row" style="margin-top:6px"><button class="btn primary" data-act="fleet" data-id="${fl.id}">Zur Flotte</button></div>`:''}`;}
-         else{const FL=embarkFleets(a);if(FL.length)html+=`<div class="row" style="margin-top:8px">${FL.slice(0,3).map(fl=>`<button class="btn primary" data-act="embark2" data-a="${a.id}" data-id="${fl.id}"${a.mp>0?'':' disabled'}>⚓ Einschiffen: ${esc(fl.name)}</button>`).join('')}</div><p class="note" style="margin:4px 0 0">Das Heer geht an Bord und fährt mit der Flotte. Landung an feindlicher Küste: Angriff −20 %.</p>`;else if(feat(a.p).coast&&(S.fleets||[]).some(x=>x.f===a.f))html+=`<p class="note" style="margin:6px 0 0">Zum Einschiffen eine eigene Flotte an die Küste dieser Provinz segeln.</p>`;}}
+         else{const FL=embarkFleets(a);if(FL.length)html+=`<div class="row" style="margin-top:8px">${FL.slice(0,3).map(fl=>`<button class="btn primary" data-act="embark2" data-a="${a.id}" data-id="${fl.id}"${a.mp>0?'':' disabled'}>⚓ Einschiffen: ${esc(fl.name)}</button>`).join('')}</div><p class="note" style="margin:4px 0 0">Das Heer geht an Bord und fährt mit der Flotte. Landung an feindlicher Küste: Angriff −20 %.</p>`;else if(feat(a.p).coast&&(S.fleets||[]).some(x=>x.f===a.f))html+=`<p class="note" style="margin:6px 0 0">Zum Einschiffen eine eigene Flotte an die Küste dieses Orts segeln.</p>`;}}
         html+=`<div class="row" style="margin-top:8px">${a.units.length>1?'<button class="btn" data-act="split">Teilen</button>':''}${others.map(x=>a.units.length+x.units.length<=armyMax(a.f)?`<button class="btn" data-act="mergeWith" data-id="${x.id}">Mit ${esc(x.name)} vereinen</button>`:`<button class="btn" data-act="xfer" data-id="${x.id}">Tauschen mit ${esc(x.name)}</button>`).join('')}</div>`;
         if(a.mp>0)html+=`<p class="note" style="margin:8px 0 0">Tipp: Das Heer auf der Karte mit dem Finger zum Ziel ziehen, an der Figur oder am Schild.</p>`;}
-    }else cmd+=`<div class="row" style="margin-top:8px"><button class="btn" data-act="prov">Provinz</button></div>`;
+    }else cmd+=`<div class="row" style="margin-top:8px"><button class="btn" data-act="prov">Ort</button></div>`;
     html=html.replace('@@CMD@@',cmd?`<div class="cmdtop">${cmd}</div>`:'');
   }
   $('#shTitle').textContent=title;body.innerHTML=html;
@@ -192,7 +192,7 @@ $('#shBody').addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b||b.disabled||busy)return;
   const act=b.dataset.act;
   if((act==='inq'||act==='wonder')&&!b.dataset.cfd){const W=act==='wonder'?WONDER_BY[b.dataset.w]:null;
-    confirmAct(W?`${W.name} errichten?`:'Inquisition anordnen?',W?`Kostet ${wonderCost(W)} Gold sofort. Der Bau dauert ${W.turns} Runden.`:`Kostet ${inqCost()} Gold. Bekehrung +50 %, aber Unruhe +2 und Bevölkerung −5 % in dieser Provinz.`,W?'Bauen':'Anordnen',()=>{b.dataset.cfd=1;b.click();},null);return;}
+    confirmAct(W?`${W.name} errichten?`:'Inquisition anordnen?',W?`Kostet ${wonderCost(W)} Gold sofort. Der Bau dauert ${W.turns} Runden.`:`Kostet ${inqCost()} Gold. Bekehrung +50 %, aber Unruhe +2 und Bevölkerung −5 % in diesem Ort.`,W?'Bauen':'Anordnen',()=>{b.dataset.cfd=1;b.click();},null);return;}
   if(act==='buy'){const v=b.dataset.v||undefined;const a=recruit(S.player,UI.sel,b.dataset.role,v);AUDIO.sfx('recruit');toast(`${unitStat(S.player,b.dataset.role,v).name} ausgehoben (${a.name})`);refresh();return;}
   if(act==='buyn'){const r=b.dataset.role,pi=UI.sel,P=S.prov[pi];let k=0,a=null;for(let i=0;i<(+b.dataset.n||0);i++){if(P.rec<=0||S.fac[S.player].gold<recruitCost(S.player,pi,r)||!canRecruit(S.player,pi,r))break;const x=recruit(S.player,pi,r);if(!x)break;a=x;k++;}if(k){AUDIO.sfx('recruit');toast(`${k} × ${unitStat(S.player,r).name} ausgehoben`);}refresh();return;}
   if(act==='gather'){const r=gatherAt(UI.sel);AUDIO.sfx('march');toast(r.moved?`${r.moved} ${r.moved===1?'Heer':'Heere'} gesammelt${r.merged?`, ${r.merged} zusammengelegt`:''}`:'Kein Heer in Reichweite');try{syncTokens();}catch(e){}refresh();return;}
@@ -231,7 +231,7 @@ $('#shBody').addEventListener('click',e=>{
   else if(act==='focean'){const fl=(S.fleets||[]).find(x=>x.id===UI.fleet);if(fl){const p=+b.dataset.p,q=+b.dataset.q,r=oceanCross(fl,p,q);AUDIO.sfx('sail');
       if(r&&r.crossed){toast(`Überfahrt nach ${THEATERS[PCENTER[q].th].name}`);UI.sel=q;try{focusProv(q,12);}catch(e){}}
       else if(r&&r.wait)toast('Die Flotte segelt zum Ablegepunkt und setzt dann über.');else if(r&&r.p!=null)showNaval(r);else toast('Kein Seeweg zum Ablegepunkt.');refresh();}}
-  else if(act==='fexplore'){const fl=(S.fleets||[]).find(x=>x.id===UI.fleet);if(fl){const n=fleetExplore(fl);AUDIO.sfx('march');toast(n?`${fl.name} hat ${n} Provinzen erkundet`:'Nichts Neues in Reichweite');refresh();}}
+  else if(act==='fexplore'){const fl=(S.fleets||[]).find(x=>x.id===UI.fleet);if(fl){const n=fleetExplore(fl);AUDIO.sfx('march');toast(n?`${fl.name} hat ${n} Orte erkundet`:'Nichts Neues in Reichweite');refresh();}}
   else if(act==='fsail'){const fl=(S.fleets||[]).find(x=>x.id===UI.fleet);if(fl){UI.mode='fsail';UI.fpv=null;$('#sheet').classList.add('collapsed');toast('Ziel auf dem Meer antippen, zum Bestätigen nochmal tippen.');refresh();}}
   else if(act==='fport'){const fl=(S.fleets||[]).find(x=>x.id===UI.fleet);if(fl){const r=moveFleet(fl,+b.dataset.p);AUDIO.sfx('march');if(!r)toast('Dorthin gibt es keinen Seeweg.');UI.sel=fl.p;refresh();if(r&&r.p!=null)showNaval(r);landHint(fl);}}
   else if(act==='fattack'){const fl=(S.fleets||[]).find(x=>x.id===UI.fleet),o=(S.fleets||[]).find(x=>x.id===+b.dataset.id);if(fl&&o){const r=moveFleetTo(fl,o.x,o.z,{wahl:true});AUDIO.sfx('horn');if(!r)toast('Dorthin gibt es keinen Seeweg.');UI.sel=fl.p;refresh();if(r&&r.see)seeWahl(fl,r.see);else if(r&&r.p!=null)showNaval(r);}}
@@ -295,7 +295,7 @@ $('#shBody').addEventListener('click',e=>{
   else if(act==='sway'){const pi=UI.sel;if(setSway(S.player,pi,b.dataset.s)){AUDIO.sfx('build');toast(`${PROV_DEF[pi].city}: ${SWAY[b.dataset.s].n}`);}refresh();}
   else if(act==='ret'){const a=getArmy(UI.army);if(a&&addRetinue(a,b.dataset.k,true)){AUDIO.sfx('recruit');}refresh();}
   else if(act==='storm'){const a=getArmy(+b.dataset.id);if(a&&a.sieg!=null){UI.army=a.id;orderMove(a,a.sieg);}}
-  else if(act==='unsiege'){const a=getArmy(+b.dataset.id);if(a)showModal(`<h2>Belagerung abbrechen?</h2><p>Der Fortschritt der Belagerung geht verloren. Das Heer zieht sich in eine Nachbarprovinz zurück.</p>`,[{label:'Weiter belagern',cls:'primary'},{label:'Abziehen',fn:()=>{liftSiege(a);a.mp=0;UI.sel=a.p;refresh();}}]);}
+  else if(act==='unsiege'){const a=getArmy(+b.dataset.id);if(a)showModal(`<h2>Belagerung abbrechen?</h2><p>Der Fortschritt der Belagerung geht verloren. Das Heer zieht sich in einen Nachbarort zurück.</p>`,[{label:'Weiter belagern',cls:'primary'},{label:'Abziehen',fn:()=>{liftSiege(a);a.mp=0;UI.sel=a.p;refresh();}}]);}
   else if(act==='attackFrom'){const a=getArmy(+b.dataset.id);UI.army=a.id;marchTo(a,UI.sel);}
 });
 $('#hintCancel').addEventListener('click',()=>{UI.mode='idle';UI.army=null;UI.sel=null;UI.preview=null;UI.previewPt=null;refresh();});
@@ -321,66 +321,66 @@ $('#shToggle').addEventListener('click',()=>$('#sheet').classList.toggle('collap
 // Textquelle: (a) data-help am Element/Elternteil, (b) HELP_ACT nach Aktionskennung, (c) title, (d) Kleintext im Knopf.
 const HELP_ACT={
   // Heere
-  'act:trBuy':()=>`Der Tross ist der Versorgungszug des Heeres. Mit ihm reicht der Nachschub 3 statt 2 Provinzen über eigenes oder verbündetes Land hinaus. Ohne Versorgung verliert ein Heer 2 % seiner Männer je Runde. Kostet ${trossCost()} Gold, dazu ${trossUpkOne()} Gold Unterhalt je Runde; bei einer verlorenen Schlacht fällt er dem Sieger zu. Lohnt nur für Feldzüge tief im Feindesland.`,
-  'act:trDrop':()=>`Spart ${trossUpkOne()} Gold Unterhalt je Runde. Danach reicht der Nachschub wieder nur 2 Provinzen weit. Das Gold für den Tross kommt nicht zurück.`,
+  'act:trBuy':()=>`Der Tross ist der Versorgungszug des Heeres. Mit ihm reicht der Nachschub 3 statt 2 Orte über eigenes oder verbündetes Land hinaus. Ohne Versorgung verliert ein Heer 2 % seiner Männer je Runde. Kostet ${trossCost()} Gold, dazu ${trossUpkOne()} Gold Unterhalt je Runde; bei einer verlorenen Schlacht fällt er dem Sieger zu. Lohnt nur für Feldzüge tief im Feindesland.`,
+  'act:trDrop':()=>`Spart ${trossUpkOne()} Gold Unterhalt je Runde. Danach reicht der Nachschub wieder nur 2 Orte weit. Das Gold für den Tross kommt nicht zurück.`,
   'act:sldPick':()=>`Wirbt sofort Söldner an, ohne Kaserne und ohne Wartezeit. Sie kosten doppelten Sold, höchstens ${SLD_TURN} je Runde, nur in eigenem oder verbündetem Land. Ist die Kasse leer, ziehen sie ab, plündern oder laufen über. Lohnt, wenn du schnell Stärke brauchst.`,
-  'act:uebopen':()=>`Die Heimat verlegen: Dein Hof sitzt in dieser Heimat-Provinz. Du machst ihre Region zum Kernland und entscheidest, was aus den Provinzen der alten Heimat wird. Geht nur mit der Hauptstadt in einer Provinz der Landnahme-Stufe Heimat und eigenen Provinzen in der alten Heimat. Danach ${UB.again} Runden Ruhe.`,
-  'act:ueb:behalten':()=>`Die alte Heimat behalten: Alle Provinzen dort bleiben dein, nur das Kernland wechselt. Die Jarle fühlen sich verlassen: einmalig Unruhe +${UB.unrest} in diesen Provinzen.`,
-  'act:ueb:lehen':()=>`Einem Jarl als Lehen geben: Die Provinzen der alten Heimat gehen an ein neues Jarltum. Es wird dein Vasall (verbündet, Frieden) und zahlt dir ein Viertel seiner Steuern pro Runde. Deine Heere dort ziehen in die neue Heimat. Der Jarl bekommt ein eigenes kleines Heer.`,
-  'act:ueb:aufgeben':()=>`Die alte Heimat aufgeben: Ihre Provinzen werden frei. Dafür bekommst du sofort Gold (das ${UB.give}-fache ihrer Steuern) und bis zu ${UB.units} Einheiten Gefolge für die Heere in der neuen Heimat. Deine Heere dort ziehen mit.`,
-  'act:ueb:spaeter':()=>`Später entscheiden: Es ändert sich nichts. Das Angebot erscheint nach ${UB.again} Runden wieder, und im Provinzfenster der Heimat steht der Knopf „Die Heimat verlegen“ jederzeit bereit.`,
-  'act:landnahme':()=>`Landnahme: Dein Raubvolk lässt sich in dieser Provinz nieder. Voraussetzung: mindestens ${LN.raids} Plünderungen in dieser Region, ein eigenes Heer hier und frühestens Runde ${LN.minTurn}. Kostet ${Math.round(LN.cost*EPOCH_COST[ep()])} Gold. Aus dem Lager wird nach ${LN.t2} Runden eine Siedlung und nach weiteren ${LN.t3-LN.t2} Runden die Heimat: Steuern und Wachstum +10, +20, +30 %, die Unruhe sinkt, und die Kultur gleicht sich schneller an. Der Preis: Ab ${LN.setN} gesiedelten Provinzen schrumpft die Raub-Beute auf 80 %, dafür baust du dort 10 % günstiger.`,
-  'act:raub':'Raubzug: Das Heer zieht ins Feindesland, plündert jede Provinz, in die es kommt, und zieht weiter. Es bringt Gold, etwas Gefolge und Ruhm, aber kein Land: Die Provinz bleibt 5 bis 10 Runden verwüstet. Besonders stark für Seeräuber und Reiternomaden. Antippen beendet den Raubzug.',
+  'act:uebopen':()=>`Die Heimat verlegen: Dein Hof sitzt in diesem Heimat-Ort. Du machst ihre Provinz zum Kernland und entscheidest, was aus den Orten der alten Heimat wird. Geht nur mit der Hauptstadt in einem Ort der Landnahme-Stufe Heimat und eigenen Orten in der alten Heimat. Danach ${UB.again} Runden Ruhe.`,
+  'act:ueb:behalten':()=>`Die alte Heimat behalten: Alle Orte dort bleiben dein, nur das Kernland wechselt. Die Jarle fühlen sich verlassen: einmalig Unruhe +${UB.unrest} in diesen Orten.`,
+  'act:ueb:lehen':()=>`Einem Jarl als Lehen geben: Die Orte der alten Heimat gehen an ein neues Jarltum. Es wird dein Vasall (verbündet, Frieden) und zahlt dir ein Viertel seiner Steuern pro Runde. Deine Heere dort ziehen in die neue Heimat. Der Jarl bekommt ein eigenes kleines Heer.`,
+  'act:ueb:aufgeben':()=>`Die alte Heimat aufgeben: Ihre Orte werden frei. Dafür bekommst du sofort Gold (das ${UB.give}-fache ihrer Steuern) und bis zu ${UB.units} Einheiten Gefolge für die Heere in der neuen Heimat. Deine Heere dort ziehen mit.`,
+  'act:ueb:spaeter':()=>`Später entscheiden: Es ändert sich nichts. Das Angebot erscheint nach ${UB.again} Runden wieder, und im Ortsfenster der Heimat steht der Knopf „Die Heimat verlegen“ jederzeit bereit.`,
+  'act:landnahme':()=>`Landnahme: Dein Raubvolk lässt sich in diesem Ort nieder. Voraussetzung: mindestens ${LN.raids} Plünderungen in dieser Provinz, ein eigenes Heer hier und frühestens Runde ${LN.minTurn}. Kostet ${Math.round(LN.cost*EPOCH_COST[ep()])} Gold. Aus dem Lager wird nach ${LN.t2} Runden eine Siedlung und nach weiteren ${LN.t3-LN.t2} Runden die Heimat: Steuern und Wachstum +10, +20, +30 %, die Unruhe sinkt, und die Kultur gleicht sich schneller an. Der Preis: Ab ${LN.setN} gesiedelten Orten schrumpft die Raub-Beute auf 80 %, dafür baust du dort 10 % günstiger.`,
+  'act:raub':'Raubzug: Das Heer zieht ins Feindesland, plündert jeden Ort, in den es kommt, und zieht weiter. Es bringt Gold, etwas Gefolge und Ruhm, aber kein Land: Der Ort bleibt 5 bis 10 Runden verwüstet. Besonders stark für Seeräuber und Reiternomaden. Antippen beendet den Raubzug.',
   'act:stance:gewalt':()=>STANCES.gewalt.d+' Lohnt, wenn das Heer rasch ans Ziel muss.',
   'act:stance:fest':()=>STANCES.fest.d+' Lohnt, wenn ein Angriff droht.',
   'act:stance:sammeln':()=>STANCES.sammeln.d+' Lohnt nach verlustreichen Kämpfen, fern vom Feind.',
   'act:stance:hinter':()=>STANCES.hinter.d,
   'act:stance:pluendern':()=>STANCES.pluendern.d,
   'act:plan':el=>{const p=PLANS[el.dataset.p];return p?p.d+' Gilt nur, wenn die Schlacht berechnet wird, nicht in der selbst geschlagenen.':'';},
-  'act:retreat':'Das Heer weicht in eine eigene Nachbarprovinz zurück und rettet seine Männer.',
+  'act:retreat':'Das Heer weicht in einen eigenen Nachbarort zurück und rettet seine Männer.',
   'act:ring':'Baut einen Belagerungsring: Nach 2 Runden hungert die Stadt schneller aus, und ein Entsatzheer kämpft gegen +30 %.',
   'act:storm':'Greift die Stadt sofort an, ohne die Belagerung abzuwarten. Lohnt, wenn die Mauern sturmreif sind.',
   'act:split':'Teilt das Heer: Du wählst die Einheiten, die ein neues Heer bilden. Lohnt, um zwei Ziele zugleich anzugehen.',
-  'act:mergeWith':'Fasst die beiden Heere in dieser Provinz zu einem zusammen (bis zur Heeresgrenze).',
-  'act:xfer':'Tauscht einzelne Einheiten mit dem anderen Heer in derselben Provinz.',
-  'act:gather':'Schickt alle Heere ohne Befehl zum Sammelpunkt dieser Provinz.',
+  'act:mergeWith':'Fasst die beiden Heere in diesem Ort zu einem zusammen (bis zur Heeresgrenze).',
+  'act:xfer':'Tauscht einzelne Einheiten mit dem anderen Heer im selben Ort.',
+  'act:gather':'Schickt alle Heere ohne Befehl zum Sammelpunkt dieses Orts.',
   'act:rally':'Neu ausgehobene Truppen sammeln sich künftig hier.',
   'act:fzPick':'Ein Feldzug: Du wählst ein fernes Ziel, das Heer zieht allein Runde für Runde dorthin. Mit „Feldzug abbrechen“ hältst du es an.',
   'act:undoMove':'Nimmt den letzten Marsch zurück, solange nichts geschehen ist.',
   'act:go':'Bestätigt den Befehl: Das Heer marschiert zum gewählten Ziel oder greift an.',
   'act:embark2':'Das Heer geht an Bord dieser Flotte und fährt mit ihr.',
   'act:land':'Das Heer geht hier an Land. Bei einem Feind ist es ein Landungsangriff (−20 %, im Raubzug ohne Abzug).',
-  'act:fleet':'Flotte öffnen. Heer wählen und Flotte antippen: einschiffen. Flotte mit Ladung wählen und eine Küstenprovinz antippen: anlanden.',
+  'act:fleet':'Flotte öffnen. Heer wählen und Flotte antippen: einschiffen. Flotte mit Ladung wählen und einen Küstenort antippen: anlanden.',
   'act:fsail':'Wähle ein Ziel auf dem Meer. Die Flotte fährt so weit, wie sie in dieser Runde kommt.',
-  'act:bridge':'Das Heer schlägt eine Brücke in die Nachbarprovinz. Braucht mindestens 2 Schwert- oder Speerkämpfer und kostet Gold.',
+  'act:bridge':'Das Heer schlägt eine Brücke in den Nachbarort. Braucht mindestens 2 Schwert- oder Speerkämpfer und kostet Gold.',
   // Provinz, Bau, Heer ausheben
   'act:build':el=>{const c=el.closest('.rcard'),s=c&&c.querySelector('small');return s?(s.firstChild&&s.firstChild.textContent||s.textContent):'';},
   'act:modern':'Das Gebäude stammt aus einer früheren Epoche und wirkt nur zu 70 %. Der Umbau ersetzt es in 1 Runde durch die neue Form.',
   'act:lvlup':'Hebt die Siedlung auf die nächste Größe. Braucht Baustoffe und Gold, dauert 2 Runden.',
-  'act:kind':'Wandelt die Art der Provinz um (Stadt oder Burg). Dauert 4 Runden, danach ist die Ordnung 4 Runden lang um 2 niedriger.',
-  'act:buy':'Hebt eine Einheit dieser Art aus. Sie kostet Gold und einen Rekruten der Provinz und braucht danach Sold.',
+  'act:kind':'Wandelt die Art des Orts um (Stadt oder Burg). Dauert 4 Runden, danach ist die Ordnung 4 Runden lang um 2 niedriger.',
+  'act:buy':'Hebt eine Einheit dieser Art aus. Sie kostet Gold und einen Rekruten des Orts und braucht danach Sold.',
   'act:buyn':'Hebt so viele Einheiten dieser Art auf einmal aus, wie Rekruten und Gold reichen.',
-  'act:aux':'Stammesgebiete stellen Hilfstruppen: ein neues Heer aus Speerträgern und Fernkämpfern, sofort in der Nachbarprovinz. Wieder möglich nach 8 Runden.',
-  'act:colonize':'Gründet eine Kolonie in dieser Provinz. Kostet Gold.',
+  'act:aux':'Stammesgebiete stellen Hilfstruppen: ein neues Heer aus Speerträgern und Fernkämpfern, sofort im Nachbarort. Wieder möglich nach 8 Runden.',
+  'act:colonize':'Gründet eine Kolonie in diesem Ort. Kostet Gold.',
   'act:unfief':'Zieht die Verwaltung wieder an dich.',
-  'act:messe':'Richtet eine Messe aus. Kostet Gold, bringt Händler in die Provinz.',
+  'act:messe':'Richtet eine Messe aus. Kostet Gold, bringt Händler in den Ort.',
   'act:inq':'Geht mit der Inquisition gegen Abweichler im Glauben vor. Kostet Gold.',
-  'act:kb':'Königsboten prüfen die Region: Unruhe −2 und Steuern +10 % für 10 Runden.',
+  'act:kb':'Königsboten prüfen die Provinz: Unruhe −2 und Steuern +10 % für 10 Runden.',
   'act:movecap':'Verlegt die Hauptstadt hierher. Teuer; lohnt, wenn sich die Grenzen deutlich verschoben haben.',
-  'act:post':'Gründet einen Handelsposten in dieser Provinz. Kostet Gold.',
+  'act:post':'Gründet einen Handelsposten in diesem Ort. Kostet Gold.',
   'act:prot':'Du stellst die Siedlung gegen laufende Zahlung unter deinen Schutz.',
   'act:defect':'Gold bewegt die Bevölkerung, sich von ihrem Besitzer loszusagen.',
-  'act:dip':'Öffnet die Diplomatie mit dem Besitzer dieser Provinz.',
-  'act:fest':'Ein Fest beruhigt die Menschen der Provinz. Kostet Gold, danach braucht es eine Pause.',
+  'act:dip':'Öffnet die Diplomatie mit dem Besitzer dieses Orts.',
+  'act:fest':'Ein Fest beruhigt die Menschen des Orts. Kostet Gold, danach braucht es eine Pause.',
   'act:prof':'Das Profil bestimmt, welche Bauten in dieser Stadt Vorrang haben.',
   // Statthalter
-  'govdir':el=>{const g=GOV_DIR[el.dataset.govdir];return g?g.d+'. Der Auftrag gilt für alle Städte der Region.':'';},
-  'govpot':el=>{const g=GOV_POT[el.dataset.govpot];return g?landAn()?`Bis zu ${Math.round(g.p*100)} % der Regionssteuern fließen in die Regionskasse. Sie bezahlt beim Landausbau mit.`:`Der Statthalter darf bis zu ${Math.round(g.p*100)} % der Regionssteuern verbauen. Sparsam hält mehr Gold im Schatz, Großzügig baut schneller aus.`:'';},
+  'govdir':el=>{const g=GOV_DIR[el.dataset.govdir];return g?g.d+'. Der Auftrag gilt für alle Städte der Provinz.':'';},
+  'govpot':el=>{const g=GOV_POT[el.dataset.govpot];return g?landAn()?`Bis zu ${Math.round(g.p*100)} % der Provinzsteuern fließen in die Provinzkasse. Sie bezahlt beim Landausbau mit.`:`Der Statthalter darf bis zu ${Math.round(g.p*100)} % der Provinzsteuern verbauen. Sparsam hält mehr Gold im Schatz, Großzügig baut schneller aus.`:'';},
   'govact:gift':'Ein Geschenk macht den Statthalter loyaler: Treue +20. Kostet Gold, höchstens alle 6 Runden. Lohnt, wenn seine Treue sinkt.',
   'govact:honor':'Eine Ehrung vor dem Hof kostet nichts: Treue +12, höchstens alle 12 Runden.',
   'govact:promo':'Befördert den Statthalter um eine Stufe (höchstens 3). Er wirkt stärker, bekommt aber mehr Gehalt.',
-  'govact:off':'Entlässt den Statthalter. Die Region verliert seinen Ordnungsbonus und die 2 zusätzlichen Provinzen Verwaltungsgrenze.',
-  'govapp':'Setzt diesen Kandidaten als Statthalter der Region ein. Er hebt die Ordnung und baut nach deinem Auftrag.',
+  'govact:off':'Entlässt den Statthalter. Die Provinz verliert seinen Ordnungsbonus und die 2 zusätzlichen Orte Verwaltungsgrenze.',
+  'govapp':'Setzt diesen Kandidaten als Statthalter der Provinz ein. Er hebt die Ordnung und baut nach deinem Auftrag.',
   // Feldherren
   'pk2:fhg':'Ein Geschenk bindet den Feldherrn an dich: Treue +10. Kostet Gold, geht nur alle paar Runden.',
   'pk2:fhl':'Ein Landgut gibt ihm Heimat im Reich: Sein Treue-Ziel steigt um 15, solange er es behält.',
@@ -389,7 +389,7 @@ const HELP_ACT={
   'pk2:fh':'Zeigt, wie ehrgeizig der Feldherr ist, und öffnet seine Ehrungen, etwa den Triumphzug (Treue +30, Ehrgeiz −10, Ordnung +1 im Reich für 6 Runden).',
   'pk2:thr':'Antwort auf den Anspruch eines Thronanwärters. Jede Wahl hat ihren Preis; die Karte nennt ihn.',
   'pk2:mkpay':'Jahrgeld kostet jede Runde Gold und hält die Siedler bei dir.',
-  'pk2:mkint':'Gliedert die Grenzprovinz voll ins Reich ein. Einmalig Gold.',
+  'pk2:mkint':'Gliedert den Grenzort voll ins Reich ein. Einmalig Gold.',
   'vm:g':'Du erfüllst den Wunsch des Volkes: Die Zufriedenheit steigt.',
   'vm:n':'Du lehnst ab: Die Zufriedenheit dieses Volkes sinkt um 8.',
   'vm:p':el=>{const v=VM_POL[(el.dataset.vm||'').split(':')[2]];return v?v.d:'';},
@@ -399,8 +399,8 @@ const HELP_ACT={
   'dip:peaceGold':'Frieden gegen eine einmalige Zahlung von 100 Gold. Erhöht die Aussicht auf Zustimmung.',
   'dip:peacePay':'Frieden gegen 15 Gold Tribut an den Gegner in jeder Runde. Auf Dauer teuer.',
   'dip:peaceGet':'Du forderst Frieden und 15 Gold Tribut in jeder Runde. Nur bei klarer Überlegenheit aussichtsreich.',
-  'dip:give':'Frieden gegen Abtreten einer Provinz. Teuer, beendet aber einen verlorenen Krieg.',
-  'dip:cede':'Frieden, doch der Gegner tritt dir eine Provinz ab. Geht nur, wenn du klar im Vorteil bist.',
+  'dip:give':'Frieden gegen Abtreten eines Orts. Teuer, beendet aber einen verlorenen Krieg.',
+  'dip:cede':'Frieden, doch der Gegner tritt dir einen Ort ab. Geht nur, wenn du klar im Vorteil bist.',
   'dip:dane':()=>`Danegeld: Du zahlst ${daneAmt(S.player)} Gold an das Raubvolk. ${DANE_T} Runden lang gibt es keine Raubzüge und keine Angriffe gegen dich. Der Krieg bleibt bestehen. Lohnt, wenn Plünderer deine Küste bedrohen.`,
   'dip:ally':'Ein Bündnis verpflichtet beide zur Hilfe im Krieg. Verbündete Heere versorgen sich im Land des anderen.',
   'dip:unally':'Löst das Bündnis. Das kostet Beziehung und Vertrauen.',
@@ -416,8 +416,8 @@ const HELP_ACT={
   'dip:ungb':'Löst den Glaubensbund. Beziehung −6.',
   'dip:war':'Erklärt den Krieg. Danach sind Angriffe möglich, Ruf und Beziehung leiden.',
   'dip:envoy':'Ein Gesandter am fremden Hof bessert die Beziehung.',
-  'dip:buy':'Kauft diese Provinz. Der Besitzer muss zustimmen.',
-  'dip:maps':'Kauft Karten und deckt unbekannte Provinzen auf.',
+  'dip:buy':'Kauft diesen Ort. Der Besitzer muss zustimmen.',
+  'dip:maps':'Kauft Karten und deckt unbekannte Orte auf.',
   'dip:integrate':'Gliedert den Vasallen friedlich ins Reich ein.',
   'dip:lend':'Du leihst Gold gegen Zinsen. Es fließt in 10 Raten zurück.',
   'dip:marry':'Eine Ehe verbindet die Herrscherhäuser und hebt die Beziehung.',
@@ -432,15 +432,15 @@ const HELP_ACT={
   'hau:wampum':'Wampum-Gürtel stärken die Eintracht des Bundes um 10. Kostet Gold.',
   'hau:kond':'Das Kondolenzritual stärkt Eintracht und Ordnung für einige Runden.',
   // v207: Handel (Wirtschaft › Märkte, Routen, Verträge)
-  'ejump':el=>{const N={over:'Übersicht',fin:'Haushalt',cit:'Siedlungen',chain:'Warenketten',prov:'Alle Provinzen',trans:'Transport',trade:'Märkte & Verträge',komp:'Kompanien'};return 'Springt in diesem Fenster zum Abschnitt „'+(N[el.dataset.ejump]||'weiter unten')+'“. Du musst nicht blättern.';},
-  'gsrc':'Zeigt, woher diese Ware kommt: welche deiner Provinzen sie erzeugen und wo du sie selbst herstellen kannst. Lohnt, wenn die Ware knapp oder teuer ist.',
+  'ejump':el=>{const N={over:'Übersicht',fin:'Haushalt',cit:'Siedlungen',chain:'Warenketten',prov:'Alle Orte',trans:'Transport',trade:'Märkte & Verträge',komp:'Kompanien'};return 'Springt in diesem Fenster zum Abschnitt „'+(N[el.dataset.ejump]||'weiter unten')+'“. Du musst nicht blättern.';},
+  'gsrc':'Zeigt, woher diese Ware kommt: welche deiner Orte sie erzeugen und wo du sie selbst herstellen kannst. Lohnt, wenn die Ware knapp oder teuer ist.',
   'proc':'Öffnet die Warenbeschaffung: Lieferanten, Preise und Liefermengen. Ein Liefervertrag läuft, bis du ihn kündigst. Lohnt, wenn dir eine Ware fehlt.',
   'loan':()=>{const bank=provsOf(S.player).some(pi=>S.prov[pi].b.bank>0),amt=Math.round(400*G()*(bank?1.5:1)),pay=Math.round(amt*(bank?1.15:1.35)/12);return `Eine Anleihe bringt sofort ${amt} Gold. Du zahlst 12 Runden lang ${pay} Gold je Runde zurück. Fällt eine Rate aus, droht der Staatsbankrott. Mit einer Bank ist sie größer und billiger. Lohnt nur in Geldnot.`;},
   'debase':()=>{const I=debaseInfo(S.player);return `Münze abwerten bringt sofort ${I.gold} Gold. Danach sinken die Steuern 15 Runden lang um ${I.cut} %, und die Ordnung sinkt 12 Runden lang um 1. Danach 15 Runden Pause. Ein teurer Ausweg, wenn die Kasse leer ist.`;},
-  'priv':el=>{const on=(el.dataset.priv||'').split('|')[2]==='1';return on?`Verleiht der Zunft in dieser Region ein Privileg: Erzeugung +25 %, Abgabe +3 Gold, aber Ordnung −0,5 in der Region. Du kannst höchstens ${privMax(S.player)} Privilegien vergeben (eines je 10 Provinzen).`:'Entzieht das Privileg wieder. Die Zunft murrt: Ordnung −1 in der Region für 5 Runden.';},
-  'leak':'Zeigt auf der Karte die Provinz, in der du Gold verlierst. Dort lässt sich der Verlust beheben.',
+  'priv':el=>{const on=(el.dataset.priv||'').split('|')[2]==='1';return on?`Verleiht der Zunft in dieser Provinz ein Privileg: Erzeugung +25 %, Abgabe +3 Gold, aber Ordnung −0,5 in der Provinz. Du kannst höchstens ${privMax(S.player)} Privilegien vergeben (eines je 10 Orte).`:'Entzieht das Privileg wieder. Die Zunft murrt: Ordnung −1 in der Provinz für 5 Runden.';},
+  'leak':'Zeigt auf der Karte den Ort, in dem du Gold verlierst. Dort lässt sich der Verlust beheben.',
   'ghq':()=>`Macht dieses Zunftzentrum zum Gilden-Hauptsitz. Kostet ${ghqCost()} Gold. Dort steigt die Erzeugung um weitere 20 %, im übrigen Reich um 10 %. Ein Umzug geht erst nach 15 Runden wieder.`,
-  'cfound':()=>`Gründet eine Handelskompanie für ${compCost()} Gold. Du brauchst einen Hafen und Handelskontor, Bank oder Markt II. Sie bringt Gold aus Seewegen, Übersee-Provinzen und Handelsposten. Auch Handelspartner können Anteile kaufen.`,
+  'cfound':()=>`Gründet eine Handelskompanie für ${compCost()} Gold. Du brauchst einen Hafen und Handelskontor, Bank oder Markt II. Sie bringt Gold aus Seewegen, Übersee-Orten und Handelsposten. Auch Handelspartner können Anteile kaufen.`,
   'cbuy':'Kauft einen von 20 Anteilen. 60 % des Gewinns werden an die Anteilseigner verteilt, jede Runde nach Zahl der Anteile. Bei einer fremden Kompanie brauchst du ein Handelsabkommen; die Hälfte des Preises geht an den Gründer. Ein Sturm kann die Dividende einer Runde kosten.',
   'csell':'Verkauft einen Anteil zu 95 % des Kurses. Der Gründer behält immer mindestens einen. Lohnt, wenn die Gewinne der Kompanie fallen.',
   'cacc':el=>{const c=(S.contracts||[]).find(c=>c.id===+el.dataset.cacc);return c?`Nimmt den Lieferauftrag an: ${c.amt} ${GOODS[c.g].n} in ${c.dur} Runden. Jede Runde liefert dein Lager so viel, wie die Route trägt. Bei Erfolg ${c.pay} Gold und Beziehung +8. Bei Misserfolg Beziehung −6 und nur eine halbe Teilzahlung.`:'Nimmt den Lieferauftrag an.';},
@@ -449,8 +449,8 @@ const HELP_ACT={
   'rup':el=>{const x=el.dataset.rup,lv=dip(S.player,x).rlv||1;return `Baut den Handelsweg aus: mehr Waren je Runde und +3 Gold je Runde. Kostet ${routeCost(lv)} Gold. Höchste Stufe ist III. Lohnt, wenn die Route fast voll ist.`;},
   'rshow':'Zeigt den Handelsweg auf der Karte, mit seinen Etappen.',
   'gopost':()=>`Zeigt diese Stadt auf der Karte. Ein Handelsposten kostet ${postCost()} Gold und bringt danach ${postInc()} Gold je Runde. Er lohnt sich in fremden Großstädten und Häfen.`,
-  'goprov':'Zeigt diese Provinz auf der Karte.',
-  'ebuild':'Öffnet das Baumenü dieser Provinz. Dort kannst du die Mine bauen, die diese Ware liefert.',
+  'goprov':'Zeigt diesen Ort auf der Karte.',
+  'ebuild':'Öffnet das Baumenü dieses Orts. Dort kannst du die Mine bauen, die diese Ware liefert.',
   'impgo':'Schließt einen Liefervertrag über diese Menge je Runde. Der Betrag auf dem Knopf wird jede Runde bezahlt. Er läuft, bis du ihn kündigst. Wer drei Runden nichts liefern kann, beendet ihn.',
   'impstop':'Kündigt diesen Liefervertrag. Die Lieferungen enden sofort.',
   'procdip':'Öffnet die Diplomatie dieses Reichs. Mit Handelsabkommen ist die Ware 10 % billiger und der Weg trägt doppelt so viel.',
@@ -462,12 +462,12 @@ const HELP_ACT={
     const tc=tCost(f,t),r=Math.max(0.1,researchRate(f)),prog=F.res&&F.res.id===t.id?F.res.prog:(F.saved[t.id]||0),n=Math.max(1,Math.ceil((tc-prog)/r)),eu=EUR[t.id];
     if(F.res&&F.res.id===t.id)return `Wird gerade erforscht: noch etwa ${n} Runden. Es läuft immer nur eine Forschung.`;
     return `Startet diese Forschung. Sie kostet ${tc} Punkte, bei ${(Math.round(r*10)/10).toLocaleString('de-DE')} Punkten je Runde etwa ${n} Runden. Wechselst du später, bleibt der Fortschritt erhalten.${eu?' Ein Geistesblitz (siehe Karte) macht sie 40 % billiger.':''}`;},
-  'htab':el=>({hof:'Die Tafel des Hofes: Ämter besetzen. Ernennen kostet einmal Gold, danach zahlt jedes Amt ein Gehalt.',gov:'Statthalter der Regionen einsetzen und ihnen einen Auftrag geben.',gen:'Jedes Heer führt ein Feldherr. Er steigt in Schlachten bis Stufe 6 auf.',fam:'Das Herrscherhaus bestimmt die Thronfolge. Die Eigenschaften des Herrschers wirken im ganzen Reich.',kir:'Glaube und Kirche deines Reichs. Gunst schützt vor dem Bann.',rat:'Der Rat sammelt Vorschläge deiner Berater, was als Nächstes dran ist.',ag:'Geheimaufträge: Deine Leute stiften Unruhe, werben Feldherren ab oder öffnen Tore. Es läuft immer nur einer.'})[el.dataset.htab]||'',
+  'htab':el=>({hof:'Die Tafel des Hofes: Ämter besetzen. Ernennen kostet einmal Gold, danach zahlt jedes Amt ein Gehalt.',gov:'Statthalter der Provinzen einsetzen und ihnen einen Auftrag geben.',gen:'Jedes Heer führt ein Feldherr. Er steigt in Schlachten bis Stufe 6 auf.',fam:'Das Herrscherhaus bestimmt die Thronfolge. Die Eigenschaften des Herrschers wirken im ganzen Reich.',kir:'Glaube und Kirche deines Reichs. Gunst schützt vor dem Bann.',rat:'Der Rat sammelt Vorschläge deiner Berater, was als Nächstes dran ist.',ag:'Geheimaufträge: Deine Leute stiften Unruhe, werben Feldherren ab oder öffnen Tore. Es läuft immer nur einer.'})[el.dataset.htab]||'',
   // v207: Szenario und Geschichte (Kapitel, Ziele, Aufträge)
   'act:hnsold':()=>`Söldner für Hannibals Heer in Italien: eine Einheit sofort, ${hnSoeldCost()} Gold, jede weitere 60 Gold teurer, einmal je Runde. Stehen die Kelten treu zu dir (Treue ab 40), kommen keltische Krieger oder Reiter, sonst numidische Reiter oder Schleuderer von den Balearen.`,
   'act:hnrat':el=>el.dataset.k==='verst'?`Verstärkung aus Karthago anfordern: Ab Gunst 60 (zweites Mal ab 80) schickt der Rat ein Heer mit Elefanten und numidischen Reitern. Es landet nach 2 Runden bei Locri in Bruttium. Kostet 20 bis 25 Gunst.`:`Boten mit Gold nach Karthago: Gunst +10, danach 6 Runden Pause. Hilft, wenn Hanno im Rat die Oberhand gewinnt. Unter Gunst 25 ruft der Rat Hannibal heim.`,
   'act:scenbribe':()=>`Du schickst ${Math.round(150*G())} Gold an Freunde im Senat: Einfluss +12. Der Einfluss sinkt von selbst um 1 je Runde. Fällt er auf 0, endet deine Laufbahn. Lohnt, wenn die Zahl unter 20 fällt.`,
-  'act:lager':el=>`Winterlager (Wikinger): Das Heer baut in einer eigenen Provinz in der Fremde ein befestigtes Lager. Kostet ${lagerCost()} Gold. Solange die Provinz dir gehört: Garnison mindestens 80 % und jede Runde aufgefüllt, Abwehr gegen Angriffe ×2, Unruhe sinkt doppelt so schnell, Heere bis zu drei Provinzen entfernt gelten als versorgt. Höchstens 2 Lager gleichzeitig. Fällt die Provinz, ist das Lager weg. Ist der Knopf grau, steht der Grund darunter.`,
+  'act:lager':el=>`Winterlager (Wikinger): Das Heer baut in einem eigenen Ort in der Fremde ein befestigtes Lager. Kostet ${lagerCost()} Gold. Solange der Ort dir gehört: Garnison mindestens 80 % und jede Runde aufgefüllt, Abwehr gegen Angriffe ×2, Unruhe sinkt doppelt so schnell, Heere bis zu drei Orte entfernt gelten als versorgt. Höchstens 2 Lager gleichzeitig. Fällt der Ort, ist das Lager weg. Ist der Knopf grau, steht der Grund darunter.`,
   'act:story':'Das aktuelle Ziel der Geschichte. Tippen zeigt den Ort auf der Karte. Ist das Ziel erfüllt, gibt es die Belohnung am Knopf und der nächste Schritt beginnt.',
   'act:storychoice':'Eine Entscheidung der Geschichte wartet. Tippen öffnet sie. Jede Antwort nennt ihre Folgen.',
   'act:storyend':'Alle Schritte des Kapitels sind erfüllt. Tippen öffnet die Schlussentscheidung.',
@@ -484,7 +484,7 @@ function helpText(el){const h=el.closest('[data-help]');if(h&&h.dataset.help)ret
   const sm=el.querySelector&&el.querySelector('small');if(sm&&sm.textContent.trim().length>3)return sm.textContent.trim();
   return el.closest('#modal')?HELP_NAV[(el.textContent||'').trim()]||null:null;}
 const HELP_NAV={Schatzkammer:'Was Gold bringt und was es kostet: Steuern, Handel, Sold und Gebäude.',Waren:'Was dein Reich herstellt, verbraucht und lagert, und woran es fehlt.',Siedlungen:'Alle Städte auf einen Blick: Aufgabe, Ordnung, Wachstum und Bauten.',Handel:'Handelsrouten, Partner und Lieferaufträge.',
-  'Ämter':'Wer dein Reich mitregiert. Gute Leute in den richtigen Ämtern bringen Boni.',Statthalter:'Wer die Regionen verwaltet, wie treu er ist und was er dort bewirkt.','Stände':'Welche Gruppen im Reich Einfluss haben und was sie zufrieden macht.',Parteien:'Welche Gruppen im Reich Einfluss haben und was sie zufrieden macht.','Stände und Völker':'Welche Gruppen und Völker im Reich Einfluss haben und was sie zufrieden macht.',Familie:'Dein Herrscherhaus: Erben, Ehen und das Gesetz der Nachfolge.',Feldherren:'Deine Heerführer mit Fähigkeiten, Gefolge und Verletzungen.',Geheimes:'Verdeckte Aufträge gegen andere Reiche und Schutz vor ihren Anschlägen.',Glaube:'Religion, Tempel und Bekehrung.',Rat:'Was als Nächstes ansteht.'};
+  'Ämter':'Wer dein Reich mitregiert. Gute Leute in den richtigen Ämtern bringen Boni.',Statthalter:'Wer die Provinzen verwaltet, wie treu er ist und was er dort bewirkt.','Stände':'Welche Gruppen im Reich Einfluss haben und was sie zufrieden macht.',Parteien:'Welche Gruppen im Reich Einfluss haben und was sie zufrieden macht.','Stände und Völker':'Welche Gruppen und Völker im Reich Einfluss haben und was sie zufrieden macht.',Familie:'Dein Herrscherhaus: Erben, Ehen und das Gesetz der Nachfolge.',Feldherren:'Deine Heerführer mit Fähigkeiten, Gefolge und Verletzungen.',Geheimes:'Verdeckte Aufträge gegen andere Reiche und Schutz vor ihren Anschlägen.',Glaube:'Religion, Tempel und Bekehrung.',Rat:'Was als Nächstes ansteht.'};
 function helpLabel(el){const c=el.cloneNode(true);c.querySelectorAll('small,img,svg,.crest').forEach(x=>x.remove());let t=(c.textContent||'').replace(/\s+/g,' ').trim();if(!t)t=(el.getAttribute('aria-label')||el.title||'').trim();const i=t.indexOf(' · ');if(i>3)t=t.slice(0,i);return t.replace(/^[^\p{L}\p{N}]+/u,'').slice(0,60);}
 (()=>{const SEL='button,[data-act],[data-help],.arow,.rcard,.stb,.kindopt',OLD='#top button,#top [role=button],#modeBtn,#endMed,#northBtn';
   let tm=null,card=null,sw=false,swT=null,sx=0,sy=0;

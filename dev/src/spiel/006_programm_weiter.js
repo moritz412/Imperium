@@ -22,7 +22,7 @@ const BUILDINGS={
   kontor:{name:'Handelskontor',fx:['Verkauf +8 %, +3 Gold je Handelspartner','Verkauf +16 %, +6 Gold je Partner','Verkauf +24 %, +9 Gold je Partner'],cost:[100,200,340],turns:[2,3,4],req3:'trade',need:F=>F.coast,why:'Braucht Küste'},
   theater:{name:'Theater',ep:0,fx:['Ordnung +1','Ordnung +2','Ordnung +3'],cost:[110,220,360],turns:[2,3,4]},
   aquaedukt:{name:'Aquädukt',ep:0,fx:['Bevölkerungsgrenze +0,12','Bevölkerungsgrenze +0,24','Bevölkerungsgrenze +0,36'],cost:[120,240,380],turns:[3,4,5]},
-  pfalz:{name:'Pfalz',ep:1,fx:['Ordnung +1, Nachbarprovinzen +0,5','Ordnung +1,5, Nachbarn +0,5, Forschung +1','Ordnung +2, Nachbarn +1, Forschung +2'],cost:[100,200,330],turns:[2,3,4]},
+  pfalz:{name:'Pfalz',ep:1,fx:['Ordnung +1, Nachbarorte +0,5','Ordnung +1,5, Nachbarn +0,5, Forschung +1','Ordnung +2, Nachbarn +1, Forschung +2'],cost:[100,200,330],turns:[2,3,4]},
   kloster:{name:'Kloster',ep:1,fx:['Forschung +1, Ordnung +1','Forschung +2, Ordnung +1','Forschung +3, Ordnung +2'],cost:[90,190,320],turns:[2,3,4]},
   zunfthaus:{name:'Zunfthaus',ep:2,fx:['Betriebe hier +20 %','Betriebe hier +40 %','Betriebe hier +60 %'],cost:[110,220,360],turns:[2,3,4]},
   hospital:{name:'Hospital',ep:2,fx:['Wachstum +, Ordnung +1','Wachstum ++, Ordnung +1','Wachstum +++, Ordnung +2'],cost:[100,200,330],turns:[2,3,4]},
@@ -31,7 +31,7 @@ const BUILDINGS={
   manufaktur:{name:'Manufaktur',ep:3,fx:['3 Wolle → 4,5 Tuch','6 Wolle → 9 Tuch','9 Wolle → 13,5 Tuch'],cost:[120,240,380],turns:[2,3,4]},
   fabrik:{name:'Fabrik',ep:4,fx:['2 Metall oder Eisen + 1 Holz → 4 Werkzeug','4 Metall oder Eisen + 2 Holz → 8 Werkzeug','6 Metall oder Eisen + 3 Holz → 12 Werkzeug'],cost:[160,320,500],turns:[3,4,5]},
   kornspeicher:{name:'Kornspeicher',fx:['Missernten hier um 30 % gemildert, Hunger −10 %','Missernten um 60 % gemildert, Hunger −20 %','Missernten um 90 % gemildert, Hunger −30 %'],cost:[60,130,220],turns:[2,2,3]},
-  grenzwall:{name:'Grenzbefestigung',free:true,fx:['Keine Plünderung hier, feindliche Heere müssen in den Nachbarprovinzen anhalten','Dazu Verteidigung gegen Angriffe +15 %','Verteidigung +30 %, feindliche Heere hier verlieren 3 % je Runde'],cost:[70,150,260],turns:[2,2,3],req3:'architecture'},
+  grenzwall:{name:'Grenzbefestigung',free:true,fx:['Keine Plünderung hier, feindliche Heere müssen in den Nachbarorten anhalten','Dazu Verteidigung gegen Angriffe +15 %','Verteidigung +30 %, feindliche Heere hier verlieren 3 % je Runde'],cost:[70,150,260],turns:[2,2,3],req3:'architecture'},
   karawanserei:{name:'Karawanserei',free:true,pk:'ar',fx:['Wüstenstraße: zählt als Straßenstation I, keine Wüstenverluste, +3 Gold Zoll','Straßenstation II, +6 Gold Zoll','Straßenstation III, +9 Gold Zoll'],cost:[70,150,260],turns:[2,2,3]},
   weisheit:{name:'Haus der Weisheit',pk:'ar',cul:['arabisch','persisch','semitisch','aegyptisch','berber','griechisch'],fx:['Forschung +2, Bekehrung und Angleichung schneller','Forschung +4, Forschung im Reich +4 %','Forschung +7, Forschung im Reich +8 %'],cost:[160,320,520],turns:[3,4,5]},
   garten:{name:'Persischer Garten',pk:'ar',cul:['persisch','arabisch','semitisch','aegyptisch','kaukasisch'],fx:['Ordnung +1, Steuern +4 %','Ordnung +1,5, Steuern +8 %','Ordnung +2, Steuern +12 %'],cost:[90,190,320],turns:[2,3,4]},
@@ -128,7 +128,7 @@ function modTxt(P,pi,k){const p=Math.round(((P.dif&&P.dif[k])||0)*100),sr=modSrc
 function diffRound(){const done={};S.prov.forEach((P,pi)=>{const f=P.owner;if(f==='frei'||f==='horde'||!isAct(pi))return;for(const k in BNAMES){if(!bOld(P,k)||P.build&&P.build.k===k)continue;const sr=modSrc(pi,k);if(!sr)continue;
   P.dif=P.dif||{};P.dif[k]=(P.dif[k]||0)+sr.rate*(1+techBonus(f,'rp')*0.5+techBonus(f,'diff'));if(P.dif[k]>=1){P.bep[k]=ep();delete P.dif[k];if(f===S.player)(done[k]=done[k]||[]).push(pi);}}});
   for(const k in done){const L=done[k];addLog(`Neue Bauweise: ${L.length===1?bNameP(S.prov[L[0]],k)+' in '+PROV_DEF[L[0]].name+' ist':L.length+' Gebäude ('+bName(k)+') sind'} nach dem Vorbild der Nachbarn modernisiert.`,true,'good');}}
-function canModernize(f,pi,k){const P=S.prov[pi];if(P.owner!==f)return{ok:false,why:'Nicht deine Provinz'};if(!bOld(P,k))return{ok:false,why:'Nicht veraltet'};if(P.build||P.rb)return{ok:false,why:'Es wird bereits gebaut'};
+function canModernize(f,pi,k){const P=S.prov[pi];if(P.owner!==f)return{ok:false,why:'Nicht dein Ort'};if(!bOld(P,k))return{ok:false,why:'Nicht veraltet'};if(P.build||P.rb)return{ok:false,why:'Es wird bereits gebaut'};
   const c=modernCost(f,pi,k);if(S.fac[f].gold<c)return{ok:false,why:'Zu wenig Gold',cost:c};return{ok:true,cost:c};}
 function startModernize(f,pi,k){const c=canModernize(f,pi,k);if(!c.ok)return false;S.fac[f].gold-=c.cost;S.prov[pi].build={k,t:1,cost:c.cost,goods:{},turn:S.turn,mod:true};return true;}
 const BETRIEBE={
@@ -175,10 +175,10 @@ const TECHS=[
   {id:'siege',br:0,name:'Belagerungskunst',cost:36,req:'horses',desc:'Gegnerische Garnisonen zählen 25 % weniger.'},
   {id:'coinage',br:1,name:'Münzprägung',cost:12,desc:'Steuern +10 %.'},
   {id:'irrigation',br:1,name:'Bewässerung',cost:20,req:'coinage',desc:'Mehr Wachstum und Bevölkerung. Schaltet Gutshof III frei.'},
-  {id:'trade',br:1,name:'Handelsrouten',cost:28,req:'irrigation',desc:'+3 Gold je Provinz mit Markt. Schaltet Markt III frei.'},
+  {id:'trade',br:1,name:'Handelsrouten',cost:28,req:'irrigation',desc:'+3 Gold je Ort mit Markt. Schaltet Markt III frei.'},
   {id:'roads',br:1,name:'Straßenbau',cost:36,req:'trade',desc:'Halbiert die Marschkosten im eigenen Land.'},
   {id:'writing',br:2,name:'Schrift',cost:12,desc:'Forschung +20 %. Schaltet Tempel III frei.'},
-  {id:'law',br:2,name:'Gesetzgebung',cost:20,req:'writing',desc:'Ordnung +2 in allen Provinzen.'},
+  {id:'law',br:2,name:'Gesetzgebung',cost:20,req:'writing',desc:'Ordnung +2 in allen Orten.'},
   {id:'architecture',br:2,name:'Baukunst',cost:28,req:'law',desc:'Gebäude 25 % günstiger. Schaltet Mauern III frei.'},
   {id:'citizenship',br:2,name:'Bürgerrecht',cost:36,req:'architecture',desc:'Unruhe nach Eroberungen halbiert und schneller abgebaut.'},
   {id:'bauhuette',br:2,name:'Bauhütte',cost:34,req:'architecture',xc:1,desc:'Die Hauptstadt kann zwei Bauprojekte gleichzeitig errichten. Zählt nicht für den Epochenwechsel.'},
@@ -230,20 +230,20 @@ const nTP=f=>rivals(f).filter(x=>dip(f,x).trade&&dip(f,x).st!=='war').length;
 const EUR={
  drill:['Zwei Schlachten gewonnen',f=>stv(f,'win')>=2],iron:['Eine eigene Mine',f=>nB(f,'mine')>=1],horses:['Ein Sieg mit Reiterei',f=>stv(f,'cavwin')>=1],siege:['Eine Stadt durch Belagerung genommen',f=>stv(f,'siege')>=1],
  coinage:['Gold oder Silber im Reich',f=>provsOf(f).some(pi=>feat(pi).dep.some(d=>DEPOSITS[d].g==='edel'))],irrigation:['Gutshof II an einem Fluss',f=>provsOf(f).some(pi=>feat(pi).river&&S.prov[pi].b.farm>=2)],
- trade:['Drei Märkte',f=>nB(f,'market')>=3],roads:['Drei Straßenstationen',f=>nB(f,'strasse')>=3],writing:['Eine Bibliothek',f=>nB(f,'library')>=1],law:['Acht Provinzen',f=>provsOf(f).length>=8],
+ trade:['Drei Märkte',f=>nB(f,'market')>=3],roads:['Drei Straßenstationen',f=>nB(f,'strasse')>=3],writing:['Eine Bibliothek',f=>nB(f,'library')>=1],law:['Acht Orte',f=>provsOf(f).length>=8],
  architecture:['Drei Tempel',f=>nB(f,'temple')>=3],citizenship:['Fünf Eroberungen',f=>stv(f,'conq')>=5],
- schildwall:['Zwei Angriffe abgewehrt',f=>stv(f,'defwin')>=2],kettenhemd:['Zwei Waffenschmieden',f=>nB(f,'smith')>=2],steigbuegel:['Zwei Siege mit Reiterei',f=>stv(f,'cavwin')>=2],kastelle:['Mauern in drei Provinzen',f=>nB(f,'walls')>=3],
+ schildwall:['Zwei Angriffe abgewehrt',f=>stv(f,'defwin')>=2],kettenhemd:['Zwei Waffenschmieden',f=>nB(f,'smith')>=2],steigbuegel:['Zwei Siege mit Reiterei',f=>stv(f,'cavwin')>=2],kastelle:['Mauern in drei Orten',f=>nB(f,'walls')>=3],
  muehle:['Zwei Mühlen',f=>nB(f,'mill')>=2],kloster:['Ein Kloster',f=>nB(f,'kloster')>=1],fernhandel:['Zwei Handelspartner',f=>nTP(f)>=2],muenzreform:['1500 Gold im Schatz',f=>S.fac[f].gold>=1500],
- mission:['Vier Tempel',f=>nB(f,'temple')>=4],kodex:['Zehn Provinzen',f=>provsOf(f).length>=10],skriptorium:['Eine Schreibstube',f=>nB(f,'scriptorium')>=1],gewoelbe:['Mauern II',f=>nB(f,'walls',2)>=1],
- lehnswesen:['Zwölf Provinzen',f=>provsOf(f).length>=12],plattenpanzer:['Drei Waffenschmieden',f=>nB(f,'smith')>=3],armbrust:['Sechs Schützeneinheiten',f=>nU(f,'missile')>=6],burgen:['Zwei Belagerungen gewonnen',f=>stv(f,'siege')>=2],
+ mission:['Vier Tempel',f=>nB(f,'temple')>=4],kodex:['Zehn Orte',f=>provsOf(f).length>=10],skriptorium:['Eine Schreibstube',f=>nB(f,'scriptorium')>=1],gewoelbe:['Mauern II',f=>nB(f,'walls',2)>=1],
+ lehnswesen:['Zwölf Orte',f=>provsOf(f).length>=12],plattenpanzer:['Drei Waffenschmieden',f=>nB(f,'smith')>=3],armbrust:['Sechs Schützeneinheiten',f=>nU(f,'missile')>=6],burgen:['Zwei Belagerungen gewonnen',f=>stv(f,'siege')>=2],
  dreifelder:['Drei Gutshöfe III',f=>nB(f,'farm',3)>=3],zuenfte:['Ein Zunfthaus',f=>nB(f,'zunfthaus')>=1],staedtebuende:['Drei Handelspartner',f=>nTP(f)>=3],messen:['Zwei Märkte III',f=>nB(f,'market',3)>=2],
  universitaet:['Zwei Bibliotheken II',f=>nB(f,'library',2)>=2],kathedralen:['Zwei Tempel III',f=>nB(f,'temple',3)>=2],lehnsrecht:['Zwei Statthalter',f=>Object.values(S.fac[f].gov||{}).filter(Boolean).length>=2],gotik:['Eine Ziegelei',f=>nB(f,'ziegelei')>=1],
  pulver:['Zwei Geschützeinheiten',f=>nU(f,'art')>=2],bastionen:['Zwei Mauern III',f=>nB(f,'walls',3)>=2],pikemuskete:['Sechs Schlachten gewonnen',f=>stv(f,'win')>=6],stehendesheer:['30 Einheiten unter Waffen',f=>nU(f)>=30],
  banken:['Eine Bank',f=>nB(f,'bank')>=1],kolonialhandel:['Vier Häfen',f=>nB(f,'port')>=4],merkantilismus:['Eine Manufaktur',f=>nB(f,'manufaktur')>=1],agrarreform:['40 Bevölkerung',f=>provsOf(f).reduce((s,pi)=>s+S.prov[pi].pop,0)>=40],
- buchdruck:['Eine Druckerei',f=>nB(f,'druckerei')>=1],konfession:['Acht Tempel',f=>nB(f,'temple')>=8],absolutismus:['25 Provinzen',f=>provsOf(f).length>=25],barock:['Drei Tempel III',f=>nB(f,'temple',3)>=3],
+ buchdruck:['Eine Druckerei',f=>nB(f,'druckerei')>=1],konfession:['Acht Tempel',f=>nB(f,'temple')>=8],absolutismus:['25 Orte',f=>provsOf(f).length>=25],barock:['Drei Tempel III',f=>nB(f,'temple',3)>=3],
  levee:['40 Einheiten unter Waffen',f=>nU(f)>=40],divisionen:['15 Schlachten gewonnen',f=>stv(f,'win')>=15],feldartillerie:['Vier Geschützeinheiten',f=>nU(f,'art')>=4],festungsguertel:['Vier Mauern III',f=>nB(f,'walls',3)>=4],
  dampf:['Eine Kohlenzeche',f=>nB(f,'zeche')>=1],fabriken:['Eine Fabrik',f=>nB(f,'fabrik')>=1],kanaele:['Vier Straßenstationen III',f=>nB(f,'strasse',3)>=4],fruchtwechsel:['Sechs Gutshöfe III',f=>nB(f,'farm',3)>=6],
- aufklaerung:['Zwei Bibliotheken III',f=>nB(f,'library',3)>=2],codecivil:['30 Provinzen',f=>provsOf(f).length>=30],nation:['20 Eroberungen',f=>stv(f,'conq')>=20],klassizismus:['Zwei Hospitäler',f=>nB(f,'hospital')>=2]};
+ aufklaerung:['Zwei Bibliotheken III',f=>nB(f,'library',3)>=2],codecivil:['30 Orte',f=>provsOf(f).length>=30],nation:['20 Eroberungen',f=>stv(f,'conq')>=20],klassizismus:['Zwei Hospitäler',f=>nB(f,'hospital')>=2]};
 function tCost(f,t){const F=S.fac[f];let m=1;try{m=techMult(f,t);}catch(e){}return Math.round(t.cost*(F&&F.eur&&F.eur[t.id]?0.6-techBonus(f,'eur'):1)*m);}
 function eurekaRound(f){const F=S.fac[f];F.eur=F.eur||{};for(const id in EUR){if(F.eur[id]||hasTech(f,id))continue;const t=TECH_BY[id];if(!t||(t.ep||0)>ep())continue;let ok=false;try{ok=EUR[id][1](f);}catch(e){}
   if(ok){F.eur[id]=S.turn;if(f===S.player)addLog(`Geistesblitz: ${EUR[id][0]}. ${t.name} kostet 40 % weniger Forschung.`,true,'good');}}}

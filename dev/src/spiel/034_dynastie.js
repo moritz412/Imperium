@@ -31,16 +31,16 @@ function dynRevolt(f,k){const D=dynOf(f),cap=capitalOf(f),c=cap!=null?PROV_DEF[c
   for(const pi of ps){const P=S.prov[pi];P[OWN()]='frei';P.gar=Math.max(P.gar||0,Math.ceil(garMax(pi)*0.8));P.unrest=0;P.rebel=0;P.build=null;P.flip=S.turn;P.flipFrom=f;P.pret=k.n;}
   addMod(f,'order',-2,8,'Thronstreit');D.pret={n:k.n,ps,t:S.turn};
   if(f===S.player){addLog(`Thronstreit: ${k.n} lässt sich zum Gegenkönig ausrufen. ${ps.map(pi=>PROV_DEF[pi].name).join(', ')} ${ps.length>1?'fallen':'fällt'} von dir ab. Erobere ${ps.length>1?'sie':'sie'} zurück, um den Streit zu beenden.`,true,'bad');try{chronAdd('lost',`Thronstreit: ${k.n} ruft sich zum Gegenkönig aus`);}catch(e){}}
-  else if(knows(f))addLog(`In ${FACTIONS[f].name} ruft sich ${k.n} zum Gegenkönig aus. ${ps.length} Provinz${ps.length>1?'en':''} sagen sich los.`,false);return ps;}
+  else if(knows(f))addLog(`In ${FACTIONS[f].name} ruft sich ${k.n} zum Gegenkönig aus. ${ps.length} Ort${ps.length>1?'en':''} sagen sich los.`,false);return ps;}
 function dynExile(f,k){const D=dynOf(f);D.kin=(D.kin||[]).filter(x=>x!==k);if(k.job)dynFreeJob(f,k);const g=rivals(f).filter(x=>x!=='horde'&&alive(x)&&S.fac[x]&&!isAlly(f,x)).sort((a,b)=>relation(a,f)-relation(b,f))[0];
   if(!g){if(f===S.player)addLog(`${k.n} verlässt den Hof und verschwindet ins Exil.`,true,'info');return null;}
   const X=S.fac[g];X.claims=X.claims||{};X.claims[f]=S.turn+30;relAdd(g,f,-(15),'Thronanspruch');
   if(f===S.player)addLog(`${k.n} flieht an den Hof von ${FACTIONS[g].name}. Dort gilt er als rechtmäßiger Erbe: ${FACTIONS[g].name} hat 30 Runden lang einen Kriegsgrund gegen dich, Beziehung −15.`,true,'bad');return g;}
 const THRON_EV={id:'thronstreit',img:'ev_erbstreit',eb:'Herrscherhaus',title:c=>`${c.n} greift nach der Krone`,
-  text:c=>`${c.old?c.old+' ist gestorben. ':''}${c.r} hat den Thron bestiegen, doch ${c.rel?c.rel+' ':''}${c.n} hält sich für den besseren Herrscher. Ein Teil des Adels steht hinter ihm, und in fernen Provinzen sammeln sich seine Anhänger.`,
+  text:c=>`${c.old?c.old+' ist gestorben. ':''}${c.r} hat den Thron bestiegen, doch ${c.rel?c.rel+' ':''}${c.n} hält sich für den besseren Herrscher. Ein Teil des Adels steht hinter ihm, und in fernen Orten sammeln sich seine Anhänger.`,
   opts:[{label:'Den Anspruch abkaufen',cost:()=>Math.round(150*G()),desc:()=>'Er verzichtet gegen Land und Gold und bleibt treu. Ordnung −1 für 4 Runden',fx:(f,c)=>{const k=dynFind(f,c.id);if(k)k.loyal=1;addMod(f,'order',-1,4,'Abfindung des Thronanwärters');}},
-    {label:'Ihm ein hohes Amt geben',desc:()=>'Er wird Statthalter einer großen Region und bleibt treu, solange er sie verwaltet',fx:(f,c)=>{const k=dynFind(f,c.id);if(!k)return;const R=dynRegs(f).filter(r=>{const G=govOf(f,r);return!(G&&G.fam);}).sort((a,b)=>provsOf(f).filter(pi=>PROV_DEF[pi].reg===b).length-provsOf(f).filter(pi=>PROV_DEF[pi].reg===a).length);if(R.length){dynMakeGov(f,k,R[0]);k.loyal=1;}else{k.loyal=1;addMod(f,'order',-1,4,'Thronanwärter');}}},
-    {label:'Hart bleiben',desc:()=>'Halb und halb: Er flieht ins Ausland (Kriegsgrund gegen dich) oder ferne Provinzen erheben sich für ihn',fx:(f,c)=>{const k=dynFind(f,c.id);if(!k)return;if(Math.random()<0.5)dynExile(f,k);else dynRevolt(f,k);}}]};
+    {label:'Ihm ein hohes Amt geben',desc:()=>'Er wird Statthalter einer großen Provinz und bleibt treu, solange er sie verwaltet',fx:(f,c)=>{const k=dynFind(f,c.id);if(!k)return;const R=dynRegs(f).filter(r=>{const G=govOf(f,r);return!(G&&G.fam);}).sort((a,b)=>provsOf(f).filter(pi=>PROV_DEF[pi].reg===b).length-provsOf(f).filter(pi=>PROV_DEF[pi].reg===a).length);if(R.length){dynMakeGov(f,k,R[0]);k.loyal=1;}else{k.loyal=1;addMod(f,'order',-1,4,'Thronanwärter');}}},
+    {label:'Hart bleiben',desc:()=>'Halb und halb: Er flieht ins Ausland (Kriegsgrund gegen dich) oder ferne Orte erheben sich für ihn',fx:(f,c)=>{const k=dynFind(f,c.id);if(!k)return;if(Math.random()<0.5)dynExile(f,k);else dynRevolt(f,k);}}]};
 function dynAfter(f,old,since0,house0,why){const F=S.fac[f];if(!F||!F.dyn)return;const D=F.dyn,R=D.ruler;if(!old||R===old)return;
   D.past=D.past||[];D.past.push({n:old.n,sex:old.sex,age:old.age,r:Math.max(0,S.turn-(since0||0)),y:S.year,h:house0||D.house,tr:(old.tr||[]).slice(0,2)});if(D.past.length>8)D.past.shift();
   if(R.job)dynFreeJob(f,R);if(!F.alive||S.scen||f==='horde'||S.turn<8)return;
@@ -73,14 +73,14 @@ function dynTreeHtml(f){const D=dynOf(f),R=D.ruler,h=dynHeir(f);
   s+=`<div class="dtcore"><div class="dtp ruler"><b>${esc(R.n)} <small>${sx(R)} ${R.age}</small></b><small>${R.sex==='m'?'Herrscher':'Herrscherin'}${D.regent?' · Regentschaft':''}</small>${tr(R)}</div><span class="dtx">⚭</span><div class="dtp${R.sp?'':' empty'}">${R.sp?`<b>${esc(R.sp.n)} <small>${R.sp.age!=null?R.sp.age:''}</small></b><small>${R.sp.from&&FACTIONS[R.sp.from]?'aus '+esc(FACTIONS[R.sp.from].name):'eigener Adel'}</small>`:'<small>unverheiratet</small>'}</div></div>`;
   if(D.kids.length)s+=`<div class="dtv"></div><div class="dtkids">${[...D.kids].sort((a,b)=>b.age-a.age).map(k=>card(k,'kid')).join('')}</div>`;
   if((D.kin||[]).length)s+=`<div class="dtsub">Seitenlinie</div><div class="dtkids">${D.kin.map(k=>card(k,'kin')).join('')}</div>`;
-  if(D.pret)s+=`<p class="dmsg no">Gegenkönig ${esc(D.pret.n)} hält ${D.pret.ps.filter(pi=>S.prov[pi].owner!==f).map(pi=>esc(PROV_DEF[pi].name)).join(', ')||'keine Provinz mehr'}. Erobere sie zurück, um den Thronstreit zu beenden.</p>`;
-  s+=`</div><p class="note">Erwachsene Familienmitglieder können Heere führen oder Regionen verwalten. Wer ein Amt hat, ist seltener in Versuchung, nach der Krone zu greifen. Ist der neue Herrscher schwach oder minderjährig und gibt es einen fähigeren Verwandten, droht nach einem Thronwechsel ein Thronstreit.</p>`;return s;}
+  if(D.pret)s+=`<p class="dmsg no">Gegenkönig ${esc(D.pret.n)} hält ${D.pret.ps.filter(pi=>S.prov[pi].owner!==f).map(pi=>esc(PROV_DEF[pi].name)).join(', ')||'keinen Ort mehr'}. Erobere sie zurück, um den Thronstreit zu beenden.</p>`;
+  s+=`</div><p class="note">Erwachsene Familienmitglieder können Heere führen oder Provinzen verwalten. Wer ein Amt hat, ist seltener in Versuchung, nach der Krone zu greifen. Ist der neue Herrscher schwach oder minderjährig und gibt es einen fähigeren Verwandten, droht nach einem Thronwechsel ein Thronstreit.</p>`;return s;}
 function dynPick(title,rows,onPick){showModal(`<h2>${esc(title)}</h2><div class="list">${rows.length?rows.map((r,i)=>`<button class="arow" data-pk="${i}"${r.dis?' disabled':''}><span class="nm"><b>${r.b}</b><small>${r.s}</small></span></button>`).join(''):'<p class="note">Keine Auswahl möglich.</p>'}</div>`,[{label:'Zurück',fn:()=>openHof('fam')}]);
   $('#dialog').querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{if(b.disabled)return;const r=rows[+b.dataset.pk];closeModal();onPick(r);AUDIO.sfx('build');renderTop();openHof('fam');});}
 function dynBind(f){const d=$('#dialog');if(!d)return;
   d.querySelectorAll('[data-dynjob]').forEach(b=>b.onclick=()=>{const p=dynFind(f,+b.dataset.p);if(!p)return;AUDIO.sfx('click');
     if(b.dataset.dynjob==='gen'){const L=dynGenArmies(f).sort((a,b)=>b.units.length-a.units.length);dynPick(`${p.n} als Feldherr`,L.map(a=>({a,b:esc(a.name),s:`${a.units.length} ${a.units.length===1?'Einheit':'Einheiten'} · in ${esc(PROV_DEF[a.p].name)} · bisher ${esc(genOf(a).n)} (Stufe ${genOf(a).lvl||1})`})),r=>dynMakeGen(f,p,r.a.id));}
-    else{const L=dynRegs(f);dynPick(`${p.n} als Statthalter`,L.map(r=>{const G=govOf(f,r),n=provsOf(f).filter(pi=>PROV_DEF[pi].reg===r).length;return{r,b:esc(REG[r].name),s:`${n} Provinz${n>1?'en':''} · ${G?'bisher '+esc(G.n):'noch ohne Statthalter'}`};}),x=>dynMakeGov(f,p,x.r));}});
+    else{const L=dynRegs(f);dynPick(`${p.n} als Statthalter`,L.map(r=>{const G=govOf(f,r),n=provsOf(f).filter(pi=>PROV_DEF[pi].reg===r).length;return{r,b:esc(REG[r].name),s:`${n} Ort${n>1?'en':''} · ${G?'bisher '+esc(G.n):'noch ohne Statthalter'}`};}),x=>dynMakeGov(f,p,x.r));}});
   d.querySelectorAll('[data-dynwed]').forEach(b=>b.onclick=()=>{const k=dynFind(f,+b.dataset.dynwed);if(!k)return;AUDIO.sfx('click');const own=kidWedOk(f,k,null);
     const rows=[{g:null,b:'Eigener Adel',s:'Kostenlos · Ordnung +1 für 4 Runden',dis:!own.ok}].concat(marryTargets(f).map(g=>{const c=kidWedOk(f,k,g);return{g,b:esc(FACTIONS[g].name),s:c.ok?`${marryCost()} Gold · Beziehung +${WED_REL}, die Häuser sind verschwägert`:esc(c.why),dis:!c.ok};}));
     dynPick(`${k.n} verheiraten`,rows,r=>kidWed(f,k,r.g));});}
@@ -89,8 +89,8 @@ function dynBind(f){const d=$('#dialog');if(!d)return;
 const STANCES={
   gewalt:{n:'Gewaltmarsch',ico:'»',d:'+50 % Bewegung in dieser Runde. Am Rundenende 3 % Verluste, bis dahin Verteidigung −15 %.'},
   fest:{n:'Befestigt',ico:'▣',d:'Verteidigung +25 %, Auffüllen +3 %. Geht nur, wenn das Heer in dieser Runde noch nicht gezogen ist.'},
-  hinter:{n:'Hinterhalt',ico:'◐',d:'Nur in Wald, Hügeln oder Gebirge. Verteidigung +30 %, der Gegner unterschätzt das Heer. Am Rundenende überfällt es feindliche Heere in dieser oder einer benachbarten eigenen Provinz, wenn die Aussicht gut ist (im Wald +40 %, sonst +25 %).'},
-  pluendern:{n:'Plündern',ico:'✦',d:'Überfällt die reichste feindliche Nachbarprovinz: Gold für dich, dort halbe Steuern und Unruhe.'},
+  hinter:{n:'Hinterhalt',ico:'◐',d:'Nur in Wald, Hügeln oder Gebirge. Verteidigung +30 %, der Gegner unterschätzt das Heer. Am Rundenende überfällt es feindliche Heere in diesem oder einem benachbarten eigenen Ort, wenn die Aussicht gut ist (im Wald +40 %, sonst +25 %).'},
+  pluendern:{n:'Plündern',ico:'✦',d:'Überfällt den reichsten feindlichen Nachbarort: Gold für dich, dort halbe Steuern und Unruhe.'},
   belagern:{n:'Belagerung',ico:'⛺',d:'Schließt eine feindliche Stadt ein. Die Garnison hungert aus, Mauern werden schwächer, nach spätestens acht Runden ergibt sie sich.'},
 };
 function stanceDef(a){return!a?1:a.st==='sammeln'?1-SAMMEL.schwach:a.st==='fest'?1.25:a.st==='hinter'?1.3:a.st==='gewalt'?0.85:1;}
@@ -98,7 +98,7 @@ function stanceDef(a){return!a?1:a.st==='sammeln'?1-SAMMEL.schwach:a.st==='fest'
    Schalter SAMMEL_AN (Spieler), SAMMEL_KI (Computerreiche). „Befestigt/Lagern“ (fest) bleibt: Abwehr statt Zulauf. Vollzählige Heere beenden die Haltung von selbst. ===== */
 let SAMMEL_KI=false;
 const SAMMEL_AN=true,SAMMEL={grund:0.08,je:0.03,max:4,schwach:0.25,kiAb:0.65};
-STANCES.sammeln={n:'Sammeln',ico:'⊕',d:'Füllt deutlich schneller auf: je Runde +8 %, dazu +3 % je eigener Nachbarprovinz (höchstens vier). Verteidigung −25 %.'};
+STANCES.sammeln={n:'Sammeln',ico:'⊕',d:'Füllt deutlich schneller auf: je Runde +8 %, dazu +3 % je eigenem Nachbarort (höchstens vier). Verteidigung −25 %.'};
 function sammelNachbarn(a){return[...ADJ[a.p]].filter(n=>!isSeaLink(a.p,n)&&S.prov[n].owner===a.f&&!siegeAt(n)&&!armiesAt(n).some(x=>x.f!==a.f&&atWar(a.f,x.f))).length;}
 function sammelPlus(a){return a.st==='sammeln'?SAMMEL.grund+SAMMEL.je*Math.min(SAMMEL.max,sammelNachbarn(a)):0;}
 function sammelStand(a){let m=0,x=0;for(const u of a.units){const mx=uStat(a.f,u).men;m+=Math.min(mx,u.men);x+=mx;}return x?m/x:1;}
@@ -165,7 +165,7 @@ function plunderProv(a,t,mode){const P=S.prov[t],rf=a.f,o=P.owner;if(o==='frei'|
   const G=genOf(a);if(G){const dd=G.dd||(G.dd={});dd.b=(dd.b||0)+loot;}
   genDeed(a,'p');try{if(loot>=3&&bf>=0.6)okMark(G);fameRefresh(a);}catch(e){}
   if(!k&&polOn(rf)){const Q=polOf(rf);Q.klerus=Math.max(0,Q.klerus-(P.b.temple?4:2));}
-  if(rf===S.player&&loot>0)addLog(`Raubzug in ${PROV_DEF[t].name}: +${loot} Gold${men?`, ${men} Mann Gefolge aus Beute`:''}. Die Provinz ist ${na} Runden verwüstet.`,true,'good');
+  if(rf===S.player&&loot>0)addLog(`Raubzug in ${PROV_DEF[t].name}: +${loot} Gold${men?`, ${men} Mann Gefolge aus Beute`:''}. Der Ort ist ${na} Runden verwüstet.`,true,'good');
   if(o===S.player)addLog(`${FACTIONS[rf].name} plündert ${PROV_DEF[t].name}: Steuern und Wachstum sinken, ein Teil des Volkes flieht. ${na} Runden verwüstet, danach langsame Erholung.${df.why.length?' Es mildern: '+df.why.join(', ')+'.':''}`,true,'bad');
   return{loot,men,dur:na};}
 // Landung/Einmarsch eines Raubzug-Heeres: kein Besetzen, kein Belagern
@@ -175,9 +175,9 @@ function canRaub(a){if(!a||(a.boat&&raidKind(a.f)!=='see'))return{ok:false,why:'
 function setRaub(a,on){if(!a)return;if(on){if(!canRaub(a).ok)return;if(a.st==='pluendern')a.st=null;a.rz=true;}else{a.rz=false;a.rzT=null;}}
 function rzFed(a){return!!(a&&a.rz&&a.rzH!=null&&S.turn-a.rzH<=2);}
 function raubHtml(a){const on=!!a.rz,c=canRaub(a),k=raidKind(a.f);
-  const prof=k==='see'?'Seeräuber: 20 % mehr Beute an Küsten und Flüssen, Landung vom Schiff ohne Abzug.':k==='steppe'?'Reiternomaden: 20 % schneller, Provinzen brennen länger.':'Kein Raubvolk: nur 60 % Beute, der Klerus grollt.';
-  return`<div class="list" style="margin:0 0 4px"><button class="btn block${on?' primary':''}" data-act="raub"${c.ok||on?'':' disabled'}><span style="display:block">🔥 Raubzug${on?' · läuft':''}<small style="display:block">${on?'Plündert jede Feindprovinz, in die es zieht, und besetzt sie nicht. Antippen beendet den Raubzug.':c.ok?'Zieht ins Feindesland, plündert und zieht weiter. Keine Heimkehr.':esc(c.why)}</small></span></button></div>
-  <p class="note" style="margin:0 0 10px">Bringt Gold, etwas Gefolge aus Beute und Ruhm. Kostet: Die Provinz ist 5 bis 10 Runden verwüstet, Land gewinnst du so nicht. Ist sie schon verwüstet, gibt sie kaum noch Beute. Mauern, Burgen, Klöster und Küstenwachen mindern sie. ${prof}</p>`;}
+  const prof=k==='see'?'Seeräuber: 20 % mehr Beute an Küsten und Flüssen, Landung vom Schiff ohne Abzug.':k==='steppe'?'Reiternomaden: 20 % schneller, Orte brennen länger.':'Kein Raubvolk: nur 60 % Beute, der Klerus grollt.';
+  return`<div class="list" style="margin:0 0 4px"><button class="btn block${on?' primary':''}" data-act="raub"${c.ok||on?'':' disabled'}><span style="display:block">🔥 Raubzug${on?' · läuft':''}<small style="display:block">${on?'Plündert jeden Feindort, in den es zieht, und besetzt sie nicht. Antippen beendet den Raubzug.':c.ok?'Zieht ins Feindesland, plündert und zieht weiter. Keine Heimkehr.':esc(c.why)}</small></span></button></div>
+  <p class="note" style="margin:0 0 10px">Bringt Gold, etwas Gefolge aus Beute und Ruhm. Kostet: Der Ort ist 5 bis 10 Runden verwüstet, Land gewinnst du so nicht. Ist er schon verwüstet, gibt sie kaum noch Beute. Mauern, Burgen, Klöster und Küstenwachen mindern sie. ${prof}</p>`;}
 // KI: Raubvölker ziehen selten und gemessen auf Raubzug (höchstens ein Heer, danach 16 Runden Pause)
 function aiRaubFlag(f,a){if(a.rz&&a.rzT!=null&&S.turn>a.rzT){a.rz=false;a.rzT=null;}
   if(a.rz||isHumanP(f)||!raidKind(f))return;const F=S.fac[f];if((F.rzCd||0)>S.turn||a.units.length<3||a.mp<maxMP(a)||S.armies.some(x=>x.f===f&&x.rz))return;if(Math.random()>0.05)return;
@@ -198,7 +198,7 @@ function canStance(a,s){const full=a.mp>=maxMP(a);
   if(!full)return{ok:false,why:'Das Heer ist in dieser Runde schon gezogen'};
   if(s==='sammeln'&&(a.boat||sammelStand(a)>=0.999))return{ok:false,why:a.boat?'An Bord eines Schiffes':'Das Heer ist vollzählig'};
   if(s==='hinter'&&pter(a.p)==='plain')return{ok:false,why:'Braucht Wald, Hügel oder Gebirge'};
-  if(s==='pluendern'&&raidTarget(a)==null)return{ok:false,why:'Keine feindliche Nachbarprovinz im Krieg'};
+  if(s==='pluendern'&&raidTarget(a)==null)return{ok:false,why:'Kein feindlicher Nachbarort im Krieg'};
   if(S.prov[a.p].owner!==a.f&&s!=='gewalt')return{ok:false,why:'Nur im eigenen Land'};
   return{ok:true};}
 function setStance(a,s){if(a.st===s&&s!=='gewalt'){a.st=null;return;}if(!canStance(a,s).ok)return;if(a.st==='belagern')liftSiege(a);
@@ -207,7 +207,7 @@ function clearStance(a){if(!a)return;if(a.st==='belagern')liftSiege(a);if(a.st!=
 // Belagerung
 function siegeAt(ti){const s=S.sieges&&S.sieges[ti];if(!s)return null;const a=getArmy(s.aid);if(!a||a.st!=='belagern'||a.sieg!==ti||S.prov[ti].owner===a.f||!atWar(a.f,S.prov[ti].owner)||!(a.p===ti||ADJ[a.p].has(ti))){delete S.sieges[ti];if(a&&a.sieg===ti){a.st=null;a.sieg=null;if(a.p===ti&&S.prov[ti].owner!==a.f)siegeRetreat(a,ti);}return null;}return s;}
 function siegeMul(ti){const s=siegeAt(ti),v=s&&gaTor(ti,s.f);return s?(1-Math.min(0.5,0.12*s.t))*(v==='offen'?.75:v?.9:1):1;}
-function canSiege(a,ti){const P=S.prov[ti];if(!a||a.mp<=0)return{ok:false,why:'Keine Bewegung mehr'};if(a.f!==S.player&&scenSchon(a.f,ti))return{ok:false,why:'Schonfrist'};if(P.owner===a.f||!atWar(a.f,P.owner))return{ok:false,why:'Kein Krieg'};{const lk=wikRaidLock(a,ti,true);if(lk)return{ok:false,why:lk};}if(a.p!==ti&&!ADJ[a.p].has(ti))return{ok:false,why:'Nur von einer Nachbarprovinz aus'};if(a.p!==ti&&isSeaLink(a.p,ti)&&seaBlocked(a.f,a.p,ti))return{ok:false,why:'Die Meerenge wird von feindlichen Schiffen blockiert'};
+function canSiege(a,ti){const P=S.prov[ti];if(!a||a.mp<=0)return{ok:false,why:'Keine Bewegung mehr'};if(a.f!==S.player&&scenSchon(a.f,ti))return{ok:false,why:'Schonfrist'};if(P.owner===a.f||!atWar(a.f,P.owner))return{ok:false,why:'Kein Krieg'};{const lk=wikRaidLock(a,ti,true);if(lk)return{ok:false,why:lk};}if(a.p!==ti&&!ADJ[a.p].has(ti))return{ok:false,why:'Nur von einem Nachbarort aus'};if(a.p!==ti&&isSeaLink(a.p,ti)&&seaBlocked(a.f,a.p,ti))return{ok:false,why:'Die Meerenge wird von feindlichen Schiffen blockiert'};
   if(armiesAt(ti).some(x=>x.f===P.owner))return{ok:false,why:'Ein Heer verteidigt die Stadt, erst schlagen'};if(siegeAt(ti))return{ok:false,why:'Wird schon belagert'};if(P.gar<=0)return{ok:false,why:'Keine Garnison'};return{ok:true};}
 function showSiegeStart(a,ti){const d=PROV_DEF[ti],P=S.prov[ti];
   showModal(`${heroHtml('siege',S.turn+'_'+ti,true)}<p class="eyebrow" style="margin:0 0 6px">Belagerung</p><h2>${esc(d.city||d.name)} wird eingeschlossen</h2><p class="sub">${esc(d.name)} · ${fmtYear(S.year)}</p><p>${esc(a.name||'Dein Heer')} schließt die Stadt ein. Jede Runde schwindet die Garnison, Hunger und Krankheit tun ihr Übriges. Hält dein Heer aus, ergibt sich die Stadt ohne Sturm.</p><div class="evstat"><span>Garnison <b>${P.gar}</b></span><span>Mauern <b>${P.b.walls?roman(P.b.walls):'keine'}</b></span></div><p class="note">Das Heer bleibt dabei an Ort und Stelle. Wird es angegriffen oder zieht es ab, endet die Belagerung. Jede Runde baut es Belagerungsgerät: nach 1 Runde Sturmleitern, nach 2 einen Rammbock, nach 3 vor starken Mauern einen Belagerungsturm.</p>`,[{label:'Weiter',cls:'primary'}]);}
