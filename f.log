@@ -1,0 +1,11 @@
+PASS castrum lädt, Verteidiger im Lager  {"typ":"castrum","segs":76,"items":40,"bild":{"inst":248,"netze":23,"dreiecke":29154,"flammen":18},"drin":8,"n":8}
+ABBRUCH page.evaluate: ReferenceError: Cannot access 'stufe' before initialization
+    at sekunde (http://localhost:8772/dev/proto/schlacht_spiel.html?g=mittel&gel=plain&klima=gemaessigt&saat=5&lager=1,,castrum:4278:32)
+    at W.takt (http://localhost:8772/dev/proto/schlacht_spiel.html?g=mittel&gel=plain&klima=gemaessigt&saat=5&lager=1,,castrum:4291:81)
+    at kampfTick (http://localhost:8772/dev/proto/schlacht_spiel.html?g=mittel&gel=plain&klima=gemaessigt&saat=5&lager=1,,castrum:7095:34)
+    at schritt (http://localhost:8772/dev/proto/schlacht_spiel.html?g=mittel&gel=plain&klima=gemaessigt&saat=5&lager=1,,castrum:8703:40)
+    at Object._sim (http://localhost:8772/dev/proto/schlacht_spiel.html?g=mittel&gel=plain&klima=gemaessigt&saat=5&lager=1,,castrum:15477:122)
+    at window.__lauf (<anonymous>:4:111)
+    at eval (eval at evaluate (:290:30), <anonymous>:3:20)
+    at UtilityScript.evaluate (<a
+ENDE 1 nach 70 s

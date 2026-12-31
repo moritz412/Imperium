@@ -1,0 +1,21 @@
+PASS castrum: niemand geht durch ein heiles Werk  {"durch":0,"bsp":null,"mann":506506,"fliehende":293,"stand":{"seite":1,"typ":"castrum","breschen":0,"zelte":0,"stuecke":0},"phase":"ende","sek":100}
+PASS wagenburg: niemand geht durch ein heiles Werk  {"durch":0,"bsp":null,"mann":506506,"fliehende":293,"stand":{"seite":1,"typ":"wagenburg","breschen":0,"zelte":0,"stuecke":0},"phase":"ende","sek":100}
+PASS palisade: niemand geht durch ein heiles Werk  {"durch":0,"bsp":null,"mann":506506,"fliehende":293,"stand":{"seite":1,"typ":"palisade","breschen":0,"zelte":0,"stuecke":0},"phase":"ende","sek":100}
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.evaluate: ReferenceError: Cannot access 'stufe' before initialization
+    at sekunde (http://localhost:8772/dev/proto/schlacht_spiel.html?g=mittel&gel=plain&klima=gemaessigt&saat=5&lager=1,,jurten:4278:32)
+    at W.takt (http://localhost:8772/dev/proto/schlacht_spiel.html?g=mittel&gel=plain&klima=gemaessigt&saat=5&lager=1,,jurten:4291:81)
+    at kampfTick (http://localhost:8772/dev/proto/schlacht_spiel.html?g=mittel&gel=plain&klima=gemaessigt&saat=5&lager=1,,jurten:7095:34)
+    at schritt (http://localhost:8772/dev/proto/schlacht_spiel.html?g=mittel&gel=plain&klima=gemaessigt&saat=5&lager=1,,jurten:8703:40)
+    at Object._sim (http://localhost:8772/dev/proto/schlacht_spiel.html?g=mittel&gel=plain&klima=gemaessigt&saat=5&lager=1,,jurten:15477:122)
+    at window.__wand (<anonymous>:5:8)
+    at eval (eval at evaluate (:290:30), <anonymous>:1:70)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /home/runner/work/Imperium/Imperium/dev/tests/lager_wand_t.js:19:19
+
+Node.js v22.23.5
+ENDE 1 nach 101 s

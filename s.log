@@ -1,0 +1,17 @@
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.evaluate: ReferenceError: Cannot access 'stufe' before initialization
+    at sekunde (http://localhost:8772/dev/proto/schlacht_spiel.html?g=mittel&gel=plain&klima=gemaessigt&saat=5&lager=1,,palisade:4278:32)
+    at W.takt (http://localhost:8772/dev/proto/schlacht_spiel.html?g=mittel&gel=plain&klima=gemaessigt&saat=5&lager=1,,palisade:4291:81)
+    at kampfTick (http://localhost:8772/dev/proto/schlacht_spiel.html?g=mittel&gel=plain&klima=gemaessigt&saat=5&lager=1,,palisade:7095:34)
+    at schritt (http://localhost:8772/dev/proto/schlacht_spiel.html?g=mittel&gel=plain&klima=gemaessigt&saat=5&lager=1,,palisade:8703:40)
+    at Object._sim (http://localhost:8772/dev/proto/schlacht_spiel.html?g=mittel&gel=plain&klima=gemaessigt&saat=5&lager=1,,palisade:15477:122)
+    at eval (eval at evaluate (:290:30), <anonymous>:1:37)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /home/runner/work/Imperium/Imperium/dev/tests/lager_wand_t.js:50:11
+
+Node.js v22.23.5
+ENDE 1 nach 31 s
