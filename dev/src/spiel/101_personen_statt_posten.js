@@ -179,7 +179,7 @@ function peAntwort(p,sz,art){const o=p.obj,q=o.pe,f=S.player;q.last=art;q.nx=S.t
     else{peWelt(p,PE_EFF[sz.key]);if(sz.k==='w'){if(sz.key==='kommando'&&p.rolle==='gen')genXP(p.ort,150);else if(sz.key==='kommando')peWelt(p,[['mann',4]]);if(sz.key==='heirat'&&p.rolle==='fam'&&!o.sp&&!o.bet)try{dynWed(f,o,null);}catch(e){}Object.assign(q,peWunsch(p,q.w));}else q.mz=S.turn+25;}
     m=`${p.n} steht treu zu dir.`;}
   else if(art==='ver'){q.vt++;peLoy(p,-5);peMerk(p,'Du hast {ihn} warten lassen.',-1);if(q.vt>=2){peRival(p);q.nx=S.turn+10;m=`${p.n} fragt kein drittes Mal.`;}else{if(q.st==='treu')q.st='';q.nx=S.turn+PE_ABSTAND;m=`${p.n} wartet.`;}}
-  else{if(q.st==='treu')q.st='';q.vt=0;q.kr=(q.kr||0)+.75;peLoy(p,-15);if(G)peMerk(p,G[1],-1);if(sz.k==='w')peSaat('w_nein',17,{id:q.id});peWelt(p,[['order',-.5,6]]);if(sz.k==='p')o.amb=Math.min(100,(o.amb||0)+5);else if(sz.k==='w'){if(sz.key==='rache')peWelt(p,[['rel',5]]);Object.assign(q,peWunsch(p,q.w));}if(q.kr>=1.5)peRival(p);m=`${p.n} nimmt es zur Kenntnis.`;}
+  else{if(q.st==='treu')q.st='';q.vt=0;q.kr=(q.kr||0)+.75;q.kt=S.turn;peLoy(p,-15);if(G)peMerk(p,G[1],-1);if(sz.k==='w')peSaat('w_nein',17,{id:q.id});peWelt(p,[['order',-.5,6]]);if(sz.k==='p')o.amb=Math.min(100,(o.amb||0)+5);else if(sz.k==='w'){if(sz.key==='rache')peWelt(p,[['rel',5]]);Object.assign(q,peWunsch(p,q.w));}if(q.kr>=1.5)peRival(p);m=`${p.n} nimmt es zur Kenntnis.`;}
   peFrisch();return m;}
 function peFolge(p,sz){const q=p.obj.pe,o=p.obj,er=s=>peV(o,s),L={};const dz=(...x)=>x.filter(Boolean).join('. ')+'.';
   if(sz.k==='e')return{erf:dz('Ordnung +1 für 10 Runden',peZiel(p),'Ein Satz im Buch des Reiches'),ver:er('{Er} bleibt und fragt später wieder.'),abl:er('{Er} dient weiter, aber gekränkt.')};

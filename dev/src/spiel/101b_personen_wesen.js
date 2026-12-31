@@ -75,7 +75,7 @@ function peFuell(p,s,c,kurz){let nn=kurz?1:0,nm=kurz?1:0;const f=S.player,o=p?p.
   if(o||c.sex)t=peV(o||{sex:c.sex},t);return t.replace(/ {2,}/g,' ').replace(/ ([.,])/g,'$1').trim();}
 // ---------- Gutes und Schlechtes ----------
 function peGut(p,s,d,treu){const q=p.obj.pe;q.vt=0;q.kr=0;q.vz=[];q.rsz=null;if(q.st==='rival'||treu)q.st=treu?'treu':'';if(treu)q.erf=(q.erf||0)+1;peLoy(p,d==null?20:d);if(s)peMerk(p,s,1);}
-function peKraenk(p,s,d,w){const q=p.obj.pe;if(q.st==='treu')q.st='';q.kr=(q.kr||0)+(w==null?1:w);peLoy(p,-(d==null?15:d));if(s)peMerk(p,s,-1);if(q.kr>=1.5)peRival(p);}
+function peKraenk(p,s,d,w){const q=p.obj.pe;if(q.st==='treu')q.st='';q.kr=(q.kr||0)+(w==null?1:w);q.kt=S.turn;peLoy(p,-(d==null?15:d));if(s)peMerk(p,s,-1);if(q.kr>=1.5)peRival(p);}
 function peRival(p){const q=p.obj.pe;if(q.st==='rival')return;q.st='rival';q.nx=Math.min(q.nx||0,S.turn+4);if(!(q.vz||[]).length)peZeichen(p);}
 /* ---------- Vorzeichen: niemand fällt aus heiterem Himmel ab ----------
    Erstes Zeichen beim Bruch im Stillen, zweites frühestens 6 Runden später und erst, wenn der Spieler antworten konnte; danach erst kann er gehen.
@@ -87,6 +87,8 @@ const PE_VZ={gen:[['{n} hat das letzte Siegesmahl ohne einen Trinkspruch auf dic
 function peZeichen(p){const q=p.obj.pe,V=q.vz||(q.vz=[]),n=Math.min(1,V.length),L=PE_VZ[p.rolle][n],s=peFuell(p,L[peHex(p.n+S.turn)%2],{reg:p.rolle==='gov'?p.ort:null});V.push(S.turn);if(V.length>2)q.vz=V.slice(-2);addLog(s,true,'warn');if(!q.g)q.g=[];q.zt=s;}
 function peReif(o){try{if(!peAn()||!o||!o.pe||o.pe.ende||!S.pe||!S.pe.L||!S.pe.L[o.pe.id])return true;const p=peListe().find(x=>x.obj===o);if(!p)return true;const V=o.pe.vz||[];if(!V.length){peZeichen(p);return false;}return S.turn-V[0]>=4;}catch(e){return true;}}
 function peKette(p){const q=p.obj.pe,V=q.vz||[];
+  // Eine Kränkung, die niemand heilt, gärt bei stolzen Naturen weiter
+  if(q.st!=='rival'&&q.kr>=.75&&q.st!=='treu'&&S.turn-(q.kt==null?S.turn:q.kt)>=8&&['eitel','zorn','grausam','geiz'].includes(q.m)&&Math.random()<.15){peRival(p);return false;}
   if(q.st!=='rival'){if(V.length&&S.turn-V[V.length-1]>=15&&peNaehe(p)>=3)q.vz=[];return false;}
   if(!V.length){peZeichen(p);return false;}if(V.length===1){if(S.turn-V[0]>=6&&(q.rsz||S.turn-V[0]>=16))peZeichen(p);return false;}
   return!!q.rsz&&!q.ab&&S.turn-V[1]>=5&&Math.random()<.2;}
