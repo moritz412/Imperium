@@ -1,0 +1,27 @@
+PASS castrum: niemand geht durch ein heiles Werk  {"durch":0,"mann":255412,"fl":27686,"bsp":null,"tor":0,"stand":{"seite":1,"typ":"castrum","breschen":11,"zelte":0,"stuecke":0},"phase":"ende","sek":52}
+PASS wagenburg: niemand geht durch ein heiles Werk  {"durch":0,"mann":428564,"fl":118889,"bsp":null,"tor":0,"stand":{"seite":1,"typ":"wagenburg","breschen":10,"zelte":9,"stuecke":0},"phase":"ende","sek":90}
+PASS palisade: niemand geht durch ein heiles Werk  {"durch":0,"mann":218964,"fl":18472,"bsp":null,"tor":0,"stand":{"seite":1,"typ":"palisade","breschen":10,"zelte":0,"stuecke":0},"phase":"ende","sek":45}
+PASS jurten: niemand geht durch ein heiles Werk  {"durch":0,"mann":220280,"fl":21541,"bsp":null,"tor":0,"stand":{"seite":1,"typ":"jurten","breschen":5,"zelte":3,"stuecke":0},"phase":"ende","sek":45}
+PASS schanze: niemand geht durch ein heiles Werk  {"durch":0,"mann":218704,"fl":23488,"bsp":null,"tor":0,"stand":{"seite":1,"typ":"schanze","breschen":0,"zelte":5,"stuecke":0},"phase":"ende","sek":45}
+PASS redoute: niemand geht durch ein heiles Werk  {"durch":0,"mann":213423,"fl":20775,"bsp":null,"tor":0,"stand":{"seite":1,"typ":"redoute","breschen":0,"zelte":7,"stuecke":0},"phase":"ende","sek":45}
+PASS asien: niemand geht durch ein heiles Werk  {"durch":0,"mann":216640,"fl":19215,"bsp":null,"tor":0,"stand":{"seite":1,"typ":"asien","breschen":14,"zelte":0,"stuecke":0},"phase":"ende","sek":45}
+PASS Palisadenlager hat Türme  {"i":4,"n":4,"x":-5.6,"z":-92.4}
+PASS Tipp auf den Turm: Schützen oben  {"u":4,"i":4,"mann":6,"oben":6,"q":[597,349.1522515801399]}
+PASS Computer besetzt Türme von selbst  {"vor":1,"oben":6,"name":"Velites","x":5.5999999999999925,"z":92.4,"k":1}
+PASS Turm bricht in Stufen, Männer herunter  {"s1":"turm_s1","s2":"turm_s2","tot":true,"u":null,"ids":6}
+PASS Turm brennt  {"an":1,"tot":true,"hp":-5}
+Stufe holz 1 {"stufe":1,"tot":false,"hp":124}
+Stufe holz 2 {"stufe":2,"tot":false,"hp":82}
+Stufe holz 3 {"stufe":3,"tot":false,"hp":37}
+Stufe holz 4 {"stufe":4,"tot":true,"hp":0}
+Stufe wall 1 {"stufe":1,"tot":false,"hp":157}
+Stufe wall 2 {"stufe":2,"tot":false,"hp":106}
+Stufe wall 3 {"stufe":3,"tot":false,"hp":48}
+Stufe wall 4 {"stufe":4,"tot":true,"hp":0}
+Stufe wagen 1 {"stufe":1,"tot":false,"hp":140}
+Stufe wagen 2 {"stufe":2,"tot":false,"hp":89}
+Stufe wagen 3 {"stufe":3,"tot":false,"hp":32}
+Stufe wagen 4 {"stufe":4,"tot":true,"hp":0}
+PASS keine Fehler  []
+13/13
+ENDE 0 nach 420 s
