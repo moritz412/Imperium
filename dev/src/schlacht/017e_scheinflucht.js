@@ -3,7 +3,7 @@
    Araber, Mamluken, Osmanen, Kosaken, Normannen bei Hastings), weichen, locken Verfolger aus der Ordnung und wenden. Wer verfolgt, ist eine Weile anfällig
    (u.finteK, über kesselK in Angriff und Abwehr). Disziplinierte fallen seltener darauf herein, jeder Versuch macht die nächsten unglaubwürdiger.
    Zustand: u.finte={t,L} beim Flüchtenden, u.finteZ/u.finteBy beim Verfolger. Im Sturm, in Geschichten und im Mehrspieler aus (GEL.finteAus). */
-const FINTE_MAX=2,FINTE_PAUSE=45,FINTE_SEITE=4,FINTE_K=.6,FINTE_DAUER=12;
+const FINTE_MAX=2,FINTE_PAUSE=45,FINTE_SEITE=4,FINTE_K=.45,FINTE_DAUER=12,FINTE_NACH=10;
 let FINTE={n:[0,0],bild:false,hereingefallen:0,versuche:0,t:0};
 function finteNeu(){FINTE={n:[0,0],bild:false,hereingefallen:0,versuche:0,t:0};}
 function finteVolk(e){const st=String(e.stamm||''),k=e.kultur||'',p=e.paket||'',ep=e.epoche|0;
@@ -30,7 +30,7 @@ function finteStart(u){
   let ax=px-e.mx,az=pz-e.mz;const l=Math.hypot(ax,az)||1;ax/=l;az/=l;
   const vor=FINTE.n[u.side]++;u.finteN=(u.finteN||0)+1;u.finteAb=schlachtZ+FINTE_PAUSE*ZK;FINTE.versuche++;
   befehl(u.i,px+ax*55,pz+az*55,true);if(u.engaged)u.sperre=4;
-  u.loesen=true;u.sammelT=9;u.finte={t:0,uhr:0,vor,nah:new Set(),L:[]};
+  u.loesen=true;u.sammelT=9;u.finte={t:0,uhr:0,vor,e:e.i,nah:new Set(),L:[]};
   ereignis('horn',u.mx,u.mz);return true;}
 /* wie wahrscheinlich v hinterherläuft */
 function finteP(v,u,vor){
@@ -51,11 +51,12 @@ function finteLock(v,u){
   auftrag(v,u.i,true);ereignis('kriegsgeschrei',v.mx,v.mz);
   hinweis(v.side===0?v.name+' verfolgt und verliert die Ordnung!':v.name+' fällt auf die Scheinflucht herein.');}
 function finteWende(u){
-  const F=u.finte;u.finte=null;u.loesen=false;u.sperre=0;
-  let T=null,bd=1e9;for(const v of F.L){if(gone(v)||v.state==='flieht')continue;const d=Math.hypot(v.mx-u.mx,v.mz-u.mz);if(d<bd){bd=d;T=v;}}
-  if(!T){halt(u);return;}
+  const F=u.finte;u.finte=null;u.loesen=false;u.sperre=0;u.abzug=false;u.abzT=0;   // sonst gehen die Reiter nach dem Kehrtmachen durch den Feind hindurch, ohne zu fechten (31.12.: daran lag die ganze Schwäche)
+  /* nie mit der Stirn in die Speere */
+  let T=null,bd=1e9;for(const v of F.L){if(gone(v)||v.state==='flieht'||!u.fern&&speerT(v))continue;const d=Math.hypot(v.mx-u.mx,v.mz-u.mz);if(d<bd){bd=d;T=v;}}
+  if(!T){const e=U[F.e];u.morale=Math.min(u.def.mor,u.morale+3);if(!F.L.length&&e&&!gone(e)&&e.state!=='flieht'&&!speerT(e)&&!u.fern){auftrag(u,e.i,true);return;}halt(u);return;}   // keiner kam: gleich wieder heran
   u.f=Math.atan2(T.mx-u.mx,T.mz-u.mz);u.morale=Math.min(u.def.mor+8,u.morale+8);u.finteK=1.2;u.finteZ=schlachtZ+8*ZK;u.finteBy=-1;
-  for(const v of F.L)v.morale-=8;
+  for(const v of F.L){v.morale-=16;v.finteZ=Math.max(v.finteZ||0,schlachtZ+FINTE_NACH*ZK);}
   if(u.fern&&u.mun>0)halt(u);else{auftrag(u,T.i,true);u.runT=.7;}
   ereignis('anfeuern',u.mx,u.mz);hinweis(u.side===0?u.name+' macht kehrt!':u.name+' macht plötzlich kehrt!');}
 function finteTakt(dt){
@@ -68,7 +69,7 @@ function finteTakt(dt){
     for(const v of U){if(v.side===u.side||F.nah.has(v.i))continue;if(Math.hypot(v.mx-u.mx,v.mz-u.mz)>(F.t<1?30:40))continue;F.nah.add(v.i);
       if(Math.random()<finteP(v,u,F.vor)){F.L.push(v);finteLock(v,u);finteBanner(u);}}
     u.sammelT=9;
-    if(F.t>=7||F.t>=3&&!u.hasDest||!F.L.length&&F.t>=4)finteWende(u);
+    if(F.t>=(F.L.length?4.5:2.5)||F.t>=3&&!u.hasDest)finteWende(u);
   }
 }
 /* Computer: Verfolger rennen dem Fliehenden nach (in ki, vor allem anderen); eigene Reiter der passenden Völker setzen die List gelegentlich ein */
@@ -77,7 +78,7 @@ function finteKI(u){
   if(u.finteZ>schlachtZ&&u.finteBy>=0){const T=U[u.finteBy];if(!gone(T)&&T.state!=='flieht'&&!u.engaged){auftrag(u,T.i,true);return true;}return false;}
   if(!KIS[u.side]||Math.random()>.035||FINTE.n[u.side]>=3||u.strength<u.np*.45||!finteKann(u)||finteGrund(u))return false;
   const e=finteFeind(u);if(!e||e.art||e.def.reit&&e.fern)return false;
-  if(!u.fern&&speerT(e)&&Math.random()<.7)return false;   // gegen Speere lohnt das Kehrtmachen selten
+  if(!u.fern&&speerT(e)||finteP(e,u,u.finteN||0)<.35)return false;   // nur wenn der Feind wohl nachläuft (wer im Gefecht steckt, kommt nicht fort) und das Kehrtmachen nicht in Speeren endet
   if(!u.engaged&&(e.fern&&e.mun>0||Math.hypot(e.mx-u.mx,e.mz-u.mz)>32))return false;
   return finteStart(u);}
 /* ---------- Bild und Knopf ---------- */

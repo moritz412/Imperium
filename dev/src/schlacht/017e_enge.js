@@ -122,6 +122,19 @@ let gasseKurz=false;
 function engHaken(u,dt){if(!ENGE_AN||BU)return false;if(u.hakT>0){u.hakT-=dt;return true;}if(!u.hasDest||u.stau||u.engaged||u.state==='flieht'||u.wA){u.hakU=0;return false;}
   if(u.hakX==null||Math.hypot(u.cx-u.hakX,u.cz-u.hakZ)>.7){u.hakX=u.cx;u.hakZ=u.cz;u.hakU=0;}else if((u.hakU=(u.hakU||0)+dt)>2.5){u.hakU=0;u.hakT=9;zaehler.haken=(zaehler.haken||0)+1;}return u.hakT>0;}
 
+/* Abgehängte in der Stadt: Liegt ein Haus zwischen dem Mann und seinem weit entfernten Platz, blieb er vor der Wand stehen. Dann geht er auf den Gassen zum Anker der Truppe (Wellensuche im 2-m-Raster, nur bei Bedarf) */
+const NZ_C=2,NZ_R=40,NZ_N=2*NZ_R+1;
+function nzFeld(u){const F=u.nzF;if(F&&schlachtZ-F.t>=0&&schlachtZ-F.t<3&&Math.hypot(F.x-u.cx,F.z-u.cz)<6)return F;
+  const D=F?F.D.fill(-1):new Int16Array(NZ_N*NZ_N).fill(-1),x0=u.cx-NZ_R*NZ_C,z0=u.cz-NZ_R*NZ_C,v=false,Q=[NZ_R*NZ_N+NZ_R];D[Q[0]]=0;
+  for(let h=0;h<Q.length;h++){const k=Q[h],a=k%NZ_N,b=(k/NZ_N)|0;for(const[da,db]of[[1,0],[-1,0],[0,1],[0,-1]]){const c=a+da,d=b+db,j=d*NZ_N+c;if(c<0||d<0||c>=NZ_N||d>=NZ_N||D[j]!==-1)continue;const x=x0+c*NZ_C,z=z0+d*NZ_C;if(RI.haus(x,z,.2)>0||wandPush(x,z,0,v)){D[j]=-2;continue;}D[j]=D[k]+1;Q.push(j);}}
+  return u.nzF={t:schlachtZ,x:u.cx,z:u.cz,x0,z0,D};}
+function nachzug(u,i){   // _tx,_tz: Platz des Mannes -> nächste Gassenecke
+  if(!RI||!RI.haus||RI.zit||BU||u.wehr)return;const x=sX[i],z=sZ[i],dx=_tx-x,dz=_tz-z,d=Math.hypot(dx,dz);if(d<14)return;
+  let zu=d>30;for(let s=1;s<d&&!zu;s+=1)zu=RI.haus(x+dx*s/d,z+dz*s/d,.8)>0;if(!zu)return;   // weit abgehängt: immer über die Gassen (an der Ecke reicht der Körper weiter als der Grundriss)
+  const F=nzFeld(u);let a=Math.round((x-F.x0)/NZ_C),b=Math.round((z-F.z0)/NZ_C),weg=false;
+  for(let n=0;n<3;n++){let w=a>=0&&b>=0&&a<NZ_N&&b<NZ_N&&F.D[b*NZ_N+a]>=0?F.D[b*NZ_N+a]:1e9,na=a,nb=b;for(let db=-1;db<=1;db++)for(let da=-1;da<=1;da++){const c=a+da,e=b+db;if(c<0||e<0||c>=NZ_N||e>=NZ_N)continue;const q=F.D[e*NZ_N+c];if(q>=0&&q<w&&(!da||!db||F.D[b*NZ_N+c]>=0&&F.D[e*NZ_N+a]>=0)){w=q;na=c;nb=e;}}if(na===a&&nb===b)break;a=na;b=nb;weg=true;}
+  if(weg){_tx=F.x0+a*NZ_C;_tz=F.z0+b*NZ_C;}}
+
 /* ---- 3 Zeichen „Enge“ und ein Satz ---- */
 const EZ=(()=>{let box=null;const K=[],_p=new THREE.Vector3(),MAX=3;let gesagt=null,wann=-99,runde=-1;
   const BILD='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 6h10v36H5zM33 6h10v36H33z" fill="currentColor"/><path d="M24 9l6 9h-3.500v21h-5V18H18z" fill="currentColor"/></svg>';
