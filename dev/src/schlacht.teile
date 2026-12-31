@@ -34,6 +34,7 @@ schlacht/011e_mine.js
 schlacht/012_gehoefte_neu.js
 schlacht/012b_kornfeld.js
 schlacht/013_weiche_kontaktschatten_figuren_wen.js
+schlacht/013b_feldzeichen_spaet.js
 schlacht/014_3_einheiten_soldaten.js
 schlacht/015_4_kampfregeln.js
 schlacht/015b_kinomoment.js
@@ -77,6 +78,7 @@ schlacht/029_kleinkram.js
 schlacht/030_kleinkram.js
 schlacht/030a_burg_stadt_aussehen.js
 schlacht/030b_han.js
+schlacht/030c_spaetantike.js
 schlacht/033_stadt_strasse.js
 schlacht/034_stadt_leute.js
 schlacht/035_besuch.js

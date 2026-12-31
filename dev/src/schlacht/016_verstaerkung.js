@@ -119,6 +119,8 @@ function salveTick(u,dt){
 }
 function kiFaehig(u){   // vorsichtig: Schildwall gegen anstürmende Reiter von vorn, Schildkröte nur unter Beschuss
   const L=faehigListe(u);if(!L.length||gone(u)||u.state==='flieht'||u.faT>0)return;
+  if((u.ein.epoche|0)===1&&!WA&&!u.fern&&L.includes('salve')&&!u.salveVerbr&&(!u.atkT||u.atkT<0||Math.hypot(U[u.atkT].mx-u.mx,U[u.atkT].mz-u.mz)<30)&&salveBereit(u)){if(u.fa==='schildkroete')faehigAnwenden(u,'schildkroete');else faehigAnwenden(u,'salve');return;}   // Wurfpfeile der Comitatenses, Äxte der Franken: einmal kurz vor dem Zusammenstoß
+  if(u.salveT>0)return;
   const weit=u.ant?18:0;   // Antike: der Wechsel dauert, also früher anfangen
   if(L.includes('schildwall')){
     let drohend=false,nah=false;

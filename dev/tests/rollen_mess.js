@@ -1,5 +1,5 @@
 // node -r ./cloud.js rollen_mess.js [port] – Rollenmatrix (Schere, Stein, Papier): Paarungen je Epoche, gespiegelt, fester Zufall, ohne Zeichnen.
-// EP=0,1 Epochen · SATZ=matrix,spiegel,sturm,feld · NUR=<Teil des Namens> · N=12 Läufe je Paarung (gerade: A steht je zur Hälfte auf jeder Seite) · AB=1 erster Lauf
+// EP=0,1 Epochen · SATZ=matrix,spiegel,sturm,feld,volk (PAARE=rom-franken,…) · NUR=<Teil des Namens> · N=12 Läufe je Paarung (gerade: A steht je zur Hälfte auf jeder Seite) · AB=1 erster Lauf
 // SEITEN=2 Browserseiten zugleich · HTML=<Datei> andere Fassung · TAUSCH=<json> [[alt,neu],…] · FLIP=1 Seite 0 steht im Norden (Gegenprobe Gelände) · BUDGET=s
 // Je Gefecht eine Zeile „R {…}“, am Ende je Paarung „ERG …“. Auswertung mehrerer Protokolle: node rollen_mess.js --ausw <protokolle…>
 const fs=require('fs');
@@ -36,12 +36,28 @@ const TRUPP={ /* Kürzel: je Epoche 0…4 eine Variante ('' = Grundtruppe, null 
 function einheit(name,ep,s,x,z,o){const T=TRUPP[name],v=T.v[ep];if(v===null)return null;const V=v?K.VARIANTS[v]:null,rolle=V?V.role:T.rolle,R=K.ROLES[rolle];
   const mann=rolle==='art'?R.men:Math.round(R.men*(V&&V.m.men||1)*85/(R.cost*(V&&V.m.cost||1)));
   return Object.assign({s,volk:'rom',kultur:'latein',rolle,epoche:ep,x,z,mann},v?{variante:v}:{},o||{});}
+/* Völker der Epoche 1 (SATZ=volk): je acht Truppen, jede kostet gleich viel. Erstes Heer = Rom West oder Ost, zweites = Gegner. [Rolle, Variante, x, z] */
+const F_=(n,z,R,b=26)=>R.map((r,i)=>[...r,(i-(R.length-1)/2)*b,z]),HEER={
+  rom:['latein',0,[...F_(0,60,[['sword'],['sword'],['sword']],30),...F_(0,74,[['spear'],['spear']],90),...F_(0,44,[['missile'],['missile']],28),['cav',null,72,66]]],
+  ostrom:['griechisch',0,[...F_(0,60,[['sword'],['spear'],['sword']],30),['spear',null,-45,74],...F_(0,44,[['missile'],['missile']],28),['cav',null,72,66],['cav',null,-72,66]]],
+  westgoten:['germanisch',0,[...F_(0,60,[['sword'],['spear'],['sword']],30),['spear',null,0,74],['missile',null,0,44],['cav',null,72,66],['cav',null,-72,66],['cav',null,90,74]]],
+  vandalen:['germanisch',0,[...F_(0,60,[['sword'],['sword'],['spear']],30),['missile',null,0,44],['missile',null,20,44],['cav',null,72,66],['cav',null,-72,66],['cav',null,90,74]]],
+  franken:['germanisch',0,[...F_(0,60,[['sword'],['sword'],['sword'],['sword']],28),...F_(0,74,[['spear'],['spear']],70),['missile',null,0,44],['cav',null,72,66]]],
+  alemannen:['germanisch',0,[...F_(0,60,[['sword'],['sword'],['sword'],['sword']],28),['spear',null,0,74],['missile',null,0,44],['cav',null,72,66],['cav',null,-72,66]]],
+  hunnen:['steppe',0,[['cav','hunne',-20,50],['cav','hunne',20,50],['cav','hunne',60,56],['cav','hunne',-60,56],['cav','hunne',0,64],['cav',null,84,66],['cav',null,-84,66],['spear',null,0,78]]],
+  sassaniden:['persisch',0,[...F_(0,60,[['spear'],['sword'],['spear']],30),...F_(0,44,[['missile'],['missile']],28),['cav',null,72,66],['cav','kata',-72,66],['cav','harch',92,60]]],
+  jin_s:['chinesisch',0,[...F_(0,60,[['spear'],['sword'],['spear']],30),['sword',null,0,74],...F_(0,44,[['missile'],['missile']],28),['cav',null,72,66],['cav',null,-72,66]]],
+  briten:['keltisch',0,[...F_(0,60,[['sword'],['sword'],['sword']],30),...F_(0,74,[['spear'],['spear']],90),['missile',null,-14,44],['missile',null,14,44],['cav',null,72,66]]],
+  romalt:['latein',1,[...F_(0,60,[['sword'],['sword'],['sword']],30),...F_(0,74,[['spear'],['spear']],90),...F_(0,44,[['missile'],['missile']],28),['cav',null,72,66]]]};
+function volkHeer(n,s,ep){const[ku,alt,L]=HEER[n],v=s?1:-1;return L.map(q=>{const va=q.length>3?q[1]:null,V=va?K.VARIANTS[va]:null,x=q[q.length-2],z=q[q.length-1],R=K.ROLES[q[0]];
+  return{s,volk:n==='romalt'?'rom':n,stamm:n==='romalt'?'rom':n,kultur:ku,rolle:q[0],variante:va||undefined,epoche:ep,ausruestungEpoche:alt?ep-1:ep,x:x*v,z:z*v,mann:Math.round(R.men*(V&&V.m.men||1)*85/(R.cost*(V&&V.m.cost||1)))};});}
 const NAMEN=Object.keys(TRUPP);
 const L=[];
 function lauf(satz,ep,k,fall){for(let saat=AB;saat<AB+N;saat++)L.push(Object.assign({satz,ep,k,saat},fall));}
 for(const ep of EPS){
   if(SAETZE.includes('matrix'))for(let i=0;i<NAMEN.length;i++)for(let j=i+1;j<NAMEN.length;j++){const a=NAMEN[i],b=NAMEN[j];if(TRUPP[a].v[ep]===null||TRUPP[b].v[ep]===null)continue;if(a==='elefant'&&b==='geschuetz')continue;lauf('matrix',ep,a+'-'+b,{a,b});}
   if(SAETZE.includes('spiegel'))for(const a of['schwert','speer','schuetz','schwer'])lauf('spiegel',ep,a+'-'+a,{a,b:a});
+  if(SAETZE.includes('volk'))for(const k of(process.env.PAARE||'rom-westgoten,rom-vandalen,rom-franken,rom-alemannen,rom-hunnen,ostrom-westgoten,ostrom-hunnen,ostrom-sassaniden,rom-briten,ostrom-jin_s,rom-romalt').split(','))lauf('volk',ep,k,{heer:1,volk:k.split('-')});
   if(SAETZE.includes('feld'))lauf('feld',ep,'heer',{heer:1});
   /* Sturm: A greift an, B steht (haltung halten). front/flanke/ruecken = Richtung, aus der B getroffen wird; karree: B steht im Karree (Epoche 4) */
   if(SAETZE.includes('sturm'))for(const a of['schwer','leicht'])for(const b of['schwert','speer','schuetz','geschuetz','elite'])for(const w of['front','flanke','ruecken'])if(w==='front'||b==='speer'||b==='schwert'||b==='schuetz'&&ep===4){lauf('sturm',ep,`${a}-${b}-${w}`,{a,b,w,sturm:1});if(w==='front'&&ep===4&&b==='speer')lauf('sturm',ep,`${a}-${b}-karree`,{a,b,w,sturm:1,karree:1});}
@@ -59,6 +75,7 @@ async function seite(b){const p=await b.newPage({viewport:{width:320,height:200}
   return p;}
 function bauen(f){
   const tausch=f.saat&1?0:1;   // gerade Saat: A steht auf Seite 1
+  if(f.volk){const a=volkHeer(f.volk[0],tausch,f.ep),b=volkHeer(f.volk[1],1-tausch,f.ep);return{e:tausch?[...b,...a]:[...a,...b],sa:tausch};}
   if(f.heer)return{e:heer(f.ep),sa:tausch};
   const sa=tausch,sb=1-tausch,v=FLIP?-1:1,z=s=>(s?1:-1)*v;
   if(f.sturm)return{sa,e:[einheit(f.a,f.ep,sa,0,55*z(sa)),einheit(f.b,f.ep,sb,0,-8*z(sa))]};   // Blickrichtung hängt an der Seite: A steht auf seiner Seite, B davor

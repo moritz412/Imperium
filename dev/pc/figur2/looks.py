@@ -93,6 +93,7 @@ def frueh(f, n):   # Franken, Sachsen, Wikinger
     haare(f, 4, ROTB if n != 'M1_huskarl' else GRAU, .07, voll=.022, strubbel=1.6)
     if n == 'M1_huskarl' or n == 'M1_panzerreiter': haube(f, 8, 'eisen', spitz=.95, top=1.80, knauf=.012, wangen=True, nasal=True, nackenschutz=.03, naht=4, spange=True, braue=True)
     else: kapuze(f, 8, (.36, .30, .20))
+    if n in ('M1_krieger', 'M1_franke'): schild2(f, 2 | 8, .88, .88, 'rund', buckel='rund', mal=X.m_wirbel(6, X.W, 1.4) if n == 'M1_krieger' else X.m_wirbel(5, X.G, 2.6), vor=.045)
     if n in ('M1_heerbann', 'M1_huskarl'): schild2(f, 2 | 4, .88, .88, 'rund', buckel='rund', mal=X.m_wirbel(5, (.86, .74, .40), 2.8) if n == 'M1_heerbann' else X.m_vier(X.S), vor=.045)
 def byzanz(f, n):
     kopf(f, 1); gesicht(f, 2 | 4, bart=.5, haarf=BRAUN, alter=.3); haube(f, 2, 'eisen', spitz=.62, top=1.88, knauf=.03, wangen=False, nackenschutz=.03, naht=4, stirnband=True); 

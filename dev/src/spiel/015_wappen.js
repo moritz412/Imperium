@@ -141,7 +141,9 @@ const EPOCH_UNIT_NAMES=[null,
   {spear:'Füsiliere',sword:'Sturminfanterie',missile:'Linieninfanterie',cav:'Linienkavallerie',art:'Feldartillerie'}];
 // Grundnamen je Kulturkreis und Epoche (Index 1–4); fehlende Rollen fallen auf die europäischen Grundnamen zurück
 const UNIT_CUL_NAMES={
-  byz:[null,{spear:'Skutatoi',sword:'Thematen-Fußvolk',missile:'Toxotai',cav:'Thematische Reiter'},{spear:'Skutatoi',sword:'Thematen-Fußvolk',missile:'Toxotai',cav:'Thematische Reiter'}],
+  spaetrom:[null,{spear:'Limitanei',sword:'Comitatenses',missile:'Sagittarii',cav:'Catafractarii',art:'Onager'}],
+  germ:[null,{spear:'Speerkrieger',sword:'Stammeskrieger',missile:'Bogenschützen',cav:'Gefolgschaftsreiter',art:'Katapulte'}],
+  byz:[null,{spear:'Skutatoi',sword:'Comitatenses',missile:'Toxotai',cav:'Kataphraktarioi',art:'Onager'},{spear:'Skutatoi',sword:'Thematen-Fußvolk',missile:'Toxotai',cav:'Thematische Reiter'}],
   orient:[null,{spear:'Speerkämpfer',sword:'Schwertkämpfer',missile:'Bogenschützen',cav:'Wüstenreiter'},{spear:'Stadtmiliz',sword:'Schwertkämpfer',missile:'Bogenschützen',cav:'Faris-Reiter'},
     {spear:'Lanzenträger',sword:'Säbelfechter',missile:'Musketenschützen',cav:'Reiterei',art:'Kanonen'},{spear:'Nizam-Infanterie',sword:'Säbelfechter',missile:'Musketenschützen',cav:'Reiterei',art:'Feldartillerie'}],
   pers:[null,{spear:'Paighan-Fußvolk',sword:'Dailamiten',missile:'Kamandaran',cav:'Asawaran'},{spear:'Speerkämpfer',sword:'Dailamiten',missile:'Bogenschützen',cav:'Ghulam-Reiter'},
@@ -161,7 +163,7 @@ Object.assign(UNIT_CUL_NAMES,{
     {spear:'Speerträger',sword:'Schwertkämpfer',missile:'Joseon-Bogenschützen',cav:'Reiterei',art:'Cheonja-Kanonen'},{spear:'Speerträger',sword:'Schwertkämpfer',missile:'Musketenschützen',cav:'Reiterei',art:'Kanonen'}],
   sea:[null,{spear:'Speerkrieger',sword:'Schwertkrieger',missile:'Bogenschützen',cav:'Kriegselefanten'},{spear:'Speerkrieger',sword:'Schwertkrieger',missile:'Armbrustschützen',cav:'Kriegselefanten'},
     {spear:'Speerkrieger',sword:'Kris-Kämpfer',missile:'Musketenschützen',cav:'Kriegselefanten',art:'Lantaka-Geschütze'},{spear:'Speerkrieger',sword:'Kris-Kämpfer',missile:'Musketenschützen',cav:'Kriegselefanten',art:'Kanonen'}]});
-function unitCulGroup(f,e){let c='';try{c=facCul(f);}catch(er){}if(c==='griechisch')return e<=2?'byz':null;if(['arabisch','semitisch','aegyptisch','berber','kaukasisch'].includes(c))return'orient';if(c==='punisch')return e>=2?'orient':null;if(c==='persisch')return'pers';if(c==='afrikanisch'||c==='habescha')return'afrika';if(c==='indisch')return'indien';if(c==='steppe')return'steppe';if(c==='chinesisch')return'china';if(c==='japanisch')return'japan';if(c==='koreanisch')return'korea';if(c==='suedostasiatisch')return'sea';return null;}
+function unitCulGroup(f,e){let c='';try{c=facCul(f);}catch(er){}if(c==='griechisch')return e<=2?'byz':null;if(e===1){if(c==='latein')return'spaetrom';if(['germanisch','keltisch','britisch','iberisch','thrakisch'].includes(c))return'germ';}if(['arabisch','semitisch','aegyptisch','berber','kaukasisch'].includes(c))return'orient';if(c==='punisch')return e>=2?'orient':null;if(c==='persisch')return'pers';if(c==='afrikanisch'||c==='habescha')return'afrika';if(c==='indisch')return'indien';if(c==='steppe')return'steppe';if(c==='chinesisch')return'china';if(c==='japanisch')return'japan';if(c==='koreanisch')return'korea';if(c==='suedostasiatisch')return'sea';return null;}
 const EPOCHS=[
   {name:'Antike',gen:'der Antike',year:-300,ypt:20,look:{sea:'#2a5062',bg:'#16262e',tint:'#c9a86a',ta:0},lead:{type:'triangle',lp:2800},bpm:76},
   {name:'Völkerwanderung',gen:'der Völkerwanderung',year:400,ypt:14,look:{sea:'#2a4654',bg:'#131d24',tint:'#7d8a8e',ta:0.12},lead:{type:'sine',lp:2000},bpm:70,
