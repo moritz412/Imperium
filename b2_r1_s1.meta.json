@@ -1,0 +1,1 @@
+{"k": "r1", "call": "r1", "text": "Haltet stand! Keiner weicht zurück!", "seeds": [1, 2, 3], "ref": "ref/r3.flac", "ref_text": "Vorwärts, Männer! Vorwärts!", "von": "q3_r3b_s41", "job": "b2", "model": "qwen_base", "name": "b2_r1_s1", "sec": 2.32, "gen_s": 13.749196767807007, "peak_raw": 0.5529547333717346}

@@ -1,0 +1,1 @@
+{"k": "r3", "call": "r3", "text": "Vorwärts, Männer! Vorwärts!", "seeds": [1, 2, 3], "ref": "ref/r1.flac", "ref_text": "Haltet stand! Keiner weicht zurück!", "von": "q1_r1b_s21", "ex": 0.8, "cfg": 0.4, "job": "c2", "model": "chatterbox", "name": "c2_r3_s2", "sec": 1.84, "gen_s": 17.093282461166382, "peak_raw": 0.9571224451065063}

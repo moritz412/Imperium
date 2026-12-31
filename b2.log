@@ -1,0 +1,42 @@
+
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+ 
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files:  25%|██▌       | 1/4 [00:00<00:00,  5.24it/s]Fetching 4 files: 100%|██████████| 4/4 [00:02<00:00,  1.73it/s]Fetching 4 files: 100%|██████████| 4/4 [00:02<00:00,  1.73it/s]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+b2_r1_s1 2.32 s Audio in 14 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+b2_r1_s2 2.56 s Audio in 15 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+b2_r1_s3 2.24 s Audio in 14 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+b2_r3_s1 2.72 s Audio in 17 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+b2_r3_s2 3.04 s Audio in 18 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+b2_r3_s3 2.88 s Audio in 18 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+b2_r4_s1 2.32 s Audio in 15 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+b2_r4_s2 2.56 s Audio in 16 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+b2_r4_s3 3.28 s Audio in 20 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+b2_r2_s1 1.36 s Audio in 9 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+b2_r2_s2 1.36 s Audio in 9 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+b2_r2_s3 1.36 s Audio in 9 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+b2_r5_s1 1.2 s Audio in 7 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+b2_r5_s2 1.12 s Audio in 7 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+b2_r5_s3 1.28 s Audio in 8 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+b2_r7_s1 2.24 s Audio in 14 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+b2_r7_s2 2.56 s Audio in 16 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+b2_r7_s3 2.24 s Audio in 14 s

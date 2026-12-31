@@ -1,0 +1,1 @@
+{"k": "r5", "call": "r5", "text": "Zurück! Lauft!", "seeds": [1, 2, 3], "ref": "ref/r4.flac", "ref_text": "Reiter! Reiter von links!", "von": "q4_r4b_s43", "ex": 0.8, "cfg": 0.4, "job": "c2", "model": "chatterbox", "name": "c2_r5_s2", "sec": 2.84, "gen_s": 20.802118062973022, "peak_raw": 1.0520285367965698}

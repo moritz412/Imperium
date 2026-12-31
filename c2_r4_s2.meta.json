@@ -1,0 +1,1 @@
+{"k": "r4", "call": "r4", "text": "Reiter! Reiter von links!", "seeds": [1, 2, 3], "ref": "ref/r1.flac", "ref_text": "Haltet stand! Keiner weicht zurück!", "von": "q1_r1b_s21", "ex": 0.8, "cfg": 0.4, "job": "c2", "model": "chatterbox", "name": "c2_r4_s2", "sec": 2.36, "gen_s": 19.529057264328003, "peak_raw": 0.7380855083465576}

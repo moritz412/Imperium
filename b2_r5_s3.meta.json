@@ -1,0 +1,1 @@
+{"k": "r5", "call": "r5", "text": "Zurück! Lauft!", "seeds": [1, 2, 3], "ref": "ref/r4.flac", "ref_text": "Reiter! Reiter von links!", "von": "q4_r4b_s43", "job": "b2", "model": "qwen_base", "name": "b2_r5_s3", "sec": 1.28, "gen_s": 8.01664686203003, "peak_raw": 0.48223942518234253}

@@ -1,0 +1,30 @@
+
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+ 
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files:  25%|██▌       | 1/4 [00:00<00:00,  5.17it/s]Fetching 4 files: 100%|██████████| 4/4 [00:03<00:00,  1.06it/s]Fetching 4 files: 100%|██████████| 4/4 [00:03<00:00,  1.06it/s]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+g2_r8c_s61 11.92 s Audio in 65 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+g2_r8c_s62 3.84 s Audio in 21 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+g2_r8c_s63 1.04 s Audio in 6 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+g2_r8c_s64 4.0 s Audio in 22 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+g2_r8d_s71 9.44 s Audio in 52 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+g2_r8d_s72 8.56 s Audio in 47 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+g2_r8d_s73 9.6 s Audio in 53 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+g2_r8d_s74 7.6 s Audio in 42 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+g2_r8e_s81 1.04 s Audio in 6 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+g2_r8e_s82 2.08 s Audio in 12 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+g2_r8e_s83 1.44 s Audio in 8 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+g2_r8e_s84 6.0 s Audio in 33 s

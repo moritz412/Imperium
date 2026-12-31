@@ -1,0 +1,1 @@
+{"k": "r2", "call": "r2", "text": "Schilde hoch!", "seeds": [1, 2, 3], "ref": "ref/r1.flac", "ref_text": "Haltet stand! Keiner weicht zurück!", "von": "q1_r1b_s21", "ex": 0.8, "cfg": 0.4, "job": "c2", "model": "chatterbox", "name": "c2_r2_s1", "sec": 0.92, "gen_s": 11.668684959411621, "peak_raw": 0.8848196268081665}
