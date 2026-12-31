@@ -1,0 +1,23 @@
+[0;93m2026-12-31 10:22:19.995467337 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+ 
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files:  25%|██▌       | 1/4 [00:00<00:00,  5.71it/s]Fetching 4 files: 100%|██████████| 4/4 [00:04<00:00,  1.11s/it]Fetching 4 files: 100%|██████████| 4/4 [00:04<00:00,  1.11s/it]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+q8_r8a_s31 2.8 s Audio in 17 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+q8_r8a_s32 3.04 s Audio in 18 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+q8_r8a_s33 5.36 s Audio in 32 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+q8_r8a_s34 6.64 s Audio in 40 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+q8_r8b_s41 5.12 s Audio in 30 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+q8_r8b_s42 4.0 s Audio in 24 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+q8_r8b_s43 2.56 s Audio in 15 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+q8_r8b_s44 17.52 s Audio in 103 s

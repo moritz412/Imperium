@@ -1,0 +1,1 @@
+{"k": "r7b", "call": "r7", "text": "Sieg! Der Sieg ist unser!", "desc": "A wounded warrior raising his sword, first a breathless rough shout of Sieg, then a proud, ragged, jubilant cry. Emotional, loud, raspy.", "seeds": [41, 42, 43, 44], "job": "q7", "model": "qwen_vd", "name": "q7_r7b_s42", "sec": 2.4, "gen_s": 21.158681869506836, "peak_raw": 0.8520551323890686}
