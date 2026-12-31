@@ -1,0 +1,153 @@
+  oben am Hof-Knopf:   lst
+PASS Hof öffnet den Saal (Ämter)
+PASS Vier Seiten: Ämter, Familie, Stände, Glaube
+PASS Drei Bewerber, die Frage nennt die Aufgabe
+PASS Drei verschiedene Gesichter
+PASS Amt: ernennen
+PASS Amt: entlassen
+PASS Hofhaltung: Auswahl
+PASS Hofhaltung ändern
+PASS Reichsfest steht zur Wahl
+PASS Lieber nicht → Saal
+PASS ✕ aus dem Hof → Karte
+PASS Familie
+PASS Erziehung wählen
+PASS Familie → Stammbaum
+PASS Stammbaum → Person
+PASS Person: zum Erben bestimmen
+PASS Person: Heer führen, Auswahl
+PASS Kind führt ein Heer
+PASS Kind wird Statthalter
+PASS Person: verheiraten, Auswahl
+PASS Kind heiratet
+PASS Person: Ehrengeschenk
+PASS Person: Botschafter, Auswahl
+PASS Person: Botschafter entsenden
+PASS Person: Botschafter zurückrufen
+PASS ✕ → Stammbaum
+PASS Kind verloben
+PASS Verlobung lösen
+PASS ✕ ✕ → Familie
+PASS Familie → Hausgesetz
+PASS Hausgesetz ändern
+PASS ✕ → Familie (Gesetz)
+PASS Ehe stiften: Auswahl
+PASS Herrscher heiratet
+PASS Erben adoptieren
+PASS Unverheiratet ohne Erben: Ehe und Adoption
+PASS Stände
+PASS Stand beschenken
+PASS Zugeständnis
+PASS Stände → Völker im Reich
+PASS ✕ → Stände
+PASS Glaube
+PASS Umgang mit Andersgläubigen ändern
+PASS Glaubenskarte
+PASS Reich: „Statthalter“ in der Leiste
+PASS → Liste der Regionen
+PASS Regeln für Statthalter
+PASS Abfall ein/aus
+PASS Berichtsabstand wählen
+PASS Liste → Region
+PASS Statthalter ernennen
+PASS Auftrag ändern
+PASS Anteil der Kasse ändern
+PASS Statthalter beschenken
+PASS Statthalter ehren
+PASS Statthalter befördern
+PASS Statthalter abberufen
+PASS ✕ → Liste
+PASS Region: Karte „Statthalter ernennen“
+PASS Region → Statthalter
+PASS ✕ zurück zur Region
+PASS Heer-Tafel zeigt Feldherrn mit Erfahrung
+PASS Tafel: zum anderen Feldherrn wechseln
+PASS Feldherr beschenken
+PASS Feldherr: Landgut, Einheirat, Ehrgeiz erreichbar
+PASS Diplomatie: „Geheimes“
+PASS → Geheime Aufträge
+PASS ✕ → Diplomatiekarte
+PASS Vorschläge des Rats als Karten
+PASS Rat: Später
+PASS Rat: Nie mehr
+PASS Rat: Annehmen
+PASS Lage → Rat-Einstellungen
+PASS Einstellungen: Rat-Umfang und Stimmen
+PASS Stimmen abschalten
+PASS openHof('hof') → neue Seite
+PASS openHof('fam') → neue Seite
+PASS openHof('pol') → neue Seite
+PASS openHof('kir') → neue Seite
+PASS openHof('gov') → neue Seite
+PASS openHof('rat') → neue Seite
+PASS openRat() → Lage
+PASS In Geschichten bleibt das alte Fenster
+PASS rom amt: Schrift ≥ 14 px
+PASS rom amt: lesbar (hell, Schatten oder Fläche)
+PASS rom fam: Schrift ≥ 14 px
+PASS rom fam: lesbar (hell, Schatten oder Fläche)
+PASS rom staende: Schrift ≥ 14 px
+PASS rom staende: lesbar (hell, Schatten oder Fläche)
+PASS rom glaube: Schrift ≥ 14 px
+PASS rom glaube: lesbar (hell, Schatten oder Fläche)
+PASS rom statthalter: Schrift ≥ 14 px
+PASS rom statthalter: lesbar (hell, Schatten oder Fläche)
+PASS rom lage: Schrift ≥ 14 px
+PASS rom lage: lesbar (hell, Schatten oder Fläche)
+PASS china amt: Schrift ≥ 14 px
+PASS china amt: lesbar (hell, Schatten oder Fläche)
+PASS china fam: Schrift ≥ 14 px
+PASS china fam: lesbar (hell, Schatten oder Fläche)
+PASS china staende: Schrift ≥ 14 px
+PASS china staende: lesbar (hell, Schatten oder Fläche)
+PASS china glaube: Schrift ≥ 14 px
+PASS china glaube: lesbar (hell, Schatten oder Fläche)
+PASS china statthalter: Schrift ≥ 14 px
+PASS china statthalter: lesbar (hell, Schatten oder Fläche)
+PASS china lage: Schrift ≥ 14 px
+PASS china lage: lesbar (hell, Schatten oder Fläche)
+PASS japan amt: Schrift ≥ 14 px
+PASS japan amt: lesbar (hell, Schatten oder Fläche)
+PASS japan fam: Schrift ≥ 14 px
+PASS japan fam: lesbar (hell, Schatten oder Fläche)
+PASS japan staende: Schrift ≥ 14 px
+PASS japan staende: lesbar (hell, Schatten oder Fläche)
+PASS japan glaube: Schrift ≥ 14 px
+PASS japan glaube: lesbar (hell, Schatten oder Fläche)
+PASS japan statthalter: Schrift ≥ 14 px
+PASS japan statthalter: lesbar (hell, Schatten oder Fläche)
+PASS japan lage: Schrift ≥ 14 px
+PASS japan lage: lesbar (hell, Schatten oder Fläche)
+PASS osmanen amt: Schrift ≥ 14 px
+PASS osmanen amt: lesbar (hell, Schatten oder Fläche)
+PASS osmanen fam: Schrift ≥ 14 px
+PASS osmanen fam: lesbar (hell, Schatten oder Fläche)
+PASS osmanen staende: Schrift ≥ 14 px
+PASS osmanen staende: lesbar (hell, Schatten oder Fläche)
+PASS osmanen glaube: Schrift ≥ 14 px
+PASS osmanen glaube: lesbar (hell, Schatten oder Fläche)
+PASS osmanen statthalter: Schrift ≥ 14 px
+PASS osmanen statthalter: lesbar (hell, Schatten oder Fläche)
+PASS osmanen lage: Schrift ≥ 14 px
+PASS osmanen lage: lesbar (hell, Schatten oder Fläche)
+PASS neuzeit amt: Schrift ≥ 14 px
+PASS neuzeit amt: lesbar (hell, Schatten oder Fläche)
+PASS neuzeit fam: Schrift ≥ 14 px
+PASS neuzeit fam: lesbar (hell, Schatten oder Fläche)
+PASS neuzeit staende: Schrift ≥ 14 px
+PASS neuzeit staende: lesbar (hell, Schatten oder Fläche)
+PASS neuzeit glaube: Schrift ≥ 14 px
+PASS neuzeit glaube: lesbar (hell, Schatten oder Fläche)
+PASS neuzeit statthalter: Schrift ≥ 14 px
+PASS neuzeit statthalter: lesbar (hell, Schatten oder Fläche)
+PASS neuzeit lage: Schrift ≥ 14 px
+PASS neuzeit lage: lesbar (hell, Schatten oder Fläche)
+PASS Unterseite stamm: Schrift ≥ 14 px
+PASS Unterseite person: Schrift ≥ 14 px
+PASS Unterseite gesetz: Schrift ≥ 14 px
+PASS Unterseite voelker: Schrift ≥ 14 px
+PASS Unterseite kirche: Schrift ≥ 14 px
+PASS Unterseite govl: Schrift ≥ 14 px
+PASS Keine Skriptfehler
+150/150
+ENDE 0 nach 992 s
