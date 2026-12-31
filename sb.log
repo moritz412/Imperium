@@ -1,0 +1,19 @@
+schlacht_spiel M laden 24129 {"L":493,"tore":3,"strassen":5,"haeuser":155,"mass":[169,149],"hektar":1.7,"dicht":0.385,"drauf":1,"ragt":5,"beis":[[0,120,"?",1]],"ueber":0,"wege":256,"fehl":[],"umweg":2.28,"we":[806,838,28],"vorort":24,"aufWeg":0,"orte":["markt 0/76","kirche -40/59","torhaus 65/70","turm 6/19"]}
+FAIL M: kein Haus auf Straße, Gasse, Markt oder Mauer  [[0,120,"?",1]]
+PASS M: Häuser stehen nicht ineinander (über 1,15 m, Brandwände dürfen sich überdecken)  0
+PASS M: alle Wege von Mauer, Toren und Plätzen zu Markt und Schlüsselorten  [256,0,[],"umweg 2.28"]
+PASS M: Torwege frei von der Vorstadt  0
+schlacht_spiel M ipad {"aufrufe":0,"dreiecke":0,"MB":{"geometrie":69.3,"bilder":293.6,"puffer":39.7,"summe":402.6,"spitze":402.6}}
+schlacht_spiel M oben {"aufrufe":297,"dreiecke":1043561,"MB":{"geometrie":69.3,"bilder":293.6,"puffer":39.7,"summe":402.6,"spitze":402.6}}
+schlacht_spiel M tor {"aufrufe":253,"dreiecke":742830,"MB":{"geometrie":69.3,"bilder":309.6,"puffer":47.7,"summe":426.6,"spitze":426.6}}
+schlacht_spiel A laden 18036 {"L":425,"tore":3,"strassen":5,"haeuser":106,"mass":[149,127],"hektar":1.28,"dicht":0.326,"drauf":0,"ragt":3,"beis":[],"ueber":0,"wege":189,"fehl":[],"umweg":2.45,"we":[679,703,24],"vorort":24,"aufWeg":0,"orte":["markt 0/65","kirche -13/97","zeughaus -29/52"]}
+PASS A: kein Haus auf Straße, Gasse, Markt oder Mauer  []
+PASS A: Häuser stehen nicht ineinander (über 1,15 m, Brandwände dürfen sich überdecken)  0
+PASS A: alle Wege von Mauer, Toren und Plätzen zu Markt und Schlüsselorten  [189,0,[],"umweg 2.45"]
+PASS A: Torwege frei von der Vorstadt  0
+schlacht_spiel A ipad {"aufrufe":0,"dreiecke":0,"MB":{"geometrie":42.9,"bilder":287.6,"puffer":39.7,"summe":370.2,"spitze":370.2}}
+schlacht_spiel A oben {"aufrufe":272,"dreiecke":636053,"MB":{"geometrie":42.9,"bilder":287.6,"puffer":39.7,"summe":370.2,"spitze":370.2}}
+schlacht_spiel A tor {"aufrufe":311,"dreiecke":661463,"MB":{"geometrie":42.9,"bilder":303.6,"puffer":47.7,"summe":394.2,"spitze":394.2}}
+PASS keine Seitenfehler  []
+8/9
+ENDE 0 nach 181 s
