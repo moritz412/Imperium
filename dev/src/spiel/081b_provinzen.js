@@ -8,7 +8,7 @@ const PROV_SITZ={it_mitte:'latium',it_sued:'kampanien',it_nord:'insubrien insubr
   mesopotamien:'babylonien',kleinasien:'ionien ionien bithynien bithynien ionien',anatolien:'galatien galatien lykaonien lykaonien galatien',kaukasus:'armenien armenien iberia_k iberia_k iberia_k',
   hellas:'attika achaia boeotien achaia attika',makedonien:'makedonien byzantion byzantion byzantion byzantion',illyrien:'illyrien taulantier dardanien dardanien dardanien',
   dakien:'dakien moesien moesien transsilvanien transsilvanien',pannonien:'pannonien pannonien aquincum pannonien pannonien',gallien_sued:'narbo tolosa tolosa allobroger allobroger',
-  gallien_mitte:'haeduer aquitanien aquitanien aquitanien aquitanien',gallien_nord:'treverer parisier parisier parisier parisier',hisp_ost:'tarraco carpetaner carpetaner carpetaner carpetaner',
+  gallien_mitte:'haeduer aquitanien aquitanien aquitanien aquitanien',gallien_nord:'remer parisier parisier parisier parisier',hisp_ost:'tarraco carpetaner carpetaner carpetaner carpetaner',
   hisp_sued:'gades turdetaner oretaner turdetaner turdetaner',hisp_west:'lusitanien bracarer lusitanien lusitanien lusitanien',britannien:'trinovanten cantium trinovanten trinovanten trinovanten',
   hibernia:'laigin',germ_west:'ubier ubier ubier friesen friesen',germ_ost:'boier boier boier boier semnonen',weichsel:'gutonen kotiner kotiner veneter_w veneter_w',baltikum:'liven',
   skandinavien:'skane svear skane svear svear',steppe:'bosporus kalmuken kalmuken chersonesos olbia',rus:'budiner neurer neurer oka ilmen',persien:'medien isfahan isfahan isfahan isfahan',
