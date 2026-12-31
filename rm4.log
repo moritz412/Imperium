@@ -1,0 +1,51 @@
+INFO Start  {"ev":[],"ruhm":15,"step":0,"cand":["umbrien","picenum"],"bar":"  Die Republik   noch 110 Runden  · Ruhm 15 · Bundesgenossen 0  Legion ausheben (50 Ruhm)   "}
+PASS Bundesgenossen möglich  ["umbrien","picenum"]
+R1 298 v | S1 | 366 G | Ruhm 9 | 4P 1B | gehalten 0 |  0 | 7+7 | Bund umbrien; rekr
+R2 298 v | S1 | 225 G | Ruhm 31 | 4P 1B | gehalten 0 |  0 | 8+7 | rekr; Angriff samnium 2.02 berechnen; Angriff samnium 1.13 berechnen
+R3 298 v | S1 | 54 G | Ruhm 47 | 4P 1B | gehalten 0 |  0 | 8+8 | rekr; Angriff samnium 1.44 berechnen
+R4 297 v | S2 | 385 G | Ruhm 85 | 6P 1B | gehalten 0 |  0 | 8+8 | Sturm samnium berechnen; Angriff hirpinien 2.73 nichts [| Meldung: Auftrag erfüllt: Samnium erobern| samniten war mp72 kampanien]
+R5 297 v | S3 | 260 G | Ruhm 93 | 7P 2B | gehalten 1 | lauf 0 | 10+9 | Bund apulien; Straße true; rekr
+R6 297 v | S3 | 91 G | Ruhm 93 | 7P 2B | gehalten 1 | lauf 1 | 10+10 | rekr; warte 0.74
+R7 297 v | S3 | 108 G | Ruhm 93 | 7P 2B | gehalten 1 | lauf 1 | 10+10 | warte 1.02; warte 1.00
+R8 296 v | S3 | 104 G | Ruhm 93 | 7P 2B | gehalten 1 | lauf 1 | 10+10 | warte 0.98; warte 0.97
+R9 296 v | S4 | 403 G | Ruhm 135 | 7P 2B | gehalten 1 | won 2 | 10+10+2 | Angriff picenum 1.08 nichts [| Meldung: Runde 9 · 296 v. Chr. · gespeichert| samniten war mp77 samnium]; Angriff picenum 1.06 nichts [| Meldung: Runde 9 · 296 v. Chr. · gespeichert| samniten war mp85 samnium]
+R10 282 v | S5 | 0 G | Ruhm 114 | 8P 2B | gehalten 1 | won 2 | 10+10+7 | Legion; rekr; rekr; rekr; Angriff picenum 1.64 nichts [| Meldung: Ganz Rom feiert.| samniten war mp85 samnium]; Angriff etrurien 2.36 nichts [| Meldung: Legio V hält Stellung an der Grenze| etrusker peace mp85 latium]
+R11 282 v | S6 | 35 G | Ruhm 114 | 7P 2B | gehalten 1 | won 0% | 10+10+7 | 
+R12 281 v | S6 | 10 G | Ruhm 114 | 7P 2B | gehalten 1 | won 0% | 10+10+7 | schützt kampanien
+R13 281 v | S6 | 150 G | Ruhm 114 | 7P 2B | gehalten 1 | won 2% | 9+10+8 | schützt kampanien
+R14 281 v | S6 | 0 G | Ruhm 114 | 7P 2B | gehalten 1 | won 4% | 9+10+8 | rekr
+R15 281 v | S6 | 105 G | Ruhm 172 | 9P 2B | gehalten 1 | won 79% | 9+10+8 | 
+R16 280 v | S7 | 413 G | Ruhm 148 | 9P 2B | gehalten 1 | won 100% | 10+9+8+2 | Legion; Angriff tarent 2.01 nichts [| Meldung: Kineas berichtet, der Senat sei eine Versammlung von Königen gewesen.| tarent war mp65 daunien]
+R17 280 v | S7 | 158 G | Ruhm 182 | 10P 2B | gehalten 2 | won 100% | 10+10+9+4 | rekr; rekr; rekr; Sturm tarent nichts [| Meldung: Legio III ist aufgefüllt, 9 Einheiten bleiben bei Legio IV| tarent war mp77 tarent]
+R18 280 v | S7 | 5 G | Ruhm 182 | 10P 2B | gehalten 2 | won 100% | 10+10+10+4 | rekr
+R19 280 v | S7 | 69 G | Ruhm 182 | 10P 2B | gehalten 2 | won 100% | 10+10+10+4 | 
+R20 279 v | S7 | 94 G | Ruhm 132 | 10P 2B | gehalten 2 | won 100% | 10+10+10+6 | Legion
+R21 279 v | S7 | 99 G | Ruhm 127 | 10P 2B | gehalten 2 | won 100% | 10+10+10+7 | 
+R22 279 v | S7 | 111 G | Ruhm 127 | 10P 2B | gehalten 2 | won 0%lauf | 10+10+10+7 | 
+R23 279 v | S8 | 479 G | Ruhm 185 | 10P 2B | gehalten 2 | won 100%won | 10+10+10+7 | Angriff lukanien 1.53 nichts [| Meldung: Curius wartet auf gute Zeichen.| tarent war mp77 tarent]; Angriff lukanien 1.51 nichts [| Meldung: Curius wartet auf gute Zeichen.| tarent war mp85 daunien]; Angriff lukanien 1.43 nichts [| Meldung: Curius wartet auf gute Zeichen.| tarent war mp85 daunien]
+R24 264 v | S9 | 688 G | Ruhm 154 | 11P 2B | gehalten 2 | won 100%won | 10+10+10+10 | Legion; rekr; Sturm lukanien nichts [| Meldung: Ganz Rom feiert.| tarent war mp72 lukanien]; kein Weg (lukanien:tarent,bruttium:tarent); kein Weg (lukanien:tarent,bruttium:tarent)
+R25 264 v | S9 | 812 G | Ruhm 158 | 12P 3B | gehalten 3 | won 100%won | 10+10+10+10+2 | Bund bruttium; Angriff bruttium 1.38 nichts [| Meldung: Syrakus steht zu Rom.| rom peace mp84 bruttium]; warte 0.57; warte 0.63
+R26 264 v | S9 | 742 G | Ruhm 158 | 12P 3B | gehalten 3 | won 100%won | 10+10+10+10+5 | rekr; rekr; rekr; Angriff messana 2.04 nichts [| Meldung: Legio III hält Stellung an der Grenze| karthago peace mp85 bruttium]; warte 0.65; warte 0.62
+R27 264 v | S9 | 613 G | Ruhm 158 | 12P 3B | gehalten 3 | won 100%won | 10+10+10+10+8 | rekr; rekr; rekr; Angriff messana 3.05 nichts [| Meldung: Legio III hält Stellung an der Grenze| karthago peace mp85 bruttium]; warte 0.65; warte 0.62
+R28 263 v | S9 | 707 G | Ruhm 108 | 12P 3B | gehalten 3 | won 100%won | 10+10+10+10+10 | Legion; Angriff messana 2.94 nichts [| Meldung: Legio III hält Stellung an der Grenze| karthago peace mp72 bruttium]; warte 0.65; warte 0.62
+R29 263 v | S9 | 803 G | Ruhm 103 | 12P 3B | gehalten 3 | won 100%won | 10+10+10+10+10+2 | Angriff messana 2.80 nichts [| Meldung: Legio III hält Stellung an der Grenze| karthago peace mp85 bruttium]; warte 0.65; warte 0.62
+R30 263 v | S9 | 637 G | Ruhm 103 | 12P 3B | gehalten 3 | won 100%won | 10+10+10+10+10+5 | rekr; rekr; rekr; Angriff messana 2.84 nichts [| Meldung: Legio III hält Stellung an der Grenze| karthago peace mp85 bruttium]; warte 0.66; warte 0.62
+R31 263 v | S9 | 465 G | Ruhm 103 | 12P 3B | gehalten 3 | won 100%won | 10+10+10+10+10+8 | rekr; rekr; rekr; Angriff messana 2.61 nichts [| Meldung: Legio III hält Stellung an der Grenze| karthago peace mp85 bruttium]; warte 0.65; warte 0.61
+R32 262 v | S9 | 316 G | Ruhm 103 | 12P 3B | gehalten 3 | won 100%won | 10+10+10+10+10+10 | rekr; rekr; Angriff messana 2.61 nichts [| Meldung: Legio III hält Stellung an der Grenze| karthago peace mp72 bruttium]; warte 0.65; warte 0.61
+R33 262 v | S9 | 342 G | Ruhm 98 | 12P 3B | gehalten 3 | won 100%won | 10+10+10+10+10+10+2 | Angriff messana 14.35 nichts [| Meldung: Legio III hält Stellung an der Grenze| karthago peace mp85 bruttium]; warte 0.65; warte 0.61
+R34 262 v | S9 | 243 G | Ruhm 98 | 12P 3B | gehalten 3 | won 100%won | 10+10+10+10+10+10+3 | rekr; Angriff messana 13.35 nichts [| Meldung: Legio III hält Stellung an der Grenze| karthago peace mp85 bruttium]; warte 0.64; warte 0.61
+R35 262 v | S10 | 285 G | Ruhm 122 | 13P 3B | gehalten 3 | won 100%won | 10+10+10+10+10+10+3 | Angriff messana 10.49 nichts [| Meldung: Runde 35 · 262 v. Chr. · gespeichert| karthago war mp85 bruttium]; warte 0.64; warte 0.61
+R36 261 v | S11 | 184 G | Ruhm 112 | 14P 4B | gehalten 3 | won 100%won | 10+10+10+10+10+10+4 | Bund ariminum; Schiff
+R37 261 v | S12 | 1027 G | Ruhm 107 | 14P 4B | gehalten 3 | won 100%won | 10+10+10+10+10+10+6 | rekr; Seeschlacht true
+R38 261 v | S12 | 811 G | Ruhm 118 | 14P 4B | gehalten 3 | won 100%won | 10+10+10+10+10+10+9 | rekr; rekr; rekr; Angriff lilybaeum 1.57 nichts [| Meldung: Runde 38 · 261 v. Chr. · gespeichert| karthago war mp85 messana]
+R39 261 v | S12 | 711 G | Ruhm 118 | 14P 4B | gehalten 3 | won 100%won | 10+10+10+10+10+10+10 | rekr
+R40 260 v | S99 | 1211 G | Ruhm 137 | 15P 4B | gehalten 3 | won 100%won | 10+10+10+10+10+10+10 | Sturm lilybaeum nichts [| Meldung: Runde 40 · 261 v. Chr. · gespeichert| karthago war mp72 lilybaeum]; Angriff lilybaeum 2.91 nichts [| Meldung: Runde 40 · 261 v. Chr. · gespeichert| karthago war mp72 messana]; Angriff lilybaeum 2.68 nichts [| Meldung: Runde 40 · 261 v. Chr. · gespeichert| karthago war mp72 messana]
+FAIL Konsulwahlen fanden statt  1
+PASS Sentinum erreicht  {"r":40,"y":-260,"st":99,"g":1211,"ruhm":137,"pr":15,"b":4,"ok":3,"sen":"won","sb":"100%won","u":"10+10+10+10+10+10+10","res":"win","rank":"Silber"}
+PASS Geschichte gewonnen  99
+INFO Ereignisse  ["Die Republik: Der Krieg um Italien","Wer wird Konsul?","Akt I · In die Berge","Sieg bei Bovianum","Karthago","Der Feldherr zieht durch die Stadt",""]
+INFO Warnungen  []
+INFO Ende  {"r":40,"y":-260,"st":99,"g":1211,"ruhm":137,"pr":15,"b":4,"ok":3,"sen":"won","sb":"100%won","u":"10+10+10+10+10+10+10","res":"win","rank":"Silber"}
+PASS keine Fehler  []
+4/5
+ENDE 1 nach 127 s

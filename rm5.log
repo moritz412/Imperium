@@ -1,0 +1,121 @@
+INFO Start  {"ev":[],"ruhm":15,"step":0,"cand":["umbrien","picenum"],"bar":"  Die Republik   noch 110 Runden  · Ruhm 15 · Bundesgenossen 0  Legion ausheben (50 Ruhm)   "}
+PASS Bundesgenossen möglich  ["umbrien","picenum"]
+R1 298 v | S1 | 370 G | Ruhm 9 | 4P 1B | gehalten 0 |  0 | 7+7 | Bund umbrien; rekr
+R2 298 v | S1 | 234 G | Ruhm 31 | 4P 1B | gehalten 0 |  0 | 8+7 | rekr; Angriff samnium 2.10 berechnen; Angriff samnium 1.22 berechnen
+R3 298 v | S1 | 67 G | Ruhm 47 | 4P 1B | gehalten 0 |  0 | 8+8 | rekr; Angriff samnium 1.46 berechnen
+R4 297 v | S2 | 276 G | Ruhm 85 | 6P 1B | gehalten 0 |  0 | 8+8 | Sturm samnium berechnen; Angriff hirpinien 3.33 nichts [| Meldung: Ganz Rom feiert.| samniten war mp65 kampanien]
+R5 297 v | S3 | 0 G | Ruhm 93 | 7P 2B | gehalten 1 | lauf 0 | 10+9 | Bund apulien; Straße true; rekr
+R6 297 v | S4 | 307 G | Ruhm 118 | 7P 2B | gehalten 1 | won 2 | 10+9 | warte 0.71
+R7 282 v | S5 | 827 G | Ruhm 117 | 8P 3B | gehalten 1 | won 2 | 10+10 | Bund aemilia; warte 0.98; warte 0.96
+R8 281 v | S6 | 805 G | Ruhm 107 | 9P 4B | gehalten 1 | won 0% | 10+10 | Bund cenomanen
+R9 281 v | S6 | 558 G | Ruhm 88 | 10P 5B | gehalten 1 | won 0% | 10+10+2 | Bund insubrien
+R10 281 v | S6 | 64 G | Ruhm 70 | 11P 6B | gehalten 1 | won 0% | 10+10+6 | Bund taurini; rekr; rekr; rekr
+R11 281 v | S6 | 108 G | Ruhm 70 | 11P 6B | gehalten 1 | won 2% | 10+10+6 | 
+R12 280 v | S6 | 54 G | Ruhm 70 | 11P 6B | gehalten 1 | won 4% | 10+10+6 | 
+R13 280 v | S6 | 67 G | Ruhm 65 | 11P 6B | gehalten 1 | won 4% | 10+10+7 | Angriff daunien 9.08 nichts [| Meldung: Legio III hält Stellung an der Grenze| samniten peace mp85 apulien]; Angriff daunien 8.94 nichts [| Meldung: Legio IV hält Stellung an der Grenze| samniten peace mp77 apulien]; Angriff daunien 8.10 nichts [| Meldung: Legio V hält Stellung an der Grenze| samniten peace mp98 apulien]
+R14 280 v | S6 | 84 G | Ruhm 65 | 11P 6B | gehalten 1 | won 4% | 10+10+7 | Angriff daunien 9.72 nichts [| Meldung: Legio III hält Stellung an der Grenze| samniten peace mp85 apulien]; Angriff daunien 9.58 nichts [| Meldung: Legio IV hält Stellung an der Grenze| samniten peace mp77 apulien]; Angriff daunien 8.93 nichts [| Meldung: Legio V hält Stellung an der Grenze| samniten peace mp98 apulien]
+R15 280 v | S6 | 125 G | Ruhm 85 | 11P 6B | gehalten 1 | won 51% | 10+10+7 | Angriff daunien 9.72 nichts [| Meldung: Legio III hält Stellung an der Grenze| samniten peace mp85 apulien]; Angriff daunien 9.58 nichts [| Meldung: Legio IV hält Stellung an der Grenze| samniten peace mp77 apulien]; Angriff daunien 8.93 nichts [| Meldung: Legio V hält Stellung an der Grenze| samniten peace mp98 apulien]
+R16 279 v | S7 | 434 G | Ruhm 100 | 11P 6B | gehalten 1 | won 100% | 10+10+7 | Angriff daunien 9.89 nichts [| Meldung: Legio III hält Stellung an der Grenze| samniten peace mp72 apulien]; Angriff daunien 9.72 nichts [| Meldung: Legio IV hält Stellung an der Grenze| samniten peace mp65 apulien]; Angriff daunien 9.07 nichts [| Meldung: Legio V hält Stellung an der Grenze| samniten peace mp83 apulien]
+R17 279 v | S7 | 218 G | Ruhm 88 | 12P 7B | gehalten 2 | won 100% | 10+10+10+2 | Bund venetien; rekr; rekr
+R18 279 v | S7 | 79 G | Ruhm 71 | 13P 8B | gehalten 2 | won 100% | 10+10+10+3 | Bund salasser
+R19 279 v | S7 | 115 G | Ruhm 71 | 13P 8B | gehalten 2 | won 100% | 10+10+10+3 | 
+R20 278 v | S7 | 163 G | Ruhm 76 | 13P 8B | gehalten 2 | won 100% | 10+10+10+3 | 
+R21 278 v | S7 | 72 G | Ruhm 76 | 13P 8B | gehalten 2 | won 100% | 10+10+10+5 | rekr
+R22 278 v | S7 | 19 G | Ruhm 76 | 13P 8B | gehalten 2 | won 0%lauf | 10+10+10+5 | 
+R23 278 v | S7 | 128 G | Ruhm 86 | 13P 8B | gehalten 2 | won 0%lauf | 10+10+10+5 | 
+R24 277 v | S7 | 211 G | Ruhm 86 | 13P 8B | gehalten 2 | won 0%lauf | 10+10+10+5 | 
+R25 277 v | S7 | 299 G | Ruhm 96 | 13P 8B | gehalten 3 | won 0%lauf | 10+10+10+7 | rekr
+R26 277 v | S7 | 116 G | Ruhm 101 | 13P 8B | gehalten 3 | won 0%lauf | 10+10+10+9 | rekr; rekr; Angriff daunien 12.19 nichts [| Meldung: Legio III hält Stellung an der Grenze| samniten peace mp85 apulien]; Angriff daunien 12.04 nichts [| Meldung: Legio IV hält Stellung an der Grenze| samniten peace mp77 apulien]; Angriff daunien 11.84 nichts [| Meldung: Legio V hält Stellung an der Grenze| samniten peace mp98 apulien]
+R27 277 v | S7 | 225 G | Ruhm 101 | 13P 8B | gehalten 3 | won 0%lauf | 10+10+10+9 | Angriff daunien 10.99 nichts [| Meldung: Legio III hält Stellung an der Grenze| samniten peace mp85 apulien]; Angriff daunien 10.89 nichts [| Meldung: Legio IV hält Stellung an der Grenze| samniten peace mp77 apulien]; Angriff daunien 10.72 nichts [| Meldung: Legio V hält Stellung an der Grenze| samniten peace mp98 apulien]
+R28 276 v | S8 | 470 G | Ruhm 141 | 13P 8B | gehalten 3 | won 61%won | 10+10+10+10 | rekr; Angriff daunien 10.61 nichts [| Meldung: Legio III hält Stellung an der Grenze| samniten peace mp72 apulien]; Angriff daunien 10.52 nichts [| Meldung: Legio IV hält Stellung an der Grenze| samniten peace mp65 apulien]; Angriff daunien 10.35 nichts [| Meldung: Legio V hält Stellung an der Grenze| samniten peace mp83 apulien]
+R29 276 v | S8 | 352 G | Ruhm 101 | 13P 8B | gehalten 4 | won 100%won | 10+10+10+10+6 | Legion; rekr; rekr; rekr
+R30 276 v | S8 | 179 G | Ruhm 101 | 13P 8B | gehalten 4 | won 100%won | 10+10+10+10+9 | rekr; rekr; rekr
+R31 276 v | S8 | 96 G | Ruhm 106 | 13P 8B | gehalten 4 | won 100%won | 10+10+10+10+10 | rekr
+R32 275 v | S8 | 86 G | Ruhm 111 | 13P 8B | gehalten 4 | won 100%won | 10+10+10+10+10 | 
+R33 275 v | S8 | 73 G | Ruhm 116 | 13P 8B | gehalten 4 | won 100%won | 10+10+10+10+10+2 | 
+R34 275 v | S8 | 69 G | Ruhm 116 | 13P 8B | gehalten 4 | won 100%won | 10+10+10+10+10+2 | 
+R35 275 v | S8 | 112 G | Ruhm 121 | 13P 8B | gehalten 4 | won 100%won | 10+10+10+10+10+2 | 
+R36 274 v | S8 | 113 G | Ruhm 71 | 13P 8B | gehalten 4 | won 100%won | 10+10+10+10+10+4 | Legion
+R37 274 v | S8 | 85 G | Ruhm 76 | 13P 8B | gehalten 4 | won 100%won | 10+10+10+10+10+5 | 
+R38 274 v | S8 | 74 G | Ruhm 76 | 13P 8B | gehalten 4 | won 100%won | 10+10+10+10+10+5 | 
+R39 274 v | S8 | 111 G | Ruhm 81 | 13P 8B | gehalten 4 | won 100%won | 10+10+10+10+10+5 | 
+R40 273 v | S8 | 45 G | Ruhm 81 | 13P 8B | gehalten 4 | won 100%won | 10+10+10+10+10+5 | 
+R41 273 v | S8 | 153 G | Ruhm 96 | 13P 8B | gehalten 5 | won 100%won | 10+10+10+10+10+6 | 
+R42 273 v | S8 | 73 G | Ruhm 96 | 13P 8B | gehalten 5 | won 100%won | 10+10+10+10+10+7 | rekr
+R43 273 v | S8 | 103 G | Ruhm 101 | 13P 8B | gehalten 5 | won 100%won | 10+10+10+10+10+7 | 
+R44 272 v | S8 | 76 G | Ruhm 101 | 13P 8B | gehalten 5 | won 100%won | 10+10+10+10+10+7 | 
+R45 272 v | S8 | 65 G | Ruhm 106 | 13P 8B | gehalten 5 | won 100%won | 10+10+10+10+10+8 | 
+R46 272 v | S8 | 6 G | Ruhm 111 | 13P 8B | gehalten 5 | won 100%won | 10+10+10+10+10+8 | 
+R47 272 v | S8 | 49 G | Ruhm 111 | 13P 8B | gehalten 5 | won 100%won | 10+10+10+10+10+8 | 
+R48 271 v | S8 | 32 G | Ruhm 111 | 13P 8B | gehalten 5 | won 100%won | 10+10+10+10+10+8 | 
+R49 271 v | S8 | 147 G | Ruhm 126 | 13P 8B | gehalten 6 | won 100%won | 10+10+10+10+10+9 | 
+R50 271 v | S8 | 11 G | Ruhm 76 | 13P 8B | gehalten 6 | won 100%won | 10+10+10+10+10+10+2 | Legion; rekr
+R51 271 v | S8 | 137 G | Ruhm 81 | 13P 8B | gehalten 6 | won 100%won | 10+10+10+10+10+10+2 | 
+R52 270 v | S8 | 93 G | Ruhm 81 | 13P 8B | gehalten 6 | won 100%won | 10+10+10+10+10+10+2 | 
+R53 270 v | S8 | 33 G | Ruhm 86 | 13P 8B | gehalten 6 | won 100%won | 10+10+10+10+10+10+3 | 
+R54 270 v | S8 | -17 G | Ruhm 86 | 13P 8B | gehalten 6 | won 100%won | 10+10+10+10+10+10+3 | 
+R55 270 v | S8 | 2 G | Ruhm 91 | 13P 8B | gehalten 6 | won 100%won | 10+10+10+10+10+10+3 | 
+R56 269 v | S8 | 0 G | Ruhm 91 | 13P 8B | gehalten 6 | won 100%won | 9+10+10+10+10+10+3 | 
+R57 269 v | S8 | 120 G | Ruhm 101 | 13P 8B | gehalten 7 | won 100%won | 8+10+10+10+10+10+4 | schützt kampanien
+R58 269 v | S8 | 119 G | Ruhm 111 | 13P 8B | gehalten 7 | won 100%won | 10+10+10+8+10+10+4 | 
+R59 269 v | S8 | 139 G | Ruhm 111 | 13P 8B | gehalten 7 | won 100%won | 10+10+10+8+10+10+4 | 
+R60 268 v | S8 | 102 G | Ruhm 111 | 13P 8B | gehalten 7 | won 100%won | 10+10+10+8+10+10+4 | 
+R61 268 v | S8 | 84 G | Ruhm 106 | 13P 8B | gehalten 7 | won 100%won | 10+10+10+8+10+10+5 | 
+R62 268 v | S8 | 73 G | Ruhm 106 | 13P 8B | gehalten 7 | won 100%won | 10+10+10+8+10+10+5 | 
+R63 268 v | S8 | 17 G | Ruhm 106 | 13P 8B | gehalten 7 | won 100%won | 10+10+10+8+10+10+5 | 
+R64 267 v | S8 | 0 G | Ruhm 106 | 13P 8B | gehalten 7 | won 100%won | 9+10+10+8+10+10+5 | 
+R65 267 v | S8 | -38 G | Ruhm 101 | 13P 8B | gehalten 7 | won 100%won | 9+10+10+8+10+10+5 | 
+R66 267 v | S8 | 0 G | Ruhm 101 | 13P 8B | gehalten 7 | won 100%won | 10+10+10+8+8+10+5 | 
+R67 267 v | S8 | 34 G | Ruhm 101 | 13P 8B | gehalten 7 | won 100%won | 10+10+10+8+8+10+5 | 
+R68 266 v | S8 | 0 G | Ruhm 101 | 13P 8B | gehalten 7 | won 100%won | 9+10+10+8+8+10+5 | 
+R69 266 v | S8 | 0 G | Ruhm 101 | 13P 8B | gehalten 7 | won 100%won | 8+10+10+8+8+10+6 | 
+R70 266 v | S8 | 3 G | Ruhm 101 | 13P 8B | gehalten 7 | won 100%won | 10+10+10+8+8+8+6 | 
+R71 266 v | S8 | 34 G | Ruhm 101 | 13P 8B | gehalten 7 | won 100%won | 10+10+10+8+8+8+6 | 
+R72 265 v | S8 | 30 G | Ruhm 101 | 13P 8B | gehalten 7 | won 100%won | 10+10+10+8+8+8+6 | 
+R73 265 v | S8 | 25 G | Ruhm 96 | 13P 8B | gehalten 7 | won 100%won | 10+10+10+8+8+8+7 | 
+R74 265 v | S8 | 90 G | Ruhm 96 | 13P 8B | gehalten 7 | won 100%won | 9+10+10+8+8+8+7 | 
+R75 265 v | S8 | 134 G | Ruhm 96 | 13P 8B | gehalten 7 | won 100%won | 9+10+10+8+8+8+7 | 
+R76 264 v | S8 | 69 G | Ruhm 96 | 13P 8B | gehalten 7 | won 100%won | 9+10+10+8+8+8+7 | 
+R77 264 v | S8 | 68 G | Ruhm 91 | 13P 8B | gehalten 7 | won 100%won | 9+10+10+8+8+8+8 | 
+R78 264 v | S8 | 74 G | Ruhm 91 | 13P 8B | gehalten 7 | won 100%won | 9+10+10+8+8+8+8 | 
+R79 264 v | S8 | 110 G | Ruhm 91 | 13P 8B | gehalten 7 | won 100%won | 9+10+10+8+8+8+8 | 
+R80 263 v | S8 | 85 G | Ruhm 91 | 13P 8B | gehalten 7 | won 100%won | 9+10+10+8+8+8+8 | 
+R81 263 v | S8 | 43 G | Ruhm 96 | 13P 8B | gehalten 7 | won 100%won | 9+10+10+9+8+8+8 | 
+R82 263 v | S8 | 17 G | Ruhm 96 | 13P 8B | gehalten 7 | won 100%won | 9+10+10+9+8+8+8 | 
+R83 263 v | S8 | 48 G | Ruhm 96 | 13P 8B | gehalten 7 | won 100%won | 9+10+10+9+8+8+8 | 
+R84 262 v | S8 | 19 G | Ruhm 96 | 13P 8B | gehalten 7 | won 100%won | 9+10+10+9+8+8+8 | 
+R85 262 v | S8 | -4 G | Ruhm 91 | 13P 8B | gehalten 7 | won 100%won | 9+10+10+9+8+8+8 | 
+R86 262 v | S8 | 0 G | Ruhm 91 | 13P 8B | gehalten 7 | won 100%won | 8+10+10+9+8+8+8 | 
+R87 262 v | S8 | 51 G | Ruhm 91 | 13P 8B | gehalten 7 | won 100%won | 8+10+10+9+8+8+8 | 
+R88 261 v | S8 | 35 G | Ruhm 91 | 13P 8B | gehalten 7 | won 100%won | 8+10+10+9+8+8+8 | 
+R89 261 v | S8 | 21 G | Ruhm 91 | 13P 8B | gehalten 7 | won 100%won | 9+10+10+9+8+8+8 | 
+R90 261 v | S8 | 8 G | Ruhm 91 | 13P 8B | gehalten 7 | won 100%won | 9+10+10+9+8+8+8 | 
+R91 261 v | S8 | 55 G | Ruhm 91 | 13P 8B | gehalten 7 | won 100%won | 9+10+10+9+8+8+8 | 
+R92 260 v | S8 | 42 G | Ruhm 91 | 13P 8B | gehalten 7 | won 100%won | 9+10+10+9+8+8+8 | 
+R93 260 v | S8 | 27 G | Ruhm 86 | 13P 8B | gehalten 7 | won 100%won | 9+10+10+9+9+8+8 | 
+R94 260 v | S8 | 9 G | Ruhm 86 | 13P 8B | gehalten 7 | won 100%won | 9+10+10+9+9+8+8 | 
+R95 260 v | S8 | 59 G | Ruhm 86 | 13P 8B | gehalten 7 | won 100%won | 9+10+10+9+9+8+8 | 
+R96 259 v | S8 | 36 G | Ruhm 86 | 13P 8B | gehalten 7 | won 100%won | 9+10+10+9+9+8+8 | 
+R97 259 v | S8 | 11 G | Ruhm 81 | 13P 8B | gehalten 7 | won 100%won | 9+10+10+9+9+9+8 | 
+R98 259 v | S8 | -28 G | Ruhm 81 | 12P 8B | gehalten 7 | won 100%won | 9+10+10+9+9+9+8 | 
+R99 259 v | S8 | 0 G | Ruhm 81 | 12P 8B | gehalten 7 | won 100%won | 8+10+10+9+9+9+8 | 
+R100 258 v | S8 | 0 G | Ruhm 81 | 11P 8B | gehalten 7 | won 100%won | 7+10+10+9+9+9+8 | 
+R101 258 v | S8 | 0 G | Ruhm 76 | 10P 8B | gehalten 7 | won 100%won | 7+10+10+9+9+9+8 | 
+R102 258 v | S8 | 16 G | Ruhm 76 | 9P 8B | gehalten 7 | won 100%won | 6+10+10+9+9+9+8 | 
+R103 258 v | S8 | 0 G | Ruhm 76 | 7P 8B | gehalten 7 | won 100%won | 6+9+10+9+9+9+8 | 
+R104 257 v | S8 | 0 G | Ruhm 76 | 7P 8B | gehalten 7 | won 100%won | 6+8+10+9+9+9+8 | 
+R105 257 v | S8 | 0 G | Ruhm 71 | 7P 8B | gehalten 7 | won 100%won | 7+7+10+9+9+9+8 | 
+R106 257 v | S8 | 0 G | Ruhm 71 | 7P 8B | gehalten 7 | won 100%won | 6+7+10+9+9+9+8 | 
+R107 257 v | S8 | 0 G | Ruhm 71 | 7P 8B | gehalten 7 | won 100%won | 6+6+10+9+9+9+8 | 
+R108 256 v | S8 | 0 G | Ruhm 71 | 7P 8B | gehalten 7 | won 100%won | 6+5+10+9+9+9+8 | 
+R109 256 v | S8 | -224 G | Ruhm 66 | 7P 8B | gehalten 7 | won 100%won | 6+5+10+9+9+9+8 | 
+R110 256 v | S8 | 0 G | Ruhm 66 | 7P 8B | gehalten 7 | won 100%won | 6+5+9+9+9+9+8 | 
+FAIL Konsulwahlen fanden statt  1
+PASS Sentinum erreicht  {"r":110,"y":-256,"st":8,"g":0,"ruhm":66,"pr":7,"b":8,"ok":7,"sen":"won","sb":"100%won","u":"6+5+9+9+9+9+8"}
+FAIL Geschichte gewonnen  8
+INFO Ereignisse  ["Die Republik: Der Krieg um Italien","Wer wird Konsul?","Akt I · In die Berge","Sieg bei Bovianum","Karthago","Der Feldherr zieht durch die Stadt",""]
+INFO Warnungen  []
+INFO Ende  {"r":110,"y":-256,"st":8,"g":0,"ruhm":66,"pr":7,"b":8,"ok":7,"sen":"won","sb":"100%won","u":"6+5+9+9+9+9+8"}
+PASS keine Fehler  []
+3/5
+ENDE 1 nach 325 s
