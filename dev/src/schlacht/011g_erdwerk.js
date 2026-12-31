@@ -24,7 +24,7 @@ float en(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(eh(i)
       .replace('#include <color_fragment>',`#include <color_fragment>
 {float m=vE.z,n1=en(vEW.xz*.55),n2=en(vEW.xz*2.6+vEW.y*3.1),n3=en(vEW.xz*9.+vEW.y*7.);float k=.74+.28*n1+.2*n2+.14*n3;
 if(m<.5){float r=floor(vE.y/.36+en(vec2(vE.x*.9,0.))*.35),u=vE.x/.82+eh(vec2(r,3.))*.9,fy=fract(vE.y/.36+en(vec2(vE.x*.9,0.))*.35),fx=fract(u);
-float fuge=max(1.-smoothstep(.0,.22,fy),1.-smoothstep(.0,.1,fx));k*=(1.-.42*fuge)*(.82+.36*eh(vec2(floor(u),r)));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.26,.16,.075),smoothstep(.45,.8,n2)*.55+fuge*.35);}
+float fuge=max(1.-smoothstep(.0,.22,fy),1.-smoothstep(.0,.1,fx));k*=(1.-.5*fuge)*(.76+.48*eh(vec2(floor(u),r)));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.26,.16,.075),smoothstep(.45,.8,n2)*.55+fuge*.35);}
 else if(m<2.5){k*=1.-.35*smoothstep(.62,.8,n3);diffuseColor.rgb+=vec3(.08,.07,.055)*smoothstep(.83,.9,en(vEW.xz*5.5+31.));}
 else if(m>4.5){float w=sin(vE.x*11.+sin(vE.y*26.)*1.4);k*=.8+.3*smoothstep(-.3,.6,w)*step(.25,fract(vE.y*7.));}
 else if(m>3.5){diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.16,.11,.05),smoothstep(.52,.75,n2*.6+n1*.4));}
@@ -34,8 +34,8 @@ diffuseColor.rgb*=k;}`);};
     if(mesh){scene.remove(mesh);mesh.geometry.dispose();mesh=null;}
     const SEGE=W.seg.filter(s=>ERDPROFIL[s.t]);if(!SEGE.length)return;
     if(!mat)material();
-    const boden=lin(GKL==='wueste'?0xb09468:GKL==='steppe'?0x968252:GKL==='schnee'?0xbcbec0:0x8a7e48),gras=lin(GKL==='wueste'?0x9a8a58:GKL==='steppe'?0x8a8046:GKL==='schnee'?0xbcc0c2:0x78813c);
-    const FARBE=[lin(GKL==='wueste'?0xa08a5c:GKL==='schnee'?0xa6a89e:0x7d7440),lin(0xa8855a),lin(0x66492c),boden,gras,lin(0x7d6040)];
+    const boden=lin(GKL==='wueste'?0x987e56:GKL==='steppe'?0x7c6a42:GKL==='schnee'?0xa8aaac:0x6e643a),gras=lin(GKL==='wueste'?0x857548:GKL==='steppe'?0x716838:GKL==='schnee'?0xa8acae:0x596230);
+    const FARBE=[lin(GKL==='wueste'?0xa08a5c:GKL==='schnee'?0x8e9088:0x55522a),lin(0x765633),lin(0x3f2c19),boden,gras,lin(0x5c4630)];
     const P=[],C=[],E=[],I=[];
     const key=(t,x,z)=>t+':'+Math.round(x*4)+':'+Math.round(z*4);
     const nach=new Map(),vor=new Map();for(const s of SEGE){nach.set(key(s.t,s.ax,s.az),s);vor.set(key(s.t,s.bx,s.bz),s);}
@@ -47,7 +47,7 @@ diffuseColor.rgb*=k;}`);};
       zug(Z);}
     function zug(Z){
       const erst=Z[0],letzt=Z[Z.length-1],rund=Z.length>2&&Math.hypot(erst.ax-letzt.bx,erst.az-letzt.bz)<.4,prof=ERDPROFIL[erst.t];
-      const ende=(x,z)=>anschluss(x,z)?{T:1.3,V:.9}:{T:3.2,V:2.0};
+      const ende=(x,z)=>anschluss(x,z)?{T:1.3,V:.9}:{T:4.2,V:2.2};
       const A=rund?null:ende(erst.ax,erst.az),B=rund?null:ende(letzt.bx,letzt.bz);
       /* Gehrungsebene an einem Knick: Normale = Winkelhalbierende der Richtungen */
       const ebene=(x,z,a,b)=>{if(!a||!b)return null;let mx=a.ux+b.ux,mz=a.uz+b.uz;const l=Math.hypot(mx,mz);if(l<.25)return null;return{x,z,mx:mx/l,mz:mz/l};};
@@ -64,7 +64,7 @@ diffuseColor.rgb*=k;}`);};
           if(s.tot){if(pre&&!pre.tot)tot=Math.min(tot,u/1.6);if(fol&&!fol.tot)tot=Math.min(tot,(s.lg-u)/1.6);tot=Math.max(0,tot);f*=1-.72*tot;}
           for(let j=0;j<M;j++){let[z,h,m]=prof[j];
             const wx=cx-s.uz*z,wz=cz+s.ux*z,r=erdRausch(wx,wz),r2=erdRausch(wz*1.7+9,wx*1.7);
-            const hoch=h>.25?h*(1+(h>1?.19:.12)*r+.08*r2):h;
+            const hoch=h>.25?h*(1+(h>1?.14:.1)*r+.06*r2):h;
             let zz=(z+(m===3?.55*r2:.14*r2))*br;
             let x=cx-s.uz*zz,y_=cz+s.ux*zz;
             for(const[e,vz]of[[E0,1],[E1,-1]]){if(!e)continue;const d=(x-e.x)*e.mx+(y_-e.z)*e.mz,am=vz>0?i===0:i===n;
@@ -111,7 +111,7 @@ function lagerWege(wege,flecken){
   lagerWegeWeg();
   const P=[],C=[];
   const lin=h=>{const c=new THREE.Color(h).convertSRGBToLinear();return[c.r,c.g,c.b];};
-  const weg=lin(GKL==='schnee'?0x8a8278:0x8a6c48),matsch=lin(0x57422c);
+  const weg=lin(GKL==='schnee'?0x7a7268:0x745636),matsch=lin(0x45321f);
   const v=(x,z,c,a,h)=>{P.push(x,H(x,z)+h,z);C.push(c[0],c[1],c[2],a);};
   /* Band a->b, Breite br, quer fünf Spuren (zwei Radspuren) */
   for(const[ax,az,bx,bz,br]of wege){const lg=Math.hypot(bx-ax,bz-az),ux=(bx-ax)/lg,uz=(bz-az)/lg,n=Math.ceil(lg/1.4),Q=[[-1,0,weg],[-.62,.8,weg],[-.4,1,matsch],[-.15,.7,weg],[.15,.7,weg],[.4,1,matsch],[.62,.8,weg],[1,0,weg]];
@@ -138,7 +138,8 @@ function lagerLeben(W,typ,P,deko,rn){
   if(typ==='castrum'){weg(-w+4,4,w-4,4,3.5);weg(-w+4,D-3.5,w-4,D-3.5,3);weg(-w+4,4,-w+4,D-4,3);weg(w-4,4,w-4,D-4,3);}
   else{weg(-w*.45,quer,-w*.62,3,3);weg(w*.45,quer,w*.62,3,3);}
   if(typ!=='redoute'){fleck(0,2,7);fleck(0,D-2,6);}
-  for(const q of[-1,1]){fleck(q*(w-3.6),D-13,6,.85);for(let i=0;i<5;i++)fleck(q*(6+rn()*(w-14)),D-4-rn()*18,2+rn()*3,.45);for(const x of[w*.3,w*.72])fleck(q*x,D-24,3,.6);}
+  for(const q of[-1,1]){fleck(q*(w-3.6),D-13,6,.85);for(let i=0;i<5;i++)fleck(q*(6+rn()*(w-14)),D-4-rn()*18,2+rn()*3,.45);for(const x of[w*.3,w*.72])fleck(q*x,D-24,3,.6);
+    for(let i=0;i<9;i++)fleck(q*(5+rn()*(w-10)),4+rn()*(D-8),2.5+rn()*4,.3+rn()*.25);}
   lagerWege(wege,fl);
   /* Gerät: an der Querstraße und in den Winkeln, nie in den Toren */
   const rom=typ==='castrum',ost=typ==='asien';
