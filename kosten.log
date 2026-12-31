@@ -1,0 +1,14 @@
+KOSTEN Epoche 0 fern alt {"netze":327,"texturen":88,"programme":38,"aufrufe":1,"dreiecke":1}
+KOSTEN Epoche 0 nah  alt {"netze":342,"texturen":88,"programme":39,"aufrufe":1,"dreiecke":1}
+KOSTEN Epoche 0 fern neu {"netze":327,"texturen":88,"programme":38,"aufrufe":1,"dreiecke":1}
+KOSTEN Epoche 0 nah  neu {"netze":342,"texturen":88,"programme":39,"aufrufe":1,"dreiecke":1}
+KOSTEN Epoche 2 fern alt {"netze":410,"texturen":108,"programme":43,"aufrufe":1,"dreiecke":1}
+KOSTEN Epoche 2 nah  alt {"netze":416,"texturen":116,"programme":43,"aufrufe":1,"dreiecke":1}
+KOSTEN Epoche 2 fern neu {"netze":387,"texturen":108,"programme":43,"aufrufe":1,"dreiecke":1}
+KOSTEN Epoche 2 nah  neu {"netze":402,"texturen":116,"programme":43,"aufrufe":1,"dreiecke":1}
+KOSTEN Epoche 4 fern alt {"netze":412,"texturen":98,"programme":45,"aufrufe":1,"dreiecke":1}
+KOSTEN Epoche 4 nah  alt {"netze":431,"texturen":98,"programme":45,"aufrufe":1,"dreiecke":1}
+KOSTEN Epoche 4 fern neu {"netze":398,"texturen":98,"programme":45,"aufrufe":1,"dreiecke":1}
+KOSTEN Epoche 4 nah  neu {"netze":417,"texturen":98,"programme":45,"aufrufe":1,"dreiecke":1}
+Fehler: PAGE KARTE_FERN is not defined | PAGE KARTE_FERN is not defined | PAGE KARTE_FERN is not defined | PAGE KARTE_FERN is not defined
+ENDE 0 nach 711 s
