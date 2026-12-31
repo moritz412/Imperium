@@ -7,18 +7,19 @@ function fwTeile(){
   const C={},lin3=h=>{const c=new THREE.Color(h).convertSRGBToLinear();return[c.r,c.g,c.b];},rn=mulberry(911);
   const holz=lin3(0x6e5439),holzH=lin3(0x9a7a52),holzD=lin3(0x42301f),erde=lin3(0x6e5a3c),erdeH=lin3(0x86724c),dr=lin3(0x372b1d),eisen=lin3(0x4a4642),bambus=lin3(0xa89a58),dunkel=lin3(0x1e160f),stein=lin3(0x77716a),seil=lin3(0x8a764e),leinen=lin3(0xb3a68a);
   let F,T;
-  const M=()=>({P:[],N:[],C:[]});
+  const M=()=>({P:[],N:[],C:[],G:[],t:0});
+  const teil=(m,f)=>{if(!m.t++)m.G.push(m.P.length);f();m.t--;};   // ein Stück Holz: kippt beim Einreißen als Ganzes
   const _a=new THREE.Vector3(),_b=new THREE.Vector3(),_n=new THREE.Vector3();
   const tri=(m,a,b,c,k)=>{_a.set(c[0]-b[0],c[1]-b[1],c[2]-b[2]);_b.set(a[0]-b[0],a[1]-b[1],a[2]-b[2]);_n.crossVectors(_a,_b).normalize();for(const q of[a,b,c]){m.P.push(q[0],q[1],q[2]);m.N.push(_n.x,_n.y,_n.z);m.C.push(k[0],k[1],k[2]);}};
   const quad=(m,a,b,c,d,k)=>{tri(m,a,b,c,k);tri(m,a,c,d,k);};
   const ton=(k,v)=>{const f=1-v+rn()*2*v;return[k[0]*f,k[1]*f,k[2]*f];};
-  const kasten=(x0,x1,y0,y1,z0,z1,k,m=F)=>{quad(m,[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1],k);quad(m,[x1,y0,z0],[x0,y0,z0],[x0,y1,z0],[x1,y1,z0],k);quad(m,[x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0],k);quad(m,[x1,y0,z1],[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],k);quad(m,[x0,y1,z1],[x1,y1,z1],[x1,y1,z0],[x0,y1,z0],k);};
-  const stab=(A,B,r0,r1,k,n=4,m=F)=>{const a=new THREE.Vector3(...A),b=new THREE.Vector3(...B),q=b.clone().sub(a).normalize(),u=new THREE.Vector3(q.y,q.z,q.x).cross(q).normalize(),w=q.clone().cross(u),p=(c,r,i)=>{const g=i/n*TAU,x=Math.cos(g)*r,y=Math.sin(g)*r;return[c.x+u.x*x+w.x*y,c.y+u.y*x+w.y*y,c.z+u.z*x+w.z*y];};
-    for(let i=0;i<n;i++){const s=ton(k,.14);if(r1>.02)quad(m,p(a,r0,i),p(a,r0,i+1),p(b,r1,i+1),p(b,r1,i),s);else tri(m,p(a,r0,i),p(a,r0,i+1),B,s);}};
+  const kasten=(x0,x1,y0,y1,z0,z1,k,m=F)=>teil(m,()=>{quad(m,[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1],k);quad(m,[x1,y0,z0],[x0,y0,z0],[x0,y1,z0],[x1,y1,z0],k);quad(m,[x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0],k);quad(m,[x1,y0,z1],[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],k);quad(m,[x0,y1,z1],[x1,y1,z1],[x1,y1,z0],[x0,y1,z0],k);});
+  const stab=(A,B,r0,r1,k,n=4,m=F)=>teil(m,()=>{const a=new THREE.Vector3(...A),b=new THREE.Vector3(...B),q=b.clone().sub(a).normalize(),u=new THREE.Vector3(q.y,q.z,q.x).cross(q).normalize(),w=q.clone().cross(u),p=(c,r,i)=>{const g=i/n*TAU,x=Math.cos(g)*r,y=Math.sin(g)*r;return[c.x+u.x*x+w.x*y,c.y+u.y*x+w.y*y,c.z+u.z*x+w.z*y];};
+    for(let i=0;i<n;i++){const s=ton(k,.14);if(r1>.02)quad(m,p(a,r0,i),p(a,r0,i+1),p(b,r1,i+1),p(b,r1,i),s);else tri(m,p(a,r0,i),p(a,r0,i+1),B,s);}});
   const pfahl=(x,z,h,r,k,y0=-.2,nx=0,nz=0)=>{const t=[x+nx*.82,y0+(h-y0)*.82,z+nz*.82];stab([x,y0,z],t,r,r*.88,k,4);stab(t,[x+nx,h+.06,z+nz],r*.88,.01,holzH,4);};
   const neu=name=>{F=M();T=M();C[name]={F,T};};
   /* dicker Pfahl mit zugehauener Spitze, schief gesetzt */
-  const stamm=(x,z,h,r,k,y0=-.3,nx=0,nz=0,n=5)=>{const s=(h-.32-y0)/(h-y0),t=[x+nx*s,h-.32,z+nz*s];stab([x,y0,z],t,r,r*.86,k,n);stab(t,[x+nx,h,z+nz],r*.86,.01,ton(holzH,.18),n);};
+  const stamm=(x,z,h,r,k,y0=-.3,nx=0,nz=0,n=5)=>teil(F,()=>{const s=(h-.32-y0)/(h-y0),t=[x+nx*s,h-.32,z+nz*s];stab([x,y0,z],t,r,r*.86,k,n);stab(t,[x+nx,h,z+nz],r*.86,.01,ton(holzH,.18),n);});
   /* Wall: Schanzpfähle (pila muralia) dicht auf der Krone, kreuzweise verschränkt; der Fuß steckt im Erdwerk */
   for(const v of['wall','wall2']){neu(v);for(let x=-1.86;x<2;x+=.3)stamm(x+(rn()-.5)*.08,.25+(rn()-.5)*.16,2.55+rn()*.55,.1+rn()*.035,ton(holz,.28),.6,(rn()-.5)*.22,.12+rn()*.2,4);
     stab([-2,2.02,.25],[2,2.08,.25],.07,.07,holzD);
@@ -144,6 +145,20 @@ function fwTeile(){
   neu('pflock');for(let x=-2.4;x<2.5;x+=1.2){stamm(x+(rn()-.5)*.2,(rn()-.5)*.2,.75+rn()*.15,.08,ton(holz,.2),-.1,(rn()-.5)*.1,0,4);}stab([-2.4,.55,0],[2.4,.55,0],.022,.022,seil,3);
   for(const x of[-1.5,.9]){stab([x,0,.8],[x,.28,.8],.42,.3,ton(lin3(0xa8904e),.15),7);stab([x+.9,0,.9],[x+.9,.35,.9],.24,.3,holz,8);}
   neu('scholle');for(let i=0;i<9;i++){const x=(rn()-.5)*1.8,z=(rn()-.5)*.9,r=.1+rn()*.2,c=ton(rn()<.4?erdeH:erde,.2),n=5,p=j=>[x+Math.cos(j/n*TAU)*r*(1+.4*Math.sin(j*9+i)),-.03,z+Math.sin(j/n*TAU)*r];for(let j=0;j<n;j++)tri(F,p(j),p(j+1),[x+.03,r*.8,z],ton(c,.1));}
+  /* Schadensstufen: Stücke schief (1), fehlend oder umgelegt (2), Trümmer am Boden (3) */
+  const zufall=mulberry(5207);
+  function schaden(m,n,liegen){const P=[],N=[],C_=[],G=m.G.concat(m.P.length),v=new THREE.Vector3(),nn=new THREE.Vector3(),R=new THREE.Matrix4(),E=new THREE.Euler();
+    for(let g=0;g<G.length-1;g++){const a=G[g],b=G[g+1];if(b<=a)continue;let x=0,z=0,y=1e9,hoch=-1e9,k=0;for(let i=a;i<b;i+=3){x+=m.P[i];z+=m.P[i+2];k++;y=Math.min(y,m.P[i+1]);hoch=Math.max(hoch,m.P[i+1]);}x/=k;z/=k;
+      const q=zufall();let kipp=0,quer=0,ty=0,tz=0,tx=0,dreh=0;
+      if(n===1){if(q<.22){kipp=(zufall()-.5)*.7;quer=(zufall()-.5)*.3;}}
+      else if(n===2){if(q<.22)continue;if(q<.7){kipp=(zufall()-.5)*1.3;quer=(zufall()-.5)*.6;ty=-zufall()*.3;}}
+      else{if(q<(liegen?.45:.6))continue;kipp=(zufall()<.65?-1:1)*(1.35+zufall()*.2);dreh=(zufall()-.5)*1.6;tz=(zufall()-.5)*1.6;tx=(zufall()-.5)*.8;ty=.12+zufall()*.25-Math.max(0,y);}
+      R.makeRotationFromEuler(E.set(kipp,dreh,quer,'YXZ'));
+      for(let i=a;i<b;i+=3){v.set(m.P[i]-x,m.P[i+1]-y,m.P[i+2]-z).applyMatrix4(R);P.push(v.x+x+tx,v.y+y+ty,v.z+z+tz);nn.set(m.N[i],m.N[i+1],m.N[i+2]).applyMatrix4(R);N.push(nn.x,nn.y,nn.z);C_.push(m.C[i],m.C[i+1],m.C[i+2]);}}
+    return{P,N,C:C_,G:[]};}
+  neu('truemmer');for(let i=0;i<14;i++){const x=(rn()-.5)*3.6,z=(rn()-.4)*2.6,a=rn()*PI,l=.5+rn()*1.1;stab([x,.08+rn()*.2,z],[x+Math.cos(a)*l,.06+rn()*.25,z+Math.sin(a)*l],.07,.06,ton(rn()<.5?holz:holzD,.3),4);}
+  for(const k of Object.keys(C)){if(!/^(wall|palisade|zaun|schanz|tor|turm|kampfwagen|planwagen|korb|reiter|pfaehle|verhau)/.test(k))continue;
+    for(let n=1;n<=3;n++){if(n===3&&/wagen/.test(k))continue;const w=/wagen/.test(k);C[k+'_s'+n]={F:schaden(C[k].F,w?Math.min(n,2):n),T:schaden(C[k].T,w?Math.min(n,2):n,true)};}}
   const geo=m=>{if(!m.P.length)return null;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(m.P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(m.N,3));g.setAttribute('color',new THREE.Float32BufferAttribute(m.C,3));return g;};
   for(const k in C)C[k]={F:geo(C[k].F),T:geo(C[k].T)};
   return C;
