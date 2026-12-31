@@ -65,6 +65,7 @@ const TITLE_FEM={Augustus:'Augusta',Fürst:'Fürstin',Herzog:'Herzogin',König:'
 function titleSet(f){const e=ep(),cu=facCul(f),pid=facPid(f),F=S&&S.fac[f],rel=(()=>{try{return facRel(f);}catch(x){return null;}})(),isl=rel==='islam',emp=EMP_PID.has(pid)||!!(F&&F.emp);
   const T=(n,r)=>({n,r});const EUR=['Fürstentum','Herzogtum','Königreich','Großreich'];
   if(S&&S.scen&&f===S.player){const q={tzitzi:['Irecha','Reich der Purépecha'],amanirenas:['Kandake','Königreich Kusch'],askia:['Askia','Reich Songhai']}[S.scen.id];if(q)return T([q[0],q[0],q[0],q[0]],[q[1],q[1],q[1],q[1]]);}
+  if(istRep(f))return pid==='frankrep'?T(['Bürgerrepräsentant','Direktor','Erster Konsul','Erster Konsul'],['Republik','Republik','Große Republik','Große Republik']):T(['Präsident','Präsident','Präsident','Präsident'],['Republik','Republik','Große Republik','Große Republik']);
   if(kaiserE1(f))return T(['Augustus','Augustus','Augustus','Augustus'],['Kaiserreich','Kaiserreich','Kaiserreich','Imperium']);
   // Neue Welt
   if(cu==='indigen'){{const _a=amkTitle(f,pid);if(_a)return T(_a[0],_a[1]);}if(['azteken'].includes(pid))return T(['Tecuhtli','Tlatoani','Tlatoani','Huey Tlatoani'],['Altepetl','Stadtstaat','Königreich','Dreibund']);

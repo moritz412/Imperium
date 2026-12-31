@@ -38,7 +38,7 @@ const TIPPS=[
   {k:'glaube',ok:()=>facRel(S.player)&&provsOf(S.player).some(pi=>S.prov[pi].rel&&S.prov[pi].rel!==facRel(S.player))&&{t:'Fremder Glaube im Land: Lege im Hof fest, wie du ihn behandelst.',z:tKnopf(tHof),ico:'hof'}},
   {k:'kirche',ok:()=>kirOn(S.player)&&{t:'Die Kirche beobachtet dich: Ihre Gunst bringt Ordnung, ein Bann schadet.',z:tKnopf(tHof),ico:'hof'}},
   {k:'dip',ok:()=>rivals(S.player).some(x=>x!=='horde'&&atWar(S.player,x))&&{t:'Reiche vergessen nichts: Krieg ohne Grund schadet deinem Ruf lange.',z:tKnopf(tDip),ico:'export'}},
-  {k:'erbe',ok:()=>{const D=dynOf(S.player);return D&&D.ruler&&D.ruler.age>=50&&{t:'Dein Herrscher altert: Bestimme im Hof einen Erben gegen Thronstreit.',z:tKnopf(tHof),ico:'hof'};}},
+  {k:'erbe',ok:()=>{const D=dynOf(S.player);return D&&D.ruler&&D.ruler.age>=50&&!istRep(S.player)&&{t:'Dein Herrscher altert: Bestimme im Hof einen Erben gegen Thronstreit.',z:tKnopf(tHof),ico:'hof'};}},
   {k:'mandat',ok:()=>mandOn(S.player)&&{t:'Mandat des Himmels: Ordnung stärkt es, Unruhe und Hunger schwächen es.',z:tKnopf(tReich),ico:'reich'}},
   {k:'daimyo',ok:()=>shoOn(S.player)&&{t:'Daimyō halten deine Orte: Ferne und unruhige werden leicht untreu.',z:tKnopf(tReich),ico:'reich'}},
   {k:'seuche',ok:()=>{const W=weltW();return!!(W.ep&&W.ep.fac&&W.ep.fac[S.player])&&{t:'Seuche im Land: Quarantäne und Hospitäler bremsen ihren Weg.',z:tKnopf(T_UHR),ico:'unruhe'};}},
