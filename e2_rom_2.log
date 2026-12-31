@@ -1,0 +1,6 @@
+E2 rom 2 kuemmern: 45 Runden, Orte 4->8, Ordnung H2:10.4 O1:10.5 N5:9.1, Aufstände 0, Steuern 198->718, Gold 11324, 84 s, 1205 ms/Runde
+E2 rom 2 geld: 45 Runden, Orte 4->8, Ordnung H2:8.6  N6:8.2, Aufstände 0, Steuern 199->740, Gold 15704, 90 s, 1174 ms/Runde
+   ! Kartenfigur M3_naphtha
+E2 rom 2 wenig: 45 Runden, Orte 4->7, Ordnung H2:9.2 O1:10.7 N4:7.9, Aufstände 0, Steuern 191->362, Gold 11883, 86 s, 1198 ms/Runde
+fertig /tmp/bild_wirt_e2_rom_2.jpg 265 s
+ENDE 0 nach 264 s

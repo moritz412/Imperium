@@ -1,0 +1,6 @@
+E3 rom 2 kuemmern: 45 Runden, Orte 6->10, Ordnung H3:8.7 O1:8.9 N6:8.2, Aufstände 0, Steuern 320->858, Gold 10498, 95 s, 1414 ms/Runde
+E3 rom 2 geld: 45 Runden, Orte 6->8, Ordnung H2:6.9 O1:7.0 N5:6.9, Aufstände 0, Steuern 323->742, Gold 13568, 84 s, 1257 ms/Runde
+E3 rom 2 wenig: 45 Runden, Orte 6->9, Ordnung H2:7.7 O1:5.9 N6:11.7, Aufstände 0, Steuern 314->557, Gold 15570, 92 s, 1431 ms/Runde
+   ! Kartenfigur M2_plattenreiter
+fertig /tmp/bild_wirt_e3_rom_2.jpg 279 s
+ENDE 0 nach 279 s

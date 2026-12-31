@@ -1,0 +1,11 @@
+E1 rom 1 kuemmern: 45 Runden, Orte 75->79, Ordnung H15:8.8 O2:7.5 N62:8.1, Aufstände 0, Steuern 902->3515, Gold 7576, 132 s, 2198 ms/Runde
+E1 rom 1 geld: 45 Runden, Orte 75->72, Ordnung H14:3.4 O2:2.6 N56:3.9, Aufstände 0, Steuern 897->2594, Gold 5507, 61 s, 643 ms/Runde
+   ! Kartenfigur M3_naphtha
+E1 rom 1 wenig: 45 Runden, Orte 75->73, Ordnung H13:2.1 O2:0.3 N58:2.1, Aufstände 6, Steuern 888->1088, Gold 23699, 192 s, 3570 ms/Runde
+   ! Kartenfigur M3_naphtha
+E1 rom 2 kuemmern: 45 Runden, Orte 75->78, Ordnung H15:6.3 O4:6.5 N59:3.7, Aufstände 0, Steuern 903->3973, Gold 10988, 128 s, 2130 ms/Runde
+E1 rom 2 geld: 45 Runden, Orte 75->57, Ordnung H13:6.4 O4:5.3 N40:7.9, Aufstände 2, Steuern 900->2217, Gold 5332, 59 s, 595 ms/Runde
+E1 rom 2 wenig: 45 Runden, Orte 75->72, Ordnung H12:5.3 O1:6.0 N59:5.5, Aufstände 3, Steuern 886->1058, Gold 21579, 186 s, 3393 ms/Runde
+   ! Kartenfigur M3_naphtha
+fertig /tmp/bild_wirt_e1_rom_1-2.jpg 765 s
+ENDE 0 nach 766 s

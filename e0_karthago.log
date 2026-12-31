@@ -1,0 +1,9 @@
+E0 karthago 1 kuemmern: 45 Runden, Orte 4->7, Ordnung H4:4.5 O1:9.4 N2:7.5, Aufstände 0, Steuern 100->385, Gold 3600, 74 s, 646 ms/Runde
+E0 karthago 1 geld: 45 Runden, Orte 4->4, Ordnung H2:0.1 O2:1.1 , Aufstände 2, Steuern 90->318, Gold 5854, 54 s, 318 ms/Runde
+   ! Kartenfigur M3_naphtha
+E0 karthago 1 wenig: 45 Runden, Orte 4->3, Ordnung H2:0.8 O1:1.4 , Aufstände 2, Steuern 91->92, Gold 3532, 93 s, 1116 ms/Runde
+E0 karthago 2 kuemmern: 45 Runden, Orte 4->5, Ordnung H3:7.8 O1:11.6 N1:9.7, Aufstände 0, Steuern 100->335, Gold 3244, 61 s, 446 ms/Runde
+E0 karthago 2 geld: 45 Runden, Orte 4->5, Ordnung H3:-3.5 O1:-3.5 N1:-5.5, Aufstände 3, Steuern 90->188, Gold 5410, 53 s, 283 ms/Runde
+E0 karthago 2 wenig: 45 Runden, Orte 4->1, Ordnung H1:-3.0  , Aufstände 5, Steuern 88->31, Gold 4074, 102 s, 1288 ms/Runde
+fertig /tmp/bild_wirt_e0_karthago_1-2.jpg 444 s
+ENDE 0 nach 445 s
