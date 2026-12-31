@@ -1,0 +1,15 @@
+k1 Ladeschirm 56339 ms (Softwaregrafik, nur im Vergleich)
+MESS k1 rom_nah {"rufe":122,"dreiecke":758791,"geo":275,"tex":88,"netzMB":304.5}
+MESS k1 rom_spiel {"rufe":225,"dreiecke":1689838,"geo":281,"tex":108,"netzMB":306.7}
+MESS k1 italien {"rufe":293,"dreiecke":1693110,"geo":313,"tex":108,"netzMB":307.2}
+MESS k1 germ_nah {"rufe":87,"dreiecke":616343,"geo":335,"tex":121,"netzMB":309.3}
+MESS k1 germ_spiel {"rufe":121,"dreiecke":993603,"geo":359,"tex":121,"netzMB":309.3}
+MESS k1 grenze {"rufe":136,"dreiecke":1110598,"geo":359,"tex":121,"netzMB":309.3}
+MESS k1 gallien {"rufe":158,"dreiecke":1223539,"geo":401,"tex":123,"netzMB":309.3}
+PASS Römische Städte in spätantiker Bauweise  [["eu_ant3_1_heer1_Hsc","eu_ant1_6_sc","eu_ant3_6_s","eu_ant3_4_Hs","eu_ant1_5_sc","eu_ant1_4_sc"],[]]
+PASS Dörfer mit Langhäusern  [["1_0_l","1_2_l","3_3_l","1_3_l","3_0_l"],[]]
+PASS Ruinen stehen, sparsam und auf dem Land  {"med":98,"bar":121,"S1":["eu_ant3_1_heer1_Hsc","eu_ant1_6_sc","eu_ant3_6_s","eu_ant3_4_Hs","eu_ant1_5_sc","eu_ant1_4_sc"],"ohneS":[],"N1":["1_0_l","1_2_l","3_3_l","1_3_l","3_0_l"],"ohneL":[],"vis":[33,40,26],"tri":[552,292,164],"wasser":0,"kx1":"sc","kxS":"c","inGesch":false,"inE2":false,"wieder":true}
+PASS Geschichten und Mittelalter ohne Ruinen  ["sc","c"]
+PASS Keine Warnungen  []
+5 von 5 bestanden
+ENDE 0 nach 238 s
