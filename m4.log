@@ -1,0 +1,106 @@
+R {"sieg":"B","s0":0,"t":11,"bruch":11,"nah":7.7,"erst":"A","va":0.15,"vb":0,"satz":"matrix","ep":4,"k":"schwert-speer","saat":1}
+R {"sieg":"B","s0":1,"t":11,"bruch":11,"nah":7.2,"erst":"A","va":0.15,"vb":0,"satz":"matrix","ep":4,"k":"schwert-speer","saat":4}
+R {"sieg":"B","s0":0,"t":40,"bruch":40,"nah":8.8,"erst":"A","va":0.1,"vb":0,"satz":"matrix","ep":4,"k":"schwert-speer","saat":5}
+R {"sieg":"B","s0":1,"t":43,"bruch":43,"nah":8.2,"erst":"A","va":0.1,"vb":0,"satz":"matrix","ep":4,"k":"schwert-speer","saat":6}
+R {"sieg":"B","s0":0,"t":11,"bruch":11,"nah":8,"erst":"A","va":0.075,"vb":0,"satz":"matrix","ep":4,"k":"schwert-speer","saat":7}
+R {"sieg":"B","s0":1,"t":12,"bruch":12,"nah":8,"erst":"A","va":0.1,"vb":0,"satz":"matrix","ep":4,"k":"schwert-speer","saat":8}
+R {"sieg":"A","s0":1,"t":49,"bruch":49,"nah":45.6,"erst":"B","va":0.1,"vb":0.018,"satz":"matrix","ep":4,"k":"schwert-speer","saat":9}
+R {"sieg":"B","s0":1,"t":42,"bruch":42,"nah":8,"erst":"A","va":0.1,"vb":0,"satz":"matrix","ep":4,"k":"schwert-speer","saat":10}
+R {"sieg":"B","s0":0,"t":12,"bruch":12,"nah":8.4,"erst":"A","va":0.05,"vb":0,"satz":"matrix","ep":4,"k":"schwert-speer","saat":11}
+R {"sieg":"B","s0":1,"t":42,"bruch":42,"nah":8,"erst":"A","va":0.1,"vb":0,"satz":"matrix","ep":4,"k":"schwert-speer","saat":12}
+R {"sieg":"A","s0":1,"t":5,"bruch":5,"nah":0,"erst":"B","va":0.1,"vb":0,"satz":"matrix","ep":4,"k":"schwert-schuetz","saat":1}
+R {"sieg":"B","s0":1,"t":0,"bruch":0,"nah":null,"erst":"A","va":0.25,"vb":0,"satz":"matrix","ep":4,"k":"schwert-schuetz","saat":2}
+R {"sieg":"A","s0":1,"t":18,"bruch":18,"nah":13.5,"erst":"B","va":0.125,"vb":0.023,"satz":"matrix","ep":4,"k":"schwert-schuetz","saat":3}
+R {"sieg":"B","s0":1,"t":0,"bruch":0,"nah":null,"erst":"A","va":0.275,"vb":0,"satz":"matrix","ep":4,"k":"schwert-schuetz","saat":4}
+R {"sieg":"B","s0":0,"t":30,"bruch":30,"nah":25.2,"erst":"A","va":0.175,"vb":0.045,"satz":"matrix","ep":4,"k":"schwert-schuetz","saat":5}
+R {"sieg":"A","s0":0,"t":9,"bruch":9,"nah":1.6,"erst":"B","va":0.125,"vb":0,"satz":"matrix","ep":4,"k":"schwert-schuetz","saat":6}
+R {"sieg":"B","s0":0,"t":38,"bruch":38,"nah":7.8,"erst":"A","va":0.175,"vb":0,"satz":"matrix","ep":4,"k":"schwert-speer","saat":3}
+R {"sieg":"A","s0":0,"t":13,"bruch":13,"nah":7.8,"erst":"B","va":0.15,"vb":0.023,"satz":"matrix","ep":4,"k":"schwert-schuetz","saat":8}
+R {"sieg":"A","s0":1,"t":9,"bruch":9,"nah":5,"erst":"B","va":0.125,"vb":0.023,"satz":"matrix","ep":4,"k":"schwert-schuetz","saat":9}
+R {"sieg":"B","s0":1,"t":31,"bruch":31,"nah":25.8,"erst":"A","va":0.2,"vb":0,"satz":"matrix","ep":4,"k":"schwert-schuetz","saat":10}
+R {"sieg":"A","s0":1,"t":10,"bruch":10,"nah":6,"erst":"B","va":0.2,"vb":0.023,"satz":"matrix","ep":4,"k":"schwert-schuetz","saat":11}
+R {"sieg":"A","s0":0,"t":18,"bruch":18,"nah":12.4,"erst":"B","va":0.2,"vb":0,"satz":"matrix","ep":4,"k":"schwert-schuetz","saat":12}
+R {"sieg":"A","s0":1,"t":38,"bruch":38,"nah":8.1,"erst":"B","va":0.05,"vb":0,"satz":"matrix","ep":4,"k":"schwert-geschuetz","saat":1}
+R {"sieg":"A","s0":0,"t":45,"bruch":45,"nah":8.4,"erst":"B","va":0.175,"vb":0,"satz":"matrix","ep":4,"k":"schwert-geschuetz","saat":2}
+R {"sieg":"A","s0":1,"t":28,"bruch":28,"nah":8.1,"erst":"B","va":0.05,"vb":0,"satz":"matrix","ep":4,"k":"schwert-geschuetz","saat":3}
+R {"sieg":"A","s0":0,"t":44,"bruch":44,"nah":8,"erst":"B","va":0.025,"vb":0,"satz":"matrix","ep":4,"k":"schwert-geschuetz","saat":4}
+R {"sieg":"A","s0":1,"t":39,"bruch":39,"nah":8.1,"erst":"B","va":0.15,"vb":0,"satz":"matrix","ep":4,"k":"schwert-geschuetz","saat":5}
+R {"sieg":"A","s0":0,"t":36,"bruch":36,"nah":8,"erst":"B","va":0.1,"vb":0,"satz":"matrix","ep":4,"k":"schwert-geschuetz","saat":6}
+R {"sieg":"A","s0":1,"t":32,"bruch":32,"nah":8.1,"erst":"B","va":0.075,"vb":0,"satz":"matrix","ep":4,"k":"schwert-geschuetz","saat":7}
+R {"sieg":"A","s0":0,"t":46,"bruch":46,"nah":8.1,"erst":"B","va":0.15,"vb":0,"satz":"matrix","ep":4,"k":"schwert-geschuetz","saat":8}
+R {"sieg":"A","s0":1,"t":28,"bruch":28,"nah":8,"erst":"B","va":0.1,"vb":0,"satz":"matrix","ep":4,"k":"schwert-geschuetz","saat":9}
+R {"sieg":"A","s0":0,"t":43,"bruch":43,"nah":8.6,"erst":"B","va":0.125,"vb":0,"satz":"matrix","ep":4,"k":"schwert-geschuetz","saat":10}
+R {"sieg":"B","s0":1,"t":31,"bruch":31,"nah":null,"erst":"A","va":0.175,"vb":0,"satz":"matrix","ep":4,"k":"schwert-speer","saat":2}
+R {"sieg":"A","s0":0,"t":42,"bruch":42,"nah":8,"erst":"B","va":0.125,"vb":0,"satz":"matrix","ep":4,"k":"schwert-geschuetz","saat":12}
+R {"sieg":"A","s0":1,"t":89,"bruch":89,"nah":7.9,"erst":"B","va":0.474,"vb":0.083,"satz":"matrix","ep":4,"k":"speer-geschuetz","saat":1}
+R {"sieg":"A","s0":0,"t":96,"bruch":96,"nah":8.1,"erst":"B","va":0.456,"vb":0,"satz":"matrix","ep":4,"k":"speer-geschuetz","saat":2}
+R {"sieg":"A","s0":1,"t":84,"bruch":84,"nah":7.8,"erst":"B","va":0.298,"vb":0.083,"satz":"matrix","ep":4,"k":"speer-geschuetz","saat":3}
+R {"sieg":"A","s0":0,"t":81,"bruch":81,"nah":8.3,"erst":"B","va":0.351,"vb":0,"satz":"matrix","ep":4,"k":"speer-geschuetz","saat":4}
+R {"sieg":"A","s0":1,"t":115,"bruch":115,"nah":8.6,"erst":"B","va":0.456,"vb":0.167,"satz":"matrix","ep":4,"k":"speer-geschuetz","saat":5}
+R {"sieg":"A","s0":0,"t":88,"bruch":88,"nah":7.9,"erst":"B","va":0.246,"vb":0.083,"satz":"matrix","ep":4,"k":"speer-geschuetz","saat":6}
+R {"sieg":"A","s0":1,"t":88,"bruch":88,"nah":7.8,"erst":"B","va":0.351,"vb":0.5,"satz":"matrix","ep":4,"k":"speer-geschuetz","saat":7}
+R {"sieg":"A","s0":0,"t":95,"bruch":95,"nah":8,"erst":"B","va":0.351,"vb":0.083,"satz":"matrix","ep":4,"k":"speer-geschuetz","saat":8}
+R {"sieg":"A","s0":1,"t":82,"bruch":82,"nah":7.8,"erst":"B","va":0.316,"vb":0.083,"satz":"matrix","ep":4,"k":"speer-geschuetz","saat":9}
+R {"sieg":"A","s0":0,"t":92,"bruch":92,"nah":8,"erst":"B","va":0.228,"vb":0.083,"satz":"matrix","ep":4,"k":"speer-geschuetz","saat":10}
+R {"sieg":"A","s0":1,"t":92,"bruch":92,"nah":8,"erst":"B","va":0.333,"vb":0.083,"satz":"matrix","ep":4,"k":"speer-geschuetz","saat":11}
+R {"sieg":"A","s0":0,"t":90,"bruch":90,"nah":8.3,"erst":"B","va":0.456,"vb":0.25,"satz":"matrix","ep":4,"k":"speer-geschuetz","saat":12}
+R {"sieg":"A","s0":1,"t":319,"bruch":319,"nah":10.2,"erst":"B","va":0.818,"vb":0.5,"satz":"matrix","ep":4,"k":"schuetz-geschuetz","saat":1}
+R {"sieg":"A","s0":0,"t":307,"bruch":307,"nah":10.2,"erst":"B","va":0.864,"vb":0.417,"satz":"matrix","ep":4,"k":"schuetz-geschuetz","saat":2}
+R {"sieg":"B","s0":0,"t":31,"bruch":31,"nah":26.5,"erst":"A","va":0.175,"vb":0.045,"satz":"matrix","ep":4,"k":"schwert-schuetz","saat":7}
+R {"sieg":"A","s0":0,"t":112,"bruch":112,"nah":9.6,"erst":"B","va":0.455,"vb":0.5,"satz":"matrix","ep":4,"k":"schuetz-geschuetz","saat":4}
+R {"sieg":"A","s0":1,"t":185,"bruch":185,"nah":9.4,"erst":"B","va":0.614,"vb":0.583,"satz":"matrix","ep":4,"k":"schuetz-geschuetz","saat":5}
+R {"sieg":"A","s0":0,"t":304,"bruch":304,"nah":9.4,"erst":"B","va":0.841,"vb":0.25,"satz":"matrix","ep":4,"k":"schuetz-geschuetz","saat":6}
+R {"sieg":"A","s0":1,"t":296,"bruch":296,"nah":10.5,"erst":"B","va":0.818,"vb":0.417,"satz":"matrix","ep":4,"k":"schuetz-geschuetz","saat":7}
+R {"sieg":"A","s0":0,"t":182,"bruch":182,"nah":9.1,"erst":"B","va":0.591,"vb":0.75,"satz":"matrix","ep":4,"k":"schuetz-geschuetz","saat":8}
+R {"sieg":"A","s0":1,"t":305,"bruch":305,"nah":9.4,"erst":"B","va":0.75,"vb":0.667,"satz":"matrix","ep":4,"k":"schuetz-geschuetz","saat":9}
+R {"sieg":"A","s0":0,"t":249,"bruch":249,"nah":10,"erst":"B","va":0.841,"vb":0.583,"satz":"matrix","ep":4,"k":"schuetz-geschuetz","saat":10}
+R {"sieg":"B","s0":0,"t":50,"bruch":50,"nah":null,"erst":"A","va":0.432,"vb":0.083,"satz":"matrix","ep":4,"k":"schuetz-geschuetz","saat":11}
+R {"sieg":"A","s0":0,"t":195,"bruch":195,"nah":9.9,"erst":"B","va":0.75,"vb":0.583,"satz":"matrix","ep":4,"k":"schuetz-geschuetz","saat":12}
+R {"sieg":"A","s0":1,"t":27,"bruch":2,"nah":1.7,"erst":"B","va":0,"vb":0.917,"satz":"matrix","ep":4,"k":"leicht-geschuetz","saat":1}
+R {"sieg":"A","s0":0,"t":24,"bruch":2,"nah":1.7,"erst":"B","va":0,"vb":1,"satz":"matrix","ep":4,"k":"leicht-geschuetz","saat":2}
+R {"sieg":"A","s0":1,"t":26,"bruch":2,"nah":1.7,"erst":"B","va":0,"vb":0.917,"satz":"matrix","ep":4,"k":"leicht-geschuetz","saat":3}
+R {"sieg":"A","s0":0,"t":23,"bruch":2,"nah":1.7,"erst":"B","va":0,"vb":1,"satz":"matrix","ep":4,"k":"leicht-geschuetz","saat":4}
+R {"sieg":"A","s0":1,"t":24,"bruch":2,"nah":2.2,"erst":"B","va":0,"vb":1,"satz":"matrix","ep":4,"k":"leicht-geschuetz","saat":5}
+R {"sieg":"A","s0":0,"t":27,"bruch":2,"nah":1.7,"erst":"B","va":0,"vb":0.833,"satz":"matrix","ep":4,"k":"leicht-geschuetz","saat":6}
+R {"sieg":"A","s0":1,"t":37,"bruch":37,"nah":8.1,"erst":"B","va":0.025,"vb":0,"satz":"matrix","ep":4,"k":"schwert-geschuetz","saat":11}
+R {"sieg":"A","s0":0,"t":26,"bruch":2,"nah":1.7,"erst":"B","va":0,"vb":1,"satz":"matrix","ep":4,"k":"leicht-geschuetz","saat":8}
+R {"sieg":"A","s0":1,"t":26,"bruch":2,"nah":1.7,"erst":"B","va":0,"vb":0.667,"satz":"matrix","ep":4,"k":"leicht-geschuetz","saat":9}
+R {"sieg":"A","s0":0,"t":27,"bruch":2,"nah":1.7,"erst":"B","va":0,"vb":0.833,"satz":"matrix","ep":4,"k":"leicht-geschuetz","saat":10}
+R {"sieg":"A","s0":1,"t":26,"bruch":1,"nah":1.1,"erst":"B","va":0,"vb":0.917,"satz":"matrix","ep":4,"k":"leicht-geschuetz","saat":11}
+R {"sieg":"A","s0":0,"t":26,"bruch":2,"nah":1.7,"erst":"B","va":0,"vb":1,"satz":"matrix","ep":4,"k":"leicht-geschuetz","saat":12}
+R {"sieg":"A","s0":1,"t":26,"bruch":1,"nah":1.1,"erst":"B","va":0,"vb":0.917,"satz":"matrix","ep":4,"k":"schwer-geschuetz","saat":1}
+R {"sieg":"A","s0":0,"t":27,"bruch":2,"nah":1.7,"erst":"B","va":0,"vb":0.917,"satz":"matrix","ep":4,"k":"schwer-geschuetz","saat":2}
+R {"sieg":"A","s0":1,"t":26,"bruch":2,"nah":1.7,"erst":"B","va":0,"vb":0.917,"satz":"matrix","ep":4,"k":"schwer-geschuetz","saat":3}
+R {"sieg":"A","s0":0,"t":26,"bruch":2,"nah":1.7,"erst":"B","va":0,"vb":0.917,"satz":"matrix","ep":4,"k":"schwer-geschuetz","saat":4}
+R {"sieg":"A","s0":1,"t":22,"bruch":2,"nah":1.7,"erst":"B","va":0,"vb":1,"satz":"matrix","ep":4,"k":"schwer-geschuetz","saat":5}
+R {"sieg":"A","s0":0,"t":18,"bruch":2,"nah":1.7,"erst":"B","va":0,"vb":1,"satz":"matrix","ep":4,"k":"schwer-geschuetz","saat":6}
+R {"sieg":"A","s0":1,"t":22,"bruch":1,"nah":1.1,"erst":"B","va":0,"vb":1,"satz":"matrix","ep":4,"k":"schwer-geschuetz","saat":7}
+R {"sieg":"A","s0":0,"t":26,"bruch":2,"nah":1.7,"erst":"B","va":0,"vb":0.833,"satz":"matrix","ep":4,"k":"schwer-geschuetz","saat":8}
+R {"sieg":"A","s0":1,"t":26,"bruch":2,"nah":1.7,"erst":"B","va":0,"vb":0.917,"satz":"matrix","ep":4,"k":"schwer-geschuetz","saat":9}
+R {"sieg":"A","s0":0,"t":26,"bruch":2,"nah":1.7,"erst":"B","va":0,"vb":0.833,"satz":"matrix","ep":4,"k":"schwer-geschuetz","saat":10}
+R {"sieg":"A","s0":1,"t":251,"bruch":251,"nah":9.7,"erst":"B","va":0.705,"vb":0.583,"satz":"matrix","ep":4,"k":"schuetz-geschuetz","saat":3}
+R {"sieg":"A","s0":0,"t":26,"bruch":2,"nah":1.7,"erst":"B","va":0,"vb":0.917,"satz":"matrix","ep":4,"k":"schwer-geschuetz","saat":12}
+R {"sieg":"B","s0":0,"t":39,"bruch":39,"nah":8.3,"erst":"A","va":0,"vb":0.034,"satz":"matrix","ep":4,"k":"geschuetz-elite","saat":1}
+R {"sieg":"B","s0":1,"t":38,"bruch":38,"nah":8.3,"erst":"A","va":0,"vb":0.138,"satz":"matrix","ep":4,"k":"geschuetz-elite","saat":2}
+R {"sieg":"B","s0":0,"t":41,"bruch":41,"nah":8.1,"erst":"A","va":0,"vb":0.103,"satz":"matrix","ep":4,"k":"geschuetz-elite","saat":3}
+R {"sieg":"B","s0":1,"t":37,"bruch":37,"nah":8.4,"erst":"A","va":0,"vb":0.138,"satz":"matrix","ep":4,"k":"geschuetz-elite","saat":4}
+R {"sieg":"B","s0":0,"t":45,"bruch":45,"nah":8.3,"erst":"A","va":0,"vb":0.069,"satz":"matrix","ep":4,"k":"geschuetz-elite","saat":5}
+R {"sieg":"B","s0":1,"t":40,"bruch":40,"nah":8.3,"erst":"A","va":0,"vb":0.172,"satz":"matrix","ep":4,"k":"geschuetz-elite","saat":6}
+R {"sieg":"B","s0":0,"t":41,"bruch":41,"nah":8,"erst":"A","va":0,"vb":0.103,"satz":"matrix","ep":4,"k":"geschuetz-elite","saat":7}
+R {"sieg":"B","s0":1,"t":38,"bruch":38,"nah":8.4,"erst":"A","va":0,"vb":0.103,"satz":"matrix","ep":4,"k":"geschuetz-elite","saat":8}
+R {"sieg":"B","s0":0,"t":46,"bruch":46,"nah":8.4,"erst":"A","va":0,"vb":0.103,"satz":"matrix","ep":4,"k":"geschuetz-elite","saat":9}
+R {"sieg":"B","s0":1,"t":37,"bruch":37,"nah":8.3,"erst":"A","va":0,"vb":0.034,"satz":"matrix","ep":4,"k":"geschuetz-elite","saat":10}
+R {"sieg":"B","s0":0,"t":44,"bruch":44,"nah":8.3,"erst":"A","va":0,"vb":0.069,"satz":"matrix","ep":4,"k":"geschuetz-elite","saat":11}
+R {"sieg":"B","s0":1,"t":30,"bruch":30,"nah":8.3,"erst":"A","va":0,"vb":0.069,"satz":"matrix","ep":4,"k":"geschuetz-elite","saat":12}
+R {"sieg":"A","s0":1,"t":26,"bruch":2,"nah":1.7,"erst":"B","va":0,"vb":0.917,"satz":"matrix","ep":4,"k":"schwer-geschuetz","saat":11}
+R {"sieg":"A","s0":1,"t":27,"bruch":2,"nah":2.2,"erst":"B","va":0,"vb":0.667,"satz":"matrix","ep":4,"k":"leicht-geschuetz","saat":7}
+ERG matrix e4 geschuetz-elite n=12 A=0% B=100% offen=0 Seite0=6 Seite1=6 Dauer=40s Bruch=40s TotA=0% TotB=9% Nah=8.3s
+ERG matrix e4 leicht-geschuetz n=12 A=100% B=0% offen=0 Seite0=6 Seite1=6 Dauer=26s Bruch=2s TotA=0% TotB=90% Nah=1.7s
+ERG matrix e4 schuetz-geschuetz n=12 A=92% B=8% offen=0 Seite0=5 Seite1=7 Dauer=230s Bruch=230s TotA=71% TotB=49% Nah=9.8s
+ERG matrix e4 schwer-geschuetz n=12 A=100% B=0% offen=0 Seite0=6 Seite1=6 Dauer=25s Bruch=2s TotA=0% TotB=92% Nah=1.6s
+ERG matrix e4 schwert-geschuetz n=12 A=100% B=0% offen=0 Seite0=6 Seite1=6 Dauer=38s Bruch=38s TotA=10% TotB=0% Nah=8.1s
+ERG matrix e4 schwert-schuetz n=12 A=58% B=42% offen=0 Seite0=7 Seite1=5 Dauer=15s Bruch=15s TotA=17% TotB=2% Nah=12.4s
+ERG matrix e4 schwert-speer n=12 A=8% B=92% offen=0 Seite0=7 Seite1=5 Dauer=29s Bruch=29s TotA=11% TotB=0% Nah=11.4s
+ERG matrix e4 speer-geschuetz n=12 A=100% B=0% offen=0 Seite0=6 Seite1=6 Dauer=91s Bruch=91s TotA=36% TotB=12% Nah=8.0s
+FERTIG 96 offen 0 nach 102 s
+ENDE 0 nach 106 s
