@@ -1,0 +1,23 @@
+PASS asien lädt, Verteidiger im Lager  {"typ":"asien","segs":76,"items":110,"bild":{"inst":176,"netze":22,"dreiecke":29543,"flammen":18},"drin":8,"n":8}
+PASS asien: niemand geht durch ein heiles Werk
+PASS asien: keine Truppe hängt  []
+PASS asien: Sturm kommt zum Kampf  {"verl":[135,11],"stand":{"seite":1,"typ":"asien","breschen":5,"zelte":0,"stuecke":0},"phase":"ende","sek":311,"erg":"niederlage"}
+PASS Wall hält auf, durch Tor oder Bresche ans Ziel  {"durch":0,"bsp":null,"vor":0.1,"heil":0,"breschen":3,"ende":13.5,"rest":0.5,"a":0,"d":7}
+PASS Tor lässt die eigene Seite durch und bleibt heil  {"durch":0,"rest":0.7,"breschen":0}
+PASS Reiter nur durch Lücken, nicht über den Wall  {"durch":0,"bsp":null,"rest":18.2,"z":3.6}
+PASS Zelte fangen Feuer  {"an":3,"zelte":15}
+PASS Zelte brennen nieder  {"seite":1,"typ":"wagenburg","breschen":0,"zelte":3,"stuecke":0}
+PASS Angreifer im Lager legen Feuer  {"st":2}
+PASS Verteidiger sieht „Schanzen“
+PASS Auswahl in einer Spalte  3
+PASS Drei Stücke gesetzt  3
+PASS Ein viertes geht nicht
+PASS Antippen nimmt zurück  2
+PASS Feldschlacht mit Befestigung läuft, niemand geht hindurch  {"durch":0,"stand":{"seite":0,"typ":null,"breschen":0,"zelte":0,"stuecke":2},"verl":[130,82],"knopf":true}
+PASS Computer als Verteidiger setzt ein bis zwei Stücke  {"n":[["pfaehle",1],["verhau",1]],"knopf":true}
+PASS Alle neun Stücke bauen  9
+Kampagnenschlacht geladen nach 43 s
+PASS Lagerschlacht aus der Kampagne hat ein echtes Lager  {"typ":"castrum","segs":80,"bild":{"inst":257,"netze":23,"dreiecke":30205,"flammen":18}}
+PASS keine Fehler  []
+20/20
+ENDE 0 nach 346 s
