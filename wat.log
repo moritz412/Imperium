@@ -1,0 +1,14 @@
+nach s35 ok
+nach s60 ok
+nach s100 ok
+ABBRUCH page.evaluate: TypeError: Failed to set the 'value' property on 'AudioParam': The provided float value is non-finite.
+    at Object.spiele [as ereignis] (http://localhost:8772/imperium.html?probe=0:11533:105)
+    at ereignis (http://localhost:8772/imperium.html?probe=0:7002:122)
+    at Object.angriff (http://localhost:8772/imperium.html?probe=0:10912:3)
+    at eval (eval at <anonymous> (eval at evaluate (:290:30)), <anonymous>:3:182)
+    at eval (eval at evaluate (:290:30), <anonymous>:1:35)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at ev (/home/runner/work/Imperium/Imperium/dev/tests/s2_bild.js:20:23)
+    at /home/runner/work/Imperium/Imperium/dev/tests/s2_bild.js:27:8
+ENDE 1 nach 167 s
