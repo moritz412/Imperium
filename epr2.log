@@ -1,0 +1,8 @@
+PASS Wanderzug ist unterwegs statt sofort da  {"folk":"Alanen","w":["apulien","samnium","picenum","ariminum","aemilia"],"q":0,"ziel":"rom","m":0,"m2":13,"box":"Die Alanen sind hier12.000 Menschen mit Wagen und Vieh, auf dem Weg nach Aemilia. Ankunft in 4 Runden.Willkommen heißen · 77 GoldEin Heer aus Föderaten, kaum UnruheWeiterschicken: Samniten · 50 GoldSollen die sich kümmern. Man wird es erfahren.Tust du nichts, bitten sie an der Grenze um Land.","rat":true}
+PASS Er kommt an und bittet dann wie bisher um Land  {"k":4,"L":5,"q":[{"pi":17,"folk":"Alanen"}],"um":"samniten"}
+PASS Willkommen heißen und weiterschicken  {"o":[true,1,77,"Goten",0],"w":true,"an":"samniten","k":3,"log":["Rom betritt die Bühne der Geschichte.","Ptolemäerreich beansprucht Ägypten."]}
+ABBRUCH page.evaluate: TypeError: Cannot read properties of null (reading 'click')
+    at eval (eval at evaluate (:290:30), <anonymous>:1:49)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+ENDE 1 nach 32 s

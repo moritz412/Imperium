@@ -1,0 +1,11 @@
+FAIL Bundesgenossen zählen nicht zur Verwaltungsgrenze  [6,5,2]
+PASS Besetzen unverändert, vierte Wahl kommt dazu  {"gleich":true,"t0":26.4,"t1":11.4,"ord":9.5,"wahl":["besetzen","bund","pluendern","ausloeschen"]}
+PASS Bundesgenosse zahlt weniger  [26.4,11.4]
+PASS Ruf bringt Truppen, danach Pause  {"da":true,"k":2,"n":1,"name":"Bundesgenossen","levy":8,"nochmal":0}
+PASS Bürgerrecht macht Kernland  [true,7,23,false]
+PASS Erbe in der Völkerwanderung  {"a":true,"b":true,"w":"besetzen,pluendern,ausloeschen","bg":false}
+PASS Lehnsleute folgen nach ihrer Treue  {"n":3,"box":"Alessandro, dein LehnsmannAuf deinen Ruf: reitet mit seinen Rittern. Der Adel steht zu dir. Unruhe in seinem Land.Ehren · 50 GoldLehen einziehen","k":[3,"cav,cav,spear","Lehnsaufgebot"],"t":"✕Der Ruf zu den WaffenVor Rom sammeln sich die Banner. Nicht alle, auf die du gewartet hast.FrancescoSabinakam mit Rittern und FußvolkAlessandroRömisches Tuszienkam mit seinen RitternBartolomeoMark Tuszienblieb daheimWeiter"}
+PASS 25 Runden Treue ohne Fehler  {"e":[],"tr":[64,56,60]}
+PASS keine Fehler  []
+8/9
+ENDE 1 nach 29 s

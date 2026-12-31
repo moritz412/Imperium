@@ -1,0 +1,22 @@
+PASS Schlüssel der Tabelle gibt es
+PASS Jeder Ort und jede Provinz hat je Epoche einen Namen
+PASS Keine Landschaft doppelt je Epoche und Kontinent
+PASS Namen kurz genug für die Karte
+PASS Ab dem Mittelalter keine antiken Namen ohne Grund
+PASS Beispiele von Moritz
+PASS Epoche 4: Karte, Provinzen und Königreiche zeigen die Namen dieser Epoche
+PASS Epoche 2: Karte, Provinzen und Königreiche zeigen die Namen dieser Epoche
+PASS Epoche 1: Karte, Provinzen und Königreiche zeigen die Namen dieser Epoche
+PASS Epoche 3: Karte, Provinzen und Königreiche zeigen die Namen dieser Epoche
+PASS Epoche 0: Karte, Provinzen und Königreiche zeigen die Namen dieser Epoche
+PASS Istanbul, in russischer Hand Konstantinopel, danach wieder Istanbul
+PASS Alter Spielstand lädt, alte Meldungen finden den Ort
+PASS Geschichten behalten ihre festen Namen
+PASS Kein Name steht zugleich bei Männern und Frauen eines Volkes
+PASS Häuser gehören zu echten Völkern, Form stimmt
+ABBRUCH page.evaluate: ReferenceError: mitK is not defined
+    at eval (eval at evaluate (:290:30), <anonymous>:7:42)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /home/runner/work/Imperium/Imperium/dev/tests/namen_welt_t.js:69:70
+ENDE 1 nach 68 s
