@@ -28,12 +28,25 @@
 | --- | --- |
 | Alle Reiche Europas tragen dasselbe dicke Kreuz | behoben: Adler, Kreuz mit vier Feuerstählen, Lilie, Schachband, Schlüssel, Rabe, Doppelkreuz (`013c_feldzeichen_mittelalter.js`) |
 | Alte Truppen fast so gut wie neue, Völker ungleich | siehe Messung |
-| Byzanz und Orient stehen hinter deutschen Stadtmauern mit Spitzdächern, über dem arabischen Tor hängt ein Kreuz | @MAUER@ |
+| Byzanz und Orient stehen hinter deutschen Stadtmauern mit Spitzdächern, über dem arabischen Tor hängt ein Kreuz | behoben mit dem Baukasten der Stadtmauer: Byzanz mit Ziegelbändern, Orient in Sandstein, beide mit flachen Zinnentürmen, kein Kreuz im Orient. In der Kampagne geprüft mit `mauer_ma_t.js` |
 | Westliche Schilde tragen fast alle ein weißes Kreuz, auch bei Rom und Bulgarien | offen |
 
 ## Messung: Siege der erstgenannten Seite
 Je acht gleich teure Truppen, gespiegelt, Computer gegen Computer (`rollen_mess.js SATZ=volk EP=2`). Vorher 16, nachher 32 Schlachten, Streuung bei 32 etwa 9 Punkte. Andere Zusammensetzungen sind nicht gemessen.
-@MESS@
+
+| Paarung | vorher | nachher | | Paarung | vorher | nachher |
+|---|---|---|---|---|---|---|
+| Rom neu – Rom alt | 56 % | 73 % (64 Schlachten) | | Byzanz neu – Byzanz alt | 44 % | 72 % |
+| Rom – Frankreich | 25 % | 47 % | | Byzanz – Abbasiden | 63 % | 41 % |
+| Rom – Heiliges Römisches Reich | 63 % | 63 % | | Byzanz – Seldschuken | 31 % | 47 % |
+| Rom – Langobarden | 50 % | 53 % | | Byzanz – Bulgaren | 94 % | 63 % |
+| Rom – Normannen Siziliens | 19 % | 56 % | | Byzanz – Normannen Siziliens | 13 % | 44 % |
+| Rom – Abbasiden | 50 % | 59 % | | Rom – Byzanz | 38 % | 50 % |
+| Rom – Ungarn | 6 % | 25 % | | | | |
+
+Der Ausgleich steht in `ABGLEICH_MA` (`004_kern.js`). Bulgaren (× 1,24) und Ungarn (× 0,76) liegen über den sonst üblichen 15 %.
+
+Offen: Rom verliert weiter klar gegen Ungarn. Noch schwächere Werte halfen nicht (16 % bei × 0,72), die Bogenreiter weichen dem Fußvolk aus. Das ist eine Frage der Taktik des Computers, nicht der Werte. Neu gegen alt liegt über dem Ziel von 60 bis 65 %.
 
 ## Vorschläge, nicht gebaut
 - Theodosianische Landmauer: niedrige Vormauer und gemauerter Graben. Neues Hindernis für Wege und Leitern, darum eigenes Paket.
