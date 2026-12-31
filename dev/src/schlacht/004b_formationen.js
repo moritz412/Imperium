@@ -84,7 +84,7 @@ const formK=(u,T,z,k)=>{const q=z?T.flanke:T.vorn;if(!q)return 1;let v=q[k];if(v
 const formFlankMut=u=>{const q=formW(u).flanke;return q?(q.moral||1)*(u.flank>1.6&&q.hinten||1):1;};
 function formStand(u){const T=formW(u);u.faV=T.tempo||1;u.faNoRun=!!T.steht;if(u.faNoRun){u.run=false;u.runT=0;}}
 function formTick(u,dt){
-  const T=formW(u);
+  vkTick(u);const T=formW(u);
   if(T.eben){grad(u.cx,u.cz);u.eben=1-T.eben*Math.min(1,Math.max(0,Math.min(1,(Math.hypot(_gx,_gz)-FORM_HANG.ab)*FORM_HANG.steil))+Math.min(1,WF(u.cx,u.cz)*1.2));}else u.eben=1;
   if(u.faT>0){
     if(u.engaged&&u.faZ||u.state==='flieht'||gone(u)){u.faT=0;formStand(u);if(!u.side&&!gone(u)&&u.state!=='flieht')hinweis(u.name+': Im Nahkampf lässt sich die Ordnung nicht wechseln.');}   // ein begonnenes Auflösen läuft zu Ende, sonst säße die Truppe in der Ordnung fest
