@@ -180,12 +180,13 @@ function aiEconomy(f){
     try{if(pick.wahl){const o=TECH_BY[pick.ex];if(o&&techAvail(f,o)&&wahlScore(f,o)>wahlScore(f,pick))pick=o;}}catch(e){}setResearch(f,pick.id);}else setResearch(f,REP[Math.floor(Math.random()*3)].id);}
   if(F.gold<200)return;
   const fr=frontierOf(f);
-  for(let k=0;k<(F.gold>600?4:2)&&F.gold>180;k++){
+  const rl=kiRuecklage(f);   // Großmacht im Krieg: erst Truppen (050b)
+  for(let k=0;k<(F.gold>600?4:2)&&F.gold-rl>180;k++){
     let best=null,bs=-1;
     for(const pi of provsOf(f)){
       if(bBusy(pi)||(S.prov[pi].build&&F.gold<400*EPOCH_COST[ep()]))continue;
       for(const key of [...BKEYS,...EKEYS]){
-        const c=canBuild(f,pi,key);if(!c.ok||F.gold-c.cost<120)continue;
+        const c=canBuild(f,pi,key);if(!c.ok||F.gold-c.cost<120+rl)continue;
         let sc=buildScore(f,pi,key,fr);
         if(sc>bs){bs=sc;best=[pi,key];}
       }

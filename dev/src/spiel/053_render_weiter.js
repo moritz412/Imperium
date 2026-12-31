@@ -516,7 +516,7 @@ function syncTiles(){
   PROV_DEF.forEach((d,i)=>{const o=S?S.prov[i].owner:d.owner,c=FCOL[o]||FCOL.frei,k=i*4,k2=(PAL_W+i)*4;PAL[k]=c.r*255;PAL[k+1]=c.g*255;PAL[k+2]=c.b*255;PAL[k+3]=!isAct(i)?9:!isKnown(i)?0:(hi.get(i)||1);
     const[dcol,da]=dc[i];PAL[k2]=dcol.r*255;PAL[k2+1]=dcol.g*255;PAL[k2+2]=dcol.b*255;PAL[k2+3]=da*255;
     const k3=(2*PAL_W+i)*4,ri=REGION_LIST.indexOf(REG[d.reg]);PAL[k3]=(ri+1)%256;PAL[k3+1]=typeof KREG!=='undefined'?(KLIST.indexOf(KINGDOM[KREG[d.reg]])+1)%256:0;PAL[k3+2]=S&&PAL[k+3]>0?Math.round(dvSev(i)*255):0;// v199: Verwüstung dunkelt die Felder
-    });try{eroPalette();}catch(e){console.warn('Schraffur',e);}   // k3+3: Platz der Farbe des alten Herrn, 255 = nicht besetzt
+    PAL[k3+3]=255;});if(S&&S.ero&&typeof eroPalette==='function')eroPalette();   // k3+3: Platz der Farbe des alten Herrn, 255 = nicht besetzt
   if(S)PALFM=MAPMODE;if(old)palFade(old,PAL.slice(o1,o1+n4),o1);else if(PALFX&&PALFX.tok===PALFT&&!PALFX.done){PALFX.b=PAL.slice(o1,o1+n4);PALFX.step(true);}
   palTex.needsUpdate=true;needRender=3;renderLegend();if(MAPMODE==='dip'||DIPLSIG)try{syncDipLines();}catch(e){}
 }

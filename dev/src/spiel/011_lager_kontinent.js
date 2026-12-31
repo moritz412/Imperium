@@ -171,11 +171,11 @@ function govSalary(f){return Object.values(govsOf(f)).reduce((s,G)=>s+Math.round
 function appointGov(f,reg,i){const L=govCands(f,reg),G=L[i];if(!G)return false;const c=govCost(G);if(S.fac[f].gold<c)return false;S.fac[f].gold-=c;govsOf(f)[reg]=govMigrate(Object.assign({},G,{dir:'grow',auto:true,since:S.turn,loy:null,pot:Math.round(40*EPOCH_COST[ep()])}));L.splice(i,1);return true;}
 function govOrd(pi){const P=S.prov[pi],G=govOf(P.owner,PROV_DEF[pi].reg);if(!G)return 0;return((G.ret||[]).includes('richter')?0.5:0)+0.5*govLv(G)+(G.t==='fromm'?0.5:0)+(G.t==='streng'?1:0)+({tax:-0.5,hold:0.5,fai:0.25}[G.dir]||0);}
 // Verwaltungsgrenze: Orte über der Grenze kosten Ordnung; Statthalter, Titel und Gesetzgebung heben sie, Vasallen zählen nicht
-function adminCap(f){return 8+6*ep()+2*Object.keys(govsOf(f)).length+3*facRank(f)+(hasTech(f,'law')?2:0)+2*refCount(f);}
+function adminCap(f){return 8+6*ep()+2*Object.keys(govsOf(f)).length+3*facRank(f)+(hasTech(f,'law')?2:0)+2*refCount(f)+eroVerw();}
 // Staatsform: steigt mit Epoche, Reformen erweitern die Verwaltung (kein hartes Limit, nur Ordnungsabzug darüber)
 function refCount(f){const T=S&&S.fac[f]&&S.fac[f].ref;if(!T)return 0;let n=0;for(const k in T)n+=(T[k]||[]).length;return n;}
 function staatsform(f){const e=ep();return e===0?(provsOf(f).length<=4?'Stadtstaat':'Bundesreich'):['','Stammesreich','Lehnsstaat','Absolutismus','Nationalstaat'][Math.min(4,e)];}
-function adminParts(f){const P=[[`Grundwert ${EPOCHS[ep()].gen}`,8+6*ep()]],g=Object.keys(govsOf(f)).length,r=facRank(f),n=refCount(f);if(g)P.push([`${g} Statthalter`,2*g]);if(r)P.push(['Rang des Herrschers',3*r]);if(hasTech(f,'law'))P.push(['Rechtswesen',2]);if(n)P.push([`${n} ${n===1?'Reform':'Reformen'}`,2*n]);return P;}
+function adminParts(f){const P=[[`Grundwert ${EPOCHS[ep()].gen}`,8+6*ep()]],g=Object.keys(govsOf(f)).length,r=facRank(f),n=refCount(f);if(g)P.push([`${g} Statthalter`,2*g]);if(r)P.push(['Rang des Herrschers',3*r]);if(hasTech(f,'law'))P.push(['Rechtswesen',2]);if(n)P.push([`${n} ${n===1?'Reform':'Reformen'}`,2*n]);if(eroVerw())P.push(['Verwaltung in Provinzen',eroVerw()]);return P;}
 // ---------- Freie Städte, Stämme und heilige Stätten ----------
 // Heilige Stätten: EINE Liste, an den Glauben gebunden (Ordnung und Pilgergold nur für Halter des passenden Glaubens)
 const HOLY_SITES={latium:{rel:['christ'],n:'Rom'},judaea:{rel:['christ','ortho','evang','tewahedo','islam'],n:'Jerusalem'},hedschas:{rel:['islam'],n:'Mekka'},byzantion:{rel:['ortho'],n:'Konstantinopel'},aksum:{rel:['tewahedo'],n:'Aksum'},

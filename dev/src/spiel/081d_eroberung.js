@@ -39,7 +39,7 @@ const eroMitText=n=>n===1?'fällt 1 Ort':`fallen ${n} Orte`,eroHaltText=n=>n===1
 function eroFall(X){if(!X||S.prov[X.ti].owner!==X.f)return;const{ti,reg,f,v}=X,E=S.ero,ich=f===S.player||v===S.player,R=REG[reg].name;
   delete S.prov[ti].bes;E.f=E.f.filter(x=>x.pi!==ti);
   if(X.frei.length){for(const i of X.frei)eroGeben(i,f,0);const P=S.prov[ti];P.unrest=Math.min(P.unrest||0,.5);
-    delete E.g[v+'|'+reg];X.befreit=1;eroStat('befreit',X.frei.length);
+    delete E.g[v+'|'+reg];E.f=E.f.filter(x=>!(x.a===v&&x.v===f&&x.reg===reg));X.befreit=1;eroStat('befreit',X.frei.length);
     addLog(`${R} ist befreit: Mit ${eroStadt(ti)} ${X.frei.length===1?'kehrt':'kehren'} ${eroNamen(X.frei)} zu ${FACTIONS[f].name} zurück.`,ich,f===S.player?'good':v===S.player?'bad':'info');}
   if(X.reich)(S.ero.nap=S.ero.nap||[]).push([f,v]);
   if(!X.haupt)return;eroStat('faelle',1);
@@ -70,7 +70,7 @@ function eroStand(f,reg){const M=eroBesetzt(f),L=M[reg];if(!L)return null;const 
 function eroZuerst(f,reg){const O=(S.ero.o[f]||[]).filter(r=>r!==reg);O.unshift(reg);S.ero.o[f]=O;}
 const eroZaehlt=f=>{const n=provsOf(f).length;return eroAn()?n-provsOf(f).filter(i=>eroBes(i)).length:n;};   // für den Sieg zählt nur eingegliedertes Land
 const eroMarktlos=pi=>{if(!eroAn()||ep()!==0)return false;const P=S.prov[pi],reg=PROV_DEF[pi].reg,m=S.ero.m[reg+'|'+P.owner];return!!m&&S.turn-m.t<ERO_MARKT_T;};
-const eroFristen=v=>eroAn()?S.ero.f.filter(x=>x.v===v&&S.prov[x.pi].owner===v):[];
+const eroFristen=v=>eroAn()?S.ero.f.filter(x=>x.v===v&&S.prov[x.pi].owner===v&&!eroHeer(x.pi,v)):[];
 const eroRunden=x=>Math.max(1,x.due-S.turn+1);
 // Runde: Fristen, Eingliedern, Aufstände, Freie Orte
 function eroRunde(){if(!S.ero)return;if(S.scen||S.mp){delete S.ero;return;}const E=S.ero,rest=[];
