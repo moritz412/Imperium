@@ -376,7 +376,7 @@ function figuren(dt){
       dvx=Math.sin(sR[i])*l*k;dvz=Math.cos(sR[i])*l*k;
     }
     // Feldwerk: Fliehende suchen Tor oder Bresche; wer auf einen Turm soll, geht zur Leiter
-    if(FWK&&FWK.aktiv){if(st===S_FLIEH){if(sDelay[i]<=0&&(dvx||dvz)&&FWK.flucht(i,u,dvx,dvz,dt)){if(FWK.x===null){soldatWeg(i);continue;}dvx=FWK.x;dvz=FWK.z;face=Math.atan2(dvx,dvz);hf=true;}}
+    if(FWK&&FWK.aktiv){if(st===S_FLIEH){if(0&&(dvx||dvz)&&FWK.flucht(i,u,dvx,dvz,dt)){if(FWK.x===null){soldatWeg(i);continue;}dvx=FWK.x;dvz=FWK.z;face=Math.atan2(dvx,dvz);hf=true;}}
       else if(u.turm&&turmGang(FWK,i,u)){dvx=FWK.x;dvz=FWK.z;if(dvx||dvz){face=Math.atan2(dvx,dvz);hf=true;}}
       else if(schlachtZ-FWK.AT[i]<1.3&&!reit&&sp2(dvx,dvz)<.2){face=FWK.AF[i];hf=true;}}
     // Gelände: bergauf langsamer und müder, bergab etwas schneller, Wald bremst
@@ -479,7 +479,7 @@ function figuren(dt){
     if(WA&&!u.wehr&&wandPush(sX[i],sZ[i],sRad[i]*.6,BU?BU.v(u):reit===1)){if(st===S_FLIEH&&wandInnen(sZ[i],sX[i])&&(RI?Math.random()<.03:Math.abs(sX[i])>WA.xs-2||wandD(sZ[i])>WA.t-2)){soldatWeg(i);continue;}   // Flüchtende verschwinden in den Gassen
       sX[i]=_hx;if(_hz!==sZ[i]){sZ[i]=_hz;sVZ[i]=0;}}
     // Feldwerk: nie hindurch, auch nicht fliehend; Pferde brechen sich an Pfählen und Spanischen Reitern
-    if(FWK&&FWK.aktiv){const s=FWK.schieb(sX[i],sZ[i],ox0,oz0,sRad[i]*.5,FWK.klasse(u),u.side);if(s){sX[i]=FWK.x;sZ[i]=FWK.z;sVX[i]*=.5;sVZ[i]*=.5;
+    if(FWK&&FWK.aktiv&&st!==S_FLIEH){const s=FWK.schieb(sX[i],sZ[i],ox0,oz0,sRad[i]*.5,FWK.klasse(u),u.side);if(s){sX[i]=FWK.x;sZ[i]=FWK.z;sVX[i]*=.5;sVZ[i]*=.5;
       if(reit&&sp>3.5&&(s.t==='pfaehle'||s.t==='reiter')){sHP[i]-=.8;if(sCh[i]===1)sCh[i]=2;sRush[i]=0;if(sHP[i]<=0){sterbeDir(i,-sVX[i],-sVZ[i],u,1);continue;}if(pT[i]<=0)pferdZuck(i,P_STEIG,1.1);}
       else if(sCh[i]===1)sCh[i]=2;}}
     // Fluss: Tiefwasser außerhalb der Furten ist nicht begehbar; am Ufer entlang zur nächsten Furt gleiten
@@ -495,7 +495,7 @@ function figuren(dt){
       if(sX[i]<-FELD_X+1.5)sX[i]=-FELD_X+1.5;else if(sX[i]>FELD_X-1.5)sX[i]=FELD_X-1.5;
       if(sZ[i]<-FELD_Z+1.5)sZ[i]=-FELD_Z+1.5;else if(sZ[i]>FELD_Z-1.5)sZ[i]=FELD_Z-1.5;
     }
-    if(FWK){if(FWK.aktiv&&FWK.quer(ox0,oz0,sX[i],sZ[i],FWK.klasse(u),u.side)){sX[i]=ox0;sZ[i]=oz0;sVX[i]=sVZ[i]=0;}   // letzte Sicherung an Ecken und im Gedränge
+    if(FWK){if(FWK.aktiv&&st!==S_FLIEH&&FWK.quer(ox0,oz0,sX[i],sZ[i],FWK.klasse(u),u.side)){sX[i]=ox0;sZ[i]=oz0;sVX[i]=sVZ[i]=0;}   // letzte Sicherung an Ecken und im Gedränge
       if(u.turm||FWK.tY[i]>0)turmOben(FWK,i,u,dt);}
     u.ax+=sX[i];u.az+=sZ[i];u.an++;
   }
