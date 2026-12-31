@@ -95,7 +95,7 @@ function faithNewsHtml(n){try{const F=n&&n.faith;if(!F)return'';const L=F.L||[],
 function faithWaveChoice(done){const f=S.player,F=S.fac[f],W=F&&F.relWave;if(!W||!alive(f)){if(F)F.relWave=null;done();return;}F.relWave=null;
   if(!W.old||facRel(f)===W.nr){done();return;}
   const nn=relName(W.nr),on=relName(W.old),pc=Math.round((W.sh||0.5)*100),cap=W.c!=null&&PROV_DEF[W.c]?PROV_DEF[W.c].name:'deiner Hauptstadt';
-  showModal(`${heroOr('ev_glaubenswelle',null,S.turn)}<p class="eyebrow" style="margin:0 0 6px">Epochenwechsel · Glaube</p><h2>${esc(nn)} erfasst dein Reich</h2>
+  showModal(`${heroOr(spaetKoepfe(f,ep())?'ev_glaubensbund':'ev_glaubenswelle',null,S.turn)}<p class="eyebrow" style="margin:0 0 6px">Epochenwechsel · Glaube</p><h2>${esc(nn)} erfasst dein Reich</h2>
     <p>Die Glaubenswelle des neuen Zeitalters hat ${esc(cap)} und ${pc} % deiner Orte erfasst. Dort gilt jetzt: ${esc(nn)}. Dein Staatsglaube ist bisher: ${esc(on)}.</p>
     <div class="list" style="margin-top:12px">
       <button class="rcard evopt" data-wave="go"><b>Dem neuen Glauben folgen</b><small>Staatsglaube wird ${esc(nn)}. Ordnung −1 für 4 Runden, während sich Kirche und Hof umstellen.</small></button>
