@@ -142,7 +142,7 @@ function feldwerkNeu(){
         if(o.t>3&&o.t<o.d-6)for(const p of ITEMS)if(!p.st&&Math.hypot(p.x-o.x,p.z-o.z)<o.r+p.r+4){const w=((p.x-o.x)*WIND.x+(p.z-o.z)*WIND.y)>0?1.8:.6;if(Math.random()<.022*w*p.brand*nass)zuenden(p);}
         if(o.t>=o.d){o.st=2;brennt--;if(o.zelt)verbrannt++;if(o.seg)bruch(o.seg,true);W.bild.asche(o);}}
       else if(!o.st&&(o.zelt||o.geraet||o.turm)){let n=0;for(let i=0;i<NA&&n<8;i++)if(sSt[i]<=S_KAMPF&&sSide[i]!==o.seite&&Math.abs(sX[i]-o.x)<o.r+2.2&&Math.abs(sZ[i]-o.z)<o.r+2.2&&U[sUnit[i]].state!=='flieht')n++;   // Angreifer im Lager legen Feuer
-        if(n){o.fackel+=n;if(o.fackel>(o.geraet?150:30)/nass)zuenden(o);}}}
+        if(n){o.fackel+=n;if(o.fackel>(o.geraet||o.turm?150:30)/nass)zuenden(o);}}}
     if(brennt){for(let i=0;i<NA;i++){if(sSt[i]>S_FLIEH)continue;const x=sX[i],z=sZ[i];for(const o of ITEMS)if(o.st===1&&o.t>2&&Math.abs(x-o.x)<o.r+1&&Math.abs(z-o.z)<o.r+1){const u=U[sUnit[i]];u.morale-=.06;if(Math.random()<.25){sHP[i]-=.25;if(sHP[i]<=0)sterbeDir(i,WIND.x,WIND.y,u,1);}break;}}}
     const stufe=verbrannt>=10?2:verbrannt>=4?1:0;
     if(W.lager&&stufe>(ansage.mut||0)){ansage.mut=stufe;for(const u of U)if(u.side===W.seite&&!gone(u))u.morale-=5;hinweis(W.seite===0?'Unsere Zelte brennen nieder, der Mut sinkt.':'Die Zelte des Feindes brennen nieder, sein Mut sinkt.');}
@@ -159,7 +159,7 @@ function feldwerkNeu(){
   /* ---- Computer-Führung: true = Einheit ist damit beschäftigt ---- */
   W.ki=u=>{
     if(!KIS[u.side]||gone(u)||u.state==='flieht'||u.engaged||(u.gen&&u.genAlive))return false;
-    if(turmKI(W,u))return true;
+    turmKI(W,u);
     const L=W.lage;
     if(W.geraet){const r=ausfallKI(W,u);if(r!=null)return r;}
     if(!W.lager){   // freies Feld: Wer an seiner Befestigung steht, läuft dem Feind nicht gleich entgegen

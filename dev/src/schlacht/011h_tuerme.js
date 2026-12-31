@@ -4,7 +4,7 @@
    der Rest bleibt daneben. Oben mehr Reichweite, Sicht über den Wall und Deckung; im Nahkampf unerreichbar. Der Turm kann brennen
    oder eingerissen werden, dann müssen die Männer herunter. Der Computer besetzt seine Türme selbst.
    ==================================================================================================== */
-const TURM_REICH=10,TURM_DECK=.6,TURM_MANN=6,TURM_HOCH=4.56,TURM_HP=160;
+const TURM_NAH=18,TURM_REICH=10,TURM_DECK=.6,TURM_MANN=6,TURM_HOCH=4.56,TURM_HP=160;
 const TURM_PLATZ=[[-.85,.85],[0,.95],[.85,.85],[-.95,0],[.95,0],[0,-.6]];
 function turmNeu(W,e,mitte,seite){
   const dx=mitte[0]-e.x,dz=mitte[1]-e.z,l=Math.hypot(dx,dz)||1,ry=Math.atan2(-dx,-dz);   // Leiter (lokal -z) zur Lagermitte
@@ -21,13 +21,15 @@ function turmFuellen(T,u){   // die nächsten freien Männer des Trupps (ohne Fe
     if(b<0)break;T.m[k]=b;T.auf[k]=0;}
 }
 function turmHoch(T,i){return H(T.x,T.z)+TURM_HOCH-H(sX[i],sZ[i]);}
-function turmBesetzen(W,u,T,sofort){
+/* bleibt=true (Computer): der Trupp hält seinen Platz, nur die kleine Gruppe geht zum Turm; sonst rückt der Trupp daneben. sofort = in der Aufstellung */
+function turmBesetzen(W,u,T,sofort,bleibt){
   if(u.turm)turmLos(u.turm);if(T.u!=null)turmLos(T);
-  u.turm=T;T.u=u.i;u.gm=null;u.atkT=-1;u.destX=T.sx;u.destZ=T.sz;u.hasDest=true;u.run=true;
-  if(sofort){u.cx=T.sx;u.cz=T.sz;u.hasDest=false;u.post=[u.cx,u.cz];setzSofort(u);}
+  u.turm=T;T.u=u.i;T.bleibt=!!bleibt;
+  if(!bleibt){u.gm=null;u.atkT=-1;u.destX=T.sx;u.destZ=T.sz;u.hasDest=true;u.run=true;if(sofort){u.cx=T.sx;u.cz=T.sz;u.hasDest=false;u.post=[u.cx,u.cz];setzSofort(u);}}
   turmFuellen(T,u);
-  if(sofort){T.m.forEach((i,k)=>{const c=Math.cos(T.ry),s=Math.sin(T.ry),[a,b]=TURM_PLATZ[k];T.px[k]=sX[i]=T.x+a*c+b*s;T.pz[k]=sZ[i]=T.z-a*s+b*c;T.auf[k]=1;W.tY[i]=turmHoch(T,i);});T.oben=true;}
+  if(sofort){T.m.forEach((i,k)=>turmAufstellen(W,T,i,k));T.oben=true;}
 }
+function turmAufstellen(W,T,i,k){const c=Math.cos(T.ry),s=Math.sin(T.ry),[a,b]=TURM_PLATZ[k];T.px[k]=sX[i]=T.x+a*c+b*s;T.pz[k]=sZ[i]=T.z-a*s+b*c;T.auf[k]=1;W.tY[i]=turmHoch(T,i);}
 /* je Mann: Weg zur Leiter (-> W.x, W.z als Wunschgeschwindigkeit), oben stillstehen */
 function turmGang(W,i,u){
   const T=u.turm,k=T.m.indexOf(i);if(k<0)return false;
@@ -60,19 +62,18 @@ function turmSekunde(W){
     if(n)turmHieb(W,T,n);
     if(T.u!=null&&!T.tot)turmFuellen(T,U[T.u]);}
 }
-function turmKI(W,u){
-  if(u.turm)return true;
+function turmKI(W,u){   // nur ein Turm gleich neben dem Posten: der Trupp verlässt seine Stellung nicht, die Lagerführung entscheidet weiter
+  if(u.turm)return false;
   if(!W.tuerme.length||u.side!==W.seite||!turmKann(u))return false;
-  let T=null,bd=45;for(const q of W.tuerme){if(q.tot||q.u!=null||q.item.st)continue;const d=Math.hypot(q.sx-u.cx,q.sz-u.cz);if(d<bd){bd=d;T=q;}}
-  if(!T)return false;turmBesetzen(W,u,T);return true;
+  let T=null,bd=TURM_NAH;for(const q of W.tuerme){if(q.tot||q.u!=null||q.item.st)continue;const d=Math.hypot(q.x-u.cx,q.z-u.cz);if(d<bd){bd=d;T=q;}}
+  if(T)turmBesetzen(W,u,T,false,true);return false;
 }
 function turmNeuAnfang(W){
   for(const T of W.tuerme){turmLos(T);T.weg.length=0;T.hp=TURM_HP;T.tot=false;T.stufe=0;T.hit=-9;T.e.k='turm';T.e.c.setScalar(1);}
   W.tY.fill(0);for(const u of U)u.turm=null;
   if(!W.tuerme.length)return;
   if(KIS[W.seite]){   // Computer: seine Schützen steigen gleich hinauf, die vordersten Türme zuerst
-    const frei=W.tuerme.slice();
-    for(const u of U){if(u.side!==W.seite||!turmKann(u)||!frei.length)continue;frei.sort((a,b)=>Math.hypot(a.sx-u.cx,a.sz-u.cz)-Math.hypot(b.sx-u.cx,b.sz-u.cz));turmBesetzen(W,u,frei.shift(),true);}}
+    for(const u of U){if(u.side!==W.seite||!turmKann(u))continue;turmKI(W,u);const T=u.turm;if(T){T.m.forEach((i,k)=>turmAufstellen(W,T,i,k));T.oben=true;}}}
   else if(W.seite===0)hinweis('Wähle Schützen und tippe einen Wachturm an, um ihn zu besetzen.');
 }
 /* Tipp auf einen Turm mit gewählten Schützen: am Bild messen (der Bodenpunkt läge weit dahinter) */
@@ -89,8 +90,8 @@ function turmTipp(px,py){
 function turmPruef(W,dt){
   for(const T of W.tuerme){
     if(T.u!=null){const u=U[T.u];
-      if(!turmKann(u)||T.tot||u.turm!==T||u.hasDest&&Math.hypot(u.destX-T.sx,u.destZ-T.sz)>9||!u.hasDest&&Math.hypot(u.cx-T.x,u.cz-T.z)>24)turmLos(T);
-      else if(u.hasDest&&Math.hypot(u.cx-T.sx,u.cz-T.sz)<5)halt(u);}
+      if(!turmKann(u)||T.tot||u.turm!==T||!T.bleibt&&u.hasDest&&Math.hypot(u.destX-T.sx,u.destZ-T.sz)>9||!u.hasDest&&Math.hypot(u.cx-T.x,u.cz-T.z)>24)turmLos(T);
+      else if(!T.bleibt&&u.hasDest&&Math.hypot(u.cx-T.sx,u.cz-T.sz)<5)halt(u);}
     for(let k=T.weg.length;k--;){const i=T.weg[k];W.tY[i]=Math.max(0,W.tY[i]-4*dt);if(!W.tY[i])T.weg.splice(k,1);}
     for(const i of T.m)if(sSt[i]>S_KAMPF)W.tY[i]=Math.max(0,W.tY[i]-6*dt);}
 }

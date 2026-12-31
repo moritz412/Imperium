@@ -378,7 +378,7 @@ function figuren(dt){
     // Feldwerk: Fliehende suchen Tor oder Bresche; wer auf einen Turm soll, geht zur Leiter
     if(FWK&&FWK.aktiv){if(st===S_FLIEH){if(sDelay[i]<=0&&(dvx||dvz)&&FWK.flucht(i,u,dvx,dvz,dt)){if(FWK.x===null){soldatWeg(i);continue;}dvx=FWK.x;dvz=FWK.z;face=Math.atan2(dvx,dvz);hf=true;}}
       else if(u.turm&&turmGang(FWK,i,u)){dvx=FWK.x;dvz=FWK.z;if(dvx||dvz){face=Math.atan2(dvx,dvz);hf=true;}}
-      else if(schlachtZ-FWK.AT[i]<1.3&&!reit&&sp2(dvx,dvz)<.2){face=FWK.AF[i];hf=true;}}
+      else if(schlachtZ-FWK.AT[i]<1.3&&!reit&&sFoe[i]<0&&sp2(dvx,dvz)<.2){face=FWK.AF[i];hf=true;}}
     // Gelände: bergauf langsamer und müder, bergab etwas schneller, Wald bremst
     let slope=0;
     if(dvx!==0||dvz!==0){

@@ -34,7 +34,7 @@ const TYPEN=(process.env.TYPEN||'castrum,wagenburg,palisade,jurten,schanze,redou
   ok('Tipp auf den Turm: Schützen oben',r.u===r.i&&r.oben>=4,r);await bild('turm_besetzt',null);
   /* Schlacht: Computer besetzt von selbst, Männer klettern sichtbar, Turm fällt */
   await lade('&lager=1,,palisade');
-  r=await p.evaluate(()=>{const S=SCHLACHT,W=S.feldwerk;S.kiSeiten(true,true);S.start();const vor=W.tuerme.filter(T=>T.u!=null).length;S._sim(15);
+  r=await p.evaluate(()=>{const S=SCHLACHT,W=S.feldwerk;S.kiSeiten(true,true);const U=S._figuren.U;{const u=U.find(q=>q.side===1&&q.fern&&!q.art&&!q.def.reit);if(u&&!W.tuerme.some(T=>T.u!=null))S.versetzen(u.i,W.tuerme[0].sx,W.tuerme[0].sz);}S.start();S._sim(1);const vor=W.tuerme.filter(T=>T.u!=null).length;S._sim(20);
     const T=W.tuerme.find(q=>q.u!=null);if(!T)return{vor};const oben=T.m.filter(id=>W.tY[id]>3).length,u=S._figuren.U[T.u];return{vor,oben,name:u.name,x:T.x,z:T.z,k:W.tuerme.indexOf(T)};});
   ok('Computer besetzt Türme von selbst',r.vor>=1&&r.oben>=3,r);
   if(r.x!=null){await bild('turm_ki',[.6,.5,30,r.x,r.z]);
