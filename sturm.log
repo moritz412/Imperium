@@ -1,0 +1,24 @@
+[{"i":0,"n":"Krieger I","fern":false,"reit":false,"art":false,"f":["keil"]},{"i":1,"n":"Miliz","fern":false,"reit":false,"art":false,"f":["schildwall"]},{"i":2,"n":"Krieger II","fern":false,"reit":false,"art":false,"f":["keil"]},{"i":3,"n":"Schwertkämpfer","fern":false,"reit":false,"art":false,"f":["schildwall"]},{"i":4,"n":"Plänkler","fern":true,"reit":false,"art":false,"f":[]},{"i":5,"n":"Adlige Reiter","fern":false,"reit":true,"art":false,"f":["keil"]}]
+PASS Nahkampfreiter haben den Keil  [["Adlige Reiter",["keil"]]]
+PASS Aufstellung: Truppe steht sofort am neuen Platz  {"a":[-9.96128386259079,-63.395625591278076],"s":[60,-60],"m":[60.038001641260145,-59.98974429368063],"d":0.039361202351731024}
+PASS Aufstellung hinter der Stadt möglich  [1.010531650165659e-14,142,-0.012689538922849275,142.00602441065718]
+PASS Rammbock, Leitern und Schützen vorher zugeteilt  {"tor":true,"leiter":true,"fern":true,"art":null,"p":[["Krieger I",-119,60,true],["Miliz",-106,112,true],["Plänkler",-114,118,true]]}
+PASS Rammbock höchstens 0,8 m/s, Leiterträger höchstens 1,15 m/s  [[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42]]
+PASS Schützen holen keine Leitern  {"wA":false,"mun":180,"schiess":true,"atk":-1}
+ZEITEN Tor/Leiter ab Beginn (s) {"v":[[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42],[0.8,0.42]],"tor":55,"leiter":40,"schuetze":{"wA":false,"mun":180,"schiess":true,"atk":-1},"torhp":[0,144],"st":["flieht",7,"steht",40]}
+PASS keine Fehler  []
+7/7
+PASS Rom sieht Ostasien am Anfang nicht  {"T":["Alte Welt"],"vers":true}
+PASS Tipp ins Land: Heer lagert dort, kein Angriffsfenster, keine Belagerung  {"lab":"➜ Hier lagern","lab2":"⚔ Stadt angreifen","da":true,"inl":true,"offen":false,"o":"etrusker","pos":true,"sieg":0}
+PASS Aus dem Lager lässt sich die Stadt in der nächsten Runde angreifen  {"da":true,"zu":true,"t":"✕Angriff auf EtrurienLegio I gegen EtruskerEin Sieg vertreib","k":["Im Lager bleiben","Schlacht schlagen","Bei Nacht angreifen","Berechnen"]}
+PASS Rückweg ins eigene Land geht  {"p":true,"offen":false}
+PASS Tipp auf die Stadt: Angriff wie bisher, dazu „Nur einrücken“  {"t":"✕Angriff auf EtrurienLegio I gegen Etrus","p":true,"k":["Nur einrücken","Schlacht schlagen","Bei Nacht angreifen","Berechnen"]}
+PASS Der Feind greift ein Lager an, wenn er stark genug ist  {"ein":true,"o":"etrusker","n0":360,"n1":90,"da":false,"inl":null}
+PASS Weites Ziel im Feindesland: Marsch über mehrere Runden  {"z":3,"n1":2,"g":3,"st":[2,3],"da":true,"inl":3}
+PASS Friede: Heer verlässt das Lager  {"weg":true,"inl":null,"w":false}
+PASS Spielstand ladbar
+ABBRUCH page.evaluate: ReferenceError: gehVorschlaege is not defined
+    at eval (eval at evaluate (:290:30), <anonymous>:1:217)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+ENDE 1 nach 112 s

@@ -1,0 +1,24 @@
+PASS hoch nebel
+PASS hoch klar
+PASS hoch regen
+PASS hoch schnee
+PASS hoch hitze
+PASS mittel nebel
+PASS mittel klar
+PASS mittel regen
+PASS mittel schnee
+PASS mittel hitze
+PASS niedrig nebel
+PASS niedrig klar
+PASS niedrig regen
+PASS niedrig schnee
+PASS niedrig hitze
+GEFECHT karthago: 25 Hindernisse, Gruppenmitte 155,16
+  quer    Start 112,12 -> Ziel 185,20: angekommen nach 87 s | größte Eindringtiefe 0.04 m, Zeit im Hindernis 0.0 s | OK
+  laengs  Start 155,60 -> Ziel 155,-18: angekommen nach 90 s | größte Eindringtiefe 0.00 m, Zeit im Hindernis 0.0 s | OK
+GEFECHT kelten: 21 Hindernisse, Gruppenmitte 146,20
+  quer    Start 96,13 -> Ziel 185,26: angekommen nach 110 s | größte Eindringtiefe 0.05 m, Zeit im Hindernis 0.0 s | OK
+  laengs  Start 146,71 -> Ziel 146,-20: angekommen nach 111 s | größte Eindringtiefe 0.00 m, Zeit im Hindernis 0.0 s | OK
+FEHLER (Seite) keine
+ERGEBNIS: alle Wege frei
+ENDE 0 nach 828 s
