@@ -26,7 +26,7 @@ var SW=BU?(()=>{
       if(_v.z<1&&x>130&&x<innerWidth-240&&y>150&&y<innerHeight-190&&!G.some(r=>x<r.right+6&&x+150>r.left-6&&y<r.bottom+20&&y+18>r.top-6)){tafel.style.transform='translate('+x.toFixed(0)+'px,'+y.toFixed(0)+'px)';ok=true;break;}}tafel.hidden=!ok;}};
   return o;})():null;
 /* ---- Setzschilde: Schützen zu Fuß führen sie im Sturm auf Burg und Mauer mit (Antike und Mittelalter). Sie fangen Geschosse von vorn ab, nichts gegen Steine aus Bliden und gegen Nahkampf ---- */
-const SZ_P=.6;
+const SZ_P=0;
 var SZ=WA&&(BU||(GEL.mauer.ep|0)<3)?(()=>{
   let ms=null;const _m=new THREE.Matrix4(),_q=new THREE.Quaternion(),_e=new THREE.Euler(),_s=new THREE.Vector3(1,1,1),_p=new THREE.Vector3(),_c=new THREE.Color();
   const kann=u=>u.side===1-WA.seite&&u.fern&&!u.reit&&!u.art&&!u.ele&&['pfeil','bolzen','stein'].includes(u.def.fern.typ);
