@@ -1,0 +1,27 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/430 [00:00<?, ?it/s]Loading weights:  92%|█████████▏| 396/430 [00:00<00:00, 3945.45it/s]Loading weights: 100%|██████████| 430/430 [00:00<00:00, 3978.91it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 11520.08it/s]
+/tmp/w/lib/python3.12/site-packages/torch/nn/functional.py:6960: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+L4_angriff-L0_s1.flac Angriff! 338 mann 0.99 weib 0.01 aehnl 0.86
+L4_angriff-L0_s2.flac Angriff! 293 mann 0.98 weib 0.01 aehnl 0.87
+L4_angriff-L0_s3.flac Angriff! 302 mann 0.99 weib 0.0 aehnl 0.81
+L4_angriff-L1_s11.flac Angriff! 277 mann 1.0 weib 0.0 aehnl 0.93
+L4_angriff-L1_s12.flac I'm good. 283 mann 0.94 weib 0.02 aehnl 0.82
+L4_angriff-L1_s13.flac Angriff! 289 mann 0.99 weib 0.01 aehnl 0.86
+L4_angriff-L1_s14.flac Angriff! 267 mann 0.99 weib 0.01 aehnl 0.89
+L4_angriff-L2_s31.flac Nope! 245 mann 1.0 weib 0.0 aehnl 0.81
+L4_angriff-L2_s32.flac Nein, nein! 233 mann 1.0 weib 0.0 aehnl 0.81
+L4_angriff-L2_s33.flac Nuss! Nuss! Nuss! Griff! 267 mann 1.0 weib 0.0 aehnl 0.91
+L4_angriff-L2_s34.flac Nein! 288 mann 0.22 weib 0.78 aehnl 0.88
+L4_sieg-L0_s1.flac Zeke! Zeke! 393 mann 0.99 weib 0.0 aehnl 0.82
+L4_sieg-L0_s2.flac Zeke! Zeke! 360 mann 1.0 weib 0.0 aehnl 0.84
+L4_sieg-L0_s3.flac Zeke! Zeke! 361 mann 1.0 weib 0.0 aehnl 0.72
+L4_sieg-L1_s11.flac Sieg! Sieg! 316 mann 1.0 weib 0.0 aehnl 0.87
+L4_sieg-L1_s12.flac Sieg! Sieg! 340 mann 1.0 weib 0.0 aehnl 0.86
+L4_sieg-L1_s13.flac Zeke! Zeke! 326 mann 1.0 weib 0.0 aehnl 0.87
+L4_sieg-L1_s14.flac Zeke! Zeke! 308 mann 1.0 weib 0.0 aehnl 0.86
+L4_sieg-L2_s31.flac Zeke! Zeke! 270 mann 0.88 weib 0.12 aehnl 0.82
+L4_sieg-L2_s32.flac Sieg! Sieg! 216 mann 1.0 weib 0.0 aehnl 0.83
+L4_sieg-L2_s33.flac Zeke! Zeke! 257 mann 1.0 weib 0.0 aehnl 0.88
+L4_sieg-L2_s34.flac Zeek! Zeek! 265 mann 1.0 weib 0.0 aehnl 0.88

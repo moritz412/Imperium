@@ -1,0 +1,1 @@
+{"k": "feldherr2-alt", "call": "feldherr2", "voice": "alt", "text": "Viele von uns haben Angst. Doch heute weicht keiner von euch!", "seeds": [21, 22, 23], "ref": "ref/alt.flac", "ref_text": "Schilde hoch! Haltet stand!", "job": "alt0", "model": "qwen_base", "name": "alt0_feldherr2-alt_s22", "sec": 4.32, "gen_s": 26.347442388534546, "peak_raw": 0.6408989429473877}

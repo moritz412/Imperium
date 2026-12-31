@@ -1,0 +1,1 @@
+{"k": "gebruell-L0", "call": "gebruell", "voice": "L0", "text": "Raaaaaaaaah!", "seeds": [1, 2, 3], "ref": "ref/L0.flac", "ref_text": "Schilde hoch!", "job": "L7", "model": "qwen_base", "name": "L7_gebruell-L0_s1", "sec": 0.96, "gen_s": 11.035061120986938, "peak_raw": 0.5519249439239502}

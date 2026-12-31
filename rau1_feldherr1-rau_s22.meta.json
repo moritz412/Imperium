@@ -1,0 +1,1 @@
+{"k": "feldherr1-rau", "call": "feldherr1", "voice": "rau", "text": "Seht sie euch an, Männer. Heute zeigen wir ihnen, wer wir sind!", "seeds": [21, 22, 23], "ref": "ref/rau.flac", "ref_text": "Schilde hoch! Haltet stand!", "job": "rau1", "model": "qwen_base", "name": "rau1_feldherr1-rau_s22", "sec": 4.08, "gen_s": 26.34346342086792, "peak_raw": 0.7519091963768005}

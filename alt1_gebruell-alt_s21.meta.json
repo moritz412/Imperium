@@ -1,0 +1,1 @@
+{"k": "gebruell-alt", "call": "gebruell", "voice": "alt", "text": "Raaaaaaaaah!", "seeds": [21, 22, 23], "ref": "ref/alt.flac", "ref_text": "Schilde hoch! Haltet stand!", "job": "alt1", "model": "qwen_base", "name": "alt1_gebruell-alt_s21", "sec": 0.96, "gen_s": 10.546175956726074, "peak_raw": 0.7714197635650635}

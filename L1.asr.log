@@ -1,0 +1,27 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/430 [00:00<?, ?it/s]Loading weights:  97%|█████████▋| 417/430 [00:00<00:00, 4153.31it/s]Loading weights: 100%|██████████| 430/430 [00:00<00:00, 4232.94it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 24975.60it/s]
+/tmp/w/lib/python3.12/site-packages/torch/nn/functional.py:6960: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+L1_stand-L0_s1.flac Haltet Stand! 296 mann 1.0 weib 0.0 aehnl 0.78
+L1_stand-L0_s2.flac Haltet Stand! 327 mann 1.0 weib 0.0 aehnl 0.92
+L1_stand-L0_s3.flac Haltet Stand! 345 mann 1.0 weib 0.0 aehnl 0.87
+L1_stand-L1_s11.flac Haltet Stand! 280 mann 1.0 weib 0.0 aehnl 0.92
+L1_stand-L1_s12.flac Haltet Stand! 268 mann 1.0 weib 0.0 aehnl 0.93
+L1_stand-L1_s13.flac Haltet Stand! 272 mann 1.0 weib 0.0 aehnl 0.89
+L1_stand-L1_s14.flac Haltet Stand! 279 mann 1.0 weib 0.0 aehnl 0.89
+L1_stand-L2_s31.flac Nat, haltet stand! 227 mann 1.0 weib 0.0 aehnl 0.76
+L1_stand-L2_s32.flac Nattes Stalt! 285 mann 0.99 weib 0.01 aehnl 0.8
+L1_stand-L2_s33.flac Na, Teilstand! 254 mann 1.0 weib 0.0 aehnl 0.87
+L1_stand-L2_s34.flac Nass, nass, nass, nass, nass, nass, nass, hoch, ha 266 mann 1.0 weib 0.0 aehnl 0.79
+L1_zurueck-L0_s1.flac Zurück! Zurück! 408 mann 1.0 weib 0.0 aehnl 0.86
+L1_zurueck-L0_s2.flac Zurück! Zurück! 375 mann 1.0 weib 0.0 aehnl 0.83
+L1_zurueck-L0_s3.flac Zurück! Zurück! 378 mann 1.0 weib 0.0 aehnl 0.85
+L1_zurueck-L1_s11.flac Zurück! Zurück! 325 mann 0.68 weib 0.31 aehnl 0.87
+L1_zurueck-L1_s12.flac Zurück! Zurück! 346 mann 1.0 weib 0.0 aehnl 0.9
+L1_zurueck-L1_s13.flac Zurück! Zurück! 344 mann 0.99 weib 0.01 aehnl 0.88
+L1_zurueck-L1_s14.flac Zurück! Zurück! 271 mann 0.99 weib 0.01 aehnl 0.88
+L1_zurueck-L2_s31.flac Zurück! Zurück! 275 mann 0.98 weib 0.02 aehnl 0.89
+L1_zurueck-L2_s32.flac Zurück! Zurück! 288 mann 0.71 weib 0.21 aehnl 0.87
+L1_zurueck-L2_s33.flac Zurück! Zurück! 278 mann 1.0 weib 0.0 aehnl 0.85
+L1_zurueck-L2_s34.flac Zurück! Zurück! 271 mann 1.0 weib 0.0 aehnl 0.88

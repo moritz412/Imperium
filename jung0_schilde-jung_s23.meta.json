@@ -1,0 +1,1 @@
+{"k": "schilde-jung", "call": "schilde", "voice": "jung", "text": "Schilde hoch!", "seeds": [21, 22, 23], "ref": "ref/jung.flac", "ref_text": "Schilde hoch! Haltet stand!", "job": "jung0", "model": "qwen_base", "name": "jung0_schilde-jung_s23", "sec": 0.96, "gen_s": 7.103484392166138, "peak_raw": 0.4311617314815521}

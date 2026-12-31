@@ -1,0 +1,1 @@
+{"k": "tor-jung", "call": "tor", "voice": "jung", "text": "Das Tor ist offen!", "seeds": [21, 22, 23], "ref": "ref/jung.flac", "ref_text": "Schilde hoch! Haltet stand!", "job": "jung0", "model": "qwen_base", "name": "jung0_tor-jung_s22", "sec": 1.76, "gen_s": 12.011781930923462, "peak_raw": 0.6209927797317505}

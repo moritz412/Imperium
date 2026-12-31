@@ -1,0 +1,1 @@
+{"k": "stand-alt", "call": "stand", "voice": "alt", "text": "Haltet stand!", "seeds": [21, 22, 23], "ref": "ref/alt.flac", "ref_text": "Schilde hoch! Haltet stand!", "job": "alt1", "model": "qwen_base", "name": "alt1_stand-alt_s23", "sec": 1.04, "gen_s": 11.191725969314575, "peak_raw": 0.6617069244384766}

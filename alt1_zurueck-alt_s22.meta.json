@@ -1,0 +1,1 @@
+{"k": "zurueck-alt", "call": "zurueck", "voice": "alt", "text": "Zurück! Zurück!", "seeds": [21, 22, 23], "ref": "ref/alt.flac", "ref_text": "Schilde hoch! Haltet stand!", "job": "alt1", "model": "qwen_base", "name": "alt1_zurueck-alt_s22", "sec": 1.28, "gen_s": 13.20880675315857, "peak_raw": 0.4768487811088562}

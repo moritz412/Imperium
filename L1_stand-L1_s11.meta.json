@@ -1,0 +1,1 @@
+{"k": "stand-L1", "call": "stand", "voice": "L1", "text": "Haltet stand!", "seeds": [11, 12, 13, 14], "ref": "ref/L1.flac", "ref_text": "Schilde hoch!", "job": "L1", "model": "qwen_base", "name": "L1_stand-L1_s11", "sec": 1.12, "gen_s": 8.031187534332275, "peak_raw": 0.3351210951805115}

@@ -1,0 +1,1 @@
+{"k": "feldherr2-rau", "call": "feldherr2", "voice": "rau", "text": "Viele von uns haben Angst. Doch heute weicht keiner von euch!", "seeds": [21, 22, 23], "ref": "ref/rau.flac", "ref_text": "Schilde hoch! Haltet stand!", "job": "rau0", "model": "qwen_base", "name": "rau0_feldherr2-rau_s22", "sec": 3.76, "gen_s": 34.79594421386719, "peak_raw": 0.751998245716095}

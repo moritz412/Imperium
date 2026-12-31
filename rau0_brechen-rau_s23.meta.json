@@ -1,0 +1,1 @@
+{"k": "brechen-rau", "call": "brechen", "voice": "rau", "text": "Sie brechen! Sie brechen!", "seeds": [21, 22, 23], "ref": "ref/rau.flac", "ref_text": "Schilde hoch! Haltet stand!", "job": "rau0", "model": "qwen_base", "name": "rau0_brechen-rau_s23", "sec": 2.080041666666667, "gen_s": 19.978698015213013, "peak_raw": 0.6189676523208618}

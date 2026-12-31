@@ -1,0 +1,29 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/430 [00:00<?, ?it/s]Loading weights: 100%|██████████| 430/430 [00:00<00:00, 5506.79it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 13333.07it/s]
+/tmp/w/lib/python3.12/site-packages/torch/nn/functional.py:6960: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+alt0_angriff-alt_s21.flac Angriff! 243 mann 1.0 weib 0.0 aehnl 0.79
+alt0_angriff-alt_s22.flac Angriff! 240 mann 1.0 weib 0.0 aehnl 0.85
+alt0_angriff-alt_s23.flac Angriff! 287 mann 1.0 weib 0.0 aehnl 0.69
+alt0_brechen-alt_s21.flac Sie brechen! Sie brechen! 195 mann 1.0 weib 0.0 aehnl 0.84
+alt0_brechen-alt_s22.flac Sie brechen! Sie brechen! 208 mann 1.0 weib 0.0 aehnl 0.79
+alt0_brechen-alt_s23.flac Sie brechen! Sie brechen! 239 mann 1.0 weib 0.0 aehnl 0.81
+alt0_feldherr2-alt_s21.flac Viele von uns haben Angst, doch heute weicht keine 217 mann 1.0 weib 0.0 aehnl 0.73
+alt0_feldherr2-alt_s22.flac Viele von uns haben Angst, doch heute weicht keine 231 mann 1.0 weib 0.0 aehnl 0.71
+alt0_feldherr2-alt_s23.flac Viele von uns haben Angst, doch heute weicht keine 220 mann 1.0 weib 0.0 aehnl 0.6
+alt0_rechts-alt_s21.flac Reiter von rechts! 223 mann 1.0 weib 0.0 aehnl 0.6
+alt0_rechts-alt_s22.flac Reiter von rechts! 255 mann 1.0 weib 0.0 aehnl 0.6
+alt0_rechts-alt_s23.flac Reiter von rechts! 236 mann 1.0 weib 0.0 aehnl 0.43
+alt0_schilde-alt_s21.flac Schilder hoch! 275 mann 1.0 weib 0.0 aehnl 0.92
+alt0_schilde-alt_s22.flac Schilder hoch! 244 mann 1.0 weib 0.0 aehnl 0.88
+alt0_schilde-alt_s23.flac Schilde hoch! 282 mann 1.0 weib 0.0 aehnl 0.9
+alt0_sieg-alt_s21.flac Zeke! Zeke! 284 mann 1.0 weib 0.0 aehnl 0.64
+alt0_sieg-alt_s22.flac Zeke! Zeke! 310 mann 1.0 weib 0.0 aehnl 0.82
+alt0_sieg-alt_s23.flac Zeke! Zeke! 262 mann 1.0 weib 0.0 aehnl 0.74
+alt0_tor-alt_s21.flac Das Tor ist offen! 232 mann 1.0 weib 0.0 aehnl 0.8
+alt0_tor-alt_s22.flac Das Tor ist offen! 225 mann 1.0 weib 0.0 aehnl 0.77
+alt0_tor-alt_s23.flac Das Tor ist offen. 190 mann 1.0 weib 0.0 aehnl 0.75
+alt0_weicht-alt_s21.flac Keiner weicht zurück! 231 mann 1.0 weib 0.0 aehnl 0.81
+alt0_weicht-alt_s22.flac Keiner weicht zurück! 249 mann 1.0 weib 0.0 aehnl 0.86
+alt0_weicht-alt_s23.flac Keiner weicht zurück! 243 mann 1.0 weib 0.0 aehnl 0.76

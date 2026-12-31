@@ -1,0 +1,1 @@
+{"k": "vor-alt", "call": "vor", "voice": "alt", "text": "Vorwärts! Vorwärts!", "seeds": [21, 22, 23], "ref": "ref/alt.flac", "ref_text": "Schilde hoch! Haltet stand!", "job": "alt1", "model": "qwen_base", "name": "alt1_vor-alt_s23", "sec": 1.76, "gen_s": 17.58021640777588, "peak_raw": 0.6011159420013428}

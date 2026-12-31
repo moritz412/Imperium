@@ -1,0 +1,1 @@
+{"k": "weicht-alt", "call": "weicht", "voice": "alt", "text": "Keiner weicht zurück!", "seeds": [21, 22, 23], "ref": "ref/alt.flac", "ref_text": "Schilde hoch! Haltet stand!", "job": "alt0", "model": "qwen_base", "name": "alt0_weicht-alt_s21", "sec": 1.2, "gen_s": 8.440346717834473, "peak_raw": 0.6465351581573486}

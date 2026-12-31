@@ -1,0 +1,1 @@
+{"k": "zurueck-L2", "call": "zurueck", "voice": "L2", "text": "Zurück! Zurück!", "seeds": [31, 32, 33, 34], "ref": "ref/L2.flac", "ref_text": "Schilde hoch!", "job": "L1", "model": "qwen_base", "name": "L1_zurueck-L2_s31", "sec": 1.6, "gen_s": 10.721739053726196, "peak_raw": 0.24334238469600677}

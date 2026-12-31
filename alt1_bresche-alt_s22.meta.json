@@ -1,0 +1,1 @@
+{"k": "bresche-alt", "call": "bresche", "voice": "alt", "text": "In die Bresche!", "seeds": [21, 22, 23], "ref": "ref/alt.flac", "ref_text": "Schilde hoch! Haltet stand!", "job": "alt1", "model": "qwen_base", "name": "alt1_bresche-alt_s22", "sec": 1.12, "gen_s": 11.919710397720337, "peak_raw": 0.6826969981193542}

@@ -1,0 +1,1 @@
+{"k": "bresche-rau", "call": "bresche", "voice": "rau", "text": "In die Bresche!", "seeds": [21, 22, 23], "ref": "ref/rau.flac", "ref_text": "Schilde hoch! Haltet stand!", "job": "rau1", "model": "qwen_base", "name": "rau1_bresche-rau_s22", "sec": 0.88, "gen_s": 6.6888182163238525, "peak_raw": 0.5641111135482788}

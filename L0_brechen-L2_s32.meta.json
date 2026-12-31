@@ -1,0 +1,1 @@
+{"k": "brechen-L2", "call": "brechen", "voice": "L2", "text": "Sie brechen! Sie brechen!", "seeds": [31, 32, 33, 34], "ref": "ref/L2.flac", "ref_text": "Schilde hoch!", "job": "L0", "model": "qwen_base", "name": "L0_brechen-L2_s32", "sec": 2.08, "gen_s": 14.179628849029541, "peak_raw": 0.29508817195892334}

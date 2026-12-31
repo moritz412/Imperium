@@ -1,0 +1,1 @@
+{"k": "feldherr1-L2", "call": "feldherr1", "voice": "L2", "text": "Seht sie euch an, Männer. Heute zeigen wir ihnen, wer wir sind!", "seeds": [31, 32, 33, 34], "ref": "ref/L2.flac", "ref_text": "Schilde hoch!", "job": "L5", "model": "qwen_base", "name": "L5_feldherr1-L2_s34", "sec": 3.52, "gen_s": 32.13959860801697, "peak_raw": 0.3553227484226227}

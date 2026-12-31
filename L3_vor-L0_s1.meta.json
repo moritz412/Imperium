@@ -1,0 +1,1 @@
+{"k": "vor-L0", "call": "vor", "voice": "L0", "text": "Vorwärts! Vorwärts!", "seeds": [1, 2, 3], "ref": "ref/L0.flac", "ref_text": "Schilde hoch!", "job": "L3", "model": "qwen_base", "name": "L3_vor-L0_s1", "sec": 1.76, "gen_s": 16.713723182678223, "peak_raw": 0.6039319038391113}

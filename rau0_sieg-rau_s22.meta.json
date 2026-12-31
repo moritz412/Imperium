@@ -1,0 +1,1 @@
+{"k": "sieg-rau", "call": "sieg", "voice": "rau", "text": "Sieg! Sieg!", "seeds": [21, 22, 23], "ref": "ref/rau.flac", "ref_text": "Schilde hoch! Haltet stand!", "job": "rau0", "model": "qwen_base", "name": "rau0_sieg-rau_s22", "sec": 2.24, "gen_s": 22.056591272354126, "peak_raw": 0.4730825126171112}

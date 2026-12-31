@@ -1,0 +1,54 @@
+
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+ 
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files:  25%|██▌       | 1/4 [00:00<00:00,  9.57it/s]Fetching 4 files: 100%|██████████| 4/4 [00:02<00:00,  1.91it/s]Fetching 4 files: 100%|██████████| 4/4 [00:02<00:00,  1.91it/s]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+jung1_stand-jung_s21 1.04 s Audio in 7 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+jung1_stand-jung_s22 1.44 s Audio in 9 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+jung1_stand-jung_s23 1.12 s Audio in 7 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+jung1_vor-jung_s21 1.76 s Audio in 11 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+jung1_vor-jung_s22 2.32 s Audio in 14 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+jung1_vor-jung_s23 1.6 s Audio in 10 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+jung1_links-jung_s21 1.2 s Audio in 8 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+jung1_links-jung_s22 1.84 s Audio in 11 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+jung1_links-jung_s23 1.12 s Audio in 7 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+jung1_pfeile-jung_s21 1.36 s Audio in 9 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+jung1_pfeile-jung_s22 2.16 s Audio in 13 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+jung1_pfeile-jung_s23 1.36 s Audio in 9 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+jung1_zurueck-jung_s21 1.28 s Audio in 8 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+jung1_zurueck-jung_s22 2.4 s Audio in 15 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+jung1_zurueck-jung_s23 1.36 s Audio in 8 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+jung1_bresche-jung_s21 0.96 s Audio in 7 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+jung1_bresche-jung_s22 1.36 s Audio in 8 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+jung1_bresche-jung_s23 0.88 s Audio in 6 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+jung1_feldherr1-jung_s21 3.44 s Audio in 20 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+jung1_feldherr1-jung_s22 4.32 s Audio in 25 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+jung1_feldherr1-jung_s23 3.68 s Audio in 21 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+jung1_gebruell-jung_s21 0.8 s Audio in 5 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+jung1_gebruell-jung_s22 4.96 s Audio in 28 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+jung1_gebruell-jung_s23 0.88 s Audio in 6 s

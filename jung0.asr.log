@@ -1,0 +1,29 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/430 [00:00<?, ?it/s]Loading weights: 100%|██████████| 430/430 [00:00<00:00, 9651.00it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 16202.69it/s]
+/tmp/w/lib/python3.12/site-packages/torch/nn/functional.py:6960: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+jung0_angriff-jung_s21.flac Angriff! 345 mann 0.97 weib 0.03 aehnl 0.57
+jung0_angriff-jung_s22.flac Angriff! 310 mann 0.91 weib 0.08 aehnl 0.62
+jung0_angriff-jung_s23.flac Angriff! 336 mann 0.97 weib 0.03 aehnl 0.36
+jung0_brechen-jung_s21.flac Sie brechen! Sie brechen! 317 mann 0.99 weib 0.01 aehnl 0.73
+jung0_brechen-jung_s22.flac Zipration! Zipration! 300 mann 0.99 weib 0.01 aehnl 0.45
+jung0_brechen-jung_s23.flac Sie brechen! Sie brechen! 332 mann 1.0 weib 0.0 aehnl 0.61
+jung0_feldherr2-jung_s21.flac Viele von uns haben Angst, doch heute weicht keine 289 mann 1.0 weib 0.0 aehnl 0.63
+jung0_feldherr2-jung_s22.flac Viele von uns haben Angst, doch heute weicht keine 290 mann 1.0 weib 0.0 aehnl 0.49
+jung0_feldherr2-jung_s23.flac Viele von uns haben Angst, doch heute weicht keine 276 mann 1.0 weib 0.0 aehnl 0.57
+jung0_rechts-jung_s21.flac Reiter von rechts! 286 mann 1.0 weib 0.0 aehnl 0.49
+jung0_rechts-jung_s22.flac Reiter von rechts! 329 mann 1.0 weib 0.0 aehnl 0.55
+jung0_rechts-jung_s23.flac Reiter von Recht! 307 mann 1.0 weib 0.0 aehnl 0.56
+jung0_schilde-jung_s21.flac Schilder hoch! 324 mann 0.99 weib 0.01 aehnl 0.75
+jung0_schilde-jung_s22.flac Schilde hoch! 326 mann 0.99 weib 0.01 aehnl 0.6
+jung0_schilde-jung_s23.flac Schilder hoch! 386 mann 0.55 weib 0.21 aehnl 0.74
+jung0_sieg-jung_s21.flac Zeke! Zeke! 384 mann 0.99 weib 0.01 aehnl 0.57
+jung0_sieg-jung_s22.flac Zeke! Zeke! 404 mann 0.78 weib 0.21 aehnl 0.5
+jung0_sieg-jung_s23.flac Zeke! Zeke! 345 mann 1.0 weib 0.0 aehnl 0.54
+jung0_tor-jung_s21.flac Das Tor ist offen! 304 mann 1.0 weib 0.0 aehnl 0.61
+jung0_tor-jung_s22.flac Das Tor ist offen! 294 mann 0.99 weib 0.01 aehnl 0.53
+jung0_tor-jung_s23.flac Das Tor ist offen! 281 mann 1.0 weib 0.0 aehnl 0.58
+jung0_weicht-jung_s21.flac Keiner weicht zurück! 242 mann 1.0 weib 0.0 aehnl 0.58
+jung0_weicht-jung_s22.flac Keiner weicht zurück! 333 mann 1.0 weib 0.0 aehnl 0.68
+jung0_weicht-jung_s23.flac Keiner weicht zurück! 318 mann 1.0 weib 0.0 aehnl 0.76

@@ -1,0 +1,1 @@
+{"k": "vor-rau", "call": "vor", "voice": "rau", "text": "Vorwärts! Vorwärts!", "seeds": [21, 22, 23], "ref": "ref/rau.flac", "ref_text": "Schilde hoch! Haltet stand!", "job": "rau1", "model": "qwen_base", "name": "rau1_vor-rau_s22", "sec": 1.84, "gen_s": 11.959480285644531, "peak_raw": 0.6832941174507141}

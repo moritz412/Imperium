@@ -1,0 +1,1 @@
+{"k": "gebruell-rau", "call": "gebruell", "voice": "rau", "text": "Raaaaaaaaah!", "seeds": [21, 22, 23], "ref": "ref/rau.flac", "ref_text": "Schilde hoch! Haltet stand!", "job": "rau1", "model": "qwen_base", "name": "rau1_gebruell-rau_s23", "sec": 1.12, "gen_s": 8.055952787399292, "peak_raw": 0.5750693678855896}

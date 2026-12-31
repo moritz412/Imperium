@@ -1,0 +1,27 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/430 [00:00<?, ?it/s]Loading weights: 100%|██████████| 430/430 [00:00<00:00, 25158.69it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 12635.31it/s]
+/tmp/w/lib/python3.12/site-packages/torch/nn/functional.py:6960: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+L2_tor-L0_s1.flac Das Tor ist offen! 287 mann 1.0 weib 0.0 aehnl 0.88
+L2_tor-L0_s2.flac Das Tor ist offen! 300 mann 1.0 weib 0.0 aehnl 0.89
+L2_tor-L0_s3.flac Das Tor ist offen! 269 mann 1.0 weib 0.0 aehnl 0.82
+L2_tor-L1_s11.flac Das Tor ist offen! 261 mann 1.0 weib 0.0 aehnl 0.88
+L2_tor-L1_s12.flac Das Tor ist offen! 222 mann 1.0 weib 0.0 aehnl 0.78
+L2_tor-L1_s13.flac Das Tor ist offen! 234 mann 1.0 weib 0.0 aehnl 0.88
+L2_tor-L1_s14.flac Das Tor ist offen! 239 mann 1.0 weib 0.0 aehnl 0.87
+L2_tor-L2_s31.flac Das Tor ist offen! 225 mann 1.0 weib 0.0 aehnl 0.8
+L2_tor-L2_s32.flac Das Tor ist offen. 221 mann 1.0 weib 0.0 aehnl 0.76
+L2_tor-L2_s33.flac Das Tor ist offen! 213 mann 1.0 weib 0.0 aehnl 0.81
+L2_tor-L2_s34.flac Das Tor ist offen! 228 mann 1.0 weib 0.0 aehnl 0.86
+L2_weicht-L0_s1.flac Keiner weicht zurück! 326 mann 1.0 weib 0.0 aehnl 0.9
+L2_weicht-L0_s2.flac Keiner weicht zurück! 295 mann 1.0 weib 0.0 aehnl 0.88
+L2_weicht-L0_s3.flac Keiner weicht zurück! 295 mann 1.0 weib 0.0 aehnl 0.87
+L2_weicht-L1_s11.flac Keiner war ich zurück! 255 mann 1.0 weib 0.0 aehnl 0.89
+L2_weicht-L1_s12.flac Keiner weist zurück! 251 mann 1.0 weib 0.0 aehnl 0.87
+L2_weicht-L1_s13.flac Keiner weicht zurück! 271 mann 1.0 weib 0.0 aehnl 0.84
+L2_weicht-L1_s14.flac Keiner weicht zurück! 267 mann 1.0 weib 0.0 aehnl 0.91
+L2_weicht-L2_s31.flac Deiner war ich zurück. 248 mann 1.0 weib 0.0 aehnl 0.76
+L2_weicht-L2_s32.flac Dann weich zurück! 272 mann 1.0 weib 0.0 aehnl 0.75
+L2_weicht-L2_s33.flac Na gleich! Da gleich mal hoch! Keiner war ich zurü 229 mann 1.0 weib 0.0 aehnl 0.87
+L2_weicht-L2_s34.flac Alter Balki Alter Balki Alter Balki Alter Balami A 234 mann 0.99 weib 0.01 aehnl 0.9

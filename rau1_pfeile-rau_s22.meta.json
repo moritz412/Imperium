@@ -1,0 +1,1 @@
+{"k": "pfeile-rau", "call": "pfeile", "voice": "rau", "text": "Pfeile! Deckung!", "seeds": [21, 22, 23], "ref": "ref/rau.flac", "ref_text": "Schilde hoch! Haltet stand!", "job": "rau1", "model": "qwen_base", "name": "rau1_pfeile-rau_s22", "sec": 1.36, "gen_s": 9.41885781288147, "peak_raw": 0.7806993722915649}

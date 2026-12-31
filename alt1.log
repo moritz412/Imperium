@@ -1,0 +1,55 @@
+[0;93m2026-12-31 13:32:46.099362697 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+ 
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files:  25%|██▌       | 1/4 [00:00<00:00,  5.86it/s]Fetching 4 files: 100%|██████████| 4/4 [00:04<00:00,  1.14s/it]Fetching 4 files: 100%|██████████| 4/4 [00:04<00:00,  1.14s/it]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+alt1_stand-alt_s21 1.04 s Audio in 12 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+alt1_stand-alt_s22 1.36 s Audio in 14 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+alt1_stand-alt_s23 1.04 s Audio in 11 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+alt1_vor-alt_s21 2.0 s Audio in 20 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+alt1_vor-alt_s22 1.84 s Audio in 18 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+alt1_vor-alt_s23 1.76 s Audio in 18 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+alt1_links-alt_s21 1.2 s Audio in 13 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+alt1_links-alt_s22 1.2 s Audio in 12 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+alt1_links-alt_s23 1.36 s Audio in 14 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+alt1_pfeile-alt_s21 1.6 s Audio in 16 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+alt1_pfeile-alt_s22 1.36 s Audio in 14 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+alt1_pfeile-alt_s23 1.52 s Audio in 15 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+alt1_zurueck-alt_s21 1.44 s Audio in 15 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+alt1_zurueck-alt_s22 1.28 s Audio in 13 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+alt1_zurueck-alt_s23 1.36 s Audio in 14 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+alt1_bresche-alt_s21 0.96 s Audio in 10 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+alt1_bresche-alt_s22 1.12 s Audio in 12 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+alt1_bresche-alt_s23 0.88 s Audio in 10 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+alt1_feldherr1-alt_s21 3.84 s Audio in 36 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+alt1_feldherr1-alt_s22 4.4 s Audio in 42 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+alt1_feldherr1-alt_s23 3.92 s Audio in 37 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+alt1_gebruell-alt_s21 0.96 s Audio in 11 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+alt1_gebruell-alt_s22 1.12 s Audio in 12 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+alt1_gebruell-alt_s23 0.88 s Audio in 10 s

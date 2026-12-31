@@ -1,0 +1,1 @@
+{"k": "pfeile-L1", "call": "pfeile", "voice": "L1", "text": "Pfeile! Deckung!", "seeds": [11, 12, 13, 14], "ref": "ref/L1.flac", "ref_text": "Schilde hoch!", "job": "L7", "model": "qwen_base", "name": "L7_pfeile-L1_s11", "sec": 1.44, "gen_s": 15.28026008605957, "peak_raw": 0.35870781540870667}

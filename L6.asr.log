@@ -1,0 +1,27 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/430 [00:00<?, ?it/s]Loading weights:  92%|█████████▏| 395/430 [00:00<00:00, 3949.77it/s]Loading weights: 100%|██████████| 430/430 [00:00<00:00, 3960.45it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 11446.09it/s]
+/tmp/w/lib/python3.12/site-packages/torch/nn/functional.py:6960: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+L6_feldherr2-L0_s1.flac Viele von uns haben Angst, doch heute weicht keine 294 mann 1.0 weib 0.0 aehnl 0.83
+L6_feldherr2-L0_s2.flac Viele von uns haben Angst, doch heute weicht keine 275 mann 1.0 weib 0.0 aehnl 0.83
+L6_feldherr2-L0_s3.flac Viele von uns haben Angst, doch heute weicht keine 267 mann 1.0 weib 0.0 aehnl 0.78
+L6_feldherr2-L1_s11.flac Viele von uns haben Angst, doch heute weicht keine 205 mann 1.0 weib 0.0 aehnl 0.88
+L6_feldherr2-L1_s12.flac Viele von uns haben Angst, doch heute weicht keine 215 mann 1.0 weib 0.0 aehnl 0.89
+L6_feldherr2-L1_s13.flac Viele von uns haben Angst, doch heute weicht keine 207 mann 1.0 weib 0.0 aehnl 0.85
+L6_feldherr2-L1_s14.flac Viele von uns haben Angst, doch heute weicht keine 244 mann 1.0 weib 0.0 aehnl 0.9
+L6_feldherr2-L2_s31.flac Viele von uns haben Angst, doch heute weicht keine 227 mann 1.0 weib 0.0 aehnl 0.74
+L6_feldherr2-L2_s32.flac Viele von uns haben Angst, doch heute weicht keine 194 mann 1.0 weib 0.0 aehnl 0.79
+L6_feldherr2-L2_s33.flac Viele von uns haben Angst, doch heute weicht keine 204 mann 1.0 weib 0.0 aehnl 0.74
+L6_feldherr2-L2_s34.flac Viele von uns haben Angst, doch heute weicht keine 223 mann 1.0 weib 0.0 aehnl 0.78
+L6_rechts-L0_s1.flac Reiter von rechts! 296 mann 1.0 weib 0.0 aehnl 0.79
+L6_rechts-L0_s2.flac Reiter von rechts! 292 mann 1.0 weib 0.0 aehnl 0.79
+L6_rechts-L0_s3.flac Reiter von rechts! 317 mann 1.0 weib 0.0 aehnl 0.77
+L6_rechts-L1_s11.flac Reiter von Recht! 243 mann 1.0 weib 0.0 aehnl 0.81
+L6_rechts-L1_s12.flac Reiter von rechts! 261 mann 1.0 weib 0.0 aehnl 0.91
+L6_rechts-L1_s13.flac Leiter von rechts! 265 mann 1.0 weib 0.0 aehnl 0.93
+L6_rechts-L1_s14.flac Reiter von rechts! 254 mann 1.0 weib 0.0 aehnl 0.86
+L6_rechts-L2_s31.flac Na, ne Breiter von rechts! 222 mann 1.0 weib 0.0 aehnl 0.76
+L6_rechts-L2_s32.flac Leute von rechts! 243 mann 1.0 weib 0.0 aehnl 0.84
+L6_rechts-L2_s33.flac Weiter von rechts! 243 mann 1.0 weib 0.0 aehnl 0.81
+L6_rechts-L2_s34.flac Not a lot! Von rechts! 280 mann 1.0 weib 0.0 aehnl 0.72

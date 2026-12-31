@@ -1,0 +1,1 @@
+{"k": "feldherr2-jung", "call": "feldherr2", "voice": "jung", "text": "Viele von uns haben Angst. Doch heute weicht keiner von euch!", "seeds": [21, 22, 23], "ref": "ref/jung.flac", "ref_text": "Schilde hoch! Haltet stand!", "job": "jung0", "model": "qwen_base", "name": "jung0_feldherr2-jung_s22", "sec": 4.24, "gen_s": 30.23342227935791, "peak_raw": 0.49081534147262573}

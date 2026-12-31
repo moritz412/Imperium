@@ -1,0 +1,1 @@
+{"k": "rechts-rau", "call": "rechts", "voice": "rau", "text": "Reiter von rechts!", "seeds": [21, 22, 23], "ref": "ref/rau.flac", "ref_text": "Schilde hoch! Haltet stand!", "job": "rau0", "model": "qwen_base", "name": "rau0_rechts-rau_s21", "sec": 1.6, "gen_s": 15.985785484313965, "peak_raw": 0.6333839893341064}

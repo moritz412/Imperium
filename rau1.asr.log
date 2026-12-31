@@ -1,0 +1,29 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/430 [00:00<?, ?it/s]Loading weights: 100%|██████████| 430/430 [00:00<00:00, 4490.97it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 14423.85it/s]
+/tmp/w/lib/python3.12/site-packages/torch/nn/functional.py:6960: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+rau1_bresche-rau_s21.flac In die Bresche. 230 mann 1.0 weib 0.0 aehnl 0.56
+rau1_bresche-rau_s22.flac In die Bresche! 230 mann 1.0 weib 0.0 aehnl 0.45
+rau1_bresche-rau_s23.flac In die Bresche! 238 mann 1.0 weib 0.0 aehnl 0.45
+rau1_feldherr1-rau_s21.flac Seht sie euch an, Männer! Heute zeigen wir ihnen,  247 mann 1.0 weib 0.0 aehnl 0.57
+rau1_feldherr1-rau_s22.flac Seht sie euch an, Männer. Heute zeigen wir ihnen,  222 mann 1.0 weib 0.0 aehnl 0.54
+rau1_feldherr1-rau_s23.flac Seht sie euch an, Männer! Heute zeigen wir ihnen,  214 mann 1.0 weib 0.0 aehnl 0.54
+rau1_gebruell-rau_s21.flac Raga! 211 mann 0.96 weib 0.03 aehnl 0.64
+rau1_gebruell-rau_s22.flac Gap! 219 mann 0.98 weib 0.01 aehnl 0.61
+rau1_gebruell-rau_s23.flac Raabra! 242 mann 0.86 weib 0.14 aehnl 0.57
+rau1_links-rau_s21.flac Reiter von links! 238 mann 1.0 weib 0.0 aehnl 0.54
+rau1_links-rau_s22.flac Reiter von links! 249 mann 1.0 weib 0.0 aehnl 0.53
+rau1_links-rau_s23.flac Reiter von links. 232 mann 1.0 weib 0.0 aehnl 0.53
+rau1_pfeile-rau_s21.flac Pfeile, Deckung. 252 mann 1.0 weib 0.0 aehnl 0.55
+rau1_pfeile-rau_s22.flac Pfeile! Deckung! 251 mann 1.0 weib 0.0 aehnl 0.59
+rau1_pfeile-rau_s23.flac Pfeile, Deckung. 264 mann 1.0 weib 0.0 aehnl 0.57
+rau1_stand-rau_s21.flac Haltet Stand! 250 mann 1.0 weib 0.0 aehnl 0.58
+rau1_stand-rau_s22.flac Haltet Stand! 212 mann 1.0 weib 0.0 aehnl 0.62
+rau1_stand-rau_s23.flac Haltet Stand! 260 mann 1.0 weib 0.0 aehnl 0.45
+rau1_vor-rau_s21.flac Vorwärts, vorwärts! 250 mann 1.0 weib 0.0 aehnl 0.63
+rau1_vor-rau_s22.flac Vorwärts, vorwärts! 258 mann 1.0 weib 0.0 aehnl 0.69
+rau1_vor-rau_s23.flac Vorwärts! Vorwärts! 264 mann 1.0 weib 0.0 aehnl 0.64
+rau1_zurueck-rau_s21.flac Zurück! Zurück! 271 mann 1.0 weib 0.0 aehnl 0.74
+rau1_zurueck-rau_s22.flac Zurück! Zurück! 266 mann 1.0 weib 0.0 aehnl 0.72
+rau1_zurueck-rau_s23.flac Zurück! Zurück! 236 mann 1.0 weib 0.0 aehnl 0.73

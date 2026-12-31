@@ -1,0 +1,1 @@
+{"k": "sieg-jung", "call": "sieg", "voice": "jung", "text": "Sieg! Sieg!", "seeds": [21, 22, 23], "ref": "ref/jung.flac", "ref_text": "Schilde hoch! Haltet stand!", "job": "jung0", "model": "qwen_base", "name": "jung0_sieg-jung_s21", "sec": 1.28, "gen_s": 9.208760499954224, "peak_raw": 0.36079901456832886}

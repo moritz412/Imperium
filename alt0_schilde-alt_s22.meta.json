@@ -1,0 +1,1 @@
+{"k": "schilde-alt", "call": "schilde", "voice": "alt", "text": "Schilde hoch!", "seeds": [21, 22, 23], "ref": "ref/alt.flac", "ref_text": "Schilde hoch! Haltet stand!", "job": "alt0", "model": "qwen_base", "name": "alt0_schilde-alt_s22", "sec": 0.88, "gen_s": 6.424884796142578, "peak_raw": 0.5759050250053406}

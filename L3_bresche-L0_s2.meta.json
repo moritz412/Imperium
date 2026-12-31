@@ -1,0 +1,1 @@
+{"k": "bresche-L0", "call": "bresche", "voice": "L0", "text": "In die Bresche!", "seeds": [1, 2, 3], "ref": "ref/L0.flac", "ref_text": "Schilde hoch!", "job": "L3", "model": "qwen_base", "name": "L3_bresche-L0_s2", "sec": 1.04, "gen_s": 10.141705989837646, "peak_raw": 0.4887407720088959}

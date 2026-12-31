@@ -1,0 +1,1 @@
+{"k": "rechts-L0", "call": "rechts", "voice": "L0", "text": "Reiter von rechts!", "seeds": [1, 2, 3], "ref": "ref/L0.flac", "ref_text": "Schilde hoch!", "job": "L6", "model": "qwen_base", "name": "L6_rechts-L0_s1", "sec": 1.12, "gen_s": 11.216200351715088, "peak_raw": 0.5751994848251343}

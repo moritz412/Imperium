@@ -1,0 +1,1 @@
+{"k": "feldherr1-alt", "call": "feldherr1", "voice": "alt", "text": "Seht sie euch an, Männer. Heute zeigen wir ihnen, wer wir sind!", "seeds": [21, 22, 23], "ref": "ref/alt.flac", "ref_text": "Schilde hoch! Haltet stand!", "job": "alt1", "model": "qwen_base", "name": "alt1_feldherr1-alt_s21", "sec": 3.84, "gen_s": 36.340901613235474, "peak_raw": 0.6810340285301208}

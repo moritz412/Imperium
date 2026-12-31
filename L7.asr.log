@@ -1,0 +1,27 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/430 [00:00<?, ?it/s]Loading weights: 100%|██████████| 430/430 [00:00<00:00, 4911.22it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 14623.88it/s]
+/tmp/w/lib/python3.12/site-packages/torch/nn/functional.py:6960: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+L7_gebruell-L0_s1.flac Rabanne! 311 mann 1.0 weib 0.0 aehnl 0.93
+L7_gebruell-L0_s2.flac Ra-gah! Ra-ah! 311 mann 1.0 weib 0.0 aehnl 0.9
+L7_gebruell-L0_s3.flac Regalia! 378 mann 1.0 weib 0.0 aehnl 0.91
+L7_gebruell-L1_s11.flac Radar! 293 mann 0.99 weib 0.01 aehnl 0.79
+L7_gebruell-L1_s12.flac Ro! Ro! 247 mann 1.0 weib 0.0 aehnl 0.86
+L7_gebruell-L1_s13.flac La Allah! 266 mann 0.99 weib 0.01 aehnl 0.81
+L7_gebruell-L1_s14.flac HUM HUM 252 mann 1.0 weib 0.0 aehnl 0.82
+L7_gebruell-L2_s31.flac NUTTER! 277 mann 0.99 weib 0.01 aehnl 0.53
+L7_gebruell-L2_s32.flac Bravo! 255 mann 0.99 weib 0.01 aehnl 0.85
+L7_gebruell-L2_s33.flac Baba! 228 mann 1.0 weib 0.0 aehnl 0.72
+L7_gebruell-L2_s34.flac Nein, nein, nein! 252 mann 0.98 weib 0.02 aehnl 0.72
+L7_pfeile-L0_s1.flac Pfeile! Deckung! 359 mann 1.0 weib 0.0 aehnl 0.86
+L7_pfeile-L0_s2.flac Pfeile! Deckung! 312 mann 1.0 weib 0.0 aehnl 0.75
+L7_pfeile-L0_s3.flac Pfeile! Deckung! 329 mann 1.0 weib 0.0 aehnl 0.87
+L7_pfeile-L1_s11.flac Pfeile! Deckung! 280 mann 1.0 weib 0.0 aehnl 0.94
+L7_pfeile-L1_s12.flac Pfeile! Deckung! 265 mann 1.0 weib 0.0 aehnl 0.93
+L7_pfeile-L1_s13.flac Pfeile! Deckung! 298 mann 1.0 weib 0.0 aehnl 0.92
+L7_pfeile-L1_s14.flac Peile, Deckung! 249 mann 1.0 weib 0.0 aehnl 0.9
+L7_pfeile-L2_s31.flac Deckung! 239 mann 0.99 weib 0.01 aehnl 0.72
+L7_pfeile-L2_s32.flac Dekon! 238 mann 1.0 weib 0.0 aehnl 0.85
+L7_pfeile-L2_s33.flac Take on! 226 mann 0.99 weib 0.01 aehnl 0.86
+L7_pfeile-L2_s34.flac Becken! 246 mann 0.92 weib 0.07 aehnl 0.87

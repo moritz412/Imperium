@@ -1,0 +1,27 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/430 [00:00<?, ?it/s]Loading weights: 100%|██████████| 430/430 [00:00<00:00, 5741.78it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 17141.44it/s]
+/tmp/w/lib/python3.12/site-packages/torch/nn/functional.py:6960: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+L3_bresche-L0_s1.flac In die Bresche! 323 mann 1.0 weib 0.0 aehnl 0.73
+L3_bresche-L0_s2.flac In die Bresche! 329 mann 1.0 weib 0.0 aehnl 0.89
+L3_bresche-L0_s3.flac In die Bresche! 236 mann 1.0 weib 0.0 aehnl 0.81
+L3_bresche-L1_s11.flac In die Bresche! 232 mann 1.0 weib 0.0 aehnl 0.76
+L3_bresche-L1_s12.flac In die Bresche! 281 mann 1.0 weib 0.0 aehnl 0.88
+L3_bresche-L1_s13.flac In die Bresche! 259 mann 1.0 weib 0.0 aehnl 0.86
+L3_bresche-L1_s14.flac In die Bresche! 304 mann 1.0 weib 0.0 aehnl 0.91
+L3_bresche-L2_s31.flac Indie Brasher! 266 mann 0.99 weib 0.01 aehnl 0.81
+L3_bresche-L2_s32.flac Niedes Brächers! 210 mann 1.0 weib 0.0 aehnl 0.84
+L3_bresche-L2_s33.flac Niddy Breche! 229 mann 1.0 weib 0.0 aehnl 0.79
+L3_bresche-L2_s34.flac Nie die Bresche! 207 mann 1.0 weib 0.0 aehnl 0.65
+L3_vor-L0_s1.flac Vorwärts! Vorwärts! 363 mann 1.0 weib 0.0 aehnl 0.84
+L3_vor-L0_s2.flac Vorwärts! Vorwärts! 368 mann 1.0 weib 0.0 aehnl 0.8
+L3_vor-L0_s3.flac Vorwärts! Vorwärts! 345 mann 1.0 weib 0.0 aehnl 0.85
+L3_vor-L1_s11.flac Vorwärts! Vorwärts! 291 mann 1.0 weib 0.0 aehnl 0.94
+L3_vor-L1_s12.flac Vorwärts! Vorwärts! 285 mann 1.0 weib 0.0 aehnl 0.89
+L3_vor-L1_s13.flac Vorwärts! Vorwärts! 278 mann 1.0 weib 0.0 aehnl 0.89
+L3_vor-L1_s14.flac Vorwärts! Vorwärts! 284 mann 1.0 weib 0.0 aehnl 0.86
+L3_vor-L2_s31.flac Vorwärts! Vorwärts! 238 mann 1.0 weib 0.0 aehnl 0.89
+L3_vor-L2_s32.flac Run! Vorwärts! Vorwärts! 260 mann 1.0 weib 0.0 aehnl 0.89
+L3_vor-L2_s33.flac Moments! Formats! 235 mann 0.99 weib 0.01 aehnl 0.86
+L3_vor-L2_s34.flac Vorwärts! Vorwärts! 255 mann 1.0 weib 0.0 aehnl 0.87

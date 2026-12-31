@@ -1,0 +1,27 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/430 [00:00<?, ?it/s]Loading weights: 100%|██████████| 430/430 [00:00<00:00, 10274.36it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 16967.04it/s]
+/tmp/w/lib/python3.12/site-packages/torch/nn/functional.py:6960: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+L0_brechen-L0_s1.flac Sie brechen! Sie brechen! 333 mann 1.0 weib 0.0 aehnl 0.82
+L0_brechen-L0_s2.flac Sie brechen! Sie brechen! 334 mann 1.0 weib 0.0 aehnl 0.81
+L0_brechen-L0_s3.flac Sie brechen! Sie brechen! 281 mann 1.0 weib 0.0 aehnl 0.86
+L0_brechen-L1_s11.flac Sie brechen! Sie brechen! 244 mann 1.0 weib 0.0 aehnl 0.77
+L0_brechen-L1_s12.flac Sie brechen! Sie brechen! 229 mann 1.0 weib 0.0 aehnl 0.88
+L0_brechen-L1_s13.flac Sie brechen! Sie brechen! 254 mann 1.0 weib 0.0 aehnl 0.85
+L0_brechen-L1_s14.flac Sie brechen! Sie brechen! 265 mann 1.0 weib 0.0 aehnl 0.87
+L0_brechen-L2_s31.flac Sie brechen! Sie brechen! 214 mann 1.0 weib 0.0 aehnl 0.79
+L0_brechen-L2_s32.flac Sie brechen! Sie brechen! 228 mann 1.0 weib 0.0 aehnl 0.73
+L0_brechen-L2_s33.flac Sie brechen! Sie brechen! 222 mann 1.0 weib 0.0 aehnl 0.79
+L0_brechen-L2_s34.flac Sie brechen! Sie brechen! 243 mann 1.0 weib 0.0 aehnl 0.87
+L0_schilde-L0_s1.flac Schilde hoch! 359 mann 1.0 weib 0.0 aehnl 0.92
+L0_schilde-L0_s2.flac Schilder hoch! 352 mann 1.0 weib 0.0 aehnl 0.94
+L0_schilde-L0_s3.flac Schilde hoch! 339 mann 1.0 weib 0.0 aehnl 0.92
+L0_schilde-L1_s11.flac Sede, hoch! 264 mann 1.0 weib 0.0 aehnl 0.89
+L0_schilde-L1_s12.flac Schiene hoch! 304 mann 1.0 weib 0.0 aehnl 0.89
+L0_schilde-L1_s13.flac Schilde hoch! 292 mann 0.99 weib 0.01 aehnl 0.9
+L0_schilde-L1_s14.flac Schilder hoch! 267 mann 1.0 weib 0.0 aehnl 0.9
+L0_schilde-L2_s31.flac Seigneur! 248 mann 0.8 weib 0.2 aehnl 0.89
+L0_schilde-L2_s32.flac Nietzsche! Schöne hoch! 263 mann 0.8 weib 0.2 aehnl 0.9
+L0_schilde-L2_s33.flac Jettler, hoch! 279 mann 1.0 weib 0.0 aehnl 0.92
+L0_schilde-L2_s34.flac Ziele, hoch! 250 mann 1.0 weib 0.0 aehnl 0.93

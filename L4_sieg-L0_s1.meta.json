@@ -1,0 +1,1 @@
+{"k": "sieg-L0", "call": "sieg", "voice": "L0", "text": "Sieg! Sieg!", "seeds": [1, 2, 3], "ref": "ref/L0.flac", "ref_text": "Schilde hoch!", "job": "L4", "model": "qwen_base", "name": "L4_sieg-L0_s1", "sec": 1.6, "gen_s": 15.28143310546875, "peak_raw": 0.4341161549091339}

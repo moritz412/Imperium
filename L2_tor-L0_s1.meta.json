@@ -1,0 +1,1 @@
+{"k": "tor-L0", "call": "tor", "voice": "L0", "text": "Das Tor ist offen!", "seeds": [1, 2, 3], "ref": "ref/L0.flac", "ref_text": "Schilde hoch!", "job": "L2", "model": "qwen_base", "name": "L2_tor-L0_s1", "sec": 1.28, "gen_s": 12.486672639846802, "peak_raw": 0.5704725980758667}

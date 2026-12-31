@@ -1,0 +1,1 @@
+{"k": "angriff-L0", "call": "angriff", "voice": "L0", "text": "Angriff!", "seeds": [1, 2, 3], "ref": "ref/L0.flac", "ref_text": "Schilde hoch!", "job": "L4", "model": "qwen_base", "name": "L4_angriff-L0_s3", "sec": 0.88, "gen_s": 9.235721588134766, "peak_raw": 0.530777096748352}

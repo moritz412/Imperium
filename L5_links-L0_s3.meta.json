@@ -1,0 +1,1 @@
+{"k": "links-L0", "call": "links", "voice": "L0", "text": "Reiter von links!", "seeds": [1, 2, 3], "ref": "ref/L0.flac", "ref_text": "Schilde hoch!", "job": "L5", "model": "qwen_base", "name": "L5_links-L0_s3", "sec": 1.44, "gen_s": 14.202664375305176, "peak_raw": 0.6592808961868286}

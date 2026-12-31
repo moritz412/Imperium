@@ -1,0 +1,27 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/430 [00:00<?, ?it/s]Loading weights:  91%|█████████ | 392/430 [00:00<00:00, 3894.38it/s]Loading weights: 100%|██████████| 430/430 [00:00<00:00, 3926.02it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 8386.53it/s]
+/tmp/w/lib/python3.12/site-packages/torch/nn/functional.py:6960: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+L5_feldherr1-L0_s1.flac Seht sie euch an, Männer! Heute zeigen wir ihnen,  329 mann 1.0 weib 0.0 aehnl 0.86
+L5_feldherr1-L0_s2.flac Seht sie euch an, Männer! Heute zeigen wir ihnen,  277 mann 1.0 weib 0.0 aehnl 0.89
+L5_feldherr1-L0_s3.flac Seht sie euch an, Männer! Heute zeigen wir ihnen,  254 mann 1.0 weib 0.0 aehnl 0.82
+L5_feldherr1-L1_s11.flac Seht ihr euch an, Männer! Heute zeigen wir ihnen,  236 mann 1.0 weib 0.0 aehnl 0.87
+L5_feldherr1-L1_s12.flac Seht sie euch an, Männer! Heute zeigen wir ihnen,  232 mann 1.0 weib 0.0 aehnl 0.87
+L5_feldherr1-L1_s13.flac Seht sie euch an, Männer! Heute zeigen wir ihnen,  210 mann 1.0 weib 0.0 aehnl 0.88
+L5_feldherr1-L1_s14.flac Seht sie euch an, Männer! Heute zeigen wir ihnen,  264 mann 1.0 weib 0.0 aehnl 0.89
+L5_feldherr1-L2_s31.flac Seht sie euch an, Männer. Heute zeigen wir ihnen,  190 mann 0.99 weib 0.01 aehnl 0.66
+L5_feldherr1-L2_s32.flac Seht sie euch an, Männer! Heute zeigen wir ihnen,  233 mann 1.0 weib 0.0 aehnl 0.78
+L5_feldherr1-L2_s33.flac Seht sie euch an, Männer. Heute zeigen wir ihnen,  205 mann 1.0 weib 0.0 aehnl 0.78
+L5_feldherr1-L2_s34.flac Seht sie euch an, Männer! Heute zeigen wir ihnen,  223 mann 1.0 weib 0.0 aehnl 0.82
+L5_links-L0_s1.flac Reiter von links! 304 mann 1.0 weib 0.0 aehnl 0.82
+L5_links-L0_s2.flac Reiter von links! 351 mann 1.0 weib 0.0 aehnl 0.86
+L5_links-L0_s3.flac Reiter von links! 282 mann 1.0 weib 0.0 aehnl 0.8
+L5_links-L1_s11.flac Reiter von links! 261 mann 1.0 weib 0.0 aehnl 0.84
+L5_links-L1_s12.flac Reiter von links! 236 mann 1.0 weib 0.0 aehnl 0.87
+L5_links-L1_s13.flac Reiter von links! 257 mann 1.0 weib 0.0 aehnl 0.89
+L5_links-L1_s14.flac Reiter von Minsk! 235 mann 1.0 weib 0.0 aehnl 0.87
+L5_links-L2_s31.flac Reiter von links! 241 mann 1.0 weib 0.0 aehnl 0.75
+L5_links-L2_s32.flac Leider von links! 230 mann 1.0 weib 0.0 aehnl 0.82
+L5_links-L2_s33.flac Weiter! Von links! 240 mann 1.0 weib 0.0 aehnl 0.88
+L5_links-L2_s34.flac Nitro von links 222 mann 1.0 weib 0.0 aehnl 0.79

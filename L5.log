@@ -1,0 +1,51 @@
+[0;93m2026-12-31 13:32:50.034689292 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+ 
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:03<00:00,  1.18it/s]Fetching 4 files: 100%|██████████| 4/4 [00:03<00:00,  1.18it/s]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+L5_links-L0_s1 1.04 s Audio in 11 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+L5_links-L0_s2 1.44 s Audio in 15 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+L5_links-L0_s3 1.44 s Audio in 14 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+L5_links-L1_s11 1.28 s Audio in 13 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+L5_links-L1_s12 1.36 s Audio in 14 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+L5_links-L1_s13 1.6 s Audio in 16 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+L5_links-L1_s14 1.2 s Audio in 12 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+L5_links-L2_s31 1.6 s Audio in 15 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+L5_links-L2_s32 1.12 s Audio in 11 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+L5_links-L2_s33 1.84 s Audio in 17 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+L5_links-L2_s34 1.2 s Audio in 12 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+L5_feldherr1-L0_s1 3.68 s Audio in 33 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+L5_feldherr1-L0_s2 3.6 s Audio in 32 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+L5_feldherr1-L0_s3 4.0 s Audio in 36 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+L5_feldherr1-L1_s11 3.28 s Audio in 29 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+L5_feldherr1-L1_s12 4.24 s Audio in 38 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+L5_feldherr1-L1_s13 3.84 s Audio in 34 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+L5_feldherr1-L1_s14 3.92 s Audio in 36 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+L5_feldherr1-L2_s31 3.68 s Audio in 33 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+L5_feldherr1-L2_s32 3.92 s Audio in 35 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+L5_feldherr1-L2_s33 3.76 s Audio in 34 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+L5_feldherr1-L2_s34 3.52 s Audio in 32 s

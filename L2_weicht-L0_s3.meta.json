@@ -1,0 +1,1 @@
+{"k": "weicht-L0", "call": "weicht", "voice": "L0", "text": "Keiner weicht zurück!", "seeds": [1, 2, 3], "ref": "ref/L0.flac", "ref_text": "Schilde hoch!", "job": "L2", "model": "qwen_base", "name": "L2_weicht-L0_s3", "sec": 1.2, "gen_s": 11.68164873123169, "peak_raw": 0.6603354215621948}

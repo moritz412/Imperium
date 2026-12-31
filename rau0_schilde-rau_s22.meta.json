@@ -1,0 +1,1 @@
+{"k": "schilde-rau", "call": "schilde", "voice": "rau", "text": "Schilde hoch!", "seeds": [21, 22, 23], "ref": "ref/rau.flac", "ref_text": "Schilde hoch! Haltet stand!", "job": "rau0", "model": "qwen_base", "name": "rau0_schilde-rau_s22", "sec": 1.04, "gen_s": 11.223634958267212, "peak_raw": 0.5535843968391418}

@@ -1,0 +1,1 @@
+{"k": "angriff-alt", "call": "angriff", "voice": "alt", "text": "Angriff!", "seeds": [21, 22, 23], "ref": "ref/alt.flac", "ref_text": "Schilde hoch! Haltet stand!", "job": "alt0", "model": "qwen_base", "name": "alt0_angriff-alt_s22", "sec": 0.64, "gen_s": 5.134398460388184, "peak_raw": 0.6114974021911621}

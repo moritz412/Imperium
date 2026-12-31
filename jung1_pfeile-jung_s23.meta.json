@@ -1,0 +1,1 @@
+{"k": "pfeile-jung", "call": "pfeile", "voice": "jung", "text": "Pfeile! Deckung!", "seeds": [21, 22, 23], "ref": "ref/jung.flac", "ref_text": "Schilde hoch! Haltet stand!", "job": "jung1", "model": "qwen_base", "name": "jung1_pfeile-jung_s23", "sec": 1.36, "gen_s": 8.538707256317139, "peak_raw": 0.45304441452026367}

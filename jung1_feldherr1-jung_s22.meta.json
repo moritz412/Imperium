@@ -1,0 +1,1 @@
+{"k": "feldherr1-jung", "call": "feldherr1", "voice": "jung", "text": "Seht sie euch an, Männer. Heute zeigen wir ihnen, wer wir sind!", "seeds": [21, 22, 23], "ref": "ref/jung.flac", "ref_text": "Schilde hoch! Haltet stand!", "job": "jung1", "model": "qwen_base", "name": "jung1_feldherr1-jung_s22", "sec": 4.32, "gen_s": 24.86279058456421, "peak_raw": 0.5673328042030334}

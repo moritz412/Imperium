@@ -1,0 +1,29 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/430 [00:00<?, ?it/s]Loading weights: 100%|██████████| 430/430 [00:00<00:00, 4833.88it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 9161.03it/s]
+/tmp/w/lib/python3.12/site-packages/torch/nn/functional.py:6960: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+rau0_angriff-rau_s21.flac Angriff! 217 mann 0.92 weib 0.07 aehnl 0.49
+rau0_angriff-rau_s22.flac Angriff! 232 mann 0.29 weib 0.7 aehnl 0.59
+rau0_angriff-rau_s23.flac Angriff! 263 mann 0.69 weib 0.3 aehnl 0.5
+rau0_brechen-rau_s21.flac Sie brechen! Sie brechen! 209 mann 1.0 weib 0.0 aehnl 0.56
+rau0_brechen-rau_s22.flac Sie brechen! Sie brechen! 197 mann 1.0 weib 0.0 aehnl 0.61
+rau0_brechen-rau_s23.flac Sie brechen! Sie brechen! 201 mann 1.0 weib 0.0 aehnl 0.62
+rau0_feldherr2-rau_s21.flac Viele von uns haben Angst, doch heute weicht keine 218 mann 1.0 weib 0.0 aehnl 0.57
+rau0_feldherr2-rau_s22.flac Viele von uns haben Angst, doch heute weicht keine 240 mann 1.0 weib 0.0 aehnl 0.63
+rau0_feldherr2-rau_s23.flac Viele von uns haben Angst, doch heute weicht keine 212 mann 1.0 weib 0.0 aehnl 0.66
+rau0_rechts-rau_s21.flac Reiter von rechts. 237 mann 1.0 weib 0.0 aehnl 0.49
+rau0_rechts-rau_s22.flac Reiter von rechts! 242 mann 1.0 weib 0.0 aehnl 0.55
+rau0_rechts-rau_s23.flac Reiter von rechts! 226 mann 1.0 weib 0.0 aehnl 0.48
+rau0_schilde-rau_s21.flac Schilde hoch! 264 mann 1.0 weib 0.0 aehnl 0.72
+rau0_schilde-rau_s22.flac Schilder hoch! 265 mann 1.0 weib 0.0 aehnl 0.76
+rau0_schilde-rau_s23.flac Schilde hoch! 249 mann 1.0 weib 0.0 aehnl 0.77
+rau0_sieg-rau_s21.flac Zeke! Zeke! 311 mann 0.99 weib 0.01 aehnl 0.54
+rau0_sieg-rau_s22.flac Zeek! Zeek! 290 mann 0.95 weib 0.05 aehnl 0.64
+rau0_sieg-rau_s23.flac Sieg! Sieg! 263 mann 1.0 weib 0.0 aehnl 0.49
+rau0_tor-rau_s21.flac Das Tor ist offen. 218 mann 1.0 weib 0.0 aehnl 0.6
+rau0_tor-rau_s22.flac Das Tor ist offen. 233 mann 1.0 weib 0.0 aehnl 0.56
+rau0_tor-rau_s23.flac Das Tor ist offen! 237 mann 1.0 weib 0.0 aehnl 0.56
+rau0_weicht-rau_s21.flac Keiner weicht zurück! 242 mann 1.0 weib 0.0 aehnl 0.6
+rau0_weicht-rau_s22.flac Keiner weicht zurück. 224 mann 1.0 weib 0.0 aehnl 0.72
+rau0_weicht-rau_s23.flac Keiner weicht zurück! 225 mann 1.0 weib 0.0 aehnl 0.63

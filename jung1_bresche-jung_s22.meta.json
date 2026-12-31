@@ -1,0 +1,1 @@
+{"k": "bresche-jung", "call": "bresche", "voice": "jung", "text": "In die Bresche!", "seeds": [21, 22, 23], "ref": "ref/jung.flac", "ref_text": "Schilde hoch! Haltet stand!", "job": "jung1", "model": "qwen_base", "name": "jung1_bresche-jung_s22", "sec": 1.36, "gen_s": 8.37776231765747, "peak_raw": 0.5120149850845337}

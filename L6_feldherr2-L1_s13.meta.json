@@ -1,0 +1,1 @@
+{"k": "feldherr2-L1", "call": "feldherr2", "voice": "L1", "text": "Viele von uns haben Angst. Doch heute weicht keiner von euch!", "seeds": [11, 12, 13, 14], "ref": "ref/L1.flac", "ref_text": "Schilde hoch!", "job": "L6", "model": "qwen_base", "name": "L6_feldherr2-L1_s13", "sec": 3.52, "gen_s": 30.38736128807068, "peak_raw": 0.3482828140258789}

@@ -1,0 +1,1 @@
+{"k": "rechts-alt", "call": "rechts", "voice": "alt", "text": "Reiter von rechts!", "seeds": [21, 22, 23], "ref": "ref/alt.flac", "ref_text": "Schilde hoch! Haltet stand!", "job": "alt0", "model": "qwen_base", "name": "alt0_rechts-alt_s22", "sec": 1.28, "gen_s": 8.578416347503662, "peak_raw": 0.6409912109375}

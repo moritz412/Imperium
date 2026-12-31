@@ -1,0 +1,1 @@
+{"k": "schilde-L1", "call": "schilde", "voice": "L1", "text": "Schilde hoch!", "seeds": [11, 12, 13, 14], "ref": "ref/L1.flac", "ref_text": "Schilde hoch!", "job": "L0", "model": "qwen_base", "name": "L0_schilde-L1_s14", "sec": 0.96, "gen_s": 6.510638236999512, "peak_raw": 0.3373142182826996}

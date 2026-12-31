@@ -1,0 +1,1 @@
+{"k": "sieg-alt", "call": "sieg", "voice": "alt", "text": "Sieg! Sieg!", "seeds": [21, 22, 23], "ref": "ref/alt.flac", "ref_text": "Schilde hoch! Haltet stand!", "job": "alt0", "model": "qwen_base", "name": "alt0_sieg-alt_s23", "sec": 1.12, "gen_s": 7.611378192901611, "peak_raw": 0.5060068368911743}

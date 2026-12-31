@@ -1,0 +1,1 @@
+{"k": "pfeile-alt", "call": "pfeile", "voice": "alt", "text": "Pfeile! Deckung!", "seeds": [21, 22, 23], "ref": "ref/alt.flac", "ref_text": "Schilde hoch! Haltet stand!", "job": "alt1", "model": "qwen_base", "name": "alt1_pfeile-alt_s22", "sec": 1.36, "gen_s": 13.841550827026367, "peak_raw": 0.6083633899688721}

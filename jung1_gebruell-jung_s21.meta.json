@@ -1,0 +1,1 @@
+{"k": "gebruell-jung", "call": "gebruell", "voice": "jung", "text": "Raaaaaaaaah!", "seeds": [21, 22, 23], "ref": "ref/jung.flac", "ref_text": "Schilde hoch! Haltet stand!", "job": "jung1", "model": "qwen_base", "name": "jung1_gebruell-jung_s21", "sec": 0.8, "gen_s": 5.47265362739563, "peak_raw": 0.48244738578796387}

@@ -1,0 +1,1 @@
+{"k": "links-alt", "call": "links", "voice": "alt", "text": "Reiter von links!", "seeds": [21, 22, 23], "ref": "ref/alt.flac", "ref_text": "Schilde hoch! Haltet stand!", "job": "alt1", "model": "qwen_base", "name": "alt1_links-alt_s23", "sec": 1.36, "gen_s": 13.786745071411133, "peak_raw": 0.6163386106491089}

@@ -1,0 +1,55 @@
+[0;93m2026-12-31 13:32:47.953651903 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+ 
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:03<00:00,  1.24it/s]Fetching 4 files: 100%|██████████| 4/4 [00:03<00:00,  1.24it/s]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+rau0_schilde-rau_s21 0.8 s Audio in 10 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+rau0_schilde-rau_s22 1.04 s Audio in 11 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+rau0_schilde-rau_s23 0.88 s Audio in 10 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+rau0_weicht-rau_s21 1.2 s Audio in 13 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+rau0_weicht-rau_s22 1.36 s Audio in 14 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+rau0_weicht-rau_s23 1.2 s Audio in 12 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+rau0_angriff-rau_s21 0.72 s Audio in 9 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+rau0_angriff-rau_s22 0.64 s Audio in 8 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+rau0_angriff-rau_s23 1.04 s Audio in 11 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+rau0_rechts-rau_s21 1.6 s Audio in 16 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+rau0_rechts-rau_s22 1.2 s Audio in 12 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+rau0_rechts-rau_s23 1.36 s Audio in 14 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+rau0_brechen-rau_s21 1.92 s Audio in 19 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+rau0_brechen-rau_s22 2.16 s Audio in 21 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+rau0_brechen-rau_s23 2.08 s Audio in 20 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+rau0_tor-rau_s21 1.28 s Audio in 14 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+rau0_tor-rau_s22 1.44 s Audio in 15 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+rau0_tor-rau_s23 1.44 s Audio in 15 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+rau0_sieg-rau_s21 2.0 s Audio in 20 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+rau0_sieg-rau_s22 2.24 s Audio in 22 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+rau0_sieg-rau_s23 1.36 s Audio in 14 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+rau0_feldherr2-rau_s21 4.16 s Audio in 38 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+rau0_feldherr2-rau_s22 3.76 s Audio in 35 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+rau0_feldherr2-rau_s23 3.84 s Audio in 35 s

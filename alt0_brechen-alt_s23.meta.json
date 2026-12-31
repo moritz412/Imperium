@@ -1,0 +1,1 @@
+{"k": "brechen-alt", "call": "brechen", "voice": "alt", "text": "Sie brechen! Sie brechen!", "seeds": [21, 22, 23], "ref": "ref/alt.flac", "ref_text": "Schilde hoch! Haltet stand!", "job": "alt0", "model": "qwen_base", "name": "alt0_brechen-alt_s23", "sec": 1.92, "gen_s": 12.347662448883057, "peak_raw": 0.6310101747512817}

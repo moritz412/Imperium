@@ -1,0 +1,1 @@
+{"k": "rechts-jung", "call": "rechts", "voice": "jung", "text": "Reiter von rechts!", "seeds": [21, 22, 23], "ref": "ref/jung.flac", "ref_text": "Schilde hoch! Haltet stand!", "job": "jung0", "model": "qwen_base", "name": "jung0_rechts-jung_s23", "sec": 1.04, "gen_s": 7.7735865116119385, "peak_raw": 0.6101198196411133}

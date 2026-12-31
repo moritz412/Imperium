@@ -1,0 +1,1 @@
+{"k": "vor-jung", "call": "vor", "voice": "jung", "text": "Vorwärts! Vorwärts!", "seeds": [21, 22, 23], "ref": "ref/jung.flac", "ref_text": "Schilde hoch! Haltet stand!", "job": "jung1", "model": "qwen_base", "name": "jung1_vor-jung_s21", "sec": 1.76, "gen_s": 10.664119005203247, "peak_raw": 0.41465091705322266}

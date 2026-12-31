@@ -1,0 +1,1 @@
+{"k": "weicht-rau", "call": "weicht", "voice": "rau", "text": "Keiner weicht zurück!", "seeds": [21, 22, 23], "ref": "ref/rau.flac", "ref_text": "Schilde hoch! Haltet stand!", "job": "rau0", "model": "qwen_base", "name": "rau0_weicht-rau_s22", "sec": 1.36, "gen_s": 14.259884595870972, "peak_raw": 0.6902315020561218}
