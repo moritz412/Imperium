@@ -16,7 +16,7 @@ function waffenSym(ue,pid,pak,rolle,reit,art,geraet){
 }
 /* Feuer für alle Musketen (31.12.). Schützen (Rolle missile) haben ihr Fernfeuer schon; Fußvolk, das vorher nur eine Salve hatte, und Dragoner bekommen `muske`:
    dieselbe Muskete, sie bleiben aber Nahkampftruppen (Bewegung, Sturm, Reserve wie bisher). Linie = Feuer, Grenadiere = Sturm (kürzer, schwächer), Jäger = Abstand (schon Schützen). */
-const ABGL_NZ={moral:1.2,spdef:.86,grenatk:.9,nachlKanone:1.45};   // Abgleich Napoleonzeit (napo_mess.js): Feuer bricht den Mut eher, als dass es tötet · Füsiliere und Grenadiere etwas schwächer im Handgemenge · Geschütze laden länger
+const ABGL_NZ={moral:1.14,spdef:.86,grenatk:.9,nachlKanone:1.45};   // Abgleich Napoleonzeit (napo_mess.js): Feuer bricht den Mut eher, als dass es tötet · Füsiliere und Grenadiere etwas schwächer im Handgemenge · Geschütze laden länger
 const MUSKE={linie:{reich:1,schaden:.7},sturm:{reich:.72,schaden:.7},reiter:{reich:.65,schaden:.75,vorrat:10},nah:45,voll:.3};   // nah: auf diese Entfernung streut die Muskete wie früher, näher weniger, ferner mehr
 function muskeWerte(werte,ue,pid,pak,rolle,reit,art){
   if(ue<3)return;
