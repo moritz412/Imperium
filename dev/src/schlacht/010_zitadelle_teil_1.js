@@ -114,7 +114,7 @@ const qx=(q,d,l)=>RI?q.x+q.nx*d+q.tx*(l||0):q.x+(l||0),qz=(q,d,l)=>RI?q.z+q.nz*d
 if(RI&&!BU){RI.torN=()=>{let b=1e9;for(const i of RI.tor){const d=dS(_wgs,i*RI.seg);if(Math.abs(d)<Math.abs(b))b=d;}return b;};RI.damm=()=>Math.abs(RI.torN())<4.6;}   // nach RI.at: Abstand zum nächsten Tor entlang der Mauer
 // Führung des Computers im Ring: der Hauptstoß geht aufs Haupttor, bei großem Heer ein zweiter Keil aufs nächste Nebentor (geballt statt überall ein bisschen)
 if(RI)RI.keil=u=>{const T=[...RI.tor].map(i=>RI.wrapS(i*RI.seg)).sort((a,b)=>Math.abs(a)-Math.abs(b)),n=U.filter(v=>v.side===angr()&&!v.def.reit&&!v.art&&!v.fern).length;if(T.length<2||n<6)return 0;return u.i%3===2?T[1+GSAAT%(T.length-1)]:0;};
-function wandReset(){const sch=Math.max(0,Math.min(1,+GEL.mauer.schaden||0));WA.o.length=0;WA.towU=WA.towQ=null;for(const q of WA.L){q.hp=q.max*(1-sch*.6);q.offen=q.leiter=false;q.stein=0;}if(WA.neu)WA.neu(null);if(sch>=.75)wandOffen(BU?WA.L[0]:RI?WA.L.find(q=>q.id===2):WA.L[sch>.9?1:5]);if(GEL.mauer.toroffen&&!BU){const q=WA.L.find(q=>RI?q.id===0:!q.k);if(q)wandOffen(q);}}   // toroffen: eine bestochene Wache hat das Haupttor geöffnet (Geheimauftrag)
+function wandReset(){const sch=Math.max(0,Math.min(1,+GEL.mauer.schaden||0));WA.o.length=0;WA.towU=WA.towQ=null;for(const q of WA.L){q.hp=q.max*(1-sch*.6);q.offen=q.leiter=q.innen=false;q.stein=0;}if(WA.neu)WA.neu(null);if(sch>=.75)wandOffen(BU?WA.L[0]:RI?WA.L.find(q=>q.id===2):WA.L[sch>.9?1:5]);if(GEL.mauer.toroffen&&!BU){const q=WA.L.find(q=>RI?q.id===0:!q.k);if(q){q.innen=true;wandOffen(q);}}}   // toroffen: eine bestochene Wache hat das Haupttor geöffnet (Geheimauftrag)
 function wandOffen(q){if(q.offen)return;if(phase==='schlacht')augenblick('tor',q);q.offen=true;q.hp=0;q.leiter=false;for(let i=WA.o.length-1;i>=0;i--)if(WA.o[i].q===q)WA.o.splice(i,1);WA.o.push({q,x:q.x,s:qs(q),hw:q.k?5.2:2.9,art:q.k?'bresche':'tor'});if(WA.neu)WA.neu(q);if(phase==='schlacht'&&STADTWAND&&STADTWAND.userData.zuend){STADTWAND.userData.zuend(q.x,3,q.z);STADTWAND.userData.zuend(-q.x*.6+20,16,q.z);}}
 function wandLeiter(q,turm){if(q.offen||q.leiter)return;ereignis('leiter',qx(q,-2),qz(q,-2));q.leiter=true;if(turm)WA.towQ=q;WA.o.push({q,x:q.x,s:qs(q),hw:turm?2.6:3.4,art:'leiter',turm:!!turm});if(WA.neu)WA.neu(q);}
 function wandBei(x,rand,fest,z){if(!WA.o.length)return null;const s=wandS(x,z);for(let i=0;i<WA.o.length;i++){const o=WA.o[i];if(fest&&o.art==='leiter')continue;if(Math.abs(dS(s,o.s))<o.hw+rand)return o;}return null;}
@@ -412,11 +412,12 @@ const WLU={uWL:{value:TG},uWLk:{value:0}};
 if(GRUEN){const i=new Image();i.onload=()=>{i.onload=null;const t=new THREE.Texture(i);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=ANISO;t.needsUpdate=true;TEXS.push(t);WLU.uWL.value=t;WLU.uWLk.value=BQ.get('wl')==='0'?0:1;};i.src=AS+'tex/wiese_luft.webp';}
 matGel.onBeforeCompile=sh=>{
   Object.assign(sh.uniforms,GU,ULU,KORNU,GRUEN?WLU:{},{uSo:{value:SD},uTE:{value:TE},uTR:{value:TR},uTP:{value:TP}});
-  if(BU)sh.uniforms.uFels={value:BURG.texturen().fels};
+  if(BU){const T=BURG.texturen();sh.uniforms.uFels={value:T.fels};sh.uniforms.uBG={value:T.gras};sh.uniforms.uBE={value:T.erde};}
   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\n'+(GRT?'attribute float aGr;varying float vGr;':'')+'varying vec3 vWP;')
     .replace('#include <begin_vertex>','#include <begin_vertex>\nvWP=(modelMatrix*vec4(transformed,1.0)).xyz;'+(GRT?'vGr=aGr;':'')+(GRUEN?'vFeu=aFeu;':''));
+  if(BU)sh.vertexShader='attribute vec3 aM;attribute float aB;varying vec3 vBm;varying float vB;varying vec3 vGn;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvBm=aM;vB=aB;vGn=mat3(modelMatrix)*objectNormal;');
   if(GRUEN){sh.vertexShader='attribute float aFeu;varying float vFeu;\n'+sh.vertexShader;sh.fragmentShader='varying float vFeu;\n'+sh.fragmentShader;}
-  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\n'+(GRT?'varying float vGr;':'')+KORNGL+(BU?'uniform sampler2D uFels;':'')+(GRUEN?'uniform sampler2D uWL;uniform float uWLk;':'')+'varying vec3 vWP;uniform sampler2D uTE;uniform sampler2D uTR;uniform sampler2D uTP;uniform float uWT;uniform vec3 uSo;uniform sampler2D uTrit;\n'+GDECL+WSDECL+KFORM+KTON)
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\n'+(GRT?'varying float vGr;':'')+KORNGL+(BU?'uniform sampler2D uFels;uniform sampler2D uBG;uniform sampler2D uBE;varying vec3 vBm;varying float vB;varying vec3 vGn;':'')+(GRUEN?'uniform sampler2D uWL;uniform float uWLk;':'')+'varying vec3 vWP;uniform sampler2D uTE;uniform sampler2D uTR;uniform sampler2D uTP;uniform float uWT;uniform vec3 uSo;uniform sampler2D uTrit;\n'+GDECL+WSDECL+KFORM+KTON)
     .replace('#include <map_fragment>',`${GRT?'if(vGr>.3)discard;':''}
 vec2 w=vWP.xz;
 float dd=length(vWP-uKam);
@@ -536,19 +537,24 @@ float fern=smoothstep(170.,520.,dd)*(1.0-smoothstep(.10,.32,(uKam.y-vWP.y)/max(d
 vec3 ruh=mix(mix(uC0,uC1,${GKL==='wald'?'.12':GKL==='gemaessigt'?'.22':'.42'}),uC2,${Math.min(.75,(HINT?.7:LWALD*.6)).toFixed(2)});
 c=mix(c,ruh*(.94+.12*texture2D(uCloud,w*.0006+.4).r),fern*.86);
 c*=mix(makroAus(mA,mB)${GRUEN||(GKL==='wueste'&&bildAn('wolken'))?'':'*wsch(w,uWT)'},vec3(.92),fern*.9)*mix(sonne,1.,fern);
-${BU?`{vec3 fl=cross(dFdx(vWP),dFdy(vWP));vec3 fnn=abs(fl)/max(length(fl),1e-9);float st=smoothstep(.13,.33,1.-fnn.y+(texture2D(uCloud,w*.045).r-.5)*.12)*(1.-fern);
-vec2 aw=fnn.xz*fnn.xz;aw/=max(aw.x+aw.y,1e-4);vec4 ro=texture2D(uFels,vWP.zy/9.)*aw.x+texture2D(uFels,vWP.xy/9.)*aw.y;float gr=(texture2D(uFels,vWP.zy/37.+.3).a*aw.x+texture2D(uFels,vWP.xy/37.+.3).a*aw.y);
-c=mix(c,pow(ro.rgb*(.76+.6*gr),vec3(2.2))*vec3(.80,.70,.56),st);}`:''}
+${BU?`if(vB>.01){float n2=texture2D(uCloud,w*.11).r,n1=texture2D(uCloud,w*.031+.3).r;   // Saum zum Burgboden: gleiche Farben wie dort, unregelmäßig ausgeblendet
+vec4 bg=texture2D(uBG,w/4.5);bg.rgb*=.6+1.6*texture2D(uBG,w/23.+.4).g;vec3 be=mix(texture2D(uBE,w/4.6).rgb,texture2D(uBE,w/1.3+.5).rgb,.35);
+vec3 bc=mix(bg.rgb,be,smoothstep(.25,.75,max(vBm.x,vBm.y)+(n2-.5)*.7))*(.82+.36*n1);c=mix(c,pow(bc,vec3(2.2))*1.12,smoothstep(.05,.95,vB+(n2-.5)*.9*vB*(1.-vB)*4.));}
+{vec3 gn=normalize(vGn);vec2 gg=gn.xz/max(gn.y,.08);float ge=length(gg),k0=${GRUEN?'3.2':'1.6'};gg*=(ge<=k0*.35?ge/k0:.35+(ge-k0*.35)/.6)/max(ge,1e-4);vec3 fnn=normalize(vec3(gg.x,1.,gg.y));
+float st=smoothstep(.12,.34,1.-fnn.y+(texture2D(uCloud,w*.045).r-.5)*.14)*(1.-fern);
+if(st>.001){vec3 aw=normalize(mix(fnn,abs(normalize(cross(dFdx(vWP),dFdy(vWP)))),.7));aw*=aw;aw*=aw;aw/=aw.x+aw.y+aw.z;vec4 ro=texture2D(uFels,vWP.zy/9.)*aw.x+texture2D(uFels,vWP.xz/9.)*aw.y+texture2D(uFels,vWP.xy/9.)*aw.z;
+float gr=texture2D(uFels,vWP.zy/37.+.3).a*aw.x+texture2D(uFels,vWP.xz/37.+.3).a*aw.y+texture2D(uFels,vWP.xy/37.+.3).a*aw.z;
+ro.rgb*=(.62+.95*(texture2D(uFels,vWP.zy/3.7+.21).a*aw.x+texture2D(uFels,vWP.xz/3.7+.21).a*aw.y+texture2D(uFels,vWP.xy/3.7+.21).a*aw.z));
+c=mix(c,pow(ro.rgb*(.76+.6*gr),vec3(2.2))*vec3(.80,.70,.56),st);}}`:''}
 diffuseColor.rgb=c;`)
     .replace('#include <fog_fragment>',DUNST('vWP.y'));
 };
-matGel.customProgramCacheKey=()=>'gelaende21|'+(GRUEN?'n':'')+(BU?'bu':'')+(GRT?'g':'')+(LICHT_ALT?'a':'')+HINT+WET+'|'+(GEL?1:0)+LWALD+'|'+LACKER+GKL+(GEL?GEL.jahr:'');GMATS.push(matGel);
+matGel.customProgramCacheKey=()=>'gelaende22|'+(GRUEN?'n':'')+(BU?'bu':'')+(GRT?'g':'')+(LICHT_ALT?'a':'')+HINT+WET+'|'+(GEL?1:0)+LWALD+'|'+LACKER+GKL+(GEL?GEL.jahr:'');GMATS.push(matGel);
 const gelNetz=(function(){
   const g=new THREE.PlaneGeometry(2*HX,2*HZ,FLU?HX/1.5:GEL?HX/2:HX/3,FLU?HZ/1.5:GEL?HZ/2:HZ/3);g.rotateX(-PI/2);   // mit Fluss 3-m-Netz (Bett 12 m breit)
   const p=g.attributes.position,n=g.attributes.normal;
   for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i);p.setY(i,H(x,z));grad(x,z);if(GEL){const k=GRUEN?3.2:1.6;_gx*=k;_gz*=k;}const l=Math.hypot(_gx,1,_gz);n.setXYZ(i,-_gx/l,1/l,-_gz/l);}
-  if(BU){const I=g.index.array,N=[];for(let i=0;i<I.length;i+=3){let k=0;for(let e=0;e<3;e++)if(BU.imLoch(p.getX(I[i+e]),p.getZ(I[i+e])))k++;if(k<3)N.push(I[i],I[i+1],I[i+2]);}g.setIndex(N);}   // dort liegt das Gelände der Burg
-  if(GRT){const q=new Float32Array(p.count).fill(-4);for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i);RI.at(x,z);if(_wgd>-1||_wgd<-24)continue;q[i]=Math.max(-4,Math.min(4,_wgd+15.9,-6.3-_wgd,grabenRand()));}g.setAttribute('aGr',new THREE.BufferAttribute(q,1));}
+    if(GRT){const q=new Float32Array(p.count).fill(-4);for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i);RI.at(x,z);if(_wgd>-1||_wgd<-24)continue;q[i]=Math.max(-4,Math.min(4,_wgd+15.9,-6.3-_wgd,grabenRand()));}g.setAttribute('aGr',new THREE.BufferAttribute(q,1));}
   if(GRUEN){const q=new Float32Array(p.count);for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),h=p.getY(i),a=(H(x+13,z)+H(x-13,z)+H(x,z+13)+H(x,z-13))/4-h;q[i]=Math.max(-1,Math.min(1,a*1.3-h*.045));}g.setAttribute('aFeu',new THREE.BufferAttribute(q,1));}   // Senke +, Kuppe −
   const m=new THREE.Mesh(g,matGel);m.receiveShadow=true;scene.add(m);return m;
 })();

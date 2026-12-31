@@ -235,7 +235,7 @@ function regionBalance(reg){const R=REG[reg],own=R.provs.filter(i=>S.prov[i].own
   for(const pi of own){const o=provProd(pi);for(const g in o)prod[g]=(prod[g]||0)+o[g];const l=lvlOf(pi),P=S.prov[pi];
     dem.getreide=(dem.getreide||0)+Math.max(0,2.6*P.pop-(o.fisch||0)*GOODS.fisch.food);for(const N of lvlNeeds(l)){const g=N.g[0];dem[g]=(dem[g]||0)+N.k*P.pop;}}
   return{own,prod,dem};}
-function openRegion(reg,scroll){REGV=reg;const _st=(()=>{const c=document.querySelector('#dialog .rcols');return{x:c?c.scrollLeft:0,y:$('#dialog')?$('#dialog').scrollTop:0};})();const R=REG[reg],me=S.player,B=regionBalance(reg),full=regionHeld(me,reg);
+function openRegion(reg,scroll){if(hofNeu()&&REG[reg]){szRegion(reg);return;}REGV=reg;const _st=(()=>{const c=document.querySelector('#dialog .rcols');return{x:c?c.scrollLeft:0,y:$('#dialog')?$('#dialog').scrollTop:0};})();const R=REG[reg],me=S.player,B=regionBalance(reg),full=regionHeld(me,reg);
   const tax=B.own.reduce((s,pi)=>s+provIncome(pi),0),ord=B.own.length?B.own.reduce((s,pi)=>s+provOrder(pi),0)/B.own.length:0,sup=B.own.length?B.own.reduce((s,pi)=>s+(S.prov[pi].sup?S.prov[pi].sup.s:1),0)/B.own.length:0;
   const gs=[...new Set([...Object.keys(B.dem),...Object.keys(B.prod).filter(g=>B.prod[g]>=0.3)])].filter(g=>GOODS[g]).sort((a,b)=>(B.dem[b]||0)-(B.dem[a]||0)).slice(0,10);
   const bal=gs.map(g=>{const p=B.prod[g]||0,d=B.dem[g]||0,ok=p>=d-0.05;return`<div class="rbg${d>0&&!ok?' miss':''}">${gIcon(g,'gis')}<span>${GOODS[g].n}</span><b class="num">${fmQ(p)}</b><small>${d>0?'Bedarf '+fmQ(d):'Überschuss'}</small></div>`;}).join('');
@@ -338,6 +338,38 @@ function powerHtml(f,parts){let h='';
   const mine=rivals(f).filter(x=>{const d=dip(f,x);return d.emb2&&d.emb2.by===f;}),onme=rivals(f).filter(x=>{const d=dip(f,x);return d.emb2&&d.emb2.by===x;});
   if(mine.length||onme.length)h+=`<h3>Embargos</h3><p class="note">${mine.length?'Von dir: '+mine.map(x=>esc(FACTIONS[x].name)).join(', ')+'. ':''}${onme.length?`<span class="badc">Gegen dich: ${onme.map(x=>esc(FACTIONS[x].name)).join(', ')}. Handelseinnahmen −${Math.min(45,15*onme.length)} %, Verkauf −${5*Math.min(3,onme.length)} %.</span>`:''}</p>`;
   return h;}
+// Märkte und Verträge: für das alte Fenster und die Handelsseite der Schatzkammer
+function handelHtml(f){const F=S.fac[f],E=F.eco||{sale:0},st=F.store||{},fm=v=>(Math.round(v*10)/10).toLocaleString('de-DE');let h='';
+    const parts=rivals(f).filter(x=>dip(f,x).trade&&dip(f,x).st!=='war'),kl=kontorLv(f);
+    const lux=['zucker','gewuerz','pelz','wein','tuch','edel','waffen','pferde'];
+    h+=`<div class="needs"><div><span>Verkauf</span><span class="muted" style="flex:1">${Math.round(saleRate(f)*100)} % des Marktpreises</span><b class="num">+${E.sale||0}</b></div><div><span>Handel</span><span class="muted" style="flex:1">${parts.length} ${parts.length===1?'Partner':'Partner'}</span><b class="num">+${tradeIncome(f)}</b></div><div><span>Kontor</span><span class="muted" style="flex:1">${kl?'Stufe '+roman(kl):'keines'}</span><b class="num">${kl?'+'+8*kl+' %':'–'}</b></div></div>
+    <p class="note">Überschuss über der Lagergrenze wird jede Runde verkauft. Ein Handelskontor an der Küste hebt den Erlös, jeder Handelsvertrag bringt feste Einnahmen.</p>
+    ${flowHtml(f)}${powerHtml(f,parts)}${contractsHtml(f)}${parts.length?`<h3>Handelsrouten</h3>${routesHtml(f,parts)}`:'<p class="note">Noch keine Handelsverträge. In der Diplomatie eines Reichs kannst du welche anbieten.</p>'}
+    <h3>Marktpreise</h3><div class="gcards">${GKEYS.filter(g=>!GOODS[g].ep||ep()>=GOODS[g].ep).sort((a,b)=>priceOf(b)-priceOf(a)).map(g=>`<div class="gcard">${gIcon(g,'gbig')}<div><b>${GOODS[g].n}</b><small>Preis ${fm(priceOf(g))} · für dich ${fm(priceOf(g)*(g==='edel'?1:saleRate(f))*EPOCH_INC[ep()])}</small><small>Lager ${fm(st[g]||0)}</small></div></div>`).join('')}</div>
+    ${ep()>=3?`<h3>Kolonien</h3><p class="note">Freie Küstenprovinzen in Amerika, Indien, Afrika und Arabien kannst du für ${colonyCost()} Gold besiedeln, wenn ein eigener Hafen mit Seeweg dorthin führt. Tippe dazu die Provinz an. Zucker, Gewürze und Pelze bringen die besten Preise.</p>`:''}`;
+
+  return h;}
+function ecoWire(d,neu){const f=S.player,F=S.fac[f];
+  d.querySelectorAll('[data-priv]').forEach(b=>b.onclick=()=>{const[r,k,on]=b.dataset.priv.split('|');if(setPriv(S.player,r,k,on==='1')){AUDIO.sfx(on==='1'?'coin':'click');}neu('trade');});
+  d.querySelectorAll('[data-leak]').forEach(b=>b.onclick=()=>{const pi=+b.dataset.leak;SZ.weg();closeModal();UI.sel=pi;UI.mode='prov';focusProv(pi,6);$('#sheet').classList.remove('collapsed');refresh();});
+  d.querySelectorAll('[data-hold]').forEach(b=>b.onclick=()=>{const g=b.dataset.hold;F.hold=F.hold||{};F.hold[g]=!F.hold[g];AUDIO.sfx('click');neu();});
+  d.querySelectorAll('[data-cfound]').forEach(b=>b.onclick=()=>{if(foundComp(f)){AUDIO.sfx('coin');renderTop();}neu('komp');});
+  d.querySelectorAll('[data-cbuy]').forEach(b=>b.onclick=()=>{const c=compsAll().find(x=>x.id===+b.dataset.cbuy);if(c&&buyShare(f,c)){AUDIO.sfx('coin');renderTop();}neu('komp');});
+  d.querySelectorAll('[data-csell]').forEach(b=>b.onclick=()=>{const c=compsAll().find(x=>x.id===+b.dataset.csell);if(c&&sellShare(f,c)){AUDIO.sfx('coin');renderTop();}neu('komp');});
+  d.querySelectorAll('[data-ghq]').forEach(b=>b.onclick=()=>{const[r,k]=b.dataset.ghq.split('|');if(setGhq(f,r,k)){AUDIO.sfx('build');renderTop();}neu();});
+  d.querySelectorAll('[data-debase]').forEach(b=>b.onclick=()=>{const DI=debaseInfo(f);confirmAct('Münze abwerten?',`Sofort +${DI.gold} Gold. Danach Steuern −${DI.cut} % für 15 Runden und Ordnung −1 für 12 Runden.`,'Abwerten',()=>{if(debase(f)){AUDIO.sfx('coin');renderTop();}neu();},neu);});
+  d.querySelectorAll('[data-loan]').forEach(b=>b.onclick=()=>confirmAct('Anleihe aufnehmen?',b.textContent.trim()+'. Die Raten laufen 12 Runden. Fällt eine Rate aus, droht der Staatsbankrott.','Aufnehmen',()=>{if(takeLoan(f)){AUDIO.sfx('recruit');addLog(`Anleihe über ${F.loan.amt} Gold aufgenommen.`,true,'info');refresh();}neu();},neu));
+  d.querySelectorAll('[data-gsrc]').forEach(b=>b.onclick=()=>{AUDIO.sfx('click');openGoodSrc(b.dataset.gsrc);});
+  d.querySelectorAll('[data-proc]').forEach(b=>b.onclick=()=>{AUDIO.sfx('click');openProcure(b.dataset.proc);});
+  d.querySelectorAll('[data-cacc]').forEach(b=>b.onclick=()=>{acceptContract(+b.dataset.cacc);neu('trade');});
+  d.querySelectorAll('[data-cdec]').forEach(b=>b.onclick=()=>{declineContract(+b.dataset.cdec);neu('trade');});
+  d.querySelectorAll('[data-resc]').forEach(b=>b.onclick=()=>{const x=b.dataset.resc,dd=dip(S.player,x);dd.esc=dd.esc?null:S.player;AUDIO.sfx('click');neu('trade');});
+  d.querySelectorAll('[data-rup]').forEach(b=>b.onclick=()=>{if(upgradeRoute(b.dataset.rup)){AUDIO.sfx('build');renderTop();}neu('trade');});
+  d.querySelectorAll('[data-gopost]').forEach(b=>b.onclick=()=>{const pi=+b.dataset.gopost;AUDIO.sfx('click');SZ.weg();closeModal();UI.sel=pi;UI.army=null;UI.mode='prov';focusProv(pi,10);$('#sheet').classList.remove('collapsed');refresh();});
+  d.querySelectorAll('[data-rshow]').forEach(b=>b.onclick=()=>{AUDIO.sfx('click');SZ.weg();closeModal();showRoute(b.dataset.rshow);});
+  d.querySelectorAll('[data-goprov]').forEach(b=>b.onclick=()=>{const pi=+b.dataset.goprov;SZ.weg();closeModal();AUDIO.sfx('click');UI.sel=pi;UI.army=null;UI.mode='prov';focusProv(pi,10);$('#sheet').classList.remove('collapsed');refresh();});
+  d.querySelectorAll('[data-ebuild]').forEach(b=>b.onclick=()=>{const pi=+b.dataset.ebuild;SZ.weg();closeModal();UI.sel=pi;UI.army=null;UI.mode='buildmenu';focusProv(pi,10);$('#sheet').classList.remove('collapsed');refresh();});
+}
 function openEconomy(tab){try{if(!PKST.pk_lb)pkLoad('pk_lb').then(()=>{try{if(!$('#modal').hidden&&document.querySelector('#modal .eco'))openEconomy();}catch(e){}});}catch(e){}/* v206: Waren-/Märkte-Bilder aus pk_lb, nach dem Laden neu zeichnen */
   if(tab)ECO_TAB=tab;const f=S.player,F=S.fac[f],E=F.eco||{prod:{},use:{},foodR:1,civR:1,civN:0,sale:0,cap:storeCap(f)},st=F.store||{},own=provsOf(f),N=supplyNet(f),T=TRANS[ep()];
   const fm=v=>(Math.round(v*10)/10).toLocaleString('de-DE');
@@ -419,14 +451,7 @@ function openEconomy(tab){try{if(!PKST.pk_lb)pkLoad('pk_lb').then(()=>{try{if(!$
     ${loss.length?`<h3>Größte Verluste</h3><div class="list">${loss.slice(0,6).map(pi=>`<div class="rcard"><b>${esc(PROV_DEF[pi].name)}</b><small>−${Math.round((1-transLoss(f,N.dist[pi]))*100)} % · Straße ${roman(roadLv(pi))||'keine'}${S.prov[pi].b.lagerhaus?' · Lagerhaus':''}</small><button class="btn" data-ebuild="${pi}">Bauen</button></div>`).join('')}</div>`:'<p class="note">Kein Transportverlust. Dein Netz ist kurz genug.</p>'}
     <h3>Stufen</h3><div class="tlist">${TRANS.map((t,i)=>`<div class="${i===ep()?'on':i<ep()?'done':''}">${TIMG.has(t.img)?`<img src="img/${t.img}.webp" alt="" loading="lazy">`:''}<b>${EPOCHS[i].name}</b><span>${t.n}</span></div>`).join('')}</div>`;
   }else if(K==='komp'){h+=compHtml(f);
-  }else if(K==='trade'){
-    const parts=rivals(f).filter(x=>dip(f,x).trade&&dip(f,x).st!=='war'),kl=kontorLv(f);
-    const lux=['zucker','gewuerz','pelz','wein','tuch','edel','waffen','pferde'];
-    h+=`<div class="needs"><div><span>Verkauf</span><span class="muted" style="flex:1">${Math.round(saleRate(f)*100)} % des Marktpreises</span><b class="num">+${E.sale||0}</b></div><div><span>Handel</span><span class="muted" style="flex:1">${parts.length} ${parts.length===1?'Partner':'Partner'}</span><b class="num">+${tradeIncome(f)}</b></div><div><span>Kontor</span><span class="muted" style="flex:1">${kl?'Stufe '+roman(kl):'keines'}</span><b class="num">${kl?'+'+8*kl+' %':'–'}</b></div></div>
-    <p class="note">Überschuss über der Lagergrenze wird jede Runde verkauft. Ein Handelskontor an der Küste hebt den Erlös, jeder Handelsvertrag bringt feste Einnahmen.</p>
-    ${flowHtml(f)}${powerHtml(f,parts)}${contractsHtml(f)}${parts.length?`<h3>Handelsrouten</h3>${routesHtml(f,parts)}`:'<p class="note">Noch keine Handelsverträge. In der Diplomatie eines Reichs kannst du welche anbieten.</p>'}
-    <h3>Marktpreise</h3><div class="gcards">${GKEYS.filter(g=>!GOODS[g].ep||ep()>=GOODS[g].ep).sort((a,b)=>priceOf(b)-priceOf(a)).map(g=>`<div class="gcard">${gIcon(g,'gbig')}<div><b>${GOODS[g].n}</b><small>Preis ${fm(priceOf(g))} · für dich ${fm(priceOf(g)*(g==='edel'?1:saleRate(f))*EPOCH_INC[ep()])}</small><small>Lager ${fm(st[g]||0)}</small></div></div>`).join('')}</div>
-    ${ep()>=3?`<h3>Kolonien</h3><p class="note">Freie Küstenprovinzen in Amerika, Indien, Afrika und Arabien kannst du für ${colonyCost()} Gold besiedeln, wenn ein eigener Hafen mit Seeweg dorthin führt. Tippe dazu die Provinz an. Zucker, Gewürze und Pelze bringen die besten Preise.</p>`:''}`;
+  }else if(K==='trade'){h+=handelHtml(f);
   }h+='</section>';}
   h+='</div>';
   let sc0=0;try{const d0=$('#dialog');if(!tab&&d0&&!$('#modal').hidden&&d0.querySelector('.eco'))sc0=d0.scrollTop;}catch(er){}
@@ -437,25 +462,7 @@ function openEconomy(tab){try{if(!PKST.pk_lb)pkLoad('pk_lb').then(()=>{try{if(!$
   d.querySelectorAll('[data-ejump]').forEach(b=>b.onclick=()=>{AUDIO.sfx('click');ECO_TAB=b.dataset.ejump;ejump(b.dataset.ejump);});
   d.querySelectorAll('[data-tax]').forEach(b=>b.onclick=()=>{S.fac[f].taxRate=b.dataset.tax;AUDIO.sfx('click');renderTop();renderSheet();openEconomy('fin');});
   d.querySelectorAll('[data-etab]').forEach(b=>b.onclick=()=>{AUDIO.sfx('click');openEconomy(b.dataset.etab);});
-  d.querySelectorAll('[data-priv]').forEach(b=>b.onclick=()=>{const[r,k,on]=b.dataset.priv.split('|');if(setPriv(S.player,r,k,on==='1')){AUDIO.sfx(on==='1'?'coin':'click');}openEconomy('trade');});
-  d.querySelectorAll('[data-leak]').forEach(b=>b.onclick=()=>{const pi=+b.dataset.leak;closeModal();UI.sel=pi;UI.mode='prov';focusProv(pi,6);$('#sheet').classList.remove('collapsed');refresh();});
-  d.querySelectorAll('[data-hold]').forEach(b=>b.onclick=()=>{const g=b.dataset.hold;F.hold=F.hold||{};F.hold[g]=!F.hold[g];AUDIO.sfx('click');openEconomy();});
-  d.querySelectorAll('[data-cfound]').forEach(b=>b.onclick=()=>{if(foundComp(f)){AUDIO.sfx('coin');renderTop();}openEconomy('komp');});
-  d.querySelectorAll('[data-cbuy]').forEach(b=>b.onclick=()=>{const c=compsAll().find(x=>x.id===+b.dataset.cbuy);if(c&&buyShare(f,c)){AUDIO.sfx('coin');renderTop();}openEconomy('komp');});
-  d.querySelectorAll('[data-csell]').forEach(b=>b.onclick=()=>{const c=compsAll().find(x=>x.id===+b.dataset.csell);if(c&&sellShare(f,c)){AUDIO.sfx('coin');renderTop();}openEconomy('komp');});
-  d.querySelectorAll('[data-ghq]').forEach(b=>b.onclick=()=>{const[r,k]=b.dataset.ghq.split('|');if(setGhq(f,r,k)){AUDIO.sfx('build');renderTop();}openEconomy();});
-  d.querySelectorAll('[data-debase]').forEach(b=>b.onclick=()=>{const DI=debaseInfo(f);confirmAct('Münze abwerten?',`Sofort +${DI.gold} Gold. Danach Steuern −${DI.cut} % für 15 Runden und Ordnung −1 für 12 Runden.`,'Abwerten',()=>{if(debase(f)){AUDIO.sfx('coin');renderTop();}openEconomy();},openEconomy);});
-  d.querySelectorAll('[data-loan]').forEach(b=>b.onclick=()=>confirmAct('Anleihe aufnehmen?',b.textContent.trim()+'. Die Raten laufen 12 Runden. Fällt eine Rate aus, droht der Staatsbankrott.','Aufnehmen',()=>{if(takeLoan(f)){AUDIO.sfx('recruit');addLog(`Anleihe über ${F.loan.amt} Gold aufgenommen.`,true,'info');refresh();}openEconomy();},openEconomy));
-  d.querySelectorAll('[data-gsrc]').forEach(b=>b.onclick=()=>{AUDIO.sfx('click');openGoodSrc(b.dataset.gsrc);});
-  d.querySelectorAll('[data-proc]').forEach(b=>b.onclick=()=>{AUDIO.sfx('click');openProcure(b.dataset.proc);});
-  d.querySelectorAll('[data-cacc]').forEach(b=>b.onclick=()=>{acceptContract(+b.dataset.cacc);openEconomy('trade');});
-  d.querySelectorAll('[data-cdec]').forEach(b=>b.onclick=()=>{declineContract(+b.dataset.cdec);openEconomy('trade');});
-  d.querySelectorAll('[data-resc]').forEach(b=>b.onclick=()=>{const x=b.dataset.resc,dd=dip(S.player,x);dd.esc=dd.esc?null:S.player;AUDIO.sfx('click');openEconomy('trade');});
-  d.querySelectorAll('[data-rup]').forEach(b=>b.onclick=()=>{if(upgradeRoute(b.dataset.rup)){AUDIO.sfx('build');renderTop();}openEconomy('trade');});
-  d.querySelectorAll('[data-gopost]').forEach(b=>b.onclick=()=>{const pi=+b.dataset.gopost;AUDIO.sfx('click');closeModal();UI.sel=pi;UI.army=null;UI.mode='prov';focusProv(pi,10);$('#sheet').classList.remove('collapsed');refresh();});
-  d.querySelectorAll('[data-rshow]').forEach(b=>b.onclick=()=>{AUDIO.sfx('click');closeModal();showRoute(b.dataset.rshow);});
-  d.querySelectorAll('[data-goprov]').forEach(b=>b.onclick=()=>{const pi=+b.dataset.goprov;closeModal();AUDIO.sfx('click');UI.sel=pi;UI.army=null;UI.mode='prov';focusProv(pi,10);$('#sheet').classList.remove('collapsed');refresh();});
-  d.querySelectorAll('[data-ebuild]').forEach(b=>b.onclick=()=>{const pi=+b.dataset.ebuild;closeModal();UI.sel=pi;UI.army=null;UI.mode='buildmenu';focusProv(pi,10);$('#sheet').classList.remove('collapsed');refresh();});
+  ecoWire(d,openEconomy);
 }
 const TIMG=new Set(['t_karren','t_karawane','t_kogge','t_fluss','t_kanal','t_ostindien','t_kutsche']);
 

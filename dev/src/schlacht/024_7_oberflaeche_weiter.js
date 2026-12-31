@@ -65,7 +65,7 @@ function uiBauen(){
       d.querySelector('.n').textContent=u.name;
       karten.push({i,d,ring:d.querySelector('.ring'),num:d.querySelector('.ring i'),zi:d.querySelector('.zst use'),zt:d.querySelector('.zst span'),
         bar:d.querySelector('.zbar i'),gz:d.querySelector('.gz'),gu:d.querySelector('.gz use'),sn:d.querySelector('.stz b'),mu:d.querySelector('.mud i'),mk:d.querySelector('.mk')});
-      langDruck(d,()=>{const jt=performance.now(),dp=KTIPP.i===i&&jt-KTIPP.t<380;KTIPP.i=i;KTIPP.t=jt;if(dp){KTIPP.t=0;infoId=-1;select(i);kameraHin(U[i]);return;}if(innerHeight<=500&&sel===i&&infoId!==i){infoId=i;return;}if(infoId>=0&&innerHeight<=500)infoId=-1;select(i);},()=>select(i,true));   // Handy: das kleine i fehlt dort, zweites Antippen der gewählten Karte zeigt die Einzelheiten
+      langDruck(d,()=>{const jt=performance.now(),dp=KTIPP.i===i&&jt-KTIPP.t<380;KTIPP.i=i;KTIPP.t=jt;if(dp){KTIPP.t=0;infoId=-1;select(i);kameraHin(U[i]);return;}if(innerHeight<=500&&sel===i&&infoId!==i){infoId=i;return;}if(infoId>=0&&innerHeight<=500)infoId=-1;select(sel===i&&selM.size===1&&innerHeight>500?-1:i);},()=>select(i,true));   // Handy: das kleine i fehlt dort, zweites Antippen der gewählten Karte zeigt die Einzelheiten
       langDruck(d.querySelector('.gz'),()=>gruppeWaehlen(U[i].grp,i),()=>select(i,true));   // Zeichen: immer die ganze Gruppe
       {const ib=d.querySelector('.info');const auf=ev=>{ev.stopPropagation();ev.preventDefault();infoId=infoId===i?-1:i;};
        ib.addEventListener('pointerdown',ev=>ev.stopPropagation());ib.addEventListener('pointerup',auf);ib.addEventListener('click',ev=>{ev.stopPropagation();ev.preventDefault();});}
@@ -131,7 +131,7 @@ function fensterBauen(u){
   e.querySelector('.w .sub').textContent='Kampagnenstärke '+fmt(E.str)+' · '+E.mann+' Mann';
   e.querySelector('.fa').textContent=(u.gen?'Feldherr: '+u.gname+' · Aura '+AURA_R+' m (Moral hält besser, Sammeln, Anfeuern). ':'')+(E.faehigkeiten.length?E.faehigkeiten.join(' · ')+'. ':'')+gear;
   e.querySelector('p.sub').textContent='';
-  e.querySelector('p.bs').textContent=E.beschreibung||'';
+  e.querySelector('p.bs').textContent=(E.beschreibung||'')+(SZ&&SZ.kann(u)?' Setzschilde: Im Sturm führen sie Pavesen mit, die im Stand die meisten Pfeile von vorn abfangen.':'');
   formZeilen(u);
   e.querySelector('p.fh').textContent=faehigListe(u).map(n=>n==='schildwall'&&(u.def.sar||!u.ant&&u.def.speer)?'Speerwall: Spitzen nach vorn gesenkt; die Einheit läuft nicht.':FAEH_TEXT[n]).join(' ');
   e.querySelector('.vl').textContent=E.paketGenau?'':'Für diese Einheit gibt es noch keine eigenen Figuren.';
@@ -209,7 +209,7 @@ function uiAktualisieren(){
     gzSetzen(k,u);
     wid(k.bar,u.strength/u.np*100);txt(k.sn,String(u.strength));
     hrefSet(k.zi,zs[0]);
-    {const t=zs[1],still=t==='bereit',mun=/^bereit · (\d+)$/.exec(t);txt(k.zt,mun?mun[1]:t);klasse(k.zt,'wort',!mun);klasse(k.d.querySelector('.zst'),'still',still);klasse(k.d.querySelector('.zst'),'not',u.state==='flieht'||u.kessel);}   // „bereit“ ist der Normalfall und braucht kein Wort
+    {const t=zs[1],still=t==='bereit',mun=/^(?:bereit|schießt) · (\d+)$/.exec(t);txt(k.zt,mun?mun[1]:t);klasse(k.zt,'wort',!mun);klasse(k.d.querySelector('.zst'),'still',still);klasse(k.d.querySelector('.zst'),'not',u.state==='flieht'||u.kessel);}   // „bereit“ ist der Normalfall und braucht kein Wort
     wid(k.mu,Math.min(1,u.muede*1.6)*100);{const ms=u.muede>.45?2:u.muede>.22?1:0;if(k.ms!==ms){k.ms=ms;k.mu.style.background=['#c9a24a','#d97a2b','#c0392b'][ms];k.d.title=['','müde','erschöpft'][ms];}}
     if(k.m!==Math.round(m)){k.m=Math.round(m);k.ring.style.setProperty('--m',m);k.ring.style.setProperty('--mc',moralFarbe(u.morale));k.num.textContent=k.m;}
   }
@@ -281,7 +281,7 @@ function uiAktualisieren(){
   TON.karte();btnText('bTon','Ton',tonAn?'an':'aus');
   // Hinweiszeile (blendet nach 6 s aus)
   let z;
-  if(phase==='aufstellung')z=(BU&&angr()===0?'Stelle deine Truppen vor die Burg. Wähle eine Einheit und tippe auf das Tor oder die Mauer: Dann stehen Rammbock und Leitern bereit.':WA&&angr()===0?'Stelle deine Truppen rings um die Stadt. Wähle eine Einheit und tippe auf Tor oder Mauer: Dann stehen Rammbock und Leitern bereit.':'Ziehe deine Einheiten. Dann: Beginnen.')+(NACHT?' '+NACHT_TEXT():WET!=='klar'?' '+WET_TEXT[WET]:'');
+  if(phase==='aufstellung')z=(BU&&angr()===0?'Stelle deine Truppen vor die Burg. Wähle eine Einheit und tippe auf das Tor oder die Mauer: '+(BRE&&BRE.gr.length?'Am Tor hilft der Rammbock. Vor der Mauer liegt ein Graben: erst Faschinen hinein, dann Leitern.':'Dann stehen Rammbock und Leitern bereit.'):WA&&angr()===0?'Stelle deine Truppen rings um die Stadt. Wähle eine Einheit und tippe auf Tor oder Mauer: Dann stehen Rammbock und Leitern bereit.':'Ziehe deine Einheiten. Dann: Beginnen.')+(NACHT?' '+NACHT_TEXT():WET!=='klar'?' '+WET_TEXT[WET]:'');
   else if(phase==='schlacht'&&(NACHT||WET!=='klar')&&!pausiert&&schlachtZ<7)z=NACHT?NACHT_TEXT():WET_TEXT[WET];
   else if(phase==='ende')z=ergebnis==='sieg'?'Das Feld gehört '+SEITE[0]+'.':SEITE[0]+' ist geschlagen.';
   else if(pausiert)z='Pause';
@@ -352,7 +352,8 @@ function flaechen(){const n=performance.now();if(n-FLA.t<500)return;FLA.t=n;cons
   const r=(e,p)=>{if(!e)return null;const q=e.getBoundingClientRect();if(!q.width||!q.height)return null;L.push([q.left-p,q.top-p,q.right+p,q.bottom+p]);return q;};
   for(const k of karten)r(k.d,2);
   WURZ.querySelectorAll('#spalte>.plak,#zeit>.plak').forEach(e=>r(e,0));
-  r($('kraft'),2);let u=0;const f=$('feinde');if(phase==='schlacht'){const q=r(f,3);if(q)u=q.bottom;}else for(const k of feinde){const q=r(k.d,2);if(q)u=Math.max(u,q.bottom);}
+  {const k=r($('kraft'),8);if(k)L.push([-1e4,-1e4,1e5,k.top+10]);}let u=0;   // 30.12.: auch der Streifen darüber (Statusleiste) bleibt ohne Wappen
+  const f=$('feinde');if(phase==='schlacht'){const q=r(f,3);if(q)u=q.bottom;}else for(const k of feinde){const q=r(k.d,2);if(q)u=Math.max(u,q.bottom);}
   if($('hinweis').classList.contains('an')){const q=r($('hinweis'),3);if(q)u=q.bottom;}
   FLA.u=u||$('kraft').getBoundingClientRect().bottom;
   for(const id of['fenster','tonkarte','gefechte'])r($(id),0);

@@ -69,7 +69,7 @@
 #esch .fk:active{transform:scale(.95)}
 #esch .fk .bild{position:relative;height:var(--fh,54px);border-radius:31px 31px 5px 5px;border:1.5px solid var(--bronze);box-shadow:0 3px 8px #000b,inset 0 -14px 12px -6px #000d}
 #esch .fk .t{position:static}
-#esch .fk .n{font:700 12px/1.05 var(--f1);margin:2px -2.5px 0;hyphens:manual}
+#esch .fk .n{font:700 12px/1.05 var(--f1);margin:2px 0 0;hyphens:manual}
 #esch .fk .b{position:absolute;left:6px;right:6px;top:calc(var(--fh,54px) - 9px);height:4px;border-radius:2px;background:#000a;overflow:hidden}
 #esch .fk .b i{display:block;height:100%;width:100%;background:var(--sc1,#b47be0);filter:brightness(1.5)}
 #esch .fk .z b{position:absolute;right:-2px;top:-1px;min-width:21px;height:17px;padding:0 3px;border-radius:9px;background:#15110be6;box-shadow:0 0 0 1px var(--bronze);color:var(--gold);font:700 12px/17px var(--f1);text-shadow:none}
@@ -286,4 +286,4 @@
 #esch .mplatz.ziel.wund::after{content:"";position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(#e2b964 calc(var(--hp)*1%),#6b2a1e 0);-webkit-mask:radial-gradient(closest-side,#0000 calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(closest-side,#0000 calc(100% - 4px),#000 calc(100% - 3px))}
 #esch #mplaetze{position:fixed;inset:0;z-index:3;pointer-events:none}#esch #mplaetze[hidden],#esch .mplatz[hidden]{display:none}
 #esch .mplatz{all:unset;box-sizing:border-box;position:absolute;left:0;top:0;width:52px;height:52px;padding:10px;border-radius:50%;pointer-events:auto;cursor:pointer;color:#f0cd85;background:radial-gradient(circle at 50% 35%,#3a2c1cee,#17110bee);border:2px solid #c79a4c;box-shadow:0 3px 10px #000a,inset 0 0 0 2px #0006;-webkit-tap-highlight-color:transparent}
-#esch .mplatz:active{color:#1c1408;background:#e2b964}#esch .mplatz svg{display:block;width:100%;height:100%}
+#esch #gzeichen{position:fixed;inset:0;z-index:3;pointer-events:none}#esch #gzeichen[hidden]{display:none}#esch .mplatz.gerz{width:52px;height:52px;border-radius:11px}#esch .mplatz.gerz em{position:absolute;left:50%;top:100%;transform:translate(-50%,-4px);font:600 12px/1.2 var(--f2);font-style:normal;color:#f3e6c6;text-shadow:0 1px 3px #000,0 0 5px #000;white-space:nowrap}#esch .mplatz.gerz.fuehrt{width:52px;opacity:.86;border-style:dashed}#esch .mplatz.gerz.an{opacity:1;color:#1c1408;background:radial-gradient(circle at 50% 35%,#ffe9ad,#d9a548);box-shadow:0 0 0 3px #ffe9ad,0 0 22px 8px #ffcf6acc}#esch .mplatz.ziel.aus{opacity:.55;filter:grayscale(1)}#esch .mplatz:active{color:#1c1408;background:#e2b964}#esch .mplatz svg{display:block;width:100%;height:100%}

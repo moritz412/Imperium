@@ -47,11 +47,13 @@ function instSchreiben(K,l,rot,gr,px,py,pz,An,w,p,br){   // eine Instanz (Matrix
 }
 const GEN_TON=[[1,1,1],[1,1,1]];   // Tönung des Feldherrn je Seite (aus den Wappenfarben)
 function genTonSetzen(){for(let k=0;k<2;k++){const c=FARBE[k];GEN_TON[k]=[1.5,1.2-.25*((c&255)/255),.5+.35*((c&255)/255)];}}   // goldener Stich, Blauanteil der Wappenfarbe schimmert durch
+/* Plätze der nahen Stufe (30.12.): höchstens STUFE.fmax je Paket – an die Nächsten, nicht an die ersten in der Liste. Gezählt wird im Bild davor. */
+function nahGrenze(k){if(!k.h){k.h=new Uint16Array(64);k.gz=1e9;return;}let s=0,b=0;while(b<64&&(s+=k.h[b])<=STUFE.fmax)b++;k.gz=b>=64?1e9:Math.max(1,b)*STUFE.f0*STUFE.f0/64;k.h.fill(0);}
 function baueInstanzen(){
   gefuegeBild();
   if(sSat.length<NA*3)sSat=new Float32Array(NA*3).fill(99);if(sPfK.length<NA){sPfK=new Float32Array(NA);sPfW=new Float32Array(NA);}
   const cx=camera.position.x,cz=camera.position.z,cy=camera.position.y;WAGEN.neu();
-  for(const k of KIT){k.n.fill(0);k.ns=0;k.nah=0;if(k.tint){for(const m of k.im)m.instanceColor.array.fill(1);k.tint=false;k.tintD=true;}}
+  for(const k of KIT){k.n.fill(0);k.ns=0;k.nah=0;nahGrenze(k);if(k.tint){for(const m of k.im)m.instanceColor.array.fill(1);k.tint=false;k.tintD=true;}}
   const schat=renderer.shadowMap.enabled?STUFE.figS:0,L0=STUFE.f0*STUFE.f0,L1=STUFE.f1*STUFE.f1;   // Feldherr-Tönung zurücksetzen
   let nb=0;const BM=blobMesh.instanceMatrix.array,bm=STUFE.blob;
   const blk=BFELD.an;if(blk)blickSetzen();festeSicht();const spiel=WA?4.5:0;   // spiel: Leiter und Wehrgang rücken die gezeichnete Figur
@@ -59,11 +61,12 @@ function baueInstanzen(){
     if(sSt[i]===S_WEG)continue;
     {const ue=U[sUnit[i]];if(ue.vers&&ue.side===1)continue;}   // versteckter Feind: nicht zeichnen
     const K=KIT[sKit[i]];
-    const dx=sX[i]-cx,dz=sZ[i]-cz,d2=dx*dx+dz*dz+cy*cy,la=d2<NAH*NAH?0:1,l=K.v2?(d2<L0&&K.nah<STUFE.fmax?0:d2<L1?1:2):la;
     const gr=GROSS(i)*U[sUnit[i]].def.gross,br=.93+((i*6101)%97)/97*.15;   // feste Koerpergroesse und Breite je Figur (weniger „Klonheer“, keine Zusatzdaten)
     const gy=H(sX[i],sZ[i])+(WA?Math.max(sWY[i],sSt[i]<S_STIRBT?wandHoehe(sX[i],sZ[i]):0)+(GRT?grabenY(sX[i],sZ[i]):0):0),rt=sRt[i];
+    const dx=sX[i]-cx,dz=sZ[i]-cz,dy=cy-gy,d2=dx*dx+dz*dz+dy*dy,la=d2<NAH*NAH?0:1,l=K.v2?(d2<L0&&d2<K.gz&&K.nah<STUFE.fmax?0:d2<L1?1:2):la;   // 30.12.: Abstand zum Mann selbst (vorher zählte die Höhe des Burgbergs mit: nie die nahe Stufe)
     let imB=true;   // Blickfeld: Fußpunkt als Kugel; Reiter höher und weiter, Elefanten noch mehr; Wagen immer (führen beim Zeichnen ihre Deichsel nach)
     if(blk){const R=blickWeite(K)*gr+spiel+BFELD.rand+(rt?(U[sUnit[i]].ele?5:2.5):0),bx=sX[i]+gOX[i],bz=sZ[i]+gOZ[i],hoeher=sWY[i]+Math.abs(sFall[i]);imB=U[sUnit[i]].wagen&&rt?true:imBild(bx,gy,bz,R+Math.abs(sFall[i]));BLI_M=imB;BLI_W=schat&&!(U[sUnit[i]].wagen&&rt)?wirftInsBild(bx,gy,bz,R,hoeher):true;}
+    if(K.v2&&d2<L0&&(BLI_M||!blk))K.h[d2/L0*64|0]++;
     if(rt&&U[sUnit[i]].wagen){WAGEN.zeichne(i,U[sUnit[i]],l,gr,gy,schat&&(schat>1||la===0));}
     else if(rt&&KIT[sMk[i]]){   // Reiter: Pferd am Platz, Reiter darüber (+0,62 m, 0,05 m nach hinten); Elefant: Treiber 2,45 m hoch, 1,05 m vor dem Nullpunkt; gestürzt liegt der Reiter daneben am Boden
       const ue=U[sUnit[i]],v_=sSt[i]<S_STIRBT?Math.sqrt(sVX[i]*sVX[i]+sVZ[i]*sVZ[i]):9,ru=Math.max(0,1-v_/1.4),h1=((i*53)%31)/30-.5,h2=((i*37)%23)/22-.5,
@@ -216,7 +219,7 @@ const ZM=(()=>{let L=null;const N=16,netz=(P)=>{const g=new THREE.BufferGeometry
   return{frame(t){if(!L)bau();const W=REG||phase!=='schlacht'?[]:U.filter(u=>u.side===0&&(u.hasDest||pausiert&&(u.fBef>=0||u.zielF!=null&&Math.abs(wrap(u.zielF-u.f))>.05))&&!gone(u)&&u.state!=='flieht'&&u.state!=='wartet'&&!u.rueck&&!u.wehr).slice(0,N);
     L.forEach((o,k)=>{const u=W[k];if(!u){for(const q of['k','p','s'])o[q].visible=false;return;}const an=selM.has(u.i)||sel===u.i,T=u.atkT>=0?U[u.atkT]:pausiert&&u.fBef>=0?U[u.fBef]:null,x=T?T.cx:u.hasDest?u.destX:u.cx,z=T?T.cz:u.hasDest?u.destZ:u.cz,l=Math.hypot(x-u.cx,z-u.cz),c=T?0xff6a3c:0xffd98a,op=(an?.88:.30)*(pausiert?1:Math.min(1,l/6));o.k.visible=o.p.visible=!T;o.s.visible=l>5;for(const q of['k','p','s']){o[q].material.color.setHex(c);o[q].material.opacity=q==='s'?op*.62:op;}
       const w=Math.atan2(x-u.cx,z-u.cz),f=u.zielF!=null?u.zielF:w;if(!T&&(o.x!==x||o.z!==z||o.f!==f||o.u!==u)){o.x=x;o.z=z;o.f=f;o.u=u;const rx=BU&&u.wA&&!u.wA.k?Math.min(u.rx,2.9):u.rx;ringSetzen(o.k,x,z,f,rx,u.rz,.40);ringSetzen(o.p,x,z,f,Math.min(rx,u.rz*1.4),u.rz,.42);}
-      if(o.s.visible)ringSetzen(o.s,u.cx,u.cz,w,.26,Math.max(1,l-(T?T.rz+1:u.rz)),.36);});},
+      if(o.s.visible)ringSetzen(o.s,u.cx,u.cz,w,.17,Math.max(1,l-(T?T.rz+1:u.rz)),.36);});},
     weg(){if(L)for(const o of L)for(const q of['k','p','s']){scene.remove(o[q]);o[q].geometry.dispose();o[q].material.dispose();}L=null;}};})();
 /* Wurf- und Schussweite der gewählten Fernkämpfer (26.12.2026): heller Rand = so weit reicht es, dichtere Fläche innen = gute Trefferlage; beim Marsch zusätzlich der Rand am Ziel. Feinde in Reichweite leuchten, das Ziel pulsiert. */
 const RW=(()=>{let L=null;const N=6,rand=new THREE.RingGeometry(.982,1,120,1),fl=new THREE.RingGeometry(.02,1,64,8);rand.rotateX(-PI/2);fl.rotateX(-PI/2);

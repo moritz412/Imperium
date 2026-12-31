@@ -76,7 +76,7 @@ lis(cv,'pointerdown',e=>{
     gest={mode:'tipp',x0:e.clientX,y0:e.clientY,t0:e.timeStamp||performance.now(),bewegt:false,u:null,P:[[e.clientX,e.clientY]],cam:[ziel.x,ziel.z]};{const g=gest;setTimeout(()=>{if(gest===g&&g.mode==='tipp'&&!g.bewegt&&zeiger.size===1&&phase!=='aufstellung'){g.mode='kreis';KREIS.punkt(g.x0,g.y0);}},HALTEN);}
     if(e.pointerType==='mouse'&&e.button===2)gest.mode='dreh';
     else if(phase==='aufstellung'&&bodenAn(e.clientX,e.clientY,_g)){
-      const u=einheitBei(_g.x,_g.z,7,0);if(u){gest.mode='ziehen';gest.u=u;gest.war=selM.size>1&&selM.has(u.i);if(gest.war)sel=u.i;else select(u.i);gest.V=versatz_(selListe(),u);}
+      const u=einheitBei(_g.x,_g.z,7,0);if(u){gest.mode='ziehen';gest.u=u;gest.war=selM.size>1&&selM.has(u.i);gest.schon=selM.size===1&&sel===u.i;if(gest.war)sel=u.i;else select(u.i);gest.V=versatz_(selListe(),u);}
     }
   }else if(zeiger.size===2){KREIS.weg();
     const [a,b]=[...zeiger.values()];
@@ -109,7 +109,7 @@ lis(cv,'pointermove',e=>{
 function zeigerEnde(e){
   const p=zeiger.get(e.pointerId);zeiger.delete(e.pointerId);if(!p||!gest)return;
   if(e.type==='pointerup'&&gest.mode==='tipp'&&!gest.bewegt&&zeiger.size===0&&performance.now()-gest.t0<600)tippen(e.clientX,e.clientY);
-  if(e.type==='pointerup'&&gest.mode==='ziehen'&&!gest.bewegt&&gest.war&&zeiger.size===0){select(gest.u.i);}
+  if(e.type==='pointerup'&&gest.mode==='ziehen'&&!gest.bewegt&&zeiger.size===0){if(gest.war)select(gest.u.i);else if(gest.schon)select(-1);}   // noch einmal antippen wählt ab
   if(gest.mode==='kreis'&&zeiger.size===0){KREIS.weg();if(e.type==='pointerup'&&gest.P.length<4)tippen(e.clientX,e.clientY);else if(e.type==='pointerup'){const F=frontPlan(gest.P);if(F){frontBefehl(F,laufAn);hinweis(F.G.length===1?F.G[0].u.name+' stellt sich auf':'Front wird aufgestellt');gest=null;return;}const n=KREIS.waehlen(gest.P);hinweis(n?n+(n===1?' Einheit gewählt':' Einheiten gewählt'):'Keine Truppen im Kreis');}}
   if(zeiger.size===0)gest=null;else if(zeiger.size===1&&gest.mode==='zwei'){gest={mode:'schieben',bewegt:true,x0:0,y0:0,t0:0};}
 }
@@ -123,10 +123,13 @@ function setzSofort(u){   // 27.12. (Moritz): In der Aufstellung steht die Trupp
   if(u.wehr||u.state==='wartet')return;let x=0,z=0,n=0;for(let s=0;s<PRO;s++){const id=u.occ[s];if(id<0||id==null)continue;slotPos(u,s,id);sX[id]=_tx;sZ[id]=_tz;sR[id]=u.f;sVX[id]=sVZ[id]=0;sWY[id]=0;x+=_tx;z+=_tz;n++;}
   if(n){u.mx=x/n;u.mz=z/n;}u.stX=u.cx;u.stZ=u.cz;u.startX=u.cx;u.startZ=u.cz;u.hoehe=H(u.cx,u.cz);}
 function vorStellen(u,q,k){   // vor der Schlacht: Einheit mit Rammbock, Leitern oder Geschütz gleich vor ihren Abschnitt setzen; mit „Beginnen“ geht sie los
-  if(BU&&!BU.darf(u,q))return false;
-  if(q.offen||q.bas||q.k&&(u.def.reit||u.ele)&&!u.art||q.k&&!u.art&&!u.fern&&!WA.lad)return false;
+  if(BU&&q.wehr?!(u.art&&q.br&&!q.br.offen&&q.ring===BU.front):BU&&!BU.darf(u,q))return false;
+  if(BU&&u.art&&q.stelle)return false;
+  const fuellt=!!(q.graben&&!q.graben.voll);
+  if(q.offen||q.bas||q.k&&(u.def.reit||u.ele)&&!u.art||q.k&&!u.art&&!u.fern&&!WA.lad&&!fuellt)return false;
+  if(!u.art&&!(u.fern&&u.mun>0)){const art=!q.k?'ram':fuellt?'fasch':'lad';if(!GER.brauch(u,art)){if(q.k){if(u.side===0)hinweis(art==='fasch'?'Reiter können den Graben nicht füllen.':'Alle Sturmleitern sind vergeben.');return false;}if(u.gr)GER.lass(u);}}
   const F=u.def.fern,d=-(u.art?Math.max(45,Math.min(95,F?F.reich*.42:60)):u.fern?Math.max(36,Math.min(44,F.reich*.45)):26),l=k?(k%2?1:-1)*((k+1)>>1)*15:0;
-  platziere(u,qx(q,d,l),qz(q,d,l));u.f=Math.atan2(q.x-u.cx,qz(q,0)-u.cz);u.vorQ=q;setzSofort(u);return true;}
+  if(BU){const b=BU.toB(qx(q,0,l),qz(q,0,l)),w=BU.toW(Math.max(b[0]+22,SW.linie(b[1])+5+u.rz),b[1]);platziere(u,w[0],w[1]);}else platziere(u,qx(q,d,l),qz(q,d,l));u.f=Math.atan2(q.x-u.cx,qz(q,0)-u.cz);u.vorQ=q;setzSofort(u);return true;}   // an der Burg nie in den Beschuss
 const versatz_=(L,u)=>(L.includes(u)?L:[u]).map(v=>({u:v,x:v.cx-u.cx,z:v.cz-u.cz}));
 function verbandStellen(V,x,z){   // gewählte Einheiten gemeinsam setzen, die Abstände bleiben auch am Rand
   let x0=0,x1=0,z0=0,z1=0;for(const q of V){x0=Math.min(x0,q.x);x1=Math.max(x1,q.x);z0=Math.min(z0,q.z);z1=Math.max(z1,q.z);}
@@ -146,21 +149,21 @@ function richten(x,z){const L=selListe();RICHT=false;if(!L.length)return;for(con
 function zeichenBei(px,py){for(let i=0;i<U.length;i++){const b=BN[i];if(!b||!b.vis||U[i].grp==null||!b.gz.classList.contains('an'))continue;const r=b.gz.getBoundingClientRect();if(Math.hypot(px-(r.left+r.width/2),py-(r.top+r.height/2))<18)return U[i];}return null;}
 function sturmAuf(q){   // gewählte Truppen im Kampf gegen Tor oder Mauerabschnitt q
   let n=0;const L=selListe();L.forEach((u,k)=>{let z=q;if(BU){if(k%2&&!u.art)z=WA.L.find(o=>o!==q&&!o.wehr&&o.ring===q.ring&&!o.offen&&!o.leiter)||q;}else if(k&&!u.art)z=RI?WA.L[((WA.L.indexOf(q)+(k%2?1:-1)*((k+1)>>1))%WA.L.length+WA.L.length)%WA.L.length]:WA.L[Math.max(0,Math.min(6,q.k+3+(k%2?1:-1)*((k+1)>>1)))];if(z.bas)z=q;if(sturmBefehl(u.i,z))n++;});
-  if(n)hinweis(U[sel].art?(q.k?'Beschuss auf die Mauer':'Beschuss auf das Tor'):q.k?'Leitern an die Mauer!':WA.nz?'Tor aufbrechen!':WA.ram?'Rammbock ans Tor!':'Tor aufbrechen!');return true;}
+  if(n){const u=U[sel];hinweis(u.art?(q.k?'Beschuss auf die Mauer':'Beschuss auf das Tor'):q.graben&&!q.graben.voll?'Graben füllen, dann Leitern!':q.k?'Leitern an die Mauer!':u.wQ?'Am Tor ist kein Platz: Der Trupp wartet dahinter.':u.gr&&u.gr.art==='ram'?'Rammbock ans Tor!':'Tor aufbrechen!');}return true;}
 function vorAuf(q){   // dasselbe in der Aufstellung
-  let n=0;const L=selListe();L.forEach((u,k)=>{let z=q;if(k&&q.k&&!u.art)z=RI?WA.L[((WA.L.indexOf(q)+(k%2?1:-1)*((k+1)>>1))%WA.L.length+WA.L.length)%WA.L.length]:WA.L[Math.max(0,Math.min(6,q.k+3+(k%2?1:-1)*((k+1)>>1)))];if(z.bas||!z.k)z=q;if(vorStellen(u,z,z===q?k:0))n++;});
-  if(n){const u=U[sel];hinweis(u.art?'Die Geschütze stehen bereit.':u.fern?'Die Schützen stehen in Schussweite.':!q.k?(WA.ram&&!WA.nz?'Der Rammbock steht vor dem Tor.':'Der Trupp steht vor dem Tor.'):'Die Leitern liegen bereit.');uiAktualisieren();}
+  let n=0;const L=selListe();L.forEach((u,k)=>{let z=q;if(k&&q.k&&!u.art&&!BU)z=RI?WA.L[((WA.L.indexOf(q)+(k%2?1:-1)*((k+1)>>1))%WA.L.length+WA.L.length)%WA.L.length]:WA.L[Math.max(0,Math.min(6,q.k+3+(k%2?1:-1)*((k+1)>>1)))];if(z.bas||!z.k)z=q;if(vorStellen(u,z,z===q?k:0))n++;});
+  if(n){const u=U[sel];hinweis(u.art?'Die Geschütze stehen bereit.':u.fern?'Die Schützen stehen in Schussweite.':!q.k?(u.gr&&u.gr.art==='ram'?'Der Rammbock steht vor dem Tor.':'Der Trupp steht vor dem Tor.'):q.graben&&!q.graben.voll?'Graben füllen, dann Leitern.':'Die Leitern liegen bereit.');uiAktualisieren();}
   else hinweis(U[sel].def.reit?'Reiter brauchen ein offenes Tor oder eine Bresche.':'Dafür fehlen Sturmleitern. Wähle das Tor.');return n>0;}
-const ramTrupp=()=>U.find(v=>{const q=v.wA||phase==='aufstellung'&&v.vorQ;return q&&!q.k&&v.side===0&&!gone(v)&&v.state!=='flieht'&&!v.ele&&!v.art;})||null;
+const waehlUm=i=>select(sel===i&&selM.size===1?-1:i);   // noch einmal auf die gewählte Truppe: Auswahl auf
 function ramAn(px,py){const m=WA.ramM;if(!m||!m.visible||!WA.ram||WA.nz)return false;_v.set(m.position.x,m.position.y+1.4,m.position.z);const d=_v.distanceTo(camera.position);_v.project(camera);if(_v.z>1)return false;return Math.hypot((_v.x+1)/2*innerWidth-px,(1-_v.y)/2*innerHeight-py)<Math.max(26,Math.min(70,2600/d));}
 function tippen(px,py){
   if(!bodenAn(px,py,_g))return;
   if(RICHT){richten(_g.x,_g.z);return;}
     const wp=(WA||BU)&&(phase==='aufstellung'||phase==='schlacht')&&wappenBei(px,py);   // Tipp auf ein Wappen im Gedränge
-    if(wp){if(wp.side===0){select(wp.i);return;}if(phase==='schlacht'&&sel>=0&&!gone(U[sel])&&U[sel].state!=='flieht'){hilfeGetan(2);VORM.weg();gruppenAngriff(wp.i);return;}}
-    const mw=mannAuf(px,py);if(mw&&mw.side===0&&(phase==='aufstellung'||phase==='schlacht')){VORM.weg();select(mw.i);return;}   // Tipp auf Männer oben auf der Mauer wählt sie, schickt sie nie hinunter
+    if(wp){if(wp.side===0){waehlUm(wp.i);return;}if(phase==='schlacht'&&sel>=0&&!gone(U[sel])&&U[sel].state!=='flieht'){hilfeGetan(2);VORM.weg();gruppenAngriff(wp.i);return;}}
+    const mw=mannAuf(px,py);if(mw&&mw.side===0&&(phase==='aufstellung'||phase==='schlacht')){VORM.weg();waehlUm(mw.i);return;}   // Tipp auf Männer oben auf der Mauer wählt sie, schickt sie nie hinunter
   if(WA&&sel>=0&&angr()===1&&!gone(U[sel])&&wehrGeht(U[sel])){const q=wandAn(px,py);if(q&&q.k&&!einheitBei(_g.x,_g.z,5,0)&&(phase==='schlacht'||phase==='aufstellung')&&mauerAuf(q,selListe()))return;}
-  if(WA&&angr()===0&&(phase==='schlacht'||phase==='aufstellung')){const r=ramAn(px,py);if(r){const w=ramTrupp();if(w){VORM.weg();select(w.i);hinweis(w.name+' führt den Rammbock.');}else hinweis('Der Rammbock geht mit dem Trupp, den du auf das Tor schickst.');return;}}   // Tipp auf den Rammbock meint den Rammbock, nicht die Mauer dahinter (Moritz 28.12.)
+  if(WA&&angr()===0&&(phase==='schlacht'||phase==='aufstellung')&&ramAn(px,py)){const g=GER.L.find(g=>g.art==='ram');if(g){GER.tipp(g);return;}}   // Tipp auf den Rammbock meint den Rammbock, nicht die Mauer dahinter (Moritz 28.12.)
   if(WA&&phase==='schlacht'&&sel>=0&&angr()===0&&!gone(U[sel])){const q=wandAn(px,py);if(q&&!q.offen){const w=einheitBei(qx(q,-5),qz(q,-5),9,0);if(!(w&&!selM.has(w.i)&&w.wA!==q)&&sturmAuf(q))return;}}
   if(WA&&phase==='aufstellung'&&sel>=0&&angr()===0){const q=wandAn(px,py);if(q&&!q.bas){vorAuf(q);return;}}
   const zg=(phase==='aufstellung'||phase==='schlacht')&&zeichenBei(px,py);if(zg){gruppeWaehlen(zg.grp);return;}   // Tipp auf das Gruppenzeichen an der Standarte: ganze Gruppe
@@ -169,10 +172,12 @@ function tippen(px,py){
     if(fwTipp(_g.x,_g.z))return;
     if(u&&u.side===0)select(u.i);
     else if(sel>=0&&!u){ordnungZu();verbandStellen(versatz_(selListe(),U[sel]),_g.x,_g.z);hilfeGetan(2);}
+    else if(GER&&!u)GER.frei=null;
     return;
   }
   if(phase!=='schlacht')return;
-  if(u&&u.side===0){select(u.i);return;}
+  if(u&&u.side===0){waehlUm(u.i);return;}
+  if(GER&&sel<0)GER.frei=null;
   if(sel<0||U[sel].state==='flieht'||gone(U[sel]))return;
   if(u&&u.side===1){if(selListe().some(v=>v.wehr&&!(v.fern&&v.mun>0))&&!VORM.gleich(px,py,_g)){VORM.setz(px,py,_g);return;}hilfeGetan(2);VORM.weg();gruppenAngriff(u.i);return;}
   /* Marsch erst beim zweiten Tipp an derselben Stelle (28.12., Moritz): Ein verrutschter Finger holt niemanden mehr von der Mauer oder aus der Reihe */
@@ -184,6 +189,7 @@ function select(i,add){   // add (langer Druck auf eine zweite Karte): zur Auswa
   if(add&&i>=0&&sel>=0){if(selM.has(i)){selM.delete(i);if(sel===i)sel=selM.size?[...selM][0]:-1;}else{selM.add(i);sel=i;}}
   else{selM.clear();if(i>=0)selM.add(i);sel=i;}   // Tipp auf Karte oder Truppe: immer nur sie; die ganze Gruppe über ihr Zeichen (Moritz 28.12.: „es sollte beides gehen“)
   if(i>=0)hilfeGetan(1);
+  if(GER)GER.nachWahl(i);
   uiAuswahl();
 }
 /* Front aufziehen (25.12.): Einheiten wählen, kurz halten und eine gerade Linie ziehen. Breite, Tiefe und Blickrichtung folgen der Linie; ein Bogen wählt wie bisher aus. */
@@ -229,7 +235,7 @@ function frontSchliessen(){
 const GR_N=4;
 const grFrei=u=>u.side===0&&!gone(u)&&u.state!=='flieht';
 const mitglieder=g=>U.filter(u=>u.grp===g&&grFrei(u));
-function gruppeWaehlen(g,i){const M=g==null?[]:mitglieder(g);if(M.length<2){select(i);return;}selM.clear();for(const u of M)selM.add(u.i);sel=M.some(u=>u.i===i)?i:M[0].i;hilfeGetan(1);uiAuswahl();}
+function gruppeWaehlen(g,i){if(GER)GER.frei=null;const M=g==null?[]:mitglieder(g);if(M.length<2){select(i);return;}selM.clear();for(const u of M)selM.add(u.i);sel=M.some(u=>u.i===i)?i:M[0].i;hilfeGetan(1);uiAuswahl();}
 function gruppeKnopf(){   // 'bilden' | 'loesen' | null
   const L=selListe().filter(grFrei);if(L.length<2)return null;const g=L[0].grp;
   if(g!=null&&L.every(u=>u.grp===g)&&mitglieder(g).length===L.length)return'loesen';
@@ -270,20 +276,25 @@ function wehrBefehl(i,q){const u=U[i];if(!u||gone(u)||u.state==='flieht'||!wehrG
   if(u.wehr===q)return true;befehl(i,qx(q,WA.b+5),qz(q,WA.b+5),true);u.wehrZ=q;return true;}
 function sturmBefehl(i,q){   // Einheit gegen Abschnitt q: Geschütze beschießen, Fußvolk rammt das Tor oder legt Leitern an
   const u=U[i];if(!u||gone(u)||u.state==='flieht'||u.side!==angr()||q.offen||q.bas)return false;
-  if(u.art){u.wZ=q;u.fBef=-1;u.atkT=-1;u.hasDest=false;
+  if(u.art){if(BU&&(q.stelle||q.wehr&&(!q.br||q.br.offen||q.ring!==BU.front))){if(u.side===0&&!KIS[0])hinweis(q.stelle?'Geschütze brechen Tore und Mauerstücke, nicht diese Stelle.':'Dort lässt sich keine Bresche schlagen.');return false;}u.wQ=false;u.wA=null;u.wZ=q;u.fBef=-1;u.atkT=-1;u.hasDest=false;
     const F=u.def.fern,d=Math.hypot(q.x-u.cx,qz(q,-2)-u.cz);if(F&&d>F.reich*.92){const k=F.reich*.8/d;u.destX=q.x+(u.cx-q.x)*k;u.destZ=qz(q,-2)+(u.cz-qz(q,-2))*k;u.hasDest=true;u.run=false;}return true;}
   if(fpTor(u,q))return true;
+  if(BU&&q.wehr){if(u.side===0&&!KIS[0])hinweis('Nur Geschütze schlagen Breschen in die Mauer.');return false;}
   if(BU&&!BU.darf(u,q))return false;
+  const fuellt=!!(q.graben&&!q.graben.voll);
   if(u.fern&&u.mun>0&&q.k&&!q.leiter){   // 27.12.: Schützen beschießen die Mauer, sie holen keine Leitern. Steht dort niemand, gehen sie in Schussweite und warten
     let T=null,td=1e9;for(const v of U){if(v.side===u.side||gone(v)||v.state==='flieht'||v.sn<=0||!v.wehr)continue;const d=Math.hypot(v.cx-q.x,v.cz-qz(q,0));if(d<td){td=d;T=v;}}
     if(T&&td<34){angriff(i,T.i);return true;}
     const d=-Math.max(12,Math.min(34,u.def.fern.reich*.45)),[px,pz]=schussPlatz(u,q,d);befehl(i,px,pz,false);u.zielF=u.festF=Math.atan2(q.x-px,qz(q,0)-pz);return true;}
   if(q.k&&(u.def.reit||u.ele)){if(u.side===0&&!KIS[0])hinweis('Reiter kommen nicht über Leitern. Sie brauchen das Tor oder eine Bresche.');return false;}
-  if(q.k&&!WA.lad){if(u.side===0&&!KIS[0])hinweis('Keine Sturmleitern: Belagere die Stadt eine Runde oder ramme das Tor.');return false;}
+  if(q.k&&!WA.lad&&!fuellt){if(u.side===0&&!KIS[0])hinweis('Keine Sturmleitern: Belagere die Stadt eine Runde oder ramme das Tor.');return false;}
   if(BU&&q.leiter){befehl(i,qx(q,q.hb+q.lauf+4),qz(q,q.hb+q.lauf+4),true);return true;}
   if(q.k&&q.leiter){befehl(i,qx(q,WA.b+(RI?5:9)),qz(q,WA.b+(RI?5:9)),true);return true;}
-  if(WA.towU===u&&u.wA!==q)WA.towU=null;if(q.k&&WA.tow&&!WA.towU&&!WA.towQ)WA.towU=u;   // der erste Trupp gegen die Mauer schiebt den Belagerungsturm
-  u.wA=q;u.wT=0;u.atkT=-1;u.fBef=-1;u.loesen=false;{const d_=BU?-q.hb-(q.k?3.4:5.6):-WA.b-(u.ele?4:3.6);u.destX=qx(q,d_);u.destZ=qz(q,d_);}u.hasDest=true;u.run=!u.faNoRun&&WA.towU!==u&&!(q.k||WA.ram&&!u.ele);if(WA.towU===u){u.destX=qx(q,-WA.b-8.5);u.destZ=qz(q,-WA.b-8.5);}return true;}
+  u.wQ=false;
+  if(q.k){const turm=!BU&&WA.tow&&!WA.towQ&&(u.gr&&u.gr.art==='tow'||GER.L.some(g=>g.art==='tow'&&!g.u));   // der erste Trupp gegen die Mauer schiebt den Belagerungsturm
+    if(!GER.brauch(u,turm?'tow':fuellt?'fasch':'lad')){if(u.side===0&&!KIS[0])hinweis(fuellt?'Dieser Trupp kann den Graben nicht füllen.':'Alle Sturmleitern sind vergeben.');return false;}}
+  else if(!GER.brauch(u,'ram')&&u.gr)GER.lass(u);
+  u.wA=q;u.wT=0;u.atkT=-1;u.fBef=-1;u.loesen=false;if(BU&&!q.k)GER.anstellen(u,q);GER.ziel(u);return true;}
 function wandSchaden(q,n){if(q.offen)return;q.hp-=n;if(q.hp<=0){wandOffen(q);mauerLochWeg(q.x);erde(qx(q,-2),H(q.x,qz(q,0))+2,qz(q,-2),26,1.5);staub(qx(q,-3),qz(q,-3),16,3.4,.75);staub(qx(q,2),qz(q,2),12,3,.6);ereignis(q.k?'mauer_sturz':'tor_bruch',q.x,qz(q,0));
   for(const v of U)if(!gone(v)&&v.state!=='flieht')v.morale=Math.min(v.def.mor,v.morale+(v.side===angr()?6:-5));
   hinweis(q.k?'Die Mauer ist gebrochen!':'Das Tor ist offen!');
@@ -291,21 +302,24 @@ function wandSchaden(q,n){if(q.offen)return;q.hp-=n;if(q.hp<=0){wandOffen(q);mau
 function sturmTick(dt){
   if(BU){BU.sturmTick(dt);return;}
   const ab=U.filter(v=>v.side===WA.seite&&!gone(v)&&v.state!=='flieht'&&!v.def.reit&&v.sn>0&&(v.wehr||wandInnen(v.cz,v.cx))&&wandD(v.cz,v.cx)<18);
+  GER.tick(dt);if(SZ)SZ.tick();
   festungTick(dt/ZK,ab.length?ab:U.filter(v=>v.side===WA.seite&&!gone(v)&&v.state!=='flieht'&&wandInnen(v.cz,v.cx)));
   for(const u of U){if(u.side!==angr())continue;if(gone(u)||u.state==='flieht'){u.wA=null;if(WA.towU===u)WA.towU=null;continue;}
     if(u.wZ&&(u.wZ.offen||u.mun<=0))u.wZ=null;
     const d=wandD(u.cz,u.cx);
     if(d<0&&d>-11&&!u.engaged&&(u.wA||wandBei(u.cx,2,false,u.cz))){const v=ab.find(v=>v.wehr&&(RI?Math.hypot(v.cx-u.cx,v.cz-u.cz)<24:Math.abs(v.cx-u.cx)<20));if(v){u.stT=(u.stT||0)-dt;if(u.stT<=0&&WA.towU!==u){u.stT=(1.2+Math.random()*1.0)*(WA.fest.wall==='wehrgang'?.6:1);   // Steine und Speere von der Mauer
-      const q0r=u.wA&&!u.wA.k&&WA.ram&&!WA.nz;for(let t=0;t<6;t++){const id=u.occ[(Math.random()*u.np)|0];if(id<0||sSt[id]>S_KAMPF)continue;if(u.fa==='schildkroete'&&Math.random()<.7||q0r&&Math.random()<.5)break;sHP[id]-=.9;spritzer(sX[id],sZ[id],0,-WA.s,3);ereignis('treffer_fern',sX[id],sZ[id]);u.morale-=.35;if(sHP[id]<=0)sterbeDir(id,0,WA.s,v,1);break;}}}}
+      const q0r=u.wA&&!u.wA.k&&u.gr&&u.gr.art==='ram';for(let t=0;t<6;t++){const id=u.occ[(Math.random()*u.np)|0];if(id<0||sSt[id]>S_KAMPF)continue;if(u.fa==='schildkroete'&&Math.random()<.7||q0r&&Math.random()<.5)break;sHP[id]-=.9;spritzer(sX[id],sZ[id],0,-WA.s,3);ereignis('treffer_fern',sX[id],sZ[id]);u.morale-=.35;if(sHP[id]<=0)sterbeDir(id,0,WA.s,v,1);break;}}}}
     const q=u.wA;if(!q)continue;
     if(q.offen||q.leiter){u.wA=null;if(!u.engaged&&(u.side===1||KIS[0]||!u.hasDest))befehl(u.i,qx(q,WA.b+(RI?6:10)),qz(q,WA.b+(RI?6:10)),!q.leiter);continue;}
     const tw=WA.towU===u;if(u.engaged||Math.abs(dS(wandS(u.cx,u.cz),qs(q)))>5||d<(tw?-13:-9))continue;
+    if(q.k&&!(u.gr&&u.gr.art===(tw?'tow':'lad')&&!u.gr.holt)){if(!u.gr&&!GER.brauch(u,'lad'))u.wA=null;else GER.ziel(u);continue;}
+    const ram=GER.ramAm(q);
     const n=u.strength/Math.max(1,u.np);u.wT+=dt;
-    if(!q.k){wandSchaden(q,(u.ele?6.5:WA.nz?3.4:WA.ram?4.4:1.7)*(WA.fest.graben==='wasser'?.75:1)*n*(1+(u.anfT>0?.2:0))*dt);if(Math.random()<dt*(WA.ram||u.ele?.8:2)){ereignis(WA.ram||u.ele?'ramme':'schild',qx(q,-2),qz(q,-2));staub(qx(q,-2.4),qz(q,-2.4),2,.8,.35);}}
+    if(!q.k){wandSchaden(q,(u.ele?6.5:WA.nz?3.4:ram?4.4:1.7)*(WA.fest.graben==='wasser'?.75:1)*n*(1+(u.anfT>0?.2:0))*dt);if(Math.random()<dt*(ram||u.ele?.8:2)){ereignis(ram||u.ele?'ramme':'schild',qx(q,-2),qz(q,-2));staub(qx(q,-2.4),qz(q,-2.4),2,.8,.35);}}
     else if(tw){if(u.wT>8){wandLeiter(q,true);hinweis(u.side===0?'Der Belagerungsturm steht an der Mauer!':'Der Feind hat einen Belagerungsturm an der Mauer!');}}
     else{const ob=ab.some(v=>Math.hypot(v.cx-q.x,v.cz-qz(q,0))<(RI?14:14)&&wandD(v.cz,v.cx)<9);   // v420: Aufrichten dauert, und wer oben steht, stößt die Leitern wieder um
       if(ob&&u.wT>12*ZK&&Math.random()<dt*.028/ZK){u.wT=6;u.morale-=2.5;for(let k=0;k<3;k++){const id=u.occ[(Math.random()*Math.min(u.np,u.br*2))|0];if(id>=0&&sSt[id]<=S_KAMPF){sHP[id]-=1.6;if(sHP[id]<=0)sterbeDir(id,0,WA.s,ab[0],1);}}staub(qx(q,-4),qz(q,-4),8,1.8,.5);ereignis('leiter',qx(q,-3),qz(q,-3));hinweis(u.side===0?'Sie stoßen die Leitern um!':'Eure Männer stoßen die Leitern um!');}
-      else if(u.wT>(WA.fest.wall==='hoch'?48:36)){wandLeiter(q);hinweis(u.side===0?'Die Leitern stehen!':'Der Feind legt Leitern an!');}}
+      else if(u.wT>(WA.fest.wall==='hoch'?48:36)){wandLeiter(q);if(u.gr){u.gr.weg=true;u.gr.u=null;u.gr=null;}hinweis(u.side===0?'Die Leitern stehen!':'Der Feind legt Leitern an!');}}
     if(Math.random()<dt*7){const id=u.occ[(Math.random()*Math.min(u.np,u.br))|0];if(id>=0&&sSt[id]===S_FORM&&sAct[id]===A_NIX&&!q.k&&!u.ele){const t=setClip(id,C.schlag_a,sJit[id],true);sAct[id]=A_REAKT;sActT[id]=t;sFace[id]=-1;sKX[id]=sKZ[id]=0;}}}
 }
 function sturmKI(u){   // Führung im Sturm; true = Einheit ist versorgt, false = gewöhnliches Verhalten

@@ -21,6 +21,7 @@ schlacht/007_weitere_bauweisen.js
 schlacht/008_bauwerke.js
 schlacht/009_burg_schlacht_teil_1.js
 schlacht/010_zitadelle_teil_1.js
+schlacht/010b_burg_naht.js
 schlacht/011_laub_gras_atlas.js
 schlacht/011b_feldwerk.js
 schlacht/011c_lager_bild.js
@@ -42,6 +43,10 @@ schlacht/019_schluesselorte_umkaempften_stadt_e.js
 schlacht/020_6_steuerung.js
 schlacht/020b_mauerplaetze.js
 schlacht/021_burg_schlacht_teil_2.js
+schlacht/029b_truemmer.js
+schlacht/021b_burg_bresche.js
+schlacht/021c_geraet.js
+schlacht/021d_sturm_bild.js
 schlacht/022_7_oberflaeche.js
 schlacht/023_daten_symb.js
 schlacht/024_7_oberflaeche_weiter.js
