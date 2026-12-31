@@ -21,7 +21,7 @@ var BRE=BU?(()=>{
       let B=0;for(let d=hb+.6;d<=hb+5;d+=.5){if([-1.4,0,1.4].every(l=>{const a=pkt(L,-d,l);return mz(a[0],a[1])===1;})){B=d;break;}}
       if(!B||[0,1,2,3,4].some(k=>{const a=pkt(L,-hb-(B-hb)*k/4);return fest(a[0],a[1],.2);}))continue;
       const zz=d=>{const p=pkt(L,d),w=BU.toW(p[0],p[1]);return BU.zone(w[0],w[1]);};if(zz(A+1.5)!==q.ring||zz(-B-1)!==q.ring+1)continue;   // davor liegt der Hof davor, dahinter wirklich der nächste
-      const e={q,L,hw,hb,A:A+2.5,B:Math.max(B+1.5,hb+3.2),i:o.br.length,yi,ya,offen:false,stufe:0};o.br.push(e);q.br=e;BU.br[e.i]=false;
+      const e={q,L,hw,hb,A:A+2.5,B:Math.max(B+1.5,hb+3.2),i:o.br.length,yi,ya,offen:false,stufe:0};if(0)o.br.push(e),q.br=e;BU.br[e.i]=false;
       zellen(L,-e.B,e.A,hw-.25,(c,x,z)=>{if(!M[c]&&!fest(x,z,.3))M[c]=50+e.i;});}
     for(const q of WA.L){if(!q.stelle)continue;const L=lage(q),s=q.stelle,r=P.rampen.find(r=>r.damm&&Math.hypot(r.nach[0]-s.x,r.nach[1]-s.z)<s.hb+1.5);if(!r)continue;
       const lang=Math.hypot(r.von[0]-s.x,r.von[1]-s.z),kante=Math.min(lang,Math.max(s.hb+4,(BU.GX+6.8-L.x)/(L.n[0]||1))),y0=r.nach[2]+Y0,y1=r.von[2]+Y0;
