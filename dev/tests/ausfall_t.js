@@ -21,7 +21,7 @@ const R=[];const ok=(n,c,i='')=>{R.push(!!c);console.log((c?'PASS ':'FAIL ')+n+(
     for(let k=0;k<180;k++){S=JSON.parse(snap);S.sieges={};S.ausQ=[];S.capQ=[];const{g,pi}=__paar(ich,k);if(!atWar(g.f,S.prov[pi].owner))throw new Error('kein Krieg');__heer(g,8,k%3);const P=S.prov[pi];P.b.walls=1+k%3;P.gar=Math.max(8,Math.round(garMax(pi)*(.5+.5*(k%5)/4)));
       g.mp=1;S.sieges[pi]={f:g.f,aid:g.id,t:0};g.st='belagern';g.sieg=pi;if(ich){S.sieges[pi].plan=sgListe(pi).slice();S.sieges[pi].bau={};}
       const zr=window.__alt||(window.__alt=ausRechne);ausRechne=(ti,a,merk)=>{const m0=armyMen(a),r=zr(ti,a,merk);M.aus++;M.bemerkt+=merk?1:0;M.gut+=r.gut?1:0;M.geraet+=r.weg.length;M.feind.push(r.v.feind/m0);M.eigen.push(r.v.eigen);M.runde.push(S.sieges[ti]?S.sieges[ti].t:0);return r;};
-      M.n++;for(let r=0;r<7;r++){siegeRound();if(!S.sieges[pi])break;for(const q of S.ausQ.splice(0))if(!q.bericht)ausRechne(pi,g,true);}
+      M.n++;for(let r=0;r<7;r++){siegeRound();if(!S.sieges[pi])break;for(const q of S.ausQ.splice(0))if(!q.bericht&&!q.ueb&&!q.dring&&!q.mine)ausRechne(pi,g,true);}
       ausRechne=zr;}
     const med=L=>L.length?+(L.reduce((s,x)=>s+x,0)/L.length).toFixed(3):0;
     out[ich?'spielerBelagert':'computerBelagert']={belagerungen:M.n,ausfaelle:M.aus,anteil:+(M.aus/M.n).toFixed(2),bemerkt:M.bemerkt,ausfallErfolg:M.gut,geraetVerbrannt:M.geraet,belagererVerlustSchnitt:med(M.feind),garnisonVerlustMannSchnitt:med(M.eigen),rundeSchnitt:med(M.runde)};}
