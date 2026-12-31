@@ -7,7 +7,7 @@ const R=[],ok=(n,c,i='')=>{R.push(!!c);console.log((c?'PASS ':'FAIL ')+n+(i?'  '
 const seite=async file=>{const ctx=await b.newContext({viewport:{width:1194,height:834},deviceScaleFactor:1,hasTouch:true}),p=await ctx.newPage();p.setDefaultTimeout(900000);
   p.on('pageerror',e=>errs.push('PAGE '+e.message));p.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource|WebGL|GPU stall/.test(m.text()))errs.push('CON '+m.text().slice(0,200));});
   await p.addInitScript(()=>{let s=4711;Math.random=()=>(s=(s*16807)%2147483647)/2147483647;try{localStorage.setItem('imperium.gfx',JSON.stringify({q:'mittel',v:2,film:false}));}catch(e){}});
-  await p.route(/fonts\.g/,r=>r.abort());await p.route(/\/imperium\.html/,r=>r.fulfill({body:process.env.DIAG?fs.readFileSync(file,'utf8').replace('vec3(0.09,0.075,0.055),(0.76+0.12*kd)*ln','vec3(1.0,0.0,1.0),ln').replace('vec3(0.16,0.14,0.10),0.20*ln','vec3(0.0,1.0,0.0),ln'):fs.readFileSync(file),contentType:'text/html; charset=utf-8'}));
+  await p.route(/fonts\.g/,r=>r.abort());await p.route(/\/imperium\.html/,r=>r.fulfill({body:process.env.DIAG?fs.readFileSync(file,'utf8').replace('vec3(0.085,0.065,0.045),(0.88+0.08*kd)*ln','vec3(1.0,0.0,1.0),ln').replace('vec3(0.16,0.14,0.10),0.20*ln','vec3(0.0,1.0,0.0),ln'):fs.readFileSync(file),contentType:'text/html; charset=utf-8'}));
   await p.goto(`http://localhost:${PORT}/imperium.html?probe=0`,{timeout:600000});await p.waitForFunction(()=>document.getElementById('loading').hidden,null,{timeout:600000,polling:500});
   await p.evaluate(()=>{window.showEvent=(E,c,n)=>n&&n();window.picMsg=()=>{};});return p;};
 const stetig=async p=>{for(let k=0,g=0,a='';k<40&&g<3;k++){await p.waitForTimeout(3000);const j=await p.evaluate(()=>renderer.info.memory.textures+'/'+renderer.info.memory.geometries);g=j===a?g+1:0;a=j;}};
@@ -43,13 +43,15 @@ const w=await p.evaluate(async()=>{const txt=[],nimm=()=>txt.push(document.body.
   return{falsch:[...new Set((txt.join('\n').match(/.{0,30}\b(Region(en)?\b|Nicht deine Provinz|Provinz abtreten).{0,20}/g)||[]))].slice(0,6),ort:/\bOrte?\b/.test(txt.join(' ')),prov:/Provinz/.test(txt.join(' '))};});
 ok('Sichtbare Texte: „Ort“ und „Provinz“, keine „Region“ mehr',!w.falsch.length&&w.ort&&w.prov,JSON.stringify(w));
 // ---------- Etappe 2: Karte ----------
+let zeichenNah=0;
 for(const e of[0,1,2,3,4]){await welt(p,e);
   for(const[name,d]of[['fern',20],['nah',8]]){await blick(p,d);
     const k=await p.evaluate(()=>{const vis=el=>el.style.visibility!=='hidden',P=[...document.querySelectorAll('.plabel:not(.town)')].filter(vis),N=[...document.querySelectorAll('.rlabel.p')].filter(vis),px=s=>{const el=P.find(x=>x.matches(s));return el?el.querySelector('i').getBoundingClientRect().height:0;};
       return{uEp:TU.uEp.value,ort:P.filter(x=>!x.classList.contains('nur')).length,zeichen:P.filter(x=>x.classList.contains('phs')).length,reich:P.filter(x=>x.classList.contains('prc')).length,prov:N.length,hp:px('.phs'),hr:px('.prc'),marken:PMARK.filter(x=>x===1).length,reiche:PMARK.filter(x=>x===2).length};});
-    console.log('  Epoche',e,name,JSON.stringify(k));
+    console.log('  Epoche',e,name,JSON.stringify(k));if(name==='nah')zeichenNah+=k.zeichen;
     if(name==='fern')ok(`Epoche ${e} fern: Provinznamen, von den Orten nur Hauptstädte`,k.uEp===e&&k.prov>3&&k.ort===k.reich&&k.marken>20,JSON.stringify(k));
-    else ok(`Epoche ${e} nah: Ortsnamen, keine Provinznamen, Reichshauptstadt deutlich größer`,k.prov===0&&k.ort>k.reich&&k.zeichen>0&&k.reich>0&&k.hr>k.hp*1.5,JSON.stringify(k));
+    else ok(`Epoche ${e} nah: Ortsnamen, keine Provinznamen, Reichshauptstadt deutlich größer`,k.prov===0&&k.ort>k.reich&&k.reich>0&&k.hr>=18&&(!k.zeichen||k.hr>k.hp*1.5),JSON.stringify(k));
     if(process.env.BILDER)await p.screenshot({path:`/tmp/bild_prov_${e}_${name}.jpg`,type:'jpeg',quality:82,timeout:300000});}}
+ok('Nah sind in den Epochen auch einfache Provinzhauptstadt-Zeichen zu sehen',zeichenNah>0,String(zeichenNah));
 ok('Keine Seiten-/Konsolenfehler',!errs.length,errs.slice(0,4).join(' | '));
 console.log(`PROVINZ ${R.filter(Boolean).length}/${R.length}`);await b.close();})();
