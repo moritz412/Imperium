@@ -56,8 +56,8 @@ function uebWort(ti,k){showModal(`${uebKopf(ti)}<h2>Die Tore gehen auf</h2><p>Du
 function uebFrage(q){const ti=q.ti,s=ausAn()&&siegeAt(ti);if(!s||s.aid!==q.aid){ausZeigen();return;}
   const a=getArmy(s.aid),ich=a.f===S.player,k=q.kind,ort=esc(ausOrt(ti));
   if(ich!==(q.von==='stadt')||!ich&&S.prov[ti].owner!==S.player){ausZeigen();return;}
-  const titel=ich?`Ein Bote aus ${ort}`:`${esc(FACTIONS[a.f].name)} fordert ${ort}`;
-  const satz=ich?'Die Stadt ist bereit, die Tore zu öffnen, wenn du zustimmst.':uebBrach(a.f)?'Ein Herold ruft vor dem Tor. Dieses Heer hat schon einmal sein Wort gebrochen.':'Ein Herold ruft vor dem Tor und bietet Bedingungen.';
+  const titel=ich?`Ein Bote aus ${ort}`:`Herold vor ${ort}`;
+  const satz=ich?'Die Stadt ist bereit, die Tore zu öffnen, wenn du zustimmst.':uebBrach(a.f)?`Er spricht für ${esc(FACTIONS[a.f].name)}. Dieses Heer hat schon einmal sein Wort gebrochen.`:`Er spricht für ${esc(FACTIONS[a.f].name)} und bietet Bedingungen.`;
   showModal(`${uebKopf(ti)}<h2>${titel}</h2><p>${satz}</p><div class="uebw">${uebKarte(k,uebZahlen(k,ti,ich))}</div>`,[{label:'Ablehnen',cancel:true,fn:()=>refresh()},{label:'Annehmen',cls:'primary',fn:()=>{AUDIO.sfx('click');
     if(!siegeAt(ti))return refresh();if(ich){uebWort(ti,k);return;}
     const bruch=Math.random()<(uebBrach(a.f)?.25:genFx(a,'cruel')?.1:0),e=uebergeben(ti,k,bruch);if(e)uebBericht(e);}}]);}
@@ -75,9 +75,9 @@ function uebRunde(){for(const key of Object.keys(S.sieges||{})){const ti=+key,s=
     if((s.ueb||0)>=2||s.uebT!=null&&S.turn-s.uebT<3)continue;
     const a=getArmy(s.aid),def=S.prov[ti].owner,hb=isHumanP(a.f),hd=isHumanP(def),n=uebNot(ti),frage=(von,kind)=>{s.ueb=(s.ueb||0)+1;s.uebT=S.turn;(S.ausQ=S.ausQ||[]).push({ueb:1,von,kind,ti,aid:a.id});};
     if(hb){   // die Stadt bietet an: je größer die Not, desto mehr gibt sie
-      const k=n>=.72?'ohne':n>=.6?'tribut':'abzug';if(n>=UEB.abzug.ab+uebMiss(a.f)&&Math.random()<.4)frage('stadt',k);}
-    else if(hd){if(n>=.4&&Math.random()<.3)frage('heer',n<.55?'abzug':n<.68?'tribut':'ohne');}
-    else if(Math.random()<.18){const k=n<.6?'abzug':S.fac[a.f].gold<300?'tribut':'ohne';if(uebNimmtVerteidiger(ti,k)&&uebNimmtBelagerer(ti,k)){s.ueb=2;uebergeben(ti,k,genFx(a,'cruel')>0&&Math.random()<.1);}}}}
+      const k=n>=.72?'ohne':n>=.6?'tribut':'abzug';if(n>=UEB.abzug.ab+uebMiss(a.f)&&Math.random()<.17)frage('stadt',k);}
+    else if(hd){if(n>=.4&&Math.random()<.17)frage('heer',n<.55?'abzug':n<.68?'tribut':'ohne');}
+    else if(Math.random()<.07){const k=n<.6?'abzug':S.fac[a.f].gold<300?'tribut':'ohne';if(uebNimmtVerteidiger(ti,k)&&uebNimmtBelagerer(ti,k)){s.ueb=2;uebergeben(ti,k,genFx(a,'cruel')>0&&Math.random()<.1);}}}}
 {const _r=siegeRound;siegeRound=function(){const r=_r.apply(this,arguments);try{if(ausAn())uebRunde();}catch(e){console.warn('Übergabe',e);}return r;};}
 {const _o=lOrt;lOrt=function(pi){let h=_o.apply(this,arguments);try{if(S.prov[pi].owner===S.player&&uebDarf(pi))h=h.replace('<div class="lsym">','<div class="lsym">'+lSym('uebergabe','Übergabe','uebergabe'));}catch(e){console.warn('Übergabe',e);}return h;};}
 {const _h=lHeer;lHeer=function(a){let h=_h.apply(this,arguments);try{if(a.f===S.player&&a.st==='belagern'&&uebDarf(a.sieg)){const i=h.indexOf('data-lt="sturm"'),j=i<0?-1:h.indexOf('</button>',i);if(j>0)h=h.slice(0,j+9)+lSym('uebergabe','Übergabe','uebergabe')+h.slice(j+9);}}catch(e){console.warn('Übergabe',e);}return h;};}
