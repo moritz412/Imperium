@@ -204,7 +204,9 @@ if(!SKIP.includes('PASSIV')){const Pz=await p.evaluate(async()=>{setup();const f
 if(!SKIP.includes('FIX')){const X=await p.evaluate(async()=>{const o={};setup();const f=S.player,F=hnFl(),h=hero();
   o.noLand0=hnNoLand(PI.karthago);o.noLandSpain=hnNoLand(PI.tarraco);gotoStep(8);o.noLand8=hnNoLand(PI.karthago);gotoStep(0);
   // Rhone-Tor am Allobroger
-  F.hn_besatz='b';F.hn_rhone=null;S.prov[PI.arverner][OWN()]=f;h.p=PI.arverner;h.pos=null;h.mp=maxMP(h);orderMove(h,PI.allobroger);await sl(120);o.rhone=/Der Strom ist breit/.test(mText());o.rhoneBtns=mBtns().length;closeModal();
+  F.hn_besatz='b';F.hn_rhone=null;S.prov[PI.arverner][OWN()]=f;h.p=PI.arverner;h.pos=null;h.mp=maxMP(h);orderMove(h,PI.allobroger);await sl(120);
+  // textContent statt innerText: Läuft gerade eine Kartenszene (body.szene), ist das Fenster solange unsichtbar
+  o.rhone=mOpen()&&/Der Strom ist breit/.test(document.querySelector('#dialog').textContent);o.rhoneBtns=mBtns().length;closeModal();
   // Pass-Ziel nach Ankunft
   F.hn_ankunft={t:S.turn};S.scen.flags.in_segusiner=1;o.pass=SC_COND.pass(f,{});delete F.hn_ankunft;
   // Herrscher stirbt nicht
