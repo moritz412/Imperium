@@ -1,0 +1,19 @@
+PASS Schwert gegen Schwert: Heer geladen, in jeder Schlacht Kontakt  [["Hastati","Hastati"],8,8]
+KAMPF Schwert gegen Schwert  {"geladen":true,"wer":["Hastati","Hastati"],"strasse":75,"feld":{"kontakt":8,"siegeA":6,"offen":0,"dauer":48,"zugleich":28.2,"totA":9.9,"totB":9.3,"inein":0,"reihe":10,"breite":0},"gasse":{"kontakt":8,"siegeA":3,"offen":0,"dauer":84,"zugleich":14.3,"totA":9,"totB":8.3,"inein":0,"reihe":5,"breite":7.3}}
+PASS Speer gegen Schwert: Heer geladen, in jeder Schlacht Kontakt  [["Triarii","Hastati"],8,8]
+KAMPF Speer gegen Schwert  {"geladen":true,"wer":["Triarii","Hastati"],"strasse":75,"feld":{"kontakt":8,"siegeA":5,"offen":0,"dauer":52,"zugleich":26,"totA":9.6,"totB":9.4,"inein":0,"reihe":10,"breite":0},"gasse":{"kontakt":8,"siegeA":3,"offen":0,"dauer":91,"zugleich":13.1,"totA":9.3,"totB":7,"inein":0,"reihe":5,"breite":7.3}}
+PASS Phalanx gegen Schwert: Heer geladen, in jeder Schlacht Kontakt  [["Pikenphalanx","Hastati"],8,8]
+KAMPF Phalanx gegen Schwert  {"geladen":true,"wer":["Pikenphalanx","Hastati"],"strasse":75,"feld":{"kontakt":8,"siegeA":8,"offen":0,"dauer":93,"zugleich":15.6,"totA":0.4,"totB":8.6,"inein":0,"reihe":10,"breite":0},"gasse":{"kontakt":8,"siegeA":8,"offen":0,"dauer":176,"zugleich":7.5,"totA":3.8,"totB":3.8,"inein":0,"reihe":5,"breite":7.3}}
+PASS Reiter gegen Schwert: Heer geladen, in jeder Schlacht Kontakt  [["Equites","Hastati"],8,8]
+KAMPF Reiter gegen Schwert  {"geladen":true,"wer":["Equites","Hastati"],"strasse":75,"feld":{"kontakt":8,"siegeA":8,"offen":0,"dauer":5,"zugleich":6.3,"totA":0,"totB":7,"inein":0.42,"reihe":10,"breite":0},"gasse":{"kontakt":8,"siegeA":0,"offen":0,"dauer":80,"zugleich":14.7,"totA":20,"totB":4.1,"inein":0,"reihe":3.9,"breite":7.3}}
+PASS drei gegen eins: Heer geladen, in jeder Schlacht Kontakt  [["Hastati I","Hastati II","Hastati III","Hastati"],8,8]
+KAMPF drei gegen eins  {"geladen":true,"wer":["Hastati I","Hastati II","Hastati III","Hastati"],"strasse":75,"feld":{"kontakt":8,"siegeA":8,"offen":0,"dauer":26,"zugleich":50.6,"totA":5.5,"totB":8.8,"inein":0,"reihe":10,"breite":0},"gasse":{"kontakt":8,"siegeA":8,"offen":0,"dauer":52,"zugleich":21,"totA":1.9,"totB":9.1,"inein":0.01,"reihe":5,"breite":7.3}}
+PASS In der Gasse kämpfen weniger Männer zugleich  [28.2,14.3]
+PASS Übermacht: eine Truppe hält die Enge deutlich länger als das Feld  [26,52]
+PASS aber nicht ewig (drei gegen eins entschieden)  {"kontakt":8,"siegeA":8,"offen":0,"dauer":52,"zugleich":21,"totA":1.9,"totB":9.1,"inein":0.01,"reihe":5,"breite":7.3}
+PASS Lange Spieße in der Gasse schwächer als im Feld  {"geladen":true,"wer":["Pikenphalanx","Hastati"],"strasse":75,"feld":{"kontakt":8,"siegeA":8,"offen":0,"dauer":93,"zugleich":15.6,"totA":0.4,"totB":8.6,"inein":0,"reihe":10,"breite":0},"gasse":{"kontakt":8,"siegeA":8,"offen":0,"dauer":176,"zugleich":7.5,"totA":3.8,"totB":3.8,"inein":0,"reihe":5,"breite":7.3}}
+PASS Reiter in der Gasse schwächer als im Feld  {"geladen":true,"wer":["Equites","Hastati"],"strasse":75,"feld":{"kontakt":8,"siegeA":8,"offen":0,"dauer":5,"zugleich":6.3,"totA":0,"totB":7,"inein":0.42,"reihe":10,"breite":0},"gasse":{"kontakt":8,"siegeA":0,"offen":0,"dauer":80,"zugleich":14.7,"totA":20,"totB":4.1,"inein":0,"reihe":3.9,"breite":7.3}}
+PASS Niemand steht im andern (unter 0,42 m) in der Gasse kaum mehr als im Feld  [0,0.01]
+FEHLER []
+11/11
+ENDE 0 nach 156 s

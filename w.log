@@ -1,0 +1,9 @@
+PASS Antike Rom Stufe 1 bresche: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[46,59.5,66],"an":[96,110.5,118],"weg":62,"steht":1.5,"inWand":0,"inein":0,"br":[10,10,10],"markt":[0,60]}
+PASS Antike Rom Stufe 1 tor: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[20,31,41],"an":[46.5,58.5,68],"weg":52,"steht":0,"inWand":0,"inein":0,"br":[10,10,10],"markt":[0,60]}
+PASS Mittelalter Stufe 2 bresche: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[30,48,53.5],"an":[151,157.5,167.5],"weg":65,"steht":0,"inWand":0,"inein":0,"br":[10,10,10],"markt":[0,66]}
+PASS Mittelalter Stufe 2 tor: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[20.5,31.5,42.5],"an":[54,66,76.5],"weg":58,"steht":0,"inWand":0,"inein":0,"br":[10,10,10],"markt":[0,66]}
+FAIL Mittelalter Stufe 3 bresche: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[31,50,56],"an":[],"weg":67,"steht":407.5,"inWand":0,"inein":0,"br":[5,5,5],"markt":[0,67],"spur":[["33 14 5 0/67 0 0 marsch","30 9 0 0/67 0 0 marsch","34 0 -10 0/67 0 0 marsch"],["42 22 9 0/67 0 0 marsch","37 16 7 0/67 0 0 marsch","34 14 5 0/67 0 0 marsch"],["42 21 8 0/67 0 0 marsch","43 20 7 0/67 0 0 marsch","40 18 8 0/67 1 0 marsch"],["42 21 8 0/67 0 0 marsch","43 20 7 0/67 0 0 marsch","42 22 9 0/67 0 0 marsch"],["43 20 7 0/67 0 0 marsch","43 20 7 0/67 0 0 marsch","42 22 9 0/67 0 0 marsch"],["43 20 7 0/67 1 0 marsch","43 20 7 0/67 0 0 marsch","42 22 9 0/67 0 0 marsch"],["43 20 7 0/67 0 0 marsch","42 20 7 0/67 1 0 marsch","42 22 9 0/67 0 0 marsch"],["42 20 7 0/67 0 0 marsch","42 20 7 0/67 1 0 marsch","42 21 8 0/67 0 0 marsch"],["42 20 7 0/67 1 0 marsch","42 21 8 0/67 0 0 marsch","42 21 8 0/67 0 0 marsch"]]}
+PASS Mittelalter Stufe 3 tor: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[20.5,31.5,42],"an":[55.5,68,77],"weg":59,"steht":0,"inWand":0,"inein":0,"br":[10,10,10],"markt":[0,67]}
+FEHLER []
+5/6
+ENDE 1 nach 113 s
