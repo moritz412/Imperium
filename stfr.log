@@ -1,0 +1,8 @@
+schlacht_spiel B laden 16552 {"L":425,"tore":3,"strassen":5,"haeuser":79,"mass":[149,127],"hektar":1.28,"dicht":0.327,"drauf":0,"ragt":0,"beis":[],"ueber":0,"wege":189,"fehl":[],"umweg":1.93,"we":[679,703,24],"vorort":44,"aufWeg":0,"orte":["markt 0/65","kirche -14/98","zeughaus 31/56"]}
+PASS B: kein Haus auf Straße, Gasse, Markt oder Mauer  []
+PASS B: Häuser stehen nicht ineinander (über 1,15 m, Brandwände dürfen sich überdecken)  0
+PASS B: alle Wege von Mauer, Toren und Plätzen zu Markt und Schlüsselorten  [189,0,[],"umweg 1.93"]
+PASS B: Torwege frei von der Vorstadt  0
+PASS keine Seitenfehler  []
+5/5
+ENDE 0 nach 25 s
