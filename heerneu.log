@@ -1,0 +1,177 @@
+PASS Heer in der Leiste, kein altes Blatt
+PASS Truppenkarten links nicht angeschnitten
+PASS Tipp auf eine Truppe öffnet die Heerestafel
+FAIL Truppe gewählt: Ausrüsten und Aufwerten daneben
+(Waffen hier nicht möglich, nicht geprüft)
+PASS Teilen öffnet auf derselben Seite
+PASS ✕ aus dem Teilen führt zur Tafel
+PASS Teilen: neues Heer mit 2, altes behält 4
+PASS Tauschen zeigt beide Heere
+PASS Tauschen: eine Truppe wechselt
+PASS Vereinen: wieder ein Heer mit 6
+PASS Befehle in einer Spalte, alle im Bild
+PASS ✕ schließt die Tafel
+PASS Auch vom Feldherrn aus erreichbar
+PASS „Mehr“ am Ort öffnet eine Seite, kein altes Blatt
+PASS Haus und Ruf klappt im Tisch auf
+PASS Zurück am Tisch
+PASS 37 Geschichten vorhanden
+PASS caesar: neue Leiste, Geschichtskarte, Regeln unverändert (kein Umland)
+PASS caesar: jeder Befehl erreichbar (2 auf der Geschichtsseite)
+PASS caesar: alle Seiten neu, nichts Altes
+PASS caesar: keine Seitenfehler
+PASS republik: neue Leiste, Geschichtskarte, Regeln unverändert (kein Umland)
+PASS republik: jeder Befehl erreichbar (2 auf der Geschichtsseite)
+PASS republik: alle Seiten neu, nichts Altes
+PASS republik: keine Seitenfehler
+PASS hannibal: neue Leiste, Geschichtskarte, Regeln unverändert (kein Umland)
+PASS hannibal: jeder Befehl erreichbar (1 auf der Geschichtsseite)
+PASS hannibal: alle Seiten neu, nichts Altes
+PASS hannibal: keine Seitenfehler
+PASS karl: neue Leiste, Geschichtskarte, Regeln unverändert (kein Umland)
+PASS karl: jeder Befehl erreichbar (1 auf der Geschichtsseite)
+PASS karl: alle Seiten neu, nichts Altes
+PASS karl: keine Seitenfehler
+PASS wikinger: neue Leiste, Geschichtskarte, Regeln unverändert (kein Umland)
+PASS wikinger: jeder Befehl erreichbar (1 auf der Geschichtsseite)
+PASS wikinger: alle Seiten neu, nichts Altes
+PASS wikinger: keine Seitenfehler
+PASS kleopatra: neue Leiste, Geschichtskarte, Regeln unverändert (kein Umland)
+PASS kleopatra: jeder Befehl erreichbar (1 auf der Geschichtsseite)
+PASS kleopatra: alle Seiten neu, nichts Altes
+PASS kleopatra: keine Seitenfehler
+PASS kaleb: neue Leiste, Geschichtskarte, Regeln unverändert (kein Umland)
+PASS kaleb: jeder Befehl erreichbar (1 auf der Geschichtsseite)
+PASS kaleb: alle Seiten neu, nichts Altes
+PASS kaleb: keine Seitenfehler
+PASS augustus: neue Leiste, Geschichtskarte, Regeln unverändert (kein Umland)
+PASS augustus: jeder Befehl erreichbar (1 auf der Geschichtsseite)
+PASS augustus: alle Seiten neu, nichts Altes
+PASS augustus: keine Seitenfehler
+PASS cuauhtemoc: neue Leiste, Geschichtskarte, Regeln unverändert (kein Umland)
+PASS cuauhtemoc: jeder Befehl erreichbar (1 auf der Geschichtsseite)
+PASS cuauhtemoc: alle Seiten neu, nichts Altes
+PASS cuauhtemoc: keine Seitenfehler
+PASS hundert: neue Leiste, Geschichtskarte, Regeln unverändert (kein Umland)
+PASS hundert: jeder Befehl erreichbar (1 auf der Geschichtsseite)
+PASS hundert: alle Seiten neu, nichts Altes
+PASS hundert: keine Seitenfehler
+PASS harun: neue Leiste, Geschichtskarte, Regeln unverändert (kein Umland)
+PASS harun: jeder Befehl erreichbar (1 auf der Geschichtsseite)
+PASS harun: alle Seiten neu, nichts Altes
+PASS harun: keine Seitenfehler
+PASS saladin: neue Leiste, Geschichtskarte, Regeln unverändert (kein Umland)
+PASS saladin: jeder Befehl erreichbar (1 auf der Geschichtsseite)
+PASS saladin: alle Seiten neu, nichts Altes
+PASS saladin: keine Seitenfehler
+PASS mongolen: neue Leiste, Geschichtskarte, Regeln unverändert (kein Umland)
+PASS mongolen: jeder Befehl erreichbar (1 auf der Geschichtsseite)
+PASS mongolen: alle Seiten neu, nichts Altes
+PASS mongolen: keine Seitenfehler
+PASS mansa: neue Leiste, Geschichtskarte, Regeln unverändert (kein Umland)
+PASS mansa: jeder Befehl erreichbar (1 auf der Geschichtsseite)
+PASS mansa: alle Seiten neu, nichts Altes
+PASS mansa: keine Seitenfehler
+PASS venedig: neue Leiste, Geschichtskarte, Regeln unverändert (kein Umland)
+PASS venedig: jeder Befehl erreichbar (1 auf der Geschichtsseite)
+PASS venedig: alle Seiten neu, nichts Altes
+PASS venedig: keine Seitenfehler
+PASS suleiman: neue Leiste, Geschichtskarte, Regeln unverändert (kein Umland)
+PASS suleiman: jeder Befehl erreichbar (1 auf der Geschichtsseite)
+PASS suleiman: alle Seiten neu, nichts Altes
+PASS suleiman: keine Seitenfehler
+PASS napoleon: neue Leiste, Geschichtskarte, Regeln unverändert (kein Umland)
+PASS napoleon: jeder Befehl erreichbar (1 auf der Geschichtsseite)
+PASS napoleon: alle Seiten neu, nichts Altes
+PASS napoleon: keine Seitenfehler
+PASS kastilien: neue Leiste, Geschichtskarte, Regeln unverändert (kein Umland)
+PASS kastilien: jeder Befehl erreichbar (1 auf der Geschichtsseite)
+PASS kastilien: alle Seiten neu, nichts Altes
+PASS kastilien: keine Seitenfehler
+PASS portugal: neue Leiste, Geschichtskarte, Regeln unverändert (kein Umland)
+PASS portugal: jeder Befehl erreichbar (1 auf der Geschichtsseite)
+PASS portugal: alle Seiten neu, nichts Altes
+PASS portugal: keine Seitenfehler
+PASS ostindien: neue Leiste, Geschichtskarte, Regeln unverändert (kein Umland)
+PASS ostindien: jeder Befehl erreichbar (2 auf der Geschichtsseite)
+PASS ostindien: alle Seiten neu, nichts Altes
+PASS ostindien: keine Seitenfehler
+PASS akbar: neue Leiste, Geschichtskarte, Regeln unverändert (kein Umland)
+PASS akbar: jeder Befehl erreichbar (1 auf der Geschichtsseite)
+PASS akbar: alle Seiten neu, nichts Altes
+PASS akbar: keine Seitenfehler
+PASS pachacutec: neue Leiste, Geschichtskarte, Regeln unverändert (kein Umland)
+PASS pachacutec: jeder Befehl erreichbar (1 auf der Geschichtsseite)
+PASS pachacutec: alle Seiten neu, nichts Altes
+PASS pachacutec: keine Seitenfehler
+PASS usa: neue Leiste, Geschichtskarte, Regeln unverändert (kein Umland)
+PASS usa: jeder Befehl erreichbar (1 auf der Geschichtsseite)
+PASS usa: alle Seiten neu, nichts Altes
+PASS usa: keine Seitenfehler
+PASS nuernberg: neue Leiste, Geschichtskarte, Regeln unverändert (kein Umland)
+PASS nuernberg: jeder Befehl erreichbar (1 auf der Geschichtsseite)
+PASS nuernberg: alle Seiten neu, nichts Altes
+PASS nuernberg: keine Seitenfehler
+PASS berlin: neue Leiste, Geschichtskarte, Regeln unverändert (kein Umland)
+PASS berlin: jeder Befehl erreichbar (1 auf der Geschichtsseite)
+PASS berlin: alle Seiten neu, nichts Altes
+PASS berlin: keine Seitenfehler
+PASS nobunaga: neue Leiste, Geschichtskarte, Regeln unverändert (kein Umland)
+PASS nobunaga: jeder Befehl erreichbar (1 auf der Geschichtsseite)
+PASS nobunaga: alle Seiten neu, nichts Altes
+PASS nobunaga: keine Seitenfehler
+PASS temujin: neue Leiste, Geschichtskarte, Regeln unverändert (kein Umland)
+PASS temujin: jeder Befehl erreichbar (1 auf der Geschichtsseite)
+PASS temujin: alle Seiten neu, nichts Altes
+PASS temujin: keine Seitenfehler
+PASS dreibund: neue Leiste, Geschichtskarte, Regeln unverändert (kein Umland)
+PASS dreibund: jeder Befehl erreichbar (1 auf der Geschichtsseite)
+PASS dreibund: alle Seiten neu, nichts Altes
+PASS dreibund: keine Seitenfehler
+PASS atahualpa: neue Leiste, Geschichtskarte, Regeln unverändert (kein Umland)
+PASS atahualpa: jeder Befehl erreichbar (1 auf der Geschichtsseite)
+PASS atahualpa: alle Seiten neu, nichts Altes
+PASS atahualpa: keine Seitenfehler
+PASS yisunsin: neue Leiste, Geschichtskarte, Regeln unverändert (kein Umland)
+PASS yisunsin: jeder Befehl erreichbar (1 auf der Geschichtsseite)
+PASS yisunsin: alle Seiten neu, nichts Altes
+PASS yisunsin: keine Seitenfehler
+PASS kublai: neue Leiste, Geschichtskarte, Regeln unverändert (kein Umland)
+PASS kublai: jeder Befehl erreichbar (1 auf der Geschichtsseite)
+PASS kublai: alle Seiten neu, nichts Altes
+PASS kublai: keine Seitenfehler
+PASS zhenghe: neue Leiste, Geschichtskarte, Regeln unverändert (kein Umland)
+PASS zhenghe: jeder Befehl erreichbar (1 auf der Geschichtsseite)
+PASS zhenghe: alle Seiten neu, nichts Altes
+PASS zhenghe: keine Seitenfehler
+PASS naresuan: neue Leiste, Geschichtskarte, Regeln unverändert (kein Umland)
+PASS naresuan: jeder Befehl erreichbar (1 auf der Geschichtsseite)
+PASS naresuan: alle Seiten neu, nichts Altes
+PASS naresuan: keine Seitenfehler
+PASS haudenosaunee: neue Leiste, Geschichtskarte, Regeln unverändert (kein Umland)
+PASS haudenosaunee: jeder Befehl erreichbar (2 auf der Geschichtsseite)
+PASS haudenosaunee: alle Seiten neu, nichts Altes
+PASS haudenosaunee: keine Seitenfehler
+PASS tzitzi: neue Leiste, Geschichtskarte, Regeln unverändert (kein Umland)
+PASS tzitzi: jeder Befehl erreichbar (1 auf der Geschichtsseite)
+PASS tzitzi: alle Seiten neu, nichts Altes
+PASS tzitzi: keine Seitenfehler
+PASS amanirenas: neue Leiste, Geschichtskarte, Regeln unverändert (kein Umland)
+PASS amanirenas: jeder Befehl erreichbar (1 auf der Geschichtsseite)
+PASS amanirenas: alle Seiten neu, nichts Altes
+PASS amanirenas: keine Seitenfehler
+PASS askia: neue Leiste, Geschichtskarte, Regeln unverändert (kein Umland)
+PASS askia: jeder Befehl erreichbar (1 auf der Geschichtsseite)
+PASS askia: alle Seiten neu, nichts Altes
+PASS askia: keine Seitenfehler
+Befehle aus dem alten Blatt, in wie vielen Geschichten: {"fam":37,"scenbribe":2,"story":33,"army":37,"cityview":37,"recruit":37,"ship":15,"r3":37,"r3los":37,"stnew":37,"region":37,"buildmenu":37,"regview":37,"fest":14,"gather":37,"rally":37,"dip":37,"attackFrom":24,"prov":37,"move":37,"eqw":37,"eqa":37,"upg":37,"stance":37,"raub":37,"split":37,"plan":37,"bridge":16,"fzPick":29,"trBuy":37,"retreat":22,"retr":15,"rmlegion":1,"rmbund":1,"prot":16,"aux":25,"defect":15,"kb":12,"fief":18,"movecap":10,"fleet":3,"embark2":2,"fsail":3,"fexplore":3,"ret":7,"prof":27,"colonize":10,"sldPick":27,"f3":6,"storychoice":4,"inq":3,"landnahme":2,"mergeWith":6,"xfer":2,"focean":1,"fport":2,"fattack":1,"hauopen":1}
+PASS Republik: Legion ausheben über die Geschichtsseite
+  TIPP [data-lt="mehr:ort"] fehlt
+FAIL Republik: Bundesgenossen-Befehl vorhanden  [["gather",false,""],["rally",false,""]]
+PASS ✕ und Karte: kein altes Menü
+(Hannibal: Rat noch nicht aktiv, nicht ausgelöst)
+PASS Fünf Nationen: Ratsfeuer öffnet
+PASS „Auf der Karte“ führt zum Ziel
+PASS keine Seitenfehler
+169/171  alte Flächen: 0  Befehle ohne Weg: 0
+ENDE 1 nach 772 s
