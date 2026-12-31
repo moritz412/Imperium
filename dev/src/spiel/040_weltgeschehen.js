@@ -36,7 +36,7 @@ function weltRound(){if(!S||S.scen)return;const W=weltW(),e=ep(),t=S.turn;
   if(W.Q.length>6)W.Q.splice(0,W.Q.length-6);}
 // --- Seuche: springt von Ort zu Ort und über Häfen
 function weltInfect(W,pi,t){W.inf[pi]=t;W.ep.cnt++;const P=S.prov[pi];P.plague=t;if(W.ep.nw){try{amkPoxHit(W,pi,t);}catch(e){console.warn('Amerika Seuche',e);}return;}const o=P.owner;if(o==='frei'||o==='horde'||!S.fac[o])return;
-  W.ep.fac=W.ep.fac||{};if(W.ep.fac[o])return;W.ep.fac[o]=1;
+  W.ep.fac=W.ep.fac||{};if(W.ep.fac[o])return;W.ep.fac[o]=1;try{blzEreignis(o,'seuche');}catch(e){}
   if(weltMe(o)){W.Q.push({k:'seuche',ctx:{pi}});try{chronAdd('plague',`${W.ep.n||'Eine Seuche'} erreicht ${PROV_DEF[pi].city||PROV_DEF[pi].name}`);}catch(e){}return;}
   if(isHumanP(o))return;const F=S.fac[o],c=Math.round(50*G());
   if(F.gold>c*3&&Math.random()<0.6){F.gold-=c;for(const q of provsOf(o))W.q[q]=t+8;addMod(o,'tax',-0.05,6,'Quarantäne');}}

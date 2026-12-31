@@ -65,11 +65,12 @@ function supplyNet(f){
   const C=SN_CACHE.get(f);if(C&&C.sig===sig)return C.v;
   const T=TRANS[ep()],cap=capitalOf(f),mine=new Set(own),ports=own.filter(pi=>S.prov[pi].b.port>0&&!blockaded(pi));
   const w=(a,b)=>{let x=1;if(isSeaLink(a,b)){const oc=OCEAN_SET.has(Math.min(a,b)+'-'+Math.max(a,b));if(oc&&!T.ocean)return Infinity;x=oc?2.5:1.2;}
-    else{if(T.river&&feat(a).river&&feat(b).river)x*=0.6;x*=ROADK[Math.min(roadLv(a),roadLv(b))];}return x;};
+    else{if(fluAn()&&fluWeg(a,b))x*=0.5;else if(T.river&&feat(a).river&&feat(b).river)x*=0.6;x*=ROADK[Math.min(roadLv(a),roadLv(b))];}return x;};
   const dijk=(srcs)=>{const d={},par={},done=new Set(),Q=[];for(const[s,v]of srcs){d[s]=v;par[s]=null;Q.push(s);}
     while(Q.length){let bi=0;for(let i=1;i<Q.length;i++)if(d[Q[i]]<d[Q[bi]])bi=i;const c=Q.splice(bi,1)[0];if(done.has(c))continue;done.add(c);
       const nx=[...ADJ[c]].filter(n=>mine.has(n));if(S.prov[c].b.port>0&&!blockaded(c))for(const p of ports)if(p!==c&&!nx.includes(p))nx.push(p);
-      for(const n of nx){const ww=ADJ[c].has(n)?w(c,n):(PCENTER[c].th===PCENTER[n].th?1.2:(T.ocean?2.5:Infinity));if(!isFinite(ww))continue;const nd=d[c]+ww;if(d[n]==null||nd<d[n]-1e-9){d[n]=nd;par[n]=c;Q.push(n);}}}
+      const st=fluKette(f,c);for(const q of st)if(!nx.includes(q))nx.push(q);
+      for(const n of nx){const ww=ADJ[c].has(n)?w(c,n):st.includes(n)?1:(PCENTER[c].th===PCENTER[n].th?1.2:(T.ocean?2.5:Infinity));if(!isFinite(ww))continue;const nd=d[c]+ww;if(d[n]==null||nd<d[n]-1e-9){d[n]=nd;par[n]=c;Q.push(n);}}}
     return{d,par};};
   let v;
   if(cap==null)v={dist:{},raw:{},par:{},iso:new Set(own),hub:{}};

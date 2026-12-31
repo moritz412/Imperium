@@ -69,6 +69,7 @@ function escCost(a,b){return Math.round(8*(dip(a,b).rlv||1)*EPOCH_INC[ep()]);}
 function routeDanger(a,b){const p=routePath(a,b);if(!p)return{d:0,why:[]};let d=0.03,why=[];const foes=new Set(rivals(a).filter(x=>atWar(a,x)).concat(rivals(b).filter(x=>atWar(b,x))));let sea=0,unr=0,arm=0,fl=0;
   for(let i=0;i<p.length;i++){const pi=p[i],P=S.prov[pi];if(provOrder(pi)<0||P.rebel)unr++;if([pi,...ADJ[pi]].some(q=>armiesAt(q).some(x=>foes.has(x.f)||x.f==='horde')))arm++;
     if(i>0&&isSeaLink(p[i-1],pi)){sea++;const h=fleetSeaPos(pi);if((S.fleets||[]).some(o=>foes.has(o.f)&&o.x!=null&&Math.hypot(o.x-h.x,o.z-h.z)<3))fl++;}}
+  {const w=meerWeg(a,b,p);sea=Math.max(0,sea-w.sicher);if(w.sicher&&!sea)fl=0;fl+=w.feind;}
   if(unr){d+=0.05*Math.min(3,unr);why.push('Unruhe am Weg');}if(arm){d+=0.08*Math.min(3,arm);why.push('feindliche Heere');}if(sea){d+=0.02*Math.min(4,sea);why.push('Piraten auf See');}if(fl){d+=0.1*Math.min(2,fl);why.push('feindliche Flotten');}
   if(ep()===1){d+=0.03;}const rl=Math.max(...p.map(pi=>S.prov[pi].owner===a||S.prov[pi].owner===b?roadLv(pi):0));d*=1-0.12*rl;
   const D=dip(a,b);if(D.esc&&(D.esc===a||D.esc===b))d*=0.5;return{d:Math.min(0.6,d),why};}
