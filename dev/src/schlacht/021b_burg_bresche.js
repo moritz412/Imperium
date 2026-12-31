@@ -74,13 +74,13 @@ var BRE=BU?(()=>{
     if(e.stufe<3){for(let k=0;k<(e.stufe===1?22:60);k++){const r=.06+Math.pow(zf(),3)*.34;lege(hb+.5+zf()*zf()*3,(zf()-.5)*hw*1.7,r,zw(.75,1.1));}
       const aus=y=>{const u0=e.ya-.8,t=Math.max(0,Math.min(1,(y-u0)/(q.oben+1-u0)));return Math.min(.9,(q.oben-u0)*.06)*(1-t)*(1-t);},fl=(l,y)=>wp(L,hb+aus(y)+.03,l,y),yo=e.stufe===1?q.oben-1:q.oben-(q.oben-e.yi)*.55-.3;
       e.m2=TRM.fugen(fl,hw,e.yi+.3,yo,e.stufe,seed);G().add(e.m2);e.m3=TRM.abplatz(fl,hw,e.yi+.3,yo,e.stufe===1?2:5,seed+9,st);G().add(e.m3);}
-    else{const tief=d=>Math.max(0,1-Math.abs(d)/(hb+3));
-      for(let k=0;k<230;k++){const d=-e.B+.4+zf()*(e.A+e.B-1),l=(zf()-.5)*2*(hw+.7),rand=Math.abs(l)>hw*.6,r=.07+Math.pow(zf(),rand?2:3)*(rand?.5:.36)*(.55+tief(d)*.6);lege(d,l,r,zw(.72,1.12),-.06);}
-      for(let k=0;k<300;k++){const d=-e.B+zf()*(e.A+e.B),l=(zf()-.5)*2*(hw+1),w=wp(L,d,l);TRM.klotz(B,w[0],w[1]+.04,w[2],zw(.05,.15),zw(.03,.08),zw(.05,.13),zw(.6,1));}
+    else{const tief=d=>Math.max(0,1-Math.abs(d)/(hb+3)),lg=Math.max(1,Math.min(2.4,(e.A+e.B)/11));   // lange Trümmerbahn über den Graben: entsprechend mehr Steine
+      for(let k=0;k<230*lg;k++){const d=-e.B+.4+zf()*(e.A+e.B-1),l=(zf()-.5)*2*(hw+.7),rand=Math.abs(l)>hw*.6,r=.07+Math.pow(zf(),rand?2:3)*(rand?.5:.36)*(.55+tief(d)*.6);lege(d,l,r,zw(.72,1.12),-.06);}
+      for(let k=0;k<300*lg;k++){const d=-e.B+zf()*(e.A+e.B),l=(zf()-.5)*2*(hw+1),w=wp(L,d,l);TRM.klotz(B,w[0],w[1]+.04,w[2],zw(.05,.15),zw(.03,.08),zw(.05,.13),zw(.6,1));}
       for(let k=0;k<20;k++){const sn=k%2?1:-1;lege((zf()-.5)*(hb*2+2.4),sn*(hw+.05+zf()*.6),.25+zf()*.35,zw(.85,1.15),zf()*.7);}   // Blöcke an den Bruchkanten
       const nu=14,nv=34,Q=[];for(let j=0;j<=nv;j++){const br=(hw+1.2)*zw(.66,1.05),mitte=zw(-.3,.3);for(let i=0;i<=nu;i++){const t=(i/nu-.5)*2,l=mitte+t*br+zw(-.15,.15),d=-e.B+j/nv*(e.A+e.B)+(j%nv?0:zw(-.7,.7)),p=pkt(L,d,l),w=welt(p[0],p[1]),y=H(w[0],w[1]);Q.push(y-h0(p[0],p[1])>.12||Math.abs(d)<hb+.5?[w[0],y+.05+zw(-.04,.14)-(Math.abs(t)>.95?.2:0),w[1]]:null);}}   // ausgefranster Rand
       for(let k=0;k<70;k++){const sn=k%2?1:-1,l=sn*hw*zw(.62,1.05),d=(zf()-.5)*(hb*2+3);lege(d,l,.12+zf()*zf()*.3,zw(.75,1.12),Math.pow(Math.abs(l)/hw,3)*zf()*.55);}   // an den Flanken türmt sich der Schutt
-      B.lag=5;TRM.gitter(B,Q,nu,nv,()=>zw(1.55,2.05));B.lag=0;}   // Schuttkegel mit Mörtelstaub
+      B.lag=5;TRM.gitter(B,Q,nu,nv,()=>zw(1.05,1.6));B.lag=0;}   // Schuttkegel mit Mörtelstaub
     e.m1=TRM.mauerNetz(B,st);G().add(e.m1);}
   /* Die Füllung ist ein Damm mit Böschung, keine Kiste: die Flanken laufen 1 zu 2 aus und sind mit Faschinenlagen belegt */
   const BOESCH=.5,sohle=g=>{let y=g.y0;for(let d=g.hb;d<g.kante;d+=.5){const p=pkt(g.L,d);y=Math.min(y,h0(p[0],p[1]));}return y;};   // tiefster Punkt des Grabens: von dort wächst die Füllung waagrecht
