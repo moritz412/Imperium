@@ -1,0 +1,30 @@
+PASS Schwert gegen Schwert: Heer geladen, in jeder Schlacht Kontakt  [["Hastati","Hastati"],8,8]
+KAMPF Schwert gegen Schwert  {"geladen":true,"wer":["Hastati","Hastati"],"strasse":75,"feld":{"kontakt":8,"siegeA":5,"offen":0,"dauer":43,"zugleich":27.5,"totA":8,"totB":8.6,"inein":0,"reihe":10,"breite":0},"gasse":{"kontakt":8,"siegeA":6,"offen":0,"dauer":68,"zugleich":16.9,"totA":8.1,"totB":9.1,"inein":0,"reihe":6,"breite":7.3}}
+PASS Speer gegen Schwert: Heer geladen, in jeder Schlacht Kontakt  [["Triarii","Hastati"],8,8]
+KAMPF Speer gegen Schwert  {"geladen":true,"wer":["Triarii","Hastati"],"strasse":75,"feld":{"kontakt":8,"siegeA":7,"offen":0,"dauer":47,"zugleich":25.7,"totA":7.6,"totB":9,"inein":0,"reihe":10,"breite":0},"gasse":{"kontakt":8,"siegeA":1,"offen":0,"dauer":70,"zugleich":16.1,"totA":10.6,"totB":5.3,"inein":0,"reihe":6,"breite":7.3}}
+PASS Phalanx gegen Schwert: Heer geladen, in jeder Schlacht Kontakt  [["Pikenphalanx","Hastati"],8,8]
+KAMPF Phalanx gegen Schwert  {"geladen":true,"wer":["Pikenphalanx","Hastati"],"strasse":75,"feld":{"kontakt":8,"siegeA":8,"offen":0,"dauer":90,"zugleich":15.7,"totA":0.1,"totB":8.8,"inein":0,"reihe":10,"breite":0},"gasse":{"kontakt":8,"siegeA":8,"offen":0,"dauer":163,"zugleich":9.1,"totA":3.3,"totB":4,"inein":0,"reihe":6,"breite":7.3}}
+PASS Reiter gegen Schwert: Heer geladen, in jeder Schlacht Kontakt  [["Equites","Hastati"],8,8]
+KAMPF Reiter gegen Schwert  {"geladen":true,"wer":["Equites","Hastati"],"strasse":75,"feld":{"kontakt":8,"siegeA":8,"offen":0,"dauer":5,"zugleich":6.4,"totA":0,"totB":7.3,"inein":0.38,"reihe":10,"breite":0},"gasse":{"kontakt":8,"siegeA":0,"offen":0,"dauer":70,"zugleich":14.4,"totA":19.8,"totB":5.1,"inein":0.01,"reihe":4.9,"breite":7.3}}
+PASS drei gegen eins: Heer geladen, in jeder Schlacht Kontakt  [["Hastati I","Hastati II","Hastati III","Hastati"],8,8]
+KAMPF drei gegen eins  {"geladen":true,"wer":["Hastati I","Hastati II","Hastati III","Hastati"],"strasse":75,"feld":{"kontakt":8,"siegeA":8,"offen":0,"dauer":26,"zugleich":49.9,"totA":5.8,"totB":8.4,"inein":0,"reihe":10,"breite":0},"gasse":{"kontakt":8,"siegeA":8,"offen":0,"dauer":50,"zugleich":25.2,"totA":3.6,"totB":9.3,"inein":0.03,"reihe":6,"breite":7.3}}
+PASS In der Gasse kämpfen weniger Männer zugleich  [27.5,16.9]
+PASS Übermacht: eine Truppe hält die Enge deutlich länger als das Feld  [26,50]
+PASS aber nicht ewig (drei gegen eins entschieden)  {"kontakt":8,"siegeA":8,"offen":0,"dauer":50,"zugleich":25.2,"totA":3.6,"totB":9.3,"inein":0.03,"reihe":6,"breite":7.3}
+PASS Lange Spieße in der Gasse schwächer als im Feld  {"geladen":true,"wer":["Pikenphalanx","Hastati"],"strasse":75,"feld":{"kontakt":8,"siegeA":8,"offen":0,"dauer":90,"zugleich":15.7,"totA":0.1,"totB":8.8,"inein":0,"reihe":10,"breite":0},"gasse":{"kontakt":8,"siegeA":8,"offen":0,"dauer":163,"zugleich":9.1,"totA":3.3,"totB":4,"inein":0,"reihe":6,"breite":7.3}}
+PASS Reiter in der Gasse schwächer als im Feld  {"geladen":true,"wer":["Equites","Hastati"],"strasse":75,"feld":{"kontakt":8,"siegeA":8,"offen":0,"dauer":5,"zugleich":6.4,"totA":0,"totB":7.3,"inein":0.38,"reihe":10,"breite":0},"gasse":{"kontakt":8,"siegeA":0,"offen":0,"dauer":70,"zugleich":14.4,"totA":19.8,"totB":5.1,"inein":0.01,"reihe":4.9,"breite":7.3}}
+PASS Niemand steht im andern (unter 0,42 m) in der Gasse kaum mehr als im Feld  [0,0.03]
+PASS Antike Rom Stufe 1 bresche: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[39,53.5,61],"an":[86.5,108,115],"weg":62,"steht":0,"inWand":0,"inein":0,"br":[10,10,10],"markt":[0,60]}
+PASS Antike Rom Stufe 1 tor: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[19.5,30.5,40.5],"an":[46,59,67.5],"weg":52,"steht":0,"inWand":0,"inein":0,"br":[10,10,10],"markt":[0,60]}
+PASS Mittelalter Stufe 2 bresche: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[30.5,44,52.5],"an":[129.5,135,144.5],"weg":65,"steht":0,"inWand":0,"inein":0,"br":[10,10,10],"markt":[0,66]}
+PASS Mittelalter Stufe 2 tor: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[20.5,31,41.5],"an":[53,66,74.5],"weg":58,"steht":0,"inWand":0,"inein":0,"br":[10,10,10],"markt":[0,66]}
+PASS Mittelalter Stufe 3 bresche: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[30.5,47,54.5],"an":[159,175.5,186],"weg":67,"steht":0,"inWand":0,"inein":0,"br":[10,10,10],"markt":[0,67]}
+PASS Mittelalter Stufe 3 tor: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[20,31,41.5],"an":[53.5,67.5,77],"weg":59,"steht":0,"inWand":0,"inein":0,"br":[10,10,10],"markt":[0,67]}
+FAIL Antike Rom Stufe 1: Bresche in drei Stufen, begehbar, in der Mitte Füße auf dem Schutt, danach heil  {"wo":[[2.7,-7.5,-2612.7],[2.8,-6.7,-2612.63],[2.4,-7.1,-2612.67],[3,-7.4,-2612.68],[2.8,-6.7,-2612.62],[2.5,-7.4,-2612.7]],"st":[[1,12857],[2,15040],[3,21970]],"fuss":{"N":1353,"tief":122,"hoch":168,"NM":695,"mitte":7,"hoechst":1.5},"drin":false,"heil":0}
+PASS Mittelalter Stufe 2: Bresche in drei Stufen, begehbar, in der Mitte Füße auf dem Schutt, danach heil  {"wo":[],"st":[[1,7232],[2,9976],[3,17191]],"fuss":{"N":1814,"tief":131,"hoch":57,"NM":1062,"mitte":0,"hoechst":1.5},"drin":true,"heil":0}
+FAIL Mittelalter Stufe 3: Bresche in drei Stufen, begehbar, in der Mitte Füße auf dem Schutt, danach heil  {"wo":[[3,-7.3,-2612.5],[2.8,-4,0.58],[-3.2,-4.2,0.79]],"st":[[1,7841],[2,10275],[3,17897]],"fuss":{"N":1433,"tief":148,"hoch":74,"NM":811,"mitte":3,"hoechst":1.5},"drin":false,"heil":0}
+PASS China Mittelalter Stufe 2: Bresche in drei Stufen, begehbar, in der Mitte Füße auf dem Schutt, danach heil  {"wo":[],"st":[[1,12985],[2,15115],[3,22048]],"fuss":{"N":2040,"tief":169,"hoch":391,"NM":697,"mitte":0,"hoechst":1.5},"drin":true,"heil":0}
+PASS Neuzeit: Bresche in drei Stufen, begehbar, in der Mitte Füße auf dem Schutt, danach heil  {"wo":[[1.5,-7.4,-0.56],[1,-7.4,-0.48],[1.7,-7.5,-0.62],[1.3,-7.2,-0.45],[1,-7.4,-0.5],[1.6,-7.4,-0.55]],"st":[[1,8945],[2,9172],[3,18740]],"fuss":{"N":3681,"tief":217,"hoch":1356,"NM":996,"mitte":29,"hoechst":1.5},"drin":true,"heil":0}
+FEHLER []
+20/22
+ENDE 1 nach 1091 s
