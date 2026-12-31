@@ -55,7 +55,7 @@ function migRound(){if(ep()!==1)return;for(const f of PLAYABLE){if(!alive(f)||f=
   F.migT=S.turn+Math.round((6+Math.floor(Math.random()*5))/(isHumanP(f)?epF('mig'):1));const pi=migTarget(f);if(pi==null)continue;const folk=MIG_FOLK[Math.floor(Math.random()*MIG_FOLK.length)];
   if(isHumanP(f)){(F.migQ=F.migQ||[]).push({pi,folk});continue;}
   if(Math.random()<0.5)migAccept(f,pi,folk);else migRefuse(f,pi,folk);}}
-function migEvents(f){const F=S.fac[f],out=[];if(!F||!F.migQ||!F.migQ.length)return out;for(const m of F.migQ.splice(0)){if(S.prov[m.pi].owner!==f)continue;
+function migEvents(f){const F=S.fac[f],out=[];if(!F||!F.migQ||!F.migQ.length)return out;if(ep()!==1){F.migQ=[];return out;}for(const m of F.migQ.splice(0)){if(S.prov[m.pi].owner!==f)continue;
   out.push({E:{id:'mig',img:'ev_wanderzug',eb:'Völkerwanderung · Wanderzug',title:()=>`Die ${m.folk} bitten um Land`,text:()=>`Ein Zug der ${m.folk} steht an der Grenze von ${PROV_DEF[m.pi].name}: Männer, Frauen, Wagen und Vieh. Ihre Anführer bitten um Land, gegen Heerfolge. Weist du sie ab, versuchen sie es mit Gewalt.`,
     opts:[{label:'Als Föderaten aufnehmen',desc:()=>'Sofort ein Heer aus drei Einheiten dort, Bevölkerung +4 %, Unruhe +2 im Ort',fx:ff=>{migAccept(ff,m.pi,m.folk);return null;}},
       {label:'Abweisen',desc:()=>`Bei starker Garnison (6+) oder eigenem Heer ziehen sie weiter (Ordnung +1). Sonst Plünderung: Gold und 10 % Bevölkerung`,fx:ff=>{migRefuse(ff,m.pi,m.folk);return null;}}]},ctx:{pi:m.pi}});}

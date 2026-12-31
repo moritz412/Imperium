@@ -10,7 +10,7 @@ const HOF_KULT=()=>{const k=hofPortraitKey('x');return k?k.replace('hof_x_',''):
 function hofKopfPool(){const e=clamp(ep(),0,4),c=bildCul(S.player),eu=KOPF_EU.has(c),P=[];
   if(!eu)for(const z of['x1','m1','n1'])P.push('vm_'+c+'_'+z);
   const sk=spaetKoepfe(S.player,e);if(sk)P.push(...sk);else if(eu){if(e>=2)P.push('vm_'+c+'_'+(e>=3?'n1':'m1'));P.push(`gp_e${e}_0`,`gp_e${e}_1`);}
-  P.push('hof_statthalter_'+HOF_KULT(),'hof_berater_'+HOF_KULT());
+  if(!sk||e<2)P.push('hof_statthalter_'+HOF_KULT(),'hof_berater_'+HOF_KULT());
   return P.filter(n=>n.startsWith('gp_')||PKOF[n]);}
 const hofBildUrl=n=>pkUrl(n)||(PKOF[n]?kopfWart(n):`img/${n}.webp`);
 const hofKopf=m=>{if(m.kp&&!spaetKpOk(m.kp))delete m.kp;if(m.kp){const[n,q]=m.kp.split('|');return{u:hofBildUrl(n),q:!!q};}return kopfUrl(m.f||S.player,m.n||m.name,m.face,clamp(m.e==null?ep():m.e,0,4));};
@@ -25,8 +25,8 @@ const hofGrund=u=>`<div class="szbg hfbg" style="background-image:url('${u}')"><
 const hofNav=t=>`<nav class="fsze hzn">${HZ_T.map(([k,n])=>`<button data-hzt="${k}" class="${k===t?'an':''}">${k==='hof'&&leuteAn()?'Leute':n}</button>`).join('')}</nav>`;
 const hofKopfzeile=(titel,unter)=>`<div class="fszk hfk"><div><h1>${titel}</h1>${unter?`<p>${unter}</p>`:''}</div></div>`;
 // Familie und Stammbaum: Thronsaal des eigenen Kulturraums; wo es für diese Zeit keinen gibt (Mexiko um 1500), der Hofsaal statt eines Pariser Salons
-function familienBild(){let q=false;try{q=facCul(S.player)==='indigen'&&!kulRaum(S.player,eraOf(ep()));}catch(e){}return q?hofSaalBild():heroImg('ev_thron',1,true);}
-const hofSaalBild=()=>hofBg(weltBg(heroImg('ev_thron',0,true)));
+function familienBild(){const m=maSaal();if(m)return m;let q=false;try{q=facCul(S.player)==='indigen'&&!kulRaum(S.player,eraOf(ep()));}catch(e){}return q?hofSaalBild():heroImg('ev_thron',1,true);}
+const hofSaalBild=()=>maSaal()||hofBg(weltBg(heroImg('ev_thron',0,true)));
 
 /* Ein Bewerber: groß, Wirkung groß, Preis im Knopf */
 const hofWirkung=t=>{const s=String(t).replace(/\s*\([^)]*\)/,''),m=/[+−-]\s?\d+(?:,\d+)?(?:\s?%)?/.exec(s);if(!m)return['',s];return[m[0],(s.slice(0,m.index)+s.slice(m.index+m[0].length)).replace(/\s+/g,' ').trim()];};

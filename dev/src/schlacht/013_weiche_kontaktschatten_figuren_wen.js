@@ -215,7 +215,7 @@ function fahnenBild(z,hoch,gold,farbe){
   x.strokeStyle=G;x.lineWidth=gold?14:8;x.strokeRect(9,9,W-18,H_-18-(hoch?26:0));
   const cx=W/2,cy=hoch?(H_-26)/2:H_/2,r=Math.min(W,H_)*.29;x.save();x.translate(cx,cy);x.fillStyle=x.strokeStyle=G;x.lineWidth=r*.2;x.lineCap='round';
   const kreis=(q,voll)=>{x.beginPath();x.arc(0,0,q,0,7);voll?x.fill():x.stroke();},dreh=(n,f)=>{for(let i=0;i<n;i++){x.save();x.rotate(i*2*Math.PI/n);f(i);x.restore();}};
-  if(spaetMalen(x,z,r)){}
+  if(spaetMalen(x,z,r)||maMalen(x,z,r)){}
   else if(z==='kreuz'){x.fillRect(-r*.2,-r*1.1,r*.4,r*2.2);x.fillRect(-r*1.1,-r*.2,r*2.2,r*.4);}
   else if(z==='mond'){x.beginPath();x.arc(0,0,r,.35*Math.PI-1.57,1.65*Math.PI-1.57+6.283*0,true);x.arc(0,-r*.32,r*.76,1.62*Math.PI-1.57,.38*Math.PI-1.57,false);x.fill('evenodd');}
   else if(z==='stern')dreh(12,i=>{x.beginPath();x.moveTo(-r*.13,-r*.25);x.lineTo(0,-r*(i%2?.8:1.15));x.lineTo(r*.13,-r*.25);x.fill();});
