@@ -51,6 +51,7 @@
 - Zufriedenheit nach Ständen: Schritt 3 des Baukonzepts: Mangel wirkt langsam und mit Vorwarnung.
 - Baukonzept für alle Völker und die KI: Schritte 4 und 5, danach Ruf und Erbe der Städte.
 - Frankreich und England, dann Italien und Iberien, dann Osten und Norden: Eigene Bauweisen und eigene Kniffe im Kampf. Baupläne sind fertig.
+  - Frankreich/England (31.12., Zweig freng, nicht veröffentlicht): Städte und Burgen im Mittelalter gebaut (030c, ?bau=fr|en, Test freng_t.js). Offen: Neuzeit und Napoleon (ungeprüfter Anfang im lokalen Zweig freng-neuzeit-wip), Kampf-Kniffe.
 - Japan mit eigenem Belagerungsspiel: Steinsockel erklettern, Knicktore, Hauptturm.
 - China, Korea, Arabien, Persien, Indien, Afrika, Südostasien, Amerika: Baupläne liegen vor, viele Maße geschätzt. Vor dem Bauen je Gegend nachprüfen.
 - Städte auf der Karte feiner: Näher am neuen Schlachtbild, auch in den späteren Epochen.

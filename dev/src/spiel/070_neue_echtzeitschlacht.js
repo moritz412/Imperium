@@ -18,7 +18,7 @@ function burgGeht(ti,gel,E,att){if(!BURG_KAMPAGNE||ep()!==2||!gel||!gel.mauer||!
   return d.length>0&&d.length<=7&&d.filter(e=>e.rolle==='cav'&&e.tag!=='gen').length<=2&&!d.some(e=>e.rolle==='art'||e.rolle==='ele');}
 /* Bauweise der Burg nach Verteidiger und Lage: Italien und Iberien Alcázar, die Britischen Inseln Ringburg, sonst deutsche Höhenburg */
 /* Bauweise der Stadt und Burg für Frankreich und England (31.12.): nach dem Volk des Verteidigers, freie Orte nach der Lage. Ab dem Mittelalter. */
-function volkBauVon(f,ti){if(ep()<2)return;const p=String(f==='frei'?'':facPid(f));
+function volkBauVon(f,ti){if(ep()!==2)return;/* vorerst nur Mittelalter */const p=String(f==='frei'?'':facPid(f));
   if(/^(frankreich|burgund|normann)/.test(p))return'fr';if(/^(england|grossbritannien|wessex|angelsachsen)/.test(p))return'en';
   if(f==='frei'){const d=PROV_DEF[ti];if(d.lat>50&&d.lat<56&&d.lon>-6&&d.lon<2)return'en';if(d.lat>43&&d.lat<=50&&d.lon>-5&&d.lon<6.5)return'fr';}}
 function burgArt(ti){const f=S.prov[ti].owner,p=String(f==='frei'?'':facPid(f)),d=PROV_DEF[ti];
