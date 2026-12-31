@@ -23,6 +23,7 @@
 - **Reihenfolge:** Bauweisen Frankreich und England als Nächstes; Seeschlacht nach Erobern und Belagerung; Trailer erst, wenn die Grafik weiter ist; Mehrspieler-Oberfläche später. Fertige Pakete weiter ohne Rückfrage veröffentlichen, sobald die Tests grün sind.
 
 ## Gerade in Arbeit
+- **Wirtschaft und Unruhe, Zweig `wirtschaft`** (fertig, noch nicht auf main): Befund und Änderungen in `dev/docs/befund_wirtschaft.md`. Offen für Moritz: Soll Vernachlässigung ab dem Hochmittelalter mehr kosten?
 - **Napoleon-Schlacht, Zweig `napoleon`** (fertig bis auf Zusammenführen). Offen gegenüber C6 (`napo_mess.js`, je rund 20 Läufe): Reiter von vorn gegen Füsiliere 15 %, gegen Linie 60 % (Ziel 25–40); in die Flanke 100 % bzw. 40 % (75–90; im Testfall dreht sich die Linie zu den Reitern); Reiter gegen Karree 15 % (höchstens 10); Geschütz gegen Karree 1,4-fach (1,5–2); 9 gegen 9 rund 220 s (240–360); Todesanteil Geschütze 33 % (20–30), Nahkampf 21–24 % (25–35). Nicht gebaut: Kolonne im Sturm, Kartätsche, eigene Haubitze, Schanzen, Hinweis bei anrückenden Reitern.
 - **Neue Stadtseite in der Kampagne**: Schritt 1 des Baukonzepts: Stände mit Stimmung und Wunsch, größtes Problem in einem Satz, Vorschau vor dem Bau. Regeln bleiben gleich. Freigegeben am 27.12.
 
