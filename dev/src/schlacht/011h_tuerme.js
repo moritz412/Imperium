@@ -11,7 +11,7 @@ function turmNeu(W,e,mitte,seite){
   e.m.makeRotationY(ry).setPosition(e.x,H(e.x,e.z)-.04,e.z);e.m0.copy(e.m);
   W.bild.deko.splice(W.bild.deko.indexOf(e),1);   // eigene Liste: Türme ändern ihr Bild
   const T={x:e.x,z:e.z,ry,seite,e,fx:e.x+dx/l*2.9,fz:e.z+dz/l*2.9,sx:e.x+dx/l*6,sz:e.z+dz/l*6,hp:TURM_HP,tot:false,u:null,m:[],auf:[],px:[],pz:[],weg:[],oben:false,hit:-9,stufe:0};
-  T.item=W.item(e.x,e.z,2,.75,seite,{turm:T,inst:[e]});W.tuerme.push(T);
+  T.item={st:0};W.tuerme.push(T);
 }
 const turmKann=u=>u.fern&&!u.art&&!u.def.reit&&!u.ele&&u.mun>0&&!gone(u)&&u.state!=='flieht'&&u.state!=='wartet';
 function turmLos(T){if(T.u!=null){const u=U[T.u];if(u.turm===T)u.turm=null;}for(const i of T.m)T.weg.push(i);T.m=[];T.auf=[];T.u=null;T.oben=false;}
