@@ -39,7 +39,9 @@ function surSync(f,D){const c=facCul(f);if(!['japanisch','chinesisch','koreanisc
   const sur=asiaSur(f,c);if(!sur)return;const K=new Set([...(CUL_HOUSES[c]||[]),...(HOUSE_XTRA[c]||[]),...(HAUS[facPid(f)]||[]).flat().filter(h=>h&&!/ /.test(h))].map(h=>String(h).split(/\s+/).pop()));['Kusunoki','Taira','Minamoto','Toyotomi','Oda','Ashikaga','Hōjō','Takeda','Uesugi','Date','Shimazu','Mōri','Sanada','Tokugawa','Zhao','Zhu','Wang','Li','Liu','Yi','Kim','Park','Trần','Lê','Nguyễn'].forEach(x=>K.add(x));
   const L=[...(D.kids||[]),...(D.kin||[])];if(!S.scen&&D.ruler)L.push(D.ruler);
   for(const p of L){if(!p||!p.n||p.from)continue;const t=String(p.n).split(' ');if(t.length>=2&&K.has(t[0])&&t[0]!==sur){t[0]=sur;p.n=t.join(' ');}}}
-(function(){const o=dynOf;dynOf=function(f){const D=o(f);try{if(D&&D._sur!==D.house){D._sur=D.house;surSync(f,D);}}catch(e){}return D;};})();
+(function(){const o=dynOf;dynOf=function(f){const D=o(f);try{if(D&&D._sur!==D.house){D._sur=D.house;surSync(f,D);
+  /* Wechselt das Haus, kann der neue Familienname der der Gemahlin sein: Wer eingeheiratet hat, behält einen anderen */
+  if(!S.scen)for(const p of[D.ruler,...(D.kids||[]),...(D.kin||[])])if(p&&p.sp&&!p.sp.from)einheirat(p.sp,f);}}catch(e){}return D;};})();
 // In Geschichten keine Namen aus der laufenden Geschichte (Gegner, Feldherren, Held) für Familienmitglieder
 let SCEN_NM=null;function scenNameBad(n){try{if(!S||!S.scen||!n)return false;if(!SCEN_NM||SCEN_NM.id!==S.scen.id)SCEN_NM={id:S.scen.id,t:JSON.stringify(SCEN[S.scen.id]||{})};const g=String(n).split(' ').pop();return SCEN_NM.t.includes(n)||(g.length>3&&SCEN_NM.t.includes(g));}catch(e){return false;}}
 function cGiven(f,sex,e){for(let k=0;k<12;k++){const n=cGiven0(f,sex,e);if(!scenNameBad(n)||k===11)return n;}}
@@ -153,9 +155,16 @@ function dynRound(f){const D=dynOf(f);if(!D)return;const me=f===S.player,dy=AGE_
   // Ehepartner kann sterben
   if(R.sp&&Math.random()<deathRisk(R.sp)*0.7){if(me)addLog(`${R.sp.n}, Gemahl${R.sp.sex==='f'?'in':''} des Herrschers, ist gestorben.`,true,'bad');R.sp=null;}
   // KI heiratet aus dem eigenen Adel
-  if(!me&&!R.sp&&R.age>=16&&R.age<50&&Math.random()<0.2){R.sp=orName(newPerson(R.sex==='m'?'f':'m',Math.max(16,R.age-6)),f);if(Math.random()<0.4){const g=rnd1x(rivals(f).filter(x=>x!=='horde'&&alive(x)&&!isHumanP(x)&&!atWar(f,x)&&relation(x,f)>=20)||[]);if(g){R.sp.from=g;const d=dip(f,g);d.wed=S.turn;d.rel+=15;}}}
+  if(!me&&!R.sp&&R.age>=16&&R.age<50&&Math.random()<0.2){R.sp=einheirat(orName(newPerson(R.sex==='m'?'f':'m',Math.max(16,R.age-6)),f),f);if(Math.random()<0.4){const g=rnd1x(rivals(f).filter(x=>x!=='horde'&&alive(x)&&!isHumanP(x)&&!atWar(f,x)&&relation(x,f)>=20)||[]);if(g){R.sp.from=g;const d=dip(f,g);d.wed=S.turn;d.rel+=15;}}}
   if(D.regent){D.regent=0;const h=R;if(h.age<16)D.regent=1;else if(me)addLog(`${R.n} ist volljährig und regiert nun selbst. Die Regentschaft endet.`,true,'good');}}
-function succeed(f,why){if(!S.fac[f]||!S.fac[f].alive)return;const D=dynOf(f),me=f===S.player,old=D.ruler;let h=dynHeir(f);const nm=FACTIONS[f].name;
+// Republik: Die Versammlung wählt das neue Oberhaupt, am ehesten den bekanntesten Feldherrn. Keine Krise, nur kurze Unruhe
+function repWahl(f,D,old,me){const da=new Set([old,old.sp,...(D.kids||[]),...(D.kin||[])].filter(Boolean).map(p=>p.n)),
+    G=S.armies.filter(a=>a.f===f&&a.gen&&a.gen.n&&!a.hero&&!da.has(a.gen.n)).sort((a,b)=>(b.gen.lvl||1)-(a.gen.lvl||1))[0],r=newPerson('m',34+Math.floor(Math.random()*18)),n=G&&Math.random()<.6?G.gen.n:cFull(f);
+  if(n)r.n=n;else orName(r,f);adultTraits(r);D.ruler=r;D.since=S.turn;D.heir=null;D.kids=[];D.kin=[];const h=String(r.n).split(' ').pop();if(h!==r.n&&D.house!=='Nationalkonvent')D.house=h;
+  addMod(f,'order',-1,3,'Wahl eines neuen Oberhaupts');
+  if(me){addLog(`${old.n} ist gestorben. Die Versammlung wählt ${r.n} zum neuen Oberhaupt der Republik. Ordnung −1 für 3 Runden.`,true,'info');try{chronAdd('ruler',`${r.n} wird nach dem Tod von ${bnN(old)} zum Oberhaupt gewählt`);}catch(e){}}
+  else if(knows(f))addLog(`${FACTIONS[f].name}: Die Versammlung wählt ${r.n} zum neuen Oberhaupt.`,false);}
+function succeed(f,why){if(!S.fac[f]||!S.fac[f].alive)return;const D=dynOf(f),me=f===S.player,old=D.ruler;if(istRep(f)){repWahl(f,D,old,me);return;}let h=dynHeir(f);const nm=FACTIONS[f].name;
   if(!h&&!(D.kin&&D.kin.length)){try{const cl=heirClaim(f);if(cl){if(inheritOk(cl,f)&&Math.random()<0.5){inheritRealm(cl,f);return;}addClaim(cl,f);}}catch(e){console.warn('Erbfall',e);}}
   // übrige Kinder des alten Herrschers werden Verwandte der Seitenlinie
   const sib=()=>{for(const k of D.kids)if(!h||k.id!==h.id){k.rel=k.sex==='m'?'Bruder':'Schwester';D.kin.push(k);}};

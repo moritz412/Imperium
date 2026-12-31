@@ -6,8 +6,12 @@ const LAWS={
   sal:{n:'Salisches Recht',d:'Nur Männer erben; über Töchter entsteht kein Anspruch',fem:0},
   sen:{n:'Seniorat',d:'Der älteste Mann des Hauses erbt, Brüder vor Söhnen',fem:0},
   best:{n:'Bestimmung durch den Herrscher',d:'Der Herrscher wählt unter seinen Söhnen; ohne Wahl erbt der fähigste',fem:0},
-  wahl:{n:'Wahl',d:'Die Großen des Reiches wählen den fähigsten erwachsenen Mann des Hauses',fem:0}};
-function lawFor(f){try{const e=ep(),c=facCul(f),cap=capitalOf(f),d=cap!=null?PROV_DEF[cap]:null;
+  wahl:{n:'Wahl',d:'Die Großen des Reiches wählen den fähigsten erwachsenen Mann des Hauses',fem:0},
+  rep:{n:'Republik',d:'Niemand erbt. Stirbt das Oberhaupt, wählt die Versammlung einen Nachfolger, meist einen bekannten Feldherrn',fem:0}};
+// Republiken der Zeit Napoleons (Kampagnen haben eigene Regeln); ruft sich jemand zum Kaiser aus, gilt wieder die Erbfolge
+const REP_PID=new Set(['frankrep','usa','haiti','mexiko','zentralamerika','grosskolumbien','peru','chile','argentinien']);
+function istRep(f){try{const F=S&&S.fac[f];return!!F&&!S.scen&&!F.emp&&ep()===4&&REP_PID.has(facPid(f));}catch(e){return false;}}
+function lawFor(f){if(istRep(f))return'rep';try{const e=ep(),c=facCul(f),cap=capitalOf(f),d=cap!=null?PROV_DEF[cap]:null;
   if(/inka|tawantin/.test(f))return'best';if(/aztek|mexik|tenochtit|texcoc|tlacop|tlaxcal|maya|tarask/.test(f))return'wahl';
   if(c==='indigen'&&d&&d.lon<-60){if(/inka|tawantin|cusco|chimu|anden/.test(f))return'best';if(d.lat>8&&d.lat<26)return'wahl';return'prim';}
   if(/^hrr/.test(f)||(f==='polen'&&e>=3))return'wahl';
@@ -16,7 +20,7 @@ function lawFor(f){try{const e=ep(),c=facCul(f),cap=capitalOf(f),d=cap!=null?PRO
   if(['chinesisch','japanisch','koreanisch','indisch','persisch','arabisch'].includes(c))return'best';
   if(c==='latein'&&e===0)return'best';
   return'prim';}catch(x){return'prim';}}
-function lawOf(f){const D=S.fac[f]&&S.fac[f].dyn;if(!D)return'prim';if(!D.law||!LAWS[D.law])D.law=lawFor(f);return D.law;}
+function lawOf(f){const D=S.fac[f]&&S.fac[f].dyn;if(!D)return'prim';if(istRep(f))return'rep';if(!D.law||D.law==='rep'||!LAWS[D.law])D.law=lawFor(f);return D.law;}
 const BYN={weise:['der Weise','die Weise'],gerecht:['der Gerechte','die Gerechte'],kriegerisch:['der Kühne','die Kühne'],verwalter:['der Sparsame','die Sparsame'],bauherr:['der Baumeister','die Bauherrin'],volksnah:['der Gütige','die Gütige'],kaufmann:['der Reiche','die Reiche'],prunk:['der Prächtige','die Prächtige'],grausam:['der Grausame','die Grausame'],traege:['der Faule','die Träge'],kraenklich:['der Kranke','die Kränkliche']};
 function bynameOf(p,reign){if(!p)return'';const w=p.sex==='f'?1:0,pos=dynPos(p);if(reign>=40&&pos>=2)return w?'die Große':'der Große';if(p.age>=74)return w?'die Alte':'der Alte';if(reign<=2&&p.age<40)return w?'die Glücklose':'der Glücklose';
   const t=(p.tr||[]).slice().sort((a,b)=>(RUL_TRAITS[b]&&RUL_TRAITS[b].neg?1:0)-(RUL_TRAITS[a]&&RUL_TRAITS[a].neg?1:0));const neg=t.filter(x=>RUL_TRAITS[x]&&RUL_TRAITS[x].neg),use=neg.length>=2?neg[0]:(t.find(x=>RUL_TRAITS[x]&&!RUL_TRAITS[x].neg)||neg[0]);return use&&BYN[use]?BYN[use][w]:'';}
@@ -165,7 +169,7 @@ function dynThin(f,D,cap){const R=D.ruler,M=dynAll(D),pool=dynPool(D);if(1+pool.
 function bloodOf(f,g){const D=S.fac[f]&&S.fac[f].dyn;if(!D)return[];return[D.ruler,...dynPool(D)].filter(p=>p&&p.bl===g);}
 function weakSucc(g){const G=S.fac[g]&&S.fac[g].dyn;if(!G)return false;const h=dynHeir(g);if(G.regent)return true;if(!h)return!(G.kin||[]).some(k=>k.sex==='m'&&k.age>=16);return false;}
 {const _cb=cbOf;cbOf=function(f,x){const o=_cb(f,x);try{if(x&&S.fac[x]&&S.fac[x].dyn&&!o.some(c=>c.k==='erbe')&&lawOf(x)!=='sal'&&weakSucc(x)){const b=bloodOf(f,x)[0];if(b)o.push({k:'blut',n:'Erbanspruch aus Blut',d:`${b.n} ist über die Mutter mit dem ${hausN(S.fac[x].dyn.house)} verwandt, und dessen Thronfolge ist unsicher.`});}}catch(e){}return o;};}
-{const _hc=heirClaim;heirClaim=function(g){try{if(lawOf(g)!=='sal'){let best=null,bv=-999;for(const x of PLAYABLE){if(x===g||x==='horde'||!alive(x))continue;if(!bloodOf(x,g).length)continue;const v=relation(g,x)+50;if(v>bv){bv=v;best=x;}}if(best)return best;}}catch(e){}return _hc(g);};}
+{const _hc=heirClaim;heirClaim=function(g){if(istRep(g))return null;try{if(lawOf(g)!=='sal'){let best=null,bv=-999;for(const x of PLAYABLE){if(x===g||x==='horde'||!alive(x))continue;if(!bloodOf(x,g).length)continue;const v=relation(g,x)+50;if(v>bv){bv=v;best=x;}}if(best)return best;}}catch(e){}return _hc(g);};}
 // Fremde Häuser in der Diplomatie (nur bei Kontakt)
 function kinSentences(me,g){const D=dynOf(me),G=dynOf(g),gR=G.ruler,R=D.ruler,out=[],GM=dynAll(G),DM=dynAll(D);
   if(gR.sp&&gR.sp.from===me)out.push(`${gR.sp.n}, ${gR.sex==='m'?'Gemahlin':'Gemahl'} von ${gR.n}, stammt aus deinem Haus${gR.sp.rk?` (${gR.sp.rk})`:''}.`);

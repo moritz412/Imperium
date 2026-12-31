@@ -17,6 +17,10 @@ const R=[];const ok=(n,c,i='')=>{R.push(!!c);console.log((c?'PASS ':'FAIL ')+n+(
       await __auf(E);S.kiSeiten(true,true);S.start();let t=0;while(S.phase==='schlacht'&&t<700){S._sim(10);t+=10;}
       const n=[0,1].map(s=>S.units.filter(u=>u.side===s).reduce((q,u)=>q+u.np,0)),rest=[0,1].map(s=>S.units.filter(u=>u.side===s&&u.state!=='flieht').reduce((q,u)=>q+u.strength,0)),tot=[0,1].map(s=>n[s]-S.units.filter(u=>u.side===s).reduce((q,u)=>q+u.strength+(u.fled||0),0));
       return{erg:S.ergebnis,rest,tot,n,finte:S.finte?S.finte():null,sek:Math.round(S.schlachtZeit)};}finally{Math.random=R0;}};});
+ /* nur messen, auf mehrere Prozesse verteilt: MESS=<erste Saat>,<Anzahl Saaten> (je Saat beide Seiten, ohne und mit) */
+ if(process.env.MESS){await p.evaluate(()=>{window.requestAnimationFrame=()=>0;});const[a,n]=process.env.MESS.split(',').map(Number);for(let k=0;k<n;k++)for(const seite of[0,1])for(const art of['ohne','mit']){const g=await p.evaluate(([seite,saat,art])=>{SCHLACHT.finteAus(art==='ohne');return __gefecht(seite,saat);},[seite,a+k,art]);
+   console.log('ROH '+JSON.stringify([[art,(g.erg==='sieg'?0:1)===seite?1:0,+(g.tot[seite]/g.n[seite]).toFixed(2),+(g.tot[1-seite]/g.n[1-seite]).toFixed(2),g.finte.versuche,g.finte.hereingefallen,g.sek]]));}
+  await b.close();return;}
  /* ---- Wer darf ---- */
  let r=await p.evaluate(async()=>{const c=(kultur,stamm,ep,variante)=>({s:0,volk:'x',kultur,stamm,rolle:'cav',variante,epoche:ep,x:0,z:-40});
    const L={hunnen:c('steppe','hunnen',0),parther:c('persisch','parther',0,'parther'),numider:c('berber','numider',0),normannen:c('nordisch','normannen',1),mauren:c('berber','mauren',2),mamluken:c('arabisch','mamluken',2,'mamluk'),rom:c('latein','rom',0),franken:c('germanisch','frankenreich',1),china:c('chinesisch','han_r',0)};

@@ -33,7 +33,7 @@ function personHtml(){const f=S.player,D=dynOf(f),M=dynAll(D),R=D.ruler,p=PSZ.id
     +row('Blut',p.bl&&FACTIONS[p.bl]?`Möglicher Anspruch auf ${esc(FACTIONS[p.bl].name)}`:'')+row('Amt',job?esc(job):'')+row('Haltung',p.loyal?'Treu ergeben':p.groll?'<b class="neg">Verbittert, fühlt sich übergangen</b>':'')
     +(p===R?row('Regiert',`Seit ${Math.max(0,S.turn-D.since)} Runden. Sterberisiko je Runde ${Math.round(deathRisk(R)*100)<1?'unter 1':Math.round(deathRisk(R)*100)} %`):'');
   const L=[];
-  if(p.pa===R.id&&!erbe){const ok=law==='prim'||(law!=='sen'&&law!=='wahl'&&p.sex==='m');L.push(ok?['erbe','Zum Erben bestimmen','']:['','',law==='sen'||law==='wahl'?'Unter diesem Hausgesetz bestimmt nicht der Herrscher den Erben.':'Unter diesem Hausgesetz erben Töchter nicht.']);}
+  if(p.pa===R.id&&!erbe&&!istRep(f)){const ok=law==='prim'||(law!=='sen'&&law!=='wahl'&&p.sex==='m');L.push(ok?['erbe','Zum Erben bestimmen','']:['','',law==='sen'||law==='wahl'?'Unter diesem Hausgesetz bestimmt nicht der Herrscher den Erben.':'Unter diesem Hausgesetz erben Töchter nicht.']);}
   if(p!==R&&p.age>=16&&p.spOf==null){if(p.sex==='m')L.push(['gen','Ein Heer führen lassen','']);L.push(['gov','Als Statthalter einsetzen','']);if(!p.sp&&!p.bet)L.push(['wed','Verheiraten','']);}
   if(p.age>=6&&p.age<16&&!p.sp&&!p.bet&&p.spOf==null)L.push(['bet',`Verloben · ${zahl(betCost())} Gold`,'']);
   if(p.bet)L.push(['unbet','Verlobung lösen','Beziehung −20']);
@@ -65,7 +65,7 @@ function psKlick(k,id){const f=S.player,D=dynOf(f),p=id===D.ruler.id?D.ruler:dyn
 // ---------- Hausgesetz ----------
 function gesetzHtml(){const f=S.player,F=S.fac[f],cu=lawCust(f),jetzt=lawOf(f),why=lawWhy(f);
   const karte=(k,an)=>{const L=LAWS[k],c=an?null:lawCost(f,k);return`<div class="hfbox lwkt${an?' an':''}"><h2>${esc(L.n)}</h2><em>${an?'Gilt jetzt':k===cu?'Brauch des Reiches':'Gegen den Brauch'}</em><p>${esc(L.d)}</p>${an?'':`<p class="hkm">Adel ${fmtNum(c.adel)}${c.order?`, Ordnung ${fmtNum(c.order)} für ${c.ot} Runden`:''}</p><button class="hkt" data-u="law:${k}"${why||F.gold<c.gold?' disabled':''}>Einführen · ${zahl(c.gold)} Gold</button>${!why&&F.gold<c.gold?`<p class="hkm warnt">Dir fehlen ${zahl(Math.ceil(c.gold-F.gold))} Gold.</p>`:''}`}</div>`;};
-  return`${hofGrund(heroImg('ev_hausgesetz',S.turn,true))}${hofKopfzeile('Wer soll nach dir herrschen?',why?esc(why):`Ein neues Gesetz gilt ab der nächsten Thronfolge. Danach ist ${LAW_CD} Runden keine Änderung möglich.`)}<div class="lwr">${karte(jetzt,true)}${lawOpts(f).map(k=>karte(k,false)).join('')}</div>`;}
+  return`${hofGrund(heroImg('ev_hausgesetz',S.turn,true))}${hofKopfzeile(istRep(f)?'Wer führt nach dir die Republik?':'Wer soll nach dir herrschen?',why?esc(why):`Ein neues Gesetz gilt ab der nächsten Thronfolge. Danach ist ${LAW_CD} Runden keine Änderung möglich.`)}<div class="lwr">${karte(jetzt,true)}${lawOpts(f).map(k=>karte(k,false)).join('')}</div>`;}
 function szGesetz(){closeModal();hofUnter('gesetz','lwsz',gesetzHtml(),szGesetz);}
 
 // ---------- Völker im Reich ----------

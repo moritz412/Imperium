@@ -1,6 +1,6 @@
 // node -r ./cloud.js burgkampf_t.js [port] [teile] – Burgkampf: Breschen, Graben, Aufstellung, Schutz (Setzschilde, Schirme, Deckungsfeuer), Gerätebedienung, Zielzeichen.
 // teile: Auswahl aus b (Bresche), g (Graben), a (Aufstellung), s (Schutz), h (Handhabung), z (Zielzeichen), k (Kolonne vor dem Tor). BILD=<ordner> für Bilder. Echtes iPad ist nicht getestet.
-const {chromium}=require('playwright');const PORT=process.argv[2]||process.env.PORT||'8772',TEILE=process.argv[3]||'bgashzk';
+const {chromium}=require('playwright');const PORT=process.argv[2]||process.env.PORT||'8772',TEILE=process.argv[3]||'bgashzk',ARTEN=(process.env.ARTEN||'hoehe,ring,castello').split(',');   // ARTEN=castello: Teil s nur für eine Bauweise
 const ok=(n,c,i='')=>console.log((c?'PASS ':'FAIL ')+n+(i!==''?'  '+JSON.stringify(i):''));
 (async()=>{const b=await chromium.launch(),errs=[];
  const seite=async(art,st,q='')=>{const p=await b.newPage({viewport:{width:1180,height:820}});p.setDefaultTimeout(600000);p.on('pageerror',e=>errs.push(art+': '+e.message));await p.route(/fonts\.g/,r=>r.abort());
@@ -44,7 +44,7 @@ const ok=(n,c,i='')=>console.log((c?'PASS ':'FAIL ')+n+(i!==''?'  '+JSON.stringi
   ok(`${art}: vor „Beginnen“ schießt niemand, alle hinter der Schussweite`,r.still&&!r.unsicher.length,r);ok(`${art}: in den ersten 20 s ohne Befehl keine Verluste`,r.verlust===0,r.verlust);await p.close();}
 
  /* ---- Schutz: Setzschilde, Schirme, Deckungsfeuer, Vergleich Rammbock. Gerät liegt beim Trupp, der an der Linie „Schussweite der Burg“ losgeht ---- */
- if(TEILE.includes('s')){const M={};for(const art of['hoehe','ring','castello']){const p=await seite(art,2);await hilfen(p);
+ if(TEILE.includes('s')){const M={};for(const art of ARTEN){const p=await seite(art,2);await hilfen(p);
   M[art]=await p.evaluate(()=>{const S=SCHLACHT,B=S._bre,g=B.gr[0],q=g.q,at=H.at();
     const besatzung=()=>S.units.map((u,i)=>i).filter(i=>S.units[i].side!==at&&S.units[i].fern&&!S.units[i].art);
     const setz=[0,0];for(let s=1;s<=8;s++)for(const an of[0,1]){S._sz.aus=!an;if(S.phase==='aufstellung')S.start();H.neu();H.zufall(s);const i=H.schuetzen(at)[0],D=besatzung();H.nurLassen([i,...D]);const k=S.units[D[0]],bk=S._bu.toB(k.cx,k.cz);H.setz(i,bk[0]+75,bk[1]);const n0=H.zahl(i);S.rechne(12,1/20);setz[an]+=n0-H.zahl(i);}
@@ -61,7 +61,7 @@ const ok=(n,c,i='')=>console.log((c?'PASS ':'FAIL ')+n+(i!==''?'  '+JSON.stringi
   const sum=k=>Object.values(M).reduce((a,m)=>a+m[k],0);
   ok('Setzschilde senken die Verluste der Schützen',Object.values(M).reduce((a,m)=>a+m.setz[1],0)<Object.values(M).reduce((a,m)=>a+m.setz[0],0)*.8,Object.values(M).map(m=>m.setz));
   ok('Schirme senken die Verluste beim Füllen',sum('ohne')<sum('kahl')*.85,[sum('ohne'),sum('kahl')]);ok('Deckungsfeuer senkt die Verluste beim Füllen',sum('mit')<sum('ohne')*.7,[sum('mit'),sum('ohne')]);
-  for(const art of['hoehe','ring','castello']){ok(`${art}: mit Führung der Burg kostet Füllen samt Anmarsch ohne Deckungsfeuer 28 bis 52 % (Richtwert 30 bis 45)`,M[art].kiOhne>=28&&M[art].kiOhne<=52,M[art].kiOhne);ok(`${art}: Deckungsfeuer senkt das spürbar, schützt aber nicht ganz (Ziel 12 bis 20 %)`,M[art].kiMit>=10&&M[art].kiMit<=23&&M[art].kiMit<M[art].kiOhne*.65,[M[art].kiMit,M[art].kiOhne]);}}
+  for(const art of ARTEN){ok(`${art}: mit Führung der Burg kostet Füllen samt Anmarsch ohne Deckungsfeuer 28 bis 52 % (Richtwert 30 bis 45)`,M[art].kiOhne>=28&&M[art].kiOhne<=52,M[art].kiOhne);ok(`${art}: Deckungsfeuer senkt das spürbar, schützt aber nicht ganz (Ziel 12 bis 20 %)`,M[art].kiMit>=10&&M[art].kiMit<=23&&M[art].kiMit<M[art].kiOhne*.65,[M[art].kiMit,M[art].kiOhne]);}}
 
  /* ---- Gerät bedienen: echte Tippfolgen ---- */
  if(TEILE.includes('h')){const p=await seite('hoehe',2);

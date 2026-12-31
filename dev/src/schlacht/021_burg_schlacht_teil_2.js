@@ -27,7 +27,11 @@ if(BU){(()=>{
       if(r.verst)p=Whint[n-1];else if(r.tag==='gen'||r.werte.reit||r.werte.art||r.werte.ele)p=[Whint[n-1][0]+(i%2?5:-5)*0,Whint[n-1][1]];else if(fern){const k=Math.min(n-1,1);p=Wmit[k];f++;}else{const k=Math.min(n-1,i>>1),j=i-k*2;p=j<2?Wpost[k][j]:Whint[n-1];i++;}
       r.x=p[0];r.z=p[1];}
     for(const r of ROSTER){if(r.s===vert||r.verst||r.wandOk)continue;r.wandOk=1;const b=BU.toB(r.x,r.z),mx=BU.P.sporn(BU.GX+80)-12,bz=Math.max(-mx,Math.min(mx,b[1])),tief=Math.max(0,Math.min(84,b[0]-BU.GX)-40),x=Math.min(BU.GX+170,SW.linie(bz)+(r.werte.fern&&!r.werte.art?7:12)+tief*.5),q=w(x,bz);r.x=q[0];r.z=q[1];}};   // hinter der Schussweite der Burg
-  BU.aufMauer=()=>{S.n0=0;for(const u of U)if(u.side===vert)S.n0+=u.np;const F=U.filter(u=>u.fern&&wehrGeht(u)&&!u.ank);for(const u of F){const q=mauerFuer(u);if(q)wehrAuf(u,q,true);}SW.neu();for(const u of U)if(u.side===vert&&u.wehr==null){const k=Wpost.findIndex(L=>L.some(p=>Math.hypot(p[0]-u.cx,p[1]-u.cz)<1));u.hofZ=k<0?n-1:k;}};
+  BU.aufMauer=()=>{S.n0=0;for(const u of U)if(u.side===vert)S.n0+=u.np;const F=U.filter(u=>u.fern&&wehrGeht(u)&&!u.ank);
+    /* Am Alcázar ist der Weg vom Palasthof zum Graben zu weit: Der erste Schützentrupp steht von Anfang an auf der Mauer darüber (31.12.) */
+    const gr=BU.P.kniff&&BU.P.kniff.art==='albarrana'&&BRE&&BRE.gr.find(g=>g.k===0),wache=()=>{const d=q=>Math.hypot(q.x-gr.q.x,q.z-gr.q.z);return WA.L.filter(q=>q.wehr&&!q.nurBr&&q.ring===0&&d(q)<24&&wehrFrei(q,F[0])).sort((a,b)=>d(a)-d(b))[0];};
+    for(const u of F){const q=gr&&u===F[0]&&wache()||mauerFuer(u);if(q)wehrAuf(u,q,true);}
+    SW.neu();for(const u of U)if(u.side===vert&&u.wehr==null){const k=Wpost.findIndex(L=>L.some(p=>Math.hypot(p[0]-u.cx,p[1]-u.cz)<1));u.hofZ=k<0?n-1:k;}};
   const mauerFuer=u=>{const r0=Math.min(n-1,n===1||BU.P.kniff&&BU.P.kniff.art==='kreuz'?S.hof:S.hof+1);return WA.L.filter(q=>q.wehr&&!q.nurBr&&q.ring>=r0&&wehrFrei(q,u)).sort((a,b)=>(a.ring-b.ring)*3+b.wert-a.wert)[0]||null;};
   BU.aufWehr=(q,u)=>q.wehr&&!q.nurBr&&q.ring>=S.hof;
   /* ---- Kniff der Bauweise ---- */
