@@ -1,0 +1,82 @@
+R {"sieg":1,"t":39,"tot":[0,2],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":27,"k":"reiter_flanke_linie","saat":1}
+R {"sieg":null,"t":90,"tot":[0,27],"np":[9,80],"mus":0,"kan":14,"karree":null,"schuss":12,"k":"kanone_linie","saat":1}
+R {"sieg":0,"t":29,"tot":[0,7],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":20,"k":"reiter_flanke_linie","saat":2}
+R {"sieg":null,"t":90,"tot":[0,19],"np":[9,80],"mus":0,"kan":19,"karree":null,"schuss":12,"k":"kanone_linie","saat":2}
+R {"sieg":1,"t":175,"tot":[50,84],"np":[304,304],"mus":54,"kan":51,"karree":null,"schuss":836,"k":"napoleon","saat":1}
+R {"sieg":0,"t":203,"tot":[81,72],"np":[318,318],"mus":38,"kan":65,"karree":null,"schuss":811,"k":"feld9","saat":1}
+R {"sieg":0,"t":35,"tot":[0,7],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":26,"k":"reiter_flanke_linie","saat":3}
+R {"sieg":null,"t":90,"tot":[0,22],"np":[9,80],"mus":0,"kan":22,"karree":null,"schuss":12,"k":"kanone_linie","saat":3}
+R {"sieg":1,"t":183,"tot":[56,76],"np":[304,304],"mus":42,"kan":73,"karree":null,"schuss":904,"k":"napoleon","saat":2}
+R {"sieg":1,"t":235,"tot":[106,89],"np":[318,318],"mus":38,"kan":57,"karree":null,"schuss":895,"k":"feld9","saat":2}
+R {"sieg":1,"t":39,"tot":[0,5],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":23,"k":"reiter_flanke_linie","saat":4}
+R {"sieg":null,"t":90,"tot":[0,17],"np":[9,80],"mus":0,"kan":17,"karree":null,"schuss":12,"k":"kanone_linie","saat":4}
+R {"sieg":0,"t":616,"tot":[116,97],"np":[318,318],"mus":45,"kan":74,"karree":null,"schuss":1078,"k":"feld9","saat":3}
+R {"sieg":1,"t":203,"tot":[94,68],"np":[318,318],"mus":35,"kan":67,"karree":null,"schuss":725,"k":"feld9","saat":4}
+R {"sieg":0,"t":34,"tot":[0,7],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":24,"k":"reiter_flanke_linie","saat":5}
+R {"sieg":null,"t":90,"tot":[0,11],"np":[9,80],"mus":0,"kan":11,"karree":null,"schuss":12,"k":"kanone_linie","saat":5}
+R {"sieg":1,"t":224,"tot":[113,80],"np":[318,318],"mus":39,"kan":44,"karree":null,"schuss":847,"k":"feld9","saat":5}
+FEHLER napoleon 3 Zeit überschritten: napoleon Aufbau
+FEHLER napoleon 4 Zeit überschritten: napoleon Aufbau
+R {"sieg":1,"t":40,"tot":[0,4],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":20,"k":"reiter_flanke_linie","saat":6}
+R {"sieg":null,"t":90,"tot":[0,14],"np":[9,80],"mus":0,"kan":14,"karree":null,"schuss":12,"k":"kanone_linie","saat":6}
+R {"sieg":1,"t":173,"tot":[72,72],"np":[318,318],"mus":39,"kan":50,"karree":null,"schuss":843,"k":"feld9","saat":6}
+R {"sieg":0,"t":35,"tot":[0,2],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":22,"k":"reiter_flanke_linie","saat":7}
+R {"sieg":null,"t":90,"tot":[0,15],"np":[9,80],"mus":0,"kan":10,"karree":null,"schuss":12,"k":"kanone_linie","saat":7}
+FEHLER napoleon 5 Zeit überschritten: napoleon Aufbau
+R {"sieg":1,"t":196,"tot":[89,68],"np":[304,304],"mus":47,"kan":73,"karree":null,"schuss":948,"k":"napoleon","saat":6}
+R {"sieg":1,"t":37,"tot":[0,3],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":16,"k":"reiter_flanke_linie","saat":8}
+R {"sieg":null,"t":90,"tot":[0,13],"np":[9,80],"mus":0,"kan":13,"karree":null,"schuss":12,"k":"kanone_linie","saat":8}
+R {"sieg":0,"t":186,"tot":[56,80],"np":[318,318],"mus":25,"kan":51,"karree":null,"schuss":710,"k":"feld9","saat":8}
+R {"sieg":1,"t":171,"tot":[75,73],"np":[304,304],"mus":60,"kan":57,"karree":null,"schuss":889,"k":"napoleon","saat":7}
+R {"sieg":1,"t":37,"tot":[0,2],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":22,"k":"reiter_flanke_linie","saat":9}
+R {"sieg":null,"t":90,"tot":[0,18],"np":[9,80],"mus":0,"kan":18,"karree":null,"schuss":12,"k":"kanone_linie","saat":9}
+R {"sieg":1,"t":430,"tot":[105,110],"np":[318,318],"mus":34,"kan":102,"karree":null,"schuss":857,"k":"feld9","saat":9}
+FEHLER feld9 7 Zeit überschritten: feld9 Aufbau
+FEHLER napoleon 8 Zeit überschritten: napoleon Aufbau
+R {"sieg":1,"t":37,"tot":[0,3],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":20,"k":"reiter_flanke_linie","saat":10}
+R {"sieg":0,"t":196,"tot":[67,116],"np":[318,318],"mus":35,"kan":58,"karree":null,"schuss":834,"k":"feld9","saat":10}
+R {"sieg":0,"t":170,"tot":[61,89],"np":[304,304],"mus":51,"kan":74,"karree":null,"schuss":931,"k":"napoleon","saat":10}
+R {"sieg":null,"t":90,"tot":[0,38],"np":[9,80],"mus":0,"kan":17,"karree":null,"schuss":12,"k":"kanone_linie","saat":10}
+R {"sieg":null,"t":90,"tot":[0,21],"np":[9,80],"mus":0,"kan":21,"karree":null,"schuss":12,"k":"kanone_linie","saat":11}
+FEHLER napoleon 9 Zeit überschritten: napoleon Aufbau
+R {"sieg":0,"t":231,"tot":[96,113],"np":[318,318],"mus":52,"kan":72,"karree":null,"schuss":807,"k":"feld9","saat":11}
+R {"sieg":0,"t":36,"tot":[0,4],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":20,"k":"reiter_flanke_linie","saat":12}
+R {"sieg":null,"t":90,"tot":[0,14],"np":[9,80],"mus":0,"kan":14,"karree":null,"schuss":12,"k":"kanone_linie","saat":12}
+R {"sieg":0,"t":182,"tot":[38,86],"np":[318,318],"mus":22,"kan":33,"karree":null,"schuss":721,"k":"feld9","saat":12}
+R {"sieg":0,"t":190,"tot":[52,81],"np":[304,304],"mus":46,"kan":55,"karree":null,"schuss":844,"k":"napoleon","saat":11}
+R {"sieg":1,"t":37,"tot":[0,2],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":25,"k":"reiter_flanke_linie","saat":13}
+R {"sieg":null,"t":90,"tot":[0,16],"np":[9,80],"mus":0,"kan":16,"karree":null,"schuss":12,"k":"kanone_linie","saat":13}
+R {"sieg":0,"t":167,"tot":[76,83],"np":[318,318],"mus":63,"kan":72,"karree":null,"schuss":958,"k":"feld9","saat":13}
+R {"sieg":0,"t":171,"tot":[54,90],"np":[304,304],"mus":68,"kan":49,"karree":null,"schuss":1092,"k":"napoleon","saat":12}
+R {"sieg":1,"t":37,"tot":[0,3],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":18,"k":"reiter_flanke_linie","saat":14}
+R {"sieg":null,"t":90,"tot":[0,33],"np":[9,80],"mus":0,"kan":19,"karree":null,"schuss":11,"k":"kanone_linie","saat":14}
+R {"sieg":0,"t":226,"tot":[94,131],"np":[318,318],"mus":44,"kan":56,"karree":null,"schuss":836,"k":"feld9","saat":14}
+FEHLER reiter_flanke_linie 11 Zeit überschritten: reiter_flanke_linie Aufbau
+R {"sieg":1,"t":40,"tot":[0,5],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":24,"k":"reiter_flanke_linie","saat":15}
+R {"sieg":null,"t":90,"tot":[0,16],"np":[9,80],"mus":0,"kan":16,"karree":null,"schuss":12,"k":"kanone_linie","saat":15}
+R {"sieg":0,"t":190,"tot":[57,113],"np":[318,318],"mus":38,"kan":57,"karree":null,"schuss":877,"k":"feld9","saat":15}
+R {"sieg":1,"t":212,"tot":[54,93],"np":[304,304],"mus":39,"kan":62,"karree":null,"schuss":908,"k":"napoleon","saat":15}
+FEHLER napoleon 13 Zeit überschritten: napoleon Aufbau
+FEHLER napoleon 14 Zeit überschritten: napoleon Aufbau
+R {"sieg":null,"t":90,"tot":[0,41],"np":[9,80],"mus":0,"kan":12,"karree":null,"schuss":12,"k":"kanone_linie","saat":16}
+R {"sieg":1,"t":183,"tot":[70,74],"np":[304,304],"mus":73,"kan":49,"karree":null,"schuss":964,"k":"napoleon","saat":16}
+R {"sieg":0,"t":195,"tot":[57,101],"np":[304,304],"mus":58,"kan":53,"karree":null,"schuss":983,"k":"napoleon","saat":3}
+R {"sieg":0,"t":170,"tot":[72,75],"np":[304,304],"mus":72,"kan":49,"karree":null,"schuss":1207,"k":"napoleon","saat":4}
+R {"sieg":0,"t":211,"tot":[89,97],"np":[318,318],"mus":34,"kan":58,"karree":null,"schuss":876,"k":"feld9","saat":16}
+R {"sieg":0,"t":262,"tot":[102,122],"np":[318,318],"mus":36,"kan":74,"karree":null,"schuss":792,"k":"feld9","saat":7}
+R {"sieg":0,"t":214,"tot":[63,82],"np":[304,304],"mus":55,"kan":48,"karree":null,"schuss":1119,"k":"napoleon","saat":8}
+FEHLER reiter_flanke_linie 16 Zeit überschritten: reiter_flanke_linie Aufbau
+R {"sieg":0,"t":38,"tot":[0,6],"np":[20,33],"mus":0,"kan":0,"karree":null,"schuss":24,"k":"reiter_flanke_linie","saat":11}
+R {"sieg":1,"t":171,"tot":[82,76],"np":[304,304],"mus":49,"kan":75,"karree":null,"schuss":904,"k":"napoleon","saat":13}
+R {"sieg":1,"t":223,"tot":[80,84],"np":[304,304],"mus":69,"kan":72,"karree":null,"schuss":1020,"k":"napoleon","saat":14}
+FEHLER napoleon 5 Zeit überschritten: napoleon Aufbau
+FEHLER napoleon 9 Zeit überschritten: napoleon Aufbau
+FEHLER reiter_flanke_linie 16 Zeit überschritten: reiter_flanke_linie Aufbau
+
+FALL                 n  Sieg0% Sieg1%  Dauer  TotVerl% TotSieg%  Muskete/Kanone/Nahkampf %  ToteZiel
+reiter_flanke_linie  15     40     60     37        7        6  0/0/100                   4.1
+kanone_linie         16      0      0     90        0        0  0/76/24                   20.9
+feld9                16     69     31    246       31       25  21/34/44                  95.6
+napoleon             14     43     57    187       25       23  38/41/21                  81.9
+FERTIG 61 offen 0 nach 652 s
+ENDE 0 nach 652 s
