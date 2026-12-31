@@ -124,7 +124,7 @@ function gehWahl(pi){const A=gaAn(S.player);if(A&&A.pi===pi)gaAuf('an');else gaA
 function gaHof(){const f=S.player,G=S.fac[f].gp;if(G&&G.st==='neu')gaAuf('gp');else gaAuf(gaAn(f)?'an':'liste');}
 // Was wartet? Berichte zuerst, dann ein neuer Anschlag, dann die Entscheidung im eigenen Auftrag
 function gaOffen(f){const D=gaD(f),G=S.fac[f].gp;return D.ber&&D.ber.length?'ber':G&&G.st==='neu'?'gp':D.a&&D.a.st!=='lauf'?'an':null;}
-function gaMelden(done){const f=S&&S.player,v=S&&!S.over&&S.fac[f]&&alive(f)&&!BATTLE?gaOffen(f):null;if(!v){done();return;}AUDIO.sfx('page');gaAuf(v,{ber:v==='ber'?gaD(f).ber.shift():null,done});}
+function gaMelden(done){const f=S&&S.player,v=S&&!S.over&&S.fac[f]&&alive(f)&&!BATTLE?gaOffen(f):null;if(!v||!evFrei()){done();return;}evZahl();AUDIO.sfx('page');gaAuf(v,{ber:v==='ber'?gaD(f).ber.shift():null,done});}
 {const _e=runEvents;runEvents=function(done){_e(()=>{try{gaMelden(done);}catch(e){console.warn('Geheimauftrag',e);SZ.weg();done();}});};}
 SZ.el.addEventListener('click',e=>{if(!SZ.el.classList.contains('gsz'))return;const b=e.target.closest('[data-ga]');if(!b||b.disabled||busy&&!GAS.done)return;const[k,x,y,z]=b.dataset.ga.split(':'),f=S.player,F=S.fac[f],D=gaD(f);AUDIO.sfx('click');
   // nach einer Entscheidung: steht noch etwas an, kommt es gleich danach

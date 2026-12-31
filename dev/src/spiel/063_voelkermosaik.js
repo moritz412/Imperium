@@ -157,8 +157,8 @@ function lnEvRueck(){const f=S.player,B=S.fac[f].bapt,old=B&&B.old;
     text:()=>'Seit der Taufe sind einige Jahre vergangen. Im Kernland opfern manche Jarle wieder heimlich den alten Göttern und fordern, dass der Hof zu ihnen zurückkehrt. Gibst du nach, oder bleibst du standhaft?',
     opts:[{label:'Nachgeben',desc:()=>`Der alte Glaube (${relName(old||'germ')}) kehrt zurück. Die Beziehungen zu den Christen sinken.`,fx:ff=>{const I=lnBaptInfo(ff);if(old)setStateRel(ff,old,'Rückfall der Jarle');for(const x of I.nb)try{relAdd(ff,x,LN.relRueck,'Rückfall');}catch(e){}if(B)B.c='rueck';return'Der alte Glaube kehrt zurück.';}},
       {label:'Standhaft bleiben',desc:()=>`Ordnung −${LN.ordV} im Kernland für ${LN.ordT} Runden.`,fx:ff=>{if(B)B.ord.push({v:-LN.ordV,until:S.turn+LN.ordT,l:'Streit mit den Jarlen'});return'Du bleibst standhaft.';}}]},ctx:{}};}
-function lnRunQ(done){const Q=S&&S.lnQ;if(!Q||!Q.length||!alive(S.player)||S.mp){done();return;}const x=Q.shift();let ev=null;
-  if(x.k==='ueb'){if(ubCan(S.player).ok){ubWindow(S.player,()=>lnRunQ(done));return;}S.fac[S.player].ubQ=null;lnRunQ(done);return;}
+function lnRunQ(done){const Q=S&&S.lnQ;if(!Q||!Q.length||!alive(S.player)||S.mp||!evFrei()){done();return;}const x=Q.shift();let ev=null;
+  if(x.k==='ueb'){if(ubCan(S.player).ok){evZahl();ubWindow(S.player,()=>lnRunQ(done));return;}S.fac[S.player].ubQ=null;lnRunQ(done);return;}
   try{if(x.k==='tauf'){if(lnBaptOk(S.player))ev=lnEvTauf();else S.fac[S.player].baptQ=0;}else if(x.k==='rueck'){const B=S.fac[S.player].bapt;if(B&&B.c==='tauf')ev=lnEvRueck();}}catch(e){console.warn('Landnahme Ereignis',e);}
   if(!ev){lnRunQ(done);return;}showEvent(ev.E,ev.ctx,()=>lnRunQ(done));}
 {const _e=runEvents;runEvents=function(done){_e(()=>lnRunQ(done));};}
