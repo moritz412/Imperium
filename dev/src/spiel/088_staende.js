@@ -17,8 +17,9 @@ function zsParts(pi){const P=S.prov[pi],h=shInit(P),su=P.sup,o=[];
   if(zsZahl(pi,'b')>=ZS_AB)o.push(['Hunger',-2]);
   if(su){if(h.c>.1){if(su.c>=.9)o.push([tierName(1)+' versorgt',1]);else if(zsZahl(pi,'c')>=ZS_AB)o.push([tierName(1)+' unzufrieden',-1]);}if(zsAdel(pi,h)){if(su.n>=.9)o.push([tierName(2)+' versorgt',1]);else if(zsZahl(pi,'a')>=ZS_AB)o.push([tierName(2)+' unzufrieden',-2]);}}
   return o;}
+const zsAb=pi=>{const E=S.fac[S.prov[pi].owner].eco;return!!(E&&E.iso&&E.iso.includes(pi));};   // abgeschnitten vom Netz des Reichs
 function zsBedarf(pi,k){const by=S.prov[pi].sup&&S.prov[pi].sup.by||{};let b=null;for(const x of lvlNeeds(lvlOf(pi)))if((k==='c'?x.lvl<=3:x.lvl>=4)&&by[x.id]!=null&&by[x.id]<.9&&(!b||by[x.id]<by[b.id]))b=x;return b;}
-function zsFehlt(pi,k){if(k==='b')return'Nahrung';const b=zsBedarf(pi,k);return b?String(b.n).split(' (')[0].split(',')[0]:'etwas';}
+function zsFehlt(pi,k){if(k==='b')return'Nahrung';const b=zsBedarf(pi,k);return b?String(b.n).split(' (')[0].split(',')[0]:zsAb(pi)?'Nachschub':'etwas';}
 // Nach der Runde zählen
 function zsRunde(){if(!ZS_SCHALTER||!landAn())return;const f=S.player,neu=[];
   S.prov.forEach((P,pi)=>{if(P.owner!==f){if(P.zs)delete P.zs;return;}const z=P.zs&&P.zs.f===f?P.zs:{f,b:0,c:0,a:0},m=zsMangel(pi);
@@ -32,7 +33,7 @@ function zsRunde(){if(!ZS_SCHALTER||!landAn())return;const f=S.player,neu=[];
 {const _c=recruitCost;recruitCost=function(f,pi){const v=_c.apply(this,arguments);return S&&f===S.player&&zsZahl(pi,'a')>=ZS_HANDELT?Math.round(v*(1+ZS_GROLL)):v;};}
 // Stadtseite: Gesichter der Stände und ein Satz mit Vorwarnung
 {const _s=staende;staende=function(pi){const L=_s(pi);for(const k of ZS_K){const n=zsZahl(pi,k);if(!n)continue;const x=L.find(y=>y.k===ZS_T[k].k);if(x){x.m=n>=ZS_AB?0:1;x.w=`${zsFehlt(pi,k)} fehlt`.replace(/^etwas/,'Etwas');}}return L;};}
-function zsSatz(pi){let k=null,n=0;for(const q of['b','a','c']){const z=zsZahl(pi,q);if(z>n){n=z;k=q;}}if(!k)return null;const T=ZS_T[k],w=zsFehlt(pi,k).replace(/^etwas/,n<ZS_AB?'etwas':'Etwas'),in_=d=>d===1?'nächste Runde':`in ${d} Runden`,R=wareRat(pi,k==='b'?null:zsBedarf(pi,k)),rl=R.l.replace(/^Her/,'her');
+function zsSatz(pi){let k=null,n=0;for(const q of['b','a','c']){const z=zsZahl(pi,q);if(z>n){n=z;k=q;}}if(!k)return null;const T=ZS_T[k],w=zsFehlt(pi,k).replace(/^etwas/,n<ZS_AB?'etwas':'Etwas'),in_=d=>d===1?'nächste Runde':`in ${d} Runden`,R=k!=='b'&&zsAb(pi)?{l:'Ein Hafen oder eine Landverbindung schließt den Ort an',z:''}:wareRat(pi,k==='b'?null:zsBedarf(pi,k)),rl=R.l.replace(/^Her/,'her');
   if(n<ZS_AB)return{t:`${T.dat} fehlt ${w}.`,l:`Unzufrieden ${in_(ZS_AB-n)}: ${rl}`,z:R.z,c:1,n};
   if(n<ZS_HANDELT)return{t:`${T.nom} ${k==='a'?'ist':'sind'} unzufrieden: ${w} fehlt.`,l:`${R.l}, sonst ${T.dann.replace(/^(\S+ \S+)/,`$1 ${in_(ZS_HANDELT-n)}`)}`,z:R.z,c:0,n};
   return{t:`${T.tat}: ${w} fehlt.`,l:`${T.folge}: ${rl}`,z:R.z,c:0,n};}

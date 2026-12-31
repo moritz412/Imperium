@@ -99,6 +99,8 @@ Abweichung vom Konzept: Geist braucht erst ab Stufe II Schreibstoff und Heer ers
 
 Gutes Weideland am Ort deckt Pferde.
 
+Seit 31.12.: Eine andere eigene Stadt mit Handwerk „Waffen“ ab Stufe II deckt Werkzeug, Waffen und Schießpulver im ganzen Reich (nicht den eigenen Bedarf, nicht während einer Belagerung). Kolonialwaren deckt auch ein Handelspartner, zu dem der Weg übers Meer führt. Grund: Ohne Umland, Erz oder Händler gab es sonst keinen Weg (`befund_wirtschaft.md`).
+
 ### Kraft und Mangel
 
 | Lage | Kraft |
@@ -360,7 +362,7 @@ Gilt für eigene Orte im freien Spiel, für jedes geführte Volk. KI, Geschichte
 | ab 6 | Bauern wandern ab (Bevölkerung −0,5 % und Wachstum −3 je Runde), Bürger streiken (Steuern der Stadt −10 %), Adel grollt (Ausheben dort 10 % teurer) |
 | wieder versorgt | sofort vorbei |
 
-Schwellen wie bisher (Nahrung unter 80 %, Stände unter 50 %). Im Lagebericht höchstens eine Karte je Runde, nur bei Neuem (Runde 1, 3, 6).
+Schwellen wie bisher (Nahrung unter 80 %, Stände unter 50 %). Der Adel zählt erst ab der Großstadt; vorher hat er keine Ansprüche (bis 31.12. galt jede gut versorgte Stadt als Mangel, −2 ohne Abhilfe). Im Lagebericht höchstens eine Karte je Runde, nur bei Neuem (Runde 1, 3, 6).
 Kein Posten kommt dazu; die früheren sofort wirkenden Posten sind durch die verzögerten ersetzt.
 
 ## Schritt 4: Alle Völker (v469, `VQ_ALLE`, AN)
