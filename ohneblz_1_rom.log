@@ -1,0 +1,19 @@
+1
+E1 rom 1 kuemmern: 32 Runden, Orte 75->79, Ordnung H13:8.1 O2:6.7 N64:6.6, Aufstände 0, Steuern 1068->3118, Gold 11697, 62 s, 899 ms/Runde
+   ! Kartenfigur M3_naphtha
+E1 rom 2 kuemmern: 32 Runden, Orte 75->75, Ordnung H15:6.7 O3:6.2 N57:5.9, Aufstände 0, Steuern 1072->3579, Gold 9584, 62 s, 739 ms/Runde
+E1 rom 3 kuemmern: 32 Runden, Orte 75->72, Ordnung H14:7.3 O3:6.0 N55:6.5, Aufstände 0, Steuern 1067->3528, Gold 9534, 60 s, 717 ms/Runde
+E1 rom 4 kuemmern: 32 Runden, Orte 75->75, Ordnung H14:7.2  N61:6.1, Aufstände 0, Steuern 1002->3370, Gold 7122, 62 s, 754 ms/Runde
+   ! Kartenfigur M3_naphtha
+E1 rom 5 kuemmern: 32 Runden, Orte 75->71, Ordnung H15:7.1 O4:6.4 N52:6.4, Aufstände 0, Steuern 1064->3550, Gold 11512, 61 s, 715 ms/Runde
+   ! Kartenfigur M3_naphtha
+E1 rom 6 kuemmern: 32 Runden, Orte 75->78, Ordnung H14:7.0 O2:5.7 N62:5.9, Aufstände 0, Steuern 1071->3247, Gold 11003, 62 s, 762 ms/Runde
+   ! Kartenfigur M3_naphtha
+E1 rom 7 kuemmern: 32 Runden, Orte 75->79, Ordnung H15:7.0 O2:5.9 N62:5.7, Aufstände 0, Steuern 1071->2987, Gold 10098, 63 s, 752 ms/Runde
+E1 rom 8 kuemmern: 32 Runden, Orte 75->78, Ordnung H15:8.1 O2:7.7 N61:6.9, Aufstände 0, Steuern 1069->3264, Gold 9641, 62 s, 785 ms/Runde
+   ! Kartenfigur M3_naphtha
+E1 rom 9 kuemmern: 32 Runden, Orte 75->76, Ordnung H13:8.4 O2:5.0 N61:6.9, Aufstände 0, Steuern 1068->3408, Gold 10852, 60 s, 707 ms/Runde
+E1 rom 10 kuemmern: 32 Runden, Orte 75->69, Ordnung H13:7.0 O2:5.5 N54:6.3, Aufstände 0, Steuern 1067->3508, Gold 11171, 64 s, 754 ms/Runde
+   ! Kartenfigur M3_naphtha
+fertig /tmp/bild_wirt_ohneblz_1_rom.jpg 623 s
+ENDE 0 nach 624 s

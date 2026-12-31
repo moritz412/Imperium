@@ -1,0 +1,13 @@
+PASS 60 Bedingungen zählbar, 20 Querverbindungen zwischen verschiedenen Bereichen  {"F":[],"Q":[],"n":60,"q":20,"sy":[]}
+PASS Abgewehrter Angriff beflügelt Festung oder Heer, 40 % leichter  {"start":[],"q":["defwin"],"id":["drill"],"cat":"mil","preis":[14,8],"zuFrueh":1,"dann":2,"ohneAnlass":0}
+PASS Mindestens sechs Runden Abstand, ohne Anlass keiner  {"start":[],"q":["defwin"],"id":["drill"],"cat":"mil","preis":[14,8],"zuFrueh":1,"dann":2,"ohneAnlass":0}
+   Anlässe ohne offenes Thema je Epoche (Rom am Anfang): {}
+PASS Gelehrte einer gefallenen Bibliotheksstadt fliehen zu genau einem Reich  {"wer":["numider"]}
+PASS Querverbindung macht 15 % leichter  [29,24]
+PASS Leiste zeigt zwei bis drei Wege zum nächsten Blitz, nichts überdeckt  {"k":[{"t":"Zwei Schlachten gewonnen 1 von 2 · Exerzieren","h":66},{"t":"Gold oder Silber im Reich Münzprägung","h":66},{"t":"Eine Belagerung gewinnen Opus caementicium","h":66}],"unten":-10,"raus":false,"m":1}
+PASS Querverbindung steht beim Thema
+PASS Moment mit Bild und Thema
+PASS Er vergeht von selbst
+PASS Keine Seitenfehler, keine Warnungen  
+BLITZ 10/10
+ENDE 0 nach 112 s

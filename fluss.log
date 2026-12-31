@@ -1,0 +1,44 @@
+   Nil 8 alwa meroe dongola faras assuan thebais memphis alexandria
+   Donau 8 suebi vindeliker pannonien aquincum triballer moesien getien dobrudscha
+   Rhein 7 raetien helvetier suebi treverer ubier eburonen sugambrer
+   Rhône 6 salasser helvetier sequaner allobroger vocontier massalia
+   Po 6 taurini ligurien insubrien cenomanen aemilia venetien
+   Loire 5 arverner bituriger carnuten piktonen armorika
+   Seine 4 mandubier parisier bellovaker kaleter
+   Elbe 4 boier hermionen langobarden_g nordalbingien
+   Weichsel 3 kotiner veneter_w gutonen
+   Dnjepr 4 smolensk neurer skythen olbia
+   Don 2 woronesch roxolanen
+   Wolga 5 waldai rostow wolgabulgaren sarmaten astrachan
+   Euphrat 7 melitene kommagene osroene dura samarra babylonien hira
+   Tigris 5 nisibis assyrien adiabene samarra babylonien
+   Ebro 4 kantabrer keltiberien belli ilerkavonen
+   Tajo 4 belli carpetaner vettonen lusitanien
+   Niger 4 mali_k timbuktu gao nupe
+   Indus 3 kaschmir multan sindh
+   Ganges 5 delhi awadh bihar kalkutta bengalen
+   Mississippi 2 illinois louisiana
+   Gelber Fluss 3 amdo henan shandong
+   Jangtse 4 yunnan hubei jiangxi jiangnan
+   Mekong 3 yunnan lanxang angkor
+   Irrawaddy 2 pagan pegu
+   Rechenzeit 0 ms (Testrechner)
+PASS Jeder Strom hat mindestens zwei Orte  []
+PASS Kein Strom verschlingt das Umland (höchstens 16 Orte)  []
+PASS Orte am Nil handeln miteinander  {"f":"ptolemaeer","n":3,"lage":{"fi":0,"n":2,"zu":null},"mul":1.032,"zu":{"fi":0,"n":0,"zu":40},"zuMul":1,"satz":"Krieg bei Memphis sperrt den Nil","auf":2,"paar":["thebais","memphis"],"marsch":{"ab":33,"auf":51,"land":[60,60]},"nach":true,"kette":2,"herr":"ptolemaeer"}
+PASS Ein Kriegsgegner am Ufer sperrt den Strom, Frieden öffnet ihn  Krieg bei Memphis sperrt den Nil
+PASS Flussab schneller als flussauf und an Land  {"ab":33,"auf":51,"land":[60,60]}
+PASS Nachschub und Versorgungskette am Strom, Herr des Nils erkannt  {"f":"ptolemaeer","n":3,"lage":{"fi":0,"n":2,"zu":null},"mul":1.032,"zu":{"fi":0,"n":0,"zu":40},"zuMul":1,"satz":"Krieg bei Memphis sperrt den Nil","auf":2,"paar":["thebais","memphis"],"marsch":{"ab":33,"auf":51,"land":[60,60]},"nach":true,"kette":2,"herr":"ptolemaeer"}
+PASS Epoche 0: Flusshandel macht insgesamt höchstens 5 % aus  {"alle":1,"spitze":[["massilia",6.4],["keltiberer",4.8],["boier",4.8],["arverner",4.1]],"ms":8}
+PASS Epoche 1: Flusshandel macht insgesamt höchstens 5 % aus  {"alle":1.3,"spitze":[["ptolemaeer",6.4],["boier",6.4],["germanen",6.4],["belger",4.7]],"ms":17}
+PASS Epoche 2: Flusshandel macht insgesamt höchstens 5 % aus  {"alle":1.5,"spitze":[["samniten",6.4],["aulac",6.4],["massilia",5.7],["jin_s",4.8]],"ms":21}
+PASS Epoche 3: Flusshandel macht insgesamt höchstens 5 % aus  {"alle":1.3,"spitze":[["arverner",6.4],["makedonien",5.8],["germanen",4.8],["chu",4.8]],"ms":59}
+PASS Epoche 4: Flusshandel macht insgesamt höchstens 5 % aus  {"alle":1.2,"spitze":[["samniten",6.4],["tarent",6.4],["mogul",6.4],["zimbabwe",6.4]],"ms":40}
+PASS Kähne fahren auf dem Po  {"n":64,"da":14,"s":[[874,1090,26],[46,112,17],[50,140,7]]}
+PASS Sie bewegen sich und bleiben auf dem gezeichneten Fluss  {"weg":0.13709628120270187,"ab":0.01756434046592894}
+PASS Kähne kosten höchstens einen Zeichenaufruf je Durchgang  {"ohne":130,"mit":131}
+PASS Stadtseite nennt den Strom in einem Satz  Handel mit 5 Orten, +0,6 Gold
+PASS Moment, wenn der Strom dir gehört
+PASS Keine Seitenfehler, keine Warnungen  
+FLUSS 17/17
+ENDE 0 nach 318 s
