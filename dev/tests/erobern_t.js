@@ -88,9 +88,9 @@ const R=[],ok=(n,c,i='')=>{R.push(!!c);console.log((c?'PASS ':'FAIL ')+n+(i!==''
       window.K=B;const O=eroOrte(B.reg).filter(i=>S.prov[i].owner===B.v&&i!==B.h);if(O[0]!=null){S.prov[O[0]].kind='burg';S.prov[O[0]].lvl=3;S.prov[O[0]].b.walls=2;S.armies=S.armies.filter(a=>!eroOrte(B.reg).includes(a.p));}
       if(!atWar(S.player,B.v))declareWar(S.player,B.v);closeModal();const nb=[...ADJ[B.h]].find(i=>isAct(i)&&!isSeaLink(i,B.h));K.nb=nb;S.prov[nb][OWN()]=S.player;const a=createArmy(S.player,nb,['sword','sword','sword','spear','cav','missile'],1);K.a=a.id;refreshOwnership();refresh();
       const c=CAP[B.h];setTheater(0);camTween=null;CAM.tx=c.x;CAM.tz=c.z+.4;CAM.d=d;clampCam();applyCam();return B;},[e,d]);
-    await auf(3);await p.evaluate(()=>{UI.army=K.a;UI.sel=null;UI.mode='move';UI.preview=K.h;const c=CAP[K.h];UI.previewPt={x:c.x,y:c.hd||0,z:c.z};refresh();});await ruhe(7);await bild('vorschau');
+    await auf(3);await p.evaluate(()=>{UI.army=K.a;UI.sel=null;UI.mode='move';UI.preview=K.h;const c=CAP[K.h];UI.previewPt={x:c.x,y:c.hd||0,z:c.z};refresh();});await ruhe(11);await bild('vorschau');
     await p.evaluate(()=>{UI.preview=null;UI.mode='army';orderMove(getArmy(K.a),K.h);});await ruhe();await bild('angriff');
-    await p.evaluate(()=>{closeModal();UI.army=null;UI.sel=null;UI.mode='idle';NIMM(S.player,K.h);S.capQ=[];refreshOwnership();refresh();});await ruhe(7);await bild('karte_besetzt');
+    await p.evaluate(()=>{closeModal();UI.army=null;UI.sel=null;UI.mode='idle';NIMM(S.player,K.h);S.capQ=[];refreshOwnership();refresh();});await p.evaluate(()=>{const x=S.ero.f[0];if(x){K.h0=K.h;K.h=x.pi;}});await ruhe(9);await bild('karte_besetzt');await p.evaluate(()=>{K.h=K.h0??K.h;});
     await ruhe(16);await bild('karte_fern');
     await p.evaluate(()=>{const d=dip(S.player,K.v);d.ws={[S.player]:70};d.warT=9;TI=null;openDiplomacy(K.v);TI.w={prv:[K.reg]};TI.auf='w';openDiplomacy(K.v);});await ruhe();await bild('tisch');
     await p.evaluate(()=>{try{SZ.weg();}catch(e){}closeModal();szRegion(K.reg);});await ruhe();await bild('provinz');
