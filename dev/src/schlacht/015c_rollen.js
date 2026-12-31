@@ -5,8 +5,8 @@
    ==================================================================================================== */
 const ROLLE={art:{reiter:8,fuss:2.5,weit:18,flucht:.3},   // Mutverlust je Sekunde der Kanoniere ohne Deckung im Nahkampf; Deckung: eigenes Fußvolk so nah (m); flucht: so wenig steckt ihre Flucht die Nachbarn an
   schuetz:{reiter:5},speer:{schwert:.7,hieb:1.35,stich:.8,flanke:.35},ross:{hieb:1.1,mut:1.2,stoss:.8,schuetz:.8},
-  reiter:{hieb:1,mut:5},ele:{speer:6,schwert:3,treffer:2},fern:{mut:[0,1,1,.3,0]},
-  zaeh:[.96,.84,.89,.89,1]};   // Mutverlust je Epoche im Feld: gleicht aus, dass Rollen schneller brechen (Dauer und Tote der Schlacht wie zuvor)
+  reiter:{hieb:1,mut:5},ele:{speer:6,schwert:3,treffer:2},fern:{mut:[0,1.3,1,.3,0]},
+  zaeh:[.93,.72,.8,.86,1]};   // Mutverlust je Epoche im Feld: gleicht aus, dass Rollen schneller brechen (Dauer und Tote der Schlacht wie zuvor)
 const rolleZaeh=u=>WA||u.art?1:ROLLE.zaeh[u.ein.epoche|0];
 /* 0 = leichte Reiter, 1 = schwere (aus der Kampagnenstärke der Reiterart) */
 const rossWucht=u=>{if(u.wucht==null){const V=u.ein.variante&&KAMP.VARIANTS[u.ein.variante];u.wucht=Math.max(0,Math.min(1,((V&&V.m.str||1)-.9)/.45));}return u.wucht;};
