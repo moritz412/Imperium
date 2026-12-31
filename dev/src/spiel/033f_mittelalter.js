@@ -47,7 +47,7 @@ const MA_ERSATZ={latein:['vm_iberisch_x1','hof_berater_orient','vm_griechisch_m1
  germanisch:['vm_keltisch_m1','vm_iberisch_x1','hof_berater_orient','vm_nordisch_x1','vm_germanisch_x1','vm_kaukasisch_m1']};
 const maKopf=(f,L)=>spFrei()&&L[bildCul(f)]||null;
 // Der Hof von Byzanz tagt im Marmorsaal, nicht unter Kreuzrittern in der gotischen Halle
-const maSaal=()=>byzMa(S.player)&&pkUrl('ev_thron_a1')||null;
+const maSaal=()=>byzMa(S.player)?'img/ev_thron_a1.webp':null;
 // Bildpakete früh holen, sonst zeigt das erste Öffnen von Stadt und Hof das Ersatzbild
 function maVorladen(){if(!spFrei()||!S||ep()!==2)return;setTimeout(()=>{try{const c=capitalOf(S.player);if(c!=null)stzBild(c);maSaal();}catch(e){}},1500);}
 // ---------- Nach einem Sprung von Jahrzehnten hat der neue Herrscher Frau und Kinder, sonst erlischt sein Haus mit ihm ----------

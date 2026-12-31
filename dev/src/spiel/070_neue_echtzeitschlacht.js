@@ -166,7 +166,7 @@ function eschStart(args){
     if(args.nacht)gel.nacht={von:playerAttacker?0:1};
     if(AF&&gel.lager){gel.lager.geraet=AF.geraet;gel.lager.wach=AF.wach;gel.nacht={von:playerAttacker?0:1,wach:AF.wach};}
     gel.wetter=wetterVon(ti);if(args.frei)freiGel(gel,args.frei,ti,playerAttacker);if(args.frei&&gel.mauer&&gel.mauer.sturm)gel.mauer.orte=1;if(!args.frei&&!HI&&!LG&&burgGeht(ti,gel,einheiten,playerAttacker)){gel.burg=burgAus(ti,gel,einheiten,playerAttacker);gel.typ='plain';gel.form=undefined;gel.kueste=false;if(gel.klima==='wueste')gel.klima='mittelmeer';}
-    if(gel.mauer||gel.burg)gel.volkbau=volkBauVon(S.prov[ti].owner,ti);   // dasselbe Wetter, das die Karte zeigt
+    if(gel.mauer||gel.burg){gel.volkbau=volkBauVon(S.prov[ti].owner,ti);if(ep()===2&&(S.prov[ti].cul==='griechisch'||S.prov[ti].owner!=='frei'&&facCul(S.prov[ti].owner)==='griechisch'))gel.wehrbau='byz';}   // dasselbe Wetter, das die Karte zeigt
     if(ty!=='mountain'&&!HI&&!args.frei){   // Fluss wie in der alten Schlacht: Provinz am Fluss (RIVER_PTS nahe der Hauptstadt / Angriff über einen Fluss), sonst 10 % Zufall
       const cap=CAP[ti],nearR=(cap&&RIVER_PTS.some(q=>Math.hypot(q[0]-cap.x,q[1]-cap.z)<0.9))||!!(ctx&&ctx.res&&ctx.res.river);
       if(nearR||((ti*977+(S.turn||0)*31)>>>0)%100<10){const fr=k=>((Math.sin((ti*131+(S.turn||0))*12.9898+k*78.233)*43758.5453)%1+1)%1;const li=-(40+fr(2)*70),re=40+fr(3)*70,br=roadLv(ti)>0||fr(4)<[.25,.3,.45,.6,.75][ep()]||0;gel.fluss=br?Object.assign({z:(fr(1)-.5)*12},fr(5)<.5?{fords:[li*1.1],bruecken:[re*.45]}:{fords:[re*1.1],bruecken:[li*.45]},{stil:flussBr(cul0,ti)}):{z:(fr(1)-.5)*12,fords:[li,re]};}

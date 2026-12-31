@@ -19,3 +19,5 @@ function maMalen(x,z,r){const pf=(f,...L)=>{x.beginPath();x.moveTo(L[0]*r,L[1]*r
   if(z==='doppelkreuz'){x.fillRect(-r*.11,-r*1.12,r*.22,r*2.24);x.fillRect(-r*.5,-r*.78,r,r*.2);x.fillRect(-r*.8,-r*.26,r*1.6,r*.22);return true;}
   if(z==='rabe'){x.beginPath();x.moveTo(-r*1.15,-r*.02);x.quadraticCurveTo(-r*.75,-r*.42,-r*.42,-r*.2);x.quadraticCurveTo(-r*.1,-r*.95,r*.72,-r*1.02);x.quadraticCurveTo(r*.52,-r*.72,r*.7,-r*.62);x.quadraticCurveTo(r*.42,-r*.42,r*.56,-r*.26);x.lineTo(r*1.18,r*.3);x.lineTo(r*.96,r*.36);x.lineTo(r*1.02,r*.54);x.lineTo(r*.42,r*.34);x.quadraticCurveTo(-r*.2,r*.5,-r*.5,r*.14);x.quadraticCurveTo(-r*.7,-r*.02,-r*1.15,-r*.02);x.fill();x.lineWidth=r*.09;pf(0,-.06,.3,-.12,.8);pf(0,.18,.32,.2,.8);return true;}
   return false;}
+/* Mauern in byzantinischer Bauweise: setzt die Kampagne (gel.wehrbau), auf der Testseite ?kultur=griechisch. Bild wie immer in WEHR (028) */
+function byzBau(){return typeof GEL!=='undefined'&&GEL&&GEL.wehrbau==='byz'||OPT.standalone&&new URLSearchParams(location.search).get('kultur')==='griechisch'?'byz':null;}
