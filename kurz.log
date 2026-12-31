@@ -1,0 +1,6 @@
+ABBRUCH page.evaluate: Error: kein Krieg
+    at eval (eval at evaluate (:290:30), <anonymous>:2:130)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /home/runner/work/Imperium/Imperium/dev/tests/ausfall_t.js:19:21
+ENDE 1 nach 37 s
