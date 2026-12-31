@@ -1,6 +1,6 @@
 /* ====================================================================================================
    Schere, Stein, Papier (31.12., Moritz: „einzelne Truppen wie Artillerie halten zu lange gegen Reiterei durch“).
-   Wer wen schlägt, steht in dev/docs/rollen.md; gemessen mit dev/tests/rollen_mess.js, geprüft mit rollen_t.js.
+   Wer wen schlägt, steht in dev/docs/rollen.md; gemessen mit dev/tests/rollen_mess.js, geprüft mit truppenrollen_t.js.
    Nur Feldschlacht: Im Sturm auf Stadt und Burg (WA) gilt alles wie bisher.
    ==================================================================================================== */
 const ROLLE={art:{reiter:8,fuss:2.5,weit:18,flucht:.3},   // Mutverlust je Sekunde der Kanoniere ohne Deckung im Nahkampf; Deckung: eigenes Fußvolk so nah (m); flucht: so wenig steckt ihre Flucht die Nachbarn an
