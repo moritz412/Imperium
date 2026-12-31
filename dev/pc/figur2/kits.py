@@ -518,6 +518,7 @@ def _(f):
 import welt   # Völker außerhalb Roms (26.12.)
 import volk2   # Sondertruppen mit eigener Figur (26.12.)
 import besondere   # seltene europäische Einheiten (28.12.)
+import spaetzeit   # Krieger der Völkerwanderung (31.12.)
 # ===== Fahnenträger (26.12.): Kleidung der jeweiligen Truppe, beide Hände am Feldzeichen; Stange und Tuch zeichnet der Schlachtkern (griff.py 'fahne') =====
 TRAEGER = {'F_rom': 'A1_hastatus', 'F_kelt': 'A6_keltisch', 'F_hell': 'A7_hellenistisch', 'F_frueh': 'M1_heerbann', 'F_hoch': 'M2_sergeant', 'F_orient': 'M3_ar_speer', 'F_ost': 'O1_cn_speer', 'F_afr': 'M4_af_speer', 'F_ind': 'S1_in_speer', 'F_nz': 'N1_musketier', 'F_nap': 'N2_linie', 'F_spaet': 'R1_speer', 'F_so': 'S2_so_speer', 'F_kr': 'O1_kr_speer', 'F_qing': 'O1_qing_speer'}
 def _traeger(q):
