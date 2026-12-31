@@ -1,0 +1,30 @@
+PASS Jede Provinz hat je Epoche einen gültigen Sitz (77 Provinzen)
+PASS Lesen verändert den Spielstand nicht
+PASS Eine Hauptstadt je offener Provinz  44/44
+PASS Rom und Karthago  latium karthago
+PASS Eigener Sitz: historisch, dann deine Wahl, beim Umzug keiner, fremder Sitz bleibt  {"rein":true,"zahl":44,"aktiv":44,"rom":"latium","karth":"karthago","an":true,"std":"kampanien","wahl":true,"umzug":null,"fremd":true}
+PASS Sichtbare Texte: „Ort“ und „Provinz“, keine „Region“ mehr  {"falsch":[],"ort":true,"prov":true}
+  Epoche 0 fern {"uEp":0,"ort":9,"zeichen":4,"reich":9,"prov":10,"hp":12,"hr":21,"marken":26,"reiche":34}
+PASS Epoche 0 fern: Provinznamen, von den Orten nur Hauptstädte  {"uEp":0,"ort":9,"zeichen":4,"reich":9,"prov":10,"hp":12,"hr":21,"marken":26,"reiche":34}
+  Epoche 0 nah {"uEp":0,"ort":20,"zeichen":2,"reich":3,"prov":0,"hp":12,"hr":21,"marken":26,"reiche":34}
+PASS Epoche 0 nah: Ortsnamen, keine Provinznamen, Reichshauptstadt deutlich größer  {"uEp":0,"ort":20,"zeichen":2,"reich":3,"prov":0,"hp":12,"hr":21,"marken":26,"reiche":34}
+  Epoche 1 fern {"uEp":1,"ort":3,"zeichen":4,"reich":3,"prov":9,"hp":12,"hr":21,"marken":28,"reiche":44}
+PASS Epoche 1 fern: Provinznamen, von den Orten nur Hauptstädte  {"uEp":1,"ort":3,"zeichen":4,"reich":3,"prov":9,"hp":12,"hr":21,"marken":28,"reiche":44}
+  Epoche 1 nah {"uEp":1,"ort":20,"zeichen":1,"reich":1,"prov":0,"hp":12,"hr":21,"marken":28,"reiche":44}
+PASS Epoche 1 nah: Ortsnamen, keine Provinznamen, Reichshauptstadt deutlich größer  {"uEp":1,"ort":20,"zeichen":1,"reich":1,"prov":0,"hp":12,"hr":21,"marken":28,"reiche":44}
+  Epoche 2 fern {"uEp":2,"ort":11,"zeichen":1,"reich":11,"prov":9,"hp":12,"hr":21,"marken":26,"reiche":62}
+PASS Epoche 2 fern: Provinznamen, von den Orten nur Hauptstädte  {"uEp":2,"ort":11,"zeichen":1,"reich":11,"prov":9,"hp":12,"hr":21,"marken":26,"reiche":62}
+  Epoche 2 nah {"uEp":2,"ort":20,"zeichen":0,"reich":4,"prov":0,"hp":0,"hr":21,"marken":26,"reiche":62}
+PASS Epoche 2 nah: Ortsnamen, keine Provinznamen, Reichshauptstadt deutlich größer  {"uEp":2,"ort":20,"zeichen":0,"reich":4,"prov":0,"hp":0,"hr":21,"marken":26,"reiche":62}
+  Epoche 3 fern {"uEp":3,"ort":9,"zeichen":3,"reich":9,"prov":8,"hp":12,"hr":21,"marken":36,"reiche":80}
+PASS Epoche 3 fern: Provinznamen, von den Orten nur Hauptstädte  {"uEp":3,"ort":9,"zeichen":3,"reich":9,"prov":8,"hp":12,"hr":21,"marken":36,"reiche":80}
+  Epoche 3 nah {"uEp":3,"ort":20,"zeichen":1,"reich":3,"prov":0,"hp":12,"hr":21,"marken":36,"reiche":80}
+PASS Epoche 3 nah: Ortsnamen, keine Provinznamen, Reichshauptstadt deutlich größer  {"uEp":3,"ort":20,"zeichen":1,"reich":3,"prov":0,"hp":12,"hr":21,"marken":36,"reiche":80}
+  Epoche 4 fern {"uEp":4,"ort":10,"zeichen":2,"reich":10,"prov":7,"hp":12,"hr":21,"marken":37,"reiche":74}
+PASS Epoche 4 fern: Provinznamen, von den Orten nur Hauptstädte  {"uEp":4,"ort":10,"zeichen":2,"reich":10,"prov":7,"hp":12,"hr":21,"marken":37,"reiche":74}
+  Epoche 4 nah {"uEp":4,"ort":20,"zeichen":1,"reich":6,"prov":0,"hp":12,"hr":21,"marken":37,"reiche":74}
+PASS Epoche 4 nah: Ortsnamen, keine Provinznamen, Reichshauptstadt deutlich größer  {"uEp":4,"ort":20,"zeichen":1,"reich":6,"prov":0,"hp":12,"hr":21,"marken":37,"reiche":74}
+PASS Nah sind in den Epochen auch einfache Provinzhauptstadt-Zeichen zu sehen  5
+PASS Keine Seiten-/Konsolenfehler
+PROVINZ 18/18
+ENDE 0 nach 799 s
