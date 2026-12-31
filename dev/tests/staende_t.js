@@ -39,7 +39,7 @@ const BD = process.argv[2] || null; let ok = 0, n = 0; const t = (a, b, c) => { 
 
   // ---- 31.12.: Adel ohne Ansprüche, Abhilfe im Satz, zweiter Weg für Werkzeug ----
   const w = await p.evaluate(() => {
-    newGame('rom'); S.turn = 6; loadGame(S); closeModal(); document.querySelector('#start').hidden = true; const pi = window.__pi = capitalOf('rom'), P = S.prov[pi], F = S.fac.rom, o = {}; F.gold = 3000;
+    newGame('rom'); S.turn = 6; loadGame(S); closeModal(); document.querySelector('#start').hidden = true; const pi = window.__pi = capitalOf('rom'), P = S.prov[pi], F = S.fac.rom, o = {}; F.gold = 3000; F.eco = F.eco || { foodR: 1, prod: {}, use: {} };
     P.lvl = 3; P.sh = { c: .38, n: .07 }; P.sup = { c: 1, n: 0, k: 1, s: .95, by: { food: 1 } }; P.zs = null; for (let i = 0; i < 4; i++) zsRunde(); o.stadt = [P.zs.a, orderParts(pi).some(q => / unzufrieden/.test(q[0]))];
     P.lvl = 4; for (let i = 0; i < 4; i++) zsRunde(); o.gross = [P.zs.a, orderParts(pi).some(q => / unzufrieden/.test(q[0]))]; P.zs = null; P.sh = { c: .38, n: 0 };
     const satz = () => stadtProblem(pi); addMod('rom', 'order', -20, 6, 'Thronfolgekrise'); o.krise = satz(); P.fest = S.turn + 3; P.festCd = S.turn + 8; o.krise2 = satz(); P.fest = 0; P.festCd = S.turn + 5; F.gold = 0; F.taxRate = 'low'; S.armies.forEach(a => { if (a.f === 'rom') a.p = pi; }); o.nichts = satz(); S.mods = []; P.festCd = 0; F.gold = 3000; F.taxRate = 'normal';
