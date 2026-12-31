@@ -1,0 +1,112 @@
+[71] Antike {"runde":33,"jahr":336,"herr":"Marcus 43","haus":"Aemilier","orte":17,"titel":"Konsul von Süditalien","aemter":"Quästor, Legat, Hofgelehrter, Architekt, Diplomat, Heermeister, Prokonsul"}
+[122] Bild a weit
+[141] Bild a nah
+[167] Bild a hof
+[181] Bild a fam
+[196] Bild a amt
+[210] Bild a stadt
+[226] Bild a ort
+[240] Bild a heer
+[252] Bild a reg
+[275]   [wechsel 1] Das Zeitalter der Antike endet Die Zeit der Eroberer Grenzsteine wanderten, und fremde Könige lernten das Knien. 1 große Stadt 2 → 17 Orte 20 Künste erforscht Die neue Zeit beginnt Unter den Mächten der Welt 5. von 30 1. Seleukidenreich 18 Orte 2. Ptolemäerreich 14 Orte 3. Karthago 10 Orte 5. Rom 17 Orte ✕
+      » Die neue Zeit beginnt | ✕
+[291]   [wechsel 2] 400 n. Chr. · 53 Jahre später Völkerwanderung Völker sind in Bewegung: Grenzen zu halten ist jetzt wichtiger als Prunk. Völker in Bewegung Es drohen wandernde Völker, unruhige Föderaten und Invasionen. Was jetzt hilft Kornspeicher puffern schlechte Ernten, Grenzbefestigungen bremsen Plünderer. 6 Runden Schonfrist 18 Einheiten und 17 Bauten aus alter Zeit. Umrüsten kostet jetzt die Hälfte. Ein neuer Herrscher Olybrius aus dem Haus der Anicier folgt auf Marcus. In Ämtern, Provinzen und Heeren stehen Nachfolger. Wohin entwickelt sich dein Volk? Rom Ein ungeteiltes Reich unter deinem Kaiser. Name und Farbe bleiben. Weströmisches Reich Das alte Herz des Imperiums, bedrängt an allen Grenzen. Ostgo
+      » Rom Ein ungeteiltes Reich unter deinem Kaiser. Nam | Weströmisches Reich Das alte Herz des Imperiums, b | Ostgoten Ein Gotenreich, das Italien und den Balka | Alles, was sich geändert hat | ✕
+[304]   [wechsel 3] Epochenwechsel · Glaube Christentum erfasst dein Reich Die Glaubenswelle des neuen Zeitalters hat Latium und 76 % deiner Orte erfasst. Dort gilt jetzt: Christentum. Dein Staatsglaube ist bisher: Götter Roms und Griechenlands. Dem neuen Glauben folgen Staatsglaube wird Christentum. Ordnung −1 für 4 Runden, während sich Kirche und Hof umstellen. Beim bisherigen Glauben bleiben Staatsglaube bleibt Götter Roms und Griechenlands, die Hauptstadt kehrt zu ihm zurück. Ordnung −1 für 8 Runden durch den Glaubensstreit. Die übrigen Orte bleiben beim neuen Glauben.
+      » ✕ | Dem neuen Glauben folgen Staatsglaube wird Christe | Beim bisherigen Glauben bleiben Staatsglaube bleib
+[316]   [wechsel 4] Epochenwechsel · Entscheidung Die Grenzen brennen Ganze Völker sind unterwegs. Sie suchen Land und Beute, und manche bitten um Aufnahme. Der Herrscher muss entscheiden, wie das Reich dieser Zeit begegnet. Was bleibt Vermächtnis Wachsendes Volk · Wachstum +0,2 % dauerhaft Vermächtnis Meister der Belagerung · Angriff +3 % dauerhaft Vermächtnis Großreich · Steuern +5 % dauerhaft Die Grenzen schließen Garnison +30 %, Steuern −5 % für 40 Runden Föderaten aufnehmen Sofort ein Heer aus vier Einheiten an der Grenze, Ordnung −1 für 20 Runden Das Reich gliedern Ordnung +1, Steuern −5 % für 40 Runden
+      » ✕ | Die Grenzen schließen Garnison +30 %, Steuern −5 % | Föderaten aufnehmen Sofort ein Heer aus vier Einhe | Das Reich gliedern Ordnung +1, Steuern −5 % für 40
+[327]   [wechsel 5] Epochenwechsel · Reform Eine Reform für Rom Jede Zeit verlangt eine neue Ordnung. Wähle eine Reform; sie wirkt bis zum Ende des Spiels. Die anderen kannst du später im Reich für 750 Gold nachholen. Gefolgschaftsrecht Angriff +6 %, dauerhaft Föderatenverträge Garnison +15 %, dauerhaft Klosterschulen Forschung +8 %, dauerhaft
+      » ✕ | Gefolgschaftsrecht Angriff +6 %, dauerhaft | Föderatenverträge Garnison +15 %, dauerhaft | Klosterschulen Forschung +8 %, dauerhaft
+[341]   [wechsel 6] ✕ ERZFEIND Mauren Fürstin von Africa · Tiziri, 31 Jahre Dein Erzfeind: Mauren. Eine alte Rivalität: Mauren und Rom kämpfen um dieselbe Vorherrschaft. Tiziri wird dir keinen Frieden gönnen. Seine Lage findest du unter Reich bei den Mächten. Erzfeind ansehen Weiter
+      » ✕ | Erzfeind ansehen | Weiter
+[354]   [wechsel 7] Ereignis Das Kind mit dem Siegelring 400 n. Chr. An der Grenze zu den Vandalen soll Ruhe sein. Als Pfand kommt Antandros, neun Jahre alt, ein Sohn des Hauses. Er steht allein im Hof und hält sein Pferd selbst. Ihn mit deinen Kindern erziehen 12 Runden Nichtangriffspakt mit den Vandalen, Kultur +15 · 70 Gold Ihn unter Wache halten 12 Runden Nichtangriffspakt mit den Vandalen, Ordnung +1 für 8 Runden, Beziehung zu den Vandalen −4 Ihn nach Hause schicken Beziehung zu den Vandalen +14, Ordnung −0,5 für 6 Runden
+      » Ihn mit deinen Kindern erziehen 12 Runden Nichtang | Ihn unter Wache halten 12 Runden Nichtangriffspakt | Ihn nach Hause schicken Beziehung zu den Vandalen 
+[375] Nach dem Wechsel {
+ "ep": 1,
+ "jahr": 400,
+ "volk": "Rom",
+ "titel": "Augustus des Römischen Reichs",
+ "staat": "Kaiserreich unter dem Augustus",
+ "herr": "Olybrius 41",
+ "haus": "Haus der Anicier",
+ "fam": [],
+ "hof": [
+  "Magister Militum Flavius Marcellinus",
+  "Quaestor Sacri Palatii Aelius Agricola",
+  "Curator Operum Iulius Rutilius",
+  "Praefectus Urbi Petronius Rutilius"
+ ],
+ "hofN": 4,
+ "hofV": 4,
+ "gov": [
+  "Claudius Asterius",
+  "Claudius Paulinus",
+  "Caecina Symmachus"
+ ],
+ "govAlt": 0,
+ "passt": true,
+ "altHaus": [
+  "Aksum: Haus des Zoskales"
+ ],
+ "kapitel": "Ein Reich, viele Grenzen – Von Roma aus regiert der Kaiser 17 Orte. An den Grenzen warten ganze Völker mit Wagen, Kindern und Vieh. Sie suchen Land. Das Reich kann sie abweisen, oder es kann sie brauchen.",
+ "ki": [
+  "Fürstin der Gepiden Austrigusa, Haus des Ardarich",
+  "Fürstin der Vandalen Damira, Haus der Hasdingen",
+  "Fürstin von Africa Tiziri, Haus des Masuna",
+  "Fürst der Franken Theuderich, Haus der Merowinger",
+  "Fürst der Burgunder Ariarich, Haus des Gundowech",
+  "Augustus im Osten Justinian, Haus der Theodosianer",
+  "Archon der Hellenischen Liga Philippos, Haus des Herakleios",
+  "Häuptling der Balten Videvut, Haus des Videvut",
+  "Herzogin von Osthispanien Rodogund, Haus des Maldras",
+  "Dux der Etrusker Antonia, Haus der Tarquinier",
+  "Archon von Sparta Ariston, Haus der Agiaden",
+  "Fürst des Östlichen Kleinasiens Tigranes, Haus Mamikonjan",
+  "Schahanschah von Syrien und Mesopotamien Sukhra, Haus Suren",
+  "Knjas des Westlichen Kleinasiens Daurentios, Haus des Boz"
+ ]
+}
+[375] PASS Epoche 1 erreicht
+[375] FAIL Fenster beim Wechsel: 3 bis 6  7
+[375] PASS Herrscher ist Augustus  Augustus des Römischen Reichs
+[375] PASS Herrschername spätrömisch  Olybrius 41, Haus der Anicier
+[375] PASS Hofämter bleiben besetzt  ["Magister Militum Flavius Marcellinus","Quaestor Sacri Palatii Aelius Agricola","Curator Operum Iulius Rutilius","Praefectus Urbi Petronius Rutilius"]
+[375] PASS Statthalter sind Nachfolger  ["Claudius Asterius","Claudius Paulinus","Caecina Symmachus"]
+[375] FAIL Kein Computerreich mit Haus der Antike  ["Aksum: Haus des Zoskales"]
+[380]   [kapitel_b 1] Geschichte · Neues Kapitel 🔊 Vorlesen automatisch Ein Reich, viele Grenzen 400 n. Chr. Von Roma aus regiert der Kaiser 17 Orte. An den Grenzen warten ganze Völker mit Wagen, Kindern und Vieh. Sie suchen Land. Das Reich kann sie abweisen, oder es kann sie brauchen. Erster Schritt: Die Mauern Roms. Lange hat sich Rom auf seine Legionen verlassen. Jetzt ziehen Maurer einen Ring um die ganze Stadt, mit Toren und Türmen. Baue die Mauern aus. Ziel: Wehrmauer I in Latium. Belohnung: +165 Gold, Ordnung +1 für 10 Runden. Weiter 3 Schritte, am Ende eine Entscheidung
+      » 🔊 Vorlesen | Weiter 3 Schritte, am Ende eine Entscheidung
+[403]   [kapitel_b 2] Mission oder Zwang Der Glaube in Aemilia 400 n. Chr. · Aemilia Die Menschen in Aemilia hängen einem anderen Glauben an. Wie soll mit ihnen verfahren werden? Die Taufe erzwingen Sofort dein Glaube, Unruhe +4 Mönche schicken Bekehrung +12,5 % je Runde für 8 Runden, zusätzlich zur normalen Rate: in höchstens 8 Runden friedlich dein Glaube Ihren Glauben dulden Nichts ändert sich, Unruhe −1
+      » Die Taufe erzwingen Sofort dein Glaube, Unruhe +4 | Mönche schicken Bekehrung +12,5 % je Runde für 8 R | Ihren Glauben dulden Nichts ändert sich, Unruhe −1
+[420]   [kapitel_b 3] Koalition Koalition gegen Rom 400 n. Chr. Gepiden, Etrusker, Mauren fürchten deine Macht und schließen sich zusammen. Bedrohung 42: Größe des Reichs 5, Eroberungen der letzten 30 Runden 31, Übermacht in der Gegend 6. Greifst du ein Mitglied an, stehen ihm alle anderen bei. Die Koalition löst sich auf, wenn deine Bedrohung länger unter 22 liegt, spätestens nach 40 Runden. Die Übersicht findest du oben in der Hinweisleiste. Verstanden Einzelne Mitglieder lassen sich in der Diplomatie mit Gold herauslösen.
+      » Verstanden Einzelne Mitglieder lassen sich in der 
+[433]   [kapitel_b 4] Krise der Epoche, Nachspiel Der Bürgerkrieg: überstanden 400 n. Chr. Der Aufstand ist beigelegt. Man grüßt sich wieder, aber man setzt sich nicht an denselben Tisch. Was bleibt: Ruf +2. Aufbauen Unruhe −2 und Bevölkerung +4 % in Asculum, Ordnung +0,5 für 12 Runden · 121 Gold Die Kasse schonen Steuern +6 % für 10 Runden, Ordnung −1 für 6 Runden
+      » Aufbauen Unruhe −2 und Bevölkerung +4 % in Asculum | Die Kasse schonen Steuern +6 % für 10 Runden, Ordn
+[447]   [kapitel_b 5] ✕ Eine Gesandtschaft Gepiden · Beziehung −36 Gepiden schlägt ein Bündnis vor. Verbündete verteidigen sich gegenseitig. Lage Direkter Nachbar · Hauptstadt Mediolanum Größe 8 Orte · deutlich schwächer Kriege keine Bündnisse Franken, Oströmisches Reich Handel kein Abkommen Auf Karte zeigen Verhandeln Ablehnen Annehmen
+      » ✕ | Auf Karte zeigen | Verhandeln | Ablehnen | Annehmen
+[459]   [kapitel_b 6] ✕ Eine Gesandtschaft Vandalen · Beziehung +39 Vandalen schlägt einen Glaubensbund vor (Christentum). Beziehung +6. Wird einer von euch angegriffen, kann er den anderen um Goldhilfe bitten. Lage 3 Orte entfernt · Hauptstadt Syrakus Größe 1 Orte · deutlich schwächer Kriege Mauren Bündnisse Hellenische Liga Handel kein Abkommen Ein Bündnis kann dich in den Krieg gegen die Mauren ziehen. Auf Karte zeigen Verhandeln Ablehnen Annehmen
+      » ✕ | Auf Karte zeigen | Verhandeln | Ablehnen | Annehmen
+[488] Bild b weit
+[506] Bild b nah
+[522] Bild b hof
+[538] Bild b fam
+[553] Bild b amt
+[568] Bild b stadt
+[580] Bild b ort
+[592] Bild b heer
+[604] Bild b reg
+[609]   [runde2 1] ✕ Der Sturm der Hunnen Kunde aus der Ferne Reiterheere aus der Steppe überrennen die Grenzvölker. Wer sich ihnen in den Weg stellt, muss stark sein. Auf der Karte siehst du, wo der Sturm steht. Tippe ihn an, wenn du dich vorbereiten willst. Weiter
+      » ✕ | Weiter
+[625]   [runde2 2] ✕ Die Völker am Grenzfluss Vorzeichen Ausbruch Nachspiel Der Winter hat den Fluss zugefroren. Am anderen Ufer brennen mehr Feuer, als dort Menschen wohnen. Noch etwa 8 Runden. Sie werden Potentia, Bononia und Olbia heimsuchen, Ort für Ort. Ein Ort hält stand, wenn Garnison, Mauern und Heer zusammen stark genug sind. Eine schwache Garnison allein reicht nicht. Die Grenze befestigen Potentia, Bononia und Olbia: je 6 Mann mehr Garnison, sofort. Palisaden und Wachtürme machen die Orte bei Überfällen um ein Viertel stärker · 150 Gold Ihre Anführer bezahlen Zwei Überfälle weniger, und die Scharen sind schwächer. Dafür spricht sich herum, dass du zahlst: Ordnung −0,5 für 10 Runden · 110 Gold Die La
+      » ✕ | Die Grenze befestigen Potentia, Bononia und Olbia: | Ihre Anführer bezahlen Zwei Überfälle weniger, und | Die Landwehr aufbieten Beim Ausbruch steht ein Hee | Auf der Karte zeigen | Weiter
+[642]   [runde2 3] ✕ Die Völker am Grenzfluss Vorzeichen Ausbruch Nachspiel Der Winter hat den Fluss zugefroren. Am anderen Ufer brennen mehr Feuer, als dort Menschen wohnen. Noch etwa 8 Runden. Sie werden Potentia, Bononia und Olbia heimsuchen, Ort für Ort. Ein Ort hält stand, wenn Garnison, Mauern und Heer zusammen stark genug sind. Eine schwache Garnison allein reicht nicht. Die Grenze befestigen Ist vorbereitet. Ihre Anführer bezahlen Zwei Überfälle weniger, und die Scharen sind schwächer. Dafür spricht sich herum, dass du zahlst: Ordnung −0,5 für 10 Runden · 110 Gold Die Landwehr aufbieten Beim Ausbruch steht ein Heer aus 4 Einheiten in Potentia. Dafür fehlen 5 % der Bevölkerung im bedrohten Land auf den 
+      » ✕ | Ihre Anführer bezahlen Zwei Überfälle weniger, und | Die Landwehr aufbieten Beim Ausbruch steht ein Hee | Auf der Karte zeigen | Weiter
+[660]   [runde2 4] ✕ Die Völker am Grenzfluss Vorzeichen Ausbruch Nachspiel Der Winter hat den Fluss zugefroren. Am anderen Ufer brennen mehr Feuer, als dort Menschen wohnen. Noch etwa 8 Runden. Sie werden Potentia, Bononia und Olbia heimsuchen, Ort für Ort. Ein Ort hält stand, wenn Garnison, Mauern und Heer zusammen stark genug sind. Eine schwache Garnison allein reicht nicht. Die Grenze befestigen Ist vorbereitet. Ihre Anführer bezahlen Ist vorbereitet. Auf der Karte zeigen Weiter
+      » ✕ | Auf der Karte zeigen | Weiter
+[692]   [runde3 1] Was soll diese Zeit bringen? Eine Ambition für das Zeitalter der Völkerwanderung. Gelingt sie, bleibt der Titel für immer. Neues Land Halte am Ende 9 Orte mehr als heute (26). Landnehmer Angriff +3 %, dauerhaft Das soll es sein Vorsprung des Wissens Erforsche 20 Künste dieses Zeitalters. Hüter der Schriften Forschung +4 %, dauerhaft Das soll es sein Netz der Händler Halte 13 Runden lang 2 Handelsabkommen zugleich. Herr der Karawanen Handel +5 %, dauerhaft Das soll es sein Ohne Ambition weiter ✕
+      » Das soll es sein | Das soll es sein | Das soll es sein | Ohne Ambition weiter | ✕
+[712]   [runde3 2] ✕ Eine Gesandtschaft Oströmisches Reich · Beziehung +24 Oströmisches Reich schlägt einen Glaubensbund vor (Christentum). Beziehung +6. Wird einer von euch angegriffen, kann er den anderen um Goldhilfe bitten. Lage Direkter Nachbar · Hauptstadt Nikopolis Größe 11 Orte · etwa gleich stark Kriege Armenien, Nordleute Bündnisse Gepiden, Wenden Handel kein Abkommen Ein Bündnis kann dich in den Krieg gegen Armenien, Nordleute ziehen. Auf Karte zeigen Verhandeln Ablehnen Annehmen
+      » ✕ | Auf Karte zeigen | Verhandeln | Ablehnen | Annehmen
+[740] PASS Keine Warnungen  []
+[740] 6 von 8 bestanden
+ENDE 1 nach 744 s
