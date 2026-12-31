@@ -1,0 +1,26 @@
+PASS schanze lädt, Verteidiger im Lager  {"typ":"schanze","segs":44,"items":65,"bild":{"inst":167,"netze":13,"dreiecke":17851,"flammen":18},"drin":8,"n":8}
+PASS schanze: niemand geht durch ein heiles Werk
+PASS schanze: keine Truppe hängt  []
+PASS schanze: Sturm kommt zum Kampf  {"verl":[126,74],"stand":{"seite":1,"typ":"schanze","breschen":0,"zelte":0,"stuecke":0},"phase":"ende","sek":331,"erg":"niederlage"}
+PASS redoute lädt, Verteidiger im Lager  {"typ":"redoute","segs":33,"items":71,"bild":{"inst":140,"netze":13,"dreiecke":14986,"flammen":18},"drin":8,"n":8}
+PASS redoute: niemand geht durch ein heiles Werk
+PASS redoute: keine Truppe hängt  []
+PASS redoute: Sturm kommt zum Kampf  {"verl":[124,123],"stand":{"seite":1,"typ":"redoute","breschen":3,"zelte":0,"stuecke":0},"phase":"ende","sek":502,"erg":"niederlage"}
+PASS Wall hält auf, durch Tor oder Bresche ans Ziel  {"durch":0,"bsp":null,"vor":0.1,"heil":0,"breschen":3,"ende":13.4,"rest":0.6,"a":0,"d":7}
+PASS Tor lässt die eigene Seite durch und bleibt heil  {"durch":0,"rest":0.7,"breschen":0}
+PASS Reiter nur durch Lücken, nicht über den Wall  {"durch":0,"bsp":null,"rest":17.6,"z":4.2}
+PASS Zelte fangen Feuer  {"an":3,"zelte":21}
+PASS Zelte brennen nieder  {"seite":1,"typ":"wagenburg","breschen":0,"zelte":6,"stuecke":0}
+PASS Angreifer im Lager legen Feuer  {"st":7}
+PASS Verteidiger sieht „Schanzen“
+PASS Auswahl in einer Spalte  3
+PASS Drei Stücke gesetzt  3
+PASS Ein viertes geht nicht
+PASS Antippen nimmt zurück  2
+PASS Feldschlacht mit Befestigung läuft, niemand geht hindurch  {"durch":0,"stand":{"seite":0,"typ":null,"breschen":0,"zelte":0,"stuecke":2},"verl":[90,167],"knopf":true}
+PASS Computer als Verteidiger setzt ein bis zwei Stücke  {"n":[["pfaehle",1],["verhau",1]],"knopf":true}
+PASS Alle neun Stücke bauen  9
+PASS Lagerschlacht aus der Kampagne hat ein echtes Lager  {"typ":"castrum","segs":80,"bild":{"inst":145,"netze":11,"dreiecke":24231,"flammen":18}}
+PASS keine Fehler  []
+24/24
+ENDE 0 nach 879 s
