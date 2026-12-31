@@ -8,7 +8,8 @@ const TON=(()=>{
   const SFX={klirren:8,schild:6,schildstoss:4,treffer:6,tod:6,speer:4,ruestung:4,kriegsgeschrei:4,horn:4,sieg_jubel:2,marsch:2,sturm:2,kampflaerm_nah:3,kampflaerm_fern:2,wind:2,wiese:1,wald:1,wueste:1,kueste:1,fluss:1,regen:1,pfeil:4,pfeil_treffer:4,schleuder:3,wurf:3,muskete:5,kanone:3,
     hufe_galopp:2,hufe_trab:1,wiehern:4,reiter_aufprall:3,pferd_tod:2,elefant_trompete:4,elefant_schritte:1,elefant_panik:2,elefant_tod:2,feldherr_ruf:3,anfeuern_jubel:2,flucht:1,
     ramme:3,mauer_treffer:3,mauer_sturz:2,tor_bruch:1,leiter:2,katapult:2,feuer:1,glocke:1,gong:1,trommel_marsch:1,trommel_krieg:1,donner:2,
-    koerperfall:8,aufprall_linie:4,schild_dumpf:6,schritt_nah:6,gedraenge_tief:3,masse_fern:2,huf_donner:3,aechz:8,ruf_nah:6};   // Koerper- und Nahschicht (23.12.): dev/pc/ton_nah.py   // Sturm, Trommeln, Donner (22.12.): gerechnet mit dev/pc/ton_sturm.py   // Reiterei (30.10.): Dateien entstehen am PC, fehlende werden still übergangen
+    koerperfall:8,aufprall_linie:4,schild_dumpf:6,schritt_nah:6,gedraenge_tief:3,masse_fern:2,huf_donner:3,aechz:8,ruf_nah:6};
+  const RUFN=['rede','rede2','schilde','pfeile','links','rechts','stand','weicht','vor','angriff','tor','bresche','brechen','zurueck','sieg','gebruell'];for(const r of RUFN)SFX['rf_'+r]=2;   // Rufe der Offiziere (31.12.), wann: 025w_rufe.js   // Koerper- und Nahschicht (23.12.): dev/pc/ton_nah.py   // Sturm, Trommeln, Donner (22.12.): gerechnet mit dev/pc/ton_sturm.py   // Reiterei (30.10.): Dateien entstehen am PC, fehlende werden still übergangen
   /* Musik nach der Kultur der Spielerseite (31.10.): Aufmarsch- und Kampfstück des eigenen Volkes, sonst die allgemeinen Stücke */
   const KMUS={latein:'rom',griechisch:'hellen',punisch:'karthago',berber:'karthago',iberisch:'karthago',aegyptisch:'karthago',semitisch:'karthago',keltisch:'kelt',germanisch:'kelt'};
   let KULT='rom';
@@ -29,6 +30,7 @@ const TON=(()=>{
     kriegsgeschrei:{a:'kriegsgeschrei',v:.6,t:6,w:140},feldherr_ruf:{a:'feldherr_ruf',v:.9,t:4,w:220},anfeuern:{a:'anfeuern_jubel',v:.9,t:4,w:220},flucht:{a:'flucht',v:.6,t:4,w:160},
     aufprall:{a:'reiter_aufprall',v:.8,t:.18,w:110},wiehern:{a:'wiehern',v:.5,t:5,w:120},pferd_tod:{a:'pferd_tod',v:.55,t:1.8},trompeten:{a:'elefant_trompete',v:.7,t:3.5,w:260},elefant_panik:{a:'elefant_panik',v:.8,t:2.5,w:220},elefant_tod:{a:'elefant_tod',v:.75,t:2},horn:{a:'horn',v:1,t:4,w:400},
     ramme:{a:'ramme',v:1,t:.7,w:260},mauer_treffer:{a:'mauer_treffer',v:.9,t:.25,w:320},mauer_sturz:{a:'mauer_sturz',v:1,t:1.5,w:600},tor_bruch:{a:'tor_bruch',v:1,t:1.5,w:500},leiter:{a:'leiter',v:.8,t:.6,w:180},katapult:{a:'katapult',v:.75,t:.12,w:220},glocke:{a:'glocke',v:.42,t:20,w:900},gong:{a:'gong',v:.5,t:20,w:900},donner:{a:'donner',v:.55,t:9,w:1e5},sieg_jubel:{a:'sieg_jubel',v:1,t:5,w:1e5},jubel_klein:{a:'anfeuern_jubel',v:.45,t:7,w:130}};
+  for(const r of RUFN)EV['rf_'+r]={a:'rf_'+r,v:/rede/.test(r)?1:.85,t:3,w:1e5};
   for(const k in EV)EV[k].l=-1e9;
   /* Ladeliste: Musik (je Stück zuerst Fassung a, sonst b; höchstens MAXM Stück im Speicher) und Geräusche; Reihenfolge = Wichtigkeit */
   const LISTE=[];
@@ -42,8 +44,9 @@ const TON=(()=>{
   {const m=GEL&&GEL.mauer,ep0=m?m.ep:0,st=m&&m.stil||'',B=!!(m&&(m.sturm||m.schaden>.1));for(const a of['ramme','mauer_treffer','mauer_sturz','tor_bruch','leiter'])KLB[a]=!!(m&&m.sturm);KLB.feuer=B;
     KLB.gong=!!(m&&m.sturm&&/^ostasien|suedost/.test(st));KLB.glocke=!!(m&&m.sturm&&!st&&m.art==='stein'&&ep0>=1&&ep0<=3);}
   const VORN={ramme:1,leiter:1,tor_bruch:1,mauer_sturz:1,mauer_treffer:1,feuer:1,glocke:1,gong:1};   // im Sturm zuerst, sonst gar nicht geladen
-  for(const a of Object.keys(SFX).sort((x,y)=>(VORN[y]||0)-(VORN[x]||0)))for(let n=1;n<=SFX[a];n++)if((!(a in KLB)||KLB[a])&&!SFX_FEHLT['s_'+a+'_'+n])LISTE.push({alt:['s_'+a+'_'+n],id:null,art:a,ok:false});
+  for(const a of Object.keys(SFX).sort((x,y)=>(VORN[y]||0)-(VORN[x]||0)))for(let n=1;n<=SFX[a];n++)if(!/^rf_/.test(a)&&(!(a in KLB)||KLB[a])&&!SFX_FEHLT['s_'+a+'_'+n])LISTE.push({alt:['s_'+a+'_'+n],id:null,art:a,ok:false});
   for(const id of ['ruhe_3','aufmarsch_neu','hoehepunkt_3','sieg_3','niederlage_3','aufmarsch_%','kampf_%','kampf_5','kampf_6']){const m=mItem(id);if(id.endsWith('%'))m.kz=id;LISTE.push(m);}
+  for(const r of RUFN)LISTE.push({alt:['s_rf_'+r+'_'+(Math.random()<.5?1:2)],id:null,art:'rf_'+r,ok:false});   // zuletzt und je Schlacht nur eine Fassung: spart die Hälfte des Speichers
   function kultSetzen(){   // stärkste Kultur der Spielerseite (nach Figuren); noch nicht geladene Volksstücke umstellen
     const z={};for(const u of U){const k=u.side===0&&u.ein&&KMUS[u.ein.kultur];if(k)z[k]=(z[k]||0)+u.np;}
     KULT='rom';for(const k in z)if(z[k]>(z[KULT]||0))KULT=k;
