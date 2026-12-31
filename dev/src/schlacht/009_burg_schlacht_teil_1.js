@@ -4,7 +4,7 @@
    Alles rechnet in Burgmetern (bx zur Angriffsseite, bz quer); toB/toW drehen in die Schlacht. Einhängepunkte: überall „BU“.
    ==================================================================================================== */
 const BU=GEL&&GEL.burg&&!GEL.hinterhalt?(()=>{
-  const B=typeof GEL.burg==='object'?GEL.burg:{stufe:+GEL.burg},stufe=B.stufe===1?1:2,art=['ring','castello'].includes(B.art)?B.art:'hoehe';
+  const B=typeof GEL.burg==='object'?GEL.burg:{stufe:+GEL.burg},stufe=B.stufe===1?1:2,art=['ring','castello','donjon'].includes(B.art)?B.art:'hoehe';
   GEL.mauer=Object.assign({stufe:2,schaden:0,seite:1},GEL.mauer||{},{sturm:true,ring:true,grad:1,ep:2,art:'stein',stil:undefined,orte:false,fest:{},seite:B.seite!=null?(B.seite?1:0):GEL.mauer&&GEL.mauer.seite===0?0:1,schaden:B.schaden!=null?B.schaden:GEL.mauer&&+GEL.mauer.schaden||0});
   const s=GEL.mauer.seite===0?-1:1,YA=art!=='hoehe'||stufe===2?38:45.5,Y0=.6-YA;let cur=.6;
   const P=BURG.plan({saat:B.saat!=null?B.saat:1+GSAAT%97,stufe,art,schlacht:true,feld:()=>cur-Y0}),GX=P.graben.x,Zo=10+GX,KA=P.kasten=P.kasten0||[-76,GX+13,-52,56];

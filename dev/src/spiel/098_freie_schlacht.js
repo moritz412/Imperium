@@ -38,7 +38,7 @@ function freiHeer(f){const T=freiTruppen(f).filter(x=>!(x.v&&VARIANTS[x.v].max))
 #frei .fss{display:flex;align-items:center;gap:20px;margin-top:14px}#frei .fss button{width:56px;height:56px;border-radius:50%;border:2px solid #8a6a38;text-align:center;font:400 34px/50px Alegreya,serif;color:#e9c277}#frei .fss b{font:700 40px/1 Alegreya,serif;min-width:52px;text-align:center}
 @media(max-width:760px){#frei .fh{grid-template-columns:1fr}#frei .fart{grid-template-columns:repeat(2,minmax(0,1fr))}#frei h1{font-size:28px}}`;document.head.appendChild(st);}
 const FR_GER={lad:'Leitern',ram:'Rammbock',tow:'Belagerungsturm'};
-const FR_BURG={1:'Kleine Burg',2:'Volle Burg'},FR_BAUW={hoehe:'Höhenburg',ring:'Ringburg',castello:'Alcázar'},FR_ROLLE={0:'Stürmen',1:'Halten'};
+const FR_BURG={1:'Kleine Burg',2:'Volle Burg'},FR_BAUW={hoehe:'Höhenburg',ring:'Ringburg',castello:'Alcázar',donjon:'Donjon'},FR_ROLLE={0:'Stürmen',1:'Halten'};
 const FRW={burg:1,bauw:'hoehe',bh:0,ger:{lad:true,ram:true,tow:false},e:0,art:'feld',land:'heimat',wet:'klar',nacht:false,fest:1,ort:0,v:[null,null],h:[[],[]],s:[4,4],wahl:null,txt:''};
 function freiEl(){let e=$('#frei');if(!e){e=document.createElement('div');e.id='frei';e.hidden=true;document.body.appendChild(e);e.addEventListener('click',freiKlick);}return e;}
 async function freiWelt(e){if(FRW.laedt)return;FRW.laedt=1;try{await freiWelt2(e);}finally{FRW.laedt=0;}}

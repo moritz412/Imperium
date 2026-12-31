@@ -367,7 +367,7 @@ if(!LICHT_ALT){
   if(HINT){L.he*=2.6;L.si*=.84;}else if(LWALD>.5)L.he*=1.35;   // unter dichtem Laub kommt mehr Himmelslicht an: Truppen im Waldschatten bleiben lesbar (25.12.)
   const STADT=GEL&&GEL.mauer?((GEL.mauer.ep|0)>=2?2:1):0;   // 2: dunkle Stadt (Fachwerk, Schiefer, enge Gassen) braucht mehr Aufhellung und weniger Härte, 1: helle Putzstadt eher weniger Belichtung
   if(STADT===2)set({he:L.he*1.15,bel:L.bel*1.07,k:L.k-.03});else if(STADT===1)set({bel:L.bel*.96,k:L.k+.02});
-  if(GEL&&GEL.burg&&!['ring','castello'].includes(GEL.burg.art))set({he:L.he*1.5,si:L.si*.94,k:Math.max(.1,L.k-.1)});   // Höhenburg aus grauem Bruchstein auf grauem Fels (30.12.): mehr Himmelslicht in den Schatten, weniger Härte
+  if(GEL&&GEL.burg&&!['ring','castello','donjon'].includes(GEL.burg.art))set({he:L.he*1.5,si:L.si*.94,k:Math.max(.1,L.k-.1)});   // Höhenburg aus grauem Bruchstein auf grauem Fels (30.12.): mehr Himmelslicht in den Schatten, weniger Härte
   sun.color.setRGB(L.sc[0],L.sc[1],L.sc[2]);sun.intensity=L.si;renderer.toneMappingExposure=L.bel;
   // antike Stadt mit Fotooberflächen: Sonne als klares Streiflicht, mehr und kühleres Himmelslicht in den Schatten, flachere Tonwertkurve
   if(!NACHT&&DECK<.5&&GEL&&GEL.mauer&&(GEL.mauer.ep|0)<=1&&FOTO.aktiv){set({si:L.si*1.16,he:L.he*1.4,bel:L.bel*1.04,k:L.k*.45,sh:[.92,.98,1.09],hi:mix3(L.hi,[1.02,1,.97],.6)});sun.color.setRGB(L.sc[0],L.sc[1],L.sc[2]);sun.intensity=L.si;renderer.toneMappingExposure=L.bel;sun.color.lerp(new THREE.Color(1,1,1),.18);}

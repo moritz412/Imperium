@@ -91,14 +91,15 @@ Bilder je Sekunde und das echte iPad sind nicht getestet.
 
 ## Bauweisen (28.12.2026)
 
-`gelaende.burg.art`: `'hoehe'` (Standard), `'ring'`, `'castello'`. Testseite: `&art=ring|castello`. Gleiche Regeln (Höfe nacheinander, Finale am Turm), gleiche Schnittstellen.
-Kampagne: `burgArt(ti)` wählt nach Verteidiger und Lage (Italien und Iberien Alcázar, Britische Inseln Ringburg, sonst Höhenburg). Freie Schlacht: Auswahl „Bauweise“.
-Volle Burg hat bei beiden neuen Bauweisen **zwei** Höfe (Höhenburg drei), kleine Burg einen.
+`gelaende.burg.art`: `'hoehe'` (Standard), `'ring'`, `'castello'`, `'donjon'`. Testseite: `&art=ring|castello|donjon`. Gleiche Regeln (Höfe nacheinander, Finale am Turm), gleiche Schnittstellen.
+Kampagne: `burgArt(ti)` wählt nach Verteidiger und Lage (Italien und Iberien Alcázar, Britische Inseln Ringburg, Frankreich, Burgund, Normannen und Bretonen Donjon, sonst Höhenburg). Freie Schlacht: Auswahl „Bauweise“.
+Volle Burg hat bei den neuen Bauweisen **zwei** Höfe (Höhenburg drei), kleine Burg einen.
 
 | Bauweise | Form und Maße | Eigener Kniff |
 | --- | --- | --- |
 | Ringburg (nach Beaumaris) | Wassergraben; außen 5,6 m hoch, 2,2 m dick; innen 10,6 m hoch, 4,7 m dick; großes Torhaus als letzter Turm | Kreuzfeuer: Die Türme beiderseits des inneren Torhauses schießen in den Zwischenraum, Schützen dürfen beide Ringe besetzen |
 | Alcázar | Fels mit Halsgraben, Stampflehm mit Ziegelecken; Mauern 7,6 und 8,4 m; Knicktor; Torre del Homenaje | Albarrana-Turm vor der Mauer schießt auf den Vorplatz und Außenhof; er verstummt, wenn der Angreifer 8 s an seinem Zugang steht |
+| Donjon (nach Loches, 31.12., `007b_donjon.js`) | Fels mit Halsgraben; rechteckiger Wohnturm 14 × 25 m, 36,5 m hoch, mit Vorbau; Mantelmauer 7 m (Vorbild 9 m); außen 7,4 m (Vorbild 10 m) mit runden, schiefergedeckten Türmen | Flankenfeuer: Die beiden runden Türme neben der Sturmstelle beschießen den Mauerfuß und den unteren Hof |
 
 Messung Computer gegen Computer im Browser (`burg_mess.js`, volle Burg, Saaten 1 bis 12):
 
@@ -112,3 +113,6 @@ Grafik volle Burg (Dreiecke / Speicher der Burgnetze): Höhenburg 187.750 / 11,4
 Bilder je Sekunde und das echte iPad sind nicht getestet.
 
 Offen: Donjon, Ordensburg (Backstein-Muster liegt im Stadtmaterial bereit), Japan.
+
+Nachtrag 31.12. (`burg_mess.js`, volle Burg, Computer gegen Computer): Donjon 6 von 16 Siege der Belagerer (Median rund 870 s, die Mauern sind wegen der Balance niedriger als in Loches); Alcázar 7 von 16, seit der erste Schützentrupp am Graben steht. Niemand in der Mauer.
+Torbauten höchstens 8 m tief bauen (im Plan `t` ≤ 7), sonst reicht der Rammbock nicht ans Tor. Der Computer gibt einen Sturm nicht mehr auf, während er das Tor rammt, den Graben gefüllt oder einen Hof genommen hat (`WA.kT`, `stillT` in `021`, `021b`).

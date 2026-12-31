@@ -1,6 +1,6 @@
 // node -r ./cloud.js burgkampf_t.js [port] [teile] – Burgkampf: Breschen, Graben, Aufstellung, Schutz (Setzschilde, Schirme, Deckungsfeuer), Gerätebedienung, Zielzeichen.
 // teile: Auswahl aus b (Bresche), g (Graben), a (Aufstellung), s (Schutz), h (Handhabung), z (Zielzeichen), k (Kolonne vor dem Tor). BILD=<ordner> für Bilder. Echtes iPad ist nicht getestet.
-const {chromium}=require('playwright');const PORT=process.argv[2]||process.env.PORT||'8772',TEILE=process.argv[3]||'bgashzk',ARTEN=(process.env.ARTEN||'hoehe,ring,castello').split(',');   // ARTEN=castello: Teil s nur für eine Bauweise
+const {chromium}=require('playwright');const PORT=process.argv[2]||process.env.PORT||'8772',TEILE=process.argv[3]||'bgashzk',ARTEN=(process.env.ARTEN||'hoehe,ring,castello,donjon').split(',');   // ARTEN=castello: Teil s nur für eine Bauweise
 const ok=(n,c,i='')=>console.log((c?'PASS ':'FAIL ')+n+(i!==''?'  '+JSON.stringify(i):''));
 (async()=>{const b=await chromium.launch(),errs=[];
  const seite=async(art,st,q='')=>{const p=await b.newPage({viewport:{width:1180,height:820}});p.setDefaultTimeout(600000);p.on('pageerror',e=>errs.push(art+': '+e.message));await p.route(/fonts\.g/,r=>r.abort());
@@ -14,7 +14,7 @@ const ok=(n,c,i='')=>console.log((c?'PASS ':'FAIL ')+n+(i!==''?'  '+JSON.stringi
    imFels(){const a=H.at();let n=0,bad=0;for(const u of S.units)if(!u.wehr)for(const id of u.occ){if(id<0)continue;const q=S.soldat(id);if(q.st>2||S._em&&S._em.f.sGa[id]>1)continue;n++;if(S._bu.frei(u.side===a?1:2,q.x,q.z)<-.3)bad++;}return[bad,n];}};});
 
  /* ---- Breschen: erst dicht, dann begehbar ---- */
- if(TEILE.includes('b'))for(const art of['hoehe','ring','castello'])for(const st of[2,1]){const p=await seite(art,st);await hilfen(p);
+ if(TEILE.includes('b'))for(const art of ARTEN)for(const st of[2,1]){const p=await seite(art,st);await hilfen(p);
   const r=await p.evaluate(()=>{const S=SCHLACHT,B=S._bre,aus={zahl:B.br.length,f:[]};if(!B.br.length)return aus;
     const lauf=(e,offen)=>{H.neu();const i=H.nah()[0];H.nurLassen([i]);if(offen)S._schaden(e.q,1e4);const L=e.L,a=B.pkt(L,e.A-1),z=B.pkt(L,-e.B-1);H.setz(i,a[0],a[1]);S.rechne(.2,1/20);H.befehl(i,z[0],z[1]);let fels=[0,0],min=99;
       for(let k=0;k<30;k++){S.rechne(2,1/20);const l=H.lage(i,L);min=Math.min(min,l[0]);if(k%3===0){const f=H.imFels();fels[0]+=f[0];fels[1]+=f[1];}}const u=S.units[i];return{d:H.lage(i,L).map(v=>+v.toFixed(1)),z:S._bu.zone(u.cx,u.cz),fels};};
@@ -25,7 +25,7 @@ const ok=(n,c,i='')=>console.log((c?'PASS ':'FAIL ')+n+(i!==''?'  '+JSON.stringi
   await p.close();}
 
  /* ---- Graben: erst nach dem Füllen passierbar ---- */
- if(TEILE.includes('g'))for(const art of['hoehe','ring','castello']){const p=await seite(art,2);await hilfen(p);
+ if(TEILE.includes('g'))for(const art of ARTEN){const p=await seite(art,2);await hilfen(p);
   const r=await p.evaluate(()=>{const S=SCHLACHT,B=S._bre,g=B.gr[0];if(!g)return null;const q=g.q,L=g.L,aus={};
     H.neu();let i=H.nah()[0];H.nurLassen([i]);const a=B.pkt(L,g.kante+6),z=B.pkt(L,g.hb+2.5);H.setz(i,a[0],a[1]);S.rechne(.2,1/20);H.befehl(i,z[0],z[1]);S.rechne(50,1/20);aus.vorher=H.lage(i,L).map(v=>+v.toFixed(1));
     H.neu();i=H.nah()[0];H.nurLassen([i]);H.setz(i,a[0],a[1]);S.rechne(.2,1/20);const nahLegen=()=>{const w=S._bu.toW(...a);for(const x of S._ger.L)if(x.art!=='ram'){x.x=w[0];x.z=w[1];}};nahLegen();aus.befehl=S._stB(i,q);const t0=S.schlachtZeit,T={};
@@ -37,7 +37,7 @@ const ok=(n,c,i='')=>console.log((c?'PASS ':'FAIL ')+n+(i!==''?'  '+JSON.stringi
   await p.close();}
 
  /* ---- Aufstellung: niemand schießt, niemand stirbt ---- */
- if(TEILE.includes('a'))for(const art of['hoehe','ring','castello']){const p=await seite(art,2);
+ if(TEILE.includes('a'))for(const art of ARTEN){const p=await seite(art,2);
   const vor=await p.evaluate(()=>SCHLACHT.units.map(u=>[u.strength,u.mun]));await p.waitForTimeout(9000);
   const r=await p.evaluate(v=>{const S=SCHLACHT,at=S._wa.seite===1?0:1;const still=S.units.every((u,i)=>u.strength===v[i][0]&&u.mun===v[i][1]);const unsicher=S.units.filter(u=>u.side===at&&!S._sw.sicher(u.cx,u.cz)).map(u=>u.name);
     window.requestAnimationFrame=()=>0;S.kiSeiten(false,false);S.start();S.units.forEach((u,i)=>S.haltung(i,'halten'));const a0=S.units.filter(u=>u.side===at).reduce((s,u)=>s+u.strength,0);S.rechne(20,1/20);return{still,unsicher,verlust:a0-S.units.filter(u=>u.side===at).reduce((s,u)=>s+Math.max(0,u.strength),0),phase:S.phase};},vor);
@@ -93,7 +93,7 @@ const ok=(n,c,i='')=>console.log((c?'PASS ':'FAIL ')+n+(i!==''?'  '+JSON.stringi
   await p.close();}
 
  /* ---- Zielzeichen unter der oberen Leiste, nicht auf der Hinweiszeile ---- */
- if(TEILE.includes('z'))for(const art of['hoehe','ring','castello']){const p=await seite(art,2);const r=[];
+ if(TEILE.includes('z'))for(const art of ARTEN){const p=await seite(art,2);const r=[];
   for(const[el,d]of[[.3,60],[.75,55],[.25,120]]){r.push(await p.evaluate(async([el,d])=>{const S=SCHLACHT,q=S._wa.L.find(q=>!q.k&&q.ring===0);const i=S.units.findIndex(u=>u.side===0&&!u.fern&&!u.art&&!u.def.reit);S.waehlen?S.waehlen(i):document.querySelectorAll('#karten .karte')[0].dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));
      S.kamera(Math.atan2(-q.nx,-q.nz),el,d,q.x-q.nx*4,q.z-q.nz*4);return 1;},[el,d]));
    const c=await p.evaluate(()=>{const d=document.querySelector('#karten .karte'),r=d.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height*.6];});await p.mouse.click(c[0],c[1]);await p.waitForTimeout(2500);
@@ -102,7 +102,7 @@ const ok=(n,c,i='')=>console.log((c?'PASS ':'FAIL ')+n+(i!==''?'  '+JSON.stringi
    if(process.env.BILD||1)await p.screenshot({path:`/tmp/bild_zz_${art}_${d}.png`});}
   const L=r.filter(x=>typeof x==='string');ok(`${art}: Zielzeichen überdecken weder Leiste noch Hinweis`,L.length>0&&L.every(x=>x.startsWith('0/')),L);await p.close();}
  /* ---- Kolonne vor dem Tor: vier Trupps aufs Tor, kein Haufen auf der Brücke ---- */
- if(TEILE.includes('k'))for(const art of['hoehe','ring','castello']){const p=await seite(art,2);await hilfen(p);
+ if(TEILE.includes('k'))for(const art of ARTEN){const p=await seite(art,2);await hilfen(p);
   const r=await p.evaluate(()=>{const S=SCHLACHT;H.neu();const L=H.nah().slice(0,4),T=S._wa.L.find(q=>!q.k&&q.ring===0),D=[];H.nurLassen(L);L.forEach(i=>S._stB(i,T));S.rechne(45,1/20);
     const P=L.map(i=>[S.units[i].cx,S.units[i].cz]);P.forEach((a,i)=>P.slice(i+1).forEach(b=>D.push(Math.hypot(a[0]-b[0],a[1]-b[1]))));return{n:L.length,warten:L.filter(i=>S.units[i].wQ).length,abstand:+Math.min(...D).toFixed(1),amTor:P.filter(a=>Math.hypot(a[0]-T.x,a[1]-T.z)<22).length};});
   ok(`${art}: vier Trupps aufs Tor = einer vorn, die anderen dahinter in der Reihe`,r.warten===r.n-1&&r.abstand>5&&r.amTor<=1,r);await p.close();}

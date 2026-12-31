@@ -220,6 +220,7 @@ PKREG.pk_n2=(
 // v530 (30.12.): Orts- und Personennamen je Epoche und Volk, Meere beherrschen, Fluesse als Handelsstrassen, Geistesblitze in der Forschung, Gemaelde je Kulturraum
 // v531 (30.12.): Hof: hoechstens sechs Leute mit Wunsch und Gedaechtnis statt Posten, Geschichten mit Folgen, Offiziere rufen in der Schlacht
 // v532 (30.12.): Schlacht: Feldlager nach historischen Vorlagen, Waelle brechen sichtbar in Stufen, Wachtuerme besetzbar, Kampf in der Enge, Besatzung geht ueber Treppen auf die Mauer, Stadtbresche mit Schutt
+// v533 (31.12.): Burg mit Donjon fuer Frankreich, Burgund und Normannen, Schuetzen am Alcazar-Graben, Scheinflucht mit Wirkung, Stufen am roemischen Wall, Republiken waehlen ihr Oberhaupt, Computer bricht einen laufenden Sturm nicht mehr ab
 // v531 (30.12.): Hof: hoechstens sechs Leute mit Wunsch und Gedaechtnis statt Posten, Geschichten mit Folgen, Offiziere rufen in der Schlacht
 // v531 (30.12.): Schlacht: Offiziere rufen bei wichtigen Anlaessen (Reiter von links, Haltet stand, In die Bresche)
 // v531 (30.12.): Schlacht: Offiziere rufen bei wichtigen Anlaessen (Reiter von links, Haltet stand, In die Bresche)

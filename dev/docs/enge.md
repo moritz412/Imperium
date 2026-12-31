@@ -42,5 +42,5 @@ Drei gegen eins hält in der Gasse etwa so lange wie vorher (50 zu 53 s), also d
 
 ## Offen
 - Höhenburg für den Angreifer schwerer, Ringburg leichter.
-- Alcázar: Geführte Burgschützen kommen zu spät über den Graben, Füllen kostet 13 statt 32 % (`burgkampf_t`, zwei Prüfungen schlagen fehl).
+- Alcázar: Geführte Burgschützen kommen zu spät über den Graben, Füllen kostet 13 statt 32 %. **Behoben 31.12.:** Der erste Schützentrupp steht von Beginn an auf der Mauer am Graben (40 %, mit Deckungsfeuer 21 %).
 - Bresche in Holzwand und Zitadelle: altes Bild.

@@ -6,7 +6,7 @@
 > **Ableger Städte Roms:** eigener Backlog in `dev/staedte/BACKLOG.md`.
 
 ## Wartet auf Moritz
-- **Mauer und Enge** (Zweig `mauerkampf`, `docs/enge.md`): auf dem iPad ansehen. Offen: Höhenburg ist für den Angreifer schwerer geworden, Ringburg leichter; Alcázar-Schützen kommen spät über den Graben.
+- **Mauer und Enge** (Zweig `mauerkampf`, `docs/enge.md`): auf dem iPad ansehen. Offen: Höhenburg ist für den Angreifer schwerer geworden, Ringburg leichter.
 - **Erobern nach Epochen** (Konzept `docs/konzept_eroberung_epochen.md`, 30.12.): Etappe 0 gemessen, Etappe 1 und 2 in Arbeit (Zweig `erobern1`), Hebel siehe `docs/erobern_hebel.md`.
 - **Probeviertel noch einmal ansehen**: Das Punktmuster beim Überblenden ist weg. Bitte Seite neu laden und auf iPad und iPhone einmal messen: https://claude.ai/artifact/9VL8wL8jtrRh9xABTP6da1
 - Spielprotokoll nach einer Schlacht schicken: Einstellungen, Grafik, Spielprotokoll, Kopieren. Zeigt Bildrate, Ruckler und Abstürze auf deinen Geräten.
@@ -120,6 +120,7 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
 - Besondere Orte: Flut, abziehendes Lager, Vorhof als Falle: Ideen aus der Recherche zu Südostasien, der Steppe und China.
 
 ## Zuletzt erledigt
+- **v533 (erledigt):** Donjon-Burg (burgarten_t, burgkampf_t, burgtor_t), Alcázar-Graben, Scheinflucht (scheinflucht_t), Wall innen, Republik und Gemahlin (republik_t). Offen: im Jurtenlager hängt manchmal ein Trupp Plänkler (2 von 8 Läufen, schon vor v533, `feldlager_t`)
 - **GEPLANT, eigenes Projekt nach der Grafikrunde (Moritz 29.12.): Three.js von r128 auf den aktuellen Stand.** Zuerst nur WebGL2, WebGPU erst danach (Safari ab iPadOS 26).
   Nutzen: gepflegter Code, einheitliche Farb- und Lichtberechnung, Weg zu WebGPU; schöner wird das Bild davon allein nicht. Risiken laut Migrationsliste: Farbverwaltung (r152), Lichtstärken (r155),
   klassische Skriptdatei entfällt (r161), Schatten (r182); im Quelltext 57 Nennungen von `ShaderMaterial`, 48 von `onBeforeCompile`. In eigenem Zweig, mit Bildvergleich vorher/nachher, Städte Roms und Limes getrennt.
@@ -249,10 +250,9 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
 Erledigt heute: Ausfall, Unterminieren, Übergabe, doppelter Ring, Scheinflucht, Bautrupps, Erobern nach Epochen, Truppenrollen, Kessel, Namen je Epoche, Meere, Flüsse, Geistesblitze, Personen am Hof, Bilder je Kulturraum, Lageroptik, Wachtürme, Mauerkampf und Enge, Schlachtrufe, Ladeschirm.
 Offen, nach Wichtigkeit:
 - Rückmeldungen vom iPad zuerst.
-- Alcázar: Grabenfüllen kostet zu wenig (12 bis 17 %), Angreifer gewinnt selten.
-- Scheinflucht bringt keinen Vorteil. Großreiche bleiben mit 7 bis 17 % kleiner als das Ziel.
-- Innenseite des römischen Walls wirkt wie ein grünes Band.
-- Republik (Frankreich 1792) kennt keine Thronfolge. Einzelne chinesische Gemahlin trägt den Namen des Herrscherhauses. Azteken und Nordamerika brauchen bessere Gemälde.
-- schlachtton_t 10 von 12, scheinflucht_t und bautrupps_t hängen vom Zufall ab.
-- Danach: Bauweisen Frankreich und England, Schlachtoberfläche an die neuen Menüs angleichen, Seeschlacht.
+- Großreiche bleiben mit 7 bis 17 % kleiner als das Ziel (20 bis 35 %). Am 31.12. abends nicht angefasst: Die Hebel aus `docs/erobern_hebel.md` sind ausgereizt. Moritz fragen, ob das Ziel sinken oder die Regel stärker eingreifen soll.
+- Azteken und Nordamerika brauchen bessere Gemälde.
+- schlachtton_t 10 von 12, bautrupps_t hängt vom Zufall ab.
+- Danach: Schlachtoberfläche an die neuen Menüs angleichen, Seeschlacht.
 Arbeitsweise (Moritz 31.12.: „wieder super ineffizient“): höchstens zwei Agenten, kleine Schritte, Messreihen nur bei Balance.
+Mit v533 erledigt (31.12. abends): Alcázar-Graben, Scheinflucht mit Wirkung, Stufen am römischen Wall, Republik wählt ihr Oberhaupt, chinesische Gemahlin, Burg mit Donjon für Frankreich (England hat die Ringburg, jetzt auch die Angelsachsen).

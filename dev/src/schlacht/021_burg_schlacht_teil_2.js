@@ -28,8 +28,8 @@ if(BU){(()=>{
       r.x=p[0];r.z=p[1];}
     for(const r of ROSTER){if(r.s===vert||r.verst||r.wandOk)continue;r.wandOk=1;const b=BU.toB(r.x,r.z),mx=BU.P.sporn(BU.GX+80)-12,bz=Math.max(-mx,Math.min(mx,b[1])),tief=Math.max(0,Math.min(84,b[0]-BU.GX)-40),x=Math.min(BU.GX+170,SW.linie(bz)+(r.werte.fern&&!r.werte.art?7:12)+tief*.5),q=w(x,bz);r.x=q[0];r.z=q[1];}};   // hinter der Schussweite der Burg
   BU.aufMauer=()=>{S.n0=0;for(const u of U)if(u.side===vert)S.n0+=u.np;const F=U.filter(u=>u.fern&&wehrGeht(u)&&!u.ank);
-    /* Am Alcázar ist der Weg vom Palasthof zum Graben zu weit: Der erste Schützentrupp steht von Anfang an auf der Mauer darüber (31.12.) */
-    const gr=BU.P.kniff&&BU.P.kniff.art==='albarrana'&&BRE&&BRE.gr.find(g=>g.k===0),wache=()=>{const d=q=>Math.hypot(q.x-gr.q.x,q.z-gr.q.z);return WA.L.filter(q=>q.wehr&&!q.nurBr&&q.ring===0&&d(q)<24&&wehrFrei(q,F[0])).sort((a,b)=>d(a)-d(b))[0];};
+    /* Am Alcázar und an der Donjon-Burg ist der Weg vom inneren Hof zum Graben zu weit: Der erste Schützentrupp steht von Anfang an auf der Mauer darüber (31.12.) */
+    const gr=BU.P.kniff&&BU.P.kniff.art!=='kreuz'&&BRE&&BRE.gr.find(g=>g.k===0),wache=()=>{const d=q=>Math.hypot(q.x-gr.q.x,q.z-gr.q.z);return WA.L.filter(q=>q.wehr&&!q.nurBr&&q.ring===0&&d(q)<24&&wehrFrei(q,F[0])).sort((a,b)=>d(a)-d(b))[0];};
     for(const u of F){const q=gr&&u===F[0]&&wache()||mauerFuer(u);if(q)wehrAuf(u,q,true);}
     SW.neu();for(const u of U)if(u.side===vert&&u.wehr==null){const k=Wpost.findIndex(L=>L.some(p=>Math.hypot(p[0]-u.cx,p[1]-u.cz)<1));u.hofZ=k<0?n-1:k;}};
   const mauerFuer=u=>{const r0=Math.min(n-1,n===1||BU.P.kniff&&BU.P.kniff.art==='kreuz'?S.hof:S.hof+1);return WA.L.filter(q=>q.wehr&&!q.nurBr&&q.ring>=r0&&wehrFrei(q,u)).sort((a,b)=>(a.ring-b.ring)*3+b.wert-a.wert)[0]||null;};
@@ -41,11 +41,13 @@ if(BU){(()=>{
     if(KN.art==='albarrana'){if(S.stumm||k!==KN.hof)return;const f=KT[0];
       if(U.some(u=>u.side===att&&boden_(u)&&Math.hypot(u.mx-f.x,u.mz-f.q.z)<10.5)){if((S.alt=(S.alt||0)+dt)>=8){S.stumm=true;ereignis('horn',f.x,f.q.z);hinweis(att===0?'Der Albarrana-Turm schweigt: Sein Zugang ist genommen.':'Der Albarrana-Turm ist abgeschnitten!');}return;}
       if((S.kt-=dt)>0)return;S.kt=KN.takt;turmFeuer(f,A.concat(U.filter(u=>u.side===att&&boden_(u)&&zoneU(u)===0)),KN.reich);return;}
+    if(KN.art==='flanke'){if(k!==KN.hof||(S.kt-=dt)>0)return;S.kt=KN.takt/2;S.kj=(S.kj|0)+1;turmFeuer(KT[S.kj%KT.length],A.concat(U.filter(u=>u.side===att&&boden_(u)&&zoneU(u)===0)),KN.reich);return;}
     if(KN.art==='kreuz'){if(k!==KN.hof||!A.length||(S.kt-=dt)>0)return;S.kt=KN.takt;S.kj=(S.kj|0)+1;turmFeuer(KT[S.kj%KT.length],A,48);}}
   /* ---- Uhr des Hofs, Bergfried ---- */
   BU.tick=dt=>{
     marke();if(PK.fertig)return;
     if(S.fin){finTick(dt);return;}
+    {const t=tor(S.hof);if(t.hp!==S.torHp){S.torHp=t.hp;stillT=0;WA.kT=0;}}   // wer das Tor rammt, gibt nicht auf (31.12.: der Computer brach den Sturm sonst nach drei Minuten ohne Gefallene ab)
     const k=S.hof,A=imHof(att,k),D=imHof(vert,k);S.a=PK.a=A.length;S.d=PK.d=D.length;
     if(k===n-1){for(const u of D)if(u.morale<u.def.mor)u.morale=Math.min(u.def.mor,u.morale+MUT*dt);   // Bergfried: Mut und Pfeile, solange der Kernhof umkämpft ist
       if(A.length&&(S.turmZ-=dt)<=0){S.turmZ=TURM_T;const u0=U.find(u=>u.side===vert&&aktiv(u));let b=null,bd=TURM_R;for(const v of A){const d=Math.hypot(v.mx-TW.x,v.mz-TW.q.z);if(d<bd){bd=d;b=v;}}if(u0&&b){const q0=gHead[0];turmSchuss(TW,ECHT_FERN.pfeil,u0,b);gS[q0]=vert;}}}
@@ -56,7 +58,7 @@ if(BU){(()=>{
     PK.uhr=S.uhr;PK.besetzt=S.uhr>0;marke();
   };
   const mut=s=>{for(const u of U){if(!aktiv(u))continue;if(u.side===s)u.morale=Math.min(u.def.mor,u.morale+3);else u.morale-=3;}};
-  function genommen(k){S.uhr=0;S.zur=0;zaehler.orte=(zaehler.orte||0)+1;ereignis('horn',PK.x,PK.z);mut(att);
+  function genommen(k){S.uhr=0;S.zur=0;stillT=0;WA.kT=0;zaehler.orte=(zaehler.orte||0)+1;ereignis('horn',PK.x,PK.z);mut(att);
     if(k===n-1){finale();return;}
     S.hof=BU.front=k+1;BU.neuNetz();for(const u of U){if(u.wehr&&u.wehr.ring===k)wehrAb(u);if(u.side===vert&&(u.hofZ||0)<=k)u.hofZ=k+1;if(u.side===att)u.wA=null;}
     hinweis(att===0?NAME[k]+' genommen. Jetzt '+DEN[k+1]+'!':NOM[k]+' ist verloren! Haltet '+DEN[k+1]+'.');marke();}

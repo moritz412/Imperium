@@ -166,6 +166,21 @@ function burgbau(P,G,opt){
           wand(w,h,oe,'stein',STEIN,0);q4('stein',[-.4,u,.4],[w+.4,u,.4],[w,0,0],[0,0,0],W.UV('stein',w,-u),mal(STEIN,.82));kasten('stein',-.05,4.3,-.02,w+.05,4.55,.1,QUADER,'h');});
       quader(b,d,0,h-.3);kasten('holz',-b/2+.4,h-.08,-d/2+.4,b/2-.4,h,d/2-.4,ALT,'u');zinnenkranz(b+.1,d+.1,h);});
     if(t.ecken)for(const[a,c]of[[1,1],[1,-1],[-1,1],[-1,-1]])rundturm({x:t.x+a*b/2,z:t.z+c*d/2,r:1.7,ecken:9,boden:t.boden,hoehe:h+2.2,dach:'zinnen'});else for(const s of[-1,1])rundturm({x:t.x+b/2-.6,z:t.z+s*d*.36,r:2.9,boden:t.boden,hoehe:h+2.6,dach:'zinnen'});}
+  /* Donjon: glatter Wohnturm mit halbrund wirkenden Strebepfeilern (Kern und Vorlage), Stockwerke nur an den kleinen Rundbogenfenstern ablesbar */
+  function donjon(t){const b=t.b,d=t.t,h=t.hoehe;let lo=t.boden;for(const a of[-1,0,1])for(const c of[-1,0,1])lo=Math.min(lo,hz(t.x+a*b/2,t.z+c*d/2));
+    wo(t.x,t.boden,t.z,0,()=>{const u=lo-t.boden-.8;seiten(b,d,(i,w)=>{const n=w>20?5:3,g=w/(n-1),oe=[],hp=h*.86;
+        for(let k=0;k<n-1;k++){const m=(k+.5)*g;if(i===1&&k===2)oe.push({x:m-.8,y:t.eingang,b:1.6,h:2.9,art:'tuer',tief:.7});else oe.push(SCHARTE(m,5,1.2));
+          for(const[y,q]of[[12,.8],[19,1],[26,1]])oe.push({x:m-q/2,y:y+.5*ht(k,i,14),b:q,h:q*2.1,art:'fen'});}
+        wand(w,h,oe,'stein',STEIN,0);q4('stein',[-.7,u,.7],[w+.7,u,.7],[w,0,0],[0,0,0],W.UV('stein',w,-u),mal(STEIN,.82));
+        for(let k=0;k<n;k++){const x=k*g,e=k===0||k===n-1?1.5:.95,x0=Math.max(-.02,x-e),x1=Math.min(w+.02,x+e);
+          kasten('stein',x0,u,-.02,x1,hp,.55,mal(STEIN,1.03),'u');if(k&&k<n-1)kasten('stein',x-.5,u,.5,x+.5,hp-1.4,1.0,mal(STEIN,1.06),'u');
+          q4('stein',[x0,hp,.55],[x1,hp,.55],[x1,hp+1.3,0],[x0,hp+1.3,0],W.UV('stein',x1-x0,1.4),QUADER);}
+        for(const y of[10.6,17.6,24.6])kasten('stein',0,y,-.02,w,y+.22,.12,QUADER,'h');});
+      quader(b,d,hp_(h),h-.3);kasten('holz',-b/2+.4,h-.08,-d/2+.4,b/2-.4,h,d/2-.4,ALT,'u');zinnenkranz(b+.1,d+.1,h);
+      /* Holztreppe zum Hocheingang */
+      const z=-(2.5/4-.5)*d;for(let i=0,n=20;i<n;i++)kasten('holz',b/2+.6,t.eingang*(i+1)/n-.1,z+1+(n-i)*.27,b/2+1.9,t.eingang*(i+1)/n,z+1.3+(n-i)*.27,mal(HOLZ,.9+.2*ht(i,2,5)));
+      kasten('holz',b/2,t.eingang-.12,z-1.1,b/2+1.9,t.eingang,z+1.3,HOLZ);for(const[x,q]of[[1.75,-1],[1.75,1.1],[.7,-1],[.7,1.1]])kasten('holz',b/2+x-.1,-.4,z+q-.1,b/2+x+.1,t.eingang,z+q+.1,HOLZ);});}
+  const hp_=h=>h*.86+1.2;
   /* Wassergräben und Uferbefestigung der weiteren Bauweisen */
   function rand_(){const g=P.bogen;if(!g)return;const L=g.nach[0]-g.von[0],b=g.breite/2,y=g.y,z=g.von[1];
     decke([[g.von[0],y,z-b],[g.nach[0],y,z-b],[g.nach[0],y,z+b],[g.von[0],y,z+b]],QUADER);
@@ -315,7 +330,7 @@ function burgbau(P,G,opt){
   /* ================= Zusammenbau in wenigen Netzen ================= */
   P.ringe.forEach((rg,ri)=>gruppe(100+ri,()=>{const M=rg.mauern;M.forEach((m,i)=>{const vor=M.find(q=>q!==m&&q.nach[0]===m.von[0]&&q.nach[1]===m.von[1]),nach=M.find(q=>q!==m&&q.von[0]===m.nach[0]&&q.von[1]===m.nach[1]);mauer(rg,m,vor,nach);});for(const t of P.treppen)if(t.mauer.startsWith(rg.id+'_'))treppe(t);}));
   gruppe(200,()=>{for(const t of P.tuerme)if(t.id!=='bergfried')(t.form==='rund'?rundturm:eckturm)(t);if(P.art)rand_();});
-  gruppe(210,()=>(P.tuerme[0].form==='torhalle'?torhalle:eckturm)(P.tuerme[0]));
+  gruppe(210,()=>({torhalle,donjon}[P.tuerme[0].form]||eckturm)(P.tuerme[0]));
   gruppe(220,()=>{for(const g of P.tore)torhaus(g);bruecke();rampenmauern();});
   P.bauten.forEach((g,i)=>gruppe(300+i,()=>wo(g.x,g.boden,g.z,g.ry,()=>BAU[g.art](g))));
   /* Die Bauten zu zwei Netzen verschmelzen spart Zeichenaufrufe */
