@@ -2,7 +2,7 @@
    Burg in der Schlacht, Teil 2: Höfe nacheinander, Führung des Computers, Finale am Bergfried (27.12.2026). Regeln und Zahlen: dev/docs/regeln_belagerung.md B und C
    ==================================================================================================== */
 if(BU){(()=>{
-  const T_HOF=15,MAX=2,TURM_R=42,TURM_T=4,MUT=.4,T_FEUER=20,T_STURM=30,n=BU.n,att=1-WA.seite,vert=WA.seite,V0=GEL.mauer.schaden||0;
+  const GRABEN_D=24,T_HOF=15,MAX=2,TURM_R=42,TURM_T=4,MUT=.4,T_FEUER=20,T_STURM=30,n=BU.n,att=1-WA.seite,vert=WA.seite,V0=GEL.mauer.schaden||0;
   const FU=BU.P.fuehrung,NAME=FU?FU.name:n===3?['Zwinger','Vorburg','Kernburg']:['Kernburg'],DEN=FU?FU.den:n===3?['den Zwinger','die Vorburg','die Kernburg']:['die Kernburg'],NOM=FU?FU.nom:n===3?['Der Zwinger','Die Vorburg','Die Kernburg']:['Die Kernburg'];
   const TN=FU?FU.turm:{n:'Bergfried',kurz:'Bergfried',im:'im Bergfried',der:'Der Bergfried',den:'den Turm'};
   const {TO,ST}=BU.WERTE,w=(x,z)=>BU.toW(x,z),bf=BU.P.tuerme.find(t=>t.id==='bergfried');
@@ -27,7 +27,10 @@ if(BU){(()=>{
       if(r.verst)p=Whint[n-1];else if(r.tag==='gen'||r.werte.reit||r.werte.art||r.werte.ele)p=[Whint[n-1][0]+(i%2?5:-5)*0,Whint[n-1][1]];else if(fern){const k=Math.min(n-1,1);p=Wmit[k];f++;}else{const k=Math.min(n-1,i>>1),j=i-k*2;p=j<2?Wpost[k][j]:Whint[n-1];i++;}
       r.x=p[0];r.z=p[1];}
     for(const r of ROSTER){if(r.s===vert||r.verst||r.wandOk)continue;r.wandOk=1;const b=BU.toB(r.x,r.z),mx=BU.P.sporn(BU.GX+80)-12,bz=Math.max(-mx,Math.min(mx,b[1])),tief=Math.max(0,Math.min(84,b[0]-BU.GX)-40),x=Math.min(BU.GX+170,SW.linie(bz)+(r.werte.fern&&!r.werte.art?7:12)+tief*.5),q=w(x,bz);r.x=q[0];r.z=q[1];}};   // hinter der Schussweite der Burg
-  BU.aufMauer=()=>{S.n0=0;for(const u of U)if(u.side===vert)S.n0+=u.np;const F=U.filter(u=>u.fern&&wehrGeht(u)&&!u.ank);for(const u of F){const q=mauerFuer(u);if(q)wehrAuf(u,q,true);}SW.neu();for(const u of U)if(u.side===vert&&u.wehr==null){const k=Wpost.findIndex(L=>L.some(p=>Math.hypot(p[0]-u.cx,p[1]-u.cz)<1));u.hofZ=k<0?n-1:k;}};
+  BU.aufMauer=()=>{S.n0=0;for(const u of U)if(u.side===vert)S.n0+=u.np;const F=U.filter(u=>u.fern&&wehrGeht(u)&&!u.ank);for(const u of F){const q=mauerFuer(u);if(q)wehrAuf(u,q,true);}postenGraben(F);SW.neu();for(const u of U)if(u.side===vert&&u.wehr==null){const k=Wpost.findIndex(L=>L.some(p=>Math.hypot(p[0]-u.cx,p[1]-u.cz)<1));u.hofZ=k<0?n-1:k;}};
+  /* Liegt ein Graben vor der Mauer, sieht die Burg die Faschinen: ein Schützentrupp steht von Anfang an darüber (31.12.: seit jeder Mann einzeln über die Leiter steigt, kam er sonst erst, wenn der Graben halb voll war) */
+  const postenGraben=F=>{const g=BRE&&BRE.gr[0];if(!g||!F.length)return;const d=q=>Math.hypot(q.x-g.q.x,q.z-g.q.z),nah_=u=>u.wehr&&d(u.wehr)<GRABEN_D;const u=F.find(nah_)||F[0];
+    if(!nah_(u)){const q=WA.L.filter(q=>q.wehr&&!q.nurBr&&q.ring>=S.hof&&d(q)<GRABEN_D&&wehrFrei(q,u)).sort((a,b)=>d(a)-d(b))[0];if(!q)return;wehrAuf(u,q,true);}u.umz=g;};
   const mauerFuer=u=>{const r0=Math.min(n-1,n===1||BU.P.kniff&&BU.P.kniff.art==='kreuz'?S.hof:S.hof+1);return WA.L.filter(q=>q.wehr&&!q.nurBr&&q.ring>=r0&&wehrFrei(q,u)).sort((a,b)=>(a.ring-b.ring)*3+b.wert-a.wert)[0]||null;};
   BU.aufWehr=(q,u)=>q.wehr&&!q.nurBr&&q.ring>=S.hof;
   /* ---- Kniff der Bauweise ---- */
