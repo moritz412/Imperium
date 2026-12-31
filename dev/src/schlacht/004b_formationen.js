@@ -63,7 +63,7 @@ function formSpaet(K,r){
   return K.speer&&ep<4&&!/^U1_/.test(p)?'speer':'';   // Amerika: Einzelkampf, keine Ordnung (gemessen: ein Bonus machte es zu stark)
 }
 const formGrund=(K,r,gat)=>(r.epoche|0)>=FORM_EPOCHEN?formSpaet(K,r):K.reit||K.ele||K.art?'':K.sar?'sar':gat==='hoplit'?'hoplit':gat==='wild'&&!K.fern?'frei':'';
-const formName=u=>u.fa==='schildkroete'?(u.ant?'kroete':'kroete_alt'):u.fa==='keil'?(u.ant&&!u.reit?'keil':u.reit&&u.ein.epoche===2?'rkeil':'keil_alt'):u.fa==='schildwall'?(!u.ant?(u.def.speer?'speerwall':'wand_alt'):u.fo==='sar'?'sar':u.fo==='hoplit'?'hoplit_wall':'wand'):u.qU===u.i?'ring':u.fo;
+const formName=u=>u.fa==='karree'?'karree':u.fa==='schildkroete'?(u.ant?'kroete':'kroete_alt'):u.fa==='keil'?(u.ant&&!u.reit?'keil':u.reit&&u.ein.epoche===2?'rkeil':'keil_alt'):u.fa==='schildwall'?(!u.ant?(u.def.speer?'speerwall':'wand_alt'):u.fo==='sar'?'sar':u.fo==='hoplit'?'hoplit_wall':'wand'):u.qU===u.i?'ring':u.fo;
 const formW=u=>FORM[formName(u)]||FORM_LEER;
 /* Keil zu Fuß beim Zusammenprall: eine dünne Linie oder ein Schildwall bricht in der Mitte auf, an tiefen Reihen und Speeren bleibt er stecken */
 function formBruch(u,F){

@@ -238,7 +238,7 @@ const VARIANTS={
   janits:{role:'missile',ep:3,e1:4,g:['arabisch','steppe','persisch','semitisch','aegyptisch','griechisch'],pp:['osmanen'],n:'Janitscharen',m:{str:1.35,cost:1.35,upk:1.25},b:{ratk:1.25,def:1.25,mor:8},d:'Disziplinierte Musketen-Elite.',up:[]},
   kosak:{role:'cav',ep:3,e1:4,g:['slawisch','steppe'],n:'Kosaken',m:{str:1.0,cost:0.85,upk:0.85},b:{spd:1.3,atk:1.05},d:'Schnelle, unermüdliche Steppenreiter.',up:['ulan']},
   dragoner:{role:'cav',ep:3,e1:4,tech:'stehendesheer',n:'Dragoner',m:{str:1.15,cost:1.1,upk:1.0},b:{range:0.5,ratk:0.8,ammo:0.6},d:'Reiten zur Stelle und schießen aus dem Sattel.',up:['husar']},
-  kuerass:{role:'cav',ep:3,e1:4,tech:'kuerassiere',n:'Kürassiere',m:{str:1.35,cost:1.45,upk:1.35},bar:2,b:{chg:1.3,def:1.2},d:'Gepanzerte Reiter mit Pistolen.',up:[]},
+  kuerass:{role:'cav',ep:3,e1:4,tech:'kuerassiere',n:'Kürassiere',m:{str:1.35,cost:1.45,upk:1.35},bar:2,b:{chg:1.3,def:1.2},d:'Gepanzerte schwere Reiter mit Pallasch.',up:[]},
   grenad:{role:'sword',ep:3,e1:4,tech:'grenadiere',n:'Grenadiere',m:{str:1.35,cost:1.4,upk:1.25},b:{atk:1.2,mor:8},d:'Elite-Sturmtruppen.',up:['garde']},
   feldkan:{role:'art',ep:3,e1:4,n:'Feldkanonen',m:{str:0.9,cost:0.85,upk:0.85},b:{spd:1.35},d:'Leichter und beweglicher als schwere Geschütze.',up:['haubitze']},
   sowar:{role:'cav',ep:3,e1:4,g:['indisch'],n:'Sowar-Reiter',m:{str:1.2,cost:1.1,upk:1.05},b:{spd:1.15,atk:1.1},d:'Indische Reiterei mit Lanze und Säbel.',up:[]},
@@ -248,7 +248,7 @@ const VARIANTS={
   voltig:{role:'missile',ep:4,e1:4,n:'Voltigeure',m:{str:0.95,cost:0.8,upk:0.8},b:{spd:1.2,skirm:1},d:'Leichte Infanterie, schnell und wendig.',up:['jaeger']},
   husar:{role:'cav',ep:3,e1:4,n:'Husaren',m:{str:0.95,cost:0.85,upk:0.85},b:{spd:1.3,atk:1.05},d:'Leichte Reiterei für Aufklärung und Verfolgung.',up:[]},
   ulan:{role:'cav',ep:4,e1:4,g:['slawisch','germanisch','keltisch'],n:'Ulanen',m:{str:1.2,cost:1.15,upk:1.1},b:{chg:1.5},d:'Lanzenreiter mit gewaltigem Angriff.',up:[]},
-  haubitze:{role:'art',ep:4,e1:4,tech:'haubitzen',n:'Haubitzen',m:{str:1.3,cost:1.3,upk:1.2},bar:2,b:{range:1.1},d:'Steilfeuer über Mauern hinweg.',up:[]},
+  haubitze:{role:'art',ep:4,e1:4,tech:'haubitzen',n:'Haubitzen',m:{str:1.3,cost:1.3,upk:1.2},bar:2,b:{range:1.1},d:'Schwere Geschütze, etwas weiter als Feldkanonen. Brauchen freie Sicht.',up:[]},
   // Weitere Einzelgeschichten (gelten auch in der großen Kampagne)
   machimoi:{role:'spear',ep:0,e1:1,g:['aegyptisch'],n:'Machimoi',m:{str:1.1,cost:1.0,upk:0.95},b:{def:1.15},d:'Ägyptische Phalanx aus den Kriegerfamilien des Nils.',up:['phalanx']},
   galater:{role:'sword',ep:0,e1:1,g:['aegyptisch','griechisch'],n:'Galatische Leibwache',m:{str:1.3,cost:1.3,upk:1.2},bar:2,b:{atk:1.2,mor:10},d:'Keltische Söldner im Dienst der Ptolemäer.',up:[]},

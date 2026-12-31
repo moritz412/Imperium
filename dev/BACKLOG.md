@@ -13,6 +13,7 @@
 - Schwierigkeit beim Sturm auf eine volle Festung beurteilen: In Computerläufen hält die Stadt fast immer. Ist das zu schwer?
 
 ## Gerade in Arbeit
+- **Napoleon-Schlacht, Zweig `napoleon`** (fertig bis auf Zusammenführen). Offen gegenüber C6 (`napo_mess.js`, je rund 20 Läufe): Reiter von vorn gegen Füsiliere 15 %, gegen Linie 60 % (Ziel 25–40); in die Flanke 100 % bzw. 40 % (75–90; im Testfall dreht sich die Linie zu den Reitern); Reiter gegen Karree 15 % (höchstens 10); Geschütz gegen Karree 1,4-fach (1,5–2); 9 gegen 9 rund 220 s (240–360); Todesanteil Geschütze 33 % (20–30), Nahkampf 21–24 % (25–35). Nicht gebaut: Kolonne im Sturm, Kartätsche, eigene Haubitze, Schanzen, Hinweis bei anrückenden Reitern.
 - **Neue Stadtseite in der Kampagne**: Schritt 1 des Baukonzepts: Stände mit Stimmung und Wunsch, größtes Problem in einem Satz, Vorschau vor dem Bau. Regeln bleiben gleich. Freigegeben am 27.12.
 
 ## Als Nächstes
@@ -114,12 +115,15 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
   2. Reiter werden unterwegs abgefangen: `kampfTick` (015) wertet jeden Feind unter 6 m als Kontakt, auch wenn er nicht das Ziel ist.
   3. Schützen halten gegen Speerträger viel zu lange stand, Drücken dauert allgemein zu lange (Moralwerte MV_* in 014).
   4. Wetter in der Freien Schlacht: normal → Schnee → normal lässt den Schnee liegen (098_freie_schlacht, `freiGel`).
+- **v520 (erledigt):** UI-Etappe 4 Heer, Tisch und Geschichten (heerneu_t)
+- **v519 (erledigt):** Napoleon-Schlacht Pakete 2 bis 4 (karree_t, feuer_t, waffen_t)
 - **v518 (erledigt):** UI-Etappe 3 Reich, Lage und Gold (reichneu_t)
 - **v517 (erledigt):** Burgkampf und Burg-Grafik nach Moritz Testbelagerung
 - **v516 (erledigt):** Einheiten-Grafik Stufe 2
 - **v515 (erledigt):** UI-Etappe 2 Hof und Familie (107-109, hofneu_t)
 - **v514 (erledigt):** Speicherhaushalt iPad (speicher_ipad.md, speicher_mess, umschalt_mess)
 - **v513 (erledigt):** Weisses Schlachtfeld, Startmenue, Menueblitzer behoben (shader_t, ruhmweg_t, blitz_t)
+- **UI Etappe 4 (auf Zweig `ui-etappe4`, enthält 2 und 3, nicht in main, nicht veroeffentlicht):** Heerestafel, Haus und Ruf im Tisch, neue Oberflaeche in den Geschichten (116-118, heerneu_t.js). Offen: Mehrspieler alt; Vertraege-Seite und einige Dialoge (Feldzug, Soeldner) noch Fenster; rm_kampagne_t wackelt und „Konsulwahlen“ faellt auch ohne Etappe 4 durch; echtes iPad nicht getestet.
 - **UI Etappe 3 (auf Zweig `ui-etappe3`, nicht in main, nicht veroeffentlicht):** Lage links (111), Region mit Statthalter und Land (112), Ziele als Schauplatz (113), Schatzkammer mit Anleihe und Handel (114), eine Seite je Ware (115), Stadtseiten Haupt- und Nebenort gleich aufgebaut; Test reichneu_t.js. Offen: Wort „Provinzhauptstadt“ steht noch in Regeltexten; Ortsbilder auf der Regionsseite wiederholen sich; Struktur-Waechter weiter ueber der Grenze; echtes iPad nicht getestet.
 - **UI Etappe 2 (fertig auf Zweig `ui-etappe2`, nicht in main, nicht veroeffentlicht):** Hof als Saal mit vier Seiten, Unterseiten als Schauplaetze (107-109, hofneu_t.js). Offen: Portraets fuer Frauen und Kinder (FLUX), ev_glaubensbund hat Fahnen mit Hammer und Sichel (hier nur abgeschnitten, neu malen), Struktur-Waechter ueber der Grenze (schon auf main), aeltere Tests mit FAIL auch auf main. Naechste: Etappe 3.
 - **v512 (erledigt):** Reichswahl als Karte (110_weltwahl.js, weltwahl_t.js)

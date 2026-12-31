@@ -9,7 +9,7 @@ const E=(s,rolle,epoche,x,z,o)=>Object.assign({s,volk:'rom',kultur:'latein',roll
  // Sicht: eigene Reihe
  const reihe=(rolle,ep,o)=>[E(0,rolle,ep,0,-30,o),E(0,'sword',ep,0,-15),E(1,'sword',ep,0,30),E(1,'sword',ep,0,140)];
  for(const[n,rolle,ep,o,zu]of[['Muskete','missile',3,{},1],['Bogen','missile',2,{variante:'lang',kultur:'britisch'},0],['Kanone','art',4,{mann:30},1],['Blide','art',2,{mann:30},0]]){
-  r=await p.evaluate(async([e,zu,ki])=>{await stelle(e,ki);const S=SCHLACHT;S.start();const s=S._strahl(0,2),q=serie(2,'',12);return Object.assign(q,{s,txt:S.zustand(0),hin:S.hinweise()});},[reihe(rolle,ep,o),zu,[0,0]]);
+  r=await p.evaluate(async([e,zu,ki])=>{await stelle(e,ki);const S=SCHLACHT;S.start();S.units.forEach((u,i)=>{if(i)u.halten=true;});/* alles Fußvolk hält Feuer: ab 1789 hat es Musketen und zählte sonst bei den Schüssen mit */const s=S._strahl(0,2),q=serie(2,'',12);return Object.assign(q,{s,txt:S.zustand(0),hin:S.hinweise()});},[reihe(rolle,ep,o),zu,[0,0]]);
   ok(n+(zu?': eigene Reihe sperrt, Grund steht an der Einheit':': schießt über die eigene Reihe'),r.s==='reihe'&&(zu?!r.schuss&&r.txt==='keine Sicht':r.schuss>0),r);
   if(n==='Muskete'){ok('Einmaliger Hinweis erklärt den Grund',await p.evaluate(()=>SCHLACHT.hinweise().some(t=>/ohne freie Sicht/.test(t))),r.hin);await p.evaluate(()=>{SCHLACHT.waehle(0);const u=SCHLACHT.units[0];SCHLACHT.kamera(Math.PI,.35,48,u.mx,u.mz+12);});await p.waitForTimeout(2500);await p.screenshot({path:'/tmp/bild_sicht_reihe.png'});
    ok('Spieler: keine selbsttätige Bewegung',await p.evaluate(()=>Math.hypot(SCHLACHT.units[0].cx,SCHLACHT.units[0].cz+30)<1.5&&!SCHLACHT.units[0].hasDest));}}
@@ -19,11 +19,12 @@ const E=(s,rolle,epoche,x,z,o)=>Object.assign({s,volk:'rom',kultur:'latein',roll
  const kan=[E(0,'art',4,0,-55,{mann:30}),E(1,'sword',4,0,45),E(1,'sword',4,170,140)];
  const tr=await p.evaluate(async e=>{await stelle(e,[0,0]);SCHLACHT.start();return serie(1,'',90);},kan);ok('Trockener Boden: Kugeln prallen ab',tr.abprall>2,tr);
  // Enge im Kessel
+ if(!process.env.OHNE_KESSEL){   // OHNE_KESSEL=1: die sechs Kesselläufe dauern mit Software-Grafik länger als ein Prüflauf darf
  // ein einzelner Kessel streut je nach Verlauf von 0,03 bis 0,23 (kessel_mess.js, 28.12.), darum das Mittel über sechs feste Zufallsstarts
  const kes=[];for(let k=0;k<6;k++){await p.evaluate(k=>{let z=1000+k*7919;Math.random=()=>{z=z+0x6D2B79F5>>>0;let t=Math.imul(z^z>>>15,1|z);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};},k);kes.push(await p.evaluate(async e=>{await stelle(e,[1,1]);const S=SCHLACHT;S.start();S.pause(true);S.rechne(8,1/20);const u=S.units[0];u.morale=10;let m=0,n=0,g=0,txt='';for(let t=0;t<30&&u.strength>4;t++){S.rechne(1,1/20);if(u.gedr>g){g=u.gedr;}if(S.zustand(2)==='im Gedränge')txt='im Gedränge';if(S.zustand(0)==='im Kessel')txt=txt||'im Kessel';for(const id of u.occ)if(id>=0){n++;m+=S._enge(id);}}return{mittel:m/n,g,txt};},[E(0,'sword',0,0,0),E(0,'sword',0,170,-140),E(1,'sword',0,0,16),E(1,'sword',0,0,-16),E(1,'sword',0,17,0),E(1,'sword',0,-17,0)]));}
  r={mittel:kes.reduce((a,x)=>a+x.mittel,0)/kes.length,g:Math.max(...kes.map(x=>x.g)),txt:kes.map(x=>x.txt),einzeln:kes.map(x=>+x.mittel.toFixed(3))};
  const fr=await p.evaluate(async e=>{await stelle(e,[1,1]);const S=SCHLACHT;S.start();S.rechne(12,1/20);let m=0,n=0;for(let t=0;t<25;t++){S.rechne(1,1/20);for(const u of S.units)for(const id of u.occ)if(id>=0){n++;m+=S._enge(id);}}return m/n;},[E(0,'sword',0,0,-14),E(1,'sword',0,0,14)]);
- ok('Enge: im Kessel deutlich dichter als in der offenen Linie',r.mittel>fr*2&&fr<.15,{kessel:r,linie:fr});await p.close();
+ ok('Enge: im Kessel deutlich dichter als in der offenen Linie',r.mittel>fr*2&&fr<.15,{kessel:r,linie:fr}); } await p.close();
  // Regen
  p=await neu('&gel=plain&acker=0&wald=0&wetter=regen&tempo=zuegig');const re=await p.evaluate(async e=>{await stelle(e,[0,0]);const w=SCHLACHT.units[1].def.walk;SCHLACHT.start();return Object.assign(serie(1,'',90),{w});},kan);ok('Regen: keine Abpraller, Schritt langsamer',re.abprall===0&&Math.abs(re.w/1.35-.9)<.08,re);await p.close();
  // Wald

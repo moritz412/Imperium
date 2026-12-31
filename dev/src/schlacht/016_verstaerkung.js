@@ -88,14 +88,16 @@ function vorVerstecktem(u){   // nur versteckte Gegner im Feld: ohne Auftrag in 
 /* ---- Fähigkeiten (31.10., R1): Schildkröte, Keil, Schildwall (An/Aus) und Wurfsalve (einmal) ---- */
 function faehigListe(u){if(fpKann(u))return['feuerpfeil'];let L=FAEH[u.def.pakId]||[];
   if(u.ant&&!u.def.reit&&!u.fern&&u.gat==='wild'&&u.def.schild>0){const n=u.ein.kultur==='germanisch'&&!u.def.speer?'keil':'schildwall';L=L.filter(x=>x==='salve').concat(n);}   // Kelten: Schildwall (Caesar, BG I 24) · Germanen: Speere Schildwall, Schwerter Keil (Tacitus, Germ. 6)
-  if(u.def.reit&&!u.fern&&!u.wagen&&!u.def.wagen&&!L.includes('keil'))L=L.concat('keil');return u.def.ele||u.def.art?[]:L.filter(n=>n==='keil'?u.def.reit||u.ant&&u.gat==='wild':!u.def.reit&&!(n==='salve'&&u.fern));}
-function salveZiel(u){let b=-1,bd=PULVER_PAK[u.def.pakId]?54:30;for(const v of U){if(v.side===u.side||gone(v)||v.sn<=0||v.vers)continue;const d=Math.hypot(v.mx-u.mx,v.mz-u.mz);if(d<bd){bd=d;b=v.i;}}return b;}
-function salveBereit(u){return phase==='schlacht'&&!u.salveVerbr&&u.salveT<=0&&!u.engaged&&!u.fern&&!gone(u)&&u.state!=='flieht'&&u.fa!=='schildkroete'&&salveZiel(u)>=0;}
+  if(u.def.reit&&!u.fern&&!u.wagen&&!u.def.wagen&&!L.includes('keil'))L=L.concat('keil');if(u.def.ele||u.def.art)return[];L=L.filter(n=>n==='keil'?u.def.reit||u.ant&&u.gat==='wild':!u.def.reit&&!(n==='salve'&&u.fern));return feuerwaffe(u)&&!u.def.reit?['salve'].concat(L.filter(n=>n!=='salve')):L;}
+function salveZiel(u){const F=feuerwaffe(u);let b=-1,bd=F?Math.min(SALVE.weit,F.reich*.85):PULVER_PAK[u.def.pakId]?54:30;for(const v of U){if(v.side===u.side||gone(v)||v.sn<=0||v.vers||F&&!imBogen(u,v))continue;const d=Math.hypot(v.mx-u.mx,v.mz-u.mz);if(d<bd){bd=d;b=v.i;}}return b;}
+function salveBereit(u){if(feuerwaffe(u))return phase==='schlacht'&&!u.engaged&&!gone(u)&&u.state!=='flieht';return phase==='schlacht'&&!u.salveVerbr&&u.salveT<=0&&!u.engaged&&!u.fern&&!gone(u)&&u.state!=='flieht'&&u.fa!=='schildkroete'&&salveZiel(u)>=0;}
+function salveGrund(u){return u.salveT>0?'wirft':u.salveVerbr?'verbraucht':u.engaged?'im Nahkampf':salveZiel(u)<0?'kein Ziel':'';}
 function faehigWahl(u){const L=faehigListe(u);if(!L.length)return null;if(L.includes('salve')&&salveBereit(u))return'salve';return L.find(n=>n!=='salve')||'salve';}
 function faehigFk(u){u.fk=u.fa==='schildkroete'?.62:u.fa==='schildwall'?FORM_K.eng:u.eng?FORM_K.eng:FORM_K.locker;}
 function faehigAnwenden(u,n){
   if(!u||gone(u)||u.state==='flieht'||phase!=='schlacht'||!faehigListe(u).includes(n))return false;
   if(n==='feuerpfeil')return fpSchalten(u,!u.fp);
+  if(n==='salve'&&feuerwaffe(u))return salveSchalten(u);
   if(n==='salve'){
     if(!salveBereit(u))return false;
     u.fZ=salveZiel(u);u.salveT=7;u.salveVerbr=true;halt(u);
@@ -111,6 +113,7 @@ function faehigAnwenden(u,n){
 }
 function salveEnde(u){u.salveT=0;u.fZ=-1;for(let s=0;s<PRO;s++){const id=u.occ[s];if(id>=0)sAmmo[id]=0;}}
 function salveTick(u,dt){
+  if(feuerwaffe(u)){if((u.salveT-=dt)<=0){u.salveT=0;u.salveW=null;}return;}
   u.salveT-=dt;let rest=0;for(let s=0;s<PRO;s++){const id=u.occ[s];if(id>=0&&sSt[id]<=S_FLIEH)rest+=sAmmo[id];}
   if(u.engaged||u.state==='flieht'||gone(u)||rest===0||u.salveT<=0||(u.fZ>=0&&gone(U[u.fZ])))salveEnde(u);
 }
@@ -296,6 +299,7 @@ function reitKI(u){
     if(v.side===u.side||gone(v)||verst0(v))continue;
     const d=Math.hypot(v.cx-u.cx,v.cz-u.cz);let sc=d;
     if(v.fern&&v.mun>0)sc*=(!BD||BD.gezielt)?.55:.9;else if(v.def.speer)sc*=v.def.pike?2.6:1.9;
+    if(v.fa==='karree')sc*=4;
     if(v.state==='flieht')sc*=.5;if(v.def.reit)sc*=1.3;
     if(sc<bs){bs=sc;best=v;}
   }
@@ -334,6 +338,7 @@ function ki(u){
   if(gone(u)||u.state==='flieht')return;
   if(RUHIG&&!WA&&u.fern&&!u.art&&KIS[u.side]&&!u.engaged&&schlachtZ>300*ZK&&!(u.schiessT>0)&&!U.some(v=>v.side===u.side&&!gone(v)&&v.state!=='flieht'&&!v.fern&&!v.def.reit)){   // nur noch Schützen und Reiter: die Schützen gehen heran, sonst standen sich beide nur gegenüber
     const T=naechster(u,false)||naechster(u,true);if(T&&Math.hypot(T.cx-u.cx,T.cz-u.cz)>u.fern.reich*.6){auftrag(u,T.i,false);return;}}
+  if(KIS[u.side]&&(karreeKI(u)||feuerKI(u)))return;
   if(u.fern&&fernKI(u))return;
   if(!KIS[u.side]){if(u.stance==='angreifen'&&!u.engaged&&u.atkT<0)autoZiel(u);return;}
   kiFaehig(u);

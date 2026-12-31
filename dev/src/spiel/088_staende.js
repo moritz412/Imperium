@@ -115,6 +115,7 @@ function stzVq(){const pi=STZ.pi,P=S.prov[pi],d=PROV_DEF[pi],f=S.player,T=vierte
 // Die Marke im Kopf sagt auf einen Blick, was für ein Ort das ist (Moritz 31.12.: war verwirrt, dass Orte verschieden gebaut werden)
 function stzHaupt(pi){try{const h=vqAn()?vqHaupt(PROV_DEF[pi].reg):null;return h!=null&&h>=0&&h!==pi?h:(landAn()?hauptorte(PROV_DEF[pi].reg).find(i=>i!==pi):null);}catch(e){return null;}}
 function stzMarke(pi,vq){if(vq!=null)return`<span class="stm haupt"><i>${isCapProv(pi)?'Hauptstadt des Reiches':vq?'Provinzhauptstadt':'Hauptort'} · hier wachsen Viertel</i></span> `;
+  if(!landAn())return isCapProv(pi)?'<span class="stm haupt"><i>Hauptstadt</i></span> ':'';
   if(istHauptort(pi))return`<span class="stm haupt"><i>${isCapProv(pi)?'Hauptstadt':'Hauptort'}</i></span> `;const h=stzHaupt(pi);
   return h==null?'<span class="stm"><i>Nebenort · hier baust du einzelne Häuser</i></span> ':`<button class="stm" data-stx="zum"><i>Nebenort von ${esc(PROV_DEF[h].city)} · hier baust du einzelne Häuser ›</i></button> `;}
 function stzHtml(){if(vqAn()&&vtAn(STZ.pi))return stzVq();const pi=STZ.pi,P=S.prov[pi],d=PROV_DEF[pi],f=S.player,L=stzListe(pi),o=provOrder(pi),id=x=>x.frei?x.frei+x.i:x.k;if(!L.some(x=>id(x)===STZ.k)){const fr=L.find(x=>x.frei);STZ.k=L.length?id(fr||L[0]):null;STZ.s=0;}const sel=L.find(x=>id(x)===STZ.k),w=(t,c)=>`<span style="--f:${c}">${esc(t)}</span>`,G='#8fbf6a',M='#e0a944',R='#e58a62';

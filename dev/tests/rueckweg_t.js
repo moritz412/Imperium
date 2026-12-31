@@ -45,7 +45,7 @@ await tipp('Einstellungen',1800);await tipp('#dialog .areatabs button:nth-child(
 await tipp('Spielstand teilen',1500);await tipp('#mExp',1800);await ist('Menü → Mehr → Exportieren',/^fenster:Export/);await X();await ist('✕ → Mehr',/^fenster:Mehr/);await X();await ist('✕ → Menü',/^mnsz/);
 await tipp('Speichern',1800);await p.keyboard.press('Escape');await p.waitForTimeout(900);await ist('Escape aus Speichern → Menü',/^mnsz/);await X();await ist('✕ aus dem Menü → Karte',/^karte$/);
 await zurKarte();await tipp('[data-lt="dipl"]',2500);await tipp('[data-dw="vertr"]',1800);await ist('Diplomatie → Verträge',/^fenster:/);await X();await ist('✕ → Diplomatiekarte',/dkarte/);await tipp('[data-dw="wand"]',1800);await ist('Diplomatie → Alle Herrscher',/^dsz/);await X();await ist('✕ → Diplomatiekarte (Herrscher)',/dkarte/);
-await zurKarte();await tipp('[data-lt="dipl"]',3000);await tipp('[data-dk=etrusker]',1200);await tipp('[data-dgo]',1800);await ist('Karte → Verhandlungstisch',/^vsz/);await tipp('[data-vk="mehr"]',1800);await ist('Tisch → Haus und Ruf',/^fenster:/);
+await zurKarte();await tipp('[data-lt="dipl"]',3000);await tipp('[data-dk=etrusker]',1200);await tipp('[data-dgo]',1800);await ist('Karte → Verhandlungstisch',/^vsz/);await tipp('[data-vk="mehr"]',1800);await ist('Tisch → Haus und Ruf',/^vsz/);ok('Haus und Ruf klappt im Tisch auf',await p.evaluate(()=>!!document.querySelector('#szene .hausk')));
 ok('Haus und Ruf: kein „Zurück“ neben ✕',await p.evaluate(()=>![...document.querySelectorAll('#dialog button')].some(b=>b.offsetParent&&/^‹?\s*Zurück$/.test(b.textContent.trim()))));
 await X();await ist('✕ → Tisch',/^vsz/);await X();await ist('✕ → Diplomatiekarte (Tisch)',/dkarte/);await X();await ist('✕ → Karte',/^karte$/);
 
@@ -92,7 +92,10 @@ for(const nr of[0,1]){await p.reload({waitUntil:'domcontentloaded'});await p.wai
   const weg=()=>p.evaluate(()=>{window.showEvent=(E,c,n)=>n&&n();document.querySelectorAll('.cine').forEach(x=>x.remove());try{SZ.weg();}catch(e){}closeModal();});for(let i=0;i<6;i++)await weg();await p.waitForTimeout(3000);
   const name=await p.evaluate(()=>S.scen&&S.scen.id),vorher=await hinten();console.log('  Geschichte',name);
   for(const[w,fn,klein]of[['Menü',()=>openMenu(),1],['Speichern',()=>openSaveSlots()],['Laden',()=>openLoad()],['Einstellungen',()=>openSettings('ton')],['Oberfläche',()=>openSettings('ui')],['Rückfrage',()=>confirmAct('Belagerung abbrechen?','Der Fortschritt geht verloren.','Belagerung abbrechen',()=>{}),1]]){
-    await weg();await p.evaluate(fn);await p.waitForTimeout(1800);const K=await kontrast(),schlecht=K.filter(x=>x.k<3);
+    await weg();await p.evaluate(fn);await p.waitForTimeout(1800);
+    // seit UI-Etappe 4 ist das Menü auch in Geschichten die neue Seite
+    if(w==='Menü'){ok(`${name}, Menü: neue Menüseite`,await p.evaluate(()=>!document.getElementById('szene').hidden&&/mnsz/.test(document.getElementById('szene').className)));await foto(`g${nr}_${w}`);ok(`${name}, Menü: Karte dahinter unverändert`,await hinten()===vorher,[vorher,await hinten()]);continue;}
+    const K=await kontrast(),schlecht=K.filter(x=>x.k<3);
     ok(`${name}, ${w}: Titel und Punkte lesbar`,K.length>1&&!schlecht.length,schlecht.length?schlecht:K);await foto(`g${nr}_${w}`);
     const deckt=await p.evaluate(()=>document.getElementById('modal').classList.contains('blv'));if(klein||!deckt)ok(`${name}, ${w}: Karte dahinter unverändert`,await hinten()===vorher,[vorher,await hinten()]);}
   await weg();await p.waitForTimeout(800);ok(`${name}: nach dem Schließen wie zuvor`,await hinten()===vorher,await hinten());}

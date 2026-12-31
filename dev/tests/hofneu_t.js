@@ -112,7 +112,7 @@ await zurKarte();await js(()=>szLage());await p.waitForTimeout(800);await tipp('
 // ---------- 9. Alte Sprünge landen auf neuen Seiten ----------
 for(const[t,re]of[['hof',/\bhsz\b/],['fam',/hz-fam/],['pol',/hz-pol/],['kir',/hz-kir/],['gov',/gvlist/],['rat',/lgsz/]]){await zurKarte();await js(t=>openHof(t),t);await p.waitForTimeout(900);await ist(`openHof('${t}') → neue Seite`,re);}
 await zurKarte();await js(()=>openRat());await p.waitForTimeout(900);await ist('openRat() → Lage',/lgsz/);
-ok('In Geschichten bleibt das alte Fenster',await js(()=>{SZ.weg();closeModal();S.scen={id:'test'};openHof('hof');const a=!document.getElementById('modal').hidden;closeModal();delete S.scen;return a;}));
+ok('Auch in Geschichten die neue Seite (UI-Etappe 4)',await js(()=>{SZ.weg();closeModal();S.scen={id:'test'};openHof('hof');const a=document.getElementById('modal').hidden&&/\bhsz\b/.test(document.getElementById('szene').className);SZ.weg();delete S.scen;return a;}));
 
 // ---------- 10. Kulturen und Epochen: Bilder, Kontrast, Schrift ----------
 const messen=()=>js(()=>{const L=[...document.querySelectorAll('#szene h1,#szene h2,#szene h3,#szene p,#szene b,#szene small,#szene button,#szene span')].filter(e=>e.offsetParent&&[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()));

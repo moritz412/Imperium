@@ -13,6 +13,7 @@ schlacht/004_0_stadtplan.js
 schlacht/004_kern.js
 schlacht/032_stadt_viertel.js
 schlacht/004b_formationen.js
+schlacht/004c_waffen.js
 schlacht/027b_foto.js
 schlacht/027c_feinform.js
 schlacht/005_1_figurenmotor.js
@@ -33,6 +34,8 @@ schlacht/015_4_kampfregeln.js
 schlacht/015b_kinomoment.js
 schlacht/016_verstaerkung.js
 schlacht/016b_feuerpfeile.js
+schlacht/016c_feuer.js
+schlacht/016d_karree.js
 schlacht/017_bewegung.js
 schlacht/017b_gefuege.js
 schlacht/017c_umstellt.js

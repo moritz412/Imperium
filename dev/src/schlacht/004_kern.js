@@ -101,7 +101,7 @@ const FAEH_TEXT={
   schildwall:'Schildwall: die Einheit steht Schild an Schild und läuft nicht.',
   salve:'Salve: einmal je Schlacht Speer oder Muskete auf die nächste Einheit (Speer 32 m, Muskete 55 m, nicht im Nahkampf).'};
 const SALVE_F={typ:'speer',schildW:.9,reich:32,nachl:[.6,1.8],vorrat:1,schaden:1.3,moral:.4,clip:'speerwurf',wurfT:.55,v:24,weich:0,rueck:0};
-const SALVE_K={typ:'kugel',reich:58,nachl:[.4,1.4],vorrat:1,schaden:2.4,moral:.9,clip:'bogen',wurfT:.735,v:190,weich:0,rueck:0,streu:1.1,schildW:.12},salveF=u=>PULVER_PAK[u.def.pakId]?SALVE_K:SALVE_F;
+const SALVE_K={typ:'kugel',reich:58,nachl:[.4,1.4],vorrat:1,schaden:2.4,moral:.9,clip:'bogen',wurfT:.735,v:190,weich:0,rueck:0,streu:1.1,schildW:.12},salveF=u=>PULVER_PAK[u.def.pakId]?SALVE_K:SALVE_F;   // SALVE_K: Musketen unter Ausrüstung der Frühen Neuzeit
 const ECHT_RANG=[{n:'Rekruten',b:0,m:0},{n:'Erprobt',b:.05,m:5},{n:'Veteranen',b:.1,m:10},{n:'Elite',b:.15,m:15},{n:'Legendär',b:.2,m:25}];   // wie RANKS der Kampagne
 const STUFE_NAME=['einfach','verbessert','beste'];
 const r1=x=>Math.round(x*10)/10;
@@ -244,7 +244,8 @@ function schlachtEinheit(e){
   const f=[];
   if(art){f.push(ue>=3?'Geschütze: größte Reichweite, lange Nachladezeit, die Vollkugel reißt ganze Reihen':'Geschütze: größte Reichweite, lange Nachladezeit, durchschlagender Bolzen');f.push('Sehr langsam; die Bedienung wehrt sich im Nahkampf kaum');}
   else if(fern)f.push(fern.typ==='stein'?'Schleuderer: große Reichweite':fern.typ==='pfeil'?'Bogenschützen: größte Reichweite':fern.typ==='kugel'?'Musketen: schwere Treffer, langsam zu laden, Schilde helfen kaum':'Wurfspeere: kurze Reichweite');
-  else if(PULVER_PAK[pak]&&!reit)f.push('Eine Salve aus nächster Nähe, dann das Bajonett');
+  else if(PULVER_PAK[pak]&&!reit)f.push(ue>=3?'Musketen: feuern von selbst; Feuer halten und als Salve aus der Nähe entladen':'Eine Salve aus nächster Nähe, dann das Bajonett');
+  else if(ue>=3&&reit&&/dragoner/.test(pid))f.push('Karabiner: schießen im Stehen aus dem Sattel');
   if(B.skirm)f.push('Plänkeln: weicht dem Nahkampf aus');else if(rolle==='missile')f.push('Plänkeln (Fernkämpfer weichen aus)');
   if(B.pike)f.push('Pike: Abwehr ×1,5 gegen Ansturm von vorn');
   if(B.brecher)f.push('Zweihänder: gegen Piken Angriff ×1,6 und Abwehr ×1,5');
@@ -255,6 +256,8 @@ function schlachtEinheit(e){
   if(reit&&fern&&!wagen)f.push(fern.typ==='pfeil'?'Pfeile vom Pferd'+(B.skirm?': weicht früh aus':''):'Wurfspeere vom Pferd: weicht früh aus');
   if(werte.ans>=1.6&&!reit)f.push('Wuchtiger Ansturm');
   if(spd>1.05)f.push('Schnell');else if(spd<.95)f.push('Langsam');
+  werte.sym=waffenSym(ue,pid,pak,rolle,reit,art,geraet)||werte.sym;
+  muskeWerte(werte,ue,pid,pak,rolle,reit,art);
   const mann=e.mann!=null?e.mann|0:Math.round(R0.men*(M.men||1));
   const bild=e.bildUrl?{typ:'url',url:e.bildUrl}:e.kultur==='indigen'&&!(P.sheet>=0)?{typ:'wappen'}:P.sheet>=0?{typ:'sheet',sheet:P.sheet}:art&&D.profile[ue<3?'torsion':'feldkan'].sheet>=0?{typ:'sheet',sheet:D.profile[ue<3?'torsion':'feldkan'].sheet}:{typ:'ui',key:'u_e'+ue+'_'+rolle};
   return{id:pid,name:P.n+(tier?' (Veteranen)':''),rolle,epoche:ep,ausruestungEpoche:ue,kit:P.kit,paket:pak,paketGenau:genau,reittier:ele?'E_elefant':kamel?'K_kamel':null,
