@@ -1,0 +1,14 @@
+PASS hoehe: vor „Beginnen“ schießt niemand, alle hinter der Schussweite  {"still":true,"unsicher":[],"verlust":0,"phase":"schlacht"}
+PASS hoehe: in den ersten 20 s ohne Befehl keine Verluste  0
+PASS ring: vor „Beginnen“ schießt niemand, alle hinter der Schussweite  {"still":true,"unsicher":[],"verlust":0,"phase":"schlacht"}
+PASS ring: in den ersten 20 s ohne Befehl keine Verluste  0
+PASS castello: vor „Beginnen“ schießt niemand, alle hinter der Schussweite  {"still":true,"unsicher":[],"verlust":0,"phase":"schlacht"}
+PASS castello: in den ersten 20 s ohne Befehl keine Verluste  0
+MESSUNG Schutz (Verlust in % von 40 Mann, je 8 Saaten; setz = Gefallene Schützen in 12 s [ohne, mit] Setzschilde) {"hoehe":{"setz":[54,13],"ohne":36.9,"ohneZeit":97.8,"mit":5.6,"mitZeit":90.5,"kahl":74.1,"kahlZeit":98,"schirmOhne":16.6,"schirmOhneZeit":39.8,"schirmMit":4.1,"schirmMitZeit":38,"ram":47.5,"ramZeit":127},"ring":{"setz":[48,14],"ohne":46.9,"ohneZeit":101.5,"mit":4.4,"mitZeit":93.3,"kahl":71.9,"kahlZeit":101.8,"schirmOhne":15.9,"schirmOhneZeit":39.5,"schirmMit":8.1,"schirmMitZeit":38.8,"ram":31.9,"ramZeit":124.3},"castello":{"setz":[28,3],"ohne":12.2,"ohneZeit":85,"mit":7.8,"mitZeit":83.8,"kahl":25.3,"kahlZeit":87.3,"schirmOhne":18.8,"schirmOhneZeit":39.3,"schirmMit":23.4,"schirmMitZeit":40.8,"ram":33.8,"ramZeit":132}}
+PASS Setzschilde senken die Verluste der Schützen  [[54,13],[48,14],[28,3]]
+PASS Schirme senken die Verluste beim Füllen  [96,171.3]
+PASS Deckungsfeuer senkt die Verluste beim Füllen  [17.8,96]
+PASS hoehe: Füllen samt Anmarsch ohne Deckungsfeuer kostet 30 bis 50 % (Richtwert 30 bis 45)  36.9
+PASS ring: Füllen samt Anmarsch ohne Deckungsfeuer kostet 30 bis 50 % (Richtwert 30 bis 45)  46.9
+PASS Keine Seitenfehler  []
+ENDE 0 nach 175 s
