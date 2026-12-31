@@ -1,0 +1,11 @@
+PASS nur die passenden Völker  {"hunnen":true,"parther":true,"numider":true,"normannen":true,"mauren":true,"mamluken":true,"rom":false,"franken":false,"china":false}
+MESSUNG {"ohne":{"gefechte":28,"siege":17,"eigeneTote":0.153,"feindTote":0.264,"versuche":0,"hereingefallen":0,"sek":186},"mit":{"gefechte":28,"siege":13,"eigeneTote":0.221,"feindTote":0.214,"versuche":2.93,"hereingefallen":2.64,"sek":287}}
+PASS Computer setzt die List gelegentlich ein, und es fallen welche darauf herein  {"ohne":{"gefechte":28,"siege":17,"eigeneTote":0.153,"feindTote":0.264,"versuche":0,"hereingefallen":0,"sek":186},"mit":{"gefechte":28,"siege":13,"eigeneTote":0.221,"feindTote":0.214,"versuche":2.93,"hereingefallen":2.64,"sek":287}}
+FAIL Wirkung spürbar, aber nicht entscheidend (Siege höchstens +7 von 28)  [17,13]
+PASS Disziplinierte fallen seltener herein, Wiederholung wirkt schwächer, höchstens zweimal je Reiterschar  {"wild":0.92,"veteran":0.28,"phalanx":0.32,"spaeter":0.39,"gelungeneBefehle":1}
+PASS Knopf „Scheinflucht“ bei den Reitern
+PASS Reiter weichen, Fußvolk läuft nach  {"weg":9.4,"folgt":1,"banner":false}
+PASS dann machen sie kehrt  {"list":[[false,3,1.2],[false,-1,1]],"gegner":[1,0.6]}
+PASS keine Fehler  []
+7/8
+ENDE 1 nach 216 s
