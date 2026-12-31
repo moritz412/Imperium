@@ -1,0 +1,36 @@
+{"an":true,"anfang":"{\"herz\":{\"w\":\"heilig\",\"s\":1,\"e\":0},\"vor\":{\"w\":\"lager\",\"s\":1,\"e\":0}}","pl":4,"eink0":37,"kost":{"st":1,"L":[["market",0,1],["lagerhaus",0,1]],"mod":[],"weg":["temple"],"gold":145,"alt":false,"t":3,"why":""},"s":true,"doppelt":false,"mark":1,"eink1":39,"vorA":{"w":"lager","s":1,"e":0},"reiter":1,"farmWeg":1,"rek":true,"zur":65,"f0":7.2,"umbau":[0,1],"f1":9.7,"verb":["Gelehrte Priester"],"name":"Gelehrte Priester","rolle":"reiter","stufe":{"st":2,"L":[["temple",1,2]],"mod":[],"weg":[],"gold":155,"alt":false,"t":3,"why":""},"scen":false,"uml":false,"slots":true,"verl":1}
+PASS Viertel nur in eigenen Hauptorten des freien Spiels
+PASS Bau beginnt, immer nur einer
+PASS Forum bringt Gold  37 -> 39
+PASS Reiterhof erlaubt Reiterei
+PASS Abbruch erstattet  65
+PASS Umbau ersetzt den alten Bau  0/1
+PASS Verbindung wirkt  7.2 -> 9.7
+PASS Beiname  Gelehrte Priester · reiter
+PASS Stadttruppe: erst ab Stufe II, eine je Stadt, eigener Name  {"a":false,"n":"Stadtgarde von Roma","z":false,"k":true,"xp":300,"str":[10.6,9.6]}
+PASS Verlust der Hauptstadt halbiert das Umland  1
+PASS Bauplätze stimmen
+PASS Leiste zeigt die fünf Orte  {"v":4,"f":1,"g":5}
+PASS Provinzfenster: vier Viertel und Festung, keine Einzelgebäude  {"n":4,"f":true,"e":false,"h":1}
+PASS Auswahl öffnet  {"w":3,"b":true}
+{"std":true,"aus":false,"tax0":51,"an":true,"scen":false,"fremd":true,"nurRom":true,"cap2":3,"st2":3,"voll":"Erst als Stadt (ein Marktflecken trägt 3 Stufen)","cap1":1,"cap5":9,"haupt":true,"ohne":"Erst die Richtung wählen","nach":[true,1,true,"Gebaut wird Straßenstation I."],"vor":{"ok":true,"st":2,"ri":"fern","k":570,"r":4,"b":2,"g":5,"l":2,"txt":["Straße oder Hafen fehlt hier noch. Der Ausbau des Marktes baut die Straße mit.","Gebaut wird Markt II, Straßenstation II, Lagerhaus I, Handelskontor I.","Mehr Bürger, höhere Ansprüche: Ordnung −0,3."],"typ":true},"start":true,"doppelt":false,"bau":{"richtung":"fern","name":"Fernhandel","stufe":2,"runden":4,"von":4,"umwidmen":false},"markt":{"w":"fern","s":2,"e":0,"m":19},"geb":[2,1],"w0":3,"m1":[1,1,true],"m3":[3,0.5],"w3":1.5,"fehlt":["Schreibstoff"],"m0":[0,1],"um":[1,3,2,""],"umS":true,"umK":0,"umN":"die Reiche","umMitte":1,"umE":["glaube",2,1],"stt":"Stadtgarde von Roma","bn":"die Reiche","rolle":"heer","L":2,"h":true,"summe":[66.8,66.8],"gleich":true,"neben":[14,10.5],"nebenOk":true,"hauptOk":true,"f1":0.9,"h1":true,"bel":[10.5,10.5,19,19,0.8],"s3n":"Stufe III nur in der Provinzhauptstadt","s3h":"Markt: braucht Handelsrouten","wirkt":2,"mauer":"Die große Mauer steht nur in der Provinzhauptstadt","vz":{"ok":true,"k":300,"r":3,"w":"","selbst":"Ist schon die Hauptstadt","reich":"Die Hauptstadt des Reiches bleibt Hauptstadt ihrer Provinz"},"vzS":true,"vzG":300,"vzRuht":[null,11.5,11.5],"vzNeu":true,"verl":[null,3],"verlNeu":true}
+PASS Schalter steht auf AN; ausgeschaltet keine neuen Viertel
+PASS AN: jedes geführte Volk im freien Spiel; VQ_ALLE aus: nur Rom
+PASS Stufen je Ortsgröße 1/3/5/7/9  Erst als Stadt (ein Marktflecken trägt 3 Stufen)
+PASS Vorschau: braucht, bringt, belastet  Straße oder Hafen fehlt hier noch. Der Ausbau des Marktes baut die Straße mit. | Gebaut wird Markt II, Straßenstation II, Lagerhaus I, Handelskontor I. | Mehr Bürger, höhere Ansprüche: Ordnung −0,3.
+PASS Gesperrt, aber unvollständig: Nachholen auf gleicher Stufe  Gebaut wird Straßenstation I.
+PASS Markt II Fernhandel wird gebaut  [2,1]
+PASS Mangel: Warnung nach einer, halbe Wirkung nach drei Runden  3 -> 1.5
+PASS Umwidmen: drei Runden ohne Wirkung  [1,3,2,""]
+PASS Stadttruppe, Beiname, Rolle  Stadtgarde von Roma · die Reiche · heer
+PASS Hauptstadt-Anteil verlagert und vermehrt nicht (Markt II)  66.8 = 66.8, Nebenort 14 -> 10.5
+PASS Markt I: Anteil kommt zu 90 % an
+PASS Belagerte Hauptstadt: der Anteil der Nebenorte fehlt  10.5/10.5/19/19/0.8
+PASS Stufe III und große Mauer nur in der Provinzhauptstadt  Markt: braucht Handelsrouten
+PASS Hauptstadt verlegen: Kosten, Umzug, Markt ruht  {"ok":true,"k":300,"r":3,"w":"","selbst":"Ist schon die Hauptstadt","reich":"Die Hauptstadt des Reiches bleibt Hauptstadt ihrer Provinz"}
+PASS Hauptstadt verloren: drei Runden kein Markt, dann neue Hauptstadt  [null,3]
+PASS AN: vier Viertel bedienbar  {"k":4,"l":4,"txt":"Roma, die Reiche · Provinzhauptstadt · 5 von 7 StufenMarktFernhandelHandwerkNoch freiHeerFußvolkGeistGlaubewirkt halb: Schreibstoff\n   Fest
+PASS AN: Stadtseite zeigt sechs Kacheln (mit Wahrzeichen), Richtung, Vorschau und Umwidmen  Geist: Glaube II Schreibstoff fehlt: Das Viertel wirkt nur halb. Schreibstoff einhandeln. Ausbau auf III Braucht Schreibstoff fehlt, Luxuswaren fehlt Bringt Ordnung +2,7 Belastet −3 Gold je Runde Temp
+PASS Keine Fehler  
+32/32
+ENDE 0 nach 101 s
