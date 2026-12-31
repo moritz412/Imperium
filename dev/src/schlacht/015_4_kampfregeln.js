@@ -371,6 +371,7 @@ function fernZiel(u){   // Ziel-Einheit u.fZ : befohlene, sonst nächste in Reic
   let bw=R;
   for(const v of U){if(v.side===u.side||gone(v)||v.sn<=0||v.vers)continue;if(!imBogen(u,v))continue;
     if(BU&&u.art&&u.side===WA.seite&&!v.art&&SW.sicher(v.cx,v.cz))continue;   // die Geschütze der Burg lassen, wer hinter der Linie „Schussweite der Burg“ steht
+    if(BU&&!u.art&&u.side===WA.seite&&v.art&&SW.sicher(v.cx,v.cz))continue;   // ebenso die Schützen: die Bedienung reichte sonst einen Schritt über die Linie und verlor Männer, ehe ein Befehl kam
     const d=Math.hypot(v.mx-u.mx,v.mz-u.mz)/(1+Math.max(-.12,Math.min(.25,(u.hoehe-v.hoehe)*.02))),w=(KIS[u.side]&&v.ant?d*(formW(v).ziel||1):d)*(BU&&u.side===WA.seite&&v.wA&&v.wA.graben&&!v.wA.graben.voll?NIEDER.ziel:1);if(d<R&&w<bw){const g=sicht(u,v);if(g){if(!gr)gr=g;continue;}bw=w;u.fZ=v.i;}}   // von oben weiter (22.12.)
   sperre(u,u.fZ<0&&!u.wZ?gr:'');
 }
