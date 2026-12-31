@@ -1,0 +1,1 @@
+[{"n": "kniff", "c": "node -r ./cloud.js kniff_t.js"}, {"n": "rollen", "c": "node -r ./cloud.js truppenrollen_t.js"}, {"n": "epoche", "c": "node -r ./cloud.js eschlacht_epoche_t.js"}]
