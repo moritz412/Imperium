@@ -73,3 +73,9 @@ const SP_ERSATZ=['hof_statthalter_rom','hof_berater_rom','vm_griechisch_x1','gp_
 const spaetKpOk=kp=>!spaetKoepfe(S.player,ep())||SP_KOPF.includes(kp.split('|')[0])||SP_ERSATZ.includes(kp.split('|')[0]);
 // Direkt nach dem Wechsel gibt es genug zu lesen: Rang wartet eine Runde, die Vorstellung des Erzfeinds zwei (Kriege und Feldzüge nicht)
 const nachWechsel=n=>spFrei()&&!S.mp&&ep()>0&&S.epochTurn>1&&S.turn-S.epochTurn<=n;
+// ---------- Nach dem Wechsel höchstens zwei Entscheidungsfenster je Runde. Was wartet, bleibt in seiner Schlange im Spielstand (S.krQ, S.dipQ, F.migQ …) und kommt in den Runden danach ----------
+const EV_B={t:-1,n:0},evZahl=()=>{if(EV_B.t!==S.turn){EV_B.t=S.turn;EV_B.n=0;}EV_B.n++;};
+// eilig: Krisen und Putsch haben Fristen, sie bekommen ihren Platz vor allem anderen
+function evFrei(schon,eilig){if(!nachWechsel(12))return true;const d=S.turn-S.epochTurn;if(d<1)return false;const E=eilig?0:((S.krQ||[]).length+((S.pk2&&S.pk2.q)||[]).length);return(EV_B.t===S.turn?EV_B.n:0)+(schon||0)+E<(d<=8?2:3);}
+// Warteschlange nur so weit leeren, wie Platz ist
+function evTeil(Q,schon,holen){if(!nachWechsel(12))return holen();let n=0;while(evFrei((schon||0)+n)&&n<9)n++;if(!n)return[];const rest=Array.isArray(Q)?Q.splice(n):[],o=holen();if(rest.length)Q.push(...rest);return o;}

@@ -1,0 +1,1 @@
+[{"n": "s533", "c": "node -r ./cloud.js zz_altstand.js zz_533.html v533"}, {"n": "s534", "c": "node -r ./cloud.js zz_altstand.js zz_534.html v534"}, {"n": "e1", "c": "NUR=regeln node -r ./cloud.js epoche1_t.js"}]

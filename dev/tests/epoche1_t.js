@@ -49,7 +49,8 @@ const kopf=await p.evaluate(()=>{const ERL=new Set(['vm_griechisch_m1','vm_latei
    for(const alt of['hof_statthalter_eu_ma','hof_berater_eu_ma','vm_latein_m1','vm_latein_n1'])B.add(n(hofKopf({n:'Flavius Felix',face:0,e:1,kp:alt+'|1'}).u));}S.fac[f].people=V[0];applyPeople(f);return{alle:[...B],falsch:[...B].filter(x=>!ERL.has(x))};});
 ok('Kein Gesicht mit Kleidung nach 700 (Rom, Westrom, Ostrom)',!kopf.falsch.length,kopf);
 await ansichten('b');
-for(let i=2;i<=3;i++){await runde();await fenster('runde'+i);}
+const JE=[];for(let i=2;i<=7;i++){await runde();const L=await fenster('runde'+i),n=await p.evaluate(()=>EV_B.t===S.turn?EV_B.n:0);JE.push(n);const w=await p.evaluate(()=>({kr:(S.krQ||[]).length,dip:(S.dipQ||[]).length,mig:(S.fac.rom.migQ||[]).length,welt:((S.welt||{}).Q||[]).length,props:S.props.length,ket:(S.chainQ||[]).filter(c=>c.at<=S.turn).length}));console.log('  Runde',i,'Entscheidungen',n,'Fenster',L.length,'wartet',JSON.stringify(w));}
+ok('Runden nach dem Wechsel: höchstens zwei Entscheidungsfenster',JE.every(n=>n<=2)&&JE.some(n=>n>0),JE);
 if(process.env.NUR!=='bilder'){await p.evaluate(()=>stumm(true));for(let r=0;r<18;r++)await p.evaluate(()=>runde());
  const E=await p.evaluate(()=>({L:LOGS,n:provsOf('rom').length,lebt:alive('rom')}));for(const t of E.L.filter(t=>!/Erntejahr|Forschung abg|Marktbericht| fertig\.| im Bau\.|wird erneuert/.test(t)))console.log('   '+t.slice(0,260));
  ok('Rom lebt nach 20 Runden',E.lebt,E.n);ok('Meldungen ohne undefined',!E.L.some(t=>/undefined|NaN|\[object/.test(t)));

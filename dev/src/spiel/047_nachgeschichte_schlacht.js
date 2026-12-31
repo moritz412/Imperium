@@ -353,8 +353,9 @@ function peekFaction(g,back){const keep=MAPMODE;closeModal();revealFaction(g);co
 // Eine Gesandtschaft bringt Kunde vom eigenen Reich: dessen Provinzen werden auf der Karte sichtbar
 function revealFaction(g){if(!S.known)return;let ch=false;for(const pi of provsOf(g))if(!S.known[pi]){S.known[pi]=true;ch=true;}if(ch){try{applyKnown();syncTiles();}catch(e){}}}
 function showProposals(done){
-  const k=S.props.findIndex(x=>!x.to||x.to===S.player);if(k<0){done&&done();return;}const p=S.props.splice(k,1)[0];
+  const k=S.props.findIndex(x=>!x.to||x.to===S.player);if(k<0||!evFrei()){done&&done();return;}const p=S.props.splice(k,1)[0];
   if(!alive(p.from)||!knows(p.from)){showProposals(done);return;}
+  evZahl();
   const F=FACTIONS[p.from],me=S.player,d=dip(p.from,me),hum=isHuman(p.from);
   if(p.type==='dem'){showDemand(p,done);return;}
   if(p.type==='gbhelp'){showGbHelp(p,done);return;}

@@ -136,10 +136,10 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#di
 function wertungZuerst(los){let W=null;try{if(AMBI.an()){const A=AMBI.st();if(A.wert&&A.wert.neu===ep()){W=A.wert;if(SZ.ok())A.wert=null;}}}catch(e){console.warn('Wertung',e);}
   if(!W||!SZ.ok())return false;S.kapNeu=null;try{closeModal();zeigWertung(W,los);return true;}catch(e){console.warn('Wertungsblatt',e);return false;}}
 {const _e=epochChoices;epochChoices=function(done){let W=null;try{if(AMBI.an()){const A=AMBI.st();if(A.wert&&A.wert.neu===ep())W=A.wert;A.wert=null;}}catch(e){console.warn('Wertung',e);}
-  const wahl=()=>{try{if(AMBI.an()){AMBI.anbieten();}if(AMBI.an()&&AMBI.offen()&&!S.ambi.offen.gezeigt){zeigWahl(done);return;}}catch(e){console.warn('Ambitionen',e);}done();};
+  const wahl=()=>{try{if(AMBI.an()){AMBI.anbieten();}if(AMBI.an()&&AMBI.offen()&&!S.ambi.offen.gezeigt&&evFrei()){zeigWahl(done);return;}}catch(e){console.warn('Ambitionen',e);}done();};
   if(!W||!SZ.ok()){return _e.call(this,wahl);}
   S.kapNeu=null;try{closeModal();zeigWertung(W,()=>_e(wahl));}catch(e){console.warn('Wertungsblatt',e);_e(wahl);}};}
-{const _a=afterAction;afterAction=function(){const r=_a.apply(this,arguments);try{if(AMBI.an()&&!S.over&&$('#modal').hidden&&!SZ.auf&&!BATTLE){const L=AMBI.offen();if(L&&!S.ambi.offen.gezeigt)zeigWahl();}}catch(e){console.warn('Ambitionen',e);}return r;};}
+{const _a=afterAction;afterAction=function(){const r=_a.apply(this,arguments);try{if(AMBI.an()&&!S.over&&$('#modal').hidden&&!SZ.auf&&!BATTLE){const L=AMBI.offen();if(L&&!S.ambi.offen.gezeigt&&evFrei()){evZahl();zeigWahl();}}}catch(e){console.warn('Ambitionen',e);}return r;};}
 {const _z=boteZeigen;boteZeigen=function(mine,gl){if(amOffenSz()){AM_BOTE=[mine,gl,S.turn];return;}return _z.apply(this,arguments);};}
 {const _l=botListe;botListe=function(){return _l.apply(this,arguments).map(x=>/^Ambition /.test(x.t)?Object.assign(x,{r:1.5}):x).sort((a,b)=>a.r-b.r);};}
 {const _b=botBild;botBild=function(t,k){if(/^Ambition /.test(t)){const u=heroImg('ev_triumph',0,true)||heroImg('ev_thron',0,true);if(u)return u;}return _b.apply(this,arguments);};}
