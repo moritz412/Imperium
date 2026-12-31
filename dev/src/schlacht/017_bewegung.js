@@ -495,7 +495,7 @@ function figuren(dt){
       if(sX[i]<-FELD_X+1.5)sX[i]=-FELD_X+1.5;else if(sX[i]>FELD_X-1.5)sX[i]=FELD_X-1.5;
       if(sZ[i]<-FELD_Z+1.5)sZ[i]=-FELD_Z+1.5;else if(sZ[i]>FELD_Z-1.5)sZ[i]=FELD_Z-1.5;
     }
-    if(FWK){if(FWK.aktiv&&FWK.quer(ox0,oz0,sX[i],sZ[i],FWK.klasse(u),u.side)){sX[i]=ox0;sZ[i]=oz0;sVX[i]=sVZ[i]=0;}   // letzte Sicherung an Ecken und im Gedränge
+    if(FWK){if(false&&FWK.quer(ox0,oz0,sX[i],sZ[i],FWK.klasse(u),u.side)){sX[i]=ox0;sZ[i]=oz0;sVX[i]=sVZ[i]=0;}   // letzte Sicherung an Ecken und im Gedränge
       if(u.turm||FWK.tY[i]>0)turmOben(FWK,i,u,dt);}
     u.ax+=sX[i];u.az+=sZ[i];u.an++;
   }
