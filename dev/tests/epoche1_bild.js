@@ -32,7 +32,7 @@ const LAGER={castrum0:['castrum',0],castrum1:['castrum',1],wagenburg:['wagenburg
   else if(SZ==='stadt'){await lade('&'+v);await p.waitForTimeout(4000);
    const q=await p.evaluate(()=>{const S=SCHLACHT,t=S._wa.L.find(q=>!q.k)||S._wa.L[0];return{x:t.x,z:t.z,nx:t.nx,nz:t.nz};});const w=Math.atan2(-q.nx,-q.nz);console.log(n,JSON.stringify(q));
    await bild(n+'_fern',w+.35,.6,170,q.x+q.nx*30,q.z+q.nz*30);await bild(n+'_mauer',w+.55,.4,70,q.x,q.z);await bild(n+'_tor',w+.3,.3,36,q.x,q.z);await bild(n+'_innen',w+.5,.75,85,q.x+q.nx*60,q.z+q.nz*60);}
-  else{await lade(`&lager=1,,${v[0]}`);await p.evaluate(ep=>{const S=SCHLACHT;for(const u of S._figuren.U)if(u.side===1&&u.ein)u.ein.epoche=ep;S.feldwerk.bild.neu();},v[1]);const l=await p.evaluate(()=>SCHLACHT.feldwerk.lage);
+  else{await lade(`&lager=1,,${v[0]}`);await p.evaluate(async([ep,k])=>{await SCHLACHT.gefecht({id:'lager',n:'Lager',seiten:['A','B'],text:'',umgebung:'keine',einheiten:[0,1,2,3,4].map(i=>({s:i?1:0,volk:'rom',kultur:k,rolle:i>3?'cav':i%2?'sword':'spear',epoche:ep,x:(i-2)*22,z:i?48:-70}))});},[v[1],v[0]==='castrum'?'latein':v[0]==='jurten'?'steppe':'germanisch']);await p.waitForTimeout(3000);const l=await p.evaluate(()=>SCHLACHT.feldwerk.lage);
    await bild(n+'_a',0,.72,118,0,(l.z0+l.z1)/2);await bild(n+'_b',.7,.5,46,18,l.z0+24);}
  }catch(e){err++;console.log('FEHLER',n,String(e.message).slice(0,300));}
  console.log('Fehler',err);await b.close();process.exit(err?1:0);})();
