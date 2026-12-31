@@ -13,7 +13,7 @@ const MIME = { '.json': 'application/json', '.mp3': 'audio/mpeg', '.webp': 'imag
   await p.addInitScript(() => { try { localStorage.setItem('imperium.gfx', JSON.stringify({ q: 'leicht' })); } catch (e) {} });
   await p.route(/cdnjs/, r => r.fulfill({ body: fs.readFileSync(path.join(__dirname, 'node_modules/three/build/three.min.js')), contentType: 'application/javascript' }));
   await p.route(/fonts\.g/, r => r.abort());
-  await p.route(/imperium\.html/, r => r.fulfill({ body: fs.readFileSync(FILE), contentType: 'text/html; charset=utf-8' }));
+  await p.route(/imperium\.html/, r => { const A = "const fr=o.volk==='fr',", h = fs.readFileSync(FILE, 'utf8'); if (h.split(A).length !== 2) console.log('FAIL Ansatzpunkt in WEHR'); r.fulfill({ body: h.replace(A, "window.WEHRV=o.volk||(o.sand?'sand':'west');" + A), contentType: 'text/html; charset=utf-8' }); });
   await p.route(/\/proto\//, r => {   // Assets der Schlacht aus dev/proto
     const u = new URL(r.request().url()), f = path.join(PROTO, decodeURIComponent(u.pathname.replace(/^.*\/proto\//, '')));
     if (!fs.existsSync(f)) return r.fulfill({ status: 404, body: '' });
@@ -23,19 +23,17 @@ const MIME = { '.json': 'application/json', '.mp3': 'audio/mpeg', '.webp': 'imag
   await p.waitForFunction(() => document.getElementById('loading').hidden, null, { timeout: 300000 });
   await p.evaluate(() => { window.showEvent = (E, c, next) => { try { const o = E.opts.find(o => !o.cost || S.fac[S.player].gold >= o.cost()) || E.opts[0]; o.fx(S.player, c); } catch (e) {} next && next(); }; });
 
-  await p.evaluate(() => { newGame('rom'); loadGame(S); closeModal(); S.epoch = 2; S.year = 950; const _k = schlachtKern; window.schlachtKern = o => { window.OPTM = o; return _k(o); }; const _b = WEHR.bauen; WEHR.bauen = o => { window.WEHRV = o.volk || (o.sand ? 'sand' : 'west'); return _b(o); }; });
+  await p.evaluate(() => { newGame('rom'); loadGame(S); closeModal(); S.epoch = 2; S.year = 950; });
   for (const [n, id, volk, slot, soll] of [['byz', 'bithynien', 'byzanz', 'bithynien', 'byz'], ['arab', 'syrien', 'abbasiden', 'seleukiden', 'sand'], ['deutsch', 'chatten', 'hrr', 'germanen', 'west']]) {
     const set = await p.evaluate(({ id, volk, slot }) => {
       const ti = PI[id], P = S.prov[ti], F = S.fac[slot]; F.alive = true; F.people = volk; delete F.cul; delete F.culO; applyPeople(slot); P.act = true; P[OWN()] = slot; P.cul = facCul(slot); P.b.walls = 2; P.gar = 10; S.armies = S.armies.filter(x => x.p !== ti);
       let a = S.armies.find(x => x.f === 'rom' && x.units.length) || createArmy('rom', capitalOf('rom'), ['sword'], 1); a.units = ['sword', 'spear', 'missile', 'cav'].map(r => newUnit('rom', r)); a.p = [...ADJ_ALL[ti]][0];
       S.sieges[ti] = { aid: a.id, f: 'rom', t: 9 }; window.WEHRV = null; const st = stormOk('rom', ti, a); startBattle({ a, ti, playerAttacker: true, done: () => {} }); return { kultur: facCul(slot), sturm: !!st, ort: PROV_DEF[ti].name };
     }, { id, volk, slot });
-    const da = await p.waitForFunction(() => ESCH && ESCH.api && ESCH.api.units && ESCH.api.units.length, null, { timeout: 240000, polling: 500 }).then(() => true).catch(() => false);
-    await p.waitForTimeout(6000); const m = await p.evaluate(() => ({ wehr: window.WEHRV, burg: !!(OPTM && OPTM.gelaende && OPTM.gelaende.burg), mauer: !!(OPTM && OPTM.gelaende && OPTM.gelaende.mauer) }));
-    ok(n + ': Mauer in der richtigen Bauweise', da && m.wehr === soll, JSON.stringify([set, m])); await p.screenshot({ path: `/tmp/bild_ma_${n}.png`, timeout: 120000 }).catch(() => 0);
-    await p.evaluate(() => { try { ESCH.api.abbau && ESCH.api.abbau(); } catch (e) {} BATTLE = null; ESCH = null; });
-    if (n !== 'deutsch') { await p.goto(`http://localhost:${PORT}/imperium.html?eschlacht=1`, { timeout: 300000 }); await p.waitForFunction(() => document.getElementById('loading').hidden, null, { timeout: 300000 });
-      await p.evaluate(() => { window.showEvent = (E, c, next) => { next && next(); }; newGame('rom'); loadGame(S); closeModal(); S.epoch = 2; S.year = 950; const _k = schlachtKern; window.schlachtKern = o => { window.OPTM = o; return _k(o); }; const _b = WEHR.bauen; WEHR.bauen = o => { window.WEHRV = o.volk || (o.sand ? 'sand' : 'west'); return _b(o); }; }); }
+    const da = await p.waitForFunction(() => ESCH && ESCH.api && ESCH.api.phase === 'aufstellung', null, { timeout: 300000 }).then(() => true).catch(() => false);
+    await p.waitForTimeout(5000); const wehr = await p.evaluate(() => window.WEHRV);
+    ok(n + ': Mauer in der richtigen Bauweise', da && wehr === soll, JSON.stringify([set, wehr])); await p.screenshot({ path: `/tmp/bild_ma_${n}.png`, timeout: 120000 }).catch(() => 0);
+    await p.evaluate(() => eschAbbau());
   }
   ok('Keine Fehler', !errs.length, errs.slice(0, 5).join(' | '));
   console.log(`${R.filter(x => x).length} von ${R.length} bestanden in ${Math.round((Date.now() - t0) / 1000)} s`); await b.close(); process.exit(R.every(x => x) ? 0 : 1);
