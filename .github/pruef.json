@@ -1,0 +1,1 @@
+[{"n": "wat", "c": "bash s2_lauf.sh waterloo 1"}, {"n": "smoke", "c": "node -r ./cloud.js smoke.js"}]
