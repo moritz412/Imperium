@@ -22,9 +22,10 @@
 - **Schlachttempo, wörtlich:** „Passt nur einzelenemtruppennwie Artillerie halten zu lange gegen Reiterei durch da stimmt das Schere Stein Papier Prinzip noch nicht.“ Auftrag: Rollen aller Truppen je Epoche messen und abgleichen, Geschützmannschaften brechen im Nahkampf schnell.
 - **Reihenfolge:** Bauweisen Frankreich und England als Nächstes; Seeschlacht nach Erobern und Belagerung; Trailer erst, wenn die Grafik weiter ist; Mehrspieler-Oberfläche später. Fertige Pakete weiter ohne Rückfrage veröffentlichen, sobald die Tests grün sind.
 
-## Gerade in Arbeit (Stand 31.12., 20:20, online v535)
-- **Völkerwanderung, zweiter Teil** (Zweig `e1reich`): Karte an den Dingen erkennbar machen, Fensterhäufung in Runde 2, Einzahl/Mehrzahl, alte Spielstände. Fehlende Gemälde (PC): Rom um 400 mit Basilika und Aurelianischer Mauer, Taufe in früher Basilika, zwei bis drei Männer mit Chlamys und Diadem.
-- **Schwachstellen** (Zweig `schwach`): Alcázar, Scheinflucht, Wall innen, Stadtbresche, Bresche im Mittelalter (eine Truppe bleibt gelegentlich davor stehen).
+## Gerade in Arbeit (Stand 31.12., 23:00, online v537)
+- **Mittelalter-Prüfung für Rom** (Zweig `mareich`): Titel, Namen, Ämter, Porträts, Kapitel, Truppenbalance, Karte und Schlacht wie bei der Völkerwanderung.
+- **Frankreich und England, Neuzeit und Napoleon** (Zweig `freng`), danach ein bis zwei Kniffe im Kampf.
+- Danach: Schlachtoberfläche an die neuen Menüs angleichen, dann Seeschlacht.
 
 ## Online, aber mit offenen Punkten
 - **Völkerwanderung (v534, v535)**: doppelte Landmauer Konstantinopels, germanische Holzstadt gleicht der keltischen, Wirtschaftskrise fehlt. Befunde `docs/befund_epoche1.md`, `docs/befund_epoche1_schlacht.md`.
@@ -34,6 +35,9 @@
 - **Wirtschaft (v525)**: Soll Vernachlässigung ab dem Hochmittelalter mehr kosten? (Moritz)
 - **Napoleon-Schlacht**: Reiter von vorn gegen Linie 60 % (Ziel 25 bis 40), Schlacht mit 220 s etwas kurz (240 bis 360).
 - **Frankreich und England (v534)**: Mittelalter fertig; Neuzeit, Napoleon und Kniffe im Kampf als Nächstes.
+- **Fehlende Gemälde Völkerwanderung (PC)**: Rom um 400 mit Basilika und Aurelianischer Mauer, Taufe in früher Basilika, zwei bis drei Männer mit Chlamys und Diadem.
+- **Bresche und Lagerwall (v537)**: gerade Kante links am Mauerfuß, fleckige Steine, Aufgang wirkt wie Sandfleck. Höhenburg und Ringburg dauern Computer gegen Computer teils über 900 s. Scheinflucht bringt kaum Vorteil.
+- **personen_t**: Hofteil allein grün (12 von 12), nach den anderen Teilen im selben Lauf bricht er ab; Rivalen-Szene hängt vom Zufall ab.
 - **Veraltete Tests** (schon vor v534 rot, Spiel in Ordnung oder ungeklärt): epochen_t (UHR), epochenregeln_t (Verwaltungsgrenze zählt Besetztes halb), epochenregeln2_t, kapitel_t.
 
 ## Als Nächstes
