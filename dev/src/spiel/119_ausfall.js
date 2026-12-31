@@ -95,12 +95,16 @@ function ausMelden(){if(!ausWart&&S&&S.ausQ&&S.ausQ.length)ausWart=setTimeout(au
 {const _r=refresh;refresh=function(){const r=_r.apply(this,arguments);try{ausMelden();}catch(e){}return r;};}
 {const _a=afterAction;afterAction=function(){const r=_a.apply(this,arguments);try{ausMelden();}catch(e){}return r;};}
 /* ---------- Der Spieler in der belagerten Stadt ---------- */
+/* Bild der Befehlsseite: Blick von der eigenen Mauer auf das Lager, je Kulturraum und Epoche (ev_ausfall_{eu,or,cn,in,am}_{a1,m1,n1}); bis die Bilder da sind das Belagerungsbild */
+function ausBildN(ti){const c=facCul(S.prov[ti].owner),g=CUL_GRP[c],r=g==='orient'||g==='afrika'?'or':g==='indien'?'in':g==='ostasien'||g==='japan'||g==='suedost'?'cn':g==='amerika'||c==='indigen'?'am':g==='steppe'?(PROV_DEF[ti].lon>90?'cn':'or'):'eu',era=eraOf(ep());
+  return[`ev_ausfall_${r}`,'ev_ausfall'].find(k=>(IMGLIB[k]||[]).some(v=>v[0]===era||v[0]==='x'))||'siege';}
 function ausKann(pi){const s=ausAn()&&S.prov[pi].owner===S.player&&siegeAt(pi);return!!(s&&!s.aus&&S.prov[pi].gar>=6);}
 function ausBefehl(pi){if(!ausKann(pi))return;const a=getArmy(S.sieges[pi].aid);
   const los=selbst=>{const merk=Math.random()<ausWache(pi,a);if(selbst){ausSchlacht(pi,a,true,merk);return;}
     const r=ausRechne(pi,a,merk);ausBericht(pi,a,'def',r.gut,!merk?'Überrascht!':r.gut?'Das Feuer brennt':'Der Ausfall ist gescheitert',!merk?'Im Lager hat niemand etwas bemerkt.':r.gut?'Die Wachen waren wach, aber nicht schnell genug.':'Die Wachen standen bereit.',r.weg,r.v);};
   const B=[{label:'Abbrechen',cancel:true,fn:()=>{}},{label:'Berechnen',fn:()=>los(false)}];if(lagerSelbst(a,pi))B.push({label:'Selbst führen',cls:'primary',fn:()=>los(true)});
-  showModal(`${heroHtml('siege',S.turn+'_aus'+pi,true)}<h2>Ausfall befehlen</h2><p>${zahl(ausMann(pi))} Mann gehen nachts gegen das Lager. Nur einmal in dieser Belagerung.</p><div class="ausg">${ausGeraet(pi).map(ausKarte).join('')}</div>`,B);}
+  const G=ausGeraet(pi),nurKorn=G.every(k=>k==='vorrat');
+  showModal(`${heroHtml(ausBildN(pi),S.turn+'_aus'+pi,true)}<h2>Ausfall befehlen</h2><p><b>${nurKorn?'Im Lager vor der Stadt liegen ihre Vorräte. Verbrennt sie!':'Das steht im Lager vor der Stadt. Verbrennt es!'}</b></p><p>${zahl(ausMann(pi))} Mann gehen nachts hinüber, nur einmal in dieser Belagerung.</p><div class="ausg">${ausGeraet(pi).map(ausKarte).join('')}</div>`,B);}
 {const _o=lOrt;lOrt=function(pi){let h=_o.apply(this,arguments);try{if(ausKann(pi))h=h.replace('<div class="lsym">','<div class="lsym">'+lSym('gewalt','Ausfall','ausfall',{an:true}));}catch(e){console.warn('Ausfall',e);}return h;};}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lt="ausfall"]');if(!b||UI.sel==null)return;e.stopPropagation();e.preventDefault();AUDIO.sfx('click');ausBefehl(UI.sel);},true);
 {const st=document.createElement('style');st.textContent=`.ausg{display:flex;justify-content:center;gap:12px;margin:12px 0}.ausg figure{margin:0;width:128px;text-align:center}.ausg i{display:block;height:100px;background:center/contain no-repeat}.ausg figcaption{font-size:15px}`;document.head.appendChild(st);}

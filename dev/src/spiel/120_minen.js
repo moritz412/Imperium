@@ -10,12 +10,12 @@ function minGrund(ti){if(!ausAn()||(S.prov[ti].b.walls||0)<1||minHolz(ti))return
   if(pter(ti)==='mountain'||pKind(ti)==='burg'&&burgArt(ti)==='hoehe')return'Fels unter der Mauer';
   if(festVon(ti).graben==='wasser')return'Der Wassergraben läuft in den Stollen';return'';}
 function minStart(ti,f){const s=S.sieges[ti],F=S.fac[f],k=minKosten();if(!s||s.mine||s.gegen||minGrund(ti)!==''||F.gold<k)return false;F.gold-=k;
-  const n=(S.prov[ti].b.walls||0)>=3?4:3;s.mine={t:n,n,turn:S.turn,k,ok:0,gesehen:0};return true;}
+  const n=(S.prov[ti].b.walls||0)>=3?4:3;s.mine={t:n,n,turn:S.turn,k,ok:0,gesehen:0};if(btAn(s))btGib(s,ti,'mine');return true;}
 function minAb(ti){const s=S.sieges[ti];if(!s||!s.mine||s.mine.turn!==S.turn||s.mine.gesehen)return false;S.fac[s.f].gold+=s.mine.k;s.mine=null;return true;}
 const minFertig=ti=>{const s=S.sieges&&S.sieges[ti];return!!(s&&s.mine&&s.mine.ok);};
 /* wie weit der Graben gefüllt ist, 0..1 */
 function fuellStand(ti){const s=S.sieges&&S.sieges[ti],g=ausAn()&&festVon(ti).graben;if(!s||g!=='graben'&&g!=='wasser')return 0;
-  return clamp(s.plan?(s.bau.fuell||0)/3:(s.t-2)/6,0,s.plan?1:.67);}
+  return clamp(s.plan?(s.bau.fuell||0)/(s.w2?6:3):(s.t-2)/6,0,s.plan?1:.67);}
 /* der Verteidiger hat die Mine gehört */
 function gegenGraben(ti,f,chance){const s=S.sieges&&S.sieges[ti],F=S.fac[f],k=Math.round(minKosten()/2),mich=f===S.player;if(!s||!s.mine||mich&&F.gold<k)return null;F.gold-=Math.min(k,Math.max(0,F.gold));   // der Computer zahlt, was er hat: seine Männer graben ohnehin
   if(Math.random()>=chance)return false;s.mine=null;s.gegen=1;return true;}
@@ -26,7 +26,7 @@ function minRunde(){for(const k of Object.keys(S.sieges||{})){const ti=+k,s=sieg
     if(!M.gesehen&&M.turn!==S.turn&&Math.random()<(meine?.45:.25)){M.gesehen=1;
       if(meine){(S.ausQ=S.ausQ||[]).push({ti,mine:1});}
       else{const r=gegenGraben(ti,P.owner,.65);if(r&&ich){addLog(`Vor ${ort}: Der Verteidiger hat gegengegraben. Der ${minName()==='Stollen'?'Stollen ist eingestürzt':'Gang zur Pulvermine ist verschüttet'}.`,true,'bad');continue;}if(r)continue;}}
-    if(!M.ok&&M.turn!==S.turn&&--M.t<=0){M.ok=1;if(ich)addLog(`Vor ${ort}: ${ep()>=3?'Die Pulvermine liegt':'Der Stollen reicht'} unter der Mauer. Beim Sturm stürzt ein Stück ein.`,true,'good');}}}
+    if(!M.ok&&M.turn!==S.turn&&(M.t-=btTempo(s,'mine'))<=0){M.ok=1;if(ich)addLog(`Vor ${ort}: ${ep()>=3?'Die Pulvermine liegt':'Der Stollen reicht'} unter der Mauer. Beim Sturm stürzt ein Stück ein.`,true,'good');}}}
 {const _r=siegeRound;siegeRound=function(){const r=_r.apply(this,arguments);try{if(ausAn())minRunde();}catch(e){console.warn('Mine',e);}return r;};}
 {const _m=siegeMul;siegeMul=function(ti){let v=_m.apply(this,arguments);try{if(minFertig(ti))v*=.82;v*=1-.1*fuellStand(ti);}catch(e){}return v;};}
 /* in die Echtzeitschlacht: der Damm ist breiter, die Mine zündet (und ist damit verbraucht) */
@@ -50,11 +50,11 @@ const MINB={};
 function minBild(){const k=ep()>=3?'pulver':'stollen';if(!MINB[k]){SGER.mine={m:'',o:()=>sgModell(k),r:()=>1};delete SGB.mine;MINB[k]=sgBild('mine');delete SGER.mine;}return MINB[k];}
 function minKarte(ti){const s=S.sieges[ti],g=minGrund(ti);if(g===null)return'';const M=s.mine,k=minKosten(),F=S.fac[S.player];
   let zeile,zu=false,cls='';
-  if(M){zeile=M.ok?'liegt bereit':`noch ${M.t} ${M.t===1?'Runde':'Runden'}`;cls=M.ok?'da':'an';zu=M.turn!==S.turn;}
+  if(M){const r=M.ok?0:btRunden(s,'mine',M.t);zeile=M.ok?'liegt bereit':r?`noch ${r} ${r===1?'Runde':'Runden'}`:'ruht';cls=M.ok?'da':'an';zu=M.turn!==S.turn&&!(btAn(s)&&!M.ok);}
   else if(s.gegen){zeile='Der Verteidiger lauscht';zu=true;}else if(g){zeile=g;zu=true;}else{zeile=`${k} Gold · ${(S.prov[ti].b.walls||0)>=3?4:3} Runden`;zu=F.gold<k;}
-  return`<button data-mine="${ti}" class="${cls}${zu&&!M?' nein':''}"${zu?' disabled':''}><i style="background-image:url('${minBild()}')"></i><b>${minName()}</b><small>${zeile}</small><small>${M&&!M.ok&&!zu?'antippen: abbrechen':'ein Mauerstück stürzt ein'}</small></button>`;}
+  return`<button data-mine="${ti}" class="${cls}${zu&&!M?' nein':''}"${zu?' disabled':''}><i style="background-image:url('${minBild()}')"></i>${btMarke(s,ti,'mine')}<b>${minName()}</b><small>${zeile}</small><small>${M&&!M.ok&&M.turn===S.turn?'antippen: abbrechen':'ein Mauerstück stürzt ein'}</small></button>`;}
 {const _k=sgKarten;sgKarten=function(ti){return _k.apply(this,arguments)+minKarte(ti);};}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-mine]');if(!b||b.disabled)return;e.stopPropagation();e.preventDefault();const ti=+b.dataset.mine,s=S.sieges&&S.sieges[ti];if(!s)return;
-  if(s.mine)minAb(ti);else minStart(ti,S.player);AUDIO.sfx('click');const K=b.parentNode;K.innerHTML=sgKarten(ti);refresh();},true);
-{const _t=siegeEqTxt;siegeEqTxt=function(f,ti){let t=_t.apply(this,arguments);const s=S.sieges&&S.sieges[ti];if(s&&s.f===f&&f===S.player&&s.mine)t+=s.mine.ok?` ${minName()} bereit.`:` ${minName()}: noch ${s.mine.t} ${s.mine.t===1?'Runde':'Runden'}.`;return t;};}
+  if(s.mine&&btAn(s)&&s.mine.turn!==S.turn)btGib(s,ti,'mine');else if(s.mine)minAb(ti);else minStart(ti,S.player);AUDIO.sfx('click');const K=b.parentNode;K.innerHTML=sgKarten(ti);refresh();},true);
+{const _t=siegeEqTxt;siegeEqTxt=function(f,ti){let t=_t.apply(this,arguments);const s=S.sieges&&S.sieges[ti];if(s&&s.f===f&&f===S.player&&s.mine)t+=s.mine.ok?` ${minName()} bereit.`:` ${minName()}: noch ${Math.ceil(s.mine.t)} ${Math.ceil(s.mine.t)===1?'Runde':'Runden'}.`;return t;};}
 {const st=document.createElement('style');st.textContent=`.sgk{flex-wrap:wrap}.sgk button{flex:1 1 118px}.sgk button.nein{opacity:.55;cursor:default}`;document.head.appendChild(st);}
