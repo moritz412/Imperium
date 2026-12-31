@@ -1,0 +1,27 @@
+PASS castrum lädt, Verteidiger im Lager  {"typ":"castrum","segs":76,"items":37,"bild":{"inst":137,"netze":13,"dreiecke":30365,"flammen":18},"drin":8,"n":8}
+PASS castrum: niemand geht durch ein heiles Werk
+PASS castrum: keine Truppe hängt  []
+PASS castrum: Sturm kommt zum Kampf  {"verl":[80,13],"stand":{"seite":1,"typ":"castrum","breschen":5,"zelte":0,"stuecke":0},"phase":"ende","sek":315,"erg":"niederlage"}
+PASS schanze lädt, Verteidiger im Lager  {"typ":"schanze","segs":44,"items":45,"bild":{"inst":153,"netze":15,"dreiecke":24659,"flammen":18},"drin":8,"n":8}
+PASS schanze: niemand geht durch ein heiles Werk
+PASS schanze: keine Truppe hängt  []
+PASS schanze: Sturm kommt zum Kampf  {"verl":[126,28],"stand":{"seite":1,"typ":"schanze","breschen":1,"zelte":0,"stuecke":0},"phase":"ende","sek":316,"erg":"niederlage"}
+PASS Wall hält auf, durch Tor oder Bresche ans Ziel  {"durch":0,"bsp":null,"vor":0.1,"heil":0,"breschen":3,"ende":13.4,"rest":0.5,"a":0,"d":7}
+PASS Tor lässt die eigene Seite durch und bleibt heil  {"durch":0,"rest":0.7,"breschen":0}
+PASS Reiter nur durch Lücken, nicht über den Wall  {"durch":0,"bsp":null,"rest":17.3,"z":4.5}
+PASS Zelte fangen Feuer  {"an":3,"zelte":15}
+PASS Zelte brennen nieder  {"seite":1,"typ":"wagenburg","breschen":0,"zelte":3,"stuecke":0}
+PASS Angreifer im Lager legen Feuer  {"st":3}
+PASS Verteidiger sieht „Schanzen“
+PASS Auswahl in einer Spalte  3
+PASS Drei Stücke gesetzt  3
+PASS Ein viertes geht nicht
+PASS Antippen nimmt zurück  2
+PASS Feldschlacht mit Befestigung läuft, niemand geht hindurch  {"durch":0,"stand":{"seite":0,"typ":null,"breschen":0,"zelte":0,"stuecke":2},"verl":[182,232],"knopf":true}
+PASS Computer als Verteidiger setzt ein bis zwei Stücke  {"n":[["pfaehle",1],["verhau",1]],"knopf":true}
+PASS Alle neun Stücke bauen  9
+Kampagnenschlacht geladen nach 81 s
+PASS Lagerschlacht aus der Kampagne hat ein echtes Lager  {"typ":"castrum","segs":80,"bild":{"inst":140,"netze":13,"dreiecke":31606,"flammen":18}}
+PASS keine Fehler  []
+24/24
+ENDE 0 nach 628 s

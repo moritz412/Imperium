@@ -1,0 +1,13 @@
+FAIL Karte im Gerätebau, Gold bezahlt, in derselben Runde zurücknehmbar, nach 3 Runden geschlossen  {"karte":true,"k":150,"a":true,"zahlt":150,"ab":true,"zur":1000,"L":["1.5","0!","0!"],"mul":1.45,"alt":1.3,"ohne":1,"sz":false,"altK":false,"altOn":true}
+PASS in Geschichten keine Karte; alter Spielstand mit Ring läuft weiter  {"karte":true,"k":150,"a":true,"zahlt":150,"ab":true,"zur":1000,"L":["1.5","0!","0!"],"mul":1.45,"alt":1.3,"ohne":1,"sz":false,"altK":false,"altOn":true}
+MESSUNG {"ohne":{"n":120,"ausfaelle":0.49,"rundenBisFall":8.33,"gefallen":120},"mit":{"n":120,"ausfaelle":0.16,"rundenBisFall":6,"gefallen":120},"computer":{"n":120,"gebaut":0.11,"fertig":0.08}}
+PASS doppelter Ring: kürzere Vorräte, weniger Ausfälle  {"ohne":{"n":120,"ausfaelle":0.49,"rundenBisFall":8.33,"gefallen":120},"mit":{"n":120,"ausfaelle":0.16,"rundenBisFall":6,"gefallen":120},"computer":{"n":120,"gebaut":0.11,"fertig":0.08}}
+PASS Computer nutzt ihn maßvoll  {"n":120,"gebaut":0.11,"fertig":0.08}
+PASS Karte antippen baut
+LAGER antike {"typ":"castrum","segs":116,"schanz":12,"pfaehle":16,"reiter":0,"vorn":28,"ein":0,"stand":{"inst":191,"netze":17,"dreiecke":39953,"flammen":18}}
+PASS antike: zweites Werk vor der Front, keine Garnison im Entsatzheer  {"typ":"castrum","segs":116,"schanz":12,"pfaehle":16,"reiter":0,"vorn":28,"ein":0,"stand":{"inst":191,"netze":17,"dreiecke":39953,"flammen":18}}
+SCHLACHT antike {"sek":600,"phase":"schlacht","erg":null,"breschen":2}
+FAIL antike: Schlacht läuft zu Ende  {"sek":600,"phase":"schlacht","erg":null,"breschen":2}
+ABBRUCH page.waitForFunction: Timeout 120000ms exceeded.
+    at /home/runner/work/Imperium/Imperium/dev/tests/ring_t.js:58:12
+ENDE 1 nach 347 s

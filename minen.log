@@ -1,0 +1,17 @@
+{"grund":"","liste":["lad","ram","tow","fuell"],"start":true,"kost":120,"zweite":false,"ab":true,"verlauf":[[1,0,0,0.88],[-1,1,0,0.62],[-1,1,0.17,0.52],[-1,1,0.67,0.4]],"text":"Bereit: Sturmleitern. Im Bau: Reisigdamm. Stollen bereit.","gel":{"fuell":0.6666666666666666,"mine":1},"danach":[false,1],"wasser":["Der Wassergraben läuft in den Stollen",false,true],"ohne":null,"fels":"Fels unter der Mauer","alt":true}
+PASS Mine kostet Gold, nur eine, am selben Zug zurückzunehmen  {"kost":120}
+FAIL Drei Runden bis unter die Mauer, Graben füllt sich nebenher  [[1,0,0,0.88],[-1,1,0,0.62],[-1,1,0.17,0.52],[-1,1,0.67,0.4]]
+PASS Zum Sturm: Mine zündet einmal, Graben gefüllt  {"fuell":0.6666666666666666,"mine":1}
+PASS Wassergraben und Fels verhindern die Mine, ohne Mauer keine  {"grund":"","liste":["lad","ram","tow","fuell"],"start":true,"kost":120,"zweite":false,"ab":true,"verlauf":[[1,0,0,0.88],[-1,1,0,0.62],[-1,1,0.17,0.52],[-1,1,0.67,0.4]],"text":"Bereit: Sturmleitern. Im Bau: Reisigdamm. Stollen bereit.","gel":{"fuell":0.6666666666666666,"mine":1},"danach":[false,1],"wasser":["Der Wassergraben läuft in den Stollen",false,true],"ohne":null,"fels":"Fels unter der Mauer","alt":true}
+PASS alte Belagerung ohne neue Felder läuft weiter
+MESSUNG {"spielerGraebt":{"n":60,"entdeckt":0,"gegengraben":27,"fertig":33},"computerGraebt":{"n":60,"begonnen":17,"gehoert":14}}
+PASS Gegenmine des Computers: ein Teil der Minen scheitert, die meisten kommen durch  {"n":60,"entdeckt":0,"gegengraben":27,"fertig":33}
+PASS Computer gräbt nur gelegentlich  {"n":60,"begonnen":17,"gehoert":14}
+PASS Karten für Reisigdamm und Stollen
+PASS Antippen beginnt den Stollen
+PASS Verteidiger: eine Entscheidung
+PASS Mine: nach wenigen Sekunden klafft eine Bresche neben dem Tor  {"vor":0,"nach":{"offen":[-2],"a":469,"z":13},"tote":0}
+PASS Ohne Mine bleibt die Mauer heil  {"offen":[],"a":469,"z":13}
+PASS keine Fehler  []
+12/13
+ENDE 1 nach 261 s

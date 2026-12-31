@@ -1,0 +1,22 @@
+MESSUNG {"ichBelagere":{"n":60,"mitAngebot":38,"angebote":38,"arten":{"tribut":13,"ohne":14,"abzug":11},"runde":4.47,"notBeimAngebot":0.69,"uebergaben":0,"fallSonst":0},"ichBelagert":{"n":60,"mitAngebot":43,"angebote":43,"arten":{"abzug":16,"ohne":14,"tribut":13},"runde":4.33,"notBeimAngebot":0.62,"uebergaben":0,"fallSonst":0},"computer":{"n":60,"mitAngebot":0,"angebote":0,"arten":{"abzug":8,"ohne":4,"tribut":1},"runde":3.38,"notBeimAngebot":0.61,"uebergaben":13,"fallSonst":0}}
+PASS ichBelagere: Angebot in einem Teil der Belagerungen, höchstens zwei je Belagerung  0.6333333333333333
+PASS ichBelagert: Angebot in einem Teil der Belagerungen, höchstens zwei je Belagerung  0.7166666666666667
+PASS Computer gegen Computer: maßvoll  0.21666666666666667
+FOLGEN {"abzug":{"owner":"rom","pop":3,"unrest":1.5,"gold":0,"heim":12,"ruf":3,"gar":3,"frage":0,"miss":0,"sieg":false},"ohne":{"owner":"rom","pop":3,"unrest":2.5,"gold":38,"heim":10,"ruf":1,"gar":3,"frage":0,"miss":0,"sieg":false},"tribut":{"owner":"rom","pop":3,"unrest":1,"gold":101,"heim":0,"ruf":2,"gar":5,"frage":0,"miss":0,"sieg":false},"abzug_bruch":{"owner":"rom","pop":2.25,"unrest":5,"gold":126,"heim":0,"ruf":-12,"gar":3,"frage":0,"miss":0.42,"sieg":false}}
+PASS Freier Abzug: Stadt gehört mir, Besatzung kommt heim, keine Beute, keine Eroberungswahl  {"owner":"rom","pop":3,"unrest":1.5,"gold":0,"heim":12,"ruf":3,"gar":3,"frage":0,"miss":0,"sieg":false}
+PASS Ohne Waffen: weniger kommt heim, etwas Gold  {"owner":"rom","pop":3,"unrest":2.5,"gold":38,"heim":10,"ruf":1,"gar":3,"frage":0,"miss":0,"sieg":false}
+PASS Tribut: mehr Gold, niemand zieht ab, wenig Unruhe  {"owner":"rom","pop":3,"unrest":1,"gold":101,"heim":0,"ruf":2,"gar":5,"frage":0,"miss":0,"sieg":false}
+PASS Wortbruch: Plünderung, Ruf sinkt, Besatzung kommt nicht an, wirkt nach  {"owner":"rom","pop":2.25,"unrest":5,"gold":126,"heim":0,"ruf":-12,"gar":3,"frage":0,"miss":0.42,"sieg":false}
+PASS Nach Wortbruch bleiben die Tore zu, nach 40 Runden wieder wie vorher  {"n":0.6358823529411765,"a":true,"b":false,"c":true}
+PASS in Geschichten aus
+PASS Knopf „Übergabe“ beim belagernden Heer
+PASS drei Bedingungen zur Wahl
+PASS angenommen: Wort halten oder brechen  "✕ Die Tore gehen auf Du hast dein Wort gegeben: Freier Abzug mit Waffen. Freier Abzug mit Waffen Die Besatzung zieht bewaffnet ab. Keine Beute, wenig Unruhe. Ruf +3 Wort brechen Plündern, die Besatzun"
+PASS Bericht, Stadt gehört mir  "✕ Tarquinii öffnet die Tore Die Besatzung zieht bewaffnet ab. Keine Beute, wenig Unruhe. HEIMGEKEHRT NACH ARRETIUM 120 RUF +3 Weiter"
+PASS Ablehnen: die Belagerung geht weiter
+PASS Forderung mit Warnung vor dem Wortbrüchigen  "✕ Herold vor Roma Er spricht für Samniten. Dieses Heer hat schon einmal sein Wort gebrochen. Freier Abzug mit Waffen Die Besatzung zieht bewaffnet ab. Keine Beute, wenig Unruhe. 168 Mann kehren heim A"
+PASS Knopf „Übergabe“ in der belagerten Stadt
+PASS Anbieten führt zu Antwort und Bericht  "✕ Wort gebrochen Kaum waren die Tore offen, fielen sie über die Abziehenden her. Weiter"
+PASS keine Fehler  []
+18/18
+ENDE 0 nach 171 s
