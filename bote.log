@@ -1,0 +1,9 @@
+PASS Vier Marken, Rest in einer Zeile  {"da":true,"n":4,"t":"Latium: Ein Aufstand droht, die Ordnung ist sehr niedrigDen Heeren fehlt GetreideDie Gelehrten haben die Straßenbaukunst erforschtRoma: Der Markt ist fertigSonst geschah: 2 Meldungen✕","r":[0,0,0,0],"bild":["url(\"blob:http://localhost:8772/3a07bf16-74bb-4fda-ad75-d2e0","url(\"blob:http://localhost:8772/1c43da11-c18f-4acf-91b5-7b14","url(\"blob:http://localhost:8772/ce7692c6-731e-4891-8c6f-647b","url(\"blob:http://localhost:8772/31228879-2d35-428d-891b-4400"]}
+PASS Jede Marke hat ein Bild  ["url(\"blob:http://localhost:8772/3a07bf16-74bb-4fda-ad75-d2e0","url(\"blob:http://localhost:8772/1c43da11-c18f-4acf-91b5-7b14","url(\"blob:http://localhost:8772/ce7692c6-731e-4891-8c6f-647b","url(\"blob:http://localhost:8772/31228879-2d35-428d-891b-4400"]
+PASS Bilder geladen  ["url(\"blob:http://localhost:877","url(\"blob:http://localhost:877","url(\"blob:http://localhost:877","url(\"blob:http://localhost:877"]
+PASS Antippen springt zum Ort  {"sel":0,"c":0,"g":true}
+PASS „Alles“ öffnet die Liste  {"m":true,"b":false,"t":"✕\nBericht\n\nRunde 6 · 300 v. Chr.\n\nundefined n. Chr.\nLatium: "}
+PASS Acht Runden, kein Berichtsfenster  ["R7 -","✕ ERZFEIND Karthago  Suffet von Karthago","Überblick Regionen Ziele Bedrohungen Erz","R8 -","Will ein größeres Kommando. Grausam.  Le","R9 Bote 2","Ereignis  Heiratsangebot aus Pergamon  2","✕ Eine Gesandtschaft  Tarent · Beziehung","R10 -","✕ Angriff durch Samniten  Touta I marsch","R10 -"]
+PASS keine Fehler  []
+7/7
+ENDE 0 nach 107 s

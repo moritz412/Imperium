@@ -1,0 +1,12 @@
+BILDER 71
+{"t":37595,"ort":"","neu":false,"look3":"","alt":[],"mo":false,"hell":[]}
+{"t":52903,"ort":"neues Spiel","neu":true,"look3":"not all","alt":[],"mo":false,"hell":[]}
+{"t":107242,"ort":"openSettings","neu":true,"look3":"not all","alt":[],"mo":true,"hell":[]}
+{"t":109990,"ort":"openSettings zu","neu":true,"look3":"not all","alt":[],"mo":false,"hell":[]}
+{"t":112183,"ort":"openLoad","neu":true,"look3":"not all","alt":[],"mo":true,"hell":[]}
+{"t":124819,"ort":"Rundenfenster zu 0","neu":true,"look3":"not all","alt":[],"mo":false,"hell":[]}
+{"t":157176,"ort":"Startmenü","neu":false,"look3":"all","alt":[],"mo":false,"hell":[]}
+PASS neue Leiste war im Spiel an  ""
+PASS kein altes oder helles Menü sichtbar  []
+PASS keine Seitenfehler  []
+ENDE 0 nach 197 s
