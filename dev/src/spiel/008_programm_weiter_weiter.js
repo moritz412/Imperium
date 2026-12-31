@@ -209,6 +209,7 @@ PKREG.pk_n2=(
 // v520 (30.12.): Heerestafel mit Teilen und Tauschen, Haus und Ruf am Verhandlungstisch, neue Oberflaeche auch in allen 37 Geschichten
 // v521 (30.12.): Feldlager zum Kaempfen in sieben Arten je Kultur und Epoche, Schanzen fuer den Verteidiger in der Aufstellung, Einfrieren beim Aufstellen behoben
 // v522 (30.12.): Provinzen auf der Karte: feste Hauptstaedte mit Wappen, klare Grenzen je Epoche, einheitlich Provinz und Ort; elf neue Kartenstuecke fuer Byzanz, Napoleon, Osmanen, Afrika, Aethiopien, Indien, Suedostasien, Steppe und Amerika
+// v523 (30.12.): Gemalte Portraets fuer Frauen und Kinder am Hof, passend zu 22 Kulturen und Zeiten; eigene Stadtansichten fuer Asien, Orient, Afrika, Amerika und die Steppe
 const KU_LISTE={korea:'conq:amn denker:amn erbstreit:amn ernte:amn feldherr:amn feuer:amn gelehrte:amn haendler:amn heirat:amn krank:amn lost:amn revolt:amn seuche:amn soeldner:amn thron:amn triumph:amn ueberfall:amn unrest:amn',
   sea:'conq:amn denker:amn erbstreit:amn ernte:amn feldherr:amn feuer:amn gelehrte:amn haendler:amn heirat:amn krank:amn lost:amn revolt:amn seuche:amn soeldner:amn thron:amn triumph:amn ueberfall:amn unrest:amn',
   na:'conq:amn denker:amn erbstreit:amn ernte:amn feldherr:amn feuer:amn gelehrte:amn haendler:amn heirat:mn krank:mn lost:amn revolt:amn seuche:amn soeldner:amn thron:amn triumph:amn ueberfall:amn unrest:amn',
