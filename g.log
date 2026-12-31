@@ -1,0 +1,13 @@
+KAMPF Schwert gegen Schwert  {"feld":{"siegeA":4,"offen":0,"dauer":47,"zugleich":28.3,"totA":9,"totB":8.4,"inein":0,"reihe":10,"breite":0},"gasse":{"siegeA":0,"offen":8,"dauer":240,"zugleich":0,"totA":3,"totB":0,"inein":0,"reihe":0,"breite":6.8}}
+KAMPF Speer gegen Schwert  {"feld":{"siegeA":5,"offen":0,"dauer":50,"zugleich":28,"totA":8.3,"totB":9.5,"inein":0,"reihe":10,"breite":0},"gasse":{"siegeA":0,"offen":8,"dauer":240,"zugleich":0,"totA":3.3,"totB":0,"inein":0,"reihe":0,"breite":6.8}}
+KAMPF Phalanx gegen Schwert  {"feld":{"siegeA":4,"offen":0,"dauer":45,"zugleich":28.1,"totA":8.1,"totB":8.5,"inein":0,"reihe":10,"breite":0},"gasse":{"siegeA":0,"offen":8,"dauer":240,"zugleich":0,"totA":3.5,"totB":0,"inein":0,"reihe":0,"breite":6.8}}
+KAMPF Reiter gegen Schwert  {"feld":{"siegeA":7,"offen":0,"dauer":41,"zugleich":27.8,"totA":6.1,"totB":9.4,"inein":0,"reihe":10,"breite":0},"gasse":{"siegeA":0,"offen":8,"dauer":240,"zugleich":0,"totA":3,"totB":0,"inein":0,"reihe":0,"breite":6.8}}
+KAMPF drei gegen eins  {"feld":{"siegeA":5,"offen":0,"dauer":48,"zugleich":28.4,"totA":9,"totB":9.3,"inein":0,"reihe":10,"breite":0},"gasse":{"siegeA":0,"offen":8,"dauer":240,"zugleich":0,"totA":3.5,"totB":0,"inein":0,"reihe":0,"breite":6.8}}
+WERT In der Gasse kämpfen weniger Männer zugleich  [28.3,0]
+WERT Übermacht: eine Truppe hält die Enge deutlich länger als das Feld  [48,240]
+WERT aber nicht ewig (drei gegen eins entschieden)  {"siegeA":0,"offen":8,"dauer":240,"zugleich":0,"totA":3.5,"totB":0,"inein":0,"reihe":0,"breite":6.8}
+WERT Lange Spieße in der Gasse schwächer als im Feld  {"feld":{"siegeA":4,"offen":0,"dauer":45,"zugleich":28.1,"totA":8.1,"totB":8.5,"inein":0,"reihe":10,"breite":0},"gasse":{"siegeA":0,"offen":8,"dauer":240,"zugleich":0,"totA":3.5,"totB":0,"inein":0,"reihe":0,"breite":6.8}}
+WERT Reiter in der Gasse schwächer als im Feld  {"feld":{"siegeA":7,"offen":0,"dauer":41,"zugleich":27.8,"totA":6.1,"totB":9.4,"inein":0,"reihe":10,"breite":0},"gasse":{"siegeA":0,"offen":8,"dauer":240,"zugleich":0,"totA":3,"totB":0,"inein":0,"reihe":0,"breite":6.8}}
+WERT Niemand steht im andern (unter 0,42 m) in der Gasse kaum mehr als im Feld  [0,0]
+FEHLER []
+ENDE 0 nach 60 s

@@ -1,0 +1,14 @@
+WERT Mittelalter Stufe 2: Wechsel, Abstieg und Aufstieg gelingen  {"weg":33,"gab":true,"hinueber":{"t":17.5,"luft":7.1},"da":true,"stand":{"n":33,"schwebt":3,"imStein":0,"blick":4,"min":-0.02,"max":1000000009.4},"herunter":{"t":2,"luft":25},"unten":[true,8],"wieder":true,"hinauf":{"t":6,"luft":12.8},"oben":true,"bresche":{"t":8,"luft":6.3},"brTote":9,"brOben":false,"haengt":0}
+WERT Mittelalter Stufe 2: niemand gleitet durch Mauer oder Luft (höchstens 2 % der Zeit)  [{"t":17.5,"luft":7.1},{"t":2,"luft":25},{"t":6,"luft":12.8}]
+WERT Mittelalter Stufe 2: nach der Bresche hängt niemand in der Luft  [0,9,{"t":8,"luft":6.3}]
+WERT Antike Rom Stufe 1: Wechsel, Abstieg und Aufstieg gelingen  {"weg":33,"gab":true,"hinueber":{"t":16.5,"luft":5.4},"da":true,"stand":{"n":33,"schwebt":0,"imStein":0,"blick":2,"min":-0.03,"max":0},"herunter":{"t":2.5,"luft":9.7},"unten":[true,9],"wieder":true,"hinauf":{"t":8,"luft":8.8},"oben":true,"bresche":{"t":8,"luft":3.1},"brTote":7,"brOben":false,"haengt":0}
+WERT Antike Rom Stufe 1: niemand gleitet durch Mauer oder Luft (höchstens 2 % der Zeit)  [{"t":16.5,"luft":5.4},{"t":2.5,"luft":9.7},{"t":8,"luft":8.8}]
+WERT Antike Rom Stufe 1: nach der Bresche hängt niemand in der Luft  [0,7,{"t":8,"luft":3.1}]
+WERT Höhenburg: Wechsel, Abstieg und Aufstieg gelingen  {"weg":25,"gab":true,"hinueber":{"t":17.5,"luft":5},"da":true,"stand":{"n":33,"schwebt":2,"imStein":2,"blick":2,"min":-1,"max":3.2},"herunter":{"t":6.3,"luft":4.1},"unten":[true,1],"wieder":true,"hinauf":{"t":12.5,"luft":4.9},"oben":true}
+WERT Höhenburg: niemand gleitet durch Mauer oder Luft (höchstens 2 % der Zeit)  [{"t":17.5,"luft":5},{"t":6.3,"luft":4.1},{"t":12.5,"luft":4.9}]
+WERT Ringburg: Wechsel, Abstieg und Aufstieg gelingen  {"weg":19,"gab":true,"hinueber":{"t":11.5,"luft":7.8},"da":true,"stand":{"n":33,"schwebt":0,"imStein":0,"blick":1,"min":-0.02,"max":0.01},"herunter":{"t":2.5,"luft":10},"unten":[true,4],"wieder":true,"hinauf":{"t":9.8,"luft":5.9},"oben":true}
+WERT Ringburg: niemand gleitet durch Mauer oder Luft (höchstens 2 % der Zeit)  [{"t":11.5,"luft":7.8},{"t":2.5,"luft":10},{"t":9.8,"luft":5.9}]
+WERT Alcázar: Wechsel, Abstieg und Aufstieg gelingen  {"weg":21,"gab":true,"hinueber":{"t":90,"luft":0.6},"da":false,"stand":{"n":33,"schwebt":0,"imStein":0,"blick":32,"min":0,"max":0},"herunter":{"t":3.3,"luft":0},"unten":[true,0],"wieder":true,"hinauf":{"t":11.5,"luft":6.2},"oben":true}
+WERT Alcázar: niemand gleitet durch Mauer oder Luft (höchstens 2 % der Zeit)  [{"t":90,"luft":0.6},{"t":3.3,"luft":0},{"t":11.5,"luft":6.2}]
+FEHLER []
+ENDE 0 nach 78 s

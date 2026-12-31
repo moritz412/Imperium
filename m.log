@@ -1,0 +1,10 @@
+WERT Antike Rom Stufe 1: auf jedem Mauerabschnitt stehen alle auf dem Gang  {"n":23,"mann":759,"schwebt":0,"imStein":0,"blick":0,"arg":[]}
+WERT Mittelalter Stufe 2: auf jedem Mauerabschnitt stehen alle auf dem Gang  {"n":23,"mann":759,"schwebt":0,"imStein":11,"blick":0,"arg":[[-5,0,2,-1.27,-0.02],[1,0,2,-1.24,-0.02],[-12,0,1,-1.26,-0.02],[-9,0,1,-1.16,-0.02],[-4,0,1,-1.26,-0.02]]}
+WERT Mittelalter Stufe 3: auf jedem Mauerabschnitt stehen alle auf dem Gang  {"n":24,"mann":792,"schwebt":0,"imStein":11,"blick":0,"arg":[[-5,0,2,-1.29,-0.02],[-4,0,2,-1.27,-0.02],[1,0,2,-1.26,-0.02],[-13,0,1,-1.2,-0.02],[-12,0,1,-1.2,-0.02]]}
+WERT China Mittelalter Stufe 2: auf jedem Mauerabschnitt stehen alle auf dem Gang  {"n":25,"mann":825,"schwebt":0,"imStein":159,"blick":0,"arg":[[-10,0,11,-0.6,0],[-4,0,11,-0.6,0],[-3,0,11,-0.6,0],[4,0,11,-0.6,0],[5,0,11,-0.6,0]]}
+WERT Holz Stufe 1: auf jedem Mauerabschnitt stehen alle auf dem Gang  {"n":18,"mann":594,"schwebt":594,"imStein":0,"blick":0,"arg":[[-9,33,0,2.17,2.17],[-8,33,0,2.17,2.17],[-7,33,0,2.17,2.17],[-6,33,0,2.17,2.17],[-5,33,0,2.17,2.17]]}
+WERT Höhenburg: auf jedem Mauerabschnitt stehen alle auf dem Gang  {"n":11,"mann":363,"schwebt":0,"imStein":6,"blick":0,"arg":[[29,0,4,-1.04,0],[27,0,2,-1.03,0]]}
+WERT Ringburg: auf jedem Mauerabschnitt stehen alle auf dem Gang  {"n":18,"mann":594,"schwebt":72,"imStein":7,"blick":0,"arg":[[29,33,0,9.73,12.38],[37,33,0,12.23,12.23],[34,6,7,-1.26,11.96]]}
+WERT Alcázar: auf jedem Mauerabschnitt stehen alle auf dem Gang  {"n":9,"mann":297,"schwebt":33,"imStein":0,"blick":0,"arg":[[23,33,0,2.31,6.88]]}
+FEHLER []
+ENDE 0 nach 144 s
