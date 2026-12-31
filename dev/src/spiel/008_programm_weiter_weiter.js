@@ -219,6 +219,7 @@ PKREG.pk_n2=(
 // v529 (30.12.): Schlacht: Truppenrollen je Epoche abgeglichen, Geschuetze brechen im Nahkampf, eingekesselte Truppen fallen schnell, Truppenfenster zeigt stark und schwach gegen
 // v530 (30.12.): Orts- und Personennamen je Epoche und Volk, Meere beherrschen, Fluesse als Handelsstrassen, Geistesblitze in der Forschung, Gemaelde je Kulturraum
 // v531 (30.12.): Hof: hoechstens sechs Leute mit Wunsch und Gedaechtnis statt Posten, Geschichten mit Folgen, Offiziere rufen in der Schlacht
+// v532 (30.12.): Schlacht: Feldlager nach historischen Vorlagen, Waelle brechen sichtbar in Stufen, Wachtuerme besetzbar, Kampf in der Enge, Besatzung geht ueber Treppen auf die Mauer, Stadtbresche mit Schutt
 // v531 (30.12.): Hof: hoechstens sechs Leute mit Wunsch und Gedaechtnis statt Posten, Geschichten mit Folgen, Offiziere rufen in der Schlacht
 // v531 (30.12.): Schlacht: Offiziere rufen bei wichtigen Anlaessen (Reiter von links, Haltet stand, In die Bresche)
 // v531 (30.12.): Schlacht: Offiziere rufen bei wichtigen Anlaessen (Reiter von links, Haltet stand, In die Bresche)
