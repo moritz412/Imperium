@@ -224,6 +224,7 @@ PKREG.pk_n2=(
 // v534 (30.12.): Voelkerwanderung: spaetantike Mauern mit U-Tuermen, Feldzeichen je Volk, Truppen der Zeit, spaetroemisches Lager. Mittelalter: eigene Staedte und Burgen fuer Frankreich und England
 // v535 (30.12.): Voelkerwanderung im Reich und Balance der Truppen
 // v536 (30.12.): Nachzuegler in Gassen, Burgschuetzen am Graben, Scheinflucht, Lagerwall innen, Bresche
+// v537 (30.12.): Karte der Voelkerwanderung, hoechstens zwei Entscheidungen je Runde, Bresche und Lagerwall schoener
 // v535 (30.12.): Voelkerwanderung im Reich: Titel, Namen, Aemter, Haeuser, Kapitel und Ablauf des Wechsels
 // v531 (30.12.): Hof: hoechstens sechs Leute mit Wunsch und Gedaechtnis statt Posten, Geschichten mit Folgen, Offiziere rufen in der Schlacht
 // v531 (30.12.): Schlacht: Offiziere rufen bei wichtigen Anlaessen (Reiter von links, Haltet stand, In die Bresche)
