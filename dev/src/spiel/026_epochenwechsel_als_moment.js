@@ -84,7 +84,7 @@ function epochChoices(done){const f=S.player,F=S.fac[f],P=F&&F.epPend;if(!P||!al
 function reformsHtml(){const f=S.player,T=refOf(f),es=Object.keys(REFORMS).map(Number).filter(e=>e<=ep());if(!es.length)return'';const c=refCost(),g=S.fac[f].gold;
   return`<h3>Reformen</h3><div class="list">${es.map(e=>REFORMS[e].map(r=>{const has=(T[e]||[]).includes(r.id);return`<button class="rcard" data-refnach="${e}:${r.id}"${has||g<c?' disabled':''}><b>${esc(r.n)} <span class="muted">${esc(EPOCHS[e].name)}</span></b><small>${esc(r.d)}, dauerhaft · ${has?'eingeführt':`Nachholen für ${c} Gold`}</small></button>`;}).join('')).join('')}</div>`;}
 
-function showEpochNews(done){showEpochNews0(()=>faithWaveChoice(()=>epochChoices(done)));}
+function showEpochNews(done){const los=()=>showEpochNews0(()=>faithWaveChoice(()=>epochChoices(done)));if(S.epochNews&&wertungZuerst(los))return;los();}
 // Glaube im neuen Zeitalter: welche eigenen Provinzen die Welle erfasst hat
 function faithNewsHtml(n){try{const F=n&&n.faith;if(!F)return'';const L=F.L||[],me=S.player;
   if(!L.length&&!F.wave)return`<h3>Glaube im neuen Zeitalter</h3><p class="note">Die Glaubenswellen dieser Zeit lassen dein Reich unberührt. Staatsglaube: ${esc(relName(facRel(me)))}.</p>`;

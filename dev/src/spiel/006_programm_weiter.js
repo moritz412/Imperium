@@ -255,7 +255,7 @@ const BRK={
  roads:{y:'312 v. Chr.',n:'Via Appia',d:'Die Königin der Straßen verbindet das Reich.',fx:{trade:3,tax:0.03}},
  law:{y:'450 v. Chr.',n:'Zwölftafelgesetz',d:'Geschriebenes Recht für alle Bürger.',fx:{order:0.5}},
  steigbuegel:{y:'um 500',n:'Steigbügel aus der Steppe',d:'Reiter sitzen fest im Sattel und reiten mit eingelegter Lanze an.',fx:{atk:0.04}},
- muehle:{y:'1086',n:'Domesday Book',d:'Über 5600 Wassermühlen werden in England gezählt.',fx:{grow:0.002}},
+ muehle:{y:'537',n:'Die Schiffsmühlen auf dem Tiber',d:'Die Goten haben die Aquädukte Roms gekappt. Belisar lässt Mühlen auf Boote setzen, und der Fluss mahlt das Korn.',fx:{grow:0.002}},
  universitaet:{y:'1088',n:'Universität Bologna',d:'Die erste Universität des Abendlands.',fx:{rp:0.1}},
  staedtebuende:{y:'1358',n:'Die Hanse',d:'Ein Bund von Kaufleuten beherrscht Nord- und Ostsee.',fx:{trade:4}},
  pulver:{y:'1453',n:'Urbans Riesenkanone',d:'Vor Konstantinopel fallen die ältesten Mauern der Welt.',fx:{atk:0.05}},
@@ -271,8 +271,8 @@ const BRK={
  wende3:{y:'1751',n:'Encyclopédie',d:'Diderot und d’Alembert geben den ersten Band heraus, gegen den Widerstand von Kirche und Zensur.',fx:{rp:0.05}}};
 function brkCheck(f,id){const B=BRK[id];if(!B)return;try{if(TREG_NW.has(techRegion(f))&&!nwContact(f)&&(TNAME_NWPRE[id]||NW_BLOCK.has(id)))return;}catch(e){}S.brk=S.brk||{};if(S.brk[id])return;{const prior=PLAYABLE.find(x=>x!==f&&S.fac[x]&&S.fac[x].tech&&S.fac[x].tech[id]);if(prior){S.brk[id]=prior;return;}}S.brk[id]=f;const F=S.fac[f];F.bfx=F.bfx||{};for(const k in B.fx)F.bfx[k]=(F.bfx[k]||0)+B.fx[k];
   const fx=Object.entries(B.fx).map(([k,v])=>({rp:'Forschung',gar:'Garnisonen',trade:'Gold je Handelspartner',tax:'Steuern',order:'Ordnung',atk:'Angriff',grow:'Wachstum',upk:'Sold'}[k]+' '+(k==='trade'||k==='order'?fmtNum(v):fmtNum(v*100)+' %'))).join(', ');
-  if(f===S.player){try{chronAdd('brk',`Durchbruch: ${B.n} (${B.y})`);}catch(e){}addLog(`Durchbruch (${B.y}): ${B.n}. ${B.d} Als erstes Reich erhältst du dauerhaft ${fx}.`,true,'good');try{setTimeout(()=>{if(!BATTLE)toast(`Durchbruch: ${B.n}`);},300);}catch(e){}}
-  else if(knows(f))addLog(`${FACTIONS[f].name} gelingt als erstem Reich der Durchbruch „${B.n}“ (${B.y}).`,true,'info');}
+  if(f===S.player){try{chronAdd('brk',`Durchbruch: ${B.n} (${B.y})`);}catch(e){}addLog(S.scen?`Durchbruch (${B.y}): ${B.n}. ${B.d} Als erstes Reich erhältst du dauerhaft ${fx}.`:`Durchbruch: ${tName(f,TECH_BY[id])}. Als erstes Reich erhältst du dauerhaft ${fx}. In der Geschichte (${B.y}): ${B.n}. ${B.d}`,true,'good');try{setTimeout(()=>{if(!BATTLE)toast(`Durchbruch: ${B.n}`);},300);}catch(e){}}
+  else if(knows(f))addLog(`${FACTIONS[f].name} gelingt als erstem Reich der Durchbruch „${S.scen?B.n:tName(f,TECH_BY[id])}“${S.scen?` (${B.y})`:''}.`,true,'info');}
 // ---------- Forschung je Kulturkreis: Kategorien, Neigungen, eigenes Wissen, Wissensverbreitung ----------
 const TCAT_N={mil:'Kriegswesen',kav:'Reiterei',fest:'Festung und Belagerung',pulv:'Schießpulver',see:'Seefahrt und Fernhandel',geld:'Geld und Gewerbe',land:'Landbau',wiss:'Schrift und Wissen',staat:'Recht und Staat',bau:'Bauwesen',glaube:'Glaube'};
 const TREG_N={eu:'Europa',or:'Orient',af:'Afrika',in:'Indien',cn:'China',jp:'Japan',ko:'Korea',sea:'Südostasien',stp:'Steppe',meso:'Mesoamerika',and:'Anden',na:'Nordamerika'};
