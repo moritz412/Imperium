@@ -237,7 +237,7 @@ const VARIANTS={
   landsk:{role:'sword',ep:3,e1:3,g:['germanisch','keltisch','latein'],n:'Landsknechte',m:{str:1.3,cost:1.3,upk:1.25},b:{atk:1.25,mor:6},d:'Söldner mit Zweihänder und Hellebarde.',up:['grenad']},
   janits:{role:'missile',ep:3,e1:4,g:['arabisch','steppe','persisch','semitisch','aegyptisch','griechisch'],pp:['osmanen'],n:'Janitscharen',m:{str:1.35,cost:1.35,upk:1.25},b:{ratk:1.25,def:1.25,mor:8},d:'Disziplinierte Musketen-Elite.',up:[]},
   kosak:{role:'cav',ep:3,e1:4,g:['slawisch','steppe'],n:'Kosaken',m:{str:1.0,cost:0.85,upk:0.85},b:{spd:1.3,atk:1.05},d:'Schnelle, unermüdliche Steppenreiter.',up:['ulan']},
-  dragoner:{role:'cav',ep:3,e1:4,tech:'stehendesheer',n:'Dragoner',m:{str:1.15,cost:1.1,upk:1.0},b:{range:0.5,ratk:0.8,ammo:0.6},d:'Leichte Reiter mit Karabiner.',up:['husar']},
+  dragoner:{role:'cav',ep:3,e1:4,tech:'stehendesheer',n:'Dragoner',m:{str:1.15,cost:1.1,upk:1.0},b:{range:0.5,ratk:0.8,ammo:0.6},d:'Reiten zur Stelle und schießen aus dem Sattel.',up:['husar']},
   kuerass:{role:'cav',ep:3,e1:4,tech:'kuerassiere',n:'Kürassiere',m:{str:1.35,cost:1.45,upk:1.35},bar:2,b:{chg:1.3,def:1.2},d:'Gepanzerte schwere Reiter mit Pallasch.',up:[]},
   grenad:{role:'sword',ep:3,e1:4,tech:'grenadiere',n:'Grenadiere',m:{str:1.35,cost:1.4,upk:1.25},b:{atk:1.2,mor:8},d:'Elite-Sturmtruppen.',up:['garde']},
   feldkan:{role:'art',ep:3,e1:4,n:'Feldkanonen',m:{str:0.9,cost:0.85,upk:0.85},b:{spd:1.35},d:'Leichter und beweglicher als schwere Geschütze.',up:['haubitze']},

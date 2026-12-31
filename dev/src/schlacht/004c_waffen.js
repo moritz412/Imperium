@@ -14,3 +14,14 @@ function waffenSym(ue,pid,pak,rolle,reit,art,geraet){
   if(pak==='N2_grenadier')return'bajonett';
   return pak==='N2_jaeger'||pak==='N2_guerilla'?'buechse':'muskete';
 }
+/* Feuer für alle Musketen (31.12.). Schützen (Rolle missile) haben ihr Fernfeuer schon; Fußvolk, das vorher nur eine Salve hatte, und Dragoner bekommen `muske`:
+   dieselbe Muskete, sie bleiben aber Nahkampftruppen (Bewegung, Sturm, Reserve wie bisher). Linie = Feuer, Grenadiere = Sturm (kürzer, schwächer), Jäger = Abstand (schon Schützen). */
+const MUSKE={linie:{reich:1,schaden:.9},sturm:{reich:.72,schaden:.7},reiter:{reich:.65,schaden:.75,vorrat:10},nah:45,voll:.3};   // nah: auf diese Entfernung streut die Muskete wie früher, näher weniger, ferner mehr
+function muskeWerte(werte,ue,pid,pak,rolle,reit,art){
+  if(ue<3||art)return;
+  const K=ECHT_FERN.kugel;
+  if(werte.fern){if(ue>=4&&werte.fern.typ==='kugel'){werte.fern.nah=MUSKE.nah;werte.fern.voll=MUSKE.voll;}return;}
+  if(reit?!/dragoner/.test(pid):rolle==='missile'||!PULVER_PAK[pak])return;
+  const M=reit?MUSKE.reiter:pak==='N2_grenadier'&&pid!=='garde'?MUSKE.sturm:MUSKE.linie;
+  werte.muske=Object.assign({},K,{reich:K.reich*M.reich,schaden:K.schaden*M.schaden,vorrat:M.vorrat||K.vorrat},ue>=4?{nah:MUSKE.nah,voll:MUSKE.voll}:null,reit?{clip:'bogen_reiter'}:null);
+}

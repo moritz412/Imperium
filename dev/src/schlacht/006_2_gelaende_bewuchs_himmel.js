@@ -24,7 +24,7 @@ const NACHT_TEXT=()=>NACHT.von===0?'Nacht: Der Feind schläft noch. Triff ihn, b
 function wetterWerte(w){   // Kopie der Einheitenwerte mit Wettereinfluss (Tempo, Reichweite)
   if(WTEMPO===1&&WREICH===1)return w;
   const o=Object.assign({},w);if(WTEMPO!==1){o.walk=w.walk*WTEMPO;o.run=w.run*WTEMPO;}
-  if(WREICH!==1&&w.fern)o.fern=Object.assign({},w.fern,{reich:w.fern.reich*WREICH});return o;
+  if(WREICH!==1&&w.fern)o.fern=Object.assign({},w.fern,{reich:w.fern.reich*WREICH});if(WREICH!==1&&w.muske)o.muske=Object.assign({},w.muske,{reich:w.muske.reich*WREICH});return o;
 }
 const GEL=OPT.gelaende||null,GKL=GEL&&GEL.klima||'mittelmeer',GTYP=GEL&&GEL.typ||'plain',GSAAT=GEL?((GEL.saat|0)>>>0):0;
 const KV=({mittelmeer:{b:1,olive:1,busch:1,stein:1,gras:1},steppe:{b:.3,olive:.2,busch:.55,stein:.8,gras:.8},wueste:{b:.04,olive:0,busch:.1,stein:2.4,gras:.12},
