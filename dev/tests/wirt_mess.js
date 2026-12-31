@@ -1,7 +1,7 @@
 // Messung Wirtschaft und Ordnung aus Sicht des Spielers: node -r ./cloud.js wirt_mess.js <epoche 0-4> <völker, z. B. rom,karthago> <saaten 1-3> [runden=45] [weisen=kuemmern,geld,wenig]
 // Der Spieler wird nachgestellt (isHumanP bleibt echt, also gelten Viertel, Stände, Umland). Alle anderen Reiche führt die KI. Zwischen Spieler und Reichen wird jede Runde Frieden gesetzt:
 // gemessen wird die Wirtschaft, nicht der Krieg. Schub: In Runde 12 und 24 erobert der Spieler je zwei Nachbarorte (Umgebung SCHUB=0 schaltet das ab).
-// Weisen: kuemmern = reagiert auf Unruhe und Bedarf (Steuern, Fest, Truppen, Statthalter, Viertel, Umland, Handel) · geld = baut nur Einnahmen · wenig = forscht nur.
+// Weisen: kuemmern = reagiert auf Unruhe und Bedarf (Steuern, Fest, Truppen, Statthalter, Viertel, Umland, Handel, Ehe und Erbe) · geld = baut nur Einnahmen · wenig = forscht nur.
 // Gegenmittel (GEGEN=1, Standard an): in Runde 8, 20 und 34 (ab Epoche 2: 8 und 26) werden die unruhigsten Orte kopiert und jede Maßnahme einzeln gegen „nichts tun“ über 8 Runden gerechnet (gleicher Zufall, ohne KI-Züge).
 // Ereignisfenster sind abgeschaltet, nichts davon ist auf einem iPad gemessen. Ausgabe: je Partie eine Zeile „WMESS {json}“, alles zusammen gepackt nach /tmp/bild_wirt_*.jpg (gzip). Auswertung: wirt_ausw.js
 const{chromium}=require('playwright'),fs=require('fs'),path=require('path'),zlib=require('zlib');
@@ -14,7 +14,7 @@ async function aufbau([e,volk,saat,schub]){
   window.showEvent=()=>{};window.picMsg=()=>{};window.toast=()=>{};window.showModal=()=>{};window.save=()=>true;window.cloudSave=()=>{};window.loadKit=()=>{};window.mapGate=()=>{};window.refresh=()=>{};window.requestAnimationFrame=()=>0;
   __saat(saat*7919+e*104729+1);
   if(e===0)newGame(volk);else{await loadWorlds();if(!prepWorld(e,volk,await wjGet(e)))throw new Error('Welt passt nicht');try{legacyInit();}catch(x){}try{grantCulTechs();}catch(x){}}
-  S.diff=1;const W=window.W={r:0,ord:{},teil:{},top:{},bed:{},weg:{},ep:[],lauf:{},reihe:[],ab:[],err:[],gebaut:{},eig:{},stx:0,nst:0};
+  S.diff=1;const W=window.W={r:0,ord:{},teil:{},top:{},bed:{},weg:{},ep:[],lauf:{},reihe:[],ab:[],err:[],gebaut:{},eig:{},stx:0,adel:{},vm:{}};
   const me=()=>S.player,vorrat=()=>40*EPOCH_COST[ep()];
   const typ=pi=>istHauptort(pi)?(vqIstHaupt(pi)?'H':'O'):'N';   // Provinzhauptstadt, weiterer Hauptort, Nebenort
   const norm=l=>l.replace(/\(.*?\)/g,'').replace(/veraltet/,'').trim();
@@ -49,12 +49,14 @@ async function aufbau([e,volk,saat,schub]){
     handel:()=>{let n=0;const f=me(),F=S.fac[f],fe=new Set(Object.keys(F.fehlt||{}).filter(g=>F.fehlt[g]>.05).concat(vqWaren()));const L=rivals(f).filter(x=>x!=='horde'&&S.fac[x].alive&&knows(x)&&!dip(f,x).trade).map(x=>{const X=S.fac[x].eco;let v=0;if(X)for(const g of fe)if((X.prod[g]||0)-(X.use[g]||0)>=.3)v+=2;return[x,v];}).sort((a,b)=>b[1]-a[1]);for(const[x]of L)if(tradeEval(x,f).ok){dip(f,x).trade=true;n++;}return n?0:null;}
   };
   const forschen=()=>{const f=me(),F=S.fac[f];if(F.res)return;const av=TECHS.filter(t=>techAvail(f,t));if(!av.length)return;const w=av.find(t=>/^wende/.test(t.id))||(W.weise==='kuemmern'&&av.find(t=>t.id==='law'||t.fx&&t.fx.order>0))||av.slice().sort((a,b)=>tCost(f,a)-tCost(f,b))[0];setResearch(f,w.id);};
+  // Haus: heiraten, und wer mit 45 noch keinen Erben hat, nimmt einen an Kindes statt an
+  const haus=()=>{const f=me(),D=dynOf(f);if(!D||!D.ruler)return;if(!D.ruler.sp&&marry(f,null))kosten('heirat');if(!dynHeir(f)&&D.ruler.age>=45){const C=adoptCands(f);if(C.length&&adopt(f,C[0]))kosten('adoption');}};
   const zaehl=(k,r)=>{if(r!=null)kosten(k);return r!=null;};
   // --- Bauweisen ---
   W.zug=weise=>{W.weise=weise;const f=me(),F=S.fac[f];if(!F.alive)return;forschen();if(weise==='wenig')return;
     zaehl('handel',H.handel());const own=provsOf(f);for(const pi of own){const c=canLvlUp(f,pi);if(c.ok&&startLvlUp(f,pi))kosten('aufstieg');}
     const O=own.map(pi=>[pi,provOrder(pi)]).sort((a,b)=>a[1]-b[1]),puffer=()=>F.gold-vorrat();
-    if(weise==='kuemmern'){
+    if(weise==='kuemmern'){try{haus();}catch(e){W.err.push('Haus '+e.message);}
       const neg=O.filter(x=>x[1]<0).length/own.length,I=income(f);F.taxRate=neg>.3&&(I.net-.2*I.tax>0||F.gold>400*EPOCH_COST[ep()])?'low':O[0]&&O[0][1]>=2||I.net<0?'normal':F.taxRate==='low'&&!neg?'normal':F.taxRate;
       const fremd=own.filter(pi=>S.prov[pi].rel!==facRel(f)).length/own.length;if(fremd>.3)zaehl('duldung',H.duldung());
       for(const reg of new Set(own.map(i=>PROV_DEF[i].reg))){const L=own.filter(i=>PROV_DEF[i].reg===reg);if(L.length>=2&&!govOf(f,reg)&&puffer()>60*EPOCH_COST[ep()])zaehl('statthalter',H.statth(L[0]));}
@@ -66,7 +68,7 @@ async function aufbau([e,volk,saat,schub]){
     // Hauptorte: Viertel
     for(const pi of own){if(!vtAn(pi))continue;const P=S.prov[pi];if(P.vb||siegeAt(pi))continue;const A=vqVon(pi),o=provOrder(pi);let q=[];
       if(weise==='geld')q=[['markt','fern'],['handwerk','gueter']];
-      else{for(const k of VQ_O)if(A[k]&&A[k].e<ep()&&(A[k].a||0)>=5)q.push([k,A[k].w]);if(o<2)q.push(['geist','glaube']);if(P.sup&&P.sup.c<.6)q.push(['handwerk','gueter']);if(o<2)q.push(['markt','volk']);
+      else{for(const k of VQ_O)if(A[k]&&A[k].e<ep()&&(A[k].a||0)>=5)q.push([k,A[k].w]);if(o<2)q.push(['geist','glaube']);if(P.sup&&(P.sup.c<.6||lvlOf(pi)>=4&&P.sup.n<.6))q.push(['handwerk','gueter']);if(o<2)q.push(['markt','volk']);
         q.push(...[['handwerk','gueter'],['geist','glaube'],['markt',A.markt&&A.markt.w||'fern'],['heer','fuss']].sort((a,b)=>(A[a[0]]?A[a[0]].s:0)-(A[b[0]]?A[b[0]].s:0)));}
       for(const[k,w0]of q){const w=A[k]&&A[k].w||w0,c=vtSchritt(pi,k,w);if(c.fertig||c.why&&!/Gold/.test(c.why))continue;if(puffer()>=(c.gold||1e9)&&vtStart(pi,k,w))kosten('viertel '+k);break;}
       if(weise==='kuemmern'&&vqIstHaupt(pi)&&!P.wb)for(const k of wzListe(pi))if(puffer()>=wzVorschau(pi,k).kosten&&wzStart(pi,k)){kosten('wahrzeichen');break;}}
@@ -79,7 +81,8 @@ async function aufbau([e,volk,saat,schub]){
       let a=S.armies.find(a=>a.f===f&&!a.boat&&a.units.length);if(!a)a=createArmy(f,[...own][0],['spear','sword'],0);S.armies=S.armies.filter(x=>x.p!==ti||x.f===f);try{captureBySiege(a,ti);S.capQ=[];}catch(e){W.err.push('Schub '+e.message);}W.eig[ti]=W.r;W.ab.push({r:W.r,ort:PROV_DEF[ti].id,von});}W.frieden();};
   W.messe=()=>{const f=me(),F=S.fac[f],own=provsOf(f);if(!F.alive||!own.length)return null;const e=ep(),I=income(f),X={r:W.r,ep:e,n:own.length,gold:Math.round(F.gold),tax:Math.round(I.tax),net:Math.round(I.net),upk:Math.round(I.upk),fo:Math.round(researchRate(f)*10)/10,satz:F.taxRate,handel:tradeCount(f),plaetze:tradeSlots(f),o:{},ein:{},st:0,stm:0,bed:0,bedn:0,lv:[0,0,0,0,0,0]};
     for(const pi of own){const P=S.prov[pi],t=typ(pi),L=orderParts(pi),o=Math.round(L.reduce((s,p)=>s+p[1],0)*10)/10,l=lvlOf(pi);X.lv[l]++;const a=X.o[t]||(X.o[t]=[0,0,0,0]);a[0]++;a[1]+=o;if(o<0)a[2]++;if(o<=-4)a[3]++;X.ein[t]=(X.ein[t]||0)+provIncome(pi);
-      if(vtAn(pi)){X.st+=vqStufen(vqVon(pi));X.stm+=VQ_CAP[l];}
+      if(vtAn(pi)){const V=vqVon(pi);X.st+=vqStufen(V);X.stm+=VQ_CAP[l];for(const q in V){const k=q+(V[q].s>1?' II+ '+V[q].w:' I'),z=W.vm[k]||(W.vm[k]=[0,0,{}]);z[0]++;if((V[q].m||0)>=vqNot(pi))z[1]++;for(const b of vqBraucht(pi,q,V[q].s,V[q].w))if(!b.ok)z[2][b.t]=(z[2][b.t]||0)+1;}}
+      {const z=W.adel[l]||(W.adel[l]=[0,0,0]);z[0]++;if(L.some(p=>p[0]===tierName(2)+' unzufrieden'))z[1]++;if(L.some(p=>p[0]===tierName(1)+' unzufrieden'))z[2]++;}
       for(const[n,v]of L){if(v>=0)continue;const k=norm(n),q=W.teil[k]||(W.teil[k]=[0,0]);q[0]++;q[1]+=v;}W.stx++;
       if(o<0){const b=L.filter(p=>p[1]<0&&!/^Gewöhnung/.test(p[0])).sort((x,y)=>x[1]-y[1])[0];if(b){const k=norm(b[0]);W.top[k]=(W.top[k]||0)+1;}}
       // Episoden: ab dem ersten Mal unter 0 bis wieder mindestens 0
@@ -99,7 +102,7 @@ async function aufbau([e,volk,saat,schub]){
       const M={steuer:()=>H.steuer(),fest:()=>H.fest(pi),truppen:()=>H.truppen(pi,2),marsch:()=>H.marsch(pi),statthalter:()=>H.statth(pi),brief:()=>H.brief(pi),duldung:()=>H.duldung(),geist:()=>H.geist(pi),volk:()=>H.volk(pi),handwerk:()=>H.handwerk(pi),umland:()=>H.umland(pi),handel:()=>H.handel(),
         zusammen:()=>{let c=0,n=0;for(const g of[()=>H.fest(pi),()=>H.marsch(pi),()=>H.statth(pi),()=>H.geist(pi),()=>H.umland(pi)]){const r=g();if(r!=null){c+=r;n++;}}return n?c:null;}};
       const R={};for(const m in M){const x=lauf(m,M[m]);R[m]=x?[x.c,x.geht,x.lauf,...[0,2,4,7].map(i=>Math.round((x.v[i]-K.v[i])*10)/10)]:null;}
-      neuS(txt);out.push({r:W.r,ort:PROV_DEF[pi].id,t,l:lvlOf(pi),o0,tax:Math.round(income(f).tax),kasse:Math.round(S.fac[f].gold),nichts:K.v,neg:orderParts(pi).filter(p=>p[1]<=-.5&&!/^Gewöhnung/.test(p[0])).map(p=>[norm(p[0]),p[1]]),R});}
+      neuS(txt);let satz={};try{const x=stadtProblem(pi);satz={t:x.t,l:x.l,z:x.z||''};}catch(e){W.err.push('Satz '+e.message);}out.push({satz,r:W.r,ort:PROV_DEF[pi].id,t,l:lvlOf(pi),o0,tax:Math.round(income(f).tax),kasse:Math.round(S.fac[f].gold),nichts:K.v,neg:orderParts(pi).filter(p=>p[1]<=-.5&&!/^Gewöhnung/.test(p[0])).map(p=>[norm(p[0]),p[1]]),R});}
     neuS(txt);W.eig=JSON.parse(E0);W.probe=0;__saat(W.r*977+5);return out;};
   W.schubAn=schub;return{n:provsOf(volk).length,name:FACTIONS[volk].name};
 }
@@ -119,7 +122,7 @@ function runde([weise,probe]){const f=S.player;W.r++;PENDING.length=0;const t0=p
       await p.goto(`http://localhost:${PORT}/imperium.html`,{timeout:600000});await p.waitForFunction(()=>document.getElementById('loading').hidden,null,{timeout:600000,polling:500});
       const A=await p.evaluate(aufbau,[E,volk,saat,SCHUB]),R=[],G=[];let ms=0;
       for(let r=1;r<=N;r++){const x=await p.evaluate(runde,[weise,GEGEN&&weise!=='geld'&&(E<2?[8,20,34]:[8,26]).includes(r)]);ms+=x.ms;if(x.P)G.push(...x.P);if(!x.m){R.push({r,tot:1});break;}R.push(x.m);}
-      const D=await p.evaluate(()=>({teil:W.teil,top:W.top,bed:W.bed,weg:W.weg,ep:W.ep.concat(Object.values(W.lauf).map(z=>[z.t,-2,z.min,z.neu])),aufst:W.aufst,gebaut:W.gebaut,ab:W.ab,stx:W.stx,err:[...new Set(W.err)].slice(0,8)}));
+      const D=await p.evaluate(()=>({teil:W.teil,top:W.top,bed:W.bed,weg:W.weg,ep:W.ep.concat(Object.values(W.lauf).map(z=>[z.t,-2,z.min,z.neu])),aufst:W.aufst,gebaut:W.gebaut,adel:W.adel,vm:W.vm,ab:W.ab,stx:W.stx,err:[...new Set(W.err)].slice(0,8)}));
       const o={e:E,volk,name:A.name,n0:A.n,saat,weise,R,G,...D,warn:[...W].slice(0,6),ms:Math.round(ms/R.length),sek:Math.round((Date.now()-P0)/1000)};Z.push(JSON.stringify(o));
       const l=R[R.length-1],q=k=>l.o&&l.o[k]?`${k}${l.o[k][0]}:${(l.o[k][1]/l.o[k][0]).toFixed(1)}`:'';console.log(`E${E} ${volk} ${saat} ${weise}: ${R.length} Runden, Orte ${A.n}->${l.n}, Ordnung ${q('H')} ${q('O')} ${q('N')}, Aufstände ${D.aufst}, Steuern ${R[0].tax}->${l.tax}, Gold ${l.gold}, ${o.sek} s, ${o.ms} ms/Runde`);for(const x of D.err.concat(o.warn))console.log('   ! '+x);
     }catch(e){console.log(`ABBRUCH E${E} ${volk} ${saat} ${weise}:`,e.message.slice(0,400));}
