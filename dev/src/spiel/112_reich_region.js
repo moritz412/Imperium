@@ -25,7 +25,7 @@ function rgMitte(reg){if(!landAn()||!landEig(reg).length)return'';if(fussGeht(re
 function rgOrte(reg){const f=S.player,L=REG[reg].provs.filter(isAct),H=new Set(hauptorte(reg)),n=landEig(reg).length;
   return`<div class="rgo">${L.slice().sort((a,b)=>(S.prov[b].owner===f)-(S.prov[a].owner===f)||H.has(b)-H.has(a)||lvlOf(b)-lvlOf(a)).map(i=>{const P=S.prov[i],o=P.owner,D=PROV_DEF[i];
     if(o!==f)return`<div class="rgp fremd"><button data-rg="auf:${i}"><i class="rgc"><span class="crest" style="${cst(o)}"></span></i><b>${esc(D.city)}</b><small>${o==='frei'?'Frei':esc(FACTIONS[o].name)}</small></button></div>`;
-    const h=H.has(i),k=Object.keys(P.b).filter(x=>BUILDINGS[x]&&P.b[x]>0).sort((a,b)=>P.b[b]-P.b[a])[0]||'farm',weg=h&&!isCapProv(i)&&!P.rb&&n>2&&H.size>1;
+    const h=H.has(i),k=Object.keys(P.b).filter(x=>BUILDINGS[x]&&P.b[x]>0).sort((a,b)=>(a==='farm')-(b==='farm')||P.b[b]-P.b[a])[0]||'farm',weg=h&&!isCapProv(i)&&!P.rb&&n>2&&H.size>1;
     const was=vtAn(i)?vtKurz(i):P.rb?`${rolleName(P.rb.r)}, im Ausbau`:rolleVon(i)?`${rolleName(rolleVon(i))} ${RST_N[Math.max(1,rolleStufe(i,rolleVon(i)))]}`:'';
     return`<div class="rgp${h?' haupt':''}"><button data-rg="stadt:${i}"><i>${bild3(k)}</i><b>${esc(D.city)}</b><small>${isCapProv(i)?'Hauptstadt':h?'Hauptort':'Nebenort'}${was?`, ${esc(was)}`:''}</small></button>${h?weg?`<button class="rgu" data-land="um" data-pi="${i}">Dem Umland überlassen</button>`:'':`<button class="rgu" data-land="haupt" data-pi="${i}">Zum Hauptort machen</button>`}</div>`;}).join('')}</div>`;}
 function rgHtml(reg){const n=landEig(reg).length,g=REG[reg].provs.filter(isAct).length,st=n?rszLage2(reg):'';

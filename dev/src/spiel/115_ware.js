@@ -3,7 +3,7 @@
 let WR_G=null;
 function wrSelbst(g){const f=S.player,G=GOODS[g],own=provsOf(f),PP={};for(const pi of own)PP[pi]=provProd(pi);
   const prod=own.filter(pi=>(PP[pi][g]||0)>.05).sort((a,b)=>PP[b][g]-PP[a][g]),deps=Object.keys(DEPOSITS).filter(k=>DEPOSITS[k].g===g),C=ECO_CHAINS.find(c=>c.out===g);
-  let h=prod.slice(0,4).map(pi=>`<button class="wrz" data-wr="ort:${pi}"><span>${esc(PROV_DEF[pi].city)}</span><b>+${zahl(PP[pi][g])}</b></button>`).join('')||'<p>Noch erzeugt keiner deiner Orte diese Ware.</p>';
+  let h=prod.slice(0,4).map(pi=>`<button class="wrz" data-wr="ort:${pi}"><span>${esc(PROV_DEF[pi].city)}</span><b>+${fq1(PP[pi][g])}</b></button>`).join('')||'<p>Noch erzeugt keiner deiner Orte diese Ware.</p>';
   if(prod.length>4)h+=`<p class="wrk">und ${prod.length-4} weitere</p>`;
   if(deps.length&&!G.fern)h+=own.filter(pi=>feat(pi).dep.some(d=>deps.includes(d))&&!(S.prov[pi].b.mine>0)).slice(0,3).map(pi=>`<button class="wrb" data-wr="bau:${pi}">Mine in ${esc(PROV_DEF[pi].city)} bauen</button>`).join('');
   if(C){const bl=own.filter(pi=>(S.prov[pi].b[C.b]||0)>0).length;h+=`<p>${esc(bName(C.b))}${C.ins.length?` macht sie aus ${C.ins.map(x=>esc(GOODS[x].n)).join(' und ')}`:' liefert sie'}: ${bl?`${bl} ${bl===1?'Betrieb steht':'Betriebe stehen'}`:'noch keiner gebaut'}.</p>`;}
@@ -11,11 +11,11 @@ function wrSelbst(g){const f=S.player,G=GOODS[g],own=provsOf(f),PP={};for(const 
   if(G.fern){const src=PROV_DEF.map((d,i)=>i).filter(i=>feat(i).dep.some(d=>deps.includes(d)));h+=`<p>Fernware, sie wächst nur in ${src.map(i=>esc(PROV_DEF[i].name)).join(', ')||'fernen Ländern'}. Ein Markt dort steigert die Ernte.</p>`;}
   return h;}
 function wrKauf(g){const f=S.player,F=S.fac[f],cur=impOf(f).filter(c=>c.g===g),auto=F.imp&&F.imp[g],L=procSuppliers(f,g);
-  let h=cur.map(c=>`<div class="wrl"><span class="crest" style="${cst(c.from)}"></span><div><b>${esc(FACTIONS[c.from].name)}: ${zahl(c.amt)} je Runde</b><small>${zahl(c.pr)} Gold je Stück${c.last===0?', <span class="warnt">diese Runde nichts</span>':''}</small></div><button class="wrx" data-impstop="${c.id}">Kündigen</button></div>`).join('');
-  if(auto)h+=`<p class="wrg">Diese Runde ${zahl(auto.amt)} von ${auto.from.map(x=>esc(FACTIONS[x].name)).join(', ')}, ohne Vertrag.</p>`;
+  let h=cur.map(c=>`<div class="wrl"><span class="crest" style="${cst(c.from)}"></span><div><b>${esc(FACTIONS[c.from].name)}: ${fq1(c.amt)} je Runde</b><small>${fq1(c.pr)} Gold je Stück${c.last===0?', <span class="warnt">diese Runde nichts</span>':''}</small></div><button class="wrx" data-impstop="${c.id}">Kündigen</button></div>`).join('');
+  if(auto)h+=`<p class="wrg">Diese Runde ${fq1(auto.amt)} von ${auto.from.map(x=>esc(FACTIONS[x].name)).join(', ')}, ohne Vertrag.</p>`;
   const R=L.filter(o=>!cur.some(c=>c.from===o.x)).slice(0,4);let erst=!cur.length;
   h+=R.map(o=>{const x=o.x,pr=impPrice(f,x,g),mx=Math.max(.5,Math.min(2,Math.floor(Math.max(o.sur,o.stock/6)*2)/2)),amts=[...new Set([Math.min(1,mx),mx])].filter(a=>a>=.5),haupt=o.ev.ok&&erst;if(haupt)erst=false;
-    return`<div class="wrl lief"><span class="crest" style="${cst(x)}"></span><div><b>${esc(FACTIONS[x].name)}</b><small>${o.ev.ok?`${zahl(pr)} Gold je Stück, ${dip(f,x).trade?'Handelspartner':'ohne Abkommen'}`:esc(o.ev.why)}</small></div>${o.ev.ok?`<nav>${amts.map((a,i)=>`<button class="${haupt&&i===amts.length-1?'hkt':'wrb'}" data-impgo="${x}|${a}">${zahl(a)} je Runde · ${zahl(Math.round(a*pr))} Gold</button>`).join('')}</nav>`:''}</div>`;}).join('');
+    return`<div class="wrl lief"><span class="crest" style="${cst(x)}"></span><div><b>${esc(FACTIONS[x].name)}</b><small>${o.ev.ok?`${fq1(pr)} Gold je Stück, ${dip(f,x).trade?'Handelspartner':'ohne Abkommen'}`:esc(o.ev.why)}</small></div>${o.ev.ok?`<nav>${amts.map((a,i)=>`<button class="${haupt&&i===amts.length-1?'hkt':'wrb'}" data-impgo="${x}|${a}">${fq1(a)} je Runde · ${fq1(Math.round(a*pr))} Gold</button>`).join('')}</nav>`:''}</div>`;}).join('');
   if(!L.length)h+='<p>Kein bekanntes Reich in Reichweite hat davon übrig.</p>';
   let noTr=null;try{noTr=L.find(o=>o.ev.ok&&!dip(f,o.x).trade&&tradeCount(f)<tradeSlots(f)&&tradeEval(o.x,f).ok);}catch(e){}
   if(noTr)h+=`<p>Mit einem Handelsabkommen liefert ${esc(FACTIONS[noTr.x].name)} billiger und mehr.</p><button class="wrb" data-procdip="${noTr.x}">Zur Diplomatie</button>`;
@@ -26,7 +26,7 @@ function wrHolen(g){const f=S.player,F=S.fac[f],deps=Object.keys(DEPOSITS).filte
   if(g!=='edel'){const an=!!(F.hold&&F.hold[g]);h+=`<div class="wrh"><button class="wrb" data-wr="hort">${an?'Wieder verkaufen':'Horten statt verkaufen'}</button><small>${an?'Wird gehortet: doppeltes Lager, kein Verkauf.':'Überschuss über der Lagergrenze geht auf den Markt.'}</small></div>`;}
   return h;}
 function wrHtml(g){const f=S.player,F=S.fac[f],E=F.eco||{prod:{},use:{}},G=GOODS[g],n=(E.prod[g]||0)-(E.use[g]||0),nd=empireNeeds(f).find(x=>x.g===g);
-  return`${hofGrund(evImg('haendler','ware'+g))}<div class="fszk hfk wrk1">${gIcon(g,'gbig')}<div><h1>${esc(G.n)}</h1><p>Lager ${zahl((F.store||{})[g]||0)}, ${n>.05?`+${zahl(n)} je Runde`:n<-.05?`−${zahl(-n)} je Runde`:'gleichbleibend'}, Preis ${zahl(priceOf(g))} Gold.${nd?` <span class="warnt">Es fehlen ${zahl(nd.miss)} je Runde (${esc(nd.why.join(', '))}).</span>`:''}</p></div></div>
+  return`${hofGrund(evImg('haendler','ware'+g))}<div class="fszk hfk wrk1">${gIcon(g,'gbig')}<div><h1>${esc(G.n)}</h1><p>Lager ${fq1((F.store||{})[g]||0)}, ${n>.05?`+${fq1(n)} je Runde`:n<-.05?`−${fq1(-n)} je Runde`:'gleichbleibend'}, Preis ${fq1(priceOf(g))} Gold.${nd?` <span class="warnt">Es fehlen ${fq1(nd.miss)} je Runde (${esc(nd.why.join(', '))}).</span>`:''}</p></div></div>
    <div class="wr3">${[['Selbst herstellen',wrSelbst],['Einkaufen',wrKauf],['Holen und halten',wrHolen]].map(([t,fn])=>`<section class="hfbox"><h2>${t}</h2><div>${fn(g)}</div></section>`).join('')}</div>`;}
 function szWare(g){if(!GOODS[g])return;const gleich=SZ.auf&&SZ.el.classList.contains('wrsz')&&WR_G===g,top=gleich?[...SZ.el.querySelectorAll('.wr3 section>div')].map(e=>e.scrollTop):[];WR_G=g;closeModal();
   hofUnter('ware:'+g,'wrsz',wrHtml(g),()=>szWare(g));if(gleich)SZ.el.querySelectorAll('.wr3 section>div').forEach((e,i)=>e.scrollTop=top[i]||0);}

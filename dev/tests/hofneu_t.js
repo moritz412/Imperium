@@ -90,7 +90,7 @@ await tipp('#szene [data-gv="ab"]');await wahl(0);ok('Statthalter abberufen',!aw
 await X();await ist('✕ → Liste',/gvlist/);
 // direkt aus der Region
 await zurKarte();await js(()=>{const me=S.player,r=PROV_DEF[provsOf(me)[0]].reg;szReich(r);});await p.waitForTimeout(2500);
-ok('Region: Karte „Statthalter ernennen“',await tipp('Statthalter ernennen',1800));await ist('Region → Statthalter',/gvsz/);await X();ok('✕ zurück zur Region',await js(()=>!SZ.el.hidden&&SZ.el.className==='karte'&&!!RSZ.reg),await wo());
+ok('Region: Karte „Statthalter ernennen“',await tipp('Statthalter ernennen',1800));await ist('Region → Statthalter',/gvsz/);await X();ok('✕ zurück zur Region',await js(()=>!SZ.el.hidden&&SZ.el.className==='hfu rgsz'&&!!RGN.reg),await wo());
 
 // ---------- 6. Feldherren über das Heer ----------
 await zurKarte();await js(()=>{const me=S.player,c=capitalOf(me);if(hofHeere(me).length<2)S.armies.push({id:9998,f:me,p:c,units:[{t:'inf',hp:100}],mp:2,name:'Zweites Heer'});zeigeFeldherr(hofHeere(me)[0].id);});await p.waitForTimeout(1500);
