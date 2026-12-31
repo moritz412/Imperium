@@ -23,7 +23,7 @@ function minRunde(){for(const k of Object.keys(S.sieges||{})){const ti=+k,s=sieg
     if(!s.mine){   // der Computer gräbt maßvoll gegen Mauern des Spielers
       if(meine&&!ich&&s.t===2&&(P.b.walls||0)>=2&&Math.random()<.25)minStart(ti,s.f);continue;}
     const M=s.mine;
-    if(!M.gesehen&&M.turn!==S.turn&&Math.random()<(meine?.45:.25)){M.gesehen=1;
+    if(!M.gesehen&&M.turn!==S.turn&&Math.random()<(meine?.45:.25*Math.min(1,btTempo(s,'mine')||1))){M.gesehen=1;
       if(meine){(S.ausQ=S.ausQ||[]).push({ti,mine:1});}
       else{const r=gegenGraben(ti,P.owner,.65);if(r&&ich){addLog(`Vor ${ort}: Der Verteidiger hat gegengegraben. Der ${minName()==='Stollen'?'Stollen ist eingestürzt':'Gang zur Pulvermine ist verschüttet'}.`,true,'bad');continue;}if(r)continue;}}
     if(!M.ok&&M.turn!==S.turn&&(M.t-=btTempo(s,'mine'))<=0){M.ok=1;if(ich)(S.ausQ=S.ausQ||[]).push({ti,mine:2});if(ich)addLog(`Vor ${ort}: ${ep()>=3?'Die Pulvermine liegt':'Der Stollen reicht'} unter der Mauer. Beim Sturm stürzt ein Stück ein.`,true,'good');}}}
