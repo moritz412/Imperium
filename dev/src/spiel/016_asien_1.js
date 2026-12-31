@@ -133,7 +133,7 @@ const OAS_EP_CITY={
 Object.assign(EP_CITY,OAS_EP_CITY);
 // Städtenamen je Epoche; Landschaften, Provinzen und die Namensfunktion: 016b_ortsnamen.js
 function epCity(id,e){const L=EP_CITY[id];if(!L)return null;let n=null;for(let k=0;k<=e&&k<L.length;k++)if(L[k])n=L[k];return n;}
-function applyEpochLook(){needRender=3;try{syncTowns();}catch(e){console.warn('Siedlungen',e);}try{document.body.dataset.ep=ep();if(!document.getElementById('mapVig')){const v=document.createElement('div');v.id='mapVig';const gl=document.getElementById('gl');(gl&&gl.parentNode?gl.parentNode:document.body).insertBefore(v,gl?gl.nextSibling:null);}}catch(e){}ROADSIG='x';try{syncRoads();}catch(e){}try{applyEpochNames();}catch(e){console.warn('Namen',e);}try{scenNames();}catch(e){}
+function applyEpochLook(){if(S&&ep()===1&&spFrei())pkUrl('st_rom');/* sonst steht beim ersten Öffnen das Ruinenbild */needRender=3;try{syncTowns();}catch(e){console.warn('Siedlungen',e);}try{document.body.dataset.ep=ep();if(!document.getElementById('mapVig')){const v=document.createElement('div');v.id='mapVig';const gl=document.getElementById('gl');(gl&&gl.parentNode?gl.parentNode:document.body).insertBefore(v,gl?gl.nextSibling:null);}}catch(e){}ROADSIG='x';try{syncRoads();}catch(e){}try{applyEpochNames();}catch(e){console.warn('Namen',e);}try{scenNames();}catch(e){}
   const E=EPOCHS[ep()].look,haze=new THREE.Color(E.bg).lerp(new THREE.Color('#c2d4de'),0.8);
   scene.background.copy(haze);scene.fog.color.copy(haze);TMAT.uniforms.fogCol.value.copy(haze);
   TMAT.uniforms.tint.value.set(E.tint);TMAT.uniforms.tintA.value=E.ta*0.22;/* v309: späte Epochen nicht mehr grau verschleiert */
