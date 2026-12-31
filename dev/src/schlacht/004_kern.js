@@ -191,7 +191,7 @@ const ABGLEICH_SPAET=[[/^frank/,1.3],[/^alemann/,1.22],[/^vandal/,.84],[/gote|ge
   ABGLEICH_SPAET_K={latein:1.05,griechisch:1.05,persisch:.88,chinesisch:.9,steppe:.89,keltisch:.99,britisch:.99};
 function abgleichSpaet(e){const s=String(e.stamm||e.volk||'');for(const[r,k]of ABGLEICH_SPAET)if(r.test(s))return k;return ABGLEICH_SPAET_K[e.kultur||'']||null;}
 /* Mittelalter (31.12.): Faktor je Volk zusätzlich zum Abgleich der Figur, nur bei Zeit und Ausrüstung Epoche 2. Messung: dev/docs/befund_epoche2.md */
-const ABGLEICH_MA=[[/^(sizilien|nordleute)/,.9],[/^frankreich/,.93],[/^bulgar/,1.12],[/^ungarn/,.86],[/^seldsch/,.94],[/^(rom|westrom)/,1.03],[/^(byzanz|ostrom)/,1.02]];
+const ABGLEICH_MA=[[/^(sizilien|nordleute)/,.9],[/^frankreich/,.95],[/^(bulgar)/,1.15],[/^(abbas|fatimid)/,1.08],[/^hrr/,1.04],[/^ungarn/,.81],[/^seldsch/,.94]];
 function abgleichMa(e){const s=String(e.stamm||e.volk||'');for(const[r,k]of ABGLEICH_MA)if(r.test(s))return k;return 1;}
 function schlachtEinheit(e){
   const D=KAMP;if(!D)throw new Error('Kampagnendaten nicht geladen');
@@ -255,7 +255,7 @@ function schlachtEinheit(e){
   if(pak==='M1_franke')werte.ans*=1.35;else if(pak==='M1_krieger')werte.ans*=1.15;   // stürmischer Anlauf der Stammeskrieger
   if(ep===1&&ue===0)werte.mor-=3;else if(ep===2&&ue===1)werte.mor-=3;   // 31.12.: wer die alte Ausrüstung trägt, traut sich in der neuen Zeit weniger zu
   if(ue<ep&&werte.fern)werte.fern.schaden*=D.EPOCH_STR[ue]/D.EPOCH_STR[ep];   // 31.12.: alte Fernwaffen trafen wie neue, nur Nahkampfwerte sanken
-  {const k=(ep===1&&ue===1&&!ABGLEICH[e.variante]&&abgleichSpaet(e))||(ABGLEICH[e.variante]||ABGLEICH[pak]||1)*(ep===2&&ue===2?abgleichMa(e):ep===2&&ue===1?.96:1);if(k!==1){werte.atk*=k;werte.def*=k;werte.mor*=e.variante==='voltig'?k:1+(k-1)*.5;if(fern&&werte.fern)werte.fern.schaden*=k;werte.hp*=ABGLEICH_LEBEN[e.variante]||ABGLEICH_LEBEN[pak]||1;}}
+  {const k=(ep===1&&ue===1&&!ABGLEICH[e.variante]&&abgleichSpaet(e))||(ABGLEICH[e.variante]||ABGLEICH[pak]||1)*(ep===2&&ue===2?abgleichMa(e):ep===2&&ue===1?.97:1);if(k!==1){werte.atk*=k;werte.def*=k;werte.mor*=e.variante==='voltig'?k:1+(k-1)*.5;if(fern&&werte.fern)werte.fern.schaden*=k;werte.hp*=ABGLEICH_LEBEN[e.variante]||ABGLEICH_LEBEN[pak]||1;}}
   const f=[];
   if(art){f.push(ue>=3?'Geschütze: größte Reichweite, lange Nachladezeit, die Vollkugel reißt ganze Reihen':'Geschütze: größte Reichweite, lange Nachladezeit, durchschlagender Bolzen');f.push('Sehr langsam; die Bedienung wehrt sich im Nahkampf kaum');}
   else if(fern)f.push(fern.typ==='stein'?'Schleuderer: große Reichweite':fern.typ==='pfeil'?'Bogenschützen: größte Reichweite':fern.typ==='kugel'?'Musketen: schwere Treffer, langsam zu laden, Schilde helfen kaum':'Wurfspeere: kurze Reichweite');
