@@ -15,7 +15,9 @@
 // Kriegsmüdigkeit hoch und sperrten damit neue Kriege; besiegte Kleinreiche wurden Vasallen und blieben es.
 //   fern  Aussicht je Runde, dass zwei Computerreiche einen Krieg ohne gemeinsame Grenze nach sechs Runden begraben · vasall  Großmächte gliedern kleine Vasallen eher ein
 //   mut   Entschlusskraft der Großmächte gegen deutlich schwächere Nachbarn (Faktor)
-const KI_ERO={ziel:1,wehr:1,front:2,zug:2,satt:4,koal:45,stark:.4,heer:.5,frei:2,verw:6,macht:4,fern:.35,vasall:.1,mut:3};
+// Vierter Befund: Die Verlierer baten ab der vierten Kriegsrunde jede Runde um Frieden, und der Sieger nahm fast immer an (Kriege dauerten im Median 8 bis 10 Runden).
+//   hart  Aussicht je Runde, dass eine Großmacht einem deutlich schwächeren Nachbarn den Frieden verweigert · muede  Kriegsmüdigkeit, bis zu der sie noch neue Kriege beginnt (sonst 50)
+const KI_ERO={ziel:1,wehr:1,front:3,zug:2,satt:4,koal:45,stark:.4,heer:.5,frei:2,verw:6,macht:4,fern:.35,vasall:.1,mut:3,hart:.6,muede:65};
 const kiE=k=>eroAn()?KI_ERO[k]||0:0;
 // Wert eines Angriffsziels: Provinzhauptstädte zählen, was mitfällt; Befreiung lohnt am meisten
 function kiZiel(f,ti){if(!kiE('ziel'))return 0;const o=S.prov[ti].owner;if(o==='frei'){const r=PROV_DEF[ti].reg;return ep()>=2&&eroHaupt(r)===ti?.3:0;}const X=eroPlan(ti,f);if(!X)return 0;
@@ -31,5 +33,7 @@ function kiLust(f,e){const k=kiE('stark');return k&&!isHumanP(e)&&kiGross(f)&&pr
 function kiSatt(f,e,won){const n=kiE('satt');return won>=(n&&!isHumanP(e)&&kiGross(f)?n:2);}
 const kiEinh=f=>S.armies.reduce((s,a)=>s+(a.f===f?a.units.length:0),0);
 function kiRuecklage(f){const k=kiE('heer');return k&&kiGross(f)&&kiEinh(f)<6+provsOf(f).length*1.8&&rivals(f).some(x=>x!=='horde'&&atWar(f,x)&&sharesBorder(f,x))?S.fac[f].gold*k:0;}
+function kiHart(f,e){const k=kiE('hart');if(!k||isHumanP(f)||isHumanP(e))return false;const W=kiLust(f,e)?f:kiLust(e,f)?e:null;return!!W&&wwOf(W)<kiE('muede')&&Math.random()<k;}
+const kiMuede=f=>kiE('muede')&&kiGross(f)?kiE('muede'):50;
 const kiFern=(f,e,d)=>!isHumanP(f)&&!isHumanP(e)&&d.warT>=6&&Math.random()<kiE('fern')&&!sharesBorder(f,e);
 const eroVerw=()=>eroAn()?KI_ERO.verw*ep():0;

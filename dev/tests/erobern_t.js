@@ -11,7 +11,7 @@ const R=[],ok=(n,c,i='')=>{R.push(!!c);console.log((c?'PASS ':'FAIL ')+n+(i!==''
   await p.evaluate(()=>{window.showEvent=(E,c,n)=>n&&n();window.picMsg=()=>{};
     // Lage bauen: Provinz gallien_nord ganz bei V, dazu ein offener Ort, eine ummauerte Stadt, eine Burg, ein Ort mit Heer, ein Ort eines Dritten
     window.LAGE=(e,{A='karthago',V='arverner',D='belger',kern=false,spieler='rom'}={})=>{newGame(spieler);S.epoch=e;S.turn=20;S.armies=[];S.sieges={};S.diff=1;const reg='gallien_nord',L=REG[reg].provs.slice();for(const i of L)S.prov[i].act=true;
-      const h=provSitz(reg),X=L.filter(i=>i!==h);for(const i of L){const P=S.prov[i];P[OWN()]=V;P.lvl=1;P.kind=null;P.b=Object.assign({},P.b,{walls:0});P.gar=5;P.unrest=0;}
+      const h=provSitz(reg),X=L.filter(i=>i!==h);for(const i of L){const P=S.prov[i];P[OWN()]=V;P.lvl=i===h?4:1;P.kind=null;P.b=Object.assign({},P.b,{walls:0});P.gar=5;P.unrest=0;}
       for(const x of[A,V,D]){S.fac[x].alive=true;S.fac[x].gold=500;}const heim=PI.haeduer;S.prov[heim][OWN()]=V;S.prov[heim].act=true;S.fac[V].capP=kern?h:heim;
       const[offen,mauer,burg,heer,dritt]=X;S.prov[mauer].b.walls=1;S.prov[mauer].lvl=3;S.prov[burg].b.walls=1;S.prov[burg].lvl=3;S.prov[burg].kind='burg';S.prov[dritt][OWN()]=D;
       const hv=createArmy(V,heer,['spear','spear'],1);const nb=[...ADJ[h]].find(i=>!X.includes(i))??offen;declareWar(A,V);const a=createArmy(A,h,['sword','sword','sword','spear','cav'],1);a.sFrom=nb;

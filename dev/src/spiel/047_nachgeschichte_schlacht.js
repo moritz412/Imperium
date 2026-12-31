@@ -294,9 +294,9 @@ function aiDiplomacy(f){if(f==='horde')return;try{warPendRound(f);}catch(er){con
     const tired=wwOf(f)>=60&&Math.random()<0.35*wF;if(!(losing||tired||(sated&&Math.random()<0.4*wF)||(d.warT>15&&Math.random()<0.2*wF)))continue;
     if(isHumanP(e)&&!metBy(e,f)){d.st='peace';d.warT=0;d.truce=6;continue;}
     if(isHumanP(e)){if(S.turn-d.prop>=5&&!(e===S.player&&rmKeinFriede(f))){d.prop=S.turn;const wsc=warScore(f,e),g=(losing||wsc<=-30)?Math.min(150+Math.max(0,-wsc),Math.floor(S.fac[f].gold*(wsc<=-50?0.45:0.3))):0;S.props.push({from:f,to:e,type:'peace',gold:g,prv:wsc<=-ERO_KLAR?eroAngebot(e,f):undefined});}}
-    else if(!isHumanP(f)&&!S.mp&&!S.scen)kiFrieden(f,e);else if(aiEval(e,f,'peace').ok)makePeace(f,e);
+    else if(!isHumanP(f)&&!S.mp&&!S.scen){if(!kiHart(f,e))kiFrieden(f,e);}else if(aiEval(e,f,'peace').ok)makePeace(f,e);
   }
-  if(kiKriegFrei(f,wars)&&S.turn>=4&&wwOf(f)<50){// kriegsmüde Reiche fangen keinen neuen Krieg an
+  if(kiKriegFrei(f,wars)&&S.turn>=4&&wwOf(f)<kiMuede(f)){// kriegsmüde Reiche fangen keinen neuen Krieg an
     for(const e of rivals(f)){
       const d=dip(f,e);if(d.st!=='peace'||d.truce>0||!sharesBorder(f,e))continue;
       if(isHumanP(e)&&(S.turn<8||wars.length>=2))continue;
