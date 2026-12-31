@@ -332,7 +332,7 @@ function sichtStrahl(u,ax,az,v){
     if(ya+(yb-ya)*Math.min(1,t/l)<H(w.mx,w.mz)+(w.reit?2.9:2.1))return'reihe';}
   const n=Math.min(48,Math.ceil(l/5));for(let k=1;k<n;k++){const t=k/n;if(H(ax+dx*t,az+dz*t)>ya+(yb-ya)*t+.5)return'huegel';}
   if(FEU&&FEU.L.length>3&&FEU.rauch(ax,az,dx,dz,l))return'rauch';
-  if(FWK&&FWK.aktiv&&!u.turm&&FWK.sichtSperre(ax,az,bx,bz))return'mauer';
+  if(FWK&&FWK.aktiv&&!(u.turm&&u.turm.oben)&&FWK.sichtSperre(ax,az,bx,bz))return'mauer';
   for(let k=0;k<HS.length;k+=4){const ex=HS[k]-ax,ez=HS[k+1]-az,t=(ex*dx+ez*dz)/l;if(t<1||t>l-1||Math.abs(ex*dz-ez*dx)/l>HS[k+2])continue;if(ya+(yb-ya)*t/l<H(HS[k],HS[k+1])+HS[k+3])return'haus';}
   if(WA&&!u.wehr&&!v.wehr){if(BU)return BU.trennt(ax,az,bx,bz)?'mauer':'';
     let d0=wandD(az,ax);for(let k=1;k<=n;k++){const t=k/n,x=ax+dx*t,z=az+dz*t,d=wandD(z,x);   // Seitenwechsel der Mauer: frei nur durch Tor oder Bresche
@@ -387,7 +387,8 @@ function wurfStart(i,u){
   let j=-1;for(let k=0;k<6;k++){const id=T.occ[(Math.random()*T.np)|0];if(id>=0&&sSt[id]<=S_FLIEH){j=id;break;}}   // Zielpunkt: eine zufällige Figur der Zieleinheit
   let tx,tz;if(j>=0){tx=sX[j];tz=sZ[j];}else{tx=T.mx;tz=T.mz;}
   const dx=tx-sX[i],dz=tz-sZ[i],d=Math.hypot(dx,dz);
-  if(d>F.reich||d>WSICHT||d<3){sCool[i]=.4+Math.random()*.4;return;}
+  const oben=FWK&&FWK.tY[i]>1.5;   // Turm (31.12.): nur wer oben steht, schießt weiter und über den Wall
+  if(d>F.reich+(oben?TURM_REICH:0)||d>WSICHT||d<3||u.turm&&!oben&&FLACH[F.typ]&&FWK.aktiv&&FWK.sichtSperre(sX[i],sZ[i],tx,tz)){sCool[i]=.4+Math.random()*.4;return;}
   if(j>=0){const tf=fpFlug(d,F);tx+=sVX[j]*tf;tz+=sVZ[j]*tf;}   // Vorhalt
   /* Niederhalten dämpft nur (31.12., Moritz: kein totaler Schutz): die meisten ducken sich, schießen seltener und unsicherer, einzelne wagen sich vor wie sonst */
   const zag=WA&&u.wehr&&u.side===WA.seite&&u.beschuss>0&&!(BU&&Math.random()<NIEDER.mutig);
