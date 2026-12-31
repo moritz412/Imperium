@@ -7,9 +7,9 @@ const fluAn=()=>!!(S&&!S.scen&&!S.mp);
 /* n Name, d Dativ, r Linien in RIVERS_DEF flussab */
 const FLU=[['nil','Nil','dem Nil',[26,17]],['donau','Donau','der Donau',[7]],['rhein','Rhein','dem Rhein',[6]],['rhone','Rhône','der Rhône',[8]],['po','Po','dem Po',[9]],['loire','Loire','der Loire',[10]],['seine','Seine','der Seine',[11]],
   ['elbe','Elbe','der Elbe',[12]],['weichsel','Weichsel','der Weichsel',[13]],['dnjepr','Dnjepr','dem Dnjepr',[14]],['don','Don','dem Don',[15]],['wolga','Wolga','der Wolga',[16,34]],['euphrat','Euphrat','dem Euphrat',[21,32]],['tigris','Tigris','dem Tigris',[22,33]],
-  ['ebro','Ebro','dem Ebro',[18]],['tajo','Tajo','dem Tajo',[19]],['niger','Niger','dem Niger',[29]],['amu','Amudarja','dem Amudarja',[37]],['indus','Indus','dem Indus',[38]],['ganges','Ganges','dem Ganges',[40]],
-  ['missi','Mississippi','dem Mississippi',[46]],['amazonas','Amazonas','dem Amazonas',[51]],['parana','Paraná','dem Paraná',[52]],['gelb','Gelber Fluss','dem Gelben Fluss',[56]],['jangtse','Jangtse','dem Jangtse',[57]],
-  ['mekong','Mekong','dem Mekong',[58]],['irrawaddy','Irrawaddy','dem Irrawaddy',[59]],['perl','Perlfluss','dem Perlfluss',[61]],['amur','Amur','dem Amur',[64]]].map(([id,n,d,r])=>({id,n,d,r}));
+  ['ebro','Ebro','dem Ebro',[18]],['tajo','Tajo','dem Tajo',[19]],['niger','Niger','dem Niger',[29]],['indus','Indus','dem Indus',[38]],['ganges','Ganges','dem Ganges',[40]],
+  ['missi','Mississippi','dem Mississippi',[46]],['gelb','Gelber Fluss','dem Gelben Fluss',[56]],['jangtse','Jangtse','dem Jangtse',[57]],
+  ['mekong','Mekong','dem Mekong',[58]],['irrawaddy','Irrawaddy','dem Irrawaddy',[59]]].map(([id,n,d,r])=>({id,n,d,r}));
 let FLU_O=null,FLU_P=null;
 /* Orte je Strom, flussab geordnet: der Fluss läuft durch ihr Land und der Hauptort liegt nah genug */
 function fluBau(){if(FLU_O)return;FLU_O=FLU.map(()=>[]);FLU_P=new Map();FLU.forEach((F,fi)=>{const P=[];for(const ri of F.r){const rv=RIVERS_DEF[ri].map(([lo,la])=>toXZ(lo,la));for(let k=0;k+1<rv.length;k++){const[a,b]=rv[k],[c,d]=rv[k+1],n=Math.max(1,Math.ceil(Math.hypot(c-a,d-b)/.12));for(let q=0;q<n;q++)P.push([a+(c-a)*q/n,b+(d-b)*q/n]);}}
@@ -43,14 +43,16 @@ function fluRunde(){if(!fluAn())return;const neu=!S.flu,E=S.flu||(S.flu={h:{}});
     else if(a===S.player)addLog(`Du hast die Herrschaft über das Land an ${F.d} verloren.`,true,'bad');});}
 /* Stadtseite: ein kurzer Satz */
 function fluSatz(pi){try{const L=fluLage(pi);if(!L)return'';const F=FLU[L.fi];if(L.zu!=null&&L.n<2)return`Krieg bei ${esc(PROV_DEF[L.zu].city)} sperrt ${F.d==='der '+F.n?'die':'den'} ${esc(F.n.replace('Gelber','Gelben'))}`;if(!L.n)return'';
-  const g=provIncome(pi)*(1-1/fluMul(pi));return`Kähne auf ${esc(F.d)} handeln mit ${L.n} ${L.n===1?'Ort':'Orten'}, ${fmtNum(Math.max(.1,Math.round(g*10)/10))} Gold`;}catch(e){console.warn('Fluss',e);return'';}}
-const fluZeile=pi=>{const t=fluSatz(pi);return t?` · ${t}`:'';};
+  const g=provIncome(pi)*(1-1/fluMul(pi));return`Handel mit ${L.n} ${L.n===1?'Ort':'Orten'}, ${fmtNum(Math.max(.1,Math.round(g*10)/10))} Gold`;}catch(e){console.warn('Fluss',e);return'';}}
+/* neben den Ständen, im selben Bau */
+const FLU_SVG='<svg viewBox="0 0 48 48" aria-hidden="true"><g fill="#d9ab5c" stroke="#2a1c0a" stroke-width=".9" stroke-linejoin="round"><path d="M21.500 6h2.400v22h-2.400z"/><path d="M25 9c6 2 9 7 10 14H25z"/><path d="M4 28h40c-2 6-6 8-11 8H14C9 36 6 34 4 28z"/></g><path d="M4 42c4-3 7-3 10 0s7 3 10 0 7-3 10 0 7 3 10 0" fill="none" stroke="#d9ab5c" stroke-width="2.200"/></svg>';
+function fluStand(pi){const t=fluSatz(pi);if(!t)return'';const zu=/^Krieg/.test(t),F=FLU[fluLage(pi).fi];return`<div><i>${FLU_SVG}</i><span><b>${zu?esc(F.n)+' gesperrt':'Kähne auf '+esc(F.d)}</b><small style="--f:${zu?'#e58a62':'#8fbf6a'}">${zu?t.replace(/ sperrt .*$/,''):t}</small></span></div>`;}
 
 /* ---------- Karte: Kähne auf den gezeichneten Flüssen, je offenem Abschnitt zwischen zwei Orten einer oder zwei (ein Zeichenaufruf) ---------- */
 const KAHN=(()=>{const N=72;let m=null,L=[],sig='',M,Q,P,K,Y;
   function netz(){const R=[],p=(g,x,y,z,sx,sy,sz,c,ry)=>R.push(part(g,x,y,z,sx,sy,sz,c,ry||0)),B=PG.box;
     p(B,0,.10,0,.94,.13,.26,'#6a482c');p(B,.52,.13,0,.18,.10,.17,'#6a482c');p(B,-.52,.13,0,.18,.10,.17,'#6a482c');p(B,0,.17,0,.86,.03,.21,'#3c2817');p(B,-.16,.24,0,.26,.13,.17,'#a98f5e');p(B,-.36,.22,.02,.12,.10,.13,'#8a4a32');p(B,.10,.21,-.03,.13,.08,.11,'#c8b27c');
-    p(PG.cyl,.24,.42,0,.025,.62,.025,'#3a2a1c');p(B,.25,.50,0,.03,.36,.44,'#e9dcb8');p(B,.24,.69,0,.03,.025,.50,'#4a3725');return mergeParts(R);}
+    p(PG.cyl,.24,.42,0,.025,.62,.025,'#3a2a1c');p(B,.22,.47,0,.05,.40,.46,'#d8c69a',.62);p(B,.22,.68,0,.04,.03,.52,'#4a3725',.62);return mergeParts(R);}
   function bau(){L=[];if(!fluAn())return;const th=CAM.th;FLU.forEach((F,fi)=>{const O=fluOrte(fi).filter(o=>isKnown(o.pi)&&PCENTER[o.pi].th===th);if(O.length<2)return;const Z=RIVLINES.filter(l=>F.r.includes(l.r)&&l.p.length>12);if(!Z.length)return;
       for(let k=0;k+1<O.length&&L.length<N;k++){const a=O[k].pi,b=O[k+1].pi,fa=S.prov[a].owner,fb=S.prov[b].owner;if(fa==='horde'||fb==='horde'||siegeAt(a)||siegeAt(b)||fa!==fb&&fa!=='frei'&&fb!=='frei'&&atWar(fa,fb))continue;
         // Abschnitt auf der Linie, die beiden Orten am nächsten kommt
@@ -59,7 +61,7 @@ const KAHN=(()=>{const N=72;let m=null,L=[],sig='',M,Q,P,K,Y;
   function frame(t){const an=fluAn()&&!CITYV&&!BATTLE&&GFX.q!=='leicht'&&CAM.d<17;if(!an){if(m)m.visible=false;return;}
     const s=S.turn+'|'+CAM.th+'|'+RIVLINES.length+'|'+RIV_KN+'|'+S.prov.length+'|'+ep();if(s!==sig){sig=s;bau();}if(!L.length){if(m)m.visible=false;return;}
     if(!m){M=new THREE.Matrix4();Q=new THREE.Quaternion();P=new THREE.Vector3();K=new THREE.Vector3();Y=new THREE.Vector3(0,1,0);m=new THREE.InstancedMesh(netz(),VCMAT,N);m.frustumCulled=false;m.renderOrder=4;scene.add(m);}
-    const T=REDUCED?0:t/1000,R=CAM.d*1.25,g=.075+.0075*CAM.d;let n=0;
+    const T=REDUCED?0:t/1000,R=CAM.d*1.25,g=.09+.0088*CAM.d;let n=0;
     for(const x of L){const l=x.l,len=x.j-x.i,U=2*len/.9,w=(T+x.ph*U)%U,ab=w<U*.42,u=ab?w/(U*.42):1-(w-U*.42)/(U*.58),f=x.i+u*len,i=Math.min(l.p.length-2,f|0),a=l.p[i],b=l.p[i+1],r=f-i;P.set(a.x+(b.x-a.x)*r,0,a.z+(b.z-a.z)*r);
       if(Math.abs(P.x-CAM.tx)>R||Math.abs(P.z-CAM.tz)>R)continue;const h=l.p[Math.max(0,i-3)],v=l.p[Math.min(l.p.length-1,i+4)],dx=v.x-h.x,dz=v.z-h.z,q=Math.hypot(dx,dz)||1,s=(ab?1:-1)*l.w[i]*.45;P.x+=-dz/q*s;P.z+=dx/q*s;P.y=Math.max(a.y,b.y)+.002;
       Q.setFromAxisAngle(Y,Math.atan2(-dz,dx)+(ab?0:Math.PI));K.set(g,g,g);m.setMatrixAt(n++,M.compose(P,Q,K));}

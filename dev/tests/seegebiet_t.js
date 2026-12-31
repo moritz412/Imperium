@@ -22,7 +22,7 @@ const st=await js(()=>{const o={},fl=S.fleets[0],p=fleetSeaPos(PI.latium);fl.x=p
 ok('Streife fährt von selbst ins Gebiet',st.w[0]&&st.da==='ion',st);ok('Sie stellt schwächere Feinde und bleibt auf Streife',st.f0&&st.kampf&&st.str,st);ok('Eigener Kurs beendet die Streife',st.aus);
 // Befehl per Tipp
 await js(()=>{const fl=S.fleets.find(x=>x.f==='rom'),q=meerPunkte(meerVon(PI.latium))[1];fl.x=q.x;fl.z=q.z;fl.mp=9;fl.hp=100;fl.n=6;S.see.h={west:{f:'rom',t:1},ion:{f:'karthago',t:1},aeg:{f:'makedonien',t:1},ost:{f:'ptolemaeer',t:1}};S.fac.karthago.alive=S.fac.makedonien.alive=S.fac.ptolemaeer.alive=true;onFleetChip(fl.id);});await warte(1500);
-await foto('see_leiste');const kn=await p.$$eval('#lst .lsym button',L=>L.map(x=>x.innerText.trim()));ok('Leiste der Flotte zeigt „Streife“',kn.includes('Streife'),kn);
+await foto('see_leiste',4000);const kn=await p.$$eval('#lst .lsym button',L=>L.map(x=>x.innerText.trim()));ok('Leiste der Flotte zeigt „Streife“',kn.includes('Streife'),kn);
 await p.locator('#lst .lsym button',{hasText:'Streife'}).click();await warte(1200);await foto('see_wahl');const w=await js(()=>({n:document.querySelectorAll('.mrk button').length,t:document.querySelector('.mrk').innerText.replace(/\s+/g,' '),raus:[...document.querySelectorAll('.mrk button')].filter(b=>b.scrollHeight>b.clientHeight+2).length}));ok('Seite mit höchstens sechs Meeren, nichts abgeschnitten',w.n>=3&&w.n<=6&&!w.raus,w);
 await p.locator('.mrk button').first().click();await warte(1500);ok('Antippen schickt die Flotte los',await js(()=>!!S.fleets.find(x=>x.f==='rom').str&&!SZ.auf));
 await p.evaluate(()=>{UI.fleet=S.fleets.find(x=>x.f==='rom').id;szMeer(UI.fleet);});await foto('see_wahl_an',1200);await js(()=>SZ.weg());
