@@ -290,19 +290,19 @@ function aiDiplomacy(f){if(f==='horde')return;try{warPendRound(f);}catch(er){con
   for(const e of wars){
     const d=dip(f,e);if(d.warT<4)continue;
     const losing=myP<warPower(e)*0.8;
-    const sated=(((d.won&&d.won[f])||0)>=2||KZ_AN&&kzOk(f,e))&&d.warT>=4,wF=clamp(1+wesSum(f,'fr'),.4,1.7);
+    const sated=(kiSatt(f,e,(d.won&&d.won[f])||0)||KZ_AN&&kzOk(f,e))&&d.warT>=4,wF=clamp(1+wesSum(f,'fr'),.4,1.7);
     const tired=wwOf(f)>=60&&Math.random()<0.35*wF;if(!(losing||tired||(sated&&Math.random()<0.4*wF)||(d.warT>15&&Math.random()<0.2*wF)))continue;
     if(isHumanP(e)&&!metBy(e,f)){d.st='peace';d.warT=0;d.truce=6;continue;}
     if(isHumanP(e)){if(S.turn-d.prop>=5&&!(e===S.player&&rmKeinFriede(f))){d.prop=S.turn;const wsc=warScore(f,e),g=(losing||wsc<=-30)?Math.min(150+Math.max(0,-wsc),Math.floor(S.fac[f].gold*(wsc<=-50?0.45:0.3))):0;S.props.push({from:f,to:e,type:'peace',gold:g,prv:wsc<=-ERO_KLAR?eroAngebot(e,f):undefined});}}
     else if(!isHumanP(f)&&!S.mp&&!S.scen)kiFrieden(f,e);else if(aiEval(e,f,'peace').ok)makePeace(f,e);
   }
-  if(wars.length<2&&S.turn>=4&&wwOf(f)<50){// kriegsmüde Reiche fangen keinen neuen Krieg an
+  if(kiKriegFrei(f,wars)&&S.turn>=4&&wwOf(f)<50){// kriegsmüde Reiche fangen keinen neuen Krieg an
     for(const e of rivals(f)){
       const d=dip(f,e);if(d.st!=='peace'||d.truce>0||!sharesBorder(f,e))continue;
-      if(isHumanP(e)&&S.turn<8)continue;
+      if(isHumanP(e)&&(S.turn<8||wars.length>=2))continue;
       if(d.nap>S.turn)continue;
       if(relation(f,e)>=15)continue;
-      const sc=warMood(f,e,myP);if(sc>1.8&&Math.random()<0.12*wesMul(f,'ch')){if(e===S.player&&!S.mp&&sc-grollWar(f,e,cbOf(f,e).length>0)<=1.8){if(S.turn-(S.grollWarT??-99)<6||pk1Busy(f)||pk1Cap())continue;S.grollWarT=S.turn;}if(isHumanP(e)&&!S.mp&&warWarnDelay()>0){if(!warPendOf(f,e))warThreat(f,e);}else declareWar(f,e);break;}
+      const sc=warMood(f,e,myP)+kiLust(f,e);if(sc>1.8&&Math.random()<0.12*wesMul(f,'ch')){if(e===S.player&&!S.mp&&sc-grollWar(f,e,cbOf(f,e).length>0)<=1.8){if(S.turn-(S.grollWarT??-99)<6||pk1Busy(f)||pk1Cap())continue;S.grollWarT=S.turn;}if(isHumanP(e)&&!S.mp&&warWarnDelay()>0){if(!warPendOf(f,e))warThreat(f,e);}else declareWar(f,e);break;}
     }
   }
   let gbTry=false;

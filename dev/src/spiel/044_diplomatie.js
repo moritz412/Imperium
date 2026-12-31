@@ -139,7 +139,7 @@ function dstat(){return S.dstat||(S.dstat={coalF:0,coalE:0,coalW:0,cong:0,congP:
 function recentConq(f){let n=0;for(let i=0;i<S.prov.length;i++){const P=S.prov[i];if(P.owner===f&&P.flip!=null&&P.flipFrom&&P.flipFrom!==f&&S.turn-P.flip<30)n+=P.flipFrom==='frei'?0.5:1;}return n;}
 function threatOf(f){if(!S||!alive(f)||f==='horde')return{v:0,p:[]};const n=provsOf(f).length,A=Math.max(1,activeCount()),cq=recentConq(f),cr=S.fac[f].cruel||0;
   const p=[['Größe des Reichs',Math.round(n/A*110)],['Eroberungen der letzten 30 Runden',Math.round(cq*2.5)],['Grausamkeit',Math.round(Math.min(10,cr*2))]];if(!S.scen){const rv=Math.round(clamp((regShare(f)-0.3)*40,0,14));if(rv)p.push(['Übermacht in der Gegend',rv]);}return{v:p.reduce((s,x)=>s+x[1],0),p};}
-function coalOn(){return S.scen?40:COAL_ON;}
+function coalOn(t){return S.scen?40:t!=null&&t!==S.player&&kiE('koal')||COAL_ON;}   // t: Computerreich als Ziel (050b)
 function coalCand(t){return rivals(t).filter(c=>c!=='horde'&&alive(c)&&provsOf(c).length>=1&&inContact(c,t)&&!isAlly(c,t)&&lordOf(c)!==t&&dip(c,t).vas!==c&&!(dip(c,t).nap>S.turn)&&relation(c,t)<10&&(sharesBorder(c,t)||facDist(c,t)<=2));}
 function coalEnd(why){const C=S.coal;if(!C)return;const pl=C.t===S.player||C.m.includes(S.player);addLog(`Die Koalition gegen ${NF(C.t)} löst sich auf. ${why}`,pl,C.t===S.player?'good':'info');S.coal=null;S.coalCd=S.turn+12;dstat().coalE++;}
 function coalWar(){const C=S.coal;if(!C||C.war)return;C.war=true;C.warT=S.turn;const L=[];for(const c of C.m){if(isHumanP(c)||atWar(c,C.t)||dip(c,C.t).nap>S.turn||dip(c,C.t).truce>0)continue;declareWar(c,C.t,true);L.push(NF(c));}
@@ -164,7 +164,7 @@ function coalitionRound(){dstat();S.gar=S.gar||[];try{garRound();}catch(e){conso
     return;}
   if(S.turn%3!==0||(S.coalCd||0)>S.turn)return;
   let best=null,bv=0;for(const f of PLAYABLE){if(!alive(f)||f==='horde'||provsOf(f).length<8)continue;if(f===S.player&&S.turn<dif().grace+6)continue;const v=threatOf(f).v;if(v>bv){bv=v;best=f;}}
-  if(!best||bv<coalOn())return;
+  if(!best||bv<coalOn(best))return;
   const cs=coalCand(best).filter(c=>!isHumanP(c)&&(relation(c,best)<0||(best===S.player&&grollOf(c)>=GROLL_ON))).sort((a,b)=>(grollOf(b)-grollOf(a))*(best===S.player?1:0)||relation(a,best)-relation(b,best)).slice(0,S.scen?4:5);if(cs.length<2)return;
   S.coal={t:best,m:cs,t0:S.turn,th:bv,war:false,low:0};dstat().coalF++;
   for(const c of cs)for(const c2 of cs)if(c<c2&&!atWar(c,c2))relAdd(c,c2,(10),'Gemeinsamer Bund');
@@ -175,7 +175,7 @@ function openCoalition(){const C=S.coal;if(!C){toast('Zurzeit gibt es keine Koal
   const mine=C.t===me;
   showModal(`<div class="ptitle"><span class="crest" style="${cst(C.t)}"></span><div><h2>Koalition gegen ${esc(NF(C.t))}</h2><p>seit ${S.turn-C.t0} Runden · ${C.war?'im Krieg':'noch kein gemeinsamer Krieg'} · spätestens in ${left} Runden vorbei</p></div></div>
   <h3 class="dsub">Mitglieder</h3><div class="list">${C.m.map(c=>`<button class="btn block" data-coalf="${c}"><span class="crest" style="${cst(c)};width:18px;height:22px;display:inline-block;vertical-align:middle;margin-right:6px"></span>${esc(NF(c))}${c===me?' (du)':''}<small class="dpv">${provsOf(c).length} Orte · Beziehung zu ${esc(NF(C.t))} ${fmtNum(relation(c,C.t))}${atWar(c,C.t)?' · im Krieg':''}</small></button>`).join('')}</div>
-  <h3 class="dsub">Warum</h3><p class="note">Bedrohung <b>${T.v}</b> (Bildung ab ${coalOn()}, Auflösung unter ${COAL_OFF}): ${T.p.filter(x=>x[1]).map(x=>`${esc(x[0])} ${x[1]}`).join(', ')||'–'}.</p>
+  <h3 class="dsub">Warum</h3><p class="note">Bedrohung <b>${T.v}</b> (Bildung ab ${coalOn(C.t)}, Auflösung unter ${COAL_OFF}): ${T.p.filter(x=>x[1]).map(x=>`${esc(x[0])} ${x[1]}`).join(', ')||'–'}.</p>
   ${mine?`<h3 class="dsub">Was hilft</h3><p class="note">Die Koalition löst sich auf, wenn deine Bedrohung bei drei Prüfungen (alle drei Runden) unter ${COAL_OFF} liegt, oder spätestens in ${left} Runden.<br>· Eroberungen zählen 30 Runden lang. Eine Pause im Wachstum senkt die Bedrohung von selbst.<br>· Einzelne Mitglieder kannst du in der Diplomatie mit Gold herauslösen (danach 10 Runden Nichtangriffspakt).<br>· Greifst du ein Mitglied an, stehen ihm alle anderen bei. Ein Friedenskongress kann den Krieg mit mehreren auf einmal beenden.</p>`:C.m.includes(me)?`<p class="note">Du gehörst zur Koalition. Greift ${esc(NF(C.t))} dich an, stehen dir die anderen Mitglieder bei.</p><button class="btn block danger" id="coalLeave">Die Koalition verlassen · Beziehung zu den Mitgliedern −10</button>`:''}`,[{label:'Schließen',cls:'primary'}]);
   document.querySelectorAll('[data-coalf]').forEach(b=>b.onclick=()=>{if(b.dataset.coalf!==me)openDiplomacy(b.dataset.coalf);});
   const lv=$('#coalLeave');if(lv)lv.onclick=()=>{C.m=C.m.filter(c=>c!==me);for(const c of C.m)relAdd(me,c,-(10),'Koalition verlassen');addLog(`Du verlässt die Koalition gegen ${NF(C.t)}.`,true,'info');closeModal();refresh();};}
