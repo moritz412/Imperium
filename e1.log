@@ -1,0 +1,343 @@
+EINHEIT {
+ "hastati": {
+  "name": "Hastati",
+  "str": 9.6,
+  "q": 1.067,
+  "figuren": 40,
+  "paket": "A1_hastatus",
+  "genau": true,
+  "bild": {
+   "typ": "ui",
+   "key": "u_e0_sword"
+  },
+  "atk": 11.36,
+  "def": 10.33,
+  "mor": 62,
+  "walk": 1.35,
+  "run": 3.8,
+  "ans": 1.1,
+  "fern": null
+ },
+ "libyer": {
+  "name": "Libysche Speerträger",
+  "str": 8,
+  "q": 1.143,
+  "figuren": 40,
+  "paket": "A2_libysch",
+  "genau": true,
+  "bild": {
+   "typ": "sheet",
+   "sheet": 53
+  },
+  "atk": 7.98,
+  "def": 10.78,
+  "mor": 73,
+  "walk": 1.3,
+  "run": 3.6,
+  "ans": 1,
+  "fern": null
+ },
+ "libyerSpear": {
+  "name": "Libysche Speerträger",
+  "str": 8,
+  "q": 1.143,
+  "figuren": 40,
+  "paket": "A2_libysch",
+  "genau": true,
+  "bild": {
+   "typ": "sheet",
+   "sheet": 53
+  },
+  "atk": 7.98,
+  "def": 10.78,
+  "mor": 73,
+  "walk": 1.3,
+  "run": 3.6,
+  "ans": 1,
+  "fern": null
+ },
+ "hastatiBest": {
+  "name": "Hastati (Veteranen)",
+  "str": 11.5,
+  "q": 1.278,
+  "figuren": 40,
+  "paket": "A1_hastatus",
+  "genau": true,
+  "bild": {
+   "typ": "ui",
+   "key": "u_e0_sword"
+  },
+  "atk": 14.77,
+  "def": 14.42,
+  "mor": 72,
+  "walk": 1.35,
+  "run": 3.8,
+  "ans": 1.1,
+  "fern": null
+ },
+ "velites": {
+  "name": "Velites",
+  "str": 5.5,
+  "q": 1,
+  "figuren": 33,
+  "paket": "A1_veles",
+  "genau": true,
+  "bild": {
+   "typ": "ui",
+   "key": "u_e0_missile"
+  },
+  "atk": 6,
+  "def": 6,
+  "mor": 55,
+  "walk": 1.4,
+  "run": 4,
+  "ans": 0.8,
+  "fern": {
+   "reich": 48,
+   "schaden": 2.2,
+   "vorrat": 7
+  }
+ },
+ "balear": {
+  "name": "Balearische Schleuderer",
+  "str": 6.1,
+  "q": 1.109,
+  "figuren": 33,
+  "paket": "A4_balearisch",
+  "genau": true,
+  "bild": {
+   "typ": "sheet",
+   "sheet": 54
+  },
+  "atk": 6.32,
+  "def": 6.32,
+  "mor": 55,
+  "walk": 1.4,
+  "run": 4,
+  "ans": 0.8,
+  "fern": {
+   "reich": 84,
+   "schaden": 0.92,
+   "vorrat": 25
+  }
+ },
+ "phalanx": {
+  "name": "Pikenphalanx",
+  "str": 8.8,
+  "q": 1.257,
+  "figuren": 40,
+  "paket": "A7_phalangit",
+  "genau": true,
+  "bild": {
+   "typ": "sheet",
+   "sheet": 2
+  },
+  "atk": 7.32,
+  "def": 12.91,
+  "mor": 65,
+  "walk": 1.1,
+  "run": 3.06,
+  "ans": 1,
+  "fern": null
+ },
+ "alt": {
+  "name": "Schwertknechte",
+  "str": 13.1,
+  "q": 1.004,
+  "figuren": 40,
+  "paket": "M2_knecht",
+  "genau": true,
+  "bild": {
+   "typ": "ui",
+   "key": "u_e2_sword"
+  },
+  "atk": 11.02,
+  "def": 10.02,
+  "mor": 62,
+  "walk": 1.35,
+  "run": 3.8,
+  "ans": 1.1,
+  "fern": null
+ },
+ "altVeraltet": {
+  "name": "Hastati",
+  "str": 9,
+  "q": 0.69,
+  "figuren": 40,
+  "paket": "A1_hastatus",
+  "genau": true,
+  "bild": {
+   "typ": "ui",
+   "key": "u_e0_sword"
+  },
+  "atk": 9.14,
+  "def": 8.3,
+  "mor": 62,
+  "walk": 1.35,
+  "run": 3.8,
+  "ans": 1.1,
+  "fern": null
+ }
+}
+GEFECHT hinterhalt {"erg":"niederlage","gef":[80,35],"zeit":165,"tot":[0,0,0,0,0,0,0,0,0,36,40,33,40,39]} real 48 s
+{"s":0,"n":"Krieger I","np":40,"str":9,"atk":11.9,"def":10.8,"mor":64.5,"walk":1.08,"run":3.04,"ans":1.1,"fern":null,"pak":"A6_keltisch"}
+{"s":0,"n":"Miliz","np":40,"str":7,"atk":8.4,"def":9.9,"mor":66.6,"walk":1.04,"run":2.88,"ans":1,"fern":null,"pak":"A6_speer"}
+{"s":0,"n":"Krieger II","np":40,"str":9,"atk":11.9,"def":10.8,"mor":64.5,"walk":1.08,"run":3.04,"ans":1.1,"fern":null,"pak":"A6_keltisch"}
+{"s":0,"n":"Schwertkämpfer","np":40,"str":9,"atk":11.9,"def":10.8,"mor":64.5,"walk":1.08,"run":3.04,"ans":1.1,"fern":null,"pak":"A6_keltisch"}
+{"s":0,"n":"Plänkler","np":33,"str":5.5,"atk":6,"def":6,"mor":55,"walk":1.12,"run":3.2,"ans":0.8,"fern":[48,2.2,7],"pak":"A6_plaenkler"}
+{"s":0,"n":"Adlige Reiter","np":20,"str":11,"atk":12,"def":9,"mor":70,"walk":1.6,"run":6.4,"ans":1.8,"fern":null,"pak":"A6_reiter"}
+{"s":1,"n":"Equites","np":20,"str":11,"atk":12,"def":9,"mor":70,"walk":1.6,"run":6.4,"ans":1.8,"fern":null,"pak":"A1_eques"}
+{"s":1,"n":"Hastati I","np":40,"str":9.6,"atk":11.4,"def":10.3,"mor":62,"walk":1.08,"run":3.04,"ans":1.1,"fern":null,"pak":"A1_hastatus"}
+{"s":1,"n":"Hastati II","np":40,"str":9.6,"atk":11.4,"def":10.3,"mor":62,"walk":1.08,"run":3.04,"ans":1.1,"fern":null,"pak":"A1_hastatus"}
+{"s":1,"n":"Triarii I","np":40,"str":7,"atk":8,"def":9.4,"mor":65,"walk":1.04,"run":2.88,"ans":1,"fern":null,"pak":"A1_triarius"}
+{"s":1,"n":"Hastati III","np":40,"str":9.6,"atk":11.4,"def":10.3,"mor":62,"walk":1.08,"run":3.04,"ans":1.1,"fern":null,"pak":"A1_hastatus"}
+{"s":1,"n":"Velites","np":33,"str":5.5,"atk":6,"def":6,"mor":55,"walk":1.12,"run":3.2,"ans":0.8,"fern":[48,2.2,7],"pak":"A1_veles"}
+{"s":1,"n":"Hastati IV","np":40,"str":9.6,"atk":11.4,"def":10.3,"mor":62,"walk":1.08,"run":3.04,"ans":1.1,"fern":null,"pak":"A1_hastatus"}
+{"s":1,"n":"Triarii II","np":40,"str":7,"atk":8,"def":9.4,"mor":65,"walk":1.04,"run":2.88,"ans":1,"fern":null,"pak":"A1_triarius"}
+GEFECHT karthago {"erg":"niederlage","gef":[85,59],"zeit":362,"tot":[0,0,0,38,0,0,0,0,0,0,0,37,40,40,24,0,0,0,0,19]} real 98 s
+{"s":0,"n":"Hastati I","np":40,"str":9.6,"atk":11.4,"def":10.3,"mor":62,"walk":1.08,"run":3.04,"ans":1.1,"fern":null,"pak":"A1_hastatus"}
+{"s":0,"n":"Hastati (Veteranen) I","np":40,"str":11.5,"atk":13.7,"def":12.4,"mor":72,"walk":1.08,"run":3.04,"ans":1.1,"fern":null,"pak":"A1_hastatus"}
+{"s":0,"n":"Hastati II","np":40,"str":9.6,"atk":12.3,"def":12,"mor":62,"walk":1.08,"run":3.04,"ans":1.1,"fern":null,"pak":"A1_hastatus"}
+{"s":0,"n":"Hastati (Veteranen) II","np":40,"str":11.5,"atk":12.4,"def":11.3,"mor":62,"walk":1.08,"run":3.04,"ans":1.1,"fern":null,"pak":"A1_hastatus"}
+{"s":0,"n":"Triarii I","np":40,"str":7,"atk":8,"def":9.4,"mor":65,"walk":1.04,"run":2.88,"ans":1,"fern":null,"pak":"A1_triarius"}
+{"s":0,"n":"Triarii II","np":40,"str":7,"atk":8,"def":9.4,"mor":65,"walk":1.04,"run":2.88,"ans":1,"fern":null,"pak":"A1_triarius"}
+{"s":0,"n":"Velites","np":33,"str":5.5,"atk":6,"def":6,"mor":55,"walk":1.12,"run":3.2,"ans":0.8,"fern":[48,2.2,7],"pak":"A1_veles"}
+{"s":0,"n":"Equites I","np":20,"str":11,"atk":12,"def":9,"mor":70,"walk":1.6,"run":6.4,"ans":1.8,"fern":null,"pak":"A1_eques"}
+{"s":0,"n":"Equites II","np":20,"str":11,"atk":12,"def":9,"mor":70,"walk":1.6,"run":6.4,"ans":1.8,"fern":null,"pak":"A1_eques"}
+{"s":1,"n":"Schwertkämpfer I","np":40,"str":9,"atk":11.9,"def":10.8,"mor":64.5,"walk":1.08,"run":3.04,"ans":1.1,"fern":null,"pak":"A6_keltisch"}
+{"s":1,"n":"Libysche Speerträger I","np":40,"str":8,"atk":8,"def":10.8,"mor":73,"walk":1.04,"run":2.88,"ans":1,"fern":null,"pak":"A2_libysch"}
+{"s":1,"n":"Iberische Scutarii","np":40,"str":9.9,"atk":11,"def":11,"mor":62,"walk":1.08,"run":3.04,"ans":1.1,"fern":null,"pak":"A3_iberisch"}
+{"s":1,"n":"Libysche Speerträger II","np":40,"str":8,"atk":8,"def":10.8,"mor":73,"walk":1.04,"run":2.88,"ans":1,"fern":null,"pak":"A2_libysch"}
+{"s":1,"n":"Schwertkämpfer II","np":40,"str":9,"atk":11.9,"def":10.8,"mor":64.5,"walk":1.08,"run":3.04,"ans":1.1,"fern":null,"pak":"A6_keltisch"}
+{"s":1,"n":"Balearische Schleuderer","np":33,"str":6.1,"atk":6.3,"def":6.3,"mor":55,"walk":1.12,"run":3.2,"ans":0.8,"fern":[84,0.92,25],"pak":"A4_balearisch"}
+{"s":1,"n":"Kriegselefanten","np":10,"str":17.6,"atk":13.9,"def":12.5,"mor":72,"walk":1.44,"run":4.4,"ans":2.88,"fern":null,"pak":"A2_numidisch"}
+{"s":1,"n":"Numidische Reiter","np":20,"str":10.5,"atk":10.8,"def":9.5,"mor":70,"walk":2.24,"run":8.96,"ans":1.8,"fern":[24,1.65,4],"pak":"A2_numidisch"}
+{"s":1,"n":"Adlige Reiter","np":20,"str":11,"atk":12,"def":9,"mor":70,"walk":1.6,"run":6.4,"ans":1.8,"fern":null,"pak":"A6_reiter"}
+{"s":0,"n":"Leibwache des Konsuls","np":20,"str":11,"atk":19.2,"def":14.4,"mor":70,"walk":1.6,"run":6.4,"ans":1.8,"fern":null,"pak":"A1_eques"}
+{"s":1,"n":"Leibwache des Feldherrn der Punier","np":20,"str":11,"atk":19.2,"def":14.4,"mor":70,"walk":1.6,"run":6.4,"ans":1.8,"fern":null,"pak":"A2_numidisch"}
+GEFECHT makedonien {"erg":"niederlage","gef":[133,106],"zeit":468,"tot":[0,0,0,0,0,0,0,0,0,0,38,0,0,0,0,0,0,9,19]} real 118 s
+{"s":0,"n":"Hastati I","np":40,"str":9.6,"atk":11.4,"def":10.3,"mor":62,"walk":1.08,"run":3.04,"ans":1.1,"fern":null,"pak":"A1_hastatus"}
+{"s":0,"n":"Hastati II","np":40,"str":9.6,"atk":12.3,"def":11.2,"mor":62,"walk":1.08,"run":3.04,"ans":1.1,"fern":null,"pak":"A1_hastatus"}
+{"s":0,"n":"Hastati (Veteranen)","np":40,"str":11.5,"atk":12.4,"def":11.3,"mor":62,"walk":1.08,"run":3.04,"ans":1.1,"fern":null,"pak":"A1_hastatus"}
+{"s":0,"n":"Hastati III","np":40,"str":9.6,"atk":11.4,"def":10.3,"mor":62,"walk":1.08,"run":3.04,"ans":1.1,"fern":null,"pak":"A1_hastatus"}
+{"s":0,"n":"Triarii I","np":40,"str":7,"atk":8,"def":9.4,"mor":65,"walk":1.04,"run":2.88,"ans":1,"fern":null,"pak":"A1_triarius"}
+{"s":0,"n":"Triarii II","np":40,"str":7,"atk":8,"def":9.4,"mor":65,"walk":1.04,"run":2.88,"ans":1,"fern":null,"pak":"A1_triarius"}
+{"s":0,"n":"Velites","np":33,"str":5.5,"atk":6,"def":6,"mor":55,"walk":1.12,"run":3.2,"ans":0.8,"fern":[48,2.2,7],"pak":"A1_veles"}
+{"s":0,"n":"Equites I","np":20,"str":11,"atk":12,"def":9,"mor":70,"walk":1.6,"run":6.4,"ans":1.8,"fern":null,"pak":"A1_eques"}
+{"s":0,"n":"Equites II","np":20,"str":11,"atk":12,"def":9,"mor":70,"walk":1.6,"run":6.4,"ans":1.8,"fern":null,"pak":"A1_eques"}
+{"s":1,"n":"Pikenphalanx I","np":40,"str":8.8,"atk":7.3,"def":12.9,"mor":65,"walk":0.88,"run":2.45,"ans":1,"fern":null,"pak":"A7_phalangit"}
+{"s":1,"n":"Pikenphalanx II","np":40,"str":8.8,"atk":7.3,"def":12.9,"mor":65,"walk":0.88,"run":2.45,"ans":1,"fern":null,"pak":"A7_phalangit"}
+{"s":1,"n":"Hopliten I","np":40,"str":8,"atk":7,"def":9.9,"mor":71.3,"walk":1.04,"run":2.88,"ans":1,"fern":null,"pak":"A7_hoplit"}
+{"s":1,"n":"Hopliten II","np":40,"str":8.2,"atk":7.8,"def":9.2,"mor":61.8,"walk":1.04,"run":2.88,"ans":1,"fern":null,"pak":"A7_hoplit"}
+{"s":1,"n":"Epilektoi/Hypaspisten","np":40,"str":9,"atk":11,"def":10,"mor":62,"walk":1.08,"run":3.04,"ans":1.1,"fern":null,"pak":"A7_hellenistisch"}
+{"s":1,"n":"Bogenschützen (Skythen/Kreter)","np":33,"str":5.5,"atk":6,"def":6,"mor":55,"walk":1.12,"run":3.2,"ans":0.8,"fern":[110,1,20],"pak":"A7_toxotes"}
+{"s":1,"n":"Hippeis/Hetairoi","np":20,"str":12.4,"atk":12.7,"def":9.6,"mor":70,"walk":1.6,"run":6.4,"ans":1.8,"fern":null,"pak":"A7_hetairos"}
+{"s":1,"n":"Thrakische Reiter","np":20,"str":12.4,"atk":12.7,"def":9.6,"mor":70,"walk":1.6,"run":6.4,"ans":1.8,"fern":null,"pak":"A6_reiter"}
+{"s":0,"n":"Leibwache des Konsuls","np":20,"str":11,"atk":19.2,"def":14.4,"mor":70,"walk":1.6,"run":6.4,"ans":1.8,"fern":null,"pak":"A1_eques"}
+{"s":1,"n":"Leibwache des Königs","np":20,"str":12.4,"atk":19.2,"def":14.4,"mor":70,"walk":1.6,"run":6.4,"ans":1.8,"fern":null,"pak":"A7_hetairos"}
+GEFECHT kelten {"erg":"niederlage","gef":[107,97],"zeit":582,"tot":[0,0,0,0,0,0,0,0,0,0,0,0,37,0,0,0,0,20]} real 124 s
+{"s":0,"n":"Hastati (Veteranen) I","np":40,"str":11.5,"atk":12.4,"def":11.3,"mor":62,"walk":1.08,"run":3.04,"ans":1.1,"fern":null,"pak":"A1_hastatus"}
+{"s":0,"n":"Hastati","np":40,"str":9.6,"atk":11.4,"def":10.3,"mor":62,"walk":1.08,"run":3.04,"ans":1.1,"fern":null,"pak":"A1_hastatus"}
+{"s":0,"n":"Hastati (Veteranen) II","np":40,"str":11.5,"atk":12.4,"def":11.3,"mor":62,"walk":1.08,"run":3.04,"ans":1.1,"fern":null,"pak":"A1_hastatus"}
+{"s":0,"n":"Triarii I","np":40,"str":7,"atk":8,"def":9.4,"mor":65,"walk":1.04,"run":2.88,"ans":1,"fern":null,"pak":"A1_triarius"}
+{"s":0,"n":"Triarii II","np":40,"str":7,"atk":8,"def":9.4,"mor":65,"walk":1.04,"run":2.88,"ans":1,"fern":null,"pak":"A1_triarius"}
+{"s":0,"n":"Velites","np":33,"str":5.5,"atk":6,"def":6,"mor":55,"walk":1.12,"run":3.2,"ans":0.8,"fern":[48,2.2,7],"pak":"A1_veles"}
+{"s":0,"n":"Equites I","np":20,"str":11,"atk":12,"def":9,"mor":70,"walk":1.6,"run":6.4,"ans":1.8,"fern":null,"pak":"A1_eques"}
+{"s":0,"n":"Equites II","np":20,"str":11,"atk":12,"def":9,"mor":70,"walk":1.6,"run":6.4,"ans":1.8,"fern":null,"pak":"A1_eques"}
+{"s":1,"n":"Langschwertkrieger I","np":40,"str":10.8,"atk":15.8,"def":9.8,"mor":72.8,"walk":1.08,"run":3.04,"ans":1.65,"fern":null,"pak":"A6_keltisch"}
+{"s":1,"n":"Langschwertkrieger II","np":40,"str":10.8,"atk":15.8,"def":9.8,"mor":72.8,"walk":1.08,"run":3.04,"ans":1.65,"fern":null,"pak":"A6_keltisch"}
+{"s":1,"n":"Soldurii","np":40,"str":11.3,"atk":12.9,"def":10.7,"mor":90,"walk":1.08,"run":3.04,"ans":1.1,"fern":null,"pak":"A6_adlig"}
+{"s":1,"n":"Galatische Leibwache","np":40,"str":11.7,"atk":13.7,"def":10.4,"mor":82,"walk":1.08,"run":3.04,"ans":1.1,"fern":null,"pak":"A6_nackt"}
+{"s":1,"n":"Speerkrieger","np":40,"str":7,"atk":8.4,"def":9.9,"mor":66.6,"walk":1.04,"run":2.88,"ans":1,"fern":null,"pak":"A6_speer"}
+{"s":1,"n":"Plänkler","np":33,"str":5.5,"atk":6,"def":6,"mor":55,"walk":1.12,"run":3.2,"ans":0.8,"fern":[48,2.2,7],"pak":"A6_plaenkler"}
+{"s":1,"n":"Gallische Hilfsreiter","np":20,"str":10.5,"atk":11.7,"def":8.8,"mor":70,"walk":1.76,"run":7.04,"ans":1.8,"fern":null,"pak":"A6_reiter"}
+{"s":1,"n":"Adlige Reiter","np":20,"str":11,"atk":12,"def":9,"mor":70,"walk":1.6,"run":6.4,"ans":1.8,"fern":null,"pak":"A6_reiter"}
+{"s":0,"n":"Leibwache des Konsuls","np":20,"str":11,"atk":19.2,"def":14.4,"mor":70,"walk":1.6,"run":6.4,"ans":1.8,"fern":null,"pak":"A1_eques"}
+{"s":1,"n":"Leibwache des Stammesfürsten","np":20,"str":11,"atk":19.2,"def":14.4,"mor":70,"walk":1.6,"run":6.4,"ans":1.8,"fern":null,"pak":"A6_reiter"}
+GEFECHT kreuzzug {"erg":"niederlage","gef":[71,6],"zeit":250,"tot":[0,0,0,0,0,0,0,40,40,39,40,30,0,20,0,20]} real 63 s
+{"s":0,"n":"Schwertknechte","np":40,"str":13.1,"atk":11,"def":10,"mor":62,"walk":1.08,"run":3.04,"ans":1.1,"fern":null,"pak":"M2_knecht"}
+{"s":0,"n":"Lanzenknechte","np":40,"str":10.2,"atk":8,"def":9.4,"mor":65,"walk":1.04,"run":2.88,"ans":1,"fern":null,"pak":"M2_sergeant"}
+{"s":0,"n":"Speersergeanten","np":40,"str":11.7,"atk":8,"def":10.8,"mor":65,"walk":1.04,"run":2.88,"ans":1,"fern":null,"pak":"M2_sergeant"}
+{"s":0,"n":"Hellebardiere","np":40,"str":16.3,"atk":13.2,"def":10.4,"mor":62,"walk":1.08,"run":3.04,"ans":1.1,"fern":null,"pak":"M2_hellebarde"}
+{"s":0,"n":"Armbrustschützen","np":33,"str":9.6,"atk":6.3,"def":6.9,"mor":55,"walk":1.12,"run":3.2,"ans":0.8,"fern":[105,1.35,20],"pak":"M2_armbrust"}
+{"s":0,"n":"Templer","np":20,"str":23.9,"atk":13.1,"def":12.3,"mor":90,"walk":1.6,"run":6.4,"ans":2.52,"fern":null,"pak":"M2_templer"}
+{"s":0,"n":"Lehnsreiter","np":20,"str":16,"atk":12,"def":9,"mor":70,"walk":1.6,"run":6.4,"ans":1.8,"fern":null,"pak":"M2_ritter"}
+{"s":1,"n":"Schwertkämpfer","np":40,"str":13.1,"atk":11.7,"def":10.6,"mor":63.9,"walk":1.08,"run":3.04,"ans":1.1,"fern":null,"pak":"M3_ar_schwert"}
+{"s":1,"n":"Stadtmiliz I","np":40,"str":10.2,"atk":8.5,"def":10,"mor":67,"walk":1.04,"run":2.88,"ans":1,"fern":null,"pak":"M3_ar_speer"}
+{"s":1,"n":"Stadtmiliz II","np":40,"str":10.2,"atk":8.5,"def":10,"mor":67,"walk":1.04,"run":2.88,"ans":1,"fern":null,"pak":"M3_ar_speer"}
+{"s":1,"n":"Ghazi-Krieger","np":40,"str":15.7,"atk":14.3,"def":10.4,"mor":80.3,"walk":1.08,"run":3.04,"ans":1.1,"fern":null,"pak":"M3_ar_schwert"}
+{"s":1,"n":"Bogenschützen","np":33,"str":8,"atk":6.4,"def":6.4,"mor":56.6,"walk":1.12,"run":3.2,"ans":0.8,"fern":[110,1.06,20],"pak":"M3_ar_bogen"}
+{"s":1,"n":"Mamluken","np":20,"str":21.5,"atk":14.9,"def":9.7,"mor":70,"walk":1.6,"run":6.4,"ans":1.8,"fern":null,"pak":"M3_mamluk"}
+{"s":1,"n":"Mongolische Bogenreiter","np":20,"str":18.3,"atk":14.1,"def":10.6,"mor":86.1,"walk":2.16,"run":8.64,"ans":1.8,"fern":[94,1.04,16],"pak":"M3_st_bogen"}
+{"s":0,"n":"Leibwache des Königs","np":20,"str":16,"atk":19.2,"def":14.4,"mor":70,"walk":1.6,"run":6.4,"ans":1.8,"fern":null,"pak":"M2_ritter"}
+{"s":1,"n":"Leibwache des Sultans","np":20,"str":16,"atk":19.2,"def":14.4,"mor":71.4,"walk":1.6,"run":6.4,"ans":1.8,"fern":null,"pak":"M3_ar_reiter"}
+GEFECHT neuzeit {"erg":"niederlage","gef":[133,48],"zeit":222,"tot":[0,0,0,0,0,0,0,8,17,0,30,29,27,23,37,29,33,0,0,12]} real 63 s
+{"s":0,"n":"Musketiere I","np":33,"str":12,"atk":6,"def":6,"mor":55,"walk":1.12,"run":3.2,"ans":0.8,"fern":[85,2.7,16],"pak":"N1_musketier"}
+{"s":0,"n":"Musketiere II","np":33,"str":12,"atk":6,"def":6,"mor":55,"walk":1.12,"run":3.2,"ans":0.8,"fern":[85,2.7,16],"pak":"N1_musketier"}
+{"s":0,"n":"Musketiere III","np":33,"str":12,"atk":6,"def":6,"mor":55,"walk":1.12,"run":3.2,"ans":0.8,"fern":[85,2.7,16],"pak":"N1_musketier"}
+{"s":0,"n":"Musketiere IV","np":33,"str":12,"atk":6,"def":6,"mor":55,"walk":1.12,"run":3.2,"ans":0.8,"fern":[85,2.7,16],"pak":"N1_musketier"}
+{"s":0,"n":"Spießknechte I","np":40,"str":12.3,"atk":8,"def":9.4,"mor":65,"walk":1.04,"run":2.88,"ans":1,"fern":null,"pak":"M2_pike"}
+{"s":0,"n":"Spießknechte II","np":40,"str":12.3,"atk":8,"def":9.4,"mor":65,"walk":1.04,"run":2.88,"ans":1,"fern":null,"pak":"M2_pike"}
+{"s":0,"n":"Degenfechter","np":40,"str":15.8,"atk":11,"def":10,"mor":62,"walk":1.08,"run":3.04,"ans":1.1,"fern":null,"pak":"N1_rodela"}
+{"s":0,"n":"Pistolenreiter I","np":20,"str":19.3,"atk":12,"def":9,"mor":70,"walk":1.6,"run":6.4,"ans":1.8,"fern":null,"pak":"N1_reiter"}
+{"s":0,"n":"Pistolenreiter II","np":20,"str":19.3,"atk":12,"def":9,"mor":70,"walk":1.6,"run":6.4,"ans":1.8,"fern":null,"pak":"N1_reiter"}
+{"s":0,"n":"Kanonen","np":12,"str":22.8,"atk":3,"def":3,"mor":50,"walk":0.48,"run":0.56,"ans":0,"fern":[260,6,12],"pak":"G3_mann"}
+{"s":1,"n":"Musketiere I","np":33,"str":12,"atk":6,"def":6,"mor":55,"walk":1.12,"run":3.2,"ans":0.8,"fern":[85,2.7,16],"pak":"N1_musketier"}
+{"s":1,"n":"Musketiere II","np":33,"str":12,"atk":6,"def":6,"mor":55,"walk":1.12,"run":3.2,"ans":0.8,"fern":[85,2.7,16],"pak":"N1_musketier"}
+{"s":1,"n":"Musketiere III","np":33,"str":12,"atk":6,"def":6,"mor":55,"walk":1.12,"run":3.2,"ans":0.8,"fern":[85,2.7,16],"pak":"N1_musketier"}
+{"s":1,"n":"Musketiere IV","np":33,"str":12,"atk":6,"def":6,"mor":55,"walk":1.12,"run":3.2,"ans":0.8,"fern":[85,2.7,16],"pak":"N1_musketier"}
+{"s":1,"n":"Spießknechte I","np":40,"str":12.3,"atk":8,"def":9.4,"mor":65,"walk":1.04,"run":2.88,"ans":1,"fern":null,"pak":"M2_pike"}
+{"s":1,"n":"Spießknechte II","np":40,"str":12.3,"atk":8,"def":9.4,"mor":65,"walk":1.04,"run":2.88,"ans":1,"fern":null,"pak":"M2_pike"}
+{"s":1,"n":"Degenfechter","np":40,"str":15.8,"atk":11,"def":10,"mor":62,"walk":1.08,"run":3.04,"ans":1.1,"fern":null,"pak":"N1_landsknecht"}
+{"s":1,"n":"Pistolenreiter I","np":20,"str":19.3,"atk":12,"def":9,"mor":70,"walk":1.6,"run":6.4,"ans":1.8,"fern":null,"pak":"N1_reiter"}
+{"s":1,"n":"Pistolenreiter II","np":20,"str":19.3,"atk":12,"def":9,"mor":70,"walk":1.6,"run":6.4,"ans":1.8,"fern":null,"pak":"N1_reiter"}
+{"s":1,"n":"Kanonen","np":12,"str":22.8,"atk":3,"def":3,"mor":50,"walk":0.48,"run":0.56,"ans":0,"fern":[260,6,12],"pak":"G3_mann"}
+GEFECHT napoleon {"erg":"niederlage","gef":[90,57],"zeit":342,"tot":[0,0,0,0,0,0,0,19,0,0,24,29,26,25,37,35,40,0,0,12]} real 86 s
+{"s":0,"n":"Linieninfanterie I","np":33,"str":16.2,"atk":6,"def":6,"mor":55,"walk":1.12,"run":3.2,"ans":0.8,"fern":[85,2.7,16],"pak":"N2_linie"}
+{"s":0,"n":"Linieninfanterie II","np":33,"str":16.2,"atk":6,"def":6,"mor":55,"walk":1.12,"run":3.2,"ans":0.8,"fern":[85,2.7,16],"pak":"N2_linie"}
+{"s":0,"n":"Linieninfanterie III","np":33,"str":16.2,"atk":6,"def":6,"mor":55,"walk":1.12,"run":3.2,"ans":0.8,"fern":[85,2.7,16],"pak":"N2_linie"}
+{"s":0,"n":"Linieninfanterie IV","np":33,"str":16.2,"atk":6,"def":6,"mor":55,"walk":1.12,"run":3.2,"ans":0.8,"fern":[85,2.7,16],"pak":"N2_linie"}
+{"s":0,"n":"Füsiliere I","np":40,"str":14.7,"atk":8,"def":8.1,"mor":65,"walk":1.04,"run":2.88,"ans":1,"fern":null,"pak":"N2_linie"}
+{"s":0,"n":"Füsiliere II","np":40,"str":14.7,"atk":8,"def":8.1,"mor":65,"walk":1.04,"run":2.88,"ans":1,"fern":null,"pak":"N2_linie"}
+{"s":0,"n":"Sturminfanterie","np":40,"str":18.9,"atk":9.9,"def":10,"mor":62,"walk":1.08,"run":3.04,"ans":1.1,"fern":null,"pak":"N2_grenadier"}
+{"s":0,"n":"Linienkavallerie I","np":20,"str":23.1,"atk":12,"def":9,"mor":70,"walk":1.6,"run":6.4,"ans":1.8,"fern":null,"pak":"N2_reiter"}
+{"s":0,"n":"Linienkavallerie II","np":20,"str":23.1,"atk":12,"def":9,"mor":70,"walk":1.6,"run":6.4,"ans":1.8,"fern":null,"pak":"N2_reiter"}
+{"s":0,"n":"Feldartillerie","np":12,"str":27.3,"atk":3,"def":3,"mor":50,"walk":0.48,"run":0.56,"ans":0,"fern":[260,6,12],"pak":"G4_mann"}
+{"s":1,"n":"Linieninfanterie I","np":33,"str":16.2,"atk":6,"def":6,"mor":55,"walk":1.12,"run":3.2,"ans":0.8,"fern":[85,2.7,16],"pak":"N2_linie"}
+{"s":1,"n":"Linieninfanterie II","np":33,"str":16.2,"atk":6,"def":6,"mor":55,"walk":1.12,"run":3.2,"ans":0.8,"fern":[85,2.7,16],"pak":"N2_linie"}
+{"s":1,"n":"Linieninfanterie III","np":33,"str":16.2,"atk":6,"def":6,"mor":55,"walk":1.12,"run":3.2,"ans":0.8,"fern":[85,2.7,16],"pak":"N2_linie"}
+{"s":1,"n":"Linieninfanterie IV","np":33,"str":16.2,"atk":6,"def":6,"mor":55,"walk":1.12,"run":3.2,"ans":0.8,"fern":[85,2.7,16],"pak":"N2_linie"}
+{"s":1,"n":"Füsiliere I","np":40,"str":14.7,"atk":8,"def":8.1,"mor":65,"walk":1.04,"run":2.88,"ans":1,"fern":null,"pak":"N2_linie"}
+{"s":1,"n":"Füsiliere II","np":40,"str":14.7,"atk":8,"def":8.1,"mor":65,"walk":1.04,"run":2.88,"ans":1,"fern":null,"pak":"N2_linie"}
+{"s":1,"n":"Sturminfanterie","np":40,"str":18.9,"atk":9.9,"def":10,"mor":62,"walk":1.08,"run":3.04,"ans":1.1,"fern":null,"pak":"N2_grenadier"}
+{"s":1,"n":"Linienkavallerie I","np":20,"str":23.1,"atk":12,"def":9,"mor":70,"walk":1.6,"run":6.4,"ans":1.8,"fern":null,"pak":"N2_reiter"}
+{"s":1,"n":"Linienkavallerie II","np":20,"str":23.1,"atk":12,"def":9,"mor":70,"walk":1.6,"run":6.4,"ans":1.8,"fern":null,"pak":"N2_reiter"}
+{"s":1,"n":"Feldartillerie","np":12,"str":27.3,"atk":3,"def":3,"mor":50,"walk":0.48,"run":0.56,"ans":0,"fern":[260,6,12],"pak":"G4_mann"}
+GEFECHT weltreiche {"erg":"niederlage","gef":[90,20],"zeit":232,"tot":[0,0,0,0,0,0,37,40,39,33,0,20]} real 51 s
+{"s":0,"n":"Schwertkämpfer","np":40,"str":13.1,"atk":11,"def":10,"mor":62,"walk":1.08,"run":3.04,"ans":1.1,"fern":null,"pak":"S1_in_schwert"}
+{"s":0,"n":"Paik-Fußvolk I","np":40,"str":10.2,"atk":8,"def":9.4,"mor":65,"walk":1.04,"run":2.88,"ans":1,"fern":null,"pak":"S1_in_speer"}
+{"s":0,"n":"Paik-Fußvolk II","np":40,"str":10.2,"atk":8,"def":9.4,"mor":65,"walk":1.04,"run":2.88,"ans":1,"fern":null,"pak":"S1_in_speer"}
+{"s":0,"n":"Bogenschützen","np":33,"str":8,"atk":6,"def":6,"mor":55,"walk":1.12,"run":3.2,"ans":0.8,"fern":[110,1,20],"pak":"S1_in_bogen"}
+{"s":0,"n":"Ashvarohi-Reiter","np":20,"str":16,"atk":12,"def":9,"mor":70,"walk":1.6,"run":6.4,"ans":1.8,"fern":null,"pak":"S1_in_reiter"}
+{"s":0,"n":"Leibwache des Herrschers","np":20,"str":16,"atk":19.2,"def":14.4,"mor":70,"walk":1.6,"run":6.4,"ans":1.8,"fern":null,"pak":"S1_in_reiter"}
+{"s":1,"n":"Schwertkrieger","np":40,"str":13.1,"atk":11,"def":10,"mor":62,"walk":1.08,"run":3.04,"ans":1.1,"fern":null,"pak":"M4_af_schwert"}
+{"s":1,"n":"Speerkrieger I","np":40,"str":10.2,"atk":8,"def":9.4,"mor":65,"walk":1.04,"run":2.88,"ans":1,"fern":null,"pak":"M4_af_speer"}
+{"s":1,"n":"Speerkrieger II","np":40,"str":10.2,"atk":8,"def":9.4,"mor":65,"walk":1.04,"run":2.88,"ans":1,"fern":null,"pak":"M4_af_speer"}
+{"s":1,"n":"Bogenschützen","np":33,"str":8,"atk":6,"def":6,"mor":55,"walk":1.12,"run":3.2,"ans":0.8,"fern":[110,1,20],"pak":"M4_af_bogen"}
+{"s":1,"n":"Lanzenreiter","np":20,"str":16,"atk":12,"def":9,"mor":70,"walk":1.6,"run":6.4,"ans":1.8,"fern":null,"pak":"M4_af_reiter"}
+{"s":1,"n":"Leibwache des Herrschers","np":20,"str":16,"atk":19.2,"def":14.4,"mor":70,"walk":1.6,"run":6.4,"ans":1.8,"fern":null,"pak":"M4_af_reiter"}
+GEFECHT mexiko {"erg":"niederlage","gef":[12,35],"zeit":139,"tot":[38,39,0,0,20,36,32,20,40,30,33]} real 36 s
+{"s":0,"n":"Spießknechte","np":40,"str":12.3,"atk":8,"def":9.4,"mor":65,"walk":1.04,"run":2.88,"ans":1,"fern":null,"pak":"M2_pike"}
+{"s":0,"n":"Degenfechter","np":40,"str":15.8,"atk":11,"def":10,"mor":62,"walk":1.08,"run":3.04,"ans":1.1,"fern":null,"pak":"N1_rodela"}
+{"s":0,"n":"Musketiere I","np":33,"str":12,"atk":6,"def":6,"mor":55,"walk":1.12,"run":3.2,"ans":0.8,"fern":[85,2.7,16],"pak":"N1_musketier"}
+{"s":0,"n":"Musketiere II","np":33,"str":12,"atk":6,"def":6,"mor":55,"walk":1.12,"run":3.2,"ans":0.8,"fern":[85,2.7,16],"pak":"N1_musketier"}
+{"s":0,"n":"Pistolenreiter","np":20,"str":19.3,"atk":12,"def":9,"mor":70,"walk":1.6,"run":6.4,"ans":1.8,"fern":null,"pak":"N1_reiter"}
+{"s":1,"n":"Adlerkrieger","np":40,"str":21.3,"atk":14,"def":10.6,"mor":86,"walk":1.24,"run":3.5,"ans":1.1,"fern":null,"pak":"U1_az_adler"}
+{"s":1,"n":"Keulenkrieger","np":40,"str":15.8,"atk":9.4,"def":8.5,"mor":57.4,"walk":1.08,"run":3.04,"ans":1.1,"fern":null,"pak":"U1_az_schwert"}
+{"s":1,"n":"Speerkrieger I","np":40,"str":12.3,"atk":6.8,"def":8,"mor":60.1,"walk":1.04,"run":2.88,"ans":1,"fern":null,"pak":"U1_az_speer"}
+{"s":1,"n":"Speerkrieger II","np":40,"str":12.3,"atk":6.8,"def":8,"mor":60.1,"walk":1.04,"run":2.88,"ans":1,"fern":null,"pak":"U1_az_speer"}
+{"s":1,"n":"Atlatl-Werfer","np":33,"str":12,"atk":5.1,"def":5.1,"mor":50.9,"walk":1.12,"run":3.2,"ans":0.8,"fern":[36,2.52,7],"pak":"U1_az_wurf"}
+{"s":1,"n":"Bogenschützen","np":33,"str":12,"atk":6,"def":6,"mor":55,"walk":1.12,"run":3.2,"ans":0.8,"fern":[110,1,20],"pak":"U1_pl_bogen"}
+PAKETE ["A6_keltisch","A6_speer","A6_plaenkler","A6_reiter","A1_eques","A1_hastatus","A1_triarius","A1_veles","P_pferd","F_kelt","F_rom","A2_libysch","A3_iberisch","A4_balearisch","A2_numidisch","E_elefant","F_hell","A7_phalangit","A7_hoplit","A7_hellenistisch","A7_toxotes","A7_hetairos","A6_adlig","A6_nackt","M2_knecht","M2_sergeant","M2_hellebarde","M2_armbrust","M2_templer","M2_ritter","M3_ar_schwert","M3_ar_speer","M3_ar_bogen","M3_mamluk","M3_st_bogen","M3_ar_reiter","F_hoch","F_orient","N1_musketier","M2_pike","N1_rodela","N1_reiter","G3_mann","N1_landsknecht","F_nz","N2_linie","N2_grenadier","N2_reiter","G4_mann","F_nap","S1_in_schwert","S1_in_speer","S1_in_bogen","S1_in_reiter","M4_af_schwert","M4_af_speer","M4_af_bogen","M4_af_reiter","F_ind","F_afr","U1_az_adler","U1_az_schwert","U1_az_speer","U1_az_wurf","U1_pl_bogen"]
+FEHLER keine
+ENDE 0 nach 861 s

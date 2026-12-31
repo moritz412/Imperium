@@ -1,0 +1,12 @@
+PASS nur die passenden Völker  {"hunnen":true,"parther":true,"numider":true,"normannen":true,"mauren":true,"mamluken":true,"rom":false,"franken":false,"china":false}
+MESSUNG {"ohne":{"siegeVon28":21.5,"eigeneTote":0.131,"feindTote":0.297,"versuche":0,"hereingefallen":0,"sek":173},"mit":{"siegeVon28":20,"eigeneTote":0.159,"feindTote":0.283,"versuche":2,"hereingefallen":2.36,"sek":177}}
+PASS Computer setzt die List gelegentlich ein, und es fallen welche darauf herein  {"ohne":{"siegeVon28":21.5,"eigeneTote":0.131,"feindTote":0.297,"versuche":0,"hereingefallen":0,"sek":173},"mit":{"siegeVon28":20,"eigeneTote":0.159,"feindTote":0.283,"versuche":2,"hereingefallen":2.36,"sek":177}}
+FAIL Richtig eingesetzt spürbar, aber nicht entscheidend (+2 bis +6 Siege von 28)  [21.5,20]
+FAIL Die eigenen Verluste steigen dadurch nicht  [0.131,0.159]
+ABBRUCH page.goto: Target page, context or browser has been closed
+Call log:
+  - navigating to "http://localhost:8772/dev/proto/schlacht_spiel.html?g=niedrig&gel=plain&klima=gemaessigt&saat=5", waiting until "domcontentloaded"
+
+    at frisch (/home/runner/work/Imperium/Imperium/dev/tests/scheinflucht_t.js:26:12)
+    at async /home/runner/work/Imperium/Imperium/dev/tests/scheinflucht_t.js:46:94
+ENDE 124 nach 2401 s
