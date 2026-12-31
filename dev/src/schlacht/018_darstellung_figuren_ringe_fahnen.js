@@ -148,6 +148,7 @@ function baueGeschosse(){   // Speere liegen in Flugrichtung (Bahn-Tangente), St
         M[o]=rx;M[o+1]=0;M[o+2]=rz;M[o+3]=0;                      // rechts = hoch × vorwärts
         M[o+4]=fy*rz;M[o+5]=fz*rx-fx*rz;M[o+6]=-fy*rx;M[o+7]=0;   // oben = vorwärts × rechts
         M[o+8]=fx;M[o+9]=fy;M[o+10]=fz;M[o+11]=0;
+        if(a===1&&gFT[q]&&gFT[q].axt){const w=gT[q]*15+q,c=Math.cos(w),s=Math.sin(w);for(let e=0;e<3;e++){const A=M[o+4+e],B=M[o+8+e];M[o+4+e]=A*c+B*s;M[o+8+e]=B*c-A*s;}}   // die Axt überschlägt sich
         const sk=gSk[q];if(sk!==1)for(let e=0;e<11;e++)M[o+e]*=sk;
       }
       if(k===1&&a===1&&gNa[q]&&gGl[q]!==gT[q]){gGl[q]=gT[q];tl(KLEIN,px,py+.14,pz,0,.4,0,.3,.85,1,2,py-3);}   // brennende Lunte am fliegenden Topf; bei Pause keine neue Flamme

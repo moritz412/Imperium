@@ -81,7 +81,7 @@ const ECHT_PAKET={M3_naphtha:{schild:0},A1_praetorianer:{schild:.62},A7_silbersc
   M4_af_speer:{schild:.5},M4_af_schwert:{schild:.5},M4_af_bogen:{schild:0,bloss:true},M4_af_reiter:{schild:.4},S1_in_speer:{schild:.5,bloss:true},S1_in_schwert:{schild:.45},S1_in_bogen:{schild:0,bloss:true},S1_in_reiter:{schild:.35},M2_pike:{schild:0},M2_hellebarde:{schild:0},
   U1_az_schwert:{schild:.5},U1_az_speer:{schild:.5},U1_az_wurf:{schild:.3,bloss:true},U1_in_keule:{schild:.45},U1_in_speer:{schild:.45},U1_in_schleuder:{schild:0},U1_pl_bogen:{schild:0,bloss:true},U1_pl_keule:{schild:.4,bloss:true},U1_pl_speer:{schild:.4,bloss:true},U1_pl_reiter:{schild:.2,bloss:true},U1_pl_muskete:{schild:0,bloss:true},   // Völker Amerikas (22.12.)
   // Völker außerhalb Roms (26.12.)
-  R1_comitat:{schild:.6},R1_speer:{schild:.6},S2_so_schwert:{schild:.55,bloss:true},S2_so_speer:{schild:.55,bloss:true},S2_so_bogen:{schild:0,bloss:true},S2_so_reiter:{schild:.3,bloss:true},O1_kr_speer:{schild:.4},O1_kr_schwert:{schild:.4},O1_kr_bogen:{schild:0},
+  M1_krieger:{schild:.5},M1_franke:{schild:.5},R1_comitat:{schild:.62},R1_speer:{schild:.6},S2_so_schwert:{schild:.55,bloss:true},S2_so_speer:{schild:.55,bloss:true},S2_so_bogen:{schild:0,bloss:true},S2_so_reiter:{schild:.3,bloss:true},O1_kr_speer:{schild:.4},O1_kr_schwert:{schild:.4},O1_kr_bogen:{schild:0},
   // Sondertruppen mit eigener Figur (26.12.)
   A7_machimoi:{schild:.5},A2_beduine:{schild:.3},M4_tuareg:{schild:.5},A9_skythe:{schild:0},M3_mamluk:{schild:.4},N1_sipahi:{schild:.4},N1_kizil:{schild:.35},N2_bey:{schild:0},N1_kosak:{schild:0},S1_mansab:{schild:.4},N2_sepoy:{schild:0},O1_kr_hwarang:{schild:.4},O1_jp_sohei:{schild:0},S2_viet:{schild:.5},S2_kris:{schild:.4,bloss:true},U1_az_jaguar:{schild:.5},U1_az_adler:{schild:.5},N2_hochland:{schild:0},N1_karolin:{schild:0},N2_kontin:{schild:0},N2_guerilla:{schild:0},
   O1_qing_speer:{schild:.45},O1_qing_schwert:{schild:.45},O1_qing_reiter:{schild:0},N1_strelitze:{schild:0},N1_fluegelhusar:{schild:0},N2_nizam:{schild:0},
@@ -90,7 +90,7 @@ const ECHT_PAKET={M3_naphtha:{schild:0},A1_praetorianer:{schild:.62},A7_silbersc
    Schildkröte: Fernschaden ×0,25 (von allen Seiten, Schilde auch oben), Tempo ×0,4, Angriff ×0,8, enger Verband · Keil (nur berittene Schwerreiter): Ansturm ×1,25, Abwehr ×0,85
    Schildwall: Abwehr ×1,2 von vorn, Reiteransturm von vorn ×0,5 (31.10. abgeschwächt), kein Laufen · Wurfsalve: eine Pilum-Salve je Mann auf die nächste Einheit in 32 m (wie Plänkler-Speere) */
 const PULVER_PAK={N1_musketier:1,N1_ar_musket:1,N1_as_musket:1,N2_linie:1,N2_grenadier:1,N1_janitschar:1,N2_jaeger:1,U1_pl_muskete:1,N1_strelitze:1,N2_nizam:1,N2_sepoy:1,N2_guerilla:1,N2_hochland:1,N1_karolin:1,N2_kontin:1};   // tragen Musketen: Fußvolk ohne Fernrolle feuert einmal eine Salve, dann Bajonett
-const FAEH={A7_machimoi:['schildwall'],S2_viet:['schildwall'],M3_mamluk:['keil'],N1_sipahi:['keil'],N1_kizil:['keil'],N2_bey:['keil'],S1_mansab:['keil'],N2_hochland:['salve'],N1_karolin:['salve'],N2_kontin:['salve'],R1_comitat:['salve'],R1_speer:['schildwall'],S2_so_speer:['schildwall'],O1_kr_speer:['schildwall'],O1_qing_speer:['schildwall'],N1_fluegelhusar:['keil'],N1_strelitze:['salve'],N2_nizam:['salve'],N2_linie:['salve'],N2_grenadier:['salve'],M2_hellebarde_:[],A1_hastatus:['schildkroete','salve'],A1_legion:['schildkroete','salve'],A1_eques:['keil'],A7_hetairos:['keil'],A6_reiter:['keil'],M2_templer:['keil'],N2_kuerass:['keil'],A6_adlig:['keil'],A7_hoplit:['schildwall'],A7_phalangit:['schildwall'],A2_libysch:['schildwall'],
+const FAEH={A7_machimoi:['schildwall'],S2_viet:['schildwall'],M3_mamluk:['keil'],N1_sipahi:['keil'],N1_kizil:['keil'],N2_bey:['keil'],S1_mansab:['keil'],N2_hochland:['salve'],N1_karolin:['salve'],N2_kontin:['salve'],M1_franke:['salve'],R1_comitat:['schildkroete','salve'],R1_speer:['schildwall'],S2_so_speer:['schildwall'],O1_kr_speer:['schildwall'],O1_qing_speer:['schildwall'],N1_fluegelhusar:['keil'],N1_strelitze:['salve'],N2_nizam:['salve'],N2_linie:['salve'],N2_grenadier:['salve'],M2_hellebarde_:[],A1_hastatus:['schildkroete','salve'],A1_legion:['schildkroete','salve'],A1_eques:['keil'],A7_hetairos:['keil'],A6_reiter:['keil'],M2_templer:['keil'],N2_kuerass:['keil'],A6_adlig:['keil'],A7_hoplit:['schildwall'],A7_phalangit:['schildwall'],A2_libysch:['schildwall'],
   M1_heerbann:['schildwall'],M3_skutatos:['schildwall'],M1_panzerreiter:['keil'],M3_kataphrakt:['keil'],M2_sergeant:['schildwall'],M2_ritter:['keil'],
   A1_triarius:['schildwall'],O1_cn_speer:['schildwall'],O1_cn_reiter:['keil'],M3_ar_speer:['schildwall'],M4_af_speer:['schildwall'],S1_in_speer:['schildwall'],M2_pike:['schildwall'],M3_ar_reiter:['keil'],M3_st_lanze:['keil']};
 const FAEH_KURZ={schildkroete:'Testudo',schildwall:'Wall'};
@@ -99,9 +99,10 @@ const FAEH_TEXT={
   schildkroete:'Schildkröte: Schilde über den Köpfen, sehr langsam.',
   keil:'Keil: eine Spitze, die den Gegner aufbrechen soll.',
   schildwall:'Schildwall: die Einheit steht Schild an Schild und läuft nicht.',
-  salve:'Salve: einmal je Schlacht Speer oder Muskete auf die nächste Einheit (Speer 32 m, Muskete 55 m, nicht im Nahkampf).'};
+  salve:'Salve: einmal je Schlacht Speer, Wurfpfeile, Wurfaxt oder Muskete auf die nächste Einheit (Speer 32 m, Axt 27 m, Muskete 55 m, nicht im Nahkampf).'};
 const SALVE_F={typ:'speer',schildW:.9,reich:32,nachl:[.6,1.8],vorrat:1,schaden:1.3,moral:.4,clip:'speerwurf',wurfT:.55,v:24,weich:0,rueck:0};
-const SALVE_K={typ:'kugel',reich:58,nachl:[.4,1.4],vorrat:1,schaden:2.4,moral:.9,clip:'bogen',wurfT:.735,v:190,weich:0,rueck:0,streu:1.1,schildW:.12},salveF=u=>PULVER_PAK[u.def.pakId]?SALVE_K:SALVE_F;   // SALVE_K: Musketen unter Ausrüstung der Frühen Neuzeit
+const SALVE_A=Object.assign({},SALVE_F,{reich:27,schaden:1.6,moral:1.1,schildW:.55,v:21,axt:1});   // Franziska (Prokop, Goten II 25): kurz vor dem Zusammenstoß geworfen, zerschlägt Schilde
+const SALVE_K={typ:'kugel',reich:58,nachl:[.4,1.4],vorrat:1,schaden:2.4,moral:.9,clip:'bogen',wurfT:.735,v:190,weich:0,rueck:0,streu:1.1,schildW:.12},salveF=u=>PULVER_PAK[u.def.pakId]?SALVE_K:u.def.pakId==='M1_franke'?SALVE_A:SALVE_F;   // SALVE_K: Musketen unter Ausrüstung der Frühen Neuzeit
 const ECHT_RANG=[{n:'Rekruten',b:0,m:0},{n:'Erprobt',b:.05,m:5},{n:'Veteranen',b:.1,m:10},{n:'Elite',b:.15,m:15},{n:'Legendär',b:.2,m:25}];   // wie RANKS der Kampagne
 const STUFE_NAME=['einfach','verbessert','beste'];
 const r1=x=>Math.round(x*10)/10;
@@ -144,7 +145,9 @@ const PAK_EIGEN={galater:'A6_nackt',berserker:'M1_berserker',templer:'M2_templer
 const REIT_KAMEL=/^(kamel|nabat|dromed|beduin|mehari)$/,REIT_WAGEN={streitw:'kelt',galwagen:'kelt',kyrwagen:'kyr',ratha:'ind',cnwagen:'cn'};
 function weltPaket(pid,rolle,ue,kultur,st,pak){   // 26.12.: Völker, die bisher fremde Figuren trugen; st = Volk aus der Kampagne
   if(rolle==='art')return null;const T=(a,b,c,d)=>({sword:a,spear:b,missile:c,cav:d})[rolle]||null,basis=pid.slice(0,6)==='basis_',feuer=PULVER_PAK[pak]&&rolle==='missile';
-  if(pid==='legion'&&ue===1)return'R1_comitat';if(!basis)return null;
+  if(ue===1){   // Völkerwanderung (31.12.): neue Ausrüstung heißt neue Figur, auch für die Sondertruppen der Antike
+    if(pid==='legion'||pid==='evocati')return'R1_comitat';if(pid==='auxreit'||pid==='germreit')return'M1_panzerreiter';if(pid==='sachs')return'M1_krieger';}
+  if(!basis)return null;
   if(ue===1&&/latein|griech/.test(kultur))return T('R1_comitat','R1_speer','M3_toxotes','M3_kataphrakt');
   if(kultur==='suedostasiatisch')return ue>=3&&feuer?'N1_as_musket':T('S2_so_schwert','S2_so_speer','S2_so_bogen','S2_so_reiter');
   if(kultur==='koreanisch'&&ue>=2)return T('O1_kr_schwert','O1_kr_speer',feuer?null:'O1_kr_bogen','O1_cn_reiter');
@@ -205,6 +208,8 @@ function schlachtEinheit(e){
   {const q=weltPaket(pid,rolle,ue,e.kultur||'',String(e.stamm||e.volk||''),pak)||eigenePaket(pid,rolle,ue,e.kultur,pak);if(q){pak=q;genau=true;}}
   if(V&&/^(speermil|bogen|leichtr|armbr|aufg_sp|aufg_sw|aufg_rt)$/.test(pid)&&!/latein|griech|german|kelt|brit|nord|iber|slaw|thrak/.test(e.kultur||'')){   // 26.12.: Truppen, die jedes Volk hat, tragen die Tracht ihres Volkes
     try{const q=schlachtEinheit(Object.assign({},e,{variante:undefined,rolle})).werte;if(!q.wagen&&!q.ele&&(rolle!=='missile'||FERN_PAKET[q.pakId]==='pfeil')){pak=q.pakId;genau=true;}}catch(x){}}
+  /* Goten, Vandalen, Alemannen, Franken, Briten: gewöhnliche Krieger ohne Kettenhemd; Veteranen und Gefolge des Feldherrn tragen es */
+  if(ue===1&&pid.startsWith('basis_')&&rolle==='sword'&&/german|kelt|brit|iber|thrak/.test(e.kultur||'')&&!tier&&e.tag!=='gen'){pak=/^frank/.test(String(e.stamm||e.volk||''))?'M1_franke':'M1_krieger';genau=true;}
   if(pid==='naffat'){pak='M3_naphtha';genau=true;}   // Naphthawerfer: eigene Figur mit Tontopf, gleich aus welcher Kultur
   if(rolle==='missile'&&!FERN_PAKET[pak]){pak=ue>0?'M1_bogen':'A1_veles';genau=false;}   // 22.12.: ab dem Frühmittelalter Bogen statt Velites
   const art=rolle==='art',artN=art?Math.max(2,Math.min(5,Math.round((e.mann!=null?e.mann|0:R0.men*(M.men||1))/10))):0;   // R6: je 10 Mann ein Geschütz (2 bis 5), je Geschütz 3 Mann Bedienung (Figurenpaket Velites)

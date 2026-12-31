@@ -193,13 +193,13 @@ function marker(){
   punktBauen();
   U.forEach(u=>{
     u.ring=ringBauen(FARBE[u.side],.35);scene.add(u.ring);
-    const g=new THREE.Group(),kul=ROSTER[u.i]&&ROSTER[u.i].kultur||'latein',ep=ROSTER[u.i]&&ROSTER[u.i].epoche|0,hoch=ep===0||kul==='steppe';
-    const z=ep>0&&/latein|griechisch|germanisch|britisch|keltisch|iberisch|kaukasisch/.test(kul)?'kreuz':FAHNZEICHEN[kul]||'raute';
+    const g=new THREE.Group(),kul=ROSTER[u.i]&&ROSTER[u.i].kultur||'latein',ep=ROSTER[u.i]&&ROSTER[u.i].epoche|0,rs=ROMSPAET(kul,ep),draco=rs&&u.def.reit&&!u.gen,hoch=!draco&&(ep===0||rs||kul==='steppe');
+    const z=ep===1&&/latein|griechisch|germanisch|britisch|keltisch|iberisch|kaukasisch/.test(kul)?spaetZeichen(kul,ROSTER[u.i].stamm||ROSTER[u.i].volk):ep>0&&/latein|griechisch|germanisch|britisch|keltisch|iberisch|kaukasisch/.test(kul)?'kreuz':FAHNZEICHEN[kul]||'raute';
     const teil=(ge,ma,x,y)=>{const o=new THREE.Mesh(ge,ma);o.position.set(x,y,0);o.castShadow=true;o.userData.sonne=0;g.add(o);return o;};
     teil(STANGEGEO,FAHNHOLZ,0,2.6);teil(SPITZGEO,FAHNGOLD,0,5.42);teil(KNAUFGEO,FAHNGOLD,0,5.2);
     if(hoch){const q=teil(QUERGEO,FAHNHOLZ,0,4.95);q.rotation.z=Math.PI/2;teil(KNAUFGEO,FAHNGOLD,-.51,4.95).scale.setScalar(.7);teil(KNAUFGEO,FAHNGOLD,.51,4.95).scale.setScalar(.7);}
-    const pid=GEFECHT.fahnen?GEFECHT.fahnen[u.side]:({Frankreich:'frankrep','Österreich':'oesterreich',Spanien:'kastilien',England:'england'})[SEITE[u.side]],lf=!hoch&&(ep>=3||pid==='byzanz')&&landFahne(pid,FARBE[u.side],!!u.gen);
-    const fl=teil(hoch?TUCHGEO:FAHNEGEO,fahnenStoff(lf||fahnenBild(z,hoch,!!u.gen,FARBE[u.side]),hoch),hoch?0:.77,hoch?4.42:4.62);if(hoch)fl.position.z=.06;
+    const pid=GEFECHT.fahnen?GEFECHT.fahnen[u.side]:({Frankreich:'frankrep','Österreich':'oesterreich',Spanien:'kastilien',England:'england'})[SEITE[u.side]],lf=!hoch&&!draco&&(ep>=3||pid==='byzanz')&&landFahne(pid,FARBE[u.side],!!u.gen);
+    const fl=teil(draco?dracoGeo():hoch?TUCHGEO:FAHNEGEO,fahnenStoff(draco?dracoBild(FARBE[u.side]):lf||fahnenBild(z,hoch,!!u.gen,FARBE[u.side]),hoch),hoch?0:.77,hoch?4.42:4.62);if(hoch)fl.position.z=.06;
     g.scale.setScalar(.84);u.flag=g;scene.add(g);   // Stange 4,3 m, Tuch rund 70 × 85 cm (echte Vexilla: 50 × 50 cm, für die Lesbarkeit etwas größer)
     if(u.gen){   // Feldherr: höhere Standarte in Gold, Aura-Ring (nur bei Auswahl sichtbar)
       g.scale.setScalar(1);

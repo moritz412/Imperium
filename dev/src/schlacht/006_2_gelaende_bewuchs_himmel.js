@@ -103,8 +103,12 @@ let LETZT=null;
 /* Feldseite der Hochfläche (30.12.): Der Abbruch geht ab der Burg in eine runde Böschung über. Vorher stand er als Sägezahnkante im 4-m-Netz des Schlachtfelds. Die Hochfläche selbst bleibt gleich. */
 function boeschung(x,z,h,GX,sporn,y){if(x<=GX+3)return h;const d=Math.abs(z)-sporn(x);if(d<=0)return h;let w=klemm((x-GX-3)/10,0,1);w=w*w*(3-2*w);
   const q=y-.55*d*d/(d+11)+(fb(x*.06,z*.06,977)-.5)*2.2*klemm(d/8,0,1);return lerp(h,Math.max(h,Math.min(y,q)),w);}
+/* Volk ('fr'|'en', 31.12.): runde Türme beiderseits jedes Tors, in Frankreich mit Kegeldächern. Sie stehen in P.tuerme, damit Sperrflächen und Wehrgang dazu passen. */
+function torTuerme(P,volk){P.volk=volk;const fr=volk==='fr';for(const g of P.tore){const n=g.n,l=g.b/2+.5,a=g.t/2-.6;for(const s of[-1,1])P.tuerme.push({id:'tf_'+g.id+s,name:'Torturm',x:+(g.x+n[1]*l*s+n[0]*a).toFixed(2),z:+(g.z-n[0]*l*s+n[1]*a).toFixed(2),
+    form:'rund',r:fr?2.1:2.4,boden:g.boden,hoehe:+(g.hoch+(fr?1.6:.8)).toFixed(1),dach:fr?'kegel':'zinnen'});}
+  if(!fr){const k=P.tuerme[0];if(k.form==='torhalle')k.ecken=1;}}
 function plan(o={}){
-  if(o.art&&ART[o.art])return planArt(o);
+  if(o.art&&ART[o.art]){const P=planArt(o);if(o.volk==='en'&&o.art==='ring')torTuerme(P,'en');return P;}
   const SL=!!o.schlacht;
   const saat=o.saat==null?1:o.saat,stufe=o.stufe===1?1:2,R=zufall(saat),j=(p,a=1.2)=>p.map(q=>[+(q[0]+R(-a,a)).toFixed(2),+(q[1]+R(-a,a)).toFixed(2)]);
   const YK=46,YV=40,YZ=38,YA=stufe===2?38:45.5,GX=stufe===2?59:7;
@@ -186,6 +190,7 @@ function plan(o={}){
     turm('zt_so','Flankenturm Süd',zw[5][0],zw[5][1],{form:'rund',r:3.3,boden:YZ,hoehe:+(6+R(-.4,.8)).toFixed(1),dach:'zinnen'});
     turm('zt_no','Flankenturm Nord',zw[7][0],zw[7][1],{form:'rund',r:3.1,boden:YZ,hoehe:+(5.5+R(-.4,.8)).toFixed(1),dach:'zinnen'});
   }
+  if(o.volk==='fr'){for(const t of P.tuerme){if(t.id==='kt_sw'){t.form='rund';t.r=3.8;t.dach='kegel';delete t.b;delete t.t;}if(t.id!=='bergfried')t.dach='kegel';}torTuerme(P,'fr');}
   /* Fels auch unter den vorspringenden Türmen (30.12.), sonst liefen ihre Fundamente als Keile in die Tiefe */
   if(SL){for(const t of P.tuerme){if(t.id==='bergfried')continue;const r=(t.r||t.b/2)+.7;P.fels.push({umriss:[[t.x-r,t.z-r],[t.x+r,t.z-r],[t.x+r,t.z+r],[t.x-r,t.z+r]],y:t.boden-1.2});}P.fels.sort((a,b)=>a.y-b.y);}
   /* ---- Bauten: x,z Mitte; b entlang der lokalen x-Achse, t quer; ry Drehung; Front = lokal +z ---- */

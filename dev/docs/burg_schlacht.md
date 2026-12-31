@@ -92,7 +92,7 @@ Bilder je Sekunde und das echte iPad sind nicht getestet.
 ## Bauweisen (28.12.2026)
 
 `gelaende.burg.art`: `'hoehe'` (Standard), `'ring'`, `'castello'`, `'donjon'`. Testseite: `&art=ring|castello|donjon`. Gleiche Regeln (Höfe nacheinander, Finale am Turm), gleiche Schnittstellen.
-Kampagne: `burgArt(ti)` wählt nach Verteidiger und Lage (Italien und Iberien Alcázar, Britische Inseln Ringburg, Frankreich, Burgund, Normannen und Bretonen Donjon, sonst Höhenburg). Freie Schlacht: Auswahl „Bauweise“.
+Kampagne: `burgArt(ti)` wählt nach Verteidiger und Lage (Italien und Iberien Alcázar, Britische Inseln Ringburg, Nord- und Westfrankreich, Normannen und Bretonen Donjon, übriges Frankreich und Burgund Höhenburg mit Kegeldächern (`volkBauVon`), sonst Höhenburg). Freie Schlacht: Auswahl „Bauweise“.
 Volle Burg hat bei den neuen Bauweisen **zwei** Höfe (Höhenburg drei), kleine Burg einen.
 
 | Bauweise | Form und Maße | Eigener Kniff |
@@ -112,7 +112,7 @@ Der Alcázar liegt an den Grenzen der Vorgabe (Siege 30 bis 60 %, Median 300 bis
 Grafik volle Burg (Dreiecke / Speicher der Burgnetze): Höhenburg 187.750 / 11,4 MB, Ringburg 196.892 / 12,5 MB, Alcázar 190.408 / 11,6 MB.
 Bilder je Sekunde und das echte iPad sind nicht getestet.
 
-Offen: Donjon, Ordensburg (Backstein-Muster liegt im Stadtmaterial bereit), Japan.
+Offen: Ordensburg (Backstein-Muster liegt im Stadtmaterial bereit), Japan.
 
 Nachtrag 31.12. (`burg_mess.js`, volle Burg, Computer gegen Computer): Donjon 6 von 16 Siege der Belagerer (Median rund 870 s, die Mauern sind wegen der Balance niedriger als in Loches); Alcázar 7 von 16, seit der erste Schützentrupp am Graben steht. Niemand in der Mauer.
 Torbauten höchstens 8 m tief bauen (im Plan `t` ≤ 7), sonst reicht der Rammbock nicht ans Tor. Der Computer gibt einen Sturm nicht mehr auf, während er das Tor rammt, den Graben gefüllt oder einen Hof genommen hat (`WA.kT`, `stillT` in `021`, `021b`).
