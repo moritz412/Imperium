@@ -30,6 +30,8 @@ function lOrt(pi){const P=S.prov[pi],d=PROV_DEF[pi],mine=P.owner===S.player,W=KP
   const rest=ortMehr(pi);if(rest.length)sy('mehrspieler',rest.some(x=>x.act==='rmbund'||x.act==='defect')?'Gewinnen':'Mehr','mehr:ort');
   const hier=S.armies.filter(a=>a.p===pi&&!a.boat&&isKnown(pi)).slice(0,1);if(hier.length&&n<5)sy('heer',hier[0].f===S.player?'Zum Heer':'Heer','heer:'+hier[0].id);
   return`<button class="lbild" data-lt="${mine?'betreten':'dip'}" data-lfoto="${pi}" aria-label="${esc(d.city)}">${mine?'':`<span class="crest" style="${cst(P.owner)}"></span>`}</button><div class="lmitte"><div class="lname"><h2>${esc(d.city)}</h2><span class="${z[1]}">${esc(z[0])}</span></div><div class="lsym">${s}</div></div><div class="lreihe">${r||`<p style="align-self:center;text-align:right;color:#cbbd9f;font-size:17px;max-width:300px">${esc(P.owner==='frei'?'Freie Stadt':FACTIONS[P.owner].name)}<br>${esc(LVLN[lvlOf(pi)])} in ${esc(d.name)}</p>`}</div>`;}
+// Lieber eine Karte weniger als eine halbe: Ein langer Heeresname macht die Mitte breit, dann fällt hinten weg, was links angeschnitten wäre
+function lGanz(el){const R=el.querySelector('.lreihe');if(!R)return;const l=R.getBoundingClientRect().left;let k;while((k=R.firstElementChild)&&k.getBoundingClientRect().left<l-.5){const L=[...R.querySelectorAll(':scope>.lu,:scope>.lg[data-lt^="geb:"]')];if(!L.length)break;L[L.length-1].remove();}}
 // Die anderen Feldherren: früher eine eigene Hof-Seite, jetzt hier in der Tafel
 function lFeldherren(a){const G=genOf(a),nx=GEN_LV[G.lvl],v=GEN_LV[G.lvl-1]||0,L=S.armies.filter(x=>x.f===a.f&&x!==a&&x.units.length&&x.levy==null);
   // Taten, Titel, Wunde und die Pflege seiner Treue standen früher auf der Feldherren-Seite am Hof
@@ -68,6 +70,7 @@ function leiste(){const el=LST.el,an=lstAn()&&!$('#top').hidden;kleidNeu(an);con
    <button class="luhr" data-lt="runde"${S.over?' disabled':''}><i>${lBild('runde')}</i>Runde beenden</button>${gs}${lageMarke(OF,!a&&pi==null&&!fl&&!LTAB&&!KP())}
    ${a||pi!=null||fl?`<div class="lunten">${a?lHeer(a):fl?lFlotte(fl):lOrt(pi)}</div>`:''}${LTAB?lTablett():''}`;
   el.classList.toggle('mitg',!!gs);
+  lGanz(el);
   if(roll){const k=el.querySelector('.ltab .lkart');if(k&&el.querySelector('.ltab h2').textContent===roll[1])k.scrollTop=roll[0];}
   if(el.querySelector('.llage'))lageLinksBilder(0);
   const fo=el.querySelector('[data-lfoto]');if(fo&&S.prov[pi].owner===me){fo.style.backgroundImage=`url('img/ep_${ep()}.webp')`;const u=pkUrl('ep_'+ep());if(u)fo.style.backgroundImage=`url('${u}')`;try{const c=!camTween&&stadtFoto(pi);if(c){const k=document.createElement('canvas');k.width=c.width;k.height=c.height;k.getContext('2d').drawImage(c,0,0);fo.replaceChildren(k);}else if(leiste.v!==pi+'|'+S.turn){leiste.v=pi+'|'+S.turn;setTimeout(leiste,900);}}catch(e){}}}

@@ -34,7 +34,7 @@ function gsHtml(){const f=S.player,D=gsScen()?SCEN[S.scen.id]:null,G=D?gsStand()
   GS_L=blattKnoepfe(q,/^$/).map(x=>{if(GS_NAME[x.act])x.n=GS_NAME[x.act];if(x.act==='story'||x.act==='storyend'||x.act==='storychoice')x.sub='';return x;});
   // Stand: die Zeile der Geschichte ohne ihre Knöpfe (Einfluss, Gunst, Treue, Konsul, Eintracht)
   const bar=[...q.querySelectorAll('.scenbar')].map(b=>{b.querySelectorAll('button').forEach(x=>x.remove());const t=b.querySelector(':scope>b');if(D&&t&&t.textContent===D.n)t.remove();const m=b.querySelector(':scope>.muted');if(D&&m)m.remove();return b.innerHTML.replace(/^\s*·\s*/,'');}).join('');
-  const rows=bar.split(/ · |(?=<div)/).map(x=>x.trim()).filter(x=>x&&x!=='<div></div>');
+  const rows=bar.split(/ · |(?=<div)/).map(x=>x.trim()).filter(x=>x&&(x.includes('style="width')||x.replace(/<[^>]*>/g,'').trim()));
   const ziel=!D?'':G.st?`<section class="szg gsz"><h2>${esc(G.st.t)}</h2><p>${esc(G.st.choice&&G.c<G.n?G.st.txt:stGoalText(G.s.g))}</p>${G.n>1&&!G.st.choice?`<span class="zlb"><u style="width:${Math.round(clamp(G.c/G.n*100,0,100))}%"></u></span><p class="szm">${G.c} von ${G.n}, Schritt ${G.s.i+1} von ${G.C.steps.length}</p>`:`<p class="szm">Schritt ${G.s.i+1} von ${G.C.steps.length}</p>`}<p class="gsl">${stRew(G.st.rew||{})}</p></section>`
     :`<section class="szg gsz"><h2>${esc(G.C?G.C.t:D.n)}</h2><p>${G.s&&G.s.done?'Das Kapitel ist abgeschlossen.':'Alle Schritte sind erfüllt. Triff die Schlussentscheidung.'}</p></section>`;
   const M=(S.miss||[]).map((m,i)=>`<button class="szg gsm" data-gm="${i}"><b>${esc(blattText(m.title))}</b><small>${esc(m.desc)}</small><em>${rewText(m.rew)}, noch ${m.dl-(S.turn-m.t0)} Runden</em></button>`).join('');
