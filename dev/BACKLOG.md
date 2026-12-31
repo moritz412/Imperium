@@ -23,7 +23,7 @@
 - **Reihenfolge:** Bauweisen Frankreich und England als Nächstes; Seeschlacht nach Erobern und Belagerung; Trailer erst, wenn die Grafik weiter ist; Mehrspieler-Oberfläche später. Fertige Pakete weiter ohne Rückfrage veröffentlichen, sobald die Tests grün sind.
 
 ## Gerade in Arbeit (Stand 1.1., 00:30, online v538)
-- **Nur eine Sitzung veröffentlicht.** Vor jeder Veröffentlichung `git ls-remote origin` prüfen: Der Zweig `claude/project-thread-xb91pl` einer zweiten Sitzung ist mit v538 vollständig enthalten.
+- **Nur EINE Sitzung arbeitet am Spiel** (Moritz, 31.12., 23:27: „nicht unabhängig voneinander doppelarbeiten“). Das ist die Sitzung session_0126FgW6vSqHDHLcnyTPzJgP, die auf main veröffentlicht. Der Zweig `claude/project-thread-xb91pl` ist mit v538 vollständig enthalten: Wer von dort hier liest, beginnt bitte nichts Neues, sondern fragt Moritz. Vor jeder Veröffentlichung `git ls-remote origin` prüfen.
 - **Mittelalter-Prüfung für Rom und Byzanz** (Zweig `mareich`): Titel, Namen, Ämter, Gesichter, Kapitel, Mauern, Truppenbalance.
 - **Kniffe im Kampf für Frankreich und England** (Zweig `freng`, `004d_volkkniffe.js`): Pfähle der Langbogenschützen, Zugfeuer, Ordonnanz, Angriffskolonne.
 - Danach: Prüfung des Wechsels in die Frühe Neuzeit nach demselben Muster, Italien und Iberien.
