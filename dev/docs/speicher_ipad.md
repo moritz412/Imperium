@@ -23,7 +23,7 @@ Die Karte ist damit der größte Verbraucher. 137 MB davon sind das vierfach geg
 | Bewegungsdaten drei statt vier Werte je Knochen | `005_1` |
 | Häuserbilder-Leck | `004_kern.js` |
 
-„Mittel“ und „leicht“ rechnen auf dem iPad mit halb so großen Figurenbildern und halber Genauigkeit der Bewegungen. „Hoch“ ist unverändert.
+„Leicht“ rechnet auf dem iPad mit halb so großen Figurenbildern und halber Genauigkeit der Bewegungen. „Mittel“ und „Hoch“ sind unverändert (für „Mittel“ am 31.12. zurückgenommen: keine Einbußen, Waterloo lief dort stabil).
 
 ## Hauptspeicher: Schlachten bleiben nicht mehr liegen
 

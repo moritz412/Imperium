@@ -200,6 +200,7 @@ PKREG.pk_n2=(
 // v511 (30.12.): Truppen aus Spielhoehe: Flecken auf Schilden und Roecken behoben, Speere und Laeufe zerfallen nicht mehr in Striche, Licht von oben, sauberere Kanten
 // v512 (30.12.): Reich auf der Karte waehlen: Weltkarte je Epoche statt Wappenliste, Weltgegenden, Regeln in einem Fenster; eigener Kontinent spielt immer mit
 // v513 (30.12.): Nebelschlacht auf Hoch wird nicht mehr weiss; keine Kartenanzeige ueber dem Startmenue nach beruehmten Schlachten; alte helle Menues blitzen nicht mehr auf; Nebenorte nennen ihre Hauptstadt
+// v514 (30.12.): iPad: Hoch braucht in Schlachten etwa ein Viertel weniger Grafikspeicher bei gleichem Bild, beendete Schlachten werden frei, kein Umschalten des Lichts im Kampf, Laden in kleinen Schritten, Karte rechnet weniger
 const KU_LISTE={korea:'conq:amn denker:amn erbstreit:amn ernte:amn feldherr:amn feuer:amn gelehrte:amn haendler:amn heirat:amn krank:amn lost:amn revolt:amn seuche:amn soeldner:amn thron:amn triumph:amn ueberfall:amn unrest:amn',
   sea:'conq:amn denker:amn erbstreit:amn ernte:amn feldherr:amn feuer:amn gelehrte:amn haendler:amn heirat:amn krank:amn lost:amn revolt:amn seuche:amn soeldner:amn thron:amn triumph:amn ueberfall:amn unrest:amn',
   na:'conq:amn denker:amn erbstreit:amn ernte:amn feldherr:amn feuer:amn gelehrte:amn haendler:amn heirat:mn krank:mn lost:amn revolt:amn seuche:amn soeldner:amn thron:amn triumph:amn ueberfall:amn unrest:amn',

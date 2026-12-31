@@ -247,7 +247,7 @@ function handBahn(d){   // je Bild: Griffpunkt und Richtung der Stange in der re
   return o;}
 async function figurLaden(id,i,n,ladeBar){   // Figuren v2: Netze, 3 Texturen, Bewegungen der Kampfart
   $('ladez').textContent='Truppen ('+(i+1)+'/'+n+')';const P=AS+'figuren/f2_'+id;
-  const [pk,tex]=await Promise.all([fetch(P+'.json').then(r=>{if(!r.ok)throw new Error('Figur fehlt: '+id);return r.json();}),F2.texturen(P,renderer.capabilities.maxTextureSize<8192||HANDY||KNAPP&&BILD_STUFE!=='hoch'&&BILD_STUFE!==''?.5:1)]);
+  const [pk,tex]=await Promise.all([fetch(P+'.json').then(r=>{if(!r.ok)throw new Error('Figur fehlt: '+id);return r.json();}),F2.texturen(P,renderer.capabilities.maxTextureSize<8192||HANDY||KNAPP&&BILD_STUFE==='niedrig'?.5:1)]);
   TEXS.push(tex.a,tex.n,tex.r);ladeBar((i+.6)/n);
   if(!BEW[pk.clips]){const r=await fetch(AS+'figuren/b2_'+pk.clips+'.json');if(!r.ok)throw new Error('Bewegung fehlt: '+pk.clips);const d=await r.json(),A=F2.bewegung(d,b64);
     const t=F2.bewegungsTextur(A);
