@@ -1,0 +1,1 @@
+[{"n": "fr2", "c": "BAL=frankreich,2 N=48 node -r ./cloud.js kniff_t.js"}, {"n": "kniff", "c": "node -r ./cloud.js kniff_t.js"}, {"n": "rollen", "c": "EP=2,4 node -r ./cloud.js truppenrollen_t.js"}]
