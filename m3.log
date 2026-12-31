@@ -1,0 +1,36 @@
+R {"sieg":"A","s0":0,"t":180,"bruch":13,"nah":11,"erst":"B","va":0.108,"vb":0.274,"satz":"volk","ep":2,"k":"byzanz-bulgaren","saat":2}
+R {"sieg":"A","s0":1,"t":204,"bruch":12,"nah":9.9,"erst":"B","va":0.138,"vb":0.256,"satz":"volk","ep":2,"k":"byzanz-bulgaren","saat":1}
+R {"sieg":"A","s0":1,"t":151,"bruch":15,"nah":9.9,"erst":"B","va":0.039,"vb":0.196,"satz":"volk","ep":2,"k":"byzanz-bulgaren","saat":3}
+R {"sieg":"A","s0":0,"t":161,"bruch":17,"nah":11.6,"erst":"B","va":0.039,"vb":0.179,"satz":"volk","ep":2,"k":"byzanz-bulgaren","saat":4}
+R {"sieg":"A","s0":1,"t":201,"bruch":17,"nah":9.9,"erst":"B","va":0.052,"vb":0.361,"satz":"volk","ep":2,"k":"byzanz-bulgaren","saat":5}
+R {"sieg":"A","s0":0,"t":282,"bruch":18,"nah":10.5,"erst":"B","va":0.167,"vb":0.225,"satz":"volk","ep":2,"k":"byzanz-bulgaren","saat":6}
+R {"sieg":"A","s0":1,"t":155,"bruch":16,"nah":9.9,"erst":"B","va":0.111,"vb":0.249,"satz":"volk","ep":2,"k":"byzanz-bulgaren","saat":7}
+R {"sieg":"B","s0":0,"t":231,"bruch":14,"nah":9.9,"erst":"B","va":0.393,"vb":0.158,"satz":"volk","ep":2,"k":"byzanz-bulgaren","saat":9}
+R {"sieg":"A","s0":0,"t":316,"bruch":14,"nah":11.6,"erst":"B","va":0.148,"vb":0.204,"satz":"volk","ep":2,"k":"byzanz-bulgaren","saat":8}
+R {"sieg":"A","s0":1,"t":193,"bruch":15,"nah":10.5,"erst":"B","va":0.052,"vb":0.274,"satz":"volk","ep":2,"k":"byzanz-bulgaren","saat":11}
+R {"sieg":"A","s0":0,"t":246,"bruch":16,"nah":11.6,"erst":"B","va":0.256,"vb":0.26,"satz":"volk","ep":2,"k":"byzanz-bulgaren","saat":10}
+R {"sieg":"A","s0":1,"t":118,"bruch":15,"nah":9.9,"erst":"B","va":0.105,"vb":0.116,"satz":"volk","ep":2,"k":"byzanz-bulgaren","saat":13}
+R {"sieg":"A","s0":0,"t":250,"bruch":16,"nah":11,"erst":"B","va":0.105,"vb":0.277,"satz":"volk","ep":2,"k":"byzanz-bulgaren","saat":12}
+R {"sieg":"A","s0":0,"t":235,"bruch":9,"nah":9.4,"erst":"B","va":0.095,"vb":0.218,"satz":"volk","ep":2,"k":"byzanz-bulgaren","saat":14}
+R {"sieg":"A","s0":1,"t":197,"bruch":12,"nah":9.9,"erst":"B","va":0.167,"vb":0.344,"satz":"volk","ep":2,"k":"byzanz-bulgaren","saat":15}
+R {"sieg":"A","s0":0,"t":175,"bruch":12,"nah":11.6,"erst":"B","va":0.046,"vb":0.175,"satz":"volk","ep":2,"k":"byzanz-bulgaren","saat":16}
+R {"sieg":"A","s0":1,"t":167,"bruch":36,"nah":35.7,"erst":"B","va":0.089,"vb":0.089,"satz":"volk","ep":2,"k":"byzanz-normannen","saat":1}
+R {"sieg":"B","s0":0,"t":224,"bruch":34,"nah":33.5,"erst":"A","va":0.302,"vb":0.093,"satz":"volk","ep":2,"k":"byzanz-normannen","saat":3}
+R {"sieg":"B","s0":1,"t":248,"bruch":28,"nah":22.5,"erst":"A","va":0.262,"vb":0.149,"satz":"volk","ep":2,"k":"byzanz-normannen","saat":2}
+R {"sieg":"B","s0":0,"t":147,"bruch":27,"nah":26.9,"erst":"A","va":0.223,"vb":0.032,"satz":"volk","ep":2,"k":"byzanz-normannen","saat":5}
+R {"sieg":"B","s0":1,"t":224,"bruch":39,"nah":34.1,"erst":"B","va":0.18,"vb":0.164,"satz":"volk","ep":2,"k":"byzanz-normannen","saat":4}
+R {"sieg":"B","s0":0,"t":172,"bruch":24,"nah":23.6,"erst":"B","va":0.118,"vb":0.06,"satz":"volk","ep":2,"k":"byzanz-normannen","saat":7}
+R {"sieg":"B","s0":1,"t":250,"bruch":41,"nah":33.5,"erst":"A","va":0.334,"vb":0.125,"satz":"volk","ep":2,"k":"byzanz-normannen","saat":6}
+R {"sieg":"B","s0":1,"t":221,"bruch":26,"nah":25.8,"erst":"A","va":0.18,"vb":0.189,"satz":"volk","ep":2,"k":"byzanz-normannen","saat":8}
+R {"sieg":"B","s0":0,"t":254,"bruch":37,"nah":29.7,"erst":"A","va":0.256,"vb":0.196,"satz":"volk","ep":2,"k":"byzanz-normannen","saat":9}
+R {"sieg":"B","s0":1,"t":186,"bruch":37,"nah":34.1,"erst":"A","va":0.279,"vb":0.078,"satz":"volk","ep":2,"k":"byzanz-normannen","saat":10}
+R {"sieg":"B","s0":0,"t":144,"bruch":36,"nah":26.4,"erst":"B","va":0.134,"vb":0.032,"satz":"volk","ep":2,"k":"byzanz-normannen","saat":11}
+R {"sieg":"B","s0":1,"t":159,"bruch":34,"nah":30.8,"erst":"A","va":0.134,"vb":0.032,"satz":"volk","ep":2,"k":"byzanz-normannen","saat":12}
+R {"sieg":"B","s0":0,"t":199,"bruch":54,"nah":44,"erst":"A","va":0.144,"vb":0.057,"satz":"volk","ep":2,"k":"byzanz-normannen","saat":13}
+R {"sieg":"B","s0":1,"t":231,"bruch":41,"nah":31.9,"erst":"A","va":0.128,"vb":0.06,"satz":"volk","ep":2,"k":"byzanz-normannen","saat":14}
+R {"sieg":"B","s0":0,"t":119,"bruch":31,"nah":25.3,"erst":"A","va":0.161,"vb":0.007,"satz":"volk","ep":2,"k":"byzanz-normannen","saat":15}
+R {"sieg":"A","s0":0,"t":296,"bruch":32,"nah":28,"erst":"A","va":0.259,"vb":0.228,"satz":"volk","ep":2,"k":"byzanz-normannen","saat":16}
+ERG volk e2 byzanz-bulgaren n=16 A=94% B=6% offen=0 Seite0=7 Seite1=9 Dauer=206s Bruch=14s TotA=13% TotB=24% Nah=10.5s
+ERG volk e2 byzanz-normannen n=16 A=13% B=88% offen=0 Seite0=8 Seite1=8 Dauer=203s Bruch=35s TotA=20% TotB=10% Nah=30.4s
+FERTIG 32 offen 0 nach 86 s
+ENDE 0 nach 86 s
