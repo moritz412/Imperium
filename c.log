@@ -1,0 +1,3 @@
+ERG lager:castrum n=24 angreifer_siegt=7 abgewiesen=17 offen=0 quote=29% (Verteidiger Seite1: 2/12, Seite0: 5/12) seite0_siegt=9 rest_angr=8 rest_vert=37 sek=405 stuecke=0 breschen=2 rechenzeit=194s
+ERG lager:wagenburg n=24 angreifer_siegt=12 abgewiesen=12 offen=0 quote=50% (Verteidiger Seite1: 6/12, Seite0: 6/12) seite0_siegt=12 rest_angr=14 rest_vert=17 sek=380 stuecke=0 breschen=5 rechenzeit=169s
+ENDE 0 nach 370 s
