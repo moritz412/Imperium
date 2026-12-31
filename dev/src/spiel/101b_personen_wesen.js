@@ -75,7 +75,7 @@ function peFuell(p,s,c,kurz){let nn=kurz?1:0,nm=kurz?1:0;const f=S.player,o=p?p.
   if(o||c.sex)t=peV(o||{sex:c.sex},t);return t.replace(/ {2,}/g,' ').replace(/ ([.,])/g,'$1').trim();}
 // ---------- Gutes und Schlechtes ----------
 function peGut(p,s,d,treu){const q=p.obj.pe;q.vt=0;q.kr=0;q.vz=[];q.rsz=null;if(q.st==='rival'||treu)q.st=treu?'treu':'';if(treu)q.erf=(q.erf||0)+1;peLoy(p,d==null?20:d);if(s)peMerk(p,s,1);}
-function peKraenk(p,s,d,w){const q=p.obj.pe;if(q.st==='treu')q.st='';q.kr=(q.kr||0)+(w==null?1:w);peLoy(p,-(d==null?15:d));if(s)peMerk(p,s,-1);if(q.kr>=2)peRival(p);}
+function peKraenk(p,s,d,w){const q=p.obj.pe;if(q.st==='treu')q.st='';q.kr=(q.kr||0)+(w==null?1:w);peLoy(p,-(d==null?15:d));if(s)peMerk(p,s,-1);if(q.kr>=1.5)peRival(p);}
 function peRival(p){const q=p.obj.pe;if(q.st==='rival')return;q.st='rival';q.nx=Math.min(q.nx||0,S.turn+4);if(!(q.vz||[]).length)peZeichen(p);}
 /* ---------- Vorzeichen: niemand fällt aus heiterem Himmel ab ----------
    Erstes Zeichen beim Bruch im Stillen, zweites frühestens 6 Runden später und erst, wenn der Spieler antworten konnte; danach erst kann er gehen.

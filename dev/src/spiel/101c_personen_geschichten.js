@@ -166,9 +166,9 @@ function peGWahl(){const P=peS();
     for(const z of Z){if(P.used[z.id]!=null&&S.turn-P.used[z.id]<40)continue;const p=z.ohne?null:peWer(x.c.id);if(!z.ohne&&(!p||p.obj.pe.ab))continue;let c=null;try{c=z.start(p,x.c);}catch(e){console.warn('Personen',z.id,e);}if(c){da={z,p,c};break;}}
     P.sp=P.sp.filter(y=>y!==x);if(da)return da;}
   return null;}
-function peGNeu(){const P=peS(),L=peListe().filter(p=>!p.obj.pe.ab&&p.obj.pe.st!=='rival'&&!(p.rolle==='gen'&&p.obj.pw!=null)),K=[];
+function peGNeu(){const P=peS(),L=peListe().filter(p=>!p.obj.pe.ab&&p.obj.pe.st!=='rival'&&!(p.rolle==='gen'&&p.obj.pw!=null)).sort((a,b)=>(b.obj.pe.kr||0)-(a.obj.pe.kr||0)),K=[];
   for(const z of PE_G){if(z.folge||P.used[z.id]!=null&&S.turn-P.used[z.id]<60)continue;for(const p of L){if(z.ro&&!z.ro.includes(p.rolle))continue;let c=null;try{c=z.start(p);}catch(e){console.warn('Personen',z.id,e);}if(c){K.push({z,p,c});break;}}}
-  if(!K.length)return null;const w=x=>(x.z.id==='prov'?30:0)+(P.used[x.z.id]==null?100:0)+peHex(x.z.id+S.turn+S.player)%50;return K.sort((a,b)=>w(b)-w(a))[0];}
+  if(!K.length)return null;const w=x=>(x.z.id==='prov'?30:0)+(P.used[x.z.id]==null?100:0)+(x.p.obj.pe.kr?40:0)+peHex(x.z.id+S.turn+S.player)%50;return K.sort((a,b)=>w(b)-w(a))[0];}
 function peGEreignis(z,p,c0){const c=Object.assign({},c0,{id:p?p.obj.pe.id:null,name:p?p.n:c0.kn}),v=x=>typeof x==='function'?x(c):x,fill=(s,k)=>peFuell(p,v(s),c,k),rang=p?`${peRang(p)} · ${p.n}`:'Ein neuer Name';
   return{id:'pe_'+z.id,img:peBildG(z),pb:z.b,eb:rang,title:()=>fill(z.t,1),text:()=>fill(z.s),opts:z.o.map(o=>{const g=v(o.p)||0,l=fill(o.l,1),d=fill(o.d,1);return{label:l,cost:g?()=>peKost(g):undefined,desc:()=>d,fx:()=>{const m=o.f(p,c);peFrisch();return m;}};})};}
 // Bild: das gemalte Bild des Kulturraums, sonst wie bei den Wünschen

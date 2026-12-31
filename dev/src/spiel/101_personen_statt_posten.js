@@ -179,7 +179,7 @@ function peAntwort(p,sz,art){const o=p.obj,q=o.pe,f=S.player;q.last=art;q.nx=S.t
     else{peWelt(p,PE_EFF[sz.key]);if(sz.k==='w'){if(sz.key==='kommando'&&p.rolle==='gen')genXP(p.ort,150);else if(sz.key==='kommando')peWelt(p,[['mann',4]]);if(sz.key==='heirat'&&p.rolle==='fam'&&!o.sp&&!o.bet)try{dynWed(f,o,null);}catch(e){}Object.assign(q,peWunsch(p,q.w));}else q.mz=S.turn+25;}
     m=`${p.n} steht treu zu dir.`;}
   else if(art==='ver'){q.vt++;peLoy(p,-5);peMerk(p,'Du hast {ihn} warten lassen.',-1);if(q.vt>=2){peRival(p);q.nx=S.turn+10;m=`${p.n} fragt kein drittes Mal.`;}else{if(q.st==='treu')q.st='';q.nx=S.turn+PE_ABSTAND;m=`${p.n} wartet.`;}}
-  else{if(q.st==='treu')q.st='';q.vt=0;q.kr=(q.kr||0)+.5;peLoy(p,-15);if(G)peMerk(p,G[1],-1);if(sz.k==='w')peSaat('w_nein',17,{id:q.id});peWelt(p,[['order',-.5,6]]);if(sz.k==='p')o.amb=Math.min(100,(o.amb||0)+5);else if(sz.k==='w'){if(sz.key==='rache')peWelt(p,[['rel',5]]);Object.assign(q,peWunsch(p,q.w));}if(q.kr>=2)peRival(p);m=`${p.n} nimmt es zur Kenntnis.`;}
+  else{if(q.st==='treu')q.st='';q.vt=0;q.kr=(q.kr||0)+.75;peLoy(p,-15);if(G)peMerk(p,G[1],-1);if(sz.k==='w')peSaat('w_nein',17,{id:q.id});peWelt(p,[['order',-.5,6]]);if(sz.k==='p')o.amb=Math.min(100,(o.amb||0)+5);else if(sz.k==='w'){if(sz.key==='rache')peWelt(p,[['rel',5]]);Object.assign(q,peWunsch(p,q.w));}if(q.kr>=1.5)peRival(p);m=`${p.n} nimmt es zur Kenntnis.`;}
   peFrisch();return m;}
 function peFolge(p,sz){const q=p.obj.pe,o=p.obj,er=s=>peV(o,s),L={};const dz=(...x)=>x.filter(Boolean).join('. ')+'.';
   if(sz.k==='e')return{erf:dz('Ordnung +1 für 10 Runden',peZiel(p),'Ein Satz im Buch des Reiches'),ver:er('{Er} bleibt und fragt später wieder.'),abl:er('{Er} dient weiter, aber gekränkt.')};
@@ -205,7 +205,7 @@ function pePlan(){const P=peS();if(P.q&&(P.q.ohne||peFinde(P.q.id)))return;P.q=n
   const L=peListe().filter(p=>!(p.obj.pe.ab)&&p.obj.pe.nx<=S.turn&&!(p.rolle==='gen'&&p.obj.pw!=null)),ernst=L.some(p=>p.obj.pe.st==='rival'),wart=L.some(p=>p.obj.pe.vt),ehrt=L.some(p=>p.obj.pe.st==='treu'&&(S.turn-p.obj.pe.seit>=30||p.obj.pe.a>=58));
   // Verbitterte zuerst, dann was wiederkehrt, dann wer schon einmal wartet, dann neue Geschichten; jede dritte Entscheidung bleibt ein Wunsch
   const g=ernst?null:peGWahl()||(!ehrt&&!wart&&(P.nw||0)%3!==2||!L.length?peGNeu():null);if(g){P.q={id:g.p?g.p.obj.pe.id:null,sz:g.z.id,c:g.c,ohne:g.p?0:1,neu:g.z.folge?0:1};return;}if(!L.length)return;
-  const rang=p=>{const q=p.obj.pe;return q.st==='rival'?0:q.st==='treu'&&(S.turn-q.seit>=30||q.a>=58)?1:q.vt?1.5:2;};L.sort((a,b)=>rang(a)-rang(b)||(a.obj.pe.z||0)-(b.obj.pe.z||0)||peHex(a.n+S.turn)-peHex(b.n+S.turn));
+  const rang=p=>{const q=p.obj.pe;return q.st==='rival'?0:q.st==='treu'&&(S.turn-q.seit>=30||q.a>=58)?1:q.vt?1.5:q.kr?1.7:2;}/* Gekränkte melden sich eher wieder */;L.sort((a,b)=>rang(a)-rang(b)||(a.obj.pe.z||0)-(b.obj.pe.z||0)||peHex(a.n+S.turn)-peHex(b.n+S.turn));
   for(const p of L){const q=p.obj.pe,r=rang(p);let sz=null;if(r===0)sz=peSzene(p,'r');else if(r===1)sz=peSzene(p,'e');
     if(!sz){if(q.w==='rache'&&!(q.x&&alive(q.x)&&provsOf(q.x).length))Object.assign(q,peWunsch(p,'rache'));const K=q.k%2&&peMakelAn(q)?['m','w']:['w','m'];for(const k of K){if(k==='m'&&!peMakelAn(q))continue;sz=peSzene(p,k,k==='w'?q.w:q.m);if(sz)break;}}
     if(sz){P.q={id:q.id,sz:sz.id};return;}}}

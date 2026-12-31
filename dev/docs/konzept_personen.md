@@ -19,7 +19,7 @@ Höchstens sechs Leute, die man kennt, höchstens eine Entscheidung alle zehn Ru
 4. **Takt:** eine Entscheidung je zehn Runden, gemeinsam mit den Ereignisketten. Vorrang: Verbitterte, dann was wiederkehrt, dann wer schon wartet, dann neue Geschichten; jede dritte neue Entscheidung ist ein Wunsch.
 5. **Wiederkehr:** `peSaat(id, Runden, Kontext)` legt die Folge 13 bis 25 Runden später an, als Szene (`PE_G`, `folge`) oder als kurze Nachricht ohne Fenster (`PE_ECHO`, höchstens alle vier Runden).
 6. **Treue in Worten:** `peNaehe`, `peVerhalten`, `peWorte`. Keine Treuezahl mehr am Hof, beim Statthalter, beim Feldherrn und bei der Familie (freies Spiel).
-7. **Untergang mit Ansage:** verbittert nach zwei Kränkungen oder zweimal Vertrösten. Erstes Vorzeichen sofort, zweites frühestens nach sechs Runden und erst nach einer Aussprache (oder 16 Runden), Bruch frühestens fünf Runden danach. Was mitgeht, begrenzt wie bisher `pk2Room`.
+7. **Untergang mit Ansage:** verbittert nach zwei Absagen oder Kränkungen oder zweimal Vertrösten; Gekränkte melden sich eher wieder. Erstes Vorzeichen sofort, zweites frühestens nach sechs Runden und erst nach einer Aussprache (oder 16 Runden), Bruch frühestens fünf Runden danach. Was mitgeht, begrenzt wie bisher `pk2Room`.
 8. **Abschied:** kurze Würdigung im Buch und in den Meldungen, zwölf Runden ein Platz am Hof. 15 bis 21 Runden später steht der Sohn am Tor.
 9. **Kein Text zweimal in 40 Runden** (`S.pe.used`, `S.pe.ts`).
 
