@@ -218,8 +218,8 @@ function dipEvents(p){const q=[];if(S.mp||!alive(p))return q;const Q=(S.dipQ||[]
     if(x.k==='form'&&C&&C.t===p){const T=threatOf(p);q.push({E:{id:'koal_form',img:'ev_thronwarnung',eb:'Koalition',title:()=>`Koalition gegen ${NF(p)}`,
       text:()=>`${C.m.map(NF).join(', ')} fürchten deine Macht und schließen sich zusammen. Bedrohung ${T.v}: ${T.p.filter(y=>y[1]).map(y=>y[0]+' '+y[1]).join(', ')}. Greifst du ein Mitglied an, stehen ihm alle anderen bei. Die Koalition löst sich auf, wenn deine Bedrohung länger unter ${COAL_OFF} liegt, spätestens nach ${COAL_MAX} Runden. Die Übersicht findest du oben in der Hinweisleiste.`,
       opts:[{label:'Verstanden',desc:()=>'Einzelne Mitglieder lassen sich in der Diplomatie mit Gold herauslösen.',fx:()=>{}}]},ctx:{}});}
-    else if(x.k==='invite'&&C&&C.t!==p&&!C.m.includes(p)&&alive(C.t)){q.push({E:{id:'koal_inv',img:'ev_heerfolge',eb:'Koalition',title:()=>`Einladung in die Koalition gegen ${NF(C.t)}`,
-      text:()=>`${C.m.map(NF).join(', ')} bitten dich, ihrem Bund gegen ${NF(C.t)} beizutreten. Mitglieder stehen einander bei, wenn ${NF(C.t)} eines von ihnen angreift.`,
+    else if(x.k==='invite'&&C&&C.t!==p&&!C.m.includes(p)&&alive(C.t)&&!q.some(y=>y.E.id==='koal_inv')){q.push({E:{id:'koal_inv',img:'ev_heerfolge',eb:'Koalition',title:()=>`Einladung in die Koalition gegen ${NF(C.t)}`,
+      text:()=>`${C.m.map(NF).join(', ')} bitten dich, ihrem Bund gegen ${NF(C.t)} beizutreten. Mitglieder stehen einander bei, wenn ${NF(C.t)} eines von ihnen ${MZ_N.has(NF(C.t))?'angreifen':'angreift'}.`,
       opts:[{label:'Beitreten',desc:()=>`Beziehung zu den Mitgliedern +5 sofort und +15 solange der Bund hält, zu ${NF(C.t)} −10 sofort und −20 solange der Bund hält.`,fx:()=>{if(S.coal!==C)return;C.m.push(p);for(const c of C.m)if(c!==p)relAdd(p,c,(5),'Koalition beigetreten');relAdd(p,C.t,-(10),'Koalition beigetreten');addLog(`Du trittst der Koalition gegen ${NF(C.t)} bei.`,true,'info');}},
             {label:'Ablehnen',desc:()=>'Beziehung zu den Mitgliedern −5.',fx:()=>{for(const c of C.m)relAdd(p,c,-(5),'Koalition abgelehnt');}}]},ctx:{}});}
     else if(x.k==='erofrei')eroEreignis(x,p,q);

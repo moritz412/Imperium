@@ -51,7 +51,7 @@ function mapGate(soft){if(GATE||typeof document==='undefined')return;const L=$('
     setTimeout(step,150);};
   setTimeout(step,150);}
 function loadGame(s,noMp){try{if(KIT_ON&&s&&s.epoch!=null)loadKit(s.epoch);}catch(e){}try{const sw=!$('#start').hidden||GATE_E!==(s&&s.epoch);GATE_E=s&&s.epoch;if(sw&&s)mapGate(false);}catch(e){}try{if(s&&s.scen&&s.scen.id)NARR.pre(s.scen.id);}catch(e){}pkPreload();try{const Z=s&&s.scen;if(Z&&Z.res==='win'&&Z.rank&&Z.id){const W=JSON.parse(localStorage.getItem('imperium.scenWins')||'{}')||{};if(!W[Z.id]||WRANK.indexOf(Z.rank)>WRANK.indexOf(W[Z.id])){W[Z.id]=Z.rank;localStorage.setItem('imperium.scenWins',JSON.stringify(W));setTimeout(()=>{try{winsSync();}catch(e){}},500);}}}catch(e){}
-  S=s;try{wikMigrate();}catch(e){console.warn('Wikinger-Umrechnung',e);}try{contsApply();}catch(e){COFF=null;}try{applyUiTheme();}catch(e){}try{houseFix();spaetantikHeilen();}catch(e){console.warn('Häuser',e);}mpUncover();if(!noMp)MPWAIT=null;UI.sel=null;UI.army=null;UI.mode='idle';closeModal();catchUpSpawns();
+  S=s;try{wikMigrate();}catch(e){console.warn('Wikinger-Umrechnung',e);}try{contsApply();}catch(e){COFF=null;}try{applyUiTheme();}catch(e){}try{houseFix();spaetantikHeilen();mittelalterHeilen();}catch(e){console.warn('Häuser',e);}mpUncover();if(!noMp)MPWAIT=null;UI.sel=null;UI.army=null;UI.mode='idle';closeModal();catchUpSpawns();
   refreshAdj();for(const f of PLAYABLE)applyPeople(f);applyEpochLook();
   $('#start').hidden=true;$('#top').hidden=false;$('#sheet').hidden=false;
   refreshOwnership();refresh();
