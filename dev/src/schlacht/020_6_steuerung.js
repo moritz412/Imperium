@@ -13,10 +13,11 @@ function sturmBlick(){
   for(let d=GROSSE?138:112;d<=252;d+=7){dist=d;let a=-140,b=60;for(let i=0;i<14;i++){ziel.z=(a+b)/2;camSetzen();if(hinten())a=ziel.z;else b=ziel.z;}
     ziel.z=a;camSetzen();if(bild(q.x,q.z,13).y<=oben&&E.every(u=>Math.abs(bild(u.cx,u.cz,0).x)<.9))break;}
 }
+/* (31.12.: Die Obergrenze ist nötig – camSetzen klemmt dist, sonst fror das Spiel ein, wenn der Blick schon weit zurück stand.) */
 /* Startblick sonst (Feld, Verteidigung): so weit zurück, dass auch die Flügel im Bild stehen (30.12.: die Reiterei stand links außerhalb) */
 function heerBlick(){
   if(WA||HINT||HUNS)return;const E=U.filter(u=>!u.side&&!u.art&&u.state!=='wartet'),v=new THREE.Vector3();if(!E.length)return;
-  for(const d0=dist;dist<d0+48;dist+=4){camSetzen();if(E.every(u=>{v.set(u.cx,H(u.cx,u.cz),u.cz).project(camera);return Math.abs(v.x)<.94&&v.y>-(1-300/innerHeight);}))break;}
+  for(const bis=Math.min(dist+48,GROSSE?380:300);dist<bis;dist+=4){camSetzen();if(E.every(u=>{v.set(u.cx,H(u.cx,u.cz),u.cz).project(camera);return Math.abs(v.x)<.94&&v.y>-(1-300/innerHeight);}))break;}
   camSetzen();
 }
 function camSetzen(){
@@ -169,6 +170,7 @@ function tippen(px,py){
   const zg=(phase==='aufstellung'||phase==='schlacht')&&zeichenBei(px,py);if(zg){gruppeWaehlen(zg.grp);return;}   // Tipp auf das Gruppenzeichen an der Standarte: ganze Gruppe
   const u=einheitBei(_g.x,_g.z,7);
   if(phase==='aufstellung'){
+    if(fwTipp(_g.x,_g.z))return;
     if(u&&u.side===0)select(u.i);
     else if(sel>=0&&!u){ordnungZu();verbandStellen(versatz_(selListe(),U[sel]),_g.x,_g.z);hilfeGetan(2);}
     else if(GER&&!u)GER.frei=null;
