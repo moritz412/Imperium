@@ -1,0 +1,14 @@
+
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+ 
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files:  25%|██▌       | 1/4 [00:00<00:00,  9.14it/s]Fetching 4 files: 100%|██████████| 4/4 [00:03<00:00,  1.20it/s]Fetching 4 files: 100%|██████████| 4/4 [00:03<00:00,  1.20it/s]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+q5_r5a_s11 4.8 s Audio in 27 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+q5_r5a_s12 6.08 s Audio in 34 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+q5_r5b_s21 2.4 s Audio in 14 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+q5_r5b_s22 1.84 s Audio in 11 s
