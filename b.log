@@ -1,0 +1,3 @@
+ERG lager:palisade n=36 angreifer_siegt=17 abgewiesen=19 offen=0 quote=47% (Verteidiger Seite1: 9/18, Seite0: 8/18) seite0_siegt=19 rest_angr=15 rest_vert=20 sek=377 stuecke=0 breschen=5 rechenzeit=275s
+ERG lager:asien n=36 angreifer_siegt=20 abgewiesen=15 offen=1 quote=56% (Verteidiger Seite1: 12/18, Seite0: 8/18) seite0_siegt=22 rest_angr=18 rest_vert=17 sek=419 stuecke=0 breschen=7 rechenzeit=313s
+ENDE 0 nach 598 s
