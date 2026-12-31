@@ -131,6 +131,7 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
   3. Schützen halten gegen Speerträger viel zu lange stand, Drücken dauert allgemein zu lange (Moralwerte MV_* in 014).
   4. Wetter in der Freien Schlacht: normal → Schnee → normal lässt den Schnee liegen (098_freie_schlacht, `freiGel`).
 - **v535 (erledigt):** Voelkerwanderung im Reich, erster Teil
+- **v535 (erledigt):** Voelkerwanderung im Reich und Balance
 - **v534 (erledigt):** Voelkerwanderung in der Schlacht, Frankreich und England im Mittelalter (freng_t)
 - **v533 (erledigt):** Grossmaechte, Thronfolge in Republiken
 - **v532 (erledigt):** Lageroptik, Tuerme, Mauerkampf und Enge (enge_t, lager_wand_t, turm_t)
