@@ -333,6 +333,17 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
   <symbol id="sy-wurfspeer" viewBox="0 0 64 64"><circle cx="24" cy="40" r="14"/><circle cx="24" cy="40" r="4"/><path d="M12 58L56 8M56 8l-9 1M56 8l-2 9"/></symbol>
   <symbol id="sy-speer" viewBox="0 0 64 64"><path d="M32 3v58M32 3l-6 11h12z"/><circle cx="32" cy="42" r="14"/><circle cx="32" cy="42" r="3.5"/></symbol>
   <symbol id="sy-schleuder" viewBox="0 0 64 64"><path d="M14 54C6 38 14 18 34 14"/><path d="M14 54c8-2 16-8 20-18"/><circle cx="46" cy="16" r="7"/><path d="M34 14l6 0M52 8l6-3M54 22l6 2"/></symbol><symbol id="sy-bogen" viewBox="0 0 24 24"><path d="M7 3c7 3 7 15 0 18" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 3v18" stroke="currentColor" stroke-width="1"/><path d="M4 12h15M16 9l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+<!-- Waffen der Pulverzeit (31.12.) -->
+  <symbol id="sy-muskete" viewBox="0 0 64 64"><path d="M6 54L15 43L27 39L24 47L13 60Z"/><path d="M24 42L56 8M29 45L53 19M56 8l4 4M27 37l-3-6 5 1"/></symbol>
+  <symbol id="sy-bajonett" viewBox="0 0 64 64"><path d="M32 3l8 19-4 19h-8l-4-19zM32 12v27M23 41h18v8H23zM28 49v13M36 49v13"/></symbol>
+  <symbol id="sy-buechse" viewBox="0 0 64 64"><circle cx="21" cy="22" r="11"/><path d="M32 22h9l10-9v19l-10-8M7 58l9-10 9 1 33-18M14 61l8-9"/></symbol>
+  <symbol id="sy-lorbeer" viewBox="0 0 64 64"><path d="M22 56C9 49 6 30 14 12M42 56c13-7 16-26 8-44M14 14l9 3M10 27l10 2M11 41l10-2M50 14l-9 3M54 27l-10 2M53 41l-10-2"/><path d="M19 50l7-9 8-2-2 6-8 10zM27 40L44 9M32 43l9-16M44 9l4 3"/></symbol>
+  <symbol id="sy-karabiner" viewBox="0 0 64 64"><path d="M6 50l9-9 9 1-9 14zM20 42L48 14l4 4M58 56C38 50 22 34 9 10M45 59l12-13M54 56l6 6"/></symbol>
+  <symbol id="sy-kuerass" viewBox="0 0 64 64"><path d="M18 9c7 8 21 8 28 0l10 11c-6 8-4 19-7 31L32 60 15 51C12 39 14 28 8 20zM32 18v40M17 46l15 6 15-6"/></symbol>
+  <symbol id="sy-saebel" viewBox="0 0 64 64"><path d="M55 5C56 31 40 49 15 54M55 5C46 29 33 41 12 45M9 39l13 19M14 50L6 59"/></symbol>
+  <symbol id="sy-lanze" viewBox="0 0 64 64"><path d="M8 60L56 4M56 4l-3 11M56 4l-11 4M47 15L16 13l10 10-8 9 17-1"/></symbol>
+  <symbol id="sy-kanone" viewBox="0 0 64 64"><circle cx="25" cy="43" r="14"/><circle cx="25" cy="43" r="3"/><path d="M25 29v28M11 43h28M17 28l37-17 5 10-21 14M25 43L4 59"/></symbol>
+  <symbol id="sy-haubitze" viewBox="0 0 64 64"><circle cx="23" cy="47" r="12"/><circle cx="23" cy="47" r="3"/><path d="M16 36l13-18 14 9-11 14M23 47L4 60M34 13c9-11 21-7 24 9M58 22l-7-5M58 22l3-8"/></symbol>
 <!-- Gruppenzeichen (28.12.): vier Bronzeformen mit Zahl -->
   <linearGradient id="gzG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dc9c"/><stop offset=".5" stop-color="#c8994f"/><stop offset="1" stop-color="#7d5524"/></linearGradient>
   <symbol id="gz0" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="url(#gzG)" stroke="#1d1206" stroke-width="2"/><path d="M16 10v12M12.500 10h7M12.500 22h7" fill="none" stroke="#241606" stroke-width="2.600"/></symbol>
@@ -370,6 +381,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
   <button class="plak" id="bForm"><i><img alt=""></i><span><b>Eng</b><small></small></span></button>
   <button class="plak" id="bRicht"><i><img alt=""></i><span><b>Drehen</b><small></small></span></button>
   <button class="plak" id="bFaeh"><i><img alt=""></i><span><b>Fähigkeit</b><small></small></span></button>
+  <button class="plak" id="bKarree" hidden><i><img alt=""></i><span><b>Karree</b><small></small></span></button>
   <button class="plak" id="bPlaenk"><i><img alt=""></i><span><b>Plänkeln</b><small></small></span></button>
   <button class="plak" id="bLoesen" hidden><i><img alt=""></i><span><b>Lösen</b><small></small></span></button>
   <button class="plak" id="bGrafik"><i><img alt=""></i><span><b>Grafik</b><small></small></span></button>
@@ -542,7 +554,7 @@ const FAEH_TEXT={
   schildwall:'Schildwall: die Einheit steht Schild an Schild und läuft nicht.',
   salve:'Salve: einmal je Schlacht Speer oder Muskete auf die nächste Einheit (Speer 32 m, Muskete 55 m, nicht im Nahkampf).'};
 const SALVE_F={typ:'speer',schildW:.9,reich:32,nachl:[.6,1.8],vorrat:1,schaden:1.3,moral:.4,clip:'speerwurf',wurfT:.55,v:24,weich:0,rueck:0};
-const SALVE_K={typ:'kugel',reich:58,nachl:[.4,1.4],vorrat:1,schaden:2.4,moral:.9,clip:'bogen',wurfT:.735,v:190,weich:0,rueck:0,streu:1.1,schildW:.12},salveF=u=>PULVER_PAK[u.def.pakId]?SALVE_K:SALVE_F;
+const SALVE_K={typ:'kugel',reich:58,nachl:[.4,1.4],vorrat:1,schaden:2.4,moral:.9,clip:'bogen',wurfT:.735,v:190,weich:0,rueck:0,streu:1.1,schildW:.12},salveF=u=>PULVER_PAK[u.def.pakId]?SALVE_K:SALVE_F;   // SALVE_K: Musketen unter Ausrüstung der Frühen Neuzeit
 const ECHT_RANG=[{n:'Rekruten',b:0,m:0},{n:'Erprobt',b:.05,m:5},{n:'Veteranen',b:.1,m:10},{n:'Elite',b:.15,m:15},{n:'Legendär',b:.2,m:25}];   // wie RANKS der Kampagne
 const STUFE_NAME=['einfach','verbessert','beste'];
 const r1=x=>Math.round(x*10)/10;
@@ -685,7 +697,8 @@ function schlachtEinheit(e){
   const f=[];
   if(art){f.push(ue>=3?'Geschütze: größte Reichweite, lange Nachladezeit, die Vollkugel reißt ganze Reihen':'Geschütze: größte Reichweite, lange Nachladezeit, durchschlagender Bolzen');f.push('Sehr langsam; die Bedienung wehrt sich im Nahkampf kaum');}
   else if(fern)f.push(fern.typ==='stein'?'Schleuderer: große Reichweite':fern.typ==='pfeil'?'Bogenschützen: größte Reichweite':fern.typ==='kugel'?'Musketen: schwere Treffer, langsam zu laden, Schilde helfen kaum':'Wurfspeere: kurze Reichweite');
-  else if(PULVER_PAK[pak]&&!reit)f.push('Eine Salve aus nächster Nähe, dann das Bajonett');
+  else if(PULVER_PAK[pak]&&!reit)f.push(ue>=3?'Musketen: feuern von selbst; Feuer halten und als Salve aus der Nähe entladen':'Eine Salve aus nächster Nähe, dann das Bajonett');
+  else if(ue>=3&&reit&&/dragoner/.test(pid))f.push('Karabiner: schießen im Stehen aus dem Sattel');
   if(B.skirm)f.push('Plänkeln: weicht dem Nahkampf aus');else if(rolle==='missile')f.push('Plänkeln (Fernkämpfer weichen aus)');
   if(B.pike)f.push('Pike: Abwehr ×1,5 gegen Ansturm von vorn');
   if(B.brecher)f.push('Zweihänder: gegen Piken Angriff ×1,6 und Abwehr ×1,5');
@@ -696,6 +709,8 @@ function schlachtEinheit(e){
   if(reit&&fern&&!wagen)f.push(fern.typ==='pfeil'?'Pfeile vom Pferd'+(B.skirm?': weicht früh aus':''):'Wurfspeere vom Pferd: weicht früh aus');
   if(werte.ans>=1.6&&!reit)f.push('Wuchtiger Ansturm');
   if(spd>1.05)f.push('Schnell');else if(spd<.95)f.push('Langsam');
+  werte.sym=waffenSym(ue,pid,pak,rolle,reit,art,geraet)||werte.sym;
+  muskeWerte(werte,ue,pid,pak,rolle,reit,art);
   const mann=e.mann!=null?e.mann|0:Math.round(R0.men*(M.men||1));
   const bild=e.bildUrl?{typ:'url',url:e.bildUrl}:e.kultur==='indigen'&&!(P.sheet>=0)?{typ:'wappen'}:P.sheet>=0?{typ:'sheet',sheet:P.sheet}:art&&D.profile[ue<3?'torsion':'feldkan'].sheet>=0?{typ:'sheet',sheet:D.profile[ue<3?'torsion':'feldkan'].sheet}:{typ:'ui',key:'u_e'+ue+'_'+rolle};
   return{id:pid,name:P.n+(tier?' (Veteranen)':''),rolle,epoche:ep,ausruestungEpoche:ue,kit:P.kit,paket:pak,paketGenau:genau,reittier:ele?'E_elefant':kamel?'K_kamel':null,
@@ -1284,7 +1299,7 @@ function formSpaet(K,r){
   return K.speer&&ep<4&&!/^U1_/.test(p)?'speer':'';   // Amerika: Einzelkampf, keine Ordnung (gemessen: ein Bonus machte es zu stark)
 }
 const formGrund=(K,r,gat)=>(r.epoche|0)>=FORM_EPOCHEN?formSpaet(K,r):K.reit||K.ele||K.art?'':K.sar?'sar':gat==='hoplit'?'hoplit':gat==='wild'&&!K.fern?'frei':'';
-const formName=u=>u.fa==='schildkroete'?(u.ant?'kroete':'kroete_alt'):u.fa==='keil'?(u.ant&&!u.reit?'keil':u.reit&&u.ein.epoche===2?'rkeil':'keil_alt'):u.fa==='schildwall'?(!u.ant?(u.def.speer?'speerwall':'wand_alt'):u.fo==='sar'?'sar':u.fo==='hoplit'?'hoplit_wall':'wand'):u.qU===u.i?'ring':u.fo;
+const formName=u=>u.fa==='karree'?'karree':u.fa==='schildkroete'?(u.ant?'kroete':'kroete_alt'):u.fa==='keil'?(u.ant&&!u.reit?'keil':u.reit&&u.ein.epoche===2?'rkeil':'keil_alt'):u.fa==='schildwall'?(!u.ant?(u.def.speer?'speerwall':'wand_alt'):u.fo==='sar'?'sar':u.fo==='hoplit'?'hoplit_wall':'wand'):u.qU===u.i?'ring':u.fo;
 const formW=u=>FORM[formName(u)]||FORM_LEER;
 /* Keil zu Fuß beim Zusammenprall: eine dünne Linie oder ein Schildwall bricht in der Mitte auf, an tiefen Reihen und Speeren bleibt er stecken */
 function formBruch(u,F){
@@ -1344,6 +1359,36 @@ function formFlankeSagen(u){
   if(formGesagt||REG||u.fo!=='sar'&&u.fo!=='hoplit')return;formGesagt=true;
   if(OPT.tipp&&OPT.tipp('flanke',u))return;
   if(!OPT.onEnde)hinweis(u.side===0?u.name+' wird in der Flanke getroffen – dort ist die Phalanx schwach.':'Flanke! Die feindliche Phalanx ist dort schwach.');
+}
+/* ---- Waffen der Pulverzeit (31.12., Befund dev/docs/befund_napoleon_schlacht.md): Zeichen und Verhalten gehen nach der Waffe, nicht nach der alten Rolle (Speer, Schwert, Bogen). ----
+   Gilt ab Ausrüstung der Frühen Neuzeit (ue>=3). Echte Speere, Säbel und Bögen behalten ihr Zeichen. */
+function waffenSym(ue,pid,pak,rolle,reit,art,geraet){
+  if(ue<3)return null;
+  if(art)return geraet==='haubitze'?'haubitze':/kanone|bombarde/.test(geraet||'')?'kanone':null;
+  if(reit){
+    if(/dragoner/.test(pid))return'karabiner';
+    if(/kuerass|graureiter/.test(pid)||pak==='N2_kuerass'||pak==='N2_graureiter')return'kuerass';
+    if(/ulan/.test(pid)||pak==='N1_fluegelhusar')return'lanze';
+    return/^(N1_reiter|N2_reiter|N2_husar)$/.test(pak)?'saebel':null;
+  }
+  if(!PULVER_PAK[pak])return null;
+  if(pid==='garde')return'lorbeer';
+  if(pak==='N2_grenadier')return'bajonett';
+  return pak==='N2_jaeger'||pak==='N2_guerilla'?'buechse':'muskete';
+}
+/* Feuer für alle Musketen (31.12.). Schützen (Rolle missile) haben ihr Fernfeuer schon; Fußvolk, das vorher nur eine Salve hatte, und Dragoner bekommen `muske`:
+   dieselbe Muskete, sie bleiben aber Nahkampftruppen (Bewegung, Sturm, Reserve wie bisher). Linie = Feuer, Grenadiere = Sturm (kürzer, schwächer), Jäger = Abstand (schon Schützen). */
+const ABGL_NZ={moral:1.17,spdef:.86,grenatk:.9,nachlKanone:1.45};   // Abgleich Napoleonzeit (napo_mess.js): Feuer bricht den Mut eher, als dass es tötet · Füsiliere und Grenadiere etwas schwächer im Handgemenge · Geschütze laden länger
+const MUSKE={linie:{reich:1,schaden:.7},sturm:{reich:.72,schaden:.7},reiter:{reich:.65,schaden:.75,vorrat:10},nah:45,voll:.3};   // nah: auf diese Entfernung streut die Muskete wie früher, näher weniger, ferner mehr
+function muskeWerte(werte,ue,pid,pak,rolle,reit,art){
+  if(ue<3)return;
+  if(art){if(ue>=4&&werte.fern&&werte.fern.typ==='kanone')werte.fern.nachl=werte.fern.nachl.map(x=>x*ABGL_NZ.nachlKanone);return;}
+  if(ue>=4&&!reit&&PULVER_PAK[pak]){if(rolle==='spear')werte.def*=ABGL_NZ.spdef;if(pak==='N2_grenadier'&&pid!=='garde')werte.atk*=ABGL_NZ.grenatk;}
+  const K=ECHT_FERN.kugel;
+  if(werte.fern){if(ue>=4&&werte.fern.typ==='kugel'){werte.fern.nah=MUSKE.nah;werte.fern.voll=MUSKE.voll;werte.fern.moral=ABGL_NZ.moral;}return;}
+  if(reit?!/dragoner/.test(pid):rolle==='missile'||!PULVER_PAK[pak])return;
+  const M=reit?MUSKE.reiter:pak==='N2_grenadier'&&pid!=='garde'?MUSKE.sturm:MUSKE.linie;
+  werte.muske=Object.assign({},K,{reich:K.reich*M.reich,schaden:K.schaden*M.schaden,vorrat:M.vorrat||K.vorrat},ue>=4?{nah:MUSKE.nah,voll:MUSKE.voll,moral:ABGL_NZ.moral}:null,reit?{clip:'bogen_reiter'}:null);
 }
 /* Fotografierte Oberflächen der antiken Stadt (28.12.): zehn Materialien, alle CC0 (ambientCG, Poly Haven; Liste in
    dev/docs/lizenzen_texturen.md). Ersetzt die gerechneten Schichten im Stapel von HAUS; Geometrie und Material bleiben gleich,
@@ -1880,7 +1925,7 @@ const NACHT_TEXT=()=>NACHT.von===0?'Nacht: Der Feind schläft noch. Triff ihn, b
 function wetterWerte(w){   // Kopie der Einheitenwerte mit Wettereinfluss (Tempo, Reichweite)
   if(WTEMPO===1&&WREICH===1)return w;
   const o=Object.assign({},w);if(WTEMPO!==1){o.walk=w.walk*WTEMPO;o.run=w.run*WTEMPO;}
-  if(WREICH!==1&&w.fern)o.fern=Object.assign({},w.fern,{reich:w.fern.reich*WREICH});return o;
+  if(WREICH!==1&&w.fern)o.fern=Object.assign({},w.fern,{reich:w.fern.reich*WREICH});if(WREICH!==1&&w.muske)o.muske=Object.assign({},w.muske,{reich:w.muske.reich*WREICH});return o;
 }
 const GEL=OPT.gelaende||null,GKL=GEL&&GEL.klima||'mittelmeer',GTYP=GEL&&GEL.typ||'plain',GSAAT=GEL?((GEL.saat|0)>>>0):0;
 const KV=({mittelmeer:{b:1,olive:1,busch:1,stein:1,gras:1},steppe:{b:.3,olive:.2,busch:.55,stein:.8,gras:.8},wueste:{b:.04,olive:0,busch:.1,stein:2.4,gras:.12},
@@ -5285,7 +5330,7 @@ function einheitenAnlegen(){
       wpK:-1,wpS:0,stX:0,stZ:0,feindD:999,sarT:0,fx:0,fz:(side===0?-1:1),fAng:0,fled:0,flank:1,pr:0,loose:0,startX:r.x,startZ:r.z,
       mx:r.x,mz:r.z,sn:np,ax:0,az:0,an:0,nF:0,fatS:0,nL:np,cnt:new Int16Array(NU),
       lebend:np,kaempfend:0,muede:0,hoehe:0,kessel:false,kesZ:0,kesT:0,qU:-1,qR:-1,zaeh:WA?1:Math.max(.5,(r.tag==='gen'?.65:1)*(1-.07*(r.rang||0))*(1-Math.max(0,r.werte.mor-72)*.012)),dAcc:0,linie:!K.reit&&!K.ele&&!K.art,leicht:!WA&&r.rolle==='missile'&&(r.epoche|0)<3,lnN:0,nahE:-1,lueck:2,ringT:0,ringZ:(16+Math.random()*10)*ZK,pauseT:0,stoss:false,wendT:0,
-      mkt:MKT?MKT[Math.max(0,Math.min(4,r.epoche|0))]:1,gen:r.tag==='gen',gname:r.fname||'Feldherr',auraW:Math.max(1,Math.min(1.6,r.aura||1)),genId:-1,genAlive:false,genHP0:1,genWund:false,aura:0,m0:K.mor,anfT:0,festT:0,druck:0,kiW:0,reserve:false,fern:K.fern||null,fBef:-1,fZ:-1,plaenk:true,rueck:false,zurueck:false,gedr:0,feuB:0,feuW:0,sperrG:'',sperrT:0,sperrS:false,siT:null,siG:null,stelT:0,beschuss:0,schiessT:0,mun:K.fern?K.fern.vorrat*np:0,munS:0,eng:true,fk:1,gef:0,weichT:0,fa:null,faV:1,faNoRun:false,salveT:0,salveVerbr:false,vers:false,aufT:0};
+      mkt:MKT?MKT[Math.max(0,Math.min(4,r.epoche|0))]:1,gen:r.tag==='gen',gname:r.fname||'Feldherr',auraW:Math.max(1,Math.min(1.6,r.aura||1)),genId:-1,genAlive:false,genHP0:1,genWund:false,aura:0,m0:K.mor,anfT:0,festT:0,druck:0,kiW:0,reserve:false,fern:K.fern||null,muske:K.muske||null,halten:false,fBef:-1,fZ:-1,plaenk:true,rueck:false,zurueck:false,gedr:0,feuB:0,feuW:0,sperrG:'',sperrT:0,sperrS:false,siT:null,siG:null,stelT:0,beschuss:0,schiessT:0,mun:K.fern?K.fern.vorrat*(K.art&&(r.epoche|0)>=3?K.art.guns:np):K.muske?K.muske.vorrat*np:0,munS:0,eng:true,fk:1,gef:0,weichT:0,fa:null,faV:1,faNoRun:false,salveT:0,salveVerbr:false,vers:false,aufT:0};
     if(r.f0!=null)u.f=r.f0;
     if(r.verst){u.state='wartet';u.ank={t:Math.max(0,+r.verst.t||60)*ZK,rand:['links','rechts','ruecken'].includes(r.verst.rand)?r.verst.rand:'hinten',grp:r.verst.grp,heer:r.verst.heer||''};if(u.ank.rand==='ruecken'&&GEL&&GEL.mauer&&GEL.mauer.seite!==u.side)u.ank.rand='rechts';}   // hinter dem Feind steht seine Stadt: von dort kann keine Hilfe kommen, sie umgeht die Stadt und kommt über die Flanke
     U.push(u);formStand(u);   // das Tempo der Grundordnung gilt von Anfang an
@@ -5294,7 +5339,7 @@ function einheitenAnlegen(){
       sKit[id]=KITIX[r.paket];sUnit[id]=i;sTon.fill(-1,id*4,id*4+4);if(!K.ele)tonSetzen(id,u);sSide[id]=side;sSt[id]=r.verst?S_WEG:S_FORM;sAct[id]=0;sSlot[id]=s;u.occ[s]=id;sMov[id]=0;sFoe[id]=-1;sAtt[id]=-1;sTgt[id]=-1;sFace[id]=-1;
       sJit[id]=.88+Math.random()*.24;sJX[id]=(Math.random()-.5)*.5;sJZ[id]=(Math.random()-.5)*.5;sJR[id]=(Math.random()-.5)*.14;
       sOX[id]=sOZ[id]=sNg[id]=sGest[id]=sDreh[id]=0;sUm[id]=sPl[id]=0;sScheu[id]=0;sGT[id]=Math.random()*5;sWild[id]=u.gat==='wild'&&Math.random()<.55?.6+Math.random()*2.2:0;
-      sHP[id]=K.hp;sLeih[id]=0;sZei[id]=0;sSpk[id]=0;sFat[id]=0;sFrei[id]=0;sDelay[id]=0;sCool[id]=K.fern?Math.random()*K.fern.nachl[1]:Math.random()*.8;sAmmo[id]=K.fern?K.fern.vorrat:0;sVar[id]=Math.random()<.5?1:0;sRet[id]=Math.random()*.2;sBackT[id]=Math.random()*2;
+      sHP[id]=K.hp;sLeih[id]=0;sZei[id]=0;sSpk[id]=0;sFat[id]=0;sFrei[id]=0;sDelay[id]=0;sCool[id]=K.fern||K.muske?Math.random()*(K.fern||K.muske).nachl[1]:Math.random()*.8;sAmmo[id]=(K.fern||K.muske||{}).vorrat|0;sVar[id]=Math.random()<.5?1:0;sRet[id]=Math.random()*.2;sBackT[id]=Math.random()*2;
       sPX[id]=NOGOAL;sPZ[id]=0;sVX[id]=sVZ[id]=0;sKX[id]=sKZ[id]=0;sJub[id]=0;sNAtt[id]=0;sFOff[id]=0;sFA[id]=0;sFSp[id]=1;
       sRt[id]=K.reit?1:0;sRad[id]=K.ele?1.6:K.wagen?1.3:K.reit?.75:.375;sCh[id]=0;sRush[id]=0;sImp[id]=0;pT[id]=0;sSd[id]=K.ele?-1:Math.random()<.5?1:-1;pCur[id]=-1;
       sMk[id]=K.reit?u.mk:255;sWA[id*4+3]=0;sPanK[id]=0;sPan[id]=0;sTr[id]=0;sTw[id]=0;sTT[id]=0;sHurt[id]=0;
@@ -5343,6 +5388,7 @@ let _tx=0,_tz=0;
 const ART_ABST=8;   // Abstand der Geschütze (m)
 function slotPos(u,s,id){   // Weltposition des Platzes s -> _tx,_tz ; lockert sich beim Marsch (u.loose 0..1)
   if(u.art){const p=artPlatz(u,s),cs=Math.cos(u.f),sn=Math.sin(u.f),lx=p[0]+sJX[id]*.3,lz=p[1]+sJZ[id]*.3;_tx=u.cx+lx*cs+lz*sn;_tz=u.cz-lx*sn+lz*cs;return;}   // Geschützmannschaft: Richtschütze, Wischer/Kurbler, Träger
+  if(!sPl[id]&&imKarreeBilden(u)){karreeOrt(u,s);const cs=Math.cos(u.f),sn=Math.sin(u.f),lx=_kx+sJX[id]*.2,lz=_kz+sJZ[id]*.2;_tx=u.cx+lx*cs+lz*sn;_tz=u.cz-lx*sn+lz*cs;return;}
   if(WA&&u.wehr){const n=Math.max(1,Math.ceil(u.np/2)),c=s%n,rw=(s/n)|0,ab=Math.min(.86,(u.wehr.lg||14.5)/n);{const l=(c-(n-1)/2)*ab+(rw?.2:0)+sJX[id]*.3,d=.05+rw*.85;_tx=qx(u.wehr,d,l);_tz=qz(u.wehr,d,l);}return;}
   const br=u.br,col=s%br,row=(s/br)|0,L=u.loose;
   if(u.fa==='keil'&&u.reit&&!u.engaged){   // Reiterkeil: einer an der Spitze, jede Reihe einer mehr (29.12.: vorher änderten sich nur die Werte, zu sehen war nichts)
@@ -5882,8 +5928,10 @@ function aufprall(i,f){
   const gf=!WA&&ud.linie&&!ua.ele&&ud.flank<=1&&flankF(ud,ua)<=1&&zR<=0,rr=!WA&&ud.reit&&!ud.ele&&ua.reit&&!ua.ele;   // geschlossene Front: einzelne, die sich gerade zur Seite drehen, stehen trotzdem in der Reihe (28.12.)
   const wd=ua.ele?0:WF(sX[f],sZ[f]);if(wd>.6){zaehler.waldAnsturm=(zaehler.waldAnsturm||0)+1;return;}   // zwischen Bäumen gibt es keinen geschlossenen Ansturm (28.12.)
   const w=(v/8)*WANST*(1-wd)*A.ans*(vorn?1:gf?1.2:hinten?2:1.6)*formK(ud,FD,vorn?0:1,'ross')*(ua.fa!=='keil'?1:(ua.ant?FORM.keil:formW(ua)).ritt?(ua.ant?FORM.keil:formW(ua)).ritt[ud.tief<=3?0:ud.tief>=5?2:1]:1.25);   // Keil: wuchtiger, aber verwundbar · Schildwall: Ansturm von vorn abgeschwächt
-  if(D.speer&&vorn&&stehend){
-    const pw=Math.min(.95,(FD.vorn&&FD.vorn.halt?1-(1-FD.vorn.halt*ud.eben)*(1+sFat[f]):(D.pike?.78:D.pakId==='A7_hoplit'?.66:.52)*(1-.25*sFat[f]))+(ud.fa==='schildwall'?.1:0));
+  const kar=ud.fa==='karree'&&!ua.ele,baj=!WA&&bajonett(ud);
+  if(baj&&!kar&&ua.reit&&!ua.ele)ud.morale-=(vorn?BAJONETT.front:BAJONETT.einbruch)[D.speer?'speer':'sonst']*w;
+  if(kar||(D.speer||baj)&&vorn&&stehend){
+    const pw=kar?KARREE.halt:baj?(D.speer?BAJONETT.halt.speer:BAJONETT.halt.sonst)*(1-.25*sFat[f]):Math.min(.95,(FD.vorn&&FD.vorn.halt?1-(1-FD.vorn.halt*ud.eben)*(1+sFat[f]):(D.pike?.78:D.pakId==='A7_hoplit'?.66:.52)*(1-.25*sFat[f]))+(ud.fa==='schildwall'?.1:0));
     if(Math.random()<pw){   // Speere halten: das Pferd scheut, der Reiter stürzt oder wird getroffen
       zaehler.ansturmAbgewehrt++;
       const ci=setClip(f,C.stoss_speer,sJit[f],true);sAct[f]=A_REAKT;sActT[f]=ci;sFace[f]=i;sKX[f]=sKZ[f]=0;
@@ -5950,7 +5998,7 @@ function sichtStrahl(u,ax,az,v){
   return'';
 }
 function sicht(u,v){   // mit Gedächtnis: 0,5 s je Paar, gestreut
-  if(!SICHT_AN||!u.fern||!FLACH[u.fern.typ])return'';
+  const F_=u.fern||u.muske;if(!SICHT_AN||!F_||!FLACH[F_.typ])return'';
   if(!u.siT){u.siT=new Float32Array(MAXU).fill(-9);u.siG=Array(MAXU).fill('');}
   if(schlachtZ-u.siT[v.i]>.5||schlachtZ<u.siT[v.i]-1){u.siT[v.i]=schlachtZ+Math.random()*.1;u.siG[v.i]=sichtStrahl(u,u.mx,u.mz,v);zaehler.sicht=(zaehler.sicht||0)+1;}
   return u.siG[v.i];
@@ -5973,12 +6021,12 @@ function stellungSuchen(u){   // nur Computer: Ist jedes Ziel in Reichweite verd
   return false;
 }
 function fernZiel(u){   // Ziel-Einheit u.fZ : befohlene, sonst nächste in Reichweite
-  const F=u.def.fern;u.fZ=-1;
+  const F=u.def.fern||u.def.muske;u.fZ=-1;
   if(!F||u.mun<=0||gone(u)||u.state==='flieht'||u.engaged){u.sperrG='';return;}if(LAU&&LAU.an&&u.side===0)return;   // auf der Lauer schießt niemand
   const R=Math.min(F.reich+3,WSICHT);let gr='';
   if(u.fBef>=0){const T=U[u.fBef];if(T.side!==u.side&&!gone(T)&&T.sn>0&&!T.vers){if(Math.hypot(T.mx-u.mx,T.mz-u.mz)<=R){const g=sicht(u,T);if(!g){u.fZ=u.fBef;sperre(u,'');return;}gr=g;}}else u.fBef=-1;}
   let bw=R;
-  for(const v of U){if(v.side===u.side||gone(v)||v.sn<=0||v.vers)continue;
+  for(const v of U){if(v.side===u.side||gone(v)||v.sn<=0||v.vers)continue;if(!imBogen(u,v))continue;
     if(BU&&u.art&&u.side===WA.seite&&!v.art&&SW.sicher(v.cx,v.cz))continue;   // die Geschütze der Burg lassen, wer hinter der Linie „Schussweite der Burg“ steht
     const d=Math.hypot(v.mx-u.mx,v.mz-u.mz)/(1+Math.max(-.12,Math.min(.25,(u.hoehe-v.hoehe)*.02))),w=(KIS[u.side]&&v.ant?d*(formW(v).ziel||1):d)*(BU&&u.side===WA.seite&&v.wA&&v.wA.graben&&!v.wA.graben.voll?NIEDER.ziel:1);if(d<R&&w<bw){const g=sicht(u,v);if(g){if(!gr)gr=g;continue;}bw=w;u.fZ=v.i;}}   // von oben weiter (22.12.)
   sperre(u,u.fZ<0&&!u.wZ?gr:'');
@@ -5989,7 +6037,7 @@ function artSchuetze(u,i){   // Geschütz: nur der erste lebende, nicht fliehend
   return false;
 }
 function wurfStart(i,u){
-  const F=u.def.fern||salveF(u),T=U[u.fZ];
+  const F=feuerArt(u)||salveF(u),T=U[u.fZ];
   if(sVX[i]*sVX[i]+sVZ[i]*sVZ[i]>.25){sCool[i]=.3;return;}   // nur im Stehen
   if(u.wZ){const l_=(Math.random()-.5)*5,tx=qx(u.wZ,-1.2,l_),tz=qz(u.wZ,-1.2,l_);if(Math.hypot(tx-sX[i],tz-sZ[i])>F.reich){sCool[i]=.6;return;}
     sAX[i]=tx;sAZ[i]=tz;sTgt[i]=-1;const dur=setClip(i,C[F.clip],F.feuer?1:sJit[i],true);sAct[i]=A_WURF;sAT[i]=0;sDur[i]=dur;sHitT[i]=dur*F.wurfT;sPh[i]=0;sPer[i]=(F.nachl[0]+Math.random()*(F.nachl[1]-F.nachl[0]))*ZK;artSchuss(u,i,dur*F.wurfT);return;}
@@ -6011,14 +6059,14 @@ function artSchuss(u,i,in_){   // Gerät und Helfer wissen vorher, wann der Schu
   if(u.art.kan)for(let k=1;k<u.art.crew;k++){const id=u.occ[g*u.art.crew+k];if(id>=0&&sSt[id]===S_FORM&&sAct[id]===A_NIX&&!sMov[id]){const d=setClip(id,C.ohren,.8,true);sGest[id]=d;}}   // Hände an die Ohren
 }
 function abwurf(i){   // Geschoss startet: ballistische Bahn, Streuung wächst mit der Entfernung
-  const u=U[sUnit[i]],F=u.def.fern||(u.salveT>0?salveF(u):null);if(!F||sAmmo[i]<=0)return;
+  const u=U[sUnit[i]],F=feuerArt(u);if(!F||sAmmo[i]<=0)return;
   sAmmo[i]--;
   const k=F.typ==='stein'||F.typ==='brocken'?1:0,q=k*GN+gHead[k];gHead[k]=(gHead[k]+1)%GN;gNa[q]=F.naft?1:0;gFT[q]=F;if(!k)gFp[q]=F.feuer?1:0;gSk[q]=F.naft?1.15:F.typ==='brocken'?u.art&&u.art.geraet==='blide'?4.2:2.6:F.typ==='pfeil'?.55:F.typ==='bolzen'?1.6:F.typ==='kugel'?.001:F.typ==='kanone'?.12:1;
   if(gA[q]===1)G.fliegend--;
   const aq=u.art&&u.art.geraet&&u.gun&&u.gun[(sSlot[i]/u.art.crew)|0],am=aq&&ARTG.mund(u.art.geraet),fx=Math.sin(aq?u.f:sR[i]),fz=Math.cos(aq?u.f:sR[i]),ox=aq?aq.x+fx*am[0]:sX[i]+fx*.35,oz=aq?aq.z+fz*am[0]:sZ[i]+fz*.35,oy=aq?H(aq.x,aq.z)+am[1]:H(sX[i],sZ[i])+(WA?sWY[i]:0)+1.65+(sRt[i]?.75:0);
   const d=Math.hypot(sAX[i]-ox,sAZ[i]-oz),blei=F.typ==='kugel'||F.typ==='kanone',T=Math.max(blei?.08:.35,fpFlug(d,F));if(!k)gGl[q]=0;if(blei){pulver(ox,oy,oz,fx,fz,F.typ==='kanone');if(FEU&&F.typ==='kugel')FEU.zuend(ox+fx*3,oz+fz*3,.0006);}   // glimmende Pfropfen
   const blind=WA&&u.art&&F.typ==='brocken'&&!u.wZ&&u.fZ>=0&&!U[u.fZ].wehr&&(BU?BU.trennt(u.mx,u.mz,U[u.fZ].mx,U[u.fZ].mz):wandD(u.mz,u.mx)*wandD(U[u.fZ].mz,U[u.fZ].mx)<0),   // Wurf über die Mauer auf Männer, die niemand sieht: geschätzt, nicht gezielt (28.12.)
-    sg=(STREU0+STREU1*d)*(F.streu||1)*(blind?BLIND:1),a=Math.random()*TAU,r=sg*Math.sqrt(Math.random());
+    sg=(STREU0+STREU1*d)*(F.nah?Math.max(.6,Math.min(1.9,d/F.nah)):1)*(F.streu||1)*(blind?BLIND:1),a=Math.random()*TAU,r=sg*Math.sqrt(Math.random());
   const tx=sAX[i]+Math.cos(a)*r,tz=sAZ[i]+Math.sin(a)*r,ty=H(tx,tz)+.9+(WA&&u.wZ&&u.wZ===WA.towQ?WA.h*.6:WA&&u.fZ>=0&&U[u.fZ].wehr?BU?U[u.fZ].wehr.oben-H(tx,tz):WA.h:0);
   const o3=q*3;gO[o3]=ox;gO[o3+1]=oy;gO[o3+2]=oz;
   gV[o3]=(tx-ox)/T;gV[o3+1]=(ty-oy)/T+.5*GRAV*T;gV[o3+2]=(tz-oz)/T;
@@ -6071,7 +6119,7 @@ function wuchtTreffer(q,F,u0){
     const dx=sX[j]-tx,dz=sZ[j]-tz,d=Math.hypot(dx,dz),al=dx*nx+dz*nz,qu=dx*nz-dz*nx,rj=sRad[j]>1?1:0;
     const k=d<R+rj?1.15-.45*d/R:al>0&&al<L&&Math.abs(qu)<B+rj?.95-.45*al/L:0;if(k<=0||WA&&wandTrennt(tx,tz,sX[j],sZ[j]))continue;M.push([d,j,k,qu]);}
   if(!M.length)return 0;M.sort((a,b)=>a[0]-b[0]);let e=1,n=0;const Ud0=U[sUnit[M[0][1]]];
-  for(const[,j,k,qu]of M){if(e<.3)break;const Ud=U[sUnit[j]];sHP[j]-=F.schaden*DM*WFERN*k*e*(Ud.def.ele?1.5:1)*(Math.random()<.2?.4:1);e*=Ud.def.ele?.4:Ud.def.reit?RE-.12:RE;n++;G.treffer++;zaehler.fernTreffer++;
+  for(const[,j,k,qu]of M){if(e<.3)break;const Ud=U[sUnit[j]];sHP[j]-=F.schaden*DM*WFERN*k*e*(Ud.fa==='karree'?KARREE.kugel:1)*(Ud.def.ele?1.5:1)*(Math.random()<.2?.4:1);e*=Ud.def.ele?.4:Ud.def.reit?RE-.12:Ud.fa==='karree'?.99:RE;n++;G.treffer++;zaehler.fernTreffer++;
     if(n<5){ereignis('treffer_fern',sX[j],sZ[j]);spritzer(sX[j],sZ[j],nx,nz,3);}if(n<4)blutFleck(sX[j]+nx*.4,sZ[j]+nz*.4,.6);
     if(sHP[j]<=0){sterbeDir(j,-nx,-nz,u0,1);continue;}
     if(sSt[j]===S_FLIEH)continue;
@@ -6096,7 +6144,7 @@ function abprall(q,F,n,wd){
   gT[m]=0;gL[m]=T;gA[m]=1;gTX[m]=tx;gTZ[m]=tz;gSX[m]=gSX[q];gSZ[m]=gSZ[q];gS[m]=gS[q];gUq[m]=gUq[q];gUz[m]=gUz[q];G.fliegend++;G.abprall=(G.abprall||0)+1;
 }
 function geschossAufprall(q){
-  const tx=gTX[q],tz=gTZ[q],side=gS[q],k=q>=GN?1:0,u0=U[gUq[q]],F=gFT[q]||u0.def.fern||salveF(u0);
+  const tx=gTX[q],tz=gTZ[q],side=gS[q],k=q>=GN?1:0,u0=U[gUq[q]],F=gFT[q]||u0.def.fern||u0.def.muske||salveF(u0);
   gA[q]=0;G.fliegend--;gFT[q]=null;
   if(gNa[q])brandFleck(tx,tz);
   if(!k&&gFp[q])fpAufprall(tx,tz,side,u0);
@@ -6237,7 +6285,7 @@ function kampfTick(dt){
   versteckTick(dt);if(WA&&phase==='schlacht')fpSturm(dt);
   // --- Einheitswerte, Nähe
   for(const u of U){u.kontakt=false;u.nahF=false;u.nF=0;u.fatS=0;u.nL=0;u.kaempfend=0;u.cnt.fill(0);u.munS=0;u.scheu=0;if(u.fp||u.fpB>0||u.fpS>0)fpTick(u,dt);
-    if(u.beschuss>0)u.beschuss-=dt;if(u.schiessT>0)u.schiessT-=dt;formTick(u,dt);if(u.fern)fernZiel(u);if(u.salveT>0)salveTick(u,dt);if(u.panikCool>0)u.panikCool-=dt;
+    if(u.beschuss>0)u.beschuss-=dt;if(u.schiessT>0)u.schiessT-=dt;formTick(u,dt);if(u.fern||u.muske){fernZiel(u);feuerTick(u,dt);}karreeTick(u,dt);if(u.salveT>0)salveTick(u,dt);if(u.panikCool>0)u.panikCool-=dt;
     u.m0=u.morale;u.aura=0;}
   for(const g of U){   // Aura des Feldherrn: eigene Einheiten im Umkreis (wirkt nur, solange er nicht selbst flieht)
     if(!g.gen||!g.genAlive||g.genId<0||sSt[g.genId]>S_KAMPF)continue;
@@ -6303,12 +6351,12 @@ function kampfTick(dt){
     if(sCool[i]>0)sCool[i]-=dt;
     sRet[i]-=dt;sBackT[i]-=dt;
     const act=sAct[i];
-    if(u.fern)u.munS+=sAmmo[i];
+    if((u.fern||u.muske)&&(!u.art||(u.ein.epoche|0)<3||artSchuetze(u,i)))u.munS+=sAmmo[i];   // Pulvergeschütz: nur der Vorrat des Richtschützen ist wirklich verschießbar (31.12.; ältere Geschütze wie bisher, Epochen 0–2 bleiben unverändert)
     if(act===A_WURF){
       sAT[i]+=dt;
       if(sPh[i]===0&&sAT[i]>=sHitT[i]){sPh[i]=1;abwurf(i);}
       if(sAT[i]>=sDur[i]){sAct[i]=A_NIX;sCool[i]=Math.max(.3,sPer[i]-sDur[i]);
-        const kc=KIT[sKit[i]].cl;if(u.fern&&!u.art&&!sRt[i]&&sSt[i]===S_FORM&&sAmmo[i]>0&&sCool[i]>1.6&&kc[C.laden]!==kc[C.stehen_bereit]){const L=kc[C.laden].len/30,tp=Math.max(.7,Math.min(2.2,L/Math.max(.5,sCool[i]-.25)));sGest[i]=setClip(i,C.laden,tp,true);sDreh[i]=0;}}   // 26.12.: Musketen und Armbrüste werden sichtbar geladen
+        const kc=KIT[sKit[i]].cl;if((u.fern||u.muske)&&!u.art&&!sRt[i]&&sSt[i]===S_FORM&&sAmmo[i]>0&&sCool[i]>1.6&&kc[C.laden]!==kc[C.stehen_bereit]){const L=kc[C.laden].len/30,tp=Math.max(.7,Math.min(2.2,L/Math.max(.5,sCool[i]-.25)));sGest[i]=setClip(i,C.laden,tp,true);sDreh[i]=0;}}   // 26.12.: Musketen und Armbrüste werden sichtbar geladen
     }else if(act===A_SCHLAG){
       sAT[i]+=dt;
       if(sPh[i]===0&&sAT[i]>=sReaT[i]){sPh[i]=1;reaktion(i);}
@@ -6319,7 +6367,7 @@ function kampfTick(dt){
       sActT[i]-=dt;if(sActT[i]<=0){sAct[i]=A_NIX;sKX[i]=sKZ[i]=0;}
     }
     if(sSt[i]!==S_KAMPF){
-      if((u.fZ>=0||u.wZ)&&(!u.fp||u.fpFrei>0)&&st===S_FORM&&sAct[i]===A_NIX&&sCool[i]<=0&&sDelay[i]<=0&&sAmmo[i]>0&&phase==='schlacht'&&(!u.art||artSchuetze(u,i)))wurfStart(i,u);
+      if((u.fZ>=0||u.wZ)&&darfFeuern(u)&&karreeSchuss(u,i)&&(!u.fp||u.fpFrei>0)&&st===S_FORM&&sAct[i]===A_NIX&&sCool[i]<=0&&sDelay[i]<=0&&sAmmo[i]>0&&phase==='schlacht'&&(!u.art||artSchuetze(u,i)))wurfStart(i,u);
       continue;
     }
     let f=sFoe[i];
@@ -6342,7 +6390,7 @@ function kampfTick(dt){
   // --- Einheiten: Druck, Moral
   for(const u of U){
     if(gone(u))continue;
-    u.lebend=u.strength;u.muede=u.nL?u.fatS/u.nL:0;if(u.fern)u.mun=u.munS;
+    u.lebend=u.strength;u.muede=u.nL?u.fatS/u.nL:0;if(u.fern||u.muske)u.mun=u.munS;
   }
   for(let i=0;i<NA;i++){const j=sFoe[i];if(j>=0&&sSt[i]===S_KAMPF)U[sUnit[i]].cnt[sUnit[j]]++;}
   for(const u of U){
@@ -6351,7 +6399,7 @@ function kampfTick(dt){
     if(u.foeU<0){for(let k=0;k<NU;k++)if(U[k].cnt[u.i]>best){best=U[k].cnt[u.i];u.foeU=k;}}
     u.pr=0;u.flank=1;
     for(let k=0;k<NU;k++)if(U[k].cnt[u.i]>(WA?2:u.reit&&U[k].reit?1:4)&&!gone(U[k])&&!(formW(U[k]).starr&&(U[k].flank>1||flankF(U[k],u)>1))){const f=flankF(u,U[k]);if(f>u.flank)u.flank=f;}
-    if(u.qU===u.i)u.flank=1;formFlanke(u,dt);   // Ring: keine Flanke
+    if(u.qU===u.i||u.fa==='karree')u.flank=1;formFlanke(u,dt);   // Ring: keine Flanke
     let nG=0;for(let k=0;k<NU;k++)if(U[k].side!==u.side&&!gone(U[k])&&(U[k].cnt[u.i]>2||U[k].atkT===u.i&&U[k].engaged&&U[k].foeU===u.i))nG++;u.nG=nG;   // so viele Einheiten setzen ihr zu
     if(u.engaged){const P=u.prot||(u.prot={a:schlachtZ,k:0,f:0,g:0,n:0,m:u.morale});P.k+=dt;if(u.flank>1)P.f+=dt;if(u.gedr>.3)P.g+=dt;if(nG>P.n)P.n=nG;}   // Schlachtbericht
     if(u.state==='flieht')continue;
@@ -6762,14 +6810,16 @@ function vorVerstecktem(u){   // nur versteckte Gegner im Feld: ohne Auftrag in 
 /* ---- Fähigkeiten (31.10., R1): Schildkröte, Keil, Schildwall (An/Aus) und Wurfsalve (einmal) ---- */
 function faehigListe(u){if(fpKann(u))return['feuerpfeil'];let L=FAEH[u.def.pakId]||[];
   if(u.ant&&!u.def.reit&&!u.fern&&u.gat==='wild'&&u.def.schild>0){const n=u.ein.kultur==='germanisch'&&!u.def.speer?'keil':'schildwall';L=L.filter(x=>x==='salve').concat(n);}   // Kelten: Schildwall (Caesar, BG I 24) · Germanen: Speere Schildwall, Schwerter Keil (Tacitus, Germ. 6)
-  if(u.def.reit&&!u.fern&&!u.wagen&&!u.def.wagen&&!L.includes('keil'))L=L.concat('keil');return u.def.ele||u.def.art?[]:L.filter(n=>n==='keil'?u.def.reit||u.ant&&u.gat==='wild':!u.def.reit&&!(n==='salve'&&u.fern));}
-function salveZiel(u){let b=-1,bd=PULVER_PAK[u.def.pakId]?54:30;for(const v of U){if(v.side===u.side||gone(v)||v.sn<=0||v.vers)continue;const d=Math.hypot(v.mx-u.mx,v.mz-u.mz);if(d<bd){bd=d;b=v.i;}}return b;}
-function salveBereit(u){return phase==='schlacht'&&!u.salveVerbr&&u.salveT<=0&&!u.engaged&&!u.fern&&!gone(u)&&u.state!=='flieht'&&u.fa!=='schildkroete'&&salveZiel(u)>=0;}
+  if(u.def.reit&&!u.fern&&!u.wagen&&!u.def.wagen&&!L.includes('keil'))L=L.concat('keil');if(u.def.ele||u.def.art)return[];L=L.filter(n=>n==='keil'?u.def.reit||u.ant&&u.gat==='wild':!u.def.reit&&!(n==='salve'&&u.fern));return feuerwaffe(u)&&!u.def.reit?['salve'].concat(L.filter(n=>n!=='salve')):L;}
+function salveZiel(u){const F=feuerwaffe(u);let b=-1,bd=F?Math.min(SALVE.weit,F.reich*.85):PULVER_PAK[u.def.pakId]?54:30;for(const v of U){if(v.side===u.side||gone(v)||v.sn<=0||v.vers||F&&!imBogen(u,v))continue;const d=Math.hypot(v.mx-u.mx,v.mz-u.mz);if(d<bd){bd=d;b=v.i;}}return b;}
+function salveBereit(u){if(feuerwaffe(u))return phase==='schlacht'&&!u.engaged&&!gone(u)&&u.state!=='flieht';return phase==='schlacht'&&!u.salveVerbr&&u.salveT<=0&&!u.engaged&&!u.fern&&!gone(u)&&u.state!=='flieht'&&u.fa!=='schildkroete'&&salveZiel(u)>=0;}
+function salveGrund(u){return u.salveT>0?'wirft':u.salveVerbr?'verbraucht':u.engaged?'im Nahkampf':salveZiel(u)<0?'kein Ziel':'';}
 function faehigWahl(u){const L=faehigListe(u);if(!L.length)return null;if(L.includes('salve')&&salveBereit(u))return'salve';return L.find(n=>n!=='salve')||'salve';}
 function faehigFk(u){u.fk=u.fa==='schildkroete'?.62:u.fa==='schildwall'?FORM_K.eng:u.eng?FORM_K.eng:FORM_K.locker;}
 function faehigAnwenden(u,n){
   if(!u||gone(u)||u.state==='flieht'||phase!=='schlacht'||!faehigListe(u).includes(n))return false;
   if(n==='feuerpfeil')return fpSchalten(u,!u.fp);
+  if(n==='salve'&&feuerwaffe(u))return salveSchalten(u);
   if(n==='salve'){
     if(!salveBereit(u))return false;
     u.fZ=salveZiel(u);u.salveT=7;u.salveVerbr=true;halt(u);
@@ -6785,6 +6835,7 @@ function faehigAnwenden(u,n){
 }
 function salveEnde(u){u.salveT=0;u.fZ=-1;for(let s=0;s<PRO;s++){const id=u.occ[s];if(id>=0)sAmmo[id]=0;}}
 function salveTick(u,dt){
+  if(feuerwaffe(u)){if((u.salveT-=dt)<=0){u.salveT=0;u.salveW=null;}return;}
   u.salveT-=dt;let rest=0;for(let s=0;s<PRO;s++){const id=u.occ[s];if(id>=0&&sSt[id]<=S_FLIEH)rest+=sAmmo[id];}
   if(u.engaged||u.state==='flieht'||gone(u)||rest===0||u.salveT<=0||(u.fZ>=0&&gone(U[u.fZ])))salveEnde(u);
 }
@@ -6970,6 +7021,7 @@ function reitKI(u){
     if(v.side===u.side||gone(v)||verst0(v))continue;
     const d=Math.hypot(v.cx-u.cx,v.cz-u.cz);let sc=d;
     if(v.fern&&v.mun>0)sc*=(!BD||BD.gezielt)?.55:.9;else if(v.def.speer)sc*=v.def.pike?2.6:1.9;
+    if(v.fa==='karree')sc*=4;
     if(v.state==='flieht')sc*=.5;if(v.def.reit)sc*=1.3;
     if(sc<bs){bs=sc;best=v;}
   }
@@ -7007,6 +7059,7 @@ function ki(u){
   if(gone(u)||u.state==='flieht')return;
   if(RUHIG&&!WA&&u.fern&&!u.art&&KIS[u.side]&&!u.engaged&&schlachtZ>300*ZK&&!(u.schiessT>0)&&!U.some(v=>v.side===u.side&&!gone(v)&&v.state!=='flieht'&&!v.fern&&!v.def.reit)){   // nur noch Schützen und Reiter: die Schützen gehen heran, sonst standen sich beide nur gegenüber
     const T=naechster(u,false)||naechster(u,true);if(T&&Math.hypot(T.cx-u.cx,T.cz-u.cz)>u.fern.reich*.6){auftrag(u,T.i,false);return;}}
+  if(KIS[u.side]&&(karreeKI(u)||feuerKI(u)))return;
   if(u.fern&&fernKI(u))return;
   if(!KIS[u.side]){if(u.stance==='angreifen'&&!u.engaged&&u.atkT<0)autoZiel(u);return;}
   kiFaehig(u);
@@ -7216,6 +7269,113 @@ function fpBild(){   // nach den Geschossen: Entzünden, Boden, Gerät; dann hoc
   fpRauch.u.uT.value=spielzeit;fpRauch.u.uH.value=h;const n=Math.min(spurH,fpRauch.N);if(spurNeu){spurNeu=false;fpHoch(fpRauch,n,['iA','iB','iT']);}
 }
 /* ====================================================================================================
+   Feuer und Sturm der Pulverzeit (31.12., Befund dev/docs/befund_napoleon_schlacht.md)
+   Alle Musketen feuern von selbst. „Feuer halten“ lädt auf, „Salve“ entlädt alles auf einmal: beliebig oft, jeweils mit Nachladezeit; aus der Nähe erschüttert sie.
+   Sturm mit dem Bajonett: kurz vor dem Zusammenprall zeigt sich, wer die Nerven behält.
+   ==================================================================================================== */
+const SALVE={dauer:1.6,schaden:1.25,weit:70,mut:[[25,15],[40,10],[1e9,4]],ross:1.7};   // mut: [bis Meter, Schock]
+const STURM={ab:4,nah:22,pause:45,bruch:30,stock:30,ruhig:1.58,hart:3,hoechst:.72,art:{N2_grenadier:1.2,garde:1.2,schuetze:.7,flanke:.6}};
+const feuerwaffe=u=>u.muske||(u.fern&&u.fern.typ==='kugel'&&!u.art&&(u.ein.epoche|0)>=3?u.fern:null);
+const feuerArt=u=>u.salveT>0&&u.salveW?u.salveW:u.def.fern||u.def.muske||(u.salveT>0?salveF(u):null);
+const engerBogen=u=>!!u.muske||u.fo==='linie';   // die Linie feuert nur nach vorn (etwa 70 Grad je Seite); Plänkler und Reiter frei
+const imBogen=(u,v)=>!engerBogen(u)||u.def.reit||u.fa==='karree'||Math.abs(wrap(Math.atan2(v.mx-u.mx,v.mz-u.mz)-u.f))<1.25;
+const darfFeuern=u=>!u.halten&&!(u.muske&&u.atkT>=0&&!(u.salveT>0));   // Fußvolk mit Angriffsbefehl stürmt, es bleibt nicht zum Schießen stehen
+function geladen(u){   // Anteil der Männer mit geladenem Gewehr
+  let n=0,g=0;for(let s=0;s<PRO;s++){const id=u.occ[s];if(id<0||sSt[id]>S_FLIEH)continue;n++;if(sSt[id]===S_FORM&&sAct[id]===A_NIX&&sCool[id]<=0&&sAmmo[id]>0)g++;}
+  return n?g/n:0;
+}
+function salveFeuern(u){
+  const t=salveZiel(u);u.halten=false;if(t<0)return true;   // kein Ziel: nur wieder „Feuer frei“
+  const T=U[t],F=feuerwaffe(u),g=geladen(u),d=Math.hypot(T.mx-u.mx,T.mz-u.mz);
+  u.salveW=Object.assign({},F,{schaden:F.schaden*SALVE.schaden});u.salveT=SALVE.dauer;u.fZ=t;if(u.atkT>=0)halt(u);
+  for(let s=0;s<PRO;s++){const id=u.occ[s];if(id>=0&&sSt[id]===S_FORM&&sCool[id]<=0&&sAmmo[id]>0){sCool[id]=Math.random()*.3;sDelay[id]=0;}}
+  const mut=SALVE.mut.find(m=>d<m[0])[1]*g*Math.max(.5,Math.min(1.4,u.strength/Math.max(1,T.strength)))*(T.def.reit?SALVE.ross:1);
+  T.morale=Math.max(0,T.morale-mut);zaehler.salven=(zaehler.salven||0)+1;
+  return true;
+}
+function salveSchalten(u){if(!salveBereit(u))return false;if(u.halten)return salveFeuern(u);u.halten=true;return true;}
+function feuerKnopf(u){   // -> [Name, kleine Zeile]
+  if(!u.halten)return['Feuer halten','Feuer frei'];
+  if(salveZiel(u)<0)return['Feuer frei','hält · kein Ziel'];
+  const g=Math.round(geladen(u)*10)*10;return['Salve!',g>=100?'alle geladen':'geladen '+g+' %'];
+}
+/* Bajonettsturm: Wer die bessere Haltung hat, bleibt stehen; der andere wankt. Einmal je Angriff (Pause 45 s). */
+const sturmKraft=u=>Math.max(1,u.morale)/100*(.5+.5*u.strength/Math.max(1,u.np))*(STURM.art[u.ein.variante==='garde'?'garde':u.def.pakId]||1)*(u.fern?STURM.art.schuetze:1);
+function sturmProbe(u){
+  if((u.ein.epoche|0)<STURM.ab||u.def.reit||u.art||u.atkT<0||u.engaged||u.sturmT>schlachtZ||phase!=='schlacht'||WA||!feuerwaffe(u))return;
+  const T=U[u.atkT];if(!T||gone(T)||T.state==='flieht'||T.def.reit||T.art||T.ele||Math.hypot(T.mx-u.mx,T.mz-u.mz)>STURM.nah)return;
+  u.sturmT=schlachtZ+STURM.pause*ZK;
+  const flanke=Math.abs(wrap(Math.atan2(u.mx-T.mx,u.mz-T.mz)-T.f))>1.2,a=Math.pow(sturmKraft(u),STURM.hart),b=Math.pow(sturmKraft(T)*(flanke?STURM.art.flanke:T.morale>T.def.mor*.75?STURM.ruhig:1),STURM.hart);   // eine unerschütterte Front steht fester
+  if(Math.random()<Math.min(STURM.hoechst,a/(a+b))){T.morale=Math.max(0,T.morale-STURM.bruch);zaehler.sturmBruch=(zaehler.sturmBruch||0)+1;ereignis('kriegsgeschrei',u.mx,u.mz);if(!u.side)hinweis(T.name+' weicht vor dem Bajonett.');}
+  else{u.morale=Math.max(FLIEH_MORAL+3,u.morale-STURM.stock);zaehler.sturmStockt=(zaehler.sturmStockt||0)+1;if(!u.side)hinweis(u.name+': Der Sturm stockt im Feuer.');}
+}
+function feuerTick(u,dt){
+  if(u.engaged)u.halten=false;
+  sturmProbe(u);
+  // die Linie dreht sich zu einem Ziel in Reichweite, wenn vor ihr keines steht
+  const F=u.muske;if(!F||u.def.reit||u.fa||u.fZ>=0||u.hasDest||u.engaged||u.atkT>=0||u.festF!=null||u.zielF!=null||u.wehr||u.state==='flieht'||phase!=='schlacht')return;
+  const e=naechster(u,false);if(!e||Math.hypot(e.mx-u.mx,e.mz-u.mz)>F.reich)return;
+  const df=wrap(Math.atan2(e.mx-u.mx,e.mz-u.mz)-u.f);if(Math.abs(df)>.3&&!formHaelt(u,df))u.f+=Math.max(-.3*dt,Math.min(.3*dt,df));
+}
+/* Computer, maßvoll: eine Linie bleibt eine Weile im Feuer stehen, bevor sie stürmt; gegen anrückende Feinde hält er das Feuer und gibt die Salve aus der Nähe.
+   true = die Truppe bleibt stehen (Aufruf alle 0,5 s) */
+const KIF={halten:68,salve:32,steh:45,bis:240};
+function feuerKI(u){
+  const F=feuerwaffe(u);if(!F||WA||PK||u.engaged||u.ai==='sturm'||u.reserve||gone(u)||u.state==='flieht')return false;
+  const T=naechster(u,false);if(!T)return false;
+  const d=Math.hypot(T.mx-u.mx,T.mz-u.mz),kommt=T.curSpeed>.6&&u.kiD!=null&&u.kiD-d>.2;u.kiD=d;
+  if(!u.def.reit){
+    if(u.halten){if(d<KIF.salve||!kommt&&d<KIF.halten)salveFeuern(u);else if(d>SALVE.weit)u.halten=false;}
+    else if(kommt&&d<KIF.halten&&d>KIF.salve&&!(u.salveT>0))u.halten=true;
+  }
+  if(!u.muske||u.def.pakId==='N2_grenadier'&&u.ein.variante!=='garde')return false;   // Schützen führt fernKI, Grenadiere stürmen
+  if(u.mun<=0||d>F.reich*.8||d<22||T.morale<42||(u.kiF||0)>KIF.steh||schlachtZ>KIF.bis*ZK||u.def.reit&&T.def.reit)return false;
+  u.kiF=(u.kiF||0)+.5;halt(u);u.run=false;return true;
+}
+/* ====================================================================================================
+   Karree und Bajonett gegen Reiter (31.12., ab Ausrüstung der Napoleonzeit)
+   Karree: ein Knopf, 5 s Aufbau, Front nach allen Seiten. Reiter scheuen; dafür ein dichtes Ziel für Geschütze und Salven, langsam, wenig Gewehre je Seite.
+   Linie: von vorn wehrt das Bajonett (bei allen Musketentruppen gleich) einen Teil des Ansturms ab, von der Seite bricht sie ein.
+   ==================================================================================================== */
+const KARREE={t:5,glied:1.35,abstand:1.3,halt:.97,scheu:.55,mut:3,kugel:2.9};
+const BAJONETT={halt:{speer:.08,sonst:.82},front:{speer:.24,sonst:.12},einbruch:{speer:.2,sonst:.62}};   // halt: Füsiliere (Rolle Speer) reichen ohnehin aus den hinteren Gliedern, so hält jede Linie von vorn etwa gleich
+FORM.karree={n:'Karree',vorn:{def:1.2,ross:.3,reiter:.6},flanke:{def:1.2,ross:.3,reiter:.6},fern:1.35,tempo:.35,steht:true,stark:'Reiter von allen Seiten',schwach:'Geschütze und Salven'};
+FAEH_NAME.karree='Karree';
+const bajonett=u=>(u.ein.epoche|0)>=4&&!u.def.reit&&!u.art&&!!feuerwaffe(u);
+const inKarree=u=>u.fa==='karree';
+const karreeKann=u=>!!u&&!WA&&bajonett(u)&&!gone(u)&&u.state!=='flieht';
+function karreeSchalten(u,an){
+  if(!karreeKann(u)||phase!=='schlacht')return false;
+  const soll=an?'karree':null,ist=u.faT>0?u.faZ:u.fa;if(ist===soll)return true;
+  if(u.engaged){if(!u.side)hinweis(u.name+': Im Nahkampf lässt sich die Ordnung nicht wechseln.');return false;}
+  u.halten=false;if(an)halt(u);
+  u.faZ=soll;u.faT=KARREE.t;u.faV=Math.min(u.faV,.35);u.faNoRun=true;u.run=false;u.runT=0;return true;
+}
+/* Plätze: zwei Glieder auf den vier Seiten. -> _kx, _kz (zur Einheit), Rückgabe: Seite 0 vorn, 1, 2 hinten, 3 */
+let _kx=0,_kz=0;
+function karreeOrt(u,s){
+  const aussen=Math.ceil(u.np*.58),r=s<aussen?0:1,m=r?u.np-aussen:aussen,k=r?s-aussen:s,t=(k+.5)/m*4,q=Math.min(3,t|0),f=t-q,h=Math.max(1.2,aussen/4*KARREE.abstand/2)-r*KARREE.glied,a=-h+2*h*f;
+  if(q===0){_kx=a;_kz=h;}else if(q===1){_kx=h;_kz=-a;}else if(q===2){_kx=-a;_kz=-h;}else{_kx=-h;_kz=a;}
+  return q;
+}
+const karreeBlick=(u,s)=>[0,PI/2,PI,-PI/2][karreeOrt(u,s)];
+const imKarreeBilden=u=>u.fa==='karree'&&!(u.faT>0&&u.faZ===null)||u.faT>0&&u.faZ==='karree';
+/* In der Front eines Karrees schießt nur die Seite, die zum Ziel zeigt */
+function karreeSchuss(u,i){if(!inKarree(u))return true;const T=U[u.fZ];return!T||Math.abs(wrap(Math.atan2(T.mx-u.mx,T.mz-u.mz)-u.f-karreeBlick(u,sSlot[i])))<1.1;}
+/* Reiter vor dem Karree verlieren den Mut */
+function karreeTick(u,dt){if(u.reit&&!u.ele&&u.engaged&&u.foeU>=0&&inKarree(U[u.foeU]))u.morale-=KARREE.mut*dt/ZK;}
+/* Computer: Karree gegen nahe Reiter, danach zurück in die Linie. true = bleibt stehen */
+function karreeKI(u){
+  if(!karreeKann(u)||u.def.pakId==='N2_jaeger'&&!imKarreeBilden(u))return false;
+  let nah=false,droht=false;
+  for(const v of U){if(v.side===u.side||gone(v)||!v.def.reit||v.def.ele||v.state==='flieht'||v.vers||v.strength<6||v.def.fern)continue;
+    const d=Math.hypot(v.mx-u.mx,v.mz-u.mz);if(d<75)nah=true;if(d<(v.curSpeed>3?55:28))droht=true;}
+  if(droht&&!u.engaged){if(!imKarreeBilden(u))karreeSchalten(u,true);u.karT=schlachtZ+6*ZK;}
+  else if(imKarreeBilden(u)&&!nah&&!(u.karT>schlachtZ))karreeSchalten(u,false);
+  if(imKarreeBilden(u)){if(!u.engaged)halt(u);return true;}
+  return false;
+}
+/* ====================================================================================================
    Bewegung: Einheitsanker (Ziel der Formation) und jeder Soldat einzeln, jedes Bild
    ==================================================================================================== */
 let _wx=0,_wz=0;
@@ -7364,7 +7524,7 @@ function bewegen(dt){
     }
     if(!moving){u.stau=null;u.curSpeed=0;u.rueck=false;u.stX=u.cx;u.stZ=u.cz;if(u.zielF!=null){const df=wrap(u.zielF-u.f);u.f+=Math.max(-1.5*dt,Math.min(1.5*dt,df));u.blF=null;u.blT=3;if(Math.abs(df)<.03)u.zielF=null;}
       if(phase==='schlacht'&&!u.ele&&!(LAU&&LAU.an)){if((u.blT=(u.blT||0)-dt)<=0){u.blT=.4+Math.random()*.2;const e=naechster(u,false),R=KIS[u.side]?150:60;u.blD=e?Math.hypot(e.cx-u.cx,e.cz-u.cz):999;u.blF=e&&u.blD<R?Math.atan2(e.cx-u.cx,e.cz-u.cz):null;}   // steht: dreht die Front zum nächsten Feind, der Spieler nur bei naher Gefahr
-        if(u.blF!=null&&!u.wehr&&u.festF==null){const df=wrap(u.blF-u.f);if(Math.abs(df)>.3&&!formHaelt(u,df)){const dr=.3*(formW(u).dreh||1)*dt;u.f+=Math.max(-dr,Math.min(dr,df));}}}}
+        if(u.blF!=null&&!u.wehr&&u.festF==null&&u.fa!=='karree'){const df=wrap(u.blF-u.f);if(Math.abs(df)>.3&&!formHaelt(u,df)){const dr=.3*(formW(u).dreh||1)*dt;u.f+=Math.max(-dr,Math.min(dr,df));}}}}
     u.hoehe=H(u.cx,u.cz);
     {const wd=WF(u.cx,u.cz),lz=Math.max(moving?1:0,.85*wd);u.loose+=(lz-u.loose)*Math.min(1,dt*(lz>u.loose?.6:.9));}   // Wald lockert die Formation
     u.cx=Math.max(-FELD_X,Math.min(FELD_X,u.cx));u.cz=Math.max(-FELD_Z,Math.min(FELD_Z,u.cz));
@@ -7391,6 +7551,7 @@ function ansturmKontakt(i){   // erster lebender Gegner in 2 m vor dem Reiter ->
     for(let j=cHead[gz*GW+gx];j>=0;j=sNext[j]){
       if(sSide[j]===side||sSt[j]>S_FLIEH)continue;
       const dx=sX[j]-sX[i],dz=sZ[j]-sZ[i],d2=dx*dx+dz*dz;
+      if(d2<16&&!sScheu[i]&&sRad[i]<=1&&U[sUnit[j]].fa==='karree'){sScheu[i]=1;if(Math.random()<KARREE.scheu){sCh[i]=2;sVX[i]*=-.15;sVZ[i]*=-.15;sCool[i]=.9;pferdZuck(i,P_STEIG,1.1);ereignis('wiehern',sX[i],sZ[i]);return;}}
       if(d2<16&&!sScheu[i]&&sRad[i]<=1){const v=U[sUnit[j]];   // vor einer stehenden Speerfront scheut manches Pferd
         if(v.def.speer&&sVX[j]*sVX[j]+sVZ[j]*sVZ[j]<1&&Math.abs(wrap(Math.atan2(sX[i]-sX[j],sZ[i]-sZ[j])-sR[j]))<1){sScheu[i]=1;
           if(Math.random()<.18){sCh[i]=2;sVX[i]*=-.15;sVZ[i]*=-.15;sCool[i]=.7;pferdZuck(i,P_STEIG,1.1);ereignis('wiehern',sX[i],sZ[i]);return;}}}
@@ -7537,7 +7698,7 @@ function figuren(dt){
       if(wk){_tx-=Math.sin(u.f)*2.4;_tz-=Math.cos(u.f)*2.4;}
       if(BU&&!u.wehr)BU.platz(u,BU.v(u));
       if(FLU&&furtZiel(sX[i],sZ[i],_tx,_tz)||WA&&!u.wehr&&wandZiel(sX[i],sZ[i],_tx,_tz,BU?BU.v(u):reit===1||sSide[i]===WA.seite)){_tx=_fx;_tz=_fz;}
-      let gx=_tx,gz=_tz;hf=true;face=u.f+sJR[i]*.6+(f<0?umblick(i)*(gl?1:.5):0);if(pl)face=ringBlick(u,i)+(f<0?umblick(i)*.4:0);if(wk)face=u.f+PI*(.65+sJR[i]*3);   // Wankende sehen sich nach hinten um
+      let gx=_tx,gz=_tz;hf=true;face=u.f+sJR[i]*.6+(f<0?umblick(i)*(gl?1:.5):0);if(u.fa==='karree')face=u.f+karreeBlick(u,sSlot[i]);if(pl)face=ringBlick(u,i)+(f<0?umblick(i)*.4:0);if(wk)face=u.f+PI*(.65+sJR[i]*3);   // Wankende sehen sich nach hinten um
       if(f>=0){
         const dx=sX[f]-sX[i],dz=sZ[f]-sZ[i],d=Math.sqrt(dx*dx+dz*dz)+1e-6;face=Math.atan2(dx,dz);
         if(u.pauseT<=0){
@@ -7575,11 +7736,11 @@ function figuren(dt){
       const dx=_tx-sX[i],dz=_tz-sZ[i],d=Math.sqrt(dx*dx+dz*dz)+1e-6;
       if(sMov[i]){if(d<.12)sMov[i]=0;else if(d<.6&&u.fern&&!u.engaged&&!u.hasDest&&tritt(i,d,dt))sMov[i]=0;/* kommt nicht näher: stehen bleiben statt auf der Stelle zu treten */}else if(d>(u.fa==='schildkroete'?.16:.45)){sMov[i]=1;sDelay[i]=u.fa==='schildkroete'?0:Math.random()*.4;}
       if(sMov[i]&&sDelay[i]<=0){
-        const base=((((u.hasDest&&u.run)||u.runT>0)&&!u.faNoRun)?K.run:K.walk)*u.faV;
+        const base=((((u.hasDest&&u.run)||u.runT>0)&&!u.faNoRun)?K.run:K.walk)*(imKarreeBilden(u)?1:u.faV);   // ins Karree gehen die Männer im gewohnten Schritt, nur die Truppe als Ganzes rückt langsam
         const vmax=base*sJit[i]*(1-.25*sFat[i])*(d>2.5?1.3:d>1?1.12:1);
         const ds=Math.min(vmax,2.2*d+.15);dvx=dx/d*ds;dvz=dz/d*ds;if(u.blk&&u.blk.length&&d>1){blockWeg(u,sX[i],sZ[i],_tx,_tz,dvx,dvz);dvx=_dx;dvz=_dz;}
         if(d>(reit?1:1.5)){face=Math.atan2(dvx,dvz);hf=true;}else{face=u.f+(u.art?artPlatz(u,sSlot[i])[2]:sJR[i]);hf=true;}
-      }else{face=sPl[i]?ringBlick(u,i):u.qR>=0?Math.atan2(U[u.qR].cx-sX[i],U[u.qR].cz-sZ[i]):u.f+(u.art?artPlatz(u,sSlot[i])[2]:sJR[i]);hf=true;}
+      }else{face=u.fa==='karree'&&!sPl[i]?u.f+karreeBlick(u,sSlot[i]):sPl[i]?ringBlick(u,i):u.qR>=0?Math.atan2(U[u.qR].cx-sX[i],U[u.qR].cz-sZ[i]):u.f+(u.art?artPlatz(u,sSlot[i])[2]:sJR[i]);hf=true;}
     }
     if(reit&&act===A_NIX&&!sJub[i]&&(dvx!==0||dvz!==0)){   // Pferde laufen nur in Blickrichtung (keine Seitwärtsschritte)
       const l=Math.sqrt(dvx*dvx+dvz*dvz),e=Math.abs(wrap(Math.atan2(dvx,dvz)-sR[i])),k=sCh[i]===1?1:e<.35?1:e>1.5?0:(1.5-e)/1.15;   // Ansturm: Tempo bleibt, gelenkt wird über die Drehrate
@@ -9687,7 +9848,9 @@ function zustand(u){   // -> [Zeichen, Text]
   if(u.state==='flieht')return['zs-flucht','flieht!'];
   if(u.kessel)return['zs-kampf','im Kessel'];   // eingekesselt; kurz für die schmale Karte
   if(u.loesen)return['zs-flucht',u.hasDest?'löst sich':'sammelt sich'];
-  if(u.salveT>0)return['zs-schuss','Wurfsalve'];
+  if(u.salveT>0)return['zs-schuss',PULVER_PAK[u.def.pakId]?'Salve':'Wurfsalve'];
+  if(u.halten)return['zs-steht','hält Feuer'];
+  if(u.muske&&u.schiessT>0&&!u.engaged)return['zs-schuss','schießt'];
   if(u.vers)return['zs-steht','getarnt'];   // kurz für die schmale Karte (versteckt im Wald)
   if(u.faT>0)return['zs-steht','ordnet sich'];
   if(u.fa)return['zs-steht',FAEH_KURZ[u.fa]||FAEH_NAME[u.fa]];   // schmale Karte: Kurzform
@@ -9722,7 +9885,7 @@ function fensterBauen(u){
   e.innerHTML='<button class="x" aria-label="Schließen">×</button>'+bildHTML(K,u.side)+'<div class="w"><h3></h3><div class="sub"></div>'
     +'<div class="zl"><span>Mannschaft</span><b data-k="m"></b></div><div class="zl"><span>Angriff</span><b data-k="a"></b></div>'
     +'<div class="zl"><span>Abwehr</span><b data-k="d"></b></div><div class="zl"><span>Moral</span><b data-k="o"></b></div><div class="zl"><span>Ausdauer</span><b data-k="f"></b></div>'
-    +'<div class="zl"><span>Tempo</span><b data-k="t"></b></div><div class="zl"><span>'+(K.fern?'Reichweite':'Kampf')+'</span><b data-k="r"></b></div></div>'
+    +'<div class="zl"><span>Tempo</span><b data-k="t"></b></div><div class="zl"><span>'+(K.fern||K.muske?'Reichweite':'Kampf')+'</span><b data-k="r"></b></div></div>'
     +'<p class="fa"></p><p class="sub" style="flex-basis:100%;margin:0"></p><p class="bs"></p><p class="bs fw"></p><p class="bs fh"></p><p class="vl"></p>';
   e.querySelector('h3').textContent=u.name;
   e.querySelector('.w .sub').textContent='Kampagnenstärke '+fmt(E.str)+' · '+E.mann+' Mann';
@@ -9730,7 +9893,7 @@ function fensterBauen(u){
   e.querySelector('p.sub').textContent='';
   e.querySelector('p.bs').textContent=(E.beschreibung||'')+(SZ&&SZ.kann(u)?' Setzschilde: Im Sturm führen sie Pavesen mit, die im Stand die meisten Pfeile von vorn abfangen.':'');
   formZeilen(u);
-  e.querySelector('p.fh').textContent=faehigListe(u).map(n=>n==='schildwall'&&(u.def.sar||!u.ant&&u.def.speer)?'Speerwall: Spitzen nach vorn gesenkt; die Einheit läuft nicht.':FAEH_TEXT[n]).join(' ');
+  e.querySelector('p.fh').textContent=faehigListe(u).map(n=>n==='schildwall'&&(u.def.sar||!u.ant&&u.def.speer)?'Speerwall: Spitzen nach vorn gesenkt; die Einheit läuft nicht.':n==='salve'&&feuerwaffe(u)?'Feuer halten lädt alle Gewehre; die Salve entlädt sie auf einmal und erschüttert aus der Nähe. Beliebig oft.':FAEH_TEXT[n]).join(' ');
   e.querySelector('.vl').textContent=E.paketGenau?'':'Für diese Einheit gibt es noch keine eigenen Figuren.';
   fw={m:e.querySelector('[data-k=m]'),a:e.querySelector('[data-k=a]'),d:e.querySelector('[data-k=d]'),o:e.querySelector('[data-k=o]'),f:e.querySelector('[data-k=f]'),t:e.querySelector('[data-k=t]'),r:e.querySelector('[data-k=r]')};
   e.querySelector('.x').onclick=()=>{infoId=-1;};
@@ -9764,6 +9927,11 @@ SYMB.front='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.o
 SYMB.ordnung='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0cf8c"/><stop offset=".55" stop-color="#b98a44"/><stop offset="1" stop-color="#6f4b1f"/></linearGradient></defs><g fill="url(#g)" stroke="#2a1a0a" stroke-width="4" stroke-linejoin="round"><path d="M45 12h22L56 28z"/><path d="M8 40h28v16H8zM42 40h28v16H42zM76 40h28v16H76zM25 66h28v16H25zM59 66h28v16H59z"/><path d="M44 101l12-13 12 13z"/></g></svg>');
 SYMB.richtung='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0cf8c"/><stop offset=".55" stop-color="#b98a44"/><stop offset="1" stop-color="#6f4b1f"/></linearGradient></defs><g fill="none" stroke="#2a1a0a" stroke-width="17" stroke-linecap="round"><path d="M26 78a34 34 0 1 1 60 0"/></g><g fill="none" stroke="url(#g)" stroke-width="11" stroke-linecap="round"><path d="M26 78a34 34 0 1 1 60 0"/></g><path d="M70 76l18 24 14-27z" fill="url(#g)" stroke="#2a1a0a" stroke-width="4" stroke-linejoin="round"/><path d="M56 44l13 26H43z" fill="url(#g)" stroke="#2a1a0a" stroke-width="4" stroke-linejoin="round"/></svg>');
 SYMB.feuerpfeil='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0cf8c"/><stop offset=".55" stop-color="#b98a44"/><stop offset="1" stop-color="#6f4b1f"/></linearGradient></defs><path d="M14 98L70 42" stroke="#2a1a0a" stroke-width="13" stroke-linecap="round"/><path d="M14 98L70 42" stroke="url(#g)" stroke-width="7" stroke-linecap="round"/><g fill="url(#g)" stroke="#2a1a0a" stroke-width="4" stroke-linejoin="round"><path d="M10 82l12 8-2 14-9-9zM24 68l12 8 14-2-9-9z"/><path d="M58 40c-2-14 6-20 14-24-2 8 2 10 6 8 2-8 8-14 18-18-4 10 6 18 2 32-4 14-16 20-28 16-8-3-11-8-12-14z"/><path d="M70 44c0-6 4-9 8-12 0 5 3 6 6 4 2 6 0 14-6 16-4 1-8-2-8-8z"/></g></svg>');
+{const zk=d=>'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="112" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f0cf8c"/><stop offset=".55" stop-color="#b98a44"/><stop offset="1" stop-color="#6f4b1f"/></linearGradient></defs><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'" stroke="#2a1a0a" stroke-width="15"/><path d="'+d+'" stroke="url(#g)" stroke-width="8"/></g></svg>');
+ SYMB.karree=zk('M20 20h72v72H20zM40 40h32v32H40zM56 8v12M56 92v12M8 56h12M92 56h12');
+ SYMB.linie=zk('M14 44h84M14 68h84M26 28v-8M56 28v-8M86 28v-8');
+ SYMB.musk_halt=zk('M14 98l16-22 18-4-4 12-18 24zM42 72L94 16M52 76l30-32M94 16l8 8');   // Muskete geschultert, noch ungefeuert
+ SYMB.musk_salve=zk('M10 46h52M10 74h52M10 102h52M62 46l12-10M64 46h22M62 46l12 10M62 74l12-10M64 74h30M62 74l12 10M62 102l12-10M64 102h22M62 102l12 10');}   // drei Läufe feuern zugleich
 const tempoTxt=v=>v===.5?'½':fmt(v);
 function btnText(id,b,s){const e=$(id);txt(e.querySelector('b'),b);txt(e.querySelector('small'),s);}
 function btnZwei(id,A,B,k,s){const e=$(id),b=e.querySelector('b');if(b._z!==A+B){b._z=A+B;b._k=-1;b.className='zwei';b.innerHTML='<em></em><em></em>';b.children[0].textContent=A;b.children[1].textContent=B;}if(b._k!==k){b._k=k;b.children[0].classList.toggle('an',!k);b.children[1].classList.toggle('an',!!k);}txt(e.querySelector('small'),s);}   // Umschalter: beide Zustände stehen da, der geltende leuchtet (Moritz 28.12.: „läuft er oder rennt er?“)
@@ -9837,7 +10005,7 @@ function uiAktualisieren(){
     fe.classList.add('an');
     const K=h.def;
     txt(fw.m,h.strength+' von '+h.np);formZeilen(h);const FH=formW(h).vorn||FORM_LEER;txt(fw.a,fmt(K.atk*(h.anfT>0?1.2:1)*(FH.atk||1)));txt(fw.d,fmt(K.def*(FH.def||1))+(h.fa==='schildwall'?' (Schildwall, von vorn)':h.fa==='keil'?' (Keil)':''));txt(fw.o,fmt(Math.max(0,h.morale))+' / '+fmt(K.mor));txt(fw.f,h.muede>.45?'erschöpft':h.muede>.22?'müde':'frisch');
-    txt(fw.t,h.faNoRun?fmt(K.walk*h.faV)+' m/s (kein Laufen)':fmt(K.walk*h.faV)+' · '+fmt(K.run*h.faV)+' m/s');txt(fw.r,K.fern?fmt(K.fern.reich)+' m · '+h.mun+'×'+(h.sperrG?' · keine freie Sicht: '+SICHT_TXT[h.sperrG]:WF(h.cx,h.cz)>.5?' · im Wald gedeckt':''):h.gedr>.3&&h.engaged?'Gedränge: Angriff schwächer':WF(h.cx,h.cz)>.5?'im Wald gedeckt':'Nahkampf');
+    txt(fw.t,h.faNoRun?fmt(K.walk*h.faV)+' m/s (kein Laufen)':fmt(K.walk*h.faV)+' · '+fmt(K.run*h.faV)+' m/s');txt(fw.r,K.fern||K.muske?fmt((K.fern||K.muske).reich)+' m · '+h.mun+'×'+(h.sperrG?' · keine freie Sicht: '+SICHT_TXT[h.sperrG]:WF(h.cx,h.cz)>.5?' · im Wald gedeckt':''):h.gedr>.3&&h.engaged?'Gedränge: Angriff schwächer':WF(h.cx,h.cz)>.5?'im Wald gedeckt':'Nahkampf');
   }else{fe.classList.remove('an');fensterId=-2;}
   // Knöpfe
   const L=selListe(),hz=L.length?L[0]:null;
@@ -9862,8 +10030,10 @@ function uiAktualisieren(){
      btnText('bSammeln','Sammeln',cs>0?'noch '+cs+' s':'Fliehende kehren um');btnText('bAnfeuern','Anfeuern',ca>0?'noch '+ca+' s':'Moral und Angriff');btnMarke('bSammeln',cs>0?String(cs):'');btnMarke('bAnfeuern',ca>0?String(ca):'');
      $('bSammeln').style.opacity=cs>0?.55:1;$('bAnfeuern').style.opacity=ca>0?.55:1;}}
   $('bHalt').style.opacity=$('bForm').style.opacity=hz?1:.55;
-  {const wn=hz&&phase==='schlacht'?faehigWahl(hz):null,nk=!!(wn&&wn!=='salve'&&hz.ant&&hz.engaged),we=!!(hz&&hz.faT>0),fg=wn==='feuerpfeil'?fpGrund():'',ein=!!(hz&&(wn==='feuerpfeil'?hz.fp:hz.fa===wn));$('bFaeh').hidden=!wn;$('bFaeh').style.opacity=nk||fg?.55:1;
-   const fb=$('bFaeh').querySelector('b');if(wn==='feuerpfeil'&&!fg)btnZwei('bFaeh','Pfeile','Feuerpfeile',ein?1:0,'Feuerpfeile · '+(ein?'an':'aus'));else{if(fb._z){fb._z=null;fb.className='';fb._v=null;}btnText('bFaeh',fg?'Nicht '+fg.replace(' nicht',''):wn?FAEH_NAME[wn]:'Fähigkeit',!hz?'Einheit wählen':!wn?'keine':fg?'Feuerpfeile '+fg:FAEH_NAME[wn]+' · '+(wn==='salve'?'bereit':nk?'im Nahkampf fest':we?'ordnet sich':ein?'an':'aus'));};btnBild('bFaeh',FAEH_BILD[wn]||'schildwall');klasse($('bFaeh'),'an',!!(hz&&(hz.fa||we||ein)));}
+  {const wn=hz&&phase==='schlacht'?faehigWahl(hz):null,nk=!!(wn&&wn!=='salve'&&hz.ant&&hz.engaged),we=!!(hz&&hz.faT>0),fg=wn==='feuerpfeil'?fpGrund():'',ein=!!(hz&&(wn==='feuerpfeil'?hz.fp:hz.fa===wn));$('bFaeh').hidden=!wn;$('bFaeh').style.opacity=nk||fg||wn==='salve'&&salveGrund(hz)?.55:1;
+   const fb=$('bFaeh').querySelector('b');if(wn==='feuerpfeil'&&!fg)btnZwei('bFaeh','Pfeile','Feuerpfeile',ein?1:0,'Feuerpfeile · '+(ein?'an':'aus'));else{if(fb._z){fb._z=null;fb.className='';fb._v=null;}btnText('bFaeh',fg?'Nicht '+fg.replace(' nicht',''):wn?FAEH_NAME[wn]:'Fähigkeit',!hz?'Einheit wählen':!wn?'keine':fg?'Feuerpfeile '+fg:FAEH_NAME[wn]+' · '+(wn==='salve'?salveGrund(hz)||'bereit':nk?'im Nahkampf fest':we?'ordnet sich':ein?'an':'aus'));};btnBild('bFaeh',FAEH_BILD[wn]||'schildwall');klasse($('bFaeh'),'an',!!(hz&&(hz.fa||we||ein)));
+   if(wn==='salve'&&feuerwaffe(hz)){const k=feuerKnopf(hz);btnText('bFaeh',k[0],k[1]);btnBild('bFaeh',k[0]==='Salve!'?'musk_salve':'musk_halt');$('bFaeh').style.opacity=1;klasse($('bFaeh'),'an',hz.halten);}}
+  {const k=phase==='schlacht'&&karreeKann(hz);$('bKarree').hidden=!k;if(k){const an=imKarreeBilden(hz),we=hz.faT>0;btnText('bKarree',an?'Linie':'Karree',we?'ordnet sich':an?'Karree auflösen':'gegen Reiter');btnBild('bKarree',an?'linie':'karree');klasse($('bKarree'),'an',an);$('bKarree').style.opacity=hz.engaged?.55:1;}}
   if(hz){
     const ang=hz.stance==='angreifen';
     btnZwei('bHalt','Halten','Angreifen',ang?1:0,hz.fern?(ang?'rückt in Schussweite':'schießt vom Platz'):(ang?'stürmt auf Feinde':'steht fest'));
@@ -9920,7 +10090,7 @@ function bannerSchritt(){
     const u=U[i],b=BN[i];if(!b)continue;
     let op=0,x=0,y=0,s=1;
     if(!gone(u)&&phase!=='laden'&&!(u.side===1&&u.vers)){
-      _bnp.set(u.cx,(BU&&u.wehr?u.wehr.oben+4:H(u.cx,u.cz)+9+(WA&&u.wehr?WA.h*.7:0)),u.cz);const dist=camera.position.distanceTo(_bnp);_bnp.project(camera);
+      _bnp.set(u.cx,(BU&&u.wehr?u.wehr.oben+4:H(u.cx,u.cz)+(u.reit||u.ele?6:4.6)+(WA&&u.wehr?WA.h*.7:0)),u.cz);const dist=camera.position.distanceTo(_bnp);_bnp.project(camera);
       x=(_bnp.x+1)*.5*W;y=(1-_bnp.y)*.5*Hh;
       op=_bnp.z>1?0:Math.max(0,Math.min(1,(dist-26)/22));        // in der Nähe ausblenden
       if(u.side===1&&WBANN<1e8){let m=1e9;for(const v of U)if(v.side===0&&!gone(v)){const e=Math.hypot(v.cx-u.cx,v.cz-u.cz);if(e<m)m=e;}if(m>WBANN)op=0;else if(m>WBANN-25)op*=(WBANN-m)/25;}   // Nebel: Feind erst nah zu sehen
@@ -10031,6 +10201,7 @@ $('bAnfeuern').onclick=()=>{anfeuern(0);uiAktualisieren();};
 $('bLoesen').onclick=()=>{for(const u of selListe())if(u.def.reit&&phase==='schlacht')loesen(u);uiAktualisieren();};
 $('bPlaenk').onclick=()=>{const L=selListe();if(!L.length)return;const s=!L[0].plaenk;for(const u of L)if(u.fern)u.plaenk=s;uiAktualisieren();};
 $('bRicht').onclick=()=>{if(!selListe().length)return;RICHT=!RICHT;if(RICHT)hinweis('Tippe dorthin, wohin sie schauen sollen');uiAktualisieren();};
+$('bKarree').onclick=()=>{let an=null;for(const u of selListe()){if(!karreeKann(u))continue;if(an===null)an=!imKarreeBilden(u);karreeSchalten(u,an);}uiAktualisieren();};
 $('bForm').onclick=()=>{const L=selListe();if(!L.length)return;const e=!L[0].eng;for(const u of L){u.eng=e;faehigFk(u);}uiAktualisieren();};
 $('bFaeh').onclick=()=>{let an=null;for(const u of selListe()){const n=faehigWahl(u);if(n==='feuerpfeil'){if(an===null)an=!u.fp;if(!!u.fp!==an)faehigAnwenden(u,n);}else if(n)faehigAnwenden(u,n);}uiAktualisieren();};   // Gruppe: alle gleich schalten
 $('bPause').onclick=()=>{pausiert=!pausiert;uiAktualisieren();};

@@ -1,7 +1,7 @@
 /* ===================== ✕ geht genau eine Ebene zurück (30.12., UI-Konzept Etappe 1) =====================
    Öffnet ein Tipp in einem Schauplatz oder Fenster eine tiefere Ebene (altes Fenster oder Unterseite), merkt RW die Seite davor.
    ✕ (auch Escape und „Abbrechen“) führt dorthin zurück, ohne Merker zur Karte. Fenster zu Fenster regelt weiter NAVSTK (077).
-   Nur im freien Spiel und im Startmenü; die Geschichten behalten vorerst „‹ Zurück“. */
+   Gilt überall, wo die neue Oberfläche gilt, und im Startmenü. */
 let RW=[],RW_LAUF=false;
 const rueckAn=()=>{try{return!$('#start').hidden||lstAn();}catch(e){return false;}};
 // Die Ebene, die gerade zu sehen ist: Schlüssel und wie man sie wieder öffnet
@@ -13,6 +13,8 @@ function rwJetzt(){
     if(k==='hsz')return{art:'sz',key:'hof',auf:szHof};if(k==='hfu')return{art:'sz',key:'hfu:'+HOFU.key,auf:HOFU.auf};if(k==='hz2'){const t=(/hz-(\w+)/.exec(c)||[])[1];return{art:'sz',key:'hof',auf:t==='ag'?()=>openHof('ag'):()=>szHof2(t),...(t==='ag'?{key:'geheim'}:{})};}
     if(k==='vsz'){const f=VSZ.f;return{art:'sz',key:'vsz',auf:()=>openDiplomacy(f)};}
     if(k==='stsz'&&!/rosz|gvsz/.test(c)){const pi=STZ.pi;return{art:'sz',key:k,auf:()=>szStadt(pi)};}
+    if(k==='hrsz'){const id=HT.id,m=HT.m,x=HT.x;return{art:'sz',key:'heer'+(m?':'+m:''),auf:()=>szHeer(id,m,x)};}
+    if(k==='gssz')return{art:'sz',key:k,auf:szGesch};if(k==='mrsz'){const w=MH_W;return{art:'sz',key:k,auf:()=>szMehr(w)};}
     if(k==='fsz')return{art:'sz',key:k,auf:()=>openResearch()};if(k==='lgsz')return{art:'sz',key:k,auf:szLage};
     return{art:'sz',key:c,auf:null};}
   if($('#modal').hidden)return null;
