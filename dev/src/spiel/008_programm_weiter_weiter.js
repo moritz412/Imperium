@@ -154,7 +154,7 @@ function orderParts(pi){
   {const h=holyCount(f);if(h)parts.push(['Heilige Stätten',Math.min(2,h)]);}
   if(regionHeld(f,PROV_DEF[pi].reg))parts.push(['Region vereint',1]);
   parts.push(...titleOrderParts(f,pi));
-  {const E=S.fac[f].eco;if(E&&typeof zsAn==='function'&&zsAn(pi)){parts.push(...zsParts(pi));if(E.iso&&E.iso.includes(pi))parts.push(['Abgeschnitten',-1]);}else if(E){const fr=E.isoFr&&E.isoFr[pi]!=null?E.isoFr[pi]:E.foodR;if(fr<0.8&&!noHunger(pi))parts.push(['Hunger',-2]);if(E.iso&&E.iso.includes(pi))parts.push(['Abgeschnitten',-1]);{const h=shInit(P),su=P.sup;if(su){if(h.c>0.1){if(su.c>=0.9)parts.push([tierName(1)+' versorgt',1]);else if(su.c<0.5)parts.push([tierName(1)+' unzufrieden',-1]);}if(h.n>0.05){if(su.n>=0.9)parts.push([tierName(2)+' versorgt',1]);else if(su.n<0.5)parts.push([tierName(2)+' unzufrieden',-2]);}}}}}
+  {const E=S.fac[f].eco;if(E&&typeof zsAn==='function'&&zsAn(pi)){parts.push(...zsParts(pi));if(E.iso&&E.iso.includes(pi))parts.push(['Abgeschnitten',-1]);}else if(E){const fr=E.isoFr&&E.isoFr[pi]!=null?E.isoFr[pi]:E.foodR;if(fr<0.8&&!noHunger(pi))parts.push(['Hunger',-2]);if(E.iso&&E.iso.includes(pi))parts.push(['Abgeschnitten',-1]);{const h=shInit(P),su=P.sup;if(su){if(h.c>0.1){if(su.c>=0.9)parts.push([tierName(1)+' versorgt',1]);else if(su.c<0.5)parts.push([tierName(1)+' unzufrieden',-1]);}if(h.n>0.05&&(f!==S.player||lvlOf(pi)>=4)){if(su.n>=0.9)parts.push([tierName(2)+' versorgt',1]);else if(su.n<0.5)parts.push([tierName(2)+' unzufrieden',-2]);}}}}}
   const gn=(S.fac[f].gains||[]).filter(t=>S.turn-t<10).length;if(gn>2)parts.push(['Überdehnung',-Math.min(4,(gn-2)*0.5)]);
   try{parts.push(...weltOrder(pi));}catch(e){}
   try{parts.push(...amkOrderParts(pi,f));}catch(e){}
