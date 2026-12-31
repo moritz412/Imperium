@@ -9,7 +9,7 @@ const E=(s,rolle,epoche,x,z,o)=>Object.assign({s,volk:'rom',kultur:'latein',roll
  // Sicht: eigene Reihe
  const reihe=(rolle,ep,o)=>[E(0,rolle,ep,0,-30,o),E(0,'sword',ep,0,-15),E(1,'sword',ep,0,30),E(1,'sword',ep,0,140)];
  for(const[n,rolle,ep,o,zu]of[['Muskete','missile',3,{},1],['Bogen','missile',2,{variante:'lang',kultur:'britisch'},0],['Kanone','art',4,{mann:30},1],['Blide','art',2,{mann:30},0]]){
-  r=await p.evaluate(async([e,zu,ki])=>{await stelle(e,ki);const S=SCHLACHT;S.start();const s=S._strahl(0,2),q=serie(2,'',12);return Object.assign(q,{s,txt:S.zustand(0),hin:S.hinweise()});},[reihe(rolle,ep,o),zu,[0,0]]);
+  r=await p.evaluate(async([e,zu,ki])=>{await stelle(e,ki);const S=SCHLACHT;S.start();S.units[1].halten=true;/* eigene Reihe hält Feuer (ab 1789 hat sie Musketen und zählte sonst mit) */const s=S._strahl(0,2),q=serie(2,'',12);return Object.assign(q,{s,txt:S.zustand(0),hin:S.hinweise()});},[reihe(rolle,ep,o),zu,[0,0]]);
   ok(n+(zu?': eigene Reihe sperrt, Grund steht an der Einheit':': schießt über die eigene Reihe'),r.s==='reihe'&&(zu?!r.schuss&&r.txt==='keine Sicht':r.schuss>0),r);
   if(n==='Muskete'){ok('Einmaliger Hinweis erklärt den Grund',await p.evaluate(()=>SCHLACHT.hinweise().some(t=>/ohne freie Sicht/.test(t))),r.hin);await p.evaluate(()=>{SCHLACHT.waehle(0);const u=SCHLACHT.units[0];SCHLACHT.kamera(Math.PI,.35,48,u.mx,u.mz+12);});await p.waitForTimeout(2500);await p.screenshot({path:'/tmp/bild_sicht_reihe.png'});
    ok('Spieler: keine selbsttätige Bewegung',await p.evaluate(()=>Math.hypot(SCHLACHT.units[0].cx,SCHLACHT.units[0].cz+30)<1.5&&!SCHLACHT.units[0].hasDest));}}

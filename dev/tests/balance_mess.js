@@ -31,7 +31,7 @@ if(FALL==='besondere'){const K=JSON.parse(fs.readFileSync(__dirname+'/../proto/e
   for(const art of['mann','kost']){const gm=Math.round(art==='kost'?n*kg*.8:n),vm=Math.round(art==='kost'?n*.8:n);
    L.push({k:`${v}${gegen?'-gegen-'+gegen:''} ${art}`,saat,ki:[1,1],max:900,e:[E(s,V.role,ep,0,s?32:-32,{variante:v,kultur,volk:'probe',mann:vm,tag:'neu'}),E(1-s,gegen?K.VARIANTS[gegen].role:V.role,ep,0,s?-32:32,{variante:gegen,kultur,volk:'probe',mann:gm})]});}}}
 const WEIT=+(process.env.WEIT||0);if(WEIT)for(const f of L)if(f.e)f.e=f.e.map(e=>Object.assign({},e,{z:e.z+Math.sign(e.z)*WEIT}));
-const Q=L.filter(f=>!NUR||f.k.includes(NUR));let n=0;
+const Q=L.filter(f=>!NUR||f.k.includes(NUR));let n=0;if(process.env.FEST)Q.forEach(f=>f.fest=1);   // FEST=1: Zufall je Rechenschritt neu gesetzt, damit Nebenläufe zwischen den Rechenblöcken das Ergebnis nicht verschieben (Vergleich alt/neu)
 // Absicherung (31.12.): Jede Schlacht lässt Speicher liegen, der Lauf blieb darum stehen. Nach PRO_SEITE Gefechten (Standard 6) kommt eine frische Seite; hängt ein Schritt, wird die Seite ersetzt und das Gefecht einmal wiederholt.
 const PRO_SEITE=+(process.env.PRO_SEITE||6),frist=(p,ms,was)=>{let t;return Promise.race([p,new Promise((_,n)=>{t=setTimeout(()=>n(new Error('Zeit überschritten: '+was)),ms);})]).finally(()=>clearTimeout(t));};
 async function seite(b){const p=await b.newPage({viewport:{width:320,height:200}});p.setDefaultTimeout(240000);p.on('pageerror',e=>console.log('FEHLER',e.message));await p.route(/fonts\.g/,r=>r.abort());
@@ -46,10 +46,10 @@ async function arbeiter(b){let p=null,zahl=0;const zu=async()=>{if(p)await frist
     const ok=await S.gefecht(f.g||{id:f.k+f.saat,n:'Messung',seiten:['A','B'],text:'',umgebung:'keine',einheiten:f.e});if(!ok)throw new Error('Gefecht nicht geladen');
     S.kiSeiten(!!f.ki[0],!!f.ki[1]);if(f.ki[0])S.units.forEach(u=>S.haltung(u.i,'angreifen'));/* Seite 0 steht sonst auf „halten“ und setzt nicht nach */if(f.halt)S.units.forEach(u=>S.haltung(u.i,'halten'));if(f.halt1)S.units.forEach(u=>u.side&&S.haltung(u.i,'halten'));_saat(h*3+f.saat*7919+(f.ep||0)*77);S.start();
     if(f.flucht)S.units[0].morale=0;
-    window.DG=window._DG?{}:0;window._m={lk:0,la:null,z0:-1,t0:0,k0:null,U:S.units.map(()=>({w:null,f:null,ge:0,g0:0,nf:0,kes:0})),wl:[],gk:0,wn:0,nm:0};},f),90000,'Aufbau');
+    window.DG=window._DG?{}:0;window._m={fest:f.fest?h*13+f.saat*101+(f.ep||0):0,schritt:0,lk:0,la:null,z0:-1,t0:0,k0:null,U:S.units.map(()=>({w:null,f:null,ge:0,g0:0,nf:0,kes:0})),wl:[],gk:0,wn:0,nm:0};},f),90000,'Aufbau');
    let fertig=false,runden=0;while(!fertig){if(++runden>200)throw new Error('zu viele Runden');fertig=await frist(p.evaluate(f=>{const S=SCHLACHT,M=_m,t0=performance.now(),dt=f.wucht?.05:.5;
      while(S.phase==='schlacht'&&S.schlachtZeit<f.max&&performance.now()-t0<9000){
-      const v=f.wucht?[S.geschosse.wucht||0,S.units[1].gef]:0;S.rechne(dt,1/20);const t=S.schlachtZeit;
+      const v=f.wucht?[S.geschosse.wucht||0,S.units[1].gef]:0;if(M.fest)_saat(M.fest+(++M.schritt)*2654435761);S.rechne(dt,1/20);const t=S.schlachtZeit;
       {const z=S.zaehler.schlaege+S.geschosse.gesamt+S.zaehler.ansturm+S.zaehler.kills;if(M.k0!=null){if(z!==M.z0||M.la==null){M.la=t;M.z0=z;M.sn=0;}else{M.lk=Math.max(M.lk,t-M.la);if(t-M.la>30&&!M.sn){M.sn=1;(M.pause=M.pause||[]).push([Math.round(t),S.units.filter(u=>u.strength>0&&u.state!=='geflohen').map(u=>[u.side,u.def.sym,u.strength,u.state,Math.round(u.cx),Math.round(u.cz),+!!u.hasDest,+!!u.engaged])]);}}}}   // längste Lücke ohne Hieb, Schuss oder Tod nach der ersten Fühlung
       if(f.wucht&&(S.geschosse.wucht||0)===v[0]+1&&S.units[1].strength+S.units[1].gef-v[1]>=S.units[1].np*.6&&S.units[1].state!=='flieht')M.wl.push(S.units[1].gef-v[1]);
       if(f.mutfest)S.units[1].morale=S.units[1].def.mor;
