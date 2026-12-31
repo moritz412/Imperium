@@ -8,7 +8,7 @@ const E=(s,rolle,x,z,o)=>Object.assign({s,volk:'rom',kultur:'latein',rolle,epoch
  const form=i=>p.evaluate(i=>{const S=SCHLACHT,u=S.units[i],P=[];for(let k=0;k<S.units.length*60;k++){const q=S.soldat(k);if(q&&q.unit===i&&q.st<=3)P.push(q);}const xs=P.map(q=>q.x),zs=P.map(q=>q.z);return{fa:u.fa,b:+(Math.max(...xs)-Math.min(...xs)).toFixed(1),t:+(Math.max(...zs)-Math.min(...zs)).toFixed(1),n:u.strength,np:u.np,mor:Math.round(u.morale),state:u.state};},i);
  // 1 Knopf
  await auf([E(0,'spear',0,-20),E(1,'cav',0,110,{variante:'kuerass'})]);const l=await form(0);
- await p.evaluate(()=>{SCHLACHT.waehle(0);});await p.waitForTimeout(700);
+ await p.evaluate(()=>{SCHLACHT.waehle([0]);});await p.waitForTimeout(700);
  ok('Knopf Karree sichtbar',await p.isVisible('#bKarree'),await p.evaluate(()=>document.querySelector('#bKarree').innerText));
  await p.click('#bKarree');await lauf(12);const q=await form(0);
  ok('nach dem Aufbau ein Viereck',q.fa==='karree'&&Math.abs(q.b-q.t)<2&&q.t>l.t+2,{linie:[l.b,l.t],karree:[q.b,q.t]});
@@ -25,5 +25,5 @@ const E=(s,rolle,x,z,o)=>Object.assign({s,volk:'rom',kultur:'latein',rolle,epoch
  ok('Computer löst es wieder auf',(await p.evaluate(()=>SCHLACHT.units[1].fa!=='karree')),await form(1));
  // 4 kein Karree für Antike, Reiter, Geschütze
  await auf([E(0,'spear',0,-20,{epoche:0}),E(0,'cav',30,-20,{variante:'dragoner'}),E(0,'art',-30,-20),E(1,'spear',0,60,{epoche:0})]);
- let vis=[];for(const i of[0,1,2]){await p.evaluate(i=>SCHLACHT.waehle(i),i);await p.waitForTimeout(500);vis.push(await p.isVisible('#bKarree'));}ok('kein Karree für Antike, Reiter, Geschütze',!vis.some(v=>v),vis);
+ let vis=[];for(const i of[0,1,2]){await p.evaluate(i=>SCHLACHT.waehle([i]),i);await p.waitForTimeout(500);vis.push(await p.isVisible('#bKarree'));}ok('kein Karree für Antike, Reiter, Geschütze',!vis.some(v=>v),vis);
  ok('keine Seitenfehler',!errs.length,errs.slice(0,3));console.log(schlecht?'FEHLER '+schlecht:'ALLES OK');await b.close();process.exit(schlecht?1:0);})().catch(e=>{console.log('ABBRUCH',e.message);process.exit(1);});
