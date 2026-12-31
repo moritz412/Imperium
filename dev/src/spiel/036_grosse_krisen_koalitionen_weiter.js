@@ -101,7 +101,7 @@ function openReview(back){if(!S)return;const R=revOf();revSnap();const me=S.play
   const s0=R.sn[0],n0=R.p0!=null?R.p0:(s0?[...s0.s].filter(ch=>ch.charCodeAt(0)-48===R.fk.indexOf(me)+1).length:0),n=provsOf(me).length;
   const box=(l,v)=>`<div><span>${l}</span><b>${v}</b></div>`;
   const bat=R.bat.slice().sort((a,b)=>b.m-a.m).slice(0,5).map(b=>`<li><span class="muted">${fmtYear(b.y)}</span> ${b.w?'⚔':'✖'} ${esc(PROV_DEF[b.p]?PROV_DEF[b.p].name:'')}: ${esc(FACTIONS[b.a]?FACTIONS[b.a].name:'')} gegen ${esc(FACTIONS[b.d]?FACTIONS[b.d].name:'')} · ${b.m.toLocaleString('de-DE')} Mann · ${b.w?'gewonnen':'verloren'}</li>`).join('');
-  const rul=R.rul.map((r,i)=>{const nx=R.rul[i+1],t1=nx?nx.t:S.turn;return`<li><span class="muted">${fmtYear(r.y)}</span> ${esc(r.n)}${r.h?' <span class="muted">· Haus '+esc(r.h)+'</span>':''} · ${t1-r.t} ${t1-r.t===1?'Runde':'Runden'}${nx?'':' (regiert)'}</li>`;}).join('');
+  const rul=R.rul.map((r,i)=>{const nx=R.rul[i+1],t1=nx?nx.t:S.turn;return`<li><span class="muted">${fmtYear(r.y)}</span> ${esc(r.n)}${r.h?' <span class="muted">· '+esc(hausN(r.h))+'</span>':''} · ${t1-r.t} ${t1-r.t===1?'Runde':'Runden'}${nx?'':' (regiert)'}</li>`;}).join('');
   const pr={brk:0,hist:1,conq:2,win:3,lost:4},ev=(S.chron||[]).slice().sort((a,b)=>(pr[a.k]??9)-(pr[b.k]??9)||a.t-b.t).slice(0,10).sort((a,b)=>a.t-b.t),ico={brk:'★',hist:'📜',conq:'⚔',lost:'✖',win:'🛡'};
   const evH=ev.map(d=>`<li><span class="muted">${fmtYear(d.y)}</span> ${ico[d.k]||'·'} ${esc(d.txt)}</li>`).join('');
   const head=Z?`${esc(SCEN[Z.id]?SCEN[Z.id].n:'Geschichte')}${Z.over?(Z.res==='win'?' · gewonnen, Wertung '+esc(Z.rank||''):Z.res==='lose'?' · verloren':' · beendet'):''}`:(S.victory?'Sieg: '+esc(S.victory):'Endlosspiel');
@@ -246,7 +246,7 @@ function bkPages(){const f=S.player,F=FACTIONS[f],P=[],toc=[];let house='';try{h
   const books=(S.books||[]).slice(),cur=chronBook();cur.cur=true;try{cur.own=bkOwnSnap();}catch(e){}const maps=[];if((cur.deeds||[]).length||!books.length)books.push(cur);
   const ini=t=>{t=String(t);const m=t.match(/^(\s*)(\S)/);return m?`<span class="bkini">${esc(m[2])}</span>${esc(t.slice(m[0].length))}`:esc(t);};
   const pic=(u,cap)=>`<div class="bkpic" style="background-image:url('${u}')"></div>${cap?`<p class="bkcap">${esc(cap)}</p>`:''}`;
-  P.push(`<div class="bkcover"><span class="crest bkcrest" style="${cst(f)}"></span><p class="bkey">Das Buch des Reiches</p><h2>${esc(F.name)}</h2>${house?`<p class="bksub">Chronik des Hauses ${esc(house)}</p>`:''}<p class="bksub">${books.length?fmtYear(books[0].from):''} bis ${fmtYear(S.year)}</p></div>`);
+  P.push(`<div class="bkcover"><span class="crest bkcrest" style="${cst(f)}"></span><p class="bkey">Das Buch des Reiches</p><h2>${esc(F.name)}</h2>${house?`<p class="bksub">Chronik: ${esc(hausN(house))}</p>`:''}<p class="bksub">${books.length?fmtYear(books[0].from):''} bis ${fmtYear(S.year)}</p></div>`);
   const tocAt=P.length;P.push('');
   books.forEach((B,bi)=>{toc.push([B,P.length]);
     P.push(pic(`img/ep_${clamp(B.e,0,4)}.webp`,fmtYear(B.from)===fmtYear(B.to)?`seit ${fmtYear(B.from)}`:`${fmtYear(B.from)} bis ${fmtYear(B.to)}`));

@@ -24,17 +24,17 @@ Die Namen sind die Ortsnamen der Epoche. „–“ = Provinz noch ohne Orte.
 | Norditalien | Mediolanum | Mediolanum | Mailand | Venedig | Mailand | Mailand: spätrömische Residenz, Signorie, Hauptstadt des Königreichs Italien. Frühe Neuzeit: Venedig | Völkerwanderung: Ravenna fehlt als Ort; Venedig oder Mailand |
 | Tyrrhenische Inseln | Syrakus | Syrakus | Syrakus | Syrakus | Syrakus | Syrakus, Sitz Siziliens in Antike und byzantinischer Zeit | Ab dem Mittelalter wäre Palermo richtig, fehlt als Ort |
 | Africa | Karthago | Karthago | Tunis | Tunis | Tunis | Karthago, später Tunis | Mittelalter: Kairouan |
-| Mauretanien | Iol | Tingis | Volubilis | Algier | Algier | Caesarea, Residenz Mauretaniens; dann Tanger; im Mittelalter Fès (beim Ort Volubilis); danach Algier | Frühe Neuzeit und Napoleon: Fès oder Algier |
+| Mauretanien | Iol | Tingis | Fes | Algier | Algier | Caesarea, Residenz Mauretaniens; dann Tanger; im Mittelalter Fès (beim Ort Volubilis); danach Algier | Frühe Neuzeit und Napoleon: Fès oder Algier |
 | Ägypten | Alexandria | Alexandria | Kairo | Kairo | Kairo | Alexandria, dann Kairo (beim Ort Memphis) |  |
 | Levante | Antiochia | Damaskus | Damaskus | Damaskus | Damaskus | Antiochia, dann Damaskus (Omaijaden, Mamluken, Provinzsitz) | Frühe Neuzeit: Aleppo |
 | Mesopotamien | Seleukeia | Ktesiphon | Bagdad | Bagdad | Bagdad | Seleukeia, Ktesiphon, Bagdad am selben Ort |  |
-| Westliches Kleinasien | Ephesos | Ephesos | Bursa | Bursa | Izmir | Ephesos, Sitz der Provinz Asia; Bursa als erste osmanische Hauptstadt; Smyrna als Handelsstadt um 1800 | Mittelalter: Smyrna, Nikaia fehlt |
-| Anatolien | Ankyra | Ankyra | Konya | Konya | Ankara | Ankyra, Sitz Galatiens; Konya, Sitz der Seldschuken von Rum | Antike: Amaseia; Frühe Neuzeit: Ankara |
-| Kaukasus und Armenien | Armavir | Armavir | Tiflis | Tiflis | Tiflis | Armavir (Armenien), dann Tiflis | Mittelalter: Ani fehlt |
+| Westliches Kleinasien | Ephesos | Ephesos | Nikaia | Bursa | Izmir | Ephesos, Sitz der Provinz Asia; Bursa als erste osmanische Hauptstadt; Smyrna als Handelsstadt um 1800 | Mittelalter: Smyrna, Nikaia fehlt |
+| Anatolien | Ankyra | Ankyra | Konya | Konya | Angora | Ankyra, Sitz Galatiens; Konya, Sitz der Seldschuken von Rum | Antike: Amaseia; Frühe Neuzeit: Ankara |
+| Kaukasus und Armenien | Armavir | Dwin | Tiflis | Tiflis | Tiflis | Armavir (Armenien), dann Tiflis | Mittelalter: Ani fehlt |
 | Hellas | Athen | Korinth | Theben | Korinth | Athen | Athen; byzantinisch Korinth, dann Theben (Seide); Morea; Athen | Mittelalter und Frühe Neuzeit |
 | Makedonien und Thrakien | Pella | Konstantinopel | Konstantinopel | Istanbul | Istanbul | Pella und Thessalonike, dann Konstantinopel |  |
-| Illyrien und Epirus | Scodra | Epidamnos | Skopje | Skopje | Skopje | Scodra (illyrisches Königreich), Dyrrhachion, dann Skopje (serbisches Zarenreich) | Frühe Neuzeit: Sarajevo fehlt |
-| Dakien und Moesien | Sarmizegetusa | Oescus | Tarnowo | Karlsburg | Karlsburg | Sarmizegetusa; Moesien mit Tarnowo (Bulgarien); Siebenbürgen mit Weißenburg | Napoleon: Bukarest fehlt |
+| Illyrien und Epirus | Scodra | Dyrrhachion | Skopje | Üsküb | Üsküb | Scodra (illyrisches Königreich), Dyrrhachion, dann Skopje (serbisches Zarenreich) | Frühe Neuzeit: Sarajevo fehlt |
+| Dakien und Moesien | Sarmizegetusa | Oescus | Tarnowo | Weißenburg | Karlsburg | Sarmizegetusa; Moesien mit Tarnowo (Bulgarien); Siebenbürgen mit Weißenburg | Napoleon: Bukarest fehlt |
 | Pannonien und Alpen | Carnuntum | Vindobona | Buda | Wien | Wien | Carnuntum, später Wien; im Mittelalter Buda | Völkerwanderung: kein klarer Ort |
 | Südgallien | Narbo | Tolosa | Toulouse | Lyon | Lyon | Narbo (Gallia Narbonensis), Toulouse (Westgoten), Lyon | Antike: Massalia |
 | Mittelgallien | Bibracte | Burdigala | Bordeaux | Bordeaux | Bordeaux | Bibracte und Augustodunum, dann Bordeaux (Aquitanien) | Antike und Völkerwanderung mehrere Kandidaten |
@@ -49,7 +49,7 @@ Die Namen sind die Ortsnamen der Epoche. „–“ = Provinz noch ohne Orte.
 | Weichselland | Weichselmündung | Wawel | Krakau | Warschau | Warschau | Bernsteinküste, dann Krakau, ab 1596 Warschau | Antike: kaum Städte |
 | Baltikum und Finnland | Daugmale | Daugmale | Riga | Riga | Riga | Daugmale, später Riga | Wenig Städte, auch Polozk |
 | Skandinavien | Uppåkra | Uppsala | Lund | Stockholm | Stockholm | Uppåkra (Lund); Uppsala; Lund als Erzbistum; Stockholm | Kopenhagen fehlt |
-| Pontische Steppe | Pantikapaion | Itil | Sarai | Bachtschyssaraj | Odessa | Pantikapaion; Itil und Sarai; Bachtschysaraj (Krimkhanat); Odessa | Napoleon |
+| Pontische Steppe | Pantikapaion | Semender | Sarai | Bachtschyssaraj | Odessa | Pantikapaion; Itil und Sarai; Bachtschysaraj (Krimkhanat); Odessa | Napoleon |
 | Russische Wälder | Gelonos | Kiew | Kiew | Moskau | Sankt Petersburg | Gelonos; Kiew; Moskau; Sankt Petersburg | Napoleon: Moskau |
 | Persien | Ekbatana | Isfahan | Isfahan | Isfahan | Isfahan | Ekbatana; dann Isfahan | Völkerwanderung: Istachr bei Persepolis |
 | Chorasan und Choresmien | – | Nischapur | Merw | Herat | Herat | Nischapur; Merw; Herat |  |
@@ -60,28 +60,28 @@ Die Namen sind die Ortsnamen der Epoche. „–“ = Provinz noch ohne Orte.
 | Sahara | – | Garama | Sidschilmasa | Agadez | Agadez | Garama; Sidschilmasa; Agadez |  |
 | Westlicher Sudan | – | – | Koumbi Saleh | Timbuktu | Timbuktu | Koumbi Saleh (Ghana), Timbuktu |  |
 | Mittlerer Sudan | – | – | Ndschimi | Gao | Kano | Ndschimi (Kanem), Gao (Songhai), Kano | Frühe Neuzeit: Ngazargamu |
-| Wolga und Ural | – | Itil | Bolgar | Itil | Orenburg | Itil; Bolgar; Astrachan; Orenburg | Kasan liegt in der Provinz Rus |
+| Wolga und Ural | – | Itil | Bolgar | Astrachan | Orenburg | Itil; Bolgar; Astrachan; Orenburg | Kasan liegt in der Provinz Rus |
 | Swahili-Küste | – | – | Kilwa Kisiwani | Mombasa | Unguja | Kilwa, Mombasa, Sansibar |  |
 | Hochland von Simbabwe | – | – | Groß-Simbabwe | Zvongombe | Khami | Groß-Simbabwe, Mutapa, Rozwi | Napoleon |
 | Große Seen | – | – | Mengo | Mengo | Mengo | Buganda |  |
 | Madagaskar | – | – | Antananarivo | Antananarivo | Antananarivo | Antananarivo |  |
-| Neuspanien | – | – | – | Tenochtitlan | Tenochtitlan | Mexiko (beim Ort Tenochtitlan) |  |
-| Mittelamerika | – | – | – | Iximché | Iximché | Guatemala |  |
+| Neuspanien | – | – | – | Tenochtitlan | Mexiko | Mexiko (beim Ort Tenochtitlan) |  |
+| Mittelamerika | – | – | – | Iximché | Guatemala | Guatemala |  |
 | Karibik | – | – | – | Santo Domingo | Havanna | Santo Domingo, dann Havanna |  |
-| Neufrankreich und Neuengland | – | – | – | Québec | Neu-Amsterdam | Québec; um 1800 New York | Napoleon: Boston oder Québec |
+| Neufrankreich und Neuengland | – | – | – | Québec | New York | Québec; um 1800 New York | Napoleon: Boston oder Québec |
 | Virginia und Carolina | – | – | – | Jamestown | Philadelphia | Jamestown, dann Philadelphia |  |
 | Der Westen | – | – | – | – | Santa Fe | Santa Fe |  |
 | Neugranada | – | – | – | Santafé de Bogotá | Santafé de Bogotá | Bogotá, Sitz des Vizekönigs |  |
 | Peru | – | – | – | Lima | Lima | Lima, Sitz des Vizekönigs | Frühe Neuzeit: Cusco |
 | Chile | – | – | – | Santiago | Santiago | Santiago |  |
 | Río de la Plata | – | – | – | Buenos Aires | Buenos Aires | Buenos Aires |  |
-| Brasilien | – | – | – | Salvador | São Sebastião | Salvador, ab 1763 Rio |  |
+| Brasilien | – | – | – | Salvador | Rio de Janeiro | Salvador, ab 1763 Rio |  |
 | Hindustan | – | – | – | Delhi | Delhi | Delhi |  |
 | Afghanistan | – | – | – | Kabul | Kabul | Kabul | Napoleon: Kandahar |
 | Indus | – | – | – | Multan | Multan | Multan |  |
 | Gujarat und Malwa | – | – | – | Ahmedabad | Ahmedabad | Ahmedabad |  |
 | Bengalen | – | – | – | Dhaka | Kalkutta | Dhaka, dann Kalkutta |  |
-| Dekkan | – | – | – | Bijapur | Golkonda | Bijapur, dann Haidarabad (beim Ort Golkonda) |  |
+| Dekkan | – | – | – | Bijapur | Haiderabad | Bijapur, dann Haidarabad (beim Ort Golkonda) |  |
 | Südindien | – | – | – | Hampi | Madras | Vijayanagara, dann Madras |  |
 | Nordchina | Luoyang | Luoyang | Kaifeng | Peking | Peking | Luoyang und Kaifeng, ab den Ming Peking |  |
 | Westchina und Sichuan | Xianyang | Chang'an | Chang'an | Xi'an | Xi'an | Chang'an (Xi'an) | Ab der Frühen Neuzeit: Chengdu |

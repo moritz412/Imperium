@@ -71,8 +71,8 @@ function vmRevolt(c){const me=S.player,V=vmS()[c],room=pk2Room(),nm=vmName(c);
   const sl=pk2Realm(me,ps,{name:`Bund der ${nm}`,ruler:'Fürst',k:'vm',units:clamp(2+ps.length,3,8)});if(!sl)return null;
   vmRealmFix(sl,c,ps);pk2Lose(ps.length);addMod(me,'order',-1,6,'Abfall eines Volkes');V.z=45;V.wish=null;V.nw=S.turn+4;V.cdA=S.turn+15;V.rv=(V.rv||0)+1;
   addLog(`Die ${nm} sagen sich los: ${ps.map(pi=>PROV_DEF[pi].name).join(', ')} ${ps.length>1?'folgen':'folgt'} ${dynOf(sl).ruler.n}, ihr Heer zieht gegen dich.`,true,'bad');try{chronAdd('lost',`Die ${nm} sagen sich los`);}catch(e){}pk2Queue({k:'sec',sl});try{syncTokens();}catch(e){}return sl;}
-function vmRealmFix(sl,c,ps){const F=S.fac[sl];F.culO=c;try{const cnt={};for(const pi of ps){const r=S.prov[pi].rel;if(r)cnt[r]=(cnt[r]||0)+1;}let r=null,v=0;for(const x in cnt)if(cnt[x]>v){v=cnt[x];r=x;}if(r)F.rel=r;}catch(e){}
-  try{const n=cGiven(sl,'m',ep());if(n)dynOf(sl).ruler.n=n;}catch(e){}if(F.pk2)F.pk2.c0=c;}
+function vmRealmFix(sl,c,ps){const F=S.fac[sl];F.culO=c;if(F.pk2)F.pk2.c0=c;try{const cnt={};for(const pi of ps){const r=S.prov[pi].rel;if(r)cnt[r]=(cnt[r]||0)+1;}let r=null,v=0;for(const x in cnt)if(cnt[x]>v){v=cnt[x];r=x;}if(r)F.rel=r;}catch(e){}
+  try{delete F.dyn;const D=dynOf(sl);if(D.ruler.sex!=='m'){D.ruler.sex='m';orName(D.ruler,sl);}D.ruler.age=Math.max(28,D.ruler.age);D.pret=null;}catch(e){}}
 // KI: große Reiche verlieren selten ein unzufriedenes Volk (halbe Chance, höchstens alle 12 Runden ein Fall weltweit)
 function vmAiRound(){if(!S||S.mp||S.scen||S.turn%6!==0||(S.vmAi||-99)+12>S.turn)return;
   for(const f of PLAYABLE){if(f==='horde'||f==='frei'||isHumanP(f)||!alive(f)||pk2Of(f))continue;const own=provsOf(f);if(own.length<35)continue;const fc=facCul(f),cnt={};

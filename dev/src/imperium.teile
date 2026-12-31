@@ -101,6 +101,7 @@ spiel/013_ton_musik.js
 spiel/014_epochen_nachfolgevoelker.js
 spiel/015_wappen.js
 spiel/016_asien_1.js
+spiel/016b_ortsnamen.js
 spiel/017_funktionen_einzelgeschichten.js
 spiel/018_teil.js
 spiel/019_teil.js
@@ -118,6 +119,8 @@ spiel/030_epochenwechsel_als_moment_weiter.js
 spiel/031_epochenwechsel_als_moment_weiter.js
 spiel/032_feldherren_hof.js
 spiel/033_feldherren_hof_weiter.js
+spiel/033b_haeuser.js
+spiel/033c_namen_luecken.js
 spiel/034_dynastie.js
 spiel/035_grosse_krisen_koalitionen.js
 spiel/036_grosse_krisen_koalitionen_weiter.js

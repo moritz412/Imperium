@@ -1,5 +1,4 @@
 // ===== Asien Stufe 1: Mandat des Himmels (China), Tributsystem, Shogunat (Japan) =====
-const MAND_HOUSES=['Han','Jin','Sui','Tang','Song','Yuan','Ming','Qing','Liang','Zhou','Chen','Wei'];
 function mandOn(f){try{return!!(S&&f&&f!=='frei'&&f!=='horde'&&S.fac[f]&&addonOn('as')&&facCul(f)==='chinesisch');}catch(e){return false;}}
 function mandOf(f){const F=S&&S.fac[f];return F&&F.mand!=null?F.mand:50;}
 function mandName(m){return m>75?'unangefochten':m>=50?'gefestigt':m>=25?'brüchig':'verloren';}
@@ -32,10 +31,10 @@ function mandRound(){const e=ep();
     F.mand=Math.round(m*10)/10;
     // Dynastiewechsel: das Mandat ist verloren, ein neues Haus greift nach dem Thron
     if((F.mandX==null||S.turn-F.mandX>=40)&&(m<15&&Math.random()<0.03||m<25&&Math.random()<0.01)){F.mandX=S.turn;
-      try{const D=dynOf(f),old=D.house,L=MAND_HOUSES.filter(x=>x!==old);D.house=rnd1x(L);const r=newPerson('m',30+Math.floor(Math.random()*15));adultTraits(r);D.ruler=r;D.since=S.turn;}catch(er){}
+      try{const D=dynOf(f);D.house=neuesHaus(f,D.house);const r=orName(newPerson('m',30+Math.floor(Math.random()*15)),f);adultTraits(r);D.ruler=r;D.since=S.turn;}catch(er){}
       F.gold=Math.round(F.gold*0.7);F.mand=45;addMod(f,'order',-1,6,'Dynastiewechsel');
       for(const t of trisOf(f))triEnd(f,t,'der Dynastiewechsel hat die Gesandten verunsichert');
-      if(f===S.player||knows(f))addLog(`Das Mandat des Himmels ist auf ein neues Haus übergegangen: In ${FACTIONS[f].name} herrscht jetzt das Haus ${(()=>{try{return dynOf(f).house;}catch(er){return'?';}})()}.`,true,f===S.player?'bad':'info');}}
+      if(f===S.player||knows(f))addLog(`Das Mandat des Himmels ist auf ein neues Haus übergegangen: In ${FACTIONS[f].name} herrscht jetzt das ${hausN((dynOf(f)||{}).house)}.`,true,f===S.player?'bad':'info');}}
   // Tributstaaten: kleine Zahlungen, Handel, regelmäßige Gesandtschaften
   for(const k in S.dip){const d=S.dip[k];if(!d.tri)continue;const[a,b]=k.split('|'),o=d.tri,t=o===a?b:a;
     if(!alive(o)||!alive(t)){d.tri=null;continue;}
@@ -132,10 +131,8 @@ const OAS_EP_CITY={
  aceh:[null,null,"Lamuri","Kutaraja","Kutaraja"],majapahit:[null,"Kanjuruhan","Medang","Trowulan","Surabaya"],sunda:[null,"Tarumanagara","Sunda Kelapa","Banten","Batavia"],
  brunei:[null,null,"Po-ni","Brunei","Brunei"],luzon:[null,null,"Tondo","Maynila","Manila"]};
 Object.assign(EP_CITY,OAS_EP_CITY);
-// Städtenamen wandeln sich mit den Epochen. Heißt die Provinz wie ihre Stadt, wandert der Provinzname mit.
+// Städtenamen je Epoche; Landschaften, Provinzen und die Namensfunktion: 016b_ortsnamen.js
 function epCity(id,e){const L=EP_CITY[id];if(!L)return null;let n=null;for(let k=0;k<=e&&k<L.length;k++)if(L[k])n=L[k];return n;}
-function applyEpochNames(){if(typeof S==='undefined'||!S)return;const e=ep();try{LOCIDX=null;}catch(x){}PROV_DEF.forEach((d,i)=>{if(d.city0==null){d.city0=d.city;d.name0=d.name;}const n=epCity(d.id,e)||d.city0;d.city=n;d.name=d.name0===d.city0?n:d.name0;
-  try{const el=PLAB[i];if(el&&el.childNodes[1]&&el.childNodes[1].nodeType===3&&el.childNodes[1].textContent!==d.name)el.childNodes[1].textContent=d.name;}catch(x){}});}
 function applyEpochLook(){needRender=3;try{syncTowns();}catch(e){console.warn('Siedlungen',e);}try{document.body.dataset.ep=ep();if(!document.getElementById('mapVig')){const v=document.createElement('div');v.id='mapVig';const gl=document.getElementById('gl');(gl&&gl.parentNode?gl.parentNode:document.body).insertBefore(v,gl?gl.nextSibling:null);}}catch(e){}ROADSIG='x';try{syncRoads();}catch(e){}try{applyEpochNames();}catch(e){console.warn('Namen',e);}try{scenNames();}catch(e){}
   const E=EPOCHS[ep()].look,haze=new THREE.Color(E.bg).lerp(new THREE.Color('#c2d4de'),0.8);
   scene.background.copy(haze);scene.fog.color.copy(haze);TMAT.uniforms.fogCol.value.copy(haze);
@@ -162,8 +159,8 @@ function checkEpoch(){
 }
 // Volkswechsel des Spielers beim Epochenwechsel: neues Herrscherhaus; bei anderem Kulturkreis kulturpassende Namen und – wenn die Untertanen mehrheitlich so glauben – der Glaube des neuen Volkes
 function peopleSwitch(f,c0){const F=S.fac[f],D=F&&F.dyn;if(!F)return;let c1=null;try{c1=facCul(f);}catch(e){}
-  if(D){const old=D.house;let h=null;try{h=cHouse(f);}catch(e){}if(!h||h===old){h=null;try{const c=facCul(f),CH=CUL_HOUSES[c];let C=CH?CH.slice(0,clamp(ep(),0,4)+1).filter(x=>x!==old):[];if(!C.length&&!housePool(f))C=(houseList(f)[ep()]||[]).filter(x=>x!==old);if(C.length)h=CH?C[C.length-1]:rnd1x(C);}catch(e){}}
-    if(h&&h!==old){D.house=h;D.since=S.turn;addLog(`Mit ${FACTIONS[f].name} beginnt die Herrschaft des Hauses ${h}.`,true,'info');try{chronAdd('ruler',`Haus ${h} folgt auf Haus ${old}.`);}catch(e){}}
+  if(D){const old=D.house;let h=null;try{h=cHouse(f);}catch(e){}if(!hausListe(f)&&(!h||h===old)){h=null;try{const c=facCul(f),CH=CUL_HOUSES[c];let C=CH?CH.slice(0,clamp(ep(),0,4)+1).filter(x=>x!==old):[];if(!C.length&&!housePool(f))C=(houseList(f)[ep()]||[]).filter(x=>x!==old);if(C.length)h=CH?C[C.length-1]:rnd1x(C);}catch(e){}}
+    if(h&&h!==old){D.house=h;D.since=S.turn;addLog(`Mit ${FACTIONS[f].name} kommt ein neues Herrscherhaus auf den Thron: ${hausN(h)}.`,true,'info');try{chronAdd('ruler',`${hausN(h)} folgt auf ${hausN(old)}.`);}catch(e){}}
     if(c1&&c0&&c1!==c0){const ps=[D.ruler,D.ruler&&D.ruler.sp,...(D.kids||[]),...(D.kin||[])].filter(Boolean);const was=D.ruler&&D.ruler.n;ps.forEach(p=>{try{orName(p,f);}catch(e){}});if(D.ruler&&was&&D.ruler.n!==was)addLog(`${was} herrscht nun unter dem Namen ${D.ruler.n}.`,true,'info');}}
   if(c1&&c0&&c1!==c0){const r1=CUL_REL0[c1],cur=facRel(f);if(r1&&cur&&r1!==cur){const sh=relShares(f).find(x=>x[0]===r1);if(sh&&sh[1]>=0.5){setStateRel(f,r1,'Volkswechsel');addLog(`Der Glaube deines neuen Volkes wird Staatsglaube: ${relName(r1)}.`,true,'info');}
     else addLog(`Dein neues Volk pflegt eigentlich ${relName(r1)}, doch deine Untertanen glauben überwiegend anders. Der Staatsglaube bleibt ${relName(cur)}; wechseln kannst du im Hof unter Glaube.`,true,'info');}}}
