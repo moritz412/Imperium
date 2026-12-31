@@ -1,0 +1,14 @@
+  lager:palisade d=1 0 niederlage sek=332 rest=0/30 br=3 t=32
+  lager:palisade d=1 1 niederlage sek=292 rest=0/56 br=2 t=43
+  lager:palisade d=1 2 sieg sek=311 rest=26/0 br=3 t=49
+  lager:palisade d=1 3 sieg sek=306 rest=16/0 br=3 t=55
+  lager:palisade d=1 4 niederlage sek=308 rest=0/47 br=1 t=62
+  lager:palisade d=1 5 sieg sek=509 rest=14/0 br=5 t=70
+  lager:palisade d=0 0 sieg sek=415 rest=0/57 br=5 t=99
+  lager:palisade d=0 1 sieg sek=434 rest=0/21 br=4 t=110
+  lager:palisade d=0 2 sieg sek=436 rest=0/39 br=7 t=119
+  lager:palisade d=0 3 sieg sek=427 rest=0/54 br=5 t=129
+  lager:palisade d=0 4 niederlage sek=489 rest=23/0 br=10 t=138
+  lager:palisade d=0 5 niederlage sek=358 rest=46/0 br=5 t=146
+ERG lager:palisade n=12 angreifer_siegt=5 abgewiesen=7 offen=0 quote=42% (Verteidiger Seite1: 3/6, Seite0: 2/6) seite0_siegt=7 rest_angr=11 rest_vert=25 sek=385 stuecke=0 breschen=4 rechenzeit=146s
+ENDE 0 nach 148 s

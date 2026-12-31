@@ -1,0 +1,14 @@
+  lager:asien d=1 0 sieg sek=350 rest=16/0 br=5 t=25
+  lager:asien d=1 1 niederlage sek=344 rest=1/30 br=11 t=32
+  lager:asien d=1 2 niederlage sek=305 rest=0/38 br=5 t=37
+  lager:asien d=1 3 sieg sek=308 rest=41/0 br=2 t=42
+  lager:asien d=1 4 niederlage sek=441 rest=0/27 br=6 t=48
+  lager:asien d=1 5 niederlage sek=328 rest=0/15 br=7 t=53
+  lager:asien d=0 0 sieg sek=519 rest=0/8 br=6 t=73
+  lager:asien d=0 1 sieg sek=479 rest=0/29 br=10 t=81
+  lager:asien d=0 2 sieg sek=446 rest=0/40 br=9 t=88
+  lager:asien d=0 3 sieg sek=491 rest=0/34 br=8 t=95
+  lager:asien d=0 4 sieg sek=413 rest=0/30 br=9 t=102
+  lager:asien d=0 5 sieg sek=395 rest=2/29 br=7 t=108
+ERG lager:asien n=12 angreifer_siegt=2 abgewiesen=10 offen=0 quote=17% (Verteidiger Seite1: 2/6, Seite0: 0/6) seite0_siegt=8 rest_angr=5 rest_vert=23 sek=401 stuecke=0 breschen=7 rechenzeit=108s
+ENDE 0 nach 115 s

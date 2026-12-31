@@ -1,0 +1,27 @@
+PASS schanze lädt, Verteidiger im Lager  {"typ":"schanze","segs":44,"items":45,"bild":{"inst":153,"netze":15,"dreiecke":28019,"flammen":18},"drin":8,"n":8}
+PASS schanze: niemand geht durch ein heiles Werk
+PASS schanze: keine Truppe hängt  []
+PASS schanze: Sturm kommt zum Kampf  {"verl":[193,155],"stand":{"seite":1,"typ":"schanze","breschen":2,"zelte":1,"stuecke":0},"phase":"schlacht","sek":510,"erg":null}
+PASS redoute lädt, Verteidiger im Lager  {"typ":"redoute","segs":33,"items":51,"bild":{"inst":126,"netze":15,"dreiecke":21618,"flammen":18},"drin":8,"n":8}
+PASS redoute: niemand geht durch ein heiles Werk
+PASS redoute: keine Truppe hängt  []
+PASS redoute: Sturm kommt zum Kampf  {"verl":[103,51],"stand":{"seite":1,"typ":"redoute","breschen":1,"zelte":0,"stuecke":0},"phase":"ende","sek":366,"erg":"niederlage"}
+PASS Wall hält auf, durch Tor oder Bresche ans Ziel  {"durch":0,"bsp":null,"vor":0.1,"heil":0,"breschen":3,"ende":13.4,"rest":0.6,"a":0,"d":7}
+PASS Tor lässt die eigene Seite durch und bleibt heil  {"durch":0,"rest":0.7,"breschen":0}
+PASS Reiter nur durch Lücken, nicht über den Wall  {"durch":0,"bsp":null,"rest":17.7,"z":3.8}
+PASS Zelte fangen Feuer  {"an":3,"zelte":15}
+PASS Zelte brennen nieder  {"seite":1,"typ":"wagenburg","breschen":0,"zelte":3,"stuecke":0}
+PASS Angreifer im Lager legen Feuer  {"st":2}
+PASS Verteidiger sieht „Schanzen“
+PASS Auswahl in einer Spalte  3
+PASS Drei Stücke gesetzt  3
+PASS Ein viertes geht nicht
+PASS Antippen nimmt zurück  2
+PASS Feldschlacht mit Befestigung läuft, niemand geht hindurch  {"durch":0,"stand":{"seite":0,"typ":null,"breschen":0,"zelte":0,"stuecke":2},"verl":[85,154],"knopf":true}
+PASS Computer als Verteidiger setzt ein bis zwei Stücke  {"n":[["pfaehle",1],["verhau",1]],"knopf":true}
+PASS Alle neun Stücke bauen  9
+Kampagnenschlacht geladen nach 80 s
+PASS Lagerschlacht aus der Kampagne hat ein echtes Lager  {"typ":"castrum","segs":80,"bild":{"inst":140,"netze":13,"dreiecke":35254,"flammen":18}}
+PASS keine Fehler  []
+24/24
+ENDE 0 nach 548 s

@@ -1,0 +1,14 @@
+  lager:jurten d=1 0 sieg sek=764 rest=25/0 br=0 t=28
+  lager:jurten d=1 1 niederlage sek=811 rest=1/14 br=0 t=38
+  lager:jurten d=1 2 sieg sek=724 rest=25/0 br=0 t=47
+  lager:jurten d=1 3 niederlage sek=892 rest=0/46 br=0 t=58
+  lager:jurten d=1 4 niederlage sek=445 rest=0/63 br=4 t=66
+  lager:jurten d=1 5 niederlage sek=756 rest=0/36 br=0 t=76
+  lager:jurten d=0 0 sieg sek=450 rest=0/60 br=4 t=96
+  lager:jurten d=0 1 sieg sek=576 rest=0/29 br=0 t=106
+  lager:jurten d=0 2 sieg sek=563 rest=0/58 br=3 t=113
+  lager:jurten d=0 3 sieg sek=788 rest=1/59 br=1 t=122
+  lager:jurten d=0 4 sieg sek=656 rest=0/53 br=2 t=133
+  lager:jurten d=0 5 sieg sek=572 rest=0/75 br=3 t=142
+ERG lager:jurten n=12 angreifer_siegt=2 abgewiesen=10 offen=0 quote=17% (Verteidiger Seite1: 2/6, Seite0: 0/6) seite0_siegt=8 rest_angr=4 rest_vert=41 sek=666 stuecke=0 breschen=1 rechenzeit=142s
+ENDE 0 nach 151 s

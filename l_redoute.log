@@ -1,0 +1,14 @@
+  lager:redoute d=1 0 niederlage sek=260 rest=0/58 br=0 t=24
+  lager:redoute d=1 1 sieg sek=247 rest=60/1 br=2 t=31
+  lager:redoute d=1 2 niederlage sek=393 rest=0/16 br=4 t=35
+  lager:redoute d=1 3 sieg sek=312 rest=47/1 br=4 t=40
+  lager:redoute d=1 4 niederlage sek=280 rest=0/43 br=1 t=45
+  lager:redoute d=1 5 niederlage sek=330 rest=0/28 br=4 t=49
+  lager:redoute d=0 0 sieg sek=324 rest=0/86 br=0 t=69
+  lager:redoute d=0 1 sieg sek=377 rest=0/76 br=0 t=75
+  lager:redoute d=0 2 sieg sek=349 rest=0/81 br=0 t=81
+  lager:redoute d=0 3 sieg sek=383 rest=1/59 br=1 t=87
+  lager:redoute d=0 4 sieg sek=334 rest=0/65 br=0 t=92
+  lager:redoute d=0 5 sieg sek=328 rest=0/90 br=0 t=98
+ERG lager:redoute n=12 angreifer_siegt=2 abgewiesen=10 offen=0 quote=17% (Verteidiger Seite1: 2/6, Seite0: 0/6) seite0_siegt=8 rest_angr=9 rest_vert=50 sek=327 stuecke=0 breschen=1 rechenzeit=98s
+ENDE 0 nach 111 s

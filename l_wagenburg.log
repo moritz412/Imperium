@@ -1,0 +1,14 @@
+  lager:wagenburg d=1 0 niederlage sek=285 rest=1/59 br=4 t=27
+  lager:wagenburg d=1 1 sieg sek=311 rest=33/0 br=3 t=36
+  lager:wagenburg d=1 2 niederlage sek=285 rest=1/60 br=3 t=42
+  lager:wagenburg d=1 3 niederlage sek=507 rest=0/29 br=5 t=50
+  lager:wagenburg d=1 4 niederlage sek=282 rest=0/59 br=2 t=56
+  lager:wagenburg d=1 5 niederlage sek=333 rest=0/42 br=3 t=62
+  lager:wagenburg d=0 0 sieg sek=405 rest=0/44 br=5 t=85
+  lager:wagenburg d=0 1 sieg sek=415 rest=0/26 br=4 t=98
+  lager:wagenburg d=0 2 sieg sek=403 rest=0/55 br=4 t=105
+  lager:wagenburg d=0 3 sieg sek=400 rest=0/55 br=3 t=113
+  lager:wagenburg d=0 4 sieg sek=454 rest=0/68 br=3 t=123
+  lager:wagenburg d=0 5 sieg sek=434 rest=0/71 br=7 t=132
+ERG lager:wagenburg n=12 angreifer_siegt=1 abgewiesen=11 offen=0 quote=8% (Verteidiger Seite1: 1/6, Seite0: 0/6) seite0_siegt=7 rest_angr=3 rest_vert=47 sek=376 stuecke=0 breschen=4 rechenzeit=132s
+ENDE 0 nach 135 s

@@ -1,0 +1,14 @@
+  lager:schanze d=1 0 sieg sek=296 rest=16/0 br=4 t=24
+  lager:schanze d=1 1 sieg sek=252 rest=30/1 br=6 t=31
+  lager:schanze d=1 2 sieg sek=247 rest=17/1 br=2 t=34
+  lager:schanze d=1 3 sieg sek=219 rest=28/0 br=3 t=38
+  lager:schanze d=1 4 sieg sek=243 rest=30/0 br=4 t=42
+  lager:schanze d=1 5 sieg sek=231 rest=14/0 br=4 t=45
+  lager:schanze d=0 0 sieg sek=338 rest=0/67 br=1 t=67
+  lager:schanze d=0 1 sieg sek=328 rest=0/59 br=3 t=75
+  lager:schanze d=0 2 sieg sek=382 rest=0/92 br=2 t=83
+  lager:schanze d=0 3 sieg sek=331 rest=0/95 br=2 t=90
+  lager:schanze d=0 4 null sek=1200 rest=19/97 br=0 t=101
+  lager:schanze d=0 5 sieg sek=375 rest=0/59 br=6 t=122
+ERG lager:schanze n=12 angreifer_siegt=6 abgewiesen=5 offen=1 quote=50% (Verteidiger Seite1: 6/6, Seite0: 0/6) seite0_siegt=11 rest_angr=13 rest_vert=39 sek=370 stuecke=0 breschen=3 rechenzeit=122s
+ENDE 0 nach 133 s

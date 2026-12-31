@@ -1,0 +1,62 @@
+PASS Spiel rom 2 Runden + Fenster  ok T3
+PASS Spiel qin 2 Runden + Fenster  ok T3
+PASS Startwelt Epoche 2 + 1 Runde  ok 939
+PASS Keine Seiten-/Konsolenfehler
+SMOKE 4/4 in 72 s
+SETUP {"aid":1,"units":["sword 120","sword 120","spear 120","missile 100","cav 60","sword 120"],"ti":2,"prov":"Etrurien","owner":"etrusker","gar":11,"ep":0,"bdiff":1}
+PASS Aufbau: Heer und Ziel gefunden
+PASS S.bdiff gesetzt (Standard Normal)  bdiff=1
+RENDERER vor Schlacht {"g":155,"t":33,"enc":3000,"tm":0,"sh":false}
+KI bdiff 0 {"name":"Leicht","iv":2,"eigene":["Hastati I 40","Hastati II 40","Triarii I 40","Velites 33","Equites 20","Principes 40","Leibwache des Aulus Iunius 20","Triarii II 40"],"gegner":["Miliz 40","Schützen 33","Garnison I 31","Garnison II 31","Leibwache des Marce Spurina 20"],"atk":8.42,"def":8.24,"mor":54,"reserve":0,"eigeneGleich":true,"gegnerAngepasst":true,"eigenAtk":11.34}
+PASS Figuren geladen, Einheiten aus dem Heer  ["Hastati I 40","Hastati II 40","Triarii I 40","Velites 33","Equites 20","Principes 40","Leibwache des Aulus Iunius 20","Triarii II 40"]
+PASS Leibwache des Feldherrn dabei (Name „Leibwache des …“)
+PASS Garnison beim Verteidiger  ["Miliz 40","Schützen 33","Garnison I 31","Garnison II 31","Leibwache des Marce Spurina 20"]
+KI bdiff 3 {"name":"Sehr schwer","iv":0.5,"eigene":["Hastati I 35","Hastati II 35","Triarii I 35","Velites 29","Equites 18","Principes 35","Leibwache des Aulus Iunius 20","Triarii II 35"],"gegner":["Miliz 40","Schützen 33","Garnison I 31","Garnison II 31","Leibwache des Marce Spurina 20"],"atk":10.53,"def":10.33,"mor":82,"reserve":0,"eigeneGleich":true,"gegnerAngepasst":true,"eigenAtk":11.34}
+PASS Schwierigkeit wirkt auf die KI (Angriff Leicht < Sehr schwer)  Leicht atk 8.42 mor 54 iv 2 s | Sehr schwer atk 10.53 mor 82 iv 0.5 s, Reserve 0
+PASS Eigene Werte unverändert, nur die Gegner angepasst  eigene Seite = Kampagnenwerte, Gegner Leicht atk 8.42 def 8.24 / Sehr schwer atk 10.53 def 10.33
+PASS Speicher nach Rückzug: Geometrien/Texturen der Schlacht freigegeben  Kampagne vorher 155/33 · in der Schlacht 165/57 · nach Rückzug 2/0 (Geometrien/Texturen)
+PASS Rückzug räumt auf (kein ESCH/BATTLE, #esch leer, Leiste da, done)  {"esch":false,"battle":false,"hidden":true,"empty":0,"top":true,"done":0}
+LAUF 2b {"n":14,"wartet":4,"tags":[1,1,1,1],"men":[120,120,120]} Einheiten im Heer 12
+PASS R5: Heer mit 12 Einheiten -> Einheiten ab Nr. 10 als wartende Verstärkung angelegt  {"n":14,"wartet":4,"tags":[1,1,1,1],"men":[120,120,120]}
+PASS R5: Schlachtergebnis enthält die Verstärkung (nicht eingetroffen = unversehrt)  {"n":19,"ver":[[40,40,0],[40,40,0],[40,40,0],[31,31,0]],"tags":4}
+PASS R5: nicht eingetroffene Einheiten bleiben im Heer (nur Rückzugsverlust 12 %)  120,120,120 -> 106,106,106
+LAUF 3 {"name":"Normal","iv":1,"n":13,"tris":[8627,9407,7613,9167,7780,7794]}
+PASS Normal: KI-Intervall 1 s
+MITTEN {"phase":"schlacht","st":["0:27/27","0:27/27","0:27/27","0:23/23","0:14/14","0:27/27","0:20/20","0:27/27","1:40/40","1:33/33","1:31/31","1:31/31","1:20/20"],"fps":[0.4,0.4,0.4]}
+ENDE {"erg":"niederlage","zeit":763,"st":["0:0+20/27","0:0+0/27","0:0+25/27","0:0+18/23","0:0+14/14","0:0+4/27","0:0+18/20","0:2+21/27","1:38+0/40","1:0+6/33","1:30+0/31","1:0+12/31","1:6+0/20"],"weiter":true}
+PASS Endtafel mit Weiter-Knopf
+NACH SCHLACHT {"esch":false,"battle":false,"hidden":true,"kinder":0,"top":true,"done":0,"men1":[82,82,82,68,41,82],"men2":[61,76,53,41],"modal":"✕ Niederlage bei Tarquinii Etrurien · 300 v. Chr. Rom 206 gefallen von 437 Etrusker 136 gefallen von 352 Der Angriff ","r":{"g":103,"t":34,"enc":3000,"tm":0,"sh":false},"ratio":1,"pratio":1}
+PASS Zurück in der Kampagne, aufgeräumt
+PASS Männer der Einheiten verändert  82,82,82,68,41,82 -> 61,76,53,41
+ERFAHRUNG {"kills":null,"vor":[0,0,0,0,0,320],"nach":[102,131,126,92],"log":["Herausragend in der Schlacht: Triarii II mit 12 Abschüssen (+36 Erfahrung)."]}
+PASS Erfahrung nach der Schlacht gestiegen (R7: Abschüsse + Kampagnenwert)  0,0,0,0,0,320 -> 102,131,126,92
+PASS Feldherr-Ergebnis kommt in der Kampagne an (je Seite name/lebt/verwundet)  [{"name":"Aulus Iunius","lebt":true,"verwundet":false},{"name":"Marce Spurina","lebt":true,"verwundet":true}]
+PASS Schlussmodal der Kampagne (showBattle)  ✕ Niederlage bei Tarquinii Etrurien · 300 v. Chr. Rom 206 gefallen von 437 Etrusker 136 gefallen von 352 Der Angriff 
+PASS Renderer-Zustand wiederhergestellt  {"g":103,"t":34,"enc":3000,"tm":0,"sh":false} Pixelrate 1/1
+PASS Speicher: Geometrien/Texturen der Schlacht freigegeben  Geometrien 155 -> 103, Texturen 33 -> 34
+PASS Kampagne läuft nach der Schlacht weiter  ok T2
+PASS Schalter aus: alte Schlacht startet wie bisher  {"esch":false,"battle":true,"alt":true,"neu":false}
+PASS Keine Seiten-/Konsolenfehler
+ESCH-INTEG 24/24 in 564 s
+PASS Ohne Schalter keine Burg
+PASS Kleine Burg: ein Hof, Tor zu, Belagerer draußen, Besatzung drinnen, Schützen auf der Mauer  {"b":{"hof":0,"von":1,"name":"Kernburg","uhr":0,"a":0,"d":0,"offen":[false],"leiter":[false],"finale":null,"turm":0,"ergebnis":null},"w":2,"z":[[0,0,false],[0,0,false],[0,0,false],[0,0,false],[0,0,false],[0,0,false],[0,0,false],[0,0,false],[1,1,false],[1,1,false],[1,1,true],[1,1,true],[1,1,false]]}
+PASS Geschlossenes Tor hält, offenes Tor lässt durch  {"zu":[0,[1.5,-7.7]],"auf":[1,[-19.5,-4.1]],"dicht":[0,7080]}
+PASS Niemand steckt in Mauer oder Fels  [0,7080]
+PASS Leitern werden angelegt, Männer klettern und kommen im Hof an  {"an":true,"st":true,"t":141,"kl":9,"z":1,"dicht":[0,306]}
+PASS Umkämpfter Hof: die Uhr steht  [0,1,1]
+PASS Nach 15 s allein im Hof beginnt das Finale  {"mitF":[0,1,1],"vor":[13,null],"fin":["wahl",56],"g":true,"nach":"wahl2","noch":false,"f":true,"mitte":"schlacht","ph":"ende","sieg":true,"burg":{"wahl":"feuer","turm":56,"gefallen":28,"gefangen":28,"entkommen":0,"schaden":true,"abgelehnt":true},"sum":[]}
+PASS Abzug wird abgelehnt (Mut und Vorräte), nur einmal möglich, dann Feuer 20 s bis zum Sieg  {"wahl":"feuer","turm":56,"gefallen":28,"gefangen":28,"entkommen":0,"schaden":true,"abgelehnt":true}
+PASS Köpfe gehen auf (Rest, geflohen, gefallen, gefangen)  []
+PASS Volle Burg: drei Höfe, Besatzung gestaffelt  {"von":3,"zonen":[1,1,2,2],"innen":false,"aussen":true,"dritte":0,"hof":1,"name":"Vorburg","zurueck":0}
+PASS Nur der nächste Ring ist angreifbar
+PASS Die dritte Einheit wartet vor dem Hof
+PASS Zwinger genommen, danach zählt die Vorburg
+PASS Verteidiger holt den Hof zurück
+PASS Als Verteidiger: Burg gespiegelt, alle am richtigen Platz  16
+PASS Rückzug durch das geschlossene Tor in den nächsten Hof  [true,[2,1,2,2]]
+PASS Letzte Verteidiger fallen: Finale statt sofortigem Ende  ["wahl",20]
+PASS Volle Burg, Computer gegen Computer: Schlacht geht zu Ende, niemand in Mauer oder Fels  {"ph":"ende","e":"niederlage","t":600,"hof":2,"erg":{"wahl":"sturm","turm":20,"gefallen":0,"gefangen":20,"entkommen":0,"schaden":false,"abgelehnt":true},"bad":0,"n":109643}
+NICHT GEPRÜFT  Entsatz während des Finales, Antippen von Tor und Mauer mit dem Finger, Bilder je Sekunde, echtes iPad
+PASS Keine Seitenfehler  []
+ERGEBNIS: alle 19 PASS
+ENDE 0 nach 721 s
