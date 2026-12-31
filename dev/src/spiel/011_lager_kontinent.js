@@ -174,7 +174,7 @@ function govOrd(pi){const P=S.prov[pi],G=govOf(P.owner,PROV_DEF[pi].reg);if(!G)r
 function adminCap(f){return 8+6*ep()+2*Object.keys(govsOf(f)).length+3*facRank(f)+(hasTech(f,'law')?2:0)+2*refCount(f)+eroVerw();}
 // Staatsform: steigt mit Epoche, Reformen erweitern die Verwaltung (kein hartes Limit, nur Ordnungsabzug darüber)
 function refCount(f){const T=S&&S.fac[f]&&S.fac[f].ref;if(!T)return 0;let n=0;for(const k in T)n+=(T[k]||[]).length;return n;}
-function staatsform(f){const e=ep();return e===0?(provsOf(f).length<=4?'Stadtstaat':'Bundesreich'):['','Stammesreich','Lehnsstaat','Absolutismus','Nationalstaat'][Math.min(4,e)];}
+function staatsform(f){const e=ep();if(e===1&&spFrei())return staatsformE1(f);return e===0?(provsOf(f).length<=4?'Stadtstaat':'Bundesreich'):['','Stammesreich','Lehnsstaat','Absolutismus','Nationalstaat'][Math.min(4,e)];}
 function adminParts(f){const P=[[`Grundwert ${EPOCHS[ep()].gen}`,8+6*ep()]],g=Object.keys(govsOf(f)).length,r=facRank(f),n=refCount(f);if(g)P.push([`${g} Statthalter`,2*g]);if(r)P.push(['Rang des Herrschers',3*r]);if(hasTech(f,'law'))P.push(['Rechtswesen',2]);if(n)P.push([`${n} ${n===1?'Reform':'Reformen'}`,2*n]);if(eroVerw())P.push(['Verwaltung in Provinzen',eroVerw()]);return P;}
 // ---------- Freie Städte, Stämme und heilige Stätten ----------
 // Heilige Stätten: EINE Liste, an den Glauben gebunden (Ordnung und Pilgergold nur für Halter des passenden Glaubens)

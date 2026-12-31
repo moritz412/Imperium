@@ -1,6 +1,6 @@
 // Ein abgefallenes Volk (Völkermosaik, pk2.c0) nimmt Namen und Häuser seiner Kultur, nicht die des Mutterreichs
 function fremdCul(f){const F=S&&S.fac[f];return!!(F&&F.culO&&F.pk2&&F.pk2.c0);}
-function vnPool(f,e){const L=VN[facPid(f)];if(!L||fremdCul(f))return null;e=e==null?ep():e;return L.find(x=>e>=x.e[0]&&e<=x.e[1])||null;}
+function vnPool(f,e){const L=VN[facPid(f)];if(!L||fremdCul(f))return null;e=e==null?ep():e;return L.find(x=>e>=x.e[0]&&e<=x.e[1]&&!(x.frei&&S&&S.scen))||null;}
 // Ostasien, Suedostasien: Heerfuehrer und Beamte mit eigenem Familiennamen (nicht dem des Herrscherhauses) statt beruehmter Personen aus anderen Jahrhunderten
 const ASS={cn0:'Meng,Wang,Bai,Li,Tian,Zhao,Wei,Gongsun,Sima,Zhang,Guo,Pang,Yue,Ying',cn1:'Wang,Xie,Huan,Yin,Cui,Lu,Yuan,Liu,Shen,Tan,Zhu,Xiahou',cn2:'Zhao,Li,Yang,Wang,Han,Zhang,Liu,Cao,Pan,Di,Shi,Chen,Guo,Meng',cn3:'Wang,Yang,Li,Yu,Xu,Zhang,Liu,Chen,Hu,Qi,Shen,Ma,Tang,Lin',cn4:'Zhang,Yue,Yang,Sun,Lin,Chen,Fuca,Niohuru,Guwalgiya,Li,Zeng,Luo,Wang,Liu',
  jp0:'Soga no,Mononobe no,Ōtomo no,Kose no,Ki no,Abe no,Nakatomi no,Hata no',jp2:'Taira no,Minamoto no,Fujiwara no,Tachibana no,Sakanoue no,Ki no,Abe no,Sugawara no',jp3:'Honda,Sakai,Naoe,Yamagata,Baba,Shibata,Kakizaki,Sue,Naitō,Miyoshi,Hosokawa,Matsuda,Asahina,Amago',jp4:'Matsudaira,Ii,Sakai,Honda,Mizuno,Abe,Kuroda,Hotta,Saigō,Ōkubo,Katsura,Murata,Tanuma,Inoue',
@@ -43,7 +43,7 @@ function surSync(f,D){const c=facCul(f);if(!['japanisch','chinesisch','koreanisc
 // In Geschichten keine Namen aus der laufenden Geschichte (Gegner, Feldherren, Held) für Familienmitglieder
 let SCEN_NM=null;function scenNameBad(n){try{if(!S||!S.scen||!n)return false;if(!SCEN_NM||SCEN_NM.id!==S.scen.id)SCEN_NM={id:S.scen.id,t:JSON.stringify(SCEN[S.scen.id]||{})};const g=String(n).split(' ').pop();return SCEN_NM.t.includes(n)||(g.length>3&&SCEN_NM.t.includes(g));}catch(e){return false;}}
 function cGiven(f,sex,e){for(let k=0;k<12;k++){const n=cGiven0(f,sex,e);if(!scenNameBad(n)||k===11)return n;}}
-function cGiven0(f,sex,e){if(!vnPool(f,e)){const c=facCul(f),X=(c==='japanisch'||c==='chinesisch'||c==='koreanisch'||c==='suedostasiatisch')?asiaName(f,c,sex,e):null;if(X)return X;}const P=cpool(f,e);if(!P)return null;return rnd1x(sex==='f'?P.f:P.m);}
+function cGiven0(f,sex,e){if(!vnPool(f,e)){const c=facCul(f),X=(c==='japanisch'||c==='chinesisch'||c==='koreanisch'||c==='suedostasiatisch')?asiaName(f,c,sex,e):null;if(X)return X;}const P=cpool(f,e);if(!P)return null;return rnd1x(sex==='f'?P.f:P.k||P.m);}
 // v220 (30.10.): Neue Schlacht: Kriegselefanten mit Treiber (Trampeln, Furcht, Panik), Umgebung (Felsen, Gehöft, Rundhäuser) als Hindernisse.
 // keine zwei gleichen Namen im Reich, kein General mit dem Namen des Herrschers
 function nmDoppelt(f,n){try{const F=S.fac[f],v=n.split(' ')[0];if(F.dyn&&F.dyn.ruler&&F.dyn.ruler.n.split(' ')[0]===v)return true;if(S.armies.some(a=>a.f===f&&a.gen&&(a.gen.n===n||a.gen.n.split(' ')[0]===v&&Math.random()<.7)))return true;return Object.values(F.hof||{}).some(m=>m&&m.n===n);}catch(e){return false;}}
