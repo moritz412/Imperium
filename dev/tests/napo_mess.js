@@ -1,7 +1,7 @@
 // node -r ./cloud.js napo_mess.js <saaten von-bis> [fälle,…] – Napoleon-Schlacht messen (Befund C1/C6), ohne Bild, fester Zufall.
 // HTML=<Datei>: andere Fassung messen (Vorher/Nachher). Je Gefecht eine Zeile „R {…}“, am Ende eine Tabelle. Hängt ein Gefecht, wird die Seite ersetzt.
 const {chromium}=require('playwright'),fs=require('fs');const PORT=process.env.PORT||8772,[A,B]=(process.argv[2]||'1-20').split('-').map(Number),NUR=(process.argv[3]||'').split(',').filter(Boolean);
-const SEITEN=+(process.env.SEITEN||3),T0=Date.now(),BUDGET=+(process.env.BUDGET||2000)*1000,HTML=process.env.HTML||__dirname+'/../proto/schlacht_spiel.html';
+const SEITEN=+(process.env.SEITEN||3),TAUSCH=process.env.TAUSCH?JSON.parse(fs.readFileSync(process.env.TAUSCH)):[],T0=Date.now(),BUDGET=+(process.env.BUDGET||2000)*1000,HTML=process.env.HTML||__dirname+'/../proto/schlacht_spiel.html';
 const E=(s,rolle,x,z,o)=>Object.assign({s,volk:'rom',kultur:'latein',rolle,epoche:4,x,z},o||{});
 const G={variante:'grenad'},GA={variante:'garde'},K={variante:'kuerass'},H={variante:'husar'};
 const feld=()=>{const e=[];for(const s of[0,1]){const v=s?1:-1;for(const x of[-30,0,30])e.push(E(s,'sword',x,60*v));for(const x of[-45,45])e.push(E(s,'spear',x,74*v));e.push(E(s,'missile',-12,40*v),E(s,'missile',16,40*v),E(s,'cav',72,66*v),E(s,'art',-55,80*v),E(s,'cav',0,88*v,{tag:'gen',name:'Leibwache '+s,feldherr:'Feldherr '+s,mann:60,minFig:8,mult:{atk:1.8,def:1.8}}));}return e;};
@@ -28,7 +28,7 @@ const Q=[];for(let saat=A;saat<=(B||A);saat++)for(const k of Object.keys(F))if(!
 const ERG=[];
 const frist=(p,ms,was)=>{let t;return Promise.race([p,new Promise((_,n)=>{t=setTimeout(()=>n(new Error('Zeit überschritten: '+was)),ms);})]).finally(()=>clearTimeout(t));};
 async function seite(b){const p=await b.newPage({viewport:{width:320,height:200}});p.setDefaultTimeout(300000);p.on('pageerror',e=>console.log('FEHLER',e.message));await p.route(/fonts\.g/,r=>r.abort());
-  await p.route(/schlacht_spiel\.html/,r=>{let s=fs.readFileSync(HTML,'utf8');const a='function geschossAufprall(q){';if(s.split(a).length!==2)console.log('FEHLER Zählstelle fehlt');
+  await p.route(/schlacht_spiel\.html/,r=>{let s=fs.readFileSync(HTML,'utf8');for(const[x,y]of TAUSCH){if(s.split(x).length!==2)console.log('FEHLER Tausch '+x);s=s.split(x).join(y);}const a='function geschossAufprall(q){';if(s.split(a).length!==2)console.log('FEHLER Zählstelle fehlt');
     s=s.split(a).join('function geschossAufprall(q){const F_=gFT[q]||U[gUq[q]].def.fern,g_=gefallen[0]+gefallen[1];_gA(q);const d_=gefallen[0]+gefallen[1]-g_;if(d_&&window._TOTE)window._TOTE[F_&&F_.typ===\'kanone\'?1:0]+=d_;}\nfunction _gA(q){');r.fulfill({body:s,contentType:'text/html; charset=utf-8'});});
   await frist((async()=>{await p.goto(`http://localhost:${PORT}/dev/proto/schlacht_spiel.html?g=niedrig&gel=plain&klima=gemaessigt&saat=0`);await p.waitForFunction(()=>window.SCHLACHT&&SCHLACHT.phase==='aufstellung');
     await p.evaluate(()=>{window.requestAnimationFrame=()=>0;window._saat=q=>{let z=q>>>0;Math.random=()=>{z=z+0x6D2B79F5>>>0;let t=Math.imul(z^z>>>15,1|z);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};};});})(),240000,'Laden');
