@@ -1,0 +1,12 @@
+rom1 [{"n":"Kettenhemdkrieger","p":"R1_comitat","x":-34,"z":30,"f":0,"atk":11,"def":10,"mor":62,"np":40,"fern":null},{"n":"Speerträger","p":"R1_speer","x":-17,"z":30,"f":0,"atk":8,"def":9.4,"mor":65,"np":40,"fern":null},{"n":"Bogenschützen","p":"M3_toxotes","x":0,"z":30,"f":0,"atk":5.6,"def":5.6,"mor":53,"np":40,"fern":110},{"n":"Panzerreiter","p":"M3_kataphrakt","x":17,"z":30,"f":0,"atk":11.2,"def":8.4,"mor":68,"np":20,"fern":null},{"n":"Berufslegion","p":"R1_comitat","x":34,"z":30,"f":0,"atk":11.9,"def":11.9,"mor":62,"np":40,"fern":null}]
+Bild rom1_hoch
+Bild rom1_schraeg
+Bild rom1_nah
+Bild rom1_nah2
+ostrom [{"n":"Thematen-Fußvolk","p":"R1_comitat","x":-34,"z":30,"f":0,"atk":11,"def":10,"mor":62,"np":40,"fern":null},{"n":"Skutatoi","p":"R1_speer","x":-17,"z":30,"f":0,"atk":8,"def":9.4,"mor":65,"np":40,"fern":null},{"n":"Toxotai","p":"M3_toxotes","x":0,"z":30,"f":0,"atk":5.6,"def":5.6,"mor":53,"np":40,"fern":110},{"n":"Thematische Reiter","p":"M3_kataphrakt","x":17,"z":30,"f":0,"atk":11.2,"def":8.4,"mor":68,"np":20,"fern":null},{"n":"Kataphrakten","p":"M3_kataphrakt","x":34,"z":30,"f":0,"atk":11.4,"def":11.5,"mor":68,"np":20,"fern":null}]
+Bild ostrom_hoch
+Bild ostrom_schraeg
+Bild ostrom_nah
+Bild ostrom_nah2
+Fehler 0
+ENDE 0 nach 155 s

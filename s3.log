@@ -1,0 +1,12 @@
+hunnen [{"n":"Hunnische Bogenreiter","p":"M3_st_bogen","x":-34,"z":30,"f":0,"atk":15.2,"def":10.7,"mor":74,"np":20,"fern":99},{"n":"Steppenreiter","p":"M3_st_lanze","x":-17,"z":30,"f":0,"atk":13.2,"def":9.9,"mor":74,"np":20,"fern":null},{"n":"Bogenschützen","p":"M3_st_bogen","x":0,"z":30,"f":0,"atk":6.6,"def":6.6,"mor":58,"np":40,"fern":110},{"n":"Lanzenkrieger","p":"M3_st_speer","x":17,"z":30,"f":0,"atk":9,"def":10.5,"mor":69,"np":40,"fern":null},{"n":"Berittene Bogenschützen","p":"M3_st_bogen","x":34,"z":30,"f":0,"atk":13.1,"def":10.5,"mor":74,"np":20,"fern":83}]
+Bild hunnen_hoch
+Bild hunnen_schraeg
+Bild hunnen_nah
+Bild hunnen_nah2
+sassaniden [{"n":"Dailamiten","p":"M3_ar_schwert","x":-34,"z":30,"f":0,"atk":11.7,"def":10.6,"mor":64,"np":40,"fern":null},{"n":"Paighan-Fußvolk","p":"M3_ar_speer","x":-17,"z":30,"f":0,"atk":8.5,"def":10,"mor":67,"np":40,"fern":null},{"n":"Kamandaran","p":"M3_ar_bogen","x":0,"z":30,"f":0,"atk":6.4,"def":6.4,"mor":57,"np":40,"fern":110},{"n":"Asawaran","p":"M3_ar_reiter","x":17,"z":30,"f":0,"atk":12.5,"def":9.4,"mor":71,"np":20,"fern":null},{"n":"Kataphrakten","p":"M3_kataphrakt","x":34,"z":30,"f":0,"atk":11.4,"def":11.5,"mor":68,"np":20,"fern":null}]
+Bild sassaniden_hoch
+Bild sassaniden_schraeg
+Bild sassaniden_nah
+Bild sassaniden_nah2
+Fehler 0
+ENDE 0 nach 183 s

@@ -1,0 +1,12 @@
+rom0 {"x":-81.27013031292306,"z":65.62524193440181,"nx":0.9999999735930523,"nz":-0.000229812738495783}
+Bild rom0_fern
+Bild rom0_mauer
+Bild rom0_tor
+Bild rom0_innen
+pers1 {"x":-93.12634331996355,"z":64.37119516033161,"nx":0.9856291238315369,"nz":0.16892374094566043}
+Bild pers1_fern
+Bild pers1_mauer
+Bild pers1_tor
+Bild pers1_innen
+Fehler 0
+ENDE 0 nach 196 s
