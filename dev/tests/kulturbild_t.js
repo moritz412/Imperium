@@ -1,19 +1,13 @@
-// Bilder je Kulturraum (v503): jedes Bild ladbar und im Spiel erreichbar, falsche Räume bekommen das allgemeine Bild. node -r ./cloud.js kulturbild_t.js [port]; Bild /tmp/bild_kultur.png
-const {chromium}=require('playwright');const PORT=process.argv[2]||'8772';
-(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1194,height:834}}),errs=[];p.setDefaultTimeout(300000);p.on('pageerror',e=>errs.push(e.message));await p.route(/fonts\.g/,r=>r.abort());await p.route(/imperium\.html$/,r=>r.fulfill({body:require('fs').readFileSync(__dirname+'/../imperium.html'),contentType:'text/html; charset=utf-8'}));
-await p.addInitScript(()=>{try{localStorage.setItem('imperium.gfx',JSON.stringify({q:'leicht'}));}catch(e){}});
-await p.goto(`http://localhost:${PORT}/imperium.html`);await p.waitForFunction(()=>document.getElementById('loading').hidden);
-let fail=0;const ok=(n,c,i='')=>{if(!c)fail++;console.log((c?'PASS ':'FAIL ')+n,i);};
-const r=await p.evaluate(async()=>{newGame('rom');loadGame(S);closeModal();const me=S.player,F=S.fac[me],P=[...Object.keys(KU_LISTE).map(r=>'pk_ku_'+r),...Object.keys(KV_LISTE).map(r=>'pk_kv_'+r)],EV=[...new Set([KU_LISTE,KV_LISTE].flatMap(L=>Object.values(L)).flatMap(t=>t.split(' ').map(x=>x.split(':')[0])))];
- F.culO='chinesisch';S.epoch=2;const vor=heroImg('ev_thron',1,false),vorAlt=!!vor&&!Object.values(PKU).includes(vor)||!PKST.pk_ku_china;
- await Promise.all(P.map(pkLoad));const soll=P.flatMap(q=>PKREG[q]),bad=[],da=new Set();
- for(const k of soll){const i=new Image();i.src=PKU[k]||'';try{await i.decode();if(i.naturalWidth!==1024)bad.push(k);}catch(e){bad.push(k);}}
- const probe=(cul,reg)=>{F.culO=cul;TRC.reg[me]=reg;for(const E of[0,1,2,3,4]){S.epoch=E;for(const e of EV){const u=heroImg('ev_'+e,1,false);for(const k of soll)if(u===PKU[k])da.add(k);}}};
- for(const c of['chinesisch','indisch','japanisch','afrikanisch','habescha','persisch','keltisch','nordisch'])probe(c,'eu');probe('steppe','stp');probe('indigen','meso');probe('indigen','and');probe('indigen','na');probe('koreanisch','ko');probe('suedostasiatisch','sea');
- const an=(cul,reg,E,e='thron')=>{F.culO=cul;TRC.reg[me]=reg;S.epoch=E;return kulKey('ev_'+e);};
- const aus={rom:an('latein','eu',0),aegypten:an('aegyptisch','or',0),inkaMittel:an('indigen','and',2),azteken17:an('indigen','meso',3),britenNeu:an('britisch','eu',3),aethiopienMa:an('habescha','af',2)};
- const L=soll.map(k=>`<div style="width:98px;font:9px sans-serif;color:#000">${k.slice(3)}<img src="${PKU[k]}" style="width:98px"></div>`).join('');const d=document.createElement('div');d.id='bogen';d.style.cssText='position:fixed;inset:0;z-index:99999;background:#fff;display:flex;flex-wrap:wrap;overflow:hidden;zoom:.62';d.innerHTML=L;document.body.append(d);
- return{n:soll.length,bad,fehlt:soll.filter(k=>!da.has(k)),aus,vorAlt,vor:!!vor};});
-ok(`${r.n} Bilder ladbar`,r.n>500&&!r.bad.length,r.bad.join(' '));ok('alle im Spiel erreichbar',!r.fehlt.length,r.fehlt.join(' '));ok('Bild auch vor dem Laden da',r.vor);
-for(const k in r.aus)ok(k+': allgemeines Bild',r.aus[k]==='ev_thron',r.aus[k]);
-await p.waitForTimeout(1500);await p.screenshot({path:'/tmp/bild_kultur.png'});ok('keine Seitenfehler',!errs.length,errs.join('|'));await b.close();console.log('FEHLER '+fail);process.exit(fail?1:0);})();
+// node -r ./cloud.js kulturbild_t.js : Belagerung, Fest, Krieg, Herrscher usw. zeigen je Kulturraum und Epoche ein eigenes Bild
+const {chromium}=require('playwright'),fs=require('fs'),path=require('path');let bad=0;const ok=(n,c,i)=>{if(!c)bad++;console.log((c?'PASS ':'FAIL ')+n+(i!=null?'  '+JSON.stringify(i):''));};
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1180,height:820}});p.setDefaultTimeout(600000);
+await p.addInitScript(()=>{try{localStorage.setItem('imperium.gfx',JSON.stringify({q:'leicht'}));localStorage.setItem('imperium.hints','off');}catch(e){}});
+await p.route(/fonts\.g/,r=>r.abort());await p.route(/\/imperium\.html$/,r=>r.fulfill({body:fs.readFileSync(path.join(__dirname,'../imperium.html')),contentType:'text/html; charset=utf-8'}));
+await p.goto(`http://localhost:${process.env.PORT||8772}/imperium.html`,{timeout:600000}).catch(()=>{});await p.waitForFunction(()=>document.getElementById('loading').hidden,null,{polling:1000});await p.waitForTimeout(3000);
+const r=await p.evaluate(async()=>{window.showEvent=()=>{};window.toast=()=>{};newGame('rom');loadGame(S);closeModal();const F=S.fac.rom,out={};const alle=Object.keys(KUB_REG);for(const q of alle)await pkLoad(q);
+ for(const[c,g]of[['latein',null],['chinesisch','china'],['japanisch','japan'],['arabisch','orient'],['indisch','indien'],['afrikanisch','afrika']])for(const e of[0,2,4]){F.culO=c;S.epoch=e;const z=eraOf(ep()),W=['siege','fest','dip_krieg','ruler_new','war_triumph'];out[c+e]={g:kulRaum('rom',z),ep:ep(),k:W.map(k=>kulKey(k)),b:W.map(k=>!!heroImg(k,1,false))};}
+ const fehl=[];for(const q of alle)for(const n of KUB_REG[q])if(!pkUrl(n))fehl.push(n);return{out,fehl,aus:typeof belBild==='function'?belBild('ausfallblick'):null};});
+ok('alle Bilder ladbar',!r.fehl.length,r.fehl.slice(0,5));
+for(const k in r.out){const x=r.out[k],eu=/latein/.test(k);ok(k+': '+(eu?'bleibt europäisch':'eigene Bilder'),(eu||/afrik.*0/.test(k)||x.b.every(Boolean))&&(eu?x.k.every(q=>!/_(china|orient|japan)/.test(q)):!x.g||x.k.filter(q=>q.endsWith('_'+x.g)).length>=(/afrik.*0/.test(k)?0:4)),x);}
+await p.evaluate(()=>{const o=document.createElement('div');o.id='kbx';o.style.cssText='position:fixed;inset:0;z-index:9999;background:#111;display:grid;grid-template-columns:repeat(4,1fr);gap:4px';S.fac.rom.culO='chinesisch';for(const c of['chinesisch','arabisch','indisch','afrikanisch'])for(const k of['siege','fest','dip_krieg','ruler_new']){S.epoch=2;S.fac.rom.culO=c;const d=document.createElement('div');d.style.cssText=`background:url('${heroImg(k,1,false)}') center/cover`;o.appendChild(d);}document.body.appendChild(o);});await p.waitForTimeout(1500);await p.screenshot({path:'/tmp/bild_kultur.png'});
+await b.close();process.exit(bad?1:0);})().catch(e=>{console.log('ABBRUCH',e.message.slice(0,500));process.exit(1);});

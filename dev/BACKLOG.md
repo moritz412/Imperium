@@ -126,6 +126,8 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
   2. Reiter werden unterwegs abgefangen: `kampfTick` (015) wertet jeden Feind unter 6 m als Kontakt, auch wenn er nicht das Ziel ist.
   3. Schützen halten gegen Speerträger viel zu lange stand, Drücken dauert allgemein zu lange (Moralwerte MV_* in 014).
   4. Wetter in der Freien Schlacht: normal → Schnee → normal lässt den Schnee liegen (098_freie_schlacht, `freiGel`).
+- **v530 (erledigt):** Namen, Seegebiete, Fluesse, Geistesblitze (namen_welt_t, seegebiet_t, fluss_t, blitz_forsch_t)
+- **v530 (erledigt):** x
 - **v529 (erledigt):** Truppenrollen und Kessel (truppenrollen_t, kesselschlag_t)
 - **v529 (erledigt):** x
 - **v528 (erledigt):** Erobern Etappe 3 bis 5, Kriegsideen (erobern_t, uebergabe_t, ring_t, scheinflucht_t, bautrupps_t)
