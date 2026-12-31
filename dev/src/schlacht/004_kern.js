@@ -17,7 +17,7 @@ function lis(el,t,f,o){el.addEventListener(t,f,o);ZL.push(()=>el.removeEventList
 const HANDY=/iPhone|iPod/.test(navigator.userAgent)||/Android.*Mobile/.test(navigator.userAgent);   // Telefone haben sehr wenig Speicher je Seite (27.12.: Absturz beim Schlachtstart)
 const KNAPP=HANDY||(navigator.maxTouchPoints>1&&/Macintosh|iPad/.test(navigator.userAgent));   // auch das iPad verliert bei voller Pixeldichte den Grafikspeicher (27.12., mittelalterliche Stadt): Bilder nach dem Hochladen freigeben, Kantenglättung des Nachbilds zweifach statt vierfach
 const TEXS=[];   // alle Texturen der Schlacht (werden beim Abbau freigegeben)
-const THREE=(()=>{const T=window.THREE,o=Object.assign({},T);for(const n of['DataTexture','CanvasTexture','Texture']){const C=T[n];o[n]=function(...a){const x=new C(...a);TEXS.push(x);return x;};o[n].prototype=C.prototype;}return o;})();
+const THREE=(()=>{const T=window.THREE,o=Object.assign({},T);for(const n of['DataTexture','CanvasTexture','Texture','DataTexture2DArray'/* 30.12.: fehlte; der Stapel der Häuserbilder blieb auf „niedrig“ nach jeder offenen Feldschlacht liegen, 29 MB je Schlacht */]){const C=T[n];o[n]=function(...a){const x=new C(...a);TEXS.push(x);return x;};o[n].prototype=C.prototype;}return o;})();
 const b64=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer;};
 const PI=Math.PI,TAU=PI*2;
 const wrap=a=>{while(a>PI)a-=TAU;while(a<-PI)a+=TAU;return a;};

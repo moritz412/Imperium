@@ -458,7 +458,7 @@ function lis(el,t,f,o){el.addEventListener(t,f,o);ZL.push(()=>el.removeEventList
 const HANDY=/iPhone|iPod/.test(navigator.userAgent)||/Android.*Mobile/.test(navigator.userAgent);   // Telefone haben sehr wenig Speicher je Seite (27.12.: Absturz beim Schlachtstart)
 const KNAPP=HANDY||(navigator.maxTouchPoints>1&&/Macintosh|iPad/.test(navigator.userAgent));   // auch das iPad verliert bei voller Pixeldichte den Grafikspeicher (27.12., mittelalterliche Stadt): Bilder nach dem Hochladen freigeben, Kantenglättung des Nachbilds zweifach statt vierfach
 const TEXS=[];   // alle Texturen der Schlacht (werden beim Abbau freigegeben)
-const THREE=(()=>{const T=window.THREE,o=Object.assign({},T);for(const n of['DataTexture','CanvasTexture','Texture']){const C=T[n];o[n]=function(...a){const x=new C(...a);TEXS.push(x);return x;};o[n].prototype=C.prototype;}return o;})();
+const THREE=(()=>{const T=window.THREE,o=Object.assign({},T);for(const n of['DataTexture','CanvasTexture','Texture','DataTexture2DArray'/* 30.12.: fehlte; der Stapel der Häuserbilder blieb auf „niedrig“ nach jeder offenen Feldschlacht liegen, 29 MB je Schlacht */]){const C=T[n];o[n]=function(...a){const x=new C(...a);TEXS.push(x);return x;};o[n].prototype=C.prototype;}return o;})();
 const b64=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer;};
 const PI=Math.PI,TAU=PI*2;
 const wrap=a=>{while(a>PI)a-=TAU;while(a<-PI)a+=TAU;return a;};
@@ -1365,7 +1365,7 @@ function himmelBild(tz){const i=KUP&&KUP[tz];if(!i)return;const T=new THREE.Text
     vertexShader:'varying vec3 vD;void main(){vD=position;vec4 p=projectionMatrix*modelViewMatrix*vec4(position,1.0);gl_Position=p.xyww;}',
     fragmentShader:STIM+'varying vec3 vD;uniform sampler2D tH;uniform float uDreh;uniform vec3 uHor;uniform vec3 uSun;uniform vec3 uSunCol;uniform float uNb,uSatt;void main(){vec3 d=normalize(vD);float e=max(d.y,0.),u=atan(d.z,d.x)/6.28318+uDreh;vec3 c=texture2D(tH,vec2(u,sqrt(asin(min(e,1.))/1.5708))).rgb;float s=max(dot(d,uSun),0.);c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,1.+.4*uSatt)*mix(vec3(1.),vec3(.90,.96,1.06),uSatt);/* 29.12.: auch bodennah blau statt blass */c=mix(c,uHor,(1.-smoothstep(-.01,.16-.07*uSatt,d.y))*(1.-.25*uSatt));c=mix(c,min(vec3(1.),c+uSunCol*.34),pow(s,10.)*.55+pow(s,90.)*.35);/* weicher Hof um die Lichtrichtung, keine zweite Sonnenscheibe */gl_FragColor=vec4(stimmung(min(c,vec3(1.))),uNb>.5?0.:1.);}'});himmel.renderOrder=999;/* zuletzt: nur wo wirklich Himmel zu sehen ist */}
 const SONNE_AZ=[.6069,.5947,.5996];
-const bild=f=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error(f));i.src=AS+'tex/'+f+'.webp';});
+const bild=f=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{i.onload=i.onerror=null;ok(i);};i.onerror=()=>no(new Error(f));i.src=AS+'tex/'+f+'.webp';});
 function laden(){if(aus)return Promise.resolve();
   return P||(P=Promise.all(NAMEN.flatMap(n=>[bild(n),bild(n+'_n')]).concat(HIMMEL.map(bild))).then(L=>{IMG={};NAMEN.forEach((n,i)=>IMG[n]=[L[2*i],L[2*i+1]]);HIM=L.slice(NAMEN.length*2);return Promise.all(HIM_.map(bild)).then(K=>KUP=K);}).catch(e=>{console.warn('Fotooberflächen nicht geladen',e);}));}
 /* Pixel in Kantenlänge s, erste Zeile = unten (v wächst nach oben) */
@@ -1524,7 +1524,6 @@ return{alles};})();
    ==================================================================================================== */
 const renderer=OPT.renderer||new THREE.WebGLRenderer({canvas:OPT.canvas||document.getElementById('cv'),antialias:true,powerPreference:'high-performance'});
 const R0=OPT.renderer?{enc:renderer.outputEncoding,tm:renderer.toneMapping,ex:renderer.toneMappingExposure,sh:renderer.shadowMap.enabled,st:renderer.shadowMap.type}:null;   // Zustand des Kampagnen-Renderers, wird beim Abbau zurückgesetzt
-renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
 renderer.outputEncoding=THREE.sRGBEncoding;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1;
 const LICHT_ALT=(()=>{try{return OPT.licht==='alt'||new URLSearchParams(location.search).get('licht')==='alt';}catch(e){return false;}})();   // 27.12.: ?licht=alt zeigt Licht, Farbstimmung, Schattenfilter und Tiefe wie vor dem Lichtpaket (Vergleich)
@@ -1533,6 +1532,8 @@ if(R0)R0.gf=renderer.gammaFactor;
 /* Bild und Licht (29.12.): BILD_NEU schaltet das neue Licht (nicht bei „niedrig“; ?licht=v486 zeigt den Stand davor). Einzeln abschaltbar: ?hdr=0 ?ao=0 ?wolken=0 ?dunst=0 ?farbe=0 ?himmel=0 ?eck=0 ?schleier=0, Farbstimmung ?look=1|2|3 */
 const BQ=(()=>{try{return new URLSearchParams(location.search);}catch(e){return new URLSearchParams('');}})();
 const BILD_STUFE=(()=>{try{return OPT.grafik||BQ.get('g')||localStorage.getItem('schlachtGrafik')||'';}catch(e){return'';}})();
+const STARR=KNAPP&&!HANDY;   // iPad: Schärfe und Nachbild bleiben im Kampf, wie sie sind (Umschalten legt alle Bildpuffer neu an, kurz liegen beide im Speicher)
+renderer.setPixelRatio(Math.min(BILD_STUFE==='niedrig'?1:!KNAPP?2:BILD_STUFE==='mittel'?1.5:1.75,window.devicePixelRatio||1));   // gleich in der Schärfe der Stufe laden: vorher lag während des Ladens ein Bildschirmpuffer in voller Dichte im Speicher
 const BILD_NEU=!LICHT_ALT&&renderer.capabilities.isWebGL2&&BQ.get('licht')!=='v486'&&OPT.licht!=='v486'&&BILD_STUFE!=='niedrig',bildAn=k=>BILD_NEU&&BQ.get(k)!=='0';
 const FERN_NEU=bildAn('truppen')&&bildAn('fern');   // 30.12.: Körper statt Farbflächen aus Spielhöhe; ?fern=0 zeigt den Stand davor
 if(bildAn('schleier'))WURZ.classList.add('hell');else WURZ.classList.remove('hell');
@@ -1554,10 +1555,10 @@ const F2=(()=>{
 const SKIN=`
 attribute vec4 aBone;attribute vec4 aWeight;attribute vec4 aAnim;attribute vec4 aAnimAlt;attribute vec4 aLoop;attribute vec4 aVG;
 uniform float uTime;uniform highp sampler2D uAnimTex;uniform vec2 uTexSize;uniform float uZeile;uniform float uLooks;uniform float uDuenn;attribute vec4 aTon;
-vec4 bTex(float bone,float row,float k){return texture2D(uAnimTex,vec2((bone*4.0+k+0.5)/uTexSize.x,(row+0.5)/uTexSize.y));}
+vec4 bTex(float bone,float row,float k){return texture2D(uAnimTex,vec2((bone*3.0+k+0.5)/uTexSize.x,(row+0.5)/uTexSize.y));}
 mat4 bMat(float bone,float r0,float r1,float fr){
-  return mat4(mix(bTex(bone,r0,0.0),bTex(bone,r1,0.0),fr),mix(bTex(bone,r0,1.0),bTex(bone,r1,1.0),fr),
-              mix(bTex(bone,r0,2.0),bTex(bone,r1,2.0),fr),mix(bTex(bone,r0,3.0),bTex(bone,r1,3.0),fr));}
+  vec4 a=mix(bTex(bone,r0,0.0),bTex(bone,r1,0.0),fr),b=mix(bTex(bone,r0,1.0),bTex(bone,r1,1.0),fr),c=mix(bTex(bone,r0,2.0),bTex(bone,r1,2.0),fr);
+  return mat4(a.x,b.x,c.x,0.0,a.y,b.y,c.y,0.0,a.z,b.z,c.z,0.0,a.w,b.w,c.w,1.0);}   // drei Zeilen je Knochen, die vierte ist immer 0 0 0 1
 mat4 skinClip(vec4 an,float lp){
   float fLen=an.y;float fT=max(uTime-an.z,0.0)*an.w*30.0;float fA;float fB;
   if(lp>0.5){fT=mod(fT,fLen);fA=floor(fT);fB=mod(fA+1.0,fLen);}
@@ -1587,19 +1588,25 @@ float rk=smoothstep(0.0,0.5,hw)*smoothstep(1.0,0.45,position.y),ph=6.2832*fract(
 if(aLoop.w>0.5){float sx=mod(aLoop.w,256.0)/200.0-0.635,sz=floor(aLoop.w/256.0)/200.0-0.635,hh=max(transformed.y-0.45,0.0);transformed.x+=sx*hh;transformed.z+=sz*hh;transformed.y-=length(vec2(sx,sz))*0.15*clamp(transformed.y,0.0,1.0);}`;   // Treffer (aLoop.w): Oberkörper gibt nach, die Unterschenkel bleiben stehen
 
 const DUENN_AN=BQ.get('duenn')!=='0',UDUENN={value:0};   // halbe Mindestbreite je Meter Entfernung, je Bild gesetzt (025z)
+/* iPad und Handy: Nach dem Hochladen wird die Kopie im Hauptspeicher frei (nach einem Grafikverlust wird die Seite ohnehin neu geladen) */
+function loslassen(t){if(KNAPP)t.onUpdate=()=>{const b=t.image;t.onUpdate=null;if(b&&b.getContext)b.width=b.height=0;t.image={width:1,height:1,depth:1};};return t;}
 let BLOCK=0;const GEW={value:null},WERK={value:null};   // Zeilen je Haltungsblock (b2_zivil); Webstruktur fuer Stoff in der Naehe (pc/figur2/gewebe.py, Vorlage KI-erzeugt mit Gemini)
-function bewegung(d,b64){if(d.block)BLOCK=d.block;   // b2_*.json -> Animations-Textur (4 Spalten je Knochen, three-Achsen) wie bisher
-  const nb=d.bones.length,Q=new Int16Array(b64(d.q)),H=new Float32Array(b64(d.hip)),FR=d.frei?new Float32Array(b64(d.frei)):null,nf=FR?d.bones.filter(b=>b.p===-2).length:0,F=new Float32Array(d.h*nb*16),R=new Float32Array(nb*9),X=new Float32Array(nb*3),J=d.j;
+/* Bewegungstextur; „niedrig“ in halber Genauigkeit (halber Speicher, höchstens rund 1 mm Abweichung), „mittel“ und „hoch“ unverändert genau */
+function bewegungsTextur(A){const halb=BILD_STUFE==='niedrig';let D=A.f;
+  if(halb){const I=new Int32Array(D.buffer,D.byteOffset,D.length);D=new Uint16Array(I.length);for(let i=0;i<I.length;i++){const x=I[i],e=(x>>>23&255)-112;D[i]=x>>>16&32768|(e<=0?0:Math.min(31743,(e<<10|x>>>13&1023)+(x>>>12&1)));}}
+  const t=new THREE.DataTexture(D,A.w,A.h,THREE.RGBAFormat,halb?THREE.HalfFloatType:THREE.FloatType);t.minFilter=t.magFilter=THREE.NearestFilter;t.generateMipmaps=false;t.flipY=false;t.needsUpdate=true;return loslassen(t);}
+function bewegung(d,b64){if(d.block)BLOCK=d.block;   // b2_*.json -> Animations-Textur (3 Zeilen je Knochen, three-Achsen) wie bisher
+  const nb=d.bones.length,Q=new Int16Array(b64(d.q)),H=new Float32Array(b64(d.hip)),FR=d.frei?new Float32Array(b64(d.frei)):null,nf=FR?d.bones.filter(b=>b.p===-2).length:0,F=new Float32Array(d.h*nb*12),R=new Float32Array(nb*9),X=new Float32Array(nb*3),J=d.j;
   for(let f=0;f<d.h;f++)for(let i=0;i<nb;i++){
     const o=(f*nb+i)*4,x=Q[o]/32767,y=Q[o+1]/32767,z=Q[o+2]/32767,w=Q[o+3]/32767,r=i*9,p=d.bones[i].p,j=J[i];
     R[r]=1-2*(y*y+z*z);R[r+1]=2*(x*y-z*w);R[r+2]=2*(x*z+y*w);R[r+3]=2*(x*y+z*w);R[r+4]=1-2*(x*x+z*z);R[r+5]=2*(y*z-x*w);R[r+6]=2*(x*z-y*w);R[r+7]=2*(y*z+x*w);R[r+8]=1-2*(x*x+y*y);
     if(p===-2)for(let k=0;k<3;k++)X[i*3+k]=FR[(f*nf+i-nb+nf)*3+k];   // Zusatzknochen (Muskete, Sehne, Pfeil): eigene Lage je Bild
     else if(p<0)for(let k=0;k<3;k++)X[i*3+k]=H[f*3+k];
     else{const a=j[0]-J[p][0],b=j[1]-J[p][1],c=j[2]-J[p][2],s=p*9;for(let k=0;k<3;k++)X[i*3+k]=X[p*3+k]+R[s+k*3]*a+R[s+k*3+1]*b+R[s+k*3+2]*c;}
-    const t=[0,1,2].map(k=>X[i*3+k]-R[r+k*3]*j[0]-R[r+k*3+1]*j[1]-R[r+k*3+2]*j[2]),e=(f*nb+i)*16;
+    const t=[0,1,2].map(k=>X[i*3+k]-R[r+k*3]*j[0]-R[r+k*3+1]*j[1]-R[r+k*3+2]*j[2]),e=(f*nb+i)*12;
     // Blender (x,y,z) -> three (x,z,-y): M'=C M C^T
-    F[e]=R[r];F[e+1]=R[r+6];F[e+2]=-R[r+3];F[e+4]=R[r+2];F[e+5]=R[r+8];F[e+6]=-R[r+5];F[e+8]=-R[r+1];F[e+9]=-R[r+7];F[e+10]=R[r+4];F[e+12]=t[0];F[e+13]=t[2];F[e+14]=-t[1];F[e+15]=1;}
-  return{w:nb*4,h:d.h,f:F};}
+    F[e]=R[r];F[e+1]=R[r+2];F[e+2]=-R[r+1];F[e+3]=t[0];F[e+4]=R[r+6];F[e+5]=R[r+8];F[e+6]=-R[r+7];F[e+7]=t[2];F[e+8]=-R[r+3];F[e+9]=-R[r+5];F[e+10]=R[r+4];F[e+11]=-t[1];}
+  return{w:nb*3,h:d.h,f:F};}
 function geometrie(s,b64,schatten,von){
   if(s.billig&&grafikName==='niedrig')s=s.billig;   // Stufe niedrig: Nahfigur mit den alten Kosten
   const g=new THREE.BufferGeometry(),q=new Uint16Array(b64(s.pos)),p=new Float32Array(s.n*3),n3=new Int8Array(b64(s.nrm)),n4=new Int8Array(s.n*4);
@@ -1702,7 +1709,7 @@ if(nf>.01){vec3 rp=vRu+vec3(vGr*9.0,0.0,vGr*5.0);
 if(tuch>.01){bc*=1.0+(nz1(rp*vec3(9.0,5.0,9.0))-.5)*.20*tuch*nf;webe(tuch,tn,bc);tr.g=mix(tr.g,.93,tuch);}
 if(gHaut>.01){float a=nz1(rp*55.0),b=nz1(rp*190.0);bc*=1.0+((a-.5)*.10+(b-.5)*.08)*gHaut*nf;}}}`;
 function texturen(pfad,mass){
-  const lade=k=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{let q=i;if(mass&&mass<1&&k!=='r'){q=document.createElement('canvas');q.width=i.width*mass;q.height=i.height*mass;q.getContext('2d').drawImage(i,0,0,q.width,q.height);}const t=new THREE.Texture(q);t.flipY=false;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=4;t.needsUpdate=true;if(KNAPP)t.onUpdate=()=>{const b=t.image;t.onUpdate=null;if(b&&b.getContext){b.width=b.height=0;}else if(b)b.removeAttribute('src');t.image={width:1,height:1};};   // liegt jetzt auf der Grafikkarte, das Original wird frei
+  const lade=k=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{i.onload=i.onerror=null;let q=i;if(mass&&mass<1&&k!=='r'){q=document.createElement('canvas');q.width=i.width*mass;q.height=i.height*mass;q.getContext('2d').drawImage(i,0,0,q.width,q.height);}const t=new THREE.Texture(q);t.flipY=false;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=4;t.needsUpdate=true;if(KNAPP)t.onUpdate=()=>{const b=t.image;t.onUpdate=null;if(b&&b.getContext){b.width=b.height=0;}else if(b)b.removeAttribute('src');t.image={width:1,height:1};};   // liegt jetzt auf der Grafikkarte, das Original wird frei
 ok(t);};i.onerror=()=>no(new Error(pfad+k));i.src=pfad+'_'+k+'.webp';});
   if(!GEW.value){const g=new THREE.TextureLoader().load(pfad.replace(/f2_[^/]*$/,'')+'gewebe.webp');g.wrapS=g.wrapT=THREE.RepeatWrapping;g.anisotropy=4;GEW.value=g;TEXS.push(g);const w=new THREE.TextureLoader().load(pfad.replace(/f2_[^/]*$/,'')+'werkstoff.webp');w.wrapS=w.wrapT=THREE.RepeatWrapping;w.anisotropy=4;WERK.value=w;TEXS.push(w);}   // echte Scans (CC0, pc/figur2/werkstoff.py): Leder, Metall, Leinen
   const z=/f2_(Z_[a-z]+)$/.exec(pfad),block=z?{Z_alt:1,Z_frau:2,Z_matrone:2,Z_traeger:3,Z_haendler:4}[z[1]]||0:0;
@@ -1791,7 +1798,7 @@ reflectedLight.directSpecular+=directionalLights[0].color*(diffuseColor.rgb*.55+
   const d=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking});
   d.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>'+SKIN).replace('#include <begin_vertex>',SKMAT+'\nvec3 transformed=(skM*vec4(position,1.0)).xyz;'+SPREIZ);};
   d.customProgramCacheKey=()=>'f2d';m.userData.depth=d;return m;}
-return{leer,bewegung,geometrie,texturen,material,UDUENN};})();
+return{leer,bewegung,bewegungsTextur,loslassen,geometrie,texturen,material,UDUENN};})();
 const WAG_LENKER={kelt:'G2_mann',sichel:'G5_mann',cn:'G6_mann',ind:'G5_mann',kyr:'G0_mann'};   // Lenker des Streitwagens
 const BEW={};   // Kampfart -> {clips, tex, gr}
 let PFK=-1,EFK=-1;     // Kit-Index des Pferdes (Paket P_pferd) / des Elefanten (Paket E_elefant)
@@ -3198,7 +3205,7 @@ matGel.defines={SONK_BODEN:''};
 const GRUEN=bildAn('boden')&&GKL!=='schnee'&&GKL!=='wueste';
 /* Wiese aus der Luft (30.12.): Fotoaufnahmen (Poly Haven, CC0) statt gerechnetem Rauschen. Rot: Helligkeit, Grün: Anteil Grün gegen Stroh, Blau: Erde. Fehlt das Bild, bleibt der gerechnete Boden. */
 const WLU={uWL:{value:TG},uWLk:{value:0}};
-if(GRUEN){const i=new Image();i.onload=()=>{const t=new THREE.Texture(i);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=ANISO;t.needsUpdate=true;TEXS.push(t);WLU.uWL.value=t;WLU.uWLk.value=BQ.get('wl')==='0'?0:1;};i.src=AS+'tex/wiese_luft.webp';}
+if(GRUEN){const i=new Image();i.onload=()=>{i.onload=null;const t=new THREE.Texture(i);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=ANISO;t.needsUpdate=true;TEXS.push(t);WLU.uWL.value=t;WLU.uWLk.value=BQ.get('wl')==='0'?0:1;};i.src=AS+'tex/wiese_luft.webp';}
 matGel.onBeforeCompile=sh=>{
   Object.assign(sh.uniforms,GU,ULU,KORNU,GRUEN?WLU:{},{uSo:{value:SD},uTE:{value:TE},uTR:{value:TR},uTP:{value:TP}});
   if(BU)sh.uniforms.uFels={value:BURG.texturen().fels};
@@ -3732,7 +3739,7 @@ const NEARGEO={laub:[],pinie:[],zypresse:[],olive:[],busch:[]},VEGGEO={},FERN={}
     }
   }
   /* ---- Fernstufe (v421): jede Art wird aus 6 Richtungen und 3 Höhenwinkeln gerendert; in der Ferne steht eine einzige Karte, die die passende Ansicht zeigt. Vorher drei gekreuzte Bildkarten, von oben verzerrt. ---- */
-  const arten=['laub','pinie','zypresse','olive','busch'],alt=renderer.getRenderTarget(),altC=renderer.getClearColor(new THREE.Color()),altA=renderer.getClearAlpha(),FK=(()=>{try{return HANDY||localStorage.getItem('schlachtGrafik')==='niedrig'}catch(e){}})()?128:192;
+  const arten=['laub','pinie','zypresse','olive','busch'],alt=renderer.getRenderTarget(),altC=renderer.getClearColor(new THREE.Color()),altA=renderer.getClearAlpha(),FK=(()=>{try{return HANDY||BILD_STUFE==='niedrig'}catch(e){}})()?128:192;
   const rt=new THREE.WebGLRenderTarget(FK*16,FK*8,{generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter}),sc=new THREE.Scene(),cam=new THREE.OrthographicCamera(-1,1,1,-1,.1,120);
   rt.texture.encoding=THREE.sRGBEncoding;rt.texture.anisotropy=Math.min(2,ANISO);
   const bm=new THREE.ShaderMaterial({side:THREE.DoubleSide,blending:THREE.NoBlending,uniforms:{m:{value:atlas}},vertexShader:'attribute vec3 color;varying vec3 vC;varying vec2 vU;void main(){vC=color;vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
@@ -3745,7 +3752,8 @@ const NEARGEO={laub:[],pinie:[],zypresse:[],olive:[],busch:[]},VEGGEO={},FERN={}
     sc.remove(me);
     const G=new THREE.BufferGeometry(),q=[[-1,-1],[1,-1],[-1,1],[1,-1],[1,1],[-1,1]];G.setAttribute('position',new THREE.Float32BufferAttribute(q.flatMap(([u,v])=>[u,v,0]),3));G.setAttribute('normal',new THREE.Float32BufferAttribute(q.flatMap(()=>[0,1,0]),3));G.setAttribute('color',new THREE.Float32BufferAttribute(q.flatMap(()=>[1,1,1]),3));G.setAttribute('uv',new THREE.Float32BufferAttribute(q.flatMap(()=>[0,0]),2));G.setAttribute('aFl',new THREE.Float32BufferAttribute(q.map(()=>.002),1));G.setAttribute('aArt',new THREE.Float32BufferAttribute(q.flatMap(()=>[i*18,w,h]),3));
     FERN[a]=VEGGEO[a]=G;});
-  rt.scissorTest=false;rt.viewport.set(0,0,FK*16,FK*8);renderer.setRenderTarget(alt);renderer.setClearColor(altC,altA);renderer.autoClear=altAuto;bm.dispose();FERNTEX=rt.texture;FERNRT=rt;matFern.map=matFernTiefe.map=FERNTEX;matFern.needsUpdate=matFernTiefe.needsUpdate=true;
+  rt.scissorTest=false;rt.viewport.set(0,0,FK*16,FK*8);{const p=renderer.properties.get(rt),g=renderer.getContext();if(p.__webglDepthbuffer){renderer.setRenderTarget(rt);g.framebufferRenderbuffer(g.FRAMEBUFFER,g.DEPTH_ATTACHMENT,g.RENDERBUFFER,null);g.deleteRenderbuffer(p.__webglDepthbuffer);p.__webglDepthbuffer=null;}}   // Tiefe nur zum Backen gebraucht (9 MB)
+  renderer.setRenderTarget(alt);renderer.setClearColor(altC,altA);renderer.autoClear=altAuto;bm.dispose();FERNTEX=rt.texture;FERNRT=rt;matFern.map=matFernTiefe.map=FERNTEX;matFern.needsUpdate=matFernTiefe.needsUpdate=true;
   atlas.mipmaps=atlasMips();atlas.needsUpdate=true;
   /* ---- Fels mit Moos: Hauptblock + zwei Brocken, Oberseiten (Normale nach oben) bemoost ---- */
   const P={pos:[],nrm:[],col:[]};
@@ -6109,7 +6117,7 @@ gl_FragColor=vec4(c*a,a*.62)*(1.-.7*vD.z);}`}));
       fl.geometry.instanceCount=o;A.needsUpdate=B.needsUpdate=true;}
     bT+=dt*Math.min(26,L.length*.8);while(bT>1&&L.length){bT--;const f=L[(Math.random()*L.length)|0],x=f.x+(Math.random()-.5)*3,z=f.z+(Math.random()-.5)*3,y=H(x,z),g=f.k===2||f.k===5?1.5:1;tlWolke(x,y+1.2*g,z,WIND.x*.9,1.5+Math.random()*1.1,WIND.y*.9,5+Math.random()*4,(1.9+Math.random()*1.5)*g,.55,1);if(Math.random()<.5)tl(KLEIN,x,y+1,z,WIND.x+(Math.random()-.5),1.6+Math.random()*1.8,WIND.y+(Math.random()-.5),1+Math.random()*1.4,.06,1,5,y);}
   }
-  return{L,start:(x,z)=>start(zelle(x,z)),zuend:(x,z,w)=>Math.random()<w*HI&&start(zelle(x,z)),an:(x,z)=>{const c=zelle(x,z);return c>=0&&st[c]===1;},stoff:(x,z)=>{const c=zelle(x,z);return c<0?0:stoff(c);},rauch,bild,
+  return{L,vor(){if(!fl)netze();},start:(x,z)=>start(zelle(x,z)),zuend:(x,z,w)=>Math.random()<w*HI&&start(zelle(x,z)),an:(x,z)=>{const c=zelle(x,z);return c>=0&&st[c]===1;},stoff:(x,z)=>{const c=zelle(x,z);return c<0?0:stoff(c);},rauch,bild,
     schritt(dt){if(!L.length)return;if((uhr+=dt)>=1){uhr=0;takt();}},leer(){st.fill(0);br.fill(0);L.length=0;gesagt=false;aH=0;if(as)as.count=0;neu=!!fl;}};
 })();
 let tickN=0,nachS=0;
@@ -9974,6 +9982,7 @@ void main(){if(texture2D(d,vU).x>=.99999){gl_FragColor=vec4(1.,1.,1.,1.);return;
  for(int i=0;i<10;i++){float t=(float(i)+.6)/10.;a+=2.39996;vec3 v=pos(vU+vec2(cos(a),sin(a))*t*rp*px)-P;float vv=dot(v,v);occ+=max(0.,(dot(v,n)-.03*R)/sqrt(vv+.02*R*R))*max(0.,1.-vv/(R*R*2.2));}
  float z=min(dist/900.,.999)*255.;gl_FragColor=vec4(clamp(1.-occ*.24,0.,1.),floor(z)/255.,fract(z),1.);}`),
    mAOw=mk({t:{value:null},d:{value:new THREE.Vector2()}},`uniform sampler2D t;uniform vec2 d;float tf(vec3 c){return (c.g*255.+c.b)*900./255.;}void main(){vec4 c=texture2D(t,vU);float z=tf(c.rgb),s=c.r,g=1.;for(int i=0;i<4;i++){float o=i<2?float(i)+1.:-(float(i)-1.);vec3 q=texture2D(t,vU+d*o).rgb;float w=max(0.,1.-abs(tf(q)-z)/(.35+z*.018))*(abs(o)>1.5?.5:1.);s+=q.r*w;g+=w;}gl_FragColor=vec4(s/g,c.g,c.b,1.);}`);
+  const OHNE=!((renderer.getContext().getContextAttributes()||{}).antialias)&&!!R0,mKopie=mk({t:{value:null}},'uniform sampler2D t;void main(){gl_FragColor=vec4(texture2D(t,vU).rgb,1.);}');let G=null;   // iPad: der Bildschirm hat keine Mehrfachproben (051); ohne Nachbild glättet dieses Ziel
   const FRAG_HDR=`uniform sampler2D t,b,s,a;uniform float k,g,ao,bel,sat,kon,spu,gg,vg;uniform vec3 f,sh,hi,ab;uniform vec2 m,px;
 float ma(vec3 c){return max(c.r,max(c.g,c.b));}float lu(vec3 c){return dot(c,vec3(.299,.587,.114));}
 #ifdef FXAA
@@ -10025,13 +10034,15 @@ void main(){vec3 c=texture2D(t,vU).rgb;if(!(dot(c,vec3(1.))<1.e4))c=vec3(.05);  
   }
   const rt=(w,h,p)=>{p=p||{};const o={minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat,type:p.f?THREE.HalfFloatType:THREE.UnsignedByteType,depthBuffer:!!p.tiefe,stencilBuffer:!!p.tiefe/* Tiefe+Stempel: sonst 16 Bit (r128), Streifen auf Trittspuren */,encoding:p.szene?THREE.sRGBEncoding:THREE.LinearEncoding},R=p.ms&&gl2?new THREE.WebGLMultisampleRenderTarget(w,h,o):new THREE.WebGLRenderTarget(w,h,o);if(R.samples)R.samples=p.ms;
     if(p.dt){R.depthTexture=new window.THREE.DepthTexture(w,h);R.depthTexture.format=THREE.DepthStencilFormat;R.depthTexture.type=THREE.UnsignedInt248Type;R.depthTexture.minFilter=R.depthTexture.magFilter=THREE.NearestFilter;}return R;};
-  const weg=()=>{for(const x of[A,B,C,D,E1,E2])if(x){if(x.depthTexture)x.depthTexture.dispose();x.dispose();}A=B=C=D=E1=E2=null;W=0;},pass=(m,z)=>{q.material=m;renderer.setRenderTarget(z);renderer.render(sc,cam);},v=new THREE.Vector3(),vv=new THREE.Vector3(),vz=new THREE.Vector2();
+  const weg=()=>{for(const x of[A,B,C,D,E1,E2,G])if(x){if(x.depthTexture)x.depthTexture.dispose();x.dispose();}A=B=C=D=E1=E2=G=null;W=0;},pass=(m,z)=>{q.material=m;renderer.setRenderTarget(z);renderer.render(sc,cam);},v=new THREE.Vector3(),vv=new THREE.Vector3(),vz=new THREE.Vector2();
+  let aoK=1,strK=1;   // iPad und Handy: Raumverschattung und Strahlen blenden aus, ohne ein Ziel neu anzulegen oder ein Programm zu übersetzen
+  const eigen=typeof msSchlank==='function'&&!!R0,schlank=x=>{if(eigen&&x.isWebGLMultisampleRenderTarget){renderer.setRenderTarget(x);msSchlank(x);}},fertig=x=>{if(eigen&&x.isWebGLMultisampleRenderTarget)msFertig(x);};   // 051: ohne zweite Tiefe
   const aoAn=()=>hdr&&grafikName==='hoch'&&sp<1&&BQ.get('ao')!=='0';
   function ziele(g){
     weg();W=g.x;H_=g.y;const px=W*H_,aoN=aoAn();
     // Kantenglättung: auf iPad/Handy ab 2 Mio. Bildpunkten keine Mehrfachproben im Gleitkommaziel (Speicher), dafür Glättung im Schlussbild
     ms=hdr?(KNAPP&&px>2e6?0:KNAPP?2:px>4e6?2:4):(KNAPP?2:4);
-    A=rt(W,H_,{szene:true,tiefe:true,ms,f:hdr,dt:aoN});const w=Math.max(8,W>>2),h=Math.max(8,H_>>2);B=rt(w,h);C=rt(w,h);D=rt(w,h);
+    A=rt(W,H_,{szene:true,tiefe:true,ms,f:hdr,dt:aoN});if(!aoN)schlank(A);const w=Math.max(8,W>>2),h=Math.max(8,H_>>2);B=rt(w,h);C=rt(w,h);D=rt(w,h);
     if(aoN){E1=rt(Math.max(8,W>>1),Math.max(8,H_>>1));E2=rt(E1.width,E1.height);}
     mHell.defines=hdr?{HDR:1}:{};if(NACHT)mHell.defines.NACHT=1;mHell.needsUpdate=true;mHdr.defines={};if(aoN)mHdr.defines.AO=1;if(aoN&&BQ.get('ao')==='zeig')mHdr.defines.ZEIG=1;if(hdr&&ms===0)mHdr.defines.FXAA=1;mHdr.needsUpdate=true;
   }
@@ -10040,26 +10051,54 @@ void main(){vec3 c=texture2D(t,vU).rgb;if(!(dot(c,vec3(1.))<1.e4))c=vec3(.05);  
     u.sh.value.set(...s);u.hi.value.set(...h);u.sat.value=(L.sat==null?.9:L.sat)+(farbe?O.sat:-.02);u.kon.value=Math.min(.62,(L.k==null?.33:L.k)*O.ka+O.kb*n);u.spu.value=(L.sp||0)+O.sp;u.gg.value=L.g||.985;u.bel.value=O.bel;u.vg.value=O.vg;
     if(farbe)u.ab.value.set(1.0,.34,.26);else u.ab.value.set(1.5,.42,.62);
   }
-  const zeichne=()=>{F2.UDUENN.value=(hdr&&an&&ms===0&&!tot?.72:.5)*2*Math.tan(camera.fov*Math.PI/360)/renderer.getDrawingBufferSize(vz).y;if(!an||tot||!gl2){UNB.value=0;renderer.render(scene,camera);return;}
+  const zeichne=()=>{F2.UDUENN.value=(hdr&&an&&ms===0&&!tot?.72:.5)*2*Math.tan(camera.fov*Math.PI/360)/renderer.getDrawingBufferSize(vz).y;if(!an||tot||!gl2){UNB.value=0;if(!OHNE||!gl2){renderer.render(scene,camera);return;}
+      const g=renderer.getDrawingBufferSize(vz);if(!G||G.width!==g.x||G.height!==g.y){weg();G=rt(g.x,g.y,{szene:true,tiefe:true,ms:4});schlank(G);}
+      renderer.setRenderTarget(G);renderer.render(scene,camera);fertig(G);mKopie.uniforms.t.value=G.texture;const sa=renderer.shadowMap.autoUpdate;renderer.shadowMap.autoUpdate=false;pass(mKopie,null);renderer.shadowMap.autoUpdate=sa;return;}
     const g=renderer.getDrawingBufferSize(new THREE.Vector2());if(g.x!==W||g.y!==H_||!A)ziele(g);
-    const ac=renderer.autoClear;UNB.value=1;renderer.setRenderTarget(A);renderer.render(scene,camera);const sa=renderer.shadowMap.autoUpdate;renderer.shadowMap.autoUpdate=false;
+    const ac=renderer.autoClear;UNB.value=1;renderer.setRenderTarget(A);renderer.render(scene,camera);if(!A.depthTexture)fertig(A);const sa=renderer.shadowMap.autoUpdate;renderer.shadowMap.autoUpdate=false;
     if(hdr&&!geprueft){geprueft=true;const x=renderer.getContext(),e=x.checkFramebufferStatus(x.FRAMEBUFFER);if(e!==x.FRAMEBUFFER_COMPLETE){console.warn('HDR nicht möglich',e);renderer.setRenderTarget(null);renderer.shadowMap.autoUpdate=sa;hdrSetzen(false);weg();return;}}
-    if(E1&&aoAn()){const P=camera.projectionMatrix.elements,U=mAO.uniforms;U.d.value=A.depthTexture;U.pr.value.set(camera.near,camera.far,1/P[0],1/P[5]);U.res.value.set(W,H_);U.px.value.set(1/E1.width,1/E1.height);U.sk.value=P[5]*.5*E1.height;pass(mAO,E1);
+    if(KNAPP&&hdr){if(sp>0&&aoK>0)aoK=Math.max(0,aoK-.04);if(sp>1&&strK>0)strK=Math.max(0,strK-.04);}
+    if(E1&&(KNAPP?aoK>0:aoAn())){const P=camera.projectionMatrix.elements,U=mAO.uniforms;U.d.value=A.depthTexture;U.pr.value.set(camera.near,camera.far,1/P[0],1/P[5]);U.res.value.set(W,H_);U.px.value.set(1/E1.width,1/E1.height);U.sk.value=P[5]*.5*E1.height;pass(mAO,E1);
       mAOw.uniforms.t.value=E1.texture;mAOw.uniforms.d.value.set(1/E1.width,0);pass(mAOw,E2);mAOw.uniforms.t.value=E2.texture;mAOw.uniforms.d.value.set(0,1/E1.height);pass(mAOw,E1);}
     mHell.uniforms.t.value=A.texture;mHell.uniforms.p.value.set(1/W,1/H_);pass(mHell,B);
-    let k=0;const ziel_=hdr?mHdr:mEnd;if(!NACHT&&DECK<.5&&sp<2){v.copy(camera.position).addScaledVector(SD,1000).project(camera);const vor=camera.getWorldDirection(vv).dot(SD);if(vor>.05&&Math.abs(v.x)<2.4&&v.y<3){mStrahl.uniforms.t.value=B.texture;mStrahl.uniforms.s.value.set(v.x*.5+.5,v.y*.5+.5);ziel_.uniforms.m.value.copy(mStrahl.uniforms.s.value);pass(mStrahl,D);k=Math.min(1,(vor-.05)*2.2)*(HINT?1.1:TAGZ===1?.75:1.0);}}
-    for(const n of NACHT?[1,2.4,5]:sp>1?[1.6]:[1,2.4]){mWeich.uniforms.t.value=B.texture;mWeich.uniforms.d.value.set(n/B.width,0);pass(mWeich,C);mWeich.uniforms.t.value=C.texture;mWeich.uniforms.d.value.set(0,n/B.height);pass(mWeich,B);}
+    let k=0;const ziel_=hdr?mHdr:mEnd;if(!NACHT&&DECK<.5&&(KNAPP&&hdr?strK>0:sp<2)){v.copy(camera.position).addScaledVector(SD,1000).project(camera);const vor=camera.getWorldDirection(vv).dot(SD);if(vor>.05&&Math.abs(v.x)<2.4&&v.y<3){mStrahl.uniforms.t.value=B.texture;mStrahl.uniforms.s.value.set(v.x*.5+.5,v.y*.5+.5);ziel_.uniforms.m.value.copy(mStrahl.uniforms.s.value);pass(mStrahl,D);k=Math.min(1,(vor-.05)*2.2)*(HINT?1.1:TAGZ===1?.75:1.0)*strK;}}
+    for(const n of NACHT?[1,2.4,5]:sp>1&&!(KNAPP&&hdr)?[1.6]:[1,2.4]){mWeich.uniforms.t.value=B.texture;mWeich.uniforms.d.value.set(n/B.width,0);pass(mWeich,C);mWeich.uniforms.t.value=C.texture;mWeich.uniforms.d.value.set(0,n/B.height);pass(mWeich,B);}
     const E=ziel_.uniforms;E.t.value=A.texture;E.b.value=B.texture;E.s.value=D.texture;E.k.value=OPT.besuch?k*.3:k;
-    if(hdr){stimmungSetzen(E);E.f.value.copy(SUNC).lerp(new window.THREE.Color(1,.82,.55),.4);E.g.value=NACHT?2.2:OPT.besuch?.55:.9;E.a.value=E1?E1.texture:null;E.ao.value=OPT.besuch?.85:1;E.px.value.set(1/W,1/H_);}
+    if(hdr){stimmungSetzen(E);E.f.value.copy(SUNC).lerp(new window.THREE.Color(1,.82,.55),.4);E.g.value=NACHT?2.2:OPT.besuch?.55:.9;E.a.value=E1?E1.texture:null;E.ao.value=(OPT.besuch?.85:1)*aoK;E.px.value.set(1/W,1/H_);}
     else{E.f.value.setRGB(1,.80,.52);E.g.value=NACHT?2.6:OPT.besuch?.65:1.15;}
     renderer.setRenderTarget(null);pass(ziel_,null);renderer.shadowMap.autoUpdate=sa;};
   return{zeichne,
     setze(x){stufeN=grafikName;an=x&&!tot;hdrSetzen(an&&hdrKann());weg();},
     aus(){if(fest)return;   // zu wenig Bilder: erst die Raumverschattung, dann Strahlen und zweites Weichzeichnen, dann das ganze Nachbild
+      if(KNAPP&&hdr){if(sp<2)sp=sp===0&&aoAn()?1:2;return;}   // 30.12.: nie mitten im Kampf auf den alten Lichtweg. Das übersetzte alle Programme neu (Stillstand) und änderte das Licht sichtbar
       if(hdr&&sp===0&&aoAn()){sp=1;weg();return;}if(hdr&&sp<2){sp=2;weg();return;}tot=true;an=false;hdrSetzen(false);weg();},
-    zwang(x){fest=true;tot=false;sp=0;an=x!==false;hdrSetzen(an&&hdrKann());weg();},
-    get an(){return an&&!tot;},get info(){return{hdr,ao:!!E1,ms,stufe:sp,look:LOOK.n,w:W,h:H_};},
-    weg(){weg();geo.dispose();for(const m of[mHell,mWeich,mStrahl,mEnd,mHdr,mAO,mAOw])m.dispose();THREE.ShaderChunk.tonemapping_pars_fragment=TP0;}};})();
+    vorab(n){if(fest||!hdr||tot)return;sp=n;aoK=n>0?0:1;strK=n>1?0:1;weg();},   // Entscheidung vor der Schlacht (026b), noch unter dem Ladeschirm
+    zwang(x){fest=true;tot=false;sp=0;aoK=strK=1;an=x!==false;hdrSetzen(an&&hdrKann());weg();},
+    get an(){return an&&!tot;},get mehr(){return an&&!tot&&!(KNAPP&&hdr&&sp>1);},get info(){return{hdr,ao:!!E1,ms,stufe:sp,look:LOOK.n,w:W,h:H_};},
+    weg(){weg();geo.dispose();for(const m of[mKopie,mHell,mWeich,mStrahl,mEnd,mHdr,mAO,mAOw])m.dispose();THREE.ShaderChunk.tonemapping_pars_fragment=TP0;}};})();
+/* ---- Vorwärmen (30.12.): Alles, was die Schlacht je zeigt (wartende Verstärkung, andere Entfernungsstufen, Trümmer, Feuer, Leichen), wird noch unter dem Ladeschirm einmal in ein winziges Bild gezeichnet.
+   Three.js lädt Netze, Bilder und Programme sonst erst hoch, wenn sie zum ersten Mal im Blick sind, also mitten im Kampf. ?warm=0 schaltet ab. ---- */
+async function vorwaermen(){   // in kleinen Gruppen mit Luft dazwischen: der Ladeschirm lebt weiter, statt viele Sekunden zu stehen
+  if(BQ.get('warm')==='0')return;const L=[],N=[],alt=renderer.getRenderTarget(),t0=performance.now(),zu=()=>{for(const [o,v,f,z,q,l] of L.splice(0)){o.visible=v;o.frustumCulled=f;o.layers.mask=l;if(z>=0)o.count=z;if(q>=0&&q>o.geometry.instanceCount)o.geometry.instanceCount=q;}};let R=null,laengst=0;
+  try{if(FEU)FEU.vor();
+    scene.traverse(o=>{const g=o.geometry,z=o.isInstancedMesh?o.count:-1,q=g&&g.isInstancedBufferGeometry?g.instanceCount:-1;L.push([o,o.visible,o.frustumCulled,z,q,o.layers.mask]);
+      o.visible=true;o.frustumCulled=false;if(z>1)o.count=1;if(q>1)g.instanceCount=1;   // ein Stück je Netz genügt: hochgeladen wird immer der ganze Puffer
+      if(g&&(o.isMesh||o.isPoints||o.isLine)){N.push([o,o.layers.mask]);o.layers.mask=0;}});
+    R=new THREE.WebGLRenderTarget(16,16,{depthBuffer:true,stencilBuffer:true});R.texture.encoding=THREE.sRGBEncoding;   // gleiche Kodierung wie das Hauptbild, sonst andere Programme
+    for(let i=0,n=6;i<N.length&&!abbauT;){const G=N.slice(i,i+=n),t=performance.now();for(const [o,l] of G)o.layers.mask=l;
+      renderer.setRenderTarget(R);renderer.render(scene,camera);renderer.setRenderTarget(alt);for(const [o] of G)o.layers.mask=0;
+      const d=performance.now()-t;laengst=Math.max(laengst,d);n=d>200?Math.max(1,n>>1):d<60?Math.min(24,n+2):n;$('balki').style.width=Math.round(92+4*i/N.length)+'%';await new Promise(r=>setTimeout(r,0));}
+  }catch(e){console.warn('Vorwärmen',e);}
+  zu();renderer.setRenderTarget(alt);if(R)R.dispose();window._warmMs=Math.round(performance.now()-t0);window._warmMax=Math.round(laengst);
+}
+/* ---- Probelauf (30.12.): Auf dem iPad wird im Kampf nichts mehr umgeschaltet. Ob das Gerät das volle Nachbild trägt, entscheiden sechs echte Bilder unter dem Ladeschirm.
+   Erst unter 13 Bildern je Sekunde fallen Raumverschattung und Strahlen weg, Schärfe und Schatten nie. ?probe=0 schaltet ab. ---- */
+async function probelauf(){
+  if(!STARR||BESUCH||BQ.get('probe')==='0'||!NACHB.an)return;const g=renderer.getContext(),px=new Uint8Array(4);let b=1e9;
+  try{for(let i=0;i<6&&!abbauT;i++){const t=performance.now();NACHB.zeichne();renderer.setRenderTarget(null);g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,px);if(i>1)b=Math.min(b,performance.now()-t);await new Promise(r=>setTimeout(r,0));}}catch(e){console.warn('Probelauf',e);return;}
+  if(abbauT)return;const n=b>100?2:b>77?1:0;if(n)NACHB.vorab(n);window._probeMs=Math.round(b);
+  if(OPT.log)OPT.log('Schlacht bereit','Vorwärmen '+(window._warmMs||0)+' ms (längster Teil '+(window._warmMax||0)+'), Probebild '+Math.round(b)+' ms'+(n?', Nachbild vereinfacht (Stufe '+n+')':''));
+}
 /* ====================================================================================================
    8  ABLAUF, HAUPTSCHLEIFE, TEST-SCHNITTSTELLE
    ==================================================================================================== */
@@ -10236,7 +10275,7 @@ let letzt=0,fz=0,ft=0,uiT=0,lodT=0;const fpsLog=[];
 let bildN=0;   // gezeichnete Bilder
 function schleife(t){
   if(!OPT.extern)requestAnimationFrame(schleife);
-  if(abbauT)return;
+  if(abbauT)return;if(OPT.extern&&phase==='laden'){letzt=t;return;}   // unter dem Ladeschirm nichts zeichnen: das halbfertige Feld übersetzte Programme, die danach nie wieder gebraucht wurden
   const dt=Math.min(.25,(t-letzt)/1000);letzt=t;
   if(phase==='aufstellung'){schritt(Math.min(dt,.05));}
   else if((phase==='schlacht'||phase==='ende')&&!pausiert){
@@ -10269,10 +10308,10 @@ function schleife(t){
   TON.schritt(t);
   if(t-bannerT>66){bannerT=t;bannerSchritt();}   // ~15 Hz
   fz++;if(!ft)ft=t;
-  if(t-ft>=2000){const f=fz*1000/(t-ft);if(OPT.fps!==false)$('fps').textContent=fmt(f)+' B/s';fpsLog.push(Math.round(f*10)/10);fz=0;ft=t;const BSU=!!window.STADTBESUCH&&!REG;zaeh=f<(BSU?40:24)&&(BSU||phase==='schlacht')?zaeh+1:0;if(zaeh>=2&&NACHB.an){zaeh=0;NACHB.aus();if(!NACHB.an)SPIEGEL.an=false;}   // zuerst fällt das Nachbild weg
+  if(t-ft>=2000){const f=fz*1000/(t-ft);if(OPT.fps!==false)$('fps').textContent=fmt(f)+' B/s';fpsLog.push(Math.round(f*10)/10);fz=0;ft=t;const BSU=!!window.STADTBESUCH&&!REG;zaeh=f<(BSU?40:STARR?13:24)&&(BSU||phase==='schlacht')?zaeh+1:0;if(zaeh>=2&&NACHB.mehr){zaeh=0;NACHB.aus();if(!NACHB.an)SPIEGEL.an=false;}   // zuerst fällt das Nachbild weg
     /* Pixeldichte in beide Richtungen (28.12., Moritz: auf Entfernung unscharf): läuft es flüssig, wird das Bild schärfer; nach einem Rückschritt bleibt der tiefere Wert */
-    else if(zaeh>=(BSU?1:3)&&renderer.getPixelRatio()>(BSU?1:1.25)){zaeh=0;PRMAX=renderer.getPixelRatio()-.25;renderer.setPixelRatio(Math.max(BSU?1:1.25,renderer.getPixelRatio()-.25));groesse();}   // Stadtbesuch: schon unter 40 B/s, bis Pixeldichte 1 (29.12.)
-    zfl=f>=48&&!REG&&(phase==='schlacht'||phase==='aufstellung')&&grafikName!=='niedrig'?zfl+1:0;if(zfl>=2){const p0=renderer.getPixelRatio(),p1=Math.min(PRMAX,window.devicePixelRatio||1,p0+.25);zfl=0;if(p1>p0+.01){renderer.setPixelRatio(p1);groesse();}}}   // wird es eng, sinkt nur die Pixeldichte, nicht die Ausstattung
+    else if(zaeh>=(BSU?1:3)&&!(STARR&&phase==='schlacht'&&!BSU)&&renderer.getPixelRatio()>(BSU?1:1.25)){zaeh=0;PRMAX=renderer.getPixelRatio()-.25;renderer.setPixelRatio(Math.max(BSU?1:1.25,renderer.getPixelRatio()-.25));groesse();}   // Stadtbesuch: schon unter 40 B/s, bis Pixeldichte 1 (29.12.)
+    zfl=f>=48&&!REG&&(phase==='schlacht'&&!STARR||phase==='aufstellung')&&grafikName!=='niedrig'?zfl+1:0;if(zfl>=2){const p0=renderer.getPixelRatio(),p1=Math.min(PRMAX,window.devicePixelRatio||1,p0+.25);zfl=0;if(p1>p0+.01){renderer.setPixelRatio(p1);groesse();}}}   // wird es eng, sinkt nur die Pixeldichte, nicht die Ausstattung
 }
 
 const GELADEN={};   // Paket-Id -> true (Figurenpakete werden nur für das gewählte Gefecht geladen)
@@ -10309,10 +10348,10 @@ function handBahn(d){   // je Bild: Griffpunkt und Richtung der Stange in der re
   return o;}
 async function figurLaden(id,i,n,ladeBar){   // Figuren v2: Netze, 3 Texturen, Bewegungen der Kampfart
   $('ladez').textContent='Truppen ('+(i+1)+'/'+n+')';const P=AS+'figuren/f2_'+id;
-  const [pk,tex]=await Promise.all([fetch(P+'.json').then(r=>{if(!r.ok)throw new Error('Figur fehlt: '+id);return r.json();}),F2.texturen(P,(renderer.capabilities.maxTextureSize>=8192&&!/iPhone|Android/.test(navigator.userAgent))?1:.5)]);
+  const [pk,tex]=await Promise.all([fetch(P+'.json').then(r=>{if(!r.ok)throw new Error('Figur fehlt: '+id);return r.json();}),F2.texturen(P,renderer.capabilities.maxTextureSize<8192||HANDY||KNAPP&&BILD_STUFE==='niedrig'?.5:1)]);
   TEXS.push(tex.a,tex.n,tex.r);ladeBar((i+.6)/n);
   if(!BEW[pk.clips]){const r=await fetch(AS+'figuren/b2_'+pk.clips+'.json');if(!r.ok)throw new Error('Bewegung fehlt: '+pk.clips);const d=await r.json(),A=F2.bewegung(d,b64);
-    const t=new THREE.DataTexture(A.f,A.w,A.h,THREE.RGBAFormat,THREE.FloatType);t.minFilter=t.magFilter=THREE.NearestFilter;t.generateMipmaps=false;t.flipY=false;t.needsUpdate=true;TEXS.push(t);
+    const t=F2.bewegungsTextur(A);
     BEW[pk.clips]={clips:d.clips,tex:{value:t},gr:{value:new THREE.Vector2(A.w,A.h)},sattel:sattelBahn(d),ph:gangPhase(d),tief:jubelTief(d),hand:handBahn(d)};}
   await new Promise(r=>setTimeout(r,8));
   pk.bew=BEW[pk.clips];pk.clips=pk.bew.clips.map(c=>Object.assign({},c));pk.tex=tex;kitBauen(KIT.length,pk,id);GELADEN[id]=true;ladeBar((i+1)/n);
@@ -10338,7 +10377,7 @@ function rauschen(){if(RAUSCH)return RAUSCH;const n=256,z=new Uint8Array(n*n),d=
 function stapel(Q){const n=NL,nr=NR&&NR<NS?NR:NS,k_=NS/nr,A=new Uint8Array(NS*NS*4*n),N=new Uint8Array(nr*nr*4*n);SCH.slice(0,n).forEach((k,l)=>{const q=Q[k],H=new Float32Array(NS*NS),o=l*NS*NS*4,o2=l*nr*nr*4;if(!q){for(let i=0;i<NS*NS;i++)A.set([30,31,28,70],o+i*4);for(let i=0;i<nr*nr;i++)N.set([128,128,255,255],o2+i*4);return;}if(q.foto){A.set(q.foto.a,o);N.set(q.foto.n,o2);return;}
     for(let y=0;y<NS;y++)for(let x=0;x<NS;x++){const i=y*NS+x,c=q.fn((x+.5)/NS,(y+.5)/NS);H[i]=c[3];for(let k2=0;k2<3;k2++)A[o+i*4+k2]=Math.max(0,Math.min(255,c[k2]*255));A[o+i*4+3]=(c[4]==null?q.rau:c[4])*255;}
     const st=q.st*(nr/512);for(let y=0;y<nr;y++)for(let x=0;x<nr;x++){const i=y*nr+x,h=(a,b)=>H[((b+nr)%nr)*k_*NS+((a+nr)%nr)*k_],dx=(h(x+1,y)-h(x-1,y))*st,dy=(h(x,y+1)-h(x,y-1))*st,w=1/Math.hypot(dx,dy,1);N[o2+i*4]=127.5-dx*w*127.5;N[o2+i*4+1]=127.5-dy*w*127.5;N[o2+i*4+2]=127.5+w*127.5;N[o2+i*4+3]=255;}});
-  return[A,N].map((d,j)=>{const s=j?nr:NS,T=new THREE.DataTexture2DArray(d,s,s,n);T.format=THREE.RGBAFormat;T.type=THREE.UnsignedByteType;T.wrapS=T.wrapT=THREE.RepeatWrapping;T.minFilter=THREE.LinearMipmapLinearFilter;T.magFilter=THREE.LinearFilter;T.generateMipmaps=true;T.anisotropy=8;T.needsUpdate=true;return T;});}
+  return[A,N].map((d,j)=>{const s=j?nr:NS,T=new THREE.DataTexture2DArray(d,s,s,n);T.format=THREE.RGBAFormat;T.type=THREE.UnsignedByteType;T.wrapS=T.wrapT=THREE.RepeatWrapping;T.minFilter=THREE.LinearMipmapLinearFilter;T.magFilter=THREE.LinearFilter;T.generateMipmaps=true;T.anisotropy=8;T.needsUpdate=true;return F2.loslassen(T);});}
 /* bl: feste Überblendung · I: Instanzen (iT = Putzfarbe + Überblendung) · Z: Umgebung der Schlacht {zeit, brand, nacht, schnee, nass, himmel (Farbe des Himmelslichts für nassen Glanz)} */
 function stadtMat(bl,I,Z){const m=new THREE.MeshStandardMaterial({vertexColors:true,side:THREE.DoubleSide,roughness:1,metalness:0}),B2=!!bl||I===2;m.onBeforeCompile=s=>{s.uniforms.tFarb={value:ARR[0]};s.uniforms.tRel={value:ARR[1]};s.uniforms.tRausch={value:rauschen()};if(bl)s.uniforms.uBl={value:bl};if(Z){s.uniforms.uBrf={value:Z.brand};s.uniforms.uTb=Z.zeit;if(Z.nass&&Z.himmel)s.uniforms.uHim=Z.himmel;}
     s.vertexShader='attribute vec3 aU;varying vec3 vU3;varying vec3 vWp;varying vec3 vWn;'+(I?'attribute vec4 iT;attribute float iR;varying vec4 vT;varying vec2 vDr;':'')+'\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvU3=aU;'+(I?'mat4 iM=modelMatrix*instanceMatrix;vWp=(iM*vec4(position,1.)).xyz;vWn=normalize(mat3(iM)*normal);vT=iT;vDr=vec2(fract(sin(dot(floor(instanceMatrix[3].xz*8.),vec2(12.98,78.23)))*4375.5),iR);':'vWp=(modelMatrix*vec4(position,1.)).xyz;vWn=normal;')).replace('#include <color_vertex>','vColor.xyz=color.xyz*color.xyz*2.0;');
@@ -12096,7 +12135,7 @@ const STADTWAND=(function(){
   // Atlas: Zeile 0/1 Fassaden, 2 Dächer, 3 Mauerwerk, Scharten, Tor, Holz
   // Neue Mauer (wehr.js): Mittelalter-Sturm ohne Stil und Holz; ?mauerbild=alt zeigt die alte
   const NEUW=!!(WA&&W.ep===2&&!stil&&!holz&&renderer.capabilities.isWebGL2&&new URLSearchParams(location.search).get('mauerbild')!=='alt');
-  const D=256,SK=(()=>{try{return localStorage.getItem('schlachtGrafik')==='niedrig'?1:2;}catch(e){return 2;}})(),cv=document.createElement('canvas');cv.width=cv.height=D*4*SK;const g=cv.getContext('2d');g.scale(SK,SK);const ro=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h);},rgbA=(v,a)=>`rgba(${v},${v},${v},${a})`;
+  const D=256,SK=BILD_STUFE==='niedrig'?1:2,cv=document.createElement('canvas');cv.width=cv.height=D*4*SK;const g=cv.getContext('2d');g.scale(SK,SK);const ro=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h);},rgbA=(v,a)=>`rgba(${v},${v},${v},${a})`;
   const grund=(cx,cy,c)=>{ro(cx,cy,D,D,c);g.save();g.beginPath();g.rect(cx,cy,D,D);g.clip();for(let k=0;k<620;k++){const q=zf()<.5,gr=k<90?16+zf()*34:2+zf()*11;const x=cx+zf()*D,y=cy+zf()*D,fa=q?'58,42,26,':'255,248,230,',al=(k<90?.10:.075)*zf();if(k<90){const u=g.createRadialGradient(x,y,0,x,y,gr);u.addColorStop(0,`rgba(${fa}${al})`);u.addColorStop(1,`rgba(${fa}0)`);g.fillStyle=u;g.fillRect(x-gr,y-gr,gr*2,gr*2);}else{g.fillStyle=`rgba(${fa}${al})`;g.beginPath();g.ellipse(x,y,gr*.55,gr*(.2+zf()*.3),zf()*3,0,TAU);g.fill();}}
     for(let k=0;k<5;k++){const x=cx+zf()*D,y=cy+D*(.5+zf()*.45),q=5+zf()*13;g.fillStyle='rgba(120,92,66,.34)';g.beginPath();for(let a=0;a<9;a++){const w=a/9*TAU,l=q*(.55+zf()*.7);g[a?'lineTo':'moveTo'](x+Math.cos(w)*l*1.3,y+Math.sin(w)*l*.8);}g.fill();}g.restore();   // weiche Flecken und abgeplatzter Putz statt Rechtecke (27.12.)
     const u=g.createLinearGradient(0,cy+D*.72,0,cy+D);u.addColorStop(0,'rgba(50,38,24,0)');u.addColorStop(1,'rgba(50,38,24,.42)');g.fillStyle=u;g.fillRect(cx,cy,D,D);};
@@ -12164,7 +12203,7 @@ const STADTWAND=(function(){
   // Relief aus demselben Bild (26.12.): Fugen, Ziegelreihen, Fenster und Balken liegen tiefer oder höher; Rauheit steckt im vierten Kanal
   const relief=(()=>{const N=Math.min(cv.width,1536),c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d');x.drawImage(cv,0,0,N,N);const im=x.getImageData(0,0,N,N),d=im.data,h=new Float32Array(N*N);for(let i=0;i<N*N;i++)h[i]=(d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11)/255;
     for(let y=0;y<N;y++){const yo=(y?y-1:0)*N,yu=(y<N-1?y+1:y)*N,o=y*N;for(let q=0;q<N;q++){const l=q?q-1:0,r_=q<N-1?q+1:q,dx=Math.max(-.32,Math.min(.32,h[o+r_]-h[o+l])),dy=Math.max(-.32,Math.min(.32,h[yu+q]-h[yo+q])),i=(o+q)*4,k=1/Math.sqrt(1+(dx*dx+dy*dy)*9);d[i]=127.5-dx*3*k*127.5;d[i+1]=127.5+dy*3*k*127.5;d[i+2]=127.5+k*127.5;d[i+3]=255;}}
-    x.putImageData(im,0,0);const t2=new THREE.CanvasTexture(c);t2.anisotropy=4;t2.minFilter=THREE.LinearMipmapLinearFilter;TEXS.push(t2);return t2;})();
+    x.putImageData(im,0,0);const t2=new THREE.CanvasTexture(c);t2.anisotropy=4;t2.minFilter=THREE.LinearMipmapLinearFilter;TEXS.push(t2);F2.loslassen(t2);return t2;})();F2.loslassen(tex);
   // --- Bausteine
   const matt=c=>{const l=c[0]*.3+c[1]*.59+c[2]*.11;return c.map((v,i)=>(l+(v-l)*.82)*[.90,.84,.77][i]);};   // gedeckt und rau, aber warm statt grau (23.12.)
   const P=[],Nn=[],Cc=[],Uv=[],dz=W.seite===0?-1:1,lz=x=>RI?RI.cz:WA?wandZ(0):dz*(FELD_Z+30+x*x/1500),lin=(a,b,c)=>[a,b,c].map(v=>Math.pow(v/255,2.2)),vA=new THREE.Vector3(),vB=new THREE.Vector3(),vN=new THREE.Vector3();
@@ -13059,9 +13098,9 @@ const z=()=>{rs=(rs*16807)%2147483647;return rs/2147483647;},zw=(a,b)=>a+(b-a)*z
 async function laden(){
   const basis=AS+'figuren/';PAL.value=FARBEN.map(h=>new THREE.Color(h).convertSRGBToLinear());
   const d=await(await holFest(basis+'b2_zivil.json')).json(),A=F2.bewegung(d,b64);
-  const tx=new THREE.DataTexture(A.f,A.w,A.h,THREE.RGBAFormat,THREE.FloatType);tx.minFilter=tx.magFilter=THREE.NearestFilter;tx.generateMipmaps=false;tx.flipY=false;tx.needsUpdate=true;TEXS.push(tx);
+  const tx=F2.bewegungsTextur(A);
   clips={};for(const c of d.clips)clips[c.n]=c;const anim={value:tx},gr={value:new THREE.Vector2(A.w,A.h)};
-  netze=[];for(const id of KITS){const[pk,tex]=await Promise.all([holFest(basis+'f2_'+id+'.json').then(r=>{if(!r.ok)throw new Error('Figur fehlt: '+id);return r.json();}),F2.texturen(basis+'f2_'+id,HANDY?.5:1)]);TEXS.push(tex.a,tex.n,tex.r);
+  netze=[];for(const id of KITS){const[pk,tex]=await Promise.all([holFest(basis+'f2_'+id+'.json').then(r=>{if(!r.ok)throw new Error('Figur fehlt: '+id);return r.json();}),F2.texturen(basis+'f2_'+id,HANDY||KNAPP&&BILD_STUFE==='niedrig'?.5:1)]);TEXS.push(tex.a,tex.n,tex.r);
     const mat=F2.material({tex,anim,gr,zeit:ZEIT,pal:PAL,palN:FARBEN.length,mensch:true,zivil:true,glatt:id==='Z_frau'||id==='Z_matrone'});GMATS.push(mat,mat.userData.depth);
     netze.push([0,1,2].map(st=>{const g=F2.geometrie(pk.stufen[st],b64);for(const k of['aAnim','aAnimAlt','aLoop','aTon']){g.setAttribute(k,new THREE.InstancedBufferAttribute(new Float32Array(CAP*4),4));g.attributes[k].setUsage(THREE.DynamicDrawUsage);}
       const m=new THREE.InstancedMesh(g,mat,CAP);m.frustumCulled=false;m.count=0;m.customDepthMaterial=mat.userData.depth;m.castShadow=st<1;m.receiveShadow=false;m.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(CAP*3).fill(1),3);m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);m.layers.enable(2);scene.add(m);return m;}));}
@@ -13721,7 +13760,7 @@ async function beginne(g,grafik){
    setGrafik(gr);}
   if(bildAn('eck'))try{eckSchatten();}catch(e){console.warn('Eckschatten',e);}
   await FOTO.himmelUeberall();if(abbauT)return false;
-  sturmBlick();
+  sturmBlick();$('ladez').textContent='Truppen treten an …';await luft();if(abbauT)return false;await vorwaermen();if(abbauT)return false;await probelauf();if(abbauT)return false;
   phase='aufstellung';TON.bereit();balken(.96);
   uiAktualisieren();
   if(OPT.extern&&BESUCH&&!BESUCH.start())return false;
@@ -13759,10 +13798,11 @@ function abbau(){   // Szene, Geometrien, Texturen, Ton, Zuhörer freigeben; gem
   try{if(FERNRT)FERNRT.dispose();}catch(e){}
   for(const m of GMATS)try{m.dispose();}catch(e){}
   for(const k in FAHNTEX)FAHNTEX[k].dispose();for(const g of FAHNGEOS)g.dispose();
-  for(const x of TEXS)try{x.dispose();}catch(e){}
+  for(const x of TEXS)try{x.dispose();x.onUpdate=null;x.image=null;x.mipmaps=[];}catch(e){}   // Bilddaten loslassen: Wer die Schlacht noch irgendwo festhält, hielt sonst je Schlacht rund 60 MB im Hauptspeicher
+  TEXS.length=0;KIT.length=0;for(const k in BEW)delete BEW[k];
   try{if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null;}}catch(e){}
   try{scene.clear();}catch(e){}
-  THREE.ShaderChunk.fog_fragment=FOG0[0];THREE.ShaderChunk.fog_pars_fragment=FOG0[1];THREE.ShaderChunk.fog_vertex=FOG0[2];THREE.ShaderChunk.fog_pars_vertex=FOG0[3];THREE.ShaderChunk.common=COM0;THREE.ShaderChunk.shadowmap_pars_fragment=SCH0;[THREE.ShaderChunk.lights_fragment_begin,THREE.ShaderChunk.shadowmask_pars_fragment,THREE.ShaderChunk.aomap_fragment]=LFB0;for(const k of['lambert','phong','physical']){delete THREE.ShaderLib[k].uniforms.uSonK;delete THREE.ShaderLib[k].uniforms.uSonP;}try{NACHB.weg();SPIEGEL.weg();SONNE.weg();}catch(e){}
+  THREE.ShaderChunk.fog_fragment=FOG0[0];THREE.ShaderChunk.fog_pars_fragment=FOG0[1];THREE.ShaderChunk.fog_vertex=FOG0[2];THREE.ShaderChunk.fog_pars_vertex=FOG0[3];THREE.ShaderChunk.common=COM0;THREE.ShaderChunk.shadowmap_pars_fragment=SCH0;[THREE.ShaderChunk.lights_fragment_begin,THREE.ShaderChunk.shadowmask_pars_fragment,THREE.ShaderChunk.aomap_fragment]=LFB0;for(const k of['lambert','phong','physical']){delete THREE.ShaderLib[k].uniforms.uSonK;delete THREE.ShaderLib[k].uniforms.uSonP;delete THREE.ShaderLib[k].uniforms.uWolk;/* fehlte: hielt auf „mittel“ und „hoch“ die ganze Schlacht im Hauptspeicher fest */}try{NACHB.weg();SPIEGEL.weg();SONNE.weg();}catch(e){}
   if(R0){if(R0.gf!=null)renderer.gammaFactor=R0.gf;renderer.outputEncoding=R0.enc;renderer.toneMapping=R0.tm;renderer.toneMappingExposure=R0.ex;renderer.shadowMap.enabled=R0.sh;renderer.shadowMap.type=R0.st;}
   U.length=0;karten.length=feinde.length=BN.length=0;selM.clear();
   WURZ.textContent='';

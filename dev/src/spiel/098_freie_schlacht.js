@@ -71,6 +71,10 @@ function freiSee(){const W=FRW,e=ep(),ost=f=>/chines|japan|korea|suedost/.test(f
   h.id='seeRahmen';h.style.cssText='position:fixed;inset:0;z-index:9000;background:#39464c';h.innerHTML=`<iframe src="staedte/see/index.html?g=${GFX.q==='leicht'?'niedrig':GFX.q==='hoch'?'hoch':'mittel'}&saat=${(Math.random()*9e4)|0}${q?'&ep='+q:''}" title="Seeschlacht" allow="autoplay; fullscreen" style="border:0;width:100%;height:100%"></iframe>`;document.body.appendChild(h);let erg=null;
   const hoer=ev=>{if(ev.source!==h.querySelector('iframe').contentWindow||!ev.data)return;if(ev.data.typ==='seeschlacht'){erg=ev.data;return;}if(ev.data.typ!=='seeschlacht-zurueck')return;removeEventListener('message',hoer);h.remove();window.SEE_AUFTRAG=null;W.txt=erg?(erg.sieg?'Sieg zur See':'Niederlage zur See'):'';freiBau();};addEventListener('message',hoer);}
 function freiZu(){const el=freiEl();el.hidden=true;el.innerHTML='';FREI=null;S=null;try{resetPeople();}catch(e){}try{showStart();}catch(e){location.reload();}}
+/* Nach einem Grafikabsturz (073): Freie Schlachten stehen in keinem Spielstand. Der Aufbau wird gemerkt, „Weiterspielen“ führt zurück in die Auswahl mit denselben Heeren. */
+function freiMerken(){if(!FREI||!ESCH||!ESCH.args.frei||!ESCH.args.frei.h||!FRW.h[0].length)return false;const{laedt,wahl,txt,...W}=FRW;sessionStorage.setItem(GWEG+'.frei',JSON.stringify(W));return true;}
+async function freiWeiter(){let W=null;try{W=JSON.parse(sessionStorage.getItem(GWEG+'.frei')||'null');sessionStorage.removeItem(GWEG+'.frei');}catch(e){}if(!W)return false;
+  FREI=1;S=null;await freiWelt(W.e);if(!FREI)return false;Object.assign(FRW,W,{wahl:null,txt:'Die letzte Schlacht brach ab. Dein Aufbau ist noch da.'});S.player=FRW.v[0];freiBau();return true;}
 $('#freiBtn').addEventListener('click',()=>{AUDIO.sfx('click');FREI=1;S=null;freiWelt(FRW.e);});
 
 /* ===================== Berühmte Schlachten und Belagerungsreihe (28.12., Moritz 27.12.) =====================

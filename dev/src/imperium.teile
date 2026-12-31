@@ -58,6 +58,7 @@ schlacht/025_7b_ton.js
 schlacht/025x_schattenfest.js
 schlacht/025y_eckschatten.js
 schlacht/025z_bildlicht.js
+schlacht/026b_vorwaermen.js
 schlacht/026_8_ablauf_hauptschleife_test.js
 schlacht/027_boden.js
 schlacht/028_rom_italien.js
@@ -79,6 +80,7 @@ spiel/009_ernte_wetterjahre.js
 spiel/010_warenwirtschaft.js
 spiel/011_lager_kontinent.js
 spiel/012_lager_kontinent.js
+spiel/012b_grafikstufe.js
 spiel/013_ton_musik.js
 spiel/014_epochen_nachfolgevoelker.js
 spiel/015_wappen.js
@@ -118,6 +120,7 @@ spiel/048_einheiten_entwickeln.js
 spiel/049_bewegung.js
 spiel/050_ki.js
 spiel/051_render.js
+spiel/051b_speicherbuch.js
 spiel/052_daten_berg_p.js
 spiel/053_render_weiter.js
 spiel/054_render_weiter.js
