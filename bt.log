@@ -1,0 +1,16 @@
+PASS Zahl der Trupps wächst mit dem Heer, 1 bis 4  {"heer":[[240,1],[580,2],[1020,3],[1600,3],[2280,3]]}
+MESSUNG {"auto":{"tr":3,"graben":"","L":[{"lad":1,"nlad":2,"ram":true,"tow":false},{"lad":2,"nlad":4,"ram":true,"tow":false},{"lad":2,"nlad":4,"ram":true,"tow":true},{"lad":2,"nlad":4,"ram":true,"tow":false},{"lad":2,"nlad":4,"ram":true,"tow":false},{"lad":2,"nlad":4,"ram":true,"tow":true}]},"klein":{"tr":1,"graben":"","L":[{"lad":1,"nlad":2,"ram":false,"tow":false},{"lad":1,"nlad":2,"ram":false,"tow":false},{"lad":1,"nlad":2,"ram":true,"tow":false},{"lad":2,"nlad":4,"ram":true,"tow":false}]},"leitern":{"tr":3,"graben":"","L":[{"lad":3,"nlad":6,"ram":false,"tow":false},{"lad":3,"nlad":6,"ram":true,"tow":false}]},"ruht":{"tr":3,"graben":"","L":[{"lad":0,"nlad":0,"ram":false,"tow":false},{"lad":0,"nlad":0,"ram":false,"tow":false}]}}
+PASS ohne Zutun entstehen Leitern und Rammbock  {"tr":3,"graben":"","L":[{"lad":1,"nlad":2,"ram":true,"tow":false},{"lad":2,"nlad":4,"ram":true,"tow":false},{"lad":2,"nlad":4,"ram":true,"tow":true},{"lad":2,"nlad":4,"ram":true,"tow":false},{"lad":2,"nlad":4,"ram":true,"tow":false},{"lad":2,"nlad":4,"ram":true,"tow":true}]}
+PASS ein Trupp ist langsamer  {"tr":1,"graben":"","L":[{"lad":1,"nlad":2,"ram":false,"tow":false},{"lad":1,"nlad":2,"ram":false,"tow":false},{"lad":1,"nlad":2,"ram":true,"tow":false},{"lad":2,"nlad":4,"ram":true,"tow":false}]}
+PASS drei Leiterbündel ergeben sechs Leitern  {"tr":3,"graben":"","L":[{"lad":3,"nlad":6,"ram":false,"tow":false},{"lad":3,"nlad":6,"ram":true,"tow":false}]}
+PASS ruhende Trupps bauen nichts  {"tr":3,"graben":"","L":[{"lad":0,"nlad":0,"ram":false,"tow":false},{"lad":0,"nlad":0,"ram":false,"tow":false}]}
+PASS Stollen und Ring belegen Trupps und ruhen ohne sie  {"tr":["mine","dring",""],"m":3,"d":3,"m2":2,"d2":2,"m3":2,"d3":2,"altLad":2,"altRam":true,"sz":false}
+PASS alter Spielstand wird umgerechnet, Geschichten bleiben wie bisher  {"tr":["mine","dring",""],"m":3,"d":3,"m2":2,"d2":2,"m3":2,"d3":2,"altLad":2,"altRam":true,"sz":false}
+PASS Antippen verteilt die Trupps  ["tow","mine",""]
+PASS Antippen eines Trupps gibt ihn frei oder lässt ihn ruhen  ["","mine",""]
+PASS Sturm: 2 Leitern auf dem Feld  2
+PASS Sturm: 6 Leitern auf dem Feld  6
+PASS Ausfall-Seite sagt, wo das Gerät steht
+PASS keine Fehler  []
+13/13
+ENDE 0 nach 222 s
