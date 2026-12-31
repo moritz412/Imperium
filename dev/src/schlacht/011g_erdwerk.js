@@ -60,8 +60,10 @@ diffuseColor.rgb*=k;}`);};
           let f=1,br=1;
           if(!pre){const t=Math.max(0,Math.min(1,(u+A.V)/(A.T+A.V)));f*=Math.sin(t*PI/2);br*=.35+.65*Math.sin(t*PI/2);}
           if(!fol){const t=Math.max(0,Math.min(1,(s.lg+B.V-u)/(B.T+B.V)));f*=Math.sin(t*PI/2);br*=.35+.65*Math.sin(t*PI/2);}
-          let tot=s.tot?1:[0,.14,.34,.55][s.stufe|0];
-          if(tot){if(pre&&!pre.tot)tot=Math.min(tot,u/1.6);if(fol&&!fol.tot)tot=Math.min(tot,(s.lg-u)/1.6);tot=Math.max(0,tot);f*=1-.72*tot;}   // wird niedergetreten, Stufe um Stufe
+          /* niedergetreten Stufe um Stufe; an der Naht zweier beschädigter Stücke der Mittelwert, neben einem heilen der heile Wert */
+          const stand=q=>q.tot?1:[0,.14,.34,.55][q.stufe|0],mein=stand(s),naht=o=>{const q=stand(o);return q&&mein?(q+mein)/2:Math.min(q,mein);};
+          let tot=mein;if(pre&&u<1.8)tot+=(naht(pre)-mein)*(1-Math.max(0,u)/1.8);if(fol&&s.lg-u<1.8)tot+=(naht(fol)-mein)*(1-Math.max(0,s.lg-u)/1.8);
+          f*=1-.72*tot;
           for(let j=0;j<M;j++){let[z,h,m]=prof[j];
             const wx=cx-s.uz*z,wz=cz+s.ux*z,r=erdRausch(wx,wz),r2=erdRausch(wz*1.7+9,wx*1.7);
             const hoch=h>.25?h*(1+(h>1?.13:.06)*r+.03*r2):h;
