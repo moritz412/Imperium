@@ -6,12 +6,12 @@ const rgBild=(a,pi)=>bild3(LAND[a].k?LAND[a].bi:(pi!=null&&landKeys(pi,a)[0])||L
 function rgStatthalter(reg){const f=S.player,G=govOf(f,reg),eigen=regOwn(f,reg).length;if(G)govMigrate(G);
   if(!eigen)return'';const K=G?govKopfM(G):null;if(K)hofKoepfe([],[K]);
   return`<aside class="rgg"><i>${G?hofImg(K):hofStuhl()}</i><h2>${G?esc(G.n):'Kein Statthalter'}</h2>
-   <p>${G?`${esc(GOV_TR[G.t].n)}. Treue ${Math.round(G.loy)}, ${Math.round(G.pot||0)} Gold in der Kasse.`:'Er hält Ordnung, führt die Kasse der Region und berichtet dir.'}</p>
+   <p>${G?`${esc(GOV_TR[G.t].n)}. Treue ${Math.round(G.loy)}, ${Math.round(G.pot||0)} Gold in der Kasse.`:'Er hält Ordnung, führt die Kasse der Provinz und berichtet dir.'}</p>
    ${G&&G.warn!=null?`<p class="warnt">Abfall droht in ${Math.max(0,G.warn-S.turn)} ${G.warn-S.turn===1?'Runde':'Runden'}.</p>`:''}
    <button class="${G?'hfl rgq':'hkt'}" data-rg="gov">${G?'Auftrag und Kasse':'Statthalter ernennen'}</button></aside>`;}
 function rgWahl(reg){const X=landVon(reg),U=umland(reg),kasse=landKasse(reg),gold=S.fac[S.player].gold;
   const K=Object.keys(LAND).map(a=>({a,g:landGrund(reg,a),P:landPlan(reg,a,1)})).sort((x,y)=>y.g[0]-x.g[0]);
-  return`<div class="rgt"><h2>Was soll aus dem Land um ${hauptorte(reg).map(i=>esc(PROV_DEF[i].city)).join(' und ')} werden?</h2><p>Gilt für ${U.length} ${U.length===1?'Ort':'Orte'} auf einmal, Straßen inbegriffen.${kasse?` Die Regionskasse gibt ${zahl(kasse)} Gold dazu.`:''}${X?' Vorhandene Gebäude bleiben stehen, neue Bestimmung beginnt wieder bei Stufe I.':''}</p></div>
+  return`<div class="rgt"><h2>Was soll aus dem Land um ${hauptorte(reg).map(i=>esc(PROV_DEF[i].city)).join(' und ')} werden?</h2><p>Gilt für ${U.length} ${U.length===1?'Ort':'Orte'} auf einmal, Straßen inbegriffen.${kasse?` Die Provinzkasse gibt ${zahl(kasse)} Gold dazu.`:''}${X?' Vorhandene Gebäude bleiben stehen, neue Bestimmung beginnt wieder bei Stufe I.':''}</p></div>
    <div class="rgw">${K.map(({a,g,P})=>{const c=Math.max(0,P.gold-kasse),akt=X&&X.a===a,leer=!P.L.length&&!P.mod.length;
     return`<article class="rgk${akt?' an':''}"><i>${rgBild(a,U[0])}</i><h3>${landName(a)}</h3><p>${LAND[a].z}</p><em>${esc(g[1]||'')}</em><button class="hkt" data-rg="nimm:${a}"${akt||gold<c?' disabled':''}>${akt?'Gewählt':leer?'Wählen':`${zahl(c)} Gold`}</button><small>${akt?'':leer?'Steht schon':gold<c?`Es fehlen ${zahl(Math.ceil(c-gold))} Gold`:`${P.t} Runden`}</small></article>`;}).join('')}</div>
    ${X?'<button class="hfl rgz" data-rg="zurueck">Lieber nicht</button>':''}`;}
@@ -20,7 +20,7 @@ function rgLand(reg){const X=landVon(reg),U=umland(reg),A=landAngebot(reg);
   return`<div class="rgb"><i>${rgBild(X.a,U[0])}</i><div><h2>${landTitel(reg)}</h2><p>${X.st?LAND[X.a].w(X.st)+'.':LAND[X.a].z}</p><p class="rgs">${stand}</p><p class="rgs">Umland: ${U.map(i=>esc(PROV_DEF[i].city)).join(', ')}</p>
    <div class="rgx">${landKnopf(reg,'primary')}${X.bau?'':'<button class="hfl" data-rg="aendern">Anders bestimmen</button>'}</div></div></div>`;}
 function rgMitte(reg){if(!landEig(reg).length)return'';if(!landAn())return'<div class="rgleer"><h2>Jeder Ort für sich</h2><p>In dieser Geschichte baust du jeden Ort einzeln. Tippe unten einen an.</p></div>';if(fussGeht(reg))return`<div class="rgf">${fussHtml(reg)}</div>`;
-  const U=umland(reg);if(!U.length)return`<div class="rgleer"><h2>Kein Umland</h2><p>${landEig(reg).length<3?'Ab drei Orten in der Region wird das Land ringsum als Ganzes bestimmt.':'Alle deine Orte hier sind Hauptorte.'}</p></div>`;
+  const U=umland(reg);if(!U.length)return`<div class="rgleer"><h2>Kein Umland</h2><p>${landEig(reg).length<3?'Ab drei Orten in der Provinz wird das Land ringsum als Ganzes bestimmt.':'Alle deine Orte hier sind Hauptorte.'}</p></div>`;
   return!landVon(reg)||RGN.wahl?rgWahl(reg):rgLand(reg);}
 function rgOrte(reg){const f=S.player,L=REG[reg].provs.filter(isAct),H=new Set(landAn()?hauptorte(reg):[]),n=landEig(reg).length;
   return`<div class="rgo">${L.slice().sort((a,b)=>(S.prov[b].owner===f)-(S.prov[a].owner===f)||H.has(b)-H.has(a)||lvlOf(b)-lvlOf(a)).map(i=>{const P=S.prov[i],o=P.owner,D=PROV_DEF[i];
@@ -29,7 +29,7 @@ function rgOrte(reg){const f=S.player,L=REG[reg].provs.filter(isAct),H=new Set(l
     const was=vtAn(i)?vtKurz(i):P.rb?`${rolleName(P.rb.r)}, im Ausbau`:rolleVon(i)?`${rolleName(rolleVon(i))} ${RST_N[Math.max(1,rolleStufe(i,rolleVon(i)))]}`:'';
     return`<div class="rgp${h?' haupt':''}"><button data-rg="stadt:${i}"><i>${bild3(k)}</i><b>${esc(D.city)}</b><small>${isCapProv(i)?'Hauptstadt':!landAn()?esc(LVLN[lvlOf(i)]):h?'Hauptort':'Nebenort'}${was?`, ${esc(was)}`:''}</small></button>${!landAn()?'':h?weg?`<button class="rgu" data-land="um" data-pi="${i}">Dem Umland überlassen</button>`:'':`<button class="rgu" data-land="haupt" data-pi="${i}">Zum Hauptort machen</button>`}</div>`;}).join('')}</div>`;}
 function rgHtml(reg){const n=landEig(reg).length,g=REG[reg].provs.filter(isAct).length,st=n?rszLage2(reg):'';
-  return`${hofGrund(govBild(reg))}${hofKopfzeile(esc(REG[reg].name),`${n} von ${g} ${g===1?'Ort':'Orten'} ${n===1?'ist':'sind'} dein${n===g?', die Region ist vereint':''}${st?'. '+esc(st):''}`)}
+  return`${hofGrund(govBild(reg))}${hofKopfzeile(esc(REG[reg].name),`${n} von ${g} ${g===1?'Ort':'Orten'} ${n===1?'ist':'sind'} dein${n===g?', die Provinz ist vereint':''}${st?'. '+esc(st):''}`)}
    ${rgStatthalter(reg)}<section class="rgm${regOwn(S.player,reg).length?'':' breit'}">${rgMitte(reg)}</section>${rgOrte(reg)}`;}
 // Das Drängendste der Region in einem Satz, wie auf der Karte „Reich“
 function rszLage2(reg){const alt=RSZ.l;try{for(const l of['ord','mil','sup']){RSZ.l=l;const[k,t]=rszLage(reg);if(k==='schlecht')return t;}return'';}finally{RSZ.l=alt;}}

@@ -1,6 +1,6 @@
 /* ===================== VÖLKERMOSAIK (Paket 2, Teil 4: Völker als Hoffraktionen) ===================== */
 // Jede fremde Kultur mit mindestens 6 Provinzen im Reich des Spielers wird eine Hoffraktion S.vm[cul]: Zufriedenheit 0–100, ein Wunsch, eine Haltung (Angleichen / Abwarten / Identität achten).
-// Zufrieden (ab 70): eigene Truppen (kulturgebundene VARIANTS, nur in ihren Provinzen) und Ordnung +1 dort. Verärgert (25 und weniger): Vorwarnung, dann Abfall über pk2Realm (zählt zur Verlustgrenze pk2Max).
+// Zufrieden (ab 70): eigene Truppen (kulturgebundene VARIANTS, nur in ihren Orten) und Ordnung +1 dort. Verärgert (25 und weniger): Vorwarnung, dann Abfall über pk2Realm (zählt zur Verlustgrenze pk2Max).
 // Stärke wie Paket 1/2 (pk1F): Leicht halb, in Geschichten und im Mehrspieler aus. KI: nur abgeschwächter Abfall großer Reiche und ein kleiner Zusatz in warMood.
 const VM_MIN=6,VM_KEEP=4,VM_GOOD=70,VM_BAD=25;
 function vmOn(){return!!(S&&!S.mp&&!S.scen&&pk1F()>0&&alive(S.player));}
@@ -20,7 +20,7 @@ const VM_WISH={
   amt:{n:'Ein Amt am Hof',q:'Einer unserer Fürsten soll an deiner Tafel sitzen und gehört werden.',g:()=>`${pk2Gold(90)} Gold · Adel −8`,cost:()=>pk2Gold(90),z:20,fx:c=>{try{const P=polOf(S.player);P.adel=Math.max(0,P.adel-8);}catch(e){}}},
   frieden:{n:'Kein Krieg gegen Stammverwandte',q:'Schwöre, dass du nicht gegen unsere Brüder ziehst.',ok:c=>{const K=vmKin(c);return K.length>0&&!K.some(x=>atWar(S.player,x));},g:c=>`20 Runden kein Angriff auf ${vmKin(c).slice(0,2).map(x=>FACTIONS[x].name).join(' und ')||'ihre Stammverwandten'} · Wortbruch: Zufriedenheit −30`,z:18,fx:c=>{vmS()[c].prom=S.turn+20;}},
   steuer:{n:'Steuernachlass',q:'Unsere Dörfer sind erschöpft. Erlass uns einen Teil der Abgaben.',g:()=>'Steuern −6 % für 8 Runden',z:20,fx:c=>addMod(S.player,'tax',-0.06,8,'Steuernachlass für die '+vmName(c))}};
-const VM_POL={acc:{n:'Angleichen',d:'Ihre Provinzen nehmen schneller deine Kultur an (Angleichung +1,5 je Runde). Zufriedenheit −0,8 je Runde.'},
+const VM_POL={acc:{n:'Angleichen',d:'Ihre Orte nehmen schneller deine Kultur an (Angleichung +1,5 je Runde). Zufriedenheit −0,8 je Runde.'},
   none:{n:'Abwarten',d:'Keine Vorgabe. Die Angleichung läuft in gewohntem Tempo.'},
   res:{n:'Identität achten',d:'Keine Angleichung. Zufriedenheit +0,5 je Runde, fremde Kultur kostet dort nur halbe Ordnung. Ist das Volk zufrieden: Steuern +3 % (Vielvölkerreich).'}};
 // Neue Bilder (assets_p2.md): vm_<kultur>_x1; bis dahin ein Krieger des Volkes aus den Einheitenbildern
@@ -36,12 +36,12 @@ const VM_TA0=typeAvail;
 typeAvail=function(f,k){if(VM_TA0(f,k))return true;try{if(f===S.player&&vmOn()&&vmVarCul(k))return true;}catch(e){}return false;};
 function vmVarHere(k,pi){if(!S||VM_TA0(S.player,k))return true;const c=vmVarCul(k);return!!c&&S.prov[pi].cul===c;}
 {const _c=canRecruit;canRecruit=function(f,pi,role,v){if(v&&f===S.player&&!vmVarHere(v,pi))return false;return _c(f,pi,role,v);};}
-{const _c=canRetrain;canRetrain=function(f,a,u,k){if(f===S.player&&!vmVarHere(k,a.p)){const c=vmVarCul(k);return{ok:false,why:`Nur in Provinzen der ${c?vmName(c):'Volkes'}`};}return _c(f,a,u,k);};}
+{const _c=canRetrain;canRetrain=function(f,a,u,k){if(f===S.player&&!vmVarHere(k,a.p)){const c=vmVarCul(k);return{ok:false,why:`Nur in Orten der ${c?vmName(c):'Volkes'}`};}return _c(f,a,u,k);};}
 // Rundenablauf
 function vmRound(){if(!vmOn())return;const me=S.player,fc=facCul(me),k=pk1F(),A=vmS(),own=provsOf(me),cnt={};
   for(const pi of own){const c=S.prov[pi].cul;if(c&&c!==fc&&CULT[c])cnt[c]=(cnt[c]||0)+1;}
   for(const c in A){const V=A[c];const n=cnt[c]||0;if(c===fc||n<VM_KEEP){if(!V.off){V.off=S.turn;V.w=null;V.wish=null;}}else if(V.off&&n>=VM_MIN){V.off=0;}}
-  for(const c in cnt)if(cnt[c]>=VM_MIN&&!A[c]){A[c]={z:50,t:S.turn,pol:'none',nw:S.turn+2,cd:0,d:[]};addLog(`Die ${vmName(c)} in deinem Reich (${cnt[c]} Provinzen) schicken Gesandte an deinen Hof. Unter Hof › Stände › Völker im Reich siehst du, was sie wollen.`,true,'info');try{chronAdd('hist',`Die ${vmName(c)} schicken Gesandte an den Hof`);}catch(e){}}
+  for(const c in cnt)if(cnt[c]>=VM_MIN&&!A[c]){A[c]={z:50,t:S.turn,pol:'none',nw:S.turn+2,cd:0,d:[]};addLog(`Die ${vmName(c)} in deinem Reich (${cnt[c]} Orte) schicken Gesandte an deinen Hof. Unter Hof › Stände › Völker im Reich siehst du, was sie wollen.`,true,'info');try{chronAdd('hist',`Die ${vmName(c)} schicken Gesandte an den Hof`);}catch(e){}}
   const tr=S.fac[me].taxRate||'normal',r0=facRel(me),tol=tolOf(me);
   for(const c in A){const V=A[c];if(V.off)continue;const ps=vmProvs(c),n=Math.max(1,ps.length),D=[];const add=(v,w)=>{if(Math.abs(v)<0.05)return;D.push([w,Math.round(v*10)/10]);};
     add((45-V.z)*0.02,V.z>45?'Gewohnheit':'Zeit heilt');
@@ -62,7 +62,7 @@ function vmRound(){if(!vmOn())return;const me=S.player,fc=facCul(me),k=pk1F(),A=
     // Vorwarnung und Abfall
     if(V.w!=null){if(V.z>vmBad()+5){V.w=null;addLog(`Die ${vmName(c)} beruhigen sich. Vom Abfall ist keine Rede mehr.`,true,'good');}
       else if(S.turn>=V.w){V.w=null;V.cdA=S.turn+8;if(Math.random()<0.65*k)vmRevolt(c);else{V.z=Math.min(100,V.z+4);addLog(`Die Fürsten der ${vmName(c)} zögern noch. Ihr Groll bleibt.`,true,'info');}}}
-    else if(V.z<=vmBad()&&!(V.cdA>S.turn)&&S.turn>=10){V.w=S.turn+4;addLog(`⚠ Die ${vmName(c)} wollen sich lossagen: In 4 Runden fallen ihre Provinzen ab, wenn ihre Zufriedenheit nicht über ${fmtNum(vmBad()+5)} steigt. Ein Wunsch gewähren oder ihre Identität achten hilft.`,true,'bad');try{toast(`⚠ Die ${vmName(c)} murren`);}catch(e){}}}}
+    else if(V.z<=vmBad()&&!(V.cdA>S.turn)&&S.turn>=10){V.w=S.turn+4;addLog(`⚠ Die ${vmName(c)} wollen sich lossagen: In 4 Runden fallen ihre Orte ab, wenn ihre Zufriedenheit nicht über ${fmtNum(vmBad()+5)} steigt. Ein Wunsch gewähren oder ihre Identität achten hilft.`,true,'bad');try{toast(`⚠ Die ${vmName(c)} murren`);}catch(e){}}}}
 function vmRevolt(c){const me=S.player,V=vmS()[c],room=pk2Room(),nm=vmName(c);
   if(room<1){V.z=Math.min(100,V.z+8);addMod(me,'order',-1,4,`Unruhe der ${nm}`);addLog(`Die ${nm} erheben sich, doch zu wenige folgen dem Ruf. Ordnung −1 für 4 Runden.`,true,'bad');return null;}
   const base=pk2FreeOk(me),ok=pi=>base(pi)&&S.prov[pi].cul===c,L=vmProvs(c).filter(ok);if(!L.length)return null;
@@ -80,7 +80,7 @@ function vmAiRound(){if(!S||S.mp||S.scen||S.turn%6!==0||(S.vmAi||-99)+12>S.turn)
     for(const c in cnt){const L=cnt[c];if(L.length<8)continue;const avg=L.reduce((s,pi)=>s+provOrder(pi),0)/L.length;if(avg>-2.5)continue;if(Math.random()>=0.15)continue;
       const base=pk2FreeOk(f),ok=pi=>base(pi)&&S.prov[pi].cul===c,seed=L.find(ok);if(seed==null)continue;const ps=pk2Cluster(f,seed,clamp(Math.round(L.length*0.4),2,6),ok);if(ps.length<2)continue;
       const sl=pk2Realm(f,ps,{name:`Bund der ${vmName(c)}`,ruler:'Fürst',k:'vm',units:clamp(1+ps.length,2,6)});if(!sl)return;vmRealmFix(sl,c,ps);S.vmAi=S.turn;
-      if(knows(f))addLog(`${FACTIONS[f].name}: Die ${vmName(c)} sagen sich los und gründen ein eigenes Reich (${ps.length} Provinzen).`,true,'info');return;}}}
+      if(knows(f))addLog(`${FACTIONS[f].name}: Die ${vmName(c)} sagen sich los und gründen ein eigenes Reich (${ps.length} Orte).`,true,'info');return;}}}
 {const _p=pk2Round;pk2Round=function(){_p();try{vmRound();}catch(e){console.warn('Völkermosaik',e);}try{vmAiRound();}catch(e){console.warn('Völkermosaik KI',e);}};}
 PK2_KIND.vm={eb:'Abfall eines Volkes',img:'ev_revolt'};
 // Entscheidungen
@@ -88,14 +88,14 @@ function vmGrant(c){const V=vmOf(c);if(!V||!V.wish)return false;const W=VM_WISH[
   try{W.fx(c);}catch(e){console.warn('Völkermosaik Wunsch',e);}V.z=Math.min(100,V.z+W.z);addLog(`Du gewährst den ${vmName(c)}: ${W.n}. Zufriedenheit +${W.z}.`,true,'good');try{chronAdd('hist',`Den ${vmName(c)} gewährt: ${W.n}`);}catch(e){}V.wish=null;V.nw=S.turn+6+Math.floor(Math.random()*4);return true;}
 function vmDeny(c){const V=vmOf(c);if(!V||!V.wish)return false;V.z=Math.max(0,V.z-8);addLog(`Du lehnst den Wunsch der ${vmName(c)} ab (${VM_WISH[V.wish.k].n}). Zufriedenheit −8.`,true,'info');V.wish=null;V.nw=S.turn+5+Math.floor(Math.random()*3);return true;}
 function vmSetPol(c,p){const V=vmOf(c);if(!V||!VM_POL[p]||V.pol===p||(V.pcd||0)>S.turn)return false;V.pol=p;V.pcd=S.turn+8;if(p==='acc')try{RATV.say('rat_kanzler_volk_angleichen',{cd:10});}catch(e){}return true;}
-// Wirkungen: Ordnung in ihren Provinzen, Steuern (Vielvölkerreich), halbe Strafe für fremden Glauben bei Duldung
+// Wirkungen: Ordnung in ihren Orten, Steuern (Vielvölkerreich), halbe Strafe für fremden Glauben bei Duldung
 {const _f=faithParts;faithParts=function(pi){const o=_f(pi);try{const V=vmProvOf(pi);if(!V)return o;const c=S.prov[pi].cul,k=pk1F();
   if(V.pol==='res'){const i=o.findIndex(x=>x[0]==='Fremde Kultur');if(i>=0)o[i]=['Fremde Kultur (geachtet)',Math.round(o[i][1]*5)/10];}
   if(V.dul>S.turn){const i=o.findIndex(x=>/^Fremder Glaube/.test(x[0]));if(i>=0)o[i]=[o[i][0]+' (geduldet)',Math.round(o[i][1]*5)/10];}
   if(V.z>=VM_GOOD)o.push([`Zufriedene ${vmName(c)}`,1]);else if(V.z<=VM_BAD)o.push([`Verärgerte ${vmName(c)}`,-Math.round(10*k)/10]);}catch(e){}return o;};}
 function vmSum(f,k){if(k!=='tax'||!S||!S.vm||f!==S.player||!vmOn())return 0;let n=0;for(const c in S.vm){const V=vmOf(c);if(V&&V.pol==='res'&&V.z>=VM_GOOD)n++;}return Math.min(0.09,0.03*n);}
 {const _s=polSum;polSum=function(f,k){return _s(f,k)+vmSum(f,k);};}
-// Identität achten: keine Angleichung in ihren Provinzen
+// Identität achten: keine Angleichung in ihren Orten
 {const _r=faithRound;faithRound=function(){const keep=[];try{if(vmOn()&&S.vm)for(const pi of provsOf(S.player)){const V=vmProvOf(pi);if(V&&V.pol==='res')keep.push([pi,S.prov[pi].cul,S.prov[pi].cp||0]);}for(const[pi]of keep)S.prov[pi].cp=-1e6;}catch(e){}
   _r();for(const[pi,c,cp]of keep){const P=S.prov[pi];if(P.owner!==S.player)continue;P.cul=c;P.cp=cp;}};}
 /* ===== v204 (W3): Landnahme, Glaubenswechsel (Taufe), Danelag – Konzept dev/docs/konzept_raubzug.md (Punkt 6, „Wandel der Völker“) ===== */
@@ -114,12 +114,12 @@ function lnBuildMul(f,pi){return lnOf(pi)>=2&&lnSettled(f)>=LN.setN?LN.buildSet:
 function lnLoot(f){let m=1;try{if(lnSettled(f)>=LN.setN)m*=LN.lootSet;const B=S.fac[f]&&S.fac[f].bapt;if(B&&B.c==='tauf')m*=LN.lootBapt;}catch(e){}return m;}
 function lnRaids(f,reg){const F=S.fac[f];return F&&F.rzReg?(F.rzReg[reg]||0):0;}
 function lnCost(){return Math.round(LN.cost*EPOCH_COST[ep()]);}
-function lnCan(f,pi){const P=S.prov[pi],F=S.fac[f];if(!F||!P||P.owner!==f)return{ok:false,why:'Nicht deine Provinz'};if(!raidKind(f))return{ok:false,why:'Nur Raubvölker siedeln so'};
+function lnCan(f,pi){const P=S.prov[pi],F=S.fac[f];if(!F||!P||P.owner!==f)return{ok:false,why:'Nicht dein Ort'};if(!raidKind(f))return{ok:false,why:'Nur Raubvölker siedeln so'};
   if(lnOf(pi))return{ok:false,why:'Hier wird schon gesiedelt'};
   const reg=PROV_DEF[pi].reg,fc=facCul(f),cap=capitalOf(f);if(!(P.cul!==fc||(cap!=null&&PROV_DEF[cap].reg!==reg)))return{ok:false,why:'Das ist schon deine Heimat',home:true};
   const t=S.turn-lnT0();if(t<LN.minTurn)return{ok:false,why:`Frühestens ab Runde ${LN.minTurn}`};
-  const n=lnRaids(f,reg);if(n<LN.raids)return{ok:false,why:`Erst ${LN.raids} Plünderungen in dieser Region nötig (bisher ${n})`};
-  if(!S.armies.some(a=>a.f===f&&a.p===pi&&a.units&&a.units.length))return{ok:false,why:'Ein eigenes Heer muss in der Provinz stehen'};
+  const n=lnRaids(f,reg);if(n<LN.raids)return{ok:false,why:`Erst ${LN.raids} Plünderungen in dieser Provinz nötig (bisher ${n})`};
+  if(!S.armies.some(a=>a.f===f&&a.p===pi&&a.units&&a.units.length))return{ok:false,why:'Ein eigenes Heer muss im Ort stehen'};
   const cost=lnCost();if(F.gold<cost)return{ok:false,why:'Zu wenig Gold',cost};return{ok:true,cost};}
 function lnStart(f,pi){const c=lnCan(f,pi);if(!c.ok)return false;const P=S.prov[pi];S.fac[f].gold-=c.cost;P.ln=1;P.lnF=f;P.lnT=S.turn;
   if(f===S.player){addLog(`Landnahme in ${PROV_DEF[pi].name}: Deine Leute schlagen ein Lager auf. In ${LN.t2} Runden wird daraus eine Siedlung.`,true,'good');try{chronAdd('hist',`Landnahme in ${PROV_DEF[pi].name}`);}catch(e){}scenFame(f,5);}return true;}
@@ -192,9 +192,9 @@ function lnHtml(pi){try{const P=S.prov[pi],f=S.player;if(!P||P.owner!==f||!raidK
     if(L===3){const u=ubCan(f,pi);h+=`<div class="row"><button class="btn${u.ok?' primary':''}" data-act="uebopen"${u.ok?'':' disabled'}>🏠 Die Heimat verlegen</button></div><p class="note" style="margin:2px 0 0">${u.ok?`Dein Hof zieht hierher: ${esc(ubRegName(u.newReg))} wird das Kernland. Du entscheidest, was aus ${esc(ubRegName(u.oldReg))} wird.`:esc(u.why)+'.'}</p>`;}
     const fc=facCul(f);if(fc&&P.cul&&P.cul!==fc)h+=`<p class="note" style="margin:4px 0 0">${fc==='nordisch'&&P.cul==='britisch'?'Danelag: nordische und angelsächsische Siedler mischen sich.':'Mischkultur: Siedler und Einheimische mischen sich.'} Die Angleichung geht ${Math.round((LN.culFac-1)*100)} % schneller.</p>`;
   }else{const c=lnCan(f,pi);if(!c.home){const reg=PROV_DEF[pi].reg;
-    h+=`<div class="row"><button class="btn${c.ok?' primary':''}" data-act="landnahme"${c.ok?'':' disabled'}>🏕 Hier siedeln – Landnahme · ${lnCost()} Gold</button></div><p class="note" style="margin:2px 0 0">${c.ok?`Aus dem Lager wird nach ${LN.t2} Runden eine Siedlung, später die Heimat: Steuern und Wachstum +10, +20, +30 %.`:esc(c.why)+'.'} Plünderungen in dieser Region: ${lnRaids(f,reg)} von ${LN.raids}.</p>`;
+    h+=`<div class="row"><button class="btn${c.ok?' primary':''}" data-act="landnahme"${c.ok?'':' disabled'}>🏕 Hier siedeln – Landnahme · ${lnCost()} Gold</button></div><p class="note" style="margin:2px 0 0">${c.ok?`Aus dem Lager wird nach ${LN.t2} Runden eine Siedlung, später die Heimat: Steuern und Wachstum +10, +20, +30 %.`:esc(c.why)+'.'} Plünderungen in dieser Provinz: ${lnRaids(f,reg)} von ${LN.raids}.</p>`;
     if(lnCulFac(pi)>1&&facCul(f)&&P.cul!==facCul(f))h+=`<p class="note" style="margin:4px 0 0">Nachbar einer Siedlung: Die Kultur gleicht sich ${Math.round((LN.adjFac-1)*100)} % schneller an.</p>`;}}
-  if(n)h+=`<p class="note" style="margin:4px 0 0">Gesiedelte Provinzen: ${n}. ${n>=LN.setN?`Die Raub-Beute beträgt nur noch ${Math.round(lnLoot(f)*100)} %, Bauen in gesiedelten Provinzen ist 10 % günstiger.`:`Ab ${LN.setN} gesiedelten Provinzen sinkt die Raub-Beute auf 80 %, dafür wird Bauen dort 10 % günstiger.`}</p>`;
+  if(n)h+=`<p class="note" style="margin:4px 0 0">Gesiedelte Orte: ${n}. ${n>=LN.setN?`Die Raub-Beute beträgt nur noch ${Math.round(lnLoot(f)*100)} %, Bauen in gesiedelten Orten ist 10 % günstiger.`:`Ab ${LN.setN} gesiedelten Orten sinkt die Raub-Beute auf 80 %, dafür wird Bauen dort 10 % günstiger.`}</p>`;
   return h;}catch(e){return'';}}
 // Geschichte „Wikinger“: Schritte Landnahme und Wedmore. Die englischen Reiche und das Frankenreich sind christlich (Taufe, Frieden), der Zufallswurf der Provinzglauben gilt hier nicht.
 {const _s=startScenario;startScenario=function(id){_s.apply(this,arguments);try{const D=SCEN[id];if(D&&D.christ)for(const f of D.christ){const F=S.fac[f];if(!F)continue;F.rel='christ';for(const pi of provsOf(f)){S.prov[pi].rel='christ';S.prov[pi].rp=0;}}}catch(e){console.warn('Glaube Geschichte',e);}};}
@@ -222,12 +222,12 @@ function ubRegName(r){return r!=null&&REG[r]?REG[r].name:'der alten Heimat';}
 function ubKern(f){const F=S&&S.fac&&S.fac[f];return F?(F.kern!=null?F.kern:F.home0!=null?F.home0:null):null;}
 function ubCan(f,pi){const F=S&&S.fac&&S.fac[f];if(!F||!alive(f))return{ok:false,why:'Kein Reich'};if(!raidKind(f))return{ok:false,why:'Nur Raubvölker verlegen ihre Heimat'};
   if(S.mp&&isHumanP(f))return{ok:false,why:'Nicht im Mehrspielermodus'};
-  if(pi==null)pi=capitalOf(f);if(pi==null||!S.prov[pi]||S.prov[pi].owner!==f)return{ok:false,why:'Keine Heimat-Provinz'};
-  if(lnOf(pi)!==3)return{ok:false,why:'Nur eine Provinz mit Landnahme-Stufe Heimat kommt in Frage'};
+  if(pi==null)pi=capitalOf(f);if(pi==null||!S.prov[pi]||S.prov[pi].owner!==f)return{ok:false,why:'Kein Heimat-Ort'};
+  if(lnOf(pi)!==3)return{ok:false,why:'Nur ein Ort mit Landnahme-Stufe Heimat kommt in Frage'};
   if(capitalOf(f)!==pi)return{ok:false,why:'Dein Hof muss hier stehen: Verlege erst die Hauptstadt hierher'};
   if(F.ubT!=null&&S.turn-F.ubT<UB.again)return{ok:false,why:`Erst in ${UB.again-(S.turn-F.ubT)} Runden wieder möglich`};
-  const nr=PROV_DEF[pi].reg,or=ubKern(f);if(or==null||or===nr)return{ok:false,why:'Die alte Heimat liegt in derselben Region'};
-  const ps=provsOf(f).filter(q=>PROV_DEF[q].reg===or&&!isCapProv(q));if(!ps.length)return{ok:false,why:`Du hast keine Provinzen mehr in ${ubRegName(or)}`};
+  const nr=PROV_DEF[pi].reg,or=ubKern(f);if(or==null||or===nr)return{ok:false,why:'Die alte Heimat liegt in derselben Provinz'};
+  const ps=provsOf(f).filter(q=>PROV_DEF[q].reg===or&&!isCapProv(q));if(!ps.length)return{ok:false,why:`Du hast keine Orte mehr in ${ubRegName(or)}`};
   const tax=ps.reduce((a,q)=>a+provIncome(q),0),slot=!S.mp&&!!pk2Slot();
   return{ok:true,pi,newReg:nr,oldReg:or,ps,tax:Math.round(tax),give:Math.round(tax*UB.give),tr:Math.round(tax*0.25),slot};}
 // Heere der alten Heimat ziehen in die neue Heimat-Provinz
@@ -236,18 +236,18 @@ function ubAiPick(f){const c=ubCan(f);let r=Math.random(),k=null;for(const m of[
 function ubDo(f,mode,ai){const c=ubCan(f);if(!c.ok||!UB_MODES.includes(mode))return false;if(mode==='lehen'&&!c.slot)return false;
   const F=S.fac[f],me=f===S.player,n=c.ps.length,oldN=ubRegName(c.oldReg),newN=ubRegName(c.newReg);let msg='',sl=null;
   if(mode==='behalten'){for(const q of c.ps){const P=S.prov[q];P.unrest=Math.min(6,(P.unrest||0)+UB.unrest);P.uw='Die Jarle fühlen sich verlassen';}
-    msg=`Der Hof ist übersiedelt: ${newN} ist jetzt das Kernland. Die ${n} ${n===1?'Provinz':'Provinzen'} in ${oldN} bleiben dein, doch die Jarle dort fühlen sich verlassen (Unruhe +${UB.unrest}).`;}
+    msg=`Der Hof ist übersiedelt: ${newN} ist jetzt das Kernland. Die ${n} ${n===1?'Ort':'Orte'} in ${oldN} bleiben dein, doch die Jarle dort fühlen sich verlassen (Unruhe +${UB.unrest}).`;}
   else if(mode==='lehen'){ubArmiesHome(f,c);const _dw=declareWar;declareWar=function(){};// das neue Jarltum erklärt dem Lehnsherrn keinen Krieg
     try{sl=pk2Realm(f,c.ps,{name:`Jarltum ${oldN}`,ruler:orName(newPerson('m',38),f).n,k:'leh',units:0,img:'vk_e1_danelag'});}finally{declareWar=_dw;}
     if(!sl)return false;try{createArmy(sl,c.ps[0],PK2_ROLES.slice(0,clamp(1+n,UB.jarl[0],UB.jarl[1])),1);}catch(e){console.warn('Jarl-Heer',e);}// pk2Realm baut im Szenario kein Heer (pk1F = 0)
     makeVassal(f,sl);relAdd(f,sl,30,'Lehen vergeben');const R=pk2S().R[sl];if(R)R.vas=S.turn;
-    msg=`Der Hof ist übersiedelt: ${newN} ist jetzt das Kernland. ${FACTIONS[sl].name} (${n} ${n===1?'Provinz':'Provinzen'}) ist dein Vasall, verbündet, und zahlt dir ein Viertel seiner Steuern, etwa ${c.tr} Gold je Runde. Deine Heere dort ziehen in die neue Heimat.`;}
+    msg=`Der Hof ist übersiedelt: ${newN} ist jetzt das Kernland. ${FACTIONS[sl].name} (${n} ${n===1?'Ort':'Orte'}) ist dein Vasall, verbündet, und zahlt dir ein Viertel seiner Steuern, etwa ${c.tr} Gold je Runde. Deine Heere dort ziehen in die neue Heimat.`;}
   else{ubArmiesHome(f,c);F.gold+=c.give;
     for(const q of c.ps){const P=S.prov[q];P[OWN()]='frei';P.gar=Math.ceil(garMax(q)*0.7);P.unrest=0;P.rebel=0;P.build=null;P.q=null;P.ln=0;P.lnF=null;if(S.sieges&&S.sieges[q])delete S.sieges[q];}
     const roles=(UB.roles[raidKind(f)]||UB.roles.see).slice(0,UB.units);let add=0;
     for(const r of roles){const A=S.armies.filter(a=>a.f===f&&!a.boat&&PROV_DEF[a.p]&&PROV_DEF[a.p].reg===c.newReg&&a.units.length<armyMax(f)).sort((a,b)=>a.units.length-b.units.length)[0];
       if(A)A.units.push(newUnit(f,r));else createArmy(f,c.pi,[r],1);add++;}
-    msg=`Der Hof ist übersiedelt: ${newN} ist jetzt das Kernland. Die ${n} ${n===1?'Provinz':'Provinzen'} in ${oldN} sind frei. Du erhältst ${c.give} Gold, ${add} ${add===1?'Einheit':'Einheiten'} Gefolge stoßen zu deinen Heeren.`;}
+    msg=`Der Hof ist übersiedelt: ${newN} ist jetzt das Kernland. Die ${n} ${n===1?'Ort':'Orte'} in ${oldN} sind frei. Du erhältst ${c.give} Gold, ${add} ${add===1?'Einheit':'Einheiten'} Gefolge stoßen zu deinen Heeren.`;}
   F.kern=c.newReg;F.home0=c.newReg;F.ubT=S.turn;F.ubQ=S.turn;F.ubN=(F.ubN||0)+1;F.ubMode=mode;
   try{SN_CACHE.delete(f);}catch(e){}
   if(me){addLog(msg,true,'info');try{chronAdd('hist',`Heimat nach ${newN} verlegt (${mode==='lehen'?'Lehen':mode==='aufgeben'?'alte Heimat aufgegeben':'alte Heimat behalten'})`);}catch(e){}}
@@ -255,7 +255,7 @@ function ubDo(f,mode,ai){const c=ubCan(f);if(!c.ok||!UB_MODES.includes(mode))ret
   try{refreshOwnership();}catch(e){}return true;}
 // Fenster wie das der Taufe: Bild, Text, Knöpfe untereinander (Erklärkarten: HELP_ACT act:ueb:*)
 function ubWindow(f,done){done=done||(()=>{});const c=ubCan(f);if(!c.ok){toast(c.why);done();return;}
-  const F=S.fac[f],oldN=ubRegName(c.oldReg),newN=ubRegName(c.newReg),city=PROV_DEF[c.pi].city||PROV_DEF[c.pi].name,n=c.ps.length,pl=n===1?'Provinz':'Provinzen';
+  const F=S.fac[f],oldN=ubRegName(c.oldReg),newN=ubRegName(c.newReg),city=PROV_DEF[c.pi].city||PROV_DEF[c.pi].name,n=c.ps.length,pl=n===1?'Ort':'Orte';
   const opt=(k,t,d,dis)=>`<button class="rcard evopt" data-act="ueb:${k}"${dis?' disabled':''}><b>${t}</b><small>${d}</small></button>`;
   showModal(`${heroOr('vk_kap_landnahme','ev_thron',S.turn)}<p class="eyebrow" style="margin:0 0 6px">Übersiedlung</p><h2>Die Heimat verlegen</h2><p class="sub">${fmtYear(S.year)} · ${esc(city)}</p>
     <p>Dein Hof sitzt jetzt in ${esc(city)}, mitten in ${esc(newN)}. Dein Reich hat noch ${n} ${pl} in ${esc(oldN)}, dem alten Land. Wenn du die Heimat verlegst, wird ${esc(newN)} das Kernland: Dorthin richten sich künftig die Ordnung nach Taufe und Treue. Was soll aus ${esc(oldN)} werden?</p>
@@ -263,7 +263,7 @@ function ubWindow(f,done){done=done||(()=>{});const c=ubCan(f);if(!c.ok){toast(c
       ${opt('behalten','Die alte Heimat behalten',`Alle ${n} ${pl} bleiben dein. Die Jarle fühlen sich verlassen: Unruhe +${UB.unrest} dort, einmalig.`)}
       ${opt('lehen','Einem Jarl als Lehen geben',c.slot?`Ein neues Jarltum übernimmt die ${n} ${pl}, wird dein Vasall und zahlt dir ein Viertel seiner Steuern: etwa ${c.tr} Gold je Runde. Deine Heere dort ziehen in die neue Heimat.`:'Gerade ist kein Jarl bereit, das Land zu übernehmen.',!c.slot)}
       ${opt('aufgeben','Die alte Heimat aufgeben',`Die ${n} ${pl} werden frei. Du erhältst sofort ${c.give} Gold und bis zu ${UB.units} Einheiten Gefolge für deine Heere in der neuen Heimat.`)}
-      ${opt('spaeter','Später entscheiden','Es ändert sich nichts. Im Fenster dieser Provinz kannst du es jederzeit wählen.')}
+      ${opt('spaeter','Später entscheiden','Es ändert sich nichts. Im Fenster dieses Orts kannst du es jederzeit wählen.')}
     </div>`,[]);noX();
   document.querySelectorAll('#dialog [data-act^="ueb:"]').forEach(b=>b.onclick=()=>{if(b.disabled)return;const k=b.dataset.act.slice(4);closeModal();
     if(k==='spaeter'){F.ubQ=S.turn;AUDIO.sfx('click');done();return;}
@@ -280,13 +280,13 @@ function vmFree(f,x){if(!S||!S.vm||x!==S.player||!vmOn())return null;const c=fac
 function vmRgba(hex,a){const m=/^#?([0-9a-f]{6})$/i.exec(hex||'');if(!m)return`rgba(160,120,60,${a})`;const n=parseInt(m[1],16);return`rgba(${n>>16&255},${n>>8&255},${n&255},${a})`;}
 function vmCardHtml(c){const V=vmOf(c),me=S.player,ps=vmProvs(c),nm=vmName(c),z=Math.round(V.z),st=vmState(V.z),col=(CULT[c]&&CULT[c].c)||'#a07a3a';
   const vars=vmVarsOf(c),W=V.wish&&VM_WISH[V.wish.k],cost=W&&W.cost?W.cost():0,pcd=(V.pcd||0)>S.turn;
-  const fx=[];if(st==='good'){fx.push(`<li class="ok">✦ Ordnung +1 in ihren Provinzen</li>`);if(vars.length)fx.push(`<li class="ok">⚔ Ihre Krieger dienen dir: ${vars.map(k=>esc(VARIANTS[k].n)).join(', ')} (ausheben in ihren Provinzen)</li>`);if(V.pol==='res')fx.push(`<li class="ok">✦ Vielvölkerreich: Steuern +3 %</li>`);}
-  else if(st==='bad')fx.push(`<li class="bad">⚠ Ordnung ${fmtNum(-pk1F())} in ihren Provinzen${V.w!=null?` · Abfall in ${Math.max(0,V.w-S.turn)} ${V.w-S.turn===1?'Runde':'Runden'}`:''}</li>`);
+  const fx=[];if(st==='good'){fx.push(`<li class="ok">✦ Ordnung +1 in ihren Orten</li>`);if(vars.length)fx.push(`<li class="ok">⚔ Ihre Krieger dienen dir: ${vars.map(k=>esc(VARIANTS[k].n)).join(', ')} (ausheben in ihren Orten)</li>`);if(V.pol==='res')fx.push(`<li class="ok">✦ Vielvölkerreich: Steuern +3 %</li>`);}
+  else if(st==='bad')fx.push(`<li class="bad">⚠ Ordnung ${fmtNum(-pk1F())} in ihren Orten${V.w!=null?` · Abfall in ${Math.max(0,V.w-S.turn)} ${V.w-S.turn===1?'Runde':'Runden'}`:''}</li>`);
   else fx.push(`<li>Ab ${VM_GOOD}: Ordnung +1 dort${vars.length?' und eigene Truppen ('+vars.map(k=>esc(VARIANTS[k].n)).join(', ')+')':''}. Bei ${fmtNum(vmBad())} und weniger droht Abfall.</li>`);
   if(V.dul>S.turn)fx.push(`<li class="ok">✦ Glaube geduldet (noch ${V.dul-S.turn} Runden)</li>`);if(V.prom>S.turn)fx.push(`<li>✋ Friedensschwur gegenüber Stammverwandten (noch ${V.prom-S.turn} Runden)</li>`);
   const D=(V.d||[]).filter(x=>Math.abs(x[1])>=0.1).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,3);
   return`<div class="vmcard ${st}" id="vm_${c}" style="--vc:${col};background-image:radial-gradient(120% 120% at 0% 0%,${vmRgba(col,0.28)},transparent 62%),linear-gradient(180deg,#33291d,#1d1610)">
-  <div class="vmpor" style="background-image:url('${vmImgUrl(c)}')"><span class="vmband">${ps.length} Provinzen</span></div>
+  <div class="vmpor" style="background-image:url('${vmImgUrl(c)}')"><span class="vmband">${ps.length} Orte</span></div>
   <div class="vmbody"><span class="eyebrow">Volk in deinem Reich</span><h3 class="vmname">Die ${esc(nm)}</h3>
   <div class="vmmood"><span class="vmtrack"><i style="width:${z}%"></i><s style="left:${vmBad()}%"></s><s style="left:${VM_GOOD}%"></s></span><b class="num">${z}</b><em>${vmWord(V.z)}</em></div>
   ${D.length?`<small class="muted vmwhy">${D.map(([w,x])=>`${esc(w)} ${fmtNum(x)}`).join(' · ')}</small>`:''}
@@ -296,9 +296,9 @@ function vmCardHtml(c){const V=vmOf(c),me=S.player,ps=vmProvs(c),nm=vmName(c),z=
 // v200: Reichsvolk und Anteile der Völker (nur Anzeige)
 function rkHtml(f){const fc=facCul(f);if(!fc)return'';const own=provsOf(f),n=own.length;if(!n)return'';const cnt={};for(const pi of own){const c=S.prov[pi].cul||fc;cnt[c]=(cnt[c]||0)+1;}
   const K=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||(a===fc?-1:b===fc?1:0)),rows=[];let rest=0;for(const c of K){if(c!==fc&&cnt[c]/n<0.03)rest+=cnt[c];else rows.push([c,cnt[c]]);}if(rest)rows.push([null,rest]);
-  return`<div class="rkhead"><div class="rktile" data-help="Dein Reichsvolk bestimmt, welche Kultur eroberte Provinzen mit der Zeit annehmen. Die Balken zeigen, wie viele deiner Provinzen von welchem Volk bewohnt sind."><b>Reichsvolk: ${esc(vmName(fc))}</b><p>Eroberte Provinzen nehmen mit der Zeit diese Kultur an. Völker mit mindestens ${VM_MIN} Provinzen haben eine eigene Stimme am Hof.</p><div class="rkbars">${rows.map(([c,k])=>`<div class="rkrow${c===fc?' own':''}"><span>${c?esc(vmName(c)):'Weitere'}</span><span class="rkbar"><i style="width:${Math.max(2,Math.round(k/n*100))}%"></i></span><span class="n">${k} · ${Math.round(k/n*100)} %</span></div>`).join('')}</div></div></div>`;}
+  return`<div class="rkhead"><div class="rktile" data-help="Dein Reichsvolk bestimmt, welche Kultur eroberte Orte mit der Zeit annehmen. Die Balken zeigen, wie viele deiner Orte von welchem Volk bewohnt sind."><b>Reichsvolk: ${esc(vmName(fc))}</b><p>Eroberte Orte nehmen mit der Zeit diese Kultur an. Völker mit mindestens ${VM_MIN} Orten haben eine eigene Stimme am Hof.</p><div class="rkbars">${rows.map(([c,k])=>`<div class="rkrow${c===fc?' own':''}"><span>${c?esc(vmName(c)):'Weitere'}</span><span class="rkbar"><i style="width:${Math.max(2,Math.round(k/n*100))}%"></i></span><span class="n">${k} · ${Math.round(k/n*100)} %</span></div>`).join('')}</div></div></div>`;}
 function vmHtml(f){if(!vmOn()||f!==S.player)return'';const fc=facCul(f),A=S.vm||{},L=Object.keys(A).filter(c=>vmOf(c)).sort((a,b)=>A[a].z-A[b].z);
-  let h=rkHtml(f)+`<div class="vmhead"><h3>Völker deines Reichs</h3><p class="note">Lebt ein fremdes Volk in mindestens ${VM_MIN} deiner Provinzen, schickt es Gesandte an deinen Hof. Zufriedene Völker stellen dir eigene Krieger und halten Ordnung. Verärgerte Völker sagen sich los.</p></div>`;
+  let h=rkHtml(f)+`<div class="vmhead"><h3>Völker deines Reichs</h3><p class="note">Lebt ein fremdes Volk in mindestens ${VM_MIN} deiner Orte, schickt es Gesandte an deinen Hof. Zufriedene Völker stellen dir eigene Krieger und halten Ordnung. Verärgerte Völker sagen sich los.</p></div>`;
   if(L.length)h+=L.map(vmCardHtml).join('');
   else{const cnt={};for(const pi of provsOf(f)){const c=S.prov[pi].cul;if(c&&c!==fc&&CULT[c])cnt[c]=(cnt[c]||0)+1;}const K=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).slice(0,4);
     h+=`<div class="vmcard empty"><div class="vmbody"><p class="vmquiet">Noch hat kein fremdes Volk Gesandte geschickt.${K.length?' In deinem Reich leben: '+K.map(c=>`${esc(vmName(c))} (${cnt[c]} von ${VM_MIN})`).join(', ')+'.':''}</p></div></div>`;}

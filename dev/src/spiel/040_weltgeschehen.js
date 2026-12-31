@@ -34,7 +34,7 @@ function weltRound(){if(!S||S.scen)return;const W=weltW(),e=ep(),t=S.turn;
   for(const k in W.med)if(t>=W.med[k])delete W.med[k];
   for(const k in W.fam)if(t>=W.fam[k].u)delete W.fam[k];
   if(W.Q.length>6)W.Q.splice(0,W.Q.length-6);}
-// --- Seuche: springt von Provinz zu Provinz und über Häfen
+// --- Seuche: springt von Ort zu Ort und über Häfen
 function weltInfect(W,pi,t){W.inf[pi]=t;W.ep.cnt++;const P=S.prov[pi];P.plague=t;if(W.ep.nw){try{amkPoxHit(W,pi,t);}catch(e){console.warn('Amerika Seuche',e);}return;}const o=P.owner;if(o==='frei'||o==='horde'||!S.fac[o])return;
   W.ep.fac=W.ep.fac||{};if(W.ep.fac[o])return;W.ep.fac[o]=1;
   if(weltMe(o)){W.Q.push({k:'seuche',ctx:{pi}});try{chronAdd('plague',`${W.ep.n||'Eine Seuche'} erreicht ${PROV_DEF[pi].city||PROV_DEF[pi].name}`);}catch(e){}return;}
@@ -58,7 +58,7 @@ function weltEpi(W,e,t){
     for(const n of ADJ[pi]){if(W.inf[n]!=null||nw.has(n)||!isAct(n))continue;let p=0.17;if(W.q[n]>t)p*=0.25;if(W.q[pi]>t)p*=0.5;if(S.prov[n].b.hospital)p*=0.7;if(Math.random()<p)nw.add(n);}
     if((P.b.port||0)>0&&!(W.q[pi]>t)&&Math.random()<0.05){const L=[];for(let i=0;i<S.prov.length;i++)if(isAct(i)&&(S.prov[i].b.port||0)>0&&W.inf[i]==null&&!(W.q[i]>t))L.push(i);if(L.length)nw.add(L[Math.floor(Math.random()*L.length)]);}}
   for(const n of nw)weltInfect(W,n,t);
-  if(!act.length&&!nw.size){addLog(`${W.ep.n} ist abgeklungen. ${W.ep.cnt} ${W.ep.cnt===1?'Provinz war':'Provinzen waren'} betroffen.`,true,W.ep.fac&&W.ep.fac[S.player]?'good':'info');W.last.ep=t;W.ep=null;W.inf={};}}
+  if(!act.length&&!nw.size){addLog(`${W.ep.n} ist abgeklungen. ${W.ep.cnt} ${W.ep.cnt===1?'Ort war':'Orte waren'} betroffen.`,true,W.ep.fac&&W.ep.fac[S.player]?'good':'info');W.last.ep=t;W.ep=null;W.inf={};}}
 // --- Naturgewalten: selten, nur in passenden Gegenden
 function weltDis(W,e,t){if(t-(W.last.dis==null?-99:W.last.dis)<8||Math.random()>0.05)return;
   const ks=Object.keys(WELT_DIS),k=ks[Math.floor(Math.random()*ks.length)],D=WELT_DIS[k],C=[];
@@ -100,26 +100,26 @@ function weltIndAI(W,f,grp,t){const nm=grp.map(q=>PROV_DEF[q].name).join(', ');
 const WELT_EV={
   seuche:{id:'welt_seuche',img:'ev_seuche',eb:'Weltgeschehen · Seuche',ok:c=>S.welt&&S.welt.ep,
     title:c=>`${S.welt.ep?S.welt.ep.n:'Seuche'} in ${PROV_DEF[c.pi].name}`,
-    text:c=>{const o=S.welt.ep?S.welt.ep.o:c.pi;return`Die Krankheit, die in ${PROV_DEF[o].city||PROV_DEF[o].name} ausbrach, hat dein Reich erreicht. Sie springt von Provinz zu Provinz und mit den Schiffen von Hafen zu Hafen. Wo die gelbe Fahne weht, sterben die Menschen, und die Steuern bleiben aus.`;},
+    text:c=>{const o=S.welt.ep?S.welt.ep.o:c.pi;return`Die Krankheit, die in ${PROV_DEF[o].city||PROV_DEF[o].name} ausbrach, hat dein Reich erreicht. Sie springt von Ort zu Ort und mit den Schiffen von Hafen zu Hafen. Wo die gelbe Fahne weht, sterben die Menschen, und die Steuern bleiben aus.`;},
     opts:[{label:'Grenzen und Häfen schließen',cost:()=>Math.round(50*G()),desc:()=>'Quarantäne für 8 Runden: Die Seuche breitet sich in deinem Reich kaum noch aus. Steuern −5 % für 6 Runden',fx:f=>{const W=weltW();for(const q of provsOf(f))W.q[q]=S.turn+8;addMod(f,'tax',-0.05,6,'Quarantäne');}},
-      {label:'Ärzte und Spitäler bezahlen',cost:()=>Math.round(70*G()),desc:()=>'10 Runden lang sterben in deinen Provinzen nur halb so viele Menschen',fx:f=>{weltW().med[f]=S.turn+10;}},
+      {label:'Ärzte und Spitäler bezahlen',cost:()=>Math.round(70*G()),desc:()=>'10 Runden lang sterben in deinen Orten nur halb so viele Menschen',fx:f=>{weltW().med[f]=S.turn+10;}},
       {label:'Beten und abwarten',desc:()=>'Ordnung +1 für 4 Runden, sonst keine Wirkung',fx:f=>{addMod(f,'order',1,4,'Bittprozessionen');}}]},
   dis:{id:'welt_dis',eb:'Weltgeschehen · Naturgewalt',ok:c=>S.welt&&S.welt.dis[c.pi],img:c=>WELT_DIS[S.welt.dis[c.pi].k].img,
     title:c=>`${WELT_DIS[S.welt.dis[c.pi].k].n} in ${PROV_DEF[c.pi].city||PROV_DEF[c.pi].name}`,
-    text:c=>{const d=S.welt.dis[c.pi],D=WELT_DIS[d.k];return`${D.txt} Bevölkerung −${Math.round((1-D.pop)*100)} %${d.lost?', '+bName(d.lost)+' zerstört':''}${D.harv?', die Ernte der Region ist schlecht':''}.`;},
-    opts:[{label:'Wiederaufbau bezahlen',cost:()=>weltFixCost(),desc:c=>{const d=S.welt.dis[c.pi];return`${d&&d.lost?bName(d.lost)+' wird wiederhergestellt, ':''}die Unruhe in der Provinz halbiert sich`;},fx:(f,c)=>{const d=S.welt.dis[c.pi];if(!d)return;if(d.lost&&S.prov[c.pi].owner===f)S.prov[c.pi].b[d.lost]++;d.lost=null;d.fix=1;}},
-      {label:'Die Leute sich selbst helfen lassen',desc:c=>{const d=S.welt.dis[c.pi],D=WELT_DIS[d.k];return`Ordnung ${D.ord} in der Provinz für ${D.dur} Runden, das Gebäude bleibt zerstört`;},fx:()=>{}}]},
+    text:c=>{const d=S.welt.dis[c.pi],D=WELT_DIS[d.k];return`${D.txt} Bevölkerung −${Math.round((1-D.pop)*100)} %${d.lost?', '+bName(d.lost)+' zerstört':''}${D.harv?', die Ernte der Provinz ist schlecht':''}.`;},
+    opts:[{label:'Wiederaufbau bezahlen',cost:()=>weltFixCost(),desc:c=>{const d=S.welt.dis[c.pi];return`${d&&d.lost?bName(d.lost)+' wird wiederhergestellt, ':''}die Unruhe im Ort halbiert sich`;},fx:(f,c)=>{const d=S.welt.dis[c.pi];if(!d)return;if(d.lost&&S.prov[c.pi].owner===f)S.prov[c.pi].b[d.lost]++;d.lost=null;d.fix=1;}},
+      {label:'Die Leute sich selbst helfen lassen',desc:c=>{const d=S.welt.dis[c.pi],D=WELT_DIS[d.k];return`Ordnung ${D.ord} im Ort für ${D.dur} Runden, das Gebäude bleibt zerstört`;},fx:()=>{}}]},
   fam:{id:'welt_fam',img:'ev_ernte',eb:'Weltgeschehen · Hungersnot',ok:c=>S.welt&&S.welt.fam[c.reg],
     title:c=>`Hungersnot in ${REG[c.reg].name}`,
     text:c=>`Die zweite schlechte Ernte in Folge${S.clim<0?' in einem kalten, nassen Jahr':''} hat die Speicher in ${REG[c.reg].name} geleert. Auf den Märkten gibt es kein Brot mehr, die Menschen essen Saatgut und Baumrinde. Wer kann, zieht in die Städte.`,
-    opts:[{label:'Getreide aus der Ferne kaufen',cost:c=>weltFamCost(S.player,c.reg),desc:()=>'Die Hungersnot trifft deine Provinzen dort nicht',fx:(f,c)=>{const fm=S.welt.fam[c.reg];if(fm){fm.aid=fm.aid||{};fm.aid[f]=1;}}},
+    opts:[{label:'Getreide aus der Ferne kaufen',cost:c=>weltFamCost(S.player,c.reg),desc:()=>'Die Hungersnot trifft deine Orte dort nicht',fx:(f,c)=>{const fm=S.welt.fam[c.reg];if(fm){fm.aid=fm.aid||{};fm.aid[f]=1;}}},
       {label:'Die Speicher bewachen lassen',desc:()=>'4 Runden: Ordnung −2 (mit Kornspeicher −1), Steuern −10 %, Bevölkerung schrumpft',fx:()=>{}}]},
   ind:{id:'welt_ind',img:'ev_aufruhr',eb:'Krise der Epoche · Unabhängigkeit',ok:c=>c.grp.some(q=>S.prov[q].owner===S.player),
     title:c=>`Unabhängigkeitsbewegung in ${PROV_DEF[c.pi].name}`,
     text:c=>`Fern der Hauptstadt wollen ${c.grp.map(q=>PROV_DEF[q].name).join(', ')} sich selbst regieren. Ihre Sprecher verlangen eigene Gesetze und eigene Steuern, hinter ihnen stehen Bürger, Kaufleute und bewaffnete Freiwillige.`,
-    opts:[{label:'Selbstverwaltung gewähren',desc:()=>'20 Runden lang halbe Steuern in diesen Provinzen, dafür Ordnung +2',fx:(f,c)=>{const W=weltW();for(const q of c.grp)if(S.prov[q].owner===f)W.aut[q]={u:S.turn+20};}},
+    opts:[{label:'Selbstverwaltung gewähren',desc:()=>'20 Runden lang halbe Steuern in diesen Orten, dafür Ordnung +2',fx:(f,c)=>{const W=weltW();for(const q of c.grp)if(S.prov[q].owner===f)W.aut[q]={u:S.turn+20};}},
       {label:'Zugeständnisse erkaufen',cost:c=>Math.round(hortCap()*0.2*c.grp.length),desc:()=>'Die Bewegung verliert an Zulauf. Ordnung +1 im ganzen Reich für 6 Runden',fx:f=>{addMod(f,'order',1,6,'Zugeständnisse');}},
-      {label:'Hart durchgreifen',desc:()=>'Wo deine Truppen stehen, bleibt die Provinz (Ordnung −3 für 8 Runden). Alle anderen sagen sich los',fx:(f,c)=>{const W=weltW();for(const q of c.grp){if(S.prov[q].owner!==f)continue;if(S.armies.some(a=>a.f===f&&a.p===q))W.sup[q]=S.turn+8;else{weltLoose(f,q);addLog(`${PROV_DEF[q].name} sagt sich los und erklärt sich für unabhängig.`,true,'bad');}}}}]},
+      {label:'Hart durchgreifen',desc:()=>'Wo deine Truppen stehen, bleibt der Ort (Ordnung −3 für 8 Runden). Alle anderen sagen sich los',fx:(f,c)=>{const W=weltW();for(const q of c.grp){if(S.prov[q].owner!==f)continue;if(S.armies.some(a=>a.f===f&&a.p===q))W.sup[q]=S.turn+8;else{weltLoose(f,q);addLog(`${PROV_DEF[q].name} sagt sich los und erklärt sich für unabhängig.`,true,'bad');}}}}]},
   fin:{id:'welt_fin',img:'hist_preisrevolution',eb:'Krise der Epoche · Finanzen',
     title:()=>'Die Spekulationsblase platzt',
     text:()=>'Monatelang wurden Anteile an Handelskompanien, Land und Wechseln immer teurer. Jetzt will jeder verkaufen, und niemand kauft mehr. Auch deine Schatzkammer hat mitgespielt.',
@@ -232,7 +232,7 @@ function amkOwnRound(){const W=amkW();W.raid={};
       if(P.alt&&o0!==undefined)delete P.alt;
       if(amkAltOn(o)&&!isCapProv(pi)&&!(o0===undefined&&PROV_DEF[pi].id==='tenochtitlan'))P.alt={t:S.turn};
       P.amkO=o;}
-    if(amkColEl(pi)&&!P.colT){if(!isHumanP(o))amkColSet(pi,amkColAI(pi),true);else if(o===S.player&&!P.colAsk){P.colAsk=1;addLog(`${PROV_DEF[pi].name}: Wähle im Provinzfenster, was aus der Kolonie werden soll (Plantage, Mine, Pelzposten oder Mission).`,true,'info');}}
+    if(amkColEl(pi)&&!P.colT){if(!isHumanP(o))amkColSet(pi,amkColAI(pi),true);else if(o===S.player&&!P.colAsk){P.colAsk=1;addLog(`${PROV_DEF[pi].name}: Wähle im Ortsfenster, was aus der Kolonie werden soll (Plantage, Mine, Pelzposten oder Mission).`,true,'info');}}
     if(P.colT&&!amkColEl(pi))delete P.colT;
     if(P.colT){const C=AMK_COL[P.colT];if(C&&C.pop&&P.pop>C.pop)P.pop=Math.max(C.pop,P.pop*0.99);if(P.colT==='mission')P.rp=(P.rp||0)+2;
       if(P.colT==='plantage'||P.colT==='mine')for(const q of ADJ[pi]||[])if(amkInd(S.prov[q].owner))W.raid[q]=1;}}
@@ -274,13 +274,13 @@ function amkPoxSpread(W,t){const X=W.ep,nw=new Set();
   for(const q of nw)weltInfect(W,q,t);
   const act=Object.keys(W.inf).some(k=>t-W.inf[k]<4);
   if(!act||t-X.t0>40){const A=amkW();A.poxDone=true;A.poxN=X.cnt;W.last.ep=t;W.ep=null;W.inf={};
-    addLog(`Die große Sterbewelle ist abgeklungen. ${X.cnt} ${X.cnt===1?'Provinz der Neuen Welt war':'Provinzen der Neuen Welt waren'} betroffen. In manchen Gegenden lebt nur noch ein Bruchteil der Menschen von einst, ganze Dörfer stehen leer.`,true,'info');}}
+    addLog(`Die große Sterbewelle ist abgeklungen. ${X.cnt} ${X.cnt===1?'Ort der Neuen Welt war':'Orte der Neuen Welt waren'} betroffen. In manchen Gegenden lebt nur noch ein Bruchteil der Menschen von einst, ganze Dörfer stehen leer.`,true,'info');}}
 function amkPoxRound(){const W=amkW();if(W.poxDone||S.scen||amkEpNW())return;if(ep()===3)amkPoxStart();}
 Object.assign(WELT_EV,{amk_pox:{id:'amk_pox',img:'ev_seuche',eb:'Weltgeschehen · Neue Welt',ok:()=>!!amkEpNW(),
   title:()=>'Das fremde Fieber',
   text:c=>`In ${PROV_DEF[c.pi].name} liegen ganze Dörfer im Fieber. Die Kranken bekommen Pusteln am ganzen Körper, und unsere Heiler kennen kein Mittel dagegen. Die Krankheit kam mit den Fremden über das Meer. Niemand bei uns hat Abwehrkräfte gegen sie, und sie wandert schneller als jedes Heer.`,
-  opts:[{label:'Die Kranken absondern',cost:()=>Math.round(40*EPOCH_COST[ep()]),desc:()=>'10 Runden springt die Seuche viel seltener in deine Provinzen über. Ordnung −1 für 6 Runden',fx:f=>{S.fac[f].amkQ=S.turn+10;addMod(f,'order',-1,6,'Kranke abgesondert');}},
-    {label:'In die Berge und Wälder ausweichen',desc:()=>'8 Runden sterben in deinen Provinzen nur halb so viele Menschen. Steuern −15 % für 8 Runden',fx:f=>{S.fac[f].amkFlee=S.turn+8;addMod(f,'tax',-0.15,8,'Flucht vor dem Fieber');}},
+  opts:[{label:'Die Kranken absondern',cost:()=>Math.round(40*EPOCH_COST[ep()]),desc:()=>'10 Runden springt die Seuche viel seltener in deine Orte über. Ordnung −1 für 6 Runden',fx:f=>{S.fac[f].amkQ=S.turn+10;addMod(f,'order',-1,6,'Kranke abgesondert');}},
+    {label:'In die Berge und Wälder ausweichen',desc:()=>'8 Runden sterben in deinen Orten nur halb so viele Menschen. Steuern −15 % für 8 Runden',fx:f=>{S.fac[f].amkFlee=S.turn+8;addMod(f,'tax',-0.15,8,'Flucht vor dem Fieber');}},
     {label:'Heiler und Priester rufen',desc:()=>'Ordnung +1 für 6 Runden, gegen die Seuche selbst hilft es nicht',fx:f=>{addMod(f,'order',1,6,'Gebete gegen das Fieber');}}]}});
 
 // ---------- 3. Indigene Verbündete (Tlaxcala-Prinzip) ----------
@@ -389,7 +389,7 @@ function amkHerds(f){return amkInd(f)?provsOf(f).filter(amkPlains).length:0;}
 function amkHorseOn(f){return amkOn()&&!!(S.amk&&S.amk.horse)&&amkHerds(f)>0;}
 function amkCavMul(f){try{if(!amkHorseOn(f))return 1;return 1-Math.min(0.4,0.1*amkHerds(f));}catch(e){return 1;}}
 function amkHorseRound(){const W=amkW();if(W.horse)return;const e=ep();if(!(e>=4||(e===3&&(S.year||0)>=1680)))return;W.horse=true;if(e>=4)return;
-  addLog('Nach dem Aufstand der Pueblo-Völker von 1680 fallen die Herden der Spanier in Santa Fe in andere Hände. Über Tausch und Raub gelangen die Pferde zu Apachen, Komantschen und den Völkern der Ebenen. In wenigen Jahrzehnten werden aus Fußjägern Reitervölker: Wer Grasland hält, kann jetzt Reiter ausheben, und jede Provinz im Grasland macht sie billiger.',true,'info');}
+  addLog('Nach dem Aufstand der Pueblo-Völker von 1680 fallen die Herden der Spanier in Santa Fe in andere Hände. Über Tausch und Raub gelangen die Pferde zu Apachen, Komantschen und den Völkern der Ebenen. In wenigen Jahrzehnten werden aus Fußjägern Reitervölker: Wer Grasland hält, kann jetzt Reiter ausheben, und jeder Ort im Grasland macht sie billiger.',true,'info');}
 
 // ---------- Ordnung, Steuern, Runde ----------
 function amkOrderParts(pi,f){const out=[];if(!amkOn()||f==='frei')return out;const P=S.prov[pi],W=S.amk;
@@ -438,21 +438,21 @@ function amkProvAct(act,pi,k){const P=S.prov[pi],f=S.player,F=S.fac[f];if(P.owne
 // ---------- UI: Reichsfenster ----------
 function amkHtml(){if(!amkOn()||!S)return'';const f=S.player,F=S.fac[f],W=amkW();let b='';
   {const NW=amkEpNW();if(NW&&(provsOf(f).some(amkAm)||amkInd(f))){const n=Object.keys(NW.inf).filter(k=>S.turn-NW.inf[k]<4).length;
-    b+=`<h3>Das fremde Fieber</h3><p class="note">Seit Runde ${NW.ep.t0} zieht eine Seuchenwelle durch die Neue Welt, gerade in ${n} ${n===1?'Provinz':'Provinzen'}. Wo sie wütet, stirbt bei den indigenen Völkern binnen drei Runden rund ein Drittel der Menschen, dazu viele Krieger. Kolonien trifft es schwächer.</p>`;}}
+    b+=`<h3>Das fremde Fieber</h3><p class="note">Seit Runde ${NW.ep.t0} zieht eine Seuchenwelle durch die Neue Welt, gerade in ${n} ${n===1?'Ort':'Orten'}. Wo sie wütet, stirbt bei den indigenen Völkern binnen drei Runden rund ein Drittel der Menschen, dazu viele Krieger. Kolonien trifft es schwächer.</p>`;}}
   if(amkAltOn(f)){const T=provsOf(f).filter(pi=>S.prov[pi].alt),L=amkAltL(f);
-    b+=`<h3>Tributreich</h3><p class="note">${T.length?`Tributpflichtige Altepetl: ${T.map(pi=>esc(PROV_DEF[pi].name)).join(', ')}.`:'Keine tributpflichtigen Altepetl.'} Unterworfene Städte behalten ihren Tlatoani und zahlen Tribut in Kakao, Baumwollmänteln, Federn und Jade. Sie sind ruhiger als voll eingegliederte Provinzen, fallen aber leichter ab, wenn Feinde nahe sind.</p>
+    b+=`<h3>Tributreich</h3><p class="note">${T.length?`Tributpflichtige Altepetl: ${T.map(pi=>esc(PROV_DEF[pi].name)).join(', ')}.`:'Keine tributpflichtigen Altepetl.'} Unterworfene Städte behalten ihren Tlatoani und zahlen Tribut in Kakao, Baumwollmänteln, Federn und Jade. Sie sind ruhiger als voll eingegliederte Orte, fallen aber leichter ab, wenn Feinde nahe sind.</p>
     <div class="seg">${AMK_ALTN.map((n,i)=>`<button data-amk="altL:${i}" class="${L===i?'on':''}">${n[0].toUpperCase()+n.slice(1)}</button>`).join('')}</div>
     <p class="note">Mild: 55 % der Steuern, kaum Abfall. Üblich: 75 %, Ordnung −1. Hart: 95 %, Ordnung −2, häufiger Abfall.</p>`;}
   if(amkInkaOn(f)){const q=amkQN(f),on=amkMitaOn(f),c=amkMitaCost(),cd=F.mita&&F.mita.cd>S.turn?F.mita.cd-S.turn:0;
-    b+=`<h3>Mitʼa und Qhapaq Ñan</h3><p class="note">Reichsstraße: Ausbau ${q} von 3. In eigenen Andenprovinzen ziehen Heere ${[0,15,25,35][q]} % schneller und leiden ${[0,25,50,60][q]} % weniger unter Mangel. Jede Mitʼa baut die Straße weiter aus.</p>
+    b+=`<h3>Mitʼa und Qhapaq Ñan</h3><p class="note">Reichsstraße: Ausbau ${q} von 3. In eigenen Andenorten ziehen Heere ${[0,15,25,35][q]} % schneller und leiden ${[0,25,50,60][q]} % weniger unter Mangel. Jede Mitʼa baut die Straße weiter aus.</p>
     ${on?`<p class="note">Die Mitʼa läuft noch ${F.mita.u-S.turn} Runden: Bauen −25 %, Ordnung +1 in den Anden.</p>`:`<button class="btn block" data-amk="mita"${amkMitaCan(f)?'':' disabled'}>Mitʼa ausrufen · ${c} Gold für Speise und Chicha · 10 Runden Bauen −25 %${cd?` · wieder in ${cd} Runden`:''}</button>`}`;}
   if(amkRatOn(f)){const R=amkRat(f),can=amkRatCan(f),ch=amkRatChain(f);
     b+=`<h3>${amkRatName(f)}</h3><div class="mbar" style="height:8px;border-radius:4px;background:rgba(128,128,128,.25);overflow:hidden;margin:4px 0"><i style="display:block;height:100%;width:${Math.round(R.v)}%;background:${R.v>=60?'var(--good)':R.v<25?'var(--danger)':'#d8a52a'}"></i></div>
     <p class="note"><b>Einigkeit ${Math.round(R.v)} von 100.</b> Frieden stärkt den Rat, Krieg und verlorenes Land schwächen ihn. Ab 50: Verteidigung +10 %. Ab 60: Ordnung +1. Unter 25: Ordnung −1. ${can?'Der Rat kann einberufen werden.':`Nächste Versammlung in ${8-(S.turn-R.t)} Runden.`}</p>
     <div class="list">${amkRatOpts(f).map(o=>`<button class="btn block" data-amk="rat:${o.k}"${can&&o.ok?'':' disabled'}>${o.l}<small>${esc(o.d)}</small></button>`).join('')}${ch.slice(0,3).map(e=>`<button class="btn block" data-amk="rat:kette:${e}"${can?'':' disabled'}>Bundeskette mit ${esc(FACTIONS[e].name)} knüpfen<small>Beziehung +20, Handel +3 für 15 Runden, 20 Runden Nichtangriff, Einigkeit −5</small></button>`).join('')}</div>`;}
-  if(amkInd(f)&&amkHerds(f)>0)b+=`<h3>Pferdekultur</h3><p class="note">${W.horse?`Deine ${amkHerds(f)} Graslandprovinzen halten Pferdeherden: Reiter kosten ${Math.round((1-amkCavMul(f))*100)} % weniger.`:'Noch gibt es keine Pferde in den Ebenen. Sie kommen mit den Fremden aus dem Süden, spätestens nach 1680.'}</p>`;
+  if(amkInd(f)&&amkHerds(f)>0)b+=`<h3>Pferdekultur</h3><p class="note">${W.horse?`Deine ${amkHerds(f)} Graslandorte halten Pferdeherden: Reiter kosten ${Math.round((1-amkCavMul(f))*100)} % weniger.`:'Noch gibt es keine Pferde in den Ebenen. Sie kommen mit den Fremden aus dem Süden, spätestens nach 1680.'}</p>`;
   if(amkEur(f)){const own=provsOf(f).filter(amkAm);if(own.length){const cnt={};for(const pi of own){const k=S.prov[pi].colT||'_';cnt[k]=(cnt[k]||0)+1;}const V=W.vice[f]||[];
-    b+=`<h3>Kolonien in der Neuen Welt</h3><p class="note">${AMK_COLK.filter(k=>cnt[k]).map(k=>`${AMK_COL[k].ico} ${cnt[k]} ${AMK_COL[k].n}`).join(' · ')||'Noch keine Kolonieart gewählt.'}${cnt._?` · ${cnt._} ohne Wahl (im Provinzfenster festlegen)`:''}</p>${V.length?`<p class="note">Kolonialverwaltung: ${V.map(x=>`<b>${esc(x.t)}</b>`).join(', ')}. ${esc(V[0].a)}: Ordnung +0,5 in diesen Regionen.</p>`:''}`;}}
+    b+=`<h3>Kolonien in der Neuen Welt</h3><p class="note">${AMK_COLK.filter(k=>cnt[k]).map(k=>`${AMK_COL[k].ico} ${cnt[k]} ${AMK_COL[k].n}`).join(' · ')||'Noch keine Kolonieart gewählt.'}${cnt._?` · ${cnt._} ohne Wahl (im Ortsfenster festlegen)`:''}</p>${V.length?`<p class="note">Kolonialverwaltung: ${V.map(x=>`<b>${esc(x.t)}</b>`).join(', ')}. ${esc(V[0].a)}: Ordnung +0,5 in diesen Provinzen.</p>`:''}`;}}
   const P=[];for(const k in S.dip){const d=S.dip[k];if(!d.amkP||d.amkP.done)continue;const[a,c]=k.split('|');if(a!==f&&c!==f)continue;P.push(`${esc(FACTIONS[a===f?c:a].name)} gegen ${esc(FACTIONS[d.amkP.r].name)}`);}
   if(P.length)b+=`<p class="note">Bündnisse gegen einen gemeinsamen Feind: ${P.join(', ')}.</p>`;
   return b;}
@@ -549,7 +549,7 @@ function wondersHtml(){
   const list=WONDERS.filter(W=>W.ep<=ep()&&W.ep>=ep()-1&&!S.wonders[W.id]&&wonderDarf(f,W)).reverse();
   if(list.length)h+='<div class="list">'+list.map(W=>{const c=wonderCost(W),ok=!wb&&S.fac[f].gold>=c;return`<div class="rcard"><b>${W.name}</b><small>${W.desc} · Kultur +${W.cult} pro Runde · ${W.turns} Runden${wb?' · Ein Großbau läuft bereits':''}</small><button class="btn${ok?' primary':''}" data-act="wonder" data-w="${W.id}"${ok?'':' disabled'}>${c} Gold</button></div>`;}).join('')+'</div>';
   else h+='<p class="note">Alle Großbauten dieser Zeit sind vergeben.</p>';
-  return h+'<p class="note">Jeder Großbau existiert nur einmal. Wer zuerst fertig ist, bekommt ihn. Wer die Provinz erobert, übernimmt ihn.</p>';
+  return h+'<p class="note">Jeder Großbau existiert nur einmal. Wer zuerst fertig ist, bekommt ihn. Wer den Ort erobert, übernimmt ihn.</p>';
 }
 const WMESH=[];const WGEO=new THREE.ConeGeometry(0.08,0.62,4),WMAT=new THREE.MeshPhongMaterial({color:'#e4b86c',emissive:'#4a3010',shininess:20,flatShading:true});
 function syncWonders(){
@@ -565,7 +565,7 @@ function culturePerTurn(f){
 function victoryHtml(){
   const f=S.player,n=provsOf(f).length,a=activeCount(),dom=Math.round(n/a*100),last=ep()===EPOCHS.length-1,g=S.fac[f].gold,c=Math.floor(S.culture[f]||0);
   const bar=(l,v,max,note)=>`<div class="vrow"><div class="vlab"><b>${l}</b><span>${note}</span></div><span class="pbar"><i style="width:${clamp(v/max*100,0,100)}%"></i></span></div>`;
-  return`<h3>Siegbedingungen</h3>`+bar('Herrschaft',n,winTarget(),`${n} von ${winTarget()} Provinzen${last?'':' · gilt im Napoleonischen Zeitalter'}`)
+  return`<h3>Siegbedingungen</h3>`+bar('Herrschaft',n,winTarget(),`${n} von ${winTarget()} Orte${last?'':' · gilt im Napoleonischen Zeitalter'}`)
     +bar('Kultur',c,VIC_CULT,`${c.toLocaleString('de-DE')} von ${VIC_CULT.toLocaleString('de-DE')} · +${culturePerTurn(f).toLocaleString('de-DE')} pro Runde`)
     +(S.victory?`<p class="note" style="color:var(--good)">Sieg errungen: ${S.victory}</p>`:'');
 }

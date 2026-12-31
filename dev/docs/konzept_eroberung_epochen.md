@@ -59,6 +59,8 @@ Alle Rundenzahlen sind Startwerte für die Messung (Abschnitt 12).
 
 **Zu große Provinzen:** Die 15 Provinzen mit mehr als 8 Orten werden geteilt (Rus, Britannien, Nordgallien …), sonst fallen bis zu 14 Orte mit einer Stadt. Danach gibt es rund 105 Provinzen mit 3 bis 8 Orten.
 
+**Offen (31.12., Abweichung in Etappe 1): Das Teilen ist nicht umgesetzt.** Die Messung (`messung_erobern_basis.md`) zeigt, dass die Mitfall-Regel damit noch weniger bringen würde, und die Boni der Regionen würden sich ändern. Entscheiden nach dem Hebel-Papier (`erobern_hebel.md`). Im laufenden Spiel sind es 77 Provinzen mit 519 Orten, nicht 91 und 560.
+
 ## 4. Halten: besetzt, dann eingegliedert
 
 Mitgefallenes Land ist zuerst nur **besetzt**.
@@ -183,7 +185,7 @@ Jede Etappe ist für sich veröffentlichbar. Bis Etappe 4 ändert sich an den Re
 | Etappe | Inhalt | Risiko |
 | --- | --- | --- |
 | 0 | Messbasis: 20 Partien je Epoche mit heutiger Regel | keins |
-| 1 | Daten: Provinzhauptstädte, große Provinzen teilen, Begriffe „Provinz“ und „Ort“ | mittel: viele Texte |
+| 1 | Daten: Provinzhauptstädte (`provinzhauptstaedte.md`), Begriffe „Provinz“ und „Ort“; Teilen großer Provinzen offen | mittel: viele Texte |
 | 2 | Karte: Provinzgrenzen, Hauptstadtzeichen, Vorschau (nur Anzeige) | gering |
 | 3 | Regel hinter Schalter: Mitfallen, besetzt und eingliedern, ein Eroberungsfenster je Provinz | hoch |
 | 4 | KI, Messläufe, Stellschrauben; dein Test auf dem iPad; einschalten | hoch |

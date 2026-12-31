@@ -110,7 +110,7 @@ const BODTEX=(()=>{const D=512,n=D*D,h=new Float32Array(n),w=new Float32Array(n)
   const d=new Uint8Array(n*4),cl=v=>v<0?0:v>255?255:v;for(let y=0;y<D;y++){const u=((y+D-1)%D)*D,o=((y+1)%D)*D,c=y*D;for(let x=0;x<D;x++){const i=c+x,l=(x+D-1)%D,q=(x+1)%D;d[i*4]=cl(128+h[i]*150);d[i*4+1]=cl(128+w[i]*170);d[i*4+2]=cl(128+(h[c+l]-h[c+q])*170);d[i*4+3]=cl(128+(h[u+x]-h[o+x])*170);}}
   const t=new THREE.DataTexture(d,D,D,THREE.RGBAFormat);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=4;t.needsUpdate=true;return t;})();
 const detTex=new THREE.DataTexture(DET,128,128,THREE.RGBAFormat);detTex.wrapS=detTex.wrapT=THREE.RepeatWrapping;detTex.magFilter=THREE.LinearFilter;detTex.minFilter=THREE.LinearFilter;detTex.needsUpdate=true;
-const SEASONS=[{n:'Frühling',ico:'🌱',d:'Siedlungen wachsen schneller'},{n:'Sommer',ico:'☀',d:'Hitze in Schlachten im Süden häufiger'},{n:'Herbst',ico:'🍂',d:'Ernte: Getreide +20 %'},{n:'Winter',ico:'❄',d:'Getreide −15 %, Heere bewegen sich langsamer, im Norden Verluste außerhalb eigener Provinzen'}];
+const SEASONS=[{n:'Frühling',ico:'🌱',d:'Siedlungen wachsen schneller'},{n:'Sommer',ico:'☀',d:'Hitze in Schlachten im Süden häufiger'},{n:'Herbst',ico:'🍂',d:'Ernte: Getreide +20 %'},{n:'Winter',ico:'❄',d:'Getreide −15 %, Heere bewegen sich langsamer, im Norden Verluste außerhalb eigener Orte'}];
 function season(){return S?((S.turn||0)%4+4)%4:1;}
 const TU={uSunC:{value:new THREE.Color(1.0,0.89,0.72)},uAmbC:{value:new THREE.Color(1,1,1)},uSea:{value:1},uWet:{value:Array.from({length:8},()=>new THREE.Vector4(0,0,0,0))},det:{value:detTex},bod:{value:BODTEX},luft:{value:BODTEX},uLuft:{value:0},berg:{value:BODTEX},uBerg:{value:0},pal:{value:palTex},fogCol:{value:new THREE.Color('#5d707a')},fogNear:{value:20},fogFar:{value:50},time:{value:0},tint:{value:new THREE.Color('#c9a86a')},tintA:{value:0},sunDir:{value:SUN.clone()},uEp:{value:0}};
 new THREE.TextureLoader().load('img/boden_luft.webp',t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;t.minFilter=THREE.LinearMipmapLinearFilter;TU.luft.value=t;TU.uLuft.value=1;needRender=3;},undefined,()=>{});
@@ -348,9 +348,13 @@ const TF=STIMMUNG+`uniform sampler2D map,pid,pal,det,aux,bod,luft,berg;uniform f
               float px=fwidth(dd),wL=clamp(1.9*px,0.06,0.26),wB=clamp(wL+4.8*px,wL+0.2,1.05),ln=1.0-smoothstep(wL-aa,wL+aa,dd),bd=(1.0-smoothstep(wB-aa,wB+aa,dd))*(1.0-ln),gl=(1.0-smoothstep(1.0,4.5,dd))*(1.0-ln);
               c2=mix(c2,p.rgb*(0.55+0.6*g)+0.04,0.32*gl);c2=mix(c2,p.rgb*1.22+0.07,0.97*bd);c2=mix(c2,mix(vec3(0.05,0.04,0.03),p.rgb*0.3,0.3),0.92*ln);
             }else{vec4 rp=regAt(own),rq=regAt(nb);
-              if(abs(rp.r-rq.r)>0.002){float kd=abs(rp.g-rq.g)>0.002?1.0:0.0,w=clamp((1.1+0.7*kd)*fwidth(dd),0.08,0.30+0.16*kd),ln=1.0-smoothstep(w-aa,w+aa,dd),hl=(1.0-smoothstep(1.8-aa,1.8+aa,dd))*(1.0-ln);
-                c2=mix(c2,vec3(0.11,0.095,0.075),(0.42+0.18*kd)*ln);c2=mix(c2,c2*1.1+0.03,0.18*hl);}
-              else{float wf2=clamp(1.1*fwidth(dd),0.04,0.30),ln=1.0-smoothstep(wf2*0.5,wf2+aa*0.6,dd);c2=mix(c2,vec3(0.16,0.14,0.10),0.34*ln);}}   // Grenze zwischen Provinzen einer Region: feine Linie
+              if(abs(rp.r-rq.r)>0.002){float kd=abs(rp.g-rq.g)>0.002?1.0:0.0;   // Provinzgrenze (im Spiel „Provinz“ = REGION_LIST)
+                if(uEp>0.5){float w=clamp((2.7+0.9*kd)*fwidth(dd),0.18,0.58+0.16*kd),ln=1.0-smoothstep(w-aa,w+aa,dd),r=clamp(w+2.6*fwidth(dd),w+0.2,2.2),hl=(1.0-smoothstep(r-aa,r+aa,dd))*(1.0-ln);
+                  c2=mix(c2,vec3(0.94,0.85,0.62),0.66*hl);c2=mix(c2,vec3(0.27,0.075,0.04),(0.90+0.08*kd)*ln);}   // rotbrauner Kern wie im Atlas, heller Saum: kein Fluss, auf Wald und Feld lesbar
+                else{float w=clamp((0.9+0.6*kd)*fwidth(dd),0.05,0.22+0.14*kd),ln=1.0-smoothstep(w-aa,w+aa,dd);c2=mix(c2,vec3(0.14,0.12,0.09),(0.28+0.18*kd)*ln);}}
+              else if(uEp>0.5){float wf2=clamp(0.8*fwidth(dd),0.03,0.20),ln=1.0-smoothstep(wf2*0.5,wf2+aa*0.6,dd);c2=mix(c2,vec3(0.16,0.14,0.10),0.20*ln);}   // Ortsgrenze tritt zurück
+              else{float wf2=clamp(1.7*fwidth(dd),0.07,0.34),ln=1.0-smoothstep(wf2-aa,wf2+aa,dd),hl=(1.0-smoothstep(1.6-aa,1.6+aa,dd))*(1.0-ln);
+                c2=mix(c2,vec3(0.11,0.095,0.075),0.58*ln);c2=mix(c2,c2*1.1+0.03,0.18*hl);}}   // Antike: die Orte zählen
 
           }
         }

@@ -84,7 +84,7 @@ function naZeigen(next){const L=naOn()?naEvents():[];const go=()=>{const x=L.shi
 function kirHtml(f){const F=S.fac[f];let h='';
   if(kirOn(f)){const p=pietyOf(f),P=kirParts(f),v=P.reduce((s,x)=>s+x[1],0);
     h+=`<h3>Kirche</h3><div class="polrow ${p>=75?'good':p<=20?'bad':'mid'}"><div class="polh"><span class="pico">✝</span><b>Gunst der Kirche</b><span class="pbar"><i style="width:${p}%"></i></span><b class="num">${Math.round(p)}</b></div><small>${papal(f)?'Du hältst Rom und bist der Heilige Stuhl. ':''}${P.map(x=>`${x[0]} ${fmtNum(x[1])}`).join(' · ')} · je Runde ${fmtNum(Math.round(v*10)/10)}</small></div>
-    <p class="note">Ab 75: Ordnung +1 in katholischen Provinzen. Bei 0 verhängt der Papst den Bann: Ordnung −2 in katholischen Provinzen, alle katholischen Reiche −20 Beziehung und haben einen Kriegsgrund.</p>`;
+    <p class="note">Ab 75: Ordnung +1 in katholischen Orten. Bei 0 verhängt der Papst den Bann: Ordnung −2 in katholischen Orten, alle katholischen Reiche −20 Beziehung und haben einen Kriegsgrund.</p>`;
     h+=papstHtml(f);
     if(banned(f))h+=`<p class="dmsg no">Du stehst unter dem Kirchenbann (noch ${F.bann-S.turn} Runden).</p><button class="btn" data-kir="penance"${F.gold>=penanceCost()?'':' disabled'}>Bußgang nach Rom · ${penanceCost()} Gold</button>`;
     h+=`<div class="row" style="margin:8px 0"><button class="btn${F.tithe?' primary':''}" data-kir="tithe">${F.tithe?'Zehnt an Rom zahlen: an':'Zehnt an Rom zahlen: aus'}</button><small class="muted"> 5 % der Steuern (${Math.round(income(f).tax*0.05)} Gold je Runde), Gunst +1,5 je Runde</small></div>`;
@@ -99,7 +99,7 @@ function kirHtml(f){const F=S.fac[f];let h='';
     h+=`<p class="note">Ein christliches Reich kann im Mittelalter und in der Frühen Neuzeit einen Ritterorden in einer Burg gründen (${ordenCost()} Gold).</p>`+(ok.length?`<div class="list">${ok.slice(0,6).map(pi=>`<button class="arow" data-kir="orden" data-x="${pi}"><span class="nm"><b>Orden in ${esc(PROV_DEF[pi].city)} gründen</b><small>${esc(PROV_DEF[pi].name)} · ${ordenCost()} Gold</small></span></button>`).join('')}</div>`:`<p class="note muted">${esc(w||'Nicht möglich')}</p>`);}}
   // Lehen
   if(((ep()<1&&!satrapOf(f))||ep()>3)&&!fiefsOf(f).length){}else{h+=`<h3>${satrapOf(f)?'Satrapien':'Lehen'} ${fiefsOf(f).length} / ${fiefMax(f)}</h3>`;}if(((ep()<1&&!satrapOf(f))||ep()>3)&&!fiefsOf(f).length){}else if((ep()<1&&!satrapOf(f))||ep()>3)h+=`<p class="note">Lehen gibt es von der Völkerwanderung bis zur Frühen Neuzeit.</p>`;
-  else{const L=fiefsOf(f);h+=`<p class="note">Vergib Provinzen im Provinzblatt an Adlige: Steuern dort −40 %, Garnison +50 %, Ordnung +1, der Adel wird zufriedener. Ist der Adel sehr unzufrieden, verweigern Lehnsleute die Gefolgschaft.</p>`+(L.length?`<div class="list">${L.map(pi=>`<button class="arow" data-goprov2="${pi}"><span class="nm"><b>${esc(PROV_DEF[pi].name)}</b><small>Lehnsmann ${esc(S.prov[pi].fief.n)} seit ${S.turn-S.prov[pi].fief.t} Runden</small></span></button>`).join('')}</div>`:'');}
+  else{const L=fiefsOf(f);h+=`<p class="note">Vergib Orte im Ortsblatt an Adlige: Steuern dort −40 %, Garnison +50 %, Ordnung +1, der Adel wird zufriedener. Ist der Adel sehr unzufrieden, verweigern Lehnsleute die Gefolgschaft.</p>`+(L.length?`<div class="list">${L.map(pi=>`<button class="arow" data-goprov2="${pi}"><span class="nm"><b>${esc(PROV_DEF[pi].name)}</b><small>Lehnsmann ${esc(S.prov[pi].fief.n)} seit ${S.turn-S.prov[pi].fief.t} Runden</small></span></button>`).join('')}</div>`:'');}
   return h;}
 // Heiratsallianzen und Erbansprüche: gehört zur Familie (früher im Glaubensreiter)
 function claimsHtml(f){const F=S.fac[f];let h='';
@@ -155,7 +155,7 @@ function compPic(){const u=heroImg('wi_kompanie',0,false);return u?`<div class="
 function compHtml0(f){const my=compOf(f),L=compsAll().filter(c=>alive(c.f)&&(knows(c.f)||c.f===f));
   let h=`<p class="note">Eine Handelskompanie verdient an Seewegen zu Handelspartnern, an Besitz in Übersee und an Handelsposten. 40 % des Gewinns behält das Gründerreich, 60 % gehen als Dividende an die 20 Anteile. Anteile anderer Kompanien kaufst du mit einem Handelsabkommen, ohne eigene Börse mit 20 % Aufschlag. Im Krieg gibt es keine Dividende vom Feind.</p>`;
   h+=`<p class="note"><b>Einnahmen aus Kompanien diese Runde: +${compIncome(f)} Gold</b></p>`;
-  if(!my){const k=canFoundComp(f);const B=compBase(f);h+=`<button class="btn${k.ok?' primary':''}" data-cfound="1"${k.ok?'':' disabled'}>Handelskompanie gründen · ${compCost()} Gold${k.ok?'':' · '+esc(k.why)}</button><p class="note">Erwarteter Gewinn heute: etwa ${Math.round(2.5*EPOCH_INC[ep()]*B.v)} Gold je Runde (${B.sea} Seewege, ${B.over} Provinzen in Übersee, ${B.posts} Handelsposten).</p>`;}
+  if(!my){const k=canFoundComp(f);const B=compBase(f);h+=`<button class="btn${k.ok?' primary':''}" data-cfound="1"${k.ok?'':' disabled'}>Handelskompanie gründen · ${compCost()} Gold${k.ok?'':' · '+esc(k.why)}</button><p class="note">Erwarteter Gewinn heute: etwa ${Math.round(2.5*EPOCH_INC[ep()]*B.v)} Gold je Runde (${B.sea} Seewege, ${B.over} Orte in Übersee, ${B.posts} Handelsposten).</p>`;}
   if(L.length)h+=`<div class="list">${L.map(c=>{const mine=c.sh[f]||0,pr=compPrice(c),bk=canBuyShare(f,c),av=Math.round(compAvg(c)),div=Math.round(compAvg(c)*0.6/COMP_SH*10)/10,tr=c.prof.length>=2?c.prof[c.prof.length-1]-c.prof[c.prof.length-2]:0;
     return`<div class="rcard"><b><span class="crest" style="${cst(c.f)}"></span> ${esc(c.n)}${c.f===f?' · deine':''}</b><small>${esc(FACTIONS[c.f].name)} · Gewinn ∅ ${av} je Runde ${tr>0?'▲':tr<0?'▼':''} · Dividende ${fmtNum(div).replace('+','')} je Anteil · Kurs ${pr} · frei ${compFree(c)} / ${COMP_SH} · du hältst ${mine}</small>
       <div class="rbtns"><button class="btn" data-cbuy="${c.id}"${bk.ok?'':' disabled'}>Anteil kaufen · ${bk.ok?bk.cost:esc(bk.why)}</button><button class="btn" data-csell="${c.id}"${mine>(c.f===f?1:0)?'':' disabled'}>Verkaufen · ${Math.round(pr*0.95)}</button></div></div>`;}).join('')}</div>`;
@@ -337,8 +337,8 @@ function propContext(g){const me=S.player,mp=facPower(me),gp=facPower(g),dist=fa
   const common=wars.filter(x=>atWar(me,x)),dragged=wars.filter(x=>!atWar(me,x)&&x!==me);
   const ratio=gp/Math.max(1,mp),pw=ratio>1.5?'deutlich stärker als du':ratio>1.1?'etwas stärker als du':ratio>0.9?'etwa gleich stark':ratio>0.6?'etwas schwächer':'deutlich schwächer';
   const cap=capitalOf(g),nm=x=>esc(FACTIONS[x].name);
-  return`<div class="propctx"><div><span>Lage</span><b>${dist===0||sharesBorder(me,g)?'Direkter Nachbar':dist<99?`${dist} Provinzen entfernt`:'Weit entfernt'}${cap!=null?` · Hauptstadt ${esc(PROV_DEF[cap].city)}`:''}</b></div>
-    <div><span>Größe</span><b>${provsOf(g).length} Provinzen · ${pw}</b></div>
+  return`<div class="propctx"><div><span>Lage</span><b>${dist===0||sharesBorder(me,g)?'Direkter Nachbar':dist<99?`${dist} Orte entfernt`:'Weit entfernt'}${cap!=null?` · Hauptstadt ${esc(PROV_DEF[cap].city)}`:''}</b></div>
+    <div><span>Größe</span><b>${provsOf(g).length} Orte · ${pw}</b></div>
     <div><span>Kriege</span><b>${wars.length?wars.map(x=>`<i class="${atWar(me,x)?'okc':''}">${nm(x)}</i>`).join(', '):'keine'}</b></div>
     ${allies.length?`<div><span>Bündnisse</span><b>${allies.map(nm).join(', ')}</b></div>`:''}
     <div><span>Handel</span><b>${dip(me,g).trade?'Abkommen besteht':'kein Abkommen'}</b></div></div>`+
@@ -347,7 +347,7 @@ function propContext(g){const me=S.player,mp=facPower(me),gp=facPower(g),dist=fa
 let PROP_PEEK=null;
 function peekFaction(g,back){const keep=MAPMODE;closeModal();revealFaction(g);const cap=capitalOf(g);PROP_PEEK={keep,back,sel:UI.sel,mode:UI.mode,col:$('#sheet').classList.contains('collapsed')};$('#sheet').classList.add('collapsed');if(cap!=null){UI.sel=cap;if(UI.mode==='idle')UI.mode='prov';}setMapMode('dip');if(cap!=null){focusProv(cap,Math.max(12,Math.min(26,6+provsOf(g).length*1.2)));camTween=null;const c=CAP[cap];CAM.tx=c.x;CAM.tz=c.z+0.6;CAM.d=Math.max(12,Math.min(26,6+provsOf(g).length*1.2));clampCam();}
   let bar=$('#peekBar');if(!bar){bar=document.createElement('div');bar.id='peekBar';document.body.appendChild(bar);}
-  bar.hidden=false;bar.innerHTML=`<span class="crest" style="${cst(g)}"></span><b>${esc(FACTIONS[g].name)}</b><small>${provsOf(g).length} Provinzen · Diplomatie-Ansicht</small><button class="btn primary">Zurück zum Angebot</button>`;
+  bar.hidden=false;bar.innerHTML=`<span class="crest" style="${cst(g)}"></span><b>${esc(FACTIONS[g].name)}</b><small>${provsOf(g).length} Orte · Diplomatie-Ansicht</small><button class="btn primary">Zurück zum Angebot</button>`;
   bar.querySelector('button').onclick=()=>{bar.hidden=true;const P=PROP_PEEK;PROP_PEEK=null;UI.sel=P.sel;UI.mode=P.mode;if(!P.col)$('#sheet').classList.remove('collapsed');setMapMode(P.keep);refresh();P.back();};}
 // Eine Gesandtschaft bringt Kunde vom eigenen Reich: dessen Provinzen werden auf der Karte sichtbar
 function revealFaction(g){if(!S.known)return;let ch=false;for(const pi of provsOf(g))if(!S.known[pi]){S.known[pi]=true;ch=true;}if(ch){try{applyKnown();syncTiles();}catch(e){}}}
@@ -381,12 +381,12 @@ function demValid(p){const me=S.player,f=p.from,d=dip(f,me),t=S.turn;if(!alive(f
 function showDemand(p,done){const me=S.player,f=p.from,N=NF(f),E=p.e?NF(p.e):'';if(!demValid(p)){showProposals(done);return;}revealFaction(f);
   const ally=p.k==='join'||p.k==='emb';
   const txt=p.k==='gold'?`${N} ist dir weit überlegen und fordert ${p.amt} Gold. Zahlst du, gibt ${N} 15 Runden Ruhe (Nichtangriffspakt).`
-    :p.k==='prov'?`${N} ist dir weit überlegen und fordert die Grenzprovinz ${PROV_DEF[p.pi].name}. Trittst du sie ab, gibt ${N} 15 Runden Ruhe (Nichtangriffspakt).`
+    :p.k==='prov'?`${N} ist dir weit überlegen und fordert den Grenzort ${PROV_DEF[p.pi].name}. Trittst du sie ab, gibt ${N} 15 Runden Ruhe (Nichtangriffspakt).`
     :p.k==='emb'?`Dein Verbündeter ${N} bittet dich, den Handel mit ${E} zu beenden und ein Embargo zu verhängen.`
     :`Dein Verbündeter ${N} steht im Krieg gegen ${E} und ruft dich zu den Waffen.`;
   const no=ally?(p.k==='join'?`Fernbleiben: Beziehung zu ${N} −10, dein Ruf −4.`:`Ablehnen: Beziehung zu ${N} −6.`):`Ablehnen: Beziehung −15, und ${N} hat 25 Runden lang einen Kriegsgrund gegen dich.`;
   const yes=p.k==='join'?`Annehmen: Krieg gegen ${E} (Bündnispflicht, kein Rufverlust), Beziehung zu ${N} +10, dein Ruf +3.`:p.k==='emb'?`Annehmen: Embargo gegen ${E} (Beziehung zu ${E} −15), Beziehung zu ${N} +8, Ruf +2.`:`Annehmen: Beziehung +8.`;
-  const lab=p.k==='gold'?`${p.amt} Gold zahlen`:p.k==='prov'?'Provinz abtreten':p.k==='emb'?'Embargo verhängen':'Zu den Waffen';
+  const lab=p.k==='gold'?`${p.amt} Gold zahlen`:p.k==='prov'?'Ort abtreten':p.k==='emb'?'Embargo verhängen':'Zu den Waffen';
   showModal(`${heroHtml(p.k==='join'?'dip_krieg':p.k==='emb'?'dip_handel':'dip_tribut',S.turn+'_'+f,false)}<h2>${ally?'Bitte':'Forderung'} aus ${esc(N)}</h2><p class="sub">Beziehung ${fmtNum(relation(f,me))} · Dein Ruf ${Math.round(trustOf(me))}</p><p>${esc(txt)}</p><p class="note">${esc(yes)}<br>${esc(no)}</p>${propContext(f)}`,[
     {label:'Auf Karte zeigen',fn:()=>{peekFaction(f,()=>{S.props.unshift(p);showProposals(done);});},keep:true},
     {label:p.k==='join'?'Fernbleiben':'Ablehnen',fn:()=>{demAnswer(p,false);showProposals(done);}},
@@ -431,7 +431,7 @@ function openDiplomacy(f,msg){
     acts+=d.emb2&&d.emb2.by===p?btn('unembargo','Embargo aufheben'):d.emb2&&d.emb2.by===f?`<p class="note badc">${esc(F.name)} hat ein Embargo gegen dich verhängt.</p>`:btn('embargo','Embargo verhängen · Beziehung −15, beendet den Handel','danger');
     acts+=btn('demand','Tribut fordern (15 Gold pro Runde)','',tried('demand')||!!d.trib||scenNoSubmit(f));
     if(!isHuman(f)){const cs=cedeCands(p,f);if(cs.length){acts+=`<h3 class="dsub">Gebiete kaufen</h3>`;for(const pi of cs){const v=provValue(pi);acts+=btn('buy:'+pi,`${esc(PROV_DEF[pi].name)} kaufen (${LVLN[lvlOf(pi)]}) · ${v} Gold`,'',tried('buy')||myGold<v);}}}
-    {const mu=mapsUnknown(p,f),mc=mapCost(f),cd=(d.mapT||-99)+15-S.turn;if(mu>0)acts+=btn('maps',cd>0?`Karten kaufen (wieder in ${cd} Runden)`:`Karten kaufen · ${mc} Gold · ${mu} unbekannte Provinzen`,'',cd>0||myGold<mc||relation(f,p)<-20);}
+    {const mu=mapsUnknown(p,f),mc=mapCost(f),cd=(d.mapT||-99)+15-S.turn;if(mu>0)acts+=btn('maps',cd>0?`Karten kaufen (wieder in ${cd} Runden)`:`Karten kaufen · ${mc} Gold · ${mu} unbekannte Orte`,'',cd>0||myGold<mc||relation(f,p)<-20);}
     if(d.vas===f){const cost=40*provsOf(f).length,since=S.turn-d.vasT,ok=since>=10&&rel>=25;acts+=`<p class="note">Vasall seit ${since} Runden, zahlt ${vassalTribute(f)} Gold Tribut pro Runde. Eingliedern geht nach 10 Runden bei Beziehung ab +25.</p>`+btn('integrate',`Friedlich eingliedern (${cost} Gold)`,'primary',!ok||myGold<cost);}
     else if(!d.vas&&d.st!=='war'&&(provsOf(f).length<=3||scenNoSubmit(f)))acts+=btn('vassal','Unterwerfung fordern','',tried('vassal')||scenNoSubmit(f));
     if(f==='rom'&&scenNoSubmit(f)&&S.scen&&S.scen.id==='hannibal')acts+='<p class="note">Rom beugt sich keinem Feind. Es verhandelt nur über Frieden.</p>';
@@ -461,7 +461,7 @@ function openDiplomacy(f,msg){
   <p class="note" style="margin-top:6px">Beziehung <b>${fmtNum(rel)}</b>:</p><div class="dmem">${parts.map(([l,v])=>{const m=memOf(d).find(x=>x.k===l),ag=m?S.turn-m.t:null;return`<span class="${v>=0.5?'pos':v<=-0.5?'neg':''}">${esc(l)} <b>${fmtNum(Math.round(v))}</b>${ag!=null?`<small>${ag<1?'diese Runde':`vor ${ag} R.`}</small>`:''}</span>`;}).join('')||'<span>neutral</span>'}</div>
   ${grollHtml(f)}${dipHouseHtml(f)}<p class="note">Glaube: <b>${esc(relName(facRel(f)))}</b> · Glaubenspolitik: ${esc(TOL[tolOf(f)].n)}${headTitle(f)?' · '+esc(headTitle(f)):''}${S.fac[f].hw&&S.fac[f].hw.until>S.turn?` · ${esc(hwName(facRel(f)))} gegen ${esc(FACTIONS[S.fac[f].hw.x].name)}`:''}${hbanned(f)?' · '+esc(HEADS[facRel(f)].ban):''}</p>
   <p class="note">Dein Ruf <b>${Math.round(trustOf(p))}</b> (${trustName(trustOf(p))}) · Ruf von ${esc(F.name)} <b>${Math.round(trustOf(f))}</b> (${trustName(trustOf(f))}). Wer Verträge bricht, bekommt schwerer Bündnisse, Pakte und Handel.</p>
-  <div class="stats" style="margin-top:10px"><div><span>Provinzen</span><b>${provsOf(f).length}</b></div><div><span>Heere</span><b>${S.armies.filter(a=>a.f===f).length}</b></div><div><span>Macht</span><b style="font-size:14px">${ratio>1.3?'Stärker':ratio<0.77?'Schwächer':'Ähnlich'}</b></div></div>
+  <div class="stats" style="margin-top:10px"><div><span>Orte</span><b>${provsOf(f).length}</b></div><div><span>Heere</span><b>${S.armies.filter(a=>a.f===f).length}</b></div><div><span>Macht</span><b style="font-size:14px">${ratio>1.3?'Stärker':ratio<0.77?'Schwächer':'Ähnlich'}</b></div></div>
   ${trib}${msg?`<p class="dmsg ${msg.ok?'ok':'no'}">${esc(msg.t)}</p>`:''}${d.st!=='war'?tradeInfoHtml(f):''}${dipMapHtml()}
   <div class="list" style="margin-top:12px">${acts}</div>`,[{label:'Zurück',fn:()=>openDipHub()},{label:'Auf der Karte',fn:()=>{setMapMode('dip');setDipView(f);const c=capitalOf(f);if(c!=null)focusProv(c,12);}},{label:'Schließen',cls:'primary'}]);
   $('#dialog').classList.add('wide');try{drawDipMap(f);}catch(e){console.warn(e);}

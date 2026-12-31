@@ -52,16 +52,16 @@ function pk2Bribe(sl){const me=S.player,ps=provsOf(sl);for(const pi of ps){const
   for(const a of S.armies)if(a.f===sl){a.f=me;a.id=S.nextId++;a.goal=null;a.fz=null;a.st=null;}
   try{UI.army=null;}catch(e){}const F=S.fac[sl];F.alive=false;for(const k in S.dip){const[a,b]=k.split('|');if(a===sl||b===sl)delete S.dip[k];}
   const L=pk1L();L.c=Math.max(0,(L.c||0)-ps.length);addMod(me,'order',-1,4,'Gerede über Bestechung');const R=pk2S().R[sl];if(R)R.end=S.turn;
-  try{refreshOwnership();syncTokens();}catch(e){}return`${ps.length} ${ps.length===1?'Provinz kehrt':'Provinzen kehren'} zurück.`;}
+  try{refreshOwnership();syncTokens();}catch(e){}return`${ps.length} ${ps.length===1?'Ort kehrt':'Orte kehren'} zurück.`;}
 function pk2Vassal(sl){const me=S.player;try{makePeace(me,sl);}catch(e){}makeVassal(me,sl);addMod(me,'order',-1,6,'Abtrünnige anerkannt');const R=pk2S().R[sl];if(R)R.vas=S.turn;return null;}
 // Entscheidung nach dem Abfall: zurückholen, als Vasall anerkennen, bestechen
 function pk2SecEv(sl){const X=S.fac[sl]&&S.fac[sl].pk2,R=pk2S().R[sl];if(!X||!alive(sl)||!atWar(S.player,sl))return null;const K=PK2_KIND[X.k]||PK2_KIND.umb,ps=provsOf(sl),nm=FACTIONS[sl].name,D=dynOf(sl);
   const lead={pret:`Der Gegenkönig ${D.ruler.n}`,gov:`Der abtrünnige Statthalter ${D.ruler.n}`,feld:`Der Feldherr ${D.ruler.n}`,umb:`${D.ruler.n}, der neue Herr von ${nm},`,fod:`Der Anführer der ${nm}, ${D.ruler.n},`,vm:`${D.ruler.n}, Fürst im ${nm},`}[X.k]||D.ruler.n;
   return{id:'pk2sec',img:(R&&R.img)||K.img,eb:K.eb,title:()=>`${nm} sagt sich los`,
-    text:()=>`${lead} hält ${ps.length} ${ps.length===1?'Provinz':'Provinzen'} (${ps.slice(0,4).map(pi=>PROV_DEF[pi].name).join(', ')}${ps.length>4?' …':''}) und hat ein eigenes Heer. Noch ist nichts entschieden. Wie antwortest du?`,
+    text:()=>`${lead} hält ${ps.length} ${ps.length===1?'Ort':'Orte'} (${ps.slice(0,4).map(pi=>PROV_DEF[pi].name).join(', ')}${ps.length>4?' …':''}) und hat ein eigenes Heer. Noch ist nichts entschieden. Wie antwortest du?`,
     opts:[{label:'Bestechen',cost:()=>pk2BribeCost(sl),desc:()=>'Die Anführer lenken gegen Gold ein: Das Land kehrt sofort zurück, ihr Heer tritt wieder in deinen Dienst. Zählt nicht mehr als Verlust. Ordnung −1 für 4 Runden',fx:()=>pk2Bribe(sl)},
       {label:'Als Vasall anerkennen',desc:()=>'Frieden. Das Land bleibt bei ihnen, zahlt aber Tribut und folgt dir in den Krieg. Eingliedern kannst du es später über die Diplomatie. Ordnung −1 für 6 Runden',fx:()=>pk2Vassal(sl)},
-      {label:'Zurückholen',desc:()=>'Krieg. Zurückeroberte Provinzen beruhigen sich sofort. Ist das Reich besiegt: Ordnung +2 für 6 Runden',fx:()=>{if(R)R.re=1;return null;}}]};}
+      {label:'Zurückholen',desc:()=>'Krieg. Zurückeroberte Orte beruhigen sich sofort. Ist das Reich besiegt: Ordnung +2 für 6 Runden',fx:()=>{if(R)R.re=1;return null;}}]};}
 function pk2Queue(x){pk2S().q.push(x);}
 {const _e=runEvents;runEvents=function(done){_e(()=>pk2RunQ(done));};}
 function pk2RunQ(done){const R=S&&S.pk2;if(!R||!R.q||!R.q.length||!alive(S.player)||S.mp){done();return;}const x=R.q.shift();let E=null,c={};
@@ -132,7 +132,7 @@ function fhHome(a){const cap=capitalOf(S.player);return cap!=null&&(a.p===cap||[
 function fhEinN(){const me=S.player;return S.armies.filter(a=>a.f===me&&a.units.length&&a.gen&&a.gen.ein!=null).length;}
 // Landgut: Provinz zahlt ihre Steuern an den Feldherrn, solange er dient
 function lgOk(pi,a){const P=S.prov[pi];if(!P||P.owner!==S.player||P.lgA==null)return false;const g=a&&a.id===P.lgA?a:getArmy(P.lgA);return!!(g&&g.f===S.player&&g.units.length&&g.gen&&g.gen.lg===pi);}
-function lgEnd(pi,a){const P=S.prov[pi];if(a&&a.gen&&a.gen.lg===pi)delete a.gen.lg;if(!P||P.lgA==null)return;const n=P.lgN;delete P.lgA;delete P.lgN;if(P.owner===S.player)addLog(`Das Landgut ${PROV_DEF[pi].name} fällt an die Krone zurück${n?` (${n} dient nicht mehr)`:''}. Die Provinz zahlt wieder Steuern.`,true,'info');}
+function lgEnd(pi,a){const P=S.prov[pi];if(a&&a.gen&&a.gen.lg===pi)delete a.gen.lg;if(!P||P.lgA==null)return;const n=P.lgN;delete P.lgA;delete P.lgN;if(P.owner===S.player)addLog(`Das Landgut ${PROV_DEF[pi].name} fällt an die Krone zurück${n?` (${n} dient nicht mehr)`:''}. Der Ort zahlt wieder Steuern.`,true,'info');}
 function lgRound(){if(!S||S.mp)return;for(let pi=0;pi<S.prov.length;pi++){const P=S.prov[pi];if(P.lgA!=null&&!lgOk(pi))lgEnd(pi);}}
 function lgPick(a){const me=S.player,cap=capitalOf(me),p0=PROV_DEF[a.p];return provsOf(me).filter(pi=>pi!==cap&&!isCapProv(pi)&&!S.prov[pi].mark&&!lgOk(pi)&&provIncome(pi)>0)
   .sort((x,y)=>Math.hypot(PROV_DEF[x].lon-p0.lon,PROV_DEF[x].lat-p0.lat)-Math.hypot(PROV_DEF[y].lon-p0.lon,PROV_DEF[y].lat-p0.lat))[0];}
@@ -141,13 +141,13 @@ function lgPick(a){const me=S.player,cap=capitalOf(me),p0=PROV_DEF[a.p];return p
 function fhCareOpts(a){const G=a.gen,me=S.player,id=a.id,cap=capitalOf(me),gcd=Math.max(0,(G.gcd||0)-S.turn),out=[];
   out.push({label:'Beschenken',cost:()=>fhGiftCost(a),dis:()=>gcd?`Wieder in ${gcd} ${gcd===1?'Runde':'Runden'}`:'',desc:()=>'Gold und Ehrengaben aus deiner Hand: Treue +10. Wieder möglich nach 4 Runden',
     fx:()=>{const g=getArmy(id);if(!g||!g.gen)return null;g.gen.loy=Math.min(100,g.gen.loy+10);g.gen.gcd=S.turn+4;return`${g.gen.n} nimmt dein Geschenk dankbar an (Treue +10).`;}});
-  if(G.lg!=null&&lgOk(G.lg,a))out.push({label:`Landgut ${PROV_DEF[G.lg].name}`,dis:()=>'Gehört ihm schon',desc:()=>'Er bezieht die Steuern dieser Provinz: Treue-Ziel +15, Ehrgeiz −0,3 je Runde',fx:()=>null});
-  else{const pi=lgPick(a);if(pi!=null){const inc=Math.round(provIncome(pi)*10)/10;out.push({label:`Landgut verleihen: ${PROV_DEF[pi].name}`,desc:()=>`Er erhält die Steuern von ${PROV_DEF[pi].name} (jetzt ${fmtNum(inc)} Gold je Runde), solange er dient. Treue-Ziel dauerhaft +15, Ehrgeiz −0,3 je Runde. Fällt zurück, wenn er stirbt, abgelöst wird oder die Provinz verloren geht`,
+  if(G.lg!=null&&lgOk(G.lg,a))out.push({label:`Landgut ${PROV_DEF[G.lg].name}`,dis:()=>'Gehört ihm schon',desc:()=>'Er bezieht die Steuern dieses Orts: Treue-Ziel +15, Ehrgeiz −0,3 je Runde',fx:()=>null});
+  else{const pi=lgPick(a);if(pi!=null){const inc=Math.round(provIncome(pi)*10)/10;out.push({label:`Landgut verleihen: ${PROV_DEF[pi].name}`,desc:()=>`Er erhält die Steuern von ${PROV_DEF[pi].name} (jetzt ${fmtNum(inc)} Gold je Runde), solange er dient. Treue-Ziel dauerhaft +15, Ehrgeiz −0,3 je Runde. Fällt zurück, wenn er stirbt, abgelöst wird oder der Ort verloren geht`,
     fx:()=>{const g=getArmy(id);if(!g||!g.gen||S.prov[pi].owner!==me||lgOk(pi))return null;S.prov[pi].lgA=g.id;S.prov[pi].lgN=g.gen.n;g.gen.lg=pi;g.gen.lgT=S.turn;try{chronAdd('hist',`${g.gen.n} erhält ${PROV_DEF[pi].name} als Landgut`);}catch(e){}return`${g.gen.n} erhält ${PROV_DEF[pi].name} als Landgut.`;}});}}
   if(cap!=null&&!fhHome(a)){const R=reachMap(a,30),L=R.get(cap),sg=a.st==='belagern'||a.boat;out.push({label:'Heimholen',dis:()=>sg?'Das Heer ist gebunden':!L?'Kein Weg zur Hauptstadt':'',desc:()=>`${a.name} marschiert zur Hauptstadt${L?` (Ankunft ${turnsTxt(L.t)})`:''}. In oder neben ${PROV_DEF[cap].name} erholt sich seine Treue doppelt so schnell`,
     fx:()=>{const g=getArmy(id);if(!g)return null;fhHomeGo(g);return null;}});}
   else if(cap!=null)out.push({label:'Daheim',dis:()=>'Er steht schon bei der Hauptstadt',desc:()=>'Hier erholt sich seine Treue doppelt so schnell',fx:()=>null});
-  if(S.fac[me].dyn&&!G.fam&&G.ein==null)out.push({label:'Einheirat in deine Familie',cls:'warnopt',cost:()=>fhEinCost(a),desc:()=>'Treue +25 und dauerhaft hoch (Ziel +20), Ehrgeiz −25, er putscht nicht mehr. Achtung: Er wird Thronanwärter. Solange er ein Heer führt, wird ein Thronstreit nach einem Herrscherwechsel wahrscheinlicher (×1,25 und +5 Prozentpunkte), ein Gegenkönig nimmt eine Provinz mehr mit',
+  if(S.fac[me].dyn&&!G.fam&&G.ein==null)out.push({label:'Einheirat in deine Familie',cls:'warnopt',cost:()=>fhEinCost(a),desc:()=>'Treue +25 und dauerhaft hoch (Ziel +20), Ehrgeiz −25, er putscht nicht mehr. Achtung: Er wird Thronanwärter. Solange er ein Heer führt, wird ein Thronstreit nach einem Herrscherwechsel wahrscheinlicher (×1,25 und +5 Prozentpunkte), ein Gegenkönig nimmt einen Ort mehr mit',
     fx:()=>{const g=getArmy(id);if(!g||!g.gen)return null;fhEinDo(g);return`${g.gen.n} heiratet in dein Haus ein.`;}});
   return out;}
 function fhEinDo(g){const G=g.gen,me=S.player;G.fam='ein';G.ein=S.turn;G.loy=Math.min(100,G.loy+25);G.amb=Math.max(0,(G.amb||0)-25);G.pw=null;G.pcd=S.turn+10;
@@ -164,13 +164,13 @@ function fhActs(a){const G=a.gen,me=S.player,gold=S.fac[me].gold,gc=fhGiftCost(a
   return`<div class="pk2acts">${b.join('')}</div>`;}
 function fhAct(k,aid){const a=getArmy(aid);if(!fhOk(a)){toast('Dieses Heer gibt es nicht mehr.');return;}const G=fhMig(a.gen),me=S.player,F=S.fac[me];
   if(k==='fhg'){const c=fhGiftCost(a);if((G.gcd||0)>S.turn||F.gold<c)return;F.gold-=c;G.loy=Math.min(100,G.loy+10);G.gcd=S.turn+4;toast(`${G.n}: Treue +10`);}
-  else if(k==='fhl'){const o=fhCareOpts(a).find(x=>/^Landgut verleihen/.test(x.label));if(!o){toast('Keine Provinz frei für ein Landgut.');return;}const m=o.fx();if(m)toast(m);}
+  else if(k==='fhl'){const o=fhCareOpts(a).find(x=>/^Landgut verleihen/.test(x.label));if(!o){toast('Kein Ort frei für ein Landgut.');return;}const m=o.fx();if(m)toast(m);}
   else if(k==='fhh'){fhHomeGo(a);}
   else if(k==='fhe'){fhEinOpen(a);return;}
   try{refresh();}catch(e){}}
 function fhEinOpen(a){const G=a.gen,me=S.player,c=fhEinCost(a);let h='';try{h=dynOf(me).house||'';}catch(e){}
   showModal(`${heroHtml('ev_heirat',S.turn+'_'+a.id,true)}<p class="eyebrow">Herrscherhaus · Scheideweg</p><h2>${esc(G.n)} heiratet ein</h2><p>Eine Tochter ${h?'aus dem Haus der '+esc(h):'deines Hauses'} wird ihm angetraut. Aus dem gefährlichen Feldherrn wird ein Mann der Familie.</p>
-  <p class="note"><b>Bringt:</b> Treue +25 und dauerhaft hoch (Ziel +20), Ehrgeiz −25. Er putscht nicht mehr.<br><b>Kostet:</b> ${c} Gold. Er wird Thronanwärter: Solange er ein Heer führt, wird ein Thronstreit nach einem Herrscherwechsel wahrscheinlicher (×1,25 und +5 Prozentpunkte), und ein Gegenkönig nimmt eine Provinz mehr mit. Das lässt sich nicht rückgängig machen.</p>`,
+  <p class="note"><b>Bringt:</b> Treue +25 und dauerhaft hoch (Ziel +20), Ehrgeiz −25. Er putscht nicht mehr.<br><b>Kostet:</b> ${c} Gold. Er wird Thronanwärter: Solange er ein Heer führt, wird ein Thronstreit nach einem Herrscherwechsel wahrscheinlicher (×1,25 und +5 Prozentpunkte), und ein Gegenkönig nimmt einen Ort mehr mit. Das lässt sich nicht rückgängig machen.</p>`,
   [{label:'Abbrechen'},{label:`Einheiraten · ${c} Gold`,cls:'primary',fn:()=>{const g=getArmy(a.id);if(!g||!g.gen||S.fac[me].gold<c)return;S.fac[me].gold-=c;fhEinDo(g);try{refresh();}catch(e){}}}]);
   if(S.fac[me].gold<c){const b=[...document.querySelectorAll('#dialog .actions .btn')].pop();if(b){b.disabled=true;b.textContent='Zu wenig Gold';}}}
 // Thronanwärter durch Einheirat und Schwerpunkt der Epoche (Mittelalter): Thronstreit wahrscheinlicher
@@ -193,15 +193,15 @@ function pk2DynRevolt(f,k){const me=S.player,own=provsOf(f),cap=capitalOf(f),pl=
   const sl=pk2Realm(f,ps,{name:`Gegenkönig ${k.n}`,ruler:k.n,k:'pret',house:D.house,units:clamp(Math.round(ps.length*1.2)+1,3,9),img:'ev_thron'});if(!sl)return null;
   D.kin=(D.kin||[]).filter(x=>x!==k);if(k.job)dynFreeJob(f,k);addMod(f,'order',-2,8,'Thronstreit');D.pret={n:k.n,ps,t:S.turn};
   if(pl){pk2Lose(ps.length);addLog(`Thronstreit: ${k.n} lässt sich zum Gegenkönig ausrufen. ${ps.map(pi=>PROV_DEF[pi].name).join(', ')} ${ps.length>1?'sagen sich los':'sagt sich los'} und ${ps.length>1?'bilden':'bildet'} mit eigenem Heer ein Gegenreich.`,true,'bad');try{chronAdd('lost',`Thronstreit: ${k.n} ruft sich zum Gegenkönig aus`);}catch(e){}pk2Queue({k:'sec',sl});}
-  else if(knows(f))addLog(`In ${FACTIONS[f].name} ruft sich ${k.n} zum Gegenkönig aus. ${ps.length} Provinzen bilden ein eigenes Reich.`,false);
+  else if(knows(f))addLog(`In ${FACTIONS[f].name} ruft sich ${k.n} zum Gegenkönig aus. ${ps.length} Orte bilden ein eigenes Reich.`,false);
   return ps;}
 {const _d=dynRevolt;dynRevolt=function(f,k){try{const r=pk2DynRevolt(f,k);if(r)return r;}catch(e){console.warn('Thronstreit',e);}return _d(f,k);};}
-try{THRON_EV.opts[2].desc=()=>{const f=S.player,n=pk2F()?Math.min(pk2ThronN(f),Math.max(0,pk2Room())):Math.min(3,Math.max(1,Math.round(provsOf(f).length*0.12)));return`Halb und halb: Er flieht ins Ausland (Kriegsgrund gegen dich), oder ${n>1?`bis zu ${n} ferne Provinzen erheben sich`:'eine ferne Provinz erhebt sich'} für ihn${pk2F()?' als eigenes Reich mit Heer':''}`;};}catch(e){}
+try{THRON_EV.opts[2].desc=()=>{const f=S.player,n=pk2F()?Math.min(pk2ThronN(f),Math.max(0,pk2Room())):Math.min(3,Math.max(1,Math.round(provsOf(f).length*0.12)));return`Halb und halb: Er flieht ins Ausland (Kriegsgrund gegen dich), oder ${n>1?`bis zu ${n} ferne Orte erheben sich`:'ein ferner Ort erhebt sich'} für ihn${pk2F()?' als eigenes Reich mit Heer':''}`;};}catch(e){}
 // Vorwarnung: alter oder schwacher Herrscher und ein Verwandter mit Anspruch
 function pk2ThronRisk(){const me=S.player,D=dynOf(me);if(!D||!pk2F())return null;const x=dynRival(me);if(!x)return null;const R=D.ruler;if(!(R.age>=55||deathRisk(R)>=0.04||D.regent))return null;return x.k;}
 function pk2ThronOpen(){const me=S.player,k=pk2ThronRisk();if(!k){toast('Kein Thronstreit in Sicht.');return;}try{RATV.say('rat_kanzler_thronstreit_warnung',{cd:8});}catch(e){}// v198
   const D=dynOf(me),c=pk2Gold(120),reg=fhRegion(),n=Math.min(pk2ThronN(me),pk2Room());
-  showModal(`${heroHtml('ev_thronwarnung',S.turn,true)}<p class="eyebrow">Herrscherhaus · Vorwarnung</p><h2>${esc(k.n)} wartet auf seine Stunde</h2><p>${esc(D.ruler.n)} ist ${D.ruler.age} Jahre alt. ${esc(k.n)}${k.rel?' ('+esc(k.rel)+')':''} gilt vielen als der fähigere Mann. Stirbt der Herrscher, ruft er sich vielleicht zum Gegenkönig aus${n>0?` und nimmt bis zu ${n} ferne Provinzen mit`:''}.</p>
+  showModal(`${heroHtml('ev_thronwarnung',S.turn,true)}<p class="eyebrow">Herrscherhaus · Vorwarnung</p><h2>${esc(k.n)} wartet auf seine Stunde</h2><p>${esc(D.ruler.n)} ist ${D.ruler.age} Jahre alt. ${esc(k.n)}${k.rel?' ('+esc(k.rel)+')':''} gilt vielen als der fähigere Mann. Stirbt der Herrscher, ruft er sich vielleicht zum Gegenkönig aus${n>0?` und nimmt bis zu ${n} ferne Orte mit`:''}.</p>
   <div class="list" style="margin-top:12px"><button class="rcard evopt" data-pk2="thr:buy"${S.fac[me].gold>=c?'':' disabled'}><b>Den Anspruch abkaufen</b><small>Er verzichtet und bleibt treu · ${c} Gold</small></button>${reg?`<button class="rcard evopt" data-pk2="thr:gov:${reg}"><b>Ihm ${esc(REG[reg].name)} anvertrauen</b><small>Als Statthalter bleibt er treu, solange er das Amt hat · kostenlos</small></button>`:''}</div>`,[{label:'Später'}]);}
 function pk2ThronDo(a,reg){const me=S.player,k=pk2ThronRisk();if(!k)return;const D=dynOf(me);
   if(a==='buy'){const c=pk2Gold(120);if(S.fac[me].gold<c)return;S.fac[me].gold-=c;k.loyal=1;addLog(`${k.n} verzichtet gegen Gold und Land auf seinen Anspruch.`,true,'good');}
@@ -209,10 +209,10 @@ function pk2ThronDo(a,reg){const me=S.player,k=pk2ThronRisk();if(!k)return;const
 
 /* --- Säule 2b: Statthalter nimmt seine Region als eigenes Reich mit --- */
 function pk2GovRevolt(f,reg,G,own,cap){if(f!==S.player||!pk2F())return false;const room=pk2Room(),nm=REG[reg].name;
-  if(room<1){addLog(`Statthalter ${G.n} sagt sich los, doch niemand folgt ihm. Er flieht mit der Regionskasse von ${nm}.`,true,'bad');return true;}
+  if(room<1){addLog(`Statthalter ${G.n} sagt sich los, doch niemand folgt ihm. Er flieht mit der Provinzkasse von ${nm}.`,true,'bad');return true;}
   const ok=pk2FreeOk(f),L=own.filter(ok);if(!L.length)return false;const ps=pk2Cluster(f,L[0],Math.min(room,L.length),ok);
   const sl=pk2Realm(f,ps,{name:nm,ruler:G.n,k:'gov',units:clamp(2+ps.length,3,8)});if(!sl)return false;
-  S.fac[sl].gold+=Math.round(G.pot||0);pk2Lose(ps.length);addLog(`Statthalter ${G.n} sagt sich los: ${nm} ist jetzt ein eigenes Reich mit Heer (${ps.length} ${ps.length===1?'Provinz':'Provinzen'}).`,true,'bad');pk2Queue({k:'sec',sl});return true;}
+  S.fac[sl].gold+=Math.round(G.pot||0);pk2Lose(ps.length);addLog(`Statthalter ${G.n} sagt sich los: ${nm} ist jetzt ein eigenes Reich mit Heer (${ps.length} ${ps.length===1?'Ort':'Orte'}).`,true,'bad');pk2Queue({k:'sec',sl});return true;}
 
 /* --- Säule 2c: Umbruchsprüfung beim Epochenwechsel, 5 Runden Vorlauf --- */
 function pk2UmbRegs(){const me=S.player,cap=capitalOf(me),cr=cap!=null?PROV_DEF[cap].reg:null,by={};for(const pi of provsOf(me)){const r=PROV_DEF[pi].reg;if(!REG[r]||r===cr||govOf(me,r))continue;(by[r]=by[r]||[]).push(pi);}
@@ -221,8 +221,8 @@ function pk2UmbNear(){if(ep()>=EPOCHS.length-1||scenNoEpoch())return false;const
 function pk2UmbRound(){if(!pk2F()||!alive(S.player))return;const R=pk2S();let U=R.umb;
   if(U&&U.due!=null&&!U.done&&S.turn>=U.due){pk2UmbCheck();return;}
   if((!U||U.e!==ep())&&pk2UmbNear()){U=R.umb={e:ep(),t:S.turn};const L=pk2UmbRegs();U.n0=L.length;
-    if(L.length){addLog(`⚠ Die Zeitenwende naht: Mit dem neuen Zeitalter geraten ${L.length===1?'eine Region':L.length+' Regionen'} ohne Statthalter ins Wanken (${L.slice(0,4).map(x=>REG[x.reg].name).join(', ')}). Wo die Ordnung dann unter 2 liegt, kann das Land abfallen. Die Prüfung kommt frühestens in 5 Runden.`,true,'bad');try{toast('⚠ Die Zeitenwende naht');}catch(e){}}
-    else addLog('Die Zeitenwende naht. Alle Regionen deines Reichs sind gefestigt: Statthalter oder Ordnung ab 2.',true,'good');}}
+    if(L.length){addLog(`⚠ Die Zeitenwende naht: Mit dem neuen Zeitalter geraten ${L.length===1?'eine Provinz':L.length+' Provinzen'} ohne Statthalter ins Wanken (${L.slice(0,4).map(x=>REG[x.reg].name).join(', ')}). Wo die Ordnung dann unter 2 liegt, kann das Land abfallen. Die Prüfung kommt frühestens in 5 Runden.`,true,'bad');try{toast('⚠ Die Zeitenwende naht');}catch(e){}}
+    else addLog('Die Zeitenwende naht. Alle Provinzen deines Reichs sind gefestigt: Statthalter oder Ordnung ab 2.',true,'good');}}
 function pk2UmbCheck(){const R=pk2S(),U=R.umb;if(!U)return;U.done=true;U.due=null;const me=S.player,k=pk2F(),L=pk2UmbRegs(),gone=[],held=[];if(!k)return;
   for(const x of L){if(gone.length>=2){held.push(x.reg);continue;}const p=clamp(0.2+0.1*(2-x.o),0.2,0.6)*k,room=pk2Room();if(room<2||Math.random()>=p){held.push(x.reg);continue;}
     const ok=pk2FreeOk(me),own=REG[x.reg].provs.filter(pi=>S.prov[pi].owner===me&&ok(pi));if(own.length<1){held.push(x.reg);continue;}
@@ -232,8 +232,8 @@ function pk2UmbCheck(){const R=pk2S(),U=R.umb;if(!U)return;U.done=true;U.due=nul
   else if(L.length)addLog(`Die Zeitenwende ist überstanden: ${L.map(x=>REG[x.reg].name).slice(0,4).join(', ')} ${L.length>1?'haben':'hat'} gewankt, aber standgehalten.`,true,'good');}
 {const _d=doEpoch;doEpoch=function(){_d.apply(this,arguments);try{const U=S.pk2&&S.pk2.umb;if(U&&!U.done&&U.e===ep()-1&&pk2F()){if(S.turn-U.t>=5)pk2UmbCheck();else U.due=U.t+5;}}catch(e){console.warn('Zeitenwende',e);}};}
 function pk2UmbOpen(){const U=S.pk2&&S.pk2.umb,L=pk2UmbRegs(),left=U&&U.due!=null?Math.max(0,U.due-S.turn):U?Math.max(0,U.t+5-S.turn):5;
-  showModal(`${heroHtml('ev_zeitenwende',S.turn,true)}<p class="eyebrow">Die Zeitenwende naht</p><h2>${L.length?`${L.length===1?'Eine Region wankt':L.length+' Regionen wanken'}`:'Das Reich steht fest'}</h2><p>Mit dem neuen Zeitalter ordnet sich die Welt neu. Regionen ohne Statthalter, deren Ordnung unter 2 liegt, können dann abfallen (höchstens zwei). ${left?`Frühestens in ${left} ${left===1?'Runde':'Runden'}.`:'Die Prüfung folgt mit dem Wechsel.'}</p>
-  ${L.length?`<div class="list" style="margin-top:10px">${L.map(x=>`<button class="rcard evopt" data-pk2="reg:${x.reg}"><b>${esc(REG[x.reg].name)}</b><small>${x.n} Provinzen · Ordnung ${fmtNum(x.o)} · Gefahr ${Math.round(clamp(0.2+0.1*(2-x.o),0.2,0.6)*pk2F()*100)} %</small></button>`).join('')}</div><p class="note">Was hilft: einen Statthalter einsetzen oder die Ordnung auf 2 heben (Feste, Truppen in den Städten, Garnisonen).</p>`:''}`,[{label:'Schließen',cls:'primary'}]);}
+  showModal(`${heroHtml('ev_zeitenwende',S.turn,true)}<p class="eyebrow">Die Zeitenwende naht</p><h2>${L.length?`${L.length===1?'Eine Provinz wankt':L.length+' Provinzen wanken'}`:'Das Reich steht fest'}</h2><p>Mit dem neuen Zeitalter ordnet sich die Welt neu. Provinzen ohne Statthalter, deren Ordnung unter 2 liegt, können dann abfallen (höchstens zwei). ${left?`Frühestens in ${left} ${left===1?'Runde':'Runden'}.`:'Die Prüfung folgt mit dem Wechsel.'}</p>
+  ${L.length?`<div class="list" style="margin-top:10px">${L.map(x=>`<button class="rcard evopt" data-pk2="reg:${x.reg}"><b>${esc(REG[x.reg].name)}</b><small>${x.n} Orte · Ordnung ${fmtNum(x.o)} · Gefahr ${Math.round(clamp(0.2+0.1*(2-x.o),0.2,0.6)*pk2F()*100)} %</small></button>`).join('')}</div><p class="note">Was hilft: einen Statthalter einsetzen oder die Ordnung auf 2 heben (Feste, Truppen in den Städten, Garnisonen).</p>`:''}`,[{label:'Schließen',cls:'primary'}]);}
 
 /* --- E: Grenzmarken und Föderaten --- */
 const MARK_N=['Grenzsiedler','Föderaten','Grenzmark','Militärgrenze','Kosakenheer'];
@@ -246,14 +246,14 @@ function markCost(){return pk2Gold(60);}
 function markPay(){return pk2Gold(5);}
 function markCan(pi){const P=S.prov[pi],me=S.player;if(!S||S.mp||S.scen||P.owner!==me||P.mark)return{ok:false};if(pi===capitalOf(me)||isCapProv(pi))return{ok:false};
   if(![...ADJ[pi]].some(n=>{const o=S.prov[n].owner;return o!==me&&o!=='frei'&&isAct(n)&&!isAlly(me,o)&&lordOf(o)!==me;})&&![...ADJ[pi]].some(n=>S.prov[n].owner==='frei'&&isAct(n)))return{ok:false};
-  if(marksOf(me).length>=markMax(me))return{ok:false,why:`Höchstens ${markMax(me)} ${markMax(me)===1?'Grenzmark':'Grenzmarken'} (eine weitere je 20 Provinzen)`};return{ok:true};}
+  if(marksOf(me).length>=markMax(me))return{ok:false,why:`Höchstens ${markMax(me)} ${markMax(me)===1?'Grenzmark':'Grenzmarken'} (eine weitere je 20 Orte)`};return{ok:true};}
 function markRoles(){const e=ep();return e>=2?['cav','cav','spear','missile']:['cav','spear','missile','sword'];}
 function markArmy(pi,M){const a=createArmy(S.prov[pi].owner,pi,markRoles(),1);a.levy=1e9;a.fod=pi;a.name=M.n;M.aid=a.id;M.w0=0;return a;}
 function markMake(pi,folk,free){const me=S.player,P=S.prov[pi];if(!free){const c=markCost();if(S.fac[me].gold<c)return false;S.fac[me].gold-=c;}
   const M=P.mark={n:folk||markFolk(),t:S.turn,loy:65,pay:0};MARK_C.t=-1;markArmy(pi,M);P.unrest=Math.min(8,(P.unrest||0)+1);
-  addLog(`Die ${M.n} siedeln in ${PROV_DEF[pi].name} als ${MARK_N[ep()]}. Ihr Heer steht ohne Sold bereit, die Provinz zahlt keine Steuern.`,true,'good');try{chronAdd('hist',`${M.n}: ${MARK_N[ep()]} in ${PROV_DEF[pi].name}`);}catch(e){}return true;}
+  addLog(`Die ${M.n} siedeln in ${PROV_DEF[pi].name} als ${MARK_N[ep()]}. Ihr Heer steht ohne Sold bereit, der Ort zahlt keine Steuern.`,true,'good');try{chronAdd('hist',`${M.n}: ${MARK_N[ep()]} in ${PROV_DEF[pi].name}`);}catch(e){}return true;}
 function markIntegrate(pi){const me=S.player,P=S.prov[pi],M=P.mark;if(!M)return;const c=pk2Gold(80);if(S.fac[me].gold<c)return;S.fac[me].gold-=c;const a=getArmy(M.aid);if(a){a.levy=null;a.fod=null;}delete P.mark;P.unrest=Math.min(8,(P.unrest||0)+2);MARK_C.t=-1;
-  addLog(`Die ${M.n} in ${PROV_DEF[pi].name} werden eingegliedert: Die Provinz zahlt wieder Steuern, ihr Heer bekommt Sold.`,true,'info');}
+  addLog(`Die ${M.n} in ${PROV_DEF[pi].name} werden eingegliedert: Der Ort zahlt wieder Steuern, ihr Heer bekommt Sold.`,true,'info');}
 function markRound(){const me=S.player;if(!S||S.mp||S.scen||!alive(me))return;const F=S.fac[me],k=pk2F();
   for(let pi=0;pi<S.prov.length;pi++){const P=S.prov[pi],M=P.mark;if(!M)continue;if(P.owner!==me){const a=getArmy(M.aid);if(a&&a.f===me){a.levy=null;a.fod=null;}delete P.mark;continue;}
     let a=getArmy(M.aid);if(a&&(a.f!==me||!a.units.length))a=null;let paid=false;if(M.pay){const c=markPay();if(F.gold>=c){F.gold-=c;paid=true;}}
@@ -276,14 +276,14 @@ function markHtml(pi){const P=S.prov[pi],me=S.player;if(!S||P.owner!==me||S.mp||
     <div class="pk2line${M.w!=null?' bad':''}"><span>Treue</span>${govBar(M.loy)}<b class="num">${Math.round(M.loy)}</b><em>${M.w!=null?'Aufstand droht':M.loy<30?'murren':M.loy<50?'abwartend':'treu'}</em></div>
     <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px"><button class="btn" data-pk2="mkpay:${pi}">${M.pay?'Jahrgeld einstellen':`Jahrgeld zahlen · ${c} Gold je Runde`}</button><button class="btn" data-pk2="mkint:${pi}"${S.fac[me].gold>=pk2Gold(80)?'':' disabled'}>Eingliedern · ${pk2Gold(80)} Gold</button></div></div></div>`;}
   if(!markCan(pi).ok)return'';
-  return`<div class="pk2card slim"><div><span class="eyebrow">Grenzprovinz</span><small>Hier können ${MARK_N[ep()]} siedeln: Heer ohne Sold, dafür keine Steuern.</small></div><button class="btn" data-pk2="mk:${pi}">Ansehen</button></div>`;}
+  return`<div class="pk2card slim"><div><span class="eyebrow">Grenzort</span><small>Hier können ${MARK_N[ep()]} siedeln: Heer ohne Sold, dafür keine Steuern.</small></div><button class="btn" data-pk2="mk:${pi}">Ansehen</button></div>`;}
 function markOpen(pi){const ok=markCan(pi);if(!ok.ok){toast(ok.why||'Hier ist keine Grenzmark möglich.');return;}const folk=markFolk(),c=markCost(),me=S.player;
   showModal(`${heroHtml('ev_grenzmark',pi,true)}<p class="eyebrow">${MARK_N[ep()]}</p><h2>Die ${esc(folk)} in ${esc(PROV_DEF[pi].name)}</h2><p>Ein Grenzvolk bietet an, ${esc(PROV_DEF[pi].name)} für dich zu halten. Es lebt nach eigenem Recht und kämpft für dich, solange du es ehrst.</p>
-  <p class="note"><b>Bringt:</b> sofort ein Heer aus vier Einheiten ohne Sold, das nach Verlusten neu entsteht. Die Provinz zählt nicht zur Verwaltungsgrenze.<br><b>Kostet:</b> ${c} Gold und alle Steuern der Provinz. Fällt ihre Treue (Jahrgeld und Siege halten sie), erheben sie sich.</p>`,[{label:'Abbrechen'},{label:`Ansiedeln · ${c} Gold`,cls:'primary',fn:()=>{if(markMake(pi,folk))try{refresh();}catch(e){}}}]);
+  <p class="note"><b>Bringt:</b> sofort ein Heer aus vier Einheiten ohne Sold, das nach Verlusten neu entsteht. Der Ort zählt nicht zur Verwaltungsgrenze.<br><b>Kostet:</b> ${c} Gold und alle Steuern des Orts. Fällt ihre Treue (Jahrgeld und Siege halten sie), erheben sie sich.</p>`,[{label:'Abbrechen'},{label:`Ansiedeln · ${c} Gold`,cls:'primary',fn:()=>{if(markMake(pi,folk))try{refresh();}catch(e){}}}]);
   if(S.fac[me].gold<c){const b=[...document.querySelectorAll('#dialog .actions .btn')].pop();if(b){b.disabled=true;b.textContent='Zu wenig Gold';}}}
 {const _i=integHtml;integHtml=function(pi){let h=_i(pi);try{h+=markHtml(pi);}catch(e){console.warn('Grenzmark',e);}return h;};}
 {const _m=migEvents;migEvents=function(f){const L=_m(f);try{if(f===S.player&&!S.scen&&!S.mp)for(const x of L){const pi=x.ctx&&x.ctx.pi;if(pi==null||!markCan(pi).ok)continue;const folk=(x.E.title()||'').replace(/^Die (.+) bitten um Land$/,'$1');
-  x.E.opts.splice(1,0,{label:'Als Grenzmark ansiedeln',desc:()=>'Kein Gold: Sie halten die Grenze mit vier Einheiten ohne Sold, die Provinz zahlt aber keine Steuern mehr. Ohne Jahrgeld und Siege sinkt ihre Treue',fx:ff=>{markMake(pi,folk,true);return null;}});}}catch(e){console.warn('Grenzmark',e);}return L;};}
+  x.E.opts.splice(1,0,{label:'Als Grenzmark ansiedeln',desc:()=>'Kein Gold: Sie halten die Grenze mit vier Einheiten ohne Sold, der Ort zahlt aber keine Steuern mehr. Ohne Jahrgeld und Siege sinkt ihre Treue',fx:ff=>{markMake(pi,folk,true);return null;}});}}catch(e){console.warn('Grenzmark',e);}return L;};}
 
 /* --- Rundenablauf, Hinweise, Knöpfe --- */
 function pk2Round(){const me=S.player;if(!S||S.mp||!alive(me))return;const R=pk2S();

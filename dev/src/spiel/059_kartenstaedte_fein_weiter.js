@@ -32,8 +32,8 @@ function frame(t){
   try{KF.zeichnen(t);}catch(e){}
   {const c0=performance.now();KNB.zeichne(scene,camera,true);try{FPSMON.tick(performance.now(),performance.now()-c0);}catch(e){}}
   try{placeRealmLabels();}catch(e){}
-  const showNames=CAM.d<15;
-  PLAB.forEach((el,i)=>{if(!isAct(i)||!isKnown(i)||(!showNames&&!PROV_DEF[i].cap)){el.style.visibility='hidden';return;}const c=CAP[i];placeEl(el,c.x,c.hd+(PROV_DEF[i].cap?0.75:0.6),c.z);});
+  const showNames=CAM.d<KARTE_FERN;
+  PLAB.forEach((el,i)=>{const m=PMARK[i]|0;if(!isAct(i)||!isKnown(i)||(!showNames&&!m)){el.style.visibility='hidden';return;}el.classList.toggle('nur',!showNames&&m===1);const c=CAP[i];placeEl(el,c.x,c.hd+(m===2?0.75:0.6),c.z);});
   for(const T of TOWNL){if(!showNames||CAM.d>11||PCENTER[T.pi].th!==CAM.th){T.el.style.visibility='hidden';continue;}placeEl(T.el,T.x,T.y,T.z);}
   placeChips();
   for(const t2 of FLT.values()){if(!t2.g.visible)continue;const p=t2.g.position;placeEl(t2.chip,p.x,p.y+0.75,p.z);}
@@ -192,7 +192,7 @@ function updateTitles(quiet){if(!S)return;if(!S.titles)S.titles={r:{},k:{}};cons
   S.rk={};
   if(!quiet)for(const[t,f,X]of ev){const mine=f===me,nem=f===nemF();if(!mine&&!(nem||knows(f)))continue;
     const nm=FACTIONS[f].name;let txt;
-    if(mine)txt=t==='gr'?`Du bist jetzt ${rankName(me,1)} von ${X.name}: Steuern +8 % und Ordnung +0,5 in der Region.`:t==='lr'?`Du verlierst den Titel ${rankName(me,1)} von ${X.name}.`:t==='gk'?`Du trägst jetzt die Krone von ${kName(X)}: Ordnung +1 im ganzen Königreich.`:`Du verlierst die Krone von ${kName(X)}.`;
+    if(mine)txt=t==='gr'?`Du bist jetzt ${rankName(me,1)} von ${X.name}: Steuern +8 % und Ordnung +0,5 in der Provinz.`:t==='lr'?`Du verlierst den Titel ${rankName(me,1)} von ${X.name}.`:t==='gk'?`Du trägst jetzt die Krone von ${kName(X)}: Ordnung +1 im ganzen Königreich.`:`Du verlierst die Krone von ${kName(X)}.`;
     else txt=t==='gr'?`${nm} beansprucht ${X.name}.`:t==='lr'?`${nm} verliert den Anspruch auf ${X.name}.`:t==='gk'?`${nm} erhebt sich zum Königreich ${kName(X)}.`:`${nm} verliert die Krone von ${kName(X)}.`;
     addLog(txt,mine||nem,mine?(t[0]==='g'?'good':'bad'):nem&&t[0]==='g'?'bad':'info');if(mine)toast(txt);}
   const r1=facRank(me);if(!quiet&&r0!=null&&r1!==r0)S.rankNews={from:r0,to:r1};}
@@ -207,8 +207,8 @@ function titlesHtml(){const f=S.player,r=facRank(f),t=titlesOf(f),cap=armyCap(f)
     const prov=rs.reduce((s,x)=>s+regActive(REG[x]).filter(i=>S.prov[i].owner===f).length,0);if(!prov&&holder!==f)continue;
     rows.push({sc:(holder===f?10:0)+mineR*2+prov/10,html:`<div class="${holder===f?'full':''}"><span>${holder===f?'♛ ':''}${esc(kName(K))}${holder&&holder!==f?` <small class="muted">· Krone: ${esc(FACTIONS[holder].name)}</small>`:''}</span><span class="pbar"><i style="width:${Math.round(Math.min(1,mineR/kNeed(K))*100)}%"></i></span><b class="num">${mineR}/${kNeed(K)}</b></div>`});}
   rows.sort((a,b)=>b.sc-a.sc);
-  if(rows.length)h+=`<div class="reglist">${rows.slice(0,6).map(x=>x.html).join('')}</div><details class="mehr"><summary>So steigst du auf</summary><p class="note">Zahl = gehaltene Herzogtümer von den nötigen für die Krone. Ein Herzogtum erhältst du ab 60 % der Provinzen einer Region.</p>`;
-  h+=`${rows.length?'':'<details class="mehr"><summary>So steigst du auf</summary>'}<p class="note"><b>Aufstieg:</b> ${rankName(f,1)}: eine Region zu 60 % halten → +1 Heer. ${rankName(f,2)}: Mehrheit der Herzogtümer eines Königreichs → +2 Heere, Amt Diplomat. ${rankName(f,3)}: zwei Kronen (oder eine Krone und sechs Herzogtümer) → +4 Heere, Amt Heermeister, Steuern +5 %. Dazu kommt je sechs Provinzen ein weiteres Heer.</p></details>`;
+  if(rows.length)h+=`<div class="reglist">${rows.slice(0,6).map(x=>x.html).join('')}</div><details class="mehr"><summary>So steigst du auf</summary><p class="note">Zahl = gehaltene Herzogtümer von den nötigen für die Krone. Ein Herzogtum erhältst du ab 60 % der Orte einer Provinz.</p>`;
+  h+=`${rows.length?'':'<details class="mehr"><summary>So steigst du auf</summary>'}<p class="note"><b>Aufstieg:</b> ${rankName(f,1)}: eine Provinz zu 60 % halten → +1 Heer. ${rankName(f,2)}: Mehrheit der Herzogtümer eines Königreichs → +2 Heere, Amt Diplomat. ${rankName(f,3)}: zwei Kronen (oder eine Krone und sechs Herzogtümer) → +4 Heere, Amt Heermeister, Steuern +5 %. Dazu kommt je sechs Orte ein weiteres Heer.</p></details>`;
   return h;}
 function showRankNews(cb){const N=S.rankNews;if(!N){cb&&cb();return;}S.rankNews=null;const f=S.player,up=N.to>N.from;
   showModal(`<div class="rankup ${up?'up':'down'}"><span class="rkcrown big">${RANK_ICO[N.to]}</span><h2>${up?'Aufstieg':'Abstieg'}: ${esc(mainTitle(f))}</h2>

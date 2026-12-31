@@ -107,7 +107,7 @@ function rszKarten(){
 function rszRegs(){const me=S.player,m={};for(const i of provsOf(me))(m[PROV_DEF[i].reg]=m[PROV_DEF[i].reg]||[]).push(i);return m;}
 let RSZ_K=[];
 function rszHtml(){const me=S.player,R=rszRegs(),D=dynOf(me),n=provsOf(me).length;RSZ_K=rszKarten();
-  return`<div class="rszk"><h1>Dein Reich</h1><p class="szm" style="margin-top:6px;font-size:18px">${esc(FACTIONS[me].name)}, ${n} ${n===1?'Ort':'Orte'} in ${Object.keys(R).length} ${Object.keys(R).length===1?'Region':'Regionen'}</p></div>
+  return`<div class="rszk"><h1>Dein Reich</h1><p class="szm" style="margin-top:6px;font-size:18px">${esc(FACTIONS[me].name)}, ${n} ${n===1?'Ort':'Orte'} in ${Object.keys(R).length} ${Object.keys(R).length===1?'Provinz':'Provinzen'}</p></div>
    <div class="rszl">${Object.keys(RSZ_L).map(k=>`<button class="szg${RSZ.l===k?' an':''}" data-rl="${k}">${RSZ_L[k]}</button>`).join('')}</div>
    <nav class="rszr"><button data-ro2="gouv">Statthalter</button><button data-ro2="ziel">Ziele</button></nav>
    ${Object.keys(R).map(r=>{const[f,t]=rszLage(r);return`<button class="szg rszo" data-rr="${r}" style="--f:${RSZ_F[f]};visibility:hidden"><b>${esc(REG[r].name)}</b><small>${esc(t)}</small></button>`;}).join('')}

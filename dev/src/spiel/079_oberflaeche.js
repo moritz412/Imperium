@@ -23,7 +23,7 @@ const RAIL=(()=>{const el=document.createElement('nav');el.id='rail';el.setAttri
 // Bereich je Fenster (Leistenknopf) und Seiten der Inhaltsspalte: alles in einer Ebene, höchstens zwei Tipper
 const BLATT={openOverview:'navReich',openRegion:'navReich',openThreats:'navReich',openNemesis:'navReich',openDipHub:'navDip',openDiplomacy:'navDip',openEconomy:'navEco',openHof:'navHof',openRat:'navHof',openResearch:'resBtn',openChronicle:'navLog',openChronik:'navLog',openAch:'navLog',openReichBook:'navLog'};
 const BL_IDX={
-  navReich:()=>[['Überblick',()=>openOverview('ueb')],['Regionen',()=>openOverview('reg')],['Ziele',()=>openOverview('ziel')],['Bedrohungen',()=>openThreats()]].concat(nemF()?[['Erzfeind',()=>openNemesis()]]:[]),
+  navReich:()=>[['Überblick',()=>openOverview('ueb')],['Provinzen',()=>openOverview('reg')],['Ziele',()=>openOverview('ziel')],['Bedrohungen',()=>openThreats()]].concat(nemF()?[['Erzfeind',()=>openNemesis()]]:[]),
   navDip:()=>AREAS.dip.t.map(([k,n])=>[n,()=>openDipHub(k)]),
   navHof:()=>[['Ämter','hof'],['Statthalter','gov'],['Stände','pol'],['Familie','fam'],['Feldherren','gen'],['Geheimes','ag'],['Glaube','kir']].map(([n,k])=>[n,()=>openHof(k)]).concat([['Rat',()=>openRat()]]),
   navLog:()=>AREAS.chron.t.map(([k,n])=>[n,()=>openChronicle(k)])
@@ -57,7 +57,7 @@ function ratFuellen(){const k=$('#ratK');if(!k||!ratGross()||!S||$('#sheet').hid
   k.innerHTML=V.map((x,i)=>{if(x.rat){const p=x.rat,sp=ratSpeaker(S.player,p.o),O2=OFFICES[sp.o]||{ico:'👤'},gold=S.fac[S.player].gold,poor=p.cost&&gold<p.cost&&p.act.k!=='build';
       return`<div class="rk${x.warn?' warn':''}" data-rato="${sp.o}"><span class="ratp">${hofPic('berater',O2.ico)}</span><b>${esc(p.txt)}</b><small>${esc(p.why&&p.why[0]||offName(sp.o,S.player))}</small><div class="rkb"><button class="btn primary" data-rkok="${i}"${poor?' disabled':''}>${p.cost?(p.act.k==='build'&&gold<p.cost?'Vormerken':'Annehmen · '+p.cost):'Annehmen'}</button><button class="btn" data-rksp="${i}">Später</button></div></div>`;}
     return`<button class="rk${x.warn?' warn':''}" data-rk="${i}">${x.img?`<img class="uico" src="img/ui_${x.img}.webp" alt="">`:`<span class="rki">${x.ico}</span>`}<b>${x.n!=null&&x.n!==''&&x.n!==1?x.n+' ':''}${esc(x.t)}</b><small>${RAT_SUB[x.k]||'Antippen führt hin.'}</small></button>`;}).join('')
-    +(L.length>3?`<button class="rkm" data-rkm="1">${RAT_ALLE?'Nur die drei wichtigsten':`${L.length-3} weitere anzeigen`}</button>`:'')+(L.length?'':'<p class="rkr">Der Rat hat nichts Dringendes. Beende die Runde oder tippe auf eine Provinz.</p>');
+    +(L.length>3?`<button class="rkm" data-rkm="1">${RAT_ALLE?'Nur die drei wichtigsten':`${L.length-3} weitere anzeigen`}</button>`:'')+(L.length?'':'<p class="rkr">Der Rat hat nichts Dringendes. Beende die Runde oder tippe auf einen Ort.</p>');
   k.querySelectorAll('[data-rk]').forEach(b=>b.onclick=e=>{e.stopPropagation();if(busy)return;const x=V[+b.dataset.rk],i=TODO_I[x.k]||0;TODO_I[x.k]=i+1;AUDIO.sfx('click');closeModal();x.go(i);});
   const rat=(b,f)=>{b.onclick=e=>{e.stopPropagation();if(busy)return;const j=S.rat.L.indexOf(V[+(b.dataset.rkok||b.dataset.rksp)].rat);AUDIO.sfx('click');if(j>=0)f(j);renderTodo();};};
   k.querySelectorAll('[data-rkok]').forEach(b=>rat(b,j=>ratAccept(j)));k.querySelectorAll('[data-rksp]').forEach(b=>rat(b,j=>ratLater(j,false)));

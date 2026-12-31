@@ -170,7 +170,7 @@ function succeed(f,why){if(!S.fac[f]||!S.fac[f].alive)return;const D=dynOf(f),me
     const r=orName(newPerson(Math.random()<0.85?'m':'f',30+Math.floor(Math.random()*16)),f);adultTraits(r);D.ruler=r;D.since=S.turn;D.heir=null;{const L=houseList(f)[ep()].filter(x=>x!==D.house);D.house=rnd1x(L.length?L:HOUSES[ep()]);}
     addMod(f,'order',-3,8,'Thronfolgekrise');
     const own=provsOf(f).filter(pi=>pi!==capitalOf(f));for(let i=0;i<Math.min(2,own.length);i++){const pi=rnd1x(own);S.prov[pi].unrest=(S.prov[pi].unrest||0)+3;}
-    if(me)try{chronAdd('lost',`Thronfolgekrise nach dem Tod von ${bnN(old)}`);}catch(e){}if(me)addLog(`${old.n} starb ohne Erben. Nach Machtkämpfen setzt sich ${r.n} aus dem Haus der ${D.house} durch. Thronfolgekrise: Ordnung −3 für 8 Runden, Unruhe in Provinzen.`,true,'bad');
+    if(me)try{chronAdd('lost',`Thronfolgekrise nach dem Tod von ${bnN(old)}`);}catch(e){}if(me)addLog(`${old.n} starb ohne Erben. Nach Machtkämpfen setzt sich ${r.n} aus dem Haus der ${D.house} durch. Thronfolgekrise: Ordnung −3 für 8 Runden, Unruhe in Orten.`,true,'bad');
     else if(knows(f))addLog(`In ${nm} herrscht ein Thronfolgestreit. Das Haus der ${D.house} übernimmt die Macht.`,false);}
 }
 // Ehen: mit einem anderen Reich (Beziehung) oder aus dem eigenen Adel (Ordnung)

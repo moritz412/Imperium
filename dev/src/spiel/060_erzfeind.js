@@ -75,8 +75,8 @@ function rulerPort(f,p,cls){const e=ep();{let u=null;try{if(p.sex==='m'&&dynOf(f
 function nemNewsHtml(n,f){const nm=esc(FACTIONS[f].name),R=dynOf(f).ruler;
   switch(n.k){
     case'intro':return`<li class="bad"><b>Dein Erzfeind: ${nm}.</b> ${S.nem.why==='hist'?`Eine alte Rivalität: ${nm} und ${esc(FACTIONS[S.player].name)} kämpfen um dieselbe Vorherrschaft.`:S.nem.why==='riser'?`${nm} steigt rasch auf und sieht in dir das größte Hindernis.`:`${nm} ist die stärkste Macht an deinen Grenzen.`} ${esc(R.n)} wird dir keinen Frieden gönnen. Seine Lage findest du unter Reich bei den Mächten.</li>`;
-    case'war':return`<li class="bad"><b>${esc(rankName(f))} ${esc(R.n)} erklärt dir den Krieg.</b> ${nm} hat lange gerüstet. Rechne mit Feldzügen gegen deine Grenzprovinzen.${n.q?` <i>${esc(R.n)}: „${esc(n.q)}“</i>`:''}</li>`;
-    case'camp':return`<li class="bad"><b>Feldzug: ${esc(n.g)} sammelt ${n.n} Einheiten in ${esc(PROV_DEF[n.s].name)}.</b> Ziel ist vermutlich ${esc(PROV_DEF[n.t].name)} (Stärke ${n.pw} gegen deine Verteidigung ${n.def}). Verstärke die Provinz oder greif zuerst an.</li>`;
+    case'war':return`<li class="bad"><b>${esc(rankName(f))} ${esc(R.n)} erklärt dir den Krieg.</b> ${nm} hat lange gerüstet. Rechne mit Feldzügen gegen deine Grenzorte.${n.q?` <i>${esc(R.n)}: „${esc(n.q)}“</i>`:''}</li>`;
+    case'camp':return`<li class="bad"><b>Feldzug: ${esc(n.g)} sammelt ${n.n} Einheiten in ${esc(PROV_DEF[n.s].name)}.</b> Ziel ist vermutlich ${esc(PROV_DEF[n.t].name)} (Stärke ${n.pw} gegen deine Verteidigung ${n.def}). Verstärke den Ort oder greif zuerst an.</li>`;
     case'fail':return`<li class="good"><b>Der Feldzug von ${esc(n.g)} ist gescheitert.</b> Siegesfeiern im Reich: Ordnung +1 für 5 Runden.</li>`;
     case'won':return`<li class="bad"><b>${esc(PROV_DEF[n.t].name)} ist an ${nm} gefallen.</b> ${esc(n.g)} hat sein Ziel erreicht.</li>`;
     case'cap':return`<li class="good"><b>Du hast ${esc(PROV_DEF[n.t].name)} erobert.</b> Ein schwerer Schlag für ${nm}.</li>`;
@@ -101,9 +101,9 @@ function openNemesis(after){const f=nemF();if(!f){toast('Zurzeit hast du keinen 
   <p class="note">${N.why==='hist'?'Eine alte Rivalität: Nur eines der beiden Reiche kann die Vorherrschaft gewinnen.':N.why==='riser'?'Ein Aufsteiger dieser Epoche. Es wächst schnell und sieht in dir das größte Hindernis.':'Das stärkste Reich an deinen Grenzen. Es sieht in dir das größte Hindernis.'}${FACTIONS[f].desc?' '+esc(FACTIONS[f].desc):''}</p>
   <div class="gencard">${rulerPort(f,R,'gport')}<div><span class="eyebrow">${R.sex==='m'?'Herrscher':'Herrscherin'}</span><b>${esc(R.n)}, ${R.age} Jahre</b>${trs(R)}<small>Erbe: ${h?`${esc(h.n)} (${h.age})`:'keiner – ein Thronstreit könnte das Reich schwächen'}</small></div></div>
   <h3>Kräftevergleich <small class="muted">du · ${esc(FACTIONS[f].name)}</small></h3>
-  ${cmp('Provinzen',provsOf(me).length,provsOf(f).length)}${cmp('Heere',armyCount(me),armyCount(f))}${cmp('Heeresstärke',pw(me),pw(f))}${cmp('Einkommen',Math.max(0,income(me).net),Math.max(0,income(f).net))}
+  ${cmp('Orte',provsOf(me).length,provsOf(f).length)}${cmp('Heere',armyCount(me),armyCount(f))}${cmp('Heeresstärke',pw(me),pw(f))}${cmp('Einkommen',Math.max(0,income(me).net),Math.max(0,income(f).net))}
   <h3>Lage</h3>`;
-  if(d.st==='war'){html+=`<p class="note"><b style="color:var(--danger)">Krieg</b> seit ${d.warT} Runden. Schlachten: ${N.st.bw} gewonnen, ${N.st.bl} verloren · Provinzen: ${N.st.pw} erobert, ${N.st.pl} verloren.</p>`;
+  if(d.st==='war'){html+=`<p class="note"><b style="color:var(--danger)">Krieg</b> seit ${d.warT} Runden. Schlachten: ${N.st.bw} gewonnen, ${N.st.bl} verloren · Orte: ${N.st.pw} erobert, ${N.st.pl} verloren.</p>`;
     html+=C&&ca?`<div class="campcard"><b>⚑ Feldzug von ${esc(C.g)}</b><small>${ca.units.length} ${ca.units.length===1?'Einheit':'Einheiten'} in ${esc(PROV_DEF[ca.p].name)} · Ziel ${esc(PROV_DEF[C.t].name)} · Stärke ${Math.round(armyPower(ca))} gegen Verteidigung ${Math.round(provDefense(C.t,f))}</small><button class="btn" data-nemgo="${ca.p}">Zeigen</button></div>`:`<p class="note">Kein Feldzug bekannt. ${N.cd>0?`Späher erwarten den nächsten in etwa ${N.cd} Runden.`:'Ein neuer Feldzug steht bevor.'}</p>`;
     if(th.length)html+=`<p class="note">${th.length} feindliche ${th.length===1?'Heer steht':'Heere stehen'} an deinen Grenzen.</p>`;}
   else{const t=Math.min(12,N.ten||0);html+=`<p class="note">Frieden${d.truce>0?` (Waffenstillstand noch ${d.truce} Runden)`:''}. Die Spannung wächst jede Runde, an einer gemeinsamen Grenze doppelt so schnell.</p><div class="tension"><span>Kriegsgefahr</span><span class="pbar"><i style="width:${Math.round(t/12*100)}%"></i></span></div>`;}
@@ -114,7 +114,7 @@ function openNemesis(after){const f=nemF();if(!f){toast('Zurzeit hast du keinen 
   document.querySelectorAll('[data-nemgo]').forEach(b=>b.onclick=()=>{closeModal();focusProv(+b.dataset.nemgo,6);after&&after();});}
 function openThreats(){const me=S.player,L=threatsOf(me),nf=nemF();
   if(!L.length){toast('Keine feindlichen Heere an deinen Grenzen.');return;}
-  showModal(`<h2>Bedrohungen</h2><p class="sub">Feindliche Heere in oder an deinen Provinzen</p><div class="list">${L.map(a=>{const tgt=[...ADJ[a.p]].filter(n=>S.prov[n].owner===me);return`<button class="arow" data-thr="${a.id}"><span class="crest" style="${cst(a.f)}"></span><span class="nm"><b>${esc(a.name)}${a.f===nf?' <em class="nemtag">Erzfeind</em>':''}${a.camp!=null?' <em class="nemtag">⚑ Feldzug</em>':''}</b><small>${esc(FACTIONS[a.f].name)} · ${esc(genOf(a).n)} · ${a.units.length} ${a.units.length===1?'Einheit':'Einheiten'} · in ${esc(PROV_DEF[a.p].name)}${tgt.length&&S.prov[a.p].owner!==me?' · bedroht '+tgt.slice(0,2).map(n=>esc(PROV_DEF[n].name)).join(', '):''}</small></span><span class="pw num">${Math.round(armyPower(a))}</span></button>`;}).join('')}</div>`,[{label:'Schließen',cls:'primary'}]);
+  showModal(`<h2>Bedrohungen</h2><p class="sub">Feindliche Heere in oder an deinen Orten</p><div class="list">${L.map(a=>{const tgt=[...ADJ[a.p]].filter(n=>S.prov[n].owner===me);return`<button class="arow" data-thr="${a.id}"><span class="crest" style="${cst(a.f)}"></span><span class="nm"><b>${esc(a.name)}${a.f===nf?' <em class="nemtag">Erzfeind</em>':''}${a.camp!=null?' <em class="nemtag">⚑ Feldzug</em>':''}</b><small>${esc(FACTIONS[a.f].name)} · ${esc(genOf(a).n)} · ${a.units.length} ${a.units.length===1?'Einheit':'Einheiten'} · in ${esc(PROV_DEF[a.p].name)}${tgt.length&&S.prov[a.p].owner!==me?' · bedroht '+tgt.slice(0,2).map(n=>esc(PROV_DEF[n].name)).join(', '):''}</small></span><span class="pw num">${Math.round(armyPower(a))}</span></button>`;}).join('')}</div>`,[{label:'Schließen',cls:'primary'}]);
   document.querySelectorAll('[data-thr]').forEach(b=>b.onclick=()=>{const a=getArmy(+b.dataset.thr);closeModal();if(a){focusProv(a.p,6);UI.army=a.id;UI.sel=null;UI.mode='army';refresh();}});}
 function renderNemTop(){const b=$('#nemBtn'),t=$('#thrBtn');if(!b||!S)return;const f=nemF();
   if(f){b.hidden=false;b.querySelector('.crest').setAttribute('style',cst(f));b.classList.toggle('war',atWar(S.player,f));b.title=`Erzfeind: ${FACTIONS[f].name}`;}else b.hidden=true;
@@ -132,6 +132,7 @@ function syncRealmLabels(){if(!S||typeof labelsEl==='undefined')return;try{syncH
   if(MAPMODE==='reg'){for(const K of KLIST){const ps=K.r.flatMap(r=>REG[r].provs).filter(i=>isAct(i)&&isKnown(i));if(ps.length>=3&&K.r.length>1){const h=S.titles&&S.titles.k[K.id];parts.push({kind:'k',ps,text:kName(K),f:h||null});}}
     for(const R of REGION_LIST){const ps=R.provs.filter(i=>isAct(i)&&isKnown(i));if(ps.length)parts.push({kind:'r',ps,text:R.name,f:S.titles&&S.titles.r[R.id]||null});}}
   else for(const f of PLAYABLE){if(f==='horde'||!alive(f)||!knows(f))continue;const cs=realmComps(f).sort((a,b)=>b.length-a.length);cs.forEach((c,k)=>{if(c.length<(k===0?1:3))return;parts.push({kind:'f',ps:c,text:FACTIONS[f].name,f,nem:f===nf,me:f===S.player,sub:MAPMODE==='dip'&&f!==S.player&&typeof attOf==='function'?(atWar(S.player,f)?'Krieg':isAlly(S.player,f)?'Bündnis':attOf(f).n)+(dip(S.player,f).trade?' · Handel':''):null});});}
+  if(MAPMODE!=='reg')try{provNamen(parts);}catch(e){console.warn('Provinznamen',e);}
   const sig=MAPMODE+'|'+parts.map(p=>p.kind+p.text+(p.f||'')+p.ps.length+':'+p.ps[0]+(p.nem?'!':'')+(p.sub||'')).join('|');if(sig===rlabSig)return;rlabSig=sig;
   RLAB.forEach(l=>l.el.remove());RLAB.length=0;
   for(const p of parts){const g=labelGeom(p.ps),el=document.createElement('div');el.className='rlabel '+p.kind+(p.nem?' nem':'')+(p.me?' me':'');
@@ -139,14 +140,14 @@ function syncRealmLabels(){if(!S||typeof labelsEl==='undefined')return;try{syncH
     RLAB.push({...g,el,kind:p.kind,th:PCENTER[p.ps[0]].th,n:p.text.length+(p.nem?2:0)});}}
 const RLV1=new THREE.Vector3(),RLV2=new THREE.Vector3();
 function placeRealmLabels(){try{placeHolyMarks();placeHanMarks();}catch(e){}if(!RLAB.length)return;const d=CAM.d,fade=clamp((d-4.2)/3.5,0,1),W=innerWidth,H=innerHeight;
-  for(const l of RLAB){let vis=l.th===CAM.th&&(l.kind==='r'?d>2.5&&d<18:fade>0.02);
+  for(const l of RLAB){let vis=l.th===CAM.th&&(l.kind==='p'?d>=KARTE_FERN:l.kind==='r'?d>2.5&&d<18:fade>0.02);
     if(vis){const ax=l.ux*l.L*0.5,az=l.uz*l.L*0.5;RLV1.set(l.x-ax,0.25,l.z-az).project(camera);RLV2.set(l.x+ax,0.25,l.z+az).project(camera);
       if(RLV1.z>1||RLV2.z>1)vis=false;else{
         const x1=(RLV1.x+1)/2*W,y1=(1-RLV1.y)/2*H,x2=(RLV2.x+1)/2*W,y2=(1-RLV2.y)/2*H,len=Math.hypot(x2-x1,y2-y1);
         let an=Math.atan2(y2-y1,x2-x1);if(an>Math.PI/2)an-=Math.PI;if(an<-Math.PI/2)an+=Math.PI;an=clamp(an,-0.38,0.38);
-        const mn=l.kind==='r'?10:12,mxs=l.kind==='f'?44:l.kind==='k'?46:24,fs0=len/(l.n*0.98),fs=clamp(fs0,mn,mxs),cx=(x1+x2)/2,cy=(y1+y2)/2;
+        const mn=l.kind==='r'?10:l.kind==='p'?9.5:12,mxs=l.kind==='f'?44:l.kind==='k'?46:l.kind==='p'?17:24,fs0=len/(l.n*0.98),fs=clamp(fs0,mn,mxs),cx=(x1+x2)/2,cy=(y1+y2)/2;
         if(fs0<mn*0.55||cx<-300||cx>W+300||cy<-120||cy>H+120)vis=false;
-        else{l.el.style.fontSize=fs.toFixed(1)+'px';l.el.style.opacity=(l.kind==='r'?0.9:l.kind==='k'?0.9:0.82*fade).toFixed(2);l.el.style.transform=`translate(${cx.toFixed(1)}px,${cy.toFixed(1)}px) translate(-50%,-50%) rotate(${an.toFixed(3)}rad)`;}}}
+        else{l.el.style.fontSize=fs.toFixed(1)+'px';l.el.style.opacity=(l.kind==='r'||l.kind==='p'?0.9:l.kind==='k'?0.9:0.82*fade).toFixed(2);l.el.style.transform=`translate(${cx.toFixed(1)}px,${cy.toFixed(1)}px) translate(-50%,-50%) rotate(${an.toFixed(3)}rad)`;}}}
     l.el.style.visibility=vis?'visible':'hidden';}}
 function nemCardHtml(){const f=nemF();if(!f)return'';const d=dip(S.player,f),C=S.nem.camp;
   return`<div class="nemcard"><span class="crest" style="${cst(f)}"></span><div><span class="eyebrow">Erzfeind</span><b>${esc(FACTIONS[f].name)}</b><small>${esc(mainTitle(f))} · ${d.st==='war'?`<span style="color:var(--danger)">Krieg</span>${C?` · Feldzug von ${esc(C.g)} gegen ${esc(PROV_DEF[C.t].name)}`:''}`:`Frieden · Kriegsgefahr ${Math.round(Math.min(12,S.nem.ten||0)/12*100)} %`}</small></div><button class="btn" data-nemopen>Ansehen</button></div>`;}

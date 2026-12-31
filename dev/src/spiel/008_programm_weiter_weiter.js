@@ -20,11 +20,11 @@ const hasWende=(f,e)=>hasTech(f,'wende'+e);
 // ===== Burg oder Stadt =====
 // Ab Stufe 3 wählt jede Siedlung einen Weg. Die Hauptstadt ist immer Stadt (ohne Mauernachteil). Ab Stufe 4 ein Sonderweg.
 const KIND={stadt:{n:'Stadt',n3:'Residenzstadt',ico:'🏛',d:'Steuern +15 %, wächst bis zur Metropole, Mauern wirken eine Stufe schwächer.'},
-  burg:{n:'Burg',n3:'Sternfestung',ico:'🏰',d:'Garnison +50 %, Belagerung dauert 2 Runden länger, ein Bauplatz mehr, Kaserne und Mauern 30 % günstiger. Feindliche Heere müssen in Nachbarprovinzen anhalten. Wächst höchstens zur Großstadt.'}};
+  burg:{n:'Burg',n3:'Sternfestung',ico:'🏰',d:'Garnison +50 %, Belagerung dauert 2 Runden länger, ein Bauplatz mehr, Kaserne und Mauern 30 % günstiger. Feindliche Heere müssen in Nachbarorten anhalten. Wächst höchstens zur Großstadt.'}};
 const SWAY={handel:{k:'stadt',n:'Handelsstadt',d:'Steuern +10 %, zusätzlich 4 Gold Handel je Runde'},
   gelehrt:{k:'stadt',n:'Gelehrtenstadt',d:'Forschung +3, Schreibstoff +1 je Runde'},
   hafen:{k:'stadt',n:'Hafenstadt',d:'Steuern +10 %, Flotten reparieren hier doppelt so schnell',need:pi=>S.prov[pi].b.port>0,why:'Braucht einen Hafen'},
-  mark:{k:'burg',n:'Grenzmark',d:'Einheiten 20 % günstiger, eine Aushebung mehr je Runde, Sicht auf alle Nachbarprovinzen'},
+  mark:{k:'burg',n:'Grenzmark',d:'Einheiten 20 % günstiger, eine Aushebung mehr je Runde, Sicht auf alle Nachbarorte'},
   hafenf:{k:'burg',n:'Hafenfestung',d:'Blockaden senken die Steuern nicht, Garnison +25 %',need:pi=>S.prov[pi].b.port>0,why:'Braucht einen Hafen'},
   kloster:{k:'burg',n:'Klosterburg',d:'Ordnung +1,5, Schreibstoff +1 je Runde'}};
 function isCapProv(pi){const P=S.prov[pi];return P.owner!=='frei'&&capitalOf(P.owner)===pi;}
@@ -33,13 +33,13 @@ function pSway(pi){const k=pKind(pi),s=S.prov[pi].sw;return s&&SWAY[s]&&SWAY[s].
 function kindName(pi){const k=pKind(pi);if(!k)return'';const s=pSway(pi);return s?SWAY[s].n:(ep()>=3?KIND[k].n3:KIND[k].n);}
 function kindCost(){return Math.round(120*EPOCH_COST[ep()]);}
 function swayCost(){return Math.round(150*EPOCH_COST[ep()]);}
-function canKind(f,pi,k){const P=S.prov[pi];if(P.owner!==f)return{ok:false,why:'Nicht deine Provinz'};if(isCapProv(pi))return{ok:false,why:'Die Hauptstadt bleibt Stadt'};if(lvlOf(pi)<3)return{ok:false,why:'Ab Stufe Stadt'};
+function canKind(f,pi,k){const P=S.prov[pi];if(P.owner!==f)return{ok:false,why:'Nicht dein Ort'};if(isCapProv(pi))return{ok:false,why:'Die Hauptstadt bleibt Stadt'};if(lvlOf(pi)<3)return{ok:false,why:'Ab Stufe Stadt'};
   if(P.kchg)return{ok:false,why:'Umbau läuft'};if(P.kind===k)return{ok:false,why:'Schon gewählt'};if(k==='burg'&&lvlOf(pi)>=5)return{ok:false,why:'Eine Metropole kann keine Burg werden'};
   const c=P.kind?kindCost():0;if(S.fac[f].gold<c)return{ok:false,why:'Zu wenig Gold'};return{ok:true,cost:c};}
 function setKind(f,pi,k){const c=canKind(f,pi,k);if(!c.ok)return false;const P=S.prov[pi];
   if(!P.kind){P.kind=k;P.sw=null;if(f===S.player)addLog(`${PROV_DEF[pi].city}: wird ${KIND[k].n}.`,true,'good');return true;}
   S.fac[f].gold-=c.cost;P.kchg={to:k,t:4};if(f===S.player)addLog(`${PROV_DEF[pi].city}: Umbau zur ${KIND[k].n} beginnt (4 Runden).`,true,'info');return true;}
-function canSway(f,pi,s){const P=S.prov[pi],W=SWAY[s];if(!W)return{ok:false};if(P.owner!==f)return{ok:false,why:'Nicht deine Provinz'};if(pKind(pi)!==W.k)return{ok:false,why:`Nur für ${KIND[W.k].n}`};
+function canSway(f,pi,s){const P=S.prov[pi],W=SWAY[s];if(!W)return{ok:false};if(P.owner!==f)return{ok:false,why:'Nicht dein Ort'};if(pKind(pi)!==W.k)return{ok:false,why:`Nur für ${KIND[W.k].n}`};
   if(lvlOf(pi)<4)return{ok:false,why:'Ab Stufe Großstadt'};if(P.kchg)return{ok:false,why:'Umbau läuft'};if(P.sw===s)return{ok:false,why:'Schon gewählt'};if(W.need&&!W.need(pi))return{ok:false,why:W.why};
   if(S.fac[f].gold<swayCost())return{ok:false,why:'Zu wenig Gold'};return{ok:true,cost:swayCost()};}
 function setSway(f,pi,s){const c=canSway(f,pi,s);if(!c.ok)return false;S.fac[f].gold-=c.cost;S.prov[pi].sw=s;if(f===S.player)addLog(`${PROV_DEF[pi].city} wird ${SWAY[s].n}.`,true,'good');return true;}
@@ -95,16 +95,16 @@ function truAn(f){try{return!!f&&f===S.player&&landAn();}catch(e){return false;}
 function canBuild(f,pi,key){
   const P=S.prov[pi],lvl=P.b[key]||0,B=BUILDINGS[key];if(B.tru&&!truAn(f))return{ok:false,why:'Nur im freien Spiel'};if(B.tru&&P.owner===f&&!istHauptort(pi))return{ok:false,why:'Nur in Hauptorten'};if(lvl<3&&truAn(f)&&TRU_REQ[key]){const t=truTech(f,key,lvl+1);if(t)return{ok:false,why:`Braucht die Forschung ${tName(f,t)}`};}
   if(B.ep!=null&&B.ep>ep())return{ok:false,why:`Ab ${EPOCHS[B.ep].name}`};
-  if(P.owner!==f)return{ok:false,why:'Nicht deine Provinz'};
+  if(P.owner!==f)return{ok:false,why:'Nicht dein Ort'};
   if(lvl===0&&B.epMax!=null&&ep()>B.epMax)return{ok:false,why:'Nur bis zum Mittelalter'};
-  if(lvl===0&&key==='burh'&&!burhCul(pi))return{ok:false,why:'Nur in britischen Provinzen'};
+  if(lvl===0&&key==='burh'&&!burhCul(pi))return{ok:false,why:'Nur in britischen Orten'};
   if(lvl>=3)return{ok:false,why:'Höchste Stufe'};
   if(P.rb&&P.rb.f===f)return{ok:false,why:'Die Stadt wird ausgebaut'};
   if(P.build&&(P.build2||!parOk(pi)))return{ok:false,why:'Es wird bereits gebaut'};
   if(P.build&&P.build.k===key)return{ok:false,why:'Wird schon gebaut'};
   if(lvl===0&&B.kind!=='b'&&B.need&&!B.need(feat(pi)))return{ok:false,why:B.why||'Hier nicht möglich'};
   if(lvl===0&&B.need2&&!B.need2(pi))return{ok:false,why:B.why||'Hier nicht möglich'};
-  if(lvl===0&&key==='grenzwall'&&!isBorderProv(pi))return{ok:false,why:'Nur in Grenzprovinzen'};
+  if(lvl===0&&key==='grenzwall'&&!isBorderProv(pi))return{ok:false,why:'Nur in Grenzorten'};
   if(B.pk&&!addonOn(B.pk))return{ok:false,why:`Kapitel ${ADDONS[B.pk].n} ist aus`};if(lvl===0&&B.cul&&!B.cul.includes(facCul(f)))return{ok:false,why:'Passt nicht zur Kultur deines Reichs'};if(lvl===0&&B.rel&&!B.rel.includes(facRel(f)))return{ok:false,why:'Braucht den passenden Staatsglauben'};
   if(lvl===0&&key==='karawanserei'&&!aridProv(pi))return{ok:false,why:'Nur in Wüste und Steppe'};
   if(lvl===0&&key==='strasse'&&roadKey(pi)==='karawanserei')return{ok:false,why:'In Wüste und Steppe baut man eine Karawanserei'};
@@ -150,9 +150,9 @@ function orderParts(pi){
   const ms=minSum(f,'ordm');if(ms)parts.push(['Hofamt '+offName('statthalter',f),ms]);{const rs=rulerSum(f,'ordm');if(rs)parts.push(['Herrscher',rs]);}
   parts.push(...faithParts(pi));
   const n=verwN(f),cp=adminCap(f);if(n>cp)parts.push(['Über der Verwaltungsgrenze',-Math.min(4+Math.max(0,ep()-2),Math.round((n-cp)*3)/10)]);{const ao=armyOver(f);if(ao)parts.push(['Zu viele Heere im Feld',-Math.min(3,ao*0.5)]);}
-  {const go=govOrd(pi);if(go)parts.push(['Statthalter der Region',go]);}
+  {const go=govOrd(pi);if(go)parts.push(['Statthalter der Provinz',go]);}
   {const h=holyCount(f);if(h)parts.push(['Heilige Stätten',Math.min(2,h)]);}
-  if(regionHeld(f,PROV_DEF[pi].reg))parts.push(['Region vereint',1]);
+  if(regionHeld(f,PROV_DEF[pi].reg))parts.push(['Provinz vereint',1]);
   parts.push(...titleOrderParts(f,pi));
   {const E=S.fac[f].eco;if(E&&typeof zsAn==='function'&&zsAn(pi)){parts.push(...zsParts(pi));if(E.iso&&E.iso.includes(pi))parts.push(['Abgeschnitten',-1]);}else if(E){const fr=E.isoFr&&E.isoFr[pi]!=null?E.isoFr[pi]:E.foodR;if(fr<0.8&&!noHunger(pi))parts.push(['Hunger',-2]);if(E.iso&&E.iso.includes(pi))parts.push(['Abgeschnitten',-1]);{const h=shInit(P),su=P.sup;if(su){if(h.c>0.1){if(su.c>=0.9)parts.push([tierName(1)+' versorgt',1]);else if(su.c<0.5)parts.push([tierName(1)+' unzufrieden',-1]);}if(h.n>0.05){if(su.n>=0.9)parts.push([tierName(2)+' versorgt',1]);else if(su.n<0.5)parts.push([tierName(2)+' unzufrieden',-2]);}}}}}
   const gn=(S.fac[f].gains||[]).filter(t=>S.turn-t<10).length;if(gn>2)parts.push(['Überdehnung',-Math.min(4,(gn-2)*0.5)]);
@@ -175,7 +175,7 @@ const REG_TAX=0.12;// ganz gehaltene Region: Steuern
 function taxBonusEff(f){const raw=techBonus(f,'tax')+(hasTech(f,'coinage')?0.1:0),cap=TAX_CAP[ep()]||0.35;if(raw<=0)return raw;return Math.round(cap*(1-Math.exp(-raw/cap))*1000)/1000;}
 // --- Meldungen mit Bild (nach Rundenende, nur für menschliche Spieler)
 const NEWS=[];
-const FT_AN=true,FT_K=[],FT_ART={unrest:{k:'bad',r:.5,t:(n,m)=>`Unruhen in ${n}: ${m?'Sie drohen':'Die Provinz droht'} abzufallen`},revolt:{k:'bad',r:.2,t:(n,m)=>`${n} ${m?'haben':'hat'} sich erhoben und ${m?'sind':'ist'} frei`},siege:{k:'bad',r:.4,t:(n,m)=>`${n} ${m?'werden':'wird'} belagert`},lvl:{k:'good',r:3.5,t:(n,m,L)=>m?`${n} sind gewachsen`:`${n} ist jetzt ${LVL_ART[lvlOf(L[0].pi)]||'ein'} ${LVLN[lvlOf(L[0].pi)]}`}};
+const FT_AN=true,FT_K=[],FT_ART={unrest:{k:'bad',r:.5,t:(n,m)=>`Unruhen in ${n}: ${m?'Sie drohen':'Der Ort droht'} abzufallen`},revolt:{k:'bad',r:.2,t:(n,m)=>`${n} ${m?'haben':'hat'} sich erhoben und ${m?'sind':'ist'} frei`},siege:{k:'bad',r:.4,t:(n,m)=>`${n} ${m?'werden':'wird'} belagert`},lvl:{k:'good',r:3.5,t:(n,m,L)=>m?`${n} sind gewachsen`:`${n} ist jetzt ${LVL_ART[lvlOf(L[0].pi)]||'ein'} ${LVLN[lvlOf(L[0].pi)]}`}};
 function provNews(f,k,pi,by){if(!S||!f||f==='frei'||!(f===S.player||isHuman(f)))return;if(k==='lost'&&f===S.player)try{pk1Lost(by);}catch(e){}if(NEWS.some(n=>n.f===f&&n.k===k&&n.pi===pi))return;NEWS.push({f,k,pi,by});}
 // Bildbibliothek: Schlüssel -> vorhandene Varianten je Zeitalter (a Antike, m Mittelalter, n Neuzeit). Neue Bilder hier eintragen.
 const IMGLIB={rm_wahl:['x1'],rm_bund:['x1'],rm_sentinum:['x1'],rm_decius:['x1'],rm_pyrrhus:['x1'],rm_kineas:['x1'],ar_ev_gold:['x1'],ep_gold:['x1'],ev_karawane_ar:['x1'],ev_ring:['a1'],ev_reform:['x1'],hist_soeldnerkrieg:['a1'],ev_levee:['n1'],ev_heerfolge:['m1'],ev_wanderzug:['a1'],ev_unrest:['a1','a2','m1','m2','n1','n2','n3'],ev_revolt:['a1','a2','m1','m2','n1','n2','n3'],ev_lost:['a1','a2','m1','n1','n2','n3'],ev_conq:['a1','a2','m1','m2','m3','n1','n2'],battle_win:['a1','a2','m1','m2','m3','n1','n2'],battle_lose:['a1','m1','n1','n2'],naval_win:['a1','a2','m1','n1'],naval_lose:['a1','m1','n1'],siege:['a1','m1','n1'],ev_seuche:['a1','m1','n1'],ev_ernte:['a1','m1','n1'],ev_aufruhr:['a1','m1','n1'],ev_gelehrte:['a1','m1','n1'],ev_haendler:['a1','m1','m2','n1'],ev_soeldner:['a1','m1','n1'],ev_feuer:['a1','m1','n1'],ev_heirat:['a1','m1','n1'],ev_ueberfall:['a1','m1','m2','m3','n1'],ev_denker:['a1','m1','n1'],ev_feldherr:['a1','m1','n1'],ev_thron:['a1','m1','n1'],ev_talent:['a1','m1','n1'],ev_thronwarnung:['a1','m1','n1'],hist_olympia:['a1'],ev_goldkarawane_af:['x1'],hist_mansamusa:['m1'],ev_adulis_af:['x1'],hist_geissler:['m1'],hist_arbeitsmangel:['m1'],hist_hunnen:['a1'],hist_attila:['a1'],hist_katalaun:['a1'],hist_kreuzzug:['m1'],hist_pest:['m1'],hist_heimkehr:['m1'],hist_neuewelt:['n1'],hist_reformation:['n1'],hist_revolution:['n1'],hist_industrie:['n1'],ev_krank:['a1','m1','n1','n2'],ev_erbstreit:['a1','m1','m2','n1'],ev_brautwerbung:['a1','m1','n1'],hist_kaiser:['n1'],hist_vaterland:['n1'],hist_preisrevolution:['n1'],hist_silberflotte:['n1'],hist_religionsfrieden:['n1'],hist_bauernkrieg:['n1']};
@@ -274,15 +274,15 @@ function weltBg(alt,wissen){try{if(!S||!S.fac[S.player])return alt;const f=S.pla
   if(!k)return alt;const n=k+'_x1';if(pkOk(n)||PKU[n])return PKU[n]||`img/${n}.webp`;return pkUrl(n)||alt;}catch(x){return alt;}}
 function evImg(k,seed){return k==='siege'?heroImg('siege',seed,true):heroImg('ev_'+k,seed,true);}
 function newsText(n){const d=PROV_DEF[n.pi],c=esc(d.city||d.name),pn=esc(d.name),by=n.by&&FACTIONS[n.by]?esc(FACTIONS[n.by].name):'';
-  if(n.k==='unrest')return{eb:'Meldung · Aufruhr',t:`Unruhen in ${c}`,p:`In ${pn} gärt es. Händler verrammeln ihre Läden, auf den Plätzen sammeln sich Menschen und verfluchen die Statthalter. Bleibt die Lage so, sagt sich die Provinz in der nächsten Runde los.`,tone:'bad'};
-  if(n.k==='revolt')return{eb:'Meldung · Aufstand',t:`${c} hat sich erhoben`,p:`Aufständische haben die Garnison von ${pn} vertrieben und die Tore geschlossen. Die Provinz ist jetzt frei. Mit einem Heer kannst du sie zurückholen, doch die Bürger werden sich daran erinnern.`,tone:'bad'};
+  if(n.k==='unrest')return{eb:'Meldung · Aufruhr',t:`Unruhen in ${c}`,p:`In ${pn} gärt es. Händler verrammeln ihre Läden, auf den Plätzen sammeln sich Menschen und verfluchen die Statthalter. Bleibt die Lage so, sagt sich der Ort in der nächsten Runde los.`,tone:'bad'};
+  if(n.k==='revolt')return{eb:'Meldung · Aufstand',t:`${c} hat sich erhoben`,p:`Aufständische haben die Garnison von ${pn} vertrieben und die Tore geschlossen. Der Ort ist jetzt frei. Mit einem Heer kannst du ihn zurückholen, doch die Bürger werden sich daran erinnern.`,tone:'bad'};
   if(n.k==='lost')return{eb:'Meldung · Verlust',t:`${c} ist gefallen`,p:`${pn} ist an ${by||'den Feind'} gefallen. Rauch steht über den Dächern, Flüchtlinge ziehen mit ihrer Habe über die Straßen. Die Bauten der Stadt haben Schaden genommen.`,tone:'bad'};
   if(n.k==='siege')return{eb:'Meldung · Belagerung',t:`${c} wird belagert`,p:`${by||'Ein Feind'} hat ${pn} eingeschlossen. Jede Runde schwindet die Garnison. Schick ein Heer, um die Belagerung zu brechen, sonst ergibt sich die Stadt.`,tone:'bad'};
   if(n.k==='lvl'){const l=lvlOf(n.pi);return{eb:'Meldung · Wachstum',t:`${c} ist jetzt ${LVL_ART[l]||'ein'} ${LVLN[l]}`,p:`Neue Viertel, Werkstätten und Märkte: ${pn} ist gewachsen. Mehr Bürger zahlen Steuern, und neue Gebäude sind möglich. Die Siedlung braucht jetzt aber auch mehr Waren.`,tone:'good'};}
   if(n.k==='conq')return{eb:'Meldung · Eroberung',t:`${c} gehört dir`,p:`Deine Truppen ziehen in ${pn} ein. Die Bürger beobachten die neuen Herren mit Misstrauen. In den ersten Runden ist mit Unruhe zu rechnen.`,tone:'good'};
   return{eb:'Meldung',t:pn,p:'',tone:'info'};}
 // v362: mehrere gleiche Meldungen einer Runde in einem Fenster statt acht nacheinander; Antippen führt zum Ort
-const NEWS_BUND={lvl:[2,'Meldung · Wachstum',n=>`${n} Orte sind gewachsen`,'Neue Viertel, Werkstätten und Märkte: Mehr Bürger zahlen Steuern, und neue Gebäude sind möglich.','good'],lost:[3,'Meldung · Verlust',n=>`${n} Provinzen sind gefallen`,'Rauch steht über den Dächern, Flüchtlinge ziehen mit ihrer Habe über die Straßen.','bad'],revolt:[3,'Meldung · Aufstand',n=>`${n} Provinzen haben sich erhoben`,'Aufständische haben die Garnisonen vertrieben. Mit einem Heer kannst du die Provinzen zurückholen.','bad'],unrest:[3,'Meldung · Aufruhr',n=>`Unruhen in ${n} Provinzen`,'Es gärt. Bleibt die Lage so, sagen sich diese Provinzen in der nächsten Runde los. Ein Heer vor Ort, ein Fest oder niedrigere Steuern helfen.','bad']};
+const NEWS_BUND={lvl:[2,'Meldung · Wachstum',n=>`${n} Orte sind gewachsen`,'Neue Viertel, Werkstätten und Märkte: Mehr Bürger zahlen Steuern, und neue Gebäude sind möglich.','good'],lost:[3,'Meldung · Verlust',n=>`${n} Orte sind gefallen`,'Rauch steht über den Dächern, Flüchtlinge ziehen mit ihrer Habe über die Straßen.','bad'],revolt:[3,'Meldung · Aufstand',n=>`${n} Orte haben sich erhoben`,'Aufständische haben die Garnisonen vertrieben. Mit einem Heer kannst du die Orte zurückholen.','bad'],unrest:[3,'Meldung · Aufruhr',n=>`Unruhen in ${n} Orte`,'Es gärt. Bleibt die Lage so, sagen sich diese Orte in der nächsten Runde los. Ein Heer vor Ort, ein Fest oder niedrigere Steuern helfen.','bad']};
 function showNewsBund(k,done){const D=NEWS_BUND[k];if(!D)return false;const L=NEWS.filter(n=>n.f===S.player&&n.k===k);if(L.length<D[0])return false;
   for(const n of L)NEWS.splice(NEWS.indexOf(n),1);const row=n=>{const d=PROV_DEF[n.pi],by=n.by&&FACTIONS[n.by]?FACTIONS[n.by].name:'';return k==='lvl'?LVLN[lvlOf(n.pi)]:k==='unrest'?'Ordnung '+fmtNum(provOrder(n.pi)):by?'an '+by:'jetzt frei';};
   showModal(`<div class="ephero evhero" style="background-image:url('${evImg(k,S.turn+'_'+L[0].pi)}')"></div><p class="eyebrow" style="margin:0 0 6px">${D[1]}</p><h2>${D[2](L.length)}</h2><p>${D[3]}</p><div class="list nbund" style="margin-top:12px">${L.map(n=>`<button class="rcard" type="button" data-nb="${n.pi}"><b>${esc(PROV_DEF[n.pi].city||PROV_DEF[n.pi].name)}</b><small>${esc(row(n))}</small></button>`).join('')}</div>`,[{label:'Weiter',cls:'primary',fn:()=>showProvNews(done)}]);
@@ -290,10 +290,10 @@ function showNewsBund(k,done){const D=NEWS_BUND[k];if(!D)return false;const L=NE
 function showProvNews(done){const i=NEWS.findIndex(n=>n.f===S.player);if(i<0){done();return;}if(showNewsBund(NEWS[i].k,done))return;const n=NEWS.splice(i,1)[0],T=newsText(n),pi=n.pi,P=S.prov[pi],next=()=>showProvNews(done);
   let extra='';const btns=[];
   if(n.k==='unrest'&&P.owner===S.player){const neg=orderParts(pi).filter(p=>p[1]<0).sort((a,b)=>a[1]-b[1]).slice(0,4);
-    extra=`<div class="evstat"><span>Ordnung <b class="ord-neg">${fmtNum(provOrder(pi))}</b></span>${neg.map(p=>`<span>${esc(p[0])} <b>${fmtNum(p[1])}</b></span>`).join('')}</div><p class="note">Abhilfe: ein Heer in die Provinz schicken, ${FEST_N[ep()]} veranstalten oder die Steuern senken.</p>`;
+    extra=`<div class="evstat"><span>Ordnung <b class="ord-neg">${fmtNum(provOrder(pi))}</b></span>${neg.map(p=>`<span>${esc(p[0])} <b>${fmtNum(p[1])}</b></span>`).join('')}</div><p class="note">Abhilfe: ein Heer in den Ort schicken, ${FEST_N[ep()]} veranstalten oder die Steuern senken.</p>`;
     const fc=festCost(pi);if(!festOn(P)&&!(P.festCd>S.turn)&&S.fac[S.player].gold>=fc)btns.push({label:`${FEST_N[ep()]} · ${fc} Gold`,cls:'primary',fn:()=>{holdFest(pi);AUDIO.sfx('click');refresh();next();}});}
   if(n.k==='conq'&&P.owner===S.player)extra=`<div class="evstat"><span>Ordnung <b class="${provOrder(pi)<0?'ord-neg':'ord-pos'}">${fmtNum(provOrder(pi))}</b></span><span>Garnison <b>${P.gar}/${garMax(pi)}</b></span></div>`;
-  btns.push({label:'Zur Provinz',fn:()=>{focusProv(pi,6);UI.sel=pi;UI.mode='prov';UI.army=null;refresh();next();}});
+  btns.push({label:'Zum Ort',fn:()=>{focusProv(pi,6);UI.sel=pi;UI.mode='prov';UI.army=null;refresh();next();}});
   btns.push({label:'Weiter',fn:next});
   showModal(`<div class="ephero evhero" style="background-image:url('${evImg(n.k,S.turn+'_'+pi)}')"></div><p class="eyebrow" style="margin:0 0 6px">${T.eb}</p><h2>${T.t}</h2><p class="sub">${esc(PROV_DEF[pi].name)} · ${fmtYear(S.year)}</p><p>${T.p}</p>${extra}`,btns);
   AUDIO.sfx(T.tone==='good'?'win':'horn');}
