@@ -1,0 +1,10 @@
+PASS Republik: kein Erbe, eigene Staatsform, nicht änderbar  {"rep":true,"erbe":null,"gesetz":"Republik","titel":"Erster Konsul von Frankreich","opts":0,"warum":"In einer Republik gibt es keine Erbfolge.","alt":"Lazare Carnot","neu":"Jean-Baptiste Ney","kind":"Étienne","haus":"Nationalkonvent","haus2":"Nationalkonvent","krise":false,"msg":true,"pret":false,"alter":34,"kaiser":[false,"Erstgeburt","König von Frankreich"],"zurueck":"rep"}
+PASS Nach dem Tod wird gewählt, kein Kind folgt, keine Krise  ["Lazare Carnot","Jean-Baptiste Ney","Étienne"]
+PASS Titel ohne König; nach der Kaiserkrönung gilt wieder die Erbfolge  ["Erster Konsul von Frankreich",[false,"Erstgeburt","König von Frankreich"]]
+PASS Andere Republiken  ["frankrep: Erster Konsul von Frankreich","haiti: Präsident von Haiti","usa: Präsident von Virginia und Carolina"]
+FAIL Familienseite spricht von der Republik, nicht vom Thron
+PASS song: Gemahlin trägt nach Hauswechsel nie den Namen des Herrscherhauses  {"n":60,"bad":[]}
+PASS ming: Gemahlin trägt nach Hauswechsel nie den Namen des Herrscherhauses  {"n":60,"bad":[]}
+PASS Keine Fehler  []
+7/8
+ENDE 1 nach 48 s

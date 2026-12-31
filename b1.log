@@ -1,0 +1,22 @@
+PASS hoehe 1: geladen, Tore und Sturmstellen sitzen auf der Mauer  {"art":"hoehe","von":1,"tore":[0],"sturm":[0],"tief":6.5,"mauer":2}
+PASS hoehe 1: Computer gegen Computer endet, niemand steckt in Mauer oder Fels  {"ph":"ende","t":775,"sieg":false,"hof":0,"offen":[true],"leiter":[true],"inMauer":0.074}
+PASS hoehe 2: geladen, Tore und Sturmstellen sitzen auf der Mauer  {"art":"hoehe","von":3,"tore":[0,0,0],"sturm":[0,0],"tief":7.5,"mauer":1}
+PASS hoehe 2: Computer gegen Computer endet, niemand steckt in Mauer oder Fels  {"ph":"ende","t":886,"sieg":true,"hof":2,"offen":[true,true,true],"leiter":[false,false,false],"inMauer":0.002}
+PASS ring 1: geladen, Tore und Sturmstellen sitzen auf der Mauer  {"art":"ring","von":1,"tore":[0],"sturm":[0],"tief":8,"mauer":2}
+PASS ring 1: Computer gegen Computer endet, niemand steckt in Mauer oder Fels  {"ph":"ende","t":636,"sieg":false,"hof":0,"offen":[false],"leiter":[true],"inMauer":0.134}
+PASS ring 2: geladen, Tore und Sturmstellen sitzen auf der Mauer  {"art":"ring","von":2,"tore":[0,0],"sturm":[0,0],"tief":8,"mauer":1}
+PASS ring 2: Computer gegen Computer endet, niemand steckt in Mauer oder Fels  {"ph":"ende","t":895,"sieg":true,"hof":1,"offen":[true,true],"leiter":[false,false],"inMauer":0.016}
+PASS castello 1: geladen, Tore und Sturmstellen sitzen auf der Mauer  {"art":"castello","von":1,"tore":[0],"sturm":[0],"tief":7,"mauer":2}
+PASS castello 1: Computer gegen Computer endet, niemand steckt in Mauer oder Fels  {"ph":"ende","t":597,"sieg":false,"hof":0,"offen":[true],"leiter":[true],"inMauer":0.114}
+PASS castello 2: geladen, Tore und Sturmstellen sitzen auf der Mauer  {"art":"castello","von":2,"tore":[0,0],"sturm":[0,0],"tief":7,"mauer":1}
+PASS castello 2: Computer gegen Computer endet, niemand steckt in Mauer oder Fels  {"ph":"ende","t":541,"sieg":false,"hof":1,"offen":[true,true],"leiter":[false,false],"inMauer":0}
+PASS donjon 1: geladen, Tore und Sturmstellen sitzen auf der Mauer  {"art":"donjon","von":1,"tore":[0],"sturm":[0],"tief":6,"mauer":2}
+PASS donjon 1: Computer gegen Computer endet, niemand steckt in Mauer oder Fels  {"ph":"ende","t":869,"sieg":false,"hof":0,"offen":[true],"leiter":[false],"inMauer":0}
+PASS donjon 2: geladen, Tore und Sturmstellen sitzen auf der Mauer  {"art":"donjon","von":2,"tore":[0,0],"sturm":[0,0],"tief":6,"mauer":1}
+PASS donjon 2: Computer gegen Computer endet, niemand steckt in Mauer oder Fels  {"ph":"ende","t":1347,"sieg":true,"hof":1,"offen":[true,true],"leiter":[false,true],"inMauer":0.002}
+PASS Nach Verteidiger und Lage kommen alle vier Bauweisen vor  {"castello":8,"hoehe":493,"donjon":7,"ring":11}
+PASS Menü: Bauweise wählbar  {"k":["bauw:hoehe","bauw:ring","bauw:castello","bauw:donjon"],"w":true}
+PASS Freie Schlacht startet mit der gewählten Ringburg  {"ph":"aufstellung","art":"ring"}
+PASS keine Fehler  []
+20/20
+ENDE 0 nach 421 s
