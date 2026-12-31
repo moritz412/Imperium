@@ -1,0 +1,57 @@
+rom0 [{"n":"Hastati","p":"A1_hastatus","x":-34,"z":30,"f":0,"atk":11.4,"def":10.3,"mor":62,"np":40,"fern":null},{"n":"Triarii","p":"A1_triarius","x":-17,"z":30,"f":0,"atk":8,"def":9.4,"mor":65,"np":40,"fern":null},{"n":"Velites","p":"A1_veles","x":0,"z":30,"f":0,"atk":6,"def":6,"mor":55,"np":40,"fern":48},{"n":"Equites","p":"A1_eques","x":17,"z":30,"f":0,"atk":12,"def":9,"mor":70,"np":20,"fern":null},{"n":"Berufslegion","p":"A1_legion","x":34,"z":30,"f":0,"atk":12,"def":12,"mor":62,"np":40,"fern":null}]
+Bild rom0_hoch
+Bild rom0_schraeg
+Bild rom0_nah
+Bild rom0_nah2
+rom1 [{"n":"Kettenhemdkrieger","p":"R1_comitat","x":-34,"z":30,"f":0,"atk":11,"def":10,"mor":62,"np":40,"fern":null},{"n":"Speerträger","p":"R1_speer","x":-17,"z":30,"f":0,"atk":8,"def":9.4,"mor":65,"np":40,"fern":null},{"n":"Bogenschützen","p":"M3_toxotes","x":0,"z":30,"f":0,"atk":5.6,"def":5.6,"mor":53,"np":40,"fern":110},{"n":"Panzerreiter","p":"M3_kataphrakt","x":17,"z":30,"f":0,"atk":11.2,"def":8.4,"mor":68,"np":20,"fern":null},{"n":"Berufslegion","p":"R1_comitat","x":34,"z":30,"f":0,"atk":11.9,"def":11.9,"mor":62,"np":40,"fern":null}]
+Bild rom1_hoch
+Bild rom1_schraeg
+Bild rom1_nah
+Bild rom1_nah2
+romsonder [{"n":"Foederaten","p":"M1_huskarl","x":-34,"z":30,"f":0,"atk":12.4,"def":9.8,"mor":62,"np":40,"fern":null},{"n":"Evocati","p":"R1_comitat","x":-17,"z":30,"f":0,"atk":13.3,"def":12.1,"mor":86,"np":40,"fern":null},{"n":"Heerbann","p":"M1_heerbann","x":0,"z":30,"f":0,"atk":7.1,"def":8.4,"mor":65,"np":40,"fern":null},{"n":"Scara","p":"M1_panzerreiter","x":17,"z":30,"f":0,"atk":12.8,"def":11,"mor":70,"np":20,"fern":null},{"n":"Hastati","p":"A1_hastatus","x":34,"z":30,"f":0,"atk":10,"def":9.1,"mor":62,"np":40,"fern":null}]
+Bild romsonder_hoch
+Bild romsonder_schraeg
+Bild romsonder_nah
+Bild romsonder_nah2
+ostrom [{"n":"Thematen-Fußvolk","p":"R1_comitat","x":-34,"z":30,"f":0,"atk":11,"def":10,"mor":62,"np":40,"fern":null},{"n":"Skutatoi","p":"R1_speer","x":-17,"z":30,"f":0,"atk":8,"def":9.4,"mor":65,"np":40,"fern":null},{"n":"Toxotai","p":"M3_toxotes","x":0,"z":30,"f":0,"atk":5.6,"def":5.6,"mor":53,"np":40,"fern":110},{"n":"Thematische Reiter","p":"M3_kataphrakt","x":17,"z":30,"f":0,"atk":11.2,"def":8.4,"mor":68,"np":20,"fern":null},{"n":"Kataphrakten","p":"M3_kataphrakt","x":34,"z":30,"f":0,"atk":11.4,"def":11.5,"mor":68,"np":20,"fern":null}]
+Bild ostrom_hoch
+Bild ostrom_schraeg
+Bild ostrom_nah
+Bild ostrom_nah2
+goten [{"n":"Kettenhemdkrieger","p":"M1_krieger","x":-34,"z":30,"f":0,"atk":11,"def":10,"mor":62,"np":40,"fern":null},{"n":"Speerträger","p":"M1_heerbann","x":-17,"z":30,"f":0,"atk":8,"def":9.4,"mor":65,"np":40,"fern":null},{"n":"Bogenschützen","p":"M1_bogen","x":0,"z":30,"f":0,"atk":6,"def":6,"mor":55,"np":40,"fern":110},{"n":"Panzerreiter","p":"M1_panzerreiter","x":17,"z":30,"f":0,"atk":12,"def":9,"mor":70,"np":20,"fern":null},{"n":"Foederaten","p":"M1_huskarl","x":34,"z":30,"f":0,"atk":12.4,"def":9.8,"mor":62,"np":40,"fern":null}]
+Bild goten_hoch
+Bild goten_schraeg
+Bild goten_nah
+Bild goten_nah2
+franken [{"n":"Kettenhemdkrieger","p":"M1_franke","x":-34,"z":30,"f":0,"atk":11,"def":10,"mor":62,"np":40,"fern":null},{"n":"Sächsische Krieger","p":"M1_krieger","x":-17,"z":30,"f":0,"atk":12.1,"def":9.5,"mor":62,"np":40,"fern":null},{"n":"Schildwall","p":"M1_heerbann","x":0,"z":30,"f":0,"atk":7.5,"def":12,"mor":65,"np":40,"fern":null},{"n":"Heerbann","p":"M1_heerbann","x":17,"z":30,"f":0,"atk":7.1,"def":8.4,"mor":65,"np":40,"fern":null},{"n":"Scara","p":"M1_panzerreiter","x":34,"z":30,"f":0,"atk":12.8,"def":11,"mor":70,"np":20,"fern":null}]
+Bild franken_hoch
+Bild franken_schraeg
+Bild franken_nah
+Bild franken_nah2
+hunnen [{"n":"Hunnische Bogenreiter","p":"M3_st_bogen","x":-34,"z":30,"f":0,"atk":15.2,"def":10.7,"mor":74,"np":20,"fern":99},{"n":"Steppenreiter","p":"M3_st_lanze","x":-17,"z":30,"f":0,"atk":13.2,"def":9.9,"mor":74,"np":20,"fern":null},{"n":"Bogenschützen","p":"M3_st_bogen","x":0,"z":30,"f":0,"atk":6.6,"def":6.6,"mor":58,"np":40,"fern":110},{"n":"Lanzenkrieger","p":"M3_st_speer","x":17,"z":30,"f":0,"atk":9,"def":10.5,"mor":69,"np":40,"fern":null},{"n":"Berittene Bogenschützen","p":"M3_st_bogen","x":34,"z":30,"f":0,"atk":13.1,"def":10.5,"mor":74,"np":20,"fern":83}]
+Bild hunnen_hoch
+Bild hunnen_schraeg
+Bild hunnen_nah
+Bild hunnen_nah2
+sassaniden [{"n":"Dailamiten","p":"M3_ar_schwert","x":-34,"z":30,"f":0,"atk":11.7,"def":10.6,"mor":64,"np":40,"fern":null},{"n":"Paighan-Fußvolk","p":"M3_ar_speer","x":-17,"z":30,"f":0,"atk":8.5,"def":10,"mor":67,"np":40,"fern":null},{"n":"Kamandaran","p":"M3_ar_bogen","x":0,"z":30,"f":0,"atk":6.4,"def":6.4,"mor":57,"np":40,"fern":110},{"n":"Asawaran","p":"M3_ar_reiter","x":17,"z":30,"f":0,"atk":12.5,"def":9.4,"mor":71,"np":20,"fern":null},{"n":"Kataphrakten","p":"M3_kataphrakt","x":34,"z":30,"f":0,"atk":11.4,"def":11.5,"mor":68,"np":20,"fern":null}]
+Bild sassaniden_hoch
+Bild sassaniden_schraeg
+Bild sassaniden_nah
+Bild sassaniden_nah2
+china [{"n":"Dao-Kämpfer","p":"O1_cn_dao","x":-34,"z":30,"f":0,"atk":12.1,"def":11,"mor":65,"np":40,"fern":null},{"n":"Speerträger","p":"O1_cn_speer","x":-17,"z":30,"f":0,"atk":8.8,"def":10.3,"mor":68,"np":40,"fern":null},{"n":"Armbrustschützen","p":"O1_cn_armbrust","x":0,"z":30,"f":0,"atk":6.6,"def":6.6,"mor":58,"np":40,"fern":110},{"n":"Tiger- und Leopardenreiter","p":"O1_cn_reiter","x":17,"z":30,"f":0,"atk":12.5,"def":11.7,"mor":70,"np":20,"fern":null},{"n":"Panzerreiter","p":"O1_cn_reiter","x":34,"z":30,"f":0,"atk":12,"def":9,"mor":70,"np":20,"fern":null}]
+Bild china_hoch
+Bild china_schraeg
+Bild china_nah
+Bild china_nah2
+axt [{"n":"Kettenhemdkrieger I","p":"M1_franke","x":-34,"z":30,"f":0,"atk":11,"def":10,"mor":62,"np":40,"fern":null},{"n":"Kettenhemdkrieger II","p":"M1_krieger","x":-17,"z":30,"f":0,"atk":11,"def":10,"mor":62,"np":40,"fern":null},{"n":"Panzerreiter","p":"M1_panzerreiter","x":0,"z":30,"f":0,"atk":12,"def":9,"mor":70,"np":20,"fern":null},{"n":"Evocati","p":"R1_comitat","x":17,"z":30,"f":0,"atk":13.3,"def":12.1,"mor":86,"np":40,"fern":null},{"n":"Kettenhemdkrieger III","p":"R1_comitat","x":34,"z":30,"f":0,"atk":11,"def":10,"mor":62,"np":40,"fern":null}]
+Bild axt_hoch
+Bild axt_schraeg
+Bild axt_nah
+Bild axt_nah2
+kelten [{"n":"Kettenhemdkrieger","p":"M1_krieger","x":-34,"z":30,"f":0,"atk":11,"def":10,"mor":62,"np":40,"fern":null},{"n":"Speerträger","p":"M1_heerbann","x":-17,"z":30,"f":0,"atk":8,"def":9.4,"mor":65,"np":40,"fern":null},{"n":"Bogenschützen","p":"M1_bogen","x":0,"z":30,"f":0,"atk":6,"def":6,"mor":55,"np":40,"fern":110},{"n":"Panzerreiter","p":"M1_panzerreiter","x":17,"z":30,"f":0,"atk":12,"def":9,"mor":70,"np":20,"fern":null},{"n":"Soldurii","p":"A6_adlig","x":34,"z":30,"f":0,"atk":12.9,"def":10.7,"mor":90,"np":40,"fern":null}]
+Bild kelten_hoch
+Bild kelten_schraeg
+Bild kelten_nah
+Bild kelten_nah2
+Fehler 0
+ENDE 0 nach 1298 s
