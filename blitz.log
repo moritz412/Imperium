@@ -1,0 +1,18 @@
+BILDER 157
+{"t":46402,"ort":"","neu":false,"look3":"","alt":[],"mo":false,"hell":[]}
+{"t":57244,"ort":"neues Spiel","neu":true,"look3":"not all","alt":[],"mo":false,"hell":[]}
+{"t":112340,"ort":"openSettings","neu":true,"look3":"not all","alt":[],"mo":true,"hell":[]}
+{"t":118091,"ort":"openLoad zu","neu":true,"look3":"not all","alt":[],"mo":false,"hell":[]}
+{"t":120666,"ort":"Runde 0","neu":true,"look3":"not all","alt":[],"mo":true,"hell":[]}
+{"t":129819,"ort":"Rundenfenster zu 0","neu":true,"look3":"not all","alt":[],"mo":false,"hell":[]}
+{"t":164219,"ort":"Startmenü","neu":false,"look3":"all","alt":[],"mo":false,"hell":[]}
+{"t":227053,"ort":"republik Runde","neu":true,"look3":"not all","alt":[],"mo":true,"hell":[]}
+{"t":235150,"ort":"republik Rundenfenster zu","neu":false,"look3":"all","alt":[],"mo":false,"hell":[]}
+{"t":330573,"ort":"hannibal Runde","neu":true,"look3":"not all","alt":[],"mo":true,"hell":[]}
+{"t":339286,"ort":"hannibal Rundenfenster zu","neu":false,"look3":"all","alt":[],"mo":false,"hell":[]}
+{"t":407631,"ort":"haudenosaunee Runde","neu":true,"look3":"not all","alt":[],"mo":true,"hell":[]}
+{"t":417891,"ort":"haudenosaunee Rundenfenster zu","neu":false,"look3":"all","alt":[],"mo":false,"hell":[]}
+PASS neue Leiste war im Spiel an  ""
+PASS kein altes oder helles Menü sichtbar  []
+PASS keine Seitenfehler  []
+ENDE 0 nach 426 s

@@ -1,0 +1,6 @@
+PASS Spiel rom 2 Runden + Fenster  ok T3
+PASS Spiel qin 2 Runden + Fenster  ok T3
+PASS Startwelt Epoche 2 + 1 Runde  ok 939
+PASS Keine Seiten-/Konsolenfehler
+SMOKE 4/4 in 76 s
+ENDE 0 nach 79 s
