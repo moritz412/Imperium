@@ -25,3 +25,22 @@ Anzeige: Bronzezeichen „Enge“ an eigenen kämpfenden Truppen (höchstens dre
 ## Bresche der Stadtmauer
 Die heile Wand wird am Schaden aufgeschnitten (`TRM.kerbe`, gemeinsam mit der Burg). Stufe 1 Risse, 2 Ausbruch, 3 Lücke mit Schuttkegel nach `wandHoehe()`. 14 000 bis 22 000 Dreiecke je offener Bresche, erst beim Schaden gebaut.
 Holzwände und die Zitadelle zeigen weiter das alte Bild.
+
+## Messung (Computer gegen Computer, gleicher Stand mit und ohne `?enge=alt`)
+| | vorher | nachher |
+| --- | --- | --- |
+| Stadtsturm, 8 Saaten, 2 Städte, 2 Kräfteverhältnisse, mit und ohne Orte | 56 von 64 | 53 von 64 |
+| Höhenburg, 32 Saaten (17 bis 32 mit der Endfassung) | 24 | 15 bis 18 |
+| Ringburg, 32 Saaten | 16 | 23 bis 26 |
+| Alcázar, 32 Saaten | 11 | 7 bis 9 |
+| Gasse: Reiter gegen Schwert, Siege der Reiter von 8 | 8 (6 s) | 0 bis 1 |
+| Gasse: Piken gegen Schwert, eigene Verluste | 0,8 | 3,3 |
+| Gasse: zugleich Fechtende, Schwert gegen Schwert | 24,8 | 17,4 |
+
+Dieselben Saaten ergeben nicht jedes Mal dasselbe (Höhenburg 6 und 11 von 16 mit gleichem Code). Burgschlachten dauern rund ein Fünftel länger, 3 von 48 waren nach 1300 s nicht entschieden (vorher 0).
+Drei gegen eins hält in der Gasse etwa so lange wie vorher (50 zu 53 s), also doppelt so lange wie im Feld.
+
+## Offen
+- Höhenburg für den Angreifer schwerer, Ringburg leichter.
+- Alcázar: Geführte Burgschützen kommen zu spät über den Graben, Füllen kostet 13 statt 32 % (`burgkampf_t`, zwei Prüfungen schlagen fehl).
+- Bresche in Holzwand und Zitadelle: altes Bild.

@@ -6,6 +6,7 @@
 > **Ableger Städte Roms:** eigener Backlog in `dev/staedte/BACKLOG.md`.
 
 ## Wartet auf Moritz
+- **Mauer und Enge** (Zweig `mauerkampf`, `docs/enge.md`): auf dem iPad ansehen. Offen: Höhenburg ist für den Angreifer schwerer geworden, Ringburg leichter; Alcázar-Schützen kommen spät über den Graben.
 - **Erobern nach Epochen** (Konzept `docs/konzept_eroberung_epochen.md`, 30.12.): Etappe 0 gemessen, Etappe 1 und 2 in Arbeit (Zweig `erobern1`), Hebel siehe `docs/erobern_hebel.md`.
 - **Probeviertel noch einmal ansehen**: Das Punktmuster beim Überblenden ist weg. Bitte Seite neu laden und auf iPad und iPhone einmal messen: https://claude.ai/artifact/9VL8wL8jtrRh9xABTP6da1
 - Spielprotokoll nach einer Schlacht schicken: Einstellungen, Grafik, Spielprotokoll, Kopieren. Zeigt Bildrate, Ruckler und Abstürze auf deinen Geräten.

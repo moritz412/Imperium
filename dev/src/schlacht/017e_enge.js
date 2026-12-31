@@ -69,7 +69,7 @@ function gangSchritt(u,i,st,dt){   // Höhe und Weg auf Treppe und Gang. true = 
   const A=aufgang(q),r=a===GA_AUF?1:-1,v=(A.leiter&&sGt[i]<A.L?1.15:1.45)*(st===S_FLIEH?1.6:1)*sJit[i];sGt[i]+=r*v*dt;
   if(sGt[i]>=A.G){sGa[i]=GA_OBEN;sWY[i]=gangHoch(q,sX[i],sZ[i]);return true;}
   if(sGt[i]<=0){sGa[i]=0;sWY[i]=0;return false;}
-  gangOrt(A,sGt[i],gangSpur(A,i));const k=Math.min(1,dt*9);sX[i]+=(_ga[0]-sX[i])*k;sZ[i]+=(_ga[1]-sZ[i])*k;sWY[i]=_ga[2];
+  gangOrt(A,sGt[i],gangSpur(A,i));const k=Math.hypot(_ga[0]-sX[i],_ga[1]-sZ[i])>.7?Math.min(1,dt*9):1;sX[i]+=(_ga[0]-sX[i])*k;sZ[i]+=(_ga[1]-sZ[i])*k;sWY[i]=_ga[2];
   const s=sGt[i]<A.L,wx=s?A.kx-A.fx:A.ox-A.kx,wz=s?A.kz-A.fz:A.oz-A.kz,l=Math.hypot(wx,wz)||1;sVX[i]=wx/l*r*v;sVZ[i]=wz/l*r*v;sR[i]+=wrap(Math.atan2(wx,wz)+(r<0&&!A.leiter?PI:0)-sR[i])*Math.min(1,dt*8);return true;}
 const gangKlettert=i=>ENGE_AN&&sGa[i]>GA_OBEN&&BU&&sGt[i]<aufgang(WA.L[sGq[i]]).L;
 const gangSturz=j=>{if(ENGE_AN&&sGa[j]>GA_OBEN){sFall[j]=sWY[j];sWY[j]=0;}sGa[j]=0;};   // auf der Treppe getroffen: er fällt hinunter
