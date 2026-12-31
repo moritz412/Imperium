@@ -203,6 +203,7 @@ PKREG.pk_n2=(
 // v514 (30.12.): iPad: Hoch braucht in Schlachten etwa ein Viertel weniger Grafikspeicher bei gleichem Bild, beendete Schlachten werden frei, kein Umschalten des Lichts im Kampf, Laden in kleinen Schritten, Karte rechnet weniger
 // v515 (30.12.): Hof und Familie als gemalter Saal mit vier Seiten: Aemter, Familie, Staende, Glaube; Personen, Stammbaum, Hausgesetz und Statthalter als eigene Seiten
 // v516 (30.12.): Truppen der Neuzeit tragen ihre Uniformen: Briten rot, Franzosen blau, kein ausgebranntes Weiss, Pferde natuerlicher; ruhigere Wiese, groessere Fahnen, weniger Staub
+// v517 (30.12.): Burgkampf: Mauern und Tore brechen wirklich, Graben mit Faschinen fuellen, Setzschilde fuer Schuetzen, Geraet an- und abwaehlen, Aufstellung ausser Schussweite; Gelaende und Figuren an der Burg sauber
 const KU_LISTE={korea:'conq:amn denker:amn erbstreit:amn ernte:amn feldherr:amn feuer:amn gelehrte:amn haendler:amn heirat:amn krank:amn lost:amn revolt:amn seuche:amn soeldner:amn thron:amn triumph:amn ueberfall:amn unrest:amn',
   sea:'conq:amn denker:amn erbstreit:amn ernte:amn feldherr:amn feuer:amn gelehrte:amn haendler:amn heirat:amn krank:amn lost:amn revolt:amn seuche:amn soeldner:amn thron:amn triumph:amn ueberfall:amn unrest:amn',
   na:'conq:amn denker:amn erbstreit:amn ernte:amn feldherr:amn feuer:amn gelehrte:amn haendler:amn heirat:mn krank:mn lost:amn revolt:amn seuche:amn soeldner:amn thron:amn triumph:amn ueberfall:amn unrest:amn',
