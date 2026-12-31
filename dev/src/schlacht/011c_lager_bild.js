@@ -48,7 +48,7 @@ function fwTeile(){
   neu('schanz');profil([[2.6,.02,erde],[2.2,.07,dr],[1.3,.07,erde],[.7,.55,gras],[.2,.85,erdeH],[-.3,.82,erdeH],[-1.2,.02,erdeH]],4);
   for(let x=-1.6;x<2;x+=.8)stab([x-.38,.86,-.02+(rn()-.5)*.1],[x+.38,.86,(rn()-.5)*.1],.11,.11,ton(holzD,.2),5);
   neu('korb');for(let i=0;i<4;i++){const x=-1.5+i,h=1.15+rn()*.15,n=8;for(let k=0;k<n;k++){const a=k/n*TAU,b=(k+1)/n*TAU;for(let j=0;j<4;j++){const p=(w,y)=>[x+Math.cos(w)*.46,y,Math.sin(w)*.46];quad(F,p(a,j*h/4),p(b,j*h/4),p(b,(j+1)*h/4),p(a,(j+1)*h/4),ton((j+k)%2?lin3(0xb0945f):lin3(0x8c7048),.12));}
-      tri(F,[x+Math.cos(a)*.46,h-.02,Math.sin(a)*.46],[x+Math.cos(b)*.46,h-.02,Math.sin(b)*.46],[x,h+.3,0],ton(erdeH,.15));stab([x+Math.cos(a)*.47,0,Math.sin(a)*.47],[x+Math.cos(a)*.47,h+.12,Math.sin(a)*.47],.028,.022,holzD,3);}}
+      tri(F,[x+Math.cos(a)*.46,h-.02,Math.sin(a)*.46],[x+Math.cos(b)*.46,h-.02,Math.sin(b)*.46],[x,h+.3,0],ton(erdeH,.15));stab([x+Math.cos(a)*.47,0,Math.sin(a)*.47],[x+Math.cos(a)*.47,h+.08,Math.sin(a)*.47],.018,.015,holzH,3);}}
   neu('reiter');stab([-1.95,.72,0],[1.95,.72,0],.11,.11,ton(holz,.1),6);for(let x=-1.7;x<1.9;x+=.48){const s=Math.round(x/.48)&1?1:-1;for(const q of[-1,1]){const a=[x,.02,q*.72*1],b=[x+s*.05,1.42,-q*.72];stab(a,[x,.72,0],.012,.05,holzH,3);stab([x,.72,0],b,.05,.012,holzH,3);}}
   neu('pfaehle');for(let r=0;r<2;r++)for(let x=-1.8+r*.3;x<2;x+=.62){stab([x+(rn()-.5)*.1,-.15,-.35+r*.55],[x+(rn()-.5)*.15,1.15+rn()*.3,.55+r*.55],.085,.012,ton(r?holz:holzH,.2),4);}
   neu('verhau');for(let i=0;i<9;i++){const x=-1.7+i*.43,z=(rn()-.5)*.7,e=[x+(rn()-.5)*1.2,.55+rn()*.7,z+.9+rn()*.5];stab([x,.12,z-.9],e,.14,.04,ton(holzD,.3),5);
