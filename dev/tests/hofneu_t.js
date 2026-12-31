@@ -19,7 +19,7 @@ const ist=async(n,re)=>{const w=await wo();ok(n,re.test(w),w);};
 const X=()=>tipp('#szene:not([hidden]) > .szx, #modal:not([hidden]) .dlgx');
 const wahl=(i=0)=>tipp(`#szene .hzv [data-i="${i}"]:not([disabled])`,1500);
 const zurKarte=async()=>{await js(()=>{try{SZ.weg();}catch(e){}closeModal();UI.mode='idle';UI.sel=null;UI.army=null;LTAB=null;RW=[];try{navFresh();}catch(e){}refresh();});await p.waitForTimeout(600);};
-const hof=async t=>{await zurKarte();await tipp('[data-lt="hof"]',1800);if(t)await tipp(`#szene [data-hzt="${t}"]`,1500);};
+const hof=async t=>{await zurKarte();await tipp('[data-lt="hof"]',1800);if(t)await tipp(`#szene [data-hzt="${t}"]`,1500);else if(await js(()=>SZ.el.classList.contains('lesz')))await tipp('#szene [data-lea]',1500);};   // vorn die Leute, dahinter die Ämter
 
 // ---------- Partie ----------
 const partie=(f,e)=>js(([f,e])=>{try{SZ.weg();}catch(x){}closeModal();newGame(f);const me=S.player;S.fac[me].alive=true;S.fac[me].born=true;S.epoch=e;S.fac[me].epoch=e;
@@ -29,8 +29,8 @@ const partie=(f,e)=>js(([f,e])=>{try{SZ.weg();}catch(x){}closeModal();newGame(f)
 await partie('rom',0);await p.waitForTimeout(5000);
 
 // ---------- 1. Vier Seiten ----------
-await zurKarte();console.log('  oben am Hof-Knopf:',await js(()=>{const r=document.querySelector('[data-lt="hof"]').getBoundingClientRect(),e=document.elementFromPoint(r.x+r.width/2,r.y+Math.min(r.height/2,30));return e?e.id+' '+e.className+' '+(e.closest('[id]')||{}).id:'';}));await hof();await ist('Hof öffnet den Saal (Ämter)',/\bhsz\b/);
-ok('Vier Seiten: Ämter, Familie, Stände, Glaube',await js(()=>[...document.querySelectorAll('#szene [data-hzt]')].map(b=>b.textContent).join()==='Ämter,Familie,Stände,Glaube'));
+await zurKarte();await tipp('[data-lt="hof"]',1800);await ist('Hof zeigt zuerst die Leute',/lesz/);await foto('rom_leute');ok('Höchstens sechs Leute, jeder mit Gesicht und Namen',await js(()=>{const L=[...document.querySelectorAll('#szene .lep:not(.fort)')];return L.length>0&&L.length<=6&&L.every(b=>b.querySelector('img')&&b.querySelector('b').textContent);}));await zurKarte();console.log('  oben am Hof-Knopf:',await js(()=>{const r=document.querySelector('[data-lt="hof"]').getBoundingClientRect(),e=document.elementFromPoint(r.x+r.width/2,r.y+Math.min(r.height/2,30));return e?e.id+' '+e.className+' '+(e.closest('[id]')||{}).id:'';}));await hof();await ist('Hof öffnet den Saal (Ämter)',/\bhsz\b/);
+ok('Vier Seiten: Leute, Familie, Stände, Glaube',await js(()=>[...document.querySelectorAll('#szene [data-hzt]')].map(b=>b.textContent).join()==='Leute,Familie,Stände,Glaube'));
 ok('Drei Bewerber, die Frage nennt die Aufgabe',await js(()=>document.querySelectorAll('#szene .hk').length===3&&/\?$/.test(document.querySelector('#szene .hfq h2').textContent)));
 ok('Drei verschiedene Gesichter',await js(()=>new Set([...document.querySelectorAll('#szene .hk img')].map(i=>i.src)).size===3));await foto('rom_amt');
 const amt=()=>js(()=>({n:Object.keys(hofOf(S.player)).length,g:S.fac[S.player].gold}));
@@ -38,7 +38,7 @@ let A=await amt();await tipp('#szene [data-hap]',1500);let B=await amt();ok('Amt
 await js(()=>{const t=document.getElementById('toast');t.textContent='';t.classList.add('out');});await tipp('#szene [data-hfire]',1500);if(await js(()=>!!document.querySelector('#szene .hzv')))await wahl(0);if(await js(()=>!document.getElementById('modal').hidden))await tipp('#dialog .actions .primary, #dialog .actions button',1500);ok('Amt: entlassen',(await amt()).n===A.n);
 await hof();await tipp('#szene [data-hof="haltung"]');await ist('Hofhaltung: Auswahl',/wahl/);await foto('rom_wahl_haltung');await wahl(1);
 ok('Hofhaltung ändern',await js(()=>hofhStufe(S.player)!==undefined));await hof();await tipp('#szene [data-hof="haltung"]');ok('Reichsfest steht zur Wahl',await js(()=>/Reichsfest/.test(document.querySelector('#szene .hzv').textContent)));await tipp('#szene .hzv [data-nein]');await ist('Lieber nicht → Saal',/\bhsz$/);
-await X();await ist('✕ aus dem Hof → Karte',/^karte$/);
+await X();await ist('✕ aus den Ämtern → Leute',/lesz/);await X();await ist('✕ aus dem Hof → Karte',/^karte$/);
 
 // ---------- 2. Familie, Stammbaum, Person, Gesetz ----------
 await js(()=>{const me=S.player,D=dynOf(me);const k=orName(newPerson('m',20),me);adultTraits(k);k.pa=D.ruler.id;const j=orName(newPerson('m',9),me);j.pa=D.ruler.id;D.kids=[k,j];D.heir=j.id;window.__k=k.id;window.__j=j.id;});
@@ -122,7 +122,7 @@ const messen=()=>js(()=>{const L=[...document.querySelectorAll('#szene h1,#szene
     let flaeche=false,schatten=c.textShadow!=='none';for(let x=e;x&&x!==SZ.el;x=x.parentElement){const s=getComputedStyle(x);if(s.backgroundImage!=='none'||!/rgba\(0, 0, 0, 0\)|transparent/.test(s.backgroundColor))flaeche=true;}
     const dunkel=lum(c.color)<.05;if(!dunkel&&!e.disabled&&(lum(c.color)+.05)/(lum('rgb(29,24,18)')+.05)<4.5)matt.push(t+' '+c.color);if(!flaeche&&!schatten)matt.push('ohne Schatten: '+t);}return{klein,matt};});
 for(const[n,f,e]of[['rom','rom',0],['china','qin',0],['japan','heian',2],['osmanen','osmanen',3],['neuzeit','briten',4]]){await partie(f,e);await p.waitForTimeout(2500);
-  for(const[s,auf]of[['amt',"openHof('hof')"],['fam',"openHof('fam')"],['staende',"openHof('pol')"],['glaube',"openHof('kir')"],['statthalter',"szGov(PROV_DEF[provsOf(S.player)[0]].reg)"],['lage',"szLage()"]]){
+  for(const[s,auf]of[['leute',"openHof('hof')"],['amt',"openHof('amt')"],['fam',"openHof('fam')"],['staende',"openHof('pol')"],['glaube',"openHof('kir')"],['statthalter',"szGov(PROV_DEF[provsOf(S.player)[0]].reg)"],['lage',"szLage()"]]){
     await zurKarte();await js(auf);await p.waitForTimeout(1200);await foto(`${n}_${s}`);const M=await messen();ok(`${n} ${s}: Schrift ≥ 14 px`,!M.klein.length,M.klein.slice(0,4));ok(`${n} ${s}: lesbar (hell, Schatten oder Fläche)`,!M.matt.length,M.matt.slice(0,4));}}
 
 await partie('rom',0);await p.waitForTimeout(2000);

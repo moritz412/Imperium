@@ -1,7 +1,7 @@
 /* ===================== PERSONEN STATT POSTEN (28.12., dev/docs/konzept_personen.md) =====================
    Höchstens sechs Leute (2 Feldherren, 2 Amtsträger, 1 Statthalter, 1 Familienmitglied) bekommen einen Wunsch und einen Makel.
    Alles hängt am Menschen selbst (obj.pe), S.pe hält nur Kennungen, Takt und wartende Szene: höchstens eine Entscheidung je PE_ABSTAND Runden,
-   gemeinsam gezählt mit den Ereignisketten. Nur der Spieler; KI, Mehrspieler und erzählte Kampagnen bleiben unberührt. Schalter PE_AN. */
+   gemeinsam gezählt mit den Ereignisketten. Wesen, Gedächtnis, Vorzeichen: 101b. Geschichten: 101c. Vorderseite des Hofs: 107c. Nur der Spieler; KI, Mehrspieler und erzählte Kampagnen bleiben unberührt. Schalter PE_AN. */
 let PE_AN=true;
 const PE_ABSTAND=10,PE_START=8,PE_PLATZ={gen:2,off:2,gov:1,fam:1},PE_MAX=6;
 const peAn=()=>{try{return PE_AN&&!!S&&!S.scen&&!S.mp&&!!S.fac[S.player]&&alive(S.player);}catch(e){return false;}};
@@ -34,7 +34,7 @@ function peAlle(){const f=S.player,F=S.fac[f],O=[];
   return O;}
 // Gewicht für die Auswahl: die stärksten Feldherren, die wichtigsten Ämter, die größte Region, der Erbe
 function peW(p){const f=S.player,o=p.obj;if(p.rolle==='gen')return o.lvl*1000+(o.hon||0)*200+p.ort.units.length*10+Math.min(9,o.xp/100);if(p.rolle==='off')return(7-OKEYS.indexOf(p.ort))*10+o.s;if(p.rolle==='gov')return regTax(f,p.ort);
-  const D=dynOf(f),h=dynHeir(f);return(h&&h.id===o.id?100:0)+(D.kids.includes(o)?50:0)+o.age/10;}
+  const D=dynOf(f),h=dynHeir(f);const erb=h&&h.id===o.id;/* wer übergangen wurde, hat mehr zu erzählen als der Erbe */return(erb?100:0)+(D.kids.includes(o)?50:0)+o.age/10+(!erb&&h&&o.age>=18&&o.spOf==null?(o.sex==='m'?110:55)+dynPos(o)*8:0);}
 const peFinde=id=>peAlle().find(p=>p.obj.pe&&p.obj.pe.id===id&&!p.obj.pe.ende)||null;
 const peListe=()=>{const P=peS(),A=peAlle();return Object.keys(P.L).map(id=>A.find(p=>p.obj.pe&&p.obj.pe.id===+id)).filter(Boolean);};
 function peOrt(p){const f=S.player;if(p.rolle==='gen')return S.prov[p.ort.p].owner===f?p.ort.p:capitalOf(f);if(p.rolle==='gov')return regOwn(f,p.ort).sort((a,b)=>lvlOf(b)-lvlOf(a)||a-b)[0];return capitalOf(f);}
@@ -42,10 +42,11 @@ const peFeind=f=>rivals(f).filter(x=>x!=='horde'&&alive(x)&&provsOf(x).length&&k
 // ---------- Wunsch und Makel ----------
 const PE_WR={gen:['kommando','rache','heirat','amt','ruhe'],off:['amt','bau','heirat','ruhe'],gov:['bau','ruhe','amt','heirat'],fam:['kommando','amt','heirat','bau','rache']};
 const PE_M={geiz:'Geizig',zorn:'Jähzornig',trunk:'Trinkt',schuld:'Verschuldet',eitel:'Eitel',grausam:'Grausam'};
-function peWunsch(p,nicht){const f=S.player,x=peFeind(f),D=dynOf(f),L=PE_WR[p.rolle].filter(w=>w!==nicht&&!(w==='rache'&&!x)&&!(w==='heirat'&&p.rolle==='fam'&&(p.obj.sp||p.obj.bet||p.obj.spOf!=null)));const w=L[peHex(p.n+w_(p)+S.turn)%L.length];return{w,x:w==='rache'?x:null};}
+// Nicht alle wollen dasselbe: was schon jemand aus dem Kreis will, kommt zuletzt
+function peWunsch(p,nicht){const f=S.player,x=peFeind(f),D=dynOf(f),da=new Set(peListe().filter(q=>q.obj!==p.obj).map(q=>q.obj.pe.w)),L0=PE_WR[p.rolle].filter(w=>w!==nicht&&!(w==='rache'&&!x)&&!(w==='heirat'&&p.rolle==='fam'&&(p.obj.sp||p.obj.bet||p.obj.spOf!=null))),L1=L0.filter(w=>!da.has(w)),L=L1.length?L1:L0;const w=L[peHex(p.n+w_(p)+S.turn)%L.length];return{w,x:w==='rache'?x:null};}
 function w_(p){return p.rolle+(p.obj.pe?p.obj.pe.erf:0);}
-function peNeu(p){const P=peS(),o=p.obj,h=peHex(p.n+'|'+p.rolle+S.player),tr=o.tr||[],m=tr.includes('grausam')?'grausam':tr.includes('trinker')?'trunk':o.t==='gierig'?'geiz':o.t==='korrupt'?'schuld':Object.keys(PE_M)[h%6];
-  o.pe={id:++P.n,m,vt:0,erf:0,st:'',a:Math.min(46,Math.floor(o.age||28+h%14)),seit:S.turn,nx:S.turn+2,k:h>>3&1};Object.assign(o.pe,peWunsch(p));P.L[o.pe.id]={rolle:p.rolle,n:p.n,e:ep(),ln:S.logN||0,fe:0};return o.pe;}
+function peNeu(p){const P=peS(),o=p.obj,h=peHex(p.n+'|'+p.rolle+S.player),tr=o.tr||[],m=tr.includes('grausam')?'grausam':tr.includes('trinker')?'trunk':o.t==='gierig'?'geiz':o.t==='korrupt'?'schuld':(L=>L[h%L.length])((da=>Object.keys(PE_M).filter(k=>!da.has(k)))(new Set(peListe().map(q=>q.obj.pe.m)))||[])||Object.keys(PE_M)[h%6];
+  o.pe={id:++P.n,m,vt:0,erf:0,st:'',a:Math.min(46,Math.floor(o.age||28+h%14)),seit:S.turn,nx:S.turn+2,k:h>>3&1};Object.assign(o.pe,peWunsch(p));P.L[o.pe.id]={rolle:p.rolle,n:p.n,e:ep(),ln:S.logN||0,fe:0};peGanz(p);return o.pe;}
 function peWahl(){hofOf(S.player);dynOf(S.player);const P=peS(),A=peAlle();
   for(const rolle in PE_PLATZ){const C=A.filter(p=>p.rolle===rolle&&!(p.obj.pe&&p.obj.pe.ende)).sort((a,b)=>!!b.obj.pe-!!a.obj.pe||peW(b)-peW(a));let n=C.filter(p=>p.obj.pe&&P.L[p.obj.pe.id]).length;
     for(const p of C){if(n>=PE_PLATZ[rolle]||Object.keys(P.L).length>=PE_MAX)break;if(p.obj.pe&&P.L[p.obj.pe.id])continue;peNeu(p);n++;}}}
@@ -53,26 +54,31 @@ function peWahl(){hofOf(S.player);dynOf(S.player);const P=peS(),A=peAlle();
 const peMakelAn=q=>!(q.mz>S.turn);
 function peKlein(p){const q=p.obj.pe,o={order:0,mor:0,gold:0};if(!q)return o;const x=q.st==='rival'?2:1;
   if(peMakelAn(q)){if(q.m==='grausam')o.order-=1*x;else if(q.m==='zorn')o.order-=.5*x;else if(q.m==='schuld'||q.m==='eitel')o.gold+=Math.round(3*EPOCH_INC[ep()])*x;else if(p.rolle==='gen')o.mor-=3*x;else o.order-=.5*x;}
+  if(q.tg==='gerecht'||q.tg==='beliebt'){if(p.rolle!=='gen')o.order+=.5;}else if(q.tg==='tapfer'&&p.rolle==='gen')o.mor+=2;
   if(q.st==='treu'){if(p.rolle==='gen')o.mor+=3;else o.order+=.5;}o.order=Math.max(-1.5,o.order);return o;}
 function peWirkTxt(p){const K=peKlein(p),L=[],pi=peOrt(p);if(K.order&&pi!=null)L.push(`Ordnung ${keZ(K.order)} in ${keDo(pi)}`);if(K.mor)L.push(`Moral ${keZ(K.mor)}`);if(K.gold)L.push(`kostet ${K.gold} Gold je Runde`);return L.join(', ');}
-let PE_C=null;function peCache(){const k=S.turn+'|'+S.player+'|'+ep()+'|'+S.armies.reduce((h,a)=>h*31+a.p|0,S.armies.length)+'|'+(S.pe?S.pe.r||0:0);if(PE_C&&PE_C.S===S&&PE_C.k===k)return PE_C;const C=PE_C={S,k,o:{},gold:0};if(peAn()&&S.pe&&S.pe.L)for(const p of peListe()){const K=peKlein(p),pi=peOrt(p);C.gold+=K.gold;if(K.order&&pi!=null){const L=C.o[pi]=C.o[pi]||[],da=L.reduce((s,x)=>s+x[1],0),v=Math.max(K.order,Math.min(0,-1.5-da));if(v)L.push([`${p.n}${p.obj.pe.st==='rival'?' (Rivale)':''}`,v]);}}return C;}
+let PE_C=null;function peCache(){const k=S.turn+'|'+S.player+'|'+ep()+'|'+S.armies.reduce((h,a)=>h*31+a.p|0,S.armies.length)+'|'+(S.pe?S.pe.r||0:0);if(PE_C&&PE_C.S===S&&PE_C.k===k)return PE_C;const C=PE_C={S,k,o:{},gold:0};if(peAn()&&S.pe&&S.pe.L)for(const p of peListe()){const K=peKlein(p),pi=peOrt(p);C.gold+=K.gold;if(K.order&&pi!=null){const L=C.o[pi]=C.o[pi]||[],da=L.reduce((s,x)=>s+x[1],0),v=Math.max(K.order,Math.min(0,-1.5-da));if(v)L.push([`${p.n}`,v]);}}return C;}
 const peFrisch=()=>{PE_C=null;if(S&&S.pe)S.pe.r=(S.pe.r||0)+1;};
 {const _o=orderParts;orderParts=function(pi){const L=_o.apply(this,arguments);if(PE_AN&&S&&S.pe&&S.prov[pi]&&S.prov[pi].owner===S.player){const z=peCache().o[pi];if(z)return L.concat(z);}return L;};
  const _g=genFx;genFx=function(a,k){let v=_g.apply(this,arguments);if(k==='mor'&&PE_AN&&a&&a.gen&&a.gen.pe&&!a.gen.pe.ende&&S&&a.f===S.player&&S.pe&&S.pe.L&&S.pe.L[a.gen.pe.id])v+=peKlein({rolle:'gen',obj:a.gen}).mor;return v;};
  const _h=hofCost;hofCost=function(f){const v=_h.apply(this,arguments);return PE_AN&&S&&S.pe&&f===S.player?v+peCache().gold:v;};}
 // Kurzer Satz auf der Porträtkarte, dort wo der Mensch schon steht
-function peWill(p){const q=p.obj.pe;return({amt:'Will einen höheren Rang',kommando:p.rolle==='gen'?'Will ein größeres Kommando':'Will ein eigenes Kommando',rache:`Will Rache an ${q.x&&FACTIONS[q.x]?FACTIONS[q.x].name:'einem alten Feind'}`,bau:'Will einen Bau, der bleibt',heirat:'Sucht eine Heirat',ruhe:'Will Ruhe an der Grenze'})[q.w];}
+function peWill(p){const q=p.obj.pe;return({amt:'Will einen höheren Rang',kommando:p.rolle==='gen'?'Will ein größeres Kommando':'Will ein eigenes Kommando',rache:`Will Rache an ${q.x&&FACTIONS[q.x]?peReich(q.x):'einem alten Feind'}`,bau:'Will einen Bau, der bleibt',heirat:'Sucht eine Heirat',ruhe:'Will Ruhe an der Grenze'})[q.w];}
 function peZeile(o){try{if(!peAn()||!o||!o.pe||o.pe.ende||!S.pe||!S.pe.L||!S.pe.L[o.pe.id])return'';const p=peListe().find(x=>x.obj===o);if(!p)return'';const q=o.pe,w=peMakelAn(q)?peWirkTxt(p):'';
-  return`<span class="pez${q.st==='rival'?' riv':''}">${esc(peWill(p))}. ${PE_M[q.m]}${w?`: ${esc(w)}`:''}.${q.st?` <b>${q.st==='treu'?'Treu':'Rivale'}</b>`:''}</span>`;}catch(e){console.warn('Personen',e);return'';}}
+const n=peNaehe(p);return`<span class="pez${n<2?' riv':''}">${esc(peWill(p))}. ${peEigen(q)}${w?` (${esc(w)})`:''}. <b>${PE_NAH[n]}</b></span>`;}catch(e){console.warn('Personen',e);return'';}}
+const peZw=(n,g)=>{const w=['null','eine','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn','elf','zwölf'][n]||'viele';return g?w[0].toUpperCase()+w.slice(1):w;},peSeit=r=>r<12?'Seit einiger Zeit':r<30?'Seit Jahren':'Seit vielen Jahren';
 // ---------- Was er getan hat ---------- (jede Szene nimmt darauf Bezug)
-const peV=(o,s)=>{const w=o.sex==='f';return s.replace(/\{(er|Er|ihm|ihn|Ihm|Ihn|sein|Sein|seine|Seine|seiner|seinen)\}/g,(m,k)=>w?({er:'sie',Er:'Sie',ihm:'ihr',ihn:'sie',Ihm:'Ihr',Ihn:'Sie',sein:'ihr',Sein:'Ihr',seine:'ihre',Seine:'Ihre',seiner:'ihrer',seinen:'ihren'})[k]:k);};
+const peV=(o,s)=>{const w=o.sex==='f';return s.replace(/\{(er|Er|ihm|ihn|Ihm|Ihn|sein|Sein|seine|Seine|seiner|seinen|Seinen|seinem|seines)\}/g,(m,k)=>w?({er:'sie',Er:'Sie',ihm:'ihr',ihn:'sie',Ihm:'Ihr',Ihn:'Sie',sein:'ihr',Sein:'Ihr',seine:'ihre',Seine:'Ihre',seiner:'ihrer',seinen:'ihren',Seinen:'Ihren',seinem:'ihrem',seines:'ihres'})[k]:k);};
 function peTat(p){const o=p.obj,q=o.pe,f=S.player,r=Math.max(1,S.turn-q.seit),L=[];
-  if(p.rolle==='gen'){const d=o.dd||{};if(d.c)L.push(`{Er} hat dir ${d.c===1?'eine Stadt':`${d.c} Städte`} erobert.`);if(d.w)L.push(`${d.w===1?'Eine Schlacht':`${d.w} Schlachten`} hat {er} für dich gewonnen.`);if(d.d)L.push(`${d.d===1?'Einmal':`${d.d}-mal`} hat {er} einen Angriff auf dein Land abgewehrt.`);if(o.hon)L.push(`Im Heer nennt man {ihn} „${genTitle(o,f)}“.`);if(!L.length&&d.l)L.push(`{Er} hat eine Niederlage überstanden und das Heer zusammengehalten.`);
-    if(!L.length){const n=p.ort.units.length===1?'eine Einheit':`${p.ort.units.length} Einheiten`,w=PROV_DEF[p.ort.p].name;L.push(r<5?`Noch hat {er} für dich keine Schlacht geschlagen, doch {er} führt ${n} in ${w}.`:`Seit ${krRunden(r)} führt {er} ${n} in ${w}.`);}}
-  else if(p.rolle==='off'){L.push(o.xp>=40?`Seit vielen Jahren versieht {er} {sein} Amt, und niemand am Hof kennt es besser.`:r<5?`Das Amt als ${peRang(p)} versieht {er} erst seit Kurzem, doch die Schreiber gehorchen {ihm} schon.`:`Seit ${krRunden(r)} dient {er} dir als ${peRang(p)}.`);}
-  else if(p.rolle==='gov'){const g=REG[p.ort].name,n=(o.rep&&o.rep.b.length)||0;const d=S.turn-(o.since==null?q.seit:o.since);L.push(n?`${n===1?'Ein Bau ist':`${n} Bauten sind`} zuletzt unter {ihm} in ${g} entstanden.`:d<5?`${g} untersteht {ihm} erst seit Kurzem, und {er} führt die Provinz in deinem Namen.`:`Seit ${krRunden(d)} hält {er} ${g} für dich.`);}
+  if(p.rolle==='gen'){const d=o.dd||{};if(d.c)L.push(`{Er} hat dir ${d.c===1?'eine Stadt':`${peZw(d.c)} Städte`} erobert.`);if(d.w)L.push(`${d.w===1?'Eine Schlacht':`${peZw(d.w,1)} Schlachten`} hat {er} für dich gewonnen.`);if(d.d)L.push(`${d.d===1?'Einmal':`${d.d}-mal`} hat {er} einen Angriff auf dein Land abgewehrt.`);if(o.hon)L.push(`Im Heer nennt man {ihn} „${genTitle(o,f)}“.`);if(!L.length&&d.l)L.push(`{Er} hat eine Niederlage überstanden und das Heer zusammengehalten.`);
+    if(!L.length){const n=p.ort.units.length===1?'eine Einheit':`${p.ort.units.length} Einheiten`,w=PROV_DEF[p.ort.p].name;L.push(r<5?`Noch hat {er} für dich keine Schlacht geschlagen, doch {er} führt ${n} in ${w}.`:`${peSeit(r)} führt {er} ${n} in ${w}.`);}}
+  else if(p.rolle==='off'){L.push(o.xp>=40?`Seit vielen Jahren versieht {er} {sein} Amt, und niemand am Hof kennt es besser.`:r<5?`Das Amt als ${peRang(p)} versieht {er} erst seit Kurzem, doch die Schreiber gehorchen {ihm} schon.`:`${peSeit(r)} dient {er} dir als ${peRang(p)}.`);}
+  else if(p.rolle==='gov'){const g=REG[p.ort].name,n=(o.rep&&o.rep.b.length)||0;const d=S.turn-(o.since==null?q.seit:o.since);L.push(n?`${n===1?'Ein Bau ist':`${n} Bauten sind`} zuletzt unter {ihm} in ${g} entstanden.`:d<5?`${g} untersteht {ihm} erst seit Kurzem, und {er} führt die Provinz in deinem Namen.`:`${peSeit(d)} hält {er} ${g} für dich.`);}
   else{const D=dynOf(f),h=dynHeir(f);L.push(h&&h.id===o.id?`{Er} ist ${Math.floor(o.age)} Jahre alt und soll einmal deinen Platz einnehmen.`:`{Er} ist ${Math.floor(o.age)} Jahre alt und hat dem ${hausN(D.house)} bisher ohne Amt und ohne Klage gedient.`);}
-  let t=L[S.turn%L.length];if(q.erf)t+=` ${q.erf===1?'Einmal':`${q.erf}-mal`} hast du {ihm} schon gegeben, was {er} wollte.`;else if(q.vt)t+=' Beim letzten Mal hast du {ihn} vertröstet.';else if(q.last==='abl')t+=' Deine letzte Absage hat {er} nicht vergessen.';return peV(o,t);}
+  // Herkunft und Wesen erzählen mit; was in den letzten 40 Runden schon zu lesen war, bleibt weg
+  const hk=peHerkunft(p);if(/^(Sohn|Enkel|Dritter|Zweiter|Pfarrers|Schüler)/.test(hk))L.push(`{Er} ist ${hk} und schämt sich dessen nicht.`);else if(/^Aus /.test(hk))L.push(`{Er} stammt ${hk.replace(/^Aus/,'aus')}.`);else if(/^Deine? (?!alter)/.test(hk))L.push(`{Er} ist ${hk.replace(/^D/,'d')} und erinnert dich daran.`);
+  if(PE_TSATZ[q.tg])L.push(PE_TSATZ[q.tg]);
+  const T=peS().ts||{},frei=x=>T[peHex(x)]==null||S.turn-T[peHex(x)]>=40,F=L.map(x=>peV(o,x)).filter(frei),M=(q.g||[]).filter(x=>x.g!==3&&x.g!==2&&S.turn>x.t&&frei(x.s)).pop();peTat.L=[F[0],M&&M.s].filter(Boolean);return peTat.L.join(' ');}
 // ---------- Szenen ---------- k: w Wunsch, m Makel, r Rivale, e Ehrung, p Putsch · key · g Kulturraum · ep · ro Rolle · a: Antwort „erfüllen“
 const PE_SZ=[];
 {const Z=(id,k,key,t,s,a,x)=>PE_SZ.push(Object.assign({id,k,key,t,s,a},x||{}));
@@ -92,9 +98,9 @@ Z('kom_vet','w','kommando','Die alten Kameraden','Vor deinem Tor warten Männer,
 Z('kom_ste','w','kommando','Ein eigener Flügel','{n} zeichnet drei Striche in die Asche: Mitte, linker Flügel, rechter Flügel. {tat} Den rechten will {er} führen.','Ihm den Flügel geben',{g:['steppe','orient']});
 Z('kom_sp','w','kommando','Die neue Waffe','{tat} {n} hat die neuen Regimenter beim Üben gesehen und will nicht mit dem alten Haufen ins nächste Feld.','Ihm frische Truppen geben',{ep:[3,4],ro:['gen']});
 /* Rache */
-Z('rach1','w','rache','Eine offene Rechnung','{n} spricht den Namen {x} aus, als hätte er einen Geschmack. {tat} {Er} verlangt, dass du {ihm} freie Hand gegen diesen Feind versprichst.','Vergeltung zusagen');
+Z('rach1','w','rache','Eine offene Rechnung','{n} spricht den Namen {xn} aus, als hätte er einen Geschmack. {tat} {Er} verlangt, dass du {ihm} freie Hand gegen diesen Feind versprichst.','Vergeltung zusagen');
 Z('rach2','w','rache','Der Bruder','An der Grenze zu {x} ist einer aus dem Haus von {n} erschlagen worden. {tat} {Er} will keine Entschädigung, {er} will eine Antwort.','Ihm die Antwort versprechen',{ep:[0,2]});
-Z('rach3','w','rache','Die Denkschrift','{n} legt zwanzig Seiten über die Schwächen von {x} vor. {tat} Auf der letzten steht, was {er} von dir erwartet: Härte.','Den harten Kurs beschließen',{ep:[3,4]});
+Z('rach3','w','rache','Die Denkschrift','{n} legt zwanzig Seiten über den Umgang mit {x} vor. {tat} Auf der letzten steht, was {er} von dir erwartet: Härte.','Den harten Kurs beschließen',{ep:[3,4]});
 /* Bau */
 Z('bau1','w','bau','Etwas, das bleibt','{tat} {n} rollt Pläne für einen Bau in {ort} aus. {Er} will, dass man später noch weiß, wer hier gedient hat.','Den Bau bezahlen');
 Z('bau_ant','w','bau','Wasser für die Unterstadt','{tat} {n} will in {ort} eine Zisterne mit Säulenhalle stiften, auf deine Kosten und mit beiden Namen am Stein.','Die Steine bezahlen',{g:['med','alt'],ep:[0,0]});
@@ -143,6 +149,7 @@ Z('ehr_land','e','','Ein Haus auf dem Land','{tat} {n} träumt von Obstbäumen u
 Z('put1','p','','Der Feldherr sammelt Getreue','{n} führt das Heer in {ort} nicht mehr nur in deinem Namen. {tat} Seine Forderung liegt auf dem Tisch, und jeder weiß, was eine Absage heißt.','Die Forderung erfüllen');
 Z('put2','p','','Boten aus dem Lager','Offiziere von {n} melden, {er} habe die Eide der Männer auf sich selbst erneuern lassen. {tat}','Nachgeben, bevor er marschiert');}
 function peSzene(p,k,key){const P=peS(),f=S.player,g=peGrp(f),e=ep();const L=PE_SZ.filter(z=>z.k===k&&(!key||z.key===key)&&(!z.g||z.g.includes(g))&&(!z.ep||e>=z.ep[0]&&e<=z.ep[1])&&(!z.ro||z.ro.includes(p.rolle))&&!(p.obj.sex==='f'&&['heir_adel','heir_ste','heir_bue'].includes(z.id)));
+  const L4=L.filter(z=>P.used[z.id]==null||S.turn-P.used[z.id]>=40);if(L4.length)L.splice(0,L.length,...L4);else if(k!=='p')return null;
   if(!L.length)return null;const w=z=>(P.used[z.id]==null?100:S.turn-P.used[z.id])+((z.g?3:0)+(z.ro?2:0)+(z.ep?1:0));return L.sort((a,b)=>w(b)-w(a)||peHex(a.id+S.turn)-peHex(b.id+S.turn))[0];}
 const PE_PREIS={amt:90,kommando:100,rache:60,bau:130,heirat:80,ruhe:90,geiz:70,zorn:70,trunk:60,schuld:120,eitel:80,grausam:80};
 const PE_EFF={amt:[['adel',-4]],kommando:[],rache:[['rel',-15],['atk',.04,10]],bau:[['order',.5,15],['kul',20]],heirat:[['order',.5,8],['adel',-3]],ruhe:[['mann',5],['order',.5,8]],
@@ -154,44 +161,51 @@ function peLoy(p,d){const o=p.obj;if(p.rolle==='gen'){fhMig(o);o.loy=clamp(o.loy
 function peWelt(p,L){const q=p.obj.pe,c={x:q.x,pi:peOrt(p)};for(const[k,v,d]of L){if((k==='rel')&&!c.x)continue;if(k==='mann'&&c.pi==null)continue;KE_FX[k](S.player,c,v,d,p.n);}}
 const peWeltTxt=(p,L)=>{const q=p.obj.pe,c={x:q.x,pi:peOrt(p)};return L.length?keTxt(L.filter(([k])=>!(k==='rel'&&!c.x||k==='mann'&&c.pi==null)),c):'';};
 // Ende eines Weges: ein Satz im Buch des Reiches
-const PE_ENDE={alter:p=>`${p} ist alt geworden und gestorben`,schlacht:p=>`${p} ist in der Schlacht gefallen`,verrat:p=>`${p} hat sich im Zorn von dir losgesagt`,ehre:p=>`${p} wird in Ehren verabschiedet`,weg:p=>`${p} scheidet aus deinem Dienst`};
-function peBuch(n,rang,art){const s=PE_ENDE[art](`${rang} ${n}`);try{chronAdd(art==='ehre'?'hero':'hist',s+'.');}catch(e){}addLog(s+'.',true,art==='ehre'?'good':art==='weg'?'info':'bad');const P=peS();P.buch=(P.buch||[]).concat([{t:S.turn,art,s}]).slice(-20);}
-function peRaus(p,art){const f=S.player,q=p.obj.pe,P=peS(),rang=peRang(p);q.ende=art;delete P.L[q.id];if(P.q&&P.q.id===q.id)P.q=null;
-  if(p.rolle==='gen'){const a=p.ort;if(art==='verrat'&&a.units.length>1)a.units.pop();if(a.gen===p.obj)fhNewGen(a,p.obj);}
+const PE_ENDE={alter:p=>`${p} ist alt geworden und gestorben`,schlacht:p=>`${p} ist in der Schlacht gefallen`,verrat:p=>`${p} hat sich im Zorn von dir losgesagt`,ehre:p=>`${p} wird in Ehren verabschiedet`,weg:p=>`${p} scheidet aus deinem Dienst`,bann:p=>`${p} geht in die Verbannung`};
+// Kurze Würdigung: was geschah, woher er kam, woran man sich erinnert
+function peBuch(n,rang,art,q,E,o){const s=PE_ENDE[art](`${rang} ${n}`),P=peS(),w=art==='weg'&&!(q&&q.erf)?'':peWuerde(n,q,E);try{chronAdd(art==='ehre'?'hero':'hist',`${s}.${w}`);}catch(e){}addLog(s+'.'+w,true,art==='ehre'?'good':art==='weg'?'info':'bad');if(art!=='weg')peGedenk(n,rang,art,q,E,o);P.buch=(P.buch||[]).concat([{t:S.turn,art,s}]).slice(-20);}
+function peRaus(p,art){const f=S.player,q=p.obj.pe,P=peS(),rang=peRang(p),E=Object.assign({},P.L[q.id],{hk:peHerkunft(p),rolle:p.rolle});q.ende=art;delete P.L[q.id];if(P.q&&P.q.id===q.id)P.q=null;
+  if(art==='verrat'&&peAbfall(p));
+  else if(p.rolle==='gen'){const a=p.ort;if(art==='verrat'&&a.units.length>1)a.units.pop();if(a.gen===p.obj)fhNewGen(a,p.obj);}
   else if(p.rolle==='off'){delete S.fac[f].hof[p.ort];if(art==='verrat')S.fac[f].gold-=Math.min(Math.max(0,S.fac[f].gold),peKost(60));}
   else if(p.rolle==='gov'){delete govsOf(f)[p.ort];if(art==='verrat')for(const pi of regOwn(f,p.ort))S.prov[pi].unrest=Math.min(6,(S.prov[pi].unrest||0)+1);}
   else if(art==='verrat'){p.obj.groll=1;p.obj.loyal=0;}
-  peBuch(p.n,rang,art);peFrisch();}
-function peAntwort(p,sz,art){const o=p.obj,q=o.pe,f=S.player;q.last=art;q.nx=S.turn+20;let m='';
+  peBuch(p.n,rang,art,q,E,p.obj);peFrisch();}
+function peAntwort(p,sz,art){const o=p.obj,q=o.pe,f=S.player;q.last=art;q.nx=S.turn+20;let m='';const G=PE_GAB[sz.key];
   if(sz.k==='e'){if(art==='erf'){peWelt(p,[['order',1,10]]);peRaus(p,'ehre');return`${p.n} geht in Ehren.`;}if(art==='abl'){peLoy(p,-10);q.nx=S.turn+60;}return art==='ver'?`${p.n} bleibt vorerst.`:`${p.n} bleibt im Dienst.`;}
-  if(sz.k==='r'){if(art==='erf'){q.st='';q.vt=0;q.erf++;peLoy(p,20);m=`${p.n} ist kein Rivale mehr.`;}else if(art==='abl'){q.ab=S.turn+3;addLog(`${p.n} bricht mit dir. ${peVerratTxt(p)}.`,true,'bad');m=`${p.n} bricht mit dir.`;}else m=`${p.n} bleibt dein Rivale.`;peFrisch();return m;}
-  if(art==='erf'){q.st='treu';q.vt=0;q.erf++;peLoy(p,25);
+  if(sz.k==='r'){q.rsz=S.turn;if(art==='erf'){peGut(p,'Du hast dich mit {ihm} ausgesprochen, als es fast zu spät war.',20);q.erf++;m=`${p.n} reicht dir die Hand.`;}else if(art==='abl'){if((q.vz||[]).length<2)peZeichen(p);q.ab=S.turn+3;addLog(`${p.n} bricht mit dir. ${peVerratTxt(p)}.`,true,'bad');m=`${p.n} bricht mit dir.`;}else m=`${p.n} bleibt verbittert.`;peFrisch();return m;}
+  if(art==='erf'){q.st='treu';q.vt=0;q.kr=0;q.vz=[];q.erf++;peLoy(p,25);if(G)peMerk(p,G[0],1);if(PE_ECHO['w_'+sz.key])peSaat('w_'+sz.key,18+peHex(p.n)%8,{id:q.id});
     if(sz.k==='p'){o.pw=null;o.pcd=S.turn+20;peLoy(p,5);}
     else{peWelt(p,PE_EFF[sz.key]);if(sz.k==='w'){if(sz.key==='kommando'&&p.rolle==='gen')genXP(p.ort,150);else if(sz.key==='kommando')peWelt(p,[['mann',4]]);if(sz.key==='heirat'&&p.rolle==='fam'&&!o.sp&&!o.bet)try{dynWed(f,o,null);}catch(e){}Object.assign(q,peWunsch(p,q.w));}else q.mz=S.turn+25;}
     m=`${p.n} steht treu zu dir.`;}
-  else if(art==='ver'){q.vt++;peLoy(p,-5);if(q.vt>=2){q.st='rival';q.nx=S.turn+10;addLog(`${p.n} fühlt sich zweimal vertröstet und ist jetzt dein Rivale.`,true,'warn');m=`${p.n} ist jetzt dein Rivale.`;}else{if(q.st==='treu')q.st='';q.nx=S.turn+PE_ABSTAND;m=`${p.n} wartet.`;}}
-  else{if(q.st==='treu')q.st='';q.vt=0;peLoy(p,-15);peWelt(p,[['order',-.5,6]]);if(sz.k==='p')o.amb=Math.min(100,(o.amb||0)+5);else if(sz.k==='w'){if(sz.key==='rache')peWelt(p,[['rel',5]]);Object.assign(q,peWunsch(p,q.w));}m=`${p.n} nimmt es zur Kenntnis.`;}
+  else if(art==='ver'){q.vt++;peLoy(p,-5);peMerk(p,'Du hast {ihn} warten lassen.',-1);if(q.vt>=2){peRival(p);q.nx=S.turn+10;m=`${p.n} fragt kein drittes Mal.`;}else{if(q.st==='treu')q.st='';q.nx=S.turn+PE_ABSTAND;m=`${p.n} wartet.`;}}
+  else{if(q.st==='treu')q.st='';q.vt=0;q.kr=(q.kr||0)+.75;q.kt=S.turn;peLoy(p,-15);if(G)peMerk(p,G[1],-1);if(sz.k==='w')peSaat('w_nein',17,{id:q.id});peWelt(p,[['order',-.5,6]]);if(sz.k==='p')o.amb=Math.min(100,(o.amb||0)+5);else if(sz.k==='w'){if(sz.key==='rache')peWelt(p,[['rel',5]]);Object.assign(q,peWunsch(p,q.w));}if(q.kr>=1.5)peRival(p);m=`${p.n} nimmt es zur Kenntnis.`;}
   peFrisch();return m;}
 function peFolge(p,sz){const q=p.obj.pe,o=p.obj,er=s=>peV(o,s),L={};const dz=(...x)=>x.filter(Boolean).join('. ')+'.';
   if(sz.k==='e')return{erf:dz('Ordnung +1 für 10 Runden',peZiel(p),'Ein Satz im Buch des Reiches'),ver:er('{Er} bleibt und fragt später wieder.'),abl:er('{Er} dient weiter, aber gekränkt.')};
-  if(sz.k==='r')return{erf:er('{Er} ist kein Rivale mehr.'),ver:er('{Er} bleibt Rivale, {sein} Makel wirkt weiter doppelt.'),abl:dz(peVerratTxt(p))};
-  if(sz.k==='p')return{erf:er('Die Putschgefahr ist vorbei, {er} wird treu.'),ver:`Die Gefahr bleibt: In 3 Runden putscht er mit ${Math.round(fhPutschP()*100)} % Chance, wenn seine Treue unter 30 bleibt. ${q.vt>=1?'Er wird dein Rivale.':'Beim zweiten Mal wird er dein Rivale.'}`,abl:dz(`Treue −15, Ordnung −0,5 für 6 Runden. In 3 Runden putscht er mit ${Math.round(fhPutschP()*100)} % Chance, wenn seine Treue unter 30 bleibt`)};
+  if(sz.k==='r')return{erf:er('Ihr sprecht euch aus. {Er} steht wieder zu dir.'),ver:er('{Er} bleibt verbittert und sucht sich andere Freunde.'),abl:dz(peVerratTxt(p))};
+  if(sz.k==='p')return{erf:er('Die Putschgefahr ist vorbei, {er} steht wieder zu dir.'),ver:`Die Gefahr bleibt: In 3 Runden greift er vielleicht nach der Krone.${q.vt>=1?' Ein drittes Mal fragt er nicht.':''}`,abl:'Er ist gekränkt, Ordnung −0,5 für 6 Runden. In 3 Runden greift er vielleicht nach der Krone.'};
   const w=sz.k==='w';
-  return{erf:dz(er('{Er} wird treu'),peWeltTxt(p,PE_EFF[sz.key]),w&&sz.key==='kommando'?(p.rolle==='gen'?'Feldherr +150 Erfahrung':peWeltTxt(p,[['mann',4]])):'',w?'':'Der Makel ruht 25 Runden'),
-    ver:q.vt>=1?er('Zum zweiten Mal vertröstet: {Er} wird dein Rivale.'):er('{Er} wartet. Beim zweiten Mal wird {er} dein Rivale.'),
-    abl:dz(er('{Er} ist gekränkt'),peWeltTxt(p,[['order',-.5,6]].concat(w&&sz.key==='rache'?[['rel',5]]:[])),q.st==='treu'?er('{Er} ist nicht länger treu'):'',w?'':'Der Makel wirkt weiter')};}
-function peEreignis(p,sz){const o=p.obj,q=o.pe,pi=peOrt(p),F=peFolge(p,sz),fill=s=>peV(o,s.replace(/\{n\}/g,p.n).replace(/\{herr\}/g,peHerr()).replace(/\{ort\}/g,pi!=null?keDo(pi):'deiner Stadt').replace(/\{x\}/g,q.x&&FACTIONS[q.x]?FACTIONS[q.x].name:'dem Feind').replace(/\{tat\}/g,()=>peTat(p)).replace(/\{seinem\}/g,o.sex==='f'?'ihrem':'seinem'));
+  return{erf:dz(er('{Er} steht fest zu dir'),peWeltTxt(p,PE_EFF[sz.key]),w&&sz.key==='kommando'?(p.rolle==='gen'?'Feldherr +150 Erfahrung':peWeltTxt(p,[['mann',4]])):'',w?'':'Der Makel ruht 25 Runden'),
+    ver:q.vt>=1?er('Zum zweiten Mal vertröstet: {Er} wendet sich von dir ab.'):er('{Er} wartet. Ein zweites Mal wartet {er} nicht.'),
+    abl:dz(er('{Er} ist gekränkt'),peWeltTxt(p,[['order',-.5,6]].concat(w&&sz.key==='rache'?[['rel',5]]:[])),q.st==='treu'?er('Das Vertrauen ist angeschlagen'):'',w?'':'Der Makel wirkt weiter')};}
+function peEreignis(p,sz){const F=peFolge(p,sz),tat0=/\{tat\}/.test(sz.s)?peTat(p):'',tl=tat0?peTat.L:[];
+  // Steht die Tat am Anfang, trägt sie den Namen: „Bostar hat dir eine Stadt erobert. Er will …“
+  let tat=tat0,st=sz.s;if(tat0&&/^\{tat\} (Nun sagt )?\{n\}/.test(st)){const m=/^(Er|Sie)(?= )/.exec(tat0)||/ (er|sie)(?= )/.exec(tat0);if(m){tat=tat0.slice(0,m.index)+(m[0][0]===' '?' ':'')+p.n+tat0.slice(m.index+m[0].length);st=st.replace(/^\{tat\} \{n\}/,'{tat} {Er}').replace(/^\{tat\} Nun sagt \{n\}/,'{tat} Nun sagt {er}');}}
+  const fill=(s,k)=>peFuell(p,s===sz.s?st:s,{tat},k);
   const preis=sz.k==='r'?150:sz.k==='e'?60:sz.k==='p'?110:PE_PREIS[sz.key];
-  return{id:'pe_'+sz.id,img:peBild(sz),eb:`${peRang(p)} · ${p.n}`,title:()=>fill(sz.t),text:()=>fill(sz.s),
-    opts:[{label:fill(sz.a),cost:()=>peKost(preis),desc:()=>F.erf,fx:()=>peAntwort(p,sz,'erf')},
+  return{id:'pe_'+sz.id,img:peBild(sz),tl,pb:sz.k==='r'||sz.k==='p'?'bruch':sz.key==='amt'||sz.key==='kommando'||sz.k==='e'?'wunsch':'',eb:`${peRang(p)} · ${p.n}`,title:()=>fill(sz.t,1),text:()=>fill(sz.s),
+    opts:[{label:fill(sz.a,1),cost:()=>peKost(preis),desc:()=>F.erf,fx:()=>peAntwort(p,sz,'erf')},
       {label:sz.k==='r'?'Abwarten':'Vertrösten',desc:()=>F.ver,fx:()=>peAntwort(p,sz,'ver')},
       {label:sz.k==='r'?'Mit ihm brechen':sz.k==='e'?'Weiterdienen lassen':'Ablehnen',desc:()=>F.abl,fx:()=>peAntwort(p,sz,'abl')}]};}
 const peFrei=()=>S.turn-peS().t>=PE_ABSTAND;
-function peTakt(art){const P=peS();P.t=S.turn;P.last=art;P.hist=P.hist.concat([S.turn]).slice(-60);}
+function peTakt(art){const P=peS();P.pz=art==='ke'?0:(P.pz||0)+1;P.t=S.turn;P.last=art;P.hist=P.hist.concat([S.turn]).slice(-60);}
 // Wer ist dran? Putsch vor Rivale vor Ehrung, sonst wer am längsten wartet: abwechselnd Wunsch und Makel
-function pePlan(){const P=peS();if(P.q&&peFinde(P.q.id))return;P.q=null;if(S.turn<PE_START||!peFrei())return;// erst planen, wenn der Takt frei ist: sonst käme der Vertröstete nie zum Zug
-  const L=peListe().filter(p=>!(p.obj.pe.ab)&&p.obj.pe.nx<=S.turn&&!(p.rolle==='gen'&&p.obj.pw!=null));if(!L.length)return;
-  const rang=p=>{const q=p.obj.pe;return q.st==='rival'?0:q.st==='treu'&&(S.turn-q.seit>=30||q.a>=58)?1:q.vt?1.5:2;};L.sort((a,b)=>rang(a)-rang(b)||(a.obj.pe.z||0)-(b.obj.pe.z||0)||peHex(a.n+S.turn)-peHex(b.n+S.turn));
+function pePlan(){const P=peS();if(P.q&&(P.q.ohne||peFinde(P.q.id)))return;P.q=null;if(S.turn<PE_START||!peFrei())return;// erst planen, wenn der Takt frei ist: sonst käme der Vertröstete nie zum Zug
+  const L=peListe().filter(p=>!(p.obj.pe.ab)&&p.obj.pe.nx<=S.turn&&!(p.rolle==='gen'&&p.obj.pw!=null)),ernst=L.some(p=>p.obj.pe.st==='rival'),wart=L.some(p=>p.obj.pe.vt),ehrt=L.some(p=>p.obj.pe.st==='treu'&&(S.turn-p.obj.pe.seit>=30||p.obj.pe.a>=58));
+  // Verbitterte zuerst, dann was wiederkehrt, dann wer schon einmal wartet, dann neue Geschichten; jede dritte Entscheidung bleibt ein Wunsch
+  const g=ernst?null:peGWahl()||(!ehrt&&!wart&&(P.nw||0)%3!==2||!L.length?peGNeu():null);if(g){P.q={id:g.p?g.p.obj.pe.id:null,sz:g.z.id,c:g.c,ohne:g.p?0:1,neu:g.z.folge?0:1};return;}if(!L.length)return;
+  const rang=p=>{const q=p.obj.pe;return q.st==='rival'?0:q.st==='treu'&&(S.turn-q.seit>=30||q.a>=58)?1:q.vt?1.5:q.kr?1.7:2;}/* Gekränkte melden sich eher wieder */;L.sort((a,b)=>rang(a)-rang(b)||(a.obj.pe.z||0)-(b.obj.pe.z||0)||peHex(a.n+S.turn)-peHex(b.n+S.turn));
   for(const p of L){const q=p.obj.pe,r=rang(p);let sz=null;if(r===0)sz=peSzene(p,'r');else if(r===1)sz=peSzene(p,'e');
     if(!sz){if(q.w==='rache'&&!(q.x&&alive(q.x)&&provsOf(q.x).length))Object.assign(q,peWunsch(p,'rache'));const K=q.k%2&&peMakelAn(q)?['m','w']:['w','m'];for(const k of K){if(k==='m'&&!peMakelAn(q))continue;sz=peSzene(p,k,k==='w'?q.w:q.m);if(sz)break;}}
     if(sz){P.q={id:q.id,sz:sz.id};return;}}}
@@ -199,27 +213,31 @@ function peRunde(){if(!peAn()||quietStart()||S.turn<PE_START-3)return;const P=pe
   // Wer fehlt? Wechsel des Amts mitnehmen, sonst Ende mit einem Satz
   {for(const a of S.armies)if(a.f===f)genOf(a);hofOf(f);const A=peAlle();for(const id in P.L){const E=P.L[id];let p=A.find(x=>x.obj.pe&&x.obj.pe.id===+id);
     if(!p){const n=A.find(x=>x.n===E.n&&!x.obj.pe);if(n&&E.q){n.obj.pe=E.q;E.rolle=n.rolle;p=n;}}
-    if(p){E.q=Object.assign({},p.obj.pe);E.ln=S.logN||0;E.rang=peRang(p);continue;}
+    if(p){peGanz(p);E.q=Object.assign({},p.obj.pe);E.ln=S.logN||0;E.rang=peRang(p);E.rolle=p.rolle;E.hk=peHerkunft(p);E.o={face:p.obj.face,e:p.obj.e,kp:p.obj.kp,sex:p.obj.sex};continue;}
     const tot=E.fe||S.log.some(x=>x.n>E.ln&&x.t.includes(E.n)&&/gefallen|in der Schlacht/.test(x.t)),art=E.e<ep()?'alter':tot?'schlacht':S.log.some(x=>x.n>E.ln&&x.t.includes(E.n)&&/sagt sich los|ruft zum Putsch|ruft er sich zum Herrscher/.test(x.t))?'verrat':'weg';
-    delete P.L[id];if(P.q&&P.q.id===+id)P.q=null;if(art==='schlacht'||art==='verrat'||E.q&&(E.q.erf||E.q.vt||E.q.last))peBuch(E.n,E.rang||'Dein Diener',art);}}
+    delete P.L[id];if(P.q&&P.q.id===+id)P.q=null;if(art==='schlacht'||art==='verrat'||E.q&&(E.q.erf||E.q.vt||E.q.last))peBuch(E.n,E.rang||'Dein Diener',art,E.q,E,E.o);}}
   peWahl();
   for(const p of peListe()){const q=p.obj.pe,E=P.L[q.id];
-    if(q.ab&&S.turn>=q.ab){peRaus(p,'verrat');continue;}
+    if(q.ab&&S.turn>=q.ab||peKette(p)){peRaus(p,'verrat');continue;}
     if(p.rolle!=='fam'){q.a+=dy/4;
       if(q.a>=62&&!q.warn){q.warn=S.turn;addLog(`${p.n} (${peRang(p)}) wird alt und kränkelt.`,true,'warn');}
       else if(q.warn&&q.a>=66&&S.turn-q.warn>=4&&!((q.vt||q.st==='rival')&&S.turn-q.warn<50)/* offene Geschichten gehen erst zu Ende */&&Math.random()<deathRisk({age:q.a})){peRaus(p,'alter');continue;}}
     if(!E.q)E.q=Object.assign({},q);E.rang=peRang(p);}
-  peWahl();peFrisch();pePlan();}
+  peWahl();{const n=provsOf(f).length;if(P.pn!=null&&n<P.pn)P.vl=S.turn;P.pn=n;}peEcho();peFrisch();pePlan();}
 // Vor den Ereignissen der Runde: Ereignisketten teilen sich den Takt mit den Personen
 function peVor(){if(!peAn())return;const P=peS();let offen=peFrei();const Q=(S.chainQ||[]).filter(c=>c.f===S.player&&/^ke_/.test(c.id)&&c.at<=S.turn);
-  for(const c of Q){const H=HIST.find(x=>x.id===c.id);if(!H||H.gilt&&!H.gilt(c.c||{}))continue;if(offen&&!(P.q&&(P.last==='ke'||/^put/.test(P.q.sz)))){offen=false;peTakt('ke');}else c.at=S.turn+1;}}
-function peZeig(done){if(!peAn()){done();return;}const P=peS();if(!P.q||!peFrei()){done();return;}const x=P.q;P.q=null;const p=peFinde(x.id),sz=PE_SZ.find(z=>z.id===x.sz);
-  if(!p||!sz||sz.k==='p'&&p.obj.pw==null||quietStart()){done();return;}
-  peTakt('pe');P.used[sz.id]=S.turn;p.obj.pe.z=S.turn;p.obj.pe.k++;showEvent(peEreignis(p,sz),{},done);peDialog(p);}
-// Porträt ins Bild der Szene
-function peDialog(p){const d=$('#dialog');if(!d)return;d.classList.add('pedlg');const q=p.obj.pe,b=d.querySelector('.ephero');
-  const bild=p.rolle==='gen'?genPortrait(p.ort,''):minPort(p.obj,'');const w=document.createElement('div');w.className='pekopf';w.innerHTML=`${bild}<p><b>${esc(peWill(p))}.</b> ${PE_M[q.m]}.${q.st?` ${q.st==='treu'?'Treu':'Rivale'}.`:''}</p>`;
+  for(const c of Q){const H=HIST.find(x=>x.id===c.id);if(!H||H.gilt&&!H.gilt(c.c||{}))continue;if(offen&&!(P.q&&((P.pz||0)<2||/^put/.test(P.q.sz)))){offen=false;peTakt('ke');}else c.at=S.turn+1;}}
+function peZeig(done){if(!peAn()){done();return;}const P=peS();if(!P.q||!peFrei()){done();return;}const x=P.q;P.q=null;const p=x.ohne?null:peFinde(x.id),gz=PE_G.find(z=>z.id===x.sz),sz=gz||PE_SZ.find(z=>z.id===x.sz);
+  if(!p&&!x.ohne||!sz||sz.k==='p'&&p.obj.pw==null||quietStart()){done();return;}
+  peTakt('pe');P.used[sz.id]=S.turn;if(p){p.obj.pe.z=S.turn;if(!gz)p.obj.pe.k++;}if(!gz||x.neu)P.nw=(P.nw||0)+1;
+  const E=gz?peGEreignis(gz,p,x.c||{}):peEreignis(p,sz);if(E.tl){P.ts=P.ts||{};for(const k in P.ts)if(S.turn-P.ts[k]>45)delete P.ts[k];for(const q of E.tl)P.ts[peHex(q)]=S.turn;}showEvent(E,{},done);peDialog(p,E,x.c);}
+// Gemälde des Kulturraums und Porträt ins Bild der Szene
+function peDialog(p,E,c){const d=$('#dialog');if(!d||p&&!p.obj.pe)return;d.classList.add('pedlg');const b=document.querySelector('#dialog .ephero, #modal .ephero');
+  if(b&&E&&E.pb){const n=['wunsch','bruch'].includes(E.pb)?peGemalt(E.pb):null,u=n&&pkUrl(n);if(u)b.style.backgroundImage=`url('${u}')`;else if(n)b.dataset.sys=n;}
+  const bild=p?peGesicht(p):hofImg({f:S.player,n:c&&c.kn||'',face:1,e:ep()}),w=document.createElement('div');w.className='pekopf';w.innerHTML=`${bild}${p?`<p>${E&&E.tl&&E.tl.some(x=>x.includes(peHerkunft(p).slice(4)))?'':`<b>${esc(peHerkunft(p))}.</b> `}<span>${esc(peEigen(p.obj.pe))}. ${esc(peVerhalten(p))}</span></p>`:c&&c.n?`<p><b>${esc(c.kn)}</b>, Sohn von ${esc(c.n)}</p>`:''}`;
+  if(b&&$('#modal').classList.contains('vbild')){b.after(w);return;}   // großer Schirm: das Gemälde füllt alles, der Mensch steht über dem Text
   if(b){const h=document.createElement('div');h.className='pebild';b.before(h);h.append(b,w);}else d.prepend(w);}
+const peGesicht=p=>p.obj.pe.kp?hofImg({kp:p.obj.pe.kp}):p.rolle==='gen'?genPortrait(p.ort,''):p.rolle==='gov'?hofImg(govKopfM(p.obj)):p.rolle==='fam'?hzPort(S.player,p.obj):minPort(p.obj,'');
 function peAufgerieben(a){if(a&&!a.units.length&&S.pe&&S.pe.L&&a.f===S.player&&a.gen&&a.gen.pe&&S.pe.L[a.gen.pe.id])S.pe.L[a.gen.pe.id].fe=1;}
 {const _al=applyLoss;applyLoss=function(a){const r=_al.apply(this,arguments);try{peAufgerieben(a);}catch(e){}return r;};
  const _ca=concludeAttack;concludeAttack=function(ctx){const r=_ca.apply(this,arguments);try{peAufgerieben(ctx.a);for(const d of ctx.defArmies)peAufgerieben(d);}catch(e){}return r;};
@@ -237,4 +255,5 @@ function peAufgerieben(a){if(a&&!a.units.length&&S.pe&&S.pe.L&&a.f===S.player&&a
  const st=document.createElement('style');st.textContent=`.pez{display:block;font:italic 500 14.5px/1.3 Alegreya,serif;color:#d9c493;margin-top:3px}.pez b{font-style:normal;color:#a5cf80}.pez.riv b{color:#e58a62}
 #dialog.pedlg{max-width:680px}.pebild{position:relative;margin-bottom:8px}.pebild .ephero{margin-bottom:0!important}.pekopf{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;gap:12px;padding:24px 10px 8px;background:linear-gradient(transparent,#0d0a07e8 70%)}.pekopf img{width:84px;height:106px;border-radius:8px;border:2px solid #b08a48;box-shadow:0 4px 14px #000a;flex:none;background:#211a12}.pekopf p{margin:0!important;font-size:15.5px;line-height:1.3;color:#f0e3c4;text-shadow:0 1px 4px #000}.pekopf b{color:#ffdf9a}
 .hzu .pez{font-size:17px;margin-top:10px}
-@media (max-height:560px) and (orientation:landscape){#dialog.pedlg{display:grid;grid-template-columns:168px minmax(0,1fr);grid-auto-rows:min-content;column-gap:12px;align-content:start;width:min(800px,96vw)!important;max-width:96vw!important;max-height:98vh!important;padding:10px!important}#dialog.pedlg>*{grid-column:2;margin:0!important;min-width:0}#dialog.pedlg .pebild{grid-column:1;grid-row:1/span 4;align-self:stretch;min-height:140px}#dialog.pedlg .pebild .ephero{position:absolute;inset:0;height:auto!important;min-height:0!important;margin:0!important;border-radius:10px}#dialog.pedlg .pekopf{top:0;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;padding:6px;text-align:center;border-radius:10px}#dialog.pedlg .pekopf img{width:60px;height:72px}#dialog.pedlg .pekopf p{font-size:12.5px}#dialog.pedlg h2{font-size:18px;line-height:1.15;margin:0 0 3px!important}#dialog.pedlg p.eyebrow{font-size:11.5px;letter-spacing:.04em}#dialog.pedlg .sub{display:none}#dialog.pedlg>p{font-size:14px;line-height:1.25}#dialog.pedlg .list{grid-column:1/-1;margin-top:8px!important;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#dialog.pedlg .rcard{margin:0;padding:6px 8px;min-height:44px}#dialog.pedlg .rcard b{font-size:14.5px}#dialog.pedlg .rcard small{font-size:12px;line-height:1.2}}`;document.head.appendChild(st);}
+#modal.vbild #dialog.pedlg>.pekopf{position:static;background:none;padding:0;margin:0 0 12px!important;align-items:center;gap:16px}#modal.vbild .pekopf img{width:104px;height:130px}#modal.vbild .pekopf p{font-size:17px;line-height:1.35}
+@media (max-height:560px) and (orientation:landscape){#dialog.pedlg{display:grid;grid-template-columns:168px minmax(0,1fr);grid-auto-rows:min-content;column-gap:12px;align-content:start;width:min(800px,96vw)!important;max-width:96vw!important;max-height:98vh!important;padding:10px!important}#dialog.pedlg>*{grid-column:2;margin:0!important;min-width:0}#dialog.pedlg .pebild{grid-column:1;grid-row:1/span 4;align-self:stretch;min-height:140px}#dialog.pedlg .pebild .ephero{position:absolute;inset:0;height:auto!important;min-height:0!important;margin:0!important;border-radius:10px}#dialog.pedlg .pekopf{top:0;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;padding:6px;text-align:center;border-radius:10px}#dialog.pedlg .pekopf img{width:60px;height:72px}#dialog.pedlg .pekopf p{font-size:12.5px}#dialog.pedlg .pekopf p b+span{display:none}#dialog.pedlg h2{font-size:18px;line-height:1.15;margin:0 0 3px!important}#dialog.pedlg p.eyebrow{font-size:11.5px;letter-spacing:.04em}#dialog.pedlg .sub{display:none}#dialog.pedlg>p{font-size:14px;line-height:1.25}#dialog.pedlg .list{grid-column:1/-1;margin-top:8px!important;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#dialog.pedlg .rcard{margin:0;padding:6px 8px;min-height:44px}#dialog.pedlg .rcard b{font-size:14.5px}#dialog.pedlg .rcard small{font-size:12px;line-height:1.2}}`;document.head.appendChild(st);}
