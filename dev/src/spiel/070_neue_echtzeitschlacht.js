@@ -98,7 +98,7 @@ const LAGE_T={rechts:'von rechts',links:'von links',vorn:['in den Rücken des Fe
 function lageText(x,a,ti,eigen){const w=reLage(x,a,ti,a.f===S.player),t=LAGE_T[w];return typeof t==='string'?t:t[eigen?0:1];}
 const gelName=ti=>{try{return PROV_DEF[ti].city||PROV_DEF[ti].name;}catch(e){return'';}};
 /* Während der Schlacht braucht niemand die Kampagnenkarte auf der Grafikkarte: Bilder und Netze freigeben, Three.js lädt sie danach von selbst wieder hoch (27.12., Absturz auf dem iPhone) */
-function karteRuht(){try{KNBWEG();const T=new Set(),G=new Set();scene.traverse(o=>{if(o.geometry)G.add(o.geometry);for(const m of o.material?(Array.isArray(o.material)?o.material:[o.material]):[]){for(const k in m)if(m[k]&&m[k].isTexture)T.add(m[k]);
+function karteRuht(){FPSMON.ruht();try{KNBWEG();const T=new Set(),G=new Set();scene.traverse(o=>{if(o.geometry)G.add(o.geometry);for(const m of o.material?(Array.isArray(o.material)?o.material:[o.material]):[]){for(const k in m)if(m[k]&&m[k].isTexture)T.add(m[k]);
     for(const U of[m.uniforms,(renderer.properties.get(m)||{}).uniforms])if(U)for(const k in U){const v=U[k]&&U[k].value;if(v&&v.isTexture)T.add(v);}}});
   for(const x of T)if(!x.isVideoTexture&&x.image)x.dispose();for(const g of G)g.dispose();}catch(e){console.warn('Karte ruht',e);}}
 function eschStart(args){
@@ -140,7 +140,7 @@ function eschStart(args){
   const root=$('#esch'),tpl=$('#eschTpl');
   root.textContent='';root.appendChild(tpl.content.cloneNode(true));root.hidden=false;
   const LS=ladeSchirm(ti,HI,root);   // ein Bild von der Karte bis aufs Feld (Spieltest 23.12.)
-  const au=AUDIO.cfg,gq=GFX.q==='leicht'?'niedrig':GFX.q==='mittel'||HANDYG?'mittel':null;
+  const au=AUDIO.cfg,gq=GFX.q==='leicht'?'niedrig':GFX.q==='mittel'||HANDYG?'mittel':'hoch';
   karteRuht();LOGB.ort('Schlacht lädt',(gelName(ti)||'')+' · '+einheiten.length+' Einheiten · Grafik '+(gq||'hoch'));
   let gel;try{   // Gelände aus der Provinz: Typ wie in der alten Schlacht, Klima aus Trockenheit, Breite, Jahreszeit
     const pd=PROV_DEF[ti],ar=aridAt(pd.lon,pd.lat),se=season(),ft=feat(ti),h=((ti*131+(S.turn||0)*17)>>>0)%100;
@@ -176,12 +176,12 @@ function eschStart(args){
   }).catch(err=>{LS.weg();console.warn('Echtzeitschlacht nicht gestartet, alte Schlacht',err);if(ESCH&&ESCH.api===api)eschAbbruch(args);});
 }
 function eschAbbau(){   // Szene und Oberfläche der neuen Schlacht abbauen, Kampagne wiederherstellen
-  const E=ESCH;ESCH=null;
+  const E=ESCH;ESCH=null;try{TIPP.sApi=TIPP.men=null;}catch(e){}
   try{if(E&&E.api)E.api.abbau();}catch(e){console.warn('Abbau',e);}
   BATTLE=null;CV=CAM;
   const r=$('#esch');r.hidden=true;r.textContent='';r.removeAttribute('style');
-  $('#top').hidden=false;$('#sheet').hidden=false;labelsEl.style.display='';
-  try{renderer.setPixelRatio(PRATIO);resize();}catch(e){}
+  $('#top').hidden=false;$('#sheet').hidden=false;labelsEl.style.display='';FPSMON.show(GFX.fps);
+  try{renderer.setPixelRatio(PRATIO);resize();prSchon();}catch(e){}
   try{AUDIO.hush(false);AUDIO.setTheme('map');}catch(e){}
   needRender=5;
   return E;
@@ -204,7 +204,7 @@ function eschGenSchicksal(B,fh){
 }
 function eschEnde(r){
   const E=ESCH;if(!E||E.fertig)return;E.fertig=true;eschFeldherr=r.feldherr||null;
-  if(E.args.frei){eschAbbau();E.args.frei.ende(r);return;}
+  if(E.args.frei){eschAbbau();try{GSTUFE.sauber();}catch(e){}E.args.frei.ende(r);return;}
   const B=E.B,P=S.prov[B.ti],rz=!!r.rueckzug,winSide=(!rz&&r.sieg)?0:1,attWin=winSide===B.attSide;
   let gar=0,milN=0,best=null;const rk0=(u,add)=>rankOf({xp:(u.xp||0)-add})<rankOf(u)?u:null;   // Rang gestiegen?
   for(const e of r.einheiten){
@@ -221,7 +221,7 @@ function eschEnde(r){
   try{const b=r.burg&&r.burg.ergebnis;if(b&&attWin){const c=PROV_DEF[B.ti].city||PROV_DEF[B.ti].name;if(b.wahl==='feuer')P.ms=Math.max(P.ms||0,.8);
     addLog({abzug:`Die Besatzung von ${c} durfte frei abziehen.`,feuer:`Der Bergfried von ${c} ist ausgebrannt. Die Burg muss instand gesetzt werden.`,sturm:`Der Bergfried von ${c} wurde gestürmt, die letzte Besatzung ist gefangen.`,leer:`Der Bergfried von ${c} stand leer.`}[b.wahl]||`Die Burg ${c} ist gefallen.`,true,winSide===0?'good':'bad');}}catch(e){console.warn('Burg',e);}
   try{LOGB.schlacht(E.args,r);}catch(e){console.warn('Schlachtprotokoll',e);}
-  eschAbbau();try{schlachtHeim(E.args);}catch(e){}
+  eschAbbau();try{GSTUFE.sauber();}catch(e){}try{schlachtHeim(E.args);}catch(e){}
   if(E.args.lager){const L=E.args.lager;try{eschGenSchicksal(B,eschFeldherr);}catch(er){}const res=reliefBattle(E.args.a,B.ti,{win:attWin,am:L.m0[0],dm:L.m0[1]});removeEmpty();if(res)res.feldherr=eschFeldherr;refreshOwnership();refresh();B.done(res);return;}
   if(E.args.hinter){const{x,e,m0,uns}=E.args.hinter,gut=winSide===0;try{eschGenSchicksal(B,eschFeldherr);}catch(er){}const v=ambushFolge(x,e,uns?!gut:gut,m0[0],m0[1]);removeEmpty();refreshOwnership();refresh();
     if(uns){showModal(`${heroHtml(gut?'battle_win':'battle_lose',S.turn,true)}<h2>${gut?'Der Hinterhalt ist zerschlagen':'Die Straße gehört ihnen'}</h2><p>${gut?`Sie hatten eine Kolonne erwartet. ${esc(genOf(e).n)} hat ihnen eine Schlacht gegeben.`:'Zwischen den Hängen war kein Platz zum Fliehen. Wenige kommen zurück.'}</p><div class="stats"><div><span>Eigene Verluste</span><b>${zahl(v.le)}</b></div><div><span>Verluste des Feindes</span><b>${zahl(v.lx)}</b></div></div>`,[{label:'Weiter',cls:'primary',fn:()=>B.done()}]);return;}

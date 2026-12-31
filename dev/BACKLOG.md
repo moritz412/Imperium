@@ -114,6 +114,7 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
   2. Reiter werden unterwegs abgefangen: `kampfTick` (015) wertet jeden Feind unter 6 m als Kontakt, auch wenn er nicht das Ziel ist.
   3. Schützen halten gegen Speerträger viel zu lange stand, Drücken dauert allgemein zu lange (Moralwerte MV_* in 014).
   4. Wetter in der Freien Schlacht: normal → Schnee → normal lässt den Schnee liegen (098_freie_schlacht, `freiGel`).
+- **v514 (erledigt):** Speicherhaushalt iPad (speicher_ipad.md, speicher_mess, umschalt_mess)
 - **v513 (erledigt):** Weisses Schlachtfeld, Startmenue, Menueblitzer behoben (shader_t, ruhmweg_t, blitz_t)
 - **v512 (erledigt):** Reichswahl als Karte (110_weltwahl.js, weltwahl_t.js)
 - **v511 (erledigt):** Figuren-Probe uebernommen (Audit dev/docs/audit_figuren.md)

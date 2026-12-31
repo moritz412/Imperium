@@ -26,7 +26,7 @@ const STADTWAND=(function(){
   // Atlas: Zeile 0/1 Fassaden, 2 Dächer, 3 Mauerwerk, Scharten, Tor, Holz
   // Neue Mauer (wehr.js): Mittelalter-Sturm ohne Stil und Holz; ?mauerbild=alt zeigt die alte
   const NEUW=!!(WA&&W.ep===2&&!stil&&!holz&&renderer.capabilities.isWebGL2&&new URLSearchParams(location.search).get('mauerbild')!=='alt');
-  const D=256,SK=(()=>{try{return localStorage.getItem('schlachtGrafik')==='niedrig'?1:2;}catch(e){return 2;}})(),cv=document.createElement('canvas');cv.width=cv.height=D*4*SK;const g=cv.getContext('2d');g.scale(SK,SK);const ro=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h);},rgbA=(v,a)=>`rgba(${v},${v},${v},${a})`;
+  const D=256,SK=BILD_STUFE==='niedrig'?1:2,cv=document.createElement('canvas');cv.width=cv.height=D*4*SK;const g=cv.getContext('2d');g.scale(SK,SK);const ro=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h);},rgbA=(v,a)=>`rgba(${v},${v},${v},${a})`;
   const grund=(cx,cy,c)=>{ro(cx,cy,D,D,c);g.save();g.beginPath();g.rect(cx,cy,D,D);g.clip();for(let k=0;k<620;k++){const q=zf()<.5,gr=k<90?16+zf()*34:2+zf()*11;const x=cx+zf()*D,y=cy+zf()*D,fa=q?'58,42,26,':'255,248,230,',al=(k<90?.10:.075)*zf();if(k<90){const u=g.createRadialGradient(x,y,0,x,y,gr);u.addColorStop(0,`rgba(${fa}${al})`);u.addColorStop(1,`rgba(${fa}0)`);g.fillStyle=u;g.fillRect(x-gr,y-gr,gr*2,gr*2);}else{g.fillStyle=`rgba(${fa}${al})`;g.beginPath();g.ellipse(x,y,gr*.55,gr*(.2+zf()*.3),zf()*3,0,TAU);g.fill();}}
     for(let k=0;k<5;k++){const x=cx+zf()*D,y=cy+D*(.5+zf()*.45),q=5+zf()*13;g.fillStyle='rgba(120,92,66,.34)';g.beginPath();for(let a=0;a<9;a++){const w=a/9*TAU,l=q*(.55+zf()*.7);g[a?'lineTo':'moveTo'](x+Math.cos(w)*l*1.3,y+Math.sin(w)*l*.8);}g.fill();}g.restore();   // weiche Flecken und abgeplatzter Putz statt Rechtecke (27.12.)
     const u=g.createLinearGradient(0,cy+D*.72,0,cy+D);u.addColorStop(0,'rgba(50,38,24,0)');u.addColorStop(1,'rgba(50,38,24,.42)');g.fillStyle=u;g.fillRect(cx,cy,D,D);};
@@ -94,7 +94,7 @@ const STADTWAND=(function(){
   // Relief aus demselben Bild (26.12.): Fugen, Ziegelreihen, Fenster und Balken liegen tiefer oder höher; Rauheit steckt im vierten Kanal
   const relief=(()=>{const N=Math.min(cv.width,1536),c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d');x.drawImage(cv,0,0,N,N);const im=x.getImageData(0,0,N,N),d=im.data,h=new Float32Array(N*N);for(let i=0;i<N*N;i++)h[i]=(d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11)/255;
     for(let y=0;y<N;y++){const yo=(y?y-1:0)*N,yu=(y<N-1?y+1:y)*N,o=y*N;for(let q=0;q<N;q++){const l=q?q-1:0,r_=q<N-1?q+1:q,dx=Math.max(-.32,Math.min(.32,h[o+r_]-h[o+l])),dy=Math.max(-.32,Math.min(.32,h[yu+q]-h[yo+q])),i=(o+q)*4,k=1/Math.sqrt(1+(dx*dx+dy*dy)*9);d[i]=127.5-dx*3*k*127.5;d[i+1]=127.5+dy*3*k*127.5;d[i+2]=127.5+k*127.5;d[i+3]=255;}}
-    x.putImageData(im,0,0);const t2=new THREE.CanvasTexture(c);t2.anisotropy=4;t2.minFilter=THREE.LinearMipmapLinearFilter;TEXS.push(t2);return t2;})();
+    x.putImageData(im,0,0);const t2=new THREE.CanvasTexture(c);t2.anisotropy=4;t2.minFilter=THREE.LinearMipmapLinearFilter;TEXS.push(t2);F2.loslassen(t2);return t2;})();F2.loslassen(tex);
   // --- Bausteine
   const matt=c=>{const l=c[0]*.3+c[1]*.59+c[2]*.11;return c.map((v,i)=>(l+(v-l)*.82)*[.90,.84,.77][i]);};   // gedeckt und rau, aber warm statt grau (23.12.)
   const P=[],Nn=[],Cc=[],Uv=[],dz=W.seite===0?-1:1,lz=x=>RI?RI.cz:WA?wandZ(0):dz*(FELD_Z+30+x*x/1500),lin=(a,b,c)=>[a,b,c].map(v=>Math.pow(v/255,2.2)),vA=new THREE.Vector3(),vB=new THREE.Vector3(),vN=new THREE.Vector3();

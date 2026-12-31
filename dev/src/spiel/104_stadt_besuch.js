@@ -36,14 +36,14 @@ function stadtBesuch(pi){
   const LS=stadtLadeSchirm(pi,root);
   const zurueck=(q,fehler)=>{if(ESCH!==E)return;eschAbbau();LS.weg();szStadt(pi,q&&VQ[q]?q:k);if(fehler)toast('Die Stadt ließ sich nicht laden.');};
   karteRuht();LOGB.ort('Stadtbesuch lädt',plan.ort);
-  let api=null;
+  let api=null;const gq=GFX.q==='leicht'?'niedrig':GFX.q==='mittel'||HANDYG?'mittel':'hoch';
   try{
     const c=(()=>{try{return parseInt(String(FACTIONS[S.player].color).replace('#',''),16);}catch(e){return 0xb02a22;}})();
     api=schlachtKern({root,renderer,canvas,extern:true,hilfen:false,regie:false,assets:'proto/',img:'img/',farben:[0x2c2a28,c],fps:!!GFX.fps,log:(a,b)=>LOGB.ort(a,b),
-      besuch:true,stadtplan:plan,gelaende:STADTPLAN.gelaende(plan),wetter:plan.wetter==='klar'?undefined:plan.wetter,
+      besuch:true,grafik:gq,stadtplan:plan,gelaende:STADTPLAN.gelaende(plan),wetter:plan.wetter==='klar'?undefined:plan.wetter,
       karte:q=>stadtKarte(pi,q),onEnde:r=>setTimeout(()=>zurueck(r&&r.q),0)});
   }catch(e){console.warn('Stadtbesuch',e);zurueck(null,true);return false;}
-  E.api=api;const gq=GFX.q==='leicht'?'niedrig':GFX.q==='mittel'||HANDYG?'mittel':null;
+  E.api=api;
   api.beginne({id:'besuch',n:plan.ort,name:plan.ort,seiten:['—',plan.ort],einheiten:[]},gq).then(ok=>{
     if(ESCH!==E)return;if(ok===false){zurueck(null,true);return;}LS.weg();
   }).catch(err=>{console.warn('Stadtbesuch',err);zurueck(null,true);});
