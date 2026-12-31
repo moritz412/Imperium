@@ -1,0 +1,13 @@
+PASS Rom sieht Ostasien am Anfang nicht  {"T":["Alte Welt"],"vers":true}
+PASS Tipp ins Land: Heer lagert dort, kein Angriffsfenster, keine Belagerung  {"lab":"➜ Hier lagern","lab2":"⚔ Stadt angreifen","da":true,"inl":true,"offen":false,"o":"etrusker","pos":true,"sieg":0}
+PASS Aus dem Lager lässt sich die Stadt in der nächsten Runde angreifen  {"da":true,"zu":true,"t":"✕Angriff auf EtrurienLegio I gegen EtruskerEin Sieg vertreib","k":["Im Lager bleiben","Schlacht schlagen","Bei Nacht angreifen","Berechnen"]}
+PASS Rückweg ins eigene Land geht  {"p":true,"offen":false}
+PASS Tipp auf die Stadt: Angriff wie bisher, dazu „Nur einrücken“  {"t":"✕Angriff auf EtrurienLegio I gegen Etrus","p":true,"k":["Nur einrücken","Schlacht schlagen","Bei Nacht angreifen","Berechnen"]}
+PASS Der Feind greift ein Lager an, wenn er stark genug ist  {"ein":true,"o":"etrusker","n0":360,"n1":34,"da":false,"inl":null}
+PASS Weites Ziel im Feindesland: Marsch über mehrere Runden  {"z":3,"n1":2,"g":3,"st":[2,3],"da":true,"inl":3}
+PASS Friede: Heer verlässt das Lager  {"weg":true,"inl":null,"w":false}
+PASS Spielstand ladbar
+PASS Roma bleibt Marktflecken, Aufstieg ohne Burg-oder-Stadt-Sperre, Auftrag mit Text  {"v":[2,1],"n":[2,2],"geh":"string","auf":{"ok":true,"c":{"l":4,"goods":{"stein":40,"werkzeug":15},"gold":300,"total":772}}}
+PASS keine Fehler  []
+11/11
+ENDE 0 nach 40 s
