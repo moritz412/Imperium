@@ -26,7 +26,7 @@ const R=[];const ok=(n,c,i='')=>{R.push(!!c);console.log((c?'PASS ':'FAIL ')+n+(
  r=await p.evaluate(()=>{const snap=__snap,R0=Math.random;const out={};
    for(const art of['ohne','mit']){let a=7;Math.random=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};const u0=uebRunde;uebRunde=()=>{};let n=0,aus=0,runden=0,fall=0;
      for(let k=0;k<120;k++){S=JSON.parse(snap);S.sieges={};S.ausQ=[];S.capQ=[];const{g,pi}=__paar(true,k);__heer(g,8,k%3);const P=S.prov[pi];P.b.walls=1+k%3;P.gar=Math.max(12,Math.round(garMax(pi)*(.6+.4*(k%5)/4)));g.st='belagern';g.sieg=pi;g.mp=1;S.fac.rom.gold=1000;S.sieges[pi]={f:g.f,aid:g.id,t:0,plan:[],bau:{}};
-       if(art==='mit')dringStart(pi,'rom');let hat=0,rd=0;for(let i=0;i<12&&S.sieges[pi];i++){S.turn++;siegeRound();S.ausQ=[];rd++;if(S.sieges[pi]&&S.sieges[pi].aus)hat=1;}n++;aus+=hat;runden+=rd;fall+=S.prov[pi].owner==='rom'?1:0;}
+       if(art==='mit')dringStart(pi,'rom');let hat=0,rd=0;for(let i=0;i<12&&S.sieges[pi];i++){S.turn++;siegeRound();ringRound();S.ausQ=[];rd++;if(S.sieges[pi]&&S.sieges[pi].aus)hat=1;}n++;aus+=hat;runden+=rd;fall+=S.prov[pi].owner==='rom'?1:0;}
      uebRunde=u0;out[art]={n,ausfaelle:+(aus/n).toFixed(2),rundenBisFall:+(runden/n).toFixed(2),gefallen:fall};}
    /* Computer als Belagerer: wie oft baut er */
    {let n=0,gebaut=0,fertig=0;for(let k=0;k<120;k++){S=JSON.parse(snap);S.sieges={};S.ausQ=[];const{g,pi}=__paar(false,k);__heer(g,8,k%3);const P=S.prov[pi];P.b.walls=1+k%3;P.gar=Math.max(12,Math.round(garMax(pi)*.9));g.st='belagern';g.sieg=pi;S.fac[g.f].gold=k%2?900:100;S.sieges[pi]={f:g.f,aid:g.id,t:0};
