@@ -86,7 +86,7 @@ const STADTWAND=(function(){
       g.putImageData(im,cx*SK,cy*SK);}
     for(let i=0;i<26;i++)ro(cx+zf()*D,cy+zf()*D,8+zf()*30,6+zf()*20,zf()<.5?'rgba(60,66,40,.13)':'rgba(40,30,24,.13)');}
   {const cy=3*D;for(const x of[0,D])if(afr){grund(x,cy,'#d6cbb8');for(let i=0;i<9;i++)ro(x,cy+zf()*D,D,2,'rgba(90,66,42,.16)');}else steine(x,cy,16,30,190,'#94866e');for(const x of[60,186]){ro(D+x-14,cy+84,36,70,'rgba(230,220,196,.35)');ro(D+x+(NEUW?3:0),cy+90,NEUW?3:8,58,'#15110d');if(W.ep===2&&!stil&&!ori&&!NEUW)ro(D+x-10,cy+114,28,7,'#15110d');/* keine aufgemalten Kreuze mehr */}
-    for(let i=0;i<30;i++){const x=zf()*D*2,q=30+zf()*90;const u=g.createLinearGradient(0,cy,0,cy+q);u.addColorStop(0,'rgba(48,42,30,.34)');u.addColorStop(1,'rgba(48,42,30,0)');g.fillStyle=u;g.fillRect(x,cy,4+zf()*13,q);}
+    for(let i=0;i<30;i++){const x=zf()*D*2,q=30+zf()*90;const u=g.createLinearGradient(0,cy,0,cy+q);u.addColorStop(0,'rgba(48,42,30,0)');u.addColorStop(.3,'rgba(48,42,30,.09)');u.addColorStop(1,'rgba(48,42,30,0)');g.fillStyle=u;g.fillRect(x,cy,4+zf()*13,q);}
     ro(2*D,cy,D,D,'#4a3624');for(let x=0;x<D;x+=25){ro(2*D+x,cy,22,D,`rgb(${88+zf()*26|0},${66+zf()*18|0},44)`);}for(const y of[36,120,206]){ro(2*D,cy+y,D,14,'#2b2622');for(let x=12;x<D;x+=25)ro(2*D+x-3,cy+y+4,6,6,'#6d655a');}ro(2*D+D/2-2,cy,4,D,'#17110c');
     for(let x=0;x<D;x+=21){const v=120+zf()*46|0;ro(3*D+x,cy,19.5,D,`rgb(${v},${v-22},${v-46})`);ro(3*D+x+15,cy,4.5,D,'rgba(30,20,12,.4)');for(let i=0;i<5;i++)ro(3*D+x+zf()*14,cy+zf()*D,2,20+zf()*50,'rgba(40,28,16,.3)');}for(const y of[50,190])ro(3*D,cy+y,D,8,'rgba(50,36,24,.6)');}
   if(CNW)HANCN.atlas(g,D,SK,zf,vn);
@@ -407,6 +407,7 @@ const STADTWAND=(function(){
   for(const a of new Set(BAEU.map(q=>q[0]))){const L=BAEU.filter(q=>q[0]===a),V=NEARGEO[a];V.forEach((g,vi)=>{const K=L.filter((_,i)=>i%V.length===vi);if(!K.length)return;const im=new THREE.InstancedMesh(g,matLaub,K.length),M=new THREE.Matrix4(),Q=new THREE.Quaternion(),Y=new THREE.Vector3(0,1,0),c=new THREE.Color();im.customDepthMaterial=matLaubTiefe;
     K.forEach((q,i)=>{const s=q[4]*(a==='zypresse'?1.1:1);M.compose(new THREE.Vector3(q[1],q[2]-.1,q[3]),Q.setFromAxisAngle(Y,q[5]),new THREE.Vector3(s,s*(.95+(i%3)*.08),s));im.setMatrixAt(i,M);const v=.80+(i*.37%1)*.28;im.setColorAt(i,c.setRGB(v,v*.98,v*.9));});im.castShadow=im.receiveShadow=true;im.frustumCulled=false;scene.add(im);});}
 
+  if(WA)WA.stein={mat:m.material,farbe:nz?zieg:stein};   // Aufgänge (020b) tragen dasselbe Mauerwerk
   /* Stadtmaterial: Relief, nasse oder verschneite Flächen, Schein der Brände auf den Häusern, nachts Licht in den Fenstern */
   const schnee=WET==='schnee'||GKL==='schnee',nassW=WET==='regen';
   if((new URLSearchParams(location.search).get('g')||'')!=='niedrig'){m.material.normalMap=relief;m.material.normalScale=new THREE.Vector2(1.15,1.15);}

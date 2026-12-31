@@ -104,7 +104,7 @@ function regEvFor(c){return{id:'regentschaft',img:'ev_erbstreit',eb:'Herrscherha
     dynNorm(f,D);
     if(D.regent&&D.ruler.age<16){const L=dynRegCands(f,D,old);if(f===S.player&&!S.mp&&L.length>1){dynSetReg(f,D,L[0]);S.dynRegQ={r:D.ruler.n,age:D.ruler.age,L};}else dynSetReg(f,D,L[0]);}
     else if(D.rg)delete D.rg;}catch(e){console.warn('Familie Thronfolge',e);}};}
-{const _e=runEvents;runEvents=function(done){_e(()=>{const c=S.dynRegQ;S.dynRegQ=null;if(c&&alive(S.player)&&dynOf(S.player).regent)showEvent(regEvFor(c),c,done);else done();});};}
+{const _e=runEvents;runEvents=function(done){_e(()=>{if(S.dynRegQ&&!evFrei())return done();const c=S.dynRegQ;S.dynRegQ=null;if(c&&alive(S.player)&&dynOf(S.player).regent)showEvent(regEvFor(c),c,done);else done();});};}
 // Ehen mit Gedächtnis: der Ehepartner kommt als echte Person aus dem anderen Haus
 function dynTakePartner(g,sex,age,noRuler){const G=dynOf(g);if(!G)return null;const R=G.ruler,h=dynHeir(g);
   const C=[...(noRuler?[]:[R]),...dynPool(G)].filter(q=>q&&q.sex===sex&&q.age>=16&&q.age<=60&&!q.sp&&!q.bet&&!q.job&&q.spOf==null&&!(q===R&&G.regent));

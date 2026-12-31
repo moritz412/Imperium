@@ -567,7 +567,7 @@ function mkScar(x,z,k){if(!isLandTex(x,z)||[[.12,0],[-.12,0],[0,.12],[0,-.12]].s
 const FLIPM={},FLIPRING=new THREE.RingGeometry(0.8,1,32);function flipMat(f,k){const key=f+'_'+k;if(!FLIPM[key])FLIPM[key]=new THREE.MeshBasicMaterial({color:FACTIONS[f]?FACTIONS[f].color:'#ccc',transparent:true,opacity:0.4*k,depthWrite:false});else FLIPM[key].color.set(FACTIONS[f]?FACTIONS[f].color:'#ccc');return FLIPM[key];}
 function mkFlip(x,z,f,k,r){const y=groundAt(x,z);const ring=mk(FLIPRING,flipMat(f,k),x,y+0.014,z,r*.8+0.05);ring.rotation.x=-Math.PI/2;
   const bx=x+r*0.7,bz=z-r*0.5,by=groundAt(bx,bz);mk(MKG.pole,MKM.pole,bx,by+0.11,bz,0.004,0.22,0.004);const fl=mk(MKG.flag,FMAT[f]||MKM.plague,bx+0.042,by+0.19,bz,0.084,0.055,1);fl.rotation.y=0.5;}
-function syncMarks(){while(MARKG.children.length)MARKG.remove(MARKG.children[0]);if(!S)return;
+function syncMarks(){while(MARKG.children.length)MARKG.remove(MARKG.children[0]);try{ruinenKarte();}catch(e){console.warn('Ruinen',e);}if(!S)return;
   const vis=pi=>CAP[pi]&&isAct(pi)&&isKnown(pi),cr=pi=>{try{const cc=CITY[pi];return Math.max(0.22,cc&&cc.tier&&KIT_ON&&KIT[ep()]?CITY_R[cc.tier]:0.22);}catch(e){return 0.22;}};
   for(const k in (S.sieges||{})){const pi=+k;if(vis(pi)){const c=CAP[pi];mkSmoke(c.x+0.04,c.z-0.04,1,true);try{mkSiegeCamp(pi,cr(pi));}catch(e){console.warn('Lager',e);}}}
   S.prov.forEach((P,pi)=>{if(!vis(pi))return;const c=CAP[pi];
