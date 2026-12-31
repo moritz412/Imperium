@@ -1,0 +1,1 @@
+[{"n": "kap", "c": "node -r ./cloud.js kapitel_t.js"}, {"n": "ep", "c": "node -r ./cloud.js epochen_t.js"}, {"n": "epr", "c": "node -r ./cloud.js epochenregeln_t.js"}, {"n": "epr2", "c": "node -r ./cloud.js epochenregeln2_t.js"}]
