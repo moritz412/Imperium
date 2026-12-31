@@ -1,0 +1,9 @@
+INFO Korrekturen v238  {"noLand0":true,"noLandSpain":false,"noLand8":false,"rhone":true,"rhoneBtns":2,"dbg":{"mp":85,"p":"arverner","ele":3,"da":true,"rh":null,"an":true,"busy":false,"pass":false,"boot":false,"neu":true,"szene":false,"modal":true,"text":"Akt I · Die Rhone\n\nDer Strom ist breit\n\nHeer III vor Allobroger · 219 v. Chr.\n\nA","toast":""},"pass":[2,2],"ruler":["Hannibal Barkas","Hannibal Barkas"],"rout":{"wins":18,"alive":12,"fell":6,"moved":12,"still":0}}
+PASS Rom landet nicht in Karthagos Heimat vor Akt IV (hnNoLand), in Hispanien weiter möglich, ab Akt IV frei  [true,false,false]
+PASS Rhone-Fenster auch beim Zug nach Allobroger (Umweg über Arverner nicht mehr möglich)  [true,2]
+PASS Pass-Ziel 2 von 2 sofort nach der Ankunft in der Poebene (nicht erst eine Runde später)  [2,2]
+PASS Herrscher von Karthago stirbt in der Hannibal-Geschichte nicht (60 Runden mit Alter 95)  ["Hannibal Barkas","Hannibal Barkas"]
+PASS Held ohne eigene Nachbarprovinz: geschlagenes Heer flieht in eine Nachbarprovinz ohne Feindheer (oder fällt, nie still gelöscht)  {"wins":18,"alive":12,"fell":6,"moved":12,"still":0}
+PASS Keine Seiten-/Konsolenfehler im ganzen Test  []
+ALLE PASS
+ENDE 0 nach 25 s
