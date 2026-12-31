@@ -16,6 +16,7 @@ const DEV=ST==='vor'?process.env.VOR_DIR:path.join(__dirname,'..'),BL=(process.e
  else{await p.goto(`http://localhost:${PORT}/dev/proto/schlacht_spiel.html?g=${Q}&klima=gemaessigt&gel=plain&saat=5`);await p.waitForFunction(()=>window.SCHLACHT&&SCHLACHT.phase==='aufstellung',null,{polling:500});
   await p.evaluate(g=>SCHLACHT.gefecht(g),G);await p.waitForFunction(g=>SCHLACHT.phase==='aufstellung'&&SCHLACHT.aktuellesGefecht===g,G,{polling:500});}
  await p.waitForTimeout(8000);await p.evaluate(()=>{window.__man=true;});await p.waitForTimeout(3000);
+ await p.evaluate(()=>window.__f&&window.__f('tonAn=false'));
  await p.addStyleTag({content:'body *{visibility:hidden!important} canvas{visibility:visible!important}'+(RUHM?' #start{display:none!important}':'')});
  const ev=(s,...a)=>p.evaluate(([A,s,a])=>new Function('S','a',s)(eval(A),a),[API,s,a]),schritt=(n,ms=1)=>p.evaluate(v=>window.__schritt(v[0],v[1]),[n,ms]);
  const bild=async(n,d,o)=>{if(!BL.includes(n))return;await ev('S.kamera(...a)',o.f+.7,.78,d,o.x,o.z);await schritt(3);await p.screenshot({path:`/tmp/bild_s2_${G}_${ST}_${n}.jpg`,type:'jpeg',quality:92,timeout:400000});console.log(ST,n,'ok');};
