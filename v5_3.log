@@ -1,0 +1,88 @@
+E3 Saat 1: 35 Runden (Epochenwechsel), größtes osmanen 55 Orte 11.1 %, Reiche 80->66, ms med 1988, 113 s, Fehler 0, Meldungsarten 4, Top5 55/41/23/22/20, Regel {"faelle":29,"mit":21,"freie":7,"vertrag":20,"eingegliedert":5,"frist":1}
+   H {"runden":35,"heere":923,"einh":7156,"krieg":164,"kriege":691,"lager":{"Friede":38,"freiMoeglich":30,"fernVomFeind":395,"bindetHeimat":123,"kannAngreifen":109,"nurBelagern":51,"haelt":68,"belagert":36,"zuSchwach":62,"ohneZug":8,"freiZuSchwach":3},"gewinn":{"frei":15,"reich":103,"horde":3},"verlust":{"reich":112,"frei":9},"ww":5528.789999999997,"koal":23,"gold":78698.00000000003,"ordnung":7.24437290471202,"frieden":62,"belagEnde":{},"friedenNach":[4,4,8,5,9,8,4,9,7,10,4,8,9,8,9,8,6,8,4,8,9,8,4,14,9,5,4,10,18,6,6,6,7,13,12,4,12,4,4,18,10,10,4,11,14,4,29,5,5,8,4,4,11,7,14,9,16,6,26,13,14,11]}
+    1x w Schraffur ReferenceError: eroPalette is not defined
+    at syncTiles (http://localhost:8772/imperium.html:32539:12)
+    at applyEpochLook (http://localhost:8772/imperium.html:20761:3)
+    at http://
+    1x w Schraffur ReferenceError: eroPalette is not defined
+    at syncTiles (http://localhost:8772/imperium.html:32539:12)
+    at http://localhost:8772/imperium.html:40489:18
+    1x w Schraffur ReferenceError: eroPalette is not defined
+    at syncTiles (http://localhost:8772/imperium.html:32539:12)
+    at applyEpochLook (http://localhost:8772/imperium.html:20761:3)
+    at showSta
+    1x w Schraffur ReferenceError: eroPalette is not defined
+    at syncTiles (http://localhost:8772/imperium.html:32539:12)
+    at showStart (http://localhost:8772/imperium.html:40485:3)
+    at boot (http:/
+E3 Saat 2: 35 Runden (Epochenwechsel), größtes osmanen 51 Orte 10.3 %, Reiche 80->58, ms med 1913, 110 s, Fehler 0, Meldungsarten 4, Top5 51/30/30/29/23, Regel {"freie":9,"faelle":37,"mit":28,"vertrag":19,"frist":8,"eingegliedert":8,"befreit":3,"aufstand":1}
+   H {"runden":35,"heere":872,"einh":7293,"krieg":149,"kriege":481,"lager":{"Friede":110,"freiMoeglich":43,"fernVomFeind":232,"bindetHeimat":98,"kannAngreifen":97,"nurBelagern":26,"zuSchwach":127,"haelt":76,"belagert":54,"ohneZug":5,"freiZuSchwach":4},"gewinn":{"frei":20,"reich":89,"horde":6},"verlust":{"reich":78,"frei":23},"ww":3910.5700000000006,"koal":16,"gold":84389.99999999999,"ordnung":16.7109273780054,"frieden":42,"belagEnde":{},"friedenNach":[5,4,8,4,9,5,6,9,4,13,7,10,5,6,4,11,4,5,5,7,4,9,8,12,9,6,4,19,14,20,14,10,11,8,6,11,8,9,17,16,19,4]}
+    1x w Schraffur ReferenceError: eroPalette is not defined
+    at syncTiles (http://localhost:8772/imperium.html:32539:12)
+    at applyEpochLook (http://localhost:8772/imperium.html:20761:3)
+    at http://
+    1x w Schraffur ReferenceError: eroPalette is not defined
+    at syncTiles (http://localhost:8772/imperium.html:32539:12)
+    at http://localhost:8772/imperium.html:40489:18
+    1x w Schraffur ReferenceError: eroPalette is not defined
+    at syncTiles (http://localhost:8772/imperium.html:32539:12)
+    at applyEpochLook (http://localhost:8772/imperium.html:20761:3)
+    at showSta
+    1x w Schraffur ReferenceError: eroPalette is not defined
+    at syncTiles (http://localhost:8772/imperium.html:32539:12)
+    at showStart (http://localhost:8772/imperium.html:40485:3)
+    at boot (http:/
+E3 Saat 3: 34 Runden (Epochenwechsel), größtes osmanen 52 Orte 10.5 %, Reiche 80->63, ms med 1973, 110 s, Fehler 0, Meldungsarten 5, Top5 52/43/29/25/18, Regel {"faelle":39,"mit":15,"freie":11,"vertrag":14,"eingegliedert":5,"befreit":1}
+   H {"runden":34,"heere":864,"einh":7134,"krieg":151,"kriege":531,"lager":{"Friede":56,"freiMoeglich":41,"fernVomFeind":340,"kannAngreifen":96,"bindetHeimat":92,"haelt":61,"zuSchwach":80,"nurBelagern":50,"belagert":36,"ohneZug":7,"freiZuSchwach":5},"gewinn":{"reich":80,"frei":21,"horde":11},"verlust":{"reich":71,"frei":18},"ww":4411.536000000002,"koal":0,"gold":83844.66666666669,"ordnung":9.29880308409587,"frieden":47,"belagEnde":{},"friedenNach":[4,6,4,5,8,7,10,4,6,10,11,4,5,18,19,16,11,12,8,18,18,14,8,15,4,11,11,5,12,16,13,4,6,13,6,19,5,4,4,4,4,22,16,7,8,4,16]}
+    1x w Schraffur ReferenceError: eroPalette is not defined
+    at syncTiles (http://localhost:8772/imperium.html:32539:12)
+    at applyEpochLook (http://localhost:8772/imperium.html:20761:3)
+    at http://
+    1x w Schraffur ReferenceError: eroPalette is not defined
+    at syncTiles (http://localhost:8772/imperium.html:32539:12)
+    at http://localhost:8772/imperium.html:40489:18
+    1x w Schraffur ReferenceError: eroPalette is not defined
+    at syncTiles (http://localhost:8772/imperium.html:32539:12)
+    at applyEpochLook (http://localhost:8772/imperium.html:20761:3)
+    at showSta
+    1x w Schraffur ReferenceError: eroPalette is not defined
+    at syncTiles (http://localhost:8772/imperium.html:32539:12)
+    at showStart (http://localhost:8772/imperium.html:40485:3)
+    at boot (http:/
+    1x w Kartenfigur M2_plattenreiter
+E3 Saat 4: 35 Runden (Epochenwechsel), größtes osmanen 46 Orte 9.3 %, Reiche 80->56, ms med 1873, 106 s, Fehler 0, Meldungsarten 4, Top5 46/32/30/28/26, Regel {"freie":7,"faelle":32,"mit":15,"vertrag":17,"frist":2,"eingegliedert":3,"aufstand":1}
+   H {"runden":35,"heere":829,"einh":6959,"krieg":153,"kriege":499,"lager":{"Friede":52,"freiMoeglich":62,"fernVomFeind":240,"bindetHeimat":104,"nurBelagern":90,"kannAngreifen":86,"zuSchwach":61,"belagert":37,"freiZuSchwach":19,"haelt":71,"ohneZug":7},"gewinn":{"frei":21,"reich":83,"horde":3},"verlust":{"reich":77,"frei":24,"horde":4},"ww":4369.406,"koal":24,"gold":77276.66666666666,"ordnung":7.878856737780615,"frieden":36,"belagEnde":{},"friedenNach":[4,4,4,4,4,7,7,8,10,13,4,15,6,8,14,8,16,5,4,8,17,9,6,4,16,21,20,15,8,7,7,17,9,19,6,4]}
+    1x w Schraffur ReferenceError: eroPalette is not defined
+    at syncTiles (http://localhost:8772/imperium.html:32539:12)
+    at applyEpochLook (http://localhost:8772/imperium.html:20761:3)
+    at http://
+    1x w Schraffur ReferenceError: eroPalette is not defined
+    at syncTiles (http://localhost:8772/imperium.html:32539:12)
+    at http://localhost:8772/imperium.html:40489:18
+    1x w Schraffur ReferenceError: eroPalette is not defined
+    at syncTiles (http://localhost:8772/imperium.html:32539:12)
+    at applyEpochLook (http://localhost:8772/imperium.html:20761:3)
+    at showSta
+    1x w Schraffur ReferenceError: eroPalette is not defined
+    at syncTiles (http://localhost:8772/imperium.html:32539:12)
+    at showStart (http://localhost:8772/imperium.html:40485:3)
+    at boot (http:/
+E3 Saat 5: 33 Runden (Epochenwechsel), größtes osmanen 51 Orte 10.3 %, Reiche 80->60, ms med 1934, 106 s, Fehler 0, Meldungsarten 4, Top5 51/39/30/29/24, Regel {"freie":10,"faelle":39,"mit":13,"vertrag":16,"eingegliedert":4,"befreit":1,"frist":1}
+   H {"runden":33,"heere":848,"einh":7206,"krieg":152,"kriege":469,"lager":{"Friede":43,"freiMoeglich":28,"fernVomFeind":290,"nurBelagern":41,"kannAngreifen":114,"bindetHeimat":133,"haelt":57,"belagert":31,"zuSchwach":105,"ohneZug":6},"gewinn":{"frei":11,"reich":58,"horde":7},"verlust":{"reich":38,"horde":3,"frei":6},"ww":3158.6960000000013,"koal":18,"gold":79761.33333333331,"ordnung":3.3641458535254687,"frieden":31,"belagEnde":{},"friedenNach":[5,5,5,4,8,4,5,11,7,6,8,4,8,6,10,12,8,4,4,4,14,18,17,20,6,7,11,19,10,9,8]}
+    1x w Schraffur ReferenceError: eroPalette is not defined
+    at syncTiles (http://localhost:8772/imperium.html:32539:12)
+    at applyEpochLook (http://localhost:8772/imperium.html:20761:3)
+    at http://
+    1x w Schraffur ReferenceError: eroPalette is not defined
+    at syncTiles (http://localhost:8772/imperium.html:32539:12)
+    at http://localhost:8772/imperium.html:40489:18
+    1x w Schraffur ReferenceError: eroPalette is not defined
+    at syncTiles (http://localhost:8772/imperium.html:32539:12)
+    at applyEpochLook (http://localhost:8772/imperium.html:20761:3)
+    at showSta
+    1x w Schraffur ReferenceError: eroPalette is not defined
+    at syncTiles (http://localhost:8772/imperium.html:32539:12)
+    at showStart (http://localhost:8772/imperium.html:40485:3)
+    at boot (http:/
+fertig /tmp/bild_em_epoche_e3_1-5_v5.jpg 551 s
+ENDE 0 nach 552 s

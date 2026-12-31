@@ -1,0 +1,87 @@
+E0 Saat 1: 32 Runden (Epochenwechsel), größtes seleukiden 26 Orte 8.9 %, Reiche 34->32, ms med 282, 53 s, Fehler 0, Meldungsarten 4, Top5 26/16/12/12/12, Regel {"faelle":7,"mit":0,"vertrag":5}
+   H {"runden":32,"heere":482,"einh":2723,"krieg":83,"kriege":131,"lager":{"freiMoeglich":131,"bindetHeimat":50,"Friede":85,"freiZuSchwach":98,"zuSchwach":16,"kannAngreifen":16,"fernVomFeind":40,"haelt":27,"nurBelagern":15,"belagert":1,"ohneZug":3},"gewinn":{"frei":35,"reich":30,"horde":3},"verlust":{"reich":19,"frei":6,"horde":1},"ww":476.13000000000017,"koal":5,"gold":25739,"ordnung":15.904397809792549,"frieden":11,"belagEnde":{},"friedenNach":[8,5,4,5,4,8,4,7,4,4,11]}
+    1x w Schraffur ReferenceError: eroPalette is not defined
+    at syncTiles (http://localhost:8772/imperium.html:32539:12)
+    at applyEpochLook (http://localhost:8772/imperium.html:20761:3)
+    at http://
+    1x w Schraffur ReferenceError: eroPalette is not defined
+    at syncTiles (http://localhost:8772/imperium.html:32539:12)
+    at http://localhost:8772/imperium.html:40489:18
+    1x w Schraffur ReferenceError: eroPalette is not defined
+    at syncTiles (http://localhost:8772/imperium.html:32539:12)
+    at applyEpochLook (http://localhost:8772/imperium.html:20761:3)
+    at showSta
+    1x w Schraffur ReferenceError: eroPalette is not defined
+    at syncTiles (http://localhost:8772/imperium.html:32539:12)
+    at showStart (http://localhost:8772/imperium.html:40485:3)
+    at boot (http:/
+E0 Saat 2: 31 Runden (Epochenwechsel), größtes ptolemaeer 26 Orte 8.9 %, Reiche 34->29, ms med 235, 53 s, Fehler 0, Meldungsarten 4, Top5 26/13/13/13/13, Regel {"faelle":12,"mit":0,"vertrag":4}
+   H {"runden":31,"heere":454,"einh":2357,"krieg":88,"kriege":145,"lager":{"freiMoeglich":141,"bindetHeimat":52,"Friede":10,"freiZuSchwach":124,"haelt":32,"kannAngreifen":17,"fernVomFeind":35,"nurBelagern":6,"zuSchwach":20,"belagert":11,"ohneZug":6},"gewinn":{"frei":31,"reich":35,"horde":5},"verlust":{"frei":9,"reich":36,"horde":3},"ww":586.5199999999999,"koal":1,"gold":24318,"ordnung":21.11415471783119,"frieden":20,"belagEnde":{},"friedenNach":[4,4,4,11,11,12,10,4,8,4,7,11,8,9,6,11,12,12,13,6]}
+    1x w Schraffur ReferenceError: eroPalette is not defined
+    at syncTiles (http://localhost:8772/imperium.html:32539:12)
+    at applyEpochLook (http://localhost:8772/imperium.html:20761:3)
+    at http://
+    1x w Schraffur ReferenceError: eroPalette is not defined
+    at syncTiles (http://localhost:8772/imperium.html:32539:12)
+    at http://localhost:8772/imperium.html:40489:18
+    1x w Schraffur ReferenceError: eroPalette is not defined
+    at syncTiles (http://localhost:8772/imperium.html:32539:12)
+    at applyEpochLook (http://localhost:8772/imperium.html:20761:3)
+    at showSta
+    1x w Schraffur ReferenceError: eroPalette is not defined
+    at syncTiles (http://localhost:8772/imperium.html:32539:12)
+    at showStart (http://localhost:8772/imperium.html:40485:3)
+    at boot (http:/
+E0 Saat 3: 31 Runden (Epochenwechsel), größtes keltiberer 18 Orte 6.1 %, Reiche 34->31, ms med 232, 53 s, Fehler 0, Meldungsarten 4, Top5 18/17/15/15/13, Regel {"faelle":11,"mit":0,"vertrag":6}
+   H {"runden":31,"heere":440,"einh":2538,"krieg":81,"kriege":146,"lager":{"freiMoeglich":105,"bindetHeimat":66,"Friede":47,"freiZuSchwach":76,"zuSchwach":26,"kannAngreifen":28,"belagert":10,"fernVomFeind":29,"ohneZug":4,"haelt":38,"nurBelagern":11},"gewinn":{"frei":34,"reich":33,"horde":11},"verlust":{"reich":23,"frei":15,"horde":1},"ww":867.0339999999999,"koal":16,"gold":23519,"ordnung":29.823760716407772,"frieden":23,"belagEnde":{},"friedenNach":[6,4,6,5,8,6,11,5,14,12,7,8,9,4,10,10,8,5,11,11,12,13,7]}
+    1x w Schraffur ReferenceError: eroPalette is not defined
+    at syncTiles (http://localhost:8772/imperium.html:32539:12)
+    at applyEpochLook (http://localhost:8772/imperium.html:20761:3)
+    at http://
+    1x w Schraffur ReferenceError: eroPalette is not defined
+    at syncTiles (http://localhost:8772/imperium.html:32539:12)
+    at http://localhost:8772/imperium.html:40489:18
+    1x w Schraffur ReferenceError: eroPalette is not defined
+    at syncTiles (http://localhost:8772/imperium.html:32539:12)
+    at applyEpochLook (http://localhost:8772/imperium.html:20761:3)
+    at showSta
+    1x w Schraffur ReferenceError: eroPalette is not defined
+    at syncTiles (http://localhost:8772/imperium.html:32539:12)
+    at showStart (http://localhost:8772/imperium.html:40485:3)
+    at boot (http:/
+E0 Saat 4: 33 Runden (Epochenwechsel), größtes ptolemaeer 16 Orte 5.5 %, Reiche 34->33, ms med 302, 56 s, Fehler 0, Meldungsarten 4, Top5 16/16/15/15/12, Regel {"faelle":10,"mit":0,"vertrag":1}
+   H {"runden":33,"heere":444,"einh":2494,"krieg":82,"kriege":126,"lager":{"freiMoeglich":153,"bindetHeimat":56,"Friede":29,"freiZuSchwach":87,"kannAngreifen":19,"fernVomFeind":35,"nurBelagern":8,"zuSchwach":24,"haelt":27,"belagert":3,"ohneZug":3},"gewinn":{"frei":40,"reich":22},"verlust":{"frei":10,"reich":17},"ww":673.8920000000003,"koal":1,"gold":26770,"ordnung":26.85152347652349,"frieden":10,"belagEnde":{},"friedenNach":[8,4,4,5,6,5,14,10,4,6]}
+    1x w Schraffur ReferenceError: eroPalette is not defined
+    at syncTiles (http://localhost:8772/imperium.html:32539:12)
+    at applyEpochLook (http://localhost:8772/imperium.html:20761:3)
+    at http://
+    1x w Schraffur ReferenceError: eroPalette is not defined
+    at syncTiles (http://localhost:8772/imperium.html:32539:12)
+    at http://localhost:8772/imperium.html:40489:18
+    1x w Schraffur ReferenceError: eroPalette is not defined
+    at syncTiles (http://localhost:8772/imperium.html:32539:12)
+    at applyEpochLook (http://localhost:8772/imperium.html:20761:3)
+    at showSta
+    1x w Schraffur ReferenceError: eroPalette is not defined
+    at syncTiles (http://localhost:8772/imperium.html:32539:12)
+    at showStart (http://localhost:8772/imperium.html:40485:3)
+    at boot (http:/
+E0 Saat 5: 30 Runden (Epochenwechsel), größtes ptolemaeer 20 Orte 6.8 %, Reiche 34->28, ms med 333, 46 s, Fehler 0, Meldungsarten 4, Top5 20/13/12/12/10, Regel {"faelle":15,"mit":0,"vertrag":4}
+   H {"runden":30,"heere":422,"einh":2147,"krieg":88,"kriege":200,"lager":{"freiMoeglich":93,"bindetHeimat":58,"Friede":16,"freiZuSchwach":104,"zuSchwach":28,"kannAngreifen":26,"fernVomFeind":28,"haelt":34,"nurBelagern":17,"belagert":18},"gewinn":{"frei":30,"reich":43},"verlust":{"reich":19,"frei":19,"horde":4},"ww":496.4219999999999,"koal":12,"gold":21531,"ordnung":25.445800930721497,"frieden":12,"belagEnde":{},"friedenNach":[8,5,6,4,4,8,10,6,8,4,5,4]}
+    1x w Schraffur ReferenceError: eroPalette is not defined
+    at syncTiles (http://localhost:8772/imperium.html:32539:12)
+    at applyEpochLook (http://localhost:8772/imperium.html:20761:3)
+    at http://
+    1x w Schraffur ReferenceError: eroPalette is not defined
+    at syncTiles (http://localhost:8772/imperium.html:32539:12)
+    at http://localhost:8772/imperium.html:40489:18
+    1x w Schraffur ReferenceError: eroPalette is not defined
+    at syncTiles (http://localhost:8772/imperium.html:32539:12)
+    at applyEpochLook (http://localhost:8772/imperium.html:20761:3)
+    at showSta
+    1x w Schraffur ReferenceError: eroPalette is not defined
+    at syncTiles (http://localhost:8772/imperium.html:32539:12)
+    at showStart (http://localhost:8772/imperium.html:40485:3)
+    at boot (http:/
+fertig /tmp/bild_em_epoche_e0_1-5_v2.jpg 262 s
+ENDE 0 nach 262 s
