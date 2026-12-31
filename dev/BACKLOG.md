@@ -115,6 +115,7 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
   3. Schützen halten gegen Speerträger viel zu lange stand, Drücken dauert allgemein zu lange (Moralwerte MV_* in 014).
   4. Wetter in der Freien Schlacht: normal → Schnee → normal lässt den Schnee liegen (098_freie_schlacht, `freiGel`).
 - **v513 (erledigt):** Weisses Schlachtfeld, Startmenue, Menueblitzer behoben (shader_t, ruhmweg_t, blitz_t)
+- **UI Etappe 2 (fertig auf Zweig `ui-etappe2`, nicht in main, nicht veroeffentlicht):** Hof als Saal mit vier Seiten, Unterseiten als Schauplaetze (107-109, hofneu_t.js). Offen: Portraets fuer Frauen und Kinder (FLUX), ev_glaubensbund hat Fahnen mit Hammer und Sichel (hier nur abgeschnitten, neu malen), Struktur-Waechter ueber der Grenze (schon auf main), aeltere Tests mit FAIL auch auf main. Naechste: Etappe 3.
 - **v512 (erledigt):** Reichswahl als Karte (110_weltwahl.js, weltwahl_t.js)
 - **v511 (erledigt):** Figuren-Probe uebernommen (Audit dev/docs/audit_figuren.md)
 - **v510 (erledigt):** UI Etappe 1 erledigt (rueckweg_t.js 91). Naechste: Etappe 2 Hof und Familie.
