@@ -1,0 +1,8 @@
+E0 makedonien 1 kuemmern: 45 Runden, Orte 2->6, Ordnung H3:9.2 O1:9.8 N2:7.6, Aufstände 0, Steuern 51->303, Gold 4157, 39 s, 209 ms/Runde
+E0 makedonien 1 geld: 45 Runden, Orte 2->5, Ordnung H3:2.4 O1:1.7 N1:1.7, Aufstände 0, Steuern 48->378, Gold 2517, 32 s, 196 ms/Runde
+E0 makedonien 1 wenig: 45 Runden, Orte 2->6, Ordnung H2:2.5  N4:3.5, Aufstände 0, Steuern 48->171, Gold 4516, 38 s, 375 ms/Runde
+E0 makedonien 2 kuemmern: 45 Runden, Orte 2->6, Ordnung H2:13.3 O2:13.9 N2:12.7, Aufstände 0, Steuern 48->340, Gold 2813, 32 s, 244 ms/Runde
+E0 makedonien 2 geld: 45 Runden, Orte 2->3, Ordnung H1:5.8 O1:1.8 N1:3.9, Aufstände 1, Steuern 48->172, Gold 3639, 32 s, 171 ms/Runde
+E0 makedonien 2 wenig: 45 Runden, Orte 2->5, Ordnung H3:1.4  N2:1.1, Aufstände 1, Steuern 48->128, Gold 3720, 43 s, 405 ms/Runde
+fertig /tmp/bild_wirt_e0_makedonien_1-2.jpg 222 s
+ENDE 0 nach 222 s

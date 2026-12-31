@@ -1,0 +1,9 @@
+E0 arverner 1 kuemmern: 45 Runden, Orte 2->5, Ordnung H2:12.8 O1:12.2 N2:11.4, Aufstände 0, Steuern 35->303, Gold 1040, 48 s, 307 ms/Runde
+E0 arverner 1 geld: 45 Runden, Orte 2->6, Ordnung H3:4.9 O1:5.5 N2:3.9, Aufstände 0, Steuern 35->404, Gold 2935, 44 s, 219 ms/Runde
+E0 arverner 1 wenig: 45 Runden, Orte 2->3, Ordnung H2:3.9 O1:2.7 , Aufstände 1, Steuern 35->71, Gold 1909, 51 s, 425 ms/Runde
+E0 arverner 2 kuemmern: 45 Runden, Orte 2->4, Ordnung H3:9.1 O1:11.0 , Aufstände 0, Steuern 35->174, Gold 1047, 47 s, 279 ms/Runde
+   ! Kartenfigur M3_naphtha
+E0 arverner 2 geld: 45 Runden, Orte 2->5, Ordnung H2:4.8 O2:4.1 N1:5.3, Aufstände 1, Steuern 37->309, Gold 3523, 39 s, 304 ms/Runde
+E0 arverner 2 wenig: 45 Runden, Orte 2->3, Ordnung H2:3.9 O1:3.7 , Aufstände 1, Steuern 34->70, Gold 2290, 61 s, 593 ms/Runde
+fertig /tmp/bild_wirt_e0_arverner_1-2.jpg 292 s
+ENDE 0 nach 293 s

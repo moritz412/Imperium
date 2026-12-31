@@ -1,0 +1,6 @@
+E2 briten 2 kuemmern: 45 Runden, Orte 4->7, Ordnung H4:9.1 O2:9.3 N1:6.0, Aufstände 0, Steuern 71->251, Gold 425, 79 s, 985 ms/Runde
+E2 briten 2 geld: 45 Runden, Orte 4->4, Ordnung H3:6.0 O1:6.5 , Aufstände 1, Steuern 71->182, Gold 2277, 71 s, 942 ms/Runde
+E2 briten 2 wenig: 45 Runden, Orte 4->6, Ordnung H2:2.1  N4:-0.6, Aufstände 0, Steuern 71->110, Gold 4396, 71 s, 974 ms/Runde
+   ! Kartenfigur M3_naphtha
+fertig /tmp/bild_wirt_e2_briten_2.jpg 225 s
+ENDE 0 nach 225 s

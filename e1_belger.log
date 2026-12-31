@@ -1,0 +1,9 @@
+E1 belger 1 kuemmern: 45 Runden, Orte 3->4, Ordnung H2:10.8 O2:11.1 , Aufstände 0, Steuern 60->166, Gold 208, 58 s, 602 ms/Runde
+E1 belger 1 geld: 45 Runden, Orte 3->4, Ordnung H1:6.4 O1:0.7 N2:5.9, Aufstände 0, Steuern 57->238, Gold 2916, 52 s, 494 ms/Runde
+E1 belger 1 wenig: 45 Runden, Orte 3->5, Ordnung H2:6.4  N3:6.2, Aufstände 0, Steuern 57->129, Gold 3913, 60 s, 729 ms/Runde
+E1 belger 2 kuemmern: 45 Runden, Orte 3->5, Ordnung H1:14.1 O2:10.6 N2:10.8, Aufstände 0, Steuern 60->183, Gold 393, 52 s, 555 ms/Runde
+E1 belger 2 geld: 45 Runden, Orte 3->5, Ordnung H2:8.1 O3:7.9 , Aufstände 0, Steuern 57->233, Gold 2614, 53 s, 486 ms/Runde
+E1 belger 2 wenig: 45 Runden, Orte 3->4, Ordnung H2:6.2  N2:5.5, Aufstände 0, Steuern 57->86, Gold 3138, 51 s, 547 ms/Runde
+   ! Kartenfigur M3_naphtha
+fertig /tmp/bild_wirt_e1_belger_1-2.jpg 333 s
+ENDE 0 nach 333 s

@@ -1,0 +1,9 @@
+E1 yamato 1 kuemmern: 45 Runden, Orte 5->7, Ordnung H3:14.2 O1:14.4 N3:13.0, Aufstände 0, Steuern 154->496, Gold 7366, 68 s, 758 ms/Runde
+E1 yamato 1 geld: 45 Runden, Orte 5->7, Ordnung H3:10.6 O1:11.2 N3:11.8, Aufstände 0, Steuern 157->527, Gold 11057, 59 s, 685 ms/Runde
+E1 yamato 1 wenig: 45 Runden, Orte 5->6, Ordnung H3:7.6 O1:7.0 N2:4.8, Aufstände 0, Steuern 152->208, Gold 7871, 65 s, 611 ms/Runde
+E1 yamato 2 kuemmern: 45 Runden, Orte 5->7, Ordnung H3:13.9 O1:14.2 N3:12.5, Aufstände 0, Steuern 154->505, Gold 7132, 68 s, 696 ms/Runde
+E1 yamato 2 geld: 45 Runden, Orte 5->4, Ordnung H3:11.1 O1:10.5 , Aufstände 0, Steuern 157->317, Gold 6795, 65 s, 611 ms/Runde
+   ! Kartenfigur M3_naphtha
+E1 yamato 2 wenig: 45 Runden, Orte 5->5, Ordnung H3:6.9 O2:6.0 , Aufstände 0, Steuern 152->183, Gold 6849, 66 s, 640 ms/Runde
+fertig /tmp/bild_wirt_e1_yamato_1-2.jpg 397 s
+ENDE 0 nach 397 s

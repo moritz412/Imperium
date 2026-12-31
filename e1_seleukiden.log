@@ -1,0 +1,10 @@
+E1 seleukiden 1 kuemmern: 45 Runden, Orte 24->26, Ordnung H6:11.1 O2:13.8 N18:9.9, Aufstände 0, Steuern 638->1878, Gold 18642, 50 s, 496 ms/Runde
+E1 seleukiden 1 geld: 45 Runden, Orte 24->24, Ordnung H6:2.1 O1:0.4 N17:4.2, Aufstände 0, Steuern 550->1723, Gold 11353, 39 s, 472 ms/Runde
+   ! Kartenfigur M3_naphtha
+E1 seleukiden 1 wenig: 45 Runden, Orte 24->24, Ordnung H6:2.7  N18:3.1, Aufstände 0, Steuern 545->677, Gold 15574, 99 s, 1688 ms/Runde
+E1 seleukiden 2 kuemmern: 45 Runden, Orte 24->27, Ordnung H6:10.0 O1:5.7 N20:9.7, Aufstände 0, Steuern 632->1855, Gold 19029, 46 s, 490 ms/Runde
+   ! Kartenfigur M3_naphtha
+E1 seleukiden 2 geld: 45 Runden, Orte 24->23, Ordnung H6:4.1 O1:3.1 N16:5.1, Aufstände 1, Steuern 550->1655, Gold 11211, 44 s, 462 ms/Runde
+E1 seleukiden 2 wenig: 45 Runden, Orte 24->25, Ordnung H5:6.2  N20:6.7, Aufstände 0, Steuern 545->799, Gold 18131, 85 s, 1436 ms/Runde
+fertig /tmp/bild_wirt_e1_seleukiden_1-2.jpg 363 s
+ENDE 0 nach 364 s

@@ -1,0 +1,8 @@
+E0 rom 1 kuemmern: 45 Runden, Orte 2->6, Ordnung H1:11.7 O1:11.6 N4:9.4, Aufstände 0, Steuern 48->481, Gold 5162, 59 s, 322 ms/Runde
+E0 rom 1 geld: 45 Runden, Orte 2->5, Ordnung H2:3.5 O1:2.9 N2:2.5, Aufstände 1, Steuern 45->389, Gold 4333, 54 s, 277 ms/Runde
+E0 rom 1 wenig: 45 Runden, Orte 2->6, Ordnung H2:0.1  N4:-1.5, Aufstände 0, Steuern 45->127, Gold 3722, 80 s, 936 ms/Runde
+E0 rom 2 kuemmern: 45 Runden, Orte 2->6, Ordnung H2:11.8 O1:13.2 N3:10.4, Aufstände 0, Steuern 46->449, Gold 5713, 54 s, 346 ms/Runde
+E0 rom 2 geld: 45 Runden, Orte 2->6, Ordnung H2:4.7 O2:2.5 N2:2.0, Aufstände 0, Steuern 47->422, Gold 4429, 52 s, 304 ms/Runde
+E0 rom 2 wenig: 45 Runden, Orte 2->5, Ordnung H1:3.0  N4:-0.3, Aufstände 1, Steuern 45->124, Gold 3780, 64 s, 559 ms/Runde
+fertig /tmp/bild_wirt_e0_rom_1-2.jpg 366 s
+ENDE 0 nach 366 s
