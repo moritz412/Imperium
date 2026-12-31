@@ -96,7 +96,7 @@ function fwBild(W){
   function material(){
     mF=steinDetail(new THREE.MeshStandardMaterial({vertexColors:true,roughness:.95,side:THREE.DoubleSide}),'fwholz',.55,1.2);
     mT=steinDetail(new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,side:THREE.DoubleSide}),'fwtuch',.45,.5);
-    const alt=mT.onBeforeCompile;mT.onBeforeCompile=sh=>{alt(sh);sh.uniforms.uGW=GEW;sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D uGW;').replace('diffuseColor.rgb*=(1.0+dt','float gw=texture2D(uGW,vec2(vTP.x+vTP.z,vTP.y+vTP.z*.5)*1.6).r;if(gw<.02)gw=.5;diffuseColor.rgb*=1.0+(gw-.5)*.5;diffuseColor.rgb*=(1.0+dt');};
+    const alt=mT.onBeforeCompile;mT.onBeforeCompile=sh=>{alt(sh);sh.uniforms.uGW=F2.GEW;sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D uGW;').replace('diffuseColor.rgb*=(1.0+dt','float gw=texture2D(uGW,vec2(vTP.x+vTP.z,vTP.y+vTP.z*.5)*1.6).r;if(gw<.02)gw=.5;diffuseColor.rgb*=1.0+(gw-.5)*.5;diffuseColor.rgb*=(1.0+dt');};
   }
   /* Instanz an (x,z), gedreht um ry; Rückgabe: Eintrag */
   function setze(k,x,z,ry,sc=1,farbe,y){const m=M4().compose(_v.set(x,y!=null?y:H(x,z)-.04,z),_q.setFromAxisAngle(_y,ry),_s.set(sc,sc,sc)),e={k,m,m0:m.clone(),c:new THREE.Color(1,1,1),m3:[],x,z};if(farbe!=null)e.c.set(farbe).convertSRGBToLinear();INST.push(e);return e;}
