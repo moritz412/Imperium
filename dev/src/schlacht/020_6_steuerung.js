@@ -166,6 +166,7 @@ function tippen(px,py){
   const zg=(phase==='aufstellung'||phase==='schlacht')&&zeichenBei(px,py);if(zg){gruppeWaehlen(zg.grp);return;}   // Tipp auf das Gruppenzeichen an der Standarte: ganze Gruppe
   const u=einheitBei(_g.x,_g.z,7);
   if(phase==='aufstellung'){
+    if(fwTipp(_g.x,_g.z))return;
     if(u&&u.side===0)select(u.i);
     else if(sel>=0&&!u){ordnungZu();verbandStellen(versatz_(selListe(),U[sel]),_g.x,_g.z);hilfeGetan(2);}
     return;

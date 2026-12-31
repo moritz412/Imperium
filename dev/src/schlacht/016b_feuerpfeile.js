@@ -99,6 +99,7 @@ function fpAufprall(tx,tz,side,u0){
   const q=u0.wZ;
   if(WA&&q&&!q.k&&!q.offen&&side!==WA.seite&&Math.hypot(tx-qx(q,0),tz-qz(q,0))<6)q.glut=(q.glut||0)+q.max/W.torGlut;
   if(WA&&!fpGrund()&&Math.random()<W.dach&&STADTWAND&&STADTWAND.userData.zuend&&wandInnen(tz,tx)&&STADTWAND.userData.zuend(tx,1,tz,9))G.fpDach=(G.fpDach||0)+1;
+  if(FWK&&FWK.aktiv)FWK.hitze(tx,tz,.3);
   if(FEU&&Math.random()<W.feld*4&&FEU.zuend(tx,tz,.25))G.fpFeld=(G.fpFeld||0)+1;   // trockenes Feld: auch zum eigenen Nachteil
 }
 /* KI (vorsichtig): nur als Verteidiger gegen Belagerungsgerät, sonst nie */

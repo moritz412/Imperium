@@ -327,6 +327,7 @@ function ki(u){
   if(WA&&u.fern&&KIS[u.side])fpKI(u);
   if(NACHT&&u.side!==NACHT.von&&KIS[u.side]&&schlachtZ<18*ZK&&!u.engaged&&!(u.gen))return;   // überrascht: die Reihen stehen erst nach einer Weile
   if(ZIT&&ZIT.ki(u))return;
+  if(FWK&&FWK.aktiv&&FWK.ki(u))return;
   if(ORTE&&!(ZIT&&ZIT.an)&&ORTE.ki(u))return;
   if(WA&&KIS[u.side]&&!gone(u)&&u.state!=='flieht'){if(u.gen&&u.genAlive)genFaehigKI(u);if(sturmKI(u)){if(u.fern&&u.side===WA.seite)fernKI(u);return;}}
   if(u.gen&&KIS[u.side]&&u.genAlive){genFaehigKI(u);genKI(u);return;}

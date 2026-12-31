@@ -33,6 +33,8 @@ schlacht/008_bauwerke.js
 schlacht/009_burg_schlacht_teil_1.js
 schlacht/010_zitadelle_teil_1.js
 schlacht/011_laub_gras_atlas.js
+schlacht/011b_feldwerk.js
+schlacht/011c_lager_bild.js
 schlacht/012_gehoefte_neu.js
 schlacht/012b_kornfeld.js
 schlacht/013_weiche_kontaktschatten_figuren_wen.js
@@ -54,6 +56,7 @@ schlacht/021_burg_schlacht_teil_2.js
 schlacht/022_7_oberflaeche.js
 schlacht/023_daten_symb.js
 schlacht/024_7_oberflaeche_weiter.js
+schlacht/024b_feldwerk_ui.js
 schlacht/025_7b_ton.js
 schlacht/025x_schattenfest.js
 schlacht/025y_eckschatten.js

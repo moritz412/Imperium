@@ -367,12 +367,13 @@ function feldherrInfo(g){   // lebt: nicht gefallen (auch geflohen); verwundet: 
   return{name:g.gname,lebt:!!g.genAlive,verwundet:!!(g.genAlive&&(g.genWund||(g.genId>=0&&sHP[g.genId]<g.genHP0*.6)))};
 }
 function ergebnisDaten(rz){   // Ergebnis für das Hauptspiel: je Einheit Start-Figuren, Rest, Geflohene, Gefallene
-  return{sieg:ergebnis==='sieg',rueckzug:!!rz,zeit:Math.round(schlachtZ),seiten:SEITE.slice(),orte:ORTE?ORTE.stand.orte.map(o=>({typ:o.typ,bes:o.bes})):undefined,burg:BU?BU.stand:undefined,zitadelle:ZIT?ZIT.daten(ergebnis==='sieg'):undefined,
+  return{sieg:ergebnis==='sieg',rueckzug:!!rz,zeit:Math.round(schlachtZ),seiten:SEITE.slice(),lager:FWK?FWK.stand():undefined,orte:ORTE?ORTE.stand.orte.map(o=>({typ:o.typ,bes:o.bes})):undefined,burg:BU?BU.stand:undefined,zitadelle:ZIT?ZIT.daten(ergebnis==='sieg'):undefined,
     feldherr:[0,1].map(sd=>{const g=U.find(u=>u.gen&&u.side===sd);return g?feldherrInfo(g):null;}),   // je Seite: {name, lebt, verwundet} (null: kein Feldherr)
     einheiten:U.map(u=>{const z=ZIT&&ZIT.S().wahl==='halten'&&ZIT.S().gar.has(u.i);return{tag:u.ein.tag,mil:!!u.ein.mil,seite:u.side,name:u.name,np:u.np,rest:z?0:u.strength,geflohen:z?0:u.fled,zit:z?u.strength:undefined,gefallen:u.gef,kills:u.kills||0,mut:Math.round(u.prot?u.prot.m:u.morale),mutE:Math.max(0,Math.round(u.morale)),kontakt:u.prot?u.prot.a:null,kampf:u.prot?u.prot.k:null,flanke:u.prot?u.prot.f:null,gedraenge:u.prot?u.prot.g:null,gegner:u.prot?u.prot.n:0,flucht:u.fluchtZ==null?null:u.fluchtZ,verst:u.ank?(u.ank.da?u.ank.zeit:-1):undefined,gefangen:u.gefangen||undefined};})};
 }
 function abbau(){   // Szene, Geometrien, Texturen, Ton, Zuhörer freigeben; gemeinsamen Renderer zurücksetzen
   if(abbauT)return;abbauT=true;phase='aus';
+  if(FWK){try{FWK.bild.weg();}catch(e){}FWK=null;}
   for(const f of ZL.splice(0))try{f();}catch(e){}
   clearTimeout(hinweisTm);
   try{SCHFEST.weg();}catch(e){}

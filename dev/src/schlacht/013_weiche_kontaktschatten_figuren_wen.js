@@ -198,7 +198,7 @@ function fundLegen(j,u){if(u.art||u.ele)return;const D=u.def,x=sX[j],z=sZ[j],weg
   if(D.speer&&Math.random()<.18)leg('speer');else if(Math.random()<.06)leg('schwert');if(Math.random()<.08)leg('helm');}   // nur noch vereinzelt Verlorenes (Zweitspeer, Messer, abgeworfener Helm)
 function blutLeeren(){if(FEU)FEU.leer();FUND.leer();kraterLeeren();_bm.makeScale(0,0,0);for(let i=0;i<BMAX;i++)blutMesh.setMatrixAt(i,_bm);blutMesh.instanceMatrix.needsUpdate=true;bHead=0;WOLKEN.leer(WOLKEN.n);KLEIN.leer(KLEIN.n);}
 function staubSchritt(dt){
-  if(LAGER.pos.length)lagerRauch(dt);
+  if(FWK)FWK.bild.frame(dt);
   TLU.uT.value+=dt;
 }
 function tlHoch(){WOLKEN.hoch();KLEIN.hoch();}   // je Bild einmal, vor dem Zeichnen: nur die neuen Teilchen
