@@ -1,0 +1,9 @@
+PASS Muskete: eigene Reihe sperrt, Grund steht an der Einheit  {"schuss":0,"tote":0,"wald":0,"abprall":0,"s":"reihe","txt":"keine Sicht","hin":["Truppen wählen, kurz halten und eine Linie ziehen: So stellst du deine Front auf.","Musketiere ohne freie Sicht: eigene Reihe davor. Stellt sie in eine Lücke, vor die Reihe oder auf eine Anhöhe."]}
+PASS Einmaliger Hinweis erklärt den Grund  ["Truppen wählen, kurz halten und eine Linie ziehen: So stellst du deine Front auf.","Musketiere ohne freie Sicht: eigene Reihe davor. Stellt sie in eine Lücke, vor die Reihe oder auf eine Anhöhe."]
+ABBRUCH page.evaluate: TypeError: L is not iterable
+    at Object.waehle (http://localhost:8772/dev/proto/schlacht_spiel.html?g=niedrig&klima=gemaessigt&gel=plain&acker=0&wald=0:15313:267)
+    at eval (eval at evaluate (:290:30), <anonymous>:1:15)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /home/runner/work/Imperium/Imperium/dev/tests/sicht_t.js:14:156
+ENDE 1 nach 22 s

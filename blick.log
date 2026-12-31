@@ -1,0 +1,7 @@
+ABBRUCH page.evaluate: TypeError: L is not iterable
+    at Object.waehle (http://localhost:8772/dev/proto/schlacht_spiel.html?g=niedrig&gel=plain:15313:267)
+    at eval (eval at evaluate (:290:30), <anonymous>:1:163)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /home/runner/work/Imperium/Imperium/dev/tests/blick_t.js:6:10
+ENDE 1 nach 18 s
