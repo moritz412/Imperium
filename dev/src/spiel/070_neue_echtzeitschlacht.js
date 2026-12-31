@@ -16,15 +16,15 @@ function eschGewollt(){try{if(/[?&]eschlacht=1(&|$)/.test(location.search))retur
 const BURG_KAMPAGNE=true;
 function burgGeht(ti,gel,E,att){if(!BURG_KAMPAGNE||ep()!==2||!gel||!gel.mauer||!gel.mauer.sturm||gel.mauer.stil||gel.mauer.art!=='stein'||pKind(ti)!=='burg'||isCapP(ti))return false;const d=E.filter(e=>e.s===(att?1:0)&&!e.verst);
   return d.length>0&&d.length<=7&&d.filter(e=>e.rolle==='cav'&&e.tag!=='gen').length<=2&&!d.some(e=>e.rolle==='art'||e.rolle==='ele');}
-/* Bauweise der Burg nach Verteidiger und Lage: Italien und Iberien Alcázar, die Britischen Inseln Ringburg, sonst deutsche Höhenburg */
+/* Bauweise der Burg nach Verteidiger und Lage: Italien und Iberien Alcázar, die Britischen Inseln Ringburg, Frankreich im Norden und Westen (Loire, Normandie, Bretagne) Donjon, sonst Höhenburg mit Kegeldächern, übrige Länder deutsche Höhenburg */
 /* Bauweise der Stadt und Burg für Frankreich und England (31.12.): nach dem Volk des Verteidigers, freie Orte nach der Lage. Ab dem Mittelalter. */
 function volkBauVon(f,ti){if(ep()<2)return;const p=String(f==='frei'?'':facPid(f));
   if(/^(frankreich|burgund|normann)/.test(p))return'fr';if(/^(england|grossbritannien|wessex|angelsachsen)/.test(p))return'en';
   if(f==='frei'){const d=PROV_DEF[ti];if(d.lat>50&&d.lat<56&&d.lon>-6&&d.lon<2)return'en';if(d.lat>43&&d.lat<=50&&d.lon>-5&&d.lon<6.5)return'fr';}}
 function burgArt(ti){const f=S.prov[ti].owner,p=String(f==='frei'?'':facPid(f)),d=PROV_DEF[ti];
-  if(volkBauVon(f,ti)==='fr')return'hoehe';
   if(/^(kastilien|aragon|portugal|granada|venedig|toskana|genua|neapel|kirchenstaat)/.test(p))return'castello';
-  if(/^(england|schottland)/.test(p))return'ring';
+  if(/^(england|schottland|angelsachsen)/.test(p))return'ring';
+  if(/^(frankreich|frankenreich|burgund|normann|nordleute|normandie|bretagne)/.test(p)||f==='frei'&&d.lon>-5&&d.lon<6.5&&d.lat>43.2&&d.lat<=50.3)return d.lon<=2.2&&d.lat>=46||/^(norm|nordl|bret)/.test(p)?'donjon':'hoehe';
   if(f==='frei'&&d.lon>-10&&d.lon<19&&d.lat<44.5&&d.lat>36)return'castello';
   if(f==='frei'&&d.lon>-11&&d.lon<2&&d.lat>50)return'ring';
   return'hoehe';}

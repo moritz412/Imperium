@@ -7,7 +7,9 @@ const {chromium}=require('playwright');const PORT=process.argv[2]||process.env.P
  const tipp=(x,y)=>p.evaluate(([x,y])=>{const e=document.elementFromPoint(x,y);for(const t of['pointerdown','pointerup'])e.dispatchEvent(new PointerEvent(t,{bubbles:true,clientX:x,clientY:y,pointerId:1,isPrimary:true,pointerType:'touch'}));return e.id;},[x,y]);
  const bilder=n=>p.evaluate(n=>new Promise(f=>{const g=()=>n--?requestAnimationFrame(g):f();g();}),n);
  const hilfe=()=>p.evaluate(()=>{const e=document.getElementById('hgesten');return e.classList.contains('an')?[...e.children].slice(0,3).filter(x=>!x.classList.contains('weg')).length:0;});
- ok('Aufstellung: drei Gesten',await hilfe()===3);
+ if(await p.evaluate(()=>document.getElementById('ordn').classList.contains('an'))){ok('Solange die Ordnungen offen sind, keine Gesten',await hilfe()===0);await klick('#ordn .x');await p.waitForTimeout(500);}
+ for(let k=0;k<20&&await hilfe()!==3;k++)await p.waitForTimeout(500);ok('Aufstellung: drei Gesten',await hilfe()===3);
+ ok('Umschalter zeigen nur den geltenden Zustand',await p.evaluate(()=>[...document.querySelectorAll('.plak b.zwei')].every(b=>[...b.children].filter(e=>getComputedStyle(e).display!=='none').length===1)));
  const reihe=await p.evaluate(()=>new Set([...document.querySelectorAll('#feinde .fk')].map(e=>Math.round(e.getBoundingClientRect().top))).size);ok('Verstärkung in derselben Kartenreihe',reihe===1,reihe);
  await klick('.karte',50,125);await p.waitForTimeout(500);ok('Karte getippt: erste Geste erledigt',await hilfe()===2);
  await tipp(1010,570);await p.waitForTimeout(500);ok('Feld getippt: zweite Geste erledigt',await hilfe()===1&&await p.evaluate(()=>localStorage.getItem('schlachtGesten'))==='3');

@@ -7,7 +7,7 @@ const minName=()=>ep()>=3?'Pulvermine':'Stollen';
 const minHolz=ti=>ep()<=1&&!((S.prov[ti].b.walls||0)>1)&&/kelt|german|nord|slaw|thrak|brit/.test(facCul(S.prov[ti].owner)||'');
 /* '' = geht, sonst der Grund; null = hier gibt es nichts zu untergraben */
 function minGrund(ti){if(!ausAn()||(S.prov[ti].b.walls||0)<1||minHolz(ti))return null;
-  if(pter(ti)==='mountain'||pKind(ti)==='burg'&&burgArt(ti)==='hoehe')return'Fels unter der Mauer';
+  if(pter(ti)==='mountain'||pKind(ti)==='burg'&&['hoehe','donjon'].includes(burgArt(ti)))return'Fels unter der Mauer';
   if(festVon(ti).graben==='wasser')return'Der Wassergraben läuft in den Stollen';return'';}
 function minStart(ti,f){const s=S.sieges[ti],F=S.fac[f],k=minKosten();if(!s||s.mine||s.gegen||minGrund(ti)!==''||F.gold<k)return false;F.gold-=k;if(btAn(s))btNorm(s);
   const n=(S.prov[ti].b.walls||0)>=3?4:3;s.mine={t:n,n,turn:S.turn,k,ok:0,gesehen:0};if(btAn(s))btStart(s,'mine');return true;}
