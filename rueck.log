@@ -1,0 +1,89 @@
+PASS Startmenü: Einstellungen im dunklen Kleid
+PASS ✕ führt ins Startmenü
+PASS Startmenü: Laden im dunklen Kleid
+PASS ✕ führt ins Startmenü (Laden)
+PASS Startmenü: Volk wählen im dunklen Kleid
+PASS Volk wählen: „Starten“ verdeckt nichts, letzte Zeile ganz erreichbar
+PASS Startmenü, Mehr: Hilfe im dunklen Kleid
+PASS Schatzkammer → Handel: Unterseite offen
+PASS ✕ aus Handel → Schatzkammer
+PASS Schatzkammer → Alle Posten: Unterseite offen
+PASS ✕ aus Alle Posten → Schatzkammer
+PASS Schatzkammer → Ware: Seite offen
+PASS ✕ aus der Ware → Schatzkammer
+PASS Hof → Familie
+PASS Familie → Stammbaum
+PASS ✕ → Familie
+PASS ✕ → Karte
+PASS Spielmenü offen
+PASS Menü → Speichern
+PASS ✕ aus Speichern → Menü
+PASS Menü → Laden
+PASS ✕ aus Laden → Menü
+PASS Menü → Chronik
+PASS ✕ aus Chronik → Menü
+PASS Menü → Einstellungen
+PASS ✕ aus Einstellungen → Menü
+PASS Menü → Hilfe
+PASS ✕ aus Hilfe → Menü
+PASS Einstellungen, anderer Reiter: ✕ → Menü
+PASS Menü → Mehr → Exportieren
+PASS ✕ → Mehr
+PASS ✕ → Menü
+PASS Escape aus Speichern → Menü
+PASS ✕ aus dem Menü → Karte
+PASS Diplomatie → Verträge
+PASS ✕ → Diplomatiekarte
+PASS Diplomatie → Alle Herrscher
+PASS ✕ → Diplomatiekarte (Herrscher)
+PASS Karte → Verhandlungstisch
+PASS Tisch → Haus und Ruf
+PASS Haus und Ruf klappt im Tisch auf
+PASS Haus und Ruf: kein „Zurück“ neben ✕
+PASS ✕ → Tisch
+PASS ✕ → Diplomatiekarte (Tisch)
+PASS ✕ → Karte
+PASS Kriegsbeginn: „Vorschlagen“ ist zu, Grund mit Rundenzahl
+  TIPP #szene [data-tio] gesperrt
+PASS Tippen kostet keinen Versuch
+PASS Nach einer Runde: „ab der nächsten Runde“
+PASS Nach zwei Runden ist „Vorschlagen“ offen
+PASS Die Regel selbst gilt unverändert
+PASS Alle Handlungen samt „Haus und Ruf“ sind sichtbar
+PASS Rundenknopf heißt „Runde beenden“, obwohl Dinge offen sind
+PASS Lage-Marke ist ein eigenes Ziel ab 44 px
+PASS Marke zählt alle offenen Dinge
+PASS Punkt an der Forschung, solange nichts gewählt ist
+PASS Punkt verschwindet nach der Wahl
+PASS Marke öffnet die Lage
+PASS Lage zeigt jedes offene Ding
+PASS Folge steht dabei (Forschung)
+PASS Lage → Forschung
+PASS ✕ → Lage
+PASS ✕ → Karte (Lage)
+PASS Ein Tipp beendet die Runde
+  Geschichte republik
+PASS republik, Menü: neue Menüseite
+PASS republik, Menü: Karte dahinter unverändert
+PASS republik, Speichern: Titel und Punkte lesbar
+PASS republik, Laden: Titel und Punkte lesbar
+PASS republik, Laden: Karte dahinter unverändert
+PASS republik, Einstellungen: Titel und Punkte lesbar
+PASS republik, Oberfläche: Titel und Punkte lesbar
+PASS republik, Rückfrage: Titel und Punkte lesbar
+PASS republik, Rückfrage: Karte dahinter unverändert
+PASS republik: nach dem Schließen wie zuvor
+  Geschichte hannibal
+PASS hannibal, Menü: neue Menüseite
+PASS hannibal, Menü: Karte dahinter unverändert
+PASS hannibal, Speichern: Titel und Punkte lesbar
+PASS hannibal, Laden: Titel und Punkte lesbar
+PASS hannibal, Laden: Karte dahinter unverändert
+PASS hannibal, Einstellungen: Titel und Punkte lesbar
+PASS hannibal, Oberfläche: Titel und Punkte lesbar
+PASS hannibal, Rückfrage: Titel und Punkte lesbar
+PASS hannibal, Rückfrage: Karte dahinter unverändert
+PASS hannibal: nach dem Schließen wie zuvor
+PASS Keine Seitenfehler
+RUECKWEG 84/84
+ENDE 0 nach 1157 s

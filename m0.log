@@ -1,0 +1,18 @@
+PARTIE 0 rom Runden 60 Entscheidungen 6 höchstens je 10 Runden 1 Leute 6 Nachrichten 1 Abschiede schlacht,schlacht Brüche [] Wiederholt [] Ordnung ohne/mit 4.12 4.04 Steuern 0.12% Orte mit/ohne 1 11 Fehler []
+   16 Das Land, das er nahm: Gnaeus Tullius hat Capua genommen und ist seitdem kaum fortgeritten. Er spricht dort Recht, kennt die Ältesten beim Namen und lässt die Dächer flicken. Heute bittet er dich um die ganze Provinz: Süditalien. Nicht um Gold, nicht um einen Titel.
+   26 Der Platz am Fenster: Publius Claudius schreibt langsamer als früher und weiß es. Neben ihm sitzt seit Wochen Manius Aemilius und schreibt mit. „Frag nicht mich, ob er etwas taugt“, sagt Publius Claudius. „Frag ihn.“
+   46 Der Herr der Provinz: Du hast Gnaeus Tullius einst die Provinz Süditalien gegeben. Die Wege dort sind sicher und die Speicher voll. Bei Festen nennt man zuerst seinen Namen, dann deinen. Nun lädt er dich ein, selbst nachzusehen.
+   56 Ein Haus auf dem Land: Seit vielen Jahren hält Gnaeus Tullius Süditalien für dich. Du bist nach Süditalien gekommen und hast an seiner Seite gesessen. Er träumt von Obstbäumen und ruhigen Morgen. Er bittet um seinen Abschied in Ehren.
+PARTIE 0 karthago Runden 60 Entscheidungen 6 höchstens je 10 Runden 1 Leute 6 Nachrichten 0 Abschiede alter Brüche [] Wiederholt [] Ordnung ohne/mit 2.99 2.82 Steuern -0.27% Orte mit/ohne 5 10 Fehler []
+   16 Siege ohne Schlaf: Hannibal von Hadrumetum hat mehr als eine Schlacht für dich gewonnen. Er bittet nicht um Land und nicht um Gold. „Ich höre sie nachts“, sagt er. „Gib mir eine Zeit ohne Marsch.“
+   26 Wer zu dir durchkommt: Wer dich sprechen will, fragt inzwischen zuerst Muttunbaal, deine Schwester. Sie hört zu, sortiert aus und irrt sich selten. Deine Räte nennen das Anmaßung. Die Bittsteller nennen es Glück.
+   46 Ein Haus für die Toten: Seit vielen Jahren hält Bostar Africa für dich. Er denkt an sein Ende und will in Hadrumetum eine Kapelle bauen, in der man auch für dich betet.
+   56 Die Pfähle am Weg: Bostar hat in Hadrumetum ohne Urteil strafen lassen, zur Abschreckung, wie er sagt. Er ist Sohn eines Reeders aus Lilybaeum und schämt sich dessen nicht. Du hast ihn warten lassen. Er will, dass du es im Nachhinein billigst.
+PARTIE 0 athen Runden 60 Entscheidungen 6 höchstens je 10 Runden 1 Leute 5 Nachrichten 0 Abschiede alter Brüche [] Wiederholt [] Ordnung ohne/mit 6.13 5.94 Steuern -0.29% Orte mit/ohne 10 0 Fehler []
+PARTIE 0 arverner Runden 60 Entscheidungen 6 höchstens je 10 Runden 1 Leute 6 Nachrichten 2 Abschiede weg,alter,weg Brüche [] Wiederholt [] Ordnung ohne/mit 4.10 3.97 Steuern -0.22% Orte mit/ohne 18 18 Fehler []
+PARTIE 0 rom Runden 60 Entscheidungen 6 höchstens je 10 Runden 1 Leute 5 Nachrichten 1 Abschiede schlacht,alter Brüche [] Wiederholt [] Ordnung ohne/mit 4.65 4.55 Steuern -0.23% Orte mit/ohne 4 1 Fehler []
+PARTIE 0 karthago Runden 60 Entscheidungen 6 höchstens je 10 Runden 1 Leute 6 Nachrichten 0 Abschiede alter Brüche [] Wiederholt [] Ordnung ohne/mit 4.50 4.24 Steuern -0.32% Orte mit/ohne 16 9 Fehler []
+SUMME Epoche 0 {"je10":1,"max10":1,"minAbstand":10,"leute":6,"nachrichtenJePartie":0.7,"abschiede":10,"brueche":0,"ohneZweiZeichen":0,"wiederholt":0,"ordnungOhne":4.41,"ordnungUnterschied":-0.154,"steuernProzent":-0.24,"verglOrdnung":[[4.04,6.89],[2.82,4.44],[5.94,5.36],[3.97,3.39],[4.55,3.34],[4.24,3.88]],"verglSteuern":[[74,208],[143,204],[108,52],[256,247],[108,27],[248,182]]}
+ARTEN ke_rebell_1 5, pe_muede 4, pe_prov 3, pe_schueler 2, ke_gesandt_1 2, ke_geisel_1 2, pe_bau_mit 2, pe_streit 2, pe_waise 2, pe_prov_a 1, pe_ehr_land 1, pe_haus 1, pe_grau1 1, ke_geisel_2b 1, pe_grau_gen 1, pe_bruder 1, pe_ehr1 1, ke_rebell_2a 1, pe_eitel_bild 1, pe_korn 1, ke_kanal_1 1
+FEHLER []
+ENDE 0 nach 199 s
