@@ -198,7 +198,7 @@ const CENT=(()=>{try{return renderer.capabilities.isWebGL2;}catch(e){return fals
 /* 30.12. Neuzeit (Moritz: »wie Spielzeugsoldaten«): Röcke gedeckt wie Indigo und Krapp, Hosen und Riemen gebrochenes Leinen und Leder, Tschakos und Mützen dunkel. Nur Farbe je Bildpunkt; Messing, Haut und Haar bleiben */
 const NZ_GLSL=`{float t=smoothstep(.2,.4,mk)*(1.0-smoothstep(.70,.80,mk)),ly=dot(bc,vec3(.3,.59,.11)),sa=max(bc.r,max(bc.g,bc.b))-min(bc.r,min(bc.g,bc.b)),a=fract(vGr*7.9+.13),b=fract(vGr*17.3+.41);
 float hell=smoothstep(.16,.42,ly),w=(1.0-smoothstep(.1,.25,mk))*smoothstep(.10,.24,ly)*(1.0-smoothstep(.38,.50,sa/max(.001,max(bc.r,max(bc.g,bc.b)))))*(1.0-step(.3,tr.b));
-vec3 rock=mix(bc,ly*vec3(.90,1.0,1.10),.16+.22*a)*mix(.58+.22*b,.70+.16*b,hell)*mix(vec3(1.0),vec3(1.0,.95,.84),hell);bc=mix(bc,rock,t);
+vec3 rock=mix(bc,ly*vec3(.90,1.0,1.10),.05+.14*a)*mix(.58+.22*b,.70+.16*b,hell)*mix(vec3(1.0),vec3(1.0,.95,.84),hell);bc=mix(bc,rock,t);
 bc=mix(bc,ly*mix(vec3(.66,.60,.48),vec3(.47,.39,.27),a*a)*(.80+.30*b),w);
 float kopf=(1.0-smoothstep(.16,.22,abs(vRu.x)))*(1.0-smoothstep(.20,.28,abs(vRu.z)));
 bc*=1.0-.55*kopf*t*smoothstep(1.66,1.70,vRu.y);}`;
@@ -233,7 +233,7 @@ bc=mix(bc,tf*mix(1.0,.86,hlt)*pow(mix(vec3(gl),bc,.25)*2.35,vec3(mix(1.35,.42,hl
 ${FERN_NEU&&!o.zivil?`{float fz=smoothstep(14.0,45.0,length(vViewPosition)),st=smoothstep(.2,.4,mk)*(1.0-smoothstep(.70,.80,mk)),a=fract(vGr*13.7+.31),b=fract(vGr*29.3+.77),ly=dot(bc,vec3(.3,.59,.11)),sa=max(bc.r,max(bc.g,bc.b))-min(bc.r,min(bc.g,bc.b));
 bc=mix(bc,mix(bc,ly*vec3(1.16,1.0,.78),.10+.30*a)*(.74+.42*b),fz*st);   // verschossene, verschieden alte Tücher statt einer Farbe für alle
 bc*=mix(vec3(1.0),mix(vec3(.80,.73,.60),vec3(.54,.46,.35),a),fz*(1.0-smoothstep(.1,.25,mk))*smoothstep(.22,.45,ly)*(1.0-smoothstep(.10,.30,sa))*(1.0-step(.3,tr.b)));   // Leinen und Leder nie reinweiß
-bc=mix(bc,ly*vec3(1.05,.98,1.0),fz*.55*smoothstep(.02,.12,bc.b-max(bc.r,bc.g)));}`:''}   // grelles Blau gedeckter
+${o.nz?'':'bc=mix(bc,ly*vec3(1.05,.98,1.0),fz*.55*smoothstep(.02,.12,bc.b-max(bc.r,bc.g)));'}}`:''}   // grelles Blau gedeckter (Neuzeit: Uniformblau bleibt)
 ${o.ele?'{float un=1.0-smoothstep(.1,.25,mk),lu=dot(bc,vec3(.3,.59,.11)),gr=un*(1.0-smoothstep(.05,.22,abs(bc.r-bc.b)))*(1.0-smoothstep(.10,.30,lu));bc=mix(bc,vec3(1.12,1.0,.86)*(lu*1.02+.010),gr);}':''}   // 30.12.: Elefantenhaut war fast schwarz und blau – warmes, staubiges Grau
 ${o.zivil?ZIV_GLSL:`{float nf=1.0-smoothstep(14.0,34.0,length(vViewPosition)),lu=dot(bc,vec3(.3,.59,.11)),rg=bc.r/max(bc.g,.004),gb=bc.g/max(bc.b,.004),un=1.0-smoothstep(.1,.25,mk);   // 26.12.: jeder Mann eigene Haut, eigenes Haar, eigener Faltenwurf – gegen den Puppenlook
 gHaut=un*smoothstep(1.35,1.6,rg)*smoothstep(1.12,1.2,gb)*(1.0-smoothstep(1.85,2.5,gb))*smoothstep(.02,.10,lu)*(1.0-step(.5,tr.b));
@@ -258,6 +258,7 @@ bc=mix(bc,vec3(.105,.076,.048)*(.7+.6*fl),sl);
 float bl=smoothstep(.50,.60,texture2D(tR,vU2*2.3+vGr*5.1).r*.5+fl*.5)*smoothstep(.45,.75,vGr+vSm.y*.35)*vSm.y*smoothstep(.35,.8,vSm.x);{float zb=smoothstep(.70-.17*vZei,.80-.16*vZei,texture2D(tR,vU2*3.7+vGr*3.3).r*.42+texture2D(tN,vU2*1.9+vGr*6.1).g*.22+fl*.36)*smoothstep(.12,.45,vZei)*smoothstep(.15,.7,vSm.x);bl=max(bl*.6,zb);bc=mix(bc,bc*vec3(.66,.60,.54),vZei*.35*(1.0-.6*gKopf));}if(gKopf*bl>.01)bl*=mix(1.0,.75*smoothstep(.60,.74,nz1(vRu*41.0+vGr*23.0)),gKopf);   // 25.12.: je mehr Treffer ein Mann gab und nahm, desto gezeichneter
 ${OPT.blut===false||o.zivil?'bl=0.0;':''}bc=mix(bc,mix(vec3(.13,.012,.009),vec3(.045,.008,.006),fl),bl*.66);tr.g=mix(tr.g,min(tr.g,.5),bl);tr.b*=1.0-max(bl,sl)*.8;}
 ${bildAn('truppen')?'{float fz=smoothstep(16.0,55.0,length(vViewPosition)),ly=dot(bc,vec3(.3,.59,.11));bc=mix(bc,max(vec3(0.0),mix(vec3(ly),bc,'+(FERN_NEU?'(1.0+.18*smoothstep(.70,.80,mk))':'1.22')+'))*('+(GKL==='wueste'?FERN_NEU?'.86':'.66':FERN_NEU?'1.06':'.98')+'+.14*smoothstep(.2,.4,mk))+vec3(.006,.005,.004),fz);}':''}   // 29.12.: aus Spielhöhe hellere, sattere Stoffe und Schilde
+${o.pferd&&FERN_NEU?'{float ly=dot(bc,vec3(.3,.59,.11));bc=mix(bc,ly*vec3(1.12,.98,.84),.18*smoothstep(.70,.80,mk))*mix(1.0,.78,smoothstep(14.0,45.0,length(vViewPosition)));}':''}   // 31.12.: Pferde standen aus Spielhöhe fleischfarben im Licht
 ${o.nz&&FERN_NEU?NZ_GLSL+(o.nz===2?TSCHAKO_GLSL:''):''}
 diffuseColor.rgb=bc;gGlut=step(tr.g,.07)*step(tr.b,.2);`)   // selbstleuchtend: nur die Flamme an der Lunte (Rauheit 0 im Paket)
     .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*gGlut*1.8;')
@@ -282,9 +283,10 @@ reflectedLight.directSpecular*=1.0+.8*fz*metalnessFactor;
 reflectedLight.directSpecular+=directionalLights[0].color*(diffuseColor.rgb*.55+.045)*saum*${NACHT?'.08':'.11'}*mix(.35,1.0,${SONNE_AN?'gSon':'1.0'});   // Lichtsaum gegen den Boden
 #endif
 }`:''}`)
+    .replace('#include <tonemapping_fragment>',(o.nz?'{float ly=dot(gl_FragColor.rgb,vec3(.3,.59,.11));if(ly>.24)gl_FragColor.rgb*=(.24+(ly-.24)*.16)/ly;}\n':'')+'#include <tonemapping_fragment>')   // 31.12. Neuzeit: Leinen und Riemen fressen in der Sonne nicht zu Reinweiß aus
     .replace('#include <dithering_fragment>','#include <dithering_fragment>\nif(!(dot(gl_FragColor.rgb,vec3(1.0))<1.0e4))gl_FragColor.rgb=diffuseColor.rgb*.3;gl_FragColor.rgb*=1.0-.45*gMatt;'+(bildAn('truppen')?'\ngl_FragColor.a=.75;':''));   // Kennung Figur: die Raumverschattung dunkelt nur den Boden dazwischen
   };
-  m.customProgramCacheKey=()=>'f2i'+(o.ele?'e':'')+o.palN+(o.mensch?'m':'t')+(o.glatt?'g':'')+(o.zivil?'z':'')+(R?'r':'')+(o.nz?'n'+o.nz:'')+(GKL==='wueste'?'w':'');m.userData.U=U;
+  m.customProgramCacheKey=()=>'f2i'+(o.ele?'e':'')+o.palN+(o.mensch?'m':'t')+(o.glatt?'g':'')+(o.zivil?'z':'')+(R?'r':'')+(o.nz?'n'+o.nz:'')+(o.pferd?'p':'')+(GKL==='wueste'?'w':'');m.userData.U=U;
   const d=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking});
   d.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>'+SKIN).replace('#include <begin_vertex>',SKMAT+'\nvec3 transformed=(skM*vec4(position,1.0)).xyz;'+SPREIZ);};
   d.customProgramCacheKey=()=>'f2d';m.userData.depth=d;return m;}
@@ -301,7 +303,7 @@ const RUE=(()=>{const R={},K=(n,u,o)=>n.split(' ').forEach(i=>{R[i]=[1,.016,0,u,
   'A1_hastatus A3_iberisch M2_pike M2_hellebarde N1_reiter N1_as_musket N1_landsknecht N1_rodela N1_fluegelhusar N2_kuerass O1_ashigaru'.split(' ').forEach(i=>{R[i]=[4,.016,0,1.0,1.5];});
   return R;})();
 function kitBauen(i,pk,id){
-  const v2=true,mo={tex:pk.tex,anim:pk.bew.tex,gr:pk.bew.gr,zeit:{value:0},pal:UPAL,palN:UPAL.value.length,mensch:!/^(P_|K_|E_)/.test(id),ele:id==='E_elefant',nz:/^(N2_(linie|grenadier|reiter|husar|jaeger)|F_nap|G4_)/.test(id)?2:/^(N\d_|F_nz|G3_)/.test(id)?1:0},mat=F2.material(mo),im=[];
+  const v2=true,mo={tex:pk.tex,anim:pk.bew.tex,gr:pk.bew.gr,zeit:{value:0},pal:UPAL,palN:UPAL.value.length,mensch:!/^(P_|K_|E_)/.test(id),ele:id==='E_elefant',pferd:/^P_/.test(id),nz:/^(N2_(linie|grenadier|reiter|husar|jaeger)|F_nap|G4_)/.test(id)?2:/^(N\d_|F_nz|G3_)/.test(id)?1:0},mat=F2.material(mo),im=[];
   const matN=mo.mensch?F2.material(Object.assign({rue:RUE[id]||[0,.02,.02,9,0]},mo)):mat;   // eigenes Programm nur fuer die nahe Stufe (Ruestungsrelief); Zeit und Farben gemeinsam
   let looks=1;
   for(const stufe of [0,1,2,'schatten']){
