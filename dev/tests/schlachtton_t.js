@@ -40,7 +40,7 @@ const MIME = { '.json': 'application/json', '.mp3': 'audio/mpeg', '.webp': 'imag
     const t = await p.evaluate(() => ESCH.api.ton);
     ok(v + ' Epoche ' + e + ': Stück geladen und läuft', t.kontext === 'running' && !!t.stueck && (!marsch || (t.musikPuffer.includes(marsch) && !/rom|karthago|hellen|kelt/.test(t.musikPuffer.filter(x => x !== marsch).join()))), t.stueck + ' · ' + t.musikPuffer.join(' '));
     if (v === 'china') {   // Kampagnenschlacht: im Gefecht müssen alle drei Kampfstücke geladen sein (v499, vorher lief immer nur eines)
-      let q = null; for (let i = 0; i < 40; i++) { q = await p.evaluate(() => { try { ESCH.api.rechne && ESCH.api.rechne(6); } catch (e) {} return ESCH.api.ton.musikPuffer; }); if (q.includes('kampf_5') && q.includes('kampf_6')) break; await p.waitForTimeout(1500); }
+      let q = null; for (let i = 0; i < 90; i++) { q = await p.evaluate(() => { try { ESCH.api.phase === 'schlacht' && ESCH.api.ton.zustand !== 'hoehepunkt' && ESCH.api.rechne(6); } catch (e) {} return ESCH.api.ton.musikPuffer; }); if (q.includes('kampf_5') && q.includes('kampf_6')) break; await p.waitForTimeout(1500); }
       ok('Kampagne: drei Kampfstücke im Gefecht', q.includes('kampf_4') && q.includes('kampf_5') && q.includes('kampf_6'), q.join(' ')); }
     await p.evaluate(() => { eschAbbau(); if (window.__co) { capitalOf = window.__co; window.__co = null; } });
   }
@@ -50,7 +50,7 @@ const MIME = { '.json': 'application/json', '.mp3': 'audio/mpeg', '.webp': 'imag
     await q.goto(`http://localhost:${PORT}/dev/proto/schlacht_spiel.html?g=niedrig&gel=plain&klima=gemaessigt&wetter=regen&mauer=2,2,stein,.6,sturm&saat=7`); await q.waitForFunction(() => window.SCHLACHT && SCHLACHT.phase === 'aufstellung', null, { timeout: 240000 });
     await q.mouse.click(330, 260); await q.waitForFunction(() => SCHLACHT.ton.geladen.geraeusche > 120, null, { timeout: 120000 }).catch(() => {});
     await q.evaluate(() => { SCHLACHT.kiSeiten(true, true); SCHLACHT.start(); SCHLACHT.kamera(3.14, .4, 60, 0, 34); }); await q.waitForTimeout(6000);
-    for (let i = 0; i < 45; i++) { const f = await q.evaluate(() => { SCHLACHT.rechne(8); const e = SCHLACHT.ereignisse; return (e.tor_bruch || 0) + (e.mauer_sturz || 0) > 0 && (e.glocke || 0) > 0; }); if (f && i > 13) break; await q.waitForTimeout(500); }
+    for (let i = 0; i < 45; i++) { const f = await q.evaluate(() => { SCHLACHT.rechne(8); const e = SCHLACHT.ereignisse; return (e.tor_bruch || 0) + (e.mauer_sturz || 0) > 0 && (e.glocke || 0) > 0 && (e.leiter || 0) > 0; }); if (f && i > 13) break; await q.waitForTimeout(500); }
     const t = await q.evaluate(() => ({ e: SCHLACHT.ereignisse, t: SCHLACHT.ton })); const n = k => t.e[k] || 0;
     ok('Sturm: Rammbock, Leitern, Öffnung hörbar', n('ramme') > 0 && n('leiter') > 0 && n('tor_bruch') + n('mauer_sturz') > 0, JSON.stringify({ ramme: n('ramme'), leiter: n('leiter'), tor: n('tor_bruch'), sturz: n('mauer_sturz') }));
     ok('Sturm: Glocke, Feuer, Regen', n('glocke') > 0 && t.t.teppiche.includes('feuer') && t.t.teppiche.includes('regen'), t.t.teppiche.join(' ') + ' · geladen ' + t.t.geladen.geraeusche + ' · Glocke ' + n('glocke') + ' ' + t.t.kontext); }

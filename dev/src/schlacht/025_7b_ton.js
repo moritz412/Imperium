@@ -122,7 +122,9 @@ const TON=(()=>{
   lis(document,'visibilitychange',()=>{if(ctx&&!document.hidden&&ctx.state!=='running'&&ctx.state!=='closed'){try{ctx.resume().catch(()=>{});}catch(e){}}});
 
   /* ---- Laden: nacheinander, alles in try/catch, Puffer einmal dekodiert ---- */
-  async function lade(){
+  let nochmal=false;
+  async function lade(wieder){
+    if(laedt&&wieder)nochmal=true;   // Kampfbeginn, während noch geladen wird: danach gleich weiter, sonst blieben kampf_5/6 aus
     if(laedt||!ctx||!figFertig||abgebaut)return;laedt=true;
     try{
       let i=0,nR=nM;const arbeiter=async()=>{while(i<LISTE.length){const it=LISTE[i++];   // vier Dateien gleichzeitig, Reihenfolge = Wichtigkeit
@@ -133,7 +135,7 @@ const TON=(()=>{
           try{
             let ab;if(it.lad){ab=await it.lad();if(!ab)continue;}else{const r=await fetch(DIR+name+'.mp3');if(!r.ok)continue;ab=await r.arrayBuffer();}
             const b=await new Promise((ok,no)=>{try{const p=ctx.decodeAudioData(ab,ok,no);if(p&&p.catch)p.catch(no);}catch(e){no(e);}});
-            if(abgebaut)break;
+            if(abgebaut||it.frei)break;
             if(it.id){MB[it.id]=b;nM++;}else{(SB[it.art]||(SB[it.art]=[])).push(b);nS++;}
             it.ok=true;break;
           }catch(e){}
@@ -142,7 +144,7 @@ const TON=(()=>{
       }};
       await Promise.all([0,1,2,3].map(arbeiter));
     }catch(e){}
-    laedt=false;
+    laedt=false;if(nochmal){nochmal=false;lade();}
   }
 
   /* ---- Einzelgeräusche im Raum ---- */
@@ -326,7 +328,7 @@ const TON=(()=>{
     else if(cur&&ctx.currentTime>cur.t0+cur.dur-FADE-.2)neuWaehlen(false);
     else if(!cur)neuWaehlen(false);
     {   // mehr Kampfstuecke: im Gefecht Ruhe und Aufmarsch freigeben, dafuer kampf_5/6 nachladen, auch in Kampagnenschlachten (Speicher bleibt bei MAXM)
-      if(zust==='kampf'&&!nachM){nachM=true;for(const it of LISTE)if(it.ok&&it.id&&MB[it.id]&&/^ruhe|^aufmarsch/.test(it.id)&&!(cur&&cur.id===it.id)){delete MB[it.id];it.ok=false;it.frei=true;nM--;}lade();}
+      if((zust==='kampf'||zust==='hoehepunkt')&&!nachM){nachM=true;for(const it of LISTE)if(it.id&&/^ruhe|^aufmarsch/.test(it.id)&&!(cur&&cur.id===it.id)){it.frei=true;if(it.ok&&MB[it.id]){delete MB[it.id];it.ok=false;nM--;}}lade(true);}
       else if(phase==='aufstellung'&&nachM){nachM=false;for(const it of LISTE)it.frei=false;}}
     wellen(t);teppiche();hufe();nahschicht();
     if(phase==='schlacht'&&!pausiert){if(KLB.donner&&t>donT){if(donT)ereignis('donner',ziel.x,ziel.z);donT=t+22000+Math.random()*30000;}
