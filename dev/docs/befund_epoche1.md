@@ -27,5 +27,8 @@
 - Es spielt sich anders: Wanderzüge auf der Karte, Hunnen, „Völker am Grenzfluss“, Forderungen der Nachbarn. Das Einkommen wächst trotzdem weiter.
 
 ## Funde für andere (nicht geändert)
-- **Offen am Epochenwechsel:** Karte und Stadtansicht werden noch geprüft (zweiter Teil).
+- **Karte:** Farbe und Licht der Karte sind in beiden Epochen gleich; der braune Ton auf Vergleichsbildern ist der Herbst. Neu sind die Bauten der Städte, Namen und Wanderzüge. Nicht geändert, weil ein Grauschleier schon einmal zurückgenommen wurde (v309).
+- **Stadtansicht:** Hintergrund ist dasselbe Gemälde der römischen Stadt wie in der Antike. `st_byz` zeigt ein Minarett und taugt für 400 n. Chr. nicht.
+- **Runde danach:** In Runde 2 kommen weiter viele Fenster (Hunnen, Grenzfluss, Nachspiel, Gesandte).
+- **Fehlende Gemälde:** Rom um 400 (Basilika, Aurelianische Mauer, leere Viertel), 1600×900; Taufe oder Predigt in früher Basilika, 1600×900; zwei bis drei spätrömische Männer (Chlamys mit Fibel, Diadem), 300×400.
 - **Truppen (zweiter Agent):** Rom stellt „Speerträger“, „Kettenhemdkrieger“, „Bogenschützen“, „Panzerreiter“. Passend wären Limitanei, Comitatenses, Sagittarii, Clibanarii (oder Equites Cataphractarii).
