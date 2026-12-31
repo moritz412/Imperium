@@ -13,7 +13,7 @@ const peAm=f=>{try{return facCul(f)==='indigen'?amGroup(f):'';}catch(e){return''
 function peRang(p){const f=S.player,e=ep(),g=peGrp(f),am=peAm(f),rom=facCul(f)==='latein'&&e===0;
   if(p.rolle==='off')return offName(p.ort,f);
   if(p.rolle==='fam')return p.obj.sex==='f'?(p.obj.rel||'Tochter des Hauses'):(p.obj.rel||'Sohn des Hauses');
-  if(p.rolle==='gov')return rom?'Prokonsul':({orient:'Wali',indien:'Subahdar',steppe:'Darughachi',china:'Cishi',japan:'Shugo',korea:'Gwanchalsa',suedost:'Bupati'})[g]||(am==='anden'?'Tocricoc':am==='meso'?'Calpixqui':am==='nord'?'Sachem':'Statthalter');
+  if(p.rolle==='gov')return fruehAmt('gov',f)||(rom?'Prokonsul':({orient:'Wali',indien:'Subahdar',steppe:'Darughachi',china:'Cishi',japan:'Shugo',korea:'Gwanchalsa',suedost:'Bupati'})[g]||(am==='anden'?'Tocricoc':am==='meso'?'Calpixqui':am==='nord'?'Sachem':'Statthalter'));
   return rom?'Legat':({orient:'Emir',indien:'Senapati',steppe:'Noyan',japan:'Taishō',china:'General',korea:'Dowonsu'})[g]||(am==='meso'?'Tlacateccatl':am==='nord'?'Kriegshäuptling':am==='mapuche'?'Toqui':['Feldherr','Heerführer','Feldhauptmann','General','General'][e]);}
 function peHerr(){const f=S.player,g=peGrp(f);let w=false;try{w=dynOf(f).ruler.sex==='f';}catch(e){}return g==='steppe'&&!w?'mein Khan':g==='orient'?(w?'Gebieterin':'Gebieter'):w?'Herrin':'Herr';}
 // Bild zur Szene: passend zu Zeit und Kultur (vorhandene Bilder)
