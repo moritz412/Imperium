@@ -1,0 +1,56 @@
+MESS wacheeins 1 {"seite2":null,"dauer":74.5,"weg":true,"ziel":"20→12","verl":2,"gedraenge":0,"imKampf":1,"flanke":94,"mor":"97 97 80 64 40"}
+MESS eins 1 {"seite2":null,"dauer":120,"weg":true,"ziel":"40→26","verl":12,"gedraenge":0,"imKampf":1,"flanke":0,"mor":"95 94 77 69 46 39"}
+MESS wacheeins 2 {"seite2":null,"dauer":77.5,"weg":true,"ziel":"20→13","verl":1,"gedraenge":0,"imKampf":1,"flanke":96,"mor":"97 97 77 56 38"}
+MESS wacheeins 3 {"seite2":null,"dauer":73.5,"weg":false,"ziel":"20→16","verl":3,"gedraenge":0,"imKampf":1,"flanke":94,"mor":"97 97 81 66 49"}
+MESS eins 2 {"seite2":null,"dauer":114,"weg":false,"ziel":"40→34","verl":15,"gedraenge":0,"imKampf":1,"flanke":0,"mor":"95 90 84 77 63 59"}
+MESS fuenf 1 {"seite2":0,"dauer":53.5,"weg":true,"ziel":"40→0","verl":4,"gedraenge":2.2,"imKampf":3.6,"flanke":53,"mor":"95 63 0"}
+MESS wache 1 {"seite2":146,"dauer":66.5,"weg":true,"ziel":"20→0","verl":1,"gedraenge":0.2,"imKampf":4.6,"flanke":96,"mor":"97 97 66 34 2"}
+MESS wacheeins 4 {"seite2":null,"dauer":76.5,"weg":false,"ziel":"20→14","verl":4,"gedraenge":0,"imKampf":1,"flanke":95,"mor":"97 97 80 67 34"}
+MESS eins 3 {"seite2":null,"dauer":126.5,"weg":false,"ziel":"40→31","verl":12,"gedraenge":0,"imKampf":1,"flanke":0,"mor":"95 89 75 71 60 57 44"}
+MESS wacheeins 5 {"seite2":null,"dauer":74.5,"weg":false,"ziel":"20→14","verl":3,"gedraenge":0,"imKampf":1,"flanke":95,"mor":"97 97 78 57 38"}
+MESS wache 2 {"seite2":176,"dauer":59.5,"weg":true,"ziel":"20→3","verl":0,"gedraenge":0.2,"imKampf":4.8,"flanke":95,"mor":"97 97 65 36"}
+MESS fuenf 2 {"seite2":0,"dauer":50.5,"weg":true,"ziel":"40→0","verl":4,"gedraenge":1.1,"imKampf":3,"flanke":51,"mor":"95 67 0"}
+MESS eins 4 {"seite2":null,"dauer":123.5,"weg":false,"ziel":"40→31","verl":16,"gedraenge":0,"imKampf":1,"flanke":0,"mor":"95 86 82 73 60 56 45"}
+MESS hinten 1 {"seite2":80,"dauer":47.5,"weg":true,"ziel":"40→32","verl":3,"gedraenge":0.7,"imKampf":1.6,"flanke":58,"mor":"95 78 48"}
+MESS ruecken 1 {"seite2":117,"dauer":40.5,"weg":true,"ziel":"40→34","verl":10,"gedraenge":0.8,"imKampf":1.9,"flanke":84,"mor":"95 75 25"}
+MESS zwei 1 {"seite2":48,"dauer":38.5,"weg":true,"ziel":"40→32","verl":5,"gedraenge":0.5,"imKampf":2,"flanke":86,"mor":"92 71"}
+MESS zwei 2 {"seite2":48,"dauer":43,"weg":true,"ziel":"40→34","verl":2,"gedraenge":0.3,"imKampf":2,"flanke":86,"mor":"92 61 28"}
+MESS hinten 2 {"seite2":80,"dauer":51.5,"weg":true,"ziel":"40→33","verl":2,"gedraenge":0.7,"imKampf":1.7,"flanke":63,"mor":"95 80 50"}
+MESS ruecken 2 {"seite2":117,"dauer":45.5,"weg":true,"ziel":"40→34","verl":7,"gedraenge":0.4,"imKampf":1.9,"flanke":86,"mor":"95 71 36"}
+MESS zwei 3 {"seite2":48,"dauer":37,"weg":true,"ziel":"40→32","verl":3,"gedraenge":0.9,"imKampf":2,"flanke":92,"mor":"92 69"}
+MESS hinten 3 {"seite2":81,"dauer":50,"weg":true,"ziel":"40→32","verl":6,"gedraenge":0.7,"imKampf":1.6,"flanke":61,"mor":"95 84 40"}
+MESS zwei 4 {"seite2":48,"dauer":36,"weg":true,"ziel":"40→35","verl":3,"gedraenge":1.2,"imKampf":2,"flanke":90,"mor":"92 61"}
+MESS ruecken 3 {"seite2":117,"dauer":48.5,"weg":true,"ziel":"40→35","verl":4,"gedraenge":0.7,"imKampf":1.9,"flanke":87,"mor":"95 63 43"}
+MESS acht 1 {"seite2":null,"dauer":48.5,"weg":true,"ziel":"40→0","verl":2,"gedraenge":1.7,"imKampf":2.8,"flanke":43,"mor":"95 66 0"}
+MESS hinten 4 {"seite2":78,"dauer":56.5,"weg":true,"ziel":"40→35","verl":5,"gedraenge":0.8,"imKampf":1.7,"flanke":67,"mor":"95 80 48"}
+MESS zwei 5 {"seite2":48,"dauer":48,"weg":true,"ziel":"40→37","verl":3,"gedraenge":1.4,"imKampf":2,"flanke":97,"mor":"92 64 36"}
+MESS ruecken 4 {"seite2":117,"dauer":41,"weg":true,"ziel":"40→32","verl":5,"gedraenge":0.7,"imKampf":1.9,"flanke":84,"mor":"95 68 28"}
+MESS acht 2 {"seite2":null,"dauer":48.5,"weg":true,"ziel":"40→0","verl":3,"gedraenge":1.5,"imKampf":3.4,"flanke":42,"mor":"95 71 0"}
+MESS eins 5 {"seite2":null,"dauer":123.5,"weg":false,"ziel":"40→29","verl":13,"gedraenge":0,"imKampf":1,"flanke":0,"mor":"95 93 80 76 65 57 41"}
+MESS hinten 5 {"seite2":78,"dauer":61.5,"weg":true,"ziel":"40→34","verl":11,"gedraenge":1,"imKampf":1.7,"flanke":69,"mor":"95 84 66 29"}
+MESS fuenf 3 {"seite2":0,"dauer":48,"weg":true,"ziel":"40→0","verl":3,"gedraenge":2,"imKampf":3.5,"flanke":48,"mor":"95 66 0"}
+MESS fuenf 4 {"seite2":0,"dauer":52.5,"weg":true,"ziel":"40→0","verl":4,"gedraenge":1.7,"imKampf":3.7,"flanke":52,"mor":"95 68 0"}
+MESS fuenf 5 {"seite2":0,"dauer":54.5,"weg":true,"ziel":"40→0","verl":5,"gedraenge":0.7,"imKampf":3.4,"flanke":54,"mor":"95 67 0"}
+MESS ruecken 5 {"seite2":115,"dauer":42.5,"weg":true,"ziel":"40→33","verl":3,"gedraenge":1,"imKampf":1.9,"flanke":85,"mor":"95 72 31"}
+MESS wache 3 {"seite2":166,"dauer":74.5,"weg":true,"ziel":"20→0","verl":1,"gedraenge":0.7,"imKampf":5,"flanke":96,"mor":"97 97 70 45 14"}
+MESS acht 3 {"seite2":null,"dauer":47,"weg":true,"ziel":"40→0","verl":7,"gedraenge":1.5,"imKampf":2.5,"flanke":39,"mor":"95 64 0"}
+MESS acht 4 {"seite2":null,"dauer":49.5,"weg":true,"ziel":"40→0","verl":5,"gedraenge":1.4,"imKampf":3,"flanke":45,"mor":"95 67 0"}
+MESS acht 5 {"seite2":null,"dauer":46,"weg":true,"ziel":"40→0","verl":4,"gedraenge":1.6,"imKampf":3,"flanke":39,"mor":"95 66 0"}
+MESS wache 4 {"seite2":150,"dauer":65,"weg":true,"ziel":"20→7","verl":0,"gedraenge":0.2,"imKampf":4.4,"flanke":95,"mor":"97 97 64 35 1"}
+MESS wache 5 {"seite2":159,"dauer":73,"weg":true,"ziel":"20→0","verl":0,"gedraenge":0.7,"imKampf":5,"flanke":96,"mor":"97 97 67 44 13"}
+MITTEL wacheeins 74.5 s
+MITTEL wache 66.5 s
+MITTEL ruecken 42.5 s
+MITTEL acht 48.5 s
+MITTEL fuenf 52.5 s
+MITTEL eins 123.5 s
+MITTEL zwei 38.5 s
+MITTEL hinten 51.5 s
+PASS zwei gegen einen: höchstens 60 s 38.5
+PASS fünf gegen einen: höchstens 55 s 52.5
+PASS Angriff vorn und in den Rücken: höchstens 50 s 42.5
+PASS der Zweite geht um den Ersten herum (Grad zur Front) 80 80 81 78 78
+PASS acht gegen einen: höchstens 55 s 48.5
+PASS Leibwache gegen sechs: höchstens 70 s 66.5
+ALLES PASS
+ENDE 0 nach 167 s
