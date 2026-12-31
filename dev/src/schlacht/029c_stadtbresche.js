@@ -12,13 +12,13 @@ const SBR=WA&&!BU&&!WA.holz&&new URLSearchParams(location.search).get('bresche')
   function kappe(e,l){const o=e.oben,al=Math.abs(l);
     if(e.stufe===1){const r=Math.max(0,(al-3)/2.6);return o-.1+rau(e,l)*1.1-.55+r*r*2.4;}
     if(e.stufe===2){const t=Math.max(0,1-al/(HW+.8));return o+.5-(o-e.yi)*.56*Math.sqrt(t)+(rau(e,l)-.5)*1.5+(al>5?(al-5)*1.6:0);}
-    const r=Math.max(0,(al-HW*.88)/(HW*.12+1.2));return e.yi+.2+rau(e,l)*.75+Math.pow(r,1.15)*(o+1-e.yi)*(.8+.4*rau(e,l*1.7+9));}
+    const r=Math.max(0,(al-HW*.8)/(HW*.2+1.2)),z=r>0&&r<1?(rau(e,l*3.1+9)-.5)*2.6*Math.min(1,r*3)*Math.min(1,(1-r)*4):0;return e.yi+.2+rau(e,l)*.75+Math.pow(r,1.1)*(o+1-e.yi)+z;}   // gezackt wie herausgerissene Lagen
   /* heile Wand des Abschnitts als eigenes Netz: entweder ein Eckenbereich im großen Netz oder die Teile aus WEHR */
   function holen(T){const L=T.netze||[{m:T.m,R:[[T.von,T.bis]]}],g=new THREE.BufferGeometry(),A=L[0].m.geometry.attributes,n=L.reduce((s,o)=>s+o.R.reduce((a,r)=>a+r[1]-r[0],0),0);
     for(const k of Object.keys(A)){const I=A[k].itemSize,D=new A[k].array.constructor(n*I);let j=0;for(const o of L){const a=o.m.geometry.attributes[k].array;for(const[v,b]of o.R)for(let i=v*I;i<b*I;i++)D[j++]=k==='position'&&T.Y0&&i%3===1?T.Y0[i]:a[i];}g.setAttribute(k,new THREE.BufferAttribute(D,I,A[k].normalized));}
     return{g,m:L[0].m};}
-  function stein(T){if(stoff)return stoff;if(T.netze)return stoff=TRM.wandstoff(T.netze[0].m);
-    const k=HAUS.kit;k.material();k.beginn();k.kasten('stein',0,-90,0,.01,-89.9,.01,[1,1,1]);const m=k.netz(),c=T.farbe||[.8,.75,.66],x=Math.max(...c);m.geometry.dispose();return stoff={mat:m.material,L:WA.nz?3:2,tint:c.map(v=>.3+.62*v/x)};}
+  function stein(T){if(stoff)return stoff;if(T.netze)return stoff={mat:T.netze[0].m.material,L:2,tint:GEL.mauer.art==='orient'?[.98,.82,.58]:[.86,.81,.70]};
+    const k=HAUS.kit;k.material();k.beginn();k.kasten('stein',0,-90,0,.01,-89.9,.01,[1,1,1]);const m=k.netz(),c=T.farbe||[.8,.75,.66],x=Math.max(...c);m.geometry.dispose();return stoff={mat:m.material,L:2,tint:WA.nz?[.78,.5,.38]:c.map(v=>.24+.6*v/x)};}
   /* gebrochene Krone: außen und innen die Schalen aus Quadern, dazwischen dunkler Bruchstein */
   function krone(B,e){const zw=TRM.zw,lg=HW+1.25,N=Math.ceil(lg*2/.24),R=5,Q=[],Z=[];for(let i=0;i<=N;i++){const l=-lg+i*lg*2/N,y=kappe(e,l);Z.push(y<e.oben+.9?{l,y}:null);}
     const a=-1.38,b=WA.nz?2.6:1.42;for(let j=0;j<=R;j++)for(let i=0;i<=N;i++){const z=Z[i];if(!z){Q.push(null);continue;}const rd=j===0||j===R;Q.push(wp(e.q,a+(b-a)*[0,.15,.38,.62,.85,1][j],z.l+(rd?0:zw(-.08,.08)),z.y+(rd?0:zw(-.24,.05))));}
@@ -29,12 +29,13 @@ const SBR=WA&&!BU&&!WA.holz&&new URLSearchParams(location.search).get('bresche')
   const hoch=(d,l)=>{const s=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};return 1.5*(1-s(1,5.5,Math.abs(d)))*(1-s(HW-1.5,HW+.6,Math.abs(l))*.4);};   // wie wandHoehe
   function kegel(B,e){const{zf,zw}=TRM,q=e.q,nu=16,nv=30,Q=[],r0=zw(0,6);
     const rand=w=>1+.10*Math.sin(w*3+r0)+.07*Math.sin(w*7+r0*2);   // unregelmäßiger Umriss
-    for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){const u=i/nu*2-1,v=j/nv*2-1,w=Math.atan2(v,u),k=rand(w),l=u*(HW+1.7)*(Math.abs(v)>.3?1+.22*Math.abs(v)*k:1),d=v*8.2*k*(1-.16*u*u),aus=Math.max(Math.abs(u)>.92&&Math.abs(d)>2?1:0,Math.min(1,Math.max(0,(Math.abs(v)-.72)/.28))),p=wp(q,d,l);
-      p[1]+=hoch(d,l)+(1-aus)*zw(.0,.10)+.05-aus*.24+(Math.abs(l)>4.7&&Math.abs(d)<3.4?zw(.1,.5):0);Q.push(p);}
-    B.lag=5;TRM.gitter(B,Q,nu,nv,(i,j)=>zw(1,1.5));B.lag=0;
+    for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){const u=i/nu*2-1,v=j/nv*2-1,w=Math.atan2(v,u),k=rand(w),l=u*(HW+1.7)*(Math.abs(v)>.3?1+.22*Math.abs(v)*k:1),d=Math.max(v<0?-8.4:0,Math.min(v>0&&GRT?6.4:9.4,v*8.2*k*(1-.16*u*u))),aus=Math.max(Math.abs(u)>.92&&Math.abs(d)>2?1:0,Math.min(1,Math.max(0,(Math.abs(v)-.72)/.28))),p=wp(q,d,l);
+      p[1]+=hoch(d,l)+(1-aus)*zw(-.02,.14)+.04-aus*(GRT&&d>0?.16:.3)+(Math.abs(l)>4.7&&Math.abs(d)<3.4?zw(.1,.5):0);Q.push(p);}
+    B.lag=5;TRM.gitter(B,Q,nu,nv,(i,j)=>{const r=Math.max(Math.abs(i/nu*2-1),Math.abs(j/nv*2-1));return zw(.62,.95)*(r>.7?1-(r-.7)*1.25:1);});   // zum Rand dunkler, dort geht der Staub in den Boden über
+    B.lag=0;
     const lege=(d,l,r,hell,heb,kipp)=>{const p=wp(q,d,l);TRM.klotz(B,p[0],p[1]+hoch(d,l)+(heb||0)+r*.2,p[2],r*zw(1.2,1.9),r*zw(.7,1.05),r*zw(.85,1.35),hell,kipp);};
-    for(let k=0;k<170;k++){const d=(zf()+zf()-1)*8.4,l=(zf()-.5)*2*(HW+1.2),weit=Math.abs(l)>HW*.62||Math.abs(d)>4.6;lege(d,l,.09+Math.pow(zf(),2.4)*(weit?.42:.2),zw(.7,1.12),-.05);}
-    for(let k=0;k<200;k++){const p=[(zf()+zf()-1)*9,(zf()-.5)*2*(HW+1.6)],w=wp(q,p[0],p[1]);TRM.klotz(B,w[0],w[1]+hoch(p[0],p[1])+.04,w[2],zw(.06,.18),zw(.04,.1),zw(.06,.16),zw(.6,1));}
+    for(let k=0;k<330;k++){const d=(zf()+zf()-1)*7.4,l=(zf()-.5)*2*(HW+1.2),weit=Math.abs(l)>HW*.62||Math.abs(d)>4.6;lege(d,l,.1+Math.pow(zf(),2)*(weit?.42:.2),zw(.72,1.15),weit?-.05:-.09);}
+    for(let k=0;k<340;k++){const p=k%3?[(zf()+zf()-1)*7,(zf()-.5)*2*(HW+1.6)]:[(k%2?1:-1)*zw(5,GRT?6.6:9),(zf()-.5)*2*(HW+2)],w=wp(q,p[0],p[1]);TRM.klotz(B,w[0],w[1]+hoch(p[0],p[1])+.03,w[2],zw(.07,.2),zw(.05,.12),zw(.07,.18),zw(.65,1.05));}
     for(let k=0;k<34;k++){const sn=k%2?1:-1;lege((zf()-.5)*7,sn*(HW*.86+zf()*1.5),.34+zf()*.42,zw(.85,1.15),zf()*.55,.35);}   // große Quader an den Bruchkanten
     for(let k=0;k<13;k++)lege(3.2+zf()*5.6,(zf()-.5)*2*(HW+1.8),.36+zf()*.36,zw(.85,1.12),-.08,.3);   // weit hinausgerollte Blöcke
     /* Mauerbrocken: noch vermörtelte Lagen, schräg im Schutt */
