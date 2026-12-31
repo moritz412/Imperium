@@ -19,7 +19,7 @@ if(process.argv[2]==='--ausw'){const R=[];for(const f of process.argv.slice(3))f
 const {chromium}=require('playwright');
 const PORT=process.argv[2]||process.env.PORT||8772,N=+(process.env.N||12),AB=+(process.env.AB||1),SEITEN=+(process.env.SEITEN||2),PRO_SEITE=+(process.env.PRO_SEITE||16),
   EPS=(process.env.EP||'0,1,2,3,4').split(',').map(Number),SAETZE=(process.env.SATZ||'matrix').split(','),NUR=(process.env.NUR||'').split(',').filter(Boolean),FLIP=+(process.env.FLIP||0),
-  TAUSCH=process.env.TAUSCH?JSON.parse(fs.readFileSync(process.env.TAUSCH)):[],HTML=process.env.HTML||__dirname+'/../proto/schlacht_spiel.html',T0=Date.now(),BUDGET=+(process.env.BUDGET||2200)*1000;
+  NAT=process.env.NAT||'',TAUSCH=(process.env.TAUSCH?JSON.parse(fs.readFileSync(process.env.TAUSCH)):[]).concat(NAT?[['F=GEL.feldwerk,','F=GEL.feldwerk||window._FW,']]:[]),HTML=process.env.HTML||__dirname+'/../proto/schlacht_spiel.html',T0=Date.now(),BUDGET=+(process.env.BUDGET||2200)*1000;
 
 /* ---- Truppen je Epoche. mann = gleiche Kosten (85 wie ein gewöhnlicher Schwerttrupp); Geschütze in ihrer üblichen Stärke ---- */
 const K=JSON.parse(fs.readFileSync(__dirname+'/../proto/einheiten_kampagne.json','utf8'));
@@ -76,13 +76,14 @@ async function seite(b){const p=await b.newPage({viewport:{width:320,height:200}
 function bauen(f){
   const tausch=f.saat&1?0:1;   // gerade Saat: A steht auf Seite 1
   if(f.volk){const a=volkHeer(f.volk[0],tausch,f.ep),b=volkHeer(f.volk[1],1-tausch,f.ep);return{e:tausch?[...b,...a]:[...a,...b],sa:tausch};}
-  if(f.heer)return{e:heer(f.ep),sa:tausch};
+  // NAT=england|frankreich: Heer A gehört diesem Volk (Kniffe, 004d); KNIFF=0 schaltet sie zum Vergleich ab
+  if(f.heer)return{e:heer(f.ep).map(u=>NAT&&u.s===tausch?Object.assign(u,{volk:NAT,stamm:NAT}):u),sa:tausch};
   const sa=tausch,sb=1-tausch,v=FLIP?-1:1,z=s=>(s?1:-1)*v;
   if(f.sturm)return{sa,e:[einheit(f.a,f.ep,sa,0,55*z(sa)),einheit(f.b,f.ep,sb,0,-8*z(sa))]};   // Blickrichtung hängt an der Seite: A steht auf seiner Seite, B davor
   const A=einheit(f.a,f.ep,sa,0,32*z(sa)),B=einheit(f.b,f.ep,sb,0,32*z(sb));return{sa,e:sa?[B,A]:[A,B]};
 }
 async function gefecht(p,f){
-  const{e,sa}=bauen(f);
+  const{e,sa}=bauen(f);if(NAT)await p.evaluate(([sa,aus])=>{window._FW={seite:sa};window._kniffAus=aus;},[sa,process.env.KNIFF==='0']);
   await frist(p.evaluate(async([f,e,sa])=>{let h=7;for(const c of f.satz+f.ep+f.k)h=h*31+c.charCodeAt(0)|0;const s=h+Math.ceil(f.saat/2)*1009;_saat(s);const S=SCHLACHT;if(S.phase==='schlacht')S.neu();
     if(!await S.gefecht({id:'r'+s+f.saat,n:'Messung',seiten:['A','B'],text:'',umgebung:'keine',einheiten:e}))throw new Error('Gefecht nicht geladen');
     const U=S.units,ia=f.heer?null:U.findIndex(u=>u.side===sa),ib=f.heer?null:U.findIndex(u=>u.side!==sa);
