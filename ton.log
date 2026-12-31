@@ -1,0 +1,7 @@
+PASS rom Epoche 0: Musikwahl
+ABBRUCH page.evaluate: ReferenceError: RUFE is not defined
+    at Object.start (http://localhost:8772/imperium.html?eschlacht=1:13341:17)
+    at eval (eval at evaluate (:290:30), <anonymous>:1:18)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+ENDE 1 nach 51 s
