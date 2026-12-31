@@ -210,7 +210,7 @@ function aiVassals(f){try{kiAbfall(f);}catch(e){console.warn('Abfall',e);}
     if(d.st==='war'||d.vas||!sharesBorder(f,g))continue;
     if(warPower(f)/Math.max(1,warPower(g))>=3&&Math.random()<0.05){makeVassal(f,g);break;}
   }
-  if(!isHumanP(f))for(const v of vassalsOf(f)){const d=dip(f,v);if(S.scen||S.mp?S.turn-d.vasT>=15&&Math.random()<0.12:S.turn-d.vasT>=30&&provsOf(v).length<=2&&relation(f,v)>=25&&Math.random()<0.03)integrateVassal(f,v);}
+  if(!isHumanP(f))for(const v of vassalsOf(f)){const d=dip(f,v);if(S.scen||S.mp?S.turn-d.vasT>=15&&Math.random()<0.12:S.turn-d.vasT>=30&&provsOf(v).length<=2&&relation(f,v)>=25&&Math.random()<0.03||!S.scen&&!S.mp&&S.turn-d.vasT>=12&&provsOf(v).length<=4&&!isHumanP(v)&&Math.random()<kiE('vasall')&&kiGross(f))integrateVassal(f,v);}
 }
 // KI-Bewertung eines Angebots von p an ai
 function aiEval(ai,p,type,o={}){
@@ -288,7 +288,7 @@ function aiDiplomacy(f){if(f==='horde')return;try{warPendRound(f);}catch(er){con
   aiVassals(f);try{aiDemand(f);}catch(e){console.warn('Forderung',e);}
   const myP=warPower(f),wars=rivals(f).filter(x=>atWar(f,x));
   for(const e of wars){
-    const d=dip(f,e);if(d.warT<4)continue;
+    const d=dip(f,e);if(d.warT<4)continue;if(kiFern(f,e,d)){makePeace(f,e);continue;}
     const losing=myP<warPower(e)*0.8;
     const sated=(kiSatt(f,e,(d.won&&d.won[f])||0)||KZ_AN&&kzOk(f,e))&&d.warT>=4,wF=clamp(1+wesSum(f,'fr'),.4,1.7);
     const tired=wwOf(f)>=60&&Math.random()<0.35*wF;if(!(losing||tired||(sated&&Math.random()<0.4*wF)||(d.warT>15&&Math.random()<0.2*wF)))continue;
@@ -302,7 +302,7 @@ function aiDiplomacy(f){if(f==='horde')return;try{warPendRound(f);}catch(er){con
       if(isHumanP(e)&&(S.turn<8||wars.length>=2))continue;
       if(d.nap>S.turn)continue;
       if(relation(f,e)>=15)continue;
-      const sc=warMood(f,e,myP)+kiLust(f,e);if(sc>1.8&&Math.random()<0.12*wesMul(f,'ch')*(kiLust(f,e)?2:1)){if(e===S.player&&!S.mp&&sc-grollWar(f,e,cbOf(f,e).length>0)<=1.8){if(S.turn-(S.grollWarT??-99)<6||pk1Busy(f)||pk1Cap())continue;S.grollWarT=S.turn;}if(isHumanP(e)&&!S.mp&&warWarnDelay()>0){if(!warPendOf(f,e))warThreat(f,e);}else declareWar(f,e);break;}
+      const sc=warMood(f,e,myP)+kiLust(f,e);if(sc>1.8&&Math.random()<0.12*wesMul(f,'ch')*(kiLust(f,e)?kiE('mut')||1:1)){if(e===S.player&&!S.mp&&sc-grollWar(f,e,cbOf(f,e).length>0)<=1.8){if(S.turn-(S.grollWarT??-99)<6||pk1Busy(f)||pk1Cap())continue;S.grollWarT=S.turn;}if(isHumanP(e)&&!S.mp&&warWarnDelay()>0){if(!warPendOf(f,e))warThreat(f,e);}else declareWar(f,e);break;}
     }
   }
   let gbTry=false;
