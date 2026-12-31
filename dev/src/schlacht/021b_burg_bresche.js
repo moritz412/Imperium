@@ -42,21 +42,12 @@ var BRE=BU?(()=>{
   /* Zinnen weg, Ausbruch, Bresche: Die Mauerflächen am Abschnitt werden fein zerlegt und auf eine zackige Oberkante heruntergesetzt (das Netz hat dort sonst keine Ecken) */
   const kerben=()=>{for(const[m,g0]of heil)if(m.geometry!==g0){m.geometry.dispose();m.geometry=g0;}
     const je=new Map();for(const e of o.br){if(!e.stufe)continue;const m=BU.R.meshes[P.ringe.findIndex(r=>r.id===BU.WERTE.RF[e.q.ring])];if(!m)continue;(je.get(m)||je.set(m,[]).get(m)).push(e);}
-    for(const[m,E]of je){if(!heil.has(m))heil.set(m,m.geometry);m.geometry=kerbe(heil.get(m),E);}};
+    for(const[m,E]of je){if(!heil.has(m))heil.set(m,m.geometry);m.geometry=TRM.kerbe(heil.get(m),E,lkB,kappe);}};
   const rau=(e,l)=>{const h=i=>{const s=Math.sin((i+40)*12.9898+e.i*7.1)*43758.5453;return s-Math.floor(s);},x=l/.75,i=Math.floor(x),f=x-i;return h(i)+(h(i+1)-h(i))*f*f*(3-2*f);};
   /* Oberkante der beschädigten Mauer an der Stelle l (Netzhöhe ohne Y0) */
   const kappe=(e,l)=>{const q=e.q,oben=q.oben-Y0,yi=e.yi-Y0,hw=e.hw,al=Math.abs(l),rand=Math.max(0,(al-hw*.55)/(hw*.45+1.3));
     if(e.stufe===1)return oben-.35+(rau(e,l)*1.1-.55)+rand*rand*2;if(e.stufe===2){const t=Math.max(0,1-al/(hw+.6));return oben+.4-(oben-yi)*.55*Math.sqrt(t)+(rau(e,l)-.5)*1.3;}return yi+.55+rau(e,l)*.8+Math.pow(rand,2.2)*(oben-yi);};
-  function kerbe(g0,E){const g=g0.index?g0.toNonIndexed():g0,N=Object.keys(g.attributes),A=N.map(k=>g.attributes[k]),W_=A.reduce((s,a)=>s+a.itemSize,0),ip=N.indexOf('position'),iv=N.indexOf('aU'),ab_=A.map((a,i)=>A.slice(0,i).reduce((s,x)=>s+x.itemSize,0));
-    const ecke=i=>{const v=new Array(W_);A.forEach((a,k)=>{for(let c=0;c<a.itemSize;c++)v[ab_[k]+c]=a.array[i*a.itemSize+c];});return v;},px=ab_[ip],pv=iv<0?-1:ab_[iv]+1,Z=N.map(()=>[]);
-    let vk=0;for(let i=0;pv>=0&&!vk&&i+2<g.attributes.position.count;i+=3){const t=[ecke(i),ecke(i+1),ecke(i+2)];for(const[a,b]of[[0,1],[1,2],[2,0]]){const u=t[a],v=t[b],dy=u[px+1]-v[px+1];if(Math.abs(dy)>1&&Math.abs(u[px]-v[px])<.05&&Math.abs(u[px+2]-v[px+2])<.05){vk=(u[pv]-v[pv])/dy;break;}}}   // Texturhöhe je Meter Mauer
-    const lk=(e,v)=>{const dx=v[px]-e.L.x,dz=v[px+2]-e.L.z;return[dx*e.L.n[0]+dz*e.L.n[1],dx*e.L.t[0]+dz*e.L.t[1]];};
-    const deck=(t,e)=>{const[a,b,c]=t,ux=b[px]-a[px],uy=b[px+1]-a[px+1],uz=b[px+2]-a[px+2],vx=c[px]-a[px],vy=c[px+1]-a[px+1],vz=c[px+2]-a[px+2],ny=uz*vx-ux*vz,l=Math.hypot(uy*vz-uz*vy,ny,ux*vy-uy*vx);
-      return Math.abs(ny)>.8*l&&t.some(v=>{const[d,q]=lk(e,v);return Math.abs(d)<=e.hb+1.5&&Math.abs(q)<=e.hw+1.3&&v[px+1]>kappe(e,q)+.02;});};
-    const gib=(t,e)=>{if(e&&deck(t,e))return;for(const v of t){const w=v.slice();if(e){const[d,l]=lk(e,w);if(Math.abs(d)<=e.hb+1.5&&Math.abs(l)<=e.hw+1.3){const cap=kappe(e,l),y=w[px+1];if(y>cap){w[px+1]=cap;if(pv>=0)w[pv]+=(cap-y)*vk;}}}A.forEach((a,k)=>{for(let c=0;c<a.itemSize;c++)Z[k].push(w[ab_[k]+c]);});}};
-    const teile=(t,e,tief)=>{const L=t.map(v=>lk(e,v)[1]);let b=0,bd=0;for(let k=0;k<3;k++){const d=Math.abs(L[k]-L[(k+1)%3]);if(d>bd){bd=d;b=k;}}if(bd<=.5||tief>9){gib(t,e);return;}const a=t[b],c=t[(b+1)%3],r=t[(b+2)%3],h=a.map((x,i)=>(x+c[i])/2);teile([a,h,r],e,tief+1);teile([h,c,r],e,tief+1);};
-    for(let i=0;i+2<g.attributes.position.count;i+=3){const t=[ecke(i),ecke(i+1),ecke(i+2)];const e=E.find(e=>{const q=t.map(v=>lk(e,v)),d=q.map(p=>p[0]),l=q.map(p=>p[1]);return Math.max(...d)>=-e.hb-1.5&&Math.min(...d)<=e.hb+1.5&&Math.max(...l)>=-e.hw-1.3&&Math.min(...l)<=e.hw+1.3;});if(e)teile(t,e,0);else gib(t,null);}
-    const n=new THREE.BufferGeometry();N.forEach((k,i)=>n.setAttribute(k,new THREE.BufferAttribute(new A[i].array.constructor(Z[i]),A[i].itemSize,A[i].normalized)));n.computeBoundingSphere();if(g!==g0)g.dispose();return n;}
+  const lkB=(e,v,px)=>{const dx=v[px]-e.L.x,dz=v[px+2]-e.L.z;return[dx*e.L.n[0]+dz*e.L.n[1],dx*e.L.t[0]+dz*e.L.t[1]];};
   const weg=m=>{if(m){G().remove(m);m.geometry.dispose();}};
   const stoffVon=e=>{const m=BU.R.meshes[P.ringe.findIndex(r=>r.id===BU.WERTE.RF[e.q.ring])];return m?TRM.wandstoff(m):null;};
   /* Füllmauerwerk auf der gebrochenen Krone: man sieht zwei Schalen aus Quadern und dazwischen den dunklen Kern aus Bruchstein, so dick wie die Mauer */

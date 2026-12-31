@@ -429,13 +429,13 @@ function bauen(o){const K=HAUS.kit;K.material();const{h,Hb}=o,q4=K.q4,kasten=K.k
         for(let u=zw(1.5,3);u<Lq-1;u+=zw(4.2,6))innenPfeiler(q,u);});
       // Holzaufbauten eigens: sie verschwinden mit dem ersten Schaden und wo Leitern anliegen
       if(hurdeHier||gangHier)marke(ziel,br?'holz':'a',()=>{if(hurdeHier){const l=zw(6,9.5),a0=zw(3.6,Lq-3.6-l);hurde(q,a0,a0+l);}else gang(q,zw(2.5,4),Lq-zw(2.5,4));});
-      if(br){marke(ziel,'s1',()=>{angeschlagen(q,1,0,Lq);});marke(ziel,'s2',()=>{angeschlagen(q,2,0,Lq);});marke(ziel,'schutt',()=>bresche(q,0,Lq));}}
+      if(br&&!o.eigenBresche){marke(ziel,'s1',()=>{angeschlagen(q,1,0,Lq);});marke(ziel,'s2',()=>{angeschlagen(q,2,0,Lq);});marke(ziel,'schutt',()=>bresche(q,0,Lq));}}
     for(const[q,i]of L)if(q.turm){K.saat((o.saat%9973)*7+i*613+11);sd=((o.saat|0)*17+i*3571)%2147483646+1;tn=((o.saat>>>0)%TY.length)+q.turmNr;marke('fest','a',()=>turm(q));}
     const m=K.netz();m.material=mat;m.receiveShadow=m.castShadow=true;CH[ci]={m,R,an:{}};meshes.push(m);});
   /* sichtbare Teile als Index: Verstecktes kostet nichts */
   const index=c=>{const V=[];let s=0;for(const k in c.R)for(const nm in c.R[k])if(c.an[k+'|'+nm]!==false){for(const r of c.R[k][nm]){V.push(r);s+=r[1]-r[0];}}const I=new Uint32Array(s);let j=0;for(const[a,b]of V)for(let i=a;i<b;i++)I[j++]=i;c.m.geometry.setIndex(new THREE.BufferAttribute(I,1));};
   for(const c of CH){for(const k in c.R){for(const nm of['s1','s2','schutt','auf'])if(c.R[k][nm])c.an[k+'|'+nm]=false;}c.m.geometry.computeBoundingSphere();index(c);}
-  const teil=(key,nm)=>{const L=CH.filter(c=>c.R[key]&&c.R[key][nm]);return L.length?{zeig(v){for(const c of L){if((c.an[key+'|'+nm]!==false)===v)continue;c.an[key+'|'+nm]=v;index(c);}}}:{zeig(){}};};
+  const teil=(key,nm)=>{const L=CH.filter(c=>c.R[key]&&c.R[key][nm]);return L.length?{netze:L.map(c=>({m:c.m,R:c.R[key][nm]})),zeig(v){for(const c of L){if((c.an[key+'|'+nm]!==false)===v)continue;c.an[key+'|'+nm]=v;index(c);}}}:{zeig(){}};};
   for(const q of SK){if(q.tor!=null){const zu=teil(q.schluessel,'zu'),auf=teil(q.schluessel,'auf');TEILE[q.schluessel]={zeig(v){zu.zeig(v);auf.zeig(!v);}};}else if(q.key!=null){const k=q.key;TEILE[k]={heil:teil(k,'heil'),s1:teil(k,'s1'),s2:teil(k,'s2'),schutt:teil(k,'schutt'),holz:teil(k,'holz')};}}
   return{meshes,mat,TEILE};}
 return{bauen};})();

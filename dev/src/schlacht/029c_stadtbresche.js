@@ -1,0 +1,57 @@
+/* ====================================================================================================
+   Bresche in der Stadtmauer (31.12., Moritz: „mit großen Steinblöcken, Staub, geborstenen Mauerkanten, gebrochenen Balken; Übergang ins Gelände ohne Kante“)
+   Wie an der Burg (021b): Die heile Wand bleibt stehen und wird nur am Schaden aufgeschnitten. Drei Stufen: Zinnen weg und Risse, Ausbruch, Lücke mit Schuttkegel.
+   Der Kegel folgt wandHoehe(): dort gehen die Männer hinüber. Nur Stein und Ziegel; Holzwände und die Zitadelle behalten das alte Bild. ?bresche=alt zeigt es überall.
+   ==================================================================================================== */
+const SBR=WA&&!BU&&!WA.holz&&new URLSearchParams(location.search).get('bresche')!=='alt'&&renderer.capabilities.isWebGL2?(()=>{
+  const HW=5.2,HB=WA.nz?3.2:1.6,E=new Map();let stoff=null;
+  const nx=q=>RI?-q.nx:0,nz=q=>RI?-q.nz:-WA.s;   // zeigt nach außen
+  const wp=(q,d,l,y)=>{const x=qx(q,-d,l),z=qz(q,-d,l);return[x,y==null?boden(x,z):y,z];},boden=(x,z)=>H(x,z)+(GRT?grabenY(x,z):0);
+  const lk=(e,v,px)=>{const q=e.q,dx=v[px]-q.x,dz=v[px+2]-qz(q,0);return[dx*nx(q)+dz*nz(q),RI?dx*q.tx+dz*q.tz:dx];};
+  const rau=(e,l)=>{const h=i=>{const s=Math.sin((i+40)*12.9898+e.i*7.1)*43758.5453;return s-Math.floor(s);},x=l/.62,i=Math.floor(x),f=x-i;return h(i)+(h(i+1)-h(i))*f*f*(3-2*f);};
+  function kappe(e,l){const o=e.oben,al=Math.abs(l);
+    if(e.stufe===1){const r=Math.max(0,(al-3)/2.6);return o-.1+rau(e,l)*1.1-.55+r*r*2.4;}
+    if(e.stufe===2){const t=Math.max(0,1-al/(HW+.8));return o+.5-(o-e.yi)*.56*Math.sqrt(t)+(rau(e,l)-.5)*1.5+(al>5?(al-5)*1.6:0);}
+    const r=Math.max(0,(al-HW*.88)/(HW*.12+1.2));return e.yi+.2+rau(e,l)*.75+Math.pow(r,1.15)*(o+1-e.yi)*(.8+.4*rau(e,l*1.7+9));}
+  /* heile Wand des Abschnitts als eigenes Netz: entweder ein Eckenbereich im großen Netz oder die Teile aus WEHR */
+  function holen(T){const L=T.netze||[{m:T.m,R:[[T.von,T.bis]]}],g=new THREE.BufferGeometry(),A=L[0].m.geometry.attributes,n=L.reduce((s,o)=>s+o.R.reduce((a,r)=>a+r[1]-r[0],0),0);
+    for(const k of Object.keys(A)){const I=A[k].itemSize,D=new A[k].array.constructor(n*I);let j=0;for(const o of L){const a=o.m.geometry.attributes[k].array;for(const[v,b]of o.R)for(let i=v*I;i<b*I;i++)D[j++]=k==='position'&&T.Y0&&i%3===1?T.Y0[i]:a[i];}g.setAttribute(k,new THREE.BufferAttribute(D,I,A[k].normalized));}
+    return{g,m:L[0].m};}
+  function stein(T){if(stoff)return stoff;if(T.netze)return stoff=TRM.wandstoff(T.netze[0].m);
+    const k=HAUS.kit;k.material();k.beginn();k.kasten('stein',0,-90,0,.01,-89.9,.01,[1,1,1]);const m=k.netz(),c=T.farbe||[.8,.75,.66],x=Math.max(...c);m.geometry.dispose();return stoff={mat:m.material,L:WA.nz?3:2,tint:c.map(v=>.3+.62*v/x)};}
+  /* gebrochene Krone: außen und innen die Schalen aus Quadern, dazwischen dunkler Bruchstein */
+  function krone(B,e){const zw=TRM.zw,lg=HW+1.25,N=Math.ceil(lg*2/.24),R=5,Q=[],Z=[];for(let i=0;i<=N;i++){const l=-lg+i*lg*2/N,y=kappe(e,l);Z.push(y<e.oben+.9?{l,y}:null);}
+    const a=-1.38,b=WA.nz?2.6:1.42;for(let j=0;j<=R;j++)for(let i=0;i<=N;i++){const z=Z[i];if(!z){Q.push(null);continue;}const rd=j===0||j===R;Q.push(wp(e.q,a+(b-a)*[0,.15,.38,.62,.85,1][j],z.l+(rd?0:zw(-.08,.08)),z.y+(rd?0:zw(-.24,.05))));}
+    TRM.gitter(B,Q,N,R,(i,j)=>j===0||j===R?.95:zw(.42,.68));
+    for(const z of Z){if(!z)continue;for(let k=0;k<3;k++){const w=wp(e.q,a+(b-a)*zw(.2,.8),z.l+zw(-.14,.14),z.y+zw(-.12,.05));TRM.klotz(B,w[0],w[1],w[2],zw(.14,.32),zw(.1,.2),zw(.13,.3),zw(.55,.95));}
+      for(const d of[a+.14,b-.14]){if(TRM.zf()<.3)continue;const w=wp(e.q,d,z.l,z.y+zw(-.08,.05));TRM.klotz(B,w[0],w[1],w[2],zw(.34,.6),zw(.2,.32),zw(.26,.36),zw(.92,1.15),.1);}}}
+  /* Schuttkegel: weiche Haut aus Mörtelstaub und Bruch, am Rand unter dem Gelände auslaufend; darauf Blöcke, an den Flanken große */
+  const hoch=(d,l)=>{const s=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};return 1.5*(1-s(1,5.5,Math.abs(d)))*(1-s(HW-1.5,HW+.6,Math.abs(l))*.4);};   // wie wandHoehe
+  function kegel(B,e){const{zf,zw}=TRM,q=e.q,nu=16,nv=30,Q=[],r0=zw(0,6);
+    const rand=w=>1+.10*Math.sin(w*3+r0)+.07*Math.sin(w*7+r0*2);   // unregelmäßiger Umriss
+    for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){const u=i/nu*2-1,v=j/nv*2-1,w=Math.atan2(v,u),k=rand(w),l=u*(HW+1.7)*(Math.abs(v)>.3?1+.22*Math.abs(v)*k:1),d=v*8.2*k*(1-.16*u*u),aus=Math.max(Math.abs(u)>.92&&Math.abs(d)>2?1:0,Math.min(1,Math.max(0,(Math.abs(v)-.72)/.28))),p=wp(q,d,l);
+      p[1]+=hoch(d,l)+(1-aus)*zw(.0,.10)+.05-aus*.24+(Math.abs(l)>4.7&&Math.abs(d)<3.4?zw(.1,.5):0);Q.push(p);}
+    B.lag=5;TRM.gitter(B,Q,nu,nv,(i,j)=>zw(1,1.5));B.lag=0;
+    const lege=(d,l,r,hell,heb,kipp)=>{const p=wp(q,d,l);TRM.klotz(B,p[0],p[1]+hoch(d,l)+(heb||0)+r*.2,p[2],r*zw(1.2,1.9),r*zw(.7,1.05),r*zw(.85,1.35),hell,kipp);};
+    for(let k=0;k<170;k++){const d=(zf()+zf()-1)*8.4,l=(zf()-.5)*2*(HW+1.2),weit=Math.abs(l)>HW*.62||Math.abs(d)>4.6;lege(d,l,.09+Math.pow(zf(),2.4)*(weit?.42:.2),zw(.7,1.12),-.05);}
+    for(let k=0;k<200;k++){const p=[(zf()+zf()-1)*9,(zf()-.5)*2*(HW+1.6)],w=wp(q,p[0],p[1]);TRM.klotz(B,w[0],w[1]+hoch(p[0],p[1])+.04,w[2],zw(.06,.18),zw(.04,.1),zw(.06,.16),zw(.6,1));}
+    for(let k=0;k<34;k++){const sn=k%2?1:-1;lege((zf()-.5)*7,sn*(HW*.86+zf()*1.5),.34+zf()*.42,zw(.85,1.15),zf()*.55,.35);}   // große Quader an den Bruchkanten
+    for(let k=0;k<13;k++)lege(3.2+zf()*5.6,(zf()-.5)*2*(HW+1.8),.36+zf()*.36,zw(.85,1.12),-.08,.3);   // weit hinausgerollte Blöcke
+    /* Mauerbrocken: noch vermörtelte Lagen, schräg im Schutt */
+    for(let k=0;k<4;k++){const sn=k%2?1:-1,d=zw(-3.6,4.4),l=sn*zw(3.3,5),p=wp(q,d,l),y=p[1]+hoch(d,l)+.25,f=zw(0,3),c=Math.cos(f),s=Math.sin(f);for(let a=0;a<3;a++)for(let b=0;b<2;b++)TRM.klotz(B,p[0]+c*(a-1)*.55,y+b*.34+(a-1)*.13,p[2]+s*(a-1)*.55,.52,.31,.5,zw(.9,1.12),.07);}}
+  /* gebrochene Balken vom Wehrgang und vom Innengerüst, helle Bruchenden */
+  function balken(W,e){const zw=TRM.zw,q=e.q;for(let k=0;k<11;k++){const d=zw(-5.6,5.4),l=zw(-1,1)*(HW+.6),lg=zw(1.3,3.4),p=wp(q,d,l),ry=zw(0,3.14),rx=zw(-.42,.42),y=p[1]+hoch(d,l)+.16+Math.abs(Math.sin(rx))*lg*.32,st=zw(.15,.24);if(Math.abs(l)<2.6&&k%3)continue;
+      TRM.kasten(W,p[0],y,p[2],st,st*zw(.8,1.1),lg,k%3?0x57422d:0x6b4f34,rx,ry,zw(-.3,.3));
+      for(const s of[-1,1])for(let j=0;j<2;j++)TRM.kasten(W,p[0]+Math.sin(ry)*Math.cos(rx)*s*lg*.53,y-Math.sin(rx)*s*lg*.53,p[2]+Math.cos(ry)*Math.cos(rx)*s*lg*.53,st*.4,st*.45,zw(.2,.5),0xb89a6c,rx+zw(-.16,.16),ry+zw(-.16,.16),0);}
+    for(let k=0;k<16;k++){const d=zw(-6,6),l=zw(-1,1)*HW,p=wp(q,d,l);TRM.kasten(W,p[0],p[1]+hoch(d,l)+.07,p[2],zw(.12,.24),.045,zw(.5,1.3),k%2?0x6b4f34:0x57422d,zw(-.15,.15),zw(0,3.14),zw(-.15,.15));}}
+  const weg=e=>{for(const m of e.M){scene.remove(m);m.geometry.dispose();}e.M=[];};
+  function setz(q,s,T){let e=E.get(q);if(!s){if(e){weg(e);e.stufe=0;}return;}if(!e){const y=H(q.x,qz(q,0));E.set(q,e={q,i:WA.L.indexOf(q),hw:HW,hb:HB,yi:y,oben:y+WA.h,M:[],stufe:0});}
+    weg(e);e.stufe=s;const st=stein(T),h=holen(T),auf=m=>{scene.add(m);e.M.push(m);return m;};
+    const w=auf(new THREE.Mesh(TRM.kerbe(h.g,[e],lk,kappe),h.m.material));w.castShadow=w.receiveShadow=true;w.layers.mask=h.m.layers.mask;w.userData.sonne=0;
+    TRM.saat(e.i*97+s*13+5);const B=TRM.neu(),{zf,zw}=TRM;krone(B,e);
+    if(s<3){for(let k=0;k<(s===1?26:80);k++){const r=.08+Math.pow(zf(),3)*.42,p=wp(q,2+zf()*zf()*3.6,(zf()-.5)*HW*1.8);TRM.klotz(B,p[0],p[1]+r*.25,p[2],r*zw(1.2,1.9),r*zw(.6,1),r*zw(.8,1.3),zw(.75,1.1));}
+      if(!WA.nz){const fl=(l,y)=>wp(q,1.45,l,y),yo=s===1?e.oben-.9:e.oben-WA.h*.55-.4;auf(TRM.fugen(fl,HW,e.yi+.3,yo,s,e.i*31+s));auf(TRM.abplatz(fl,HW,e.yi+.3,yo,s===1?3:6,e.i*17+s,st));}}
+    else{kegel(B,e);const W=TRM.neu();balken(W,e);auf(TRM.netz(W));
+      if(phase==='schlacht')for(const l of[-4,-1.5,1.5,4])for(const d of[-3.5,1,4])staub(qx(q,-d,l),qz(q,-d,l),2,3.4,.7);}   // Staubwolke über der Lücke
+    auf(TRM.mauerNetz(B,st));}
+  return{setz,hoch,zahl:()=>[...E.values()].filter(e=>e.stufe).map(e=>[e.q.id,e.stufe,e.M.length,e.M.reduce((a,m)=>a+m.geometry.attributes.position.count/3,0)])};})():null;

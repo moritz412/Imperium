@@ -16,7 +16,7 @@ function gangMass(q){   // freier Gang: Mitte (längs) und Länge
   if(q._gm)return q._gm;let a=-(q.lg||14.5)/2,b=-a;if(!BU&&!WA.nz&&!(RI&&RI.zit)){const tor=r=>{const p=RI?WA.L.find(p=>Math.abs(dS(p.s,q.s+r*RI.seg))<1):null;return RI?!!p&&!p.k:Math.abs(q.k)===1&&q.k*r<0;};a=turmDa(q,false)?-8.5+TURM_HALB:tor(-1)?-6.2:a;b=turmDa(q,true)?8.5-TURM_HALB:tor(1)?6.2:b;}   // neben dem Tor reicht der Torturm hereinelse if(BU){a+=.7;b-=.7;}
   return q._gm={m:(a+b)/2,lg:b-a};}
 function gangPlatz(u,s,id){   // Platz auf dem Wehrgang -> _tx,_tz; reicht die Länge nicht für zwei Glieder, stehen drei
-  const q=u.wehr,g=gangMass(q),gl=!BU&&u.np/2*.62>g.lg?3:2,n=Math.max(1,Math.ceil(u.np/gl)),c=s%n,rw=(s/n)|0,ab=Math.min(.86,g.lg/n),l=g.m+(c-(n-1)/2)*ab+(rw&1?ab*.25:0)+sJX[id]*(ab<.7?.12:.3),d=gl===3?-.2+rw*.72:.05+rw*.85;
+  const q=u.wehr,g=gangMass(q),gl=!BU&&u.np/2*.62>g.lg?3:2,n=Math.max(1,Math.ceil(u.np/gl)),c=s%n,rw=(s/n)|0,ab=Math.min(.86,g.lg/n),l=g.m+(c-(n-1)/2)*ab+(rw&1?ab*.25:0)+sJX[id]*(ab<.7?.12:.3),d=gl===3?.02+rw*.64:.05+rw*.85;
   _tx=qx(q,d,l);_tz=qz(q,d,l);}
 /* Aufgang eines Abschnitts: Fuß f, Kopf k, Standplatz oben o (Weltmeter), Höhe h über dem Fuß, Länge der Steigung L. Dieselben Maße nutzt das Bild (treppen in 020b) */
 function aufgang(q){
@@ -54,7 +54,7 @@ function gangSchritt(u,i,st,dt){   // Höhe und Weg auf Treppe und Gang. true = 
       if(st===S_FLIEH&&d>.1){const v=Math.min(3.2*dt,d);sX[i]+=dx/d*v-sVX[i]*dt;sZ[i]+=dz/d*v-sVZ[i]*dt;}
       if(d<1.6&&!(A.frei>spielzeit&&A.frei<spielzeit+3)){A.frei=spielzeit+(st===S_FLIEH?.25:A.leiter?.62:.42);sGa[i]=GA_AB;sGq[i]=WA.L.indexOf(s);sGt[i]=A.G;return true;}}
     if(BU){BU.lok(q,sX[i],sZ[i]);const d=Math.max(-q.hb+.55,Math.min(q.hb+.45,BU.bd)),m=q.lg/2,l=Math.max(-m,Math.min(m,BU.bl));if(d!==BU.bd||l!==BU.bl){sX[i]=qx(q,d,l);sZ[i]=qz(q,d,l);}}
-    else{const d=wandD(sZ[i],sX[i]),e=d<-.55?-.55:d>1.35?1.35:null;if(e!=null){if(RI){RI.pos(_wgs,e);sX[i]=_wgx;sZ[i]=_wgz;}else sZ[i]=wandZ(e);}if(u.wehr!==q){const p=wandAbschnitt(sX[i],sZ[i]);if(p!==q)sGq[i]=WA.L.indexOf(p);}}
+    else{const d=wandD(sZ[i],sX[i]),e=d<(WA.holz?-.05:-.55)?(WA.holz?-.05:-.55):d>1.35?1.35:null;if(e!=null){if(RI){RI.pos(_wgs,e);sX[i]=_wgx;sZ[i]=_wgz;}else sZ[i]=wandZ(e);}if(u.wehr!==q){const p=wandAbschnitt(sX[i],sZ[i]);if(p!==q)sGq[i]=WA.L.indexOf(p);}}
     sWY[i]=gangHoch(q,sX[i],sZ[i]);return true;}
   /* auf der Treppe: er folgt dem Aufgang, nicht den Kräften des Gedränges */
   if(a===GA_AUF&&(!u.wehr||st===S_FLIEH))a=sGa[i]=GA_AB;else if(a===GA_AB&&u.wehr===q&&st!==S_FLIEH)a=sGa[i]=GA_AUF;
@@ -80,8 +80,9 @@ const engPaar=(a,b)=>ENGE_AN&&Math.max(a.eng||0,b.eng||0)>.5?engWaffe(a)/engWaff
 const engDrin=u=>ENGE_AN&&u.eng>.5;
 const engGlied=(u,i)=>!engDrin(u)||gliedVon(i)<2;   // hinter dem zweiten Glied kommt keiner an den Feind
 function engWerfer(u){   // Verteidiger über der Truppe: Leute auf der Mauer nahebei oder Bewohner auf den Dächern der Gasse
+  if(BU)return null;   // an der Burg schießen Mauer, Türme und Bergfried schon in den Hof
   let w=null,d0=16,da=null,d1=34;for(const v of U){if(v.side!==WA.seite||gone(v)||v.state==='flieht'||v.sn<=0)continue;const d=Math.hypot(v.mx-u.mx,v.mz-u.mz);if(v.wehr&&!v.engaged&&d<d0){d0=d;w=v;}else if(d<d1){d1=d;da=v;}}
-  if(w)return w;if(BU||!RI||!RI.haus||RI.zit||!da)return null;const a=Math.cos(u.f),b=-Math.sin(u.f);return RI.haus(u.mx+a*6,u.mz+b*6,0)>0||RI.haus(u.mx-a*6,u.mz-b*6,0)>0?da:null;}
+  if(w)return w;if(!RI||!RI.haus||RI.zit||!da)return null;const a=Math.cos(u.f),b=-Math.sin(u.f);return RI.haus(u.mx+a*6,u.mz+b*6,0)>0||RI.haus(u.mx-a*6,u.mz-b*6,0)>0?da:null;}
 function engStein(u,w){let j=-1;for(let k=0;k<8;k++){const id=u.occ[(Math.random()*u.np)|0];if(id>=0&&sSt[id]<=S_KAMPF){j=id;break;}}if(j<0)return;
   if(u.fa==='schildkroete'&&Math.random()<.7)return;sHP[j]-=.9;zaehler.dachstein=(zaehler.dachstein||0)+1;u.morale-=.3;ereignis('treffer_fern',sX[j],sZ[j]);const y=H(sX[j],sZ[j]);for(let k=0;k<2;k++)tl(KLEIN,sX[j]+(Math.random()-.5)*.6,y+4.2+k*.9,sZ[j]+(Math.random()-.5)*.6,0,-5,0,.75,.5,.95,3,y);staub(sX[j],sZ[j],2,.8,.35);if(sHP[j]<=0)sterbeDir(j,0,WA.s,w,1);}
 let engUhr=0;
@@ -94,7 +95,7 @@ function engeTick(dt){
       u.engT=e?Math.min(1.2,(u.engT||0)+ENG_TAKT):Math.max(0,(u.engT||0)-ENG_TAKT*.6);u.eng=e&&u.wehr?1:u.engT>=.8?1:u.engT<=0?0:u.eng||0;
       /* schmal und tief von selbst, danach wieder breit. Im Handgemenge bleibt die Reihe, wie sie ist */
       if(!u.wehr&&!u.ele&&!u.fa&&!(u.engaged&&u.lnN>0)){
-        if(u.eng&&u.engB>0){const w=Math.max(3,Math.min(u.engV||u.br,Math.floor((u.engB-.5)/(u.abx*u.fk))));if(w<u.br){if(!u.engV)u.engV=u.br;engReihe(u,w);}else if(u.engV&&w>u.br+1)engReihe(u,w);}
+        if(u.eng&&u.engB>0){const w=Math.max(3,Math.min(u.engV||u.br,Math.round((u.engB+.3)/(u.abx*u.fk))));if(w<u.br){if(!u.engV)u.engV=u.br;engReihe(u,w);}else if(u.engV&&w>u.br+1)engReihe(u,w);}
         else if(!u.eng&&u.engV&&!u.engaged){engReihe(u,u.engV);u.engV=0;}}
       if(u.wehr)gangUnterlaufen(u,ENG_TAKT);}
     if(!u.eng||u.state==='flieht')continue;
@@ -111,7 +112,7 @@ const engMuede=(u,i,dt)=>engDrin(u)&&!u.reit&&u.linie?(sSlot[i]<u.br?.0045:sSlot
 /* Hängt der Anker an einer Hausecke (gleiche Stelle, freier Weg gemeldet), geht die Truppe kurz von Feld zu Feld statt in langen Geraden */
 let gasseKurz=false;
 function engHaken(u,dt){if(!ENGE_AN||BU)return false;if(u.hakT>0){u.hakT-=dt;return true;}if(!u.hasDest||u.stau||u.engaged||u.state==='flieht'||u.wA){u.hakU=0;return false;}
-  if(u.hakX==null||Math.hypot(u.cx-u.hakX,u.cz-u.hakZ)>.7){u.hakX=u.cx;u.hakZ=u.cz;u.hakU=0;}else if((u.hakU=(u.hakU||0)+dt)>2.5){u.hakU=0;u.hakT=5;zaehler.haken=(zaehler.haken||0)+1;}return u.hakT>0;}
+  if(u.hakX==null||Math.hypot(u.cx-u.hakX,u.cz-u.hakZ)>.7){u.hakX=u.cx;u.hakZ=u.cz;u.hakU=0;}else if((u.hakU=(u.hakU||0)+dt)>2.5){u.hakU=0;u.hakT=9;zaehler.haken=(zaehler.haken||0)+1;}return u.hakT>0;}
 
 /* ---- 3 Zeichen „Enge“ und ein Satz ---- */
 const EZ=(()=>{let box=null;const K=[],_p=new THREE.Vector3(),MAX=3;let gesagt=null,wann=-99,runde=-1;
