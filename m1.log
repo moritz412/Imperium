@@ -1,0 +1,18 @@
+PARTIE 1 rom Runden 60 Entscheidungen 6 höchstens je 10 Runden 1 Leute 6 Nachrichten 2 Abschiede alter Brüche [] Wiederholt [] Ordnung ohne/mit 7.79 7.73 Steuern -0.06% Orte mit/ohne 71 74 Fehler []
+   32 Der zweite Platz: Beim Empfang stand Publius vorn bei dir. Manius, dein Vetter, stand weiter hinten, und trotzdem gingen am Ende mehr Gäste zu ihm. Er hat sie nicht gerufen. Er hat sie auch nicht weggeschickt.
+   42 Der Rat des Alten: Flavius Paulinus hat dich als Kind lesen gelehrt. Heute wartet er, bis alle gegangen sind. „Im Krieg mit den Hunnen gewinnst du vielleicht ein Stück Land“, sagt er. „Zähl vorher, wen du dafür begräbst.“
+   62 Über seinem Stand: Seit Jahren hält Flavius Maximus Mittelitalien für dich. Er will in eine der alten Familien von Roma heiraten. Deren Oberhaupt lässt wissen, dass nur dein Fürwort die Tür öffnet.
+   72 Das verteilte Korn: In Mittelitalien war dein Speicher voll, und die Dörfer waren leer. Flavius Maximus hat ihn geöffnet und alles verteilt. In deinem Namen, sagt er. Die Leute nennen seinen.
+PARTIE 1 bithynien Runden 60 Entscheidungen 6 höchstens je 10 Runden 1 Leute 6 Nachrichten 2 Abschiede alter,alter Brüche [] Wiederholt [] Ordnung ohne/mit 7.99 8.06 Steuern 0.07% Orte mit/ohne 68 75 Fehler []
+   32 Der zweite Platz: Beim Empfang stand Eudokia vorn bei dir. Kallias, dein Neffe, stand weiter hinten, und trotzdem gingen am Ende mehr Gäste zu ihm. Er hat sie nicht gerufen. Er hat sie auch nicht weggeschickt.
+   42 Zwei, die sich nicht grüßen: Lysimachos von Sparta und Agathokles von Sparta gehen einander aus dem Weg. Lysimachos sagt, Agathokles sei beim letzten Marsch zu spät gekommen. Agathokles sagt, Lysimachos sei zu früh losgezogen. Heute stehen beide vor dir und warten.
+   62 Zusammen unterwegs: Du hast Kallias eine Aufgabe gegeben, als er nur der Zweite war. Heute bittet er dich, Zenon für eine Weile mitzunehmen. „Er soll sehen, was ein Befehl kostet“, sagt er.
+   72 Ein Haus für die Toten: Das Amt als Kanzler versieht Ioannes Dukas erst seit Kurzem, doch die Schreiber gehorchen ihm schon. Er denkt an sein Ende und will in Konstantinopel eine Kapelle bauen, in der man auch für dich betet.
+PARTIE 1 seleukiden Runden 60 Entscheidungen 6 höchstens je 10 Runden 1 Leute 6 Nachrichten 1 Abschiede ehre,alter Brüche [] Wiederholt [] Ordnung ohne/mit 7.56 7.53 Steuern -0.02% Orte mit/ohne 41 47 Fehler []
+PARTIE 1 jin_s Runden 60 Entscheidungen 6 höchstens je 10 Runden 1 Leute 6 Nachrichten 1 Abschiede alter,alter,alter Brüche [] Wiederholt [] Ordnung ohne/mit 9.94 9.81 Steuern -0.03% Orte mit/ohne 16 20 Fehler []
+PARTIE 1 briten Runden 60 Entscheidungen 6 höchstens je 10 Runden 1 Leute 6 Nachrichten 1 Abschiede schlacht,ehre,alter Brüche [] Wiederholt [] Ordnung ohne/mit 7.62 7.55 Steuern -0.10% Orte mit/ohne 24 18 Fehler []
+PARTIE 1 makedonien Runden 60 Entscheidungen 6 höchstens je 10 Runden 1 Leute 6 Nachrichten 0 Abschiede schlacht,alter Brüche [] Wiederholt [] Ordnung ohne/mit 3.68 3.70 Steuern -0.08% Orte mit/ohne 17 18 Fehler []
+SUMME Epoche 1 {"je10":1,"max10":1,"minAbstand":10,"leute":6,"nachrichtenJePartie":1.2,"abschiede":13,"brueche":0,"ohneZweiZeichen":0,"wiederholt":0,"ordnungOhne":7.43,"ordnungUnterschied":-0.034,"steuernProzent":-0.01,"verglOrdnung":[[7.73,6.17],[8.06,6.35],[7.53,4.59],[9.81,9.22],[7.55,6.87],[3.7,5.24]],"verglSteuern":[[1812,1821],[2279,2011],[1205,993],[1182,1217],[489,406],[260,248]]}
+ARTEN pe_bruder 3, pe_lehrer 3, ke_rebell_1 3, pe_streit 3, pe_waise 3, pe_korn 2, ke_kanal_1 2, ke_kanal_2a 2, pe_schueler 2, ke_gesandt_1 2, pe_heir_adel 1, ke_rebell_2c 1, pe_bruder_a 1, pe_bau_mit 1, pe_trunk_ant 1, pe_amt_oa 1, ke_geisel_1 1, pe_prov 1, ke_geisel_2b 1, pe_eitel_lied 1, pe_riv1 1
+FEHLER []
+ENDE 0 nach 545 s

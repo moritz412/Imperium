@@ -1,0 +1,18 @@
+PARTIE 4 osmanen Runden 90 Entscheidungen 8 höchstens je 10 Runden 1 Leute 6 Nachrichten 1 Abschiede schlacht,verrat,alter,alter Brüche [[165,"gen","Bleda Beg",2]] Wiederholt [] Ordnung ohne/mit 7.57 7.54 Steuern -0.01% Orte mit/ohne 91 91 Fehler []
+   122 Der zweite Platz: Beim Empfang stand Berke vorn bei dir. Ruga, dein Vetter, stand weiter hinten, und trotzdem gingen am Ende mehr Gäste zu ihm. Er hat sie nicht gerufen. Er hat sie auch nicht weggeschickt.
+   132 Das Land, das er nahm: Bleda Beg hat Sewastopol genommen und ist seitdem kaum fortgeritten. Er spricht dort Recht, kennt die Ältesten beim Namen und lässt die Dächer flicken. Heute bittet er dich um die ganze Provinz: Pontische Steppe. Nicht um Gold, nicht um einen Titel.
+   152 Licht im zweiten Haus: Im Haus von Ruga brennt jede Nacht Licht. Anfangs kamen sechs Gäste, heute waren es dreißig. Dein Hofmeister hat mitgezählt, und Ruga weiß das.
+   162 Die Männer schauen auf ihn: Im Lager von Bleda Beg trinkt man auf den Feldherrn und nicht mehr auf dich. Er hat dir vier Städte erobert. Du hast ihm die Provinz Pontische Steppe verweigert.
+   182 Einer steht am Tor: Am Tor steht Selim, der Sohn von Nogai Beg, der für dich gefallen ist. Er trägt den Mantel des Vaters, der ihm zu groß ist, und bittet um eine Aufgabe.
+   192 Das verteilte Korn: In Africa war dein Speicher voll, und die Dörfer waren leer. Süleyman Çelebi hat ihn geöffnet und alles verteilt. In deinem Namen, sagt er. Die Leute nennen seinen.
+PARTIE 4 slawen Runden 90 Entscheidungen 9 höchstens je 10 Runden 1 Leute 6 Nachrichten 1 Abschiede verrat,alter,schlacht Brüche [[165,"gen","Fjodor Kutusow",2]] Wiederholt [] Ordnung ohne/mit 8.83 8.76 Steuern -0.02% Orte mit/ohne 51 43 Fehler []
+   122 Der zweite Platz: Beim Empfang stand Józef vorn bei dir. Alexander, dein Neffe, stand weiter hinten, und trotzdem gingen am Ende mehr Gäste zu ihm. Er hat sie nicht gerufen. Er hat sie auch nicht weggeschickt.
+   132 Das Land, das er nahm: Fjodor Kutusow hat Piroboridava genommen und ist seitdem kaum fortgeritten. Er spricht dort Recht, kennt die Ältesten beim Namen und lässt die Dächer flicken. Heute bittet er dich um die ganze Provinz: Dakien und Moesien. Nicht um Gold, nicht um einen Titel.
+   152 Die Beute bleibt im Zelt: Im Heer murrt man: Fjodor Kutusow hat die Beute noch immer nicht verteilt. Er hat dir eine Stadt erobert. Du hast ihm die Provinz Dakien und Moesien verweigert. Er meint, sie stehe ihm zu.
+   162 Die Männer schauen auf ihn: Im Lager von Fjodor Kutusow trinkt man auf den Feldherrn und nicht mehr auf dich. Er hat dir drei Städte erobert. Du hast ihm seinen Anteil verweigert.
+   182 Zwei, die sich nicht grüßen: Alexander Platow und Alexei Bagration gehen einander aus dem Weg. Alexander Platow wartet auf den Sold für seine Männer. Alexei Bagration will zuerst die Listen sehen, und zwar ehrliche. Heute stehen beide vor dir und warten.
+   192 Einer steht am Tor: Am Tor steht Pjotr Kutusow, der Sohn von Fjodor Kutusow. Er weiß, was dieser Name hier bedeutet, und nennt ihn trotzdem zuerst. Er bittet um eine Aufgabe.
+SUMME Epoche 4 {"je10":0.94,"max10":1,"minAbstand":10,"leute":6,"nachrichtenJePartie":1,"abschiede":7,"brueche":2,"ohneZweiZeichen":0,"wiederholt":0,"ordnungOhne":8.2,"ordnungUnterschied":-0.046,"steuernProzent":-0.01,"verglOrdnung":[[7.54,7.41],[8.76,10.53]],"verglSteuern":[[5872,5857],[1681,1631]]}
+ARTEN pe_bruder 2, pe_prov 2, pe_riv_gen 2, pe_waise 2, pe_bruder_b 1, ke_gesandt_1 1, pe_korn 1, ke_gesandt_2a 1, ke_weber_1 1, pe_geiz_gen 1, ke_weber_2b 1, pe_streit 1, ke_buch_1 1
+FEHLER []
+ENDE 0 nach 702 s

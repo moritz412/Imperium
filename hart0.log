@@ -1,0 +1,20 @@
+PARTIE 0 rom Runden 90 Entscheidungen 9 höchstens je 10 Runden 1 Leute 5 Nachrichten 0 Abschiede schlacht,alter Brüche [] Wiederholt [] Ordnung ohne/mit 4.66 4.50 Steuern -0.46% Orte mit/ohne 12 1 Fehler []
+   16 Das Land, das er nahm: Gnaeus Tullius hat Capua genommen und ist seitdem kaum fortgeritten. Er spricht dort Recht, kennt die Ältesten beim Namen und lässt die Dächer flicken. Heute bittet er dich um die ganze Provinz: Süditalien. Nicht um Gold, nicht um einen Titel.
+   26 Siege ohne Schlaf: Gnaeus Tullius hat mehr als eine Schlacht für dich gewonnen. Er bittet nicht um Land und nicht um Gold. „Ich höre sie nachts“, sagt er. „Gib mir eine Zeit ohne Marsch.“
+   46 Ungemischter Wein: Beim Gastmahl hat Manius Valerius den Wein ohne Wasser getrunken und einen Gesandten beleidigt. Seit vielen Jahren hält er Mittelitalien für dich. Er bittet dich, das mit Geschenken zu glätten.
+   56 Das verteilte Korn: In Mittelitalien war dein Speicher voll, und die Dörfer waren leer. Manius Valerius hat ihn geöffnet und alles verteilt. In deinem Namen, sagt er. Die Leute nennen seinen.
+   76 Zwei, die sich nicht grüßen: Lucius Iunius und Manius Valerius gehen einander aus dem Weg. Lucius Iunius hat in der Provinz von Manius Valerius Korn und Vieh genommen. Manius Valerius hat genau mitgezählt. Heute stehen beide vor dir und warten.
+   86 Einer steht am Tor: Am Tor steht Enrico Sempronius, der Sohn von Gaius Sempronius, der für dich gefallen ist. Er trägt den Mantel des Vaters, der ihm zu groß ist, und bittet um eine Aufgabe.
+PARTIE 0 karthago Runden 90 Entscheidungen 9 höchstens je 10 Runden 1 Leute 6 Nachrichten 1 Abschiede alter,alter Brüche [] Wiederholt [] Ordnung ohne/mit 3.74 3.60 Steuern -0.57% Orte mit/ohne 11 5 Fehler []
+   16 Siege ohne Schlaf: Hannibal von Hadrumetum hat mehr als eine Schlacht für dich gewonnen. Er bittet nicht um Land und nicht um Gold. „Ich höre sie nachts“, sagt er. „Gib mir eine Zeit ohne Marsch.“
+   26 Das Land, das er nahm: Hannibal von Hadrumetum hat Numantia genommen und ist seitdem kaum fortgeritten. Er spricht dort Recht, kennt die Ältesten beim Namen und lässt die Dächer flicken. Heute bittet er dich um die ganze Provinz: Osthispanien. Nicht um Gold, nicht um einen Titel.
+   46 Ein Banner mit eigenem Wappen: Himilko von Utica hat sich ein Wappen zeichnen lassen und legt es auf deinen Tisch. Er hat dir eine Stadt erobert. Er will Titel und Banner, die auch seine Kinder führen dürfen.
+   56 Einer steht am Tor: Am Tor steht Mago, der Sohn von Gisgo von Karthago, der dir lange gedient hat. Er trägt den Mantel des Vaters, der ihm zu groß ist, und bittet um eine Aufgabe.
+   76 Zwei, die sich nicht grüßen: Himilko von Utica und Hamilkar von Karthago gehen einander aus dem Weg. Himilko sagt, Hamilkar sei beim letzten Marsch zu spät gekommen. Hamilkar sagt, Himilko sei zu früh losgezogen. Heute stehen beide vor dir und warten.
+   86 Der Rat des Alten: Pedro de Lara hat dich als Kind lesen gelehrt. Heute wartet er, bis alle gegangen sind. „Im Krieg mit den Lusitanern gewinnst du vielleicht ein Stück Land“, sagt er. „Zähl vorher, wen du dafür begräbst.“
+PARTIE 0 athen Runden 90 Entscheidungen 9 höchstens je 10 Runden 1 Leute 6 Nachrichten 1 Abschiede alter,alter,alter,alter Brüche [] Wiederholt [] Ordnung ohne/mit 7.23 7.06 Steuern -0.32% Orte mit/ohne 15 0 Fehler []
+PARTIE 0 arverner Runden 90 Entscheidungen 9 höchstens je 10 Runden 1 Leute 6 Nachrichten 2 Abschiede alter,weg,alter,alter Brüche [] Wiederholt [] Ordnung ohne/mit 6.68 6.57 Steuern -0.12% Orte mit/ohne 24 30 Fehler []
+SUMME Epoche 0 {"je10":1,"max10":1,"minAbstand":10,"leute":6,"nachrichtenJePartie":1,"abschiede":12,"brueche":0,"ohneZweiZeichen":0,"wiederholt":0,"ordnungOhne":5.58,"ordnungUnterschied":-0.145,"steuernProzent":-0.31,"verglOrdnung":[[4.5,7.19],[3.6,4.21],[7.06,3.7],[6.57,6.24]],"verglSteuern":[[141,72],[190,149],[322,103],[422,474]]}
+ARTEN ke_rebell_1 4, pe_prov 4, pe_streit 4, pe_waise 4, pe_muede 3, pe_lehrer 3, ke_gesandt_1 2, pe_korn 2, ke_rebell_2c 2, ke_geisel_1 2, pe_trunk_ant 1, ke_gesandt_2b 1, pe_amt_mit 1, pe_schuld1 1, pe_eitel_lied 1, ke_geisel_2b 1
+FEHLER []
+ENDE 0 nach 291 s
