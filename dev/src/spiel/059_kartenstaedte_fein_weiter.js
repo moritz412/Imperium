@@ -32,6 +32,7 @@ function frame(t){
   try{KF.zeichnen(t);}catch(e){}
   {const c0=performance.now();KNB.zeichne(scene,camera,true);try{FPSMON.tick(performance.now(),performance.now()-c0);}catch(e){}}
   try{placeRealmLabels();}catch(e){}
+  try{meerFrame();}catch(e){}
   const showNames=CAM.d<KARTE_FERN;
   PLAB.forEach((el,i)=>{const m=PMARK[i]|0;if(!isAct(i)||!isKnown(i)||(!showNames&&!m)){el.style.visibility='hidden';return;}el.classList.toggle('nur',!showNames&&m===1);const c=CAP[i];placeEl(el,c.x,c.hd+(m===2?0.75:0.6),c.z);});
   for(const T of TOWNL){if(!showNames||CAM.d>11||PCENTER[T.pi].th!==CAM.th){T.el.style.visibility='hidden';continue;}placeEl(T.el,T.x,T.y,T.z);}
