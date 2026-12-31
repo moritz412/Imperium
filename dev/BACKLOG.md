@@ -24,7 +24,7 @@
 
 ## Gerade in Arbeit (Stand 31.12., 20:20, online v535)
 - **Völkerwanderung, zweiter Teil** (Zweig `e1reich`): Karte an den Dingen erkennbar machen, Fensterhäufung in Runde 2, Einzahl/Mehrzahl, alte Spielstände. Fehlende Gemälde (PC): Rom um 400 mit Basilika und Aurelianischer Mauer, Taufe in früher Basilika, zwei bis drei Männer mit Chlamys und Diadem.
-- **Schwachstellen** (Zweig `schwach`): Stadtbresche, Bresche im Mittelalter (eine Truppe bleibt gelegentlich davor stehen). Alcázar, Scheinflucht und Wall innen sind mit v536 fertig, nicht noch einmal bauen.
+- **Schwachstellen** (Zweig `schwach`): Stadtbresche, Bresche im Mittelalter (eine Truppe bleibt gelegentlich davor stehen). Mit v536 fertig (Alcázar, Scheinflucht, Wall innen, Bresche), nicht noch einmal bauen.
 
 ## Online, aber mit offenen Punkten
 - **Völkerwanderung (v534, v535)**: doppelte Landmauer Konstantinopels, germanische Holzstadt gleicht der keltischen, Wirtschaftskrise fehlt. Befunde `docs/befund_epoche1.md`, `docs/befund_epoche1_schlacht.md`.
@@ -120,7 +120,7 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
 - Besondere Orte: Flut, abziehendes Lager, Vorhof als Falle: Ideen aus der Recherche zu Südostasien, der Steppe und China.
 
 ## Zuletzt erledigt
-- **v536 (erledigt):** Donjon-Burg (burgarten_t, burgkampf_t, burgtor_t), Alcázar-Graben, Scheinflucht (scheinflucht_t), Wall innen, Republik und Gemahlin (republik_t). Offen: im Jurtenlager hängt manchmal ein Trupp Plänkler (2 von 8 Läufen, schon vor v536, `feldlager_t`)
+- **v537 (erledigt):** Schlachtoberfläche, Schlachtton, Seeschlacht (see_kurs_t), Gemälde Azteken, Donjon-Burg (burgarten_t, burgkampf_t, burgtor_t), Republik und Gemahlin (republik_t). Offen: im Jurtenlager hängt manchmal ein Trupp Plänkler (2 von 8 Läufen, schon vor v536, `feldlager_t`)
 - **GEPLANT, eigenes Projekt nach der Grafikrunde (Moritz 29.12.): Three.js von r128 auf den aktuellen Stand.** Zuerst nur WebGL2, WebGPU erst danach (Safari ab iPadOS 26).
   Nutzen: gepflegter Code, einheitliche Farb- und Lichtberechnung, Weg zu WebGPU; schöner wird das Bild davon allein nicht. Risiken laut Migrationsliste: Farbverwaltung (r152), Lichtstärken (r155),
   klassische Skriptdatei entfällt (r161), Schatten (r182); im Quelltext 57 Nennungen von `ShaderMaterial`, 48 von `onBeforeCompile`. In eigenem Zweig, mit Bildvergleich vorher/nachher, Städte Roms und Limes getrennt.
@@ -130,6 +130,7 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
   2. Reiter werden unterwegs abgefangen: `kampfTick` (015) wertet jeden Feind unter 6 m als Kontakt, auch wenn er nicht das Ziel ist.
   3. Schützen halten gegen Speerträger viel zu lange stand, Drücken dauert allgemein zu lange (Moralwerte MV_* in 014).
   4. Wetter in der Freien Schlacht: normal → Schnee → normal lässt den Schnee liegen (098_freie_schlacht, `freiGel`).
+- **v536 (erledigt):** Schwachstellen Belagerung
 - **v535 (erledigt):** Voelkerwanderung im Reich, erster Teil
 - **v535 (erledigt):** Voelkerwanderung im Reich und Balance
 - **v534 (erledigt):** Voelkerwanderung in der Schlacht, Frankreich und England im Mittelalter (freng_t)
@@ -258,4 +259,4 @@ Offen, nach Wichtigkeit:
 - bautrupps_t hängt vom Zufall ab (schlachtton_t mit v537 behoben).
 - Seeschlacht: Steuerung und Oberfläche mit v537 überarbeitet, Rückmeldung vom iPad abwarten.
 Arbeitsweise (Moritz 31.12.: „wieder super ineffizient“): höchstens zwei Agenten, kleine Schritte, Messreihen nur bei Balance.
-Mit v536 erledigt (31.12. abends): Alcázar-Graben, Scheinflucht mit Wirkung, Stufen am römischen Wall, Republik wählt ihr Oberhaupt, chinesische Gemahlin, Burg mit Donjon für Nord- und Westfrankreich, sonst Kegeldächer (England hat die Ringburg, jetzt auch die Angelsachsen).
+Mit v536 und v537 erledigt (31.12. abends): Alcázar-Graben, Scheinflucht mit Wirkung, Stufen am römischen Wall, Republik wählt ihr Oberhaupt, chinesische Gemahlin, Burg mit Donjon für Nord- und Westfrankreich, sonst Kegeldächer (England hat die Ringburg, jetzt auch die Angelsachsen).

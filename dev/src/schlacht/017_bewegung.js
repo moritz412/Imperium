@@ -362,6 +362,7 @@ function figuren(dt){
       if(wankt(u,i)){_tx-=Math.sin(u.f)*2.4;_tz-=Math.cos(u.f)*2.4;}
       if(BU&&gangAmBoden(u,i)&&!u.wehr)BU.platz(u,BU.v(u));
       if(FLU&&furtZiel(sX[i],sZ[i],_tx,_tz)||WA&&gangAmBoden(u,i)&&wandZiel(sX[i],sZ[i],_tx,_tz,BU?BU.v(u):reit===1||sSide[i]===WA.seite)){_tx=_fx;_tz=_fz;}   // Fluss zwischen Soldat und Platz: über die Furt
+      if(RI&&ENGE_AN)nachzug(u,i);
       if(FWK&&FWK.aktiv)FWK.platz(u,i,FWK.klasse(u));
       const dx=_tx-sX[i],dz=_tz-sZ[i],d=Math.sqrt(dx*dx+dz*dz)+1e-6;
       if(sMov[i]){if(d<.12)sMov[i]=0;else if(d<.6&&u.fern&&!u.engaged&&!u.hasDest&&tritt(i,d,dt))sMov[i]=0;/* kommt nicht näher: stehen bleiben statt auf der Stelle zu treten */}else if(d>(u.fa==='schildkroete'?.16:.45)){sMov[i]=1;sDelay[i]=u.fa==='schildkroete'?0:Math.random()*.4;}

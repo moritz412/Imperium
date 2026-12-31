@@ -298,7 +298,7 @@ function sturmBefehl(i,q){   // Einheit gegen Abschnitt q: Geschütze beschieße
     if(!GER.brauch(u,turm?'tow':fuellt?'fasch':'lad')){if(u.side===0&&!KIS[0])hinweis(fuellt?'Dieser Trupp kann den Graben nicht füllen.':'Alle Sturmleitern sind vergeben.');return false;}}
   else if(!GER.brauch(u,'ram')&&u.gr)GER.lass(u);
   u.wA=q;u.wT=0;u.atkT=-1;u.fBef=-1;u.loesen=false;if(BU&&!q.k)GER.anstellen(u,q);GER.ziel(u);return true;}
-function wandSchaden(q,n){if(q.offen)return;q.hp-=n;if(q.hp<=0){wandOffen(q);mauerLochWeg(q.x);erde(qx(q,-2),H(q.x,qz(q,0))+2,qz(q,-2),26,1.5);staub(qx(q,-3),qz(q,-3),16,3.4,.75);staub(qx(q,2),qz(q,2),12,3,.6);ereignis(q.k?'mauer_sturz':'tor_bruch',q.x,qz(q,0));
+function wandSchaden(q,n){if(q.offen)return;q.hp-=n;if(q.hp<=0){wandOffen(q);mauerLochWeg(q.x);if(!(SBR&&q.k))erde(qx(q,-2),H(q.x,qz(q,0))+2,qz(q,-2),26,1.5);staub(qx(q,-3),qz(q,-3),16,3.4,.75);staub(qx(q,2),qz(q,2),12,3,.6);ereignis(q.k?'mauer_sturz':'tor_bruch',q.x,qz(q,0));
   for(const v of U)if(!gone(v)&&v.state!=='flieht')v.morale=Math.min(v.def.mor,v.morale+(v.side===angr()?6:-5));
   hinweis(q.k?'Die Mauer ist gebrochen!':'Das Tor ist offen!');
   for(const v of U)if(v.wehr===q){for(let s=0;s<PRO;s++){const id=v.occ[s];if(id>=0&&sSt[id]<=S_KAMPF&&Math.random()<.35)sterbeDir(id,0,WA.s,U.find(w=>w.side===angr())||v,1);}wehrAb(v);}for(let i=0;i<NA;i++)if(sSt[i]>=S_STIRBT&&(RI?Math.hypot(sX[i]-q.x,sZ[i]-q.z):Math.abs(sX[i]-q.x))<8.5&&sWY[i]>0)sWY[i]=0;}}

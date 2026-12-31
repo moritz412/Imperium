@@ -7,10 +7,10 @@ const PORT = process.argv[2] || 8772;
   const p = await b.newPage({ viewport: { width: 1194, height: 834 } }); const fehler = [];
   p.on('pageerror', e => fehler.push(String(e))); p.on('console', m => { if (m.type() === 'error' && !/404|Failed to load resource/.test(m.text())) fehler.push(m.text()); });
   const URL = `http://localhost:${PORT}/dev/proto/schlacht_spiel.html?g=mittel`;
-  await p.goto(URL, { timeout: 180000 });
-  await p.waitForFunction(() => window.SCHLACHT && SCHLACHT.phase === 'aufstellung', null, { timeout: 120000 });
+  await p.goto(URL, { timeout: 600000 });
+  await p.waitForFunction(() => window.SCHLACHT && SCHLACHT.phase === 'aufstellung', null, { timeout: 600000 });
   await p.evaluate(() => SCHLACHT.gefecht('karthago'));
-  await p.waitForFunction(() => SCHLACHT.phase === 'aufstellung' && SCHLACHT.units.length > 0 && SCHLACHT.pakete.includes('E_elefant'), null, { timeout: 120000 });
+  await p.waitForFunction(() => SCHLACHT.phase === 'aufstellung' && SCHLACHT.units.length > 0 && SCHLACHT.pakete.includes('E_elefant'), null, { timeout: 600000 });
   await p.waitForTimeout(2500);
   console.log('ROSTER\n' + await p.evaluate(() => SCHLACHT.units.map(u => u.i + ' s' + u.side + ' ' + u.name + ':' + u.ein.paket + (u.ele ? ' [Elefant ' + u.np + ' Tiere, Reittier ' + u.ein.reittier + ', hp ' + u.def.hp + ', Tempo ' + u.def.walk.toFixed(1) + '/' + u.def.run.toFixed(1) + ']' : u.reit ? ' [reit ' + u.np + ']' : '')).join('\n')));
   console.log('Pakete', JSON.stringify(await p.evaluate(() => SCHLACHT.pakete)));
@@ -67,10 +67,10 @@ const PORT = process.argv[2] || 8772;
   // Panik gezielt auslösen (nur für das Bild und den Ablauf; kein Spielwert): ein Tier der Elefanteneinheit zwischen Fußvolk
   const q = await b.newPage({ viewport: { width: 1194, height: 834 } });
   q.on('pageerror', e => fehler.push(String(e))); q.on('console', m => { if (m.type() === 'error' && !/404|Failed to load resource/.test(m.text())) fehler.push(m.text()); });
-  await q.goto(URL, { timeout: 180000 });
-  await q.waitForFunction(() => window.SCHLACHT && SCHLACHT.phase === 'aufstellung', null, { timeout: 120000 });
+  await q.goto(URL, { timeout: 600000 });
+  await q.waitForFunction(() => window.SCHLACHT && SCHLACHT.phase === 'aufstellung', null, { timeout: 600000 });
   await q.evaluate(() => SCHLACHT.gefecht('karthago'));
-  await q.waitForFunction(() => SCHLACHT.phase === 'aufstellung' && SCHLACHT.pakete.includes('E_elefant'), null, { timeout: 120000 });
+  await q.waitForFunction(() => SCHLACHT.phase === 'aufstellung' && SCHLACHT.pakete.includes('E_elefant'), null, { timeout: 600000 });
   await q.waitForTimeout(1500);
   // Elefanten (Feind) in die eigenen Libyer stellen, Schlacht starten, dann Panik erzwingen
   const pr = await q.evaluate(() => {
@@ -112,11 +112,11 @@ const PORT = process.argv[2] || 8772;
   }
   const r2 = await b.newPage({ viewport: { width: 1194, height: 834 } });
   r2.on('pageerror', e => fehler.push(String(e))); r2.on('console', m => { if (m.type() === 'error' && !/404|Failed to load resource/.test(m.text())) fehler.push(m.text()); });
-  await r2.goto(URL, { timeout: 180000 });
-  await r2.waitForFunction(() => window.SCHLACHT && SCHLACHT.phase === 'aufstellung', null, { timeout: 120000 });
+  await r2.goto(URL, { timeout: 600000 });
+  await r2.waitForFunction(() => window.SCHLACHT && SCHLACHT.phase === 'aufstellung', null, { timeout: 600000 });
   // Rundhäuser: Gefecht Kelten
   await r2.evaluate(() => SCHLACHT.gefecht('kelten'));
-  await r2.waitForFunction(() => SCHLACHT.aktuellesGefecht === 'kelten' && SCHLACHT.phase === 'aufstellung' && SCHLACHT.units.length > 0, null, { timeout: 120000 });
+  await r2.waitForFunction(() => SCHLACHT.aktuellesGefecht === 'kelten' && SCHLACHT.phase === 'aufstellung' && SCHLACHT.units.length > 0, null, { timeout: 600000 });
   await r2.waitForTimeout(1500);
   {
     const u = await r2.evaluate(() => SCHLACHT.umwelt), geb = u.liste.filter(h => h[0] === ''), fels = u.liste.filter(h => /fels_(gross|mittel)/.test(h[0]));

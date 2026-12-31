@@ -2,7 +2,7 @@
    Burg in der Schlacht, Teil 2: Höfe nacheinander, Führung des Computers, Finale am Bergfried (27.12.2026). Regeln und Zahlen: dev/docs/regeln_belagerung.md B und C
    ==================================================================================================== */
 if(BU){(()=>{
-  const T_HOF=15,MAX=2,TURM_R=42,TURM_T=4,MUT=.4,T_FEUER=20,T_STURM=30,n=BU.n,att=1-WA.seite,vert=WA.seite,V0=GEL.mauer.schaden||0;
+  const GRABEN_D=24,ERGEBEN=30,T_HOF=15,MAX=2,TURM_R=42,TURM_T=4,MUT=.4,T_FEUER=20,T_STURM=30,n=BU.n,att=1-WA.seite,vert=WA.seite,V0=GEL.mauer.schaden||0;
   const FU=BU.P.fuehrung,NAME=FU?FU.name:n===3?['Zwinger','Vorburg','Kernburg']:['Kernburg'],DEN=FU?FU.den:n===3?['den Zwinger','die Vorburg','die Kernburg']:['die Kernburg'],NOM=FU?FU.nom:n===3?['Der Zwinger','Die Vorburg','Die Kernburg']:['Die Kernburg'];
   const TN=FU?FU.turm:{n:'Bergfried',kurz:'Bergfried',im:'im Bergfried',der:'Der Bergfried',den:'den Turm'};
   const {TO,ST}=BU.WERTE,w=(x,z)=>BU.toW(x,z),bf=BU.P.tuerme.find(t=>t.id==='bergfried');
@@ -27,11 +27,10 @@ if(BU){(()=>{
       if(r.verst)p=Whint[n-1];else if(r.tag==='gen'||r.werte.reit||r.werte.art||r.werte.ele)p=[Whint[n-1][0]+(i%2?5:-5)*0,Whint[n-1][1]];else if(fern){const k=Math.min(n-1,1);p=Wmit[k];f++;}else{const k=Math.min(n-1,i>>1),j=i-k*2;p=j<2?Wpost[k][j]:Whint[n-1];i++;}
       r.x=p[0];r.z=p[1];}
     for(const r of ROSTER){if(r.s===vert||r.verst||r.wandOk)continue;r.wandOk=1;const b=BU.toB(r.x,r.z),mx=BU.P.sporn(BU.GX+80)-12,bz=Math.max(-mx,Math.min(mx,b[1])),tief=Math.max(0,Math.min(84,b[0]-BU.GX)-40),x=Math.min(BU.GX+170,SW.linie(bz)+(r.werte.fern&&!r.werte.art?7:12)+tief*.5),q=w(x,bz);r.x=q[0];r.z=q[1];}};   // hinter der Schussweite der Burg
-  BU.aufMauer=()=>{S.n0=0;for(const u of U)if(u.side===vert)S.n0+=u.np;const F=U.filter(u=>u.fern&&wehrGeht(u)&&!u.ank);
-    /* Am Alcázar und an der Donjon-Burg ist der Weg vom inneren Hof zum Graben zu weit: Der erste Schützentrupp steht von Anfang an auf der Mauer darüber (31.12.) */
-    const gr=BU.P.kniff&&BU.P.kniff.art!=='kreuz'&&BRE&&BRE.gr.find(g=>g.k===0),wache=()=>{const d=q=>Math.hypot(q.x-gr.q.x,q.z-gr.q.z);return WA.L.filter(q=>q.wehr&&!q.nurBr&&q.ring===0&&d(q)<24&&wehrFrei(q,F[0])).sort((a,b)=>d(a)-d(b))[0];};
-    for(const u of F){const q=gr&&u===F[0]&&wache()||mauerFuer(u);if(q)wehrAuf(u,q,true);}
-    SW.neu();for(const u of U)if(u.side===vert&&u.wehr==null){const k=Wpost.findIndex(L=>L.some(p=>Math.hypot(p[0]-u.cx,p[1]-u.cz)<1));u.hofZ=k<0?n-1:k;}};
+  BU.aufMauer=()=>{S.n0=0;for(const u of U)if(u.side===vert)S.n0+=u.np;const F=U.filter(u=>u.fern&&wehrGeht(u)&&!u.ank);for(const u of F){const q=mauerFuer(u);if(q)wehrAuf(u,q,true);}postenGraben(F);SW.neu();for(const u of U)if(u.side===vert&&u.wehr==null){const k=Wpost.findIndex(L=>L.some(p=>Math.hypot(p[0]-u.cx,p[1]-u.cz)<1));u.hofZ=k<0?n-1:k;}};
+  /* Liegt ein Graben vor der Mauer, sieht die Burg die Faschinen: ein Schützentrupp steht von Anfang an darüber (31.12.: seit jeder Mann einzeln über die Leiter steigt, kam er sonst erst, wenn der Graben halb voll war) */
+  const postenGraben=F=>{const g=BRE&&BRE.gr[0];if(!g||!F.length)return;const d=q=>Math.hypot(q.x-g.q.x,q.z-g.q.z),nah_=u=>u.wehr&&d(u.wehr)<GRABEN_D;const u=F.find(nah_)||F[0];
+    if(!nah_(u)){const q=WA.L.filter(q=>q.wehr&&!q.nurBr&&q.ring>=S.hof&&d(q)<GRABEN_D&&wehrFrei(q,u)).sort((a,b)=>d(a)-d(b))[0];if(!q)return;wehrAuf(u,q,true);}u.umz=g;};
   const mauerFuer=u=>{const r0=Math.min(n-1,n===1||BU.P.kniff&&BU.P.kniff.art==='kreuz'?S.hof:S.hof+1);return WA.L.filter(q=>q.wehr&&!q.nurBr&&q.ring>=r0&&wehrFrei(q,u)).sort((a,b)=>(a.ring-b.ring)*3+b.wert-a.wert)[0]||null;};
   BU.aufWehr=(q,u)=>q.wehr&&!q.nurBr&&q.ring>=S.hof;
   /* ---- Kniff der Bauweise ---- */
@@ -48,6 +47,7 @@ if(BU){(()=>{
     marke();if(PK.fertig)return;
     if(S.fin){finTick(dt);return;}
     {const t=tor(S.hof);if(t.hp!==S.torHp){S.torHp=t.hp;stillT=0;WA.kT=0;}}   // wer das Tor rammt, gibt nicht auf (31.12.: der Computer brach den Sturm sonst nach drei Minuten ohne Gefallene ab)
+    for(const u of U){if(u.side!==vert||u.state!=='flieht'||!zoneU(u)){u.abgT=0;continue;}if((u.abgT=(u.abgT||0)+dt)>ERGEBEN)ergeben(u);}
     const k=S.hof,A=imHof(att,k),D=imHof(vert,k);S.a=PK.a=A.length;S.d=PK.d=D.length;
     if(k===n-1){for(const u of D)if(u.morale<u.def.mor)u.morale=Math.min(u.def.mor,u.morale+MUT*dt);   // Bergfried: Mut und Pfeile, solange der Kernhof umkämpft ist
       if(A.length&&(S.turmZ-=dt)<=0){S.turmZ=TURM_T;const u0=U.find(u=>u.side===vert&&aktiv(u));let b=null,bd=TURM_R;for(const v of A){const d=Math.hypot(v.mx-TW.x,v.mz-TW.q.z);if(d<bd){bd=d;b=v;}}if(u0&&b){const q0=gHead[0];turmSchuss(TW,ECHT_FERN.pfeil,u0,b);gS[q0]=vert;}}}
@@ -57,6 +57,9 @@ if(BU){(()=>{
     if(k>0&&!S.fin){const a=imHof(att,k-1).length,d=imHof(vert,k-1).length;if(d&&!a){S.zur+=dt;if(S.zur>=T_HOF){S.zur=0;S.uhr=0;S.hof=BU.front=k-1;BU.neuNetz();ereignis('horn',PK.x,PK.z);mut(vert);hinweis(vert===0?NAME[k-1]+' zurückerobert!':'Der Feind hat '+DEN[k-1]+' zurückgeholt.');}}else S.zur=0;}
     PK.uhr=S.uhr;PK.besetzt=S.uhr>0;marke();
   };
+  /* Wer in der Burg flieht, kommt nicht hinaus: nach einer Weile legt er die Waffen nieder (31.12.: drei Flüchtende in einer Ecke hielten eine Schlacht offen, die Angreifer standen ewig „im Kampf“) */
+  const raus=(u,k)=>{u.gefangen=(u.gefangen||0)+k;u.wehr=null;u.strength=0;for(let q=0;q<PRO;q++){const id=u.i*PRO+q;if(sSt[id]<=S_FLIEH)sSt[id]=S_WEG;}u.occ.fill(-1);u.state='geflohen';u.engaged=false;u.atkT=-1;u.hasDest=false;};
+  const ergeben=u=>{raus(u,u.strength);if(att===0)hinweis(u.name+' legen die Waffen nieder.');};
   const mut=s=>{for(const u of U){if(!aktiv(u))continue;if(u.side===s)u.morale=Math.min(u.def.mor,u.morale+3);else u.morale-=3;}};
   function genommen(k){S.uhr=0;S.zur=0;stillT=0;WA.kT=0;zaehler.orte=(zaehler.orte||0)+1;ereignis('horn',PK.x,PK.z);mut(att);
     if(k===n-1){finale();return;}
@@ -113,9 +116,10 @@ if(BU){(()=>{
   /* ---- Befehle: nur der nächste Ring, höchstens zwei Einheiten je Hof ---- */
   BU.darf=(u,q)=>{if(q.wehr)return false;if(q.ring===S.hof)return true;if(u.side===0&&!KIS[0])hinweis(q.ring>S.hof?'Erst '+DEN[S.hof]+' nehmen.':'Dieser Ring ist schon gefallen.');return false;};
   BU.voll=(u,x,z)=>{const k=BU.zone(x,z);if(!k||k-1!==S.hof||phase!=='schlacht')return false;return U.filter(v=>v!==u&&v.side===u.side&&boden_(v)&&(zoneU(v)===k||v.hasDest&&BU.zone(v.destX,v.destZ)===k)).length>=MAX;};
-  const warte=(k,j)=>{if(k>0&&j<2){const p=FU?FU.warte[k][j]:k===1?[[44,14],[30,24]][j]:[[22,-6],[24,6]][j];return w(p[0],p[1]);}const j2=k>0?j-2:j,r=j2/3|0,bz=(j2%3-1)*18+BU.P.bruecke.nach[2];return w(SW.linie(bz)+8+r*13,bz);};
+  const warte=(k,j)=>{if(k>0&&j<2){const p=FU?FU.warte[k][j]:k===1?[[44,14],[30,24]][j]:[[22,-6],[24,6]][j];return w(p[0],p[1]);}const j2=k>0?j-2:j,r=j2/3|0,bz=(j2%3-1)*18+BU.P.bruecke.nach[2];return w(k>0?Math.min(SW.linie(bz)+8,BU.GX+45)+r*12:SW.linie(bz)+8+r*13,bz);};   // ist der erste Ring genommen, rücken die Wartenden an die Mauer heran (31.12.: sie standen 160 m weit weg, jede Ablösung brauchte eine Minute)
   BU.wartePlatz=u=>{const A=U.filter(v=>v.side===att&&boden_(v)&&nah(v)&&v!==u&&zoneU(v)!==S.hof+1);return warte(S.hof,A.length);};
   /* ---- Führung des Computers ---- */
+  const fern_=(u,p)=>S.hof>0&&Math.hypot(u.cx-p[0],u.cz-p[1])>30;   // weite Wege zur Ablösung im Laufschritt
   BU.ki=u=>{
     if(gone(u)||u.state==='flieht')return true;if(S.fin){if(!u.engaged)halt(u);return true;}
     const k=S.hof,z=zoneU(u);
@@ -129,10 +133,10 @@ if(BU){(()=>{
       const rang=v=>(zoneU(v)===k+1?-1000:0)+(v.engaged?-500:0)+(v.hofA===k?-200:0)+(v.strength<=v.np*.15?3000:0)+Math.hypot(v.mx-T.x,v.mz-T.z)+v.i*.01;
       let R=L.slice().sort((a,b)=>rang(a)-rang(b)),i=R.indexOf(u);
       if(auf){if(i<MAX){u.hofA=k;if(u.wA)u.wA=null;let e=null,ed=1e9;for(const v of U){if(v.side===att||!boden_(v)||zoneU(v)!==k+1)continue;const d=Math.hypot(v.mx-u.cx,v.mz-u.cz)+(M.some(q=>q!==u&&q.atkT===v.i)?9:0);if(d<ed){ed=d;e=v;}}
-          if(e){if(u.atkT!==e.i)auftrag(u,e.i,z===k+1||ed<30);}else{const p=i?Wmit[k]:Wpost[k][0];ziel(u,p[0],p[1],false,4);}return true;}
+          if(e){if(u.atkT!==e.i)auftrag(u,e.i,z===k+1||ed<30);}else{const p=i?Wmit[k]:Wpost[k][0];ziel(u,p[0],p[1],fern_(u,p),4);}return true;}
         {let e=null,ed=48;for(const v of U){if(v.side===att||!boden_(v)||zoneU(v)>k)continue;const d=Math.hypot(v.mx-u.cx,v.mz-u.cz);if(d<ed){ed=d;e=v;}}if(e){if(u.wA)u.wA=null;if(u.atkT!==e.i)auftrag(u,e.i,true);return true;}}   // wer herausfällt, bekommt es mit allen zu tun
         if(!T.offen&&(u.wA===T||!M.some(v=>v.wA===T)&&i===MAX)){if(u.wA!==T)sturmBefehl(u.i,T);return true;}
-        const p=warte(k,i-MAX);if(u.wA)u.wA=null;ziel(u,p[0],p[1],false,4);return true;}
+        const p=warte(k,i-MAX);if(u.wA)u.wA=null;ziel(u,p[0],p[1],fern_(u,p),4);return true;}
       const amT=M.find(v=>v.wA===T),amQ=Q&&M.find(v=>v.wA===Q);
       if(u.wA&&u.wA.ring===k){if(!u.hasDest&&!u.wQ){const g=u.wA.graben;BU.lok(u.wA,u.cx,u.cz);if(Math.abs(BU.bl)>(g&&!g.voll?15:4)||BU.bd<(g&&!g.voll?-(g.kante+u.rz+7):-9.5)||BU.bd>0)sturmBefehl(u.i,u.wA);}return true;}
       R=R.filter(v=>!v.wA);i=R.indexOf(u);

@@ -27,10 +27,9 @@ const PORT = process.argv[2] || 8772;
   const ids = await p.evaluate(() => SCHLACHT.gefechte);
   const erg = {};
   for (const id of ids) {
-    if (id !== 'karthago') {
-      await p.evaluate(g => SCHLACHT.gefecht(g), id);
-      await p.waitForFunction(g => SCHLACHT.phase === 'aufstellung' && SCHLACHT.aktuellesGefecht === g, id, { timeout: 180000 });
-    }
+    /* jedes Gefecht neu laden (31.12.: die Reihenfolge der Gefechte hatte sich geändert, „karthago“ stand nicht mehr zuerst und wurde nie geladen) */
+    await p.evaluate(g => SCHLACHT.gefecht(g), id);
+    await p.waitForFunction(g => SCHLACHT.phase === 'aufstellung' && SCHLACHT.aktuellesGefecht === g, id, { timeout: 180000 });
     await p.waitForTimeout(800);
     await p.screenshot({ path: `shot/e1_auf_${id}.png` });
     if (id === 'karthago') {
