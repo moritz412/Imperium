@@ -8,9 +8,10 @@ Gerät: iPad Pro 11" 2. Gen (2020), Safari 27.2. Ziel von Moritz: „läuft ohne
 
 | Szene | vorher (v512) | jetzt |
 | --- | --- | --- |
-| Epoche 1 | 387 | 282 |
-| Epoche 5 | 435 | 323 |
-| Epoche 3 | 493 | 358 |
+| Epoche 1 | 387 | 270 |
+| Epoche 5 | 435 | 318 |
+| Epoche 3 | 493 | 353 |
+| Sturm auf eine Stadt | 449 | 337 |
 | Karte Epoche 1 / 5 | 286 / 372 | 282 / 368 |
 
 Die Karte ist damit der größte Verbraucher. 137 MB davon sind das vierfach geglättete Ziel in voller Schärfe.
@@ -32,7 +33,7 @@ Die Karte ist damit der größte Verbraucher. 137 MB davon sind das vierfach geg
 
 ## Kein Umschalten mitten im Kampf
 
-Früher fiel das Nachbild bei wenigen Bildern je Sekunde stufenweise weg. Die letzte Stufe wechselte den Lichtweg und übersetzte alle Programme neu, mit Stillstand und sichtbar anderem Licht.
+Früher fiel das Nachbild bei wenigen Bildern je Sekunde stufenweise weg. Die letzte Stufe wechselte den Lichtweg und übersetzte alle Programme neu. Gemessen (`dev/tests/umschalt_mess.js`): 29 Programme, das erste Bild danach brauchte 4,5 statt 3,0 s (Software), das Licht sprang sichtbar. Jetzt 0 Programme und 0 neue Ziele auf allen Stufen, Bildunterschied im Mittel unter 1 von 255 statt bis 21.
 
 - iPad und Handy: Raumverschattung und Strahlen blenden nur noch aus. Kein neues Ziel, kein neues Programm.
 - iPad: Die Schärfe ändert sich im Kampf nicht.
