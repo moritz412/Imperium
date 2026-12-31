@@ -1,0 +1,11 @@
+ABBRUCH page.evaluate: TypeError: Cannot read properties of undefined (reading 'lad')
+    at http://localhost:8772/imperium.html?eschlacht=1:43950:124
+    at Array.map (<anonymous>)
+    at sgKarten (http://localhost:8772/imperium.html?eschlacht=1:43950:77)
+    at sgKarten (http://localhost:8772/imperium.html?eschlacht=1:45868:52)
+    at sgKarten (http://localhost:8772/imperium.html?eschlacht=1:45997:52)
+    at eval (eval at evaluate (:290:30), <anonymous>:4:83)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /home/runner/work/Imperium/Imperium/dev/tests/ring_t.js:20:16
+ENDE 1 nach 65 s
