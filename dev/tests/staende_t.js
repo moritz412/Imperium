@@ -37,6 +37,24 @@ const BD = process.argv[2] || null; let ok = 0, n = 0; const t = (a, b, c) => { 
   t([1, 3, 6].every(i => r.verlauf[i - 1].karten === 1) && [2, 4, 5].every(i => !r.verlauf[i - 1].karten), 'Höchstens eine Karte, nur bei Neuem', r.verlauf.map(v => v.karte || '-').join(' | '));
   t(r.echt, 'Echte Runden laufen');
 
+  // ---- 31.12.: Adel ohne Ansprüche, Abhilfe im Satz, zweiter Weg für Werkzeug ----
+  const w = await p.evaluate(() => {
+    newGame('rom'); S.turn = 6; loadGame(S); closeModal(); document.querySelector('#start').hidden = true; const pi = window.__pi = capitalOf('rom'), P = S.prov[pi], F = S.fac.rom, o = {}; F.gold = 3000;
+    P.lvl = 3; P.sh = { c: .38, n: .07 }; P.sup = { c: 1, n: 0, k: 1, s: .95, by: { food: 1 } }; P.zs = null; for (let i = 0; i < 4; i++) zsRunde(); o.stadt = [P.zs.a, orderParts(pi).some(q => / unzufrieden/.test(q[0]))];
+    P.lvl = 4; for (let i = 0; i < 4; i++) zsRunde(); o.gross = [P.zs.a, orderParts(pi).some(q => / unzufrieden/.test(q[0]))]; P.zs = null; P.sh = { c: .38, n: 0 };
+    const satz = () => stadtProblem(pi); addMod('rom', 'order', -20, 6, 'Thronfolgekrise'); o.krise = satz(); P.fest = S.turn + 3; P.festCd = S.turn + 8; o.krise2 = satz(); P.fest = 0; P.festCd = S.turn + 5; F.gold = 0; F.taxRate = 'low'; S.armies.forEach(a => { if (a.f === 'rom') a.p = pi; }); o.nichts = satz(); S.mods = []; P.festCd = 0; F.gold = 3000; F.taxRate = 'normal';
+    const reg = PROV_DEF[pi].reg, j = landEig(reg).find(i => i !== pi) ?? provsOf('rom').find(i => i !== pi), Q = S.prov[j]; S.land = null; F.store = {}; if (F.eco) F.eco.prod = {}; P.vo = { handwerk: { w: 'gueter', s: 2, e: ep() } }; const wz = () => vqBraucht(pi, 'handwerk', 2, 'gueter').find(b => b.t === 'Werkzeug');
+    (F.hort = F.hort || {})[j] = 1; F.hort[pi] = 1; Q.vo = { handwerk: { w: 'gueter', s: 2, e: ep() } }; o.wz0 = wz(); Q.vo = { handwerk: { w: 'waffen', s: 2, e: ep() } }; o.wz1 = wz(); o.selbst = vqWaffenstadt(j); return o;
+  });
+  t(w.stadt[0] === 0 && !w.stadt[1], 'Gut versorgte Stadt: kein unzufriedener Adel ohne Ansprüche', w.stadt.join(' ')); t(w.gross[0] === 4 && w.gross[1], 'Großstadt: Adel verlangt weiter seine Waren', w.gross.join(' '));
+  t(/noch 6 Runden/.test(w.krise.t) && w.krise.z === 'mehr' && w.krise2.z && w.krise2.z !== 'mehr', 'Satz nennt Dauer und ein mögliches Mittel, nach dem Fest ein anderes', [w.krise.t, w.krise.l, w.krise2.l].join(' | ')); t(/geht wieder in/.test(w.nichts.l) && !w.nichts.z, 'Geht gerade nichts, sagt er, wann wieder', w.nichts.l);
+  t(!w.wz0.ok && w.wz1.ok && !w.selbst && (/Waffen ausrichten/.test(w.wz0.weg) || /Umland/.test(w.wz0.weg)), 'Eine andere Waffenstadt deckt Werkzeug, sich selbst nicht', w.wz0.weg);
+  for (const [z, k] of [['stk:geist', 'stsz'], ['ware:tuch', 'wrsz'], ['gov:it_mitte', 'gvsz'], ['land:it_mitte', 'rgsz'], ['steuer', 'wsz'], ['hof:kir', 'hz-kir'], ['mehr', 'mrsz']]) {
+    const da = await p.evaluate(([z]) => { szStadt(__pi); const q = document.querySelector('#szene .stpr'); q.outerHTML = stzSatz({ t: 'T', l: 'L', z, c: 1 }, '#fff'); document.querySelector('#szene [data-stw]').click(); return 1; }, [z]); await p.waitForTimeout(500);
+    const kl = await p.evaluate(() => SZ.auf ? SZ.el.className : ''); t(da && kl.includes(k), `Satz führt hin: ${z}`, kl);
+  }
+  await p.evaluate(() => { SZ.weg(); closeModal(); });
+
   // ---- Alle Völker und Zeitalter: Namen, Bilder, Bau ----
   await p.evaluate(async () => { for (const k of ['pk_fb', 'pk_fk0', 'pk_fk1', 'pk_fk2', 'pk_fk3']) await X3.lad(k); await loadWorlds(); });
   const alle = {};

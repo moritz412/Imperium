@@ -30,7 +30,7 @@ async function aufbau([e,volk,saat,schub]){
     let best='boden';const rang=['boden','technik','platz','rohstoff','gold','geht'],setz=v=>{if(rang.indexOf(v)>rang.indexOf(best))best=v;};
     for(const g of N.g)for(const k of macher(g)){const B=BUILDINGS[k];if(B.ep!=null&&B.ep>ep()){setz('technik');continue;}for(const o of own){if((S.prov[o].b[k]||0)>=3)continue;if(rolleGeht(f,o,k,(S.prov[o].b[k]||0)+1)){continue;}
         const r=roh(k);if(r.length&&r.some(g2=>!((F.store||{})[g2]>=1)&&!(F.eco&&F.eco.prod[g2]>0))){setz('rohstoff');continue;}
-        if(vtAn(o)){const c=vtSchritt(o,'handwerk','gueter');if(!c.fertig&&!c.why){setz('geht');}else if(/Gold/.test(c.why||''))setz('gold');else setz('platz');}
+        if(vtAn(o)){const A=vqVon(o).handwerk;for(const w of A&&A.w?[A.w]:['gueter','waffen']){if(!vqPlan(o,'handwerk',w,3).some(x=>x[0]===k&&x[1]>(S.prov[o].b[k]||0)))continue;const c=vtSchritt(o,'handwerk',w);if(!c.fertig&&!c.why)setz('geht');else setz(/Gold/.test(c.why||'')?'gold':'platz');}}
         else{const c=canBuild(f,o,k);setz(c.ok?'geht':/Gold/.test(c.why)?'gold':'platz');}}}
     R.bau=best;return R;};
   // --- Handgriffe, zugleich die einzelnen Gegenmittel ---
@@ -66,7 +66,10 @@ async function aufbau([e,volk,saat,schub]){
     for(const reg of landRegs()){if(!umland(reg).length)continue;const X=landVon(reg);if(X&&X.bau)continue;let P=null;if(!X){const L=landEig(reg),m=L.reduce((s,i)=>s+provOrder(i),0)/L.length,fo=F.eco?F.eco.foodR:1;
         const a=weise==='geld'?'handel':m<2?'kult':fo<.9?'korn':Object.keys(LAND).filter(a=>a!=='grenz').map(a=>[a,landGrund(reg,a)[0]]).sort((x,y)=>y[1]-x[1])[0][0];P=landPlan(reg,a,1);if(!P.L.length&&!P.mod.length)continue;}else P=landAngebot(reg);if(P&&puffer()>=P.gold-landKasse(reg)&&landStart(reg,P))kosten('umland');}
     // Hauptorte: Viertel
+    // Fehlt Vierteln Werkzeug, Waffen oder Pulver ohne Aussicht auf Handel: die letzte Stadt der Liste richtet ihr Handwerk auf Waffen (nur kümmern)
+    let schmiede=null;if(weise==='kuemmern'){const HO=own.filter(vtAn),not=HO.some(pi=>{const A=vqVon(pi);return Object.keys(A).some(q=>(A[q].m||0)>=3&&vqBraucht(pi,q,A[q].s,A[q].w).some(b=>!b.ok&&/Werkzeug|Waffen|pulver/.test(b.t)));});if(not&&HO.length>1&&!HO.some(pi=>{const x=vqVon(pi).handwerk;return x&&x.w==='waffen';})){schmiede=HO.filter(pi=>!isCapProv(pi)&&!S.prov[pi].vb).sort((a,b)=>lvlOf(b)-lvlOf(a))[0];}}
     for(const pi of own){if(!vtAn(pi))continue;const P=S.prov[pi];if(P.vb||siegeAt(pi))continue;const A=vqVon(pi),o=provOrder(pi);let q=[];
+      if(pi===schmiede){const c=vtSchritt(pi,'handwerk','waffen');if(!c.why&&!c.fertig&&puffer()>=c.gold&&vtStart(pi,'handwerk','waffen')){kosten('waffenstadt');continue;}}
       if(weise==='geld')q=[['markt','fern'],['handwerk','gueter']];
       else{for(const k of VQ_O)if(A[k]&&A[k].e<ep()&&(A[k].a||0)>=5)q.push([k,A[k].w]);if(o<2)q.push(['geist','glaube']);if(P.sup&&(P.sup.c<.6||lvlOf(pi)>=4&&P.sup.n<.6))q.push(['handwerk','gueter']);if(o<2)q.push(['markt','volk']);
         q.push(...[['handwerk','gueter'],['geist','glaube'],['markt',A.markt&&A.markt.w||'fern'],['heer','fuss']].sort((a,b)=>(A[a[0]]?A[a[0]].s:0)-(A[b[0]]?A[b[0]].s:0)));}
@@ -81,7 +84,7 @@ async function aufbau([e,volk,saat,schub]){
       let a=S.armies.find(a=>a.f===f&&!a.boat&&a.units.length);if(!a)a=createArmy(f,[...own][0],['spear','sword'],0);S.armies=S.armies.filter(x=>x.p!==ti||x.f===f);try{captureBySiege(a,ti);S.capQ=[];}catch(e){W.err.push('Schub '+e.message);}W.eig[ti]=W.r;W.ab.push({r:W.r,ort:PROV_DEF[ti].id,von});}W.frieden();};
   W.messe=()=>{const f=me(),F=S.fac[f],own=provsOf(f);if(!F.alive||!own.length)return null;const e=ep(),I=income(f),X={r:W.r,ep:e,n:own.length,gold:Math.round(F.gold),tax:Math.round(I.tax),net:Math.round(I.net),upk:Math.round(I.upk),fo:Math.round(researchRate(f)*10)/10,satz:F.taxRate,handel:tradeCount(f),plaetze:tradeSlots(f),o:{},ein:{},st:0,stm:0,bed:0,bedn:0,lv:[0,0,0,0,0,0]};
     for(const pi of own){const P=S.prov[pi],t=typ(pi),L=orderParts(pi),o=Math.round(L.reduce((s,p)=>s+p[1],0)*10)/10,l=lvlOf(pi);X.lv[l]++;const a=X.o[t]||(X.o[t]=[0,0,0,0]);a[0]++;a[1]+=o;if(o<0)a[2]++;if(o<=-4)a[3]++;X.ein[t]=(X.ein[t]||0)+provIncome(pi);
-      if(vtAn(pi)){const V=vqVon(pi);X.st+=vqStufen(V);X.stm+=VQ_CAP[l];for(const q in V){const k=q+(V[q].s>1?' II+ '+V[q].w:' I'),z=W.vm[k]||(W.vm[k]=[0,0,{}]);z[0]++;if((V[q].m||0)>=vqNot(pi))z[1]++;for(const b of vqBraucht(pi,q,V[q].s,V[q].w))if(!b.ok)z[2][b.t]=(z[2][b.t]||0)+1;}}
+      if(vtAn(pi)){const V=vqVon(pi);X.st+=vqStufen(V);X.stm+=VQ_CAP[l];for(const q in V){const k=q+(V[q].s>1?' II+ '+V[q].w:' I'),z=W.vm[k]||(W.vm[k]=[0,0,{}]);z[0]++;if((V[q].m||0)>=vqNot(pi))z[1]++;for(const b of vqBraucht(pi,q,V[q].s,V[q].w))if(!b.ok){z[2][b.t]=(z[2][b.t]||0)+1;if(b.g&&W.r%5===0){const g=W.grund({id:'v',g:b.g},pi),k='V '+b.t;for(const w in g){const kk=k+'|'+(w==='bau'?'bau '+g[w]:w);W.weg[kk]=(W.weg[kk]||0)+1;}W.weg[k+'|n']=(W.weg[k+'|n']||0)+1;if(umland(PROV_DEF[pi].reg).length&&/Umland/.test(b.weg))W.weg[k+'|umland']=(W.weg[k+'|umland']||0)+1;else if(!g.partner&&!g.handel&&g.bau!=='geht'&&g.bau!=='gold')W.weg[k+'|keiner']=(W.weg[k+'|keiner']||0)+1;}}}}
       {const z=W.adel[l]||(W.adel[l]=[0,0,0]);z[0]++;if(L.some(p=>p[0]===tierName(2)+' unzufrieden'))z[1]++;if(L.some(p=>p[0]===tierName(1)+' unzufrieden'))z[2]++;}
       for(const[n,v]of L){if(v>=0)continue;const k=norm(n),q=W.teil[k]||(W.teil[k]=[0,0]);q[0]++;q[1]+=v;}W.stx++;
       if(o<0){const b=L.filter(p=>p[1]<0&&!/^Gewöhnung/.test(p[0])).sort((x,y)=>x[1]-y[1])[0];if(b){const k=norm(b[0]);W.top[k]=(W.top[k]||0)+1;}}
