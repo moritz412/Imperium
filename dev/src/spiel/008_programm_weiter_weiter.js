@@ -213,6 +213,7 @@ PKREG.pk_n2=(
 // v524 (30.12.): Belagerung: naechtlicher Ausfall der Besatzung mit Schlacht im Lager, Mauern unterminieren und Gegenmine, Reisigdamm vor dem Tor
 // v525 (30.12.): Wirtschaft: Adel stellt erst in Grossstaedten Ansprueche, Waffenstadt versorgt das ganze Reich mit Werkzeug und Pulver, Stadtseite nennt ein Mittel das wirklich hilft
 // v526 (30.12.): Ladeschirm: schwarz mit goldenem Schriftzug und gluehender Muenze
+// v527 (30.12.): Stadtseite sagt wo der Aufstieg kommt und warum er noch nicht geht, grosse Staedte der Antike beginnen als Stadt, neue Stadtansichten und Kinderportraets
 const KU_LISTE={korea:'conq:amn denker:amn erbstreit:amn ernte:amn feldherr:amn feuer:amn gelehrte:amn haendler:amn heirat:amn krank:amn lost:amn revolt:amn seuche:amn soeldner:amn thron:amn triumph:amn ueberfall:amn unrest:amn',
   sea:'conq:amn denker:amn erbstreit:amn ernte:amn feldherr:amn feuer:amn gelehrte:amn haendler:amn heirat:amn krank:amn lost:amn revolt:amn seuche:amn soeldner:amn thron:amn triumph:amn ueberfall:amn unrest:amn',
   na:'conq:amn denker:amn erbstreit:amn ernte:amn feldherr:amn feuer:amn gelehrte:amn haendler:amn heirat:mn krank:mn lost:amn revolt:amn seuche:amn soeldner:amn thron:amn triumph:amn ueberfall:amn unrest:amn',
