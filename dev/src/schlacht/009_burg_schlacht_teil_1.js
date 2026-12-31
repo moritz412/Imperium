@@ -27,7 +27,7 @@ const BU=GEL&&GEL.burg&&!GEL.hinterhalt?(()=>{
   const kante=P.rampen.filter(r=>r.mauer);
   for(let j=0;j<HG_;j++)for(let i=0;i<W;i++){const x=KA[0]+(i+.5)*D,z=KA[2]+(j+.5)*D,q=j*W+i,zo=zoneB(x,z);ZO[q]=zo;let v=zo>0?1:0;
     if(x>GX+6.8&&Math.abs(z)<P.sporn(x)-1.5)v=1;
-    if(!v)for(const r of P.rampen){const[t,l,L]=st2(x,z,r.von,r.nach);if(t>-.6&&t<L+.6&&Math.abs(l)<r.breite/2-.3)v=1;}
+    if(!v)for(const r of P.rampen){if(r.damm)continue;const[t,l,L]=st2(x,z,r.von,r.nach);if(t>-.6&&t<L+.6&&Math.abs(l)<r.breite/2-.3)v=1;}
     if(!v){const t=aufBr(x,z,br.breite>5?br.breite/2-.3:1.95);if(t!=null)v=1;}
     if(v)for(const rg of P.ringe){for(const m of rg.mauern){const[t,l,L]=st2(x,z,m.von,m.nach);if(t>-m.dicke/2&&t<L+m.dicke/2&&Math.abs(l)<m.dicke/2+.3){v=0;break;}}if(!v)break;}
     if(v)for(const t of P.tuerme)if(t.form==='rund'?Math.hypot(x-t.x,z-t.z)<t.r+.35:Math.abs(x-t.x)<t.b/2+.35&&Math.abs(z-t.z)<t.t/2+.35||t.id==='bergfried'&&x<t.x&&x>t.x-t.b/2-2.6&&Math.abs(z-t.z)<t.t/2){v=0;break;}
@@ -39,8 +39,8 @@ const BU=GEL&&GEL.burg&&!GEL.hinterhalt?(()=>{
     M[q]=v;}
   /* ---- Abstandsfelder: 0 Angreifer ohne Leitern (Reiter, Geschütz), 1 Angreifer zu Fuß, 2 Verteidiger ---- */
   const VF=[0,1,2].map(()=>({D:null,X:null,Z:null,nr:null,nb:null,F:new Map()}));
-  o.front=0;o.offen=RF.map(()=>false);o.leiter=RF.map(()=>false);
-  const frei=(v,c)=>c===1||c>=20&&v>0&&o.leiter[c-20]||c>=10&&c<20&&(o.offen[c-10]||v===2&&c-10>o.front);   // Verteidiger gehen durch die Tore hinter sich, nicht durch das umkämpfte
+  o.front=0;o.offen=RF.map(()=>false);o.leiter=RF.map(()=>false);o.voll_=RF.map(()=>false);o.br=[];o.zugang=RF.map(()=>[]);   // voll_: Halsgraben gefüllt, br: Bresche offen, zugang: Wege durch Breschen je Hof (021b)
+  const frei=(v,c)=>c===1||c>=50&&v>0&&o.br[c-50]||c>=40&&c<50&&v>0&&o.voll_[c-40]||c>=20&&c<30&&v>0&&o.leiter[c-20]||c>=10&&c<20&&(o.offen[c-10]||v===2&&c-10>o.front);   // Verteidiger gehen durch die Tore hinter sich, nicht durch das umkämpfte
   const edt=(f,n,m)=>{const g=new Float32Array(Math.max(n,m)),v=new Int32Array(Math.max(n,m)),z=new Float32Array(Math.max(n,m)+1),e=(N,get,set)=>{let k=0;v[0]=0;z[0]=-1e20;z[1]=1e20;for(let q=0;q<N;q++)g[q]=get(q);for(let q=1;q<N;q++){let t;do{t=((g[q]+q*q)-(g[v[k]]+v[k]*v[k]))/(2*q-2*v[k]);}while(t<=z[k]&&--k>-1);k++;v[k]=q;z[k]=t;z[k+1]=1e20;}k=0;for(let q=0;q<N;q++){while(z[k+1]<q)k++;set(q,(q-v[k])*(q-v[k])+g[v[k]]);}};
     for(let i=0;i<n;i++)e(m,q=>f[q*n+i],(q,w)=>{f[q*n+i]=w;});for(let j=0;j<m;j++)e(n,q=>f[j*n+q],(q,w)=>{f[j*n+q]=w;});return f;};
   function feld(v){const V=VF[v];if(V.D)return V;const n=W*HG_,a=new Float32Array(n),b=new Float32Array(n);for(let q=0;q<n;q++){const f=frei(v,M[q]);a[q]=f?1e9:0;b[q]=f?0:1e9;}edt(a,W,HG_);edt(b,W,HG_);for(let q=0;q<n;q++)a[q]=a[q]>0?(Math.sqrt(a[q])-.5)*D:-(Math.sqrt(b[q])-.5)*D;V.D=a;return V;}
@@ -60,7 +60,7 @@ const BU=GEL&&GEL.burg&&!GEL.hinterhalt?(()=>{
   const K=1.25,KB=Math.ceil((KA[1]-KA[0])/K),KH=Math.ceil((KA[3]-KA[2])/K);
   const sichtB=(v,ax,az,bx,bz,c)=>{const l=Math.hypot(bx-ax,bz-az),m=Math.ceil(l/.6)||1;for(let k=1;k<m;k++){const q=k/m;if(ab(v,ax+(bx-ax)*q,az+(bz-az)*q)<c)return false;}return true;};
   function netz(v){const V=feld(v);if(V.nr)return V;const nr=new Int32Array(KB*KH).fill(-1),X=[],Z=[];
-    for(let j=0;j<KH;j++)for(let i=0;i<KB;i++){let x=KA[0]+(i+.5)*K,z=KA[2]+(j+.5)*K;const m=M[Math.min(HG_-1,(z-KA[2])/D|0)*W+Math.min(W-1,(x-KA[0])/D|0)];if(v===2&&m>=20||ab(v,x,z)<.5)continue;nr[j*KB+i]=X.length;X.push(x);Z.push(z);}
+    for(let j=0;j<KH;j++)for(let i=0;i<KB;i++){let x=KA[0]+(i+.5)*K,z=KA[2]+(j+.5)*K;const m=M[Math.min(HG_-1,(z-KA[2])/D|0)*W+Math.min(W-1,(x-KA[0])/D|0)];if(v===2&&m>=20&&m<30||ab(v,x,z)<.5)continue;nr[j*KB+i]=X.length;X.push(x);Z.push(z);}
     const nb=[];for(let q=0;q<X.length;q++){const i=(X[q]-KA[0])/K|0,j=(Z[q]-KA[2])/K|0,L=[],eng=ab(v,X[q],Z[q])<1.1?2:0;for(let b=-1;b<2;b++)for(let a=-1;a<2;a++){if(!a&&!b)continue;const e=i+a>=0&&i+a<KB&&j+b>=0&&j+b<KH?nr[(j+b)*KB+i+a]:-1;if(e>=0&&ab(v,(X[q]+X[e])/2,(Z[q]+Z[e])/2)>.42)L.push(e,(a&&b?7:5)+eng);}nb.push(L);}
     /* nächster Knoten je Zelle, bevorzugt im selben Hof */
     const nz=nr.slice();let Q=[];for(let k=0;k<nz.length;k++)if(nz[k]>=0)Q.push(k);const z_=k=>ZO[Math.min(HG_-1,((k/KB|0)+.5)*K/D|0)*W+Math.min(W-1,((k%KB)+.5)*K/D|0)];
@@ -75,10 +75,10 @@ const BU=GEL&&GEL.burg&&!GEL.hinterhalt?(()=>{
     const za=o.zone(sx,sz),zb=o.zone(tx,tz);
     if(!ia){ax=Math.min(KA[1]-1.2,Math.max(GX+7.5,ax));az=Math.max(KA[2]+1,Math.min(KA[3]-1,az));}if(!ib){bx=KA[1]-1.2;bz=Math.max(KA[2]+4,Math.min(KA[3]-4,bz));}
     if(za===zb)return gehe(v,ax,az,bx,bz)||!ia&&false;
-    const rein=zb>za,k=(rein?za+1:za)-1,off=o.offen[k]||v===2&&k>o.front,lei=v===1&&o.leiter[k];let Q=null;
+    const rein=zb>za,k=(rein?za+1:za)-1,off=o.offen[k]||v===2&&k>o.front,lei=v===1&&o.leiter[k],bre=v>0?o.zugang[k]:[];let Q=null;
     const u_=o.cu,sch=o.ver*16+k*2+(rein?1:0);
     if(u_&&u_.zugS===sch&&u_.zugG){Q=rein?u_.zugG.i:u_.zugG.a;}   // die ganze Einheit nimmt denselben Zugang und bleibt dabei
-    else if(off||lei){let best=1e9;for(const[da,G,z]of[[off,TG[k],0],[lei,SG[k],150]]){if(!da||!G)continue;const c=nah(v,...(rein?G.i:G.a)),a=nah(v,ax,az);if(a<0||c<0)continue;const d=kosten(v,c).Di[a]+z;if(d<best){best=d;Q=rein?G.i:G.a;if(u_){u_.zugS=sch;u_.zugG=G;}}}}
+    else if(off||lei||bre.length){let best=1e9;for(const[da,G,z]of[[off,TG[k],0],[lei,SG[k],150],...bre.map(G=>[1,G,20])]){if(!da||!G)continue;const c=nah(v,...(rein?G.i:G.a)),a=nah(v,ax,az);if(a<0||c<0)continue;const d=kosten(v,c).Di[a]+z;if(d<best){best=d;Q=rein?G.i:G.a;if(u_){u_.zugS=sch;u_.zugG=G;}}}}
     if(!Q){const w=rein?TG[k].a:TG[k].i;if(gehe(v,ax,az,w[0],w[1]))return true;o.zu=true;const u=toW(w[0],w[1]);_fx=u[0];_fz=u[1];return true;}
     if(gehe(v,ax,az,Q[0],Q[1]))return true;const u=toW(Q[0],Q[1]);_fx=u[0];_fz=u[1];return true;};
   /* Platz eines Mannes: liegt er in einer Mauer oder dahinter, rückt er zur Mitte der Einheit -> _tx,_tz */
@@ -88,8 +88,8 @@ const BU=GEL&&GEL.burg&&!GEL.hinterhalt?(()=>{
   o.L=[];
   TO.forEach((g,k)=>o.L.push(ab_(g,{id:k,k:0,ring:k,tor:g,hb:g.t/2,lat:g.b/2,oben:g.boden+g.hoch+Y0,yI:g.boden+Y0})));
   ST.forEach((g,k)=>{if(g)o.L.push(ab_(g,{id:10+k,k:1+k,ring:k,stelle:g,hb:g.hb,lat:3.4,oben:g.oben+Y0,yI:g.boden+Y0,lauf:g.lauf}));});
-  {let id=20;for(let k=stufe===2&&art==='hoehe'?1:0;k<RF.length;k++){const rg=P.ringe.find(q=>q.id===RF[k]),A=[];for(const m of rg.mauern){const L=Math.hypot(m.nach[0]-m.von[0],m.nach[1]-m.von[1]),ux=(m.nach[0]-m.von[0])/L,uz=(m.nach[1]-m.von[1])/L;let nx=uz,nz=-ux;if(drin(m.von[0]+ux*L/2+nx*2,m.von[1]+uz*L/2+nz*2,rg.umriss)){nx=-nx;nz=-nz;}if(nx<-.25)continue;
-      const X=[];for(const t of P.tore)if(t.mauer===m.id){const c=(t.x-m.von[0])*ux+(t.z-m.von[1])*uz;X.push([c-t.b/2,c+t.b/2]);}for(const t of P.sturm)if(t.mauer===m.id){const c=(t.x-m.von[0])*ux+(t.z-m.von[1])*uz;X.push([c-3.6,c+3.6]);}if(P.art)for(const t of P.tuerme){const c=(t.x-m.von[0])*ux+(t.z-m.von[1])*uz,d=Math.abs((t.x-m.von[0])*-uz+(t.z-m.von[1])*ux),r=t.r||Math.max(t.b,t.t)/2;if(d<r)X.push([c-r-.4,c+r+.4]);}X.sort((a,b)=>a[0]-b[0]);let a=.8;for(const[c,d]of[...X,[L-.8,L]]){if(c-a>6.5){const f=(a+c)/2;A.push(ab_({x:m.von[0]+ux*f,z:m.von[1]+uz*f,n:[nx,nz]},{ring:k,wehr:true,hb:m.dicke/2,lg:Math.min(14.5,c-a-.8),oben:m.oben+Y0,yI:rg.boden+Y0,wert:nx*2+Math.min(14.5,c-a)/10}));}a=Math.max(a,d);}}
+  {let id=20;for(let k=0;k<RF.length;k++){const nurBr=k===0&&stufe===2&&art==='hoehe';   /* Zwinger der Höhenburg: unbesetzt, nur als Breschenziel */const rg=P.ringe.find(q=>q.id===RF[k]),A=[];for(const m of rg.mauern){const L=Math.hypot(m.nach[0]-m.von[0],m.nach[1]-m.von[1]),ux=(m.nach[0]-m.von[0])/L,uz=(m.nach[1]-m.von[1])/L;let nx=uz,nz=-ux;if(drin(m.von[0]+ux*L/2+nx*2,m.von[1]+uz*L/2+nz*2,rg.umriss)){nx=-nx;nz=-nz;}if(nx<-.25)continue;
+      const X=[];for(const t of P.tore)if(t.mauer===m.id){const c=(t.x-m.von[0])*ux+(t.z-m.von[1])*uz;X.push([c-t.b/2,c+t.b/2]);}for(const t of P.sturm)if(t.mauer===m.id){const c=(t.x-m.von[0])*ux+(t.z-m.von[1])*uz;X.push([c-3.6,c+3.6]);}if(P.art)for(const t of P.tuerme){const c=(t.x-m.von[0])*ux+(t.z-m.von[1])*uz,d=Math.abs((t.x-m.von[0])*-uz+(t.z-m.von[1])*ux),r=t.r||Math.max(t.b,t.t)/2;if(d<r)X.push([c-r-.4,c+r+.4]);}X.sort((a,b)=>a[0]-b[0]);let a=.8;for(const[c,d]of[...X,[L-.8,L]]){if(c-a>6.5){const f=(a+c)/2;A.push(ab_({x:m.von[0]+ux*f,z:m.von[1]+uz*f,n:[nx,nz]},{ring:k,wehr:true,hb:m.dicke/2,lg:Math.min(14.5,c-a-.8),oben:m.oben+Y0,yI:rg.boden+Y0,wert:nx*2+Math.min(14.5,c-a)/10,nurBr}));}a=Math.max(a,d);}}
     A.sort((p,q)=>q.wert-p.wert);for(const q of A){q.id=id;q.k=id++;o.L.push(q);}}}
   /* örtliche Lage an einer Öffnung mit Leitern: _bd > 0 innen, _bl quer */
   o.bd=0;o.bl=0;o.lok=(q,x,z)=>{const dx=x-q.x,dz=z-q.z;o.bd=dx*q.nx+dz*q.nz;o.bl=dx*q.tx+dz*q.tz;};
@@ -100,6 +100,8 @@ const BU=GEL&&GEL.burg&&!GEL.hinterhalt?(()=>{
   o.tempo=(x,z)=>{const e=o.bei(x,z,.3);if(e){const q=e.q,d=o.bd;return d<-q.hb-.9||d>q.hb+q.lauf?1:d<-q.hb-.05?.065*8.8/Math.max(5,q.oben-H(x,z)):.7;}return 1;};
   o.ver=1;o.cu=null;o.neuNetz=()=>{o.ver++;for(const V of VF){V.D=V.nr=null;V.F.clear();}};
   o.lauf=v=>netz(v).X.length;
+  /* für Breschen und Grabenfüllung (021b): Sperrraster, Höhenraster (mit Urzustand), Abschnitte aus der Welt in Burgmeter */
+  o.raster={M,ZO,W,HG:HG_,D,HF,HF0:HF.slice(),HW,HH,TG,SG};
   o.WERTE={RF,TO,ST,hofPoly};
   return o;})():null;
 /* Sturm auf die Stadt (22.12.): OPT.gelaende.mauer.sturm=true stellt die Mauer ins Feld. Ein gerader Mauerzug quer über das Feld mit sieben angreifbaren Abschnitten (Mitte: Tor),

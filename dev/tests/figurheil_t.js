@@ -14,7 +14,7 @@ function PRUEFER(){
       for(const m of K.im){if(!m.visible||!m.count)continue;const g=m.geometry,P=g.attributes.position.array,BI=g.attributes.aBone.array,BW=g.attributes.aWeight.array,VG=g.attributes.aVG.array.filter((_,i)=>i%4===0),I=g.index.array;
         const U=m.material.userData.U,D=U.uAnimTex.value.image.data,W=U.uAnimTex.value.image.width,T=U.uTime.value;
         const A=g.attributes.aAnim.array,B=g.attributes.aAnimAlt.array,L=g.attributes.aLoop.array,MI=m.instanceMatrix.array;
-        const benutzt=[...new Set(I)],Q=new Float32Array(P.length),mensch=W>=124,haupt=v=>{let j=0;for(let q=1;q<4;q++)if(BW[v*4+q]>BW[v*4+j])j=q;return BI[v*4+j];};
+        const benutzt=[...new Set(I)],Q=new Float32Array(P.length),mensch=W>=93,wert=D instanceof Uint16Array?h=>{const e=h>>10&31,m=h&1023;return(h>>15?-1:1)*(e?Math.pow(2,e-15)*(1+m/1024):0);}:v=>v,haupt=v=>{let j=0;for(let q=1;q<4;q++)if(BW[v*4+q]>BW[v*4+j])j=q;return BI[v*4+j];};
         const fuss=mensch?benutzt.filter(v=>{const b_=haupt(v);return b_>=2&&b_<=5||b_>=27&&b_<=30;}):[];   // Beine wie im Shader (SPREIZ)
         const leib=benutzt.filter(v=>!mensch||haupt(v)<31);   // ohne Zusatzknochen (Muskete, Sehne, Pfeil: ungenutzt liegen sie unter dem Boden)
         let ruhe=0;for(const v of leib)ruhe=Math.max(ruhe,P[v*3+1]);
@@ -22,7 +22,7 @@ function PRUEFER(){
           const an=[A[k*4],A[k*4+1],A[k*4+2],A[k*4+3]],al=[B[k*4],B[k*4+1],B[k*4+2],B[k*4+3]],lo=[L[k*4],L[k*4+1],L[k*4+2],L[k*4+3]];
           const lage=(c,lp)=>{const len=c[1];let t=Math.max(T-c[2],0)*c[3]*30,fa,fb;if(lp>.5){t=((t%len)+len)%len;fa=Math.floor(t);fb=(fa+1)%len;}else{t=c[3]<0?Math.max(len-1+t,0):Math.min(t,len-1);fa=Math.floor(t);fb=Math.min(fa+1,len-1);}return{a:c[0]+fa,b:c[0]+fb,f:t-fa,t};};
           const neu=lage(an,lo[0]%2),alt=lage(al,lo[1]%2),blN=Math.max(0,Math.min(1,(T-lo[2])/.2)),cache=new Map();
-          const knochen=b=>{let M=cache.get(b);if(M)return M;M=new Float32Array(16);const z=(l,g_)=>{for(let e=0;e<16;e++){const o=b*16+e;M[e]+=g_*(D[l.a*W*4+o]*(1-l.f)+D[l.b*W*4+o]*l.f);}};
+          const knochen=b=>{let M=cache.get(b);if(M)return M;M=new Float32Array(16);const z=(l,g_)=>{for(let r=0;r<3;r++)for(let c=0;c<4;c++){const o=b*12+r*4+c;M[c*4+r]+=g_*(wert(D[l.a*W*4+o])*(1-l.f)+wert(D[l.b*W*4+o])*l.f);}};
             z(neu,blN);if(blN<1)z(alt,1-blN);cache.set(b,M);return M;};
           const lk=Math.floor(lo[0]*.5);
           for(const v of benutzt){const x=P[v*3],y=P[v*3+1],z=P[v*3+2];let X=0,Y=0,Z=0;
@@ -113,11 +113,11 @@ function statisch(){
     const J=d.j.map(j=>[j[0],j[2],-j[1]]),kopfR=Math.max(...J.filter((_,i)=>d.bones[i].p!==-2).map(j=>j[1])),gl=d.bones.map((b_,i)=>b_.p>=0?Math.hypot(...[0,1,2].map(k=>J[i][k]-J[b_.p][k])):0),G=J.map(()=>[0,0,0]);
     for(const c of nutz){nClip++;let unten=9,oben=-9,dehn=0,nan=false;
       for(let f=0;f<c.len;f+=2){nBild++;const row=c.row+f;
-        for(let i=0;i<nb;i++){if(d.bones[i].p===-2)continue;const e=(row*nb+i)*16,[x,y,z]=J[i];for(let k=0;k<3;k++)G[i][k]=t.f[e+k]*x+t.f[e+4+k]*y+t.f[e+8+k]*z+t.f[e+12+k];if(!isFinite(G[i][1]))nan=true;unten=Math.min(unten,G[i][1]);oben=Math.max(oben,G[i][1]);}
+        for(let i=0;i<nb;i++){if(d.bones[i].p===-2)continue;const e=(row*nb+i)*12,[x,y,z]=J[i];for(let k=0;k<3;k++)G[i][k]=t.f[e+k*4]*x+t.f[e+k*4+1]*y+t.f[e+k*4+2]*z+t.f[e+k*4+3];if(!isFinite(G[i][1]))nan=true;unten=Math.min(unten,G[i][1]);oben=Math.max(oben,G[i][1]);}
         for(let i=0;i<nb;i++){const p_=d.bones[i].p;if(p_>=0)dehn=Math.max(dehn,Math.abs(Math.hypot(G[i][0]-G[p_][0],G[i][1]-G[p_][1],G[i][2]-G[p_][2])-gl[i]));}}
       if(nan||dehn>.03||unten<(tier?-.7:-.6)||oben>kopfR*1.7+.5||!tot(c.n)&&!tier&&oben<kopfR*.45)masse.push(`${id}:${c.n} Gelenke ${unten.toFixed(2)}..${oben.toFixed(2)} (Ruhe ${kopfR.toFixed(2)}), Gliedlänge ±${dehn.toFixed(2)}`);}
     /* Überblendung zwischen zwei Haltungen Lebender: dreht sich die Hüfte um mehr als 120°, fällt der Mann dabei zusammen */
-    const L=[...nutz].filter(c=>!tot(c.n)),h=c=>t.f.subarray(c.row*nb*16,c.row*nb*16+12);
+    const L=[...nutz].filter(c=>!tot(c.n)),h=c=>t.f.subarray(c.row*nb*12,c.row*nb*12+12);
     for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const A=h(L[i]),B=h(L[j]);let sp=0;for(let k=0;k<3;k++)for(let l=0;l<3;l++)sp+=A[k*4+l]*B[k*4+l];if((sp-1)/2<-.5)dreh.add(`${pk.clips}: ${L[i].n} ↔ ${L[j].n}`);}
   }
   console.log(`${paket.length} Pakete, ${Object.keys(BEW).length} Bewegungssätze, ${nClip} Paket-Clips, ${nBild} Bilder gerechnet`);

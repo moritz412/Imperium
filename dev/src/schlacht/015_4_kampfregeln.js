@@ -201,7 +201,7 @@ function trefferWirkung(i,j){
   const dmg=sDmg[i]*formK(UD,FD,zF?1:0,'dmg')*(UA.gen?L_GEN:1)*(UD.state==='flieht'&&UA.linie?L_JAGD:UD.state==='flieht'||UD.kessel?1+Math.min(1,.05*(schlachtZ-UD.kesZ)/ZK):UA.ele||UD.ele?1:UA.linie&&UD.linie?(UD.flank<=1&&!zF&&UD.lochT<=0?L_WUNDE:L_SEITE)*(UD.leicht&&!UA.leicht?LEICHT_WUNDE:1):UA.reit&&UD.reit?L_RR:UD.reit?L_GEGEN:L_REITER)*(fm>1.6?1.35:fm>1?1.15:1)*(FLU&&imFurt(sX[j],sZ[j])?1.25:1)*(WA&&!BU&&sSide[j]!==WA.seite&&Math.abs(wandD(sZ[j],sX[j])-3)<9&&WA.o.length?.62:1);   // Sturm: an der Mauer kämpfen beide auf engem Raum, der Angreifer mit Schild voran;   // Furt: Abwehr ×0,8
   sHP[j]-=dmg;zaehler.treffer++;stoss(j,sX[j]-sX[i],sZ[j]-sZ[i],sDmg[i]<.9?.1:.16);sZei[j]=Math.min(1,sZei[j]+.3);sZei[i]=Math.min(1,sZei[i]+.12);sFat[j]=Math.min(1,sFat[j]+.01*WFATK);
   if(sHP[j]>0)ereignis(sDmg[i]<.9?'schildstoss':U[sUnit[i]].def.speer?'speer':'treffer',sX[j],sZ[j]);
-  if(Math.random()<.18)staub(sX[j],sZ[j],1,.9,.3);
+  if(Math.random()<.18)staub(sX[j],sZ[j],1,.9,.3,true);
   {const ex=sX[j]-sX[i],ez=sZ[j]-sZ[i],el=Math.hypot(ex,ez)+1e-6;spritzer(sX[j]+gfX(j),sZ[j]+gfY(j),ex/el,ez/el,3+(Math.random()*4|0));if(Math.random()<.55)blutFleck(sX[j]+gfX(j)+ex/el*.4,sZ[j]+gfY(j)+ez/el*.4,.55);}
   if(fm>1)UD.morale-=.4*(fm-1);
   if(sHP[j]<=0){sterbe(j,i,fm);return;}
@@ -238,7 +238,7 @@ function sterbeDir(j,dx,dz,ua,fm){   // (dx,dz) zeigt vom Gefallenen zum Angreif
     blutFleck(sX[j]+(Math.random()-.5)*1.2,sZ[j]+(Math.random()-.5)*1.2,1.6);
   }
   slotFrei(u,j);u.strength--;u.gef++;gefallen[u.side]++;zaehler.kills++;if(ua&&ua!==u)ua.kills=(ua.kills||0)+1;   // Abschüsse je Einheit (31.10., R7: Erfahrung in der Kampagne)
-  staub(sX[j],sZ[j],2,1.3,.4);
+  staub(sX[j],sZ[j],2,1.3,.4,true);
   if(!sRt[j]){const K=KIT[sKit[j]];let c=null;if(K)for(const n in K.clip)if(K.clip[n].row===sAn[j*12]){c=n;break;}
     const o0=LACHE[c]||[0,von_vorn?-.6:.6],o=[o0[0]+(Math.random()<.5?-.28:.28),o0[1]],ro=sR[j]+(hash2(j,53)-.5)*.85,sn=Math.sin(ro),cs=Math.cos(ro);blutFleck(sX[j]+gfX(j)+cs*o[0]+sn*o[1]*1.15+sVX[j]*.3,sZ[j]+gfY(j)-sn*o[0]+cs*o[1]*1.15+sVZ[j]*.3,1.45);}   // Lache unter Rumpf und Kopf (Endlage aus fallen.py), schaut unter dem Mann hervor
   u.morale-=(u.linie?MV_TOT*40/Math.max(20,u.np):!WA&&u.reit&&!u.ele&&!u.wagen?MV_REIT*20/Math.max(10,u.np):.6)*fm*u.mkt;   // je Gefallenem; Linienkampf (22.12.): weniger, aber schwerer wiegende Verluste
@@ -298,7 +298,7 @@ function aufprall(i,f){
     if(sAct[f]===A_SCHLAG)sCool[f]=.3;
     sAct[f]=A_TREFFER;sActT[f]=Math.max(dur,umw?1.3:.5);sFace[f]=i;sKX[f]=sKZ[f]=0;sVX[f]+=nx*kb;sVZ[f]+=nz*kb;if(umw)wurfBild(f,1.5);
   }
-  staub(sX[f],sZ[f],4,1.9,.5);if(Math.random()<.5)schwaden(sX[f],sZ[f],3.4,.5);if(w>1)erde(sX[f],H(sX[f],sZ[f])+.2,sZ[f],3,.5);
+  staub(sX[f],sZ[f],4,1.9,.5,true);if(Math.random()<.5)schwaden(sX[f],sZ[f],3.4,.5,true);if(w>1)erde(sX[f],H(sX[f],sZ[f])+.2,sZ[f],3,.5);
   {   // Umstehende werden zur Seite gestoßen
     const cx=((sX[f]-GX0)/ZELLE)|0,cz=((sZ[f]-GZ0)/ZELLE)|0,side=sSide[i];
     for(let gz=Math.max(0,cz-1);gz<=Math.min(GH-1,cz+1);gz++)for(let gx=Math.max(0,cx-1);gx<=Math.min(GW-1,cx+1);gx++)
@@ -311,6 +311,7 @@ function aufprall(i,f){
   }
 }
 
+const NIEDER={nachl:1.5,mutig:.3,streu:2.5,ziel:.45};   // Besatzung unter Deckungsfeuer: Nachladen ×, Anteil Unerschrockener, Streuung in m; ziel: der Fülltrupp ist ihnen wichtiger als die Deckungsschützen
 /* ---- Fernkampf (30.10.): Zielwahl je Einheit, Wurfbeginn je Figur, Abwurf, Flug (Ringpuffer), Aufprall ---- */
 const gA=new Uint8Array(GN*2);   // 0 frei · 1 fliegt · 2 steckt im Boden (Speere)   Index: Art*GN + Platz  (Art 0 Speer, 1 Stein)
 const gO=new Float32Array(GN*6),gV=new Float32Array(GN*6),gT=new Float32Array(GN*2),gL=new Float32Array(GN*2);
@@ -366,7 +367,9 @@ function fernZiel(u){   // Ziel-Einheit u.fZ : befohlene, sonst nächste in Reic
   const R=Math.min(F.reich+3,WSICHT);let gr='';
   if(u.fBef>=0){const T=U[u.fBef];if(T.side!==u.side&&!gone(T)&&T.sn>0&&!T.vers){if(Math.hypot(T.mx-u.mx,T.mz-u.mz)<=R){const g=sicht(u,T);if(!g){u.fZ=u.fBef;sperre(u,'');return;}gr=g;}}else u.fBef=-1;}
   let bw=R;
-  for(const v of U){if(v.side===u.side||gone(v)||v.sn<=0||v.vers)continue;if(!imBogen(u,v))continue;const d=Math.hypot(v.mx-u.mx,v.mz-u.mz)/(1+Math.max(-.12,Math.min(.25,(u.hoehe-v.hoehe)*.02))),w=KIS[u.side]&&v.ant?d*(formW(v).ziel||1):d;if(d<R&&w<bw){const g=sicht(u,v);if(g){if(!gr)gr=g;continue;}bw=w;u.fZ=v.i;}}   // von oben weiter (22.12.)
+  for(const v of U){if(v.side===u.side||gone(v)||v.sn<=0||v.vers)continue;if(!imBogen(u,v))continue;
+    if(BU&&u.art&&u.side===WA.seite&&!v.art&&SW.sicher(v.cx,v.cz))continue;   // die Geschütze der Burg lassen, wer hinter der Linie „Schussweite der Burg“ steht
+    const d=Math.hypot(v.mx-u.mx,v.mz-u.mz)/(1+Math.max(-.12,Math.min(.25,(u.hoehe-v.hoehe)*.02))),w=(KIS[u.side]&&v.ant?d*(formW(v).ziel||1):d)*(BU&&u.side===WA.seite&&v.wA&&v.wA.graben&&!v.wA.graben.voll?NIEDER.ziel:1);if(d<R&&w<bw){const g=sicht(u,v);if(g){if(!gr)gr=g;continue;}bw=w;u.fZ=v.i;}}   // von oben weiter (22.12.)
   sperre(u,u.fZ<0&&!u.wZ?gr:'');
 }
 function artSchuetze(u,i){   // Geschütz: nur der erste lebende, nicht fliehende Mann der Bedienung schießt
@@ -384,10 +387,13 @@ function wurfStart(i,u){
   const dx=tx-sX[i],dz=tz-sZ[i],d=Math.hypot(dx,dz);
   if(d>F.reich||d>WSICHT||d<3){sCool[i]=.4+Math.random()*.4;return;}
   if(j>=0){const tf=fpFlug(d,F);tx+=sVX[j]*tf;tz+=sVZ[j]*tf;}   // Vorhalt
+  /* Niederhalten dämpft nur (31.12., Moritz: kein totaler Schutz): die meisten ducken sich, schießen seltener und unsicherer, einzelne wagen sich vor wie sonst */
+  const zag=WA&&u.wehr&&u.side===WA.seite&&u.beschuss>0&&!(BU&&Math.random()<NIEDER.mutig);
+  if(zag&&BU){tx+=(Math.random()-.5)*NIEDER.streu;tz+=(Math.random()-.5)*NIEDER.streu;}
   sAX[i]=tx;sAZ[i]=tz;sTgt[i]=-1;
   const dur=setClip(i,C[F.clip],F.feuer?1:sJit[i],true);   // Feuerpfeile: im Gleichtakt, als Salve
   sAct[i]=A_WURF;sAT[i]=0;sDur[i]=dur;sHitT[i]=dur*F.wurfT;sPh[i]=0;
-  sPer[i]=(F.nachl[0]+Math.random()*(F.nachl[1]-F.nachl[0]))*ZK*(u.art&&u.art.geraet==='blide'?1.35:1);artSchuss(u,i,sHitT[i]);
+  sPer[i]=(F.nachl[0]+Math.random()*(F.nachl[1]-F.nachl[0]))*ZK*(u.art&&u.art.geraet==='blide'?1.35:1)*(zag?BU?NIEDER.nachl:2:1);artSchuss(u,i,sHitT[i]);   // wer selbst unter Beschuss steht, schießt seltener
 }
 function artSchuss(u,i,in_){   // Gerät und Helfer wissen vorher, wann der Schuss fällt
   if(!u.art||!u.gun)return;const g=(sSlot[i]/u.art.crew)|0,q=u.gun[g];if(!q)return;q.tS=spielzeit+in_;q.dauer=Math.max(5,sPer[i]*.92);
@@ -483,7 +489,9 @@ function geschossAufprall(q){
   gA[q]=0;G.fliegend--;gFT[q]=null;
   if(gNa[q])brandFleck(tx,tz);
   if(!k&&gFp[q])fpAufprall(tx,tz,side,u0);
-  if(WA&&u0.art&&!F.roll&&side!==WA.seite&&(u0.wZ||Math.abs(wandD(tz,tx))<3.5)&&wandD(tz,tx)>-7&&wandD(tz,tx)<9&&(RI||Math.abs(tx)<60)){const a=wandAbschnitt(tx,tz);if(!a.offen){mauerTreffer(tx,tz);if(!a.bas)wandSchaden(a,F.typ==='kanone'?8.5:F.typ==='brocken'?(WA.holz?6.5:4.4):WA.holz?6:3.4);G.treffer++;ereignis('aufprall',tx,tz);return;}}
+  if(BU&&u0.art&&!F.roll&&side!==WA.seite){const a=u0.wZ;   // Burg: Geschütze treffen nur den befohlenen Abschnitt, nie die Sturmstelle
+    if(a&&!a.stelle&&!a.offen&&Math.hypot(tx-a.x,tz-a.z)<Math.max(6,(a.lg||0)/2+1)){for(const v of U)if(v.wehr&&v.side!==side&&Math.hypot(v.cx-tx,v.cz-tz)<10)v.beschuss=Math.max(v.beschuss,3);mauerTreffer(tx,tz);wandSchaden(a,F.typ==='kanone'?8.5:F.typ==='brocken'?4.4:3.4);G.treffer++;ereignis('aufprall',tx,tz);return;}}
+  if(WA&&!BU&&u0.art&&!F.roll&&side!==WA.seite&&(u0.wZ||Math.abs(wandD(tz,tx))<3.5)&&wandD(tz,tx)>-7&&wandD(tz,tx)<9&&(RI||Math.abs(tx)<60)){const a=wandAbschnitt(tx,tz);if(!a.offen){mauerTreffer(tx,tz);if(!a.bas)wandSchaden(a,F.typ==='kanone'?8.5:F.typ==='brocken'?(WA.holz?6.5:4.4):WA.holz?6:3.4);G.treffer++;ereignis('aufprall',tx,tz);return;}}
   const cx=((tx-GX0)/ZELLE)|0,cz=((tz-GZ0)/ZELLE)|0;let best=-1,bq=1;
   for(let gz=Math.max(0,cz-1);gz<=Math.min(GH-1,cz+1);gz++)for(let gx=Math.max(0,cx-1);gx<=Math.min(GW-1,cx+1);gx++)
     for(let j=cHead[gz*GW+gx];j>=0;j=sNext[j]){
@@ -508,8 +516,9 @@ function geschossAufprall(q){
     return;
   }
   const j=best,Ud=U[sUnit[j]],Kd=Ud.def;
-  if(WA&&Ud.wA&&!Ud.wA.k&&!Ud.hasDest&&WA.ram&&!WA.nz&&F.typ!=='kanone'&&Math.random()<.45){G.abgewehrt++;ereignis('abgewehrt',sX[j],sZ[j]);return;}   // Schutzdach des Rammbocks vor dem Tor
-  if(WA&&Ud.wehr&&F.typ!=='kanone'&&Math.random()<(BU?.66:WA.fest.wall==='wehrgang'?.76:.5)){G.abgewehrt++;ereignis('abgewehrt',sX[j],sZ[j]);return;}   // Zinnen decken
+  if(WA&&F.typ!=='kanone'&&F.typ!=='brocken'&&(GER.schirm(Ud,j,gSX[q]-sX[j],gSZ[q]-sZ[j],!k&&gFp[q])||SZ&&SZ.faengt(Ud,j,gSX[q]-sX[j],gSZ[q]-sZ[j]))){G.abgewehrt++;ereignis('abgewehrt',sX[j],sZ[j]);return;}   // Schirme des Fülltrupps, Setzschilde
+  if(WA&&Ud.wA&&!Ud.wA.k&&(BU||!Ud.hasDest)&&Ud.gr&&Ud.gr.art==='ram'&&!WA.nz&&F.typ!=='kanone'&&Math.random()<.45){G.abgewehrt++;ereignis('abgewehrt',sX[j],sZ[j]);return;}   // Schutzdach des Rammbocks vor dem Tor
+  if(WA&&Ud.wehr&&F.typ!=='kanone'&&Math.random()<(BU?(Ud.beschuss>0?.82:.66):WA.fest.wall==='wehrgang'?.76:.5)){G.abgewehrt++;ereignis('abgewehrt',sX[j],sZ[j]);return;}   // Zinnen decken; an der Burg duckt sich, wer unter Beschuss steht
   const von=Math.abs(wrap(Math.atan2(gSX[q]-sX[j],gSZ[q]-sZ[j])-sR[j]));
   const FD=formW(Ud);
   if(Kd.schild>0&&von<SCHILD_WINKEL&&sSt[j]!==S_FLIEH&&sAct[j]!==A_TREFFER&&Math.random()<Math.min(.9,Kd.schild+(F.typ==='kanone'||F.typ==='brocken'?0:FD.schild||0))*(F.schildW||1)*(1-.3*Math.min(2,sSpk[j]))){   // Schild fängt es ab
@@ -601,7 +610,7 @@ gl_FragColor=vec4(c*a,a*.62)*(1.-.7*vD.z);}`}));
       fl.geometry.instanceCount=o;A.needsUpdate=B.needsUpdate=true;}
     bT+=dt*Math.min(26,L.length*.8);while(bT>1&&L.length){bT--;const f=L[(Math.random()*L.length)|0],x=f.x+(Math.random()-.5)*3,z=f.z+(Math.random()-.5)*3,y=H(x,z),g=f.k===2||f.k===5?1.5:1;tlWolke(x,y+1.2*g,z,WIND.x*.9,1.5+Math.random()*1.1,WIND.y*.9,5+Math.random()*4,(1.9+Math.random()*1.5)*g,.55,1);if(Math.random()<.5)tl(KLEIN,x,y+1,z,WIND.x+(Math.random()-.5),1.6+Math.random()*1.8,WIND.y+(Math.random()-.5),1+Math.random()*1.4,.06,1,5,y);}
   }
-  return{L,start:(x,z)=>start(zelle(x,z)),zuend:(x,z,w)=>Math.random()<w*HI&&start(zelle(x,z)),an:(x,z)=>{const c=zelle(x,z);return c>=0&&st[c]===1;},stoff:(x,z)=>{const c=zelle(x,z);return c<0?0:stoff(c);},rauch,bild,
+  return{L,vor(){if(!fl)netze();},start:(x,z)=>start(zelle(x,z)),zuend:(x,z,w)=>Math.random()<w*HI&&start(zelle(x,z)),an:(x,z)=>{const c=zelle(x,z);return c>=0&&st[c]===1;},stoff:(x,z)=>{const c=zelle(x,z);return c<0?0:stoff(c);},rauch,bild,
     schritt(dt){if(!L.length)return;if((uhr+=dt)>=1){uhr=0;takt();}},leer(){st.fill(0);br.fill(0);L.length=0;gesagt=false;aH=0;if(as)as.count=0;neu=!!fl;}};
 })();
 let tickN=0,nachS=0;

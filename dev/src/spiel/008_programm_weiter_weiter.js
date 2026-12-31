@@ -200,6 +200,11 @@ PKREG.pk_n2=(
 // v511 (30.12.): Truppen aus Spielhoehe: Flecken auf Schilden und Roecken behoben, Speere und Laeufe zerfallen nicht mehr in Striche, Licht von oben, sauberere Kanten
 // v512 (30.12.): Reich auf der Karte waehlen: Weltkarte je Epoche statt Wappenliste, Weltgegenden, Regeln in einem Fenster; eigener Kontinent spielt immer mit
 // v513 (30.12.): Nebelschlacht auf Hoch wird nicht mehr weiss; keine Kartenanzeige ueber dem Startmenue nach beruehmten Schlachten; alte helle Menues blitzen nicht mehr auf; Nebenorte nennen ihre Hauptstadt
+// v514 (30.12.): iPad: Hoch braucht in Schlachten etwa ein Viertel weniger Grafikspeicher bei gleichem Bild, beendete Schlachten werden frei, kein Umschalten des Lichts im Kampf, Laden in kleinen Schritten, Karte rechnet weniger
+// v515 (30.12.): Hof und Familie als gemalter Saal mit vier Seiten: Aemter, Familie, Staende, Glaube; Personen, Stammbaum, Hausgesetz und Statthalter als eigene Seiten
+// v516 (30.12.): Truppen der Neuzeit tragen ihre Uniformen: Briten rot, Franzosen blau, kein ausgebranntes Weiss, Pferde natuerlicher; ruhigere Wiese, groessere Fahnen, weniger Staub
+// v517 (30.12.): Burgkampf: Mauern und Tore brechen wirklich, Graben mit Faschinen fuellen, Setzschilde fuer Schuetzen, Geraet an- und abwaehlen, Aufstellung ausser Schussweite; Gelaende und Figuren an der Burg sauber
+// v518 (30.12.): Reich, Lage und Gold: offene Dinge links mit Bild, Region mit Statthalter und Land auf einer Seite, Ziele und Schatzkammer als Schauplatz, eine Seite je Ware, Stadtseiten gleich aufgebaut
 const KU_LISTE={korea:'conq:amn denker:amn erbstreit:amn ernte:amn feldherr:amn feuer:amn gelehrte:amn haendler:amn heirat:amn krank:amn lost:amn revolt:amn seuche:amn soeldner:amn thron:amn triumph:amn ueberfall:amn unrest:amn',
   sea:'conq:amn denker:amn erbstreit:amn ernte:amn feldherr:amn feuer:amn gelehrte:amn haendler:amn heirat:amn krank:amn lost:amn revolt:amn seuche:amn soeldner:amn thron:amn triumph:amn ueberfall:amn unrest:amn',
   na:'conq:amn denker:amn erbstreit:amn ernte:amn feldherr:amn feuer:amn gelehrte:amn haendler:amn heirat:mn krank:mn lost:amn revolt:amn seuche:amn soeldner:amn thron:amn triumph:amn ueberfall:amn unrest:amn',

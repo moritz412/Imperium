@@ -4,29 +4,52 @@ const canvas=$('#gl');
    Eine Funktion am Ende aller eingebauten Materialien (Three.js-Baustein encodings_fragment), keine zusätzliche Bildnachbearbeitung. */
 const STIMMUNG='vec3 stimmung(vec3 g){float l=dot(g,vec3(.299,.587,.114));float gr=max(0.,g.g-max(g.r,g.b)),ge=max(0.,min(g.r,g.g)-g.b);g=mix(vec3(l),g,clamp(.88-gr*1.5-ge*.42-max(0.,g.r-max(g.g,g.b))*.62,.3,1.));l=dot(g,vec3(.299,.587,.114));g*=mix(vec3(.93,.98,1.07),vec3(1.035,1.,.945),smoothstep(.12,.72,l));g=mix(g,g*g*(3.-2.*g),.34);return clamp(g*.985,0.,1.);}\n';
 if(!THREE.ShaderChunk._stimmung){THREE.ShaderChunk._stimmung=1;THREE.ShaderChunk.common=THREE.ShaderChunk.common+'\n'+STIMMUNG;THREE.ShaderChunk.encodings_fragment=THREE.ShaderChunk.encodings_fragment+'\ngl_FragColor.rgb=stimmung(gl_FragColor.rgb);';}
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+/* iPad (30.12.): Der Bildschirmpuffer hat dort keine Mehrfachproben mehr. Sie kosteten in jeder Schlacht rund 90 MB und wurden nicht gebraucht, weil dort nur ein fertiges Bild hineinkopiert wird. Die Karte glättet in einem eigenen Ziel (KNB.zeichne, vierfach wie bisher), das in der Schlacht frei wird. */
+const EIGENGL=KNAPPG&&!HANDYG&&!!window.WebGL2RenderingContext;
+const renderer=new THREE.WebGLRenderer({canvas,antialias:!EIGENGL,depth:!EIGENGL,stencil:!EIGENGL});   // auf dem iPad kommt nur ein fertiges Bild hinein, Tiefe und Stempel liegen im eigenen Ziel (19 MB)
+/* Geglättetes Ziel ohne Ballast: Gebraucht wird nur das aufgelöste Farbbild. Three.js legt daneben eine zweite, einfache Tiefe an und überträgt sie in jedem Bild; das entfällt.
+   msFertig() sagt der Grafikkarte, dass die Mehrfachproben nach dem Auflösen niemand mehr liest, dann muss sie sie nicht in den Speicher zurückschreiben. */
+function msSchlank(R){const p=renderer.properties.get(R),g=renderer.getContext(),st=renderer.state;if(!p.__webglMultisampledFramebuffer)return;
+  if(p.__webglDepthbuffer){st.bindFramebuffer(g.FRAMEBUFFER,p.__webglFramebuffer);g.framebufferRenderbuffer(g.FRAMEBUFFER,g.DEPTH_STENCIL_ATTACHMENT,g.RENDERBUFFER,null);g.deleteRenderbuffer(p.__webglDepthbuffer);p.__webglDepthbuffer=null;st.bindFramebuffer(g.FRAMEBUFFER,p.__webglMultisampledFramebuffer);}
+  R.depthBuffer=R.stencilBuffer=false;}
+function msFertig(R){const p=renderer.properties.get(R),g=renderer.getContext();if(!p.__webglMultisampledFramebuffer)return;renderer.state.bindFramebuffer(g.DRAW_FRAMEBUFFER,p.__webglMultisampledFramebuffer);g.invalidateFramebuffer(g.DRAW_FRAMEBUFFER,[g.COLOR_ATTACHMENT0,g.DEPTH_STENCIL_ATTACHMENT]);}
 let PRATIO=Math.min(window.devicePixelRatio||1,2,GFX_CAP[GFX.q]||2);setTimeout(()=>{try{FPSMON.show(GFX.fps);}catch(e){}},0);try{localStorage.removeItem('imperium.pr');}catch(e){}renderer.setPixelRatio(PRATIO);   // 27.12.: die gesenkte Auflösung gilt nur für diese Sitzung – ein Ruckler beim Laden machte die Karte sonst dauerhaft unscharf
 /* Nachbild der Karte (v433): sanftes Leuchten für Feuer, Fackeln und Sonne auf hellen Flächen, dazu Farbstimmung (Lichter warm, Schatten kühl, etwas mehr Tiefe).
    Kein zweites großes Zwischenbild: Das fertige Bild wird kopiert und mit einem Durchgang verfeinert. Wird es eng, fällt es als Erstes weg. */
 let KNBWEG=()=>{};
-const KNB=(()=>{let tot=false,W=0,H=0,T=null,B=null,C=null,Q=null;const gl2=renderer.capabilities.isWebGL2;
+const KNB=(()=>{let tot=false,W=0,H=0,T=null,B=null,C=null,Q=null,R=null;const gl2=renderer.capabilities.isWebGL2;
   const bau=()=>{const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute([-1,-1,0,3,-1,0,-1,3,0],3));geo.setAttribute('uv',new THREE.Float32BufferAttribute([0,0,2,0,0,2],2));
     const mk=(u,f)=>new THREE.ShaderMaterial({uniforms:u,vertexShader:'varying vec2 vU;void main(){vU=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:'varying vec2 vU;'+f,depthTest:false,depthWrite:false,toneMapped:false}),q=new THREE.Mesh(geo,null),sc=new THREE.Scene();q.frustumCulled=false;sc.add(q);
     return{q,sc,cam:new THREE.OrthographicCamera(-1,1,1,-1,0,1),hell:mk({t:{value:null},p:{value:new THREE.Vector2()}},`uniform sampler2D t;uniform vec2 p;void main(){vec3 c=vec3(0.);for(int i=0;i<4;i++)c+=texture2D(t,vU+vec2(i<2?-1.:1.,(i==0||i==2)?-1.:1.)*p).rgb;c*=.25;
       float l=dot(c,vec3(.3,.59,.11)),glut=smoothstep(.30,.62,c.r-c.b)*smoothstep(.70,.96,c.r),hell=smoothstep(.62,.95,l);gl_FragColor=vec4(c*(glut*.9+hell*.42),1.);}`),
       weich:mk({t:{value:null},d:{value:new THREE.Vector2()}},`uniform sampler2D t;uniform vec2 d;void main(){vec4 c=texture2D(t,vU)*.227;c+=(texture2D(t,vU+d*1.385)+texture2D(t,vU-d*1.385))*.316;c+=(texture2D(t,vU+d*3.231)+texture2D(t,vU-d*3.231))*.0703;gl_FragColor=c;}`),
+      kopie:mk({t:{value:null}},'uniform sampler2D t;void main(){gl_FragColor=vec4(texture2D(t,vU).rgb,1.);}'),
       ende:mk({t:{value:null},b:{value:null}},`uniform sampler2D t,b;void main(){vec3 c=texture2D(t,vU).rgb,l=texture2D(b,vU).rgb;c=1.-(1.-c)*(1.-min(l*.9,vec3(1.)));float y=dot(c,vec3(.3,.59,.11));
         c*=1.07;c=mix(c,c*c*(3.-2.*c),.14);c+=mix(vec3(-.010,.002,.016),vec3(.022,.010,-.016),smoothstep(.12,.62,y));c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,1.07);gl_FragColor=vec4(c,1.);}`)};};
-  KNBWEG=()=>{for(const x of[T,B,C])if(x)x.dispose();T=B=C=null;W=0;};const weg=KNBWEG,v2=new THREE.Vector2(),null2=new THREE.Vector2(0,0);
+  KNBWEG=()=>{for(const x of[T,B,C,R])if(x)x.dispose();T=B=C=R=null;W=0;};const weg=KNBWEG,v2=new THREE.Vector2(),null2=new THREE.Vector2(0,0);
   let pruef=0;const px=new Uint8Array(4),probe=gl=>{let s=0;for(const[a,b]of[[.5,.5],[.3,.4],[.7,.4],[.3,.65],[.6,.7]]){gl.readPixels(W*a|0,H*b|0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);s+=px[0]+px[1]+px[2];}return s;};   // einmal je Bildgröße nachsehen, ob das verfeinerte Bild stimmt; sonst bleibt es aus
   const an=()=>gl2&&!tot&&GFX.q!=='leicht';
-  return{an,aus(){tot=true;weg();needRender=Math.max(needRender||0,2);},nach(){if(!an())return;try{if(!Q)Q=bau();renderer.getDrawingBufferSize(v2);if(v2.x!==W||v2.y!==H){weg();W=v2.x;H=v2.y;T=new THREE.DataTexture(null,W,H,THREE.RGBFormat);T.minFilter=T.magFilter=THREE.LinearFilter;T.needsUpdate=true;
+  const pass=(m,z)=>{Q.q.material=m;renderer.setRenderTarget(z);renderer.render(Q.sc,Q.cam);};
+  function eigen(sc,cam,mitNach){   // iPad: vierfach geglättetes Ziel, danach in einem Durchgang (mit oder ohne Nachbild) auf den Bildschirm
+    if(!Q)Q=bau();renderer.getDrawingBufferSize(v2);if(!R||v2.x!==W||v2.y!==H){weg();W=v2.x;H=v2.y;R=new THREE.WebGLMultisampleRenderTarget(W,H,{minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat,depthBuffer:true,stencilBuffer:true,encoding:renderer.outputEncoding});R.samples=4;renderer.setRenderTarget(R);msSchlank(R);}
+    renderer.setRenderTarget(R);renderer.render(sc,cam);msFertig(R);const sa=renderer.shadowMap.autoUpdate;renderer.shadowMap.autoUpdate=false;
+    if(!mitNach||!an()){Q.kopie.uniforms.t.value=R.texture;pass(Q.kopie,null);}
+    else{if(!B){const o={minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat,depthBuffer:false,stencilBuffer:false},w=Math.max(8,W>>2),h=Math.max(8,H>>2);B=new THREE.WebGLRenderTarget(w,h,o);C=new THREE.WebGLRenderTarget(w,h,o);}
+      Q.hell.uniforms.t.value=R.texture;Q.hell.uniforms.p.value.set(1/W,1/H);pass(Q.hell,B);for(const n of[1,2.4]){Q.weich.uniforms.t.value=B.texture;Q.weich.uniforms.d.value.set(n/B.width,0);pass(Q.weich,C);Q.weich.uniforms.t.value=C.texture;Q.weich.uniforms.d.value.set(0,n/B.height);pass(Q.weich,B);}
+      Q.ende.uniforms.t.value=R.texture;Q.ende.uniforms.b.value=B.texture;pass(Q.ende,null);}
+    renderer.shadowMap.autoUpdate=sa;}
+  return{an,zeichne(sc,cam,mitNach){if(EIGENGL&&gl2){eigen(sc,cam,mitNach);return;}renderer.render(sc,cam);if(mitNach)this.nach();},aus(){tot=true;weg();needRender=Math.max(needRender||0,2);},nach(){if(!an())return;try{if(!Q)Q=bau();renderer.getDrawingBufferSize(v2);if(v2.x!==W||v2.y!==H){weg();W=v2.x;H=v2.y;T=new THREE.DataTexture(null,W,H,THREE.RGBFormat);T.minFilter=T.magFilter=THREE.LinearFilter;T.needsUpdate=true;
         const o={minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat,depthBuffer:false,stencilBuffer:false},w=Math.max(8,W>>2),h=Math.max(8,H>>2);B=new THREE.WebGLRenderTarget(w,h,o);C=new THREE.WebGLRenderTarget(w,h,o);pruef=1;}
       const gl=renderer.getContext(),vor=pruef?probe(gl):0;if(pruef)while(gl.getError());renderer.copyFramebufferToTexture(null2,T);if(pruef&&gl.getError())throw new Error('Kopie');const sa=renderer.shadowMap.autoUpdate;renderer.shadowMap.autoUpdate=false;const p=(m,z)=>{Q.q.material=m;renderer.setRenderTarget(z);renderer.render(Q.sc,Q.cam);};
       Q.hell.uniforms.t.value=T;Q.hell.uniforms.p.value.set(1/W,1/H);p(Q.hell,B);for(const n of[1,2.4]){Q.weich.uniforms.t.value=B.texture;Q.weich.uniforms.d.value.set(n/B.width,0);p(Q.weich,C);Q.weich.uniforms.t.value=C.texture;Q.weich.uniforms.d.value.set(0,n/B.height);p(Q.weich,B);}
       Q.ende.uniforms.t.value=T;Q.ende.uniforms.b.value=B.texture;p(Q.ende,null);renderer.shadowMap.autoUpdate=sa;
       if(pruef){pruef=0;const n=probe(gl);if(vor>40&&n<vor*.4)throw new Error('Bild '+vor+' > '+n);}}catch(e){tot=true;weg();try{renderer.setRenderTarget(null);renderer.render(scene,camera);}catch(x){}console.warn('Nachbild Karte',e);}}};})();
-const PRM={n:0,s:0};function prWatch(dt){if(PRATIO<=1.25&&!KNB.an())return;PRM.n++;PRM.s+=dt;if(PRM.n>=90){const avg=PRM.s/PRM.n;PRM.n=0;PRM.s=0;if(avg>0.034){if(KNB.an()){KNB.aus();return;}PRATIO=Math.max(1.25,PRATIO-0.25);renderer.setPixelRatio(PRATIO);resize();}}}
+/* Wird die Karte zäh, sinkt erst das Nachbild, dann die Schärfe. 31.12.: Laderuckler zählen nicht mehr (12 s Schonzeit nach dem Laden und nach jeder Schlacht, Mittelwert der Reihe statt Durchschnitt); läuft es danach lange mit vollen 60, kommt eine Stufe Schärfe zurück, höchstens zweimal je Sitzung. */
+const PRM={L:[],ab:0,S:null,gut:0,hoch:0};function prWatch(dt){const t=performance.now();if(PRM.S!==S){PRM.S=S;prSchon();}if(t<PRM.ab)return;PRM.L.push(dt);if(PRM.L.length<90)return;const m=PRM.L.sort((a,b)=>a-b)[45];PRM.L=[];
+  const setz=x=>{PRATIO=x;renderer.setPixelRatio(PRATIO);resize();};
+  if(m>.034){PRM.gut=0;if(KNB.an())KNB.aus();else if(PRATIO>1.25)setz(Math.max(1.25,PRATIO-.25));return;}
+  PRM.gut=m<.0185?PRM.gut+1:0;if(PRM.gut>=6&&PRM.hoch<2){PRM.gut=0;const z=Math.min(window.devicePixelRatio||1,GFX_CAP[GFX.q]||2);if(PRATIO<z-.01){PRM.hoch++;setz(Math.min(z,PRATIO+.25));}}}
+function prSchon(){PRM.ab=performance.now()+12000;PRM.L=[];PRM.gut=0;}
 const scene=new THREE.Scene();
 scene.background=new THREE.Color('#16262e');
 scene.fog=new THREE.Fog('#16262e',24,52);
@@ -129,14 +152,18 @@ const TF=STIMMUNG+`uniform sampler2D map,pid,pal,det,aux,bod,luft,berg;uniform f
       float s00=bsd(b0,id,dd),s10=bsd(b0+e1,id,dd),s01=bsd(b0+e2,id,dd),s11=bsd(b0+e1+e2,id,dd);
       float sd=mix(mix(s00,s10,fq.x),mix(s01,s11,fq.x),fq.y);
       if(gO>=0.0&&(nb>65533.5||abs(nb-id)<0.5))nb=gO;if(sd<0.0&&nb<65533.5){float t0=id;id=nb;nb=t0;}dd=abs(sd);}
-    float aaC=max(fwidth(cd)*0.8,0.18);float landK=smoothstep(-aaC,aaC,cd);
+    float fwC=fwidth(cd),aaC=max(fwC*0.8,0.18);float landK=smoothstep(-aaC,aaC,cd);
+    bool anLand=cd>-aaC-fwC*2.5,anMeer=cd<aaC+fwC*2.5;   // 31.12.: Wasser unter Land und Land unter Wasser nicht mehr mitrechnen (Gewicht dort genau null); Rand mit Zugabe, damit die Bildstufen der Texturen an der Küste stimmen
     vec3 base=texture2D(map,vUv).rgb;base=mix(base,vec3(0.42,0.46,0.27),smoothstep(0.02,0.10,base.b-base.r)*landK);   // Meerfarbe unter schmalem Land
     vec2 Wr=mat2(0.8,0.6,-0.6,0.8)*W;float pxW=length(fwidth(W)),nr=1.0-smoothstep(0.004,0.02,pxW);
+    vec4 b1=vec4(0.0),b2=texture2D(bod,Wr*0.31+0.19),b3=texture2D(bod,W*0.083+0.4);float dn=0.0,dn2=0.0,kueste=0.0;vec3 lc=vec3(0.0),lc0=lc,pc=lc,wc=lc;
+    float cs=texture2D(det,W*0.021+vec2(time*0.0021,time*0.0013)).r*0.6+texture2D(det,W*0.047+vec2(time*0.0033,-time*0.0011)).r*0.4;
+    if(anLand){
     {vec2 wp=vec2(texture2D(bod,W*0.21).r+texture2D(bod,W*0.77).g*0.4,texture2D(bod,W.yx*0.23+0.4).r+texture2D(bod,W.yx*0.71+0.2).g*0.4)-0.7;ax.g=texture2D(aux,vUv+wp*0.85/wsz).g;}   // v325: Ackerland mit unregelmäßigem Rand
     float wue=smoothstep(0.5,0.68,base.r)*smoothstep(0.1,0.2,base.r-base.b)*smoothstep(0.015,0.05,base.r-base.g);
-    float dn=texture2D(det,W*1.56).r*0.6+texture2D(det,Wr*0.38+0.37).r*0.4;
-    float dn2=texture2D(det,Wr*5.15).r;
-    vec3 lc=base*(0.84+0.32*dn)*(1.0+(0.1+0.14*nr)*(dn2-0.5));
+    dn=texture2D(det,W*1.56).r*0.6+texture2D(det,Wr*0.38+0.37).r*0.4;
+    dn2=texture2D(det,Wr*5.15).r;
+    lc=base*(0.84+0.32*dn)*(1.0+(0.1+0.14*nr)*(dn2-0.5));
     {float sk=smoothstep(0.5,0.68,base.r)*smoothstep(0.1,0.2,base.r-base.b)*smoothstep(0.015,0.05,base.r-base.g);
      lc=mix(lc,vec3(dot(lc,vec3(0.3,0.59,0.11)))*vec3(1.05,1.0,0.88),sk*0.5);
      float rp=sin(dot(Wr,vec2(52.0,21.0))+dn*9.0+dn2*3.0);lc*=1.0+sk*nr*0.035*rp*smoothstep(0.3,0.7,dn);
@@ -144,7 +171,7 @@ const TF=STIMMUNG+`uniform sampler2D map,pid,pal,det,aux,bod,luft,berg;uniform f
      lc*=1.0-sk*0.20;lc*=1.0+sk*dm*0.30*(smoothstep(0.0,0.72,dt)*(1.0-smoothstep(0.72,0.86,dt))-0.45);
      lc=mix(lc,lc*vec3(1.05,0.93,0.82),sk*smoothstep(0.5,0.66,texture2D(det,W*0.0071+0.2).r)*0.7);
      float tal=smoothstep(0.10,0.62,ax.g+(dn-0.6)*0.35)*sk;lc=mix(lc,vec3(0.30,0.385,0.165)*(0.72+0.5*dn),tal*0.92);}
-    vec4 b1=texture2D(bod,W*1.15),b2=texture2D(bod,Wr*0.31+0.19),b3=texture2D(bod,W*0.083+0.4);
+    b1=texture2D(bod,W*1.15);
     vec2 bnm=(b1.ba-0.5)*0.9+(b2.ba-0.5)*0.75;float bh=(b1.r-0.5)*0.6+(b2.r-0.5)*0.55;
     {float erd=smoothstep(0.60,0.80,b2.g*0.55+b3.g*0.45+(0.5-b1.r)*0.18);   // offene Erde zwischen dem Gras
      vec3 ec=mix(vec3(0.36,0.29,0.20),vec3(0.50,0.43,0.31),b1.r);lc=mix(lc,ec*(0.55+0.9*dot(base,vec3(0.3,0.59,0.11))),erd*0.62);
@@ -161,7 +188,7 @@ const TF=STIMMUNG+`uniform sampler2D map,pid,pal,det,aux,bod,luft,berg;uniform f
      else if(uSea<1.5){lc=mix(lc,lc*vec3(1.05,1.02,0.88),0.55);}
      else if(uSea<2.5){float he=smoothstep(28.0,38.0,al);lc=mix(lc,lc*vec3(1.11,0.98,0.76),0.55*he);lc=mix(lc,lc*vec3(1.16,0.86,0.62),he*0.42*smoothstep(0.48,0.66,b2.g*0.5+b3.r*0.5));}
      else{float sn=max(smoothstep(43.5,48.5,al+(dn-0.5)*5.0),smoothstep(0.32,0.6,vW.y+(dn-0.5)*0.1)*smoothstep(28.0,36.0,al));float fl=0.62*smoothstep(0.42,0.62,b1.r*0.45+b2.g*0.55)+0.38*smoothstep(0.35,0.6,b3.g);lc=mix(lc*vec3(0.90,0.89,0.86),vec3(0.90,0.885,0.865)*(0.84+0.16*dn+0.10*(b1.r-0.5)),sn*(1.0-0.30*fl));}}   // v328: Schnee warm-weiß und lückenhaft statt blauer Fläche
-    float kueste=0.0,fels=0.0;
+    float fels=0.0;
     if(cd>-3.0&&cd<4.5){
       float zug=texture2D(det,W*0.043+0.21).r*0.6+texture2D(det,W*0.11).r*0.4;   // welche Küstenabschnitte felsig sind
       fels=clamp(smoothstep(0.67,0.72,zug)+smoothstep(0.12,0.3,vW.y)*smoothstep(0.46,0.6,zug),0.0,1.0);
@@ -181,7 +208,7 @@ const TF=STIMMUNG+`uniform sampler2D map,pid,pal,det,aux,bod,luft,berg;uniform f
        lc*=1.0+gk*((k1.r-0.5)*0.34+(k2.r-0.5)*0.26+(k1.a-0.5)*0.22);
        float busch=smoothstep(0.58,0.72,k1.g*0.45+k2.r*0.55+(b1.r-0.5)*0.3);lc=mix(lc,lc*mix(vec3(0.80,0.80,0.66),vec3(0.66,0.82,0.58),grn),busch*gk*0.75*(1.0-kueste));
        lc=mix(lc,vec3(0.68,0.64,0.54),step(0.86,k2.r)*step(0.6,k1.g)*gk*0.45);}}
-    vec3 lc0=lc;
+    lc0=lc;
     float fm=ax.g*(1.0-kueste)*smoothstep(1.2,2.8,cd)*(1.0-smoothstep(0.012,0.055,1.0-normalize(vN).y));   // keine Felder an Hängen und am Strand
     fm*=mix(1.0,smoothstep(0.22,0.5,fm),wue);   // in der Wüste nur am Wasser
     if(fm>0.02){
@@ -215,7 +242,7 @@ const TF=STIMMUNG+`uniform sampler2D map,pid,pal,det,aux,bod,luft,berg;uniform f
     vec2 gu=W*3.37;
     float gx=texture2D(det,gu+vec2(0.04,0.0)).r-texture2D(det,gu-vec2(0.04,0.0)).r,gz=texture2D(det,gu+vec2(0.0,0.04)).r-texture2D(det,gu-vec2(0.0,0.04)).r;
     float rough=smoothstep(0.06,0.3,1.0-N.y)+smoothstep(0.3,1.0,vW.y)*0.7;
-    N=normalize(N+vec3(gx,0.0,gz)*0.55*rough*(1.0-smoothstep(0.012,0.035,length(fwidth(W)))));
+    N=normalize(N+vec3(gx,0.0,gz)*0.55*rough*(1.0-smoothstep(0.012,0.035,pxW)));
     N=normalize(N+vec3(bnm.x,0.0,bnm.y)*0.85);
     // Gebirge (v324): Grate, Rinnen und Schutthalden aus der Erosionskachel; der grobe Anteil steckt schon im Gelände, hier kommt nur das Feine dazu
     float gK=smoothstep(0.24,0.62,vW.y)*(1.0-kueste)*uBerg*(0.22+0.78*smoothstep(0.012,0.09,1.0-N.y)),gR=0.5,cav=0.0;
@@ -240,24 +267,26 @@ const TF=STIMMUNG+`uniform sampler2D map,pid,pal,det,aux,bod,luft,berg;uniform f
       float bh2=uBerg*smoothstep(0.24,0.42,vW.y);if(bh2>0.01){vec2 u2=W/2.1+0.31;vec3 e0=texture2D(berg,u2).rgb,e1=texture2D(berg,u2,4.0).rgb;float ce=clamp(0.5+(e0.b-e1.b)*12.0,0.0,1.0);N=normalize(N+vec3((e0.r-e1.r)*2.0,0.0,(e0.g-e1.g)*2.0)*2.4*st*bh2*(1.0-gK*0.9));hang=mix(hang,vec3(0.50,0.475,0.43)*(0.7+0.5*s1.r),smoothstep(0.55,0.85,ce)*bh2*0.75);hang*=mix(1.0,0.48+0.98*ce,bh2);}   // v359: Runsen und Felsrippen auch an kleinen Bergen
 
       lc=mix(lc,hang,st*0.92);}}
-    vec3 pc=mix(lc0,lc,max(rk,0.6*smoothstep(0.12,0.26,slope)*smoothstep(0.13,0.24,vW.y)));
+    pc=mix(lc0,lc,max(rk,0.6*smoothstep(0.12,0.26,slope)*smoothstep(0.13,0.24,vW.y)));
     float snl=(uSea>2.5?1.12:uSea>1.5?1.5:uSea>0.5?1.72:1.38)+(0.45-gR)*0.55*gK;{float la=abs(uLat.x-(vW.z-uLat.y)/uLat.z);snl+=1.6*(1.0-smoothstep(24.0,38.0,la));}snl-=0.74;float sn=smoothstep(snl,snl+0.25,vW.y+(dn-0.5)*0.5+(dn2-0.5)*0.08*nr)*(1.0-smoothstep(0.5,0.74,slope))*mix(1.0,1.0-smoothstep(0.10,0.34,(1.0-N.y)*0.75+slope*0.45+(gR-0.5)*0.34+(b1.r-0.5)*0.16)*0.93,gK);sn=max(sn,smoothstep(snl+0.3,snl+0.55,vW.y)*0.6*(1.0-smoothstep(0.7,0.9,slope)));
     vec3 snC=mix(vec3(0.86,0.93,1.05),vec3(0.90,0.90,0.90),step(2.5,uSea))*(0.90+0.16*gR);lc=mix(lc,snC,sn);pc=mix(pc,snC,sn);
     float rex=1.25+0.75*mtn;vec3 Nl=normalize(vec3(N.x*rex,N.y,N.z*rex));float dif=max(dot(Nl,sunDir)*0.76+0.24,0.0);
     float ao=1.0-vSh.x*(0.26+0.2*mtn),shd=1.0-vSh.y*0.34;
     vec3 amb=mix(vec3(0.44,0.42,0.40),vec3(0.45,0.50,0.58),smoothstep(0.55,1.0,Nl.y))*ao;
-    float cs=texture2D(det,W*0.021+vec2(time*0.0021,time*0.0013)).r*0.6+texture2D(det,W*0.047+vec2(time*0.0033,-time*0.0011)).r*0.4,cld=smoothstep(0.52,0.66,cs)*0.32*(1.0-smoothstep(0.03,0.12,length(fwidth(W))));
+    float cld=smoothstep(0.52,0.66,cs)*0.32*(1.0-smoothstep(0.03,0.12,pxW));
     vec3 Lf=amb*uAmbC+uSunC*dif*0.98*shd*(0.75+0.25*ao)*(1.0-cld);lc*=Lf;pc*=Lf;
+    }
+    if(anMeer){
     float sd=max(0.0,-cd);
     float dw=texture2D(det,W*0.05).r-0.5;float lb=dot(texture2D(map,vUv+vec2(dw,-dw)*0.004,5.0).rgb,vec3(0.3,0.59,0.11));
     float dep=smoothstep(0.08,0.5,1.0-lb*2.2);dep=mix(dep,max(dep,smoothstep(3.0,15.0,sd)),0.62);
     float g1=texture2D(det,W*0.013+0.7).r,g2=texture2D(det,Wr*0.031+0.2).r,g3=texture2D(det,W*0.083+vec2(time*0.0009,0.0)).r;
-    vec3 wc=mix(vec3(0.150,0.288,0.335),vec3(0.062,0.138,0.215),dep);
+    wc=mix(vec3(0.150,0.288,0.335),vec3(0.062,0.138,0.215),dep);
     wc*=1.0+0.16*(g1-0.6)+0.08*(g2-0.6);                                              // Strömungen und Untergrund
     wc=mix(wc,vec3(0.135,0.335,0.355),(1.0-smoothstep(0.0,6.0,sd+(g3-0.6)*5.0))*0.7);   // Türkis im Flachen
     wc=mix(wc,vec3(0.36,0.47,0.40),(1.0-smoothstep(0.0,1.6,sd))*0.6);
     wc=mix(wc,wc*0.62,smoothstep(0.55,0.68,b3.g*0.5+b2.g*0.5)*(1.0-smoothstep(1.0,4.0,sd)));   // Seegras und Riffe
-    float pxw=length(fwidth(W)),wf=1.0-smoothstep(0.012,0.05,pxw);
+    float pxw=pxW,wf=1.0-smoothstep(0.012,0.05,pxw);
     // gerichtete Dünung in vier Größen: Sinuszüge quer zum Wind, durch Rauschen verzogen und in Gruppen an- und abschwellend
     vec2 wg=vec2(0.0);float kamm=0.0;
     {float vz=(texture2D(det,W*0.052).r-0.6)*4.0+(g3-0.6)*2.5;
@@ -294,6 +323,7 @@ const TF=STIMMUNG+`uniform sampler2D map,pid,pal,det,aux,bod,luft,berg;uniform f
     }
     wc=mix(wc,vec3(0.78,0.83,0.82),sfm*0.66*wf+sfm*0.22*(1.0-wf));
     wc*=1.0-0.15*smoothstep(0.42,0.80,cs*0.72+g3*0.16+b2.g*0.12+(g2-0.6)*0.3)*(1.0-smoothstep(0.05,0.2,pxw));             // Wolkenschatten ziehen übers Meer
+    }
     vec3 col=mix(wc,lc,landK);
     float own=id>65533.5?nb:id;
     if(own<65533.5&&landK>0.001){

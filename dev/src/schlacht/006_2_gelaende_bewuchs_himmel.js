@@ -100,6 +100,9 @@ let LETZT=null;
 /* ================= PLAN ================= */
 /* o.schlacht: Fassung für die Echtzeitschlacht. Die Burg liegt auf einem Bergsporn, die Hochfläche davor wird zum Feld hin breit, der Halsgraben ist an der Sturmstelle zugeschüttet,
    Brücke und Durchfahrten sind breiter. o.feld(x,z) = Höhe des Schlachtfelds in Burgmetern. Zusätzlich: P.sturm (Stellen für Leitern mit Holztreppe innen). */
+/* Feldseite der Hochfläche (30.12.): Der Abbruch geht ab der Burg in eine runde Böschung über. Vorher stand er als Sägezahnkante im 4-m-Netz des Schlachtfelds. Die Hochfläche selbst bleibt gleich. */
+function boeschung(x,z,h,GX,sporn,y){if(x<=GX+3)return h;const d=Math.abs(z)-sporn(x);if(d<=0)return h;let w=klemm((x-GX-3)/10,0,1);w=w*w*(3-2*w);
+  const q=y-.55*d*d/(d+11)+(fb(x*.06,z*.06,977)-.5)*2.2*klemm(d/8,0,1);return lerp(h,Math.max(h,Math.min(y,q)),w);}
 function plan(o={}){
   if(o.art&&ART[o.art])return planArt(o);
   const SL=!!o.schlacht;
@@ -162,7 +165,7 @@ function plan(o={}){
     const fels=(d,y)=>{if(d<=0)return y;const e=Math.max(0,d+(fb(x*.11,z*.11,nsaat+3)-.5)*6*Math.min(1,d/2.5)-.9),K=7+fb(x*.05,z*.05,nsaat+5)*9;let q=y-(Math.min(e,K/2.5)*2.5+Math.max(0,e-K/2.5)*.64);if(e>0)q+=(fb(x*.23,z*.23,nsaat+9)-.5)*3.4*Math.min(1,e/3)+(fb(x*.7,z*.7,nsaat+11)-.5)*.9*Math.min(1,e);return Math.min(y,q);};
     for(const f of P.fels){const d=abstand(x,z,f.umriss);if(d<=0){h=Math.max(h,f.y);continue;}if(f.y-d*.6>h-6)h=Math.max(h,fels(d,f.y));}
     /* Bergrücken auf der Angriffsseite, läuft nach Osten weiter */
-    if(SL){const t=x-(GX-8),d=t<0?Math.hypot(t,Math.max(0,Math.abs(z)-17)):Math.abs(z)-P.sporn(x);h=Math.max(h,fels(d*.9,lerp(YA,fe,st01(22,75,x-GX))));}
+    if(SL){const t=x-(GX-8),d=t<0?Math.hypot(t,Math.max(0,Math.abs(z)-17)):Math.abs(z)-P.sporn(x);h=Math.max(h,fels(d*.9,lerp(YA,fe,st01(22,75,x-GX))));h=boeschung(x,z,h,GX,P.sporn,lerp(YA,fe,st01(22,75,x-GX)));}
     else{const xr=GX-8,cz=Math.sin((x-xr)*.031)*7,d=Math.hypot(Math.max(0,xr-x),Math.max(0,Math.abs(z-cz)-17+Math.max(0,x-120)*.03)),y=YA+klemm((x-GX-18)*.05,0,7)-klemm((x-190)*.22,0,45);h=Math.max(h,d<=0?y+(fb(x*.09,z*.09,nsaat+13)-.5)*.7*klemm((x-GX-14)/10,0,1):fels(d*.9,y));}
     /* Halsgraben quer durch den Rücken */
     {const m=GX+(fb(z*.09,3,nsaat+21)-.5)*3*klemm((Math.abs(z)-10)/10,0,1),q=Math.abs(x-m)-P.graben.halbbreite;const c=P.graben.sohle+Math.max(0,q)*3.3+(fb(x*.4,z*.4,nsaat+23)-.5)*1.1;if(c<h)h=c;}
@@ -170,7 +173,7 @@ function plan(o={}){
   P.hoehe=(x,z)=>{let h=P.rohhoehe(x,z);
     let best=9,by=0;for(let i=1;i<pfad.length;i++){const a=pfad[i-1],b=pfad[i],[d,t]=strecke(x,z,[a[0],a[2]],[b[0],b[2]]);if(d<best){best=d;by=lerp(a[1],b[1],t);}}
     if(best<6&&x>GX+6.2){const k=best<2.2?1:1-(best-2.2)/3.8;h+=(by-h)*k*k*(3-2*k);}
-    for(const r of P.rampen){const[d,t]=strecke(x,z,r.von,r.nach),w=r.breite/2,rd=r.damm?4.5:.9;if(d<w+rd&&t>0&&t<1){let k=d<w?1:1-(d-w)/rd;if(r.damm){k=k*k*(3-2*k);if(h>lerp(r.von[2],r.nach[2],t))continue;}h+=(lerp(r.von[2],r.nach[2],t)-h)*k;}}
+    for(const r of P.rampen){if(r.damm&&!P.mitDamm)continue;const[d,t]=strecke(x,z,r.von,r.nach),w=r.breite/2,rd=r.damm?4.5:.9;if(d<w+rd&&t>0&&t<1){let k=d<w?1:1-(d-w)/rd;if(r.damm){k=k*k*(3-2*k);if(h>lerp(r.von[2],r.nach[2],t))continue;}h+=(lerp(r.von[2],r.nach[2],t)-h)*k;}}
     return h;};
 
   /* ---- Türme ---- */

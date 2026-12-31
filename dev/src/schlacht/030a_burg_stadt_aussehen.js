@@ -1,6 +1,7 @@
 /* Burg in der Schlacht, Teil 3: Aussehen, Tore, Leitern, Rammbock */
 if(BU)BU.bild=()=>{const Sg={},t0=performance.now(),G0=new THREE.Group();scene.add(G0);BU.gruppe=G0;BU.P.matFeld=matGel;const R=BURG.bauen(G0,BU.P,{schlacht:Sg,figuren:false}),g=R.gruppe;g.rotation.y=BU.s*PI/2;g.position.set(0,BU.Y0,BU.s*BU.Zo);G0.updateMatrixWorld(true);
   G0.traverse(m=>{if(m.isMesh){m.matrixAutoUpdate=false;if(!m.userData.ohneBacken)m.layers.enable(2);for(const q of[].concat(m.material))if(!GMATS.includes(q))GMATS.push(q);}});TEXS.push(...HAUS.stapel);
+  BU.naht(G0);
   const W=HAUS.werk,HO=W.lin('#7d6247'),AL=W.lin('#6a5a48');W.start(77,0);{const M4=(rx,ry,rz,x,y,z)=>new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(rx,ry,rz)).setPosition(x,y,z);   // Rammbock unter einem Schutzdach
     W.rein(M4(PI/2,0,0,0,1.15,-2.3),()=>W.rohr('holz',.2,.22,4.9,10,AL));W.rein(M4(PI/2,0,0,0,1.15,2.45),()=>W.rohr('glas',.24,.17,.4,10,[1.7,1.6,1.5]));
     for(const s of[-1,1]){W.kasten('holz',s*1.05-.09,.35,-2,s*1.05+.09,.6,2,HO);for(const z of[-1.8,0,1.8])W.kasten('holz',s*1.05-.08,.5,z-.08,s*1.05+.08,1.9,z+.08,HO);for(const z of[-1.3,1.3])W.rad(s*1.3,.45,z,.45,PI/2);
@@ -8,10 +9,12 @@ if(BU)BU.bild=()=>{const Sg={},t0=performance.now(),G0=new THREE.Group();scene.a
     for(const z of[-1.4,1.4])W.kasten('holz',-1.05,1.85,z-.07,1.05,1.98,z+.07,HO);}
   const ram=W.netz();ram.userData.sonne=0;ram.castShadow=ram.receiveShadow=true;scene.add(ram);
   BU.R=R;const m=new THREE.Group();m.userData={brand:[],burg:R,ms:Math.round(performance.now()-t0)};window._burgMs=m.userData.ms;
-  const setz=()=>{for(let k=0;k<BU.n;k++){Sg.zu[k].visible=!BU.offen[k];Sg.auf[k].visible=BU.offen[k];const i=BU.P.sturm.findIndex(q=>q.ring===BU.WERTE.RF[k]);if(i>=0)Sg.leitern[i].visible=BU.leiter[k];}};
-  WA.neu=q=>{if(!q){BU.neuStand();setz();return;}if(q.offen)BU.offen[q.ring]=true;if(q.leiter)BU.leiter[q.ring]=true;BU.neuNetz();setz();};setz();
-  const park=BU.toW(BU.GX+30,BU.P.bruecke.nach[2]+9);WA.bild=t=>{if(!WA.ram){ram.visible=false;return;}const u=U.find(v=>v.wA&&!v.wA.k&&!gone(v)&&v.state!=='flieht'&&!v.ele);let x=ram.position.x,z=ram.position.z;if(phase==='aufstellung'){x=park[0];z=park[1];ram.rotation.y=BU.s>0?0:PI;}
-    else if(u){const da=!u.hasDest&&!u.engaged,q=u.wA;if(da){const d=-q.hb-3.1+Math.max(0,Math.sin(t*2.6))*.9;x=qx(q,d);z=qz(q,d);ram.rotation.y=qf(q)+PI;}else{const a=u.f;x=u.cx+Math.sin(a)*6.4;z=u.cz+Math.cos(a)*6.4;ram.rotation.y=a;}}ram.visible=!(!u&&phase!=='aufstellung'&&BU.offen.every(Boolean));ram.position.set(x,H(x,z),z);};
+  const setz=()=>{for(let k=0;k<BU.n;k++){Sg.zu[k].visible=!BU.offen[k];const tq=WA.L.find(q=>!q.k&&q.ring===k);Sg.auf[k].visible=BU.offen[k]&&!!(tq&&tq.innen);const i=BU.P.sturm.findIndex(q=>q.ring===BU.WERTE.RF[k]);if(i>=0)Sg.leitern[i].visible=BU.leiter[k];}};
+  WA.neu=q=>{if(!q){BU.neuStand();setz();return;}if(q.wehr){if(q.offen)BRE.oeffne(q);}else if(q.offen)BU.offen[q.ring]=true;if(q.leiter)BU.leiter[q.ring]=true;BU.neuNetz();setz();};setz();
+  WA.ramM=ram;WA.bild=t=>{if(!WA.ram&&ram.visible&&spielzeit<WA.ramAsche)return;const g=GER.L.find(g=>g.art==='ram');if(!WA.ram||!g){ram.visible=false;return;}const u=g.u&&!g.holt?g.u:null;let x=g.x,z=g.z;
+    if(u){const q=u.wA;if(q&&!q.k&&!u.wQ&&!u.hasDest&&!u.engaged){const d=-q.hb-3.1+Math.max(0,Math.sin(t*2.6))*.9;x=qx(q,d);z=qz(q,d);ram.rotation.y=qf(q)+PI;}else{x=u.cx+Math.sin(u.f)*6.4;z=u.cz+Math.cos(u.f)*6.4;ram.rotation.y=u.f;}}
+    else if(phase==='aufstellung')ram.rotation.y=BU.s>0?0:PI;
+    ram.visible=!(!g.u&&phase!=='aufstellung'&&BU.offen.every(Boolean));ram.position.set(x,H(x,z),z);};
   return m;};
 const STADTWAND=(function(){
   if(BU)return BU.bild();
@@ -23,7 +26,7 @@ const STADTWAND=(function(){
   // Atlas: Zeile 0/1 Fassaden, 2 Dächer, 3 Mauerwerk, Scharten, Tor, Holz
   // Neue Mauer (wehr.js): Mittelalter-Sturm ohne Stil und Holz; ?mauerbild=alt zeigt die alte
   const NEUW=!!(WA&&W.ep===2&&!stil&&!holz&&renderer.capabilities.isWebGL2&&new URLSearchParams(location.search).get('mauerbild')!=='alt');
-  const D=256,SK=(()=>{try{return localStorage.getItem('schlachtGrafik')==='niedrig'?1:2;}catch(e){return 2;}})(),cv=document.createElement('canvas');cv.width=cv.height=D*4*SK;const g=cv.getContext('2d');g.scale(SK,SK);const ro=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h);},rgbA=(v,a)=>`rgba(${v},${v},${v},${a})`;
+  const D=256,SK=BILD_STUFE==='niedrig'?1:2,cv=document.createElement('canvas');cv.width=cv.height=D*4*SK;const g=cv.getContext('2d');g.scale(SK,SK);const ro=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h);},rgbA=(v,a)=>`rgba(${v},${v},${v},${a})`;
   const grund=(cx,cy,c)=>{ro(cx,cy,D,D,c);g.save();g.beginPath();g.rect(cx,cy,D,D);g.clip();for(let k=0;k<620;k++){const q=zf()<.5,gr=k<90?16+zf()*34:2+zf()*11;const x=cx+zf()*D,y=cy+zf()*D,fa=q?'58,42,26,':'255,248,230,',al=(k<90?.10:.075)*zf();if(k<90){const u=g.createRadialGradient(x,y,0,x,y,gr);u.addColorStop(0,`rgba(${fa}${al})`);u.addColorStop(1,`rgba(${fa}0)`);g.fillStyle=u;g.fillRect(x-gr,y-gr,gr*2,gr*2);}else{g.fillStyle=`rgba(${fa}${al})`;g.beginPath();g.ellipse(x,y,gr*.55,gr*(.2+zf()*.3),zf()*3,0,TAU);g.fill();}}
     for(let k=0;k<5;k++){const x=cx+zf()*D,y=cy+D*(.5+zf()*.45),q=5+zf()*13;g.fillStyle='rgba(120,92,66,.34)';g.beginPath();for(let a=0;a<9;a++){const w=a/9*TAU,l=q*(.55+zf()*.7);g[a?'lineTo':'moveTo'](x+Math.cos(w)*l*1.3,y+Math.sin(w)*l*.8);}g.fill();}g.restore();   // weiche Flecken und abgeplatzter Putz statt Rechtecke (27.12.)
     const u=g.createLinearGradient(0,cy+D*.72,0,cy+D);u.addColorStop(0,'rgba(50,38,24,0)');u.addColorStop(1,'rgba(50,38,24,.42)');g.fillStyle=u;g.fillRect(cx,cy,D,D);};
@@ -91,7 +94,7 @@ const STADTWAND=(function(){
   // Relief aus demselben Bild (26.12.): Fugen, Ziegelreihen, Fenster und Balken liegen tiefer oder höher; Rauheit steckt im vierten Kanal
   const relief=(()=>{const N=Math.min(cv.width,1536),c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d');x.drawImage(cv,0,0,N,N);const im=x.getImageData(0,0,N,N),d=im.data,h=new Float32Array(N*N);for(let i=0;i<N*N;i++)h[i]=(d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11)/255;
     for(let y=0;y<N;y++){const yo=(y?y-1:0)*N,yu=(y<N-1?y+1:y)*N,o=y*N;for(let q=0;q<N;q++){const l=q?q-1:0,r_=q<N-1?q+1:q,dx=Math.max(-.32,Math.min(.32,h[o+r_]-h[o+l])),dy=Math.max(-.32,Math.min(.32,h[yu+q]-h[yo+q])),i=(o+q)*4,k=1/Math.sqrt(1+(dx*dx+dy*dy)*9);d[i]=127.5-dx*3*k*127.5;d[i+1]=127.5+dy*3*k*127.5;d[i+2]=127.5+k*127.5;d[i+3]=255;}}
-    x.putImageData(im,0,0);const t2=new THREE.CanvasTexture(c);t2.anisotropy=4;t2.minFilter=THREE.LinearMipmapLinearFilter;TEXS.push(t2);return t2;})();
+    x.putImageData(im,0,0);const t2=new THREE.CanvasTexture(c);t2.anisotropy=4;t2.minFilter=THREE.LinearMipmapLinearFilter;TEXS.push(t2);F2.loslassen(t2);return t2;})();F2.loslassen(tex);
   // --- Bausteine
   const matt=c=>{const l=c[0]*.3+c[1]*.59+c[2]*.11;return c.map((v,i)=>(l+(v-l)*.82)*[.90,.84,.77][i]);};   // gedeckt und rau, aber warm statt grau (23.12.)
   const P=[],Nn=[],Cc=[],Uv=[],dz=W.seite===0?-1:1,lz=x=>RI?RI.cz:WA?wandZ(0):dz*(FELD_Z+30+x*x/1500),lin=(a,b,c)=>[a,b,c].map(v=>Math.pow(v/255,2.2)),vA=new THREE.Vector3(),vB=new THREE.Vector3(),vN=new THREE.Vector3();
@@ -564,18 +567,18 @@ float ab=sin(p.x*.31+sin(p.y*.23)*2.)*sin(p.y*.27+sin(p.x*.19)*2.)*.5+.5;vec3 hc
     const PARK=RI?-40:-52,pkt=(s,d)=>RI?RI.pos(s,d):[s,wandZ(d)],dreh=dz>0?0:PI;
     WA.bild=t=>{if(W.offen){turm.visible=ram.visible=false;return;}const vor=phase==='aufstellung';for(const q of WA.L)stufeSetzen(q);
       {const v=WA.towU,q=WA.towQ;if(q){turm.visible=!q.offen;turm.position.set(qx(q,-6.2),RI?H(q.x,q.z):boden(0),qz(q,-6.2));if(RI)turm.rotation.y=qf(q)+PI;}else if(v&&!gone(v)){turm.visible=true;const dd=Math.min(-6.2,wandD(v.cz,v.cx)+5.2);if(RI){const p=RI.pos(_wgs,dd);turm.position.set(p[0],H(p[0],p[1]),p[1]);turm.rotation.y=qf(wandAbschnitt(p[0],p[1]))+PI;}else turm.position.set(v.cx,H(v.cx,v.cz),wandZ(dd));}
-        else if(vor){turm.visible=WA.tow;{const p=pkt(-24,PARK);turm.position.set(p[0],H(p[0],p[1]),p[1]);if(RI)turm.rotation.y=dreh;}}turm.userData.br.visible=!!q;}
+        else{const g=GER.L.find(g=>g.art==='tow');turm.visible=!!(g&&WA.tow);if(g){turm.position.set(g.x,H(g.x,g.z),g.z);if(RI&&vor)turm.rotation.y=dreh;}}turm.userData.br.visible=!!q;}
       {let n=0,weg=false;if(WA.lad)for(const v of U){const q=v.wA||vor&&!v.art&&!v.fern&&v.vorQ;if(!q||!q.k||v.art)continue;weg=true;if(n>=trag.length||q.leiter||q.offen||v===WA.towU||gone(v)||v.state==='flieht')continue;
           const g=trag[n++],da=!v.hasDest&&!v.engaged&&wandD(v.cz,v.cx)>-9;g.visible=!da||v.wT<9;g.position.set(v.cx,H(v.cx,v.cz),v.cz);g.rotation.y=v.f;}   // am Fuß der Mauer werden sie aufgerichtet
         for(;n<trag.length;n++)trag[n].visible=false;
-        const da=WA.lad&&!weg&&!WA.L.some(q=>q.leiter);liegt.forEach((g,k)=>{const x=17+k*11;g.visible=da;if(da){const p=pkt(x,PARK);g.position.set(p[0],H(p[0],p[1]),p[1]);g.rotation.y=dreh;}});}
+        const da=false;liegt.forEach((g,k)=>{const x=17+k*11;g.visible=da;if(da){const p=pkt(x,PARK);g.position.set(p[0],H(p[0],p[1]),p[1]);g.rotation.y=dreh;}});}
       WA.ramM=ram;if(!WA.ram&&ram.visible&&spielzeit<WA.ramAsche)return;   // das Wrack brennt noch
       if(!WA.ram||WA.nz){ram.visible=false;return;}
-      const zi=v=>v.wA||vor&&v.vorQ,u=U.find(v=>zi(v)&&!zi(v).k&&!gone(v)&&v.state!=='flieht'&&!v.ele&&!v.art);
-      if(u&&!u.wA){const p=RI?RI.pos(_wgs,wandD(u.cz,u.cx)+3.4):[u.cx,wandZ(wandD(u.cz,u.cx)+3.4)];ram.visible=true;ram.position.set(p[0],H(p[0],p[1]),p[1]);ram.rotation.y=RI?qf(wandAbschnitt(p[0],p[1]))+PI:dreh;WA.ramQ=u.vorQ;}
-      else if(u){const da=!u.hasDest&&!u.engaged,d_=Math.min(-4.3,wandD(u.cz,u.cx)+3.4)+(da?Math.max(0,Math.sin(t*2.6))*1.1:0),p=RI?RI.pos(da?u.wA.s:_wgs,d_):[da?u.wA.x:u.cx,wandZ(d_)],x=p[0],z=p[1];ram.visible=true;ram.position.set(x,H(x,z),z);ram.rotation.y=RI?qf(da?u.wA:wandAbschnitt(x,z))+PI:dreh;WA.ramQ=u.wA;}
-      else if(!vor&&ram.visible&&(RI?WA.ramQ&&WA.ramQ.offen:WA.L[3].offen)){const k=.02,X=RI?qx(WA.ramQ,-9,9.5):9.5,Z=RI?qz(WA.ramQ,-9,9.5):wandZ(-9);ram.position.x+=(X-ram.position.x)*k;ram.position.z+=(Z-ram.position.z)*k;ram.position.y=H(ram.position.x,ram.position.z);ram.rotation.y+=((RI?qf(WA.ramQ)+PI:dreh)+.9-ram.rotation.y)*k;}   // Tor offen: die Männer schieben den Rammbock zur Seite
-      else if(vor){ram.visible=true;{const p=pkt(0,PARK);ram.position.set(p[0],H(p[0],p[1]),p[1]);}ram.rotation.y=dreh;}
+      const G_=GER.L.find(g=>g.art==='ram');if(!G_){ram.visible=false;return;}
+      const u=G_.u&&!G_.holt?G_.u:null,q_=u&&(u.wA||vor&&u.vorQ);
+      if(q_&&!q_.k&&u.wA&&!u.hasDest&&!u.engaged){const d_=Math.min(-4.3,wandD(u.cz,u.cx)+3.4)+Math.max(0,Math.sin(t*2.6))*1.1,p=RI?RI.pos(u.wA.s,d_):[u.wA.x,wandZ(d_)];ram.visible=true;ram.position.set(p[0],H(p[0],p[1]),p[1]);ram.rotation.y=RI?qf(u.wA)+PI:dreh;}
+      else if(u){const p=RI?RI.pos(_wgs,wandD(u.cz,u.cx)+3.4):[u.cx,wandZ(wandD(u.cz,u.cx)+3.4)];if(!RI)wandD(u.cz,u.cx);ram.visible=true;ram.position.set(p[0],H(p[0],p[1]),p[1]);ram.rotation.y=RI?qf(wandAbschnitt(p[0],p[1]))+PI:dreh;}
+      else{ram.visible=true;ram.position.set(G_.x,H(G_.x,G_.z),G_.z);if(vor)ram.rotation.y=dreh;}
     };
   }
   if(WA)for(const o of WA.o)WA.neu(o.q);

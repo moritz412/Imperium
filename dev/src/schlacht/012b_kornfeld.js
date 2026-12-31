@@ -87,13 +87,15 @@ float welle=sin(dot(w,vec2(.8,.6))*.34-uWT*1.7+texture2D(uCloud,w*.019).r*7.)*si
   bc*=hell*(1.+.19*reihe*(1.-smoothstep(110.,330.,dd)))*(1.+.26*welle)*(1.+.34*fleck)*mix(vec3(1.),vec3(1.16,1.03,.74),a.g);
   bc*=mix(.80,1.,smoothstep(10.,48.,dd));
   float nieder=smoothstep(.08,.48,vKS.w);
-  if(nieder>0.){vec4 s=texture2D(uAhr,vec2(fq*.45,fp*.17));bc=mix(bc,vKC*(.20+s.r*1.0)*vec3(.82,.74,.64),nieder);}
+  if(nieder>0.){vec4 s=texture2D(uAhr,vec2(fq,fp)/5.3+b.rg*.11);bc=mix(bc,vKC*(.34+s.r*.76)*vec3(.82,.74,.64),nieder);}   // 30.12.: in Fahrtrichtung gestreckt ergab waagrechte Striche
   float saum=smoothstep(.0,.62,vKS.z),fr=texture2D(uAhr,vec2(fq*.9,fp*.31)).r*.55+texture2D(uCloud,w*.21).r*.45;   // Rand: einzelne Halme und Büschel, dahinter schließt sich der Bestand
   bc*=mix(.74,1.,saum);
   diffuseColor=vec4(bc*KTONG,smoothstep(-.10,.10,saum-fr*1.05+.12));
 }`);
   };
-  mat.customProgramCacheKey=()=>'kornfeld5'+WET;GMATS.push(mat);
+  mat.customProgramCacheKey=()=>'kornfeld6'+WET;GMATS.push(mat);
   const m=new THREE.Mesh(g,mat);m.frustumCulled=false;m.receiveShadow=true;scene.add(m);KORNR.m=m;KORNR.n=n/3;
   KORNR.h=(x,z)=>wert(x,z)>.5;
-  const B=KBEST.image.data;for(let j=0;j<KTH;j++)for(let i=0;i<KTW;i++)B[j*KTW+i]=wert((i+.5)/KTW*2*HX-HX,(j+.5)/KTH*2*HZ-HZ)>.6?255:0;KBEST.needsUpdate=true;})();
+  const B=KBEST.image.data,A=new Uint8Array(KTW*KTH);for(let j=0;j<KTH;j++)for(let i=0;i<KTW;i++)A[j*KTW+i]=wert((i+.5)/KTW*2*HX-HX,(j+.5)/KTH*2*HZ-HZ)>.6?1:0;
+  /* 30.12.: zum Rand hin abgestuft (155 = Rand … 255 = innen): die Büschel werden dort niedriger, keine Kulissenkante */
+  for(let j=0;j<KTH;j++)for(let i=0;i<KTW;i++){let s=0;for(let y=-2;y<=2;y++)for(let x=-2;x<=2;x++)s+=A[Math.max(0,Math.min(KTH-1,j+y))*KTW+Math.max(0,Math.min(KTW-1,i+x))];B[j*KTW+i]=A[j*KTW+i]?155+Math.round(100*Math.max(0,Math.min(1,(s/25-.45)*1.9))):0;}KBEST.needsUpdate=true;})();

@@ -95,39 +95,35 @@ SZ.el.addEventListener('click',e=>{if(!SZ.el.classList.contains('fsz'))return;co
 
 // ---------- Reich: Blick über die eigene Karte. Links die Frage, auf der Karte die Regionen, unten was den Herrscher braucht ----------
 const RSZ={l:'ord',reg:null,alt:null};
-const RSZ_L={ord:'Stimmung',sup:'Versorgung',mil:'Gefahr',rel:'Glaube'},RSZ_F={gut:'#a5cf80',mittel:'#e9c277',schlecht:'#e58a62'};
+const RSZ_L={ord:'Ordnung',sup:'Versorgung',mil:'Gefahr',rel:'Glaube'},RSZ_F={gut:'#a5cf80',mittel:'#e9c277',schlecht:'#e58a62'};
 function rszLage(reg){const me=S.player,L=provsOf(me).filter(i=>PROV_DEF[i].reg===reg),l=RSZ.l;
   if(l==='ord'){let w=L[0],v=99;for(const i of L){const o=provOrder(i);if(o<v){v=o;w=i;}}return v<0?['schlecht',`${PROV_DEF[w].city} murrt`]:v<2?['mittel',`${PROV_DEF[w].city} ist unruhig`]:['gut','ruhig'];}
   if(l==='sup'){let w=null,v=9;for(const i of L){const s=S.prov[i].sup?S.prov[i].sup.s:1;if(s<v){v=s;w=i;}}return v<.5?['schlecht',`${PROV_DEF[w].city} fehlt es an Waren`]:v<.75?['mittel','knapp']:['gut','gut versorgt'];}
   if(l==='mil'){let w=null,v=0,g=false;for(const i of L){const t=threat(i,me),r=t/Math.max(1,provDefense(i));if(r>v){v=r;w=i;}if([...ADJ[i]].some(n=>{const o=S.prov[n].owner;return o!==me&&o!=='frei'&&atWar(me,o);}))g=true;}return v>1?['schlecht',`${PROV_DEF[w].city} ist in Gefahr`]:v>0||g?['mittel','Feinde an der Grenze']:['gut','sicher'];}
   const mr=facRel(me),fr=L.filter(i=>S.prov[i].rel&&S.prov[i].rel!==mr);return!fr.length?['gut',relName(mr)]:fr.length>L.length/2?['schlecht','fremder Glaube']:['mittel','gemischter Glaube'];}
 const RSZ_B={unrest:'unrest',slots:'ernte',land:'ernte',kind:'ernte',res:'gelehrte',army:'feldherr',hof:'thron',pol:'aufruhr',gov:'talent',contract:'haendler',fuss:'haendler',posts:'haendler',zug:'wanderzug',inv:'wanderzug',coal:'aufruf',rise:'aufruf',ag:'verschwoerung',rep:'talent',need:'haendler',gold:'haendler',epfoc:'aufruhr',rebel:'revolt'},RSZ_O={marschall:'feldherr',schatzmeister:'haendler',kanzler:'haendler',statthalter:'ernte',priester:'predigt',gelehrter:'gelehrte'};
-function rszKarten(){if(RSZ.reg){const r=RSZ.reg,L=[],X=landAn()?landVon(r):null;
-    if(landAn()&&umland(r).length)L.push({b:'ernte',t:X&&X.st?`${landName(X.a)}`:'Das Land ringsum',s:X&&X.st?'Weiter ausbauen oder umwidmen':'Korn, Handel oder Grenze?',go:()=>landWahl(r)});
-    for(const i of(landAn()?hauptorte(r):landEig(r)).slice(0,4))L.push({b:'conq',t:PROV_DEF[i].city,s:vtAn(i)?vtKurz(i):rolleVon(i)?rolleName(rolleVon(i))+' '+RST_N[Math.max(1,rolleStufe(i,rolleVon(i)))]:'Noch ohne Aufgabe',go:()=>selProv(i)});return L.slice(0,4);}
+function rszKarten(){
   return(R=>{const F=ratListe();return F.concat(ratAlles().filter(x=>!F.some(y=>hzKey(y)===hzKey(x))));})().slice(0,4).map(x=>x.rat?{b:RSZ_O[ratSpeaker(S.player,x.rat.o).o]||'talent',t:x.rat.act&&x.rat.act.k==='res'?'Die Gelehrten sitzen untätig':String(x.rat.txt).split(/(?<=[a-zäöüß\d%])[.:] /)[0].replace(/\.$/,''),s:'Rat: '+offName(ratSpeaker(S.player,x.rat.o).o,S.player),go:()=>openRat()}:{b:RSZ_B[x.k]||'talent',t:(x.n!=null&&x.n!==''&&x.n!==1?x.n+' ':'')+x.t,s:RAT_SUB[x.k]||'',go:()=>x.go(0)});}
 function rszRegs(){const me=S.player,m={};for(const i of provsOf(me))(m[PROV_DEF[i].reg]=m[PROV_DEF[i].reg]||[]).push(i);return m;}
 let RSZ_K=[];
 function rszHtml(){const me=S.player,R=rszRegs(),D=dynOf(me),n=provsOf(me).length;RSZ_K=rszKarten();
-  return`<div class="rszk"><h1>${RSZ.reg?esc(REG[RSZ.reg].name):'Dein Reich'}</h1><p class="szm" style="margin-top:6px;font-size:18px">${RSZ.reg?`${R[RSZ.reg]?R[RSZ.reg].length:0} von ${REG[RSZ.reg].provs.filter(isAct).length} Orten sind dein`:`${esc(FACTIONS[me].name)}, ${n} ${n===1?'Ort':'Orte'} in ${Object.keys(R).length} ${Object.keys(R).length===1?'Region':'Regionen'}`}</p></div>
+  return`<div class="rszk"><h1>Dein Reich</h1><p class="szm" style="margin-top:6px;font-size:18px">${esc(FACTIONS[me].name)}, ${n} ${n===1?'Ort':'Orte'} in ${Object.keys(R).length} ${Object.keys(R).length===1?'Region':'Regionen'}</p></div>
    <div class="rszl">${Object.keys(RSZ_L).map(k=>`<button class="szg${RSZ.l===k?' an':''}" data-rl="${k}">${RSZ_L[k]}</button>`).join('')}</div>
-   <nav class="rszr"><button data-ro2="regalt">Alle Regionen</button><button data-ro2="ziel">Ziele</button><button data-ro2="ueb">Mächte</button></nav>
-   ${Object.keys(R).map(r=>{const[f,t]=rszLage(r);return`<button class="szg rszo${RSZ.reg===r?' an':''}" data-rr="${r}" style="--f:${RSZ_F[f]};visibility:hidden"><b>${esc(REG[r].name)}</b><small>${esc(t)}</small></button>`;}).join('')}
-   <div class="rszu"><header><h2>${RSZ.reg?'Was hier zu tun ist':RSZ_K.length?'Das braucht dich':'Alles ist geregelt'}</h2>${RSZ.reg?'<button data-rr="">Ganzes Reich</button>':''}</header><div class="rszg">${RSZ_K.map((x,i)=>`<button class="szg" data-rk2="${i}" style="background-image:url('${evImg(x.b,x.t.length+'_'+x.b)}')"><span><b>${esc(x.t)}</b>${x.s?`<small>${esc(x.s)}</small>`:''}</span></button>`).join('')}</div></div>`;}
+   <nav class="rszr"><button data-ro2="gouv">Statthalter</button><button data-ro2="ziel">Ziele</button></nav>
+   ${Object.keys(R).map(r=>{const[f,t]=rszLage(r);return`<button class="szg rszo" data-rr="${r}" style="--f:${RSZ_F[f]};visibility:hidden"><b>${esc(REG[r].name)}</b><small>${esc(t)}</small></button>`;}).join('')}
+   <div class="rszu"><header><h2>${RSZ_K.length?'Das braucht dich':'Alles ist geregelt'}</h2></header><div class="rszg">${RSZ_K.map((x,i)=>`<button class="szg" data-rk2="${i}" style="background-image:url('${evImg(x.b,x.t.length+'_'+x.b)}')"><span><b>${esc(x.t)}</b>${x.s?`<small>${esc(x.s)}</small>`:''}</span></button>`).join('')}</div></div>`;}
 function rszLage3d(){if(!SZ.auf||!SZ.el.classList.contains('karte'))return;const R=rszRegs(),gelegt=[];camera.updateMatrixWorld();
   for(const el of SZ.el.querySelectorAll('.rszo')){const L=R[el.dataset.rr]||[];if(!L.length||PCENTER[L[0]].th!==CAM.th){el.style.visibility='hidden';continue;}let x=0,z=0;for(const i of L){x+=CAP[i].x;z+=CAP[i].z;}x/=L.length;z/=L.length;const v=new THREE.Vector3(x,groundAt(x,z)+.2,z).project(camera);
     if(v.z>1){el.style.visibility='hidden';continue;}const w=el.offsetWidth,h=el.offsetHeight;let px=(v.x+1)/2*innerWidth-w/2,py=(1-v.y)/2*innerHeight-h-20;if(px<(KP()?122:8)||px+w>innerWidth-8||py<(KP()?54:90)||py>innerHeight*(KP()?.62:.66)-(KP()?20:0)){el.style.visibility='hidden';continue;}
     for(let k=0;k<6;k++){const o=gelegt.find(g=>px<g[0]+g[2]+6&&px+w+6>g[0]&&py<g[1]+g[3]+6&&py+h+6>g[1]);if(!o)break;py=o[1]-h-8;}gelegt.push([px,py,w,h]);el.style.transform=`translate(${px.toFixed(0)}px,${py.toFixed(0)}px)`;el.style.visibility=!KP()&&px<210&&py<370?'hidden':'visible';}
   requestAnimationFrame(rszLage3d);}
 function rszSicht(){const L=(RSZ.reg&&rszRegs()[RSZ.reg]||provsOf(S.player)).filter(i=>PCENTER[i].th===CAM.th);if(!L.length)return;const X=L.map(i=>CAP[i].x),Z=L.map(i=>CAP[i].z),x0=Math.min(...X),x1=Math.max(...X),z0=Math.min(...Z),z1=Math.max(...Z),g=Math.max((x1-x0)*.95,(z1-z0)*1.5);camTween={tx:(x0+x1)/2-(RSZ.reg?.2:.4),tz:(z0+z1)/2+Math.max(.8,g*.16),d:clamp(g+4.2,6,CAM.b.d1)};}
-function szReich(reg){closeModal();const neu=!(SZ.auf&&SZ.el.classList.contains('karte'));if(neu){const c=capitalOf(S.player);if(c!=null&&PCENTER[c].th!==CAM.th)setTheater(PCENTER[c].th,true);RSZ.alt=MAPMODE;RSZ.l='ord';}RSZ.reg=reg||null;
+function szReich(reg){if(reg&&REG[reg]){szRegion(reg);return;}closeModal();const neu=!(SZ.auf&&SZ.el.classList.contains('karte'));if(neu){const c=capitalOf(S.player);if(c!=null&&PCENTER[c].th!==CAM.th)setTheater(PCENTER[c].th,true);RSZ.alt=MAPMODE;RSZ.l='ord';}RSZ.reg=null;
   UI.mode='idle';UI.sel=null;UI.army=null;refresh();if(MAPMODE!==RSZ.l)setMapMode(RSZ.l,true);document.body.classList.add('szkarte');
   SZ.zeigen('karte',rszHtml(),()=>{document.body.classList.remove('szkarte');setMapMode(RSZ.alt||'pol',true);refresh();});rszSicht();requestAnimationFrame(rszLage3d);}
 SZ.el.addEventListener('click',e=>{if(!SZ.el.classList.contains('karte'))return;const b=e.target.closest('[data-rl],[data-rr],[data-ro2],[data-rk2]');if(!b)return;AUDIO.sfx('click');
   if(b.dataset.rl){RSZ.l=b.dataset.rl;setMapMode(RSZ.l,true);SZ.el.innerHTML=rszHtml()+'<button class="szx" data-szx aria-label="Schließen">✕</button>';return;}
-  if(b.dataset.rr!=null){szReich(b.dataset.rr||null);return;}
-  if(b.dataset.ro2){const k=b.dataset.ro2;SZ.weg();RSZ_ALT=true;try{openOverview(k==='regalt'?'reg':k);}finally{RSZ_ALT=false;}return;}
+  if(b.dataset.rr!=null){szRegion(b.dataset.rr);return;}
+  if(b.dataset.ro2){const k=b.dataset.ro2;SZ.weg();if(k==='gouv')szGovListe();else szZiele();return;}
   const x=RSZ_K[+b.dataset.rk2];SZ.weg();if(x)x.go();});
-let RSZ_ALT=false;
-{const _o=openOverview;openOverview=function(tab){if(!SZ.ok()||!S||S.mp||RSZ_ALT||NAV_TAB||NAV_BACKING||tab&&tab!=='ueb')return _o.apply(this,arguments);szReich();};}
 

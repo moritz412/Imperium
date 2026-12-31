@@ -31,7 +31,7 @@ const SPIEGEL=(()=>{let R=null,n=0;const c2=new THREE.PerspectiveCamera(),B=new 
 /* ---- Grafikstufen ---- */
 const GRAFIK_ORDNUNG=['niedrig','mittel','hoch'];
 const STUFEN={   // pr Pixeldichte-Grenze · schatten Kartengröße (0 = aus) · Gras nah/fern · baum/busch Anteil · staub Wölkchen · figS 0 keine, 1 nahe, 2 alle Figuren werfen Schatten · blob 1 alle, 2 ferne, 0 keine
-  niedrig:{n:'Niedrig',umw:.4,nahR:0,pr:1,schatten:0,grasN:2600,grasF:1800,baum:.4,busch:.4,staub:80,figS:0,blob:1,f0:5,f1:20,fmax:8},
+  niedrig:{n:'Niedrig',umw:.4,nahR:0,pr:1,schatten:0,grasN:2600,grasF:1800,baum:.4,busch:.4,staub:80,figS:0,blob:1,f0:8,f1:20,fmax:8},
   mittel:{n:'Mittel',umw:.75,nahR:45,pr:1.5,schatten:2048,grasN:7000,grasF:4200,baum:.75,busch:.7,staub:200,figS:1,blob:2,f0:12,f1:42,fmax:36},
   hoch:{n:'Hoch',umw:1,nahR:70,pr:2,schatten:2048,grasN:16000,grasF:9000,baum:1,busch:1,staub:520,figS:2,blob:0,f0:20,f1:70,fmax:90},
 };
@@ -161,11 +161,11 @@ function staubEmission(dt){
     let rate=0;
     if(u.state==='flieht')rate=5;else if(u.curSpeed>2.2)rate=6;else if(u.kaempfend>0)rate=Math.min(8,u.kaempfend*.42);else if(u.curSpeed>.5&&WET!=='regen'&&WET!=='schnee')rate=2.4;
     if(rate<=0){u.dAcc=0;continue;}
-    if(WET!=='regen'&&WET!=='schnee'&&(u.sAcc=(u.sAcc||Math.random())+dt*Math.min(1.5,Math.max(.7,pf))*(u.reit&&u.curSpeed>2.2?2.2:u.kaempfend>0?Math.min(1.8,.4+u.kaempfend*.08):u.curSpeed>2.2?1:.4))>=1){u.sAcc=0;for(let tr=0;tr<4;tr++){const id=u.i*PRO+((Math.random()*u.np)|0);if(sSt[id]<=S_FLIEH){schwaden(sX[id],sZ[id],u.reit?4.4:3.5,u.reit?.62:.56);if(u.reit&&u.curSpeed>2.2){const h=sR[id];schwaden(sX[id]-Math.sin(h)*4,sZ[id]-Math.cos(h)*4,3.4,.42);}break;}}}
+    if(WET!=='regen'&&WET!=='schnee'&&(u.sAcc=(u.sAcc||Math.random())+dt*Math.min(1.5,Math.max(.7,pf))*(u.reit&&u.curSpeed>2.2?2.2:u.kaempfend>0?Math.min(1.8,.4+u.kaempfend*.08):u.curSpeed>2.2?1:.4))>=1){u.sAcc=0;for(let tr=0;tr<4;tr++){const id=u.i*PRO+((Math.random()*u.np)|0);if(sSt[id]<=S_FLIEH){const ng=u.kaempfend>0&&u.state!=='flieht',zr=ng?2.4:0,hx=Math.sin(u.f)*zr,hz=Math.cos(u.f)*zr;schwaden(sX[id]-hx,sZ[id]-hz,u.reit?4.4:3.5,u.reit?.62:.56,ng);if(u.reit&&u.curSpeed>2.2){const h=sR[id];schwaden(sX[id]-Math.sin(h)*4,sZ[id]-Math.cos(h)*4,3.4,.42);}break;}}}
     u.dAcc+=rate*pf*dt*(T_NASS?.6:T_MENGE);
     while(u.dAcc>=1){
       u.dAcc-=1;
-      for(let tr=0;tr<4;tr++){const id=u.i*PRO+((Math.random()*u.np)|0);if(sSt[id]<=S_FLIEH){const h=sR[id],w=u.curSpeed>2.2?(u.reit?1.8:.7):0;staub(sX[id]-Math.sin(h)*w,sZ[id]-Math.cos(h)*w,1,u.kaempfend>0?1.3:u.curSpeed>2.2?1.6:1.1,u.kaempfend>0||u.curSpeed>2.2?.34:.2);break;}}
+      for(let tr=0;tr<4;tr++){const id=u.i*PRO+((Math.random()*u.np)|0);if(sSt[id]<=S_FLIEH){const h=sR[id],w=u.curSpeed>2.2?(u.reit?1.8:.7):0;const ng=u.kaempfend>0&&u.state!=='flieht',zr=ng?1.3:0;staub(sX[id]-Math.sin(h)*w-Math.sin(u.f)*zr,sZ[id]-Math.cos(h)*w-Math.cos(u.f)*zr,1,u.kaempfend>0?1.3:u.curSpeed>2.2?1.6:1.1,u.kaempfend>0||u.curSpeed>2.2?.34:.2,ng);break;}}
     }
   }
 }
@@ -174,7 +174,7 @@ let letzt=0,fz=0,ft=0,uiT=0,lodT=0;const fpsLog=[];
 let bildN=0;   // gezeichnete Bilder
 function schleife(t){
   if(!OPT.extern)requestAnimationFrame(schleife);
-  if(abbauT)return;
+  if(abbauT)return;if(OPT.extern&&phase==='laden'){letzt=t;return;}   // unter dem Ladeschirm nichts zeichnen: das halbfertige Feld übersetzte Programme, die danach nie wieder gebraucht wurden
   const dt=Math.min(.25,(t-letzt)/1000);letzt=t;
   if(phase==='aufstellung'){schritt(Math.min(dt,.05));}
   else if((phase==='schlacht'||phase==='ende')&&!pausiert){
@@ -207,10 +207,10 @@ function schleife(t){
   TON.schritt(t);
   if(t-bannerT>66){bannerT=t;bannerSchritt();}   // ~15 Hz
   fz++;if(!ft)ft=t;
-  if(t-ft>=2000){const f=fz*1000/(t-ft);if(OPT.fps!==false)$('fps').textContent=fmt(f)+' B/s';fpsLog.push(Math.round(f*10)/10);fz=0;ft=t;const BSU=!!window.STADTBESUCH&&!REG;zaeh=f<(BSU?40:24)&&(BSU||phase==='schlacht')?zaeh+1:0;if(zaeh>=2&&NACHB.an){zaeh=0;NACHB.aus();if(!NACHB.an)SPIEGEL.an=false;}   // zuerst fällt das Nachbild weg
+  if(t-ft>=2000){const f=fz*1000/(t-ft);if(OPT.fps!==false)$('fps').textContent=fmt(f)+' B/s';fpsLog.push(Math.round(f*10)/10);fz=0;ft=t;const BSU=!!window.STADTBESUCH&&!REG;zaeh=f<(BSU?40:STARR?13:24)&&(BSU||phase==='schlacht')?zaeh+1:0;if(zaeh>=2&&NACHB.mehr){zaeh=0;NACHB.aus();if(!NACHB.an)SPIEGEL.an=false;}   // zuerst fällt das Nachbild weg
     /* Pixeldichte in beide Richtungen (28.12., Moritz: auf Entfernung unscharf): läuft es flüssig, wird das Bild schärfer; nach einem Rückschritt bleibt der tiefere Wert */
-    else if(zaeh>=(BSU?1:3)&&renderer.getPixelRatio()>(BSU?1:1.25)){zaeh=0;PRMAX=renderer.getPixelRatio()-.25;renderer.setPixelRatio(Math.max(BSU?1:1.25,renderer.getPixelRatio()-.25));groesse();}   // Stadtbesuch: schon unter 40 B/s, bis Pixeldichte 1 (29.12.)
-    zfl=f>=48&&!REG&&(phase==='schlacht'||phase==='aufstellung')&&grafikName!=='niedrig'?zfl+1:0;if(zfl>=2){const p0=renderer.getPixelRatio(),p1=Math.min(PRMAX,window.devicePixelRatio||1,p0+.25);zfl=0;if(p1>p0+.01){renderer.setPixelRatio(p1);groesse();}}}   // wird es eng, sinkt nur die Pixeldichte, nicht die Ausstattung
+    else if(zaeh>=(BSU?1:3)&&!(STARR&&phase==='schlacht'&&!BSU)&&renderer.getPixelRatio()>(BSU?1:1.25)){zaeh=0;PRMAX=renderer.getPixelRatio()-.25;renderer.setPixelRatio(Math.max(BSU?1:1.25,renderer.getPixelRatio()-.25));groesse();}   // Stadtbesuch: schon unter 40 B/s, bis Pixeldichte 1 (29.12.)
+    zfl=f>=48&&!REG&&(phase==='schlacht'&&!STARR||phase==='aufstellung')&&grafikName!=='niedrig'?zfl+1:0;if(zfl>=2){const p0=renderer.getPixelRatio(),p1=Math.min(PRMAX,window.devicePixelRatio||1,p0+.25);zfl=0;if(p1>p0+.01){renderer.setPixelRatio(p1);groesse();}}}   // wird es eng, sinkt nur die Pixeldichte, nicht die Ausstattung
 }
 
 const GELADEN={};   // Paket-Id -> true (Figurenpakete werden nur für das gewählte Gefecht geladen)
@@ -247,10 +247,10 @@ function handBahn(d){   // je Bild: Griffpunkt und Richtung der Stange in der re
   return o;}
 async function figurLaden(id,i,n,ladeBar){   // Figuren v2: Netze, 3 Texturen, Bewegungen der Kampfart
   $('ladez').textContent='Truppen ('+(i+1)+'/'+n+')';const P=AS+'figuren/f2_'+id;
-  const [pk,tex]=await Promise.all([fetch(P+'.json').then(r=>{if(!r.ok)throw new Error('Figur fehlt: '+id);return r.json();}),F2.texturen(P,(renderer.capabilities.maxTextureSize>=8192&&!/iPhone|Android/.test(navigator.userAgent))?1:.5)]);
+  const [pk,tex]=await Promise.all([fetch(P+'.json').then(r=>{if(!r.ok)throw new Error('Figur fehlt: '+id);return r.json();}),F2.texturen(P,renderer.capabilities.maxTextureSize<8192||HANDY||KNAPP&&BILD_STUFE==='niedrig'?.5:1)]);
   TEXS.push(tex.a,tex.n,tex.r);ladeBar((i+.6)/n);
   if(!BEW[pk.clips]){const r=await fetch(AS+'figuren/b2_'+pk.clips+'.json');if(!r.ok)throw new Error('Bewegung fehlt: '+pk.clips);const d=await r.json(),A=F2.bewegung(d,b64);
-    const t=new THREE.DataTexture(A.f,A.w,A.h,THREE.RGBAFormat,THREE.FloatType);t.minFilter=t.magFilter=THREE.NearestFilter;t.generateMipmaps=false;t.flipY=false;t.needsUpdate=true;TEXS.push(t);
+    const t=F2.bewegungsTextur(A);
     BEW[pk.clips]={clips:d.clips,tex:{value:t},gr:{value:new THREE.Vector2(A.w,A.h)},sattel:sattelBahn(d),ph:gangPhase(d),tief:jubelTief(d),hand:handBahn(d)};}
   await new Promise(r=>setTimeout(r,8));
   pk.bew=BEW[pk.clips];pk.clips=pk.bew.clips.map(c=>Object.assign({},c));pk.tex=tex;kitBauen(KIT.length,pk,id);GELADEN[id]=true;ladeBar((i+1)/n);
@@ -276,7 +276,7 @@ function rauschen(){if(RAUSCH)return RAUSCH;const n=256,z=new Uint8Array(n*n),d=
 function stapel(Q){const n=NL,nr=NR&&NR<NS?NR:NS,k_=NS/nr,A=new Uint8Array(NS*NS*4*n),N=new Uint8Array(nr*nr*4*n);SCH.slice(0,n).forEach((k,l)=>{const q=Q[k],H=new Float32Array(NS*NS),o=l*NS*NS*4,o2=l*nr*nr*4;if(!q){for(let i=0;i<NS*NS;i++)A.set([30,31,28,70],o+i*4);for(let i=0;i<nr*nr;i++)N.set([128,128,255,255],o2+i*4);return;}if(q.foto){A.set(q.foto.a,o);N.set(q.foto.n,o2);return;}
     for(let y=0;y<NS;y++)for(let x=0;x<NS;x++){const i=y*NS+x,c=q.fn((x+.5)/NS,(y+.5)/NS);H[i]=c[3];for(let k2=0;k2<3;k2++)A[o+i*4+k2]=Math.max(0,Math.min(255,c[k2]*255));A[o+i*4+3]=(c[4]==null?q.rau:c[4])*255;}
     const st=q.st*(nr/512);for(let y=0;y<nr;y++)for(let x=0;x<nr;x++){const i=y*nr+x,h=(a,b)=>H[((b+nr)%nr)*k_*NS+((a+nr)%nr)*k_],dx=(h(x+1,y)-h(x-1,y))*st,dy=(h(x,y+1)-h(x,y-1))*st,w=1/Math.hypot(dx,dy,1);N[o2+i*4]=127.5-dx*w*127.5;N[o2+i*4+1]=127.5-dy*w*127.5;N[o2+i*4+2]=127.5+w*127.5;N[o2+i*4+3]=255;}});
-  return[A,N].map((d,j)=>{const s=j?nr:NS,T=new THREE.DataTexture2DArray(d,s,s,n);T.format=THREE.RGBAFormat;T.type=THREE.UnsignedByteType;T.wrapS=T.wrapT=THREE.RepeatWrapping;T.minFilter=THREE.LinearMipmapLinearFilter;T.magFilter=THREE.LinearFilter;T.generateMipmaps=true;T.anisotropy=8;T.needsUpdate=true;return T;});}
+  return[A,N].map((d,j)=>{const s=j?nr:NS,T=new THREE.DataTexture2DArray(d,s,s,n);T.format=THREE.RGBAFormat;T.type=THREE.UnsignedByteType;T.wrapS=T.wrapT=THREE.RepeatWrapping;T.minFilter=THREE.LinearMipmapLinearFilter;T.magFilter=THREE.LinearFilter;T.generateMipmaps=true;T.anisotropy=8;T.needsUpdate=true;return F2.loslassen(T);});}
 /* bl: feste Überblendung · I: Instanzen (iT = Putzfarbe + Überblendung) · Z: Umgebung der Schlacht {zeit, brand, nacht, schnee, nass, himmel (Farbe des Himmelslichts für nassen Glanz)} */
 function stadtMat(bl,I,Z){const m=new THREE.MeshStandardMaterial({vertexColors:true,side:THREE.DoubleSide,roughness:1,metalness:0}),B2=!!bl||I===2;m.onBeforeCompile=s=>{s.uniforms.tFarb={value:ARR[0]};s.uniforms.tRel={value:ARR[1]};s.uniforms.tRausch={value:rauschen()};if(bl)s.uniforms.uBl={value:bl};if(Z){s.uniforms.uBrf={value:Z.brand};s.uniforms.uTb=Z.zeit;if(Z.nass&&Z.himmel)s.uniforms.uHim=Z.himmel;}
     s.vertexShader='attribute vec3 aU;varying vec3 vU3;varying vec3 vWp;varying vec3 vWn;'+(I?'attribute vec4 iT;attribute float iR;varying vec4 vT;varying vec2 vDr;':'')+'\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvU3=aU;'+(I?'mat4 iM=modelMatrix*instanceMatrix;vWp=(iM*vec4(position,1.)).xyz;vWn=normalize(mat3(iM)*normal);vT=iT;vDr=vec2(fract(sin(dot(floor(instanceMatrix[3].xz*8.),vec2(12.98,78.23)))*4375.5),iR);':'vWp=(modelMatrix*vec4(position,1.)).xyz;vWn=normal;')).replace('#include <color_vertex>','vColor.xyz=color.xyz*color.xyz*2.0;');

@@ -191,6 +191,10 @@ function burgbau(P,G,opt){
   function fluegel(g,auf){const t=g.t,r=g.breite/2,ym=g.durch-r;
     
     for(const s of[-1,1])wo(s*(r-.06),0,t/2-1.1,s*auf,()=>{const br=r-.08;for(let i=0;i<6;i++){const a=i*br/6;kasten('holz',s>0?-(a+br/6-.01):a,.05,-.09,s>0?-a:a+br/6-.01,ym+Math.sin(Math.acos(klemm(1-(a+.1)/r,-1,1)))*r*.9,0,mal(HOLZ,W.zw(.75,1.1)));}for(const y of[.4,ym*.8])kasten('glas',s>0?-br:0,y,0,s>0?0:br,y+.09,.02,[1.5,1.4,1.3]);});}
+  /* Fallgatter; in der Schlacht gehört es zum Tor und verschwindet, wenn das Tor zerschlagen wird */
+  function gatter(g){const t=g.t,w=g.breite,h=g.durch,r=w/2,ym=h-r;
+    for(let x=-r+.2;x<r;x+=.32){kasten('holz',x,ym+.15,t/2-.55,x+.09,h+.2,t/2-.45,mal(ALT,.8),'u');kasten('glas',x+.02,ym+.02,t/2-.54,x+.07,ym+.16,t/2-.46,[2,1.9,1.7]);}
+    for(const y of[ym+.45,h-.45])kasten('holz',-r,y,t/2-.54,r,y+.09,t/2-.46,mal(ALT,.8));}
   function torgang(g){const t=g.t,w=g.breite,h=g.durch,r=w/2,ym=h-r,N=10,arc=i=>{const a=Math.PI*(1-i/N);return[Math.cos(a)*r,ym+Math.sin(a)*r];};
     for(const s of[-1,1])viereck('stein',[[s*r,0,-t/2],[s*r,0,t/2],[s*r,ym,t/2],[s*r,ym,-t/2]],W.UV('stein',t,ym),[-s,0,0],mal(STEIN,.6));
     for(let i=0;i<N;i++){const a=arc(i),c=arc(i+1);viereck('stein',[[a[0],a[1],t/2],[c[0],c[1],t/2],[c[0],c[1],-t/2],[a[0],a[1],-t/2]],[[0,i*.22],[0,i*.22+.22],[t/2.1,i*.22+.22],[t/2.1,i*.22]],[-(a[0]+c[0])/2,ym-(a[1]+c[1])/2,0],mal(STEIN,.5));}
@@ -198,8 +202,7 @@ function burgbau(P,G,opt){
         const o=(p,k)=>[p[0]*k,ym+(p[1]-ym)*k,z+s*.06];viereck('stein',[o(a,.99),o(c,.99),o(c,1.3),o(a,1.3)],[[i*.17,0],[i*.17+.16,0],[i*.17+.16,.2],[i*.17,.2]],[0,0,s],mal(HELL,.86+.25*ht(i,s+2,3)));}
       for(const x of[-r-.42,r])kasten('stein',x,0,Math.min(z,z+s*.07),x+.42,ym,Math.max(z,z+s*.07),mal(HELL,.92));}
     if(!opt.schlacht)fluegel(g,1.45);
-    for(let x=-r+.2;x<r;x+=.32){kasten('holz',x,ym+.15,t/2-.55,x+.09,h+.2,t/2-.45,mal(ALT,.8),'u');kasten('glas',x+.02,ym+.02,t/2-.54,x+.07,ym+.16,t/2-.46,[2,1.9,1.7]);}
-    for(const y of[ym+.45,h-.45])kasten('holz',-r,y,t/2-.54,r,y+.09,t/2-.46,mal(ALT,.8));
+    if(!opt.schlacht)gatter(g);
     /* Wappen */
     kasten('stein',-.5,h+.5,t/2,.5,h+1.55,t/2+.08,HELL);kasten('putz',-.34,h+.82,t/2+.08,.34,h+1.42,t/2+.11,lin('#7c2a22'));kasten('putz',-.18,h+.64,t/2+.08,.18,h+.82,t/2+.11,lin('#7c2a22'));kasten('putz',-.07,h+.72,t/2+.11,.07,h+1.38,t/2+.13,lin('#c6a24e'));}
   /* ---- Brücke und Zugbrücke über den Halsgraben ---- */
@@ -327,10 +330,10 @@ function burgbau(P,G,opt){
     });gruppe(401,()=>{/* Fahne auf dem Bergfried */
     const bf=P.tuerme[0],fahne=(x,y,z,l)=>{kasten('holz',x-.06,y,z-.06,x+.06,y+l,z+.06,ALT);const N=8;for(let i=0;i<N;i++){const p=k=>[x+k/N*2.3,y+l-.05-k/N*.25,z+Math.sin(k*1.1)*.16*k/N],a=p(i),b=p(i+1);q4('stoff',[a[0],a[1]-1.1,a[2]],[b[0],b[1]-1.1,b[2]],[b[0],b[1],b[2]],[a[0],a[1],a[2]],[[i*.2,0],[i*.2+.2,0],[i*.2+.2,.9],[i*.2,.9]],lin(i<3?'#c6a24e':'#7c2a22'));}};
     fahne(bf.x,bf.boden+bf.hoehe+(P.art?0:2.5+6.8),bf.z,P.art?5:3.2);});
-  if(opt.schlacht){const Sg=opt.schlacht;Sg.zu=P.tore.map((g,i)=>gruppe(410+i,()=>wo(g.x,g.boden,g.z,g.ry,()=>{fluegel(g,0);for(const y of[1.1,2.1])kasten('holz',-g.breite/2+.1,y,g.t/2-1.35,g.breite/2-.1,y+.2,g.t/2-1.2,mal(HOLZ,.7));})));
-    Sg.auf=P.tore.map((g,i)=>{const m=gruppe(420+i,()=>wo(g.x,g.boden,g.z,g.ry,()=>{fluegel(g,1.35);for(let k=0;k<5;k++)rein(new THREE.Matrix4().makeRotationY(R(0,3)).setPosition(R(-1.2,1.2),.06,R(-g.t/2,g.t/2-1)),()=>kasten('holz',-.7,0,-.12,.7,.07,.12,mal(ALT,.8)));}));m.visible=false;return m;});
+  if(opt.schlacht){const Sg=opt.schlacht;Sg.zu=P.tore.map((g,i)=>gruppe(410+i,()=>wo(g.x,g.boden,g.z,g.ry,()=>{fluegel(g,0);for(const y of[1.1,2.1])kasten('holz',-g.breite/2+.1,y,g.t/2-1.35,g.breite/2-.1,y+.2,g.t/2-1.2,mal(HOLZ,.7));gatter(g);})));
+    Sg.auf=P.tore.map((g,i)=>{const m=gruppe(420+i,()=>wo(g.x,g.boden,g.z,g.ry,()=>{fluegel(g,1.35);for(let k=0;k<5;k++)rein(new THREE.Matrix4().makeRotationY(R(0,3)).setPosition(R(-1.2,1.2),.06,R(-g.t/2,g.t/2-1)),()=>kasten('holz',-.7,0,-.12,.7,.07,.12,mal(ALT,.8)));gatter(g);}));m.visible=false;return m;});
     /* Leitern an den Sturmstellen: je drei, oben an der Brustwehr angelehnt */
-    Sg.leitern=P.sturm.map((q,i)=>{const m=gruppe(430+i,()=>{const n=q.n,tx=-n[1],tz=n[0],fuss=q.hb+1.75,kopf=q.hb+.12;for(const l of[-2.5,0,2.5]){const a=[q.x+n[0]*fuss+tx*l,0,q.z+n[1]*fuss+tz*l];a[1]=hz(a[0],a[2])-.1;const b=[q.x+n[0]*kopf+tx*l,q.oben+1.35,q.z+n[1]*kopf+tz*l],H=b[1]-a[1];for(const s of[-.27,.27])balken3([a[0]+tx*s,a[1],a[2]+tz*s],[b[0]+tx*s,b[1],b[2]+tz*s],.09,HOLZ);for(let y=.35;y<H-.2;y+=.32){const t=y/H,c=[lerp(a[0],b[0],t),a[1]+y,lerp(a[2],b[2],t)];balken3([c[0]-tx*.3,c[1],c[2]-tz*.3],[c[0]+tx*.3,c[1],c[2]+tz*.3],.055,mal(HOLZ,1.1));}}});m.visible=false;return m;});
+    Sg.leitern=P.sturm.map((q,i)=>{const m=gruppe(430+i,()=>{const n=q.n,tx=-n[1],tz=n[0],fuss=q.hb+1.75,kopf=q.hb+.12;for(const l of[-2.5,0,2.5]){const a=[q.x+n[0]*fuss+tx*l,0,q.z+n[1]*fuss+tz*l];P.mitDamm=true;a[1]=hz(a[0],a[2])-.1;P.mitDamm=false;const b=[q.x+n[0]*kopf+tx*l,q.oben+1.35,q.z+n[1]*kopf+tz*l],H=b[1]-a[1];for(const s of[-.27,.27])balken3([a[0]+tx*s,a[1],a[2]+tz*s],[b[0]+tx*s,b[1],b[2]+tz*s],.09,HOLZ);for(let y=.35;y<H-.2;y+=.32){const t=y/H,c=[lerp(a[0],b[0],t),a[1]+y,lerp(a[2],b[2],t)];balken3([c[0]-tx*.3,c[1],c[2]-tz*.3],[c[0]+tx*.3,c[1],c[2]+tz*.3],.055,mal(HOLZ,1.1));}}});m.visible=false;return m;});
     /* Breite Holztreppe vom Wehrgang in den Hof */
     gruppe(440,()=>{for(const q of P.sturm){const n=q.n,tx=-n[1],tz=n[0],H=q.oben-q.boden,N=Math.round(H/.24),w=3.0,at=(d,l,y)=>[q.x-n[0]*d+tx*l,y,q.z-n[1]*d+tz*l],d0=q.hb+.5;
       for(let i=0;i<N;i++){const y=q.oben-(i+1)*H/N,d=d0+(i+.5)*q.lauf/N,a=at(d,-w,y-.05),b=at(d,w,y-.05);wo((a[0]+b[0])/2,a[1],(a[2]+b[2])/2,Math.atan2(n[0],n[1]),()=>kasten('holz',-w,-.03,-q.lauf/N*.62,w,.05,q.lauf/N*.62,mal(ALT,W.zw(1.0,1.35))));}
@@ -346,7 +349,7 @@ function burgbau(P,G,opt){
 function bauen(szene,P,opt={}){const G=new THREE.Group();szene.add(G);const t0=performance.now(),Z={};const z=(k,f)=>{const a=performance.now(),r=f();Z[k]=Math.round(performance.now()-a);return r;};
   z('material',()=>HAUS.werk.mat);z('gelaende',()=>gelaende(P,G));z('felsen',()=>felsen(P,G));z('wasser',()=>wasser(P,G));z('wald',()=>wald(P,G));const b=z('burg',()=>burgbau(P,G,opt));
   let D=0;G.traverse(m=>{if(m.isMesh){const g=m.geometry,n=(g.index?g.index.count:g.attributes.position.count)/3;D+=n*(m.isInstancedMesh?m.count:1);}});
-  return{gruppe:G,figuren:b.figuren,dreiecke:D,zeiten:Z,ms:Math.round(performance.now()-t0),weg(){szene.remove(G);G.traverse(m=>{if(m.isMesh)m.geometry.dispose();});}};}
+  return{gruppe:G,figuren:b.figuren,meshes:b.meshes,dreiecke:D,zeiten:Z,ms:Math.round(performance.now()-t0),weg(){szene.remove(G);G.traverse(m=>{if(m.isMesh)m.geometry.dispose();});}};}
 
 return{plan,pruefen,bauen,texturen,hoehe:(x,z)=>(LETZT||plan()).hoehe(x,z)};})();
 /*<BURG*/

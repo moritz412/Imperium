@@ -3,7 +3,6 @@
    ==================================================================================================== */
 const renderer=OPT.renderer||new THREE.WebGLRenderer({canvas:OPT.canvas||document.getElementById('cv'),antialias:true,powerPreference:'high-performance'});
 const R0=OPT.renderer?{enc:renderer.outputEncoding,tm:renderer.toneMapping,ex:renderer.toneMappingExposure,sh:renderer.shadowMap.enabled,st:renderer.shadowMap.type}:null;   // Zustand des Kampagnen-Renderers, wird beim Abbau zurückgesetzt
-renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
 renderer.outputEncoding=THREE.sRGBEncoding;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1;
 const LICHT_ALT=(()=>{try{return OPT.licht==='alt'||new URLSearchParams(location.search).get('licht')==='alt';}catch(e){return false;}})();   // 27.12.: ?licht=alt zeigt Licht, Farbstimmung, Schattenfilter und Tiefe wie vor dem Lichtpaket (Vergleich)
@@ -12,6 +11,8 @@ if(R0)R0.gf=renderer.gammaFactor;
 /* Bild und Licht (29.12.): BILD_NEU schaltet das neue Licht (nicht bei „niedrig“; ?licht=v486 zeigt den Stand davor). Einzeln abschaltbar: ?hdr=0 ?ao=0 ?wolken=0 ?dunst=0 ?farbe=0 ?himmel=0 ?eck=0 ?schleier=0, Farbstimmung ?look=1|2|3 */
 const BQ=(()=>{try{return new URLSearchParams(location.search);}catch(e){return new URLSearchParams('');}})();
 const BILD_STUFE=(()=>{try{return OPT.grafik||BQ.get('g')||localStorage.getItem('schlachtGrafik')||'';}catch(e){return'';}})();
+const STARR=KNAPP&&!HANDY;   // iPad: Schärfe und Nachbild bleiben im Kampf, wie sie sind (Umschalten legt alle Bildpuffer neu an, kurz liegen beide im Speicher)
+renderer.setPixelRatio(Math.min(BILD_STUFE==='niedrig'?1:!KNAPP?2:BILD_STUFE==='mittel'?1.5:1.75,window.devicePixelRatio||1));   // gleich in der Schärfe der Stufe laden: vorher lag während des Ladens ein Bildschirmpuffer in voller Dichte im Speicher
 const BILD_NEU=!LICHT_ALT&&renderer.capabilities.isWebGL2&&BQ.get('licht')!=='v486'&&OPT.licht!=='v486'&&BILD_STUFE!=='niedrig',bildAn=k=>BILD_NEU&&BQ.get(k)!=='0';
 const FERN_NEU=bildAn('truppen')&&bildAn('fern');   // 30.12.: Körper statt Farbflächen aus Spielhöhe; ?fern=0 zeigt den Stand davor
 if(bildAn('schleier'))WURZ.classList.add('hell');else WURZ.classList.remove('hell');
@@ -33,10 +34,10 @@ const F2=(()=>{
 const SKIN=`
 attribute vec4 aBone;attribute vec4 aWeight;attribute vec4 aAnim;attribute vec4 aAnimAlt;attribute vec4 aLoop;attribute vec4 aVG;
 uniform float uTime;uniform highp sampler2D uAnimTex;uniform vec2 uTexSize;uniform float uZeile;uniform float uLooks;uniform float uDuenn;attribute vec4 aTon;
-vec4 bTex(float bone,float row,float k){return texture2D(uAnimTex,vec2((bone*4.0+k+0.5)/uTexSize.x,(row+0.5)/uTexSize.y));}
+vec4 bTex(float bone,float row,float k){return texture2D(uAnimTex,vec2((bone*3.0+k+0.5)/uTexSize.x,(row+0.5)/uTexSize.y));}
 mat4 bMat(float bone,float r0,float r1,float fr){
-  return mat4(mix(bTex(bone,r0,0.0),bTex(bone,r1,0.0),fr),mix(bTex(bone,r0,1.0),bTex(bone,r1,1.0),fr),
-              mix(bTex(bone,r0,2.0),bTex(bone,r1,2.0),fr),mix(bTex(bone,r0,3.0),bTex(bone,r1,3.0),fr));}
+  vec4 a=mix(bTex(bone,r0,0.0),bTex(bone,r1,0.0),fr),b=mix(bTex(bone,r0,1.0),bTex(bone,r1,1.0),fr),c=mix(bTex(bone,r0,2.0),bTex(bone,r1,2.0),fr);
+  return mat4(a.x,b.x,c.x,0.0,a.y,b.y,c.y,0.0,a.z,b.z,c.z,0.0,a.w,b.w,c.w,1.0);}   // drei Zeilen je Knochen, die vierte ist immer 0 0 0 1
 mat4 skinClip(vec4 an,float lp){
   float fLen=an.y;float fT=max(uTime-an.z,0.0)*an.w*30.0;float fA;float fB;
   if(lp>0.5){fT=mod(fT,fLen);fA=floor(fT);fB=mod(fA+1.0,fLen);}
@@ -66,25 +67,31 @@ float rk=smoothstep(0.0,0.5,hw)*smoothstep(1.0,0.45,position.y),ph=6.2832*fract(
 if(aLoop.w>0.5){float sx=mod(aLoop.w,256.0)/200.0-0.635,sz=floor(aLoop.w/256.0)/200.0-0.635,hh=max(transformed.y-0.45,0.0);transformed.x+=sx*hh;transformed.z+=sz*hh;transformed.y-=length(vec2(sx,sz))*0.15*clamp(transformed.y,0.0,1.0);}`;   // Treffer (aLoop.w): Oberkörper gibt nach, die Unterschenkel bleiben stehen
 
 const DUENN_AN=BQ.get('duenn')!=='0',UDUENN={value:0};   // halbe Mindestbreite je Meter Entfernung, je Bild gesetzt (025z)
+/* iPad und Handy: Nach dem Hochladen wird die Kopie im Hauptspeicher frei (nach einem Grafikverlust wird die Seite ohnehin neu geladen) */
+function loslassen(t){if(KNAPP)t.onUpdate=()=>{const b=t.image;t.onUpdate=null;if(b&&b.getContext)b.width=b.height=0;t.image={width:1,height:1,depth:1};};return t;}
 let BLOCK=0;const GEW={value:null},WERK={value:null};   // Zeilen je Haltungsblock (b2_zivil); Webstruktur fuer Stoff in der Naehe (pc/figur2/gewebe.py, Vorlage KI-erzeugt mit Gemini)
-function bewegung(d,b64){if(d.block)BLOCK=d.block;   // b2_*.json -> Animations-Textur (4 Spalten je Knochen, three-Achsen) wie bisher
-  const nb=d.bones.length,Q=new Int16Array(b64(d.q)),H=new Float32Array(b64(d.hip)),FR=d.frei?new Float32Array(b64(d.frei)):null,nf=FR?d.bones.filter(b=>b.p===-2).length:0,F=new Float32Array(d.h*nb*16),R=new Float32Array(nb*9),X=new Float32Array(nb*3),J=d.j;
+/* Bewegungstextur; „niedrig“ in halber Genauigkeit (halber Speicher, höchstens rund 1 mm Abweichung), „mittel“ und „hoch“ unverändert genau */
+function bewegungsTextur(A){const halb=BILD_STUFE==='niedrig';let D=A.f;
+  if(halb){const I=new Int32Array(D.buffer,D.byteOffset,D.length);D=new Uint16Array(I.length);for(let i=0;i<I.length;i++){const x=I[i],e=(x>>>23&255)-112;D[i]=x>>>16&32768|(e<=0?0:Math.min(31743,(e<<10|x>>>13&1023)+(x>>>12&1)));}}
+  const t=new THREE.DataTexture(D,A.w,A.h,THREE.RGBAFormat,halb?THREE.HalfFloatType:THREE.FloatType);t.minFilter=t.magFilter=THREE.NearestFilter;t.generateMipmaps=false;t.flipY=false;t.needsUpdate=true;return loslassen(t);}
+function bewegung(d,b64){if(d.block)BLOCK=d.block;   // b2_*.json -> Animations-Textur (3 Zeilen je Knochen, three-Achsen) wie bisher
+  const nb=d.bones.length,Q=new Int16Array(b64(d.q)),H=new Float32Array(b64(d.hip)),FR=d.frei?new Float32Array(b64(d.frei)):null,nf=FR?d.bones.filter(b=>b.p===-2).length:0,F=new Float32Array(d.h*nb*12),R=new Float32Array(nb*9),X=new Float32Array(nb*3),J=d.j;
   for(let f=0;f<d.h;f++)for(let i=0;i<nb;i++){
     const o=(f*nb+i)*4,x=Q[o]/32767,y=Q[o+1]/32767,z=Q[o+2]/32767,w=Q[o+3]/32767,r=i*9,p=d.bones[i].p,j=J[i];
     R[r]=1-2*(y*y+z*z);R[r+1]=2*(x*y-z*w);R[r+2]=2*(x*z+y*w);R[r+3]=2*(x*y+z*w);R[r+4]=1-2*(x*x+z*z);R[r+5]=2*(y*z-x*w);R[r+6]=2*(x*z-y*w);R[r+7]=2*(y*z+x*w);R[r+8]=1-2*(x*x+y*y);
     if(p===-2)for(let k=0;k<3;k++)X[i*3+k]=FR[(f*nf+i-nb+nf)*3+k];   // Zusatzknochen (Muskete, Sehne, Pfeil): eigene Lage je Bild
     else if(p<0)for(let k=0;k<3;k++)X[i*3+k]=H[f*3+k];
     else{const a=j[0]-J[p][0],b=j[1]-J[p][1],c=j[2]-J[p][2],s=p*9;for(let k=0;k<3;k++)X[i*3+k]=X[p*3+k]+R[s+k*3]*a+R[s+k*3+1]*b+R[s+k*3+2]*c;}
-    const t=[0,1,2].map(k=>X[i*3+k]-R[r+k*3]*j[0]-R[r+k*3+1]*j[1]-R[r+k*3+2]*j[2]),e=(f*nb+i)*16;
+    const t=[0,1,2].map(k=>X[i*3+k]-R[r+k*3]*j[0]-R[r+k*3+1]*j[1]-R[r+k*3+2]*j[2]),e=(f*nb+i)*12;
     // Blender (x,y,z) -> three (x,z,-y): M'=C M C^T
-    F[e]=R[r];F[e+1]=R[r+6];F[e+2]=-R[r+3];F[e+4]=R[r+2];F[e+5]=R[r+8];F[e+6]=-R[r+5];F[e+8]=-R[r+1];F[e+9]=-R[r+7];F[e+10]=R[r+4];F[e+12]=t[0];F[e+13]=t[2];F[e+14]=-t[1];F[e+15]=1;}
-  return{w:nb*4,h:d.h,f:F};}
+    F[e]=R[r];F[e+1]=R[r+2];F[e+2]=-R[r+1];F[e+3]=t[0];F[e+4]=R[r+6];F[e+5]=R[r+8];F[e+6]=-R[r+7];F[e+7]=t[2];F[e+8]=-R[r+3];F[e+9]=-R[r+5];F[e+10]=R[r+4];F[e+11]=-t[1];}
+  return{w:nb*3,h:d.h,f:F};}
 function geometrie(s,b64,schatten,von){
   if(s.billig&&grafikName==='niedrig')s=s.billig;   // Stufe niedrig: Nahfigur mit den alten Kosten
   const g=new THREE.BufferGeometry(),q=new Uint16Array(b64(s.pos)),p=new Float32Array(s.n*3),n3=new Int8Array(b64(s.nrm)),n4=new Int8Array(s.n*4);
   for(let i=0;i<s.n;i++)for(let k=0;k<3;k++){p[i*3+k]=q[i*3+k]/65535*s.sp[k]+s.lo[k];n4[i*4+k]=n3[i*3+k];}
   g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('normal',new THREE.BufferAttribute(n4,4,true));
-    const si=new Uint8Array(b64(s.si)),sw=new Uint8Array(b64(s.sw)),I=new Uint16Array(b64(s.idx)),uv=new Uint16Array(b64(s.uv));if(von&&FERN_NEU)erbe(s,von,b64,p,I,n4);if(DUENN_AN&&!schatten)g.userData.duenn=duenn(s,p,I,n4,uv,si,sw);
+    const si=new Uint8Array(b64(s.si)),sw=new Uint8Array(b64(s.sw)),I=new Uint16Array(b64(s.idx)),uv=new Uint16Array(b64(s.uv));if(von&&BQ.get('fern')!=='0')erbe(s,von,b64,p,I,n4);if(DUENN_AN&&!schatten)g.userData.duenn=duenn(s,p,I,n4,uv,si,sw);
   g.setAttribute('uv',new THREE.BufferAttribute(uv,2,true));g.setAttribute('aBone',new THREE.BufferAttribute(si,4));g.setAttribute('aWeight',new THREE.BufferAttribute(sw,4,true));
   {const v=s.vg?new Uint8Array(b64(s.vg)):new Uint8Array(s.n),mi=s.mk?new Uint8Array(b64(s.mk)):null,w=new Uint8Array(s.n*4);let m=0;for(let i=0;i<s.n;i++){w[i*4]=v[i]||255;if(w[i*4]<255)m|=v[i];if(mi)for(let k=0;k<3;k++)w[i*4+1+k]=mi[i*3+k];}g.setAttribute('aVG',new THREE.BufferAttribute(w,4));g.userData.looks=m;}   // Looks je Ecke (24.12.)
   g.setIndex(new THREE.BufferAttribute(I,1));g.userData.tris=s.tris;return g;}
@@ -181,14 +188,24 @@ if(nf>.01){vec3 rp=vRu+vec3(vGr*9.0,0.0,vGr*5.0);
 if(tuch>.01){bc*=1.0+(nz1(rp*vec3(9.0,5.0,9.0))-.5)*.20*tuch*nf;webe(tuch,tn,bc);tr.g=mix(tr.g,.93,tuch);}
 if(gHaut>.01){float a=nz1(rp*55.0),b=nz1(rp*190.0);bc*=1.0+((a-.5)*.10+(b-.5)*.08)*gHaut*nf;}}}`;
 function texturen(pfad,mass){
-  const lade=k=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{let q=i;if(mass&&mass<1&&k!=='r'){q=document.createElement('canvas');q.width=i.width*mass;q.height=i.height*mass;q.getContext('2d').drawImage(i,0,0,q.width,q.height);}const t=new THREE.Texture(q);t.flipY=false;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=4;t.needsUpdate=true;if(KNAPP)t.onUpdate=()=>{const b=t.image;t.onUpdate=null;if(b&&b.getContext){b.width=b.height=0;}else if(b)b.removeAttribute('src');t.image={width:1,height:1};};   // liegt jetzt auf der Grafikkarte, das Original wird frei
+  const lade=k=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{i.onload=i.onerror=null;let q=i;if(mass&&mass<1&&k!=='r'){q=document.createElement('canvas');q.width=i.width*mass;q.height=i.height*mass;q.getContext('2d').drawImage(i,0,0,q.width,q.height);}const t=new THREE.Texture(q);t.flipY=false;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=4;t.needsUpdate=true;if(KNAPP)t.onUpdate=()=>{const b=t.image;t.onUpdate=null;if(b&&b.getContext){b.width=b.height=0;}else if(b)b.removeAttribute('src');t.image={width:1,height:1};};   // liegt jetzt auf der Grafikkarte, das Original wird frei
 ok(t);};i.onerror=()=>no(new Error(pfad+k));i.src=pfad+'_'+k+'.webp';});
   if(!GEW.value){const g=new THREE.TextureLoader().load(pfad.replace(/f2_[^/]*$/,'')+'gewebe.webp');g.wrapS=g.wrapT=THREE.RepeatWrapping;g.anisotropy=4;GEW.value=g;TEXS.push(g);const w=new THREE.TextureLoader().load(pfad.replace(/f2_[^/]*$/,'')+'werkstoff.webp');w.wrapS=w.wrapT=THREE.RepeatWrapping;w.anisotropy=4;WERK.value=w;TEXS.push(w);}   // echte Scans (CC0, pc/figur2/werkstoff.py): Leder, Metall, Leinen
   const z=/f2_(Z_[a-z]+)$/.exec(pfad),block=z?{Z_alt:1,Z_frau:2,Z_matrone:2,Z_traeger:3,Z_haendler:4}[z[1]]||0:0;
   return Promise.all(['a','n','r'].map(lade)).then(([a,n,r])=>({a,n,r,block}));}
 /* 29.12. (Moritz, iPad: helle Punkte auf Armen, gescheckte Beine): Die Kantenglättung rechnet an Dreieckskanten die Texturstelle über den Rand hinaus und traf das Nachbarstück im Atlas. centroid bleibt im Dreieck */
 const CENT=(()=>{try{return renderer.capabilities.isWebGL2;}catch(e){return false;}})()?'centroid varying vec2 vUc;':'';
-function material(o){   // o: {tex,anim,gr,zeit,pal,palN}
+/* 30.12. Neuzeit (Moritz: »wie Spielzeugsoldaten«): Röcke gedeckt wie Indigo und Krapp, Hosen und Riemen gebrochenes Leinen und Leder, Tschakos und Mützen dunkel. Nur Farbe je Bildpunkt; Messing, Haut und Haar bleiben */
+const NZ_GLSL=`{float t=smoothstep(.2,.4,mk)*(1.0-smoothstep(.70,.80,mk)),ly=dot(bc,vec3(.3,.59,.11)),sa=max(bc.r,max(bc.g,bc.b))-min(bc.r,min(bc.g,bc.b)),a=fract(vGr*7.9+.13),b=fract(vGr*17.3+.41);
+float hell=smoothstep(.16,.42,ly),w=(1.0-smoothstep(.1,.25,mk))*smoothstep(.10,.24,ly)*(1.0-smoothstep(.38,.50,sa/max(.001,max(bc.r,max(bc.g,bc.b)))))*(1.0-step(.3,tr.b));
+vec3 rock=mix(bc,ly*vec3(.90,1.0,1.10),.05+.14*a)*mix(.58+.22*b,.70+.16*b,hell)*mix(vec3(1.0),vec3(1.0,.95,.84),hell);bc=mix(bc,rock,t);
+bc=mix(bc,ly*mix(vec3(.66,.60,.48),vec3(.47,.39,.27),a*a)*(.80+.30*b),w);
+float kopf=(1.0-smoothstep(.16,.22,abs(vRu.x)))*(1.0-smoothstep(.20,.28,abs(vRu.z)));
+bc*=1.0-.55*kopf*t*smoothstep(1.66,1.70,vRu.y);}`;
+/* Tschako-Träger: alles Unbunte über der Stirn ist mattes, dunkles Leder (im Verkleinerungsbild war der ganze Tschako grau); Messing bleibt. Turbane und Filzmützen anderer Truppen bleiben hell */
+const TSCHAKO_GLSL=`{float h=(1.0-smoothstep(.16,.22,abs(vRu.x)))*(1.0-smoothstep(.20,.28,abs(vRu.z)))*smoothstep(1.735,1.755,vRu.y)*(1.0-smoothstep(.1,.25,mk))*(1.0-smoothstep(.25,.5,tr.b))*(1.0-smoothstep(.45,.62,(max(bc.r,max(bc.g,bc.b))-min(bc.r,min(bc.g,bc.b)))/max(.001,max(bc.r,max(bc.g,bc.b)))));
+bc=mix(bc,vec3(.011,.0095,.009)*(.8+.5*fract(vGr*5.3+.2)),h);tr.g=mix(tr.g,.9,h);gMatt=h;}`;
+function material(o){   // o: {tex,anim,gr,zeit,pal,palN,nz}
   const U={uTime:o.zeit,uAnimTex:o.anim,uTexSize:o.gr,uPal:o.pal,tA:{value:o.tex.a},tN:{value:o.tex.n},tR:{value:o.tex.r},uZeile:{value:(o.tex.block||0)*BLOCK},uLooks:{value:o.zivil?1:0},uDuenn:UDUENN,tG:GEW,tW:WERK,uGewAn:{value:grafikName==='niedrig'?0:1}};const R=o.rue||null;if(R){U.uRue={value:new THREE.Vector4(R[0],R[1],R[2],R[3])};U.uRueO={value:R[4]};}
   const m=new THREE.MeshStandardMaterial({side:THREE.DoubleSide,roughness:1,metalness:0});if(SONNE_AN)m.defines.SONK_V='max(0.0,sonW.y-SONFUSS)';   // Sonnenkarte je Ecke: der Schatten steigt am Mann hoch
   m.onBeforeCompile=sh=>{
@@ -207,16 +224,16 @@ vZei=aTon.x>=0.0?fract(aTon.x)/.44:(-1.0-aTon.x)/.44;vZei=clamp(vZei,0.0,1.0);
 vTon=aTon.x>=0.0?uPal[int(aTon.x+0.5)]*aTon.z:vec3(.5);vTon2=aTon.y>=0.0?uPal[int(aTon.y+0.5)]*aTon.w:vec3(.5);vGr=fract(aTon.z*7.7+aTon.w*3.1);vSm=vec2(transformed.y,clamp((uTime-20.0)/110.0,0.0,1.0));`)
     .replace('#include <color_vertex>','#ifdef USE_INSTANCING_COLOR\nvColor=instanceColor;\n#endif');
     sh.fragmentShader=sh.fragmentShader
-    .replace('#include <common>','#include <common>\nuniform sampler2D tG;uniform sampler2D tW;uniform float uGewAn;uniform sampler2D tA;uniform sampler2D tN;uniform sampler2D tR;varying vec2 vU2;'+CENT+'varying vec3 vTon;varying vec3 vTon2;varying float vGr;varying float vZei;varying vec2 vSm;varying vec3 vRu;float gHaut=0.0,gKopf=0.0,gFalt=0.0,gStoff=0.0,gRel=0.0,gRx=0.0,gRy=0.0,gGlut=0.0;'+(R?'uniform vec4 uRue;uniform float uRueO;':'')+'float nz1(vec3 p){vec3 i=floor(p),f=p-i;f=f*f*(3.0-2.0*f);vec4 h=vec4(dot(i,vec3(1.0,57.0,113.0)))+vec4(0.0,1.0,57.0,58.0);vec4 a=fract(sin(h)*43758.5),b=fract(sin(h+113.0)*43758.5);vec4 m=mix(a,b,f.z);vec2 n=mix(m.xz,m.yw,f.x);return mix(n.x,n.y,f.y);}\n'+WEB_GLSL)
+    .replace('#include <common>','#include <common>\nuniform sampler2D tG;uniform sampler2D tW;uniform float uGewAn;uniform sampler2D tA;uniform sampler2D tN;uniform sampler2D tR;varying vec2 vU2;'+CENT+'varying vec3 vTon;varying vec3 vTon2;varying float vGr;varying float vZei;varying vec2 vSm;varying vec3 vRu;float gHaut=0.0,gKopf=0.0,gFalt=0.0,gStoff=0.0,gRel=0.0,gRx=0.0,gRy=0.0,gGlut=0.0,gMatt=0.0;'+(R?'uniform vec4 uRue;uniform float uRueO;':'')+'float nz1(vec3 p){vec3 i=floor(p),f=p-i;f=f*f*(3.0-2.0*f);vec4 h=vec4(dot(i,vec3(1.0,57.0,113.0)))+vec4(0.0,1.0,57.0,58.0);vec4 a=fract(sin(h)*43758.5),b=fract(sin(h+113.0)*43758.5);vec4 m=mix(a,b,f.z);vec2 n=mix(m.xz,m.yw,f.x);return mix(n.x,n.y,f.y);}\n'+WEB_GLSL)
     .replace('#include <map_fragment>',`${CENT?'vec2 gu=dFdx(vU2),gw=dFdy(vU2);vec3 tn=textureGrad(tN,vUc,gu,gw).rgb,tr=textureGrad(tR,vUc,gu,gw).rgb,bc=pow(textureGrad(tA,vUc,gu,gw).rgb,vec3(2.2));':'vec3 tn=texture2D(tN,vU2).rgb;vec3 tr=texture2D(tR,vU2).rgb;vec3 bc=pow(texture2D(tA,vU2).rgb,vec3(2.2));'}
 float mk=tn.b;vec3 tf=mk>.75?vTon2:vTon;float gl=dot(bc,vec3(.3,.59,.11));tf=mix(vec3(dot(tf,vec3(.3,.59,.11))),tf,.86);
 ${o.zivil?'tf=mix(tf,vec3(.46,.36,.24),.22);   // Einwohner: gedeckte Faerbung, nie fast schwarz':''}
 float hlt=smoothstep(.2,.4,mk)*smoothstep(.22,.62,dot(tf,vec3(.3,.59,.11)));   // helle Volksfarben: Flecken im Stoff weicher (kein Dalmatiner)
 bc=mix(bc,tf*mix(1.0,.86,hlt)*pow(mix(vec3(gl),bc,.25)*2.35,vec3(mix(1.35,.42,hlt))),smoothstep(.2,.4,mk));bc*=.88+.24*vGr;
 ${FERN_NEU&&!o.zivil?`{float fz=smoothstep(14.0,45.0,length(vViewPosition)),st=smoothstep(.2,.4,mk)*(1.0-smoothstep(.70,.80,mk)),a=fract(vGr*13.7+.31),b=fract(vGr*29.3+.77),ly=dot(bc,vec3(.3,.59,.11)),sa=max(bc.r,max(bc.g,bc.b))-min(bc.r,min(bc.g,bc.b));
-bc=mix(bc,mix(bc,ly*vec3(1.16,1.0,.78),.10+.30*a)*(.74+.42*b),fz*st);   // verschossene, verschieden alte Tücher statt einer Farbe für alle
+bc=mix(bc,mix(bc,ly*vec3(1.16,1.0,.78),${o.nz?'.04+.10*a)*(.72+.24*b)':'.10+.30*a)*(.74+.42*b)'},fz*st);   // verschossene, verschieden alte Tücher statt einer Farbe für alle
 bc*=mix(vec3(1.0),mix(vec3(.80,.73,.60),vec3(.54,.46,.35),a),fz*(1.0-smoothstep(.1,.25,mk))*smoothstep(.22,.45,ly)*(1.0-smoothstep(.10,.30,sa))*(1.0-step(.3,tr.b)));   // Leinen und Leder nie reinweiß
-bc=mix(bc,ly*vec3(1.05,.98,1.0),fz*.55*smoothstep(.02,.12,bc.b-max(bc.r,bc.g)));}`:''}   // grelles Blau gedeckter
+${o.nz?'':'bc=mix(bc,ly*vec3(1.05,.98,1.0),fz*.55*smoothstep(.02,.12,bc.b-max(bc.r,bc.g)));'}}`:''}   // grelles Blau gedeckter (Neuzeit: Uniformblau bleibt)
 ${o.ele?'{float un=1.0-smoothstep(.1,.25,mk),lu=dot(bc,vec3(.3,.59,.11)),gr=un*(1.0-smoothstep(.05,.22,abs(bc.r-bc.b)))*(1.0-smoothstep(.10,.30,lu));bc=mix(bc,vec3(1.12,1.0,.86)*(lu*1.02+.010),gr);}':''}   // 30.12.: Elefantenhaut war fast schwarz und blau – warmes, staubiges Grau
 ${o.zivil?ZIV_GLSL:`{float nf=1.0-smoothstep(14.0,34.0,length(vViewPosition)),lu=dot(bc,vec3(.3,.59,.11)),rg=bc.r/max(bc.g,.004),gb=bc.g/max(bc.b,.004),un=1.0-smoothstep(.1,.25,mk);   // 26.12.: jeder Mann eigene Haut, eigenes Haar, eigener Faltenwurf – gegen den Puppenlook
 gHaut=un*smoothstep(1.35,1.6,rg)*smoothstep(1.12,1.2,gb)*(1.0-smoothstep(1.85,2.5,gb))*smoothstep(.02,.10,lu)*(1.0-step(.5,tr.b));
@@ -241,6 +258,8 @@ bc=mix(bc,vec3(.105,.076,.048)*(.7+.6*fl),sl);
 float bl=smoothstep(.50,.60,texture2D(tR,vU2*2.3+vGr*5.1).r*.5+fl*.5)*smoothstep(.45,.75,vGr+vSm.y*.35)*vSm.y*smoothstep(.35,.8,vSm.x);{float zb=smoothstep(.70-.17*vZei,.80-.16*vZei,texture2D(tR,vU2*3.7+vGr*3.3).r*.42+texture2D(tN,vU2*1.9+vGr*6.1).g*.22+fl*.36)*smoothstep(.12,.45,vZei)*smoothstep(.15,.7,vSm.x);bl=max(bl*.6,zb);bc=mix(bc,bc*vec3(.66,.60,.54),vZei*.35*(1.0-.6*gKopf));}if(gKopf*bl>.01)bl*=mix(1.0,.75*smoothstep(.60,.74,nz1(vRu*41.0+vGr*23.0)),gKopf);   // 25.12.: je mehr Treffer ein Mann gab und nahm, desto gezeichneter
 ${OPT.blut===false||o.zivil?'bl=0.0;':''}bc=mix(bc,mix(vec3(.13,.012,.009),vec3(.045,.008,.006),fl),bl*.66);tr.g=mix(tr.g,min(tr.g,.5),bl);tr.b*=1.0-max(bl,sl)*.8;}
 ${bildAn('truppen')?'{float fz=smoothstep(16.0,55.0,length(vViewPosition)),ly=dot(bc,vec3(.3,.59,.11));bc=mix(bc,max(vec3(0.0),mix(vec3(ly),bc,'+(FERN_NEU?'(1.0+.18*smoothstep(.70,.80,mk))':'1.22')+'))*('+(GKL==='wueste'?FERN_NEU?'.86':'.66':FERN_NEU?'1.06':'.98')+'+.14*smoothstep(.2,.4,mk))+vec3(.006,.005,.004),fz);}':''}   // 29.12.: aus Spielhöhe hellere, sattere Stoffe und Schilde
+${o.pferd&&FERN_NEU?'{float ly=dot(bc,vec3(.3,.59,.11));bc=mix(bc,ly*vec3(1.12,.98,.84),.18*smoothstep(.70,.80,mk))*mix(1.0,.78,smoothstep(14.0,45.0,length(vViewPosition)));}':''}   // 31.12.: Pferde standen aus Spielhöhe fleischfarben im Licht
+${o.nz&&FERN_NEU?NZ_GLSL+(o.nz===2?TSCHAKO_GLSL:''):''}
 diffuseColor.rgb=bc;gGlut=step(tr.g,.07)*step(tr.b,.2);`)   // selbstleuchtend: nur die Flamme an der Lunte (Rauheit 0 im Paket)
     .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*gGlut*1.8;')
     .replace('#include <roughnessmap_fragment>','float roughnessFactor=clamp(tr.g,.12,1.0);')
@@ -264,13 +283,14 @@ reflectedLight.directSpecular*=1.0+.8*fz*metalnessFactor;
 reflectedLight.directSpecular+=directionalLights[0].color*(diffuseColor.rgb*.55+.045)*saum*${NACHT?'.08':'.11'}*mix(.35,1.0,${SONNE_AN?'gSon':'1.0'});   // Lichtsaum gegen den Boden
 #endif
 }`:''}`)
-    .replace('#include <dithering_fragment>','#include <dithering_fragment>\nif(!(dot(gl_FragColor.rgb,vec3(1.0))<1.0e4))gl_FragColor.rgb=diffuseColor.rgb*.3;'+(bildAn('truppen')?'\ngl_FragColor.a=.75;':''));   // Kennung Figur: die Raumverschattung dunkelt nur den Boden dazwischen
+    .replace('#include <tonemapping_fragment>',(o.nz?'{float ly=dot(gl_FragColor.rgb,vec3(.3,.59,.11));if(ly>.24)gl_FragColor.rgb*=(.24+(ly-.24)*.16)/ly;}\n':'')+'#include <tonemapping_fragment>')   // 31.12. Neuzeit: Leinen und Riemen fressen in der Sonne nicht zu Reinweiß aus
+    .replace('#include <dithering_fragment>','#include <dithering_fragment>\nif(!(dot(gl_FragColor.rgb,vec3(1.0))<1.0e4))gl_FragColor.rgb=diffuseColor.rgb*.3;gl_FragColor.rgb*=1.0-.45*gMatt;'+(bildAn('truppen')?'\ngl_FragColor.a=.75;':''));   // Kennung Figur: die Raumverschattung dunkelt nur den Boden dazwischen
   };
-  m.customProgramCacheKey=()=>'f2i'+(o.ele?'e':'')+o.palN+(o.mensch?'m':'t')+(o.glatt?'g':'')+(o.zivil?'z':'')+(R?'r':'')+(GKL==='wueste'?'w':'');m.userData.U=U;
+  m.customProgramCacheKey=()=>'f2i'+(o.ele?'e':'')+o.palN+(o.mensch?'m':'t')+(o.glatt?'g':'')+(o.zivil?'z':'')+(R?'r':'')+(o.nz?'n'+o.nz:'')+(o.pferd?'p':'')+(GKL==='wueste'?'w':'');m.userData.U=U;
   const d=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking});
   d.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>'+SKIN).replace('#include <begin_vertex>',SKMAT+'\nvec3 transformed=(skM*vec4(position,1.0)).xyz;'+SPREIZ);};
   d.customProgramCacheKey=()=>'f2d';m.userData.depth=d;return m;}
-return{leer,bewegung,geometrie,texturen,material,UDUENN};})();
+return{leer,bewegung,bewegungsTextur,loslassen,geometrie,texturen,material,UDUENN};})();
 const WAG_LENKER={kelt:'G2_mann',sichel:'G5_mann',cn:'G6_mann',ind:'G5_mann',kyr:'G0_mann'};   // Lenker des Streitwagens
 const BEW={};   // Kampfart -> {clips, tex, gr}
 let PFK=-1,EFK=-1;     // Kit-Index des Pferdes (Paket P_pferd) / des Elefanten (Paket E_elefant)
@@ -283,7 +303,7 @@ const RUE=(()=>{const R={},K=(n,u,o)=>n.split(' ').forEach(i=>{R[i]=[1,.016,0,u,
   'A1_hastatus A3_iberisch M2_pike M2_hellebarde N1_reiter N1_as_musket N1_landsknecht N1_rodela N1_fluegelhusar N2_kuerass O1_ashigaru'.split(' ').forEach(i=>{R[i]=[4,.016,0,1.0,1.5];});
   return R;})();
 function kitBauen(i,pk,id){
-  const v2=true,mo={tex:pk.tex,anim:pk.bew.tex,gr:pk.bew.gr,zeit:{value:0},pal:UPAL,palN:UPAL.value.length,mensch:!/^(P_|K_|E_)/.test(id),ele:id==='E_elefant'},mat=F2.material(mo),im=[];
+  const v2=true,mo={tex:pk.tex,anim:pk.bew.tex,gr:pk.bew.gr,zeit:{value:0},pal:UPAL,palN:UPAL.value.length,mensch:!/^(P_|K_|E_)/.test(id),ele:id==='E_elefant',pferd:/^P_/.test(id),nz:/^(N2_(linie|grenadier|reiter|husar|jaeger)|F_nap|G4_)/.test(id)?2:/^(N\d_|F_nz|G3_)/.test(id)?1:0},mat=F2.material(mo),im=[];
   const matN=mo.mensch?F2.material(Object.assign({rue:RUE[id]||[0,.02,.02,9,0]},mo)):mat;   // eigenes Programm nur fuer die nahe Stufe (Ruestungsrelief); Zeit und Farben gemeinsam
   let looks=1;
   for(const stufe of [0,1,2,'schatten']){

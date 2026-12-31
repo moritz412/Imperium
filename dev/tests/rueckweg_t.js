@@ -36,10 +36,9 @@ const zurKarte=async()=>{await p.evaluate(()=>{try{SZ.weg();}catch(e){}closeModa
 await zurKarte();await foto('karte');
 
 // ---------- 1. ✕ eine Ebene zurück ----------
-for(const t of['Haushalt genau','Siedlungen','Handel']){await zurKarte();await tipp('[data-lt="gold"]',1500);await tipp(t,1500);await ist(`Schatzkammer → ${t}: Fenster offen`,/^fenster:/);
-  ok(`${t}: kein „Zurück“ neben ✕`,await p.evaluate(()=>![...document.querySelectorAll('#dialog button')].some(b=>b.offsetParent&&/Zurück|‹/.test(b.textContent)&&!b.matches('[data-ws]'))));await X();await ist(`✕ aus ${t} → Schatzkammer`,/^wsz/);await X();await ist('✕ → Karte',/^karte$/);}
-await zurKarte();await tipp('[data-lt="gold"]',1500);await tipp('#szene [data-wg]',1500);await ist('Schatzkammer → Ware: Fenster offen',/^fenster:/);await X();await ist('✕ aus der Ware → Schatzkammer',/^wsz/);
-await zurKarte();await tipp('[data-lt="hof"]',1500);await tipp('Familie',1500);await ist('Hof → Familie',/hz-fam/);await tipp('Stammbaum und Hausgesetz',2000);await ist('Familie → Stammbaum und Hausgesetz',/^fenster:/);await foto('stammbaum');await X();await ist('✕ → Familie',/hz-fam/);await X();await ist('✕ → Karte',/^karte$/);
+for(const[t,re]of[['Handel',/hdsz/],['Alle Posten',/posz/]]){await zurKarte();await tipp('[data-lt="gold"]',1500);await tipp(t,1500);await ist(`Schatzkammer → ${t}: Unterseite offen`,re);await X();await ist(`✕ aus ${t} → Schatzkammer`,/^wsz/);}
+await zurKarte();await tipp('[data-lt="gold"]',1500);await tipp('#szene [data-wg]',1500);await ist('Schatzkammer → Ware: Seite offen',/wrsz/);await X();await ist('✕ aus der Ware → Schatzkammer',/^wsz/);
+await zurKarte();await tipp('[data-lt="hof"]',1500);await tipp('Familie',1500);await ist('Hof → Familie',/hz-fam/);await tipp('Stammbaum und Häuser',2000);await ist('Familie → Stammbaum',/stsm/);await foto('stammbaum');await X();await ist('✕ → Familie',/hz-fam/);await X();await ist('✕ → Karte',/^karte$/);
 await zurKarte();await tipp('[data-lt="menue"]',1500);await ist('Spielmenü offen',/^mnsz/);
 for(const[t,re]of[['Speichern',/^fenster:/],['Laden',/^fenster:/],['Chronik',/^fenster:/],['Einstellungen',/^fenster:/],['Hilfe',/^hfsz/]]){await tipp(t,1800);await ist(`Menü → ${t}`,re);await X();await ist(`✕ aus ${t} → Menü`,/^mnsz/);}
 await tipp('Einstellungen',1800);await tipp('#dialog .areatabs button:nth-child(2)',1500);await X();await ist('Einstellungen, anderer Reiter: ✕ → Menü',/^mnsz/);
@@ -66,13 +65,13 @@ ok('Alle Handlungen samt „Haus und Ruf“ sind sichtbar',V.n>=8&&V.ruf&&!V.rau
 
 // ---------- 2. Lage und Runde beenden ----------
 await zurKarte();await p.evaluate(()=>{S.fac[S.player].res=null;refresh();});await p.waitForTimeout(700);
-let L=await p.evaluate(()=>{const m=document.querySelector('#lst .lwart'),u=document.querySelector('#lst .luhr'),r=m.getBoundingClientRect(),q=u.getBoundingClientRect();return{n:+m.querySelector('b').textContent,soll:ratAlles().length,h:r.height,w:r.width,knopf:u.innerText.trim(),frei:r.right<q.left||r.bottom<q.top};});
+let L=await p.evaluate(()=>{const m=document.querySelector('#lst .lwart'),u=document.querySelector('#lst .luhr'),r=m.getBoundingClientRect(),q=u.getBoundingClientRect();return{n:+m.dataset.n,soll:ratAlles().length,h:r.height,w:r.width,knopf:u.innerText.trim(),frei:r.right<q.left||r.bottom<q.top};});
 ok('Rundenknopf heißt „Runde beenden“, obwohl Dinge offen sind',L.knopf==='Runde beenden'&&L.n>0,L);ok('Lage-Marke ist ein eigenes Ziel ab 44 px',L.h>=44&&L.w>=44&&L.frei,L);ok('Marke zählt alle offenen Dinge',L.n===L.soll,L);
 const punkt=()=>p.evaluate(()=>!!document.querySelector('#lst [data-lt="forsch"] .lpkt'));ok('Punkt an der Forschung, solange nichts gewählt ist',await punkt());
 await p.evaluate(()=>{const f=S.player;window.__res=S.fac[f].res;setResearch(f,TECHS.find(t=>techAvail(f,t)).id);refresh();});await p.waitForTimeout(700);ok('Punkt verschwindet nach der Wahl',!await punkt());
 await p.evaluate(()=>{S.fac[S.player].res=null;refresh();});await p.waitForTimeout(700);
 await tipp('#lst .lwart',1500);await ist('Marke öffnet die Lage',/^lgsz/);
-let Z=await p.evaluate(()=>{const l=document.querySelector('#szene .lgl'),B=[...l.querySelectorAll('button')];return{n:B.length,klein:B.filter(b=>b.getBoundingClientRect().height<44).length,scroll:getComputedStyle(l).overflowY,text:l.innerText,font:Math.min(...[...l.querySelectorAll('b,small')].map(e=>parseFloat(getComputedStyle(e).fontSize)))};});
+let Z=await p.evaluate(()=>{const l=document.querySelector('#szene .lgl'),B=[...l.querySelectorAll('button')];return{n:l.querySelectorAll('[data-lg]').length,klein:B.filter(b=>b.getBoundingClientRect().height<44).length,scroll:getComputedStyle(l).overflowY,text:l.innerText,font:Math.min(...[...l.querySelectorAll('b,small')].map(e=>parseFloat(getComputedStyle(e).fontSize)))};});
 ok('Lage zeigt jedes offene Ding',Z.n===L.n&&!Z.klein&&Z.scroll==='auto'&&Z.font>=14,Z);ok('Folge steht dabei (Forschung)',/verfällt die Forschung dieser Runde/.test(Z.text),Z.text);await foto('lage');
 const iRes=await p.evaluate(()=>LAGE_L.findIndex(x=>x.k==='res'&&!x.rat));if(iRes>=0){await tipp(`#szene [data-lg="${iRes}"]`,2000);await ist('Lage → Forschung',/^fsz|^fenster:/);await X();await ist('✕ → Lage',/^lgsz/);}else console.log('  (kein Eintrag „Forschung wählen“, nur Rat-Vorschlag: nicht geprüft)');
 await X();await ist('✕ → Karte (Lage)',/^karte$/);

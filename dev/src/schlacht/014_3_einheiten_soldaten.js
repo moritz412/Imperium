@@ -80,19 +80,27 @@ const KFARB={
   chinesisch:{s:[[122,32,26],[96,28,22],[58,50,44]],h:[[150,112,52],[122,34,26]]},japanisch:{s:[[42,54,98],[112,32,26],[50,48,46]],h:[[60,50,40]]},   // Lack und Schnürung (31.10.)
   habescha:{s:[[222,212,190],[160,52,42]],h:[[132,96,62]]},afrikanisch:{s:[[222,212,190],[160,52,42]],h:[[132,96,62]]}};
 for(const k in KFARB){const F=KFARB[k];for(const t of['s','h'])F[t+'i']=F[t].map(c=>{UPAL.value.push(new THREE.Vector3(...c.map(v=>Math.pow(v/255,2.2))));return UPAL.value.length-1;});}   // Palette (linear) für den Figuren-Shader
-const FELL0=UPAL.value.length,FELLE=[[126,74,42],[126,74,42],[96,54,32],[150,92,52],[62,44,34],[176,166,150],[112,66,40],[44,36,32],[172,134,84],[150,88,48]],KAMF=FELL0+FELLE.length,KAMELE=[[168,122,74],[156,110,64],[178,138,92],[134,92,56],[186,152,108]];   // Pferde: Braune, Füchse, Rappen, Schimmel
+const FELL0=UPAL.value.length,FELLE=[[94,56,34],[86,52,32],[68,40,26],[112,66,36],[48,36,30],[160,152,138],[80,50,32],[34,29,27],[128,98,62],[104,60,34]],KAMF=FELL0+FELLE.length,KAMELE=[[168,122,74],[156,110,64],[178,138,92],[134,92,56],[186,152,108]];   // Pferde: Braune, Füchse, Rappen, Schimmel
 for(const c of FELLE.concat(KAMELE))UPAL.value.push(new THREE.Vector3(...c.map(v=>Math.pow(v/255,2.2))));
-/* Uniformen je Reich ab der Frühen Neuzeit (22.12.), nach den gebräuchlichen Rockfarben; Ersatz: Farbton der Kultur. Gleiche Farbe auf beiden Seiten: der Gegner trägt seine zweite */
-const UNIFORM={frankreich_nz:[[38,52,104],[176,168,148]],frankreich:[[38,52,104],[176,168,148]],england:[[146,34,30],[52,66,108]],grossbritannien:[[146,34,30],[40,62,50]],habsburg:[[204,197,178],[112,82,52]],oesterreich:[[204,197,178],[112,82,52]],brandenburg:[[36,44,74],[96,96,100]],preussen:[[30,38,64],[96,96,100]],
-  moskau_gf:[[48,76,54],[150,44,34]],russland:[[42,68,48],[206,198,178]],schweden:[[46,76,122],[206,176,70]],daenemark:[[140,34,32],[40,54,78]],niederlande:[[44,62,98],[196,112,48]],spanien:[[194,186,162],[60,72,110]],kastilien:[[150,116,52],[120,40,34]],portugal:[[46,62,92],[104,74,46]],
-  polen:[[128,38,48],[44,58,98]],osmanen:[[134,40,34],[40,94,72]],neapel:[[206,198,178],[58,86,132]],venedig:[[132,40,36],[204,197,178]],sachsen:[[190,184,166],[62,92,66]],usa:[[42,54,88],[120,96,66]]};
+/* Uniformen je Volk ab der Frühen Neuzeit (22.12., 31.12.), nach den gebräuchlichen Rockfarben, gedeckt; der zweite Ton gilt, wenn der Gegner fast dieselbe trägt.
+   Schlüssel ist das Volk (stamm, z. B. grossbritannien); volk ist in der Kampagne die Fraktion (z. B. briten) und traf die Liste nie */
+const UNIFORM={frankreich_nz:[[32,58,108],[168,158,134]],frankreich:[[32,58,108],[168,158,134]],england:[[136,24,22],[44,56,88]],grossbritannien:[[136,24,22],[44,66,48]],habsburg:[[186,180,164],[112,82,52]],oesterreich:[[186,180,164],[112,82,52]],brandenburg:[[30,40,68],[96,96,100]],preussen:[[26,34,58],[96,96,100]],
+  moskau_gf:[[48,82,52],[150,44,34]],russland:[[46,80,50],[186,180,164]],schweden:[[42,62,104],[196,168,70]],daenemark:[[140,34,32],[40,54,78]],niederlande:[[40,56,92],[186,108,48]],spanien:[[184,176,152],[60,72,110]],kastilien:[[150,116,52],[120,40,34]],portugal:[[48,66,100],[104,74,46]],
+  polen:[[136,38,48],[44,58,98]],osmanen:[[140,40,34],[40,94,72]],neapel:[[188,180,162],[58,86,132]],venedig:[[132,40,36],[186,180,164]],sachsen:[[180,174,156],[62,92,66]],usa:[[42,56,96],[120,96,66]],
+  kurbayern:[[96,140,170],[150,44,36]],italien:[[52,72,112],[80,96,66]],sardinien_p:[[46,66,108],[96,96,100]],griechenland:[[62,92,140],[170,162,142]],serbien_f:[[70,72,92],[120,40,34]]};
 for(const k in UNIFORM)UNIFORM[k]=UNIFORM[k].map(c=>{UPAL.value.push(new THREE.Vector3(...c.map(v=>Math.pow(v/255,2.2))));return{i:UPAL.value.length-1,c};});
-function uniformVon(u){const L=UNIFORM[u.ein&&u.ein.volk];if(!L||u.ein.epoche<3||!/^N\d/.test(u.ein.paket||''))return null;if(u.side===0)return L[0];
-  const g=ROSTER.find(r=>r.s===0&&UNIFORM[r.volk]),a=g&&UNIFORM[g.volk][0];return a&&Math.hypot(a.c[0]-L[0].c[0],a.c[1]-L[0].c[1],a.c[2]-L[0].c[2])<52?L[1]:L[0];}
-KFARB.nordisch=KFARB.slawisch=KFARB.germanisch;KFARB.britisch=KFARB.thrakisch=KFARB.keltisch;   // verwandte Kulturen (Frühmittelalter)
+UNIFORM.frankreich_kaiser=UNIFORM.frankrep=UNIFORM.frankreich;UNIFORM.kursachsen=UNIFORM.sachsen;
+const GRUEN_JAEGER=(()=>{const c=[42,62,42];UPAL.value.push(new THREE.Vector3(...c.map(v=>Math.pow(v/255,2.2))));return{i:UPAL.value.length-1,c};})();   // Büchsenschützen der Briten und Preußen trugen Grün
+const volkVon=e=>{const s=e&&e.stamm&&String(e.stamm).split(' ')[0];return s&&UNIFORM[s]?s:e&&e.volk;};
+function uniformVon(u){const v=volkVon(u.ein),L=UNIFORM[v];if(!L||u.ein.epoche<3||!/^(N\d|G[34])_/.test(u.ein.paket||''))return null;
+  if(u.ein.paket==='N2_jaeger'&&(v==='grossbritannien'||v==='preussen'))return GRUEN_JAEGER;if(u.side===0)return L[0];
+  const g=ROSTER.find(r=>r.s===0&&UNIFORM[volkVon(r)]),a=g&&UNIFORM[volkVon(g)][0];return a&&Math.hypot(a.c[0]-L[0].c[0],a.c[1]-L[0].c[1],a.c[2]-L[0].c[2])<52?L[1]:L[0];}
+KFARB.nordisch=KFARB.slawisch=KFARB.germanisch;KFARB.britisch=KFARB.thrakisch=KFARB.keltisch;
+/* 31.12.: ohne Eintrag blieb die Grundfarbe der Textur stehen (Franzosen, Deutsche, Polen: fast reinweiß) */
+KFARB.franzoesisch=KFARB.gallisch=KFARB.deutsch=KFARB.germanisch;KFARB.italienisch=KFARB.latein;KFARB.byzantinisch=KFARB.griechisch;KFARB.polnisch=KFARB.germanisch;   // verwandte Kulturen (Frühmittelalter)
 const tonWahl=(L,h)=>L[Math.floor(h*L.length)%L.length],tonHell=a=>Math.pow(.9+.2*a,2.2);
 function tonSetzen(id,u){
-  const F=KFARB[u.ein&&u.ein.kultur];if(!F)return;
+  const F=KFARB[u.ein&&u.ein.kultur]||(u.ein&&u.ein.epoche>=3?KFARB.germanisch:null);if(!F)return;
   const h1=u.ein.epoche>=3?.01:hash2(id,17),h2=hash2(id,29),hu=hash2(u.i,31),hs=hash2(u.i,43);
   const uf=uniformVon(u),o=id*4;sTon[o]=uf?uf.i:tonWahl(F.si,h1);sTon[o+1]=tonWahl(F.hi,F.bunt?h2:hu);sTon[o+2]=tonHell(h2);sTon[o+3]=tonHell(F.bunt?h1:hs);
 }
@@ -155,6 +163,7 @@ function einheitenAnlegen(){
   if(BU){sWY.fill(0);BU.aufMauer();}
   else if(WA){sWY.fill(0);const F=U.filter(u=>u.fern&&wehrGeht(u)&&!u.ank);F.forEach((u,k)=>{const q=RI?WA.L.filter(o=>wehrFrei(o,u)&&Math.min(...[...RI.tor].map(i=>Math.abs(dS(o.s,i*RI.seg))))<RI.seg*1.5).sort((a,b)=>Math.abs(a.s)-Math.abs(b.s))[k<2?0:0]:WA.L[3+[1,-1,2,-2,3,-3][k]||0];if(k<6&&q&&!q.offen)wehrAuf(u,q,true);});}
   reserveWaehlen();
+  if(SZ)SZ.neu();if(GER)GER.neu();
 }
 function reserveWaehlen(){   // Feldschlacht: letzte Fußeinheit der KI (bei mindestens 4) bleibt Reserve, bis die Linie wankt oder 130 s um sind (28.12., vorher nur „Sehr schwer“ und 40 s; gemessen höchstens ein kleiner Vorteil). Nicht auf „Leicht“
   const alt=!!(WA||HINT||PK);if(alt?!BD||!BD.reserve:BD&&BD.n==='Leicht')return;   // Sturm, Hinterhalt und Siedlung wie bisher

@@ -349,7 +349,7 @@ async function beginne(g,grafik){
    setGrafik(gr);}
   if(bildAn('eck'))try{eckSchatten();}catch(e){console.warn('Eckschatten',e);}
   await FOTO.himmelUeberall();if(abbauT)return false;
-  sturmBlick();
+  sturmBlick();$('ladez').textContent='Truppen treten an …';await luft();if(abbauT)return false;await vorwaermen();if(abbauT)return false;await probelauf();if(abbauT)return false;
   phase='aufstellung';TON.bereit();balken(.96);
   uiAktualisieren();
   if(OPT.extern&&BESUCH&&!BESUCH.start())return false;
@@ -387,10 +387,11 @@ function abbau(){   // Szene, Geometrien, Texturen, Ton, Zuhörer freigeben; gem
   try{if(FERNRT)FERNRT.dispose();}catch(e){}
   for(const m of GMATS)try{m.dispose();}catch(e){}
   for(const k in FAHNTEX)FAHNTEX[k].dispose();for(const g of FAHNGEOS)g.dispose();
-  for(const x of TEXS)try{x.dispose();}catch(e){}
+  for(const x of TEXS)try{x.dispose();x.onUpdate=null;x.image=null;x.mipmaps=[];}catch(e){}   // Bilddaten loslassen: Wer die Schlacht noch irgendwo festhält, hielt sonst je Schlacht rund 60 MB im Hauptspeicher
+  TEXS.length=0;KIT.length=0;for(const k in BEW)delete BEW[k];
   try{if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null;}}catch(e){}
   try{scene.clear();}catch(e){}
-  THREE.ShaderChunk.fog_fragment=FOG0[0];THREE.ShaderChunk.fog_pars_fragment=FOG0[1];THREE.ShaderChunk.fog_vertex=FOG0[2];THREE.ShaderChunk.fog_pars_vertex=FOG0[3];THREE.ShaderChunk.common=COM0;THREE.ShaderChunk.shadowmap_pars_fragment=SCH0;[THREE.ShaderChunk.lights_fragment_begin,THREE.ShaderChunk.shadowmask_pars_fragment,THREE.ShaderChunk.aomap_fragment]=LFB0;for(const k of['lambert','phong','physical']){delete THREE.ShaderLib[k].uniforms.uSonK;delete THREE.ShaderLib[k].uniforms.uSonP;}try{NACHB.weg();SPIEGEL.weg();SONNE.weg();}catch(e){}
+  THREE.ShaderChunk.fog_fragment=FOG0[0];THREE.ShaderChunk.fog_pars_fragment=FOG0[1];THREE.ShaderChunk.fog_vertex=FOG0[2];THREE.ShaderChunk.fog_pars_vertex=FOG0[3];THREE.ShaderChunk.common=COM0;THREE.ShaderChunk.shadowmap_pars_fragment=SCH0;[THREE.ShaderChunk.lights_fragment_begin,THREE.ShaderChunk.shadowmask_pars_fragment,THREE.ShaderChunk.aomap_fragment]=LFB0;for(const k of['lambert','phong','physical']){delete THREE.ShaderLib[k].uniforms.uSonK;delete THREE.ShaderLib[k].uniforms.uSonP;delete THREE.ShaderLib[k].uniforms.uWolk;/* fehlte: hielt auf „mittel“ und „hoch“ die ganze Schlacht im Hauptspeicher fest */}try{NACHB.weg();SPIEGEL.weg();SONNE.weg();}catch(e){}
   if(R0){if(R0.gf!=null)renderer.gammaFactor=R0.gf;renderer.outputEncoding=R0.enc;renderer.toneMapping=R0.tm;renderer.toneMappingExposure=R0.ex;renderer.shadowMap.enabled=R0.sh;renderer.shadowMap.type=R0.st;}
   U.length=0;karten.length=feinde.length=BN.length=0;selM.clear();
   WURZ.textContent='';
@@ -449,7 +450,7 @@ _wz:(a,b,c,d,p)=>{let x=c,z=d;if(WA&&wandZiel(a,b,c,d,true)){x=_fx;z=_fz;}const 
   bildPos(x,z){const v=new THREE.Vector3(x,H(x,z),z).project(camera);return[(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight];},
   verst(i){const u=U[i];return u?{vers:!!u.vers,aufT:+u.aufT.toFixed(2),wald:+WF(u.cx,u.cz).toFixed(2),zustand:zustand(u)[1],ring:u.ring?u.ring.visible:null,bannerAus:u.side===1&&!!u.vers,fkVerst:!!(feinde.find(f=>f.i===i)&&feinde.find(f=>f.i===i).d.classList.contains('verst'))}:null;},
   get hinterhalt(){return zaehler.hinterhalt;},
-  get _mp(){return MP;},get _zz(){return ZZ;},_ram(){if(!WA||!WA.ramM||!WA.ramM.visible)return null;const p=WA.ramM.position,v=new THREE.Vector3(p.x,p.y+1.4,p.z).project(camera);return[(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight];},_tippen(x,y){tippen(x,y);},_wzz(q){return qz(q,0);},_mauerAuf(k,L){return mauerAuf(WA.L[k],L.map(i=>U[i]));},_mannPunkt(i){const u=U[i],id=u.occ.find(q=>q>=0);_v.set(sX[id],H(sX[id],sZ[id])+sWY[id]+1.1,sZ[id]).project(camera);return[(_v.x+1)/2*innerWidth,(1-_v.y)/2*innerHeight];},   // nur für Tests
+  get _mp(){return MP;},get _bre(){return BRE;},get _ger(){return GER;},get _sz(){return SZ;},get _sw(){return SW;},get _sb(){return SBILD;},get _zz(){return ZZ;},_ram(){if(!WA||!WA.ramM||!WA.ramM.visible)return null;const p=WA.ramM.position,v=new THREE.Vector3(p.x,p.y+1.4,p.z).project(camera);return[(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight];},_tippen(x,y){tippen(x,y);},_schaden(q,n){wandSchaden(q,n);},_wzz(q){return qz(q,0);},_mauerAuf(k,L){return mauerAuf(WA.L[k],L.map(i=>U[i]));},_mannPunkt(i){const u=U[i],id=u.occ.find(q=>q>=0);_v.set(sX[id],H(sX[id],sZ[id])+sWY[id]+1.1,sZ[id]).project(camera);return[(_v.x+1)/2*innerWidth,(1-_v.y)/2*innerHeight];},   // nur für Tests
   gedeckt(i,s){return gedeckt(U[i],s);},marsch(x,z){gruppenBefehl(x,z,false);},front(L){selM.clear();for(const i of L)selM.add(i);sel=L[0];return frontSchliessen();},frontMass(i){return frontMass(U[i]);},
   haltung(i,s){if(U[i])U[i].stance=s;},ordnung_(k){return ordnungWaehlen(k);},ordnungen(){return ordnungen(eigene());},ordnungSpeichern(k){return ordnungSpeichern(k);},ordnungMass(){return eigene().map(u=>({i:u.i,r:oRolle(u),x:u.cx,z:u.cz,w:oBreit(u),t:oTief(u),nass:!!FLU&&Math.abs(u.cz-flussZ(u.cx))<FLWB&&!imFurt(u.cx,u.cz)}));},gruppe(L){selM.clear();for(const i of L)selM.add(i);sel=L.length?L[0]:-1;const k=gruppeBilden();uiAktualisieren();return k;},marsch(x,z,l){gruppenBefehl(x,z,!!l);},greif(t){gruppenAngriff(t);},partikel(sek){for(let t=0;t<sek;t+=.05){staubEmission(.05);staubSchritt(.05);}},rechne(sek,dt){dt=dt||1/30;for(let t=0;t<sek&&phase==='schlacht';t+=dt)schritt(dt);return phase;},   // nur Tests: Rechenlauf ohne Bild
   ordnung(){   // nur Tests: je kämpfender Fußeinheit Anteil der Männer mit Feind im Rücken (Knäuel) und mittlerer Abstand zum Platz
