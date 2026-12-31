@@ -66,13 +66,14 @@ const peFrisch=()=>{PE_C=null;if(S&&S.pe)S.pe.r=(S.pe.r||0)+1;};
 function peWill(p){const q=p.obj.pe;return({amt:'Will einen höheren Rang',kommando:p.rolle==='gen'?'Will ein größeres Kommando':'Will ein eigenes Kommando',rache:`Will Rache an ${q.x&&FACTIONS[q.x]?peReich(q.x):'einem alten Feind'}`,bau:'Will einen Bau, der bleibt',heirat:'Sucht eine Heirat',ruhe:'Will Ruhe an der Grenze'})[q.w];}
 function peZeile(o){try{if(!peAn()||!o||!o.pe||o.pe.ende||!S.pe||!S.pe.L||!S.pe.L[o.pe.id])return'';const p=peListe().find(x=>x.obj===o);if(!p)return'';const q=o.pe,w=peMakelAn(q)?peWirkTxt(p):'';
 const n=peNaehe(p);return`<span class="pez${n<2?' riv':''}">${esc(peWill(p))}. ${peEigen(q)}${w?` (${esc(w)})`:''}. <b>${PE_NAH[n]}</b></span>`;}catch(e){console.warn('Personen',e);return'';}}
+const peZw=(n,g)=>{const w=['null','eine','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn','elf','zwölf'][n]||'viele';return g?w[0].toUpperCase()+w.slice(1):w;},peSeit=r=>r<12?'Seit einiger Zeit':r<30?'Seit Jahren':'Seit vielen Jahren';
 // ---------- Was er getan hat ---------- (jede Szene nimmt darauf Bezug)
 const peV=(o,s)=>{const w=o.sex==='f';return s.replace(/\{(er|Er|ihm|ihn|Ihm|Ihn|sein|Sein|seine|Seine|seiner|seinen|Seinen|seinem|seines)\}/g,(m,k)=>w?({er:'sie',Er:'Sie',ihm:'ihr',ihn:'sie',Ihm:'Ihr',Ihn:'Sie',sein:'ihr',Sein:'Ihr',seine:'ihre',Seine:'Ihre',seiner:'ihrer',seinen:'ihren',Seinen:'Ihren',seinem:'ihrem',seines:'ihres'})[k]:k);};
 function peTat(p){const o=p.obj,q=o.pe,f=S.player,r=Math.max(1,S.turn-q.seit),L=[];
-  if(p.rolle==='gen'){const d=o.dd||{};if(d.c)L.push(`{Er} hat dir ${d.c===1?'eine Stadt':`${d.c} Städte`} erobert.`);if(d.w)L.push(`${d.w===1?'Eine Schlacht':`${d.w} Schlachten`} hat {er} für dich gewonnen.`);if(d.d)L.push(`${d.d===1?'Einmal':`${d.d}-mal`} hat {er} einen Angriff auf dein Land abgewehrt.`);if(o.hon)L.push(`Im Heer nennt man {ihn} „${genTitle(o,f)}“.`);if(!L.length&&d.l)L.push(`{Er} hat eine Niederlage überstanden und das Heer zusammengehalten.`);
-    if(!L.length){const n=p.ort.units.length===1?'eine Einheit':`${p.ort.units.length} Einheiten`,w=PROV_DEF[p.ort.p].name;L.push(r<5?`Noch hat {er} für dich keine Schlacht geschlagen, doch {er} führt ${n} in ${w}.`:`Seit ${krRunden(r)} führt {er} ${n} in ${w}.`);}}
-  else if(p.rolle==='off'){L.push(o.xp>=40?`Seit vielen Jahren versieht {er} {sein} Amt, und niemand am Hof kennt es besser.`:r<5?`Das Amt als ${peRang(p)} versieht {er} erst seit Kurzem, doch die Schreiber gehorchen {ihm} schon.`:`Seit ${krRunden(r)} dient {er} dir als ${peRang(p)}.`);}
-  else if(p.rolle==='gov'){const g=REG[p.ort].name,n=(o.rep&&o.rep.b.length)||0;const d=S.turn-(o.since==null?q.seit:o.since);L.push(n?`${n===1?'Ein Bau ist':`${n} Bauten sind`} zuletzt unter {ihm} in ${g} entstanden.`:d<5?`${g} untersteht {ihm} erst seit Kurzem, und {er} führt die Provinz in deinem Namen.`:`Seit ${krRunden(d)} hält {er} ${g} für dich.`);}
+  if(p.rolle==='gen'){const d=o.dd||{};if(d.c)L.push(`{Er} hat dir ${d.c===1?'eine Stadt':`${peZw(d.c)} Städte`} erobert.`);if(d.w)L.push(`${d.w===1?'Eine Schlacht':`${peZw(d.w,1)} Schlachten`} hat {er} für dich gewonnen.`);if(d.d)L.push(`${d.d===1?'Einmal':`${d.d}-mal`} hat {er} einen Angriff auf dein Land abgewehrt.`);if(o.hon)L.push(`Im Heer nennt man {ihn} „${genTitle(o,f)}“.`);if(!L.length&&d.l)L.push(`{Er} hat eine Niederlage überstanden und das Heer zusammengehalten.`);
+    if(!L.length){const n=p.ort.units.length===1?'eine Einheit':`${p.ort.units.length} Einheiten`,w=PROV_DEF[p.ort.p].name;L.push(r<5?`Noch hat {er} für dich keine Schlacht geschlagen, doch {er} führt ${n} in ${w}.`:`${peSeit(r)} führt {er} ${n} in ${w}.`);}}
+  else if(p.rolle==='off'){L.push(o.xp>=40?`Seit vielen Jahren versieht {er} {sein} Amt, und niemand am Hof kennt es besser.`:r<5?`Das Amt als ${peRang(p)} versieht {er} erst seit Kurzem, doch die Schreiber gehorchen {ihm} schon.`:`${peSeit(r)} dient {er} dir als ${peRang(p)}.`);}
+  else if(p.rolle==='gov'){const g=REG[p.ort].name,n=(o.rep&&o.rep.b.length)||0;const d=S.turn-(o.since==null?q.seit:o.since);L.push(n?`${n===1?'Ein Bau ist':`${n} Bauten sind`} zuletzt unter {ihm} in ${g} entstanden.`:d<5?`${g} untersteht {ihm} erst seit Kurzem, und {er} führt die Provinz in deinem Namen.`:`${peSeit(d)} hält {er} ${g} für dich.`);}
   else{const D=dynOf(f),h=dynHeir(f);L.push(h&&h.id===o.id?`{Er} ist ${Math.floor(o.age)} Jahre alt und soll einmal deinen Platz einnehmen.`:`{Er} ist ${Math.floor(o.age)} Jahre alt und hat dem Haus ${D.house} bisher ohne Amt und ohne Klage gedient.`);}
   // Herkunft und Wesen erzählen mit; was in den letzten 40 Runden schon zu lesen war, bleibt weg
   const hk=peHerkunft(p);if(/^(Sohn|Enkel|Dritter|Zweiter|Pfarrers|Schüler)/.test(hk))L.push(`{Er} ist ${hk} und schämt sich dessen nicht.`);else if(/^Aus /.test(hk))L.push(`{Er} stammt ${hk.replace(/^Aus/,'aus')}.`);else if(/^Deine? (?!alter)/.test(hk))L.push(`{Er} ist ${hk.replace(/^D/,'d')} und erinnert dich daran.`);
@@ -99,7 +100,7 @@ Z('kom_sp','w','kommando','Die neue Waffe','{tat} {n} hat die neuen Regimenter b
 /* Rache */
 Z('rach1','w','rache','Eine offene Rechnung','{n} spricht den Namen {xn} aus, als hätte er einen Geschmack. {tat} {Er} verlangt, dass du {ihm} freie Hand gegen diesen Feind versprichst.','Vergeltung zusagen');
 Z('rach2','w','rache','Der Bruder','An der Grenze zu {x} ist einer aus dem Haus von {n} erschlagen worden. {tat} {Er} will keine Entschädigung, {er} will eine Antwort.','Ihm die Antwort versprechen',{ep:[0,2]});
-Z('rach3','w','rache','Die Denkschrift','{n} legt zwanzig Seiten über die Schwächen von {x} vor. {tat} Auf der letzten steht, was {er} von dir erwartet: Härte.','Den harten Kurs beschließen',{ep:[3,4]});
+Z('rach3','w','rache','Die Denkschrift','{n} legt zwanzig Seiten über den Umgang mit {x} vor. {tat} Auf der letzten steht, was {er} von dir erwartet: Härte.','Den harten Kurs beschließen',{ep:[3,4]});
 /* Bau */
 Z('bau1','w','bau','Etwas, das bleibt','{tat} {n} rollt Pläne für einen Bau in {ort} aus. {Er} will, dass man später noch weiß, wer hier gedient hat.','Den Bau bezahlen');
 Z('bau_ant','w','bau','Wasser für die Unterstadt','{tat} {n} will in {ort} eine Zisterne mit Säulenhalle stiften, auf deine Kosten und mit beiden Namen am Stein.','Die Steine bezahlen',{g:['med','alt'],ep:[0,0]});
@@ -188,10 +189,13 @@ function peFolge(p,sz){const q=p.obj.pe,o=p.obj,er=s=>peV(o,s),L={};const dz=(..
   return{erf:dz(er('{Er} steht fest zu dir'),peWeltTxt(p,PE_EFF[sz.key]),w&&sz.key==='kommando'?(p.rolle==='gen'?'Feldherr +150 Erfahrung':peWeltTxt(p,[['mann',4]])):'',w?'':'Der Makel ruht 25 Runden'),
     ver:q.vt>=1?er('Zum zweiten Mal vertröstet: {Er} wendet sich von dir ab.'):er('{Er} wartet. Ein zweites Mal wartet {er} nicht.'),
     abl:dz(er('{Er} ist gekränkt'),peWeltTxt(p,[['order',-.5,6]].concat(w&&sz.key==='rache'?[['rel',5]]:[])),q.st==='treu'?er('Das Vertrauen ist angeschlagen'):'',w?'':'Der Makel wirkt weiter')};}
-function peEreignis(p,sz){const F=peFolge(p,sz),tat=/\{tat\}/.test(sz.s)?peTat(p):'',tl=tat?peTat.L:[],fill=s=>peFuell(p,s,{tat});
+function peEreignis(p,sz){const F=peFolge(p,sz),tat0=/\{tat\}/.test(sz.s)?peTat(p):'',tl=tat0?peTat.L:[];
+  // Steht die Tat am Anfang, trägt sie den Namen: „Bostar hat dir eine Stadt erobert. Er will …“
+  let tat=tat0,st=sz.s;if(tat0&&/^\{tat\} (Nun sagt )?\{n\}/.test(st)){const m=/^(Er|Sie)(?= )/.exec(tat0)||/ (er|sie)(?= )/.exec(tat0);if(m){tat=tat0.slice(0,m.index)+(m[0][0]===' '?' ':'')+p.n+tat0.slice(m.index+m[0].length);st=st.replace(/^\{tat\} \{n\}/,'{tat} {Er}').replace(/^\{tat\} Nun sagt \{n\}/,'{tat} Nun sagt {er}');}}
+  const fill=(s,k)=>peFuell(p,s===sz.s?st:s,{tat},k);
   const preis=sz.k==='r'?150:sz.k==='e'?60:sz.k==='p'?110:PE_PREIS[sz.key];
-  return{id:'pe_'+sz.id,img:peBild(sz),tl,pb:sz.k==='r'||sz.k==='p'?'bruch':sz.key==='amt'||sz.key==='kommando'||sz.k==='e'?'wunsch':'',eb:`${peRang(p)} · ${p.n}`,title:()=>fill(sz.t),text:()=>fill(sz.s),
-    opts:[{label:fill(sz.a),cost:()=>peKost(preis),desc:()=>F.erf,fx:()=>peAntwort(p,sz,'erf')},
+  return{id:'pe_'+sz.id,img:peBild(sz),tl,pb:sz.k==='r'||sz.k==='p'?'bruch':sz.key==='amt'||sz.key==='kommando'||sz.k==='e'?'wunsch':'',eb:`${peRang(p)} · ${p.n}`,title:()=>fill(sz.t,1),text:()=>fill(sz.s),
+    opts:[{label:fill(sz.a,1),cost:()=>peKost(preis),desc:()=>F.erf,fx:()=>peAntwort(p,sz,'erf')},
       {label:sz.k==='r'?'Abwarten':'Vertrösten',desc:()=>F.ver,fx:()=>peAntwort(p,sz,'ver')},
       {label:sz.k==='r'?'Mit ihm brechen':sz.k==='e'?'Weiterdienen lassen':'Ablehnen',desc:()=>F.abl,fx:()=>peAntwort(p,sz,'abl')}]};}
 const peFrei=()=>S.turn-peS().t>=PE_ABSTAND;
