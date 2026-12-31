@@ -1,0 +1,1 @@
+[{"n": "b1", "c": "N=36 SATZ=lager:palisade,lager:asien node -r ./cloud.js lager_balance.js"}, {"n": "b2", "c": "N=36 SATZ=lager:castrum,lager:wagenburg node -r ./cloud.js lager_balance.js"}, {"n": "t", "c": "TEIL=turm node -r ./cloud.js lager_wand_t.js"}, {"n": "w", "c": "TEIL=wand node -r ./cloud.js lager_wand_t.js"}, {"n": "f", "c": "node -r ./cloud.js feldlager_t.js"}]
