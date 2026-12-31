@@ -25,7 +25,7 @@ function festOn(P){return P.fest!=null&&P.fest>=S.turn;}
 function holdFest(pi){const P=S.prov[pi],F=S.fac[P.owner],c=festCost(pi);if(festOn(P)||F.gold<c)return false;F.gold-=c;P.fest=S.turn+3;P.festCd=S.turn+8;
   if(P.owner===S.player)addLog(`${FEST_N[ep()]} in ${PROV_DEF[pi].name}: Ordnung +3 für 4 Runden.`,true,'good');return true;}
 // Eine Verwaltungsgrenze (adminCap) für Ordnung und Steuern
-function verwN(f){let n=provsOf(f).length;try{if(typeof bgVon==='function'&&ep()===0)n-=bgVon(f).length;}catch(e){}return n;}// Bundesgenossen verwalten sich selbst
+function verwN(f){let n=provsOf(f).length;try{if(typeof bgVon==='function'&&ep()===0)n-=bgVon(f).length;}catch(e){}if(eroAn())n-=Math.floor((n-eroZaehlt(f))/2);return n;}// Bundesgenossen verwalten sich selbst
 function adminLoss(f){return clamp((verwN(f)-adminCap(f))*0.02,0,0.45);}
 // Ordnung gebündelt: 5 Gruppen plus „Kleineres“ (Rechnung unverändert)
 function ordGroupOf(pi,l){const P=S.prov[pi];let fl=[];try{fl=faithParts(pi).map(x=>x[0]);}catch(e){}
@@ -40,7 +40,7 @@ function ordGroupsHtml(pi,parts){const G={},small=[],ORDR=['Verwaltung','Wohlsta
   const box=(n,L)=>{const v=sum(L);L.sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));return`<details class="ordg"><summary><span>${n}</span><b class="${v>=0?'okc':'badc'}">${v>0?'+':''}${fmtNum(v)}</b></summary><ul class="brkl">${L.map(li).join('')}</ul></details>`;};
   let h='<div class="ordgs">';for(const n of ORDR)if(G[n])h+=box(n,G[n]);if(small.length)h+=box('Kleineres ('+small.length+')',small);return h+'</div>';}
 function provOrder(pi){return Math.round(orderParts(pi).reduce((s,p)=>s+p[1],0)*10)/10;}
-function provIncome(pi){const P=S.prov[pi];let v=provIncome0(pi)*nilMul(pi);if(P.owner!=='frei'){if(integOf(pi)!=null)v*=0.5;if(townOf(pi))v*=1.1;if(P.kb!=null&&P.kb>=S.turn)v*=1.1;if(P.b.garten>0)v*=1+0.04*P.b.garten;if(P.b.boerse>0&&addonOn('wi'))v*=1+0.1*P.b.boerse;if(P.b.stelen>0)v*=1+0.03*P.b.stelen;if(P.b.felskirche>=3)v+=4*EPOCH_INC[ep()];if(P.b.karawanserei>0)v+=3*P.b.karawanserei*EPOCH_INC[ep()];}try{v*=weltIncMul(pi);}catch(e){}try{v=amkInc(pi,v);}catch(e){}try{v*=govTaxMul(pi);}catch(e){}try{if(P.owner!=='frei')v*=wwTaxMul(P.owner);}catch(e){}return fiefOn(pi)?v*(satrapOf(P.owner)?0.65:0.6):v;}
+function provIncome(pi){const P=S.prov[pi];let v=provIncome0(pi)*nilMul(pi);if(P.owner!=='frei'){if(integOf(pi)!=null)v*=0.5;if(P.bes&&eroBes(pi))v*=ERO_STEUER;else if(S.ero&&eroMarktlos(pi))v*=ERO_MARKT;if(townOf(pi))v*=1.1;if(P.kb!=null&&P.kb>=S.turn)v*=1.1;if(P.b.garten>0)v*=1+0.04*P.b.garten;if(P.b.boerse>0&&addonOn('wi'))v*=1+0.1*P.b.boerse;if(P.b.stelen>0)v*=1+0.03*P.b.stelen;if(P.b.felskirche>=3)v+=4*EPOCH_INC[ep()];if(P.b.karawanserei>0)v+=3*P.b.karawanserei*EPOCH_INC[ep()];}try{v*=weltIncMul(pi);}catch(e){}try{v=amkInc(pi,v);}catch(e){}try{v*=govTaxMul(pi);}catch(e){}try{if(P.owner!=='frei')v*=wwTaxMul(P.owner);}catch(e){}return fiefOn(pi)?v*(satrapOf(P.owner)?0.65:0.6):v;}
 // Steuer-Aufschlüsselung für die Anzeige (gleiche Faktoren wie provIncome0/provIncome)
 function taxParts(pi){const d=PROV_DEF[pi],P=S.prov[pi],f=P.owner;if(f==='frei')return[];const L=[],I=EPOCH_INC[ep()],pc=v=>(v>=1?'+':'−')+Math.round(Math.abs(v-1)*100)+' %',mul=(l,v)=>{if(v!=null&&Math.abs(v-1)>=0.005)L.push([l,pc(v)]);},add=(l,v)=>{if(v)L.push([l,fmtNum(v)]);},num=v=>(Math.round(v*10)/10).toLocaleString('de-DE');
   L.push(['Grundsteuer'+(P.b.farm?' mit Gehöften':''),num(1.15*(d.tax+2*P.b.farm))]);
