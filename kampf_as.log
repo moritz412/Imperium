@@ -1,0 +1,18 @@
+PASS hoehe: vor „Beginnen“ schießt niemand, alle hinter der Schussweite  {"still":true,"unsicher":[],"verlust":0,"phase":"schlacht"}
+PASS hoehe: in den ersten 20 s ohne Befehl keine Verluste  0
+PASS ring: vor „Beginnen“ schießt niemand, alle hinter der Schussweite  {"still":true,"unsicher":[],"verlust":0,"phase":"schlacht"}
+PASS ring: in den ersten 20 s ohne Befehl keine Verluste  0
+PASS castello: vor „Beginnen“ schießt niemand, alle hinter der Schussweite  {"still":true,"unsicher":[],"verlust":0,"phase":"schlacht"}
+PASS castello: in den ersten 20 s ohne Befehl keine Verluste  0
+MESSUNG Schutz (Verlust in % von 40 Mann, je 8 Saaten; setz = Gefallene Schützen in 12 s [ohne, mit] Setzschilde) {"hoehe":{"setz":[50,7],"ohne":44.4,"ohneZeit":98,"mit":4.1,"mitZeit":90,"kahl":69.7,"kahlZeit":96.8,"schirmOhne":16.3,"schirmOhneZeit":39.3,"schirmMit":4.7,"schirmMitZeit":38.3,"ram":41.3,"ramZeit":123.8,"kiOhne":45,"kiOhneZeit":97.8,"kiMit":5.3,"kiMitZeit":90.5},"ring":{"setz":[50,21],"ohne":41.6,"ohneZeit":100.5,"mit":3.8,"mitZeit":93,"kahl":68.8,"kahlZeit":101,"schirmOhne":13.4,"schirmOhneZeit":38.8,"schirmMit":8.8,"schirmMitZeit":38.8,"ram":29.4,"ramZeit":123.3,"kiOhne":46.3,"kiOhneZeit":101.3,"kiMit":4.4,"kiMitZeit":93.3},"castello":{"setz":[22,5],"ohne":10.9,"ohneZeit":84.8,"mit":5,"mitZeit":83.5,"kahl":23.8,"kahlZeit":86.5,"schirmOhne":24.7,"schirmOhneZeit":41,"schirmMit":20,"schirmMitZeit":40.3,"ram":33.4,"ramZeit":132.5,"kiOhne":27.2,"kiOhneZeit":87.5,"kiMit":4.4,"kiMitZeit":83.5}}
+PASS Setzschilde senken die Verluste der Schützen  [[50,7],[50,21],[22,5]]
+PASS Schirme senken die Verluste beim Füllen  [96.9,162.3]
+PASS Deckungsfeuer senkt die Verluste beim Füllen  [12.899999999999999,96.9]
+PASS hoehe: mit Führung der Burg kostet Füllen samt Anmarsch ohne Deckungsfeuer 28 bis 52 % (Richtwert 30 bis 45)  45
+PASS hoehe: Deckungsfeuer senkt das spürbar  [5.3,45]
+PASS ring: mit Führung der Burg kostet Füllen samt Anmarsch ohne Deckungsfeuer 28 bis 52 % (Richtwert 30 bis 45)  46.3
+PASS ring: Deckungsfeuer senkt das spürbar  [4.4,46.3]
+FAIL castello: mit Führung der Burg kostet Füllen samt Anmarsch ohne Deckungsfeuer 28 bis 52 % (Richtwert 30 bis 45)  27.2
+PASS castello: Deckungsfeuer senkt das spürbar  [4.4,27.2]
+PASS Keine Seitenfehler  []
+ENDE 0 nach 192 s
