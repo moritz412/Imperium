@@ -1,0 +1,1 @@
+[{"n": "laden", "c": "node -r ./cloud.js zz_laden.js"}, {"n": "karte", "c": "node -r ./cloud.js epoche1_karte_t.js"}, {"n": "smoke", "c": "node -r ./cloud.js smoke.js"}, {"n": "kamp", "c": "node -r ./cloud.js kampagnen_t.js"}, {"n": "namen", "c": "node -r ./cloud.js namen_welt_t.js"}, {"n": "e1", "c": "NUR=regeln node -r ./cloud.js epoche1_t.js"}]
