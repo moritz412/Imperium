@@ -1,0 +1,7 @@
+goten [{"n":"Kettenhemdkrieger","p":"M1_krieger","x":-34,"z":30,"f":0,"atk":11,"def":10,"mor":62,"np":40,"fern":null},{"n":"Speerträger","p":"M1_heerbann","x":-17,"z":30,"f":0,"atk":8,"def":9.4,"mor":65,"np":40,"fern":null},{"n":"Bogenschützen","p":"M1_bogen","x":0,"z":30,"f":0,"atk":6,"def":6,"mor":55,"np":40,"fern":110},{"n":"Panzerreiter","p":"M1_panzerreiter","x":17,"z":30,"f":0,"atk":12,"def":9,"mor":70,"np":20,"fern":null},{"n":"Foederaten","p":"M1_huskarl","x":34,"z":30,"f":0,"atk":12.4,"def":9.8,"mor":62,"np":40,"fern":null}]
+Bild goten_hoch
+Bild goten_schraeg
+Bild goten_nah
+Bild goten_nah2
+Fehler 0
+ENDE 0 nach 133 s

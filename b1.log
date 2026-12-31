@@ -1,0 +1,12 @@
+franken [{"n":"Kettenhemdkrieger","p":"M1_franke","x":-34,"z":30,"f":0,"atk":11,"def":10,"mor":62,"np":40,"fern":null},{"n":"Sächsische Krieger","p":"M1_krieger","x":-17,"z":30,"f":0,"atk":12.1,"def":9.5,"mor":62,"np":40,"fern":null},{"n":"Schildwall","p":"M1_heerbann","x":0,"z":30,"f":0,"atk":7.5,"def":12,"mor":65,"np":40,"fern":null},{"n":"Heerbann","p":"M1_heerbann","x":17,"z":30,"f":0,"atk":7.1,"def":8.4,"mor":65,"np":40,"fern":null},{"n":"Scara","p":"M1_panzerreiter","x":34,"z":30,"f":0,"atk":12.8,"def":11,"mor":70,"np":20,"fern":null}]
+Bild franken_hoch
+Bild franken_schraeg
+Bild franken_nah
+Bild franken_nah2
+axt [{"n":"Kettenhemdkrieger I","p":"M1_franke","x":-34,"z":30,"f":0,"atk":11,"def":10,"mor":62,"np":40,"fern":null},{"n":"Kettenhemdkrieger II","p":"M1_krieger","x":-17,"z":30,"f":0,"atk":11,"def":10,"mor":62,"np":40,"fern":null},{"n":"Panzerreiter","p":"M1_panzerreiter","x":0,"z":30,"f":0,"atk":12,"def":9,"mor":70,"np":20,"fern":null},{"n":"Evocati","p":"R1_comitat","x":17,"z":30,"f":0,"atk":13.3,"def":12.1,"mor":86,"np":40,"fern":null},{"n":"Kettenhemdkrieger III","p":"R1_comitat","x":34,"z":30,"f":0,"atk":11,"def":10,"mor":62,"np":40,"fern":null}]
+Bild axt_hoch
+Bild axt_schraeg
+Bild axt_nah
+Bild axt_nah2
+Fehler 0
+ENDE 0 nach 196 s

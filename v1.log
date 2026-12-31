@@ -1,0 +1,101 @@
+R {"sieg":"A","s0":1,"t":286,"bruch":15,"nah":1.7,"erst":"B","va":0.161,"vb":0.479,"satz":"volk","ep":1,"k":"rom-westgoten","saat":1}
+R {"sieg":"B","s0":1,"t":236,"bruch":3,"nah":2.8,"erst":"B","va":0.167,"vb":0.211,"satz":"volk","ep":1,"k":"rom-westgoten","saat":2}
+R {"sieg":"A","s0":1,"t":245,"bruch":15,"nah":1.7,"erst":"B","va":0.19,"vb":0.275,"satz":"volk","ep":1,"k":"rom-westgoten","saat":3}
+R {"sieg":"B","s0":1,"t":212,"bruch":3,"nah":3.3,"erst":"B","va":0.351,"vb":0.146,"satz":"volk","ep":1,"k":"rom-westgoten","saat":4}
+R {"sieg":"B","s0":0,"t":198,"bruch":13,"nah":1.1,"erst":"B","va":0.208,"vb":0.207,"satz":"volk","ep":1,"k":"rom-westgoten","saat":5}
+R {"sieg":"B","s0":1,"t":245,"bruch":18,"nah":2.8,"erst":"B","va":0.205,"vb":0.204,"satz":"volk","ep":1,"k":"rom-westgoten","saat":6}
+R {"sieg":"A","s0":1,"t":236,"bruch":15,"nah":1.7,"erst":"B","va":0.399,"vb":0.404,"satz":"volk","ep":1,"k":"rom-westgoten","saat":7}
+R {"sieg":"B","s0":1,"t":261,"bruch":14,"nah":2.2,"erst":"B","va":0.262,"vb":0.168,"satz":"volk","ep":1,"k":"rom-westgoten","saat":8}
+R {"sieg":"B","s0":0,"t":125,"bruch":29,"nah":14.3,"erst":"B","va":0.14,"vb":0.056,"satz":"volk","ep":1,"k":"rom-vandalen","saat":1}
+R {"sieg":"B","s0":0,"t":114,"bruch":24,"nah":15.9,"erst":"A","va":0.113,"vb":0.064,"satz":"volk","ep":1,"k":"rom-vandalen","saat":3}
+R {"sieg":"B","s0":1,"t":196,"bruch":45,"nah":31.9,"erst":"A","va":0.277,"vb":0.071,"satz":"volk","ep":1,"k":"rom-vandalen","saat":2}
+R {"sieg":"B","s0":1,"t":140,"bruch":13,"nah":12.7,"erst":"A","va":0.176,"vb":0.022,"satz":"volk","ep":1,"k":"rom-vandalen","saat":4}
+R {"sieg":"B","s0":0,"t":146,"bruch":28,"nah":12.6,"erst":"A","va":0.298,"vb":0.019,"satz":"volk","ep":1,"k":"rom-vandalen","saat":5}
+R {"sieg":"B","s0":0,"t":162,"bruch":38,"nah":22.5,"erst":"A","va":0.146,"vb":0.116,"satz":"volk","ep":1,"k":"rom-vandalen","saat":7}
+R {"sieg":"A","s0":0,"t":214,"bruch":43,"nah":27.5,"erst":"A","va":0.113,"vb":0.228,"satz":"volk","ep":1,"k":"rom-vandalen","saat":6}
+R {"sieg":"B","s0":1,"t":147,"bruch":29,"nah":22.5,"erst":"A","va":0.155,"vb":0.052,"satz":"volk","ep":1,"k":"rom-vandalen","saat":8}
+R {"sieg":"A","s0":1,"t":162,"bruch":35,"nah":21.4,"erst":"A","va":0.101,"vb":0.238,"satz":"volk","ep":1,"k":"rom-franken","saat":1}
+R {"sieg":"A","s0":0,"t":172,"bruch":28,"nah":14.9,"erst":"A","va":0.196,"vb":0.178,"satz":"volk","ep":1,"k":"rom-franken","saat":2}
+R {"sieg":"A","s0":1,"t":216,"bruch":40,"nah":27.5,"erst":"A","va":0.217,"vb":0.163,"satz":"volk","ep":1,"k":"rom-franken","saat":3}
+R {"sieg":"A","s0":0,"t":143,"bruch":38,"nah":24.2,"erst":"B","va":0.199,"vb":0.093,"satz":"volk","ep":1,"k":"rom-franken","saat":4}
+R {"sieg":"A","s0":1,"t":171,"bruch":29,"nah":15.4,"erst":"A","va":0.054,"vb":0.202,"satz":"volk","ep":1,"k":"rom-franken","saat":5}
+R {"sieg":"A","s0":0,"t":171,"bruch":25,"nah":11,"erst":"A","va":0.101,"vb":0.193,"satz":"volk","ep":1,"k":"rom-franken","saat":6}
+R {"sieg":"A","s0":1,"t":183,"bruch":35,"nah":22.5,"erst":"B","va":0.158,"vb":0.172,"satz":"volk","ep":1,"k":"rom-franken","saat":7}
+R {"sieg":"B","s0":1,"t":148,"bruch":19,"nah":13.8,"erst":"A","va":0.271,"vb":0.111,"satz":"volk","ep":1,"k":"rom-franken","saat":8}
+R {"sieg":"A","s0":1,"t":284,"bruch":34,"nah":26.4,"erst":"B","va":0.137,"vb":0.176,"satz":"volk","ep":1,"k":"rom-alemannen","saat":1}
+R {"sieg":"B","s0":1,"t":173,"bruch":41,"nah":28.6,"erst":"A","va":0.226,"vb":0.104,"satz":"volk","ep":1,"k":"rom-alemannen","saat":2}
+R {"sieg":"A","s0":0,"t":120,"bruch":25,"nah":24.7,"erst":"B","va":0.054,"vb":0.1,"satz":"volk","ep":1,"k":"rom-alemannen","saat":4}
+R {"sieg":"A","s0":1,"t":228,"bruch":36,"nah":36.3,"erst":"A","va":0.152,"vb":0.291,"satz":"volk","ep":1,"k":"rom-alemannen","saat":3}
+R {"sieg":"A","s0":1,"t":174,"bruch":31,"nah":18.1,"erst":"A","va":0.071,"vb":0.176,"satz":"volk","ep":1,"k":"rom-alemannen","saat":5}
+R {"sieg":"B","s0":1,"t":166,"bruch":26,"nah":17.6,"erst":"A","va":0.095,"vb":0.111,"satz":"volk","ep":1,"k":"rom-alemannen","saat":6}
+R {"sieg":"A","s0":1,"t":242,"bruch":37,"nah":22,"erst":"A","va":0.188,"vb":0.242,"satz":"volk","ep":1,"k":"rom-alemannen","saat":7}
+R {"sieg":"B","s0":1,"t":292,"bruch":27,"nah":16.5,"erst":"A","va":0.295,"vb":0.197,"satz":"volk","ep":1,"k":"rom-alemannen","saat":8}
+R {"sieg":"B","s0":1,"t":321,"bruch":32,"nah":31.9,"erst":"A","va":0.366,"vb":0.221,"satz":"volk","ep":1,"k":"rom-hunnen","saat":2}
+R {"sieg":"B","s0":0,"t":320,"bruch":25,"nah":24.2,"erst":"A","va":0.33,"vb":0.228,"satz":"volk","ep":1,"k":"rom-hunnen","saat":3}
+R {"sieg":"B","s0":1,"t":284,"bruch":32,"nah":31.9,"erst":"A","va":0.31,"vb":0.152,"satz":"volk","ep":1,"k":"rom-hunnen","saat":4}
+R {"sieg":"B","s0":0,"t":284,"bruch":28,"nah":28,"erst":"A","va":0.333,"vb":0.159,"satz":"volk","ep":1,"k":"rom-hunnen","saat":1}
+R {"sieg":"A","s0":1,"t":283,"bruch":23,"nah":23.1,"erst":"A","va":0.22,"vb":0.193,"satz":"volk","ep":1,"k":"rom-hunnen","saat":5}
+R {"sieg":"B","s0":1,"t":211,"bruch":35,"nah":35.2,"erst":"A","va":0.286,"vb":0.166,"satz":"volk","ep":1,"k":"rom-hunnen","saat":6}
+R {"sieg":"A","s0":1,"t":315,"bruch":22,"nah":22,"erst":"A","va":0.217,"vb":0.241,"satz":"volk","ep":1,"k":"rom-hunnen","saat":7}
+R {"sieg":"B","s0":1,"t":216,"bruch":31,"nah":30.8,"erst":"A","va":0.253,"vb":0.138,"satz":"volk","ep":1,"k":"rom-hunnen","saat":8}
+R {"sieg":"B","s0":0,"t":229,"bruch":18,"nah":3.9,"erst":"B","va":0.3,"vb":0.186,"satz":"volk","ep":1,"k":"ostrom-westgoten","saat":1}
+R {"sieg":"A","s0":0,"t":255,"bruch":24,"nah":11,"erst":"B","va":0.184,"vb":0.236,"satz":"volk","ep":1,"k":"ostrom-westgoten","saat":2}
+R {"sieg":"B","s0":0,"t":251,"bruch":17,"nah":3.3,"erst":"B","va":0.229,"vb":0.243,"satz":"volk","ep":1,"k":"ostrom-westgoten","saat":3}
+R {"sieg":"A","s0":0,"t":276,"bruch":36,"nah":35.7,"erst":"B","va":0.139,"vb":0.211,"satz":"volk","ep":1,"k":"ostrom-westgoten","saat":4}
+R {"sieg":"B","s0":0,"t":226,"bruch":12,"nah":3.3,"erst":"B","va":0.152,"vb":0.214,"satz":"volk","ep":1,"k":"ostrom-westgoten","saat":5}
+R {"sieg":"B","s0":1,"t":186,"bruch":29,"nah":16.5,"erst":"A","va":0.313,"vb":0.1,"satz":"volk","ep":1,"k":"ostrom-westgoten","saat":6}
+R {"sieg":"A","s0":1,"t":238,"bruch":13,"nah":3.3,"erst":"B","va":0.258,"vb":0.364,"satz":"volk","ep":1,"k":"ostrom-westgoten","saat":7}
+R {"sieg":"B","s0":1,"t":275,"bruch":21,"nah":8.3,"erst":"B","va":0.448,"vb":0.168,"satz":"volk","ep":1,"k":"ostrom-westgoten","saat":8}
+R {"sieg":"B","s0":1,"t":306,"bruch":23,"nah":22.6,"erst":"A","va":0.474,"vb":0.124,"satz":"volk","ep":1,"k":"ostrom-hunnen","saat":2}
+R {"sieg":"A","s0":1,"t":437,"bruch":22,"nah":22,"erst":"A","va":0.235,"vb":0.303,"satz":"volk","ep":1,"k":"ostrom-hunnen","saat":1}
+R {"sieg":"A","s0":1,"t":334,"bruch":17,"nah":17.1,"erst":"A","va":0.245,"vb":0.324,"satz":"volk","ep":1,"k":"ostrom-hunnen","saat":3}
+R {"sieg":"B","s0":1,"t":313,"bruch":27,"nah":26.9,"erst":"A","va":0.319,"vb":0.103,"satz":"volk","ep":1,"k":"ostrom-hunnen","saat":4}
+R {"sieg":"B","s0":1,"t":281,"bruch":17,"nah":16.5,"erst":"A","va":0.319,"vb":0.214,"satz":"volk","ep":1,"k":"ostrom-hunnen","saat":6}
+R {"sieg":"A","s0":1,"t":296,"bruch":30,"nah":29.7,"erst":"A","va":0.132,"vb":0.221,"satz":"volk","ep":1,"k":"ostrom-hunnen","saat":5}
+R {"sieg":"A","s0":0,"t":299,"bruch":20,"nah":20.4,"erst":"A","va":0.165,"vb":0.2,"satz":"volk","ep":1,"k":"ostrom-hunnen","saat":8}
+R {"sieg":"A","s0":1,"t":345,"bruch":38,"nah":38.5,"erst":"A","va":0.313,"vb":0.159,"satz":"volk","ep":1,"k":"ostrom-hunnen","saat":7}
+R {"sieg":"A","s0":1,"t":189,"bruch":34,"nah":33.5,"erst":"A","va":0.103,"vb":0.144,"satz":"volk","ep":1,"k":"ostrom-sassaniden","saat":1}
+R {"sieg":"A","s0":0,"t":322,"bruch":31,"nah":28.6,"erst":"A","va":0.265,"vb":0.317,"satz":"volk","ep":1,"k":"ostrom-sassaniden","saat":2}
+R {"sieg":"B","s0":0,"t":232,"bruch":35,"nah":30.8,"erst":"A","va":0.161,"vb":0.058,"satz":"volk","ep":1,"k":"ostrom-sassaniden","saat":3}
+R {"sieg":"B","s0":1,"t":195,"bruch":20,"nah":15.4,"erst":"A","va":0.135,"vb":0.054,"satz":"volk","ep":1,"k":"ostrom-sassaniden","saat":4}
+R {"sieg":"B","s0":1,"t":204,"bruch":20,"nah":19.8,"erst":"A","va":0.135,"vb":0.076,"satz":"volk","ep":1,"k":"ostrom-sassaniden","saat":6}
+R {"sieg":"B","s0":0,"t":294,"bruch":27,"nah":23.7,"erst":"A","va":0.229,"vb":0.101,"satz":"volk","ep":1,"k":"ostrom-sassaniden","saat":5}
+R {"sieg":"B","s0":1,"t":215,"bruch":32,"nah":28,"erst":"A","va":0.245,"vb":0.09,"satz":"volk","ep":1,"k":"ostrom-sassaniden","saat":8}
+R {"sieg":"A","s0":1,"t":166,"bruch":26,"nah":13.2,"erst":"A","va":0.104,"vb":0.193,"satz":"volk","ep":1,"k":"rom-briten","saat":1}
+R {"sieg":"B","s0":0,"t":180,"bruch":36,"nah":32.4,"erst":"A","va":0.371,"vb":0.05,"satz":"volk","ep":1,"k":"ostrom-sassaniden","saat":7}
+R {"sieg":"B","s0":0,"t":151,"bruch":41,"nah":28.6,"erst":"B","va":0.235,"vb":0.125,"satz":"volk","ep":1,"k":"rom-briten","saat":3}
+R {"sieg":"B","s0":1,"t":198,"bruch":27,"nah":12.1,"erst":"B","va":0.217,"vb":0.113,"satz":"volk","ep":1,"k":"rom-briten","saat":4}
+R {"sieg":"B","s0":1,"t":153,"bruch":41,"nah":30.2,"erst":"B","va":0.176,"vb":0.042,"satz":"volk","ep":1,"k":"rom-briten","saat":2}
+R {"sieg":"B","s0":0,"t":172,"bruch":25,"nah":25.3,"erst":"B","va":0.229,"vb":0.11,"satz":"volk","ep":1,"k":"rom-briten","saat":5}
+R {"sieg":"B","s0":1,"t":231,"bruch":45,"nah":30.2,"erst":"A","va":0.208,"vb":0.196,"satz":"volk","ep":1,"k":"rom-briten","saat":6}
+R {"sieg":"A","s0":1,"t":175,"bruch":40,"nah":25.8,"erst":"B","va":0.065,"vb":0.188,"satz":"volk","ep":1,"k":"rom-briten","saat":7}
+R {"sieg":"B","s0":1,"t":197,"bruch":42,"nah":29.7,"erst":"A","va":0.235,"vb":0.083,"satz":"volk","ep":1,"k":"rom-briten","saat":8}
+R {"sieg":"B","s0":0,"t":336,"bruch":30,"nah":20.4,"erst":"B","va":0.19,"vb":0.235,"satz":"volk","ep":1,"k":"ostrom-jin_s","saat":1}
+R {"sieg":"B","s0":0,"t":247,"bruch":35,"nah":24.7,"erst":"A","va":0.281,"vb":0.213,"satz":"volk","ep":1,"k":"ostrom-jin_s","saat":3}
+R {"sieg":"B","s0":1,"t":206,"bruch":30,"nah":29.7,"erst":"A","va":0.229,"vb":0.074,"satz":"volk","ep":1,"k":"ostrom-jin_s","saat":2}
+R {"sieg":"B","s0":0,"t":232,"bruch":40,"nah":33.5,"erst":"B","va":0.323,"vb":0.158,"satz":"volk","ep":1,"k":"ostrom-jin_s","saat":5}
+R {"sieg":"B","s0":1,"t":291,"bruch":29,"nah":20.4,"erst":"A","va":0.332,"vb":0.103,"satz":"volk","ep":1,"k":"ostrom-jin_s","saat":4}
+R {"sieg":"B","s0":1,"t":186,"bruch":36,"nah":28,"erst":"B","va":0.323,"vb":0.058,"satz":"volk","ep":1,"k":"ostrom-jin_s","saat":6}
+R {"sieg":"A","s0":1,"t":332,"bruch":29,"nah":18.7,"erst":"B","va":0.258,"vb":0.239,"satz":"volk","ep":1,"k":"ostrom-jin_s","saat":7}
+R {"sieg":"B","s0":1,"t":207,"bruch":41,"nah":33,"erst":"B","va":0.323,"vb":0.052,"satz":"volk","ep":1,"k":"ostrom-jin_s","saat":8}
+R {"sieg":"B","s0":0,"t":205,"bruch":21,"nah":12.1,"erst":"A","va":0.286,"vb":0.086,"satz":"volk","ep":1,"k":"rom-romalt","saat":1}
+R {"sieg":"B","s0":1,"t":213,"bruch":18,"nah":12.1,"erst":"A","va":0.295,"vb":0.122,"satz":"volk","ep":1,"k":"rom-romalt","saat":2}
+R {"sieg":"A","s0":1,"t":309,"bruch":19,"nah":11,"erst":"A","va":0.333,"vb":0.205,"satz":"volk","ep":1,"k":"rom-romalt","saat":3}
+R {"sieg":"B","s0":1,"t":179,"bruch":12,"nah":12.1,"erst":"A","va":0.315,"vb":0.095,"satz":"volk","ep":1,"k":"rom-romalt","saat":4}
+R {"sieg":"A","s0":1,"t":289,"bruch":27,"nah":13.7,"erst":"A","va":0.283,"vb":0.238,"satz":"volk","ep":1,"k":"rom-romalt","saat":5}
+R {"sieg":"B","s0":1,"t":219,"bruch":14,"nah":14.3,"erst":"A","va":0.265,"vb":0.14,"satz":"volk","ep":1,"k":"rom-romalt","saat":6}
+R {"sieg":"A","s0":1,"t":214,"bruch":32,"nah":32.4,"erst":"A","va":0.202,"vb":0.176,"satz":"volk","ep":1,"k":"rom-romalt","saat":7}
+R {"sieg":"B","s0":1,"t":142,"bruch":25,"nah":25.3,"erst":"A","va":0.28,"vb":0.054,"satz":"volk","ep":1,"k":"rom-romalt","saat":8}
+ERG volk e1 ostrom-hunnen n=8 A=63% B=38% offen=0 Seite0=7 Seite1=1 Dauer=326s Bruch=24s TotA=28% TotB=21% Nah=24.2s
+ERG volk e1 ostrom-jin_s n=8 A=13% B=88% offen=0 Seite0=5 Seite1=3 Dauer=255s Bruch=34s TotA=28% TotB=14% Nah=26.0s
+ERG volk e1 ostrom-sassaniden n=8 A=25% B=75% offen=0 Seite0=4 Seite1=4 Dauer=229s Bruch=29s TotA=21% TotB=11% Nah=26.5s
+ERG volk e1 ostrom-westgoten n=8 A=38% B=63% offen=0 Seite0=3 Seite1=5 Dauer=242s Bruch=21s TotA=25% TotB=22% Nah=10.7s
+ERG volk e1 rom-alemannen n=8 A=63% B=38% offen=0 Seite0=7 Seite1=1 Dauer=210s Bruch=32s TotA=15% TotB=17% Nah=23.8s
+ERG volk e1 rom-briten n=8 A=25% B=75% offen=0 Seite0=6 Seite1=2 Dauer=180s Bruch=36s TotA=18% TotB=13% Nah=24.4s
+ERG volk e1 rom-franken n=8 A=88% B=13% offen=0 Seite0=5 Seite1=3 Dauer=171s Bruch=31s TotA=16% TotB=17% Nah=18.8s
+ERG volk e1 rom-hunnen n=8 A=25% B=75% offen=0 Seite0=6 Seite1=2 Dauer=279s Bruch=29s TotA=29% TotB=19% Nah=28.4s
+ERG volk e1 rom-romalt n=8 A=38% B=63% offen=0 Seite0=7 Seite1=1 Dauer=221s Bruch=21s TotA=28% TotB=14% Nah=16.6s
+ERG volk e1 rom-vandalen n=8 A=13% B=88% offen=0 Seite0=3 Seite1=5 Dauer=156s Bruch=31s TotA=18% TotB=8% Nah=20.0s
+ERG volk e1 rom-westgoten n=8 A=38% B=63% offen=0 Seite0=7 Seite1=1 Dauer=240s Bruch=12s TotA=24% TotB=26% Nah=2.2s
+FERTIG 88 offen 0 nach 218 s
+ENDE 0 nach 218 s

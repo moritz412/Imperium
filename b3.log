@@ -1,0 +1,12 @@
+rom1 {"x":-93.12634331996355,"z":64.37119516033161,"nx":0.9856291238315369,"nz":0.16892374094566043}
+Bild rom1_fern
+Bild rom1_mauer
+Bild rom1_tor
+Bild rom1_innen
+germ1 {"x":-0.019815830638032154,"z":8.191193793883848,"nx":-0.11359995688307366,"nz":0.9935265722647602}
+Bild germ1_fern
+Bild germ1_mauer
+Bild germ1_tor
+Bild germ1_innen
+Fehler 0
+ENDE 0 nach 204 s
