@@ -6,8 +6,7 @@
 > **Ableger Städte Roms:** eigener Backlog in `dev/staedte/BACKLOG.md`.
 
 ## Wartet auf Moritz
-- **Mauer und Enge** (Zweig `mauerkampf`, `docs/enge.md`): auf dem iPad ansehen. Offen: Höhenburg ist für den Angreifer schwerer geworden, Ringburg leichter.
-- **Erobern nach Epochen** (Konzept `docs/konzept_eroberung_epochen.md`, 30.12.): Etappe 0 gemessen, Etappe 1 und 2 in Arbeit (Zweig `erobern1`), Hebel siehe `docs/erobern_hebel.md`.
+- **Mauer und Enge** (online seit v532, `docs/enge.md`): auf dem iPad ansehen. Offen: Höhenburg ist für den Angreifer schwerer geworden, Ringburg leichter.
 - **Probeviertel noch einmal ansehen**: Das Punktmuster beim Überblenden ist weg. Bitte Seite neu laden und auf iPad und iPhone einmal messen: https://claude.ai/artifact/9VL8wL8jtrRh9xABTP6da1
 - Spielprotokoll nach einer Schlacht schicken: Einstellungen, Grafik, Spielprotokoll, Kopieren. Zeigt Bildrate, Ruckler und Abstürze auf deinen Geräten.
 - Seeschlacht ausprobieren: Steuerung und Tempo in der Freien Schlacht prüfen, bevor sie fest in die Kampagne kommt.
@@ -23,20 +22,21 @@
 - **Schlachttempo, wörtlich:** „Passt nur einzelenemtruppennwie Artillerie halten zu lange gegen Reiterei durch da stimmt das Schere Stein Papier Prinzip noch nicht.“ Auftrag: Rollen aller Truppen je Epoche messen und abgleichen, Geschützmannschaften brechen im Nahkampf schnell.
 - **Reihenfolge:** Bauweisen Frankreich und England als Nächstes; Seeschlacht nach Erobern und Belagerung; Trailer erst, wenn die Grafik weiter ist; Mehrspieler-Oberfläche später. Fertige Pakete weiter ohne Rückfrage veröffentlichen, sobald die Tests grün sind.
 
-## Gerade in Arbeit
-- **Seegebiete, Flüsse, Geistesblitze, Zweig `seefluss`** (31.12., gebaut und auf GitHub geprüft, nicht auf main): Teile 124 bis 126, Bilder `img/pk_see.json`, Tests `seegebiet_t`, `fluss_t`, `blitz_forsch_t`. Nur freies Spiel.
-  Offen: echtes iPad, Zoll und Hafensperre in einer von Hand gespielten Partie, Forschung ab der Frühen Neuzeit (alle Themen vor Epochenende bekannt), eigenes Seebild für die Antike, Glasfenster im antiken Geistesblitz-Bild.
-- **Erobern nach Provinzen, Zweig `erobern3`** (31.12., nicht auf main): Mitfallen je Epoche, besetzt und eingegliedert, Befreiung, ein Fenster je Provinz, Provinzfrieden, Karte, KI. Gilt nur für neue freie Partien (`S.ero`). Schalter der KI: `KI_ERO` in `050b_ki_erobern.js`, dort stehen auch die Befunde.
-  Größtes Reich, Median am Epochenende, alt → neu (je 10 Partien): Antike 5,7 → 6,8 %, Völkerwanderung 18,2 → 17,1, Mittelalter 10,1 → 12,2, Frühe Neuzeit 10 → 12,3, Napoleon 11,9 → 15,4. **Ziel 20 bis 35 % verfehlt.** Offen: Sieg in Provinzen, Weltreich, Startwelten neu rechnen, Test auf dem iPad.
-- **Wirtschaft und Unruhe, Zweig `wirtschaft`** (fertig, noch nicht auf main): Befund und Änderungen in `dev/docs/befund_wirtschaft.md`. Offen für Moritz: Soll Vernachlässigung ab dem Hochmittelalter mehr kosten?
-- **Napoleon-Schlacht, Zweig `napoleon`** (fertig bis auf Zusammenführen). Offen gegenüber C6 (`napo_mess.js`, je rund 20 Läufe): Reiter von vorn gegen Füsiliere 15 %, gegen Linie 60 % (Ziel 25–40); in die Flanke 100 % bzw. 40 % (75–90; im Testfall dreht sich die Linie zu den Reitern); Reiter gegen Karree 15 % (höchstens 10); Geschütz gegen Karree 1,4-fach (1,5–2); 9 gegen 9 rund 220 s (240–360); Todesanteil Geschütze 33 % (20–30), Nahkampf 21–24 % (25–35). Nicht gebaut: Kolonne im Sturm, Kartätsche, eigene Haubitze, Schanzen, Hinweis bei anrückenden Reitern.
-- **Neue Stadtseite in der Kampagne**: Schritt 1 des Baukonzepts: Stände mit Stimmung und Wunsch, größtes Problem in einem Satz, Vorschau vor dem Bau. Regeln bleiben gleich. Freigegeben am 27.12.
+## Gerade in Arbeit (Stand 31.12., 20:20, online v535)
+- **Völkerwanderung, zweiter Teil** (Zweig `e1reich`): Karte an den Dingen erkennbar machen, Fensterhäufung in Runde 2, Einzahl/Mehrzahl, alte Spielstände. Fehlende Gemälde (PC): Rom um 400 mit Basilika und Aurelianischer Mauer, Taufe in früher Basilika, zwei bis drei Männer mit Chlamys und Diadem.
+- **Schwachstellen** (Zweig `schwach`): Stadtbresche, Bresche im Mittelalter (eine Truppe bleibt gelegentlich davor stehen). Alcázar, Scheinflucht und Wall innen sind mit v536 fertig, nicht noch einmal bauen.
 
-- **Personen statt Posten, Zweig `personen`** (31.12., nicht auf main, nicht veröffentlicht): Hof zeigt vorn höchstens sechs Leute, Ämter dahinter; Geschichten mit Wiederkehr, Vorzeichen, Würdigung, Treue in Worten. Teile 101, 101b, 101c, 107c, Paket `pk_person`, Konzept und Messung `docs/konzept_personen.md`. Offen: `ev_person_bruch_n1` neu malen (Zylinder wirkt komisch, nicht eingebaut), `ev_person_wunsch_indien_m1` fehlt (Ersatz Orient), Hilfetexte beim langen Tippen (065) nennen noch Treuezahlen, echtes iPad nicht getestet.
+## Online, aber mit offenen Punkten
+- **Völkerwanderung (v534, v535)**: doppelte Landmauer Konstantinopels, germanische Holzstadt gleicht der keltischen, Wirtschaftskrise fehlt. Befunde `docs/befund_epoche1.md`, `docs/befund_epoche1_schlacht.md`.
+- **Erobern nach Provinzen (v528, nur neue freie Partien)**: größtes Reich je Epoche 7 bis 17 %, Ziel 20 bis 35 % verfehlt. Offen: Sieg in Provinzen, Weltreich, Startwelten neu rechnen.
+- **Seegebiete, Flüsse, Geistesblitze (v530)**: Forschung ab der Frühen Neuzeit läuft vor Epochenende leer.
+- **Personen statt Posten (v531)**: `ev_person_bruch_n1` neu malen.
+- **Wirtschaft (v525)**: Soll Vernachlässigung ab dem Hochmittelalter mehr kosten? (Moritz)
+- **Napoleon-Schlacht**: Reiter von vorn gegen Linie 60 % (Ziel 25 bis 40), Schlacht mit 220 s etwas kurz (240 bis 360).
+- **Frankreich und England (v534)**: Mittelalter fertig; Neuzeit, Napoleon und Kniffe im Kampf als Nächstes.
+- **Veraltete Tests** (schon vor v534 rot, Spiel in Ordnung oder ungeklärt): epochen_t (UHR), epochenregeln_t (Verwaltungsgrenze zählt Besetztes halb), epochenregeln2_t, kapitel_t.
 
 ## Als Nächstes
-- **Feldlager zum Kämpfen (freigegeben 30.12.)**: Bisher nur Bild. Künftig Wall und Tore als Hindernis, brennbare Zelte, Gerät zum Verteidigen. Verschiedene Typen je Kultur und Epoche. Bausteine so bauen, dass sie auch in der Feldschlacht dienen (Moritz: „recyceln, um es auf dem freien Feld auch zu nutzen“). **Gebaut auf Zweig `feldlager` (31.12.), noch nicht auf main.**
-- **Ausfall der Besatzung und Unterminieren (31.12., Zweig `ausfall`, noch nicht auf main und nicht veröffentlicht)**: gebaut und auf GitHub geprüft (`ausfall_t.js`, `minen_t.js`), Teile 011d/011e und 119/120. Gräben vor den Feldwällen weicher. Offen: Test auf dem echten iPad, Feinschliff der Verlusthöhe in der Nachtschlacht, Burg und Pulvermine nicht eigens als Schlacht geprüft.
 - **Mauern, Tore und Türme in der neuen Bauweise**: Passend zu den neuen Häusern, mit echten Maßen.
 - Boden der Stadt lebendiger: Pflaster, Rinnen, Schmutz, Marktstände und Karren aus dem Probeviertel in die umkämpfte Stadt übernehmen.
 - Neue Häuser auch für Antike und Neuzeit: Hofhaus, Mietshaus und Tempel, später Bürgerhaus und verputzte Reihen.
@@ -51,7 +51,6 @@
 - Zufriedenheit nach Ständen: Schritt 3 des Baukonzepts: Mangel wirkt langsam und mit Vorwarnung.
 - Baukonzept für alle Völker und die KI: Schritte 4 und 5, danach Ruf und Erbe der Städte.
 - Frankreich und England, dann Italien und Iberien, dann Osten und Norden: Eigene Bauweisen und eigene Kniffe im Kampf. Baupläne sind fertig.
-  - Frankreich/England (31.12., Zweig freng, nicht veröffentlicht): Städte und Burgen im Mittelalter gebaut (030c, ?bau=fr|en, Test freng_t.js). Offen: Neuzeit und Napoleon (ungeprüfter Anfang im lokalen Zweig freng-neuzeit-wip), Kampf-Kniffe.
 - Japan mit eigenem Belagerungsspiel: Steinsockel erklettern, Knicktore, Hauptturm.
 - China, Korea, Arabien, Persien, Indien, Afrika, Südostasien, Amerika: Baupläne liegen vor, viele Maße geschätzt. Vor dem Bauen je Gegend nachprüfen.
 - Städte auf der Karte feiner: Näher am neuen Schlachtbild, auch in den späteren Epochen.
@@ -121,7 +120,7 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
 - Besondere Orte: Flut, abziehendes Lager, Vorhof als Falle: Ideen aus der Recherche zu Südostasien, der Steppe und China.
 
 ## Zuletzt erledigt
-- **v535 (erledigt):** Donjon-Burg (burgarten_t, burgkampf_t, burgtor_t), Alcázar-Graben, Scheinflucht (scheinflucht_t), Wall innen, Republik und Gemahlin (republik_t). Offen: im Jurtenlager hängt manchmal ein Trupp Plänkler (2 von 8 Läufen, schon vor v535, `feldlager_t`)
+- **v536 (erledigt):** Donjon-Burg (burgarten_t, burgkampf_t, burgtor_t), Alcázar-Graben, Scheinflucht (scheinflucht_t), Wall innen, Republik und Gemahlin (republik_t). Offen: im Jurtenlager hängt manchmal ein Trupp Plänkler (2 von 8 Läufen, schon vor v536, `feldlager_t`)
 - **GEPLANT, eigenes Projekt nach der Grafikrunde (Moritz 29.12.): Three.js von r128 auf den aktuellen Stand.** Zuerst nur WebGL2, WebGPU erst danach (Safari ab iPadOS 26).
   Nutzen: gepflegter Code, einheitliche Farb- und Lichtberechnung, Weg zu WebGPU; schöner wird das Bild davon allein nicht. Risiken laut Migrationsliste: Farbverwaltung (r152), Lichtstärken (r155),
   klassische Skriptdatei entfällt (r161), Schatten (r182); im Quelltext 57 Nennungen von `ShaderMaterial`, 48 von `onBeforeCompile`. In eigenem Zweig, mit Bildvergleich vorher/nachher, Städte Roms und Limes getrennt.
@@ -131,6 +130,8 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
   2. Reiter werden unterwegs abgefangen: `kampfTick` (015) wertet jeden Feind unter 6 m als Kontakt, auch wenn er nicht das Ziel ist.
   3. Schützen halten gegen Speerträger viel zu lange stand, Drücken dauert allgemein zu lange (Moralwerte MV_* in 014).
   4. Wetter in der Freien Schlacht: normal → Schnee → normal lässt den Schnee liegen (098_freie_schlacht, `freiGel`).
+- **v535 (erledigt):** Voelkerwanderung im Reich, erster Teil
+- **v535 (erledigt):** Voelkerwanderung im Reich und Balance
 - **v534 (erledigt):** Voelkerwanderung in der Schlacht, Frankreich und England im Mittelalter (freng_t)
 - **v533 (erledigt):** Grossmaechte, Thronfolge in Republiken
 - **v532 (erledigt):** Lageroptik, Tuerme, Mauerkampf und Enge (enge_t, lager_wand_t, turm_t)
@@ -257,4 +258,4 @@ Offen, nach Wichtigkeit:
 - schlachtton_t 10 von 12, bautrupps_t hängt vom Zufall ab.
 - Danach: Schlachtoberfläche an die neuen Menüs angleichen, Seeschlacht.
 Arbeitsweise (Moritz 31.12.: „wieder super ineffizient“): höchstens zwei Agenten, kleine Schritte, Messreihen nur bei Balance.
-Mit v535 erledigt (31.12. abends): Alcázar-Graben, Scheinflucht mit Wirkung, Stufen am römischen Wall, Republik wählt ihr Oberhaupt, chinesische Gemahlin, Burg mit Donjon für Nord- und Westfrankreich, sonst Kegeldächer (England hat die Ringburg, jetzt auch die Angelsachsen).
+Mit v536 erledigt (31.12. abends): Alcázar-Graben, Scheinflucht mit Wirkung, Stufen am römischen Wall, Republik wählt ihr Oberhaupt, chinesische Gemahlin, Burg mit Donjon für Nord- und Westfrankreich, sonst Kegeldächer (England hat die Ringburg, jetzt auch die Angelsachsen).

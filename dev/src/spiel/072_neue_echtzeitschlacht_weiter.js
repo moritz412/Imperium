@@ -375,7 +375,7 @@ const DOCTRINE={
 function ratBestBuild(f,key,cond){let best=null,bs=-1e9;for(const pi of provsOf(f)){const P=S.prov[pi];if(cond&&!cond(pi))continue;if((P.b[key]||0)>0&&key!=='walls')continue;if(P.q&&P.q.includes(key))continue;const c=canBuild(f,pi,key);if(!(c.ok||/Gold|gebaut/.test(c.why||'')))continue;const sc=PROV_DEF[pi].tax+(c.ok?5:0)+(pi===capitalOf(f)?3:0);if(sc>bs){bs=sc;best={pi,c};}}return best;}
 const RAT_RULES=[
  {id:'mangel',o:'kanzler',cat:'eco',cd:8,f:f=>{const L=empireNeeds(f).filter(n=>!impOf(f).some(c=>c.g===n.g)&&!(n.g==='pulver'||n.g==='geschuetz'));for(const n of L.slice(0,3)){const S2=procSuppliers(f,n.g).filter(o=>o.ev.ok);if(!S2.length)continue;const o=S2[0];
-   return{k:'mangel_'+n.g,urg:Math.min(5,1.5+n.prio/4),txt:`Uns fehlt ${GOODS[n.g].n}: ${fq1(n.miss)} je Runde. ${FACTIONS[o.x].name} hat Überschuss und liefert für ${fq1(impPrice(f,o.x,n.g))} Gold je Stück.`,why:[`${GOODS[n.g].i} ${n.why[0]}`,`Lager ${fq1((S.fac[f].store||{})[n.g]||0)}`,`Aufpreis beim Bauen ohne Ware`],act:{k:'procure',g:n.g},vo:'waren_mangel'};}return null;}},
+   return{k:'mangel_'+n.g,urg:Math.min(5,1.5+n.prio/4),txt:`Uns fehlt ${GOODS[n.g].n}: ${fq1(n.miss)} je Runde. ${mzSatz(o.x,'hat')} Überschuss und ${MZ_N.has(FACTIONS[o.x].name)?'liefern':'liefert'} für ${fq1(impPrice(f,o.x,n.g))} Gold je Stück.`,why:[`${GOODS[n.g].i} ${n.why[0]}`,`Lager ${fq1((S.fac[f].store||{})[n.g]||0)}`,`Aufpreis beim Bauen ohne Ware`],act:{k:'procure',g:n.g},vo:'waren_mangel'};}return null;}},
  {id:'sold',o:'kanzler',cat:'eco',cd:8,f:f=>{const F=S.fac[f],I=income(f);if(I.net>=0||I.upk<=0||I.upk<-I.net)return null;const n=Math.max(0,Math.floor(F.gold/Math.max(1,-I.net)));if(n>6)return null;
    let big=null,bu=0;for(const a of S.armies){if(a.f!==f||!a.units.length)continue;const u=a.units.reduce((t,x)=>t+uStat(f,x).upk,0);if(u>bu){bu=u;big=a;}}
    try{RATV.say('rat_kanzler_sold',{cd:12});}catch(e){}
@@ -439,7 +439,7 @@ function ratAccept(i){const R=S.rat,p=R&&R.L[i];if(!p)return;const f=S.player,F=
 function ratLater(i,never){const R=S.rat,p=R&&R.L[i];if(!p)return;R.L.splice(i,1);R.cd[p.k]=S.turn+(never?40:6);if(never){const sp=ratSpeaker(S.player,p.o);if(sp.m)sp.m.no=(sp.m.no||0)+1;}}
 // Porträts für Rat und Statthalter je Kulturraum (Paket 11/12)
 function hofPortraitKey(role){try{const k=uiThemeKey(),e=ep();const M={and:'anden',meso:'meso',or:'orient',af:'afrika',cn:'china',jp:'japan',in:'indien',sea:'sea',stp:'steppe',na:'na'};
-  let c=M[k];if(!c){c=e===0?'rom':e<=2?'eu_ma':'eu_nz';}return'hof_'+role+'_'+c;}catch(x){return null;}}
+  let c=M[k];if(!c){c=e===0||spaetKoepfe(S.player,e)?'rom':e<=2?'eu_ma':'eu_nz';}return'hof_'+role+'_'+c;}catch(x){return null;}}
 function hofPic(role,ico){const k=hofPortraitKey(role);if(!k||!PKOF[k])return`<span class="oico">${ico}</span>`;const u=pkUrl(k);return u?`<img class="hofpic" src="${u}" alt="">`:`<span class="oico" data-hof="${k}">${ico}</span>`;}
 const RAT_MAPV={glaube:'rel',unruhe:'ord',garnison:'mil',aufstieg:'cit',bauplatz:'eco',schreibstoff:'han'};
 function ratMapOf(p){const pi=p&&p.act&&p.act.pi;if(pi==null||!PROV_DEF[pi])return null;return[RAT_MAPV[p.vo]||MAPMODE||'pol',pi];}

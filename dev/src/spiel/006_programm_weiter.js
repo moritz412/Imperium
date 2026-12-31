@@ -64,7 +64,7 @@ const CUL_GRP={latein:'med',griechisch:'med',punisch:'med',iberisch:'med',thraki
   arabisch:'orient',persisch:'orient',semitisch:'orient',aegyptisch:'orient',berber:'orient',kaukasisch:'orient',afrikanisch:'afrika',habescha:'afrika',indisch:'indien',steppe:'steppe',indigen:'amerika'};
 Object.assign(CUL_GRP,{chinesisch:'ostasien',koreanisch:'ostasien',japanisch:'japan',suedostasiatisch:'suedost'});
 const BNAMES_CUL={
-  grenzwall:{med:['Grenzkastelle','Wachtürme','Grenzburgen','Grenzfestungen','Festungslinie'],lat:['Limes','Wachtürme','Grenzburgen','Grenzfestungen','Festungslinie'],nord:['Ringwälle','Wallburgen','Grenzburgen','Grenzfestungen','Festungslinie'],
+  grenzwall:{med:['Grenzkastelle','Wachtürme','Grenzburgen','Grenzfestungen','Festungslinie'],lat:['Limes','Limeskastelle','Grenzburgen','Grenzfestungen','Festungslinie'],nord:['Ringwälle','Wallburgen','Grenzburgen','Grenzfestungen','Festungslinie'],
     orient:['Grenzkastelle','Ribats','Ribats','Grenzfestungen','Festungslinie'],afrika:['Ringwälle','Wehrdörfer','Grenzfesten','Grenzfestungen','Grenzforts'],indien:['Grenzforts','Grenzforts','Bergfestungen','Bergfestungen','Festungslinie'],
     steppe:['Wachtlager','Grenzposten','Wachtlager','Grenzposten','Grenzposten'],meso:['Palisadenwälle','Palisadenwälle','Grenzfestungen','Grenzfestungen','Grenzforts'],anden:['Palisadenwälle','Palisadenwälle','Pukaras','Pukaras','Grenzforts'],amerika:['Palisadenwälle','Palisadenwälle','Palisadenwälle','Grenzforts','Grenzforts']},
   farm:{lat:['Villa rustica','Gutshof','Gutshof','Landgut','Landgut'],nord:['Gehöft','Fronhof','Fronhof','Gutshof','Gutshof'],orient:['Bewässerungsgut','Bewässerungsgut','Iqta-Gut','Landgut','Landgut'],
@@ -106,6 +106,9 @@ Object.assign(BNAMES_CUL.strasse,{ostasien:['Poststation','Poststation','Yi-Stat
 Object.assign(BNAMES_CUL.aquaedukt,{ostasien:'Kanäle',japan:'Bewässerungsteiche',suedost:'Barays'});
 Object.assign(BNAMES_CUL.library,{ostasien:['Archiv','Archiv','Akademie','Hanlin-Akademie','Bibliothek'],japan:['Archiv','Archiv','Bunko','Bunko','Bunko'],suedost:'Palmblatt-Archiv'});
 Object.assign(BNAMES_CUL.theater,{ostasien:['Musikhalle','Musikhalle','Zaju-Bühne','Opernbühne','Opernbühne'],japan:['Kagura-Bühne','Kagura-Bühne','Noh-Bühne','Noh-Bühne','Kabuki-Theater'],suedost:'Tanzhalle'});
+// Spätantike in lateinischen Städten: keine Dorfnamen (Krug, Dorfanger, Koppeln) für das, was in Rom weiter Stadt ist
+for(const[k,v]of[['barracks',['Legionslager','Kastell','Burghof','Kaserne','Kaserne']],['wirtshaus',['Taberne','Taberne','Wirtshaus','Gasthof','Gasthaus']],['festplatz',['Festplatz','Rennbahn','Dorfanger','Festwiese','Festwiese']],['stall',['Stallungen','Stallungen','Marstall','Reitschule','Reiterkaserne']],
+  ['strasse',['Straßenstation','Poststation','Herberge','Poststation','Chaussee']],['library',['Bibliothek','Bibliothek','Universität','Akademie','Hochschule']]]){const N=BNAMES_CUL[k]=BNAMES_CUL[k]||{},B=BNAMES[k];N.lat=v.map((n,i)=>i===1||!B?n:B[i]);}
 // Reichsstadt: Zunfthaus der Geschichte Nürnberg heißt Rathaus der Reichsstadt (über den Kontext des Volkes)
 try{if(BNAMES_CUL.zunfthaus)BNAMES_CUL.zunfthaus.p_nuernberg_rs='Rathaus der Reichsstadt';else BNAMES_CUL.zunfthaus={p_nuernberg_rs:'Rathaus der Reichsstadt'};}catch(e){}
 function bCtx(cul,lat,rel){const k=[];const UNI=['christ','ortho','evang','islam','tewahedo','hindu','buddh'];if(rel&&!UNI.includes(rel)&&typeof CUL_REL0!=='undefined'&&CUL_REL0[cul])rel=CUL_REL0[cul];if(rel&&rel!=='natur')k.push('r_'+rel);if(cul==='latein')k.push('lat');if(cul==='persisch'||cul==='aegyptisch')k.push(cul);const g=CUL_GRP[cul];
@@ -255,7 +258,7 @@ const BRK={
  roads:{y:'312 v. Chr.',n:'Via Appia',d:'Die Königin der Straßen verbindet das Reich.',fx:{trade:3,tax:0.03}},
  law:{y:'450 v. Chr.',n:'Zwölftafelgesetz',d:'Geschriebenes Recht für alle Bürger.',fx:{order:0.5}},
  steigbuegel:{y:'um 500',n:'Steigbügel aus der Steppe',d:'Reiter sitzen fest im Sattel und reiten mit eingelegter Lanze an.',fx:{atk:0.04}},
- muehle:{y:'1086',n:'Domesday Book',d:'Über 5600 Wassermühlen werden in England gezählt.',fx:{grow:0.002}},
+ muehle:{y:'537',n:'Die Schiffsmühlen auf dem Tiber',d:'Die Goten haben die Aquädukte Roms gekappt. Belisar lässt Mühlen auf Boote setzen, und der Fluss mahlt das Korn.',fx:{grow:0.002}},
  universitaet:{y:'1088',n:'Universität Bologna',d:'Die erste Universität des Abendlands.',fx:{rp:0.1}},
  staedtebuende:{y:'1358',n:'Die Hanse',d:'Ein Bund von Kaufleuten beherrscht Nord- und Ostsee.',fx:{trade:4}},
  pulver:{y:'1453',n:'Urbans Riesenkanone',d:'Vor Konstantinopel fallen die ältesten Mauern der Welt.',fx:{atk:0.05}},
@@ -271,8 +274,8 @@ const BRK={
  wende3:{y:'1751',n:'Encyclopédie',d:'Diderot und d’Alembert geben den ersten Band heraus, gegen den Widerstand von Kirche und Zensur.',fx:{rp:0.05}}};
 function brkCheck(f,id){const B=BRK[id];if(!B)return;try{if(TREG_NW.has(techRegion(f))&&!nwContact(f)&&(TNAME_NWPRE[id]||NW_BLOCK.has(id)))return;}catch(e){}S.brk=S.brk||{};if(S.brk[id])return;{const prior=PLAYABLE.find(x=>x!==f&&S.fac[x]&&S.fac[x].tech&&S.fac[x].tech[id]);if(prior){S.brk[id]=prior;return;}}S.brk[id]=f;const F=S.fac[f];F.bfx=F.bfx||{};for(const k in B.fx)F.bfx[k]=(F.bfx[k]||0)+B.fx[k];
   const fx=Object.entries(B.fx).map(([k,v])=>({rp:'Forschung',gar:'Garnisonen',trade:'Gold je Handelspartner',tax:'Steuern',order:'Ordnung',atk:'Angriff',grow:'Wachstum',upk:'Sold'}[k]+' '+(k==='trade'||k==='order'?fmtNum(v):fmtNum(v*100)+' %'))).join(', ');
-  if(f===S.player){try{chronAdd('brk',`Durchbruch: ${B.n} (${B.y})`);}catch(e){}addLog(`Durchbruch (${B.y}): ${B.n}. ${B.d} Als erstes Reich erhältst du dauerhaft ${fx}.`,true,'good');try{setTimeout(()=>{if(!BATTLE)toast(`Durchbruch: ${B.n}`);},300);}catch(e){}}
-  else if(knows(f))addLog(`${FACTIONS[f].name} gelingt als erstem Reich der Durchbruch „${B.n}“ (${B.y}).`,true,'info');}
+  if(f===S.player){try{chronAdd('brk',`Durchbruch: ${B.n} (${B.y})`);}catch(e){}addLog(S.scen?`Durchbruch (${B.y}): ${B.n}. ${B.d} Als erstes Reich erhältst du dauerhaft ${fx}.`:`Durchbruch: ${tName(f,TECH_BY[id])}. Als erstes Reich erhältst du dauerhaft ${fx}. In der Geschichte (${B.y}): ${B.n}. ${B.d}`,true,'good');try{setTimeout(()=>{if(!BATTLE)toast(`Durchbruch: ${B.n}`);},300);}catch(e){}}
+  else if(knows(f))addLog(`${FACTIONS[f].name} gelingt als erstem Reich der Durchbruch „${S.scen?B.n:tName(f,TECH_BY[id])}“${S.scen?` (${B.y})`:''}.`,true,'info');}
 // ---------- Forschung je Kulturkreis: Kategorien, Neigungen, eigenes Wissen, Wissensverbreitung ----------
 const TCAT_N={mil:'Kriegswesen',kav:'Reiterei',fest:'Festung und Belagerung',pulv:'Schießpulver',see:'Seefahrt und Fernhandel',geld:'Geld und Gewerbe',land:'Landbau',wiss:'Schrift und Wissen',staat:'Recht und Staat',bau:'Bauwesen',glaube:'Glaube'};
 const TREG_N={eu:'Europa',or:'Orient',af:'Afrika',in:'Indien',cn:'China',jp:'Japan',ko:'Korea',sea:'Südostasien',stp:'Steppe',meso:'Mesoamerika',and:'Anden',na:'Nordamerika'};

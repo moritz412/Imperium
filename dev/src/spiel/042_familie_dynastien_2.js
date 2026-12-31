@@ -360,7 +360,7 @@ const HIST=[
     {label:'Den Aufstand niederschlagen',desc:()=>'Unruhe +3 in der Hauptstadt und zwei weiteren Orten, Angriff −10 % für 8 Runden',fx:f=>{const c=capitalOf(f);[c,...provsOf(f).filter(x=>x!==c).slice(0,2)].forEach(pi=>{if(pi!=null){const P=S.prov[pi];P.unrest=Math.min(8,(P.unrest||0)+3);P.uw='Söldneraufstand';}});addMod(f,'atk',-0.1,8,'Söldneraufstand');}}]},
   {id:'olympia',ep:0,after:10,hist:true,title:()=>'Olympische Spiele',text:()=>'In Olympia treffen sich Athleten aus der ganzen Welt. Ein Sieg bringt Ruhm.',opts:[
     {label:'Athleten schicken',cost:()=>50,desc:()=>'Kultur +60, Ordnung +1 für 5 Runden',fx:f=>{S.culture[f]=(S.culture[f]||0)+60;addMod(f,'order',1,5,'Olympischer Ruhm');}},{...NOTHING,label:'Fernbleiben'}]},
-  {eb:'Krise der Epoche',id:'hunnen',ep:1,after:6,hist:true,title:()=>'Die Hunnen kommen',text:()=>'Reiterhorden aus der Steppe ziehen nach Westen und verwüsten alles auf ihrem Weg.',opts:[
+  {eb:'Krise der Epoche',id:'hunnen',ep:1,after:3,hist:true,title:()=>'Die Hunnen kommen',text:()=>'Reiterhorden aus der Steppe ziehen nach Westen und verwüsten alles auf ihrem Weg.',opts:[
     {label:'Grenzen befestigen',cost:()=>Math.round(100*G()),desc:()=>'Garnisonen +30 % für 10 Runden',fx:f=>addMod(f,'gar',0.3,10,'Grenzwälle'),nx:['attila',4]},
     {label:'Abwarten',desc:()=>'Grenzorte verlieren die halbe Garnison und Bevölkerung',fx:f=>{frontierOf(f).forEach(pi=>{S.prov[pi].gar=Math.max(1,Math.round(S.prov[pi].gar/2));popProv(pi,0.92);});},nx:['attila',4]}]},
   {id:'mansamusa',ep:2,after:12,hist:true,title:()=>'Die Pilgerfahrt des Mansa Musa',text:()=>'Der Herrscher von Mali reist mit Tausenden Begleitern und Kamelen voller Gold nach Mekka. In Kairo verschenkt er so viel Gold, dass dort die Preise fallen. Alle Welt spricht vom Reichtum des Sahel.',opts:[
@@ -383,7 +383,7 @@ const HIST=[
   {id:'industrie',ep:4,after:12,hist:true,title:()=>'Industrialisierung',text:()=>'Dampfmaschinen und Manufakturen verändern die Arbeit.',opts:[
     {label:'Fabriken fördern',cost:()=>Math.round(300*G()),desc:()=>'Steuern +20 % für 20 Runden',fx:f=>addMod(f,'tax',0.2,20,'Fabriken')},{...NOTHING,label:'Abwarten'}]},
   // ---------- Ereignisketten: Folgen früherer Entscheidungen ----------
-  {id:'attila',chain:true,hist:true,title:()=>'Attila vor den Toren (451)',text:()=>'Der Hunnenkönig Attila steht mit einem gewaltigen Heer an deinen Grenzen. Seine Gesandten fordern Gold und Geiseln.',opts:[
+  {id:'attila',chain:true,hist:true,title:()=>'Attila fordert Gold',text:()=>'Der Hunnenkönig Attila schickt Gesandte. Sie verlangen Gold und Geiseln, sonst zieht sein Heer gegen dich.',opts:[
     {label:'Tribut zahlen',cost:()=>Math.round(150*G()),desc:()=>'Ordnung +1 für 6 Runden. Die Hunnen ziehen weiter',fx:f=>addMod(f,'order',1,6,'Hunnenfrieden')},
     {label:'Koalition schmieden',cost:()=>Math.round(80*G()),desc:()=>'Beziehung +15 zu allen Nachbarn, dann folgt die Entscheidungsschlacht',fx:f=>{for(const x of rivals(f))if(sharesBorder(f,x))relAdd(f,x,(15),'Diplomatische Werbung');},nx:['katalaun',3]},
     {label:'Allein standhalten',desc:()=>'Garnisonen +20 % für 8 Runden, Grenzorte −5 % Bevölkerung, dann folgt die Entscheidungsschlacht',fx:f=>{addMod(f,'gar',0.2,8,'Belagerungszustand');frontierOf(f).forEach(pi=>popProv(pi,0.95));},nx:['katalaun',3]}]},
