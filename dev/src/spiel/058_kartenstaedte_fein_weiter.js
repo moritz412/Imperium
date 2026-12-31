@@ -77,7 +77,7 @@ function syncTokens(){needRender=3;figPreload();
 const PLAB=PROV_DEF.map((p,i)=>{const el=document.createElement('div');el.className='plabel';el.innerHTML=`<i></i>${esc(p.name)}<b class="dst"></b>`;labelsEl.appendChild(el);return el;});
 function dipIco(o){if(!S||o===S.player||o==='frei')return['',''];if(o==='horde'||atWar(S.player,o))return['⚔','war'];const d=dip(S.player,o);if(d.vas===o)return['♛','ally'];if(d.st==='ally')return['🛡','ally'];if(d.trade)return['⚖','trade'];if(d.nap>S.turn)return['✋','nap'];return['🕊','peace'];}
 function syncLabels(){PLAB.forEach((el,i)=>{const o=S?S.prov[i].owner:PROV_DEF[i].owner;el.style.setProperty('--c',S?FACTIONS[o].color:'#888');const b=el.lastChild;if(b&&b.classList&&b.classList.contains('dst')){const[t,c]=dipIco(o);if(b.textContent!==t){b.textContent=t;b.className='dst '+c;}}
-  let pm='';try{if(S&&S.player&&!S.over){if(postsOf(S.player).some(x=>x.pi===i))pm='has';else if(isKnown(i)&&postsOf(S.player).length<postMax(S.player)&&postSite(S.player,i))pm='can';}}catch(e){}if(el.dataset.pm!==pm){el.dataset.pm=pm;el.classList.toggle('pcan',pm==='can');el.classList.toggle('phas',pm==='has');}});}
+  let pm='';try{if(S&&S.player&&!S.over){if(postsOf(S.player).some(x=>x.pi===i))pm='has';else if(isKnown(i)&&postsOf(S.player).length<postMax(S.player)&&postSite(S.player,i))pm='can';}}catch(e){}if(el.dataset.pm!==pm){el.dataset.pm=pm;el.classList.toggle('pcan',pm==='can');el.classList.toggle('phas',pm==='has');}});try{provMarken();}catch(e){}}
 // Marschweg mit Pfeil und Rundenangabe
 const PATHG=new THREE.Group();PATHG.renderOrder=6;scene.add(PATHG);
 const PATHMAT=new THREE.MeshBasicMaterial({side:THREE.DoubleSide,vertexColors:true,transparent:true,opacity:0.95,depthTest:false,depthWrite:false});
