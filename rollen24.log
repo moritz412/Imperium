@@ -1,0 +1,24 @@
+PASS matrix e2 leicht-geschuetz: 75–100 %, Nahkampf ≤ 6 s  Sieg 100 %, 1.8 s, n=8
+PASS matrix e4 leicht-geschuetz: 75–100 %, Nahkampf ≤ 6 s  Sieg 100 %, 1.8 s, n=8
+PASS matrix e2 schwer-geschuetz: 90–100 %, Nahkampf ≤ 6 s  Sieg 100 %, 0.7 s, n=8
+PASS matrix e4 schwer-geschuetz: 90–100 %, Nahkampf ≤ 6 s  Sieg 100 %, 1.7 s, n=8
+PASS matrix e2 schwert-geschuetz: 90–100 %, Nahkampf ≤ 12 s  Sieg 100 %, 6.7 s, n=8
+PASS matrix e4 schwert-geschuetz: 90–100 %, Nahkampf ≤ 12 s  Sieg 100 %, 8.0 s, n=8
+PASS matrix e2 speer-geschuetz: 75–100 %, Nahkampf ≤ 12 s  Sieg 100 %, 6.7 s, n=8
+PASS matrix e4 speer-geschuetz: 75–100 %, Nahkampf ≤ 12 s  Sieg 100 %, 8.2 s, n=8
+PASS matrix e2 speer-schwer: 90–100 %  Sieg 100 %, n=8
+PASS matrix e4 speer-schwer: 90–100 %  Sieg 100 %, n=8
+PASS matrix e2 speer-leicht: 90–100 %  Sieg 100 %, n=8
+PASS matrix e4 speer-leicht: 90–100 %  Sieg 100 %, n=8
+PASS matrix e2 schuetz-schwer: 0–20 %  Sieg 0 %, n=8
+PASS matrix e2 schwert-speer: 70–100 %  Sieg 100 %, n=8
+PASS sturm e2 schwer-speer-front: 0–15 %  Sieg 0 %, n=8
+PASS sturm e4 schwer-speer-front: 0–15 %  Sieg 0 %, n=8
+PASS sturm e2 schwer-speer-ruecken: 75–100 %  Sieg 100 %, n=8
+PASS sturm e4 schwer-speer-ruecken: 75–100 %  Sieg 100 %, n=8
+PASS sturm e2 schwer-schwert-flanke: 75–100 %  Sieg 100 %, n=8
+PASS sturm e4 schwer-schwert-flanke: 75–100 %  Sieg 100 %, n=8
+PASS sturm e2 leicht-speer-front: 0–25 %  Sieg 0 %, n=8
+PASS sturm e4 leicht-speer-front: 0–25 %  Sieg 0 %, n=8
+ALLES OK
+ENDE 0 nach 227 s
