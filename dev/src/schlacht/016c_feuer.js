@@ -8,7 +8,7 @@ const STURM={ab:4,nah:22,pause:45,bruch:24,stock:10,hart:3,art:{N2_grenadier:1.2
 const feuerwaffe=u=>u.muske||(u.fern&&u.fern.typ==='kugel'&&!u.art&&(u.ein.epoche|0)>=3?u.fern:null);
 const feuerArt=u=>u.salveT>0&&u.salveW?u.salveW:u.def.fern||u.def.muske||(u.salveT>0?salveF(u):null);
 const engerBogen=u=>!!u.muske||u.fo==='linie';   // die Linie feuert nur nach vorn (etwa 70 Grad je Seite); Plänkler und Reiter frei
-const imBogen=(u,v)=>!engerBogen(u)||u.def.reit||Math.abs(wrap(Math.atan2(v.mx-u.mx,v.mz-u.mz)-u.f))<1.25;
+const imBogen=(u,v)=>!engerBogen(u)||u.def.reit||u.fa==='karree'||Math.abs(wrap(Math.atan2(v.mx-u.mx,v.mz-u.mz)-u.f))<1.25;
 const darfFeuern=u=>!u.halten&&!(u.muske&&u.atkT>=0&&!(u.salveT>0));   // Fußvolk mit Angriffsbefehl stürmt, es bleibt nicht zum Schießen stehen
 function geladen(u){   // Anteil der Männer mit geladenem Gewehr
   let n=0,g=0;for(let s=0;s<PRO;s++){const id=u.occ[s];if(id<0||sSt[id]>S_FLIEH)continue;n++;if(sSt[id]===S_FORM&&sAct[id]===A_NIX&&sCool[id]<=0&&sAmmo[id]>0)g++;}
@@ -43,7 +43,7 @@ function feuerTick(u,dt){
   if(u.engaged)u.halten=false;
   sturmProbe(u);
   // die Linie dreht sich zu einem Ziel in Reichweite, wenn vor ihr keines steht
-  const F=u.muske;if(!F||u.def.reit||u.fZ>=0||u.hasDest||u.engaged||u.atkT>=0||u.festF!=null||u.zielF!=null||u.wehr||u.state==='flieht'||phase!=='schlacht')return;
+  const F=u.muske;if(!F||u.def.reit||u.fa||u.fZ>=0||u.hasDest||u.engaged||u.atkT>=0||u.festF!=null||u.zielF!=null||u.wehr||u.state==='flieht'||phase!=='schlacht')return;
   const e=naechster(u,false);if(!e||Math.hypot(e.mx-u.mx,e.mz-u.mz)>F.reich)return;
   const df=wrap(Math.atan2(e.mx-u.mx,e.mz-u.mz)-u.f);if(Math.abs(df)>.3&&!formHaelt(u,df))u.f+=Math.max(-.3*dt,Math.min(.3*dt,df));
 }

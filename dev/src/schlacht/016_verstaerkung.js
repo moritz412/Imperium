@@ -299,6 +299,7 @@ function reitKI(u){
     if(v.side===u.side||gone(v)||verst0(v))continue;
     const d=Math.hypot(v.cx-u.cx,v.cz-u.cz);let sc=d;
     if(v.fern&&v.mun>0)sc*=(!BD||BD.gezielt)?.55:.9;else if(v.def.speer)sc*=v.def.pike?2.6:1.9;
+    if(v.fa==='karree')sc*=4;
     if(v.state==='flieht')sc*=.5;if(v.def.reit)sc*=1.3;
     if(sc<bs){bs=sc;best=v;}
   }
@@ -336,7 +337,7 @@ function ki(u){
   if(gone(u)||u.state==='flieht')return;
   if(RUHIG&&!WA&&u.fern&&!u.art&&KIS[u.side]&&!u.engaged&&schlachtZ>300*ZK&&!(u.schiessT>0)&&!U.some(v=>v.side===u.side&&!gone(v)&&v.state!=='flieht'&&!v.fern&&!v.def.reit)){   // nur noch Schützen und Reiter: die Schützen gehen heran, sonst standen sich beide nur gegenüber
     const T=naechster(u,false)||naechster(u,true);if(T&&Math.hypot(T.cx-u.cx,T.cz-u.cz)>u.fern.reich*.6){auftrag(u,T.i,false);return;}}
-  if(KIS[u.side]&&feuerKI(u))return;
+  if(KIS[u.side]&&(karreeKI(u)||feuerKI(u)))return;
   if(u.fern&&fernKI(u))return;
   if(!KIS[u.side]){if(u.stance==='angreifen'&&!u.engaged&&u.atkT<0)autoZiel(u);return;}
   kiFaehig(u);

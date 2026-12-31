@@ -147,7 +147,7 @@ function bewegen(dt){
     }
     if(!moving){u.stau=null;u.curSpeed=0;u.rueck=false;u.stX=u.cx;u.stZ=u.cz;if(u.zielF!=null){const df=wrap(u.zielF-u.f);u.f+=Math.max(-1.5*dt,Math.min(1.5*dt,df));u.blF=null;u.blT=3;if(Math.abs(df)<.03)u.zielF=null;}
       if(phase==='schlacht'&&!u.ele&&!(LAU&&LAU.an)){if((u.blT=(u.blT||0)-dt)<=0){u.blT=.4+Math.random()*.2;const e=naechster(u,false),R=KIS[u.side]?150:60;u.blD=e?Math.hypot(e.cx-u.cx,e.cz-u.cz):999;u.blF=e&&u.blD<R?Math.atan2(e.cx-u.cx,e.cz-u.cz):null;}   // steht: dreht die Front zum nächsten Feind, der Spieler nur bei naher Gefahr
-        if(u.blF!=null&&!u.wehr&&u.festF==null){const df=wrap(u.blF-u.f);if(Math.abs(df)>.3&&!formHaelt(u,df)){const dr=.3*(formW(u).dreh||1)*dt;u.f+=Math.max(-dr,Math.min(dr,df));}}}}
+        if(u.blF!=null&&!u.wehr&&u.festF==null&&u.fa!=='karree'){const df=wrap(u.blF-u.f);if(Math.abs(df)>.3&&!formHaelt(u,df)){const dr=.3*(formW(u).dreh||1)*dt;u.f+=Math.max(-dr,Math.min(dr,df));}}}}
     u.hoehe=H(u.cx,u.cz);
     {const wd=WF(u.cx,u.cz),lz=Math.max(moving?1:0,.85*wd);u.loose+=(lz-u.loose)*Math.min(1,dt*(lz>u.loose?.6:.9));}   // Wald lockert die Formation
     u.cx=Math.max(-FELD_X,Math.min(FELD_X,u.cx));u.cz=Math.max(-FELD_Z,Math.min(FELD_Z,u.cz));
@@ -174,6 +174,7 @@ function ansturmKontakt(i){   // erster lebender Gegner in 2 m vor dem Reiter ->
     for(let j=cHead[gz*GW+gx];j>=0;j=sNext[j]){
       if(sSide[j]===side||sSt[j]>S_FLIEH)continue;
       const dx=sX[j]-sX[i],dz=sZ[j]-sZ[i],d2=dx*dx+dz*dz;
+      if(d2<16&&!sScheu[i]&&sRad[i]<=1&&U[sUnit[j]].fa==='karree'){sScheu[i]=1;if(Math.random()<KARREE.scheu){sCh[i]=2;sVX[i]*=-.15;sVZ[i]*=-.15;sCool[i]=.9;pferdZuck(i,P_STEIG,1.1);ereignis('wiehern',sX[i],sZ[i]);return;}}
       if(d2<16&&!sScheu[i]&&sRad[i]<=1){const v=U[sUnit[j]];   // vor einer stehenden Speerfront scheut manches Pferd
         if(v.def.speer&&sVX[j]*sVX[j]+sVZ[j]*sVZ[j]<1&&Math.abs(wrap(Math.atan2(sX[i]-sX[j],sZ[i]-sZ[j])-sR[j]))<1){sScheu[i]=1;
           if(Math.random()<.18){sCh[i]=2;sVX[i]*=-.15;sVZ[i]*=-.15;sCool[i]=.7;pferdZuck(i,P_STEIG,1.1);ereignis('wiehern',sX[i],sZ[i]);return;}}}
@@ -320,7 +321,7 @@ function figuren(dt){
       if(wk){_tx-=Math.sin(u.f)*2.4;_tz-=Math.cos(u.f)*2.4;}
       if(BU&&!u.wehr)BU.platz(u,BU.v(u));
       if(FLU&&furtZiel(sX[i],sZ[i],_tx,_tz)||WA&&!u.wehr&&wandZiel(sX[i],sZ[i],_tx,_tz,BU?BU.v(u):reit===1||sSide[i]===WA.seite)){_tx=_fx;_tz=_fz;}
-      let gx=_tx,gz=_tz;hf=true;face=u.f+sJR[i]*.6+(f<0?umblick(i)*(gl?1:.5):0);if(pl)face=ringBlick(u,i)+(f<0?umblick(i)*.4:0);if(wk)face=u.f+PI*(.65+sJR[i]*3);   // Wankende sehen sich nach hinten um
+      let gx=_tx,gz=_tz;hf=true;face=u.f+sJR[i]*.6+(f<0?umblick(i)*(gl?1:.5):0);if(u.fa==='karree')face=u.f+karreeBlick(u,sSlot[i]);if(pl)face=ringBlick(u,i)+(f<0?umblick(i)*.4:0);if(wk)face=u.f+PI*(.65+sJR[i]*3);   // Wankende sehen sich nach hinten um
       if(f>=0){
         const dx=sX[f]-sX[i],dz=sZ[f]-sZ[i],d=Math.sqrt(dx*dx+dz*dz)+1e-6;face=Math.atan2(dx,dz);
         if(u.pauseT<=0){
@@ -358,11 +359,11 @@ function figuren(dt){
       const dx=_tx-sX[i],dz=_tz-sZ[i],d=Math.sqrt(dx*dx+dz*dz)+1e-6;
       if(sMov[i]){if(d<.12)sMov[i]=0;else if(d<.6&&u.fern&&!u.engaged&&!u.hasDest&&tritt(i,d,dt))sMov[i]=0;/* kommt nicht näher: stehen bleiben statt auf der Stelle zu treten */}else if(d>(u.fa==='schildkroete'?.16:.45)){sMov[i]=1;sDelay[i]=u.fa==='schildkroete'?0:Math.random()*.4;}
       if(sMov[i]&&sDelay[i]<=0){
-        const base=((((u.hasDest&&u.run)||u.runT>0)&&!u.faNoRun)?K.run:K.walk)*u.faV;
+        const base=((((u.hasDest&&u.run)||u.runT>0)&&!u.faNoRun)?K.run:K.walk)*(imKarreeBilden(u)?1:u.faV);   // ins Karree gehen die Männer im gewohnten Schritt, nur die Truppe als Ganzes rückt langsam
         const vmax=base*sJit[i]*(1-.25*sFat[i])*(d>2.5?1.3:d>1?1.12:1);
         const ds=Math.min(vmax,2.2*d+.15);dvx=dx/d*ds;dvz=dz/d*ds;if(u.blk&&u.blk.length&&d>1){blockWeg(u,sX[i],sZ[i],_tx,_tz,dvx,dvz);dvx=_dx;dvz=_dz;}
         if(d>(reit?1:1.5)){face=Math.atan2(dvx,dvz);hf=true;}else{face=u.f+(u.art?artPlatz(u,sSlot[i])[2]:sJR[i]);hf=true;}
-      }else{face=sPl[i]?ringBlick(u,i):u.qR>=0?Math.atan2(U[u.qR].cx-sX[i],U[u.qR].cz-sZ[i]):u.f+(u.art?artPlatz(u,sSlot[i])[2]:sJR[i]);hf=true;}
+      }else{face=u.fa==='karree'&&!sPl[i]?u.f+karreeBlick(u,sSlot[i]):sPl[i]?ringBlick(u,i):u.qR>=0?Math.atan2(U[u.qR].cx-sX[i],U[u.qR].cz-sZ[i]):u.f+(u.art?artPlatz(u,sSlot[i])[2]:sJR[i]);hf=true;}
     }
     if(reit&&act===A_NIX&&!sJub[i]&&(dvx!==0||dvz!==0)){   // Pferde laufen nur in Blickrichtung (keine Seitwärtsschritte)
       const l=Math.sqrt(dvx*dvx+dvz*dvz),e=Math.abs(wrap(Math.atan2(dvx,dvz)-sR[i])),k=sCh[i]===1?1:e<.35?1:e>1.5?0:(1.5-e)/1.15;   // Ansturm: Tempo bleibt, gelenkt wird über die Drehrate
