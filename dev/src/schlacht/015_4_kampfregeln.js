@@ -309,6 +309,7 @@ function aufprall(i,f){
   }
 }
 
+const NIEDER={nachl:1.5,mutig:.3,streu:2.5,ziel:.45};   // Besatzung unter Deckungsfeuer: Nachladen ×, Anteil Unerschrockener, Streuung in m; ziel: der Fülltrupp ist ihnen wichtiger als die Deckungsschützen
 /* ---- Fernkampf (30.10.): Zielwahl je Einheit, Wurfbeginn je Figur, Abwurf, Flug (Ringpuffer), Aufprall ---- */
 const gA=new Uint8Array(GN*2);   // 0 frei · 1 fliegt · 2 steckt im Boden (Speere)   Index: Art*GN + Platz  (Art 0 Speer, 1 Stein)
 const gO=new Float32Array(GN*6),gV=new Float32Array(GN*6),gT=new Float32Array(GN*2),gL=new Float32Array(GN*2);
@@ -366,7 +367,7 @@ function fernZiel(u){   // Ziel-Einheit u.fZ : befohlene, sonst nächste in Reic
   let bw=R;
   for(const v of U){if(v.side===u.side||gone(v)||v.sn<=0||v.vers)continue;
     if(BU&&u.art&&u.side===WA.seite&&!v.art&&SW.sicher(v.cx,v.cz))continue;   // die Geschütze der Burg lassen, wer hinter der Linie „Schussweite der Burg“ steht
-    const d=Math.hypot(v.mx-u.mx,v.mz-u.mz)/(1+Math.max(-.12,Math.min(.25,(u.hoehe-v.hoehe)*.02))),w=(KIS[u.side]&&v.ant?d*(formW(v).ziel||1):d)*(BU&&u.side===WA.seite&&v.fuellt>schlachtZ-.5?.6:1);if(d<R&&w<bw){const g=sicht(u,v);if(g){if(!gr)gr=g;continue;}bw=w;u.fZ=v.i;}}   // von oben weiter (22.12.)
+    const d=Math.hypot(v.mx-u.mx,v.mz-u.mz)/(1+Math.max(-.12,Math.min(.25,(u.hoehe-v.hoehe)*.02))),w=(KIS[u.side]&&v.ant?d*(formW(v).ziel||1):d)*(BU&&u.side===WA.seite&&v.wA&&v.wA.graben&&!v.wA.graben.voll?NIEDER.ziel:1);if(d<R&&w<bw){const g=sicht(u,v);if(g){if(!gr)gr=g;continue;}bw=w;u.fZ=v.i;}}   // von oben weiter (22.12.)
   sperre(u,u.fZ<0&&!u.wZ?gr:'');
 }
 function artSchuetze(u,i){   // Geschütz: nur der erste lebende, nicht fliehende Mann der Bedienung schießt
@@ -384,10 +385,13 @@ function wurfStart(i,u){
   const dx=tx-sX[i],dz=tz-sZ[i],d=Math.hypot(dx,dz);
   if(d>F.reich||d>WSICHT||d<3){sCool[i]=.4+Math.random()*.4;return;}
   if(j>=0){const tf=fpFlug(d,F);tx+=sVX[j]*tf;tz+=sVZ[j]*tf;}   // Vorhalt
+  /* Niederhalten dämpft nur (31.12., Moritz: kein totaler Schutz): die meisten ducken sich, schießen seltener und unsicherer, einzelne wagen sich vor wie sonst */
+  const zag=WA&&u.wehr&&u.side===WA.seite&&u.beschuss>0&&!(BU&&Math.random()<NIEDER.mutig);
+  if(zag&&BU){tx+=(Math.random()-.5)*NIEDER.streu;tz+=(Math.random()-.5)*NIEDER.streu;}
   sAX[i]=tx;sAZ[i]=tz;sTgt[i]=-1;
   const dur=setClip(i,C[F.clip],F.feuer?1:sJit[i],true);   // Feuerpfeile: im Gleichtakt, als Salve
   sAct[i]=A_WURF;sAT[i]=0;sDur[i]=dur;sHitT[i]=dur*F.wurfT;sPh[i]=0;
-  sPer[i]=(F.nachl[0]+Math.random()*(F.nachl[1]-F.nachl[0]))*ZK*(u.art&&u.art.geraet==='blide'?1.35:1)*(WA&&u.wehr&&u.side===WA.seite&&u.beschuss>0?2:1);artSchuss(u,i,sHitT[i]);   // wer selbst unter Beschuss steht, schießt halb so oft
+  sPer[i]=(F.nachl[0]+Math.random()*(F.nachl[1]-F.nachl[0]))*ZK*(u.art&&u.art.geraet==='blide'?1.35:1)*(zag?BU?NIEDER.nachl:2:1);artSchuss(u,i,sHitT[i]);   // wer selbst unter Beschuss steht, schießt seltener
 }
 function artSchuss(u,i,in_){   // Gerät und Helfer wissen vorher, wann der Schuss fällt
   if(!u.art||!u.gun)return;const g=(sSlot[i]/u.art.crew)|0,q=u.gun[g];if(!q)return;q.tS=spielzeit+in_;q.dauer=Math.max(5,sPer[i]*.92);

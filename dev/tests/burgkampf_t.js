@@ -60,8 +60,8 @@ const ok=(n,c,i='')=>console.log((c?'PASS ':'FAIL ')+n+(i!==''?'  '+JSON.stringi
   console.log('MESSUNG Schutz (Verlust in % von 40 Mann, je 8 Saaten; setz = Gefallene Schützen in 12 s [ohne, mit] Setzschilde) '+JSON.stringify(M));
   const sum=k=>Object.values(M).reduce((a,m)=>a+m[k],0);
   ok('Setzschilde senken die Verluste der Schützen',Object.values(M).reduce((a,m)=>a+m.setz[1],0)<Object.values(M).reduce((a,m)=>a+m.setz[0],0)*.8,Object.values(M).map(m=>m.setz));
-  ok('Schirme senken die Verluste beim Füllen',sum('ohne')<sum('kahl')*.85,[sum('ohne'),sum('kahl')]);ok('Deckungsfeuer senkt die Verluste beim Füllen',sum('mit')<sum('ohne')*.6,[sum('mit'),sum('ohne')]);
-  for(const art of['hoehe','ring','castello']){ok(`${art}: mit Führung der Burg kostet Füllen samt Anmarsch ohne Deckungsfeuer 28 bis 52 % (Richtwert 30 bis 45)`,M[art].kiOhne>=28&&M[art].kiOhne<=52,M[art].kiOhne);ok(`${art}: Deckungsfeuer senkt das spürbar`,M[art].kiMit<M[art].kiOhne*.6,[M[art].kiMit,M[art].kiOhne]);}}
+  ok('Schirme senken die Verluste beim Füllen',sum('ohne')<sum('kahl')*.85,[sum('ohne'),sum('kahl')]);ok('Deckungsfeuer senkt die Verluste beim Füllen',sum('mit')<sum('ohne')*.7,[sum('mit'),sum('ohne')]);
+  for(const art of['hoehe','ring','castello']){ok(`${art}: mit Führung der Burg kostet Füllen samt Anmarsch ohne Deckungsfeuer 28 bis 52 % (Richtwert 30 bis 45)`,M[art].kiOhne>=28&&M[art].kiOhne<=52,M[art].kiOhne);ok(`${art}: Deckungsfeuer senkt das spürbar, schützt aber nicht ganz (Ziel 12 bis 20 %)`,M[art].kiMit>=10&&M[art].kiMit<=23&&M[art].kiMit<M[art].kiOhne*.65,[M[art].kiMit,M[art].kiOhne]);}}
 
  /* ---- Gerät bedienen: echte Tippfolgen ---- */
  if(TEILE.includes('h')){const p=await seite('hoehe',2);
