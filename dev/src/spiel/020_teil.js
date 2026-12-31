@@ -40,7 +40,7 @@ function integRound(){const e=ep();for(let i=0;i<S.prov.length;i++){const P=S.pr
   if(o==='frei'||e>0)P.integ=null;
   P.own0=o;
   if(P.integ!=null){P.integ+=8+(roadLv(i)>0?4:0)+(P.b.temple>0?4:0);if(P.integ>=100){P.integ=null;if(o===S.player)addLog(`${PROV_DEF[i].name} ist jetzt Kernland. Volle Steuern.`,true,'good');}}}}
-function integHtml(pi){const v=integOf(pi);if(v==null||S.prov[pi].owner!==S.player||typeof bgOn==='function'&&bgOn(pi))return'';
+function integHtml(pi){const eb=eroOrtHtml(pi);if(eb)return eb;const v=integOf(pi);if(v==null||S.prov[pi].owner!==S.player||typeof bgOn==='function'&&bgOn(pi))return'';
   return`<p class="note" style="color:var(--bronze-hi)">Frisch erobert: Eingliederung ${Math.round(v)} %. Bis 100 % nur halbe Steuern. Straßenstation und Tempel beschleunigen es.</p>`;}
 // --- Völkerwanderung: Wanderzüge bitten um Land ---
 const MIG_FOLK=['Goten','Vandalen','Sueben','Alanen','Burgunder','Langobarden','Heruler','Gepiden','Sachsen','Angeln','Slawen','Awaren','Bulgaren'];

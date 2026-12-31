@@ -107,7 +107,7 @@ function bubLabel(a,dest,endPt){
   if(isNeutralFor(a.f,dest)&&now)return{cls:'later',go:'➜ Einrücken',sub:`Gebiet von ${FACTIONS[o].name}`};
   if(foreign&&now){let sub='';
     if(o!=='frei'&&o!=='horde'&&!atWar(a.f,o))sub='Bedeutet Krieg mit '+FACTIONS[o].name;
-    else try{const cx=startAttackCtx(a,dest),att=cx.res.att,def=cx.res.def,pct=Math.round(clamp(att/(att+def),0.03,0.97)*100),[ot]=oddsText(att/Math.max(1,def));sub=`Aussicht ${pct} % · ${ot}`;}catch(e){}
+    else try{const cx=startAttackCtx(a,dest),att=cx.res.att,def=cx.res.def,pct=Math.round(clamp(att/(att+def),0.03,0.97)*100),[ot]=oddsText(att/Math.max(1,def));sub=`Aussicht ${pct} % · ${ot}`;const X=eroPlan(dest,a.f);if(X&&X.frei.length)sub=`Aussicht ${pct} % · befreit ${eroZahl(X.frei.length)}`;else if(X&&X.mit.length)sub=`Aussicht ${pct} % · ${eroZahl(X.mit.length)} ${X.mit.length===1?'fällt':'fallen'} mit`;}catch(e){}
     if(feindland(a.f,dest)){const imLand=endPt&&Math.hypot(endPt.x-CAP[dest].x,endPt.z-CAP[dest].z)>.34;return imLand?{cls:'later',go:'➜ Hier lagern',sub:`Feindesland · ${sub}`,atk:1}:{cls:'atk',go:'⚔ Stadt angreifen',sub,lag:1};}
     return{cls:'atk',go:'⚔ Angreifen',sub};}
   if(now)return{cls:'',go:'➜ Marschieren',sub:'Ankunft diese Runde'};

@@ -592,7 +592,7 @@ function todoItems(){if(!S||S.over)return[];const me=S.player,out=[];try{const x
   const done=((S.doneB&&S.doneB[me])||[]).filter(pi=>S.prov[pi].owner===me);
   if(done.length)out.push({k:'built',ico:'🏛',img:'bau',n:done.length,t:done.length===1?'Bau fertig':'Bauten fertig',go:i=>selProv(done[i%done.length])});
   const unrest=provsOf(me).filter(pi=>provOrder(pi)<0).sort((a,b)=>provOrder(a)-provOrder(b));
-  if(unrest.length)out.push({k:'unrest',ico:'🔥',img:'unruhe',n:unrest.length,t:'Unruhe',warn:true,go:i=>selProv(unrest[i%unrest.length])});
+  if(unrest.length)out.push({k:'unrest',ico:'🔥',img:'unruhe',n:unrest.length,t:'Unruhe',warn:true,go:i=>selProv(unrest[i%unrest.length])});try{eroTodo(out);}catch(e){console.warn('Belagerte Hauptstadt',e);}
   {const own=ratProv(me),upR=own.filter(pi=>{const P=S.prov[pi];return lvlOf(pi)>=2&&lvlOf(pi)<5&&(P.gr||0)>=100&&!P.up&&(landAn()||!(govOf(me,PROV_DEF[pi].reg)||{}).auto);});
    if(upR.length)out.push({k:'lvlup',ico:'🏘',img:'bau',n:upR.length,t:upR.length===1?'Aufstieg möglich':'Aufstiege möglich',go:i=>selProv(upR[i%upR.length])});
    const E=S.fac[me].eco;if(E&&E.needR){const miss=LVL_ALL.filter(N=>E.needR[N.id]!=null&&E.needR[N.id]<0.6).sort((a,b)=>E.needR[a.id]-E.needR[b.id]);

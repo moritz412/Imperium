@@ -85,17 +85,17 @@ function scenShield(){try{const Z=S&&S.scen;if(!Z||Z.over)return false;const r=S
 /* Kriegsziele (28.12.): Jede Seite führt den Krieg um etwas. d.zg = {Reich: {k,pi,t,ok}}; k: ort (ein bestimmter Ort), tribut (überlegen sein und zahlen lassen), macht (das Reich brechen), abwehr (sich behaupten).
    Ist das Ziel erreicht, ist dieses Reich zum Frieden bereit, und ein besiegter Computergegner bietet dem Spieler Frieden an. Sonst rechnet aiEval wie bisher. */
 let KZ_AN=true,KZW=null;
-function kzOrte(a,b){return provsOf(b).filter(i=>[...ADJ[i]].some(n=>S.prov[n].owner===a)).sort((x,y)=>(PROV_DEF[y].tax||0)*(1+lvlOf(y)*.1)-(PROV_DEF[x].tax||0)*(1+lvlOf(x)*.1));}
+function kzOrte(a,b){if(eroAn()){const L=eroZielOrte(a,b);if(L.length)return L;}return provsOf(b).filter(i=>[...ADJ[i]].some(n=>S.prov[n].owner===a)).sort((x,y)=>(PROV_DEF[y].tax||0)*(1+lvlOf(y)*.1)-(PROV_DEF[x].tax||0)*(1+lvlOf(x)*.1));}
 function kzSetzen(a,b,chain){const d=dip(a,b);if(!KZ_AN||S.scen||a==='horde'||b==='horde'){d.zg=null;return;}const w=KZW&&KZW.a===a&&KZW.b===b?KZW:null;KZW=null;const O=kzOrte(a,b),cb=cbOf(a,b).length>0;
   const z=w?{k:w.k,pi:w.pi}:chain?{k:'abwehr'}:O.length?{k:'ort',pi:O[0]}:{k:'tribut'};z.t=S.turn;d.zg={[a]:z,[b]:{k:'abwehr',t:S.turn}};}
 function kzOk(f,e){const d=S.dip[dkey(f,e)],z=d&&d.zg&&d.zg[f];if(!z||d.st!=='war')return false;if(z.ok)return true;const st=warScore(f,e),won=(d.won&&d.won[f])||0;
   const ok=z.k==='ort'?S.prov[z.pi]&&S.prov[z.pi].owner===f:z.k==='tribut'?d.warT>=3&&st>=30:z.k==='macht'?won>=2&&st>=25||st>=60:d.warT>=8&&st>=15;if(ok)z.ok=S.turn;return!!ok;}
-function kzName(z){return!z?'':z.k==='ort'?`${PROV_DEF[z.pi].name} nehmen`:z.k==='tribut'?'Tribut erzwingen':z.k==='macht'?'Ihre Macht brechen':'Den Angriff abwehren';}
+function kzName(z){return!z?'':z.k==='ort'?`${eroAn()&&eroHaupt(PROV_DEF[z.pi].reg)===z.pi?REG[PROV_DEF[z.pi].reg].name:PROV_DEF[z.pi].name} nehmen`:z.k==='tribut'?'Tribut erzwingen':z.k==='macht'?'Ihre Macht brechen':'Den Angriff abwehren';}
 function kzHtml(p,f){const d=dip(p,f),A=d.zg&&d.zg[p],B=d.zg&&d.zg[f];if(d.st!=='war'||!A)return'';return`<p class="vkz"><b>Dein Ziel:</b> ${esc(kzName(A))}${kzOk(p,f)?', <i>erreicht</i>':''}<br><b>Ihr Ziel:</b> ${esc(kzName(B))}${kzOk(f,p)?', <i>erreicht</i>':''}</p>`;}
-function kzWahl(p,f){const O=kzOrte(p,f).slice(0,2),L=O.map(i=>({k:'ort',pi:i,n:`${PROV_DEF[i].name} nehmen`,d:'Fällt der Ort an dich, bieten sie Frieden an.'}));L.push({k:'tribut',n:'Tribut erzwingen',d:'Siege im Feld genügen. Danach bieten sie Gold und Frieden.'},{k:'macht',n:'Ihre Macht brechen',d:'Zwei Orte und klare Überlegenheit. Danach zahlen sie viel.'});return L.slice(0,3);}
+function kzWahl(p,f){const O=kzOrte(p,f).slice(0,2),L=O.map(i=>eroAn()&&eroHaupt(PROV_DEF[i].reg)===i?{k:'ort',pi:i,n:`${REG[PROV_DEF[i].reg].name} nehmen`,d:`Fällt ${eroStadt(i)} an dich, bieten sie Frieden an und treten die Provinz ab.`}:{k:'ort',pi:i,n:`${PROV_DEF[i].name} nehmen`,d:'Fällt der Ort an dich, bieten sie Frieden an.'});L.push({k:'tribut',n:'Tribut erzwingen',d:'Siege im Feld genügen. Danach bieten sie Gold und Frieden.'},{k:'macht',n:'Ihre Macht brechen',d:'Zwei Orte und klare Überlegenheit. Danach zahlen sie viel.'});return L.slice(0,3);}
 function kzRunde(){if(!KZ_AN||S.mp||S.scen)return;const p=S.player;for(const f of rivals(p)){if(!atWar(p,f)||f==='horde')continue;const d=dip(p,f),z=d.zg&&d.zg[p];if(!z)continue;const war=z.ok;if(!kzOk(p,f)||war)continue;
     addLog(`Kriegsziel erreicht: ${kzName(z)}. ${NF(f)} ist bereit, über Frieden zu reden.`,true,'good');if(isHumanP(f)||typeof rmKeinFriede==='function'&&rmKeinFriede(f)||S.props.some(q=>q.from===f&&q.to===p&&q.type==='peace'))continue;
-    d.prop=S.turn;const g=S.fac[f].gold||0,k=EPOCH_COST[ep()];S.props.push({from:f,to:p,type:'peace',gold:Math.round(Math.min(g*(z.k==='macht'?.5:z.k==='tribut'?.4:.12),(z.k==='macht'?420:z.k==='tribut'?300:90)*k)),kz:1});}}
+    d.prop=S.turn;const g=S.fac[f].gold||0,k=EPOCH_COST[ep()];S.props.push({from:f,to:p,type:'peace',gold:Math.round(Math.min(g*(z.k==='macht'?.5:z.k==='tribut'?.4:.12),(z.k==='macht'?420:z.k==='tribut'?300:90)*k)),kz:1,prv:eroAngebot(p,f)});}}
 function declareWar(a,b,chain){
   if(b===S.player&&a!==S.player&&scenShield())return;
   const d=dip(a,b);if(d.st==='war')return;if(b===S.player&&!S.mp&&a!=='horde')try{if(grollOf(a)>=GROLL_ON)(S.grollW=S.grollW||{})[a]=S.turn;}catch(e){}
@@ -118,7 +118,7 @@ function declareWar(a,b,chain){
   if(d.gb)endGB(a,b,'Krieg zwischen den Partnern');
   if(!chain){try{coalDef(a,b);garDef(a,b);}catch(e){console.warn('Koalition',e);}gbOnWar(a,b);}
 }
-function makePeace(a,b,t){if(a==='horde'||b==='horde')return;
+function makePeace(a,b,t){if(a==='horde'||b==='horde')return;try{eroFriede(a,b);}catch(e){console.warn('Besetztes Land',e);}
   const d=dip(a,b);d.st='peace';d.warT=0;d.truce=10;relAdd(a,b,10,'Friedensschluss');d.won=null;d.ws=null;d.zg=null;sepMark(a,b);
   if(t&&t.gold){S.fac[t.gold.from].gold-=t.gold.amt;S.fac[t.gold.to].gold+=t.gold.amt;}
   if(t&&t.trib)d.trib={from:t.trib.from,to:t.trib.to,amt:t.trib.amt,t:10};
@@ -139,7 +139,7 @@ function dstat(){return S.dstat||(S.dstat={coalF:0,coalE:0,coalW:0,cong:0,congP:
 function recentConq(f){let n=0;for(let i=0;i<S.prov.length;i++){const P=S.prov[i];if(P.owner===f&&P.flip!=null&&P.flipFrom&&P.flipFrom!==f&&S.turn-P.flip<30)n+=P.flipFrom==='frei'?0.5:1;}return n;}
 function threatOf(f){if(!S||!alive(f)||f==='horde')return{v:0,p:[]};const n=provsOf(f).length,A=Math.max(1,activeCount()),cq=recentConq(f),cr=S.fac[f].cruel||0;
   const p=[['Größe des Reichs',Math.round(n/A*110)],['Eroberungen der letzten 30 Runden',Math.round(cq*2.5)],['Grausamkeit',Math.round(Math.min(10,cr*2))]];if(!S.scen){const rv=Math.round(clamp((regShare(f)-0.3)*40,0,14));if(rv)p.push(['Übermacht in der Gegend',rv]);}return{v:p.reduce((s,x)=>s+x[1],0),p};}
-function coalOn(){return S.scen?40:COAL_ON;}
+function coalOn(t){return S.scen?40:t!=null&&t!==S.player&&kiE('koal')||COAL_ON;}   // t: Computerreich als Ziel (050b)
 function coalCand(t){return rivals(t).filter(c=>c!=='horde'&&alive(c)&&provsOf(c).length>=1&&inContact(c,t)&&!isAlly(c,t)&&lordOf(c)!==t&&dip(c,t).vas!==c&&!(dip(c,t).nap>S.turn)&&relation(c,t)<10&&(sharesBorder(c,t)||facDist(c,t)<=2));}
 function coalEnd(why){const C=S.coal;if(!C)return;const pl=C.t===S.player||C.m.includes(S.player);addLog(`Die Koalition gegen ${NF(C.t)} löst sich auf. ${why}`,pl,C.t===S.player?'good':'info');S.coal=null;S.coalCd=S.turn+12;dstat().coalE++;}
 function coalWar(){const C=S.coal;if(!C||C.war)return;C.war=true;C.warT=S.turn;const L=[];for(const c of C.m){if(isHumanP(c)||atWar(c,C.t)||dip(c,C.t).nap>S.turn||dip(c,C.t).truce>0)continue;declareWar(c,C.t,true);L.push(NF(c));}
@@ -151,7 +151,7 @@ function coalitionRound(){dstat();S.gar=S.gar||[];try{garRound();}catch(e){conso
   const C=S.coal;
   if(C){if(!alive(C.t)){coalEnd(`${NF(C.t)} ist untergegangen.`);return;}
     C.m=C.m.filter(c=>alive(c)&&!isAlly(c,C.t)&&lordOf(c)!==C.t);
-    const T=threatOf(C.t).v;C.th=T;C.low=T<COAL_OFF&&!(C.kr>S.turn)?(C.low||0)+1:0;/* kr: Kapitel der Krise, hält den Bund bis dahin */
+    const T=threatOf(C.t).v;C.th=T;C.low=T<(C.t!==S.player&&kiE('koal')?kiE('koal')-6:COAL_OFF)&&!(C.kr>S.turn)?(C.low||0)+1:0;/* kr: Kapitel der Krise, hält den Bund bis dahin */
     if(C.low>=3)return coalEnd(`Die Macht von ${NF(C.t)} wirkt nicht mehr bedrohlich.`);
     if(S.turn-C.t0>=COAL_MAX)return coalEnd('Nach langen Jahren gehen die Partner wieder eigene Wege.');
     if(!C.m.length)return coalEnd('Kein Mitglied ist mehr übrig.');
@@ -164,7 +164,7 @@ function coalitionRound(){dstat();S.gar=S.gar||[];try{garRound();}catch(e){conso
     return;}
   if(S.turn%3!==0||(S.coalCd||0)>S.turn)return;
   let best=null,bv=0;for(const f of PLAYABLE){if(!alive(f)||f==='horde'||provsOf(f).length<8)continue;if(f===S.player&&S.turn<dif().grace+6)continue;const v=threatOf(f).v;if(v>bv){bv=v;best=f;}}
-  if(!best||bv<coalOn())return;
+  if(!best||bv<coalOn(best))return;
   const cs=coalCand(best).filter(c=>!isHumanP(c)&&(relation(c,best)<0||(best===S.player&&grollOf(c)>=GROLL_ON))).sort((a,b)=>(grollOf(b)-grollOf(a))*(best===S.player?1:0)||relation(a,best)-relation(b,best)).slice(0,S.scen?4:5);if(cs.length<2)return;
   S.coal={t:best,m:cs,t0:S.turn,th:bv,war:false,low:0};dstat().coalF++;
   for(const c of cs)for(const c2 of cs)if(c<c2&&!atWar(c,c2))relAdd(c,c2,(10),'Gemeinsamer Bund');
@@ -175,7 +175,7 @@ function openCoalition(){const C=S.coal;if(!C){toast('Zurzeit gibt es keine Koal
   const mine=C.t===me;
   showModal(`<div class="ptitle"><span class="crest" style="${cst(C.t)}"></span><div><h2>Koalition gegen ${esc(NF(C.t))}</h2><p>seit ${S.turn-C.t0} Runden · ${C.war?'im Krieg':'noch kein gemeinsamer Krieg'} · spätestens in ${left} Runden vorbei</p></div></div>
   <h3 class="dsub">Mitglieder</h3><div class="list">${C.m.map(c=>`<button class="btn block" data-coalf="${c}"><span class="crest" style="${cst(c)};width:18px;height:22px;display:inline-block;vertical-align:middle;margin-right:6px"></span>${esc(NF(c))}${c===me?' (du)':''}<small class="dpv">${provsOf(c).length} Orte · Beziehung zu ${esc(NF(C.t))} ${fmtNum(relation(c,C.t))}${atWar(c,C.t)?' · im Krieg':''}</small></button>`).join('')}</div>
-  <h3 class="dsub">Warum</h3><p class="note">Bedrohung <b>${T.v}</b> (Bildung ab ${coalOn()}, Auflösung unter ${COAL_OFF}): ${T.p.filter(x=>x[1]).map(x=>`${esc(x[0])} ${x[1]}`).join(', ')||'–'}.</p>
+  <h3 class="dsub">Warum</h3><p class="note">Bedrohung <b>${T.v}</b> (Bildung ab ${coalOn(C.t)}, Auflösung unter ${COAL_OFF}): ${T.p.filter(x=>x[1]).map(x=>`${esc(x[0])} ${x[1]}`).join(', ')||'–'}.</p>
   ${mine?`<h3 class="dsub">Was hilft</h3><p class="note">Die Koalition löst sich auf, wenn deine Bedrohung bei drei Prüfungen (alle drei Runden) unter ${COAL_OFF} liegt, oder spätestens in ${left} Runden.<br>· Eroberungen zählen 30 Runden lang. Eine Pause im Wachstum senkt die Bedrohung von selbst.<br>· Einzelne Mitglieder kannst du in der Diplomatie mit Gold herauslösen (danach 10 Runden Nichtangriffspakt).<br>· Greifst du ein Mitglied an, stehen ihm alle anderen bei. Ein Friedenskongress kann den Krieg mit mehreren auf einmal beenden.</p>`:C.m.includes(me)?`<p class="note">Du gehörst zur Koalition. Greift ${esc(NF(C.t))} dich an, stehen dir die anderen Mitglieder bei.</p><button class="btn block danger" id="coalLeave">Die Koalition verlassen · Beziehung zu den Mitgliedern −10</button>`:''}`,[{label:'Schließen',cls:'primary'}]);
   document.querySelectorAll('[data-coalf]').forEach(b=>b.onclick=()=>{if(b.dataset.coalf!==me)openDiplomacy(b.dataset.coalf);});
   const lv=$('#coalLeave');if(lv)lv.onclick=()=>{C.m=C.m.filter(c=>c!==me);for(const c of C.m)relAdd(me,c,-(10),'Koalition verlassen');addLog(`Du verlässt die Koalition gegen ${NF(C.t)}.`,true,'info');closeModal();refresh();};}
@@ -203,12 +203,12 @@ function congressCheck(p){if(S.mp||!alive(p))return null;if((S.congT??-99)+20>S.
   if(!((1+foes.length+allies.length>=3&&mx>=10)||mx>=20))return null;if(Math.random()>0.4)return null;
   const inv=new Set([p,...foes,...allies]);const host=PLAYABLE.filter(h=>alive(h)&&h!=='horde'&&!inv.has(h)&&knows(h)&&![...inv].some(x=>atWar(h,x))&&relation(h,p)>=-20).sort((a,b)=>facPower(b)-facPower(a))[0]||null;
   S.congT=S.turn;dstat().congP++;const g={};for(const x of foes)g[x]=Math.round(60*G()*(1+provsOf(x).length/8));return{host,foes,allies,mx,g};}
-function congOpt(c,k,x){if(k==='cede'){const pi=cedeCands(S.player,x)[0];return pi!=null?{cede:pi}:{};}if(k==='gold')return{gold:c.g[x]};return{};}
+function congOpt(c,k,x){if(k==='cede'&&eroAn()){const A=eroAbtretbar(S.player,x)[0];return A?{prv:[A.reg]}:{};}if(k==='cede'){const pi=cedeCands(S.player,x)[0];return pi!=null?{cede:pi}:{};}if(k==='gold')return{gold:c.g[x]};return{};}
 function congPrev(c,k){const p=S.player;return c.foes.filter(x=>alive(x)&&atWar(p,x)).map(x=>{const o=congOpt(c,k,x);let ok=false;try{ok=aiEval(x,p,'peace',Object.assign({cong:1},o)).ok;}catch(e){}
-  return`${ok?'✓':'✗'} ${NF(x)}${o.cede!=null?` (${PROV_DEF[o.cede].name})`:o.gold?` (${o.gold} Gold)`:''}`;}).join(' · ');}
+  return`${ok?'✓':'✗'} ${NF(x)}${o.prv?` (${REG[o.prv[0]].name})`:o.cede!=null?` (${PROV_DEF[o.cede].name})`:o.gold?` (${o.gold} Gold)`:''}`;}).join(' · ');}
 function congDo(c,k){const p=S.player,ok=[],no=[];
   for(const x of c.foes){if(!alive(x)||!atWar(p,x))continue;const o=congOpt(c,k,x);const r=aiEval(x,p,'peace',Object.assign({cong:1},o));
-    if(r.ok){makePeace(p,x,o.gold?{gold:{from:p,to:x,amt:Math.min(o.gold,Math.max(0,S.fac[p].gold))}}:null);if(o.cede!=null&&S.prov[o.cede].owner===x)transferProv(x,p,o.cede);dip(p,x).nap=S.turn+15;ok.push(NF(x));}else no.push(NF(x));}
+    if(r.ok){makePeace(p,x,o.gold?{gold:{from:p,to:x,amt:Math.min(o.gold,Math.max(0,S.fac[p].gold))}}:null);if(o.prv)eroAbtreten(x,p,o.prv);else if(o.cede!=null&&S.prov[o.cede].owner===x)transferProv(x,p,o.cede);dip(p,x).nap=S.turn+15;ok.push(NF(x));}else no.push(NF(x));}
   for(const a of c.allies)for(const x of c.foes)if(alive(a)&&alive(x)&&atWar(a,x)&&!isHumanP(a)&&aiEval(a,x,'peace',{cong:1}).ok&&aiEval(x,a,'peace',{cong:1}).ok){makePeace(a,x);dip(a,x).nap=S.turn+15;}
   if(ok.length&&c.host)relAdd(p,c.host,(8),'Kongress');try{refreshOwnership();}catch(e){}
   return ok.length?`Frieden mit ${ok.join(', ')} (15 Runden Nichtangriffspakt).${no.length?` Weiter Krieg mit ${no.join(', ')}.`:''}`:`Niemand nimmt an. Der Krieg geht weiter.`;}
@@ -222,6 +222,7 @@ function dipEvents(p){const q=[];if(S.mp||!alive(p))return q;const Q=(S.dipQ||[]
       text:()=>`${C.m.map(NF).join(', ')} bitten dich, ihrem Bund gegen ${NF(C.t)} beizutreten. Mitglieder stehen einander bei, wenn ${NF(C.t)} eines von ihnen angreift.`,
       opts:[{label:'Beitreten',desc:()=>`Beziehung zu den Mitgliedern +5 sofort und +15 solange der Bund hält, zu ${NF(C.t)} −10 sofort und −20 solange der Bund hält.`,fx:()=>{if(S.coal!==C)return;C.m.push(p);for(const c of C.m)if(c!==p)relAdd(p,c,(5),'Koalition beigetreten');relAdd(p,C.t,-(10),'Koalition beigetreten');addLog(`Du trittst der Koalition gegen ${NF(C.t)} bei.`,true,'info');}},
             {label:'Ablehnen',desc:()=>'Beziehung zu den Mitgliedern −5.',fx:()=>{for(const c of C.m)relAdd(p,c,-(5),'Koalition abgelehnt');}}]},ctx:{}});}
+    else if(x.k==='erofrei')eroEreignis(x,p,q);
     else if(x.k==='gar'&&alive(x.a)&&alive(x.b)&&garBy(p,x.b)&&atWar(x.a,x.b)&&!atWar(p,x.a)){q.push({E:{id:'gar_call',img:'ev_heerfolge',eb:'Garantie',title:()=>`${NF(x.a)} greift ${NF(x.b)} an`,
       text:()=>`Du hast die Unabhängigkeit von ${NF(x.b)} garantiert. Jetzt erwartet alle Welt, dass du zu deinem Wort stehst.`,
       opts:[{label:'Zu den Waffen',desc:()=>`Krieg gegen ${NF(x.a)} (Bündnispflicht, kein Rufverlust).`,fx:()=>{declareWar(p,x.a,true);relAdd(p,x.b,10,'Garantie erfüllt');trustAdd(p,5,'Garantie erfüllt');}},
@@ -230,7 +231,7 @@ function dipEvents(p){const q=[];if(S.mp||!alive(p))return q;const Q=(S.dipQ||[]
     q.push({E:{id:'kongress',img:'hist_religionsfrieden',eb:'Friedenskongress',title:()=>`Friedenskongress${c.host?` auf Einladung von ${NF(c.host)}`:''}`,
       text:()=>`Nach ${c.mx} Runden Krieg ${c.host?`lädt ${NF(c.host)}`:'laden die Gesandten der Völker'} alle Kriegsparteien an einen Tisch: ${c.foes.map(NF).join(', ')}${c.allies.length?` und deine Verbündeten ${c.allies.map(NF).join(', ')}`:''}. Auf dem Kongress sind alle eher zu Zugeständnissen bereit. Jede Partei entscheidet für sich; wer annimmt, schließt Frieden und 15 Runden Nichtangriffspakt.`,
       opts:[{label:'Frieden auf dem bisherigen Stand',desc:()=>congPrev(c,'quo'),fx:()=>congDo(c,'quo')},
-            ...(c.foes.some(x=>cedeCands(p,x).length)?[{label:'Gebiete fordern',desc:()=>congPrev(c,'cede'),fx:()=>congDo(c,'cede')}]:[]),
+            ...(c.foes.some(x=>eroAn()?eroAbtretbar(p,x).length:cedeCands(p,x).length)?[{label:'Gebiete fordern',desc:()=>congPrev(c,'cede'),fx:()=>congDo(c,'cede')}]:[]),
             {label:'Frieden mit Gold erkaufen',cost:()=>tot,desc:()=>congPrev(c,'gold'),fx:()=>{S.fac[p].gold+=tot;return congDo(c,'gold');}},
             {label:'Den Kongress verlassen',desc:()=>`Der Krieg geht weiter.${c.host?` Beziehung zu ${NF(c.host)} −10.`:''}`,fx:()=>{if(c.host)relAdd(p,c.host,-(10),'Kongress verlassen');}}]},ctx:{}});}
   return q;}
