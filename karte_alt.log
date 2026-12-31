@@ -1,0 +1,9 @@
+alt Ladeschirm 56556 ms (Softwaregrafik, nur im Vergleich)
+MESS alt rom_nah {"rufe":115,"dreiecke":752491,"geo":286,"tex":93,"netzMB":317.2}
+MESS alt rom_spiel {"rufe":218,"dreiecke":1653724,"geo":287,"tex":108,"netzMB":317.2}
+MESS alt italien {"rufe":287,"dreiecke":1635756,"geo":319,"tex":108,"netzMB":317.2}
+MESS alt germ_nah {"rufe":92,"dreiecke":617287,"geo":342,"tex":121,"netzMB":319.4}
+MESS alt germ_spiel {"rufe":120,"dreiecke":974943,"geo":365,"tex":121,"netzMB":319.4}
+MESS alt grenze {"rufe":129,"dreiecke":1084711,"geo":365,"tex":121,"netzMB":319.4}
+MESS alt gallien {"rufe":155,"dreiecke":1188561,"geo":407,"tex":123,"netzMB":319.4}
+ENDE 0 nach 236 s
