@@ -1,0 +1,143 @@
+PASS Takt, Antwort erfüllen: höchstens eine Entscheidung je 10 Runden, Personen und Ketten zusammen  {"runden":120,"pe":8,"ke":3,"min":10,"max":6,"verschieden":10,"folge":"53:kom_vet:9:e:0:treu 83:ehr_land:9:e:0:treu","rival":0,"buch":["alter","alter","alter","ehre","alter","alter"],"err":[]}
+PASS Takt, Antwort vertrösten: höchstens eine Entscheidung je 10 Runden, Personen und Ketten zusammen  {"runden":120,"pe":8,"ke":3,"min":10,"max":6,"verschieden":10,"folge":"53:ruhe_gen:11:v:1: 83:grau_gen:11:v:2:rival","rival":0,"buch":["alter","alter","alter","alter"],"err":[]}
+PASS Takt, Antwort vertrösten: höchstens eine Entscheidung je 10 Runden, Personen und Ketten zusammen  {"runden":120,"pe":8,"ke":3,"min":10,"max":6,"verschieden":11,"folge":"43:geiz1:4:v:1: 73:riv_gen:13:v:0:rival 103:heir_bue:23:v:1: 113:trunk1:23:v:2:rival","rival":1,"buch":["alter","alter","alter","alter","alter","schlacht","alter","alter"],"err":[]}
+PASS Takt, Antwort ablehnen: höchstens eine Entscheidung je 10 Runden, Personen und Ketten zusammen  {"runden":120,"pe":8,"ke":2,"min":10,"max":6,"verschieden":10,"folge":"43:riv_brief:3:a:0:rival 73:riv_gen:9:a:0:rival 103:bau_mit:18:a:0:","rival":2,"buch":["alter","alter","verrat","alter","alter"],"err":[]}
+PASS Vertrösten führt zur Rivalen-Szene (zwei Läufe zusammen)  1
+PASS Szene kom_vet 1180x820: Porträt und drei Antworten sichtbar  {"n":3,"unten":716,"h":820,"scroll":0,"kopf":true,"quer":0}
+PASS Szene kom_vet 844x390: Porträt und drei Antworten sichtbar  {"n":3,"unten":304,"h":390,"scroll":0,"kopf":true,"quer":0}
+PASS Szene heir_adel 1180x820: Porträt und drei Antworten sichtbar  {"n":3,"unten":726,"h":820,"scroll":0,"kopf":true,"quer":0}
+PASS Szene heir_adel 844x390: Porträt und drei Antworten sichtbar  {"n":3,"unten":313,"h":390,"scroll":0,"kopf":true,"quer":0}
+PASS Szene amt_oa 1180x820: Porträt und drei Antworten sichtbar  {"n":3,"unten":702,"h":820,"scroll":0,"kopf":true,"quer":0}
+PASS Szene amt_oa 844x390: Porträt und drei Antworten sichtbar  {"n":3,"unten":304,"h":390,"scroll":0,"kopf":true,"quer":0}
+PASS Szene schuld_gov 1180x820: Porträt und drei Antworten sichtbar  {"n":3,"unten":726,"h":820,"scroll":0,"kopf":true,"quer":0}
+PASS Szene schuld_gov 844x390: Porträt und drei Antworten sichtbar  {"n":3,"unten":304,"h":390,"scroll":0,"kopf":true,"quer":0}
+SICHT hsz lesz # false # true # Dein Hof
+Leute
+Familie
+Stände
+Glaube
+Hofhaltung bescheiden
+Reichsfest möglich
+Publius Tullius
+Legat
+Servius Aemilius
+Legat
+Titus Licinius
+Prokonsul
+Spurius Licinius
+Quästor
+Lucius Cornelius
+Legat
+Sextus
+Verwandter
+Publius Tullius
+
+Legat, Legio I. Sohn eines Veteranen aus Reate
+
+Klug und grausam. Sei #  # 42 #  # 1 # 0
+PASS Hof rom: höchstens sechs Leute, verschiedene Gesichter, nichts überlappt, keine Treuezahl  {"kl":"hsz lesz","n":6,"versch":6,"leer":0,"ue":0,"namen":359,"lea":404,"raus":false,"proz":false,"schlecht":false,"nav":"Leute,Familie,Stände,Glaube"}
+SICHT hsz lesz # false # true # Dein Hof
+Leute
+Familie
+Stände
+Glaube
+Hofhaltung bescheiden
+Reichsfest möglich
+Basileios Laskaris
+Feldhauptmann
+Romanos Dukas
+Feldhauptmann
+Leon Argyros
+Statthalter
+Basileios Palaiologos
+Kanzler
+Michael Skleros
+Feldmarschall
+Manuel
+Verwandter
+Basileios Laskaris
+
+Feldhauptmann, Tagma I. Sohn eines Sta #  # 42 #  # 61 # 2
+PASS Hof mittelalter: höchstens sechs Leute, verschiedene Gesichter, nichts überlappt, keine Treuezahl  {"kl":"hsz lesz","n":6,"versch":6,"leer":0,"ue":0,"namen":359,"lea":404,"raus":false,"proz":false,"schlecht":false,"nav":"Leute,Familie,Stände,Glaube"}
+SICHT hsz lesz # false # true # Dein Hof
+Leute
+Familie
+Stände
+Glaube
+Hofhaltung bescheiden
+Reichsfest möglich
+Yu Biao
+General
+Ma Cheng
+General
+Li Zhanji
+Cishi
+Qi Zhen
+Chengxiang
+Tang Houcong
+Da Jiangjun
+Zhu Gui
+Verwandter
+Yu Biao
+
+General, Wei I. Enkel eines Seidenhändlers aus Hangzhou
+
+Belesen und grausam. Seine Berichte sind kur #  # 42 #  # 91 # 3
+PASS Hof china: höchstens sechs Leute, verschiedene Gesichter, nichts überlappt, keine Treuezahl  {"kl":"hsz lesz","n":6,"versch":6,"leer":0,"ue":0,"namen":359,"lea":404,"raus":false,"proz":false,"schlecht":false,"nav":"Leute,Familie,Stände,Glaube"}
+SICHT hsz lesz # false # true # Dein Hof
+Leute
+Familie
+Stände
+Glaube
+Hofhaltung bescheiden
+Reichsfest möglich
+Osman Sokollu
+Noyan
+Mehmed Agha
+Noyan
+Hüseyin Sokollu
+Darughachi
+Sinan Efendi
+Bitikchi
+Ahmed Pascha
+Noyan der Tumen
+Murad
+Verwandter
+Osman Sokollu
+
+Noyan, Orta I. Sohn eines Falkners bei Durazzo
+
+Vorsichtig und hoch versch #  # 42 #  # 91 # 3
+PASS Hof osmanen: höchstens sechs Leute, verschiedene Gesichter, nichts überlappt, keine Treuezahl  {"kl":"hsz lesz","n":6,"versch":6,"leer":0,"ue":0,"namen":359,"lea":404,"raus":false,"proz":false,"schlecht":false,"nav":"Leute,Familie,Stände,Glaube"}
+SICHT hsz lesz # false # true # Dein Hof
+Leute
+Familie
+Stände
+Glaube
+Hofhaltung bescheiden
+Reichsfest kostet 13.200 Gold
+Bayezid Çelebi
+Noyan
+Süleyman Bey
+Noyan
+Osman Agha
+Darughachi
+Turgut Köprülü
+Bitikchi
+Ibrahim Pascha
+Noyan der Tumen
+Hüseyin
+Verwandter
+Bayezid Çelebi
+
+Noyan, Orta I. Als Waise im Zelt deines Vaters aufgewachsen #  # 42 #  # 121 # 4
+PASS Hof napoleon: höchstens sechs Leute, verschiedene Gesichter, nichts überlappt, keine Treuezahl  {"kl":"hsz lesz","n":6,"versch":6,"leer":0,"ue":0,"namen":359,"lea":404,"raus":false,"proz":false,"schlecht":false,"nav":"Leute,Familie,Stände,Glaube"}
+PASS Vom Menschen zu Amt, Provinz, Heer, Familie; ✕ aus den Ämtern zurück zu den Leuten  {"aemter":"hsz","zurueck":"hsz lesz","off":"hsz","offok":true,"gov":"hfu gvsz","govok":true,"fam":"hfu pssz","famok":true,"gen":"karte","genok":true}
+PASS Geschichte provinz_rom: Bild, Gesicht, drei Antworten im Bild  {"n":3,"unten":758,"h":834,"kopf":true,"bild":"url(\"blob:http://localhost:8772/4d703dae"}
+PASS Geschichte streit_china: Bild, Gesicht, drei Antworten im Bild  {"n":3,"unten":737,"h":834,"kopf":true,"bild":"url(\"blob:http://localhost:8772/b2a11be3"}
+PASS Geschichte bruder_napoleon: Bild, Gesicht, drei Antworten im Bild  {"n":3,"unten":733,"h":834,"kopf":true,"bild":"url(\"blob:http://localhost:8772/56e61aef"}
+PASS Geschichte bruch_rom: Bild, Gesicht, drei Antworten im Bild  {"n":3,"unten":733,"h":834,"kopf":true,"bild":"url(\"blob:http://localhost:8772/7221e360"}
+PASS Geschichte tor_mittelalter: Bild, Gesicht, drei Antworten im Bild  {"n":3,"unten":720,"h":834,"kopf":true,"bild":"url(\"blob:http://localhost:8772/18d33a00"}
+PASS keine Fehler  []
+25/25
+ENDE 0 nach 517 s
