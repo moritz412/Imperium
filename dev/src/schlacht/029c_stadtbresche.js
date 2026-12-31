@@ -34,14 +34,14 @@ const SBR=WA&&!BU&&!WA.holz&&new URLSearchParams(location.search).get('bresche')
     B.lag=5;TRM.gitter(B,Q,nu,nv,(i,j)=>{const r=Math.max(Math.abs(i/nu*2-1),Math.abs(j/nv*2-1));return zw(.62,.95)*(r>.7?1-(r-.7)*1.25:1);});   // zum Rand dunkler, dort geht der Staub in den Boden über
     B.lag=0;
     const lege=(d,l,r,hell,heb,kipp)=>{const p=wp(q,d,l);TRM.klotz(B,p[0],p[1]+hoch(d,l)+(heb||0)+r*.2,p[2],r*zw(1.2,1.9),r*zw(.7,1.05),r*zw(.85,1.35),hell,kipp);};
-    for(let k=0;k<330;k++){const d=(zf()+zf()-1)*7.4,l=(zf()-.5)*2*(HW+1.2),weit=Math.abs(l)>HW*.62||Math.abs(d)>4.6;lege(d,l,.1+Math.pow(zf(),2)*(weit?.42:.12),zw(.72,1.15),weit?-.05:-.09);}
+    for(let k=0;k<330;k++){const d=(zf()+zf()-1)*7.4,l=(zf()-.5)*2*(HW+1.2),weit=Math.abs(l)>HW*.68;lege(d,l,.1+Math.pow(zf(),2)*(weit?.42:.12),zw(.72,1.15),weit?-.05:-.09);}
     for(let k=0;k<340;k++){const p=k%3?[(zf()+zf()-1)*7,(zf()-.5)*2*(HW+1.6)]:[(k%2?1:-1)*zw(5,GRT?6.6:9),(zf()-.5)*2*(HW+2)],w=wp(q,p[0],p[1]);TRM.klotz(B,w[0],w[1]+hoch(p[0],p[1])+.03,w[2],zw(.07,.2),zw(.05,.12),zw(.07,.18),zw(.65,1.05));}
     for(let k=0;k<34;k++){const sn=k%2?1:-1;lege((zf()-.5)*7,sn*(HW*.86+zf()*1.5),.34+zf()*.42,zw(.85,1.15),zf()*.55,.35);}   // große Quader an den Bruchkanten
     for(let k=0;k<13;k++)lege(3.2+zf()*5.6,(zf()-.5)*2*(HW+1.8),.36+zf()*.36,zw(.85,1.12),-.08,.3);   // weit hinausgerollte Blöcke
     /* Mauerbrocken: noch vermörtelte Lagen, schräg im Schutt */
-    for(let k=0;k<4;k++){const sn=k%2?1:-1,d=zw(-3.6,4.4),l=sn*zw(3.3,5),p=wp(q,d,l),y=p[1]+hoch(d,l)+.25,f=zw(0,3),c=Math.cos(f),s=Math.sin(f);for(let a=0;a<3;a++)for(let b=0;b<2;b++)TRM.klotz(B,p[0]+c*(a-1)*.55,y+b*.34+(a-1)*.13,p[2]+s*(a-1)*.55,.52,.31,.5,zw(.9,1.12),.07);}}
+    for(let k=0;k<4;k++){const sn=k%2?1:-1,d=zw(-3.6,4.4),l=sn*zw(4.3,5.4),p=wp(q,d,l),y=p[1]+hoch(d,l)+.25,f=zw(0,3),c=Math.cos(f),s=Math.sin(f);for(let a=0;a<3;a++)for(let b=0;b<2;b++)TRM.klotz(B,p[0]+c*(a-1)*.55,y+b*.34+(a-1)*.13,p[2]+s*(a-1)*.55,.52,.31,.5,zw(.9,1.12),.07);}}
   /* gebrochene Balken vom Wehrgang und vom Innengerüst, helle Bruchenden */
-  function balken(W,e){const zw=TRM.zw,q=e.q;for(let k=0;k<11;k++){const d=zw(-5.6,5.4),l=zw(-1,1)*(HW+.6),lg=zw(1.3,3.4),p=wp(q,d,l),ry=zw(0,3.14),rx=zw(-.42,.42),y=p[1]+hoch(d,l)+.16+Math.abs(Math.sin(rx))*lg*.32,st=zw(.15,.24);if(Math.abs(l)<2.6&&k%3)continue;
+  function balken(W,e){const zw=TRM.zw,q=e.q;for(let k=0;k<22;k++){const d=zw(-5.6,5.4),l=zw(-1,1)*(HW+1),lg=zw(1.3,3.4),p=wp(q,d,l),ry=zw(0,3.14),rx=zw(-.42,.42),y=p[1]+hoch(d,l)+.16+Math.abs(Math.sin(rx))*lg*.32,st=zw(.15,.24);if(Math.abs(l)<3.3+lg*.3)continue;
       TRM.kasten(W,p[0],y,p[2],st,st*zw(.8,1.1),lg,k%3?0x57422d:0x6b4f34,rx,ry,zw(-.3,.3));
       for(const s of[-1,1])for(let j=0;j<2;j++)TRM.kasten(W,p[0]+Math.sin(ry)*Math.cos(rx)*s*lg*.53,y-Math.sin(rx)*s*lg*.53,p[2]+Math.cos(ry)*Math.cos(rx)*s*lg*.53,st*.4,st*.45,zw(.2,.5),0xb89a6c,rx+zw(-.16,.16),ry+zw(-.16,.16),0);}
     for(let k=0;k<16;k++){const d=zw(-6,6),l=zw(-1,1)*HW,p=wp(q,d,l);TRM.kasten(W,p[0],p[1]+hoch(d,l)+.07,p[2],zw(.12,.24),.045,zw(.5,1.3),k%2?0x6b4f34:0x57422d,zw(-.15,.15),zw(0,3.14),zw(-.15,.15));}}

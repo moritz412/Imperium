@@ -32,8 +32,12 @@ const gangHoch=(q,x,z)=>BU?q.oben-H(x,z):WA.h;   // Höhe des Gangs über dem Ge
 function gangOrt(A,t){   // Punkt auf dem Aufgang nach t Metern -> _ga = x, z, Höhe über Gelände
   const s=Math.min(1,t/A.L),w=t>A.L?(t-A.L)/Math.max(.01,A.G-A.L):0,x=t>A.L?A.kx+(A.ox-A.kx)*w:A.fx+(A.kx-A.fx)*s,z=t>A.L?A.kz+(A.oz-A.kz)*w:A.fz+(A.kz-A.fz)*s,u=H(A.fx,A.fz),o=A.y!=null?A.y:H(A.ox,A.oz)+WA.h;
   _ga[0]=x;_ga[1]=z;_ga[2]=Math.max(0,u+(o-u)*s-H(x,z));}
+/* Burg: Nachbarabschnitte desselben Rings hängen am Eck oder durch einen Turm zusammen. Gibt den Punkt, an dem sich beide Mauerlinien treffen (auf einer Linie: die Mitte dazwischen) */
+function burgEck(a,b){if(!a||!b||!a.wehr||!b.wehr||a.ring!==b.ring||a.offen||b.offen)return null;const M=a._eck||(a._eck=new Map());if(M.has(b))return M.get(b);
+  const dx=b.x-a.x,dz=b.z-a.z,D=a.tx*b.tz-a.tz*b.tx;let P=null;if(Math.hypot(dx,dz)<34){if(Math.abs(D)<.12){if(Math.abs(dx*a.nx+dz*a.nz)<1.5)P=[(a.x+b.x)/2,(a.z+b.z)/2];}else{const t=(dx*b.tz-dz*b.tx)/D,x=a.x+a.tx*t,z=a.z+a.tz*t;if(Math.hypot(x-a.x,z-a.z)<24&&Math.hypot(x-b.x,z-b.z)<24)P=[x,z];}}
+  M.set(b,P);return P;}
 function gangOben(a,b){   // führt der Gang oben von a nach b? Höchstens drei Abschnitte, keine Bresche, niemand steht dazwischen
-  if(a===b)return true;if(BU||!a||!b||RI&&RI.zit)return false;const S=RI?RI.seg:WA.seg,d=dS(qs(b),qs(a)),n=Math.round(Math.abs(d)/S),r=d<0?-1:1;if(n>3)return false;
+  if(a===b)return true;if(BU)return!!burgEck(a,b);if(!a||!b||RI&&RI.zit)return false;const S=RI?RI.seg:WA.seg,d=dS(qs(b),qs(a)),n=Math.round(Math.abs(d)/S),r=d<0?-1:1;if(n>3)return false;
   for(let k=1;k<n;k++){const p=WA.L.find(p=>Math.abs(dS(qs(p),qs(a)+r*k*S))<1);if(!p||p.bas||p.k&&p.offen||U.some(v=>v.wehr===p&&!gone(v)))return false;}return true;}
 const gangSeg=q=>q.k?q:WA.L.filter(p=>p.k&&!p.bas&&!p.offen).sort((a,b)=>Math.abs(dS(qs(a),qs(q)))-Math.abs(dS(qs(b),qs(q))))[0]||null;   // über dem Tor gibt es keinen Aufgang: der nächste zählt
 function gangBleibt(u,q){if(!u.wehr)return false;if(u.wehr===q)return true;const m=u.gOb;if(m&&m.a===q&&m.b===u.wehr&&schlachtZ-m.t<.5)return m.ok;const ok=gangOben(q,u.wehr);u.gOb={a:q,b:u.wehr,t:schlachtZ,ok};return ok;}
@@ -42,6 +46,7 @@ function gangSetzen(id,q){if(!ENGE_AN)return;sGa[id]=q?GA_OBEN:0;sGq[id]=q?WA.L.
 function gangZiel(u,i){   // nach slotPos: Umweg über den Aufgang -> _tx,_tz
   if(!ENGE_AN)return;let a=sGa[i];if(!a){if(!u.wehr)return;a=sGa[i]=GA_UNTEN;}
   if(a===GA_UNTEN){if(!u.wehr)return;const A=aufgang(u.wehr);_tx=A.fx;_tz=A.fz;return;}
+  if(a===GA_OBEN&&BU&&u.wehr&&u.wehr!==WA.L[sGq[i]]&&gangBleibt(u,WA.L[sGq[i]])){const P=burgEck(WA.L[sGq[i]],u.wehr);_tx=P[0];_tz=P[1];return;}   // erst ans Eck
   if(a===GA_OBEN&&!gangBleibt(u,WA.L[sGq[i]])){const s=gangSeg(WA.L[sGq[i]]);if(s){const A=aufgang(s);_tx=A.ox;_tz=A.oz;}}}
 function gangSchritt(u,i,st,dt){   // Höhe und Weg auf Treppe und Gang. true = Mauer und Häuser gelten für ihn nicht
   let a=sGa[i];if(!a){if(sWY[i])sWY[i]=sWY[i]<.02?0:sWY[i]*Math.max(0,1-dt*5);return false;}
@@ -53,7 +58,8 @@ function gangSchritt(u,i,st,dt){   // Höhe und Weg auf Treppe und Gang. true = 
     if(!gangBleibt(u,q)||st===S_FLIEH){const s=gangSeg(q);if(!s){sGa[i]=0;return false;}const A=aufgang(s),dx=A.ox-sX[i],dz=A.oz-sZ[i],d=Math.hypot(dx,dz);
       if(st===S_FLIEH&&d>.1){const v=Math.min(3.2*dt,d);sX[i]+=dx/d*v-sVX[i]*dt;sZ[i]+=dz/d*v-sVZ[i]*dt;}
       if(d<1.6&&!(A.frei>spielzeit&&A.frei<spielzeit+3)){A.frei=spielzeit+(st===S_FLIEH?.25:A.leiter?.62:.42);sGa[i]=GA_AB;sGq[i]=WA.L.indexOf(s);sGt[i]=A.G;return true;}}
-    if(BU){BU.lok(q,sX[i],sZ[i]);const d=Math.max(-q.hb+.55,Math.min(q.hb+.45,BU.bd)),m=q.lg/2,l=Math.max(-m,Math.min(m,BU.bl));if(d!==BU.bd||l!==BU.bl){sX[i]=qx(q,d,l);sZ[i]=qz(q,d,l);}}
+    if(BU&&u.wehr&&u.wehr!==q&&gangBleibt(u,q)){const P=burgEck(q,u.wehr);if(Math.hypot(P[0]-sX[i],P[1]-sZ[i])<1.4){q=u.wehr;sGq[i]=WA.L.indexOf(q);}}   // am Eck: ab hier gilt der neue Abschnitt
+    else if(BU){BU.lok(q,sX[i],sZ[i]);const d=Math.max(-q.hb+.55,Math.min(q.hb+.45,BU.bd)),m=q.lg/2,l=Math.abs(BU.bl)>m+1?BU.bl:Math.max(-m,Math.min(m,BU.bl));if(d!==BU.bd||l!==BU.bl){sX[i]=qx(q,d,l);sZ[i]=qz(q,d,l);}}
     else{const d=wandD(sZ[i],sX[i]),e=d<(WA.holz?-.05:-.55)?(WA.holz?-.05:-.55):d>1.35?1.35:null;if(e!=null){if(RI){RI.pos(_wgs,e);sX[i]=_wgx;sZ[i]=_wgz;}else sZ[i]=wandZ(e);}if(u.wehr!==q){const p=wandAbschnitt(sX[i],sZ[i]);if(p!==q)sGq[i]=WA.L.indexOf(p);}}
     sWY[i]=gangHoch(q,sX[i],sZ[i]);return true;}
   /* auf der Treppe: er folgt dem Aufgang, nicht den Kräften des Gedränges */
