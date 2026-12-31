@@ -1,0 +1,1 @@
+[{"n": "sonde", "c": "node -r ./cloud.js zz_ausfall_sonde.js"}]
