@@ -1,0 +1,15 @@
+d9d283c v528: Uebergabe, doppelter Ring, Scheinflucht, Bautrupps, Erobern nach Epochen
+imperium.html gebaut 8.54 MB 228 Teile
+proto/schlacht_spiel.html gebaut 2.09 MB 79 Teile
+MESSUNG Schutz (Verlust in % von 40 Mann, je 8 Saaten; setz = Gefallene Schützen in 12 s [ohne, mit] Setzschilde) {"hoehe":{"setz":[48,22],"ohne":50,"ohneZeit":98,"mit":17.2,"mitZeit":94.3,"kahl":69.1,"kahlZeit":98,"schirmOhne":17.8,"schirmOhneZeit":39.5,"schirmMit":8.1,"schirmMitZeit":38.8,"ram":42.8,"ramZeit":125.8,"kiOhne":42.2,"kiOhneZeit":97.5,"kiMit":19.1,"kiMitZeit":95},"ring":{"setz":[54,21],"ohne":46.9,"ohneZeit":101.8,"mit":20.6,"mitZeit":98.3,"kahl":69.4,"kahlZeit":101.8,"schirmOhne":16.3,"schirmOhneZeit":39,"schirmMit":8.1,"schirmMitZeit":38,"ram":32.8,"ramZeit":125.3,"kiOhne":43.8,"kiOhneZeit":101,"kiMit":22.2,"kiMitZeit":98.8},"castello":{"setz":[38,14],"ohne":10.6,"ohneZeit":90.3,"mit":13.4,"mitZeit":91.8,"kahl":30.3,"kahlZeit":93.5,"schirmOhne":30.3,"schirmOhneZeit":46.8,"schirmMit":29.1,"schirmMitZeit":46.5,"ram":32.2,"ramZeit":131.5,"kiOhne":32.5,"kiOhneZeit":95,"kiMit":12.8,"kiMitZeit":91.8}}
+PASS Setzschilde senken die Verluste der Schützen  [[48,22],[54,21],[38,14]]
+PASS Schirme senken die Verluste beim Füllen  [107.5,168.8]
+PASS Deckungsfeuer senkt die Verluste beim Füllen  [51.199999999999996,107.5]
+PASS hoehe: mit Führung der Burg kostet Füllen samt Anmarsch ohne Deckungsfeuer 28 bis 52 % (Richtwert 30 bis 45)  42.2
+PASS hoehe: Deckungsfeuer senkt das spürbar, schützt aber nicht ganz (Ziel 12 bis 20 %)  [19.1,42.2]
+PASS ring: mit Führung der Burg kostet Füllen samt Anmarsch ohne Deckungsfeuer 28 bis 52 % (Richtwert 30 bis 45)  43.8
+PASS ring: Deckungsfeuer senkt das spürbar, schützt aber nicht ganz (Ziel 12 bis 20 %)  [22.2,43.8]
+PASS castello: mit Führung der Burg kostet Füllen samt Anmarsch ohne Deckungsfeuer 28 bis 52 % (Richtwert 30 bis 45)  32.5
+PASS castello: Deckungsfeuer senkt das spürbar, schützt aber nicht ganz (Ziel 12 bis 20 %)  [12.8,32.5]
+PASS Keine Seitenfehler  []
+ENDE 0 nach 144 s

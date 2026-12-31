@@ -1,0 +1,14 @@
+PASS Antike Rom Stufe 1 bresche: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[40.5,56.5,67],"an":[93.5,110.5,118],"weg":62,"steht":0,"inWand":0,"inein":0,"br":[10,10,10],"markt":[0,60]}
+PASS Antike Rom Stufe 1 tor: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[20,30.5,40.5],"an":[46.5,58.5,67.5],"weg":52,"steht":0,"inWand":0,"inein":0,"br":[10,10,10],"markt":[0,60]}
+PASS Mittelalter Stufe 2 bresche: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[30,45.5,52.5],"an":[117,142.5,148],"weg":65,"steht":0,"inWand":0,"inein":0,"br":[10,10,10],"markt":[0,66]}
+PASS Mittelalter Stufe 2 tor: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[20,31,41.5],"an":[53,67,75],"weg":58,"steht":0,"inWand":0,"inein":0,"br":[10,10,10],"markt":[0,66]}
+PASS Mittelalter Stufe 3 bresche: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[32.5,50.5,54.5],"an":[147,157,161.5],"weg":67,"steht":0,"inWand":0,"inein":0,"br":[10,10,10],"markt":[0,67]}
+PASS Mittelalter Stufe 3 tor: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[20.5,31,41.5],"an":[54.5,66.5,76],"weg":59,"steht":0,"inWand":0,"inein":0,"br":[10,10,10],"markt":[0,67]}
+PASS Antike Rom Stufe 1: Bresche in drei Stufen, begehbar, in der Mitte Füße auf dem Schutt, danach heil  {"wo":[[2.5,-7.2,-2612.68],[2.8,-7.4,-2612.69],[2.1,-7.4,-2612.7],[3.1,-7.3,-2612.67],[2.9,-6.6,-2612.61],[2.6,-7,-2612.65]],"st":[[1,12857],[2,15040],[3,21970]],"fuss":{"N":1773,"tief":178,"hoch":134,"NM":762,"mitte":8,"hoechst":1.5},"drin":true,"heil":0}
+PASS Mittelalter Stufe 2: Bresche in drei Stufen, begehbar, in der Mitte Füße auf dem Schutt, danach heil  {"wo":[],"st":[[1,7232],[2,9976],[3,17191]],"fuss":{"N":1681,"tief":152,"hoch":85,"NM":921,"mitte":0,"hoechst":1.5},"drin":true,"heil":0}
+PASS Mittelalter Stufe 3: Bresche in drei Stufen, begehbar, in der Mitte Füße auf dem Schutt, danach heil  {"wo":[[2.8,-3.9,0.57]],"st":[[1,7841],[2,10275],[3,17897]],"fuss":{"N":1821,"tief":121,"hoch":61,"NM":1004,"mitte":1,"hoechst":1.5},"drin":true,"heil":0}
+PASS China Mittelalter Stufe 2: Bresche in drei Stufen, begehbar, in der Mitte Füße auf dem Schutt, danach heil  {"wo":[[2.8,-3.7,0.49]],"st":[[1,12985],[2,15115],[3,22048]],"fuss":{"N":1985,"tief":170,"hoch":359,"NM":680,"mitte":1,"hoechst":1.5},"drin":true,"heil":0}
+PASS Neuzeit: Bresche in drei Stufen, begehbar, in der Mitte Füße auf dem Schutt, danach heil  {"wo":[[2.1,-7.5,-0.71],[2.6,-7.1,-0.45],[1.9,-7.3,-0.58],[2.2,-7.1,-0.5],[1.6,-7.3,-0.49],[2.5,-7.5,-0.73]],"st":[[1,8945],[2,9172],[3,18740]],"fuss":{"N":3085,"tief":186,"hoch":1371,"NM":688,"mitte":22,"hoechst":1.5},"drin":true,"heil":0}
+FEHLER []
+11/11
+ENDE 0 nach 996 s

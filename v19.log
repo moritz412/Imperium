@@ -1,0 +1,14 @@
+ dev/src/schlacht/015_4_kampfregeln.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+imperium.html gebaut 8.57 MB 230 Teile
+proto/schlacht_spiel.html gebaut 2.12 MB 81 Teile
+SCHLACHT {"art":"hoehe","saat":9,"sieg":true,"t":1043,"ph":"ende","hof":2,"von":3,"Th":{"1":152,"2":430,"s1":[354,134],"s2":[263,66]},"fin":"sturm","bad":0,"n":168444,"n_":[378,225],"g_":[125,173],"offen":[true,true,true],"leiter":[false,false,false],"sek":27}
+SCHLACHT {"art":"hoehe","saat":10,"sieg":true,"t":917,"ph":"ende","hof":2,"von":3,"Th":{"1":134,"2":552,"s1":[352,135],"s2":[225,32]},"fin":"sturm","bad":0,"n":157145,"n_":[378,225],"g_":[134,151],"offen":[true,true,true],"leiter":[false,false,false],"sek":24}
+SCHLACHT {"art":"hoehe","saat":11,"sieg":false,"t":480,"ph":"ende","hof":2,"von":3,"Th":{"1":154,"2":326,"s1":[342,126],"s2":[326,67]},"fin":null,"bad":0,"n":109472,"n_":[378,225],"g_":[49,134],"offen":[true,true,false],"leiter":[false,false,false],"sek":18}
+SCHLACHT {"art":"hoehe","saat":12,"sieg":true,"t":812,"ph":"ende","hof":2,"von":3,"Th":{"1":136,"2":436,"s1":[348,138],"s2":[243,32]},"fin":"sturm","bad":0,"n":143181,"n_":[378,225],"g_":[131,144],"offen":[true,true,true],"leiter":[false,false,false],"sek":21}
+SCHLACHT {"art":"hoehe","saat":13,"sieg":false,"t":938,"ph":"ende","hof":2,"von":3,"Th":{"1":154,"2":510,"s1":[350,127],"s2":[231,70]},"fin":null,"bad":0,"n":165766,"n_":[378,225],"g_":[79,138],"offen":[true,true,true],"leiter":[false,false,false],"sek":25}
+SCHLACHT {"art":"hoehe","saat":14,"sieg":false,"t":937,"ph":"ende","hof":2,"von":3,"Th":{"1":136,"2":506,"s1":[356,141],"s2":[256,69]},"fin":null,"bad":0,"n":174276,"n_":[378,225],"g_":[95,157],"offen":[true,true,true],"leiter":[false,false,false],"sek":26}
+SCHLACHT {"art":"hoehe","saat":15,"sieg":true,"t":964,"ph":"ende","hof":2,"von":3,"Th":{"1":150,"2":486,"s1":[351,134],"s2":[232,59]},"fin":"sturm","bad":0,"n":161072,"n_":[378,225],"g_":[134,161],"offen":[true,true,true],"leiter":[false,false,false],"sek":24}
+SCHLACHT {"art":"hoehe","saat":16,"sieg":false,"t":357,"ph":"ende","hof":1,"von":3,"Th":{"1":132,"s1":[354,112]},"fin":null,"bad":0,"n":86249,"n_":[378,225],"g_":[24,114],"offen":[true,false,false],"leiter":[false,false,false],"sek":15}
+MESS {"art":"hoehe","stufe":2,"n":8,"siege":4,"anteil":50,"median":927,"von":357,"bis":1043,"haengt":0,"inMauer":0,"fehler":[]}
+ENDE 0 nach 313 s
