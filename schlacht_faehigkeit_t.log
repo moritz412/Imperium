@@ -1,0 +1,44 @@
+0:A1_hastatus:schildkroete+salve | 1:A1_hastatus:schildkroete+salve | 2:A1_hastatus:schildkroete+salve | 3:A1_hastatus:schildkroete+salve | 4:A1_triarius:schildwall | 5:A1_triarius:schildwall | 6:A1_veles: | 7:A1_eques:keil | 8:A1_eques:keil | 9:A7_phalangit:schildwall | 10:A7_phalangit:schildwall | 11:A7_hoplit:schildwall | 12:A7_hoplit:schildwall | 13:A7_hellenistisch: | 14:A7_toxotes:feuerpfeil | 15:A7_hetairos:keil | 16:A6_reiter:keil | 17:A1_eques:keil | 18:A7_hetairos:keil
+OK   Hastati: Schildkröte + Wurfsalve  schildkroete+salve
+OK   Equites: Keil  keil
+OK   Hopliten/Phalanx: Schildwall  schildwall/schildwall
+OK   Velites: keine; Bogenschützen: höchstens Feuerpfeile (28.12.)  [][feuerpfeil]
+OK   Schildkröte einschalten
+BESCHUSS ohne Schildkröte {"verlust":34.6,"tote":0,"treffer":44,"abgewehrt":85,"geschosse":296} | mit {"verlust":7,"tote":0,"treffer":40,"abgewehrt":100,"geschosse":282}
+OK   Schildkröte mindert Beschussverlust (Leben) deutlich  ohne 34.6, mit 7 Lebenspunkte in 60 s
+TEMPO ohne {"v":1.05,"z":2,"fk":1} mit {"v":0.42,"z":1,"fk":0.62}
+OK   Schildkröte: Tempo etwa ×0,4 und enger Verband  0.42 gegen 1.05 m/s
+OK   keil einschalten
+OK   keil einschalten
+OK   keil einschalten
+OK   keil einschalten
+OK   keil einschalten
+OK   keil einschalten
+KEIL ohne {"stoesse":120,"abgewehrt":0,"zielVerlust":90.1} | mit {"stoesse":80,"abgewehrt":0,"zielVerlust":110.9}
+OK   Keil: Ansturm wuchtiger (Verlust des Ziels je Stoß höher)  je Stoß 0.75 -> 1.39
+OK   schildwall einschalten
+OK   schildwall einschalten
+OK   schildwall einschalten
+OK   schildwall einschalten
+OK   schildwall einschalten
+OK   schildwall einschalten
+SCHILDWALL ohne {"stoesse":82,"abgewehrt":64,"zielVerlust":6.8} | mit {"stoesse":82,"abgewehrt":78,"zielVerlust":1.4}
+OK   Phalanx/Schildwall: Reiteransturm von vorn bringt fast nichts (Verlust je Stoß unter 0,3)  je Stoß 0.08 -> 0.02; abgewehrt 64 -> 78
+OK   Schildwall: kann nicht laufen (Tempo höchstens Gehtempo)  (Befehl „laufen“ bleibt ohne Wirkung) höchstes Tempo 0.89, Gehen 1.04 m/s
+SALVE {"wahlVorher":"salve","speere1":40,"speere2":40,"mann":40}
+OK   Wurfsalve: Standardwahl bei Feind in Wurfweite
+OK   Wurfsalve: feuert (bis auf Gefallene/Unruhige) einmal je Mann  40 Speere bei 40 Mann
+OK   Wurfsalve: zweite Salve nicht möglich, keine weiteren Würfe  nach 26 s 0 weitere
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.evaluate: TypeError: L is not iterable
+    at Object.waehle (http://localhost:8772/dev/proto/schlacht_spiel.html?g=niedrig:15313:267)
+    at eval (eval at evaluate (:290:30), <anonymous>:1:58)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /home/runner/work/Imperium/Imperium/dev/tests/schlacht_faehigkeit_t.js:126:11
+
+Node.js v22.23.5
+ENDE 1 nach 137 s
