@@ -9,7 +9,7 @@ const hofNeu=()=>lstAn()&&!SZ_ALT;
 const HOF_KULT=()=>{const k=hofPortraitKey('x');return k?k.replace('hof_x_',''):'rom';};
 function hofKopfPool(){const e=clamp(ep(),0,4),c=bildCul(S.player),eu=KOPF_EU.has(c),P=[];
   if(!eu)for(const z of['x1','m1','n1'])P.push('vm_'+c+'_'+z);
-  if(eu){if(e>=2)P.push('vm_'+c+'_'+(e>=3?'n1':'m1'));P.push(`gp_e${e}_0`,`gp_e${e}_1`);}
+  const sk=spaetKoepfe(S.player,e);if(sk)P.push(...sk);else if(eu){if(e>=2)P.push('vm_'+c+'_'+(e>=3?'n1':'m1'));P.push(`gp_e${e}_0`,`gp_e${e}_1`);}
   P.push('hof_statthalter_'+HOF_KULT(),'hof_berater_'+HOF_KULT());
   return P.filter(n=>n.startsWith('gp_')||PKOF[n]);}
 const hofBildUrl=n=>pkUrl(n)||(PKOF[n]?kopfWart(n):`img/${n}.webp`);

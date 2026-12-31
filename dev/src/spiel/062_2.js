@@ -317,7 +317,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.clos
 const EP_FOCUS=[
   {n:'Bürgerkrieg',img:'hist_rubikon',t:'ehrgeizige Feldherren und Bürgerkrieg',amb:1.5,putsch:1.3,dang:5,
     d:()=>'Siegreiche Feldherren werden schneller ehrgeizig und greifen eher nach der Macht. Geschenke, Landgüter, Triumphzüge und die Nähe zur Hauptstadt halten sie treu.'},
-  {n:'Völker in Bewegung',img:'ev_wanderzug',t:'wandernde Völker, Föderaten und Invasionen',vm:1.3,mig:1.35,inv:1.15,
+  {n:'Völker in Bewegung',img:'ev_wanderzug',t:'wandernde Völker, unruhige Föderaten und Invasionen',vm:1.3,mig:1.35,inv:1.15,
     d:()=>'Die Völker in deinem Reich reagieren stärker auf Gunst und Kränkung. Wanderzüge bitten öfter um Land, als Föderaten oder Grenzmark. Heerzüge fallen größer ein.'},
   {n:'Krone und Lehen',img:'ev_thron',t:'Thronstreit, untreue Lehnsleute und Gegenkönige',gov:1.35,govT:3,thr:1.4,
     d:()=>'Statthalter fallen eher ab, und nach einem Thronwechsel steht öfter ein Gegenkönig auf. Statthalter aus der Familie und abgekaufte Ansprüche schützen die Krone.'},
