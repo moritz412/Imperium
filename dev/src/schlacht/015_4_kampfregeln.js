@@ -765,7 +765,7 @@ function kampfTick(dt){
     }else if(!u.engaged){if(u.kaT>0)u.kaT=Math.max(0,u.kaT-dt*1.5);u.morale=Math.min(u.def.mor,u.morale+(u.beschuss>0&&!WA?.3:1.2)*dt/ZK);}   // unter Beschuss fasst sich kaum jemand
     if(u.engaged&&u.foeU>=0)u.morale-=rolleMut(u,U[u.foeU],dt);
     if(u.druck)u.morale-=u.druck*dt;   // nur für Tests: gleichmäßiger Moralverlust je Sekunde
-    const mH=mutHoch(u),mL=FWK?FWK.mut(u):1;if(u.aura>0||u.zaeh<1||mH>1||mL<1){const d=u.morale-u.m0;if(d<0)u.morale=u.m0+d*(1-.35*u.aura)*u.zaeh*mH*mL;   // Aura: Moralverlust ×0,65 (bei Stärke 1), Erholung schneller
+    const mH=mutHoch(u),mL=FWK?FWK.mut(u):1,zR=rolleZaeh(u);if(u.aura>0||u.zaeh<1||mH>1||mL<1||zR!==1){const d=u.morale-u.m0;if(d<0)u.morale=u.m0+d*(1-.35*u.aura)*u.zaeh*mH*mL*zR;   // Aura: Moralverlust ×0,65 (bei Stärke 1), Erholung schneller
       if(!u.engaged)u.morale=Math.min(u.def.mor,u.morale+.9*u.aura*dt/ZK);}
     if(u.festT>0){u.festT-=dt;if(u.morale<FLIEH_MORAL+2)u.morale=FLIEH_MORAL+2;}   // frisch gesammelt: kurz standfest
     if(u.anfT>0){u.anfT-=dt;if(u.anfT<0)u.anfT=0;}   // Anfeuern: Angriff ×1,2 (in reaktion), solange anfT läuft

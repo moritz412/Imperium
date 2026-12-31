@@ -5,7 +5,9 @@
    ==================================================================================================== */
 const ROLLE={art:{reiter:8,fuss:2.5,weit:18,flucht:.3},   // Mutverlust je Sekunde der Kanoniere ohne Deckung im Nahkampf; Deckung: eigenes Fußvolk so nah (m); flucht: so wenig steckt ihre Flucht die Nachbarn an
   schuetz:{reiter:5},speer:{schwert:.7,hieb:1.35,stich:.8,flanke:.35},ross:{hieb:1.1,mut:1.2,stoss:.8,schuetz:.8},
-  reiter:{hieb:1,mut:5},ele:{speer:6,schwert:3,treffer:2},fern:{mut:.4}};
+  reiter:{hieb:1,mut:5},ele:{speer:6,schwert:3,treffer:2},fern:{mut:[0,1,1,.3,0]},
+  zaeh:[.96,.84,.89,.89,1]};   // Mutverlust je Epoche im Feld: gleicht aus, dass Rollen schneller brechen (Dauer und Tote der Schlacht wie zuvor)
+const rolleZaeh=u=>WA||u.art?1:ROLLE.zaeh[u.ein.epoche|0];
 /* 0 = leichte Reiter, 1 = schwere (aus der Kampagnenstärke der Reiterart) */
 const rossWucht=u=>{if(u.wucht==null){const V=u.ein.variante&&KAMP.VARIANTS[u.ein.variante];u.wucht=Math.max(0,Math.min(1,((V&&V.m.str||1)-.9)/.45));}return u.wucht;};
 const reiter=u=>u.def.reit&&!u.ele&&!u.wagen;
@@ -51,5 +53,18 @@ function rolleStoss(a,d,w,vorn){
 function rolleFern(F,d){
   if(WA||F.typ==='kanone'||F.typ==='brocken')return 0;
   if(d.ele)return ROLLE.ele.treffer;
-  const e=d.ein.epoche|0;return e>0&&e<4&&schwertT(d)&&d.fa!=='schildwall'&&d.fa!=='schildkroete'?ROLLE.fern.mut:0;
+  return schwertT(d)&&d.fa!=='schildwall'&&d.fa!=='schildkroete'?ROLLE.fern.mut[d.ein.epoche|0]:0;
+}
+/* Für das Truppenfenster (i): [stark gegen, schwach gegen] in wenigen Worten, aus der gemessenen Matrix (dev/docs/rollen.md) */
+function rolleText(u){
+  const K=u.def,nz=(u.ein.epoche|0)>=4;
+  if(u.art)return['Fußvolk auf Abstand','Reiter und Nahkampf, wenn kein Fußvolk sie deckt'];
+  if(u.ele)return['Reiter und Schwertfußvolk','Speere und Wurfspeere'];
+  if(u.wagen)return null;
+  if(K.reit)return rossWucht(u)>=.5?['Schützen, Geschütze, leichte Reiter, jede Flanke',nz?'Karree und Bajonett von vorn':'Speere, Piken und geschlossenes Fußvolk von vorn']
+    :['Geschütze und '+(nz?'Flanken':'Schützen'),nz?'schwere Reiter, stehende Linien':'Speere und schwere Reiter'];
+  if(nz)return u.fern||u.muske?(K.speer?['Reiter von vorn und im Karree','Geschütze, Reiter in der Flanke']:['im Feuer und Sturm, je nach Truppe','Reiter in der Flanke, Geschütze']):null;
+  if(K.speer)return['Reiter von vorn','Schwertkämpfer, Angriffe in Flanke und Rücken'];
+  if(u.fern)return['Schwertfußvolk auf Abstand, Elefanten','Reiter im offenen Feld'];
+  return['Speere und Geschütze im Nahkampf',(u.ein.epoche|0)===0?'Fernkämpfer, schwere Reiter in der Flanke':'Pfeile im Freien, schwere Reiter in der Flanke'];
 }
