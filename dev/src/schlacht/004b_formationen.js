@@ -114,7 +114,7 @@ function formStoss(a,d){
   if(a.fa==='keil'){
     if(d.reit)return;
     if(d.tief<=3){d.morale-=FORM_STOSS.duenn;d.lochT=Math.max(d.lochT||0,7*ZK);d.lochS=2;}else if(d.tief>=5)a.morale-=FORM_STOSS.tief;else return;
-  }else if(a.fo==='haie'&&(d.reit&&d.fo!=='haie'||formLose(d)||d.fern))d.morale-=FORM_STOSS.haie;else return;
+  }else if(a.fo==='haie'&&(d.reit&&d.fo!=='haie'&&d.fo!=='attacke'||formLose(d)||d.fern))d.morale-=FORM_STOSS.haie;else return;   // tief gestaffelte Reiter mit Pistolen lösten die dünne Ritterlinie im 16. Jh. ab, sie erschrecken vor ihr nicht
   a.stossT=schlachtZ+FORM_STOSS.pause*ZK;
 }
 /* erster Flankentreffer auf eine Phalanx: ein kurzer Hinweis (im Hauptspiel abschaltbar wie alle Hinweise) */

@@ -195,8 +195,8 @@ const ABGLEICH_MA=[[/^(sizilien|nordleute)/,.9],[/^frankreich/,.95],[/^bulgar/,1
 function abgleichMa(e){const s=String(e.stamm||e.volk||'');for(const[r,k]of ABGLEICH_MA)if(r.test(s))return k;return 1;}
 /* Frühe Neuzeit: Musketiere kommen wegen verdeckter Sicht selten zum Schuss, alte Bogenschützen schießen im Bogen über alle hinweg. Das neue Heer schlug das gleich teure alte nur in 3 % der Schlachten.
    mut: wer ohne Feuerwaffen in die neue Zeit geht, traut sich weniger zu · bogen: Pfeile gegen Brustpanzer · moral, nachl: Musketen erschüttern, Drill lädt schneller
-   alt: Nahkampfwerte alter Ausrüstung · reiter: Pistolenreiter tragen Brustpanzer statt Schild und verloren sonst 15 von 16 Duellen gegen alte Ritter. Messung: dev/docs/befund_epoche3.md */
-const NZ_WERT={mut:5,bogen:.4,moral:2.2,nachl:.7,alt:.95,reiter:1.15};
+   alt: Nahkampfwerte alter Ausrüstung · reiter: Nahkampf der Pistolenreiter Messung: dev/docs/befund_epoche3.md */
+const NZ_WERT={mut:5,bogen:.35,moral:2.2,nachl:.7,alt:.95,reiter:1};
 const ABGLEICH_NZ=[[/^osman/,.85],[/^frankreich/,.95],[/^habsburg/,.94]];
 function abgleichNz(e){const s=String(e.stamm||e.volk||'');for(const[r,k]of ABGLEICH_NZ)if(r.test(s))return k;return 1;}
 function schlachtEinheit(e){
