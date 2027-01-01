@@ -463,6 +463,9 @@ return{beispiel,ausViertel,gelaende,opt,JAHR};})();
 /* Schlachtkern: eine Fassung für die Testseite (dev/proto/schlacht_spiel.html) und das Hauptspiel (imperium.html, Abschnitt ESCH-KERN).
    Aufruf schlachtKern(OPT): OPT.root Wurzelelement (#esch) · OPT.renderer/OPT.canvas gemeinsamer Renderer (sonst eigener) · OPT.extern Hauptschleife von außen (api.schleife)
    · OPT.assets/img Pfade · OPT.onEnde(ergebnis) Hauptspiel-Modus · OPT.bdiff Schwierigkeit 0..3 (fehlt: alte Testwerte) · OPT.limit/zeitSieg Zeitgrenze (bei ruhigem Tempo länger) · OPT.tempo 'ruhig'|'zuegig' · OPT.punkt Eroberungspunkt {seite:Verteidiger,x,z,r,zeit} · OPT.farben Wappenfarben · OPT.ton Lautstärke aus dem Spiel */
+/* Für geteilte Uniformen: bewusst außerhalb der Schlacht. Übersetzt die Karte während einer Schlacht ein Material, behält sie diese Werte –
+   eine Funktion aus der Schlacht hielte dann die ganze beendete Schlacht im Speicher (rund 80 MB). */
+function selbstKlon(){return this;}
 function schlachtKern(OPT){
 'use strict';
 OPT=OPT||{};
@@ -658,8 +661,12 @@ function abgleichMa(e){const s=String(e.stamm||e.volk||'');for(const[r,k]of ABGL
    mut: wer ohne Feuerwaffen in die neue Zeit geht, traut sich weniger zu · bogen, pmut: Pfeile gegen Brustpanzer, Schaden und Schrecken (der Schrecken war der stärkste Hebel) · moral, nachl: Musketen erschüttern, Drill lädt schneller
    alt: Nahkampfwerte alter Ausrüstung Messung: dev/docs/befund_epoche3.md */
 const NZ_WERT={mut:5,bogen:.4,pmut:.5,moral:2.2,nachl:.7,alt:.95};
-const ABGLEICH_NZ=[[/^osman/,.79],[/^(rom|westrom)$/,1.06],[/^(rhomaeer|byzanz|ostrom)/,1.05],[/^frankreich/,.95],[/^kastil/,.97]];
+const ABGLEICH_NZ=[[/^osman/,.79],[/^(rom|westrom)$/,1.06],[/^(rhomaeer|byzanz|ostrom)/,1.08],[/^frankreich/,.94],[/^venedig/,1.06],[/^kastil/,.97]];
 function abgleichNz(e){const s=String(e.stamm||e.volk||'');for(const[r,k]of ABGLEICH_NZ)if(r.test(s))return k;return 1;}
+/* Napoleonische Zeit (01.01.2027), behutsam: alt = Truppen mit Ausrüstung der Frühen Neuzeit etwas zäher (vorher verlor das gleich teure alte Heer 88 bis 100 %), dazu ein Faktor je Volk. Messung: dev/docs/befund_epoche4.md */
+const NAP_WERT={alt:1.1,mut:4,feuer:.6};
+const ABGLEICH_NAP=[[/^(oesterreich|habsburg)/,.83],[/^preuss/,.91],[/^(frankreich|frankrep)/,.95],[/^(grossbrit|england)/,.94],[/^russland/,.96],[/^italien/,1.04]];
+function abgleichNap(e){const s=String(e.stamm||e.volk||'');for(const[r,k]of ABGLEICH_NAP)if(r.test(s))return k;return 1;}
 function schlachtEinheit(e){
   const D=KAMP;if(!D)throw new Error('Kampagnendaten nicht geladen');
   const ep=e.epoche|0,ue=e.ausruestungEpoche==null?ep:Math.min(ep,e.ausruestungEpoche|0);
@@ -722,10 +729,11 @@ function schlachtEinheit(e){
   if(pak==='M1_franke')werte.ans*=1.35;else if(pak==='M1_krieger')werte.ans*=1.15;   // stürmischer Anlauf der Stammeskrieger
   if(ep===1&&ue===0)werte.mor-=3;else if(ep===2&&ue===1)werte.mor-=e.kultur==='griechisch'?2:0;   // 31.12.: wer die alte Ausrüstung trägt, traut sich in der neuen Zeit weniger zu
   if(ue<ep&&werte.fern)werte.fern.schaden*=D.EPOCH_STR[ue]/D.EPOCH_STR[ep];   // 31.12.: alte Fernwaffen trafen wie neue, nur Nahkampfwerte sanken
+  if(ep===4&&ue===3&&!art){werte.mor+=NAP_WERT.mut;werte.atk*=NAP_WERT.alt;werte.def*=NAP_WERT.alt;}
   if(ep===3&&!art){const F=werte.fern;   // Frühe Neuzeit (01.01.): siehe NZ_WERT
     if(ue<3){werte.mor-=NZ_WERT.mut;werte.atk*=NZ_WERT.alt;werte.def*=NZ_WERT.alt;if(F)werte.fern=Object.assign({},F,{schaden:F.schaden*NZ_WERT.bogen,moral:F.moral*NZ_WERT.pmut,zermuerbt:NZ_WERT.pmut});}
     else if(rolle==='missile'&&F&&F.typ==='kugel')werte.fern=Object.assign({},F,{moral:F.moral*NZ_WERT.moral,nachl:F.nachl.map(t=>t*NZ_WERT.nachl)});}
-  {const k=(ep===1&&ue===1&&!ABGLEICH[e.variante]&&abgleichSpaet(e))||(ABGLEICH[e.variante]||ABGLEICH[pak]||1)*(ep===2&&ue===2?abgleichMa(e):ep===2&&ue===1&&e.kultur==='griechisch'?.95:ep===3&&ue===3?abgleichNz(e):1);if(k!==1){werte.atk*=k;werte.def*=k;werte.mor*=e.variante==='voltig'?k:1+(k-1)*.5;if(fern&&werte.fern)werte.fern.schaden*=k;werte.hp*=ABGLEICH_LEBEN[e.variante]||ABGLEICH_LEBEN[pak]||1;}}
+  {const k=(ep===1&&ue===1&&!ABGLEICH[e.variante]&&abgleichSpaet(e))||(ABGLEICH[e.variante]||ABGLEICH[pak]||1)*(ep===2&&ue===2?abgleichMa(e):ep===2&&ue===1&&e.kultur==='griechisch'?.95:ep===3&&ue===3?abgleichNz(e):ep===4&&ue===4?abgleichNap(e):1);if(k!==1){werte.atk*=k;werte.def*=k;werte.mor*=e.variante==='voltig'?k:1+(k-1)*.5;if(fern&&werte.fern)werte.fern.schaden*=k;werte.hp*=ABGLEICH_LEBEN[e.variante]||ABGLEICH_LEBEN[pak]||1;}}
   const f=[];
   if(art){f.push(ue>=3?'Geschütze: größte Reichweite, lange Nachladezeit, die Vollkugel reißt ganze Reihen':'Geschütze: größte Reichweite, lange Nachladezeit, durchschlagender Bolzen');f.push('Sehr langsam; die Bedienung wehrt sich im Nahkampf kaum');}
   else if(fern)f.push(fern.typ==='stein'?'Schleuderer: große Reichweite':fern.typ==='pfeil'?'Bogenschützen: größte Reichweite':fern.typ==='kugel'?'Musketen: schwere Treffer, langsam zu laden, Schilde helfen kaum':'Wurfspeere: kurze Reichweite');
@@ -5594,9 +5602,9 @@ scene.fog=new THREE.Fog(HOR,FOG_N,FOG_F);renderer.setClearColor(HOR);
    SONK_BODEN: immer Boden · SONK_V: je Ecke gelesen (Höhe über dem Fuß) · SONK_BAUM: nur Geländeschatten. Teil 2 (Backen): „SONNE“ ---- */
 const SKX=HX+36,SKZ=HZ+30,SKF=bildAn('eck')&&BILD_STUFE!=='mittel'&&!KNAPP?2:1,SKRT=SONNE_AN?new THREE.WebGLRenderTarget(768*SKF,640*SKF,{minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat,depthBuffer:false,stencilBuffer:false,generateMipmaps:false}):null,USK={value:SKRT?SKRT.texture:null},USKP={value:new THREE.Vector4(0,1,0,0)};
 const LFB0=THREE.ShaderChunk._lfb0||(THREE.ShaderChunk._lfb0=[THREE.ShaderChunk.lights_fragment_begin,THREE.ShaderChunk.shadowmask_pars_fragment,THREE.ShaderChunk.aomap_fragment]);
-const UWOLK={value:new THREE.Vector4()};UWOLK.value.clone=()=>UWOLK.value;
+const UWOLK={value:new THREE.Vector4()};UWOLK.value.clone=selbstKlon;
 if(SONNE_AN){
-  const f=x=>x.toFixed(6),st=HINT?.75:NACHT?.85:DECK>=1?.6:DECK>.3?.8:1,C=THREE.ShaderChunk;USKP.value.clone=()=>USKP.value;SKRT.texture.clone=()=>SKRT.texture;
+  const f=x=>x.toFixed(6),st=HINT?.75:NACHT?.85:DECK>=1?.6:DECK>.3?.8:1,C=THREE.ShaderChunk;USKP.value.clone=SKRT.texture.clone=selbstKlon;
   C.fog_pars_vertex+='\n#if defined(USE_FOG)&&defined(SONK_V)\nuniform sampler2D uSonK;varying vec3 vSonK;\n#ifdef USE_INSTANCING\n#define SONFUSS instanceMatrix[3].y\n#else\n#define SONFUSS sonW.y\n#endif\n#endif';
   C.fog_vertex+='\n#if defined(USE_FOG)&&defined(SONK_V)\n{vec3 sonW=(vec4(mvPosition.xyz-viewMatrix[3].xyz,0.)*viewMatrix).xyz;vSonK=texture2D(uSonK,(sonW.xz-vec2('+f(SD.x/SD.y)+','+f(SD.z/SD.y)+')*(SONK_V))*vec2('+f(.5/SKX)+','+f(.5/SKZ)+')+.5).rgb;}\n#endif';
   // ziehende Wolkenschatten: nur die Sonne, gerechnet aus Wellen (kein Bild, kein Zugriff); Stärke und Zeit in uWolk
@@ -6175,7 +6183,7 @@ function dracoBild(farbe,gold){const key='draco'+farbe+(gold?'g':'');if(FAHNTEX[
    Grundfarbe bleibt die der Seite, nur das Zeichen nennt das Volk. Byzanz: Kreuz mit vier Feuerstählen (Münzen und Flaggen des 13. und 14. Jh.),
    Reich und Rom: Adler, Frankreich: Lilie, Normannen Siziliens: geschachtes Schrägband der Hauteville, Papst: Schlüssel, Nordleute: Rabe, Ungarn: Doppelkreuz. */
 function maZeichen(kul,stamm,ep){const s=String(stamm||'');
-  if(ep===3){if(/^osman/.test(s))return'mond';if(/^(kastil|spanien|burgund)/.test(s))return'astkreuz';if(/^(habsburg|brandenburg)/.test(s))return'adler';if(/^england/.test(s))return'kreuz';}   // Frühe Neuzeit: burgundisches Astkreuz der spanischen Truppen
+  if(ep>=3){if(/^osman/.test(s))return'mond';if(/^(kastil|spanien|burgund)/.test(s))return'astkreuz';if(/^(habsburg|brandenburg)/.test(s))return'adler';if(/^(oesterreich|preuss|russland)/.test(s))return'adler';if(/^(england|grossbrit)/.test(s))return'kreuz';}   // Frühe Neuzeit: burgundisches Astkreuz der spanischen Truppen
  
   if(/^(ostrom|byzanz|rhomaeer)/.test(s))return'stahlkreuz';if(/^kirchenstaat/.test(s))return'schluessel';if(/^(rom|westrom|hrr|ostfranken)/.test(s))return'adler';if(/^frankreich/.test(s))return'lilie';
   if(/^(sizilien|nordleute)/.test(s))return'schach';if(/^(wikinger|daenemark|sveak|jarl)/.test(s))return'rabe';if(/^ungarn/.test(s))return'doppelkreuz';if(kul==='griechisch')return'stahlkreuz';
@@ -7102,7 +7110,7 @@ function durchTreffer(j,nx,nz,u0,F){   // zweiter Mann in der Schusslinie hinter
       if(al<bd){bd=al;b=m;}}
   if(b<0)return;
   const Ud=U[sUnit[b]];sHP[b]-=F.schaden*WFERN*.7;G.treffer++;zaehler.fernTreffer++;ereignis('treffer_fern',sX[b],sZ[b]);spritzer(sX[b],sZ[b],nx,nz,3);
-  if(F.moral)Ud.morale-=F.moral;
+  if(F.moral)Ud.morale-=F.moral*altPanzer(Ud);
   if(sHP[b]<=0)sterbeDir(b,-nx,-nz,u0,1);
 }
 const gFT=[];   // Geschosse der Mauertürme bringen ihre eigene Art mit
@@ -7209,12 +7217,12 @@ function geschossAufprall(q){
   }
   const ex=sX[j]-gSX[q],ez=sZ[j]-gSZ[q],el=Math.hypot(ex,ez)+1e-6,nx=ex/el,nz=ez/el;
   if(F.durch&&Math.random()<.5)durchTreffer(j,nx,nz,u0,F);   // Bolzen schlägt durch: noch ein Mann dahinter
-  const dmg=(u0.art?1:FERN_FELD)*F.schaden*(F.voll&&Math.random()<F.voll?2.4:1)*WFERN*((F.ungeschuetzt&&Kd.bloss)?F.ungeschuetzt:1)*(Kd.ele?1.5:1)*(F.typ==='kanone'||F.typ==='brocken'?1:FD.fern||1);   // Schildkröte: Schilde auch oben; Ring: dichtes Ziel
-  sHP[j]-=dmg;G.treffer++;Ud.morale-=formBeschuss(Ud,F,gSX[q],gSZ[q])-(F.moral||0)+rolleFern(F,Ud);zaehler.fernTreffer++;stoss(j,nx,nz,F.typ==='kanone'||F.typ==='brocken'?.22:.11);sFat[j]=Math.min(1,sFat[j]+.01*WFATK);ereignis('treffer_fern',sX[j],sZ[j]);
+  const dmg=(u0.art?1:FERN_FELD)*F.schaden*(F.voll&&Math.random()<F.voll?2.4:1)*WFERN*((F.ungeschuetzt&&Kd.bloss)?F.ungeschuetzt:1)*(Kd.ele?1.5:1)*(F.typ==='kanone'||F.typ==='brocken'?1:(FD.fern||1)*altPanzer(Ud));   // Schildkröte: Schilde auch oben; Ring: dichtes Ziel
+  sHP[j]-=dmg;G.treffer++;Ud.morale-=(formBeschuss(Ud,F,gSX[q],gSZ[q])-(F.moral||0)+rolleFern(F,Ud))*altPanzer(Ud);zaehler.fernTreffer++;stoss(j,nx,nz,F.typ==='kanone'||F.typ==='brocken'?.22:.11);sFat[j]=Math.min(1,sFat[j]+.01*WFATK);ereignis('treffer_fern',sX[j],sZ[j]);
   if(F.typ==='brocken'){krater(tx,tz,.9+Math.random()*.4);erde(tx,H(tx,tz),tz,5,.6);}
   if(F.typ==='kanone'){krater(tx,tz,1.7+Math.random()*.7);erde(tx,H(tx,tz),tz,7,.85);}
   spritzer(sX[j],sZ[j],nx,nz,3+(Math.random()*3|0));if(Math.random()<.5)blutFleck(sX[j]+nx*.4,sZ[j]+nz*.4,.5);
-  if(F.moral)Ud.morale-=F.moral;
+  if(F.moral)Ud.morale-=F.moral*altPanzer(Ud);
   if(sHP[j]<=0){sterbeDir(j,-nx,-nz,u0,1);return;}
   if(sSt[j]===S_FLIEH)return;
   if(sRad[j]>1){sHurt[j]+=1;Ud.morale-=.3;if(pT[j]<=0&&Math.random()<.3)pferdZuck(j,Math.random()<.5?P_TREFF2:P_TREFF,.8);return;}   // Elefant: zuckt, wird wild
@@ -7752,7 +7760,7 @@ function regieTipp(b,e){
 const ROLLE={art:{reiter:8,fuss:2.5,weit:18,flucht:.3},   // Mutverlust je Sekunde der Kanoniere ohne Deckung im Nahkampf; Deckung: eigenes Fußvolk so nah (m); flucht: so wenig steckt ihre Flucht die Nachbarn an
   schuetz:{reiter:5},speer:{schwert:.7,hieb:1.35,stich:.8,flanke:.35},ross:{hieb:.5,mut:.5,stoss:.35,schuetz:.5},
   reiter:{hieb:1,mut:5},ele:{speer:6,schwert:3,treffer:2},fern:{mut:[0,1.3,1,.3,0]},
-  zaeh:[.93,.58,.64,.94,1]};   // Mutverlust je Epoche im Feld: gleicht aus, dass Rollen schneller brechen (Dauer und Tote der Schlacht wie zuvor)
+  zaeh:[.93,.58,.64,.94,.85]};   // Mutverlust je Epoche im Feld: gleicht aus, dass Rollen schneller brechen (Dauer und Tote der Schlacht wie zuvor)
 const rolleZaeh=u=>WA||u.art?1:ROLLE.zaeh[u.ein.epoche|0];
 /* 0 = leichte Reiter, 1 = schwere (aus der Kampagnenstärke der Reiterart) */
 const rossWucht=u=>{if(u.wucht==null){const V=KAMP.VARIANTS[u.ein.id];u.wucht=Math.max(0,Math.min(1,((V&&V.m.str||1)-.9)/.45));}return u.wucht;};
@@ -7803,6 +7811,8 @@ function rolleFern(F,d){
   if(d.ele)return ROLLE.ele.treffer;
   return schwertT(d)&&d.fa!=='schildwall'&&d.fa!=='schildkroete'?ROLLE.fern.mut[d.ein.epoche|0]*(F.zermuerbt||1):0;
 }
+/* Napoleonzeit: Fußvolk mit Ausrüstung der Frühen Neuzeit (Brustpanzer, tiefe Haufen, lange Übung) bricht im Musketenfeuer nicht gleich. Sonst verlor das gleich teure alte Heer neun von zehn Schlachten */
+const altPanzer=u=>(u.ein.epoche|0)===4&&u.ein.ausruestungEpoche===3&&!u.def.reit&&!u.art&&!WA?NAP_WERT.feuer:1;
 /* Für das Truppenfenster (i): [stark gegen, schwach gegen] in wenigen Worten, aus der gemessenen Matrix (dev/docs/rollen.md) */
 function rolleText(u){
   const K=u.def,nz=(u.ein.epoche|0)>=4;
@@ -8455,7 +8465,7 @@ function salveFeuern(u){
   const T=U[t],F=feuerwaffe(u),g=geladen(u),d=Math.hypot(T.mx-u.mx,T.mz-u.mz);
   u.salveW=Object.assign({},F,{schaden:F.schaden*SALVE.schaden});u.salveT=SALVE.dauer;u.fZ=t;if(u.atkT>=0)halt(u);
   for(let s=0;s<PRO;s++){const id=u.occ[s];if(id>=0&&sSt[id]===S_FORM&&sCool[id]<=0&&sAmmo[id]>0){sCool[id]=Math.random()*.3;sDelay[id]=0;}}
-  const mut=SALVE.mut.find(m=>d<m[0])[1]*g*Math.max(.5,Math.min(1.4,u.strength/Math.max(1,T.strength)))*(T.def.reit?SALVE.ross:1);
+  const mut=SALVE.mut.find(m=>d<m[0])[1]*g*Math.max(.5,Math.min(1.4,u.strength/Math.max(1,T.strength)))*(T.def.reit?SALVE.ross:1)*altPanzer(T);
   T.morale=Math.max(0,T.morale-mut);zaehler.salven=(zaehler.salven||0)+1;
   return true;
 }
@@ -10154,7 +10164,7 @@ function marker(){
   U.forEach(u=>{
     u.ring=ringBauen(FARBE[u.side],.35);scene.add(u.ring);
     const g=new THREE.Group(),kul=ROSTER[u.i]&&ROSTER[u.i].kultur||'latein',ep=ROSTER[u.i]&&ROSTER[u.i].epoche|0,rs=ROMSPAET(kul,ep),draco=rs&&u.def.reit&&!u.gen,hoch=!draco&&(ep===0||rs||kul==='steppe');
-    const z=ep===2||ep===3?maZeichen(kul,ROSTER[u.i].stamm||ROSTER[u.i].volk,ep):ep===1&&/latein|griechisch|germanisch|britisch|keltisch|iberisch|kaukasisch/.test(kul)?spaetZeichen(kul,ROSTER[u.i].stamm||ROSTER[u.i].volk):ep>0&&/latein|griechisch|germanisch|britisch|keltisch|iberisch|kaukasisch/.test(kul)?'kreuz':FAHNZEICHEN[kul]||'raute';
+    const z=ep>=2?maZeichen(kul,ROSTER[u.i].stamm||ROSTER[u.i].volk,ep):ep===1&&/latein|griechisch|germanisch|britisch|keltisch|iberisch|kaukasisch/.test(kul)?spaetZeichen(kul,ROSTER[u.i].stamm||ROSTER[u.i].volk):ep>0&&/latein|griechisch|germanisch|britisch|keltisch|iberisch|kaukasisch/.test(kul)?'kreuz':FAHNZEICHEN[kul]||'raute';
     const teil=(ge,ma,x,y)=>{const o=new THREE.Mesh(ge,ma);o.position.set(x,y,0);o.castShadow=true;o.userData.sonne=0;g.add(o);return o;};
     teil(STANGEGEO,FAHNHOLZ,0,2.6);teil(SPITZGEO,FAHNGOLD,0,5.42);teil(KNAUFGEO,FAHNGOLD,0,5.2);
     if(hoch){const q=teil(QUERGEO,FAHNHOLZ,0,4.95);q.rotation.z=Math.PI/2;teil(KNAUFGEO,FAHNGOLD,-.51,4.95).scale.setScalar(.7);teil(KNAUFGEO,FAHNGOLD,.51,4.95).scale.setScalar(.7);}
