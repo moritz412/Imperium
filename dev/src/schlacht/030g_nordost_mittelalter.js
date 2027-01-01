@@ -37,7 +37,7 @@ function haus(w,d,o){const P=werk(),{K,W1,HELL,CREME,f,seiten,sockel,bogen,fenst
     if(i===0){if(o.bogen)achsen(L,2.0,x=>bogen(x,0,1.5,1.9,{r,t:.25,fill:[.14,.11,.09]}));else{bogen(L*.28,0,1.15,1.8,{r,t:.22,fm:'holz',fill:mal(HZ,1),z:.1});fenster(L*.7,.95,.8,.95,{r,m:o.block?'holz':'stein',t:o.block?.16:.1});}}
     else if(i!==2&&det<2)fenster(L*.5,1.0,.65,.8,{r});
     for(let g=0;g<ge;g++)if(i!==2||det<2)achsen(L,o.block?2.6:1.9,x=>fenster(x,eg+og*g+.65,o.block?.6:.72,o.block?.75:1.3,{r,m:o.block?'holz':'stein',t:o.block?.17:.1}));});
-  if(o.attika){P.walm(w-.5,d-.5,H+.1,1.2,o.dach,'ziegel',0);attika(w,d,H,c,o.zier||HELL);return;}
+  if(o.attika){P.walm(w-.7,d-.7,H+.9,2.3,o.dach,'ziegel',0);attika(w,d,H,c,o.zier||HELL);return;}   // Dach schaut über die Attika, aus Spielhöhe rot
   const st=o.steil||1.2,Hh=P.dach(w,d,H,st,o.dach,!!o.quer,false,o.stufen?0:.3);
   if(o.stufen){stufengiebel(w,H,Hh,d/2+.06,c,m);stufengiebel(w,H,Hh,-d/2+.26,c,m,det?3:5);}
   else P.giebel(w,d,H,Hh,o.block?'holz':m,c,!!o.quer,0,(L,h)=>{if(det<2)f('glas',L/2-.3,h*.2,L/2+.3,h*.2+.65,.04,DKL);});
