@@ -136,7 +136,7 @@ const STADTWAND=(function(){
   if(SPAET)MB=spaetMauer({vier,quader,holzf,lin,zf,pers:ori,ost:/griech/.test(GEL.kultur||''),stein:ori?lin(212,168,118):lin(196,182,156)});
   const FE=W.fest||{},h=(nz?5.4:holz?4.8:7)+W.stufe*.9+(FE.wall==='hoch'?1.8:0),seg=17,scha=Math.max(0,Math.min(1,+W.schaden||0)),BR=new Map(),FEUER=[],HAEUS=[];   // schaden 0–1 nach Dauer der Belagerung: Breschen, rußige Mauern, brennende Häuser
   if(scha>.15&&!WA)for(let k=0;k<1+Math.round(scha*3);k++){const i=(zf()<.5?-1:1)*(2+(zf()*8|0));BR.set(i,.25+zf()*.35);}
-  const zieg=volkBau()==='it'?lin(178,116,88):volkBau()==='es'?lin(198,166,116):volkBau()==='en'?lin(156,102,82):volkBau()==='fr'?lin(196,180,150):W.ep>=4?lin(172,132,104):lin(186,164,134),band=lin(204,196,174),erde=lin(142,126,90);
+  const zieg=volkBau()==='nb'?lin(170,92,70):volkBau()==='po'?lin(188,128,94):volkBau()==='ru'?lin(176,66,52):volkBau()==='sk'?lin(168,92,70):volkBau()==='it'?lin(178,116,88):volkBau()==='es'?lin(198,166,116):volkBau()==='en'?lin(156,102,82):volkBau()==='fr'?lin(196,180,150):W.ep>=4?lin(172,132,104):lin(186,164,134),band=lin(204,196,174),erde=lin(142,126,90);
   const rohr=(x,y,z)=>{const c=lin(62,60,56);for(let k=0;k<6;k++){const a=k/6*TAU,b=(k+1)/6*TAU,r0=.3,r1=.2;vier([x+Math.cos(a)*r0,y+Math.sin(a)*r0,z-1.3],[x+Math.cos(b)*r0,y+Math.sin(b)*r0,z-1.3],[x+Math.cos(b)*r1,y+Math.sin(b)*r1+.08,z+1.9],[x+Math.cos(a)*r1,y+Math.sin(a)*r1+.08,z+1.9],12,c);}for(const u of[-1,1])quader(x+u*.55,y-.65,z-.5,.16,y+.35,1.5,15,15,15,holzf);};
   const ortRel=(x,z,r)=>{const c=Math.cos(r),q=Math.sin(r),X=ORT.x+x*ORT.c+z*ORT.s,Z=ORT.z-x*ORT.s+z*ORT.c,C1=ORT.c*c-ORT.s*q,S1=ORT.s*c+ORT.c*q;ORT.x=X;ORT.z=Z;ORT.c=C1;ORT.s=S1;};
   const korb=(x,z,y,r,hh)=>{rundum(x,z,9,[[r,y-.4],[r*1.06,y+hh*.5],[r*.96,y+hh]],15,lin(250,222,170),1);rundum(x,z,9,[[r*.96,y+hh],[r*.6,y+hh+.22],[0,y+hh+.28]],16,erde,1);};   // Schanzkorb
@@ -146,13 +146,17 @@ const STADTWAND=(function(){
         vier([q0[0]*1.012,HB-.55,q0[1]+.14],[q1[0]*1.012,HB-.55,q1[1]+.14],[q1[0]*1.012,HB-.1,q1[1]+.14],[q0[0]*1.012,HB-.1,q0[1]+.14],12,band);
         const i0=inn(q0,1),i1=inn(q1,1),k0=inn(q0,2.2),k1=inn(q1,2.2),sp=j>0&&j<n-1||n===2;vier([q0[0],HB-.1,q0[1]],[q1[0],HB-.1,q1[1]],[i1[0],HB+1.5,i1[1]],[i0[0],HB+1.5,i0[1]],16,erde.map(v=>v*(.95+zf()*.1)));vier([i0[0],HB+1.5,i0[1]],[i1[0],HB+1.5,i1[1]],[k1[0],HB+1.3,k1[1]],[k0[0],HB+1.3,k0[1]],11,gruen);vier([k1[0],HB-.2,k1[1]],[k0[0],HB-.2,k0[1]],[k0[0],HB+1.3,k0[1]],[k1[0],HB+1.3,k1[1]],15,holzf);}}
     for(let k=0;k<4;k++){const a=inn(F[k],2),b=inn(F[k+1],2);vier([a[0],HB-.15,a[1]],[b[0],HB-.15,b[1]],[0,HB-.15,2],[0,HB-.15,2],11,volkBau()==='fr'?gruen:lin(150,134,98));}
-    if(/^(fr|en|it|es)$/.test(volkBau()))volkWerk(volkBau(),HB-.2);
+    if(/^(fr|en|it|es|ru)$/.test(volkBau()))volkWerk(volkBau(),HB-.2);
     for(const[x_,z_,r_]of[[-7.4,16.6,-.72],[7.4,16.6,.72],[-3.6,20,-.72],[3.6,20,.72],[-12.6,6,-1.5],[12.6,6,1.5]]){const O=Object.assign({},ORT);ortRel(x_,z_,r_);rohr(0,HB+1.05,.4);Object.assign(ORT,O);}
     rundum(0,25.4,8,[[.2,HB-2.4],[1.15,HB-.3],[1.15,HB+2.5],[1.4,HB+2.55],[0,HB+4]],12,band,1);};
   /* Auf der Bastion (31.12.), dort steht niemand, Trefferflächen bleiben. fr: Wachhaus mit Schieferdach nach Vaubans Art; en: ab 1800 runder Küstenturm aus Backstein mit Geschütz, davor niedriges Rondell mit drei Schalen (Tudorforts) */
   const volkWerk=(v,y)=>{const kr=(x,z,r,y0,y1)=>{rundum(x,z,14,[[r*1.08,y0],[r,y1],[r+.3,y1+.1],[r+.3,y1+.45],[r,y1+.5]],12,zieg,3);rundum(x,z,14,[[r+.34,y1+.1],[r+.34,y1+.45]],12,band,0);rundum(x,z,14,[[r,y1+.5],[r-.5,y1+1.3],[r-1,y1+1.3],[r-1,y1+.6],[0,y1+.6]],12,zieg,3);};
     if(v==='fr'){const sch=lin(98,108,124);quader(0,y,9,8.4,y+3,5,12,12,11,band,4);walmdach(0,y+3,9,8.4,5,2.6,10,sch);for(const x of[-2.6,0,2.6])quader(x,y,11.52,.9,y+1.9,.08,15,15,15,holzf);for(const x of[-2.2,2.2])quader(x,y+3.4,9,.7,y+6,.7,12,12,12,zieg);
       rundum(0,25.4,8,[[1.55,y+2.75],[0,y+5.6]],10,sch,2);}
+    else if(v==='ru'){   // Kreml: weiße Schwalbenschwanzzinnen auf den Facen, auf jeder Bastion ein Turm mit grünem Zeltdach
+      const W_=lin(226,220,204),gr=lin(74,122,96),F=[[-15,-3],[-13.6,15],[0,27],[13.6,15],[15,-3]];
+      for(let k=0;k<4;k++){const a=F[k],b=F[k+1],l=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.round(l/2.6);for(let j=0;j<n;j++){const t=(j+.5)/n,x=a[0]+(b[0]-a[0])*t,z=a[1]+(b[1]-a[1])*t;quader(x,y+.1,z,.9,y+1.1,.5,12,12,12,zieg,0);quader(x-.28,y+1.1,z,.34,y+1.7,.5,12,12,12,W_,0);quader(x+.28,y+1.1,z,.34,y+1.7,.5,12,12,12,W_,0);}}
+      quader(0,y,9,6.4,y+7,6.4,12,12,11,zieg,4);quader(0,y+7,9,7.2,y+7.5,7.2,12,12,12,W_,0);quader(0,y+7.5,9,4.6,y+10.5,4.6,12,12,11,zieg,2);quader(0,y+10.5,9,5,y+10.9,5,12,12,12,W_,0);rundum(0,9,8,[[3.1,y+10.9],[.25,y+19.5],[0,y+20]],10,gr,2);rundum(0,9,6,[[.2,y+19.6],[.5,y+20.5],[0,y+21.6]],12,lin(236,196,84),1);}
     else if(v==='it'||v==='es'){   // Garitten an den Ecken (runde Wachtürmchen); es mit Steinkuppel, it mit Ziegelhaube und Wachhaus
       for(const[x,z]of[[0,25.6],[-13,14.4],[13,14.4]]){rundum(x,z,8,[[.35,y-2.2],[1.25,y-.5],[1.25,y+1.9],[1.5,y+2.05]],12,band,1);rundum(x,z,8,v==='es'?[[1.5,y+2.05],[1.1,y+3.0],[.35,y+3.4],[0,y+4.1]]:[[1.6,y+2.05],[0,y+3.7]],10,v==='es'?band:lin(176,92,62),2);}
       if(v==='it'){quader(0,y,8,7,y+3,4.6,12,12,11,zieg,4);walmdach(0,y+3,8,7,4.6,1.6,10,lin(176,92,62));}else{quader(0,y,8,5,y+2.4,3.6,12,12,11,zieg,4);quader(0,y+2.4,8,5.4,y+2.8,4,12,12,12,band,0);}}
@@ -430,7 +434,7 @@ const STADTWAND=(function(){
 ${NACHT?"{vec3 z=floor(vNw/vec3(2.6,2.7,2.6)+.37);float h=fract(sin(dot(z,vec3(12.9898,78.233,37.719)))*43758.5453),l=dot(texture2D(map,vUv).rgb,vec3(1.));totalEmissiveRadiance+=vec3(1.,.34,.07)*step(.66,h)*smoothstep(.255,.285,l)*(1.-smoothstep(.36,.44,l))*(.55+.75*fract(h*31.));}":''}`);};m.material.customProgramCacheKey=()=>'stadt3'+(NACHT?1:0)+(schnee?1:0)+(nassW?1:0);
   if(MB&&MB.blick)MB.blick(m);
   const BOX4=RI&&RI.box&&RI.box.map(b=>({x:b.x,z:b.z,c:b.c,s:b.s,hb:b.hb,ht:b.ht,ry:Math.atan2(b.s,b.c)}));
-  const VNZ=NZL&&NZL.length&&/^(fr|en|it|es|al)$/.test(volkBau())?volkBau():null;
+  const VNZ=NZL&&NZL.length&&/^(fr|en|it|es|al|po|ru|sk)$/.test(volkBau())?volkBau():null;
   if(VNZ){HSTADT=VOLKNZ.neuzeit(NZL,NZG,{zeit:UWT,brand:BRF,nacht:NACHT,schnee,nass:nassW,himmel:LICHT_ALT?null:UHIM,boden:boden(0)},VNZ,W.ep);HSTADT.det=HANDY?.7:1;HSTADT.bau=VNZ;for(const o of HSTADT.meshes)scene.add(o);GMATS.push(...HSTADT.mat);TEXS.push(...HAUS.stapel);}
   else if(NZL&&NZL.length){const N=HAUSNZ.bauen(NZL,NZG,{RI,s:WA.s,yb:H(0,wandZ(40))+.03,box:BOX4,saat:GSAAT*31+W.ep,Z:{zeit:UWT,brand:BRF,nacht:NACHT,schnee,nass:nassW,himmel:LICHT_ALT?null:UHIM,boden:boden(0)}});
     N.netz.layers.enable(2);scene.add(N.netz);scene.add(N.schatten);GMATS.push(N.mat);TEXS.push(...HAUS.stapel);}

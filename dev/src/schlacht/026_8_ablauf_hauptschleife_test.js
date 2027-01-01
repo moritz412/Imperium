@@ -358,14 +358,14 @@ const EIGEN={};let M,SM,ANTB=false;function material(){if(SM)return;M={
   M.pf=new THREE.MeshBasicMaterial({color:0x4d5a62,transparent:true,opacity:.42,depthWrite:false});}
 const MASS={quader:2.1,fassade:4.32,fachwand:4.32,stroh:2.2,putz:2.6,holz:1.1,stein:2.1,ziegel:1,pflaster:3.2,erde:3,stoff:1.2,glas:1};
 /* ---- Sammler ---- */
-let B={},T=[new THREE.Matrix4()],W=0;const v3=new THREE.Vector3(),n3=new THREE.Vector3(),e1=new THREE.Vector3(),e2=new THREE.Vector3();
+let B={},T=[new THREE.Matrix4()],W=0,ERS=null;const v3=new THREE.Vector3(),n3=new THREE.Vector3(),e1=new THREE.Vector3(),e2=new THREE.Vector3();
 const schief0=p=>W?[p[0]+.035*Math.sin(p[1]*.9+W)+.012*p[1]*Math.sin(W*3),p[1]+.04*Math.sin(p[0]*.8+W*2)+.03*Math.sin(p[2]*.7+W),p[2]+.03*Math.sin(p[1]*1.1+p[0]*.6+W)]:p;
 /* WAND = [Breite, unten, oben, Versatz an den vier Ecken]: in einer Wandfläche wird der Versatz zwischen den Ecken gemittelt */
 let WAND=null;const wandRahmen=(L,y0,y1,f)=>{if(!W||WAND){f();return;}const e=(x,y)=>schief0([x,y,0]).map((v,i)=>v-[x,y,0][i]);WAND=[L,y0,y1,e(0,y0),e(L,y0),e(0,y1),e(L,y1),T.length];try{f();}finally{WAND=null;}};
 const schief=p=>{if(!WAND||T.length!==WAND[7])return schief0(p);const[L,y0,y1,a,b,c,d]=WAND,s=p[0]/L,t=(p[1]-y0)/(y1-y0||1);return p.map((v,i)=>v+(a[i]*(1-s)+b[i]*s)*(1-t)+(c[i]*(1-s)+d[i]*s)*t);};
 const rein=(m,f)=>{T.push(T[T.length-1].clone().multiply(m));f();T.pop();},wo=(x,y,zz,ry,f)=>rein(new THREE.Matrix4().makeRotationY(ry||0).setPosition(x,y,zz),f);
 let DET=0;
-function q4(m,a,b,c,d,uv,col,ao){if(FOTOAN&&col===EIGEN.marmorton&&m!=='glas')m='marmor';const o=B.a||(B.a={p:[],n:[],u:[],c:[]}),lg=LAG[m],L=[a,b,c,d].map(p=>{p=schief(p);v3.set(p[0],p[1],p[2]).applyMatrix4(T[T.length-1]);return[v3.x,v3.y,v3.z];});e1.set(L[1][0]-L[0][0],L[1][1]-L[0][1],L[1][2]-L[0][2]);e2.set(L[3][0]-L[0][0],L[3][1]-L[0][1],L[3][2]-L[0][2]);n3.crossVectors(e1,e2).normalize();for(const i of[0,1,2,0,2,3]){o.p.push(...L[i]);o.n.push(n3.x,n3.y,n3.z);o.u.push(uv[i][0],uv[i][1],lg);const k=ao?ao[i]:1;o.c.push(col[0]*k,col[1]*k,col[2]*k);}}
+function q4(m,a,b,c,d,uv,col,ao){if(ERS)m=ERS[m]||m;if(FOTOAN&&col===EIGEN.marmorton&&m!=='glas')m='marmor';const o=B.a||(B.a={p:[],n:[],u:[],c:[]}),lg=LAG[m],L=[a,b,c,d].map(p=>{p=schief(p);v3.set(p[0],p[1],p[2]).applyMatrix4(T[T.length-1]);return[v3.x,v3.y,v3.z];});e1.set(L[1][0]-L[0][0],L[1][1]-L[0][1],L[1][2]-L[0][2]);e2.set(L[3][0]-L[0][0],L[3][1]-L[0][1],L[3][2]-L[0][2]);n3.crossVectors(e1,e2).normalize();for(const i of[0,1,2,0,2,3]){o.p.push(...L[i]);o.n.push(n3.x,n3.y,n3.z);o.u.push(uv[i][0],uv[i][1],lg);const k=ao?ao[i]:1;o.c.push(col[0]*k,col[1]*k,col[2]*k);}}
 const UVP=(m,a,b,c,d,k=0)=>{const s=MASS[m];return[[a/s+k,b/s+k],[c/s+k,b/s+k],[c/s+k,d/s+k],[a/s+k,d/s+k]];};
 const UV=(m,w,h,lx)=>{const s=MASS[m],u=z(),v=z(),a=w/s,b=h/s;return lx?[[u,v],[u,v+a],[u+b,v+a],[u+b,v]]:[[u,v],[u+a,v],[u+a,v+b],[u,v+b]];};
 /* Quader; Holz läuft immer mit der Faser entlang der langen Seite */
