@@ -1,0 +1,6 @@
+PASS Ruderschiffe kommen überall an  [{"ziel":[0,90],"sek":19,"abw":0.6,"an":true},{"ziel":[70,40],"sek":48,"abw":1.8,"an":true},{"ziel":[60,0],"sek":54,"abw":2.4,"an":true},{"ziel":[30,-60],"sek":66,"abw":4.5,"an":true},{"ziel":[-70,-20],"sek":59,"abw":3.9,"an":true}]
+PASS Ruderschiffe: Kurslinie stimmt mit der Fahrt überein  [0.6,1.8,2.4,4.5,3.9]
+PASS Linienschiffe kommen überall an  [{"ziel":[0,90],"sek":20,"abw":0.7,"an":true},{"ziel":[70,40],"sek":146,"abw":14.5,"an":true},{"ziel":[60,0],"sek":144,"abw":28.6,"an":true},{"ziel":[30,-60],"sek":119,"abw":25,"an":true},{"ziel":[-70,-20],"sek":141,"abw":21.2,"an":true}]
+PASS Linienschiffe: Kurslinie stimmt mit der Fahrt überein  [0.7,14.5,28.6,25,21.2]
+4/4
+ENDE 0 nach 20 s

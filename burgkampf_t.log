@@ -1,0 +1,111 @@
+PASS hoehe/2: Breschenziele vorhanden  3
+PASS hoehe/2 Hof 1: geschlossen kommt niemand durch  {"ring":1,"zu":[1,-0.8,19.4],"auf":[2,-4.7,0],"fels":[0,1200],"schutt":2.5,"innen":-1}
+PASS hoehe/2 Hof 1: durch die Bresche begehbar, niemand in Mauer oder Fels  {"ring":1,"zu":[1,-0.8,19.4],"auf":[2,-4.7,0],"fels":[0,1200],"schutt":2.5,"innen":-1}
+PASS hoehe/2 Hof 1: geschlossen kommt niemand durch  {"ring":1,"zu":[1,-8.4,-38.5],"auf":[2,-0.4,-0.3],"fels":[0,1200],"schutt":1.2,"innen":-0.75}
+PASS hoehe/2 Hof 1: durch die Bresche begehbar, niemand in Mauer oder Fels  {"ring":1,"zu":[1,-8.4,-38.5],"auf":[2,-0.4,-0.3],"fels":[0,1200],"schutt":1.2,"innen":-0.75}
+PASS hoehe/1: Breschenziele vorhanden  1
+PASS hoehe/1 Hof 0: geschlossen kommt niemand durch  {"ring":0,"zu":[0,7.1,-7.3],"auf":[1,-5.3,0],"fels":[0,720],"schutt":9.5,"innen":-1.6}
+PASS hoehe/1 Hof 0: durch die Bresche begehbar, niemand in Mauer oder Fels  {"ring":0,"zu":[0,7.1,-7.3],"auf":[1,-5.3,0],"fels":[0,720],"schutt":9.5,"innen":-1.6}
+PASS hoehe/1 Hof 0: geschlossen kommt niemand durch  {"ring":0,"zu":[0,7.1,-7.3],"auf":[1,-5.3,0],"fels":[0,720],"schutt":9.5,"innen":-1.6}
+PASS hoehe/1 Hof 0: durch die Bresche begehbar, niemand in Mauer oder Fels  {"ring":0,"zu":[0,7.1,-7.3],"auf":[1,-5.3,0],"fels":[0,720],"schutt":9.5,"innen":-1.6}
+PASS ring/2: Breschenziele vorhanden  6
+PASS ring/2 Hof 0: geschlossen kommt niemand durch  {"ring":0,"zu":[0,6.8,-10.6],"auf":[1,-4.8,0],"fels":[0,1200],"schutt":5.2,"innen":-1.1}
+PASS ring/2 Hof 0: durch die Bresche begehbar, niemand in Mauer oder Fels  {"ring":0,"zu":[0,6.8,-10.6],"auf":[1,-4.8,0],"fels":[0,1200],"schutt":5.2,"innen":-1.1}
+PASS ring/2 Hof 1: geschlossen kommt niemand durch  {"ring":1,"zu":[1,-22.3,43.3],"auf":[2,-5.9,-2],"fels":[0,1200],"schutt":2.4,"innen":-2.35}
+PASS ring/2 Hof 1: durch die Bresche begehbar, niemand in Mauer oder Fels  {"ring":1,"zu":[1,-22.3,43.3],"auf":[2,-5.9,-2],"fels":[0,1200],"schutt":2.4,"innen":-2.35}
+PASS ring/1: Breschenziele vorhanden  1
+PASS ring/1 Hof 0: geschlossen kommt niemand durch  {"ring":0,"zu":[0,7.8,13.1],"auf":[1,-6,0],"fels":[0,800],"schutt":5.7,"innen":-2.35}
+PASS ring/1 Hof 0: durch die Bresche begehbar, niemand in Mauer oder Fels  {"ring":0,"zu":[0,7.8,13.1],"auf":[1,-6,0],"fels":[0,800],"schutt":5.7,"innen":-2.35}
+PASS ring/1 Hof 0: geschlossen kommt niemand durch  {"ring":0,"zu":[0,7.9,13.1],"auf":[1,-6.1,0],"fels":[0,800],"schutt":5.7,"innen":-2.35}
+PASS ring/1 Hof 0: durch die Bresche begehbar, niemand in Mauer oder Fels  {"ring":0,"zu":[0,7.9,13.1],"auf":[1,-6.1,0],"fels":[0,800],"schutt":5.7,"innen":-2.35}
+PASS castello/2: Breschenziele vorhanden  3
+PASS castello/2 Hof 0: geschlossen kommt niemand durch  {"ring":0,"zu":[0,9.7,-4.9],"auf":[1,-4.9,0],"fels":[0,1200],"schutt":0.9,"innen":-1.2}
+PASS castello/2 Hof 0: durch die Bresche begehbar, niemand in Mauer oder Fels  {"ring":0,"zu":[0,9.7,-4.9],"auf":[1,-4.9,0],"fels":[0,1200],"schutt":0.9,"innen":-1.2}
+PASS castello/2 Hof 1: geschlossen kommt niemand durch  {"ring":1,"zu":[1,5.4,9.5],"auf":[2,-5,0],"fels":[0,1200],"schutt":2.5,"innen":-1.3}
+PASS castello/2 Hof 1: durch die Bresche begehbar, niemand in Mauer oder Fels  {"ring":1,"zu":[1,5.4,9.5],"auf":[2,-5,0],"fels":[0,1200],"schutt":2.5,"innen":-1.3}
+PASS castello/1: keine Bresche angeboten (Mauer steht über dem tiefen Felsgraben)  0
+PASS donjon/2: Breschenziele vorhanden  6
+PASS donjon/2 Hof 0: geschlossen kommt niemand durch  {"ring":0,"zu":[0,4.9,19.3],"auf":[1,-4.8,0],"fels":[0,1200],"schutt":10.5,"innen":-1.2}
+PASS donjon/2 Hof 0: durch die Bresche begehbar, niemand in Mauer oder Fels  {"ring":0,"zu":[0,4.9,19.3],"auf":[1,-4.8,0],"fels":[0,1200],"schutt":10.5,"innen":-1.2}
+PASS donjon/2 Hof 1: geschlossen kommt niemand durch  {"ring":1,"zu":[1,-12.1,-32],"auf":[2,-4.8,0],"fels":[0,1200],"schutt":0.9,"innen":-1.1}
+PASS donjon/2 Hof 1: durch die Bresche begehbar, niemand in Mauer oder Fels  {"ring":1,"zu":[1,-12.1,-32],"auf":[2,-4.8,0],"fels":[0,1200],"schutt":0.9,"innen":-1.1}
+PASS donjon/1: Breschenziele vorhanden  1
+PASS donjon/1 Hof 0: geschlossen kommt niemand durch  {"ring":0,"zu":[0,2.5,16.1],"auf":[1,-4.8,0],"fels":[0,720],"schutt":10.3,"innen":-1.1}
+PASS donjon/1 Hof 0: durch die Bresche begehbar, niemand in Mauer oder Fels  {"ring":0,"zu":[0,2.5,16.1],"auf":[1,-4.8,0],"fels":[0,720],"schutt":10.3,"innen":-1.1}
+PASS donjon/1 Hof 0: geschlossen kommt niemand durch  {"ring":0,"zu":[0,2.5,16.1],"auf":[1,-4.8,0],"fels":[0,720],"schutt":10.3,"innen":-1.1}
+PASS donjon/1 Hof 0: durch die Bresche begehbar, niemand in Mauer oder Fels  {"ring":0,"zu":[0,2.5,16.1],"auf":[1,-4.8,0],"fels":[0,720],"schutt":10.3,"innen":-1.1}
+PASS hoehe: Sturmstelle mit Graben
+PASS hoehe: ohne Füllen kommt niemand über den Graben  {"vorher":[6.8,-8.9],"befehl":true,"T":{"0":1,"1":12,"2":24,"3":36},"mann":40,"fuellzeit":35,"leiter":true,"nachher":[3.2,0],"kante":16,"fels":[0,120]}
+PASS hoehe: in drei Stufen gefüllt, 30 bis 45 s Arbeit  {"0":1,"1":12,"2":24,"3":36}
+PASS hoehe: danach Leitern und über den Graben  {"vorher":[6.8,-8.9],"befehl":true,"T":{"0":1,"1":12,"2":24,"3":36},"mann":40,"fuellzeit":35,"leiter":true,"nachher":[3.2,0],"kante":16,"fels":[0,120]}
+PASS ring: Sturmstelle mit Graben
+PASS ring: ohne Füllen kommt niemand über den Graben  {"vorher":[4.5,22.3],"befehl":true,"T":{"0":1,"1":12,"2":24,"3":36},"mann":40,"fuellzeit":35,"leiter":true,"nachher":[3.9,0],"kante":16.5,"fels":[0,120]}
+PASS ring: in drei Stufen gefüllt, 30 bis 45 s Arbeit  {"0":1,"1":12,"2":24,"3":36}
+PASS ring: danach Leitern und über den Graben  {"vorher":[4.5,22.3],"befehl":true,"T":{"0":1,"1":12,"2":24,"3":36},"mann":40,"fuellzeit":35,"leiter":true,"nachher":[3.9,0],"kante":16.5,"fels":[0,120]}
+PASS castello: Sturmstelle mit Graben
+PASS castello: ohne Füllen kommt niemand über den Graben  {"vorher":[-8.8,26.2],"befehl":true,"T":{"0":1,"1":14,"2":28,"3":42},"mann":40,"fuellzeit":41,"leiter":true,"nachher":[3.3,0],"kante":31.3,"fels":[0,120]}
+PASS castello: in drei Stufen gefüllt, 30 bis 45 s Arbeit  {"0":1,"1":14,"2":28,"3":42}
+PASS castello: danach Leitern und über den Graben  {"vorher":[-8.8,26.2],"befehl":true,"T":{"0":1,"1":14,"2":28,"3":42},"mann":40,"fuellzeit":41,"leiter":true,"nachher":[3.3,0],"kante":31.3,"fels":[0,120]}
+PASS donjon: Sturmstelle mit Graben
+PASS donjon: ohne Füllen kommt niemand über den Graben  {"vorher":[4.9,27.9],"befehl":true,"T":{"0":1,"1":12,"2":24,"3":36},"mann":40,"fuellzeit":35,"leiter":true,"nachher":[4.3,0],"kante":17.8,"fels":[0,120]}
+PASS donjon: in drei Stufen gefüllt, 30 bis 45 s Arbeit  {"0":1,"1":12,"2":24,"3":36}
+PASS donjon: danach Leitern und über den Graben  {"vorher":[4.9,27.9],"befehl":true,"T":{"0":1,"1":12,"2":24,"3":36},"mann":40,"fuellzeit":35,"leiter":true,"nachher":[4.3,0],"kante":17.8,"fels":[0,120]}
+PASS hoehe: vor „Beginnen“ schießt niemand, alle hinter der Schussweite  {"still":true,"unsicher":[],"verlust":0,"phase":"schlacht"}
+PASS hoehe: in den ersten 20 s ohne Befehl keine Verluste  0
+PASS ring: vor „Beginnen“ schießt niemand, alle hinter der Schussweite  {"still":true,"unsicher":[],"verlust":0,"phase":"schlacht"}
+PASS ring: in den ersten 20 s ohne Befehl keine Verluste  0
+PASS castello: vor „Beginnen“ schießt niemand, alle hinter der Schussweite  {"still":true,"unsicher":[],"verlust":0,"phase":"schlacht"}
+PASS castello: in den ersten 20 s ohne Befehl keine Verluste  0
+PASS donjon: vor „Beginnen“ schießt niemand, alle hinter der Schussweite  {"still":true,"unsicher":[],"verlust":0,"phase":"schlacht"}
+PASS donjon: in den ersten 20 s ohne Befehl keine Verluste  0
+MESSUNG Schutz (Verlust in % von 40 Mann, je 8 Saaten; setz = Gefallene Schützen in 12 s [ohne, mit] Setzschilde) {"hoehe":{"setz":[50,23],"ohne":43.8,"ohneZeit":97.8,"mit":20,"mitZeit":95.5,"kahl":65.3,"kahlZeit":98,"schirmOhne":16.6,"schirmOhneZeit":39.5,"schirmMit":8.1,"schirmMitZeit":38,"ram":46.6,"ramZeit":128,"kiOhne":44.7,"kiOhneZeit":98,"kiMit":18.8,"kiMitZeit":95.5},"ring":{"setz":[54,20],"ohne":43.8,"ohneZeit":101.8,"mit":13.4,"mitZeit":96.8,"kahl":68.4,"kahlZeit":100.5,"schirmOhne":16.3,"schirmOhneZeit":39.5,"schirmMit":6.6,"schirmMitZeit":38.3,"ram":29.4,"ramZeit":123.5,"kiOhne":42.5,"kiOhneZeit":102,"kiMit":21.6,"kiMitZeit":98.5},"castello":{"setz":[51,17],"ohne":44.4,"ohneZeit":98.5,"mit":22.2,"mitZeit":95.5,"kahl":73.1,"kahlZeit":98.5,"schirmOhne":23.8,"schirmOhneZeit":46.3,"schirmMit":10.3,"schirmMitZeit":44.3,"ram":36.6,"ramZeit":138.3,"kiOhne":47.2,"kiOhneZeit":98.8,"kiMit":15.6,"kiMitZeit":94.3},"donjon":{"setz":[43,15],"ohne":52.5,"ohneZeit":101.3,"mit":11.6,"mitZeit":95,"kahl":74.4,"kahlZeit":100.8,"schirmOhne":13.1,"schirmOhneZeit":39,"schirmMit":6.3,"schirmMitZeit":38,"ram":41.3,"ramZeit":129.8,"kiOhne":49.7,"kiOhneZeit":101.5,"kiMit":8.4,"kiMitZeit":94.5}}
+PASS Setzschilde senken die Verluste der Schützen  [[50,23],[54,20],[51,17],[43,15]]
+PASS Schirme senken die Verluste beim Füllen  [184.5,281.2]
+PASS Deckungsfeuer senkt die Verluste beim Füllen  [67.19999999999999,184.5]
+PASS hoehe: mit Führung der Burg kostet Füllen samt Anmarsch ohne Deckungsfeuer 28 bis 52 % (Richtwert 30 bis 45)  44.7
+PASS hoehe: Deckungsfeuer senkt das spürbar, schützt aber nicht ganz (Ziel 12 bis 20 %)  [18.8,44.7]
+PASS ring: mit Führung der Burg kostet Füllen samt Anmarsch ohne Deckungsfeuer 28 bis 52 % (Richtwert 30 bis 45)  42.5
+PASS ring: Deckungsfeuer senkt das spürbar, schützt aber nicht ganz (Ziel 12 bis 20 %)  [21.6,42.5]
+PASS castello: mit Führung der Burg kostet Füllen samt Anmarsch ohne Deckungsfeuer 28 bis 52 % (Richtwert 30 bis 45)  47.2
+PASS castello: Deckungsfeuer senkt das spürbar, schützt aber nicht ganz (Ziel 12 bis 20 %)  [15.6,47.2]
+PASS donjon: mit Führung der Burg kostet Füllen samt Anmarsch ohne Deckungsfeuer 28 bis 52 % (Richtwert 30 bis 45)  49.7
+FAIL donjon: Deckungsfeuer senkt das spürbar, schützt aber nicht ganz (Ziel 12 bis 20 %)  [8.4,49.7]
+PASS Zeichen für Rammbock, Leitern, Faschinen sichtbar  ["ram","lad","lad","fasch","fasch"]
+PASS ram: antippen wählt (leuchtet)  "ram0"
+PASS ram: noch einmal antippen wählt ab  null
+PASS ram: Tipp auf anderes Gerät wechselt  "lad1"
+PASS ram: Gerät, dann Trupp = Trupp nimmt es  {"wA":-1,"gr":"ram0"}
+PASS ram: Ziel antippen gibt den Einsatz  ["ram",[590,228.89999389648438,false],{"wA":0,"gr":"ram0"}]
+PASS ram: Tipp auf das leuchtende Zeichen bricht ab, Gerät ist frei  [[590,228.89999389648438,true],{"wA":-1,"gr":""}]
+PASS ram: Trupp gewählt, Gerät antippen = dasselbe  {"wA":-1,"gr":"ram0"}
+PASS ram: Tipp auf das geführte Gerät legt es ab  {"wA":-1,"gr":""}
+PASS ram: neu zugewiesen an einen anderen Trupp  [{"wA":-1,"gr":""},{"wA":-1,"gr":"ram0"}]
+PASS fasch: antippen wählt (leuchtet)  "fasch3"
+PASS fasch: noch einmal antippen wählt ab  null
+PASS fasch: Tipp auf anderes Gerät wechselt  "ram0"
+PASS fasch: Gerät, dann Trupp = Trupp nimmt es  {"wA":-1,"gr":"fasch3"}
+PASS fasch: Ziel antippen gibt den Einsatz  ["fasch",[474.1000061035156,268.2000045776367,false],{"wA":10,"gr":"fasch3"}]
+PASS fasch: Tipp auf das leuchtende Zeichen bricht ab, Gerät ist frei  [[474.1000061035156,268.2000045776367,true],{"wA":-1,"gr":""}]
+PASS fasch: Trupp gewählt, Gerät antippen = dasselbe  {"wA":-1,"gr":"fasch3"}
+PASS fasch: Tipp auf das geführte Gerät legt es ab  {"wA":-1,"gr":""}
+PASS fasch: neu zugewiesen an einen anderen Trupp  [{"wA":-1,"gr":""},{"wA":-1,"gr":"fasch3"}]
+PASS lad: antippen wählt (leuchtet)  "lad1"
+PASS lad: noch einmal antippen wählt ab  null
+PASS lad: Tipp auf anderes Gerät wechselt  "ram0"
+PASS lad: Gerät, dann Trupp = Trupp nimmt es  {"wA":-1,"gr":"lad1"}
+PASS lad: Ziel antippen gibt den Einsatz  ["leiter",[474.1000061035156,268.2000045776367,false],{"wA":10,"gr":"lad1"}]
+PASS lad: Tipp auf das leuchtende Zeichen bricht ab, Gerät ist frei  [[474.1000061035156,268.2000045776367,true],{"wA":-1,"gr":""}]
+PASS lad: Trupp gewählt, Gerät antippen = dasselbe  {"wA":-1,"gr":"lad1"}
+PASS lad: Tipp auf das geführte Gerät legt es ab  {"wA":-1,"gr":""}
+PASS lad: neu zugewiesen an einen anderen Trupp  [{"wA":-1,"gr":""},{"wA":-1,"gr":"lad1"}]
+PASS In der Schlacht: nehmen und wieder abstellen  {"wA":-1,"gr":""}
+PASS hoehe: Zielzeichen überdecken weder Leiste noch Hinweis  ["0/2","0/2"]
+PASS ring: Zielzeichen überdecken weder Leiste noch Hinweis  ["0/2"]
+PASS castello: Zielzeichen überdecken weder Leiste noch Hinweis  ["0/1","0/1"]
+PASS donjon: Zielzeichen überdecken weder Leiste noch Hinweis  ["0/2"]
+PASS hoehe: vier Trupps aufs Tor = einer vorn, die anderen dahinter in der Reihe  {"n":4,"warten":3,"abstand":12.5,"amTor":0}
+PASS ring: vier Trupps aufs Tor = einer vorn, die anderen dahinter in der Reihe  {"n":4,"warten":3,"abstand":12.1,"amTor":0}
+PASS castello: vier Trupps aufs Tor = einer vorn, die anderen dahinter in der Reihe  {"n":4,"warten":3,"abstand":11.7,"amTor":0}
+PASS donjon: vier Trupps aufs Tor = einer vorn, die anderen dahinter in der Reihe  {"n":4,"warten":3,"abstand":12,"amTor":0}
+PASS Keine Seitenfehler  []
+ENDE 0 nach 1353 s
