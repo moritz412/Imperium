@@ -9,7 +9,7 @@ const LAWS={
   wahl:{n:'Wahl',d:'Die Großen des Reiches wählen den fähigsten erwachsenen Mann des Hauses',fem:0},
   rep:{n:'Republik',d:'Niemand erbt. Stirbt das Oberhaupt, wählt die Versammlung einen Nachfolger, meist einen bekannten Feldherrn',fem:0}};
 // Republiken der Zeit Napoleons (Kampagnen haben eigene Regeln); ruft sich jemand zum Kaiser aus, gilt wieder die Erbfolge
-const REP_PID=new Set(['frankrep','usa','haiti','mexiko','zentralamerika','grosskolumbien','peru','chile','argentinien']);
+const REP_PID=new Set(['frankrep','rom_rep','usa','haiti','mexiko','zentralamerika','grosskolumbien','peru','chile','argentinien']);
 function istRep(f){try{const F=S&&S.fac[f];return!!F&&!S.scen&&!F.emp&&ep()===4&&REP_PID.has(facPid(f));}catch(e){return false;}}
 function lawFor(f){if(istRep(f))return'rep';try{const e=ep(),c=facCul(f),cap=capitalOf(f),d=cap!=null?PROV_DEF[cap]:null;
   if(/inka|tawantin/.test(f))return'best';if(/aztek|mexik|tenochtit|texcoc|tlacop|tlaxcal|maya|tarask/.test(f))return'wahl';
