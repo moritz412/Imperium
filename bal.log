@@ -1,0 +1,11 @@
+karthago ki                Siege Seite0/Seite1/offen 3/1/0 von 4 | Gefallene Seite0 17% Seite1 28% der Startfiguren | Dauer 236 s | Start 333 gegen 303 Mann
+karthago auto              Siege Seite0/Seite1/offen 0/4/0 von 4 | Gefallene Seite0 30% Seite1 23% der Startfiguren | Dauer 272 s | Start 333 gegen 303 Mann
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.waitForFunction: Target page, context or browser has been closed
+    at /home/runner/work/Imperium/Imperium/dev/tests/schlacht_balance_t.js:48:15
+
+Node.js v22.23.5
+ENDE 124 nach 2400 s
