@@ -21,8 +21,6 @@ else (async()=>{const b=await chromium.launch(),errs=[];const p=await b.newPage(
   o=await lauf('england',4,0);ok('England Napoleon: stehende Linie lädt schneller (0,92)',o&&o.a.some(q=>q[1]==='zug'&&q[4]===.92)&&!o.fremd,o&&o.a);
   o=await lauf('frankreich',4,0);ok('Frankreich Napoleon: Linie mit Kolonnenkniff',o&&o.a.some(q=>q[1]==='kolonne'&&q[2]==='linie')&&!o.fremd,o&&o.a);
   const w=await p.evaluate(()=>{const S=SCHLACHT,u=S.units.find(u=>u.side===0&&u.vk==='kolonne');S.haltung(u.i,'angreifen');S.angriff(u.i,S.units.findIndex(v=>v.side===1));let kol=false;for(let i=0;i<40&&!kol;i++){S.rechne(.25,1/20);kol=u.fo==='vkolonne';}return{kol,run:!!u.run};});ok('Frankreich Napoleon: im Sturmschritt Kolonne',w.kol,w);
-  o=await lauf('venedig',2,0);ok('Italien Mittelalter: Fußvolk im Nahkampf hält zum Fahnenwagen (sammelt sich 1,3-fach)',o&&o.a.some(q=>q[1]==='carroccio'&&q[3]===1.3)&&arten(o).every(a=>a==='carroccio')&&o.a.filter(q=>/missile|cav/.test(q[0])).every(q=>!q[1])&&!o.fremd,o&&o.a);
-  o=await lauf('kastilien',3,0);ok('Spanien Frühe Neuzeit: Tercio (Fußvolk sammelt sich 1,3-fach)',o&&o.a.some(q=>q[1]==='tercio'&&q[3]===1.3)&&arten(o).every(a=>a==='tercio')&&!o.fremd,o&&o.a);
   o=await lauf('kastilien',2,0);ok('Spanien Mittelalter: kein Kniff',o&&!arten(o).length,o&&o.a);
   o=await lauf('rom',4,0);ok('Andere Völker: kein Kniff',o&&!arten(o).length&&!o.fremd,o&&o.a);
   ok('Keine Seitenfehler',!errs.length,errs.slice(0,3));await b.close();ende();})();

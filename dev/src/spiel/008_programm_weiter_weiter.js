@@ -227,6 +227,7 @@ PKREG.pk_n2=(
 // v537 (30.12.): Karte der Voelkerwanderung, hoechstens zwei Entscheidungen je Runde, Bresche und Lagerwall schoener
 // v538 (30.12.): Zwei Arbeitsstaende zusammengefuehrt: Schlachtoberflaeche, Seeschlacht, Donjon-Burg, Frankreich und England in der Neuzeit
 // v539 (30.12.): Mittelalter fuer Rom und Byzanz, Kniffe fuer Frankreich und England
+// v540 (30.12.): Staedte und Festungen fuer Italien, Iberien und Al-Andalus
 // v535 (30.12.): Voelkerwanderung im Reich: Titel, Namen, Aemter, Haeuser, Kapitel und Ablauf des Wechsels
 // v538 (31.12.): Burg mit Donjon fuer Nord- und Westfrankreich und Normannen, Republiken waehlen ihr Oberhaupt, Computer bricht einen laufenden Sturm nicht mehr ab
 // v538 (31.12.): Schlachtoberflaeche: Mut statt Moral, Umschalter zeigen den geltenden Zustand, Ziel als Satz; Kampfmusik laedt auch bei schnellem Gefecht vollstaendig; Seeschlacht mit Schiffskarten und Kurslinie, Schiffe kreisen nicht mehr um ihr Ziel; sieben neue Gemaelde fuer die Azteken, eines fuer die Irokesen
