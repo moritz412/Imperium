@@ -183,7 +183,7 @@ function fernKI(u){   // true = Fernkampf-Verhalten führt die Einheit (Aufruf a
   // 26.12.: nur ausweichen, wenn der Gegner wirklich kommt (oder schon fast da ist), und nur so weit, dass der nächste Wurf noch reicht
   const vor=_nv&&u.nvI===_nv.i&&u.nvD!=null?u.nvD-_nd:0;if(_nv){u.nvI=_nv.i;u.nvD=_nd;}const kommt=_nv&&vor>.35&&(_nv.curSpeed||0)>.5,nahW=Math.min(F.weich,F.reich*.62);
   if(u.rueck&&u.hasDest&&!kommt&&_nd>Math.min(F.reich*.55,F.weich*.8)){u.hasDest=false;u.rueck=false;u.weichT=1;}
-  if(u.plaenk&&_nv&&(_nd<nahW&&kommt||_nd<7)&&u.weichT<=0&&(u.rueck||!(eigen&&u.hasDest))){   // Nahkämpfer zu nah: zurückweichen (nicht, wenn der Spieler marschieren lässt)
+  if(u.plaenk&&!bogrErschoepft(u)&&_nv&&(_nd<nahW&&kommt||_nd<7)&&u.weichT<=0&&(u.rueck||!(eigen&&u.hasDest))){   // Nahkämpfer zu nah: zurückweichen (nicht, wenn der Spieler marschieren lässt)
     const ax=u.cx-_nv.cx,az=u.cz-_nv.cz,l=Math.hypot(ax,az)||1,weit=Math.max(9,Math.min(F.rueck,F.reich*.9-_nd));
     const[rx,rz]=freierRueckweg(u,ax/l,az/l,weit);u.destX=Math.max(-FELD_X+4,Math.min(FELD_X-4,u.cx+rx*weit));u.destZ=Math.max(-FELD_Z+4,Math.min(FELD_Z-4,u.cz+rz*weit));
     u.hasDest=true;u.atkT=-1;u.run=true;u.rueck=true;u.zurueck=true;u.weichT=2.5;
@@ -352,7 +352,7 @@ function ki(u){
     else{halt(u);return;}
   }
   if(PK&&punktKI(u))return;
-  let T=naechster(u,false)||naechster(u,true);if(!T){vorVerstecktem(u);return;}
+  let T=bogrStatt(u,naechster(u,false))||naechster(u,true);if(!T){vorVerstecktem(u);return;}
   let d=Math.hypot(T.cx-u.cx,T.cz-u.cz);
   if(hoeheHalten(u)){halt(u);return;}   // 22.12.: wer den Höhenzug hat, lässt den Gegner kommen
   if(u.linie&&u.ai!=='sturm'&&T.state!=='flieht'){   // 22.12.: nicht stapeln – freien Gegner nehmen oder umfassen
