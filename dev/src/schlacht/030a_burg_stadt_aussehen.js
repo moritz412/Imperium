@@ -178,7 +178,7 @@ const STADTWAND=(function(){
     for(let ii=0;ii<(RI?RI.n:30);ii++){const q=RI?WA.L[ii]:null,i=RI?q.k:ii-15,A=RI?RI.pos(q.s-RI.seg/2,0).slice():[i*seg-seg/2,wandZ(0)],B=RI?RI.pos(q.s+RI.seg/2,0).slice():[i*seg+seg/2,wandZ(0)],e={A,B};
       if(i===0){e.tor=RI?q.id:0;e.schluessel=RI?'tor'+q.id:'tor';}else{if(RI||Math.abs(i)<=3)e.key=i;if(RI&&RI.alb&&RI.alb.includes(q))e.alb=true;else if(RI?RI.turmAn(q):i%3===0||FE.turm&&i!==1&&Math.abs(i)<5){e.turm=true;e.turmNr=tn++;}}sek.push(e);}
     const c0=((OPT.farben||[0xb02a22,0x7a3fa0])[W.seite?1:0])|0,fc=new THREE.Color(c0).convertSRGBToLinear(),gr=(fc.r+fc.g+fc.b)/3;
-    const N=WEHR.bauen({volk:ori&&volkBau()!=='al'?null:volkBau(),sek,zu:!!RI,innen:RI?[RI.cx,RI.cz]:null,eigenBresche:!!SBR,aus:-dz,h,saat:(((GEL.saat|0)*131+(RI&&GEL.mauer.form!=null?GEL.mauer.form|0:GSAAT|0)*17+4242)>>>0)%2000000,sand:ori,gang:FE.wall==='wehrgang',farbe:[fc.r*.75+gr*.2,fc.g*.75+gr*.2,fc.b*.75+gr*.2],Hb:(x,z)=>H(x,z),
+    const N=WEHR.bauen({volk:volkBau()==='al'?'al':ori?null:volkBau()||byzBau(),sek,zu:!!RI,innen:RI?[RI.cx,RI.cz]:null,eigenBresche:!!SBR,aus:-dz,h,saat:(((GEL.saat|0)*131+(RI&&GEL.mauer.form!=null?GEL.mauer.form|0:GSAAT|0)*17+4242)>>>0)%2000000,sand:ori,gang:FE.wall==='wehrgang',farbe:[fc.r*.75+gr*.2,fc.g*.75+gr*.2,fc.b*.75+gr*.2],Hb:(x,z)=>H(x,z),
       Z:{zeit:UWT,brand:BRF,nacht:NACHT,schnee:WET==='schnee'||GKL==='schnee',nass:WET==='regen',boden:boden(0)}});
     for(const o of N.meshes){o.layers.enable(2);scene.add(o);}GMATS.push(N.mat);TEXS.push(...HAUS.stapel);Object.assign(TEILE,N.TEILE);window._wehrMs=Math.round(performance.now()-t0);return N;})();
   const MAUER0=[P.length,Nn.length,Cc.length,Uv.length];
@@ -238,7 +238,7 @@ const STADTWAND=(function(){
   const zitBau=()=>{const F=ZP,ring=zitRing(F,RI),L=ring.abschnitte(holz,100,90),mt=nz?zieg:stein,y=H(F.X,F.Z),n=F.P.length,gb=atan2_(F.fx,F.fz),k=F.k;
     if(NEUW){const t0=performance.now(),sek=[];let tn=0;L.forEach((q,i)=>{const e={A:q.a.slice(),B:q.b.slice()};if(q.id===0){e.tor=0;e.schluessel='tor0';}else e.key=q.k;if(F.T[i]){e.turm=true;e.turmNr=tn++;}sek.push(e);});
       const c0=((OPT.farben||[0xb02a22,0x7a3fa0])[W.seite?1:0])|0,fc=new THREE.Color(c0).convertSRGBToLinear(),gr=(fc.r+fc.g+fc.b)/3;
-      const N=WEHR.bauen({volk:ori&&volkBau()!=='al'?null:volkBau(),sek,zu:true,innen:[F.X,F.Z],aus:-dz,h,saat:(((GEL.saat|0)*131+9173)>>>0)%2000000,sand:ori,gang:false,farbe:[fc.r*.75+gr*.2,fc.g*.75+gr*.2,fc.b*.75+gr*.2],Hb:(x,z)=>H(x,z),Z:{zeit:UWT,brand:BRF,nacht:NACHT,schnee:WET==='schnee'||GKL==='schnee',nass:WET==='regen',boden:boden(0)}});
+      const N=WEHR.bauen({volk:volkBau()==='al'?'al':ori?null:volkBau()||byzBau(),sek,zu:true,innen:[F.X,F.Z],aus:-dz,h,saat:(((GEL.saat|0)*131+9173)>>>0)%2000000,sand:ori,gang:false,farbe:[fc.r*.75+gr*.2,fc.g*.75+gr*.2,fc.b*.75+gr*.2],Hb:(x,z)=>H(x,z),Z:{zeit:UWT,brand:BRF,nacht:NACHT,schnee:WET==='schnee'||GKL==='schnee',nass:WET==='regen',boden:boden(0)}});
       for(const o of N.meshes){o.layers.enable(2);scene.add(o);}GMATS.push(N.mat);Object.assign(ZT,N.TEILE);window._zitMs=Math.round(performance.now()-t0);}
     else{
       const T=nz?2.4:1.4;

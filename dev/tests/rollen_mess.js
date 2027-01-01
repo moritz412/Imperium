@@ -48,9 +48,22 @@ const F_=(n,z,R,b=26)=>R.map((r,i)=>[...r,(i-(R.length-1)/2)*b,z]),HEER={
   sassaniden:['persisch',0,[...F_(0,60,[['spear'],['sword'],['spear']],30),...F_(0,44,[['missile'],['missile']],28),['cav',null,72,66],['cav','kata',-72,66],['cav','harch',92,60]]],
   jin_s:['chinesisch',0,[...F_(0,60,[['spear'],['sword'],['spear']],30),['sword',null,0,74],...F_(0,44,[['missile'],['missile']],28),['cav',null,72,66],['cav',null,-72,66]]],
   briten:['keltisch',0,[...F_(0,60,[['sword'],['sword'],['sword']],30),...F_(0,74,[['spear'],['spear']],90),['missile',null,-14,44],['missile',null,14,44],['cav',null,72,66]]],
+  /* Mittelalter (EP=2). Byzanz 900 bis 1200: zwei Speerträger, Fußvolk, Bogen, Reiter und Kataphrakten */
+  rom2:['latein',0,[...F_(0,60,[['spear'],['sword'],['spear']],30),['sword',null,0,74],...F_(0,44,[['missile'],['missile']],28),['cav',null,72,66],['cav',null,-72,66]],'rom'],
+  rom2alt:['latein',1,[...F_(0,60,[['spear'],['sword'],['spear']],30),['sword',null,0,74],...F_(0,44,[['missile'],['missile']],28),['cav',null,72,66],['cav',null,-72,66]],'rom'],
+  byzanz:['griechisch',0,[...F_(0,60,[['spear'],['sword'],['spear']],30),['sword',null,0,74],...F_(0,44,[['missile'],['missile']],28),['cav',null,72,66],['cav','kata',-72,66]]],
+  byzalt:['griechisch',1,[...F_(0,60,[['spear'],['sword'],['spear']],30),['sword',null,0,74],...F_(0,44,[['missile'],['missile']],28),['cav',null,72,66],['cav','kata',-72,66]],'byzanz'],
+  abbasiden:['arabisch',0,[...F_(0,60,[['spear'],['sword'],['spear']],30),['sword','ghazi',0,74],...F_(0,44,[['missile'],['missile']],28),['cav',null,72,66],['cav',null,-72,66]]],
+  seldschuken:['persisch',0,[...F_(0,60,[['spear'],['sword']],40),['missile',null,0,44],['cav','harch',-40,50],['cav','harch',40,50],['cav',null,72,66],['cav',null,-72,66],['cav',null,92,74]]],
+  bulgaren:['thrakisch',0,[...F_(0,60,[['spear'],['sword'],['spear']],30),['sword',null,0,74],['missile',null,0,44],['cav',null,72,66],['cav',null,-72,66],['cav','leichtr',92,60]]],
+  normannen:['latein',0,[...F_(0,60,[['spear'],['sword'],['spear']],30),['missile',null,-14,44],['missile',null,14,44],['cav',null,72,66],['cav',null,-72,66],['cav','feudal',92,74]],'sizilien_kgr'],
+  hrr:['germanisch',0,[...F_(0,60,[['spear'],['sword'],['sword']],30),['spear',null,0,74],['missile',null,0,44],['cav',null,72,66],['cav',null,-72,66],['cav','feudal',92,74]]],
+  frankreich:['keltisch',0,[...F_(0,60,[['spear'],['sword'],['spear']],30),['missile',null,-14,44],['missile','armbr',14,44],['cav',null,72,66],['cav',null,-72,66],['cav','feudal',92,74]]],
+  langobarden:['germanisch',0,[...F_(0,60,[['spear'],['sword'],['sword']],30),['spear',null,0,74],['missile',null,0,44],['missile',null,20,44],['cav',null,72,66],['cav','langobr',-72,66]]],
+  ungarn:['steppe',0,[...F_(0,60,[['spear'],['spear']],40),['missile',null,0,44],['cav','harch',-40,50],['cav','harch',40,50],['cav','harch',0,56],['cav',null,72,66],['cav',null,-72,66]]],
   romalt:['latein',1,[...F_(0,60,[['sword'],['sword'],['sword']],30),...F_(0,74,[['spear'],['spear']],90),...F_(0,44,[['missile'],['missile']],28),['cav',null,72,66]]]};
-function volkHeer(n,s,ep){const[ku,alt,L]=HEER[n],v=s?1:-1;return L.map(q=>{const va=q.length>3?q[1]:null,V=va?K.VARIANTS[va]:null,x=q[q.length-2],z=q[q.length-1],R=K.ROLES[q[0]];
-  return{s,volk:n==='romalt'?'rom':n,stamm:n==='romalt'?'rom':n,kultur:ku,rolle:q[0],variante:va||undefined,epoche:ep,ausruestungEpoche:alt?ep-1:ep,x:x*v,z:z*v,mann:Math.round(R.men*(V&&V.m.men||1)*85/(R.cost*(V&&V.m.cost||1)))};});}
+function volkHeer(n,s,ep){const[ku,alt,L,wer]=HEER[n],v=s?1:-1,volk=wer||(n==='romalt'?'rom':n);return L.map(q=>{const va=q.length>3?q[1]:null,V=va?K.VARIANTS[va]:null,x=q[q.length-2],z=q[q.length-1],R=K.ROLES[q[0]];
+  return{s,volk,stamm:volk,kultur:ku,rolle:q[0],variante:va||undefined,epoche:ep,ausruestungEpoche:alt?ep-1:ep,x:x*v,z:z*v,mann:Math.round(R.men*(V&&V.m.men||1)*85/(R.cost*(V&&V.m.cost||1)))};});}
 const NAMEN=Object.keys(TRUPP);
 const L=[];
 function lauf(satz,ep,k,fall){for(let saat=AB;saat<AB+N;saat++)L.push(Object.assign({satz,ep,k,saat},fall));}

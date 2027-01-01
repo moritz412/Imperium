@@ -133,7 +133,7 @@ const OAS_EP_CITY={
 Object.assign(EP_CITY,OAS_EP_CITY);
 // Städtenamen je Epoche; Landschaften, Provinzen und die Namensfunktion: 016b_ortsnamen.js
 function epCity(id,e){const L=EP_CITY[id];if(!L)return null;let n=null;for(let k=0;k<=e&&k<L.length;k++)if(L[k])n=L[k];return n;}
-function applyEpochLook(){if(S&&ep()===1&&spFrei())pkUrl('st_rom');/* sonst steht beim ersten Öffnen das Ruinenbild */needRender=3;try{syncTowns();}catch(e){console.warn('Siedlungen',e);}try{document.body.dataset.ep=ep();if(!document.getElementById('mapVig')){const v=document.createElement('div');v.id='mapVig';const gl=document.getElementById('gl');(gl&&gl.parentNode?gl.parentNode:document.body).insertBefore(v,gl?gl.nextSibling:null);}}catch(e){}ROADSIG='x';try{syncRoads();}catch(e){}try{applyEpochNames();}catch(e){console.warn('Namen',e);}try{scenNames();}catch(e){}
+function applyEpochLook(){if(S&&ep()===1&&spFrei())pkUrl('st_rom');maVorladen();/* sonst steht beim ersten Öffnen das Ruinenbild */needRender=3;try{syncTowns();}catch(e){console.warn('Siedlungen',e);}try{document.body.dataset.ep=ep();if(!document.getElementById('mapVig')){const v=document.createElement('div');v.id='mapVig';const gl=document.getElementById('gl');(gl&&gl.parentNode?gl.parentNode:document.body).insertBefore(v,gl?gl.nextSibling:null);}}catch(e){}ROADSIG='x';try{syncRoads();}catch(e){}try{applyEpochNames();}catch(e){console.warn('Namen',e);}try{scenNames();}catch(e){}
   const E=EPOCHS[ep()].look,haze=new THREE.Color(E.bg).lerp(new THREE.Color('#c2d4de'),0.8);
   scene.background.copy(haze);scene.fog.color.copy(haze);TMAT.uniforms.fogCol.value.copy(haze);
   TMAT.uniforms.tint.value.set(E.tint);TMAT.uniforms.tintA.value=E.ta*0.22;/* v309: späte Epochen nicht mehr grau verschleiert */
@@ -178,6 +178,8 @@ function successorOptions(f,resv){
   // Volk steht in seiner Kernregion noch für diese Epoche in der Liste → Name bleibt (Funan wurde sonst um 400 zu Pyu)
   {const g0=regs[0],L0=g0&&REG[g0]&&REG[g0].p?REG[g0].p[e-1]||[]:[];if(L0.includes(S.fac[f].people))return[];}
   const opts=[];for(const g of regs){if(!REG[g]||!REG[g].p)continue;for(const id of (REG[g].p[e-1]||[]))if(ok(id)&&!opts.includes(id))opts.push(id);}
+  // Wer Ostrom ist, kann immer Byzanz werden, auch wenn der Osten nicht seine größte Gegend ist
+  if(e===2&&spFrei()&&S.fac[f].people==='ostrom'&&!used.has('byzanz')){const i=opts.indexOf('byzanz');if(i>=0)opts.splice(i,1);opts.unshift('byzanz');}
   // Notlösung: alle Kernvölker schon vergeben → weitere gehaltene Regionen nach Größe
   const cc0=regs[0]&&REG_CULT[regs[0]],OAS_C=['chinesisch','japanisch','koreanisch','suedostasiatisch'];
   if(!opts.length)for(const g of Object.keys(cnt).sort((a,b)=>wt(b)-wt(a))){if(!REG[g]||!REG[g].p)continue;if(OAS_C.includes(cc0)&&REG_CULT[g]!==cc0)continue;for(const id of (REG[g].p[e-1]||[]))if(ok(id)&&!opts.includes(id))opts.push(id);if(opts.length)break;}
@@ -187,7 +189,7 @@ function doEpoch(){
   try{if(!S.mp){const B=chronBook();B.story=!!(S.story&&S.story[S.player]&&S.story[S.player].done);try{const o=bkOwnSnap();if(o)B.own=o;}catch(e){}S.books=S.books||[];S.books.push(B);S.bookShow=B;S.chronStart=null;S.chronStart=null;}}catch(e){console.warn('Chronik',e);}
   for(const P of S.prov){if(!P.b)continue;P.bep=P.bep||{};for(const k in BNAMES)if((P.b[k]||0)>0&&P.bep[k]==null)P.bep[k]=ep();}
   const e=ep()+1,y0=S.year;S.epoch=e;S.epochTurn=S.turn;S.wechselT=S.turn;S.epGrace=null;S.year=EPOCHS[e].year;try{if(!S.mp){S.chronStart=chronSnap();chronAdd('epoch',`Beginn des Zeitalters ${EPOCHS[e].name}`);}}catch(er){}
-  try{generationenNeu(S.year-y0);dynJump(S.year-y0);}catch(er){console.warn('Generationen',er);}
+  try{generationenNeu(S.year-y0);dynJump(S.year-y0);familienNach(S.year-y0);}catch(er){console.warn('Generationen',er);}
   dissolveHorde();const news={e,jahre:Math.round(S.year-y0),provs:[],spawned:[],changes:[],choice:null};
   if(S.known)REGION_LIST.forEach(R=>{if(R.provs.some(i=>S.prov[i].owner===S.player))R.provs.forEach(i=>S.known[i]=true);});
   PROV_DEF.forEach((d,i)=>{if(d.ep===e&&!(COFF&&COFF[i])){const P=S.prov[i];Object.assign(P,{act:true,owner:'frei',gar:d.gar,rec:2,pop:1,unrest:0,build:null,rebel:0});P.b={farm:1,market:d.tax>=24?1:0,barracks:0,temple:0,walls:d.gar>=14?1:0};for(const k of [...BKEYS,...EKEYS])if(P.b[k]==null)P.b[k]=0;if(P.spec==null)P.spec=1;news.provs.push(i);}});
@@ -211,7 +213,7 @@ function doEpoch(){
     applyPeople(sp.slot);
     ps.forEach((pi,k)=>{S.prov[pi][OWN()]=sp.slot;S.prov[pi].unrest=0;S.prov[pi].build=null;S.prov[pi].b.barracks=Math.max(1,S.prov[pi].b.barracks);if(k===0)S.prov[pi].b.temple=1;createArmy(sp.slot,pi,k===0?sp.army:sp.army.slice(0,3),1);});
     news.spawned.push(sp.slot);for(const o of prev)if(alive(o)&&!atWar(sp.slot,o)){dip(sp.slot,o).st='war';dip(sp.slot,o).warT=0;}
-    addLog(`${FACTIONS[sp.slot].name} betreten die Bühne der Geschichte.`,true,'info');
+    addLog(`${FACTIONS[sp.slot].name} betritt die Bühne der Geschichte.`,true,'info');
   }
   if(e===3)for(const[port,land]of COLONY_SEEDS){const pi=PI[port],li=PI[land];if(pi==null||li==null)continue;if(COFF&&COFF[li])continue;const o=S.prov[pi].owner;if(o==='frei'||!alive(o)||S.prov[li].owner!=='frei')continue;
     const P=S.prov[li];P[OWN()]=o;P.unrest=0;P.gar=Math.max(4,Math.round(PROV_DEF[li].gar*0.6));createArmy(o,li,['spear','missile','missile','cav'],1);
