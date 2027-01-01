@@ -1,0 +1,2177 @@
+[63] Völkerwanderung {"ep":1,"runde":34,"wahl":["rom","ostrom","hellenen"],"volk":"Oströmisches Reich","orte":26}
+[79] Mittelalter {"ep":2,"jahr":900,"runde":66,"wahl":["ostrom","byzanz","kirchenstaat"],"volk":"Byzantinisches Reich","orte":38}
+[99] Vor dem Wechsel {"runde":97,"jahr":1427,"herr":"Irene 50","haus":"Lakapenen","orte":52,"titel":"Basilissa der Rhomäer","aemter":"Logothet der Staatskasse, Domestikos der Scholen, Protasekretis, Baumeister, Logothet des Dromos, Stratopedarch, Parakoimomenos"}
+[175]   [laden 1] ✕ Du beherrschst den Po Von der Quelle bis zur Mündung fahren die Kähne unter deinem Schutz. Weiter
+      » ✕ | Weiter
+[222] Bild a weit
+[237] Bild a nah
+[256] Bild a hof
+[275] Bild a fam
+[294] Bild a amt
+[308] Bild a stadt
+[325] Bild a ort
+[349] Bild a heer
+[360] Bild a reg
+[391]   [wechsel 1] Das Zeitalter des Mittelalters endet Die Zeit der Eroberer Grenzsteine wanderten, und fremde Könige lernten das Knien. 19 große Städte 38 → 47 Orte 20 Künste erforscht Die neue Zeit beginnt Unter den Mächten der Welt 10. von 36 1. Aragón 51 Orte 2. Abbasiden 30 Orte 3. Zagwe 24 Orte 10. Byzantinisches Reich 47 Orte ✕
+      » Die neue Zeit beginnt | ✕
+[405]   [wechsel 2] 1500 n. Chr. · 59 Jahre später Frühe Neuzeit Geld entscheidet Kriege: Kredite, Handelskompanien und Börse kommen dazu. Glaube und Stände Es drohen Glaubensspaltung und aufsässige Stände. Was jetzt hilft Häfen und Handelspartner bringen Kolonialwaren und Gold. 6 Runden Schonfrist 18 Einheiten und 53 Bauten aus alter Zeit. Umrüsten kostet jetzt die Hälfte. Ein neuer Herrscher Romanos aus dem Haus der Komnenen folgt auf Irene. In Ämtern, Provinzen und Heeren stehen Nachfolger. Wohin entwickelt sich dein Volk? Byzantinisches Reich Das alte Reich besteht weiter, unter seinem Kaiser. Name und Farbe bleiben. Italienische Staaten Reiche Stadtstaaten von Venedig bis Florenz. Alles, was sich geändert 
+      » Byzantinisches Reich Das alte Reich besteht weiter | Italienische Staaten Reiche Stadtstaaten von Vened | Alles, was sich geändert hat | ✕
+[419]   [wechsel 3] Epochenwechsel · Entscheidung Das neue Geld Bankhäuser leihen Fürsten Geld, Schiffe bringen Silber und Gewürze. Wer Kriege führen will, braucht Kredit. Was bleibt Vermächtnis Blüte der Kultur · Ordnung +0,5 dauerhaft Vermächtnis Meister der Belagerung · Angriff +3 % dauerhaft Vermächtnis Eroberer · Angriff +5 % dauerhaft Kredit aufnehmen Sofort 600 Gold (nach Epochenpreis), Steuern −5 % für 40 Runden Den Handel öffnen Steuern +10 % für 40 Runden, Ordnung −0,5 für 20 Runden Sparsam bleiben Ordnung +1 für 40 Runden
+      » ✕ | Kredit aufnehmen Sofort 600 Gold (nach Epochenprei | Den Handel öffnen Steuern +10 % für 40 Runden, Ord | Sparsam bleiben Ordnung +1 für 40 Runden
+[431]   [wechsel 4] Epochenwechsel · Reform Eine Reform für das Byzantinische Reich Jede Zeit verlangt eine neue Ordnung. Wähle eine Reform; sie wirkt bis zum Ende des Spiels. Die anderen kannst du später im Reich für 1050 Gold nachholen. Stehendes Heer Angriff +6 %, dauerhaft Kameralverwaltung Steuern +7 %, dauerhaft Akademien Forschung +10 %, dauerhaft
+      » ✕ | Stehendes Heer Angriff +6 %, dauerhaft | Kameralverwaltung Steuern +7 %, dauerhaft | Akademien Forschung +10 %, dauerhaft
+[446]   [wechsel 5] ✕ Sieg: Kultur 1500 n. Chr. · Runde 98 Das Byzantinische Reich prägt Kunst, Wissen und Glauben eines ganzen Kontinents. Du kannst weiterspielen, solange du willst. Das Buch des Reiches Rückblick Weiterspielen
+      » ✕ | Das Buch des Reiches | Rückblick | Weiterspielen
+[471] Nach dem Wechsel {
+ "ep": 3,
+ "jahr": 1500,
+ "volk": "Byzantinisches Reich",
+ "titel": "Basileus der Rhomäer",
+ "staat": "Absolutismus",
+ "herr": "Romanos 32",
+ "haus": "Haus der Komnenen",
+ "fam": [
+  "Andronikos 11",
+  "Theodoros 5"
+ ],
+ "hof": [
+  "Feldmarschall Romanos Maniakes",
+  "Hofgelehrter Georgios Palaiologos",
+  "Baumeister Michael Phokas",
+  "Reichsverweser Georgios Kantakuzenos",
+  "Diplomat Romanos Phokas",
+  "Kanzler Leon Bryennios"
+ ],
+ "hofN": 6,
+ "hofV": 6,
+ "gov": [
+  "Andronikos Maniakes",
+  "Leon Kurkuas",
+  "Theodoros Maniakes"
+ ],
+ "govAlt": 0,
+ "passt": true,
+ "altHaus": [],
+ "kapitel": "Das Zeitalter der Entdeckungen: Byzantinisches Reich – Die Zeit verlangt viel vom Byzantinischen Reich. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "ki": [
+  "König von England Henry, Haus Howard",
+  "König von Spanien und Frankreich Armand, Haus Montmorency",
+  "Bojar von Serbien Zaharija, Haus Vukanović",
+  "Emir von Marokko und Algier Ahmad, Haus der Muradiden",
+  "König von Deutschland Albrecht, Haus Liechtenstein",
+  "Emira von Ägypten Schadschar ad-Durr, Haus Burdschi",
+  "Schah von Syrien und Mesopotamien Abbas, Haus Ustadschlu",
+  "Zar von Russland und Balkan Wassili, Haus der Rurikiden",
+  "Herzog von Livland und Finnland Åke, Haus Sture",
+  "Herzogin von Skandinavien Kirsten, Haus Hvide",
+  "Bojar der Kiewer Rus Wassili, Haus des Swenald",
+  "Kurfürst von Brandenburg Johann, Haus der Hohenzollern",
+  "Negus Nagast von Ägypten und Arabien Yohannes, Haus der Salomoniden",
+  "König von Westlicher Sudan Balama Sadiq, Haus Sonni"
+ ]
+}
+[471] PASS Epoche 3 erreicht
+[471] PASS Fenster beim Wechsel ohne Zufallsereignisse: 3 bis 5  5 von 5
+[471] PASS Herrscher bleibt Kaiser  Basileus der Rhomäer
+[471] PASS Herrschername der Zeit  Romanos 32, Haus der Komnenen
+[471] PASS Hofämter bleiben besetzt  ["Feldmarschall Romanos Maniakes","Hofgelehrter Georgios Palaiologos","Baumeister Michael Phokas","Reichsverweser Georgios Kantakuzenos","Diplomat Romanos Phokas","Kanzler Leon Bryennios"]
+[471] PASS Statthalter sind Nachfolger  ["Andronikos Maniakes","Leon Kurkuas","Theodoros Maniakes"]
+[471] PASS Kein Computerreich mit Haus der Antike  []
+[472] TAFEL rom {
+ "name": "Rom",
+ "kultur": "griechisch",
+ "bild": "griechisch",
+ "titel": [
+  "Kaiser des Römischen Reichs / Kaiserreich",
+  "Kaiser des Römischen Reichs / Kaiserreich",
+  "Kaiser des Römischen Reichs / Kaiserreich",
+  "Kaiser des Römischen Reichs / Kaiserreich"
+ ],
+ "staat": "Absolutismus",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Isaak Dukas, Andronikos Dukas, Basileios Angelos, Andronikos Laskaris, Michael Kantakuzenos, Isaak Angelos, Basileios Dukas, Nikephoros Dukas",
+ "herr": "Basileios, Konstantinos, Isaak, Basileios, Ioannes, Andronikos",
+ "frau": "Theophano, Theophano, Eudokia, Theodora, Zoe",
+ "haus": [
+  "Haus des Theophylakt",
+  "Tusculum",
+  "Crescentier",
+  "Frangipani"
+ ],
+ "truppen": "Spießknechte, Degenfechter, Musketiere, Pistolenreiter, Kanonen",
+ "gesicht": [
+  "gp_e3_1",
+  "gp_e3_0",
+  "vm_griechisch_n1"
+ ],
+ "hof": [
+  "vm_griechisch_n1",
+  "gp_e3_0",
+  "gp_e3_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_thrakisch_n1",
+  "vm_latein_n1",
+  "vm_kaukasisch_n1",
+  "vm_griechisch_m1"
+ ],
+ "portraet": "neuzeit",
+ "kapitel": "Das Zeitalter der Entdeckungen: Rom",
+ "kapiteltext": "Die Zeit verlangt viel von Rom. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[472] TAFEL westrom {
+ "name": "Weströmisches Reich",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "Kaiser im Westen / Kaiserreich",
+  "Kaiser im Westen / Kaiserreich",
+  "Kaiser im Westen / Kaiserreich",
+  "Kaiser im Westen / Kaiserreich"
+ ],
+ "staat": "Absolutismus",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Marco Medici, Enrico Orsini, Bartolomeo Orsini, Cosimo Contarini, Francesco Morosini, Enrico Gonzaga, Ludovico Colonna, Cosimo Farnese",
+ "herr": "Enrico, Francesco, Francesco, Federico, Enrico, Francesco",
+ "frau": "Isabella, Margherita, Costanza, Costanza, Lucrezia",
+ "haus": [
+  "Haus des Theophylakt",
+  "Tusculum",
+  "Crescentier",
+  "Frangipani"
+ ],
+ "truppen": "Spießknechte, Degenfechter, Musketiere, Pistolenreiter, Kanonen",
+ "gesicht": [
+  "gp_e3_1",
+  "vm_latein_n1",
+  "gp_e3_0"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e3_0",
+  "gp_e3_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_iberisch_n1",
+  "vm_griechisch_n1",
+  "vm_thrakisch_n1",
+  "vm_latein_m1"
+ ],
+ "portraet": "neuzeit",
+ "kapitel": "Das Zeitalter der Entdeckungen: Weströmisches Reich",
+ "kapiteltext": "Die Zeit verlangt viel vom Weströmischen Reich. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[472] TAFEL ostrom {
+ "name": "Oströmisches Reich",
+ "kultur": "griechisch",
+ "bild": "griechisch",
+ "titel": [
+  "Basileus der Rhomäer / Kaiserreich",
+  "Basileus der Rhomäer / Kaiserreich",
+  "Basileus der Rhomäer / Kaiserreich",
+  "Basileus der Rhomäer / Kaiserreich"
+ ],
+ "staat": "Absolutismus",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Isaak Kantakuzenos, Andronikos Skleros, Basileios Laskaris, Basileios Phokas, Alexios Palaiologos, Bardas Bryennios, Nikephoros Komnenos, Alexios Laskaris",
+ "herr": "Andronikos, Leon, Romanos, Ioannes, Basileios, Michael",
+ "frau": "Zoe, Maria, Helena, Theodora, Theophano",
+ "haus": [
+  "Lakapenen",
+  "Makedonen",
+  "Dukas",
+  "Komnenen",
+  "Angeloi"
+ ],
+ "truppen": "Spießknechte, Degenfechter, Musketiere, Kataphrakten, Kanonen",
+ "gesicht": [
+  "gp_e3_0",
+  "vm_griechisch_n1",
+  "gp_e3_1"
+ ],
+ "hof": [
+  "vm_griechisch_n1",
+  "gp_e3_0",
+  "gp_e3_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_thrakisch_n1",
+  "vm_latein_n1",
+  "vm_kaukasisch_n1",
+  "vm_griechisch_m1"
+ ],
+ "portraet": "neuzeit",
+ "kapitel": "Das Zeitalter der Entdeckungen: Oströmisches Reich",
+ "kapiteltext": "Die Zeit verlangt viel vom Oströmischen Reich. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[472] TAFEL byzanz {
+ "name": "Byzantinisches Reich",
+ "kultur": "griechisch",
+ "bild": "griechisch",
+ "titel": [
+  "Basileus der Rhomäer / Kaiserreich",
+  "Basileus der Rhomäer / Kaiserreich",
+  "Basileus der Rhomäer / Kaiserreich",
+  "Basileus der Rhomäer / Kaiserreich"
+ ],
+ "staat": "Absolutismus",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Nikephoros Laskaris, Basileios Kurkuas, Nikephoros Phokas, Andronikos Phokas, Alexios Laskaris, Bardas Palaiologos, Isaak Phokas, Michael Skleros",
+ "herr": "Romanos, Ioannes, Manuel, Konstantinos, Isaak, Konstantinos",
+ "frau": "Maria, Helena, Theodora, Theophano, Anna",
+ "haus": [
+  "Lakapenen",
+  "Makedonen",
+  "Dukas",
+  "Komnenen",
+  "Angeloi"
+ ],
+ "truppen": "Spießknechte, Degenfechter, Musketiere, Kataphrakten, Kanonen",
+ "gesicht": [
+  "vm_griechisch_n1",
+  "gp_e3_0",
+  "gp_e3_1"
+ ],
+ "hof": [
+  "vm_griechisch_n1",
+  "gp_e3_0",
+  "gp_e3_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_thrakisch_n1",
+  "vm_latein_n1",
+  "vm_kaukasisch_n1",
+  "vm_griechisch_m1"
+ ],
+ "portraet": "neuzeit",
+ "kapitel": "Das Zeitalter der Entdeckungen: Byzantinisches Reich",
+ "kapiteltext": "Die Zeit verlangt viel vom Byzantinischen Reich. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[472] TAFEL rhomaeer {
+ "name": "Rhomäerreich",
+ "kultur": "griechisch",
+ "bild": "griechisch",
+ "titel": [
+  "Basileus der Rhomäer / Kaiserreich",
+  "Basileus der Rhomäer / Kaiserreich",
+  "Basileus der Rhomäer / Kaiserreich",
+  "Basileus der Rhomäer / Kaiserreich"
+ ],
+ "staat": "Absolutismus",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Georgios Komnenos, Isaak Laskaris, Ioannes Dukas, Ioannes Komnenos, Isaak Skleros, Isaak Maniakes, Georgios Kurkuas, Bardas Kantakuzenos",
+ "herr": "Basileios, Romanos, Ioannes, Konstantinos, Theodoros, Andronikos",
+ "frau": "Helena, Theophano, Irene, Eudokia, Irene",
+ "haus": [
+  "Palaiologen",
+  "Kantakuzenen",
+  "Laskariden"
+ ],
+ "truppen": "Spießknechte, Degenfechter, Musketiere, Pistolenreiter, Kanonen",
+ "gesicht": [
+  "vm_griechisch_n1",
+  "gp_e3_0",
+  "gp_e3_1"
+ ],
+ "hof": [
+  "vm_griechisch_n1",
+  "gp_e3_0",
+  "gp_e3_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_thrakisch_n1",
+  "vm_latein_n1",
+  "vm_kaukasisch_n1",
+  "vm_griechisch_m1"
+ ],
+ "portraet": "neuzeit",
+ "kapitel": "Das Zeitalter der Entdeckungen: Rhomäerreich",
+ "kapiteltext": "Die Zeit verlangt viel vom Rhomäerreich. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[472] TAFEL kirchenstaat {
+ "name": "Kirchenstaat",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "Signore des Kirchenstaats / Signoria",
+  "Herzog von Westanatolien / Herzogtum",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Absolutismus",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Pompeo Savelli, Camillo Borghese, Alessandro della Rovere, Marcantonio Borghese, Pompeo Colonna, Paolo della Rovere, Virginio Massimo, Bartolomeo della Rovere",
+ "herr": "Marcantonio, Bartolomeo, Francesco, Paolo, Paolo, Alessandro",
+ "frau": "Olimpia, Felice, Felice, Vittoria, Olimpia",
+ "haus": [
+  "della Rovere",
+  "Medici",
+  "Farnese",
+  "Borghese",
+  "Colonna"
+ ],
+ "truppen": "Spießknechte, Degenfechter, Musketiere, Pistolenreiter, Kanonen",
+ "gesicht": [
+  "vm_latein_n1",
+  "gp_e3_0",
+  "gp_e3_1"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e3_0",
+  "gp_e3_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_iberisch_n1",
+  "vm_griechisch_n1",
+  "vm_thrakisch_n1",
+  "vm_latein_m1"
+ ],
+ "portraet": "neuzeit",
+ "kapitel": "Das Zeitalter der Entdeckungen: Kirchenstaat",
+ "kapiteltext": "Die Zeit verlangt viel vom Kirchenstaat. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[472] TAFEL italien_staaten {
+ "name": "Italienische Staaten",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "Signore der Italienischen Staaten / Signoria",
+  "Herzog von Westanatolien / Herzogtum",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Absolutismus",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Galeazzo Malatesta, Ercole Bentivoglio, Ercole Sforza, Ercole Gonzaga, Gian Giacomo Trivulzio, Ferrante Trivulzio, Alfonso Malatesta, Ludovico Malatesta",
+ "herr": "Guidobaldo, Galeazzo, Galeazzo, Ercole, Ferrante, Bartolomeo",
+ "frau": "Lucrezia, Beatrice, Bianca, Elisabetta, Elisabetta",
+ "haus": [
+  "Medici",
+  "Farnese",
+  "Gonzaga",
+  "Sforza",
+  "Este"
+ ],
+ "truppen": "Spießknechte, Degenfechter, Musketiere, Pistolenreiter, Kanonen",
+ "gesicht": [
+  "vm_latein_n1",
+  "gp_e3_1",
+  "gp_e3_0"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e3_0",
+  "gp_e3_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_iberisch_n1",
+  "vm_griechisch_n1",
+  "vm_thrakisch_n1",
+  "vm_latein_m1"
+ ],
+ "portraet": "neuzeit",
+ "kapitel": "Das Zeitalter der Entdeckungen: Italienische Staaten",
+ "kapiteltext": "Die Zeit verlangt viel von den Italienischen Staaten. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[472] TAFEL sizilien_kgr {
+ "name": "Königreich Sizilien",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "König von Sizilien / Königreich",
+  "König von Sizilien / Königreich",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Absolutismus",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Cosimo Sforza, Lorenzo Visconti, Ludovico Morosini, Lorenzo Visconti, Francesco Doria, Ludovico Visconti, Enrico Visconti, Federico Dandolo",
+ "herr": "Francesco, Bartolomeo, Pietro, Cosimo, Bartolomeo, Andrea",
+ "frau": "Beatrice, Lucrezia, Costanza, Margherita, Giulia",
+ "haus": [
+  "Hauteville",
+  "Staufer",
+  "Anjou",
+  "Barcelona"
+ ],
+ "truppen": "Spießknechte, Degenfechter, Musketiere, Pistolenreiter, Kanonen",
+ "gesicht": [
+  "gp_e3_0",
+  "vm_latein_n1",
+  "gp_e3_1"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e3_0",
+  "gp_e3_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_iberisch_n1",
+  "vm_griechisch_n1",
+  "vm_thrakisch_n1",
+  "vm_latein_m1"
+ ],
+ "portraet": "neuzeit",
+ "kapitel": "Das Zeitalter der Entdeckungen: Königreich Sizilien",
+ "kapiteltext": "Die Zeit verlangt viel vom Königreich Sizilien. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[472] TAFEL neapel {
+ "name": "Königreich Neapel",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "König von Neapel / Königreich",
+  "König von Neapel / Königreich",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Absolutismus",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Fabrizio Micheroux, Luigi d'Avalos, Giovanni d'Avalos, Giuseppe Caracciolo, Carlo Pignatelli, Fabrizio d'Avalos, Gennaro d'Avalos, Diego Micheroux",
+ "herr": "Mario, Gennaro, Tiberio, Mario, Luigi, Carlo",
+ "frau": "Carolina, Giovanna, Giovanna, Giovanna, Eleonora",
+ "haus": [
+  "Trastámara",
+  "Aragona",
+  "Carafa"
+ ],
+ "truppen": "Spießknechte, Degenfechter, Musketiere, Pistolenreiter, Kanonen",
+ "gesicht": [
+  "gp_e3_0",
+  "gp_e3_1",
+  "vm_latein_n1"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e3_0",
+  "gp_e3_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_iberisch_n1",
+  "vm_griechisch_n1",
+  "vm_thrakisch_n1",
+  "vm_latein_m1"
+ ],
+ "portraet": "neuzeit",
+ "kapitel": "Das Zeitalter der Entdeckungen: Königreich Neapel",
+ "kapiteltext": "Die Zeit verlangt viel vom Königreich Neapel. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[472] TAFEL venedig {
+ "name": "Republik Venedig",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "Signore der Republik Venedig / Signoria",
+  "Herzog von Westanatolien / Herzogtum",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Absolutismus",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Francesco Contarini, Domenico Emo, Nicolò Zorzi, Andrea Barbarigo, Nicolò Gradenigo, Ordelafo Candiano, Lorenzo Barbarigo, Alvise Mocenigo",
+ "herr": "Domenico, Ordelafo, Francesco, Domenico, Marco, Enrico",
+ "frau": "Caterina, Bianca, Morosina, Bianca, Marina",
+ "haus": [
+  "Loredan",
+  "Gritti",
+  "Mocenigo",
+  "Venier"
+ ],
+ "truppen": "Spießknechte, Degenfechter, Musketiere, Pistolenreiter, Kanonen",
+ "gesicht": [
+  "gp_e3_0",
+  "vm_latein_n1",
+  "gp_e3_1"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e3_0",
+  "gp_e3_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_iberisch_n1",
+  "vm_griechisch_n1",
+  "vm_thrakisch_n1",
+  "vm_latein_m1"
+ ],
+ "portraet": "neuzeit",
+ "kapitel": "Das Zeitalter der Entdeckungen: Republik Venedig",
+ "kapiteltext": "Die Zeit verlangt viel von der Republik Venedig. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[472] TAFEL florenz {
+ "name": "Republik Florenz",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "Signore der Republik Florenz / Signoria",
+  "Herzog von Westanatolien / Herzogtum",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Absolutismus",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Cosimo Giacomini, Paolo Ferrucci, Antonio Capponi, Giovanni Ferrucci, Jacopo Pitti, Filippo Strozzi, Filippo Tosinghi, Giovanni Ricci",
+ "herr": "Filippo, Francesco, Filippo, Bernardo, Niccolò, Francesco",
+ "frau": "Contessina, Lucrezia, Maria, Lucrezia, Lucrezia",
+ "haus": [
+  "Medici",
+  "Soderini",
+  "Strozzi"
+ ],
+ "truppen": "Spießknechte, Degenfechter, Musketiere, Pistolenreiter, Kanonen",
+ "gesicht": [
+  "gp_e3_1",
+  "gp_e3_0",
+  "vm_latein_n1"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e3_0",
+  "gp_e3_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_iberisch_n1",
+  "vm_griechisch_n1",
+  "vm_thrakisch_n1",
+  "vm_latein_m1"
+ ],
+ "portraet": "neuzeit",
+ "kapitel": "Das Zeitalter der Entdeckungen: Republik Florenz",
+ "kapiteltext": "Die Zeit verlangt viel von der Republik Florenz. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[472] TAFEL osmanen {
+ "name": "Osmanisches Reich",
+ "kultur": "steppe",
+ "bild": "arabisch",
+ "titel": [
+  "Bey des Osmanischen Reichs / Beylik",
+  "Beylerbey von Westanatolien / Beylerbeylik",
+  "Sultan von Italien / Sultanat",
+  "Padischah von Italien und Griechenland / Osmanisches Reich"
+ ],
+ "staat": "Absolutismus",
+ "amt": "Bitikchi, Noyan der Tumen, Hofgelehrter, Baumeister, Diplomat, Heermeister, Darughachi, gov",
+ "namen": "Selim Agha, Kara Mustafa Agha, Lala Mustafa Sokollu, Bayezid Çelebi, Turgut Efendi, Hüseyin Efendi, Kara Mustafa Efendi, Ahmed Efendi",
+ "herr": "Selim, Kara Mustafa, Turgut, Bayezid, Ahmed, Murad",
+ "frau": "Nurbanu, Safiye, Hafsa, Safiye, Mihrimah",
+ "haus": [
+  "Osmanen",
+  "Köprülü"
+ ],
+ "truppen": "Lanzenkrieger, Yaya-Fußkämpfer, Bogenschützen, Timarioten, Kanonen",
+ "gesicht": [
+  "vm_arabisch_x1",
+  "vm_arabisch_n1",
+  "vm_arabisch_m1"
+ ],
+ "hof": [
+  "vm_arabisch_x1",
+  "vm_arabisch_m1",
+  "vm_arabisch_n1",
+  "hof_statthalter_steppe",
+  "hof_berater_steppe",
+  "vm_steppe_n1",
+  "vm_persisch_n1",
+  "vm_steppe_x1",
+  "vm_steppe_m1"
+ ],
+ "portraet": "orient",
+ "kapitel": "Das Haus Osman",
+ "kapiteltext": "Aus einem kleinen Fürstentum in Bithynien ist ein Reich geworden, das auf zwei Kontinenten liegt. Die Sultane führen Janitscharen, Kanonen und eine starke Flotte. Ihr Ziel ist die Stadt am Bosporus, d",
+ "schritte": "Die Stadt am Bosporus | Anatolien | Das Arsenal"
+}
+[472] TAFEL frankreich {
+ "name": "Königreich Frankreich",
+ "kultur": "keltisch",
+ "bild": "keltisch",
+ "titel": [
+  "König von Frankreich / Königreich",
+  "König von Frankreich / Königreich",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Absolutismus",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "François de Vauban, Anne-Hilarion de Condé, Gaston de Guise, Henri de Vauban, Anne-Hilarion de Turenne, Gaston de Vauban, Sébastien de Villars, Anne-Hilarion Colbert",
+ "herr": "Louis, Armand, Sébastien, Gabriel, Charles, Louis",
+ "frau": "Anne, Louise, Marie, Louise, Catherine",
+ "haus": [
+  "Karolinger",
+  "Robertiner",
+  "Kapetinger",
+  "Vermandois"
+ ],
+ "truppen": "Spießknechte, Degenfechter, Musketiere, Pistolenreiter, Kanonen",
+ "gesicht": [
+  "vm_keltisch_n1",
+  "gp_e3_1",
+  "gp_e3_0"
+ ],
+ "hof": [
+  "vm_keltisch_n1",
+  "gp_e3_0",
+  "gp_e3_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_britisch_n1",
+  "vm_germanisch_n1",
+  "vm_keltisch_m1"
+ ],
+ "portraet": "neuzeit",
+ "kapitel": "Das Zeitalter der Entdeckungen: Königreich Frankreich",
+ "kapiteltext": "Die Zeit verlangt viel vom Königreich Frankreich. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[472] TAFEL frankreich_nz {
+ "name": "Königreich Frankreich",
+ "kultur": "keltisch",
+ "bild": "keltisch",
+ "titel": [
+  "König von Frankreich / Königreich",
+  "König von Frankreich / Königreich",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Absolutismus",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Gaston de Condé, François de Guise, François de Monluc, Charles de Montmorency, Gaston de La Palice, Henri de Guise, François de Guise, Gaston de Bayard",
+ "herr": "François, Sébastien, Charles, Claude, Blaise, Jacques",
+ "frau": "Marguerite, Catherine, Catherine, Catherine, Catherine",
+ "haus": [
+  "Valois",
+  "Bourbon",
+  "Guise",
+  "Montmorency"
+ ],
+ "truppen": "Spießknechte, Degenfechter, Musketiere, Pistolenreiter, Kanonen",
+ "gesicht": [
+  "vm_keltisch_n1",
+  "gp_e3_0",
+  "gp_e3_1"
+ ],
+ "hof": [
+  "vm_keltisch_n1",
+  "gp_e3_0",
+  "gp_e3_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_britisch_n1",
+  "vm_germanisch_n1",
+  "vm_keltisch_m1"
+ ],
+ "portraet": "neuzeit",
+ "kapitel": "Das Zeitalter der Entdeckungen: Königreich Frankreich",
+ "kapiteltext": "Die Zeit verlangt viel vom Königreich Frankreich. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[472] TAFEL kastilien {
+ "name": "Kastilien",
+ "kultur": "iberisch",
+ "bild": "iberisch",
+ "titel": [
+  "Fürst von Kastilien / Fürstentum",
+  "Herzog von Westanatolien / Herzogtum",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Absolutismus",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Íñigo Enríquez, Diego de Moncada, Pedro Enríquez, Gonzalo de Alarcón, Alonso Fernández de Córdoba, Hugo de Moncada, Alonso de Mendoza, Íñigo Navarro",
+ "herr": "Gonzalo, Juan, Gonzalo, Fadrique, Hernán, Francisco",
+ "frau": "Isabel, Isabel, Germana, Isabel, Juana",
+ "haus": [
+  "Trastámara",
+  "Habsburg",
+  "Mendoza"
+ ],
+ "truppen": "Tercio-Pikeniere, Degenfechter, Musketiere, Pistolenreiter, Kanonen",
+ "gesicht": [
+  "gp_e3_0",
+  "vm_iberisch_n1",
+  "gp_e3_1"
+ ],
+ "hof": [
+  "vm_iberisch_n1",
+  "gp_e3_0",
+  "gp_e3_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_latein_n1",
+  "vm_griechisch_n1",
+  "vm_iberisch_m1"
+ ],
+ "portraet": "neuzeit",
+ "kapitel": "Das Zeitalter der Entdeckungen: Kastilien",
+ "kapiteltext": "Die Zeit verlangt viel von Kastilien. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[472] TAFEL hrr {
+ "name": "Heiliges Römisches Reich",
+ "kultur": "germanisch",
+ "bild": "germanisch",
+ "titel": [
+  "Kaiser des Heiligen Römischen Reichs / Kaiserreich",
+  "Kaiser des Heiligen Römischen Reichs / Kaiserreich",
+  "Kaiser des Heiligen Römischen Reichs / Kaiserreich",
+  "Kaiser des Heiligen Römischen Reichs / Kaiserreich"
+ ],
+ "staat": "Absolutismus",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Friedrich von Hessen, Philipp von der Pfalz, Albrecht Truchsess, Wilhelm von Bayern, Philipp von der Pfalz, Christoph Schertlin, Christoph von Bayern, Ulrich von der Pfalz",
+ "herr": "Wilhelm, Ludwig, Otto, Friedrich, Friedrich, Wolfgang",
+ "frau": "Sabina, Elisabeth, Anna, Kunigunde, Elisabeth",
+ "haus": [
+  "Habsburg",
+  "Luxemburg",
+  "Wittelsbacher"
+ ],
+ "truppen": "Spießknechte, Degenfechter, Musketiere, Pistolenreiter, Kanonen",
+ "gesicht": [
+  "gp_e3_1",
+  "vm_germanisch_n1",
+  "gp_e3_0"
+ ],
+ "hof": [
+  "vm_germanisch_n1",
+  "gp_e3_0",
+  "gp_e3_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_nordisch_n1",
+  "vm_keltisch_n1",
+  "vm_britisch_n1",
+  "vm_germanisch_m1"
+ ],
+ "portraet": "neuzeit",
+ "kapitel": "Das Zeitalter der Entdeckungen: Heiliges Römisches Reich",
+ "kapiteltext": "Die Zeit verlangt viel vom Heiligen Römischen Reich. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[472] TAFEL habsburg {
+ "name": "Habsburgermonarchie",
+ "kultur": "germanisch",
+ "bild": "germanisch",
+ "titel": [
+  "Fürst der Habsburgermonarchie / Fürstentum",
+  "Herzog von Westanatolien / Herzogtum",
+  "König von Italien / Königreich",
+  "Kaiser von Italien und Griechenland / Kaiserreich"
+ ],
+ "staat": "Absolutismus",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Wolfgang Graf Salm, Lazarus Montecuccoli, Raimund von Starhemberg, Johann von Dietrichstein, Sigmund von Frundsberg, Lazarus Khevenhüller, Georg von Schwendi, Sigmund von Trauttmansdorff",
+ "herr": "Niklas, Raimund, Leonhard, Johann, Georg, Leonhard",
+ "frau": "Anna, Maria, Margarete, Margarete, Anna",
+ "haus": [
+  "Habsburg",
+  "Starhemberg",
+  "Liechtenstein"
+ ],
+ "truppen": "Spießknechte, Degenfechter, Musketiere, Pistolenreiter, Kanonen",
+ "gesicht": [
+  "vm_germanisch_n1",
+  "gp_e3_1",
+  "gp_e3_0"
+ ],
+ "hof": [
+  "vm_germanisch_n1",
+  "gp_e3_0",
+  "gp_e3_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_nordisch_n1",
+  "vm_keltisch_n1",
+  "vm_britisch_n1",
+  "vm_germanisch_m1"
+ ],
+ "portraet": "neuzeit",
+ "kapitel": "Das Zeitalter der Entdeckungen: Habsburgermonarchie",
+ "kapiteltext": "Die Zeit verlangt viel von der Habsburgermonarchie. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[472] TAFEL england {
+ "name": "Königreich England",
+ "kultur": "britisch",
+ "bild": "britisch",
+ "titel": [
+  "König von England / Königreich",
+  "König von England / Königreich",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Absolutismus",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Henry Percy, George Howard, William Cecil, Robert Brandon, Oliver Talbot, Francis Dudley, Francis Talbot, Philip Brandon",
+ "herr": "Philip, Walter, Philip, Philip, George, Walter",
+ "frau": "Catherine, Mary, Elizabeth, Margaret, Elizabeth",
+ "haus": [
+  "Tudor",
+  "Stuart",
+  "Howard",
+  "Seymour"
+ ],
+ "truppen": "Spießknechte, Degenfechter, Langbogenschützen, Pistolenreiter, Kanonen",
+ "gesicht": [
+  "gp_e3_1",
+  "gp_e3_0",
+  "vm_britisch_n1"
+ ],
+ "hof": [
+  "vm_britisch_n1",
+  "gp_e3_0",
+  "gp_e3_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_keltisch_n1",
+  "vm_germanisch_n1",
+  "vm_britisch_m1"
+ ],
+ "portraet": "neuzeit",
+ "kapitel": "Das Zeitalter der Entdeckungen: Königreich England",
+ "kapiteltext": "Die Zeit verlangt viel vom Königreich England. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[472] TAFEL langobarden {
+ "name": "Langobarden",
+ "kultur": "germanisch",
+ "bild": "germanisch",
+ "titel": [
+  "Fürst der Langobarden / Fürstentum",
+  "Herzog von Westanatolien / Herzogtum",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Absolutismus",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Christian von Hessen, Ottheinrich von Sachsen, Georg von Wallenstein, Albrecht von Pappenheim, Albrecht von Wallenstein, Ottheinrich von Hessen, Joachim von Hessen, Gottfried von Wallenstein",
+ "herr": "Joachim, Georg, Ernst, Albrecht, Joachim, Friedrich",
+ "frau": "Sophie, Katharina, Elisabeth, Elisabeth, Anna",
+ "haus": [
+  "Landulfiden",
+  "Haus des Arichis",
+  "Haus des Atto"
+ ],
+ "truppen": "Spießknechte, Degenfechter, Musketiere, Pistolenreiter, Kanonen",
+ "gesicht": [
+  "gp_e3_0",
+  "gp_e3_1",
+  "vm_germanisch_n1"
+ ],
+ "hof": [
+  "vm_germanisch_n1",
+  "gp_e3_0",
+  "gp_e3_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_nordisch_n1",
+  "vm_keltisch_n1",
+  "vm_britisch_n1",
+  "vm_germanisch_m1"
+ ],
+ "portraet": "neuzeit",
+ "kapitel": "Das Zeitalter der Entdeckungen: Langobarden",
+ "kapiteltext": "Die Zeit verlangt viel von den Langobarden. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[472] FORSCH {"runde":0,"ep":3,"jahr":1500,"rate":192.2,"offen":5,"ohneWende":5,"kosten":178,"epGesamt":24,"epMein":0,"res":null}
+[472] PASS Herrscher hat Familie  ["Andronikos 11","Theodoros 5"]
+[472] TAFEL rom {
+ "name": "Rom",
+ "kultur": "griechisch",
+ "bild": "griechisch",
+ "titel": [
+  "Kaiser des Römischen Reichs / Kaiserreich",
+  "Kaiser des Römischen Reichs / Kaiserreich",
+  "Kaiser des Römischen Reichs / Kaiserreich",
+  "Kaiser des Römischen Reichs / Kaiserreich"
+ ],
+ "staat": "Absolutismus",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Isaak Dukas, Andronikos Dukas, Basileios Angelos, Andronikos Laskaris, Michael Kantakuzenos, Isaak Angelos, Basileios Dukas, Nikephoros Dukas",
+ "herr": "Basileios, Konstantinos, Isaak, Basileios, Ioannes, Andronikos",
+ "frau": "Theophano, Theophano, Eudokia, Theodora, Zoe",
+ "haus": [
+  "Haus des Theophylakt",
+  "Tusculum",
+  "Crescentier",
+  "Frangipani"
+ ],
+ "truppen": "Spießknechte, Degenfechter, Musketiere, Pistolenreiter, Kanonen",
+ "gesicht": [
+  "gp_e3_1",
+  "gp_e3_0",
+  "vm_griechisch_n1"
+ ],
+ "hof": [
+  "vm_griechisch_n1",
+  "gp_e3_0",
+  "gp_e3_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_thrakisch_n1",
+  "vm_latein_n1",
+  "vm_kaukasisch_n1",
+  "vm_griechisch_m1"
+ ],
+ "portraet": "neuzeit",
+ "kapitel": "Das Zeitalter der Entdeckungen: Rom",
+ "kapiteltext": "Die Zeit verlangt viel von Rom. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[472] TAFEL westrom {
+ "name": "Weströmisches Reich",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "Kaiser im Westen / Kaiserreich",
+  "Kaiser im Westen / Kaiserreich",
+  "Kaiser im Westen / Kaiserreich",
+  "Kaiser im Westen / Kaiserreich"
+ ],
+ "staat": "Absolutismus",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Marco Medici, Enrico Orsini, Bartolomeo Orsini, Cosimo Contarini, Francesco Morosini, Enrico Gonzaga, Ludovico Colonna, Cosimo Farnese",
+ "herr": "Enrico, Francesco, Francesco, Federico, Enrico, Francesco",
+ "frau": "Isabella, Margherita, Costanza, Costanza, Lucrezia",
+ "haus": [
+  "Haus des Theophylakt",
+  "Tusculum",
+  "Crescentier",
+  "Frangipani"
+ ],
+ "truppen": "Spießknechte, Degenfechter, Musketiere, Pistolenreiter, Kanonen",
+ "gesicht": [
+  "gp_e3_1",
+  "vm_latein_n1",
+  "gp_e3_0"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e3_0",
+  "gp_e3_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_iberisch_n1",
+  "vm_griechisch_n1",
+  "vm_thrakisch_n1",
+  "vm_latein_m1"
+ ],
+ "portraet": "neuzeit",
+ "kapitel": "Das Zeitalter der Entdeckungen: Weströmisches Reich",
+ "kapiteltext": "Die Zeit verlangt viel vom Weströmischen Reich. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[472] TAFEL ostrom {
+ "name": "Oströmisches Reich",
+ "kultur": "griechisch",
+ "bild": "griechisch",
+ "titel": [
+  "Basileus der Rhomäer / Kaiserreich",
+  "Basileus der Rhomäer / Kaiserreich",
+  "Basileus der Rhomäer / Kaiserreich",
+  "Basileus der Rhomäer / Kaiserreich"
+ ],
+ "staat": "Absolutismus",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Isaak Kantakuzenos, Andronikos Skleros, Basileios Laskaris, Basileios Phokas, Alexios Palaiologos, Bardas Bryennios, Nikephoros Komnenos, Alexios Laskaris",
+ "herr": "Andronikos, Leon, Romanos, Ioannes, Basileios, Michael",
+ "frau": "Zoe, Maria, Helena, Theodora, Theophano",
+ "haus": [
+  "Lakapenen",
+  "Makedonen",
+  "Dukas",
+  "Komnenen",
+  "Angeloi"
+ ],
+ "truppen": "Spießknechte, Degenfechter, Musketiere, Kataphrakten, Kanonen",
+ "gesicht": [
+  "gp_e3_0",
+  "vm_griechisch_n1",
+  "gp_e3_1"
+ ],
+ "hof": [
+  "vm_griechisch_n1",
+  "gp_e3_0",
+  "gp_e3_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_thrakisch_n1",
+  "vm_latein_n1",
+  "vm_kaukasisch_n1",
+  "vm_griechisch_m1"
+ ],
+ "portraet": "neuzeit",
+ "kapitel": "Das Zeitalter der Entdeckungen: Oströmisches Reich",
+ "kapiteltext": "Die Zeit verlangt viel vom Oströmischen Reich. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[472] TAFEL byzanz {
+ "name": "Byzantinisches Reich",
+ "kultur": "griechisch",
+ "bild": "griechisch",
+ "titel": [
+  "Basileus der Rhomäer / Kaiserreich",
+  "Basileus der Rhomäer / Kaiserreich",
+  "Basileus der Rhomäer / Kaiserreich",
+  "Basileus der Rhomäer / Kaiserreich"
+ ],
+ "staat": "Absolutismus",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Nikephoros Laskaris, Basileios Kurkuas, Nikephoros Phokas, Andronikos Phokas, Alexios Laskaris, Bardas Palaiologos, Isaak Phokas, Michael Skleros",
+ "herr": "Romanos, Ioannes, Manuel, Konstantinos, Isaak, Konstantinos",
+ "frau": "Maria, Helena, Theodora, Theophano, Anna",
+ "haus": [
+  "Lakapenen",
+  "Makedonen",
+  "Dukas",
+  "Komnenen",
+  "Angeloi"
+ ],
+ "truppen": "Spießknechte, Degenfechter, Musketiere, Kataphrakten, Kanonen",
+ "gesicht": [
+  "vm_griechisch_n1",
+  "gp_e3_0",
+  "gp_e3_1"
+ ],
+ "hof": [
+  "vm_griechisch_n1",
+  "gp_e3_0",
+  "gp_e3_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_thrakisch_n1",
+  "vm_latein_n1",
+  "vm_kaukasisch_n1",
+  "vm_griechisch_m1"
+ ],
+ "portraet": "neuzeit",
+ "kapitel": "Das Zeitalter der Entdeckungen: Byzantinisches Reich",
+ "kapiteltext": "Die Zeit verlangt viel vom Byzantinischen Reich. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[472] TAFEL rhomaeer {
+ "name": "Rhomäerreich",
+ "kultur": "griechisch",
+ "bild": "griechisch",
+ "titel": [
+  "Basileus der Rhomäer / Kaiserreich",
+  "Basileus der Rhomäer / Kaiserreich",
+  "Basileus der Rhomäer / Kaiserreich",
+  "Basileus der Rhomäer / Kaiserreich"
+ ],
+ "staat": "Absolutismus",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Georgios Komnenos, Isaak Laskaris, Ioannes Dukas, Ioannes Komnenos, Isaak Skleros, Isaak Maniakes, Georgios Kurkuas, Bardas Kantakuzenos",
+ "herr": "Basileios, Romanos, Ioannes, Konstantinos, Theodoros, Andronikos",
+ "frau": "Helena, Theophano, Irene, Eudokia, Irene",
+ "haus": [
+  "Palaiologen",
+  "Kantakuzenen",
+  "Laskariden"
+ ],
+ "truppen": "Spießknechte, Degenfechter, Musketiere, Pistolenreiter, Kanonen",
+ "gesicht": [
+  "vm_griechisch_n1",
+  "gp_e3_0",
+  "gp_e3_1"
+ ],
+ "hof": [
+  "vm_griechisch_n1",
+  "gp_e3_0",
+  "gp_e3_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_thrakisch_n1",
+  "vm_latein_n1",
+  "vm_kaukasisch_n1",
+  "vm_griechisch_m1"
+ ],
+ "portraet": "neuzeit",
+ "kapitel": "Das Zeitalter der Entdeckungen: Rhomäerreich",
+ "kapiteltext": "Die Zeit verlangt viel vom Rhomäerreich. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[472] TAFEL kirchenstaat {
+ "name": "Kirchenstaat",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "Signore des Kirchenstaats / Signoria",
+  "Herzog von Westanatolien / Herzogtum",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Absolutismus",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Pompeo Savelli, Camillo Borghese, Alessandro della Rovere, Marcantonio Borghese, Pompeo Colonna, Paolo della Rovere, Virginio Massimo, Bartolomeo della Rovere",
+ "herr": "Marcantonio, Bartolomeo, Francesco, Paolo, Paolo, Alessandro",
+ "frau": "Olimpia, Felice, Felice, Vittoria, Olimpia",
+ "haus": [
+  "della Rovere",
+  "Medici",
+  "Farnese",
+  "Borghese",
+  "Colonna"
+ ],
+ "truppen": "Spießknechte, Degenfechter, Musketiere, Pistolenreiter, Kanonen",
+ "gesicht": [
+  "vm_latein_n1",
+  "gp_e3_0",
+  "gp_e3_1"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e3_0",
+  "gp_e3_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_iberisch_n1",
+  "vm_griechisch_n1",
+  "vm_thrakisch_n1",
+  "vm_latein_m1"
+ ],
+ "portraet": "neuzeit",
+ "kapitel": "Das Zeitalter der Entdeckungen: Kirchenstaat",
+ "kapiteltext": "Die Zeit verlangt viel vom Kirchenstaat. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[472] TAFEL italien_staaten {
+ "name": "Italienische Staaten",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "Signore der Italienischen Staaten / Signoria",
+  "Herzog von Westanatolien / Herzogtum",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Absolutismus",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Galeazzo Malatesta, Ercole Bentivoglio, Ercole Sforza, Ercole Gonzaga, Gian Giacomo Trivulzio, Ferrante Trivulzio, Alfonso Malatesta, Ludovico Malatesta",
+ "herr": "Guidobaldo, Galeazzo, Galeazzo, Ercole, Ferrante, Bartolomeo",
+ "frau": "Lucrezia, Beatrice, Bianca, Elisabetta, Elisabetta",
+ "haus": [
+  "Medici",
+  "Farnese",
+  "Gonzaga",
+  "Sforza",
+  "Este"
+ ],
+ "truppen": "Spießknechte, Degenfechter, Musketiere, Pistolenreiter, Kanonen",
+ "gesicht": [
+  "vm_latein_n1",
+  "gp_e3_1",
+  "gp_e3_0"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e3_0",
+  "gp_e3_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_iberisch_n1",
+  "vm_griechisch_n1",
+  "vm_thrakisch_n1",
+  "vm_latein_m1"
+ ],
+ "portraet": "neuzeit",
+ "kapitel": "Das Zeitalter der Entdeckungen: Italienische Staaten",
+ "kapiteltext": "Die Zeit verlangt viel von den Italienischen Staaten. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[472] TAFEL sizilien_kgr {
+ "name": "Königreich Sizilien",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "König von Sizilien / Königreich",
+  "König von Sizilien / Königreich",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Absolutismus",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Cosimo Sforza, Lorenzo Visconti, Ludovico Morosini, Lorenzo Visconti, Francesco Doria, Ludovico Visconti, Enrico Visconti, Federico Dandolo",
+ "herr": "Francesco, Bartolomeo, Pietro, Cosimo, Bartolomeo, Andrea",
+ "frau": "Beatrice, Lucrezia, Costanza, Margherita, Giulia",
+ "haus": [
+  "Hauteville",
+  "Staufer",
+  "Anjou",
+  "Barcelona"
+ ],
+ "truppen": "Spießknechte, Degenfechter, Musketiere, Pistolenreiter, Kanonen",
+ "gesicht": [
+  "gp_e3_0",
+  "vm_latein_n1",
+  "gp_e3_1"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e3_0",
+  "gp_e3_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_iberisch_n1",
+  "vm_griechisch_n1",
+  "vm_thrakisch_n1",
+  "vm_latein_m1"
+ ],
+ "portraet": "neuzeit",
+ "kapitel": "Das Zeitalter der Entdeckungen: Königreich Sizilien",
+ "kapiteltext": "Die Zeit verlangt viel vom Königreich Sizilien. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[472] TAFEL neapel {
+ "name": "Königreich Neapel",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "König von Neapel / Königreich",
+  "König von Neapel / Königreich",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Absolutismus",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Fabrizio Micheroux, Luigi d'Avalos, Giovanni d'Avalos, Giuseppe Caracciolo, Carlo Pignatelli, Fabrizio d'Avalos, Gennaro d'Avalos, Diego Micheroux",
+ "herr": "Mario, Gennaro, Tiberio, Mario, Luigi, Carlo",
+ "frau": "Carolina, Giovanna, Giovanna, Giovanna, Eleonora",
+ "haus": [
+  "Trastámara",
+  "Aragona",
+  "Carafa"
+ ],
+ "truppen": "Spießknechte, Degenfechter, Musketiere, Pistolenreiter, Kanonen",
+ "gesicht": [
+  "gp_e3_0",
+  "gp_e3_1",
+  "vm_latein_n1"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e3_0",
+  "gp_e3_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_iberisch_n1",
+  "vm_griechisch_n1",
+  "vm_thrakisch_n1",
+  "vm_latein_m1"
+ ],
+ "portraet": "neuzeit",
+ "kapitel": "Das Zeitalter der Entdeckungen: Königreich Neapel",
+ "kapiteltext": "Die Zeit verlangt viel vom Königreich Neapel. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[472] TAFEL venedig {
+ "name": "Republik Venedig",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "Signore der Republik Venedig / Signoria",
+  "Herzog von Westanatolien / Herzogtum",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Absolutismus",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Francesco Contarini, Domenico Emo, Nicolò Zorzi, Andrea Barbarigo, Nicolò Gradenigo, Ordelafo Candiano, Lorenzo Barbarigo, Alvise Mocenigo",
+ "herr": "Domenico, Ordelafo, Francesco, Domenico, Marco, Enrico",
+ "frau": "Caterina, Bianca, Morosina, Bianca, Marina",
+ "haus": [
+  "Loredan",
+  "Gritti",
+  "Mocenigo",
+  "Venier"
+ ],
+ "truppen": "Spießknechte, Degenfechter, Musketiere, Pistolenreiter, Kanonen",
+ "gesicht": [
+  "gp_e3_0",
+  "vm_latein_n1",
+  "gp_e3_1"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e3_0",
+  "gp_e3_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_iberisch_n1",
+  "vm_griechisch_n1",
+  "vm_thrakisch_n1",
+  "vm_latein_m1"
+ ],
+ "portraet": "neuzeit",
+ "kapitel": "Das Zeitalter der Entdeckungen: Republik Venedig",
+ "kapiteltext": "Die Zeit verlangt viel von der Republik Venedig. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[472] TAFEL florenz {
+ "name": "Republik Florenz",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "Signore der Republik Florenz / Signoria",
+  "Herzog von Westanatolien / Herzogtum",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Absolutismus",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Cosimo Giacomini, Paolo Ferrucci, Antonio Capponi, Giovanni Ferrucci, Jacopo Pitti, Filippo Strozzi, Filippo Tosinghi, Giovanni Ricci",
+ "herr": "Filippo, Francesco, Filippo, Bernardo, Niccolò, Francesco",
+ "frau": "Contessina, Lucrezia, Maria, Lucrezia, Lucrezia",
+ "haus": [
+  "Medici",
+  "Soderini",
+  "Strozzi"
+ ],
+ "truppen": "Spießknechte, Degenfechter, Musketiere, Pistolenreiter, Kanonen",
+ "gesicht": [
+  "gp_e3_1",
+  "gp_e3_0",
+  "vm_latein_n1"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e3_0",
+  "gp_e3_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_iberisch_n1",
+  "vm_griechisch_n1",
+  "vm_thrakisch_n1",
+  "vm_latein_m1"
+ ],
+ "portraet": "neuzeit",
+ "kapitel": "Das Zeitalter der Entdeckungen: Republik Florenz",
+ "kapiteltext": "Die Zeit verlangt viel von der Republik Florenz. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[472] TAFEL osmanen {
+ "name": "Osmanisches Reich",
+ "kultur": "steppe",
+ "bild": "arabisch",
+ "titel": [
+  "Bey des Osmanischen Reichs / Beylik",
+  "Beylerbey von Westanatolien / Beylerbeylik",
+  "Sultan von Italien / Sultanat",
+  "Padischah von Italien und Griechenland / Osmanisches Reich"
+ ],
+ "staat": "Absolutismus",
+ "amt": "Bitikchi, Noyan der Tumen, Hofgelehrter, Baumeister, Diplomat, Heermeister, Darughachi, gov",
+ "namen": "Selim Agha, Kara Mustafa Agha, Lala Mustafa Sokollu, Bayezid Çelebi, Turgut Efendi, Hüseyin Efendi, Kara Mustafa Efendi, Ahmed Efendi",
+ "herr": "Selim, Kara Mustafa, Turgut, Bayezid, Ahmed, Murad",
+ "frau": "Nurbanu, Safiye, Hafsa, Safiye, Mihrimah",
+ "haus": [
+  "Osmanen",
+  "Köprülü"
+ ],
+ "truppen": "Lanzenkrieger, Yaya-Fußkämpfer, Bogenschützen, Timarioten, Kanonen",
+ "gesicht": [
+  "vm_arabisch_x1",
+  "vm_arabisch_n1",
+  "vm_arabisch_m1"
+ ],
+ "hof": [
+  "vm_arabisch_x1",
+  "vm_arabisch_m1",
+  "vm_arabisch_n1",
+  "hof_statthalter_steppe",
+  "hof_berater_steppe",
+  "vm_steppe_n1",
+  "vm_persisch_n1",
+  "vm_steppe_x1",
+  "vm_steppe_m1"
+ ],
+ "portraet": "orient",
+ "kapitel": "Das Haus Osman",
+ "kapiteltext": "Aus einem kleinen Fürstentum in Bithynien ist ein Reich geworden, das auf zwei Kontinenten liegt. Die Sultane führen Janitscharen, Kanonen und eine starke Flotte. Ihr Ziel ist die Stadt am Bosporus, d",
+ "schritte": "Die Stadt am Bosporus | Anatolien | Das Arsenal"
+}
+[472] TAFEL frankreich {
+ "name": "Königreich Frankreich",
+ "kultur": "keltisch",
+ "bild": "keltisch",
+ "titel": [
+  "König von Frankreich / Königreich",
+  "König von Frankreich / Königreich",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Absolutismus",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "François de Vauban, Anne-Hilarion de Condé, Gaston de Guise, Henri de Vauban, Anne-Hilarion de Turenne, Gaston de Vauban, Sébastien de Villars, Anne-Hilarion Colbert",
+ "herr": "Louis, Armand, Sébastien, Gabriel, Charles, Louis",
+ "frau": "Anne, Louise, Marie, Louise, Catherine",
+ "haus": [
+  "Karolinger",
+  "Robertiner",
+  "Kapetinger",
+  "Vermandois"
+ ],
+ "truppen": "Spießknechte, Degenfechter, Musketiere, Pistolenreiter, Kanonen",
+ "gesicht": [
+  "vm_keltisch_n1",
+  "gp_e3_1",
+  "gp_e3_0"
+ ],
+ "hof": [
+  "vm_keltisch_n1",
+  "gp_e3_0",
+  "gp_e3_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_britisch_n1",
+  "vm_germanisch_n1",
+  "vm_keltisch_m1"
+ ],
+ "portraet": "neuzeit",
+ "kapitel": "Das Zeitalter der Entdeckungen: Königreich Frankreich",
+ "kapiteltext": "Die Zeit verlangt viel vom Königreich Frankreich. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[472] TAFEL frankreich_nz {
+ "name": "Königreich Frankreich",
+ "kultur": "keltisch",
+ "bild": "keltisch",
+ "titel": [
+  "König von Frankreich / Königreich",
+  "König von Frankreich / Königreich",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Absolutismus",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Gaston de Condé, François de Guise, François de Monluc, Charles de Montmorency, Gaston de La Palice, Henri de Guise, François de Guise, Gaston de Bayard",
+ "herr": "François, Sébastien, Charles, Claude, Blaise, Jacques",
+ "frau": "Marguerite, Catherine, Catherine, Catherine, Catherine",
+ "haus": [
+  "Valois",
+  "Bourbon",
+  "Guise",
+  "Montmorency"
+ ],
+ "truppen": "Spießknechte, Degenfechter, Musketiere, Pistolenreiter, Kanonen",
+ "gesicht": [
+  "vm_keltisch_n1",
+  "gp_e3_0",
+  "gp_e3_1"
+ ],
+ "hof": [
+  "vm_keltisch_n1",
+  "gp_e3_0",
+  "gp_e3_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_britisch_n1",
+  "vm_germanisch_n1",
+  "vm_keltisch_m1"
+ ],
+ "portraet": "neuzeit",
+ "kapitel": "Das Zeitalter der Entdeckungen: Königreich Frankreich",
+ "kapiteltext": "Die Zeit verlangt viel vom Königreich Frankreich. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[472] TAFEL kastilien {
+ "name": "Kastilien",
+ "kultur": "iberisch",
+ "bild": "iberisch",
+ "titel": [
+  "Fürst von Kastilien / Fürstentum",
+  "Herzog von Westanatolien / Herzogtum",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Absolutismus",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Íñigo Enríquez, Diego de Moncada, Pedro Enríquez, Gonzalo de Alarcón, Alonso Fernández de Córdoba, Hugo de Moncada, Alonso de Mendoza, Íñigo Navarro",
+ "herr": "Gonzalo, Juan, Gonzalo, Fadrique, Hernán, Francisco",
+ "frau": "Isabel, Isabel, Germana, Isabel, Juana",
+ "haus": [
+  "Trastámara",
+  "Habsburg",
+  "Mendoza"
+ ],
+ "truppen": "Tercio-Pikeniere, Degenfechter, Musketiere, Pistolenreiter, Kanonen",
+ "gesicht": [
+  "gp_e3_0",
+  "vm_iberisch_n1",
+  "gp_e3_1"
+ ],
+ "hof": [
+  "vm_iberisch_n1",
+  "gp_e3_0",
+  "gp_e3_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_latein_n1",
+  "vm_griechisch_n1",
+  "vm_iberisch_m1"
+ ],
+ "portraet": "neuzeit",
+ "kapitel": "Das Zeitalter der Entdeckungen: Kastilien",
+ "kapiteltext": "Die Zeit verlangt viel von Kastilien. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[472] TAFEL hrr {
+ "name": "Heiliges Römisches Reich",
+ "kultur": "germanisch",
+ "bild": "germanisch",
+ "titel": [
+  "Kaiser des Heiligen Römischen Reichs / Kaiserreich",
+  "Kaiser des Heiligen Römischen Reichs / Kaiserreich",
+  "Kaiser des Heiligen Römischen Reichs / Kaiserreich",
+  "Kaiser des Heiligen Römischen Reichs / Kaiserreich"
+ ],
+ "staat": "Absolutismus",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Friedrich von Hessen, Philipp von der Pfalz, Albrecht Truchsess, Wilhelm von Bayern, Philipp von der Pfalz, Christoph Schertlin, Christoph von Bayern, Ulrich von der Pfalz",
+ "herr": "Wilhelm, Ludwig, Otto, Friedrich, Friedrich, Wolfgang",
+ "frau": "Sabina, Elisabeth, Anna, Kunigunde, Elisabeth",
+ "haus": [
+  "Habsburg",
+  "Luxemburg",
+  "Wittelsbacher"
+ ],
+ "truppen": "Spießknechte, Degenfechter, Musketiere, Pistolenreiter, Kanonen",
+ "gesicht": [
+  "gp_e3_1",
+  "vm_germanisch_n1",
+  "gp_e3_0"
+ ],
+ "hof": [
+  "vm_germanisch_n1",
+  "gp_e3_0",
+  "gp_e3_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_nordisch_n1",
+  "vm_keltisch_n1",
+  "vm_britisch_n1",
+  "vm_germanisch_m1"
+ ],
+ "portraet": "neuzeit",
+ "kapitel": "Das Zeitalter der Entdeckungen: Heiliges Römisches Reich",
+ "kapiteltext": "Die Zeit verlangt viel vom Heiligen Römischen Reich. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[472] TAFEL habsburg {
+ "name": "Habsburgermonarchie",
+ "kultur": "germanisch",
+ "bild": "germanisch",
+ "titel": [
+  "Fürst der Habsburgermonarchie / Fürstentum",
+  "Herzog von Westanatolien / Herzogtum",
+  "König von Italien / Königreich",
+  "Kaiser von Italien und Griechenland / Kaiserreich"
+ ],
+ "staat": "Absolutismus",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Wolfgang Graf Salm, Lazarus Montecuccoli, Raimund von Starhemberg, Johann von Dietrichstein, Sigmund von Frundsberg, Lazarus Khevenhüller, Georg von Schwendi, Sigmund von Trauttmansdorff",
+ "herr": "Niklas, Raimund, Leonhard, Johann, Georg, Leonhard",
+ "frau": "Anna, Maria, Margarete, Margarete, Anna",
+ "haus": [
+  "Habsburg",
+  "Starhemberg",
+  "Liechtenstein"
+ ],
+ "truppen": "Spießknechte, Degenfechter, Musketiere, Pistolenreiter, Kanonen",
+ "gesicht": [
+  "vm_germanisch_n1",
+  "gp_e3_1",
+  "gp_e3_0"
+ ],
+ "hof": [
+  "vm_germanisch_n1",
+  "gp_e3_0",
+  "gp_e3_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_nordisch_n1",
+  "vm_keltisch_n1",
+  "vm_britisch_n1",
+  "vm_germanisch_m1"
+ ],
+ "portraet": "neuzeit",
+ "kapitel": "Das Zeitalter der Entdeckungen: Habsburgermonarchie",
+ "kapiteltext": "Die Zeit verlangt viel von der Habsburgermonarchie. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[472] TAFEL england {
+ "name": "Königreich England",
+ "kultur": "britisch",
+ "bild": "britisch",
+ "titel": [
+  "König von England / Königreich",
+  "König von England / Königreich",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Absolutismus",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Henry Percy, George Howard, William Cecil, Robert Brandon, Oliver Talbot, Francis Dudley, Francis Talbot, Philip Brandon",
+ "herr": "Philip, Walter, Philip, Philip, George, Walter",
+ "frau": "Catherine, Mary, Elizabeth, Margaret, Elizabeth",
+ "haus": [
+  "Tudor",
+  "Stuart",
+  "Howard",
+  "Seymour"
+ ],
+ "truppen": "Spießknechte, Degenfechter, Langbogenschützen, Pistolenreiter, Kanonen",
+ "gesicht": [
+  "gp_e3_1",
+  "gp_e3_0",
+  "vm_britisch_n1"
+ ],
+ "hof": [
+  "vm_britisch_n1",
+  "gp_e3_0",
+  "gp_e3_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_keltisch_n1",
+  "vm_germanisch_n1",
+  "vm_britisch_m1"
+ ],
+ "portraet": "neuzeit",
+ "kapitel": "Das Zeitalter der Entdeckungen: Königreich England",
+ "kapiteltext": "Die Zeit verlangt viel vom Königreich England. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[472] TAFEL langobarden {
+ "name": "Langobarden",
+ "kultur": "germanisch",
+ "bild": "germanisch",
+ "titel": [
+  "Fürst der Langobarden / Fürstentum",
+  "Herzog von Westanatolien / Herzogtum",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Absolutismus",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Christian von Hessen, Ottheinrich von Sachsen, Georg von Wallenstein, Albrecht von Pappenheim, Albrecht von Wallenstein, Ottheinrich von Hessen, Joachim von Hessen, Gottfried von Wallenstein",
+ "herr": "Joachim, Georg, Ernst, Albrecht, Joachim, Friedrich",
+ "frau": "Sophie, Katharina, Elisabeth, Elisabeth, Anna",
+ "haus": [
+  "Landulfiden",
+  "Haus des Arichis",
+  "Haus des Atto"
+ ],
+ "truppen": "Spießknechte, Degenfechter, Musketiere, Pistolenreiter, Kanonen",
+ "gesicht": [
+  "gp_e3_0",
+  "gp_e3_1",
+  "vm_germanisch_n1"
+ ],
+ "hof": [
+  "vm_germanisch_n1",
+  "gp_e3_0",
+  "gp_e3_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_nordisch_n1",
+  "vm_keltisch_n1",
+  "vm_britisch_n1",
+  "vm_germanisch_m1"
+ ],
+ "portraet": "neuzeit",
+ "kapitel": "Das Zeitalter der Entdeckungen: Langobarden",
+ "kapiteltext": "Die Zeit verlangt viel von den Langobarden. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[506] Bild b weit
+[558] Bild b nah
+[576] Bild b hof
+[595] Bild b fam
+[612] Bild b amt
+[629] Bild b stadt
+[646] Bild b ort
+[658] Bild b heer
+[671] Bild b reg
+[679]   [runde2 1] Krise der Epoche, Nachspiel Der Bürgerkrieg: überstanden 1508 n. Chr. Der Aufstand ist beigelegt. Man grüßt sich wieder, aber man setzt sich nicht an denselben Tisch. Was bleibt: Ruf +2. Aufbauen Unruhe −2 und Bevölkerung +4 % in Bodrum, Izmir und Manisa, Ordnung +0,5 für 12 Runden · 165 Gold Die Kasse schonen Steuern +6 % für 10 Runden, Ordnung −1 für 6 Runden
+      » Aufbauen Unruhe −2 und Bevölkerung +4 % in Bodrum, | Die Kasse schonen Steuern +6 % für 10 Runden, Ordn
+[695]   [runde2 2] Krise der Epoche, Nachspiel Der Sturm der Hunnen: „Schild der Völker“ 1508 n. Chr. Der Heerzug ist an deiner Grenze zerbrochen. Die Nachbarn fragen, wie du das gemacht hast. Was bleibt: Ordnung +0,5 auf Dauer. Ruf +6. Den Nachbarn die Hand reichen Beziehung +10 zu allen Nachbarn im Frieden, Kultur +40 Die Stunde nutzen Angriff +10 % für 14 Runden, Beziehung −6 zu allen Nachbarn
+      » Den Nachbarn die Hand reichen Beziehung +10 zu all | Die Stunde nutzen Angriff +10 % für 14 Runden, Bez
+[711]   Runde 2 Entscheidungen 2 Fenster 2 wartet {"kr":2,"dip":2,"mig":4,"welt":5,"props":4,"ket":0}
+[717]   [runde3 1] ✕ ♚ Aufstieg: Basileus der Rhomäer Dein Reich gilt nun als Kaiserreich. +4 Heere gleichzeitig im Feld, neues Amt: Heermeister, Steuern +5 %. Heere im Feld: 3 von 15. Weiter
+      » ✕ | Weiter
+[730]   [runde3 2] Krise der Epoche, Nachspiel Der Schwarze Tod: überstanden 1516 n. Chr. Das Sterben hat aufgehört. Die Überlebenden zählen nach, wer fehlt. Was bleibt: Ruf +2. Aufbauen Unruhe −2 und Bevölkerung +4 % in Foggia, Viterbo und Ancona, Ordnung +0,5 für 12 Runden · 165 Gold Die Kasse schonen Steuern +6 % für 10 Runden, Ordnung −1 für 6 Runden
+      » Aufbauen Unruhe −2 und Bevölkerung +4 % in Foggia, | Die Kasse schonen Steuern +6 % für 10 Runden, Ordn
+[740]   [runde3 3] Basileios Stilicho, Sohn von Caecina Stilicho Ein neuer Name Einer steht am Tor 1516 n. Chr. Am Tor steht Basileios Stilicho, der Sohn von Caecina Stilicho, der dir lange gedient hat. Er trägt den Mantel des Vaters, der ihm zu groß ist, und bittet um eine Aufgabe. Ihn in Dienst nehmen Basileios Stilicho übernimmt Legio III. Er ist jung und will dir etwas beweisen. Ihm Geld und guten Rat mitgeben Man wird davon erzählen: Ruf +3. · 80 Gold Das Tor bleibt zu Er geht. Irgendwohin.
+      » Ihn in Dienst nehmen Basileios Stilicho übernimmt  | Ihm Geld und guten Rat mitgeben Man wird davon erz | Das Tor bleibt zu Er geht. Irgendwohin.
+[758]   Runde 3 Entscheidungen 2 Fenster 3 wartet {"kr":0,"dip":2,"mig":4,"welt":5,"props":4,"ket":0}
+[765]   [runde4 1] Was soll diese Zeit bringen? Eine Ambition für das Zeitalter der Frühen Neuzeit. Gelingt sie, bleibt der Titel für immer. Häfen an jeder Küste Besitze 12 Häfen. Herr der Häfen Steuern +3 %, dauerhaft Das soll es sein Werke für die Ewigkeit Vollende 2 Wahrzeichen oder Großbauten dieser Zeit. Herr der Prachtbauten Ordnung +0,3, dauerhaft Das soll es sein Ehen mit fremden Höfen Verheirate dein Haus mit zwei fremden Höfen. Vater der Höfe Ordnung +0,3, dauerhaft Das soll es sein Ohne Ambition weiter ✕
+      » Das soll es sein | Das soll es sein | Das soll es sein | Ohne Ambition weiter | ✕
+[775]   [runde4 2] ✕ ERZFEIND Königreich Frankreich König von Spanien und Frankreich · Armand, 45 Jahre Dein Erzfeind: Königreich Frankreich. Das Königreich Frankreich ist die stärkste Macht an deinen Grenzen. Armand wird dir keinen Frieden gönnen. Seine Lage findest du unter Reich bei den Mächten. Erzfeind ansehen Weiter
+      » ✕ | Erzfeind ansehen | Weiter
+[792]   Runde 4 Entscheidungen 1 Fenster 2 wartet {"kr":0,"dip":2,"mig":0,"welt":5,"props":4,"ket":0}
+[798]   [runde5 1] Koalition Einladung in die Koalition gegen das Großfürstentum Moskau 1532 n. Chr. Safawiden, Serbien, Mamluken, Schweden, Zaiditen, Habsburgermonarchie bitten dich, ihrem Bund gegen das Großfürstentum Moskau beizutreten. Mitglieder stehen einander bei, wenn Großfürstentum Moskau eines von ihnen angreift. Beitreten Beziehung zu den Mitgliedern +5 sofort und +15 solange der Bund hält, zum Großfürstentum Moskau −10 sofort und −20 solange der Bund hält. Ablehnen Beziehung zu den Mitgliedern −5.
+      » Beitreten Beziehung zu den Mitgliedern +5 sofort u | Ablehnen Beziehung zu den Mitgliedern −5.
+[817]   [runde5 2] Zwischen den Religionen Ein Schutzbrief 1532 n. Chr. Nach einer schlechten Ernte sucht die Straße Schuldige, und wie so oft zeigt sie auf die jüdische Gemeinde von Rom. Ihr Vorsteher, Arzt und Kaufmann, bittet dich um einen Brief mit deinem Siegel. „Es ist nicht viel, Herr. Nur, dass wir morgen noch hier wohnen.“ Schutzbrief und Wachen vor die Häuser Ärzte, Gelehrte und Händler bleiben: Forschung +6 % und Steuern +3 % für 15 Runden. Die Aufgehetzten murren (Ordnung −1 für 4 Runden) · 90 Gold Die Hetzer vor Gericht Ordnung +1 für 12 Runden. Das Bürgertum schätzt klare Verhältnisse, einige Prediger nicht Wegsehen Ein Unrecht mit Folgen: Viele fliehen. Forschung −8 % und Steuern −5 % für 15 Run
+      » Schutzbrief und Wachen vor die Häuser Ärzte, Geleh | Die Hetzer vor Gericht Ordnung +1 für 12 Runden. D | Wegsehen Ein Unrecht mit Folgen: Viele fliehen. Fo
+[831]   [runde5 3] Hofbaumeister Womit wird man sich an dich erinnern? 1532 n. Chr. Der Hofbaumeister hat Rollen unter beiden Armen und Kreide am Rock. Er redet von Kuppeln, Kanälen und Gärten, und davon, dass Gold in Truhen niemanden je beeindruckt habe. Zeig mir die Pläne Großbauten in drei Stufen. Du findest sie jederzeit unter „Reich“ Später Die Rollen bleiben bei ihm. Du findest sie unter „Reich“
+      » Zeig mir die Pläne Großbauten in drei Stufen. Du f | Später Die Rollen bleiben bei ihm. Du findest sie 
+[842]   [runde5 4] Was soll von dir bleiben? Deine Baumeister sind frei. In der Kasse liegen 67.251 Gold. Residenz Schloss: Ordnung +1 5.050 Gold · 6 Runden Großer Kanal Durchstich: Steuern +3 % 5.050 Gold · 6 Runden Arsenal Gießhaus: Angriff +3 % 5.050 Gold · 6 Runden Akademie und Sternwarte Sternwarte: Forschung +5 % 5.050 Gold · 6 Runden Das große Gotteshaus Mauern und Pfeiler: Ordnung +1 5.050 Gold · 6 Runden Festungsgürtel Bastionen: Garnisonen an der Grenze +4 5.050 Gold · 6 Runden ✕
+      » Residenz Schloss: Ordnung +1 5.050 Gold · 6 Runden | Großer Kanal Durchstich: Steuern +3 % 5.050 Gold · | Arsenal Gießhaus: Angriff +3 % 5.050 Gold · 6 Rund | Akademie und Sternwarte Sternwarte: Forschung +5 % | Das große Gotteshaus Mauern und Pfeiler: Ordnung + | Festungsgürtel Bastionen: Garnisonen an der Grenze | ✕
+[862]   Runde 5 Entscheidungen 3 Fenster 4 wartet {"kr":0,"dip":0,"mig":0,"welt":6,"props":4,"ket":0}
+[876]   [runde6 1] ✕ Der Tatarensturm Kunde aus der Ferne Reiterscharen von der Krim fallen in die Länder am Schwarzen Meer ein. Auf der Karte siehst du, wo der Sturm steht. Tippe ihn an, wenn du dich vorbereiten willst. Weiter
+      » ✕ | Weiter
+[884]   [runde6 2] ✕ Der große Glaubenskrieg Vorzeichen Ausbruch Nachspiel In den Reichsstädten sitzen Katholiken und Protestanten nicht mehr im selben Rat. Fürsten schließen Bünde, die sie Schutzbünde nennen, und werben Söldner an. Noch etwa 9 Runden. Käme es zum Krieg, liefen die Fronten an Kütahya, Bursa und Lepanto vorbei. Beim Ausbruch wählst du eine Seite oder bleibst neutral. Neutrales Land leidet, wenn Heere hindurchziehen. Beide Bekenntnisse schützen Ordnung +1,5 für 20 Runden, Unruhe −1 in Orten fremden Glaubens. Die Geistlichkeit verzeiht es nicht: Zufriedenheit des Klerus −15 Eine Kriegskasse füllen Beim Ausbruch stehen 6 geworbene Einheiten in der Hauptstadt · 240 Gold Die Grenze befestigen Kütahy
+      » ✕ | Beide Bekenntnisse schützen Ordnung +1,5 für 20 Ru | Eine Kriegskasse füllen Beim Ausbruch stehen 6 gew | Die Grenze befestigen Kütahya, Bursa, Lepanto und  | Auf der Karte zeigen | Weiter
+[914]   [runde6 3] ✕ Der große Glaubenskrieg Vorzeichen Ausbruch Nachspiel In den Reichsstädten sitzen Katholiken und Protestanten nicht mehr im selben Rat. Fürsten schließen Bünde, die sie Schutzbünde nennen, und werben Söldner an. Noch etwa 9 Runden. Käme es zum Krieg, liefen die Fronten an Kütahya, Bursa und Lepanto vorbei. Beim Ausbruch wählst du eine Seite oder bleibst neutral. Neutrales Land leidet, wenn Heere hindurchziehen. Beide Bekenntnisse schützen Ist vorbereitet. Eine Kriegskasse füllen Beim Ausbruch stehen 6 geworbene Einheiten in der Hauptstadt · 240 Gold Die Grenze befestigen Kütahya, Bursa, Lepanto und Larissa: je 6 Mann mehr Garnison, sofort · 210 Gold Auf der Karte zeigen Weiter
+      » ✕ | Eine Kriegskasse füllen Beim Ausbruch stehen 6 gew | Die Grenze befestigen Kütahya, Bursa, Lepanto und  | Auf der Karte zeigen | Weiter
+[921]   [runde6 4] ✕ Der große Glaubenskrieg Vorzeichen Ausbruch Nachspiel In den Reichsstädten sitzen Katholiken und Protestanten nicht mehr im selben Rat. Fürsten schließen Bünde, die sie Schutzbünde nennen, und werben Söldner an. Noch etwa 9 Runden. Käme es zum Krieg, liefen die Fronten an Kütahya, Bursa und Lepanto vorbei. Beim Ausbruch wählst du eine Seite oder bleibst neutral. Neutrales Land leidet, wenn Heere hindurchziehen. Beide Bekenntnisse schützen Ist vorbereitet. Eine Kriegskasse füllen Ist vorbereitet. Auf der Karte zeigen Weiter
+      » ✕ | Auf der Karte zeigen | Weiter
+[960]   [runde6 5] ✕ Eine Gesandtschaft Königreich Neapel · Beziehung −49 Das Königreich Neapel bietet Frieden an und zahlt 83 Gold. Danach gilt 10 Runden Waffenstillstand. Lage Direkter Nachbar · Hauptstadt Cosenza Größe 5 Orte · deutlich schwächer Kriege Byzantinisches Reich Handel kein Abkommen Auf Karte zeigen Verhandeln Ablehnen Annehmen
+      » ✕ | Auf Karte zeigen | Verhandeln | Ablehnen | Annehmen
+[979]   Runde 6 Entscheidungen 2 Fenster 5 wartet {"kr":0,"dip":0,"mig":0,"welt":6,"props":4,"ket":0}
+[985]   [runde7 1] Historisches Ereignis Eine Neue Welt 1548 n. Chr. Seefahrer berichten von unbekannten Ländern jenseits des Ozeans. Expeditionen finanzieren Steuern +15 % für 25 Runden · 375 Gold Ablehnen Nichts geschieht
+      » Expeditionen finanzieren Steuern +15 % für 25 Rund | Ablehnen Nichts geschieht
+[1003]   [runde7 2] Kütahya Ein Anschlag droht Ein Fremder will das Volk aufwiegeln. Noch 3 Runden, dann schlägt er zu. Verdacht: Safawiden. Nachforschen lassen 75 Gold, 2 Runden. Du entscheidest am Ende, wie du zugreifst Wachen verdoppeln 90 Gold. Gefahr sinkt von 60 auf 25 % Es darauf ankommen lassen Gefahr 60 % ✕
+      » Nachforschen lassen 75 Gold, 2 Runden. Du entschei | Wachen verdoppeln 90 Gold. Gefahr sinkt von 60 auf | Es darauf ankommen lassen Gefahr 60 % | ✕
+[1023]   Runde 7 Entscheidungen 2 Fenster 2 wartet {"kr":0,"dip":0,"mig":0,"welt":5,"props":4,"ket":0}
+[1023] FAIL Runden nach dem Wechsel: höchstens zwei Entscheidungsfenster  [2,2,1,3,2,2]
+[1025] FORSCH {"runde":7,"ep":3,"jahr":1556,"rate":194.1,"offen":4,"ohneWende":4,"kosten":83,"epGesamt":24,"epMein":0,"res":null}
+[1034] FORSCH {"runde":10,"ep":3,"jahr":1580,"rate":211.1,"offen":4,"ohneWende":4,"kosten":138,"epGesamt":24,"epMein":2,"res":null}
+[1040] FORSCH {"runde":13,"ep":3,"jahr":1604,"rate":251.8,"offen":4,"ohneWende":4,"kosten":175,"epGesamt":24,"epMein":5,"res":null}
+[1048] FORSCH {"runde":16,"ep":3,"jahr":1628,"rate":259.1,"offen":3,"ohneWende":3,"kosten":162,"epGesamt":24,"epMein":8,"res":null}
+[1056] FORSCH {"runde":19,"ep":3,"jahr":1652,"rate":240.7,"offen":7,"ohneWende":6,"kosten":365,"epGesamt":24,"epMein":11,"res":null}
+[1063] FORSCH {"runde":22,"ep":3,"jahr":1676,"rate":243.4,"offen":5,"ohneWende":4,"kosten":291,"epGesamt":24,"epMein":14,"res":null}
+[1068]    97 Das Königreich Sizilien ist untergegangen.
+[1068]    97 Amorion kann zur Stadt aufsteigen.
+[1068]    97 Theben kann zur Stadt aufsteigen.
+[1068]    97 Naupaktos kann zur Stadt aufsteigen.
+[1068]    97 Larissa kann zur Stadt aufsteigen.
+[1068]    97 Mistra kann zur Großstadt aufsteigen.
+[1068]    97 Hierissos kann zur Stadt aufsteigen.
+[1068]    97 Xanthi kann zur Stadt aufsteigen.
+[1068]    97 ⚠ Aragón fordert Hochburgund zurück. Groll 63 (Rückeroberung, Landsleute, Lange Grenze). Ohne Zugeständnis droht Krieg.
+[1068]    97 Die Zeitenwende naht. Alle Provinzen deines Reichs sind gefestigt: Statthalter oder Ordnung ab 2.
+[1068]    97 Bund der Italiener erklärt dem Byzantinischen Reich den Krieg.
+[1068]    97 Die Italiener sagen sich los: Kalabrien, Basilikata, Salento, Apulien, Benevent folgen Pietro, ihr Heer zieht gegen dich.
+[1068]    97 Auftrag verfallen: Neuer Handelspartner.
+[1068]    98 Irene starb ohne Erben. Nach Machtkämpfen setzt sich Romanos aus dem Haus der Komnenen durch. Thronfolgekrise: Ordnung −3 für 8 Runden, Unruhe in Orten.
+[1068]    98 Das Haus von Serbien ist mit dem erloschenen Herrscherhaus von Polanen verschwägert und erhebt Anspruch auf den Thron (Kriegsgrund für 30 Runden).
+[1068]    98 Das Haus der Fatimiden ist mit dem erloschenen Herrscherhaus der Wikinger verschwägert und erhebt Anspruch auf den Thron (Kriegsgrund für 30 Runden).
+[1068]    98 Das Haus von Serbien ist mit dem erloschenen Herrscherhaus von Zagwe verschwägert und erhebt Anspruch auf den Thron (Kriegsgrund für 30 Runden).
+[1068]    98 Das Haus der Almoraviden ist mit dem erloschenen Herrscherhaus der Seldschuken verschwägert und erhebt Anspruch auf den Thron (Kriegsgrund für 30 Runden).
+[1068]    98 Mit dem Thronwechsel in Seldschuken zerbricht die Personalunion: Almoraviden haben wieder einen eigenen Herrscher aus dem Haus der Almoraviden.
+[1068]    98 Erbfall: Das Herrscherhaus von Uiguren von Qocho ist erloschen. Der Heian-Hof erbt das ganze Reich (2 Orte).
+[1068]    98 Erbfall: Das Herrscherhaus des Khmer-Reichs ist erloschen. Srivijaya erbt das ganze Reich (1 Orte).
+[1068]    98 Mongolen: Der Heerzug zerfällt. Die Länder fallen an die freien Völker zurück.
+[1068]    98 Polen-Litauen betritt die Bühne der Geschichte.
+[1068]    98 Azteken betreten die Bühne der Geschichte.
+[1068]    98 Inka betreten die Bühne der Geschichte.
+[1068]    98 Maya-Stadtstaaten betritt die Bühne der Geschichte.
+[1068]    98 Purépecha betreten die Bühne der Geschichte.
+[1068]    98 Muisca betreten die Bühne der Geschichte.
+[1068]    98 Mapuche betreten die Bühne der Geschichte.
+[1068]    98 Der Irokesenbund betritt die Bühne der Geschichte.
+[1068]    98 Das Mogulreich betritt die Bühne der Geschichte.
+[1068]    98 Vijayanagara betritt die Bühne der Geschichte.
+[1068]    98 Die Ming-Dynastie betritt die Bühne der Geschichte.
+[1068]    98 Joseon betritt die Bühne der Geschichte.
+[1068]    98 Shogunat betritt die Bühne der Geschichte.
+[1068]    98 Ayutthaya betritt die Bühne der Geschichte.
+[1068]    98 Taungoo betritt die Bühne der Geschichte.
+[1068]    98 Das Sultanat Malakka betritt die Bühne der Geschichte.
+[1068]    98 Die Nördliche Yuan betritt die Bühne der Geschichte.
+[1068]    98 Jurchen betritt die Bühne der Geschichte.
+[1068]    98 Eine neue Epoche beginnt: Frühe Neuzeit.
+[1068]    98 Indien ist jetzt auf der Karte. Flotten erreichen es per Hochseefahrt von Hormus aus (Flottenmenü › Hochseefahrt).
+[1068]    98 Amerika ist jetzt auf der Karte. Flotten erreichen es per Hochseefahrt von den Kanaren, Senegambien, Cornwall oder der Bretagne aus (Flottenmenü › Hochseefahrt).
+[1068]    98 Ein neues Zeitalter: In dieser Zeit drohen vor allem Glaubensspaltung und aufsässige Stände. Die Völker bitten öfter um Glaubensduldung, und unzufriedene Stände zetteln eher Intrigen an. Halte Adel, Klerus und Bürger über 25.
+[1068]    98 Die treuen Häuser deiner Lehnsleute sind jetzt eine Stütze der Krone.
+[1068]    98 Dein Ruf steigt (Der Schwarze Tod): jetzt 60 von 100.
+[1068]    98 Der Schwarze Tod ist vorüber: überstanden.
+[1068]    98 Auftrag erfüllt: Wikinger zurückschlagen. +500 Gold, Angriff +10 % für 10 Runden.
+[1068]    98 Erster Kontakt mit Polen-Litauen.
+[1068]    98 Das neue Geld: Kredit aufnehmen.
+[1068]    98 Reform: Stehendes Heer.
+[1068]    98 ⚠ Serbien droht mit Krieg: Ohne Zugeständnis erklärt Serbien in 2 Runden den Krieg. Grund: Rückeroberung, Heilige Stätte, Landsleute.
+[1068]    98 Herbst: Jahrmärkte in 7 Städten. Steuern +10 % und Ordnung +1 in dieser Runde.
+[1068]    98 Der Papst belegt Königreich Frankreich mit dem Kirchenbann. Katholische Reiche dürfen es ohne Rufverlust angreifen.
+[1068]    98 Mamluken gelingt als erstem Reich der Durchbruch „Schießpulver“.
+[1068]    98 Dem Großfürstentum Moskau gelingt als erstem Reich der Durchbruch „Banken“.
+[1068]    98 Dänemark gelingt als erstem Reich der Durchbruch „Buchdruck“.
+[1068]    98 Eine neue Zeit: Die Viertel in Rom, Rieti, Campobasso und anderen Orten sind veraltet. 8 Runden wirken sie noch voll.
+[1068]    99 Den Bürgern in Messina fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[1068]    99 Den Bürgern in Izmir fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[1068]    99 Den Bürgern in Manisa fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[1068]    99 Den Bürgern in Bergama fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[1068]    99 Den Bürgern in Çanakkale fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[1068]    99 Den Bürgern in Bodrum fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[1068]    99 Den Bürgern in Meğri fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[1068]    99 Den Bürgern in Antalya fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[1068]    99 Den Bürgern in Kütahya fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[1068]    99 Den Bürgern in Bursa fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[1068]    99 Den Bürgern in Athen fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[1068]    99 Den Bürgern in Theben fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[1068]    99 Den Bürgern in Lepanto fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[1068]    99 Den Bürgern in Larissa fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[1068]    99 Den Bürgern in Korinth fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[1068]    99 Den Bürgern in Mistra fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[1068]    99 Den Bürgern in Modon fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[1068]    99 Den Bürgern in Candia fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[1068]    99 Den Bürgern in Saloniki fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[1068]    99 Den Bürgern in Hierissos fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[1068]    99 Den Bürgern in Prilep fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[1068]    99 Den Bürgern in Eski Zagra fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[1068]    99 Den Bürgern in Philippopel fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[1068]    99 Den Bürgern in Konstantinopel fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[1068]    99 Den Bürgern in Xanthi fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[1068]    99 Den Bürgern in Sofia fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[1068]    99 Den Bürgern in Delvina fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[1068]    99 Den Bürgern in Durazzo fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[1068]    99 Der Bürgerkrieg: überstanden: Aufbauen.
+[1068]    99 Der Sturm der Hunnen: „Schild der Völker“: Den Nachbarn die Hand reichen.
+[1068]    99 Goryeo ist untergegangen.
+[1068]    99 ⚠ Serbien fordert Ätolien zurück. Groll 100 (Rückeroberung, Heilige Stätte, Landsleute). Ohne Zugeständnis droht Krieg.
+[1068]    100 Der Schwarze Tod: überstanden: Aufbauen.
+[1068]    100 Einer steht am Tor: Ihn in Dienst nehmen.
+[1068]    100 Serbien erklärt dem Byzantinischen Reich den Krieg.
+[1068]    100 Shogunat ist untergegangen.
+[1068]    100 Papst Urban ist gestorben. Sein Nachfolger heißt Bonifatius.
+[1068]    100 Andronikos aus dem Haus der Komnenen ist volljährig: Bauherr.
+[1068]    100 Zürich kann zur Stadt aufsteigen.
+[1068]    100 Hungersnot in Marokko und Algier: Nach schlechten Ernten fehlt das Brot.
+[1068]    100 Berichte der Statthalter: 3 Provinzen, 0 Bauprojekte seit dem letzten Bericht.
+[1068]    101 Messina: Die Bürger sind unzufrieden, es fehlt Nachschub.
+[1068]    101 Izmir: Die Bürger sind unzufrieden, es fehlt Nachschub.
+[1068]    101 Manisa: Die Bürger sind unzufrieden, es fehlt Nachschub.
+[1068]    101 Bergama: Die Bürger sind unzufrieden, es fehlt Nachschub.
+[1068]    101 Çanakkale: Die Bürger sind unzufrieden, es fehlt Nachschub.
+[1068]    101 Bodrum: Die Bürger sind unzufrieden, es fehlt Nachschub.
+[1068]    101 Meğri: Die Bürger sind unzufrieden, es fehlt Nachschub.
+[1068]    101 Antalya: Die Bürger sind unzufrieden, es fehlt Nachschub.
+[1068]    101 Kütahya: Die Bürger sind unzufrieden, es fehlt Nachschub.
+[1068]    101 Bursa: Die Bürger sind unzufrieden, es fehlt Nachschub.
+[1068]    101 Athen: Die Bürger sind unzufrieden, es fehlt Nachschub.
+[1068]    101 Theben: Die Bürger sind unzufrieden, es fehlt Nachschub.
+[1068]    101 Lepanto: Die Bürger sind unzufrieden, es fehlt Nachschub.
+[1068]    101 Larissa: Die Bürger sind unzufrieden, es fehlt Nachschub.
+[1068]    101 Korinth: Die Bürger sind unzufrieden, es fehlt Nachschub.
+[1068]    101 Mistra: Die Bürger sind unzufrieden, es fehlt Nachschub.
+[1068]    101 Modon: Die Bürger sind unzufrieden, es fehlt Nachschub.
+[1068]    101 Candia: Die Bürger sind unzufrieden, es fehlt Nachschub.
+[1068]    101 Saloniki: Die Bürger sind unzufrieden, es fehlt Nachschub.
+[1068]    101 Hierissos: Die Bürger sind unzufrieden, es fehlt Nachschub.
+[1068]    101 Prilep: Die Bürger sind unzufrieden, es fehlt Nachschub.
+[1068]    101 Eski Zagra: Die Bürger sind unzufrieden, es fehlt Nachschub.
+[1068]    101 Philippopel: Die Bürger sind unzufrieden, es fehlt Nachschub.
+[1068]    101 Konstantinopel: Die Bürger sind unzufrieden, es fehlt Nachschub.
+[1068]    101 Xanthi: Die Bürger sind unzufrieden, es fehlt Nachschub.
+[1068]    101 Sofia: Die Bürger sind unzufrieden, es fehlt Nachschub.
+[1068]    101 Delvina: Die Bürger sind unzufrieden, es fehlt Nachschub.
+[1068]    101 Durazzo: Die Bürger sind unzufrieden, es fehlt Nachschub.
+[1068]    101 Das Königreich Frankreich beansprucht Marokko und Algier.
+[1068]    101 Das Königreich Frankreich erhebt sich zum Königreich Maghreb.
+[1068]    101 Flotte I (Königreich Neapel) blockiert den Hafen von Toskana.
+[1068]    101 Safawiden gelingt als erstem Reich der Durchbruch „Überseehandel“.
+[1068]    101 Umbrien hat die Kultur der Griechen angenommen.
+[1068]    102 Erster Kontakt mit dem Irokesenbund.
+[1068]    102 Du trittst der Koalition gegen das Großfürstentum Moskau bei.
+[1068]    102 Einladung in die Koalition gegen das Großfürstentum Moskau: Beitreten.
+[1068]    102 Ein Schutzbrief: Schutzbrief und Wachen vor die Häuser.
+[1068]    102 Womit wird man sich an dich erinnern?: Zeig mir die Pläne.
+[1068]    102 Herbst: Jahrmärkte in 5 Städten. Steuern +10 % und Ordnung +1 in dieser Runde.
+[1068]    102 Das Königreich Frankreich beherrscht das Westliche Mittelmeer.
+[1068]    102 Kaufleute erzählen von brennenden Dörfern. Der Tatarensturm: Noch ist es weit weg.
+[1068]    102 ⚑ Ein Aufsteiger: Dänemark unter Kirsten wächst rasch (+5 Orte in 15 Runden). Kirsten: „Die Zeit vom Byzantinischen Reich ist abgelaufen.“
+[1068]    103 Vorzeichen: Der große Glaubenskrieg. Käme es zum Krieg, liefen die Fronten an Kütahya, Bursa und Lepanto vorbei. Noch etwa 9 Runden.
+[1068]    103 Der große Glaubenskrieg: Beide Bekenntnisse schützen.
+[1068]    103 Der große Glaubenskrieg: Eine Kriegskasse füllen.
+[1068]    103 Frieden zwischen dem Königreich Neapel und Byzantinisches Reich.
+[1068]    103 Jurchen ist untergegangen.
+[1068]    103 ⚠ Das Königreich Frankreich zieht Heere an der Grenze zusammen. Nächste Runde bricht der Erzfeind den Frieden.
+[1068]    103 Theodoros aus dem Haus der Komnenen ist volljährig: Weise.
+[1068]    103 Bologna kann zur Großstadt aufsteigen.
+[1068]    103 Serbien plündert Thessalien: Steuern und Wachstum sinken, ein Teil des Volkes flieht. 6 Runden verwüstet, danach langsame Erholung.
+[1068]    103 Toskana hat die Kultur der Griechen angenommen.
+[1068]    104 ⚠ Serbien sammelt sich vor Lepanto. Ein Angriff steht bevor.
+[1068]    104 Messina: Die Bürger streiken. Steuern hier −10 %.
+[1068]    104 Izmir: Die Bürger streiken. Steuern hier −10 %.
+[1068]    104 Manisa: Die Bürger streiken. Steuern hier −10 %.
+[1068]    104 Bergama: Die Bürger streiken. Steuern hier −10 %.
+[1068]    104 Çanakkale: Die Bürger streiken. Steuern hier −10 %.
+[1068]    104 Bodrum: Die Bürger streiken. Steuern hier −10 %.
+[1068]    104 Meğri: Die Bürger streiken. Steuern hier −10 %.
+[1068]    104 Antalya: Die Bürger streiken. Steuern hier −10 %.
+[1068]    104 Kütahya: Die Bürger streiken. Steuern hier −10 %.
+[1068]    104 Bursa: Die Bürger streiken. Steuern hier −10 %.
+[1068]    104 Athen: Die Bürger streiken. Steuern hier −10 %.
+[1068]    104 Theben: Die Bürger streiken. Steuern hier −10 %.
+[1068]    104 Lepanto: Die Bürger streiken. Steuern hier −10 %.
+[1068]    104 Larissa: Die Bürger streiken. Steuern hier −10 %.
+[1068]    104 Korinth: Die Bürger streiken. Steuern hier −10 %.
+[1068]    104 Mistra: Die Bürger streiken. Steuern hier −10 %.
+[1068]    104 Modon: Die Bürger streiken. Steuern hier −10 %.
+[1068]    104 Candia: Die Bürger streiken. Steuern hier −10 %.
+[1068]    104 Saloniki: Die Bürger streiken. Steuern hier −10 %.
+[1068]    104 Hierissos: Die Bürger streiken. Steuern hier −10 %.
+[1068]    104 Prilep: Die Bürger streiken. Steuern hier −10 %.
+[1068]    104 Eski Zagra: Die Bürger streiken. Steuern hier −10 %.
+[1068]    104 Philippopel: Die Bürger streiken. Steuern hier −10 %.
+[1068]    104 Konstantinopel: Die Bürger streiken. Steuern hier −10 %.
+[1068]    104 Xanthi: Die Bürger streiken. Steuern hier −10 %.
+[1068]    104 Sofia: Die Bürger streiken. Steuern hier −10 %.
+[1068]    104 Delvina: Die Bürger streiken. Steuern hier −10 %.
+[1068]    104 Durazzo: Die Bürger streiken. Steuern hier −10 %.
+[1068]    104 Eine Neue Welt: Expeditionen finanzieren.
+[1068]    104 Principato ergibt sich nach 3 Runden Belagerung dem Byzantinischen Reich.
+[1068]    104 Serbien erobert Thessalien vom Byzantinischen Reich.
+[1068]    104 ⚠ Schweden fordert Ostschwaben zurück. Groll 72 (Rückeroberung, Heilige Stätte, Anderer Glaube). Ohne Zugeständnis droht Krieg.
+[1068]    105 Neue Bauweise: 2 Gebäude (Barockkirche) sind nach dem Vorbild der Nachbarn modernisiert.
+[1068]    105 Neue Bauweise: Kaufhalle in Capitanata ist nach dem Vorbild der Nachbarn modernisiert.
+[1068]    105 Neue Bauweise: Werft in Capitanata ist nach dem Vorbild der Nachbarn modernisiert.
+[1068]    105 Der Tatarensturm: Flüchtlinge stehen vor deinen Grenzposten. Sie bringen nichts mit außer Angst.
+[1068]    105 Auftrag erfüllt: Schießpulver erforschen. Forschung +15 % für 10 Runden.
+[1068]    105 Berichte der Statthalter: 3 Provinzen, 0 Bauprojekte seit dem letzten Bericht.
+[1068]    106 Henri herrscht nun über das Königreich Frankreich. Der Hof gilt als vertragstreu, nicht mehr als eroberungslustig.
+[1068]    106 Thessalien ergibt sich nach 3 Runden Belagerung dem Byzantinischen Reich.
+[1068]    106 Safawiden heben das Embargo gegen das Byzantinische Reich auf.
+[1068]    106 Die Kiewer Rus ist untergegangen.
+[1068]    106 Herbst: Jahrmärkte in 7 Städten. Steuern +10 % und Ordnung +1 in dieser Runde.
+[1068]    106 Dänemark bricht mit Rom und führt die Reformation ein.
+[1068]    106 Larissa ist jetzt eine Stadt.
+[1068]    106 Rom: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[1068]    106 Rieti: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[1068]    106 Campobasso: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[1068]    106 Neapel: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[1068]    106 Brescia: Veraltet und immer schwächer: Handelsplatz, Kirche. Erneuern bringt die Kraft zurück.
+[1068]    106 Bologna: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[1068]    106 Sassari: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[1068]    106 Bastia: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[1068]    106 Izmir: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[1068]    106 Bergama: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[1068]    106 Athen: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[1068]    106 Saloniki: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[1068]    106 Delvina: Veraltet und immer schwächer: Handelsplatz, Kirche. Erneuern bringt die Kraft zurück.
+[1068]    106 Durazzo: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[1068]    106 Augsburg: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[1068]    106 Zürich: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[1068]    106 Der Schwarze Tod ist abgeklungen. 36 Orte waren betroffen.
+[1068]    107 Miloš herrscht nun über Serbien. Der Hof gilt als habgierig, nicht mehr als eroberungslustig.
+[1068]    107 Rudolf herrscht nun über die Habsburgermonarchie. Der Hof gilt als vertragstreu, nicht mehr als bündnisfreudig.
+[1068]    107 Den Bürgern in Larissa fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[1068]    107 ⚠ Serbien droht mit Krieg: Ohne Zugeständnis erklärt Serbien in 2 Runden den Krieg. Grund: Rückeroberung, Heilige Stätte, Landsleute.
+[1068]    107 Das Königreich Frankreich beansprucht Virginia und Carolina.
+[1068]    107 Larissa: wird Stadt.
+[1068]    107 Neue Bauweise: Kaufhalle in Delvina ist nach dem Vorbild der Nachbarn modernisiert.
+[1068]    107 Das fremde Fieber hat Irokesenbund erreicht.
+[1068]    107 Mit den Schiffen aus der Alten Welt sind Krankheiten gekommen, die es hier nie gab: Pocken, Masern, Grippe. Niemand in der Neuen Welt ist dagegen gefeit. Über Handelswege und mit Boten wandert das Fieber ins Land, oft schneller als die Fremden selbst.
+[1068]    107 In Boston stirbt der Herrscher des Irokesenbunds am Fieber. Um die Nachfolge entbrennt Streit.
+[1068]    108 Leon Komnenos (Legio I) gilt jetzt als „Städtebezwinger“: Feindliche Garnisonen zählen 20 % weniger.
+[1068]    108 Terra di Bari ergibt sich nach 3 Runden Belagerung dem Byzantinischen Reich.
+[1068]    108 Das Königreich Frankreich verliert den Anspruch auf Marokko und Algier.
+[1068]    108 Schweden bricht mit Rom und führt die Reformation ein.
+[1068]    108 Mailand kann zur Großstadt aufsteigen.
+[1068]    108 Herzogtum Mailand hat die Kultur der Griechen angenommen.
+[1068]    108 ⚠ Späher melden einen Heerzug (Der Tatarensturm): In 3 Runden fällt er bei Bessarabien, Kastamonu, Dobrudscha ein, an der Grenze deines Reichs. Heere und Mauern dort halten ihn auf.
+[1068]    108 Die Koalition zieht in den Krieg: Safawiden, Serbien, Mamluken, Zaiditen, Habsburgermonarchie gegen das Großfürstentum Moskau.
+[1068]    108 Auftrag erfüllt: Bastionen erforschen. Forschung +15 % für 10 Runden.
+[1068]    109 Larissa: Die Bürger sind unzufrieden, es fehlt Nachschub.
+[1068]    109 Der große Glaubenskrieg: noch etwa 3 Runden. Vorbereitet: Beide Bekenntnisse schützen, Eine Kriegskasse füllen.
+[1068]    109 Serbien erklärt dem Byzantinischen Reich den Krieg.
+[1068]    109 Reich Wu ist untergegangen.
+[1068]    109 Neue Bauweise: 2 Gebäude (Exerzierhaus) sind nach dem Vorbild der Nachbarn modernisiert.
+[1068]    109 Romagna hat die Kultur der Griechen angenommen.
+[1068]    109 Auftrag verfallen: Bastion I in Attika.
+[1068]    110 Go-Hōjō ist untergegangen.
+[1068]    110 Ōuchi ist untergegangen.
+[1068]    110 Japan ist geeint: Hosokawa unterwirft Go-Hōjō, Ōuchi. Von Edo aus herrscht nun das Tokugawa-Shogunat.
+[1068]    110 Lennart herrscht nun über Schweden. Der Hof gilt als stolz, nicht mehr als fromm.
+[1068]    110 Leon Komnenos (Legio I) erwirbt sich Ruhm und trägt nun den Ehrentitel „Bewährter Heerführer“. Kampfkraft des Heeres +2 %.
+[1068]    110 Basilikata ergibt sich nach 3 Runden Belagerung dem Byzantinischen Reich.
+[1068]    110 Herbst: Jahrmärkte in 8 Städten. Steuern +10 % und Ordnung +1 in dieser Runde.
+[1068]    110 Das Königreich England bricht mit Rom und führt die Reformation ein.
+[1068]    110 Turin kann zur Großstadt aufsteigen.
+[1068]    110 Das Haus der Habsburgermonarchie ist mit dem erloschenen Herrscherhaus von Maya-Stadtstaaten verschwägert und erhebt Anspruch auf den Thron (Kriegsgrund für 30 Runden).
+[1068]    110 Neue Bauweise: 2 Gebäude (Barockkirche) sind nach dem Vorbild der Nachbarn modernisiert.
+[1068]    110 Berichte der Statthalter: 3 Provinzen, 0 Bauprojekte seit dem letzten Bericht.
+[1068]    111 Maya-Stadtstaaten ist untergegangen.
+[1068]    111 Dem Königreich Frankreich gelingt als erstem Reich der Durchbruch „Enzyklopädie“.
+[1068]    111 Sabina bekennt sich nun zum Glauben: Katholische Kirche.
+[1068]    111 Capitanata hat die Kultur der Griechen angenommen.
+[1068]    111 Aydın bekennt sich nun zum Glauben: Katholische Kirche.
+[1068]    111 Bursa bekennt sich nun zum Glauben: Katholische Kirche.
+[1068]    111 Attika bekennt sich nun zum Glauben: Katholische Kirche.
+[1068]    111 Der Tatarensturm: Krim-Khanat fallen in Bessarabien, Kastamonu, Dobrudscha ein.
+[1068]    112 Larissa: Die Bürger streiken. Steuern hier −10 %.
+[1068]    112 Der große Glaubenskrieg beginnt. Katholische Liga: Königreich Frankreich, Habsburgermonarchie. Protestantische Union: Dänemark, Königreich England.
+[1068]    112 Die Kriegskasse: 6 Einheiten stehen in Rom bereit.
+[1068]    112 Leon Komnenos (Legio I) steigt auf Stufe 5, legt die Schwäche „Zögerlich“ ab.
+[1068]    112 Terra d’Otranto ergibt sich nach 3 Runden Belagerung dem Byzantinischen Reich.
+[1068]    112 Das Königreich Frankreich beansprucht Rheinlande und Bayern.
+[1068]    112 Das Königreich Frankreich verliert den Anspruch auf Ostspanien.
+[1068]    112 Das Königreich Frankreich verliert den Anspruch auf Portugal und Galicien.
+[1068]    112 Das Krim-Khanat erobert Bursa vom Byzantinischen Reich.
+[1068]    112 Korinth kann zur Stadt aufsteigen.
+[1068]    112 Philippopel kann zur Stadt aufsteigen.
+[1068]    112 Sofia kann zur Stadt aufsteigen.
+[1068]    112 Der Papst belegt Habsburgermonarchie mit dem Kirchenbann. Katholische Reiche dürfen es ohne Rufverlust angreifen.
+[1068]    112 Neue Bauweise: 2 Gebäude (Exerzierhaus) sind nach dem Vorbild der Nachbarn modernisiert.
+[1068]    112 Die Koalition gegen das Großfürstentum Moskau löst sich auf. Nach langen Jahren gehen die Partner wieder eigene Wege.
+[1068]    112 ⚠ Das Königreich Frankreich fordert Schweiz zurück. Groll 98 (Rückeroberung, Landsleute, Lange Grenze). Ohne Zugeständnis droht Krieg.
+[1068]    112 Auftrag erfüllt: 30 Bürgerorte. +180 Gold, Ordnung +1 für 10 Runden.
+[1068]    113 Alexander herrscht nun über das Großfürstentum Moskau. Der Hof gilt als stolz, nicht mehr als eroberungslustig.
+[1068]    113 Izmir: Die Bürger sind wieder versorgt.
+[1068]    113 Manisa: Die Bürger sind wieder versorgt.
+[1068]    113 Bergama: Die Bürger sind wieder versorgt.
+[1068]    113 Çanakkale: Die Bürger sind wieder versorgt.
+[1068]    113 Bodrum: Die Bürger sind wieder versorgt.
+[1068]    113 Meğri: Die Bürger sind wieder versorgt.
+[1068]    113 Antalya: Die Bürger sind wieder versorgt.
+[1068]    113 Kütahya: Die Bürger sind wieder versorgt.
+[1068]    113 Athen: Die Bürger sind wieder versorgt.
+[1068]    113 Theben: Die Bürger sind wieder versorgt.
+[1068]    113 Lepanto: Die Bürger sind wieder versorgt.
+[1068]    113 Larissa: Die Bürger sind wieder versorgt.
+[1068]    113 Korinth: Die Bürger sind wieder versorgt.
+[1068]    113 Mistra: Die Bürger sind wieder versorgt.
+[1068]    113 Modon: Die Bürger sind wieder versorgt.
+[1068]    113 Candia: Die Bürger sind wieder versorgt.
+[1068]    113 Saloniki: Die Bürger sind wieder versorgt.
+[1068]    113 Hierissos: Die Bürger sind wieder versorgt.
+[1068]    113 Prilep: Die Bürger sind wieder versorgt.
+[1068]    113 Eski Zagra: Die Bürger sind wieder versorgt.
+[1068]    113 Philippopel: Die Bürger sind wieder versorgt.
+[1068]    113 Konstantinopel: Die Bürger sind wieder versorgt.
+[1068]    113 Xanthi: Die Bürger sind wieder versorgt.
+[1068]    113 Sofia: Die Bürger sind wieder versorgt.
+[1068]    113 Delvina: Die Bürger sind wieder versorgt.
+[1068]    113 Durazzo: Die Bürger sind wieder versorgt.
+[1068]    113 Das Krim-Khanat erobert Dardanellen vom Byzantinischen Reich.
+[1068]    113 Papst Bonifatius ist gestorben. Sein Nachfolger heißt Honorius.
+[1068]    113 Der Papst belegt Königreich Frankreich mit dem Kirchenbann. Katholische Reiche dürfen es ohne Rufverlust angreifen.
+[1068]    113 Neue Bauweise: 2 Gebäude (Barockkirche) sind nach dem Vorbild der Nachbarn modernisiert.
+[1068]    113 Auftrag erfüllt: Schatz von 75550 Gold. Steuern +10 % für 10 Runden.
+[1068]    113 Auftrag verfallen: Sizilien und Sardinien vereinen.
+[1068]    113 Rat der Haudenosaunee knüpft mit dem Königreich Frankreich die Bundeskette: ein Bund aus Wampum-Gürteln, Geschenken und Versprechen. 20 Runden lang herrscht Frieden zwischen ihnen.
+[1068]    114 Bursa ergibt sich nach 3 Runden Belagerung dem Byzantinischen Reich.
+[1068]    114 Tunis ist untergegangen.
+[1068]    114 Das Mutapa-Reich ist untergegangen.
+[1068]    114 Das Krim-Khanat erobert Ägäisthrakien vom Byzantinischen Reich.
+[1068]    114 Herbst: Jahrmärkte in 13 Städten. Steuern +10 % und Ordnung +1 in dieser Runde.
+[1068]    114 Manisa kann zur Stadt aufsteigen.
+[1068]    114 Modon kann zur Stadt aufsteigen.
+[1068]    114 Candia kann zur Stadt aufsteigen.
+[1068]    114 Prilep kann zur Stadt aufsteigen.
+[1068]    114 Schweiz hat die Kultur der Griechen angenommen.
+[1068]    114 ⚠ Serbien fordert Ätolien zurück. Groll 100 (Rückeroberung, Heilige Stätte, Landsleute). Ohne Zugeständnis droht Krieg.
+[1068]    114 Dänemark gewährt Kursachsen, Brandenburg, Franken die Selbstverwaltung.
+[1068]    115 Das Krim-Khanat erobert Chalkidike vom Byzantinischen Reich.
+[1068]    115 Das Krim-Khanat erobert Rumelien vom Byzantinischen Reich.
+[1068]    115 Neue Bauweise: Kaufhalle in Konstantinopel ist nach dem Vorbild der Nachbarn modernisiert.
+[1068]    115 Delvina hat die Kultur der Griechen angenommen.
+[1068]    115 Auftrag erfüllt: Pike und Muskete erforschen. Forschung +15 % für 10 Runden.
+[1068]    115 Berichte der Statthalter: 3 Provinzen, 0 Bauprojekte seit dem letzten Bericht.
+[1068]    116 Dardanellen ergibt sich nach 3 Runden Belagerung dem Byzantinischen Reich.
+[1068]    116 Das Königreich Frankreich beansprucht Skandinavien.
+[1068]    116 Das Krim-Khanat erobert Thessalien vom Byzantinischen Reich.
+[1068]    116 Das Krim-Khanat erobert Obere Maritza vom Byzantinischen Reich.
+[1068]    116 Trauer am Hof: Andronikos ist im Alter von 49 Jahren gestorben.
+[1068]    116 Piemont hat die Kultur der Griechen angenommen.
+[1068]    117 Den Bürgern in Izmir fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[1068]    117 Den Bürgern in Manisa fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[1068]    117 Den Bürgern in Bergama fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[1068]    117 Den Bürgern in Çanakkale fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[1068]    117 Den Bürgern in Bodrum fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[1068]    117 Den Bürgern in Meğri fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[1068]    117 Den Bürgern in Antalya fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[1068]    117 Den Bürgern in Kütahya fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[1068]    117 Den Bürgern in Bursa fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[1068]    117 Den Bürgern in Athen fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[1068]    117 Den Bürgern in Theben fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[1068]    117 Den Bürgern in Lepanto fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[1068]    117 Den Bürgern in Korinth fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[1068]    117 Den Bürgern in Mistra fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[1068]    117 Den Bürgern in Modon fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[1068]    117 Den Bürgern in Candia fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[1068]    117 Den Bürgern in Konstantinopel fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[1068]    117 Leon Bryennios (Kanzler) wird alt und kränkelt.
+[1068]    117 Romanos ist gestorben. Theodoros besteigt den Thron des Byzantinischen Reichs.
+[1068]    117 Auftrag erfüllt: Schatz von 80950 Gold. Steuern +10 % für 10 Runden.
+[1068]    117 Die große Sterbewelle ist abgeklungen. 34 Orte der Neuen Welt waren betroffen. In manchen Gegenden lebt nur noch ein Bruchteil der Menschen von einst, ganze Dörfer stehen leer.
+[1068]    118 Leon Komnenos (Legio I) erwirbt sich Ruhm und trägt nun den Ehrentitel „Held des Reiches“. Kampfkraft des Heeres +4 %.
+[1068]    118 Ägäisthrakien ergibt sich nach 3 Runden Belagerung dem Byzantinischen Reich.
+[1068]    118 Herbst: Jahrmärkte in 10 Städten. Steuern +10 % und Ordnung +1 in dieser Runde.
+[1068]    119 Izmir: Die Bürger sind unzufrieden, es fehlt Nachschub.
+[1068]    119 Manisa: Die Bürger sind unzufrieden, es fehlt Nachschub.
+[1068]    119 Bergama: Die Bürger sind unzufrieden, es fehlt Nachschub.
+[1068]    119 Çanakkale: Die Bürger sind unzufrieden, es fehlt Nachschub.
+[1068]    119 Bodrum: Die Bürger sind unzufrieden, es fehlt Nachschub.
+[1068]    119 Meğri: Die Bürger sind unzufrieden, es fehlt Nachschub.
+[1068]    119 Antalya: Die Bürger sind unzufrieden, es fehlt Nachschub.
+[1068]    119 Kütahya: Die Bürger sind unzufrieden, es fehlt Nachschub.
+[1068]    119 Bursa: Die Bürger sind unzufrieden, es fehlt Nachschub.
+[1068]    119 Athen: Die Bürger sind unzufrieden, es fehlt Nachschub.
+[1068]    119 Theben: Die Bürger sind unzufrieden, es fehlt Nachschub.
+[1068]    119 Lepanto: Die Bürger sind unzufrieden, es fehlt Nachschub.
+[1068]    119 Korinth: Die Bürger sind unzufrieden, es fehlt Nachschub.
+[1068]    119 Mistra: Die Bürger sind unzufrieden, es fehlt Nachschub.
+[1068]    119 Modon: Die Bürger sind unzufrieden, es fehlt Nachschub.
+[1068]    119 Candia: Die Bürger sind unzufrieden, es fehlt Nachschub.
+[1068]    119 Konstantinopel: Die Bürger sind unzufrieden, es fehlt Nachschub.
+[1068]    119 Den Bürgern in Xanthi fehlt Nachschub. In 2 Runden werden sie unzufrieden.
+[1068]    119 Das Mogulreich ist untergegangen.
+[1068]    119 Albanien hat die Kultur der Griechen angenommen.
+[1068]    119 ⚠ Schweden beansprucht eine heilige Stätte in deinem Reich. Groll 72 (Heilige Stätte, Anderer Glaube, Furcht vor deiner Macht). Ohne Zugeständnis droht Krieg.
+[1068]    119 Fürstentum Ligurien plündern Höfe in Emilia. Steuern dort diese Runde halbiert. Ein Heer vor Ort schreckt sie ab.
+[1068]    120 Tiberio herrscht nun über das Königreich Neapel. Der Hof gilt als händlerisch, nicht mehr als fromm.
+[1068]    120 Thessalien ergibt sich nach 3 Runden Belagerung dem Byzantinischen Reich.
+[1068]    120 Das Königreich Frankreich beansprucht Karibik.
+[1068]    120 Polen-Litauen garantiert die Unabhängigkeit von der Habsburgermonarchie.
+[1068]    120 Das Königreich Frankreich garantiert die Unabhängigkeit vom Königreich Neapel.
+[1068]    120 Berichte der Statthalter: 3 Provinzen, 0 Bauprojekte seit dem letzten Bericht.
+[1068]    121 Izmir: Die Bürger sind wieder versorgt.
+[1068]    121 Manisa: Die Bürger sind wieder versorgt.
+[1068]    121 Bergama: Die Bürger sind wieder versorgt.
+[1068]    121 Çanakkale: Die Bürger sind wieder versorgt.
+[1068]    121 Bodrum: Die Bürger sind wieder versorgt.
+[1068]    121 Meğri: Die Bürger sind wieder versorgt.
+[1068]    121 Antalya: Die Bürger sind wieder versorgt.
+[1068]    121 Kütahya: Die Bürger sind wieder versorgt.
+[1068]    121 Bursa: Die Bürger sind wieder versorgt.
+[1068]    121 Athen: Die Bürger sind wieder versorgt.
+[1068]    121 Theben: Die Bürger sind wieder versorgt.
+[1068]    121 Lepanto: Die Bürger sind wieder versorgt.
+[1068]    121 Korinth: Die Bürger sind wieder versorgt.
+[1068]    121 Mistra: Die Bürger sind wieder versorgt.
+[1068]    121 Modon: Die Bürger sind wieder versorgt.
+[1068]    121 Candia: Die Bürger sind wieder versorgt.
+[1068]    121 Konstantinopel: Die Bürger sind wieder versorgt.
+[1068]    121 Schweden ist untergegangen.
+[1068]    121 Erbfall: Das Herrscherhaus der Azteken ist erloschen. Muisca erben das ganze Reich (2 Orte).
+[1068]    121 Das Königreich Frankreich beherrscht das Westliche Mittelmeer.
+[1068]    121 Auftrag erfüllt: Schatz von 86100 Gold. Steuern +10 % für 10 Runden.
+[1068]    121 Auftrag erfüllt: Absolutismus erforschen. Forschung +15 % für 10 Runden.
+[1068]    121 Nach dem Aufstand der Pueblo-Völker von 1680 fallen die Herden der Spanier in Santa Fe in andere Hände. Über Tausch und Raub gelangen die Pferde zu Apachen, Komantschen und den Völkern der Ebenen. In wenigen Jahrzehnten werden aus Fußjägern Reitervölker: W
+[1068]    122 Philippine herrscht nun über die Habsburgermonarchie. Der Hof gilt als friedliebend, nicht mehr als vertragstreu.
+[1068] PASS Rom lebt nach 20 Runden  48
+[1068] PASS Meldungen ohne undefined
+[1068] PASS Reichsnamen gebeugt  []
+[1071] PASS Spielstand lädt in Epoche 3  {"t":122,"titel":"Basileus der Rhomäer"}
+[1121] Bild c weit
+[1140] Bild c stadt
+[1157] Bild c ort
+[1171] Bild c reg
+[1172] PASS Keine Warnungen  []
+[1172] 13 von 14 bestanden
+ENDE 1 nach 1175 s
