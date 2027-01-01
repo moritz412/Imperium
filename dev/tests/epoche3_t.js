@@ -61,6 +61,13 @@ const TAFEL=await p.evaluate(VOLK=>{const f=S.player,V=S.fac[f].people,rk=S.rk&&
    aus[v]={name:FACTIONS[f].name,kultur:facCul(f),bild:bildCul(f),titel:T,staat:staatsform(f),amt:OKEYS.concat('gov').map(o=>{try{return offName(o,f);}catch(e){return o;}}).join(', '),namen:Array.from({length:8},()=>cFull(f,3)).join(', '),herr:Array.from({length:6},()=>cGiven(f,'m',3)).join(', '),frau:Array.from({length:5},()=>cGiven(f,'f',3)).join(', '),haus:hausListe(f)||(houseList(f)||[])[3],truppen:rolesNow().map(r=>unitStat(f,r).name).join(', '),gesicht:[...B],hof:[...H],portraet:hptKultur(f),kapitel:stChapter(f).t,kapiteltext:stChapter(f).txt.slice(0,200),schritte:(stChapter(f).steps||[]).map(x=>x.t).join(' | ')};}
   S.fac[f].people=V;applyPeople(f);if(rk==null)delete S.rk[f];return aus;},VOLK);
 for(const k in TAFEL)console.log('TAFEL',k,JSON.stringify(TAFEL[k],null,1));
+const NZF=/^(vm_(latein|britisch|germanisch|nordisch)_n1|gp_e4_\d)$/;
+for(const v of VOLK){const q=TAFEL[v];if(!q)continue;const b=[...q.gesicht,...q.hof].filter(x=>NZF.test(x));ok('Gesichter vor 1800: '+v,!b.length,[...new Set(b)].join());}
+ok('Keine mongolischen Ämter bei Osmanen',!/Bitikchi|Noyan|Darughachi/.test(TAFEL.osmanen.amt),TAFEL.osmanen.amt);
+ok('Häuser der Zeit',!/Crescentier|Lakapenen|Hauteville|Karolinger/.test(['rom','westrom','ostrom','byzanz','sizilien_kgr','frankreich'].map(v=>TAFEL[v].haus).join()));
+ok('Titel passen zum Reich',/^Dog/.test(TAFEL.venedig.titel[3])&&/^Sultan\S* der Osmanen/.test(TAFEL.osmanen.titel[2])&&/Kirche/.test(TAFEL.kirchenstaat.titel[1])&&/Kastilien/.test(TAFEL.kastilien.titel[1]),[TAFEL.venedig.titel[3],TAFEL.osmanen.titel[2],TAFEL.kirchenstaat.titel[1],TAFEL.kastilien.titel[1]]);
+ok('Eigene Kapitel',VOLK.filter(v=>TAFEL[v]&&!/england|langobarden/.test(v)).every(v=>!/Zeitalter der Entdeckungen/.test(TAFEL[v].kapitel)),VOLK.filter(v=>TAFEL[v]&&/Zeitalter der Entdeckungen/.test(TAFEL[v].kapitel)));
+ok('Absolutismus nicht um 1500',Object.values(TAFEL).every(q=>!q||q.staat!=='Absolutismus'));
 const FORSCH=()=>p.evaluate(()=>{const f=S.player,F=S.fac[f],L=TECHS.filter(t=>techAvail(f,t)&&!t.rep),x=t=>tCost(f,t);return{runde:S.turn-S.epochTurn,ep:ep(),jahr:S.year,rate:+researchRate(f).toFixed(1),offen:L.length,ohneWende:L.filter(t=>!t.wende).length,kosten:Math.round(L.reduce((s,t)=>s+x(t),0)),epGesamt:TECHS.filter(t=>t.ep===ep()&&!t.xc).length,epMein:epochTechCount(f,ep()),res:F.res&&F.res.id};});
 console.log('FORSCH',JSON.stringify(await FORSCH()));
 if(kurz)console.log('(kurzer Sprung: dieselben Menschen)');else ok('Herrscher hat Familie',nach.fam.length>=2,nach.fam);
