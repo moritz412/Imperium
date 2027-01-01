@@ -1,0 +1,27 @@
+schlacht_spiel M laden 20925 {"L":493,"tore":3,"strassen":5,"haeuser":155,"mass":[169,149],"hektar":1.7,"dicht":0.385,"drauf":0,"ragt":5,"beis":[],"zitMarkt":0,"ueber":0,"wege":256,"fehl":[],"umweg":2.28,"we":[806,838,28],"vorort":24,"aufWeg":0,"orte":["markt 0/76","kirche -40/59","torhaus 65/70","turm 6/19"]}
+PASS M: kein Haus auf Straße, Gasse, Markt oder Mauer  []
+PASS M: Zitadelle lässt die Marktmitte frei  0
+PASS M: Häuser stehen nicht ineinander (über 1,15 m, Brandwände dürfen sich überdecken)  0
+PASS M: alle Wege von Mauer, Toren und Plätzen zu Markt und Schlüsselorten  [256,0,[],"umweg 2.28"]
+PASS M: Torwege frei von der Vorstadt  0
+schlacht_spiel A laden 14210 {"L":425,"tore":3,"strassen":5,"haeuser":106,"mass":[149,127],"hektar":1.28,"dicht":0.326,"drauf":0,"ragt":3,"beis":[],"zitMarkt":0,"ueber":0,"wege":189,"fehl":[],"umweg":2.45,"we":[679,703,24],"vorort":24,"aufWeg":0,"orte":["markt 0/65","kirche -13/97","zeughaus -29/52"]}
+PASS A: kein Haus auf Straße, Gasse, Markt oder Mauer  []
+PASS A: Zitadelle lässt die Marktmitte frei  0
+PASS A: Häuser stehen nicht ineinander (über 1,15 m, Brandwände dürfen sich überdecken)  0
+PASS A: alle Wege von Mauer, Toren und Plätzen zu Markt und Schlüsselorten  [189,0,[],"umweg 2.45"]
+PASS A: Torwege frei von der Vorstadt  0
+schlacht_spiel W laden 15682 {"L":408,"tore":3,"strassen":5,"haeuser":116,"mass":[132,122],"hektar":1.29,"dicht":0.32,"drauf":0,"ragt":6,"beis":[],"zitMarkt":0,"ueber":0,"wege":189,"fehl":[],"umweg":2.25,"we":[696,731,21],"vorort":24,"aufWeg":0,"orte":["markt 0/62","kirche 7/98","zeughaus 66/58"]}
+PASS W: kein Haus auf Straße, Gasse, Markt oder Mauer  []
+PASS W: Zitadelle lässt die Marktmitte frei  0
+PASS W: Häuser stehen nicht ineinander (über 1,15 m, Brandwände dürfen sich überdecken)  0
+PASS W: alle Wege von Mauer, Toren und Plätzen zu Markt und Schlüsselorten  [189,0,[],"umweg 2.25"]
+PASS W: Torwege frei von der Vorstadt  0
+schlacht_spiel GM laden 16516 {"L":816,"tore":4,"strassen":5,"haeuser":465,"mass":[297,226],"hektar":5.04,"dicht":0.365,"drauf":0,"ragt":24,"beis":[],"zitMarkt":0,"ueber":0,"wege":2108,"fehl":[],"umweg":2.79,"we":[2512,2648,119],"vorort":60,"aufWeg":0,"orte":["markt 0/49","kirche -38/26","torhaus -21/148","turm 5/-45"]}
+PASS GM: kein Haus auf Straße, Gasse, Markt oder Mauer  []
+PASS GM: Zitadelle lässt die Marktmitte frei  0
+PASS GM: Häuser stehen nicht ineinander (über 1,15 m, Brandwände dürfen sich überdecken)  0
+PASS GM: alle Wege von Mauer, Toren und Plätzen zu Markt und Schlüsselorten  [2108,0,[],"umweg 2.79"]
+PASS GM: Torwege frei von der Vorstadt  0
+PASS keine Seitenfehler  []
+21/21
+ENDE 0 nach 109 s
