@@ -88,6 +88,11 @@ function epShield(){return!!S&&ep()>0&&S.epochTurn!=null&&S.turn<S.epochTurn+EPO
 function shielded(){return S.turn<dif().grace||epShield();}
 const BROLE_E=[{},{},{cav:{chg:20,atk:9,def:7}},{missile:{range:18,ratk:8,ammo:24,atk:3.5,def:3.5,gun:true}},{missile:{range:20,ratk:9,ammo:28,atk:5,def:5,mor:64,gun:true},cav:{chg:14}}];
 const REP=[{id:'rep_mil',br:0,name:'Militärische Lehren',d:'Angriff +3 %, Garnisonen +3 % je Stufe',fx:{atk:0.03,gar:0.03}},{id:'rep_eco',br:1,name:'Verwaltungsreformen',d:'Steuern +3 %, Baukosten −2 % je Stufe',fx:{tax:0.03,build:-0.02}},{id:'rep_cul',br:2,name:'Gelehrsamkeit',d:'Forschung +4 %, Ordnung +0,2 je Stufe',fx:{rp:0.04,order:0.2}}];
+/* Ab der Frühen Neuzeit forscht ein großes Reich mit 150 bis 260 Punkten bei Kosten um 50: jede Runde ein Wissen, nach 24 Runden war alles erforscht, das Zeitalter dauert 37 (gemessen 01.01.2027).
+   Das teuerste Drittel der Zeit braucht darum mindestens zwei Runden. Kleine Reiche brauchen ohnehin länger, ältere Künste und Geschichten bleiben wie sie sind */
+const FO_ZWEI=new Map();
+function foSchwer(t){if(!t||t.rep||S.scen||ep()<3||t.ep!==ep())return false;const e=ep();if(!FO_ZWEI.has(e)){const L=TECHS.filter(x=>x.ep===e&&!x.xc).map(x=>x.cost).sort((a,b)=>a-b);FO_ZWEI.set(e,L[Math.floor(L.length*2/3)]||1e9);}return t.cost>=FO_ZWEI.get(e);}
+const foSchritt=(f,t,g)=>foSchwer(t)?Math.min(g,tCost(f,t)*.501):g;   // so viel bringt eine Runde höchstens
 function repLv(f,br){const F=S.fac[f];return(F.rep&&F.rep[br])||0;}
 function repCost(f,br){const L=TECHS.filter(t=>t.ep===ep());const avg=L.length?L.reduce((s,t)=>s+t.cost,0)/L.length:40;return Math.round(avg*1.2*(1+0.3*repLv(f,br)));}
 for(const R of REP)TECH_BY[R.id]={id:R.id,br:R.br,rep:true,name:R.name,desc:R.d,get cost(){return S?repCost(S.player,R.br):40;}};

@@ -124,7 +124,7 @@ function newRound(){try{if(season()===0||!S.harv)harvRoll();fairRound();}catch(e
     }}
     try{eurekaRound(f);}catch(e){console.warn('Geistesblitz',e);}
     if(F.res&&TECH_BY[F.res.id]&&TECH_BY[F.res.id].rep){const t=TECH_BY[F.res.id];F.res.prog+=researchRate(f);if(F.res.prog>=repCost(f,t.br)){const over=F.res.prog-repCost(f,t.br);F.rep=F.rep||[0,0,0];F.rep[t.br]=(F.rep[t.br]||0)+1;F.res={id:t.id,prog:over};if(f===S.player)addLog(`Fortschritt: ${t.name} ${roman(F.rep[t.br])}.`,true,'good');}}
-    else if(F.res){const t=TECH_BY[F.res.id];F.res.prog+=researchRate(f)*(provsOf(f).some(pi=>S.prov[pi].b.library>=2&&S.prov[pi].spec===t.br)?1.25:1);if(F.res.prog>=tCost(f,t)){F.tech[t.id]=true;F.res=null;try{brkCheck(f,t.id);}catch(e){}if(f===S.player)addLog(`Forschung abgeschlossen: ${tName(f,t)}.`,true,'good');}}
+    else if(F.res){const t=TECH_BY[F.res.id];F.res.prog+=foSchritt(f,t,researchRate(f)*(provsOf(f).some(pi=>S.prov[pi].b.library>=2&&S.prov[pi].spec===t.br)?1.25:1));if(F.res.prog>=tCost(f,t)){F.tech[t.id]=true;F.res=null;try{brkCheck(f,t.id);}catch(e){}if(f===S.player)addLog(`Forschung abgeschlossen: ${tName(f,t)}.`,true,'good');}}
   }finally{S.player=_pp;}}
   S.prov.forEach((P,i)=>{const _pp=S.player;if(S.mp&&isHuman(P.owner))S.player=P.owner;try{
     if(P.act===false)return;

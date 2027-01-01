@@ -1,0 +1,1 @@
+[{"n": "duell", "c": "EP=3 SATZ=alt N=16 node -r ./cloud.js rollen_mess.js"}, {"n": "misch1", "c": "EP=3 SATZ=misch NUR=sword,spear,missile N=32 node -r ./cloud.js rollen_mess.js"}, {"n": "misch2", "c": "EP=3 SATZ=misch NUR=cav,art N=32 node -r ./cloud.js rollen_mess.js"}, {"n": "duell2", "c": "EP=2 SATZ=alt N=12 node -r ./cloud.js rollen_mess.js"}]
